@@ -28,6 +28,15 @@ Rules for all strands.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
 
+## Slots and queue
+
+Finished Lean branches get their review first, because nothing can build on them before that.
+
+| | Running | Next, in order |
+|---|---|---|
+| Opus | fusion: unitary fusion category definition | carrier: Lean review of `t3/formalize-heat-results`. limits: Lean review of `t3/formalize-local-mode-lifts`. carrier: Lean review of `t3/carrier-lean-proofs` |
+| Sol | modes: Lean of plane-waves and shift-wedge | carrier: Lean review of `t3/formalize-clock-gap-lean`, then Lean of clock-words, then of low-band-heat. limits: review of R18 and A4 |
+
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
