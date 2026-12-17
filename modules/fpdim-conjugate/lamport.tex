@@ -1,0 +1,210 @@
+\modulehead{fpdim-conjugate}{Conjugates of the Frobenius--Perron dimension are dominated by it}
+\begin{statement}
+Let $R$ be a fusion ring as in \dref{fusion-ring}, and let
+$d\colon R\to\RR$ be a Frobenius--Perron dimension as in
+\dref{fp-dimension}. When compared with complex values, view the
+values of $d$ in $\CC$ by the usual inclusion.
+\par\texttt{alg\_int}. For every $X\in R$, $d(X)$ is integral over
+$\ZZ$.
+\par\texttt{bound}. For every unital ring homomorphism
+$\chi\colon R\to\CC$ and every $x\in\Irr$, $\abs{\chi(\bas{x})}\le d_x$.
+\par\texttt{strict}. For every unital ring homomorphism
+$\chi\colon R\to\CC$, every $y\in\Irr$ with $\chi(\bas{y})\ne d_y$,
+and every nonnegative $X\in R$ with $\coef{X}{\funit}\ge1$ and
+$\coef{X}{y}\ge1$, one has $\abs{\chi(X)}<d(X)$. In particular
+this holds if all coordinates of $X$ are at least $1$, that is,
+$X$ has full support.
+\par\texttt{number\_field}. There are a subfield $K\subseteq\CC$
+finite-dimensional over $\QQ$ and a unital ring homomorphism
+$\delta\colon R\to K$ whose value at every $X\in R$ becomes $d(X)$
+under inclusion.
+\par\texttt{exists\_conj}. If some $d_x$ is not an integer, there
+are $K,\delta$ as in \texttt{number\_field} and a unital ring
+homomorphism $\phi\colon K\to\CC$ with
+$\phi(\delta(\bas{y}))\ne d_y$ for some $y\in\Irr$, indeed for $y=x$.
+Then $\phi\circ\delta$ is a complex character different from $d$
+viewed inside $\CC$.
+\end{statement}
+\begin{proof}
+\step{1}{1} For every $X\in R$, $d(X)$ is integral over $\ZZ$.
+\par Fix $X$. Let $A$ be the integer matrix with entry $A_{zw}$
+equal to the $\bas{w}$ coefficient of $X\bas{z}$, let $I$ be the
+identity matrix on the labels, and let $v$ be the real column with
+$v_z=d_z$. Let $p(T)=\det(TI-A)$, with the finite label set ordered
+for this determinant.
+\step{2}{1} $p$ is a monic integer polynomial.
+\pf Every term in the determinant expansion is a signed product
+of polynomials with integer coefficients. The identity permutation
+contributes $\prod_{z\in\Irr}(T-A_{zz})$, which is monic of degree
+$\card{\Irr}$. Every other permutation uses a constant
+off-diagonal entry and thus has degree less than $\card{\Irr}$
+if its term is nonzero.
+\step{2}{2} $p(d(X))=0$.
+\pf Applying $d$ to the basis expansion of $X\bas{z}$ gives
+$d(X)d_z=\sum_w A_{zw}d_w$ for every $z$ by the ring homomorphism
+property in \dref{fp-dimension}. Thus $(d(X)I-A)v=0$.
+By \dref{fusion-ring}, $v_{\funit}=d(1)=1$, so the $\funit$
+column of $d(X)I-A$ is a linear combination of the other columns
+with coefficients $-v_w$. Multilinearity and alternation make
+its determinant a sum of zero determinants with repeated columns.
+If there are no other columns, the $\funit$ column is zero and
+the determinant vanishes by linearity. Evaluating the determinant
+expansion of $p$ at $d(X)$ gives this determinant.
+\qedstep{2}
+\pf The polynomial from $\langle2\rangle1$ and $\langle2\rangle2$
+is a monic integer witness to integrality.
+
+\step{1}{2} Every unital ring homomorphism $\chi\colon R\to\CC$
+satisfies $\abs{\chi(\bas{x})}\le d_x$ for every $x\in\Irr$.
+\pf Let $\chi_w=\chi(\bas{w})$.
+By \dref{fp-dimension} all $d_w>0$. By \dref{fusion-ring} the
+finite label set contains $\funit$, and $d_{\funit}=\chi_{\funit}=1$.
+Thus the maximum $r=\max_w\abs{\chi_w}/d_w$ is attained at a
+label $z$ and is at least $1$. For any $x$, apply $\chi$ and $d$
+to the basis expansion of $\bas{x}\bas{z}$ in
+\dref{fusion-coefficient}. The triangle inequality and
+$\abs{\chi_w}\le rd_w$ give
+\[
+  \abs{\chi_x}rd_z
+  =\abs{\sum_{w\in\Irr}\fus{x}{z}{w}\chi_w}
+  \le\sum_{w\in\Irr}\fus{x}{z}{w}\abs{\chi_w}
+  \le r\sum_{w\in\Irr}\fus{x}{z}{w}d_w
+  =rd_xd_z .
+\]
+Cancel $rd_z>0$.
+
+\step{1}{3} For every $\chi,y,X$ under the hypotheses of
+\texttt{strict}, $\abs{\chi(X)}<d(X)$.
+\par Fix such $\chi,y,X$ and let $\chi_w=\chi(\bas{w})$ and
+$m_w=\coef{X}{w}$.
+\step{2}{1} $y\ne\funit$ and $\RePart\chi_y<d_y$.
+\pf Unitality and \dref{fusion-ring} give
+$\chi_{\funit}=d_{\funit}=1$, whereas $\chi_y\ne d_y$.
+By $\langle1\rangle2$, $\RePart\chi_y\le\abs{\chi_y}\le d_y$.
+Equality $\RePart\chi_y=d_y$ would give
+$(\ImPart\chi_y)^2=\abs{\chi_y}^2-d_y^2\le0$, so
+$\ImPart\chi_y=0$ and $\chi_y=d_y$, a contradiction.
+\step{2}{2} $\abs{m_{\funit}+m_y\chi_y}<m_{\funit}+m_y d_y$.
+\pf By $\langle2\rangle1$ and $m_{\funit}m_y>0$, the middle
+term below is strictly bounded by $2m_{\funit}m_y d_y$,
+while $\langle1\rangle2$ bounds the last term by $m_y^2d_y^2$:
+\[
+  \abs{m_{\funit}+m_y\chi_y}^{2}
+  =m_{\funit}^{2}+2m_{\funit}m_y\RePart\chi_y+m_y^2\abs{\chi_y}^2
+  <(m_{\funit}+m_y d_y)^2 .
+\]
+The quantity $m_{\funit}+m_y d_y$ is positive by the coordinate
+hypotheses and \dref{fp-dimension}, so the squared inequality
+gives the claimed inequality.
+\qedstep{2}
+\pf By $\langle2\rangle1$, the two terms indexed by $\funit$
+and $y$ are distinct. By \dref{nonnegative-element}, each
+$m_w\ge0$. Use the triangle inequality, $\langle2\rangle2$,
+and $\langle1\rangle2$ on the other terms:
+\[
+  \abs{\chi(X)}
+  \le\abs{m_{\funit}+m_y\chi_y}
+     +\sum_{w\notin\{\funit,y\}}m_w\abs{\chi_w}
+  <m_{\funit}+m_y d_y+\sum_{w\notin\{\funit,y\}}m_wd_w
+  =d(X).
+\]
+If all coordinates are at least $1$, they satisfy the coordinate
+hypotheses.
+
+\step{1}{4} There are $K,\delta$ as in \texttt{number\_field}.
+\pf Let $S=\{d_x:x\in\Irr\}\subseteq\CC$ and let $K$ be the
+subfield generated by $S$ over $\QQ$. The set $S$ is finite
+by \dref{fusion-ring}. By $\langle1\rangle1$, every member is
+a root of a monic integer polynomial, whose rational image is a
+monic rational polynomial with the same root. Then
+\tref{mathlib-finite-adjoin} makes $K$ finite-dimensional over $\QQ$.
+For each $X\in R$, the basis expansion and additivity
+express $d(X)$ as an integer linear combination of the $d_x$, so
+$d(X)\in K$. Let $\delta$ be the map taking the value $d(X)$ in
+$K$. Compatibility with inclusion and the ring homomorphism
+property of the complex-valued $d$ give the ring homomorphism
+identities for $\delta$ by injectivity of inclusion.
+
+\step{1}{5} Every complex polynomial of positive degree splits over
+$\CC$, so $\CC$ is algebraically closed.
+\step{2}{1} Every complex polynomial $q$ of positive degree has
+a point $b\in\CC$ minimizing $\abs{q}$ globally.
+\pf Let $n$ be the degree and $q_j$ the coefficient at degree $j$.
+For $\abs{z}\ge1$, the triangle inequality gives
+\[
+  \abs{q(z)}\ge
+  \abs{q_n}\abs{z}^{n}-\left(\sum_{j<n}\abs{q_j}\right)\abs{z}^{n-1}.
+\]
+This bound tends to infinity since $n\ge1$ and $\abs{q_n}>0$.
+Choose a closed square centered at zero with
+$\abs{q(z)}>\abs{q(0)}$ outside it. Let $m$ be the infimum of
+$\abs{q}$ on the square, and choose points there with
+$\abs{q}$ values tending to $m$. Repeatedly subdivide the square
+into four closed squares and retain one containing infinitely
+many sequence indices. Choose a subsequence by taking increasing
+indices in these nested squares. Their diameters tend to zero,
+so the subsequence is Cauchy. Completeness and closedness give
+a limit $b$ in the original square, and continuity gives
+$\abs{q(b)}=m$. Outside the square $\abs{q(z)}>\abs{q(0)}\ge m$.
+\step{2}{2} For any $q$ and $b$ from $\langle2\rangle1$, $q(b)=0$.
+\pf If $q(b)\ne0$, let $k\ge1$ be the first positive exponent with
+nonzero coefficient $c$ in $q(b+T)/q(b)$. Such an exponent exists
+since the degree is positive. Let $u$ be a unit complex number
+with $cu^k=-\abs{c}$, obtained by dividing the argument of
+$-\abs{c}/c$ by $k$. For $0<t\le1$, the terms above degree $k$ in
+$q(b+tu)/q(b)$ have total modulus at most $Bt^{k+1}$, where $B$
+is the sum of the moduli of their coefficients. Choose $t>0$
+with $t\le1$, $\abs{c}t^k<1$ and $Bt<\abs{c}$. Then
+\[
+  \abs{q(b+tu)/q(b)}\le 1-\abs{c}t^k+Bt^{k+1}<1,
+\]
+contradicting minimality at $b$.
+\qedstep{2}
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$, any positive
+degree polynomial $q$ has a root $b$. Since each $T^j-b^j$
+is divisible by $T-b$, the difference $q(T)-q(b)=q(T)$ is
+also divisible by $T-b$. Induct on the degree of the remaining
+polynomial, with constants already split.
+
+\step{1}{6} If some $d_x$ is not an integer, $K,\delta$ from
+$\langle1\rangle4$ admit a unital ring homomorphism
+$\phi\colon K\to\CC$ with $\phi(\delta(\bas{x}))\ne d_x$.
+\par Fix such an $x$ and let $a=\delta(\bas{x})$.
+\step{2}{1} $a$ lies outside the image of $\QQ$ in $K$.
+\pf If $a$ were the image of $q\in\QQ$, then $d_x$ would be
+the complex image of $q$ by $\langle1\rangle4$. The monic integer
+polynomial for $d_x$ in $\langle1\rangle1$ would vanish at $q$
+by injectivity of $\QQ\to\CC$, making $q$ integral over
+$\ZZ$. By \tref{mathlib-integrally-closed}, $q$ would be an
+integer, contrary to the hypothesis on $d_x$.
+\step{2}{2} The minimal polynomial of $a$ over $\QQ$ is
+irreducible and has at least two distinct roots in $\CC$.
+\pf Let $p$ be this minimal polynomial. The monic integer
+polynomial from $\langle1\rangle1$ maps to a monic rational
+polynomial vanishing at $a$ by injectivity of $K\to\CC$ and
+$\langle1\rangle4$. Thus $p$ is a monic annihilating polynomial of
+least degree, which is positive since a nonzero constant cannot
+vanish. A factorization into two positive-degree polynomials
+would give a factor vanishing at $a$ in the field $K$. Dividing
+that factor by its leading coefficient would give a monic
+annihilating polynomial of smaller degree. Hence $p$ is
+irreducible. Its degree is not $1$ by
+\tref{mathlib-minpoly-degree-one} and $\langle2\rangle1$.
+By \tref{mathlib-separable-roots-count}, $p$ is separable in
+characteristic zero. By $\langle1\rangle5$ it splits in $\CC$,
+so the same truth gives $\deg p\ge2$ distinct complex roots.
+\qedstep{2}
+\pf The value $d_x$ is one of these roots because it is the image
+of $a$ under inclusion by $\langle1\rangle4$. Choose a different
+root by $\langle2\rangle2$. By
+\tref{mathlib-embeddings-realise-conjugates}, applied to the
+number field from $\langle1\rangle4$ and the algebraically
+closed field from $\langle1\rangle5$, this root is $\phi(a)$ for
+a unital ring homomorphism $\phi\colon K\to\CC$.
+The composite $\phi\circ\delta$ is a unital ring homomorphism
+differing from the complex-valued $d$ at $\bas{x}$.
+
+\qedstep{1}
+\pf The five outputs follow from $\langle1\rangle1$ through
+$\langle1\rangle4$ and $\langle1\rangle6$.
+\end{proof}

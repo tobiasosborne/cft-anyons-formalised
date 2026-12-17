@@ -1,0 +1,91 @@
+\modulehead{fpdim-unique}{A nonnegative character of a fusion ring is its unique Frobenius--Perron dimension}
+\begin{statement}
+Let $R$ be a fusion ring as in \dref{fusion-ring}.
+\par\texttt{nonneg\_pos}. Every unital ring homomorphism
+$\chi\colon R\to\RR$ with $\chi(\bas{x})\ge0$ for every $x\in\Irr$
+has $\chi(\bas{x})>0$ for every $x\in\Irr$, so it is a
+Frobenius--Perron dimension as in \dref{fp-dimension}.
+\par\texttt{unique}. Any two Frobenius--Perron dimensions
+$d,d'\colon R\to\RR$ are equal.
+\par\texttt{dual}. For every Frobenius--Perron dimension $d$ and
+every $x\in\Irr$, $d_{\dual{x}}=d_x$.
+\par\texttt{ge\_one}. For every Frobenius--Perron dimension $d$ and
+every $x\in\Irr$, $d_x\ge1$.
+\end{statement}
+\begin{proof}
+\step{1}{1} If $\chi\colon R\to\RR$ is a unital ring homomorphism
+nonnegative on every basis element, then for every $x\in\Irr$,
+$\chi(\bas{x})\chi(\bas{\dual{x}})\ge1$ and $\chi(\bas{x})>0$.
+\pf Apply $\chi$ to the basis expansion of
+$\bas{x}\bas{\dual{x}}$ from \dref{fusion-coefficient}. By the unit
+coefficient axiom in \dref{fusion-ring}, the term with $w=\funit$
+is $1\cdot\chi(1)=1$. All other terms are nonnegative. The positive
+product of the two nonnegative character values forces each to be
+positive. By \dref{fp-dimension}, $\chi$ is a Frobenius--Perron
+dimension.
+
+\step{1}{2} Any two Frobenius--Perron dimensions $d,d'$ are equal.
+\par Let $S=\sum_{x\in\Irr}\bas{x}$, let $d'_w=d'(\bas{w})$,
+and for $z,w\in\Irr$ let $a_w(z)$ be the coefficient of $\bas{w}$
+in $S\bas{z}$.
+\step{2}{1} For all $z,w\in\Irr$, $a_w(z)>0$.
+\pf By \dref{fusion-coefficient} and
+{\catcode95=12\relax\mref{fusion-ring-duality.frobenius_right}},
+\[
+  a_w(z)=\sum_{x\in\Irr}\fus{x}{z}{w}
+        =\sum_{x\in\Irr}\fus{w}{\dual{z}}{x}.
+\]
+If this sum were zero, all the nonnegative coefficients of
+$\bas{w}\bas{\dual{z}}$ would vanish. Then
+$d_w d_{\dual{z}}=d(0)=0$, contrary to \dref{fp-dimension}.
+
+\step{2}{2} For any ordered pair $d,d'$ of Frobenius--Perron
+dimensions, $d'(S)\ge d(S)$.
+\pf Let $c=\min_{x\in\Irr}d'_x/d_x$ and choose a label $z$
+attaining it. By \dref{fusion-ring} and \dref{fp-dimension},
+the label set is finite and contains $\funit$ and each ratio is
+positive. Hence $d'_z=cd_z>0$ and $d'_w\ge cd_w$ for every $w$.
+Evaluating the basis expansion of $S\bas{z}$ by $d'$ and $d$,
+and using $\langle2\rangle1$, gives
+\[
+  d'(S)cd_z=\sum_{w\in\Irr}a_w(z)d'_w
+  \ge c\sum_{w\in\Irr}a_w(z)d_w=cd(S)d_z.
+\]
+Divide by $cd_z>0$.
+
+\step{2}{3} For the pair $d,d'$ from $\langle1\rangle2$,
+$d'(S)=d(S)$ and $d'_w=d_w$ for all $w\in\Irr$.
+\pf Apply $\langle2\rangle2$ to $(d,d')$ and $(d',d)$ to get
+$d'(S)=d(S)$. Take $c,z$ as in the proof of $\langle2\rangle2$
+for $(d,d')$. Its displayed inequality is now an equality, so
+$\sum_w a_w(z)(d'_w-cd_w)=0$.
+The terms are nonnegative, and the term indexed by $w$ is positive
+if $d'_w>cd_w$ by $\langle2\rangle1$. Thus $d'_w=cd_w$ for all $w$.
+At $w=\funit$, unitality and \dref{fusion-ring} give $1=c\cdot1$.
+
+\qedstep{2}
+\pf The two homomorphisms agree on the basis by $\langle2\rangle3$.
+They therefore agree on every element by additivity and
+\dref{fusion-ring}.
+
+\step{1}{3} For every Frobenius--Perron dimension $d$ and every
+$x\in\Irr$, $d_{\dual{x}}=d_x$.
+\pf Let $d'\colon R\to\RR$ send $X$ to $d(\dual{X})$. This is
+additive by \dref{fusion-dual-map}, unital by
+{\catcode95=12\relax\mref{fusion-ring-duality.dual_anti}}, and multiplicative because
+the same input gives
+$d'(XY)=d(\dual{Y})d(\dual{X})=d(\dual{X})d(\dual{Y})$
+in the commutative field $\RR$.
+By \dref{fusion-dual-map} its basis value at $x$ is
+$d_{\dual{x}}>0$, so $\langle1\rangle2$ gives $d'=d$.
+
+\step{1}{4} For every Frobenius--Perron dimension $d$ and every
+$x\in\Irr$, $d_x\ge1$.
+\pf By $\langle1\rangle1$ applied to $d$ and by $\langle1\rangle3$,
+$d_x^2=d_x d_{\dual{x}}\ge1$. Since $d_x>0$ by \dref{fp-dimension},
+multiplying $0<d_x<1$ by $d_x$ would give $d_x^2<d_x<1$.
+
+\qedstep{1}
+\pf The four outputs are $\langle1\rangle1$ through
+$\langle1\rangle4$.
+\end{proof}
