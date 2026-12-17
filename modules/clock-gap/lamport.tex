@@ -1,0 +1,160 @@
+\modulehead{clock-gap}{Kernel and gap of a clock: a path between two insertions with an optional branch of shrinking spaces}
+\begin{statement}
+Let $F,M,G$ be finite-dimensional complex inner product spaces,
+$i\colon F\to M$ and $j\colon G\to M$ isometries, $0<\delta\le1$,
+$n\ge1$, $m\ge0$, and $X_1\supseteq\dots\supseteq X_m$ subspaces of $F$.
+For $x=(f,u_1,\dots,u_n,g,w_1,\dots,w_m)$ with $f\in F$, $u_y\in M$,
+$g\in G$ and $w_k\in X_k$, let
+\[
+\begin{aligned}
+ E(x)={}&\norm{u_1-\delta\,if}^2+\sum_{y=1}^{n-1}\norm{u_{y+1}-u_y}^2
+         +\norm{u_n-jg}^2 \\
+       &+\norm{w_1-\delta f}^2+\sum_{k=1}^{m-1}\norm{w_{k+1}-w_k}^2,
+\end{aligned}
+\]
+omitting the last two terms if $m=0$. Let $D=X_m$ if $m>0$ and $D=F$
+if $m=0$.
+
+\textbf{kernel.} $E(x)=0$ if and only if $f\in D$, $jg=\delta\,if$,
+$u_y=\delta\,if$ for all $y$ and $w_k=\delta f$ for all $k$.
+
+\textbf{norm.} If $E(x)=0$, then
+$\norm{x}^2=(1+(n+m+1)\delta^2)\norm{f}^2$, where
+$\norm{x}^2=\norm{f}^2+\sum_y\norm{u_y}^2+\norm{g}^2+\sum_k\norm{w_k}^2$.
+Each entry $u_y$, $g$ and $w_k$ has norm $\delta\norm{f}$.
+
+\textbf{gap.} Let $\sigma>0$ be such that for every $f\in F$, $g\in G$
+there are $f'\in F$, $g'\in G$ with $if'=jg'$ and
+$\sigma^2(\norm{f-f'}^2+\norm{g-g'}^2)\le\norm{if-jg}^2$.
+The smallest positive singular value of $(f,g)\mapsto if-jg$, when
+there is one, satisfies this hypothesis.
+Assume $i\,\projon{D}f\in\ran{j}$ whenever $if\in\ran{j}$.
+For every $x$ there is $x_0$ with $E(x_0)=0$ and
+\[
+ E(x)\ge\frac{\delta^2\sigma^2}{8(1+\sigma)^2(n+m+1)^2}
+             \norm{x-x_0}^2.
+\]
+The positive operator with quadratic form $E$ is at least this constant
+on the orthogonal complement of its kernel.
+\end{statement}
+\begin{proof}
+\step{1}{1} If $E(x)=0$, then $jg=\delta\,if$, all $u_y=\delta\,if$,
+and all $w_k=\delta f$.
+\pf Every summand of $E(x)$ is nonnegative, so each norm in it is zero.
+The first equality on the main path gives $u_1=\delta\,if$ and induction
+using $u_{y+1}=u_y$ gives the rest. The last edge gives $jg=u_n$.
+For $n=1$ the induction has only the base case. If $m>0$, start with
+$w_1=\delta f$ and induct using $w_{k+1}=w_k$. If $m=0$, there are no $w_k$.
+
+\step{1}{2} Under $E(x)=0$ we have $f\in D$, and the conditions of
+\textbf{kernel} imply $E(x)=0$.
+\pf For $m>0$, $\langle1\rangle1$ gives $\delta f=w_m\in X_m=D$,
+so multiplication by $\delta^{-1}$ gives $f\in D$. For $m=0$, $D=F$.
+For the converse, substitute the entry equalities in every summand.
+By the nesting, $f\in D$ is equivalent to $f\in X_k$ for every $k$,
+also when there are no $k$.
+
+\step{1}{3} The output \textbf{norm} holds.
+\pf By $\langle1\rangle1$, all the $u_y$ and $w_k$ have norm
+$\delta\norm{f}$, and $\norm{g}=\norm{jg}=\norm{\delta\,if}
+=\delta\norm{f}$ by \dref{isometry}. There are $n+m+1$ such entries.
+
+Let $L=n+m+1$, $e=\sqrt{E(x)}$, $a=\sqrt L\,e$, and $r=1/\sigma$.
+
+\step{1}{4} The endpoints of any segment of $\ell$ edges in either path
+are at distance at most $\sqrt\ell\,e$.
+\pf Telescope the edge differences and apply the triangle inequality.
+For the edge norms $b_1,\ldots,b_\ell$, the inequality
+$\sum_{p,q=1}^{\ell}(b_p-b_q)^2\ge0$ expands to
+$(\sum_p b_p)^2\le\ell\sum_p b_p^2$. By the definition of $E(x)$ the sum
+of squares is at most $E(x)$. Take nonnegative square roots.
+
+\step{1}{5} $\norm{\delta\,if-jg}\le \sqrt{n+1}\,e$,
+$\norm{u_y-\delta\,if}\le a$ for each $y$, and
+$\norm{w_k-\delta f}\le a$ for each $k$.
+\pf The segments from $\delta\,if$ to $jg$ and $u_y$ have $n+1$ and
+$y$ edges respectively. The segment from $\delta f$ to $w_k$ has $k$
+edges when it exists. Apply $\langle1\rangle4$ and use $y,k\le L$.
+
+\step{1}{6} There are $h\in F$, $h'\in G$ with $ih=jh'$ and
+$\norm{\delta f-h}\le ra$, $\norm{g-h'}\le ra$.
+\pf Apply the comparison hypothesis to $(\delta f,g)$ using linearity
+of $i$. By $\langle1\rangle5$ and $n+1\le L$, the squared residual
+is at most $a^2$. Each nonnegative summand in the comparison is then
+at most $a^2/\sigma^2$ after division by $\sigma^2$.
+
+\step{1}{7} Let $h_1=\projon{D}h$. Then $h_1\in D$ and
+$\norm{h-h_1}\le(r+1)a$.
+\pf If $m=0$, projection onto $F$ is the identity by
+\dref{projection-onto-subspace}. If $m>0$, $w_m\in D$ and
+$h-h_1$ is orthogonal to $h_1-w_m$ by the same definition.
+Expanding the squared norm of their sum gives
+$\norm{h-h_1}^2\le\norm{h-w_m}^2$. The triangle inequality and
+$\langle1\rangle5$, $\langle1\rangle6$ give
+$\norm{h-w_m}\le\norm{h-\delta f}+\norm{\delta f-w_m}\le(r+1)a$.
+
+\step{1}{8} There is $g_0\in G$ with $jg_0=ih_1$ and
+$\norm{h'-g_0}=\norm{h-h_1}$.
+\pf Use projection compatibility and $ih=jh'$ from $\langle1\rangle6$.
+Then $j(h'-g_0)=i(h-h_1)$, so \dref{isometry} gives the equality of norms.
+
+\step{1}{9} The tuple $x_0$ with entries $f_0=\delta^{-1}h_1$,
+$u_{0,y}=ih_1$, $g_0$ from $\langle1\rangle8$, and $w_{0,k}=h_1$ has
+$E(x_0)=0$.
+\pf $h_1\in D$ by $\langle1\rangle7$ and $D\subseteq X_k$ for every
+existing $k$. Hence the tuple has the required entry spaces and $f_0\in D$.
+As $\delta f_0=h_1$ and $jg_0=ih_1$, apply $\langle1\rangle2$.
+
+\step{1}{10} $\norm{\delta f-h_1}\le(2r+1)a$ and
+$\norm{g-g_0}\le(2r+1)a$.
+\pf Insert $h$ and $h'$ respectively in the differences and apply the
+triangle inequality with $\langle1\rangle6$, $\langle1\rangle7$
+and $\langle1\rangle8$.
+
+\step{1}{11} Every entry of $x-x_0$ has norm at most
+$\delta^{-1}(2r+2)a$.
+\pf For the $f$ entry, use $\norm{f-f_0}=\delta^{-1}\norm{\delta f-h_1}$
+and $\langle1\rangle10$. For each $u_y$, insert $\delta\,if$ and use
+$\langle1\rangle5$, linearity and norm preservation of $i$, and
+$\langle1\rangle10$ to get $(2r+2)a$. For each $w_k$, insert $\delta f$
+and use $\langle1\rangle5$ and $\langle1\rangle10$ to get the same bound.
+For $g$, use $\langle1\rangle10$. In all cases $\delta^{-1}\ge1$.
+
+\step{1}{12} $\norm{x-x_0}^2\le 8\delta^{-2}(1+r)^2 L^2 E(x)$.
+\pf By $\langle1\rangle11$ the squared distance is at most
+$(L+1)\delta^{-2}(2r+2)^2a^2$. Use $L+1\le2L$, $a^2=L E(x)$
+and $(2r+2)^2=4(1+r)^2$.
+
+\step{1}{13} On the orthogonal complement of the form's kernel, the
+bound of $\langle1\rangle12$ holds with $\norm{x}^2$ in place of
+$\norm{x-x_0}^2$.
+\pf Let $A$ send a tuple to the list of differences in the squares of
+$E$. The positive form operator is $\adj{A}A$ because
+$\ip{x}{\adj{A}Ax}=\norm{Ax}^2=E(x)$. If $Ax=0$ then
+$\adj{A}Ax=0$, and if $\adj{A}Ax=0$ then $E(x)=0$ by the displayed
+identity. By $\langle1\rangle9$ we have $x_0$ in this kernel. For $x$
+orthogonal to it, expanding the squared norm gives
+$\norm{x-x_0}^2=\norm{x}^2+\norm{x_0}^2\ge\norm{x}^2$.
+
+\step{1}{14} The comparison hypothesis holds for the least positive
+singular value when it exists, and for every $\sigma>0$ when the
+comparison map is zero.
+\pf Let $T(f,g)=if-jg$. Take $(f',g')$ to be the projection of
+$(f,g)$ onto $\ker T$ by \dref{projection-onto-subspace}. For an orthonormal right
+singular basis $(v_\ell)$ with singular values $(s_\ell)$ the defining
+relations $\adj{T}T v_\ell=s_\ell^2v_\ell$ give
+$\ip{T v_p}{T v_q}=s_q^2\ip{v_p}{v_q}$. Thus $\ker T$ is spanned by the
+basis vectors with singular value zero, whose coordinates the projection
+keeps. The squared norm of the difference sums the squared moduli of the
+positive singular coordinates. The equality for $\ip{T v_p}{T v_q}$
+gives those same terms weighted by $s_\ell^2\ge\sigma^2$ in
+$\norm{T(f,g)}^2$. For $T=0$, take $(f',g')=(f,g)$.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle1$--$\langle1\rangle2$ give
+\textbf{kernel} and $\langle1\rangle3$ gives \textbf{norm}.
+For \textbf{gap}, use $\langle1\rangle9$ and multiply
+$\langle1\rangle12$ by $\delta^2\sigma^2/(8(1+\sigma)^2L^2)$
+using $r=1/\sigma$. The two supplementary statements follow from
+$\langle1\rangle13$ and $\langle1\rangle14$.
+\end{proof}

@@ -1,0 +1,54 @@
+id = "ratio-bank-kernel"
+title = "The line kernel is a Fourier integral of three compact windows"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W43"]
+source_files = ["research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.RatioBankKernel"
+prover = ""
+reviewer = ""
+notes = '''Item 2 of the first part of Theorem W43, for any symmetric transition that is measurable (the source's is
+smooth); continuity is not needed for the formula. The windows are \dref{bank-windows}. The formulas were
+checked numerically against the twist integral at six ratios to 3e-12.'''
+
+[[input]]
+kind = "module"
+name = "blocks"
+ref = "ratio-bank-unitary.blocks"
+type = "the plane-wave matrix of d.map α is a direct sum of 1s and 2×2 blocks"
+
+[[input]]
+kind = "module"
+name = "quasi_periodic"
+ref = "plane-waves.quasi_periodic"
+type = "planeWave n (j + n) = planeWave n j"
+
+[[input]]
+kind = "module"
+name = "onb"
+ref = "plane-waves.onb"
+type = "(planeWave n (j₀ + k))_{k : Fin n} is an orthonormal basis of EuclideanSpace ℂ (Fin n)"
+
+[[input]]
+kind = "definition"
+ref = "line-kernel"
+
+[[input]]
+kind = "definition"
+ref = "bank-windows"
+
+[[output]]
+name = "coarse"
+type = '''(hG : Measurable G) (y x : ℤ) : lineKernel d y (site of coarse slot x) = (1/√(NM)) * ∫ j, (W₊ j * exp (2πi (j+D) y / M) + W₋ j * exp (2πi (j-D) y / M)) * exp (-2πi j x / N)'''
+statement = '''Let $G$ be measurable. For $y\in\ZZ$ and a coarse slot $x\in\ZZ$ at site $z$,
+$$\Kl{y}{z}=\frac1{\sqrt{NM}}\int_{\RR}\Big(W_+(j)\ee^{2\pi\ii(j+D)y/M}+W_-(j)\ee^{2\pi\ii(j-D)y/M}\Big)\ee^{-2\pi\ii jx/N}\,dj .$$'''
+lean = "CftAnyons.RatioBank.lineKernel_coarse"
+
+[[output]]
+name = "detail"
+type = '''(hG : Measurable G) (δ : Fin 2) (y u : ℤ) : lineKernel d y (site of slot u of detail ring δ) = ((-1)^(δ*y) / √(2DM)) * ∫ q, V q * exp (2πi q (y/M - u/(2D)))'''
+statement = '''Let $G$ be measurable. For $y\in\ZZ$ and slot $u\in\ZZ$ of detail ring $\delta\in\{0,1\}$ at site $z$,
+$$\Kl{y}{z}=\frac{(-1)^{\delta y}}{\sqrt{2DM}}\int_{\RR}V(q)\,\ee^{2\pi\ii q(y/M-u/2D)}\,dq .$$'''
+lean = "CftAnyons.RatioBank.lineKernel_detail"

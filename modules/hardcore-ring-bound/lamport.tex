@@ -1,0 +1,66 @@
+\modulehead{hardcore-ring-bound}{Lower bound for hard-core hopping of $k$ particles on a ring}
+\begin{statement}
+(bound) Let $n\ge2$, $k\in\NN$, and let $\psi_A\in\CC$ for every $A\subseteq\upto{n}$ with $\card{A}=k$.
+Summing over these sets and over the hard-core moves of \dref{hardcore-move},
+\[
+  2k\sum_A\abs{\psi_A}^2-2\RePart\sum_{(A,a)}\conj{\psi_{A^a}}\psi_A
+  \ge \frac{4k(k^2-1)}{3n^2}\sum_A\abs{\psi_A}^2.
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} The bound holds if $k=0$, $k>n$, $k=n$, or $k=1$.
+\step{2}{1} Both sides are zero if $k=0$ or $k>n$.
+\pf For $k=0$ the only configuration is empty and $a\in A$ is impossible. If $k>n$, there are no configurations, hence no moves, by \dref{hardcore-move}.
+\step{2}{2} For $k=n$ the left coefficient of $\abs{\psi_{\upto{n}}}^2$ is $2n$ and the right coefficient is at most $4n/3$.
+\pf Every site is occupied, so no move satisfies \dref{hardcore-move}. The right coefficient is $(4n/3)(1-1/n^2)$.
+\step{2}{3} For $k=1$ the left side equals $\sum_{a\in\upto{n}}\abs{\psi_{\{a^+\}}-\psi_{\{a\}}}^2$ and the right side is zero.
+\pf By \dref{hardcore-move} there is one move from each singleton to its successor, since $n\ge2$. Expand the squares and use that $a\mapsto a^+$ permutes the sites. For $n=2$ the two moves give two copies of $\abs{\psi_{\{1\}}-\psi_{\{0\}}}^2$.
+\qedstep{2} \pf Apply $\langle2\rangle1$--$\langle2\rangle3$, using nonnegativity of squared moduli. These cases cover all $k$ when $n=2$.
+
+\step{1}{2} Assume $2\le k<n$. Let $\gamma=(-1)^{k-1}$, $T=\tsh{\gamma}$ and $D=2\cdot\one-T-\adj{T}$. Let $b=(\sv{a})_{a\in\upto{n}}$ be the site basis, let $u_A=\wb{b}{A}$, and let $x=\sum_A\psi_Au_A$. Then $(u_A)_A$ is an orthonormal basis and $\norm{x}^2=\sum_A\abs{\psi_A}^2$.
+\pf Apply \mref{exterior-inner.onb} to the site basis in $\Cn{n}$, then expand the inner product in that basis.
+
+\step{1}{3} For every $A$, $\dG{k}{T}u_A=\sum_{a:\,(A,a)\text{ is a move}}u_{A^a}$.
+\pf By \dref{twisted-shift} write $T=\sum_a c_a\sv{a^+}\adj{\sv{a}}$, where $c_{n-1}=\gamma$ and $c_a=1$ elsewhere. Linearity from \dref{dgamma} and \mref{fock-dgamma.hop} make a term vanish if $a\notin A$ or $a^+\in A$. For a move with $a<n-1$ there are no sites strictly between $a$ and $a^+$, so the coefficient is $1$. For a move with $a=n-1$, the target site $0$ is empty and the other $k-1$ occupied sites all lie strictly between $0$ and $n-1$. The coefficient is $\gamma(-1)^{k-1}=1$.
+
+\step{1}{4} For every $B$, $\dG{k}{\adj{T}}u_B=\sum_{(A,a):\,A^a=B}u_A$.
+\pf The adjoint of the site expansion in $\langle1\rangle3$ is $\sum_a\conj{c_a}\sv{a}\adj{\sv{a^+}}$. By \mref{fock-dgamma.hop} its term on $u_B$ survives exactly when $a^+\in B$ and $a\notin B$. Then $A=(B\setminus\{a^+\})\cup\{a\}$ gives the unique move with site $a$ and target $B$ by \dref{hardcore-move}. The coefficient is $1$ for $a<n-1$ and $\conj{\gamma}(-1)^{k-1}=1$ for $a=n-1$, by the same strict interval counts for $B$.
+
+\step{1}{5} The left side of (bound) equals $\RePart\ip{x}{\dG{k}{D}x}$.
+\pf The replacement formula in \dref{dgamma} gives $\dG{k}{2\cdot\one}u_A=2ku_A$. By $\langle1\rangle2$--$\langle1\rangle4$ the two hopping inner products are $\sum_{(A,a)}\conj{\psi_{A^a}}\psi_A$ and its complex conjugate.
+
+\step{1}{6} Let $\alpha=0$ if $k$ is odd and $\alpha=1/2$ if $k$ is even. For $r\in\upto{n}$ let $j_r=r-\lfloor n/2\rfloor+\alpha$ and $w_r=\pw{n}{j_r}$. The $(w_r)_r$ form an orthonormal basis, and for every $r$,
+\[
+  \abs{j_r}\le n/2,\qquad
+  \ee^{-2\pi\ii j_r}=\gamma,\qquad
+  Dw_r=4\sin^2(\pi j_r/n)w_r.
+\]
+\pf Use \mref{plane-waves.onb} with initial label $-\lfloor n/2\rfloor+\alpha$. For $n=2h$ the labels run from $-h+\alpha$ to $h-1+\alpha$, and for $n=2h+1$ they run from $-h+\alpha$ to $h+\alpha$. Integer shifts leave $\ee^{-2\pi\ii\alpha}$ unchanged and this phase equals $\gamma$ in the two parity cases. Apply \mref{plane-waves.laplacian_eigen}, cancelling the nonzero factor $n^2$.
+
+\step{1}{7} For each $R\in\Sub{k}{\upto{n}}$ let $f_R=\wb{w}{R}$ and $\lambda_R=\sum_{r\in R}4\sin^2(\pi j_r/n)$. Then $(f_R)_R$ is an orthonormal basis and $\dG{k}{D}f_R=\lambda_R f_R$.
+\pf Orthonormality and spanning follow from \mref{exterior-inner.onb} and $\langle1\rangle6$. Apply \dref{dgamma} to each ordered wedge. In the summand replacing $w_r$ by $Dw_r$, multilinearity and $\langle1\rangle6$ give the scalar $4\sin^2(\pi j_r/n)$ times the original wedge.
+
+\step{1}{8} For every $r\in\upto{n}$, $4\sin^2(\pi j_r/n)\ge 16j_r^2/n^2$.
+\step{2}{1} Let $h=\pi/(2n)$, $s_m=\sin(mh)$ for $0\le m\le n$ and $d_i=s_i-s_{i-1}$ for $1\le i\le n$. Then $d_i\ge d_j$ whenever $1\le i\le j\le n$.
+\pf For $1\le i<n$, the sine addition formulas give $d_i-d_{i+1}=2(1-\cos h)s_i\ge0$, since $ih\in[0,\pi/2]$. Transitivity gives the claim.
+\step{2}{2} For every integer $0\le m\le n$, $s_m\ge m/n$.
+\pf The sum of $d_i-d_j$ over $1\le i\le m<j\le n$ is nonnegative by $\langle2\rangle1$. Telescoping and $s_0=0$, $s_n=1$ give $(n-m)s_m-m(1-s_m)=ns_m-m$, including the two empty-sum endpoints.
+\qedstep{2} \pf By $\langle1\rangle6$, $m=2\abs{j_r}$ is an integer in $[0,n]$. Apply $\langle2\rangle2$ and square the nonnegative sides, using oddness of sine to remove the absolute value from its squared argument.
+
+\step{1}{9} For every $R\in\Sub{k}{\upto{n}}$, $\sum_{r\in R}j_r^2\ge k(k^2-1)/12$.
+\step{2}{1} Write the selected labels in increasing order as $t_0<\cdots<t_{k-1}$. Then $t_l-t_i\ge l-i$ for $0\le i<l<k$.
+\pf The labels in $\langle1\rangle6$ increase by one at each index, so each consecutive selected difference is a positive integer and the difference across $l-i$ positions is at least $l-i$.
+\step{2}{2} For arbitrary real $z_0,\dots,z_{k-1}$,
+\[
+ \sum_{i<l}(z_l-z_i)^2=k\sum_i z_i^2-\left(\sum_i z_i\right)^2 .
+\]
+\pf Double the left sum to sum over all ordered pairs, since diagonal terms vanish. Expand the square and factor the two independent sums in the mixed term.
+\step{2}{3} $\sum_{0\le i<l<k}(l-i)^2=k^2(k^2-1)/12$.
+\pf Apply $\langle2\rangle2$ to $z_i=i$ and insert $\sum_i i=k(k-1)/2$ and $\sum_i i^2=k(k-1)(2k-1)/6$. Each formula starts at zero for $k=0$ and its increment from $k$ to $k+1$ is respectively $k$ and $k^2$.
+\qedstep{2} \pf By $\langle2\rangle1$ square and sum the nonnegative differences. By $\langle2\rangle2$ for $z_i=t_i$ and by $\langle2\rangle3$, this gives $k\sum_i t_i^2\ge k^2(k^2-1)/12$. Divide by $k>0$.
+
+\step{1}{10} With $2\le k<n$, the bound holds.
+\pf By $\langle1\rangle8$ and $\langle1\rangle9$ each $\lambda_R$ in $\langle1\rangle7$ is at least $4k(k^2-1)/(3n^2)$. Expand $x=\sum_R \xi_R f_R$. The form in $\langle1\rangle5$ is $\sum_R\lambda_R\abs{\xi_R}^2$ and $\sum_R\abs{\xi_R}^2=\norm{x}^2=\sum_A\abs{\psi_A}^2$ by the orthonormal bases in $\langle1\rangle7$ and $\langle1\rangle2$.
+
+\qedstep{1} \pf $\langle1\rangle1$ and $\langle1\rangle10$ cover all $n\ge2$ and $k\in\NN$.
+\end{proof}

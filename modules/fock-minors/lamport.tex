@@ -1,0 +1,160 @@
+\modulehead{fock-minors}{Second quantisation over a commutative ring: minors, Cauchy--Binet and ordered block sums}
+
+\begin{statement}
+Let $R$ be a commutative ring. Modules are $R$-modules and maps are $R$-linear, and $\Ext{p}{E}$,
+$\Extm{p}{S}$, wedge bases and minors are those of \dref{exterior-power}, \dref{second-quantisation},
+\dref{wedge-basis} and \dref{minor} with $\CC$ replaced by $R$. Let $p\in\NN$.
+\begin{enumerate}[label=(\roman*)]
+\item (\texttt{comp}) For $S\colon E\to F$ and $T\colon F\to G$, $\Extm{p}{TS}=\Extm{p}{T}\,\Extm{p}{S}$.
+\item (\texttt{id}) $\Extm{p}{\one_E}=\one_{\Ext{p}{E}}$.
+\item (\texttt{minor}) Let $b$ and $c$ be bases of $E$ and $F$ indexed by finite linearly ordered sets
+$I$ and $K$, and let $S\colon E\to F$ have matrix $(S_{k,i})$ in these bases, $Sb_i=\sum_kS_{k,i}c_k$. For
+$J\in\Sub{p}{I}$ and $T\in\Sub{p}{K}$ the coefficient of $\wb{c}{T}$ in $\Extm{p}{S}\,\wb{b}{J}$ is
+$\minor{S}{T}{J}$. So the matrix of $\Extm{p}{S}$ in the wedge bases is the matrix of $p\times p$ minors
+of $S$. For $p=0$ both sides are $1$.
+\item (\texttt{minor\_one}) For the identity matrix $\one$ indexed by a finite linearly ordered set $I$
+and $T,J\in\Sub{p}{I}$, $\minor{\one}{T}{J}=\kron{T}{J}$.
+\item (\texttt{cauchy\_binet}) For matrices $A$ ($L\times K$) and $B$ ($K\times I$) over $R$, with finite
+linearly ordered index sets, and $U\in\Sub{p}{L}$, $J\in\Sub{p}{I}$,
+$$\minor{(AB)}{U}{J}=\sum_{T\in\Sub{p}{K}}\minor{A}{U}{T}\,\minor{B}{T}{J}.$$
+If $p>\card{K}$ the sum is empty and the left side is $0$.
+\item (\texttt{minor\_block}) Let $S_1$ be an $M_1\times N_1$ and $S_2$ an $M_2\times N_2$ matrix over
+$R$, and let $S$ be the $(M_1+M_2)\times(N_1+N_2)$ matrix with $S_1$ on rows $\upto{M_1}$ and columns
+$\upto{N_1}$, $S_2$ on rows $M_1+\upto{M_2}$ and columns $N_1+\upto{N_2}$, and zeros elsewhere. Let
+$T\in\Sub{p}{\upto{M_1+M_2}}$ and $J\in\Sub{p}{\upto{N_1+N_2}}$, and write $T=T_1\sqcup(M_1+T_2)$ with
+$T_1\subset\upto{M_1}$, $T_2\subset\upto{M_2}$, and $J=J_1\sqcup(N_1+J_2)$ likewise. Then
+$$\minor{S}{T}{J}=\begin{cases}\minor{(S_1)}{T_1}{J_1}\,\minor{(S_2)}{T_2}{J_2}&\text{if }\card{T_1}=\card{J_1},\\
+0&\text{otherwise.}\end{cases}$$
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+For $J\in\Sub{p}{I}$ let $j_0<\dots<j_{p-1}$ be its increasing listing, and similarly $t_0<\dots<t_{p-1}$
+for $T$ and $u_0<\dots<u_{p-1}$ for $U$. For $y\colon\upto{p}\to F$ write
+$\wedge y=y_0\wedge\cdots\wedge y_{p-1}$.
+
+\step{1}{1} \texttt{comp} holds.
+\pf Both sides are linear maps $\Ext{p}{E}\to\Ext{p}{G}$. On a product, by \dref{second-quantisation}
+three times,
+$\Extm{p}{T}\,\Extm{p}{S}(\wedge x)=\Extm{p}{T}(Sx_0\wedge\cdots\wedge Sx_{p-1})
+=TSx_0\wedge\cdots\wedge TSx_{p-1}=\Extm{p}{TS}(\wedge x)$. The products span $\Ext{p}{E}$
+\dref{exterior-power}, and linear maps that agree on a spanning set are equal. (Lean:
+\texttt{exteriorPower.map\_comp}.)
+
+\step{1}{2} \texttt{id} holds.
+\pf $\Extm{p}{\one_E}(\wedge x)=\wedge x$ by \dref{second-quantisation}, and the products span
+\dref{exterior-power}. (Lean: \texttt{exteriorPower.map\_id}.)
+
+\step{1}{3} \texttt{minor\_one} holds: for $T,J\in\Sub{p}{I}$, $\minor{\one}{T}{J}=\kron{T}{J}$.
+\pf
+\step{2}{1} The $(r,s)$ entry of the matrix in \dref{minor} is $\one_{t_r,j_s}$, which is $1$ if
+$t_r=j_s$ and $0$ otherwise.
+\pf \dref{minor} and the definition of the identity matrix.
+\step{2}{2} If $T=J$ the determinant is $1$.
+\pf Then $t_r=j_r$ for all $r$, and $r\mapsto t_r$ is injective, so the entry is $1$ exactly when $r=s$.
+The matrix is the identity matrix of $\upto{p}$ (empty when $p=0$), with determinant $1$.
+\step{2}{3} If $T\ne J$ the determinant is $0$.
+\pf $\card{T}=\card{J}=p$, so some element $t_r$ of $T$ is not in $J$. Then row $r$ is zero by
+$\langle2\rangle1$, since every $j_s\in J$. A matrix with a zero row has determinant $0$.
+\qedstep{2} \pf $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{4} Let $c=(c_k)_{k\in K}$ be a basis of $F$, let $c'_k\colon F\to R$ be its coordinate
+functionals, and let $T\in\Sub{p}{K}$. The coefficient of $\wb{c}{T}$ in the expansion of $v\in\Ext{p}{F}$
+in the wedge basis of $c$ is $\varphi_T(v)$, where $\varphi_T\colon\Ext{p}{F}\to R$ is the linear
+functional with $\varphi_T(\wedge y)=\det\big(c'_{t_r}(y_s)\big)_{r,s\in\upto{p}}$ for every
+$y\colon\upto{p}\to F$.
+\pf
+\step{2}{1} The map $y\mapsto\det(c'_{t_r}(y_s))_{r,s}$ is multilinear and alternating.
+\pf Column $s$ depends linearly on $y_s$ and not on the other $y_{s'}$, and the determinant is linear in
+each column. If $y_s=y_{s'}$ with $s\ne s'$, two columns agree and the determinant is $0$.
+\step{2}{2} The functional $\varphi_T$ exists and is unique.
+\pf $\langle2\rangle1$ and the universal property in \dref{exterior-power}.
+\step{2}{3} $\varphi_T(\wb{c}{U})=\kron{T}{U}$ for every $U\in\Sub{p}{K}$.
+\pf $\wb{c}{U}=\wedge(c_{u_0},\dots,c_{u_{p-1}})$ \dref{wedge-basis} and
+$c'_{t_r}(c_{u_s})=\one_{t_r,u_s}$, so by $\langle2\rangle2$ the value is $\minor{\one}{T}{U}$, which is
+$\kron{T}{U}$ by $\langle1\rangle3$.
+\step{2}{4} The functional sending $v$ to its coefficient of $\wb{c}{T}$ equals $\varphi_T$.
+\pf Both are linear on $\Ext{p}{F}$ and take the value $\kron{T}{U}$ at $\wb{c}{U}$
+($\langle2\rangle3$), and the $\wb{c}{U}$ form a basis \dref{wedge-basis}.
+\qedstep{2} \pf $\langle2\rangle2$ and $\langle2\rangle4$. (Lean: \texttt{exteriorPower.basis\_repr\_apply}
+and $\iota$\texttt{MultiDual\_apply\_}$\iota$\texttt{Multi}, which writes the transposed matrix; use
+\texttt{Matrix.det\_transpose}.)
+
+\step{1}{5} \texttt{minor} holds.
+\pf By \dref{wedge-basis} and \dref{second-quantisation},
+$\Extm{p}{S}\,\wb{b}{J}=Sb_{j_0}\wedge\cdots\wedge Sb_{j_{p-1}}$. By $\langle1\rangle4$ its coefficient of
+$\wb{c}{T}$ is $\det(c'_{t_r}(Sb_{j_s}))_{r,s}$. Since $Sb_i=\sum_kS_{k,i}c_k$, $c'_k(Sb_i)=S_{k,i}$, so
+this is $\det(S_{t_r,j_s})_{r,s}=\minor{S}{T}{J}$ \dref{minor}. For $p=0$, $T=J=\emptyset$, both
+$\wb{b}{J}$ and $\wb{c}{T}$ are $1\in R=\Ext{0}{E}=\Ext{0}{F}$, $\Extm{0}{S}1=1$, and the empty minor
+is $1$.
+
+\step{1}{6} \texttt{cauchy\_binet} holds.
+\pf For a finite set $X$ let $R^X$ be the module of functions $X\to R$. Let $g$, $h$ and $q$ be the
+standard bases of $R^I$, $R^K$ and $R^L$. For an $X\times Y$ matrix $C$ let $f_C\colon R^Y\to R^X$, $(f_Cz)_x=\sum_yC_{x,y}z_y$.
+\step{2}{1} For every $C$, the $x$-coordinate of $f_C$ applied to the standard basis vector at $y$ is
+$C_{x,y}$, so $C$ is the matrix of $f_C$ in the standard bases. Moreover $f_{AB}=f_A\circ f_B$.
+\pf The first claim is the definition of $f_C$. Also $(f_Af_Bz)_l=\sum_kA_{l,k}\sum_iB_{k,i}z_i=\sum_i(AB)_{l,i}z_i$.
+\step{2}{2} $\Extm{p}{f_B}\,\wb{g}{J}=\sum_{T\in\Sub{p}{K}}\minor{B}{T}{J}\,\wb{h}{T}$.
+\pf The $\wb{h}{T}$ form a basis of $\Ext{p}{R^K}$ with finite index set \dref{wedge-basis},
+and by $\langle2\rangle1$ and $\langle1\rangle5$ the coefficient of $\wb{h}{T}$ is
+$\minor{B}{T}{J}$. If $p>\card{K}$ then $\Sub{p}{K}$ is empty, so $\Ext{p}{R^K}=0$ and both sides are $0$.
+\step{2}{3} The coefficient of $\wb{q}{U}$ in $\Extm{p}{f_{AB}}\,\wb{g}{J}$ is
+$\sum_{T\in\Sub{p}{K}}\minor{B}{T}{J}\,\minor{A}{U}{T}$.
+\pf By $\langle2\rangle1$ and $\langle1\rangle1$, $\Extm{p}{f_{AB}}=\Extm{p}{f_A}\,\Extm{p}{f_B}$. Apply
+$\Extm{p}{f_A}$ to $\langle2\rangle2$ and take the coefficient of $\wb{q}{U}$, which is linear
+and equals $\minor{A}{U}{T}$ on $\Extm{p}{f_A}\,\wb{h}{T}$ by $\langle1\rangle5$ and
+$\langle2\rangle1$.
+\step{2}{4} That coefficient is also $\minor{(AB)}{U}{J}$.
+\pf $\langle1\rangle5$ for $f_{AB}$, whose matrix is $AB$ by $\langle2\rangle1$.
+\qedstep{2} \pf $\langle2\rangle3$ and $\langle2\rangle4$, with $R$ commutative.
+
+\step{1}{7} Let $X$ be a $p\times p$ matrix over $R$ and $A,C\subset\upto{p}$ with $\card{A}>\card{C}$
+and $X_{a,s}=0$ whenever $a\in A$ and $s\notin C$. Then $\det X=0$.
+\pf By the Leibniz formula $\det X=\sum_{\sigma}\epsilon(\sigma)\prod_{a\in\upto{p}}X_{a,\sigma(a)}$
+over the permutations $\sigma$ of $\upto{p}$, where $\epsilon(\sigma)=\pm1$ is the sign of $\sigma$ (the formula with $X_{\sigma(s),s}$ is the same by
+transposition invariance). Let $\sigma$ be a permutation. Since $\sigma$ is injective,
+$\card{\sigma(A)}=\card{A}>\card{C}$, so some $a\in A$ has $\sigma(a)\notin C$, and the factor
+$X_{a,\sigma(a)}$ is $0$. So every term of the sum is $0$.
+
+\step{1}{8} \texttt{minor\_block} holds.
+\pf Let $m=\card{T_1}$ and $n=\card{J_1}$, so $\card{T_2}=p-m$ and $\card{J_2}=p-n$. List
+$T_1=\{t^1_0<\dots<t^1_{m-1}\}$, $T_2=\{t^2_0<\dots<t^2_{p-m-1}\}$,
+$J_1=\{j^1_0<\dots<j^1_{n-1}\}$, $J_2=\{j^2_0<\dots<j^2_{p-n-1}\}$.
+\step{2}{1} For $r\in\upto{p}$, $t_r=t^1_r$ if $r<m$ and $t_r=M_1+t^2_{r-m}$ if $r\ge m$. For
+$s\in\upto{p}$, $j_s=j^1_s$ if $s<n$ and $j_s=N_1+j^2_{s-n}$ if $s\ge n$.
+\pf The map defined by the right side is strictly increasing: each of its two parts is increasing, and
+elements of $T_1$ are less than $M_1$ while elements $M_1+T_2$ are at least $M_1$. Its image is
+$T_1\sqcup(M_1+T_2)=T$. The increasing listing of $T$ is the only strictly increasing map $\upto{p}\to
+\upto{M_1+M_2}$ with image $T$. The same argument gives the listing of $J$.
+\step{2}{2} Let $X=(S_{t_r,j_s})_{r,s\in\upto{p}}$. Then $X_{r,s}=(S_1)_{t^1_r,j^1_s}$ if $r<m$ and $s<n$,
+$X_{r,s}=(S_2)_{t^2_{r-m},j^2_{s-n}}$ if $r\ge m$ and $s\ge n$, and $X_{r,s}=0$ otherwise.
+\pf $\langle2\rangle1$ and the definition of $S$: $S_{a,i}=(S_1)_{a,i}$ for $a<M_1$, $i<N_1$,
+$S_{M_1+a,N_1+i}=(S_2)_{a,i}$, and the entries with one index in each block are zero.
+\step{2}{3} If $m=n$ then $\det X=\minor{(S_1)}{T_1}{J_1}\,\minor{(S_2)}{T_2}{J_2}$.
+\pf By $\langle2\rangle2$, for the splitting $\upto{p}=\{r<m\}\sqcup\{r\ge m\}$, used for rows and
+columns alike, $X$ is block diagonal with diagonal blocks $((S_1)_{t^1_r,j^1_s})_{r,s\in\upto{m}}$ and
+$((S_2)_{t^2_r,j^2_s})_{r,s\in\upto{p-m}}$, whose determinants are $\minor{(S_1)}{T_1}{J_1}$ and
+$\minor{(S_2)}{T_2}{J_2}$ \dref{minor}. In the Leibniz formula of $\langle1\rangle7$ the
+term of $\sigma$ is $0$ unless $\sigma$ maps $\{r<m\}$ to itself, and then also $\{r\ge m\}$. Such $\sigma$ are the
+pairs $(\sigma_1,\sigma_2)$ of permutations of the two parts, with
+$\epsilon(\sigma)=\epsilon(\sigma_1)\epsilon(\sigma_2)$. So the sum is the product of the Leibniz sums of the two blocks. (Lean: \texttt{finSumFinEquiv},
+\texttt{Matrix.det\_reindex\_self}, \texttt{Matrix.det\_fromBlocks\_zero}$_{21}$.)
+\step{2}{4} If $m\ne n$ then $\det X=0$.
+\pf If $m>n$, apply $\langle1\rangle7$ with $A=\{r<m\}$ and $C=\{s<n\}$: by $\langle2\rangle2$ the entries
+with $r<m$, $s\ge n$ are zero. If $m<n$, apply it with $A=\{r\ge m\}$ and $C=\{s\ge n\}$, of sizes
+$p-m>p-n$: the entries with $r\ge m$, $s<n$ are zero by $\langle2\rangle2$.
+\qedstep{2} \pf $\det X=\minor{S}{T}{J}$ by \dref{minor}. If $\card{T_1}=\card{J_1}$ use
+$\langle2\rangle3$, otherwise $\langle2\rangle4$. For $p=0$ the subsets $T$, $J$ and their parts are empty and both sides are $1$.
+
+\qedstep{1} \pf $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle5$, $\langle1\rangle3$,
+$\langle1\rangle6$, $\langle1\rangle8$.
+\end{proof}
+
+\begin{remark}
+The outputs \texttt{comp} and \texttt{id} are Mathlib theorems, \texttt{exteriorPower.map\_comp} and
+\texttt{exteriorPower.map\_id}; $\langle1\rangle1$ and $\langle1\rangle2$ show why they hold. Facts used
+without a database entry are elementary: properties of the determinant (linearity in columns, vanishing
+with a zero row or two equal columns, the Leibniz formula, invariance under transposition, the value $1$ on
+identity and empty matrices) and the correspondence between
+matrices and linear maps of free modules with finite bases.
+\end{remark}

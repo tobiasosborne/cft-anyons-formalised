@@ -1,0 +1,46 @@
+id = "coherent-mark-gap"
+title = "A single mark hopping with an assigned phase has a unique coherent ground line and gap 16/(Zn²)"
+kind = "lemma"
+strand = "carrier"
+status = "draft"
+rows = ["L10"]
+source_files = ["research/mobile-selector.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.CoherentMarkGap"
+prover = "GPT-6.2 Sol"
+reviewer = ""
+notes = '''L10 §2 after (2) and equation (3): on the position spaces the compressed hopping is 2 − Z⁻¹(p T + conj(p) T*) with
+(pT)^n = 1. The output gap takes any unitary W with W^n = 1, so it applies to pT tensored with the spin identity.
+The output ground identifies the fixed vectors of pT on ℂⁿ. The source's T has wrap coefficient θ_z and
+p = exp(−2πi t_z/n) with exp(2πi t_z) = θ_z.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[output]]
+name = "gap"
+type = '''[FiniteDimensional ℂ H] (n : ℕ) (hn : 1 ≤ n) (W : H →L[ℂ] H) (hW : W ∈ unitary (H →L[ℂ] H)) (hWn : W ^ n = 1) (Z : ℝ) (hZ : 1 ≤ Z) :
+  (2 * (1 - Z⁻¹)) • 1 + (16 / (Z * n ^ 2)) • (1 - (LinearMap.ker (W - 1)).starProjection) ≤ (2:ℝ) • 1 - Z⁻¹ • (W + star W) ∧
+  ∀ x, ((2:ℝ) • 1 - Z⁻¹ • (W + star W)) x = (2 * (1 - Z⁻¹)) • x ↔ W x = x'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space, $n\ge1$, $W$ a unitary operator on $H$ with $W^n=\one$, and $Z\ge1$ real. Put $b=2(1-Z^{-1})$, $J=2\cdot\one-Z^{-1}(W+\adj{W})$ and $\Pi=\projon{\ker(W-\one)}$. Then $J\ge b\one+\frac{16}{Zn^2}(\one-\Pi)$, and $Jx=bx$ if and only if $Wx=x$.'''
+lean = ""
+
+[[output]]
+name = "ground"
+type = '''(n : ℕ) [NeZero n] (p θ : ℂ) (hp : ‖p‖ = 1) (h : p ^ n * θ = 1) (let W := p • toEuclideanLin (twistedShift n θ)) :
+  W is unitary ∧ W ^ n = 1 ∧ ker (W - 1) = span {∑ j : Fin n, p ^ (j : ℕ) • δ_j}'''
+statement = '''Let $n\ge1$ and $p,\theta\in\CC$ with $\abs{p}=1$ and $p^n\theta=1$. Then $W=p\,\tsh{\theta}$ on $\Cn{n}$ is unitary, $W^n=\one$, and $\ker(W-\one)$ is the line spanned by the unit vector $n^{-1/2}\sum_{j\in\upto{n}}p^j\sv{j}$.'''
+lean = ""

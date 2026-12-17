@@ -1,0 +1,71 @@
+id = "finite-records"
+title = "L65: an alternating finite register suppresses returns at pairwise distinct times"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L65"]
+source_files = ["research/finite-records.md", "research/reviews/finite-records.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.FiniteRecords"
+prover = ""
+reviewer = ""
+notes = '''The asymptotic statement of finite-records.md, assembled with a_l = l⁴, b_l = e^l, d = ⌈e^{2l}⌉ and register length
+l. Uniform in the data space E, the projection P, the Hamiltonian D, the contractions A_j and the times with
+pairwise gaps in [ε, T]. Word length is fixed before l. Repeated times are excluded, and the review shows they
+must be. Only compressions to the protected band are controlled, not norms at high energy.'''
+
+[[input]]
+kind = "module"
+name = "phase"
+ref = "spreading-phase.phase"
+type = "|φ(t)| ≤ |t|(b−a)/d + 2/(a|t|log(b/a)), |Im φ(t)| ≤ |t|(b−a)/d + 3/log(b/a)"
+
+[[input]]
+kind = "module"
+name = "exists_register"
+ref = "alternating-register.exists_register"
+type = "∃ register of length n for (a,b,φ), dimension ≤ (n+1) d^n"
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "protected-band.words"
+type = "‖compressed word − band word‖ ≤ 6^{m−1}(m−1) q"
+
+[[input]]
+kind = "module"
+name = "band"
+ref = "protected-band.band"
+type = "K = D on PE⊗e, K ≥ a off it, heat trace off it ≤ dim E · dim 𝓑 · e^{−βa}"
+
+[[input]]
+kind = "definition"
+ref = "return-register"
+
+[[input]]
+kind = "definition"
+ref = "protected-band-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "registers"
+type = '''∃ (C : ℝ) (l₀ : ℕ) (φ : ℕ → ℝ → ℂ) (S : ∀ l : ℕ, ReturnRegister (l^4) (Real.exp l) (φ l) l), (∀ l ≥ l₀, (finrank ℂ (S l).space : ℝ) ≤ Real.exp (C * l^2)) ∧
+  (∀ ε T, 0 < ε → ∀ δ > 0, ∃ l₁, ∀ l ≥ l₁, ∀ t, ε ≤ |t| → |t| ≤ T → ‖φ l t‖ ≤ δ) ∧ (∀ T, ∀ δ > 0, ∃ l₁, ∀ l ≥ l₁, ∀ t, |t| ≤ T → |(φ l t).im| ≤ δ)
+  -- registers only for l ≥ l₀; in Lean index the family by {l // l₀ ≤ l}'''
+statement = '''There are a constant $C$, an index $l_0$ and for every integer $l\ge l_0$ a function $\varphi_l$ and a return-suppressing register $S_l$ of length $l$ for $(l^4,\ee^l,\varphi_l)$ of dimension at most $\ee^{Cl^2}$, such that $\sup_{\varepsilon\le\abs{t}\le T}\abs{\varphi_l(t)}\to0$ for all $0<\varepsilon\le T$ and $\sup_{\abs{t}\le T}\abs{\ImPart\varphi_l(t)}\to0$ for all $T>0$.'''
+lean = "CftAnyons.exists_returnRegister_seq"
+
+[[output]]
+name = "words"
+type = '''(S l, φ l from registers) (m : ℕ) (hm : 1 ≤ m) (ε T : ℝ) (hε : 0 < ε) (δ > 0) : ∃ l₁, ∀ l ≥ l₁, ∀ (E P D A t) as in protected-band.words with ε ≤ |t i - t j| ≤ T for i ≠ j: the norm difference of protected-band.words is ≤ δ'''
+statement = '''For the registers $S_l$ of the output registers, every $m\ge1$, $0<\varepsilon\le T$ and $\delta>0$ there is $l_1$ such that for all $l\ge l_1$, all finite-dimensional $E$ with projection $P$ and $D=PDP\ge0$, all contractions $A_1,\dots,A_m$ on $E$ and all times with $\varepsilon\le\abs{t_i-t_j}\le T$ for $i\ne j$, the compressed word and the band word of protected-band differ in norm by at most $\delta$.'''
+lean = "CftAnyons.eventually_norm_compression_word_sub_le"
+
+[[output]]
+name = "heat"
+type = '''(β > 0) (E l with Real.log (finrank E l) / l^4 → 0) : the heat trace of the complement of the band at β tends to 0'''
+statement = '''If $E_l\ne0$ are data spaces with $\log(\dimn{E_l})/l^4\to0$, with any $P_l$, $D_l$, then for every $\beta>0$ the heat trace $\Tr\big((\one-\Pi_l)\ee^{-\beta T_l}\big)$ off the protected band tends to $0$.'''
+lean = "CftAnyons.tendsto_heat_trace_compl"

@@ -75,6 +75,26 @@ ref = "dgamma"
 kind = "definition"
 ref = "isometry"
 
+[[input]]
+kind = "definition"
+ref = "plane-wave"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
 [[output]]
 name = "isometry_comp"
 type = "(α : ℝ) (N M L : ℕ) (h₁ : 1 ≤ N) (h₂ : N ≤ M) (h₃ : M ≤ L) : fourierInjection α N M is an isometry ∧ fourierInjection α M L ∘ₗ fourierInjection α N M = fourierInjection α N L"
@@ -92,7 +112,7 @@ lean = "CftAnyons.Modes.fourierInjection_energy"
 
 [[output]]
 name = "ground"
-type = '''(α : ℝ) (p n : ℕ) (hp : p ≤ n) : the least eigenvalue of dGamma p (latticeLaplacian n γ) on ⋀^p ℂ^n has eigenspace
+type = '''(α : ℝ) (p n : ℕ) (hn : 1 ≤ n) (hp : p ≤ n) : the least eigenvalue of dGamma p (latticeLaplacian n γ) on ⋀^p ℂ^n has eigenspace
   spanned by the wedges of p labels in W_n of least |q|; its dimension is 1 if p = n, and for p < n it is 2 if
   1 ≤ p and ((α ∈ ℤ ∧ Even p) ∨ (α ∈ 1/2 + ℤ ∧ Odd p)), else 1. For 1 ≤ N ≤ M: if p < N, V maps the ground space at N onto the
   ground space at M; if p = N, into it.'''
@@ -101,8 +121,8 @@ lean = "CftAnyons.Modes.fourierInjection_ground"
 
 [[output]]
 name = "ground_energy_limit"
-type = '''(p : ℕ) (α : ℝ) : with E₀(n) the least eigenvalue of dGamma p (latticeLaplacian n γ) for n ≥ p and
-  E∞ = 4π² · min over p-subsets A of α + ℤ of ∑_{q∈A} q²: ∃ C, ∀ n ≥ p, |E₀ n - E∞| ≤ C / n²;
-  and for a finite set of twists A ⊂ ℝ: ∃ n₀, ∀ n ≥ n₀, every α ∈ A minimising E₀(n, α) over A minimises E∞(α) over A'''
-statement = '''Fix $p$. For each real $\alpha$ let $E_0(n,\alpha)$ be the least eigenvalue of $\dG{p}{h^\gamma_n}$, $n\ge p$, and $E_\infty(\alpha)=4\pi^2\min\sum_{q\in A}q^2$ over $p$-element subsets $A\subset\alpha+\ZZ$. Then $\abs{E_0(n,\alpha)-E_\infty(\alpha)}\le C_p/n^2$ with $C_p$ depending only on $p$. For every finite set $T$ of twists there is $n_0$ such that for $n\ge n_0$ every $\alpha\in T$ that minimises $E_0(n,\cdot)$ over $T$ also minimises $E_\infty$ over $T$.'''
+type = '''(p : ℕ) (α : ℝ) : with E₀(n) the least eigenvalue of dGamma p (latticeLaplacian n γ) for n ≥ max 1 p and
+  E∞ = 4π² · min over p-subsets A of α + ℤ of ∑_{q∈A} q²: ∃ C (depending only on p, not on α), ∀ n ≥ max 1 p, |E₀ n - E∞| ≤ C / n²;
+  and for a finite set of twists A ⊂ ℝ: ∃ n₀ ≥ max 1 p, ∀ n ≥ n₀, every α ∈ A minimising E₀(n, α) over A minimises E∞(α) over A'''
+statement = '''Fix $p$. For each real $\alpha$ let $E_0(n,\alpha)$ be the least eigenvalue of $\dG{p}{h^\gamma_n}$, where $\gamma=\ee^{2\pi\ii\alpha}$, $n\ge1$ and $n\ge p$, and $E_\infty(\alpha)=4\pi^2\min\sum_{q\in A}q^2$ over $p$-element subsets $A\subset\alpha+\ZZ$. Then $\abs{E_0(n,\alpha)-E_\infty(\alpha)}\le C_p/n^2$ for all such $n$, with $C_p$ depending only on $p$. For every finite set $T$ of twists there is $n_0\ge\max(1,p)$ such that for $n\ge n_0$ every $\alpha\in T$ that minimises $E_0(n,\cdot)$ over $T$ also minimises $E_\infty$ over $T$.'''
 lean = "CftAnyons.Modes.fourierInjection_groundEnergy_tendsto"

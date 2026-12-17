@@ -2,12 +2,12 @@ id = "local-average-limit"
 title = "Smeared brackets of a local mode system converge weakly to a bounded central term"
 kind = "proposition"
 strand = "limits"
-status = "open"
+status = "draft"
 rows = ["R1"]
 source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.LocalAverageLimit"
-prover = ""
+prover = "Claude Opus 5.5 (high)"
 reviewer = ""
 notes = '''Step 4 of R1 (virasoro.md §3). C_i(g) is the smeared bracket (dref smeared-bracket) and
 T_i(g) = J_i C_i(g) J_i* in the source. B^s = ([L^s_2, L^s_{-2}] − 4 L^s_0)/6 on 𝒟 is the constant of
@@ -95,16 +95,16 @@ lean = "CftAnyons.LocalModeSystem.norm_smearedBracket_le"
 [[output]]
 name = "lattice_third_diff"
 type = '''(M : LocalModeSystem l H 𝓗) (s : ℤˣ) (k : ℤ) :
-  ∀ᶠ i in l, M.smearedBracket i s (fourier (s * k)) = (Δ_[1]^[3] (fun m : ℤ ↦ ⁅M.mode i s m, M.mode i s (k - m)⁆)) 0'''
+  ∀ᶠ i in l, M.smearedBracket i s (fourier (s * k)) = ((Δ_[1])^[3] (fun m : ℤ ↦ ⁅M.mode i s m, M.mode i s (k - m)⁆)) 0'''
 statement = '''For each $k\in\ZZ$ and all large $i$, $C^s_i(g_k)$ with $g_k(x)=\ee^{2\pi\ii skx}$ equals the third difference at $m=0$ of $m\mapsto\comm{L^s_{i,m}}{L^s_{i,k-m}}$.'''
 lean = "CftAnyons.LocalModeSystem.smearedBracket_fourier"
 
 [[output]]
 name = "limit"
-type = '''(M : LocalModeSystem l H 𝓗) (s : ℤˣ) (hW : IsMobiusWard ℂ (M.L s)) :
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (s : ℤˣ) (hW : IsMobiusWard ℂ (M.L s)) :
   ∃ B : 𝓗 →L[ℂ] 𝓗, ‖B‖ ≤ 4 * M.R * M.C ^ 2 * (2 * Real.pi * M.R) ^ 3 / 6 ∧
     (∀ ξ : M.dom, B ξ = (6 : ℂ)⁻¹ • ((⁅M.L s 2, M.L s (-2)⁆ - (4 : ℂ) • M.L s 0) ξ : 𝓗)) ∧
     ∀ (g : C(UnitAddCircle, ℂ)) (η ξ : 𝓗), Tendsto (fun i ↦ ⟪η, (M.S.J i ∘L M.smearedBracket i s g ∘L M.S.Λ i) ξ⟫_ℂ)
       l (𝓝 (6 * (∫ x, g x) * ⟪η, B ξ⟫_ℂ))'''
-statement = '''Assume in addition that $L^s$ satisfies the Möbius Ward identities (\dref{mobius-ward}). Let $B^s=\frac16(\comm{L^s_2}{L^s_{-2}}-4L^s_0)$ on $\Dlim$. Then $B^s$ extends to a bounded operator $\bar B^s$ on $\Hlim$ with $\norm{\bar B^s}\le K/6$, and for every $g\in\Cont{\Circ}$, $\Emb{i}C^s_i(g)\adj{\Emb{i}}\to6\big(\int_{\Circ}g\big)\bar B^s$ in the weak operator topology along $l$.'''
+statement = '''Assume in addition that $l$ is nontrivial and that $L^s$ satisfies the Möbius Ward identities (\dref{mobius-ward}). Let $B^s=\frac16(\comm{L^s_2}{L^s_{-2}}-4L^s_0)$ on $\Dlim$. Then $B^s$ extends to a bounded operator $\hat B^s$ on $\Hlim$ with $\norm{\hat B^s}\le K/6$, and for every $g\in\Cont{\Circ}$, $\Emb{i}C^s_i(g)\adj{\Emb{i}}\to6\big(\int_{\Circ}g\big)\hat B^s$ in the weak operator topology along $l$.'''
 lean = "CftAnyons.LocalModeSystem.exists_tendsto_smearedBracket"

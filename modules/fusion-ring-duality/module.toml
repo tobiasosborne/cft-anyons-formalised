@@ -2,13 +2,14 @@ id = "fusion-ring-duality"
 title = "Frobenius reciprocity and the dual anti-automorphism of a fusion ring"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "57f624541cd2eda4bdc845648202e1ad4609a53f84f2396f354e5f3595abc66e"
 rows = []
 source_files = ["research/kinematics.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Fusion.Duality"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
 notes = '''Foundation for K2, K3 and K10. The source uses Frobenius reciprocity
 $\sum_x d_x N_{xy}^w=\sum_x d_x N_{w\bar y}^x$ (kinematics.md, Theorem B (i)) and $N_{s^*b}^a=N_{sa}^b$
 (generator.md, K10 (1)) without proof. Both are derived here from the axioms of \dref{fusion-ring}.
@@ -34,7 +35,7 @@ lean = "CftAnyons.FusionRing.dual_unit"
 
 [[output]]
 name = "coeff_triple"
-type = "(F.N x y w : ℤ) = F.basis.repr (F.basis x * F.basis y * F.basis (F.dual w)) F.unit"
+type = "∀ x y w, (F.N x y w : ℤ) = F.basis.repr (F.basis x * F.basis y * F.basis (F.dual w)) F.unit"
 statement = '''For all $x,y,w\in\Irr$, $\fus{x}{y}{w}$ is the coefficient of $\bas{\funit}$ in $\bas{x}\bas{y}\bas{\dual{w}}$.'''
 lean = "CftAnyons.FusionRing.N_eq_repr_mul_dual_unit"
 
@@ -52,7 +53,7 @@ lean = "CftAnyons.FusionRing.N_eq_N_dual_left"
 
 [[output]]
 name = "dual_anti"
-type = "F.dualMap (X * Y) = F.dualMap Y * F.dualMap X ∧ F.dualMap 1 = 1 ∧ F.dualMap (F.dualMap X) = X"
+type = "(∀ X Y, F.dualMap (X * Y) = F.dualMap Y * F.dualMap X) ∧ F.dualMap 1 = 1 ∧ ∀ X, F.dualMap (F.dualMap X) = X"
 statement = '''The dual map is an involutive anti-automorphism of $R$: for all $X,Y\in R$,
 $\dual{(XY)}=\dual{Y}\,\dual{X}$, $\dual{1}=1$ and $\dual{(\dual{X})}=X$.'''
 lean = "CftAnyons.FusionRing.dualMap_mul"

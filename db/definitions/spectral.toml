@@ -39,3 +39,19 @@ statement = 'Let $U\colon K\to H$ be an isometry between finite-dimensional comp
 lean = "CftAnyons.polarIsometry (U : K →L[ℂ] H) (Q : H →L[ℂ] H) : K →L[ℂ] H := Q ∘L U ∘L (U.adjoint ∘L Q ∘L U) ^ (-(1 / 2) : ℝ), with CFC.rpow"
 lean_status = "todo"
 uses = ["isometry", "projection", "adjoint", "polar-isometry-symbol"]
+
+[[definition]]
+id = "trace-norm"
+term = "trace norm"
+statement = 'For an operator $X$ on a finite-dimensional complex inner product space $H$, $\tnorm{X}=\Tr\big((\adj{X}X)^{1/2}\big)$, a nonnegative real number. It is the sum of the singular values of $X$.'
+lean = "CftAnyons.traceNorm (X : H →L[ℂ] H) : ℝ := (LinearMap.trace ℂ H (CFC.abs X : H →ₗ[ℂ] H)).re"
+lean_status = "todo"
+uses = ["trace", "adjoint", "trace-norm-symbol"]
+
+[[definition]]
+id = "operator-exponential"
+term = "operator exponential"
+statement = 'For an operator $X$ on a finite-dimensional complex inner product space, $\ee^{X}=\sum_{k\ge0}X^k/k!$. For $T$ self-adjoint, $\ee^{-tT}$ is the heat operator at time $t$ and $\ee^{-\ii tT}$ is unitary for real $t$.'
+lean = "NormedSpace.exp X"
+lean_status = "mathlib"
+uses = ["euler", "self-adjoint"]

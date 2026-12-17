@@ -12,7 +12,7 @@ reviewer = ""
 notes = '''W11 item 6 (Step 7 of hopping.md), for finite-dimensional complex inner product spaces in place of
 $\Cn{N}$, $\Cn{M}$. "Ground space" is the eigenspace of the least eigenvalue of $\dG{r}{h}$. The gap
 hypothesis is stated as: the $r$-th smallest eigenvalue of $h$ (with multiplicity) is strictly smaller
-than the $(r+1)$-th, vacuous when $r=\dim$. Equal rank $r$ at both sizes is essential (review,
+than the $(r+1)$-th, vacuous when $r=0$ or $r=\dim$. At $r=0$ the claim is that $\dG{0}{h}=0$ on the line $\CC$. Equal rank $r$ at both sizes is essential (review,
 correction 8).'''
 
 [[input]]
@@ -45,12 +45,32 @@ ref = "isometry"
 kind = "definition"
 ref = "projection"
 
+[[input]]
+kind = "definition"
+ref = "exterior-power"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-selfadjoint-eigenbasis"
+
 [[output]]
 name = "filled_band"
-type = '''(h : E →ₗ[ℂ] E) (hh : h.IsSymmetric) (r : ℕ) (hr : r ≤ finrank E) (hgap : r < finrank E → λ_r(h) < λ_{r+1}(h)) :
+type = '''(h : E →ₗ[ℂ] E) (hh : h.IsSymmetric) (r : ℕ) (hr : r ≤ finrank E) (hgap : 1 ≤ r → r < finrank E → λ_r(h) < λ_{r+1}(h)) :
   the eigenspace of dGamma r h for its least eigenvalue is the line Λ^r(P) := range (exteriorPower.map r (subtype of ran P)),
   where P is the spectral projection of h onto its r lowest eigenvalues (counted with multiplicity), and that eigenvalue is tr(hP)'''
-statement = '''Let $h$ be self-adjoint on a finite-dimensional complex inner product space $E$, $r\le\dim E$, and assume that the $r$-th smallest eigenvalue of $h$ is strictly smaller than the $(r+1)$-th if $r<\dim E$. Let $P$ be the spectral projection onto the eigenvectors of the $r$ smallest eigenvalues, so $\operatorname{rank}P=r$. Then the least eigenvalue of $\dG{r}{h}$ is $\Tr(hP)$ and its eigenspace is the line $\Ext{r}{(PE)}\subset\Ext{r}{E}$.'''
+statement = '''Let $h$ be self-adjoint on a finite-dimensional complex inner product space $E$, $r\le\dim E$, and assume that the $r$-th smallest eigenvalue of $h$ is strictly smaller than the $(r+1)$-th if $1\le r<\dim E$. Let $P$ be the spectral projection onto the eigenvectors of the $r$ smallest eigenvalues, so $\operatorname{rank}P=r$. Then the least eigenvalue of $\dG{r}{h}$ is $\Tr(hP)$ and its eigenspace is the line $\Ext{r}{(PE)}\subset\Ext{r}{E}$.'''
 lean = "CftAnyons.Modes.dGamma_ground_eq_wedge_band"
 
 [[output]]

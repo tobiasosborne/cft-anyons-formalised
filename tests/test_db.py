@@ -132,6 +132,13 @@ class Check(unittest.TestCase):
         self.assertIn("without an upstream row", self.errors())
         self.assertIn("uses a literature truth", self.errors())
 
+    def test_mathlib_truth_needs_signature(self):
+        self.write("db/truths/a.toml", TRUTHS.replace("candidate", "blessed").replace(
+            'source = "x"', 'source = "Mathlib v4"\nlean = "Foo.bar, Foo.baz"') + 'checked_by = "x"\n')
+        self.write("db/truths/mathlib-signatures.txt", "## Foo.bar\n@Foo.bar : True\n")
+        self.assertNotIn("no signature for Foo.bar", self.errors())
+        self.assertIn("no signature for Foo.baz", self.errors())
+
     def test_accepted_needs_accepted_inputs_and_blessed_truths(self):
         self.write("modules/b/module.toml", module("b", "accepted", use("module", "a.main") + use("truth", "t", "k")))
         e = self.errors()

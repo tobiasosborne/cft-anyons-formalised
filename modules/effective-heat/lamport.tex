@@ -1,0 +1,145 @@
+\modulehead{effective-heat}{Heat and time evolution of an operator with a reducing effective band}
+\begin{statement}
+\textbf{heat\_bound.} Let $K,H$ be finite-dimensional complex inner product spaces, $T$ a self-adjoint operator on $H$
+and $W\colon K\to H$ an isometry such that $T$ commutes with $W\adj{W}$. Let $\lambda\in\RR$ with
+$\RePart\ip{x}{Tx}\ge\lambda\norm{x}^2$ for all $x\in\orth{(\ran{W})}$. Let $K_0$ be self-adjoint on $K$ and
+$\varepsilon,\kappa,\eta\in\RR$ with $\norm{\adj{W}TW-K_0}\le\varepsilon$ and $K_0\ge-\kappa\one$, and let
+$D\colon K\to H$ be a contraction with $\norm{D-W}\le\eta$. Then for every $t\ge0$
+\[\tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K})\,\ee^{-t\lambda}
++\Big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\eta\,\ee^{t\kappa/2}\Big)\Tr\ee^{-tK_0/2}.\]
+
+\textbf{evolution\_bound.} In the setting of heat\_bound, without $\lambda$ and $\kappa$, for every $t\in\RR$,
+$\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\eta+\abs{t}\,\varepsilon$.
+
+\textbf{heat\_limit.} For each $n\in\NN$ let $K_n,H_n,T_n,W_n,\lambda_n,K_{0,n}$ and $D_n$ be as in heat\_bound. Assume:
+there is $\kappa\in\RR$ with $K_{0,n}\ge-\kappa\one$ for all $n$; for every $s>0$ the traces $\Tr\ee^{-sK_{0,n}}$ are
+bounded in $n$; $\norm{\adj{W_n}T_nW_n-K_{0,n}}\to0$ and $\norm{D_n-W_n}\to0$; and
+$\dimn{H_n}\,\ee^{-t\lambda_n}\to0$ for every $t>0$. Then
+$\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$ for every $t>0$.
+\end{statement}
+\begin{proof}
+Until $\langle1\rangle10$ assume the setting of heat\_bound, where $\lambda$ is used only in $\langle1\rangle6$ and
+$\langle1\rangle9$, and $\kappa$ only in $\langle1\rangle7$, $\langle1\rangle8$ and $\langle1\rangle9$. Let $Q=W\adj{W}$ and
+$X=\adj{W}TW$.
+
+\step{1}{1} $QW=W$, $\adj{Q}=Q$, $X$ is self-adjoint, $\varepsilon\ge0$, $\norm{W}\le1$, $\norm{\adj{W}}\le1$,
+$\norm{D}\le1$ and $\norm{W-D}\le\eta$.
+\pf $\adj{W}W=\one_K$ (\dref{isometry}), so $QW=W\adj{W}W=W$ and $\norm{Wk}=\norm{k}$ for $k\in K$. The adjoint has the same
+norm as $W$. $\adj{X}=\adj{W}\adj{T}W=X$. $0\le\norm{X-K_0}\le\varepsilon$. $D$ is a contraction (\dref{contraction}) and
+$\norm{W-D}=\norm{D-W}$.
+
+\step{1}{2} $TW=WX$.
+\pf $TQ=QT$ by hypothesis. With $\langle1\rangle1$, $TW=TQW=QTW=W\adj{W}TW=WX$.
+
+\step{1}{3} $\ee^{zT}W=W\ee^{zX}$ and $\ee^{zT}Q=W\ee^{zX}\adj{W}$ for every $z\in\CC$.
+\pf By $\langle1\rangle2$ and induction on $k\in\NN$, $T^kW=WX^k$. Multiply by $z^k/k!$ and sum the series of
+\dref{operator-exponential}; $L\mapsto LW$ and $L\mapsto WL$ are continuous and linear. The second identity is the first
+multiplied by $\adj{W}$ on the right.
+
+\step{1}{4} Let $S$ be a self-adjoint operator on a finite-dimensional complex inner product space $G$ of dimension $m$.
+There are an orthonormal basis $(v_i)_{1\le i\le m}$ of $G$ and real $(\lambda_i)_{1\le i\le m}$ with $Sv_i=\lambda_iv_i$ for
+every $i$.
+\pf \tref{mathlib-selfadjoint-eigenbasis}.
+
+\step{1}{5} Let $G$ be a finite-dimensional complex inner product space with an orthonormal basis $(v_i)$.
+\step{2}{1} If $S$ is an operator on $G$, $v\in G$, $\mu\in\CC$ and $Sv=\mu v$, then $\ee^{zS}v=\ee^{z\mu}v$ for $z\in\CC$.
+\pf $(zS)^kv=(z\mu)^kv$ for $k\in\NN$. Sum the series of \dref{operator-exponential}.
+\step{2}{2} If $L$ is an operator on $G$ with $Lv_i=l_iv_i$ and real $l_i\ge0$ for every $i$, then
+$\tnorm{L}=\Tr L=\sum_il_i$.
+\pf $\ip{x}{Ly}=\sum_il_i\conj{\ip{v_i}{x}}\ip{v_i}{y}=\ip{Lx}{y}$ and $\ip{x}{Lx}=\sum_il_i\abs{\ip{v_i}{x}}^2\ge0$ for
+$x,y\in G$. So $L\ge0$ (\dref{loewner-order}), and $\tnorm{L}=\Tr L$ by \mref{trace-norm.pos}. The trace is
+$\sum_i\ip{v_i}{Lv_i}$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$ are the claims of this step.
+
+\step{1}{6} For $t\ge0$, $\tnorm{\ee^{-tT}(\one-Q)}\le(\dimn{H}-\dimn{K})\,\ee^{-t\lambda}$.
+\pf Let $N=\orth{(\ran{W})}$ and $m=\dimn{N}$.
+\step{2}{1} $Qx=0$ for $x\in N$, and $T$ maps $N$ into $N$.
+\pf Let $x\in N$. For $k\in K$, $\ip{k}{\adj{W}x}=\ip{Wk}{x}=0$, so $\adj{W}x=0$ and $Qx=0$. Then
+$W\adj{W}Tx=QTx=TQx=0$. Multiply by $\adj{W}$: $\adj{W}Tx=0$. So $\ip{Wk}{Tx}=0$ for $k\in K$, which is $Tx\in N$.
+\step{2}{2} There are an orthonormal basis $(f_j)_{1\le j\le m}$ of $N$ and real $\lambda_j\ge\lambda$ with
+$Tf_j=\lambda_jf_j$.
+\pf By $\langle2\rangle1$, $T$ restricts to a self-adjoint operator on $N$. Apply $\langle1\rangle4$. By the hypothesis on
+$\lambda$, $\lambda_j=\RePart\ip{f_j}{Tf_j}\ge\lambda\norm{f_j}^2=\lambda$.
+\step{2}{3} Let $(k_i)$ be an orthonormal basis of $K$. Then the $Wk_i$ together with the $f_j$ are an orthonormal basis of
+$H$. So $m=\dimn{H}-\dimn{K}$.
+\pf $\ip{Wk_i}{Wk_{i'}}=\ip{k_i}{\adj{W}Wk_{i'}}=\ip{k_i}{k_{i'}}$, so $(Wk_i)$ is an orthonormal basis of $\ran{W}$. $H$
+is the orthogonal direct sum of $\ran{W}$ and $N$. Count the vectors.
+\step{2}{4} $\ee^{-tT}(\one-Q)$ maps $Wk_i$ to $0$ and $f_j$ to $\ee^{-t\lambda_j}f_j$.
+\pf $(\one-Q)Wk_i=0$ by $\langle1\rangle1$. $(\one-Q)f_j=f_j$ by $\langle2\rangle1$. Use step $\langle2\rangle1$ of
+$\langle1\rangle5$ with $S=T$ and $z=-t$.
+\qedstep{2}
+\pf By $\langle2\rangle3$, $\langle2\rangle4$ and step $\langle2\rangle2$ of $\langle1\rangle5$, the trace norm is
+$\sum_{j=1}^m\ee^{-t\lambda_j}$. Each term is at most $\ee^{-t\lambda}$, as $t\ge0$ and $\lambda_j\ge\lambda$. There are
+$m=\dimn{H}-\dimn{K}$ terms.
+
+\step{1}{7} For $t\ge0$ and $\tau=\Tr\ee^{-tK_0/2}$: $\tau\ge0$ and $\tnorm{\ee^{-tK_0}}\le\ee^{t\kappa/2}\,\tau$.
+\pf Take $(v_i),(\lambda_i)$ from $\langle1\rangle4$ for $K_0$ on $K$. By \dref{loewner-order},
+$\lambda_i=\RePart\ip{v_i}{K_0v_i}\ge-\kappa$, so $\ee^{-t\lambda_i}=\ee^{-t\lambda_i/2}\ee^{-t\lambda_i/2}
+\le\ee^{t\kappa/2}\ee^{-t\lambda_i/2}$. By $\langle1\rangle5$, $\tnorm{\ee^{-tK_0}}=\sum_i\ee^{-t\lambda_i}$ and
+$\tau=\sum_i\ee^{-t\lambda_i/2}\ge0$. Sum over $i$.
+
+\step{1}{8} For $t\ge0$ and $\tau=\Tr\ee^{-tK_0/2}$,
+$\tnorm{\ee^{-tX}-\ee^{-tK_0}}\le t\,\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}\,\tau$.
+\step{2}{1} $K_0\ge-(\kappa+\varepsilon)\one$ and $X\ge-(\kappa+\varepsilon)\one$.
+\pf Both are self-adjoint, by hypothesis and $\langle1\rangle1$. For $x\in K$, $\RePart\ip{x}{K_0x}\ge-\kappa\norm{x}^2$ by
+\dref{loewner-order}, and this is at least $-(\kappa+\varepsilon)\norm{x}^2$ since $\varepsilon\ge0$ ($\langle1\rangle1$).
+Also $\RePart\ip{x}{Xx}=\RePart\ip{x}{K_0x}+\RePart\ip{x}{(X-K_0)x}\ge-\kappa\norm{x}^2-\varepsilon\norm{x}^2$, as
+$\norm{X-K_0}\le\varepsilon$.
+\qedstep{2}
+\pf Apply \mref{exp-perturbation.heat} to $X$ and $K_0$ with $\kappa+\varepsilon$ in place of $\kappa$. Its hypotheses are
+$\langle2\rangle1$ and $\norm{X-K_0}\le\varepsilon$. The exponent is
+$t(\kappa+\varepsilon+\varepsilon)/2=t(\kappa/2+\varepsilon)$.
+
+\step{1}{9} (heat\_bound) For $t\ge0$ and $\tau=\Tr\ee^{-tK_0/2}$,
+$\tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K})\,\ee^{-t\lambda}
++\big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\eta\,\ee^{t\kappa/2}\big)\tau$.
+\step{2}{1} $\ee^{-tT}-D\ee^{-tK_0}\adj{D}=\ee^{-tT}(\one-Q)+W\big(\ee^{-tX}-\ee^{-tK_0}\big)\adj{W}
++(W-D)\ee^{-tK_0}\adj{W}+D\ee^{-tK_0}\adj{(W-D)}$.
+\pf The last two terms add up to $W\ee^{-tK_0}\adj{W}-D\ee^{-tK_0}\adj{D}$. With the second term this gives
+$W\ee^{-tX}\adj{W}-D\ee^{-tK_0}\adj{D}$, and $W\ee^{-tX}\adj{W}=\ee^{-tT}Q$ by $\langle1\rangle3$ with $z=-t$.
+\step{2}{2} $\tnorm{W(\ee^{-tX}-\ee^{-tK_0})\adj{W}}\le t\,\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}\,\tau$.
+\pf \mref{trace-norm.ideal} with $\langle1\rangle1$, then $\langle1\rangle8$.
+\step{2}{3} $\tnorm{(W-D)\ee^{-tK_0}\adj{W}}\le\eta\,\ee^{t\kappa/2}\,\tau$ and
+$\tnorm{D\ee^{-tK_0}\adj{(W-D)}}\le\eta\,\ee^{t\kappa/2}\,\tau$.
+\pf \mref{trace-norm.ideal} with $\langle1\rangle1$ and $\norm{\adj{(W-D)}}=\norm{W-D}$, then $\langle1\rangle7$.
+\qedstep{2}
+\pf The triangle inequality for $\tnorm{\cdot}$ (\mref{trace-norm.norm}) applied to $\langle2\rangle1$, with
+$\langle1\rangle6$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{10} (evolution\_bound) For $t\in\RR$, $\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\eta+\abs{t}\,\varepsilon$.
+\step{2}{1} $\ee^{-\ii tT}D-D\ee^{-\ii tK_0}=\ee^{-\ii tT}(D-W)+W\big(\ee^{-\ii tX}-\ee^{-\ii tK_0}\big)
++(W-D)\ee^{-\ii tK_0}$.
+\pf Expand the right side. The terms $\pm W\ee^{-\ii tK_0}$ cancel, and $\ee^{-\ii tT}W=W\ee^{-\ii tX}$ by
+$\langle1\rangle3$ with $z=-\ii t$.
+\step{2}{2} $\norm{\ee^{-\ii tX}-\ee^{-\ii tK_0}}\le\abs{t}\,\varepsilon$.
+\pf \mref{exp-perturbation.unitary} for the self-adjoint operators $X$ ($\langle1\rangle1$) and $K_0$, and
+$\norm{X-K_0}\le\varepsilon$.
+\qedstep{2}
+\pf $T$ and $K_0$ are self-adjoint, so $\ee^{-\ii tT}$ and $\ee^{-\ii tK_0}$ are unitary (\dref{operator-exponential}) and
+have norm at most $1$. By $\langle1\rangle1$ and $\langle2\rangle2$ the three terms of $\langle2\rangle1$ have norms at most
+$\eta$, $\abs{t}\,\varepsilon$ and $\eta$.
+
+\step{1}{11} (heat\_limit) Under the hypotheses of heat\_limit, for every $t>0$,
+$\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$.
+\pf Fix $t>0$. Let $\varepsilon_n=\norm{\adj{W_n}T_nW_n-K_{0,n}}$, $\eta_n=\norm{D_n-W_n}$ and $\tau_n=\Tr\ee^{-tK_{0,n}/2}$.
+\step{2}{1} For every $n$ the trace norm in the claim is at most
+$\dimn{H_n}\,\ee^{-t\lambda_n}+\big(t\varepsilon_n\,\ee^{t(\kappa/2+\varepsilon_n)}+2\eta_n\,\ee^{t\kappa/2}\big)\tau_n$.
+\pf $\langle1\rangle9$ for the $n$-th system, with $\varepsilon=\varepsilon_n$ and $\eta=\eta_n$, and $\dimn{K_n}\ge0$.
+\step{2}{2} There is $C\in\RR$ with $0\le\tau_n\le C$ for all $n$.
+\pf The hypothesis on traces with $s=t/2>0$, and $\langle1\rangle7$ for $\tau_n\ge0$.
+\step{2}{3} $t\varepsilon_n\,\ee^{t(\kappa/2+\varepsilon_n)}+2\eta_n\,\ee^{t\kappa/2}\to0$.
+\pf By hypothesis $\varepsilon_n\to0$ and $\eta_n\to0$. The exponential is continuous, so
+$\ee^{t(\kappa/2+\varepsilon_n)}\to\ee^{t\kappa/2}$. Use the limits of sums and products.
+\qedstep{2}
+\pf The trace norm is nonnegative (\mref{trace-norm.norm}). The first term of $\langle2\rangle1$ tends to $0$ by
+hypothesis. The second is the product of a sequence that tends to $0$ ($\langle2\rangle3$) and a bounded one
+($\langle2\rangle2$), so it tends to $0$.
+
+\qedstep{1}
+\pf (heat\_bound) is $\langle1\rangle9$, (evolution\_bound) is $\langle1\rangle10$ and (heat\_limit) is $\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+The number
+$\lambda$ may be negative, and $K=0$ or $\ran{W}=H$ is allowed.
+\end{remark}
