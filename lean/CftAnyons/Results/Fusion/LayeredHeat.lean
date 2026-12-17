@@ -12,7 +12,7 @@ import CftAnyons.ForMathlib.GreedyColoring
 
 /-! # Layers of disjoint arcs and the local factorisation of the heat
 
-The arcs of `k` cells on a ring of `M > 2 * k` cells split into `2 * k - 1` layers of disjoint
+For `k ≥ 1`, the arcs of `k` cells on a nonempty ring split into `2 * k - 1` layers of disjoint
 arcs. If the terms of a sum over the sites commute when their arcs are disjoint, the exponential of
 the sum is a limit of powers of a product of layers.
 -/

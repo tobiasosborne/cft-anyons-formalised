@@ -6,7 +6,6 @@ Authors: Tobias Osborne
 module
 
 public import Mathlib.Analysis.Normed.Algebra.Exponential
-public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Choose
 import Mathlib.Data.Nat.Choose.Bounds
