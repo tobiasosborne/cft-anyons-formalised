@@ -41,7 +41,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 section Unitary
 
-/-- Precomposition with the inverse twist is bijective and preserves the trace form. -/
+/-- Precomposition with the inverse twist is surjective and preserves the trace form. -/
 private theorem inverseTwist_comp_unitary (z : Center C) (hz : z.2.IsUnitary) (a' : C)
     [ExactPairing z.1 a'] [IsStandard z.1 a'] :
     Function.Surjective (fun f : z.1 ⟶ z.1 ↦ inverseTwist z a' ≫ f) ∧ ∀ f g : z.1 ⟶ z.1,

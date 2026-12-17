@@ -87,15 +87,21 @@ private def dualPow (Y' : C) : ℕ → C
   | n + 1 => dualPow Y' n ⊗ Y'
 
 /-- The nested pairing of `Y^n`. -/
-private instance pairingPow (Y Y' : C) [ExactPairing Y Y'] :
+@[implicit_reducible]
+private def pairingPow (Y Y' : C) [ExactPairing Y Y'] :
     (n : ℕ) → ExactPairing (tensorPow Y n) (dualPow Y' n)
   | 0 => exactPairingUnit
   | n + 1 => letI := pairingPow Y Y' n; ExactPairing.tensor (X₁ := Y) (X₂ := tensorPow Y n)
 
-private instance isStandard_pairingPow (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] :
+attribute [local instance] pairingPow
+
+/-- The nested pairing of `Y^n` is standard when the pairing of `Y` is standard. -/
+private theorem isStandard_pairingPow (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] :
     (n : ℕ) → IsStandard (tensorPow Y n) (dualPow Y' n)
   | 0 => isStandard_tensorUnit
   | n + 1 => letI := isStandard_pairingPow Y Y' n; isStandard_tensor (X := Y) (Y := tensorPow Y n)
+
+attribute [local instance] isStandard_pairingPow
 
 /-- The bend map of the first `m` of `M` cells, between the two regroupings of `Y^M`. -/
 private def blockBend (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M)

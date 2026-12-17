@@ -45,11 +45,13 @@ noncomputable def ringRotation (z : Center C) (Y Y' : C) [ExactPairing Y Y'] :
       Linear.homCongr ℂ (Iso.refl z.1)
         (whiskerLeftIso (tensorPow Y n) (ρ_ Y).symm ≪≫ tensorPowIso Y (n := 1) rfl)).symm
 
+/-- Rotation of a ring with zero cells is the identity. `db: ring-rotation` -/
 @[simp]
 theorem ringRotation_zero (z : Center C) (Y Y' : C) [ExactPairing Y Y'] :
     ringRotation z Y Y' 0 = LinearEquiv.refl ℂ _ := rfl
 
-/-- The inverse of the rotation is the bend map of one site, followed by the regrouping. -/
+/-- The inverse of the rotation is the bend map of one site, followed by the regrouping.
+`db: ring-rotation` -/
 theorem ringRotation_succ_symm_apply (z : Center C) (Y Y' : C) [ExactPairing Y Y'] (n : ℕ)
     (f : z.1 ⟶ tensorPow Y (n + 1)) :
     (ringRotation z Y Y' (n + 1)).symm f =

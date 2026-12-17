@@ -25,7 +25,8 @@ open MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {X : C}
 
-/-- The component of a half-braiding at the unit object is given by the unitors. -/
+/-- The component of a half-braiding at the unit object is given by the unitors.
+`module: bend-full-turn.braiding` -/
 theorem β_tensorUnit_hom (e : HalfBraiding X) : (e.β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := by
   have h := e.naturality (λ_ (𝟙_ C)).hom
   rw [HalfBraiding.monoidal] at h
@@ -40,7 +41,8 @@ theorem β_tensorUnit_hom (e : HalfBraiding X) : (e.β (𝟙_ C)).hom = (ρ_ X).
   rw [h₂, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- A morphism from the unit to `U ⊗ V` created to the right of `X` and moved past `X` by its first
-leg is the same morphism created to the left of `X` and moved back by its second leg. -/
+leg is the same morphism created to the left of `X` and moved back by its second leg.
+`module: bend-full-turn.braiding` -/
 theorem whiskerLeft_comp_β_whiskerRight (e : HalfBraiding X) {U V : C} (u : 𝟙_ C ⟶ U ⊗ V) :
     X ◁ u ≫ (α_ _ _ _).inv ≫ (e.β U).hom ▷ V =
       (ρ_ X).hom ≫ (λ_ X).inv ≫ u ▷ X ≫ (α_ _ _ _).hom ≫ U ◁ (e.β V).inv ≫ (α_ _ _ _).inv := by

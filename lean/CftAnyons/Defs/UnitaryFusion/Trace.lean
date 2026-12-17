@@ -84,6 +84,12 @@ variable {X Y : C} (X' : C) [ExactPairing X X']
 /-- The form `⟨f, g⟩ = Tr_X (f† ∘ g)` on `X ⟶ Y`. `db: trace-form` -/
 noncomputable def traceForm (f g : X ⟶ Y) : ℂ := unitScalar (trace X X' (g ≫ f†))
 
+/-- Postcomposition by a unitary isomorphism preserves the trace form.
+`db: trace-form` -/
+theorem traceForm_comp_hom {Z : C} {i : Y ≅ Z} (hi : i.IsUnitary) (f g : X ⟶ Y) :
+    traceForm X' (f ≫ i.hom) (g ≫ i.hom) = traceForm X' f g := by
+  simp [traceForm, hi.dagger_hom]
+
 theorem trace_comp_dagger (f : X ⟶ Y) :
     trace X X' (f ≫ f†) = ((ε_ X X')† ≫ X' ◁ f) ≫ ((ε_ X X')† ≫ X' ◁ f)† := by
   simp [trace]

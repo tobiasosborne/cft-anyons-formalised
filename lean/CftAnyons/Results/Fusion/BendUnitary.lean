@@ -39,11 +39,6 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 section Isometry
 
-/-- The trace form does not change if both morphisms are composed with a unitary. -/
-theorem traceForm_comp_hom {X Y Z : C} (X' : C) [ExactPairing X X'] {i : Y ≅ Z} (hi : i.IsUnitary)
-    (f g : X ⟶ Y) : traceForm X' (f ≫ i.hom) (g ≫ i.hom) = traceForm X' f g := by
-  simp [traceForm, hi.dagger_hom]
-
 /-- The first step of the bend map preserves the trace, for any pairings. -/
 private theorem trace_bendLeft {a X V : C} (a' X' : C) [ExactPairing a a'] [ExactPairing X X']
     (f g : a ⟶ X ⊗ V) :

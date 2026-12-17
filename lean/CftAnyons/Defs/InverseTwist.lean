@@ -12,9 +12,7 @@ public import Mathlib.CategoryTheory.Monoidal.Center
 # The inverse twist of an object of the centre
 
 For `z = (a, e)` in the centre and a pairing of `a` with `a'`, the inverse twist is the composite
-`(R_a† e_{a'} ⊗ 1) (1 ⊗ R_a) : a → a` with `R_a = (ε_ a a')†`. It is the definition. That it is the
-inverse of the ribbon twist of the centre is a theorem of the literature, which is neither stated
-nor used here.
+`(R_a† e_{a'} ⊗ 1) (1 ⊗ R_a) : a → a` with `R_a = (ε_ a a')†`.
 
 ## Main definitions
 
@@ -37,6 +35,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C]
 def inverseTwist (z : Center C) (a' : C) [ExactPairing z.1 a'] : z.1 ⟶ z.1 :=
   𝟙 z.1 ⊗≫ z.1 ◁ (ε_ z.1 a')† ⊗≫ ((z.2.β a').hom ≫ ε_ z.1 a') ▷ z.1 ⊗≫ 𝟙 z.1
 
+/-- The inverse twist expanded with explicit associators and unitors. `db: inverse-twist` -/
 theorem inverseTwist_def (z : Center C) (a' : C) [ExactPairing z.1 a'] :
     inverseTwist z a' = (ρ_ z.1).inv ≫ z.1 ◁ (ε_ z.1 a')† ≫ (α_ _ _ _).inv ≫
       (z.2.β a').hom ▷ z.1 ≫ ε_ z.1 a' ▷ z.1 ≫ (λ_ z.1).hom := by

@@ -61,7 +61,8 @@ theorem inverseTwist_eq (z : Center C) (a' : C) [ExactPairing z.1 a'] :
       ε_ z.1 a' ▷ z.1 ⊗≫ 𝟙 z.1 := by
   calc
     _ = (ρ_ z.1).inv ≫ (z.1 ◁ (ε_ z.1 a')† ≫ (α_ _ _ _).inv ≫ (z.2.β a').hom ▷ z.1) ≫
-          ε_ z.1 a' ▷ z.1 ≫ (λ_ z.1).hom := by rw [inverseTwist]; monoidal
+          ε_ z.1 a' ▷ z.1 ≫ (λ_ z.1).hom := by
+      simp only [inverseTwist_def, Category.assoc]
     _ = _ := by rw [HalfBraiding.whiskerLeft_comp_β_whiskerRight]; monoidal
 
 end CategoryTheory.Center

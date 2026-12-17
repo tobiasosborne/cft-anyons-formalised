@@ -13,8 +13,7 @@ public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 The tensor powers of an object of a monoidal category are nested to the right, so that
 `Y^(n+1) = Y ⊗ Y^n` by definition. The regrouping `Y^m ⊗ Y^n ≅ Y^M` for `m + n = M` is defined by
-recursion on `m`. The equation `m + n = M` is an argument, so no transport between powers with
-equal exponents is needed.
+recursion on `m`. The equation `m + n = M` lets callers choose the target exponent directly.
 
 ## Main definitions
 
@@ -44,8 +43,10 @@ def tensorPow (Y : C) : ℕ → C
   | 0 => 𝟙_ C
   | n + 1 => Y ⊗ tensorPow Y n
 
+/-- The zeroth tensor power is the unit object. `db: tensor-power` -/
 theorem tensorPow_zero (Y : C) : tensorPow Y 0 = 𝟙_ C := rfl
 
+/-- The successor tensor power adds a factor on the left. `db: tensor-power` -/
 theorem tensorPow_succ (Y : C) (n : ℕ) : tensorPow Y (n + 1) = (Y ⊗ tensorPow Y n) := rfl
 
 /-- The regrouping `Y^m ⊗ Y^n ≅ Y^M` for `m + n = M`, composed of associators and unitors.
@@ -58,21 +59,25 @@ def tensorPowIso (Y : C) {m n M : ℕ} (h : m + n = M) :
   | m + 1, M + 1, h =>
     α_ Y (tensorPow Y m) (tensorPow Y n) ≪≫ whiskerLeftIso Y (tensorPowIso Y (by lia : m + n = M))
 
+/-- Regrouping with the unit on the left is the left unitor. `db: tensor-power-iso` -/
 @[simp]
 theorem tensorPowIso_zero (Y : C) {n : ℕ} (h : 0 + n = n) :
     tensorPowIso Y h = λ_ (tensorPow Y n) := by
   rw [tensorPowIso]
   exact Iso.trans_refl _
 
+/-- Regrouping at a successor uses the associator and then regroups the remaining factors.
+`db: tensor-power-iso` -/
 theorem tensorPowIso_succ (Y : C) {m n M : ℕ} (h : m + 1 + n = M + 1) (h' : m + n = M) :
     tensorPowIso Y h =
       α_ Y (tensorPow Y m) (tensorPow Y n) ≪≫ whiskerLeftIso Y (tensorPowIso Y h') := rfl
 
+/-- The morphism underlying the successor step of the regrouping. `db: tensor-power-iso` -/
 theorem tensorPowIso_succ_hom (Y : C) {m n M : ℕ} (h : m + 1 + n = M + 1) (h' : m + n = M) :
     (tensorPowIso Y h).hom =
       (α_ Y (tensorPow Y m) (tensorPow Y n)).hom ≫ Y ◁ (tensorPowIso Y h').hom := rfl
 
-/-- Regrouping with the unit on the right is the right unitor. -/
+/-- Regrouping with the unit on the right is the right unitor. `db: tensor-power-iso` -/
 theorem tensorPowIso_zero_right (Y : C) {m : ℕ} (h : m + 0 = m) :
     (tensorPowIso Y h).hom = (ρ_ (tensorPow Y m)).hom := by
   induction m with
@@ -81,7 +86,7 @@ theorem tensorPowIso_zero_right (Y : C) {m : ℕ} (h : m + 0 = m) :
     rw [tensorPowIso_succ_hom Y h rfl, ih]
     exact (rightUnitor_tensor_hom Y (tensorPow Y m)).symm
 
-/-- Regrouping is associative. -/
+/-- Regrouping is associative. `db: tensor-power-iso` -/
 theorem tensorPowIso_assoc (Y : C) {i j l p q M : ℕ} (hp : i + j = p) (hpl : p + l = M)
     (hq : j + l = q) (hiq : i + q = M) :
     (tensorPowIso Y hp).hom ▷ tensorPow Y l ≫ (tensorPowIso Y hpl).hom =
@@ -118,7 +123,7 @@ section Dagger
 
 variable [DaggerCategory C] [DaggerMonoidal C]
 
-/-- The regrouping of tensor powers is unitary. -/
+/-- The regrouping of tensor powers is unitary. `db: tensor-power-iso` -/
 theorem tensorPowIso_isUnitary (Y : C) {m n M : ℕ} (h : m + n = M) :
     (tensorPowIso Y h).IsUnitary := by
   induction m generalizing M with
