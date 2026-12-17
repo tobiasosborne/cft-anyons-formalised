@@ -13,14 +13,16 @@ public import CftAnyons.Results.Fusion.FPDimConjugate
 
 Module `nonintegral-no-tower`.
 
-The proof compares the dimension `α j` of `X j` with a conjugate `φ (α j)`. The quotients
-`φ (α j) / α j` lie in one number field, and each is a power of the next. An element of a number
-field has only finitely many roots, but the absolute values of these quotients increase strictly.
+Given a Frobenius–Perron dimension, the proof compares each dimension value `α j` with its
+conjugate `φ (α j)`. The quotients `φ (α j) / α j` lie in the compositum of the dimension field and
+its image under `φ`. The tower equations force these quotients to be pairwise distinct roots of the
+initial quotient, contradicting finiteness of the set of its roots in that number field.
 
 ## Main results
 
-* `CftAnyons.FusionRing.IsFPDim.not_tower`: if some Frobenius–Perron dimension is not an integer,
-  there is no sequence of elements of full support with `X (j + 1) ^ s j = k j • X j`.
+* `CftAnyons.FusionRing.IsFPDim.not_tower`: if a Frobenius–Perron dimension has a
+  nonintegral basis value, there is no sequence of elements of full support with
+  `X (j + 1) ^ s j = k j • X j`.
 -/
 
 public section
@@ -30,9 +32,9 @@ namespace CftAnyons.FusionRing.IsFPDim
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [Ring R] {F : FusionRing ι R}
   {d : R →+* ℝ}
 
-/-- If some Frobenius–Perron dimension is not an integer, there is no infinite sequence of elements
-of full support in which every element is, up to a positive multiple, a power of the next with
-exponent at least two. `module: nonintegral-no-tower.no_tower` -/
+/-- If a Frobenius–Perron dimension has a nonintegral basis value, there is no infinite sequence of
+elements of full support in which every element is, up to a positive multiple, a power of the next
+with exponent at least two. `module: nonintegral-no-tower.no_tower` -/
 theorem not_tower (hd : F.IsFPDim d) (h : ∃ x, ∀ n : ℤ, d (F.basis x) ≠ n) (X : ℕ → R)
     (s k : ℕ → ℕ) (hX : ∀ j, F.FullSupport (X j)) (hs : ∀ j, 2 ≤ s j) (hk : ∀ j, 1 ≤ k j) :
     ¬ ∀ j, X (j + 1) ^ s j = k j • X j := by
@@ -68,7 +70,7 @@ theorem not_tower (hd : F.IsFPDim d) (h : ∃ x, ∀ n : ℤ, d (F.basis x) ≠ 
       exact div_pos (norm_pos_iff.2 ((map_ne_zero φ).2 (hδ_ne _))) (hdpos _)
     · rw [hnorm, div_lt_one (hdpos _)]
       exact hlt _
-  have hroot (j : ℕ) : ∃ n ≠ 0, ρ j ^ n = ρ 0 := by
+  have hroot (j : ℕ) : ∃ n : ℕ, n ≠ 0 ∧ ρ j ^ n = ρ 0 := by
     induction j with
     | zero => exact ⟨1, one_ne_zero, pow_one _⟩
     | succ j ih =>

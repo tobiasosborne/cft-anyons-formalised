@@ -32,7 +32,7 @@ theorem norm_le_of_mulVec_eq_smul {A : Matrix n n ℝ} (hA : ∀ i j, 0 ≤ A i 
   have : Nonempty n := ⟨j⟩
   -- Compare the two eigenvectors at an index where the ratio `‖u i‖ / v i` is maximal.
   obtain ⟨z, hz⟩ := Finite.exists_max fun i ↦ ‖u i‖ / v i
-  set c := ‖u z‖ / v z with hc
+  set c := ‖u z‖ / v z
   have hle (i : n) : ‖u i‖ ≤ c * v i := (div_le_iff₀ (hv i)).1 (hz i)
   have hpos : 0 < c := (div_pos (norm_pos_iff.2 hj) (hv j)).trans_le (hz j)
   have hcz : ‖u z‖ = c * v z := (div_mul_cancel₀ _ (hv z).ne').symm

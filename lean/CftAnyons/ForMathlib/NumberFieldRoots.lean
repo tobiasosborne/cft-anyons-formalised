@@ -23,9 +23,10 @@ namespace NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- In a number field, the solutions `y` of `y ^ n = x` for all `n ≠ 0` together form a finite set.
-A common multiple of them is integral, and their conjugates are bounded. -/
-theorem finite_setOf_exists_pow_eq (x : K) : {y : K | ∃ n ≠ 0, y ^ n = x}.Finite := by
+/-- In a number field, the elements `y` satisfying `y ^ n = x` for some positive natural exponent
+form a finite set. Multiplying them all by one nonzero integer gives integral elements with
+uniformly bounded conjugates. -/
+theorem finite_setOf_exists_pow_eq (x : K) : {y : K | ∃ n : ℕ, n ≠ 0 ∧ y ^ n = x}.Finite := by
   obtain ⟨a, ha, hax⟩ := IsAlgebraic.exists_integral_multiple
     ((IsFractionRing.isAlgebraic_iff ℤ ℚ K).2 (.of_finite ℚ x))
   -- A bound for the conjugates of `x`.

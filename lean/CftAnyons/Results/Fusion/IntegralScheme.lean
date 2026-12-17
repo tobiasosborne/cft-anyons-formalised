@@ -13,8 +13,8 @@ public import CftAnyons.Results.Fusion.FPDimUnique
 
 Module `integral-scheme-dichotomy`. A typed scheme is a finite family of elements `X t` of full
 support, such that for every type `t` some word of length at least two in the family has product
-`k t • X t` with `k t ≥ 1`. A nonempty scheme exists exactly when all Frobenius–Perron dimensions
-are integers. Products are taken in the order of the word, since the ring need not be commutative.
+`k t • X t` with `k t ≥ 1`. Given a Frobenius–Perron dimension, a nonempty scheme exists exactly
+when its basis values are integers. Products are taken in the order of the word.
 
 ## Main results
 
@@ -31,8 +31,9 @@ namespace CftAnyons.FusionRing.IsFPDim
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [Ring R] {F : FusionRing ι R}
   {d : R →+* ℝ}
 
-/-- If all Frobenius–Perron dimensions are integers `e x`, the regular element `X = ∑ x, e x • x`
-has full support, satisfies `X * y = e y • X`, and its powers are multiples of it.
+/-- If the basis values of a Frobenius–Perron dimension are integers `e x`, the regular element
+`X = ∑ x, e x • x` has full support, satisfies `X * y = e y • X`, and its positive powers are
+multiples of it.
 `module: integral-scheme-dichotomy.regular` -/
 theorem regular (hd : F.IsFPDim d) (e : ι → ℤ) (he : ∀ x, (e x : ℝ) = d (F.basis x)) :
     let X := ∑ x, e x • F.basis x
@@ -68,8 +69,8 @@ theorem regular (hd : F.IsFPDim d) (e : ι → ℤ) (he : ∀ x, (e x : ℝ) = d
       rw [pow_succ, ih, smul_mul_assoc, hsq, smul_smul, ← pow_succ, Nat.sub_add_cancel hs,
         Nat.add_sub_cancel]
 
-/-- If some Frobenius–Perron dimension is not an integer, every finite scheme of elements of full
-support is empty. `module: integral-scheme-dichotomy.no_scheme` -/
+/-- If a Frobenius–Perron dimension has a nonintegral basis value, every finite scheme of elements
+of full support is empty. `module: integral-scheme-dichotomy.no_scheme` -/
 theorem isEmpty_of_scheme (hd : F.IsFPDim d) (h : ∃ x, ∀ n : ℤ, d (F.basis x) ≠ n)
     {T : Type*} [Finite T] (X : T → R) (w : T → List T) (k : T → ℕ)
     (hX : ∀ t, F.FullSupport (X t)) (hw : ∀ t, 2 ≤ (w t).length) (hk : ∀ t, 1 ≤ k t)
@@ -113,11 +114,13 @@ theorem isEmpty_of_scheme (hd : F.IsFPDim d) (h : ∃ x, ∀ n : ℤ, d (F.basis
           gcongr
           exacts [hle a, hle b, hlist l]
       _ = M * M * (k u * d (X u)) := by rw [← hdu]; ring
-  have : M * M < M := mul_lt_of_lt_one_left hM_pos hM_lt
-  nlinarith [mul_pos hk_pos (hdpos u)]
+  rw [mul_left_comm (k u : ℝ) M] at hbound
+  have hsq : M * M < M := mul_lt_of_lt_one_left hM_pos hM_lt
+  exact (not_le_of_gt (mul_lt_mul_of_pos_right hsq (mul_pos hk_pos (hdpos u)))) hbound
 
-/-- If all Frobenius–Perron dimensions are integers, then for every `s ≥ 2` some element `X` of full
-support satisfies `X ^ s = k • X` with `k ≥ 1`. `module: integral-scheme-dichotomy.iff` -/
+/-- If a Frobenius–Perron dimension takes integer values on the basis, then for every `s ≥ 2` some
+element `X` of full support satisfies `X ^ s = k • X` with `k ≥ 1`.
+`module: integral-scheme-dichotomy.iff` -/
 theorem exists_one_type_scheme (hd : F.IsFPDim d) (h : ∀ x, ∃ n : ℤ, d (F.basis x) = n) {s : ℕ}
     (hs : 2 ≤ s) : ∃ (X : R) (k : ℕ), F.FullSupport X ∧ 1 ≤ k ∧ X ^ s = k • X := by
   choose e he using h
@@ -126,8 +129,8 @@ theorem exists_one_type_scheme (hd : F.IsFPDim d) (h : ∀ x, ∃ n : ℤ, d (F.
   refine ⟨_, ((∑ x, e x ^ 2) ^ (s - 1)).toNat, hX, by lia, ?_⟩
   rw [hpow s (by lia), ← natCast_zsmul, Int.toNat_of_nonneg (by lia)]
 
-/-- All Frobenius–Perron dimensions are integers if and only if a nonempty finite scheme of elements
-of full support exists. `module: integral-scheme-dichotomy.iff` -/
+/-- The basis values of a given Frobenius–Perron dimension are integers if and only if a nonempty
+finite scheme of elements of full support exists. `module: integral-scheme-dichotomy.iff` -/
 theorem integral_iff_exists_scheme (hd : F.IsFPDim d) : (∀ x, ∃ n : ℤ, d (F.basis x) = n) ↔
     ∃ (n : ℕ) (X : Fin (n + 1) → R) (w : Fin (n + 1) → List (Fin (n + 1))) (k : Fin (n + 1) → ℕ),
       (∀ t, F.FullSupport (X t)) ∧ (∀ t, 2 ≤ (w t).length) ∧ (∀ t, 1 ≤ k t) ∧
