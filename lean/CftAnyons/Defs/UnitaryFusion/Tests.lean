@@ -119,40 +119,15 @@ noncomputable example (X : C) [Simple X] : End X ≃⋆ₐ[ℂ] ℂ :=
     rw [← algebraMap_star_comm, AlgEquiv.commutes, AlgEquiv.commutes]
     rfl
 
-/-! ### Input (S) of the annulus
+/-! ### Test (c): the trace form
 
-Every part of (S) except the existence of standard duals is a theorem about given standard pairings.
-The existence is `HasStandardDuals C`, which a module is to prove. -/
-
-section InputS
-
-open ExactPairing
-
-variable {X X' Y Y' W W' : C} [ExactPairing X X'] [ExactPairing Y Y'] [ExactPairing W W']
-  [IsStandard X X'] [IsStandard Y Y'] [IsStandard W W']
-
-/-- (T) -/
-example (f : X ⟶ Y) : Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
-    (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f :=
-  ⟨(transpose_comp_evaluation X' Y' f).symm, dagger_evaluation_comp_transpose f⟩
-
-/-- The trace is cyclic, positive and faithful. -/
-example (f : X ⟶ Y) (g : Y ⟶ X) : trace Y Y' (g ≫ f) = trace X X' (f ≫ g) := trace_comp_comm f g
+It is positive definite for every pairing. The other parts of input (S) of the annulus need standard
+pairings and are the modules `spherical-trace` and `standard-duals-exist`. -/
 
 open scoped ComplexOrder in
-example (f : X ⟶ Y) : 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0) :=
-  ⟨traceForm_self_nonneg X' f, traceForm_self_eq_zero_iff X'⟩
-
-/-- (P), first identity -/
-example (h : X ⊗ Y ⟶ X ⊗ Y) : trace (X ⊗ Y) (Y' ⊗ X') h =
-    trace Y Y' (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y) := trace_tensor h
-
-/-- (P), second identity -/
-example (k : W ⊗ X' ⟶ W ⊗ X') : letI := daggerSwap X X'
-    trace (W ⊗ X') (X ⊗ W') k =
-      trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ε_ X X' ⊗≫ 𝟙 W) := trace_tensor_dual k
-
-end InputS
+example {X Y : C} (X' : C) [ExactPairing X X'] (f : X ⟶ Y) : 0 ≤ ExactPairing.traceForm X' f f ∧
+    (ExactPairing.traceForm X' f f = 0 ↔ f = 0) :=
+  ⟨ExactPairing.traceForm_self_nonneg X' f, ExactPairing.traceForm_self_eq_zero_iff X'⟩
 
 /-! ### Test (d): the bend map, and the statement of module A1 -/
 

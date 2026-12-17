@@ -35,8 +35,10 @@ is given by `RightRigidCategory C`, everything here applies with `X' = Xᘁ`.
 
 ## Main results
 
-* `CategoryTheory.ExactPairing.isStandard_tensor`: nested standard pairings are standard.
-* `CategoryTheory.ExactPairing.trace_tensor`: the trace of the nested pairing is an iterated trace.
+* `CategoryTheory.ExactPairing.transpose_surjective`: every `Y' ⟶ X'` is a transpose.
+* `CategoryTheory.ExactPairing.isStandard_tensorUnit`: the unit is its own standard dual.
+
+The traces of nested and of adjoint pairings are in `CftAnyons.Results.Fusion.SphericalTrace`.
 
 ## References
 
@@ -175,68 +177,6 @@ instance isStandard_tensorUnit : IsStandard (𝟙_ C) (𝟙_ C) where
     change ((ρ_ (𝟙_ C)).hom)† ≫ 𝟙_ C ◁ f ≫ (ρ_ (𝟙_ C)).hom =
       (ρ_ (𝟙_ C)).inv ≫ f ▷ 𝟙_ C ≫ ((ρ_ (𝟙_ C)).inv)†
     simp [unitors_equal, unitors_inv_equal]
-
-/-- A standard pairing of `X` with `X'` gives a standard pairing of `X'` with `X`. -/
-theorem isStandard_daggerSwap (X X' : C) [ExactPairing X X'] [IsStandard X X'] :
-    letI := daggerSwap X X'
-    IsStandard X' X := by
-  let := daggerSwap X X'
-  refine ⟨fun k ↦ ?_⟩
-  obtain ⟨f, rfl⟩ := transpose_surjective (X := X) (Y := X) X' X' k
-  change ((η_ X X')†)† ≫ X ◁ _ ≫ (η_ X X')† = (ε_ X X')† ≫ _ ▷ X ≫ ((ε_ X X')†)†
-  rw [DaggerCategory.dagger_dagger, DaggerCategory.dagger_dagger, transpose_comp_evaluation,
-    coevaluation_comp_transpose_assoc]
-  exact (IsStandard.trace_eq f).symm
-
-variable {X X' Y Y' : C} [ExactPairing X X'] [ExactPairing Y Y']
-
-/-- The trace for the nested pairing of `X ⊗ Y` is the trace over `Y` of the partial trace over
-`X`. -/
-theorem trace_tensor (h : X ⊗ Y ⟶ X ⊗ Y) :
-    trace (X ⊗ Y) (Y' ⊗ X') h =
-      trace Y Y' (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y) := by
-  simp only [trace, tensor_evaluation_eq, DaggerCategory.dagger_comp,
-    DaggerMonoidal.dagger_whiskerLeft, DaggerMonoidal.dagger_whiskerRight,
-    DaggerCategory.dagger_associator_inv, DaggerCategory.dagger_associator_hom,
-    DaggerCategory.dagger_leftUnitor_hom]
-  monoidal
-
-/-- If the pairings of `X` and `Y` are standard, then so is the trace over the nested pairing of
-`X ⊗ Y`, taken first over `Y` on the right. -/
-theorem trace_tensor' [IsStandard Y Y'] (h : X ⊗ Y ⟶ X ⊗ Y) :
-    trace (X ⊗ Y) (Y' ⊗ X') h =
-      trace X X' (𝟙 X ⊗≫ X ◁ η_ Y Y' ⊗≫ h ▷ Y' ⊗≫ X ◁ (η_ Y Y')† ⊗≫ 𝟙 X) := by
-  calc
-    _ = η_ Y Y' ≫ (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y) ▷ Y' ≫
-          (η_ Y Y')† := by
-      rw [trace_tensor, IsStandard.trace_eq]
-    _ = 𝟙 _ ⊗≫ (𝟙_ C ◁ η_ Y Y' ≫ (ε_ X X')† ▷ (Y ⊗ Y')) ⊗≫ X' ◁ h ▷ Y' ⊗≫
-          (ε_ X X' ▷ (Y ⊗ Y') ≫ 𝟙_ C ◁ (η_ Y Y')†) ⊗≫ 𝟙 _ := by monoidal
-    _ = _ := by
-      rw [whisker_exchange (ε_ X X')† (η_ Y Y'), ← whisker_exchange (ε_ X X') (η_ Y Y')†, trace]
-      monoidal
-
-/-- The nested pairing of two standard pairings is standard. -/
-instance isStandard_tensor [IsStandard X X'] [IsStandard Y Y'] :
-    IsStandard (X ⊗ Y) (Y' ⊗ X') where
-  trace_eq h := by
-    rw [trace_tensor', IsStandard.trace_eq, tensor_coevaluation_eq]
-    simp only [DaggerCategory.dagger_comp, DaggerMonoidal.dagger_whiskerLeft,
-      DaggerMonoidal.dagger_whiskerRight, DaggerCategory.dagger_associator_inv,
-      DaggerCategory.dagger_associator_hom, DaggerCategory.dagger_leftUnitor_inv]
-    monoidal
-
-/-- The trace for the nested pairing of `W ⊗ X'` with `X ⊗ W'` is the trace over `W` of the partial
-trace over `X'` on the right. -/
-theorem trace_tensor_dual {W W' : C} [ExactPairing W W'] [IsStandard X X'] (k : W ⊗ X' ⟶ W ⊗ X') :
-    letI := daggerSwap X X'
-    trace (W ⊗ X') (X ⊗ W') k =
-      trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ε_ X X' ⊗≫ 𝟙 W) := by
-  let := daggerSwap X X'
-  have := isStandard_daggerSwap X X'
-  rw [trace_tensor']
-  change trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ((ε_ X X')†)† ⊗≫ 𝟙 W) = _
-  rw [DaggerCategory.dagger_dagger]
 
 end ExactPairing
 
