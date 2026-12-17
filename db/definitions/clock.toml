@@ -31,3 +31,16 @@ statement = '''Let $n,R\ge1$, $N=nR$ and let $\mathcal V$ be a finite set of spi
 lean = "CftAnyons.sparseWord"
 lean_status = "project"
 uses = ["fin"]
+
+[[definition]]
+id = "clock-form"
+term = "clock form"
+statement = '''Let $F,M,G$ be complex inner product spaces, $i\colon F\to M$ and $j\colon G\to M$ isometries, $\delta\in\RR$, $n\ge1$ and $m\ge0$. For $f\in F$, $u_1,\dots,u_n\in M$, $g\in G$ and $w_1,\dots,w_m\in F$ the clock form is
+$$\mathcal E(x)=\norm{u_1-\delta\,if}^2+\sum_{y=1}^{n-1}\norm{u_{y+1}-u_y}^2+\norm{u_n-jg}^2+\norm{w_1-\delta f}^2+\sum_{k=1}^{m-1}\norm{w_{k+1}-w_k}^2,\qquad x=(f,u_1,\dots,u_n,g,w_1,\dots,w_m),$$
+without the last two terms if $m=0$. The first three terms are the $n+1$ edges of the main path, the others the $m$ edges of the branch.'''
+lean = "CftAnyons.clockForm"
+lean_status = "project"
+uses = ["isometry", "norm"]
+lean_form = '''noncomputable def clockForm (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (δ : ℝ) {n m : ℕ} (f : F) (u : Fin n → M) (g : G) (w : Fin m → F) : ℝ :=
+  ∑ y : Fin (n + 1), ‖(Fin.snoc u (j g) : Fin (n + 1) → M) y - (Fin.cons (δ • i f) u : Fin (n + 1) → M) y‖ ^ 2 +
+    ∑ k : Fin m, ‖w k - (Fin.cons (δ • f) w : Fin (m + 1) → F) k.castSucc‖ ^ 2'''

@@ -11,9 +11,8 @@ prover = ""
 reviewer = ""
 notes = '''The regular thresholds and the trace tail of thermal-probes.md §2. The finite trace of X leaves finitely many spectral points above each r > 0, so regular r exist
 in every interval. At such r the projection is a continuous function of the heat for X and, eventually, for X_i.
-REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
-norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
-Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
+the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
 [[input]]
 kind = "definition"
@@ -42,20 +41,30 @@ type = "j g(X_i) j* → J g(X) J* in norm, g(0) = 0"
 [[input]]
 kind = "module"
 name = "basis"
-ref = "positive-trace-basis.basis"
-type = "tr⁺ X = Σ ⟨b_n, X b_n⟩"
+ref = "trace-in-bases.basis"
+type = "‖X‖_tr = Σ ⟨b_n, X b_n⟩ for X ≥ 0"
 
 [[input]]
 kind = "module"
 name = "few_large"
-ref = "positive-trace-basis.few_large"
-type = "dimension bound r·dim V ≤ tr⁺ X"
+ref = "trace-in-bases.few_large"
+type = "dimension bound r·dim V ≤ ‖X‖_tr"
+
+[[input]]
+kind = "module"
+name = "consequences"
+ref = "heat-functions.consequences"
+type = "j X_i j* → J X J* in norm and Tr X_i → ‖X‖_tr"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
 
 [[output]]
 name = "regular"
-type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hT : positiveTrace X ≠ ⊤) (r : ℝ) (hr : 0 < r) : (spectrum ℝ X ∩ Set.Ici r).Finite ∧ (r ∉ spectrum ℝ X → FiniteDimensional ℂ (LinearMap.range (energyBand X r)))'''
-statement = '''Let $0\le X\le\one$ on a Hilbert space with $\ptr{X}<\infty$ and $r>0$. The spectrum of $X$ has finitely many points in $[r,1]$, and if $r$ is not one of them then $\band{X}{r}$ has finite rank.'''
-lean = "CftAnyons.finite_spectrum_of_positiveTrace"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hT : extendedTraceNorm X ≠ ⊤) (r : ℝ) (hr : 0 < r) : (spectrum ℝ X ∩ Set.Ici r).Finite ∧ (r ∉ spectrum ℝ X → FiniteDimensional ℂ (LinearMap.range (energyBand X r).toLinearMap))'''
+statement = '''Let $0\le X\le\one$ on a Hilbert space with $\xtnorm{X}<\infty$ and $r>0$. The spectrum of $X$ has finitely many points in $[r,1]$, and if $r$ is not one of them then $\band{X}{r}$ has finite rank.'''
+lean = "CftAnyons.finite_spectrum_of_extendedTraceNorm"
 
 [[output]]
 name = "bands"

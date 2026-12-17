@@ -1,6 +1,7 @@
 -- The root file imports every file of the library. `scripts/gate.py scan` enforces this.
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BendMap
+import CftAnyons.Defs.ClockForm
 import CftAnyons.Defs.Dagger.Basic
 import CftAnyons.Defs.Dagger.Dual
 import CftAnyons.Defs.Dagger.Linear
@@ -40,6 +41,7 @@ import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
+import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.LowBandAngles

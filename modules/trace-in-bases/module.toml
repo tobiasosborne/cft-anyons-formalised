@@ -1,0 +1,78 @@
+id = "trace-in-bases"
+title = "Traces of positive and of trace class operators in orthonormal bases"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.TraceInBases"
+prover = ""
+reviewer = ""
+notes = '''Helper for L60; the source uses these facts without proof. `basis`: Cauchy–Schwarz for the form ⟨f, Xe⟩ reduces the supremum to f = e, then Σ_F ‖X^{1/2}e‖² = Σ_F Σ_n |⟨X^{1/2}b_n, e⟩|², Tonelli and Bessel.
+`few_large` is the counting bound that replaces compactness of X. `trace`: a self-adjoint T is T₊ − T₋, and T₊ is the norm limit of T f_ε(T) with 0 ≤ f_ε ≤ 1, so both parts have finite trace norm and `basis` applies.'''
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "rpow"
+ref = "mathlib-cfc-rpow"
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "extended-trace-norm.norm"
+type = "‖T‖ ≤ ‖T‖_tr, triangle inequality, adjoints"
+
+[[input]]
+kind = "module"
+name = "ideal"
+ref = "extended-trace-norm.ideal"
+type = "‖ATB‖_tr ≤ ‖A‖ ‖T‖_tr ‖B‖"
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "extended-trace-norm.isometry"
+type = "‖V T W*‖_tr = ‖T‖_tr"
+
+[[input]]
+kind = "module"
+name = "lsc"
+ref = "extended-trace-norm.lower_semicontinuous"
+type = "‖T‖_tr ≤ C for weak limits"
+
+[[output]]
+name = "basis"
+type = '''(X : H →L[ℂ] H) (hX : 0 ≤ X) (b : HilbertBasis κ ℂ H) : extendedTraceNorm X = ∑' n, ‖⟪b n, X (b n)⟫_ℂ‖ₑ'''
+statement = '''Let $X\ge0$ in $\BH{H}$ and let $(b_n)$ be an orthonormal basis of the Hilbert space $H$. Then $\xtnorm{X}=\sum_n\ip{b_n}{Xb_n}$ in $[0,\infty]$. If $H$ is finite-dimensional, $\xtnorm{X}=\Tr X$.'''
+lean = "CftAnyons.extendedTraceNorm_eq_tsum"
+
+[[output]]
+name = "few_large"
+type = '''(X : H →L[ℂ] H) (hX : 0 ≤ X) (V : Submodule ℂ H) (r : ℝ) (hr : 0 < r) (hV : ∀ x ∈ V, r * ‖x‖ ^ 2 ≤ (⟪x, X x⟫_ℂ).re) (hT : extendedTraceNorm X ≠ ⊤) : FiniteDimensional ℂ V ∧ r * Module.finrank ℂ V ≤ (extendedTraceNorm X).toReal'''
+statement = '''If $X\ge0$, $\xtnorm{X}<\infty$, $r>0$ and a subspace $V\subset H$ has $\ip{x}{Xx}\ge r\norm{x}^2$ for all $x\in V$, then $V$ is finite-dimensional and $r\dimn{V}\le\xtnorm{X}$.'''
+lean = "CftAnyons.finrank_le_of_extendedTraceNorm"
+
+[[output]]
+name = "trace"
+type = '''(T : H →L[ℂ] H) (hT : extendedTraceNorm T ≠ ⊤) (b : HilbertBasis κ ℂ H) (V : H →ₗᵢ[ℂ] H') (b' : HilbertBasis κ' ℂ H') : Summable (fun n ↦ ⟪b n, T (b n)⟫_ℂ) ∧ ‖∑' n, ⟪b n, T (b n)⟫_ℂ‖ₑ ≤ extendedTraceNorm T ∧
+  ∑' n, ⟪b' n, (V.toContinuousLinearMap ∘L T ∘L (V.toContinuousLinearMap)†) (b' n)⟫_ℂ = ∑' n, ⟪b n, T (b n)⟫_ℂ'''
+statement = '''Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$ and $(b_n)$ an orthonormal basis of $H$. Then $\sum_n\ip{b_n}{Tb_n}$ converges absolutely and its absolute value is at most $\xtnorm{T}$. If $V\colon H\to H'$ is an isometry into a Hilbert space with orthonormal basis $(b'_n)$, then $\sum_n\ip{b'_n}{VT\adj{V}b'_n}=\sum_n\ip{b_n}{Tb_n}$. For $V=\one$ this says that the sum does not depend on the basis.'''
+lean = "CftAnyons.summable_inner_of_extendedTraceNorm"
