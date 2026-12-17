@@ -1,4 +1,6 @@
 -- The root file imports every file of the library. `scripts/gate.py scan` enforces this.
+import CftAnyons.Defs.AnnulusOperator
+import CftAnyons.Defs.ArcOperator
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.ClockForm
@@ -23,12 +25,15 @@ import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
+import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
+import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.TensorPower
+import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
