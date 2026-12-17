@@ -10,23 +10,29 @@ In particular its support depends only on the set
 $\{\sigma:n_\sigma>0\}$.
 \par\texttt{existence}. If every $a\in\Irr$ has some
 $\sigma\in\kappa$ with $m_{\sigma a}>0$, then the site $n\equiv1$
-has a vacancy and $\Supp{F(n)}=\Irr$, so it generates.
+is admissible and $\Supp{F(n)}=\Irr$.
+\par\texttt{indicator}. For every $S\subseteq\kappa$, the indicator
+of $S$ is admissible if and only if $u\in S$ and
+$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generates. For every ring
+homomorphism $d\colon R\to\RR$ its cost is
+$\sum_{\sigma\in S}d(F(\sigma))$.
 \par\texttt{reduction}. Let $d$ be a Frobenius--Perron dimension.
 Every admissible $n_0$ of least cost $d(F(n_0))$ among admissible
 sites is the indicator of a set $S\subseteq\kappa$ with $u\in S$.
-Consequently, if some admissible site exists, the least cost
-exists and equals the minimum of $\sum_{\sigma\in S}d(F(\sigma))$
-over the finitely many $S\ni u$ with
-$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generating.
 \par\texttt{minimum}. Let $d$ be a Frobenius--Perron dimension.
 If some admissible site exists, then there is a set $S\subseteq\kappa$
 with $u\in S$ whose indicator is admissible and for which
 $\sum_{\sigma\in S}d(F(\sigma))\le d(F(n))$ for every admissible $n$.
+With \texttt{indicator}, the least cost exists and is the minimum of
+$\sum_{\sigma\in S}d(F(\sigma))$ over the sets $S\ni u$ with
+$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generating.
 \par\texttt{lower\_bound}. Let $d$ be a Frobenius--Perron dimension
 and $n$ admissible. Then $A=\Supp{F(n)}\setminus\{\funit\}$
-generates and $d(F(n))\ge1+\sum_{a\in A}d_a$. Hence the least cost
-is at least $1+w$, where $w$ is the least $\sum_{a\in A}d_a$ over
-generating sets $A$ of non-unit labels.
+generates and $d(F(n))\ge1+\sum_{a\in A}d_a$.
+\par\texttt{weight\_bound}. Let $d$ be a Frobenius--Perron dimension.
+Among the generating sets $A$ of non-unit labels the least weight
+$w=\min_A\sum_{a\in A}d_a$ exists, and $d(F(n))\ge1+w$ for every
+admissible $n$.
 \end{statement}
 \begin{proof}
 \step{1}{1} For every site $n$ and every $a\in\Irr$,
@@ -43,11 +49,12 @@ so \dref{fusion-support} gives the equality. Its right side uses
 only the set of positive multiplicities.
 
 \step{1}{2} If every $a\in\Irr$ has some $\sigma$ with
-$m_{\sigma a}>0$, then $n\equiv1$ has a vacancy and has full
-support, and it generates.
+$m_{\sigma a}>0$, then $n\equiv1$ is admissible and has full
+support.
 \pf This site has $n_u=1$. The hypothesis and
 $\langle1\rangle1$ give $\coef{F(n)}{a}>0$ for every $a$.
-Apply \dref{fusion-support} and \dref{generating-set}.
+Apply \dref{fusion-support}, \dref{generating-set} and
+\dref{admissible-site}.
 
 \par Assume from here on that $d$ is a Frobenius--Perron dimension.
 Let $d_\sigma=d(F(\sigma))$ for $\sigma\in\kappa$.
@@ -64,11 +71,13 @@ and all other terms are nonnegative.
 \step{1}{4} For every $S\subseteq\kappa$, its indicator is
 admissible exactly when $u\in S$ and
 $\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generates. Its cost
-is $\sum_{\sigma\in S}d_\sigma$.
+is $\sum_{\sigma\in S}d_\sigma$, and this cost formula holds for
+every ring homomorphism $d\colon R\to\RR$.
 \pf The indicator takes value $1$ exactly on $S$. The two
 conditions of \dref{admissible-site} become the claimed
 conditions by $\langle1\rangle1$, and the cost follows from
-$\langle1\rangle3$.
+the cost formula in $\langle1\rangle3$, whose proof uses only that
+$d$ is additive.
 
 \step{1}{5} For every admissible $n$, its set
 $S=\{\sigma\in\kappa:n_\sigma>0\}$ contains $u$, and its indicator
@@ -130,8 +139,7 @@ This uses $d_{\funit}=d(1)=1$ and positivity of $d_a$ from
 \dref{fp-dimension}.
 
 \step{1}{9} The least weight $w$ of a generating set of non-unit
-labels exists, and if an admissible site exists its least cost
-is at least $1+w$.
+labels exists, and $d(F(n))\ge1+w$ for every admissible $n$.
 \pf The generating sets of non-unit labels form a finite family
 because $\Irr$ is finite by \dref{fusion-ring}. The family contains
 $\Irr\setminus\{\funit\}$ since any fusion subset containing it
@@ -139,13 +147,12 @@ contains $\funit$ by \dref{fusion-subset}, so it is full. Compare
 the finite family of weights as in $\langle1\rangle6$ to obtain $w$.
 For any admissible site, $\langle1\rangle8$ supplies a generating
 set $A$ of non-unit labels and gives cost at least
-$1+\sum_{a\in A}d_a\ge1+w$. When an admissible site exists this
-applies to the minimiser in $\langle1\rangle6$.
+$1+\sum_{a\in A}d_a\ge1+w$.
 
 \qedstep{1}
 \pf The support and existence outputs are $\langle1\rangle1$ and
-$\langle1\rangle2$. Reduction uses $\langle1\rangle7$ and
-$\langle1\rangle6$, the latter also gives the minimum output, and
-the lower bound follows from $\langle1\rangle8$ and
+$\langle1\rangle2$, the indicator output is $\langle1\rangle4$,
+reduction is $\langle1\rangle7$ and minimum is $\langle1\rangle6$.
+The lower bound is $\langle1\rangle8$ and the weight bound is
 $\langle1\rangle9$.
 \end{proof}
