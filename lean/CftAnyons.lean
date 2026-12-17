@@ -12,15 +12,18 @@ import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.HalfE8
+import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
+import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
+import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
@@ -29,6 +32,7 @@ import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.Virasoro
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
+import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExteriorPowerInner
@@ -51,6 +55,7 @@ import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
+import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
