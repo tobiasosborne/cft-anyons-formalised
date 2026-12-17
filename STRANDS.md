@@ -36,18 +36,25 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 | | Running | Next, in order |
 |---|---|---|
 | Opus | modes: Lean of ratio-bank-routing and wedge-pairs | fusion: Lean of support-iteration. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | fusion: Lean review of `t3/lean-product-heat-proofs` | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Sol | limits: Lean of R3 and A3 | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | carrier: Lean review of `t3/hardcore-ring-bound-hopping` | advisor: the first audit of the whole library (`briefs/audit.md`), once the branches now in flight have landed. modes: Lean of ratio-bank-unitary, as a trial prover. Lean checks the proof, so the risk is low |
+| Muse | advisor: the first audit of the whole library (`briefs/audit.md`) | modes: Lean of ratio-bank-unitary, once the Opus branch with the bank definitions has landed, as a trial prover. Lean checks the proof, so the risk is low |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
 
-Tranche 1: L8 §2 equation (3) first, the dimension-independent comparison of a perturbed low band, then
-the heat comparison of L8 as its own module. L10 §2, the hard-core hopping bound in each mark count. The
-scalar, unit-only part of L7, L14 §§2 and 3 and L15 §§1 and 2 (legal words, path kernel and gap, the sweep,
-sparse prefixes). No constant may depend on a dimension.
+Tranche 1 is done (339a043): all 15 modules verified. It covers L8 §2 and its heat comparison, L10 §2, and the
+scalar, unit-only part of L7, L14 §§2 and 3 and L15 §§1 and 2. The full rows are not proved.
+
+Tranche 2, towards L10 §3, L14 §3 and L15:
+1. heat for two nested gaps; 2. reducing sectors; 3. `clock-gap` with a spin factor; 8. L15 §3, removing the
+offset multiplicity. These need no categorical input and come first. Then 4. the selector as an operator on the sum
+over words (carrier owns it, the advisor sees its database entries first), 5. compressions to the one-mark kernel,
+6. the coherent state and its idle replacement, 7. the scaling assembly. No constant may depend on a dimension.
+
+Categorical input enters as visible hypotheses that the unit-only scalar code satisfies. Fusion proves them
+later from A1 and L7 §§1 to 3. The compatibility condition of `clock-gap` is a named input at every use.
 
 ## modes: one-particle waves, banks and Fock space
 

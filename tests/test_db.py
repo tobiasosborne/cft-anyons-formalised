@@ -106,7 +106,7 @@ class Check(unittest.TestCase):
         self.assertIn("CftAnyons.Bank not found", self.errors())
 
     def test_lean_instances(self):
-        self.write("lean/CftAnyons/Results/X.lean", "noncomputable instance (priority := 100) instRogue : Nat := 0\n")
+        self.write("lean/CftAnyons/Defs/X.lean", "noncomputable instance (priority := 100) instRogue : Nat := 0\n")
         self.assertEqual("", self.errors())  # an instance need not be registered
         self.write("lean/CftAnyons/Defs/Bank.lean",
                    "namespace CftAnyons\n@[reducible] instance Bank : Foo Nat where\nend CftAnyons\n")
@@ -165,6 +165,18 @@ class Check(unittest.TestCase):
         self.write("modules/b/lamport.tex", "")
         self.write("lean/CftAnyons/Results/B.lean", "import CftAnyons.Results.A\n")
         self.assertIn("not a declared input", self.errors())
+
+    def test_rules_file(self):
+        self.write("modules/a/module.toml", module("a", extra='lean_module = "CftAnyons.Results.A"'))
+        self.write("modules/b/module.toml", module("b", extra='lean_module = "CftAnyons.Results.B"'))
+        self.write("modules/b/lamport.tex", "")
+        self.write("lean/CftAnyons/Results/BankRules.lean", "public import CftAnyons.Results.A\n")
+        self.write("lean/CftAnyons/Results/B.lean", "import CftAnyons.Results.BankRules\n")
+        e = self.errors()
+        self.assertIn("belongs to no module", e)
+        self.assertIn("b: Lean file imports a, not a declared input", e)
+        self.write("db/definitions/a.toml", DEFS + 'rules = "CftAnyons.Results.BankRules"\n')
+        self.assertNotIn("belongs to no module", self.errors())
 
     def test_mathlib_output_needs_no_restatement(self):
         head = 'lean_module = "CftAnyons.Results.A"'
