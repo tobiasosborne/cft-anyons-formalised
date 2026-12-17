@@ -1,0 +1,94 @@
+id = "effective-heat"
+title = "Heat and time evolution of an operator with a reducing effective band"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L8"]
+source_files = ["research/annular-programs.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.EffectiveHeat"
+prover = ""
+reviewer = ""
+notes = '''The heat and time comparison of L8 §2 after equation (3), stated for what it uses: an isometry W whose range
+reduces T, a lower bound for T off that range, an effective operator W*TW close to K₀, and a contraction D close
+to W. L8 applies it once (low-band-heat). L10 §3 and L14 §3 apply it after two steps of the polar estimate
+(two-stage-band). The complement term is the only place where a dimension enters.'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "exp-perturbation.heat"
+type = "self-adjoint X, Y ≥ -κ, ‖X - Y‖ ≤ ε: traceNorm (e^{-tX} - e^{-tY}) ≤ t ε e^{t(κ+ε)/2} Tr e^{-tY/2}"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "exp-perturbation.unitary"
+type = "self-adjoint X, Y: ‖e^{-itX} - e^{-itY}‖ ≤ |t| ‖X - Y‖"
+
+[[input]]
+kind = "module"
+name = "tnorm_norm"
+ref = "trace-norm.norm"
+type = "traceNorm is a norm"
+
+[[input]]
+kind = "module"
+name = "tnorm_ideal"
+ref = "trace-norm.ideal"
+type = "traceNorm (A X B) ≤ ‖A‖ * traceNorm X * ‖B‖"
+
+[[input]]
+kind = "module"
+name = "tnorm_pos"
+ref = "trace-norm.pos"
+type = "0 ≤ X → traceNorm X = Tr X"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "heat_bound"
+type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (W : K →L[ℂ] H) (hW : W.adjoint ∘L W = 1)
+  (hc : Commute T (W ∘L W.adjoint)) (lam : ℝ) (hlam : ∀ x ∈ (LinearMap.range W)ᗮ, lam * ‖x‖ ^ 2 ≤ re ⟪x, T x⟫_ℂ)
+  (K₀ : K →L[ℂ] K) (hK₀ : IsSelfAdjoint K₀) (ε κ η : ℝ) (hε : ‖W.adjoint ∘L T ∘L W - K₀‖ ≤ ε) (hκ : -κ • 1 ≤ K₀)
+  (D : K →L[ℂ] H) (hD : ‖D‖ ≤ 1) (hη : ‖D - W‖ ≤ η) (t : ℝ) (ht : 0 ≤ t) :
+  traceNorm (exp (-(t:ℂ) • T) - D ∘L exp (-(t:ℂ) • K₀) ∘L D.adjoint) ≤
+    (finrank ℂ H - finrank ℂ K) * Real.exp (-t * lam) +
+    (t * ε * Real.exp (t * (κ / 2 + ε)) + 2 * η * Real.exp (t * κ / 2)) * (trace (exp (-(t/2:ℂ) • K₀))).re'''
+statement = '''Let $K,H$ be finite-dimensional complex inner product spaces, $T$ a self-adjoint operator on $H$ and $W\colon K\to H$ an isometry such that $T$ commutes with $W\adj{W}$. Let $\lambda\in\RR$ with $\RePart\ip{x}{Tx}\ge\lambda\norm{x}^2$ for all $x\in\orth{(\ran{W})}$. Let $K_0$ be self-adjoint on $K$ and $\varepsilon,\kappa,\eta\in\RR$ with $\norm{\adj{W}TW-K_0}\le\varepsilon$ and $K_0\ge-\kappa\one$, and let $D\colon K\to H$ be a contraction with $\norm{D-W}\le\eta$. Then for every $t\ge0$
+$$\tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K})\,\ee^{-t\lambda}+\Big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\eta\,\ee^{t\kappa/2}\Big)\Tr\ee^{-tK_0/2}.$$'''
+lean = ""
+
+[[output]]
+name = "evolution_bound"
+type = '''(setting of heat_bound, without lam and κ) (t : ℝ) : ‖exp ((-(t:ℂ) * I) • T) ∘L D - D ∘L exp ((-(t:ℂ) * I) • K₀)‖ ≤ 2 * η + |t| * ε'''
+statement = '''In the setting of heat_bound, without $\lambda$ and $\kappa$, for every $t\in\RR$, $\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\eta+\abs{t}\,\varepsilon$.'''
+lean = ""
+
+[[output]]
+name = "heat_limit"
+type = '''(families K H : ℕ → Type*, with instances, and T n, W n, lam n, K₀ n, D n as in heat_bound for every n) (κ : ℝ) (hκ : ∀ n, -κ • 1 ≤ K₀ n)
+  (htr : ∀ s > 0, ∃ C, ∀ n, (trace (exp (-(s:ℂ) • K₀ n))).re ≤ C)
+  (hε : Tendsto (fun n ↦ ‖(W n).adjoint ∘L T n ∘L W n - K₀ n‖) atTop (𝓝 0)) (hη : Tendsto (fun n ↦ ‖D n - W n‖) atTop (𝓝 0))
+  (hdim : ∀ t > 0, Tendsto (fun n ↦ finrank ℂ (H n) * Real.exp (-t * lam n)) atTop (𝓝 0)) :
+  ∀ t > 0, Tendsto (fun n ↦ traceNorm (exp (-(t:ℂ) • T n) - D n ∘L exp (-(t:ℂ) • K₀ n) ∘L (D n).adjoint)) atTop (𝓝 0)'''
+statement = '''For each $n\in\NN$ let $K_n,H_n,T_n,W_n,\lambda_n,K_{0,n}$ and $D_n$ be as in heat_bound. Assume: there is $\kappa\in\RR$ with $K_{0,n}\ge-\kappa\one$ for all $n$; for every $s>0$ the traces $\Tr\ee^{-sK_{0,n}}$ are bounded in $n$; $\norm{\adj{W_n}T_nW_n-K_{0,n}}\to0$ and $\norm{D_n-W_n}\to0$; and $\dimn{H_n}\,\ee^{-t\lambda_n}\to0$ for every $t>0$. Then $\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$ for every $t>0$.'''
+lean = ""

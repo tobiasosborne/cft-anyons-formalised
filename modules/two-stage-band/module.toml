@@ -1,0 +1,75 @@
+id = "two-stage-band"
+title = "Two nested gaps: the polar estimate applied twice"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L10", "L14"]
+source_files = ["research/mobile-selector.md", "research/mobile-sweep.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.TwoStageBand"
+prover = ""
+reviewer = ""
+notes = '''The dimension-free part of L10 §3 items 1 and 2 and of the last paragraph of L14 §3: first the selector
+C = n^{4p+46} C_n (or s_n^{54} C) fixes one mark, then the hopping G = n^{2p+16}(G_n − b_n) selects its coherent
+state, and the programs B act on what is left. Only the one-mark sector is meant: the other mark counts are
+reducing subspaces on which the sources bound the energy from below separately. The error of the first step enters
+the second as a perturbation. The heat and time comparison then is effective-heat with this W. The output names the
+isometry W only by its properties.'''
+
+[[input]]
+kind = "module"
+name = "low_isometry"
+ref = "low-band-compression.isometry"
+type = "V† V = 1 ∧ V V† = Q"
+
+[[input]]
+kind = "module"
+name = "low_close"
+ref = "low-band-compression.close"
+type = "‖V - U‖ ≤ 4β/Γ"
+
+[[input]]
+kind = "module"
+name = "low_compression"
+ref = "low-band-compression.compression"
+type = "‖V†(A + B)V - U†BU‖ ≤ 8β²/Γ"
+
+[[input]]
+kind = "module"
+name = "high_form"
+ref = "low-band-angles.high_form"
+type = "(Γ - β)‖x‖² ≤ re ⟪x, (A + B) x⟫ on the complement of the band"
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "spectral-gap.commute"
+type = "for self-adjoint T: T commutes with its spectral projection"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[output]]
+name = "band"
+type = '''[FiniteDimensional ℂ K₂] [FiniteDimensional ℂ K₁] [FiniteDimensional ℂ H] (U₁ : K₁ →L[ℂ] H) (hU₁ : U₁† U₁ = 1) (U₂ : K₂ →L[ℂ] K₁) (hU₂ : U₂† U₂ = 1)
+  (C G B : H →L[ℂ] H) (β b Γ γ : ℝ) (hG : IsSelfAdjoint G) (hB : IsSelfAdjoint B)
+  (hC : C U₁ U₁† = 0) (hC' : Γ • (1 - U₁ U₁†) ≤ C) (hβ : ‖G + B‖ ≤ β) (hΓ : 4 * β < Γ)
+  (hG₀ : U₁† G U₁ U₂ U₂† = 0) (hG₁ : γ • (1 - U₂ U₂†) ≤ U₁† G U₁) (hb : ‖B‖ ≤ b) (let β' := b + 8 * β ^ 2 / Γ) (hγ : 4 * β' < γ) (let T := C + G + B) :
+  ∃ W : K₂ →L[ℂ] H, W† W = 1 ∧ Commute T (W W†) ∧ ‖W - U₁ U₂‖ ≤ 4 * β / Γ + 4 * β' / γ ∧
+    ‖W† T W - (U₁ U₂)† B (U₁ U₂)‖ ≤ 8 * β ^ 2 / Γ + 8 * β' ^ 2 / γ ∧
+    ∀ x ∈ (LinearMap.range W)ᗮ, min (Γ - β) (γ - β') * ‖x‖ ^ 2 ≤ re ⟪x, T x⟫_ℂ'''
+statement = '''Let $K_2,K_1,H$ be finite-dimensional complex inner product spaces, $U_1\colon K_1\to H$ and $U_2\colon K_2\to K_1$ isometries, $P_1=U_1\adj{U_1}$ and $P_2=U_2\adj{U_2}$. Let $C,G,B$ be operators on $H$ with $G$ and $B$ self-adjoint, and $\beta,b,\Gamma,\gamma\in\RR$ with
+$$CP_1=0,\quad C\ge\Gamma(\one-P_1),\quad\norm{G+B}\le\beta,\quad\Gamma>4\beta,\quad\norm{B}\le b.$$
+Put $G_1=\adj{U_1}GU_1$ and $\beta'=b+8\beta^2/\Gamma$, and assume $G_1P_2=0$, $G_1\ge\gamma(\one-P_2)$ and $\gamma>4\beta'$. Let $T=C+G+B$ and $U=U_1U_2$. Then there is an isometry $W\colon K_2\to H$ such that $T$ commutes with $W\adj{W}$,
+$$\norm{W-U}\le\frac{4\beta}{\Gamma}+\frac{4\beta'}{\gamma},\qquad\norm{\adj{W}TW-\adj{U}BU}\le\frac{8\beta^2}{\Gamma}+\frac{8\beta'^2}{\gamma},$$
+and $\RePart\ip{x}{Tx}\ge\min(\Gamma-\beta,\gamma-\beta')\norm{x}^2$ for every $x\in\orth{(\ran{W})}$.'''
+lean = ""
