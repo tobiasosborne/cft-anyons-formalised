@@ -8,17 +8,15 @@ module
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-! # The finite-dimensional trace norm -/
 
 @[expose] public section
 
 namespace CftAnyons
-
-local instance (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] : CompleteSpace E :=
-  FiniteDimensional.completeSpace ℂ E
 
 /-- The trace of the positive square root of `X† X`. `db: trace-norm` -/
 noncomputable def traceNorm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]

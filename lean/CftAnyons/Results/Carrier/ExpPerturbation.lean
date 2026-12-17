@@ -23,10 +23,6 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
-local instance (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] : CompleteSpace E :=
-  FiniteDimensional.completeSpace ℂ E
-
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
 
 local notation "Tr" => LinearMap.trace ℂ H
@@ -82,12 +78,13 @@ theorem le_add_smul_one_of_norm_sub_le (X Y : H →L[ℂ] H)
   rw [norm_sub_rev Y X, Algebra.algebraMap_eq_smul_one] at h
   exact sub_le_iff_le_add'.mp (h.trans (smul_le_smul_of_nonneg_right hε zero_le_one))
 
-/-- The heat trace satisfies the shifted Loewner comparison.
-`module: exp-perturbation.trace_mono` -/
+/-- The heat traces of two self-adjoint operators compare when `Y ≤ X + ε • 1` in the Loewner order,
+in particular when `‖X - Y‖ ≤ ε`. `module: exp-perturbation.trace_mono` -/
 theorem re_trace_exp_neg_le (X Y : H →L[ℂ] H) (hX : IsSelfAdjoint X) (hY : IsSelfAdjoint Y)
-    (ε s : ℝ) (hs : 0 ≤ s) (h : Y ≤ X + ε • 1) :
+    (ε s : ℝ) (hs : 0 ≤ s) (h : Y ≤ X + ε • 1 ∨ ‖X - Y‖ ≤ ε) :
     (Tr (exp (-s • X) : H →L[ℂ] H)).re ≤
       Real.exp (s * ε) * (Tr (exp (-s • Y) : H →L[ℂ] H)).re := by
+  replace h : Y ≤ X + ε • 1 := h.elim id (le_add_smul_one_of_norm_sub_le X Y hX hY)
   have hsym := isSelfAdjoint_iff_isSymmetric.mp hX
   let b := hsym.eigenvectorBasis rfl
   change (Tr ((exp (-s • X) : H →L[ℂ] H) : H →ₗ[ℂ] H)).re ≤ _
@@ -118,14 +115,6 @@ theorem re_trace_exp_neg_le (X Y : H →L[ℂ] H) (hX : IsSelfAdjoint X) (hY : I
       Real.exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_left hdiag hs])
     _ ≤ _ := by rw [Real.exp_add]; exact mul_le_mul_of_nonneg_left hJ (by positivity)
 
-/-- The heat trace comparison for a norm perturbation. `module: exp-perturbation.trace_mono` -/
-theorem re_trace_exp_neg_le_of_norm_sub_le (X Y : H →L[ℂ] H)
-    (hX : IsSelfAdjoint X) (hY : IsSelfAdjoint Y) (ε s : ℝ) (hs : 0 ≤ s)
-    (hε : ‖X - Y‖ ≤ ε) :
-    (Tr (exp (-s • X) : H →L[ℂ] H)).re ≤
-      Real.exp (s * ε) * (Tr (exp (-s • Y) : H →L[ℂ] H)).re :=
-  re_trace_exp_neg_le X Y hX hY ε s hs (le_add_smul_one_of_norm_sub_le X Y hX hY hε)
-
 /-- A lower spectral bound controls the operator norm of the heat operator.
 `module: exp-perturbation.heat` -/
 theorem norm_exp_neg_smul_le (X : H →L[ℂ] H) (hX : IsSelfAdjoint X)
@@ -146,10 +135,43 @@ theorem traceNorm_exp_neg_smul (X : H →L[ℂ] H) (hX : IsSelfAdjoint X) (s : �
   have h := traceNorm_of_nonneg (exp (-s • X)) ((IsSelfAdjoint.all (-s)).smul hX).exp_nonneg
   simpa only [Complex.ofReal_re] using congrArg Complex.re h
 
+/-- A lower spectral bound `lam` controls the heat trace by the dimension.
+`module: effective-heat.heat_bound` -/
+theorem traceNorm_exp_neg_smul_le_finrank (X : H →L[ℂ] H) (hX : IsSelfAdjoint X)
+    {lam s : ℝ} (hlam : lam • 1 ≤ X) (hs : 0 ≤ s) :
+    traceNorm (exp (-s • X)) ≤ Module.finrank ℂ H * Real.exp (-s * lam) := by
+  have hn : ‖exp (-s • X)‖ ≤ Real.exp (-s * lam) := by
+    simpa only [mul_neg, neg_mul] using
+      norm_exp_neg_smul_le X hX (κ := -lam) (by simpa only [neg_neg] using hlam) hs
+  let b := stdOrthonormalBasis ℂ H
+  rw [traceNorm_exp_neg_smul X hX, LinearMap.trace_eq_sum_inner _ b, Complex.re_sum]
+  calc
+    _ ≤ ∑ _ : Fin (Module.finrank ℂ H), Real.exp (-s * lam) := by
+      refine Finset.sum_le_sum fun i _ ↦ ?_
+      have hv : ‖b i‖ = 1 := b.orthonormal.norm_eq_one i
+      refine (Complex.re_le_norm _).trans ((norm_inner_le_norm _ _).trans ?_)
+      simpa only [coe_coe, hv, one_mul, mul_one] using (exp (-s • X)).le_of_opNorm_le hn (b i)
+    _ = _ := by simp
+
 private theorem exp_neg_smul_add (X : H →L[ℂ] H) (a b : ℝ) :
     exp (-(a + b) • X) = exp (-a • X) * exp (-b • X) := by
   let : NormedAlgebra ℚ (H →L[ℂ] H) := .restrictScalars ℚ ℂ _
   rw [neg_add, add_smul, exp_add_of_commute ((Commute.refl X).smul_left _ |>.smul_right _)]
+
+/-- The heat trace at time `s` is bounded by the heat trace at half time.
+`module: effective-heat.heat_bound` -/
+theorem traceNorm_exp_neg_smul_le_half (X : H →L[ℂ] H) (hX : IsSelfAdjoint X)
+    {κ s : ℝ} (hκ : -κ • 1 ≤ X) (hs : 0 ≤ s) :
+    traceNorm (exp (-s • X)) ≤
+      Real.exp (s * κ / 2) * (Tr (exp (-(s / 2) • X) : H →L[ℂ] H)).re := by
+  have hL : exp (-s • X) = exp (-(s / 2) • X) ∘L exp (-(s / 2) • X) ∘L .id ℂ H := by
+    nth_rw 1 [← add_halves s]
+    exact exp_neg_smul_add X _ _
+  rw [← traceNorm_exp_neg_smul X hX, hL, mul_div_right_comm]
+  have h₀ := traceNorm_nonneg (exp (-(s / 2) • X))
+  refine (traceNorm_comp_comp_le _ _ _).trans
+    ((mul_le_of_le_one_right (mul_nonneg (norm_nonneg _) h₀) norm_id_le).trans ?_)
+  exact mul_le_mul_of_nonneg_right (norm_exp_neg_smul_le X hX hκ (by positivity)) h₀
 
 private theorem norm_exp_sub_le_of_deriv_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -249,7 +271,7 @@ private theorem traceNorm_heat_product_le (X Y : H →L[ℂ] H)
     have htr : traceNorm (exp (-(t / 2) • X)) ≤ Real.exp (t / 2 * ε) * τ := by
       dsimp [τ]
       rw [traceNorm_exp_neg_smul X hX, traceNorm_exp_neg_smul Y hY]
-      exact re_trace_exp_neg_le_of_norm_sub_le X Y hX hY ε (t / 2) (by positivity) hε
+      exact re_trace_exp_neg_le X Y hX hY ε (t / 2) (by positivity) (.inr hε)
     calc
       _ ≤ Real.exp ((t / 2 - s) * κ) * (Real.exp (t / 2 * ε) * τ) *
           (ε * Real.exp (s * κ)) := by gcongr; apply traceNorm_nonneg

@@ -15,10 +15,6 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
-local instance (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] : CompleteSpace E :=
-  FiniteDimensional.completeSpace ℂ E
-
 open ContinuousLinearMap
 
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]

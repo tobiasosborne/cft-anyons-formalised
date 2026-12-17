@@ -16,10 +16,6 @@ open scoped InnerProductSpace Topology
 
 namespace CftAnyons
 
-local instance (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] : CompleteSpace E :=
-  FiniteDimensional.completeSpace ℂ E
-
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]
 
@@ -98,19 +94,7 @@ private theorem traceNorm_heat_complement_le (T : H →L[ℂ] H) (hT : IsSelfAdj
     rw [smul_apply, one_apply_eq_self, RCLike.real_smul_eq_coe_smul (K := ℂ),
       inner_smul_right, RCLike.re_ofReal_mul, inner_self_eq_norm_sq]
     exact hlam x x.property
-  have hn := norm_exp_neg_smul_le S hS (κ := -lam) (s := t) (by simpa using hSlam) ht
-  have htr : traceNorm (exp (-t • S)) ≤ (Module.finrank ℂ N : ℝ) * Real.exp (-t * lam) := by
-    let b := stdOrthonormalBasis ℂ N
-    rw [traceNorm_exp_neg_smul S hS, LinearMap.trace_eq_sum_inner _ b, Complex.re_sum]
-    calc
-      _ ≤ ∑ _ : Fin (Module.finrank ℂ N), Real.exp (-t * lam) := by
-        apply Finset.sum_le_sum
-        intro i _
-        have hv : ‖b i‖ = 1 := b.orthonormal.norm_eq_one i
-        have hn' : ‖exp (-t • S)‖ ≤ Real.exp (-t * lam) := by simpa [mul_neg, neg_mul] using hn
-        exact (Complex.re_le_norm _).trans ((norm_inner_le_norm _ _).trans
-          (by rw [hv, one_mul]; exact ((exp (-t • S)).le_opNorm _).trans (by simpa [hv] using hn')))
-      _ = _ := by simp
+  have htr := traceNorm_exp_neg_smul_le_finrank S hS hSlam ht
   have hr := W.range.finrank_add_finrank_orthogonal
   have hrW := LinearMap.finrank_range_of_inj (f := (W : K →ₗ[ℂ] H)) hinj
   change Module.finrank ℂ W.range = Module.finrank ℂ K at hrW
@@ -156,20 +140,7 @@ theorem traceNorm_heat_sub_le (T : H →L[ℂ] H) (hT : IsSelfAdjoint T)
   have hFG : traceNorm (F - G) ≤ t * ε * Real.exp (t * (κ / 2 + ε)) * τ := by
     have h := traceNorm_exp_neg_sub_le X K₀ hX hK₀ (κ + ε) ε t h₁ h₀ hε ht
     simpa only [show t * (κ + ε + ε) / 2 = t * (κ / 2 + ε) by ring] using h
-  have hG : traceNorm G ≤ Real.exp (t * κ / 2) * τ := by
-    let L := exp (-(t / 2) • K₀)
-    have hL : G = L * L := by
-      let : NormedAlgebra ℚ (K →L[ℂ] K) := .restrictScalars ℚ ℂ _
-      dsimp [G, L]
-      rw [← exp_add_of_commute (Commute.refl _), ← add_smul,
-        show -(t / 2) + -(t / 2) = -t by ring]
-    have hn := norm_exp_neg_smul_le K₀ hK₀ hκ (show 0 ≤ t / 2 by positivity)
-    have hτ : traceNorm L = τ := traceNorm_exp_neg_smul K₀ hK₀ (t / 2)
-    rw [hL]
-    have h := traceNorm_comp_comp_le_of_le L L (1 : K →L[ℂ] K) hn hτ.le
-      (norm_id_le (𝕜 := ℂ) (E := K))
-    change traceNorm (L ∘L L) ≤ _
-    simpa only [one_def, comp_id, mul_one, show t / 2 * κ = t * κ / 2 by ring] using h
+  have hG : traceNorm G ≤ Real.exp (t * κ / 2) * τ := traceNorm_exp_neg_smul_le_half K₀ hK₀ hκ ht
   have hEF : E ∘L W = W ∘L F := exp_comp_band_eq T W hW hc ((-t : ℝ) : ℂ)
   have hEq : E - D ∘L G ∘L D.adjoint =
       E * (1 - Q) + W ∘L (F - G) ∘L W.adjoint +
@@ -191,11 +162,12 @@ theorem traceNorm_heat_sub_le (T : H →L[ℂ] H) (hT : IsSelfAdjoint T)
     (add_le_add (add_le_add (add_le_add hb₀ hb₁) hb₂) hb₃).trans_eq (by ring)
 
 /-- Two unitary evolutions agree on the effective band up to the compression and embedding errors.
+The interface also assumes that `D` is a contraction, which the proof does not need.
 `module: effective-heat.evolution_bound` -/
 theorem norm_evolution_sub_le (T : H →L[ℂ] H) (hT : IsSelfAdjoint T)
     (W : K →L[ℂ] H) (hW : W.adjoint ∘L W = 1) (hc : Commute T (W ∘L W.adjoint))
     (K₀ : K →L[ℂ] K) (hK₀ : IsSelfAdjoint K₀) (ε η : ℝ) (hε : ‖W.adjoint ∘L T ∘L W - K₀‖ ≤ ε)
-    (D : K →L[ℂ] H) (_hD : ‖D‖ ≤ 1) (hη : ‖D - W‖ ≤ η) (t : ℝ) :
+    (D : K →L[ℂ] H) (hη : ‖D - W‖ ≤ η) (t : ℝ) :
     ‖exp ((-(t : ℂ) * Complex.I) • T) ∘L D - D ∘L exp ((-(t : ℂ) * Complex.I) • K₀)‖ ≤
       2 * η + |t| * ε := by
   let X := W.adjoint ∘L T ∘L W
