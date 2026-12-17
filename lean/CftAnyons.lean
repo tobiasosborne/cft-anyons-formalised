@@ -125,5 +125,6 @@ import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.PlaneWaves
 import CftAnyons.Results.Modes.RatioBankRouting
 import CftAnyons.Results.Modes.RatioBankRules
+import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
