@@ -1,0 +1,91 @@
+Assume the hypotheses of \mref{banded-factorisation.two_layers}.
+For \(t\in\NN\), let \(P_t\subset\Cn{M}\) be the span of the coordinate
+vectors \(\sv{i}\) with \(i<t\). In particular \(P_t=\Cn{M}\) if \(t\ge M\).
+Let \(k_m=2Rm\) for each positive integer \(m\) with \(2Rm<M\), and use
+these \(k_m\) as cuts. For a cut \(k=k_m\), if \(j<k\) and \(i\ge k+R\)
+then \(i-j\ge R+1\), so \(U_{i,j}=0\) by \dref{bandwidth}. Consequently
+\(UP_k\subset P_{k+R}\). Also \(\adj{U}\) has bandwidth at most \(R\)
+because its entries are the conjugates of the transposed entries of \(U\).
+If \(j<k-R\) and \(i\ge k\) then \(i-j\ge R+1\), so
+\(\adj{U}P_{k-R}\subset P_k\). Applying \(U\) and using \dref{unitary} gives
+\[
+  P_{k-R}\subset UP_k\subset P_{k+R}.
+\]
+
+For each cut \(k_m\) let \(W_m=\{i\in\upto{M}:k_m-R\le i<k_m+R\}\)
+and \(E_m=\Span\{\sv{i}:i\in W_m\}\). Let \(X_m=UP_{k_m}\cap E_m\)
+and \(Y_m=P_{k_m}\cap E_m\). Decompose a vector in \(UP_{k_m}\)
+into its coordinates below \(k_m-R\) and its coordinates in \(W_m\).
+The first portion is in \(P_{k_m-R}\subset UP_{k_m}\), so subtracting
+it leaves a vector in \(X_m\). Thus \(UP_{k_m}=P_{k_m-R}\oplus X_m\)
+orthogonally. Since \(U\) is invertible, \(UP_{k_m}\) has dimension
+\(k_m\), while \(P_{k_m-R}\) has dimension \(k_m-R\). Hence \(X_m\)
+has dimension \(R\). Also \(P_{k_m}=P_{k_m-R}\oplus Y_m\) orthogonally,
+and \(Y_m\) has the \(R\) sites \(k_m-R,\dots,k_m-1\) as its coordinate
+basis. These sites are present even if \(W_m\) is truncated on the right,
+since \(k_m<M\).
+
+Choose an orthonormal basis of \(X_m\) and extend it to an
+orthonormal basis of \(E_m\). This can be done by starting with any
+basis of \(X_m\), subtracting from each vector its projections onto
+the earlier normalised vectors, and normalising the residual. Each
+residual is orthogonal to the earlier vectors and nonzero by the
+linear independence of the input basis. Continue with the coordinate
+vectors of \(W_m\), skipping zero residuals. After each step the
+span is the span of all inputs processed, because the residual
+differs from the latest input by a vector in the earlier span.
+The coordinate vectors therefore complete the basis. Map this
+basis of \(E_m\) in order to the coordinate vectors of \(W_m\)
+in increasing order to obtain a unitary \(B_m\) on \(E_m\).
+The first \(R\) vectors map to the coordinate basis of \(Y_m\),
+so \(B_m X_m=Y_m\).
+
+Consecutive possible cuts differ by \(2R\), the width of an
+untruncated window. Hence the windows at distinct cuts are
+disjoint. Let \(B\) act as \(B_m\) on each \(E_m\) and as the
+identity on the remaining coordinate vectors. This is unitary
+by the orthogonality of the coordinate summands and \dref{unitary}.
+For any site \(i\), let \(f(i)=\lfloor(i+R)/(2R)\rfloor\).
+On \(W_m\), \(f(i)=m\), since \(2Rm\le i+R<2R(m+1)\).
+Any nonzero entry \(B_{i,j}\) is either within one \(W_m\) or
+diagonal off the windows, so \(f(i)=f(j)\). In particular, the
+allowed window \([0,R-1]\cap\upto{M}\) is acted on by the identity.
+
+Fix a cut \(k=k_m\). Every window of an earlier cut lies
+below \(k-R\), since its upper exclusive endpoint is at most \(k-R\).
+Every window of a later cut begins at or above \(k+R\).
+Thus \(B\) maps \(P_{k-R}\) onto itself, and maps \(X_m\) onto
+\(Y_m\) by its action on \(E_m\). It follows that
+\(BUP_k=P_{k-R}\oplus Y_m=P_k\). Let \(C=BU\). Then \(C\) is
+unitary and \(U=\adj{B}C\). At every cut \(k\), \(C\) preserves
+\(P_k\) and its orthogonal complement. Indeed, \(CP_k=P_k\)
+implies \(\adj{C}P_k=P_k\), so for \(v\) orthogonal to \(P_k\)
+and \(x\in P_k\) one has \(\ip{x}{Cv}=\ip{\adj{C}x}{v}=0\).
+
+For each site \(i\) let \(g(i)=\lfloor i/(2R)\rfloor\).
+If two sites have different values of \(g\), let \(u\) be the
+smaller site and \(v\) the larger. Then
+\[
+  u<2R(g(u)+1)\le v<M .
+\]
+The intermediate integer \(2R(g(u)+1)\) is a cut separating
+the two coordinates. Preservation of both spaces at that
+cut forces the two entries of \(C\) between these coordinates
+to be zero. Therefore \(C_{i,j}\ne0\) implies \(g(i)=g(j)\).
+The fibres of \(g\) and \(f\) are the intersections with \(\upto{M}\)
+of \([2Rm,2Rm+2R-1]\) and \([2Rm-R,2Rm+R-1]\), respectively,
+for \(m\in\NN\). Both layers act on blocks of at most \(2R\)
+consecutive sites. If \(M\le2R\), there is no cut, so \(B=\one\)
+and \(C=U\). All sites then have \(g(i)=0\), with no sites to
+check when \(M=0\). The fibre description applies even when the
+last \(C\) block or a \(B\) window is truncated.
+
+For \mref{banded-factorisation.bank}, apply
+\mref{anchored-completion.anchored} to \(S,a,r\) to obtain the
+unitary \(U\) of bandwidth at most \(2r\) and the strictly increasing
+slots \(b\). Then \(U\) completes \(S\) at \(b\) by
+\dref{slot-embedding}, and \(\abs{b(j)-a_j}\le r\).
+Since \(r\ge1\), apply the factorisation just obtained with
+\(R=2r\). The \(C\) blocks have intervals \([4rm,4rm+4r-1]\),
+and the \(B\) blocks have intervals \([4rm-2r,4rm+2r-1]\), each
+intersected with \(\upto{M}\), so all have width at most \(4r\).
