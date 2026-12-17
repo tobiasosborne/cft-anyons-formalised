@@ -2,12 +2,12 @@ id = "strip-generator-calculus"
 title = "The generator of a strip through bounded functions"
 kind = "lemma"
 strand = "limits"
-status = "open"
+status = "draft"
 rows = ["E1"]
 source_files = ["research/energy.md", "research/reviews/energy.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.StripGeneratorCalculus"
-prover = ""
+prover = "GPT-6.2 Sol (high)"
 reviewer = ""
 notes = '''Facts about one generator A = −log X that the source takes from the spectral theorem for unbounded
 self-adjoint operators. Here they are derived from the bounded continuous calculus of X, since Mathlib has no
@@ -66,7 +66,7 @@ ref = "mathlib-weierstrass"
 [[output]]
 name = "basic"
 type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) : Function.Injective (logResolvent X) ∧ 0 ≤ logResolvent X ∧ logResolvent X ≤ 1 ∧
-  IsSelfAdjoint (stripGenerator X) ∧ (∀ x : (stripGenerator X).domain, 0 ≤ (⟪(x : H), stripGenerator X x⟫_ℂ).re) ∧
+  Dense ((stripGenerator X).domain : Set H) ∧ IsSelfAdjoint (stripGenerator X) ∧ (stripGenerator X).IsClosed ∧ (∀ x : (stripGenerator X).domain, 0 ≤ (⟪(x : H), stripGenerator X x⟫_ℂ).re) ∧
   (∀ t, stripUnitary X t ∘L X = cfc (g t) X ∧ stripUnitary X t ∈ unitary (H →L[ℂ] H)) ∧ ∀ s t, stripUnitary X (s + t) = stripUnitary X s * stripUnitary X t'''
 statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space. Then $\lres{X}$ is injective with $0\le\lres{X}\le\one$, $\Gen{X}$ is self-adjoint with dense domain, hence closed, and $\ip{x}{\Gen{X}x}\ge0$ on its domain. The operators $\Ug{X}{t}$ exist, are unitary and satisfy $\Ug{X}{s+t}=\Ug{X}{s}\Ug{X}{t}$.'''
 lean = "CftAnyons.stripGenerator_isSelfAdjoint"
@@ -87,6 +87,7 @@ lean = "CftAnyons.mem_domain_stripGenerator_of_bound"
 [[output]]
 name = "powers"
 type = '''(same X) (s : ℕ) (τ : ℝ) (hτ : 0 < τ) : (LinearMap.range (X ^ τ) ≤ smoothDomain X) ∧ (∀ v, ∃ w, (logResolvent X)^s w = X^τ v ∧ w = cfc (fun x ↦ if x = 0 then 0 else (1 - Real.log x)^s * x^τ) X v) ∧
-  (∀ w, ∀ ε > 0, ∃ v v', X^τ v = (logResolvent X)^s v' ∧ ‖v' - w‖ < ε) ∧ (x ∈ powerDomain X (s+1) ↔ x ∈ Dom P ∧ P x ∈ powerDomain X s)'''
+  (∀ w, ∀ ε > 0, ∃ v v', X^τ v = (logResolvent X)^s v' ∧ ‖v' - w‖ < ε) ∧ (x ∈ powerDomain X (s+1) ↔ x ∈ Dom P ∧ P x ∈ powerDomain X s) ∧
+  (∀ x ∈ powerDomain X s, P^s (X^σ x) → P^s x as σ ↓ 0) ∧ ∀ x ∈ powerDomain X (s+1), ‖P^s x‖ ≤ ‖P^(s+1) x‖'''
 statement = '''Let $P=\one+\Gen{X}$, $s\in\NN$ and $\tau>0$. Then $\ran{X^\tau}\subset\Esm{X}$, and $P^sX^\tau$ is the value at $X$ of the continuous function $x\mapsto(1-\log x)^sx^\tau$, $0\mapsto0$. The subspace $\ran{X^\tau}$ is dense in $\Pdom{X}{s}$ for the norm $\norm{P^sx}$, and $X^\tau x\to x$ in that norm as $\tau\downarrow0$ for $x\in\Pdom{X}{s}$. Moreover $x\in\Pdom{X}{s+1}$ if and only if $x\in\Pdom{X}{1}$ and $Px\in\Pdom{X}{s}$, and $\norm{P^sx}\le\norm{P^{s+1}x}$ for such $x$.'''
 lean = "CftAnyons.powerDomain_core"

@@ -2,12 +2,12 @@ id = "strip-limits"
 title = "E1 items 1 and 2: generators of the limit strips exist, with strong convergence"
 kind = "theorem"
 strand = "limits"
-status = "open"
+status = "draft"
 rows = ["E1"]
 source_files = ["research/energy.md", "research/reviews/energy.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.StripLimits"
-prover = ""
+prover = "GPT-6.2 Sol (high)"
 reviewer = ""
 notes = '''E1 items 1 and 2, Steps 1 and 2 of energy.md §3, with the heat lifts. Uses (C_0) only. The limit index set is
 any nontrivial filter. Heat lifts are x_i = X_{i,0}^τ J_i* ξ. Real powers s ≥ 0 of the source are restricted to
@@ -74,6 +74,11 @@ kind = "truth"
 name = "cfc"
 ref = "mathlib-cfc-calculus"
 
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
 [[output]]
 name = "kernels"
 type = '''[l.NeBot] (M : StripSystem l H 𝓗 R) (p) : Function.Injective (M.X p) ∧ 0 ≤ M.X p ∧ M.X p ≤ 1 ∧ powerDomain (M.X 0) 1 ≤ (stripGenerator (M.X p)).domain ∧ ∀ x ∈ powerDomain (M.X 0) 1, ‖A_p x‖ ≤ M.c 0 p * ‖P x‖'''
@@ -88,6 +93,6 @@ lean = "CftAnyons.StripSystem.tendsto_strips"
 
 [[output]]
 name = "heat_lifts"
-type = '''(same) (τ > 0) (ξ : 𝓗) (s : ℕ) : J ((P i)^s ((X i 0)^τ (J* ξ))) → P^s ((X 0)^τ ξ)'''
+type = '''(same) (τ > 0) (ξ : 𝓗) (s : ℕ) : (∀ i, (X i 0)^τ (J* ξ) ∈ smoothDomain (X i 0)) ∧ J ((P i)^s ((X i 0)^τ (J* ξ))) → P^s ((X 0)^τ ξ)'''
 statement = '''For $\tau>0$ and $\xi\in\Hlim$ put $x_i=X_{i,0}^\tau\adj{\Emb{i}}\xi\in\Esm{X_{i,0}}$. With $P_i=\one+\Gen{X_{i,0}}$, $\Emb{i}P_i^sx_i\to P^sX_0^\tau\xi$ for every $s\in\NN$.'''
 lean = "CftAnyons.StripSystem.tendsto_heat_lift"
