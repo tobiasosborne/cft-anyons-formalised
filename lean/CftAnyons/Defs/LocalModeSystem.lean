@@ -77,10 +77,10 @@ variable {l : Filter ι} {H : ι → Type*} [∀ i, NormedAddCommGroup (H i)]
   [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
   (M : LocalModeSystem l H 𝓗)
 
-/-- The common dense domain of the limiting modes. `db: local-mode-system` -/
+/-- The common dense domain of the limiting modes. `db: local-mode-domain` -/
 abbrev dom : Submodule ℂ 𝓗 := M.lifts.dom
 
-/-- The lattice mode at the specified stage, chirality and mode index. `db: local-mode-system` -/
+/-- The lattice mode at the specified stage, chirality and mode index. `db: stage-mode` -/
 noncomputable abbrev mode (i : ι) (s : ℤˣ) (m : ℤ) : H i →L[ℂ] H i :=
   latticeMode (M.density i s) (s : ℤ) (M.a i s) m
 
