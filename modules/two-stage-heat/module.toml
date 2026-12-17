@@ -1,0 +1,137 @@
+id = "two-stage-heat"
+title = "Heat and time evolution of a system with two nested gaps"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L10", "L14"]
+source_files = ["research/mobile-selector.md", "research/mobile-sweep.md", "research/annular-programs.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.TwoStageHeat"
+prover = ""
+reviewer = ""
+notes = '''The heat and time comparison of L10 §3 and L14 §3 in the one-mark sector, abstract and with explicit constants. C is the
+selector, G the hopping and B the programs, each with its power of n. It is effective-heat applied to the isometry W of
+two-stage-band. The other mark counts are not part of it: reducing-sector adds them. In L10 the errors are O(n^{-6}) and
+λ ≥ c n^{2p+14}, in L14 O(s_n^{-6}) and c s_n^{18}; a later module proves this.
+No categorical input enters. The hypotheses can be met, and not only by B = 0: take C = Γ(1 - P₁), G = γ U₁(1 - P₂)U₁† and
+any self-adjoint B with ‖B‖ ≤ b. With β = γ + b all of them hold for γ > 4b and Γ large enough.
+The unit-only clock gives an instance with K₁ the positions and K₂ spanned by the coherent state (coherent-mark-gap).'''
+
+[[input]]
+kind = "module"
+name = "band"
+ref = "two-stage-band.band"
+type = "∃ W, W† W = 1 ∧ Commute T (W W†) ∧ ‖W - U₁ U₂‖ ≤ 4β/Γ + 4β′/γ ∧ ‖W† T W - (U₁ U₂)† B (U₁ U₂)‖ ≤ 8β²/Γ + 8β′²/γ ∧ min (Γ-β) (γ-β′) ‖x‖² ≤ re ⟪x, T x⟫ on (ran W)ᗮ"
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "effective-heat.heat_bound"
+type = "heat bound for a self-adjoint T with a reducing isometry W, lower bound lam off ran W, ‖W† T W - K₀‖ ≤ ε, ‖D - W‖ ≤ η, ‖D‖ ≤ 1"
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "effective-heat.evolution_bound"
+type = "‖e^{-itT} D - D e^{-itK₀}‖ ≤ 2η + |t| ε"
+
+[[input]]
+kind = "module"
+name = "limit"
+ref = "effective-heat.heat_limit"
+type = "the limit of heat_bound along a sequence of systems"
+
+[[input]]
+kind = "definition"
+ref = "low-band-setting"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "heat_bound"
+type = '''[finite-dimensional complex inner product spaces K₂ K₁ H] (U₁ : K₁ →L[ℂ] H) (U₂ : K₂ →L[ℂ] K₁) (hU₂ : U₂† ∘L U₂ = 1) (C G B : H →L[ℂ] H)
+    (β b Γ γ : ℝ) (hG : IsSelfAdjoint G) (hB : IsSelfAdjoint B) (h₁ : LowBand U₁ C (G + B) β Γ)
+    (hG₀ : (U₁† ∘L G ∘L U₁) ∘L (U₂ ∘L U₂†) = 0)
+    (hG₁ : γ • (1 - U₂ ∘L U₂†) ≤ U₁† ∘L G ∘L U₁) (hb : ‖B‖ ≤ b)
+    (hγ : 4 * (b + 8 * β ^ 2 / Γ) < γ) (κ : ℝ)
+    (hκ : -κ • 1 ≤ (U₁ ∘L U₂)† ∘L B ∘L (U₁ ∘L U₂)) (D : K₂ →L[ℂ] H) (hD : ‖D‖ ≤ 1) (ζ : ℝ)
+    (hζ : ‖D - U₁ ∘L U₂‖ ≤ ζ) (t : ℝ) (ht : 0 ≤ t) :
+    let β' := b + 8 * β ^ 2 / Γ
+    let K₀ := (U₁ ∘L U₂)† ∘L B ∘L (U₁ ∘L U₂)
+    let ε := 8 * β ^ 2 / Γ + 8 * β' ^ 2 / γ
+    let η := 4 * β / Γ + 4 * β' / γ + ζ
+    traceNorm (exp (-t • (C + G + B)) - D ∘L exp (-t • K₀) ∘L D†) ≤
+      ((finrank ℂ H : ℝ) - finrank ℂ K₂) * Real.exp (-t * min (Γ - β) (γ - β')) +
+      (t * ε * Real.exp (t * (κ / 2 + ε)) + 2 * η * Real.exp (t * κ / 2)) *
+        (LinearMap.trace ℂ K₂ (exp (-(t / 2) • K₀) : K₂ →L[ℂ] K₂)).re'''
+statement = '''Let $K_2,K_1,H$ be finite-dimensional complex inner product spaces, $U_1\colon K_1\to H$ and $U_2\colon K_2\to K_1$ isometries, $P_2=U_2\adj{U_2}$, and $C,G,B$ operators on $H$ with $G$ and $B$ self-adjoint. Let $\beta,b,\Gamma,\gamma\in\RR$ be such that $(U_1,C,G+B,\beta,\Gamma)$ is in the low-band setting \dref{low-band-setting} and $\norm{B}\le b$. Put $G_1=\adj{U_1}GU_1$ and $\beta'=b+8\beta^2/\Gamma$, and assume $G_1P_2=0$, $G_1\ge\gamma(\one-P_2)$ and $\gamma>4\beta'$. Put $T=C+G+B$, $U=U_1U_2$, $K_0=\adj{U}BU$,
+$$\varepsilon=\frac{8\beta^2}{\Gamma}+\frac{8\beta'^2}{\gamma},\qquad\lambda=\min(\Gamma-\beta,\gamma-\beta').$$
+Let $D\colon K_2\to H$ be linear with $\norm{D-U}\le\zeta$ and $\eta=4\beta/\Gamma+4\beta'/\gamma+\zeta$. Let $\norm{D}\le1$ and $\kappa\in\RR$ with $K_0\ge-\kappa\one$. Then for every $t\ge0$
+$$\tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K_2})\,\ee^{-t\lambda}+\Big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\eta\,\ee^{t\kappa/2}\Big)\Tr\ee^{-tK_0/2}.$$'''
+lean = "CftAnyons.TwoStage.traceNorm_heat_sub_le"
+
+[[output]]
+name = "evolution_bound"
+type = '''[finite-dimensional complex inner product spaces K₂ K₁ H] (U₁ : K₁ →L[ℂ] H) (U₂ : K₂ →L[ℂ] K₁) (hU₂ : U₂† ∘L U₂ = 1) (C G B : H →L[ℂ] H)
+    (β b Γ γ : ℝ) (hG : IsSelfAdjoint G) (hB : IsSelfAdjoint B) (h₁ : LowBand U₁ C (G + B) β Γ)
+    (hG₀ : (U₁† ∘L G ∘L U₁) ∘L (U₂ ∘L U₂†) = 0)
+    (hG₁ : γ • (1 - U₂ ∘L U₂†) ≤ U₁† ∘L G ∘L U₁) (hb : ‖B‖ ≤ b)
+    (hγ : 4 * (b + 8 * β ^ 2 / Γ) < γ) (D : K₂ →L[ℂ] H) (hD : ‖D‖ ≤ 1) (ζ : ℝ)
+    (hζ : ‖D - U₁ ∘L U₂‖ ≤ ζ) (t : ℝ) :
+    let β' := b + 8 * β ^ 2 / Γ
+    let K₀ := (U₁ ∘L U₂)† ∘L B ∘L (U₁ ∘L U₂)
+    ‖exp ((-(t : ℂ) * Complex.I) • (C + G + B)) ∘L D - D ∘L exp ((-(t : ℂ) * Complex.I) • K₀)‖ ≤
+      2 * (4 * β / Γ + 4 * β' / γ + ζ) + |t| * (8 * β ^ 2 / Γ + 8 * β' ^ 2 / γ)'''
+statement = '''In the setting of heat_bound, without $\kappa$, for every $t\in\RR$, $\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\eta+\abs{t}\,\varepsilon$.'''
+lean = "CftAnyons.TwoStage.norm_evolution_sub_le"
+
+[[output]]
+name = "heat_limit"
+type = '''{K₂ K₁ H : ℕ → Type*} [∀ n, NormedAddCommGroup (K₂ n)]
+    [∀ n, InnerProductSpace ℂ (K₂ n)] [∀ n, FiniteDimensional ℂ (K₂ n)]
+    [∀ n, NormedAddCommGroup (K₁ n)] [∀ n, InnerProductSpace ℂ (K₁ n)]
+    [∀ n, FiniteDimensional ℂ (K₁ n)] [∀ n, NormedAddCommGroup (H n)]
+    [∀ n, InnerProductSpace ℂ (H n)] [∀ n, FiniteDimensional ℂ (H n)]
+    (U₁ : ∀ n, K₁ n →L[ℂ] H n) (U₂ : ∀ n, K₂ n →L[ℂ] K₁ n) (hU₂ : ∀ n, (U₂ n)† ∘L U₂ n = 1)
+    (C G B : ∀ n, H n →L[ℂ] H n) (β b Γ γ : ℕ → ℝ) (hG : ∀ n, IsSelfAdjoint (G n))
+    (hB : ∀ n, IsSelfAdjoint (B n)) (h₁ : ∀ n, LowBand (U₁ n) (C n) (G n + B n) (β n) (Γ n))
+    (hG₀ : ∀ n, ((U₁ n)† ∘L G n ∘L U₁ n) ∘L (U₂ n ∘L (U₂ n)†) = 0)
+    (hG₁ : ∀ n, γ n • (1 - U₂ n ∘L (U₂ n)†) ≤ (U₁ n)† ∘L G n ∘L U₁ n) (hb : ∀ n, ‖B n‖ ≤ b n)
+    (hγ : ∀ n, 4 * (b n + 8 * β n ^ 2 / Γ n) < γ n) (D : ∀ n, K₂ n →L[ℂ] H n)
+    (hD : ∀ n, ‖D n‖ ≤ 1) (κ : ℝ)
+    (hκ : ∀ n, -κ • 1 ≤ (U₁ n ∘L U₂ n)† ∘L B n ∘L (U₁ n ∘L U₂ n))
+    (htr : ∀ s : ℝ, 0 < s → ∃ M, ∀ n, (LinearMap.trace ℂ (K₂ n)
+      (exp (-s • ((U₁ n ∘L U₂ n)† ∘L B n ∘L (U₁ n ∘L U₂ n))) : K₂ n →L[ℂ] K₂ n)).re ≤ M)
+    (h₁ε : Tendsto (fun n ↦ β n ^ 2 / Γ n) atTop (𝓝 0))
+    (h₁η : Tendsto (fun n ↦ β n / Γ n) atTop (𝓝 0))
+    (h₂ε : Tendsto (fun n ↦ (b n + 8 * β n ^ 2 / Γ n) ^ 2 / γ n) atTop (𝓝 0))
+    (h₂η : Tendsto (fun n ↦ (b n + 8 * β n ^ 2 / Γ n) / γ n) atTop (𝓝 0))
+    (hζ : Tendsto (fun n ↦ ‖D n - U₁ n ∘L U₂ n‖) atTop (𝓝 0))
+    (hdim : ∀ t : ℝ, 0 < t → Tendsto (fun n ↦ (finrank ℂ (H n) : ℝ) *
+      Real.exp (-t * min (Γ n - β n) (γ n - (b n + 8 * β n ^ 2 / Γ n)))) atTop (𝓝 0)) :
+    ∀ t : ℝ, 0 < t → Tendsto (fun n ↦ traceNorm (exp (-t • (C n + G n + B n)) -
+      D n ∘L exp (-t • ((U₁ n ∘L U₂ n)† ∘L B n ∘L (U₁ n ∘L U₂ n))) ∘L (D n)†)) atTop (𝓝 0)'''
+statement = '''For each $n\in\NN$ let $K_{2,n},K_{1,n},H_n$ and all data be as in heat_bound, with the same $\kappa$ for all $n$, and write $\beta'_n=b_n+8\beta_n^2/\Gamma_n$. Assume that for every $s>0$ the traces $\Tr\ee^{-sK_{0,n}}$ are bounded in $n$, that $\beta_n^2/\Gamma_n$, $\beta_n/\Gamma_n$, $\beta_n'^2/\gamma_n$, $\beta'_n/\gamma_n$ and $\norm{D_n-U_{1,n}U_{2,n}}$ tend to $0$, and that $\dimn{H_n}\,\ee^{-t\lambda_n}\to0$ for every $t>0$. Then $\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$ for every $t>0$.'''
+lean = "CftAnyons.TwoStage.tendsto_traceNorm_heat_sub"

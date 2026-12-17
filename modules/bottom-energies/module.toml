@@ -1,0 +1,119 @@
+id = "bottom-energies"
+title = "The bottom energies of a perturbed low band"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L8"]
+source_files = ["research/annular-programs.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.BottomEnergies"
+prover = ""
+reviewer = ""
+notes = '''The sentence of L8 §2 that the bottom energies converge with error O(n^{-6}). low_band is that statement with the
+constant of (3): β²/Γ = O(n^{-6}) there. It holds for all j < dim K, without a bound on the energy. band is the form for any reducing band and serves the
+W of two-stage-band and the E of offset-code (with ε = 0); there the energy has to lie below the rest of the spectrum.
+Mathlib v4.36.0 has no Weyl inequality and no min–max principle. weyl follows from a dimension count in spectral subspaces:
+a nonzero vector of E_{≤c}(X) orthogonal to E_{≤c+ε}(Y) contradicts ‖X - Y‖ ≤ ε.
+No categorical input enters.'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "spectral-gap.commute"
+type = "Commute T (spectralSubspaceLE T c).starProjection"
+
+[[input]]
+kind = "module"
+name = "form_le"
+ref = "spectral-gap.form_le"
+type = "re ⟪x, T x⟫ ≤ c ‖x‖² on spectralSubspaceLE T c"
+
+[[input]]
+kind = "module"
+name = "form_gt"
+ref = "spectral-gap.form_gt"
+type = "c ‖x‖² < re ⟪x, T x⟫ for 0 ≠ x ∈ (spectralSubspaceLE T c)ᗮ"
+
+[[input]]
+kind = "module"
+name = "high_form"
+ref = "low-band-angles.high_form"
+type = "(Γ - β) ‖x‖² ≤ re ⟪x, (A + B) x⟫ on the complement of the band"
+
+[[input]]
+kind = "module"
+name = "polar"
+ref = "low-band-compression.isometry"
+type = "V† V = 1 ∧ V V† = Q for the polar isometry V"
+
+[[input]]
+kind = "module"
+name = "compression"
+ref = "low-band-compression.compression"
+type = "‖V† (A + B) V - U† B U‖ ≤ 8β²/Γ"
+
+[[input]]
+kind = "definition"
+ref = "bottom-energy"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "low-band-setting"
+
+[[input]]
+kind = "definition"
+ref = "polar-isometry"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[output]]
+name = "order"
+type = '''[finite-dimensional complex inner product spaces H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (j : Fin (finrank ℂ H)) :
+    (∀ c, bottomEnergy T j ≤ c ↔ (j : ℕ) < finrank ℂ (spectralSubspaceLE T c)) ∧
+      bottomEnergy T j = hT.isSymmetric.eigenvalues rfl j.rev'''
+statement = '''Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$ and $0\le j<\dimn{H}$. For every $c\in\RR$, $\lowe{T}{j}\le c$ if and only if $\dimn{\specle{T}{c}}>j$. If $\mu_0\ge\mu_1\ge\dots\ge\mu_{\dimn{H}-1}$ are the eigenvalues of $T$ with multiplicity, then $\lowe{T}{j}=\mu_{\dimn{H}-1-j}$.'''
+lean = "CftAnyons.bottomEnergy_spec"
+
+[[output]]
+name = "weyl"
+type = '''[finite-dimensional complex inner product spaces H] (X Y : H →L[ℂ] H) (hX : IsSelfAdjoint X) (hY : IsSelfAdjoint Y) (j : ℕ)
+    (hj : j < finrank ℂ H) : |bottomEnergy X j - bottomEnergy Y j| ≤ ‖X - Y‖'''
+statement = '''Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space $H$ and $0\le j<\dimn{H}$. Then $\abs{\lowe{X}{j}-\lowe{Y}{j}}\le\norm{X-Y}$.'''
+lean = "CftAnyons.abs_bottomEnergy_sub_le"
+
+[[output]]
+name = "band"
+type = '''[finite-dimensional complex inner product spaces K H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (W : K →L[ℂ] H) (hW : W† ∘L W = 1)
+    (hc : Commute T (W ∘L W†)) (lam : ℝ)
+    (hlam : ∀ x ∈ W.rangeᗮ, lam * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ) (K₀ : K →L[ℂ] K)
+    (hK₀ : IsSelfAdjoint K₀) (ε : ℝ) (hε : ‖W† ∘L T ∘L W - K₀‖ ≤ ε) (j : ℕ)
+    (hj : j < finrank ℂ K) (hjl : bottomEnergy K₀ j + ε < lam) :
+    |bottomEnergy T j - bottomEnergy K₀ j| ≤ ε'''
+statement = '''Let $K,H$ be finite-dimensional complex inner product spaces, $T$ a self-adjoint operator on $H$ and $W\colon K\to H$ an isometry such that $T$ commutes with $W\adj{W}$. Let $\lambda\in\RR$ with $\RePart\ip{x}{Tx}\ge\lambda\norm{x}^2$ for all $x\in\orth{(\ran{W})}$, and $K_0$ self-adjoint on $K$ with $\norm{\adj{W}TW-K_0}\le\varepsilon$. If $0\le j<\dimn{K}$ and $\lowe{K_0}{j}+\varepsilon<\lambda$, then $\abs{\lowe{T}{j}-\lowe{K_0}{j}}\le\varepsilon$.'''
+lean = "CftAnyons.abs_bottomEnergy_sub_le_of_band"
+
+[[output]]
+name = "low_band"
+type = '''[finite-dimensional complex inner product spaces K H] {U : K →L[ℂ] H} {A B : H →L[ℂ] H} {β Γ : ℝ} (h : LowBand U A B β Γ) (j : ℕ)
+    (hj : j < finrank ℂ K) :
+    |bottomEnergy (A + B) j - bottomEnergy (U† ∘L B ∘L U) j| ≤ 8 * β ^ 2 / Γ'''
+statement = '''Let $(U,A,B,\beta,\Gamma)$ be in the low-band setting (\dref{low-band-setting}) with $U\colon K\to H$ and $K,H$ of finite dimension. Then $\abs{\lowe{A+B}{j}-\lowe{\adj{U}BU}{j}}\le8\beta^2/\Gamma$ for every $0\le j<\dimn{K}$.'''
+lean = "CftAnyons.LowBand.abs_bottomEnergy_sub_le"

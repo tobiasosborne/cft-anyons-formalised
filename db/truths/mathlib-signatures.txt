@@ -77,6 +77,12 @@ NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : T
 @OrthonormalBasis.sum_sq_norm_inner_right : ∀ {ι : Type u_1} {𝕜 : Type u_2} [inst : RCLike 𝕜] {E : Type u_3}
   [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [inst_3 : Fintype ι] (b : OrthonormalBasis ι 𝕜 E)
   (x : E), ∑ i, ‖inner 𝕜 (b i) x‖ ^ 2 = ‖x‖ ^ 2
+## OrthonormalBasis.tensorProduct_apply
+@OrthonormalBasis.tensorProduct_apply : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : RCLike 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace 𝕜 F] {ι₁ : Type u_4} {ι₂ : Type u_5} [inst_5 : Fintype ι₁] [inst_6 : Fintype ι₂]
+  (b₁ : OrthonormalBasis ι₁ 𝕜 E) (b₂ : OrthonormalBasis ι₂ 𝕜 F) (i : ι₁) (j : ι₂),
+  (b₁.tensorProduct b₂) (i, j) = b₁ i ⊗ₜ[𝕜] b₂ j
 ## Polynomial.card_rootSet_eq_natDegree
 @Polynomial.card_rootSet_eq_natDegree : ∀ {F : Type u_1} [inst : Field F] {K : Type u_2} [inst_1 : Field K]
   [inst_2 : Algebra F K] {p : Polynomial F},
@@ -84,6 +90,11 @@ NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : T
 ## Real.tendsto_integral_exp_smul_cocompact
 @Real.tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
   (f : ℝ → E), Filter.Tendsto (fun w => ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v) (Filter.cocompact ℝ) (nhds 0)
+## TensorProduct.inner_tmul
+TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [inst : RCLike 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace 𝕜 F] (x x' : E) (y y' : F),
+  inner 𝕜 (x ⊗ₜ[𝕜] y) (x' ⊗ₜ[𝕜] y') = inner 𝕜 x x' * inner 𝕜 y y'
 ## algebraMap_le_iff_le_spectrum
 @algebraMap_le_iff_le_spectrum : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R]
   [inst_1 : PartialOrder R] [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalRing R]
