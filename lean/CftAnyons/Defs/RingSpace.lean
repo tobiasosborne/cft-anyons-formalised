@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.TensorPower
 public import CftAnyons.Defs.TraceFormCore
 public import CftAnyons.Defs.UnitaryCentre
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
@@ -124,5 +125,30 @@ theorem ringOp_apply (f : z.1 ⟶ tensorPow Y M) : ringOp a' T f = T f := rfl
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, pow_succ, ringOp_mul, ih]
+
+/-- The powers of a linear automorphism as operators on the Hilbert space. `db: ring-operator` -/
+@[simp] theorem ringOp_toLinearMap_pow
+    (e : (z.1 ⟶ tensorPow Y M) ≃ₗ[ℂ] (z.1 ⟶ tensorPow Y M)) (n : ℕ) :
+    ringOp a' (e ^ n).toLinearMap = ringOp a' e.toLinearMap ^ n := by
+  rw [← ringOp_pow]
+  exact congrArg (ringOp a') (map_pow (LinearEquiv.automorphismGroup.toLinearMapMonoidHom) e n)
+
+/-- The integer powers of a linear automorphism that is unitary on the Hilbert space are its powers
+in the unitary group. `db: ring-operator` -/
+theorem coe_zpow_eq_ringOp {u : unitary (RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M)}
+    {e : (z.1 ⟶ tensorPow Y M) ≃ₗ[ℂ] (z.1 ⟶ tensorPow Y M)}
+    (hu : (u : RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M) = ringOp a' e.toLinearMap) (l : ℤ) :
+    ((u ^ l : unitary (RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M)) :
+      RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M) = ringOp a' (e ^ l).toLinearMap := by
+  have hn (n : ℕ) : ((u ^ n : unitary (RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M)) :
+      RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M) = ringOp a' (e ^ n).toLinearMap := by
+    rw [SubmonoidClass.coe_pow, hu, ringOp_toLinearMap_pow]
+  obtain ⟨n, rfl | rfl⟩ := l.eq_nat_or_neg
+  · rw [zpow_natCast, zpow_natCast, hn]
+  · refine left_inv_eq_right_inv (a := ringOp a' (e ^ n).toLinearMap) ?_ ?_
+    · rw [← hn, ← Submonoid.coe_mul, zpow_neg, zpow_natCast, inv_mul_cancel, OneMemClass.coe_one]
+    · change ringOp a' (e ^ n * e ^ (-n : ℤ)).toLinearMap = 1
+      rw [zpow_neg, zpow_natCast, mul_inv_cancel]
+      rfl
 
 end CategoryTheory.Center

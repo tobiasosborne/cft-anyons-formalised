@@ -87,6 +87,7 @@ import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Fusion.IntegralScheme
 import CftAnyons.Results.Fusion.InverseTwistScalar
+import CftAnyons.Results.Fusion.LatticeAnnulus
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
 import CftAnyons.Results.Fusion.NoTower
