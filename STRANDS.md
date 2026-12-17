@@ -31,13 +31,15 @@ Rules for all strands.
 ## Slots and queue
 
 Finished Lean branches get their review first, because nothing can build on them before that.
+Every Lean review, whatever the model, gets a control file outside the repo with planted statement errors.
+The orchestrator compares the statements before reading the verdict.
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | free, held until the Claude quota reading is fresh | fusion: review of ring-locality, lattice-annulus and annulus-heat, then the Lean of A2, then Lean of support-iteration. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. limits: review of strip-generator-calculus, strip-transfer and strip-limits (E1). modes: review of ratio-bank-phase |
-| Sol | carrier: Lean of hardcore-ring-bound and hardcore-hopping | modes: Lean of fourier-injection, then proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3 |
-| Neon | free | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | carrier: Lean review of `t3/implement-low-band-heat`, `t3/formalize-clock-words-lean`, `t3/coherent-mark-gap-proofs` | limits: Lean review of `t3/formalize-four-lean-modules`. Same conditions as for Neon |
+| Opus | fusion: Lean of ring-locality, lattice-annulus and annulus-heat | fusion: Lean of support-iteration. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs, then ratio-bank-phase. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | fusion: Lean review of `t3/lean-product-heat-proofs` | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
+| Muse | carrier: Lean review of `t3/hardcore-ring-bound-hopping` | modes: Lean review of `t3/formalize-fourier-injection`. Same conditions as for Neon |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
