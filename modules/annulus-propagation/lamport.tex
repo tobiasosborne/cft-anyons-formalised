@@ -1,0 +1,254 @@
+\modulehead{annulus-propagation}{A small one-step residual propagates to all positive times, derivatives and energy windows}
+\begin{statement}
+\textbf{power.} Let $H$ and $K$ be complex Hilbert spaces with $K$
+finite-dimensional, $0\le A\le\one$ on $H$, $0\le\Lambda\le\one$ on $K$,
+and $X\colon K\to H$ bounded. Let $R=AX-X\Lambda$. For every $k\in\NN$,
+$\norm{A^kX-X\Lambda^k}\le k\norm{R}$.
+
+\textbf{functional.} Let $l$ be a filter on an index set, $K$ a finite-dimensional
+complex Hilbert space, and $H_i$ complex Hilbert spaces. Let
+$0\le A_i\le\one$ on $H_i$, $0\le\Lambda\le\one$ on $K$ and
+$X_i\colon K\to H_i$ bounded with $\norm{X_i}\le B$ eventually along $l$
+for some $B\in\RR$. Assume $\norm{A_iX_i-X_i\Lambda}\to0$ along $l$.
+For any norm-compact $F\subset\Cont{[0,1]}$,
+\[
+  \sup_{g\in F}\norm{g(A_i)X_i-X_ig(\Lambda)}\longrightarrow 0
+\]
+along $l$, with the supremum of an empty family of nonnegative defects set
+to zero. In particular the defect tends to zero for each $g$.
+
+\textbf{heat.} With the spaces, filter and eventual bound on $X_i$ from
+functional, let $t>0$, $D_i\ge0$ bounded on $H_i$, and $\Delta\ge0$ on $K$.
+Assume $\norm{\ee^{-tD_i}X_i-X_i\ee^{-t\Delta}}\to0$ along $l$. Then for all
+$a,b\in\RR$ with $a>0$,
+\[
+  \sup_{\tau\in[a,b]}\norm{\ee^{-\tau D_i}X_i-X_i\ee^{-\tau\Delta}}
+  \longrightarrow0 ,
+\]
+so the heat defect tends to zero uniformly on compact subsets of
+$(0,\infty)$. For every $k\in\NN$ and $\tau>0$,
+$\norm{D_i^k\ee^{-\tau D_i}X_i-X_i\Delta^k\ee^{-\tau\Delta}}\to0$ along $l$.
+
+\textbf{moments.} Under the hypotheses of heat, let $k,m\in\NN$ with $k<m$.
+If there is $C\in\RR$ with $\norm{D_i^mX_i}\le C$ eventually along $l$, then
+$\norm{D_i^kX_i-X_i\Delta^k}\to0$ along $l$.
+
+\textbf{windows.} Let $H$ and $K$ be finite-dimensional complex Hilbert
+spaces, $t>0$, $D\ge0$ on $H$, $\Delta\ge0$ on $K$, and $X\colon K\to H$
+bounded. Let $e\in K$, $\delta\in\RR$ satisfy $\Delta e=\delta e$ and let
+$R=\ee^{-tD}X-X\ee^{-t\Delta}$. For every $E\in\RR$ let
+$P_E=\projon{\specle{D}{E}}$. Then
+\[
+  \begin{aligned}
+    \delta<E &\ \Longrightarrow\
+    \norm{(\one-P_E)Xe}\le
+       \frac{\norm{Re}}{\ee^{-t\delta}-\ee^{-tE}},\\
+    E<\delta &\ \Longrightarrow\
+    \norm{P_EXe}\le
+       \frac{\norm{Re}}{\ee^{-tE}-\ee^{-t\delta}} .
+  \end{aligned}
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} If $T$ is bounded and $0\le T\le\one$, then its spectrum lies
+in $[0,1]$ and $\norm{T}\le1$. For any $g\in\Cont{[0,1]}$ the calculus
+$g(T)$ is defined by restriction to the spectrum. This restriction
+calculus is a unital algebra homomorphism, sends the coordinate function
+to $T$ and satisfies $\norm{g(T)}\le\norm{g}_\infty$.
+\pf By \dref{loewner-order}, $T$ is self-adjoint. Apply the spectral
+order equivalences \tref{mathlib-cfc-order} at $0$ and $1$, and the
+functional calculus with its norm bound \tref{mathlib-cfc-calculus}. The
+real and the complex calculus have the same polynomials, so they agree on
+real functions by the norm bound and \tref{mathlib-weierstrass}. The norm bound for $T$ is the
+one for the coordinate function.
+
+\step{1}{2} For the data of power and every $k\in\NN$,
+$\norm{A^kX-X\Lambda^k}\le k\norm{R}$.
+\pf Let $U_k=A^kX-X\Lambda^k$. Then $U_0=0$ and
+$U_{k+1}=AU_k+R\Lambda^k$ by expanding both products and cancelling
+$AX\Lambda^k$. By $\langle1\rangle1$, $\norm{A}\le1$ and
+$\norm{\Lambda}\le1$, so $\norm{\Lambda^k}\le1$ by submultiplicativity
+and $\norm{\one}\le1$. Hence $\norm{U_{k+1}}\le\norm{U_k}+\norm{R}$.
+Induction in $k$ proves the claim.
+
+For functional let $R_i=A_iX_i-X_i\Lambda$ and let
+$F_i(g)=g(A_i)X_i-X_ig(\Lambda)$. Enlarge the eventual bound $B$ to
+$\max(1,B)$.
+
+\step{1}{3} For every $i$ and every polynomial $p(x)=\sum_{j=0}^n c_jx^j$
+with complex coefficients, $\norm{F_i(p)}\le(\sum_{j=0}^n j\abs{c_j})\norm{R_i}$.
+For every $g,h\in\Cont{[0,1]}$ and every $i$,
+$\norm{F_i(g)-F_i(h)}\le2\norm{X_i}\norm{g-h}_\infty$.
+\pf The calculus from $\langle1\rangle1$ gives $p(T)=\sum_{j=0}^n c_jT^j$.
+After expanding $F_i(p)$, use the triangle inequality and
+$\langle1\rangle2$ on each term. Linearity gives
+$F_i(g)-F_i(h)=F_i(g-h)$, so the second bound follows by the triangle
+inequality, submultiplicativity and contractivity in $\langle1\rangle1$.
+
+\step{1}{4} For each $g\in\Cont{[0,1]}$, $\norm{F_i(g)}\to0$ along $l$.
+\pf Given $\varepsilon>0$, approximate $\RePart g$ and $\ImPart g$ on
+$[0,1]$ each within $\varepsilon/(8B)$ in sup norm by real polynomials
+by \tref{mathlib-weierstrass}. Combining
+them yields a complex polynomial $p$ with
+$\norm{g-p}_\infty<\varepsilon/(4B)$. On the eventual set
+$\norm{X_i}\le B$, the second inequality of $\langle1\rangle3$ gives
+$\norm{F_i(g)-F_i(p)}<\varepsilon/2$. By the first inequality of
+$\langle1\rangle3$ and $\norm{R_i}\to0$, $\norm{F_i(p)}<\varepsilon/2$
+eventually. Intersect these eventual sets and apply the triangle inequality.
+
+\step{1}{5} For any norm-compact $F\subset\Cont{[0,1]}$,
+$\sup_{g\in F}\norm{F_i(g)}\to0$ along $l$.
+\pf For fixed $i$ the supremum is bounded since $\norm{F_i(g)}\le
+2\norm{X_i}\norm{g}_\infty$ by $\langle1\rangle3$ with $h=0$ and $F$ is
+bounded. The empty family has supremum zero under the stated convention.
+For nonempty $F$ and $\varepsilon>0$, the balls of radius
+$\varepsilon/(8B)$ centred at functions of $F$ cover $F$. Compactness
+gives finitely many centres. By $\langle1\rangle4$ and closure of
+eventual sets under finite intersections, eventually $\norm{F_i(h)}<
+\varepsilon/4$ at every centre $h$ and $\norm{X_i}\le B$. For each $g\in F$
+choose a centre $h$ within $\varepsilon/(8B)$. By $\langle1\rangle3$,
+$\norm{F_i(g)}\le\norm{F_i(h)}+2B\norm{g-h}_\infty<\varepsilon/2$.
+Thus the supremum is at most $\varepsilon/2<\varepsilon$ on this
+common eventual set.
+
+For heat and moments, take $A_i=\ee^{-tD_i}$ and $\Lambda=\ee^{-t\Delta}$.
+
+\step{1}{6} For any bounded $T\ge0$ and $t>0$, $\ee^{-tT}$ is a positive
+contraction. If $g\in\Cont{[0,1]}$ and $f(d)=g(\ee^{-td})$ for $d\ge0$,
+then $g(\ee^{-tT})=f(T)$.
+\pf Apply the spectral order equivalences of $\langle1\rangle1$ to $T$ at
+$0$ to see that its spectrum is nonnegative. By \tref{mathlib-cfc-exp} and the
+composition rule of \tref{mathlib-cfc-calculus}, $\ee^{-tT}$ is the value at
+$T$ of $d\mapsto\ee^{-td}$. With $u(d)=\ee^{-td/2}$ it is
+$u(T)u(T)$ with $u(T)$ self-adjoint, so it is positive, and its norm is at
+most $1$ by the norm bound, so it is at most $\one$. The last equality is the
+composition rule.
+
+\step{1}{7} Let $k\in\NN$ and $\tau>0$. Let $g_{k,\tau}(0)=0$ and let
+$g_{k,\tau}(x)=(-\log x/t)^k x^{\tau/t}$ for $0<x\le1$.
+For all $0<a\le b$, $(\tau,x)\mapsto g_{k,\tau}(x)$ is continuous on
+$[a,b]\times[0,1]$ and $\{g_{k,\tau}:\tau\in[a,b]\}$ is norm-compact in
+$\Cont{[0,1]}$.
+\step{2}{1} The formula is continuous for $x>0$, and for $\tau\in[a,b]$ and
+$0<x<1$ we have $\abs{g_{k,\tau}(x)}\le(k+1)!/(a^{k+1}d)$ where
+$d=-\log x/t$.
+\pf For $x>0$ the expression equals $d^k\ee^{-\tau d}$, a product of
+continuous functions of $(\tau,x)$. At $x=1$ the power with $k=0$ is the
+constant $1$. When $0<x<1$, $d>0$ and $\tau\ge a$ give
+$0\le d^k\ee^{-\tau d}\le d^k\ee^{-ad}$. Since all terms in the series
+for $\ee^{ad}$ are nonnegative, $\ee^{ad}\ge(ad)^{k+1}/(k+1)!$.
+Dividing gives the bound.
+\step{2}{2} The extension is jointly continuous at every $(\tau,0)$ in
+$[a,b]\times[0,1]$, and the map $\tau\mapsto g_{k,\tau}$ is continuous
+in sup norm on $[a,b]$.
+\pf As $x$ tends to zero from above, $-\log x/t\to\infty$, so the bound in
+$\langle2\rangle1$ tends to zero independently of $\tau\in[a,b]$. At
+$x=0$ the value is zero for all $\tau$. The joint continuity and compactness
+of the product imply uniform continuity. For close times in $[a,b]$
+compare the two values at the same $x$ and take the supremum over $x$
+to obtain sup-norm continuity.
+\qedstep{2}
+\pf Use $\langle2\rangle1$ and $\langle2\rangle2$ and take the continuous
+image of the compact interval. Any positive time lies in such an interval.
+
+\step{1}{8} The conclusions of heat hold under its hypotheses.
+\pf By $\langle1\rangle6$, $A_i$ and $\Lambda$ are positive contractions.
+The assumed residual is precisely the one in functional. For any bounded
+$T\ge0$, $\langle1\rangle6$ with $g_{k,\tau}$ and the direct scalar
+identity $g_{k,\tau}(\ee^{-td})=d^k\ee^{-\tau d}$ yield
+$g_{k,\tau}(\ee^{-tT})=T^k\ee^{-\tau T}$ by multiplicativity.
+When $0<a\le b$, apply $\langle1\rangle5$ to the family from
+$\langle1\rangle7$ for $k=0$. If $b<a$ the interval is empty.
+Any nonempty compact subset of $(0,\infty)$ fits in some $[a,b]$ with
+$a>0$. For fixed $k$ and $\tau>0$ use the singleton $\{g_{k,\tau}\}$ in
+$\langle1\rangle5$.
+
+\step{1}{9} The conclusions of moments hold under its hypotheses.
+Let $E>\norm{\Delta}$ with $E>0$, let $f_E(d)=\min(d,E)^k$ for $d\ge0$,
+and replace $C$ by $\max(0,C)$ if needed.
+\step{2}{1} $f_E(\Delta)=\Delta^k$ and
+$\norm{f_E(D_i)X_i-X_i\Delta^k}\to0$.
+\pf For every $u\in K$, Cauchy--Schwarz gives
+$\RePart\ip{u}{\Delta u}\le\norm{\Delta}\norm{u}^2$. Thus
+$0\le\Delta\le\norm{\Delta}\one$ by \dref{loewner-order}. The spectral order
+equivalences of $\langle1\rangle1$ give spectrum in $[0,\norm{\Delta}]$,
+where $f_E$ agrees with $d\mapsto d^k$. This gives the first identity
+by the calculus. Let $g(x)=f_E(-\log x/t)$ for $0<x\le1$ and
+$g(0)=E^k$. This is continuous including at zero, since
+$g(x)=E^k$ when $0<x\le\ee^{-tE}$. Then $\langle1\rangle6$ identifies
+$g(A_i)=f_E(D_i)$ and $g(\Lambda)=\Delta^k$, so use $\langle1\rangle4$.
+\step{2}{2} For every $i$,
+$\norm{(D_i^k-f_E(D_i))X_i}\le\norm{D_i^m X_i}/E^{m-k}$.
+\pf Let $h_E(d)=0$ for $0\le d\le E$ and let
+$h_E(d)=(d^k-E^k)/d^m$ for $d>E$. The second piece tends to zero at $E$,
+so $h_E$ is continuous. For $d>E$, $0\le h_E(d)\le1/d^{m-k}\le1/E^{m-k}$.
+For $d\le E$ the same outer bounds hold since $h_E(d)=0$.
+For both ranges $d^k-f_E(d)=h_E(d)d^m$. Multiplicativity and the norm bound
+of the calculus give $(D_i^k-f_E(D_i))X_i=h_E(D_i)D_i^mX_i$ and
+$\norm{h_E(D_i)}\le1/E^{m-k}$.
+\qedstep{2}
+\pf Given $\varepsilon>0$, take $E>\norm{\Delta}$ with $E>0$ and
+$C/E^{m-k}<\varepsilon/2$, possible since $m-k>0$. By $\langle2\rangle2$
+and the eventual moment bound, the truncation error is eventually less
+than $\varepsilon/2$. By $\langle2\rangle1$ the remaining error is also
+eventually less than $\varepsilon/2$. Use the triangle inequality.
+
+For windows let $y=Xe$ and $\lambda=\ee^{-t\delta}$.
+
+\step{1}{10} For every bounded $T$ and any $v$ with $Tv=dv$ for $d\in\RR$,
+$\ee^{-tT}v=\ee^{-td}v$. In particular $Re=(\ee^{-tD}-\lambda\one)y$.
+\pf By induction $T^nv=d^nv$ for all $n\in\NN$ starting with the identity
+power. Apply the exponential series for bounded operators to $v$ termwise,
+as evaluation at $v$ is continuous, and sum the scalar exponential series.
+Use $T=\Delta$, $v=e$ in the definition of $R$.
+
+\step{1}{11} There is an orthonormal basis $(v_j)$ of $H$ with
+$Dv_j=d_jv_j$ for real $d_j$. Let $y_j=\ip{v_j}{y}$. For every $E\in\RR$,
+\[
+  \begin{aligned}
+    \norm{P_Ey}^2 &= \sum_{d_j\le E}\abs{y_j}^2, &
+    \norm{(\one-P_E)y}^2 &= \sum_{d_j>E}\abs{y_j}^2,\\
+    \norm{Re}^2 &= \sum_j\abs{\ee^{-td_j}-\lambda}^2\abs{y_j}^2 .
+  \end{aligned}
+\]
+\pf The finite-dimensional spectral theorem applies to $D$, which is
+self-adjoint by \dref{loewner-order} by \tref{mathlib-selfadjoint-eigenbasis}. In this basis a vector $v$ satisfies $Dv=\mu v$ precisely when
+all coordinates at $d_j\ne\mu$ vanish, by comparing the coordinates of
+$Dv$ and $\mu v$. By \dref{spectral-subspace-le}, the span with
+$d_j\le E$ is therefore $\specle{D}{E}$. The coordinate sum for $d_j\le E$
+is in that span and the remaining sum is orthogonal to it. By
+\dref{projection-onto-subspace} these are the two projected vectors.
+Apply Parseval, \tref{mathlib-parseval}, to them. For the third identity use $\langle1\rangle10$ on each
+$v_j$ and on $e$, and then apply Parseval to $Re$.
+
+\step{1}{12} For each $E>\delta$ the upper window inequality holds, and
+for each $E<\delta$ the lower window inequality holds.
+\step{2}{1} If $\delta<E$, then
+$(\lambda-\ee^{-tE})\norm{(\one-P_E)y}\le\norm{Re}$.
+\pf Since $t>0$, the exponential $d\mapsto\ee^{-td}$ is strictly decreasing,
+so for $d_j>E$ we have
+$\abs{\ee^{-td_j}-\lambda}\ge\lambda-\ee^{-tE}>0$.
+Square this inequality, multiply each side by $\abs{y_j}^2$ and sum on
+$d_j>E$. By $\langle1\rangle11$ and nonnegativity of the other summands,
+$(\lambda-\ee^{-tE})^2\norm{(\one-P_E)y}^2\le\norm{Re}^2$.
+Take square roots.
+\step{2}{2} If $E<\delta$, then
+$(\ee^{-tE}-\lambda)\norm{P_Ey}\le\norm{Re}$.
+\pf For $d_j\le E$ we have
+$\abs{\ee^{-td_j}-\lambda}\ge\ee^{-tE}-\lambda>0$ by the same strict
+decrease, including equality in the first inequality when $d_j=E$.
+Square, multiply by $\abs{y_j}^2$ and sum on $d_j\le E$. By
+$\langle1\rangle11$ and nonnegativity of the other summands,
+$(\ee^{-tE}-\lambda)^2\norm{P_Ey}^2\le\norm{Re}^2$.
+Take square roots.
+\qedstep{2}
+\pf Divide the bounds in $\langle2\rangle1$ and $\langle2\rangle2$ by their
+positive scalar factors. Empty windows, the empty basis and $e=0$ are
+included since the corresponding squared norms are zero.
+
+\qedstep{1}
+\pf Power is $\langle1\rangle2$, functional is $\langle1\rangle4$ and
+$\langle1\rangle5$, heat is $\langle1\rangle8$, moments is
+$\langle1\rangle9$ and windows is $\langle1\rangle12$.
+\end{proof}

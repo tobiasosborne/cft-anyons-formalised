@@ -33,3 +33,53 @@ local = "~/.cache/aipm-lean/packages-v4.36.0/mathlib/Mathlib/Analysis/Fourier/Ad
 status = "blessed"
 checked_by = "Claude Opus 5.5 (limits orchestrator), 2026-12-17"
 lean = "span_fourier_closure_eq_top"
+
+[[truth]]
+id = "mathlib-cfc-calculus"
+statement = '''Let $H$ be a complex Hilbert space. Either let $F=\RR$ and $a\in\BH{H}$ be self-adjoint, or let $F=\CC$ and $a\in\BH{H}$ be normal, and let $\sigma(a)\subset F$ be its spectrum. Every $f\colon F\to F$ continuous on $\sigma(a)$ has a value $f(a)\in\BH{H}$ of the continuous functional calculus, which depends only on $f$ on $\sigma(a)$. It satisfies $\mathrm{id}(a)=a$, $(f+g)(a)=f(a)+g(a)$, $(fg)(a)=f(a)g(a)$ and $p(a)=\sum_jc_ja^j$ for a polynomial $p=\sum_jc_jx^j$. If $\abs{f(x)}\le c$ on $\sigma(a)$ with $c\ge0$, then $\norm{f(a)}\le c$. If $f$ is continuous on $\sigma(a)$ and $g$ on $f(\sigma(a))$, then $(g\circ f)(a)=g(f(a))$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean:385, 483, 469, 595, 605, cfc_id, cfc_add, cfc_mul, cfc_polynomial, cfc_comp; Isometric.lean:109, norm_cfc_le"
+quote = "lemma norm_cfc_le {f : 𝕜 → 𝕜} {a : A} {c : ℝ} (hc : 0 ≤ c) (h : ∀ x ∈ σ 𝕜 a, ‖f x‖ ≤ c) : ‖cfc f a‖ ≤ c"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "cfc_id, cfc_add, cfc_mul, cfc_polynomial, cfc_comp, cfc_congr, norm_cfc_le"
+
+[[truth]]
+id = "mathlib-cfc-order"
+statement = '''Let $a$ be a bounded self-adjoint operator on a complex Hilbert space of any dimension, with real spectrum $\sigma(a)$, and $r\in\RR$. Then $r\one\le a$ if and only if $r\le x$ for all $x\in\sigma(a)$, and $a\le r\one$ if and only if $x\le r$ for all $x\in\sigma(a)$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean:1064 and 1059, algebraMap_le_iff_le_spectrum, le_algebraMap_iff_spectrum_le"
+quote = "lemma le_algebraMap_iff_spectrum_le {r : R} {a : A} (ha : p a) : a ≤ algebraMap R A r ↔ ∀ x ∈ spectrum R a, x ≤ r"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "algebraMap_le_iff_le_spectrum, le_algebraMap_iff_spectrum_le"
+
+[[truth]]
+id = "mathlib-cfc-exp"
+statement = '''Let $a$ be a bounded self-adjoint operator on a complex Hilbert space. The real continuous functional calculus of the exponential function at $a$ equals the exponential series $\ee^a=\sum_na^n/n!$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/ExpLog/Basic.lean:86, CFC.real_exp_eq_normedSpace_exp"
+quote = "lemma real_exp_eq_normedSpace_exp {a : A} (ha : IsSelfAdjoint a) : cfc Real.exp a = exp a"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "CFC.real_exp_eq_normedSpace_exp"
+
+[[truth]]
+id = "mathlib-weierstrass"
+statement = '''Let $a,b\in\RR$, $f\colon[a,b]\to\RR$ continuous and $\varepsilon>0$. There is a real polynomial $p$ with $\sup_{x\in[a,b]}\abs{p(x)-f(x)}<\varepsilon$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Topology/ContinuousMap/Weierstrass.lean:97, exists_polynomial_near_continuousMap"
+quote = "theorem exists_polynomial_near_continuousMap (a b : ℝ) (f : C(Set.Icc a b, ℝ)) (ε : ℝ) (pos : 0 < ε) : ∃ p : ℝ[X], ‖p.toContinuousMapOn _ - f‖ < ε"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "exists_polynomial_near_continuousMap"
+
+[[truth]]
+id = "mathlib-parseval"
+statement = '''Let $(v_i)$ be a finite orthonormal basis of a real or complex inner product space $E$ and $x\in E$. Then $x=\sum_i\ip{v_i}{x}v_i$ and $\norm{x}^2=\sum_i\abs{\ip{v_i}{x}}^2$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/InnerProductSpace/PiL2.lean:484 and 499, OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right"
+quote = "lemma sum_sq_norm_inner_right (b : OrthonormalBasis ι 𝕜 E) (x : E) : ∑ i, ‖⟪b i, x⟫‖ ^ 2 = ‖x‖ ^ 2"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right"

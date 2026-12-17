@@ -1,0 +1,54 @@
+id = "odd-moment-locality"
+title = "Odd moments of a fine chain are trigonometric polynomials of bounded degree"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["R18"]
+source_files = ["research/moments.md", "research/reviews/moments.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.OddMomentLocality"
+prover = ""
+reviewer = ""
+notes = '''moments.md §3, "Odd moments are local" and the Parseval bound. The constant is made explicit: an
+n-fold commutator ad_S^n(U_r) has at most (2n+1)!! nonzero terms, each of norm at most
+2^n |a|^n u^{n+1}, and supported within n of r. There is no algebra of local observables here: "support"
+means the set of sites whose U occur in the word, and two words commute when their sites are pairwise
+at cyclic distance > 1. Valid for every N ≥ 1 since Fourier modes are indexed by ZMod.valMinAbs.'''
+
+[[input]]
+kind = "definition"
+ref = "fine-chain"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain-excitation"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain-fourier"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain-moment"
+
+[[input]]
+kind = "definition"
+ref = "word-invariance"
+
+[[input]]
+kind = "definition"
+ref = "commutator-range"
+
+[[output]]
+name = "trig"
+type = '''{N : ℕ} [NeZero N] {H} (c : FineChain N H) (n : ℕ) (hT : WordInvariant c.U c.Ω (2*n + 3)) (u : ℝ) (hu : ∀ r, ‖c.U r‖ ≤ u) :
+  ∃ b : ℕ → ℝ, (∀ d, |b d| ≤ 2 * 4^(n+1) * |c.a|^(2*n+1) * u^(2*n+3) * (2*n+1)‼ * (2*n+3)‼) ∧
+    ∀ q : ZMod (2*N), c.moment (2*n+1) q = ∑ d ∈ Finset.range (2*n+3), b d * Real.cos (d * (Real.pi * q.val / N))'''
+statement = '''For a fine chain with $\norm{U_r}\le u$ whose vector is invariant on words of length at most $2n+3$, there are real $b_0,\dots,b_{2n+2}$ with $\abs{b_d}\le2\cdot4^{n+1}\abs{a}^{2n+1}u^{2n+3}(2n+1)!!\,(2n+3)!!$ such that $M_{2n+1}(q)=\sum_{d=0}^{2n+2}b_d\cos\frac{\pi dq}N$ for every $q\in\Zmod{2N}$.'''
+lean = "CftAnyons.FineChain.exists_moment_odd_eq_sum_cos"
+
+[[output]]
+name = "parseval"
+type = '''(c : FineChain N H) (u : ℝ) (hu : ∀ r, ‖c.U r‖ ≤ u) : ∑ q, c.moment 0 q = 2 * ∑ r, ‖c.U r c.Ω‖^2 ∧ (2*N : ℝ)⁻¹ * ∑ q, c.moment 0 q ≤ 2 * u^2'''
+statement = '''For a fine chain with $\norm{U_r}\le u$, $\sum_{q\in\Zmod{2N}}M_0(q)=2\sum_r\norm{U_r\Omega}^2$, hence $\frac1{2N}\sum_qM_0(q)\le2u^2$.'''
+lean = "CftAnyons.FineChain.sum_moment_zero"

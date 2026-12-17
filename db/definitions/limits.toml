@@ -129,3 +129,43 @@ statement = '''A vector $\Omega$ is invariant on words of length at most $n$ in 
 lean = "CftAnyons.WordInvariant"
 lean_status = "todo"
 uses = ["ring-sites", "bounded-operators", "inner"]
+
+[[definition]]
+id = "fine-chain"
+term = "fine chain with a ground vector"
+statement = '''Let $N\ge1$ and $H$ a complex Hilbert space. A fine chain on $\Zmod{2N}$ consists of self-adjoint $U_r\in\BH{H}$, $r\in\Zmod{2N}$, with commutator range at most $1$, real numbers $a$ and $\lambda$, and a unit vector $\Omega\in H$ such that $G=a\sum_rU_r-\lambda\one$ satisfies $G\ge0$ and $G\Omega=0$. Word invariance is not part of the data. This is (G) with the standing assumptions of R17 and R18.'''
+lean = "CftAnyons.FineChain"
+lean_status = "todo"
+uses = ["ring-sites", "bounded-operators", "commutator-range", "loewner-order", "real", "one"]
+
+[[definition]]
+id = "fine-chain-excitation"
+term = "excitation operator of a fine chain"
+statement = '''For a fine chain, $G=a\sum_rU_r-\lambda\one$.'''
+lean = "CftAnyons.FineChain.G"
+lean_status = "todo"
+uses = ["fine-chain"]
+
+[[definition]]
+id = "fine-chain-fourier"
+term = "Fourier sums of a fine chain"
+statement = '''For a fine chain and $q\in\Zmod{2N}$, $D_q=\sum_{r\in\Zmod{2N}}\rou{2N}^{qr}U_r$. Upstream this is $D(p)$ at $p=\pi q/N$, and $D(p+\pi)=D_{q+N}$.'''
+lean = "CftAnyons.FineChain.fourier"
+lean_status = "todo"
+uses = ["fine-chain", "root-of-unity"]
+
+[[definition]]
+id = "fine-chain-moment"
+term = "spectral moments of a fine chain"
+statement = '''For a fine chain, $l\in\NN$ and $q\in\Zmod{2N}$, $M_l(q)=\frac1{2N}\big(\ip{\Omega}{\adj{D_q}G^lD_q\Omega}+\ip{\Omega}{D_qG^l\adj{D_q}\Omega}\big)$, a nonnegative real number. Upstream this is $M_l(p)$ at $p=\pi q/N$.'''
+lean = "CftAnyons.FineChain.moment"
+lean_status = "todo"
+uses = ["fine-chain-excitation", "fine-chain-fourier", "inner", "adjoint"]
+
+[[definition]]
+id = "filtered-mode"
+term = "filtered mode of a fine chain"
+statement = '''For a fine chain, $\kappa\in\RR$, a real Laurent polynomial $W$ and $k\in\ZZ$, $E_k=\kappa\sum_{j\in\Zmod{N}}\rou{N}^{kj}h_j$ with $h$ the filtered density of $(U,a,W)$. It is the lattice mode of $\kappa h$ with chirality $1$ and constant $0$.'''
+lean = "CftAnyons.FineChain.filteredMode"
+lean_status = "todo"
+uses = ["fine-chain", "filtered-density", "lattice-mode"]
