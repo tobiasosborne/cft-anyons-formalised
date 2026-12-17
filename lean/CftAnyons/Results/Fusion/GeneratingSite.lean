@@ -6,8 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.LiftData
-public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Powerset
 
 /-!
 # Generating sites with a vacancy
@@ -28,28 +28,14 @@ universe v
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [Ring R]
 variable {F : FusionRing ι R} (L : LiftData.{v} F)
 
-private theorem repr_under (n : L.κ → ℕ) (a : ι) :
-    F.basis.repr (L.under n) a = (↑(∑ σ, n σ * L.mult σ a) : ℤ) := by
-  simp only [under, map_sum, map_nsmul, Finsupp.finsetSum_apply, Finsupp.smul_apply,
-    Module.Basis.repr_self_apply]
-  simp [mul_ite]
+/-- The set of all labels generates. -/
+private theorem generates_univ : F.Generates univ :=
+  fun _ _ hsub ↦ univ_subset_iff.1 hsub
 
-private theorem under_single (σ : L.κ) :
-    L.under (Pi.single σ 1) = ∑ a, L.mult σ a • F.basis a := by
-  unfold under
-  rw [sum_eq_single σ]
-  · simp
-  · intro τ _ hτ
-    simp [Pi.single_eq_of_ne hτ]
-  · simp
-
-private theorem mem_supp_under_single (σ : L.κ) (a : ι) :
-    a ∈ F.supp (L.under (Pi.single σ 1)) ↔ 0 < L.mult σ a := by
-  rw [mem_supp, L.repr_under, sum_eq_single σ]
-  · simp [Nat.pos_iff_ne_zero]
-  · intro τ _ hτ
-    simp [Pi.single_eq_of_ne hτ]
-  · simp
+/-- Removing the unit from a generating set leaves a generating set. -/
+private theorem generates_erase_unit {S : Finset ι} (hS : F.Generates S) :
+    F.Generates (S.erase F.unit) :=
+  fun T hT hsub ↦ hS T hT <| (insert_eq_of_mem hT.1) ▸ subset_insert_iff.2 hsub
 
 /-- The support of a site is the union of the supports of the central simples present in it.
 `module: generating-site-reduction.support_only` -/
@@ -57,9 +43,7 @@ theorem supp_under (n : L.κ → ℕ) :
     F.supp (L.under n) = (univ.filter fun σ ↦ 0 < n σ).biUnion fun σ ↦
       F.supp (L.under (Pi.single σ 1)) := by
   ext a
-  simp only [mem_biUnion, mem_filter, mem_univ, true_and, L.mem_supp_under_single, mem_supp,
-    L.repr_under, Int.natCast_ne_zero, ← Nat.pos_iff_ne_zero, Finset.sum_pos_iff]
-  simp [Nat.pos_iff_ne_zero]
+  simp [repr_under, -Nat.cast_sum, Nat.pos_iff_ne_zero]
 
 /-- If all labels occur under central simples, the site with one copy of each central simple is
 admissible and has full support. `module: generating-site-reduction.existence` -/
@@ -67,21 +51,15 @@ theorem admissible_one (h : ∀ a, ∃ σ, 0 < L.mult σ a) :
     L.Admissible (fun _ ↦ 1) ∧ F.supp (L.under fun _ ↦ 1) = univ := by
   have hs : F.supp (L.under fun _ ↦ 1) = univ := by
     refine eq_univ_iff_forall.2 fun a ↦ ?_
-    obtain ⟨σ, hσ⟩ := h a
-    rw [L.supp_under, mem_biUnion]
-    exact ⟨σ, mem_filter.2 ⟨mem_univ _, Nat.one_pos⟩, (L.mem_supp_under_single σ a).2 hσ⟩
-  refine ⟨⟨le_rfl, ?_⟩, hs⟩
-  rw [hs]
-  exact fun _ _ hsub ↦ le_antisymm (subset_univ _) hsub
+    rw [supp_under]
+    simpa [mem_supp_under_single, -mem_supp] using h a
+  exact ⟨⟨le_rfl, hs ▸ generates_univ⟩, hs⟩
 
+/-- The cost of a site is the sum of the costs of its central simples. -/
 private theorem cost_under (d : R →+* ℝ) (n : L.κ → ℕ) :
     d (L.under n) = ∑ σ, (n σ : ℝ) * d (L.under (Pi.single σ 1)) := by
-  have h : L.under n = ∑ σ, n σ • L.under (Pi.single σ 1) := by
-    simp only [under_single]
-    simp only [under, Finset.smul_sum, ← mul_nsmul, Nat.mul_comm]
-  rw [h]
-  simp only [map_sum, map_nsmul]
-  simp only [nsmul_eq_mul]
+  rw [under_eq_sum, map_sum]
+  exact sum_congr rfl fun σ _ ↦ by rw [map_nsmul, nsmul_eq_mul]
 
 /-- An indicator site is admissible exactly when its set contains the central unit and its
 underlying support generates. Its cost is the sum of its simple costs.
@@ -94,23 +72,13 @@ theorem admissible_indicator_iff (S : Finset L.κ) :
   have hfilter : (univ.filter fun σ ↦ 0 < (if σ ∈ S then 1 else 0 : ℕ)) = S := by
     ext σ
     by_cases h : σ ∈ S <;> simp [h]
-  constructor
-  · rw [Admissible, L.supp_under, hfilter]
-    by_cases h : L.one ∈ S <;> simp [h]
-  · intro d
-    rw [L.cost_under]
-    calc
-      _ = ∑ σ, if σ ∈ S then d (L.under (Pi.single σ 1)) else 0 := by
-        refine sum_congr rfl fun σ _ ↦ ?_
-        by_cases h : σ ∈ S <;> simp [h]
-      _ = _ := by
-        rw [← sum_filter]
-        congr 1
-        ext σ
-        simp
+  refine ⟨?_, fun d ↦ by rw [cost_under]; simp⟩
+  rw [Admissible, supp_under, hfilter]
+  by_cases h : L.one ∈ S <;> simp [h]
 
 variable {d : R →+* ℝ}
 
+/-- Every central simple has positive cost. -/
 private theorem cost_under_single_pos (hd : F.IsFPDim d) (σ : L.κ) :
     0 < d (L.under (Pi.single σ 1)) := by
   obtain ⟨a, ha⟩ := L.exists_pos σ
@@ -120,12 +88,14 @@ private theorem cost_under_single_pos (hd : F.IsFPDim d) (σ : L.κ) :
   exact sum_pos' (fun b _ ↦ mul_nonneg (Nat.cast_nonneg _) (hd b).le)
     ⟨a, mem_univ a, mul_pos (by exact_mod_cast ha) (hd a)⟩
 
+/-- The indicator of the central simples present in a site is below the site. -/
 private theorem indicator_le (n : L.κ → ℕ) (σ : L.κ) :
     (if σ ∈ univ.filter (fun τ ↦ 0 < n τ) then 1 else 0) ≤ n σ := by
-  by_cases h : 0 < n σ
-  · simpa only [mem_filter, mem_univ, true_and, ite_eq_left h] using (show 1 ≤ n σ from h)
-  · simp [h]
+  split_ifs with h
+  · exact (mem_filter.1 h).2
+  · exact Nat.zero_le _
 
+/-- The indicator of the central simples present in an admissible site is admissible. -/
 private theorem admissible_support_indicator {n : L.κ → ℕ} (hn : L.Admissible n) :
     L.one ∈ univ.filter (fun σ ↦ 0 < n σ) ∧
     L.Admissible (fun σ ↦ if σ ∈ univ.filter (fun τ ↦ 0 < n τ) then 1 else 0) := by
@@ -157,10 +127,10 @@ theorem exists_min_indicator (hd : F.IsFPDim d) (h : ∃ n, L.Admissible n) :
     ∃ S : Finset L.κ, L.one ∈ S ∧ L.Admissible (fun σ ↦ if σ ∈ S then 1 else 0) ∧
       ∀ n, L.Admissible n → ∑ σ ∈ S, d (L.under (Pi.single σ 1)) ≤ d (L.under n) := by
   classical
-  let family := (univ : Finset L.κ).powerset.filter fun S ↦
+  let family := univ.filter fun S : Finset L.κ ↦
     L.one ∈ S ∧ L.Admissible (fun σ ↦ if σ ∈ S then 1 else 0)
   have hmem {n : L.κ → ℕ} (hn : L.Admissible n) : univ.filter (fun σ ↦ 0 < n σ) ∈ family :=
-    mem_filter.2 ⟨mem_powerset.2 (subset_univ _), L.admissible_support_indicator hn⟩
+    mem_filter.2 ⟨mem_univ _, L.admissible_support_indicator hn⟩
   obtain ⟨n₀, hn₀⟩ := h
   obtain ⟨S, hS, hmin⟩ := family.exists_min_image (fun S ↦ ∑ σ ∈ S, d (L.under (Pi.single σ 1)))
     ⟨_, hmem hn₀⟩
@@ -171,23 +141,12 @@ theorem exists_min_indicator (hd : F.IsFPDim d) (h : ∃ n, L.Admissible n) :
   exact sum_le_sum fun σ _ ↦ mul_le_mul_of_nonneg_right
     (by exact_mod_cast L.indicator_le n σ) (L.cost_under_single_pos hd σ).le
 
-private theorem generates_erase_unit {S : Finset ι} (hS : F.Generates S) :
-    F.Generates (S.erase F.unit) := by
-  intro T hT hsub
-  apply hS T hT
-  intro a ha
-  by_cases h : a = F.unit
-  · exact h ▸ hT.1
-  · exact hsub (mem_erase.2 ⟨h, ha⟩)
-
 /-- The non-unit labels of an admissible site generate, and its cost bounds their weight plus one.
 `module: generating-site-reduction.lower_bound` -/
 theorem one_add_le {n : L.κ → ℕ} (hd : F.IsFPDim d) (hn : L.Admissible n) :
     F.Generates ((F.supp (L.under n)).erase F.unit) ∧
       1 + ∑ a ∈ (F.supp (L.under n)).erase F.unit, d (F.basis a) ≤ d (L.under n) := by
-  have hnonneg : F.IsNonneg (L.under n) := fun a ↦ by
-    rw [L.repr_under]
-    exact Int.natCast_nonneg _
+  have hnonneg := L.isNonneg_under n
   have hunit : 0 < F.basis.repr (L.under n) F.unit := by
     rw [L.repr_under, Int.natCast_pos]
     exact Finset.sum_pos_iff.2 ⟨L.one, mem_univ _, by
@@ -216,12 +175,11 @@ theorem exists_min_weight_one_add_le (hd : F.IsFPDim d) :
         ∑ a ∈ A, d (F.basis a) ≤ ∑ a ∈ B, d (F.basis a)) ∧
       ∀ n, L.Admissible n → 1 + ∑ a ∈ A, d (F.basis a) ≤ d (L.under n) := by
   classical
-  let family := (univ : Finset ι).powerset.filter fun A ↦ F.unit ∉ A ∧ F.Generates A
+  let family := univ.filter fun A : Finset ι ↦ F.unit ∉ A ∧ F.Generates A
   have hmem {A : Finset ι} (hu : F.unit ∉ A) (hg : F.Generates A) : A ∈ family :=
-    mem_filter.2 ⟨mem_powerset.2 (subset_univ _), hu, hg⟩
-  have hg : F.Generates univ := fun _ _ hsub ↦ le_antisymm (subset_univ _) hsub
+    mem_filter.2 ⟨mem_univ _, hu, hg⟩
   obtain ⟨A, hA, hmin⟩ := family.exists_min_image (fun A ↦ ∑ a ∈ A, d (F.basis a))
-    ⟨univ.erase F.unit, hmem (notMem_erase _ _) (generates_erase_unit hg)⟩
+    ⟨univ.erase F.unit, hmem (notMem_erase _ _) (generates_erase_unit generates_univ)⟩
   obtain ⟨hu, hgen⟩ := (mem_filter.1 hA).2
   refine ⟨A, hu, hgen, fun B huB hgB ↦ hmin B (hmem huB hgB), fun n hn ↦ ?_⟩
   obtain ⟨hnGen, hnCost⟩ := L.one_add_le hd hn
