@@ -40,8 +40,8 @@ lean = "CftAnyons.inner_latticeMode_comm_eq_sum_sin"
 name = "range_one"
 type = '''{H : ℕ → Type*} [∀ N, NormedAddCommGroup (H N)] [∀ N, InnerProductSpace ℂ (H N)]
   (h : ∀ N, ZMod N → (H N →L[ℂ] H N)) (C : ℝ) (hC : ∀ᶠ N in atTop, ∀ j, ‖h N j‖ ≤ C)
-  (hR : ∀ᶠ N in atTop, CommRange 1 (h N) (h N)) (s : ℤ) (hs : s = 1 ∨ s = -1) (a : ℕ → ℝ) (Ω : ∀ N, H N)
-  (c : ℂ) (hf1 : Tendsto (fun N ↦ f N 1) atTop (𝓝 0)) (hf2 : Tendsto (fun N ↦ f N 2) atTop (𝓝 (c / 2))) : c = 0
+  (hR : ∀ᶠ N in atTop, CommRange 1 (h N) (h N)) (s : ℤ) (hs : s = 1 ∨ s = -1) (a : ℕ → ℝ) (Ω : ∀ N, H N) (hΩ : ∀ N, ‖Ω N‖ = 1)
+  (hsa : ∀ N j, IsSelfAdjoint (h N j)) (c : ℂ) (hf1 : Tendsto (fun N ↦ f N 1) atTop (𝓝 0)) (hf2 : Tendsto (fun N ↦ f N 2) atTop (𝓝 (c / 2))) : c = 0
   -- f N m := ⟪Ω N, [L_{N,m}, L_{N,-m}] Ω N⟫ for the lattice modes of (κ_N h N, s, a N)'''
 statement = '''For each large $N$ let $h_N\colon\Zmod{N}\to\BH{H_N}$ be bounded and self-adjoint with $\sup_{N,j}\norm{h_{N,j}}\le C$ and commutator range at most $1$, let $\Omega_N\in H_N$ be unit vectors, $s\in\{1,-1\}$, and let $L_{N,m}$ be the lattice modes of $(\kappa_Nh_N,s,a_N)$. If $f_N(1)\to0$ and $f_N(2)\to c/2$, where $f_N(m)=\ip{\Omega_N}{\comm{L_{N,m}}{L_{N,-m}}\Omega_N}$, then $c=0$.'''
 lean = "CftAnyons.eq_zero_of_commRange_one"
