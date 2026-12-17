@@ -222,8 +222,9 @@ section Constructor
 
 variable [∀ i, CompleteSpace (H i)] [CompleteSpace 𝓗]
 
-/-- The stage embedding of isometries `J i` with `J i ∘L (J i)† → 1` strongly. -/
-private noncomputable def ofTendsto (J : ∀ i, H i →ₗᵢ[ℂ] 𝓗)
+/-- The stage embedding of isometries `J i` with `J i ∘L (J i)† → 1` strongly. Its comparison maps
+are the adjoints. `db: stage-embedding-of-isometries` -/
+noncomputable def ofTendsto (J : ∀ i, H i →ₗᵢ[ℂ] 𝓗)
     (hJ : ∀ ξ, Tendsto (fun i ↦ J i (((J i).toContinuousLinearMap†) ξ)) l (𝓝 ξ)) :
     StageEmbedding l H 𝓗 where
   Λ i := (J i).toContinuousLinearMap†
