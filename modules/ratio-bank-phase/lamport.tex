@@ -1,0 +1,88 @@
+\modulehead{ratio-bank-phase}{The bank of any ratio gives the Neveu–Schwarz and Ramond seas the same phase}
+\begin{statement}
+Fix ratio bank data with $1\le a<b$ and a symmetric transition $G$ (\dref{ratio-bank-data}, \dref{symmetric-transition}).
+\begin{description}
+\item[phase] Let $\alpha\in\{\tfrac12,1\}$, and let $\Delta=\sv{0}\wedge\cdots\wedge\sv{2D-1}$ be the filled detail ring in the site basis of the detail summand $0$. Then
+$$\Extm{2b}{\Qb{\alpha}}\big(\sea{\alpha}{N}\wedge\Delta\big)=c_\alpha\,\sea{\alpha}{M},\qquad c_\alpha=\conj{\det V_{2D}}\;\ee^{-\ii\pi(\alpha-D)(2D-1)}\;\ee^{\ii\pi s_D[\alpha=1]/2},$$
+where $V_{2D}$ is the unitary matrix $\big((2D)^{-1/2}\ee^{2\pi\ii ky/2D}\big)_{y,k\in\upto{2D}}$ and $[\alpha=1]$ is $1$ if $\alpha=1$ and $0$ if $\alpha=\tfrac12$.
+\item[one\_phase] $c_1=c_{1/2}$ for every $1\le a<b$: the two references receive the same phase.
+\item[phase\_excited] Let $\alpha\in\{\tfrac12,1\}$ and let $F_n=(\ZZ+\alpha)\cap(-n/4,n/4]$ be the occupied labels of $\sea{\alpha}{n}$. Let $R\subset F_N$ and $P\subset(\ZZ+\alpha)\cap\big((-2a,2a]\setminus(-a,a]\big)$ be finite with $h\le\abs{j}\le2a-h$ for all $j\in R\cup P$, and put $A=(F_N\setminus R)\cup P$. Let $r(j)=j+D$ for $j>0$ and $r(j)=j-D$ for $j<0$, and $A'=(F_M\setminus r(R))\cup r(P)$. Writing $\pw{n}{A}$ for the wedge of the $\pw{n}{j}$, $j\in A$, in increasing order of $j$, one has $\Extm{\card{A}+2D}{\Qb{\alpha}}(\pw{N}{A}\wedge\Delta)=c_\alpha\,\pw{M}{A'}$ with the same $c_\alpha$ as in phase.
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} For either twist, let $W=(\ZZ+\alpha)\cap(-D,D]$. Its increasing enumeration is $q_k=\alpha-D+k$, $k\in\upto{2D}$, and the corresponding detail waves form an orthonormal basis of detail summand $0$.
+\pf The first label $\alpha-D$ is strictly greater than $-D$ and its predecessor is at most $-D$. The last is $\alpha+D-1\le D$ and its successor exceeds $D$. Apply \mref{plane-waves.onb} at starting label $\alpha-D$, using $D\ge1$ from \dref{ratio-bank-data}.
+
+\step{1}{2} Let $B=(\pw{2D}{q_k}(y))_{y,k\in\upto{2D}}$. The matrix $V_{2D}$ is unitary and
+\[
+\det B=\ee^{\ii\pi(\alpha-D)(2D-1)}\det V_{2D}.
+\]
+\pf The columns of $V_{2D}$ are the orthonormal basis of \mref{plane-waves.onb} at starting label $0$. By \dref{plane-wave} and $\langle1\rangle1$, row $y$ of $B$ is row $y$ of $V_{2D}$ times $\ee^{2\pi\ii(\alpha-D)y/(2D)}$. Multiplying all these row factors in the determinant and using $\sum_{y=0}^{2D-1}y=D(2D-1)$ gives the identity.
+
+\step{1}{3} In detail summand $0$ the site wedge $\Delta$ equals $\conj{\det B}$ times the increasing wedge of the detail waves over $W$.
+\pf In the orthonormal basis of $\langle1\rangle1$ the coordinate of $\sv{y}$ at $q_k$ is $\conj{B_{y,k}}$ by \dref{matrix-of-map}. Expanding the exterior product by \dref{exterior-power}, repeated coordinates vanish and the remaining permutations yield the determinant of the coordinate matrix $(\conj{B_{y,k}})_{k,y}$. The determinant of the conjugate transpose is $\conj{\det B}$ by the permutation expansion.
+
+\step{1}{4} For $q\in W$, put $\widehat q=q+2D$ if $q<-D+h$ and $\widehat q=q$ otherwise. This bijects $W$ with the grid in $[-D+h,D+h)$ and preserves the detail plane wave of each column.
+\pf Since $0<h<D$ by \dref{ratio-bank-data}, the unshifted labels cover $[-D+h,D]$ and translation by $2D$ maps $(-D,-D+h)$ onto $(D,D+h)$, preserving the grid. The two images are disjoint. The shifted waves agree by \mref{plane-waves.quasi_periodic} for $n=2D$. The detail column order stays the order of $q$ from $\langle1\rangle1$.
+
+\step{1}{5} Let $J=(\ZZ+\alpha)\cap(-h,h)$. For any $R,P$ of phase\_excited, one has $J\subset F_N\setminus R$ and $J\cap P=\varnothing$.
+\pf By $h<a$ from \dref{ratio-bank-data}, $J\subset F_N$. The bound $\abs{j}\ge h$ on $R\cup P$ then gives both conclusions.
+
+\step{1}{6} The (B2) detail columns have matching fine rows $\widehat q$ in $[-D+h,D-h]$, with coefficient $1$. The (B3) detail columns biject with $J$ by $\widehat q=j+D$ and form the blocks with coarse column $j$ and rows $j-D,j+D$, in that order.
+\pf By $\langle1\rangle4$, each representative is in the range of exactly one of (B2) and (B3) in \dref{ratio-bank}. The endpoints $-D+h,D-h$ are included in (B2), and $D+h$ is represented by $-D+h$ modulo $2D$. Translating the (B3) interval $(D-h,D+h)$ by $-D$ gives $(-h,h)$ and preserves the grid. Apply \mref{ratio-bank-unitary.blocks} in run $0$, with the coarse column present by $\langle1\rangle5$. In particular the block for $j=0$ on the integer grid has detail label $q=\widehat q=D$.
+
+\step{1}{7} Define the coarse row assignment by $f(j)=j-D$ for $j<h$ and $f(j)=j+D$ for $j\ge h$. It is strictly increasing on $A$, equals $r$ on $A\setminus J$ and on $R$, and for each $j\in A\setminus J$ the coarse image is $\pw{M}{f(j)}$.
+\pf On each side of $h$ the map is a translation, and for $j<h\le j'$ one has $j-D<h-D<h+D\le j'+D$. When $j\notin J$, the first branch has $j\le-h<0$ and the second has $j\ge h>0$. This applies to $R$ by its routing bound. The upper routing bound on $P$ is a hypothesis, and on $F_N\setminus J$ follows from $\abs{j}\le a<2a-h$. Use \mref{ratio-bank-routing.route}. At grid points $j=-h,h$, the images are respectively $\pw{M}{-D-h},\pw{M}{D+h}$.
+
+\step{1}{8} For $A=F_N$, the matched coarse rows form the grids in $(-b,-D+h)$ and $[D+h,b]$. With the matched detail rows from $\langle1\rangle4$, they partition $F_M$.
+\pf By $\langle1\rangle7$ and $b=a+D$, the two branch translations take $(-a,h)$ onto $(-b,-D+h)$ and $[h,a]$ onto $[D+h,b]$. Both preserve the grid. Inserting the detail interval $[-D+h,D+h)$ between them gives $(-b,b]$ with disjoint pieces. On the integer grid this maps the occupied endpoint $a$ to $b$ and excludes $-a,-b$ from the respective seas by \dref{half-filled-sea}.
+
+\step{1}{9} The labels of $r(P)$ are distinct and in $(-2b,2b]\setminus(-b,b]$. The labels of $r(R)$ are distinct and in $F_M$.
+\pf For $j\in P$, either $j\le-a$ gives $r(j)=j-D\le-b$ or $j>a$ gives $r(j)=j+D>b$. Also $\abs{r(j)}=\abs{j}+D\le2a-h+D=a+b-h<2b$. The translations preserve the grid since $D$ is integral. For $R$, use its inclusion in $F_N$ and $r=f$ on $R$ by $\langle1\rangle7$, then $\langle1\rangle8$. For distinctness on both sets, $f$ is strictly increasing by the two branch inequalities of $\langle1\rangle7$.
+
+\step{1}{10} For $A=(F_N\setminus R)\cup P$, matching each coarse column $j$ to $f(j)$ and each detail column $q$ to $\widehat q$ gives a bijection onto $A'=(F_M\setminus r(R))\cup r(P)$. In particular $\card{A'}=\card{A}+2D$.
+\pf In the matching of $\langle1\rangle8$, deleting $R$ deletes exactly $r(R)$ by $\langle1\rangle7$. Adding $P$ adds exactly $r(P)$ by the same step, and these labels are distinct and exterior to the old rows by $\langle1\rangle9$. The detail columns and the coarse columns of $J$ remain by $\langle1\rangle5$. The argument uses set deletion and disjoint union also for empty $R$ or $P$ and when $R=F_N\setminus J$. For the cardinality use the bijection and $\card{W}=2D$ from $\langle1\rangle1$.
+
+\step{1}{11} Every occupied column image is supported in the span of the fine plane waves of $A'$, which are part of the orthonormal basis with labels in the grid of $(-2b,2b]$.
+\pf For the basis use \mref{plane-waves.onb} with starting label $\alpha-2b$, since the window has length $M=4b$. Its inclusion of $A'$ follows from $\langle1\rangle9$ and $F_M\subset(-2b,2b]$. For routed coarse columns and (B2) detail columns use their matched rows by $\langle1\rangle6$ and $\langle1\rangle7$. For $j\in J$, $\langle1\rangle6$ gives just the two rows matched to $j$ and to the detail column with $\widehat q=j+D$. Both are present by $\langle1\rangle10$. Thus the row labels of these images can be used as written in the fine window.
+
+\step{1}{12} Let $T$ be the image matrix with rows $A'$ in increasing order and columns $A$ in increasing order followed by $W$ in increasing order. The exterior image of the coarse wedge followed by the detail plane-wave wedge is $\det T$ times the increasing fine wedge for $A'$.
+\pf Take degree $\card{A}+2D$ by $\langle1\rangle10$. By \dref{second-quantisation} the output is the wedge of the column images in that order. By $\langle1\rangle11$ expand each in the basis of its row span. Only choices using all rows once survive by alternation, and putting the rows in increasing order supplies the permutation sign for each coefficient product. The resulting coefficient is $\det T$.
+
+\step{1}{13} Let $\pi$ send each column position of $T$ to its matched row position by $\langle1\rangle10$ and let $\sigma$ be its sign. Then
+\[
+\det T=\sigma\prod_{j\in J}\ee^{\ii\varphi(j)}.
+\]
+\pf Reorder rows so that position $k$ now contains the former row $\pi(k)$, multiplying the determinant by $\sigma$. Each block now uses the same position set for rows and columns by $\langle1\rangle6$, $\langle1\rangle7$ and $\langle1\rangle11$. Permute both axes by the same permutation to make these position sets consecutive, placing the coarse position before the detail position in each pair. The two permutation signs multiply to $1$. Within each pair the rows are now $j-D,j+D$ and the columns are coarse $j$ then detail $q$ with $\widehat q=j+D$. Its determinant is $\ee^{\ii\varphi(j)}$ by \mref{ratio-bank-unitary.blocks}. All remaining diagonal entries are $1$ by $\langle1\rangle6$ and $\langle1\rangle7$. In the determinant expansion of the grouped matrix only block-preserving permutations can contribute, giving the product of those determinants. Finally $\sigma$ is its own inverse.
+
+\step{1}{14} Let $k_A=\card{\{j\in A:j\ge h\}}$. The number of inversions between two coarse columns is zero, and the number between a coarse column and a detail column is $2Dk_A$.
+\pf The coarse columns and their assigned rows increase by $\langle1\rangle7$. All coarse columns precede all detail columns. For $j<h$, $f(j)<-D+h$, and for $j\ge h$, $f(j)\ge D+h$. The detail rows are all in $[-D+h,D+h)$ by $\langle1\rangle4$. Thus the cross inversions are in bijection with $\{j\in A:j\ge h\}\times W$ by taking the two column labels, and $\card{W}=2D$ by $\langle1\rangle1$.
+
+\step{1}{15} Let $m=\card{(\ZZ+\alpha)\cap(0,h)}$. The number of inversions between two detail columns is $m(2D-m)$.
+\pf Put $U=W\cap(-D,-D+h)$. This is a prefix of $W$. By $\langle1\rangle4$, the assignment increases on $U$ and on $W\setminus U$. For $q\in U$ and $q'\in W\setminus U$ one has $q<q'$ and $\widehat q>D\ge\widehat{q'}$. Hence the inversions between two detail columns are in bijection with $U\times(W\setminus U)$ by taking their column labels. Translation by $D$ bijects $U$ with $(\ZZ+\alpha)\cap(0,h)$, using $0<h<D$ and the integrality of $D$. Use $\card{W}=2D$ from $\langle1\rangle1$.
+
+\step{1}{16} The sign of $\pi$ is $(-1)^m$.
+\pf Sorting the list of matched row positions by swapping adjacent inverted entries reduces the inversion count by one and changes the sign at each swap. Indeed each such swap changes the mutual order of the swapped entries and preserves their order relative to every other entry. The sorted permutation has sign $1$, so the original sign is $(-1)$ raised to the inversion count. By $\langle1\rangle14$ and $\langle1\rangle15$ the count is $2Dk_A+m(2D-m)$. The first term is even and the second is congruent to $m^2\equiv m\pmod 2$.
+
+\step{1}{17} The mixing sum is $\sum_{j\in J}G(j/h)=m+\tfrac12[\alpha=1]$.
+\pf For either twist, $2\alpha$ is integral, so $-(\ZZ+\alpha)=\ZZ+\alpha$. Negation maps the $m$ positive labels of $J$ bijectively to its negative labels and each pair contributes $1$ by \dref{symmetric-transition}. The only possible unpaired label is $0$, in the grid exactly when $\alpha=1$. It belongs to $J$ since $h>0$ and symmetry gives $2G(0)=1$. The empty $J$ has $m=0$ and occurs only on the half-integer grid. In particular $a=1$ or $D=1$ gives $h<1/4$ by \dref{ratio-bank-data}, so in those cases $J$ is empty for $\alpha=\tfrac12$ and equals $\{0\}$ for $\alpha=1$.
+
+\step{1}{18} $\det T=\ee^{\ii\pi s_D[\alpha=1]/2}$.
+\pf By \dref{ratio-bank-data} and $\langle1\rangle17$, the product of block phases in $\langle1\rangle13$ is $\ee^{\ii\pi s_D(m+[\alpha=1]/2)}$, also for the empty product. By $\langle1\rangle16$, multiplying its first factor by the permutation sign yields $(-1)^m\ee^{\ii\pi s_Dm}=\ee^{\ii\pi(1+s_D)m}=1$, since $s_D\in\{-1,1\}$.
+
+\step{1}{19} For all $R,P$ in phase\_excited, the exterior map in degree $\card{A}+2D$ sends the stipulated input wedge to $c_\alpha\,\pw{M}{A'}$.
+\pf By $\langle1\rangle3$ and multilinearity of the wedge, replacing the site wedge by the detail plane-wave wedge in the input introduces the scalar $\conj{\det B}$. By linearity, $\langle1\rangle12$ and $\langle1\rangle18$, the total scalar is $\conj{\det B}\,\ee^{\ii\pi s_D[\alpha=1]/2}$. Substitute $\langle1\rangle2$ to obtain $c_\alpha$ as stated.
+
+\step{1}{20} The output phase holds in degree $2b$.
+\pf In $\langle1\rangle19$ take $R=P=\varnothing$. The coarse and fine wedges are the seas by \dref{half-filled-sea}. The coarse grid interval $(-a,a]$ has the $2a$ labels $\alpha-a+k$ with $k\in\upto{2a}$ by the same endpoint inequalities as in $\langle1\rangle1$. Thus the degree is $2a+2D=2b$.
+
+\step{1}{21} $c_1=c_{1/2}$.
+\pf By $\langle1\rangle2$ the determinant of $V_{2D}$ is nonzero, and hence $c_{1/2}\ne0$. Taking the ratio in phase gives
+\[
+c_1/c_{1/2}=\ee^{-\ii\pi(2D-1)/2}\ee^{\ii\pi s_D/2}
+=(-1)^D\ee^{\ii\pi(1+s_D)/2}.
+\]
+If $D$ is even then $s_D=-1$ by \dref{ratio-bank-data}, and the last two factors both equal $1$. If $D$ is odd then $s_D=1$, and both factors equal $-1$. The ratio is $1$ in either case.
+
+\qedstep{1} \pf The outputs phase, one\_phase and phase\_excited are $\langle1\rangle20$, $\langle1\rangle21$ and $\langle1\rangle19$, respectively.
+\end{proof}
