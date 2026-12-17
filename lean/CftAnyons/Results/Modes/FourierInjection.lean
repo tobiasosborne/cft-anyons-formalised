@@ -9,10 +9,12 @@ public import CftAnyons.Defs.DGamma
 public import CftAnyons.Defs.FourierInjection
 public import CftAnyons.Defs.LatticeLaplacian
 public import CftAnyons.ForMathlib.DiagonalBasis
+public import CftAnyons.ForMathlib.FiniteMinimizers
 public import CftAnyons.ForMathlib.FinsetCut
-public import CftAnyons.ForMathlib.ExteriorPowerMap
+public import CftAnyons.ForMathlib.ExteriorPowerInner
 public import CftAnyons.Results.Modes.PlaneWaves
 
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! # Fourier injections between twisted rings -/
@@ -226,7 +228,16 @@ private theorem norm_energy_commutator (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (
   let S : EuclideanSpace ℂ (Fin N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin M) :=
     { toLinearMap := fourierInjection α N M
       norm_map' := (fourierInjection_isometry_comp α N M M hN hNM le_rfl).1 }
-  let K := exteriorPower.mapIsometry p S
+  have hV (y) : ‖V y‖ = ‖y‖ := by
+    have hform : ((innerₛₗ ℂ).comp V).compl₂ V = innerₛₗ ℂ := by
+      apply eq_innerₛₗ_of_ιMulti
+      intro u v
+      change ⟪V (ιMulti ℂ p u), V (ιMulti ℂ p v)⟫_ℂ = _
+      change ⟪exteriorPower.map p S.toLinearMap (ιMulti ℂ p u),
+        exteriorPower.map p S.toLinearMap (ιMulti ℂ p v)⟫_ℂ = _
+      simp only [map_apply_ιMulti, inner_ιMulti_ιMulti_complex, Function.comp_apply,
+        LinearIsometry.coe_toLinearMap, S.inner_map_map]
+    exact (V.isometryOfInner fun u v ↦ congr($hform u v)).norm_map y
   let d (q : ℝ) : ℂ := (↑(energy M q - energy N q) : ℂ)
   let A := dGamma p (S.toLinearMap.adjoint ∘ₗ latticeLaplacian M (twist α) ∘ₗ S.toLinearMap -
     latticeLaplacian N (twist α))
@@ -272,7 +283,7 @@ private theorem norm_energy_commutator (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (
       energy_on_wedge α p M q (fun i ↦ (hq i).1), ← sub_smul]
     simp only [d, Complex.ofReal_sub, Finset.sum_sub_distrib]
   let C := 4 * Real.pi ^ 4 / 3 * p * Q ^ 4 / (N : ℝ) ^ 2
-  rw [he, LinearMap.comp_apply, show ‖V (A x)‖ = ‖A x‖ from K.norm_map _]
+  rw [he, LinearMap.comp_apply, hV]
   apply w.norm_apply_le_of_mem_span_eigenvectors A _ hd (C := C) (by positivity)
   refine (Submodule.span_mono ?_) hx
   rintro _ ⟨q, hq, rfl⟩
@@ -815,5 +826,70 @@ theorem fourierInjection_ground (α : ℝ) (p : ℕ) :
       (dGamma p (latticeLaplacian n (twist α))) (groundEnergy α p n : ℂ)) = _
     rw [hdim, minimumSets_card α p n hp]
     simp only [tie_iff]
+
+private def limitingEnergy (α : ℝ) (p : ℕ) : ℝ :=
+  4 * Real.pi ^ 2 * ∑ q ∈ windowFinset α p, q ^ 2
+
+private theorem limitingEnergy_least (α : ℝ) (p : ℕ) :
+    IsLeast ((fun J : Set.powersetCard ℝ p ↦ 4 * Real.pi ^ 2 * ∑ q ∈ J.1, q ^ 2) ''
+      {J | ∀ q ∈ J.1, ∃ k : ℤ, q = α + k}) (limitingEnergy α p) := by
+  classical
+  let J₀ : Set.powersetCard ℝ p := ofCard (windowFinset_card α p)
+  refine ⟨⟨J₀, fun _ hq ↦ (mem_windowFinset.mp hq).1, rfl⟩, ?_⟩
+  rintro _ ⟨J, hJ, rfl⟩
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  have hc := (compare_cut α p J.1 J.2 hJ (Set.Ici 0) (fun _ _ ↦ abs_nonneg _)
+    (by exact div_nonneg (Nat.cast_nonneg _) (by norm_num)) (fun x ↦ x ^ 2)
+    (fun _ ha _ _ hab ↦ pow_lt_pow_left₀ hab ha (by decide))).1
+  simpa only [sq_abs] using hc
+
+private theorem groundEnergy_error (α : ℝ) (p n : ℕ) (hn : 1 ≤ n) :
+    |groundEnergy α p n - limitingEnergy α p| ≤
+      (Real.pi ^ 4 * (p : ℝ) ^ 5 / 12) / (n : ℝ) ^ 2 := by
+  classical
+  let : NeZero n := ⟨by omega⟩
+  let S := windowFinset α p
+  have he : limitingEnergy α p - groundEnergy α p n =
+      ∑ q ∈ S, (4 * Real.pi ^ 2 * q ^ 2 - energy n q) := by
+    rw [limitingEnergy, groundEnergy, Finset.mul_sum, Finset.sum_sub_distrib]
+  rw [abs_sub_comm, he, abs_of_nonneg (Finset.sum_nonneg fun q _ ↦ (energy_error n q).1)]
+  calc
+    _ ≤ ∑ _q ∈ S, 4 * Real.pi ^ 4 * ((p : ℝ) / 2) ^ 4 / (3 * (n : ℝ) ^ 2) := by
+      refine Finset.sum_le_sum fun q hq ↦ (energy_error n q).2.trans ?_
+      have h := abs_le_of_mem_window (mem_windowFinset.mp hq)
+      have hq4 : q ^ 4 ≤ ((p : ℝ) / 2) ^ 4 := by
+        rw [← Even.pow_abs (by decide : Even 4)]
+        gcongr
+      gcongr
+    _ = _ := by
+      simp only [Finset.sum_const, nsmul_eq_mul, S, windowFinset_card]
+      ring
+
+/-- For fixed particle number the ground energy converges at a uniform inverse-square rate
+in the real twist. Over every finite set of twists, finite-size minimizers eventually
+minimize the limiting ground energy. `module: fourier-injection.ground_energy_limit` -/
+theorem fourierInjection_groundEnergy_tendsto (p : ℕ) :
+    ∃ (E₀ : ℕ → ℝ → ℝ) (Einf : ℝ → ℝ),
+      (∀ (α : ℝ) (n : ℕ) (hn : max 1 p ≤ n),
+        letI : NeZero n := ⟨by omega⟩
+        let H := dGamma p (latticeLaplacian n (Complex.exp (2 * Real.pi * Complex.I * α)))
+        IsLeast {t : ℝ | Module.End.HasEigenvalue H (t : ℂ)} (E₀ n α)) ∧
+      (∀ α : ℝ, IsLeast
+        ((fun J : Set.powersetCard ℝ p ↦ 4 * Real.pi ^ 2 * ∑ q ∈ J.1, q ^ 2) ''
+          {J | ∀ q ∈ J.1, ∃ k : ℤ, q = α + k}) (Einf α)) ∧
+      (∃ C : ℝ, ∀ (α : ℝ) (n : ℕ), max 1 p ≤ n →
+        |E₀ n α - Einf α| ≤ C / (n : ℝ) ^ 2) ∧
+      ∀ T : Finset ℝ, ∃ n₀ ≥ max 1 p, ∀ n ≥ n₀, ∀ α ∈ T,
+        (∀ β ∈ T, E₀ n α ≤ E₀ n β) → ∀ β ∈ T, Einf α ≤ Einf β := by
+  let F (n : ℕ) (α : ℝ) := groundEnergy α p n
+  let G (α : ℝ) := limitingEnergy α p
+  let C := Real.pi ^ 4 * (p : ℝ) ^ 5 / 12
+  have h (α : ℝ) (n : ℕ) (hn : max 1 p ≤ n) : |F n α - G α| ≤ C / (n : ℝ) ^ 2 :=
+    groundEnergy_error α p n ((le_max_left 1 p).trans hn)
+  refine ⟨F, G, fun α n hn ↦ ?_, fun α ↦ limitingEnergy_least α p, ⟨C, h⟩, ?_⟩
+  · exact (ground_spectral α p n ((le_max_left 1 p).trans hn)
+      ((le_max_right 1 p).trans hn)).1
+  · exact fun T ↦ T.exists_eventually_minimizes_of_uniform_error F G (max 1 p)
+      (fun n hn α _ ↦ h α n hn)
 
 end CftAnyons.Modes
