@@ -77,7 +77,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [orthogonal-decomposition](modules/orthogonal-decomposition/module.toml) | Orthogonal decompositions into simples and orthogonal direct sums in a unitary fusion category |  | none | none | draft |
 | [standard-duals-exist](modules/standard-duals-exist/module.toml) | Every object of a unitary fusion category has a standard solution of the conjugate equations |  | orthogonal-decomposition | none | draft |
 | [inverse-twist-scalar](modules/inverse-twist-scalar/module.toml) | The inverse twist is a unitary endomorphism in the centre | A1 | bend-full-turn, bend-unitary, spherical-trace, standard-duals-exist | none | open |
-| [ring-rotation-power](modules/ring-rotation-power/module.toml) | The rotation of the punctured ring is unitary and its full turn is the twist | A1 | bend-full-turn, bend-unitary, spherical-trace | none | open |
+| [ring-rotation-power](modules/ring-rotation-power/module.toml) | The rotation of the punctured ring is unitary and its full turn is the inverse of the inverse twist | A1 | bend-full-turn, bend-unitary, spherical-trace | none | open |
 | [ring-locality](modules/ring-locality/module.toml) | Operators on arcs of the punctured ring: rotation, seam and locality | A2 | bend-unitary, inverse-twist-scalar, ring-rotation-power, spherical-trace | none | open |
 | [lattice-annulus](modules/lattice-annulus/module.toml) | The punctured ring satisfies the hypotheses of the cyclic Hamiltonian and its factorisation | A2 | inverse-twist-scalar, ring-locality, ring-rotation-power | none | open |
 | [lie-product](modules/lie-product/module.toml) | The Lie product formula for finitely many terms |  | none | none | open |
