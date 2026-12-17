@@ -1,0 +1,180 @@
+# The ring of sites around a puncture: rows A1 and A2. Cells are numbered from 0. M is the number of cells.
+
+[[definition]]
+id = "tensor-power"
+term = "tensor power of an object"
+statement = '''$Y^{\otimes0}$ is the unit object and $Y^{\otimes(n+1)}=Y\otimes Y^{\otimes n}$.'''
+lean = "CategoryTheory.tensorPow"
+lean_status = "todo"
+uses = ["naturals"]
+lean_form = '''def tensorPow (Y : C) : ℕ → C
+  | 0 => 𝟙_ C
+  | n + 1 => Y ⊗ tensorPow Y n'''
+
+[[definition]]
+id = "tensor-power-iso"
+term = "regrouping of a tensor power"
+statement = '''For $m+n=M$ the isomorphism $r_{m,n}\colon Y^{\otimes m}\otimes Y^{\otimes n}\to Y^{\otimes M}$ composed of associators and unitors, by
+recursion on $m$: $r_{0,n}$ is the left unitor, and $r_{m+1,n}=(\one_Y\otimes r_{m,n})\,\alpha$ with the associator
+$\alpha\colon(Y\otimes Y^{\otimes m})\otimes Y^{\otimes n}\to Y\otimes(Y^{\otimes m}\otimes Y^{\otimes n})$. It is unitary in a dagger monoidal category. Informal proofs suppress it.'''
+lean = "CategoryTheory.tensorPowIso"
+lean_status = "todo"
+uses = ["tensor-power", "dagger-monoidal", "one"]
+lean_form = "def tensorPowIso (Y : C) {m n M : ℕ} (h : m + n = M) : tensorPow Y m ⊗ tensorPow Y n ≅ tensorPow Y M"
+
+[[definition]]
+id = "trace-form-space"
+term = "Hilbert space of a trace form"
+statement = '''For a pairing of $X$ with $X'$ in a unitary fusion category, $\Hom{X}{Y}$ with the inner product given by the trace
+form, $\ip{f}{g}=\adj{R_X}(\one\otimes\adj{f}g)R_X$. It depends on the pairing, so in Lean it is explicit data and never an instance.'''
+lean = "CategoryTheory.ExactPairing.traceFormCore"
+lean_status = "todo"
+uses = ["trace-form", "hom-space", "inner"]
+lean_form = "noncomputable def traceFormCore {X : C} (Y X' : C) [ExactPairing X X'] : InnerProductSpace.Core ℂ (X ⟶ Y)"
+
+[[definition]]
+id = "inverse-twist"
+term = "inverse twist of an object of the centre"
+statement = '''For $z=(a,e)$ in the centre and a pairing of $a$ with $a'$, the morphism
+$\itw{z}=(\adj{R_a}\,e_{a'}\otimes\one_a)(\one_a\otimes R_a)\colon a\to a$. In the source it is identified with the inverse of the
+ribbon twist $\theta_z$ of the centre by a cited result (Ng and Schauenburg, Lemma 2.7). Here it is the definition, and that
+identification is not claimed.'''
+lean = "CategoryTheory.Center.inverseTwist"
+lean_status = "todo"
+uses = ["unitary-centre", "adjoint", "one"]
+lean_form = '''def inverseTwist (z : Center C) (a' : C) [ExactPairing z.1 a'] : z.1 ⟶ z.1 :=
+  𝟙 z.1 ⊗≫ z.1 ◁ (ε_ z.1 a')† ⊗≫ ((z.2.β a').hom ≫ ε_ z.1 a') ▷ z.1 ⊗≫ 𝟙 z.1'''
+
+[[definition]]
+id = "bend-equivalence"
+term = "bend map as an isomorphism"
+statement = '''The bend map $L_X\colon\Hom{a}{X\otimes V}\to\Hom{a}{V\otimes X}$ as a linear isomorphism. It is invertible by the
+conjugate equations and the invertibility of $e_{X'}$.'''
+lean = "CategoryTheory.Center.bendEquiv"
+lean_status = "todo"
+uses = ["bend-map", "hom-space"]
+lean_form = '''noncomputable def bendEquiv (z : Center C) (X X' V : C) [ExactPairing X X'] :
+    (z.1 ⟶ X ⊗ V) ≃ₗ[ℂ] (z.1 ⟶ V ⊗ X)  -- its underlying map is bend ℂ z X X' V'''
+
+[[definition]]
+id = "ring-rotation"
+term = "positive rotation of the punctured ring"
+statement = '''For $z=(a,e)$ in the centre, a site $Y$ with a pairing and $M\ge1$ cells, $U=L_Y^{-1}$ on $\Kz{z}{M}$, where
+$L_Y\colon\Hom{a}{Y\otimes Y^{\otimes(M-1)}}\to\Hom{a}{Y^{\otimes(M-1)}\otimes Y}$ is the bend map and both sides are $\Kz{z}{M}$ after
+regrouping. For $M=0$ it is the identity.'''
+lean = "CategoryTheory.Center.ringRotation"
+lean_status = "todo"
+uses = ["bend-equivalence", "tensor-power-iso", "ring-space"]
+lean_form = '''noncomputable def ringRotation (z : Center C) (Y Y' : C) [ExactPairing Y Y'] :
+    (M : ℕ) → (z.1 ⟶ tensorPow Y M) ≃ₗ[ℂ] (z.1 ⟶ tensorPow Y M)'''
+
+[[definition]]
+id = "arc-operator"
+term = "operator on an arc of cells"
+statement = '''For $m+n=M$, $T\in\End{Y^{\otimes m}}$ and $j\in\ZZ$, the operator $T_{[j]}=U^j\,(T\otimes\one_{Y^{\otimes n}})\,U^{-j}$ on
+$\Kz{z}{M}$, where $T\otimes\one$ acts by postcomposition. It acts on the $m$ cells $j,\dots,j+m-1$ modulo $M$.'''
+lean = "CategoryTheory.Center.arcOp"
+lean_status = "todo"
+uses = ["ring-rotation", "end-space", "integers"]
+lean_form = '''noncomputable def arcOp (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+    (T : tensorPow Y m ⟶ tensorPow Y m) : (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M) :=
+  (ringRotation z Y Y' M ^ j).toLinearMap ∘ₗ
+    Linear.rightComp ℂ z.1 ((tensorPowIso Y h).inv ≫ T ▷ tensorPow Y n ≫ (tensorPowIso Y h).hom) ∘ₗ
+    (ringRotation z Y Y' M ^ (-j)).toLinearMap'''
+
+[[definition]]
+id = "cyclic-arc"
+term = "arc of cells on a ring"
+statement = '''For $M\ge1$, $k\ge0$ and $j\in\Zmod{M}$, the set $\{j,j+1,\dots,j+k-1\}\subseteq\Zmod{M}$.'''
+lean = "CftAnyons.cyclicArc"
+lean_status = "todo"
+uses = ["ring-sites"]
+lean_form = '''def cyclicArc (M k : ℕ) [NeZero M] (j : ZMod M) : Finset (ZMod M) :=
+  (Finset.range k).image fun r : ℕ ↦ j + (r : ZMod M)'''
+
+[[definition]]
+id = "momentum-projection"
+term = "momentum projection of a rotation"
+statement = '''For an operator $U$ on a Hilbert space, $M\ge1$ and $s\in\RR$, the operator
+$\Pi_s=\frac1M\sum_{l=0}^{M-1}\ee^{-2\pi\ii sl/M}U^l$. It is used when $U$ is unitary and $U^M=\ee^{2\pi\ii s}\one$.'''
+lean = "CftAnyons.momentumProj"
+lean_status = "todo"
+uses = ["euler", "imaginary-unit", "one"]
+lean_form = '''noncomputable def momentumProj (U : H →L[ℂ] H) (M : ℕ) (s : ℝ) : H →L[ℂ] H :=
+  (M : ℂ)⁻¹ • ∑ l ∈ Finset.range M, Complex.exp (-2 * Real.pi * Complex.I * s * l / M) • U ^ l'''
+
+[[definition]]
+id = "ring-hilbert-space"
+term = "Hilbert space of the punctured ring"
+statement = '''For $z=(a,e)$ in the centre and a pairing of $a$ with $a'$, the space $\Kz{z}{M}$ with the inner product of the trace
+form, $\ip{f}{g}=\adj{R_a}(\one\otimes\adj{f}g)R_a$. In Lean it is a type of its own that carries $a'$ as a parameter, so the morphism
+space itself gets no norm. All instances come from the one inner product.'''
+lean = "CategoryTheory.Center.RingSpace"
+lean_status = "todo"
+uses = ["trace-form-space", "ring-space", "unitary-centre"]
+lean_form = '''def RingSpace (z : Center C) (_a' Y : C) (M : ℕ) : Type v := z.1 ⟶ tensorPow Y M
+-- for [ExactPairing z.1 a'], from traceFormCore (X := z.1) (tensorPow Y M) a' :
+noncomputable instance : NormedAddCommGroup (RingSpace z a' Y M)
+noncomputable instance : InnerProductSpace ℂ (RingSpace z a' Y M)
+-- and FiniteDimensional ℂ, CompleteSpace'''
+
+[[definition]]
+id = "ring-operator"
+term = "linear map as an operator on the punctured ring"
+statement = '''A linear map on $\Kz{z}{M}$, read as a bounded operator on the Hilbert space of the trace form. The space is finite-dimensional, so
+every linear map is bounded. Informal proofs do not distinguish the two.'''
+lean = "CategoryTheory.Center.ringOp"
+lean_status = "todo"
+uses = ["ring-hilbert-space", "finite-linear-category"]
+lean_form = '''noncomputable def ringOp {z : Center C} (a' : C) [ExactPairing z.1 a'] {Y : C} {M : ℕ}
+    (T : (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M)) : RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M :=
+  LinearMap.toContinuousLinearMap (E := RingSpace z a' Y M) (F' := RingSpace z a' Y M) T'''
+
+[[definition]]
+id = "ring-hamiltonian"
+term = "Hamiltonian of the punctured ring"
+statement = '''For $k\le M$ and $B\in\End{Y^{\otimes k}}$, $\Hz{z}{M}=\sum_{j=0}^{M-1}B_{[j]}$ on $\Kz{z}{M}$. The same $B$ is used for every $z$.'''
+lean = "CategoryTheory.Center.ringHamiltonian"
+lean_status = "todo"
+uses = ["arc-operator", "ring-space"]
+lean_form = '''noncomputable def ringHamiltonian (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M)
+    (B : tensorPow Y k ⟶ tensorPow Y k) :
+    (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M) :=
+  ∑ j ∈ Finset.range M, arcOp z Y Y' h j B'''
+
+[[definition]]
+id = "vacuum-energy"
+term = "vacuum energy of the ring"
+statement = '''The least real eigenvalue $\Evac{M}$ of $\Hz{1}{M}$, where $1$ is the unit object of the centre, and $0$ if there is none. If $B=\adj{B}$ and
+$\Kz{1}{M}\ne0$, the least eigenvalue exists.'''
+lean = "CategoryTheory.Center.vacuumEnergy"
+lean_status = "todo"
+uses = ["ring-hamiltonian", "unitary-centre"]
+lean_form = '''noncomputable def vacuumEnergy (Y Y' : C) [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M)
+    (B : tensorPow Y k ⟶ tensorPow Y k) : ℝ :=
+  sInf {E : ℝ | Module.End.HasEigenvalue (ringHamiltonian (𝟙_ (Center C)) Y Y' h B) (E : ℂ)}'''
+
+[[definition]]
+id = "ring-generator"
+term = "generator of the heat on the punctured ring"
+statement = '''For real $v\ne0$, $\Dz{z}{M}=\frac{M}{2\pi v}(\Hz{z}{M}-\Evac{M}\one)$ on $\Kz{z}{M}$. The energy shift is the same for every $z$. In Lean $v=0$ gives
+$0$.'''
+lean = "CategoryTheory.Center.ringGenerator"
+lean_status = "todo"
+uses = ["ring-hamiltonian", "vacuum-energy", "one"]
+lean_form = '''noncomputable def ringGenerator (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M)
+    (B : tensorPow Y k ⟶ tensorPow Y k) (v : ℝ) :
+    (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M) :=
+  (M / (2 * Real.pi * v) : ℂ) • (ringHamiltonian z Y Y' h B - (vacuumEnergy Y Y' h B : ℂ) • LinearMap.id)'''
+
+[[definition]]
+id = "annulus-operator"
+term = "annulus operator of the punctured ring"
+statement = '''For $t\in\RR$ and $l\in\ZZ$, $\Az{z}{M}(t,l)=\ee^{-t\Dz{z}{M}}U^l$ on the Hilbert space $\Kz{z}{M}$, with the rotation $U$.'''
+lean = "CategoryTheory.Center.annulusOp"
+lean_status = "todo"
+uses = ["ring-generator", "ring-rotation", "ring-operator", "operator-exponential"]
+lean_form = '''noncomputable def annulusOp (z : Center C) (a' Y Y' : C) [ExactPairing z.1 a'] [ExactPairing Y Y'] {k n M : ℕ}
+    (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k) (v t : ℝ) (l : ℤ) :
+    RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M :=
+  exp ((-t : ℂ) • ringOp a' (ringGenerator z Y Y' h B v)) * ringOp a' (ringRotation z Y Y' M ^ l).toLinearMap'''

@@ -1,0 +1,124 @@
+\modulehead{filter-order-bound}{R18: bounds on $R$-fold commutators force a zero of order $R+2$}
+\begin{statement}
+Let $a,u\in\RR$. For each $N\ge1$ let a fine chain on $\Zmod{2N}$ be given, with vector $\Omega_N$,
+excitation operator $G_N$, Fourier sums $D_{N,q}$ and moments $M_{N,l}$, which for all large $N$ has the
+coefficient $a$ and satisfies $\norm{U_{N,r}}\le u$ for all $r$. Let $W$ be a real Laurent polynomial,
+$\kappa_N=N/2\pi$, $E_{N,k}$ the filtered modes for $(\kappa_N,W)$,
+$F_{N,k}=\ip{\Omega_N}{\comm{E_{N,-k}}{\comm{\kappa_NG_N}{E_{N,k}}}\Omega_N}$, and $R\ge1$ an integer.
+
+\texttt{lower\_bound}. Let $a\ne0$, $W(1)=2$, $W(-1)=0$, $F_{N,1}\to0$ and $F_{N,2}\to2c$ with $c>0$, and
+let $\Omega_N$ be invariant on words of length at most $2R+5$ for all large $N$. If $m\in\NN$ and
+$(1+t)^{m+1}$ does not divide $W$, in particular if $m$ is the order of the zero of $W$ at $-1$, then there
+is $\gamma>0$ with
+\[
+ \norm{(\kappa_NG_N)^RE_{N,1}\Omega_N}^2+\norm{(\kappa_NG_N)^RE_{N,-1}\Omega_N}^2\ge\gamma N^{2R+3-2m}
+ \qquad\text{for all large }N .
+\]
+
+\texttt{necessary}. Under the hypotheses of \texttt{lower\_bound} on the chains, $W$ and $R$: if there is
+$K$ with
+\[
+ \norm{\ad_{\kappa_NG_N}^R(E_{N,k})\Omega_N}\le K\qquad\text{for }k\in\{1,-1\}\text{ and all large }N,
+\]
+then
+$(1+t)^{R+2}$ divides $W$.
+
+\texttt{converse}. Let $\Omega_N$ be invariant on words of length at most $2R+3$ for all large $N$ and let
+$(1+t)^{R+2}$ divide $W$, with no condition on $a$, $W(1)$ or $F_{N,k}$. For $k\in\{1,-1\}$ the staggered
+part
+\[
+ \tfrac{\kappa_Na}2W(-\rou{2N}^{-k})(\kappa_NG_N)^RD_{N,k+N}\Omega_N
+\]
+of $\ad_{\kappa_NG_N}^R(E_{N,k})\Omega_N$ has norm at most $K\,N^{-1/2}$ for some $K$ and all large $N$.
+\end{statement}
+
+\begin{proof}
+``Large $N$'' includes the conditions that the statement assumes for all large $N$. All constants are
+independent of $N$. Indices of $D$ and $M$ are read in $\Zmod{2N}$.
+
+\step{1}{1} $\ad_{\kappa_NG_N}^R(X)\Omega_N=(\kappa_NG_N)^RX\Omega_N$ for every bounded operator $X$ and
+every $N\ge1$.
+\pf By \dref{fine-chain}, $G_N\Omega_N=0$, so
+$\comm{\kappa_NG_N}X\Omega_N=\kappa_NG_NX\Omega_N$. Iterate $R$ times.
+
+\step{1}{2} For $N\ge1$ and $k\in\{1,-1\}$,
+$\frac2N\le\abs{1-\rou{2N}^{-k}}\le\frac\pi N$.
+\pf $\abs{1-\ee^{\mp\ii\pi/N}}=2\sin\frac\pi{2N}$. For $0\le y\le\frac\pi2$,
+$\frac{2y}\pi\le\sin y\le y$ by concavity. Use $y=\frac\pi{2N}$.
+
+\step{1}{3} For $l\in\NN$, $N\ge1$ and $q\in\Zmod{2N}$: $M_{N,l}(q)\ge0$,
+$M_{N,l+1}(q)^2\le M_{N,l}(q)M_{N,l+2}(q)$ and $\norm{G_N^lD_{N,q}\Omega_N}^2\le2N\,M_{N,2l}(q)$.
+\pf By \dref{fine-chain-moment}, $2N\,M_{N,l}(q)$ is $\ip y{G_N^ly}+\ip z{G_N^lz}$ with
+$y=D_{N,q}\Omega_N$ and $z=\adj{D_{N,q}}\Omega_N$, and $G_N\ge0$ by \dref{fine-chain}. The first two claims
+are \mref{moment-interpolation.operator} for the family $(y,z)$. The third follows from
+$\ip y{G_N^{2l}y}=\norm{G_N^ly}^2$ and $\ip z{G_N^{2l}z}=\norm{G_N^lz}^2\ge0$.
+
+\step{1}{4} \texttt{lower\_bound} holds.
+\pf Let its hypotheses hold and $t_N=\rou{2N}^{-1}$.
+
+\step{2}{1} There are $m'\in\NN$ with $m'\le m$ and a real Laurent polynomial $V$ with
+$W=(1+t)^{m'}V$ and $V(-1)\ne0$.
+\pf $(1+t)^0$ divides $W$ and $(1+t)^{m+1}$ does not. Let $m'$ be the largest element of $\{0,\dots,m\}$
+such that $(1+t)^{m'}$ divides $W$, and $W=(1+t)^{m'}V$. By maximality and the hypothesis, $(1+t)^{m'+1}$ does not divide $W$. If $V(-1)=0$, then $t^sV$ is a polynomial
+with the root $-1$ for some $s\in\NN$, so $1+t$ divides $t^sV$ and $V$, and $(1+t)^{m'+1}$ divides $W$, a
+contradiction.
+
+\step{2}{2} $\abs{W(-t_N)}^2\ge\big(\frac2N\big)^{2m'}\frac{V(-1)^2}2$ for all large $N$.
+\pf $\abs{W(-t_N)}=\abs{1-t_N}^{m'}\abs{V(-t_N)}$. Use $\langle1\rangle2$ and $V(-t_N)\to V(-1)\ne0$, which
+holds since $t_N\to1$ and $V$ is a finite sum of powers.
+
+\step{2}{3} There is $\mu_R>0$ such that for all large $N$ the left side of \texttt{lower\_bound} is at
+least $\frac{a^2\kappa_N^{2R+2}(2N)}4\abs{W(-t_N)}^2\,\mu_R$.
+\pf By \mref{filter-folding.folding} with $n=R$ and $k=1$, which needs invariance on words of length at
+most $2R+2$, the left side is
+\[
+ \tfrac{a^2\kappa_N^{2R+2}(2N)}4\big(\abs{W(t_N)}^2M_{N,2R}(1)+\abs{W(-t_N)}^2M_{N,2R}(N+1)\big).
+\]
+The first term is nonnegative by $\langle1\rangle3$. By \mref{staggered-lower-bound.even},
+$M_{N,2R}(N+1)\ge\mu_R$.
+
+\qedstep{2} \pf Insert $\langle2\rangle2$ and $\kappa_N=N/2\pi$ in $\langle2\rangle3$. The left side is at
+least $\gamma N^{2R+2+1-2m'}$ with
+$\gamma=\frac{a^2}2(2\pi)^{-2R-2}\,4^{m'}\frac{V(-1)^2}2\mu_R$, and $\gamma>0$ because $a\ne0$. Since
+$N\ge1$ and $m'\le m$, $N^{2R+3-2m'}\ge N^{2R+3-2m}$. If $m$ is the order of the zero of $W$ at $-1$, then
+$(1+t)^{m+1}$ does not divide $W$ by the meaning of the order.
+
+\step{1}{5} \texttt{necessary} holds.
+\pf Suppose $(1+t)^{R+2}$ does not divide $W$. By $\langle1\rangle4$ with $m=R+1$ there is $\gamma>0$ such
+that the sum of the two squared norms is at least $\gamma N^{2R+3-2(R+1)}=\gamma N$ for all large $N$. By
+$\langle1\rangle1$ it equals
+the sum of $\norm{\ad_{\kappa_NG_N}^R(E_{N,k})\Omega_N}^2$ over $k\in\{1,-1\}$, which is at most $2K^2$. This
+fails for $N>2K^2/\gamma$.
+
+\step{1}{6} \texttt{converse} holds.
+\pf Let its hypotheses hold, $k\in\{1,-1\}$, $q=k+N$ and $t_N=\rou{2N}^{-k}$. Let
+$z_N=\frac{\kappa_Na}2W(-t_N)(\kappa_NG_N)^RD_{N,q}\Omega_N$.
+
+\step{2}{1} There is $K_1$ with $\abs{W(-t_N)}^2\le K_1N^{-2R-4}$ for all $N\ge1$.
+\pf Let $W=(1+t)^{R+2}V$ and let $c_V$ be the sum of the absolute values of the coefficients of $V$. Since
+$\abs{t_N}=1$, $\langle1\rangle2$ gives $\abs{W(-t_N)}\le(\pi/N)^{R+2}c_V$. Take
+$K_1=\pi^{2R+4}c_V^2$.
+
+\step{2}{2} There is $K_2$ with $M_{N,2R}(q)\le K_2$ for all large $N$.
+\pf \mref{odd-moment-locality.trig} with $n=R-1$ and $n=R$, where $R\ge1$, needs invariance on words of
+length at most $2R+1$ and $2R+3$. It gives $M_{N,2R-1}(q)\le K_2$ and $M_{N,2R+1}(q)\le K_2$ for some
+$K_2\ge0$ that depends on $R$, $a$ and $u$ only, since the cosines are at most $1$ in absolute value. By
+$\langle1\rangle3$ with $l=2R-1$,
+$M_{N,2R}(q)^2\le M_{N,2R-1}(q)M_{N,2R+1}(q)\le K_2^2$.
+
+\qedstep{2} \pf By $\langle1\rangle3$ with $l=R$, $\langle2\rangle1$ and $\langle2\rangle2$, for all large
+$N$,
+\[
+ \norm{z_N}^2=\tfrac{a^2}4\kappa_N^{2R+2}\abs{W(-t_N)}^2\norm{G_N^RD_{N,q}\Omega_N}^2
+ \le\tfrac{a^2}4\Big(\frac N{2\pi}\Big)^{2R+2}K_1N^{-2R-4}\cdot2N\,K_2
+ =\tfrac{a^2K_1K_2}{2(2\pi)^{2R+2}}\,N^{-1}.
+\]
+Take square roots.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle4$, $\langle1\rangle5$ and $\langle1\rangle6$.
+\end{proof}
+\begin{remark} In \texttt{converse} the vector is called the staggered part because of the identity
+$E_{N,k}=\frac{\kappa_Na}2\big(W(\rou{2N}^{-k})D_{N,k}+W(-\rou{2N}^{-k})D_{N,k+N}\big)$ and
+$\langle1\rangle1$. This identity is the output splitting of the module filter-folding. It only explains the name, and the bound does not use
+it. Nothing is claimed for the smooth part or for vectors other than $\Omega_N$.
+\end{remark}

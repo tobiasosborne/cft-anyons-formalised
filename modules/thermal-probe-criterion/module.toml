@@ -10,7 +10,9 @@ lean_module = "CftAnyons.Results.Limits.ThermalProbeCriterion"
 prover = ""
 reviewer = ""
 notes = '''thermal-probes.md §2 for one label. Probes between two labels are the module thermal-sectors. The remaining implication (5) ⇒ (2) uses heat-trace for the integrand, uniformly for |t| ≤ 1, and continuity
-of the limit at t = 0.'''
+of the limit at t = 0.
+Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
+the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
 [[input]]
 kind = "definition"
@@ -65,14 +67,20 @@ type = "time translates"
 [[input]]
 kind = "module"
 name = "trace_limit"
-ref = "heat-trace.limit"
+ref = "heat-trace.scalar"
 type = "Tr X_i W_i → Σ ⟨b_n, X w b_n⟩ uniformly"
 
 [[input]]
 kind = "module"
-name = "trace_summable"
-ref = "heat-trace.summable"
-type = "|Σ ⟨b_n, X w b_n⟩| ≤ ‖w‖ tr⁺ X"
+name = "trace"
+ref = "trace-in-bases.trace"
+type = "|Σ ⟨b_n, T b_n⟩| ≤ ‖T‖_tr, absolutely convergent"
+
+[[input]]
+kind = "module"
+name = "ideal"
+ref = "extended-trace-norm.ideal"
+type = "‖ATB‖_tr ≤ ‖A‖ ‖T‖_tr ‖B‖"
 
 [[output]]
 name = "criterion"

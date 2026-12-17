@@ -28,6 +28,15 @@ Rules for all strands.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
 
+## Slots and queue
+
+Finished Lean branches get their review first, because nothing can build on them before that.
+
+| | Running | Next, in order |
+|---|---|---|
+| Opus | fusion: Lean review of `t3/formalize-generating-site-reduction` | modes: Lean review of fock-dgamma and band-transfer, then Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of A2, then its Lean. limits: proofs of E1 |
+| Sol | modes: Lean of fock-dgamma and band-transfer | fusion: Lean review of A1, `t3/implement-fusion-lean-proofs`. carrier: Lean of low-band-heat, clock-words, coherent-mark-gap. fusion: proofs of A2. limits: Lean of the last four R1 modules. fusion: Lean review of `t3/formalize-fusion-fpdim-results`. limits: review of R18 and A4. modes: proof of ratio-bank-phase |
+
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.

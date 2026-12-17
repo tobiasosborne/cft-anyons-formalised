@@ -1,0 +1,71 @@
+id = "bend-full-turn"
+title = "Bending the whole target is precomposition with the inverse twist"
+kind = "proposition"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "cd40febbf2850c71aedb9aa464d5e6f904d2d2047a638bba27d4d3593c392cdb"
+rows = ["A1"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.BendFullTurn"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''A1 item 4 (annulus-lattice.md, Step 4) without the identification of $\tau_z$ with the inverse ribbon twist. The source takes
+that identification from Ng and Schauenburg, arXiv:0806.2493, Lemma 2.7. Here $\itw{z}$ is the definition \dref{inverse-twist}, and
+braiding shows that it is the left partial trace of the inverse of the braiding $c_{z,z}=e_a$, which is what the source's picture
+of the twist says. A Lean draft of both identities exists and has not been reviewed. Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g. Associators and unitors are suppressed.
+Not proved here: that $\itw{z}$ is the inverse of the ribbon twist $\theta_z$ of the centre. The source cites it (\dref{inverse-twist}).'''
+
+[[input]]
+kind = "module"
+name = "transpose"
+ref = "spherical-trace.transpose"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ f : X ⟶ Y, Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
+  (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "left-bend"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "transpose"
+
+[[output]]
+name = "full_turn"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X),
+  bend ℂ z X X' (𝟙_ C) (f ≫ (ρ_ X).inv) ≫ (λ_ X).hom = inverseTwist z a' ≫ f'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, and let $a$ and $X$ have standard solutions. For $f\colon a\to X$, with
+$V$ the unit object, $L_Xf=f\,\itw{z}$.'''
+lean = "CategoryTheory.Center.bend_tensorUnit"
+
+[[output]]
+name = "braiding"
+type = '''∀ (z : Center C) (a' : C) [ExactPairing z.1 a'], inverseTwist z a' =
+  𝟙 z.1 ⊗≫ (ε_ z.1 a')† ▷ z.1 ⊗≫ a' ◁ (z.2.β z.1).inv ⊗≫ ε_ z.1 a' ▷ z.1 ⊗≫ 𝟙 z.1'''
+statement = '''$\itw{z}=(\adj{R_a}\otimes\one_a)(\one_{a'}\otimes e_a^{-1})(R_a\otimes\one_a)$.'''
+lean = "CategoryTheory.Center.inverseTwist_eq"
