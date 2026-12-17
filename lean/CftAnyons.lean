@@ -57,6 +57,7 @@ import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
+import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
