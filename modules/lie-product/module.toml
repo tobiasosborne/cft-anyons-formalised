@@ -1,0 +1,27 @@
+id = "lie-product"
+title = "The Lie product formula for finitely many terms"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = []
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.LieProduct"
+prover = ""
+reviewer = ""
+notes = '''Helper for layered-heat. The exponential is that of \dref{operator-exponential} in any complete normed algebra. The source quotes the Lie product formula. Mathlib v4.36.0 does not have it. $A$ is any complete complex normed
+algebra with unit. The norm of the unit need not be $1$, which covers the zero algebra. At $q=0$ the Lean expression is the empty power and
+does not matter for the limit.'''
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "tendsto"
+type = '''[NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {p : ℕ} (X : Fin p → A) :
+  Tendsto (fun q : ℕ ↦ (List.ofFn fun r ↦ exp ((q : ℂ)⁻¹ • X r)).prod ^ q) atTop (𝓝 (exp (∑ r, X r)))'''
+statement = '''Let $A$ be a complete normed unital algebra over $\CC$, $\ee^X=\sum_{n\ge0}X^n/n!$ for $X\in A$, and
+$X_1,\dots,X_p\in A$. Then
+$\big(\ee^{X_1/q}\ee^{X_2/q}\cdots\ee^{X_p/q}\big)^q\to\ee^{X_1+\dots+X_p}$ as $q\to\infty$.'''
+lean = "CftAnyons.tendsto_listProd_exp_pow"

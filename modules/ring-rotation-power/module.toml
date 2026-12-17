@@ -1,0 +1,127 @@
+id = "ring-rotation-power"
+title = "The rotation of the punctured ring is unitary and its full turn is the inverse of the inverse twist"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["A1"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.RingRotation"
+prover = ""
+reviewer = ""
+notes = '''The conclusion of A1: with $M$ cells, $U=L_Y^{-1}$ on $\Kz{z}{M}$ is unitary and $L_Y^Mf=f\,\itw{z}$. The source's statement
+$U^Mf=f\theta_z$ is power read with $\theta_z$ the inverse of $\itw{z}$, which exists by inverse-twist-scalar.unitary. For $z$ with
+scalar endomorphisms, $U^M=\omega_z$ with $\omega_z$ from inverse-twist-scalar.scalar. The source derives $\abs{\omega_z}=1$ only for
+$\Kz{z}{M}\ne0$; here it holds without that. A vacancy in $Y$ is not used.
+Expected route for power: bend-unitary.compose, iterated, gives $L_Y^M=L_{Y^{\otimes M}}$ for the nested solutions, then
+bend-full-turn.full_turn. Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g. Associators and unitors are suppressed.
+Not proved here: that $\itw{z}$ is the inverse of the ribbon twist $\theta_z$ of the centre. The source cites it (\dref{inverse-twist}).'''
+
+[[input]]
+kind = "module"
+name = "bend_unitary"
+ref = "bend-unitary.unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'],
+  Function.Bijective (bend ℂ z X X' V) ∧
+  ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "compose"
+ref = "bend-unitary.compose"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' Y Y' V : C) [ExactPairing X X'] [IsStandard X X'] [ExactPairing Y Y'] [IsStandard Y Y'] (f : z.1 ⟶ X ⊗ Y ⊗ V),
+  bend ℂ z Y Y' (V ⊗ X) (bend ℂ z X X' (Y ⊗ V) f ≫ (α_ _ _ _).hom) ≫ (α_ _ _ _).hom =
+    bend ℂ z (X ⊗ Y) (Y' ⊗ X') V (f ≫ (α_ _ _ _).inv)'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "bend-unitary.covariance"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (S : X ⟶ X) (T : V ⟶ V),
+  bend ℂ z X X' V (f ≫ (S ⊗ₘ T)) = bend ℂ z X X' V f ≫ (T ⊗ₘ S)'''
+
+[[input]]
+kind = "module"
+name = "bend_source"
+ref = "bend-unitary.source"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (h : z ⟶ z),
+  bend ℂ z X X' V (h.f ≫ f) = h.f ≫ bend ℂ z X X' V f'''
+
+[[input]]
+kind = "module"
+name = "full_turn"
+ref = "bend-full-turn.full_turn"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X),
+  bend ℂ z X X' (𝟙_ C) (f ≫ (ρ_ X).inv) ≫ (λ_ X).hom = inverseTwist z a' ≫ f'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "bend-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[output]]
+name = "isometry"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
+  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding and $a$, $Y$ standard solutions. For every $M$ the rotation $U$ preserves the
+trace form on $\Kz{z}{M}$, so it is unitary.'''
+lean = "CategoryTheory.Center.traceForm_ringRotation"
+
+[[output]]
+name = "power"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ), 0 < M →
+  ∀ f, inverseTwist z a' ≫ (ringRotation z Y Y' M ^ M) f = f'''
+statement = '''For $M\ge1$ and $f\in\Kz{z}{M}$, $(U^Mf)\,\itw{z}=f$.'''
+lean = "CategoryTheory.Center.inverseTwist_comp_ringRotation_pow"
+
+[[output]]
+name = "source"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (h : z ⟶ z) (f),
+  ringRotation z Y Y' M (h.f ≫ f) = h.f ≫ ringRotation z Y Y' M f'''
+statement = '''For an endomorphism $h$ of $z$ in the centre, $U(fh)=(Uf)h$.'''
+lean = "CategoryTheory.Center.ringRotation_centre_comp"
