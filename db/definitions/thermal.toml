@@ -2,20 +2,20 @@
 # The temperature is fixed and absorbed into the units: X = e^{-βH}, and time t stands for βt of the source.
 
 [[definition]]
-id = "positive-trace"
-term = "trace of a positive operator"
-statement = '''For $X\ge0$ in $\BH{H}$ on a complex Hilbert space, $\ptr{X}\in[0,\infty]$ is the supremum of $\sum_{e\in F}\ip{e}{Xe}$ over finite orthonormal sets $F\subset H$. If $H$ is finite-dimensional it is $\Tr X$.'''
-lean = "CftAnyons.positiveTrace (X : H →L[ℂ] H) : ℝ≥0∞ := ⨆ (F : Finset H) (_ : Orthonormal ℂ ((↑) : F → H)), ∑ e ∈ F, ENNReal.ofReal (⟪e, X e⟫_ℂ).re"
+id = "extended-trace-norm"
+term = "extended trace norm"
+statement = '''For a bounded operator $T\colon H\to K$ between complex Hilbert spaces of any dimension, $\xtnorm{T}\in[0,\infty]$ is the supremum of $\sum_{k<n}\abs{\ip{f_k}{Te_k}}$ over $n\in\NN$ and orthonormal families $(e_k)_{k<n}$ in $H$ and $(f_k)_{k<n}$ in $K$. The operators with $\xtnorm{T}<\infty$ are the trace class operators. For $H=K$ of finite dimension it equals the trace norm of the entry trace-norm, by a proved output of the module extended-trace-norm and not by definition.'''
+lean = "CftAnyons.extendedTraceNorm (T : H →L[ℂ] K) : ℝ≥0∞ := ⨆ (n : ℕ) (e : Fin n → H) (f : Fin n → K) (_ : Orthonormal ℂ e) (_ : Orthonormal ℂ f), ∑ k, ‖⟪f k, T (e k)⟫_ℂ‖ₑ"
 lean_status = "todo"
-uses = ["loewner-order", "trace", "positive-trace-symbol"]
+uses = ["inner", "bounded-operators", "extended-trace-norm-symbol"]
 
 [[definition]]
 id = "heat-limit"
 term = "heat limit"
-statement = '''Hypothesis (1) of L60 at one temperature. A filter $l$ on an index set; for each $i$ a finite-dimensional complex inner product space $K_i$ and an injective $X_i\in\BH{K_i}$ with $0\le X_i\le\one$; complex Hilbert spaces $G$ and $\Hlim$ and an injective $X\in\BH{\Hlim}$ with $0\le X\le\one$; isometries $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$, such that $j_iX_i\adj{j_i}\to JX\adj{J}$ in operator norm, $\ptr{X}<\infty$ and $\Tr X_i\to\ptr{X}$ along $l$. Here $X_i=\ee^{-\beta H_i}$ and $X=\ee^{-\beta D}$ in the source. The range of $J$ may be a proper subspace of $G$, and no relation between the ranges of $j_i$ and $J$ is assumed.'''
+statement = '''Hypothesis (1) of L60 at one temperature. A filter $l$ on an index set; for each $i$ a finite-dimensional complex inner product space $K_i$ and an injective $X_i\in\BH{K_i}$ with $0\le X_i\le\one$; complex Hilbert spaces $G$ and $\Hlim$ and an injective $X\in\BH{\Hlim}$ with $0\le X\le\one$; isometries $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$, such that $\xtnorm{X}<\infty$ and $\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. Here $X_i=\ee^{-\beta H_i}$ and $X=\ee^{-\beta D}$ in the source. The range of $J$ may be a proper subspace of $G$, and no relation between the ranges of $j_i$ and $J$ is assumed.'''
 lean = "CftAnyons.HeatLimit (l : Filter ι) (K : ι → Type*) (G 𝓗 : Type*)"
 lean_status = "todo"
-uses = ["positive-trace", "isometry", "adjoint", "limit-space"]
+uses = ["extended-trace-norm", "loewner-order", "isometry", "adjoint", "limit-space"]
 
 [[definition]]
 id = "energy-band"

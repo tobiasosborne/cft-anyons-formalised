@@ -1,0 +1,288 @@
+id = "annulus-heat"
+title = "The lattice annulus of a puncture: momenta, heat and angle, and local factorisation"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["A2"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.AnnulusHeat"
+prover = ""
+reviewer = ""
+notes = '''A2 items 2 to 5 (annulus-lattice.md) for the punctured ring itself. The proof applies cyclic-hamiltonian and layered-heat to the operators of
+lattice-annulus. Two outputs need a small argument of their own: vacuum, where a self-adjoint operator on a nonzero finite-dimensional space has a least
+eigenvalue, and local, where the operators $T_{[j]}$ form a closed algebra with unit, as $T\mapsto T_{[j]}$ is a homomorphism of algebras.
+The unit object of the centre has a unitary half-braiding, and standard-duals-exist gives its standard solution.
+Differences from the source. Cells are numbered from $0$, so its $B_{j+1}$ is $B_{[j]}$. $\Evac{M}$ is the least eigenvalue of $\Hz{1}{M}$ if $\Kz{1}{M}\ne0$, which
+is the hypothesis of vacuum, and $0$ otherwise; the other outputs hold in both cases. The source has $1\subset Y$, which implies $\Kz{1}{M}\ne0$; this is not used.
+$v$ is any real number, $v\ne0$ in the informal statements; A2 has $v>0$. "z simple" is replaced by the condition of spin. In semigroup $t$ may be negative.
+$M>2k$ is needed only for factorisation. No positivity of $\Dz{z}{M}$ and no bound uniform in $M$ is claimed; the source leaves both open.
+Not proved here: that $\itw{z}$ is the inverse of the ribbon twist $\theta_z$ of the centre. The source cites it (\dref{inverse-twist}).'''
+
+[[input]]
+kind = "module"
+name = "setting"
+ref = "lattice-annulus.setting"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → 
+  ringOp a' (ringRotation z Y Y' M).toLinearMap ∈ unitary (RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M) ∧
+  ∃ b : ZMod M → RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M, (∀ j : ℤ, b j = ringOp a' (arcOp z Y Y' h j B)) ∧ (∀ j, IsSelfAdjoint (b j)) ∧
+    (∀ j, b (j + 1) * ringOp a' (ringRotation z Y Y' M).toLinearMap = ringOp a' (ringRotation z Y Y' M).toLinearMap * b j) ∧
+    ∀ i j, Disjoint (cyclicArc M k i) (cyclicArc M k j) → Commute (b i) (b j)'''
+
+[[input]]
+kind = "module"
+name = "twist"
+ref = "lattice-annulus.twist"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  (M : ℕ), 0 < M → ∀ ω : ℂ, ω • inverseTwist z a' = 𝟙 z.1 → ringOp a' (ringRotation z Y Y' M).toLinearMap ^ M = ω • 1'''
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "inverse-twist-scalar.scalar"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  (∀ h : z ⟶ z, ∃ c : ℂ, h.f = c • 𝟙 z.1) → ∃ ω : ℂ, ‖ω‖ = 1 ∧ ω • inverseTwist z a' = 𝟙 z.1'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "module"
+name = "hamiltonian"
+ref = "cyclic-hamiltonian.hamiltonian"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : H →L[ℂ] H) (M : ℕ) [NeZero M] (b : ZMod M → H →L[ℂ] H) :
+  U ∈ unitary (H →L[ℂ] H) → (∀ j, IsSelfAdjoint (b j)) → (∀ j, b (j + 1) * U = U * b j) →
+  IsSelfAdjoint (∑ j, b j) ∧ Commute (∑ j, b j) U'''
+
+[[input]]
+kind = "module"
+name = "momenta"
+ref = "cyclic-hamiltonian.momenta"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : H →L[ℂ] H) (M : ℕ) (s₀ : ℝ) : 0 < M → U ∈ unitary (H →L[ℂ] H) → U ^ M = Complex.exp (2 * Real.pi * Complex.I * s₀) • 1 →
+  (∀ m : ℤ, IsStarProjection (momentumProj U M (s₀ + m)) ∧ momentumProj U M (s₀ + m + M) = momentumProj U M (s₀ + m) ∧
+    U * momentumProj U M (s₀ + m) = Complex.exp (2 * Real.pi * Complex.I * (s₀ + m) / M) • momentumProj U M (s₀ + m)) ∧
+  (∀ m m' : ℤ, ¬ (M : ℤ) ∣ m - m' → momentumProj U M (s₀ + m) * momentumProj U M (s₀ + m') = 0) ∧
+  (∀ m : ℤ, ∑ r ∈ Finset.range M, momentumProj U M (s₀ + m + r) = 1) ∧
+  ∀ T : H →L[ℂ] H, Commute T U → ∀ s, Commute T (momentumProj U M s)'''
+
+[[input]]
+kind = "module"
+name = "semigroup"
+ref = "cyclic-hamiltonian.semigroup"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) : IsSelfAdjoint D → Commute D (U : H →L[ℂ] H) →
+  let A : ℝ → ℤ → H →L[ℂ] H := fun t l ↦ exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H)
+  A 0 0 = 1 ∧ (∀ t t' l l', A t l * A t' l' = A (t + t') (l + l')) ∧ (∀ t l, star (A t l) = A t (-l)) ∧
+  (∀ t l, star (A t l) * A t l = A (2 * t) 0) ∧ ∀ t, (A t 0).IsPositive'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "cyclic-hamiltonian.norm"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) : IsSelfAdjoint D →
+  ∀ m : ℝ, IsLeast (spectrum ℝ D) m → ∀ t ≥ (0 : ℝ), ∀ l : ℤ,
+  ‖exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H)‖ = Real.exp (-t * m)'''
+
+[[input]]
+kind = "module"
+name = "sectors"
+ref = "cyclic-hamiltonian.sectors"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : unitary (H →L[ℂ] H)) (M : ℕ) (s₀ : ℝ) : 0 < M → (U : H →L[ℂ] H) ^ M = Complex.exp (2 * Real.pi * Complex.I * s₀) • 1 →
+  ∀ (D : H →L[ℂ] H) (t : ℝ) (l : ℤ),
+  exp ((-t : ℂ) • D) * ((U ^ (l + M) : unitary (H →L[ℂ] H)) : H →L[ℂ] H) =
+    Complex.exp (2 * Real.pi * Complex.I * s₀) • (exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H)) ∧
+  ∀ m : ℤ, exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H) * momentumProj U M (s₀ + m) =
+    Complex.exp (2 * Real.pi * Complex.I * (s₀ + m) * l / M) • (exp ((-t : ℂ) • D) * momentumProj U M (s₀ + m))'''
+
+[[input]]
+kind = "module"
+name = "layers"
+ref = "layered-heat.layers"
+type = '''(M k : ℕ) [NeZero M] : 1 ≤ k → 2 * k < M → ∃ c : ZMod M → Fin (2 * k - 1), ∀ i j, i ≠ j → c i = c j →
+  Disjoint (cyclicArc M k i) (cyclicArc M k j)'''
+
+[[input]]
+kind = "module"
+name = "factorisation"
+ref = "layered-heat.factorisation"
+type = '''[NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {M k p : ℕ} [NeZero M] (c : ZMod M → Fin p) :
+  (∀ i j, i ≠ j → c i = c j → Disjoint (cyclicArc M k i) (cyclicArc M k j)) → ∀ X : ZMod M → A,
+  (∀ i j, Disjoint (cyclicArc M k i) (cyclicArc M k j) → Commute (X i) (X j)) →
+  ∀ l : Fin p → List (ZMod M), (∀ r, (l r).Nodup ∧ ∀ j, j ∈ l r ↔ c j = r) →
+  Tendsto (fun q : ℕ ↦ (List.ofFn fun r ↦ ((l r).map fun j ↦ exp ((q : ℂ)⁻¹ • X j)).prod).prod ^ q) atTop
+    (𝓝 (exp (∑ j, X j)))'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-energy"
+
+[[input]]
+kind = "definition"
+ref = "ring-generator"
+
+[[input]]
+kind = "definition"
+ref = "annulus-operator"
+
+[[input]]
+kind = "definition"
+ref = "momentum-projection"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "standard-duals"
+
+[[output]]
+name = "vacuum"
+type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k),
+  B† = B → (∃ f : 𝟙_ C ⟶ tensorPow Y M, f ≠ 0) →
+  IsLeast {E : ℝ | Module.End.HasEigenvalue (ringHamiltonian (𝟙_ (Center C)) Y Y' h B) (E : ℂ)} (vacuumEnergy Y Y' h B)'''
+statement = '''Let $Y$ have a standard solution, $M\ge1$, $k\le M$, $B=\adj{B}\in\End{Y^{\otimes k}}$ and $\Kz{1}{M}\ne0$ for the unit object $1$. Then $\Evac{M}$ is
+the least eigenvalue of $\Hz{1}{M}$.'''
+lean = "CategoryTheory.Center.isLeast_vacuumEnergy"
+
+[[output]]
+name = "symmetry"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → ∀ v : ℝ,
+  IsSelfAdjoint (ringOp a' (ringHamiltonian z Y Y' h B)) ∧ IsSelfAdjoint (ringOp a' (ringGenerator z Y Y' h B v)) ∧
+  Commute (ringOp a' (ringHamiltonian z Y Y' h B)) (ringOp a' (ringRotation z Y Y' M).toLinearMap) ∧ Commute (ringOp a' (ringGenerator z Y Y' h B v)) (ringOp a' (ringRotation z Y Y' M).toLinearMap)'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, let $a$ and $Y$ have standard solutions, $M\ge1$, $k\le M$ and $B\in\End{Y^{\otimes k}}$ with $B=\adj{B}$. For every real $v\ne0$ the operators $\Hz{z}{M}$ and $\Dz{z}{M}$ are self-adjoint and
+commute with $U$.'''
+lean = "CategoryTheory.Center.ringHamiltonian_symmetry"
+
+[[output]]
+name = "spin"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'], (∀ h : z ⟶ z, ∃ c : ℂ, h.f = c • 𝟙 z.1) →
+  ∃ s₀ : ℝ, Complex.exp (2 * Real.pi * Complex.I * s₀) • inverseTwist z a' = 𝟙 z.1'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding and only scalar endomorphisms in the centre, and let $a$ have a standard solution. Then there is $s_0\in\RR$ with
+$\ee^{2\pi\ii s_0}\,\itw{z}=\one$.'''
+lean = "CategoryTheory.Center.exists_spin"
+
+[[output]]
+name = "momenta"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → ∀ s₀ : ℝ, Complex.exp (2 * Real.pi * Complex.I * s₀) • inverseTwist z a' = 𝟙 z.1 →
+  let P := fun m : ℤ ↦ momentumProj (ringOp a' (ringRotation z Y Y' M).toLinearMap) M (s₀ + m)
+  (∀ m, IsStarProjection (P m) ∧ P (m + M) = P m ∧ Commute (ringOp a' (ringHamiltonian z Y Y' h B)) (P m) ∧
+    ringOp a' (ringRotation z Y Y' M).toLinearMap * P m = Complex.exp (2 * Real.pi * Complex.I * (s₀ + m) / M) • P m) ∧
+  (∀ m m' : ℤ, ¬ (M : ℤ) ∣ m - m' → P m * P m' = 0) ∧ ∀ m : ℤ, ∑ r ∈ Finset.range M, P (m + r) = 1'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, let $a$ and $Y$ have standard solutions, $M\ge1$, $k\le M$ and $B\in\End{Y^{\otimes k}}$ with $B=\adj{B}$. Let $s_0\in\RR$ with $\ee^{2\pi\ii s_0}\,\itw{z}=\one$. For
+$s\in s_0+\ZZ$ the operators $\Pi_s$ of $U$ are orthogonal projections, depend only on $s$ modulo $M$, commute with $\Hz{z}{M}$ and satisfy
+$U\Pi_s=\ee^{2\pi\ii s/M}\Pi_s$. If $s-s'$ is not a multiple of $M$, then $\Pi_s\Pi_{s'}=0$. Over $M$ consecutive values of $s$ they sum to $\one$.'''
+lean = "CategoryTheory.Center.ring_momenta"
+
+[[output]]
+name = "semigroup"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → ∀ v : ℝ,
+  annulusOp z a' Y Y' h B v 0 0 = 1 ∧ (∀ t t' l l', annulusOp z a' Y Y' h B v t l * annulusOp z a' Y Y' h B v t' l' = annulusOp z a' Y Y' h B v (t + t') (l + l')) ∧
+  (∀ t l, star (annulusOp z a' Y Y' h B v t l) = annulusOp z a' Y Y' h B v t (-l)) ∧ (∀ t l, star (annulusOp z a' Y Y' h B v t l) * annulusOp z a' Y Y' h B v t l = annulusOp z a' Y Y' h B v (2 * t) 0) ∧ ∀ t, (annulusOp z a' Y Y' h B v t 0).IsPositive'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, let $a$ and $Y$ have standard solutions, $M\ge1$, $k\le M$ and $B\in\End{Y^{\otimes k}}$ with $B=\adj{B}$. For every real $v\ne0$ the operators $A(t,l)=\Az{z}{M}(t,l)$ with $t\in\RR$,
+$l\in\ZZ$ satisfy $A(0,0)=\one$, $A(t,l)A(t',l')=A(t+t',l+l')$, $\adj{A(t,l)}=A(t,-l)$, $\adj{A(t,l)}A(t,l)=A(2t,0)$ and $A(t,0)\ge0$.'''
+lean = "CategoryTheory.Center.annulusOp_semigroup"
+
+[[output]]
+name = "sectors"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), ∀ s₀ : ℝ, Complex.exp (2 * Real.pi * Complex.I * s₀) • inverseTwist z a' = 𝟙 z.1 →
+  ∀ (v t : ℝ) (l : ℤ), annulusOp z a' Y Y' h B v t (l + M) = Complex.exp (2 * Real.pi * Complex.I * s₀) • annulusOp z a' Y Y' h B v t l ∧
+  ∀ m : ℤ, annulusOp z a' Y Y' h B v t l * momentumProj (ringOp a' (ringRotation z Y Y' M).toLinearMap) M (s₀ + m) =
+    Complex.exp (2 * Real.pi * Complex.I * (s₀ + m) * l / M) • (annulusOp z a' Y Y' h B v t 0 * momentumProj (ringOp a' (ringRotation z Y Y' M).toLinearMap) M (s₀ + m))'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, let $a$ and $Y$ have standard solutions, $M\ge1$, $k\le M$ and $B\in\End{Y^{\otimes k}}$. Let $s_0\in\RR$ with $\ee^{2\pi\ii s_0}\,\itw{z}=\one$. For real $v\ne0$, $t\in\RR$, $l\in\ZZ$ and
+$s\in s_0+\ZZ$, $\Az{z}{M}(t,l+M)=\ee^{2\pi\ii s_0}\Az{z}{M}(t,l)$ and $\Az{z}{M}(t,l)\Pi_s=\ee^{2\pi\ii sl/M}\,\ee^{-t\Dz{z}{M}}\Pi_s$.'''
+lean = "CategoryTheory.Center.annulusOp_sectors"
+
+[[output]]
+name = "norm"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → ∀ v m : ℝ, IsLeast (spectrum ℝ (ringOp a' (ringGenerator z Y Y' h B v))) m → ∀ t ≥ (0 : ℝ), ∀ l : ℤ,
+  ‖annulusOp z a' Y Y' h B v t l‖ = Real.exp (-t * m)'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, let $a$ and $Y$ have standard solutions, $M\ge1$, $k\le M$ and $B\in\End{Y^{\otimes k}}$ with $B=\adj{B}$. If $v\ne0$ is real and $m$ is the least spectral value of $\Dz{z}{M}$, then
+$\norm{\Az{z}{M}(t,l)}=\ee^{-tm}$ for $t\ge0$ and $l\in\ZZ$.'''
+lean = "CategoryTheory.Center.norm_annulusOp"
+
+[[output]]
+name = "local"
+type = '''∀ (z : Center C) (a' Y Y' : C) [ExactPairing z.1 a'] [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k)
+  (s : ℂ) (j : ℤ), ∃ S : tensorPow Y k ⟶ tensorPow Y k, exp (s • ringOp a' (arcOp z Y Y' h j B)) = ringOp a' (arcOp z Y Y' h j S)'''
+statement = '''Let $a$ and $Y$ have solutions of the conjugate equations, $k\le M$ and $B\in\End{Y^{\otimes k}}$. For $s\in\CC$ and $j\in\ZZ$ there is
+$S\in\End{Y^{\otimes k}}$ with $\ee^{sB_{[j]}}=S_{[j]}$.'''
+lean = "CategoryTheory.Center.exists_arcOp_eq_exp"
+
+[[output]]
+name = "factorisation"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → 1 ≤ k → 2 * k < M →
+  ∃ c : ZMod M → Fin (2 * k - 1), (∀ i j, i ≠ j → c i = c j → Disjoint (cyclicArc M k i) (cyclicArc M k j)) ∧
+  ∀ w : Fin (2 * k - 1) → List (ZMod M), (∀ r, (w r).Nodup ∧ ∀ j, j ∈ w r ↔ c j = r) → ∀ v t : ℝ,
+  Tendsto (fun q : ℕ ↦ Complex.exp (t * M / (2 * Real.pi * v) * vacuumEnergy Y Y' h B) • (List.ofFn fun r ↦ ((w r).map fun j ↦
+    exp ((-(t * M / (2 * Real.pi * v * q)) : ℂ) • ringOp a' (arcOp z Y Y' h j.val B))).prod).prod ^ q) atTop (𝓝 (annulusOp z a' Y Y' h B v t 0))'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, let $a$ and $Y$ have standard solutions, $M\ge1$, $k\le M$ and $B\in\End{Y^{\otimes k}}$ with $B=\adj{B}$, $k\ge1$ and $M>2k$. There is a map
+$c\colon\Zmod{M}\to\{1,\dots,2k-1\}$ such that the arcs of $k$ cells from $i$ and from $j$ are disjoint whenever $i\ne j$ and $c(i)=c(j)$, and such that for all real
+$v\ne0$ and $t$, with the factors inside a layer in any fixed order,
+$$\ee^{-t\Dz{z}{M}}=\ee^{\frac{tM}{2\pi v}\Evac{M}}\lim_{q\to\infty}\Big(\prod_{r=1}^{2k-1}\prod_{c(j)=r}\ee^{-\frac{tM}{2\pi vq}B_{[j]}}\Big)^q .$$'''
+lean = "CategoryTheory.Center.tendsto_layered_annulusOp"

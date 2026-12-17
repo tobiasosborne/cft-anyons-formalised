@@ -1,0 +1,127 @@
+id = "bend-unitary"
+title = "Bending a strand round the puncture is unitary, covariant and compatible with tensor products"
+kind = "proposition"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "4cd8f0cd6745deb4b37cb0ca7158faa1b9b6b396df696c41479663b622fb72f6"
+rows = ["A1"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.BendUnitary"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''A1 items 1 to 3 (annulus-lattice.md, Steps 1 to 3). $z=(a,e)$, the half-braiding is unitary and $a$ need not be simple. Existence
+of standard solutions is not used, because they are given. Unitary means bijective and compatible with the trace forms on
+$\Hom{a}{X\otimes V}$ and $\Hom{a}{V\otimes X}$ for one standard solution of $a$. In compose the solution for $X\otimes Y$ is the
+nested one. Only unitary needs standard solutions for $a$. Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g. Associators and unitors are suppressed.'''
+
+[[input]]
+kind = "module"
+name = "transpose"
+ref = "spherical-trace.transpose"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ f : X ⟶ Y, Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
+  (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "module"
+name = "partial_left"
+ref = "spherical-trace.partial_left"
+type = '''∀ h : X ⊗ Y ⟶ X ⊗ Y, trace (X ⊗ Y) (Y' ⊗ X') h =
+  trace Y Y' (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y)'''
+
+[[input]]
+kind = "module"
+name = "partial_right"
+ref = "spherical-trace.partial_right"
+type = '''[IsStandard X X'] → ∀ k : W ⊗ X' ⟶ W ⊗ X', letI := daggerSwap X X'
+  trace (W ⊗ X') (X ⊗ W') k = trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ε_ X X' ⊗≫ 𝟙 W)'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "left-bend"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "transpose"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "categorical-trace"
+
+[[output]]
+name = "unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'],
+  Function.Bijective (bend ℂ z X X' V) ∧
+  ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, and let $a$ and $X$ have standard solutions. Then
+$L_X\colon\Hom{a}{X\otimes V}\to\Hom{a}{V\otimes X}$ is bijective and $\ip{L_Xf}{L_Xg}=\ip{f}{g}$.'''
+lean = "CategoryTheory.Center.bend_unitary"
+
+[[output]]
+name = "covariance"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (S : X ⟶ X) (T : V ⟶ V),
+  bend ℂ z X X' V (f ≫ (S ⊗ₘ T)) = bend ℂ z X X' V f ≫ (T ⊗ₘ S)'''
+statement = '''Let $X$ have a standard solution. For $S\in\End{X}$ and $T\in\End{V}$, $L_X((S\otimes T)f)=(T\otimes S)L_Xf$.'''
+lean = "CategoryTheory.Center.bend_comp_tensorHom"
+
+[[output]]
+name = "source"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (h : z ⟶ z),
+  bend ℂ z X X' V (h.f ≫ f) = h.f ≫ bend ℂ z X X' V f'''
+statement = '''Let $X$ have a standard solution. For an endomorphism $h$ of $z$ in the centre, $L_X(fh)=(L_Xf)h$.'''
+lean = "CategoryTheory.Center.bend_centre_comp"
+
+[[output]]
+name = "compose"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' Y Y' V : C) [ExactPairing X X'] [IsStandard X X'] [ExactPairing Y Y'] [IsStandard Y Y'] (f : z.1 ⟶ X ⊗ Y ⊗ V),
+  bend ℂ z Y Y' (V ⊗ X) (bend ℂ z X X' (Y ⊗ V) f ≫ (α_ _ _ _).hom) ≫ (α_ _ _ _).hom =
+    bend ℂ z (X ⊗ Y) (Y' ⊗ X') V (f ≫ (α_ _ _ _).inv)'''
+statement = '''Let $X$ and $Y$ have standard solutions. On $\Hom{a}{X\otimes Y\otimes V}$, $L_YL_X=L_{X\otimes Y}$, where $X\otimes Y$ has the nested
+solution and the targets are regrouped by associators.'''
+lean = "CategoryTheory.Center.bend_bend"

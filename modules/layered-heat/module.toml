@@ -1,0 +1,51 @@
+id = "layered-heat"
+title = "Layers of disjoint arcs and the local factorisation of the heat"
+kind = "proposition"
+strand = "fusion"
+status = "open"
+rows = ["A2"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.LayeredHeat"
+prover = ""
+reviewer = ""
+notes = '''A2 item 5 without a category (annulus-lattice.md, Step 5). For the source's heat take $X_j=-\frac{tM}{2\pi v}B_j$ and multiply by the
+scalar $\ee^{\frac{tM}{2\pi v}E_{{\rm vac},M}}$. The number of layers is $2k-1$, where some may be empty; the source says at most $2k-1$.
+The order of the factors inside a layer does not matter, since they commute, and factorisation holds for every order. The limit is at
+fixed $M$.'''
+
+[[input]]
+kind = "module"
+name = "lie"
+ref = "lie-product.tendsto"
+type = '''[NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {p : ℕ} (X : Fin p → A) :
+  Tendsto (fun q : ℕ ↦ (List.ofFn fun r ↦ exp ((q : ℂ)⁻¹ • X r)).prod ^ q) atTop (𝓝 (exp (∑ r, X r)))'''
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "layers"
+type = '''(M k : ℕ) [NeZero M] : 1 ≤ k → 2 * k < M → ∃ c : ZMod M → Fin (2 * k - 1), ∀ i j, i ≠ j → c i = c j →
+  Disjoint (cyclicArc M k i) (cyclicArc M k j)'''
+statement = '''Let $k\ge1$ and $M>2k$. There is a map $c\colon\Zmod{M}\to\{1,\dots,2k-1\}$ such that the arcs of $k$ cells from $i$ and from
+$j$ are disjoint whenever $i\ne j$ and $c(i)=c(j)$.'''
+lean = "CftAnyons.exists_layers_cyclicArc"
+
+[[output]]
+name = "factorisation"
+type = '''[NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] {M k p : ℕ} [NeZero M] (c : ZMod M → Fin p) :
+  (∀ i j, i ≠ j → c i = c j → Disjoint (cyclicArc M k i) (cyclicArc M k j)) → ∀ X : ZMod M → A,
+  (∀ i j, Disjoint (cyclicArc M k i) (cyclicArc M k j) → Commute (X i) (X j)) →
+  ∀ l : Fin p → List (ZMod M), (∀ r, (l r).Nodup ∧ ∀ j, j ∈ l r ↔ c j = r) →
+  Tendsto (fun q : ℕ ↦ (List.ofFn fun r ↦ ((l r).map fun j ↦ exp ((q : ℂ)⁻¹ • X j)).prod).prod ^ q) atTop
+    (𝓝 (exp (∑ j, X j)))'''
+statement = '''Let $A$ be a complete normed unital algebra over $\CC$ and $c\colon\Zmod{M}\to\{1,\dots,p\}$ with the property in layers. Let
+$X_j\in A$ for $j\in\Zmod{M}$ commute in pairs when their arcs of $k$ cells are disjoint. Then, with the factors inside a layer in any fixed
+order, $\big(\prod_{r=1}^p\prod_{c(j)=r}\ee^{X_j/q}\big)^q\to\ee^{\sum_jX_j}$ as $q\to\infty$.'''
+lean = "CftAnyons.tendsto_layered_exp_pow"

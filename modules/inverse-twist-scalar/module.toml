@@ -1,0 +1,143 @@
+id = "inverse-twist-scalar"
+title = "The inverse twist is a unitary endomorphism in the centre"
+kind = "proposition"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "c75c54a2902f1dbd577d25388ec421acbe4c76e0820235885e8ac36ea14cd0e5"
+rows = ["A1"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.InverseTwistScalar"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''The facts on $\itw{z}$ that A1 and A2 use. The source gets them, for $\theta_z$, from the ribbon structure of the centre. Here they are proved from
+the bend map. The hypothesis of scalar says that $z$ has only scalar endomorphisms in the centre; for simple $z$ this is Schur's
+lemma. It is taken as the hypothesis so that no semisimplicity of the centre is needed.
+Sketch, not checked. unitary: by bend-full-turn.full_turn and bend-unitary.unitary with $X=a$, the map $f\mapsto f\,\itw{z}$ preserves
+the trace form on $\End{a}$ and is bijective. central: put $f_B=(e_B\otimes\one)(\one_a\otimes\bar R_B)\colon a\to B\otimes a\otimes B'$.
+Compute $L_{B\otimes a\otimes B'}f_B$ once by full_turn, which gives $f_B\,\itw{z}$, and once by compose and covariance, which gives
+$(\one\otimes\itw{z}\otimes\one)f_B$. Undo the bend of $B$. Here $B$ is any object, so
+central uses that every object has a standard solution. Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g. Associators and unitors are suppressed.
+Not proved here: that $\itw{z}$ is the inverse of the ribbon twist $\theta_z$ of the centre. The source cites it (\dref{inverse-twist}).'''
+
+[[input]]
+kind = "module"
+name = "full_turn"
+ref = "bend-full-turn.full_turn"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X),
+  bend ℂ z X X' (𝟙_ C) (f ≫ (ρ_ X).inv) ≫ (λ_ X).hom = inverseTwist z a' ≫ f'''
+
+[[input]]
+kind = "module"
+name = "bend_unitary"
+ref = "bend-unitary.unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'],
+  Function.Bijective (bend ℂ z X X' V) ∧
+  ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "bend-unitary.covariance"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (S : X ⟶ X) (T : V ⟶ V),
+  bend ℂ z X X' V (f ≫ (S ⊗ₘ T)) = bend ℂ z X X' V f ≫ (T ⊗ₘ S)'''
+
+[[input]]
+kind = "module"
+name = "compose"
+ref = "bend-unitary.compose"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' Y Y' V : C) [ExactPairing X X'] [IsStandard X X'] [ExactPairing Y Y'] [IsStandard Y Y'] (f : z.1 ⟶ X ⊗ Y ⊗ V),
+  bend ℂ z Y Y' (V ⊗ X) (bend ℂ z X X' (Y ⊗ V) f ≫ (α_ _ _ _).hom) ≫ (α_ _ _ _).hom =
+    bend ℂ z (X ⊗ Y) (Y' ⊗ X') V (f ≫ (α_ _ _ _).inv)'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "left-bend"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "standard-duals"
+
+[[output]]
+name = "central"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'], ∃ t : z ⟶ z, t.f = inverseTwist z a''''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding and $a$ a standard solution. Then $\itw{z}$ is an endomorphism of $z$ in the
+centre.'''
+lean = "CategoryTheory.Center.exists_hom_f_eq_inverseTwist"
+
+[[output]]
+name = "unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  inverseTwist z a' ≫ (inverseTwist z a')† = 𝟙 z.1 ∧ (inverseTwist z a')† ≫ inverseTwist z a' = 𝟙 z.1'''
+statement = '''Under the same hypotheses $\itw{z}$ is unitary.'''
+lean = "CategoryTheory.Center.inverseTwist_unitary"
+
+[[output]]
+name = "scalar"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  (∀ h : z ⟶ z, ∃ c : ℂ, h.f = c • 𝟙 z.1) → ∃ ω : ℂ, ‖ω‖ = 1 ∧ ω • inverseTwist z a' = 𝟙 z.1'''
+statement = '''If moreover every endomorphism of $z$ in the centre is a multiple of $\one$, there is $\omega_z\in\CC$ with
+$\abs{\omega_z}=1$ and $\omega_z\,\itw{z}=\one$.'''
+lean = "CategoryTheory.Center.exists_smul_inverseTwist_eq"

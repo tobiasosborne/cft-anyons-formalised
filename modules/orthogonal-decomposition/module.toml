@@ -1,0 +1,69 @@
+id = "orthogonal-decomposition"
+title = "Orthogonal decompositions into simples and orthogonal direct sums in a unitary fusion category"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "7367f2fba978be0787c96200ced92d70a5d645ac1ef4c7a3624216583b237108"
+rows = []
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.OrthogonalDecomposition"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''Helper without an upstream row. The source uses orthogonal direct sums in a unitary fusion category without
+proof. Here semisimplicity only gives algebraic biproducts (\dref{semisimple-category}), so the orthogonal ones are
+constructed. Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g.
+Expected route. For simple $S$ the form $\adj{f}g\in\End{S}=\CC\,\one$ on $\Hom{S}{X}$ is positive definite by both
+parts of \dref{positive-dagger}. Choose an orthonormal basis of $\Hom{S}{X}$ for one simple $S$ from each
+isomorphism class. For `biproduct`, treat simple $A_i$ first: decompose the algebraic biproduct and match its
+summands with the $A_i$ by counting dimensions, using `unitary_iso`; then the general case.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "semisimple-category"
+
+[[input]]
+kind = "definition"
+ref = "finite-linear-category"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "linear-dagger"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[output]]
+name = "unitary_iso"
+type = "Simple X → Simple Y → Nonempty (X ≅ Y) → ∃ i : X ≅ Y, i.IsUnitary"
+statement = '''Isomorphic simple objects of a unitary fusion category are unitarily isomorphic.'''
+lean = "CategoryTheory.exists_isUnitary_of_simple"
+
+[[output]]
+name = "decomposition"
+type = '''∀ X : C, ∃ (n : ℕ) (S : Fin n → C) (u : ∀ i, S i ⟶ X), (∀ i, Simple (S i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (S i)) ∧
+  (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 X'''
+statement = '''For every object $X$ of a unitary fusion category there are simple objects $S_1,\dots,S_n$ and
+$u_i\colon S_i\to X$ with $\adj{u_j}u_i=0$ for $i\ne j$, $\adj{u_i}u_i=\one$, and $\sum_iu_i\adj{u_i}=\one$.'''
+lean = "CategoryTheory.exists_orthogonal_decomposition"
+
+[[output]]
+name = "biproduct"
+type = '''∀ (n : ℕ) (A : Fin n → C), ∃ (B : C) (v : ∀ i, A i ⟶ B), (∀ i, v i ≫ (v i)† = 𝟙 (A i)) ∧
+  (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧ ∑ i, (v i)† ≫ v i = 𝟙 B'''
+statement = '''For objects $A_1,\dots,A_n$ of a unitary fusion category there are an object $B$ and $v_i\colon A_i\to B$ with
+$\adj{v_j}v_i=0$ for $i\ne j$, $\adj{v_i}v_i=\one$, and $\sum_iv_i\adj{v_i}=\one$.'''
+lean = "CategoryTheory.exists_orthogonal_biproduct"

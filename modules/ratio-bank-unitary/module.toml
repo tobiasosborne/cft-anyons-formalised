@@ -2,13 +2,14 @@ id = "ratio-bank-unitary"
 title = "The bank of any ratio is unitary at every twist and fills each run"
 kind = "theorem"
 strand = "modes"
-status = "open"
+status = "accepted"
+accepted_sha256 = "9579ad481bbf230f1c0a336ff3ad1c69fbf1683822482aea8f3f7fae9134227a"
 rows = ["W42"]
 source_files = ["research/variable-bank.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.RatioBankUnitary"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
 notes = '''Items 1 and 2 of Theorem W42. The cutoff $G$ is any symmetric transition (\dref{symmetric-transition}):
 smoothness is not used here, and is a hypothesis only where the kernel decays (W43). The source's Gevrey
 cutoff is one example. The input space is the direct sum of the coarse ring and the two detail rings of the
@@ -58,8 +59,10 @@ lean = "CftAnyons.RatioBank.map_isometryEquiv"
 
 [[output]]
 name = "blocks"
-type = '''(d : RatioBank) (α) (δ : Fin 2) (j : ℝ) (hj : j ∈ ℤ + α) (hjh : |j| < h) : the 2×2 matrix of ⟪planeWave M (j ∓ D + 2δb), d.map α x⟫ for
-  x ∈ {planeWave N (j + 2δa) in the coarse summand, planeWave (2D) (j + D) in detail summand δ} is !![cos t, -exp(iφ) sin t; sin t, exp(iφ) cos t],
+type = '''(d : RatioBank) (α) (hα : 0 < α ∧ α ≤ 1) (δ : Fin 2) (j : ℝ) (hj : j ∈ ℤ + α) (hjh : |j| < h) :
+  d.map α (planeWave N (j + 2δa) in the coarse summand) = cos t(j) • planeWave M (j - D + 2δb) + sin t(j) • planeWave M (j + D + 2δb) ∧
+  d.map α (planeWave (2D) (j + D) in detail summand δ) = exp(iφ(j)) • (-sin t(j) • planeWave M (j - D + 2δb) + cos t(j) • planeWave M (j + D + 2δb)) ∧
+  det !![cos t(j), -exp(iφ(j)) sin t(j); sin t(j), exp(iφ(j)) cos t(j)] = exp(iφ(j));
   and every other input basis vector of (B1)–(B3) is mapped to a single plane wave with coefficient 1'''
 statement = '''In the plane-wave bases of (B1)–(B3), each run $\delta$ of $\Qb{\alpha}$ is a direct sum of entries $1$ and of one block
 $$\begin{pmatrix}\cos t(j)&-\ee^{\ii\varphi(j)}\sin t(j)\\ \sin t(j)&\ee^{\ii\varphi(j)}\cos t(j)\end{pmatrix}$$

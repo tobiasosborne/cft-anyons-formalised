@@ -1,0 +1,184 @@
+\modulehead{orthogonal-decomposition}{Orthogonal decompositions into simples and orthogonal direct sums in a unitary fusion category}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category (\dref{unitary-fusion-category}).
+\par\texttt{unitary\_iso}. If \(X,Y\) are simple and isomorphic,
+there exists a unitary isomorphism \(X\to Y\).
+\par\texttt{decomposition}. For every \(X\) there exist \(n\in\NN\),
+simple objects \(S_i\) and morphisms \(u_i\colon S_i\to X\)
+for \(1\le i\le n\), with
+\[
+ \adj{u_i}u_i=\one_{S_i},\qquad \adj{u_j}u_i=0\quad(i\ne j),
+ \qquad \sum_i u_i\adj{u_i}=\one_X .
+\]
+\par\texttt{biproduct}. For every \(n\in\NN\) and every family
+of objects \(A_i\) for \(1\le i\le n\), there exist \(B\) and
+\(v_i\colon A_i\to B\) with
+\[
+ \adj{v_i}v_i=\one_{A_i},\qquad \adj{v_j}v_i=0\quad(i\ne j),
+ \qquad \sum_i v_i\adj{v_i}=\one_B .
+\]
+\end{statement}
+\begin{proof}
+Write \(gf\) for first \(f\), then \(g\).
+
+\step{1}{1} If \(S,T\) are simple, \(\one_S\ne0\) and each
+nonzero \(f\colon S\to T\) is invertible.
+\pf The identity is a monomorphism and an isomorphism, so it is
+nonzero by simplicity in \dref{semisimple-category}. By the same
+definition the kernel of \(f\) exists. Its inclusion into \(S\)
+is monic by the uniqueness clause of the kernel property. If
+that inclusion were nonzero, simplicity would make it invertible,
+contrary to \(f\ne0\). If \(fx=fy\), bilinearity from
+\dref{fusion-category} gives \(f(x-y)=0\), so \(x-y\) factors
+through the zero kernel inclusion. Hence \(f\) is monic and then
+invertible by simplicity of \(T\).
+
+\step{1}{2} For any simple \(S\) and \(a\in\End S\), there is
+a unique \(c\in\CC\) with \(a=c\one_S\).
+\step{2}{1} On \(\End S\), left composition by \(a\) has a
+characteristic polynomial \(p\) of positive degree.
+\pf Composition is bilinear by \dref{fusion-category}, the space
+is finite dimensional by \dref{finite-linear-category}, and its
+identity vector is nonzero by \(\langle1\rangle1\). Take the
+determinant of the indeterminate times the identity minus the
+matrix of this operator in a basis. Its leading coefficient is
+one by the determinant expansion.
+\step{2}{2} The polynomial \(p\) from \(\langle2\rangle1\) vanishes
+at some \(c\in\CC\).
+\pf Its modulus tends to infinity at infinity by its leading term.
+By continuity it has a minimum on a closed disk large enough that
+its exterior has values greater than \(\abs{p(0)}\), so a point
+\(c\) attaining that minimum is a global minimizer. If \(p(c)\ne0\),
+let \(b_kw^k\) be the lowest nonconstant term in \(p(c+w)/p(c)\).
+For \(0<t<1\), choose \(w\) by polar coordinates with \(b_kw^k=-t\).
+Each higher term has modulus bounded by a constant times
+\(t^{1+1/k}\), since \(\abs w=(t/\abs{b_k})^{1/k}\). The finite
+sum of higher terms has modulus less than \(t/2\) for sufficiently
+small \(t\), and the ratio has modulus at most \(1-t/2\),
+contradicting minimality.
+\qedstep{2}
+\pf By \(\langle2\rangle1\) and \(\langle2\rangle2\), the operator
+given by left composition by \(a-c\one_S\) has determinant zero,
+so some \(g\ne0\) lies in its kernel. Cancel \(g\) using
+\(\langle1\rangle1\). Uniqueness follows by subtracting scalar
+multiples and using \(\one_S\ne0\).
+
+\step{1}{3} For every simple \(S\) and every \(X\), the scalar
+\(\ip fg\) specified by \(\adj f g=\ip fg\one_S\) for
+\(f,g\colon S\to X\) is a positive definite inner product.
+\pf The scalar exists uniquely by \(\langle1\rangle2\).
+The involution reverses composition and fixes identities by
+\dref{unitary-fusion-category}; the latter follows because the adjoint
+of an identity acts as identity on every adjoint morphism.
+Additivity and conjugate linearity of the dagger from
+\dref{unitary-fusion-category} and \dref{linear-dagger}, with
+bilinearity of composition (\dref{fusion-category}), give
+sesquilinearity and conjugate symmetry by uniqueness. By
+\dref{positive-dagger}, \(\adj f f=\adj h h\) for some
+\(h\in\End S\). With \(h=c\one_S\) by \(\langle1\rangle2\),
+this gives \(\ip ff=\conj c c=\abs c^2\ge0\). The first clause
+of \dref{positive-dagger} gives \(f=0\) if \(\ip ff=0\).
+
+\step{1}{4} Output \texttt{unitary\_iso}.
+\pf Let \(a\colon X\to Y\) be an isomorphism of simples. It
+is nonzero by \(\langle1\rangle1\) and the inverse identity.
+By \(\langle1\rangle3\), \(\adj a a=d\one_X\) with \(d>0\).
+The morphism \(a/\sqrt d\) is invertible with inverse
+\(\sqrt d\,a^{-1}\), by bilinearity. Its adjoint is a left
+inverse by \dref{linear-dagger}, so it is the inverse by
+uniqueness. Apply \dref{unitary-isomorphism}.
+
+\step{1}{5} Output \texttt{decomposition}.
+\pf Fix \(X\). By \dref{semisimple-category}, choose a finite
+algebraic decomposition into simples \(T_k\), with inclusions
+\(a_k\) and projections \(b_k\) satisfying \(\sum_k a_k b_k=\one_X\).
+Take one representative from each class among the \(T_k\).
+\step{2}{1} For each such representative \(S\), there is a finite
+orthonormal basis of \(\Hom S X\) for \(\langle1\rangle3\).
+\pf Take a basis by finite dimensionality
+(\dref{finite-linear-category}). Process its vectors in order,
+subtracting \(\sum_u\ip ue u\) from a new vector \(e\), where
+\(u\) ranges over the previously processed orthonormal vectors.
+By \(\langle1\rangle3\) the residual is orthogonal to each
+\(u\). It is nonzero by independence of the original basis
+and the inductive equality of spans. Dividing by the positive
+square root of its squared length normalizes it and preserves
+the equality of spans after adjoining it. This induction
+starts with the empty list and includes dimension zero.
+\step{2}{2} Enumerate the bases of \(\langle2\rangle1\) as
+one finite family \(u_i\colon S_i\to X\). Then
+\(\adj{u_i}u_i=\one_{S_i}\) and \(\adj{u_j}u_i=0\) for \(j\ne i\).
+\pf For the same representative use orthonormality and the
+coefficient identity of \(\langle1\rangle3\). For different
+representatives a nonzero composite would be an isomorphism by
+\(\langle1\rangle1\), contradicting their choice.
+\step{2}{3} The endomorphism \(P=\sum_i u_i\adj{u_i}\) of \(X\)
+satisfies \(P=\one_X\).
+\pf By \(\langle2\rangle2\), \(Pu_i=u_i\); by the spanning
+property in \(\langle2\rangle1\) and bilinearity, \(Pf=f\) for
+each \(f\colon S\to X\) from a chosen representative.
+Precompose each \(a_k\) with an isomorphism from its
+representative, apply this equality, and cancel the
+isomorphism to obtain \(Pa_k=a_k\). Then
+\(P=P\sum_k a_k b_k=\one_X\). If the algebraic family is empty,
+\(\one_X=0\) and the constructed family is empty as well.
+\qedstep{2}
+\pf The finite family of \(\langle2\rangle2\) and its identity
+in \(\langle2\rangle3\) supply all the required data.
+
+\step{1}{6} Output \texttt{biproduct} for a finite family of simple
+objects \(A_i\).
+\pf Choose the algebraic biproduct \(B\) of the \(A_i\) by
+\dref{semisimple-category}, and an orthogonal decomposition
+of \(B\) with simple summands \(T_j\) and maps \(w_j\) by
+\(\langle1\rangle5\). For the empty family take the empty
+biproduct and use \(\one_B=0\).
+\step{2}{1} For every simple \(S\), the number of \(A_i\) isomorphic
+to \(S\) and the number of \(T_j\) isomorphic to \(S\) both equal
+\(\dimn{\Hom S B}\).
+\pf In either family, composing a morphism \(S\to B\) with
+the projections gives a linear map to the tuple of hom
+spaces from \(S\) to the summands. Its inverse sums the
+inclusions composed with the corresponding coordinates:
+the diagonal, off-diagonal and resolution-of-identity
+equations give the two inverse identities.
+For the \(T_j\) use the projections \(\adj{w_j}\) and
+\(\langle1\rangle5\). A coordinate space is zero when the
+summand is not isomorphic to \(S\) by \(\langle1\rangle1\);
+otherwise postcomposition with an isomorphism to \(S\)
+identifies it with the one-dimensional space in
+\(\langle1\rangle2\). The dimensions of the finite tuple
+spaces therefore give the two counts.
+\qedstep{2}
+\pf Match the indices class by class by \(\langle2\rangle1\),
+using a bijection \(i\mapsto\sigma(i)\) even for repeated summands.
+Take a unitary isomorphism \(e_i\colon A_i\to T_{\sigma(i)}\) by
+\(\langle1\rangle4\), and let \(v_i=w_{\sigma(i)}e_i\). Then
+\(\adj{v_j}v_i=\adj{e_j}\adj{w_{\sigma(j)}}w_{\sigma(i)}e_i\).
+It vanishes for unequal indices and is \(\one_{A_i}\) for
+equal indices by \(\langle1\rangle5\) and
+\dref{unitary-isomorphism}. The same definition gives
+\(v_i\adj{v_i}=w_{\sigma(i)}\adj{w_{\sigma(i)}}\), so summing over the
+bijection yields \(\one_B\).
+
+\step{1}{7} Output \texttt{biproduct} for every finite family \(A_i\).
+\pf By \(\langle1\rangle5\) choose decompositions with
+\(u_{ik}\colon S_{ik}\to A_i\). Enumerate the finite family
+of pairs \((i,k)\) and apply \(\langle1\rangle6\) to get
+\(w_{ik}\colon S_{ik}\to B\). Let \(v_i=\sum_k
+w_{ik}\adj{u_{ik}}\). By additivity of the dagger and
+bilinearity, \(\adj{v_j}v_i\) expands as the sum of
+\(u_{j\ell}\adj{w_{j\ell}} w_{ik}\adj{u_{ik}}\).
+By \(\langle1\rangle6\) this sum is zero for \(j\ne i\)
+and is \(\sum_k u_{ik}\adj{u_{ik}}=\one_{A_i}\) for \(j=i\).
+Expanding \(v_i\adj{v_i}\), only the terms with equal
+inner indices survive by \(\langle1\rangle5\).
+Hence \(\sum_i v_i\adj{v_i}=\sum_{i,k}
+w_{ik}\adj{w_{ik}}=\one_B\) by \(\langle1\rangle6\).
+When an inner family is empty, the two sums involving
+that family give \(v_i=0\) and \(\one_{A_i}=0\) as required.
+
+\qedstep{1}
+\pf The three outputs are \(\langle1\rangle4\),
+\(\langle1\rangle5\) and \(\langle1\rangle7\).
+\end{proof}

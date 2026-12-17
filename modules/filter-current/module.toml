@@ -2,17 +2,18 @@ id = "filter-current"
 title = "R17′: the time derivative of a filtered mode is a local current mode, exactly"
 kind = "proposition"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "90e960299bd324f9cca9174fe8ee09a09d3d64d9a0f45df32d22097dd802957d"
 rows = ["R17"]
 source_files = ["research/filter.md", "research/reviews/filter.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.FilterCurrent"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''R17′ of filter.md §2, proof Step 6. Exact identities in any complex algebra, with no state and no
 limit. In our notation E_k is the lattice mode (dref lattice-mode) on Z/N of κh with chirality 1 and
 zero-mode constant 0, h the filtered density; z = ω_N^k, t = ω_{2N}^{-k}, so z = t^{-2}, and
-γ = -iκ(z-1), γ̄ = iκ(z̄-1). W(-1)=0 makes Q = tW/(1+t) a Laurent polynomial, and (1+t)² | W makes
+The multipliers are -iκ(z-1) and iκ(z̄-1), complex conjugates for real κ. W(-1)=0 makes Q = tW/(1+t) a Laurent polynomial, and (1+t)² | W makes
 R = tW/(1+t)² one. The source writes only W(1)=2, W(-1)=0; the identities need only the divisibility,
 so W(1) = 2 is dropped here.'''
 
@@ -35,16 +36,15 @@ type = '''{𝔄 : Type*} [Ring 𝔄] [Algebra ℂ 𝔄] {N : ℕ} [NeZero N] (hN
   let h := filteredDensity N a W U; let C s := Complex.I • ⁅U s, U (s+1)⁆
   let z := ZMod.stdAddChar (N := N) k
   ⁅κ • ∑ r, (a:ℂ) • U r, latticeMode (fun j ↦ κ • h j) 1 0 k⁆
-    = (-Complex.I * κ * (z - 1)) • ((κ * a^2) • ∑ j : ZMod N, z^(j.val) • Q.sum fun l q ↦ (q:ℂ) • C (2*j + l))'''
+    = (-Complex.I * κ * (z - 1)) • ((κ * a^2) • ∑ j : ZMod N, z^(j.val) • Q.coeff.sum fun l q ↦ (q:ℂ) • C (2 * (j.val : ZMod (2*N)) + (l : ZMod (2*N))))'''
 statement = '''Let $N\ge3$, $U\colon\Zmod{2N}\to\mathfrak A$ a family in a complex algebra with commutator range at most $1$, $a\in\RR$, $\kappa\in\CC$, and $W$ a real Laurent polynomial with $(1+t)Q=tW$ for a Laurent polynomial $Q=\sum_lq_lt^l$. Let $h$ be the filtered density of $(U,a,W)$, $S=a\sum_rU_r$, $H=\kappa S$, $z=\rou{N}^k$ and $E_k=\kappa\sum_{j\in\Zmod{N}}z^jh_j$. With $C_s=\ii\comm{U_s}{U_{s+1}}$ and $P_k=\kappa a^2\sum_{j\in\Zmod{N}}z^j\sum_lq_lC_{2j+l}$, $\comm{H}{E_k}=-\ii\kappa(z-1)P_k$ for every $k\in\ZZ$.'''
 lean = "CftAnyons.lie_filteredMode_eq_current"
 
 [[output]]
 name = "current_flux"
-type = '''(as current, plus) (d : ℂ) (hd : ∀ s, U s * U s = d • U s) (hp : ∀ s, U s * U (s+1) * U s = U s ∧ U s * U (s-1) * U s = U s)
-  (R : ℝ[T;T⁻¹]) (hR : (1 + T 1) * R = Q) :
+type = '''(as current, plus) (d : ℂ) (hd : ∀ s, U s * U s = d • U s) (hp : ∀ s, U s * U (s+1) * U s = U s ∧ U s * U (s-1) * U s = U s) :
   let B s := 2 • U s + ⁅U (s+1), ⁅U (s-1), U s⁆⁆
   (∀ s, ⁅∑ r, U r, C s⁆ = Complex.I • (B (s+1) - B s)) ∧
-  ⁅κ • ∑ r, (a:ℂ) • U r, P k⁆ = (Complex.I * κ * (conj z - 1)) • ((κ * a^3) • ∑ j, z^(j.val) • R.sum fun l c ↦ (c:ℂ) • B (2*j + l))'''
+  ∀ R : ℝ[T;T⁻¹], (1 + T 1) * R = Q → ⁅κ • ∑ r, (a:ℂ) • U r, P k⁆ = (Complex.I * κ * (conj z - 1)) • ((κ * a^3) • ∑ j, z^(j.val) • R.coeff.sum fun l c ↦ (c:ℂ) • B (2 * (j.val : ZMod (2*N)) + (l : ZMod (2*N))))'''
 statement = '''Assume in addition the Temperley–Lieb relations $U_s^2=dU_s$ and $U_sU_{s\pm1}U_s=U_s$ for some $d\in\CC$, and put $B_s=2U_s+\comm{U_{s+1}}{\comm{U_{s-1}}{U_s}}$. Then $\comm{\sum_rU_r}{C_s}=\ii(B_{s+1}-B_s)$ for every $s\in\Zmod{2N}$. If moreover $(1+t)R=Q$ for a Laurent polynomial $R=\sum_lr_lt^l$, then $\comm{H}{P_k}=\ii\kappa(\conj{z}-1)R_k$ with $R_k=\kappa a^3\sum_{j\in\Zmod{N}}z^j\sum_lr_lB_{2j+l}$.'''
 lean = "CftAnyons.lie_current_eq_flux"
