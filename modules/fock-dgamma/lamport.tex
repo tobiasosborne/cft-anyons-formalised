@@ -1,0 +1,112 @@
+\modulehead{fock-dgamma}{One-body second quantisation: hopping on ordered occupations, adjoints, conjugation and the intertwining bound}
+\begin{statement}
+Let $E,F$ be finite-dimensional complex inner product spaces and $p\in\NN$.
+\begin{description}
+\item[hop] Let $j,k\in\upto{n}$ be sites and $J\in\Sub{p}{\upto{n}}$, and let $\sv{J}\in\Ext{p}{\Cn{n}}$ be the wedge of the $\sv{i}$, $i\in J$, in increasing order. Then $\dG{p}{\sv{k}\adj{\sv{j}}}\sv{J}=0$ if $j\notin J$; $=\sv{J}$ if $j=k\in J$; $=0$ if $j\in J$, $k\in J$, $k\ne j$; and $=(-1)^m\sv{(J\setminus\{j\})\cup\{k\}}$ if $j\in J$, $k\notin J$, where $m$ is the number of elements of $J$ strictly between $j$ and $k$. In particular a hop to an adjacent empty site ($k=j\pm1$) carries no sign, and $\dG{p}{\sv{j}\adj{\sv{j}}}$ is the occupation number of site $j$.
+\item[adjoint] For a linear map $h$ on $E$, $\adj{\dG{p}{h}}=\dG{p}{\adj{h}}$. Hence $\dG{p}{h}$ is self-adjoint if $h$ is.
+\item[intertwine] If $S\colon E\to F$ and linear maps $x$ on $E$, $y$ on $F$ satisfy $Sx=yS$, then $\Extm{p}{S}\,\dG{p}{x}=\dG{p}{y}\,\Extm{p}{S}$. In particular $\Extm{p}{u}\,\dG{p}{x}\,\adj{\Extm{p}{u}}=\dG{p}{ux\adj{u}}$ for unitary $u\colon E\to F$.
+\item[exp\_dgamma] For a linear map $h$ on $E$ and $t\in\CC$, $\ee^{t\,\dG{p}{h}}=\Extm{p}{\ee^{th}}$.
+\item[commutator\_bound] Let $S\colon E\to F$ be a contraction and $h_N$, $h_M$ linear maps on $E$ and $F$. Put $D=h_MS-Sh_N$. Then $\norm{\dG{p}{h_M}\Extm{p}{S}-\Extm{p}{S}\dG{p}{h_N}}\le p\norm{D}$.
+\item[time\_bound] If moreover $h_N$ and $h_M$ are self-adjoint, then for every real $t$, $\norm{\ee^{-\ii t\dG{p}{h_M}}\Extm{p}{S}-\Extm{p}{S}\ee^{-\ii t\dG{p}{h_N}}}\le\abs{t}\,p\norm{D}$.
+\end{description}
+\end{statement}
+\begin{proof}
+Throughout, a \emph{product} in $\Ext{p}{E}$ is an element $x_0\wedge\cdots\wedge x_{p-1}$ with $x_i\in E$. Products span $\Ext{p}{E}$, so two linear maps that agree on products are equal, and the product is multilinear and alternating in $(x_0,\dots,x_{p-1})$.
+
+\step{1}{1} (hop) The first output holds.
+\step{2}{1} Let $J=\{j_0<\dots<j_{p-1}\}$. Then $\dG{p}{\sv{k}\adj{\sv{j}}}\sv{J}=\sum_{i\in\upto{p}}\kron{j}{j_i}\,\sv{j_0}\wedge\cdots\wedge\sv{k}\wedge\cdots\wedge\sv{j_{p-1}}$ with $\sv{k}$ in place $i$.
+\pf \dref{dgamma}, since $\sv{k}\adj{\sv{j}}$ maps $\sv{j_i}$ to $\ip{\sv{j}}{\sv{j_i}}\sv{k}=\kron{j}{j_i}\sv{k}$.
+\step{2}{2} If $j\notin J$ the value is $0$. This includes $p=0$.
+\pf All terms in $\langle2\rangle1$ vanish.
+\step{2}{3} If $j\in J$, say $j=j_i$, the value is $\sv{j_0}\wedge\cdots\wedge\sv{k}\wedge\cdots\wedge\sv{j_{p-1}}$ with $\sv{k}$ in place $i$.
+\pf The $j_i$ are distinct, so exactly one term of $\langle2\rangle1$ survives.
+\step{2}{4} If $j=k\in J$ the value is $\sv{J}$. If $j,k\in J$ and $k\ne j$ the value is $0$.
+\pf In the first case $\langle2\rangle3$ is $\sv{J}$. In the second, $k=j_{i'}$ for some $i'\ne i$, so $\sv{k}$ occurs in the places $i$ and $i'$ and the alternating product vanishes.
+\step{2}{5} If $j\in J$ and $k\notin J$ the value is $(-1)^m\sv{(J\setminus\{j\})\cup\{k\}}$.
+\pf Let $j=j_i$. The $m$ elements of $J$ strictly between $j$ and $k$ are $j_{i+1},\dots,j_{i+m}$ if $k>j$, and $j_{i-m},\dots,j_{i-1}$ if $k<j$. Exchange $\sv{k}$ in $\langle2\rangle3$ successively with these $m$ neighbours. Each exchange changes the sign. Afterwards the sites are in increasing order and form the set $(J\setminus\{j\})\cup\{k\}$, which has $p$ elements.
+\step{2}{6} If $k=j\pm1$, $j\in J$ and $k\notin J$, the sign is $+1$. Also $\dG{p}{\sv{j}\adj{\sv{j}}}\sv{J}$ is $\sv{J}$ if $j\in J$ and $0$ if $j\notin J$.
+\pf No integer lies strictly between $j$ and $j\pm1$, so $m=0$ in $\langle2\rangle5$. The second claim is $\langle2\rangle4$ and $\langle2\rangle2$ with $k=j$.
+\qedstep{2} \pf $\langle2\rangle2$, $\langle2\rangle4$, $\langle2\rangle5$ and $\langle2\rangle6$.
+
+\step{1}{2} Let $r\in\NN$. For $v\in E$ let $C_v\colon\Ext{r}{E}\to\Ext{r+1}{E}$ be the linear map $C_v\omega=v\wedge\omega$ and let $A_v=\adj{C_v}$, for the inner products of \dref{exterior-inner}. Then for all $x_0,\dots,x_r\in E$,
+$$A_v(x_0\wedge\cdots\wedge x_r)=\sum_{i=0}^{r}(-1)^i\ip{v}{x_i}\,x^{(i)},$$
+where $x^{(i)}\in\Ext{r}{E}$ is the product of the $x_l$, $l\ne i$, in increasing order of $l$.
+\pf Let $y_1,\dots,y_r\in E$. By definition of the adjoint and \mref{exterior-inner.inner_wedge}, $$\ip{y_1\wedge\cdots\wedge y_r}{A_v(x_0\wedge\cdots\wedge x_r)}=\ip{v\wedge y_1\wedge\cdots\wedge y_r}{x_0\wedge\cdots\wedge x_r},$$ which is the determinant of the $(r+1)\times(r+1)$ matrix with row $0$ equal to $(\ip{v}{x_l})_l$ and row $s$ equal to $(\ip{y_s}{x_l})_l$ for $1\le s\le r$. Expand along row $0$. The complementary minor of column $i$ is $\det(\ip{y_s}{x_l})_{s,\,l\ne i}=\ip{y_1\wedge\cdots\wedge y_r}{x^{(i)}}$, again by \mref{exterior-inner.inner_wedge}. So both sides of the claim have the same inner product with every product of $\Ext{r}{E}$, and products span. For $r=0$ the claim reads $A_vx_0=\ip{v}{x_0}$.
+
+\step{1}{3} Let $r\in\NN$, let $S,D\colon E\to F$ be linear, and let $(e_k)_k$ be an orthonormal basis of $E$. Put $K_{S,D}=\sum_kC_{De_k}\,\Extm{r}{S}\,A_{e_k}\colon\Ext{r+1}{E}\to\Ext{r+1}{F}$, with $C_{De_k}$ formed in $F$ and $A_{e_k}$ in $E$. Then for all $x_0,\dots,x_r\in E$,
+$$K_{S,D}(x_0\wedge\cdots\wedge x_r)=\sum_{i=0}^{r}Sx_0\wedge\cdots\wedge Dx_i\wedge\cdots\wedge Sx_r\qquad(Dx_i\text{ in place }i).$$
+\pf By $\langle1\rangle2$ and \dref{second-quantisation} the left side is $\sum_i(-1)^i\sum_k\ip{e_k}{x_i}\,De_k\wedge\Extm{r}{S}x^{(i)}$. As $\sum_k\ip{e_k}{x_i}e_k=x_i$, this is $\sum_i(-1)^iDx_i\wedge\Extm{r}{S}x^{(i)}$, and $\Extm{r}{S}x^{(i)}$ is the product of the $Sx_l$, $l\ne i$, in increasing order of $l$. Moving $Dx_i$ to place $i$ takes $i$ exchanges of neighbours and gives the factor $(-1)^i$, which cancels the sign.
+
+\step{1}{4} Let $r\in\NN$, $h$ a linear map on $E$ and $(e_k)_k$ an orthonormal basis of $E$. Then $\dG{r+1}{h}=\sum_kC_{he_k}A_{e_k}$ and $\sum_kC_{e_k}A_{e_k}=(r+1)\,\one$ on $\Ext{r+1}{E}$.
+\pf Take $F=E$ and $S=\one$ in $\langle1\rangle3$, where $\Extm{r}{\one}=\one$ by \dref{second-quantisation}. For $D=h$ the right side is $\dG{r+1}{h}(x_0\wedge\cdots\wedge x_r)$ by \dref{dgamma}. For $D=\one$ it is a sum of $r+1$ terms equal to $x_0\wedge\cdots\wedge x_r$. Products span.
+
+\step{1}{5} Let $r\in\NN$, $\omega\in\Ext{r+1}{E}$ and $(e_k)_k$ an orthonormal basis of $E$. Then $\sum_k\norm{A_{e_k}\omega}^2=(r+1)\norm{\omega}^2$.
+\pf $\sum_k\norm{A_{e_k}\omega}^2=\sum_k\ip{\omega}{C_{e_k}A_{e_k}\omega}$ since $A_{e_k}=\adj{C_{e_k}}$. Apply the second formula of $\langle1\rangle4$.
+
+\step{1}{6} (adjoint) For every linear map $h$ on $E$ and $p\in\NN$, $\adj{\dG{p}{h}}=\dG{p}{\adj{h}}$. If $\adj{h}=h$ then $\adj{\dG{p}{h}}=\dG{p}{h}$.
+\step{2}{1} The case $p=0$.
+\pf $\dG{0}{h}=0=\dG{0}{\adj{h}}$ by \dref{dgamma}.
+\step{2}{2} The case $p=r+1$ with $r\in\NN$.
+\pf Let $(e_k)_k$ be an orthonormal basis of $E$. Taking adjoints in $\langle1\rangle4$ gives $\adj{\dG{p}{h}}=\sum_kC_{e_k}A_{he_k}$. By $\langle1\rangle2$ and $\ip{he_k}{x_i}=\ip{e_k}{\adj{h}x_i}$, this map sends $x_0\wedge\cdots\wedge x_r$ to $\sum_i(-1)^i\sum_k\ip{e_k}{\adj{h}x_i}\,e_k\wedge x^{(i)}=\sum_i(-1)^i\,\adj{h}x_i\wedge x^{(i)}$. Moving $\adj{h}x_i$ to place $i$ by $i$ exchanges of neighbours cancels $(-1)^i$, and the result is $\dG{p}{\adj{h}}(x_0\wedge\cdots\wedge x_r)$ by \dref{dgamma}. Products span.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$. The last claim follows by inserting $\adj{h}=h$.
+
+\step{1}{7} (intertwine) Let $S\colon E\to F$, $x$ on $E$ and $y$ on $F$ be linear with $Sx=yS$. Then $\Extm{p}{S}\,\dG{p}{x}=\dG{p}{y}\,\Extm{p}{S}$ for every $p\in\NN$. If $u\colon E\to F$ is unitary, then $\Extm{p}{u}\,\dG{p}{x}\,\adj{\Extm{p}{u}}=\dG{p}{ux\adj{u}}$.
+\step{2}{1} The first claim.
+\pf By \dref{dgamma} and \dref{second-quantisation} the left side maps $z_0\wedge\cdots\wedge z_{p-1}$, $z_i\in E$, to $\sum_iSz_0\wedge\cdots\wedge Sxz_i\wedge\cdots\wedge Sz_{p-1}$ and the right side maps it to $\sum_iSz_0\wedge\cdots\wedge ySz_i\wedge\cdots\wedge Sz_{p-1}$. These agree as $Sx=yS$. Products span. For $p=0$ both sides are $0$.
+\step{2}{2} If $u$ is unitary then $\Extm{p}{u}\,\adj{\Extm{p}{u}}=\one$.
+\pf $\adj{\Extm{p}{u}}=\Extm{p}{\adj{u}}$ by \mref{fock-functor.adjoint}, and $\Extm{p}{u}\Extm{p}{\adj{u}}=\Extm{p}{u\adj{u}}=\Extm{p}{\one}$ by \mref{fock-minors.comp}, which is $\one$ by \dref{second-quantisation}.
+\qedstep{2} \pf Let $y=ux\adj{u}$. Then $yu=ux$ because $\adj{u}u=\one$. Apply $\langle2\rangle1$ with $S=u$, multiply on the right by $\adj{\Extm{p}{u}}$ and use $\langle2\rangle2$.
+
+\step{1}{8} Let $X$ be a linear map on a finite-dimensional complex inner product space. Then $t\mapsto\ee^{tX}$ is differentiable on $\CC$ with derivative $X\ee^{tX}=\ee^{tX}X$, $\ee^{0}=\one$, $\ee^{-tX}\ee^{tX}=\one$ for $t\in\CC$, and $\adj{(\ee^{X})}=\ee^{\adj{X}}$.
+\pf The series $\ee^{tX}=\sum_{m\ge0}t^mX^m/m!$ converges absolutely in operator norm, uniformly for $t$ in bounded sets, and so does the series of derivatives. Termwise differentiation gives the derivative. So $\ee^{-tX}\ee^{tX}$ has derivative $-\ee^{-tX}X\ee^{tX}+\ee^{-tX}X\ee^{tX}=0$ and is constant, equal to its value $\one$ at $t=0$. The adjoint is isometric, conjugate linear and reverses products, so it may be taken termwise.
+
+\step{1}{9} (exp\_dgamma) For a linear map $h$ on $E$, $t\in\CC$ and $p\in\NN$, $\ee^{t\,\dG{p}{h}}=\Extm{p}{\ee^{th}}$.
+\step{2}{1} Let $x_0,\dots,x_{p-1}\in E$ and $w(t)=\ee^{th}x_0\wedge\cdots\wedge\ee^{th}x_{p-1}$. Then $w\colon\CC\to\Ext{p}{E}$ is differentiable and $w'(t)=\dG{p}{h}w(t)$.
+\pf The product $(z_0,\dots,z_{p-1})\mapsto z_0\wedge\cdots\wedge z_{p-1}$ is multilinear on a finite-dimensional space, hence continuous, so the product rule applies. With $\langle1\rangle8$ it gives $w'(t)=\sum_i\ee^{th}x_0\wedge\cdots\wedge h\ee^{th}x_i\wedge\cdots\wedge\ee^{th}x_{p-1}$, which is $\dG{p}{h}w(t)$ by \dref{dgamma}. For $p=0$, $w$ is constant and $\dG{0}{h}=0$.
+\step{2}{2} $\ee^{-t\,\dG{p}{h}}w(t)=w(0)$ for all $t\in\CC$.
+\pf By $\langle1\rangle8$ with $X=\dG{p}{h}$ and $\langle2\rangle1$ the left side has derivative $$-\ee^{-t\,\dG{p}{h}}\dG{p}{h}w(t)+\ee^{-t\,\dG{p}{h}}\dG{p}{h}w(t)=0$$ on $\CC$. So it is constant, and its value at $t=0$ is $w(0)$.
+\step{2}{3} $\Extm{p}{\ee^{th}}(x_0\wedge\cdots\wedge x_{p-1})=\ee^{t\,\dG{p}{h}}(x_0\wedge\cdots\wedge x_{p-1})$.
+\pf The left side is $w(t)$ by \dref{second-quantisation}, and $w(0)=x_0\wedge\cdots\wedge x_{p-1}$. Multiply $\langle2\rangle2$ by $\ee^{t\,\dG{p}{h}}$, which is the inverse of $\ee^{-t\,\dG{p}{h}}$ by $\langle1\rangle8$.
+\qedstep{2} \pf $\langle2\rangle3$, since products span.
+
+\step{1}{10} Let $r\in\NN$, let $D\colon E\to F$ be linear, $(e_k)_k$ an orthonormal basis of $E$ and $\zeta\in\Ext{r+1}{F}$. Then $\sum_k\norm{A_{De_k}\zeta}^2\le(r+1)\norm{D}^2\norm{\zeta}^2$, with $A_{De_k}$ formed in $F$.
+\step{2}{1} Let $(f_l)_l$ be an orthonormal basis of $F$ and $(g_s)_s$ one of $\Ext{r}{F}$. Put $u_s=\sum_l\ip{f_l\wedge g_s}{\zeta}f_l\in F$. Then $\ip{g_s}{A_v\zeta}=\ip{v}{u_s}$ for all $v\in F$ and all $s$.
+\pf $\ip{g_s}{A_v\zeta}=\ip{v\wedge g_s}{\zeta}$ by definition of $A_v$. Insert $v=\sum_l\ip{f_l}{v}f_l$. The inner product is conjugate linear in the first slot, so the value is $\sum_l\ip{v}{f_l}\ip{f_l\wedge g_s}{\zeta}=\ip{v}{u_s}$.
+\step{2}{2} $\sum_k\norm{A_{De_k}\zeta}^2=\sum_s\norm{\adj{D}u_s}^2\le\norm{D}^2\sum_s\norm{u_s}^2$.
+\pf By Parseval in $\Ext{r}{F}$ and $\langle2\rangle1$ the left side is $\sum_k\sum_s\abs{\ip{De_k}{u_s}}^2=\sum_s\sum_k\abs{\ip{e_k}{\adj{D}u_s}}^2$, which is $\sum_s\norm{\adj{D}u_s}^2$ by Parseval in $E$. Use $\norm{\adj{D}}=\norm{D}$.
+\step{2}{3} $\sum_s\norm{u_s}^2=(r+1)\norm{\zeta}^2$.
+\pf By Parseval in $F$ and $\langle2\rangle1$ with $v=f_l$, $\sum_s\norm{u_s}^2=\sum_s\sum_l\abs{\ip{f_l}{u_s}}^2=\sum_l\sum_s\abs{\ip{g_s}{A_{f_l}\zeta}}^2=\sum_l\norm{A_{f_l}\zeta}^2$. Apply $\langle1\rangle5$ in $F$.
+\qedstep{2} \pf $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{11} Let $r\in\NN$, let $S\colon E\to F$ be a contraction and $D\colon E\to F$ linear. Then $\norm{K_{S,D}}\le(r+1)\norm{D}$ for the map $K_{S,D}$ of $\langle1\rangle3$.
+\step{2}{1} $\norm{\Extm{r}{S}}\le1$.
+\pf $\norm{\Extm{r}{S}}\le\norm{S}^r\le1$ by \mref{fock-functor.norm_le} and $\norm{S}\le1$ (\dref{contraction}).
+\step{2}{2} For $\omega\in\Ext{r+1}{E}$ and $\zeta\in\Ext{r+1}{F}$, $\abs{\ip{\zeta}{K_{S,D}\omega}}\le\sum_k\norm{A_{De_k}\zeta}\,\norm{A_{e_k}\omega}$.
+\pf $\ip{\zeta}{K_{S,D}\omega}=\sum_k\ip{A_{De_k}\zeta}{\Extm{r}{S}A_{e_k}\omega}$ since $A_{De_k}=\adj{C_{De_k}}$. Apply the Cauchy--Schwarz inequality and $\langle2\rangle1$ to each term.
+\step{2}{3} $\abs{\ip{\zeta}{K_{S,D}\omega}}\le(r+1)\norm{D}\norm{\zeta}\norm{\omega}$.
+\pf By the Cauchy--Schwarz inequality for sums the right side of $\langle2\rangle2$ is at most $$\Big(\sum_k\norm{A_{De_k}\zeta}^2\Big)^{1/2}\Big(\sum_k\norm{A_{e_k}\omega}^2\Big)^{1/2}.$$ The first factor is at most $(r+1)^{1/2}\norm{D}\norm{\zeta}$ by $\langle1\rangle10$ and the second is $(r+1)^{1/2}\norm{\omega}$ by $\langle1\rangle5$.
+\qedstep{2} \pf Take $\zeta=K_{S,D}\omega$ in $\langle2\rangle3$. Then $\norm{K_{S,D}\omega}\le(r+1)\norm{D}\norm{\omega}$ for every $\omega$.
+
+\step{1}{12} (commutator\_bound) Let $S\colon E\to F$ be a contraction, $h_N$ and $h_M$ linear maps on $E$ and $F$, and $D=h_MS-Sh_N$. Then $\norm{\dG{p}{h_M}\Extm{p}{S}-\Extm{p}{S}\dG{p}{h_N}}\le p\norm{D}$ for every $p\in\NN$.
+\step{2}{1} The case $p=0$.
+\pf $\dG{0}{h_M}=0$ and $\dG{0}{h_N}=0$ by \dref{dgamma}, so both sides are $0$.
+\step{2}{2} If $p=r+1$ with $r\in\NN$, then $\dG{p}{h_M}\Extm{p}{S}-\Extm{p}{S}\dG{p}{h_N}=K_{S,D}$.
+\pf By \dref{dgamma} and \dref{second-quantisation} the left side maps $x_0\wedge\cdots\wedge x_r$ to $$\sum_iSx_0\wedge\cdots\wedge h_MSx_i\wedge\cdots\wedge Sx_r-\sum_iSx_0\wedge\cdots\wedge Sh_Nx_i\wedge\cdots\wedge Sx_r.$$ The product is linear in place $i$, so this is $\sum_iSx_0\wedge\cdots\wedge Dx_i\wedge\cdots\wedge Sx_r$, which is the value of $K_{S,D}$ by $\langle1\rangle3$. Products span.
+\qedstep{2} \pf $\langle2\rangle1$, and $\langle2\rangle2$ with $\langle1\rangle11$.
+
+\step{1}{13} (time\_bound) If moreover $\adj{h_N}=h_N$ and $\adj{h_M}=h_M$, then for every $t\in\RR$, $\norm{\ee^{-\ii t\dG{p}{h_M}}\Extm{p}{S}-\Extm{p}{S}\ee^{-\ii t\dG{p}{h_N}}}\le\abs{t}\,p\norm{D}$.
+\step{2}{1} Let $X=\dG{p}{h_N}$, $Y=\dG{p}{h_M}$ and $W=\Extm{p}{S}$. For every $\tau\in\RR$, $\norm{\ee^{\ii\tau X}}\le1$ and $\norm{\ee^{\ii\tau Y}}\le1$.
+\pf $\adj{X}=X$ and $\adj{Y}=Y$ by $\langle1\rangle6$. By $\langle1\rangle8$, $\adj{(\ee^{\ii\tau X})}\ee^{\ii\tau X}=\ee^{-\ii\tau X}\ee^{\ii\tau X}=\one$, so $\norm{\ee^{\ii\tau X}\omega}=\norm{\omega}$ for every $\omega$. The same computation with $Y$ in place of $X$ gives the second bound.
+\step{2}{2} Let $G(\tau)=\ee^{\ii\tau Y}W\ee^{-\ii\tau X}$ for $\tau\in\RR$. Then $G$ is continuously differentiable, $G'(\tau)=\ii\,\ee^{\ii\tau Y}(YW-WX)\ee^{-\ii\tau X}$ and $\norm{G'(\tau)}\le p\norm{D}$.
+\pf The derivative follows from the product rule and $\langle1\rangle8$. The bound follows from $\langle2\rangle1$ and $\langle1\rangle12$.
+\step{2}{3} $\norm{G(0)-G(t)}\le\abs{t}\,p\norm{D}$ for every $t\in\RR$.
+\pf $G(t)-G(0)=\int_0^tG'(\tau)\,d\tau$ and $\langle2\rangle2$. The sign of $t$ does not matter.
+\step{2}{4} $\ee^{-\ii tY}W-W\ee^{-\ii tX}=\ee^{-\ii tY}\big(G(0)-G(t)\big)$.
+\pf $G(0)=W$, and $\ee^{-\ii tY}G(t)=W\ee^{-\ii tX}$ because $\ee^{-\ii tY}\ee^{\ii tY}=\one$ by $\langle1\rangle8$.
+\qedstep{2} \pf $\langle2\rangle4$, $\langle2\rangle1$ with $\tau=-t$, and $\langle2\rangle3$.
+
+\qedstep{1} \pf The six outputs are $\langle1\rangle1$, $\langle1\rangle6$, $\langle1\rangle7$, $\langle1\rangle9$, $\langle1\rangle12$ and $\langle1\rangle13$.
+\end{proof}
+\begin{remark}
+W11 proves the commutator bound by restricting $\sum_iS^{\otimes i}\otimes D\otimes S^{\otimes(p-1-i)}$ to $\Ext{p}{E}$ inside the tensor power. The proof here stays in $\Ext{p}{E}$ and needs no inner product on tensor powers. It uses only $\norm{S}\le1$, not that $S$ is an isometry. For Lean: $\langle1\rangle2$ is \texttt{Matrix.det\_succ\_row\_zero}, $\langle1\rangle8$ is \texttt{hasDerivAt\_exp\_smul\_const} and \texttt{NormedSpace.star\_exp}, $\langle1\rangle9$ uses \texttt{HasFDerivAt.multilinear\_comp} and \texttt{is\_const\_of\_deriv\_eq\_zero}, Parseval is \texttt{OrthonormalBasis.sum\_sq\_norm\_inner\_right}, and $\langle2\rangle3$ of $\langle1\rangle13$ is \texttt{Convex.norm\_image\_sub\_le\_of\_norm\_deriv\_le}.
+\end{remark}

@@ -1,0 +1,58 @@
+Let $E$ be a finite-dimensional complex inner product space and $p\in\NN$. For
+$x,y\colon\upto{p}\to E$ write $\wedge x=x_0\wedge\cdots\wedge x_{p-1}\in\Ext{p}{E}$ and
+$G(x,y)=\det(\ip{x_r}{y_s})_{r,s\in\upto{p}}$. We construct an inner product on $\Ext{p}{E}$ with
+$\ip{\wedge x}{\wedge y}=G(x,y)$, show that it is the only sesquilinear form with this property, and
+deduce that wedge bases of orthonormal bases are orthonormal.
+
+\emph{A determinant.} Let $(a_i)_{i\in I}$ be an orthonormal family in $E$ indexed by a linearly
+ordered set, let $J,K\in\Sub{p}{I}$, and list them increasingly as $j_0<\dots<j_{p-1}$ and
+$k_0<\dots<k_{p-1}$. Then
+\begin{equation*}
+G\big((a_{j_r})_r,(a_{k_s})_s\big)=\kron{J}{K}. \tag{1}
+\end{equation*}
+Indeed the matrix has entries $\ip{a_{j_r}}{a_{k_s}}$, equal to $1$ if $j_r=k_s$ and to $0$ otherwise. If
+$J=K$ then $j_r=k_s$ exactly when $r=s$, so the matrix is the identity and its determinant is $1$. If
+$J\ne K$, both sets have $p$ elements, so some $j_r$ is not in $K$, the $r$-th row vanishes, and the
+determinant is $0$. For $p=0$ the matrix is empty and the determinant is $1$.
+
+\emph{The form.} Let $\beta=(\beta_i)_{i\in\upto{d}}$ be an orthonormal basis of $E$, $d=\dim E$. The wedge
+basis $(\wb{\beta}{J})_{J\in\Sub{p}{\upto{d}}}$ is a basis of $\Ext{p}{E}$ \dref{wedge-basis}. Let
+$\gamma_J(u)$ be the coordinates of $u$ in it and put
+$$B(u,v)=\sum_{J\in\Sub{p}{\upto{d}}}\conj{\gamma_J(u)}\,\gamma_J(v) .$$
+This is conjugate linear in $u$, linear in $v$, Hermitian, and $B(u,u)=\sum_J\abs{\gamma_J(u)}^2$ is
+nonnegative and vanishes only for $u=0$. So $B$ is an inner product. On basis vectors
+$B(\wb{\beta}{J},\wb{\beta}{K})=\kron{J}{K}$, which by (1) equals $G(\beta\circ j,\beta\circ k)$, where
+$\beta\circ j=(\beta_{j_0},\dots,\beta_{j_{p-1}})$, so $\wb{\beta}{J}=\wedge(\beta\circ j)$.
+
+\emph{The Gram formula.} Fix $x\colon\upto{p}\to E$. The function $y\mapsto G(x,y)$ is multilinear and
+alternating in $y$: column $s$ of the matrix depends linearly on $y_s$, and the determinant vanishes when
+two columns agree. By the universal property of the exterior power \dref{exterior-power} it is
+$y\mapsto g(\wedge y)$ for a linear functional $g$ on $\Ext{p}{E}$. Suppose that
+$B(\wedge x,\wb{\beta}{K})=G(x,\beta\circ k)$ for every $K$. Then the linear functionals $g$ and
+$v\mapsto B(\wedge x,v)$ agree on the wedge basis, hence everywhere, and so
+\begin{equation*}
+B(\wedge x,\wedge y)=G(x,y)\qquad\text{for all }y. \tag{2}
+\end{equation*}
+We apply this twice. For $x=\beta\circ j$ the hypothesis is the formula on basis vectors above, so (2)
+gives $B(\wb{\beta}{J},\wedge y)=G(\beta\circ j,y)$ for all $J$ and $y$. Now let $x$ be arbitrary. By
+Hermitian symmetry,
+$$B(\wedge x,\wb{\beta}{K})=\conj{B(\wb{\beta}{K},\wedge x)}=\conj{G(\beta\circ k,x)}
+=\det\big(\ip{x_s}{\beta_{k_r}}\big)_{r,s}=G(x,\beta\circ k),$$
+where conjugation passes through the determinant because the determinant is a polynomial with integer
+coefficients in the entries, $\conj{\ip{\beta_{k_r}}{x_s}}=\ip{x_s}{\beta_{k_r}}$, and the last equality
+is invariance of the determinant under transposition. So the hypothesis of (2) holds for every $x$, and
+(2) is the Gram formula for all $x$ and $y$. For $p=0$ the products are empty, $\wedge x=\wedge y=1$ in
+$\Ext{0}{E}=\CC$, the matrix is empty, and $\ip{1}{1}=1$.
+
+\emph{Uniqueness.} Let $B'$ be a form on $\Ext{p}{E}$, conjugate linear in the first slot and linear in the
+second, with $B'(\wedge x,\wedge y)=G(x,y)$. For fixed $x$ the linear functionals $B'(\wedge x,\cdot)$ and
+$B(\wedge x,\cdot)$ agree on products, and the products span $\Ext{p}{E}$, so they are equal. For fixed $v$
+the set of $u$ with $B'(u,v)=B(u,v)$ is a subspace, since both forms are additive in $u$ and take a
+factor $\conj{z}$ under $u\mapsto zu$. It contains all products, so it is all of $\Ext{p}{E}$. Hence
+$B'=B$. In particular the inner product does not depend on the choice of $\beta$.
+
+\emph{Orthonormal wedge bases.} Let $b=(b_i)_{i\in I}$ be an orthonormal basis of $E$ indexed by a finite
+linearly ordered set. The family $(\wb{b}{J})_{J\in\Sub{p}{I}}$ is a basis of $\Ext{p}{E}$
+\dref{wedge-basis}, and by the Gram formula and (1)
+$$\ip{\wb{b}{J}}{\wb{b}{K}}=G\big((b_{j_r})_r,(b_{k_s})_s\big)=\kron{J}{K} .$$
+So it is an orthonormal basis. \qed

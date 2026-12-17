@@ -1,0 +1,60 @@
+Let $E$ and $F$ be finite-dimensional complex inner product spaces and $p\in\NN$. The exterior powers
+carry the inner products of \dref{exterior-inner}, so $\ip{\wedge x}{\wedge y}=\det(\ip{x_r}{y_s})_{r,s}$
+for tuples $x,y$ \mref{exterior-inner.inner_wedge}, where $\wedge x=x_0\wedge\cdots\wedge x_{p-1}$. By
+\dref{second-quantisation}, $\Extm{p}{S}(\wedge x)=\wedge(Sx)$ with $Sx=(Sx_0,\dots,Sx_{p-1})$. The
+products span the exterior power.
+
+\emph{Extension from products.} Let $V,W$ be exterior powers of $E$ or $F$, and let $P,Q\colon
+V\times W\to\CC$ be conjugate linear in the first slot and linear in the second. If they agree on pairs of
+products, they are equal. Indeed, for a fixed product $\wedge x$ the functionals $P(\wedge x,\cdot)$ and
+$Q(\wedge x,\cdot)$ agree on a spanning set, hence everywhere. For fixed $w$ the set of $v$ with
+$P(v,w)=Q(v,w)$ is a subspace, since both sides are additive and take a factor $\conj{z}$ under
+$v\mapsto zv$, and it contains all products. So it is $V$.
+
+\emph{Adjoints.} For $y\colon\upto{p}\to F$ and $x\colon\upto{p}\to E$,
+$$\ip{\Extm{p}{\adj{S}}(\wedge y)}{\wedge x}=\det\big(\ip{\adj{S}y_r}{x_s}\big)_{r,s}
+=\det\big(\ip{y_r}{Sx_s}\big)_{r,s}=\ip{\wedge y}{\Extm{p}{S}(\wedge x)} .$$
+Both sides are conjugate linear in the first and linear in the second argument, so
+$\ip{\Extm{p}{\adj{S}}v}{u}=\ip{v}{\Extm{p}{S}u}$ for all $v\in\Ext{p}{F}$ and $u\in\Ext{p}{E}$. This is the
+defining property of $\adj{(\Extm{p}{S})}$, and so $\Extm{p}{\adj{S}}=\adj{(\Extm{p}{S})}$.
+
+\emph{Minors.} Let $b$, $c$ be orthonormal bases of $E$, $F$ indexed by finite linearly ordered sets. In an
+orthonormal basis $(g_k)$ the coefficient of $g_l$ in $v$ is $\ip{g_l}{v}$. So the matrix
+$S_{k,i}=\ip{c_k}{Sb_i}$ of \dref{matrix-of-map} is the matrix of $S$ in the bases $b$ and $c$. By
+\mref{fock-minors.minor} over the ring $\CC$, the coefficient of $\wb{c}{T}$ in $\Extm{p}{S}\,\wb{b}{J}$ is
+$\minor{S}{T}{J}$. The wedge basis of $c$ is orthonormal \mref{exterior-inner.onb}, so this coefficient is
+$\ip{\wb{c}{T}}{\Extm{p}{S}\,\wb{b}{J}}$.
+
+\emph{Isometries.} If $S$ is an isometry then $\adj{S}S=\one$ \dref{isometry}, so
+$\ip{Sx}{Sy}=\ip{\adj{S}Sx}{y}=\ip{x}{y}$, and on products
+$$\ip{\Extm{p}{S}(\wedge x)}{\Extm{p}{S}(\wedge y)}=\det\big(\ip{Sx_r}{Sy_s}\big)_{r,s}
+=\det\big(\ip{x_r}{y_s}\big)_{r,s}=\ip{\wedge x}{\wedge y} .$$
+By extension from products, $\ip{\Extm{p}{S}u}{\Extm{p}{S}v}=\ip{u}{v}$ for all $u,v$, and $u=v$ gives
+$\norm{\Extm{p}{S}u}=\norm{u}$.
+
+\emph{Unitaries.} If $U$ is unitary then $\adj{U}U=\one_E$ and $U\adj{U}=\one_F$. By the previous paragraph
+$\Extm{p}{U}$ preserves norms. By \mref{fock-minors.comp} and \mref{fock-minors.id},
+$\Extm{p}{\adj{U}}\,\Extm{p}{U}=\Extm{p}{\adj{U}U}=\one$ and
+$\Extm{p}{U}\,\Extm{p}{\adj{U}}=\Extm{p}{U\adj{U}}=\one$. So $\Extm{p}{U}$ is bijective with inverse
+$\Extm{p}{\adj{U}}=\adj{(\Extm{p}{U})}$, that is, unitary.
+
+\emph{The norm bound.} Let $S\colon E\to F$ be linear, $\norm{S}$ its operator norm, and $A=\adj{S}S$.
+Then $\ip{Ax}{y}=\ip{Sx}{Sy}=\ip{x}{Ay}$. By the spectral theorem for self-adjoint operators on a
+finite-dimensional inner product space (not yet in the database; see the remark in the structured proof),
+$E$ has an orthonormal basis $(h_i)_{i\in\upto{n}}$ with $Ah_i=\lambda_ih_i$ and $\lambda_i$ real. Moreover
+$\lambda_i=\ip{h_i}{Ah_i}=\norm{Sh_i}^2\in[0,\norm{S}^2]$. For $J=\{i_0<\dots<i_{p-1}\}\subset\upto{n}$,
+multilinearity of the wedge product gives
+$$\Extm{p}{A}\,\wb{h}{J}=Ah_{i_0}\wedge\cdots\wedge Ah_{i_{p-1}}=\mu_J\,\wb{h}{J},\qquad
+\mu_J=\prod_{i\in J}\lambda_i\in[0,\norm{S}^{2p}] .$$
+By the adjoint rule and \mref{fock-minors.comp},
+$\adj{(\Extm{p}{S})}\,\Extm{p}{S}=\Extm{p}{\adj{S}}\,\Extm{p}{S}=\Extm{p}{A}$. The wedge basis
+$(\wb{h}{J})_J$ is orthonormal \mref{exterior-inner.onb}, so for $u=\sum_Ju_J\wb{h}{J}\in\Ext{p}{E}$,
+$$\norm{\Extm{p}{S}u}^2=\ip{u}{\Extm{p}{A}u}=\sum_J\mu_J\abs{u_J}^2
+\le\norm{S}^{2p}\sum_J\abs{u_J}^2=\norm{S}^{2p}\norm{u}^2 .$$
+Hence $\norm{\Extm{p}{S}u}\le\norm{S}^p\norm{u}$ for all $u$, and $\norm{\Extm{p}{S}}\le\norm{S}^p$.
+For $p=0$ the only $J$ is empty, with $\mu_\emptyset=1=\norm{S}^0$. In this case $\Ext{0}{E}=\CC$ is spanned
+by the empty product $1$, which has norm $1$ and satisfies $\Extm{0}{S}1=1$, so $\Extm{0}{S}=\one_\CC$ has
+norm exactly $1$. If $E=0$ or $F=0$ the argument applies unchanged. For $E=0$ the basis $h$ is empty, and
+for $p\ge1$ the sums are empty. For $F=0$ all $\lambda_i$ vanish and $\mu_J=0$ for $p\ge1$.
+
+\emph{Contractions.} If $\norm{S}\le1$ then $\norm{S}^p\le1$, so $\norm{\Extm{p}{S}}\le1$. \qed

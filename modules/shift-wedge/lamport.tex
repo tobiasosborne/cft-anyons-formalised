@@ -1,0 +1,40 @@
+\modulehead{shift-wedge}{The exterior power of the twisted shift moves ordered occupations and picks up the seam sign}
+\begin{statement}
+\begin{description}
+\item[wedge\_shift] Let $n\ge1$, $\gamma\in\CC$, $p\in\NN$ and $J\in\Sub{p}{\upto{n}}$, and write $\sv{J}$ for the wedge of the site vectors $\sv{j}$, $j\in J$, in increasing order. If $n-1\notin J$ then $\Extm{p}{\tsh{\gamma}}\sv{J}=\sv{J+1}$. If $n-1\in J$ then $\Extm{p}{\tsh{\gamma}}\sv{J}=(-1)^{p-1}\gamma\,\sv{J'}$ with $J'=\{0\}\cup\big((J\setminus\{n-1\})+1\big)$. In particular for $p=n$, $\Extm{n}{\tsh{\gamma}}$ is multiplication by $(-1)^{n-1}\gamma$.
+\item[wedge\_eigen] Let $n\ge1$, $j$ real, $\gamma=\ee^{-2\pi\ii j}$ and $q_0,\dots,q_{p-1}\in j+\ZZ$. Then $\Extm{p}{\tsh{\gamma}}\big(\pw{n}{q_0}\wedge\cdots\wedge\pw{n}{q_{p-1}}\big)=\ee^{-2\pi\ii\sum_iq_i/n}\,\pw{n}{q_0}\wedge\cdots\wedge\pw{n}{q_{p-1}}$.
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} Let $n\ge1$, $\gamma\in\CC$, $p\in\NN$ and $J=\{j_0<\dots<j_{p-1}\}\in\Sub{p}{\upto{n}}$. Then $\Extm{p}{\tsh{\gamma}}\sv{J}=\tsh{\gamma}\sv{j_0}\wedge\cdots\wedge\tsh{\gamma}\sv{j_{p-1}}$.
+\pf $\sv{J}=\sv{j_0}\wedge\cdots\wedge\sv{j_{p-1}}$ (\dref{wedge-basis}). Apply \dref{second-quantisation}. For $p=0$ both sides are $1\in\CC=\Ext{0}{\Cn{n}}$.
+
+\step{1}{2} If $n-1\notin J$ then $J+1\in\Sub{p}{\upto{n}}$ and $\Extm{p}{\tsh{\gamma}}\sv{J}=\sv{J+1}$.
+\pf Every $j_i$ is less than $n-1$, so $j_i+1\in\upto{n}$ and $\tsh{\gamma}\sv{j_i}=\sv{j_i+1}$ by \dref{twisted-shift}. The numbers $j_0+1<\dots<j_{p-1}+1$ list $J+1$ in increasing order. So the right side of $\langle1\rangle1$ is $\sv{J+1}$. The case $p=0$, $J=\emptyset$ is included and reads $1=1$.
+
+\step{1}{3} If $n-1\in J$ then $J'\in\Sub{p}{\upto{n}}$ and $\Extm{p}{\tsh{\gamma}}\sv{J}=(-1)^{p-1}\gamma\,\sv{J'}$.
+\step{2}{1} $p\ge1$, $j_{p-1}=n-1$, and $J'$ in increasing order is $0<j_0+1<\dots<j_{p-2}+1$. In particular $\card{J'}=p$ and $J'\subset\upto{n}$.
+\pf $J$ is not empty, and $n-1$ is the largest element of $\upto{n}$, so it is the last element $j_{p-1}$ of $J$. The other elements satisfy $0\le j_0<\dots<j_{p-2}<n-1$, so $0<j_0+1<\dots<j_{p-2}+1\le n-1$.
+\step{2}{2} $\Extm{p}{\tsh{\gamma}}\sv{J}=\gamma\,\sv{j_0+1}\wedge\cdots\wedge\sv{j_{p-2}+1}\wedge\sv{0}$.
+\pf $\langle1\rangle1$, $\langle2\rangle1$ and \dref{twisted-shift}, by which $\tsh{\gamma}\sv{j_i}=\sv{j_i+1}$ for $i<p-1$ and $\tsh{\gamma}\sv{n-1}=\gamma\sv{0}$. The factor $\gamma$ comes out because the exterior product is linear in each factor.
+\step{2}{3} $\sv{j_0+1}\wedge\cdots\wedge\sv{j_{p-2}+1}\wedge\sv{0}=(-1)^{p-1}\,\sv{0}\wedge\sv{j_0+1}\wedge\cdots\wedge\sv{j_{p-2}+1}$.
+\pf Move $\sv{0}$ to the front by $p-1$ exchanges of neighbours. Each changes the sign, because the exterior product is alternating. For $p=1$ there is nothing to move.
+\qedstep{2} \pf By $\langle2\rangle1$ the wedge on the right of $\langle2\rangle3$ is $\sv{J'}$. Insert it in $\langle2\rangle2$.
+
+\step{1}{4} For $p=n$, $\Extm{n}{\tsh{\gamma}}\omega=(-1)^{n-1}\gamma\,\omega$ for every $\omega\in\Ext{n}{\Cn{n}}$.
+\pf The only element of $\Sub{n}{\upto{n}}$ is $J=\upto{n}$, so $\sv{J}$ spans $\Ext{n}{\Cn{n}}$ by \dref{wedge-basis}. As $n\ge1$, $n-1\in J$, and $J'=\{0\}\cup\{1,\dots,n-1\}=J$. So $\langle1\rangle3$ gives the claim for $\omega=\sv{J}$, and it extends by linearity.
+
+\step{1}{5} (wedge\_shift) The first output holds.
+\pf $\langle1\rangle2$, $\langle1\rangle3$ and $\langle1\rangle4$.
+
+\step{1}{6} Let $j$ be real, $\gamma=\ee^{-2\pi\ii j}$ and $q\in j+\ZZ$. Then $\tsh{\gamma}\pw{n}{q}=\ee^{-2\pi\ii q/n}\pw{n}{q}$.
+\pf As $q-j\in\ZZ$, $\ee^{-2\pi\ii q}=\ee^{-2\pi\ii j}=\gamma$. Apply \mref{plane-waves.shift_eigen} to the label $q$.
+
+\step{1}{7} (wedge\_eigen) Let $j$ be real, $\gamma=\ee^{-2\pi\ii j}$, $p\in\NN$ and $q_0,\dots,q_{p-1}\in j+\ZZ$. Then $\Extm{p}{\tsh{\gamma}}\big(\pw{n}{q_0}\wedge\cdots\wedge\pw{n}{q_{p-1}}\big)=\ee^{-2\pi\ii\sum_iq_i/n}\,\pw{n}{q_0}\wedge\cdots\wedge\pw{n}{q_{p-1}}$.
+\pf By \dref{second-quantisation} and $\langle1\rangle6$ the left side is $\big(\ee^{-2\pi\ii q_0/n}\pw{n}{q_0}\big)\wedge\cdots\wedge\big(\ee^{-2\pi\ii q_{p-1}/n}\pw{n}{q_{p-1}}\big)$. The exterior product is linear in each factor, so the scalars come out, and their product is $\ee^{-2\pi\ii\sum_iq_i/n}$. For $p=0$ the sum is $0$ and both sides are $1$. Nothing is assumed about equal or congruent labels. If two labels are congruent modulo $n$, or if $p>n$, both sides are $0$.
+
+\qedstep{1} \pf $\langle1\rangle5$ and $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+In the labels of W11, $q_i\mapsto-q_i$, the eigenvalue reads $\ee^{2\pi\ii\sum_iq_i/n}$ for $\gamma=\ee^{2\pi\ii q_i}$ (\dref{plane-wave}). The identification of $\Extm{p}{\tsh{\gamma}}$ with the rotation of the punctured ring is not proved here.
+\end{remark}

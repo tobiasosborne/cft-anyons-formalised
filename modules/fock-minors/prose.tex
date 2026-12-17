@@ -1,0 +1,60 @@
+Let $R$ be a commutative ring. All modules are $R$-modules and all maps are $R$-linear. The exterior power
+$\Ext{p}{E}$, the map $\Extm{p}{S}$, wedge bases and minors are as in the definitions, with $\CC$ replaced
+by $R$. For a tuple $y\colon\upto{p}\to F$ write $\wedge y=y_0\wedge\cdots\wedge y_{p-1}$. For
+$J\in\Sub{p}{I}$ let $j_0<\dots<j_{p-1}$ be its increasing listing, and similarly $t_r$ for $T$ and $u_r$
+for $U$.
+
+\emph{Composition and identity.} By \dref{second-quantisation}, $\Extm{p}{S}(\wedge x)=\wedge(Sx)$. So
+$\Extm{p}{T}\,\Extm{p}{S}$ and $\Extm{p}{TS}$ agree on every product $\wedge x$, and $\Extm{p}{\one_E}$ and
+$\one_{\Ext{p}{E}}$ do as well. The products span $\Ext{p}{E}$, so the maps are equal. These are Mathlib's
+\texttt{exteriorPower.map\_comp} and \texttt{exteriorPower.map\_id}.
+
+\emph{Minors of the identity.} For $T,J\in\Sub{p}{I}$ the matrix of $\minor{\one}{T}{J}$ has entry $1$ at
+$(r,s)$ if $t_r=j_s$ and $0$ otherwise. If $T=J$, then $t_r=j_s$ exactly when $r=s$, and the determinant of
+the identity matrix of size $p$ is $1$, also when $p=0$. If $T\ne J$, both sets have $p$ elements, so some
+$t_r$ is not in $J$, row $r$ vanishes, and the determinant is $0$. So $\minor{\one}{T}{J}=\kron{T}{J}$.
+
+\emph{The matrix of $\Extm{p}{S}$.} Let $c$ be a basis of $F$ indexed by a finite linearly ordered set $K$,
+with coordinate functionals $c'_k$, and let $T\in\Sub{p}{K}$. The map
+$y\mapsto\det(c'_{t_r}(y_s))_{r,s\in\upto{p}}$ on $F^{\upto{p}}$ is multilinear, since the determinant is
+linear in each column and column $s$ depends linearly on $y_s$, and alternating, since it vanishes when two
+columns agree. By the universal property of the exterior power \dref{exterior-power} it is
+$y\mapsto\varphi_T(\wedge y)$ for a linear functional $\varphi_T$ on $\Ext{p}{F}$. On the wedge basis vector
+$\wb{c}{U}=\wedge(c_{u_0},\dots,c_{u_{p-1}})$ its value is
+$\det(c'_{t_r}(c_{u_s}))_{r,s}=\minor{\one}{T}{U}=\kron{T}{U}$, by the previous paragraph. The functional
+that takes $v\in\Ext{p}{F}$ to its coefficient of $\wb{c}{T}$ takes the same values on the wedge basis, so
+it is $\varphi_T$. Now let $b$ be a basis of $E$ indexed by a finite linearly ordered set $I$, and let
+$S\colon E\to F$ with $Sb_i=\sum_kS_{k,i}c_k$, so $c'_k(Sb_i)=S_{k,i}$. By \dref{second-quantisation},
+$\Extm{p}{S}\,\wb{b}{J}=Sb_{j_0}\wedge\cdots\wedge Sb_{j_{p-1}}$, and its coefficient of $\wb{c}{T}$ is
+$$\varphi_T\big(\Extm{p}{S}\,\wb{b}{J}\big)=\det\big(c'_{t_r}(Sb_{j_s})\big)_{r,s}
+=\det\big(S_{t_r,j_s}\big)_{r,s}=\minor{S}{T}{J} .$$
+For $p=0$ both basis vectors are $1\in R$, $\Extm{0}{S}1=1$, and the empty minor is $1$.
+
+\emph{Cauchy--Binet.} Let $A$ be an $L\times K$ and $B$ a $K\times I$ matrix over $R$, with finite linearly
+ordered index sets. Let $f_A\colon R^K\to R^L$ and $f_B\colon R^I\to R^K$ be the maps with these matrices in
+the standard bases $g$ of $R^I$, $h$ of $R^K$, $q$ of $R^L$. Then $f_A\circ f_B$ has the matrix $AB$. By the
+minor formula for $f_B$, $\Extm{p}{f_B}\,\wb{g}{J}=\sum_{T\in\Sub{p}{K}}\minor{B}{T}{J}\,\wb{h}{T}$. Apply
+$\Extm{p}{f_A}$, use $\Extm{p}{f_A}\,\Extm{p}{f_B}=\Extm{p}{f_A f_B}$, and compare coefficients of
+$\wb{q}{U}$ with the minor formula for $f_A f_B$ and for $f_A$:
+$$\minor{(AB)}{U}{J}=\sum_{T\in\Sub{p}{K}}\minor{B}{T}{J}\,\minor{A}{U}{T}
+=\sum_{T\in\Sub{p}{K}}\minor{A}{U}{T}\,\minor{B}{T}{J},$$
+since $R$ is commutative. If $p>\card{K}$ then $\Sub{p}{K}$ is empty, $\Ext{p}{R^K}=0$, and the formula
+reads $\minor{(AB)}{U}{J}=0$.
+
+\emph{Ordered blocks.} Let $S$, $S_1$, $S_2$, $T=T_1\sqcup(M_1+T_2)$ and $J=J_1\sqcup(N_1+J_2)$ be as in
+the statement, $m=\card{T_1}$ and $n=\card{J_1}$. Since every element of $T_1$ is below $M_1$ and every
+element of $M_1+T_2$ is at least $M_1$, the increasing listing of $T$ lists $T_1$ first and then
+$M_1+T_2$, each in increasing order. The same holds for $J$ with $n$ and $N_1$. So the $p\times p$ matrix
+$X=(S_{t_r,j_s})_{r,s}$, whose determinant is $\minor{S}{T}{J}$, vanishes at $(r,s)$ unless $r<m$ and $s<n$,
+or $r\ge m$ and $s\ge n$. On the first of these blocks it is the matrix of $\minor{(S_1)}{T_1}{J_1}$, and on
+the second, after shifting the indices by $m$ and $n$, the matrix of $\minor{(S_2)}{T_2}{J_2}$.
+
+If $m=n$, $X$ is block diagonal for the same splitting of rows and columns into $r<m$ and $r\ge m$, so
+$\det X=\minor{(S_1)}{T_1}{J_1}\,\minor{(S_2)}{T_2}{J_2}$, with no sign.
+
+If $m\ne n$, then $\det X=0$. In general, let $A,C\subset\upto{p}$ with $\card{A}>\card{C}$ and
+$X_{a,s}=0$ for $a\in A$, $s\notin C$. In the Leibniz sum
+$\det X=\sum_\sigma\epsilon(\sigma)\prod_{a}X_{a,\sigma(a)}$ every permutation $\sigma$ maps the more than
+$\card{C}$ elements of $A$ injectively, so some $\sigma(a)$ with $a\in A$ is not in $C$ and the term
+vanishes. Apply this with $A=\{r<m\}$ and $C=\{s<n\}$ if $m>n$, and with $A=\{r\ge m\}$ and
+$C=\{s\ge n\}$, of sizes $p-m>p-n$, if $m<n$. \qed
