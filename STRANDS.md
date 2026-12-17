@@ -35,10 +35,10 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | modes: Lean of ratio-bank-routing and wedge-pairs | fusion: Lean of support-iteration. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Opus | free, held until Claude is clearly under pace | fusion: Lean of support-iteration. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
 | Sol | limits: Lean of R3 and A3 | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | advisor: the first audit of the whole library (`briefs/audit.md`) | modes: Lean of ratio-bank-unitary, once the Opus branch with the bank definitions has landed, as a trial prover. Lean checks the proof, so the risk is low |
+| Muse | advisor: the first audit of the whole library (`briefs/audit.md`) | modes: Lean of ratio-bank-unitary as a trial prover, ready since 0870375, starts when the audit is done. Lean checks the proof, so the risk is low |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
