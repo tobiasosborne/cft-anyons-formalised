@@ -13,7 +13,7 @@ An endomorphism acts on an exterior product by acting on one factor at a time
 and summing the resulting products.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open exteriorPower Function
 
@@ -61,6 +61,7 @@ private theorem dGammaAlternating_apply (p : ℕ) (h : E →ₗ[R] E) (x : Fin p
   by_cases ha : a = i <;> simp [ha]
 
 /-- One-body second quantisation, linear in the one-body operator. `db: dgamma` -/
+@[no_expose]
 def dGamma (p : ℕ) : (E →ₗ[R] E) →ₗ[R] (⋀[R]^p E →ₗ[R] ⋀[R]^p E) where
   toFun h := alternatingMapLinearEquiv (dGammaAlternating p h)
   map_add' h k := by

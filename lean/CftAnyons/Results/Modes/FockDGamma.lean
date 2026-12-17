@@ -12,15 +12,14 @@ public import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.ExteriorPowerReorder
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.MeanValue
-
-import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.LinearAlgebra.Alternating.Curry
+import Mathlib.Topology.Instances.Matrix
 
 /-! # Second quantisation on exterior powers -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open exteriorPower Function Module NormedSpace
 open scoped InnerProductSpace
@@ -179,7 +178,6 @@ private theorem sum_norm_annihilate_comp_sq (D : E →ₗ[ℂ] F)
   gcongr
   exact (D.toContinuousLinearMap.adjoint).le_opNorm _
 
-
 private theorem norm_sum_create_annihilate_le (S D : E →ₗ[ℂ] F)
     (hS : ‖S.toContinuousLinearMap‖ ≤ 1) :
     ‖(∑ k, create r (D ((stdOrthonormalBasis ℂ E) k)) ∘ₗ exteriorPower.map r S ∘ₗ
@@ -253,7 +251,6 @@ theorem norm_dGamma_extMap_sub_le (p : ℕ) (S : E →ₗ[ℂ] F)
     rw [he]
     simpa only [Nat.cast_succ] using norm_sum_create_annihilate_le (r := r) S D hS
 
-
 private def continuousWedge (p : ℕ) :
     ContinuousMultilinearMap ℂ (fun _ : Fin p ↦ E) (⋀[ℂ]^p E) where
   toMultilinearMap := (ιMulti ℂ p).toMultilinearMap
@@ -322,7 +319,6 @@ theorem exp_dGamma (p : ℕ) (h : E →ₗ[ℂ] E) (t : ℂ) :
   rw [map_apply_ιMulti]
   exact hval.symm
 
-
 /-- The error in intertwining the two unitary groups is bounded by the one-body defect
 times the exterior degree and the absolute elapsed time. `module: fock-dgamma.time_bound` -/
 theorem norm_exp_dGamma_extMap_sub_le (p : ℕ) (S : E →ₗ[ℂ] F)
@@ -346,7 +342,6 @@ theorem norm_exp_dGamma_extMap_sub_le (p : ℕ) (S : E →ₗ[ℂ] F)
   refine (ContinuousLinearMap.norm_exp_comp_sub_comp_exp_le _ _ _ hn hm t).trans ?_
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (norm_dGamma_extMap_sub_le p S hS hN hM) (abs_nonneg _)
-
 
 section Hop
 
@@ -409,6 +404,53 @@ theorem dGamma_rankOne_wedge (n p : ℕ) (j k : Fin n) (J : Set.powersetCard (Fi
     rw [ite_eq_right (fun h ↦ hj ((mem_range_ofFinEmbEquiv_symm_iff_mem J j).mp ⟨a, h.symm⟩)),
       zero_smul]
     exact (ιMulti ℂ p).map_update_zero _ _
+
+/-- The case `j ∉ J` of `dGamma_rankOne_wedge`: a hop out of an empty site vanishes.
+`module: fock-dgamma.hop` -/
+theorem dGamma_rankOne_wedge_of_notMem (n p : ℕ) (j k : Fin n)
+    (J : Set.powersetCard (Fin n) p) (hj : j ∉ J.1) :
+    dGamma p (InnerProductSpace.rankOne ℂ (EuclideanSpace.basisFun (Fin n) ℂ k)
+        (EuclideanSpace.basisFun (Fin n) ℂ j)).toLinearMap
+      ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J) = 0 := by
+  have h := dGamma_rankOne_wedge n p j k J
+  simpa only [hj, dite_false] using h
+
+/-- The case `j = k ∈ J` of `dGamma_rankOne_wedge`: the diagonal hop counts the
+occupation of its site. `module: fock-dgamma.hop` -/
+theorem dGamma_rankOne_wedge_self_of_mem (n p : ℕ) (j : Fin n)
+    (J : Set.powersetCard (Fin n) p) (hj : j ∈ J.1) :
+    dGamma p (InnerProductSpace.rankOne ℂ (EuclideanSpace.basisFun (Fin n) ℂ j)
+        (EuclideanSpace.basisFun (Fin n) ℂ j)).toLinearMap
+      ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J) =
+      (EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J := by
+  have h := dGamma_rankOne_wedge n p j j J
+  simpa only [hj, dite_true, ite_true] using h
+
+/-- The case `j ∈ J`, `k ∈ J`, `j ≠ k` of `dGamma_rankOne_wedge`: a hop onto an
+occupied site vanishes. `module: fock-dgamma.hop` -/
+theorem dGamma_rankOne_wedge_of_mem_of_mem_of_ne (n p : ℕ) (j k : Fin n)
+    (J : Set.powersetCard (Fin n) p) (hj : j ∈ J.1) (hk : k ∈ J.1) (hjk : j ≠ k) :
+    dGamma p (InnerProductSpace.rankOne ℂ (EuclideanSpace.basisFun (Fin n) ℂ k)
+        (EuclideanSpace.basisFun (Fin n) ℂ j)).toLinearMap
+      ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J) = 0 := by
+  have h := dGamma_rankOne_wedge n p j k J
+  simpa only [hj, hk, hjk, dite_true, ite_false] using h
+
+/-- The case `j ∈ J`, `k ∉ J` of `dGamma_rankOne_wedge`: a hop onto an empty site
+moves the occupation from `j` to `k`, with one minus sign for each occupied site
+strictly between them. `module: fock-dgamma.hop` -/
+theorem dGamma_rankOne_wedge_of_mem_of_notMem (n p : ℕ) (j k : Fin n)
+    (J : Set.powersetCard (Fin n) p) (hj : j ∈ J.1) (hk : k ∉ J.1) :
+    ∃ J' : Set.powersetCard (Fin n) p, J'.1 = insert k (J.1.erase j) ∧
+      dGamma p (InnerProductSpace.rankOne ℂ (EuclideanSpace.basisFun (Fin n) ℂ k)
+          (EuclideanSpace.basisFun (Fin n) ℂ j)).toLinearMap
+        ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J) =
+      (-1 : ℂ) ^ (J.1.filter fun i ↦ min j k < i ∧ i < max j k).card •
+        (EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J' := by
+  have hjk : j ≠ k := fun h ↦ hk (h ▸ hj)
+  have h := dGamma_rankOne_wedge n p j k J
+  simp only [hj, hk, hjk, dite_true, dite_false, ite_false] at h
+  exact ⟨_, rfl, h⟩
 
 end Hop
 

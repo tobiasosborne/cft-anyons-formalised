@@ -11,7 +11,7 @@ import Mathlib.GroupTheory.Perm.Fin
 
 /-! # The sign of replacing one entry of an ordered exterior product -/
 
-public section
+@[expose] public section
 
 open Function Set.powersetCard
 

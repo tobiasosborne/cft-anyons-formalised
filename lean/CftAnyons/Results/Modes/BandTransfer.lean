@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 
 /-! # The filled band and its transfer -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 open exteriorPower Function Module Module.End Set.powersetCard
 open scoped InnerProductSpace
@@ -197,7 +197,6 @@ private theorem ground_of_basis (h : E →ₗ[ℂ] E)
       simp at hh
   rw [ht, Complex.ofReal_re, hw, hrange, finrank_span_singleton (w.ne_zero I)]
   exact ⟨rfl, hleast, rfl, rfl⟩
-
 
 /-- For a gapped lowest band, the least eigenvalue on the filled exterior power is
 the trace of the Hamiltonian times the band projection. Its eigenspace is the

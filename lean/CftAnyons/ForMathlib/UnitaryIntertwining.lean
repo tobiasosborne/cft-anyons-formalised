@@ -12,7 +12,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 /-! # Intertwining estimates for unitary groups -/
 
-public section
+@[expose] public section
 
 open NormedSpace
 
