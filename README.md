@@ -14,6 +14,11 @@ modules marked `accepted` have a reviewed proof, and only modules marked `verifi
 - `db/`, the notation, definitions and external results that every proof must use
 - [Lean architecture](lean/ARCHITECTURE.md)
 
+## Progress dashboard
+
+Start it with `systemd-run --user --unit=cftaf-dashboard --working-directory="$PWD" python3 -B scripts/dashboard.py`, then open <http://127.0.0.1:8377>.
+Stop it with `systemctl --user stop cftaf-dashboard`. It only reads, and `--host` and `--port` change the address.
+
 ## Check
 
 ```
