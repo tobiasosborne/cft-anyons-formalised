@@ -1,0 +1,98 @@
+\modulehead{two-stage-band}{Two nested gaps: the polar estimate applied twice}
+\begin{statement}
+\textbf{band.} Let $K_2,K_1,H$ be finite-dimensional complex inner product spaces, $U_1\colon K_1\to H$ and
+$U_2\colon K_2\to K_1$ isometries, $P_1=U_1\adj{U_1}$ and $P_2=U_2\adj{U_2}$. Let $C,G,B$ be operators on $H$ with $G$ and
+$B$ self-adjoint, and $\beta,b,\Gamma,\gamma\in\RR$ with
+\[CP_1=0,\quad C\ge\Gamma(\one-P_1),\quad\norm{G+B}\le\beta,\quad\Gamma>4\beta,\quad\norm{B}\le b.\]
+Put $G_1=\adj{U_1}GU_1$ and $\beta'=b+8\beta^2/\Gamma$, and assume $G_1P_2=0$, $G_1\ge\gamma(\one-P_2)$ and
+$\gamma>4\beta'$. Let $T=C+G+B$ and $U=U_1U_2$. Then there is an isometry $W\colon K_2\to H$ such that $T$ commutes with
+$W\adj{W}$,
+\[\norm{W-U}\le\frac{4\beta}{\Gamma}+\frac{4\beta'}{\gamma},\qquad
+\norm{\adj{W}TW-\adj{U}BU}\le\frac{8\beta^2}{\Gamma}+\frac{8\beta'^2}{\gamma},\]
+and $\RePart\ip{x}{Tx}\ge\min(\Gamma-\beta,\gamma-\beta')\norm{x}^2$ for every $x\in\orth{(\ran{W})}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} $T$ is self-adjoint, and $\norm{U_1}$, $\norm{\adj{U_1}}$, $\norm{U_2}$, $\norm{\adj{U_2}}$ are at most $1$.
+\pf $C-\Gamma(\one-P_1)$ is self-adjoint by \dref{loewner-order}, and $\Gamma(\one-P_1)$ is too, since $\adj{P_1}=P_1$ and
+$\Gamma$ is real. So $C$ is self-adjoint, and $G,B$ are by hypothesis (\dref{self-adjoint}). An isometry preserves norms
+(\dref{isometry}), and the adjoint has the same norm.
+
+\step{1}{2} (first step) Let $E_1=\specle{T}{\beta}$, let $Q_1=\projon{E_1}$ be the orthogonal projection onto $E_1$,
+$W_1=\polar{U_1}{Q_1}$, $X_1=\adj{W_1}TW_1$ and $R=X_1-\adj{U_1}(G+B)U_1$. Then $\adj{W_1}W_1=\one_{K_1}$,
+$W_1\adj{W_1}=Q_1$, $\norm{W_1-U_1}\le4\beta/\Gamma$, $\norm{R}\le8\beta^2/\Gamma$, and
+$\RePart\ip{y}{Ty}\ge(\Gamma-\beta)\norm{y}^2$ for every $y\in\orth{E_1}$.
+\pf Apply \mref{low-band-compression.isometry}, \mref{low-band-compression.close}, \mref{low-band-compression.compression}
+and \mref{low-band-angles.high_form} with $U_1$, $A=C$, the perturbation $G+B$ (self-adjoint, of norm at most $\beta$),
+$\beta$, $\Gamma$ and $c=\beta$. Here $C+(G+B)=T$. The threshold is admissible: $0\le\norm{G+B}\le\beta$ and
+$\Gamma>4\beta\ge2\beta$ give $\beta\le\beta<\Gamma-\beta$.
+
+\step{1}{3} $\norm{W_1}\le1$, $\ran{W_1}=E_1$, $X_1$ is self-adjoint, $TW_1=W_1X_1$ and $\adj{W_1}T=X_1\adj{W_1}$.
+\pf $\norm{W_1k}=\norm{k}$ for $k\in K_1$, since $\adj{W_1}W_1=\one$ ($\langle1\rangle2$, \dref{isometry}). By
+$\langle1\rangle2$, $W_1=W_1\adj{W_1}W_1=Q_1W_1$ and $Q_1=W_1\adj{W_1}$, so $\ran{W_1}=\ran{Q_1}=E_1$.
+$\adj{X_1}=\adj{W_1}\adj{T}W_1=X_1$ by $\langle1\rangle1$. $T$ commutes with $Q_1$ by \mref{spectral-gap.commute} and
+$\langle1\rangle1$, so $TW_1=TQ_1W_1=Q_1TW_1=W_1\adj{W_1}TW_1=W_1X_1$. Take adjoints.
+
+\step{1}{4} Let $B_1=X_1-G_1$. Then $B_1$ is self-adjoint, $B_1=R+\adj{U_1}BU_1$ and $\norm{B_1}\le\beta'$.
+\pf $X_1$ ($\langle1\rangle3$) and $G_1=\adj{U_1}GU_1$ are self-adjoint. By the definitions of $R$ and $G_1$,
+$B_1=R+\adj{U_1}(G+B)U_1-\adj{U_1}GU_1$. So $\norm{B_1}\le\norm{R}+\norm{\adj{U_1}}\,\norm{B}\,\norm{U_1}
+\le8\beta^2/\Gamma+b$ by $\langle1\rangle2$ and $\langle1\rangle1$.
+
+\step{1}{5} (second step) Let $E_2=\specle{X_1}{\beta'}$, let $Q_2=\projon{E_2}$ be the orthogonal projection onto $E_2$ and
+$W_2=\polar{U_2}{Q_2}$. Then $\adj{W_2}W_2=\one_{K_2}$, $W_2\adj{W_2}=Q_2$, $\norm{W_2-U_2}\le4\beta'/\gamma$,
+$\norm{\adj{W_2}X_1W_2-\adj{U_2}B_1U_2}\le8\beta'^2/\gamma$, and $\RePart\ip{k}{X_1k}\ge(\gamma-\beta')\norm{k}^2$ for every
+$k\in\orth{E_2}$.
+\pf Apply the same four outputs on $K_1$ with $U_2$, $A=G_1$, the perturbation $B_1$, $\beta'$, $\gamma$ and $c=\beta'$. Here
+$G_1+B_1=X_1$. The hypotheses $G_1P_2=0$, $G_1\ge\gamma(\one-P_2)$ and $\gamma>4\beta'$ are given, and those on $B_1$ are
+$\langle1\rangle4$. The threshold is admissible: $0\le\norm{B_1}\le\beta'$ and $\gamma>4\beta'\ge2\beta'$ give
+$\beta'\le\beta'<\gamma-\beta'$.
+
+\step{1}{6} $\norm{W_2}\le1$, $\ran{W_2}=E_2$ and $X_1Q_2=Q_2X_1$.
+\pf The first two are as in $\langle1\rangle3$: $\adj{W_2}W_2=\one$ gives $\norm{W_2h}=\norm{h}$, and $W_2=Q_2W_2$ and
+$Q_2=W_2\adj{W_2}$ give $\ran{W_2}=\ran{Q_2}=E_2$, all by $\langle1\rangle5$. The third is \mref{spectral-gap.commute} for
+the self-adjoint operator $X_1$ ($\langle1\rangle3$).
+
+\step{1}{7} Let $W=W_1W_2$. Then $\adj{W}W=\one_{K_2}$, so $W$ is an isometry.
+\pf $\adj{W}W=\adj{W_2}\adj{W_1}W_1W_2=\adj{W_2}W_2=\one$ by $\langle1\rangle2$ and $\langle1\rangle5$ (\dref{isometry}).
+
+\step{1}{8} $T$ commutes with $W\adj{W}$.
+\pf $W\adj{W}=W_1Q_2\adj{W_1}$ by $\langle1\rangle5$. With $\langle1\rangle3$ and $\langle1\rangle6$,
+$TW_1Q_2\adj{W_1}=W_1X_1Q_2\adj{W_1}=W_1Q_2X_1\adj{W_1}=W_1Q_2\adj{W_1}T$.
+
+\step{1}{9} $\norm{W-U}\le4\beta/\Gamma+4\beta'/\gamma$.
+\pf $W-U=(W_1-U_1)W_2+U_1(W_2-U_2)$. The norms are at most $\norm{W_1-U_1}\,\norm{W_2}$ and $\norm{U_1}\,\norm{W_2-U_2}$.
+Use $\langle1\rangle2$, $\langle1\rangle5$, $\langle1\rangle6$ and $\langle1\rangle1$.
+
+\step{1}{10} $\norm{\adj{W}TW-\adj{U}BU}\le8\beta^2/\Gamma+8\beta'^2/\gamma$.
+\step{2}{1} $\adj{W}TW-\adj{U}BU=\big(\adj{W_2}X_1W_2-\adj{U_2}B_1U_2\big)+\adj{U_2}RU_2$.
+\pf $\adj{W}TW=\adj{W_2}\adj{W_1}TW_1W_2=\adj{W_2}X_1W_2$. By $\langle1\rangle4$,
+$\adj{U_2}B_1U_2=\adj{U_2}RU_2+\adj{U_2}\adj{U_1}BU_1U_2=\adj{U_2}RU_2+\adj{U}BU$.
+\qedstep{2}
+\pf The first term has norm at most $8\beta'^2/\gamma$ by $\langle1\rangle5$. The second has norm at most
+$\norm{\adj{U_2}}\,\norm{R}\,\norm{U_2}\le8\beta^2/\Gamma$ by $\langle1\rangle1$ and $\langle1\rangle2$.
+
+\step{1}{11} $\RePart\ip{x}{Tx}\ge\min(\Gamma-\beta,\gamma-\beta')\norm{x}^2$ for every $x\in\orth{(\ran{W})}$.
+\pf Let $x\in\orth{(\ran{W})}$, $k=\adj{W_1}x\in K_1$ and $y=x-W_1k$, so $x=y+W_1k$.
+\step{2}{1} $\adj{W_1}y=0$ and $y\in\orth{E_1}$.
+\pf $\adj{W_1}y=\adj{W_1}x-\adj{W_1}W_1k=k-k=0$ by $\langle1\rangle2$. So $\ip{W_1h}{y}=0$ for every $h\in K_1$, and
+$\ran{W_1}=E_1$ by $\langle1\rangle3$.
+\step{2}{2} $k\in\orth{E_2}$.
+\pf For $h\in K_2$, $\ip{W_2h}{k}=\ip{W_1W_2h}{x}=\ip{Wh}{x}=0$. And $\ran{W_2}=E_2$ by $\langle1\rangle6$.
+\step{2}{3} $\norm{x}^2=\norm{y}^2+\norm{k}^2$.
+\pf $\ip{y}{W_1k}=\ip{\adj{W_1}y}{k}=0$ by $\langle2\rangle1$, and $\norm{W_1k}=\norm{k}$ by $\langle1\rangle2$.
+\step{2}{4} $\ip{x}{Tx}=\ip{y}{Ty}+\ip{k}{X_1k}$.
+\pf By $\langle1\rangle3$ and $\langle2\rangle1$, $\ip{y}{TW_1k}=\ip{y}{W_1X_1k}=\ip{\adj{W_1}y}{X_1k}=0$. As $T$ is
+self-adjoint ($\langle1\rangle1$), $\ip{W_1k}{Ty}=\ip{TW_1k}{y}=\conj{\ip{y}{TW_1k}}=0$. Finally
+$\ip{W_1k}{TW_1k}=\ip{k}{\adj{W_1}TW_1k}=\ip{k}{X_1k}$. Expand $\ip{y+W_1k}{T(y+W_1k)}$.
+\qedstep{2}
+\pf Let $\mu=\min(\Gamma-\beta,\gamma-\beta')$. By $\langle2\rangle1$ and $\langle1\rangle2$,
+$\RePart\ip{y}{Ty}\ge(\Gamma-\beta)\norm{y}^2\ge\mu\norm{y}^2$. By $\langle2\rangle2$ and $\langle1\rangle5$,
+$\RePart\ip{k}{X_1k}\ge(\gamma-\beta')\norm{k}^2\ge\mu\norm{k}^2$. Add these and use $\langle2\rangle4$ and
+$\langle2\rangle3$.
+
+\qedstep{1}
+\pf $W$ from $\langle1\rangle7$ has the four properties by $\langle1\rangle8$, $\langle1\rangle9$, $\langle1\rangle10$ and
+$\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+Not proved here: that the operators of the sources satisfy the hypotheses. Only the one-mark sector is meant.
+\end{remark}

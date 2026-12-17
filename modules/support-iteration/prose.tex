@@ -1,0 +1,79 @@
+Let $R$ be a fusion ring as in \dref{fusion-ring} and let $Y\in R$
+be nonnegative with $\coef{Y}{\funit}\ge1$. For any nonnegative
+$X,Z\in R$, distributivity applied to their basis expansions gives
+\[
+  \coef{XZ}{w}
+  =\sum_{a,c\in\Irr}\coef{X}{a}\coef{Z}{c}\fus{a}{c}{w}.
+\]
+All terms are nonnegative by \dref{nonnegative-element} and
+\dref{fusion-coefficient}. The coefficient is positive exactly when some
+term has all three factors positive. By \dref{fusion-support}, this is
+equivalent to having $a\in\Supp{X}$ and $c\in\Supp{Z}$ with
+$\fus{a}{c}{w}>0$.
+
+Let $\Sigma_n=\Supp{Y^n}$ for $n\ge0$. Since $Y^0=1=\bas{\funit}$,
+$\Sigma_0=\{\funit\}$. Every $Y^n$ is nonnegative by induction using
+the product formula with $Y$ on the right. Applying the formula to
+$Y^nY$ gives
+\[
+  \Sigma_{n+1}
+  =\{w\in\Irr:\fus{a}{c}{w}>0
+      \text{ for some }a\in\Sigma_n,\ c\in\Sigma_1\}.
+\]
+For each $w\in\Sigma_n$, take $a=w$ and $c=\funit$. The hypothesis
+puts $\funit$ in $\Sigma_1$, and the unit law gives
+$\fus{w}{\funit}{w}=1$. Thus $\Sigma_n\subseteq\Sigma_{n+1}$,
+also for $n=0$. The right side of the recurrence depends on $n$
+only through $\Sigma_n$. If $\Sigma_{n+1}=\Sigma_n$, induction on
+$k\ge0$ gives $\Sigma_{n+k}=\Sigma_n$.
+
+Let $r=\card{\Irr}$. When $r=1$, the inclusion
+$\Sigma_0\subseteq\Sigma_1$ already gives $\Sigma_1=\Irr$.
+Suppose $r\ge2$ and some power has full support. Choose the first
+full index $b$ by scanning the indices from $0$ to any full index.
+For each $j<b$ the inclusion $\Sigma_j\subseteq\Sigma_{j+1}$ is
+strict, since an equality would keep $\Sigma_b$ equal to the
+proper subset $\Sigma_j$. Thus each such step increases the
+cardinality by at least one, so $r=\card{\Sigma_b}\ge1+b$.
+Monotonicity then gives $\Sigma_{r-1}=\Irr$. The two cases give
+$\Sigma_{\max(1,r-1)}=\Irr$.
+
+Now assume $d$ is a Frobenius--Perron dimension and let
+$S=\bigcup_{n\ge0}\Sigma_n$. This set contains $\funit$.
+If $a\in\Sigma_p$ and $c\in\Sigma_q$, every label $w$ with
+$\fus{a}{c}{w}>0$ occurs in $Y^pY^q=Y^{p+q}$ by the product
+formula. Hence $S$ is closed under supports of products of its basis
+elements in the indicated order.
+
+To check duals, fix $s\in S$. With the notation $d_a$ of
+\dref{fp-dimension}, applying $d$ to $\bas{s}\bas{a}$ for $a\in S$
+and to $\bas{\dual{s}}\bas{b}$ for $b\in S$ gives
+\[
+  d_s d_a=\sum_{b\in S}\fus{s}{a}{b}d_b,\qquad
+  d_s d_b=\sum_{a\in\Irr}\fus{s}{a}{b}d_a.
+\]
+The first expansion uses product closure. The second uses
+\mref{fusion-ring-duality.frobenius_left} and
+\mref{fpdim-unique.dual}. Multiply the first identity by $d_a$ and sum
+over $a\in S$. Multiply the second by $d_b$ and sum over $b\in S$.
+Both left sides are $d_s\sum_{a\in S}d_a^2$. Cancelling the common
+part of the right sides yields
+\[
+  \sum_{b\in S}\sum_{a\in\Irr\setminus S}\fus{s}{a}{b}d_ad_b=0.
+\]
+The terms are nonnegative and every $d_a,d_b$ is positive. If
+$\dual{s}\notin S$, the term with $a=\dual{s}$ and $b=\funit$
+would be positive by the unit coefficient axiom of \dref{fusion-ring}.
+Therefore $\dual{s}\in S$. This proves that $S$ is a fusion subset
+by \dref{fusion-subset}.
+
+If a fusion subset contains $\Sigma_1$, it contains $\Sigma_0$ by
+its unit condition and then contains every $\Sigma_n$ by induction
+using the recurrence and its product condition. Thus if some
+$\Sigma_n$ is all of $\Irr$, $\Supp{Y}$ generates by
+\dref{generating-set}. Conversely, if $\Supp{Y}$ generates, the
+fusion subset $S$ contains it and hence equals $\Irr$. For each
+label $w\in\Irr$, choose an index $n_w$ with $w\in\Sigma_{n_w}$.
+The finite label set has a unit, so there is a largest chosen index
+$m$, found by taking successive maxima. Monotonicity puts every
+label in $\Sigma_m$.

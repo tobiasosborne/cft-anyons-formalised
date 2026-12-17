@@ -1,0 +1,39 @@
+Let \(n=\dim E\). By \tref{mathlib-selfadjoint-eigenbasis}, take an orthonormal basis \(b\) of
+eigenvectors of \(h\) with real eigenvalues \(\lambda_1\le\cdots\le\lambda_n\), reversing the
+order of the basis in that result. Let \(I=\{1,\ldots,r\}\). The projection \(P\) fixes \(b_i\)
+for \(i\in I\) and kills the other basis vectors, since its range is the span of the first \(r\)
+vectors and the basis is orthonormal (\dref{projection}). In this basis \(hP\) is diagonal with
+entries \(\lambda_i\) for \(i\in I\) and \(0\) elsewhere, so \(\Tr(hP)=\sum_{i\in I}\lambda_i\).
+
+The wedges \(\wb{b}{J}\) over the \(r\)-element subsets \(J\) of \(\{1,\ldots,n\}\) form an
+orthonormal basis of \(\Ext{r}{E}\) by \mref{exterior-inner.onb} and \dref{wedge-basis}.
+By \dref{dgamma}, applying \(\dG{r}{h}\) replaces each factor in turn by its image under \(h\).
+Multilinearity gives \(\sum_{j\in J}\lambda_j\) times \(\wb{b}{J}\). For \(r=0\) the empty
+wedge is \(1\) and the eigenvalue is \(0\).
+
+If \(J\ne I\), the two sets \(J\setminus I\) and \(I\setminus J\) have the same positive
+cardinality \(k\). Then \(1\le r<n\), and every index in the first set is greater than \(r\),
+while every index in the second set is at most \(r\). Subtracting the two candidate eigenvalues
+cancels the common terms, leaving
+\[
+  \sum_{j\in J}\lambda_j-\sum_{i\in I}\lambda_i
+    =\sum_{j\in J\setminus I}\lambda_j-\sum_{i\in I\setminus J}\lambda_i
+    \ge k(\lambda_{r+1}-\lambda_r)>0.
+\]
+At \(r=0\) and \(r=n\), \(I\) is the only subset of size \(r\). Thus the least eigenvalue is
+\(\Tr(hP)\) in every case. Comparing coordinates of an eigenvector in the wedge basis forces
+the coefficients at all \(J\ne I\) to vanish. The least eigenspace is the line spanned
+by \(\wb{b}{I}\). The top exterior power of \(PE\) has as its basis the wedge of its \(r\)
+basis vectors, which the exterior map of the inclusion sends to \(\wb{b}{I}\) by
+\dref{second-quantisation}. This identifies the line with the embedded \(\Ext{r}{(PE)}\),
+including the empty wedge when \(r=0\) (\dref{exterior-power}).
+
+Now let \(h_N,h_M\) and \(S\) satisfy the transfer hypotheses. Restrict \(S\) to the map
+\(S'\colon P_NE\to P_MF\), which exists because \(S(P_NE)=P_MF\). Write \(i_N,i_M\) for the
+inclusions of the respective band spaces. Then \(S i_N=i_M S'\), so
+\mref{fock-minors.comp} gives \(\Extm{r}{S}\Extm{r}{i_N}=\Extm{r}{i_M}\Extm{r}{S'}\).
+By the first part, this identity gives containment of the image of the source ground line
+in the target ground line. The image of its unit basis wedge has norm \(1\) by
+\mref{fock-functor.isometry}. A nonzero vector in the target line spans it, so
+\(\Extm{r}{S}\) maps onto that line.
+\qed

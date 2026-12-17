@@ -1,0 +1,74 @@
+Throughout, $H$ is a finite-dimensional complex inner product space and $X,Y$ are self-adjoint operators on $H$.
+
+\paragraph{Exponentials in an eigenbasis.}
+A self-adjoint operator $T$ on $H$ has an orthonormal basis $(v_i)$ with $Tv_i=\lambda_iv_i$ and $\lambda_i$ real. The
+proof is by induction on $\dimn{H}$. The characteristic polynomial has a complex root $\lambda$ if $H\ne0$, so
+$Tv=\lambda v$ for a unit vector $v$. Then $\lambda=\ip{v}{Tv}=\ip{Tv}{v}=\conj{\lambda}$, and $T$ maps the
+orthogonal complement of $v$ into itself, since $\ip{v}{Tx}=\lambda\ip{v}{x}$. The induction hypothesis applies there.
+
+Let $z\in\CC$. Since $T^kv_i=\lambda_i^kv_i$, the series of \dref{operator-exponential} gives
+$\ee^{zT}v_i=\ee^{z\lambda_i}v_i$. Hence $\ee^{(z+w)T}=\ee^{zT}\ee^{wT}$ for $z,w\in\CC$. For real $a$ the operator
+$\ee^{aT}$ is positive with $\Tr\ee^{aT}=\sum_i\ee^{a\lambda_i}$, and $\ee^{-\ii aT}$ is unitary. If $T\ge-\kappa\one$
+and $a\ge0$, then $\lambda_i\ge-\kappa$, so $0<\ee^{-a\lambda_i}\le\ee^{a\kappa}$ for every $i$, and
+$\norm{\ee^{-aT}}\le\ee^{a\kappa}$ by Parseval's identity.
+
+\paragraph{trace\_mono.}
+Let $Y\le X+\varepsilon\one$ and $s\ge0$. Let $(v_i)$ be an orthonormal eigenbasis of $X$ with eigenvalues $\lambda_i$,
+and $(w_j)$ one of $Y$ with eigenvalues $\mu_j$. Put $a_i=\ip{v_i}{Yv_i}$ and $p_{ij}=\abs{\ip{w_j}{v_i}}^2$. Then
+\[
+ \sum_jp_{ij}=1,\qquad a_i=\sum_j\mu_jp_{ij},\qquad \ip{v_i}{\ee^{-sY}v_i}=\sum_j\ee^{-s\mu_j}p_{ij}.
+\]
+From $\ee^u\ge1+u$ with $u=s(a_i-\mu_j)$ we get $\ee^{-s\mu_j}\ge\ee^{-sa_i}\big(1+s(a_i-\mu_j)\big)$. Multiply by
+$p_{ij}$ and sum over $j$. The linear term cancels, and $\ip{v_i}{\ee^{-sY}v_i}\ge\ee^{-sa_i}$. The hypothesis, tested on
+$v_i$, says $a_i\le\lambda_i+\varepsilon$, so $\ee^{-s\lambda_i}\le\ee^{s\varepsilon}\ee^{-sa_i}$. Summing over $i$,
+\[
+ \Tr\ee^{-sX}=\sum_i\ee^{-s\lambda_i}\le\ee^{s\varepsilon}\sum_i\ip{v_i}{\ee^{-sY}v_i}=\ee^{s\varepsilon}\,\Tr\ee^{-sY}.
+\]
+If $\norm{X-Y}\le\varepsilon$, then $\ip{x}{(Y-X)x}\le\varepsilon\norm{x}^2$ for all $x$, which is
+$Y\le X+\varepsilon\one$.
+
+\paragraph{Duhamel's formula, paired with a functional.}
+Let $\zeta\in\CC$, $t\in\RR$, let $\phi$ be a linear functional on the operators on $H$, and for $s\in\RR$ put
+\[
+ g(s)=\phi\big(\ee^{-(t-s)\zeta X}\ee^{-s\zeta Y}\big).
+\]
+Let $p_ix=\ip{v_i}{x}v_i$ and $q_jx=\ip{w_j}{x}w_j$. Then
+$g(s)=\sum_{i,j}\ee^{-(t-s)\zeta\lambda_i-s\zeta\mu_j}\phi(p_iq_j)$. This is a finite sum of scalar exponentials, and its
+derivative is
+\[
+ g'(s)=\sum_{i,j}\zeta(\lambda_i-\mu_j)\ee^{-(t-s)\zeta\lambda_i-s\zeta\mu_j}\phi(p_iq_j)
+ =\zeta\,\phi\big(\ee^{-(t-s)\zeta X}(X-Y)\ee^{-s\zeta Y}\big).
+\]
+Moreover $g(0)-g(t)=\phi\big(\ee^{-t\zeta X}-\ee^{-t\zeta Y}\big)$. So if $\abs{g'(s)}\le M$ for all $s$ between $0$ and
+$t$, the mean value theorem for the real function $\RePart g$ gives
+\[
+ \RePart\phi\big(\ee^{-t\zeta X}-\ee^{-t\zeta Y}\big)\le\abs{t}\,M.\tag{D}
+\]
+
+\paragraph{heat.}
+Let $X\ge-\kappa\one$, $Y\ge-\kappa\one$, $\norm{X-Y}\le\varepsilon$ and $t\ge0$. Then $\varepsilon\ge0$. Put
+$\tau=\Tr\ee^{-tY/2}\ge0$ and $M=\varepsilon\,\ee^{t(\kappa+\varepsilon)/2}\,\tau$. By \mref{trace-norm.dual} there is an
+operator $W$ with $\norm{W}\le1$ and $\Tr\big(W(\ee^{-tX}-\ee^{-tY})\big)=\tnorm{\ee^{-tX}-\ee^{-tY}}$. Use (D) with
+$\zeta=1$ and $\phi(Z)=\Tr(WZ)$. It remains to show $\abs{g'(s)}\le M$ for $0\le s\le t$. By \mref{trace-norm.dual},
+\[
+ \abs{g'(s)}\le\tnorm{\ee^{-(t-s)X}(X-Y)\ee^{-sY}} .
+\]
+We use \mref{trace-norm.ideal} and put the trace norm on the factor with the longer time. By \mref{trace-norm.pos}, the
+trace norm of a heat operator is its trace.
+
+If $s\ge t/2$, write $\ee^{-sY}=\ee^{-tY/2}\ee^{-(s-t/2)Y}$. Then
+\[
+ \abs{g'(s)}\le\ee^{(t-s)\kappa}\,\varepsilon\,\tau\,\ee^{(s-t/2)\kappa}=\varepsilon\,\ee^{t\kappa/2}\,\tau\le M .
+\]
+If $s\le t/2$, write $\ee^{-(t-s)X}=\ee^{-(t/2-s)X}\ee^{-tX/2}$. By trace\_mono,
+$\Tr\ee^{-tX/2}\le\ee^{t\varepsilon/2}\tau$, so
+\[
+ \abs{g'(s)}\le\ee^{(t/2-s)\kappa}\,\ee^{t\varepsilon/2}\,\tau\,\varepsilon\,\ee^{s\kappa}=M .
+\]
+
+\paragraph{unitary.}
+Let $t\in\RR$, $D=\ee^{-\ii tX}-\ee^{-\ii tY}$ and $x\in H$. Use (D) with $\zeta=\ii$ and $\phi(Z)=\ip{Dx}{Zx}$. All
+operators $\ee^{-\ii aX}$ and $\ee^{-\ii aY}$ with $a$ real have norm at most $1$, so
+$\abs{g'(s)}\le\norm{Dx}\,\norm{X-Y}\,\norm{x}$ for every $s$. As $\phi(D)=\norm{Dx}^2$, (D) says
+$\norm{Dx}^2\le\abs{t}\,\norm{X-Y}\,\norm{x}\,\norm{Dx}$. Hence $\norm{Dx}\le\abs{t}\,\norm{X-Y}\,\norm{x}$, also when
+$Dx=0$.

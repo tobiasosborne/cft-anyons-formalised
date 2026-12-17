@@ -1,0 +1,158 @@
+\modulehead{generating-site-reduction}{The least dimension of a generating site with a vacancy is a minimum over sets of central simples}
+\begin{statement}
+Let $R$ be a fusion ring and fix lift data as in \dref{lift-data}.
+Let $u$ denote the central unit label. A site $n\colon\kappa\to\NN$
+is admissible if $n_u\ge1$ and $\Supp{F(n)}$ generates
+as in \dref{admissible-site}.
+\par\texttt{support\_only}. For every site $n$,
+$\Supp{F(n)}=\bigcup_{\sigma:\,n_\sigma>0}\Supp{F(\sigma)}$.
+In particular its support depends only on the set
+$\{\sigma:n_\sigma>0\}$.
+\par\texttt{existence}. If every $a\in\Irr$ has some
+$\sigma\in\kappa$ with $m_{\sigma a}>0$, then the site $n\equiv1$
+is admissible and $\Supp{F(n)}=\Irr$.
+\par\texttt{indicator}. For every $S\subseteq\kappa$, the indicator
+of $S$ is admissible if and only if $u\in S$ and
+$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generates. For every ring
+homomorphism $d\colon R\to\RR$ its cost is
+$\sum_{\sigma\in S}d(F(\sigma))$.
+\par\texttt{reduction}. Let $d$ be a Frobenius--Perron dimension.
+Every admissible $n_0$ of least cost $d(F(n_0))$ among admissible
+sites is the indicator of a set $S\subseteq\kappa$ with $u\in S$.
+\par\texttt{minimum}. Let $d$ be a Frobenius--Perron dimension.
+If some admissible site exists, then there is a set $S\subseteq\kappa$
+with $u\in S$ whose indicator is admissible and for which
+$\sum_{\sigma\in S}d(F(\sigma))\le d(F(n))$ for every admissible $n$.
+With \texttt{indicator}, the least cost exists and is the minimum of
+$\sum_{\sigma\in S}d(F(\sigma))$ over the sets $S\ni u$ with
+$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generating.
+\par\texttt{lower\_bound}. Let $d$ be a Frobenius--Perron dimension
+and $n$ admissible. Then $A=\Supp{F(n)}\setminus\{\funit\}$
+generates and $d(F(n))\ge1+\sum_{a\in A}d_a$.
+\par\texttt{weight\_bound}. Let $d$ be a Frobenius--Perron dimension.
+Among the generating sets $A$ of non-unit labels the least weight
+$w=\min_A\sum_{a\in A}d_a$ exists, and $d(F(n))\ge1+w$ for every
+admissible $n$.
+\end{statement}
+\begin{proof}
+\step{1}{1} For every site $n$ and every $a\in\Irr$,
+$\coef{F(n)}{a}=\sum_{\sigma\in\kappa}n_\sigma m_{\sigma a}$,
+and
+\[
+  \Supp{F(n)}=\bigcup_{\sigma:\,n_\sigma>0}\Supp{F(\sigma)}.
+\]
+\pf Read the coordinate of the expansion in \dref{lift-data-under}.
+All terms are nonnegative by \dref{lift-data}, so the coordinate is
+nonzero exactly when a term has both factors positive. A single
+central simple has coordinate $\coef{F(\sigma)}{a}=m_{\sigma a}$,
+so \dref{fusion-support} gives the equality. Its right side uses
+only the set of positive multiplicities.
+
+\step{1}{2} If every $a\in\Irr$ has some $\sigma$ with
+$m_{\sigma a}>0$, then $n\equiv1$ is admissible and has full
+support.
+\pf This site has $n_u=1$. The hypothesis and
+$\langle1\rangle1$ give $\coef{F(n)}{a}>0$ for every $a$.
+Apply \dref{fusion-support}, \dref{generating-set} and
+\dref{admissible-site}.
+
+\par Assume from here on that $d$ is a Frobenius--Perron dimension.
+Let $d_\sigma=d(F(\sigma))$ for $\sigma\in\kappa$.
+
+\step{1}{3} For every site $n$, $d(F(n))=\sum_{\sigma\in\kappa}
+n_\sigma d_\sigma$, and $d_\sigma>0$ for every $\sigma\in\kappa$.
+\pf Expand $F(n)$ and $F(\sigma)$ by \dref{lift-data-under} and
+apply the additive map $d$ of \dref{fp-dimension}. This gives the
+cost formula and $d_\sigma=\sum_{a\in\Irr}m_{\sigma a}d_a$.
+For every $\sigma$, \dref{lift-data} provides an $a$ with
+$m_{\sigma a}>0$. That term is positive because $d_a>0$,
+and all other terms are nonnegative.
+
+\step{1}{4} For every $S\subseteq\kappa$, its indicator is
+admissible exactly when $u\in S$ and
+$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generates. Its cost
+is $\sum_{\sigma\in S}d_\sigma$, and this cost formula holds for
+every ring homomorphism $d\colon R\to\RR$.
+\pf The indicator takes value $1$ exactly on $S$. The two
+conditions of \dref{admissible-site} become the claimed
+conditions by $\langle1\rangle1$, and the cost follows from
+the cost formula in $\langle1\rangle3$, whose proof uses only that
+$d$ is additive.
+
+\step{1}{5} For every admissible $n$, its set
+$S=\{\sigma\in\kappa:n_\sigma>0\}$ contains $u$, and its indicator
+$n'$ is admissible with $d(F(n'))\le d(F(n))$. The inequality is
+strict if any $n_\sigma>1$.
+\pf By \dref{admissible-site}, $n_u\ge1$. By
+$\langle1\rangle1$, $n'$ and $n$ have equal underlying support,
+which generates. Thus $n'$ is admissible by \dref{admissible-site}.
+The cost difference in the stated direction by $\langle1\rangle3$
+is
+\[
+  d(F(n))-d(F(n'))=\sum_{\sigma\in S}(n_\sigma-1)d_\sigma.
+\]
+All terms on the right are nonnegative since $n_\sigma\ge1$ on
+$S$ and $d_\sigma>0$ by $\langle1\rangle3$. A multiplicity
+greater than one gives a positive term.
+
+\step{1}{6} If some admissible site exists, then an admissible
+indicator of a set $S\ni u$ has cost
+$\sum_{\sigma\in S}d_\sigma\le d(F(n))$ for every admissible $n$.
+In that case the least cost is the minimum over the family of
+sets in $\langle1\rangle4$.
+\pf By $\langle1\rangle5$, the indicator of the positive
+multiplicities of the given site belongs to the family in
+$\langle1\rangle4$. This family is finite because a subset of the
+finite set $\kappa$ from \dref{lift-data} is specified by one binary
+membership choice for each label. Choose a set $S$ of least
+indicator cost by inspecting the finite family, keeping the
+cheaper set at each comparison and either one in a tie. For any
+admissible $n$, its indicator $n'$ from $\langle1\rangle5$
+is in this family, so the chosen cost is at most $d(F(n'))$
+and hence at most $d(F(n))$. The chosen indicator is itself
+admissible by $\langle1\rangle4$.
+
+\step{1}{7} Every admissible least-cost site $n_0$ is an indicator
+of a set $S$ containing $u$.
+\pf Apply $\langle1\rangle5$ to $n_0$. A multiplicity larger than
+one gives a lower-cost admissible indicator, contrary to minimality.
+Every multiplicity is a natural number, so $n_0$ is the indicator
+of its positive multiplicities, which include $u$.
+
+\step{1}{8} For every admissible $n$, the set
+$A=\Supp{F(n)}\setminus\{\funit\}$ generates and
+$d(F(n))\ge1+\sum_{a\in A}d_a$.
+\pf A fusion subset containing $A$ also contains $\funit$ by
+\dref{fusion-subset}, so it contains the generating support of $F(n)$
+and is full by \dref{generating-set} and \dref{admissible-site}.
+In the coordinate formula of $\langle1\rangle1$ the term for $u$
+gives $\coef{F(n)}{\funit}\ge n_u\ge1$ by \dref{lift-data}
+and \dref{admissible-site}. Every coordinate at a label in $A$
+is a nonzero nonnegative integer by \dref{fusion-support} and
+$\langle1\rangle1$, so is at least one. Apply $d$ to the basis
+expansion from \dref{fusion-ring} to get
+\[
+  d(F(n))=\sum_{a\in\Irr}\coef{F(n)}{a}d_a
+       \ge 1+\sum_{a\in A}d_a.
+\]
+This uses $d_{\funit}=d(1)=1$ and positivity of $d_a$ from
+\dref{fp-dimension}.
+
+\step{1}{9} The least weight $w$ of a generating set of non-unit
+labels exists, and $d(F(n))\ge1+w$ for every admissible $n$.
+\pf The generating sets of non-unit labels form a finite family
+because $\Irr$ is finite by \dref{fusion-ring}. The family contains
+$\Irr\setminus\{\funit\}$ since any fusion subset containing it
+contains $\funit$ by \dref{fusion-subset}, so it is full. Compare
+the finite family of weights as in $\langle1\rangle6$ to obtain $w$.
+For any admissible site, $\langle1\rangle8$ supplies a generating
+set $A$ of non-unit labels and gives cost at least
+$1+\sum_{a\in A}d_a\ge1+w$.
+
+\qedstep{1}
+\pf The support and existence outputs are $\langle1\rangle1$ and
+$\langle1\rangle2$, the indicator output is $\langle1\rangle4$,
+reduction is $\langle1\rangle7$ and minimum is $\langle1\rangle6$.
+The lower bound is $\langle1\rangle8$ and the weight bound is
+$\langle1\rangle9$.
+\end{proof}

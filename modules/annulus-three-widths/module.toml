@@ -2,13 +2,14 @@ id = "annulus-three-widths"
 title = "Three annular widths converge to the prescribed values exactly when the states are asymptotically intertwined"
 kind = "theorem"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "f476ceb972cd5e3e32ea5101d1660411603c5b6a8da2ef0e1b368811070e12f5"
 rows = ["A3"]
 source_files = ["research/annulus-test.md", "research/reviews/annulus-test.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.AnnulusThreeWidths"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''The equivalence of A3 and its items 1 and 2 (annulus-test.md §2). In the source A = e^{-tD_N} with
 D_N ≥ 0, Λ = diag(e^{-tΔ_i}), X = e^{-bD_N} Π_{s,N} V_N and M_j = X* e^{-jtD_N} X. The proof uses only
 that A and Λ are self-adjoint, so the module is stated for arbitrary self-adjoint A_i on arbitrary
@@ -16,6 +17,18 @@ Hilbert spaces, a self-adjoint Λ on a finite-dimensional space K (the source: �
 an arbitrary limit G. The source's G > 0 is used only to make M_0 invertible for large i in item 2,
 where invertibility is assumed directly. Generalisations at no cost. The specific X, the spin
 projection and the common normalisation matter only for the interpretation.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
 
 [[output]]
 name = "residual_gram"
@@ -44,8 +57,9 @@ lean = "CftAnyons.Annulus.commute_of_tendsto"
 
 [[output]]
 name = "sewing"
-type = '''(A self-adjoint on H, Λ self-adjoint on K, X) (hM : IsUnit (M 0)) :
-  let Q := X ∘L Ring.inverse (M 0) ∘L X†; let S := M 2 - M 1 ∘L Ring.inverse (M 0) ∘L M 1
-  IsStarProjection Q ∧ Q ∘L X = X ∧ S = ((1 - Q) ∘L A ∘L X)† ∘L ((1 - Q) ∘L A ∘L X) ∧ 0 ≤ S ∧ ‖S‖ ≤ ‖R‖ ^ 2'''
+type = '''(A self-adjoint on H, Λ self-adjoint on K, X) :
+  let M : ℕ → (K →L[ℂ] K) := fun j ↦ X† ∘L (A ^ j) ∘L X; let R := A ∘L X - X ∘L Λ; let Q := X ∘L Ring.inverse (M 0) ∘L X†; let S := M 2 - M 1 ∘L Ring.inverse (M 0) ∘L M 1
+  IsUnit (M 0) → IsStarProjection Q ∧ LinearMap.range Q = LinearMap.range X ∧ Q ∘L X = X ∧ (1 - Q) ∘L A ∘L X = (1 - Q) ∘L R ∧
+    S = ((1 - Q) ∘L A ∘L X)† ∘L ((1 - Q) ∘L A ∘L X) ∧ 0 ≤ S ∧ ‖S‖ ≤ ‖R‖ ^ 2'''
 statement = '''If $M_0=\adj{X}X$ is invertible, then $Q=XM_0^{-1}\adj{X}$ is the projection onto the range of $X$, and the sewing defect $S=M_2-M_1M_0^{-1}M_1$ equals $\adj{L}L$ with $L=(\one-Q)AX=(\one-Q)R$. Hence $S\ge0$ and $\norm{S}\le\norm{R}^2$.'''
 lean = "CftAnyons.Annulus.sewing_defect"
