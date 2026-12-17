@@ -2,17 +2,18 @@ id = "lift-forms"
 title = "Operators converging on lifts converge as forms, with adjoints and products of two"
 kind = "lemma"
 strand = "limits"
-status = "open"
+status = "draft"
 rows = ["R1"]
 source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.LiftForms"
-prover = ""
+prover = "Claude Opus 5.5 (high)"
 reviewer = ""
 notes = '''Step 1 of R1 (virasoro.md §3), stated for arbitrary bounded stage operators instead of lattice
 modes, because R2, R8, R9 and R13 use the same passage. Upstream Λ_N is the lift \lift{i} here; the
 symbol Λ is reserved for the comparison (advisor, 2026-12-17). Only single operators applied to lifted
 vectors are used, as the source stresses; products appear only paired as ⟨A_i* lift η, B_i lift ξ⟩.
+The output `adjoint` is false along the trivial filter, where all limits are arbitrary.
 Output `adjoint_lift` is the comparison ‖J_i* η − lift_i η‖ → 0 used in R1 Step 4.'''
 
 [[input]]
@@ -44,8 +45,8 @@ lean = "CftAnyons.StageEmbedding.tendsto_inner_lift"
 
 [[output]]
 name = "adjoint"
-type = '''(hA : J (A i) lift ξ → A₀ ξ) (hA' : J (A i)† lift ξ → A₁ ξ, ∀ ξ) (η ξ : Λ.dom) : ⟪A₁ η, ξ⟫_ℂ = ⟪η, A₀ ξ⟫_ℂ'''
-statement = '''If in addition $\Emb{i}\adj{A_i}\lift{i}\xi\to A_1\xi$ for all $\xi\in\Dlim$, then $\ip{A_1\eta}{\xi}=\ip{\eta}{A_0\xi}$ for all $\eta,\xi\in\Dlim$.'''
+type = '''[l.NeBot] (hA : J (A i) lift ξ → A₀ ξ) (hA' : J (A i)† lift ξ → A₁ ξ, ∀ ξ) (η ξ : Λ.dom) : ⟪A₁ η, ξ⟫_ℂ = ⟪η, A₀ ξ⟫_ℂ'''
+statement = '''Let $l$ be nontrivial. If in addition $\Emb{i}\adj{A_i}\lift{i}\xi\to A_1\xi$ for all $\xi\in\Dlim$, then $\ip{A_1\eta}{\xi}=\ip{\eta}{A_0\xi}$ for all $\eta,\xi\in\Dlim$.'''
 lean = "CftAnyons.StageEmbedding.inner_adjoint_eq_of_tendsto"
 
 [[output]]
