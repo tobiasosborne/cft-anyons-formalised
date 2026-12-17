@@ -1,0 +1,194 @@
+\modulehead{cyclic-hamiltonian}{A sum of rotated terms: rotation, momenta and the heat semigroup}
+\begin{statement}
+Let \(H\) be a finite-dimensional complex Hilbert space, possibly
+zero. All operators below are on \(H\).
+\par\texttt{hamiltonian}. Let \(U\) be unitary, \(M\ge1\), and
+let \(b_j\), \(j\in\Zmod{M}\), be self-adjoint with
+\(b_{j+1}U=Ub_j\). Then \(\sum_jb_j\) is self-adjoint and
+commutes with \(U\).
+\par\texttt{momenta}. Let \(U\) be unitary, \(M\ge1\),
+\(s_0\in\RR\), and \(U^M=\ee^{2\pi\ii s_0}\one\). For each
+\(s=s_0+m\) with \(m\in\ZZ\), the operator \(\Pi_s\) of
+\dref{momentum-projection} is an orthogonal projection,
+\(\Pi_{s+M}=\Pi_s\), and \(U\Pi_s=\ee^{2\pi\ii s/M}\Pi_s\).
+If \(s'=s_0+m'\) with \(m'\in\ZZ\) and \(M\) does not divide
+\(m-m'\), then \(\Pi_s\Pi_{s'}=0\). For each \(m\in\ZZ\),
+\(\sum_{r=0}^{M-1}\Pi_{s_0+m+r}=\one\). For every operator \(T\)
+commuting with \(U\) and every \(s\in\RR\), \(T\) commutes with
+\(\Pi_s\).
+\par\texttt{semigroup}. Let \(U\) be unitary and \(D\) self-adjoint
+with \(DU=UD\). For \(t\in\RR\) and \(l\in\ZZ\), let
+\(A(t,l)=\ee^{-tD}U^l\). Then \(A(0,0)=\one\), and for all
+\(t,t'\in\RR\) and \(l,l'\in\ZZ\),
+\[
+  A(t,l)A(t',l')=A(t+t',l+l'),\qquad
+  \adj{A(t,l)}=A(t,-l),\qquad
+  \adj{A(t,l)}A(t,l)=A(2t,0),\qquad A(t,0)\ge0 .
+\]
+\par\texttt{norm}. Let \(U\) be unitary and \(D\) self-adjoint.
+If \(m\in\RR\) is the least value of the real spectrum of \(D\),
+then for all \(t\ge0\) and \(l\in\ZZ\),
+\(\norm{\ee^{-tD}U^l}=\ee^{-tm}\).
+\par\texttt{sectors}. Let \(U\) be unitary, \(M\ge1\),
+\(s_0\in\RR\), and \(U^M=\ee^{2\pi\ii s_0}\one\).
+For every operator \(D\), \(t\in\RR\), \(l\in\ZZ\), and
+\(s=s_0+m\) with \(m\in\ZZ\),
+\[
+ \ee^{-tD}U^{l+M}=\ee^{2\pi\ii s_0}\ee^{-tD}U^l,\qquad
+ \ee^{-tD}U^l\Pi_s=\ee^{2\pi\ii sl/M}\ee^{-tD}\Pi_s .
+\]
+\end{statement}
+\begin{proof}
+Whenever \(M\ge1\) and \(s\in\RR\), let
+\(\lambda_s=\ee^{2\pi\ii s/M}\).
+\step{1}{1} The output \texttt{hamiltonian} holds.
+\pf The adjoint preserves finite sums, so \dref{self-adjoint} for
+each \(b_j\) gives self-adjointness of their sum. Addition by \(1\)
+on \(\Zmod{M}\) is a bijection with inverse subtraction by \(1\),
+also for \(M=1\). Hence
+\((\sum_j b_j)U=\sum_j b_{j+1}U=\sum_j Ub_j=U\sum_j b_j\) by
+reindexing, the covariance hypothesis, and distributivity.
+
+\step{1}{2} Under the hypotheses of \texttt{momenta}, \(\Pi_s\)
+is an orthogonal projection with \(\Pi_{s+M}=\Pi_s\) and
+\(U\Pi_s=\ee^{2\pi\ii s/M}\Pi_s\) for each \(s=s_0+m\), \(m\in\ZZ\).
+\par For each such \(s\), let \(V_s=\lambda_s^{-1}U\).
+\step{2}{1} For each such \(s\), \(V_s\) is unitary,
+\(V_s^M=\one\), and \(\Pi_s=M^{-1}\sum_{a=0}^{M-1}V_s^a\).
+\pf The complex exponential addition law gives
+\(\lambda_s^M=\ee^{2\pi\ii s_0}\ee^{2\pi\ii m}=\ee^{2\pi\ii s_0}\),
+using \(m\in\ZZ\). The scalar \(\lambda_s\) has modulus one because
+\(s\) is real, so \(V_s\) is unitary. The given identity for \(U^M\)
+then gives \(V_s^M=\one\). Pulling the scalars into the powers in
+\dref{momentum-projection} gives the average.
+
+\step{2}{2} \(V_s\Pi_s=\Pi_s\), \(\Pi_s^2=\Pi_s\), and
+\(\adj{\Pi_s}=\Pi_s\).
+\pf Multiplying the average from \(\langle2\rangle1\) on the left
+by \(V_s\) shifts each exponent by one. The term \(V_s^M=\one\)
+replaces \(V_s^0=\one\), giving \(V_s\Pi_s=\Pi_s\). Induction gives
+\(V_s^a\Pi_s=\Pi_s\) for each \(a\in\NN\), and averaging gives
+\(\Pi_s^2=\Pi_s\). Since \(M^{-1}\) is real and \(V_s\) is unitary,
+the adjoint is the average with factors \(V_s^{-a}\).
+The permutation \(a\mapsto -a\bmod M\) of residues and
+\(V_s^M=\one\) return the same average.
+
+\qedstep{2}
+\pf The last two identities of \(\langle2\rangle2\) give the
+orthogonal projection. Multiply the first by \(\lambda_s\) to
+get the eigenvalue identity. The addition law for the complex
+exponential gives \(\lambda_{s+M}=\lambda_s\) since
+\(\ee^{2\pi\ii}=1\), so the defining average is unchanged.
+
+\step{1}{3} For \(M\ge1\) and \(z\in\CC\) with \(z^M=1\),
+the sum \(\sum_{a=0}^{M-1}z^a\) is \(M\) if \(z=1\) and is
+\(0\) if \(z\ne1\).
+\pf In the first case every summand is \(1\). In the second,
+multiplying the sum by \(1-z\) gives \(1-z^M=0\) by telescoping.
+Cancel \(1-z\ne0\).
+
+\step{1}{4} Under the hypotheses of \texttt{momenta}, the
+projections for \(s,s'\in s_0+\ZZ\) with \(s-s'\) not a multiple
+of \(M\) satisfy \(\Pi_s\Pi_{s'}=0\).
+\pf By \(\langle1\rangle2\) and induction on the natural power \(a\),
+\(U^a\Pi_{s'}=\lambda_{s'}^a\Pi_{s'}\). Consequently
+\(\Pi_s\Pi_{s'}=M^{-1}(\sum_{a=0}^{M-1}z^a)\Pi_{s'}\) for
+\(z=\lambda_{s'}/\lambda_s\).
+The identity \(\ee^{2\pi\ii x}=1\) for real \(x\) holds exactly
+when \(x\in\ZZ\). Applying it to
+\(x=(s'-s)/M\) gives \(z^M=1\) because \(s'-s\) is an integer,
+and \(z\ne1\) by the divisibility hypothesis.
+The second case of \(\langle1\rangle3\) now gives zero.
+
+\step{1}{5} Under the hypotheses of \texttt{momenta},
+\(\sum_{r=0}^{M-1}\Pi_{s+r}=\one\) for each \(s=s_0+m\),
+\(m\in\ZZ\).
+\pf Interchanging the finite sums of \dref{momentum-projection}
+gives
+\[
+  \sum_{r=0}^{M-1}\Pi_{s+r}
+  =\frac1M\sum_{a=0}^{M-1}\lambda_s^{-a}
+    \left(\sum_{r=0}^{M-1}(\ee^{-2\pi\ii a/M})^r\right) U^a .
+\]
+The ratio \(\ee^{-2\pi\ii a/M}\) has \(M\)-th power \(1\) for
+every \(a\). For real \(x\), \(\ee^{2\pi\ii x}=1\) exactly when
+\(x\in\ZZ\); with \(x=-a/M\) and \(0\le a<M\) the ratio is \(1\)
+precisely at \(a=0\).
+Thus the inner sum is \(M\) at \(a=0\) and zero at each other
+\(a\), by \(\langle1\rangle3\).
+The surviving term gives \(\one\), also when \(M=1\).
+
+\step{1}{6} Under the hypotheses of \texttt{momenta}, if \(TU=UT\)
+then \(T\Pi_s=\Pi_s T\) for every \(s\in\RR\).
+\pf Commutation with \(U^a\) follows by induction on \(a\in\NN\).
+Commutation is preserved by finite sums and complex scalar
+multiplication by bilinearity. Apply \dref{momentum-projection}.
+
+\step{1}{7} For any self-adjoint \(D\) on \(H\) there is an
+orthonormal eigenbasis with real eigenvalues \(d_a\) in which
+\(\ee^{-tD}\) has diagonal entries \(\ee^{-td_a}\) for each
+\(t\in\RR\). The operator \(\ee^{-tD}\) is positive and self-adjoint
+for all \(t\in\RR\). Also \(\ee^0=\one\) and
+\(\ee^{-tD}\ee^{-t'D}=\ee^{-(t+t')D}\) for all \(t,t'\in\RR\).
+\pf The finite-dimensional spectral theorem for a self-adjoint
+operator on a complex inner product space gives an orthonormal
+basis of eigenvectors with real eigenvalues \(d_a\).
+By \dref{operator-exponential}, acting on each basis vector gives
+the real eigenvalue \(\ee^{-td_a}\), since powers act by the
+corresponding scalar powers and evaluation on a fixed vector is
+continuous in the operator norm. A diagonal operator with these
+positive real entries is self-adjoint and has nonnegative
+quadratic form. At zero its entries are \(1\), and multiplication
+of two diagonal entries uses the scalar exponential addition law.
+The same statements hold on the zero space with its empty basis.
+
+\step{1}{8} The output \texttt{semigroup} holds.
+\pf Since \(DU=UD\), multiplication by \(U^{-1}\) gives
+commutation with \(U^{-1}\), hence with all \(U^l\) by forming
+powers. Each \(U^l\) thus commutes with powers of \(D\) and with
+\(\ee^{-tD}\) by continuity of multiplication and
+\dref{operator-exponential}. The value \(A(0,0)=\one\) follows
+from \(\langle1\rangle7\) and \(U^0=\one\). Moving \(U^l\) past
+\(\ee^{-t'D}\) gives the product law by \(\langle1\rangle7\) and
+the integer power law for \(U\). Taking the adjoint reverses the
+order. Unitarity gives \(\adj{(U^l)}=U^{-l}\), and
+\(\langle1\rangle7\) gives self-adjointness of \(\ee^{-tD}\).
+Move \(U^{-l}\) past this exponential to get \(A(t,-l)\).
+The product law at \((t,-l),(t,l)\) gives \(A(2t,0)\).
+Positivity of \(A(t,0)\) is \(\langle1\rangle7\).
+
+\step{1}{9} The output \texttt{norm} holds.
+\pf Since \(U^l\) bijects the closed unit ball onto itself,
+taking the supremum of \(\norm{\ee^{-tD}U^l x}\) over that ball
+gives \(\norm{\ee^{-tD}}\). Use the eigenbasis and entries of
+\(\langle1\rangle7\). The real spectrum consists of the
+\(d_a\): at an entry \(d_a=m'\) the operator \(D-m'\one\) has a
+nonzero kernel, and if all \(d_a\ne m'\) the diagonal operator
+with entries \((d_a-m')^{-1}\) is its two-sided inverse.
+In particular the least-value hypothesis supplies an eigenvector
+of eigenvalue \(m\), including the implication that the basis is
+nonempty. For \(t\ge0\), \(d_a\ge m\) implies
+\(\ee^{-td_a}\le\ee^{-tm}\). Squaring the norm on the eigenbasis
+gives \(\norm{\ee^{-tD}x}^2\le\ee^{-2tm}\norm{x}^2\) for all
+\(x\). Equality holds on a unit eigenvector for \(m\), giving
+the asserted norm.
+
+\step{1}{10} The output \texttt{sectors} holds.
+\pf The integer power law and the stipulated \(U^M\) give
+\(U^{l+M}=\ee^{2\pi\ii s_0}U^l\), which can be multiplied on the
+left by \(\ee^{-tD}\). By \(\langle1\rangle2\),
+\(U\Pi_s=\lambda_s\Pi_s\). Multiplying by \(U^{-1}\) and
+dividing by the nonzero scalar \(\lambda_s\) gives
+\(U^{-1}\Pi_s=\lambda_s^{-1}\Pi_s\). Iterating the identities for
+\(U\) and \(U^{-1}\) proves \(U^l\Pi_s=\lambda_s^l\Pi_s\) for all
+\(l\in\ZZ\), including \(0\). The complex exponential addition law
+gives \(\lambda_s^l=\ee^{2\pi\ii sl/M}\); left multiplication by
+\(\ee^{-tD}\) and complex bilinearity give the second equality.
+
+\qedstep{1}
+\pf Step \(\langle1\rangle1\) gives \texttt{hamiltonian}, and
+\(\langle1\rangle2\) through \(\langle1\rangle6\) give
+\texttt{momenta}. The steps \(\langle1\rangle8\),
+\(\langle1\rangle9\) and \(\langle1\rangle10\) give
+\texttt{semigroup}, \texttt{norm} and \texttt{sectors}, respectively.
+\end{proof}
