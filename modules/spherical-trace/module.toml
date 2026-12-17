@@ -2,13 +2,14 @@ id = "spherical-trace"
 title = "Transpose, trace and partial trace for standard solutions"
 kind = "lemma"
 strand = "fusion"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "efdd0c26abada6ae394bbd4339fd102e212789054301b4b37bc2759315091a46"
 rows = []
 source_files = ["research/annulus-lattice.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Fusion.SphericalTrace"
 prover = "GPT-6.2 Sol"
-reviewer = ""
+reviewer = "Claude Opus 5.5"
 notes = '''Input (S) of annulus-lattice.md for given standard solutions, apart from their existence (standard-duals-exist). The source
 cites it from Penneys, arXiv:1808.00323, \S3. Every output is already proved in Lean, by one or two theorems each, which stand in
 CftAnyons.Defs.Dagger.Dual and CftAnyons.Defs.UnitaryFusion.Trace, which were written to test the definitions. They move to the
@@ -75,7 +76,7 @@ lean = "CategoryTheory.ExactPairing.traceForm_pos"
 name = "partial_left"
 type = '''∀ h : X ⊗ Y ⟶ X ⊗ Y, trace (X ⊗ Y) (Y' ⊗ X') h =
   trace Y Y' (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y)'''
-statement = '''For $h\in\End{X\otimes Y}$, the trace of $h$ for the nested solution is the trace on $Y$ of
+statement = '''For arbitrary solutions for $X$ and $Y$ and $h\in\End{X\otimes Y}$, the trace of $h$ for the nested solution is the trace on $Y$ of
 $(\adj{R_X}\otimes\one_Y)(\one_{X'}\otimes h)(R_X\otimes\one_Y)$.'''
 lean = "CategoryTheory.ExactPairing.trace_tensor"
 
@@ -83,7 +84,7 @@ lean = "CategoryTheory.ExactPairing.trace_tensor"
 name = "partial_right"
 type = '''[IsStandard X X'] → ∀ k : W ⊗ X' ⟶ W ⊗ X', letI := daggerSwap X X'
   trace (W ⊗ X') (X ⊗ W') k = trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ε_ X X' ⊗≫ 𝟙 W)'''
-statement = '''Let the solution for $X$ be standard and give $X'$ the adjoint pairing. For $k\in\End{W\otimes X'}$, the trace of $k$ for
+statement = '''Let the solution for $X$ be standard, that for $W$ arbitrary, and give $X'$ the adjoint pairing. For $k\in\End{W\otimes X'}$, the trace of $k$ for
 the nested solution is the trace on $W$ of $(\one_W\otimes\adj{R_X})(k\otimes\one_X)(\one_W\otimes R_X)$.'''
 lean = "CategoryTheory.ExactPairing.trace_tensor_dual"
 
