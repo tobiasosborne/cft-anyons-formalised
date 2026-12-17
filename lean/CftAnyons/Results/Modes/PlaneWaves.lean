@@ -15,15 +15,12 @@ import Mathlib.GroupTheory.Perm.Fin
 
 @[expose] public section
 
-open scoped BigOperators ComplexConjugate InnerProductSpace Matrix
+open scoped BigOperators ComplexConjugate InnerProductSpace Matrix Real
 open Complex Matrix
 
 namespace CftAnyons.Modes
 
 local notation "phase" => fun x : ℝ ↦ Complex.exp ((x : ℂ) * I)
-local notation "wave" => fun (n : ℕ) (j : ℝ) (y : Fin n) ↦ planeWave n j y
-local notation "waveVec" => fun (n : ℕ) (j : ℝ) ↦
-  (WithLp.toLp 2 (wave n j) : EuclideanSpace ℂ (Fin n))
 
 variable (n : ℕ) [NeZero n]
 
@@ -45,8 +42,9 @@ private theorem phase_nat_mul (m : ℕ) (x : ℝ) : phase (m * x) = phase x ^ m 
 /-- The spatial quasi-period and the label period of a twisted plane wave.
 `module: plane-waves.quasi_periodic` -/
 theorem planeWave_add_period (j : ℝ) (y : ℤ) :
-    planeWave n j (y + n) = phase (2 * Real.pi * j) * planeWave n j y ∧
+    planeWave n j (y + n) = Complex.exp (2 * π * I * j) * planeWave n j y ∧
       planeWave n (j + n) y = planeWave n j y := by
+  rw [show (2 * π * I * j : ℂ) = (2 * π * j : ℝ) * I by push_cast; ring]
   have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
   unfold planeWave
   simp only [Int.cast_add, Int.cast_natCast]
@@ -60,14 +58,14 @@ theorem planeWave_add_period (j : ℝ) (y : ℤ) :
     simp only [phase_add, phase_int, one_mul]
 
 omit [NeZero n] in
-private theorem inner_waveVec (j : ℝ) (m : ℤ) :
-    ⟪waveVec n j, waveVec n (j + m)⟫_ℂ =
+private theorem inner_planeWaveVec (j : ℝ) (m : ℤ) :
+    ⟪planeWaveVec n j, planeWaveVec n (j + m)⟫_ℂ =
       (n : ℂ)⁻¹ * ∑ y : Fin n, phase (2 * Real.pi * m / n) ^ (y : ℕ) := by
   have hs : (√(n : ℝ)) ^ 2 = n := Real.sq_sqrt (Nat.cast_nonneg n)
   rw [PiLp.inner_apply, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro y _
-  simp only [RCLike.inner_apply, planeWave, map_mul, ← phase_neg,
+  simp only [RCLike.inner_apply, planeWaveVec_apply, planeWave, map_mul, ← phase_neg,
     ← phase_nat_mul, ofReal_inv, Int.cast_natCast, map_inv₀, conj_ofReal]
   rw [show ((↑(√(n : ℝ)) : ℂ)⁻¹ * phase (2 * Real.pi * (j + m) * y / n)) *
       ((↑(√(n : ℝ)) : ℂ)⁻¹ * phase (-(2 * Real.pi * j * y / n))) =
@@ -91,17 +89,17 @@ private theorem phase_eq_one_dvd (m : ℤ) (h : phase (2 * Real.pi * m / n) = 1)
     exact hi
   exact_mod_cast he
 
-private theorem orthonormal_waveVec (j : ℝ) (m : Fin n → ℤ)
+private theorem orthonormal_planeWaveVec (j : ℝ) (m : Fin n → ℤ)
     (hm : Pairwise fun i k ↦ ¬ (m i ≡ m k [ZMOD n])) :
-    Orthonormal ℂ (fun i ↦ waveVec n (j + m i)) := by
+    Orthonormal ℂ (fun i ↦ planeWaveVec n (j + m i)) := by
   rw [orthonormal_iff_ite]
   intro i k
   by_cases hik : i = k
   · subst k
     rw [ite_eq_left rfl]
-    simpa [NeZero.ne n] using inner_waveVec n (j + m i) 0
+    simpa [NeZero.ne n] using inner_planeWaveVec n (j + m i) 0
   · rw [ite_eq_right hik, show j + (m k : ℝ) = (j + m i) + ((m k - m i : ℤ) : ℝ) by push_cast; ring,
-      inner_waveVec, Fin.sum_univ_eq_sum_range, geom_sum_eq]
+      inner_planeWaveVec, Fin.sum_univ_eq_sum_range, geom_sum_eq]
     · rw [← phase_nat_mul, show (n : ℝ) * (2 * Real.pi * (m k - m i : ℤ) / n) =
           2 * Real.pi * (m k - m i : ℤ) by
           have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
@@ -113,9 +111,9 @@ private theorem orthonormal_waveVec (j : ℝ) (m : Fin n → ℤ)
 private theorem exists_wave_basis (j : ℝ) (m : Fin n → ℤ)
     (hm : Pairwise fun i k ↦ ¬ (m i ≡ m k [ZMOD n])) :
     ∃ b : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)),
-      ∀ i, b i = waveVec n (j + m i) := by
-  have h := orthonormal_waveVec n j m hm
-  let v : Fin n → EuclideanSpace ℂ (Fin n) := fun i ↦ waveVec n (j + m i)
+      ∀ i, b i = planeWaveVec n (j + m i) := by
+  have h := orthonormal_planeWaveVec n j m hm
+  let v : Fin n → EuclideanSpace ℂ (Fin n) := fun i ↦ planeWaveVec n (j + m i)
   obtain ⟨b, hb⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq
     (v := v) (s := Set.univ) (by simp) (h.comp Subtype.val Subtype.val_injective)
   exact ⟨b, fun i ↦ hb i (Set.mem_univ _)⟩
@@ -124,10 +122,10 @@ private theorem exists_wave_basis (j : ℝ) (m : Fin n → ℤ)
 coset, give orthonormal bases. `module: plane-waves.onb` -/
 theorem orthonormal_planeWave (j : ℝ) :
     (∃ b : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)),
-      ∀ i, b i = waveVec n (j + (i : ℕ))) ∧
+      ∀ i, b i = planeWaveVec n (j + (i : ℕ))) ∧
     ∀ (m : Fin n → ℤ), (Pairwise fun i k ↦ ¬ (m i ≡ m k [ZMOD n])) →
       ∃ b : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)),
-        ∀ i, b i = waveVec n (j + m i) := by
+        ∀ i, b i = planeWaveVec n (j + m i) := by
   refine ⟨?_, exists_wave_basis n j⟩
   simpa only [Int.cast_natCast] using exists_wave_basis n j (fun i ↦ (i : ℕ)) (by
     intro i k hik hm
@@ -143,22 +141,22 @@ theorem orthonormal_planeWave (j : ℝ) :
 
 omit [NeZero n] in
 private theorem planeWave_step (j : ℝ) (y : ℤ) :
-    planeWave n j y = phase (-2 * Real.pi * j / n) * planeWave n j (y + 1) := by
+    planeWave n j y = Complex.exp (-2 * π * I * j / n) * planeWave n j (y + 1) := by
   unfold planeWave
-  simp only [Int.cast_add, Int.cast_one]
-  rw [mul_left_comm]
-  simp only [← phase_add]
-  rw [show -2 * Real.pi * j / n + 2 * Real.pi * j * ((y : ℝ) + 1) / n =
-    2 * Real.pi * j * y / n by ring]
+  rw [mul_left_comm, ← exp_add]
+  congr 2
+  push_cast
+  ring
 
 /-- Each plane wave is an eigenvector of the shift whose seam matches its label.
 `module: plane-waves.shift_eigen` -/
 theorem twistedShift_mulVec_planeWave (j : ℝ) :
-    twistedShift n (phase (-2 * Real.pi * j)) *ᵥ wave n j =
-      phase (-2 * Real.pi * j / n) • wave n j := by
+    twistedShift n (Complex.exp (-2 * π * I * j)) *ᵥ planeWaveVec n j =
+      Complex.exp (-2 * π * I * j / n) • planeWaveVec n j := by
   ext x
   obtain ⟨y, rfl⟩ := (finRotate n).surjective x
-  rw [twistedShift_mulVec_rotate, Pi.smul_apply, smul_eq_mul]
+  rw [twistedShift_mulVec_rotate]
+  simp only [Pi.smul_apply, smul_eq_mul, planeWaveVec_apply]
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   have hlast : (-1 : Fin (k + 1)) = Fin.last k := by rw [← Fin.neg_last k, neg_neg]
   by_cases hy : y = Fin.last k
@@ -168,9 +166,8 @@ theorem twistedShift_mulVec_planeWave (j : ℝ) :
     have hsite : (-1 : ℤ) + (↑(k + 1) : ℤ) = ↑k := by omega
     rw [hsite] at h
     simp only [Fin.val_last, Fin.val_zero, Int.natCast_zero]
-    change phase (-2 * Real.pi * j) * planeWave (k + 1) j k = _
-    rw [h, ← mul_assoc, ← phase_add, show -2 * Real.pi * j + 2 * Real.pi * j = 0 by ring]
-    simpa only [ofReal_zero, zero_mul, exp_zero, one_mul, neg_add_cancel] using
+    rw [h, ← mul_assoc, ← exp_add, show (-2 * π * I * j + 2 * π * I * j : ℂ) = 0 by ring]
+    simpa only [exp_zero, one_mul, neg_add_cancel] using
       planeWave_step (k + 1) j (-1)
   · rw [hlast, ite_eq_right hy, one_mul]
     simpa only [coe_finRotate_of_ne_last hy, Int.natCast_add, Nat.cast_one] using
@@ -178,8 +175,8 @@ theorem twistedShift_mulVec_planeWave (j : ℝ) :
 
 /-- The shift eigen-equation in Euclidean coordinates. `module: plane-waves.shift_eigen` -/
 theorem twistedShift_toEuclideanLin_planeWave (j : ℝ) :
-    (twistedShift n (phase (-2 * Real.pi * j))).toEuclideanLin (waveVec n j) =
-      phase (-2 * Real.pi * j / n) • waveVec n j :=
+    (twistedShift n (Complex.exp (-2 * π * I * j))).toEuclideanLin (planeWaveVec n j) =
+      Complex.exp (-2 * π * I * j / n) • planeWaveVec n j :=
   congrArg (WithLp.toLp 2) (twistedShift_mulVec_planeWave n j)
 
 private theorem twistedShift_mem_unitaryGroup (γ : ℂ) (hγ : ‖γ‖ = 1) :
@@ -214,15 +211,19 @@ theorem twistedShift_det (γ : ℂ) :
 `module: plane-waves.laplacian_eigen` -/
 theorem laplacian_mulVec_planeWave (j : ℝ) :
     ((n : ℂ) ^ 2 • (2 • (1 : Matrix (Fin n) (Fin n) ℂ) -
-        twistedShift n (phase (-2 * Real.pi * j)) -
-        (twistedShift n (phase (-2 * Real.pi * j)))ᴴ)) *ᵥ wave n j =
-      ((4 * (n : ℝ) ^ 2 * Real.sin (Real.pi * j / n) ^ 2 : ℝ) : ℂ) • wave n j := by
+        twistedShift n (Complex.exp (-2 * π * I * j)) -
+        (twistedShift n (Complex.exp (-2 * π * I * j)))ᴴ)) *ᵥ planeWaveVec n j =
+      ((4 * n ^ 2 * Real.sin (π * j / n) ^ 2 : ℝ) : ℂ) • ⇑(planeWaveVec n j) := by
+  have hexp := twistedShift_mulVec_planeWave n j
+  rw [show (-2 * π * I * j : ℂ) = (-2 * π * j : ℝ) * I by push_cast; ring,
+    show (-2 * π * j : ℝ) * I / n = (-2 * π * j / n : ℝ) * I by push_cast; ring] at hexp
+  rw [show (-2 * π * I * j : ℂ) = (-2 * π * j : ℝ) * I by push_cast; ring]
   let A := twistedShift n (phase (-2 * Real.pi * j))
   let μ := phase (-2 * Real.pi * j / n)
-  let v := wave n j
+  let v : Fin n → ℂ := planeWaveVec n j
   have hA : Aᴴ * A = 1 := mem_unitaryGroup_iff'.mp (twistedShift_mem_unitaryGroup n _ (by
     rw [norm_exp_ofReal_mul_I]))
-  have hAv : A *ᵥ v = μ • v := twistedShift_mulVec_planeWave n j
+  have hAv : A *ᵥ v = μ • v := hexp
   have hμ : conj μ * μ = 1 := by
     rw [Complex.conj_mul', show ‖μ‖ = 1 from norm_exp_ofReal_mul_I _]
     simp

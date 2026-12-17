@@ -13,14 +13,11 @@ import Mathlib.GroupTheory.Perm.Fin
 
 @[expose] public section
 
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix Real
 open Complex exteriorPower Set.powersetCard
 
 namespace CftAnyons.Modes
 
-local notation "phase" => fun x : ℝ ↦ Complex.exp ((x : ℂ) * I)
-local notation "waveVec" => fun (n : ℕ) (j : ℝ) ↦
-  (WithLp.toLp 2 (fun y : Fin n ↦ planeWave n j y) : EuclideanSpace ℂ (Fin n))
 local notation "sites" => fun n : ℕ ↦
   OrthonormalBasis.toBasis (EuclideanSpace.basisFun (Fin n) ℂ)
 local notation "rotateSet(" J ")" => Set.powersetCard.map _ (Equiv.toEmbedding (finRotate _)) J
@@ -108,9 +105,8 @@ private theorem rotated_enumeration_mono {n p : ℕ} [NeZero n] [NeZero p]
     have hi' := Fin.pos_iff_ne_zero.mpr hi
     omega
 
-/-- The rotated occupation consists of the successors, with the last site wrapping to zero.
-`module: shift-wedge.wedge_shift` -/
-theorem twistedShift_rotated_occupation {n p : ℕ} [NeZero n]
+-- The rotated occupation consists of the successors, with the last site wrapping to zero.
+private theorem coe_rotateSet {n p : ℕ} [NeZero n]
     (J : Set.powersetCard (Fin n) p) :
     (rotateSet(J)).val = if (-1 : Fin n) ∈ J.val then
       insert 0 ((J.val.erase (-1)).image (· + 1)) else J.val.image (· + 1) := by
@@ -130,11 +126,7 @@ theorem twistedShift_rotated_occupation {n p : ℕ} [NeZero n]
         exact congrArg (fun x ↦ insert x ((J.val.erase (-1)).image (· + 1))) hz
   · rw [ite_eq_right h]
 
-/-- On an occupation wedge the shift moves the sites to their cyclic successors. Occupying the
-last site introduces the seam weight and the sign of moving that factor to the front. The
-empty occupation uses the branch without a seam factor.
-`module: shift-wedge.wedge_shift` -/
-theorem extMap_twistedShift_wedge (n p : ℕ) [NeZero n] (γ : ℂ)
+private theorem extMap_twistedShift_rotateSet (n p : ℕ) [NeZero n] (γ : ℂ)
     (J : Set.powersetCard (Fin n) p) :
     exteriorPower.map p (twistedShift n γ).toEuclideanLin ((sites n).exteriorPower p J) =
       if (-1 : Fin n) ∈ J.val then
@@ -174,6 +166,31 @@ theorem extMap_twistedShift_wedge (n p : ℕ) [NeZero n] (γ : ℂ)
     simp only [hne, ite_false, Finset.prod_const_one, one_smul]
     rfl
 
+/-- The shift moves every site of an occupation wedge up by one. If the last site `-1 : Fin n`
+is empty, the occupation `J` becomes `J + 1`. If it is occupied, its particle wraps to site `0`
+and comes to the front, so `J` becomes `{0} ∪ ((J \ {n - 1}) + 1)` with the factor
+`(-1) ^ (p - 1) * γ`. The set `J'` is determined by its elements, and that it has `p` elements is
+part of the claim. `module: shift-wedge.wedge_shift` -/
+theorem extMap_twistedShift_wedge (n p : ℕ) [NeZero n] (γ : ℂ)
+    (J : Set.powersetCard (Fin n) p) :
+    ((-1 : Fin n) ∉ J → ∃ J' : Set.powersetCard (Fin n) p,
+      (J' : Finset (Fin n)) = (J : Finset (Fin n)).image (· + 1) ∧
+      exteriorPower.map p (twistedShift n γ).toEuclideanLin
+          ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J) =
+        (EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J') ∧
+    ((-1 : Fin n) ∈ J → ∃ J' : Set.powersetCard (Fin n) p,
+      (J' : Finset (Fin n)) = {0} ∪ ((J : Finset (Fin n)) \ {-1}).image (· + 1) ∧
+      exteriorPower.map p (twistedShift n γ).toEuclideanLin
+          ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J) =
+        ((-1) ^ (p - 1) * γ) •
+          (EuclideanSpace.basisFun (Fin n) ℂ).toBasis.exteriorPower p J') := by
+  refine ⟨fun h ↦ ⟨rotateSet(J), ?_, ?_⟩, fun h ↦ ⟨rotateSet(J), ?_, ?_⟩⟩
+  · exact (coe_rotateSet J).trans (ite_eq_right h)
+  · exact (extMap_twistedShift_rotateSet n p γ J).trans (ite_eq_right h)
+  · rw [Finset.sdiff_singleton_eq_erase, ← Finset.insert_eq]
+    exact (coe_rotateSet J).trans (ite_eq_left h)
+  · exact (extMap_twistedShift_rotateSet n p γ J).trans (ite_eq_left h)
+
 /-- The exterior power in top degree acts everywhere by the signed seam weight.
 `module: shift-wedge.wedge_shift` -/
 theorem extMap_twistedShift_top (n : ℕ) [NeZero n] (γ : ℂ)
@@ -188,7 +205,7 @@ theorem extMap_twistedShift_top (n : ℕ) [NeZero n] (γ : ℂ)
     intro J
     have hmem : (-1 : Fin n) ∈ J.val := by rw [hfull]; exact Finset.mem_univ _
     have hrot : rotateSet(J) = J := Subtype.ext ((hfull _).trans (hfull J).symm)
-    rw [extMap_twistedShift_wedge, ite_eq_left hmem, hrot]
+    rw [extMap_twistedShift_rotateSet, ite_eq_left hmem, hrot]
     rfl
   rw [hmap]
   rfl
@@ -197,22 +214,21 @@ theorem extMap_twistedShift_top (n : ℕ) [NeZero n] (γ : ℂ)
 `module: shift-wedge.wedge_eigen` -/
 theorem extMap_twistedShift_planeWave (n p : ℕ) [NeZero n] (j : ℝ) (q : Fin p → ℝ)
     (hq : ∀ i, ∃ k : ℤ, q i = j + k) :
-    exteriorPower.map p (twistedShift n (phase (-2 * Real.pi * j))).toEuclideanLin
-        (ιMulti ℂ p (fun i ↦ waveVec n (q i))) =
-      phase (-2 * Real.pi * (∑ i, q i) / n) • ιMulti ℂ p (fun i ↦ waveVec n (q i)) := by
-  have hseam (i : Fin p) : phase (-2 * Real.pi * q i) = phase (-2 * Real.pi * j) := by
+    exteriorPower.map p (twistedShift n (Complex.exp (-2 * π * I * j))).toEuclideanLin
+        (ιMulti ℂ p (fun i ↦ planeWaveVec n (q i))) =
+      Complex.exp (-2 * π * I * (∑ i, q i) / n) • ιMulti ℂ p (fun i ↦ planeWaveVec n (q i)) := by
+  have hseam (i : Fin p) : Complex.exp (-2 * π * I * q i) = Complex.exp (-2 * π * I * j) := by
     obtain ⟨k, hk⟩ := hq i
-    simp only [hk, ofReal_mul, ofReal_neg, ofReal_ofNat, ofReal_add, ofReal_intCast]
-    rw [show (-2 : ℂ) * Real.pi * (j + k) * I =
-      (-2 : ℂ) * Real.pi * j * I + (↑(-k) : ℂ) * (2 * Real.pi * I) by push_cast; ring,
+    rw [hk, show (-2 * π * I * (j + k : ℝ) : ℂ) =
+      -2 * π * I * j + (↑(-k) : ℂ) * (2 * π * I) by push_cast; ring,
       exp_add, exp_int_mul_two_pi_mul_I, mul_one]
   rw [map_apply_ιMulti]
   have hv (i : Fin p) :
-      (twistedShift n (phase (-2 * Real.pi * j))).toEuclideanLin (waveVec n (q i)) =
-        phase (-2 * Real.pi * q i / n) • waveVec n (q i) := by
+      (twistedShift n (Complex.exp (-2 * π * I * j))).toEuclideanLin (planeWaveVec n (q i)) =
+        Complex.exp (-2 * π * I * q i / n) • planeWaveVec n (q i) := by
     rw [← hseam i, twistedShift_toEuclideanLin_planeWave]
   change ιMulti ℂ p (fun i ↦
-    (twistedShift n (phase (-2 * Real.pi * j))).toEuclideanLin (waveVec n (q i))) = _
+    (twistedShift n (Complex.exp (-2 * π * I * j))).toEuclideanLin (planeWaveVec n (q i))) = _
   simp only [hv, AlternatingMap.map_smul_univ]
   congr 1
   rw [← exp_sum]

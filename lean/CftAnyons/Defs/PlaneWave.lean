@@ -23,12 +23,17 @@ namespace CftAnyons
 noncomputable def planeWave (n : ℕ) (j : ℝ) (y : ℤ) : ℂ :=
   (↑((√(n : ℝ))⁻¹) : ℂ) * Complex.exp (↑(2 * Real.pi * j * y / n) * Complex.I)
 
-/-- The coordinates of a plane wave restricted to one period. `db: plane-wave` -/
-@[simp] theorem planeWave_toLp_apply (n : ℕ) (j : ℝ) (y : Fin n) :
-    (WithLp.toLp 2 (fun x : Fin n ↦ planeWave n j x) : EuclideanSpace ℂ (Fin n)) y =
-      planeWave n j y := rfl
+/-- The plane wave of real label `j` restricted to the sites `0, …, n - 1` of one period.
+`db: plane-wave-vector` -/
+noncomputable def planeWaveVec (n : ℕ) (j : ℝ) : EuclideanSpace ℂ (Fin n) :=
+  WithLp.toLp 2 fun y ↦ planeWave n j y
+
+/-- The coordinates of the plane wave vector. `db: plane-wave-vector` -/
+@[simp] theorem planeWaveVec_apply (n : ℕ) (j : ℝ) (y : Fin n) :
+    planeWaveVec n j y = planeWave n j y := rfl
 
 /-- The shift sends each site to its cyclic successor and multiplies the last column by `γ`.
+Here `-1 : Fin n` is the last site `n - 1`.
 `db: twisted-shift` -/
 noncomputable def twistedShift (n : ℕ) [NeZero n] (γ : ℂ) : Matrix (Fin n) (Fin n) ℂ :=
   ((finRotate n)⁻¹).permMatrix ℂ * Matrix.diagonal (fun y ↦ if y = -1 then γ else 1)
