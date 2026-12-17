@@ -1,0 +1,175 @@
+\modulehead{range-central-charge}{Commutator range one forces\texorpdfstring{\\}{ }zero central charge; range two fixes the second-neighbour moment}
+\begin{statement}
+\texttt{fourier}. Let $H$ be a complex inner-product space, let
+$N,R\in\NN$ with $N>2R$, let $h\colon\Zmod{N}\to\BH{H}$ have
+commutator range at most $R$, and let $s\in\{1,-1\}$, $a\in\RR$ and
+$\Omega\in H$. Put $\theta=2\pi/N$, $\kappa=N/(2\pi)$, and let $L_m$
+be the lattice modes of $(\kappa h,s,a)$. Let
+$f(m)=\ip{\Omega}{\comm{L_m}{L_{-m}}\Omega}$ and
+$b_r=N^{-1}\sum_{l\in\Zmod{N}}\ip{\Omega}{\comm{h_{l+r}}{h_l}\Omega}$.
+For every $m\in\ZZ$,
+\[
+ f(m)=2\ii s\kappa^2N\sum_{r=1}^R b_r\sin(rm\theta).
+\]
+
+\texttt{range\_one}. For each integer $N\ge1$ let $H_N$ be a complex
+inner-product space, let $h_N\colon\Zmod{N}\to\BH{H_N}$, and let $\Omega_N\in H_N$ satisfy $\norm{\Omega_N}=1$.
+Let $C\in\RR$ and suppose that for all sufficiently large $N$,
+$\norm{h_{N,j}}\le C$ for every $j$ and $h_N$ has commutator range
+at most one. Let $s\in\{1,-1\}$, let $a_N\in\RR$, and let $L_{N,m}$
+be the lattice modes of $(\kappa_N h_N,s,a_N)$, where $\kappa_N=N/(2\pi)$.
+Let $f_N(m)=\ip{\Omega_N}{\comm{L_{N,m}}{L_{N,-m}}\Omega_N}$.
+If $c\in\CC$, $f_N(1)\to0$ and $f_N(2)\to c/2$ as $N\to\infty$,
+then $c=0$.
+
+\texttt{range\_two}. Use the hypotheses of \texttt{range\_one}
+with commutator range at most two in place of at most one. Let
+$b_{N,r}=N^{-1}\sum_{l\in\Zmod{N}}
+\ip{\Omega_N}{\comm{h_{N,l+r}}{h_{N,l}}\Omega_N}$ for $N\ge1$.
+Then $b_{N,2}\to\ii c/(48\pi s)$, there exists $K\in\RR$ such that
+$\abs{b_{N,1}+2b_{N,2}}\le K/N^2$ for all sufficiently large $N$,
+and $\abs{c}\le96\pi C^2$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The Fourier identity holds for all the data of
+\mref{range-central-charge.fourier} and every $m\in\ZZ$.
+
+\step{2}{1} For each such choice of data and every $m\in\ZZ$,
+\[
+ f(m)=\kappa^2 N\sum_{r\in\Zmod{N}}\rou{N}^{smr}b_r,
+\]
+where we let the expression for $b_r$ in the statement apply also
+to $r\in\Zmod{N}$.
+\pf By \dref{lattice-mode}, $L_m=\kappa\sum_j\rou{N}^{smj}h_j+
+\kron{m}{0}a\one$. The phase depends only on the class of $j$ since
+$\rou{N}^N=1$. The scalar term commutes with every operator. Complex
+bilinearity of the commutator gives the coefficient
+$\kappa^2\rou{N}^{sm(j-l)}$ for $\comm{h_j}{h_l}$ in the double sum.
+For fixed $l$, reindex by the bijection $r=j-l$ and use linearity
+of the inner product in its second slot. The sum over $l$ at fixed
+$r$ is $Nb_r$ by the expression in the statement.
+
+\step{2}{2} For these data, $b_0=0$ and $b_{-r}=-b_r$ for every
+$r\in\Zmod{N}$.
+\pf Every commutator at $r=0$ has two equal operands. In $b_{-r}$,
+reindex by $l=k+r$, so its summand becomes
+$\ip{\Omega}{\comm{h_k}{h_{k+r}}\Omega}$.
+Antisymmetry of the commutator yields the negative of $b_r$ after
+summing.
+
+\step{2}{3} For these data, every nonzero class $r$ with $b_r\ne0$
+has a unique representative among $1,\ldots,R,-1,\ldots,-R$.
+\pf Let $q$ be the representative with $0\le q<N$. The two directed
+lengths between $l$ and $l+r$ are $q$ and $N-q$ for $q\ne0$, so their
+cyclic distance is $\min(q,N-q)$. If both lengths exceed $R$, every
+summand in $b_r$ vanishes by \dref{commutator-range}. Otherwise
+$q\le R$ or $N-q\le R$, yielding one of the indicated representatives.
+They are distinct modulo $N$ because the absolute difference of
+any two is at most $2R<N$. When $R=0$ there are no such classes.
+
+\qedstep{2} \pf By $\langle2\rangle1$--$\langle2\rangle3$, pair $r$
+with $-r$ for $1\le r\le R$. Their combined contribution before the
+common factor $\kappa^2N$ is
+$b_r(\rou{N}^{smr}-\rou{N}^{-smr})=2\ii s b_r\sin(rm\theta)$
+by the exponential expression for sine and $s\in\{1,-1\}$.
+The same expression is zero at $m=0$.
+
+\step{1}{2} Under the hypotheses of \texttt{range\_one},
+$c=0$.
+\pf Let $\theta_N=2\pi/N$ for $N\ge1$. For all sufficiently large $N$,
+$N>2$ and the commutator range is at most one. Apply $\langle1\rangle1$
+at $m=1,2$ and substitute $\sin(2\theta_N)=2\cos\theta_N\sin\theta_N$,
+obtained from the exponential expressions for sine and cosine.
+This yields $f_N(2)=2\cos\theta_N\,f_N(1)$ without division.
+Since $\abs{\cos\theta_N}\le1$ and $f_N(1)\to0$, the limit of
+$f_N(2)$ is $0$. Its stipulated limit is $c/2$, so $c=0$.
+
+\step{1}{3} Under the hypotheses of \texttt{range\_two},
+the limit, rate and bound in that output hold.
+
+\step{2}{1} For all sufficiently large $N$, setting $\theta=\theta_N$
+and $\kappa=\kappa_N$ at that size, we have
+\begin{align*}
+ f_N(2)-2\cos\theta\,f_N(1)&=P_N b_{N,2},
+ &P_N&=-8\ii s\kappa^2N\sin(2\theta)\sin(3\theta/2)\sin(\theta/2),\\
+ f_N(1)&=Q_N(b_{N,1}+2\cos\theta\,b_{N,2}),
+ &Q_N&=2\ii s\kappa^2N\sin\theta .
+\end{align*}
+\pf Apply $\langle1\rangle1$ with $R=2$ for all $N>4$ at which
+the range bound holds. Use $\sin(2\theta)=2\sin\theta\cos\theta$
+in the expression for $f_N(1)$ and to cancel the $b_{N,1}$ term in
+the subtraction. The other sine factor in the difference is
+\begin{align*}
+ \sin(4\theta)-2\cos\theta\sin(2\theta)
+ &=2\sin(2\theta)(\cos(2\theta)-\cos\theta)\\
+ &=-4\sin(2\theta)\sin(3\theta/2)\sin(\theta/2),
+\end{align*}
+where the double-angle and cosine difference identities follow
+by expanding the trigonometric functions as sums of exponentials.
+
+\step{2}{2} For every real $x$ with $0<\abs{x}\le1$,
+$\abs{\sin x/x-1}\le x^2$ and $\abs{1-\cos x}\le x^2$.
+\pf The odd and even parts of the exponential series express
+$\sin x/x-1$ and $\cos x-1$ as sums over $k\ge1$ of
+$(-1)^k x^{2k}/(2k+1)!$ and $(-1)^k x^{2k}/(2k)!$, respectively.
+For either sum, $\abs{x}^{2k}\le x^2$ and the factorial denominator
+is at least $2^k$, since $(2k)!=\prod_{j=1}^k(2j)(2j-1)$.
+Thus each sum has absolute value at most
+$x^2\sum_{k\ge1}2^{-k}=x^2$.
+
+\step{2}{3} As $N\to\infty$, $P_N=-24\pi\ii s+O(N^{-2})$ and
+$Q_N/N^2\to\ii s/\pi$.
+\pf In $P_N$ of $\langle2\rangle1$, every sine factor is its argument
+times $1+O(N^{-2})$ by $\langle2\rangle2$ and $\theta_N=2\pi/N$.
+The product of the three corrections is $1+O(N^{-2})$ by expansion,
+since terms involving at least two errors are $O(N^{-4})$.
+The product of the three arguments is $(3/2)\theta_N^3$ and
+$\kappa_N^2N\theta_N^3=2\pi$, so the leading coefficient is
+$-8\ii s(3/2)(2\pi)=-24\pi\ii s$.
+In $Q_N$ of $\langle2\rangle1$, use $\kappa_N^2N\theta_N=N^2/(2\pi)$
+to get $Q_N/N^2=(\ii s/\pi)(\sin\theta_N/\theta_N)$.
+The last ratio tends to $1$ by $\langle2\rangle2$.
+
+\step{2}{4} As $N\to\infty$, $b_{N,2}\to\ii c/(48\pi s)$.
+\pf The first left side in $\langle2\rangle1$ tends to $c/2$ by
+the hypotheses on $f_N(1),f_N(2)$ and $\abs{\cos\theta_N}\le1$.
+By $\langle2\rangle3$, $P_N$ tends to $-24\pi\ii s\ne0$. Taking the
+limit of the quotient gives $(c/2)/(-24\pi\ii s)=\ii c/(48\pi s)$.
+
+\step{2}{5} For all sufficiently large $N$, $\abs{b_{N,2}}\le2C^2$.
+\pf For any such $N$ and any $v\in H_N$, the unit norm hypothesis gives
+$\norm{v-\ip{\Omega_N}{v}\Omega_N}^2
+=\norm{v}^2-\abs{\ip{\Omega_N}{v}}^2\ge0$. For every $l$, apply
+this inequality with $v=\comm{h_{N,l+2}}{h_{N,l}}\Omega_N$.
+Each of the two products in $v$ gives a vector of norm at most
+$C^2$ by successive applications of the operator norm bound to
+$\Omega_N$ and the intermediate vector. By the triangle inequality,
+each summand in $b_{N,2}$ has absolute value at most $2C^2$.
+There are $N$ summands and the prefactor is $1/N$.
+
+\step{2}{6} With $K=2\pi+16\pi^2 C^2$, for all sufficiently large $N$,
+$\abs{b_{N,1}+2b_{N,2}}\le K/N^2$.
+\pf By $\langle2\rangle3$, eventually $\abs{Q_N}\ge N^2/(2\pi)$.
+Also eventually $\abs{f_N(1)}\le1$ by its limit. The second identity
+of $\langle2\rangle1$ gives
+\[
+ b_{N,1}+2b_{N,2}=\frac{f_N(1)}{Q_N}+2(1-\cos\theta_N)b_{N,2}.
+\]
+The first term has absolute value at most $2\pi/N^2$. The second
+has absolute value at most $4C^2\theta_N^2$ by
+$\langle2\rangle2$ and $\langle2\rangle5$. Substituting
+$\theta_N=2\pi/N$ proves the bound.
+
+\step{2}{7} The limit parameter satisfies $\abs{c}\le96\pi C^2$.
+\pf Take absolute values in the convergence of $\langle2\rangle4$.
+The limiting absolute value is $\abs{c}/(48\pi)$ because
+$\abs{\ii}=\abs{s}=1$. By $\langle2\rangle5$ it is at most $2C^2$.
+Multiply by $48\pi$.
+
+\qedstep{2} \pf The three claims are $\langle2\rangle4$,
+$\langle2\rangle6$ and $\langle2\rangle7$.
+
+\qedstep{1} \pf The three outputs are $\langle1\rangle1$,
+$\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}

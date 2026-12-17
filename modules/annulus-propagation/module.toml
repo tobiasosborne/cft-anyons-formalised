@@ -1,0 +1,68 @@
+id = "annulus-propagation"
+title = "A small one-step residual propagates to all positive times, derivatives and energy windows"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["A3"]
+source_files = ["research/annulus-test.md", "research/reviews/annulus-test.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.AnnulusPropagation"
+prover = ""
+reviewer = ""
+notes = '''Items 3 to 5 of A3 (annulus-test.md §2). Functions on [0,∞] of the energy d are written as functions
+g on [0,1] of e^{-td}, which is the same algebra (∞ ↦ 0) and needs only positive contractions A_i and
+0 ≤ Λ ≤ 1, not an energy operator. `heat` translates back to D_i ≥ 0 bounded (the source: finite
+dimension, so D is bounded). The exact angular transfer e^{2πims/N} of the source is dropped: it is
+immediate from U Π_s = e^{2πis/N} Π_s and [U, D] = 0 and has no limit content. The lower window is
+stated for [0,E'] instead of [0,E'), which is stronger. Spectral windows use the carrier strand's
+spectral-subspace-le on finite-dimensional spaces.'''
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[output]]
+name = "power"
+type = '''(A : H →L[ℂ] H) (h0 : 0 ≤ A) (h1 : A ≤ 1) (Λ : K →L[ℂ] K) (hΛ0 : 0 ≤ Λ) (hΛ1 : Λ ≤ 1) (X : K →L[ℂ] H) (k : ℕ) :
+  ‖A ^ k ∘L X - X ∘L Λ ^ k‖ ≤ k * ‖A ∘L X - X ∘L Λ‖'''
+statement = '''Let $0\le A\le\one$ on a Hilbert space $H$, $0\le\Lambda\le\one$ on a finite-dimensional Hilbert space $K$, $X\colon K\to H$ bounded and $R=AX-X\Lambda$. Then $\norm{A^kX-X\Lambda^k}\le k\norm{R}$ for all $k\in\NN$.'''
+lean = "CftAnyons.Annulus.norm_pow_comp_sub_le"
+
+[[output]]
+name = "functional"
+type = '''(A i, 0 ≤ A i ≤ 1, Λ, 0 ≤ Λ ≤ 1, X i, B with ‖X i‖ ≤ B eventually, ‖R i‖ → 0) (𝒦 : Set C(Set.Icc (0:ℝ) 1, ℂ)) (h𝒦 : IsCompact 𝒦) :
+  Tendsto (fun i ↦ ⨆ g ∈ 𝒦, ‖cfc g (A i) ∘L X i - X i ∘L cfc g Λ‖) l (𝓝 0)'''
+statement = '''Let $0\le A_i\le\one$ on Hilbert spaces $H_i$, $0\le\Lambda\le\one$ on a finite-dimensional Hilbert space $K$, $X_i\colon K\to H_i$ with $\norm{X_i}$ eventually bounded and $\norm{A_iX_i-X_i\Lambda}\to0$ along $l$. Then $\norm{g(A_i)X_i-X_ig(\Lambda)}\to0$ uniformly for $g$ in any norm-compact subset of $\Cont{[0,1]}$, in particular for each $g$.'''
+lean = "CftAnyons.Annulus.tendsto_cfc_comp_sub"
+
+[[output]]
+name = "heat"
+type = '''(t : ℝ) (ht : 0 < t) (D i : H i →L[ℂ] H i) (hD : 0 ≤ D i) (Δ : K →L[ℂ] K) (hΔ : 0 ≤ Δ) (hX : ‖X i‖ ≤ B eventually)
+  (hR : ‖exp(-t D i) X i - X i exp(-t Δ)‖ → 0) :
+  (∀ a > 0, ∀ b, Tendsto (fun i ↦ ⨆ τ ∈ Set.Icc a b, ‖exp(-τ D i) X i - X i exp(-τ Δ)‖) l (𝓝 0)) ∧
+  (∀ k : ℕ, ∀ τ > 0, Tendsto (fun i ↦ ‖(D i)^k exp(-τ D i) X i - X i Δ^k exp(-τ Δ)‖) l (𝓝 0))'''
+statement = '''Let $t>0$, $D_i\ge0$ bounded on Hilbert spaces $H_i$, $\Delta\ge0$ on the finite-dimensional Hilbert space $K$, and $X_i$ as before with $\norm{\ee^{-tD_i}X_i-X_i\ee^{-t\Delta}}\to0$. Then $\ee^{-\tau D_i}X_i-X_i\ee^{-\tau\Delta}\to0$ in norm uniformly for $\tau$ in compact subsets of $(0,\infty)$, and $D_i^k\ee^{-\tau D_i}X_i-X_i\Delta^k\ee^{-\tau\Delta}\to0$ for every $k\in\NN$ and $\tau>0$.'''
+lean = "CftAnyons.Annulus.tendsto_heat_comp_sub"
+
+[[output]]
+name = "moments"
+type = '''(as heat) (k m : ℕ) (hkm : k < m) (hmom : ∃ C, ∀ᶠ i in l, ‖(D i)^m X i‖ ≤ C) : Tendsto (fun i ↦ ‖(D i)^k X i - X i Δ^k‖) l (𝓝 0)'''
+statement = '''Under the hypotheses of heat, if $\norm{D_i^mX_i}$ is eventually bounded for some $m>k$, then $D_i^kX_i-X_i\Delta^k\to0$ in norm.'''
+lean = "CftAnyons.Annulus.tendsto_pow_comp_sub_of_moment"
+
+[[output]]
+name = "windows"
+type = '''[FiniteDimensional ℂ H] (t > 0) (D : H →L[ℂ] H) (hD : 0 ≤ D) (X : K →L[ℂ] H) (Δ : K →L[ℂ] K) (hΔ : 0 ≤ Δ) (e : K) (δ : ℝ) (he : Δ e = (δ : ℂ) • e) :
+  let R := exp(-t D) X - X exp(-t Δ)
+  (∀ E, δ < E → ‖((1 - (spectralSubspaceLE D E).starProjection) (X e)‖ ≤ ‖R e‖ / (Real.exp (-t*δ) - Real.exp (-t*E))) ∧
+  (∀ E, E < δ → ‖(spectralSubspaceLE D E).starProjection (X e)‖ ≤ ‖R e‖ / (Real.exp (-t*E) - Real.exp (-t*δ)))'''
+statement = '''Let $H$ be finite-dimensional, $t>0$, $D\ge0$ on $H$, $\Delta\ge0$ on $K$, $X\colon K\to H$ and $R=\ee^{-tD}X-X\ee^{-t\Delta}$. If $\Delta e=\delta e$, then for every $E>\delta$ the component of $Xe$ in energies above $E$ has norm at most $\norm{Re}/(\ee^{-t\delta}-\ee^{-tE})$, and for every $E<\delta$ the component in energies at most $E$ has norm at most $\norm{Re}/(\ee^{-tE}-\ee^{-t\delta})$. (The source bounds by $\norm{R}$, with $\norm{e}=1$.)'''
+lean = "CftAnyons.Annulus.norm_window_le"

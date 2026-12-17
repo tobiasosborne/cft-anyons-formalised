@@ -1,0 +1,98 @@
+Fix the data for \mref{range-central-charge.fourier}. By \dref{lattice-mode},
+the coefficient of $h_j$ in $L_m$ is $\kappa\rou{N}^{smj}$. Its phase is
+$\ee^{\ii smj\theta}$ for any integer representative of $j$, since
+$\rou{N}^{N}=1$. The term $\kron{m}{0}a\one$ commutes with every operator.
+Expanding the commutator and taking the inner product in the second slot gives
+\[
+ f(m)=\kappa^2\sum_{j,l\in\Zmod{N}}\rou{N}^{sm(j-l)}
+       \ip{\Omega}{\comm{h_j}{h_l}\Omega}.
+\]
+Extend the expression for $b_r$ to $r\in\Zmod{N}$ by taking $l+r$ in that
+group. For each fixed $l$ the substitution $j=l+r$ is a bijection, so the
+last sum, including its prefactor, is
+$\kappa^2N\sum_{r\in\Zmod{N}}\rou{N}^{smr}b_r$. In $b_{-r}$, substitute
+$l=k+r$. The summand becomes $\ip{\Omega}{\comm{h_k}{h_{k+r}}\Omega}$,
+which is the negative of the summand of $b_r$ at $k$. Thus $b_{-r}=-b_r$.
+Also $b_0=0$ because $\comm{h_l}{h_l}=0$.
+
+Let $q\in\{0,\ldots,N-1\}$ represent $r$. The cyclic distance from $l+r$
+to $l$ is $\min(q,N-q)$. By \dref{commutator-range}, only classes with
+$q\le R$ or $N-q\le R$ can contribute. Since $2R<N$, the surviving
+nonzero classes are represented by the distinct integers
+$1,\ldots,R,-1,\ldots,-R$. Pairing the classes represented by $r$ and
+$-r$ gives the factor
+$\rou{N}^{smr}-\rou{N}^{-smr}=2\ii s\sin(rm\theta)$, since $s=1$ or
+$s=-1$. This proves the claimed formula
+\[
+ f(m)=2\ii s\kappa^2N\sum_{r=1}^R b_r\sin(rm\theta).
+\]
+The sum is empty if $R=0$, and both sides vanish if $m=0$.
+
+For \texttt{range\_one} and \texttt{range\_two}, write $\theta_N=2\pi/N$ and
+$\kappa_N=N/(2\pi)$ for $N\ge1$. In formulas at a given size write
+$\theta=\theta_N$ and $\kappa=\kappa_N$. For range at most one, the
+Fourier formula applies eventually, since $N>2$ eventually. It gives
+\[
+ f_N(2)=2\cos\theta\,f_N(1)
+\]
+by $\sin(2\theta)=2\sin\theta\cos\theta$. Thus
+$\abs{f_N(2)}\le2\abs{f_N(1)}\to0$, and the prescribed limit
+$c/2$ gives $c=0$.
+
+For range at most two, use the Fourier formula when $N>4$ and the
+range condition holds. Subtraction eliminates $b_{N,1}$ and gives
+\begin{align*}
+ f_N(2)-2\cos\theta\,f_N(1)&=P_N b_{N,2},\\
+ P_N&=2\ii s\kappa^2N\bigl(\sin(4\theta)-2\cos\theta\sin(2\theta)\bigr)\\
+    &=-8\ii s\kappa^2N\sin(2\theta)\sin(3\theta/2)\sin(\theta/2).
+\end{align*}
+The last equality uses the double-angle identity and
+$\cos(2\theta)-\cos\theta=-2\sin(3\theta/2)\sin(\theta/2)$.
+These identities follow by multiplying out the exponential expressions
+for sine and cosine.
+
+For $0<\abs{x}\le1$, the odd and even parts of the exponential series give
+\[
+ \abs{\frac{\sin x}{x}-1}
+ \le x^2\sum_{k=1}^\infty \frac{1}{(2k+1)!}\le x^2,
+ \qquad
+ \abs{1-\cos x}
+ \le x^2\sum_{k=1}^\infty \frac{1}{(2k)!}\le x^2,
+\]
+because $(2k+1)!\ge (2k)!\ge 2^k$. For all sufficiently large $N$,
+these estimates apply at $\theta,2\theta,3\theta/2,\theta/2$.
+Each sine factor of $P_N$ is its argument times $1+O(N^{-2})$.
+Multiplying the three factors preserves that relative error, since
+all mixed error terms are $O(N^{-4})$ or smaller. Using
+$\kappa^2N\theta^3=2\pi$ gives
+\[
+ P_N=-8\ii s(2\pi)(2)(3/2)(1/2)+O(N^{-2})
+     =-24\pi\ii s+O(N^{-2}).
+\]
+The limit is nonzero. The left side of the equation for $P_N b_{N,2}$
+tends to $c/2$, because $\abs{\cos\theta}\le1$. Dividing by $P_N$
+for sufficiently large $N$ gives $b_{N,2}\to\ii c/(48\pi s)$.
+
+For all sufficiently large $N$, each $h_{N,j}$ has norm at most $C$.
+For any $v\in H_N$, the squared norm of
+$v-\ip{\Omega_N}{v}\Omega_N$ equals
+$\norm{v}^2-\abs{\ip{\Omega_N}{v}}^2$, since $\norm{\Omega_N}=1$.
+Consequently the absolute value of each summand in $b_{N,2}$ is at
+most $2C^2$, by applying the operator norm bound to both compositions
+in the commutator. Averaging gives $\abs{b_{N,2}}\le 2C^2$, and taking
+the limit gives $\abs{c}/(48\pi)\le2C^2$.
+
+At $m=1$ the Fourier formula gives
+\[
+ f_N(1)=Q_N(b_{N,1}+2\cos\theta\,b_{N,2}),
+ \qquad Q_N=2\ii s\kappa^2N\sin\theta.
+\]
+Here $Q_N/N^2=(\ii s/\pi)(\sin\theta/\theta)$ tends to $\ii s/\pi$.
+Eventually $\abs{Q_N}\ge N^2/(2\pi)$ and $\abs{f_N(1)}\le1$.
+Adding $2(1-\cos\theta)b_{N,2}$ to $f_N(1)/Q_N$ therefore gives
+\[
+ \abs{b_{N,1}+2b_{N,2}}
+ \le \frac{2\pi}{N^2}+4C^2\theta^2
+ =\frac{2\pi+16\pi^2 C^2}{N^2}.
+\]
+This proves the stated rate and completes the three claims.
