@@ -1,5 +1,5 @@
 id = "heat-trace"
-title = "Heat traces of converging bounded operators converge"
+title = "Heat times converging bounded operators converges in trace norm"
 kind = "lemma"
 strand = "limits"
 status = "open"
@@ -9,11 +9,11 @@ source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.HeatTrace"
 prover = ""
 reviewer = ""
-notes = '''The step "replace the heat in the trace by the limit, approximate by a finite spectral sum" of thermal-probes.md §2, uniform in a parameter because the filter need not be countably generated.
-It also gives the traces of closed words at the end of §3, in scalar form; the trace-norm form of the source is not stated, since Mathlib has no trace class.
-REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
-norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
-Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+notes = '''The step "replace the heat in the trace by the limit, approximate by a finite spectral sum" of thermal-probes.md §2, and the trace-norm convergence of closed words at the end of §3 (with smeared-products),
+uniform in a parameter because the filter need not be countably generated. With Ŵ = j_i W_i j_i*: j_i W_i X_i j_i* − J w X J* = Ŵ(j_i X_i j_i* − J X J*) + (ŴJ − Jw) X J*. In the second term split X at a
+regular threshold into a part of finite rank and a part of small trace norm. The side with the heat on the left is the adjoint statement, since full-output-convergence contains the adjoints.
+Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
+the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
 [[input]]
 kind = "definition"
@@ -34,42 +34,53 @@ ref = "mathlib-cfc-calculus"
 
 [[input]]
 kind = "module"
-name = "bands"
-ref = "heat-bands.bands"
-type = "bands converge in norm at regular r"
-
-[[input]]
-kind = "module"
-name = "tail"
-ref = "heat-bands.tail"
-type = "Tr X_i(1 − band) ≤ ε eventually"
-
-[[input]]
-kind = "module"
 name = "regular"
 ref = "heat-bands.regular"
 type = "finitely many spectral points above r"
 
 [[input]]
 kind = "module"
-name = "functions"
-ref = "heat-functions.functions"
-type = "functions of the heat converge"
+name = "basis"
+ref = "trace-in-bases.basis"
+type = "‖X‖_tr = Σ ⟨b_n, X b_n⟩ for X ≥ 0"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
 
 [[input]]
 kind = "module"
-name = "basis"
-ref = "positive-trace-basis.basis"
-type = "tr⁺ X = Σ ⟨b_n, X b_n⟩"
+name = "trace_norm"
+ref = "extended-trace-norm.norm"
+type = "‖T‖ ≤ ‖T‖_tr, triangle inequality, adjoints"
 
-[[output]]
-name = "summable"
-type = '''(X) (hX : 0 ≤ X) (hT : positiveTrace X ≠ ⊤) (w : H →L[ℂ] H) (b : HilbertBasis κ ℂ H) : Summable (fun n ↦ ⟪b n, (X ∘L w) (b n)⟫_ℂ) ∧ ‖∑' n, ⟪b n, (X ∘L w) (b n)⟫_ℂ‖ ≤ ‖w‖ * (positiveTrace X).toReal'''
-statement = '''Let $X\ge0$ in $\BH{H}$ with $\ptr{X}<\infty$, $w\in\BH{H}$ and $(b_n)$ an orthonormal basis. Then $\sum_n\ip{b_n}{Xwb_n}$ converges absolutely and its absolute value is at most $\norm{w}\ptr{X}$.'''
-lean = "CftAnyons.summable_trace_mul"
+[[input]]
+kind = "module"
+name = "ideal"
+ref = "extended-trace-norm.ideal"
+type = "‖ATB‖_tr ≤ ‖A‖ ‖T‖_tr ‖B‖"
+
+[[input]]
+kind = "module"
+name = "finite_rank"
+ref = "extended-trace-norm.finite_rank"
+type = "‖T‖_tr ≤ rank(T) ‖T‖"
+
+[[input]]
+kind = "module"
+name = "trace"
+ref = "trace-in-bases.trace"
+type = "absolute convergence, bound and basis independence of the trace"
 
 [[output]]
 name = "limit"
-type = '''(P : HeatLimit l K G 𝓗) (b : HilbertBasis κ ℂ 𝓗) (W : Θ → ∀ i, K i →L[ℂ] K i) (w : Θ → 𝓗 →L[ℂ] 𝓗) (hW : P.FullOutput W w) : ∀ ε > 0, ∀ᶠ i in l, ∀ θ, ‖LinearMap.trace ℂ (K i) (X i ∘L W θ i) - ∑' n, ⟪b n, (X ∘L w θ) (b n)⟫_ℂ‖ < ε'''
-statement = '''For a heat limit, an orthonormal basis $(b_n)$ of $\Hlim$ and a family $W_i(\theta)$ that converges to $w(\theta)$ in full output uniformly on $\Theta$ (\dref{full-output-convergence}): $\Tr(X_iW_i(\theta))\to\sum_n\ip{b_n}{Xw(\theta)b_n}$ along $l$, uniformly on $\Theta$.'''
+type = '''(P : HeatLimit l K G 𝓗) (W : Θ → ∀ i, K i →L[ℂ] K i) (w : Θ → 𝓗 →L[ℂ] 𝓗) (hW : P.FullOutput W w) : ∀ ε > 0, ∀ᶠ i in l, ∀ θ,
+  extendedTraceNorm (j i ∘L W θ i ∘L X i ∘L (j i)† - J ∘L w θ ∘L X ∘L J†) < ε ∧ extendedTraceNorm (j i ∘L X i ∘L W θ i ∘L (j i)† - J ∘L X ∘L w θ ∘L J†) < ε'''
+statement = '''For a heat limit (\dref{heat-limit}) and a family $W_i(\theta)$ that converges to $w(\theta)$ in full output uniformly on $\Theta$ (\dref{full-output-convergence}): $\xtnorm{j_iW_i(\theta)X_i\adj{j_i}-Jw(\theta)X\adj{J}}\to0$ and $\xtnorm{j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}}\to0$ along $l$, uniformly on $\Theta$.'''
+lean = "CftAnyons.HeatLimit.tendsto_traceNorm_mul"
+
+[[output]]
+name = "scalar"
+type = '''(P : HeatLimit l K G 𝓗) (b : HilbertBasis κ ℂ 𝓗) (W) (w) (hW : P.FullOutput W w) : ∀ ε > 0, ∀ᶠ i in l, ∀ θ, ‖LinearMap.trace ℂ (K i) (X i ∘L W θ i) - ∑' n, ⟪b n, (X ∘L w θ) (b n)⟫_ℂ‖ < ε'''
+statement = '''Under the same hypotheses and for an orthonormal basis $(b_n)$ of $\Hlim$: $\Tr(X_iW_i(\theta))\to\sum_n\ip{b_n}{Xw(\theta)b_n}$ along $l$, uniformly on $\Theta$.'''
 lean = "CftAnyons.HeatLimit.tendsto_trace"
