@@ -2,13 +2,14 @@ id = "wedge-pairs"
 title = "Adjacent pairs move through a wedge without a sign"
 kind = "lemma"
 strand = "modes"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "a9aa2bd45bf99c69a77dea3fdcff98210baae56015d7582af8ffae325e8aed99"
 rows = ["W42"]
 source_files = ["research/variable-bank.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.WedgePairs"
 prover = "GPT-6.2 Sol"
-reviewer = ""
+reviewer = "Claude Opus 5.5"
 notes = '''Item 5 of Theorem W42, stated for an arbitrary merged order in which the filled slots come in adjacent
 pairs, over any commutative ring. The layout of W43 §1 places the filled details in such pairs (cells $c'_l$, sites
 $4c'_l$ and $4c'_l+1$); that verification belongs to the W43 layout module.'''
@@ -27,9 +28,9 @@ ref = "mathlib-exterior-square-zero"
 
 [[output]]
 name = "pairs"
-type = '''[CommRing R] [LinearOrder L] [Fintype L] (Y : Finset L) (hY : Y.card = 2 * D) (y := Y.orderEmbOfFin hY)
-  (hadj : ∀ l : Fin D, ∀ z, ¬ (y ⟨2l, _⟩ < z ∧ z < y ⟨2l+1, _⟩)) (v : L → M) (J : Finset L) (hJ : Disjoint J Y) :
+type = '''[CommRing R] [AddCommGroup E] [Module R E] [LinearOrder L] (Y : Finset L) (hY : Y.card = 2 * D) (y := Y.orderEmbOfFin hY)
+  (hadj : ∀ l : Fin D, ∀ z, ¬ (y ⟨2l, _⟩ < z ∧ z < y ⟨2l+1, _⟩)) (v : L → E) (J : Finset L) (hJ : Disjoint J Y) :
   (wedge of v over J in increasing order) * (wedge of v over Y in increasing order) = wedge of v over J ∪ Y in increasing order
-  (in ExteriorAlgebra R M)'''
-statement = '''Let $L$ be a finite linearly ordered set, $Y\subset L$ with elements $y_0<\dots<y_{2D-1}$ such that no element of $L$ lies strictly between $y_{2l}$ and $y_{2l+1}$ for any $l\in\upto{D}$, and $v\colon L\to E$ a family of vectors in a module over a commutative ring. For $J\subset L\setminus Y$, the wedge of the $v_z$ over $J$ in increasing order times the wedge of the $v_z$ over $Y$ in increasing order equals the wedge of the $v_z$ over $J\cup Y$ in increasing order, in the exterior algebra of $E$. (Hence, in W42, for every vector $\Phi$ of the exterior algebra of the coarse ring, $\Phi\wedge\Delta$ is the same configuration written in physical slot order.)'''
+  (in ExteriorAlgebra R E; the sentence on W42 is a consequence outside the type)'''
+statement = '''Let $L$ be a finite linearly ordered set, $Y\subset L$ with elements $y_0<\dots<y_{2D-1}$ such that no element of $L$ lies strictly between $y_{2l}$ and $y_{2l+1}$ for any $l\in\upto{D}$, and $v\colon L\to E$ a family of vectors in a module over a commutative ring. For $J\subset L\setminus Y$, the wedge of the $v_z$ over $J$ in increasing order times the wedge of the $v_z$ over $Y$ in increasing order equals the wedge of the $v_z$ over $J\cup Y$ in increasing order, in the exterior algebra of $E$. (Hence in W42, if the layout places the coarse slots in increasing order and each filled pair of detail slots in adjacent slots in this order, then for every vector $\Phi$ of the exterior algebra of the coarse ring and the wedge $\Delta$ of the filled slots in increasing order, $\Phi\wedge\Delta$ is the same configuration written in physical slot order.)'''
 lean = "CftAnyons.Modes.wedge_mul_wedge_pairs"
