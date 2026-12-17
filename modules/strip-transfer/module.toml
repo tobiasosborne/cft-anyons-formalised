@@ -1,0 +1,67 @@
+id = "strip-transfer"
+title = "Lemma 1 of E1: functions of strips converge with the strips"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["E1"]
+source_files = ["research/energy.md", "research/reviews/energy.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.StripTransfer"
+prover = ""
+reviewer = ""
+notes = '''Lemma 1 of energy.md §3. Part (b) of the source, for bounded functions on (0,1], is needed only for the
+unitaries x^{-it}. It is replaced by `unitary`, which has a shorter proof: on vectors Xw one has
+U_t X w = g_t(X) w with g_t continuous on [0,1], and ran X is dense. The source's splitting near 0 is avoided.
+The filter is arbitrary.'''
+
+[[input]]
+kind = "definition"
+ref = "stage-embedding"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[input]]
+kind = "truth"
+name = "real_spectrum"
+ref = "mathlib-selfadjoint-spectrum"
+
+[[input]]
+kind = "truth"
+name = "weierstrass"
+ref = "mathlib-weierstrass"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t exists, is unitary, U_t X = g_t(X)"
+
+[[output]]
+name = "functions"
+type = '''(S : StageEmbedding l H 𝓗) (T : ∀ i, H i →L[ℂ] H i) (h0 : ∀ i, 0 ≤ T i) (h1 : ∀ i, T i ≤ 1) (X : 𝓗 →L[ℂ] 𝓗) (hT : ∀ ξ, Tendsto (fun i ↦ S.J i (T i (S.Λ i ξ))) l (𝓝 (X ξ)))
+  (y : ∀ i, H i) (y₀ : 𝓗) (hy : Tendsto (fun i ↦ S.J i (y i)) l (𝓝 y₀)) (𝒦 : Set C(Set.Icc (0:ℝ) 1, ℂ)) (h𝒦 : IsCompact 𝒦) :
+  (l.NeBot → 0 ≤ X ∧ X ≤ 1) ∧ ∀ ε > 0, ∀ᶠ i in l, ∀ g ∈ 𝒦, ‖S.J i (cfc (ext g) (T i) (y i)) - cfc (ext g) X y₀‖ < ε'''
+statement = '''Let a stage embedding with complete spaces along a nontrivial filter $l$ be given, $T_i\in\BH{\Hst{i}}$ with $0\le T_i\le\one$ and $\Emb{i}T_i\adj{\Emb{i}}\to X$ strongly. Then $0\le X\le\one$. If $y_i\in\Hst{i}$ and $\Emb{i}y_i\to y$, then $\Emb{i}g(T_i)y_i\to g(X)y$ for every $g\in\Cont{[0,1]}$, uniformly for $g$ in a norm-compact set. In particular $\Emb{i}g(T_i)\adj{\Emb{i}}\to g(X)$ strongly.'''
+lean = "CftAnyons.StageEmbedding.tendsto_cfc_apply"
+
+[[output]]
+name = "unitary"
+type = '''(same, every T i injective, X injective) (a b : ℝ) : ∀ ε > 0, ∀ᶠ i in l, ∀ t ∈ Set.Icc a b, ‖S.J i (stripUnitary (T i) t (y i)) - stripUnitary X t y₀‖ < ε'''
+statement = '''If in addition the $T_i$ and $X$ are injective, then $\Emb{i}\Ug{T_i}{t}y_i\to\Ug{X}{t}y$, uniformly for $t$ in compact subsets of $\RR$.'''
+lean = "CftAnyons.StageEmbedding.tendsto_stripUnitary_apply"

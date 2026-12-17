@@ -1,0 +1,25 @@
+id = "spreading-phase"
+title = "A finite spectrum whose return amplitude decays at every fixed nonzero time"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L65"]
+source_files = ["research/finite-records.md", "research/reviews/finite-records.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.SpreadingPhase"
+prover = ""
+reviewer = ""
+notes = '''finite-records.md §1, equation (1), for any 0 < a < b and d ≥ 1 and with explicit constants. The source takes
+a = l⁴, b = e^l, d = ⌈b²⌉. The weights are the masses of dx/(x log(b/a)) on d equal subintervals.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[output]]
+name = "phase"
+type = '''(a b : ℝ) (ha : 0 < a) (hab : a < b) (d : ℕ) (hd : 1 ≤ d) : ∃ (lam w : Fin d → ℝ), (∀ r, a ≤ lam r ∧ lam r ≤ b) ∧ (∀ r, 0 < w r) ∧ ∑ r, w r = 1 ∧
+  let φ : ℝ → ℂ := fun t ↦ ∑ r, (w r : ℂ) * Complex.exp (Complex.I * t * lam r)
+  (∀ t ≠ 0, ‖φ t‖ ≤ |t| * (b - a) / d + 2 / (a * |t| * Real.log (b / a))) ∧ ∀ t, |(φ t).im| ≤ |t| * (b - a) / d + 3 / Real.log (b / a)'''
+statement = '''Let $0<a<b$ and $d\ge1$. There are $\lambda_1,\dots,\lambda_d\in[a,b]$ and $w_1,\dots,w_d>0$ with $\sum_rw_r=1$ such that $\varphi(t)=\sum_rw_r\ee^{\ii t\lambda_r}$ satisfies $\abs{\varphi(t)}\le\frac{\abs{t}(b-a)}d+\frac2{a\abs{t}\log(b/a)}$ for $t\ne0$ and $\abs{\ImPart\varphi(t)}\le\frac{\abs{t}(b-a)}d+\frac3{\log(b/a)}$ for all $t\in\RR$.'''
+lean = "CftAnyons.exists_spreading_phase"

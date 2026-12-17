@@ -1,0 +1,61 @@
+Throughout, $H$ and $K$ are finite-dimensional complex inner product spaces. The trace of an operator $Z$ on $H$ is
+$\Tr Z=\sum_i\ip{v_i}{Zv_i}$ for every orthonormal basis $(v_i)$ of $H$. We use $\Tr(\adj{Z})=\conj{\Tr Z}$ and
+$\Tr(CD)=\Tr(DC)$ for $C\colon K\to H$ and $D\colon H\to K$. The square root $(\adj{X}X)^{1/2}$ in
+\dref{trace-norm} is a positive operator whose square is $\adj{X}X$. This is all we use about it.
+
+\paragraph{Eigenbases.}
+A self-adjoint operator $T$ on $H$ has an orthonormal basis of eigenvectors, with real eigenvalues. The proof is by
+induction on $\dimn{H}$. If $H=0$, the empty basis works. Otherwise the characteristic polynomial of $T$ has a complex
+root $\lambda$, so there is a unit vector $v$ with $Tv=\lambda v$. Then $\lambda=\ip{v}{Tv}=\ip{Tv}{v}=\conj{\lambda}$
+is real. If $\ip{v}{x}=0$, then $\ip{v}{Tx}=\ip{Tv}{x}=\lambda\ip{v}{x}=0$. So $T$ restricts to a self-adjoint operator
+on the orthogonal complement of $v$, which has smaller dimension, and $v$ together with a basis for the restriction is
+the basis we want. If $T\ge0$, every eigenvalue $\lambda_i=\ip{v_i}{Tv_i}$ is nonnegative.
+
+\paragraph{Square roots act by the root of the eigenvalue.}
+Let $S\ge0$, $s\ge0$ and $v\in H$ with $S^2v=s^2v$. Then $Sv=sv$. If $s=0$, then
+$\norm{Sv}^2=\ip{v}{S^2v}=0$. If $s>0$, put $w=Sv-sv$. Then $Sw+sw=S^2v-s^2v=0$, so
+$0=\RePart\ip{w}{Sw}+s\norm{w}^2\ge s\norm{w}^2$ and $w=0$.
+
+\paragraph{A formula for the trace norm.}
+Let $X$ be an operator on $H$. Since $\ip{x}{\adj{X}Xx}=\norm{Xx}^2$, the operator $\adj{X}X$ is positive. So there are
+an orthonormal basis $(v_i)$ of $H$ and real numbers $s_i\ge0$ with $\adj{X}Xv_i=s_i^2v_i$. Then
+$\ip{Xv_i}{Xv_j}=\ip{v_i}{\adj{X}Xv_j}=s_j^2\,\kron{i}{j}$. So the vectors $Xv_i$ are pairwise orthogonal and
+$\norm{Xv_i}=s_i$. By the previous paragraph $(\adj{X}X)^{1/2}v_i=s_iv_i$, hence
+\[
+ \tnorm{X}=\sum_is_i=\sum_i\norm{Xv_i}\ge0 .
+\]
+
+\paragraph{dual.}
+Let $\norm{Y}\le1$. Then
+\[
+ \abs{\Tr(YX)}=\Big|\sum_i\ip{v_i}{YXv_i}\Big|\le\sum_i\norm{YXv_i}\le\sum_i\norm{Xv_i}=\tnorm{X}.
+\]
+For equality let $I$ be the set of $i$ with $s_i>0$ and $u_i=s_i^{-1}Xv_i$ for $i\in I$. The family $(u_i)_{i\in I}$ is
+orthonormal. Define $Yh=\sum_{i\in I}\ip{u_i}{h}v_i$. Then $\norm{Yh}^2=\sum_{i\in I}\abs{\ip{u_i}{h}}^2\le\norm{h}^2$ by
+Bessel's inequality, so $\norm{Y}\le1$. For $j\in I$, $YXv_j=s_jYu_j=s_jv_j$. For $j\notin I$, $Xv_j=0$, so
+$YXv_j=0=s_jv_j$. Hence $\Tr(YX)=\sum_js_j=\tnorm{X}$.
+
+\paragraph{norm.}
+We know $\tnorm{X}\ge0$. For $x=\sum_ix_iv_i$ we have $\abs{x_i}\le\norm{x}$, so
+$\norm{Xx}\le\sum_i\abs{x_i}\,\norm{Xv_i}\le\norm{x}\,\tnorm{X}$. Thus $\norm{X}\le\tnorm{X}$, and $\tnorm{X}=0$ forces
+$X=0$. The formula gives $\tnorm{0}=0$.
+
+Let $X,X'$ be operators on $H$ and choose $Y$ with $\norm{Y}\le1$ and $\Tr(Y(X+X'))=\tnorm{X+X'}$. Then
+$\tnorm{X+X'}\le\abs{\Tr(YX)}+\abs{\Tr(YX')}\le\tnorm{X}+\tnorm{X'}$. Let $a\in\CC$ and choose $Y$ with
+$\norm{Y}\le1$ and $\Tr(YaX)=\tnorm{aX}$. Then $\tnorm{aX}=\abs{a}\,\abs{\Tr(YX)}\le\abs{a}\,\tnorm{X}$. If $a\ne0$, the
+same inequality for $a^{-1}$ and $aX$ gives $\tnorm{X}\le\abs{a}^{-1}\tnorm{aX}$. If $a=0$, both sides of
+$\tnorm{aX}=\abs{a}\,\tnorm{X}$ are $0$.
+
+Finally choose $Y$ with $\norm{Y}\le1$ and $\Tr(Y\adj{X})=\tnorm{\adj{X}}$. Since $\Tr(Y\adj{X})$ is the conjugate of
+$\Tr(X\adj{Y})=\Tr(\adj{Y}X)$ and $\norm{\adj{Y}}\le1$, we get $\tnorm{\adj{X}}\le\tnorm{X}$. Applied to $\adj{X}$ this
+gives the reverse inequality.
+
+\paragraph{ideal.}
+Let $A\colon K\to H$, $X\colon K\to K$ and $B\colon H\to K$ be linear and $m=\norm{A}\,\norm{B}$. If $m=0$, then $A=0$ or
+$B=0$, so $AXB=0$ and both sides are $0$. Let $m>0$ and choose $Y$ on $H$ with $\norm{Y}\le1$ and
+$\Tr(YAXB)=\tnorm{AXB}$. The operator $Y'=m^{-1}BYA$ on $K$ has $\norm{Y'}\le1$, and by cyclicity
+$\Tr(YAXB)=\Tr(BYAX)=m\Tr(Y'X)$. Hence $\tnorm{AXB}\le m\,\tnorm{X}$.
+
+\paragraph{pos.}
+Let $X\ge0$. Then $\adj{X}X=X^2$, so $X^2v_i=s_i^2v_i$, and the second paragraph with $S=X$ gives $Xv_i=s_iv_i$. Hence
+$\Tr X=\sum_is_i=\tnorm{X}$.

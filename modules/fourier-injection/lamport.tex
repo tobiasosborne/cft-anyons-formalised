@@ -1,0 +1,239 @@
+\modulehead{fourier-injection}{Nested Fourier injections compose, carry low modes exactly and converge in energy at rate \texorpdfstring{\(n^{-2}\)}{1/n squared}}
+
+\begin{statement}
+Let \(\alpha\in\RR\), let \(\gamma=\ee^{2\pi\ii\alpha}\), and for \(n\ge1\) use the
+window \(W_n\) and vectors \(\varphi_q^{(n)}=\pw{n}{-q}\) of \dref{fourier-injection}.
+For \(p\in\NN\) and \(1\le N\le M\) let \(H_n=\dG{p}{h_n^\gamma}\) and
+\(V=\Extm{p}{S^{M\leftarrow N}_\alpha}\).
+\begin{description}
+\item[isometry\_comp] For \(1\le N\le M\le L\), \(S^{M\leftarrow N}_\alpha\) is an
+isometry and \(S^{L\leftarrow M}_\alpha S^{M\leftarrow N}_\alpha=S^{L\leftarrow N}_\alpha\).
+\item[energy] Let \(\varepsilon_n(q)=4n^2\sin^2(\pi q/n)\) for \(n\ge1\).
+For every \(q\in\alpha+\ZZ\),
+\[
+ h^\gamma_n\pw{n}{-q}=\varepsilon_n(q)\pw{n}{-q},
+ \qquad 0\le4\pi^2 q^2-\varepsilon_n(q)\le\frac{4\pi^4}{3n^2}q^4 .
+\]
+The map \(V\) sends \(\pw{N}{-q_0}\wedge\cdots\wedge\pw{N}{-q_{p-1}}\) to
+\(\pw{M}{-q_0}\wedge\cdots\wedge\pw{M}{-q_{p-1}}\) for \(q_i\in W_N\).
+For \(Q\ge0\), let \(L_Q\) be the span of such wedges at size \(N\) with all
+\(\abs{q_i}\le Q\). Then for all \(x\in L_Q\),
+\[
+ \norm{(H_MV-VH_N)x}\le\frac{4\pi^4}{3}\,p\,\frac{Q^4}{N^2}\norm{x}.
+\]
+\item[ground] Let \(n\ge1\) and \(p\le n\). The ground space of \(\dG{p}{h^\gamma_n}\)
+on \(\Ext{p}{\Cn{n}}\) is spanned by the wedges
+\(\pw{n}{-q_0}\wedge\cdots\wedge\pw{n}{-q_{p-1}}\) over the \(p\)-element sets of labels
+in \(W_n\) of least \(\sum_i\abs{q_i}\), equivalently of least \(\sum_i\varepsilon_n(q_i)\).
+It is one-dimensional if \(p=n\). For \(p<n\) it is two-dimensional if \(p\ge1\)
+and either \(\alpha\in\ZZ\) and \(p\) is even, or \(\alpha\in\tfrac12+\ZZ\) and \(p\)
+is odd, and one-dimensional otherwise. For \(1\le N\le M\), \(V\) maps the ground
+space at \(N\) onto the ground space at \(M\) if \(p<N\), and into it if \(p=N\).
+\item[ground\_energy\_limit] Fix $p$. For each real $\alpha$ let $E_0(n,\alpha)$ be the least eigenvalue of $\dG{p}{h^\gamma_n}$, where $\gamma=\ee^{2\pi\ii\alpha}$, $n\ge1$ and $n\ge p$, and $E_\infty(\alpha)=4\pi^2\min\sum_{q\in A}q^2$ over $p$-element subsets $A\subset\alpha+\ZZ$. Then $\abs{E_0(n,\alpha)-E_\infty(\alpha)}\le C_p/n^2$ for all such $n$, with $C_p$ depending only on $p$. For every finite set $T$ of twists there is $n_0\ge\max(1,p)$ such that for $n\ge n_0$ every $\alpha\in T$ that minimises $E_0(n,\cdot)$ over $T$ also minimises $E_\infty$ over $T$.
+\end{description}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For \(n\ge1\), \(W_n\) consists of \(n\) consecutive elements of
+\(\alpha+\ZZ\), and \((\varphi_q^{(n)})_{q\in W_n}\) is an orthonormal basis of \(\Cn{n}\).
+If \(1\le N\le M\), then \(W_N\subset W_M\).
+\pf Let \(k=\lfloor n/2-\alpha\rfloor\). The integers \(q-\alpha\) for \(q\in W_n\)
+are exactly \(k-n+1,\ldots,k\) by the half-open interval of \dref{fourier-injection}.
+Thus the labels \(-q\) are also consecutive, starting at \(-\alpha-k\), and
+\mref{plane-waves.onb} applies. The intervals \((-N/2,N/2]\subset(-M/2,M/2]\)
+give the nesting after intersection with \(\alpha+\ZZ\).
+
+\step{1}{2} \texttt{isometry\_comp} holds.
+\pf By \dref{fourier-injection}, \(S^{M\leftarrow N}_\alpha\) sends each member of the
+orthonormal basis at \(N\) to the member with the same label at \(M\). These images
+are orthonormal by \(\langle1\rangle1\), so the squared norm of an expansion is
+the sum of the same squared moduli of coefficients in source and target.
+This gives the isometry by \dref{isometry}. For \(q\in W_N\) the compositions in
+the statement both send \(\varphi_q^{(N)}\) to \(\varphi_q^{(L)}\), since \(q\in W_M\)
+by \(\langle1\rangle1\). Equality on the basis gives equality of the maps.
+
+\step{1}{3} For \(n\ge1\) and \(q\in\alpha+\ZZ\), \(h_n^\gamma\varphi_q^{(n)}
+=\varepsilon_n(q)\varphi_q^{(n)}\).
+\pf In \mref{plane-waves.laplacian_eigen}, take \(j=-q\). Then
+\(\ee^{-2\pi\ii j}=\ee^{2\pi\ii q}=\gamma\) since \(q-\alpha\in\ZZ\).
+Use \(\sin^2(-\pi q/n)=\sin^2(\pi q/n)\) and \dref{lattice-laplacian}.
+
+\step{1}{4} For every real \(x\), \(0\le x^2-\sin^2 x\le x^4/3\).
+\pf By evenness it suffices to take \(x\ge0\). For every \(t\ge0\),
+\(\abs{\sin t}=\abs{\int_0^t\cos u\,du}\le t\), since \(\abs{\cos u}\le1\).
+Consequently \(1-\cos t=\int_0^t\sin u\,du\le t^2/2\), and
+\(x-\sin x=\int_0^x(1-\cos t)\,dt\le x^3/6\).
+Hence \(0\le x-\abs{\sin x}\le x-\sin x\le x^3/6\) and
+\(x+\abs{\sin x}\le2x\). Multiplying these nonnegative factors gives the claim.
+
+\step{1}{5} For \(n\ge1\) and \(q\in\alpha+\ZZ\), the one-body error satisfies
+\(0\le4\pi^2q^2-\varepsilon_n(q)\le4\pi^4q^4/(3n^2)\).
+For \(1\le N\le M\) one has
+\(\abs{\varepsilon_M(q)-\varepsilon_N(q)}\le4\pi^4q^4/(3N^2)\).
+\pf Apply \(\langle1\rangle4\) to \(x=\pi q/n\) and multiply by \(4n^2\).
+Use this result at \(N\) and \(M\). Since \(M^{-2}\le N^{-2}\), both energies
+belong to \([4\pi^2q^2-4\pi^4q^4/(3N^2),\,4\pi^2q^2]\).
+The length of this interval bounds their absolute difference.
+
+\step{1}{6} Let \(b^{(n)}=(\varphi_q^{(n)})_{q\in W_n}\), ordered by increasing
+\(q\). For \(J\in\Sub{p}{W_n}\), let \(u_J^{(n)}=\wb{{b^{(n)}}}{J}\) and
+\(E_n(J)=\sum_{q\in J}\varepsilon_n(q)\).
+The \(u_J^{(n)}\) form an orthonormal basis, and \(H_nu_J^{(n)}=E_n(J)u_J^{(n)}\).
+For \(1\le N\le M\), \(V\) sends each wedge of \(N\)-vectors with labels in \(W_N\)
+to the wedge of \(M\)-vectors in the same order. In particular
+\(Vu_J^{(N)}=u_J^{(M)}\) for \(J\in\Sub{p}{W_N}\).
+\pf Apply \mref{exterior-inner.onb} to \(\langle1\rangle1\), using \dref{wedge-basis}.
+By \dref{dgamma} and \(\langle1\rangle3\), the term acting on the factor with
+label \(q\) is \(\varepsilon_n(q)u_J^{(n)}\), by multilinearity. The formula for \(V\)
+follows on the ordered product by \dref{second-quantisation} and \dref{fourier-injection},
+including for repeated labels, when both wedges vanish by alternation. Nesting preserves
+the increasing order on \(J\). For \(p=0\) the sum is \(0\) and the empty wedge maps to \(1\).
+
+\step{1}{7} Let \(Q\ge0\) and \(J\in\Sub{p}{W_N}\) with \(\abs{q}\le Q\) for all
+\(q\in J\). Then
+\[
+  (H_MV-VH_N)u_J^{(N)}=(E_M(J)-E_N(J))u_J^{(M)},\qquad
+  \abs{E_M(J)-E_N(J)}\le \frac{4\pi^4}{3N^2}pQ^4.
+\]
+\pf The two compositions in the difference act as in \(\langle1\rangle6\).
+Take the absolute value of the sum of the \(p\) one-body differences and use the
+second inequality of \(\langle1\rangle5\) and \(q^4\le Q^4\) for each term.
+
+\step{1}{8} The norm estimate in \texttt{energy} holds for every \(x\in L_Q\).
+\pf By \(\langle1\rangle6\) and alternation (\dref{wedge-basis}), \(L_Q\) is
+spanned by the \(u_J^{(N)}\) for the sets \(J\) of \(\langle1\rangle7\). Write
+\(x=\sum_J a_Ju_J^{(N)}\) on this family. The source squared norm is
+\(\sum_J\abs{a_J}^2\) by source orthonormality. By \(\langle1\rangle7\) and target
+orthonormality from \(\langle1\rangle6\), the squared norm of the difference
+applied to \(x\) is
+\[
+ \sum_J \abs{a_J}^2\abs{E_M(J)-E_N(J)}^2
+   \le \left(\frac{4\pi^4pQ^4}{3N^2}\right)^2\sum_J\abs{a_J}^2.
+\]
+Take nonnegative square roots. An empty index family gives \(x=0\), including
+when \(p>N\). At \(p=0\), the difference vanishes by \(\langle1\rangle6\).
+
+\step{1}{9} For \(n\ge1\), \(\varepsilon_n(q)\) is a strictly increasing function of
+\(\abs{q}\) on \(0\le\abs{q}\le n/2\).
+\pf For \(0\le a<b\le n/2\), the difference
+\(\sin(\pi b/n)-\sin(\pi a/n)=\int_{\pi a/n}^{\pi b/n}\cos t\,dt\) is positive.
+The integrand is continuous and positive at every interior point of the
+interval, which lies in \([0,\pi/2]\) even if \(b=n/2\).
+Both sines are nonnegative, so squaring preserves the strict inequality.
+Use evenness and multiplication by \(4n^2>0\).
+
+\step{1}{10} For \(p\ge1\), let \(\rho=\max_{q\in W_p}\abs{q}\). Let \(B\) be
+either \(\alpha+\ZZ\) or \(W_n\) for some \(n\ge p\), and let \(f\) be a strictly
+increasing real function on the radii \(\{\abs{q}:q\in B\}\).
+The \(p\)-element subsets \(A\subset B\) minimising \(\sum_{q\in A}f(\abs{q})\)
+are exactly the sets containing every label in \(B\) of radius less than \(\rho\)
+and using only radii at most \(\rho\). In particular \(W_p\) attains the minimum.
+\pf The set \(W_p\) has size \(p\) and lies in \(B\) by \(\langle1\rangle1\).
+Its radii are at most \(\rho\le p/2\), and for \(q\in B\setminus W_p\) the
+defining interval of \(W_p\) gives \(\abs{q}\ge p/2\ge\rho\).
+The sets \(A\setminus W_p\) and \(W_p\setminus A\) have equal cardinalities.
+The difference of the sums for \(A\) and \(W_p\) therefore equals
+\[
+  \sum_{q\in A\setminus W_p}\bigl(f(\abs{q})-f(\rho)\bigr)
+   + \sum_{q\in W_p\setminus A}\bigl(f(\rho)-f(\abs{q})\bigr).
+\]
+Every summand is nonnegative, and by strict increase each vanishes exactly for
+\(\abs{q}=\rho\). All labels of radius less than \(\rho\) belong to \(W_p\),
+and no label in \(W_p\) has larger radius. Thus equality has the stated condition.
+
+\step{1}{11} For \(n\ge1\) and \(p\le n\), the ground space has as a basis the
+wedges \(u_J^{(n)}\) of minimum \(\sum_{q\in J}\abs{q}\) in \(W_n\).
+For \(p\ge1\), their index sets are exactly the minimisers in \(\alpha+\ZZ\)
+from \(\langle1\rangle10\) which are contained in \(W_n\). If \(p<n\), all the
+global minimisers are contained in \(W_n\).
+\pf For \(p=0\), \(\langle1\rangle6\) gives the single empty wedge with eigenvalue
+\(0\). For \(p\ge1\), apply \(\langle1\rangle10\) to \(f(t)=t\) and to
+\(f(t)=\varepsilon_n(t)\) on the radii of \(W_n\), where the latter is strictly
+increasing by \(\langle1\rangle9\). The minimisers coincide. By \(\langle1\rangle6\),
+an eigenvector of \(H_n\) with eigenvalue \(t\) has coefficient at \(u_J^{(n)}\)
+zero unless \(E_n(J)=t\), by comparing coordinates. Each \(E_n(J)\) is realised
+by its basis vector, so the wedges of minimum energy form the ground basis.
+For \(p\ge1\), all labels of radius less than \(\rho\) lie in \(W_p\subset W_n\)
+by \(\langle1\rangle10\) and \(\langle1\rangle1\). The minimiser criterion for
+\(f(t)=t\) is therefore the global criterion restricted to sets in \(W_n\).
+When \(p<n\), every global minimiser uses labels of radius at most
+\(\rho\le p/2<n/2\), all of which lie in \(W_n\).
+
+\step{1}{12} Let \(p\ge1\). In \(\alpha+\ZZ\) the number of minimising
+\(p\)-element sets for the sum of radii is two if \(\alpha\in\ZZ\) and \(p\) is
+even, or if \(\alpha\in\tfrac12+\ZZ\) and \(p\) is odd. It is one otherwise.
+\pf By \(\langle1\rangle10\) with \(f(t)=t\), all labels of radius less than
+\(\rho\) are required, and the remaining places are filled at radius \(\rho\).
+Since \(W_p\) contains a label of radius \(\rho\), at least one place must be
+filled there. At a positive radius there are at most two labels, and radius
+zero has at most one label. Two choices occur exactly when the labels are
+\(-\rho,\rho\) and precisely one place is left. If two such labels exist,
+their sum \(0\) gives \(2\alpha\in\ZZ\). For \(\alpha\in\ZZ\), a positive
+two-label radius is \(k\ge1\) with \(k\) an integer and there are \(2k-1\)
+labels \(0,\pm1,\ldots,\pm(k-1)\) below it. The cut is partial exactly for
+\(p=2k\). Conversely, for each positive even \(p=2k\), the \(2k-1\) smaller
+labels and one of \(\pm k\) attain the minimum because every selected radius is at most every omitted
+radius. For any competing set, the terms in the two set differences can
+therefore be paired to give a nonnegative difference of sums. For \(\alpha\in\tfrac12+\ZZ\),
+radius \(k+\tfrac12\) with integer \(k\ge0\) has \(2k\) labels below it, namely
+the pairs at radii \(\tfrac12,\ldots,k-\tfrac12\). The cut is partial exactly
+for \(p=2k+1\), and for every such \(p\) the \(2k\) smaller labels and one of
+the two at radius \(k+\tfrac12\) minimise the sum because every selected radius is at most every omitted radius,
+and pairing the two set differences again gives a nonnegative difference of sums.
+
+\step{1}{13} The ground dimension is one if \(p=0\) or \(p=n\). For \(1\le p<n\)
+it is two precisely in the two cases of \(\langle1\rangle12\).
+\pf If \(p=0\) or \(p=n\) there is exactly one \(p\)-element subset of
+\(W_n\) by \(\card{W_n}=n\) from \(\langle1\rangle1\), so \(\langle1\rangle11\)
+gives a single basis wedge. If \(1\le p<n\), all and only the global minimisers
+index the orthonormal ground basis by \(\langle1\rangle11\), so count them
+using \(\langle1\rangle12\).
+
+\step{1}{14} For \(1\le N\le M\), the ground space is mapped onto the target
+ground space when \(p<N\), and into it when \(p=N\).
+\pf If \(p=0\), the empty wedge maps to the empty wedge by \(\langle1\rangle6\).
+If \(1\le p<N\), the ground bases at both sizes have the same indices by
+\(\langle1\rangle11\) because all global minimisers are contained at both sizes.
+Each source basis wedge maps to its target counterpart by \(\langle1\rangle6\).
+If \(p=N\), the unique source ground index is \(W_N=W_p\) by \(\langle1\rangle13\).
+This index is a global minimiser by \(\langle1\rangle10\) and lies in \(W_M\)
+by \(\langle1\rangle1\), so its image is a target ground wedge by
+\(\langle1\rangle6\) and \(\langle1\rangle11\).
+
+\step{1}{15} For all \(n\ge1\) with \(p\le n\) and every real \(\alpha\),
+\[
+  0\le E_\infty(\alpha)-E_0(n,\alpha)\le\frac{C_p}{n^2},
+  \qquad C_p=\frac{\pi^4p^5}{12}.
+\]
+\pf For \(p=0\) both ground energies are \(0\), by the empty sum and \(\langle1\rangle6\).
+For \(p\ge1\), apply \(\langle1\rangle10\) with \(f(t)=t^2\) on nonnegative radii in
+\(\alpha+\ZZ\), so \(E_\infty(\alpha)=4\pi^2\sum_{q\in W_p}q^2\).
+By \(\langle1\rangle11\), \(E_0(n,\alpha)=\sum_{q\in W_p}\varepsilon_n(q)\), since
+\(W_p\subset W_n\) is a global minimiser of the sum of radii.
+Using \(\langle1\rangle5\) term by term bounds the difference by
+\(\frac{4\pi^4}{3n^2}\sum_{q\in W_p}q^4\).
+The interval defining \(W_p\) gives \(\abs{q}\le p/2\), and
+\(\card{W_p}=p\) by \(\langle1\rangle1\), so this is at most \(C_p/n^2\).
+
+\step{1}{16} For every finite set \(T\) of twists, there is an integer
+\(n_0\ge\max(1,p)\) such that for each \(n\ge n_0\), every minimiser of
+\(E_0(n,\cdot)\) on \(T\) also minimises \(E_\infty\) on \(T\).
+\pf If \(T\) is empty or all its limiting energies are equal, take \(n_0=\max(1,p)\).
+Otherwise, let \(\alpha_*\) minimise the limiting energies on \(T\) and let
+\(\delta\) be the minimum of the positive numbers
+\(E_\infty(\alpha)-E_\infty(\alpha_*)\) for \(\alpha\in T\) with
+\(E_\infty(\alpha)>E_\infty(\alpha_*)\). This finite nonempty family has
+\(\delta>0\). Choose \(n_0\ge\max(1,p)\) with \(2C_p/n_0^2<\delta\).
+By \(\langle1\rangle15\), for each such \(\alpha\) and each \(n\ge n_0\),
+\[
+ E_0(n,\alpha)-E_0(n,\alpha_*)\ge \delta-2C_p/n^2>0.
+\]
+Thus \(\alpha\) cannot minimise \(E_0(n,\cdot)\) on \(T\).
+
+\qedstep{1} \pf Step \(\langle1\rangle2\) gives \texttt{isometry\_comp}.
+Steps \(\langle1\rangle3\), \(\langle1\rangle5\), \(\langle1\rangle6\) and
+\(\langle1\rangle8\) give \texttt{energy}. Steps \(\langle1\rangle11\),
+\(\langle1\rangle13\) and \(\langle1\rangle14\) give \texttt{ground}.
+Steps \(\langle1\rangle15\) and \(\langle1\rangle16\) give
+\texttt{ground\_energy\_limit}.
+\end{proof}

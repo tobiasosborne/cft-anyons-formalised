@@ -3,14 +3,13 @@ title = "Commutator range one forces zero central charge; range two fixes the se
 kind = "theorem"
 strand = "limits"
 status = "accepted"
-accepted_sha256 = "ed14e4ffcee75d3e4d02ee69b0f4a3bb3e6a69c8a0face5e40076639877faf50"
-review_waived = "research/reviews/range.md @ 213a115"
+accepted_sha256 = "e64157474d12550cfffbce069c16382b57db0ff2b9db5779e19626af76323931"
 rows = ["R3"]
 source_files = ["research/range.md", "research/reviews/range.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.RangeCentralCharge"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''R3 of range.md §2, with the review's sharpened rate O(N^{-2}) and bound |c| ≤ 96π sup‖h‖².
 The source writes L = κ Σ e^{isθmj} h_j with θ = 2π/N, κ = N/2π; this is the lattice mode
 (\dref{lattice-mode}) of the density κh with chirality s, since e^{isθmj} = ω_N^{smj}.
@@ -18,7 +17,8 @@ The sizes are N ≥ 1 along atTop (ℕ+ in Lean, since ZMod 0 is infinite); the 
 are required only for all large N, because the Fourier formula needs N > 2R. No translation invariance is assumed. R4 and R4′ are not part of this
 module (not in tranche 1). (V3) is the hypothesis f_N(1) → 0, f_N(2) → c/2 for one complex c; the
 source treats c as real and h as self-adjoint; neither is used, and both are dropped
-(self-adjointness in Lean would need complete spaces).'''
+(self-adjointness in Lean would need complete spaces). Dropping them generalises the reviewed statement,
+so the review waiver does not apply and the module has an ordinary review.'''
 
 [[input]]
 kind = "definition"
@@ -43,14 +43,16 @@ lean = "CftAnyons.inner_latticeMode_comm_eq_sum_sin"
 name = "range_one"
 type = '''{H : ℕ+ → Type*} [∀ N, NormedAddCommGroup (H N)] [∀ N, InnerProductSpace ℂ (H N)]
   (h : ∀ N : ℕ+, ZMod (N : ℕ) → (H N →L[ℂ] H N)) (C : ℝ) (hC : ∀ᶠ N in atTop, ∀ j, ‖h N j‖ ≤ C)
-  (hR : ∀ᶠ N in atTop, CommRange 1 (h N) (h N)) (s : ℤ) (hs : s = 1 ∨ s = -1) (a : ℕ+ → ℝ) (Ω : ∀ N, H N) (hΩ : ∀ N, ‖Ω N‖ = 1) (c : ℂ) (hf1 : Tendsto (fun N ↦ f N 1) atTop (𝓝 0)) (hf2 : Tendsto (fun N ↦ f N 2) atTop (𝓝 (c / 2))) : c = 0
-  -- f N m := ⟪Ω N, [L_{N,m}, L_{N,-m}] Ω N⟫ for the lattice modes of (κ_N h N, s, a N)'''
+  (hR : ∀ᶠ N in atTop, CommRange 1 (h N) (h N)) (s : ℤ) (hs : s = 1 ∨ s = -1) (a : ℕ+ → ℝ) (Ω : ∀ N, H N) (hΩ : ∀ N, ‖Ω N‖ = 1) (c : ℂ) :
+  let κ : ℕ+ → ℂ := fun N ↦ N / (2 * Real.pi); let L := fun (N : ℕ+) (m : ℤ) ↦ latticeMode (fun j ↦ κ N • h N j) s (a N) m
+  let f : ℕ+ → ℤ → ℂ := fun N m ↦ ⟪Ω N, (L N m * L N (-m) - L N (-m) * L N m) (Ω N)⟫_ℂ
+  Tendsto (fun N ↦ f N 1) atTop (𝓝 0) → Tendsto (fun N ↦ f N 2) atTop (𝓝 (c / 2)) → c = 0'''
 statement = '''For each integer $N\ge1$ let $h_N\colon\Zmod{N}\to\BH{H_N}$ satisfy $\norm{h_{N,j}}\le C$ and commutator range at most $1$ for all large $N$, let $\Omega_N\in H_N$ be unit vectors, $s\in\{1,-1\}$, and let $L_{N,m}$ be the lattice modes of $(\kappa_Nh_N,s,a_N)$. If $f_N(1)\to0$ and $f_N(2)\to c/2$, where $f_N(m)=\ip{\Omega_N}{\comm{L_{N,m}}{L_{N,-m}}\Omega_N}$, then $c=0$.'''
 lean = "CftAnyons.eq_zero_of_commRange_one"
 
 [[output]]
 name = "range_two"
-type = '''(as range_one, with CommRange 2) :
+type = '''(as range_one, with CommRange 2, and let b : ℕ+ → ℕ → ℂ := fun N r ↦ (N : ℂ)⁻¹ * ∑ l, ⟪Ω N, (h N (l + r) * h N l - h N l * h N (l + r)) (Ω N)⟫_ℂ; under the same two limits)
   Tendsto (fun N ↦ b N 2) atTop (𝓝 (Complex.I * c / (48 * Real.pi * s))) ∧
   (∃ K, ∀ᶠ N in atTop, ‖b N 1 + 2 * b N 2‖ ≤ K / N ^ 2) ∧ ‖c‖ ≤ 96 * Real.pi * C ^ 2'''
 statement = '''Under the hypotheses of range_one with commutator range at most $2$ instead of $1$: $b_{N,2}\to\frac{\ii c}{48\pi s}$, $b_{N,1}+2b_{N,2}=O(N^{-2})$, and $\abs{c}\le96\pi C^2$, where $b_{N,r}=\frac1N\sum_l\ip{\Omega_N}{\comm{h_{N,l+r}}{h_{N,l}}\Omega_N}$.'''
