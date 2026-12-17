@@ -1,0 +1,122 @@
+Write \(gf\) for first \(f\), then \(g\). Use the trace-form
+Hilbert structures of \dref{ring-hilbert-space} and read linear
+maps as bounded operators by \dref{ring-operator}. These spaces
+are finite-dimensional and complete, and their operator algebras
+are complete.
+
+For a unitary half-braiding and standard solutions on a ring
+with \(M\ge1\), \mref{lattice-annulus.setting} applied to the
+zero bond gives unitarity of \(U\), which is independent of the
+bond. If \(B=\adj B\), apply the same setting to \(B\) itself.
+Its family \(b_j\) on \(\Zmod{M}\) is self-adjoint and obeys
+\(b_{j+1}U=Ub_j\). Reduction modulo \(M\) bijects the integers
+\(0,\dots,M-1\) with the residues, and \(b\) at the class of \(j\)
+is \(B_{[j]}\). Thus the sum of this family is \(\Hz{z}{M}\)
+by \dref{ring-hamiltonian}. By
+\mref{cyclic-hamiltonian.hamiltonian}, that sum is self-adjoint
+and commutes with \(U\). For \texttt{symmetry}, the generator
+\(\Dz{z}{M}\) is a real multiple of
+\(\Hz{z}{M}-\Evac{M}\one\), with the multiple zero at \(v=0\).
+Both self-adjointness and commutation with \(U\) pass to this
+real linear combination.
+
+For \texttt{vacuum}, the half-braiding of the centre unit is
+the left unitor followed by the inverse right unitor, so is
+unitary by \dref{unitary-fusion-category}. Give its underlying
+unit a standard solution by \mref{standard-duals-exist.exists}.
+The Hamiltonian argument above gives a self-adjoint
+\(\Hz{1}{M}\) on the vacuum space. If this space is nonzero,
+the finite-dimensional spectral theorem for symmetric linear
+maps gives a nonempty orthonormal eigenbasis with real
+eigenvalues. The diagonal action is
+\texttt{LinearMap.IsSymmetric.apply\_eigenvectorBasis}.
+Every eigenvalue occurs on this basis, since any nonzero eigenvector
+has a nonzero coordinate and the eigenvector equation equates
+its eigenvalue to that of the corresponding basis vector.
+The finite nonempty set has a least element. The eigenvector
+equation depends only on the underlying linear map, so this is
+the least element used in \dref{vacuum-energy}, independently
+of the inner product. On the zero vacuum space
+\dref{vacuum-energy} assigns \(0\).
+
+For \texttt{spin}, the given scalar-endomorphism hypothesis
+and the standard solution of \(a\) give a unit-modulus
+\(\omega\) with \(\omega\,\itw{z}=\one_a\) by
+\mref{inverse-twist-scalar.scalar}.
+The polar identity \texttt{Complex.norm\_mul\_exp\_arg\_mul\_I}
+gives \(\omega=\ee^{2\pi\ii s_0}\) with
+\(s_0=\arg\omega/(2\pi)\).
+Whenever the given \(s_0\) satisfies this phase equation for
+\(\itw{z}\), \mref{lattice-annulus.twist} gives
+\(U^M=\ee^{2\pi\ii s_0}\one\). For \texttt{momenta}, apply
+\mref{cyclic-hamiltonian.momenta} with this power and the
+unitary \(U\). Its commutation assertion applies to
+\(\Hz{z}{M}\) by the Hamiltonian argument above, and all its
+other assertions give the stated identities for the
+\(\Pi_s\).
+
+For \texttt{semigroup}, apply \mref{cyclic-hamiltonian.semigroup}
+with the unitary \(U\) and the self-adjoint \(\Dz{z}{M}\)
+commuting with it, as established for \texttt{symmetry}.
+Its product is precisely the annulus operator of
+\dref{annulus-operator}. For \texttt{sectors}, use
+\mref{cyclic-hamiltonian.sectors} with the power identity and
+the generator at the given \(v\). This input takes an
+arbitrary generator, so it applies to any \(B\).
+Its heat factor alone equals \(\Az{z}{M}(t,0)\) by \(U^0=\one\).
+For \texttt{norm}, apply \mref{cyclic-hamiltonian.norm} to the
+unitary \(U\) and the self-adjoint generator, using the given
+least point of the real spectrum and \(t\ge0\). These
+applications use only the real number assigned by
+\dref{vacuum-energy}, with either value of the vacuum-space
+dimension.
+
+For \texttt{local}, fix \(j\) and consider \(T\mapsto T_{[j]}\).
+Tensoring \(T\) with the identity on the last \(n\) cells
+preserves the identity, composition, and complex linear
+combinations by interchange and bilinearity. Transport to
+\(Y^{\otimes M}\) by the regrouping of \dref{tensor-power-iso}
+preserves these operations, as does postcomposition on
+\(\Kz{z}{M}\). So do conjugation by \(U^j\) in
+\dref{arc-operator} and passage to the bounded operator.
+This is a unital algebra homomorphism, using just the exact
+pairings. Its range is a finite-dimensional linear subspace
+because the domain is finite-dimensional, hence closed in the
+operator norm by
+\texttt{Submodule.isClosed\_of\_finiteDimensional} over \(\CC\).
+Every partial sum of the series for \(\ee^{sB_{[j]}}\) belongs
+to the range, including the constant term because the range
+contains the identity. The norm limit thus belongs to the
+range and is \(S_{[j]}\) for some \(S\).
+
+For \texttt{factorisation}, choose \(c\) by
+\mref{layered-heat.layers} using \(M,k\). Keep it fixed for
+any fibre enumerations and any real \(v,t\). With
+\(\alpha=tM/(2\pi v)\), put \(X_j=-\alpha b_j\) on the
+residues. By \mref{lattice-annulus.setting}, disjoint arcs
+give commuting \(b_i,b_j\) and hence commuting \(X_i,X_j\).
+Reindexing the sum as above gives
+\(\sum_j X_j=-\alpha\Hz{z}{M}\). Apply
+\mref{layered-heat.factorisation} in the complete operator
+algebra with these \(X_j\) and the specified lists of the
+fibres of \(c\). Its factor \(\ee^{X_j/q}\), for \(q\ge1\),
+is \(\ee^{-tM B_{[j]}/(2\pi vq)}\) using the least nonnegative
+representative of \(j\). This also holds at \(v=0\) with
+division by zero set to zero. The product raised to \(q\)
+therefore converges in norm to \(\ee^{-\alpha\Hz{z}{M}}\).
+The identity
+\(-t\Dz{z}{M}=-\alpha\Hz{z}{M}+\alpha\Evac{M}\one\)
+from \dref{ring-generator} writes the exponent as a sum of
+commuting operators. The exponential addition identity for
+commuting elements of a complete normed complex algebra and
+the series on a scalar operator give
+\(\Az{z}{M}(t,0)=\ee^{\alpha\Evac{M}}\ee^{-\alpha\Hz{z}{M}}\).
+Continuity of multiplication by the fixed scalar proves
+the stated limit. By \texttt{local} each exponential factor
+is an arc operator on the corresponding bond.
+
+\begin{remark}
+The symbol \(\itw{z}\) denotes the composite of \dref{inverse-twist}.
+Its identification with the inverse of the ribbon twist is outside
+this result.
+\end{remark}

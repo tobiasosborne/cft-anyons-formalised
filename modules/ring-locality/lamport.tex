@@ -1,0 +1,148 @@
+\modulehead{ring-locality}{Rotation and locality of operators on the punctured ring}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category, \(z=(a,e)\) a centre
+object, and \(Y,Y'\) an exact pairing. For \(M\in\NN\) let \(U\)
+be the rotation on \(\Kz{z}{M}\) of \dref{ring-rotation}. For
+\(m+n=M\), \(T\in\End{Y^{\otimes m}}\) and \(j\in\ZZ\), use the
+operator \(T_{[j]}\) of \dref{arc-operator}.
+\par\texttt{shift}. For all such data \(T_{[j+1]}U=UT_{[j]}\).
+\par\texttt{plain}. Assume \(e\) unitary and the pairing of \(Y,Y'\)
+standard. For \(l,p\in\NN\) with \(l+(m+p)=M\), \(T_{[l]}\) is
+postcomposition with \(\one_{Y^{\otimes l}}\otimes
+(T\otimes\one_{Y^{\otimes p}})\) transported to \(Y^{\otimes M}\).
+\par For the remaining outputs assume \(e\) unitary and give \(a\)
+and \(Y\) standard pairings with \(a'\) and \(Y'\).
+\par\texttt{periodic}. For all \(j\in\ZZ\), \(T_{[j+M]}=T_{[j]}\).
+\par\texttt{commute}. Suppose \(M\ge1\), \(m'+n'=M\),
+\(S\in\End{Y^{\otimes m}}\), \(T\in\End{Y^{\otimes m'}}\) and
+\(i,j\in\ZZ\). If the cyclic arcs of lengths \(m,m'\) starting at
+\(i,j\) are disjoint, then \(S_{[i]}T_{[j]}=T_{[j]}S_{[i]}\).
+\par\texttt{adjoint}. For all \(j\in\ZZ\) and \(f,g\in\Kz{z}{M}\),
+the trace form satisfies
+\(\ip{T_{[j]}f}{g}=\ip{f}{(\adj{T})_{[j]}g}\).
+\end{statement}
+\begin{proof}
+Write \(gf\) for first \(f\), then \(g\). Let \(A_d=Y^{\otimes d}\)
+and \(r_{b,d}\colon A_b\otimes A_d\to A_{b+d}\) be the isomorphism
+of \dref{tensor-power-iso}. Transport of an endomorphism \(W\) under a
+regrouping \(r\) means \(rWr^{-1}\).
+
+\step{1}{1} For \(j,h\in\ZZ\), \(T_{[j+h]}=U^hT_{[j]}U^{-h}\).
+In particular \texttt{shift} holds.
+\pf Use \(T_{[j]}=U^jT_{[0]}U^{-j}\) from \dref{arc-operator}
+and the power law for the linear equivalence \(U\). For \(h=1\)
+multiply on the right by \(U\).
+
+\step{1}{2} Under the hypotheses of \texttt{plain}, if \(M\ge1\)
+and \(W\in\End{A_{M-1}}\), conjugation by \(U\) sends
+postcomposition with \(W\otimes\one_Y\) to postcomposition with
+\(\one_Y\otimes W\).
+\pf At the input of the bend, use \(A_M=Y\otimes A_{M-1}\).
+At its output transport \(W\otimes\one_Y\) by
+\(r_{M-1,1}(\one_{A_{M-1}}\otimes\rho_Y^{-1})\), where
+\(\rho_Y\colon A_1\to Y\) is the right unitor. Then
+\mref{bend-unitary.covariance} with \(S=\one_Y\) says that
+\(U^{-1}\) followed after postcomposition with \(\one_Y\otimes W\)
+equals postcomposition with the transported \(W\otimes\one_Y\)
+after \(U^{-1}\). Multiply on the left by \(U\).
+
+\step{1}{3} The output \texttt{plain} holds, with transport by
+\(r_{l,m+p}(\one_{A_l}\otimes r_{m,p})\).
+\pf Induct on \(l\) with the claim for every admissible \(p\).
+At \(l=0\) we have \(p=n\), so the initial operator is the one of
+\dref{arc-operator}. The extra \(r_{0,m+p}\) is a left unitor, so
+naturality removes the extra unit block. This includes \(M=0\),
+where \(l=m=p=n=0\).
+
+For the step from \(l\) to \(l+1\), assume \((l+1)+(m+p)=M\).
+The induction hypothesis applies at \(l\) with right block \(p+1\).
+Let \(W\) on \(A_{M-1}\) be the transport of
+\(\one_{A_l}\otimes(T\otimes\one_{A_p})\) by
+\(r_{l,m+p}(\one_{A_l}\otimes r_{m,p})\). The right block
+\(p+1\) leaves the last cell free. The operator at \(l\) is
+postcomposition with \(W\otimes\one_Y\) in the output coordinates
+of \(\langle1\rangle2\). Indeed, regroup the last \(p+1\) cells
+using \(r_{p,1}(\one_{A_p}\otimes\rho_Y^{-1})\), then combine
+the first \(l+m+p\) cells before the final one. These regroupings
+agree with the original grouping by \texttt{tensorPowIso\_assoc}
+of \dref{tensor-power-iso} and naturality of the associator.
+By \(\langle1\rangle1\) and \(\langle1\rangle2\), the operator at
+\(l+1\) postcomposes with \(\one_Y\otimes W\). The successor
+recursion for \(r_{l+1,m+p}\) and associator naturality identify
+this with the stated transport at \(l+1\). These identities use
+the unitors when a block has size zero, so the step applies also
+to \(m=0\) or \(p=0\).
+
+\step{1}{4} The output \texttt{periodic} holds.
+\pf If \(M=0\), the index \(j+M\) is \(j\). For \(M\ge1\)
+let \(\tau=\itw{z}\). It is invertible by
+\mref{inverse-twist-scalar.unitary}. By
+\mref{ring-rotation-power.power}, \((U^Mf)\tau=f\), so
+\(U^Mf=f\tau^{-1}\). This precomposition commutes with the
+postcomposition \(T_{[0]}\) by associativity and with \(U^j\)
+by the power law. Hence \(U^M\) commutes with \(T_{[j]}\).
+Apply \(\langle1\rangle1\) with \(h=M\).
+
+\step{1}{5} Under the hypotheses of \texttt{commute}, a length-zero
+operator is a scalar multiple of \(\one\) at every start.
+\pf By \dref{tensor-power} its morphism is an endomorphism of the
+unit and thus a scalar multiple of the identity by simplicity of
+the unit in \dref{unitary-fusion-category}. Tensoring with an
+identity, transporting by \(r_{0,M}\) and postcomposing preserve
+that scalar action by bilinearity. Linear conjugation by \(U^j\)
+preserves scalars as well.
+
+\step{1}{6} If \(m,m'\ge1\) in \texttt{commute}, the representative
+\(d\in\{0,\dots,M-1\}\) of \(j-i\) satisfies \(m\le d\le M-m'\).
+\pf Translate the arcs of \dref{cyclic-arc} by \(-i\). They remain
+disjoint and the first consists of \(0,\dots,m-1\). The second
+contains \(d\), so \(d\ge m\). If \(d+m'>M\), the second also
+contains the residue of \(d+(M-d)=M\), since \(0\le M-d<m'\).
+This would put \(0\) in both arcs.
+
+\step{1}{7} The output \texttt{commute} holds.
+\pf If either length is zero, use \(\langle1\rangle5\).
+Otherwise conjugate both operators by \(U^{-i}\).
+By \(\langle1\rangle1\) the resulting operators are \(S_{[0]}\)
+and \(T_{[j-i]}\). Iterating \(\langle1\rangle4\) in both
+directions gives \(T_{[j-i]}=T_{[d]}\). Put \(p=M-d-m'\).
+By \(\langle1\rangle6\), the block lengths \(m,d-m,m',p\)
+are nonnegative. By \(\langle1\rangle3\), the two operators
+postcompose in this grouping with \(S\) on the first block and
+\(T\) on the third, respectively, and identities elsewhere.
+The regroupings for both formulas agree with the common grouping
+by \texttt{tensorPowIso\_assoc} and naturality. Interchange makes
+the two composites equal to the transport of
+\(S\otimes\one_{A_{d-m}}\otimes T\otimes\one_{A_p}\).
+Conjugate back by \(U^i\).
+
+\step{1}{8} The trace-form identity in \texttt{adjoint} holds
+at \(j=0\).
+\pf Let \(Q=r_{m,n}(T\otimes\one_{A_n})r_{m,n}^{-1}\). Its
+dagger is \(r_{m,n}(\adj{T}\otimes\one_{A_n})r_{m,n}^{-1}\)
+by the dagger monoidal laws and unitarity of \(r_{m,n}\) in
+\dref{tensor-power-iso}. In the conjugate-linear first slot of
+\dref{trace-form}, \(\adj{(Qf)}g=\adj{f}\adj{Q}g\), giving
+\(\ip{Qf}{g}=\ip{f}{\adj{Q}g}\).
+
+\step{1}{9} The output \texttt{adjoint} holds at every \(j\in\ZZ\).
+\pf The isometry of \mref{ring-rotation-power.isometry} passes to
+\(U^{-1}\) by applying it to \(U^{-1}f,U^{-1}g\), and hence to all
+integer powers by iteration. Now \dref{arc-operator} and
+\(\langle1\rangle8\) give
+\[
+ \ip{T_{[j]}f}{g}
+ =\ip{T_{[0]}U^{-j}f}{U^{-j}g}
+ =\ip{U^{-j}f}{(\adj{T})_{[0]}U^{-j}g}
+ =\ip{f}{(\adj{T})_{[j]}g}.
+\]
+
+\qedstep{1} \pf Steps \(\langle1\rangle1\), \(\langle1\rangle3\),
+\(\langle1\rangle4\), \(\langle1\rangle7\) and \(\langle1\rangle9\)
+give the five outputs.
+\end{proof}
+\begin{remark}
+The symbol \(\itw{z}\) denotes the composite of \dref{inverse-twist}.
+Its identification with the inverse of the ribbon twist is outside
+this result.
+\end{remark}
