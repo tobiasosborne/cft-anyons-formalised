@@ -38,7 +38,8 @@ namespace CftAnyons
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 /-- The spectral subspace of `T` below the level `c`: the sum of the eigenspaces of `T` over the
-real numbers `μ ≤ c`. `db: spectral-subspace-le` -/
+real numbers `μ ≤ c`. Use it only for a self-adjoint `T` on a finite-dimensional space. In infinite
+dimension it misses the continuous spectrum. `db: spectral-subspace-le` -/
 def spectralSubspaceLE (T : H →L[ℂ] H) (c : ℝ) : Submodule ℂ H :=
   ⨆ (μ : ℝ) (_ : μ ≤ c), End.eigenspace (T : H →ₗ[ℂ] H) (μ : ℂ)
 
