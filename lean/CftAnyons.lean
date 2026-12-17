@@ -91,6 +91,7 @@ import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
+import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
