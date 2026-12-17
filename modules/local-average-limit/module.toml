@@ -2,13 +2,14 @@ id = "local-average-limit"
 title = "Smeared brackets of a local mode system converge weakly to a bounded central term"
 kind = "proposition"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "39fdeb68ddc5c01dcf07ef4a79595345a279c5b6f3288c77a37153d04c187d35"
 rows = ["R1"]
 source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.LocalAverageLimit"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''Step 4 of R1 (virasoro.md §3). C_i(g) is the smeared bracket (dref smeared-bracket) and
 T_i(g) = J_i C_i(g) J_i* in the source. B^s = ([L^s_2, L^s_{-2}] − 4 L^s_0)/6 on 𝒟 is the constant of
 ward-cubic, which needs only the same-chirality Möbius Ward identities. K = 4RC²(2πR)³. The source's
@@ -104,7 +105,7 @@ name = "limit"
 type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (s : ℤˣ) (hW : IsMobiusWard ℂ (M.L s)) :
   ∃ B : 𝓗 →L[ℂ] 𝓗, ‖B‖ ≤ 4 * M.R * M.C ^ 2 * (2 * Real.pi * M.R) ^ 3 / 6 ∧
     (∀ ξ : M.dom, B ξ = (6 : ℂ)⁻¹ • ((⁅M.L s 2, M.L s (-2)⁆ - (4 : ℂ) • M.L s 0) ξ : 𝓗)) ∧
-    ∀ (g : C(UnitAddCircle, ℂ)) (η ξ : 𝓗), Tendsto (fun i ↦ ⟪η, (M.S.J i ∘L M.smearedBracket i s g ∘L M.S.Λ i) ξ⟫_ℂ)
+    ∀ (g : C(UnitAddCircle, ℂ)) (η ξ : 𝓗), Tendsto (fun i ↦ ⟪η, ((M.S.J i).toContinuousLinearMap ∘L M.smearedBracket i s g ∘L M.S.Λ i) ξ⟫_ℂ)
       l (𝓝 (6 * (∫ x, g x) * ⟪η, B ξ⟫_ℂ))'''
 statement = '''Assume in addition that $l$ is nontrivial and that $L^s$ satisfies the Möbius Ward identities (\dref{mobius-ward}). Let $B^s=\frac16(\comm{L^s_2}{L^s_{-2}}-4L^s_0)$ on $\Dlim$. Then $B^s$ extends to a bounded operator $\hat B^s$ on $\Hlim$ with $\norm{\hat B^s}\le K/6$, and for every $g\in\Cont{\Circ}$, $\Emb{i}C^s_i(g)\adj{\Emb{i}}\to6\big(\int_{\Circ}g\big)\hat B^s$ in the weak operator topology along $l$.'''
 lean = "CftAnyons.LocalModeSystem.exists_tendsto_smearedBracket"
