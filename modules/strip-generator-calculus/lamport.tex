@@ -1,0 +1,243 @@
+\modulehead{strip-generator-calculus}{The generator of a strip through bounded functions}
+\begin{statement}
+Let $X$ be an injective positive contraction on a complex Hilbert space $H$.
+
+\textbf{basic.} The operator $\lres{X}$ is injective and $0\le\lres{X}\le\one$.
+The operator $A=\Gen{X}$ is densely defined, self-adjoint and closed, with
+$\ip{x}{Ax}\ge0$ on its domain. For each $t\in\RR$, $\Ug{X}{t}$ exists and is the unique
+bounded operator with $\Ug{X}{t}X=g_t(X)$, where $g_t(0)=0$ and
+$g_t(u)=u\ee^{-\ii t\log u}$ for $0<u\le1$. It is unitary, and
+$\Ug{X}{s+t}=\Ug{X}{s}\Ug{X}{t}$ for all real $s,t$.
+
+\textbf{difference.} For $h>0$ and $x$ in the domain of $A$,
+$\norm{x-X^hx}\le h\norm{Ax}$ and $(x-X^hx)/h\to Ax$ as $h\downarrow0$.
+If also $Ax$ is in the domain of $A$, then
+$\norm{Ax-(x-X^hx)/h}\le(h/2)\norm{A^2x}$.
+
+\textbf{domain\_of\_bounded.} If $x\in H$ and $C\in\RR$ satisfy
+$\norm{x-X^hx}\le hC$ for arbitrarily small $h>0$, then $x$ is in the domain
+of $A$ and $\norm{Ax}\le C$.
+
+\textbf{powers.} Let $P=\one+A$, $s\in\NN$ and $\tau>0$. Then
+$\ran{X^\tau}\subset\Esm{X}$, and $P^sX^\tau$ is the value at $X$ of the
+continuous function $u\mapsto(1-\log u)^s u^\tau$ with value $0$ at $0$.
+The range of $X^\tau$ is dense in $\Pdom{X}{s}$ for the norm $\norm{P^sx}$,
+and $X^\tau x\to x$ in that norm as $\tau\downarrow0$ for every
+$x\in\Pdom{X}{s}$. Moreover $x\in\Pdom{X}{s+1}$ if and only if
+$x\in\Pdom{X}{1}$ and $Px\in\Pdom{X}{s}$, and
+$\norm{P^sx}\le\norm{P^{s+1}x}$ for such $x$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For any positive contraction $T$, both calculi restrict to
+$[0,1]$ and $\norm{f(T)}\le\norm{f}_\infty$ there. For real continuous
+$f$, $f(T)$ is self-adjoint, and it is positive if $f\ge0$. For complex
+continuous $f$, $\adj{f(T)}=\conj{f}(T)$.
+\pf By \dref{loewner-order} and \tref{mathlib-cfc-order} the real spectrum
+is in $[0,1]$. The complex spectrum is real by \tref{mathlib-selfadjoint-spectrum}.
+At a real scalar the two resolvent tests use the same operator and the same
+two-sided inverse condition. The calculus identities and bound follow by
+\tref{mathlib-cfc-calculus}. The two calculi agree on real functions by
+\tref{mathlib-selfadjoint-spectrum}. Approximate the real and imaginary parts
+of $f$ by real polynomials using \tref{mathlib-weierstrass}. This gives complex
+polynomials converging uniformly to $f$, with real coefficients if $f$ is real.
+Their adjoints conjugate the coefficients by self-adjointness of $T$, so the
+norm bound passes that identity to $f$. When $f$ is real and nonnegative,
+$f(T)=\adj{(\sqrt f)(T)}(\sqrt f)(T)$ by multiplication, yielding positivity.
+
+\step{1}{2} Every injective bounded self-adjoint operator has dense range.
+\pf Let $M$ be the closure of its range. For any vector, take a sequence in
+$M$ whose distances to that vector tend to the infimum. The parallelogram
+identity and the lower bound on the distance to the midpoint make the sequence
+Cauchy. Its limit is a nearest point in $M$. The residual is orthogonal to
+$M$, since varying the nearest point along real and imaginary multiples of any
+vector in $M$ forces both parts of the inner product to vanish. A vector
+orthogonal to the range is killed by the operator by the adjoint identity.
+Injectivity thus makes the residual zero for every vector.
+
+Let $R=\lres{X}$ and $a(u)=-\log u$ for $0<u\le1$.
+
+\step{1}{3} $R$ is an injective positive contraction with dense range.
+\pf The scalar function in \dref{log-resolvent} is continuous with values
+in $[0,1]$ since $a(u)\to\infty$ at $0$. The calculus in $\langle1\rangle1$
+applied to that function and its complement gives $0\le R\le\one$.
+The function $u(1+a(u))$ extends by $0$ at $0$, since
+$\ee^a\ge a^2/2$ for $a\ge0$. Its product with the resolvent function is
+the coordinate function, including at $0$. Thus $X$ is its value at $X$
+times $R$ by $\langle1\rangle1$ and \tref{mathlib-cfc-calculus}. Injectivity
+of $X$ gives injectivity of $R$, and $\langle1\rangle2$ gives density.
+
+\step{1}{4} $A$ is densely defined, self-adjoint, closed and positive.
+\pf By \dref{strip-generator} and $\langle1\rangle3$, $A$ has dense domain
+$\ran R$ and $ARv=(\one-R)v$. By the definition of the adjoint of a
+densely defined operator, $y$ belongs to its adjoint domain with value $z$
+exactly when $\ip{y}{(\one-R)v}=\ip{z}{Rv}$ for all $v\in H$. Self-adjointness
+of $R$ makes this equivalent to $(\one-R)y=Rz$, or $y=R(y+z)$.
+If $y=R(y+z)$ the defining formula gives $Ay=z$, and conversely
+$y=Rv$, $z=Ay$ satisfy $y=R(y+z)$. This proves equality of domains
+and values. If $x_n\to x$ and $Ax_n\to z$ on the domain, then
+$x_n=R(x_n+Ax_n)\to R(x+z)$, so $x=R(x+z)$ and $Ax=z$. This is closedness.
+For $x=Rv$, the quadratic form is $\ip{v}{R(\one-R)v}$, which is real
+and nonnegative by $\langle1\rangle1$ since the product of the
+resolvent function and its complement is nonnegative.
+
+\step{1}{5} For each real $t$, there is a unique linear isometry $U_t$
+on $H$ with $U_tX=g_t(X)$, and $U_0=\one$.
+\pf The function in \dref{strip-unitary} is continuous at zero by
+$\abs{g_t(u)}=u$. By $\langle1\rangle1$ and \tref{mathlib-cfc-calculus},
+$\adj{g_t(X)}g_t(X)=X^2$, hence $\norm{g_t(X)v}=\norm{Xv}$.
+The rule $Xv\mapsto g_t(X)v$ is well defined by injectivity and extends
+by taking limits of Cauchy sequences from $\ran X$, dense by
+$\langle1\rangle2$. The extension is a linear isometry and equality
+on this dense range gives uniqueness among bounded operators.
+Since $g_0$ is the coordinate function, $U_0=\one$.
+
+\step{1}{6} $U_sU_t=U_{s+t}$ and $U_t$ is unitary for all $s,t\in\RR$.
+\pf The range of $X^2$ is dense by $\langle1\rangle2$ since $X^2$ is
+injective and self-adjoint. For each $v$, commutation of $X$ with
+$g_t(X)$ and then the defining equality in $\langle1\rangle5$ give
+\[
+ U_sU_t X^2v=U_s Xg_t(X)v=g_s(X)g_t(X)v
+            =g_{s+t}(X)Xv=U_{s+t}X^2v.
+\]
+The product equality comes from $g_s(u)g_t(u)=u g_{s+t}(u)$ and
+\tref{mathlib-cfc-calculus}. Equality extends by continuity. Taking
+$s=-t$ in both orders shows that $U_{-t}$ is the inverse of $U_t$ by
+$\langle1\rangle5$. A surjective linear isometry is unitary, since
+it preserves inner products by polarization and its inverse then
+satisfies the adjoint identity. By \dref{strip-unitary}, $U_t=\Ug{X}{t}$.
+
+For $h>0$ let $D_h=(\one-X^h)/h$. Let $d_h(u)=(1-u^h)/h$ for $u\in[0,1]$.
+For $u>0$ let
+\[
+ q_h(u)=\int_0^1\ee^{-ha(u)v}\,dv,
+ \qquad b_h(u)=h\int_0^1(1-v)\ee^{-ha(u)v}\,dv.
+\]
+At $u=0$ set $q_h(0)=b_h(0)=0$.
+
+\step{1}{7} For fixed $h>0$, $q_h,b_h$ are continuous on $[0,1]$ with
+$0\le q_h\le1$ and $0\le b_h\le h/2$. For $u>0$,
+$d_h(u)=a(u)q_h(u)$, $a(u)-d_h(u)=a(u)^2b_h(u)$, and
+$1-q_h(u)\le ha(u)/2$.
+\pf Integration of the exponential and integration by parts give the
+two identities, including at $u=1$ where $a(1)=d_h(1)=0$.
+The integral formulas give the bounds and continuity at positive $u$
+including $1$, by continuity of the integrands on compact rectangles.
+For $u<1$ the first identity gives $q_h(u)\le1/(ha(u))$.
+The nonnegative integral for $b_h(u)$ is at most $hq_h(u)$.
+Thus both tend to $0$ at $u=0$. Dividing the second identity by
+$a(u)>0$ gives $1-q_h(u)=a(u)b_h(u)$, and the inequality holds at $1$
+since $q_h(1)=1$.
+
+\step{1}{8} $D_hR=(\one-R)q_h(X)$ and
+$(\one-R)R-D_hR^2=(\one-R)^2b_h(X)$.
+\pf At $u>0$, multiply the identities of $\langle1\rangle7$ by the
+resolvent function for the first formula and its square for the second.
+Use $a(u)/(1+a(u))=1-1/(1+a(u))$. Both sides of each identity vanish
+at $0$ because the resolvent, $q_h$ and $b_h$ vanish there.
+Use \dref{log-resolvent}, \dref{strip-generator} and
+\tref{mathlib-cfc-calculus} to apply these equalities at $X$.
+
+\step{1}{9} For $x\in\ran R$, $D_hx=q_h(X)Ax$. For $x\in\ran R$
+with $Ax\in\ran R$, $Ax-D_hx=b_h(X)A^2x$. In particular both
+norm inequalities of difference hold.
+\pf Write $x=Rv$ for the first formula and use $\langle1\rangle8$ and
+$AR=\one-R$. If $Ax\in\ran R$, then $v=x+Ax\in\ran R$,
+so write $x=R^2w$. Then $Ax=R(\one-R)w$ and $A^2x=(\one-R)^2w$.
+The second identity in $\langle1\rangle8$ gives the asserted formula.
+Apply the norm bounds of $\langle1\rangle1$ and $\langle1\rangle7$
+and multiply the first bound by $h$.
+
+\step{1}{10} $q_h(X)\to\one$ and $D_hR\to\one-R$ strongly as
+$h\downarrow0$, and $D_hx\to Ax$ on the domain of $A$.
+\pf By $\langle1\rangle7$, $u\abs{1-q_h(u)}\le h/2$ for $0\le u\le1$,
+since $u a(u)=a(u)\ee^{-a(u)}\le1$ for $u>0$.
+Thus $\norm{(q_h(X)-\one)X}\le h/2$ by $\langle1\rangle1$.
+For any vector approximate it by $Xv$ using $\langle1\rangle2$.
+The error on the difference of the vectors is bounded by twice their
+distance for every $h$, since $\norm{q_h(X)}\le1$. This proves the
+first strong limit. The second follows from $\langle1\rangle8$,
+and the domain limit follows from $\langle1\rangle9$.
+
+\step{1}{11} For $0<k\le h$ and every $x\in H$,
+\[
+ \norm{D_kx-D_hx}^2\le\norm{D_kx}^2-\norm{D_hx}^2.
+\]
+\pf For $u>0$ the integral for $q_h$ and $d_h=a q_h$ give
+$0\le d_h(u)\le d_k(u)$ since $a(u)\ge0$. At zero use $0<1/h\le1/k$.
+Consequently $(d_k-d_h)^2\le d_k^2-d_h^2$ pointwise. By
+$\langle1\rangle1$ the continuous nonnegative difference has
+positive value at $X$. Taking its quadratic form at $x$ gives the
+inequality, since the operators defined by these real functions are
+self-adjoint and products agree with the calculus.
+
+\step{1}{12} The hypothesis of domain\_of\_bounded implies
+$x\in\ran R$ and $\norm{Ax}\le C$.
+\pf The hypothesis supplies at least one $h>0$, so $C<0$ is impossible.
+Choose $h_n>0$ successively with the bound and with
+$h_{n+1}<\min(h_n,1/(n+1))$. Then $\norm{D_{h_n}x}^2$ increases
+and is at most $C^2$ by $\langle1\rangle11$ and the hypothesis,
+so it converges. The same inequality makes $D_{h_n}x$ Cauchy,
+with limit $w$ satisfying $\norm w\le C$. This also covers $C=0$,
+when $D_{h_n}x=0$. By boundedness of $R$, commutation with $D_h$
+and $\langle1\rangle10$, $Rw=(\one-R)x$. Thus $x=R(x+w)$ and
+$Ax=w$ by \dref{strip-generator}.
+
+\step{1}{13} For every $s\in\NN$, $P^s$ has domain $\ran{R^s}$,
+with $P^sR^s=\one$. On $\ran{R^{s+1}}$,
+$\norm{P^sx}\le\norm{P^{s+1}x}$, and both $P$ and $A$ preserve $\Esm{X}$.
+\pf For $s=0$, $P^0=R^0=\one$. By \dref{strip-generator}, $P=R^{-1}$.
+The conditions $x\in\ran R$ and $Px\in\ran{R^s}$ hold precisely
+when $x=R^{s+1}v$ for some $v$, since then $Px=R^sv$, and conversely
+$x=R(Px)$. This proves the recursion for powers and the formula for
+$P^{s+1}R^{s+1}$ by induction. The range description agrees with
+\dref{power-domain}. For $x=R^{s+1}v$, $P^sx=Rv$ and
+$P^{s+1}x=v$ with $\norm R\le1$ by $\langle1\rangle1$. If $x$
+belongs to every $\Pdom{X}{s}$, the recursion puts $Px$ in all of
+them. Then $Ax=Px-x$ also belongs to their intersection by
+\dref{smooth-domain} since every range is a linear subspace.
+
+\step{1}{14} For $s\in\NN$ and $\tau>0$, the function $f(0)=0$ and
+$f(u)=(1+a(u))^s u^\tau$ for $u>0$ is continuous on $[0,1]$,
+$X^\tau=R^sf(X)$, and $P^sX^\tau=f(X)$ on all of $H$.
+\pf For $a=a(u)\ge1$, use $(1+a)^s\le2^s a^s$ and
+$\ee^{\tau a}\ge(\tau a)^{s+1}/(s+1)!$. Thus
+$0\le (1+a)^s\ee^{-\tau a}\le2^s(s+1)!/(\tau^{s+1}a)$,
+which tends to zero as $u\downarrow0$. At positive $u$ the factors
+are continuous. Multiplying by the $s$-th power of the resolvent
+function gives $u^\tau$ also at zero, even when $s=0$ and that
+power is the constant $1$. The product rule
+\tref{mathlib-cfc-calculus} and $\langle1\rangle13$ give the formulas.
+Since $s$ is arbitrary, all values of $X^\tau$ lie in $\Esm{X}$
+by \dref{smooth-domain}.
+
+\step{1}{15} For each fixed $\tau>0$, $\ran{X^\tau}$ is dense in
+$\Pdom{X}{s}$ for the norm $\norm{P^s x}$.
+\pf Choose a natural number $n>\tau$. By \tref{mathlib-cfc-calculus},
+$X^{n-\tau}X^\tau=X^n$, so $X^\tau$ is injective because $X^n$ is.
+By $\langle1\rangle14$, $f(X)$ is injective as well. Since $f$ is
+real, $f(X)$ is self-adjoint by $\langle1\rangle1$, and its range
+is dense by $\langle1\rangle2$. For $x=R^sw$ and $\varepsilon>0$,
+choose $v$ with $\norm{f(X)v-w}<\varepsilon$.
+Then $v'=f(X)v$ satisfies $R^sv'=X^\tau v$ and
+$\norm{P^s(X^\tau v-x)}=\norm{v'-w}<\varepsilon$ by
+$\langle1\rangle13$ and $\langle1\rangle14$.
+
+\step{1}{16} For every $x\in\Pdom{X}{s}$, $X^\tau x\to x$ in
+the norm $\norm{P^sx}$ as $\tau\downarrow0$.
+\pf For $0<u\le1$, $u(1-u^\tau)=u\tau a(u)q_\tau(u)\le\tau$ by
+$\langle1\rangle7$ and $u a(u)\le1$. The inequality also holds at
+zero. By $\langle1\rangle1$ and \tref{mathlib-cfc-calculus},
+$\norm{(\one-X^\tau)X}\le\tau$ and $\norm{X^\tau}\le1$.
+Approximation by the dense range of $X$ from $\langle1\rangle2$
+then gives strong convergence $X^\tau\to\one$ by the
+same estimate on approximation errors as in $\langle1\rangle10$.
+If $x=R^sw$, commutation yields
+$X^\tau x-x=R^s(X^\tau w-w)$, and $\langle1\rangle13$ gives the
+claimed norm limit.
+
+\qedstep{1}
+\pf Basic is $\langle1\rangle3$--$\langle1\rangle6$, difference is
+$\langle1\rangle9$--$\langle1\rangle10$, domain\_of\_bounded is
+$\langle1\rangle12$, and powers is $\langle1\rangle13$--$\langle1\rangle16$.
+\end{proof}

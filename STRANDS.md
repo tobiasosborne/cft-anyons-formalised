@@ -34,8 +34,10 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | free, held until the Claude quota reading is fresh | modes: Lean review of `t3/formalize-fock-dgamma-band-transfer`. carrier: Lean review of `t3/implement-low-band-heat`. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of A2 in two tasks, then its Lean, then Lean of support-iteration. limits: proofs of E1 |
-| Sol | carrier: Lean of clock-words | carrier: Lean of coherent-mark-gap. limits: Lean of the last four R1 modules. limits: review of R18 and A4. modes: proof of ratio-bank-phase |
+| Opus | free, held until the Claude quota reading is fresh | fusion: review of ring-locality, lattice-annulus and annulus-heat, then the Lean of A2, then Lean of support-iteration. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. limits: review of E1. modes: review of ratio-bank-phase |
+| Sol | limits: proofs of strip-generator-calculus, strip-transfer, strip-limits (E1) | carrier: Lean of hardcore-ring-bound and hardcore-hopping. modes: Lean of fourier-injection, then proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3 |
+| Neon | free | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
+| Muse | carrier: Lean review of `t3/implement-low-band-heat`, `t3/formalize-clock-words-lean`, `t3/coherent-mark-gap-proofs` | limits: Lean review of `t3/formalize-four-lean-modules`. Same conditions as for Neon |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
