@@ -18,6 +18,7 @@ import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.SemisimpleCategory
+import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.TraceNorm
@@ -33,9 +34,11 @@ import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
+import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
+import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.Results.Carrier.ClockGap
@@ -44,8 +47,10 @@ import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.PolarIsometry
+import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
+import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Limits.BracketDifferences
