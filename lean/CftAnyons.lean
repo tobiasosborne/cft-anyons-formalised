@@ -10,11 +10,13 @@ import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
+import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.InverseTwist
+import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LocalModeSystem
@@ -39,13 +41,16 @@ import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
+import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FinRotate
+import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FinrankSpan
+import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.IsometryCompression
@@ -94,5 +99,6 @@ import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandTransfer
 import CftAnyons.Results.Modes.BandedFactorisation
 import CftAnyons.Results.Modes.FockDGamma
+import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.PlaneWaves
 import CftAnyons.Results.Modes.ShiftWedge
