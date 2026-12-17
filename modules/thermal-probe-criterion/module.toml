@@ -1,0 +1,81 @@
+id = "thermal-probe-criterion"
+title = "Main theorem of L60: four equivalent conditions on a bounded probe"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.ThermalProbeCriterion"
+prover = ""
+reviewer = ""
+notes = '''thermal-probes.md §2 for one label. Probes between two labels are the module thermal-sectors. The remaining implication (5) ⇒ (2) uses heat-trace for the integrand, uniformly for |t| ≤ 1, and continuity
+of the limit at t = 0.'''
+
+[[input]]
+kind = "definition"
+ref = "thermal-continuity"
+
+[[input]]
+kind = "definition"
+ref = "no-energy-escape"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "thermal-defect"
+
+[[input]]
+kind = "module"
+name = "equivalence"
+ref = "thermal-escape-test.equivalence"
+type = "(2) ⇔ (4)"
+
+[[input]]
+kind = "module"
+name = "escape"
+ref = "output-from-bands.escape"
+type = "(3) and (4) ⇒ (5)"
+
+[[input]]
+kind = "module"
+name = "squares"
+ref = "output-from-bands.squares"
+type = "(5) ⇔ (3) and the squares"
+
+[[input]]
+kind = "module"
+name = "product"
+ref = "output-words.product"
+type = "products"
+
+[[input]]
+kind = "module"
+name = "translate"
+ref = "output-words.translate"
+type = "time translates"
+
+[[input]]
+kind = "module"
+name = "trace_limit"
+ref = "heat-trace.limit"
+type = "Tr X_i W_i → Σ ⟨b_n, X w b_n⟩ uniformly"
+
+[[input]]
+kind = "module"
+name = "trace_summable"
+ref = "heat-trace.summable"
+type = "|Σ ⟨b_n, X w b_n⟩| ≤ ‖w‖ tr⁺ X"
+
+[[output]]
+name = "criterion"
+type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b) (hw : P.HasWeakLimit B b) : [P.ThermallyContinuous B, P.NoEscape B, P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b), P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b) ∧ P.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†)].TFAE'''
+statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along a nontrivial filter, with weak physical limit $b$. The following are equivalent: (a) $(B_i)$ is thermally continuous; (b) $(B_i)$ does not escape to high energy; (c) $(B_i)$ converges to $b$ in full output; (d) $\adj{B_i}B_i$ and $B_i\adj{B_i}$ have the weak physical limits $\adj{b}b$ and $b\adj{b}$.'''
+lean = "CftAnyons.HeatLimit.thermal_probe_criterion"

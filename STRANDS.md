@@ -14,13 +14,28 @@ branches with fewer or no external inputs.
 
 Rules for all strands.
 
-- At most **3 running children** per strand. Start none while `scripts/pace.py` shows the provider you
-  want over pace. Switch provider or wait. Both projects share the quota. Codex may burn at most 15
-  weekly points per day: `scripts/pace.py --codex-start 2026-12-17T05:40:54+00:00 26` shows today's burn.
+- **Slow running (Tobias, 2026-12-17).** Work already running finishes and lands. Nothing new starts until
+  the advisor gives your strand a slot.
+- **One slot per model class, for the whole project**: one Opus worker, one Sol worker, one Gemini Neon,
+  one Muse Wonder Full at any time. The advisor hands out the slots. A slot covers one task. When that task has
+  landed, report in a few lines and name your next ready task. Orchestrators do not count as workers, so
+  they only integrate and otherwise stay idle. They do no proofs or reviews themselves.
+- Stay at or under pace on Claude and Codex. Run `scripts/pace.py` before every start, and start nothing on a
+  provider that is at or over pace. cft-anyons shares the quota. Codex may burn at most 15 weekly points per day:
+  `scripts/pace.py --codex-start 2026-12-17T05:40:54+00:00 26` shows today's burn.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
   End with a report. The advisor starts the next tranche.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
+
+## Slots and queue
+
+Finished Lean branches get their review first, because nothing can build on them before that.
+
+| | Running | Next, in order |
+|---|---|---|
+| Opus | modes: Lean review of `t3/formalize-plane-waves-shift-wedge` | limits: Lean review of `t3/formalize-local-mode-lifts`. carrier: Lean review of `t3/carrier-lean-proofs`. fusion: review, then Lean, of orthogonal-decomposition and standard-duals-exist. fusion: Lean review of `t3/formalize-generating-site-reduction`. modes: review of the four W11 and W42 drafts |
+| Sol | fusion: proofs of orthogonal-decomposition and standard-duals-exist | carrier: Lean review of `t3/formalize-clock-gap-lean`. fusion: Lean review of `t3/formalize-fusion-fpdim-results`. modes: Lean of fock-dgamma, then band-transfer. carrier: Lean of clock-words, then low-band-heat. limits: review of R18 and A4 |
 
 ## carrier: finite selectors, clocks and spectral comparison
 

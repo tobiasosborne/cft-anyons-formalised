@@ -266,6 +266,10 @@ class DB:
                 t = re.match(r"\s*(?:@\[[^\]]*\]\s*)*((?:(?:noncomputable|protected|private|local|"
                              r"scoped|unsafe|partial|nonrec)\s+)*)" + LEAN_KINDS +
                              r"(?:\s+(?:inductive))?\s+([^\s:({\[]+)", line)
+                inst = re.match(r"\s*(?:@\[[^\]]*\]\s*)*(?:(?:noncomputable|protected|scoped)\s+)*instance\s+"
+                                r"(?:\(priority[^)]*\)\s+)?([^\s:({\[]+)", line)
+                if inst:  # may be registered by name, need not be
+                    found.add(".".join(ns + [inst[1]]))
                 if t and "private" not in t[1] and "local" not in t[1]:
                     full = ".".join(ns + [t[2]]).replace("_root_.", "")
                     found.add(full)
