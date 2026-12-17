@@ -24,7 +24,7 @@ depends on a dimension.
 * `CftAnyons.LowBand.norm_compression_sub_le`
 -/
 
-public section
+@[expose] public section
 
 open scoped InnerProduct
 
@@ -33,8 +33,6 @@ namespace CftAnyons.LowBand
 variable {K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
   {U : K →L[ℂ] H} {A B : H →L[ℂ] H} {β Γ c : ℝ}
-
-attribute [local instance] FiniteDimensional.completeSpace_complex
 
 /-- An isometry has norm at most `1`. -/
 private theorem norm_le_one_of_adjoint_comp_self {V : K →L[ℂ] H} (hV : V† ∘L V = 1) : ‖V‖ ≤ 1 :=
@@ -63,8 +61,8 @@ private theorem norm_compl_comp_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc
 /-- The polar isometry `V` of `U` into the low band is defined, `V† V = 1`, and `V V†` is the
 spectral projection onto the low band. `module: low-band-compression.isometry` -/
 theorem polarIsometry_spec (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' : c < Γ - β) :
-    letI Q := (spectralSubspaceLE (A + B) c).starProjection
-    letI V := polarIsometry U Q
+    let Q := (spectralSubspaceLE (A + B) c).starProjection
+    let V := polarIsometry U Q
     IsUnit (U† ∘L Q ∘L U) ∧ V† ∘L V = 1 ∧ V ∘L V† = Q := by
   obtain ⟨hε, hε', hQU⟩ := h.norm_compl_comp_le hc hc'
   have hQ : IsStarProjection (spectralSubspaceLE (A + B) c).starProjection :=
@@ -87,8 +85,9 @@ theorem norm_polarIsometry_sub_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc'
 compressed perturbation `U† B U` up to `8 β ^ 2 / Γ`. The constant depends on no dimension.
 `module: low-band-compression.compression` -/
 theorem norm_compression_sub_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' : c < Γ - β) :
-    letI V := polarIsometry U (spectralSubspaceLE (A + B) c).starProjection
+    let V := polarIsometry U (spectralSubspaceLE (A + B) c).starProjection
     ‖V† ∘L (A + B) ∘L V - U† ∘L B ∘L U‖ ≤ 8 * β ^ 2 / Γ := by
+  dsimp only
   have hV := (h.polarIsometry_spec hc hc').2.1
   have hclose := h.norm_polarIsometry_sub_le hc hc'
   have hQV := comp_polarIsometry U _

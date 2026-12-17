@@ -5,9 +5,9 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.ForMathlib.CompleteSpace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Spectral subspaces below a level

@@ -26,7 +26,7 @@ on the orthogonal complement. If the form is at most `a` on a subspace `W` and a
 * `CftAnyons.le_re_inner_of_gap`
 -/
 
-public section
+@[expose] public section
 
 open Module
 open scoped InnerProductSpace
@@ -34,8 +34,6 @@ open scoped InnerProductSpace
 namespace CftAnyons
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
-
-attribute [local instance] FiniteDimensional.completeSpace_complex
 
 section Coordinates
 

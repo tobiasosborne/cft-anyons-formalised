@@ -26,7 +26,7 @@ dimension.
 * `CftAnyons.LowBand.norm_proj_compl_comp_le`
 -/
 
-public section
+@[expose] public section
 
 open Module
 open scoped InnerProduct InnerProductSpace
@@ -46,8 +46,6 @@ namespace LowBand
 variable {K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
   {U : K →L[ℂ] H} {A B : H →L[ℂ] H} {β Γ c : ℝ}
-
-attribute [local instance] FiniteDimensional.completeSpace_complex
 
 /-- The bound of the perturbation is nonnegative. `db: low-band-setting` -/
 theorem nonneg (h : LowBand U A B β Γ) : 0 ≤ β :=
@@ -179,9 +177,9 @@ theorem norm_compl_comp_proj_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' :
   rw [h.comp_adjoint_eq]
   set W := LinearMap.range (U : K →ₗ[ℂ] H)
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x ↦ ?_
-  set z := (spectralSubspaceLE (A + B) c).starProjection x with hz
+  set z := (spectralSubspaceLE (A + B) c).starProjection x
   have hzx : ‖z‖ ≤ ‖x‖ := Submodule.norm_starProjection_apply_le _ x
-  change ‖z - W.starProjection z‖ ≤ _
+  rw [ContinuousLinearMap.comp_apply, sub_apply, one_apply_eq_self]
   have hA : A (z - W.starProjection z) = (A + B) z - B z := by
     simp [h.apply_eq_zero (W.starProjection_apply_mem z)]
   have hAn : ‖A (z - W.starProjection z)‖ ≤ 2 * β * ‖z‖ := by
@@ -207,11 +205,11 @@ theorem norm_proj_compl_comp_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' :
   refine ⟨?_, ?_⟩
   · rw [h.comp_adjoint_eq]
     set W := LinearMap.range (U : K →ₗ[ℂ] H)
-    set E := spectralSubspaceLE (A + B) c with hE
+    set E := spectralSubspaceLE (A + B) c
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun x ↦ ?_
     set w := W.starProjection x
     have hwx : ‖w‖ ≤ ‖x‖ := Submodule.norm_starProjection_apply_le _ x
-    change ‖w - E.starProjection w‖ ≤ _
+    rw [ContinuousLinearMap.comp_apply, sub_apply, one_apply_eq_self]
     have hTw : ‖(A + B) w‖ ≤ β * ‖w‖ := by
       rw [add_apply, h.apply_eq_zero (W.starProjection_apply_mem x), zero_add]
       exact h.norm_apply_le w

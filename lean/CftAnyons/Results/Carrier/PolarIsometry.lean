@@ -6,8 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.PolarIsometry
-public import CftAnyons.ForMathlib.CompleteSpace
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The polar isometry of an isometry into a nearby projection
@@ -26,7 +26,7 @@ agree. No constant depends on a dimension.
 * `CftAnyons.norm_polarIsometry_sub_le`
 -/
 
-public section
+@[expose] public section
 
 open scoped InnerProduct InnerProductSpace NNReal
 
@@ -34,8 +34,6 @@ namespace CftAnyons
 
 variable {K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
-
-attribute [local instance] FiniteDimensional.completeSpace_complex
 
 variable (U : K →L[ℂ] H) (hU : U† ∘L U = 1) (Q : H →L[ℂ] H) (hQ : IsStarProjection Q) (ε : ℝ)
   (hε : 0 ≤ ε) (hε' : ε ≤ 1 / 2) (hQU : ‖(1 - Q) ∘L U‖ ≤ ε)
@@ -122,6 +120,8 @@ theorem adjoint_comp_polarIsometry : (polarIsometry U Q)† ∘L polarIsometry U
 
 omit hU hε hε' hQU in
 /-- The range of the polar isometry lies in the range of the projection.
+The identity follows from idempotence for any value of the power. The Gram bounds give
+invertibility in the nearby-projection setting.
 `module: polar-isometry.range` -/
 theorem comp_polarIsometry : Q ∘L polarIsometry U Q = polarIsometry U Q := by
   rw [polarIsometry, ← ContinuousLinearMap.comp_assoc]
@@ -189,10 +189,8 @@ theorem norm_polarIsometry_sub_le :
       simp [polarIsometry]
     have hQUn : ‖Q ∘L U‖ ≤ 1 := by
       refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun k ↦ ?_
-      rw [one_mul, ← U.norm_map_iff_adjoint_comp_self.2 hU k]
-      refine le_of_sq_le_sq ?_ (norm_nonneg _)
-      linarith [norm_sq_add_norm_sq Q hQ (U k), sq_nonneg ‖(1 - Q) (U k)‖,
-        congrArg (‖·‖ ^ 2) (Q.comp_apply U k)]
+      rw [ContinuousLinearMap.comp_apply, one_mul, ← U.norm_map_iff_adjoint_comp_self.2 hU k]
+      exact Q.le_of_opNorm_le (IsStarProjection.norm_le Q hQ) (U k) |>.trans_eq (one_mul _)
     rw [hdecomp, add_comm]
     refine (norm_sub_le _ _).trans (add_le_add ?_ hQU)
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
