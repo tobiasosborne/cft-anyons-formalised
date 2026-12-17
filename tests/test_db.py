@@ -105,6 +105,13 @@ class Check(unittest.TestCase):
         self.write("lean/CftAnyons/Defs/Bank.lean", "")
         self.assertIn("CftAnyons.Bank not found", self.errors())
 
+    def test_lean_instances(self):
+        self.write("lean/CftAnyons/Results/X.lean", "noncomputable instance (priority := 100) instRogue : Nat := 0\n")
+        self.assertEqual("", self.errors())  # an instance need not be registered
+        self.write("lean/CftAnyons/Defs/Bank.lean",
+                   "namespace CftAnyons\n@[reducible] instance Bank : Foo Nat where\nend CftAnyons\n")
+        self.assertEqual("", self.errors())  # but a definition entry may name one
+
     def test_acceptance_lock(self):
         self.write("modules/a/lamport.tex", "proof")
         self.write("modules/a/review-1.md", "ACCEPT")
