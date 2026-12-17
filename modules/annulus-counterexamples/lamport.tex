@@ -1,0 +1,107 @@
+\modulehead{annulus-counterexamples}{A4: what weaker annulus tests miss}
+\begin{statement}
+\texttt{whitening}. Let $X\colon K\to H$ be a bounded map of complex Hilbert spaces, $K$
+finite-dimensional, with $M_0=\adj XX$ invertible. Then $\tilde X=XM_0^{-1/2}$ has
+$\adj{\tilde X}\tilde X=\one$.
+
+\texttt{one\_ratio}. Let $t,c,\lambda>0$, $b\in\RR$ and $0<u<1$ with $\lambda(1+u)\le1$. There are $D\ge0$ on
+$\CC^2$ and $v\in\CC^2$ such that $x=\ee^{-bD}v$ and $M_j=\ip x{\ee^{-jtD}x}$ satisfy $M_0=2c^2$,
+$M_1=\lambda M_0$ and $M_2=\lambda^2(1+u^2)M_0$. The first ratio $M_1/M_0$ is that of an eigenvector of
+energy $-\log\lambda/t$, and the second ratio $M_2/M_0$ is not.
+
+\texttt{variance}. Let $A$ be a bounded self-adjoint operator on a complex Hilbert space, $x\ne0$,
+$M_j=\ip x{A^jx}$ and $\mu=M_1/M_0$. Then
+$\frac1{M_0}\big(M_2-\frac{M_1^2}{M_0}\big)=\norm{Ax-\mu x}^2/\norm x^2$. If $0\le A_i\le\one$ on complex
+Hilbert spaces $H_i$, $0\ne x_i\in H_i$ and $\ip{x_i}{A_ix_i}/\norm{x_i}^2\to1$ along a filter, then
+$\norm{A_ix_i-x_i}/\norm{x_i}\to0$ along it.
+
+\texttt{weight\_loss}. Let $t,c>0$, $b\in\RR$, $\Delta,E\ge0$ with $E\ne\Delta$, and
+$\vartheta_N\to\pi/2$. On $\CC^2$ with orthonormal basis $\psi_\Delta,\psi_E$ let
+$D\psi_\Delta=\Delta\psi_\Delta$, $D\psi_E=E\psi_E$,
+$v_N=c(\cos\vartheta_N\,\psi_\Delta+\ee^{-b(\Delta-E)}\sin\vartheta_N\,\psi_E)$ and $x_N=\ee^{-bD}v_N$. Then
+$\norm{x_N}^2=c^2\ee^{-2b\Delta}$ for every $N$, while $\ip{\psi_\Delta}{x_N}\to0$ and
+$\ip{x_N}{\ee^{-tD}x_N}/\norm{x_N}^2\to\ee^{-tE}$.
+
+\texttt{tail}. Let $t>0$ and $\Delta\ge0$. There are $D_N\ge0$ on $\CC^2$ and $x_N\in\CC^2$, $N\in\NN$,
+with $\norm{x_N}\to1$ and $\norm{\ee^{-tD_N}x_N-\ee^{-t\Delta}x_N}\to0$, but $\norm{D_Nx_N}\to\infty$.
+
+\texttt{window\_weight}. Let $D_i\ge0$ on finite-dimensional complex Hilbert spaces $H_i$, $\Delta\ge0$ on
+the finite-dimensional complex Hilbert space $K$, $X_i\colon K\to H_i$ linear and $t>0$ with
+$\norm{\ee^{-tD_i}X_i-X_i\ee^{-t\Delta}}\to0$ along a filter. If $e\in K$, $\Delta e=\delta e$ and
+$E'<\delta<E$ are real, then $\norm{X_ie-(\projon{\specle{D_i}E}-\projon{\specle{D_i}{E'}})X_ie}\to0$
+along the filter.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Let $\psi_0,\psi_1$ be an orthonormal basis of a two-dimensional complex Hilbert space,
+$E_0,E_1\ge0$ and $D$ the linear operator with $D\psi_\nu=E_\nu\psi_\nu$. Then $D\ge0$ and
+$\ee^{-sD}\psi_\nu=\ee^{-sE_\nu}\psi_\nu$ for every $s\in\RR$.
+\pf $D$ has a real diagonal matrix in an orthonormal basis, so $\adj D=D$. For
+$y=y_0\psi_0+y_1\psi_1$, $\ip y{Dy}=E_0\abs{y_0}^2+E_1\abs{y_1}^2\ge0$. So $D\ge0$ by
+\dref{loewner-order}. Since $D^n\psi_\nu=E_\nu^n\psi_\nu$ for $n\in\NN$, the exponential series gives the
+second claim.
+
+\step{1}{2} \texttt{whitening} holds.
+\pf $\adj{M_0}=M_0$ and $\ip y{M_0y}=\norm{Xy}^2\ge0$, so $M_0\ge0$ by \dref{loewner-order}. By
+\tref{mathlib-cfc-rpow}, $B=M_0^{-1/2}\ge0$, so $\adj B=B$. Also $M_0=M_0^1$, $M_0^0=\one$ and, as $M_0$ is
+invertible, the powers add. Hence
+$\adj{(XB)}XB=BM_0B=M_0^{-1/2}M_0^1M_0^{-1/2}=M_0^0=\one$.
+
+\step{1}{3} \texttt{one\_ratio} holds.
+\pf Let $\lambda_0=\lambda(1+u)$, $\lambda_1=\lambda(1-u)$ and $E_\nu=-\frac1t\log\lambda_\nu$. Since
+$0<\lambda_1<\lambda_0\le1$, $E_\nu\ge0$. Let $\psi_0,\psi_1$ be the standard basis of $\CC^2$, $D$ the
+operator of $\langle1\rangle1$ and $v=c(\ee^{bE_0}\psi_0+\ee^{bE_1}\psi_1)$. By $\langle1\rangle1$,
+$x=c(\psi_0+\psi_1)$ and $\ee^{-jtD}\psi_\nu=\lambda_\nu^j\psi_\nu$. So
+$M_j=c^2(\lambda_0^j+\lambda_1^j)=c^2\lambda^j\big((1+u)^j+(1-u)^j\big)$, which is $2c^2$, $2c^2\lambda$ and
+$2c^2\lambda^2(1+u^2)$ for $j=0,1,2$. An eigenvector of energy $-\log\lambda/t$ has the ratios $\lambda$ and
+$\lambda^2$, and $\lambda^2(1+u^2)\ne\lambda^2$ as $u\ne0$.
+
+\step{1}{4} \texttt{variance} holds.
+
+\step{2}{1} The identity holds for self-adjoint $A$ and $x\ne0$.
+\pf $M_0=\norm x^2>0$, $M_1$ is real because $\adj A=A$, and $M_2=\norm{Ax}^2$. So $\mu$ is real and
+$\norm{Ax-\mu x}^2=M_2-2\mu M_1+\mu^2M_0=M_2-\frac{M_1^2}{M_0}$. Divide by $M_0$.
+
+\step{2}{2} If $0\le A\le\one$ and $y\in H$, then $\norm{Ay-y}^2\le\norm y^2-\ip y{Ay}$.
+\pf Let $B=\one-A$. By \dref{loewner-order}, $A$ and $B$ are self-adjoint and positive. They commute and
+$A+B=\one$, so $B-B^2=AB=AB(A+B)=ABA+BAB$. Hence
+$\ip y{(B-B^2)y}=\ip{Ay}{BAy}+\ip{By}{ABy}\ge0$. So
+$\norm{Ay-y}^2=\ip y{B^2y}\le\ip y{By}=\norm y^2-\ip y{Ay}$.
+
+\qedstep{2} \pf The first claim is $\langle2\rangle1$. By $\langle2\rangle2$,
+$0\le\norm{A_ix_i-x_i}^2/\norm{x_i}^2\le1-\ip{x_i}{A_ix_i}/\norm{x_i}^2\to0$. Take square roots.
+
+\step{1}{5} \texttt{weight\_loss} holds.
+\pf By $\langle1\rangle1$ and $\ee^{-bE}\ee^{-b(\Delta-E)}=\ee^{-b\Delta}$,
+$x_N=c\,\ee^{-b\Delta}(\cos\vartheta_N\,\psi_\Delta+\sin\vartheta_N\,\psi_E)$. So
+$\norm{x_N}^2=c^2\ee^{-2b\Delta}$ and $\ip{\psi_\Delta}{x_N}=c\,\ee^{-b\Delta}\cos\vartheta_N\to0$, since
+$\cos\vartheta_N\to0$. By $\langle1\rangle1$ the last quotient is
+$\cos^2\vartheta_N\,\ee^{-t\Delta}+\sin^2\vartheta_N\,\ee^{-tE}$, which tends to $\ee^{-tE}$, as
+$\sin^2\vartheta_N\to1$.
+
+\step{1}{6} \texttt{tail} holds.
+\pf Let $\psi_0,\psi_1$ be the standard basis of $\CC^2$, $D_N$ the operator of $\langle1\rangle1$ for the
+numbers $\Delta$ and $(N+1)^2$, and $x_N=\psi_0+\frac1{N+1}\psi_1$. Then
+$\norm{x_N}^2=1+(N+1)^{-2}\to1$. By $\langle1\rangle1$,
+$\ee^{-tD_N}x_N-\ee^{-t\Delta}x_N=\frac1{N+1}\big(\ee^{-t(N+1)^2}-\ee^{-t\Delta}\big)\psi_1$. Both
+exponentials lie in $[0,1]$, so the norm is at most $\frac1{N+1}$. Finally
+$\norm{D_Nx_N}\ge\abs{\ip{\psi_1}{D_Nx_N}}=N+1$.
+
+\step{1}{7} \texttt{window\_weight} holds.
+\pf Let $R_i=\ee^{-tD_i}X_i-X_i\ee^{-t\Delta}$ and $P_{i,s}=\projon{\specle{D_i}s}$ for $s\in\RR$
+(\dref{spectral-subspace-le}, \dref{projection-onto-subspace}). The vector in question is
+$(\one-P_{i,E})X_ie+P_{i,E'}X_ie$. By \mref{annulus-propagation.windows}, applied to $E>\delta$ and to
+$E'<\delta$, its norm is at most
+\[
+ \norm{R_ie}\Big(\frac1{\ee^{-t\delta}-\ee^{-tE}}+\frac1{\ee^{-tE'}-\ee^{-t\delta}}\Big).
+\]
+The bracket is finite because $t>0$, and it does not depend on $i$. Also
+$\norm{R_ie}\le\norm{R_i}\norm e\to0$.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle2$--$\langle1\rangle7$.
+\end{proof}
+\begin{remark} By the first part of \texttt{variance} with $A=\ee^{-tD}$, the sewing defect of one vector is
+the variance of $\ee^{-tD}$ in that vector. \texttt{weight\_loss} does not use $E\ne\Delta$. This
+condition makes the limit $\ee^{-tE}$ different from the target $\ee^{-t\Delta}$. Nothing is claimed about
+primaries or about convergence in a lattice model.
+\end{remark}

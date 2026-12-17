@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Tobias Osborne. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Released under AGPL 3.0 license as described in the file LICENSE.
 Authors: Tobias Osborne
 -/
 module
@@ -26,8 +26,6 @@ open Finset Function fwdDiff
 
 namespace CftAnyons
 
-attribute [local instance] LieRing.ofAssociativeRing
-
 /-- Each forward difference multiplies a geometric term by its base minus one.
 `module: local-commutator-bound.fdiff_geometric` -/
 theorem fwdDiff_iter_sum_zpow_smul {G ι : Type*} [AddCommGroup G] [Module ℂ G] [Fintype ι]
@@ -51,10 +49,13 @@ theorem latticeMode_lie {𝔄 : Type*} [Ring 𝔄] [Algebra ℂ 𝔄] {N : ℕ} 
       ∑ j, ∑ l, ZMod.stdAddChar (((s * m : ℤ) : ZMod N) * j +
         ((s' * n : ℤ) : ZMod N) * l) • ⁅ℓ j, ℓ' l⁆ := by
   rw [lie_latticeMode_latticeMode]
-  simp only [latticeMode, Complex.ofReal_zero, zero_smul, ite_self, add_zero, sum_lie_sum,
-    AddChar.map_add_eq_mul, smul_lie, lie_smul, smul_smul]
-  exact sum_congr rfl fun j _ ↦ sum_congr rfl fun l _ ↦ by rw [mul_comm]
+  simp only [latticeMode, Complex.ofReal_zero, zero_smul, ite_self, add_zero, Ring.lie_def,
+    sum_mul_sum, smul_mul_smul_comm, AddChar.map_add_eq_mul, smul_sub, sum_sub_distrib]
+  congr 1
+  rw [sum_comm]
+  exact sum_congr rfl fun j _ ↦ sum_congr rfl fun l _ ↦ by rw [mul_comm (ZMod.stdAddChar _)]
 
+/-- The phase at cyclic distance `d` differs from one by at most `2πd / N`. -/
 private theorem norm_stdAddChar_sub_one_le {N : ℕ} [NeZero N] (x : ZMod N)
     (s : ℤ) (hs : s = 1 ∨ s = -1) :
     ‖ZMod.stdAddChar ((s : ZMod N) * x) - 1‖ ≤ 2 * Real.pi * x.valMinAbs.natAbs / N := by
@@ -71,6 +72,7 @@ private theorem norm_stdAddChar_sub_one_le {N : ℕ} [NeZero N] (x : ZMod N)
     abs_of_nonneg Real.pi_pos.le, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2),
     abs_of_nonneg (Nat.cast_nonneg N : (0 : ℝ) ≤ N), Nat.cast_natAbs, Int.cast_abs]
 
+/-- A site has at most `2 * R` other sites within cyclic distance `R`, for every `N`. -/
 private theorem card_nearby_le {N : ℕ} [NeZero N] (R : ℕ) (j : ZMod N) :
     (univ.filter fun l : ZMod N ↦ (j - l).valMinAbs ≠ 0 ∧
       (j - l).valMinAbs.natAbs ≤ R).card ≤ 2 * R := by
@@ -87,6 +89,16 @@ private theorem card_nearby_le {N : ℕ} [NeZero N] (R : ℕ) (j : ZMod N) :
   simp only [t, mem_coe, mem_erase, mem_Icc]
   exact ⟨hl.1, abs_le.mp (by simpa only [Int.abs_eq_natAbs, Int.ofNat_le] using hl.2)⟩
 
+/-- The commutator of two elements of norm at most `M` has norm at most `2 * M ^ 2`. -/
+private theorem norm_mul_sub_mul_le {𝔄 : Type*} [NormedRing 𝔄] {x y : 𝔄} {M : ℝ}
+    (hx : ‖x‖ ≤ M) (hy : ‖y‖ ≤ M) : ‖x * y - y * x‖ ≤ 2 * M ^ 2 := by
+  have hM : 0 ≤ M := (norm_nonneg x).trans hx
+  calc
+    _ ≤ ‖x‖ * ‖y‖ + ‖y‖ * ‖x‖ :=
+      (norm_sub_le _ _).trans (add_le_add (norm_mul_le _ _) (norm_mul_le _ _))
+    _ ≤ M * M + M * M := by gcongr
+    _ = _ := by ring
+
 /-- A phase-weighted sum of bounded commutators of range `R` is bounded by the number of
 contributing pairs times a uniform bound on each term.
 `module: local-commutator-bound.bound` -/
@@ -100,7 +112,6 @@ theorem norm_sum_commutator_phase_le {𝔄 : Type*} [NormedRing 𝔄] [NormedAlg
   let w (j l : ZMod N) := (u j l *
     (ZMod.stdAddChar ((s : ZMod N) * (j - l)) - 1) ^ p) • (a j * b l - b l * a j)
   let κ : ℝ := (2 * Real.pi * R / N) ^ p * (2 * M ^ 2)
-  have hM : 0 ≤ M := (norm_nonneg _).trans (ha 0)
   have hκ : 0 ≤ κ := by dsimp [κ]; positivity
   have hinner (j : ZMod N) : ‖∑ l, w j l‖ ≤ (2 * (R : ℝ)) * κ := by
     let S := univ.filter fun l : ZMod N ↦ (j - l).valMinAbs ≠ 0 ∧
@@ -122,11 +133,7 @@ theorem norm_sum_commutator_phase_le {𝔄 : Type*} [NormedRing 𝔄] [NormedAlg
           2 * Real.pi * R / N := by
         refine (norm_stdAddChar_sub_one_le (j - l) s hs).trans ?_
         gcongr
-      have hcomm : ‖a j * b l - b l * a j‖ ≤ 2 * M ^ 2 := calc
-        _ ≤ ‖a j‖ * ‖b l‖ + ‖b l‖ * ‖a j‖ :=
-          (norm_sub_le _ _).trans (add_le_add (norm_mul_le _ _) (norm_mul_le _ _))
-        _ ≤ M * M + M * M := by gcongr <;> first | apply ha | apply hb
-        _ = _ := by ring
+      have hcomm := norm_mul_sub_mul_le (ha j) (hb l)
       dsimp [w, κ]
       calc
         _ ≤ ‖u j l‖ * ‖ZMod.stdAddChar ((s : ZMod N) * (j - l)) - 1‖ ^ p *

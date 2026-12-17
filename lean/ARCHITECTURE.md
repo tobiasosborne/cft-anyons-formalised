@@ -31,7 +31,9 @@ A definition is stated in `db/definitions/` before it is written in Lean.
 3. **Scaling limits.** A sequence of finite systems is a family `H : ℕ → Type*` with instance arguments
    for every `n`, and comparison maps into one limit space as explicit data. Limits are `Filter.Tendsto`
    along `Filter.atTop` or along an arbitrary filter when the proof allows it.
-4. **Rings and modes.** Sites of a ring of `N` sites are `ZMod N` with `[NeZero N]`. Twisted boundary
+4. **Rings and modes.** Sites of a ring of `N` sites are `ZMod N` with `[NeZero N]`. Where an order of the
+   sites matters, as for wedges and minors, they are `Fin N`. A module that uses both passes between them by
+   `ZMod.finEquiv` and says so in its statement, with the mode labels' sign. Twisted boundary
    conditions are quasi-periodic functions on `ℤ`, never a second copy of `ZMod N` with hidden signs.
 5. **Antisymmetric Fock space.** Build it on Mathlib's exterior power and its inner product
    (`Mathlib/Analysis/InnerProductSpace/ExteriorPower.lean`). Coordinates by subsets are a theorem.
@@ -47,7 +49,8 @@ A definition is stated in `db/definitions/` before it is written in Lean.
    maps from a type of regions.
 9. **Literature results** are named `Prop`s stated in `Defs/` or inline, taken as explicit hypotheses.
    They are never axioms and never instances.
-10. **Module system.** A file has the copyright header, `module`, `public import`s, a module
+10. **Module system.** A file has the copyright header with the line
+    `Released under AGPL 3.0 license as described in the file LICENSE.`, then `module`, `public import`s, a module
     docstring and `@[expose] public section`, as in current Mathlib.
 
 ## Conventions
