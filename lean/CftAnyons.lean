@@ -13,6 +13,7 @@ import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.LatticeMode
+import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
@@ -47,6 +48,8 @@ import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
+import CftAnyons.Results.Limits.BracketDifferences
+import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
