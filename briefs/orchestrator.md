@@ -58,6 +58,9 @@ statement = '''The statement in our notation, with every hypothesis.'''
 lean = "CftAnyons.fock_comp"
 ```
 
+If Mathlib already proves an output, put its Mathlib name in `lean` and add `mathlib = true`. Do not
+restate it in our library.
+
 A definition that has no Lean declaration yet has `lean_status = "todo"`. The branch that writes the
 declaration sets it to `project`.
 

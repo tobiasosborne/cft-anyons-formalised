@@ -251,6 +251,8 @@ class DB:
                 if imp in by_file and by_file[imp] not in deps:
                     self.err(f"{mid}: Lean file imports {by_file[imp]}, not a declared input")
             for o in self.modules[mid].get("output", []):
+                if o.get("mathlib"):  # the output is a Mathlib theorem, do not restate it
+                    continue
                 leaf = o.get("lean", "").split(".")[-1]
                 if self.modules[mid]["status"] in ("lean", "verified") and not (
                         leaf and re.search(r"\b(theorem|lemma|def|instance)\s+\S*%s\b" % re.escape(leaf), text)):

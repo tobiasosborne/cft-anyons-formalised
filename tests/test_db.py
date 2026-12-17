@@ -128,6 +128,14 @@ class Check(unittest.TestCase):
         self.write("lean/CftAnyons/Results/B.lean", "import CftAnyons.Results.A\n")
         self.assertIn("not a declared input", self.errors())
 
+    def test_mathlib_output_needs_no_restatement(self):
+        head = 'lean_module = "CftAnyons.Results.A"'
+        self.write("lean/CftAnyons/Results/A.lean", "")
+        self.write("modules/a/module.toml", module("a", "lean", extra=head) + 'lean = "Foo.bar"\n')
+        self.assertIn("no Lean declaration", self.errors())
+        self.write("modules/a/module.toml", module("a", "lean", extra=head) + 'lean = "Foo.bar"\nmathlib = true\n')
+        self.assertNotIn("no Lean declaration", self.errors())
+
 
 if __name__ == "__main__":
     unittest.main()
