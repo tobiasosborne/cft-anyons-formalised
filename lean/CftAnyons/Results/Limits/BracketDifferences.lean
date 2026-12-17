@@ -24,17 +24,14 @@ open scoped InnerProduct InnerProductSpace Topology
 
 namespace CftAnyons.LocalModeSystem
 
-attribute [local instance] LieRing.ofAssociativeRing
-
 variable {ι : Type*} {l : Filter ι} {H : ι → Type*} [∀ i, NormedAddCommGroup (H i)]
   [∀ i, InnerProductSpace ℂ (H i)] [∀ i, CompleteSpace (H i)] {𝓗 : Type*}
   [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
   (M : LocalModeSystem l H 𝓗)
 
 private theorem stdAddChar_star {N : ℕ} [NeZero N] (x : ZMod N) :
-    star (ZMod.stdAddChar x) = ZMod.stdAddChar (-x) := by
-  rw [ZMod.stdAddChar_apply, ZMod.stdAddChar_apply, AddChar.map_neg_eq_inv, Circle.coe_inv_eq_conj]
-  rfl
+    star (ZMod.stdAddChar x) = ZMod.stdAddChar (-x) :=
+  (ZMod.stdAddChar.map_neg_eq_conj x).symm
 
 private theorem adjoint_mode (i : ι) (s : ℤˣ) (m : ℤ) :
     (M.mode i s m)† = M.mode i s (-m) := by
@@ -142,10 +139,9 @@ private theorem fwdDiff_four_bracket_eq_zero [l.NeBot] (s s' : ℤˣ) (k : ℤ) 
   have hN : Tendsto (fun i ↦ (M.N i : ℝ)) l atTop :=
     tendsto_natCast_atTop_atTop.comp M.tendsto_N
   have hK : Tendsto (fun i ↦ K / (M.N i : ℝ)) l (𝓝 0) := tendsto_const_nhds.div_atTop hN
-  ext ξ
+  refine LinearMap.ext fun ξ ↦ ?_
   let x : M.dom := ((Δ_[1])^[4] (fun m ↦ ⁅M.L s m, M.L s' (n m)⁆)) m ξ
-  change (x : 𝓗) = 0
-  apply (inner_self_eq_zero (𝕜 := ℂ)).mp
+  suffices h : ⟪(x : 𝓗), (x : 𝓗)⟫_ℂ = 0 from Subtype.ext (inner_self_eq_zero.mp h)
   have hzero : Tendsto (fun i ↦ ⟪M.lifts.lift i x,
       ((Δ_[1])^[4] (fun m ↦ ⁅M.mode i s m, M.mode i s' (n m)⁆)) m (M.lifts.lift i ξ)⟫_ℂ)
       l (𝓝 0) := by

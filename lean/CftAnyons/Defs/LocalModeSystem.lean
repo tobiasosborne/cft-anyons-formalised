@@ -26,8 +26,6 @@ namespace CftAnyons
 
 variable {ι : Type*}
 
-attribute [local instance] LieRing.ofAssociativeRing
-
 /-- A system of lattice densities with finite commutator range whose modes converge on lifts of
 a common dense domain. `db: local-mode-system` -/
 structure LocalModeSystem (l : Filter ι) (H : ι → Type*) [∀ i, NormedAddCommGroup (H i)]
