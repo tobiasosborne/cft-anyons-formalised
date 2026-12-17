@@ -1,0 +1,147 @@
+id = "ring-locality"
+title = "Operators on arcs of the punctured ring: rotation, seam and locality"
+kind = "proposition"
+strand = "fusion"
+status = "open"
+rows = ["A2"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.RingLocality"
+prover = ""
+reviewer = ""
+notes = '''A2 item 1 (annulus-lattice.md, Step 5). The algebra $\mathcal A_z(I)$ of the source for the arc $I$ of $m$ cells that starts at cell
+$j$ is the set of all $T_{[j]}$ (\dref{arc-operator}). Differences from the source: cells are numbered from $0$, so the source's
+$B_{j+1}$ is $B_{[j]}$. The index $j$ runs over $\ZZ$, and periodic says that only its class modulo $M$ matters. Arcs up to the full
+length $M$ are allowed; for $m=M$ the arc does not determine $j$, and no claim is made that $T_{[j]}$ depends only on the arc.
+Commutation is stated for disjoint arcs of any two lengths. Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g. Associators and unitors are suppressed.'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "bend-unitary.covariance"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (S : X ⟶ X) (T : V ⟶ V),
+  bend ℂ z X X' V (f ≫ (S ⊗ₘ T)) = bend ℂ z X X' V f ≫ (T ⊗ₘ S)'''
+
+[[input]]
+kind = "module"
+name = "power"
+ref = "ring-rotation-power.power"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ), 0 < M →
+  ∀ f, inverseTwist z a' ≫ (ringRotation z Y Y' M ^ M) f = f'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "ring-rotation-power.isometry"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
+  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "twist_unitary"
+ref = "inverse-twist-scalar.unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  inverseTwist z a' ≫ (inverseTwist z a')† = 𝟙 z.1 ∧ (inverseTwist z a')† ≫ inverseTwist z a' = 𝟙 z.1'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "bend-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[output]]
+name = "shift"
+type = '''∀ (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + 1) T ∘ₗ (ringRotation z Y Y' M).toLinearMap =
+    (ringRotation z Y Y' M).toLinearMap ∘ₗ arcOp z Y Y' h j T'''
+statement = '''$T_{[j+1]}\,U=U\,T_{[j]}$ for all $j\in\ZZ$.'''
+lean = "CategoryTheory.Center.arcOp_add_one_comp"
+
+[[output]]
+name = "plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+statement = '''If $l\ge0$ and $l+m+p=M$, then $T_{[l]}$ is postcomposition with $\one_{Y^{\otimes l}}\otimes T\otimes\one_{Y^{\otimes p}}$. These
+are the arcs that avoid the seam.'''
+lean = "CategoryTheory.Center.arcOp_natCast"
+
+[[output]]
+name = "periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+statement = '''$T_{[j+M]}=T_{[j]}$ for all $j\in\ZZ$.'''
+lean = "CategoryTheory.Center.arcOp_add_length"
+
+[[output]]
+name = "commute"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {m n m' n' M : ℕ} [NeZero M] (h : m + n = M) (h' : m' + n' = M) (i j : ℤ) (S : tensorPow Y m ⟶ tensorPow Y m)
+  (T : tensorPow Y m' ⟶ tensorPow Y m'), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
+  Commute (arcOp z Y Y' h i S) (arcOp z Y Y' h' j T)'''
+statement = '''If the arcs of $m$ cells from $i$ and of $m'$ cells from $j$ are disjoint in $\Zmod{M}$, then $S_{[i]}$ and $T_{[j]}$ commute
+for $S\in\End{Y^{\otimes m}}$ and $T\in\End{Y^{\otimes m'}}$.'''
+lean = "CategoryTheory.Center.commute_arcOp"
+
+[[output]]
+name = "adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+statement = '''For the trace form on $\Kz{z}{M}$, the adjoint of $T_{[j]}$ is $(\adj{T})_{[j]}$.'''
+lean = "CategoryTheory.Center.traceForm_arcOp"
