@@ -34,7 +34,7 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | modes: Lean review of `t3/formalize-plane-waves-shift-wedge` | limits: Lean review of `t3/formalize-local-mode-lifts`. carrier: Lean review of `t3/carrier-lean-proofs`. fusion: review, then Lean, of orthogonal-decomposition and standard-duals-exist. fusion: Lean review of `t3/formalize-generating-site-reduction`. modes: review of the four W11 and W42 drafts |
+| Opus | limits: Lean review of `t3/formalize-local-mode-lifts` | carrier: Lean review of `t3/carrier-lean-proofs`. fusion: review, then Lean, of orthogonal-decomposition and standard-duals-exist. fusion: Lean review of `t3/formalize-generating-site-reduction`. modes: review of the four W11 and W42 drafts |
 | Sol | fusion: proofs of orthogonal-decomposition and standard-duals-exist | carrier: Lean review of `t3/formalize-clock-gap-lean`. fusion: Lean review of `t3/formalize-fusion-fpdim-results`. modes: Lean of fock-dgamma, then band-transfer. carrier: Lean of clock-words, then low-band-heat. limits: review of R18 and A4 |
 
 ## carrier: finite selectors, clocks and spectral comparison
