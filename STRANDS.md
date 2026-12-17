@@ -34,8 +34,8 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | free, held until the Claude quota reading is fresh | modes: Lean review of `t3/formalize-fock-dgamma-band-transfer`. carrier: Lean review of `t3/implement-low-band-heat`. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of A2, then its Lean. limits: proofs of E1 |
-| Sol | fusion: proofs of A2 | carrier: Lean of clock-words, coherent-mark-gap. limits: Lean of the last four R1 modules. limits: review of R18 and A4. modes: proof of ratio-bank-phase |
+| Opus | free, held until the Claude quota reading is fresh | modes: Lean review of `t3/formalize-fock-dgamma-band-transfer`. carrier: Lean review of `t3/implement-low-band-heat`. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of A2 in two tasks, then its Lean, then Lean of support-iteration. limits: proofs of E1 |
+| Sol | carrier: Lean of clock-words | carrier: Lean of coherent-mark-gap. limits: Lean of the last four R1 modules. limits: review of R18 and A4. modes: proof of ratio-bank-phase |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
