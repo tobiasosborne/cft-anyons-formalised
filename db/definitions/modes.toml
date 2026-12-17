@@ -61,7 +61,7 @@ id = "fourier-injection"
 term = "nested Fourier injection"
 statement = '''Fix a real $\alpha$ and for $n\ge1$ let $W_n=(\alpha+\ZZ)\cap(-n/2,n/2]$, the $n$ labels of least absolute value with the tie at $\pm n/2$ broken towards $+n/2$. For $1\le N\le M$ the nested Fourier injection $S^{M\leftarrow N}_\alpha\colon\Cn{N}\to\Cn{M}$ is the linear map with $S^{M\leftarrow N}_\alpha\pw{N}{-q}=\pw{M}{-q}$ for $q\in W_N$. (The vectors $\pw{n}{-q}$, $q\in W_n$, are W11's $\varphi^{(n)}_q$ and form an orthonormal basis of $\Cn{n}$.)'''
 lean = "CftAnyons.fourierInjection"
-lean_status = "todo"
+lean_status = "project"
 uses = ["plane-wave", "euclidean"]
 
 [[definition]]
@@ -69,7 +69,7 @@ id = "lattice-laplacian"
 term = "twisted lattice Laplacian"
 statement = '''For $n\ge1$ and $\gamma\in\CC$ with $\abs{\gamma}=1$, the rescaled twisted lattice Laplacian on $\Cn{n}$ is $h^\gamma_n=n^2(2\cdot\one-\tsh{\gamma}-\adj{\tsh{\gamma}})$. It is self-adjoint and positive.'''
 lean = "CftAnyons.latticeLaplacian"
-lean_status = "todo"
+lean_status = "project"
 uses = ["twisted-shift", "euclidean", "adjoint"]
 
 [[definition]]
@@ -87,6 +87,54 @@ statement = '''For integers $1\le a<b$ and a symmetric transition $G$ put $N=4a$
 lean = "CftAnyons.RatioBank (a structure with a, b, G and their hypotheses, and fields or abbreviations N, M, D, h, s, t, φ)"
 lean_status = "todo"
 uses = ["symmetric-transition"]
+
+[[definition]]
+id = "ratio-bank-shift"
+term = "shift of a ratio bank"
+statement = '''For ratio bank data, the shift is the integer $D=b-a\ge1$ of \dref{ratio-bank-data}. A detail ring has $2D$ sites.'''
+lean = "CftAnyons.RatioBank.shift"
+lean_status = "todo"
+uses = ["ratio-bank-data"]
+
+[[definition]]
+id = "ratio-bank-width"
+term = "mixing width of a ratio bank"
+statement = '''For ratio bank data, the mixing width is the real number $h=\frac{aD}{4b}$ of \dref{ratio-bank-data}. It satisfies $0<h<\frac14\min(a,D)$.'''
+lean = "CftAnyons.RatioBank.width"
+lean_status = "todo"
+uses = ["ratio-bank-data"]
+
+[[definition]]
+id = "ratio-bank-angle"
+term = "mixing angle of a ratio bank"
+statement = '''For ratio bank data and real $j$, the mixing angle is $t(j)=\frac\pi2G(j/h)$ of \dref{ratio-bank-data}.'''
+lean = "CftAnyons.RatioBank.angle"
+lean_status = "todo"
+uses = ["ratio-bank-data", "ratio-bank-width"]
+
+[[definition]]
+id = "ratio-bank-detail-phase"
+term = "detail phase of a ratio bank"
+statement = '''For ratio bank data and real $j$, the detail phase is $\varphi(j)=\pi s_DG(j/h)$ with $s_D=(-1)^{D+1}$, as in \dref{ratio-bank-data}.'''
+lean = "CftAnyons.RatioBank.detailPhase"
+lean_status = "todo"
+uses = ["ratio-bank-data", "ratio-bank-width", "ratio-bank-shift"]
+
+[[definition]]
+id = "ratio-bank-coarse"
+term = "coarse summand of a ratio bank"
+statement = '''For ratio bank data, the isometric inclusion $v\mapsto v$ of the coarse ring $\Cn{N}$ as the first summand of the input space $\Cn{N}\oplus\Cn{2D}\oplus\Cn{2D}$.'''
+lean = "CftAnyons.RatioBank.coarse"
+lean_status = "todo"
+uses = ["ratio-bank-data", "ratio-bank-shift", "euclidean", "isometry"]
+
+[[definition]]
+id = "ratio-bank-detail"
+term = "detail summand of a ratio bank"
+statement = '''For ratio bank data and $\delta\in\{0,1\}$, the isometric inclusion $v\mapsto v^{(\delta)}$ of the detail ring $\Cn{2D}$ as the detail summand $\delta$ of the input space $\Cn{N}\oplus\Cn{2D}\oplus\Cn{2D}$.'''
+lean = "CftAnyons.RatioBank.detail"
+lean_status = "todo"
+uses = ["ratio-bank-data", "ratio-bank-shift", "euclidean", "isometry"]
 
 [[definition]]
 id = "ratio-bank"

@@ -211,8 +211,8 @@ class DB:
                 self.err(f"{mid}: changed since acceptance, run a review and `db.py accept {mid}`")
         if m.get("review_waived"):
             self.check_waiver(mid)
-        if st == "verified" and not (m["dir"] / "review-lean.md").exists():
-            self.err(f"{mid}: verified without review-lean.md")
+        if st == "verified" and not (m.get("statements_checked") or (m["dir"] / "review-lean.md").exists()):
+            self.err(f"{mid}: verified without statements_checked")
 
     def check_waiver(self, mid):
         """The Lamport review may be skipped only for a short module that follows reviewed prose."""
@@ -403,7 +403,7 @@ class DB:
                 wait = [d for d in self.module_deps(mid) if self.modules[d]["status"] not in ("lean", "verified")]
                 print(f"{mid}: accepted, needs Lean" + (f"  (waits for {', '.join(wait)})" if wait else ""))
             elif m["status"] == "lean":
-                print(f"{mid}: needs its Lean review")
+                print(f"{mid}: needs its statement check")
 
 
 def main(argv):

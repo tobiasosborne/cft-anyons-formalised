@@ -30,14 +30,15 @@ Rules for all strands.
 
 ## Slots and queue
 
-Finished Lean branches get their review first, because nothing can build on them before that.
+There are no separate Lean reviews any more (Tobias, 2026-12-17). The orchestrator checks the statements and
+merges. This needs no slot. The two reviews that were running when the rule changed finish and land.
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | fusion: Lean of ring-locality, lattice-annulus and annulus-heat | fusion: Lean of support-iteration. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs, then ratio-bank-phase. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | modes: Lean of fourier-injection | fusion: Lean review of `t3/lean-product-heat-proofs`. modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Opus | modes: Lean of ratio-bank-routing and wedge-pairs | fusion: Lean of support-iteration. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | fusion: Lean review of `t3/lean-product-heat-proofs` | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | limits: Lean review of `t3/formalize-four-lean-modules` | carrier: Lean review of `t3/hardcore-ring-bound-hopping`. Same conditions as for Neon |
+| Muse | carrier: Lean review of `t3/hardcore-ring-bound-hopping` | advisor: the first audit of the whole library (`briefs/audit.md`), once the branches now in flight have landed. modes: Lean of ratio-bank-unitary, as a trial prover. Lean checks the proof, so the risk is low |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
