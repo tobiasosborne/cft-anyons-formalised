@@ -2,4 +2,5 @@
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.Virasoro
+import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMinors
