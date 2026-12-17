@@ -10,6 +10,7 @@ import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
+import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.WardCubic
