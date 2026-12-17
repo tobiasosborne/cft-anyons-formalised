@@ -4,6 +4,9 @@ import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.LatticeMode
+import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.PolarIsometry
+import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.Virasoro
 import CftAnyons.ForMathlib.CosPiDivFifteen
@@ -11,6 +14,10 @@ import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
+import CftAnyons.Results.Carrier.LowBandAngles
+import CftAnyons.Results.Carrier.LowBandCompression
+import CftAnyons.Results.Carrier.PolarIsometry
+import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Modes.AnchoredCompletion
