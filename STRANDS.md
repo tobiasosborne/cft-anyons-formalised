@@ -36,7 +36,7 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 | | Running | Next, in order |
 |---|---|---|
 | Opus | free, held until Claude is clearly under pace | fusion: Lean of support-iteration. carrier: proofs of clock-gap-spin, sparse-code, bottom-energies. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | limits: Lean of R3 and A3 | carrier: proofs of two-stage-heat, reducing-sector, principal-root, offset-code. modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Sol | carrier: proofs of two-stage-heat, reducing-sector, principal-root, offset-code | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | modes: Lean of ratio-bank-unitary, as a trial prover. Lean checks the proof, so the risk is low | decided after the trial |
 
