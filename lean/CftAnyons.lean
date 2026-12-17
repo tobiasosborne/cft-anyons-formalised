@@ -39,6 +39,7 @@ import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
+import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap

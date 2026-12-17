@@ -5,13 +5,20 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.DGamma
 public import CftAnyons.Defs.FourierInjection
+public import CftAnyons.Defs.LatticeLaplacian
+public import CftAnyons.ForMathlib.DiagonalBasis
+public import CftAnyons.ForMathlib.ExteriorPowerMap
 public import CftAnyons.Results.Modes.PlaneWaves
+
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-! # Fourier injections between twisted rings -/
 
 @[expose] public noncomputable section
 
+open exteriorPower Set.powersetCard
 open scoped InnerProductSpace
 
 namespace CftAnyons.Modes
@@ -124,5 +131,193 @@ theorem fourierInjection_isometry_comp (α : ℝ) (N M L : ℕ)
   intro i
   simp only [b.coe_toBasis, LinearMap.comp_apply, hb, fourierInjection_label]
   exact fourierInjection_planeWaveVec α M L (hN.trans hNM) hML _ (hmem i).1 (hmem i).2
+
+private def energy (n : ℕ) (q : ℝ) : ℝ :=
+  4 * (n : ℝ) ^ 2 * Real.sin (Real.pi * q / n) ^ 2
+
+private def twist (α : ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * α)
+
+private theorem laplacian_wave (α : ℝ) (n : ℕ) [NeZero n] (q : ℝ)
+    (hq : ∃ k : ℤ, q = α + k) :
+    latticeLaplacian n (twist α) (planeWaveVec n (-q)) =
+      (energy n q : ℂ) • planeWaveVec n (-q) := by
+  have ht : Complex.exp (-2 * Real.pi * Complex.I * ((-q : ℝ) : ℂ)) = twist α := by
+    obtain ⟨k, rfl⟩ := hq
+    unfold twist
+    push_cast
+    rw [show -2 * (Real.pi : ℂ) * Complex.I * -(α + k) =
+        2 * Real.pi * Complex.I * α + k * (2 * Real.pi * Complex.I) by ring,
+      Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+  have h := laplacian_mulVec_planeWave n (-q)
+  rw [ht, show Real.pi * -q / n = -(Real.pi * q / n) by ring,
+    Real.sin_neg, neg_sq] at h
+  ext i
+  exact congrFun h i
+
+private theorem energy_error (n : ℕ) [NeZero n] (q : ℝ) :
+    0 ≤ 4 * Real.pi ^ 2 * q ^ 2 - energy n q ∧
+      4 * Real.pi ^ 2 * q ^ 2 - energy n q ≤ 4 * Real.pi ^ 4 * q ^ 4 / (3 * (n : ℝ) ^ 2) := by
+  let t := Real.pi * q / n
+  have hn : (0 : ℝ) < n := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne _))
+  have hs : |Real.sin t| ≤ |t| := Real.abs_sin_le_abs
+  have h₁ : |t| - |Real.sin t| ≤ |t| ^ 3 / 6 :=
+    (abs_sub_abs_le_abs_sub _ _).trans (Real.abs_sub_sin_le t)
+  have h₂ : (|t| - |Real.sin t|) * (|t| + |Real.sin t|) ≤
+      (|t| ^ 3 / 6) * (2 * |t|) :=
+    mul_le_mul h₁ (by linarith) (by positivity) (by positivity)
+  have hsq : 0 ≤ t ^ 2 - Real.sin t ^ 2 := by
+    nlinarith [sq_abs t, sq_abs (Real.sin t), abs_nonneg t, abs_nonneg (Real.sin t)]
+  have hbound : t ^ 2 - Real.sin t ^ 2 ≤ t ^ 4 / 3 := by
+    have habs : |t| ^ 4 = t ^ 4 := (Even.pow_abs (by decide : Even 4) t)
+    rw [show t ^ 4 = |t| ^ 4 from habs.symm]
+    rw [← sq_abs t, ← sq_abs (Real.sin t)]
+    nlinarith only [h₂]
+  have hscale : 4 * (n : ℝ) ^ 2 * (t ^ 2 - Real.sin t ^ 2) =
+      4 * Real.pi ^ 2 * q ^ 2 - energy n q := by
+    dsimp [t, energy]
+    field_simp
+  have hscale' : 4 * (n : ℝ) ^ 2 * (t ^ 4 / 3) =
+      4 * Real.pi ^ 4 * q ^ 4 / (3 * (n : ℝ) ^ 2) := by
+    dsimp [t]
+    field_simp
+  rw [← hscale, ← hscale']
+  exact ⟨mul_nonneg (by positivity) hsq, mul_le_mul_of_nonneg_left hbound (by positivity)⟩
+
+private theorem energy_diff_bound {N M : ℕ} [NeZero N] [NeZero M] (hNM : N ≤ M) (q : ℝ) :
+    |energy M q - energy N q| ≤ 4 * Real.pi ^ 4 * q ^ 4 / (3 * (N : ℝ) ^ 2) := by
+  obtain ⟨hN₀, hN₁⟩ := energy_error N q
+  obtain ⟨hM₀, hM₁⟩ := energy_error M q
+  have hNM' : (N : ℝ) ≤ M := by exact_mod_cast hNM
+  have hle : 4 * Real.pi ^ 4 * q ^ 4 / (3 * (M : ℝ) ^ 2) ≤
+      4 * Real.pi ^ 4 * q ^ 4 / (3 * (N : ℝ) ^ 2) := by
+    gcongr
+    exact mul_pos (by norm_num) (pow_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne N))) _)
+  exact abs_le.mpr ⟨by linarith [hM₁.trans hle], by linarith⟩
+
+private theorem map_wedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M)
+    (q : Fin p → ℝ) (hq : ∀ i, q i ∈ window α N) :
+    exteriorPower.map p (fourierInjection α N M) (ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))) =
+      ιMulti ℂ p (fun i ↦ planeWaveVec M (-q i)) := by
+  rw [map_apply_ιMulti]
+  congr 1
+  funext i
+  exact fourierInjection_planeWaveVec α N M hN hNM _ (hq i).1 (hq i).2
+
+private theorem energy_on_wedge (α : ℝ) (p n : ℕ) [NeZero n]
+    (q : Fin p → ℝ) (hq : ∀ i, ∃ k : ℤ, q i = α + k) :
+    dGamma p (latticeLaplacian n (twist α)) (ιMulti ℂ p (fun i ↦ planeWaveVec n (-q i))) =
+      (∑ i, (energy n (q i) : ℂ)) • ιMulti ℂ p (fun i ↦ planeWaveVec n (-q i)) :=
+  dGamma_ιMulti_of_smul fun i ↦ laplacian_wave α n (q i) (hq i)
+
+private theorem norm_energy_commutator (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M)
+    (Q : ℝ) (_hQ : 0 ≤ Q) :
+    let V := exteriorPower.map p (fourierInjection α N M)
+    letI : NeZero N := ⟨by omega⟩
+    letI : NeZero M := ⟨by omega⟩
+    let HN := dGamma p (latticeLaplacian N (twist α))
+    let HM := dGamma p (latticeLaplacian M (twist α))
+    ∀ x ∈ Submodule.span ℂ {x | ∃ q : Fin p → ℝ,
+      (∀ i, q i ∈ window α N ∧ |q i| ≤ Q) ∧ x = ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))},
+      ‖(HM ∘ₗ V - V ∘ₗ HN) x‖ ≤ 4 * Real.pi ^ 4 / 3 * p * Q ^ 4 / (N : ℝ) ^ 2 * ‖x‖ := by
+  intro V HN HM x hx
+  let : NeZero N := ⟨by omega⟩
+  let : NeZero M := ⟨by omega⟩
+  let S : EuclideanSpace ℂ (Fin N) →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin M) :=
+    { toLinearMap := fourierInjection α N M
+      norm_map' := (fourierInjection_isometry_comp α N M M hN hNM le_rfl).1 }
+  let K := exteriorPower.mapIsometry p S
+  let d (q : ℝ) : ℂ := (↑(energy M q - energy N q) : ℂ)
+  let A := dGamma p (S.toLinearMap.adjoint ∘ₗ latticeLaplacian M (twist α) ∘ₗ S.toLinearMap -
+    latticeLaplacian N (twist α))
+  have ha (q : Fin p → ℝ) (hq : ∀ i, q i ∈ window α N) :
+      A (ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))) =
+        (∑ i, d (q i)) • ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i)) := by
+    apply dGamma_ιMulti_of_smul
+    intro i
+    have hs : S (planeWaveVec N (-q i)) = planeWaveVec M (-q i) :=
+      fourierInjection_planeWaveVec α N M hN hNM _ (hq i).1 (hq i).2
+    have hs' : S.toLinearMap.adjoint (planeWaveVec M (-q i)) = planeWaveVec N (-q i) := by
+      rw [← hs]
+      exact LinearMap.congr_fun S.adjoint_comp_self' _
+    simp only [LinearMap.sub_apply, LinearMap.comp_apply, LinearIsometry.coe_toLinearMap,
+      hs, laplacian_wave α M _ (hq i).1, map_smul, hs', laplacian_wave α N _ (hq i).1,
+      d, Complex.ofReal_sub, sub_smul]
+  obtain ⟨b, hb⟩ := exists_window_basis α N
+  let w := b.exteriorPowerComplex p
+  have hw (J : Set.powersetCard (Fin N) p) :
+      w J = ιMulti ℂ p (fun i ↦ planeWaveVec N (-label α N (ofFinEmbEquiv.symm J i))) := by
+    rw [b.coe_exteriorPowerComplex, ιMulti_family]
+    congr 1
+    funext i
+    exact hb _
+  have hd (J : Set.powersetCard (Fin N) p) : A (w J) =
+      (∑ i, d (label α N (ofFinEmbEquiv.symm J i))) • w J := by
+    rw [hw]
+    exact ha _ fun _ ↦ label_mem_window α N _
+  have he : HM ∘ₗ V - V ∘ₗ HN = V ∘ₗ A := by
+    apply w.toBasis.ext
+    intro J
+    simp only [w.coe_toBasis, LinearMap.sub_apply, LinearMap.comp_apply, hd, map_smul]
+    rw [hw]
+    let q : Fin p → ℝ := fun i ↦ label α N (ofFinEmbEquiv.symm J i)
+    have hq (i) : q i ∈ window α N := label_mem_window α N _
+    change HM (V (ιMulti ℂ p _)) - V (HN (ιMulti ℂ p _)) =
+      (∑ i, d (q i)) • V (ιMulti ℂ p _)
+    change dGamma p (latticeLaplacian M (twist α)) (V (ιMulti ℂ p _)) -
+      V (dGamma p (latticeLaplacian N (twist α)) (ιMulti ℂ p _)) = _
+    rw [energy_on_wedge α p N q (fun i ↦ (hq i).1), map_smul,
+      show V (ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))) =
+        ιMulti ℂ p (fun i ↦ planeWaveVec M (-q i)) from map_wedge α p N M hN hNM q hq,
+      energy_on_wedge α p M q (fun i ↦ (hq i).1), ← sub_smul]
+    simp only [d, Complex.ofReal_sub, Finset.sum_sub_distrib]
+  let C := 4 * Real.pi ^ 4 / 3 * p * Q ^ 4 / (N : ℝ) ^ 2
+  rw [he, LinearMap.comp_apply, show ‖V (A x)‖ = ‖A x‖ from K.norm_map _]
+  apply w.norm_apply_le_of_mem_span_eigenvectors A _ hd (C := C) (by positivity)
+  refine (Submodule.span_mono ?_) hx
+  rintro _ ⟨q, hq, rfl⟩
+  refine ⟨∑ i, d (q i), ?_, ha q fun i ↦ (hq i).1⟩
+  have hbnd (i : Fin p) : ‖d (q i)‖ ≤ 4 * Real.pi ^ 4 / 3 * Q ^ 4 / (N : ℝ) ^ 2 := by
+    rw [show ‖d (q i)‖ = |energy M (q i) - energy N (q i)| by exact Complex.norm_real _]
+    refine (energy_diff_bound hNM _).trans ?_
+    have hp : (q i) ^ 4 ≤ Q ^ 4 := by
+      rw [← Even.pow_abs (by decide : Even 4)]
+      gcongr
+      exact (hq i).2
+    calc
+      _ = 4 * Real.pi ^ 4 / 3 * (q i) ^ 4 / (N : ℝ) ^ 2 := by ring
+      _ ≤ _ := by gcongr
+  calc
+    ‖∑ i, d (q i)‖ ≤ ∑ i, ‖d (q i)‖ := norm_sum_le _ _
+    _ ≤ ∑ _i : Fin p, 4 * Real.pi ^ 4 / 3 * Q ^ 4 / (N : ℝ) ^ 2 :=
+      Finset.sum_le_sum fun i _ ↦ hbnd i
+    _ = C := by simp [C]; ring
+
+/-- The sine-squared dispersion, the action on all wedges in the window, and the bound
+for the energy commutator on the span of wedges with bounded labels.
+`module: fourier-injection.energy` -/
+theorem fourierInjection_energy (α : ℝ) (p : ℕ) :
+    (∀ (n : ℕ) [NeZero n] (q : ℝ), (∃ k : ℤ, q = α + k) →
+      let ε : ℝ := 4 * (n : ℝ) ^ 2 * Real.sin (Real.pi * q / n) ^ 2
+      latticeLaplacian n (Complex.exp (2 * Real.pi * Complex.I * α)) (planeWaveVec n (-q)) =
+        (ε : ℂ) • planeWaveVec n (-q) ∧
+        0 ≤ 4 * Real.pi ^ 2 * q ^ 2 - ε ∧
+        4 * Real.pi ^ 2 * q ^ 2 - ε ≤ 4 * Real.pi ^ 4 * q ^ 4 / (3 * (n : ℝ) ^ 2)) ∧
+    ∀ (N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M),
+      letI : NeZero N := ⟨by omega⟩
+      letI : NeZero M := ⟨by omega⟩
+      let V := exteriorPower.map p (fourierInjection α N M)
+      let HN := dGamma p (latticeLaplacian N (Complex.exp (2 * Real.pi * Complex.I * α)))
+      let HM := dGamma p (latticeLaplacian M (Complex.exp (2 * Real.pi * Complex.I * α)))
+      (∀ q : Fin p → ℝ, (∀ i, (∃ k : ℤ, q i = α + k) ∧
+        q i ∈ Set.Ioc (-(N : ℝ) / 2) (N / 2)) →
+        V (ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))) =
+          ιMulti ℂ p (fun i ↦ planeWaveVec M (-q i))) ∧
+      ∀ Q : ℝ, 0 ≤ Q → ∀ x ∈ Submodule.span ℂ {x | ∃ q : Fin p → ℝ,
+        (∀ i, ((∃ k : ℤ, q i = α + k) ∧ q i ∈ Set.Ioc (-(N : ℝ) / 2) (N / 2)) ∧
+          |q i| ≤ Q) ∧ x = ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))},
+        ‖(HM ∘ₗ V - V ∘ₗ HN) x‖ ≤ 4 * Real.pi ^ 4 / 3 * p * Q ^ 4 / (N : ℝ) ^ 2 * ‖x‖ := by
+  refine ⟨fun n _ q hq ↦ ⟨laplacian_wave α n q hq, energy_error n q⟩, ?_⟩
+  intro N M hN hNM
+  exact ⟨map_wedge α p N M hN hNM, norm_energy_commutator α p N M hN hNM⟩
 
 end CftAnyons.Modes
