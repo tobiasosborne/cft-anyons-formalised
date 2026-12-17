@@ -61,9 +61,9 @@ private theorem basis_mul {i j : Label} (n₁ n₂ n₃ n₄ : ℕ) (h₁ : fusi
     (h₂ : fusionTable.mult i j .x = n₂) (h₃ : fusionTable.mult i j .y = n₃)
     (h₄ : fusionTable.mult i j .t = n₄) :
     b i * b j = n₁ • 1 + n₂ • b .x + n₃ • b .y + n₄ • b .t := by
-  rw [fusionRing.basis_mul_basis, Label.sum_eq, ← fusionRing.basis_unit, ← h₁, ← h₂, ← h₃, ← h₄]
-  simp only [fusionRing, FusionTable.N_toFusionRing]
-  rfl
+  have h_one : b .one = 1 := fusionRing.basis_unit
+  rw [fusionRing.basis_mul_basis, Label.sum_eq, h_one]
+  simp only [fusionRing, FusionTable.N_toFusionRing, h₁, h₂, h₃, h₄]
 
 private theorem x_mul_x : b .x * b .x = 1 + b .x + b .y :=
   (basis_mul 1 1 1 0 rfl rfl rfl rfl).trans (by simp)
@@ -83,8 +83,9 @@ private theorem y_mul_t : b .y * b .t = b .x + b .y :=
 private theorem t_mul_t : b .t * b .t = 1 + b .t :=
   (basis_mul 1 0 0 1 rfl rfl rfl rfl).trans (by simp)
 
-private theorem mul_comm' (X Y : fusionTable.Carrier) : X * Y = Y * X :=
-  table.2.2.2.2.2.2.2.2.2 X Y
+private theorem mul_comm' (X Y : fusionTable.Carrier) : X * Y = Y * X := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, hcomm⟩ := table
+  exact hcomm X Y
 
 /-- The relations `t² = 1 + t`, `x t = y` and `x² = 1 + x + y`. `module: half-e8-ring.relations` -/
 theorem relations : b .t ^ 2 = 1 + b .t ∧ b .x * b .t = b .y ∧ b .x ^ 2 = 1 + b .x + b .y :=

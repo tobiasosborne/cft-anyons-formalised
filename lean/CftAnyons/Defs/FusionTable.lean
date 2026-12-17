@@ -138,6 +138,8 @@ instance : Ring T.Carrier where
 
 -- All paths to the additive structure and to the scalar multiplications agree by definition.
 example : (instRing : Ring T.Carrier).toAddCommGroup = instAddCommGroup := rfl
+example : (instRing : Ring T.Carrier).toAddMonoid.toSMul = instSMulNat := rfl
+example : (instRing : Ring T.Carrier).toAddGroup.toSMul = instSMulInt := rfl
 example : (AddCommGroup.toIntModule T.Carrier).toSMul = instSMulInt := rfl
 example : (AddCommMonoid.toNatModule : Module ℕ T.Carrier).toSMul = instSMulNat := rfl
 
@@ -176,7 +178,7 @@ theorem dual_toFusionRing : T.toFusionRing.dual = T.dual := rfl
 theorem N_toFusionRing (i j k : ι) : T.toFusionRing.N i j k = T.mult i j k := by
   zify
   rw [FusionRing.cast_N]
-  simp [toFusionRing, Carrier.coeff_single_mul_single, -FusionRing.repr_basis_mul_basis]
+  simp [toFusionRing, Carrier.coeff_single_mul_single]
 
 end FusionTable
 

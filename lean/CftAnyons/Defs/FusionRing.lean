@@ -77,8 +77,8 @@ noncomputable def N (i j k : ι) : ℕ := (F.basis.repr (F.basis i * F.basis j) 
 theorem cast_N (i j k : ι) : (F.N i j k : ℤ) = F.basis.repr (F.basis i * F.basis j) k :=
   Int.toNat_of_nonneg (F.repr_nonneg i j k)
 
-/-- The coefficients of a product of two basis elements. `db: fusion-coefficient` -/
-@[simp]
+/-- The coefficients of a product of two basis elements. Use this explicitly to avoid a simp
+loop with `cast_N`. `db: fusion-coefficient` -/
 theorem repr_basis_mul_basis (i j k : ι) : F.basis.repr (F.basis i * F.basis j) k = F.N i j k :=
   (F.cast_N i j k).symm
 
@@ -86,7 +86,7 @@ theorem repr_basis_mul_basis (i j k : ι) : F.basis.repr (F.basis i * F.basis j)
 `db: fusion-coefficient` -/
 theorem basis_mul_basis (i j : ι) : F.basis i * F.basis j = ∑ k, F.N i j k • F.basis k := by
   conv_lhs => rw [← F.basis.sum_repr (F.basis i * F.basis j)]
-  simp
+  simp [repr_basis_mul_basis]
 
 /-- Multiplicities determined by an expansion of the product. `db: fusion-coefficient` -/
 theorem N_eq_of_basis_mul_basis {i j : ι} {c : ι → ℕ}
@@ -98,12 +98,12 @@ theorem N_eq_of_basis_mul_basis {i j : ι} {c : ι → ℕ}
 /-- Fusion with the unit on the left. `db: fusion-coefficient` -/
 theorem N_unit_left (j k : ι) : F.N F.unit j k = if j = k then 1 else 0 := by
   zify
-  simp [cast_N, Finsupp.single_apply, -repr_basis_mul_basis]
+  simp [cast_N, Finsupp.single_apply]
 
 /-- Fusion with the unit on the right. `db: fusion-coefficient` -/
 theorem N_unit_right (i k : ι) : F.N i F.unit k = if i = k then 1 else 0 := by
   zify
-  simp [cast_N, Finsupp.single_apply, -repr_basis_mul_basis]
+  simp [cast_N, Finsupp.single_apply]
 
 /-- The unit occurs in `i * j` exactly when `j` is dual to `i`. `db: fusion-coefficient` -/
 theorem N_unit (i j : ι) : F.N i j F.unit = if j = F.dual i then 1 else 0 := by
@@ -129,7 +129,7 @@ theorem sum_N_mul_N (i j k l : ι) :
 theorem repr_mul (X Y : R) (k : ι) : F.basis.repr (X * Y) k =
     ∑ i, ∑ j, F.basis.repr X i * F.basis.repr Y j * F.N i j k := by
   conv_lhs => rw [← F.basis.sum_repr X, ← F.basis.sum_repr Y, Finset.sum_mul_sum]
-  simp [mul_left_comm, mul_assoc, -Module.Basis.sum_repr, -zsmul_eq_mul]
+  simp [repr_basis_mul_basis, mul_left_comm, mul_assoc, -Module.Basis.sum_repr, -zsmul_eq_mul]
 
 /-- The ring is commutative as soon as the multiplicities are symmetric. `db: fusion-coefficient` -/
 theorem mul_comm_of_N_comm (h : ∀ i j k, F.N i j k = F.N j i k) (X Y : R) : X * Y = Y * X := by
@@ -205,7 +205,7 @@ theorem mem_supp {i : ι} : i ∈ F.supp X ↔ F.basis.repr X i ≠ 0 := Finsupp
 /-- Membership in the support of a product of two basis elements. `db: fusion-support` -/
 theorem mem_supp_basis_mul_basis {i j k : ι} :
     k ∈ F.supp (F.basis i * F.basis j) ↔ F.N i j k ≠ 0 := by
-  simp
+  simp [repr_basis_mul_basis]
 
 /-- The support of a basis element. `db: fusion-support` -/
 @[simp]
