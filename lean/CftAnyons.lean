@@ -76,6 +76,7 @@ import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Limits.BracketDifferences
+import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
