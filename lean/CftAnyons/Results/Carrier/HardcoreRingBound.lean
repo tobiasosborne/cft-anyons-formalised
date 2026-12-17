@@ -15,7 +15,10 @@ import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinSquareSum
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-/-! # The scalar hard-core hopping bound on a ring -/
+/-! # The scalar hard-core hopping bound on a ring
+
+The Lean proof takes the reverse hop from `fock-dgamma.adjoint`, whereas the Lamport proof
+applies `fock-dgamma.hop` to the adjoint expansion. -/
 
 @[expose] public noncomputable section
 
