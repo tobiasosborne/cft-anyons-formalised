@@ -34,8 +34,8 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | fusion: unitary fusion category definition | carrier: Lean review of `t3/formalize-heat-results`. limits: Lean review of `t3/formalize-local-mode-lifts`. carrier: Lean review of `t3/carrier-lean-proofs` |
-| Sol | modes: Lean of plane-waves and shift-wedge | carrier: Lean review of `t3/formalize-clock-gap-lean`, then Lean of clock-words, then of low-band-heat. limits: review of R18 and A4 |
+| Opus | fusion: unitary fusion category definition | carrier: Lean review of `t3/formalize-heat-results`. modes: Lean review of `t3/formalize-plane-waves-shift-wedge`. limits: Lean review of `t3/formalize-local-mode-lifts`. carrier: Lean review of `t3/carrier-lean-proofs`. modes: review of the four W11 and W42 drafts |
+| Sol | modes: Lean review of `t3/formalize-exterior-power-lemmas` | carrier: Lean review of `t3/formalize-clock-gap-lean`. modes: Lean of fock-dgamma, then band-transfer. carrier: Lean of clock-words, then low-band-heat. limits: review of R18 and A4 |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
