@@ -13,16 +13,40 @@ id = "clock-letter"
 term = "clock letter"
 statement = '''Fix $n\ge2$ sites and a set $\mathcal Q$ of candidates. The clock letters are the marks $B^0_q,A_q,B^1_q,P_q$ and the ordinary letters $R$, $L_q$, $H_q$, $D_{q,i}$ for $1\le i\le n-2$ and $G_{q,i}$ for $1\le i\le n-1$, with $q\in\mathcal Q$. Different symbols are different letters.'''
 lean = "CftAnyons.ClockLetter"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 
 [[definition]]
 id = "clock-word"
 term = "legal clock word"
 statement = '''The allowed ordered pairs of \dref{clock-letter} are the following, for $q\in\mathcal Q$ and every index $i$ for which both letters exist: between ordinary letters $RR$, $L_qL_q$, $L_qH_q$, $H_qR$, $D_{q,i}D_{q,i+1}$, $D_{q,i}G_{q,i+1}$, and $G_{q,i}R$ for $i<n-1$; from a mark $B^0_qR$, $A_qL_q$, $A_qH_q$, $B^1_qL_q$, $P_qD_{q,1}$, $P_qG_{q,1}$; into a mark $RB^0_q$, $RA_q$, $H_qA_q$, $L_qB^1_q$, $RP_q$, $G_{q,n-1}P_q$. No other pair is allowed, in particular no two marks. (For $n=2$ there is no letter $D_{q,i}$, so the only pair starting with $P_q$ is $P_qG_{q,1}$.) A word $w=(w_0,\dots,w_{n-1})$ is legal if $w_jw_{j+1}$ is allowed for every $j<n-1$ and $w_{n-1}w_0$ is allowed. The clock moves replace one cyclically adjacent pair: $B^0_qR\to A_qH_q$, $H_qR\to L_qH_q$, $L_qB^1_q\to H_qA_q$, $B^0_qR\to P_qG_{q,1}$ and $G_{q,i}R\to D_{q,i}G_{q,i+1}$ for $i<n-1$.'''
-lean = "CftAnyons.IsClockWord (with CftAnyons.ClockLetter.Adj and CftAnyons.ClockLetter.Move)"
-lean_status = "todo"
+lean = "CftAnyons.IsClockWord"
+lean_status = "project"
 uses = ["clock-letter"]
+
+[[definition]]
+id = "clock-mark"
+term = "mark of a clock word"
+statement = '''The marks of a clock word are the letters $B^0_q$, $A_q$, $B^1_q$ and $P_q$ of \dref{clock-letter}.'''
+lean = "CftAnyons.ClockLetter.IsMark"
+lean_status = "project"
+uses = ["clock-letter"]
+
+[[definition]]
+id = "clock-adjacency"
+term = "allowed pair of clock letters"
+statement = '''The adjacency relation consists of the allowed ordered pairs listed in \dref{clock-word}.'''
+lean = "CftAnyons.ClockLetter.Adj"
+lean_status = "project"
+uses = ["clock-word"]
+
+[[definition]]
+id = "clock-move"
+term = "clock move"
+statement = '''A clock move relates a source pair of letters to its target pair by one of the moves listed in \dref{clock-word}.'''
+lean = "CftAnyons.ClockLetter.Move"
+lean_status = "project"
+uses = ["clock-word"]
 
 [[definition]]
 id = "sparse-word"
