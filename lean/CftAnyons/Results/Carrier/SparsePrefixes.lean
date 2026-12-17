@@ -6,9 +6,9 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.SparseWord
+public import CftAnyons.ForMathlib.FinRotate
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Set.Finite.Range
-public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
@@ -22,11 +22,7 @@ witnesses bounds the number of prefixes, and the cyclic shift permutes the full 
 
 namespace CftAnyons
 
-variable {n R k : ℕ} {V : Type*}
-
-private theorem sparseWord_position (s r : Fin R) (x : Fin n → V) (j : Fin n) :
-    sparseWord s x (finProdFinEquiv (j, r)) = if r = s then some (x j) else none := by
-  simp only [sparseWord, Equiv.symm_apply_apply]
+variable {n R : ℕ} {V : Type*}
 
 private theorem sparseWord_injective (hn : 1 ≤ n) :
     Function.Injective (fun p : Fin R × (Fin n → V) ↦ sparseWord p.1 p.2) := by
@@ -35,14 +31,14 @@ private theorem sparseWord_injective (hn : 1 ≤ n) :
     let j : Fin n := ⟨0, hn⟩
     have hletter := congrFun h (finProdFinEquiv (j, s))
     by_contra hne
-    simp [sparseWord_position, hne] at hletter
+    simp [sparseWord_finProdFinEquiv, hne] at hletter
   subst r
   refine Prod.ext rfl (funext fun j ↦ ?_)
-  simpa [sparseWord_position] using congrFun h (finProdFinEquiv (j, s))
+  simpa [sparseWord_finProdFinEquiv] using congrFun h (finProdFinEquiv (j, s))
 
 /-- The offset and spin word determine distinct sparse words, of which there are `R * d ^ n`.
 `module: sparse-prefixes.card_words` -/
-theorem card_sparseWords [Fintype V] (hn : 1 ≤ n) (_hR : 1 ≤ R) :
+theorem card_sparseWords [Fintype V] (hn : 1 ≤ n) :
     let word := fun p : Fin R × (Fin n → V) ↦ sparseWord p.1 p.2
     Function.Injective word ∧ Nat.card (Set.range word) = R * Fintype.card V ^ n := by
   intro word
@@ -55,7 +51,7 @@ theorem card_sparseWords [Fintype V] (hn : 1 ≤ n) (_hR : 1 ≤ R) :
 with two offsets and a spin letter, every letter occurs as a one-site prefix.
 `module: sparse-prefixes.prefix_restrict` -/
 theorem sparsePrefix_restrict [Fintype V] (hn : 1 ≤ n) :
-    (∀ (hk : k + 1 ≤ n * R) (p : Fin (k + 1) → Option V),
+    (∀ (k : ℕ) (hk : k + 1 ≤ n * R) (p : Fin (k + 1) → Option V),
       (∃ (s : Fin R) (x : Fin n → V), p = sparseWord s x ∘ Fin.castLE hk) →
         ∃ (s : Fin R) (x : Fin n → V),
           p ∘ Fin.castSucc = sparseWord s x ∘ Fin.castLE (Nat.le_of_succ_le hk)) ∧
@@ -66,7 +62,7 @@ theorem sparsePrefix_restrict [Fintype V] (hn : 1 ≤ n) :
       ∃ (s : Fin R) (x : Fin n → V), (fun _ : Fin 1 ↦ a) =
         sparseWord s x ∘ Fin.castLE (Nat.mul_pos hn (by omega))) := by
   refine ⟨?_, ?_, ?_⟩
-  · rintro hk p ⟨s, x, rfl⟩
+  · rintro k hk p ⟨s, x, rfl⟩
     exact ⟨s, x, rfl⟩
   · intro p
     simp only [Fin.castLE_rfl, Function.comp_id]
@@ -90,15 +86,15 @@ theorem sparsePrefix_restrict [Fintype V] (hn : 1 ≤ n) :
         let s : Fin R := ⟨1, hR⟩
         have hrs : r ≠ s := by simp [Fin.ext_iff, r, s]
         exact ⟨s, fun _ ↦ v, funext fun i ↦ by
-          simp [Function.comp_apply, hpos, sparseWord_position, hrs]⟩
+          simp [Function.comp_apply, hpos, sparseWord_finProdFinEquiv, hrs]⟩
     | some v =>
         exact ⟨r, fun _ ↦ v, funext fun i ↦ by
-          simp [Function.comp_apply, hpos, sparseWord_position]⟩
+          simp [Function.comp_apply, hpos, sparseWord_finProdFinEquiv]⟩
 
 /-- The count of sparse prefixes is bounded by the count of offset and spin word pairs. If there are
 at most `n * R` spin words, there are at most `(n * R) ^ 2` prefixes.
 `module: sparse-prefixes.card_prefix` -/
-theorem card_sparsePrefixes_le [Fintype V] (hn : 1 ≤ n) (hk : k ≤ n * R) :
+theorem card_sparsePrefixes_le [Fintype V] (hn : 1 ≤ n) {k : ℕ} (hk : k ≤ n * R) :
     let prefixes := {p : Fin k → Option V //
       ∃ (s : Fin R) (x : Fin n → V), p = sparseWord s x ∘ Fin.castLE hk}
     Nat.card prefixes ≤ R * Fintype.card V ^ n ∧
@@ -116,10 +112,6 @@ theorem card_sparsePrefixes_le [Fintype V] (hn : 1 ≤ n) (hk : k ≤ n * R) :
   rw [pow_two]
   exact Nat.mul_le_mul (Nat.le_mul_of_pos_left R hn) hd
 
-private theorem finRotate_val {m : ℕ} (i : Fin m) : (finRotate m i).val = (i.val + 1) % m := by
-  let := i.neZero
-  rw [finRotate_apply, Fin.val_add, Fin.val_one', Nat.add_mod_mod]
-
 private theorem finRotate_position (j : Fin n) (r : Fin R) :
     finRotate (n * R) (finProdFinEquiv (j, r)) =
       if h : r.val + 1 < R then finProdFinEquiv (j, ⟨r.val + 1, h⟩)
@@ -129,7 +121,7 @@ private theorem finRotate_position (j : Fin n) (r : Fin R) :
   by_cases h : r.val + 1 < R
   · rw [dite_eq_left h]
     apply Fin.ext
-    rw [finRotate_val]
+    rw [val_finRotate]
     change (r.val + R * j.val + 1) % (n * R) = r.val + 1 + R * j.val
     have hlt : r.val + R * j.val + 1 < n * R := by
       calc
@@ -139,9 +131,9 @@ private theorem finRotate_position (j : Fin n) (r : Fin R) :
     omega
   · rw [dite_eq_right h]
     apply Fin.ext
-    rw [finRotate_val]
+    rw [val_finRotate]
     change (r.val + R * j.val + 1) % (n * R) = 0 + R * (finRotate n j).val
-    rw [Nat.zero_add, finRotate_val]
+    rw [Nat.zero_add, val_finRotate]
     have hinput : r.val + R * j.val + 1 = R * (j.val + 1) := by
       rw [Nat.mul_succ]
       omega
@@ -157,25 +149,25 @@ private theorem sparseWord_shift (s : Fin R) (x : Fin n → V) :
     (if h : s.val + 1 < R then sparseWord ⟨s.val + 1, h⟩ x
       else sparseWord ⟨0, s.pos⟩ (x ∘ (finRotate n).symm))
       (finRotate _ (finProdFinEquiv (j, r)))
-  rw [Equiv.symm_apply_apply, sparseWord_position, finRotate_position]
+  rw [Equiv.symm_apply_apply, sparseWord_finProdFinEquiv, finRotate_position]
   have hr := r.isLt
   have hs := s.isLt
   by_cases hR : r.val + 1 < R <;> by_cases hS : s.val + 1 < R
-  · rw [dite_eq_left hR, dite_eq_left hS, sparseWord_position]
+  · rw [dite_eq_left hR, dite_eq_left hS, sparseWord_finProdFinEquiv]
     simp [Fin.ext_iff]
   · have hrs : r ≠ s := by rintro rfl; exact hS hR
-    rw [dite_eq_left hR, dite_eq_right hS, sparseWord_position, ite_eq_right hrs]
+    rw [dite_eq_left hR, dite_eq_right hS, sparseWord_finProdFinEquiv, ite_eq_right hrs]
     simp [Fin.ext_iff]
   · have hrs : r ≠ s := by rintro rfl; exact hR hS
-    rw [dite_eq_right hR, dite_eq_left hS, sparseWord_position, ite_eq_right hrs]
+    rw [dite_eq_right hR, dite_eq_left hS, sparseWord_finProdFinEquiv, ite_eq_right hrs]
     simp [Fin.ext_iff]
   · have hrs : r = s := Fin.ext (by omega)
-    rw [dite_eq_right hR, dite_eq_right hS, sparseWord_position, ite_eq_left hrs]
+    rw [dite_eq_right hR, dite_eq_right hS, sparseWord_finProdFinEquiv, ite_eq_left hrs]
     simp only [ite_true, Function.comp_apply, Equiv.symm_apply_apply]
 
 /-- The cyclic right shift increments the offset, rotating the spin word when the offset wraps,
 and permutes the set of sparse words. `module: sparse-prefixes.shift` -/
-theorem sparseWords_shift [Finite V] (_hn : 1 ≤ n) :
+theorem sparseWords_shift [Finite V] :
     (∀ (s : Fin R) (x : Fin n → V),
       sparseWord s x ∘ (finRotate (n * R)).symm =
         if h : s.val + 1 < R then sparseWord ⟨s.val + 1, h⟩ x

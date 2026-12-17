@@ -33,9 +33,11 @@ import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
+import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
+import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.Results.Carrier.EffectiveHeat
