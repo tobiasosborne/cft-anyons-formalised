@@ -1,0 +1,200 @@
+# Unitary fusion categories and the categorical notions of the punctured ring. DRAFT for the advisor.
+# The data are Mathlib's category, preadditive, ℂ-linear and monoidal structures and one class for the
+# adjoint. Everything else is a property. Lean composes in diagrammatic order: f ≫ g is g ∘ f.
+
+[[definition]]
+id = "dagger-category"
+term = "dagger category"
+statement = '''A category with a map $f\mapsto\adj{f}$ from $\mathrm{Hom}(X,Y)$ to $\mathrm{Hom}(Y,X)$ for all objects $X,Y$,
+such that $\adj{(gf)}=\adj{f}\adj{g}$ and $\adj{(\adj{f})}=f$. In Lean the adjoint of a morphism is `f†`, in the
+scope `CategoryTheory.DaggerCategory`.'''
+lean = "CategoryTheory.DaggerCategory"
+lean_status = "project"
+uses = ["adjoint"]
+
+[[definition]]
+id = "unitary-isomorphism"
+term = "unitary isomorphism"
+statement = 'An isomorphism $u$ of a dagger category with $u^{-1}=\adj{u}$.'
+lean = "CategoryTheory.Iso.IsUnitary"
+lean_status = "project"
+uses = ["dagger-category", "adjoint"]
+
+[[definition]]
+id = "additive-dagger"
+term = "additive adjoint"
+statement = 'In a preadditive dagger category: $\adj{(f+g)}=\adj{f}+\adj{g}$.'
+lean = "CategoryTheory.DaggerPreadditive"
+lean_status = "project"
+uses = ["dagger-category", "adjoint"]
+
+[[definition]]
+id = "linear-dagger"
+term = "conjugate linear adjoint"
+statement = '''In a $\CC$-linear category with additive adjoint: $\adj{(cf)}=\conj{c}\,\adj{f}$ for $c\in\CC$. In Lean the scalars are
+any semiring with a star operation.'''
+lean = "CategoryTheory.DaggerLinear"
+lean_status = "project"
+uses = ["additive-dagger", "adjoint", "complex", "conj"]
+
+[[definition]]
+id = "dagger-monoidal"
+term = "dagger monoidal category"
+statement = '''A monoidal category with an adjoint such that $\adj{(\one_X\otimes f)}=\one_X\otimes\adj{f}$ and
+$\adj{(f\otimes\one_X)}=\adj{f}\otimes\one_X$, hence $\adj{(f\otimes g)}=\adj{f}\otimes\adj{g}$, and the associators and unitors are
+unitary.'''
+lean = "CategoryTheory.DaggerMonoidal"
+lean_status = "project"
+uses = ["dagger-category", "unitary-isomorphism", "adjoint", "one"]
+
+[[definition]]
+id = "positive-dagger"
+term = "positive adjoint"
+statement = '''For every $f\colon X\to Y$: (i) $\adj{f}f=0$ implies $f=0$, and (ii) $\adj{f}f=\adj{g}g$ for some $g\colon X\to X$, that is,
+$\adj{f}f$ is a positive element of $\mathrm{End}(X)$. Condition (ii) does not follow from (i).'''
+lean = "CategoryTheory.DaggerPositive"
+lean_status = "project"
+uses = ["dagger-category", "adjoint"]
+
+[[definition]]
+id = "semisimple-category"
+term = "semisimple category"
+statement = '''A preadditive category with kernels and finite biproducts in which every object is isomorphic to a finite biproduct
+of simple objects. Simple is Mathlib's `CategoryTheory.Simple`.'''
+lean = "CategoryTheory.IsSemisimpleCategory"
+lean_status = "project"
+uses = []
+
+[[definition]]
+id = "finite-linear-category"
+term = "finite linear category"
+statement = '''A linear category over a field with finite-dimensional hom spaces and finitely many simple objects up to
+isomorphism.'''
+lean = "CategoryTheory.IsFiniteLinearCategory"
+lean_status = "project"
+uses = []
+
+[[definition]]
+id = "fusion-category"
+term = "fusion category"
+statement = '''A semisimple finite linear category over $\CC$ with a monoidal structure whose tensor product is bilinear on
+morphisms, with simple unit object, in which every object has a left and a right dual. The duals are not part of the data.'''
+lean = "CategoryTheory.IsFusionCategory"
+lean_status = "project"
+uses = ["semisimple-category", "finite-linear-category", "complex"]
+
+[[definition]]
+id = "unitary-fusion-category"
+term = "unitary fusion category"
+statement = '''A fusion category over $\CC$ with an adjoint that is conjugate linear and positive and makes it a dagger monoidal
+category.'''
+lean = "CategoryTheory.IsUnitaryFusionCategory"
+lean_status = "project"
+uses = ["fusion-category", "linear-dagger", "dagger-monoidal", "positive-dagger"]
+
+[[definition]]
+id = "transpose"
+term = "transpose of a morphism"
+statement = '''For $f\colon X\to Y$ and duals $X',Y'$ the morphism
+$(\adj{R_Y}\otimes\one)(\one\otimes f\otimes\one)(\one\otimes\bar R_X)\colon Y'\to X'$. Mathlib's right adjoint mate.'''
+lean = "CategoryTheory.ExactPairing.transpose"
+lean_status = "project"
+uses = ["one", "adjoint"]
+
+[[definition]]
+id = "adjoint-pairing"
+term = "adjoint pairing"
+statement = '''For a pairing of $X$ with $X'$ in a dagger monoidal category, the pairing of $X'$ with $X$ with
+$R_{X'}=\bar R_X$ and $\bar R_{X'}=R_X$.'''
+lean = "CategoryTheory.ExactPairing.daggerSwap"
+lean_status = "project"
+uses = ["dagger-monoidal", "adjoint"]
+
+[[definition]]
+id = "categorical-trace"
+term = "categorical trace"
+statement = '''For a pairing of $X$ with $X'$ and $h\in\mathrm{End}(X)$, the endomorphism $\adj{R_X}(\one\otimes h)R_X$ of the unit object.'''
+lean = "CategoryTheory.ExactPairing.trace"
+lean_status = "project"
+uses = ["dagger-category", "adjoint", "one"]
+
+[[definition]]
+id = "standard-solution"
+term = "standard solution of the conjugate equations"
+statement = '''Morphisms $R_X\colon1\to X'\otimes X$ and $\bar R_X\colon1\to X\otimes X'$ with
+$(\adj{\bar R_X}\otimes\one)(\one\otimes R_X)=\one$ and $(\adj{R_X}\otimes\one)(\one\otimes\bar R_X)=\one$, such that
+$\adj{R_X}(\one\otimes h)R_X=\adj{\bar R_X}(h\otimes\one)\bar R_X$ for all $h\in\mathrm{End}(X)$. In Lean the first two equations are
+Mathlib's `ExactPairing X X'` with evaluation $\adj{R_X}$ and coevaluation $\bar R_X$, and the class is the last one. For
+$X\otimes Y$ the nested choice is Mathlib's `ExactPairing.tensor`.'''
+lean = "CategoryTheory.ExactPairing.IsStandard"
+lean_status = "project"
+uses = ["dagger-monoidal", "categorical-trace", "adjoint", "one"]
+
+[[definition]]
+id = "standard-duals"
+term = "existence of standard solutions"
+statement = '''Every object has a standard solution of the conjugate equations. For unitary fusion categories a literature result
+(Penneys, arXiv:1808.00323, Prop. 3.24), to be taken as a hypothesis.'''
+lean = "CategoryTheory.ExactPairing.HasStandardDuals"
+lean_status = "project"
+uses = ["standard-solution"]
+
+[[definition]]
+id = "unit-scalar"
+term = "scalar of an endomorphism of the unit"
+statement = 'In a fusion category, the number $c\in\CC$ with $f=c\,\one$ for an endomorphism $f$ of the unit object.'
+lean = "CategoryTheory.unitScalar"
+lean_status = "project"
+uses = ["fusion-category", "complex", "one"]
+
+[[definition]]
+id = "trace-form"
+term = "trace form"
+statement = '''For $f,g\colon X\to Y$ in a unitary fusion category and a pairing of $X$ with $X'$, the number
+$\adj{R_X}(\one\otimes\adj{f}g)R_X\in\CC$. It is conjugate linear in $f$ and linear in $g$.'''
+lean = "CategoryTheory.ExactPairing.traceForm"
+lean_status = "project"
+uses = ["unitary-fusion-category", "categorical-trace", "unit-scalar", "adjoint"]
+
+[[definition]]
+id = "unitary-half-braiding"
+term = "unitary half-braiding"
+statement = '''A half-braiding $e_U\colon X\otimes U\to U\otimes X$, natural and multiplicative in $U$, with every $e_U$ unitary.'''
+lean = "CategoryTheory.HalfBraiding.IsUnitary"
+lean_status = "project"
+uses = ["dagger-monoidal", "unitary-isomorphism"]
+
+[[definition]]
+id = "unitary-centre"
+term = "unitary centre"
+statement = '''The full subcategory of the Drinfeld centre on the pairs $(X,e)$ with a unitary half-braiding $e$. Objects $X$ need
+not be simple. It inherits the tensor product and the braiding $e_{F(w)}$ of the centre.'''
+lean = "CategoryTheory.Center.isUnitary"
+lean_status = "project"
+uses = ["unitary-half-braiding"]
+
+[[definition]]
+id = "unitary-centre-adjoint"
+term = "adjoint of a morphism of the unitary centre"
+statement = 'For a morphism $f$ of the unitary centre, the morphism of the centre with underlying morphism $\adj{f}$.'
+lean = "CategoryTheory.Center.daggerHom"
+lean_status = "project"
+uses = ["unitary-centre", "adjoint"]
+
+[[definition]]
+id = "left-bend"
+term = "left bend"
+statement = "For $f\\colon a\\to X\\otimes V$ and a pairing of $X$ with $X'$, the morphism $(\\adj{R_X}\\otimes\\one)(\\one\\otimes f)\\colon X'\\otimes a\\to V$."
+lean = "CategoryTheory.Center.bendLeft"
+lean_status = "project"
+uses = ["adjoint", "one"]
+
+[[definition]]
+id = "bend-map"
+term = "bend map"
+statement = '''For $z=(a,e)$ in the centre and a pairing of $X$ with $X'$, the linear map
+$L_X\colon\mathrm{Hom}(a,X\otimes V)\to\mathrm{Hom}(a,V\otimes X)$, $L_Xf=(g\,e_{X'}\otimes\one_X)(\one_a\otimes R_X)$, where $g$ is the left
+bend of $f$.'''
+lean = "CategoryTheory.Center.bend"
+lean_status = "project"
+uses = ["left-bend", "dagger-monoidal", "adjoint", "one"]
