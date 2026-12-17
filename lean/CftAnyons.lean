@@ -2,3 +2,5 @@
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.Virasoro
+import CftAnyons.Defs.TraceNorm
+import CftAnyons.Results.Carrier.TraceNorm
