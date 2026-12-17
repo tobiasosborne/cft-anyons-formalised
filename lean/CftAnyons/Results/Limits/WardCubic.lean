@@ -26,75 +26,63 @@ namespace CftAnyons
 
 variable {K A : Type*} [Field K] [CharZero K] [LieRing A] [LieAlgebra K A]
 
-private theorem zsmul_injective {K M : Type*} [Field K] [CharZero K]
-    [AddCommGroup M] [Module K M] {d : ℤ} (hd : d ≠ 0) :
-    Injective (fun a : M ↦ d • a) := by
-  intro x y he
-  have hdK : (d : K) ≠ 0 := Int.cast_ne_zero.mpr hd
-  have heK : (d : K) • x = (d : K) • y := by simpa only [Int.cast_smul_eq_zsmul K]
-  simpa only [inv_smul_smul₀ hdK] using congrArg (fun v ↦ (d : K)⁻¹ • v) heK
-
+/-- The pointwise recursion for iterated differences with step one. -/
 private theorem fwdDiff_iter_succ_apply_int {M : Type*} [AddCommGroup M] (f : ℤ → M)
     (n : ℕ) (m : ℤ) :
     ((Δ_[1])^[n + 1] f) m = ((Δ_[1])^[n] f) (m + 1) - ((Δ_[1])^[n] f) m := by
   rw [iterate_succ_apply', fwdDiff]
 
+/-- The bracket along a fixed sum `k` of indices: its difference `D` from the linear part
+vanishes at `-1`, `0`, `1` and at `k - 1`, `k`, `k + 1`, so it is zero unless `k = 0`. -/
 private theorem lie_bracket_fixed_sum (L : ℤ → A) (hW : IsMobiusWard K L)
     (hΔ : ∀ k m : ℤ, ((Δ_[1])^[4] (fun i ↦ ⁅L i, L (k - i)⁆)) m = 0) (k m : ℤ) :
     let B : A := (6 : K)⁻¹ • (⁅L 2, L (-2)⁆ - (4 : K) • L 0)
     ⁅L m, L (k - m)⁆ = ((2 * m - k : ℤ) : K) • L k +
       if k = 0 then ((m ^ 3 - m : ℤ) : K) • B else 0 := by
   intro B
+  have : HasUniqueDiv A := .of_isTorsionFree K A
+  have : NoZeroSMulDivisors ℤ A := HasUniqueDiv.to_noZeroSMulDivisors_int
+  have h6 : Injective ((6 : ℤ) • · : A → A) := smul_right_injective A (by decide)
   let g (i : ℤ) := ⁅L i, L (k - i)⁆
   let ℓ (i : ℤ) := (2 * i - k) • L k
   let D := g - ℓ
-  have hℓ : Δ_[1] ℓ = fun _ ↦ (2 : ℤ) • L k := by
-    funext i
-    dsimp [fwdDiff, ℓ]
-    rw [← sub_smul]
-    congr 1
-    ring
+  have hDa (i : ℤ) : D i = ⁅L i, L (k - i)⁆ - (2 * i - k) • L k := rfl
   have hℓ₄ : (Δ_[1])^[4] ℓ = 0 := by
-    norm_num [iterate_succ_apply, hℓ]
-    rfl
+    funext i
+    simp only [ℓ, fwdDiff_iter_succ_apply_int, iterate_zero, id_eq, Pi.zero_apply]
+    module
   have hD (i : ℤ) : ((Δ_[1])^[4] D) i = 0 := by
     dsimp only [D]
     rw [← fwdDiff_aux.coe_fwdDiffₗ_pow, map_sub, fwdDiff_aux.coe_fwdDiffₗ_pow,
       hℓ₄, sub_zero]
     exact hΔ k i
   have hroot (i : ℤ) (hi : i ∈ ({-1, 0, 1} : Set ℤ)) : D i = 0 := by
-    change ⁅L i, L (k - i)⁆ - (2 * i - k) • L k = 0
-    rw [hW i hi, show i + (k - i) = k by omega, sub_eq_zero, ← Int.cast_smul_eq_zsmul K]
+    rw [hDa, hW i hi, show i + (k - i) = k by omega, sub_eq_zero, ← Int.cast_smul_eq_zsmul K]
     push_cast
     congr 1
     ring
   have hroot' (i : ℤ) (hi : k - i ∈ ({-1, 0, 1} : Set ℤ)) : D i = 0 := by
-    change ⁅L i, L (k - i)⁆ - (2 * i - k) • L k = 0
-    rw [← lie_skew, hW (k - i) hi, show k - i + i = k by omega,
+    rw [hDa, ← lie_skew, hW (k - i) hi, show k - i + i = k by omega,
       sub_eq_zero, ← Int.cast_smul_eq_zsmul K, ← neg_smul]
     push_cast
     congr 1
     ring
-  let : NoZeroSMulDivisors ℤ A :=
-    ⟨fun {d v} hv ↦ or_iff_not_imp_left.mpr fun hd ↦ zsmul_injective (K := K) hd
-      (hv.trans (smul_zero d).symm)⟩
   have hc := fwdDiff_iter_four_eq_zero_cubic D hD
     (hroot (-1) (by simp)) (hroot 0 (by simp)) (hroot 1 (by simp))
-  rw [Int.cast_smul_eq_zsmul K, ← sub_eq_iff_eq_add', ← show D m = g m - ℓ m from rfl]
+  rw [Int.cast_smul_eq_zsmul K, ← sub_eq_iff_eq_add', ← hDa]
   by_cases hk : k = 0
   · have hT : ((Δ_[1])^[3] D) (-1) = D 2 := by
       have h := hc.1 2
       rw [show (2 : ℤ) ^ 3 - 2 = 6 by decide] at h
-      exact zsmul_injective (K := K) (by decide : (6 : ℤ) ≠ 0) h.symm
+      exact h6 h.symm
     rw [ite_eq_left hk]
     have hD₂ : D 2 = ⁅L 2, L (-2)⁆ - (4 : K) • L 0 := by
-      change ⁅L 2, L (k - 2)⁆ - (2 * 2 - k : ℤ) • L k = _
-      rw [hk, ← Int.cast_smul_eq_zsmul K]
+      rw [hDa, hk, ← Int.cast_smul_eq_zsmul K]
       norm_num
     have hB : (6 : ℤ) • B = D 2 := by
       rw [← Int.cast_smul_eq_zsmul K, hD₂]
       norm_num [B, smul_smul]
-    apply zsmul_injective (K := K) (by decide : (6 : ℤ) ≠ 0)
+    apply h6
     dsimp only
     rw [hc.1, hT, Int.cast_smul_eq_zsmul K, smul_comm (6 : ℤ), hB]
   · rw [ite_eq_right hk]
@@ -142,6 +130,7 @@ theorem fwdDiff_three_lie_bracket_of_mobiusWard (L : ℤ → A) (hW : IsMobiusWa
   simp only [lie_bracket_fixed_sum L hW hΔ k]
   split_ifs <;> push_cast <;> module
 
+/-- The product rule for iterated differences of `i ↦ i • f i`. -/
 private theorem fwdDiff_iter_index_zsmul {M : Type*} [AddCommGroup M] (f : ℤ → M)
     (n : ℕ) (m : ℤ) :
     ((Δ_[1])^[n + 1] (fun i ↦ i • f i)) m =
@@ -164,6 +153,7 @@ theorem lie_bracket_eq_zero_of_fwdDiff (L L' : ℤ → A)
     (hΔ : ∀ k m : ℤ, ((Δ_[1])^[4] (fun i ↦ ⁅L i, L' (i - k)⁆)) m = 0) :
     ∀ m n : ℤ, ⁅L m, L' n⁆ = 0 := by
   intro m n
+  have : HasUniqueDiv A := .of_isTorsionFree K A
   let g (i : ℤ) := ⁅L i, L' (i - (m - n))⁆
   have heig (i : ℤ) : -⁅L 0, g i⁆ = i • g i := by
     dsimp only [g]
@@ -180,8 +170,7 @@ theorem lie_bracket_eq_zero_of_fwdDiff (L L' : ℤ → A)
       ((Δ_[1])^[i] g) j = 0 := by
     have h := fwdDiff_iter_index_zsmul g i (j - 1)
     rw [hcomm, hi, lie_zero, neg_zero, smul_zero, zero_add, sub_add_cancel] at h
-    exact zsmul_injective (K := K) (by omega : (i + 1 : ℤ) ≠ 0)
-      (h.symm.trans (smul_zero _).symm)
+    exact (smul_eq_zero_iff_right (by omega : (i + 1 : ℤ) ≠ 0)).mp h.symm
   have hg (i : ℤ) : g i = 0 := hstep 0 (hstep 1 (hstep 2 (hstep 3 (hΔ (m - n))))) i
   simpa only [g, show m - (m - n) = n by omega] using hg m
 

@@ -24,6 +24,7 @@ open Finset Function fwdDiff
 
 namespace CftAnyons
 
+/-- Functions on `ℤ` with equal differences that agree at one point are equal. -/
 private theorem eq_of_fwdDiff_eq {M : Type*} [AddCommGroup M] {f g : ℤ → M}
     (h : ∀ m, (Δ_[1] f) m = (Δ_[1] g) m) {m₀ : ℤ} (h₀ : f m₀ = g m₀) (m : ℤ) :
     f m = g m := by
@@ -53,6 +54,7 @@ theorem fwdDiff_iter_eq_zero_newton {M : Type*} [AddCommGroup M] (f : ℤ → M)
       abel
     · simp [sum_range_succ']
 
+/-- An integer binomial coefficient is a polynomial of degree `j` in its upper argument. -/
 private theorem cast_choose_eq_sum {K : Type*} [Field K] [CharZero K] (m : ℤ)
     {j n : ℕ} (hj : j < n) :
     ((Ring.choose m j : ℤ) : K) =
@@ -77,6 +79,15 @@ private theorem cast_choose_eq_sum {K : Type*} [Field K] [CharZero K] (m : ℤ)
           ((j.factorial : K)⁻¹ * (((descPochhammer ℤ j).coeff i : ℤ) : K))), mul_sum]
       exact sum_congr rfl fun _ _ ↦ by ring
 
+/-- Iterated differences commute with multiplying a fixed vector by a scalar function. -/
+private theorem fwdDiff_iter_smul_const {M : Type*} [AddCommGroup M] (f : ℤ → ℤ) (v : M) (n : ℕ) :
+    (Δ_[1])^[n] (fun m ↦ f m • v) = fun m ↦ ((Δ_[1])^[n] f) m • v := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [iterate_succ_apply', ih, fwdDiff_smul_const, iterate_succ_apply']
+    rfl
+
 /-- Vanishing iterated differences characterize power expansions of degree below the order
 of differentiation. `module: int-newton.iff_poly` -/
 theorem fwdDiff_iter_eq_zero_iff_poly {K M : Type*} [Field K] [CharZero K]
@@ -96,24 +107,13 @@ theorem fwdDiff_iter_eq_zero_iff_poly {K M : Type*} [Field K] [CharZero K]
   · rintro ⟨a, ha⟩
     have hsum : f = ∑ p : Fin n, fun m : ℤ ↦ (m ^ (p : ℕ)) • a p := by
       funext m
-      rw [Finset.sum_apply]
-      rw [ha m]
-      exact sum_congr rfl fun p _ ↦ by
-        rw [← Int.cast_pow, Int.cast_smul_eq_zsmul K]
+      rw [Finset.sum_apply, ha m]
+      exact sum_congr rfl fun p _ ↦ by rw [← Int.cast_pow, Int.cast_smul_eq_zsmul K]
     intro m
     rw [hsum, fwdDiff_iter_finsetSum]
     refine congrFun (sum_eq_zero fun p _ ↦ ?_) m
-    suffices ∀ i, ((Δ_[1])^[i] (fun m : ℤ ↦ m ^ (p : ℕ) • a p)) =
-        fun m ↦ ((Δ_[1])^[i] (fun m : ℤ ↦ m ^ (p : ℕ))) m • a p by
-      rw [this n, fwdDiff_iter_pow_eq_zero_of_lt p.isLt]
-      exact funext fun _ ↦ zero_smul _ _
-    intro i
-    induction i with
-    | zero => rfl
-    | succ i ih =>
-      rw [iterate_succ_apply', ih]
-      funext m
-      rw [iterate_succ_apply', fwdDiff, fwdDiff, sub_smul]
+    rw [fwdDiff_iter_smul_const, fwdDiff_iter_pow_eq_zero_of_lt p.isLt]
+    exact funext fun _ ↦ zero_smul _ _
 
 /-- A cubic with roots at `-1`, `0` and `1` is determined by its third difference.
 Over a torsion-free additive group, a fourth root forces it to vanish.
@@ -132,11 +132,14 @@ theorem fwdDiff_iter_four_eq_zero_cubic {M : Type*} [AddCommGroup M] [NoZeroSMul
     simp only [sum_range_succ, iterate_zero, id_eq, iterate_one, sub_neg_eq_add, hneg, hd₁,
       hd₂, smul_zero, sum_range_zero, zero_add] at hn
     rw [hn, smul_smul]
-    have he := Ring.descPochhammer_eq_factorial_smul_choose (m + 1) 3
-    rw [← Polynomial.eval_eq_smeval, nsmul_eq_mul] at he
-    norm_num [descPochhammer_succ_right, descPochhammer_zero, Nat.factorial_succ] at he
-    rw [← he]
-    ring_nf
+    have he : (6 : ℤ) * Ring.choose (m + 1) 3 = m ^ 3 - m := by
+      have h₃ := Ring.descPochhammer_eq_factorial_smul_choose (m + 1) 3
+      rw [← Polynomial.eval_eq_smeval, nsmul_eq_mul, descPochhammer_eval_eq_prod_range] at h₃
+      refine h₃.symm.trans ?_
+      simp only [prod_range_succ, prod_range_zero]
+      push_cast
+      ring
+    rw [he]
   refine ⟨h, fun r hr hfr ↦ ?_⟩
   have hr' : r ^ 3 - r ≠ 0 := by
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hr
