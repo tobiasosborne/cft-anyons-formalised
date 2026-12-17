@@ -1,0 +1,93 @@
+id = "strip-limits"
+title = "E1 items 1 and 2: generators of the limit strips exist, with strong convergence"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["E1"]
+source_files = ["research/energy.md", "research/reviews/energy.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.StripLimits"
+prover = ""
+reviewer = ""
+notes = '''E1 items 1 and 2, Steps 1 and 2 of energy.md §3, with the heat lifts. Uses (C_0) only. The limit index set is
+any nontrivial filter. Heat lifts are x_i = X_{i,0}^τ J_i* ξ. Real powers s ≥ 0 of the source are restricted to
+natural s, which is what later steps use.'''
+
+[[input]]
+kind = "definition"
+ref = "strip-system"
+
+[[input]]
+kind = "definition"
+ref = "strip-generator"
+
+[[input]]
+kind = "definition"
+ref = "power-domain"
+
+[[input]]
+kind = "definition"
+ref = "smooth-domain"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "module"
+name = "functions"
+ref = "strip-transfer.functions"
+type = "J g(T_i) y_i → g(X) y, uniformly for g in compacts of C[0,1]"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "strip-transfer.unitary"
+type = "J e^{itA_i} y_i → e^{itA} y uniformly on compacts"
+
+[[input]]
+kind = "module"
+name = "difference"
+ref = "strip-generator-calculus.difference"
+type = "‖x − X^h x‖ ≤ h‖Ax‖"
+
+[[input]]
+kind = "module"
+name = "domain_of_bounded"
+ref = "strip-generator-calculus.domain_of_bounded"
+type = "‖x − X^h x‖ ≤ hC for small h ⇒ x ∈ Dom A, ‖Ax‖ ≤ C"
+
+[[input]]
+kind = "module"
+name = "powers"
+ref = "strip-generator-calculus.powers"
+type = "ran X^τ ⊂ 𝓔(X) is a core for every P^s"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "A is self-adjoint and positive"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "kernels"
+type = '''[l.NeBot] (M : StripSystem l H 𝓗 R) (p) : Function.Injective (M.X p) ∧ 0 ≤ M.X p ∧ M.X p ≤ 1 ∧ powerDomain (M.X 0) 1 ≤ (stripGenerator (M.X p)).domain ∧ ∀ x ∈ powerDomain (M.X 0) 1, ‖A_p x‖ ≤ M.c 0 p * ‖P x‖'''
+statement = '''For a strip system (\dref{strip-system}) along a nontrivial filter, every $X_p$ is injective with $0\le X_p\le\one$. With $A_p=\Gen{X_p}$ and $P=\one+A_0$, the domain of $P$ is contained in that of $A_p$ and $\norm{A_px}\le c_{0,p}\norm{Px}$ there.'''
+lean = "CftAnyons.StripSystem.injective_limit"
+
+[[output]]
+name = "strips"
+type = '''(same) : (∀ p, ∀ h > 0, ∀ ξ, J (X i p)^h J* ξ → (X p)^h ξ) ∧ (∀ p a b ξ, J (stripUnitary (X i p) t) J* ξ → stripUnitary (X p) t ξ uniformly for t ∈ Icc a b)'''
+statement = '''For every $p$ and $h>0$, $\Emb{i}X_{i,p}^h\adj{\Emb{i}}\to X_p^h$ strongly, and $\Emb{i}\Ug{X_{i,p}}{t}\adj{\Emb{i}}\to\Ug{X_p}{t}$ strongly, uniformly for $t$ in compact subsets of $\RR$.'''
+lean = "CftAnyons.StripSystem.tendsto_strips"
+
+[[output]]
+name = "heat_lifts"
+type = '''(same) (τ > 0) (ξ : 𝓗) (s : ℕ) : J ((P i)^s ((X i 0)^τ (J* ξ))) → P^s ((X 0)^τ ξ)'''
+statement = '''For $\tau>0$ and $\xi\in\Hlim$ put $x_i=X_{i,0}^\tau\adj{\Emb{i}}\xi\in\Esm{X_{i,0}}$. With $P_i=\one+\Gen{X_{i,0}}$, $\Emb{i}P_i^sx_i\to P^sX_0^\tau\xi$ for every $s\in\NN$.'''
+lean = "CftAnyons.StripSystem.tendsto_heat_lift"

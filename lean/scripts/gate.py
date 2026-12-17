@@ -11,6 +11,7 @@ import tomllib
 from pathlib import Path
 
 LEAN = Path(__file__).resolve().parent.parent
+LICENSE_LINE = "Released under AGPL 3.0 license as described in the file LICENSE."
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 BANNED = [r"^\s*(?:private |protected )?axiom\b", r"\bnative_decide\b", r"\bunsafe\b", r"\bimplemented_by\b",
           r"@\[extern", r"\bsorry\b", r"\badmit\b", r"\bskipKernelTC\b", r"ofReduceBool"]
@@ -32,6 +33,9 @@ def scan():
                 bad = 1
     root = (LEAN / "CftAnyons.lean").read_text()
     for p in sorted(LEAN.glob("CftAnyons/**/*.lean")):
+        if p.read_text().splitlines()[2:3] != [LICENSE_LINE]:
+            print(f"LICENCE LINE {p.relative_to(LEAN)}:3: expected '{LICENSE_LINE}'")
+            bad = 1
         mod = ".".join(p.relative_to(LEAN).with_suffix("").parts)
         if not re.search(r"^(?:public )?import %s$" % re.escape(mod), root, flags=re.M):
             print(f"NOT IMPORTED by CftAnyons.lean: {mod}")

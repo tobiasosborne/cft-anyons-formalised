@@ -1,0 +1,49 @@
+id = "growing-gap-swap"
+title = "A probe whose distributional limit misses its equal-time value"
+kind = "example"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.GrowingGapSwap"
+prover = ""
+reviewer = ""
+notes = '''The warning of thermal-probes.md §3. Basis e_0, e_1 of ℂ²; the index runs over k ≥ 1 and k → ∞. With B the swap, ⟨e_0, B_t B_s e_0⟩ = e^{ik(s−t)}.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "definition"
+ref = "thermal-defect"
+
+[[input]]
+kind = "definition"
+ref = "thermal-continuity"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "truth"
+name = "riemann_lebesgue"
+ref = "mathlib-riemann-lebesgue"
+
+[[input]]
+kind = "module"
+name = "formula"
+ref = "thermal-escape-test.formula"
+type = "the defect as a sum over energy differences"
+
+[[output]]
+name = "example"
+type = '''K := EuclideanSpace ℂ (Fin 2), 𝓗 := ℂ, X k := diag(1, exp(-k)), B := swap : these form a HeatLimit along atTop with X = 1 and J z = z • e₀, HasWeakLimit B 0, (∀ k s t, ⟪e₀, (timeTranslate (X k) t B ∘L timeTranslate (X k) s B) e₀⟫_ℂ = Complex.exp (Complex.I * k * (s - t))), (∀ g : ℝ × ℝ → ℂ, Integrable g → Tendsto (fun k ↦ ∫ p, g p * Complex.exp (Complex.I * k * (p.2 - p.1))) atTop (𝓝 0)), (∀ δ > 0, Tendsto (fun k ↦ thermalDefect (X k) δ B) atTop (𝓝 2)), ¬ ThermallyContinuous B'''
+statement = '''Let $e_0,e_1$ be the standard basis of $K=G=\CC^2$, $X_k=\operatorname{diag}(1,\ee^{-k})$ for $k\in\NN$ with $k\ge1$, $j_k=\one$, $\Hlim=\CC$, $X=\one$, $Jz=ze_0$, and let $B$ exchange $e_0$ and $e_1$. This is a heat limit as $k\to\infty$, and the constant family $B$ has weak physical limit $0$. For all $s,t\in\RR$, $\ip{e_0}{\ttr{X_k}{t}{B}\ttr{X_k}{s}{B}e_0}=\ee^{\ii k(s-t)}$, which is $1$ at $s=t$, while $\int_{\RR^2}g(t,s)\ee^{\ii k(s-t)}\,dt\,ds\to0$ for every $g\in L^1(\RR^2)$. For every $\delta>0$, $\thd{X_k}{\delta}{B}\to2$, so $B$ is not thermally continuous.'''
+lean = "CftAnyons.growingGapSwap"
