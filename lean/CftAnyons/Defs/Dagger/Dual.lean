@@ -162,8 +162,8 @@ class IsStandard : Prop where
   trace_eq (f : X ⟶ X) : trace X X' f = η_ X X' ≫ f ▷ X' ≫ (η_ X X')†
 
 variable (C) in
-/-- Every object has a standard solution of the conjugate equations. A module is to prove this for
-every unitary fusion category. It is not assumed here. `db: standard-duals` -/
+/-- Every object has a standard solution of the conjugate equations. The module
+`standard-duals-exist` proves this for every unitary fusion category. `db: standard-duals` -/
 def HasStandardDuals : Prop :=
   ∀ X : C, ∃ (X' : C) (_ : ExactPairing X X'), IsStandard X X'
 

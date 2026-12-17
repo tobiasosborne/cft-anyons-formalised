@@ -55,6 +55,7 @@ import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.SphericalTrace
+import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalCommutatorBound
