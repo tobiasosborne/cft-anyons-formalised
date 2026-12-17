@@ -160,10 +160,11 @@ $m_{\mathbf 1_\kappa a}=1$ if $a=\funit$ and $0$ otherwise, and every $\sigma$ h
 The underlying element of $\sigma$ is $F(\sigma)=\sum_a m_{\sigma a}\bas{a}\in R$, and of $n\colon\kappa\to\NN$ it is
 $F(n)=\sum_\sigma n_\sigma F(\sigma)$.'''
 lean = "CftAnyons.FusionRing.LiftData"
-lean_status = "todo"
+lean_status = "project"
 uses = ["fusion-ring", "fusion-basis-element", "fusion-unit-label", "naturals"]
-lean_form = '''structure LiftData (F : FusionRing ι R) where
-  κ : Type*
+lean_form = '''universe v
+structure LiftData (F : FusionRing ι R) where
+  κ : Type v
   [fintype : Fintype κ]
   [decEq : DecidableEq κ]
   one : κ
@@ -209,9 +210,9 @@ term = "underlying element of a site"
 statement = '''For lift data and $n\colon\kappa\to\NN$, the element $F(n)=\sum_{\sigma\in\kappa}n_\sigma\sum_{a\in\Irr}m_{\sigma a}\bas{a}\in R$.
 For a single central simple, $F(\sigma)=F(\delta_\sigma)$.'''
 lean = "CftAnyons.FusionRing.LiftData.under"
-lean_status = "todo"
+lean_status = "project"
 uses = ["lift-data", "fusion-basis-element"]
-lean_form = "def under (L : F.LiftData) (n : L.κ → ℕ) : R := ∑ σ, ∑ a, (n σ * L.mult σ a : ℕ) • F.basis a"
+lean_form = "noncomputable def under (L : LiftData.{v} F) (n : L.κ → ℕ) : R := ∑ σ, ∑ a, (n σ * L.mult σ a) • F.basis a"
 
 [[definition]]
 id = "admissible-site"
@@ -219,6 +220,6 @@ term = "admissible site"
 statement = '''For lift data, $n\colon\kappa\to\NN$ is an admissible site when it has a vacancy, $n_{\mathbf 1_\kappa}\ge1$, and
 $\Supp{F(n)}$ generates.'''
 lean = "CftAnyons.FusionRing.LiftData.Admissible"
-lean_status = "todo"
+lean_status = "project"
 uses = ["lift-data-under", "generating-set", "fusion-support"]
-lean_form = "def Admissible (L : F.LiftData) (n : L.κ → ℕ) : Prop := 1 ≤ n L.one ∧ F.Generates (F.supp (L.under n))"
+lean_form = "def Admissible (L : LiftData.{v} F) (n : L.κ → ℕ) : Prop := 1 ≤ n L.one ∧ F.Generates (F.supp (L.under n))"
