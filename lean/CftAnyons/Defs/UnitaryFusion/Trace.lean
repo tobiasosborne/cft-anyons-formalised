@@ -15,11 +15,12 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 # The trace of a unitary fusion category
 
 The endomorphisms of the unit object are the complex numbers. So the trace of a pairing gives a
-sesquilinear form `⟨f, g⟩ = Tr_X (f† ∘ g)` on `X ⟶ Y`. It is positive definite for every pairing. For
-standard pairings the trace is cyclic, and transposition commutes with the adjoint.
+sesquilinear form `⟨f, g⟩ = Tr_X (f† ∘ g)` on `X ⟶ Y`. It is positive definite for every pairing.
+For standard pairings the trace is cyclic, and transposition commutes with the adjoint.
 
-These facts are parts of input (S) of the annulus. They are proved here for any standard pairings, so
-the existence of a standard pairing for every object is the only part that stays an input.
+These facts are parts of input (S) of the annulus. They are proved here for any standard pairings.
+The remaining part of (S), a standard pairing for every object, is
+`ExactPairing.HasStandardDuals C`, which a module is to prove.
 
 ## Main definitions
 

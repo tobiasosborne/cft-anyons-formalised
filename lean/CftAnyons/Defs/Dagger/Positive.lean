@@ -16,11 +16,14 @@ the composite of `f` with its adjoint is written `f ≫ f†` in diagrammatic or
 * `f ≫ f† = 0` only if `f = 0`;
 * `f ≫ f†` is a square `g ≫ g†` with `g : X ⟶ X`, so it is a positive element of `End X`.
 
-The second condition does not follow from the first. On finite-dimensional Hilbert spaces, change the
-sign of the inner product of some spaces, multiplicatively for tensor products. The new adjoint still
-satisfies the first condition and all compatibilities with the linear and the monoidal structure, but
-`f ≫ f†` is a negative multiple of the identity for a nonzero map `f` from a positive line into a
-negative space. The trace form on `X ⟶ Y` is then not positive.
+The second condition does not follow from the first, nor from the first and the compatibility of the
+adjoint with the linear and the monoidal structure. On complex lines, change the sign of the inner
+product of some lines, multiplicatively for tensor products. The new adjoint still satisfies the
+first condition and all compatibilities, but `f ≫ f†` is a negative multiple of the identity for a
+nonzero map `f` from a positive line to a negative one. This is proved in
+`CftAnyons.Defs.Dagger.SignedLine`. The same construction on finite-dimensional Hilbert spaces gives
+a fusion category with such an adjoint, whose trace form is not positive. That is a paper argument,
+not formalised here.
 
 For finite-dimensional hom spaces the two conditions say that the category is a C⋆-category. This
 equivalence is not formalised here and nothing uses it.
@@ -42,8 +45,8 @@ namespace CategoryTheory
 
 open scoped DaggerCategory
 
-/-- A positive dagger: `f ≫ f†` vanishes only for `f = 0`, and it is always a positive element of the
-endomorphisms of the source, that is, of the form `g ≫ g†` for an endomorphism `g`.
+/-- A positive dagger: `f ≫ f†` vanishes only for `f = 0`, and it is always a positive element of
+the endomorphisms of the source, that is, of the form `g ≫ g†` for an endomorphism `g`.
 `db: positive-dagger` -/
 class DaggerPositive (C : Type u) [Category.{v} C] [Preadditive C] [DaggerCategory C] : Prop where
   eq_zero_of_comp_dagger_eq_zero {X Y : C} (f : X ⟶ Y) (h : f ≫ f† = 0) : f = 0

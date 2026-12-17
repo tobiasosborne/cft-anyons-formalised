@@ -19,12 +19,12 @@ and `R' : 𝟙_ C ⟶ X ⊗ X'`. In a dagger monoidal category this is the same 
 R = (ε_ X X')†,    R† = ε_ X X',    R' = η_ X X'.
 ```
 So the pairing is the data, no new structure is introduced, and being a standard solution is a
-property of it. The nested solution for a tensor product is Mathlib's instance `ExactPairing.tensor`.
-There `X ⊗ Y` has the conjugate `Y' ⊗ X'`.
+property of it. The nested solution for a tensor product is Mathlib's instance
+`ExactPairing.tensor`. There `X ⊗ Y` has the conjugate `Y' ⊗ X'`.
 
-The conjugate is an explicit argument everywhere. Neither `HasRightDual` nor `RigidCategory` is used as
-an instance, so a chosen dual of `X ⊗ Y` cannot compete with the nested one. If a choice of duals is
-given by `RightRigidCategory C`, everything here applies with `X' = Xᘁ`.
+The conjugate is an explicit argument everywhere. Neither `HasRightDual` nor `RigidCategory` is used
+as an instance, so a chosen dual of `X ⊗ Y` cannot compete with the nested one. If a choice of duals
+is given by `RightRigidCategory C`, everything here applies with `X' = Xᘁ`.
 
 ## Main definitions
 
@@ -131,11 +131,12 @@ section Defs
 
 variable (X X' : C) [ExactPairing X X']
 
-/-- The pairing of `X'` with `X` whose coevaluation and evaluation are the adjoints of the evaluation
-and coevaluation of the given pairing. This is the choice `R_{X'} = R'_X` and `R'_{X'} = R_X`.
+/-- The pairing of `X'` with `X` whose coevaluation and evaluation are the adjoints of the
+evaluation and coevaluation of the given pairing. This is the choice
+`R_{X'} = R'_X` and `R'_{X'} = R_X`.
 
-It is not an instance: applied twice it returns the given pairing only up to a propositional equality.
-`db: adjoint-pairing` -/
+It is not an instance: applied twice it returns the given pairing only up to a propositional
+equality. `db: adjoint-pairing` -/
 @[implicit_reducible]
 def daggerSwap [DaggerMonoidal C] : ExactPairing X' X where
   coevaluation' := (ε_ X X')†
@@ -153,15 +154,14 @@ def trace (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C :=
   (ε_ X X')† ≫ X' ◁ f ≫ ε_ X X'
 
 /-- A pairing is a standard solution of the conjugate equations if the trace
-`R† ∘ (1 ⊗ f) ∘ R` equals the trace `R'† ∘ (f ⊗ 1) ∘ R'` on the other side, for every endomorphism `f`
-of `X`. `db: standard-solution` -/
+`R† ∘ (1 ⊗ f) ∘ R` equals the trace `R'† ∘ (f ⊗ 1) ∘ R'` on the other side, for every endomorphism
+`f` of `X`. `db: standard-solution` -/
 class IsStandard : Prop where
   trace_eq (f : X ⟶ X) : trace X X' f = η_ X X' ≫ f ▷ X' ≫ (η_ X X')†
 
 variable (C) in
-/-- Every object has a standard solution of the conjugate equations. For unitary fusion categories this
-is a literature result, [Penneys, Prop. 3.24]. It enters a theorem as an explicit hypothesis.
-`db: standard-duals` -/
+/-- Every object has a standard solution of the conjugate equations. A module is to prove this for
+every unitary fusion category. It is not assumed here. `db: standard-duals` -/
 def HasStandardDuals : Prop :=
   ∀ X : C, ∃ (X' : C) (_ : ExactPairing X X'), IsStandard X X'
 
@@ -190,7 +190,8 @@ theorem isStandard_daggerSwap (X X' : C) [ExactPairing X X'] [IsStandard X X'] :
 
 variable {X X' Y Y' : C} [ExactPairing X X'] [ExactPairing Y Y']
 
-/-- The trace for the nested pairing of `X ⊗ Y` is the trace over `Y` of the partial trace over `X`. -/
+/-- The trace for the nested pairing of `X ⊗ Y` is the trace over `Y` of the partial trace over
+`X`. -/
 theorem trace_tensor (h : X ⊗ Y ⟶ X ⊗ Y) :
     trace (X ⊗ Y) (Y' ⊗ X') h =
       trace Y Y' (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y) := by

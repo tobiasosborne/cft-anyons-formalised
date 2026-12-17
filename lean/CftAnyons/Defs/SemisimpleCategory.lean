@@ -16,14 +16,15 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 Two properties of a preadditive, respectively linear, category, both in terms of Mathlib's
 `CategoryTheory.Simple`.
 
-Semisimplicity includes the existence of kernels, which Mathlib's form of Schur's lemma needs, and of
-finite biproducts. `Abelian C` is not assumed, because it would be a second source of `Preadditive C`.
+Semisimplicity includes the existence of kernels, which Mathlib's form of Schur's lemma needs, and
+of finite biproducts. `Abelian C` is not assumed, because it would be a second source of
+`Preadditive C`.
 
 ## Main definitions
 
 * `CategoryTheory.IsSemisimpleCategory`: every object is a finite biproduct of simple objects.
-* `CategoryTheory.IsFiniteLinearCategory`: finite-dimensional hom spaces and finitely many isomorphism
-  classes of simple objects.
+* `CategoryTheory.IsFiniteLinearCategory`: finite-dimensional hom spaces and finitely many
+  isomorphism classes of simple objects.
 -/
 
 @[expose] public section
@@ -44,8 +45,8 @@ class IsSemisimpleCategory (C : Type u) [Category.{v} C] [Preadditive C] : Prop 
 
 attribute [instance 100] IsSemisimpleCategory.hasKernels IsSemisimpleCategory.hasFiniteBiproducts
 
-/-- A finite linear category: its hom spaces are finite dimensional, and finitely many simple objects
-represent all simple objects up to isomorphism. `db: finite-linear-category` -/
+/-- A finite linear category: its hom spaces are finite dimensional, and finitely many simple
+objects represent all simple objects up to isomorphism. `db: finite-linear-category` -/
 class IsFiniteLinearCategory (K : Type w) [Field K] (C : Type u) [Category.{v} C] [Preadditive C]
     [Linear K C] : Prop where
   finiteDimensional_hom (X Y : C) : FiniteDimensional K (X ⟶ Y)

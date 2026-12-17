@@ -13,11 +13,11 @@ public import Mathlib.CategoryTheory.Linear.Basic
 # Linear dagger categories and the star algebra of endomorphisms
 
 In a preadditive dagger category the adjoint is required to be additive, and in an `R`-linear
-one it is semilinear with respect to `star` on `R`. Over `ℂ` it is conjugate linear. Then `End X` is a
-star algebra with `star a = a†`.
+one it is semilinear with respect to `star` on `R`. Over `ℂ` it is conjugate linear. Then `End X` is
+a star algebra with `star a = a†`.
 
-Additivity is a class of its own because `StarRing (End X)` must not depend on a ring of scalars that
-instance search could not determine.
+Additivity is a class of its own because `StarRing (End X)` must not depend on a ring of scalars
+that instance search could not determine.
 
 ## Main definitions
 
