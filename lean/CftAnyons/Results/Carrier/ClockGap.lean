@@ -19,17 +19,20 @@ Module `clock-gap`. The clock form `CftAnyons.clockForm` belongs to a path betwe
 
 ## Main results
 
-* `CftAnyons.ClockGap.kernel`: the zeros of the clock form.
-* `CftAnyons.ClockGap.norm`: the norm of a zero and of its entries.
-* `CftAnyons.ClockGap.gap`: the form bounds the squared distance to a zero, with the constant
-  `δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * (n + m + 1) ^ 2)`.
-* `CftAnyons.ClockGap.complement`: the same bound on vectors orthogonal to all zeros.
+* `CftAnyons.ClockGap.clockForm_eq_zero_iff`: the zeros of the clock form.
+* `CftAnyons.ClockGap.norms_of_clockForm_eq_zero`: the norm of a zero and of its entries.
+* `CftAnyons.ClockGap.exists_zero_with_dist_bound`: the form bounds the squared distance to a zero
+  with the constant
+  `δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2)`.
+* `CftAnyons.ClockGap.le_clockForm_of_orthogonal`: the bound on vectors orthogonal to all zeros.
 * `CftAnyons.ClockGap.comparison`: a linear map whose nonzero squared singular values are at least
   `σ ^ 2` bounds the distance to its kernel.
-* `CftAnyons.ClockGap.comparison_sub`: how `comparison` supplies the first hypothesis of `gap`.
+* `CftAnyons.ClockGap.comparison_sub`: how `comparison` supplies the insertion comparison
+  hypothesis of the gap bound.
 
-The results hold without the restriction `1 ≤ n`, and the spaces of `gap` need not be
-finite-dimensional as long as the intersection of the `X k` has an orthogonal projection.
+The clock form results include `n = 0`, when the main path has just the edge between the
+insertions. The gap bound applies whenever the intersection of the `X k` has an orthogonal
+projection, including in finite dimension.
 -/
 
 public section
@@ -108,7 +111,7 @@ private theorem dist_sq_le (w : Fin m → F) :
   · exact le_add_of_nonneg_left (by positivity)
 
 /-- The zeros of the clock form, without the subspaces. -/
-private theorem clockForm_eq_zero_iff {w : Fin m → F} :
+private theorem clockForm_eq_zero_iff_entries {w : Fin m → F} :
     clockForm i j δ f u g w = 0 ↔
       j g = δ • i f ∧ (∀ y, u y = δ • i f) ∧ ∀ k, w k = δ • f := by
   constructor
@@ -128,11 +131,11 @@ variable {X : Fin m → Submodule ℂ F}
 /-- The clock form vanishes exactly when `f` lies in every `X k`, the insertion `j g` is
 `δ • i f`, and all other entries are constant along the main path and along the branch.
 `module: clock-gap.kernel` -/
-theorem kernel (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ)
+theorem clockForm_eq_zero_iff (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ)
     (f : F) (u : Fin n → M) (g : G) (w : ∀ k, X k) :
     clockForm i j δ f u g (fun k ↦ (w k : F)) = 0 ↔
       (∀ k, f ∈ X k) ∧ j g = δ • i f ∧ (∀ y, u y = δ • i f) ∧ ∀ k, (w k : F) = δ • f := by
-  rw [clockForm_eq_zero_iff]
+  rw [clockForm_eq_zero_iff_entries]
   refine ⟨fun h ↦ ⟨fun k ↦ ?_, h⟩, And.right⟩
   have h1 : (δ : ℂ) • f ∈ X k := by
     rw [Complex.coe_smul, ← h.2.2 k]
@@ -140,13 +143,13 @@ theorem kernel (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ)
   exact ((X k).smul_mem_iff (Complex.ofReal_ne_zero.2 hδ.ne')).1 h1
 
 /-- The norm of a zero of the clock form and of each of its entries. `module: clock-gap.norm` -/
-theorem norm (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ)
+theorem norms_of_clockForm_eq_zero (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ)
     (f : F) (u : Fin n → M) (g : G) (w : ∀ k, X k)
     (h : clockForm i j δ f u g (fun k ↦ (w k : F)) = 0) :
     ‖f‖ ^ 2 + ∑ y, ‖u y‖ ^ 2 + ‖g‖ ^ 2 + ∑ k, ‖w k‖ ^ 2 =
-        (1 + (n + m + 1) * δ ^ 2) * ‖f‖ ^ 2 ∧
+        (1 + ((n : ℝ) + (m : ℝ) + 1) * δ ^ 2) * ‖f‖ ^ 2 ∧
       (∀ y, ‖u y‖ = δ * ‖f‖) ∧ ‖g‖ = δ * ‖f‖ ∧ ∀ k, ‖w k‖ = δ * ‖f‖ := by
-  obtain ⟨hg, hu, hw⟩ := clockForm_eq_zero_iff.1 h
+  obtain ⟨hg, hu, hw⟩ := clockForm_eq_zero_iff_entries.1 h
   have hi : ‖δ • i f‖ = δ * ‖f‖ := by rw [norm_smul, i.norm_map, Real.norm_of_nonneg hδ.le]
   have hu' (y) : ‖u y‖ = δ * ‖f‖ := by rw [hu, hi]
   have hg' : ‖g‖ = δ * ‖f‖ := by rw [← j.norm_map, hg, hi]
@@ -178,7 +181,8 @@ private theorem norm_sub_starProjection_le [(⨅ k, X k).HasOrthogonalProjection
 
 /-- The gap of the clock form: its value at any vector bounds the squared distance to one of its
 zeros. The constant depends on no dimension. `module: clock-gap.gap` -/
-theorem gap (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ) (hδ' : δ ≤ 1) (hX : Antitone X)
+theorem exists_zero_with_dist_bound (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1) (hX : Antitone X)
     [(⨅ k, X k).HasOrthogonalProjection] {σ : ℝ} (hσ : 0 < σ)
     (hi : ∀ f g, ∃ f' g', i f' = j g' ∧
       σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i f - j g‖ ^ 2)
@@ -186,7 +190,7 @@ theorem gap (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ) (h�
     (f : F) (u : Fin n → M) (g : G) (w : ∀ k, X k) :
     ∃ (f₀ : F) (u₀ : Fin n → M) (g₀ : G) (w₀ : ∀ k, X k),
       clockForm i j δ f₀ u₀ g₀ (fun k ↦ (w₀ k : F)) = 0 ∧
-      δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * (n + m + 1) ^ 2) *
+      δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2) *
         (‖f - f₀‖ ^ 2 + ∑ y, ‖u y - u₀ y‖ ^ 2 + ‖g - g₀‖ ^ 2 + ∑ k, ‖w k - w₀ k‖ ^ 2) ≤
       clockForm i j δ f u g (fun k ↦ (w k : F)) := by
   set e := clockForm i j δ f u g (fun k ↦ (w k : F)) with he
@@ -239,13 +243,14 @@ theorem gap (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ) (h�
   refine ⟨δ⁻¹ • h₁, fun _ ↦ i h₁, g₀, fun k ↦ ⟨h₁, (Submodule.mem_iInf _).1 hmem k⟩, ?_, ?_⟩
   · have : δ • i (δ⁻¹ • h₁) = i h₁ := by
       rw [← map_real_smul i i.continuous, smul_inv_smul₀ hδ.ne']
-    exact clockForm_eq_zero_iff.2
+    exact clockForm_eq_zero_iff_entries.2
       ⟨by rw [this, hg₀], fun _ ↦ this.symm, fun _ ↦ (smul_inv_smul₀ hδ.ne' _).symm⟩
-  calc _ ≤ δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * (n + m + 1) ^ 2) *
+  calc _ ≤ δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2) *
         (b ^ 2 + ∑ _y : Fin n, b ^ 2 + b ^ 2 + ∑ _k : Fin m, b ^ 2) := by
         gcongr with y _ k _
         exacts [hb2 y, hb4 k]
-    _ ≤ δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * (n + m + 1) ^ 2) * (2 * (n + m + 1) * b ^ 2) := by
+    _ ≤ δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2) *
+        (2 * (n + m + 1) * b ^ 2) := by
         gcongr
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         nlinarith [sq_nonneg b]
@@ -263,9 +268,10 @@ private theorem norm_sq_sub_le {E : Type*} [NormedAddCommGroup E] [InnerProductS
   rw [norm_sub_rev, norm_sub_sq (𝕜 := ℂ) y x, RCLike.re_eq_complex_re]
   linarith [sq_nonneg ‖y‖]
 
-/-- On vectors that are orthogonal to all zeros of the clock form, the form is bounded below by
-the squared norm. `module: clock-gap.complement` -/
-theorem complement (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < δ) (hδ' : δ ≤ 1) (hX : Antitone X)
+/-- On vectors orthogonal to all zeros of the clock form, the form is bounded below by the gap
+constant times the squared norm. `module: clock-gap.complement` -/
+theorem le_clockForm_of_orthogonal (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M)
+    (hδ : 0 < δ) (hδ' : δ ≤ 1) (hX : Antitone X)
     [(⨅ k, X k).HasOrthogonalProjection] {σ : ℝ} (hσ : 0 < σ)
     (hi : ∀ f g, ∃ f' g', i f' = j g' ∧
       σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i f - j g‖ ^ 2)
@@ -274,10 +280,11 @@ theorem complement (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (hδ : 0 < 
     (hx : ∀ (f₀ : F) (u₀ : Fin n → M) (g₀ : G) (w₀ : ∀ k, X k),
       clockForm i j δ f₀ u₀ g₀ (fun k ↦ (w₀ k : F)) = 0 →
       ⟪f₀, f⟫_ℂ + ∑ y, ⟪u₀ y, u y⟫_ℂ + ⟪g₀, g⟫_ℂ + ∑ k, ⟪(w₀ k : F), w k⟫_ℂ = 0) :
-    δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * (n + m + 1) ^ 2) *
+    δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2) *
         (‖f‖ ^ 2 + ∑ y, ‖u y‖ ^ 2 + ‖g‖ ^ 2 + ∑ k, ‖w k‖ ^ 2) ≤
       clockForm i j δ f u g (fun k ↦ (w k : F)) := by
-  obtain ⟨f₀, u₀, g₀, w₀, h0, hle⟩ := gap i j hδ hδ' hX hσ hi hD f u g w
+  obtain ⟨f₀, u₀, g₀, w₀, h0, hle⟩ :=
+    exists_zero_with_dist_bound i j hδ hδ' hX hσ hi hD f u g w
   refine le_trans ?_ hle
   gcongr ?_ * ?_
   have h1 := congrArg Complex.re (hx f₀ u₀ g₀ w₀ h0)
@@ -292,8 +299,8 @@ section Comparison
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
   [FiniteDimensional ℂ M]
 
-/-- If every nonzero eigenvalue of `T† T` is at least `σ ^ 2`, then `‖T v‖` bounds `σ` times the
-distance of `v` to the kernel of `T`. `module: clock-gap.comparison` -/
+/-- If every nonzero eigenvalue of `T† T` is at least `σ ^ 2`, then `‖T v‖ ^ 2` bounds `σ ^ 2`
+times the squared distance of `v` to the kernel of `T`. `module: clock-gap.comparison` -/
 theorem comparison (T : V →ₗ[ℂ] M) (σ : ℝ)
     (hT : ∀ μ : ℝ, μ ≠ 0 → Module.End.HasEigenvalue (T.adjoint ∘ₗ T) (μ : ℂ) → σ ^ 2 ≤ μ) (v : V) :
     ∃ v' ∈ T.ker, σ ^ 2 * ‖v - v'‖ ^ 2 ≤ ‖T v‖ ^ 2 := by
@@ -330,8 +337,9 @@ theorem comparison (T : V →ₗ[ℂ] M) (σ : ℝ)
   · gcongr
     exact hT _ hl (hS.hasEigenvalue_eigenvalues rfl l)
 
-/-- The first hypothesis of `CftAnyons.ClockGap.gap` holds when every nonzero eigenvalue of
-`T† T` is at least `σ ^ 2`, for `T (f, g) = i f - j g` on the orthogonal direct sum of `F` and `G`.
+/-- The insertion comparison in `exists_zero_with_dist_bound` holds if every nonzero eigenvalue
+of `T† T` is at least `σ ^ 2`, for `T (f, g) = i f - j g` on the orthogonal direct sum of
+`F` and `G`.
 `module: clock-gap.comparison` -/
 theorem comparison_sub [FiniteDimensional ℂ F] [FiniteDimensional ℂ G] (i : F →ₗᵢ[ℂ] M)
     (j : G →ₗᵢ[ℂ] M) (σ : ℝ) (T : WithLp 2 (F × G) →ₗ[ℂ] M) (hT : ∀ x, T x = i x.fst - j x.snd)

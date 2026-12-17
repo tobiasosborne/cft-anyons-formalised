@@ -5,9 +5,10 @@ Authors: Tobias Osborne
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
 /-!
 # The quadratic form of a clock
@@ -49,9 +50,10 @@ variable (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (δ : ℝ) {n m : ℕ
 theorem clockForm_nonneg (u : Fin n → M) (w : Fin m → F) : 0 ≤ clockForm i j δ f u g w :=
   add_nonneg (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
 
-/-- The clock form without a branch. `db: clock-form` -/
-theorem clockForm_succ_zero (u : Fin (n + 1) → M) (w : Fin 0 → F) :
-    clockForm i j δ f u g w =
+/-- The main path has two insertion edges and the edges between consecutive entries of `u`. -/
+private theorem mainPath_sum (u : Fin (n + 1) → M) :
+    (∑ y : Fin (n + 2), ‖(Fin.snoc u (j g) : Fin (n + 2) → M) y -
+      (Fin.cons (δ • i f) u : Fin (n + 2) → M) y‖ ^ 2) =
       ‖u 0 - δ • i f‖ ^ 2 + ∑ y : Fin n, ‖u y.succ - u y.castSucc‖ ^ 2 +
         ‖u (Fin.last n) - j g‖ ^ 2 := by
   have h (y : Fin n) : (Fin.snoc u (j g) : Fin (n + 2) → M) y.castSucc.succ = u y.succ := by
@@ -60,9 +62,15 @@ theorem clockForm_succ_zero (u : Fin (n + 1) → M) (w : Fin 0 → F) :
     Fin.snoc_castSucc (α := fun _ ↦ M) (i := 0) ..
   have hl : (Fin.snoc u (j g) : Fin (n + 2) → M) (Fin.last n).succ = j g :=
     Fin.snoc_last (α := fun _ ↦ M) ..
-  rw [clockForm, Fin.sum_univ_succ, Fin.sum_univ_castSucc, norm_sub_rev (u (Fin.last n)),
-    Fin.sum_univ_zero, add_zero, ← add_assoc]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_castSucc, norm_sub_rev (u (Fin.last n)), ← add_assoc]
   simp only [h, h0, hl, Fin.cons_zero, Fin.cons_succ]
+
+/-- The clock form without a branch. `db: clock-form` -/
+theorem clockForm_succ_zero (u : Fin (n + 1) → M) (w : Fin 0 → F) :
+    clockForm i j δ f u g w =
+      ‖u 0 - δ • i f‖ ^ 2 + ∑ y : Fin n, ‖u y.succ - u y.castSucc‖ ^ 2 +
+        ‖u (Fin.last n) - j g‖ ^ 2 := by
+  rw [clockForm, mainPath_sum, Fin.sum_univ_zero, add_zero]
 
 /-- The clock form with a branch. `db: clock-form` -/
 theorem clockForm_succ_succ (u : Fin (n + 1) → M) (w : Fin (m + 1) → F) :
@@ -70,9 +78,7 @@ theorem clockForm_succ_succ (u : Fin (n + 1) → M) (w : Fin (m + 1) → F) :
       ‖u 0 - δ • i f‖ ^ 2 + ∑ y : Fin n, ‖u y.succ - u y.castSucc‖ ^ 2 +
         ‖u (Fin.last n) - j g‖ ^ 2 +
       ‖w 0 - δ • f‖ ^ 2 + ∑ k : Fin m, ‖w k.succ - w k.castSucc‖ ^ 2 := by
-  have h := clockForm_succ_zero i j δ f g u Fin.elim0
-  simp only [clockForm, Finset.univ_eq_empty, Finset.sum_empty, add_zero] at h
-  rw [clockForm, h, Fin.sum_univ_succ, ← add_assoc]
+  rw [clockForm, mainPath_sum, Fin.sum_univ_succ, ← add_assoc]
   rfl
 
 end CftAnyons
