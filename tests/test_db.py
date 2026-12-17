@@ -120,6 +120,18 @@ class Check(unittest.TestCase):
         DB(self.root).accept("a")
         self.assertEqual(self.errors(), "")
 
+    def test_review_waiver(self):
+        waive = 'review_waived = "research/reviews/a.md @ abc"\n'
+        self.write("modules/a/module.toml", module("a", extra=waive + 'rows = ["A1"]'))
+        self.write("modules/a/lamport.tex", r"\step{1}{1} x")
+        DB(self.root).accept("a")
+        self.assertEqual(self.errors(), "")
+        self.write("modules/a/lamport.tex", r"\step{1}{1} x" * 21)
+        self.assertIn("at most 20", self.errors())
+        self.write("modules/a/module.toml", module("a", inputs=use("truth", "t"), extra=waive))
+        self.assertIn("without an upstream row", self.errors())
+        self.assertIn("uses a literature truth", self.errors())
+
     def test_accepted_needs_accepted_inputs_and_blessed_truths(self):
         self.write("modules/b/module.toml", module("b", "accepted", use("module", "a.main") + use("truth", "t", "k")))
         e = self.errors()

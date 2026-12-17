@@ -90,7 +90,18 @@ restates, splits or drops it.
 **No second review of a reviewed Lamport proof.** If cft-anyons already has a Lamport proof with a
 signed independent review, transcribe it into our notation, set `upstream_review` in the interface to
 the path and commit of that review, and accept it. This holds only while the statement and the argument
-are unchanged. A reviewed *prose* proof does not qualify, and neither does anything in its `archive/`.
+are unchanged. Nothing in its `archive/` qualifies.
+
+**Short modules that follow reviewed prose skip the Lamport review.** Lean checks the argument, so the
+orchestrator may set `review_waived` to the path and commit of the upstream review and accept the
+module after reading the statement against the source. All of these must hold.
+
+- The upstream row is `reviewed`, and the module follows that argument without a new idea.
+- The statement is the reviewed one, a special case, or the same with its constants made explicit.
+- The proof has at most 20 steps and uses no literature truth.
+
+Helper modules without an upstream row, longer modules and conditional results are reviewed as usual.
+If Lean finds a gap in a waived module, the waiver is void and the module goes to review.
 
 ## Review of Lean
 

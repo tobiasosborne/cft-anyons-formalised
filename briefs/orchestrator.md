@@ -16,7 +16,8 @@ where most of the value and most of the risk sits.
 3. **Prove.** One delegate writes `prose.tex` and `lamport.tex` (`briefs/prover.md`). Small related
    modules may share one prover.
 4. **Review.** A delegate on a different model writes `review-1.md` (`briefs/reviewer.md`). Apply the
-   review rule of `AGENTS.md` exactly. After acceptance fix every minor and nit, then
+   review rule of `AGENTS.md` exactly, including its exception for short modules that follow reviewed
+   prose: those skip this step and go straight to Lean. After acceptance fix every minor and nit, then
    `python3 scripts/db.py accept ID` and land it.
 5. **Lean.** The moment a module is accepted and its module inputs have Lean statements on `main`,
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
