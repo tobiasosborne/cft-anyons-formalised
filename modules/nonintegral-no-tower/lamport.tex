@@ -1,0 +1,156 @@
+\modulehead{nonintegral-no-tower}{A non-integral fusion ring has no infinite tower of full-support powers}
+\begin{statement}
+\texttt{no\_tower}. Let $R$ be a fusion ring \dref{fusion-ring}
+and let $d\colon R\to\RR$ be a Frobenius--Perron dimension
+\dref{fp-dimension} with some $d_x\notin\ZZ$. For every
+sequence $(X_j)_{j\in\NN}$ in $R$ with each $X_j$ of full support
+\dref{full-support}, and all sequences of natural numbers
+$(s_j)_{j\in\NN}$ and $(k_j)_{j\in\NN}$ with $s_j\ge2$ and
+$k_j\ge1$ for every $j$, the equations
+$X_{j+1}^{s_j}=k_j\cdot X_j$ cannot hold for all $j\in\NN$.
+\end{statement}
+\begin{proof}
+Assume the hypotheses and fix sequences satisfying all the
+tower equations.
+
+\step{1}{1} There is a subfield $K\subseteq\CC$ of finite
+dimension over $\QQ$ and there are unital ring homomorphisms
+$\delta\colon R\to K$ and $\phi\colon K\to\CC$ such that
+the inclusion of $\delta(X)$ equals $d(X)$ in $\CC$ for every
+$X\in R$ and $\phi(\delta(\bas{y}))\ne d_y$ for some $y\in\Irr$.
+\pf Apply \mref{fpdim-conjugate.exists_conj} to the hypothesis
+that some $d_x\notin\ZZ$.
+\par Fix $K,\delta,\phi,y$ as above. For each $j\in\NN$ let
+$\alpha_j=\delta(X_j)$ and $a_j=d(X_j)$.
+
+\step{1}{2} For all $j\in\NN$, $a_j\ge1$ and $\alpha_j\ne0$.
+With $r_j=\abs{\phi(\alpha_j)}/a_j$ one has $0<r_j<1$.
+\pf The basis expansion and additivity give
+$a_j=\sum_{x\in\Irr}\coef{X_j}{x}d_x$ by \dref{fusion-ring}
+and \dref{fp-dimension}. Full support and positivity of $d_x$
+make the terms nonnegative. The unit term is
+$\coef{X_j}{\funit}d(1)=\coef{X_j}{\funit}\ge1$.
+Thus $a_j\ge1$, so $\alpha_j$ is nonzero by $\langle1\rangle1$.
+Its image under $\phi$ is nonzero since its product with the
+image of its inverse is $1$. By \dref{full-support} and
+\dref{nonnegative-element}, $X_j$ is nonnegative, and its unit
+and $y$ coordinates are at least $1$. Apply
+\mref{fpdim-conjugate.strict} with $\phi\circ\delta$ and $y$
+from $\langle1\rangle1$, and divide by $a_j$.
+
+\step{1}{3} For all $j\in\NN$, $\alpha_{j+1}^{s_j}=k_j\alpha_j$
+and $r_{j+1}^{s_j}=r_j<r_{j+1}$.
+\pf Applying $\delta$ to the tower equation gives the first
+equality by multiplicativity and additivity on the $k_j$
+copies of $X_j$. By $\langle1\rangle1$ its image under
+inclusion gives $a_{j+1}^{s_j}=k_ja_j$. Since $\phi$ is
+multiplicative and fixes $k_j$ by unitality and additivity,
+taking absolute values after applying $\phi$ gives
+$\abs{\phi(\alpha_{j+1})}^{s_j}=k_j\abs{\phi(\alpha_j)}$.
+Divide by $a_{j+1}^{s_j}=k_j a_j>0$ using $\langle1\rangle2$
+and $k_j\ge1$. Since $s_j\ge2$ and $r_{j+1}\in(0,1)$ by
+$\langle1\rangle2$, its $s_j$-th power is strictly smaller
+than $r_{j+1}$.
+
+\par Let $n$ be the dimension of $K$ over $\QQ$ and fix a
+rational basis. The field contains $1\ne0$, so $n\ge1$.
+For each $j\in\NN$ let $M_j$ be the matrix of multiplication
+by $\alpha_j$ on $K$ in this basis, and let $q_j=\det M_j$.
+By $\langle1\rangle2$, multiplication by $\alpha_j^{-1}$
+is the inverse of this linear map, so $q_j\ne0$. Let
+$\beta_j=\alpha_j^n/q_j\in K$.
+
+\step{1}{4} For every $j\in\NN$, $\beta_{j+1}^{s_j}=\beta_j$.
+\pf Composing multiplication maps and using $\langle1\rangle3$
+gives $M_{j+1}^{s_j}=k_j M_j$. The determinant of the left
+side is $q_{j+1}^{s_j}$ by multiplicativity, and scaling
+the $n$ columns of $M_j$ gives determinant $k_j^nq_j$
+on the right. Dividing $\alpha_{j+1}^{ns_j}=(k_j\alpha_j)^n$
+from $\langle1\rangle3$ by $q_{j+1}^{s_j}=k_j^nq_j$
+proves the recurrence.
+
+\step{1}{5} The $\beta_j$ are pairwise distinct.
+\pf Every unital ring homomorphism from $K$ to $\CC$ fixes
+$\QQ$ because it preserves $1$, sums, negatives and inverses
+of nonzero elements. In particular $\phi$ fixes $q_j$, so
+$\abs{\phi(\beta_j)}/\abs{\beta_j}=r_j^n$ using
+$\langle1\rangle1$ to compute the denominator under
+inclusion. By $\langle1\rangle3$, $r_i<r_j$ whenever $i<j$
+by chaining the successive strict inequalities. Then
+$r_i^n<r_j^n$ because $n\ge1$ and $r_i>0$ by $\langle1\rangle2$,
+so equality of $\beta_i$ and $\beta_j$ is impossible.
+
+\par Let $D_0=1$, and let $D_{j+1}=D_j s_j$ for all $j\in\NN$.
+\step{1}{6} For all $j\in\NN$, $D_j\ge1$ and
+$\beta_j^{D_j}=\beta_0$.
+\pf At zero this is $\beta_0^1=\beta_0$. If it holds at $j$,
+then $D_{j+1}\ge1$ since $s_j\ge2$ and
+$\beta_{j+1}^{D_j s_j}=(\beta_{j+1}^{s_j})^{D_j}
+=\beta_j^{D_j}=\beta_0$ by $\langle1\rangle4$ and the
+induction hypothesis.
+
+\step{1}{7} There is a positive integer $A$ such that every
+$A\beta_j$ is integral over $\ZZ$ in $K$.
+\par Write $q_0=u/v$ with integers $u\ne0$ and $v>0$.
+Let $A=\abs{u}$ and let $b=A/q_0$, an integer.
+\step{2}{1} There is a monic polynomial $p$ over $\ZZ$ with
+$p(A\beta_0)=0$ in $K$.
+\pf By the definition of $\beta_0$, one has
+$A\beta_0=b\alpha_0^n=\delta(b\cdot X_0^n)$, since $\delta$
+preserves powers, addition and additive inverses. By
+\mref{fpdim-conjugate.alg_int} and $\langle1\rangle1$, its
+inclusion in $\CC$ is the image of the real number
+$d(b\cdot X_0^n)$, which is integral over $\ZZ$.
+A monic integer polynomial annihilating the real value
+then annihilates $A\beta_0$ since inclusion commutes with
+polynomial evaluation and is injective.
+\step{2}{2} For every $j\in\NN$, a monic polynomial over
+$\ZZ$ vanishes at $A\beta_j$.
+\pf Let $p(U)=U^m+\sum_{i=0}^{m-1}p_i U^i$ be from
+$\langle2\rangle1$, with $m\ge1$ since a monic constant
+cannot vanish. Fix $j$. By $\langle1\rangle6$,
+$(A\beta_j)^{D_j}=A^{D_j-1}(A\beta_0)$. Thus the polynomial
+\[
+  U^{D_jm}+\sum_{i=0}^{m-1}p_i A^{(D_j-1)(m-i)} U^{D_j i}
+\]
+evaluates at $A\beta_j$ to $A^{(D_j-1)m}p(A\beta_0)=0$.
+All the exponents are nonnegative integers since $D_j\ge1$
+and $i<m$. The coefficients are integers and all terms in
+the sum have degree less than $D_jm$.
+\qedstep{2}
+\pf The monic polynomials of $\langle2\rangle2$ witness
+integrality for this $A$.
+
+\step{1}{8} There is a real number $B\ge1$ such that for every
+unital ring homomorphism $\psi\colon K\to\CC$ and every $j\in\NN$,
+$\abs{\psi(A\beta_j)}\le AB$, with $A$ as in $\langle1\rangle7$.
+\pf Let $B=\max(1,a_0^n/\abs{q_0})$. Fix $\psi$. By
+\dref{fusion-ring}, the triangle inequality and
+\mref{fpdim-conjugate.bound} for $\psi\circ\delta$,
+\[
+  \abs{\psi(\alpha_0)}
+  \le\sum_{x\in\Irr}\coef{X_0}{x}\abs{\psi(\delta(\bas{x}))}
+  \le\sum_{x\in\Irr}\coef{X_0}{x}d_x=a_0.
+\]
+Here every coefficient is nonnegative by \dref{full-support}.
+Since $\psi$ fixes $q_0$ and $A$ as in $\langle1\rangle5$,
+$\abs{\psi(\beta_0)}\le a_0^n/\abs{q_0}\le B$.
+For every $j$, $\abs{\psi(\beta_j)}^{D_j}
+=\abs{\psi(\beta_0)}$ by $\langle1\rangle6$. If
+$\abs{\psi(\beta_j)}>B\ge1$, its $D_j$-th power would be
+at least $\abs{\psi(\beta_j)}>B$ since $D_j\ge1$. Thus
+$\abs{\psi(A\beta_j)}=A\abs{\psi(\beta_j)}\le AB$.
+
+\qedstep{1}
+\pf The field $K$ of $\langle1\rangle1$ is a number field
+by its finite dimension over $\QQ$. Apply
+\tref{mathlib-bounded-algebraic-integers-finite} with target
+$\CC$ and bound $AB$ to the integral elements of
+$\langle1\rangle7$ satisfying the bounds of $\langle1\rangle8$.
+They all belong to a finite set. Yet the elements $A\beta_j$
+are pairwise distinct by $\langle1\rangle5$ and $A\ne0$,
+since multiplication by $A$ in $K$ is injective.
+If the finite set has $N$ elements, then the indices
+$0,\ldots,N$ would give $N+1$ distinct elements of it.
+The assumed tower is therefore impossible.
+\end{proof}

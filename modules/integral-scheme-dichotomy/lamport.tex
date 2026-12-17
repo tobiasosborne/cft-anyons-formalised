@@ -1,0 +1,122 @@
+\modulehead{integral-scheme-dichotomy}{A full-support typed scheme of a fusion ring exists exactly when the ring is integral}
+\begin{statement}
+Let $R$ be a fusion ring \dref{fusion-ring} and let
+$d\colon R\to\RR$ be a Frobenius--Perron dimension \dref{fp-dimension}.
+\par\texttt{regular}. For every $e\colon\Irr\to\ZZ$ with real image
+$e(x)=d_x$ at every label, let $X=\sum_{x\in\Irr}e(x)\cdot\bas{x}$
+and $D^2=\sum_{x\in\Irr}e(x)^2\in\ZZ$. Then $X$ has full support
+\dref{full-support}, $X\bas{y}=e(y)\cdot X$ for every $y\in\Irr$,
+$X^2=D^2\cdot X$, and $X^s=(D^2)^{s-1}\cdot X$ for every
+$s\in\NN$ with $s\ge1$.
+\par\texttt{no\_scheme}. Suppose some $d_x\notin\ZZ$. Let $T$ be
+a finite set of types and, for every $t\in T$, let $X_t\in R$
+have full support, let $(t_1,\ldots,t_{s_t})$ be a word in $T$
+of length $s_t\ge2$, and let $k_t\in\NN$ with $k_t\ge1$.
+If $X_{t_1}\cdots X_{t_{s_t}}=k_t\cdot X_t$ for every $t\in T$,
+then $T$ is empty.
+\par\texttt{iff}. Every $d_x$ is an integer if and only if a scheme
+satisfying the full-support, word, multiplicity and product
+conditions of \texttt{no\_scheme} exists on $\{0,\ldots,n\}$
+for some $n\in\NN$. When every $d_x$ is an integer, the one-type
+scheme $X^s=(D^2)^{s-1}\cdot X$ of \texttt{regular}, for any
+$s\ge2$, is such a scheme.
+\end{statement}
+\begin{proof}
+\step{1}{1} All conclusions of \texttt{regular} hold for every
+$e$ with the prescribed real images.
+\par Fix $e$ and let $X,D^2$ be as in \texttt{regular}.
+\step{2}{1} $X$ has full support and $D^2\ge1$.
+\pf By \dref{fusion-ring} the coefficient of $X$ at $x$ is $e(x)$,
+which is at least $1$ by \mref{fpdim-unique.ge_one} and the integer
+order under inclusion in $\RR$. This is \dref{full-support}.
+The unit label exists by \dref{fusion-ring}, so $D^2$ has a
+summand $e(\funit)^2\ge1$ and all other summands are nonnegative.
+\step{2}{2} For all $y\in\Irr$, $X\bas{y}=e(y)\cdot X$.
+\pf For each $w\in\Irr$, expand the left-hand side by
+\dref{fusion-ring}. Taking real images of the coefficients gives
+\[
+  \sum_{x\in\Irr}d_x\fus{x}{y}{w}
+  =\sum_{x\in\Irr}d_x\fus{w}{\dual{y}}{x}
+  =d_w d_{\dual{y}}=d_wd_y .
+\]
+For the first equality use \mref{fusion-ring-duality.frobenius_right}.
+For the second use the basis expansion of $\bas{w}\bas{\dual{y}}$
+and apply the additive and multiplicative map $d$ from
+\dref{fp-dimension}. For the last use \mref{fpdim-unique.dual}.
+The result is the real image of $e(y)e(w)$. The inclusion of
+$\ZZ$ in $\RR$ is injective, so these coefficient equalities
+give equality in the basis.
+\step{2}{3} $X^2=D^2\cdot X$.
+\pf By distributivity and $\langle2\rangle2$,
+$X^2=\sum_{y\in\Irr}e(y)\cdot(X\bas{y})
+=\sum_{y\in\Irr}e(y)^2\cdot X=D^2\cdot X$.
+\step{2}{4} For every $s\in\NN$ with $s\ge1$,
+$X^s=(D^2)^{s-1}\cdot X$.
+\pf At $s=1$ both sides equal $X$. If the identity holds at
+$s\ge1$, then right multiplication by $X$ gives
+$X^{s+1}=(D^2)^{s-1}\cdot X^2=(D^2)^s\cdot X$ by
+distributivity and $\langle2\rangle3$. Induction from $1$ gives
+the stated range.
+\qedstep{2}
+\pf Combine $\langle2\rangle1$ through $\langle2\rangle4$.
+
+\step{1}{2} Under the hypotheses of \texttt{no\_scheme}, $T$ is
+empty.
+\par Assume $T$ is nonempty and fix the scheme data.
+\step{2}{1} There are a subfield $K\subseteq\CC$ and unital ring
+homomorphisms $\delta\colon R\to K$ and $\phi\colon K\to\CC$ such
+that $\delta$ followed by inclusion agrees with $d$ viewed in
+$\CC$, and $\phi(\delta(\bas{y}))\ne d_y$ for some $y\in\Irr$.
+\pf Apply \mref{fpdim-conjugate.exists_conj} to the nonintegral
+basis value in the hypotheses.
+\par Fix $K,\delta,\phi,y$ as above. Let $\chi=\phi\circ\delta$,
+$a_t=d(X_t)$ and, once $a_t>0$, let $r_t=\abs{\chi(X_t)}/a_t$.
+\step{2}{2} For every $t\in T$, $a_t\ge1$ and $0<r_t<1$.
+\pf By \dref{fusion-ring} and \dref{fp-dimension},
+$a_t=\sum_{x\in\Irr}\coef{X_t}{x}d_x$. Full support
+\dref{full-support} and positivity of $d_x$ give nonnegative
+summands, and the term at the unit is
+$\coef{X_t}{\funit}d(1)=\coef{X_t}{\funit}\ge1$.
+Thus $a_t\ge1$, so $\delta(X_t)\ne0$ by $\langle2\rangle1$.
+Its image under $\phi$ is nonzero since its product with the
+image of its inverse is $1$. Full support gives nonnegativity
+\dref{nonnegative-element} and the unit and $y$ bounds in
+\mref{fpdim-conjugate.strict}. Apply that input to $\chi$ using
+$\langle2\rangle1$, and divide by $a_t$.
+\step{2}{3} For every $t\in T$, $r_t=\prod_{i=1}^{s_t}r_{t_i}$.
+\pf By multiplicativity, applying either $d$ or $\chi$ to the
+given ordered product gives the product of its values in
+the order of the word. By additivity, the image of
+$k_t\cdot X_t$ is the sum of $k_t$ copies of the image of $X_t$,
+hence $k_t$ times that image. Taking absolute values for the
+$\chi$ equation gives $\prod_i\abs{\chi(X_{t_i})}
+=k_t\abs{\chi(X_t)}$, since $k_t\ge1$. Divide by
+$\prod_i a_{t_i}=k_t a_t>0$ from the $d$ equation and
+$\langle2\rangle2$.
+\qedstep{2}
+\pf The finite nonempty set $T$ has a type $u$ attaining the
+maximum $M$ of the $r_t$, with $0<M<1$ by $\langle2\rangle2$.
+In the product for $r_u$ of $\langle2\rangle3$ the first two
+factors exist since $s_u\ge2$, each is at most $M$, and the
+product of the remaining factors is at most $1$ by
+$\langle2\rangle2$ (equal to $1$ for the empty product).
+Thus $M=r_u\le M^2<M$, a contradiction.
+
+\step{1}{3} The equivalence and one-type construction of
+\texttt{iff} hold.
+\pf If every $d_x$ is an integer, take $e(x)$ to be its
+integer value. By $\langle1\rangle1$ the element $X$ has
+full support and the power identity holds. By
+\mref{fpdim-unique.ge_one} the unit summand in $D^2$ is at least
+$1$, and the other summands are nonnegative. Hence
+$(D^2)^{s-1}$ is the integer image of a positive natural number.
+For any $s\ge2$, use $n=0$, element $X$ at type $0$, the word
+of $s$ copies of $0$, and that natural number as the multiplicity.
+Conversely, a scheme on $\{0,\ldots,n\}$ has type $0$ for every
+$n\in\NN$. If some $d_x\notin\ZZ$, $\langle1\rangle2$ would
+force the type set to be empty, a contradiction.
+
+\qedstep{1}
+\pf The three outputs are $\langle1\rangle1$ through
+$\langle1\rangle3$.
+\end{proof}
