@@ -34,6 +34,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 /-- A sum over a ring of self-adjoint terms that the rotation permutes cyclically is self-adjoint
 and commutes with the rotation. Unitarity of `U`, which the module assumes, is not needed.
+The interface's `[FiniteDimensional ℂ H]` assumption can be dropped because `H` is complete.
 `module: cyclic-hamiltonian.hamiltonian` -/
 theorem isSelfAdjoint_sum_and_commute [CompleteSpace H] (U : H →L[ℂ] H) (M : ℕ) [NeZero M]
     (b : ZMod M → H →L[ℂ] H) (hb : ∀ j, IsSelfAdjoint (b j))
@@ -170,6 +171,7 @@ private theorem sum_momentumProj (hM : 0 < M) (s : ℝ) :
 They are orthogonal projections, depend on the label modulo `M`, are eigenprojections of `U`, are
 mutually orthogonal, sum to the identity over `M` consecutive labels, and commute with every
 operator that commutes with `U`.
+The interface's `[FiniteDimensional ℂ H]` assumption can be dropped because `H` is complete.
 `module: cyclic-hamiltonian.momenta` -/
 theorem momentumProj_spec [CompleteSpace H] (U : H →L[ℂ] H) (M : ℕ) (s₀ : ℝ) (hM : 0 < M)
     (hU : U ∈ unitary (H →L[ℂ] H))
@@ -217,6 +219,7 @@ private theorem commute_coe_zpow {U : unitary (H →L[ℂ] H)} {D : H →L[ℂ] 
 
 /-- The operators `A t l = exp (-t D) U ^ l`, for a unitary `U` and a self-adjoint `D` that
 commutes with it, form a semigroup with involution, and `A t 0` is positive for every real `t`.
+The interface's `[FiniteDimensional ℂ H]` assumption can be dropped because `H` is complete.
 `module: cyclic-hamiltonian.semigroup` -/
 theorem heat_rotation_semigroup (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) (hD : IsSelfAdjoint D)
     (hDU : Commute D (U : H →L[ℂ] H)) :
@@ -248,6 +251,7 @@ theorem heat_rotation_semigroup (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H
 
 /-- The norm of `exp (-t D) U ^ l` for `t ≥ 0`, a unitary `U` and a self-adjoint `D` with least
 spectral value `m`.
+The interface's `[FiniteDimensional ℂ H]` assumption can be dropped because `H` is complete.
 `module: cyclic-hamiltonian.norm` -/
 theorem norm_heat_rotation (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) (hD : IsSelfAdjoint D)
     (m : ℝ) (hm : IsLeast (spectrum ℝ D) m) (t : ℝ) (ht : t ≥ 0) (l : ℤ) :
@@ -264,6 +268,7 @@ theorem norm_heat_rotation (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) (hD
 /-- For a unitary `U` with `U ^ M = exp (2πi s₀)` and any operator `D`, a full turn multiplies
 `exp (-t D) U ^ l` by `exp (2πi s₀)`, and on the momentum sector of `s` in `s₀ + ℤ` the rotation
 acts by `exp (2πi s l / M)`.
+The interface's `[FiniteDimensional ℂ H]` assumption can be dropped because `H` is complete.
 `module: cyclic-hamiltonian.sectors` -/
 theorem heat_rotation_sectors (U : unitary (H →L[ℂ] H)) (M : ℕ) (s₀ : ℝ) (hM : 0 < M)
     (hUM : (U : H →L[ℂ] H) ^ M = Complex.exp (2 * Real.pi * Complex.I * s₀) • 1)

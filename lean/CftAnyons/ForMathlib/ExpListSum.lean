@@ -22,14 +22,8 @@ theorem exp_list_sum_of_pairwise_commute {l : List A} (h : l.Pairwise Commute) :
   induction l with
   | nil => simp
   | cons x l ih =>
-    rw [List.pairwise_cons] at h
-    rw [List.sum_cons, List.map_cons, List.prod_cons, ← ih h.2]
-    refine exp_add_of_commute ?_
-    clear ih
-    induction l with
-    | nil => simp
-    | cons y l ih =>
-      rw [List.sum_cons]
-      exact (h.1 y (by simp)).add_right (ih ⟨fun z hz ↦ h.1 z (by simp [hz]), h.2.of_cons⟩)
+    obtain ⟨hx, hl⟩ := List.pairwise_cons.1 h
+    rw [List.sum_cons, List.map_cons, List.prod_cons, ← ih hl]
+    exact exp_add_of_commute (Commute.list_sum_right x l hx)
 
 end NormedSpace

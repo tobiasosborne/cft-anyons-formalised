@@ -127,6 +127,12 @@ class Check(unittest.TestCase):
         DB(self.root).accept("a")
         self.assertEqual(self.errors(), "")
 
+    def test_verified_needs_statement_check(self):
+        for extra, ok in (("", False), ('statements_checked = "me, today, abc"\n', True)):
+            self.write("modules/a/module.toml", module("a", "verified", extra=extra))
+            missing = "statements_checked" in self.errors()
+            self.assertEqual(missing, not ok)
+
     def test_review_waiver(self):
         waive = 'review_waived = "research/reviews/a.md @ abc"\n'
         self.write("modules/a/module.toml", module("a", extra=waive + 'rows = ["A1"]'))

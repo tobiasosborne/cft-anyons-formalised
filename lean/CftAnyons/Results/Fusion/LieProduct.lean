@@ -5,7 +5,6 @@ Authors: Tobias Osborne
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 import CftAnyons.ForMathlib.TendstoPowExp
 import Mathlib.Analysis.Calculus.Deriv.Mul

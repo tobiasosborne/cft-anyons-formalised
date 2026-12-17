@@ -22,8 +22,8 @@ where most of the value and most of the risk sits.
 5. **Lean.** The moment a module is accepted and its module inputs have Lean statements on `main`,
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
    Start it only with a slot from the advisor (`STRANDS.md`). If the inputs exist only as statements, wait.
-6. **Lean review.** One review on a different model (`briefs/lean-reviewer.md`), in the branch. Apply
-   refactors, set the status and the `lean` names, merge with `scripts/merge-lean.sh`.
+6. **Statement check.** You do this yourself, in the branch, see below. Then set the status, the `lean`
+   names and `statements_checked`, and merge with `scripts/merge-lean.sh`.
 7. Update the status, land, continue with the next layer.
 
 ## The interface file
@@ -64,6 +64,20 @@ restate it in our library.
 
 A definition that has no Lean declaration yet has `lean_status = "todo"`. The branch that writes the
 declaration sets it to `project`.
+
+## The statement check
+
+Read the output theorems and every new public definition, not the proofs. Unfold the definitions. Does
+each output say what the interface says? A theorem may be more general, never weaker. Look for:
+
+- vacuous hypotheses, or one that implies the conclusion
+- junk values: division by zero, `Real.sqrt` of a negative, `tsum` of a non-summable family, `Fin 0`
+- division or subtraction in `ℕ`, and coercions that change the meaning
+- wrong quantifier order, norm, topology, filter or inner-product slot
+- new instances that compete with existing ones
+- an interface clause that is proved only under a name the interface does not give
+
+Then write one line in `module.toml`: `statements_checked = "Claude Opus 5.5, 2026-12-17, 72f3843"`.
 
 ## Dispatching
 
