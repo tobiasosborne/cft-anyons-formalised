@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.IsometryCompression
 public import CftAnyons.Results.Carrier.LowBandAngles
 public import CftAnyons.Results.Carrier.PolarIsometry
 
@@ -34,11 +35,6 @@ variable {K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteD
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
   {U : K →L[ℂ] H} {A B : H →L[ℂ] H} {β Γ c : ℝ}
 
-/-- An isometry has norm at most `1`. -/
-private theorem norm_le_one_of_adjoint_comp_self {V : K →L[ℂ] H} (hV : V† ∘L V = 1) : ‖V‖ ≤ 1 :=
-  V.opNorm_le_bound zero_le_one fun k ↦ by
-    rw [V.norm_map_iff_adjoint_comp_self.2 hV, one_mul]
-
 /-- The range of `U` leaves the low band by at most `2 β / Γ ≤ 1 / 2`. -/
 private theorem norm_compl_comp_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' : c < Γ - β) :
     0 ≤ 2 * β / Γ ∧ 2 * β / Γ ≤ 1 / 2 ∧
@@ -54,9 +50,9 @@ private theorem norm_compl_comp_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc
     obtain ⟨h₁, h₂⟩ := h.norm_proj_compl_comp_le hc hc'
     nth_rw 1 [← hPU]
     rw [← ContinuousLinearMap.comp_assoc]
+    have hUnorm := ContinuousLinearMap.norm_le_one_of_adjoint_comp_self h.adjoint_comp_self
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
-    exact (mul_le_of_le_one_right (norm_nonneg _)
-      (norm_le_one_of_adjoint_comp_self h.adjoint_comp_self)).trans (h₁.trans h₂)
+    exact (mul_le_of_le_one_right (norm_nonneg _) hUnorm).trans (h₁.trans h₂)
 
 /-- The polar isometry `V` of `U` into the low band is defined, `V† V = 1`, and `V V†` is the
 spectral projection onto the low band. `module: low-band-compression.isometry` -/
@@ -99,7 +95,8 @@ theorem norm_compression_sub_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' :
   have hTV : ‖(A + B) ∘L V‖ ≤ β := by
     rw [← hQV, ← ContinuousLinearMap.comp_assoc]
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
-    exact (mul_le_of_le_one_right (norm_nonneg _) (norm_le_one_of_adjoint_comp_self hV)).trans hlow
+    exact (mul_le_of_le_one_right (norm_nonneg _)
+      (ContinuousLinearMap.norm_le_one_of_adjoint_comp_self hV)).trans hlow
   have hAU : A ∘L U = 0 := by
     have h₁ := congrArg (· ∘L U) h.comp_proj
     simpa [ContinuousLinearMap.comp_assoc, h.adjoint_comp_self, ContinuousLinearMap.one_def]
@@ -123,7 +120,7 @@ theorem norm_compression_sub_le (h : LowBand U A B β Γ) (hc : β ≤ c) (hc' :
     refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
     rw [LinearIsometryEquiv.norm_map]
     gcongr
-    · exact norm_le_one_of_adjoint_comp_self h.adjoint_comp_self
+    · exact ContinuousLinearMap.norm_le_one_of_adjoint_comp_self h.adjoint_comp_self
     · refine (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
       gcongr
       exact h.norm_le
