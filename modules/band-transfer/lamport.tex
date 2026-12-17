@@ -1,0 +1,84 @@
+\modulehead{band-transfer}{An isometry that matches gapped bands of equal rank carries the filled band to the filled band}
+
+\begin{statement}
+Let \(E,F\) be finite-dimensional complex inner product spaces.
+\begin{description}
+\item[filled\_band] Let \(h\) be self-adjoint on \(E\) and \(r\le\dim E\).
+Assume \(\lambda_r(h)<\lambda_{r+1}(h)\) if \(1\le r<\dim E\), counting eigenvalues from
+the smallest with multiplicity. Let \(P\) be the spectral projection onto the eigenvectors
+of the \(r\) smallest eigenvalues, of rank \(r\). The least eigenvalue of \(\dG{r}{h}\) is
+\(\Tr(hP)\) and its eigenspace is the line \(\Ext{r}{(PE)}\subset\Ext{r}{E}\), the image
+of the exterior map of the inclusion.
+\item[transfer] Let \(h_N\) on \(E\) and \(h_M\) on \(F\) satisfy the hypotheses of
+\texttt{filled\_band} with the same \(r\), with band projections \(P_N,P_M\).
+If \(S\colon E\to F\) is an isometry satisfying \(S(P_NE)=P_MF\), then \(\Extm{r}{S}\)
+maps the ground space of \(\dG{r}{h_N}\) onto that of \(\dG{r}{h_M}\).
+\end{description}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Under the hypotheses of \texttt{filled\_band}, let \(n=\dim E\).
+There is an orthonormal eigenbasis \(b=(b_1,\ldots,b_n)\) with real eigenvalues
+\(\lambda_1\le\cdots\le\lambda_n\). For \(I=\{1,\ldots,r\}\), \(PE\) has basis
+\((b_i)_{i\in I}\), and \(\Tr(hP)=\sum_{i\in I}\lambda_i\).
+\pf Reverse the ordering in \tref{mathlib-selfadjoint-eigenbasis}. The gap separates the first \(r\)
+indices from the remaining indices when \(1\le r<n\). The extreme ranks select the empty family
+or the entire basis. The orthogonal projection \(P\) fixes each \(b_i\) with \(i\in I\)
+and kills the others by \dref{projection} and orthonormality. The trace is the sum of the
+diagonal entries of \(hP\) in this basis, which are \(\lambda_i\) on \(I\) and \(0\) off \(I\).
+
+\step{1}{2} For each \(r\)-element subset \(J\) of \(\{1,\ldots,n\}\), let
+\(\mu_J=\sum_{j\in J}\lambda_j\). The vectors \(\wb{b}{J}\) form an orthonormal basis
+of \(\Ext{r}{E}\) and \(\dG{r}{h}\wb{b}{J}=\mu_J\wb{b}{J}\).
+\pf The basis assertion is \mref{exterior-inner.onb} with \(\langle1\rangle1\) and
+\dref{wedge-basis}. By \dref{dgamma}, the term obtained by acting on the factor \(b_j\)
+is \(\lambda_j\wb{b}{J}\) by multilinearity. For \(r=0\) the unique wedge is \(1\) in
+\(\Ext{0}{E}=\CC\) by \dref{exterior-power} and the sum of terms is \(0\).
+
+\step{1}{3} For every \(r\)-element subset \(J\) of \(\{1,\ldots,n\}\),
+\(\mu_I\le\mu_J\), with equality exactly for \(J=I\).
+\pf If \(J=I\) the sums coincide. If \(J\ne I\), the equal cardinalities of \(I,J\)
+give \(\card{J\setminus I}=\card{I\setminus J}=k>0\). This forces \(1\le r<n\),
+since the empty set and the whole set are the unique subsets at their respective ranks.
+For \(j\in J\setminus I\) one has \(\lambda_j\ge\lambda_{r+1}\) and for \(i\in I\setminus J\)
+one has \(\lambda_i\le\lambda_r\) by \(\langle1\rangle1\). Cancelling the common terms gives
+\[
+   \mu_J-\mu_I
+      =\sum_{j\in J\setminus I}\lambda_j-\sum_{i\in I\setminus J}\lambda_i
+      \ge k(\lambda_{r+1}-\lambda_r)>0
+\]
+by the gap hypothesis.
+
+\step{1}{4} The least eigenvalue of \(\dG{r}{h}\) is \(\Tr(hP)\), and its eigenspace
+is the span of the single unit vector \(\wb{b}{I}\).
+\pf By \(\langle1\rangle2\), for any eigenvalue \(t\), the coefficients \(a_J\) of an
+eigenvector satisfy \((\mu_J-t)a_J=0\) by comparing wedge coordinates. Every nonzero
+eigenvector has a nonzero coefficient, so \(t\) is one of the \(\mu_J\). By
+\(\langle1\rangle3\), \(\mu_I\) is least and only the coefficient \(a_I\) is free for
+\(t=\mu_I\). The trace identity is \(\langle1\rangle1\).
+
+\step{1}{5} The image of \(\Ext{r}{(PE)}\) under the exterior map of the inclusion
+\(i\colon PE\to E\) is the span of \(\wb{b}{I}\).
+\pf By \(\langle1\rangle1\) and \dref{wedge-basis}, \(\Ext{r}{(PE)}\) has the single
+basis wedge of \((b_i)_{i\in I}\). By \dref{second-quantisation},
+\(\Extm{r}{i}\) sends this wedge to \(\wb{b}{I}\). At \(r=0\) this sends the empty wedge
+\(1\) to \(1\).
+
+\step{1}{6} Under the transfer hypotheses, \(\Extm{r}{S}\) carries the ground space
+of \(\dG{r}{h_N}\) into that of \(\dG{r}{h_M}\).
+\pf Let \(i_N\colon P_NE\to E\) and \(i_M\colon P_MF\to F\) be the inclusions, and let
+\(S'\colon P_NE\to P_MF\) be the restriction of \(S\), which exists by \(S(P_NE)=P_MF\).
+Then \(Si_N=i_MS'\). By \mref{fock-minors.comp},
+\(\Extm{r}{S}\Extm{r}{i_N}=\Extm{r}{i_M}\Extm{r}{S'}\). The ground spaces are the images
+of \(\Extm{r}{i_N}\) and \(\Extm{r}{i_M}\) by \(\langle1\rangle4\) and \(\langle1\rangle5\).
+
+\step{1}{7} Under the transfer hypotheses, the image of the source ground space is
+the whole target ground space.
+\pf By \(\langle1\rangle4\), the source ground space contains a unit wedge. Its image has
+norm \(1\) by \mref{fock-functor.isometry}. By \(\langle1\rangle6\) it belongs to the
+target ground space, which is a line by \(\langle1\rangle4\). The image is a linear
+subspace containing this nonzero vector, so it equals the target line.
+
+\qedstep{1} \pf Steps \(\langle1\rangle4\) and \(\langle1\rangle5\) give
+\texttt{filled\_band}, and \(\langle1\rangle7\) gives \texttt{transfer}.
+\end{proof}
