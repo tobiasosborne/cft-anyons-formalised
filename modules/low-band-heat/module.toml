@@ -1,0 +1,138 @@
+id = "low-band-heat"
+title = "Heat and time evolution of a perturbed gapped system converge to those of the compressed perturbation (L8 (4))"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L8"]
+source_files = ["research/annular-programs.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.LowBandHeat"
+prover = ""
+reviewer = ""
+notes = '''L8 §2 equation (4) as an abstract statement with explicit constants, separate from the dimension-free
+comparison (3) as the guide asks. Only here do a dimension and trace hypotheses enter. K₀ = U*BU is the
+source's K_{z,n}, D its idle isometry D_{z,n} (a contraction is enough), ζ = ‖D − U‖ = O(√n δ), and dim H is
+at most C₁^n. The first term bounds the heat of the complement of the low band; every other term carries the
+trace of the limit heat at half the time. The output heat_limit is (4) for a sequence of systems. Its
+hypotheses are exactly the source's: a common lower bound, bounded heat traces at every time, vanishing
+β²/Γ, β/Γ and ζ, and the complement term vanishing. The source also deduces convergence of the bottom
+energies from (3) by Weyl's inequality. That is not an output here.'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "low-band-compression.isometry"
+type = "V† V = 1 ∧ V V† = Q"
+
+[[input]]
+kind = "module"
+name = "close"
+ref = "low-band-compression.close"
+type = "‖V - U‖ ≤ 4 * β / Γ"
+
+[[input]]
+kind = "module"
+name = "compression"
+ref = "low-band-compression.compression"
+type = "‖V† (A + B) V - U† B U‖ ≤ 8 * β ^ 2 / Γ"
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "spectral-gap.commute"
+type = "Commute T (spectralSubspaceLE T c).starProjection"
+
+[[input]]
+kind = "module"
+name = "high_form"
+ref = "low-band-angles.high_form"
+type = "∀ x ∈ (spectralSubspaceLE (A + B) c)ᗮ, (Γ - β) * ‖x‖ ^ 2 ≤ re ⟪x, (A + B) x⟫"
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "exp-perturbation.heat"
+type = "traceNorm (e^{-tX} - e^{-tY}) ≤ t ε e^{t(κ+ε)/2} Tr e^{-tY/2}"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "exp-perturbation.unitary"
+type = "‖e^{-itX} - e^{-itY}‖ ≤ |t| ‖X - Y‖"
+
+[[input]]
+kind = "module"
+name = "tnorm_norm"
+ref = "trace-norm.norm"
+type = "traceNorm is a norm"
+
+[[input]]
+kind = "module"
+name = "tnorm_ideal"
+ref = "trace-norm.ideal"
+type = "traceNorm (A X B) ≤ ‖A‖ * traceNorm X * ‖B‖"
+
+[[input]]
+kind = "module"
+name = "tnorm_pos"
+ref = "trace-norm.pos"
+type = "0 ≤ X → traceNorm X = Tr X"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "polar-isometry"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "heat_bound"
+type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (U : K →L[ℂ] H) (hU : U.adjoint ∘L U = 1)
+  (A B : H →L[ℂ] H) (β Γ : ℝ) (let P := U ∘L U.adjoint) (hAP : A ∘L P = 0) (hA : Γ • (1 - P) ≤ A)
+  (hB : IsSelfAdjoint B) (hBn : ‖B‖ ≤ β) (hΓ : 4 * β < Γ) (let K₀ := U.adjoint ∘L B ∘L U) (κ : ℝ) (hκ : -κ • 1 ≤ K₀)
+  (D : K →L[ℂ] H) (hD : ‖D‖ ≤ 1) (ζ : ℝ) (hζ : ‖D - U‖ ≤ ζ) (t : ℝ) (ht : 0 ≤ t) (let ε := 8 * β ^ 2 / Γ) :
+  traceNorm (exp (-(t:ℂ) • (A + B)) - D ∘L exp (-(t:ℂ) • K₀) ∘L D.adjoint) ≤
+    (finrank ℂ H - finrank ℂ K) * Real.exp (-t * (Γ - β)) +
+    (t * ε * Real.exp (t * (κ / 2 + ε)) + 2 * (4 * β / Γ + ζ) * Real.exp (t * κ / 2)) *
+      (trace (exp (-(t/2:ℂ) • K₀))).re'''
+statement = '''Let $K,H$ be finite-dimensional complex inner product spaces, $U\colon K\to H$ an isometry, $P=U\adj{U}$, and $A,B$ operators on $H$ with $AP=0$, $A\ge\Gamma(\one-P)$, $B$ self-adjoint, $\norm{B}\le\beta$ and $\Gamma>4\beta$ (the setting of low-band-angles). Put $T=A+B$, $K_0=\adj{U}BU$, let $\kappa\in\RR$ with $K_0\ge-\kappa\one$, let $D\colon K\to H$ be a contraction with $\norm{D-U}\le\zeta$, and $\varepsilon=8\beta^2/\Gamma$. Then for every $t\ge0$
+$$\tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K})\,\ee^{-t(\Gamma-\beta)}+\Big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\big(\tfrac{4\beta}{\Gamma}+\zeta\big)\ee^{t\kappa/2}\Big)\Tr\ee^{-tK_0/2}.$$'''
+lean = ""
+
+[[output]]
+name = "evolution_bound"
+type = "(setting of heat_bound, κ not needed) (t : ℝ) : ‖exp ((-(t:ℂ) * I) • (A + B)) ∘L D - D ∘L exp ((-(t:ℂ) * I) • K₀)‖ ≤ 2 * (4 * β / Γ + ζ) + |t| * ε"
+statement = '''In the setting of heat_bound, without $\kappa$, for every $t\in\RR$, $\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\big(4\beta/\Gamma+\zeta\big)+\abs{t}\,\varepsilon$.'''
+lean = ""
+
+[[output]]
+name = "heat_limit"
+type = '''(families K H : ℕ → Type*, with instances, U n, A n, B n, D n, β n, Γ n as in heat_bound for every n) (κ : ℝ)
+  (hκ : ∀ n, -κ • 1 ≤ K₀ n) (htr : ∀ s > 0, ∃ C, ∀ n, (trace (exp (-(s:ℂ) • K₀ n))).re ≤ C)
+  (hε : Tendsto (fun n ↦ β n ^ 2 / Γ n) atTop (𝓝 0)) (hη : Tendsto (fun n ↦ β n / Γ n) atTop (𝓝 0))
+  (hζ : Tendsto (fun n ↦ ‖D n - U n‖) atTop (𝓝 0))
+  (hdim : ∀ t > 0, Tendsto (fun n ↦ finrank ℂ (H n) * Real.exp (-t * (Γ n - β n))) atTop (𝓝 0)) :
+  ∀ t > 0, Tendsto (fun n ↦ traceNorm (exp (-(t:ℂ) • (A n + B n)) - D n ∘L exp (-(t:ℂ) • K₀ n) ∘L (D n).adjoint)) atTop (𝓝 0)'''
+statement = '''For each $n\in\NN$ let $K_n,H_n,U_n,A_n,B_n,\beta_n,\Gamma_n$ and a contraction $D_n$ be as in heat_bound, with $T_n=A_n+B_n$ and $K_{0,n}=\adj{U_n}B_nU_n$. Assume: there is $\kappa\in\RR$ with $K_{0,n}\ge-\kappa\one$ for all $n$; for every $s>0$ the traces $\Tr\ee^{-sK_{0,n}}$ are bounded in $n$; $\beta_n^2/\Gamma_n\to0$, $\beta_n/\Gamma_n\to0$ and $\norm{D_n-U_n}\to0$; and $\dimn{H_n}\,\ee^{-t(\Gamma_n-\beta_n)}\to0$ for every $t>0$. Then for every $t>0$, $\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$.'''
+lean = ""

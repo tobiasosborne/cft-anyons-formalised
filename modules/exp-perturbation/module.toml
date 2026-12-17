@@ -1,0 +1,77 @@
+id = "exp-perturbation"
+title = "Heat and unitary groups of two nearby self-adjoint operators, in trace norm and operator norm"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L8"]
+source_files = ["research/annular-programs.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.ExpPerturbation"
+prover = ""
+reviewer = ""
+notes = '''The Duhamel estimate of L8 §2, stated once for two self-adjoint operators on one finite-dimensional
+space. The source splits the Duhamel integral at t/2, puts the trace on the factor with the longer time and
+the operator norm on the other. Constants are explicit. The output trace_mono replaces the source's Weyl
+interlacing: only the traces are needed. It follows from Jensen's inequality in an eigenbasis of X (Peierls),
+so no ordered eigenvalues are needed.'''
+
+[[input]]
+kind = "module"
+name = "tnorm_dual"
+ref = "trace-norm.dual"
+type = "traceNorm X = max over ‖Y‖ ≤ 1 of |Tr (Y X)|"
+
+[[input]]
+kind = "module"
+name = "tnorm_norm"
+ref = "trace-norm.norm"
+type = "traceNorm is a norm, star-invariant, ‖X‖ ≤ traceNorm X"
+
+[[input]]
+kind = "module"
+name = "tnorm_ideal"
+ref = "trace-norm.ideal"
+type = "traceNorm (A X B) ≤ ‖A‖ * traceNorm X * ‖B‖"
+
+[[input]]
+kind = "module"
+name = "tnorm_pos"
+ref = "trace-norm.pos"
+type = "0 ≤ X → traceNorm X = Tr X"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "trace_mono"
+type = '''[FiniteDimensional ℂ H] (X Y : H →L[ℂ] H) (hX : IsSelfAdjoint X) (hY : IsSelfAdjoint Y) (ε s : ℝ) (hs : 0 ≤ s)
+  (h : Y ≤ X + ε • 1) :
+  (trace (exp (-(s:ℂ) • X))).re ≤ Real.exp (s * ε) * (trace (exp (-(s:ℂ) • Y))).re'''
+statement = '''Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space, $\varepsilon\in\RR$ with $Y\le X+\varepsilon\one$, and $s\ge0$. Then $\Tr\ee^{-sX}\le\ee^{s\varepsilon}\,\Tr\ee^{-sY}$. This holds in particular when $\norm{X-Y}\le\varepsilon$.'''
+lean = ""
+
+[[output]]
+name = "heat"
+type = '''[FiniteDimensional ℂ H] (X Y : H →L[ℂ] H) (hX : IsSelfAdjoint X) (hY : IsSelfAdjoint Y) (κ ε t : ℝ)
+  (hκX : -κ • 1 ≤ X) (hκY : -κ • 1 ≤ Y) (hε : ‖X - Y‖ ≤ ε) (ht : 0 ≤ t) :
+  traceNorm (exp (-(t:ℂ) • X) - exp (-(t:ℂ) • Y)) ≤
+    t * ε * Real.exp (t * (κ + ε) / 2) * (trace (exp (-(t/2:ℂ) • Y))).re'''
+statement = '''Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space, $\kappa,\varepsilon\in\RR$ with $X\ge-\kappa\one$, $Y\ge-\kappa\one$ and $\norm{X-Y}\le\varepsilon$, and $t\ge0$. Then
+$$\tnorm{\ee^{-tX}-\ee^{-tY}}\le t\,\varepsilon\,\ee^{t(\kappa+\varepsilon)/2}\,\Tr\ee^{-tY/2}.$$'''
+lean = ""
+
+[[output]]
+name = "unitary"
+type = '''(X Y : H →L[ℂ] H) (hX : IsSelfAdjoint X) (hY : IsSelfAdjoint Y) (t : ℝ) :
+  ‖exp ((-(t:ℂ) * I) • X) - exp ((-(t:ℂ) * I) • Y)‖ ≤ |t| * ‖X - Y‖'''
+statement = '''Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space and $t\in\RR$. Then $\norm{\ee^{-\ii tX}-\ee^{-\ii tY}}\le\abs{t}\,\norm{X-Y}$.'''
+lean = ""

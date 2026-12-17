@@ -1,0 +1,33 @@
+# Clock letters, hard-core moves and sparse words of the finite selectors L7, L10, L14 and L15. Strand "carrier".
+
+[[definition]]
+id = "hardcore-move"
+term = "hard-core move"
+statement = '''Let $n\ge1$ and $k\in\NN$, and let the configurations be the sets $A\subseteq\upto{n}$ with $\card{A}=k$. A hard-core move is a pair $(A,a)$ with $a\in A$ and $a^+\notin A$, where $a^+=a+1$ for $a<n-1$ and $(n-1)^+=0$. It leads from $A$ to $A^{a}=(A\setminus\{a\})\cup\{a^+\}$. Moves are counted as pairs, so for $n=2$ two moves connect $\{0\}$ and $\{1\}$, one in each direction.'''
+lean = "CftAnyons.HardcoreMove n k, the subtype of pairs (A : Set.powersetCard (Fin n) k) × Fin n with a ∈ A ∧ finRotate a ∉ A, with its target"
+lean_status = "todo"
+uses = ["fin", "card"]
+
+[[definition]]
+id = "clock-letter"
+term = "clock letter"
+statement = '''Fix $n\ge2$ sites and a set $\mathcal Q$ of candidates. The clock letters are the marks $B^0_q,A_q,B^1_q,P_q$ and the ordinary letters $R$, $L_q$, $H_q$, $D_{q,i}$ for $1\le i\le n-2$ and $G_{q,i}$ for $1\le i\le n-1$, with $q\in\mathcal Q$. Different symbols are different letters.'''
+lean = "CftAnyons.ClockLetter"
+lean_status = "todo"
+uses = []
+
+[[definition]]
+id = "clock-word"
+term = "legal clock word"
+statement = '''The allowed ordered pairs of \dref{clock-letter} are, for $q\in\mathcal Q$: between ordinary letters $RR$, $L_qL_q$, $L_qH_q$, $H_qR$, $D_{q,i}D_{q,i+1}$, $D_{q,i}G_{q,i+1}$, and $G_{q,i}R$ for $i<n-1$; from a mark $B^0_qR$, $A_qL_q$, $A_qH_q$, $B^1_qL_q$, $P_qD_{q,1}$, $P_qG_{q,1}$; into a mark $RB^0_q$, $RA_q$, $H_qA_q$, $L_qB^1_q$, $RP_q$, $G_{q,n-1}P_q$. No other pair is allowed, in particular no two marks. A word $w=(w_0,\dots,w_{n-1})$ is legal if $w_jw_{j+1}$ is allowed for every $j<n-1$ and $w_{n-1}w_0$ is allowed. The clock moves replace one cyclically adjacent pair: $B^0_qR\to A_qH_q$, $H_qR\to L_qH_q$, $L_qB^1_q\to H_qA_q$, $B^0_qR\to P_qG_{q,1}$ and $G_{q,i}R\to D_{q,i}G_{q,i+1}$ for $i<n-1$.'''
+lean = "CftAnyons.IsClockWord (with CftAnyons.ClockLetter.Adj and CftAnyons.ClockLetter.Move)"
+lean_status = "todo"
+uses = ["clock-letter"]
+
+[[definition]]
+id = "sparse-word"
+term = "sparse word"
+statement = '''Let $n,R\ge1$, $N=nR$ and let $\mathcal V$ be a finite set of spin letters. For $0\le s<R$ and $x\colon\upto{n}\to\mathcal V$ the sparse word $e(s,x)$ is the function on $\upto{N}$ with values in $\mathcal V\sqcup\{\mathrm{blank}\}$ that has the letter $x_j$ at the position $s+jR$, $0\le j<n$, and is blank elsewhere. A sparse prefix of length $k\le N$ is the restriction of a sparse word to $\upto{k}$.'''
+lean = "CftAnyons.sparseWord (s : Fin R) (x : Fin n → V) : Fin (n * R) → Option V"
+lean_status = "todo"
+uses = ["fin"]

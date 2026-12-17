@@ -1,0 +1,41 @@
+# Mathlib results used by the strand "carrier". Each was read in the Mathlib source pinned at v4.36.0.
+
+[[truth]]
+id = "mathlib-cfc-rpow"
+statement = '''Let $a\ge0$ be an operator on a finite-dimensional complex inner product space. For real $x$ the power $a^x$ (the function $\lambda\mapsto\lambda^x$ on $[0,\infty)$ applied to $a$) satisfies $a^x\ge0$, $a^1=a$ and $a^0=\one$. If $a$ is invertible, then $a^{x+y}=a^xa^y$ for all real $x,y$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean:411, 432, 438, 457, CFC.rpow_nonneg, rpow_one, rpow_zero, rpow_add"
+quote = "lemma rpow_add {a : A} {x y : ℝ} (ha : IsUnit a) : a ^ (x + y) = a ^ x * a ^ y"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "CFC.rpow_nonneg, CFC.rpow_one, CFC.rpow_zero, CFC.rpow_add"
+
+[[truth]]
+id = "mathlib-order-spectrum"
+statement = '''Let $a$ be a self-adjoint operator on a finite-dimensional complex inner product space, with real spectrum $\sigma(a)$, and $r\in\RR$. Then $r\one\le a$ if and only if $r\le\lambda$ for all $\lambda\in\sigma(a)$, and $a\le r\one$ if and only if $\lambda\le r$ for all $\lambda\in\sigma(a)$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean:1064 and 1059, algebraMap_le_iff_le_spectrum, le_algebraMap_iff_spectrum_le"
+quote = "lemma algebraMap_le_iff_le_spectrum {r : R} {a : A} (ha : p a) : algebraMap R A r ≤ a ↔ ∀ x ∈ spectrum R a, r ≤ x"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "algebraMap_le_iff_le_spectrum, le_algebraMap_iff_spectrum_le"
+
+[[truth]]
+id = "mathlib-cfc-norm-le"
+statement = '''Let $a$ be a self-adjoint operator on a finite-dimensional complex inner product space, $f$ a real function continuous on its spectrum $\sigma(a)$ and $c\ge0$ with $\abs{f(\lambda)}\le c$ for all $\lambda\in\sigma(a)$. Then $\norm{f(a)}\le c$. The map $f\mapsto f(a)$ respects differences and constants, so for $a\ge0$ invertible and real $y$, $\abs{\lambda^y-1}\le c$ on $\sigma(a)$ implies $\norm{a^y-\one}\le c$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean:109, norm_cfc_le; Unital.lean:875 and 456, cfc_sub, cfc_const_one; Rpow/Basic.lean:417, CFC.rpow_eq_cfc_real"
+quote = "lemma norm_cfc_le {f : 𝕜 → 𝕜} {a : A} {c : ℝ} (hc : 0 ≤ c) (h : ∀ x ∈ σ 𝕜 a, ‖f x‖ ≤ c) : ‖cfc f a‖ ≤ c"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "norm_cfc_le, cfc_sub, cfc_const_one, CFC.rpow_eq_cfc_real"
+
+[[truth]]
+id = "mathlib-selfadjoint-eigenbasis"
+statement = '''Let $T$ be a self-adjoint operator on a complex inner product space $H$ of finite dimension $n$. There are an orthonormal basis $(v_i)_{i\in\upto{n}}$ of $H$ and real numbers $(\lambda_i)_{i\in\upto{n}}$ with $Tv_i=\lambda_iv_i$ for every $i$. The $\lambda_i$ can be taken in decreasing order.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/InnerProductSpace/Spectrum.lean:276, 296, 308, 318, LinearMap.IsSymmetric.eigenvalues, eigenvectorBasis, eigenvalues_antitone, apply_eigenvectorBasis"
+quote = "theorem apply_eigenvectorBasis (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) (i : Fin n) : T (hT.eigenvectorBasis hn i) = (hT.eigenvalues hn i : 𝕜) • hT.eigenvectorBasis hn i"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "LinearMap.IsSymmetric.apply_eigenvectorBasis"
