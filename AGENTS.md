@@ -87,6 +87,11 @@ they get fixed. A blocker or major sends it to round 2. Round 3 happens only whe
 blocker or major can be reduced to a nit. Otherwise the module is rejected, and the orchestrator
 restates, splits or drops it.
 
+**No second review of a reviewed Lamport proof.** If cft-anyons already has a Lamport proof with a
+signed independent review, transcribe it into our notation, set `upstream_review` in the interface to
+the path and commit of that review, and accept it. This holds only while the statement and the argument
+are unchanged. A reviewed *prose* proof does not qualify, and neither does anything in its `archive/`.
+
 ## Review of Lean
 
 Exactly one review, against `briefs/lean-reviewer.md`. The reviewer checks that the statements say

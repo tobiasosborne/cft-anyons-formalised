@@ -114,6 +114,12 @@ class Check(unittest.TestCase):
         self.write("modules/a/lamport.tex", "other proof")
         self.assertIn("changed since acceptance", self.errors())
 
+    def test_upstream_review_replaces_ours(self):
+        self.write("modules/a/module.toml", module("a", extra='upstream_review = "research/reviews/a.md @ abc"'))
+        self.write("modules/a/lamport.tex", "proof")
+        DB(self.root).accept("a")
+        self.assertEqual(self.errors(), "")
+
     def test_accepted_needs_accepted_inputs_and_blessed_truths(self):
         self.write("modules/b/module.toml", module("b", "accepted", use("module", "a.main") + use("truth", "t", "k")))
         e = self.errors()

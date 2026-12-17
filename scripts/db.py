@@ -182,7 +182,7 @@ class DB:
         if st in PROVED:
             if not (m["dir"] / "lamport.tex").exists():
                 self.err(f"{mid}: {st} without lamport.tex")
-            if not list(m["dir"].glob("review-[0-9].md")):
+            if not list(m["dir"].glob("review-[0-9].md")) and not m.get("upstream_review"):
                 self.err(f"{mid}: {st} without a review")
             if m.get("accepted_sha256") != self.digest(mid):
                 self.err(f"{mid}: changed since acceptance, run a review and `db.py accept {mid}`")
