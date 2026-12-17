@@ -74,8 +74,8 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ratio-bank-kernel](modules/ratio-bank-kernel/module.toml) | The line kernel is a Fourier integral of three compact windows | W43 | plane-waves, ratio-bank-unitary | none | open |
 | [ratio-bank-line](modules/ratio-bank-line/module.toml) | The banks at all twists integrate to one unitary on the line that maps Fermi projection to Fermi projection | W43 | bank-layout, ratio-bank-unitary | none | open |
 | [ratio-bank-decay](modules/ratio-bank-decay/module.toml) | The line kernel has stretched exponential decay, uniformly on compact ratio ranges | W43 | bank-layout, ratio-bank-kernel, ratio-bank-line | none | open |
-| [ratio-bank-phase](modules/ratio-bank-phase/module.toml) | The bank of any ratio gives the Neveu–Schwarz and Ramond seas the same phase | W42 | exterior-inner, fock-functor, fock-minors, plane-waves, ratio-bank-unitary | none | open |
 | [ratio-bank-routing](modules/ratio-bank-routing/module.toml) | The bank of any ratio routes modes near each Fermi point exactly and contracts the others | W42 | plane-waves | none | open |
+| [ratio-bank-phase](modules/ratio-bank-phase/module.toml) | The bank of any ratio gives the Neveu–Schwarz and Ramond seas the same phase | W42 | exterior-inner, fock-functor, fock-minors, plane-waves, ratio-bank-routing, ratio-bank-unitary | none | open |
 | [shift-wedge](modules/shift-wedge/module.toml) | The exterior power of the twisted shift moves ordered occupations and picks up the seam sign | W11 | plane-waves | none | accepted (Lamport review waived) |
 | [sparse-prefixes](modules/sparse-prefixes/module.toml) | Sparse words on a ring: few prefixes, and invariance under the shift | L15 | none | none | open |
 | [strip-generator-calculus](modules/strip-generator-calculus/module.toml) | The generator of a strip through bounded functions | E1 | none | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-selfadjoint-spectrum, mathlib-weierstrass | open |
@@ -156,8 +156,8 @@ graph BT
   ratio-bank-kernel["ratio-bank-kernel<br/>open"]
   ratio-bank-line["ratio-bank-line<br/>open"]
   ratio-bank-decay["ratio-bank-decay<br/>open"]
-  ratio-bank-phase["ratio-bank-phase<br/>open"]
   ratio-bank-routing["ratio-bank-routing<br/>open"]
+  ratio-bank-phase["ratio-bank-phase<br/>open"]
   shift-wedge["shift-wedge<br/>accepted"]
   sparse-prefixes["sparse-prefixes<br/>open"]
   strip-generator-calculus["strip-generator-calculus<br/>open"]
@@ -243,12 +243,13 @@ graph BT
   bank-layout --> ratio-bank-decay
   ratio-bank-kernel --> ratio-bank-decay
   ratio-bank-line --> ratio-bank-decay
+  plane-waves --> ratio-bank-routing
   exterior-inner --> ratio-bank-phase
   fock-functor --> ratio-bank-phase
   fock-minors --> ratio-bank-phase
   plane-waves --> ratio-bank-phase
+  ratio-bank-routing --> ratio-bank-phase
   ratio-bank-unitary --> ratio-bank-phase
-  plane-waves --> ratio-bank-routing
   plane-waves --> shift-wedge
   strip-generator-calculus --> strip-transfer
   strip-generator-calculus --> strip-limits
