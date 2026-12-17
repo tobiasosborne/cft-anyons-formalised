@@ -79,6 +79,10 @@ Tranche 1: R1 and R1′ (Virasoro from Ward identities and locality), R17 and R1
 R3 (range obstruction), E1 (generators from strip limits), A3 and A4 (annular certification), D1 and D2
 (concentration of raw weights). Then L60 and L65, which need no net input.
 
+From the first audit, with the next Lean task: the trivial local mode system as an `example` next to its
+definition, and the local instance `LieRing.ofAssociativeRing` in every new file about brackets of operators.
+L60 must not use `spectralSubspaceLE`, which misses the continuous spectrum.
+
 ## fusion: fusion rings, unitary fusion categories and punctured rings
 
 Goal of the strand: the categorical kinematics that the lattice models use, up to the annular
