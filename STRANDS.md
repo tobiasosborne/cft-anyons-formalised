@@ -34,8 +34,8 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | fusion: review of orthogonal-decomposition, standard-duals-exist and spherical-trace in one task | fusion: their Lean. modes: review of the four W11 and W42 drafts. fusion: Lean review of `t3/formalize-generating-site-reduction` |
-| Sol | fusion: Lamport proof of spherical-trace from its Lean proof | fusion: proofs of A1. fusion: Lean review of `t3/formalize-fusion-fpdim-results`. modes: Lean of fock-dgamma, then band-transfer. carrier: Lean of low-band-heat, then clock-words, then coherent-mark-gap. limits: Lean of the last four R1 modules, then review of R18 and A4 |
+| Opus | fusion: Lean of orthogonal-decomposition, standard-duals-exist and spherical-trace | modes: review of the four W11 and W42 drafts. fusion: review of A1, then its Lean. fusion: Lean review of `t3/formalize-generating-site-reduction`. limits: proofs of E1 |
+| Sol | fusion: proofs of A1 | modes: Lean of fock-dgamma, then band-transfer. carrier: Lean of low-band-heat, clock-words, coherent-mark-gap. fusion: Lean review of the three modules above. limits: Lean of the last four R1 modules. fusion: Lean review of `t3/formalize-fusion-fpdim-results`. limits: review of R18 and A4 |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
