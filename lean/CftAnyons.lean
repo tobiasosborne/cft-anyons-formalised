@@ -7,5 +7,6 @@ import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.Virasoro
 import CftAnyons.ForMathlib.CompleteSpace
 import CftAnyons.Results.Carrier.LowBandAngles
+import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.SpectralGap
