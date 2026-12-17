@@ -154,9 +154,7 @@ instance instSeminormedAddCommGroupComplex : SeminormedAddCommGroup (⋀[ℂ]^n 
 /-- The inner product on the exterior power `⋀[ℂ]^n E` of a finite-dimensional complex inner product
 space, with `⟪x 0 ∧ ⋯ ∧ x (n - 1), y 0 ∧ ⋯ ∧ y (n - 1)⟫ = det (⟪x i, y j⟫)`, see
 `exteriorPower.inner_ιMulti_ιMulti_complex`. `db: exterior-inner` -/
--- This is an `instance`, written as a `def` because `scripts/db.py` does not look for instances.
-@[instance_reducible, instance]
-def instInnerProductSpaceComplex : InnerProductSpace ℂ (⋀[ℂ]^n E) :=
+instance instInnerProductSpaceComplex : InnerProductSpace ℂ (⋀[ℂ]^n E) :=
   InnerProductSpace.ofCore innerProductSpaceCoreComplex.toCore
 
 /-- Exterior powers of finite-dimensional spaces are finite-dimensional, hence complete. -/
@@ -177,6 +175,21 @@ example : (instInnerProductSpaceComplex : InnerProductSpace ℂ (⋀[ℂ]^n E)).
 example : (instNormedAddCommGroupComplex : NormedAddCommGroup (⋀[ℂ]^n E)).toSeminormedAddCommGroup =
     instSeminormedAddCommGroupComplex := by
   with_reducible_and_instances rfl
+
+example :
+    letI : PreInnerProductSpace.Core ℂ (⋀[ℂ]^n E) := innerProductSpaceCoreComplex.toCore
+    InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℂ) (F := ⋀[ℂ]^n E) =
+      instSeminormedAddCommGroupComplex := rfl
+
+example : (inferInstance : Norm (⋀[ℂ]^n E)) =
+    (instSeminormedAddCommGroupComplex (E := E) (n := n)).toNorm := rfl
+
+example : (inferInstance : UniformSpace (⋀[ℂ]^n E)) =
+    (instSeminormedAddCommGroupComplex (E := E) (n := n)).toPseudoMetricSpace.toUniformSpace := rfl
+
+example : (inferInstance : TopologicalSpace (⋀[ℂ]^n E)) =
+    @UniformSpace.toTopologicalSpace (⋀[ℂ]^n E)
+      instSeminormedAddCommGroupComplex.toPseudoMetricSpace.toUniformSpace := rfl
 
 /-- The inner product of two products is the determinant of the matrix of inner products.
 `module: exterior-inner.inner_wedge` -/

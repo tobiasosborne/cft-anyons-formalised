@@ -246,9 +246,10 @@ theorem det_submatrix_fromBlocks_powersetCard (S₁ : Matrix (Fin M₁) (Fin N�
         (S₁.submatrix (ofFinEmbEquiv.symm (ofCard (s := T₁) rfl))
           (ofFinEmbEquiv.symm (ofCard (s := J₁) h.symm))).det *
         (S₂.submatrix (ofFinEmbEquiv.symm (ofCard (s := T₂) rfl))
-          (ofFinEmbEquiv.symm (ofCard (s := J₂) (Nat.add_left_cancel
-            ((congrArg (· + J₂.card) h).trans ((card_preimage_castAdd_add J).trans
-              (card_preimage_castAdd_add T).symm)))))).det
+          (ofFinEmbEquiv.symm (ofCard (s := J₂) (by
+            have hT : T₁.card + T₂.card = p := card_preimage_castAdd_add T
+            have hJ : J₁.card + J₂.card = p := card_preimage_castAdd_add J
+            omega)))).det
       else 0 := by
   intro T₁ T₂ J₁ J₂
   split_ifs with h
