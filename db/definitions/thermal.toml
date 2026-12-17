@@ -1,0 +1,83 @@
+# One heat limit and bounded probes on it (L60, L61). Strand "limits".
+# The temperature is fixed and absorbed into the units: X = e^{-βH}, and time t stands for βt of the source.
+
+[[definition]]
+id = "positive-trace"
+term = "trace of a positive operator"
+statement = '''For $X\ge0$ in $\BH{H}$ on a complex Hilbert space, $\ptr{X}\in[0,\infty]$ is the supremum of $\sum_{e\in F}\ip{e}{Xe}$ over finite orthonormal sets $F\subset H$. If $H$ is finite-dimensional it is $\Tr X$.'''
+lean = "CftAnyons.positiveTrace (X : H →L[ℂ] H) : ℝ≥0∞ := ⨆ (F : Finset H) (_ : Orthonormal ℂ ((↑) : F → H)), ∑ e ∈ F, ENNReal.ofReal (⟪e, X e⟫_ℂ).re"
+lean_status = "todo"
+uses = ["loewner-order", "trace", "positive-trace-symbol"]
+
+[[definition]]
+id = "heat-limit"
+term = "heat limit"
+statement = '''Hypothesis (1) of L60 at one temperature. A filter $l$ on an index set; for each $i$ a finite-dimensional complex inner product space $K_i$ and an injective $X_i\in\BH{K_i}$ with $0\le X_i\le\one$; complex Hilbert spaces $G$ and $\Hlim$ and an injective $X\in\BH{\Hlim}$ with $0\le X\le\one$; isometries $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$, such that $j_iX_i\adj{j_i}\to JX\adj{J}$ in operator norm, $\ptr{X}<\infty$ and $\Tr X_i\to\ptr{X}$ along $l$. Here $X_i=\ee^{-\beta H_i}$ and $X=\ee^{-\beta D}$ in the source. The range of $J$ may be a proper subspace of $G$, and no relation between the ranges of $j_i$ and $J$ is assumed.'''
+lean = "CftAnyons.HeatLimit (l : Filter ι) (K : ι → Type*) (G 𝓗 : Type*)"
+lean_status = "todo"
+uses = ["positive-trace", "isometry", "adjoint", "limit-space"]
+
+[[definition]]
+id = "energy-band"
+term = "energy band of a heat"
+statement = '''Let $X\in\BH{H}$ with $0\le X\le\one$ and $0<r\le1$, and suppose that $H$ is finite-dimensional or that $r$ is not in the spectrum of $X$. Then $\band{X}{r}$ is the value at $X$ of the function that is $1$ on $[r,1]$ and $0$ on $[0,r)$, which is continuous on the spectrum of $X$. It is a projection. For $r=\ee^{-R}$ it is the spectral projection of $\Gen{X}$ for energies at most $R$.'''
+lean = "CftAnyons.energyBand (X : H →L[ℂ] H) (r : ℝ) : H →L[ℂ] H := cfc (Set.indicator (Set.Ici r) (1 : ℝ → ℝ)) X"
+lean_status = "todo"
+uses = ["loewner-order", "projection", "energy-band-symbol"]
+
+[[definition]]
+id = "time-translate"
+term = "time translate of an operator"
+statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$, $B\in\BH{H}$ and $t\in\RR$. Then $\ttr{X}{t}{B}=\Ug{X}{t}B\,\Ug{X}{-t}$.'''
+lean = "CftAnyons.timeTranslate (X : H →L[ℂ] H) (t : ℝ) (B : H →L[ℂ] H) : H →L[ℂ] H := stripUnitary X t ∘L B ∘L stripUnitary X (-t)"
+lean_status = "todo"
+uses = ["strip-unitary", "time-translate-symbol"]
+
+[[definition]]
+id = "thermal-defect"
+term = "thermal defect of a probe"
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $X\in\BH{K}$ injective with $0\le X\le\one$, $B\in\BH{K}$ and $\delta>0$. With $B_t=\ttr{X}{t}{B}$, $\thd{X}{\delta}{B}=\frac1{2\delta}\int_{-\delta}^{\delta}\Tr\big(X\adj{(B_t-B)}(B_t-B)\big)\,dt$, a nonnegative real number.'''
+lean = "CftAnyons.thermalDefect (X : K →L[ℂ] K) (δ : ℝ) (B : K →L[ℂ] K) : ℝ := (2 * δ)⁻¹ * ∫ t in (-δ)..δ, (LinearMap.trace ℂ K (X ∘L (timeTranslate X t B - B)† ∘L (timeTranslate X t B - B))).re"
+lean_status = "todo"
+uses = ["time-translate", "trace", "thermal-defect-symbol"]
+
+[[definition]]
+id = "probe-family"
+term = "bounded family of probes"
+statement = '''For a heat limit (\dref{heat-limit}), a bounded family of probes is a choice of $B_i\in\BH{K_i}$ for every $i$ with $\sup_i\norm{B_i}<\infty$. It has weak physical limit $b\in\BH{\Hlim}$ if $\ip{J\eta}{j_iB_i\adj{j_i}J\xi}\to\ip{\eta}{b\xi}$ along $l$ for all $\xi,\eta\in\Hlim$.'''
+lean = "B : ∀ i, K i →L[ℂ] K i with ∃ M, ∀ i, ‖B i‖ ≤ M; CftAnyons.HeatLimit.HasWeakLimit (P : HeatLimit l K G 𝓗) B b"
+lean_status = "todo"
+uses = ["heat-limit", "bounded-operators"]
+
+[[definition]]
+id = "thermal-continuity"
+term = "thermally continuous family of probes"
+statement = '''A bounded family of probes $(B_i)$ on a heat limit is thermally continuous if for every $\varepsilon>0$ there is $\delta_0>0$ such that for every $\delta\in(0,\delta_0)$, eventually along $l$, $\thd{X_i}{\delta}{B_i}+\thd{X_i}{\delta}{\adj{B_i}}\le\varepsilon$. This is the test (2) of L60.'''
+lean = "CftAnyons.HeatLimit.ThermallyContinuous (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) : Prop"
+lean_status = "todo"
+uses = ["probe-family", "thermal-defect"]
+
+[[definition]]
+id = "no-energy-escape"
+term = "family of probes without escape to high energy"
+statement = '''A bounded family of probes $(B_i)$ on a heat limit does not escape to high energy if for every $r\in(0,1]$ and $\varepsilon>0$ there is $q_0\in(0,1]$ such that for every $q\in(0,q_0]$, eventually along $l$, $\norm{(\one-\band{X_i}{q})C_i\band{X_i}{r}}\le\varepsilon$ for $C_i=B_i$ and for $C_i=\adj{B_i}$. This is (4) of L60 with $r=\ee^{-\beta R}$ and $q=\ee^{-\beta M}$.'''
+lean = "CftAnyons.HeatLimit.NoEscape (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) : Prop"
+lean_status = "todo"
+uses = ["probe-family", "energy-band"]
+
+[[definition]]
+id = "full-output-convergence"
+term = "full output convergence"
+statement = '''Let a heat limit and a set $\Theta$ of parameters be given, $B_i(\theta)\in\BH{K_i}$ and $b(\theta)\in\BH{\Hlim}$ for $\theta\in\Theta$. The family $B_i$ converges to $b$ in full output, uniformly on $\Theta$, if there is $M$ with $\norm{B_i(\theta)},\norm{b(\theta)}\le M$ for all $i,\theta$, and for every $\xi\in\Hlim$ the sets $\{b(\theta)\xi\}$ and $\{\adj{b(\theta)}\xi\}$ are totally bounded, and
+$\sup_\theta\norm{j_iB_i(\theta)\adj{j_i}J\xi-Jb(\theta)\xi}\to0$ and $\sup_\theta\norm{j_i\adj{B_i(\theta)}\adj{j_i}J\xi-J\adj{b(\theta)}\xi}\to0$ along $l$. For a single family of probes, $\Theta$ is a point; this is (5) of L60.'''
+lean = "CftAnyons.HeatLimit.FullOutput (P : HeatLimit l K G 𝓗) (B : Θ → ∀ i, K i →L[ℂ] K i) (b : Θ → 𝓗 →L[ℂ] 𝓗) : Prop"
+lean_status = "todo"
+uses = ["probe-family"]
+
+[[definition]]
+id = "smeared-probe"
+term = "time-smeared product of probes"
+statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$ on a Hilbert space, $m\ge1$, $B^1,\dots,B^m\in\BH{H}$ and $g\in L^1(\RR^m)$. The smeared product is the bounded operator $W$ with $W\xi=\int_{\RR^m}g(t)\,\ttr{X}{t_1}{B^1}\cdots\ttr{X}{t_m}{B^m}\xi\,dt$ for $\xi\in H$, so $\norm{W}\le\norm{g}_1\prod_k\norm{B^k}$. For $m=1$ it is the time smearing $B(g)$ of $B=B^1$.'''
+lean = "CftAnyons.smearedProduct (X : H →L[ℂ] H) (B : Fin m → H →L[ℂ] H) (g : (Fin m → ℝ) → ℂ) : H →L[ℂ] H"
+lean_status = "todo"
+uses = ["time-translate"]

@@ -1,0 +1,70 @@
+id = "heat-bands"
+title = "Low energy bands converge in norm and carry all but a small part of the heat"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.HeatBands"
+prover = ""
+reviewer = ""
+notes = '''The regular thresholds and the trace tail of thermal-probes.md §2. The finite trace of X leaves finitely many spectral points above each r > 0, so regular r exist
+in every interval. At such r the projection is a continuous function of the heat for X and, eventually, for X_i.
+REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
+norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
+Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[input]]
+kind = "module"
+name = "functions"
+ref = "heat-functions.functions"
+type = "j g(X_i) j* → J g(X) J* in norm, g(0) = 0"
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "positive-trace-basis.basis"
+type = "tr⁺ X = Σ ⟨b_n, X b_n⟩"
+
+[[input]]
+kind = "module"
+name = "few_large"
+ref = "positive-trace-basis.few_large"
+type = "dimension bound r·dim V ≤ tr⁺ X"
+
+[[output]]
+name = "regular"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hT : positiveTrace X ≠ ⊤) (r : ℝ) (hr : 0 < r) : (spectrum ℝ X ∩ Set.Ici r).Finite ∧ (r ∉ spectrum ℝ X → FiniteDimensional ℂ (LinearMap.range (energyBand X r)))'''
+statement = '''Let $0\le X\le\one$ on a Hilbert space with $\ptr{X}<\infty$ and $r>0$. The spectrum of $X$ has finitely many points in $[r,1]$, and if $r$ is not one of them then $\band{X}{r}$ has finite rank.'''
+lean = "CftAnyons.finite_spectrum_of_positiveTrace"
+
+[[output]]
+name = "bands"
+type = '''(P : HeatLimit l K G 𝓗) (r : ℝ) (hr : 0 < r) (hr1 : r ≤ 1) (hreg : r ∉ spectrum ℝ X) : Tendsto (fun i ↦ j i ∘L energyBand (X i) r ∘L (j i)†) l (𝓝 (J ∘L energyBand X r ∘L J†)) ∧ ∀ᶠ i in l, finrank (range (energyBand (X i) r)) = finrank (range (energyBand X r))'''
+statement = '''For a heat limit and $r\in(0,1]$ outside the spectrum of $X$: $j_i\band{X_i}{r}\adj{j_i}\to J\band{X}{r}\adj{J}$ in operator norm, and eventually the two projections have the same finite rank.'''
+lean = "CftAnyons.HeatLimit.tendsto_energyBand"
+
+[[output]]
+name = "tail"
+type = '''(P : HeatLimit l K G 𝓗) (ε : ℝ) (hε : 0 < ε) : ∃ r₀ ∈ Set.Ioc (0:ℝ) 1, ∀ r ∈ Set.Ioc 0 r₀, ∀ᶠ i in l, (LinearMap.trace ℂ (K i) (X i ∘L (1 - energyBand (X i) r))).re ≤ ε'''
+statement = '''For a heat limit and $\varepsilon>0$ there is $r_0\in(0,1]$ such that for every $r\in(0,r_0]$, eventually $\Tr\big(X_i(\one-\band{X_i}{r})\big)\le\varepsilon$.'''
+lean = "CftAnyons.HeatLimit.trace_tail"

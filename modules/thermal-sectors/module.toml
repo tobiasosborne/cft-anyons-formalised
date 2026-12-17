@@ -1,0 +1,66 @@
+id = "thermal-sectors"
+title = "Probes between two labels are probes on the direct sum"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.ThermalSectors"
+prover = ""
+reviewer = ""
+notes = '''The source allows finitely many labels s with their own spaces and heats, and probes from one label to another. The direct sum of two heat limits along the same filter is a heat limit,
+and a probe B from s to r becomes the block operator with B in one corner. Its defect is the defect of B weighted with the input heat, and that of its adjoint is weighted with the output heat, as in (2).
+Finitely many labels follow by iteration.
+REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
+norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
+Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "thermal-defect"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "definition"
+ref = "positive-trace"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "positive-trace-basis.basis"
+type = "tr⁺ X = Σ ⟨b_n, X b_n⟩"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "uniqueness and unitarity of U_t"
+
+[[output]]
+name = "sum"
+type = '''(P : HeatLimit l K G 𝓗) (P' : HeatLimit l K' G' 𝓗') : HeatLimit l (fun i ↦ WithLp 2 (K i × K' i)) (WithLp 2 (G × G')) (WithLp 2 (𝓗 × 𝓗')), with blockwise X, j, J'''
+statement = '''For two heat limits along the same filter $l$, with data $(K_i,X_i,j_i,G,\Hlim,X,J)$ and $(K_i',X_i',j_i',G',\Hlim',X',J')$, the Hilbert direct sums $K_i\oplus K_i'$, $G\oplus G'$, $\Hlim\oplus\Hlim'$ with the operators $X_i\oplus X_i'$, $X\oplus X'$, $j_i\oplus j_i'$ and $J\oplus J'$ form a heat limit.'''
+lean = "CftAnyons.HeatLimit.prod"
+
+[[output]]
+name = "block"
+type = '''(X : K →L[ℂ] K) (X' : K' →L[ℂ] K') (injective, between 0 and 1) (B : K →L[ℂ] K') (B̃ := the block operator (x, y) ↦ (0, B x)) (δ) (hδ : 0 < δ) : thermalDefect (X ⊕ X') δ B̃ = (2δ)⁻¹ ∫_{-δ}^{δ} Tr (X (B_t - B)† (B_t - B)) ∧ thermalDefect (X ⊕ X') δ B̃† = (2δ)⁻¹ ∫_{-δ}^{δ} Tr (X' (B_t - B) (B_t - B)†) with B_t = U'_t B U_{-t} ∧ ‖(1 - energyBand (X ⊕ X') q) B̃ energyBand (X ⊕ X') r‖ = ‖(1 - energyBand X' q) B energyBand X r‖'''
+statement = '''Let $K,K'$ be finite-dimensional, $X\in\BH{K}$, $X'\in\BH{K'}$ injective with $0\le X,X'\le\one$, $B\colon K\to K'$ linear and $\tilde B(x,y)=(0,Bx)$ on $K\oplus K'$. Put $B_t=\Ug{X'}{t}B\,\Ug{X}{-t}$. For $\delta>0$, $\thd{X\oplus X'}{\delta}{\tilde B}=\frac1{2\delta}\int_{-\delta}^\delta\Tr\big(X\adj{(B_t-B)}(B_t-B)\big)\,dt$ and $\thd{X\oplus X'}{\delta}{\adj{\tilde B}}=\frac1{2\delta}\int_{-\delta}^\delta\Tr\big(X'(B_t-B)\adj{(B_t-B)}\big)\,dt$. For $q,r\in(0,1]$, $\norm{(\one-\band{X\oplus X'}{q})\tilde B\band{X\oplus X'}{r}}=\norm{(\one-\band{X'}{q})B\band{X}{r}}$.'''
+lean = "CftAnyons.thermalDefect_block"

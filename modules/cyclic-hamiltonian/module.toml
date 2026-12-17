@@ -1,0 +1,80 @@
+id = "cyclic-hamiltonian"
+title = "A sum of rotated terms: rotation, momenta and the heat semigroup"
+kind = "proposition"
+strand = "fusion"
+status = "open"
+rows = ["A2"]
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.CyclicHamiltonian"
+prover = ""
+reviewer = ""
+notes = '''A2 items 2 to 4 as statements on a finite-dimensional complex Hilbert space $H$, with no category (annulus-lattice.md, Step 5). The
+hypotheses are supplied by lattice-annulus.setting. $H$ may be zero. The generator is any self-adjoint $D$ commuting with $U$. A2 is the
+case $D=c\,(\sum_jb_j-E)$ with real $c>0$ and $E$, where no positivity of $D$ is assumed. In norm the least spectral value exists only for
+$H\ne0$, and this is its hypothesis. $t$ may be negative in semigroup. The source's $\omega_z$ is $\ee^{2\pi\ii s_0}$.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "momentum-projection"
+
+[[output]]
+name = "hamiltonian"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : H →L[ℂ] H) (M : ℕ) [NeZero M] (b : ZMod M → H →L[ℂ] H) :
+  U ∈ unitary (H →L[ℂ] H) → (∀ j, IsSelfAdjoint (b j)) → (∀ j, b (j + 1) * U = U * b j) →
+  IsSelfAdjoint (∑ j, b j) ∧ Commute (∑ j, b j) U'''
+statement = '''Let $U$ be unitary, $M\ge1$ and $b_j$, $j\in\Zmod{M}$, self-adjoint with $b_{j+1}U=Ub_j$. Then $\sum_jb_j$ is
+self-adjoint and commutes with $U$.'''
+lean = "CftAnyons.isSelfAdjoint_sum_and_commute"
+
+[[output]]
+name = "momenta"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : H →L[ℂ] H) (M : ℕ) (s₀ : ℝ) : 0 < M → U ∈ unitary (H →L[ℂ] H) → U ^ M = Complex.exp (2 * Real.pi * Complex.I * s₀) • 1 →
+  (∀ m : ℤ, IsStarProjection (momentumProj U M (s₀ + m)) ∧ momentumProj U M (s₀ + m + M) = momentumProj U M (s₀ + m) ∧
+    U * momentumProj U M (s₀ + m) = Complex.exp (2 * Real.pi * Complex.I * (s₀ + m) / M) • momentumProj U M (s₀ + m)) ∧
+  (∀ m m' : ℤ, ¬ (M : ℤ) ∣ m - m' → momentumProj U M (s₀ + m) * momentumProj U M (s₀ + m') = 0) ∧
+  (∀ m : ℤ, ∑ r ∈ Finset.range M, momentumProj U M (s₀ + m + r) = 1) ∧
+  ∀ T : H →L[ℂ] H, Commute T U → ∀ s, Commute T (momentumProj U M s)'''
+statement = '''Let $U$ be unitary, $M\ge1$, $s_0\in\RR$ and $U^M=\ee^{2\pi\ii s_0}\one$. For $s\in s_0+\ZZ$ the operators $\Pi_s$ are
+orthogonal projections, depend only on $s$ modulo $M$, satisfy $U\Pi_s=\ee^{2\pi\ii s/M}\Pi_s$, and $\Pi_s\Pi_{s'}=0$ when $s-s'$ is not a
+multiple of $M$. Over $M$ consecutive values of $s$ they sum to $\one$. They commute with every operator that commutes with $U$.'''
+lean = "CftAnyons.momentumProj_spec"
+
+[[output]]
+name = "semigroup"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) : IsSelfAdjoint D → Commute D (U : H →L[ℂ] H) →
+  let A : ℝ → ℤ → H →L[ℂ] H := fun t l ↦ exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H)
+  A 0 0 = 1 ∧ (∀ t t' l l', A t l * A t' l' = A (t + t') (l + l')) ∧ (∀ t l, star (A t l) = A t (-l)) ∧
+  (∀ t l, star (A t l) * A t l = A (2 * t) 0) ∧ ∀ t, (A t 0).IsPositive'''
+statement = '''Let $U$ be unitary and $D$ self-adjoint with $DU=UD$. Put $A(t,l)=\ee^{-tD}U^l$ for $t\in\RR$, $l\in\ZZ$. Then
+$A(0,0)=\one$, $A(t,l)A(t',l')=A(t+t',l+l')$, $\adj{A(t,l)}=A(t,-l)$, $\adj{A(t,l)}A(t,l)=A(2t,0)$, and $A(t,0)\ge0$.'''
+lean = "CftAnyons.heat_rotation_semigroup"
+
+[[output]]
+name = "norm"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : unitary (H →L[ℂ] H)) (D : H →L[ℂ] H) : IsSelfAdjoint D →
+  ∀ m : ℝ, IsLeast (spectrum ℝ D) m → ∀ t ≥ (0 : ℝ), ∀ l : ℤ,
+  ‖exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H)‖ = Real.exp (-t * m)'''
+statement = '''Let $U$ be unitary, $D$ self-adjoint with least spectral value $m$, $t\ge0$ and $l\in\ZZ$. Then
+$\norm{\ee^{-tD}U^l}=\ee^{-tm}$.'''
+lean = "CftAnyons.norm_heat_rotation"
+
+[[output]]
+name = "sectors"
+type = '''[FiniteDimensional ℂ H] [CompleteSpace H] (U : unitary (H →L[ℂ] H)) (M : ℕ) (s₀ : ℝ) : 0 < M → (U : H →L[ℂ] H) ^ M = Complex.exp (2 * Real.pi * Complex.I * s₀) • 1 →
+  ∀ (D : H →L[ℂ] H) (t : ℝ) (l : ℤ),
+  exp ((-t : ℂ) • D) * ((U ^ (l + M) : unitary (H →L[ℂ] H)) : H →L[ℂ] H) =
+    Complex.exp (2 * Real.pi * Complex.I * s₀) • (exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H)) ∧
+  ∀ m : ℤ, exp ((-t : ℂ) • D) * ((U ^ l : unitary (H →L[ℂ] H)) : H →L[ℂ] H) * momentumProj U M (s₀ + m) =
+    Complex.exp (2 * Real.pi * Complex.I * (s₀ + m) * l / M) • (exp ((-t : ℂ) • D) * momentumProj U M (s₀ + m))'''
+statement = '''Let $U$ be unitary, $M\ge1$ and $U^M=\ee^{2\pi\ii s_0}\one$. For every operator $D$, $t\in\RR$ and $l\in\ZZ$,
+$\ee^{-tD}U^{l+M}=\ee^{2\pi\ii s_0}\,\ee^{-tD}U^l$, and $\ee^{-tD}U^l\Pi_s=\ee^{2\pi\ii sl/M}\,\ee^{-tD}\Pi_s$ for $s\in s_0+\ZZ$.'''
+lean = "CftAnyons.heat_rotation_sectors"

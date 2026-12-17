@@ -1,0 +1,63 @@
+id = "smeared-products"
+title = "Products of probes converge as distributions of their independent times"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.SmearedProducts"
+prover = ""
+reviewer = ""
+notes = '''thermal-probes.md §3, second paragraph: arbitrary kernels in L¹(ℝ^m), uniformly on compact sets of kernels, and the heat traces. Density: a compactly supported continuous kernel is a uniform limit of finite sums of
+indicators of boxes. The kernel may not depend on the stage.
+REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
+norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
+Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+
+[[input]]
+kind = "definition"
+ref = "smeared-probe"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "truth"
+name = "compact_support"
+ref = "mathlib-l1-compact-support"
+
+[[input]]
+kind = "module"
+name = "convergence"
+ref = "smeared-probe.convergence"
+type = "one smeared probe converges in full output"
+
+[[input]]
+kind = "module"
+name = "product"
+ref = "output-words.product"
+type = "products"
+
+[[input]]
+kind = "module"
+name = "trace_limit"
+ref = "heat-trace.limit"
+type = "heat traces converge"
+
+[[output]]
+name = "convergence"
+type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (m : ℕ) (hm : 0 < m) (B : Fin m → ∀ i, K i →L[ℂ] K i) (hB : ∀ k, ∃ M, ∀ i, ‖B k i‖ ≤ M) (b : Fin m → 𝓗 →L[ℂ] 𝓗) (hw : ∀ k, P.HasWeakLimit (B k) (b k)) (𝒦 : Set (Lp ℂ 1 volume)) (h𝒦 : IsCompact 𝒦) : P.FullOutput (Θ := 𝒦) (fun g i ↦ smearedProduct (X i) (B · i) g) (fun g ↦ smearedProduct X b g)'''
+statement = '''Let $(B^1_i),\dots,(B^m_i)$, $m\ge1$, be bounded families of probes on a heat limit along a nontrivial filter, with weak physical limits $b^1,\dots,b^m$. For every $g\in L^1(\RR^m)$ the smeared products (\dref{smeared-probe}) of the $B^k_i$ converge in full output to the smeared product of the $b^k$, uniformly for $g$ in a norm-compact subset of $L^1(\RR^m)$.'''
+lean = "CftAnyons.HeatLimit.fullOutput_smearedProduct"
+
+[[output]]
+name = "trace"
+type = '''(same) (β : HilbertBasis κ ℂ 𝓗) (g) (hg : Integrable g) : Tendsto (fun i ↦ LinearMap.trace ℂ (K i) (X i ∘L smearedProduct (X i) (B · i) g)) l (𝓝 (∑' n, ⟪β n, (X ∘L smearedProduct X b g) (β n)⟫_ℂ))'''
+statement = '''Under the same hypotheses let $W_i$ and $w$ be the smeared products for $g\in L^1(\RR^m)$ and $(\beta_n)$ an orthonormal basis of $\Hlim$. Then $\Tr(X_iW_i)\to\sum_n\ip{\beta_n}{Xw\beta_n}$.'''
+lean = "CftAnyons.HeatLimit.tendsto_trace_smearedProduct"
