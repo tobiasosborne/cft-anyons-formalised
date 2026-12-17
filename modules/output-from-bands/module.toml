@@ -1,0 +1,63 @@
+id = "output-from-bands"
+title = "No escape to high energy gives full output convergence"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.OutputFromBands"
+prover = ""
+reviewer = ""
+notes = '''(3) and (4) ⇒ (5), and (5) ⇔ (3) with the two square limits, from thermal-probes.md §2.'''
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "no-energy-escape"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "module"
+name = "bands"
+ref = "heat-bands.bands"
+type = "bands converge in norm at regular r, finite rank"
+
+[[input]]
+kind = "module"
+name = "regular"
+ref = "heat-bands.regular"
+type = "regular thresholds exist in every interval"
+
+[[input]]
+kind = "module"
+name = "identity"
+ref = "heat-functions.identity"
+type = "j j* Jξ → Jξ"
+
+[[output]]
+name = "escape"
+type = '''(P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b : 𝓗 →L[ℂ] 𝓗) (hw : P.HasWeakLimit B b) (hE : P.NoEscape B) : P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b)'''
+statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along a nontrivial filter, with weak physical limit $b$, that does not escape to high energy. Then it converges to $b$ in full output.'''
+lean = "CftAnyons.HeatLimit.fullOutput_of_noEscape"
+
+[[output]]
+name = "squares"
+type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b) : P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b) ↔ P.HasWeakLimit B b ∧ P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b) ∧ P.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†)'''
+statement = '''A bounded family of probes $(B_i)$ on a heat limit along a nontrivial filter converges to $b$ in full output if and only if $B_i$, $\adj{B_i}B_i$ and $B_i\adj{B_i}$ have the weak physical limits $b$, $\adj{b}b$ and $b\adj{b}$.'''
+lean = "CftAnyons.HeatLimit.fullOutput_iff_squares"

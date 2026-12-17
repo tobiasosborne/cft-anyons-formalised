@@ -1,0 +1,45 @@
+id = "commutator-criterion"
+title = "A symmetric operator with a first-order commutator bound is essentially self-adjoint"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["E1"]
+source_files = ["research/energy.md", "research/reviews/energy.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.ForMathlib.CommutatorCriterion"
+prover = ""
+reviewer = ""
+notes = '''The abstract statement of Step 6 of E1 (energy.md §3), a regularisation argument of Nelson type, proved in
+the source without literature. P ≥ 1 enters only through its inverse Q: Q is bounded, self-adjoint, injective,
+0 ≤ Q ≤ 1, Dom P = ran Q and P Q v = v. The subspace E need only be a core for P that is invariant under P and
+under (1 + δP)^{-1}. Besides E1 and E2 this serves R8 to R13. Essentially self-adjoint means that the
+closure, equivalently the double adjoint, equals the adjoint.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[output]]
+name = "essentially_selfadjoint"
+type = '''{H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (Q : H →L[ℂ] H) (h0 : 0 ≤ Q) (h1 : Q ≤ 1) (hinj : Function.Injective Q)
+  (B : H →ₗ.[ℂ] H) (hcore : ∀ y, ∀ ε > 0, ∃ x, Q x ∈ B.domain ∧ ‖x - y‖ < ε) (hQ : B.domain ≤ LinearMap.range Q) (hP : ∀ x, Q x ∈ B.domain → x ∈ B.domain)
+  (hres : ∀ δ > 0, ∀ x ∈ B.domain, (Ring.inverse (Q + δ • 1) * Q) x ∈ B.domain)
+  (hsymm : ∀ x y : B.domain, ⟪B x, (y : H)⟫_ℂ = ⟪(x : H), B y⟫_ℂ) (hBP : ∀ x : B.domain, B x ∈ LinearMap.range Q)
+  (C : ℝ) (hC : ∀ x (hx : Q x ∈ B.domain) (v : H), Q v = B ⟨Q x, hx⟩ → ‖B ⟨Q x, hx⟩‖ + ‖v - B ⟨x, hP x hx⟩‖ ≤ C * ‖x‖) :
+  IsSelfAdjoint B.closure ∧ LinearMap.range Q ≤ B.closure.domain ∧ ∀ x (hx : Q x ∈ B.closure.domain), ‖B.closure ⟨Q x, hx⟩‖ ≤ C * ‖x‖'''
+statement = '''Let $Q$ be a bounded injective operator with $0\le Q\le\one$ on a complex Hilbert space $H$, and $P=Q^{-1}$ with domain $\ran{Q}$. Let $E\subset\ran{Q}$ be a subspace with $PE\subset E$ and $(\one+\delta P)^{-1}E\subset E$ for all $\delta>0$ that is dense in $\ran{Q}$ for the norm $\norm{Px}$. Let $B\colon E\to H$ be linear and symmetric with $BE\subset\ran{Q}$ and $\norm{Bx}+\norm{PBx-BPx}\le C\norm{Px}$ for $x\in E$. Then the closure of $B$ is self-adjoint, its domain contains $\ran{Q}$, and $\norm{\overline Bx}\le C\norm{Px}$ for $x\in\ran{Q}$.'''
+lean = "CftAnyons.LinearPMap.isSelfAdjoint_closure_of_commutator_bound"

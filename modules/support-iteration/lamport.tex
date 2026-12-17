@@ -1,0 +1,133 @@
+\modulehead{support-iteration}{Supports of powers of a site with a vacancy grow until they fill a fusion subset}
+\begin{statement}
+Let $R$ be a fusion ring as in \dref{fusion-ring} and let $Y\in R$
+be nonnegative with $\coef{Y}{\funit}\ge1$. Let
+$\Sigma_n=\Supp{Y^n}$ for $n\ge0$ and $r=\card{\Irr}$.
+\par\texttt{step}. For every $n\ge0$,
+$\Sigma_{n+1}=\{w\in\Irr:\fus{a}{c}{w}>0
+\text{ for some }a\in\Sigma_n,\ c\in\Sigma_1\}$
+and $\Sigma_n\subseteq\Sigma_{n+1}$.
+\par\texttt{stable}. For every $n\ge0$, if $\Sigma_{n+1}=\Sigma_n$
+then $\Sigma_m=\Sigma_n$ for every $m\ge n$.
+\par\texttt{bound}. If $\Sigma_n=\Irr$ for some $n\ge0$, then
+$\Sigma_{\max(1,r-1)}=\Irr$.
+\par\texttt{closure}. If $d$ is a Frobenius--Perron dimension, then
+$\Sigma_\infty=\bigcup_{n\ge0}\Sigma_n$ is a fusion subset.
+\par\texttt{generates\_iff}. If $d$ is a Frobenius--Perron dimension,
+then $\Sigma_n=\Irr$ for some $n\ge0$ if and only if $\Supp{Y}$
+generates.
+\end{statement}
+\begin{proof}
+\step{1}{1} For all nonnegative $X,Z\in R$, $XZ$ is nonnegative and,
+for every $w\in\Irr$, $w\in\Supp{XZ}$ if and only if some
+$a\in\Supp{X}$ and $c\in\Supp{Z}$ satisfy $\fus{a}{c}{w}>0$.
+\pf Expand $X,Z$ in the basis of \dref{fusion-ring}, distribute,
+and take the coefficient from \dref{fusion-coefficient}:
+\[
+  \coef{XZ}{w}=\sum_{a,c\in\Irr}
+       \coef{X}{a}\coef{Z}{c}\fus{a}{c}{w}.
+\]
+All terms are nonnegative by \dref{nonnegative-element} and
+\dref{fusion-coefficient}. The sum is nonzero exactly when a term
+has all three factors positive, which gives the claim by
+\dref{fusion-support}.
+
+\step{1}{2} $\Sigma_0=\{\funit\}$, and for every $n\ge0$,
+$\Sigma_{n+1}=\{w\in\Irr:\fus{a}{c}{w}>0
+\text{ for some }a\in\Sigma_n,\ c\in\Sigma_1\}$ with
+$\Sigma_n\subseteq\Sigma_{n+1}$.
+\pf The equality $Y^0=1=\bas{\funit}$ gives the base support by
+\dref{fusion-ring} and \dref{fusion-support}. All powers are
+nonnegative by induction with $\langle1\rangle1$ applied to
+$Y^nY$. The support formula in $\langle1\rangle1$ now applies to
+that product at every $n\ge0$. For $w\in\Sigma_n$, the witnesses
+$a=w$ and $c=\funit$ work since $\coef{Y}{\funit}\ge1$ and
+$\bas{w}\bas{\funit}=\bas{w}$.
+
+\step{1}{3} For every $n\ge0$, if $\Sigma_{n+1}=\Sigma_n$, then
+$\Sigma_{n+k}=\Sigma_n$ for every $k\ge0$.
+\pf Induct on $k$, starting at $k=0$. If $\Sigma_{n+k}=\Sigma_n$,
+the recurrence of $\langle1\rangle2$ gives the same right side at
+$n+k$ and at $n$. Thus $\Sigma_{n+k+1}=\Sigma_{n+1}=\Sigma_n$.
+
+\step{1}{4} If some $\Sigma_n$ equals $\Irr$, then
+$\Sigma_{\max(1,r-1)}=\Irr$.
+\pf By $\langle1\rangle2$, $\Sigma_0$ is a singleton. For $r=1$ it
+is all of $\Irr$, and the inclusion in $\langle1\rangle2$ gives
+$\Sigma_1=\Irr$. For $r\ge2$, let $b$ be the first full index,
+found by scanning from $0$ to the given $n$. For every $j<b$,
+$\Sigma_j\subseteq\Sigma_{j+1}$ by $\langle1\rangle2$, and equality
+would give $\Sigma_b=\Sigma_j$ by $\langle1\rangle3$, contradicting
+the choice of $b$. Each strict inclusion adds at least one label, so
+induction from $\card{\Sigma_0}=1$ gives $r=\card{\Sigma_b}\ge1+b$.
+Iterate the inclusion of $\langle1\rangle2$ up to $r-1$.
+
+\step{1}{5} If $d$ is a Frobenius--Perron dimension, then
+$S=\Sigma_\infty$ is a fusion subset.
+\step{2}{1} $\funit\in S$ and for all $a,c\in S$,
+$\Supp{\bas{a}\bas{c}}\subseteq S$.
+\pf The unit is in $\Sigma_0$ by $\langle1\rangle2$. For $a,c\in S$,
+choose $p,q\ge0$ with $a\in\Sigma_p$ and $c\in\Sigma_q$.
+By \dref{fusion-coefficient} and \dref{fusion-support}, each label
+in $\Supp{\bas{a}\bas{c}}$ has $\fus{a}{c}{w}>0$ and therefore
+belongs to $\Supp{Y^pY^q}=\Sigma_{p+q}$ by $\langle1\rangle1$
+and the nonnegativity of the powers from $\langle1\rangle2$.
+
+\step{2}{2} For every $s\in S$,
+\[
+  \sum_{b\in S}\sum_{a\in\Irr\setminus S}\fus{s}{a}{b}d_ad_b=0.
+\]
+\pf For every $a\in S$, apply $d$ to $\bas{s}\bas{a}$ using
+\dref{fp-dimension} and \dref{fusion-coefficient}. By
+$\langle2\rangle1$, this gives
+$d_s d_a=\sum_{b\in S}\fus{s}{a}{b}d_b$.
+For every $b\in S$, apply $d$ to $\bas{\dual{s}}\bas{b}$.
+By \mref{fusion-ring-duality.frobenius_left} and
+\mref{fpdim-unique.dual}, this gives
+$d_s d_b=\sum_{a\in\Irr}\fus{s}{a}{b}d_a$.
+Weight the first family by $d_a$ and sum over $a\in S$. Weight the
+second by $d_b$ and sum over $b\in S$. Both left sides are
+$d_s\sum_{a\in S}d_a^2$. Subtract the first right side from the second,
+reordering the finite sums and separating $a\in S$ from $a\notin S$.
+
+\step{2}{3} For every $s\in S$, $\dual{s}\in S$.
+\pf If $\dual{s}\notin S$, the sum of $\langle2\rangle2$ includes
+$b=\funit$, $a=\dual{s}$ by $\langle2\rangle1$. Its coefficient
+$\fus{s}{\dual{s}}{\funit}=1$ by \dref{fusion-ring}, and
+$d_{\dual{s}}d_{\funit}>0$ by \dref{fp-dimension}. The other terms
+are nonnegative by \dref{fusion-coefficient} and
+\dref{fp-dimension}, contradicting the zero sum.
+
+\qedstep{2}
+\pf Apply \dref{fusion-subset} to $\langle2\rangle1$ and
+$\langle2\rangle3$.
+
+\step{1}{6} If $d$ is a Frobenius--Perron dimension, then
+$\Sigma_n=\Irr$ for some $n\ge0$ if and only if $\Supp{Y}$ generates.
+\step{2}{1} Every fusion subset containing $\Supp{Y}$ contains
+$\Sigma_n$ for all $n\ge0$.
+\pf Let $T$ be such a subset. Its unit condition and
+$\langle1\rangle2$ give $\Sigma_0\subseteq T$. If $\Sigma_n\subseteq T$,
+the recurrence in $\langle1\rangle2$ expresses every member of
+$\Sigma_{n+1}$ as a label in $\Supp{\bas{a}\bas{c}}$ for
+$a\in\Sigma_n$ and $c\in\Sigma_1$, both in $T$. Product closure
+from \dref{fusion-subset} gives $\Sigma_{n+1}\subseteq T$.
+
+\step{2}{2} If $\Supp{Y}$ generates, then $\Sigma_m=\Irr$ for
+some $m\ge0$.
+\pf Since $\Sigma_\infty$ is a fusion subset by $\langle1\rangle5$
+and contains $\Sigma_1$, \dref{generating-set} gives
+$\Sigma_\infty=\Irr$. For each $w\in\Irr$ choose $n_w$ with
+$w\in\Sigma_{n_w}$. Let $m$ be the maximum of the chosen indices,
+obtained by taking successive maxima over the finite nonempty
+label set of \dref{fusion-ring}. By iterating $\langle1\rangle2$,
+every such $w$ belongs to $\Sigma_m$.
+
+\qedstep{2}
+\pf If some $\Sigma_n$ is full, $\langle2\rangle1$ and
+\dref{generating-set} give generation. The converse is
+$\langle2\rangle2$.
+
+\qedstep{1}
+\pf The five outputs are $\langle1\rangle2$ through $\langle1\rangle6$.
+\end{proof}

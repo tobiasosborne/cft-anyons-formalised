@@ -10,6 +10,7 @@ abbrev projectLeanOptions : Array LeanOption := #[
   ⟨`relaxedAutoImplicit, false⟩,
   ⟨`maxSynthPendingDepth, .ofNat 3⟩,
   ⟨`weak.linter.mathlibStandardSet, true⟩,
+  ⟨`weak.linter.style.header.license, "Released under AGPL 3.0 license as described in the file LICENSE."⟩,
   ⟨`weak.linter.unreachableTactic, false⟩,
   ⟨`weak.linter.unnecessarySeqFocus, false⟩
 ]

@@ -1,0 +1,65 @@
+\modulehead{lift-forms}{Operators converging on lifts converge as forms, with adjoints and products of two}
+\begin{statement}
+Let $(\Hst i,\Emb i)$ be a stage embedding along a filter $l$ with limit space $\Hlim$ (\dref{stage-embedding}) and
+let $\lift i\colon\Dlim\to\Hst i$ be lifts of a dense domain $\Dlim\subset\Hlim$ (\dref{domain-lifts}). Here
+$\Cmp i=\adj{\Emb i}$. All limits are along $l$.
+
+\textbf{norm.} For $\xi\in\Dlim$, $\norm{\lift i\xi}\to\norm\xi$. In particular, $\norm{\lift i\xi}\le\norm\xi+1$
+for all large $i$.
+
+\textbf{adjoint\_lift.} For $\eta\in\Dlim$, $\norm{\adj{\Emb i}\eta-\lift i\eta}\to0$.
+
+\textbf{inner.} Let $A_i\in\BH{\Hst i}$ and let $A_0\colon\Dlim\to\Hlim$ be linear with
+$\Emb iA_i\lift i\xi\to A_0\xi$ for all $\xi\in\Dlim$. Then
+$\ip{\lift i\eta}{A_i\lift i\xi}\to\ip\eta{A_0\xi}$ for all $\eta,\xi\in\Dlim$.
+
+For the last two outputs the spaces $\Hst i$ are complete, so that adjoints in $\BH{\Hst i}$ exist.
+
+\textbf{adjoint.} Assume that $l$ is nontrivial. Under the hypotheses of \textbf{inner}, let also
+$A_1\colon\Dlim\to\Hlim$ be linear with $\Emb i\adj{A_i}\lift i\xi\to A_1\xi$ for all $\xi\in\Dlim$. Then
+$\ip{A_1\eta}\xi=\ip\eta{A_0\xi}$ for all $\eta,\xi\in\Dlim$.
+
+\textbf{product.} Let $A_i,B_i\in\BH{\Hst i}$ and $A_1,B_0\colon\Dlim\to\Hlim$ be linear with
+$\Emb i\adj{A_i}\lift i\eta\to A_1\eta$ and $\Emb iB_i\lift i\xi\to B_0\xi$ for all $\eta,\xi\in\Dlim$. Then
+$\ip{\lift i\eta}{A_iB_i\lift i\xi}\to\ip{A_1\eta}{B_0\xi}$ for all $\eta,\xi\in\Dlim$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Output \textbf{adjoint\_lift}.
+\pf $\norm{\lift i\eta-\Cmp i\eta}\to0$ by \dref{domain-lifts}, and $\Cmp i=\adj{\Emb i}$ by
+\dref{stage-embedding}.
+
+\step{1}{2} Output \textbf{norm}.
+\pf $\abs{\norm{\lift i\xi}-\norm{\Cmp i\xi}}\le\norm{\lift i\xi-\Cmp i\xi}\to0$ by \dref{domain-lifts}, and
+$\norm{\Cmp i\xi}\to\norm\xi$ because a stage embedding is a stage comparison (\dref{stage-embedding}). The
+second claim is the definition of the limit with error $1$.
+
+\step{1}{3} For every $\xi\in\Dlim$, $\Emb i\lift i\xi\to\xi$ in $\Hlim$.
+\pf $\norm{\Emb i\lift i\xi-\Emb i\adj{\Emb i}\xi}=\norm{\lift i\xi-\adj{\Emb i}\xi}\to0$, since $\Emb i$ is
+isometric, by $\langle1\rangle1$. Also $\Emb i\adj{\Emb i}\xi\to\xi$ by \dref{stage-embedding}. Add.
+
+\step{1}{4} Let $x_i,y_i\in\Hst i$ and $x,y\in\Hlim$ with $\Emb ix_i\to x$ and $\Emb iy_i\to y$. Then
+$\ip{x_i}{y_i}\to\ip xy$.
+\pf $\ip{x_i}{y_i}=\ip{\Emb ix_i}{\Emb iy_i}$, since a linear isometry preserves inner products. The inner product
+of $\Hlim$ is jointly continuous.
+
+\step{1}{5} Output \textbf{inner}.
+\pf $\langle1\rangle4$ with $x_i=\lift i\eta$, $x=\eta$ (by $\langle1\rangle3$) and $y_i=A_i\lift i\xi$,
+$y=A_0\xi$ (by hypothesis).
+
+\step{1}{6} Output \textbf{product}.
+\pf $\ip{\lift i\eta}{A_iB_i\lift i\xi}=\ip{\adj{A_i}\lift i\eta}{B_i\lift i\xi}$. Use $\langle1\rangle4$ with
+$x_i=\adj{A_i}\lift i\eta$, $x=A_1\eta$ and $y_i=B_i\lift i\xi$, $y=B_0\xi$. Both convergences are hypotheses.
+
+\step{1}{7} Output \textbf{adjoint}.
+\pf By $\langle1\rangle5$, $\ip{\lift i\eta}{A_i\lift i\xi}\to\ip\eta{A_0\xi}$. By $\langle1\rangle6$ with
+$B_i=\one$ and $B_0\xi=\xi$, whose hypothesis is $\langle1\rangle3$, the same numbers tend to $\ip{A_1\eta}\xi$.
+Limits in $\CC$ along a nontrivial filter are unique.
+
+\qedstep{1}
+\pf $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle5$, $\langle1\rangle6$ and $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+Output \textbf{adjoint} needs a nontrivial filter, which \dref{stage-embedding} does not include. Without it the output is false: take $\Dlim=\Hlim=\CC$, an
+empty index set, $A_0=\one$ and $A_1=0$. The other outputs hold for every filter. In Lean the hypothesis is
+\texttt{[l.NeBot]}.
+\end{remark}

@@ -2,17 +2,19 @@ id = "bracket-differences"
 title = "Fourth differences of limiting mode brackets vanish"
 kind = "proposition"
 strand = "limits"
-status = "open"
+status = "accepted"
+accepted_sha256 = "3fb34dcd6b6bf255a661fae2bfbf9114e1e90391917fc163bc57cc0ec1424179"
 rows = ["R1"]
 source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.BracketDifferences"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''Steps 1 and 2 of R1 (virasoro.md §3) applied to a local mode system. The source states the
 conclusion for sesquilinear forms on 𝒟; since every limit mode maps 𝒟 into 𝒟 and 𝒟 is dense, a form
 ⟨η, xξ⟩ vanishing for all η ∈ 𝒟 forces xξ = 0, so the conclusions are stated in Module.End ℂ 𝒟 with the
-commutator bracket, which is what ward-cubic consumes. Hypotheses (O) and (W) are not used here.
+commutator bracket, which is what ward-cubic consumes. Hypotheses (O) and (W) are not used here. The source's
+limit N → ∞ is a nontrivial filter, which two of the outputs need.
 The lattice adjoint relation (L^s_{i,m})* = L^s_{i,-m} needs ℓ self-adjoint and a real.'''
 
 [[input]]
@@ -22,12 +24,6 @@ ref = "local-mode-system"
 [[input]]
 kind = "definition"
 ref = "forward-difference"
-
-[[input]]
-kind = "module"
-name = "lift_inner"
-ref = "lift-forms.inner"
-type = "J A_i lift ξ → A₀ ξ ⇒ ⟨lift η, A_i lift ξ⟩ → ⟨η, A₀ ξ⟩"
 
 [[input]]
 kind = "module"
@@ -67,20 +63,20 @@ type = "[L_m, L'_n] = Σ_{j,l} ω^{smj+s'nl} [ℓ_j, ℓ'_l]"
 
 [[output]]
 name = "adjoint"
-type = '''(M : LocalModeSystem l H 𝓗) (s : ℤˣ) (m : ℤ) (η ξ : M.dom) : ⟪(M.L s (-m) η : 𝓗), ξ⟫_ℂ = ⟪(η : 𝓗), M.L s m ξ⟫_ℂ'''
-statement = '''For a local mode system (\dref{local-mode-system}), $\ip{L^s_{-m}\eta}{\xi}=\ip{\eta}{L^s_m\xi}$ for all $s$, $m$ and $\eta,\xi\in\Dlim$.'''
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (s : ℤˣ) (m : ℤ) (η ξ : M.dom) : ⟪(M.L s (-m) η : 𝓗), ξ⟫_ℂ = ⟪(η : 𝓗), M.L s m ξ⟫_ℂ'''
+statement = '''For a local mode system (\dref{local-mode-system}) along a nontrivial filter, $\ip{L^s_{-m}\eta}{\xi}=\ip{\eta}{L^s_m\xi}$ for all $s$, $m$ and $\eta,\xi\in\Dlim$.'''
 lean = "CftAnyons.LocalModeSystem.inner_L_neg"
 
 [[output]]
 name = "bracket_forms"
 type = '''(M : LocalModeSystem l H 𝓗) (s s' : ℤˣ) (m n : ℤ) (η ξ : M.dom) :
-  Tendsto (fun i ↦ ⟪Λ.lift i η, ⁅M.mode i s m, M.mode i s' n⁆ (Λ.lift i ξ)⟫_ℂ) l (𝓝 ⟪(η : 𝓗), ⁅M.L s m, M.L s' n⁆ ξ⟫_ℂ)'''
+  Tendsto (fun i ↦ ⟪M.lifts.lift i η, ⁅M.mode i s m, M.mode i s' n⁆ (M.lifts.lift i ξ)⟫_ℂ) l (𝓝 ⟪(η : 𝓗), ⁅M.L s m, M.L s' n⁆ ξ⟫_ℂ)'''
 statement = '''For all $s,s'$, $m,n$ and $\eta,\xi\in\Dlim$: $\ip{\lift{i}\eta}{\comm{L^s_{i,m}}{L^{s'}_{i,n}}\lift{i}\xi}\to\ip{\eta}{\comm{L^s_m}{L^{s'}_n}\xi}$.'''
 lean = "CftAnyons.LocalModeSystem.tendsto_inner_bracket"
 
 [[output]]
 name = "fourth_diff"
-type = '''(M : LocalModeSystem l H 𝓗) (s : ℤˣ) (k m : ℤ) :
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (s : ℤˣ) (k m : ℤ) :
   ((Δ_[1])^[4] (fun m ↦ ⁅M.L s m, M.L s (k - m)⁆)) m = 0 ∧ ((Δ_[1])^[4] (fun m ↦ ⁅M.L s m, M.L (-s) (m - k)⁆)) m = 0'''
-statement = '''For each chirality $s$ and each $k\in\ZZ$ the maps $m\mapsto\comm{L^s_m}{L^s_{k-m}}$ and $m\mapsto\comm{L^s_m}{L^{-s}_{m-k}}$ from $\ZZ$ to the linear maps of $\Dlim$ have vanishing fourth difference.'''
+statement = '''For a local mode system along a nontrivial filter, each chirality $s$ and each $k\in\ZZ$ the maps $m\mapsto\comm{L^s_m}{L^s_{k-m}}$ and $m\mapsto\comm{L^s_m}{L^{-s}_{m-k}}$ from $\ZZ$ to the linear maps of $\Dlim$ have vanishing fourth difference.'''
 lean = "CftAnyons.LocalModeSystem.fwdDiff_four_bracket"
