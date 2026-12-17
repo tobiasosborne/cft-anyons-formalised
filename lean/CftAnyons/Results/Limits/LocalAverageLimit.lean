@@ -307,7 +307,7 @@ private theorem tendsto_smearedBracket_of_dense [l.NeBot] (s : ℤˣ)
       obtain hs | hs := Int.isUnit_eq_one_or s.isUnit
       · simpa only [hs, one_mul] using hfourier n η ξ
       · simpa only [hs, neg_mul, one_mul, neg_neg] using hfourier (-n) η ξ
-    | zero => simp [Φ, ← show M.smearLinear _ s 0 = M.smearedBracket _ s 0 from rfl]
+    | zero => simp [Φ, ← M.smearLinear_apply _ s 0]
     | add g g' _ _ hg hg' =>
       have hadd i : Φ i (g + g') η ξ = Φ i g η ξ + Φ i g' η ξ := by
         change ⟪M.S.Λ i η, M.smearLinear i s (g + g') (M.S.Λ i ξ)⟫_ℂ - _ = _

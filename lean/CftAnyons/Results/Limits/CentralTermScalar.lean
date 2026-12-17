@@ -220,9 +220,8 @@ theorem exists_central_scalar [l.NeBot] (s : ℤˣ)
   have hreal := M.inner_central_im_eq_zero s ξ
   rw [heq, inner_smul_right, inner_self_eq_norm_sq_to_K] at hreal
   have hre : (z.re : ℂ) = z := by
-    have hcast : ((‖(ξ : 𝓗)‖ : ℝ) : ℂ) ^ 2 = ((‖(ξ : 𝓗)‖ ^ 2 : ℝ) : ℂ) := by
-      push_cast
-      rfl
+    have hcast : ((‖(ξ : 𝓗)‖ : ℝ) : ℂ) ^ 2 = ((‖(ξ : 𝓗)‖ ^ 2 : ℝ) : ℂ) :=
+      (Complex.ofReal_pow ‖(ξ : 𝓗)‖ 2).symm
     change (((6 * z) * ((‖(ξ : 𝓗)‖ : ℝ) : ℂ) ^ 2) : ℂ).im = 0 at hreal
     rw [hcast, Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re, mul_zero, zero_add,
       Complex.mul_im] at hreal
