@@ -12,8 +12,8 @@ public import CftAnyons.Defs.UnitaryFusion.Trace
 /-!
 # Tests of the definition of a unitary fusion category
 
-Consequences that the definition must have, the paths between instances, and the form in which the
-first categorical modules can be stated. No module depends on this file.
+Consequences that the definition must have and the paths between instances. No module depends on
+this file.
 -/
 
 @[expose] public section
@@ -129,47 +129,17 @@ example {X Y : C} (X' : C) [ExactPairing X X'] (f : X ⟶ Y) : 0 ≤ ExactPairin
     (ExactPairing.traceForm X' f f = 0 ↔ f = 0) :=
   ⟨ExactPairing.traceForm_self_nonneg X' f, ExactPairing.traceForm_self_eq_zero_iff X'⟩
 
-/-! ### Test (d): the bend map, and the statement of module A1 -/
+/-! ### Test (d): the bend map
+
+It is linear. Its other properties are the modules `bend-unitary` and `bend-full-turn`. -/
 
 section Bend
 
-open ExactPairing Center
+open Center
 
 example (z : Center C) (X X' V : C) [ExactPairing X X'] (c : ℂ) (f g : z.1 ⟶ X ⊗ V) :
     bend ℂ z X X' V (c • f + g) = c • bend ℂ z X X' V f + bend ℂ z X X' V g := by
   rw [map_add, map_smul]
-
-/-- A1 (1): the bend map is unitary for the trace form. -/
-example : Prop :=
-  ∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
-    [ExactPairing X X'] [IsStandard X X'],
-    Function.Bijective (bend ℂ z X X' V) ∧
-    ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g
-
-/-- A1 (2): covariance, also for endomorphisms of `z` in the centre. -/
-example : Prop :=
-  ∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'],
-    (∀ (f : z.1 ⟶ X ⊗ V) (S : X ⟶ X) (T : V ⟶ V),
-      bend ℂ z X X' V (f ≫ (S ⊗ₘ T)) = bend ℂ z X X' V f ≫ (T ⊗ₘ S)) ∧
-    ∀ (f : z.1 ⟶ X ⊗ V) (h : z ⟶ z), bend ℂ z X X' V (h.f ≫ f) = h.f ≫ bend ℂ z X X' V f
-
-/-- A1 (3): composition, with the nested dual of `X ⊗ Y`. -/
-example : Prop :=
-  ∀ (z : Center C), z.2.IsUnitary → ∀ (X X' Y Y' V : C) [ExactPairing X X'] [IsStandard X X']
-    [ExactPairing Y Y'] [IsStandard Y Y'] (f : z.1 ⟶ X ⊗ Y ⊗ V),
-    bend ℂ z Y Y' (V ⊗ X) (bend ℂ z X X' (Y ⊗ V) f ≫ (α_ _ _ _).hom) ≫ (α_ _ _ _).hom =
-      bend ℂ z (X ⊗ Y) (Y' ⊗ X') V (f ≫ (α_ _ _ _).inv)
-
-/-- A1 (4): the full turn. For `z = (a, e)` the bend map with `V = 1` is precomposition with
-`τ = (ev_a e_{a'} ⊗ 1) (1 ⊗ R_a)`, and `τ` is the left partial trace of the inverse of the braiding
-`c_{z,z} = e_a`. This partial trace is the inverse twist of `z`. -/
-example : Prop :=
-  ∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
-    [ExactPairing X X'] [IsStandard X X'],
-    let τ : z.1 ⟶ z.1 :=
-      𝟙 z.1 ⊗≫ z.1 ◁ (ε_ z.1 a')† ⊗≫ ((z.2.β a').hom ≫ ε_ z.1 a') ▷ z.1 ⊗≫ 𝟙 z.1
-    (∀ f : z.1 ⟶ X, bend ℂ z X X' (𝟙_ C) (f ≫ (ρ_ X).inv) ≫ (λ_ X).hom = τ ≫ f) ∧
-    τ = 𝟙 z.1 ⊗≫ (ε_ z.1 a')† ▷ z.1 ⊗≫ a' ◁ (z.2.β z.1).inv ⊗≫ ε_ z.1 a' ▷ z.1 ⊗≫ 𝟙 z.1
 
 end Bend
 
