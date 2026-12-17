@@ -111,7 +111,7 @@ theorem fourierInjection_planeWaveVec (α : ℝ) (N M : ℕ) (hN : 1 ≤ N)
 `⟨fourierInjection α N M, _⟩` is the `LinearIsometry` of the database entry `isometry`.
 `module: fourier-injection.isometry_comp` -/
 theorem fourierInjection_isometry_comp (α : ℝ) (N M L : ℕ)
-    (hN : 1 ≤ N) (hNM : N ≤ M) (hML : M ≤ L) :
+    (hN : 1 ≤ N) (hNM : N ≤ M) (_hML : M ≤ L) :
     (∀ x, ‖fourierInjection α N M x‖ = ‖x‖) ∧
       fourierInjection α M L ∘ₗ fourierInjection α N M = fourierInjection α N L := by
   let : NeZero N := ⟨by omega⟩
@@ -198,7 +198,7 @@ private theorem energy_diff_bound {N M : ℕ} [NeZero N] [NeZero M] (hNM : N ≤
     exact mul_pos (by norm_num) (pow_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne N))) _)
   exact abs_le.mpr ⟨by linarith [hM₁.trans hle], by linarith⟩
 
-private theorem map_wedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M)
+private theorem map_wedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N)
     (q : Fin p → ℝ) (hq : ∀ i, q i ∈ window α N) :
     exteriorPower.map p (fourierInjection α N M) (ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))) =
       ιMulti ℂ p (fun i ↦ planeWaveVec M (-q i)) := by
@@ -280,7 +280,7 @@ private theorem norm_energy_commutator (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (
       V (dGamma p (latticeLaplacian N (twist α)) (ιMulti ℂ p _)) = _
     rw [energy_on_wedge α p N q (fun i ↦ (hq i).1), map_smul,
       show V (ιMulti ℂ p (fun i ↦ planeWaveVec N (-q i))) =
-        ιMulti ℂ p (fun i ↦ planeWaveVec M (-q i)) from map_wedge α p N M hN hNM q hq,
+        ιMulti ℂ p (fun i ↦ planeWaveVec M (-q i)) from map_wedge α p N M hN q hq,
       energy_on_wedge α p M q (fun i ↦ (hq i).1), ← sub_smul]
     simp only [d, Complex.ofReal_sub, Finset.sum_sub_distrib]
   let C := 4 * Real.pi ^ 4 / 3 * p * Q ^ 4 / (N : ℝ) ^ 2
@@ -331,7 +331,7 @@ theorem fourierInjection_energy (α : ℝ) (p : ℕ) :
         ‖(HM ∘ₗ V - V ∘ₗ HN) x‖ ≤ 4 * Real.pi ^ 4 / 3 * p * Q ^ 4 / (N : ℝ) ^ 2 * ‖x‖ := by
   refine ⟨fun n _ q hq ↦ ⟨laplacian_wave α n q hq, energy_error n q⟩, ?_⟩
   intro N M hN hNM
-  exact ⟨map_wedge α p N M hN hNM, norm_energy_commutator α p N M hN hNM⟩
+  exact ⟨map_wedge α p N M hN, norm_energy_commutator α p N M hN hNM⟩
 
 private def labels (α : ℝ) (n : ℕ) : Fin n ↪o ℝ :=
   OrderEmbedding.ofStrictMono (fun i ↦ label α n i.rev) (by
@@ -717,10 +717,10 @@ private theorem minimumSets_card (α : ℝ) (p n : ℕ) (hp : p ≤ n) :
         exact h (htie J hJ hJ'), fun hJ ↦ (Set.mem_singleton_iff.mp hJ).symm ▸ hJ₀⟩
     rw [he, Set.ncard_singleton]
 
-private theorem map_windowWedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M)
+private theorem map_windowWedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N)
     (J : Set.powersetCard ℝ p) (hJ : J.1 ⊆ windowFinset α N) :
     exteriorPower.map p (fourierInjection α N M) (windowWedge p N J) = windowWedge p M J :=
-  map_wedge α p N M hN hNM _ fun i ↦
+  map_wedge α p N M hN _ fun i ↦
     mem_windowFinset.mp (hJ ((mem_range_ofFinEmbEquiv_symm_iff_mem J _).1 ⟨i, rfl⟩))
 
 private theorem minimumSets_mono (α : ℝ) (p : ℕ) {N M : ℕ} (hNM : N ≤ M) :
@@ -754,7 +754,7 @@ private theorem ground_transfer (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N
     change (Module.End.eigenspace _ _).map V = _
     rw [(ground_spectral α p N hN hp).2.1, Submodule.map_span, Set.image_image]
     congr 1
-    exact Set.image_congr (fun J hJ ↦ map_windowWedge α p N M hN hNM J hJ.1)
+    exact Set.image_congr (fun J hJ ↦ map_windowWedge α p N M hN J hJ.1)
   have ht : GM = Submodule.span ℂ (windowWedge p M '' minimumSets α p M) :=
     (ground_spectral α p M (hN.trans hNM) (hp.trans hNM)).2.1
   rw [hs, ht]
