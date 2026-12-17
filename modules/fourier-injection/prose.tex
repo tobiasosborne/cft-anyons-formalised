@@ -1,0 +1,134 @@
+Fix \(\alpha\in\RR\) and let \(\gamma=\ee^{2\pi\ii\alpha}\).
+Let \(W_n\) and \(S^{M\leftarrow N}_\alpha\) be as in \dref{fourier-injection},
+and let \(\varphi_q^{(n)}=\pw{n}{-q}\). For \(n\ge1\), put \(k=\lfloor n/2-\alpha\rfloor\).
+The integers \(q-\alpha\) with \(q\in W_n\) are \(k-n+1,\ldots,k\), so the labels
+\(-q\) form a consecutive interval of \(n\) points in \(-\alpha+\ZZ\). By
+\mref{plane-waves.onb}, the corresponding vectors form an orthonormal basis of \(\Cn{n}\).
+The intervals \((-N/2,N/2]\) are nested as \(N\) increases. Thus
+\(S^{M\leftarrow N}_\alpha\) sends the basis at \(N\) to an orthonormal family
+at \(M\), preserving the squared norm as the sum of the squared moduli of the
+coefficients. For \(N\le M\le L\), both \(S^{L\leftarrow M}_\alpha S^{M\leftarrow N}_\alpha\)
+and \(S^{L\leftarrow N}_\alpha\) send \(\varphi_q^{(N)}\) to \(\varphi_q^{(L)}\) on this basis.
+
+\paragraph{One-body energies.}
+For every \(q\in\alpha+\ZZ\), the label \(j=-q\) has \(\ee^{-2\pi\ii j}=\gamma\).
+By \mref{plane-waves.laplacian_eigen}, \dref{lattice-laplacian} and evenness of
+the squared sine, \(h_n^\gamma\varphi_q^{(n)}=\varepsilon_n(q)\varphi_q^{(n)}\),
+where \(\varepsilon_n(q)=4n^2\sin^2(\pi q/n)\).
+
+For \(t\ge0\), integrating \(\cos u\) from \(0\) to \(t\) gives \(\abs{\sin t}\le t\).
+It follows that \(1-\cos t=\int_0^t\sin u\,du\le t^2/2\). For \(x\ge0\), integrate
+this last bound to obtain
+\[
+  x-\sin x=\int_0^x(1-\cos t)\,dt\le x^3/6.
+\]
+Thus \(0\le x-\abs{\sin x}\le x^3/6\) and \(0\le x+\abs{\sin x}\le2x\).
+Their product gives \(0\le x^2-\sin^2x\le x^4/3\), which holds for all real \(x\)
+by evenness. Substituting \(x=\pi q/n\) gives
+\[
+  0\le 4\pi^2 q^2-\varepsilon_n(q)\le\frac{4\pi^4}{3n^2}q^4 .
+\]
+For \(N\le M\), both \(\varepsilon_N(q)\) and \(\varepsilon_M(q)\) therefore belong to
+\([4\pi^2q^2-4\pi^4q^4/(3N^2),\,4\pi^2q^2]\), so their absolute difference is at
+most the length of this interval.
+
+\paragraph{The norm on the span of low modes.}
+For \(J\in\Sub{p}{W_n}\), let \(u_J^{(n)}\) be the wedge of its plane waves in
+increasing order of labels. By \mref{exterior-inner.onb} and \dref{wedge-basis}
+these wedges are an orthonormal basis at size \(n\).
+By \dref{dgamma}, each factor of such a wedge contributes its eigenvalue to
+the sum, so \(H_n u_J^{(n)}=E_n(J)u_J^{(n)}\) for \(H_n=\dG{p}{h_n^\gamma}\)
+and \(E_n(J)=\sum_{q\in J}\varepsilon_n(q)\).
+By \dref{second-quantisation}, \(V=\Extm{p}{S^{M\leftarrow N}_\alpha}\) acts on
+wedges factor by factor, leaving their labels and order fixed. This maps the
+empty wedge to the empty wedge and sends repeated-label wedges to zero.
+For \(J\subset W_N\),
+\[
+  (H_MV-VH_N)u_J^{(N)}=(E_M(J)-E_N(J))u_J^{(M)} .
+\]
+If all labels in \(J\) satisfy \(\abs{q}\le Q\), summing the one-body bounds
+on the energy differences gives \(\abs{E_M(J)-E_N(J)}\le4\pi^4pQ^4/(3N^2)\).
+Let \(L_Q\) be the span of these source wedges. For \(x=\sum_J a_Ju_J^{(N)}\)
+in this span, the squared norm at \(N\) is \(\sum_J\abs{a_J}^2\).
+The squared norm of the difference applied to \(x\) is
+\(\sum_J\abs{a_J}^2\abs{E_M(J)-E_N(J)}^2\) by orthonormality at \(M\).
+The bound on each diagonal coefficient now gives
+\(\norm{(H_MV-VH_N)x}\le(4\pi^4pQ^4/(3N^2))\norm{x}\).
+For \(p=0\) the energy sums are empty, and for \(p>N\) the source span is zero.
+
+\paragraph{Ground spaces.}
+For \(0\le a<b\le n/2\), the difference between the sines at \(\pi b/n\)
+and \(\pi a/n\) is the integral of the cosine over that interval, which is
+positive since the cosine is continuous and strictly positive in the interior.
+Both sine values are nonnegative, so \(\varepsilon_n(q)\) increases strictly
+with \(\abs{q}\) on \(0\le\abs{q}\le n/2\), including at the right endpoint.
+
+For \(p\ge1\), let \(\rho=\max_{q\in W_p}\abs{q}\). Every label in \(W_p\) has
+radius at most \(\rho\le p/2\), and every label of \(\alpha+\ZZ\) outside \(W_p\)
+has radius at least \(p/2\). Let \(f\) be a strictly increasing function of
+radius, either on all labels or on \(W_n\) for \(n\ge p\).
+For a competing \(p\)-element set \(A\) in the domain, compare its sum with
+that of \(W_p\). The sets \(A\setminus W_p\) and \(W_p\setminus A\) have equal
+cardinality, so the difference of the sums is
+\[
+  \sum_{q\in A\setminus W_p}\bigl(f(\abs{q})-f(\rho)\bigr)
+  +\sum_{q\in W_p\setminus A}\bigl(f(\rho)-f(\abs{q})\bigr).
+\]
+Every term is nonnegative, and equality holds exactly when both differences
+use only radius \(\rho\). Thus a minimiser contains all labels of smaller
+radius and fills the remaining places from radius \(\rho\).
+For \(W_n\) this gives the same minimisers for \(f(t)=t\) and for
+\(f(t)=\varepsilon_n(t)\). Since \(H_n\) is diagonal in the wedge basis,
+comparing coefficients in the eigenvalue equation shows that the ground
+space is the span of the wedges indexed by these minimisers.
+When \(p<n\), all the global minimisers are in \(W_n\) because their labels
+have radius at most \(p/2<n/2\), so \(W_n\) gives exactly the global family.
+When \(p=n\), there is just the set \(W_n\). At \(p=0\), the ground space is
+the line of the empty wedge and its energy is zero.
+
+For \(1\le p<n\), two distinct labels at the positive radius \(\rho\) must
+be \(-\rho,\rho\), so \(2\alpha\in\ZZ\). The ground space has two basis wedges
+exactly when one place remains at such a two-label radius. If \(\alpha\in\ZZ\),
+there are \(2k-1\) labels below a positive integer radius \(k\), namely \(0\)
+and the pairs at radii \(1,\ldots,k-1\). This leaves one place at the cut
+exactly for \(p=2k\). If \(\alpha\in\tfrac12+\ZZ\), there are \(2k\) labels below
+radius \(k+\tfrac12\), the pairs at radii \(\tfrac12,\ldots,k-\tfrac12\),
+so a partial fill occurs exactly for \(p=2k+1\). For every \(p\) of the stated
+parity, the exhibited radius has \(p-1\) labels below it and two labels at
+it. Taking all the smaller labels and one at that radius minimises the sum
+because each chosen radius is at most every omitted radius.
+A radius with one label, including zero when present, gives a single choice,
+as does filling both places at a two-label radius.
+
+When \(1\le p<N\), the two sizes \(N,M\) have ground wedge bases with exactly
+the same index sets, the global minimisers. Since \(V\) sends each wedge to the
+wedge with the same labels, it maps the source ground space onto the target
+ground space. At \(p=0\) it sends the empty wedge to the empty wedge, giving
+the same conclusion. For \(p=N\), the only source ground index is \(W_N=W_p\).
+This is a global minimiser, contained in \(W_M\), so its image is a target
+ground wedge. In particular, if \(M>N\) and the top radius is a partially
+filled pair in the global family, that family spans two dimensions at \(M\)
+while the source spans one.
+
+\paragraph{Ground-energy limit.}
+For \(p\ge1\), the comparison with \(f(t)=t^2\) shows that \(W_p\) realises the
+minimum defining \(E_\infty(\alpha)\). The comparison with \(f(t)=\varepsilon_n(t)\)
+on \(W_n\) gives the finite-size ground energy from the same set for every
+\(n\ge\max(1,p)\). Therefore
+\[
+ 0\le E_\infty(\alpha)-E_0(n,\alpha)
+ \le \frac{4\pi^4}{3n^2}\sum_{q\in W_p}q^4
+ \le \frac{\pi^4 p^5}{12n^2},
+\]
+using \(\card{W_p}=p\) and \(\abs{q}\le p/2\). For \(p=0\) the two energies are
+zero. Thus \(C_p=\pi^4p^5/12\) works for every twist.
+
+For a finite set \(T\) of twists, if all limiting energies are equal or \(T\) is empty,
+take \(n_0=\max(1,p)\). Otherwise take a limiting minimiser \(\alpha_*\) and let
+\(\delta>0\) be the smallest positive gap from its limiting energy to any other
+limiting energy in \(T\). Choose \(n_0\ge\max(1,p)\) with \(2C_p/n_0^2<\delta\).
+Then at each \(n\ge n_0\), every twist with a strictly higher limiting energy
+than \(\alpha_*\) has finite-size energy at least
+\(E_0(n,\alpha_*)+\delta-2C_p/n^2>E_0(n,\alpha_*)\). Hence every finite-size
+minimiser also minimises the limiting energy.
+\qed

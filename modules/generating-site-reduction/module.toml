@@ -1,0 +1,118 @@
+id = "generating-site-reduction"
+title = "The least dimension of a generating site with a vacancy is a minimum over sets of central simples"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "6f85fe3e1cf2f59d343af5c410cf347682fedbefe2d2e80ea11c635e109373d1"
+rows = ["K10"]
+source_files = ["research/generator.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.GeneratingSite"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''K10 items 2, 3 and the lower bound of item 5 (generator.md §2), at the level of fusion rings. The centre
+enters only through \dref{lift-data}: the central simples $\kappa$, the central unit $u$ and the multiplicities
+$m_{\sigma a}=[F(\sigma):a]$. A site $Z=\bigoplus_\sigma n_\sigma\sigma$ is $n\colon\kappa\to\NN$; it has a vacancy when
+$n_u\ge1$ and generates when $\Supp{F(n)}$ generates; its cost is $d(F(n))$, which equals the source's
+$\mathrm{FPdim}\,F(Z)=\sum_\sigma n_\sigma d_\sigma$ with $d_\sigma=d(F(\sigma))$.
+Not covered, for tranche 2 with the centre: (a) that lift data come from $Z(\mathcal C)$ and that every simple of
+$\mathcal C$ lies under some central simple (ENO Prop. 5.4, \S5.8); here that is the hypothesis of existence;
+(b) item 4 (invariance under equivalence); (c) item 5 beyond the lower bound (attainment for braided
+$\mathcal C$, the neutral-species criterion via adjunction). Not covered either, from item 3: the count of at most $2^{|\kappa|-1}$ sets and the Set Cover
+form for $b=1$. Item 1 is support-iteration. The source calls a site generating when some power has full support;
+\dref{admissible-site} asks instead that the support generates. The two agree by support-iteration.generates_iff,
+given $d$ and a vacancy. The source's isometric
+vacancy $i\colon\mathbf 1\to Z$ in $Z(\mathcal C)$ corresponds to $n_u\ge1$.'''
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fp-dimension"
+
+[[input]]
+kind = "definition"
+ref = "fusion-support"
+
+[[input]]
+kind = "definition"
+ref = "fusion-subset"
+
+[[input]]
+kind = "definition"
+ref = "generating-set"
+
+[[input]]
+kind = "definition"
+ref = "lift-data"
+
+[[input]]
+kind = "definition"
+ref = "lift-data-under"
+
+[[input]]
+kind = "definition"
+ref = "admissible-site"
+
+[[output]]
+name = "support_only"
+type = "F.supp (L.under n) = (Finset.univ.filter fun σ ↦ 0 < n σ).biUnion fun σ ↦ F.supp (L.under (Pi.single σ 1))"
+statement = '''For lift data and $n\colon\kappa\to\NN$, $\Supp{F(n)}=\bigcup_{\sigma:\,n_\sigma>0}\Supp{F(\sigma)}$. In particular it
+depends only on the set $\{\sigma:n_\sigma>0\}$.'''
+lean = "CftAnyons.FusionRing.LiftData.supp_under"
+
+[[output]]
+name = "existence"
+type = "(∀ a, ∃ σ, 0 < L.mult σ a) → L.Admissible (fun _ ↦ 1) ∧ F.supp (L.under fun _ ↦ 1) = Finset.univ"
+statement = '''If every label $a\in\Irr$ has some $\sigma\in\kappa$ with $m_{\sigma a}>0$, then the site $n\equiv1$ (one copy of
+every central simple) is admissible and $\Supp{F(n)}=\Irr$.'''
+lean = "CftAnyons.FusionRing.LiftData.admissible_one"
+
+[[output]]
+name = "indicator"
+type = '''∀ S : Finset L.κ, (L.Admissible (fun σ ↦ if σ ∈ S then 1 else 0) ↔
+    L.one ∈ S ∧ F.Generates (S.biUnion fun σ ↦ F.supp (L.under (Pi.single σ 1)))) ∧
+  ∀ d : R →+* ℝ, d (L.under fun σ ↦ if σ ∈ S then 1 else 0) = ∑ σ ∈ S, d (L.under (Pi.single σ 1))'''
+statement = '''For $S\subseteq\kappa$, the indicator of $S$ is admissible if and only if $u\in S$ and
+$\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generates. For every ring homomorphism $d\colon R\to\RR$ its cost is
+$\sum_{\sigma\in S}d(F(\sigma))$.'''
+lean = "CftAnyons.FusionRing.LiftData.admissible_indicator_iff"
+
+[[output]]
+name = "reduction"
+type = '''F.IsFPDim d → (∀ n, L.Admissible n → d (L.under n₀) ≤ d (L.under n)) → L.Admissible n₀ →
+  ∃ S : Finset L.κ, L.one ∈ S ∧ n₀ = fun σ ↦ if σ ∈ S then 1 else 0'''
+statement = '''Let $d$ be a Frobenius–Perron dimension. Every admissible $n_0$ of least cost $d(F(n_0))$ among admissible
+sites (\dref{admissible-site}) is the indicator of a set $S\subseteq\kappa$ with $u\in S$.'''
+lean = "CftAnyons.FusionRing.LiftData.eq_indicator_of_isMin"
+
+[[output]]
+name = "minimum"
+type = '''F.IsFPDim d → (∃ n, L.Admissible n) → ∃ S : Finset L.κ, L.one ∈ S ∧
+  L.Admissible (fun σ ↦ if σ ∈ S then 1 else 0) ∧
+  ∀ n, L.Admissible n → ∑ σ ∈ S, d (L.under (Pi.single σ 1)) ≤ d (L.under n)'''
+statement = '''Let $d$ be a Frobenius–Perron dimension. If some admissible site exists, there is a set
+$S\ni u$ whose indicator is admissible and whose cost $\sum_{\sigma\in S}d(F(\sigma))$ is at most the cost
+of every admissible site. With indicator: the least cost exists and is the minimum of $\sum_{\sigma\in S}d(F(\sigma))$
+over the sets $S\ni u$ with $\bigcup_{\sigma\in S}\Supp{F(\sigma)}$ generating.'''
+lean = "CftAnyons.FusionRing.LiftData.exists_min_indicator"
+
+[[output]]
+name = "lower_bound"
+type = '''F.IsFPDim d → L.Admissible n →
+  F.Generates ((F.supp (L.under n)).erase F.unit) ∧
+  1 + ∑ a ∈ (F.supp (L.under n)).erase F.unit, d (F.basis a) ≤ d (L.under n)'''
+statement = '''Let $d$ be a Frobenius–Perron dimension and $n$ admissible. Then $A=\Supp{F(n)}\setminus\{\funit\}$
+generates and $d(F(n))\ge1+\sum_{a\in A}d_a$.'''
+lean = "CftAnyons.FusionRing.LiftData.one_add_le"
+
+[[output]]
+name = "weight_bound"
+type = '''F.IsFPDim d → ∃ A : Finset ι, F.unit ∉ A ∧ F.Generates A ∧
+  (∀ B : Finset ι, F.unit ∉ B → F.Generates B → ∑ a ∈ A, d (F.basis a) ≤ ∑ a ∈ B, d (F.basis a)) ∧
+  ∀ n, L.Admissible n → 1 + ∑ a ∈ A, d (F.basis a) ≤ d (L.under n)'''
+statement = '''Let $d$ be a Frobenius–Perron dimension. Among the generating sets $A$ of non-unit labels the least weight
+$w=\min_A\sum_{a\in A}d_a$ exists, and $d(F(n))\ge1+w$ for every admissible $n$.'''
+lean = "CftAnyons.FusionRing.LiftData.exists_min_weight_one_add_le"

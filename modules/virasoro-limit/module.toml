@@ -1,0 +1,82 @@
+id = "virasoro-limit"
+title = "R1: locality and Möbius Ward identities force two commuting Virasoro actions"
+kind = "theorem"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "4b8a141078a6204286d0e2db8a7e2afbb35f2e6544dd2a4bb94659d4d90a5c59"
+rows = ["R1"]
+source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.VirasoroLimit"
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''R1 of virasoro.md §2, assembly (end of Step 5, Step 6, Step 7). Hypotheses (L) without
+observables and (V) are the local mode system; (W) is the Möbius Ward identities for each chirality
+and the mixed identities for i ∈ {0, ±1}, of which only i = 0 is used; (O) is a set of coarsely local
+operators with commutant ℂ1 (see central-term-scalar). The relations hold on 𝒟 only. Nothing is
+claimed about closures, self-adjointness, positivity of L_0 or exponentiation.
+With b^s from central-term-scalar, c^s = 12 b^s.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mode-system"
+
+[[input]]
+kind = "definition"
+ref = "mobius-ward"
+
+[[input]]
+kind = "definition"
+ref = "virasoro-relations"
+
+[[input]]
+kind = "definition"
+ref = "coarsely-local"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "bracket-differences.adjoint"
+type = "⟨L^s_{-m} η, ξ⟩ = ⟨η, L^s_m ξ⟩ on 𝒟"
+
+[[input]]
+kind = "module"
+name = "fourth_diff"
+ref = "bracket-differences.fourth_diff"
+type = "Δ⁴_m [L^s_m, L^s_{k-m}] = 0 and Δ⁴_m [L^s_m, L^{-s}_{m-k}] = 0 in End 𝒟"
+
+[[input]]
+kind = "module"
+name = "same"
+ref = "ward-cubic.same"
+type = "Möbius Ward + Δ⁴ = 0 ⇒ IsVirasoro L (12 B), B = ([L_2,L_{-2}] − 4L_0)/6"
+
+[[input]]
+kind = "module"
+name = "mixed"
+ref = "ward-cubic.mixed"
+type = "[L_0,L_m] = −m L_m, [L_0,L'_n] = 0, Δ⁴ = 0 ⇒ [L_m, L'_n] = 0"
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "central-term-scalar.scalar"
+type = "([L^s_2, L^s_{-2}] − 4 L^s_0) ξ = 6 b^s ξ on 𝒟, b^s real"
+
+[[output]]
+name = "relations"
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (hW : ∀ s : ℤˣ, IsMobiusWard ℂ (M.L s))
+  (hmix : ∀ (s : ℤˣ) (i : ℤ), i ∈ ({-1, 0, 1} : Set ℤ) → ∀ n, ⁅M.L s i, M.L (-s) n⁆ = 0)
+  (𝒜 : Set (𝓗 →L[ℂ] 𝓗)) (h𝒜 : ∀ T, (∀ A ∈ 𝒜, T * A = A * T) → ∃ z : ℂ, T = z • 1) (hloc : ∀ A ∈ 𝒜, M.CoarselyLocal A) :
+  ∃ c : ℤˣ → ℝ, (∀ s, IsVirasoro ℂ (M.L s) (((c s : ℝ) : ℂ) • (1 : Module.End ℂ M.dom))) ∧
+    (∀ m n, ⁅M.L 1 m, M.L (-1) n⁆ = 0)'''
+statement = '''Let a local mode system along a nontrivial filter satisfy the Möbius Ward identities for both chiralities and $\comm{L^s_i}{L^{-s}_n}=0$ for $i\in\{-1,0,1\}$, $n\in\ZZ$, $s\in\{1,-1\}$. Let some set of coarsely local operators have commutant $\CC\one$. Then there are real $c^+,c^-$ such that on $\Dlim$, for all $m,n\in\ZZ$,
+$\comm{L^s_m}{L^s_n}=(m-n)L^s_{m+n}+\frac{c^s}{12}(m^3-m)\kron{m+n}{0}\one$ for both $s$, and $\comm{L^+_m}{L^-_n}=0$.'''
+lean = "CftAnyons.LocalModeSystem.exists_isVirasoro"
+
+[[output]]
+name = "vacuum"
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (c : ℝ) (Ω : M.dom) (hΩ : ‖(Ω : 𝓗)‖ = 1) (s : ℤˣ) (h0 : M.L s 0 Ω = 0) (h2 : M.L s 2 Ω = 0)
+  (hc : IsVirasoro ℂ (M.L s) ((c : ℂ) • 1)) : c = 2 * ‖(M.L s (-2) Ω : 𝓗)‖ ^ 2'''
+statement = '''If $c\in\RR$ satisfies the relations of the output relations for chirality $s$ and $\Omega\in\Dlim$ is a unit vector with $L^s_0\Omega=L^s_2\Omega=0$, then $c=2\norm{L^s_{-2}\Omega}^2\ge0$.'''
+lean = "CftAnyons.LocalModeSystem.centralCharge_eq_norm_sq"

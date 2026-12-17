@@ -1,0 +1,35 @@
+id = "binomial-filter"
+title = "The shortest filter with a zero of order m at -1 is binomial"
+kind = "lemma"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "5d50080bae3ad03788696c0c7133e3d3f217f7b3e6c35d874e08b1cadcd534b6"
+rows = ["R17", "R18"]
+source_files = ["research/filter.md", "research/moments.md", "research/reviews/filter.md", "research/reviews/moments.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.BinomialFilter"
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''R17 item 3 (m = 3, filter (1+t)^3/4) and the second bullet of moments.md §4 (m = 4, filter
+(1,4,6,4,1)/8), stated once for every order m over any field K where 2 ≠ 0 (the source: real
+coefficients). "Support spanning at most m+1 consecutive indices" is the source's notion, which
+allows gaps inside the window. Order of the zero at -1 at least m means divisibility by (1+t)^m in
+the Laurent polynomial ring, since 1+t is not a unit there.'''
+
+[[output]]
+name = "shortest"
+type = '''{K : Type*} [Field K] [NeZero (2 : K)] (m : ℕ) :
+  let X : K[T;T⁻¹] := LaurentPolynomial.T 1
+  (∀ (P : K[T;T⁻¹]) (L R : ℤ), P ≠ 0 → (1 + X)^m ∣ P →
+    P.coeff.support ⊆ Finset.Icc L R → (m : ℤ) ≤ R - L) ∧
+  (∀ (W : K[T;T⁻¹]) (l₀ : ℤ), (1 + X)^m ∣ W →
+    W.coeff.support ⊆ Finset.Icc l₀ (l₀ + (m : ℤ)) →
+    LaurentPolynomial.eval₂ (RingHom.id K) 1 W = 2 →
+    W = LaurentPolynomial.C ((2 : K) ^ (1 - (m : ℤ))) *
+        LaurentPolynomial.T l₀ * (1 + X)^m ∧
+    (m = 3 → W = LaurentPolynomial.C ((4 : K)⁻¹) *
+        LaurentPolynomial.T l₀ * (1 + X)^3) ∧
+    (m = 4 → W = LaurentPolynomial.C ((8 : K)⁻¹) *
+        LaurentPolynomial.T l₀ * (1 + 4*X + 6*X^2 + 4*X^3 + X^4)))'''
+statement = '''Let $K$ be a field in which $2\ne0$, $m\in\NN$, and $W$ a Laurent polynomial over $K$ divisible by $(1+t)^m$, with support in $\{l_0,\dots,l_0+m\}$ and $W(1)=2$. Then $W=2^{1-m}t^{l_0}(1+t)^m$. For $m=3$ this is $t^{l_0}(1+t)^3/4$ and for $m=4$ it is $t^{l_0}(1+4t+6t^2+4t^3+t^4)/8$. A nonzero Laurent polynomial divisible by $(1+t)^m$ never has support in an interval of fewer than $m+1$ consecutive integers.'''
+lean = "CftAnyons.LaurentPolynomial.eq_binomial_of_support_subset"

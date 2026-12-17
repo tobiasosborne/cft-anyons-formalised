@@ -1,0 +1,110 @@
+\modulehead{polar-isometry}{The polar isometry of an isometry into a nearby projection}
+\begin{statement}
+Let $K$ and $H$ be finite-dimensional complex inner product spaces, $U\colon K\to H$ an isometry, $Q$ a
+projection on $H$ and $0\le\varepsilon\le\tfrac12$ with $\norm{(\one-Q)U}\le\varepsilon$.
+Put $X=\adj{U}QU$ and $V=\polar{U}{Q}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(lower)} $(1-\varepsilon^2)\one\le X\le\one$ in the Loewner order on $K$. In particular $X$ is
+invertible and $V=QUX^{-1/2}$ is defined as in \dref{polar-isometry}.
+\item \textup{(isometry)} $\adj{V}V=\one_K$.
+\item \textup{(range)} $QV=V$, i.e.\ $\ran{V}\subseteq\ran{Q}$.
+\item \textup{(onto)} If moreover $\dimn{\ran{Q}}=\dimn{K}$, then $V\adj{V}=Q$.
+\item \textup{(close)} $\norm{V-U}\le\varepsilon+\varepsilon^2/(1-\varepsilon^2)\le2\varepsilon$.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+Let $m=1-\varepsilon^2$, $W=(\one-Q)U\colon K\to H$ and, once $X$ is known to be invertible, $R=X^{-1/2}$.
+The functional calculus enters only through three facts about an operator $a$ on $K$: (F1) is
+\tref{mathlib-cfc-rpow}, (F2) is \tref{mathlib-order-spectrum} and (F3) is the last sentence of
+\tref{mathlib-cfc-norm-le}.
+
+\step{1}{1} $\tfrac34\le m\le1$.
+\pf $0\le\varepsilon\le\tfrac12$ gives $0\le\varepsilon^2\le\tfrac14$.
+
+\step{1}{2} $X$ is self-adjoint and $\adj{W}W=\one-X$.
+\pf $Q$ is a projection, so $\adj{Q}=Q=Q^2$ (\dref{projection}). Hence $\adj{X}=\adj{U}\adj{Q}U=X$. Also
+$\adj{(\one-Q)}=\one-Q$ and $(\one-Q)^2=\one-2Q+Q^2=\one-Q$. So
+$\adj{W}W=\adj{U}(\one-Q)(\one-Q)U=\adj{U}U-\adj{U}QU=\one-X$, using $\adj{U}U=\one$ (\dref{isometry}).
+
+\step{1}{3} For every $k\in K$, $\ip{k}{Xk}=\norm{k}^2-\norm{Wk}^2$ and
+$m\norm{k}^2\le\RePart\ip{k}{Xk}\le\norm{k}^2$.
+\pf By $\langle1\rangle2$, $\ip{k}{Xk}=\ip{k}{k}-\ip{k}{\adj{W}Wk}=\norm{k}^2-\ip{Wk}{Wk}$. And
+$0\le\norm{Wk}^2\le\norm{W}^2\norm{k}^2\le\varepsilon^2\norm{k}^2$ by the hypothesis $\norm{W}\le\varepsilon$.
+
+\step{1}{4} (lower) $m\one\le X\le\one$ in the Loewner order.
+\pf By \dref{loewner-order} it must be shown that $\one-X$ and $X-m\one$ are self-adjoint with
+$\RePart\ip{k}{(\one-X)k}\ge0$ and $\RePart\ip{k}{(X-m\one)k}\ge0$ for all $k\in K$. They are self-adjoint by
+$\langle1\rangle2$, since $m$ is real. By $\langle1\rangle3$ the numbers $\ip{k}{Xk}$ are real, and
+$\RePart\ip{k}{(\one-X)k}=\norm{k}^2-\RePart\ip{k}{Xk}\ge0$ and $\RePart\ip{k}{(X-m\one)k}=\RePart\ip{k}{Xk}-m\norm{k}^2\ge0$.
+
+\step{1}{5} $X\ge0$ and $X$ is invertible. So $R=X^{-1/2}$ and $V=QUR$ are defined as in \dref{polar-isometry}.
+\pf By $\langle1\rangle1$ and $\langle1\rangle3$, $\RePart\ip{k}{Xk}\ge m\norm{k}^2\ge0$, and $X$ is self-adjoint by
+$\langle1\rangle2$, so $X\ge0$. If $Xk=0$, then $0=\RePart\ip{k}{Xk}\ge\tfrac34\norm{k}^2$, so $k=0$. So $X$ is injective,
+hence bijective, as $K$ is finite-dimensional. (For $K=0$ this is trivially true.)
+
+\step{1}{6} $\adj{R}=R$ and $RXR=\one$.
+\pf $X\ge0$ by $\langle1\rangle5$, so $R\ge0$ is self-adjoint by (F1). $X$ is invertible by $\langle1\rangle5$, so by
+(F1), $RXR=X^{-1/2}X^{1}X^{-1/2}=X^{-1/2+1-1/2}=X^{0}=\one$.
+
+\step{1}{7} $\norm{R-\one}\le m^{-1/2}-1$.
+\step{2}{1} Every $\lambda\in\sigma(X)$ satisfies $m\le\lambda\le1$.
+\pf $\langle1\rangle4$ and (F2), applied to $a=X$ with $r=m$ and with $r=1$.
+\step{2}{2} If $m\le\lambda\le1$, then $0\le\lambda^{-1/2}-1\le m^{-1/2}-1$.
+\pf By $\langle1\rangle1$, $0<m\le\lambda\le1$, and $\lambda\mapsto\lambda^{-1/2}$ is decreasing on $(0,\infty)$,
+so $1=1^{-1/2}\le\lambda^{-1/2}\le m^{-1/2}$.
+\step{2}{3} \textsc{qed} of $\langle1\rangle7$.
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$, $\abs{\lambda^{-1/2}-1}\le m^{-1/2}-1$ for all
+$\lambda\in\sigma(X)$, and $m^{-1/2}-1\ge0$. Apply (F3) with $a=X$, $y=-\tfrac12$ and $c=m^{-1/2}-1$.
+
+\step{1}{8} $\norm{R-\one}\le\varepsilon^2/(1-\varepsilon^2)$.
+\pf For $0<m\le1$ the function $y\mapsto m^{y}$ is decreasing, so $m^{-1/2}\le m^{-1}$. Hence by
+$\langle1\rangle7$ and $\langle1\rangle1$, $\norm{R-\one}\le m^{-1}-1=(1-m)/m=\varepsilon^2/(1-\varepsilon^2)$.
+
+\step{1}{9} $\varepsilon^2/(1-\varepsilon^2)\le\varepsilon$.
+\pf As $m>0$ by $\langle1\rangle1$, this says $\varepsilon^2\le\varepsilon(1-\varepsilon^2)$, i.e.\
+$\varepsilon(1-\varepsilon-\varepsilon^2)\ge0$. Here $\varepsilon\ge0$ and
+$1-\varepsilon-\varepsilon^2\ge1-\tfrac12-\tfrac14>0$.
+
+\step{1}{10} (isometry) $\adj{V}V=\one$.
+\pf By $\langle1\rangle5$, $V=QUR$, and $\adj{R}=R$ by $\langle1\rangle6$, so $\adj{V}=R\adj{U}Q$. Hence
+$\adj{V}V=R\adj{U}Q^2UR=R\adj{U}QUR=RXR=\one$, using $Q^2=Q$ and $\langle1\rangle6$.
+
+\step{1}{11} (range) $QV=V$, and $\ran{V}\subseteq\ran{Q}$.
+\pf $QV=Q^2UR=QUR=V$. So every $Vk=Q(Vk)$ lies in $\ran{Q}$.
+
+\step{1}{12} (onto) If $\dimn{\ran{Q}}=\dimn{K}$, then $V\adj{V}=Q$.
+\step{2}{1} $\dimn{\ran{V}}=\dimn{K}$.
+\pf If $Vk=0$, then $k=\adj{V}Vk=0$ by $\langle1\rangle10$. So $V$ is injective and its range has the dimension of $K$.
+\step{2}{2} $\ran{V}=\ran{Q}$.
+\pf $\ran{V}\subseteq\ran{Q}$ by $\langle1\rangle11$, and both have dimension $\dimn{K}$ by $\langle2\rangle1$ and the
+hypothesis. A subspace of a finite-dimensional space with the same dimension is the whole space.
+\step{2}{3} $V\adj{V}Q=Q$.
+\pf Let $h\in H$. By $\langle2\rangle2$ there is $k\in K$ with $Qh=Vk$. Then
+$V\adj{V}Qh=V\adj{V}Vk=Vk=Qh$ by $\langle1\rangle10$.
+\step{2}{4} $V\adj{V}Q=V\adj{V}$.
+\pf $QV\adj{V}=V\adj{V}$ by $\langle1\rangle11$. Take adjoints: $\adj{(QV\adj{V})}=V\adj{V}Q$ and
+$\adj{(V\adj{V})}=V\adj{V}$.
+\step{2}{5} \textsc{qed} of $\langle1\rangle12$.
+\pf $Q=V\adj{V}Q=V\adj{V}$ by $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{13} $\norm{QU}\le1$.
+\pf For $k\in K$, $\norm{QUk}^2=\ip{QUk}{QUk}=\ip{k}{\adj{U}\adj{Q}QUk}=\RePart\ip{k}{Xk}\le\norm{k}^2$ by
+$\adj{Q}Q=Q$ and $\langle1\rangle3$.
+
+\step{1}{14} $V-U=QU(R-\one)-W$.
+\pf $QU(R-\one)-W=QUR-QU-U+QU=V-U$.
+
+\step{1}{15} (close) $\norm{V-U}\le\varepsilon+\varepsilon^2/(1-\varepsilon^2)\le2\varepsilon$.
+\pf By $\langle1\rangle14$, the triangle inequality, submultiplicativity of the operator norm, $\langle1\rangle13$,
+$\langle1\rangle8$ and the hypothesis $\norm{W}\le\varepsilon$,
+$\norm{V-U}\le\norm{QU}\,\norm{R-\one}+\norm{W}\le\varepsilon^2/(1-\varepsilon^2)+\varepsilon$. The second inequality is
+$\langle1\rangle9$.
+
+\qedstep{1}
+\pf (lower) is $\langle1\rangle4$ and $\langle1\rangle5$. The other outputs are $\langle1\rangle10$, $\langle1\rangle11$,
+$\langle1\rangle12$ and $\langle1\rangle15$.
+\end{proof}
+\begin{remark}
+Finite dimension is used only for the invertibility of $X$ in $\langle1\rangle5$ and for (onto), where it is
+essential. No constant depends on a dimension.
+\end{remark}

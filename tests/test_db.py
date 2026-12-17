@@ -114,6 +114,31 @@ class Check(unittest.TestCase):
         self.write("modules/a/lamport.tex", "other proof")
         self.assertIn("changed since acceptance", self.errors())
 
+    def test_upstream_review_replaces_ours(self):
+        self.write("modules/a/module.toml", module("a", extra='upstream_review = "research/reviews/a.md @ abc"'))
+        self.write("modules/a/lamport.tex", "proof")
+        DB(self.root).accept("a")
+        self.assertEqual(self.errors(), "")
+
+    def test_review_waiver(self):
+        waive = 'review_waived = "research/reviews/a.md @ abc"\n'
+        self.write("modules/a/module.toml", module("a", extra=waive + 'rows = ["A1"]'))
+        self.write("modules/a/lamport.tex", r"\step{1}{1} x")
+        DB(self.root).accept("a")
+        self.assertEqual(self.errors(), "")
+        self.write("modules/a/lamport.tex", r"\step{1}{1} x" * 21)
+        self.assertIn("at most 20", self.errors())
+        self.write("modules/a/module.toml", module("a", inputs=use("truth", "t"), extra=waive))
+        self.assertIn("without an upstream row", self.errors())
+        self.assertIn("uses a literature truth", self.errors())
+
+    def test_mathlib_truth_needs_signature(self):
+        self.write("db/truths/a.toml", TRUTHS.replace("candidate", "blessed").replace(
+            'source = "x"', 'source = "Mathlib v4"\nlean = "Foo.bar, Foo.baz"') + 'checked_by = "x"\n')
+        self.write("db/truths/mathlib-signatures.txt", "## Foo.bar\n@Foo.bar : True\n")
+        self.assertNotIn("no signature for Foo.bar", self.errors())
+        self.assertIn("no signature for Foo.baz", self.errors())
+
     def test_accepted_needs_accepted_inputs_and_blessed_truths(self):
         self.write("modules/b/module.toml", module("b", "accepted", use("module", "a.main") + use("truth", "t", "k")))
         e = self.errors()
@@ -127,6 +152,14 @@ class Check(unittest.TestCase):
         self.write("modules/b/lamport.tex", "")
         self.write("lean/CftAnyons/Results/B.lean", "import CftAnyons.Results.A\n")
         self.assertIn("not a declared input", self.errors())
+
+    def test_mathlib_output_needs_no_restatement(self):
+        head = 'lean_module = "CftAnyons.Results.A"'
+        self.write("lean/CftAnyons/Results/A.lean", "")
+        self.write("modules/a/module.toml", module("a", "lean", extra=head) + 'lean = "Foo.bar"\n')
+        self.assertIn("no Lean declaration", self.errors())
+        self.write("modules/a/module.toml", module("a", "lean", extra=head) + 'lean = "Foo.bar"\nmathlib = true\n')
+        self.assertNotIn("no Lean declaration", self.errors())
 
 
 if __name__ == "__main__":

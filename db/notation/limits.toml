@@ -1,0 +1,151 @@
+# Symbols of the limits strand: stage comparisons, lattice modes, finite differences.
+# Conventions follow ~/Projects/cft-anyons/notes/formalisation.md: Λ is always the comparison from
+# the continuum into a stage, J the embedding of a stage, V the state isometry between stages,
+# α the observable map between stages.
+
+[[notation]]
+id = "limit-space"
+macro = '\Hlim'
+latex = '\mathcal{H}'
+reads = "the limit Hilbert space of a stage comparison"
+type = "complex inner product space"
+lean = "𝓗"
+
+[[notation]]
+id = "stage-space"
+macro = '\Hst'
+args = 1
+latex = '\mathcal{H}_{#1}'
+reads = "the Hilbert space of stage #1"
+type = "complex inner product space"
+lean = "H i"
+
+[[notation]]
+id = "comparison"
+macro = '\Cmp'
+args = 1
+latex = '\Lambda_{#1}'
+reads = "the comparison of stage #1, a contraction from the limit space into the stage"
+type = "𝓗 →L[ℂ] H i"
+lean = "S.Λ i"
+
+[[notation]]
+id = "stage-embedding-map"
+macro = '\Emb'
+args = 1
+latex = 'J_{#1}'
+reads = "the isometric embedding of stage #1 into the limit space"
+type = "H i →ₗᵢ[ℂ] 𝓗"
+lean = "S.J i"
+
+[[notation]]
+id = "lift-domain"
+macro = '\Dlim'
+latex = '\mathcal{D}'
+reads = "the dense domain of a family of lifts"
+type = "Submodule ℂ 𝓗"
+lean = "Λ.dom"
+
+[[notation]]
+id = "lift"
+macro = '\lift'
+args = 1
+latex = '\Lambda^{\mathcal{D}}_{#1}'
+reads = "the lift of stage #1, a linear map from the dense domain into the stage; R1 calls it Λ_N"
+type = "dom →ₗ[ℂ] H i"
+lean = "Λ.lift i"
+
+[[notation]]
+id = "stage-step"
+macro = '\Step'
+args = 1
+latex = 'V_{#1}'
+reads = "the state isometry from stage #1 to stage #1+1"
+type = "H k →ₗᵢ[ℂ] H (k+1)"
+lean = "T.V k"
+
+[[notation]]
+id = "fdiff"
+macro = '\fdiff'
+latex = '\Delta'
+reads = "forward difference in an integer variable, named by a subscript: (Δf)(m) = f(m+1) - f(m)"
+type = "(ℤ → M) → (ℤ → M)"
+lean = "fwdDiff 1 f, written Δ_[1] f"
+
+[[notation]]
+id = "root-of-unity"
+macro = '\rou'
+args = 1
+latex = '\omega_{#1}'
+reads = "the root of unity exp(2πi/#1)"
+type = "ℂ"
+lean = "ZMod.stdAddChar (1 : ZMod N); its k-th power is ZMod.stdAddChar k"
+
+[[notation]]
+id = "cyclic-distance"
+macro = '\cdist'
+args = 2
+latex = 'd_{\circ}(#1,#2)'
+reads = "cyclic distance of two sites of a ring"
+type = "ZMod N → ZMod N → ℕ"
+lean = "((j - l).valMinAbs).natAbs"
+
+[[notation]]
+id = "ad"
+macro = '\ad'
+latex = '\operatorname{ad}'
+reads = "adjoint action, ad_X(Y) = [X,Y]"
+type = "A → A → A"
+lean = "LieAlgebra.ad, or ⁅X, ·⁆"
+
+[[notation]]
+id = "domain"
+macro = '\Dom'
+latex = '\operatorname{Dom}'
+reads = "domain of an unbounded operator"
+type = "LinearPMap → Submodule"
+lean = "T.domain"
+
+[[notation]]
+id = "circle"
+macro = '\Circ'
+latex = '\mathbb{T}'
+reads = "the circle R/Z of length one"
+type = "compact abelian group"
+lean = "UnitAddCircle"
+
+[[notation]]
+id = "continuous-functions"
+macro = '\Cont'
+args = 1
+latex = 'C(#1)'
+reads = "complex continuous functions on #1 with the sup norm"
+type = "Banach algebra"
+lean = "C(X, ℂ)"
+
+[[notation]]
+id = "real-part"
+macro = '\RePart'
+latex = '\operatorname{Re}'
+reads = "real part"
+type = "ℂ → ℝ"
+lean = "Complex.re"
+avoid = ['\\Re\b']
+
+[[notation]]
+id = "imaginary-part"
+macro = '\ImPart'
+latex = '\operatorname{Im}'
+reads = "imaginary part"
+type = "ℂ → ℝ"
+lean = "Complex.im"
+avoid = ['\\Im\b']
+
+[[notation]]
+id = "integer-binomial"
+macro = '\ibinom'
+args = 2
+latex = '\binom{#1}{#2}'
+reads = "the binomial coefficient of an integer #1, which may be negative, over a natural number #2: #1(#1-1)...(#1-#2+1)/#2!"
+type = "ℤ → ℕ → ℤ"
+lean = "Ring.choose x j"

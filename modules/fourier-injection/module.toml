@@ -1,0 +1,128 @@
+id = "fourier-injection"
+title = "Nested Fourier injections compose, carry low modes exactly and converge in energy at rate n^-2"
+kind = "theorem"
+strand = "modes"
+status = "draft"
+rows = ["W11"]
+source_files = ["research/hopping.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.FourierInjection"
+prover = "GPT-6.2 Sol"
+reviewer = ""
+notes = '''W11 item 5 (Step 6 of hopping.md, with the corrections 4 and 5 of its review), stated on the scalar
+blocks $\Ext{p}{\Cn{n}}$ only; the tensor factor $M_{p,\lambda}$ of the source is inert and is added in the
+categorical module. Labels follow W11: $q\in\alpha+\ZZ$, $\gamma=\ee^{2\pi\ii\alpha}$, $\varphi^{(n)}_q=
+\pw{n}{-q}$ (see plane-waves). Throughout $H_n=\dG{p}{h^\gamma_n}$ and $V=\Extm{p}{S^{M\leftarrow N}_\alpha}$.
+"Ground space" is the eigenspace of the least eigenvalue. In item (d) the source's minimisation over
+bend eigenvalues $\lambda$ is replaced by a finite set of twists, which is what it amounts to. The source's item (c) is for
+$p\ge1$; at $p=0$ the block is one line, so the two-dimensional case requires $p\ge1$.'''
+
+[[input]]
+kind = "module"
+name = "onb"
+ref = "plane-waves.onb"
+type = "(planeWave n (j₀ + k))_{k : Fin n} is an orthonormal basis of EuclideanSpace ℂ (Fin n)"
+
+[[input]]
+kind = "module"
+name = "quasi_periodic"
+ref = "plane-waves.quasi_periodic"
+type = "planeWave n (j + n) = planeWave n j"
+
+[[input]]
+kind = "module"
+name = "laplacian_eigen"
+ref = "plane-waves.laplacian_eigen"
+type = "n²(2 - s_γ - s_γ*) e^n_j = 4n² sin²(πj/n) e^n_j for γ = exp(-2πij)"
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "fock-functor.isometry"
+type = "Λ^p of a LinearIsometry is a LinearIsometry with underlying map exteriorPower.map p S"
+
+[[input]]
+kind = "module"
+name = "comp"
+ref = "fock-minors.comp"
+type = "exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
+
+[[input]]
+kind = "module"
+name = "onb_wedge"
+ref = "exterior-inner.onb"
+type = "wedge basis of an orthonormal basis is orthonormal"
+
+[[input]]
+kind = "module"
+name = "intertwine"
+ref = "fock-dgamma.intertwine"
+type = "S ∘ x = y ∘ S → Λ^p S ∘ dΓ_p x = dΓ_p y ∘ Λ^p S"
+
+[[input]]
+kind = "definition"
+ref = "fourier-injection"
+
+[[input]]
+kind = "definition"
+ref = "lattice-laplacian"
+
+[[input]]
+kind = "definition"
+ref = "dgamma"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "plane-wave"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
+[[output]]
+name = "isometry_comp"
+type = "(α : ℝ) (N M L : ℕ) (h₁ : 1 ≤ N) (h₂ : N ≤ M) (h₃ : M ≤ L) : fourierInjection α N M is an isometry ∧ fourierInjection α M L ∘ₗ fourierInjection α N M = fourierInjection α N L"
+statement = '''For real $\alpha$ and $1\le N\le M\le L$, $S^{M\leftarrow N}_\alpha$ is an isometry and $S^{L\leftarrow M}_\alpha S^{M\leftarrow N}_\alpha=S^{L\leftarrow N}_\alpha$.'''
+lean = "CftAnyons.Modes.fourierInjection_isometry_comp"
+
+[[output]]
+name = "energy"
+type = '''(α : ℝ) (n : ℕ) [NeZero n] (q : ℝ) (hq : q ∈ α + ℤ) : with ε = 4n² sin²(πq/n),
+  0 ≤ 4π² q² - ε ∧ 4π² q² - ε ≤ 4π⁴ q⁴ / (3 n²);
+  and for N ≤ M, Q ≥ 0 and x in the span of wedges of φ^{(N)}_{q_i} with q_i ∈ W_N, |q_i| ≤ Q:
+  ‖(H_M ∘ V - V ∘ H_N) x‖ ≤ (4π⁴/3) * p * Q⁴ / N² * ‖x‖'''
+statement = '''Let $\gamma=\ee^{2\pi\ii\alpha}$ and $\varepsilon_n(q)=4n^2\sin^2(\pi q/n)$. Then $h^\gamma_n\pw{n}{-q}=\varepsilon_n(q)\pw{n}{-q}$ and $0\le4\pi^2q^2-\varepsilon_n(q)\le\frac{4\pi^4}{3n^2}q^4$ for every $q\in\alpha+\ZZ$. The map $V$ sends $\pw{N}{-q_0}\wedge\cdots\wedge\pw{N}{-q_{p-1}}$ to $\pw{M}{-q_0}\wedge\cdots\wedge\pw{M}{-q_{p-1}}$ for $q_i\in W_N$, and on the span $\mathcal L_Q$ of such wedges with all $\abs{q_i}\le Q$ one has $\norm{(H_MV-VH_N)x}\le\frac{4\pi^4}{3}\,p\,\frac{Q^4}{N^2}\norm{x}$ for $x\in\mathcal L_Q$.'''
+lean = "CftAnyons.Modes.fourierInjection_energy"
+
+[[output]]
+name = "ground"
+type = '''(α : ℝ) (p n : ℕ) (hn : 1 ≤ n) (hp : p ≤ n) : the least eigenvalue of dGamma p (latticeLaplacian n γ) on ⋀^p ℂ^n has eigenspace
+  spanned by the wedges of p labels in W_n of least |q|; its dimension is 1 if p = n, and for p < n it is 2 if
+  1 ≤ p and ((α ∈ ℤ ∧ Even p) ∨ (α ∈ 1/2 + ℤ ∧ Odd p)), else 1. For 1 ≤ N ≤ M: if p < N, V maps the ground space at N onto the
+  ground space at M; if p = N, into it.'''
+statement = '''Let $n\ge1$ and $p\le n$. The ground space of $\dG{p}{h^\gamma_n}$ on $\Ext{p}{\Cn{n}}$ is spanned by the wedges $\pw{n}{-q_0}\wedge\cdots\wedge\pw{n}{-q_{p-1}}$ over the $p$-element sets of labels in $W_n$ of least $\sum_i\abs{q_i}$, equivalently of least $\sum_i\varepsilon_n(q_i)$. It is one-dimensional if $p=n$. For $p<n$ it is two-dimensional if $p\ge1$ and either $\alpha\in\ZZ$ and $p$ is even, or $\alpha\in\tfrac12+\ZZ$ and $p$ is odd, and one-dimensional otherwise. For $1\le N\le M$, $V$ maps the ground space at $N$ onto the ground space at $M$ if $p<N$, and into it if $p=N$.'''
+lean = "CftAnyons.Modes.fourierInjection_ground"
+
+[[output]]
+name = "ground_energy_limit"
+type = '''(p : ℕ) (α : ℝ) : with E₀(n) the least eigenvalue of dGamma p (latticeLaplacian n γ) for n ≥ max 1 p and
+  E∞ = 4π² · min over p-subsets A of α + ℤ of ∑_{q∈A} q²: ∃ C (depending only on p, not on α), ∀ n ≥ max 1 p, |E₀ n - E∞| ≤ C / n²;
+  and for a finite set of twists A ⊂ ℝ: ∃ n₀ ≥ max 1 p, ∀ n ≥ n₀, every α ∈ A minimising E₀(n, α) over A minimises E∞(α) over A'''
+statement = '''Fix $p$. For each real $\alpha$ let $E_0(n,\alpha)$ be the least eigenvalue of $\dG{p}{h^\gamma_n}$, where $\gamma=\ee^{2\pi\ii\alpha}$, $n\ge1$ and $n\ge p$, and $E_\infty(\alpha)=4\pi^2\min\sum_{q\in A}q^2$ over $p$-element subsets $A\subset\alpha+\ZZ$. Then $\abs{E_0(n,\alpha)-E_\infty(\alpha)}\le C_p/n^2$ for all such $n$, with $C_p$ depending only on $p$. For every finite set $T$ of twists there is $n_0\ge\max(1,p)$ such that for $n\ge n_0$ every $\alpha\in T$ that minimises $E_0(n,\cdot)$ over $T$ also minimises $E_\infty$ over $T$.'''
+lean = "CftAnyons.Modes.fourierInjection_groundEnergy_tendsto"

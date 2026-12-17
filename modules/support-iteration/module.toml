@@ -1,0 +1,98 @@
+id = "support-iteration"
+title = "Supports of powers of a site with a vacancy grow until they fill a fusion subset"
+kind = "proposition"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "053ecaee921108234445085952cb6c4f3742db8f384c6db2e93e90efca74decf"
+rows = ["K10"]
+source_files = ["research/generator.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.SupportIteration"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''K10 item 1 (generator.md §2), on a fusion ring, for any nonnegative element $Y$ containing the unit.
+The source states it for $Y=F(Z)$ with $Z$ in the centre; only the class of $Y$ is used. The dual-closure step
+is the source's weighted sum and uses a Frobenius–Perron dimension $d$, which is a hypothesis here
+(\dref{fp-dimension}). The source calls $Y$ generating when $\Sigma_b=\Irr$ for some $b$; \dref{generating-set} is stated
+with fusion subsets, and generates_iff says that the two agree. Conventions: $\Sigma_n=\Supp{Y^n}$ for $n\ge0$, so $\Sigma_0=\{\funit\}$ and
+$\Sigma_1=\Supp{Y}$; $r$ is the number of labels. The source's "$b\le r-1$ for $r\ge2$, $b=1$ for $r=1$" is
+bound below with $\max(1,r-1)$.'''
+
+[[input]]
+kind = "module"
+name = "frobenius_left"
+ref = "fusion-ring-duality.frobenius_left"
+type = "∀ x y w, F.N x y w = F.N (F.dual x) w y"
+
+[[input]]
+kind = "module"
+name = "fpdim_dual"
+ref = "fpdim-unique.dual"
+type = "F.IsFPDim d → ∀ x, d (F.basis (F.dual x)) = d (F.basis x)"
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fusion-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "fp-dimension"
+
+[[input]]
+kind = "definition"
+ref = "nonnegative-element"
+
+[[input]]
+kind = "definition"
+ref = "fusion-support"
+
+[[input]]
+kind = "definition"
+ref = "fusion-subset"
+
+[[input]]
+kind = "definition"
+ref = "generating-set"
+
+[[output]]
+name = "step"
+type = '''F.IsNonneg Y → 1 ≤ F.basis.repr Y F.unit → ∀ n,
+  F.supp (Y ^ (n + 1)) = {w | ∃ a ∈ F.supp (Y ^ n), ∃ c ∈ F.supp Y, 0 < F.N a c w} ∧
+  F.supp (Y ^ n) ⊆ F.supp (Y ^ (n + 1))'''
+statement = '''Let $Y\in R$ be nonnegative with $\coef{Y}{\funit}\ge1$ and put $\Sigma_n=\Supp{Y^n}$. For every $n\ge0$,
+$\Sigma_{n+1}=\{w\in\Irr:\fus{a}{c}{w}>0\text{ for some }a\in\Sigma_n,\ c\in\Sigma_1\}$ and $\Sigma_n\subseteq\Sigma_{n+1}$.'''
+lean = "CftAnyons.FusionRing.supp_pow_succ"
+
+[[output]]
+name = "stable"
+type = '''F.IsNonneg Y → 1 ≤ F.basis.repr Y F.unit → F.supp (Y ^ (n + 1)) = F.supp (Y ^ n) →
+  ∀ m ≥ n, F.supp (Y ^ m) = F.supp (Y ^ n)'''
+statement = '''With $Y$ as in step, if $\Sigma_{n+1}=\Sigma_n$ then $\Sigma_m=\Sigma_n$ for every $m\ge n$.'''
+lean = "CftAnyons.FusionRing.supp_pow_eq_of_succ_eq"
+
+[[output]]
+name = "bound"
+type = '''F.IsNonneg Y → 1 ≤ F.basis.repr Y F.unit → (∃ n, F.supp (Y ^ n) = Finset.univ) →
+  F.supp (Y ^ max 1 (Fintype.card ι - 1)) = Finset.univ'''
+statement = '''With $Y$ as in step and $r=\card{\Irr}$, if $\Sigma_n=\Irr$ for some $n$ then $\Sigma_{\max(1,r-1)}=\Irr$.'''
+lean = "CftAnyons.FusionRing.supp_pow_card_sub_one"
+
+[[output]]
+name = "closure"
+type = '''F.IsFPDim d → F.IsNonneg Y → 1 ≤ F.basis.repr Y F.unit →
+  F.IsFusionSubset (Finset.univ.filter fun w ↦ ∃ n, w ∈ F.supp (Y ^ n))'''
+statement = '''Let $d$ be a Frobenius–Perron dimension and $Y$ as in step. Then $\Sigma_\infty=\bigcup_n\Sigma_n$ is a
+fusion subset; in particular it is closed under duals.'''
+lean = "CftAnyons.FusionRing.isFusionSubset_iUnion_supp_pow"
+
+[[output]]
+name = "generates_iff"
+type = '''F.IsFPDim d → F.IsNonneg Y → 1 ≤ F.basis.repr Y F.unit →
+  ((∃ n, F.supp (Y ^ n) = Finset.univ) ↔ F.Generates (F.supp Y))'''
+statement = '''Let $d$ be a Frobenius–Perron dimension and $Y$ as in step. Then $\Sigma_n=\Irr$ for some $n$ if and
+only if $\Supp{Y}$ generates, that is, lies in no proper fusion subset.'''
+lean = "CftAnyons.FusionRing.exists_supp_pow_eq_univ_iff"

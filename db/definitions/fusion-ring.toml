@@ -1,0 +1,224 @@
+# Definitions of the strand "fusion" at the level of fusion rings. No category theory.
+# A fusion ring is a ring R with a based structure (EGNO, Def. 3.1.3 and 3.1.7), carried as explicit data
+# (ARCHITECTURE decision 7). Its Frobenius–Perron dimension is a hypothesis-carrying predicate on a
+# character: existence (Perron–Frobenius) is not proved in Mathlib v4.36.0 and enters as data.
+
+[[definition]]
+id = "fusion-ring"
+term = "fusion ring"
+statement = '''A fusion ring on a ring $R$ with finite label set $\Irr$ consists of a $\ZZ$-basis
+$(\bas{x})_{x\in\Irr}$ of $R$, a unit label $\funit\in\Irr$ with $\bas{\funit}=1$ and an involution
+$x\mapsto\dual{x}$ of $\Irr$ such that, writing $\bas{x}\bas{y}=\sum_w c_{xy}^w\bas{w}$ with $c_{xy}^w\in\ZZ$:
+(i) $c_{xy}^w\ge0$ for all $x,y,w$;
+(ii) $c_{xy}^{\funit}=1$ if $y=\dual{x}$ and $0$ otherwise;
+(iii) $c_{xy}^w=c_{\dual{y}\dual{x}}^{\dual{w}}$ for all $x,y,w$, that is, the $\ZZ$-linear map $\bas{x}\mapsto\bas{\dual{x}}$
+is an anti-automorphism.
+$R$ need not be commutative. Source: EGNO Def. 3.1.3 (based ring) and 3.1.7 (fusion ring = unital based
+ring of finite rank).'''
+lean = "CftAnyons.FusionRing"
+lean_status = "project"
+uses = ["fusion-labels", "fusion-basis-element", "fusion-dual-symbol", "fusion-unit-label", "integers"]
+lean_form = '''structure FusionRing (ι : Type*) [Fintype ι] [DecidableEq ι] (R : Type*) [Ring R] where
+  basis : Module.Basis ι ℤ R
+  unit : ι
+  basis_unit : basis unit = 1
+  dual : ι → ι
+  dual_dual : ∀ i, dual (dual i) = i
+  repr_nonneg : ∀ i j k, 0 ≤ basis.repr (basis i * basis j) k
+  repr_unit : ∀ i j, basis.repr (basis i * basis j) unit = if j = dual i then 1 else 0
+  repr_dual : ∀ i j k, basis.repr (basis i * basis j) k = basis.repr (basis (dual j) * basis (dual i)) (dual k)'''
+
+[[definition]]
+id = "fusion-coefficient"
+term = "fusion multiplicity"
+statement = '''For a fusion ring, $\fus{x}{y}{w}\in\NN$ is the coefficient of $\bas{w}$ in $\bas{x}\bas{y}$, so that
+$\bas{x}\bas{y}=\sum_{w\in\Irr}\fus{x}{y}{w}\bas{w}$.'''
+lean = "CftAnyons.FusionRing.N"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-coefficient-symbol"]
+lean_form = "noncomputable def N (F : FusionRing ι R) (i j k : ι) : ℕ := (F.basis.repr (F.basis i * F.basis j) k).toNat"
+
+[[definition]]
+id = "fusion-dual-map"
+term = "dual map of a fusion ring"
+statement = '''The $\ZZ$-linear map $R\to R$, $X\mapsto\dual{X}$, with $\dual{(\bas{x})}=\bas{\dual{x}}$.'''
+lean = "CftAnyons.FusionRing.dualMap"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-dual-symbol"]
+lean_form = "noncomputable def dualMap (F : FusionRing ι R) : R →ₗ[ℤ] R := F.basis.constr ℤ fun i ↦ F.basis (F.dual i)"
+
+[[definition]]
+id = "fp-dimension"
+term = "Frobenius–Perron dimension"
+statement = '''A Frobenius–Perron dimension of a fusion ring is a ring homomorphism $d\colon R\to\RR$ with
+$d(\bas{x})>0$ for every $x\in\Irr$. We write $d_x=d(\bas{x})$. It is unique when it exists
+(module fpdim-unique); existence is EGNO Prop. 3.3.6 and is not used as a fact: every theorem that needs it
+takes $d$ as a hypothesis. The fusion ring is integral for $d$ when every $d_x\in\ZZ$.'''
+lean = "CftAnyons.FusionRing.IsFPDim"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-basis-element", "real"]
+lean_form = "def IsFPDim (F : FusionRing ι R) (d : R →+* ℝ) : Prop := ∀ i, 0 < d (F.basis i)"
+
+[[definition]]
+id = "nonnegative-element"
+term = "nonnegative element of a fusion ring"
+statement = '''An element $X\in R$ with $\coef{X}{x}\ge0$ for every $x\in\Irr$, that is, the class of an object.'''
+lean = "CftAnyons.FusionRing.IsNonneg"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-coordinate"]
+lean_form = "def IsNonneg (F : FusionRing ι R) (X : R) : Prop := ∀ i, 0 ≤ F.basis.repr X i"
+
+[[definition]]
+id = "full-support"
+term = "full support"
+statement = '''An element $X\in R$ has full support when $\coef{X}{x}\ge1$ for every $x\in\Irr$. In particular it is
+nonnegative and contains the unit.'''
+lean = "CftAnyons.FusionRing.FullSupport"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-coordinate"]
+lean_form = "def FullSupport (F : FusionRing ι R) (X : R) : Prop := ∀ i, 1 ≤ F.basis.repr X i"
+
+[[definition]]
+id = "fusion-support"
+term = "fusion support"
+statement = '''The support of $X\in R$ is $\Supp{X}=\{x\in\Irr:\coef{X}{x}\ne0\}$.'''
+lean = "CftAnyons.FusionRing.supp"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-coordinate", "fusion-support-symbol"]
+lean_form = "noncomputable def supp (F : FusionRing ι R) (X : R) : Finset ι := (F.basis.repr X).support"
+
+[[definition]]
+id = "fusion-subset"
+term = "fusion subset"
+statement = '''A set $S\subseteq\Irr$ with $\funit\in S$, $\dual{x}\in S$ for $x\in S$, and $\Supp{\bas{x}\bas{y}}\subseteq S$ for
+$x,y\in S$. These are the label sets of the based subrings, and of the fusion subcategories when the ring is
+a Grothendieck ring.'''
+lean = "CftAnyons.FusionRing.IsFusionSubset"
+lean_status = "project"
+uses = ["fusion-ring", "fusion-support", "fusion-dual-symbol", "fusion-unit-label"]
+lean_form = '''def IsFusionSubset (F : FusionRing ι R) (S : Finset ι) : Prop :=
+  F.unit ∈ S ∧ (∀ i ∈ S, F.dual i ∈ S) ∧ ∀ i ∈ S, ∀ j ∈ S, F.supp (F.basis i * F.basis j) ⊆ S'''
+
+[[definition]]
+id = "generating-set"
+term = "generating set of labels"
+statement = '''A set $A\subseteq\Irr$ generates when every fusion subset containing $A$ is all of $\Irr$.'''
+lean = "CftAnyons.FusionRing.Generates"
+lean_status = "project"
+uses = ["fusion-subset"]
+lean_form = '''def Generates (F : FusionRing ι R) (A : Finset ι) : Prop :=
+  ∀ S, F.IsFusionSubset S → A ⊆ S → S = Finset.univ'''
+
+[[definition]]
+id = "fusion-table"
+term = "fusion table"
+statement = '''A fusion table on a finite label set $\Irr$ is a table of numbers $c_{xy}^w\in\NN$ with a unit label
+$\funit$ and an involution $x\mapsto\dual{x}$ such that $c_{\funit y}^w=1$ if $w=y$ and $0$ otherwise,
+$\sum_w c_{xy}^wc_{wz}^u=\sum_w c_{yz}^wc_{xw}^u$, $c_{xy}^{\funit}=1$ if $y=\dual{x}$ and $0$ otherwise, and
+$c_{xy}^w=c_{\dual{y}\dual{x}}^{\dual{w}}$. That $\funit$ is also a right unit follows. For a concrete table all
+conditions are decidable.'''
+lean = "CftAnyons.FusionTable"
+lean_status = "project"
+uses = ["fusion-labels", "fusion-unit-label", "fusion-dual-symbol", "naturals"]
+lean_form = '''structure FusionTable (ι : Type*) [Fintype ι] [DecidableEq ι] where
+  mult : ι → ι → ι → ℕ
+  unit : ι
+  dual : ι → ι
+  unit_mult : ∀ j k, mult unit j k = if j = k then 1 else 0
+  mult_assoc : ∀ i j k l, ∑ w, mult i j w * mult w k l = ∑ w, mult j k w * mult i w l
+  dual_dual : ∀ i, dual (dual i) = i
+  mult_unit : ∀ i j, mult i j unit = if j = dual i then 1 else 0
+  mult_dual : ∀ i j k, mult i j k = mult (dual j) (dual i) (dual k)'''
+
+[[definition]]
+id = "fusion-table-ring"
+term = "ring of a fusion table"
+statement = '''The free abelian group on $\Irr$ with the $\ZZ$-bilinear product $x\cdot y=\sum_w c_{xy}^w\,w$ and unit
+$\funit$. It need not be commutative.'''
+lean = "CftAnyons.FusionTable.Carrier"
+lean_status = "project"
+uses = ["fusion-table", "integers"]
+lean_form = "structure Carrier (T : FusionTable ι) where coeff : ι → ℤ  -- with a Ring instance"
+
+[[definition]]
+id = "fusion-table-fusion-ring"
+term = "fusion ring of a fusion table"
+statement = '''The fusion ring on the ring of a fusion table whose basis is $\Irr$, with the unit label and the duality
+of the table. Its fusion multiplicities are the entries of the table.'''
+lean = "CftAnyons.FusionTable.toFusionRing"
+lean_status = "project"
+uses = ["fusion-table-ring", "fusion-ring", "fusion-coefficient"]
+lean_form = "noncomputable def toFusionRing (T : FusionTable ι) : FusionRing ι T.Carrier"
+
+[[definition]]
+id = "lift-data"
+term = "lift data"
+statement = '''Lift data over a fusion ring is the multiplicity shadow of the forgetful functor of the centre:
+a finite set $\kappa$ (the central simples) with a distinguished element $\mathbf 1_\kappa$ (the central unit)
+and multiplicities $m\colon\kappa\times\Irr\to\NN$ (read $m_{\sigma a}=[F(\sigma):a]$) such that
+$m_{\mathbf 1_\kappa a}=1$ if $a=\funit$ and $0$ otherwise, and every $\sigma$ has some $a$ with $m_{\sigma a}>0$.
+The underlying element of $\sigma$ is $F(\sigma)=\sum_a m_{\sigma a}\bas{a}\in R$, and of $n\colon\kappa\to\NN$ it is
+$F(n)=\sum_\sigma n_\sigma F(\sigma)$.'''
+lean = "CftAnyons.FusionRing.LiftData"
+lean_status = "todo"
+uses = ["fusion-ring", "fusion-basis-element", "fusion-unit-label", "naturals"]
+lean_form = '''structure LiftData (F : FusionRing ι R) where
+  κ : Type*
+  [fintype : Fintype κ]
+  [decEq : DecidableEq κ]
+  one : κ
+  mult : κ → ι → ℕ
+  mult_one : ∀ a, mult one a = if a = F.unit then 1 else 0
+  exists_pos : ∀ σ, ∃ a, 0 < mult σ a'''
+
+[[definition]]
+id = "half-e8-labels"
+term = "labels of half-E8"
+statement = '''The four labels $\funit,x,y,t$ of the half-$E_8$ fusion ring.'''
+lean = "CftAnyons.HalfE8.Label"
+lean_status = "project"
+uses = ["fusion-unit-label"]
+lean_form = "inductive Label | one | x | y | t  deriving DecidableEq, Repr  -- with a Fintype instance"
+
+[[definition]]
+id = "half-e8-fusion-table"
+term = "half-E8 fusion table"
+statement = '''The fusion table on the labels $\funit,x,y,t$, all self-dual, with the multiplicities of
+\dref{half-e8-fusion-ring}.'''
+lean = "CftAnyons.HalfE8.fusionTable"
+lean_status = "project"
+uses = ["fusion-table", "half-e8-labels"]
+lean_form = "def fusionTable : FusionTable Label  -- mult is the table, the axioms are proved by decide"
+
+[[definition]]
+id = "half-e8-fusion-ring"
+term = "half-E8 fusion ring"
+statement = '''The fusion ring on the labels $\funit,x,y,t$, all self-dual, with unit $\funit$, commutative, and
+$x^2=\funit+x+y$, $xy=x+2y+t$, $xt=y$, $y^2=\funit+2x+3y+t$, $yt=x+y$, $t^2=\funit+t$
+(table H1 of research/half-e8.md at 277bbb3). The Lean prover chooses the carrier ring (for instance the
+$\ZZ$-span of the fusion matrices, or a generic constructor from a multiplication table, which then gets its
+own entry).'''
+lean = "CftAnyons.HalfE8.fusionRing"
+lean_status = "project"
+uses = ["fusion-ring", "half-e8-labels"]
+lean_form = "noncomputable def fusionRing : FusionRing Label fusionTable.Carrier := fusionTable.toFusionRing"
+
+[[definition]]
+id = "lift-data-under"
+term = "underlying element of a site"
+statement = '''For lift data and $n\colon\kappa\to\NN$, the element $F(n)=\sum_{\sigma\in\kappa}n_\sigma\sum_{a\in\Irr}m_{\sigma a}\bas{a}\in R$.
+For a single central simple, $F(\sigma)=F(\delta_\sigma)$.'''
+lean = "CftAnyons.FusionRing.LiftData.under"
+lean_status = "todo"
+uses = ["lift-data", "fusion-basis-element"]
+lean_form = "def under (L : F.LiftData) (n : L.κ → ℕ) : R := ∑ σ, ∑ a, (n σ * L.mult σ a : ℕ) • F.basis a"
+
+[[definition]]
+id = "admissible-site"
+term = "admissible site"
+statement = '''For lift data, $n\colon\kappa\to\NN$ is an admissible site when it has a vacancy, $n_{\mathbf 1_\kappa}\ge1$, and
+$\Supp{F(n)}$ generates.'''
+lean = "CftAnyons.FusionRing.LiftData.Admissible"
+lean_status = "todo"
+uses = ["lift-data-under", "generating-set", "fusion-support"]
+lean_form = "def Admissible (L : F.LiftData) (n : L.κ → ℕ) : Prop := 1 ≤ n L.one ∧ F.Generates (F.supp (L.under n))"

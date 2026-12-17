@@ -1,0 +1,70 @@
+id = "central-term-scalar"
+title = "An irreducible family of coarsely local operators makes the central term a real scalar"
+kind = "proposition"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "dd233e9e37aa267cb69280add7da797742caf8a6bdf188ed99212be05fd5119e"
+rows = ["R1"]
+source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.CentralTermScalar"
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''Step 5 of R1 (virasoro.md §3). Hypothesis (O), together with the observable part of (L), is
+replaced by the definition coarsely-local, which is what the proof uses and which they imply: in the
+source, (L) says ℓ_j commutes with every observable supported outside the R-neighbourhood of j, and (O)
+says A_N is supported over a proper closed arc I. We allow any closed proper subset I of the circle.
+This is a generalisation at no cost. The output commute_limit is the general fact behind the step.
+Reality of b uses that B is Hermitian, from the adjoint relation of bracket-differences.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mode-system"
+
+[[input]]
+kind = "definition"
+ref = "mobius-ward"
+
+[[input]]
+kind = "definition"
+ref = "smeared-bracket"
+
+[[input]]
+kind = "definition"
+ref = "coarsely-local"
+
+[[input]]
+kind = "module"
+name = "limit"
+ref = "local-average-limit.limit"
+type = "B̄ bounded, B̄ = B on 𝒟, T_i(g) → 6(∫g) B̄ weakly for g ∈ C(𝕋)"
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "local-average-limit.bound"
+type = "‖C_i(g)‖ ≤ K‖g‖"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "bracket-differences.adjoint"
+type = "⟨L^s_{-m} η, ξ⟩ = ⟨η, L^s_m ξ⟩ on 𝒟"
+
+[[output]]
+name = "commute_limit"
+type = '''{ι 𝓗 : Type*} {l : Filter ι} [l.NeBot] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
+  (X Y : ι → 𝓗 →L[ℂ] 𝓗) (X₀ Y₀ : 𝓗 →L[ℂ] 𝓗)
+  (hX : ∀ η ξ, Tendsto (fun i ↦ ⟪η, X i ξ⟫_ℂ) l (𝓝 ⟪η, X₀ ξ⟫_ℂ)) (hXb : ∃ K, ∀ᶠ i in l, ‖X i‖ ≤ K)
+  (hY : ∀ ξ, Tendsto (fun i ↦ Y i ξ) l (𝓝 (Y₀ ξ))) (hY' : ∀ ξ, Tendsto (fun i ↦ (Y i)† ξ) l (𝓝 (Y₀† ξ)))
+  (hc : ∀ᶠ i in l, X i * Y i = Y i * X i) : X₀ * Y₀ = Y₀ * X₀'''
+statement = '''Let $l$ be a nontrivial filter, $X_i\to X$ in the weak operator topology with $\norm{X_i}$ eventually bounded, and $Y_i\to Y$, $\adj{Y_i}\to\adj{Y}$ strongly, all on a complex Hilbert space, with $X_iY_i=Y_iX_i$ eventually. Then $XY=YX$.'''
+lean = "CftAnyons.mul_comm_of_tendsto_weak_of_tendsto_strongStar"
+
+[[output]]
+name = "scalar"
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (s : ℤˣ) (hW : IsMobiusWard ℂ (M.L s)) (𝒜 : Set (𝓗 →L[ℂ] 𝓗))
+  (h𝒜 : ∀ T : 𝓗 →L[ℂ] 𝓗, (∀ A ∈ 𝒜, T * A = A * T) → ∃ z : ℂ, T = z • 1) (hloc : ∀ A ∈ 𝒜, M.CoarselyLocal A) :
+  ∃ b : ℝ, ∀ ξ : M.dom, ((⁅M.L s 2, M.L s (-2)⁆ - (4 : ℂ) • M.L s 0) ξ : 𝓗) = ((6 * b : ℝ) : ℂ) • (ξ : 𝓗)'''
+statement = '''Let a local mode system along a nontrivial filter satisfy the Möbius Ward identities for chirality $s$, and let $W\subset\BH{\Hlim}$ be a set of coarsely local operators (\dref{coarsely-local}) whose commutant is $\CC\one$. Then $\frac16(\comm{L^s_2}{L^s_{-2}}-4L^s_0)=b^s\one$ on $\Dlim$ for a real number $b^s$.'''
+lean = "CftAnyons.LocalModeSystem.exists_central_scalar"

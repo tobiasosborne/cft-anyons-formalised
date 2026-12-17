@@ -1,0 +1,111 @@
+id = "local-average-limit"
+title = "Smeared brackets of a local mode system converge weakly to a bounded central term"
+kind = "proposition"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "39fdeb68ddc5c01dcf07ef4a79595345a279c5b6f3288c77a37153d04c187d35"
+rows = ["R1"]
+source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.LocalAverageLimit"
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''Step 4 of R1 (virasoro.md §3). C_i(g) is the smeared bracket (dref smeared-bracket) and
+T_i(g) = J_i C_i(g) J_i* in the source. B^s = ([L^s_2, L^s_{-2}] − 4 L^s_0)/6 on 𝒟 is the constant of
+ward-cubic, which needs only the same-chirality Möbius Ward identities. K = 4RC²(2πR)³. The source's
+g_k(x) = e^{2πiskx} is the Fourier character of index sk. The source's Fejér approximation is the
+blessed Mathlib density of trigonometric polynomials. Weak convergence is stated on all of 𝓗; the
+source obtains it from the uniform bound and the density of 𝒟.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mode-system"
+
+[[input]]
+kind = "definition"
+ref = "mobius-ward"
+
+[[input]]
+kind = "definition"
+ref = "smeared-bracket"
+
+[[input]]
+kind = "definition"
+ref = "forward-difference"
+
+[[input]]
+kind = "truth"
+name = "fourier_dense"
+ref = "mathlib-fourier-dense"
+
+[[input]]
+kind = "module"
+name = "commutator_bound"
+ref = "local-commutator-bound.bound"
+type = "‖Σ u_{jl}(ω^{s(j-l)}-1)^p [a_j,b_l]‖ ≤ 4RM²N(2πR/N)^p"
+
+[[input]]
+kind = "module"
+name = "fdiff_geometric"
+ref = "local-commutator-bound.fdiff_geometric"
+type = "Δ^p_m Σ z_x^m c_x = Σ z_x^m (z_x - 1)^p c_x"
+
+[[input]]
+kind = "module"
+name = "mode_bracket"
+ref = "local-commutator-bound.mode_bracket"
+type = "[L_m, L'_n] = Σ_{j,l} ω^{smj+s'nl} [ℓ_j, ℓ'_l]"
+
+[[input]]
+kind = "module"
+name = "bracket_forms"
+ref = "bracket-differences.bracket_forms"
+type = "⟨lift η, [L_{i,m}, L_{i,n}] lift ξ⟩ → ⟨η, [L_m, L_n] ξ⟩"
+
+[[input]]
+kind = "module"
+name = "fourth_diff"
+ref = "bracket-differences.fourth_diff"
+type = "Δ⁴_m [L^s_m, L^s_{k-m}] = 0 in End 𝒟"
+
+[[input]]
+kind = "module"
+name = "third_diff"
+ref = "ward-cubic.third_diff"
+type = "(Δ³_m [L_m, L_{k-m}])(0) = 6 δ_{k,0} B, B = ([L_2,L_{-2}] − 4L_0)/6"
+
+[[input]]
+kind = "module"
+name = "adjoint_lift"
+ref = "lift-forms.adjoint_lift"
+type = "‖J_i* η − lift_i η‖ → 0"
+
+[[input]]
+kind = "module"
+name = "lift_norm"
+ref = "lift-forms.norm"
+type = "‖lift ξ‖ → ‖ξ‖"
+
+[[output]]
+name = "bound"
+type = '''(M : LocalModeSystem l H 𝓗) (s : ℤˣ) :
+  ∀ᶠ i in l, ∀ g : C(UnitAddCircle, ℂ), ‖M.smearedBracket i s g‖ ≤ 4 * M.R * M.C ^ 2 * (2 * Real.pi * M.R) ^ 3 * ‖g‖'''
+statement = '''For a local mode system and each chirality $s$, for all large $i$ and every $g\in\Cont{\Circ}$: $\norm{C^s_i(g)}\le K\norm{g}_\infty$ with $K=4RC^2(2\pi R)^3$.'''
+lean = "CftAnyons.LocalModeSystem.norm_smearedBracket_le"
+
+[[output]]
+name = "lattice_third_diff"
+type = '''(M : LocalModeSystem l H 𝓗) (s : ℤˣ) (k : ℤ) :
+  ∀ᶠ i in l, M.smearedBracket i s (fourier (s * k)) = ((Δ_[1])^[3] (fun m : ℤ ↦ ⁅M.mode i s m, M.mode i s (k - m)⁆)) 0'''
+statement = '''For each $k\in\ZZ$ and all large $i$, $C^s_i(g_k)$ with $g_k(x)=\ee^{2\pi\ii skx}$ equals the third difference at $m=0$ of $m\mapsto\comm{L^s_{i,m}}{L^s_{i,k-m}}$.'''
+lean = "CftAnyons.LocalModeSystem.smearedBracket_fourier"
+
+[[output]]
+name = "limit"
+type = '''[l.NeBot] (M : LocalModeSystem l H 𝓗) (s : ℤˣ) (hW : IsMobiusWard ℂ (M.L s)) :
+  ∃ B : 𝓗 →L[ℂ] 𝓗, ‖B‖ ≤ 4 * M.R * M.C ^ 2 * (2 * Real.pi * M.R) ^ 3 / 6 ∧
+    (∀ ξ : M.dom, B ξ = (6 : ℂ)⁻¹ • ((⁅M.L s 2, M.L s (-2)⁆ - (4 : ℂ) • M.L s 0) ξ : 𝓗)) ∧
+    ∀ (g : C(UnitAddCircle, ℂ)) (η ξ : 𝓗), Tendsto (fun i ↦ ⟪η, ((M.S.J i).toContinuousLinearMap ∘L M.smearedBracket i s g ∘L M.S.Λ i) ξ⟫_ℂ)
+      l (𝓝 (6 * (∫ x, g x) * ⟪η, B ξ⟫_ℂ))'''
+statement = '''Assume in addition that $l$ is nontrivial and that $L^s$ satisfies the Möbius Ward identities (\dref{mobius-ward}). Let $B^s=\frac16(\comm{L^s_2}{L^s_{-2}}-4L^s_0)$ on $\Dlim$. Then $B^s$ extends to a bounded operator $\hat B^s$ on $\Hlim$ with $\norm{\hat B^s}\le K/6$, and for every $g\in\Cont{\Circ}$, $\Emb{i}C^s_i(g)\adj{\Emb{i}}\to6\big(\int_{\Circ}g\big)\hat B^s$ in the weak operator topology along $l$.'''
+lean = "CftAnyons.LocalModeSystem.exists_tendsto_smearedBracket"

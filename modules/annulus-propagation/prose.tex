@@ -1,0 +1,119 @@
+For a bounded positive contraction $T$, write $g(T)$ for the continuous
+functional calculus of the restriction of $g\in\Cont{[0,1]}$ to the spectrum
+of $T$. The calculus is unital, linear and multiplicative, sends the coordinate
+function to $T$, and satisfies $\norm{g(T)}\le\norm{g}_\infty$.
+These facts are \tref{mathlib-cfc-calculus} and \tref{mathlib-cfc-order}.
+In particular $\norm{A},\norm{\Lambda}\le1$ by applying the norm bound to the
+coordinate function. Let $R=AX-X\Lambda$ and $U_k=A^kX-X\Lambda^k$.
+Then $U_0=0$ and $U_{k+1}=AU_k+R\Lambda^k$. Because
+$\norm{\Lambda^k}\le1$ also for $k=0$, the triangle inequality gives
+$\norm{U_{k+1}}\le\norm{U_k}+\norm{R}$. Induction proves the power estimate.
+
+For the functional limit, let $R_i=A_iX_i-X_i\Lambda$ and let
+$F_i(g)=g(A_i)X_i-X_ig(\Lambda)$.
+For a polynomial $p(x)=\sum_{j=0}^n c_jx^j$ with complex coefficients,
+linearity and the power estimate give
+\[
+  \norm{F_i(p)}\le \left(\sum_{j=0}^n j\abs{c_j}\right)\norm{R_i}\to0 .
+\]
+The norm bound of the calculus gives
+$\norm{F_i(g)-F_i(h)}\le 2\norm{X_i}\norm{g-h}_\infty$ for all $g,h$.
+Fix $B\ge1$ with $\norm{X_i}\le B$ eventually and fix $\varepsilon>0$.
+For any $g\in\Cont{[0,1]}$, Weierstrass approximation on $[0,1]$
+gives a polynomial within $\varepsilon/(4B)$ in sup norm. Specifically,
+approximate the real and imaginary parts by real polynomials to accuracy
+$\varepsilon/(8B)$ each and combine them. The polynomial estimate then
+gives $\norm{F_i(g)}<\varepsilon$ eventually.
+If $F\subset\Cont{[0,1]}$ is norm-compact and nonempty, use the finite
+subcover of balls of radius $\varepsilon/(8B)$ centred at functions of $F$.
+For each of those finitely many centres the norm of the defect is eventually
+less than $\varepsilon/4$, so there is a common eventual set on which all
+those bounds and $\norm{X_i}\le B$ hold. The difference estimate gives
+$\norm{F_i(g)}\le\varepsilon/2$ there for every $g\in F$, and hence the
+supremum is less than $\varepsilon$. For the empty set uniform convergence is
+vacuous, with the supremum of nonnegative defects taken to be zero.
+
+For heat and moments, let $t>0$ and set $A_i=\ee^{-tD_i}$ and
+$\Lambda=\ee^{-t\Delta}$. The spectra of $D_i$ and $\Delta$ are nonnegative
+by \dref{loewner-order} and the spectral order bound. The scalar function
+$d\mapsto\ee^{-td}$ takes those spectra into $(0,1]$, so the exponential
+calculus and spectral order bound give $0\le A_i,\Lambda\le\one$.
+For $\tau>0$ and $k\in\NN$, let $g_{k,\tau}(0)=0$ and set
+\[
+  g_{k,\tau}(x)=(-\log x/t)^k x^{\tau/t} \qquad (0<x\le1).
+\]
+Here a zeroth power is $1$, including at $x=1$ where $-\log x=0$.
+For $x>0$, set $d=-\log x/t$ so $g_{k,\tau}(x)=d^k\ee^{-\tau d}$.
+The formula is jointly continuous for $x>0$. For $\tau\ge a>0$ and
+$0<x<1$ we have
+\[
+  0\le d^k\ee^{-\tau d}\le d^k\ee^{-ad}
+     \le \frac{(k+1)!}{a^{k+1}d}.
+\]
+The last bound uses the degree $k+1$ term of the nonnegative series for
+$\ee^{ad}$. Since $d\to\infty$ as $x$ tends to zero from above, the extension
+is jointly continuous on $[a,b]\times[0,1]$ for every $b\ge a>0$. Uniform
+continuity on that compact product implies that $\tau\mapsto g_{k,\tau}$
+is continuous in the sup norm on $[a,b]$. Its image there is norm-compact.
+Any nonempty compact subset of $(0,\infty)$ lies in such an interval.
+
+For any bounded $T\ge0$, composition in the functional calculus gives
+$g_{k,\tau}(\ee^{-tT})=T^k\ee^{-\tau T}$, since
+$g_{k,\tau}(\ee^{-td})=d^k\ee^{-\tau d}$ on the spectrum of $T$.
+The functional limit applied to the compact family for $k=0$ gives the
+uniform heat limit on $[a,b]$. An empty interval has defect supremum zero.
+For each $k$ and $\tau>0$ the singleton family gives the required limit of
+the weighted heat operators.
+
+Suppose $\norm{D_i^mX_i}\le C$ eventually for some $m>k$ and $C\ge0$.
+Choose $E>\norm{\Delta}$ with $E>0$. Let
+$f_E(d)=\min(d,E)^k$ for $d\ge0$. This bounded continuous function is constant
+for $d\ge E$, so the function on $(0,1]$ taking $x$ to $f_E(-\log x/t)$
+extends continuously to $x=0$ by the value $E^k$. Thus the functional limit
+gives $f_E(D_i)X_i-X_if_E(\Delta)\to0$.
+Indeed $0\le\Delta\le\norm{\Delta}\one$ by Cauchy--Schwarz and
+\dref{loewner-order}. This places the spectrum of $\Delta$ in
+$[0,\norm{\Delta}]$, so $f_E(\Delta)=\Delta^k$. To bound the truncation, let $h_E(d)=0$ for
+$0\le d\le E$ and $h_E(d)=(d^k-E^k)/d^m$ for $d>E$. The two pieces agree at
+$E$ by continuity, and $0\le h_E(d)\le1/E^{m-k}$, since for $d>E$ the
+quotient is at most $1/d^{m-k}$. For every $d\ge0$,
+$d^k-f_E(d)=h_E(d)d^m$. Multiplicativity and the norm bound therefore give
+\[
+  \norm{D_i^kX_i-X_i\Delta^k}
+  \le \frac{C}{E^{m-k}}+\norm{f_E(D_i)X_i-X_i\Delta^k}
+\]
+eventually. Given $\varepsilon>0$, take $E$ large enough that the first
+term is less than $\varepsilon/2$ and then use the functional limit for
+the second. This includes $k=0$, for which the truncation error is zero.
+
+For the windows, let $y=Xe$, $\lambda=\ee^{-t\delta}$ and
+$P_E=\projon{\specle{D}{E}}$. From $\Delta e=\delta e$ the exponential
+series gives $\ee^{-t\Delta}e=\lambda e$, including when $e=0$.
+Hence $Re=(\ee^{-tD}-\lambda\one)y$. Choose an orthonormal eigenbasis
+$(v_j)$ for $D$ with eigenvalues $d_j$ and let $y_j=\ip{v_j}{y}$.
+The eigenspace at any real $\mu$ is the span of the basis vectors with
+$d_j=\mu$, since the eigenvector equation makes every coordinate with
+$d_j\ne\mu$ zero. Thus by \dref{spectral-subspace-le} and
+\dref{projection-onto-subspace}, $P_E$ retains the coordinates with
+$d_j\le E$, and $\one-P_E$ retains those with $d_j>E$.
+
+If $E>\delta$, then for each $d_j>E$,
+$\lambda-\ee^{-td_j}\ge\lambda-\ee^{-tE}>0$. Taking squares and summing
+over $d_j>E$ gives
+\[
+  (\lambda-\ee^{-tE})^2\norm{(\one-P_E)y}^2
+  \le \sum_{d_j>E}\abs{\ee^{-td_j}-\lambda}^2\abs{y_j}^2
+  \le \norm{Re}^2 .
+\]
+The final inequality uses Parseval and the eigenvector exponential formula
+on the basis. Taking square roots and dividing gives the upper window.
+If $E<\delta$, then for each $d_j\le E$,
+$\ee^{-td_j}-\lambda\ge\ee^{-tE}-\lambda>0$. In this case Parseval gives
+\[
+  (\ee^{-tE}-\lambda)^2\norm{P_Ey}^2
+  \le \sum_{d_j\le E}\abs{\ee^{-td_j}-\lambda}^2\abs{y_j}^2
+  \le \norm{Re}^2 .
+\]
+Taking square roots and dividing gives the lower window, including the
+threshold eigenspace. These arguments apply to empty windows and the zero
+space as empty sums. No estimate at $E=\delta$ is required.

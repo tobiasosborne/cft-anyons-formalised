@@ -1,0 +1,213 @@
+\modulehead{banded-factorisation}{A banded unitary on a finite line is two layers of local unitary blocks}
+
+\begin{statement}
+\textbf{two\_layers.}
+Let \(M\in\NN\), and let \(U\) be a unitary on \(\Cn{M}\) with
+bandwidth at most \(R\in\NN\), where \(R\ge1\). There exist unitaries
+\(B,C\) on \(\Cn{M}\) such that \(U=\adj{B}C\) and for all
+\(i,j\in\upto{M}\),
+\[
+  C_{i,j}\ne0\ \Longrightarrow\
+    \lfloor i/(2R)\rfloor=\lfloor j/(2R)\rfloor,\qquad
+  B_{i,j}\ne0\ \Longrightarrow\
+    \lfloor(i+R)/(2R)\rfloor=\lfloor(j+R)/(2R)\rfloor .
+\]
+Thus \(C\) is block diagonal on \([2Rm,2Rm+2R-1]\cap\upto{M}\)
+and \(B\) on \([2Rm-R,2Rm+R-1]\cap\upto{M}\), for \(m\in\NN\).
+Each block acts on at most \(2R\) consecutive sites of \(\upto{M}\).
+
+\textbf{bank.}
+Let \(M,N\in\NN\), let \(S\colon\Cn{N}\to\Cn{M}\) be an
+isometry, let \(a_j\in\ZZ\) be nondecreasing in \(j\in\upto{N}\),
+and let \(r\in\NN\) with \(r\ge1\). Suppose \(S_{i,j}\ne0\)
+implies \(\abs{i-a_j}\le r\). There are a unitary \(U\) on \(\Cn{M}\)
+of bandwidth at most \(2r\) and a strictly increasing
+\(b\colon\upto{N}\to\upto{M}\) such that \(U_{i,b(j)}=S_{i,j}\)
+for all \(i,j\), and \(\abs{b(j)-a_j}\le r\) for all \(j\).
+There are unitaries \(B,C\) on \(\Cn{M}\) with \(U=\adj{B}C\),
+where \(C\) is block diagonal on \([4rm,4rm+4r-1]\cap\upto{M}\)
+and \(B\) on \([4rm-2r,4rm+2r-1]\cap\upto{M}\), for \(m\in\NN\).
+Equivalently, for all \(i,j\in\upto{M}\),
+\[
+  C_{i,j}\ne0\ \Longrightarrow\
+    \lfloor i/(4r)\rfloor=\lfloor j/(4r)\rfloor,\qquad
+  B_{i,j}\ne0\ \Longrightarrow\
+    \lfloor(i+2r)/(4r)\rfloor=\lfloor(j+2r)/(4r)\rfloor .
+\]
+All blocks have width at most \(4r\).
+\end{statement}
+
+\begin{proof}
+\step{1}{1}
+Assume the hypotheses of \textbf{two\_layers}.
+For \(t\in\NN\) let \(P_t=\Span\{\sv{i}:i\in\upto{M},\ i<t\}\).
+Let \(k_m=2Rm\) for positive integers \(m\) with \(2Rm<M\). Then
+for every such \(m\),
+\[
+  P_{k_m-R}\subset UP_{k_m}\subset P_{k_m+R}.
+\]
+\pf
+For \(j<k_m\) and \(i\ge k_m+R\), \(i-j\ge R+1\), so
+\(U_{i,j}=0\) by \dref{bandwidth}. This proves the upper inclusion
+on the spanning coordinate vectors. The adjoint has the same
+bandwidth bound by symmetry of \(\abs{i-j}\) and conjugation.
+For \(j<k_m-R\) and \(i\ge k_m\) the distance is again at least
+\(R+1\), so \(\adj{U}P_{k_m-R}\subset P_{k_m}\). Multiplication
+by \(U\) gives the lower inclusion by \dref{unitary}.
+The definition of \(P_t\) already restricts rows to \(\upto{M}\)
+when \(t>M\).
+
+\step{1}{2}
+For every cut \(k_m\) of \(\langle1\rangle1\), let
+\(W_m=\{i\in\upto{M}:k_m-R\le i<k_m+R\}\),
+\(E_m=\Span\{\sv{i}:i\in W_m\}\), \(X_m=UP_{k_m}\cap E_m\),
+and \(Y_m=P_{k_m}\cap E_m\). Then
+\[
+  UP_{k_m}=P_{k_m-R}\oplus X_m,\qquad
+  P_{k_m}=P_{k_m-R}\oplus Y_m,\qquad
+  \dimn{X_m}=\dimn{Y_m}=R
+\]
+with both sums orthogonal.
+\pf
+Over the sites in \(P_{k_m+R}\), splitting coordinates at \(k_m-R\)
+gives the orthogonal direct sum of \(P_{k_m-R}\) and \(E_m\).
+For \(v\in UP_{k_m}\), the first part belongs to \(UP_{k_m}\)
+by the lower inclusion of \(\langle1\rangle1\), and the difference
+belongs to \(UP_{k_m}\cap E_m\), proving the first sum. The second
+sum follows by splitting the coordinates below \(k_m\) at \(k_m-R\).
+Since \(U\) is invertible, \(UP_{k_m}\) has the same dimension \(k_m\)
+as \(P_{k_m}\), and \(P_{k_m-R}\) has dimension \(k_m-R\).
+Taking the size of concatenated bases in the two direct sums gives
+the stated dimensions. In particular the \(R\) ordered sites
+\(k_m-R,\dots,k_m-1\) give the first \(R\) coordinate vectors
+of \(E_m\) and span \(Y_m\), even when \(k_m+R>M\).
+
+\step{1}{3}
+For every cut \(k_m\), a unitary \(B_m\) on \(E_m\) exists with
+\(B_m X_m=Y_m\).
+\pf
+\step{2}{1}
+There is an ordered orthonormal basis of \(E_m\) whose first
+\(R\) vectors form an orthonormal basis of \(X_m\).
+\pf
+Start with a basis of \(X_m\) of size \(R\) by \(\langle1\rangle2\).
+Process it in order, followed by the coordinate vectors of \(W_m\).
+For each input vector \(u\) subtract the sum of \(\ip{v}{u}v\)
+over the current orthonormal list vectors \(v\). The residual is
+orthogonal to the list, by taking its inner product with each
+list vector. Append its normalisation if the residual is
+nonzero. The residual differs from \(u\) by a vector in the
+current span, so at each step the extended list spans all
+inputs processed. During the first \(R\) steps no residual is
+zero by independence of the basis of \(X_m\). The coordinate
+vectors processed afterward span \(E_m\), giving the claimed basis.
+
+\qedstep{2}
+\pf
+Map the basis in \(\langle2\rangle1\) to the ordered coordinate
+basis of \(E_m\). The map and its adjoint are inverse on those
+orthonormal bases, so it is unitary by \dref{unitary}.
+The first \(R\) coordinate vectors span \(Y_m\) by
+\(\langle1\rangle2\), so the restriction maps \(X_m\) onto \(Y_m\).
+
+\step{1}{4}
+Let \(f(i)=\lfloor(i+R)/(2R)\rfloor\) for \(i\in\upto{M}\).
+There is a unitary \(B\) on \(\Cn{M}\) that acts by the \(B_m\)
+on the \(E_m\) and by the identity off their windows, and
+its nonzero entries satisfy \(f(i)=f(j)\).
+\pf
+If \(m'<m\) are cut indices, then \(k_{m'}+R\le k_m-R\).
+Thus the windows are disjoint, and the \(E_m\) together with the
+span of the remaining coordinate vectors are orthogonal summands
+of \(\Cn{M}\). The direct sum of the maps from \(\langle1\rangle3\)
+and the identity is unitary, since its adjoint acts by the
+summand adjoints, giving both inverse identities of \dref{unitary}.
+For \(i\in W_m\), the window inequalities give
+\(2Rm\le i+R<2R(m+1)\), so \(f(i)=m\) because \(R\ge1\).
+Every nonzero entry either has both indices in some \(W_m\)
+or is diagonal on the remaining coordinates. No cut uses \(m=0\),
+so \(B\) acts as the identity on the fibre \(f(i)=0\), which is
+\([0,R-1]\cap\upto{M}\).
+
+\step{1}{5}
+For every cut \(k_m\), \(BUP_{k_m}=P_{k_m}\).
+\pf
+By the window inequality in \(\langle1\rangle4\), all earlier
+windows lie strictly below \(k_m-R\), and \(W_m\) and all later
+windows lie at or above \(k_m-R\). Hence \(P_{k_m-R}\) is the
+sum of the full earlier \(E_{m'}\) and the span of remaining
+coordinate vectors below \(k_m-R\). Each summand is preserved
+onto itself by \(B\), so \(BP_{k_m-R}=P_{k_m-R}\).
+By \(\langle1\rangle3\) and \(\langle1\rangle4\), \(BX_m=Y_m\).
+Apply \(B\) to the first sum of \(\langle1\rangle2\) and use the second.
+
+\step{1}{6}
+Let \(C=BU\) and \(g(i)=\lfloor i/(2R)\rfloor\) for \(i\in\upto{M}\).
+Then \(C\) is unitary, \(U=\adj{B}C\), and
+\(C_{i,j}\ne0\) implies \(g(i)=g(j)\).
+\pf
+\step{2}{1}
+The matrix \(C\) is unitary and \(U=\adj{B}C\).
+\pf
+Both inverse identities for \(C\) follow by multiplying those
+for \(B\) and \(U\), and \(\adj{B}BU=U\) by \dref{unitary}.
+
+\step{2}{2}
+At every cut \(k_m\), \(C\) preserves \(P_{k_m}\) and
+\(\orth{P_{k_m}}\).
+\pf
+By \(\langle1\rangle5\), \(CP_{k_m}=P_{k_m}\), and applying
+\(\adj{C}\) gives \(\adj{C}P_{k_m}=P_{k_m}\). If \(v\in\orth{P_{k_m}}\)
+and \(x\in P_{k_m}\), then \(\ip{x}{Cv}=\ip{\adj{C}x}{v}=0\).
+Thus \(C\) also maps \(\orth{P_{k_m}}\) into itself.
+
+\step{2}{3}
+If \(g(i)\ne g(j)\), then \(C_{i,j}=0\).
+\pf
+Let \(u=\min(i,j)\) and \(v=\max(i,j)\). Since \(2R>0\),
+the quotient \(g\) is nondecreasing and \(g(u)<g(v)\).
+The integer \(k=2R(g(u)+1)\) satisfies
+\(u<k\le 2R g(v)\le v<M\). It is a cut of \(\langle1\rangle1\).
+The coordinate vectors \(\sv{u}\) and \(\sv{v}\) belong to
+\(P_k\) and \(\orth{P_k}\), respectively, by their indices.
+If \(j=u\), then \(C\sv{j}\in P_k\) by \(\langle2\rangle2\),
+so its \(v\)-coordinate vanishes. If \(j=v\), then
+\(C\sv{j}\in\orth{P_k}\) by \(\langle2\rangle1\), so its
+\(u\)-coordinate vanishes by the same step.
+
+\qedstep{2}
+\pf
+Use \(\langle2\rangle1\) and \(\langle2\rangle3\).
+
+\step{1}{7}
+The pair \(B,C\) from \(\langle1\rangle4\) and \(\langle1\rangle6\)
+satisfies \textbf{two\_layers}, including when \(M\le2R\) or
+the final blocks are truncated.
+\pf
+The quotient \(g(i)\) equals \(m\) exactly on
+\([2Rm,2Rm+2R-1]\cap\upto{M}\), since
+\(2Rm\le i<2R(m+1)\) is the quotient criterion for the positive
+denominator \(2R\). Applying the criterion to \(i+R\) gives
+the fibre \([2Rm-R,2Rm+R-1]\cap\upto{M}\) for \(f(i)=m\),
+where the endpoints are integers. The entry bounds in
+\(\langle1\rangle4\) and \(\langle1\rangle6\) therefore give
+the two layers, with every nonempty fibre of size at most \(2R\).
+The intersections account for truncation. For \(M\le2R\),
+there are no cuts, so \(B=\one\) and \(C=U\). Every site then
+has \(g(i)=0\), and when \(M=0\) all entry conditions are vacuous.
+
+\step{1}{8}
+Under the hypotheses of \textbf{bank}, the conclusion of
+\textbf{bank} holds.
+\pf
+Apply \mref{anchored-completion.anchored} to obtain \(U,b\) with
+the slot, radius and bandwidth conclusions. The slot conclusion
+is the equality of columns by \dref{slot-embedding}. Let \(R=2r\),
+so \(R\ge1\) by \(r\ge1\). Apply \(\langle1\rangle7\) to \(U\)
+with this \(R\). The denominator \(2R\) is \(4r\), the shift \(R\)
+is \(2r\), and the block width bound \(2R\) is \(4r\).
+
+\qedstep{1}
+\pf
+Steps \(\langle1\rangle7\) and \(\langle1\rangle8\) give the two outputs.
+\end{proof}

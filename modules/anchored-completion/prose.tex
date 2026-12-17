@@ -1,0 +1,92 @@
+Let \(S\) satisfy the hypotheses of \mref{anchored-completion.ordered}. For \(j\in\upto{N}\)
+let \(s_j=S\sv{j}\), and let \(Q=\one-S\adj{S}\). By \dref{isometry},
+\(\adj{S}S=\one\), so the \(s_j\) are orthonormal. Also \(Q=\adj{Q}\), \(Q^2=Q\),
+and \(\adj{S}Q=0\). For any \(v\), the identity \(v=S\adj{S}v+Qv\)
+shows that \(\ker Q=\ran{S}\), since \(QS=0\). Thus \(\ran{Q}\) and \(\ran{S}\)
+are orthogonal and together span \(\Cn{M}\).
+
+For \(0\le t\le M\) let \(P_t\) be the span of the \(\sv{k}\) with \(k<t\),
+let \(F_t=QP_t\), and let \(D_t=P_t\cap\ran{S}\). Build a list of orthonormal
+vectors in order of sites. At site \(p\), the list so far is a basis of \(F_p\).
+For each vector \(v\) in that list, subtract \(\ip{v}{Q\sv{p}}v\) from
+\(Q\sv{p}\), using the inner products with the original \(Q\sv{p}\). Let \(z_p\)
+be the residual. Each inner product of a list vector with \(z_p\) is zero by
+orthonormality. Since \(F_{p+1}=F_p+\CC Q\sv{p}\), if \(z_p=0\) the list still
+spans \(F_{p+1}\). If \(z_p\ne0\), append \(v_p=z_p/\norm{z_p}\) and call \(p\)
+a pivot. The enlarged list is orthonormal and spans \(F_{p+1}\) because
+\(Q\sv{p}-z_p\in F_p\). The induction begins with the empty list for
+\(F_0=0\). In particular, the vectors indexed by pivots form a basis of
+\(F_M=\ran{Q}\).
+
+Let \(A\) be the set of sites where no vector was appended. For \(0\le t\le M\),
+let \(n_t=\card{\{k\in A:k<t\}}\). There are \(\dimn{F_t}\) pivots below \(t\),
+so \(n_t=t-\dimn{F_t}\). The restriction of \(Q\) to \(P_t\) has kernel \(D_t\)
+and image \(F_t\). A basis of \(D_t\) together with one preimage in \(P_t\) for each
+basis vector of \(F_t\) is a basis of \(P_t\). Applying \(Q\) to a relation
+forces the coefficients of the preimages to vanish by independence of their
+images. Subtracting a lift of the image of any vector leaves a vector in
+\(D_t\). Hence \(n_t=\dimn{D_t}\).
+At \(t=M\), the \(N\) columns \(s_j\) are a basis of \(D_M=\ran{S}\), so
+\(\card{A}=N\). Let \(b(j)\) be the \(j\)-th site of \(A\) in increasing
+order, starting at \(j=0\). This gives a strictly increasing map
+\(b\colon\upto{N}\to\upto{M}\) with
+\(n_{b(j)}=j\) and \(n_{b(j)+1}=j+1\).
+
+For every \(t\) the count satisfies
+\[
+  \card{\{j\in\upto{N}:h_j<t\}}\le n_t
+  \le \card{\{j\in\upto{N}:l_j<t\}} .
+\]
+For the lower bound, all columns with \(h_j<t\) lie in \(D_t\) and are
+linearly independent. For the upper bound, \(\adj{S}\) is injective on
+\(D_t\), since \(S\adj{S}v=v\) for \(v\in D_t\). If \(l_j\ge t\), then
+\((\adj{S}v)_j=0\) because \(v\in P_t\) and \(S_{i,j}=0\) for \(i<t\).
+Thus the image lies in the coordinate subspace on \(\{j:l_j<t\}\), whose
+dimension is the count of those coordinates. If \(h_j<b(j)\), monotonicity
+of \(h\) gives at least \(j+1\) columns with \(h_u<b(j)\), contradicting
+\(n_{b(j)}=j\). If \(b(j)<l_j\), integrality and monotonicity of \(l\) give
+\(l_u\ge b(j)+1\) for all \(u\ge j\), so \(n_{b(j)+1}\le j\), again a
+contradiction. Therefore \(l_j\le b(j)\le h_j\), with no restriction on
+how far the window endpoints extend past the sites.
+
+For each pivot \(p\) and each \(k<p\),
+\(\ip{\sv{k}}{v_p}=\ip{Q\sv{k}}{v_p}=0\), since \(Qv_p=v_p\) and
+\(v_p\) is orthogonal to \(F_p\). For the upper end of its support,
+\(v_p\in F_{p+1}\) is a linear combination of \(Q\sv{k}\) for \(k\le p\).
+If \(i>p\) and \((Q\sv{k})_i\ne0\) for such \(k\), the identity entry at
+\((i,k)\) vanishes. Then
+\[
+  (Q\sv{k})_i=-\sum_{j\in\upto{N}}S_{i,j}\conj{S_{k,j}}
+\]
+has a nonzero summand, which gives \(l_j\le k\le p\) and \(i\le h_j\).
+If \((v_p)_i\ne0\) for \(i>p\), some \(Q\sv{k}\) in the combination has
+a nonzero \(i\)-th coordinate, giving the same witness \(j\). If there
+is any \(j\) with \(l_j\le p\), let \(J(p)\) be the largest. Since \(h\)
+is nondecreasing, \(h_{J(p)}\) is the largest of the corresponding
+upper endpoints. Together with the lower bound \(p\le i\), this gives
+support in \([p,\max(p,h_{J(p)})]\). With no such \(j\), the support is
+contained in \([p,p]\).
+
+Assign \(U\sv{b(j)}=s_j\) and \(U\sv{p}=v_p\) at each pivot. This assigns
+every column, and the two families are orthonormal bases of the
+orthogonal summands \(\ran{S}\) and \(\ran{Q}\). Thus \(U\) is unitary
+by \dref{unitary} and completes \(S\) at \(b\) by \dref{slot-embedding}.
+If \(U_{i,b(j)}\ne0\), then \(i\) and \(b(j)\) are in the same window,
+so \(\abs{i-b(j)}\le h_j-l_j\le w\). If \(U_{i,p}\ne0\) with \(i>p\)
+at a pivot, its support witness gives \(i-p\le h_j-l_j\le w\).
+For \(i=p\) the distance is zero. This proves the bandwidth bound
+by \dref{bandwidth} for every allowable \(w\).
+
+For \mref{anchored-completion.anchored}, let \(l_j=a_j-r\) and \(h_j=a_j+r\).
+These endpoints are nondecreasing, have difference \(2r\), and the column
+support assumption puts each column in its window. The slot bound becomes
+\(\abs{b(j)-a_j}\le r\). At every detail slot \(k\), the support condition
+gives \(k\le i\), and either \(i=k\) or
+\(i-k\le h_j-l_j=2r\) for its witness \(j\). Thus the detail support is
+contained in \([k,k+2r]\), and the bandwidth is at most \(2r\).
+
+If \(N=0\), then \(Q=\one\), every site is a pivot, and the construction
+gives \(U=\one\) with no coarse slots. This includes \(M=0\).
+If \(N=M\), the non-pivot count gives every site as a coarse slot, so
+\(b(j)=j\) and \(U=S\). For \(r=0\), the slot bound gives \(b(j)=a_j\),
+and the bandwidth bound gives a diagonal \(U\).

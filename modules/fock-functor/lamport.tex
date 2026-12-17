@@ -1,0 +1,140 @@
+\modulehead{fock-functor}{Second quantisation is a dagger functor that preserves isometries, unitaries and contractions}
+
+\begin{statement}
+Let $E$, $F$ be finite-dimensional complex inner product spaces and $p\in\NN$. The exterior powers
+$\Ext{p}{E}$, $\Ext{p}{F}$ carry the inner products of \dref{exterior-inner}, and $\Extm{p}{S}$ is as in
+\dref{second-quantisation}.
+\begin{enumerate}[label=(\roman*)]
+\item (\texttt{adjoint}) For every linear $S\colon E\to F$, $\Extm{p}{\adj{S}}=\adj{(\Extm{p}{S})}$.
+\item (\texttt{inner\_minor}) Let $b$, $c$ be orthonormal bases of $E$, $F$ indexed by finite linearly
+ordered sets $I$, $K$, and let $S\colon E\to F$ be linear with matrix $S_{k,i}=\ip{c_k}{Sb_i}$
+\dref{matrix-of-map}. For $J\in\Sub{p}{I}$ and $T\in\Sub{p}{K}$,
+$\ip{\wb{c}{T}}{\Extm{p}{S}\,\wb{b}{J}}=\minor{S}{T}{J}$.
+\item (\texttt{isometry}) If $S\colon E\to F$ is an isometry \dref{isometry} then $\Extm{p}{S}$ is an
+isometry, $\norm{\Extm{p}{S}u}=\norm{u}$ for all $u\in\Ext{p}{E}$.
+\item (\texttt{unitary}) If $U\colon E\to F$ is unitary \dref{unitary} then $\Extm{p}{U}$ is unitary,
+with inverse $\Extm{p}{\adj{U}}$.
+\item (\texttt{norm\_le}) For every linear $S\colon E\to F$, $\norm{\Extm{p}{S}}\le\norm{S}^p$ in operator
+norm. For $p=0$, $\Extm{0}{S}=\one_\CC$ on $\Ext{0}{E}=\CC$, of norm $1=\norm{S}^0$.
+\item (\texttt{contraction}) If $\norm{S}\le1$ then $\norm{\Extm{p}{S}}\le1$.
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+For a tuple $x$ of $p$ vectors of $E$, or of $F$, write $\wedge x=x_0\wedge\cdots\wedge x_{p-1}$. For $x$ in $E$
+put $Sx=(Sx_0,\dots,Sx_{p-1})$, so $\Extm{p}{S}(\wedge x)=\wedge(Sx)$ by \dref{second-quantisation}. The
+products $\wedge x$ span $\Ext{p}{E}$ and $\Ext{p}{F}$ respectively, and by \mref{exterior-inner.inner_wedge}
+$\ip{\wedge x}{\wedge y}=\det(\ip{x_r}{y_s})_{r,s\in\upto{p}}$.
+
+\step{1}{1} Let $V,W\in\{\Ext{p}{E},\Ext{p}{F}\}$ and let $P,Q\colon V\times W\to\CC$ be conjugate linear
+in the first slot and linear in the second. If $P(\wedge x,\wedge y)=Q(\wedge x,\wedge y)$ for all
+$x$, $y\colon\upto{p}\to E$ or $F$, according to whether $V$, $W$ is the exterior power of $E$ or $F$, then $P=Q$.
+\pf Fix $x$. The linear functionals $P(\wedge x,\cdot)$ and $Q(\wedge x,\cdot)$ agree on products, which
+span $W$, so they are equal. So for every $w\in W$ the set $\{v:P(v,w)=Q(v,w)\}$ contains all products. It
+is a complex subspace: it contains $0$ and is closed under sums and under $v\mapsto zv$, which multiplies
+both sides by $\conj{z}$. Since products span $V$, it is $V$.
+
+\step{1}{2} \texttt{adjoint} holds.
+\pf
+\step{2}{1} For $y\colon\upto{p}\to F$ and $x\colon\upto{p}\to E$,
+$\ip{\Extm{p}{\adj{S}}(\wedge y)}{\wedge x}=\ip{\wedge y}{\Extm{p}{S}(\wedge x)}$.
+\pf By \dref{second-quantisation} and \mref{exterior-inner.inner_wedge} the left side is
+$\det(\ip{\adj{S}y_r}{x_s})_{r,s}$ and the right side is $\det(\ip{y_r}{Sx_s})_{r,s}$. These matrices are
+equal, since $\ip{\adj{S}y}{x}=\ip{y}{Sx}$ for all $y\in F$, $x\in E$ by the definition of the adjoint.
+\step{2}{2} For all $v\in\Ext{p}{F}$ and $u\in\Ext{p}{E}$,
+$\ip{\Extm{p}{\adj{S}}v}{u}=\ip{v}{\Extm{p}{S}u}$.
+\pf Both sides are conjugate linear in $v$ and linear in $u$. Apply $\langle1\rangle1$ with
+$\langle2\rangle1$.
+\qedstep{2} \pf By the definition of the adjoint, $\ip{\adj{(\Extm{p}{S})}v}{u}=\ip{v}{\Extm{p}{S}u}$ for
+all $u$. With $\langle2\rangle2$, the vector $\Extm{p}{\adj{S}}v-\adj{(\Extm{p}{S})}v$ is orthogonal to
+every $u$, in particular to itself, so it is $0$.
+
+\step{1}{3} \texttt{inner\_minor} holds.
+\pf
+\step{2}{1} If $(g_k)$ is an orthonormal basis of a complex inner product space, with finite index set,
+and $v=\sum_kv_kg_k$, then $\ip{g_l}{v}=v_l$ for every $l$.
+\pf Linearity in the second slot and $\ip{g_l}{g_k}=\kron{l}{k}$.
+\step{2}{2} The coefficient of $c_k$ in $Sb_i$ in the basis $c$ is $S_{k,i}=\ip{c_k}{Sb_i}$.
+\pf $\langle2\rangle1$ for $c$.
+\step{2}{3} The coefficient of $\wb{c}{T}$ in $\Extm{p}{S}\,\wb{b}{J}$, in the wedge basis of $c$, is
+$\minor{S}{T}{J}$.
+\pf \mref{fock-minors.minor} over the ring $\CC$, for the bases $b$ and $c$, with the matrix of
+$\langle2\rangle2$.
+\qedstep{2} \pf By \mref{exterior-inner.onb} the wedge basis of $c$ is an orthonormal basis of
+$\Ext{p}{F}$. Apply $\langle2\rangle1$ to it and $v=\Extm{p}{S}\,\wb{b}{J}$, with $\langle2\rangle3$.
+
+\step{1}{4} \texttt{isometry} holds.
+\pf
+\step{2}{1} $\ip{Sx}{Sy}=\ip{x}{y}$ for all $x,y\in E$.
+\pf $S$ is an isometry, so $\adj{S}S=\one$ \dref{isometry}, and $\ip{Sx}{Sy}=\ip{\adj{S}Sx}{y}=\ip{x}{y}$.
+\step{2}{2} $\ip{\Extm{p}{S}u}{\Extm{p}{S}v}=\ip{u}{v}$ for all $u,v\in\Ext{p}{E}$.
+\pf On products, \mref{exterior-inner.inner_wedge} and $\langle2\rangle1$ give
+$$\ip{\wedge(Sx)}{\wedge(Sy)}=\det(\ip{Sx_r}{Sy_s})_{r,s}=\det(\ip{x_r}{y_s})_{r,s}=\ip{\wedge x}{\wedge y}.$$ Apply $\langle1\rangle1$ with $V=W=\Ext{p}{E}$.
+\qedstep{2} \pf Put $v=u$ in $\langle2\rangle2$: $\norm{\Extm{p}{S}u}^2=\norm{u}^2$, and norms are
+nonnegative. So $\Extm{p}{S}$ is norm-preserving, hence an isometry \dref{isometry}; in Lean it is
+bundled as a \texttt{LinearIsometry} whose underlying linear map is $\Extm{p}{S}$.
+
+\step{1}{5} \texttt{unitary} holds.
+\pf
+\step{2}{1} $\adj{U}U=\one_E$ and $U\adj{U}=\one_F$; so $U$ is an isometry and $\adj{U}=U^{-1}$.
+\pf \dref{unitary} and \dref{isometry}.
+\step{2}{2} $\norm{\Extm{p}{U}u}=\norm{u}$ for all $u\in\Ext{p}{E}$.
+\pf $\langle1\rangle4$ and $\langle2\rangle1$.
+\step{2}{3} $\Extm{p}{\adj{U}}\,\Extm{p}{U}=\one_{\Ext{p}{E}}$ and
+$\Extm{p}{U}\,\Extm{p}{\adj{U}}=\one_{\Ext{p}{F}}$.
+\pf By \mref{fock-minors.comp} these are $\Extm{p}{\adj{U}U}$ and $\Extm{p}{U\adj{U}}$. Use
+$\langle2\rangle1$ and \mref{fock-minors.id}.
+\qedstep{2} \pf By $\langle2\rangle3$ $\Extm{p}{U}$ is bijective with inverse $\Extm{p}{\adj{U}}$, and by
+$\langle1\rangle2$ that inverse is its adjoint, so it is unitary \dref{unitary}. With $\langle2\rangle2$
+it is a linear isometry equivalence; in Lean the bundled \texttt{LinearIsometryEquiv} has underlying map
+$\Extm{p}{U}$ and inverse $\Extm{p}{U^{-1}}$.
+
+\step{1}{6} For every linear $S\colon E\to F$ and $u\in\Ext{p}{E}$, $\norm{\Extm{p}{S}u}\le\norm{S}^p\norm{u}$.
+\pf Let $A=\adj{S}S\colon E\to E$.
+\step{2}{1} $\ip{Ax}{y}=\ip{x}{Ay}$ for all $x,y\in E$.
+\pf Both sides equal $\ip{Sx}{Sy}$, by the definition of the adjoint and Hermitian symmetry.
+\step{2}{2} There are an orthonormal basis $(h_i)_{i\in\upto{n}}$ of $E$, $n=\dim E$, and real numbers
+$\lambda_i$ with $Ah_i=\lambda_ih_i$ for every $i\in\upto{n}$.
+\pf \tref{mathlib-selfadjoint-eigenbasis}, since $A$ is self-adjoint by $\langle2\rangle1$.
+\step{2}{3} $0\le\lambda_i\le\norm{S}^2$ for every $i$.
+\pf $\lambda_i=\ip{h_i}{\lambda_ih_i}=\ip{h_i}{Ah_i}=\ip{Sh_i}{Sh_i}=\norm{Sh_i}^2\le\norm{S}^2\norm{h_i}^2
+=\norm{S}^2$, by $\langle2\rangle2$ and the definition of the operator norm.
+\step{2}{4} For $J\in\Sub{p}{\upto{n}}$ put $\mu_J=\prod_{i\in J}\lambda_i$. Then
+$\Extm{p}{A}\,\wb{h}{J}=\mu_J\,\wb{h}{J}$ and $0\le\mu_J\le\norm{S}^{2p}$.
+\pf With $J=\{i_0<\dots<i_{p-1}\}$, \dref{second-quantisation} gives
+$\Extm{p}{A}\,\wb{h}{J}=\lambda_{i_0}h_{i_0}\wedge\cdots\wedge\lambda_{i_{p-1}}h_{i_{p-1}}$, and the product
+is multilinear, so it equals $\mu_J\wb{h}{J}$. $\mu_J$ is a product of $\card{J}=p$ factors in
+$[0,\norm{S}^2]$ by $\langle2\rangle3$, so it lies in $[0,\norm{S}^{2p}]$. For $p=0$ the product is empty
+and $\mu_\emptyset=1=\norm{S}^0$.
+\step{2}{5} $\adj{(\Extm{p}{S})}\,\Extm{p}{S}=\Extm{p}{A}$.
+\pf $\langle1\rangle2$ and \mref{fock-minors.comp}.
+\step{2}{6} Let $u\in\Ext{p}{E}$ and $u_J=\ip{\wb{h}{J}}{u}$ for $J\in\Sub{p}{\upto{n}}$. Then
+$\norm{\Extm{p}{S}u}^2=\sum_J\mu_J\abs{u_J}^2$ and $\norm{u}^2=\sum_J\abs{u_J}^2$.
+\pf By \mref{exterior-inner.onb} $(\wb{h}{J})_J$ is an orthonormal basis of $\Ext{p}{E}$, so
+$u=\sum_Ju_J\wb{h}{J}$ (coefficients as in $\langle1\rangle3$, step $\langle2\rangle1$), and
+$\norm{u}^2=\sum_{J,K}\conj{u_J}u_K\ip{\wb{h}{J}}{\wb{h}{K}}=\sum_J\abs{u_J}^2$. By $\langle2\rangle5$ and
+the definition of the adjoint, $\norm{\Extm{p}{S}u}^2=\ip{u}{\Extm{p}{A}u}$. By $\langle2\rangle4$,
+$\Extm{p}{A}u=\sum_J\mu_Ju_J\wb{h}{J}$, so this is $\sum_J\mu_J\conj{u_J}u_J$.
+\qedstep{2} \pf By $\langle2\rangle4$ and $\langle2\rangle6$,
+$\norm{\Extm{p}{S}u}^2\le\norm{S}^{2p}\norm{u}^2$. Both sides are squares of nonnegative numbers, so
+$\norm{\Extm{p}{S}u}\le\norm{S}^p\norm{u}$.
+
+\step{1}{7} \texttt{norm\_le} holds.
+\pf The operator norm of $\Extm{p}{S}$ is the least $C\ge0$ with $\norm{\Extm{p}{S}u}\le C\norm{u}$ for all
+$u$, and $\norm{S}^p\ge0$, so $\langle1\rangle6$ gives $\norm{\Extm{p}{S}}\le\norm{S}^p$. For $p=0$, the
+empty product is $1\in\Ext{0}{E}=\CC$, which spans $\Ext{0}{E}$, and $\Extm{0}{S}1=1$
+\dref{second-quantisation}; so $\Extm{0}{S}$ is the identity of $\CC$. By
+\mref{exterior-inner.inner_wedge} with $p=0$, $\norm{1}=1$ in both spaces, so $\norm{\Extm{0}{S}}=1$.
+
+\step{1}{8} \texttt{contraction} holds.
+\pf If $0\le\norm{S}\le1$ then $\norm{S}^p\le1$, and $\langle1\rangle7$ gives $\norm{\Extm{p}{S}}\le1$
+\dref{contraction}.
+
+\qedstep{1} \pf $\langle1\rangle2$--$\langle1\rangle5$, $\langle1\rangle7$, $\langle1\rangle8$.
+\end{proof}
+
+\begin{remark}
+The edge cases $E=0$ and $F=0$ need no separate treatment: if $E=0$ then $n=0$, and for $p\ge1$ the sums in
+$\langle1\rangle6$ are empty; if $F=0$ then $S=0$, $\norm{S}=0$, all $\lambda_i=0$ and $\mu_J=0$ for
+$p\ge1$, while $\mu_\emptyset=1=\norm{S}^0$ for $p=0$.
+\end{remark}

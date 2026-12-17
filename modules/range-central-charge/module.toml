@@ -1,0 +1,59 @@
+id = "range-central-charge"
+title = "Commutator range one forces zero central charge; range two fixes the second-neighbour moment"
+kind = "theorem"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "e64157474d12550cfffbce069c16382b57db0ff2b9db5779e19626af76323931"
+rows = ["R3"]
+source_files = ["research/range.md", "research/reviews/range.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.RangeCentralCharge"
+prover = "GPT-6.2 Sol (high)"
+reviewer = "Claude Opus 5.5 (high)"
+notes = '''R3 of range.md §2, with the review's sharpened rate O(N^{-2}) and bound |c| ≤ 96π sup‖h‖².
+The source writes L = κ Σ e^{isθmj} h_j with θ = 2π/N, κ = N/2π; this is the lattice mode
+(\dref{lattice-mode}) of the density κh with chirality s, since e^{isθmj} = ω_N^{smj}.
+The sizes are N ≥ 1 along atTop (ℕ+ in Lean, since ZMod 0 is infinite); the norm and range hypotheses
+are required only for all large N, because the Fourier formula needs N > 2R. No translation invariance is assumed. R4 and R4′ are not part of this
+module (not in tranche 1). (V3) is the hypothesis f_N(1) → 0, f_N(2) → c/2 for one complex c; the
+source treats c as real and h as self-adjoint; neither is used, and both are dropped
+(self-adjointness in Lean would need complete spaces). Dropping them generalises the reviewed statement,
+so the review waiver does not apply and the module has an ordinary review.'''
+
+[[input]]
+kind = "definition"
+ref = "lattice-mode"
+
+[[input]]
+kind = "definition"
+ref = "commutator-range"
+
+[[output]]
+name = "fourier"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {N R : ℕ} [NeZero N] (hN : 2 * R < N)
+  (h : ZMod N → (H →L[ℂ] H)) (hR : CommRange R h h) (s : ℤ) (hs : s = 1 ∨ s = -1) (a : ℝ) (Ω : H) (m : ℤ) :
+  let κ : ℂ := N / (2 * Real.pi); let L := latticeMode (fun j ↦ κ • h j) s a
+  let b : ℕ → ℂ := fun r ↦ (N : ℂ)⁻¹ * ∑ l, ⟪Ω, (h (l + r) * h l - h l * h (l + r)) Ω⟫_ℂ
+  ⟪Ω, (L m * L (-m) - L (-m) * L m) Ω⟫_ℂ
+    = 2 * Complex.I * s * κ ^ 2 * N * ∑ r ∈ Finset.Icc 1 R, b r * Real.sin (r * m * (2 * Real.pi / N))'''
+statement = '''Let $N>2R$, let $h\colon\Zmod{N}\to\BH{H}$ have commutator range at most $R$, $s\in\{1,-1\}$, $a\in\RR$ and $\Omega\in H$. Put $\theta=2\pi/N$, $\kappa=N/2\pi$, let $L_m$ be the lattice modes of $(\kappa h,s,a)$, $f(m)=\ip{\Omega}{\comm{L_m}{L_{-m}}\Omega}$ and $b_r=\frac1N\sum_{l}\ip{\Omega}{\comm{h_{l+r}}{h_l}\Omega}$. Then $f(m)=2\ii s\kappa^2N\sum_{r=1}^Rb_r\sin(rm\theta)$ for every $m\in\ZZ$.'''
+lean = "CftAnyons.inner_latticeMode_comm_eq_sum_sin"
+
+[[output]]
+name = "range_one"
+type = '''{H : ℕ+ → Type*} [∀ N, NormedAddCommGroup (H N)] [∀ N, InnerProductSpace ℂ (H N)]
+  (h : ∀ N : ℕ+, ZMod (N : ℕ) → (H N →L[ℂ] H N)) (C : ℝ) (hC : ∀ᶠ N in atTop, ∀ j, ‖h N j‖ ≤ C)
+  (hR : ∀ᶠ N in atTop, CommRange 1 (h N) (h N)) (s : ℤ) (hs : s = 1 ∨ s = -1) (a : ℕ+ → ℝ) (Ω : ∀ N, H N) (hΩ : ∀ N, ‖Ω N‖ = 1) (c : ℂ) :
+  let κ : ℕ+ → ℂ := fun N ↦ N / (2 * Real.pi); let L := fun (N : ℕ+) (m : ℤ) ↦ latticeMode (fun j ↦ κ N • h N j) s (a N) m
+  let f : ℕ+ → ℤ → ℂ := fun N m ↦ ⟪Ω N, (L N m * L N (-m) - L N (-m) * L N m) (Ω N)⟫_ℂ
+  Tendsto (fun N ↦ f N 1) atTop (𝓝 0) → Tendsto (fun N ↦ f N 2) atTop (𝓝 (c / 2)) → c = 0'''
+statement = '''For each integer $N\ge1$ let $h_N\colon\Zmod{N}\to\BH{H_N}$ satisfy $\norm{h_{N,j}}\le C$ and commutator range at most $1$ for all large $N$, let $\Omega_N\in H_N$ be unit vectors, $s\in\{1,-1\}$, and let $L_{N,m}$ be the lattice modes of $(\kappa_Nh_N,s,a_N)$. If $f_N(1)\to0$ and $f_N(2)\to c/2$, where $f_N(m)=\ip{\Omega_N}{\comm{L_{N,m}}{L_{N,-m}}\Omega_N}$, then $c=0$.'''
+lean = "CftAnyons.eq_zero_of_commRange_one"
+
+[[output]]
+name = "range_two"
+type = '''(as range_one, with CommRange 2, and let b : ℕ+ → ℕ → ℂ := fun N r ↦ (N : ℂ)⁻¹ * ∑ l, ⟪Ω N, (h N (l + r) * h N l - h N l * h N (l + r)) (Ω N)⟫_ℂ; under the same two limits)
+  Tendsto (fun N ↦ b N 2) atTop (𝓝 (Complex.I * c / (48 * Real.pi * s))) ∧
+  (∃ K, ∀ᶠ N in atTop, ‖b N 1 + 2 * b N 2‖ ≤ K / N ^ 2) ∧ ‖c‖ ≤ 96 * Real.pi * C ^ 2'''
+statement = '''Under the hypotheses of range_one with commutator range at most $2$ instead of $1$: $b_{N,2}\to\frac{\ii c}{48\pi s}$, $b_{N,1}+2b_{N,2}=O(N^{-2})$, and $\abs{c}\le96\pi C^2$, where $b_{N,r}=\frac1N\sum_l\ip{\Omega_N}{\comm{h_{N,l+r}}{h_{N,l}}\Omega_N}$.'''
+lean = "CftAnyons.tendsto_of_commRange_two"

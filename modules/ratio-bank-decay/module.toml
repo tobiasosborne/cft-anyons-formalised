@@ -1,0 +1,57 @@
+id = "ratio-bank-decay"
+title = "The line kernel has stretched exponential decay, uniformly on compact ratio ranges"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W43"]
+source_files = ["research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.RatioBankDecay"
+prover = ""
+reviewer = ""
+notes = '''Item 3 of the first part of Theorem W43, with the analytic input as an explicit hypothesis on the
+transition: \dref{gevrey-fourier-bound}. The source's Gevrey cutoff satisfies it (module gevrey-cutoff, from W19′
+§3). The constants depend only on $(s_0,F,\kappa,\delta,C_r)$, in particular not on $a$, $b$ or $\gcd(a,b)$.'''
+
+[[input]]
+kind = "module"
+name = "coarse"
+ref = "ratio-bank-kernel.coarse"
+type = "the coarse kernel as a Fourier integral of W₊, W₋"
+
+[[input]]
+kind = "module"
+name = "detail"
+ref = "ratio-bank-kernel.detail"
+type = "the detail kernel as a Fourier integral of V"
+
+[[input]]
+kind = "module"
+name = "line_unitary"
+ref = "ratio-bank-line.unitary"
+type = "lineKernel is the matrix of a unitary on ℓ²(ℤ)"
+
+[[input]]
+kind = "module"
+name = "offsets"
+ref = "bank-layout.offsets"
+type = "slots sit within bounded distance of their scaled positions"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-fourier-bound"
+
+[[input]]
+kind = "definition"
+ref = "bank-windows"
+
+[[input]]
+kind = "definition"
+ref = "line-kernel"
+
+[[output]]
+name = "decay"
+type = '''(s₀ F κ δ Cr : ℝ) (hs : 1 < s₀) (hδ : 0 < δ) (hCr : 1 + δ ≤ Cr) : ∃ c > 0, ∃ C > 0, ∀ (d : RatioBank)
+  (hG : GevreyFourierBound d.G s₀ F κ) (hr : 1 + δ ≤ b/a ∧ b/a ≤ Cr) (y z : ℤ), ‖lineKernel d y z‖ ≤ C * exp (-c * |y - z| ^ (1/s₀))'''
+statement = '''Let $s_0>1$, $F,\kappa>0$, $\delta>0$ and $C_r\ge1+\delta$. There are $c,C>0$, depending only on $s_0,F,\kappa,\delta,C_r$, such that for every ratio bank with $1+\delta\le b/a\le C_r$ whose transition satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$, and all $y,z\in\ZZ$, $\abs{\Kl{y}{z}}\le C\exp\big(-c\abs{y-z}^{1/s_0}\big)$.'''
+lean = "CftAnyons.RatioBank.lineKernel_decay"

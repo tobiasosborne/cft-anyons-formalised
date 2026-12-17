@@ -1,0 +1,83 @@
+id = "central-charge-diagnostic"
+title = "R1′: the central charge is the limit of a local commutator average"
+kind = "proposition"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "8dc81e7488cf2ac8f81a080aae9dda98797ec9e6897c54e62e6f7e1d505732ee"
+rows = ["R1"]
+source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.CentralChargeDiagnostic"
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''R1′ of virasoro.md §2 and §4. An implication only: the formula holds under the hypotheses of R1, and
+convergence of the right-hand side alone implies none of them. h^s_{i,j} = 2π ℓ^s_{i,j}/N_i. The replacement of
+(ω^{sd} − 1)³ by (2πisd/N)³ costs at most 6RC²(2πR)⁴/N in norm (review, Checked).
+Since the register has no separate row R1′, the row is R1.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mode-system"
+
+[[input]]
+kind = "definition"
+ref = "virasoro-relations"
+
+[[input]]
+kind = "definition"
+ref = "smeared-bracket"
+
+[[input]]
+kind = "definition"
+ref = "coarsely-local"
+
+[[input]]
+kind = "definition"
+ref = "mobius-ward"
+
+[[input]]
+kind = "module"
+name = "relations"
+ref = "virasoro-limit.relations"
+type = "∃ real c^s, IsVirasoro (L s) (c^s • 1)"
+
+[[input]]
+kind = "module"
+name = "limit"
+ref = "local-average-limit.limit"
+type = "B̄ = ([L_2,L_{-2}] − 4L_0)/6 on 𝒟, J C_i(g) J* → 6(∫g) B̄ weakly"
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "local-average-limit.bound"
+type = "‖C_i(g)‖ ≤ K‖g‖"
+
+[[input]]
+kind = "module"
+name = "lift_norm"
+ref = "lift-forms.norm"
+type = "‖lift ξ‖ → ‖ξ‖"
+
+[[input]]
+kind = "module"
+name = "adjoint_lift"
+ref = "lift-forms.adjoint_lift"
+type = "‖J_i* η − lift_i η‖ → 0"
+
+[[output]]
+name = "smeared"
+type = '''(hypotheses of virasoro-limit.relations, with [l.NeBot]) (c : ℤˣ → ℝ) (hc : ∀ s, IsVirasoro ℂ (M.L s) ((c s : ℂ) • 1)) (s : ℤˣ)
+  (ξ : M.dom) (hξ : ‖(ξ : 𝓗)‖ = 1) :
+  Tendsto (fun i ↦ ⟪ξ̂ i, M.smearedBracket i s 1 (ξ̂ i)⟫_ℂ) l (𝓝 ((c s : ℂ) / 2))
+  -- ξ̂ i := ((‖M.lifts.lift i ξ‖⁻¹ : ℝ) : ℂ) • M.lifts.lift i ξ, which is 0 when the lift is 0'''
+statement = '''Under the hypotheses of virasoro-limit, let $c^s$ be the central charges and $\xi\in\Dlim$ a unit vector, $\hat\xi_i=\lift{i}\xi/\norm{\lift{i}\xi}$ (for large $i$). Then $\ip{\hat\xi_i}{C^s_i(1)\hat\xi_i}\to c^s/2$. In particular the limit exists and does not depend on $\xi$.'''
+lean = "CftAnyons.LocalModeSystem.tendsto_inner_smearedBracket_one"
+
+[[output]]
+name = "commutators"
+type = '''(same hypotheses as smeared) : Tendsto (fun i ↦ -8 * Real.pi * Complex.I * s * ∑ r ∈ Finset.Icc 1 M.R, (r : ℂ) ^ 3 *
+  ((M.N i : ℂ)⁻¹ * ∑ l' : ZMod (M.N i), ⟪ξ̂ i, ⁅h i s (l' + r), h i s l'⁆ (ξ̂ i)⟫_ℂ)) l (𝓝 (c s))
+  -- h i s j := ((2 * Real.pi / M.N i : ℝ) : ℂ) • M.density i s j'''
+statement = '''With $h^s_{i,j}=\frac{2\pi}{N_i}\ell^s_{i,j}$, also $c^s=-8\pi\ii s\lim_i\sum_{r=1}^Rr^3\frac1{N_i}\sum_{l\in\Zmod{N_i}}\ip{\hat\xi_i}{\comm{h^s_{i,l+r}}{h^s_{i,l}}\hat\xi_i}$.'''
+lean = "CftAnyons.LocalModeSystem.tendsto_commutator_average"

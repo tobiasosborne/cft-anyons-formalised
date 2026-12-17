@@ -16,11 +16,12 @@ where most of the value and most of the risk sits.
 3. **Prove.** One delegate writes `prose.tex` and `lamport.tex` (`briefs/prover.md`). Small related
    modules may share one prover.
 4. **Review.** A delegate on a different model writes `review-1.md` (`briefs/reviewer.md`). Apply the
-   review rule of `AGENTS.md` exactly. After acceptance fix every minor and nit, then
+   review rule of `AGENTS.md` exactly, including its exception for short modules that follow reviewed
+   prose: those skip this step and go straight to Lean. After acceptance fix every minor and nit, then
    `python3 scripts/db.py accept ID` and land it.
 5. **Lean.** The moment a module is accepted and its module inputs have Lean statements on `main`,
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
-   Run several in parallel. If the inputs exist only as statements, wait.
+   Start it only with a slot from the advisor (`STRANDS.md`). If the inputs exist only as statements, wait.
 6. **Lean review.** One review on a different model (`briefs/lean-reviewer.md`), in the branch. Apply
    refactors, set the status and the `lean` names, merge with `scripts/merge-lean.sh`.
 7. Update the status, land, continue with the next layer.
@@ -58,6 +59,9 @@ statement = '''The statement in our notation, with every hypothesis.'''
 lean = "CftAnyons.fock_comp"
 ```
 
+If Mathlib already proves an output, put its Mathlib name in `lean` and add `mathlib = true`. Do not
+restate it in our library.
+
 A definition that has no Lean declaration yet has `lean_status = "todo"`. The branch that writes the
 declaration sets it to `project`.
 
@@ -75,7 +79,7 @@ Pair the models so that prover and reviewer differ:
 - Raise a hard proof to `xhigh`. Astra 6.3 needs the advisor's agreement.
 - Gemini 4 Neon and Muse Wonder Full are single shared seats. Ask the advisor before using one.
 
-Keep at most the number of running children that `STRANDS.md` gives your strand.
+Start a worker only with a slot from the advisor, see `STRANDS.md`.
 
 ## Landing
 

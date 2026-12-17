@@ -1,0 +1,136 @@
+# Notation of the strand "modes": exterior powers, second quantisation, one-particle modes.
+
+[[notation]]
+id = "exterior-power-symbol"
+macro = '\Ext'
+args = 2
+latex = '\Lambda^{#1}#2'
+reads = "the #1-th exterior power of the complex vector space #2"
+type = "finite-dimensional complex inner product space when #2 is one"
+lean = "⋀[ℂ]^p E"
+
+[[notation]]
+id = "exterior-map-symbol"
+macro = '\Extm'
+args = 2
+latex = '\Lambda^{#1}(#2)'
+reads = "the #1-th exterior power of the linear map #2, its second quantisation on #1 particles"
+type = "(E →ₗ[ℂ] F) → (Λ^p E →ₗ[ℂ] Λ^p F)"
+lean = "exteriorPower.map p S"
+
+[[notation]]
+id = "wedge"
+macro = '\wedge'
+builtin = true
+latex = '\wedge'
+reads = "exterior product; x_0 ∧ ⋯ ∧ x_{p-1} is the image of the family x under ιMulti"
+type = "Λ^p E × Λ^q E → Λ^{p+q} E"
+lean = "exteriorPower.ιMulti ℂ p x, or * in ExteriorAlgebra ℂ E"
+
+[[notation]]
+id = "fin"
+macro = '\upto'
+args = 1
+latex = '[#1]'
+reads = "the index set {0, 1, ..., #1 - 1} with its usual order"
+type = "finite linear order"
+lean = "Fin n"
+
+[[notation]]
+id = "subsets"
+macro = '\Sub'
+args = 2
+latex = '\tbinom{#2}{#1}'
+reads = "the subsets of size #1 of the finite linearly ordered set #2"
+type = "Finset"
+lean = "Set.powersetCard I p"
+
+[[notation]]
+id = "minor-symbol"
+macro = '\minor'
+args = 3
+latex = '\det #1_{#2,#3}'
+reads = "the minor of the matrix #1 with rows #2 and columns #3, each listed in increasing order"
+type = "Matrix K I ℂ → Set.powersetCard K p → Set.powersetCard I p → ℂ"
+lean = "(S.submatrix t s).det, with s and t read as order embeddings Fin p ↪o I"
+
+[[notation]]
+id = "euclidean"
+macro = '\Cn'
+args = 1
+latex = '\mathbb{C}^{#1}'
+reads = "the Hilbert space of functions [#1] → C with the standard inner product"
+type = "finite-dimensional complex inner product space"
+lean = "EuclideanSpace ℂ (Fin n)"
+
+[[notation]]
+id = "site-vector"
+macro = '\sv'
+args = 1
+latex = '\delta_{#1}'
+reads = "the standard basis vector at site #1"
+type = "EuclideanSpace ℂ ι"
+lean = "EuclideanSpace.single j 1"
+
+[[notation]]
+id = "wedge-basis-symbol"
+macro = '\wb'
+args = 2
+latex = '#1^{\wedge}_{#2}'
+reads = "for an ordered basis #1 of E and a subset J of its index set, the wedge of the #1_j, j in J, in increasing order"
+type = "Λ^p E"
+lean = "b.toBasis.exteriorPower p J"
+
+[[notation]]
+id = "plane-wave-symbol"
+macro = '\pw'
+args = 2
+latex = '\mathsf{e}^{#1}_{#2}'
+reads = "the plane wave of mode label #2 on a ring of #1 sites"
+type = "ℤ → ℂ, or its restriction in ℂ^n"
+lean = "CftAnyons.planeWave n j"
+
+[[notation]]
+id = "twisted-shift-symbol"
+macro = '\tsh'
+args = 1
+latex = 's_{#1}'
+reads = "the one-site shift on C^n with seam factor #1"
+type = "Matrix (Fin n) (Fin n) ℂ"
+lean = "CftAnyons.twistedShift n γ"
+
+[[notation]]
+id = "dgamma-symbol"
+macro = '\dG'
+args = 2
+latex = '\mathrm{d}\Gamma_{#1}(#2)'
+reads = "the second quantisation of the one-body operator #2 on #1 particles, a derivation"
+type = "(E →ₗ[ℂ] E) → (Λ^p E →ₗ[ℂ] Λ^p E)"
+lean = "CftAnyons.dGamma p h"
+
+[[notation]]
+id = "ratio-bank-symbol"
+macro = '\Qb'
+args = 1
+latex = 'Q_{#1}'
+reads = "the one-particle bank of any ratio at twist #1"
+type = "EuclideanSpace ℂ (Fin (4a) ⊕ Fin (2D) ⊕ Fin (2D)) →ₗ[ℂ] EuclideanSpace ℂ (Fin (4b))"
+lean = "CftAnyons.ratioBank"
+
+[[notation]]
+id = "sea-symbol"
+macro = '\sea'
+args = 2
+latex = '\Omega^{#1}_{#2}'
+reads = "the filled half of the plane waves of twist #1 on #2 sites"
+type = "⋀^(n/2) ℂ^n"
+lean = "CftAnyons.sea"
+
+[[notation]]
+id = "line-kernel-symbol"
+macro = '\Kl'
+args = 2
+latex = 'K(#1,#2)'
+reads = "the kernel of the line operator at fine site #1 and input slot site #2"
+type = "ℤ → ℤ → ℂ"
+lean = "CftAnyons.lineKernel"

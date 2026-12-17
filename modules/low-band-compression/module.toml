@@ -1,0 +1,110 @@
+id = "low-band-compression"
+title = "Dimension-free comparison of a perturbed low band with the compressed perturbation (L8 §2 (3))"
+kind = "theorem"
+strand = "carrier"
+status = "verified"
+accepted_sha256 = "9525e2a5aa512a5d2ef3cc29668798315d96895db856acd1238dce069f0c9f78"
+rows = ["L8"]
+source_files = ["research/annular-programs.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.LowBandCompression"
+prover = "Claude Opus 5.5"
+reviewer = ""
+review_waived = "research/reviews/annular-programs.md @ d907147"
+notes = '''L8 §2 equation (3), abstracted as the guide asks: finite-dimensional complex inner product spaces of
+arbitrary dimension, explicit constants. The source writes O(β/Γ) for ‖V − U‖ and O(β²/Γ) for the compression
+error; here they are 4β/Γ and 8β²/Γ, with no dependence on any dimension. Q is the spectral projection of
+low-band-angles (any threshold c in [β, Γ − β)), which is the source's "bottom rank P" projection by
+low-band-angles.rank. In the source A = n^{2p+20} H^sel_n, B = B_n, and U*BU = K_{z,n} by its (2); that
+identification is not part of this module. The heat comparison (4) is the separate module low-band-heat.'''
+
+[[input]]
+kind = "module"
+name = "rank"
+ref = "low-band-angles.rank"
+type = "finrank (spectralSubspaceLE (A + B) c) = finrank K"
+
+[[input]]
+kind = "module"
+name = "low_norm"
+ref = "low-band-angles.low_norm"
+type = "‖(A + B) ∘L Q‖ ≤ β"
+
+[[input]]
+kind = "module"
+name = "angle_rev"
+ref = "low-band-angles.angle_rev"
+type = "‖(1 - Q) ∘L P‖ ≤ 2 * β / Γ"
+
+[[input]]
+kind = "module"
+name = "polar_lower"
+ref = "polar-isometry.lower"
+type = "(1 - ε ^ 2) • 1 ≤ U† Q U ≤ 1"
+
+[[input]]
+kind = "module"
+name = "polar_isometry"
+ref = "polar-isometry.isometry"
+type = "V† V = 1"
+
+[[input]]
+kind = "module"
+name = "polar_range"
+ref = "polar-isometry.range"
+type = "Q V = V"
+
+[[input]]
+kind = "module"
+name = "polar_onto"
+ref = "polar-isometry.onto"
+type = "finrank (range Q) = finrank K → V V† = Q"
+
+[[input]]
+kind = "module"
+name = "polar_close"
+ref = "polar-isometry.close"
+type = "‖V - U‖ ≤ 2 * ε"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "definition"
+ref = "polar-isometry"
+
+[[output]]
+name = "isometry"
+type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (U : K →L[ℂ] H) (hU : U.adjoint ∘L U = 1)
+  (A B : H →L[ℂ] H) (β Γ c : ℝ) (let P := U ∘L U.adjoint) (hAP : A ∘L P = 0) (hA : Γ • (1 - P) ≤ A)
+  (hB : IsSelfAdjoint B) (hBn : ‖B‖ ≤ β) (hΓ : 4 * β < Γ) (hc : β ≤ c) (hc' : c < Γ - β)
+  (let Q := (spectralSubspaceLE (A + B) c).starProjection) (let V := polarIsometry U Q) :
+  IsUnit (U.adjoint ∘L Q ∘L U) ∧ V.adjoint ∘L V = 1 ∧ V ∘L V.adjoint = Q'''
+statement = '''Setting of this module, that of low-band-angles. Let $K$ and $H$ be finite-dimensional complex inner product spaces, $U\colon K\to H$ an isometry and $P=U\adj{U}$. Let $A$ and $B$ be operators on $H$ and $\beta,\Gamma\in\RR$ with $AP=0$, $A\ge\Gamma(\one-P)$ in the Loewner order, $B$ self-adjoint, $\norm{B}\le\beta$ and $\Gamma>4\beta$. Let $\beta\le c<\Gamma-\beta$, $Q=\projon{\specle{A+B}{c}}$ and $V=\polar{U}{Q}$.
+Then $\adj{U}QU$ is invertible, so $V$ is defined, $\adj{V}V=\one_K$ and $V\adj{V}=Q$.'''
+lean = "CftAnyons.LowBand.polarIsometry_spec"
+
+[[output]]
+name = "close"
+type = "(setting of isometry) : ‖V - U‖ ≤ 4 * β / Γ"
+statement = '''In the setting of isometry, $\norm{V-U}\le4\beta/\Gamma$.'''
+lean = "CftAnyons.LowBand.norm_polarIsometry_sub_le"
+
+[[output]]
+name = "compression"
+type = "(setting of isometry) : ‖V.adjoint ∘L (A + B) ∘L V - U.adjoint ∘L B ∘L U‖ ≤ 8 * β ^ 2 / Γ"
+statement = '''In the setting of isometry, $\norm{\adj{V}(A+B)V-\adj{U}BU}\le8\beta^2/\Gamma$. The constant $8$ is universal: it depends on no dimension and on nothing else.'''
+lean = "CftAnyons.LowBand.norm_compression_sub_le"

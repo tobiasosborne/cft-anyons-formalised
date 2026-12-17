@@ -1,0 +1,200 @@
+\modulehead{anchored-completion}{A banded isometry with ordered windows completes to a banded unitary after moving its slots}
+
+\begin{statement}
+\textbf{ordered.}
+Let \(M,N\in\NN\), and let \(S\colon\Cn{N}\to\Cn{M}\) be an
+isometry (\dref{isometry}). Let \(l_j,h_j\in\ZZ\) be nondecreasing in
+\(j\in\upto{N}\), and suppose \(S_{i,j}\ne0\) implies \(l_j\le i\le h_j\).
+Given \(w\in\NN\) with \(h_j-l_j\le w\) for every \(j\), there exist a
+unitary \(U\) on \(\Cn{M}\) and a strictly increasing
+\(b\colon\upto{N}\to\upto{M}\) such that
+\begin{enumerate}[label=(\roman*)]
+\item \(U_{i,b(j)}=S_{i,j}\) for all \(i,j\) (\dref{slot-embedding});
+\item \(l_j\le b(j)\le h_j\) for all \(j\);
+\item if \(k\notin b(\upto{N})\) and \(U_{i,k}\ne0\), then \(k\le i\)
+and either \(i\le k\) or there is \(j\in\upto{N}\) with \(l_j\le k\)
+and \(i\le h_j\). Equivalently, if there is any \(j\) with \(l_j\le k\),
+let \(J(k)\) be the largest such \(j\). The detail column is supported
+in \([k,\max(k,h_{J(k)})]\), or in \([k,k]\) when there is no such \(j\);
+\item \(U\) has bandwidth at most \(w\) (\dref{bandwidth}).
+\end{enumerate}
+The same pair \(U,b\) works for every such \(w\).
+
+\textbf{anchored.}
+Let \(M,N\in\NN\), let \(S\colon\Cn{N}\to\Cn{M}\) be an isometry,
+and let \(a_j\in\ZZ\) be nondecreasing in \(j\in\upto{N}\).
+Let \(r\in\NN\) and suppose that \(S_{i,j}\ne0\) implies
+\(\abs{i-a_j}\le r\). There exist a unitary \(U\) on \(\Cn{M}\) and
+a strictly increasing \(b\colon\upto{N}\to\upto{M}\) such that
+\(U_{i,b(j)}=S_{i,j}\) for all \(i,j\), \(\abs{b(j)-a_j}\le r\) for
+all \(j\), every detail column \(k\notin b(\upto{N})\) is supported
+in \([k,k+2r]\), and \(U\) has bandwidth at most \(2r\).
+\end{statement}
+
+\begin{proof}
+\step{1}{1}
+Assume the hypotheses of \textbf{ordered}. Let \(s_j=S\sv{j}\)
+and \(Q=\one-S\adj{S}\). Then \(Q=\adj{Q}\), \(Q^2=Q\),
+\(\ker Q=\ran{S}\), and \(\Cn{M}\) is the orthogonal direct sum
+of \(\ran{S}\) and \(\ran{Q}\).
+\pf
+By \dref{isometry}, \(\adj{S}S=\one\). Multiplying out gives the
+adjoint and square identities, \(QS=0\) and \(\adj{S}Q=0\).
+For any \(v\), \(v=S\adj{S}v+Qv\), so \(Qv=0\) implies \(v\in\ran{S}\)
+and the two ranges span the space. The identity \(\adj{S}Q=0\)
+gives their orthogonality.
+
+\step{1}{2}
+For \(0\le t\le M\) let \(P_t=\Span\{\sv{k}:k\in\upto{M},\ k<t\}\),
+\(F_t=QP_t\), and \(D_t=P_t\cap\ran{S}\). There are a set of pivots
+and vectors \(v_p\) indexed by the pivots \(p\) such that, for every
+\(t\), the \(v_p\) with \(p<t\) form an orthonormal basis of \(F_t\).
+For each pivot \(p\), \(v_p\in F_{p+1}\) and \(v_p\) is orthogonal to \(F_p\).
+\pf
+\step{2}{1}
+If an orthonormal list spans \(F_p\), it can be extended to an
+orthonormal list spanning \(F_{p+1}\) by appending at most one vector.
+\pf
+Let \(z_p\) be \(Q\sv{p}\) minus the sum of \(\ip{v}{Q\sv{p}}v\)
+over the current list vectors \(v\). Its inner product with each list
+vector is zero by orthonormality. Since \(F_{p+1}=F_p+\CC Q\sv{p}\)
+and \(Q\sv{p}-z_p\in F_p\), the new span is \(F_p+\CC z_p\). If \(z_p=0\),
+keep the list. Otherwise append \(v_p=z_p/\norm{z_p}\) and mark \(p\)
+as a pivot. The vector has norm one and is in \(F_{p+1}\).
+\qedstep{2}
+\pf The empty list spans \(F_0=0\). Induct using \(\langle2\rangle1\)
+over \(p=0,\dots,M-1\). Each step preserves the previously chosen vectors.
+
+\step{1}{3}
+Let \(A\) be the set of sites outside the pivots of \(\langle1\rangle2\)
+and let \(n_t=\card{\{k\in A:k<t\}}\). For every \(0\le t\le M\),
+\(n_t=\dimn{D_t}\), and \(\card{A}=N\).
+\pf
+There are \(t\) sites below \(t\) and \(\dimn{F_t}\) of them are pivots
+by \(\langle1\rangle2\). The restriction of \(Q\) to \(P_t\) has kernel
+\(D_t\) by \(\langle1\rangle1\) and image \(F_t\). A basis of \(D_t\)
+and lifts of a basis of \(F_t\) form a basis of \(P_t\).
+Applying \(Q\) to a relation forces the coefficients of the lifts to
+vanish by independence of their images.
+Subtracting the lifts of the image of any vector leaves a vector in
+\(D_t\). Thus \(\dimn{D_t}+\dimn{F_t}=t\).
+At \(t=M\), \(D_M=\ran{S}\) has the columns \(s_j\) as an orthonormal
+basis by \dref{isometry}, so \(n_M=N\).
+
+\step{1}{4}
+For every \(0\le t\le M\),
+\[
+  \card{\{j\in\upto{N}:h_j<t\}}\le n_t
+  \le \card{\{j\in\upto{N}:l_j<t\}} .
+\]
+\pf
+The columns with \(h_j<t\) are independent members of \(D_t\)
+by their window bounds and \dref{isometry}. For the upper bound,
+\(S\adj{S}v=v\) for \(v\in D_t\), so \(\adj{S}\) is injective there.
+For \(l_j\ge t\), every summand \(\conj{S_{i,j}}v_i\) is zero, using
+\(S_{i,j}=0\) when \(i<t\) and \(v_i=0\) when \(i\ge t\).
+Hence \(\adj{S}(D_t)\) lies in the span of the coordinate vectors
+with indices \(j\) satisfying \(l_j<t\).
+Use \(\langle1\rangle3\) for both dimension bounds.
+
+\step{1}{5}
+The increasing enumeration \(b\colon\upto{N}\to A\subset\upto{M}\)
+satisfies \(l_j\le b(j)\le h_j\) for every \(j\).
+\pf
+The finite set \(A\) has \(N\) elements by \(\langle1\rangle3\), so
+enumeration in order gives exactly \(j\) elements strictly below
+\(b(j)\) and \(j+1\) strictly below \(b(j)+1\). Both prefixes are
+in \([0,M]\). If \(h_j<b(j)\), monotonicity of \(h\) puts all \(j+1\)
+indices up to \(j\) in \(\{u:h_u<b(j)\}\), violating the lower
+bound in \(\langle1\rangle4\). If \(b(j)<l_j\), then \(l_u\ge
+b(j)+1\) for \(u\ge j\), by integrality and monotonicity of \(l\).
+So at most \(j\) indices satisfy \(l_u<b(j)+1\), violating the upper
+bound in \(\langle1\rangle4\).
+
+\step{1}{6}
+For each pivot \(p\) and site \(i\) with \((v_p)_i\ne0\), one has
+\(p\le i\) and either \(i\le p\) or there is \(j\in\upto{N}\) with
+\(l_j\le p\) and \(i\le h_j\).
+\pf
+\step{2}{1}
+For each pivot \(p\), \((v_p)_i=0\) when \(i<p\).
+\pf
+By \(\langle1\rangle2\), \(v_p\in\ran{Q}\) and \(v_p\) is orthogonal
+to \(F_p\). By \(\langle1\rangle1\), \(Qv_p=v_p\) and \(Q=\adj{Q}\).
+Thus \(\ip{\sv{i}}{v_p}=\ip{Q\sv{i}}{v_p}=0\), since \(Q\sv{i}\in F_p\).
+
+\step{2}{2}
+If \(p<i\), \(k\le p\), and \((Q\sv{k})_i\ne0\), there is
+\(j\in\upto{N}\) with \(l_j\le p\) and \(i\le h_j\).
+\pf
+By the definition of \(Q\) in \(\langle1\rangle1\) and \(i\ne k\),
+\((Q\sv{k})_i=-\sum_j S_{i,j}\conj{S_{k,j}}\).
+Some summand is nonzero, so both entries of \(S\) in that summand
+are nonzero. The column window gives \(l_j\le k\le p\) and \(i\le h_j\).
+
+\qedstep{2}
+\pf
+Use \(\langle2\rangle1\) for the lower bound. If \(i>p\), use
+\(v_p\in F_{p+1}\) from \(\langle1\rangle2\), so \(v_p\) is a linear
+combination of the \(Q\sv{k}\) with \(k\le p\). Since \((v_p)_i\ne0\),
+at least one such vector has nonzero \(i\)-th coordinate.
+Apply \(\langle2\rangle2\).
+
+\step{1}{7}
+The matrix \(U\) with column \(s_j\) at \(b(j)\) and column \(v_p\)
+at each pivot \(p\), together with \(b\) from \(\langle1\rangle5\),
+satisfies \textbf{ordered}.
+\pf
+\step{2}{1}
+The specified columns form an orthonormal basis of \(\Cn{M}\).
+\pf
+The \(s_j\) span \(\ran{S}\) and are orthonormal by \dref{isometry}.
+By \(\langle1\rangle2\) at \(t=M\), the \(v_p\) form an orthonormal
+basis of \(\ran{Q}\). Use the orthogonal decomposition in
+\(\langle1\rangle1\). Each site is assigned once by the range of
+\(b\) in \(\langle1\rangle5\).
+
+\step{2}{2}
+Every nonzero \(U_{i,k}\) has \(\abs{i-k}\le w\) for any
+\(w\in\NN\) with \(h_j-l_j\le w\) for all \(j\).
+\pf
+If \(k=b(j)\), the window contains both \(i\) and \(k\) by the
+support hypothesis and \(\langle1\rangle5\). If \(k\) is a pivot,
+\(\langle1\rangle6\) gives either \(i=k\) or \(k<i\le h_j\) with
+\(l_j\le k\). In the second case \(i-k\le h_j-l_j\le w\).
+The diagonal case has distance zero.
+
+\qedstep{2}
+\pf
+By \(\langle2\rangle1\), \(\adj{U}U=\one\) by orthonormality and
+\(U\adj{U}=\one\) because the columns span the whole space. This is
+\dref{unitary}. The assigned coarse columns give (i) by
+\dref{slot-embedding}, and \(\langle1\rangle5\) gives (ii).
+Step \(\langle1\rangle6\) gives (iii). If the set defining \(J(k)\)
+is nonempty, its largest index maximises \(h_j\) in that set, by
+monotonicity of \(h\). Thus \(i\le k\) or some \(i\le h_j\)
+is equivalent to \(i\le\max(k,h_{J(k)})\). If that set is empty,
+\(k\le i\le k\) forces \(i=k\). Step \(\langle2\rangle2\) and
+\dref{bandwidth} give (iv).
+
+\step{1}{8}
+Under the hypotheses of \textbf{anchored}, the conclusion of
+\textbf{anchored} holds.
+\pf
+Let \(l_j=a_j-r\), \(h_j=a_j+r\), and \(w=2r\). The endpoints
+are nondecreasing, \(h_j-l_j=w\), and
+\(\abs{i-a_j}\le r\) is equivalent to \(l_j\le i\le h_j\).
+Apply \(\langle1\rangle7\). The slot inequalities are equivalent
+to \(\abs{b(j)-a_j}\le r\). The detail condition in
+\(\langle1\rangle6\) gives \(k\le i\) and either \(i=k\) or
+\(i-k\le h_j-l_j=2r\). The bandwidth bound is \(2r\).
+
+\qedstep{1}
+\pf
+Steps \(\langle1\rangle7\) and \(\langle1\rangle8\) give the two
+outputs. For \(N=0\), the recursion in \(\langle1\rangle2\) applies
+to \(Q=\one\) and gives \(U=\one\) even if \(M=0\).
+For \(N=M\), \(\langle1\rangle3\) gives \(A=\upto{M}\), so
+\(b(j)=j\) and \(U=S\). For \(r=0\), \(\langle1\rangle8\) forces
+\(b(j)=a_j\) for every \(j\) and gives a diagonal \(U\).
+\end{proof}

@@ -1,0 +1,32 @@
+\modulehead{hardcore-hopping}{Hard-core hopping with internal contractions}
+\begin{statement}
+(form\_ge) Let $n\ge2$ and $k\in\NN$. For every $A\subseteq\upto{n}$ with $\card{A}=k$ let $F_A$ be a complex inner product space, and for every hard-core move $(A,a)$ let $X_{A,a}\colon F_A\to F_{A^a}$ be a contraction. Then for all $v_A\in F_A$,
+\[
+  2k\sum_A\norm{v_A}^2-2\RePart\sum_{(A,a)}\ip{v_{A^a}}{X_{A,a}v_A}
+  \ge \frac{4k(k^2-1)}{3n^2}\sum_A\norm{v_A}^2.
+\]
+(mark\_count) Under the same hypotheses let
+\[
+  g(v)=2k\sum_A\norm{v_A}^2-2\RePart\sum_{(A,a)}\ip{v_{A^a}}{X_{A,a}v_A}
+       -\frac{k-1}{n^2}\sum_A\norm{v_A}^2.
+\]
+Then $g(v)\ge0$, and if $k\ne1$ then $g(v)\ge n^{-2}\sum_A\norm{v_A}^2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} For any two vectors $u,w$ in the same complex inner product space, $\RePart\ip{u}{w}\le\norm{u}\norm{w}$.
+\pf If either norm is zero, the corresponding vector and both sides are zero. Otherwise expand the nonnegative square $\norm{\norm{w}u-\norm{u}w}^2$ to obtain $2\norm{u}\norm{w}(\norm{u}\norm{w}-\RePart\ip{u}{w})\ge0$. Divide by the positive factor.
+
+\step{1}{2} For every move $(A,a)$, $\RePart\ip{v_{A^a}}{X_{A,a}v_A}\le\norm{v_{A^a}}\norm{v_A}$.
+\pf In the target space of the move in \dref{hardcore-move}, apply $\langle1\rangle1$ with $u=v_{A^a}$ and $w=X_{A,a}v_A$. The operator norm bound in \dref{contraction} gives $\norm{w}\le\norm{X_{A,a}}\norm{v_A}\le\norm{v_A}$.
+
+\step{1}{3} (form\_ge) The displayed bound for the hopping form holds for every $v$.
+\pf Let $\psi_A=\norm{v_A}$ regarded as a nonnegative real inside $\CC$. Then $\abs{\psi_A}=\norm{v_A}$ and $\RePart(\conj{\psi_{A^a}}\psi_A)=\norm{v_{A^a}}\norm{v_A}$. Sum $\langle1\rangle2$ over all moves, distribute the real part over the finite sum, and multiply by $-2$, reversing the inequality. The resulting comparison bounds the hopping form below by the scalar form to which \mref{hardcore-ring-bound.bound} applies.
+
+\step{1}{4} Let $S=\sum_A\norm{v_A}^2$. If $k=0$, then $g(v)=S/n^2$. If $k=1$, then $g(v)\ge0$.
+\pf At $k=0$ the diagonal term vanishes and there are no moves by \dref{hardcore-move}. At $k=1$ the chemical term and the lower coefficient in $\langle1\rangle3$ vanish.
+
+\step{1}{5} If $k\ge2$, then $g(v)\ge S/n^2$.
+\pf Since $k^2-1\ge3$, one has $4k(k^2-1)/3\ge4k\ge k$. Subtract $(k-1)S/n^2$ from the bound in $\langle1\rangle3$ and use $S\ge0$ and $n^2>0$. If $k>n$, the configurations and moves are empty and both quantities are zero.
+
+\qedstep{1} \pf The first output is $\langle1\rangle3$. For the second, $\langle1\rangle4$ and $\langle1\rangle5$ cover all $k$, and $S/n^2\ge0$.
+\end{proof}

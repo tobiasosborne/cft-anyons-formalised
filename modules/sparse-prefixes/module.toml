@@ -1,0 +1,48 @@
+id = "sparse-prefixes"
+title = "Sparse words on a ring: few prefixes, and invariance under the shift"
+kind = "lemma"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "c69843d014522746b5a26e1cd294df9794e129c00d3036bf63f43dc5649a96fa"
+rows = ["L15"]
+source_files = ["research/sparse-sweep.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.SparsePrefixes"
+prover = "Claude Opus 5.5"
+reviewer = ""
+review_waived = "research/reviews/sparse-sweep.md @ d907147"
+notes = '''L15 §1 in terms of basis words. With the blank and an orthonormal basis of the spin space V_n as letters, the
+source's space D is spanned by the sparse words, E_s by those with offset s, and T_k by the prefixes of length k, so
+dim T_k is the number of prefixes. The source's bound dim T_k ≤ N² is the output card_prefix with R ≤ N and
+d^n ≤ N. The inclusion T_k ⊆ T_{k−1} ⊗ W is prefix_restrict. The kernel and gap with restricted heads
+(L15 §2) are clock-gap with the prefix spaces as branch. The condition N > max‖K_q‖ concerns the energies and is
+not used here.'''
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[output]]
+name = "card_words"
+type = "(hn : 1 ≤ n) (hR : 1 ≤ R) : Function.Injective (fun p : Fin R × (Fin n → V) ↦ sparseWord p.1 p.2), so there are R * (card V)^n sparse words"
+statement = '''Let $n,R\ge1$, $N=nR$ and $\mathcal V$ a finite set with $d$ elements. The sparse words $e(s,x)$ are pairwise different for different $(s,x)$, so there are exactly $Rd^n$ of them.'''
+lean = ""
+
+[[output]]
+name = "prefix_restrict"
+type = "(hk : k + 1 ≤ n * R) : the restriction to Fin k of a sparse prefix of length k+1 is a sparse prefix of length k; for R ≥ 2 and d ≥ 1 every letter of Option V is a prefix of length 1; prefixes of length N are the sparse words"
+statement = '''Restricting a sparse prefix of length $k+1\le N$ to $\upto{k}$ gives a sparse prefix of length $k$. The sparse prefixes of length $N$ are the sparse words. If $R\ge2$ and $d\ge1$, every element of $\mathcal V\sqcup\{\mathrm{blank}\}$ is a sparse prefix of length $1$.'''
+lean = ""
+
+[[output]]
+name = "card_prefix"
+type = "(k ≤ n * R) : Nat.card {p : Fin k → Option V // IsSparsePrefix p} ≤ R * (Fintype.card V) ^ n"
+statement = '''For every $k\le N$ there are at most $Rd^n$ sparse prefixes of length $k$. If $d^n\le N$, this is at most $N^2$.'''
+lean = ""
+
+[[output]]
+name = "shift"
+type = '''(hn : 1 ≤ n) (s : Fin R) (x : Fin n → V) : sparseWord s x ∘ (finRotate N).symm =
+  if h : s + 1 < R then sparseWord ⟨s + 1, h⟩ x else sparseWord 0 (x ∘ (finRotate n).symm)'''
+statement = '''Let $S_N$ be the cyclic right shift of words of length $N$, $(S_Nw)_t=w_{t-1}$ with $w_{-1}=w_{N-1}$, and $S_n$ that of words of length $n$. Then $S_Ne(s,x)=e(s+1,x)$ for $s<R-1$ and $S_Ne(R-1,x)=e(0,S_nx)$. So $S_N$ permutes the sparse words.'''
+lean = ""

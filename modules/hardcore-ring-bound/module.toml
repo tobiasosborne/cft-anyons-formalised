@@ -1,0 +1,76 @@
+id = "hardcore-ring-bound"
+title = "Lower bound for hard-core hopping of k particles on a ring (L10 §2 (2))"
+kind = "theorem"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "5eca42ba0a363eafe5b373d606190a149b5ec3582e66494215ae4ea2013900cb"
+rows = ["L10"]
+source_files = ["research/mobile-selector.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.HardcoreRingBound"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''L10 §2 equation (2). The source maps a k-set to the ordered wedge of its site vectors. The hard-core hopping
+form becomes that of dΓ_k(2 − T − T*) with T the shift whose wrap coefficient is (−1)^{k−1}: a particle hopping
+through the seam passes the other k − 1 vectors, which cancels that sign. The source then names the exact
+minimum, the sum of the k smallest one-body energies. Only the resulting bound 4k(k²−1)/(3n²) is an output, and
+the prover may go directly: the one-body energies are 4 sin²(πj/n) ≥ 16j²/n² for |j| ≤ n/2, and k distinct
+numbers in one coset of ℤ have Σj² ≥ k(k²−1)/12. The source has n ≥ 4. Here n ≥ 2, the case n = 1 being different
+because the shift on one site is not a move. Stated for complex amplitudes.'''
+
+[[input]]
+kind = "module"
+name = "hop"
+ref = "fock-dgamma.hop"
+type = "dGamma k (|δ_j'⟩⟨δ_j|) on a wedge of site vectors moves the particle with sign (-1)^#{occupied strictly between}"
+
+[[input]]
+kind = "module"
+name = "wedge_onb"
+ref = "exterior-inner.onb"
+type = "the ordered wedges of an orthonormal basis form an orthonormal basis of ⋀^k"
+
+[[input]]
+kind = "module"
+name = "pw_onb"
+ref = "plane-waves.onb"
+type = "for real j₀ the plane waves with labels j₀ + r, r < n, are an orthonormal basis of ℂⁿ"
+
+[[input]]
+kind = "module"
+name = "pw_laplacian"
+ref = "plane-waves.laplacian_eigen"
+type = "n² (2 - T_γ - T_γ*) (planeWave n j) = 4 n² sin²(πj/n) (planeWave n j), γ = exp(-2πi j)"
+
+[[input]]
+kind = "definition"
+ref = "hardcore-move"
+
+[[input]]
+kind = "definition"
+ref = "dgamma"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[input]]
+kind = "definition"
+ref = "plane-wave"
+
+[[output]]
+name = "bound"
+type = '''(n k : ℕ) (hn : 2 ≤ n) (ψ : Set.powersetCard (Fin n) k → ℂ) :
+  (4 * k * (k ^ 2 - 1) / (3 * n ^ 2) : ℝ) * ∑ A, ‖ψ A‖ ^ 2 ≤
+    2 * k * ∑ A, ‖ψ A‖ ^ 2 - 2 * ∑ m : HardcoreMove n k, (conj (ψ m.target) * ψ m.source).re'''
+statement = '''Let $n\ge2$, $k\in\NN$, and let $\psi_A\in\CC$ for every $A\subseteq\upto{n}$ with $\card{A}=k$. Summing over these sets and over the hard-core moves of \dref{hardcore-move},
+$$2k\sum_A\abs{\psi_A}^2-2\RePart\sum_{(A,a)}\conj{\psi_{A^a}}\,\psi_A\ \ge\ \frac{4k(k^2-1)}{3n^2}\sum_A\abs{\psi_A}^2.$$'''
+lean = ""

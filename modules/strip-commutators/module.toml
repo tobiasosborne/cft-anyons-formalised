@@ -1,0 +1,92 @@
+id = "strip-commutators"
+title = "E1 item 3: commutator bounds pass to the limit generators"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["E1"]
+source_files = ["research/energy.md", "research/reviews/energy.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.StripCommutators"
+prover = ""
+reviewer = ""
+notes = '''E1 item 3, Step 5 of energy.md §3. ad^r_P(A_p)x is the sum Σ_j binom(r,j)(−1)^j P^{r−j}A_pP^jx, each term
+of which is defined for x ∈ 𝓔 by the first output.'''
+
+[[input]]
+kind = "definition"
+ref = "strip-system"
+
+[[input]]
+kind = "definition"
+ref = "strip-generator"
+
+[[input]]
+kind = "definition"
+ref = "power-domain"
+
+[[input]]
+kind = "definition"
+ref = "smooth-domain"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "module"
+name = "functions"
+ref = "strip-transfer.functions"
+type = "J g(T_i) y_i → g(X) y"
+
+[[input]]
+kind = "module"
+name = "powers"
+ref = "strip-generator-calculus.powers"
+type = "ran X^τ is a core for every P^s, X^τ x → x in its norm"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "A is self-adjoint"
+
+[[input]]
+kind = "module"
+name = "kernels"
+ref = "strip-limits.kernels"
+type = "Dom P ⊂ Dom A_p, ‖A_p x‖ ≤ c_{0,p}‖Px‖"
+
+[[input]]
+kind = "module"
+name = "heat_lifts"
+ref = "strip-limits.heat_lifts"
+type = "J P_i^s x_i → P^s x for heat lifts"
+
+[[input]]
+kind = "module"
+name = "lattice"
+ref = "strip-words.lattice"
+type = "‖P_i^s A_{i,p} z‖ ≤ C_{s,p}‖P_i^{s+1} z‖ for s ≤ R"
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "strip-words.words"
+type = "words of length k ≤ R converge"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "powers"
+type = '''[l.NeBot] (M : StripSystem l H 𝓗 R) (hR : 1 ≤ R) (p) (s : ℕ) (hs : s ≤ R) : ∀ x ∈ powerDomain (X 0) (s+1), A_p x ∈ powerDomain (X 0) s ∧ ‖P^s (A_p x)‖ ≤ C_{s,p} * ‖P^(s+1) x‖'''
+statement = '''Let a strip system of order $R\ge1$ along a nontrivial filter be given, $0\le s\le R$, and $A_p=\Gen{X_p}$, $P=\one+A_0$. Then $A_p\Pdom{X_0}{s+1}\subset\Pdom{X_0}{s}$ and $\norm{P^sA_px}\le C_{s,p}\norm{P^{s+1}x}$ with $C_{s,p}=\sum_{r\le s}\binom src_{r,p}$.'''
+lean = "CftAnyons.StripSystem.norm_pow_limitGenerator_le"
+
+[[output]]
+name = "commutators"
+type = '''(same) (r ≤ R) (x ∈ smoothDomain (X 0)) : ‖∑ j ∈ range (r+1), (-1)^j * r.choose j • P^(r-j) (A_p (P^j x))‖ ≤ M.c r p * ‖P x‖'''
+statement = '''For $0\le r\le R$ and $x\in\Esm{X_0}$, $\norm{\sum_{j\le r}\binom rj(-1)^jP^{r-j}A_pP^jx}\le c_{r,p}\norm{Px}$.'''
+lean = "CftAnyons.StripSystem.norm_ad_limitGenerator_le"

@@ -1,0 +1,105 @@
+id = "fpdim-conjugate"
+title = "Conjugates of the Frobenius–Perron dimension are dominated by it"
+kind = "proposition"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "cfce1f2b83e410a823e2800171a223a7656191d260512c56fb3b62566de71e2a"
+rows = []
+source_files = ["research/kinematics.md", "research/intervals.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.FPDimConjugate"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''The common core of K2 (ii) and K3. The source quotes EGNO Prop. 3.3.4(1) ($d_x$ is an algebraic integer
+and $|\sigma(d_x)|\le d_x$ for Galois conjugates) and proves it in intervals.md K3 step 1 through the
+Perron–Frobenius eigenvector. Here it is generalised at no cost: every ring homomorphism $\chi\colon R\to\CC$ is
+dominated by $d$, by the elementary max-ratio argument for a nonnegative matrix with a positive eigenvector.
+Galois automorphisms of a normal closure are replaced by embeddings $\phi\colon K\to\CC$ of the number field
+$K=\QQ(d_x:x\in\Irr)\subseteq\CC$, which is all K2 (ii) and K3 need and avoids normal closures in Lean.
+The strict inequality is the equality case of kinematics.md Theorem B (ii) and intervals.md K3 step 2; it needs
+only the unit label and the moved label $y$ in the support, which full support gives.'''
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fusion-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "fp-dimension"
+
+[[input]]
+kind = "definition"
+ref = "nonnegative-element"
+
+[[input]]
+kind = "definition"
+ref = "full-support"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-embeddings-realise-conjugates"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-minpoly-degree-one"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-separable-roots-count"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-finite-adjoin"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-integrally-closed"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-complex-algebraically-closed"
+
+[[output]]
+name = "alg_int"
+type = "F.IsFPDim d → ∀ X : R, IsIntegral ℤ (d X)"
+statement = '''If $d$ is a Frobenius–Perron dimension then $d(X)$ is an algebraic integer for every $X\in R$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.isIntegral"
+
+[[output]]
+name = "bound"
+type = "F.IsFPDim d → ∀ (χ : R →+* ℂ) x, ‖χ (F.basis x)‖ ≤ d (F.basis x)"
+statement = '''If $d$ is a Frobenius–Perron dimension then every ring homomorphism $\chi\colon R\to\CC$ satisfies
+$\abs{\chi(\bas{x})}\le d_x$ for every $x\in\Irr$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.norm_le"
+
+[[output]]
+name = "strict"
+type = '''F.IsFPDim d → ∀ (χ : R →+* ℂ) y X, χ (F.basis y) ≠ d (F.basis y) → F.IsNonneg X →
+  1 ≤ F.basis.repr X F.unit → 1 ≤ F.basis.repr X y → ‖χ X‖ < d X'''
+statement = '''Let $d$ be a Frobenius–Perron dimension, $\chi\colon R\to\CC$ a ring homomorphism and $y\in\Irr$ with
+$\chi(\bas{y})\ne d_y$. Then every nonnegative $X\in R$ with $\coef{X}{\funit}\ge1$ and $\coef{X}{y}\ge1$ satisfies
+$\abs{\chi(X)}<d(X)$. In particular this holds for every $X$ of full support.'''
+lean = "CftAnyons.FusionRing.IsFPDim.norm_lt"
+
+[[output]]
+name = "number_field"
+type = '''F.IsFPDim d → ∃ (K : IntermediateField ℚ ℂ) (δ : R →+* K), FiniteDimensional ℚ K ∧
+  ∀ X, ((δ X : K) : ℂ) = (d X : ℂ)'''
+statement = '''If $d$ is a Frobenius–Perron dimension, there is a subfield $K\subseteq\CC$, finite-dimensional over
+$\QQ$, containing $d(X)$ for every $X\in R$; so $d$ factors as a ring homomorphism $\delta\colon R\to K$
+followed by the inclusion $K\subseteq\CC$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.exists_numberField"
+
+[[output]]
+name = "exists_conj"
+type = '''F.IsFPDim d → (∃ x, ∀ n : ℤ, d (F.basis x) ≠ n) →
+  ∃ (K : IntermediateField ℚ ℂ) (δ : R →+* K) (φ : K →+* ℂ), FiniteDimensional ℚ K ∧
+  (∀ X, ((δ X : K) : ℂ) = (d X : ℂ)) ∧ ∃ y, φ (δ (F.basis y)) ≠ d (F.basis y)'''
+statement = '''If $d$ is a Frobenius–Perron dimension and some $d_x$ is not an integer, then with $K$ and $\delta$ as in
+number\_field there is a ring homomorphism $\phi\colon K\to\CC$ with $\phi(\delta(\bas{y}))\ne d_y$ for some
+$y\in\Irr$ (indeed for $y=x$). Then $\chi=\phi\circ\delta$ is a ring homomorphism $R\to\CC$ different from $d$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.exists_conj"

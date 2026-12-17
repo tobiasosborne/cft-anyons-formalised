@@ -1,0 +1,133 @@
+# One-particle notions of the strand "modes": band matrices, slots, twisted modes.
+
+[[definition]]
+id = "bandwidth"
+term = "bandwidth"
+statement = '''A matrix $U$ with rows and columns indexed by $\upto{M}$ has bandwidth at most $R\in\NN$ if $U_{i,k}=0$ whenever $\abs{i-k}>R$, the difference taken in $\ZZ$.'''
+lean = "CftAnyons.Matrix.BandwidthLE"
+lean_status = "project"
+uses = ["fin", "abs"]
+
+[[definition]]
+id = "slot-embedding"
+term = "slot embedding"
+statement = '''For a strictly increasing map $b\colon\upto{N}\to\upto{M}$ (the coarse slots), the slot embedding is the isometry $\Cn{N}\to\Cn{M}$ with $\sv{j}\mapsto\sv{b(j)}$. A unitary $U$ on $\Cn{M}$ completes an isometry $S\colon\Cn{N}\to\Cn{M}$ at the slots $b$ if $U\sv{b(j)}=S\sv{j}$ for all $j$, that is $U_{i,b(j)}=S_{i,j}$ for all $i,j$. The other columns of $U$ are its detail columns.'''
+lean = "b : Fin N ↪o Fin M, with the condition ∀ i j, U i (b j) = S i j"
+lean_status = "mathlib"
+uses = ["fin", "euclidean", "site-vector"]
+
+[[definition]]
+id = "boundary-twist"
+term = "boundary twist"
+statement = '''A boundary twist of a ring of $n\ge1$ sites is a number $\alpha\in(0,1]$, declared separately from the mode labels, with phase $\eta=\ee^{2\pi\ii\alpha}$. Its mode labels are the $j\in\ZZ+\alpha$. Neveu–Schwarz is $\alpha=\tfrac12$, with labels in $\ZZ+\tfrac12$, and Ramond is $\alpha=1$, with labels in $\ZZ$. A statement that holds for every real label $j$ is stated so, and the twist is then $j$ modulo $1$.'''
+lean = "α : ℝ with labels j : ℝ and a hypothesis ∃ k : ℤ, j = k + α where needed"
+lean_status = "mathlib"
+uses = ["euler", "imaginary-unit", "integers"]
+
+[[definition]]
+id = "plane-wave"
+term = "plane wave"
+statement = '''For $n\ge1$ and a real label $j$, the plane wave $\pw{n}{j}\colon\ZZ\to\CC$ is $\pw{n}{j}(y)=n^{-1/2}\ee^{2\pi\ii jy/n}$. It is quasi-periodic, $\pw{n}{j}(y+n)=\eta\,\pw{n}{j}(y)$ with $\eta=\ee^{2\pi\ii j}$, so it lives in the twisted sector of the twist $j$ modulo $1$. Its restriction to the sites $\upto{n}$ is a vector of $\Cn{n}$, also written $\pw{n}{j}$. This is the convention of W31 and W42. W11 and W30 write $\varphi^{(n)}_q=\pw{n}{-q}$, with the opposite sign in the exponent.'''
+lean = "CftAnyons.planeWave"
+lean_status = "todo"
+uses = ["boundary-twist", "plane-wave-symbol", "euclidean", "fin"]
+
+[[definition]]
+id = "twisted-shift"
+term = "twisted shift"
+statement = '''For $n\ge1$ and $\gamma\in\CC$ the twisted shift $\tsh{\gamma}$ on $\Cn{n}$ has $\tsh{\gamma}\sv{y}=\sv{y+1}$ for $y<n-1$ and $\tsh{\gamma}\sv{n-1}=\gamma\sv{0}$. It is unitary when $\abs{\gamma}=1$. It is the translation $(sf)(y)=f(y-1)$ of quasi-periodic functions $f(y+n)=\eta f(y)$, restricted to $\upto{n}$, when $\gamma=\conj{\eta}$; this is the branch orientation of W11 (positive rotation moves a particle one site up).'''
+lean = "CftAnyons.twistedShift"
+lean_status = "todo"
+uses = ["twisted-shift-symbol", "euclidean", "site-vector", "boundary-twist"]
+
+[[definition]]
+id = "dgamma"
+term = "one-body second quantisation"
+statement = '''For a linear map $h$ on a complex vector space $E$ and $p\in\NN$, $\dG{p}{h}$ is the linear map on $\Ext{p}{E}$ with $\dG{p}{h}(x_0\wedge\cdots\wedge x_{p-1})=\sum_{i\in\upto{p}}x_0\wedge\cdots\wedge hx_i\wedge\cdots\wedge x_{p-1}$. It is linear in $h$, $\dG{0}{h}=0$ and $\dG{1}{h}=h$ under $\Ext{1}{E}=E$.'''
+lean = "CftAnyons.dGamma"
+lean_status = "todo"
+uses = ["dgamma-symbol", "exterior-power", "wedge"]
+
+[[definition]]
+id = "fourier-injection"
+term = "nested Fourier injection"
+statement = '''Fix a real $\alpha$ and for $n\ge1$ let $W_n=(\alpha+\ZZ)\cap(-n/2,n/2]$, the $n$ labels of least absolute value with the tie at $\pm n/2$ broken towards $+n/2$. For $1\le N\le M$ the nested Fourier injection $S^{M\leftarrow N}_\alpha\colon\Cn{N}\to\Cn{M}$ is the linear map with $S^{M\leftarrow N}_\alpha\pw{N}{-q}=\pw{M}{-q}$ for $q\in W_N$. (The vectors $\pw{n}{-q}$, $q\in W_n$, are W11's $\varphi^{(n)}_q$ and form an orthonormal basis of $\Cn{n}$.)'''
+lean = "CftAnyons.fourierInjection"
+lean_status = "todo"
+uses = ["plane-wave", "euclidean"]
+
+[[definition]]
+id = "lattice-laplacian"
+term = "twisted lattice Laplacian"
+statement = '''For $n\ge1$ and $\gamma\in\CC$ with $\abs{\gamma}=1$, the rescaled twisted lattice Laplacian on $\Cn{n}$ is $h^\gamma_n=n^2(2\cdot\one-\tsh{\gamma}-\adj{\tsh{\gamma}})$. It is self-adjoint and positive.'''
+lean = "CftAnyons.latticeLaplacian"
+lean_status = "todo"
+uses = ["twisted-shift", "euclidean", "adjoint"]
+
+[[definition]]
+id = "symmetric-transition"
+term = "symmetric transition"
+statement = '''A function $G\colon\RR\to\RR$ with $G(x)=0$ for $x\le-1$, $G(x)=1$ for $x\ge1$ and $G(-x)=1-G(x)$ for all $x$.'''
+lean = "CftAnyons.IsSymmetricTransition"
+lean_status = "todo"
+uses = ["real"]
+
+[[definition]]
+id = "ratio-bank-data"
+term = "ratio bank data"
+statement = '''For integers $1\le a<b$ and a symmetric transition $G$ put $N=4a$, $M=4b$, $D=b-a$, $h=\frac{aD}{4b}$, $s_D=(-1)^{D+1}$, and for real $j$, $t(j)=\frac\pi2G(j/h)$ and $\varphi(j)=\pi s_DG(j/h)$. Then $0<h<\frac14\min(a,D)$.'''
+lean = "CftAnyons.RatioBank (a structure with a, b, G and their hypotheses, and fields or abbreviations N, M, D, h, s, t, φ)"
+lean_status = "todo"
+uses = ["symmetric-transition"]
+
+[[definition]]
+id = "ratio-bank"
+term = "ratio bank"
+statement = '''Let $a<b$, $G$ and $N,M,D,h,t,\varphi$ be ratio bank data and let $\alpha\in(0,1]$ be a twist. The input space is the orthogonal direct sum $\Cn{N}\oplus\Cn{2D}\oplus\Cn{2D}$ of a coarse ring and two detail rings, numbered $\delta=0,1$. Write $v$, $v^{(0)}$, $v^{(1)}$ for a vector $v$ of the corresponding summand. $\Qb{\alpha}\colon\Cn{N}\oplus\Cn{2D}\oplus\Cn{2D}\to\Cn{M}$ is the linear map with, for $\delta\in\{0,1\}$ and labels in $\ZZ+\alpha$:
+(B1) $\Qb{\alpha}\pw{N}{j+2\delta a}=\cos t(j)\,\pw{M}{j-D+2\delta b}+\sin t(j)\,\pw{M}{j+D+2\delta b}$ for $-a<j\le a$;
+(B2) $\Qb{\alpha}(\pw{2D}{q})^{(\delta)}=\pw{M}{q+2\delta b}$ for $-D+h\le q\le D-h$;
+(B3) $\Qb{\alpha}(\pw{2D}{q})^{(\delta)}=\ee^{\ii\varphi(q-D)}\big(-\sin t(q-D)\,\pw{M}{q-2D+2\delta b}+\cos t(q-D)\,\pw{M}{q+2\delta b}\big)$ for $D-h<q<D+h$.
+The labels $j+2\delta a$ in (B1) run once through the window $(-a,3a]$, and the labels $q$ in (B2) and (B3) run once through $[-D+h,D+h)$, so the plane waves on the left form an orthonormal basis of the input space and the rules define $\Qb{\alpha}$.'''
+lean = "CftAnyons.RatioBank.map"
+lean_status = "todo"
+uses = ["ratio-bank-data", "ratio-bank-symbol", "plane-wave", "boundary-twist", "euclidean"]
+
+[[definition]]
+id = "half-filled-sea"
+term = "half-filled sea"
+statement = '''For $n$ divisible by $4$ and a twist $\alpha\in\{\tfrac12,1\}$, $\sea{\alpha}{n}\in\Ext{n/2}{\Cn{n}}$ is the wedge of the plane waves $\pw{n}{j}$ over the $n/2$ labels $j\in(\ZZ+\alpha)\cap(-n/4,n/4]$ in increasing order of $j$. At $\alpha=1$ (Ramond) the label $n/4$ is occupied and the label $-n/4$ is not.'''
+lean = "CftAnyons.sea"
+lean_status = "todo"
+uses = ["plane-wave", "boundary-twist", "exterior-power", "sea-symbol"]
+
+[[definition]]
+id = "bank-layout"
+term = "bank layout"
+statement = '''Let $1\le a<b$, $N=4a$, $M=4b$, $D=b-a$. The bank layout places the input slots of the ratio bank on the sites $\upto{M}$ of one period: coarse slot $4i+r$ ($i\in\upto{a}$, $r\in\upto{4}$) at $4c_i+r$ with $c_i=i+\lceil Di/a\rceil$; filled detail slot $2l+r$ of detail ring $0$ ($l\in\upto{D}$, $r\in\upto{2}$) at $4c'_l+r$ with $c'_l=l+\lfloor al/D\rfloor+1$; vacant detail slot $2l+r$ of detail ring $1$ at $4c'_l+2+r$. It is extended to $\ZZ$ with period $M$ on sites and periods $N$, $2D$, $2D$ on the three slot streams. The filled detail slots are $2l$ and $2l+1$ of detail ring $0$.'''
+lean = "CftAnyons.bankLayout"
+lean_status = "todo"
+uses = ["ratio-bank-data", "fin"]
+
+[[definition]]
+id = "line-kernel"
+term = "line kernel"
+statement = '''Let $\Qb{\alpha}$ be a ratio bank and let the bank layout identify the sites of one period with the input slots of $\Qb{\alpha}$. For $y,z\in\ZZ$ write $y=\bar y+m'M$ and $z=\bar z+mM$ with $\bar y,\bar z\in\upto{M}$, and let $\sigma(\bar z)$ be the input slot at $\bar z$. The line kernel is $\Kl{y}{z}=\int_0^1\ee^{2\pi\ii\alpha(m'-m)}\ip{\sv{\bar y}}{\Qb{\alpha}\sv{\sigma(\bar z)}}\,d\alpha$. It is the matrix of the operator whose Bloch fibres at twist $\alpha$ are $\Qb{\alpha}$ (W43 §1).'''
+lean = "CftAnyons.lineKernel"
+lean_status = "todo"
+uses = ["ratio-bank", "bank-layout", "line-kernel-symbol"]
+
+[[definition]]
+id = "bank-windows"
+term = "bank windows"
+statement = '''For ratio bank data with transition $G$, put $\Phi(x)=\sin(\frac\pi2G(x))$, $\Psi(x)=\cos(\frac\pi2G(x))$, $E(x)=\ee^{\ii\pi s_DG(x)}\Psi(x)$ and $E_2(x)=-\ee^{\ii\pi s_DG(x)}\Phi(x)$. The bank windows are, for real $j,q$, $W_+(j)=\Phi(j/h)\Psi((j-2a)/h)$, $W_-(j)=W_+(j+2a)$ and $V(q)=E_2((q+D)/h)\,E((q-D)/h)$. They have compact support and modulus at most $1$.'''
+lean = "CftAnyons.RatioBank.windowPlus, windowMinus, windowDetail"
+lean_status = "todo"
+uses = ["ratio-bank-data"]
+
+[[definition]]
+id = "gevrey-fourier-bound"
+term = "Gevrey Fourier bound"
+statement = '''Let $s_0>1$ and $F,\kappa>0$. A symmetric transition $G$ satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$ if $G$ is smooth and each of the profiles $f\in\{\Phi',\Psi',E',E_2'\}$, for both signs $s_D=\pm1$ in $E$ and $E_2$, satisfies $\abs{\hat f(\eta)}\le F\exp(-\kappa\abs{\eta}^{1/s_0})$ for all real $\eta$, where $\hat f(\eta)=\int_{\RR}f(x)\ee^{-2\pi\ii\eta x}\,dx$.'''
+lean = "CftAnyons.GevreyFourierBound"
+lean_status = "todo"
+uses = ["symmetric-transition", "bank-windows"]

@@ -1,0 +1,50 @@
+# Exterior powers of finite-dimensional complex inner product spaces and second quantisation.
+# Strand "modes".
+
+[[definition]]
+id = "exterior-power"
+term = "exterior power"
+statement = '''For a complex vector space $E$ and $p\in\NN$, $\Ext{p}{E}$ is the span of the products $x_0\wedge\cdots\wedge x_{p-1}$ in the exterior algebra of $E$. It is spanned by these products, and $(x_0,\dots,x_{p-1})\mapsto x_0\wedge\cdots\wedge x_{p-1}$ is multilinear and alternating, and universal among such maps. $\Ext{0}{E}=\CC$.'''
+lean = "exteriorPower ℂ p E, written ⋀[ℂ]^p E, with exteriorPower.ιMulti ℂ p"
+lean_status = "mathlib"
+uses = ["exterior-power-symbol", "wedge"]
+
+[[definition]]
+id = "second-quantisation"
+term = "second quantisation"
+statement = '''For a linear map $S\colon E\to F$ of complex vector spaces and $p\in\NN$, $\Extm{p}{S}\colon\Ext{p}{E}\to\Ext{p}{F}$ is the linear map with $\Extm{p}{S}(x_0\wedge\cdots\wedge x_{p-1})=Sx_0\wedge\cdots\wedge Sx_{p-1}$. It is also called the $p$-th exterior power of $S$.'''
+lean = "exteriorPower.map p S"
+lean_status = "mathlib"
+uses = ["exterior-power", "exterior-map-symbol", "wedge"]
+
+[[definition]]
+id = "wedge-basis"
+term = "wedge basis"
+statement = '''Let $b=(b_i)_{i\in I}$ be a basis of $E$ indexed by a finite linearly ordered set $I$. For $J=\{j_0<\dots<j_{p-1}\}\in\Sub{p}{I}$ put $\wb{b}{J}=b_{j_0}\wedge\cdots\wedge b_{j_{p-1}}$. The family $(\wb{b}{J})_{J\in\Sub{p}{I}}$ is a basis of $\Ext{p}{E}$.'''
+lean = "Module.Basis.exteriorPower"
+lean_status = "mathlib"
+uses = ["exterior-power", "wedge-basis-symbol", "subsets"]
+
+[[definition]]
+id = "exterior-inner"
+term = "inner product on exterior powers"
+statement = '''Let $E$ be a finite-dimensional complex inner product space and $p\in\NN$. The inner product on $\Ext{p}{E}$ is the unique sesquilinear form, conjugate linear in the first slot, with $\ip{x_0\wedge\cdots\wedge x_{p-1}}{y_0\wedge\cdots\wedge y_{p-1}}=\det\big(\ip{x_i}{y_j}\big)_{i,j\in\upto{p}}$. That such a form exists, is unique and is positive definite is the content of the module exterior-inner. For $p=0$ it is the standard inner product of $\CC$. With it $\Ext{p}{E}$ is a finite-dimensional Hilbert space. It is the complex analogue of the real inner product of Mathlib.Analysis.InnerProductSpace.ExteriorPower, which Mathlib provides only over the reals.'''
+lean = "exteriorPower.instInnerProductSpaceComplex (ForMathlib, name fixed by the Lean prover)"
+lean_status = "todo"
+uses = ["exterior-power", "inner", "wedge"]
+
+[[definition]]
+id = "minor"
+term = "minor"
+statement = '''For a matrix $S$ with rows indexed by a finite linearly ordered set $K$ and columns by $I$, and $T\in\Sub{p}{K}$, $J\in\Sub{p}{I}$, the minor $\minor{S}{T}{J}$ is the determinant of the $p\times p$ matrix $(S_{t_a,j_b})_{a,b\in\upto{p}}$, where $t_0<\dots<t_{p-1}$ and $j_0<\dots<j_{p-1}$ list $T$ and $J$. The empty minor ($p=0$) is $1$.'''
+lean = "Matrix.det (S.submatrix t j) with t, j : Fin p ↪o _ from Set.powersetCard.ofFinEmbEquiv"
+lean_status = "mathlib"
+uses = ["minor-symbol", "subsets", "fin"]
+
+[[definition]]
+id = "matrix-of-map"
+term = "matrix of a linear map"
+statement = '''For a linear map $S\colon E\to F$ and orthonormal bases $b$ of $E$ and $c$ of $F$, the matrix of $S$ has entries $S_{k,i}=\ip{c_k}{Sb_i}$. For $E=\Cn{N}$ and $F=\Cn{M}$ with the site bases, a matrix and its map are identified.'''
+lean = "LinearMap.toMatrix b.toBasis c.toBasis S, and Matrix.toEuclideanLin"
+lean_status = "mathlib"
+uses = ["inner", "euclidean"]

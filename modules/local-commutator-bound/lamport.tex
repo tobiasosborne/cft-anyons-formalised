@@ -1,0 +1,109 @@
+\modulehead{local-commutator-bound}{Phase-weighted commutator sums of a finite-range density are small}
+\begin{statement}
+\textbf{bound.} Let $A$ be a complex normed algebra, $N,R\in\NN$ with $N\ge1$, $M\in\RR$, and
+$a,b\colon\Zmod{N}\to A$ with $\norm{a_j}\le M$ and $\norm{b_l}\le M$ for all $j,l$ and commutator range at
+most $R$ (\dref{commutator-range}). Let $s\in\{1,-1\}$, let $p\in\NN$ with $p\ge1$, and let $u_{jl}\in\CC$ with
+$\abs{u_{jl}}\le1$ for $j,l\in\Zmod{N}$. Then
+\[\norm{\sum_{j,l\in\Zmod{N}}u_{jl}\big(\rou N^{s(j-l)}-1\big)^p\comm{a_j}{b_l}}
+\le4RM^2N\Big(\frac{2\pi R}N\Big)^p.\]
+
+\textbf{fdiff\_geometric.} Let $G$ be a complex vector space, $X$ a finite set, $z_x\in\CC\setminus\{0\}$ and
+$c_x\in G$ for $x\in X$. Then for all $p\in\NN$ and $m\in\ZZ$ the $p$-th difference
+(\dref{forward-difference}) of $m\mapsto\sum_{x\in X}z_x^mc_x$ on $\ZZ$, at $m$, is
+$\sum_{x\in X}z_x^m(z_x-1)^pc_x$.
+
+\textbf{mode\_bracket.} Let $N\ge1$, $A$ a unital complex algebra, $\ell,\ell'\colon\Zmod{N}\to A$,
+$s,s'\in\ZZ$ and $a,a'\in\RR$. Let $L_m=\sum_j\rou N^{smj}\ell_j+\kron m0a\one$ and
+$L'_n=\sum_l\rou N^{s'nl}\ell'_l+\kron n0a'\one$ be the lattice modes of $(\ell,s,a)$ and $(\ell',s',a')$
+(\dref{lattice-mode}, whose formula makes sense for all $s\in\ZZ$). Then for all $m,n\in\ZZ$,
+\[\comm{L_m}{L'_n}=\sum_{j,l\in\Zmod{N}}\rou N^{smj+s'nl}\comm{\ell_j}{\ell'_l}.\]
+\end{statement}
+\begin{proof}
+\step{1}{1} Output \textbf{fdiff\_geometric}.
+\pf Let $F(m)=\sum_xz_x^mc_x$. Induction on $p$, for all $m\in\ZZ$ at once.
+
+\step{2}{1} The claim holds for $p=0$.
+\pf $\fdiff^0F=F$ and $(z_x-1)^0=1$.
+
+\step{2}{2} If the claim holds for $p$, it holds for $p+1$.
+\pf $(\fdiff^{p+1}F)(m)=(\fdiff^pF)(m+1)-(\fdiff^pF)(m)=\sum_x(z_x^{m+1}-z_x^m)(z_x-1)^pc_x$. Since
+$z_x\ne0$, $z_x^{m+1}=z_x^mz_x$ for every $m\in\ZZ$, so $z_x^{m+1}-z_x^m=z_x^m(z_x-1)$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and induction. If $X$ is empty both sides are $0$.
+
+\step{1}{2} For $x\in\Zmod{N}$ and any integer $d$ with class $x$, $\rou N^x=\exp(2\pi\ii d/N)$ is
+well defined. Moreover $\rou N^0=1$ and $\rou N^{x+y}=\rou N^x\rou N^y$ for $x,y\in\Zmod{N}$.
+\pf If $d'=d+Nt$ with $t\in\ZZ$, then $\exp(2\pi\ii d'/N)=\exp(2\pi\ii d/N)\exp(2\pi\ii t)$ and
+$\exp(2\pi\ii t)=1$. The rest is $\exp(v+w)=\exp(v)\exp(w)$ for integer representatives.
+
+\step{1}{3} Output \textbf{mode\_bracket}.
+
+\step{2}{1} Let $S=\sum_j\rou N^{smj}\ell_j$ and $S'=\sum_l\rou N^{s'nl}\ell'_l$. Then $\comm{L_m}{L'_n}=\comm S{S'}$.
+\pf $L_m=S+\alpha\one$ and $L'_n=S'+\beta\one$ with $\alpha=\kron m0a$ and $\beta=\kron n0a'$ in $\CC$
+(\dref{lattice-mode}). Scalar multiples of $\one$ commute with every element, and the commutator is bilinear.
+
+\qedstep{2}
+\pf By bilinearity $\comm S{S'}=\sum_{j,l}\rou N^{smj}\rou N^{s'nl}\comm{\ell_j}{\ell'_l}$. By
+$\langle1\rangle2$, $\rou N^{smj}\rou N^{s'nl}=\rou N^{smj+s'nl}$. Use $\langle2\rangle1$.
+
+\step{1}{4} For all $\theta\in\RR$, $\abs{\exp(\ii\theta)-1}\le\abs\theta$.
+
+\step{2}{1} For all $t\in\RR$, $\abs{\sin t}\le\abs t$.
+\pf For $t\ge0$ the functions $t-\sin t$ and $t+\sin t$ vanish at $0$ and have derivatives
+$1-\cos t\ge0$ and $1+\cos t\ge0$, so both are nonnegative. For $t<0$ use $\sin(-t)=-\sin t$.
+
+\qedstep{2}
+\pf $\abs{\exp(\ii\theta)-1}^2=(\cos\theta-1)^2+\sin^2\theta=2-2\cos\theta=4\sin^2(\theta/2)\le\theta^2$ by
+$\langle2\rangle1$ with $t=\theta/2$. Take square roots of nonnegative numbers.
+
+\step{1}{5} For $x\in\Zmod{N}$ let $\tilde x\in\ZZ$ be the representative of $x$ with $-N<2\tilde x\le N$. Then
+$x\mapsto\tilde x$ is injective, $\tilde x=0$ if and only if $x=0$, $\cdist jl=\abs{\widetilde{j-l}}$ for all
+$j,l\in\Zmod{N}$, and $\abs{\rou N^{sx}-1}\le2\pi\abs{\tilde x}/N$ for $s\in\{1,-1\}$.
+\pf Every class has exactly one representative in $\{d\in\ZZ:-N<2d\le N\}$, as these are $N$ consecutive
+integers. $x$ is the class of $\tilde x$, which gives injectivity, and $0$ is the representative of the class
+$0$. The cyclic distance is $\abs{\widetilde{j-l}}$ by definition. The integer $s\tilde x$ represents $sx$, so
+$\rou N^{sx}=\exp(\ii\theta)$ with $\theta=2\pi s\tilde x/N$ by $\langle1\rangle2$. By $\langle1\rangle4$,
+$\abs{\rou N^{sx}-1}\le\abs\theta=2\pi\abs{\tilde x}/N$.
+
+\step{1}{6} Let $S_R=\{x\in\Zmod{N}:1\le\abs{\tilde x}\le R\}$. Then $\card{S_R}\le2R$.
+\pf By $\langle1\rangle5$, $x\mapsto\tilde x$ maps $S_R$ injectively into $\{d\in\ZZ:1\le\abs d\le R\}$, which
+has $2R$ elements.
+
+\step{1}{7} Assume the hypotheses of \textbf{bound}. Then $M\ge0$. For $j,l\in\Zmod{N}$ let
+$t_{jl}=u_{jl}(\rou N^{s(j-l)}-1)^p\comm{a_j}{b_l}$, and let $\kappa=2M^2(2\pi R/N)^p$. Then $\kappa\ge0$,
+$t_{jl}=0$ if $j-l\notin S_R$, and $\norm{t_{jl}}\le\kappa$ if $j-l\in S_R$.
+
+\step{2}{1} $M\ge0$ and $\kappa\ge0$.
+\pf $\Zmod{N}$ contains $0$, so $0\le\norm{a_0}\le M$. All factors of $\kappa$ are nonnegative.
+
+\step{2}{2} If $j-l\notin S_R$, then $t_{jl}=0$.
+\pf Let $x=j-l$. Either $\tilde x=0$ or $\abs{\tilde x}>R$. In the first case $x=0$ by $\langle1\rangle5$, so
+$\rou N^{sx}-1=0$ by $\langle1\rangle2$, and $0^p=0$ because $p\ge1$. In the second case $\cdist jl>R$ by
+$\langle1\rangle5$, so $\comm{a_j}{b_l}=0$ by \dref{commutator-range}.
+
+\step{2}{3} If $j-l\in S_R$, then $\norm{t_{jl}}\le\kappa$.
+\pf Let $x=j-l$. By $\langle1\rangle5$, $0\le\abs{\rou N^{sx}-1}\le2\pi\abs{\tilde x}/N\le2\pi R/N$, so
+$\abs{(\rou N^{sx}-1)^p}\le(2\pi R/N)^p$. Also
+$\norm{\comm{a_j}{b_l}}\le\norm{a_j}\,\norm{b_l}+\norm{b_l}\,\norm{a_j}\le2M^2$ by submultiplicativity and
+$M\ge0$. Since $\abs{u_{jl}}\le1$ and $\norm{\lambda v}\le\abs\lambda\,\norm v$, the product is at most
+$\kappa$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{8} Output \textbf{bound}.
+\pf By the triangle inequality the left side is at most $\sum_l\sum_j\norm{t_{jl}}$. Fix $l$. The map
+$j\mapsto j-l$ is a bijection of $\Zmod{N}$, so by $\langle1\rangle7$ and $\langle1\rangle6$
+$\sum_j\norm{t_{jl}}\le\card{S_R}\,\kappa\le2R\kappa$. Sum over the $N$ values of $l$:
+$2RN\kappa=4RM^2N(2\pi R/N)^p$.
+
+\qedstep{1}
+\pf $\langle1\rangle8$, $\langle1\rangle1$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+$A$ stands for the normed algebra of the interface, there written in Fraktur. For $R=0$ the set $S_0$ is empty and both sides are
+$0$. The source assumes $2R<N$, which makes the count $\card{S_R}=2R$ exact; only the upper bound is needed. Mathlib names: $\tilde x$ is \texttt{ZMod.valMinAbs}, $\langle1\rangle4$ is
+\texttt{Real.norm\_exp\_I\_mul\_ofReal\_sub\_one\_le}, and $\langle1\rangle2$ is \texttt{ZMod.stdAddChar} with
+\texttt{ZMod.stdAddChar\_coe}.
+\end{remark}

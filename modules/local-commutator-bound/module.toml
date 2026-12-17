@@ -1,0 +1,58 @@
+id = "local-commutator-bound"
+title = "Phase-weighted commutator sums of a finite-range density are small"
+kind = "lemma"
+strand = "limits"
+status = "verified"
+accepted_sha256 = "77c73f97595ed876d587f14541928c6f72e8921dd42ef6f3c29f93280d5c02bc"
+rows = ["R1"]
+source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.LocalCommutatorBound"
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''The finite lattice part of R1, Step 2 of virasoro.md §3, used again in Step 4 (p = 3) and in R1′.
+Stated in any complex normed algebra and for any pair of families of commutator range R, not only
+self-adjoint densities on a Hilbert space: the proof uses only the norm bound, the vanishing of far
+commutators and |ω^d - 1| = 2|sin(πd/N)| ≤ 2π|d|/N. With ‖a_j‖, ‖b_l‖ ≤ M = CN the bound
+4RM²N(2πR/N)^p is the source's 4RC²N³(2πR/N)^p. The source assumes N > 2R; only the upper bound
+2RN on the number of ordered pairs at cyclic distance 1..R is needed, and it holds for all N ≥ 1.
+`mode_bracket` is the source's display of [L_m, L'_n] as a double sum, and `fdiff_geometric` is
+"a forward difference multiplies the (j,l) term by φ_{jl} - 1". The zero-mode constants drop out.'''
+
+[[input]]
+kind = "definition"
+ref = "forward-difference"
+
+[[input]]
+kind = "definition"
+ref = "commutator-range"
+
+[[input]]
+kind = "definition"
+ref = "lattice-mode"
+
+[[output]]
+name = "bound"
+type = '''{𝔄 : Type*} [NormedRing 𝔄] [NormedAlgebra ℂ 𝔄] {N R : ℕ} [NeZero N]
+  (a b : ZMod N → 𝔄) (M : ℝ) (ha : ∀ j, ‖a j‖ ≤ M) (hb : ∀ l, ‖b l‖ ≤ M) (hR : CommRange R a b)
+  (s : ℤ) (hs : s = 1 ∨ s = -1) (p : ℕ) (hp : 1 ≤ p) (u : ZMod N → ZMod N → ℂ) (hu : ∀ j l, ‖u j l‖ ≤ 1) :
+  ‖∑ j, ∑ l, (u j l * (ZMod.stdAddChar ((s : ZMod N) * (j - l)) - 1) ^ p) • (a j * b l - b l * a j)‖
+    ≤ 4 * R * M ^ 2 * N * (2 * Real.pi * R / N) ^ p'''
+statement = '''Let $\mathfrak A$ be a complex normed algebra, $N,R\in\NN$ with $N\ge1$, and $a,b\colon\Zmod{N}\to\mathfrak A$ with $\norm{a_j},\norm{b_l}\le M$ and commutator range at most $R$ (\dref{commutator-range}). Let $s\in\{1,-1\}$, $p\ge1$ and $u_{jl}\in\CC$ with $\abs{u_{jl}}\le1$. Then
+$\norm{\sum_{j,l\in\Zmod{N}}u_{jl}(\rou{N}^{s(j-l)}-1)^p\comm{a_j}{b_l}}\le4RM^2N\big(\tfrac{2\pi R}{N}\big)^p.$'''
+lean = "CftAnyons.norm_sum_commutator_phase_le"
+
+[[output]]
+name = "fdiff_geometric"
+type = '''{G ι : Type*} [AddCommGroup G] [Module ℂ G] [Fintype ι] (z : ι → ℂ) (hz : ∀ x, z x ≠ 0) (c : ι → G) (p : ℕ) (m : ℤ) :
+  ((Δ_[1])^[p] (fun m : ℤ ↦ ∑ x, (z x ^ m) • c x)) m = ∑ x, (z x ^ m * (z x - 1) ^ p) • c x'''
+statement = '''Let $G$ be a complex vector space, $z_x\in\CC\setminus\{0\}$ and $c_x\in G$ for $x$ in a finite set. Then for $p\in\NN$ and $m\in\ZZ$, $\fdiff^p_m\sum_xz_x^mc_x=\sum_xz_x^m(z_x-1)^pc_x$.'''
+lean = "CftAnyons.fwdDiff_iter_sum_zpow_smul"
+
+[[output]]
+name = "mode_bracket"
+type = '''{𝔄 : Type*} [Ring 𝔄] [Algebra ℂ 𝔄] {N : ℕ} [NeZero N] (ℓ ℓ' : ZMod N → 𝔄) (s s' : ℤ) (a a' : ℝ) (m n : ℤ) :
+  ⁅latticeMode ℓ s a m, latticeMode ℓ' s' a' n⁆
+    = ∑ j, ∑ l, ZMod.stdAddChar (((s * m : ℤ) : ZMod N) * j + ((s' * n : ℤ) : ZMod N) * l) • ⁅ℓ j, ℓ' l⁆'''
+statement = '''In a unital complex algebra let $L_m$ and $L'_n$ be given by the lattice mode formula (\dref{lattice-mode}) for $(\ell,s,a)$ and $(\ell',s',a')$, with any $s,s'\in\ZZ$. Then $\comm{L_m}{L'_n}=\sum_{j,l\in\Zmod{N}}\rou{N}^{smj+s'nl}\comm{\ell_j}{\ell'_l}$ for all $m,n\in\ZZ$.'''
+lean = "CftAnyons.latticeMode_lie"

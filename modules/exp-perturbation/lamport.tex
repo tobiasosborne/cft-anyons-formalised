@@ -1,0 +1,129 @@
+\modulehead{exp-perturbation}{Heat and unitary groups of two nearby self-adjoint operators, in trace norm and operator norm}
+\begin{statement}
+\textbf{trace\_mono.} Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space,
+$\varepsilon\in\RR$ with $Y\le X+\varepsilon\one$, and $s\ge0$. Then
+$\Tr\ee^{-sX}\le\ee^{s\varepsilon}\,\Tr\ee^{-sY}$. This holds in particular when $\norm{X-Y}\le\varepsilon$.
+
+\textbf{heat.} Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space,
+$\kappa,\varepsilon\in\RR$ with $X\ge-\kappa\one$, $Y\ge-\kappa\one$ and $\norm{X-Y}\le\varepsilon$, and $t\ge0$. Then
+\[\tnorm{\ee^{-tX}-\ee^{-tY}}\le t\,\varepsilon\,\ee^{t(\kappa+\varepsilon)/2}\,\Tr\ee^{-tY/2}.\]
+
+\textbf{unitary.} Let $X,Y$ be self-adjoint operators on a finite-dimensional complex inner product space and $t\in\RR$.
+Then $\norm{\ee^{-\ii tX}-\ee^{-\ii tY}}\le\abs{t}\,\norm{X-Y}$.
+\end{statement}
+\begin{proof}
+Let $H$ be a finite-dimensional complex inner product space, $n=\dimn{H}$, and $X,Y$ self-adjoint operators on $H$.
+
+\step{1}{1} For every self-adjoint operator $T$ on $H$ there are an orthonormal basis $(v_i)_{1\le i\le n}$ of $H$ and
+real numbers $(\lambda_i)_{1\le i\le n}$ with $Tv_i=\lambda_iv_i$ for every $i$.
+\pf \tref{mathlib-selfadjoint-eigenbasis}.
+
+\step{1}{2} Let $T$ be self-adjoint on $H$ with $(v_i),(\lambda_i)$ as in $\langle1\rangle1$. Then
+$\ee^{zT}v_i=\ee^{z\lambda_i}v_i$ for all $z\in\CC$ and all $i$.
+\pf $(zT)^kv_i=(z\lambda_i)^kv_i$ for every $k\in\NN$. Sum the series of \dref{operator-exponential}, applied to $v_i$.
+
+\step{1}{3} Let $T$ be self-adjoint on $H$. Then $\ee^{(z+w)T}=\ee^{zT}\ee^{wT}$ for all $z,w\in\CC$.
+\pf By $\langle1\rangle2$ both sides map $v_i$ to $\ee^{z\lambda_i}\ee^{w\lambda_i}v_i$, and $(v_i)$ is a basis.
+
+\step{1}{4} Let $T$ be self-adjoint on $H$ with $(v_i),(\lambda_i)$ as in $\langle1\rangle1$ and $a\in\RR$. Then
+$\ee^{aT}\ge0$ and $\tnorm{\ee^{aT}}=\Tr\ee^{aT}=\sum_i\ee^{a\lambda_i}\ge0$.
+\pf By $\langle1\rangle2$, $\ip{x}{\ee^{aT}y}=\sum_i\ee^{a\lambda_i}\conj{\ip{v_i}{x}}\ip{v_i}{y}$ for $x,y\in H$. The
+numbers $\ee^{a\lambda_i}$ are real and positive. So $\ip{x}{\ee^{aT}y}=\ip{\ee^{aT}x}{y}$ and $\ip{x}{\ee^{aT}x}\ge0$,
+which is $\ee^{aT}\ge0$ (\dref{loewner-order}). The trace is $\sum_i\ip{v_i}{\ee^{aT}v_i}$, and it equals the trace norm
+by \mref{trace-norm.pos}.
+
+\step{1}{5} Let $T$ be self-adjoint on $H$, $\kappa\in\RR$ with $T\ge-\kappa\one$ and $a\ge0$. Then
+$\norm{\ee^{-aT}}\le\ee^{a\kappa}$.
+\pf Take $(v_i),(\lambda_i)$ from $\langle1\rangle1$. By \dref{loewner-order}, $\lambda_i=\RePart\ip{v_i}{Tv_i}\ge-\kappa$,
+so $0<\ee^{-a\lambda_i}\le\ee^{a\kappa}$. By $\langle1\rangle2$ and Parseval's identity,
+$\norm{\ee^{-aT}x}^2=\sum_i\ee^{-2a\lambda_i}\abs{\ip{v_i}{x}}^2\le\ee^{2a\kappa}\norm{x}^2$ for $x\in H$.
+
+\step{1}{6} (trace\_mono) If $\varepsilon\in\RR$, $Y\le X+\varepsilon\one$ and $s\ge0$, then
+$\Tr\ee^{-sX}\le\ee^{s\varepsilon}\,\Tr\ee^{-sY}$.
+\pf Take $(v_i),(\lambda_i)$ from $\langle1\rangle1$ for $X$ and an orthonormal basis $(w_j)$ with $Yw_j=\mu_jw_j$ from
+$\langle1\rangle1$ for $Y$. Let $a_i=\ip{v_i}{Yv_i}$ and $p_{ij}=\abs{\ip{w_j}{v_i}}^2$.
+\step{2}{1} For every $i$: $\sum_jp_{ij}=1$, $a_i=\sum_j\mu_jp_{ij}$ is real, and
+$\ip{v_i}{\ee^{-sY}v_i}=\sum_j\ee^{-s\mu_j}p_{ij}$.
+\pf Expand $v_i=\sum_j\ip{w_j}{v_i}w_j$ and use $\norm{v_i}=1$, $Yw_j=\mu_jw_j$ and $\langle1\rangle2$ for $Y$.
+\step{2}{2} $\ee^{-sa_i}\le\ip{v_i}{\ee^{-sY}v_i}$ for every $i$.
+\pf For every $j$, $\ee^{s(a_i-\mu_j)}\ge1+s(a_i-\mu_j)$. Multiply by $\ee^{-sa_i}p_{ij}\ge0$ and sum over $j$. By
+$\langle2\rangle1$ the left side becomes $\ip{v_i}{\ee^{-sY}v_i}$ and the right side becomes
+$\ee^{-sa_i}\big(1+s(a_i-a_i)\big)=\ee^{-sa_i}$.
+\step{2}{3} $\ee^{-s\lambda_i}\le\ee^{s\varepsilon}\ee^{-sa_i}$ for every $i$.
+\pf By \dref{loewner-order}, $0\le\RePart\ip{v_i}{(X+\varepsilon\one-Y)v_i}=\lambda_i+\varepsilon-a_i$. Multiply by
+$s\ge0$: $-s\lambda_i\le s\varepsilon-sa_i$. The exponential is increasing.
+\qedstep{2}
+\pf By $\langle1\rangle4$, $\langle2\rangle3$ and $\langle2\rangle2$,
+$\Tr\ee^{-sX}=\sum_i\ee^{-s\lambda_i}\le\ee^{s\varepsilon}\sum_i\ip{v_i}{\ee^{-sY}v_i}=\ee^{s\varepsilon}\,\Tr\ee^{-sY}$.
+
+\step{1}{7} (trace\_mono, the particular case) If $\norm{X-Y}\le\varepsilon$, then $Y\le X+\varepsilon\one$.
+\pf $X+\varepsilon\one-Y$ is self-adjoint, and for $x\in H$,
+$\RePart\ip{x}{(X+\varepsilon\one-Y)x}\ge\varepsilon\norm{x}^2-\norm{X-Y}\,\norm{x}^2\ge0$ (\dref{loewner-order}).
+
+\step{1}{8} Let $\zeta\in\CC$, $t\in\RR$ and $\phi$ a linear functional on the operators on $H$. Let
+$g(s)=\phi\big(\ee^{-(t-s)\zeta X}\ee^{-s\zeta Y}\big)$ for $s\in\RR$. Then $g$ is differentiable on $\RR$ and
+$g'(s)=\zeta\,\phi\big(\ee^{-(t-s)\zeta X}(X-Y)\ee^{-s\zeta Y}\big)$.
+\pf Take $(v_i),(\lambda_i)$ for $X$ and $(w_j),(\mu_j)$ for $Y$ from $\langle1\rangle1$. Let $p_ix=\ip{v_i}{x}v_i$ and
+$q_jx=\ip{w_j}{x}w_j$ for $x\in H$. Let $c_{ij}(s)=\ee^{-(t-s)\zeta\lambda_i-s\zeta\mu_j}\in\CC$.
+\step{2}{1} For $z\in\CC$, $\ee^{zX}=\sum_i\ee^{z\lambda_i}p_i$, $\ee^{zX}X=\sum_i\lambda_i\ee^{z\lambda_i}p_i$,
+$\ee^{zY}=\sum_j\ee^{z\mu_j}q_j$ and $Y\ee^{zY}=\sum_j\mu_j\ee^{z\mu_j}q_j$.
+\pf By $\langle1\rangle2$ the two sides of each identity agree on the basis $(v_i)$, respectively $(w_j)$.
+\step{2}{2} $g(s)=\sum_{i,j}c_{ij}(s)\,\phi(p_iq_j)$, and
+$\phi\big(\ee^{-(t-s)\zeta X}(X-Y)\ee^{-s\zeta Y}\big)=\sum_{i,j}(\lambda_i-\mu_j)\,c_{ij}(s)\,\phi(p_iq_j)$.
+\pf Insert $\langle2\rangle1$ with $z=-(t-s)\zeta$ for $X$ and $z=-s\zeta$ for $Y$, and use that $\phi$ is linear.
+\qedstep{2}
+\pf $c_{ij}$ is differentiable with $c_{ij}'(s)=\zeta(\lambda_i-\mu_j)c_{ij}(s)$. Differentiate the finite sum for $g$ in
+$\langle2\rangle2$ and compare with the second identity there.
+
+\step{1}{9} In the situation of $\langle1\rangle8$ let $M\in\RR$ with $\abs{g'(s)}\le M$ for every $s$ between $0$ and $t$,
+both included. Then $\RePart\phi\big(\ee^{-t\zeta X}-\ee^{-t\zeta Y}\big)\le\abs{t}\,M$.
+\pf $\ee^{0X}=\one=\ee^{0Y}$, so $g(0)-g(t)=\phi(\ee^{-t\zeta X})-\phi(\ee^{-t\zeta Y})$. If $t=0$ this is $0$. If $t\ne0$,
+the mean value theorem for the real function $\RePart g$, which is differentiable by $\langle1\rangle8$ with derivative
+$\RePart g'$, gives $s$ between $0$ and $t$ with $\RePart g(0)-\RePart g(t)=-t\,\RePart g'(s)\le\abs{t}\,M$.
+
+\step{1}{10} (heat) Let $\kappa,\varepsilon\in\RR$ with $X\ge-\kappa\one$, $Y\ge-\kappa\one$, $\norm{X-Y}\le\varepsilon$
+and $t\ge0$. Then $\tnorm{\ee^{-tX}-\ee^{-tY}}\le t\,\varepsilon\,\ee^{t(\kappa+\varepsilon)/2}\,\Tr\ee^{-tY/2}$.
+\pf Let $\tau=\Tr\ee^{-tY/2}$ and $M=\varepsilon\,\ee^{t(\kappa+\varepsilon)/2}\,\tau$. Let $G(s)=\ee^{-(t-s)X}(X-Y)\ee^{-sY}$.
+\step{2}{1} $\varepsilon\ge0$, $\tau\ge0$ and $\varepsilon\,\ee^{t\kappa/2}\,\tau\le M$.
+\pf $0\le\norm{X-Y}\le\varepsilon$, and $\tau\ge0$ by $\langle1\rangle4$. As $t\varepsilon/2\ge0$,
+$\ee^{t(\kappa+\varepsilon)/2}=\ee^{t\kappa/2}\ee^{t\varepsilon/2}\ge\ee^{t\kappa/2}$.
+\step{2}{2} If $t/2\le s\le t$, then $\tnorm{G(s)}\le M$.
+\pf By $\langle1\rangle3$, $G(s)=\big(\ee^{-(t-s)X}(X-Y)\big)\,\ee^{-tY/2}\,\ee^{-(s-t/2)Y}$. Here $t-s\ge0$ and
+$s-t/2\ge0$. By \mref{trace-norm.ideal}, $\langle1\rangle5$ and $\langle1\rangle4$,
+$\tnorm{G(s)}\le\ee^{(t-s)\kappa}\,\varepsilon\cdot\tau\cdot\ee^{(s-t/2)\kappa}=\varepsilon\,\ee^{t\kappa/2}\,\tau$. Use
+$\langle2\rangle1$.
+\step{2}{3} If $0\le s\le t/2$, then $\tnorm{G(s)}\le M$.
+\pf By $\langle1\rangle3$, $G(s)=\ee^{-(t/2-s)X}\,\ee^{-tX/2}\,\big((X-Y)\ee^{-sY}\big)$. Here $t/2-s\ge0$ and $s\ge0$. By
+\mref{trace-norm.ideal}, $\langle1\rangle5$ and $\langle1\rangle4$,
+$\tnorm{G(s)}\le\ee^{(t/2-s)\kappa}\cdot\Tr\ee^{-tX/2}\cdot\varepsilon\,\ee^{s\kappa}
+=\varepsilon\,\ee^{t\kappa/2}\,\Tr\ee^{-tX/2}$. By $\langle1\rangle7$ and $\langle1\rangle6$ with $t/2$ in place of $s$,
+$\Tr\ee^{-tX/2}\le\ee^{t\varepsilon/2}\,\tau$. The product is $M$.
+\step{2}{4} There is an operator $W$ on $H$ with $\norm{W}\le1$ and
+$\Tr\big(W(\ee^{-tX}-\ee^{-tY})\big)=\tnorm{\ee^{-tX}-\ee^{-tY}}$.
+\pf \mref{trace-norm.dual}.
+\step{2}{5} With $W$ from $\langle2\rangle4$, $\abs{\Tr(WG(s))}\le M$ for every $s$ with $0\le s\le t$.
+\pf $\abs{\Tr(WG(s))}\le\tnorm{G(s)}$ by \mref{trace-norm.dual}. Use $\langle2\rangle2$ or $\langle2\rangle3$.
+\qedstep{2}
+\pf Apply $\langle1\rangle9$ with $\zeta=1$ and $\phi(Z)=\Tr(WZ)$. By $\langle1\rangle8$, $g'(s)=\Tr(WG(s))$, so its
+hypothesis is $\langle2\rangle5$. By $\langle2\rangle4$ its conclusion is $\tnorm{\ee^{-tX}-\ee^{-tY}}\le tM$.
+
+\step{1}{11} (unitary) For $t\in\RR$, $\norm{\ee^{-\ii tX}-\ee^{-\ii tY}}\le\abs{t}\,\norm{X-Y}$.
+\pf Let $D=\ee^{-\ii tX}-\ee^{-\ii tY}$ and $x\in H$.
+\step{2}{1} $\abs{\ip{Dx}{\ee^{-\ii(t-s)X}(X-Y)\ee^{-\ii sY}x}}\le\norm{Dx}\,\norm{X-Y}\,\norm{x}$ for every $s\in\RR$.
+\pf $\ee^{-\ii(t-s)X}$ and $\ee^{-\ii sY}$ are unitary (\dref{operator-exponential}), so their norms are at most $1$. Use
+the Cauchy--Schwarz inequality.
+\step{2}{2} $\norm{Dx}^2\le\abs{t}\,\norm{Dx}\,\norm{X-Y}\,\norm{x}$.
+\pf Apply $\langle1\rangle9$ with $\zeta=\ii$, $\phi(Z)=\ip{Dx}{Zx}$, which is linear in $Z$, and
+$M=\norm{Dx}\,\norm{X-Y}\,\norm{x}$. Its hypothesis is $\langle1\rangle8$ and $\langle2\rangle1$, with $\abs{\ii}=1$. Its
+left side is $\RePart\ip{Dx}{Dx}=\norm{Dx}^2$.
+\qedstep{2}
+\pf If $Dx\ne0$, divide $\langle2\rangle2$ by $\norm{Dx}$. So $\norm{Dx}\le\abs{t}\,\norm{X-Y}\,\norm{x}$ for every
+$x\in H$, trivially if $Dx=0$.
+
+\qedstep{1}
+\pf (trace\_mono) is $\langle1\rangle6$ and $\langle1\rangle7$, (heat) is $\langle1\rangle10$ and (unitary) is
+$\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+If $H=0$, all norms and traces are $0$.
+\end{remark}

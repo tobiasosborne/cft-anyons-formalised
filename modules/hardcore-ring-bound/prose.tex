@@ -1,0 +1,32 @@
+If $k>n$, there are no configurations or moves, and both sums vanish. For $k=0$ there is one configuration, the empty set, and no move, so the two sides are zero. If $k=n$, no move is possible and the required coefficient is $(4n/3)(1-1/n^2)\le 2n$, the exact coefficient of the hopping form. For $k=1$, the moves in \dref{hardcore-move} are precisely the successors of the singletons. Since taking the successor permutes the sites, expanding squares gives the hopping form as
+\[
+  \sum_{a\in\upto{n}}\abs{\psi_{\{a^+\}}-\psi_{\{a\}}}^2\ge0 .
+\]
+At $n=2$ this consists of two terms, one for each direction, and these cases exhaust $k$.
+
+Suppose $2\le k<n$ and let $\gamma=(-1)^{k-1}$, $T=\tsh{\gamma}$, and $D=2\cdot\one-T-\adj{T}$. Let $b$ be the standard ordered site basis of $\Cn{n}$ and $u_A=\wb{b}{A}$. The vectors $u_A$ form an orthonormal basis by \mref{exterior-inner.onb}. By \dref{twisted-shift}, $T$ is the sum of the maps $\sv{a^+}\adj{\sv{a}}$, with coefficient $\gamma$ at $a=n-1$ and coefficient $1$ elsewhere. Apply \mref{fock-dgamma.hop} to each term, using linearity in \dref{dgamma}. A term acts by zero if $a$ is unoccupied or $a^+$ is occupied. Every other term moves to $u_{A^a}$. The sign is positive for $a<n-1$ because no site lies strictly between $a$ and $a^+$. At $a=n-1$ the move requires $0\notin A$ and all $k-1$ other occupied sites lie strictly between $0$ and $n-1$. The wedge sign $(-1)^{k-1}$ multiplies the coefficient $\gamma$ to give $1$.
+
+The adjoint site expansion reverses the hop and conjugates its coefficient. On a configuration $B$ the term with index $a$ then survives precisely when $a^+\in B$ and $a\notin B$. Replacing $a^+$ by $a$ gives the unique source of a move with site $a$ and target $B$. The same interval counts give coefficients $1$ off the seam and $\conj{\gamma}(-1)^{k-1}=1$ at the seam. Also, $\dG{k}{2\cdot\one}$ acts by $2k$ by the replacement formula in \dref{dgamma}. Thus for $x=\sum_A\psi_Au_A$,
+\[
+  \norm{x}^2=\sum_A\abs{\psi_A}^2,\qquad
+  \RePart\ip{x}{\dG{k}{D}x}
+  =2k\sum_A\abs{\psi_A}^2-2\RePart\sum_{(A,a)}\conj{\psi_{A^a}}\psi_A .
+\]
+
+Let $\alpha=0$ for odd $k$ and $\alpha=1/2$ for even $k$, and take the consecutive labels $j_r=r-\lfloor n/2\rfloor+\alpha$ for $r\in\upto{n}$. They lie in $[-n/2,n/2]$ and satisfy $\ee^{-2\pi\ii j_r}=\ee^{-2\pi\ii\alpha}=\gamma$. By \mref{plane-waves.onb} the vectors $w_r=\pw{n}{j_r}$ form an orthonormal basis. By \mref{plane-waves.laplacian_eigen} and cancellation of $n^2$, $Dw_r=4\sin^2(\pi j_r/n)w_r$. The ordered wedges of the $w_r$ form another orthonormal basis by \mref{exterior-inner.onb}. In the wedge with index set $R$, each replacement by $D$ gives the original wedge times the corresponding one-body eigenvalue, so the eigenvalue of $\dG{k}{D}$ is $\sum_{r\in R}4\sin^2(\pi j_r/n)$.
+
+To bound the sine at these labels, let $h=\pi/(2n)$ and $s_m=\sin(mh)$ for $0\le m\le n$. The increments $d_i=s_i-s_{i-1}$ decrease, since $d_i-d_{i+1}=2(1-\cos h)s_i\ge0$ for $1\le i<n$ by sine addition. Therefore
+\[
+  0\le \sum_{1\le i\le m<j\le n}(d_i-d_j)
+    =(n-m)s_m-m(1-s_m)=ns_m-m .
+\]
+Taking $m=2\abs{j_r}$ and using oddness of sine gives $4\sin^2(\pi j_r/n)\ge16j_r^2/n^2$.
+
+Write the selected labels in increasing order as $t_0<\cdots<t_{k-1}$. Consecutive differences are positive integers, so $t_l-t_i\ge l-i$ for $i<l$. Expanding squares over all ordered pairs gives
+\[
+ k\sum_i t_i^2\ \ge\ k\sum_i t_i^2-\left(\sum_i t_i\right)^2
+    =\sum_{i<l}(t_l-t_i)^2
+    \ge\sum_{i<l}(l-i)^2
+    =\frac{k^2(k^2-1)}{12}.
+\]
+The last equality uses the same square expansion for the sequence $0,\ldots,k-1$ and the sums $k(k-1)/2$ and $k(k-1)(2k-1)/6$ of its entries and their squares. Those formulas follow by adding the last entry or its square successively, starting with the empty sum. Dividing by $k$ and applying the sine estimate bounds every wedge eigenvalue from below by $4k(k^2-1)/(3n^2)$. Expanding $x$ in the plane-wave wedge basis now bounds the form by this coefficient times $\norm{x}^2$, which is the claimed estimate.

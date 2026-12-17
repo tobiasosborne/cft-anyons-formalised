@@ -1,0 +1,180 @@
+## CFC.real_exp_eq_normedSpace_exp
+@CFC.real_exp_eq_normedSpace_exp : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : StarRing A]
+  [inst_2 : NormedAlgebra ℝ A] [inst_3 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A},
+  autoParam (IsSelfAdjoint a) CFC.real_exp_eq_normedSpace_exp._auto_1 → cfc Real.exp a = NormedSpace.exp a
+## CFC.rpow_add
+@CFC.rpow_add : ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : TopologicalSpace A] [inst_4 : StarOrderedRing A] [inst_5 : Algebra ℝ A]
+  [inst_6 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [inst_7 : NonnegSpectrumClass ℝ A] {a : A} {x y : ℝ},
+  IsUnit a → a ^ (x + y) = a ^ x * a ^ y
+## CFC.rpow_eq_cfc_real
+@CFC.rpow_eq_cfc_real : ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : TopologicalSpace A] [inst_4 : StarOrderedRing A] [inst_5 : Algebra ℝ A]
+  [inst_6 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [inst_7 : NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A]
+  [T2Space A] {a : A} {y : ℝ}, autoParam (0 ≤ a) CFC.rpow_eq_cfc_real._auto_1 → a ^ y = cfc (fun x => x ^ y) a
+## CFC.rpow_nonneg
+@CFC.rpow_nonneg : ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : TopologicalSpace A] [inst_4 : StarOrderedRing A] [inst_5 : Algebra ℝ A]
+  [inst_6 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [inst_7 : NonnegSpectrumClass ℝ A] {a : A} {y : ℝ},
+  0 ≤ a ^ y
+## CFC.rpow_one
+@CFC.rpow_one : ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : TopologicalSpace A] [inst_4 : StarOrderedRing A] [inst_5 : Algebra ℝ A]
+  [inst_6 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [inst_7 : NonnegSpectrumClass ℝ A] (a : A),
+  autoParam (0 ≤ a) CFC.rpow_one._auto_1 → a ^ 1 = a
+## CFC.rpow_zero
+@CFC.rpow_zero : ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : TopologicalSpace A] [inst_4 : StarOrderedRing A] [inst_5 : Algebra ℝ A]
+  [inst_6 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [inst_7 : NonnegSpectrumClass ℝ A] (a : A),
+  autoParam (0 ≤ a) CFC.rpow_zero._auto_1 → a ^ 0 = 1
+## Complex.isAlgClosed
+Complex.isAlgClosed : IsAlgClosed ℂ
+## ExteriorAlgebra.ι_sq_zero
+@ExteriorAlgebra.ι_sq_zero : ∀ {R : Type u_1} [inst : CommRing R] {M : Type u_2} [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] (m : M), (ExteriorAlgebra.ι R) m * (ExteriorAlgebra.ι R) m = 0
+## IntermediateField.finiteDimensional_adjoin
+@IntermediateField.finiteDimensional_adjoin : ∀ {K : Type u_1} [inst : Field K] {L : Type u_2} [inst_1 : Field L]
+  [inst_2 : Algebra K L] {S : Set L} [Finite ↑S],
+  (∀ x ∈ S, IsIntegral K x) → FiniteDimensional K ↥(IntermediateField.adjoin K S)
+## Irreducible.separable
+@Irreducible.separable : ∀ {F : Type u_1} [inst : Field F] [CharZero F] {f : Polynomial F}, Irreducible f → f.Separable
+## IsIntegrallyClosed.isIntegral_iff
+@IsIntegrallyClosed.isIntegral_iff : ∀ {R : Type u_1} [inst : CommRing R] {K : Type u_2} [inst_1 : CommRing K]
+  [inst_2 : Algebra R K] [ifr : IsFractionRing R K] [IsIntegrallyClosed R] {x : K},
+  IsIntegral R x ↔ ∃ y, (algebraMap R K) y = x
+## IsSelfAdjoint.mem_spectrum_eq_re
+@IsSelfAdjoint.mem_spectrum_eq_re : ∀ {A : Type u_1} [inst : CStarAlgebra A] {a : A},
+  IsSelfAdjoint a → ∀ {z : ℂ}, z ∈ spectrum ℂ a → z = ↑z.re
+## LinearMap.IsSymmetric.apply_eigenvectorBasis
+@LinearMap.IsSymmetric.apply_eigenvectorBasis : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E]
+  {n : ℕ} (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n) (i : Fin n),
+  T ((hT.eigenvectorBasis hn) i) = ↑(hT.eigenvalues hn i) • (hT.eigenvectorBasis hn) i
+## LinearMap.IsSymmetric.eigenvalues_antitone
+@LinearMap.IsSymmetric.eigenvalues_antitone : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E]
+  {n : ℕ} (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n), Antitone (hT.eigenvalues hn)
+## MeasureTheory.Integrable.exists_hasCompactSupport_integral_sub_le
+@MeasureTheory.Integrable.exists_hasCompactSupport_integral_sub_le : ∀ {α : Type u_1} [inst : TopologicalSpace α]
+  [NormalSpace α] [inst_2 : MeasurableSpace α] [BorelSpace α] {E : Type u_2} [inst_4 : NormedAddCommGroup E]
+  {μ : MeasureTheory.Measure α} [NormedSpace ℝ E] [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular] {f : α → E},
+  MeasureTheory.Integrable f μ →
+    ∀ {ε : ℝ},
+      0 < ε → ∃ g, HasCompactSupport g ∧ ∫ (x : α), ‖f x - g x‖ ∂μ ≤ ε ∧ Continuous g ∧ MeasureTheory.Integrable g μ
+## NumberField.Embeddings.finite_of_norm_le
+NumberField.Embeddings.finite_of_norm_le : ∀ (K : Type u_1) [inst : Field K] [NumberField K] (A : Type u_2)
+  [inst_2 : NormedField A] [IsAlgClosed A] [NormedAlgebra ℚ A] (B : ℝ),
+  {x | IsIntegral ℤ x ∧ ∀ (φ : K →+* A), ‖φ x‖ ≤ B}.Finite
+## NumberField.Embeddings.range_eval_eq_rootSet_minpoly
+NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : Type u_2) [inst : Field K]
+  [inst_1 : NumberField K] [inst_2 : Field A] [inst_3 : Algebra ℚ A] [IsAlgClosed A] (x : K),
+  (Set.range fun φ => φ x) = (minpoly ℚ x).rootSet A
+## OrthonormalBasis.sum_repr'
+@OrthonormalBasis.sum_repr' : ∀ {ι : Type u_1} {𝕜 : Type u_2} [inst : RCLike 𝕜] {E : Type u_3}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [inst_3 : Fintype ι] (b : OrthonormalBasis ι 𝕜 E)
+  (x : E), ∑ i, inner 𝕜 (b i) x • b i = x
+## OrthonormalBasis.sum_sq_norm_inner_right
+@OrthonormalBasis.sum_sq_norm_inner_right : ∀ {ι : Type u_1} {𝕜 : Type u_2} [inst : RCLike 𝕜] {E : Type u_3}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [inst_3 : Fintype ι] (b : OrthonormalBasis ι 𝕜 E)
+  (x : E), ∑ i, ‖inner 𝕜 (b i) x‖ ^ 2 = ‖x‖ ^ 2
+## Polynomial.card_rootSet_eq_natDegree
+@Polynomial.card_rootSet_eq_natDegree : ∀ {F : Type u_1} [inst : Field F] {K : Type u_2} [inst_1 : Field K]
+  [inst_2 : Algebra F K] {p : Polynomial F},
+  p.Separable → (Polynomial.map (algebraMap F K) p).Splits → Fintype.card ↑(p.rootSet K) = p.natDegree
+## Real.tendsto_integral_exp_smul_cocompact
+@Real.tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  (f : ℝ → E), Filter.Tendsto (fun w => ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v) (Filter.cocompact ℝ) (nhds 0)
+## algebraMap_le_iff_le_spectrum
+@algebraMap_le_iff_le_spectrum : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R]
+  [inst_1 : PartialOrder R] [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalRing R]
+  [inst_5 : ContinuousStar R] [ContinuousSqrt R] [StarOrderedRing R] [inst_8 : TopologicalSpace A] [inst_9 : Ring A]
+  [inst_10 : StarRing A] [inst_11 : PartialOrder A] [StarOrderedRing A] [inst_13 : Algebra R A]
+  [instCFC : ContinuousFunctionalCalculus R A p] [NonnegSpectrumClass R A] {r : R} {a : A},
+  autoParam (p a) algebraMap_le_iff_le_spectrum._auto_1 → ((algebraMap R A) r ≤ a ↔ ∀ x ∈ spectrum R a, r ≤ x)
+## cfc_add
+@cfc_add : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p] (a : A)
+  (f g : R → R),
+  autoParam (ContinuousOn f (spectrum R a)) cfc_add._auto_1 →
+    autoParam (ContinuousOn g (spectrum R a)) cfc_add._auto_3 → cfc (fun x => f x + g x) a = cfc f a + cfc g a
+## cfc_comp
+@cfc_comp : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  [ContinuousMap.UniqueHom R A] (g f : R → R) (a : A),
+  autoParam (p a) cfc_comp._auto_1 →
+    autoParam (ContinuousOn g (f '' spectrum R a)) cfc_comp._auto_3 →
+      autoParam (ContinuousOn f (spectrum R a)) cfc_comp._auto_5 → cfc (g ∘ f) a = cfc g (cfc f a)
+## cfc_congr
+@cfc_congr : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  {f g : R → R} {a : A}, Set.EqOn f g (spectrum R a) → cfc f a = cfc g a
+## cfc_const_one
+@cfc_const_one : ∀ (R : Type u_1) {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p] (a : A),
+  autoParam (p a) _auto_263✝ → cfc (fun x => 1) a = 1
+## cfc_id
+@cfc_id : ∀ (R : Type u_1) {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p] (a : A),
+  autoParam (p a) cfc_id._auto_1 → cfc id a = a
+## cfc_mul
+@cfc_mul : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  (f g : R → R) (a : A),
+  autoParam (ContinuousOn f (spectrum R a)) cfc_mul._auto_1 →
+    autoParam (ContinuousOn g (spectrum R a)) cfc_mul._auto_3 → cfc (fun x => f x * g x) a = cfc f a * cfc g a
+## cfc_polynomial
+@cfc_polynomial : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  (q : Polynomial R) (a : A),
+  autoParam (p a) cfc_polynomial._auto_1 → cfc (fun x => Polynomial.eval x q) a = (Polynomial.aeval a) q
+## cfc_real_eq_complex
+@cfc_real_eq_complex : ∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : Algebra ℂ A] [inst_4 : ContinuousFunctionalCalculus ℂ A IsStarNormal] [T2Space A] {a : A} (f : ℝ → ℝ),
+  autoParam (IsSelfAdjoint a) cfc_real_eq_complex._auto_1 → cfc f a = cfc (fun x => ↑(f x.re)) a
+## cfc_sub
+@cfc_sub : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalRing R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [inst_9 : ContinuousFunctionalCalculus R A p]
+  (f g : R → R) (a : A),
+  autoParam (ContinuousOn f (spectrum R a)) _auto_626✝ →
+    autoParam (ContinuousOn g (spectrum R a)) _auto_628✝ → cfc (fun x => f x - g x) a = cfc f a - cfc g a
+## exists_polynomial_near_continuousMap
+exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), ℝ)) (ε : ℝ),
+  0 < ε → ∃ p, ‖p.toContinuousMapOn (Set.Icc a b) - f‖ < ε
+## fwdDiff_iter_eq_factorial
+@fwdDiff_iter_eq_factorial : ∀ {R : Type u_1} [inst : CommRing R] {n : ℕ},
+  ((fwdDiff 1)^[n] fun r => r ^ n) = ↑n.factorial
+## fwdDiff_iter_eq_sum_shift
+@fwdDiff_iter_eq_sum_shift : ∀ {M : Type u_1} {G : Type u_2} [inst : AddCommMonoid M] [inst_1 : AddCommGroup G] (h : M)
+  (f : M → G) (n : ℕ) (y : M),
+  (fwdDiff h)^[n] f y = ∑ k ∈ Finset.range (n + 1), ((-1) ^ (n - k) * ↑(n.choose k)) • f (y + k • h)
+## fwdDiff_iter_pow_eq_zero_of_lt
+@fwdDiff_iter_pow_eq_zero_of_lt : ∀ {R : Type u_1} [inst : CommRing R] {j n : ℕ},
+  j < n → ((fwdDiff 1)^[n] fun r => r ^ j) = 0
+## le_algebraMap_iff_spectrum_le
+@le_algebraMap_iff_spectrum_le : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R]
+  [inst_1 : PartialOrder R] [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalRing R]
+  [inst_5 : ContinuousStar R] [ContinuousSqrt R] [StarOrderedRing R] [inst_8 : TopologicalSpace A] [inst_9 : Ring A]
+  [inst_10 : StarRing A] [inst_11 : PartialOrder A] [StarOrderedRing A] [inst_13 : Algebra R A]
+  [instCFC : ContinuousFunctionalCalculus R A p] [NonnegSpectrumClass R A] {r : R} {a : A},
+  autoParam (p a) le_algebraMap_iff_spectrum_le._auto_1 → (a ≤ (algebraMap R A) r ↔ ∀ x ∈ spectrum R a, x ≤ r)
+## minpoly.natDegree_eq_one_iff
+@minpoly.natDegree_eq_one_iff : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : Ring B]
+  [inst_2 : Algebra A B] {x : B} [Nontrivial B], (minpoly A x).natDegree = 1 ↔ x ∈ (algebraMap A B).range
+## norm_cfc_le
+@norm_cfc_le : ∀ {𝕜 : Type u_1} {A : Type u_2} {p : outParam (A → Prop)} [inst : RCLike 𝕜] [inst_1 : NormedRing A]
+  [inst_2 : StarRing A] [inst_3 : NormedAlgebra 𝕜 A] [inst_4 : IsometricContinuousFunctionalCalculus 𝕜 A p] {f : 𝕜 → 𝕜}
+  {a : A} {c : ℝ}, 0 ≤ c → (∀ x ∈ spectrum 𝕜 a, ‖f x‖ ≤ c) → ‖cfc f a‖ ≤ c
+## shift_eq_sum_fwdDiff_iter
+@shift_eq_sum_fwdDiff_iter : ∀ {M : Type u_1} {G : Type u_2} [inst : AddCommMonoid M] [inst_1 : AddCommGroup G] (h : M)
+  (f : M → G) (n : ℕ) (y : M), f (y + n • h) = ∑ k ∈ Finset.range (n + 1), n.choose k • (fwdDiff h)^[k] f y
+## span_fourier_closure_eq_top
+@span_fourier_closure_eq_top : ∀ {T : ℝ} [hT : Fact (0 < T)],
+  (Submodule.span ℂ (Set.range fourier)).topologicalClosure = ⊤

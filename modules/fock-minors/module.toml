@@ -1,0 +1,94 @@
+id = "fock-minors"
+title = "Second quantisation over a commutative ring: its matrix is the minors, Cauchy–Binet and ordered block sums"
+kind = "theorem"
+strand = "modes"
+status = "accepted"
+accepted_sha256 = "827ae636163e7b9a2ad75eecf90e8c6c1a44390a2949ac6e2c9fa9d1a63e57dd"
+rows = ["W10"]
+source_files = ["research/anyon-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.ForMathlib.ExteriorPowerMinors"
+prover = "Claude Opus 5.5"
+reviewer = "GPT-6.2 Sol"
+notes = '''The coordinate part of W10 items 1 and 2, with no inner product. The source defines $V_S$ by
+its minors and proves functoriality by Cauchy–Binet. Here the order is reversed: $\Extm{p}{S}$ is
+Mathlib's basis-free exteriorPower.map (\dref{second-quantisation}), functoriality is Mathlib
+(outputs comp and id point at it), and the output minor identifies the matrix of $\Extm{p}{S}$ in wedge
+bases with the minors, over every commutative ring $R$. Mathlib's exteriorPower.basis_repr with
+exteriorPower.ιMultiDual_apply_ιMulti gives it almost directly. Cauchy–Binet (absent from Mathlib v4.36.0)
+is then a corollary of comp. The block rule is the coordinate form of $V_{S_1\oplus S_2}=V_{S_1}\otimes
+V_{S_2}$ for blocks in order: the minors of an ordered block-diagonal matrix factor with no sign.
+minor_one is the coordinate form of $V_{\one}=\one$. The conjugate-transpose rule for minors is Mathlib
+(Matrix.det_conjTranspose) and is not restated. The inner-product form of the minor formula, for
+orthonormal bases over ℂ, is fock-functor.inner_minor. All of this is general, so the Lean file is in
+ForMathlib, in Mathlib namespaces; the lean names below are suggestions. Statements here use the
+notation of the database with $\CC$ replaced by a commutative ring $R$. Review 1 (finding 1) suggested
+rewording the database entries for rings; the module states the replacement itself, so they stay as they are.'''
+
+[[input]]
+kind = "definition"
+ref = "exterior-power"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "minor"
+
+[[output]]
+name = "comp"
+type = "(f : M →ₗ[R] N) (g : N →ₗ[R] N') : exteriorPower.map n (g ∘ₗ f) = exteriorPower.map n g ∘ₗ exteriorPower.map n f"
+statement = '''For linear maps $S\colon E\to F$ and $T\colon F\to G$ of modules over a commutative ring and every $p\in\NN$, $\Extm{p}{TS}=\Extm{p}{T}\,\Extm{p}{S}$.'''
+lean = "exteriorPower.map_comp"
+mathlib = true
+
+[[output]]
+name = "id"
+type = "exteriorPower.map n (LinearMap.id : M →ₗ[R] M) = LinearMap.id"
+statement = '''$\Extm{p}{\one_E}=\one_{\Ext{p}{E}}$ for every $p\in\NN$.'''
+lean = "exteriorPower.map_id"
+mathlib = true
+
+[[output]]
+name = "minor"
+type = '''[CommRing R] [Fintype I] [LinearOrder I] [Fintype K] [LinearOrder K]
+  (b : Module.Basis I R M) (c : Module.Basis K R N) (S : M →ₗ[R] N) (T : Set.powersetCard K p) (J : Set.powersetCard I p) :
+  LinearMap.toMatrix (b.exteriorPower p) (c.exteriorPower p) (exteriorPower.map p S) T J =
+    ((LinearMap.toMatrix b c S).submatrix (T as Fin p ↪o K) (J as Fin p ↪o I)).det'''
+statement = '''Let $R$ be a commutative ring, let $b$ and $c$ be bases of the $R$-modules $E$ and $F$ indexed by finite linearly ordered sets $I$ and $K$, and let $S\colon E\to F$ be $R$-linear with matrix $(S_{k,i})$ in these bases, $Sb_i=\sum_kS_{k,i}c_k$. For $J\in\Sub{p}{I}$ and $T\in\Sub{p}{K}$ the coefficient of $\wb{c}{T}$ in $\Extm{p}{S}\,\wb{b}{J}$ is $\minor{S}{T}{J}$. So the matrix of $\Extm{p}{S}$ in the wedge bases is the matrix of $p\times p$ minors of $S$. For $p=0$ both sides are $1$.'''
+lean = "exteriorPower.toMatrix_map"
+
+[[output]]
+name = "minor_one"
+type = '''[CommRing R] [Fintype I] [LinearOrder I] [DecidableEq I] (T J : Set.powersetCard I p) :
+  ((1 : Matrix I I R).submatrix (T as Fin p ↪o I) (J as Fin p ↪o I)).det = if T = J then 1 else 0'''
+statement = '''For the identity matrix $\one$ indexed by a finite linearly ordered set $I$ and $T,J\in\Sub{p}{I}$, $\minor{\one}{T}{J}=1$ if $T=J$ and $\minor{\one}{T}{J}=0$ otherwise.'''
+lean = "Matrix.det_one_submatrix_powersetCard"
+
+[[output]]
+name = "cauchy_binet"
+type = '''[CommRing R] [Fintype I] [LinearOrder I] [Fintype K] [LinearOrder K] [Fintype L] [LinearOrder L]
+  (A : Matrix L K R) (B : Matrix K I R) (U : Set.powersetCard L p) (J : Set.powersetCard I p) :
+  ((A * B).submatrix U J).det = ∑ T : Set.powersetCard K p, (A.submatrix U T).det * (B.submatrix T J).det'''
+statement = '''For matrices $A$ ($L\times K$) and $B$ ($K\times I$) over a commutative ring, with finite linearly ordered index sets, and $U\in\Sub{p}{L}$, $J\in\Sub{p}{I}$,
+$$\minor{(AB)}{U}{J}=\sum_{T\in\Sub{p}{K}}\minor{A}{U}{T}\,\minor{B}{T}{J}.$$
+If $p>\card{K}$ the sum is empty and the left side is $0$.'''
+lean = "Matrix.det_mul_submatrix_powersetCard"
+
+[[output]]
+name = "minor_block"
+type = '''[CommRing R] (S₁ : Matrix (Fin M₁) (Fin N₁) R) (S₂ : Matrix (Fin M₂) (Fin N₂) R)
+  (S := Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks S₁ 0 0 S₂))
+  (T : Set.powersetCard (Fin (M₁ + M₂)) p) (J : Set.powersetCard (Fin (N₁ + N₂)) p) :
+  minor S T J = if #T₁ = #J₁ then minor S₁ T₁ J₁ * minor S₂ T₂ J₂ else 0,
+  where T₁ = preimage of T under Fin.castAdd M₂, T₂ = preimage under Fin.natAdd M₁, and likewise J₁, J₂'''
+statement = '''Over a commutative ring, let $S_1$ be an $M_1\times N_1$ and $S_2$ an $M_2\times N_2$ matrix, and let $S$ be the block-diagonal $(M_1+M_2)\times(N_1+N_2)$ matrix with $S_1$ on the rows $\upto{M_1}$ and columns $\upto{N_1}$, $S_2$ on the rows $M_1+\upto{M_2}$ and columns $N_1+\upto{N_2}$, and zeros elsewhere (the blocks in order). Let $T\in\Sub{p}{\upto{M_1+M_2}}$ and $J\in\Sub{p}{\upto{N_1+N_2}}$, and split $T=T_1\sqcup(M_1+T_2)$ with $T_1\subset\upto{M_1}$, $T_2\subset\upto{M_2}$, and $J=J_1\sqcup(N_1+J_2)$ likewise. Then
+$$\minor{S}{T}{J}=\begin{cases}\minor{(S_1)}{T_1}{J_1}\,\minor{(S_2)}{T_2}{J_2}&\text{if }\card{T_1}=\card{J_1},\\0&\text{otherwise.}\end{cases}$$
+No sign occurs because the blocks are in order.'''
+lean = "Matrix.det_submatrix_fromBlocks_powersetCard"

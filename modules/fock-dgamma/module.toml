@@ -1,0 +1,107 @@
+id = "fock-dgamma"
+title = "One-body second quantisation: hopping on ordered occupations, adjoints, conjugation and the intertwining bound"
+kind = "theorem"
+strand = "modes"
+status = "accepted"
+accepted_sha256 = "ae0e93d1aa6802d9f1a92e568dd1d0799c666c844ffb03782ddc0e9491e328a6"
+rows = ["W11"]
+source_files = ["research/hopping.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.FockDGamma"
+prover = "Claude Opus 5.5"
+reviewer = "GPT-6.2 Sol"
+notes = '''The one-particle content of W11 items 3 and 4 (Steps 4 and 5 of hopping.md). Item 3 identifies the
+transported gate $b(t)$ in the category with $\dG{p}{t\,|j{+}1\rangle\langle j|+\text{h.c.}}$; the
+categorical identification is not part of this module, but its scalar half is the output hop. Item 4's
+bound is stated for a contraction $S$ (the source has an isometry) and for any linear $h_N,h_M$; the time
+bound needs $h_N,h_M$ self-adjoint and uses the exponentials of $\dG{p}{h_N}$ and $\dG{p}{h_M}$ directly.
+exp_dgamma identifies these one-parameter groups with $\Extm{p}{\ee^{th}}$. Item 4's composition of the block maps $V$ per twist and the complement formula are categorical
+bookkeeping on top of fock-functor and are left to the categorical W11 module. Sites are 0-based.'''
+
+[[input]]
+kind = "module"
+name = "comp"
+ref = "fock-minors.comp"
+type = "exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "fock-functor.adjoint"
+type = "exteriorPower.map p (LinearMap.adjoint S) = LinearMap.adjoint (exteriorPower.map p S)"
+
+[[input]]
+kind = "module"
+name = "norm_le"
+ref = "fock-functor.norm_le"
+type = "‖Λ^p S‖ ≤ ‖S‖ ^ p"
+
+[[input]]
+kind = "module"
+name = "inner_wedge"
+ref = "exterior-inner.inner_wedge"
+type = "⟪ιMulti ℂ p x, ιMulti ℂ p y⟫_ℂ = (Matrix.of fun i j ↦ ⟪x i, y j⟫_ℂ).det"
+
+[[input]]
+kind = "definition"
+ref = "dgamma"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "hop"
+type = '''(n p : ℕ) (j k : Fin n) (J : Set.powersetCard (Fin n) p) :
+  dGamma p (|δ_k⟩⟨δ_j|) δ_J = if j ∈ J then (if j = k then δ_J else if k ∈ J then 0 else ε • δ_{(J \ {j}) ∪ {k}}) else 0,
+  where ε = (-1)^#{i ∈ J | min j k < i < max j k}'''
+statement = '''On $\Ext{p}{\Cn{n}}$, for sites $j,k$ and $J\in\Sub{p}{\upto{n}}$ with $b=(\sv{i})_{i\in\upto{n}}$ the site basis: $\dG{p}{\sv{k}\adj{\sv{j}}}\wb{b}{J}=0$ if $j\notin J$; $=\wb{b}{J}$ if $j=k\in J$; $=0$ if $j\in J$, $k\in J$, $k\ne j$; and $=(-1)^m\wb{b}{(J\setminus\{j\})\cup\{k\}}$ if $j\in J$, $k\notin J$, where $m$ is the number of elements of $J$ strictly between $j$ and $k$. In particular a hop to an adjacent empty site ($k=j\pm1$) carries no sign, and $\dG{p}{\sv{j}\adj{\sv{j}}}$ is the occupation number of site $j$.'''
+lean = "CftAnyons.Modes.dGamma_rankOne_wedge"
+
+[[output]]
+name = "adjoint"
+type = "(h : E →ₗ[ℂ] E) : LinearMap.adjoint (dGamma p h) = dGamma p (LinearMap.adjoint h)"
+statement = '''For a linear map $h$ on a finite-dimensional complex inner product space $E$ and $p\in\NN$, $\adj{\dG{p}{h}}=\dG{p}{\adj{h}}$. Hence $\dG{p}{h}$ is self-adjoint if $h$ is.'''
+lean = "CftAnyons.Modes.adjoint_dGamma"
+
+[[output]]
+name = "intertwine"
+type = "(S : E →ₗ[ℂ] F) (x : E →ₗ[ℂ] E) (y : F →ₗ[ℂ] F) (h : S ∘ₗ x = y ∘ₗ S) : exteriorPower.map p S ∘ₗ dGamma p x = dGamma p y ∘ₗ exteriorPower.map p S"
+statement = '''If $S\colon E\to F$ and linear maps $x$ on $E$, $y$ on $F$ satisfy $Sx=yS$, then $\Extm{p}{S}\,\dG{p}{x}=\dG{p}{y}\,\Extm{p}{S}$. In particular $\Extm{p}{u}\,\dG{p}{x}\,\adj{\Extm{p}{u}}=\dG{p}{ux\adj{u}}$ for unitary $u$.'''
+lean = "CftAnyons.Modes.extMap_comp_dGamma"
+
+[[output]]
+name = "exp_dgamma"
+type = "(h : E →ₗ[ℂ] E) (t : ℂ) : exp (t • dGamma p h) = exteriorPower.map p (exp (t • h)) (as continuous linear maps in finite dimension)"
+statement = '''For a linear map $h$ on a finite-dimensional complex inner product space $E$, $t\in\CC$ and $p\in\NN$, $\ee^{t\,\dG{p}{h}}=\Extm{p}{\ee^{th}}$.'''
+lean = "CftAnyons.Modes.exp_dGamma"
+
+[[output]]
+name = "commutator_bound"
+type = '''(S : E →ₗ[ℂ] F) (hS : ‖S‖ ≤ 1) (hN : E →ₗ[ℂ] E) (hM : F →ₗ[ℂ] F) :
+  ‖dGamma p hM ∘ₗ exteriorPower.map p S - exteriorPower.map p S ∘ₗ dGamma p hN‖ ≤ p * ‖hM ∘ₗ S - S ∘ₗ hN‖'''
+statement = '''Let $E,F$ be finite-dimensional complex inner product spaces, $S\colon E\to F$ a contraction, and $h_N$, $h_M$ linear maps on $E$ and $F$. Put $D=h_MS-Sh_N$. Then for every $p\in\NN$, $\norm{\dG{p}{h_M}\Extm{p}{S}-\Extm{p}{S}\dG{p}{h_N}}\le p\norm{D}$.'''
+lean = "CftAnyons.Modes.norm_dGamma_extMap_sub_le"
+
+[[output]]
+name = "time_bound"
+type = '''(S : E →ₗ[ℂ] F) (hS : ‖S‖ ≤ 1) (hN, hM self-adjoint) (t : ℝ) :
+  ‖exp (-(t * I) • dGamma p hM) ∘ₗ Λ^p S - Λ^p S ∘ₗ exp (-(t * I) • dGamma p hN)‖ ≤ |t| * p * ‖hM ∘ₗ S - S ∘ₗ hN‖'''
+statement = '''Under the hypotheses of commutator_bound, with $h_N$ and $h_M$ self-adjoint, for every real $t$, $\norm{\ee^{-\ii t\dG{p}{h_M}}\Extm{p}{S}-\Extm{p}{S}\ee^{-\ii t\dG{p}{h_N}}}\le\abs{t}\,p\norm{D}$.'''
+lean = "CftAnyons.Modes.norm_exp_dGamma_extMap_sub_le"

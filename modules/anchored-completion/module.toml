@@ -1,0 +1,64 @@
+id = "anchored-completion"
+title = "A banded isometry with ordered windows completes to a banded unitary after moving its slots"
+kind = "theorem"
+strand = "modes"
+status = "verified"
+accepted_sha256 = "5e677d072bc17976693e964a9396e871c80ae400ba8f98bc180bd05c27747bea"
+review_waived = "research/reviews/rectangular.md @ 277bbb3"
+rows = ["W9"]
+source_files = ["research/rectangular.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.AnchoredCompletion"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''Theorem W9 and Proposition W9′ of rectangular.md §2. The main output is W9′ (ordered windows),
+which implies Theorem W9: windows $[a_j-r,a_j+r]$ about monotone anchors are ordered and of width $2r$.
+So W9 is stated for nondecreasing anchors; the source remarks after W9′ that strictness is never used.
+Sites are 0-based, $\upto{M}$, where the source uses $1,\dots,M$; windows are intervals of integers, so
+nothing shifts. The source constructs $U$ by Gram–Schmidt on $Qe_1,\dots,Qe_M$ with $Q=1-SS^*$; the
+outputs only assert existence together with the support of the detail columns, which is what W10 item 6
+and Lemma W9.1 use. The sharpness examples, the projection–Gram algorithm of §3 and Proposition W9.3
+(many-body spread, categorical) are not part of this module. Windows are allowed to stick out of
+$\upto{M}$ (integers $l_j\le h_j$, possibly negative or at least $M$); only their order matters.
+Degenerate cases: $N=0$ (then $U=\one$ works) and $N=M$ (then $U=S$) are covered by the statements.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "bandwidth"
+
+[[input]]
+kind = "definition"
+ref = "slot-embedding"
+
+[[output]]
+name = "ordered"
+type = '''(S : Matrix (Fin M) (Fin N) ℂ) (hS : Sᴴ * S = 1) (l h : Fin N → ℤ) (hl : Monotone l) (hh : Monotone h)
+  (hsupp : ∀ i j, S i j ≠ 0 → l j ≤ i ∧ (i : ℤ) ≤ h j) (w : ℕ) (hw : ∀ j, h j - l j ≤ w) :
+  ∃ U ∈ Matrix.unitaryGroup (Fin M) ℂ, ∃ b : Fin N ↪o Fin M,
+    (∀ i j, U i (b j) = S i j) ∧ (∀ j, l j ≤ b j ∧ (b j : ℤ) ≤ h j) ∧
+    (∀ k, k ∉ Set.range b → ∀ i, U i k ≠ 0 → k ≤ i ∧ ((i : ℤ) ≤ k ∨ ∃ j, l j ≤ k ∧ (i : ℤ) ≤ h j)) ∧
+    BandwidthLE U w'''
+statement = '''Let $S\colon\Cn{N}\to\Cn{M}$ be an isometry and let $l_0\le\dots\le l_{N-1}$ and $h_0\le\dots\le h_{N-1}$ be integers such that each column $S\sv{j}$ is supported in $[l_j,h_j]$, that is $S_{i,j}=0$ unless $l_j\le i\le h_j$. Then there are a unitary $U$ on $\Cn{M}$ and a strictly increasing $b\colon\upto{N}\to\upto{M}$ such that
+(i) $U$ completes $S$ at the slots $b$ (\dref{slot-embedding});
+(ii) $l_j\le b(j)\le h_j$ for every $j$;
+(iii) every detail column $k\notin b(\upto{N})$ is supported in $[k,\max(k,h_{J(k)})]$, where $J(k)$ is the largest $j$ with $l_j\le k$ (the interval is $[k,k]$ if there is no such $j$); equivalently, $U_{i,k}\ne0$ implies $k\le i$ and either $i\le k$ or $i\le h_j$ for some $j$ with $l_j\le k$;
+(iv) $U$ has bandwidth at most $w$ (\dref{bandwidth}) for every $w\in\NN$ with $h_j-l_j\le w$ for all $j$.'''
+lean = "CftAnyons.Modes.exists_unitary_completion_ordered"
+
+[[output]]
+name = "anchored"
+type = '''(S : Matrix (Fin M) (Fin N) ℂ) (hS : Sᴴ * S = 1) (a : Fin N → ℤ) (ha : Monotone a) (r : ℕ)
+  (hsupp : ∀ i j, S i j ≠ 0 → |(i : ℤ) - a j| ≤ r) :
+  ∃ U ∈ Matrix.unitaryGroup (Fin M) ℂ, ∃ b : Fin N ↪o Fin M,
+    (∀ i j, U i (b j) = S i j) ∧ (∀ j, |(b j : ℤ) - a j| ≤ r) ∧
+    (∀ k, k ∉ Set.range b → ∀ i, U i k ≠ 0 → k ≤ i ∧ (i : ℤ) ≤ k + 2 * r) ∧ BandwidthLE U (2 * r)'''
+statement = '''Let $S\colon\Cn{N}\to\Cn{M}$ be an isometry with radius $r\in\NN$ about nondecreasing integer anchors $a_0\le\dots\le a_{N-1}$, that is $S_{i,j}=0$ whenever $\abs{i-a_j}>r$. Then there are a unitary $U$ on $\Cn{M}$ and a strictly increasing $b\colon\upto{N}\to\upto{M}$ such that $U$ completes $S$ at the slots $b$, $\abs{b(j)-a_j}\le r$ for every $j$, every detail column $k$ is supported in $[k,k+2r]$, and $U$ has bandwidth at most $2r$.'''
+lean = "CftAnyons.Modes.exists_unitary_completion_anchored"

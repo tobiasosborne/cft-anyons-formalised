@@ -1,0 +1,30 @@
+id = "gevrey-cutoff"
+title = "The Gevrey cutoff has profiles with stretched exponential Fourier decay"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W19′", "W43"]
+source_files = ["research/fermi-width.md", "research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.GevreyCutoff"
+prover = ""
+reviewer = ""
+notes = '''W19′ §3.1, §3.2 and the Fourier estimate of §3.4, specialised to the transition of variable-bank.md §1
+("Cutoff") and its six profiles ("Fourier lemma"). Upstream reviews: research/reviews/fermi-width.md and
+research/reviews/variable-bank.md (the second reader did not recheck the Gevrey closure rules beyond
+reading them). No other part of W19′ is used.'''
+
+[[input]]
+kind = "definition"
+ref = "symmetric-transition"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-fourier-bound"
+
+[[output]]
+name = "cutoff"
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : ∃ G, IsSymmetricTransition G ∧ ∃ F > 0, ∃ κ > 0, GevreyFourierBound G s₀ F κ;
+  concretely G x = ∫_{-1}^x β / ∫_{-1}^1 β with β x = ρ(1+x) ρ(1-x), ρ x = exp(-x^(-1/(s₀-1))) for x > 0 and 0 for x ≤ 0'''
+statement = '''Let $s_0>1$, $p=1/(s_0-1)$, $\rho(x)=\ee^{-x^{-p}}$ for $x>0$ and $\rho(x)=0$ for $x\le0$, $\beta(x)=\rho(1+x)\rho(1-x)$ and $G(x)=\int_{-1}^x\beta\big/\int_{-1}^1\beta$. Then $G$ is a symmetric transition and satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$ for some $F,\kappa>0$ that depend only on $s_0$.'''
+lean = "CftAnyons.gevreyCutoff_fourierBound"

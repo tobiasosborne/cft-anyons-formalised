@@ -1,0 +1,88 @@
+id = "nonintegral-no-tower"
+title = "A non-integral fusion ring has no infinite tower of full-support powers"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "3dc729b4b320c9446c00a67789196e53c4c55009b17101c198c1a0abde1ccfbd"
+rows = ["K3"]
+source_files = ["research/intervals.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.NoTower"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''The fusion-ring content of K3 (intervals.md, K3). The equivalence with towers of exact (L), (Q) refinements
+goes through K1 (Proposition A with $F=X_{j+1}^{\otimes s_j}$) and is left to tranche 2.
+Differences from the source. (1) Stated for a given Frobenius–Perron dimension $d$ (\dref{fp-dimension}), and
+the Galois automorphism of the source is an embedding of the field $K$ of fpdim-conjugate.exists_conj.
+(2) The source's step 4 works with $A\rho_j$, $\rho_j=\sigma(\alpha_j)/\alpha_j$, in a Galois closure. The proof
+here stays in $K$ with $\alpha_j=d(X_j)$ and uses $\beta_j=\alpha_j^n/N_{K/\QQ}(\alpha_j)$, $n=[K:\QQ]$, in
+place of $\rho_j$: the factors $k_j$ cancel in it as they do in $\rho_j$. The rest follows the source, with the
+bound on conjugates from fpdim-conjugate.bound and the final count from Mathlib. The plain numbers $\alpha_j$ do not work, because $\alpha_j^{s_0\cdots s_{j-1}}$ is a
+multiple of $\alpha_0$ that is not bounded in terms of $\alpha_0$.'''
+
+[[input]]
+kind = "module"
+name = "fpdim_ge_one"
+ref = "fpdim-unique.ge_one"
+type = "F.IsFPDim d → ∀ x, 1 ≤ d (F.basis x)"
+
+[[input]]
+kind = "module"
+name = "alg_int"
+ref = "fpdim-conjugate.alg_int"
+type = "F.IsFPDim d → ∀ X : R, IsIntegral ℤ (d X)"
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "fpdim-conjugate.bound"
+type = "F.IsFPDim d → ∀ (χ : R →+* ℂ) x, ‖χ (F.basis x)‖ ≤ d (F.basis x)"
+
+[[input]]
+kind = "module"
+name = "strict"
+ref = "fpdim-conjugate.strict"
+type = '''F.IsFPDim d → ∀ (χ : R →+* ℂ) y X, χ (F.basis y) ≠ d (F.basis y) → F.IsNonneg X →
+  1 ≤ F.basis.repr X F.unit → 1 ≤ F.basis.repr X y → ‖χ X‖ < d X'''
+
+[[input]]
+kind = "module"
+name = "exists_conj"
+ref = "fpdim-conjugate.exists_conj"
+type = '''F.IsFPDim d → (∃ x, ∀ n : ℤ, d (F.basis x) ≠ n) →
+  ∃ (K : IntermediateField ℚ ℂ) (δ : R →+* K) (φ : K →+* ℂ), FiniteDimensional ℚ K ∧
+  (∀ X, ((δ X : K) : ℂ) = (d X : ℂ)) ∧ ∃ y, φ (δ (F.basis y)) ≠ d (F.basis y)'''
+
+[[input]]
+kind = "truth"
+ref = "mathlib-bounded-algebraic-integers-finite"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-complex-algebraically-closed"
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fp-dimension"
+
+[[input]]
+kind = "definition"
+ref = "full-support"
+
+[[input]]
+kind = "definition"
+ref = "nonnegative-element"
+
+[[output]]
+name = "no_tower"
+type = '''F.IsFPDim d → (∃ x, ∀ n : ℤ, d (F.basis x) ≠ n) →
+  ∀ (X : ℕ → R) (s k : ℕ → ℕ), (∀ j, F.FullSupport (X j)) → (∀ j, 2 ≤ s j) → (∀ j, 1 ≤ k j) →
+  ¬ ∀ j, X (j + 1) ^ s j = k j • X j'''
+statement = '''Let $d$ be a Frobenius–Perron dimension with some $d_x\notin\ZZ$. There is no sequence
+$X_0,X_1,\dots$ of full-support elements of $R$ with integers $s_j\ge2$ and $k_j\ge1$ such that
+$X_{j+1}^{s_j}=k_jX_j$ for every $j\ge0$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.not_tower"
