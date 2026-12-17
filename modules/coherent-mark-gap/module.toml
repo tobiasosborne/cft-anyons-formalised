@@ -2,7 +2,7 @@ id = "coherent-mark-gap"
 title = "A single mark hopping with an assigned phase has a unique coherent ground line and gap 16/(Zn²)"
 kind = "lemma"
 strand = "carrier"
-status = "accepted"
+status = "verified"
 accepted_sha256 = "172c3051fce17fbf98dfd297c7b57b81d0eb1a6ad3248d65346d82919b8465ff"
 rows = ["L10"]
 source_files = ["research/mobile-selector.md"]
@@ -37,11 +37,11 @@ type = '''[FiniteDimensional ℂ H] (n : ℕ) (hn : 1 ≤ n) (W : H →L[ℂ] H)
   (2 * (1 - Z⁻¹)) • 1 + (16 / (Z * n ^ 2)) • (1 - (W - 1).ker.starProjection) ≤ (2:ℝ) • 1 - Z⁻¹ • (W + star W) ∧
   ∀ x, ((2:ℝ) • 1 - Z⁻¹ • (W + star W)) x = (2 * (1 - Z⁻¹)) • x ↔ W x = x'''
 statement = '''Let $H$ be a finite-dimensional complex inner product space, $n\ge1$, $W$ a unitary operator on $H$ with $W^n=\one$, and $Z\ge1$ real. Put $b=2(1-Z^{-1})$, $J=2\cdot\one-Z^{-1}(W+\adj{W})$ and $\Pi=\projon{\ker(W-\one)}$. Then $J\ge b\one+\frac{16}{Zn^2}(\one-\Pi)$, and $Jx=bx$ if and only if $Wx=x$.'''
-lean = ""
+lean = "CftAnyons.CoherentMark.finite_order_unitary_gap"
 
 [[output]]
 name = "ground"
 type = '''(n : ℕ) [NeZero n] (p θ : ℂ) (hp : ‖p‖ = 1) (h : p ^ n * θ = 1) (let W := p • toEuclideanLin (twistedShift n θ)) :
   W is unitary ∧ W ^ n = 1 ∧ (W - 1).ker = span {∑ j : Fin n, p ^ (j : ℕ) • δ_j} ∧ ‖∑ j : Fin n, p ^ (j : ℕ) • δ_j‖ = √n'''
 statement = '''Let $n\ge1$ and $p,\theta\in\CC$ with $\abs{p}=1$ and $p^n\theta=1$. Then $W=p\,\tsh{\theta}$ on $\Cn{n}$ is unitary, $W^n=\one$, and $\ker(W-\one)$ is the line spanned by the unit vector $n^{-1/2}\sum_{j\in\upto{n}}p^j\sv{j}$.'''
-lean = ""
+lean = "CftAnyons.CoherentMark.twistedShift_coherent_ground"

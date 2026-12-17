@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.IsometryCompression
 public import CftAnyons.Results.Carrier.ExpPerturbation
 
 /-! # Heat and evolution estimates on a reducing effective band -/
@@ -18,11 +19,6 @@ namespace CftAnyons
 
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K]
-
-private theorem norm_le_one_of_adjoint_comp_self (W : K →L[ℂ] H)
-    (hW : W.adjoint ∘L W = 1) : ‖W‖ ≤ 1 :=
-  opNorm_le_bound _ zero_le_one fun x ↦ by
-    rw [W.norm_map_iff_adjoint_comp_self.mpr hW x, one_mul]
 
 private theorem comp_band_eq (T : H →L[ℂ] H) (W : K →L[ℂ] H) (hW : W.adjoint ∘L W = 1)
     (hc : Commute T (W ∘L W.adjoint)) :
@@ -125,7 +121,7 @@ theorem traceNorm_heat_sub_le (T : H →L[ℂ] H) (hT : IsSelfAdjoint T)
   let G := exp (-t • K₀)
   let τ := (LinearMap.trace ℂ K (exp (-(t / 2) • K₀) : K →L[ℂ] K)).re
   have hX : IsSelfAdjoint X := hT.adjoint_conj W
-  have hWn := norm_le_one_of_adjoint_comp_self W hW
+  have hWn := norm_le_one_of_adjoint_comp_self hW
   have hWa : ‖W.adjoint‖ ≤ 1 := (LinearIsometryEquiv.norm_map adjoint _).trans_le hWn
   have hη' : ‖W - D‖ ≤ η := norm_sub_rev W D ▸ hη
   have hηa : ‖(W - D).adjoint‖ ≤ η := (LinearIsometryEquiv.norm_map adjoint _).trans_le hη'
@@ -186,7 +182,7 @@ theorem norm_evolution_sub_le (T : H →L[ℂ] H) (hT : IsSelfAdjoint T)
   have hFG := (norm_exp_neg_I_sub_le X K₀ (hT.adjoint_conj W) hK₀ t).trans
     (mul_le_mul_of_nonneg_left hε (abs_nonneg t))
   have hb₂ : ‖W ∘L (F - G)‖ ≤ |t| * ε := (opNorm_comp_le _ _).trans <| by
-    simpa only [one_mul] using mul_le_mul (norm_le_one_of_adjoint_comp_self W hW) hFG
+    simpa only [one_mul] using mul_le_mul (norm_le_one_of_adjoint_comp_self hW) hFG
       (norm_nonneg _) zero_le_one
   have hη' : ‖W - D‖ ≤ η := norm_sub_rev W D ▸ hη
   have hb₃ : ‖(W - D) ∘L G‖ ≤ η := (opNorm_comp_le _ _).trans <| by

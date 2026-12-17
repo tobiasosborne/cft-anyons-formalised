@@ -2,6 +2,7 @@
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.ClockForm
+import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.Dagger.Basic
@@ -39,6 +40,7 @@ import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
+import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExpListSum
 import CftAnyons.ForMathlib.ExteriorPowerInner
@@ -58,10 +60,13 @@ import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.Results.Carrier.ClockGap
+import CftAnyons.Results.Carrier.ClockWords
+import CftAnyons.Results.Carrier.CoherentMarkGap
 import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
+import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
@@ -86,8 +91,12 @@ import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Limits.BracketDifferences
+import CftAnyons.Results.Limits.CentralChargeDiagnostic
+import CftAnyons.Results.Limits.CentralTermScalar
 import CftAnyons.Results.Limits.LiftForms
+import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
+import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandTransfer
