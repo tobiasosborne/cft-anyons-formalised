@@ -8,6 +8,7 @@ import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.UnitaryCentre
+import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
 import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple

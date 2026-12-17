@@ -198,3 +198,62 @@ bend of $f$.'''
 lean = "CategoryTheory.Center.bend"
 lean_status = "project"
 uses = ["left-bend", "dagger-monoidal", "adjoint", "one"]
+
+[[definition]]
+id = "graded-hilbert-space"
+term = "graded Hilbert space with a homogeneous basis"
+statement = '''For a group $G$: a finite set $\iota$ with a map $\deg\colon\iota\to G$. It stands for the $G$-graded Hilbert
+space with orthonormal basis $\iota$. Tensor products are products of sets with $\deg(x,y)=\deg(x)\deg(y)$. For finite $G$
+these are the objects of a unitary fusion category.'''
+lean = "CategoryTheory.GradedHilb"
+lean_status = "project"
+uses = ["unitary-fusion-category"]
+
+[[definition]]
+id = "graded-matrix"
+term = "graded matrix"
+statement = '''A complex matrix $A$ with rows indexed by the basis of $X$ and columns indexed by the basis of $Y$ such that $A_{xy}=0$ when
+$\deg x\neq\deg y$. The graded matrices are the morphisms $X\to Y$, and $f$ followed by $g$ is the matrix product $fg$.'''
+lean = "CategoryTheory.GradedHilb.homSubmodule"
+lean_status = "project"
+uses = ["graded-hilbert-space"]
+
+[[definition]]
+id = "graded-matrix-hom"
+term = "morphism of a graded matrix"
+statement = "The morphism $X\\to Y$ of graded Hilbert spaces given by a graded matrix."
+lean = "CategoryTheory.GradedHilb.ofMatrix"
+lean_status = "project"
+uses = ["graded-matrix"]
+
+[[definition]]
+id = "graded-hom-matrix"
+term = "matrix of a graded morphism"
+statement = "The linear map that sends a morphism $X\\to Y$ of graded Hilbert spaces to its matrix."
+lean = "CategoryTheory.GradedHilb.mat"
+lean_status = "project"
+uses = ["graded-matrix"]
+
+[[definition]]
+id = "graded-permutation"
+term = "morphism of a map of bases"
+statement = "For a map $e$ of the bases that preserves the degree, the morphism $x\\mapsto e(x)$ of graded Hilbert spaces."
+lean = "CategoryTheory.GradedHilb.permHom"
+lean_status = "project"
+uses = ["graded-matrix-hom"]
+
+[[definition]]
+id = "graded-permutation-iso"
+term = "unitary isomorphism of a bijection of bases"
+statement = "For a bijection $e$ of the bases that preserves the degree, the isomorphism $x\\mapsto e(x)$ with inverse $y\\mapsto e^{-1}(y)$."
+lean = "CategoryTheory.GradedHilb.permIso"
+lean_status = "project"
+uses = ["graded-permutation"]
+
+[[definition]]
+id = "graded-point"
+term = "one-dimensional graded Hilbert space"
+statement = "For $g\\in G$, the graded Hilbert space with one basis vector, of degree $g$. These are the simple objects up to isomorphism."
+lean = "CategoryTheory.GradedHilb.point"
+lean_status = "project"
+uses = ["graded-hilbert-space"]
