@@ -5,6 +5,7 @@ import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
@@ -22,3 +23,4 @@ import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandedFactorisation
+import CftAnyons.Results.Modes.PlaneWaves
