@@ -30,6 +30,10 @@ Rules for all strands.
 
 ## Slots and queue
 
+**Paused on 2026-12-17 (Tobias).** The two tasks in flight, two-stage-heat and the Lean of ratio-bank-unitary,
+finish and land. Nothing new starts until Tobias says so. The advisor's heartbeat is switched off. The table is the
+queue to resume from.
+
 There are no separate Lean reviews any more (Tobias, 2026-12-17). The orchestrator checks the statements and
 merges. This needs no slot. The two reviews that were running when the rule changed finish and land.
 
