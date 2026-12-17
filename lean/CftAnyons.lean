@@ -18,6 +18,7 @@ import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.SpectralGap
+import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Modes.AnchoredCompletion
