@@ -579,4 +579,52 @@ theorem map_blocks (α : ℝ) :
           ((Real.cos (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ) +
             (Real.sin (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ)) by ring, ht, mul_one]
 
+/-- The bank of any ratio is unitary at every twist: it is the underlying linear map of a
+linear isometry equivalence from the input space onto the fine ring.
+`module: ratio-bank-unitary.unitary` -/
+theorem map_isometryEquiv (α : ℝ) :
+    ∃ e : EuclideanSpace ℂ (Fin (4 * d.a) ⊕ Fin (2 * d.shift) ⊕ Fin (2 * d.shift)) ≃ₗᵢ[ℂ]
+        EuclideanSpace ℂ (Fin (4 * d.b)),
+      (e : EuclideanSpace ℂ (Fin (4 * d.a) ⊕ Fin (2 * d.shift) ⊕ Fin (2 * d.shift)) →ₗ[ℂ]
+        EuclideanSpace ℂ (Fin (4 * d.b))) = d.map α := by
+  obtain ⟨j, q, hj, hq, e, he1, he2⟩ := d.exists_inputBasis α
+  have hjf : ∀ i, (∃ m : ℤ, j i = m + α) ∧ -d.a < j i ∧ j i ≤ d.a := by
+    intro i
+    have hi : j i ∈ Set.range j := ⟨i, rfl⟩
+    rwa [hj.2] at hi
+  have hqf : ∀ i, (∃ m : ℤ, q i = m + α) ∧ -d.shift + d.width ≤ q i ∧
+      q i < d.shift + d.width := by
+    intro i
+    have hi : q i ∈ Set.range q := ⟨i, rfl⟩
+    rwa [hq.2] at hi
+  let w : Fin 2 × Fin (2 * d.a) ⊕ Fin 2 × Fin (2 * d.shift) → EuclideanSpace ℂ (Fin (4 * d.b)) :=
+    fun i ↦ d.map α (e i)
+  have hw : Orthonormal ℂ w := by
+    rw [orthonormal_iff_ite]
+    rintro (⟨δ, i⟩ | ⟨δ, i⟩) (⟨ε, k⟩ | ⟨ε, k⟩)
+    · simp only [w, he1, d.inner_map_coarse (hjf i).1 (hjf i).2.1 (hjf i).2.2 (hjf k).1
+        (hjf k).2.1 (hjf k).2.2, hj.1.eq_iff, Sum.inl.injEq, Prod.mk.injEq]
+    · simp only [w, he1, he2, d.inner_map_coarse_detail (hjf i).1 (hjf i).2.1 (hjf i).2.2
+        (hqf k).1 (hqf k).2.1 (hqf k).2.2]
+      simp
+    · simp only [w, he1, he2]
+      rw [inner_eq_zero_symm.mpr (d.inner_map_coarse_detail (hjf k).1 (hjf k).2.1 (hjf k).2.2
+        (hqf i).1 (hqf i).2.1 (hqf i).2.2)]
+      simp
+    · simp only [w, he2, d.inner_map_detail (hqf i).1 (hqf i).2.1 (hqf i).2.2 (hqf k).1
+        (hqf k).2.1 (hqf k).2.2, hq.1.eq_iff, Sum.inr.injEq, Prod.mk.injEq]
+  obtain ⟨f, hf⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq (v := w)
+    (s := Set.univ) (by
+      simp only [finrank_euclideanSpace, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
+      have h := d.a_lt_b
+      unfold RatioBank.shift
+      omega) (hw.comp Subtype.val Subtype.val_injective)
+  refine ⟨e.equiv f (Equiv.refl _), e.toBasis.ext fun i ↦ ?_⟩
+  have h1 : (e.equiv f (Equiv.refl _)) (e i) = f i := by
+    rw [OrthonormalBasis.equiv_apply]
+    simp
+  have h2 : f i = d.map α (e i) := hf i (Set.mem_univ i)
+  rw [h2] at h1
+  exact h1
+
 end CftAnyons.RatioBank
