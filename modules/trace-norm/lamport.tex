@@ -1,0 +1,122 @@
+\modulehead{trace-norm}{The trace norm in finite dimension: duality, ideal property and positive operators}
+\begin{statement}
+\textbf{dual.} Let $H$ be a finite-dimensional complex inner product space and $X$ an operator on $H$. Then
+$\abs{\Tr(YX)}\le\tnorm{X}$ for every operator $Y$ with $\norm{Y}\le1$, and equality $\Tr(YX)=\tnorm{X}$ holds for
+some such $Y$. So $\tnorm{X}=\max_{\norm{Y}\le1}\abs{\Tr(YX)}$.
+
+\textbf{norm.} $\tnorm{\cdot}$ is a norm on the operators on $H$ (so $\tnorm{X}=0$ only for $X=0$),
+$\tnorm{\adj{X}}=\tnorm{X}$ and $\norm{X}\le\tnorm{X}$.
+
+\textbf{ideal.} Let $H,K$ be finite-dimensional complex inner product spaces, $A\colon K\to H$, $X\colon K\to K$ and
+$B\colon H\to K$ linear. Then $\tnorm{AXB}\le\norm{A}\,\tnorm{X}\,\norm{B}$.
+
+\textbf{pos.} If $X\ge0$ then $\tnorm{X}=\Tr X$.
+\end{statement}
+\begin{proof}
+Let $H$ and $K$ be finite-dimensional complex inner product spaces. About the trace we use only: $\Tr$ is linear;
+$\Tr Z=\sum_i\ip{v_i}{Zv_i}$ for every orthonormal basis $(v_i)$ of $H$; $\Tr(\adj{Z})=\conj{\Tr Z}$; and
+$\Tr(CD)=\Tr(DC)$ for linear $C\colon K\to H$, $D\colon H\to K$. About the square root $R=(\adj{X}X)^{1/2}$ in
+\dref{trace-norm} we use only $R\ge0$ and $R^2=\adj{X}X$.
+
+\step{1}{1} For every operator $T\ge0$ on $H$ there are an orthonormal basis $(v_i)_{1\le i\le n}$ of $H$ and real
+$\lambda_i\ge0$ with $Tv_i=\lambda_iv_i$ for every $i$.
+\pf $T\ge0$ is self-adjoint by \dref{loewner-order}. Take the basis of \tref{mathlib-selfadjoint-eigenbasis}. By \dref{loewner-order},
+$\lambda_i=\RePart\ip{v_i}{Tv_i}\ge0$.
+
+\step{1}{2} Let $S\ge0$ on $H$, $s\ge0$ real and $v\in H$ with $S^2v=s^2v$. Then $Sv=sv$.
+\step{2}{1} The claim holds for $s=0$.
+\pf $S$ is self-adjoint, so $\norm{Sv}^2=\ip{v}{S^2v}=0$.
+\step{2}{2} The claim holds for $s>0$.
+\pf Let $w=Sv-sv$. Then $Sw+sw=S^2v-s^2v=0$. Take the inner product with $w$ and the real part:
+$0=\RePart\ip{w}{Sw}+s\norm{w}^2\ge s\norm{w}^2$, since $S\ge0$ (\dref{loewner-order}). As $s>0$, $w=0$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{3} Let $X$ be an operator on $H$. There are an orthonormal basis $(v_i)_{1\le i\le n}$ of $H$ and real $s_i\ge0$
+such that for all $i,j$: $\adj{X}Xv_i=s_i^2v_i$, $\ip{Xv_i}{Xv_j}=s_j^2\,\kron{i}{j}$, $\norm{Xv_i}=s_i$, and
+$\tnorm{X}=\sum_is_i$. In particular $\tnorm{X}\ge0$.
+\step{2}{1} $\adj{X}X\ge0$.
+\pf It is self-adjoint and $\ip{x}{\adj{X}Xx}=\norm{Xx}^2\ge0$ for every $x$ (\dref{loewner-order}).
+\step{2}{2} The basis and the $s_i$ exist with $\adj{X}Xv_i=s_i^2v_i$.
+\pf Apply $\langle1\rangle1$ to $\adj{X}X$, by $\langle2\rangle1$, and let $s_i=\lambda_i^{1/2}$.
+\step{2}{3} $\ip{Xv_i}{Xv_j}=s_j^2\,\kron{i}{j}$ and $\norm{Xv_i}=s_i$.
+\pf $\ip{Xv_i}{Xv_j}=\ip{v_i}{\adj{X}Xv_j}=s_j^2\ip{v_i}{v_j}$. For $i=j$ take the root, as $s_i\ge0$.
+\step{2}{4} $\tnorm{X}=\sum_is_i$.
+\pf Let $R=(\adj{X}X)^{1/2}$. Then $R\ge0$ and $R^2v_i=s_i^2v_i$, so $Rv_i=s_iv_i$ by $\langle1\rangle2$. By
+\dref{trace-norm}, $\tnorm{X}=\Tr R=\sum_i\ip{v_i}{Rv_i}=\sum_is_i$.
+\qedstep{2}
+\pf $\langle2\rangle2$, $\langle2\rangle3$ and $\langle2\rangle4$. A sum of nonnegative numbers is nonnegative.
+
+\step{1}{4} (dual, the bound) For all operators $X,Y$ on $H$ with $\norm{Y}\le1$, $\abs{\Tr(YX)}\le\tnorm{X}$.
+\pf With $\langle1\rangle3$ for $X$, $\Tr(YX)=\sum_i\ip{v_i}{YXv_i}$. By the Cauchy--Schwarz inequality and
+$\norm{v_i}=1$, $\abs{\ip{v_i}{YXv_i}}\le\norm{YXv_i}\le\norm{Xv_i}=s_i$. Sum over $i$.
+
+\step{1}{5} (dual, equality) For every operator $X$ on $H$ there is an operator $Y$ on $H$ with $\norm{Y}\le1$ and
+$\Tr(YX)=\tnorm{X}$.
+\pf Take $(v_i)$ and $(s_i)$ from $\langle1\rangle3$. Let $I=\{i:s_i>0\}$, $u_i=s_i^{-1}Xv_i$ for $i\in I$ and
+$Yh=\sum_{i\in I}\ip{u_i}{h}v_i$ for $h\in H$.
+\step{2}{1} $(u_i)_{i\in I}$ is orthonormal.
+\pf $\ip{u_i}{u_j}=s_i^{-1}s_j^{-1}s_j^2\,\kron{i}{j}=\kron{i}{j}$ by $\langle1\rangle3$.
+\step{2}{2} $\norm{Y}\le1$.
+\pf $(v_i)_{i\in I}$ is orthonormal, so $\norm{Yh}^2=\sum_{i\in I}\abs{\ip{u_i}{h}}^2$. This is at most $\norm{h}^2$ by
+$\langle2\rangle1$ and Bessel's inequality.
+\step{2}{3} $YXv_j=s_jv_j$ for every $j$.
+\pf If $j\in I$, then $Xv_j=s_ju_j$ and $Yu_j=v_j$ by $\langle2\rangle1$. If $j\notin I$, then $s_j=0$ and
+$\norm{Xv_j}=0$, so both sides are $0$.
+\qedstep{2}
+\pf By $\langle2\rangle3$, $\Tr(YX)=\sum_j\ip{v_j}{YXv_j}=\sum_js_j$, which is $\tnorm{X}$ by $\langle1\rangle3$. The
+bound on $\norm{Y}$ is $\langle2\rangle2$.
+
+\step{1}{6} $\norm{X}\le\tnorm{X}$ for every operator $X$ on $H$.
+\pf Take $(v_i)$, $(s_i)$ from $\langle1\rangle3$. For $x\in H$, $x=\sum_i\ip{v_i}{x}v_i$ and
+$\abs{\ip{v_i}{x}}\le\norm{x}$, so $\norm{Xx}\le\sum_i\abs{\ip{v_i}{x}}\,\norm{Xv_i}\le\norm{x}\sum_is_i$.
+
+\step{1}{7} $\tnorm{0}=0$, and $\tnorm{X}=0$ implies $X=0$.
+\pf For $X=0$ all $s_i=\norm{Xv_i}$ in $\langle1\rangle3$ are $0$. If $\tnorm{X}=0$, then $\norm{X}\le0$ by
+$\langle1\rangle6$.
+
+\step{1}{8} $\tnorm{X+X'}\le\tnorm{X}+\tnorm{X'}$ for all operators $X,X'$ on $H$.
+\pf By $\langle1\rangle5$ there is $Y$ with $\norm{Y}\le1$ and $\tnorm{X+X'}=\Tr(Y(X+X'))=\Tr(YX)+\Tr(YX')$. By
+$\langle1\rangle4$ the absolute value of the right side is at most $\tnorm{X}+\tnorm{X'}$.
+
+\step{1}{9} $\tnorm{aX}=\abs{a}\,\tnorm{X}$ for every $a\in\CC$ and every operator $X$ on $H$.
+\step{2}{1} $\tnorm{aX}\le\abs{a}\,\tnorm{X}$ for all $a$ and $X$.
+\pf By $\langle1\rangle5$ there is $Y$ with $\norm{Y}\le1$ and $\tnorm{aX}=\Tr(YaX)=a\Tr(YX)$. Take absolute values and
+use $\tnorm{aX}\ge0$ ($\langle1\rangle3$) and $\langle1\rangle4$.
+\qedstep{2}
+\pf If $a=0$, both sides are $0$ by $\langle1\rangle7$. If $a\ne0$, $\langle2\rangle1$ for $a^{-1}$ and $aX$ gives
+$\tnorm{X}\le\abs{a}^{-1}\tnorm{aX}$. Combine with $\langle2\rangle1$.
+
+\step{1}{10} $\tnorm{\adj{X}}=\tnorm{X}$ for every operator $X$ on $H$.
+\step{2}{1} $\tnorm{\adj{X}}\le\tnorm{X}$ for every $X$.
+\pf By $\langle1\rangle5$ there is $Y$ with $\norm{Y}\le1$ and $\tnorm{\adj{X}}=\Tr(Y\adj{X})$. Since
+$Y\adj{X}=\adj{(X\adj{Y})}$, this is $\conj{\Tr(X\adj{Y})}=\conj{\Tr(\adj{Y}X)}$. As $\norm{\adj{Y}}=\norm{Y}\le1$,
+$\langle1\rangle4$ bounds its absolute value by $\tnorm{X}$, and $\tnorm{\adj{X}}\ge0$ by $\langle1\rangle3$.
+\qedstep{2}
+\pf $\langle2\rangle1$ for $X$ and for $\adj{X}$, with $\adj{(\adj{X})}=X$.
+
+\step{1}{11} (ideal) For linear $A\colon K\to H$, $X\colon K\to K$ and $B\colon H\to K$,
+$\tnorm{AXB}\le\norm{A}\,\tnorm{X}\,\norm{B}$. Let $m=\norm{A}\,\norm{B}$.
+\step{2}{1} The claim holds if $m=0$.
+\pf Then $A=0$ or $B=0$, so $AXB=0$ and $\tnorm{AXB}=0$ by $\langle1\rangle7$. The right side is $0$.
+\step{2}{2} The claim holds if $m>0$.
+\pf By $\langle1\rangle5$ on $H$ there is $Y$ with $\norm{Y}\le1$ and $\tnorm{AXB}=\Tr(YAXB)$. Let $Y'=m^{-1}BYA$, an
+operator on $K$ with $\norm{Y'}\le m^{-1}\norm{B}\,\norm{Y}\,\norm{A}\le1$. By $\Tr(CD)=\Tr(DC)$ with $C=YAX$ and $D=B$,
+$\Tr(YAXB)=\Tr(BYAX)=m\Tr(Y'X)$. By $\langle1\rangle3$ the left side is nonnegative, and $\langle1\rangle4$ on $K$ gives
+$\tnorm{AXB}\le m\,\tnorm{X}$.
+\qedstep{2}
+\pf $m\ge0$, so $\langle2\rangle1$ and $\langle2\rangle2$ cover all cases.
+
+\step{1}{12} (pos) If $X\ge0$ on $H$, then $\tnorm{X}=\Tr X$.
+\pf Take $(v_i)$, $(s_i)$ from $\langle1\rangle3$. $X$ is self-adjoint (\dref{loewner-order}), so
+$X^2v_i=\adj{X}Xv_i=s_i^2v_i$, and $Xv_i=s_iv_i$ by $\langle1\rangle2$. So
+$\Tr X=\sum_i\ip{v_i}{Xv_i}=\sum_is_i=\tnorm{X}$.
+
+\qedstep{1}
+\pf (dual) is $\langle1\rangle4$ and $\langle1\rangle5$. (norm) is $\langle1\rangle3$ for $\tnorm{X}\ge0$,
+$\langle1\rangle7$, $\langle1\rangle8$, $\langle1\rangle9$, $\langle1\rangle10$ and $\langle1\rangle6$. (ideal) is
+$\langle1\rangle11$ and (pos) is $\langle1\rangle12$.
+\end{proof}
+\begin{remark}
+If $H=0$, every sum is empty and every norm and trace is $0$.
+\end{remark}
