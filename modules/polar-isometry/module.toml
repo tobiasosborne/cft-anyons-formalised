@@ -2,13 +2,14 @@ id = "polar-isometry"
 title = "The polar isometry of an isometry into a nearby projection"
 kind = "lemma"
 strand = "carrier"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "2c359d3047199160649f0e08a8f3905bb64c90fd1c6e71905e3248e7f1e2eef3"
 rows = ["L8"]
 source_files = ["research/annular-programs.md"]
 source_commit = "d907147"
 lean_module = "CftAnyons.Results.Carrier.PolarIsometry"
 prover = "Claude Opus 5.5"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''L8 §2 forms V = QU(U*QU)^{-1/2} and claims ‖V − U‖ = O(β/Γ). This module is the general fact behind it,
 with explicit constants: an isometry U whose range leaves a projection Q by at most ε ≤ 1/2 in operator norm
 gives an isometry V into ran Q with ‖V − U‖ ≤ 2ε, and V is onto ran Q when the dimensions agree. Stated for
@@ -48,31 +49,31 @@ name = "lower"
 type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (U : K →L[ℂ] H) (hU : U.adjoint ∘L U = 1)
   (Q : H →L[ℂ] H) (hQ : IsStarProjection Q) (ε : ℝ) (hε : 0 ≤ ε) (hε' : ε ≤ 1 / 2)
   (hQU : ‖(1 - Q) ∘L U‖ ≤ ε) :
-  (1 - ε ^ 2) • (1 : K →L[ℂ] K) ≤ U.adjoint ∘L Q ∘L U ∧ U.adjoint ∘L Q ∘L U ≤ 1'''
+  (1 - ε ^ 2) • (1 : K →L[ℂ] K) ≤ U.adjoint ∘L Q ∘L U ∧ U.adjoint ∘L Q ∘L U ≤ 1 ∧ IsUnit (U.adjoint ∘L Q ∘L U)'''
 statement = '''Setting of this module. Let $K$ and $H$ be finite-dimensional complex inner product spaces, $U\colon K\to H$ an isometry, $Q$ a projection on $H$ and $0\le\varepsilon\le\tfrac12$ with $\norm{(\one-Q)U}\le\varepsilon$. Put $X=\adj{U}QU$ and $V=\polar{U}{Q}$.
 Then $(1-\varepsilon^2)\one\le X\le\one$ in the Loewner order on $K$. In particular $X$ is invertible and $V=QUX^{-1/2}$ is defined as in \dref{polar-isometry}.'''
-lean = ""
+lean = "CftAnyons.polarIsometry_gram_bounds"
 
 [[output]]
 name = "isometry"
 type = "(setting of lower) : (polarIsometry U Q).adjoint ∘L polarIsometry U Q = 1"
 statement = '''In the setting of lower, $V$ is an isometry: $\adj{V}V=\one_K$.'''
-lean = ""
+lean = "CftAnyons.adjoint_comp_polarIsometry"
 
 [[output]]
 name = "range"
 type = "(setting of lower) : Q ∘L polarIsometry U Q = polarIsometry U Q"
 statement = '''In the setting of lower, $QV=V$, i.e. $\ran V\subseteq\ran Q$.'''
-lean = ""
+lean = "CftAnyons.comp_polarIsometry"
 
 [[output]]
 name = "onto"
 type = "(setting of lower) (hdim : Module.finrank ℂ (LinearMap.range Q) = Module.finrank ℂ K) : polarIsometry U Q ∘L (polarIsometry U Q).adjoint = Q"
 statement = '''In the setting of lower, if moreover $\dimn{\ran Q}=\dimn{K}$, then $V\adj{V}=Q$.'''
-lean = ""
+lean = "CftAnyons.polarIsometry_comp_adjoint"
 
 [[output]]
 name = "close"
-type = "(setting of lower) : ‖polarIsometry U Q - U‖ ≤ 2 * ε"
+type = "(setting of lower) : ‖polarIsometry U Q - U‖ ≤ ε + ε ^ 2 / (1 - ε ^ 2) ∧ ε + ε ^ 2 / (1 - ε ^ 2) ≤ 2 * ε"
 statement = '''In the setting of lower, $\norm{V-U}\le\varepsilon+\varepsilon^2/(1-\varepsilon^2)\le2\varepsilon$.'''
-lean = ""
+lean = "CftAnyons.norm_polarIsometry_sub_le"
