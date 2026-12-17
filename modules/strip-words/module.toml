@@ -1,0 +1,83 @@
+id = "strip-words"
+title = "E1 item 4: words of strip generators converge on lifts with bounded energy"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["E1"]
+source_files = ["research/energy.md", "research/reviews/energy.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.StripWords"
+prover = ""
+reviewer = ""
+notes = '''E1 item 4, Steps 3 and 4 of energy.md §3. C_{s,p} = Σ_{r≤s} binom(s,r) c_{r,p}. The spectral cutoffs
+1_{[0,L]}(P_n) of the source are replaced by continuous functions of X_{i,0} that vanish near 0, or by heat
+X_{i,0}^τ with τ ↓ 0, which is a core argument of strip-generator-calculus. A word is a sequence of vectors,
+each in the domain of the next generator.'''
+
+[[input]]
+kind = "definition"
+ref = "strip-system"
+
+[[input]]
+kind = "definition"
+ref = "strip-generator"
+
+[[input]]
+kind = "definition"
+ref = "power-domain"
+
+[[input]]
+kind = "definition"
+ref = "smooth-domain"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "module"
+name = "functions"
+ref = "strip-transfer.functions"
+type = "J g(T_i) y_i → g(X) y"
+
+[[input]]
+kind = "module"
+name = "difference"
+ref = "strip-generator-calculus.difference"
+type = "‖Ax − (x − X^h x)/h‖ ≤ (h/2)‖A²x‖"
+
+[[input]]
+kind = "module"
+name = "domain_of_bounded"
+ref = "strip-generator-calculus.domain_of_bounded"
+type = "bounded difference quotients ⇒ x ∈ Dom A"
+
+[[input]]
+kind = "module"
+name = "powers"
+ref = "strip-generator-calculus.powers"
+type = "ran X^τ is a core for every P^s"
+
+[[input]]
+kind = "module"
+name = "kernels"
+ref = "strip-limits.kernels"
+type = "X_p injective, 0 ≤ X_p ≤ 1"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "lattice"
+type = '''(M : StripSystem l H 𝓗 R) (i p) (s : ℕ) (hs : s ≤ R) : ∀ z ∈ powerDomain (X i 0) (s+1), z ∈ Dom (A i p) ∧ A i p z ∈ powerDomain (X i 0) s ∧ ‖(P i)^s (A i p z)‖ ≤ (∑ r ∈ range (s+1), s.choose r * M.c r p) * ‖(P i)^(s+1) z‖'''
+statement = '''For a strip system, all $i,p$, every $s\le R$ and $z\in\Pdom{X_{i,0}}{s+1}$: $z$ is in the domain of $\Gen{X_{i,p}}$, $\Gen{X_{i,p}}z\in\Pdom{X_{i,0}}{s}$ and $\norm{P_i^s\Gen{X_{i,p}}z}\le C_{s,p}\norm{P_i^{s+1}z}$ with $C_{s,p}=\sum_{r\le s}\binom src_{r,p}$.'''
+lean = "CftAnyons.StripSystem.norm_pow_generator_le"
+
+[[output]]
+name = "words"
+type = '''[l.NeBot] (k : ℕ) (hk : k ≤ R) (p : Fin k → labels) (x i ∈ powerDomain (X i 0) (k+1)) (hx : J (x i) → x₀) (hb : ∃ C, ∀ᶠ i in l, ‖(P i)^(k+1) (x i)‖ ≤ C) :
+  ∃ y : Fin (k+1) → 𝓗, y (last) = x₀ ∧ (∀ j : Fin k, y j.succ ∈ Dom (A (p j)) ∧ y j.castSucc = A (p j) (y j.succ)) ∧ J (A i (p 0) ⋯ A i (p (k-1)) (x i)) → y 0'''
+statement = '''Let a strip system along a nontrivial filter be given, $0\le k\le R$, labels $p_1,\dots,p_k$ and $x_i\in\Pdom{X_{i,0}}{k+1}$ with $\Emb{i}x_i\to x$ and $\norm{P_i^{k+1}x_i}$ eventually bounded. Then $x$ is in the domain of the composition $A_{p_1}\cdots A_{p_k}$ of the closed operators $A_p=\Gen{X_p}$, and $\Emb{i}\Gen{X_{i,p_1}}\cdots\Gen{X_{i,p_k}}x_i\to A_{p_1}\cdots A_{p_k}x$.'''
+lean = "CftAnyons.StripSystem.tendsto_word"

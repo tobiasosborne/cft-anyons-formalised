@@ -1,0 +1,122 @@
+\modulehead{odd-moment-locality}{Odd moments of a fine chain are trigonometric polynomials of bounded degree}
+\begin{statement}
+Let a fine chain on $\Zmod{2N}$, $N\ge1$, with operators $U_r$, coefficient $a$, unit vector $\Omega$ and
+moments $M_l$ be given, and $u\in\RR$ with $\norm{U_r}\le u$ for all $r$.
+
+\texttt{trig}. Let $n\in\NN$ and let $\Omega$ be invariant on words of length at most $2n+3$. Then there
+are real $b_0,\dots,b_{2n+2}$ with
+$\abs{b_e}\le2\cdot4^{n+1}\abs a^{2n+1}u^{2n+3}(2n+1)!!\,(2n+3)!!$ such that
+\[
+ M_{2n+1}(q)=\sum_{e=0}^{2n+2}b_e\cos\frac{\pi eq}N\qquad\text{for every }q\in\Zmod{2N}.
+\]
+
+\texttt{parseval}. $\sum_{q\in\Zmod{2N}}M_0(q)=2\sum_r\norm{U_r\Omega}^2$, hence
+$\frac1{2N}\sum_qM_0(q)\le2u^2$. No word invariance is needed.
+\end{statement}
+
+\begin{proof}
+Let $\omega=\rou{2N}$, $S=a\sum_rU_r$, so $G=S-\lambda\one$ (\dref{fine-chain-excitation}), and
+$X^{(m)}_r=\ad_S^m(U_r)$ for $m\in\NN$, $r\in\Zmod{2N}$. Recall that $\cdist rs$ is the least
+$\abs j$ over integers $j$ in the class $r-s$. So it is symmetric, satisfies the triangle inequality, and at most $2m+1$ sites $v$
+have $\cdist vr\le m$. Note $u\ge\norm{U_0}\ge0$.
+
+\step{1}{1} For all $m\in\NN$ and $r\in\Zmod{2N}$: (i) $\comm{U_v}{X^{(m)}_r}=0$ for every $v$ with
+$\cdist vr>m+1$, (ii) $X^{(m+1)}_r=a\sum_{v:\,\cdist vr\le m+1}\comm{U_v}{X^{(m)}_r}$, and (iii)
+$\norm{X^{(m)}_r}\le2^m\abs a^mu^{m+1}(2m+1)!!$.
+
+\step{2}{1} For each $m$, (i) for $m$ implies (ii) for $m$.
+\pf $X^{(m+1)}_r=\comm S{X^{(m)}_r}=a\sum_v\comm{U_v}{X^{(m)}_r}$, and the terms with $\cdist vr>m+1$ are
+$0$.
+
+\step{2}{2} (i) holds for all $m$.
+\pf Induction on $m$. For $m=0$ this is \dref{commutator-range}, as the range is at most $1$
+(\dref{fine-chain}). Let it hold for $m$, and let $\cdist wr>m+2$. If $\cdist vr\le m+1$, then
+$\cdist wv>1$, so $U_w$ commutes with $U_v$. It commutes with $X^{(m)}_r$ by the induction hypothesis. By
+$\langle2\rangle1$ it commutes with $X^{(m+1)}_r$.
+
+\step{2}{3} (iii) holds for all $m$.
+\pf Induction on $m$. For $m=0$ it is $\norm{U_r}\le u$. By $\langle2\rangle1$ and $\langle2\rangle2$,
+$X^{(m+1)}_r$ is $a$ times a sum of at most $2m+3$ commutators, each of norm at most
+$2u\norm{X^{(m)}_r}$. So $\norm{X^{(m+1)}_r}\le2\abs au(2m+3)\norm{X^{(m)}_r}$, and
+$(2m+3)(2m+1)!!=(2m+3)!!$.
+
+\qedstep{2} \pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{2} Let $s\in\Zmod{2N}$, $m\in\NN$, and let $T\in\BH H$ commute with $U_v$ for every $v$ with
+$\cdist vs\le m$. Then $T$ commutes with $X^{(m)}_s$.
+\pf Induction on $m$. For $m=0$, $X^{(0)}_s=U_s$. Let it hold for $m$ and let $T$ commute with $U_v$ for
+$\cdist vs\le m+1$. By the induction hypothesis $T$ commutes with $X^{(m)}_s$. So it commutes with every
+summand in $\langle1\rangle1$(ii).
+
+\step{1}{3} For $n\in\NN$ and $r,s\in\Zmod{2N}$ with $\cdist rs>2n+2$,
+$\comm{X^{(n)}_r}{X^{(n+1)}_s}=0$.
+\pf If $\cdist vs\le n+1$, then $\cdist vr>n+1$, so $X^{(n)}_r$ commutes with $U_v$ by
+$\langle1\rangle1$(i). Apply $\langle1\rangle2$ with $T=X^{(n)}_r$ and $m=n+1$.
+
+\step{1}{4} For every $m\in\NN$ there is $c_m\colon(\Zmod{2N})^{m+1}\to\RR$ with
+$X^{(m)}_r=\sum_wc_m(w)\,U_{w_0+r}U_{w_1+r}\cdots U_{w_m+r}$ for every $r\in\Zmod{2N}$.
+\pf Induction on $m$. For $m=0$ take $c_0(w)=1$ if $w_0=0$ and $0$ otherwise. Given $c_m$, use
+$S=a\sum_vU_{v+r}$ in $X^{(m+1)}_r=SX^{(m)}_r-X^{(m)}_rS$. This gives the claim with
+$c_{m+1}(w_0,\dots,w_{m+1})=a\,c_m(w_1,\dots,w_{m+1})-a\,c_m(w_0,\dots,w_m)$.
+
+From here to $\langle1\rangle8$ let $n\in\NN$, let $\Omega$ be invariant on words of length at most
+$2n+3$, and put $g(d)=(-1)^n\ip\Omega{\comm{X^{(n)}_0}{X^{(n+1)}_d}\Omega}$ for $d\in\Zmod{2N}$.
+
+\step{1}{5} $(-1)^n\ip\Omega{\comm{X^{(n)}_r}{X^{(n+1)}_s}\Omega}=g(s-r)$ for all $r,s\in\Zmod{2N}$.
+\pf By $\langle1\rangle4$, $X^{(n)}_rX^{(n+1)}_s$ is the sum over $w,w'$ of $c_n(w)c_{n+1}(w')$ times the word
+with sites $w_0+r,\dots,w_n+r,w'_0+s,\dots,w'_{n+1}+s$, which has length $2n+3$. By
+\dref{word-invariance} its expectation in $\Omega$ is the same at $(r,s)$ and $(r+1,s+1)$. The same
+holds for $X^{(n+1)}_sX^{(n)}_r$, whose words have the same length. Iterate from $(0,s-r)$ to $(r,s)$.
+
+\step{1}{6} $2N\,M_{2n+1}(q)
+=(-1)^n\sum_{r,s\in\Zmod{2N}}\omega^{q(s-r)}\ip\Omega{\comm{X^{(n)}_r}{X^{(n+1)}_s}\Omega}$ for every
+$q\in\Zmod{2N}$.
+
+\step{3}{1} Let $Y=\ad_S^n(D_q)$. Then $Y=\sum_r\omega^{qr}X^{(n)}_r$,
+$\adj Y=(-1)^n\sum_r\omega^{-qr}X^{(n)}_r=(-1)^n\ad_S^n(\adj{D_q})$ and
+$\comm GY=\sum_s\omega^{qs}X^{(n+1)}_s$.
+\pf $\ad_S$ is linear, $D_q=\sum_r\omega^{qr}U_r$ (\dref{fine-chain-fourier}) and
+$\adj{D_q}=\sum_r\omega^{-qr}U_r$. Since $S$ is self-adjoint, $\adj{\comm SX}=-\comm S{\adj X}$ for
+$X\in\BH H$, so $\adj{(X^{(n)}_r)}=(-1)^nX^{(n)}_r$ by induction on $n$. Finally $\comm G\cdot=\ad_S$, because $G-S$
+is a multiple of $\one$.
+
+\step{3}{2} $G^nD_q\Omega=Y\Omega$ and $G^n\adj{D_q}\Omega=(-1)^n\adj Y\Omega$.
+\pf By \dref{fine-chain}, $G\Omega=0$, so $GX\Omega=\comm GX\Omega=\ad_S(X)\Omega$ for $X\in\BH H$.
+Iterate this $n$ times, starting from $X=D_q$ and $X=\adj{D_q}$, and use $\langle3\rangle1$.
+
+\qedstep{3} \pf By \dref{fine-chain-moment}, $\adj G=G$ and $\langle3\rangle2$,
+$2N\,M_{2n+1}(q)=\ip{Y\Omega}{GY\Omega}+\ip{\adj Y\Omega}{G\adj Y\Omega}
+=\ip\Omega{(\adj YGY+YG\adj Y)\Omega}$. As $G\Omega=0$ and $\adj G=G$, the expectations of $\adj YYG$ and
+$GY\adj Y$ vanish, so this is $\ip\Omega{\comm{\adj Y}{\comm GY}\Omega}$. Insert $\langle3\rangle1$.
+
+\step{1}{7} $M_{2n+1}(q)=\sum_{d\in\Zmod{2N}}\omega^{qd}g(d)$ for every $q\in\Zmod{2N}$, with $g(d)=0$ if
+$\cdist d0>2n+2$, and $\abs{g(d)}\le B$ for every $d$, where
+$B=4^{n+1}\abs a^{2n+1}u^{2n+3}(2n+1)!!\,(2n+3)!!$.
+\pf Insert $\langle1\rangle5$ in $\langle1\rangle6$. Each $d$ equals $s-r$ for exactly $2N$ pairs $(r,s)$.
+The vanishing is $\langle1\rangle3$. By $\langle1\rangle1$(iii) and $\norm\Omega=1$,
+$\abs{g(d)}\le2\norm{X^{(n)}_0}\norm{X^{(n+1)}_d}
+\le2\cdot2^n\abs a^nu^{n+1}(2n+1)!!\cdot2^{n+1}\abs a^{n+1}u^{n+2}(2n+3)!!=B$.
+
+\step{1}{8} \texttt{trig} holds with $b_e=\sum_{d\in\Zmod{2N},\,\cdist d0=e}\RePart g(d)$ for
+$0\le e\le2n+2$.
+\pf Let $q\in\Zmod{2N}$. Since $\adj{D_q}=D_{-q}$, \dref{fine-chain-moment} gives
+$M_{2n+1}(-q)=M_{2n+1}(q)$, and this number is real. By $\langle1\rangle7$ it is the real part of
+$\frac12(M_{2n+1}(q)+M_{2n+1}(-q))=\sum_dg(d)\cos\frac{\pi qd}N$, where the cosine depends only on the
+classes of $q$ and $d$. So $M_{2n+1}(q)=\sum_d\RePart g(d)\cos\frac{\pi qd}N$. If $\cdist d0=e$, then
+$d$ is the class of $e$ or $-e$, and the cosine is $\cos\frac{\pi eq}N$. By $\langle1\rangle7$ the classes with
+$\cdist d0>2n+2$ contribute $0$. Group the others by $e=\cdist d0$. For each $e$ at most two classes
+occur, so $\abs{b_e}\le2B$. If none occurs, $b_e=0$.
+
+\step{1}{9} \texttt{parseval} holds.
+\pf By \dref{fine-chain-moment} and $\adj{D_q}=D_{-q}$,
+$M_0(q)=\frac1{2N}(\norm{D_q\Omega}^2+\norm{D_{-q}\Omega}^2)$. Since
+$\sum_q\omega^{q(s-r)}$ is $2N$ if $r=s$ and $0$ otherwise,
+$\sum_q\norm{D_q\Omega}^2=\sum_{r,s}\sum_q\omega^{q(s-r)}\ip{U_r\Omega}{U_s\Omega}
+=2N\sum_r\norm{U_r\Omega}^2$. Replacing $q$ by $-q$ gives the same for $D_{-q}$. This is the first claim.
+For the second, $\norm{U_r\Omega}\le u$ and there are $2N$ sites.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle8$ and $\langle1\rangle9$.
+\end{proof}
+\begin{remark} $G\ge0$ is not used, only $\adj G=G$ and $G\Omega=0$. Even moments have no such form, since
+$\ip\Omega{\adj YY\Omega}$ is not a sum of expectations of local commutators.
+\end{remark}

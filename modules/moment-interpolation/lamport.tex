@@ -1,0 +1,57 @@
+\modulehead{moment-interpolation}{Moments of a positive operator are log-convex}
+\begin{statement}
+\texttt{sequence}. Let $m_0,m_1,\dots$ be nonnegative real numbers with $m_{l+1}^2\le m_lm_{l+2}$ for
+all $l\in\NN$. Then $m_j^{k-i}\le m_i^{k-j}m_k^{j-i}$ for all $i\le j\le k$ in $\NN$, with $0^0=1$.
+
+\texttt{operator}. Let $G\ge0$ be a bounded operator on a complex Hilbert space $H$,
+$x_1,\dots,x_n\in H$ with $n\in\NN$, and $m_l=\sum_{i=1}^n\ip{x_i}{G^lx_i}$ for $l\in\NN$. Then $m_l$ is
+real, $m_l\ge0$ and $m_{l+1}^2\le m_lm_{l+2}$ for all $l\in\NN$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} \texttt{sequence} holds.
+\pf Let $(m_l)$ be as in \texttt{sequence} and $i\le j\le k$.
+
+\step{2}{1} If $i=j$ or $j=k$, then $m_j^{k-i}=m_i^{k-j}m_k^{j-i}$.
+\pf If $i=j$, the right side is $m_i^{k-i}m_k^0=m_j^{k-i}$. If $j=k$, it is $m_i^0m_k^{k-i}=m_j^{k-i}$.
+
+\step{2}{2} If $j\ge1$ and $m_j>0$, then $m_l>0$ for every $l\in\NN$.
+\pf Suppose $m_l=0$ for some $l$. (a) If $m_p=0$, then $m_{p+1}^2\le m_pm_{p+2}=0$, so $m_{p+1}=0$. By
+induction $m_p=0$ for all $p\ge l$. (b) If $p\ge2$ and $m_p=0$, then $m_{p-1}^2\le m_{p-2}m_p=0$, so
+$m_{p-1}=0$. By downward induction $m_p=0$ for all $1\le p\le l$. Since $j\ge1$, (a) or (b) gives
+$m_j=0$, a contradiction. As the $m_l$ are nonnegative, they are positive.
+
+\step{2}{3} If $i<j<k$ and $m_j>0$, then $m_j^{k-i}\le m_i^{k-j}m_k^{j-i}$.
+\pf By $\langle2\rangle2$, $r_l=m_{l+1}/m_l>0$ is defined for every $l$. The hypothesis divided by
+$m_lm_{l+1}$ is $r_l\le r_{l+1}$, so $(r_l)$ is nondecreasing. Hence
+$m_j/m_i=\prod_{l=i}^{j-1}r_l\le r_j^{j-i}$ and $m_k/m_j=\prod_{l=j}^{k-1}r_l\ge r_j^{k-j}$. Taking the
+powers $k-j$ and $j-i$ gives $(m_j/m_i)^{k-j}\le r_j^{(j-i)(k-j)}\le(m_k/m_j)^{j-i}$. Multiply by
+$m_i^{k-j}m_j^{j-i}>0$.
+
+\qedstep{2} \pf The cases $i=j$ and $j=k$ are $\langle2\rangle1$. Let $i<j<k$. If $m_j>0$, use
+$\langle2\rangle3$. If $m_j=0$, the left side is $0$ because $k-i>0$, and the right side is nonnegative.
+
+\step{1}{2} \texttt{operator} holds.
+\pf Let $G$, $x_i$ and $m_l$ be as in \texttt{operator}.
+
+\step{2}{1} For every $y\in H$ and $l\in\NN$, $\ip{y}{G^ly}$ is real and nonnegative. In particular
+$m_l$ is real and $m_l\ge0$.
+\pf By \dref{loewner-order}, $\adj G=G$ and $\RePart\ip{z}{Gz}\ge0$ for all $z\in H$. As $\adj G=G$,
+$\ip{z}{Gz}$ equals its complex conjugate $\ip{Gz}{z}$, so it is real and nonnegative. If $l=2p$, then $\ip{y}{G^ly}=\norm{G^py}^2$. If $l=2p+1$, then
+$\ip{y}{G^ly}=\ip{z}{Gz}$ with $z=G^py$. Sum over $y=x_1,\dots,x_n$.
+
+\step{2}{2} $s^2m_l+2s\,m_{l+1}+m_{l+2}\ge0$ for all $s\in\RR$ and $l\in\NN$.
+\pf Let $y_i=sx_i+Gx_i$. As $G$ is self-adjoint and $s$ is real,
+$\ip{y_i}{G^ly_i}=\ip{x_i}{(s\one+G)G^l(s\one+G)x_i}
+=s^2\ip{x_i}{G^lx_i}+2s\ip{x_i}{G^{l+1}x_i}+\ip{x_i}{G^{l+2}x_i}$. The left side is nonnegative by
+$\langle2\rangle1$. Sum over $i$.
+
+\qedstep{2} \pf Nonnegativity is $\langle2\rangle1$. If $m_l>0$, put $s=-m_{l+1}/m_l$ in
+$\langle2\rangle2$ and multiply by $m_l$. This gives $m_lm_{l+2}-m_{l+1}^2\ge0$. If $m_l=0$, then
+$2s\,m_{l+1}+m_{l+2}\ge0$ for all real $s$, which forces $m_{l+1}=0$, and the claim is $0\le0$.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle1$ and $\langle1\rangle2$.
+\end{proof}
+\begin{remark} For $i<k$ and $\theta=(k-j)/(k-i)$ the first output is the $(k-i)$-th power of
+$m_j\le m_i^\theta m_k^{1-\theta}$, the form used in the source.
+\end{remark}

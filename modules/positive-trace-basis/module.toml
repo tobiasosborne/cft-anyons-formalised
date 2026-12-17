@@ -1,0 +1,47 @@
+id = "positive-trace-basis"
+title = "The trace of a positive operator in an orthonormal basis"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.PositiveTraceBasis"
+prover = ""
+reviewer = ""
+notes = '''Helper for L60, since Mathlib v4.36 has no trace class. Proof: Σ_F ⟨e, Xe⟩ = Σ_F ‖X^{1/2}e‖² = Σ_F Σ_n |⟨X^{1/2}b_n, e⟩|², then Tonelli and Bessel.
+`few_large` is the counting bound that replaces compactness of X.'''
+
+[[input]]
+kind = "definition"
+ref = "positive-trace"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "rpow"
+ref = "mathlib-cfc-rpow"
+
+[[output]]
+name = "basis"
+type = '''(X : H →L[ℂ] H) (hX : 0 ≤ X) (b : HilbertBasis κ ℂ H) : positiveTrace X = ∑' n, ENNReal.ofReal (⟪b n, X (b n)⟫_ℂ).re'''
+statement = '''Let $X\ge0$ in $\BH{H}$ and let $(b_n)$ be an orthonormal basis of the Hilbert space $H$. Then $\ptr{X}=\sum_n\ip{b_n}{Xb_n}$ in $[0,\infty]$.'''
+lean = "CftAnyons.positiveTrace_eq_tsum"
+
+[[output]]
+name = "few_large"
+type = '''(X) (hX : 0 ≤ X) (V : Submodule ℂ H) (r : ℝ) (hr : 0 < r) (hV : ∀ x ∈ V, r * ‖x‖ ^ 2 ≤ (⟪x, X x⟫_ℂ).re) (hT : positiveTrace X ≠ ⊤) : FiniteDimensional ℂ V ∧ r * Module.finrank ℂ V ≤ (positiveTrace X).toReal'''
+statement = '''If $X\ge0$, $\ptr{X}<\infty$, $r>0$ and a subspace $V\subset H$ has $\ip{x}{Xx}\ge r\norm{x}^2$ for all $x\in V$, then $V$ is finite-dimensional and $r\dimn{V}\le\ptr{X}$.'''
+lean = "CftAnyons.finrank_le_of_positiveTrace"

@@ -14,6 +14,11 @@ modules marked `accepted` have a reviewed proof, and only modules marked `verifi
 - `db/`, the notation, definitions and external results that every proof must use
 - [Lean architecture](lean/ARCHITECTURE.md)
 
+## Progress dashboard
+
+Start it with `systemd-run --user --unit=cftaf-dashboard --working-directory="$PWD" python3 -B scripts/dashboard.py`, then open <http://127.0.0.1:8377>.
+Stop it with `systemctl --user stop cftaf-dashboard`. It only reads, and `--host` and `--port` change the address.
+
 ## Check
 
 ```
@@ -24,3 +29,7 @@ cd lean && scripts/setup-worktree.sh && scripts/check.sh
 
 The Lean scripts assume this machine's shared Mathlib `v4.36.0`. Elsewhere, run `lake exe cache get` and
 `lake build` in `lean/`.
+
+## Licence
+
+[AGPL 3.0](LICENSE), as for cft-anyons. Mathlib, which this project depends on, is under Apache 2.0.
