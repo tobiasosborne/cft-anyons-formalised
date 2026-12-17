@@ -1,11 +1,12 @@
 \modulehead{int-newton}{A function on the integers with vanishing n-th difference is a polynomial of degree below n}
 \begin{statement}
-For $x\in\ZZ$ and $j\in\NN$ let $\binom xj=x(x-1)\cdots(x-j+1)/j!\in\ZZ$, with $\binom x0=1$.
+For $x\in\ZZ$ and $j\in\NN$, $\ibinom{x}{j}=x(x-1)\cdots(x-j+1)/j!$, with $\ibinom{x}{0}=1$. This is an integer,
+for $x=-u<0$ because the numerator is $(-1)^ju(u+1)\cdots(u+j-1)=(-1)^jj!\ibinom{u+j-1}{j}$.
 Integers act on an additive commutative group by multiples.
 
 \textbf{newton.} Let $M$ be an additive commutative group, $n\in\NN$ and $f\colon\ZZ\to M$ with
 $(\fdiff^nf)(m)=0$ for all $m\in\ZZ$ (\dref{forward-difference}). Then for all $m_0,m\in\ZZ$,
-\[f(m)=\sum_{j=0}^{n-1}\binom{m-m_0}{j}\,(\fdiff^jf)(m_0).\]
+\[f(m)=\sum_{j=0}^{n-1}\ibinom{m-m_0}{j}\,(\fdiff^jf)(m_0).\]
 For $n=0$ the hypothesis says $f=0$ and the sum is empty.
 
 \textbf{iff\_poly.} Let $K$ be a field of characteristic $0$, $M$ a $K$-vector space, $n\in\NN$ and
@@ -30,12 +31,12 @@ $m\in\ZZ$. Then $g(m)=g(m')$ for all $m,m'\in\ZZ$.
 \pf The hypothesis says $g(m+1)=g(m)$ for all $m\in\ZZ$. By induction on $i\in\NN$, $g(m'+i)=g(m')$.
 Taking $m'-i$ in place of $m'$ gives $g(m'-i)=g(m')$. Every $m\in\ZZ$ is $m'+i$ or $m'-i$ with $i\in\NN$.
 
-\step{1}{3} For all $x\in\ZZ$ and $j\in\NN$, $\binom{x+1}{j+1}-\binom{x}{j+1}=\binom xj$.
-Moreover $\binom x0=1$, and $\binom0j=0$ for $j\ge1$.
-\pf Let $P=x(x-1)\cdots(x-j+1)$, a product of $j$ factors, so $P=j!\binom xj$, and $P=1$ if $j=0$. Then
-$(j+1)!\binom{x+1}{j+1}=(x+1)P$ and $(j+1)!\binom x{j+1}=P(x-j)$. The difference is
-$P\big((x+1)-(x-j)\big)=(j+1)P=(j+1)!\binom xj$. Cancel $(j+1)!\neq0$ in $\ZZ$. The empty product gives
-$\binom x0=1$. For $j\ge1$ the product defining $\binom0j$ contains the factor $0$.
+\step{1}{3} For all $x\in\ZZ$ and $j\in\NN$, $\ibinom{x+1}{j+1}-\ibinom{x}{j+1}=\ibinom{x}{j}$.
+Moreover $\ibinom{x}{0}=1$, and $\ibinom{0}{j}=0$ for $j\ge1$.
+\pf Let $P=x(x-1)\cdots(x-j+1)$, a product of $j$ factors, so $P=j!\ibinom{x}{j}$, and $P=1$ if $j=0$. Then
+$(j+1)!\ibinom{x+1}{j+1}=(x+1)P$ and $(j+1)!\ibinom{x}{j+1}=P(x-j)$. The difference is
+$P\big((x+1)-(x-j)\big)=(j+1)P=(j+1)!\ibinom{x}{j}$. Cancel $(j+1)!\neq0$ in $\ZZ$. The empty product gives
+$\ibinom{x}{0}=1$. For $j\ge1$ the product defining $\ibinom{0}{j}$ contains the factor $0$.
 
 \step{1}{4} Output \mref{int-newton.newton}.
 \pf For $n\in\NN$ let $P(n)$ be the statement: for every additive commutative group $M$ and every
@@ -46,19 +47,19 @@ $m_0,m\in\ZZ$. We prove $P(n)$ for all $n$ by induction.
 \pf $\fdiff^0f=f$, so $f(m)=0$, and the sum over $0\le j\le-1$ is empty.
 
 \step{2}{2} Let $n\in\NN$ with $P(n)$, let $f\colon\ZZ\to M$ with $\fdiff^{n+1}f=0$ on $\ZZ$, let $m_0\in\ZZ$,
-and let $g\colon\ZZ\to M$, $g(m)=\sum_{j=0}^{n}\binom{m-m_0}j(\fdiff^jf)(m_0)$. Then
+and let $g\colon\ZZ\to M$, $g(m)=\sum_{j=0}^{n}\ibinom{m-m_0}{j}(\fdiff^jf)(m_0)$. Then
 $(\fdiff g)(m)=(\fdiff f)(m)$ for all $m\in\ZZ$.
 \pf By definition of $\fdiff$,
-$(\fdiff g)(m)=\sum_{j=0}^{n}\Big(\binom{m-m_0+1}j-\binom{m-m_0}j\Big)(\fdiff^jf)(m_0)$.
+$(\fdiff g)(m)=\sum_{j=0}^{n}\Big(\ibinom{m-m_0+1}{j}-\ibinom{m-m_0}{j}\Big)(\fdiff^jf)(m_0)$.
 The term $j=0$ is $(1-1)f(m_0)=0$ by $\langle1\rangle3$. For $j=i+1$ with $0\le i<n$ the bracket is
-$\binom{m-m_0}i$ by $\langle1\rangle3$ with $x=m-m_0$. Hence
-$(\fdiff g)(m)=\sum_{i=0}^{n-1}\binom{m-m_0}i(\fdiff^{i+1}f)(m_0)
-=\sum_{i=0}^{n-1}\binom{m-m_0}i\big(\fdiff^i(\fdiff f)\big)(m_0)$ by $\langle1\rangle1$.
+$\ibinom{m-m_0}{i}$ by $\langle1\rangle3$ with $x=m-m_0$. Hence
+$(\fdiff g)(m)=\sum_{i=0}^{n-1}\ibinom{m-m_0}{i}(\fdiff^{i+1}f)(m_0)
+=\sum_{i=0}^{n-1}\ibinom{m-m_0}{i}\big(\fdiff^i(\fdiff f)\big)(m_0)$ by $\langle1\rangle1$.
 Also $\fdiff^n(\fdiff f)=\fdiff^{n+1}f=0$ by $\langle1\rangle1$. So $P(n)$ applied to $\fdiff f$ says that
 the last sum is $(\fdiff f)(m)$.
 
 \step{2}{3} In the situation of $\langle2\rangle2$, $g(m_0)=f(m_0)$.
-\pf By $\langle1\rangle3$, $\binom00=1$ and $\binom0j=0$ for $1\le j\le n$. So
+\pf By $\langle1\rangle3$, $\ibinom{0}{0}=1$ and $\ibinom{0}{j}=0$ for $1\le j\le n$. So
 $g(m_0)=(\fdiff^0f)(m_0)=f(m_0)$.
 
 \qedstep{2}
@@ -82,16 +83,16 @@ exponent $p<n$, $\fdiff^nq_p=0$. By $\langle1\rangle5$ and induction on the numb
 sum is the zero function, and $\fdiff^n0=0$), $\fdiff^nf=\sum_{p<n}\psi_p\circ\fdiff^nq_p=0$.
 
 \step{1}{7} Let $K$ be a field of characteristic $0$. For each $j\in\NN$ there are
-$c_{j,0},\dots,c_{j,j}\in K$ such that for all $m\in\ZZ$ the image of $\binom mj$ in $K$ equals
+$c_{j,0},\dots,c_{j,j}\in K$ such that for all $m\in\ZZ$ the image of $\ibinom{m}{j}$ in $K$ equals
 $\sum_{p=0}^jc_{j,p}m^p$.
 \pf $j!\ne0$ in $K$. Let $P_j=\frac1{j!}\prod_{i<j}(X-i)\in K[X]$, of degree $j$, and let $c_{j,p}$ be its
 coefficients. For $m\in\ZZ$, $P_j(m)$ is $\frac1{j!}$ times the image of
-$\prod_{i<j}(m-i)=j!\binom mj$, hence the image of $\binom mj$. For $j=0$ this says $1=c_{0,0}$.
+$\prod_{i<j}(m-i)=j!\ibinom{m}{j}$, hence the image of $\ibinom{m}{j}$. For $j=0$ this says $1=c_{0,0}$.
 
 \step{1}{8} Output \mref{int-newton.iff_poly}, direction from left to right.
 \pf Let $\fdiff^nf=0$ on $\ZZ$. With $c_{j,p}$ from $\langle1\rangle7$ let
 $a_p=\sum_{j=p}^{n-1}c_{j,p}(\fdiff^jf)(0)\in M$ for $p<n$. Let $m\in\ZZ$. By $\langle1\rangle4$ with $m_0=0$,
-$f(m)=\sum_{j<n}\binom mj(\fdiff^jf)(0)$, where the integer $\binom mj$ acts as its image in $K$. By
+$f(m)=\sum_{j<n}\ibinom{m}{j}(\fdiff^jf)(0)$, where the integer $\ibinom{m}{j}$ acts as its image in $K$. By
 $\langle1\rangle7$, $f(m)=\sum_{j<n}\sum_{p\le j}c_{j,p}m^p(\fdiff^jf)(0)=\sum_{p<n}m^pa_p$. For $n=0$ both
 sides are $0$.
 
@@ -102,12 +103,12 @@ sides are $0$.
 \pf $d_0=f(-1)=0$. $d_1=f(0)-f(-1)=0$. By $\langle1\rangle1$,
 $d_2=(\fdiff f)(0)-(\fdiff f)(-1)=\big(f(1)-f(0)\big)-\big(f(0)-f(-1)\big)=0$.
 
-\step{2}{2} For all $m\in\ZZ$, $f(m)=\binom{m+1}3d_3$.
-\pf By $\langle1\rangle4$ with $n=4$ and $m_0=-1$, $f(m)=\sum_{j=0}^3\binom{m+1}jd_j$, and
+\step{2}{2} For all $m\in\ZZ$, $f(m)=\ibinom{m+1}{3}d_3$.
+\pf By $\langle1\rangle4$ with $n=4$ and $m_0=-1$, $f(m)=\sum_{j=0}^3\ibinom{m+1}{j}d_j$, and
 $\langle2\rangle1$ removes the terms $j\le2$.
 
 \qedstep{2}
-\pf $6\binom{m+1}3=3!\binom{m+1}3=(m+1)m(m-1)=m^3-m$. Multiply $\langle2\rangle2$ by $6$.
+\pf $6\ibinom{m+1}{3}=3!\ibinom{m+1}{3}=(m+1)m(m-1)=m^3-m$. Multiply $\langle2\rangle2$ by $6$.
 
 \step{1}{10} Output \mref{int-newton.cubic_roots}(b).
 \pf Let $r\notin\{-1,0,1\}$ with $f(r)=0$. By $\langle1\rangle9$, $(r^3-r)d_3=6f(r)=0$. Here
@@ -123,7 +124,7 @@ The proof does not use Mathlib's Newton formula for natural steps. The extension
 $\langle1\rangle2$, which moves in both directions. Torsion-freeness is used only in (b). Mathlib names:
 the binomial coefficient is \texttt{Ring.choose}. $\langle1\rangle3$ is \texttt{Ring.choose\_succ\_succ},
 \texttt{Ring.choose\_zero\_right} and \texttt{Ring.choose\_zero\_succ}. The identity
-$j!\binom xj=\prod_{i<j}(x-i)$ used in $\langle1\rangle3$ and $\langle1\rangle7$ is
+$j!\ibinom{x}{j}=\prod_{i<j}(x-i)$ used in $\langle1\rangle3$ and $\langle1\rangle7$ is
 \texttt{Ring.descPochhammer\_eq\_factorial\_smul\_choose}. $\langle1\rangle5$ for sums is
 \texttt{fwdDiff\_iter\_add} and \texttt{fwdDiff\_iter\_finsetSum}.
 \end{remark}

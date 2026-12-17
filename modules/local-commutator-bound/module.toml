@@ -2,13 +2,14 @@ id = "local-commutator-bound"
 title = "Phase-weighted commutator sums of a finite-range density are small"
 kind = "lemma"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "77c73f97595ed876d587f14541928c6f72e8921dd42ef6f3c29f93280d5c02bc"
 rows = ["R1"]
 source_files = ["research/virasoro.md", "research/reviews/virasoro.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.LocalCommutatorBound"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''The finite lattice part of R1, Step 2 of virasoro.md §3, used again in Step 4 (p = 3) and in R1′.
 Stated in any complex normed algebra and for any pair of families of commutator range R, not only
 self-adjoint densities on a Hilbert space: the proof uses only the norm bound, the vanishing of far
@@ -44,7 +45,7 @@ lean = "CftAnyons.norm_sum_commutator_phase_le"
 [[output]]
 name = "fdiff_geometric"
 type = '''{G ι : Type*} [AddCommGroup G] [Module ℂ G] [Fintype ι] (z : ι → ℂ) (hz : ∀ x, z x ≠ 0) (c : ι → G) (p : ℕ) (m : ℤ) :
-  (Δ_[1]^[p] (fun m : ℤ ↦ ∑ x, (z x ^ m) • c x)) m = ∑ x, (z x ^ m * (z x - 1) ^ p) • c x'''
+  ((Δ_[1])^[p] (fun m : ℤ ↦ ∑ x, (z x ^ m) • c x)) m = ∑ x, (z x ^ m * (z x - 1) ^ p) • c x'''
 statement = '''Let $G$ be a complex vector space, $z_x\in\CC\setminus\{0\}$ and $c_x\in G$ for $x$ in a finite set. Then for $p\in\NN$ and $m\in\ZZ$, $\fdiff^p_m\sum_xz_x^mc_x=\sum_xz_x^m(z_x-1)^pc_x$.'''
 lean = "CftAnyons.fwdDiff_iter_sum_zpow_smul"
 
@@ -52,6 +53,6 @@ lean = "CftAnyons.fwdDiff_iter_sum_zpow_smul"
 name = "mode_bracket"
 type = '''{𝔄 : Type*} [Ring 𝔄] [Algebra ℂ 𝔄] {N : ℕ} [NeZero N] (ℓ ℓ' : ZMod N → 𝔄) (s s' : ℤ) (a a' : ℝ) (m n : ℤ) :
   ⁅latticeMode ℓ s a m, latticeMode ℓ' s' a' n⁆
-    = ∑ j, ∑ l, ZMod.stdAddChar ((s * m : ℤ) * j + (s' * n : ℤ) * l) • ⁅ℓ j, ℓ' l⁆'''
-statement = '''For lattice modes $L_m$ of $(\ell,s,a)$ and $L'_n$ of $(\ell',s',a')$ (\dref{lattice-mode}) in a unital complex algebra, $\comm{L_m}{L'_n}=\sum_{j,l\in\Zmod{N}}\rou{N}^{smj+s'nl}\comm{\ell_j}{\ell'_l}$ for all $m,n\in\ZZ$.'''
+    = ∑ j, ∑ l, ZMod.stdAddChar (((s * m : ℤ) : ZMod N) * j + ((s' * n : ℤ) : ZMod N) * l) • ⁅ℓ j, ℓ' l⁆'''
+statement = '''In a unital complex algebra let $L_m$ and $L'_n$ be given by the lattice mode formula (\dref{lattice-mode}) for $(\ell,s,a)$ and $(\ell',s',a')$, with any $s,s'\in\ZZ$. Then $\comm{L_m}{L'_n}=\sum_{j,l\in\Zmod{N}}\rou{N}^{smj+s'nl}\comm{\ell_j}{\ell'_l}$ for all $m,n\in\ZZ$.'''
 lean = "CftAnyons.latticeMode_lie"
