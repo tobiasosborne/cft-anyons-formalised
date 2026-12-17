@@ -13,6 +13,7 @@ import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.SpectralSubspace
@@ -48,3 +49,5 @@ import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandedFactorisation
+import CftAnyons.Results.Modes.PlaneWaves
+import CftAnyons.Results.Modes.ShiftWedge
