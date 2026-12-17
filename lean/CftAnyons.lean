@@ -6,3 +6,4 @@ import CftAnyons.Defs.TraceNorm
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.ExpPerturbation
+import CftAnyons.Results.Carrier.EffectiveHeat
