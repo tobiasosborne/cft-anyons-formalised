@@ -1,0 +1,93 @@
+\modulehead{filter-current}{R17$'$: the time derivative of a filtered mode is a local current mode, exactly}
+\begin{statement}
+\texttt{current}. Let $N\ge3$, $(U_r)_{r\in\Zmod{2N}}$ a family in a complex algebra
+with commutator range at most $1$, $a\in\RR$, $\kappa\in\CC$, and $W=\sum_lw_lt^l$ a real
+Laurent polynomial with $(1+t)Q=tW$ for a Laurent polynomial $Q=\sum_lq_lt^l$. Let $h$ be the
+filtered density of $(U,a,W)$, $S=a\sum_rU_r$, $H=\kappa S$, $k\in\ZZ$, $z=\rou{N}^k$ and
+$E_k=\kappa\sum_{j\in\Zmod{N}}z^jh_j$. With $C_s=\ii\comm{U_s}{U_{s+1}}$ and
+$P_k=\kappa a^2\sum_{j\in\Zmod{N}}z^j\sum_lq_lC_{2j+l}$,
+\[
+ \comm{H}{E_k}=-\ii\kappa(z-1)P_k\qquad\text{for every }k\in\ZZ .
+\]
+
+\texttt{current\_flux}. Assume in addition $U_s^2=dU_s$ and $U_sU_{s\pm1}U_s=U_s$ for all $s$
+and some $d\in\CC$, and put $B_s=2U_s+\comm{U_{s+1}}{\comm{U_{s-1}}{U_s}}$. Then
+$\comm{\sum_rU_r}{C_s}=\ii(B_{s+1}-B_s)$ for every $s\in\Zmod{2N}$. If moreover $(1+t)R=Q$ for
+a Laurent polynomial $R=\sum_lr_lt^l$, then for every $k\in\ZZ$
+\[
+ \comm{H}{P_k}=\ii\kappa(\conj{z}-1)R_k,\qquad
+ R_k=\kappa a^3\sum_{j\in\Zmod{N}}z^j\sum_lr_lB_{2j+l}.
+\]
+\end{statement}
+
+\begin{proof}
+Let $T=\sum_{r\in\Zmod{2N}}U_r$, so $H=\kappa aT$. All sums over $l$ are finite sums over
+$l\in\ZZ$. Since $z^N=1$, $z^j$ depends only on the class of $j$ in $\Zmod{N}$.
+
+\step{1}{1} $\comm{T}{U_s}=\ii(C_s-C_{s-1})$ for every $s\in\Zmod{2N}$.
+\pf By \dref{commutator-range}, $\comm{U_r}{U_s}=0$ unless $\cdist{r}{s}\le1$, that is
+$r\in\{s-1,s,s+1\}$. These sites are distinct because $2N\ge6$, and $r=s$ contributes $0$.
+By the formula for $C$, $\comm{U_{s+1}}{U_s}=\ii C_s$ and
+$\comm{U_{s-1}}{U_s}=-\ii C_{s-1}$.
+
+\step{1}{2} For every family $(X_s)_{s\in\Zmod{2N}}$ in the algebra and all finitely supported real
+$(x_l)_{l\in\ZZ}$, the sum $Y(X,x)=\sum_{j\in\Zmod{N}}z^j\sum_lx_lX_{2j+l}$ satisfies
+$\sum_jz^j\sum_lx_lX_{2j+l-2}=z\,Y(X,x)$ and $\sum_jz^j\sum_lx_lX_{2j+l+2}=z^{-1}\,Y(X,x)$.
+\pf Reindex by $j=j'+1$ and by $j=j'-1$. These are bijections of $\Zmod{N}$, $2j$ is well
+defined in $\Zmod{2N}$, and $z^{j'\pm1}=z^{\pm1}z^{j'}$.
+
+\step{1}{3} $\sum_lw_l(C_{s+l}-C_{s+l-1})=\sum_lq_l(C_{s+l}-C_{s+l-2})$ for every
+$s\in\Zmod{2N}$.
+\pf The coefficient of $t^{l+1}$ in $(1+t)Q=tW$ is $q_{l+1}+q_l=w_l$. So the left side is
+$\sum_lq_l(C_{s+l}-C_{s+l-1})+\sum_lq_{l+1}(C_{s+l}-C_{s+l-1})$. Replacing $l$ by $l-1$ in the
+second sum makes it $\sum_lq_l(C_{s+l-1}-C_{s+l-2})$. Add.
+
+\step{1}{4} $\comm{H}{E_k}=-\ii\kappa(z-1)P_k$ for every $k\in\ZZ$.
+\pf $E_k$ is the lattice mode of $\kappa h$ with chirality $1$ and constant $0$
+(\dref{lattice-mode}), and $h_j=a\sum_lw_lU_{2j+l}$ (\dref{filtered-density}). By bilinearity
+and $\langle1\rangle1$, $\comm{H}{E_k}=\ii\kappa^2a^2\sum_jz^j\sum_lw_l(C_{2j+l}-C_{2j+l-1})$.
+By $\langle1\rangle3$ at $s=2j$ and $\langle1\rangle2$ for $(C,q)$ this is
+$\ii\kappa^2a^2(1-z)\sum_jz^j\sum_lq_lC_{2j+l}=\ii\kappa(1-z)P_k$.
+
+\step{1}{5} Under the two relations, $\comm{T}{C_s}=\ii(B_{s+1}-B_s)$ for every
+$s\in\Zmod{2N}$.
+
+\step{2}{1} $\comm{T}{\comm{U_s}{U_{s+1}}}$ is the sum of
+$\comm{U_j}{\comm{U_s}{U_{s+1}}}$ over the four distinct sites $j=s-1,s,s+1,s+2$.
+\pf If $j$ is none of these, $\cdist{j}{s}>1$ and $\cdist{j}{s+1}>1$, so $U_j$ commutes with
+$U_s$ and $U_{s+1}$ by \dref{commutator-range}, hence with their commutator. The four sites are
+distinct because $2N\ge6$.
+
+\step{2}{2} The terms $j=s$ and $j=s+1$ add up to $2U_{s+1}-2U_s$.
+\pf Expanding and using the two relations,
+\begin{align*}
+ \comm{U_s}{\comm{U_s}{U_{s+1}}}&=U_s^2U_{s+1}-2U_sU_{s+1}U_s+U_{s+1}U_s^2
+ =d(U_sU_{s+1}+U_{s+1}U_s)-2U_s,\\
+ \comm{U_{s+1}}{\comm{U_s}{U_{s+1}}}&=2U_{s+1}U_sU_{s+1}-U_{s+1}^2U_s-U_sU_{s+1}^2
+ =2U_{s+1}-d(U_sU_{s+1}+U_{s+1}U_s).
+\end{align*}
+
+\step{2}{3} The term $j=s-1$ is $-\comm{U_{s+1}}{\comm{U_{s-1}}{U_s}}$.
+\pf By the Jacobi identity it is
+$\comm{\comm{U_{s-1}}{U_s}}{U_{s+1}}+\comm{U_s}{\comm{U_{s-1}}{U_{s+1}}}$. Here
+$\comm{U_{s-1}}{U_{s+1}}=0$ by \dref{commutator-range}, since $\cdist{s-1}{s+1}=2$ for $2N\ge6$.
+
+\qedstep{2} \pf The term $j=s+2$ is $\comm{U_{s+2}}{\comm{U_s}{U_{s+1}}}$, which is
+$B_{s+1}-2U_{s+1}$ by the formula for $B$. By $\langle2\rangle3$ the term $j=s-1$ is
+$-(B_s-2U_s)$. With $\langle2\rangle1$ and $\langle2\rangle2$ the sum is $B_{s+1}-B_s$.
+Multiply by $\ii$.
+
+\step{1}{6} If also $(1+t)R=Q$, then $\comm{H}{P_k}=\ii\kappa(\conj{z}-1)R_k$ for every
+$k\in\ZZ$.
+\pf By $\langle1\rangle5$,
+$\comm{H}{P_k}=\ii\kappa^2a^3\sum_jz^j\sum_lq_l(B_{2j+l+1}-B_{2j+l})$. The coefficient of $t^l$
+in $(1+t)R=Q$ is $r_l+r_{l-1}=q_l$. Replacing $l$ by $l+1$ in the part with $r_{l-1}$, the sum
+over $l$ is
+$\sum_lr_l(B_{2j+l+1}-B_{2j+l}+B_{2j+l+2}-B_{2j+l+1})=\sum_lr_l(B_{2j+l+2}-B_{2j+l})$.
+By $\langle1\rangle2$ for $(B,r)$,
+$\comm{H}{P_k}=\ii\kappa^2a^3(z^{-1}-1)\sum_jz^j\sum_lr_lB_{2j+l}=\ii\kappa(z^{-1}-1)R_k$, and
+$z^{-1}=\conj{z}$ because $\abs{z}=1$.
+
+\qedstep{1} \pf \texttt{current} is $\langle1\rangle4$ and \texttt{current\_flux} is
+$\langle1\rangle5$ and $\langle1\rangle6$.
+\end{proof}

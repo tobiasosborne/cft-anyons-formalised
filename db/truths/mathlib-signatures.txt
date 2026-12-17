@@ -51,6 +51,13 @@ Complex.isAlgClosed : IsAlgClosed ℂ
 @LinearMap.IsSymmetric.eigenvalues_antitone : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {E : Type u_2}
   [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E]
   {n : ℕ} (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n), Antitone (hT.eigenvalues hn)
+## MeasureTheory.Integrable.exists_hasCompactSupport_integral_sub_le
+@MeasureTheory.Integrable.exists_hasCompactSupport_integral_sub_le : ∀ {α : Type u_1} [inst : TopologicalSpace α]
+  [NormalSpace α] [inst_2 : MeasurableSpace α] [BorelSpace α] {E : Type u_2} [inst_4 : NormedAddCommGroup E]
+  {μ : MeasureTheory.Measure α} [NormedSpace ℝ E] [R1Space α] [WeaklyLocallyCompactSpace α] [μ.Regular] {f : α → E},
+  MeasureTheory.Integrable f μ →
+    ∀ {ε : ℝ},
+      0 < ε → ∃ g, HasCompactSupport g ∧ ∫ (x : α), ‖f x - g x‖ ∂μ ≤ ε ∧ Continuous g ∧ MeasureTheory.Integrable g μ
 ## NumberField.Embeddings.finite_of_norm_le
 NumberField.Embeddings.finite_of_norm_le : ∀ (K : Type u_1) [inst : Field K] [NumberField K] (A : Type u_2)
   [inst_2 : NormedField A] [IsAlgClosed A] [NormedAlgebra ℚ A] (B : ℝ),
@@ -71,6 +78,9 @@ NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : T
 @Polynomial.card_rootSet_eq_natDegree : ∀ {F : Type u_1} [inst : Field F] {K : Type u_2} [inst_1 : Field K]
   [inst_2 : Algebra F K] {p : Polynomial F},
   p.Separable → (Polynomial.map (algebraMap F K) p).Splits → Fintype.card ↑(p.rootSet K) = p.natDegree
+## Real.tendsto_integral_exp_smul_cocompact
+@Real.tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  (f : ℝ → E), Filter.Tendsto (fun w => ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v) (Filter.cocompact ℝ) (nhds 0)
 ## algebraMap_le_iff_le_spectrum
 @algebraMap_le_iff_le_spectrum : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R]
   [inst_1 : PartialOrder R] [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalRing R]
