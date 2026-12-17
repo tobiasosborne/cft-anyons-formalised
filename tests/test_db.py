@@ -1,0 +1,133 @@
+"""The checker must accept a good module and reject each kind of broken one."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+from db import DB  # noqa: E402
+
+NOTATION = r"""
+[[notation]]
+id = "norm"
+macro = '\norm'
+args = 1
+latex = '\lVert #1\rVert'
+reads = "norm"
+type = "V → ℝ"
+avoid = ['\\lVert']
+"""
+DEFS = r"""
+[[definition]]
+id = "isometry"
+term = "isometry"
+statement = "x"
+lean = "LinearIsometry"
+lean_status = "mathlib"
+[[definition]]
+id = "bank"
+term = "bank"
+statement = "x"
+lean = "CftAnyons.Bank"
+lean_status = "project"
+"""
+TRUTHS = """
+[[truth]]
+id = "t"
+statement = "x"
+source = "x"
+locator = "x"
+status = "candidate"
+"""
+
+
+def module(mid, status="draft", inputs="", extra=""):
+    return f'id = "{mid}"\ntitle = "T"\nstatus = "{status}"\n{extra}\n{inputs}\n' \
+           '[[output]]\nname = "main"\ntype = "P"\nstatement = "x"\n'
+
+
+def use(kind, ref, name="h"):
+    return f'[[input]]\nkind = "{kind}"\nname = "{name}"\nref = "{ref}"\ntype = "P"\n'
+
+
+class Check(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        for d, t in (("notation", NOTATION), ("definitions", DEFS), ("truths", TRUTHS)):
+            self.write(f"db/{d}/a.toml", t)
+        self.lean = "namespace CftAnyons\nstructure Bank where\nend CftAnyons\n"
+        self.write("lean/CftAnyons/Defs/Bank.lean", self.lean)
+        self.write("modules/a/module.toml", module("a"))
+        self.write("modules/b/module.toml", module("b", inputs=use("module", "a.main")))
+        self.write("modules/b/lamport.tex", r"\norm{x} by \mref{a.main} % \mathbb")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, rel, text):
+        p = self.root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+
+    def errors(self):
+        db = DB(self.root)
+        db.check(derived=False)
+        return "\n".join(db.errors)
+
+    def test_good(self):
+        self.assertEqual(self.errors(), "")
+
+    def test_text(self):
+        for text, want in ((r"\mref{c.main}", "not a declared input"), (r"\dref{isometry}", "not a declared input"),
+                           (r"\mathbb{R}", "raw"), (r"\lVert x", "banned spelling"),
+                           (r"\newcommand{\x}{y}", "defines a macro")):
+            with self.subTest(text):
+                self.write("modules/b/lamport.tex", text)
+                self.assertIn(want, self.errors())
+
+    def test_references(self):
+        for inputs, want in ((use("module", "zz.main"), "unknown module"), (use("module", "a.zz"), "no output"),
+                             (use("definition", "zz"), "unknown definition"), (use("truth", "zz"), "unknown truth")):
+            with self.subTest(inputs):
+                self.write("modules/b/lamport.tex", "")
+                self.write("modules/b/module.toml", module("b", inputs=inputs))
+                self.assertIn(want, self.errors())
+
+    def test_cycle(self):
+        self.write("modules/a/module.toml", module("a", inputs=use("module", "b.main")))
+        self.assertIn("cycle", self.errors())
+
+    def test_lean_definitions(self):
+        self.write("lean/CftAnyons/Results/X.lean", "noncomputable def rogue : Nat := 0\nprivate def ok := 1\n")
+        self.assertIn("rogue is not in db", self.errors())
+        self.assertNotIn("ok is not", self.errors())
+        self.write("lean/CftAnyons/Defs/Bank.lean", "")
+        self.assertIn("CftAnyons.Bank not found", self.errors())
+
+    def test_acceptance_lock(self):
+        self.write("modules/a/lamport.tex", "proof")
+        self.write("modules/a/review-1.md", "ACCEPT")
+        DB(self.root).accept("a")
+        self.assertEqual(self.errors(), "")
+        self.assertIn('status = "accepted"', (self.root / "modules/a/module.toml").read_text())
+        self.write("modules/a/lamport.tex", "other proof")
+        self.assertIn("changed since acceptance", self.errors())
+
+    def test_accepted_needs_accepted_inputs_and_blessed_truths(self):
+        self.write("modules/b/module.toml", module("b", "accepted", use("module", "a.main") + use("truth", "t", "k")))
+        e = self.errors()
+        self.assertIn("its input a is draft", e)
+        self.assertIn("not blessed", e)
+        self.assertIn("without a review", e)
+
+    def test_lean_imports(self):
+        self.write("modules/a/module.toml", module("a", extra='lean_module = "CftAnyons.Results.A"'))
+        self.write("modules/b/module.toml", module("b", extra='lean_module = "CftAnyons.Results.B"'))
+        self.write("modules/b/lamport.tex", "")
+        self.write("lean/CftAnyons/Results/B.lean", "import CftAnyons.Results.A\n")
+        self.assertIn("not a declared input", self.errors())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,170 @@
+# Symbols used everywhere. `avoid` lists regular expressions that a proof may not contain.
+# `builtin = true` marks standard LaTeX that needs no macro definition.
+
+[[notation]]
+id = "complex"
+macro = '\CC'
+latex = '\mathbb{C}'
+reads = "the complex numbers"
+type = "field"
+lean = "ℂ"
+
+[[notation]]
+id = "real"
+macro = '\RR'
+latex = '\mathbb{R}'
+reads = "the real numbers"
+type = "ordered field"
+lean = "ℝ"
+
+[[notation]]
+id = "integers"
+macro = '\ZZ'
+latex = '\mathbb{Z}'
+reads = "the integers"
+type = "ring"
+lean = "ℤ"
+
+[[notation]]
+id = "naturals"
+macro = '\NN'
+latex = '\mathbb{N}'
+reads = "the natural numbers, including 0"
+type = "semiring"
+lean = "ℕ"
+
+[[notation]]
+id = "ring-sites"
+macro = '\Zmod'
+args = 1
+latex = '\mathbb{Z}/#1'
+reads = "the sites of a ring of #1 sites"
+type = "additive group, #1 ≥ 1"
+lean = "ZMod N"
+avoid = ['\\ZZ_']
+
+[[notation]]
+id = "norm"
+macro = '\norm'
+args = 1
+latex = '\lVert #1\rVert'
+reads = "norm, the operator norm for operators"
+type = "V → ℝ"
+lean = "‖x‖"
+avoid = ['\\\|', '\\lVert', '\\Vert']
+
+[[notation]]
+id = "abs"
+macro = '\abs'
+args = 1
+latex = '\lvert #1\rvert'
+reads = "absolute value"
+type = "ℂ → ℝ"
+lean = "|x| on ℝ, ‖z‖ on ℂ"
+avoid = ['\\lvert', '\\vert']
+
+[[notation]]
+id = "card"
+macro = '\card'
+args = 1
+latex = '\##1'
+reads = "cardinality of a finite set"
+type = "Finset α → ℕ"
+lean = "s.card"
+
+[[notation]]
+id = "inner"
+macro = '\ip'
+args = 2
+latex = '\langle #1,#2\rangle'
+reads = "inner product, conjugate linear in the first slot and linear in the second"
+type = "H → H → ℂ"
+lean = "⟪x, y⟫_ℂ"
+
+[[notation]]
+id = "adjoint"
+macro = '\adj'
+args = 1
+latex = '#1^{*}'
+reads = "adjoint of an operator, a matrix or a morphism"
+type = "(H → K) → (K → H)"
+lean = "star A, or ContinuousLinearMap.adjoint A between different spaces"
+avoid = ['\\dagger', '\^\{?\*\}?', '\^\{?\\ast\}?']
+
+[[notation]]
+id = "conj"
+macro = '\conj'
+args = 1
+latex = '\overline{#1}'
+reads = "complex conjugate"
+type = "ℂ → ℂ"
+lean = "starRingEnd ℂ z"
+avoid = ['\\overline', '\\bar\b']
+
+[[notation]]
+id = "bounded-operators"
+macro = '\BH'
+args = 1
+latex = '\mathcal{B}(#1)'
+reads = "bounded operators on a Hilbert space"
+type = "C*-algebra"
+lean = "H →L[ℂ] H"
+
+[[notation]]
+id = "one"
+macro = '\one'
+latex = '\mathbf{1}'
+reads = "identity operator or identity morphism, with the object as a subscript when needed"
+type = "H → H"
+lean = "1, or 𝟙 X for a morphism"
+
+[[notation]]
+id = "commutator"
+macro = '\comm'
+args = 2
+latex = '[#1,#2]'
+reads = "commutator AB - BA"
+type = "A → A → A"
+lean = "⁅a, b⁆"
+
+[[notation]]
+id = "trace"
+macro = '\Tr'
+latex = '\operatorname{Tr}'
+reads = "unnormalised trace of a finite-dimensional operator"
+type = "End V → ℂ"
+lean = "LinearMap.trace ℂ V"
+
+[[notation]]
+id = "span"
+macro = '\Span'
+latex = '\operatorname{span}'
+reads = "linear span"
+type = "Set V → Submodule"
+lean = "Submodule.span ℂ s"
+
+[[notation]]
+id = "imaginary-unit"
+macro = '\ii'
+latex = '\mathrm{i}'
+reads = "the imaginary unit"
+type = "ℂ"
+lean = "Complex.I"
+
+[[notation]]
+id = "euler"
+macro = '\ee'
+latex = '\mathrm{e}'
+reads = "the base of the exponential"
+type = "ℝ"
+lean = "Real.exp, Complex.exp"
+avoid = ['(?<![A-Za-z\\])e\^']
+
+[[notation]]
+id = "kronecker"
+macro = '\kron'
+args = 2
+latex = '\delta_{#1,#2}'
+reads = "1 if #1 = #2 and 0 otherwise"
+type = "ℂ"
+lean = "if i = j then 1 else 0"

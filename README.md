@@ -1,0 +1,26 @@
+# cft-anyons-formalised
+
+A Lean 4 formalisation of the established results of
+[cft-anyons](https://github.com/tobiasosborne/cft-anyons), which turns categorical data into local
+lattice models with conformal scaling limits.
+
+Each result is a module with named, typed inputs and outputs. It goes through a prose proof, a
+structured proof in Lamport's style that another model reviews, and a Lean proof whose statement is
+reviewed once more. The [argument DAG](dag.md) shows every module with its inputs and status. Only
+modules marked `accepted` have a reviewed proof, and only modules marked `verified` are proved in Lean.
+
+- [How we work](AGENTS.md)
+- [Strands](STRANDS.md), the order of the work
+- `db/`, the notation, definitions and external results that every proof must use
+- [Lean architecture](lean/ARCHITECTURE.md)
+
+## Check
+
+```
+python3 scripts/db.py check        # databases, interfaces, references, acceptance locks
+scripts/tex.sh                     # typeset all proofs into scratch/tex/all
+cd lean && scripts/setup-worktree.sh && scripts/check.sh
+```
+
+The Lean scripts assume this machine's shared Mathlib `v4.36.0`. Elsewhere, run `lake exe cache get` and
+`lake build` in `lean/`.

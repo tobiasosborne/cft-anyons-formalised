@@ -1,0 +1,1 @@
+-- The root file imports every file of the library. `scripts/gate.py scan` enforces this.
