@@ -1,0 +1,52 @@
+id = "exterior-inner"
+title = "The inner product on exterior powers of a complex inner product space"
+kind = "lemma"
+strand = "modes"
+status = "open"
+rows = ["W10"]
+source_files = ["research/anyon-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.ForMathlib.ExteriorPowerInner"
+prover = ""
+reviewer = ""
+notes = '''Not a row of its own. W10 item 1 uses the unitary identification of the ordered occupied spaces
+with $\Ext{p}{\Cn{n}}$ and the minors as matrix entries, which presupposes the inner product on
+$\Ext{p}{E}$ with orthonormal wedge basis. Mathlib (v4.36.0, Mathlib/Analysis/InnerProductSpace/ExteriorPower.lean)
+has this only over the reals and lists the complex case as a TODO, because the conjugate-linear slot
+needs semilinear alternating maps. This module supplies the complex case for a finite-dimensional E.
+It is general mathematics, so its Lean file lives in ForMathlib.
+
+Lean design. Stated for ℂ only. An instance for every RCLike field would form a diamond with Mathlib's
+real instance at 𝕜 = ℝ. The instance must agree with the Gram formula below, which pins it down
+uniquely, so any construction (for example through an orthonormal basis, then proving the Gram formula,
+or a two-step lift that avoids Cauchy–Binet) is acceptable.'''
+
+[[input]]
+kind = "definition"
+ref = "exterior-power"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[output]]
+name = "inner_wedge"
+type = '''[NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] (p : ℕ) :
+  ∃ instances NormedAddCommGroup (⋀[ℂ]^p E), InnerProductSpace ℂ (⋀[ℂ]^p E) with
+  ∀ x y : Fin p → E, ⟪ιMulti ℂ p x, ιMulti ℂ p y⟫_ℂ = (Matrix.of fun i j ↦ ⟪x i, y j⟫_ℂ).det'''
+statement = '''Let $E$ be a finite-dimensional complex inner product space and $p\in\NN$. There is an inner product on $\Ext{p}{E}$, conjugate linear in the first slot, such that for all $x,y\colon\upto{p}\to E$
+$$\ip{x_0\wedge\cdots\wedge x_{p-1}}{y_0\wedge\cdots\wedge y_{p-1}}=\det\big(\ip{x_i}{y_j}\big)_{i,j\in\upto{p}} .$$
+It is unique, since the products span $\Ext{p}{E}$. For $p=0$ both sides equal $1$ on $1\in\CC=\Ext{0}{E}$.'''
+lean = "exteriorPower.inner_ιMulti_ιMulti_complex"
+
+[[output]]
+name = "onb"
+type = '''[Fintype I] [LinearOrder I] (b : OrthonormalBasis I ℂ E) (p : ℕ) :
+  Orthonormal ℂ (b.toBasis.exteriorPower p), packaged as
+  OrthonormalBasis (Set.powersetCard I p) ℂ (⋀[ℂ]^p E) whose coercion is b.toBasis.exteriorPower p'''
+statement = '''Let $b=(b_i)_{i\in I}$ be an orthonormal basis of $E$ indexed by a finite linearly ordered set $I$. Then the wedge basis $(\wb{b}{J})_{J\in\Sub{p}{I}}$ is an orthonormal basis of $\Ext{p}{E}$.'''
+lean = "OrthonormalBasis.exteriorPowerComplex"

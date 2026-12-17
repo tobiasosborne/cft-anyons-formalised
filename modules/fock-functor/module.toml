@@ -1,0 +1,94 @@
+id = "fock-functor"
+title = "Second quantisation is a dagger functor that preserves isometries, unitaries and contractions"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W10"]
+source_files = ["research/anyon-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.FockFunctor"
+prover = ""
+reviewer = ""
+notes = '''The category-free part of W10 items 1 and 2, degree by degree. The source works with matrices
+$S\colon\Cn{N}\to\Cn{M}$, $N\le M$, and the operator $\bigoplus_p\Extm{p}{S}$. Here $S$ is any linear map
+between finite-dimensional complex inner product spaces and every statement is for one degree $p$.
+This generalises the source at no cost: the source's $V_S$ is $\Extm{p}{S}\otimes\one$ in sector $p$,
+and the direct sum over $p$ is orthogonal, so each statement for $V_S$ follows degree by degree.
+The condition $N\le M$ is not needed for these identities. Composition and identity are Mathlib
+(exteriorPower.map_comp, map_id) and are recorded as outputs so that other strands cite one place.
+The minors formula, Cauchy–Binet and the block (direct sum) rule are in fock-minors.
+The norm bound uses the operator norm of the continuous linear maps that the linear maps define
+in finite dimension.'''
+
+[[input]]
+kind = "module"
+name = "inner_wedge"
+ref = "exterior-inner.inner_wedge"
+type = "⟪ιMulti ℂ p x, ιMulti ℂ p y⟫_ℂ = (Matrix.of fun i j ↦ ⟪x i, y j⟫_ℂ).det"
+
+[[input]]
+kind = "module"
+name = "onb"
+ref = "exterior-inner.onb"
+type = "OrthonormalBasis (Set.powersetCard I p) ℂ (⋀[ℂ]^p E) with coercion b.toBasis.exteriorPower p"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[output]]
+name = "comp"
+type = "(S : E →ₗ[ℂ] F) (T : F →ₗ[ℂ] G) : exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
+statement = '''For linear maps $S\colon E\to F$ and $T\colon F\to G$ and every $p\in\NN$, $\Extm{p}{TS}=\Extm{p}{T}\,\Extm{p}{S}$.'''
+lean = "CftAnyons.Modes.extMap_comp"
+
+[[output]]
+name = "id"
+type = "exteriorPower.map p (LinearMap.id : E →ₗ[ℂ] E) = LinearMap.id"
+statement = '''$\Extm{p}{\one_E}=\one_{\Ext{p}{E}}$ for every $p\in\NN$.'''
+lean = "CftAnyons.Modes.extMap_id"
+
+[[output]]
+name = "adjoint"
+type = '''E, F finite-dimensional complex inner product spaces, S : E →ₗ[ℂ] F :
+  exteriorPower.map p (LinearMap.adjoint S) = LinearMap.adjoint (exteriorPower.map p S)'''
+statement = '''For finite-dimensional complex inner product spaces $E,F$, a linear map $S\colon E\to F$ and $p\in\NN$, $\Extm{p}{\adj{S}}=\adj{(\Extm{p}{S})}$, the adjoints taken for the inner products of \dref{exterior-inner}.'''
+lean = "CftAnyons.Modes.extMap_adjoint"
+
+[[output]]
+name = "isometry"
+type = "(S : E →ₗ[ℂ] F) (hS : ∀ x, ‖S x‖ = ‖x‖) : ∀ x : ⋀[ℂ]^p E, ‖exteriorPower.map p S x‖ = ‖x‖"
+statement = '''If $S\colon E\to F$ is an isometry then $\Extm{p}{S}$ is an isometry for every $p\in\NN$.'''
+lean = "CftAnyons.Modes.extMap_norm_map"
+
+[[output]]
+name = "unitary"
+type = '''(U : E ≃ₗᵢ[ℂ] F) : (∀ x, ‖exteriorPower.map p (U : E →ₗ[ℂ] F) x‖ = ‖x‖) ∧
+  Function.Bijective (exteriorPower.map p (U : E →ₗ[ℂ] F))'''
+statement = '''If $U\colon E\to F$ is unitary then $\Extm{p}{U}$ is unitary for every $p\in\NN$, with inverse $\Extm{p}{\adj{U}}$.'''
+lean = "CftAnyons.Modes.extMap_unitary"
+
+[[output]]
+name = "norm_le"
+type = '''(S : E →ₗ[ℂ] F) : ‖LinearMap.toContinuousLinearMap (exteriorPower.map p S)‖ ≤
+  ‖LinearMap.toContinuousLinearMap S‖ ^ p'''
+statement = '''For every linear map $S\colon E\to F$ and $p\in\NN$, $\norm{\Extm{p}{S}}\le\norm{S}^p$ in operator norm. In particular $\Extm{p}{S}$ is a contraction when $S$ is. For $p=0$, $\Ext{0}{E}=\CC$ and $\Extm{0}{S}=\one_\CC$, of norm $1=\norm{S}^0$.'''
+lean = "CftAnyons.Modes.norm_extMap_le"
+
+[[output]]
+name = "contraction"
+type = "‖LinearMap.toContinuousLinearMap S‖ ≤ 1 → ‖LinearMap.toContinuousLinearMap (exteriorPower.map p S)‖ ≤ 1"
+statement = '''If $\norm{S}\le1$ then $\norm{\Extm{p}{S}}\le1$ for every $p\in\NN$.'''
+lean = "CftAnyons.Modes.extMap_contraction"

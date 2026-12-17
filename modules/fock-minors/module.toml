@@ -1,0 +1,90 @@
+id = "fock-minors"
+title = "The matrix of a second-quantised map is its minors: Cauchy–Binet and ordered block sums"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W10"]
+source_files = ["research/anyon-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.FockMinors"
+prover = ""
+reviewer = ""
+notes = '''The coordinate part of W10 items 1 and 2. The source defines $V_S$ by its minors and proves
+functoriality by Cauchy–Binet. Here the order is reversed: $\Extm{p}{S}$ is defined basis-free
+(\dref{second-quantisation}), functoriality is fock-functor.comp, and the output minor identifies its
+matrix in wedge bases with the minors. Cauchy–Binet is then a corollary, and the categorical lift of W10
+(strand fusion) may use either form. Mathlib v4.36.0 has no Cauchy–Binet theorem.
+Cauchy–Binet and the block rule hold over every commutative ring. They are stated over ℂ here, where the
+proof through exterior powers is short. A Lean prover who proves the general ring version at no extra
+cost should do so (it belongs in ForMathlib) and keep the ℂ statements as corollaries.
+The block rule is the coordinate form of $V_{S_1\oplus S_2}=V_{S_1}\otimes V_{S_2}$ for blocks in order:
+the minors of an ordered block-diagonal matrix factor with no sign. The conjugate-transpose rule for
+minors is Mathlib (Matrix.det_conjTranspose) and is not restated.'''
+
+[[input]]
+kind = "module"
+name = "onb"
+ref = "exterior-inner.onb"
+type = "OrthonormalBasis (Set.powersetCard I p) ℂ (⋀[ℂ]^p E) with coercion b.toBasis.exteriorPower p"
+
+[[input]]
+kind = "module"
+name = "inner_wedge"
+ref = "exterior-inner.inner_wedge"
+type = "⟪ιMulti ℂ p x, ιMulti ℂ p y⟫_ℂ = (Matrix.of fun i j ↦ ⟪x i, y j⟫_ℂ).det"
+
+[[input]]
+kind = "module"
+name = "comp"
+ref = "fock-functor.comp"
+type = "exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "minor"
+
+[[input]]
+kind = "definition"
+ref = "matrix-of-map"
+
+[[output]]
+name = "minor"
+type = '''[Fintype I] [LinearOrder I] [Fintype K] [LinearOrder K]
+  (b : OrthonormalBasis I ℂ E) (c : OrthonormalBasis K ℂ F) (S : E →ₗ[ℂ] F)
+  (J : Set.powersetCard I p) (T : Set.powersetCard K p) :
+  ⟪c.toBasis.exteriorPower p T, exteriorPower.map p S (b.toBasis.exteriorPower p J)⟫_ℂ =
+    ((LinearMap.toMatrix b.toBasis c.toBasis S).submatrix (T as Fin p ↪o K) (J as Fin p ↪o I)).det'''
+statement = '''Let $b$ and $c$ be orthonormal bases of $E$ and $F$ indexed by finite linearly ordered sets $I$ and $K$, and let $S\colon E\to F$ be linear with matrix $(S_{k,i})$ in these bases (\dref{matrix-of-map}). For $J\in\Sub{p}{I}$ and $T\in\Sub{p}{K}$,
+$$\ip{\wb{c}{T}}{\Extm{p}{S}\,\wb{b}{J}}=\minor{S}{T}{J}.$$
+So the matrix of $\Extm{p}{S}$ in the orthonormal wedge bases is the matrix of $p\times p$ minors of $S$. For $p=0$ both sides are $1$.'''
+lean = "CftAnyons.Modes.inner_wedgeBasis_extMap"
+
+[[output]]
+name = "cauchy_binet"
+type = '''[Fintype I] [LinearOrder I] [Fintype K] [LinearOrder K] [Fintype L] [LinearOrder L]
+  (A : Matrix L K ℂ) (B : Matrix K I ℂ) (U : Set.powersetCard L p) (J : Set.powersetCard I p) :
+  ((A * B).submatrix U J).det = ∑ T : Set.powersetCard K p, (A.submatrix U T).det * (B.submatrix T J).det'''
+statement = '''For complex matrices $A$ ($L\times K$) and $B$ ($K\times I$) over finite linearly ordered index sets, and $U\in\Sub{p}{L}$, $J\in\Sub{p}{I}$,
+$$\minor{(AB)}{U}{J}=\sum_{T\in\Sub{p}{K}}\minor{A}{U}{T}\,\minor{B}{T}{J}.$$
+If $p>\card{K}$ the sum is empty and the left side is $0$.'''
+lean = "CftAnyons.Modes.det_mul_submatrix_cauchyBinet"
+
+[[output]]
+name = "minor_block"
+type = '''(S₁ : Matrix (Fin M₁) (Fin N₁) ℂ) (S₂ : Matrix (Fin M₂) (Fin N₂) ℂ)
+  (S := Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks S₁ 0 0 S₂))
+  (T : Set.powersetCard (Fin (M₁ + M₂)) p) (J : Set.powersetCard (Fin (N₁ + N₂)) p) :
+  minor S T J = if #T₁ = #J₁ then minor S₁ T₁ J₁ * minor S₂ T₂ J₂ else 0,
+  where T₁ = preimage of T under Fin.castAdd M₂, T₂ = preimage under Fin.natAdd M₁, and likewise J₁, J₂'''
+statement = '''Let $S_1$ be an $M_1\times N_1$ and $S_2$ an $M_2\times N_2$ complex matrix, and let $S$ be the block-diagonal $(M_1+M_2)\times(N_1+N_2)$ matrix with $S_1$ on the rows $\upto{M_1}$ and columns $\upto{N_1}$, $S_2$ on the rows $M_1+\upto{M_2}$ and columns $N_1+\upto{N_2}$, and zeros elsewhere (the blocks in order). Let $T\in\Sub{p}{\upto{M_1+M_2}}$ and $J\in\Sub{p}{\upto{N_1+N_2}}$, and split $T=T_1\sqcup(M_1+T_2)$ with $T_1\subset\upto{M_1}$, $T_2\subset\upto{M_2}$, and $J=J_1\sqcup(N_1+J_2)$ likewise. Then
+$$\minor{S}{T}{J}=\begin{cases}\minor{S_1}{T_1}{J_1}\,\minor{S_2}{T_2}{J_2}&\text{if }\card{T_1}=\card{J_1},\\0&\text{otherwise.}\end{cases}$$
+No sign occurs because the blocks are in order.'''
+lean = "CftAnyons.Modes.det_submatrix_blockDiag"
