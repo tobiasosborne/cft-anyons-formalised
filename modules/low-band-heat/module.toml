@@ -2,7 +2,8 @@ id = "low-band-heat"
 title = "Heat and time evolution of a perturbed gapped system converge to those of the compressed perturbation (L8 (4))"
 kind = "theorem"
 strand = "carrier"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "68a889b7dd16e0c2157474f453677cf3e28ca7f3d4b18951c452040f888b99f6"
 rows = ["L8"]
 source_files = ["research/annular-programs.md"]
 source_commit = "d907147"
@@ -108,13 +109,13 @@ type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (U : K →L[ℂ] H
       (trace (exp (-(t/2:ℂ) • K₀))).re'''
 statement = '''Let $K,H$ be finite-dimensional complex inner product spaces, $U\colon K\to H$ an isometry, $P=U\adj{U}$, and $A,B$ operators on $H$ with $AP=0$, $A\ge\Gamma(\one-P)$, $B$ self-adjoint, $\norm{B}\le\beta$ and $\Gamma>4\beta$ (the setting of low-band-angles). Put $T=A+B$, $K_0=\adj{U}BU$, let $\kappa\in\RR$ with $K_0\ge-\kappa\one$, let $D\colon K\to H$ be a contraction with $\norm{D-U}\le\zeta$, and $\varepsilon=8\beta^2/\Gamma$. Then for every $t\ge0$
 $$\tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K})\,\ee^{-t(\Gamma-\beta)}+\Big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\big(\tfrac{4\beta}{\Gamma}+\zeta\big)\ee^{t\kappa/2}\Big)\Tr\ee^{-tK_0/2}.$$'''
-lean = ""
+lean = "CftAnyons.LowBand.traceNorm_heat_sub_le"
 
 [[output]]
 name = "evolution_bound"
 type = "(setting of heat_bound, κ not needed) (t : ℝ) : ‖exp ((-(t:ℂ) * I) • (A + B)) ∘L D - D ∘L exp ((-(t:ℂ) * I) • K₀)‖ ≤ 2 * (4 * β / Γ + ζ) + |t| * ε"
 statement = '''In the setting of heat_bound, without $\kappa$, for every $t\in\RR$, $\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\big(4\beta/\Gamma+\zeta\big)+\abs{t}\,\varepsilon$.'''
-lean = ""
+lean = "CftAnyons.LowBand.norm_evolution_sub_le"
 
 [[output]]
 name = "heat_limit"
@@ -125,4 +126,4 @@ type = '''(families K H : ℕ → Type*, with instances, U n, A n, B n, D n, β 
   (hdim : ∀ t > 0, Tendsto (fun n ↦ finrank ℂ (H n) * Real.exp (-t * (Γ n - β n))) atTop (𝓝 0)) :
   ∀ t > 0, Tendsto (fun n ↦ traceNorm (exp (-(t:ℂ) • (A n + B n)) - D n ∘L exp (-(t:ℂ) • K₀ n) ∘L (D n).adjoint)) atTop (𝓝 0)'''
 statement = '''For each $n\in\NN$ let $K_n,H_n,U_n,A_n,B_n,\beta_n,\Gamma_n$ and a contraction $D_n$ be as in heat_bound, with $T_n=A_n+B_n$ and $K_{0,n}=\adj{U_n}B_nU_n$. Assume: there is $\kappa\in\RR$ with $K_{0,n}\ge-\kappa\one$ for all $n$; for every $s>0$ the traces $\Tr\ee^{-sK_{0,n}}$ are bounded in $n$; $\beta_n^2/\Gamma_n\to0$, $\beta_n/\Gamma_n\to0$ and $\norm{D_n-U_n}\to0$; and $\dimn{H_n}\,\ee^{-t(\Gamma_n-\beta_n)}\to0$ for every $t>0$. Then for every $t>0$, $\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$.'''
-lean = ""
+lean = "CftAnyons.LowBand.tendsto_traceNorm_heat_sub"

@@ -2,13 +2,14 @@ id = "trace-norm"
 title = "The trace norm in finite dimension: duality, ideal property and positive operators"
 kind = "lemma"
 strand = "carrier"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "2a986d56c6bad77376420018641138a66a50aa721b713cf2c86810c189f7441b"
 rows = ["L8"]
 source_files = ["research/annular-programs.md"]
 source_commit = "d907147"
 lean_module = "CftAnyons.Results.Carrier.TraceNorm"
 prover = "Claude Opus 5.5"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''A helper for the trace-norm heat comparisons (L8 (4), L14 (3), later L40, L42 and L60). Mathlib v4.36.0 has
 no trace norm or Schatten classes. Finite dimension only. If a general-purpose version turns out as easy, the
 Lean prover puts it in ForMathlib. The output ideal allows different spaces on both sides because the
@@ -32,24 +33,24 @@ type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) :
   (∀ Y : H →L[ℂ] H, ‖Y‖ ≤ 1 → ‖LinearMap.trace ℂ H (Y ∘L X)‖ ≤ traceNorm X) ∧
   ∃ Y : H →L[ℂ] H, ‖Y‖ ≤ 1 ∧ LinearMap.trace ℂ H (Y ∘L X) = traceNorm X'''
 statement = '''Let $H$ be a finite-dimensional complex inner product space and $X$ an operator on $H$. Then $\abs{\Tr(YX)}\le\tnorm{X}$ for every operator $Y$ with $\norm{Y}\le1$, and equality $\Tr(YX)=\tnorm{X}$ holds for some such $Y$. So $\tnorm{X}=\max_{\norm{Y}\le1}\abs{\Tr(YX)}$.'''
-lean = ""
+lean = "CftAnyons.traceNorm_dual"
 
 [[output]]
 name = "norm"
 type = '''[FiniteDimensional ℂ H] : traceNorm 0 = 0, traceNorm (X + Y) ≤ traceNorm X + traceNorm Y,
-  traceNorm (c • X) = ‖c‖ * traceNorm X, traceNorm (star X) = traceNorm X, ‖X‖ ≤ traceNorm X, 0 ≤ traceNorm X'''
+  traceNorm (c • X) = ‖c‖ * traceNorm X, traceNorm (star X) = traceNorm X, ‖X‖ ≤ traceNorm X, 0 ≤ traceNorm X, traceNorm X = 0 ↔ X = 0'''
 statement = '''$\tnorm{\cdot}$ is a norm on the operators on $H$ (so $\tnorm{X}=0$ only for $X=0$), $\tnorm{\adj{X}}=\tnorm{X}$ and $\norm{X}\le\tnorm{X}$.'''
-lean = ""
+lean = "CftAnyons.traceNorm_isNorm"
 
 [[output]]
 name = "ideal"
 type = '''[FiniteDimensional ℂ H] [FiniteDimensional ℂ K] (A : K →L[ℂ] H) (X : K →L[ℂ] K) (B : H →L[ℂ] K) :
   traceNorm (A ∘L X ∘L B) ≤ ‖A‖ * traceNorm X * ‖B‖'''
 statement = '''Let $H,K$ be finite-dimensional complex inner product spaces, $A\colon K\to H$, $X\colon K\to K$ and $B\colon H\to K$ linear. Then $\tnorm{AXB}\le\norm{A}\,\tnorm{X}\,\norm{B}$.'''
-lean = ""
+lean = "CftAnyons.traceNorm_comp_comp_le"
 
 [[output]]
 name = "pos"
 type = "[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : (traceNorm X : ℂ) = LinearMap.trace ℂ H X"
 statement = '''If $X\ge0$ then $\tnorm{X}=\Tr X$.'''
-lean = ""
+lean = "CftAnyons.traceNorm_of_nonneg"
