@@ -12,6 +12,7 @@ import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
+import CftAnyons.Defs.HardcoreMove
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeMode
@@ -43,6 +44,7 @@ import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FinRotate
+import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
@@ -55,6 +57,7 @@ import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
+import CftAnyons.Results.Carrier.HardcoreRingBound
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.PolarIsometry
