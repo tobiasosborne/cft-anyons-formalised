@@ -15,9 +15,10 @@ open scoped InnerProductSpace
 
 namespace CftAnyons
 
-/-- The Fourier map that retains the source labels in `(-N/2, N/2]`.
-It expands the source in its Fourier basis and replaces each wave by the target wave
-with the same label. The empty expansion gives the zero map at `N = 0`.
+/-- The Fourier map that sends `planeWaveVec N (-q)` to `planeWaveVec M (-q)` for every
+`q ∈ α + ℤ` in `(-N/2, N/2]`. So the retained labels `-q` of the plane waves lie in `[-N/2, N/2)`.
+At the tie, the source waves of labels `N/2` and `-N/2` are equal, and their image is the target
+wave of label `-N/2`. The empty expansion gives the zero map at `N = 0`.
 `db: fourier-injection` -/
 noncomputable def fourierInjection (α : ℝ) (N M : ℕ) :
     EuclideanSpace ℂ (Fin N) →ₗ[ℂ] EuclideanSpace ℂ (Fin M) :=

@@ -1,0 +1,113 @@
+id = "clock-gap-spin"
+title = "The clock gap does not see a spin factor"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L14", "L15"]
+source_files = ["research/mobile-sweep.md", "research/sparse-sweep.md", "research/annular-selector.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.ClockGapSpin"
+prover = ""
+reviewer = ""
+notes = '''clock-gap for i ⊗ 1 and j ⊗ 1 on a spin space S of any dimension, with the branch in F ⊗ Y_k for subspaces
+Y_1 ⊇ … ⊇ Y_m of S. This is L14 §2 (all Y_k = S, m = n - 1) and L15 §2 (Y_k is the sparse prefix space of k+1 registers,
+see sparse-code.spaces, so ⨅ Y_k is the sparse code). The constant is that of clock-gap for i and j alone, with no dimension of S.
+The compatibility hypothesis of clock-gap is not a hypothesis here. It is the output compatible, and the proof of gap must cite it:
+the projection onto F ⊗ D acts on the spin factor and i, j on the other one. The gap fails without it.
+The categorical input is only the pair of isometries i, j with the bound σ, as in clock-gap. The unit-only code meets it with
+F = M = G = ℂ, i = j = 1 and σ = √2: take f' = g' = (f + g)/2 (checked in Lean on 2026-12-17).
+In the output kernel, {f | i f ∈ ran j} is a line for a simple puncture and the matching candidate, by L7 (3), and 0 for the others.
+The subspace F ⊗ Y is (Y.subtype.lTensor F).range in Lean.'''
+
+[[input]]
+kind = "module"
+name = "clock_kernel"
+ref = "clock-gap.kernel"
+type = "clockForm i j δ f u g w = 0 ↔ (∀ k, f ∈ X k) ∧ j g = δ • i f ∧ (∀ y, u y = δ • i f) ∧ ∀ k, w k = δ • f"
+
+[[input]]
+kind = "module"
+name = "clock_complement"
+ref = "clock-gap.complement"
+type = "the gap bound of the clock form on the orthogonal complement of its zeros, given σ and the compatibility hypothesis"
+
+[[input]]
+kind = "definition"
+ref = "clock-form"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-tensor-orthonormal-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-parseval"
+
+[[output]]
+name = "comparison"
+type = '''[finite-dimensional complex inner product spaces F M G S] (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (σ : ℝ)
+    (hi : ∀ f g, ∃ f' g', i f' = j g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i f - j g‖ ^ 2)
+    (f : F ⊗[ℂ] S) (g : G ⊗[ℂ] S) :
+    ∃ f' g', i.rTensor S f' = j.rTensor S g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i.rTensor S f - j.rTensor S g‖ ^ 2'''
+statement = '''Let $F,M,G,S$ be finite-dimensional complex inner product spaces and $i\colon F\to M$, $j\colon G\to M$ isometries. Let $\sigma\in\RR$ be such that for all $f\in F$, $g\in G$ there are $f'\in F$, $g'\in G$ with $if'=jg'$ and $\sigma^2(\norm{f-f'}^2+\norm{g-g'}^2)\le\norm{if-jg}^2$. Then the same holds, with the same $\sigma$, for $i\otimes\one_S$ and $j\otimes\one_S$ and all $f\in F\otimes S$, $g\in G\otimes S$.'''
+lean = "CftAnyons.ClockGapSpin.comparison"
+
+[[output]]
+name = "compatible"
+type = '''[finite-dimensional complex inner product spaces F M G S] (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (D : Submodule ℂ S)
+    (f : F ⊗[ℂ] S) (g : G ⊗[ℂ] S) (hfg : i.rTensor S f = j.rTensor S g) :
+    ∃ g', i.rTensor S ((D.subtype.lTensor F).range.starProjection f) = j.rTensor S g''''
+statement = '''Let $F,M,G,S$ be finite-dimensional complex inner product spaces and $i\colon F\to M$, $j\colon G\to M$ isometries. Let $D\subseteq S$ be a subspace and $f\in F\otimes S$ such that $(i\otimes\one_S)f$ lies in the range of $j\otimes\one_S$. Then $(i\otimes\one_S)\projon{F\otimes D}f$ lies in the range of $j\otimes\one_S$.'''
+lean = "CftAnyons.ClockGapSpin.compatible"
+
+[[output]]
+name = "branch"
+type = '''[finite-dimensional complex inner product spaces F S] {m : ℕ} (Y : Fin m → Submodule ℂ S) (hY : Antitone Y) :
+    Antitone (fun k ↦ ((Y k).subtype.lTensor F).range) ∧
+      ⨅ k, ((Y k).subtype.lTensor F).range = ((⨅ k, Y k).subtype.lTensor F).range'''
+statement = '''Let $F,S$ be finite-dimensional complex inner product spaces and $Y_1\supseteq\dots\supseteq Y_m$ subspaces of $S$, $m\ge0$. Then $F\otimes Y_1\supseteq\dots\supseteq F\otimes Y_m$ and $\bigcap_k(F\otimes Y_k)=F\otimes\bigcap_kY_k$, where an empty intersection is the whole space.'''
+lean = "CftAnyons.ClockGapSpin.branch"
+
+[[output]]
+name = "kernel"
+type = '''[finite-dimensional complex inner product spaces F M G S] (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) {δ : ℝ} (hδ : 0 < δ) {n m : ℕ} (hn : 1 ≤ n)
+    (Y : Fin m → Submodule ℂ S) (hY : Antitone Y) (f : F ⊗[ℂ] S) (u : Fin n → M ⊗[ℂ] S)
+    (g : G ⊗[ℂ] S) (w : ∀ k, ((Y k).subtype.lTensor F).range) :
+    clockForm (i.rTensor S) (j.rTensor S) δ f u g (fun k ↦ (w k : F ⊗[ℂ] S)) = 0 ↔
+      f ∈ (TensorProduct.mapIncl (j.toLinearMap.range.comap i.toLinearMap) (⨅ k, Y k)).range ∧
+        j.rTensor S g = δ • i.rTensor S f ∧ (∀ y, u y = δ • i.rTensor S f) ∧
+        ∀ k, (w k : F ⊗[ℂ] S) = δ • f'''
+statement = '''Let $F,M,G,S$ be finite-dimensional complex inner product spaces and $i\colon F\to M$, $j\colon G\to M$ isometries. Let $\delta>0$, $n\ge1$, $m\ge0$, $Y_1\supseteq\dots\supseteq Y_m$ subspaces of $S$, $D=\bigcap_kY_k$ ($D=S$ if $m=0$) and $F_0=\{f\in F: if\in\ran{j}\}$. For $f\in F\otimes S$, $u_y\in M\otimes S$, $g\in G\otimes S$ and $w_k\in F\otimes Y_k$, the clock form (\dref{clock-form}) of $i\otimes\one_S$ and $j\otimes\one_S$ vanishes if and only if $f\in F_0\otimes D$, $(j\otimes\one_S)g=\delta(i\otimes\one_S)f$, $u_y=\delta(i\otimes\one_S)f$ for all $y$ and $w_k=\delta f$ for all $k$.'''
+lean = "CftAnyons.ClockGapSpin.clockForm_eq_zero_iff"
+
+[[output]]
+name = "gap"
+type = '''[finite-dimensional complex inner product spaces F M G S] (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1)
+    {n m : ℕ} (hn : 1 ≤ n) (Y : Fin m → Submodule ℂ S) (hY : Antitone Y) {σ : ℝ} (hσ : 0 < σ)
+    (hi : ∀ f g, ∃ f' g', i f' = j g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i f - j g‖ ^ 2)
+    (f : F ⊗[ℂ] S) (u : Fin n → M ⊗[ℂ] S) (g : G ⊗[ℂ] S)
+    (w : ∀ k, ((Y k).subtype.lTensor F).range)
+    (hx : ∀ f₀ u₀ g₀ (w₀ : ∀ k, ((Y k).subtype.lTensor F).range),
+      clockForm (i.rTensor S) (j.rTensor S) δ f₀ u₀ g₀ (fun k ↦ (w₀ k : F ⊗[ℂ] S)) = 0 →
+      ⟪f₀, f⟫_ℂ + ∑ y, ⟪u₀ y, u y⟫_ℂ + ⟪g₀, g⟫_ℂ + ∑ k, ⟪(w₀ k : F ⊗[ℂ] S), w k⟫_ℂ = 0) :
+    δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2) *
+        (‖f‖ ^ 2 + ∑ y, ‖u y‖ ^ 2 + ‖g‖ ^ 2 + ∑ k, ‖w k‖ ^ 2) ≤
+      clockForm (i.rTensor S) (j.rTensor S) δ f u g (fun k ↦ (w k : F ⊗[ℂ] S))'''
+statement = '''In the setting of kernel let $\delta\le1$ and let $\sigma>0$ satisfy the hypothesis of comparison for $i$ and $j$. If $x=(f,u_1,\dots,u_n,g,w_1,\dots,w_m)$ is orthogonal to all zeros of the clock form of $i\otimes\one_S$ and $j\otimes\one_S$, then the value of the form at $x$ is at least
+$$\frac{\delta^2\sigma^2}{8(1+\sigma)^2(n+m+1)^2}\,\norm{x}^2,\qquad\norm{x}^2=\norm{f}^2+\sum_y\norm{u_y}^2+\norm{g}^2+\sum_k\norm{w_k}^2.$$'''
+lean = "CftAnyons.ClockGapSpin.le_clockForm_of_orthogonal"

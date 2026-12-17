@@ -1,0 +1,128 @@
+id = "offset-code"
+title = "Removing the multiplicity of the offsets"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L15"]
+source_files = ["research/sparse-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.OffsetCode"
+prover = ""
+reviewer = ""
+notes = '''L15 §3 without the clock: equation (2), the cyclic matrix K^last and its heat. S is the shift of the n spins, T that of the
+N registers on the sparse code D, and λ = N. The source's N > ‖K‖ is not needed for these outputs. It makes the eigenvalues of
+K^last below N those of K with their multiplicities, which is bottom-energies.band with W = E.
+The heat difference is an equality. With dim D ≤ N² (sparse-prefixes) it is at most N² e^{-tN}.
+The hypotheses on S, E_s and T are those that sparse-code.embedding proves, so they can be met. No categorical input enters.
+Equation (3) is principal-root.near. The comparison of the full annular heat with D E e^{-tK} E† D† needs the selector and
+comes with the scaling assembly. The local operators of L15 §4 are not covered.'''
+
+[[input]]
+kind = "module"
+name = "root"
+ref = "principal-root.root"
+type = "principalRoot R S is unitary, its R-th power is S, and it commutes with the commutant of S"
+
+[[input]]
+kind = "module"
+name = "eigen"
+ref = "principal-root.eigen"
+type = "S ξ = e^{iφ} ξ with φ ∈ (-π, π] → principalRoot R S ξ = e^{iφ/R} ξ"
+
+[[input]]
+kind = "module"
+name = "intertwine"
+ref = "reducing-sector.intertwine"
+type = "J† J = 1, Commute T (J J†) → e^{zT} J = J e^{z J†TJ}"
+
+[[input]]
+kind = "module"
+name = "tnorm_pos"
+ref = "trace-norm.pos"
+type = "0 ≤ X → traceNorm X = Tr X"
+
+[[input]]
+kind = "definition"
+ref = "coherent-offset"
+
+[[input]]
+kind = "definition"
+ref = "principal-root"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "isometry"
+type = '''[finite-dimensional complex inner product spaces H D] {R : ℕ} (hR : 1 ≤ R) (S : H ≃ₗᵢ[ℂ] H) (E : Fin R → H →ₗᵢ[ℂ] D)
+    (hE : ∀ s r, s ≠ r → ∀ x y, ⟪E s x, E r y⟫_ℂ = 0) (T : D ≃ₗᵢ[ℂ] D)
+    (hT : ∀ (s : Fin R) (x), T (E s x) =
+      if h : (s : ℕ) + 1 < R then E ⟨s + 1, h⟩ x else E ⟨0, s.pos⟩ (S x)) :
+    let S' : H →L[ℂ] H := S.toContinuousLinearEquiv
+    let V := coherentOffset E S'
+    V† ∘L V = 1 ∧ ∀ x, T (V x) = V (principalRoot R S' x)'''
+statement = '''Let $H,D$ be finite-dimensional complex inner product spaces, $S$ a unitary on $H$, $R\ge1$, and $E_0,\dots,E_{R-1}\colon H\to D$ isometries with pairwise orthogonal ranges. Let $Z=\proot{R}{S}$ and let $E$ be the coherent offset embedding (\dref{coherent-offset}). Let $T$ be a unitary on $D$ with $TE_s=E_{s+1}$ for $s<R-1$ and $TE_{R-1}=E_0S$. Then $\adj{E}E=\one_H$ and $TE=EZ$.'''
+lean = "CftAnyons.coherentOffset_spec"
+
+[[output]]
+name = "energy"
+type = '''[finite-dimensional complex inner product spaces H D] {R : ℕ} (hR : 1 ≤ R) (S : H ≃ₗᵢ[ℂ] H) (E : Fin R → H →ₗᵢ[ℂ] D)
+    (hE : ∀ s r, s ≠ r → ∀ x y, ⟪E s x, E r y⟫_ℂ = 0) (T : D ≃ₗᵢ[ℂ] D)
+    (hT : ∀ (s : Fin R) (x), T (E s x) =
+      if h : (s : ℕ) + 1 < R then E ⟨s + 1, h⟩ x else E ⟨0, s.pos⟩ (S x))
+    (K : H →L[ℂ] H) (hK : IsSelfAdjoint K) (hKS : ∀ x, K (S x) = S (K x)) (lam : ℝ) :
+    let V := coherentOffset E (S.toContinuousLinearEquiv : H →L[ℂ] H)
+    let L := V ∘L K ∘L V† + lam • (1 - V ∘L V†)
+    IsSelfAdjoint L ∧ (∀ v, T (L v) = L (T v)) ∧ ‖L‖ ≤ max ‖K‖ |lam| ∧
+      ∀ κ : ℝ, -κ • 1 ≤ K → -κ ≤ lam → -κ • 1 ≤ L'''
+statement = '''Let $H,D$ be finite-dimensional complex inner product spaces, $S$ a unitary on $H$, $R\ge1$, and $E_0,\dots,E_{R-1}\colon H\to D$ isometries with pairwise orthogonal ranges. Let $Z=\proot{R}{S}$ and let $E$ be the coherent offset embedding (\dref{coherent-offset}). Let $T$ be a unitary on $D$ with $TE_s=E_{s+1}$ for $s<R-1$ and $TE_{R-1}=E_0S$. Let $K$ be a self-adjoint operator on $H$ with $KS=SK$, $\lambda\in\RR$ and $L=EK\adj{E}+\lambda(\one_D-E\adj{E})$. Then $L$ is self-adjoint, $TL=LT$, $\norm{L}\le\max(\norm{K},\abs{\lambda})$, and $L\ge-\kappa\one$ for every $\kappa\in\RR$ with $K\ge-\kappa\one$ and $\lambda\ge-\kappa$.'''
+lean = "CftAnyons.coherentOffset_energy"
+
+[[output]]
+name = "heat"
+type = '''[finite-dimensional complex inner product spaces H D] {R : ℕ} (hR : 1 ≤ R) (S : H ≃ₗᵢ[ℂ] H) (E : Fin R → H →ₗᵢ[ℂ] D)
+    (hE : ∀ s r, s ≠ r → ∀ x y, ⟪E s x, E r y⟫_ℂ = 0)
+    (K : H →L[ℂ] H) (hK : IsSelfAdjoint K) (lam t : ℝ) :
+    let V := coherentOffset E (S.toContinuousLinearEquiv : H →L[ℂ] H)
+    let L := V ∘L K ∘L V† + lam • (1 - V ∘L V†)
+    traceNorm (exp (-t • L) - V ∘L exp (-t • K) ∘L V†) =
+        ((finrank ℂ D : ℝ) - finrank ℂ H) * Real.exp (-t * lam) ∧
+      (LinearMap.trace ℂ D (exp (-t • L) : D →L[ℂ] D)).re =
+        (LinearMap.trace ℂ H (exp (-t • K) : H →L[ℂ] H)).re +
+          ((finrank ℂ D : ℝ) - finrank ℂ H) * Real.exp (-t * lam)'''
+statement = '''Let $H,D$ be finite-dimensional complex inner product spaces, $S$ a unitary on $H$, $R\ge1$, and $E_0,\dots,E_{R-1}\colon H\to D$ isometries with pairwise orthogonal ranges. Let $Z=\proot{R}{S}$ and let $E$ be the coherent offset embedding (\dref{coherent-offset}). Let $K$ be self-adjoint on $H$, $\lambda,t\in\RR$ and $L=EK\adj{E}+\lambda(\one_D-E\adj{E})$. Then
+$$\tnorm{\ee^{-tL}-E\ee^{-tK}\adj{E}}=(\dimn{D}-\dimn{H})\,\ee^{-t\lambda},\qquad\Tr\ee^{-tL}=\Tr\ee^{-tK}+(\dimn{D}-\dimn{H})\,\ee^{-t\lambda}.$$'''
+lean = "CftAnyons.coherentOffset_heat"
+
+[[output]]
+name = "rotation"
+type = '''[finite-dimensional complex inner product spaces H D] {R : ℕ} (S : H ≃ₗᵢ[ℂ] H) (E : Fin R → H →ₗᵢ[ℂ] D) (T : D ≃ₗᵢ[ℂ] D)
+    (hT : ∀ (s : Fin R) (x), T (E s x) =
+      if h : (s : ℕ) + 1 < R then E ⟨s + 1, h⟩ x else E ⟨0, s.pos⟩ (S x))
+    (φ : ℝ) (hφ : φ ∈ Set.Ioc (-Real.pi) Real.pi) (ξ : H)
+    (hξ : S ξ = Complex.exp (φ * Complex.I) • ξ) :
+    let V := coherentOffset E (S.toContinuousLinearEquiv : H →L[ℂ] H)
+    T (V ξ) = Complex.exp ((φ / R : ℝ) * Complex.I) • V ξ'''
+statement = '''Let $S$, $E_s$ and $T$ be as in isometry, where the ranges of the $E_s$ need not be orthogonal. If $\phi\in(-\pi,\pi]$ and $\xi\in H$ with $S\xi=\ee^{\ii\phi}\xi$, then $TE\xi=\ee^{\ii\phi/R}E\xi$.'''
+lean = "CftAnyons.coherentOffset_rotation"

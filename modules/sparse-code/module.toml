@@ -1,0 +1,82 @@
+id = "sparse-code"
+title = "The sparse code, its prefix spaces and its shift"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L15"]
+source_files = ["research/sparse-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.SparseCode"
+prover = ""
+reviewer = ""
+notes = '''L15 §1 as operators: sparse-prefixes has the combinatorics of the words, here are the spaces and maps they span. The spin
+space V_n has an orthonormal basis indexed by the finite set V, so V_n^{⊗n} is the space of functions on Fin n → V and
+(ℂ ⊕ V_n)^{⊗N} that on Fin (n*R) → Option V. The space sparsePrefixSpace n R V k is the source's T_k ⊗ W^{⊗(N-k)}, so all of them
+lie in one space, as §2 uses them. The branch of L15 has the N - 1 heads T_2, …, T_N, which is the family in the third part of spaces; it is the
+input Y of clock-gap-spin. The output embedding gives exactly the hypotheses of offset-code, with D the sparse code: the two were
+put together in Lean on 2026-12-17. It is also the example that those hypotheses can be met.
+E_s and T are determined by the first two clauses of embedding, so the existential hides nothing.
+The types also allow R = 0, where the code is 0 and both sides of the dimension formula are 0.'''
+
+[[input]]
+kind = "module"
+name = "card_words"
+ref = "sparse-prefixes.card_words"
+type = "(s, x) ↦ sparseWord s x is injective, with R * d ^ n values"
+
+[[input]]
+kind = "module"
+name = "prefix_restrict"
+ref = "sparse-prefixes.prefix_restrict"
+type = "restrictions of sparse prefixes are sparse prefixes; for R ≥ 2 and d ≥ 1 every letter is a prefix of length 1"
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "sparse-prefixes.shift"
+type = "sparseWord s x ∘ (finRotate N).symm = sparseWord (s+1) x, or sparseWord 0 (x ∘ (finRotate n).symm) for s = R - 1"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "spaces"
+type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
+    Antitone (sparsePrefixSpace n R V) ∧
+    (2 ≤ R → 1 ≤ Fintype.card V → sparsePrefixSpace n R V 1 = ⊤) ∧
+    (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
+      sparsePrefixSpace n R V (n * R)) ∧
+    finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
+statement = '''Let $n,R\ge1$, $N=nR$, $V$ a finite set with $d$ elements and $D_k$ the sparse prefix spaces (\dref{sparse-prefix-space}). Then $D_k\supseteq D_l$ for $k\le l$. If $R\ge2$ and $d\ge1$, $D_1$ is the whole space. If $N\ge2$, $\bigcap_{k=2}^{N}D_k=D_N$. The sparse code $D_N$ has dimension $Rd^n$.'''
+lean = "CftAnyons.sparsePrefixSpace_spec"
+
+[[output]]
+name = "embedding"
+type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
+    let D := sparsePrefixSpace n R V (n * R)
+    ∃ (E : Fin R → EuclideanSpace ℂ (Fin n → V) →ₗᵢ[ℂ] D) (T : D ≃ₗᵢ[ℂ] D),
+      (∀ s x, (E s (EuclideanSpace.single x 1) : EuclideanSpace ℂ (Fin (n * R) → Option V)) =
+        EuclideanSpace.single (sparseWord s x) 1) ∧
+      (∀ v, (T v : EuclideanSpace ℂ (Fin (n * R) → Option V)) = wordShift (n * R) (Option V) v) ∧
+      (∀ s r, s ≠ r → ∀ x y, ⟪E s x, E r y⟫_ℂ = 0) ∧ ⨆ s, (E s).toLinearMap.range = ⊤ ∧
+      ∀ (s : Fin R) (x), T (E s x) =
+        if h : (s : ℕ) + 1 < R then E ⟨s + 1, h⟩ x else E ⟨0, s.pos⟩ (wordShift n V x)'''
+statement = '''Let $n,R\ge1$, $N=nR$, $V$ a finite set and $D=D_N$ the sparse code. There are isometries $E_s$, $0\le s<R$, from the functions on the words $\upto{n}\to V$ to $D$ with $E_s\sv{x}=\sv{e(s,x)}$ for every word $x$, and the word shift $S_N$ restricts to a unitary $T$ of $D$. The ranges of the $E_s$ are pairwise orthogonal with sum $D$, $TE_s=E_{s+1}$ for $s<R-1$, and $TE_{R-1}=E_0S_n$ with the word shift $S_n$.'''
+lean = "CftAnyons.exists_sparseEmbedding"

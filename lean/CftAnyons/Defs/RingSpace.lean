@@ -16,9 +16,12 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 For `z = (a, e)` in the centre and a pairing of `a` with `a'`, the states `a ⟶ Y^M` of the ring with
 `M` cells are a finite-dimensional Hilbert space for the trace form. The space `RingSpace z a' Y M`
-is a type of its own that carries `a'` as a parameter. So the morphism space gets no norm, and two
-pairings give two types. All instances come from `ExactPairing.traceFormCore`. Linear maps are given
-on the morphism space, and `ringOp` reads them as bounded operators on the Hilbert space.
+is a type synonym of the morphism space that carries `a'` as a parameter. So the morphism space gets
+no norm, and instance search finds the norm of `RingSpace z a' Y M` from the pairing of `a` with
+`a'`. The synonym unfolds to the morphism space. It does not stop a state for one dual from being
+read as a state for another, and two pairings with the same `a'` give two norms on one type. All
+instances come from `ExactPairing.traceFormCore`. Linear maps are given on the morphism space, and
+`ringOp` reads them as bounded operators on the Hilbert space.
 
 ## Main definitions
 
@@ -41,8 +44,8 @@ open MonoidalCategory ExactPairing
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
 
-/-- The states of the punctured ring with `M` cells, as a type that carries the dual `a'` whose
-pairing gives the inner product. `db: ring-hilbert-space` -/
+/-- The states of the punctured ring with `M` cells, as a type synonym that carries the dual `a'`
+whose pairing gives the inner product. `db: ring-hilbert-space` -/
 def RingSpace (z : Center C) (_a' Y : C) (M : ℕ) : Type v := z.1 ⟶ tensorPow Y M
 
 variable [DaggerCategory C] [IsUnitaryFusionCategory C]

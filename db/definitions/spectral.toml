@@ -63,3 +63,21 @@ statement = 'Let $K$ and $H$ be Hilbert spaces, $U\colon K\to H$ a bounded opera
 lean = "CftAnyons.LowBand"
 lean_status = "project"
 uses = ["isometry", "loewner-order", "self-adjoint", "adjoint", "norm", "one", "real"]
+
+[[definition]]
+id = "bottom-energy"
+term = "bottom energy"
+statement = '''Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$ and $0\le j<\dimn{H}$. The bottom energy $\lowe{T}{j}$ is the least real $c$ with $\dimn{\specle{T}{c}}>j$. So $\lowe{T}{0}\le\lowe{T}{1}\le\dots$ are the eigenvalues of $T$ in increasing order with multiplicity. (For $j\ge\dimn{H}$ the Lean declaration has the junk value $0$; every statement about it assumes $j<\dimn{H}$.)'''
+lean = "CftAnyons.bottomEnergy"
+lean_status = "todo"
+uses = ["spectral-subspace-le", "finrank", "bottom-energy-symbol"]
+lean_form = '''noncomputable def bottomEnergy (T : H →L[ℂ] H) (j : ℕ) : ℝ := sInf {c | j < finrank ℂ (spectralSubspaceLE T c)}'''
+
+[[definition]]
+id = "principal-root"
+term = "principal root of a unitary"
+statement = '''Let $S$ be a unitary operator on a finite-dimensional complex inner product space and $R\ge1$. The principal root $\proot{R}{S}$ is the value at $S$ of the function $\ee^{\ii\phi}\mapsto\ee^{\ii\phi/R}$, $\phi\in(-\pi,\pi]$, on the unit circle. This function jumps at $-1$, but the spectrum of $S$ is finite, so it is continuous there and the continuous functional calculus applies. In infinite dimension the Lean declaration can take the junk value of the calculus; every statement about it assumes finite dimension.'''
+lean = "CftAnyons.principalRoot"
+lean_status = "todo"
+uses = ["unitary", "euler", "imaginary-unit", "principal-root-symbol"]
+lean_form = '''noncomputable def principalRoot (R : ℕ) (S : H →L[ℂ] H) : H →L[ℂ] H := cfc (fun z : ℂ ↦ Complex.exp ((z.arg / R : ℝ) * Complex.I)) S'''

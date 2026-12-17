@@ -35,19 +35,31 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | modes: Lean of ratio-bank-routing and wedge-pairs | fusion: Lean of support-iteration. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | limits: Lean of R3 and A3 | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Opus | free, held until Claude is clearly under pace | fusion: Lean of support-iteration. carrier: proofs of clock-gap-spin, sparse-code, bottom-energies. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | limits: Lean of R3 and A3 | carrier: proofs of two-stage-heat, reducing-sector, principal-root, offset-code. modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | carrier: Lean review of `t3/hardcore-ring-bound-hopping` | advisor: the first audit of the whole library (`briefs/audit.md`), once the branches now in flight have landed. modes: Lean of ratio-bank-unitary, as a trial prover. Lean checks the proof, so the risk is low |
+| Muse | modes: Lean of ratio-bank-unitary, as a trial prover. Lean checks the proof, so the risk is low | decided after the trial |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
 
-Tranche 1: L8 §2 equation (3) first, the dimension-independent comparison of a perturbed low band, then
-the heat comparison of L8 as its own module. L10 §2, the hard-core hopping bound in each mark count. The
-scalar, unit-only part of L7, L14 §§2 and 3 and L15 §§1 and 2 (legal words, path kernel and gap, the sweep,
-sparse prefixes). No constant may depend on a dimension.
+Tranche 1 is done (339a043): all 15 modules verified. It covers L8 §2 and its heat comparison, L10 §2, and the
+scalar, unit-only part of L7, L14 §§2 and 3 and L15 §§1 and 2. The full rows are not proved.
+
+Tranche 2, towards L10 §3, L14 §3 and L15:
+1. heat for two nested gaps; 2. reducing sectors; 3. `clock-gap` with a spin factor; 8. L15 §3, removing the
+offset multiplicity. These need no categorical input and come first. Then 4. the selector as an operator on the sum
+over words (carrier owns it, the advisor sees its database entries first), 5. compressions to the one-mark kernel,
+6. the coherent state and its idle replacement, 7. the scaling assembly. No constant may depend on a dimension.
+
+Items 1, 2, 3 and 8 and the bottom energies of L8 are open as seven modules (9bc2871). The advisor read all 24
+statements and agrees with them. The Lamport review may be waived for a module that follows the argument of its source
+in at most 20 steps. Where the source only states the result, as for the bottom energies, the proof is reviewed, by
+Neon if it is free. Carrier writes the database entries for item 4 when Claude is under pace.
+
+Categorical input enters as visible hypotheses that the unit-only scalar code satisfies. Fusion proves them
+later from A1 and L7 §§1 to 3. The compatibility condition of `clock-gap` is a named input at every use.
 
 ## modes: one-particle waves, banks and Fock space
 
@@ -67,6 +79,10 @@ Tranche 1: R1 and R1′ (Virasoro from Ward identities and locality), R17 and R1
 R3 (range obstruction), E1 (generators from strip limits), A3 and A4 (annular certification), D1 and D2
 (concentration of raw weights). Then L60 and L65, which need no net input.
 
+From the first audit, with the next Lean task: the trivial local mode system as an `example` next to its
+definition, and the local instance `LieRing.ofAssociativeRing` in every new file about brackets of operators.
+L60 must not use `spectralSubspaceLE`, which misses the continuous spectrum.
+
 ## fusion: fusion rings, unitary fusion categories and punctured rings
 
 Goal of the strand: the categorical kinematics that the lattice models use, up to the annular
@@ -77,6 +93,11 @@ H2 (half-E8 rules, no braiding), K10 (least generating site) at the level of fus
 Lean design of unitary fusion categories in `lean/CftAnyons/Defs/`, which the advisor approves before
 anything depends on it. Once it is approved, A1, A2, W10, W18 and L7 §§1 to 3 come before K1, K10 and K12,
 because the main line needs them.
+
+From the first audit (`audits/2026-12-17.md`), before the main line uses A1 and A2 for concrete objects:
+two standard pairings of the same objects give the same trace form; an endomorphism of a simple object of the
+unitary centre is a scalar. Before more K rows: Frobenius–Perron dimensions exist for every fusion ring; the
+fusion ring of a fusion category.
 
 ## Later
 

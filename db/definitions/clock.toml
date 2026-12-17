@@ -4,9 +4,23 @@
 id = "hardcore-move"
 term = "hard-core move"
 statement = '''Let $n\ge1$ and $k\in\NN$, and let the configurations be the sets $A\subseteq\upto{n}$ with $\card{A}=k$. A hard-core move is a pair $(A,a)$ with $a\in A$ and $a^+\notin A$, where $a^+=a+1$ for $a<n-1$ and $(n-1)^+=0$. It leads from $A$ to $A^{a}=(A\setminus\{a\})\cup\{a^+\}$. Moves are counted as pairs, so for $n=2$ two moves connect $\{0\}$ and $\{1\}$, one in each direction.'''
-lean = "CftAnyons.HardcoreMove n k, the subtype of pairs (A : Set.powersetCard (Fin n) k) × Fin n with a ∈ A ∧ finRotate n a ∉ A, with its target"
-lean_status = "todo"
+lean = "CftAnyons.HardcoreMove"
+lean_status = "project"
 uses = ["fin", "card"]
+
+[[definition]]
+id = "hardcore-move-source"
+term = "source of a hard-core move"
+statement = '''The configuration $A$ of the move $(A,a)$ in \dref{hardcore-move}.'''
+lean = "CftAnyons.HardcoreMove.source"
+lean_status = "project"
+
+[[definition]]
+id = "hardcore-move-target"
+term = "target of a hard-core move"
+statement = '''The configuration $A^a$ of the move $(A,a)$ in \dref{hardcore-move}.'''
+lean = "CftAnyons.HardcoreMove.target"
+lean_status = "project"
 
 [[definition]]
 id = "clock-letter"
@@ -68,3 +82,34 @@ uses = ["isometry", "norm"]
 lean_form = '''noncomputable def clockForm (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) (δ : ℝ) {n m : ℕ} (f : F) (u : Fin n → M) (g : G) (w : Fin m → F) : ℝ :=
   ∑ y : Fin (n + 1), ‖(Fin.snoc u (j g) : Fin (n + 1) → M) y - (Fin.cons (δ • i f) u : Fin (n + 1) → M) y‖ ^ 2 +
     ∑ k : Fin m, ‖w k - (Fin.cons (δ • f) w : Fin (m + 1) → F) k.castSucc‖ ^ 2'''
+
+[[definition]]
+id = "word-shift"
+term = "word shift"
+statement = '''Let $\mathcal A$ be a finite set of letters and $n\ge0$. On the space of complex functions on the words $w\colon\upto{n}\to\mathcal A$, with the standard inner product and basis vectors $\sv{w}$, the word shift $S_n$ is the unitary with $S_n\sv{w}=\sv{w'}$, $w'_t=w_{t-1}$ for $t\ge1$ and $w'_0=w_{n-1}$. It is the cyclic right shift of $n$ spins with orthonormal basis $\mathcal A$.'''
+lean = "CftAnyons.wordShift"
+lean_status = "todo"
+uses = ["fin", "site-vector", "unitary"]
+lean_form = '''noncomputable def wordShift (n : ℕ) (α : Type*) [Fintype α] : EuclideanSpace ℂ (Fin n → α) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin n → α) :=
+  LinearIsometryEquiv.piLpCongrLeft 2 ℂ ℂ ((finRotate n).arrowCongr (Equiv.refl α))'''
+
+[[definition]]
+id = "sparse-prefix-space"
+term = "sparse prefix space"
+statement = '''Let $n,R,N$ and $\mathcal V$ be as in \dref{sparse-word} and $k\in\NN$. The sparse prefix space $\mathcal D_k$ is the span, in the space of complex functions on the words $\upto{N}\to\mathcal V\sqcup\{\mathrm{blank}\}$, of the basis vectors $\sv{w}$ of all words $w$ that agree with some sparse word at every position $t<k$. At the positions $t\ge k$ the word is arbitrary. The sparse code is $\mathcal D=\mathcal D_N$, the span of the $\sv{w}$ with $w$ a sparse word.'''
+lean = "CftAnyons.sparsePrefixSpace"
+lean_status = "todo"
+uses = ["sparse-word", "site-vector", "span", "fin"]
+lean_form = '''def sparsePrefixSpace (n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (k : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Fin (n * R) → Option V)) :=
+  Submodule.span ℂ {v | ∃ w : Fin (n * R) → Option V, v = EuclideanSpace.single w 1 ∧
+    ∃ (s : Fin R) (x : Fin n → V), ∀ t : Fin (n * R), (t : ℕ) < k → w t = sparseWord s x t}'''
+
+[[definition]]
+id = "coherent-offset"
+term = "coherent offset embedding"
+statement = '''Let $H$ and $D$ be finite-dimensional complex inner product spaces, $R\ge1$, $E_0,\dots,E_{R-1}\colon H\to D$ isometries, $S$ a unitary on $H$ and $Z=\proot{R}{S}$. The coherent offset embedding is $E=R^{-1/2}\sum_{s=0}^{R-1}E_s(\adj{Z})^s$.'''
+lean = "CftAnyons.coherentOffset"
+lean_status = "todo"
+uses = ["principal-root", "isometry", "unitary"]
+lean_form = '''noncomputable def coherentOffset {R : ℕ} (E : Fin R → H →ₗᵢ[ℂ] D) (S : H →L[ℂ] H) : H →L[ℂ] D :=
+  ((√(R : ℝ))⁻¹ : ℝ) • ∑ s, (E s).toContinuousLinearMap ∘L star (principalRoot R S) ^ (s : ℕ)'''

@@ -1,0 +1,52 @@
+id = "principal-root"
+title = "The principal root of a unitary"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L15"]
+source_files = ["research/sparse-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.PrincipalRoot"
+prover = ""
+reviewer = ""
+notes = '''L15 §3, the operator Z_R and equation (3). Here it stands alone, for any unitary S on a finite-dimensional space. The
+output near is (3) with its constant: for eigenvalues e^{2πi(h_a - t)/n} with fixed h_a and large n it gives O(1/n),
+uniformly in s ≤ R. The source has s < R.
+The branch is fixed at -1 by φ ∈ (-π, π]. No categorical input enters. The unit-only instance is the word shift.'''
+
+[[input]]
+kind = "definition"
+ref = "principal-root"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "root"
+type = '''[finite-dimensional complex inner product spaces H] (R : ℕ) (hR : 1 ≤ R) (S : H →L[ℂ] H) (hS : S ∈ unitary (H →L[ℂ] H)) :
+    principalRoot R S ∈ unitary (H →L[ℂ] H) ∧ principalRoot R S ^ R = S ∧
+      ∀ K : H →L[ℂ] H, Commute K S → Commute K (principalRoot R S)'''
+statement = '''Let $S$ be a unitary operator on a finite-dimensional complex inner product space $H$ and $R\ge1$. Then $\proot{R}{S}$ is unitary, its $R$-th power is $S$, and it commutes with every operator that commutes with $S$.'''
+lean = "CftAnyons.principalRoot_spec"
+
+[[output]]
+name = "eigen"
+type = '''[finite-dimensional complex inner product spaces H] (R : ℕ) (S : H →L[ℂ] H) (hS : S ∈ unitary (H →L[ℂ] H)) (φ : ℝ)
+    (hφ : φ ∈ Set.Ioc (-Real.pi) Real.pi) (ξ : H) (hξ : S ξ = Complex.exp (φ * Complex.I) • ξ) :
+    principalRoot R S ξ = Complex.exp ((φ / R : ℝ) * Complex.I) • ξ'''
+statement = '''Let $S$ be as in root, $\phi\in(-\pi,\pi]$ and $\xi\in H$ with $S\xi=\ee^{\ii\phi}\xi$. Then $\proot{R}{S}\xi=\ee^{\ii\phi/R}\xi$.'''
+lean = "CftAnyons.principalRoot_apply_of_eigenvector"
+
+[[output]]
+name = "near"
+type = '''[finite-dimensional complex inner product spaces H] (R : ℕ) (S : H →L[ℂ] H) (hS : S ∈ unitary (H →L[ℂ] H)) {ι : Type*}
+    [Fintype ι] (φ : ι → ℝ) (hφ : ∀ a, φ a ∈ Set.Ioc (-Real.pi) Real.pi) (ξ : ι → H)
+    (hξ : ∀ a, S (ξ a) = Complex.exp (φ a * Complex.I) • ξ a) (s : ℕ) (hs : s ≤ R) :
+    ‖(star (principalRoot R S) ^ s) (∑ a, ξ a) - ∑ a, ξ a‖ ≤ ∑ a, |φ a| * ‖ξ a‖'''
+statement = '''Let $S$ be as in root, $Z=\proot{R}{S}$, and $(\xi_a)_{a\in A}$ a finite family in $H$ with $S\xi_a=\ee^{\ii\phi_a}\xi_a$ and $\phi_a\in(-\pi,\pi]$. Put $\xi=\sum_a\xi_a$. Then $\norm{(\adj{Z})^s\xi-\xi}\le\sum_a\abs{\phi_a}\norm{\xi_a}$ for every $0\le s\le R$.'''
+lean = "CftAnyons.norm_star_principalRoot_pow_sub_le"

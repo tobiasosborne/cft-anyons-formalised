@@ -1,0 +1,92 @@
+id = "reducing-sector"
+title = "A reducing sector with high energy outside carries the heat"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L10", "L14"]
+source_files = ["research/mobile-selector.md", "research/mobile-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.ReducingSector"
+prover = ""
+reviewer = ""
+notes = '''The step of L10 §3 item 1 and L14 §3 that removes the mark counts M ≠ 1. The sources bound the energy in each such sector
+below and then compare heats in the sector M = 1 alone. The output off turns bounds in the single sectors into one bound on
+the orthogonal complement of the chosen sector. The output heat says that any heat comparison in the sector, for instance
+two-stage-heat or low-band-heat, lifts to the whole space at the cost dim·e^{-tμ}. No trace norm of a direct sum is needed.
+The operator in off need not be self-adjoint, and X in heat is arbitrary: it is D e^{-tK₀} D† in the applications, and
+then J X J† = (JD) e^{-tK₀} (JD)†. The time evolution lifts by intertwine with no error.
+No categorical input enters. The V_i are later the spans of the words with i marks; hardcore-hopping.mark_count gives μ.'''
+
+[[input]]
+kind = "module"
+name = "heat_bound"
+ref = "effective-heat.heat_bound"
+type = "heat bound for a self-adjoint T with a reducing isometry W, used with W = D = J, K₀ = J† T J, ε = η = 0"
+
+[[input]]
+kind = "module"
+name = "tnorm_norm"
+ref = "trace-norm.norm"
+type = "traceNorm is a norm"
+
+[[input]]
+kind = "module"
+name = "tnorm_ideal"
+ref = "trace-norm.ideal"
+type = "traceNorm (A X B) ≤ ‖A‖ * traceNorm X * ‖B‖"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "off"
+type = '''[finite-dimensional complex inner product spaces H] {ι : Type*} [Fintype ι] (V : ι → Submodule ℂ H)
+    (hV : OrthogonalFamily ℂ (fun i ↦ V i) fun i ↦ (V i).subtypeₗᵢ) (hsum : ⨆ i, V i = ⊤)
+    (T : H →L[ℂ] H) (hT : ∀ i, ∀ x ∈ V i, T x ∈ V i) (i₀ : ι) (μ : ℝ)
+    (hμ : ∀ i ≠ i₀, ∀ x ∈ V i, μ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ) :
+    Commute T (V i₀).starProjection ∧
+      ∀ x ∈ (V i₀)ᗮ, μ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space, $(V_i)_{i\in I}$ a finite family of pairwise orthogonal subspaces with sum $H$, and $T$ an operator on $H$ with $TV_i\subseteq V_i$ for all $i$. Let $i_0\in I$ and $\mu\in\RR$ with $\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$ for all $x\in V_i$ and all $i\ne i_0$. Then $T$ commutes with $\projon{V_{i_0}}$, and $\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$ for all $x\in\orth{V_{i_0}}$.'''
+lean = "CftAnyons.Sector.commute_and_le_re_inner"
+
+[[output]]
+name = "intertwine"
+type = '''[finite-dimensional complex inner product spaces H₁ H] (J : H₁ →L[ℂ] H) (hJ : J† ∘L J = 1) (T : H →L[ℂ] H)
+    (hc : Commute T (J ∘L J†)) (z : ℂ) :
+    exp (z • T) ∘L J = J ∘L exp (z • (J† ∘L T ∘L J))'''
+statement = '''Let $J\colon H_1\to H$ be an isometry of finite-dimensional complex inner product spaces and $T$ an operator on $H$ that commutes with $J\adj{J}$. Then $\ee^{zT}J=J\ee^{z\,\adj{J}TJ}$ for every $z\in\CC$.'''
+lean = "CftAnyons.Sector.exp_comp_isometry"
+
+[[output]]
+name = "heat"
+type = '''[finite-dimensional complex inner product spaces H₁ H] (J : H₁ →L[ℂ] H) (hJ : J† ∘L J = 1) (T : H →L[ℂ] H) (hT : IsSelfAdjoint T)
+    (hc : Commute T (J ∘L J†)) (μ : ℝ)
+    (hμ : ∀ x ∈ J.rangeᗮ, μ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ) (X : H₁ →L[ℂ] H₁)
+    (t : ℝ) (ht : 0 ≤ t) :
+    traceNorm (exp (-t • T) - J ∘L X ∘L J†) ≤
+      traceNorm (exp (-t • (J† ∘L T ∘L J)) - X) +
+        ((finrank ℂ H : ℝ) - finrank ℂ H₁) * Real.exp (-t * μ)'''
+statement = '''Let $J$ and $T$ be as in intertwine, $T$ self-adjoint, and $\mu\in\RR$ with $\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$ for all $x\in\orth{(\ran{J})}$. Then for every operator $X$ on $H_1$ and every $t\ge0$
+$$\tnorm{\ee^{-tT}-JX\adj{J}}\le\tnorm{\ee^{-t\,\adj{J}TJ}-X}+(\dimn{H}-\dimn{H_1})\,\ee^{-t\mu}.$$'''
+lean = "CftAnyons.Sector.traceNorm_heat_sub_le"
