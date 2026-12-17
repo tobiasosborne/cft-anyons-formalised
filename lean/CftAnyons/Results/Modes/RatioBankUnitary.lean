@@ -627,4 +627,247 @@ theorem map_isometryEquiv (α : ℝ) :
   rw [h2] at h1
   exact h1
 
+/-- The detail plane waves with labels in `ℤ + α` in the window `[-D + h, D + h)` span
+the detail ring. -/
+private theorem span_detailWaves (α : ℝ) :
+    Submodule.span ℂ {x : EuclideanSpace ℂ (Fin (2 * d.shift)) | ∃ q, (∃ m : ℤ, q = m + α) ∧
+      -d.shift + d.width ≤ q ∧ q < d.shift + d.width ∧ x = planeWaveVec (2 * d.shift) q} = ⊤ := by
+  obtain ⟨j, q, hj, hq, e, he1, he2⟩ := d.exists_inputBasis α
+  have hqf : ∀ i, (∃ m : ℤ, q i = m + α) ∧ -d.shift + d.width ≤ q i ∧
+      q i < d.shift + d.width := by
+    intro i
+    have hi : q i ∈ Set.range q := ⟨i, rfl⟩
+    rwa [hq.2] at hi
+  have hv : Orthonormal ℂ (fun i ↦ planeWaveVec (2 * d.shift) (q i)) := by
+    rw [orthonormal_iff_ite]
+    intro i k
+    rw [Modes.inner_planeWaveVec_of_abs_sub_lt _ (hqf i).1 (hqf k).1 (by
+      rw [abs_lt]; push_cast
+      constructor <;> linarith [(hqf i).2.1, (hqf i).2.2, (hqf k).2.1, (hqf k).2.2])]
+    simp only [hq.1.eq_iff]
+  obtain ⟨b, hb⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq
+    (v := fun i ↦ planeWaveVec (2 * d.shift) (q i)) (s := Set.univ)
+    (by simp [finrank_euclideanSpace]) (hv.comp Subtype.val Subtype.val_injective)
+  rw [Submodule.eq_top_iff']
+  intro x
+  have hx : x ∈ Submodule.span ℂ (Set.range fun i ↦ planeWaveVec (2 * d.shift) (q i)) := by
+    have hrange : Set.range (fun i ↦ planeWaveVec (2 * d.shift) (q i)) = Set.range b := by
+      ext y
+      constructor
+      · rintro ⟨i, rfl⟩; exact ⟨i, hb i (Set.mem_univ i)⟩
+      · rintro ⟨i, rfl⟩; exact ⟨i, (hb i (Set.mem_univ i)).symm⟩
+    have htop : Submodule.span ℂ (Set.range b) = ⊤ := b.toBasis.span_eq
+    rw [hrange, htop]; exact Submodule.mem_top
+  refine Submodule.span_mono (fun y hy ↦ ?_) hx
+  obtain ⟨i, rfl⟩ := hy
+  exact ⟨q i, (hqf i).1, (hqf i).2.1, (hqf i).2.2, rfl⟩
+
+/-- The bank maps the span of the coarse plane waves of run `δ`, together with the whole
+detail summand `δ`, onto the span of the fine plane waves of run `δ`.
+`module: ratio-bank-unitary.fills` -/
+theorem map_run (α : ℝ) (δ : Fin 2) :
+    (Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -d.a < j ∧ j ≤ d.a ∧
+        x = d.coarse (planeWaveVec (4 * d.a) (j + 2 * (δ : ℕ) * d.a))} ⊔
+      LinearMap.range (d.detail δ).toLinearMap).map (d.map α) =
+    Submodule.span ℂ {x | ∃ q, (∃ m : ℤ, q = m + α) ∧ -d.b < q ∧ q ≤ d.b ∧
+      x = planeWaveVec (4 * d.b) (q + 2 * (δ : ℕ) * d.b)} := by
+  obtain ⟨ha, hb, hD, habD, hw0, hwa, hwD, hab⟩ := d.basic_facts
+  have memT : ∀ {q : ℝ}, (∃ m : ℤ, q = m + α) → -d.b < q → q ≤ d.b →
+      planeWaveVec (4 * d.b) (q + 2 * (δ : ℕ) * d.b) ∈
+        Submodule.span ℂ {x | ∃ q, (∃ m : ℤ, q = m + α) ∧ -d.b < q ∧ q ≤ d.b ∧
+          x = planeWaveVec (4 * d.b) (q + 2 * (δ : ℕ) * d.b)} := by
+    intro q hq h1 h2
+    exact Submodule.subset_span ⟨q, hq, h1, h2, rfl⟩
+  have memCoarseMap : ∀ {j : ℝ}, (∃ m : ℤ, j = m + α) → -d.a < j → j ≤ d.a →
+      d.map α (d.coarse (planeWaveVec (4 * d.a) (j + 2 * (δ : ℕ) * d.a))) ∈
+        (Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -d.a < j ∧ j ≤ d.a ∧
+            x = d.coarse (planeWaveVec (4 * d.a) (j + 2 * (δ : ℕ) * d.a))} ⊔
+          LinearMap.range (d.detail δ).toLinearMap).map (d.map α) := by
+    intro j hj h1 h2
+    exact Submodule.mem_map_of_mem (Submodule.mem_sup_left
+      (Submodule.subset_span ⟨j, hj, h1, h2, rfl⟩))
+  have memDetailMap : ∀ v : EuclideanSpace ℂ (Fin (2 * d.shift)),
+      d.map α (d.detail δ v) ∈
+        (Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -d.a < j ∧ j ≤ d.a ∧
+            x = d.coarse (planeWaveVec (4 * d.a) (j + 2 * (δ : ℕ) * d.a))} ⊔
+          LinearMap.range (d.detail δ).toLinearMap).map (d.map α) :=
+    fun v ↦ Submodule.mem_map_of_mem (Submodule.mem_sup_right
+      (LinearMap.mem_range.mpr ⟨v, rfl⟩))
+  have block_mem : ∀ {j : ℝ}, (∃ m : ℤ, j = m + α) → -d.width < j → j < d.width →
+      planeWaveVec (4 * d.b) (j - d.shift + 2 * (δ : ℕ) * d.b) ∈
+          (Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -d.a < j ∧ j ≤ d.a ∧
+              x = d.coarse (planeWaveVec (4 * d.a) (j + 2 * (δ : ℕ) * d.a))} ⊔
+            LinearMap.range (d.detail δ).toLinearMap).map (d.map α) ∧
+        planeWaveVec (4 * d.b) (j + d.shift + 2 * (δ : ℕ) * d.b) ∈
+          (Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -d.a < j ∧ j ≤ d.a ∧
+              x = d.coarse (planeWaveVec (4 * d.a) (j + 2 * (δ : ℕ) * d.a))} ⊔
+            LinearMap.range (d.detail δ).toLinearMap).map (d.map α) := by
+    intro j hj hj1 hj2
+    have hU := memCoarseMap hj (by linarith) (by linarith)
+    rw [d.map_coarse_planeWave δ hj (by linarith) (by linarith)] at hU
+    have hq : ∃ m : ℤ, (j + d.shift : ℝ) = m + α :=
+      grid_add hj (m := (d.shift : ℤ)) (by push_cast; ring)
+    have hV := memDetailMap (planeWaveVec (2 * d.shift) (j + d.shift))
+    rw [d.map_detail_planeWave_of_mixing δ hq (by linarith) (by linarith),
+      show (j + (d.shift : ℝ) - 2 * (d.shift : ℝ) + 2 * (δ : ℕ) * d.b) =
+        j - d.shift + 2 * (δ : ℕ) * d.b by ring, add_sub_cancel_right] at hV
+    have hE : conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+        Complex.exp (↑(d.detailPhase j) * Complex.I) = 1 := by
+      rw [Complex.conj_mul', show ‖Complex.exp (↑(d.detailPhase j) * Complex.I)‖ = 1 from
+        Complex.norm_exp_ofReal_mul_I _]
+      simp
+    have ht : (Real.cos (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ) +
+        (Real.sin (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ) = 1 := by
+      rw [← Complex.ofReal_mul, ← Complex.ofReal_mul, ← Complex.ofReal_add,
+        show Real.cos (d.angle j) * Real.cos (d.angle j) +
+          Real.sin (d.angle j) * Real.sin (d.angle j) = 1 by
+          have h := Real.cos_sq_add_sin_sq (d.angle j); rwa [pow_two, pow_two] at h]
+      simp
+    have ht2 : (Real.sin (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ) +
+        (Real.cos (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ) = 1 := by
+      rw [add_comm]; exact ht
+    have e1 : -(Real.sin (d.angle j) : ℂ) *
+        (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+          (Complex.exp (↑(d.detailPhase j) * Complex.I) * -(Real.sin (d.angle j) : ℂ))) =
+        (Real.sin (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ) := by
+      rw [show -(Real.sin (d.angle j) : ℂ) *
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            (Complex.exp (↑(d.detailPhase j) * Complex.I) * -(Real.sin (d.angle j) : ℂ))) =
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            ((Real.sin (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ)) by ring, hE, one_mul]
+    have e2 : -(Real.sin (d.angle j) : ℂ) *
+        (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+          (Complex.exp (↑(d.detailPhase j) * Complex.I) * (Real.cos (d.angle j) : ℂ))) =
+        -((Real.cos (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ)) := by
+      rw [show -(Real.sin (d.angle j) : ℂ) *
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            (Complex.exp (↑(d.detailPhase j) * Complex.I) * (Real.cos (d.angle j) : ℂ))) =
+          -((conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            ((Real.cos (d.angle j) : ℂ) * (Real.sin (d.angle j) : ℂ))) by ring, hE, one_mul]
+    have e3 : (Real.cos (d.angle j) : ℂ) *
+        (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+          (Complex.exp (↑(d.detailPhase j) * Complex.I) * -(Real.sin (d.angle j) : ℂ))) =
+        -((Real.sin (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ)) := by
+      rw [show (Real.cos (d.angle j) : ℂ) *
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            (Complex.exp (↑(d.detailPhase j) * Complex.I) * -(Real.sin (d.angle j) : ℂ))) =
+          -((conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            ((Real.sin (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ))) by ring, hE, one_mul]
+    have e4 : (Real.cos (d.angle j) : ℂ) *
+        (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+          (Complex.exp (↑(d.detailPhase j) * Complex.I) * (Real.cos (d.angle j) : ℂ))) =
+        (Real.cos (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ) := by
+      rw [show (Real.cos (d.angle j) : ℂ) *
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            (Complex.exp (↑(d.detailPhase j) * Complex.I) * (Real.cos (d.angle j) : ℂ))) =
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            Complex.exp (↑(d.detailPhase j) * Complex.I)) *
+            ((Real.cos (d.angle j) : ℂ) * (Real.cos (d.angle j) : ℂ)) by ring, hE, one_mul]
+    have key1 : (Real.cos (d.angle j) : ℂ) •
+          ((Real.cos (d.angle j) : ℂ) •
+              planeWaveVec (4 * d.b) (j - d.shift + 2 * (δ : ℕ) * d.b) +
+            (Real.sin (d.angle j) : ℂ) •
+              planeWaveVec (4 * d.b) (j + d.shift + 2 * (δ : ℕ) * d.b)) +
+        (-(Real.sin (d.angle j) : ℂ)) •
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) •
+            (Complex.exp (↑(d.detailPhase j) * Complex.I) •
+              (-(Real.sin (d.angle j) : ℂ) •
+                  planeWaveVec (4 * d.b) (j - d.shift + 2 * (δ : ℕ) * d.b) +
+                (Real.cos (d.angle j) : ℂ) •
+                  planeWaveVec (4 * d.b) (j + d.shift + 2 * (δ : ℕ) * d.b)))) =
+        planeWaveVec (4 * d.b) (j - d.shift + 2 * (δ : ℕ) * d.b) := by
+      simp only [smul_add, smul_smul]
+      rw [add_add_add_comm, ← add_smul, ← add_smul, e1, e2, ht, add_neg_cancel, one_smul,
+        zero_smul, add_zero]
+    have key2 : (Real.sin (d.angle j) : ℂ) •
+          ((Real.cos (d.angle j) : ℂ) •
+              planeWaveVec (4 * d.b) (j - d.shift + 2 * (δ : ℕ) * d.b) +
+            (Real.sin (d.angle j) : ℂ) •
+              planeWaveVec (4 * d.b) (j + d.shift + 2 * (δ : ℕ) * d.b)) +
+        (Real.cos (d.angle j) : ℂ) •
+          (conj (Complex.exp (↑(d.detailPhase j) * Complex.I)) •
+            (Complex.exp (↑(d.detailPhase j) * Complex.I) •
+              (-(Real.sin (d.angle j) : ℂ) •
+                  planeWaveVec (4 * d.b) (j - d.shift + 2 * (δ : ℕ) * d.b) +
+                (Real.cos (d.angle j) : ℂ) •
+                  planeWaveVec (4 * d.b) (j + d.shift + 2 * (δ : ℕ) * d.b)))) =
+        planeWaveVec (4 * d.b) (j + d.shift + 2 * (δ : ℕ) * d.b) := by
+      simp only [smul_add, smul_smul]
+      rw [add_add_add_comm, ← add_smul, ← add_smul, e3, e4, add_neg_cancel, ht2, zero_smul,
+        one_smul, zero_add]
+    refine ⟨?_, ?_⟩
+    · rw [← key1]
+      exact add_mem (Submodule.smul_mem _ _ hU)
+        (Submodule.smul_mem _ _ (Submodule.smul_mem _ _ hV))
+    · rw [← key2]
+      exact add_mem (Submodule.smul_mem _ _ hU)
+        (Submodule.smul_mem _ _ (Submodule.smul_mem _ _ hV))
+  apply le_antisymm
+  · rw [Submodule.map_sup]
+    apply sup_le
+    · rw [Submodule.map_span, Submodule.span_le]
+      rintro y ⟨x, ⟨j, hjg, hj1, hj2, rfl⟩, rfl⟩
+      rw [d.map_coarse_planeWave δ hjg hj1 hj2]
+      exact add_mem
+        (Submodule.smul_mem _ _ (memT
+          (grid_add hjg (m := -(d.shift : ℤ)) (by push_cast; ring)) (by linarith) (by linarith)))
+        (Submodule.smul_mem _ _ (memT
+          (grid_add hjg (m := (d.shift : ℤ)) (by push_cast; ring)) (by linarith) (by linarith)))
+    · intro y hy
+      obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+      obtain ⟨v, rfl⟩ := LinearMap.mem_range.mp hx
+      change d.map α (d.detail δ v) ∈ _
+      have hv : v ∈ Submodule.span ℂ {x : EuclideanSpace ℂ (Fin (2 * d.shift)) |
+          ∃ q, (∃ m : ℤ, q = m + α) ∧ -d.shift + d.width ≤ q ∧ q < d.shift + d.width ∧
+            x = planeWaveVec (2 * d.shift) q} := by
+        rw [d.span_detailWaves α]; exact Submodule.mem_top
+      refine Submodule.span_induction (p := fun v _ ↦ d.map α (d.detail δ v) ∈
+        Submodule.span ℂ {x | ∃ q, (∃ m : ℤ, q = m + α) ∧ -d.b < q ∧ q ≤ d.b ∧
+          x = planeWaveVec (4 * d.b) (q + 2 * (δ : ℕ) * d.b)}) ?_ ?_ ?_ ?_ hv
+      · rintro x ⟨q, hqg, hq1, hq2, rfl⟩
+        by_cases hqB : q ≤ d.shift - d.width
+        · rw [d.map_detail_planeWave δ hqg hq1 hqB]
+          exact memT hqg (by linarith) (by linarith)
+        · push Not at hqB
+          rw [d.map_detail_planeWave_of_mixing δ hqg hqB hq2]
+          exact Submodule.smul_mem _ _ (add_mem
+            (Submodule.smul_mem _ _ (memT
+              (grid_add hqg (m := -2 * (d.shift : ℤ)) (by push_cast; ring)) (by linarith)
+              (by linarith)))
+            (Submodule.smul_mem _ _ (memT hqg (by linarith) (by linarith))))
+      · simp only [map_zero]; exact Submodule.zero_mem _
+      · intro x y _ _ hx hy
+        simp only [map_add]; exact add_mem hx hy
+      · intro a x _ hx
+        simp only [map_smul]; exact Submodule.smul_mem _ _ hx
+  · apply Submodule.span_le.mpr
+    rintro y ⟨q, hqg, hq1, hq2, rfl⟩
+    by_cases h1 : q ≤ -d.shift - d.width
+    · have hgj : ∃ m : ℤ, (q + d.shift : ℝ) = m + α :=
+        grid_add hqg (m := (d.shift : ℤ)) (by push_cast; ring)
+      have hmem := memCoarseMap hgj (by linarith) (by linarith)
+      rwa [d.map_coarse_planeWave_of_le δ hgj (by linarith) (by linarith),
+        add_sub_cancel_right] at hmem
+    · by_cases h2 : q < -d.shift + d.width
+      · have hgj : ∃ m : ℤ, (q + d.shift : ℝ) = m + α :=
+          grid_add hqg (m := (d.shift : ℤ)) (by push_cast; ring)
+        have hmem := (block_mem hgj (by push Not at h1; linarith) (by linarith)).1
+        rwa [add_sub_cancel_right] at hmem
+      · by_cases h3 : q ≤ d.shift - d.width
+        · have hmem := memDetailMap (planeWaveVec (2 * d.shift) q)
+          rwa [d.map_detail_planeWave δ hqg (by push Not at h2; linarith) h3] at hmem
+        · by_cases h4 : q < d.shift + d.width
+          · have hgj : ∃ m : ℤ, (q - d.shift : ℝ) = m + α :=
+              grid_add hqg (m := -(d.shift : ℤ)) (by push_cast; ring)
+            have hmem := (block_mem hgj (by push Not at h3; linarith) (by linarith)).2
+            rwa [sub_add_cancel] at hmem
+          · have hgj : ∃ m : ℤ, (q - d.shift : ℝ) = m + α :=
+              grid_add hqg (m := -(d.shift : ℤ)) (by push_cast; ring)
+            have hmem := memCoarseMap hgj (by linarith) (by linarith)
+            rwa [d.map_coarse_planeWave_of_ge δ hgj (by push Not at h4; linarith) (by linarith),
+              sub_add_cancel] at hmem
+
 end CftAnyons.RatioBank
