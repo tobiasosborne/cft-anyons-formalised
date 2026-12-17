@@ -15,7 +15,7 @@ id = "stage-comparison"
 term = "stage comparison"
 statement = '''A filter $l$ on an index set, complex inner product spaces $\Hst{i}$ (the stages) and $\Hlim$ (the limit space), and for each $i$ a bounded linear map $\Cmp{i}\colon\Hlim\to\Hst{i}$ with $\norm{\Cmp{i}}\le1$ such that $\norm{\Cmp{i}\xi}\to\norm{\xi}$ along $l$ for every $\xi\in\Hlim$. With complete spaces this says $\adj{\Cmp{i}}\Cmp{i}\to\one$ strongly.'''
 lean = "CftAnyons.StageComparison"
-lean_status = "todo"
+lean_status = "project"
 uses = ["limit-space", "stage-space", "comparison", "norm", "adjoint", "one"]
 
 [[definition]]
@@ -23,15 +23,23 @@ id = "stage-embedding"
 term = "stage embedding"
 statement = '''A stage comparison together with isometries $\Emb{i}\colon\Hst{i}\to\Hlim$ such that $\ip{\Cmp{i}\xi}{x}=\ip{\xi}{\Emb{i}x}$ for all $\xi\in\Hlim$, $x\in\Hst{i}$, so $\Cmp{i}=\adj{\Emb{i}}$. Equivalently, isometries $\Emb{i}$ with $\Emb{i}\adj{\Emb{i}}\to\one$ strongly; Lean provides this constructor.'''
 lean = "CftAnyons.StageEmbedding"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-comparison", "isometry", "stage-embedding-map", "inner"]
+
+[[definition]]
+id = "stage-embedding-of-isometries"
+term = "stage embedding of a family of isometries"
+statement = '''Let $\Hst{i}$ and $\Hlim$ be complex Hilbert spaces and $\Emb{i}\colon\Hst{i}\to\Hlim$ isometries with $\Emb{i}\adj{\Emb{i}}\xi\to\xi$ along $l$ for every $\xi\in\Hlim$. Their stage embedding has the comparison maps $\Cmp{i}=\adj{\Emb{i}}$.'''
+lean = "CftAnyons.StageEmbedding.ofTendsto"
+lean_status = "project"
+uses = ["stage-embedding", "adjoint"]
 
 [[definition]]
 id = "domain-lifts"
 term = "lifts of a dense domain"
 statement = '''For a stage comparison: a dense subspace $\Dlim\subset\Hlim$ and linear maps $\lift{i}\colon\Dlim\to\Hst{i}$ with $\norm{\lift{i}\xi-\Cmp{i}\xi}\to0$ for every $\xi\in\Dlim$. For a stage embedding this is equivalent to $\Emb{i}\lift{i}\xi\to\xi$. The lifts are data: they need not be bounded, and a theorem about modes may depend on the choice. These are the maps called $\Lambda_N$ in R1 and R8 upstream.'''
 lean = "CftAnyons.StageComparison.Lifts"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-comparison", "lift-domain", "lift"]
 
 [[definition]]
@@ -39,7 +47,7 @@ id = "stage-tower"
 term = "stage tower"
 statement = '''A stage comparison indexed by $\NN$ along $l=$ at top, with complete spaces, such that each $\Cmp{k}$ is a partial isometry ($\Cmp{k}\adj{\Cmp{k}}\Cmp{k}=\Cmp{k}$), the initial projections $P_k=\adj{\Cmp{k}}\Cmp{k}$ increase ($P_lP_k=P_k$ for $k\le l$), together with isometries $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ with $\sum_k\norm{\Step{k}\Cmp{k}-\Cmp{k+1}P_k}<\infty$. An exact inductive system with $\Emb{k+1}\Step{k}=\Emb{k}$ and $\Cmp{k}=\adj{\Emb{k}}$ is an instance with all errors zero.'''
 lean = "CftAnyons.StageTower"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-comparison", "stage-step", "isometry", "projection"]
 
 [[definition]]
@@ -47,7 +55,7 @@ id = "observable-tower"
 term = "observable tower"
 statement = '''For a stage tower: unital C*-algebras $\mathfrak A_k$, unital injective $*$-homomorphisms $\alpha_k\colon\mathfrak A_k\to\mathfrak A_{k+1}$ and unital $*$-representations $\pi_k\colon\mathfrak A_k\to\BH{\Hst{k}}$ with $\pi_{k+1}(\alpha_k(a))\Step{k}=\Step{k}\pi_k(a)$. Faithfulness of $\pi_k$ is never assumed. Surjectivity of $\pi_k$ (the full matrix algebra) is a separate hypothesis.'''
 lean = "CftAnyons.StageTower.Observables"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-tower", "bounded-operators"]
 
 [[definition]]
@@ -55,7 +63,7 @@ id = "lattice-mode"
 term = "lattice mode"
 statement = '''Let $N\ge1$, let $\ell\colon\Zmod{N}\to\mathfrak A$ be elements of a unital complex algebra, $s\in\{1,-1\}$ a chirality and $a\in\RR$ a zero-mode constant. For $m\in\ZZ$ the lattice mode is $L_m=\sum_{j\in\Zmod{N}}\rou{N}^{smj}\ell_j+\kron{m}{0}\,a\one$. The constant drops out of every commutator.'''
 lean = "CftAnyons.latticeMode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ring-sites", "root-of-unity", "kronecker", "one", "real"]
 
 [[definition]]
@@ -63,7 +71,7 @@ id = "commutator-range"
 term = "commutator range"
 statement = '''Two families $a,b\colon\Zmod{N}\to\mathfrak A$ in a ring have commutator range at most $R\in\NN$ if $\comm{a_j}{b_l}=0$ whenever $\cdist{j}{l}>R$. A density has commutator range at most $R$ if the pair $(\ell,\ell)$ has.'''
 lean = "CftAnyons.CommRange"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ring-sites", "commutator", "cyclic-distance"]
 
 [[definition]]
@@ -71,7 +79,7 @@ id = "virasoro-relations"
 term = "Virasoro relations"
 statement = '''A family $L\colon\ZZ\to A$ in a Lie algebra $A$ over a field $K$ of characteristic $0$ satisfies the Virasoro relations with central element $z\in A$ if $\comm{L_m}{L_n}=(m-n)L_{m+n}+\frac{m^3-m}{12}\kron{m+n}{0}\,z$ for all $m,n\in\ZZ$. For linear maps of a domain one takes $z=c\one$, and $c\in K$ is the central charge. Mathlib v4.36 has no Virasoro algebra.'''
 lean = "CftAnyons.IsVirasoro"
-lean_status = "todo"
+lean_status = "project"
 uses = ["integers", "commutator", "kronecker", "one"]
 
 [[definition]]
@@ -79,7 +87,7 @@ id = "mobius-ward"
 term = "Möbius Ward identities"
 statement = '''A family $L\colon\ZZ\to A$ in a Lie algebra satisfies the Möbius Ward identities if $\comm{L_i}{L_n}=(i-n)L_{i+n}$ for $i\in\{-1,0,1\}$ and every $n\in\ZZ$, against all modes and not only among $L_0,L_{\pm1}$.'''
 lean = "CftAnyons.IsMobiusWard"
-lean_status = "todo"
+lean_status = "project"
 uses = ["integers", "commutator"]
 
 [[definition]]
