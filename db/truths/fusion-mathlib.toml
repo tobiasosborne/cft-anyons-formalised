@@ -1,13 +1,15 @@
 # Mathlib results used by the strand "fusion". Each statement was read in the Mathlib source pinned at
-# v4.36.0 (lean/.lake/packages/mathlib), at the locator given.
+# v4.36.0 (lean/.lake/packages/mathlib), at the locator given, and compared with the signature that `#check @name`
+# prints, which includes the section variables.
 
 [[truth]]
 id = "mathlib-bounded-algebraic-integers-finite"
-statement = '''Let $K$ be a number field, $A$ a normed field and $B\in\RR$. The set of $x\in K$ that are integral over
+statement = '''Let $K$ be a number field, $A$ an algebraically closed normed field that is a normed algebra over $\QQ$
+(for instance $A=\CC$) and $B\in\RR$. The set of $x\in K$ that are integral over
 $\ZZ$ and satisfy $\norm{\phi(x)}\le B$ for every ring homomorphism $\phi\colon K\to A$ is finite.'''
 source = "Mathlib v4.36.0"
 locator = "Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.lean:109, NumberField.Embeddings.finite_of_norm_le"
-quote = "theorem finite_of_norm_le (B : ℝ) : {x : K | IsIntegral ℤ x ∧ ∀ φ : K →+* A, ‖φ x‖ ≤ B}.Finite"
+quote = "variable (K A) [Field K] [NumberField K] [NormedField A] [IsAlgClosed A] [NormedAlgebra ℚ A] theorem finite_of_norm_le (B : ℝ) : {x : K | IsIntegral ℤ x ∧ ∀ φ : K →+* A, ‖φ x‖ ≤ B}.Finite"
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-17"
 lean = "NumberField.Embeddings.finite_of_norm_le"
@@ -26,11 +28,11 @@ lean = "NumberField.Embeddings.range_eval_eq_rootSet_minpoly"
 
 [[truth]]
 id = "mathlib-minpoly-degree-one"
-statement = '''For a field $A$, an $A$-algebra $B$ and $x\in B$, the minimal polynomial of $x$ over $A$ has degree $1$
+statement = '''For a field $A$, a nontrivial $A$-algebra $B$ and $x\in B$, the minimal polynomial of $x$ over $A$ has degree $1$
 if and only if $x$ lies in the image of $A$.'''
 source = "Mathlib v4.36.0"
 locator = "Mathlib/FieldTheory/Minpoly/Basic.lean:222, minpoly.natDegree_eq_one_iff"
-quote = "theorem natDegree_eq_one_iff : (minpoly A x).natDegree = 1 ↔ x ∈ (algebraMap A B).range"
+quote = "variable [Nontrivial B] theorem natDegree_eq_one_iff : (minpoly A x).natDegree = 1 ↔ x ∈ (algebraMap A B).range"
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-17"
 lean = "minpoly.natDegree_eq_one_iff"
@@ -68,3 +70,13 @@ quote = "theorem isIntegral_iff [IsIntegrallyClosed R] {x : K} : IsIntegral R x 
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-17"
 lean = "IsIntegrallyClosed.isIntegral_iff"
+
+[[truth]]
+id = "mathlib-complex-algebraically-closed"
+statement = '''$\CC$ is algebraically closed: every polynomial over $\CC$ splits into linear factors over $\CC$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Complex/Polynomial/Basic.lean:52, Complex.isAlgClosed; IsAlgClosed.splits"
+quote = "instance isAlgClosed : IsAlgClosed ℂ"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-17"
+lean = "Complex.isAlgClosed"

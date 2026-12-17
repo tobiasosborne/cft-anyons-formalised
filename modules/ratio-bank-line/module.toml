@@ -1,0 +1,58 @@
+id = "ratio-bank-line"
+title = "The banks at all twists integrate to one unitary on the line that maps Fermi projection to Fermi projection"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W43"]
+source_files = ["research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.RatioBankLine"
+prover = ""
+reviewer = ""
+notes = '''Item 1 of the first part of Theorem W43, for any symmetric transition. The source defines the line
+operator through the Bloch transform; here the kernel is the definition (\dref{line-kernel}) and the output
+says that it is the matrix of a unitary. The Fermi projections are written as convolution kernels: for real
+$c>0$, $P_c$ is the operator on $\ell^2(\ZZ)$ with kernel $\frac{\sin(\pi c(y-z))}{\pi(y-z)}$ (value $c$ on
+the diagonal), the spectral projection onto momenta $k\in(-\pi c,\pi c]$, $c=\frac12$. In the slot coordinate of
+the coarse stream the same formula applies with $x$ in place of $y$. The projection statement follows
+fibrewise from ratio-bank-unitary.fills.'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "ratio-bank-unitary.unitary"
+type = "d.map α is a LinearIsometryEquiv"
+
+[[input]]
+kind = "module"
+name = "fills"
+ref = "ratio-bank-unitary.fills"
+type = "d.map α maps each coarse run plus its detail summand onto the fine run"
+
+[[input]]
+kind = "module"
+name = "bijection"
+ref = "bank-layout.bijection"
+type = "the bank layout is a bijection of slots with the sites of one period"
+
+[[input]]
+kind = "definition"
+ref = "line-kernel"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "unitary"
+type = '''∃ Q : unitary (ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)), (∀ y z, ⟪δ_y, Q δ_z⟫ = lineKernel d y z) ∧
+  Q ∘ translation by M = translation by M ∘ Q'''
+statement = '''For every ratio bank there is a unitary $Q$ on $\ell^2(\ZZ)$ with $\ip{\sv{y}}{Q\sv{z}}=\Kl{y}{z}$ for all $y,z\in\ZZ$. It commutes with translation by $M$ sites, and its Bloch fibre at twist $\alpha$ is $\Qb{\alpha}$ in the bank layout.'''
+lean = "CftAnyons.RatioBank.lineUnitary"
+
+[[output]]
+name = "fermi"
+type = '''Q ∘ P_in ∘ Q* = P_fine, where P_fine has kernel sin(π(y-z)/2)/(π(y-z)) on ℤ, and P_in acts as the kernel
+  sin(π(x-x')/2)/(π(x-x')) in the coarse slot coordinate x, as the identity on filled detail slots and as 0 on vacant detail slots'''
+statement = '''Let $P_{\rm f}$ be the projection on $\ell^2(\ZZ)$ with kernel $\frac{\sin(\pi(y-z)/2)}{\pi(y-z)}$ ($\frac12$ on the diagonal), the momenta $k\in(-\frac\pi2,\frac\pi2]$ of the physical coordinate. Let $P_{\rm in}$ be the projection on $\ell^2(\ZZ)$ that acts on the coarse slots as the same kernel in the slot coordinate $x$, as the identity on the filled detail slots and as $0$ on the vacant detail slots. Then $QP_{\rm in}\adj{Q}=P_{\rm f}$.'''
+lean = "CftAnyons.RatioBank.lineUnitary_conj_fermi"

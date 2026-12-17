@@ -47,7 +47,8 @@ A definition is stated in `db/definitions/` before it is written in Lean.
    maps from a type of regions.
 9. **Literature results** are named `Prop`s stated in `Defs/` or inline, taken as explicit hypotheses.
    They are never axioms and never instances.
-10. **Module system.** A file has the copyright header, `module`, `public import`s, a module
+10. **Module system.** A file has the copyright header with the line
+    `Released under AGPL 3.0 license as described in the file LICENSE.`, then `module`, `public import`s, a module
     docstring and `@[expose] public section`, as in current Mathlib.
 
 ## Conventions

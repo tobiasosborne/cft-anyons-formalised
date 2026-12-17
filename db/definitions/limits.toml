@@ -15,7 +15,7 @@ id = "stage-comparison"
 term = "stage comparison"
 statement = '''A filter $l$ on an index set, complex inner product spaces $\Hst{i}$ (the stages) and $\Hlim$ (the limit space), and for each $i$ a bounded linear map $\Cmp{i}\colon\Hlim\to\Hst{i}$ with $\norm{\Cmp{i}}\le1$ such that $\norm{\Cmp{i}\xi}\to\norm{\xi}$ along $l$ for every $\xi\in\Hlim$. With complete spaces this says $\adj{\Cmp{i}}\Cmp{i}\to\one$ strongly.'''
 lean = "CftAnyons.StageComparison"
-lean_status = "todo"
+lean_status = "project"
 uses = ["limit-space", "stage-space", "comparison", "norm", "adjoint", "one"]
 
 [[definition]]
@@ -23,15 +23,23 @@ id = "stage-embedding"
 term = "stage embedding"
 statement = '''A stage comparison together with isometries $\Emb{i}\colon\Hst{i}\to\Hlim$ such that $\ip{\Cmp{i}\xi}{x}=\ip{\xi}{\Emb{i}x}$ for all $\xi\in\Hlim$, $x\in\Hst{i}$, so $\Cmp{i}=\adj{\Emb{i}}$. Equivalently, isometries $\Emb{i}$ with $\Emb{i}\adj{\Emb{i}}\to\one$ strongly; Lean provides this constructor.'''
 lean = "CftAnyons.StageEmbedding"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-comparison", "isometry", "stage-embedding-map", "inner"]
+
+[[definition]]
+id = "stage-embedding-of-isometries"
+term = "stage embedding of a family of isometries"
+statement = '''Let $\Hst{i}$ and $\Hlim$ be complex Hilbert spaces and $\Emb{i}\colon\Hst{i}\to\Hlim$ isometries with $\Emb{i}\adj{\Emb{i}}\xi\to\xi$ along $l$ for every $\xi\in\Hlim$. Their stage embedding has the comparison maps $\Cmp{i}=\adj{\Emb{i}}$.'''
+lean = "CftAnyons.StageEmbedding.ofTendsto"
+lean_status = "project"
+uses = ["stage-embedding", "adjoint"]
 
 [[definition]]
 id = "domain-lifts"
 term = "lifts of a dense domain"
 statement = '''For a stage comparison: a dense subspace $\Dlim\subset\Hlim$ and linear maps $\lift{i}\colon\Dlim\to\Hst{i}$ with $\norm{\lift{i}\xi-\Cmp{i}\xi}\to0$ for every $\xi\in\Dlim$. For a stage embedding this is equivalent to $\Emb{i}\lift{i}\xi\to\xi$. The lifts are data: they need not be bounded, and a theorem about modes may depend on the choice. These are the maps called $\Lambda_N$ in R1 and R8 upstream.'''
 lean = "CftAnyons.StageComparison.Lifts"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-comparison", "lift-domain", "lift"]
 
 [[definition]]
@@ -39,7 +47,7 @@ id = "stage-tower"
 term = "stage tower"
 statement = '''A stage comparison indexed by $\NN$ along $l=$ at top, with complete spaces, such that each $\Cmp{k}$ is a partial isometry ($\Cmp{k}\adj{\Cmp{k}}\Cmp{k}=\Cmp{k}$), the initial projections $P_k=\adj{\Cmp{k}}\Cmp{k}$ increase ($P_lP_k=P_k$ for $k\le l$), together with isometries $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ with $\sum_k\norm{\Step{k}\Cmp{k}-\Cmp{k+1}P_k}<\infty$. An exact inductive system with $\Emb{k+1}\Step{k}=\Emb{k}$ and $\Cmp{k}=\adj{\Emb{k}}$ is an instance with all errors zero.'''
 lean = "CftAnyons.StageTower"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-comparison", "stage-step", "isometry", "projection"]
 
 [[definition]]
@@ -47,7 +55,7 @@ id = "observable-tower"
 term = "observable tower"
 statement = '''For a stage tower: unital C*-algebras $\mathfrak A_k$, unital injective $*$-homomorphisms $\alpha_k\colon\mathfrak A_k\to\mathfrak A_{k+1}$ and unital $*$-representations $\pi_k\colon\mathfrak A_k\to\BH{\Hst{k}}$ with $\pi_{k+1}(\alpha_k(a))\Step{k}=\Step{k}\pi_k(a)$. Faithfulness of $\pi_k$ is never assumed. Surjectivity of $\pi_k$ (the full matrix algebra) is a separate hypothesis.'''
 lean = "CftAnyons.StageTower.Observables"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-tower", "bounded-operators"]
 
 [[definition]]
@@ -55,7 +63,7 @@ id = "lattice-mode"
 term = "lattice mode"
 statement = '''Let $N\ge1$, let $\ell\colon\Zmod{N}\to\mathfrak A$ be elements of a unital complex algebra, $s\in\{1,-1\}$ a chirality and $a\in\RR$ a zero-mode constant. For $m\in\ZZ$ the lattice mode is $L_m=\sum_{j\in\Zmod{N}}\rou{N}^{smj}\ell_j+\kron{m}{0}\,a\one$. The constant drops out of every commutator.'''
 lean = "CftAnyons.latticeMode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ring-sites", "root-of-unity", "kronecker", "one", "real"]
 
 [[definition]]
@@ -63,7 +71,7 @@ id = "commutator-range"
 term = "commutator range"
 statement = '''Two families $a,b\colon\Zmod{N}\to\mathfrak A$ in a ring have commutator range at most $R\in\NN$ if $\comm{a_j}{b_l}=0$ whenever $\cdist{j}{l}>R$. A density has commutator range at most $R$ if the pair $(\ell,\ell)$ has.'''
 lean = "CftAnyons.CommRange"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ring-sites", "commutator", "cyclic-distance"]
 
 [[definition]]
@@ -71,7 +79,7 @@ id = "virasoro-relations"
 term = "Virasoro relations"
 statement = '''A family $L\colon\ZZ\to A$ in a Lie algebra $A$ over a field $K$ of characteristic $0$ satisfies the Virasoro relations with central element $z\in A$ if $\comm{L_m}{L_n}=(m-n)L_{m+n}+\frac{m^3-m}{12}\kron{m+n}{0}\,z$ for all $m,n\in\ZZ$. For linear maps of a domain one takes $z=c\one$, and $c\in K$ is the central charge. Mathlib v4.36 has no Virasoro algebra.'''
 lean = "CftAnyons.IsVirasoro"
-lean_status = "todo"
+lean_status = "project"
 uses = ["integers", "commutator", "kronecker", "one"]
 
 [[definition]]
@@ -79,13 +87,13 @@ id = "mobius-ward"
 term = "Möbius Ward identities"
 statement = '''A family $L\colon\ZZ\to A$ in a Lie algebra satisfies the Möbius Ward identities if $\comm{L_i}{L_n}=(i-n)L_{i+n}$ for $i\in\{-1,0,1\}$ and every $n\in\ZZ$, against all modes and not only among $L_0,L_{\pm1}$.'''
 lean = "CftAnyons.IsMobiusWard"
-lean_status = "todo"
+lean_status = "project"
 uses = ["integers", "commutator"]
 
 [[definition]]
 id = "local-mode-system"
 term = "local mode system"
-statement = '''Hypotheses (L) without observables and (V) of R1 (virasoro.md §1), bundled. A stage embedding $(\Hst{i},\Emb{i})$ along a filter $l$ with complete spaces and lifts $\lift{i}$ of a dense domain $\Dlim$ (\dref{domain-lifts}); ring sizes $N_i\to\infty$ along $l$; constants $R\in\NN$, $C>0$; for each chirality $s\in\{1,-1\}$ self-adjoint densities $\ell^s_{i}\colon\Zmod{N_i}\to\BH{\Hst{i}}$ with $\norm{\ell^s_{i,j}}\le CN_i$ such that, for all large $i$, $2R<N_i$ and every pair $(\ell^s_i,\ell^{s'}_i)$ has commutator range at most $R$; real constants $a^s_i$; and linear maps $L^s_m\colon\Dlim\to\Dlim$ for $s\in\{1,-1\}$, $m\in\ZZ$, such that $\Emb{i}L^s_{i,m}\lift{i}\xi\to L^s_m\xi$ along $l$ for every $\xi\in\Dlim$, where $L^s_{i,m}$ is the lattice mode of $(\ell^s_i,s,a^s_i)$. One family of lifts serves all $s$ and $m$.'''
+statement = '''Hypotheses (L) without observables and (V) of R1 (virasoro.md §1), bundled. A stage embedding $(\Hst{i},\Emb{i})$ along a filter $l$ with complete spaces and lifts $\lift{i}$ of a dense domain $\Dlim$ (\dref{domain-lifts}); ring sizes $N_i\ge1$ with $N_i\to\infty$ along $l$; constants $R\in\NN$, $C>0$; for each chirality $s\in\{1,-1\}$ self-adjoint densities $\ell^s_{i}\colon\Zmod{N_i}\to\BH{\Hst{i}}$ with $\norm{\ell^s_{i,j}}\le CN_i$ such that, for all large $i$, $2R<N_i$ and every pair $(\ell^s_i,\ell^{s'}_i)$ has commutator range at most $R$; real constants $a^s_i$; and linear maps $L^s_m\colon\Dlim\to\Dlim$ for $s\in\{1,-1\}$, $m\in\ZZ$, such that $\Emb{i}L^s_{i,m}\lift{i}\xi\to L^s_m\xi$ along $l$ for every $\xi\in\Dlim$, where $L^s_{i,m}$ is the lattice mode of $(\ell^s_i,s,a^s_i)$. One family of lifts serves all $s$ and $m$.'''
 lean = "CftAnyons.LocalModeSystem"
 lean_status = "todo"
 uses = ["stage-embedding", "domain-lifts", "lattice-mode", "commutator-range", "ring-sites", "bounded-operators"]
@@ -105,3 +113,91 @@ statement = '''For a local mode system, $A\in\BH{\Hlim}$ is coarsely local if th
 lean = "CftAnyons.LocalModeSystem.CoarselyLocal"
 lean_status = "todo"
 uses = ["local-mode-system", "circle", "cyclic-distance", "adjoint"]
+
+[[definition]]
+id = "filtered-density"
+term = "filtered density"
+statement = '''Let $N\ge1$, $U\colon\Zmod{2N}\to\mathfrak A$ a fine family in a complex algebra, $a\in\RR$ and $W=\sum_lw_lt^l$ a Laurent polynomial with real coefficients. The filtered density is $h_j=a\sum_{l}w_lU_{2j+l}$ for $j\in\Zmod{N}$, where $2j+l$ is taken in $\Zmod{2N}$. This is (W) of R17 and R18.'''
+lean = "CftAnyons.filteredDensity"
+lean_status = "todo"
+uses = ["ring-sites", "real"]
+
+[[definition]]
+id = "word-invariance"
+term = "word invariance under the fine shift"
+statement = '''A vector $\Omega$ is invariant on words of length at most $n$ in $U\colon\Zmod{M}\to\BH{H}$ if $\ip{\Omega}{U_{r_1+1}\cdots U_{r_k+1}\Omega}=\ip{\Omega}{U_{r_1}\cdots U_{r_k}\Omega}$ for all $k\le n$ and $r_1,\dots,r_k\in\Zmod{M}$. The shift need not be implemented by an operator on $H$. This is (T) of R17 ($n=3$) and R18 ($n=2R+5$).'''
+lean = "CftAnyons.WordInvariant"
+lean_status = "todo"
+uses = ["ring-sites", "bounded-operators", "inner"]
+
+[[definition]]
+id = "fine-chain"
+term = "fine chain with a ground vector"
+statement = '''Let $N\ge1$ and $H$ a complex Hilbert space. A fine chain on $\Zmod{2N}$ consists of self-adjoint $U_r\in\BH{H}$, $r\in\Zmod{2N}$, with commutator range at most $1$, real numbers $a$ and $\lambda$, and a unit vector $\Omega\in H$ such that $G=a\sum_rU_r-\lambda\one$ satisfies $G\ge0$ and $G\Omega=0$. Word invariance is not part of the data. This is (G) with the standing assumptions of R17 and R18.'''
+lean = "CftAnyons.FineChain"
+lean_status = "todo"
+uses = ["ring-sites", "bounded-operators", "commutator-range", "loewner-order", "real", "one"]
+
+[[definition]]
+id = "fine-chain-excitation"
+term = "excitation operator of a fine chain"
+statement = '''For a fine chain, $G=a\sum_rU_r-\lambda\one$.'''
+lean = "CftAnyons.FineChain.G"
+lean_status = "todo"
+uses = ["fine-chain"]
+
+[[definition]]
+id = "fine-chain-fourier"
+term = "Fourier sums of a fine chain"
+statement = '''For a fine chain and $q\in\Zmod{2N}$, $D_q=\sum_{r\in\Zmod{2N}}\rou{2N}^{qr}U_r$. Upstream this is $D(p)$ at $p=\pi q/N$, and $D(p+\pi)=D_{q+N}$.'''
+lean = "CftAnyons.FineChain.fourier"
+lean_status = "todo"
+uses = ["fine-chain", "root-of-unity"]
+
+[[definition]]
+id = "fine-chain-moment"
+term = "spectral moments of a fine chain"
+statement = '''For a fine chain, $l\in\NN$ and $q\in\Zmod{2N}$, $M_l(q)=\frac1{2N}\big(\ip{\Omega}{\adj{D_q}G^lD_q\Omega}+\ip{\Omega}{D_qG^l\adj{D_q}\Omega}\big)$, a nonnegative real number. Upstream this is $M_l(p)$ at $p=\pi q/N$.'''
+lean = "CftAnyons.FineChain.moment"
+lean_status = "todo"
+uses = ["fine-chain-excitation", "fine-chain-fourier", "inner", "adjoint"]
+
+[[definition]]
+id = "filtered-mode"
+term = "filtered mode of a fine chain"
+statement = '''For a fine chain, $\kappa\in\RR$, a real Laurent polynomial $W$ and $k\in\ZZ$, $E_k=\kappa\sum_{j\in\Zmod{N}}\rou{N}^{kj}h_j$ with $h$ the filtered density of $(U,a,W)$. It is the lattice mode of $\kappa h$ with chirality $1$ and constant $0$.'''
+lean = "CftAnyons.FineChain.filteredMode"
+lean_status = "todo"
+uses = ["fine-chain", "filtered-density", "lattice-mode"]
+
+[[definition]]
+id = "minimal-projection"
+term = "minimal projection of an operator algebra"
+statement = '''Let $B\subset\BH{H}$ be a unital $*$-subalgebra. A projection $e\in B$ is minimal in $B$ if $e\ne0$ and for every $b\in B$ there is $\lambda\in\CC$ with $ebe=\lambda e$.'''
+lean = "CftAnyons.IsMinimalProjection (B : StarSubalgebra ℂ (H →L[ℂ] H)) (e : H →L[ℂ] H) : Prop"
+lean_status = "todo"
+uses = ["projection", "bounded-operators", "complex"]
+
+[[definition]]
+id = "rank-bounded-projection"
+term = "projection of rank at most r in an operator algebra"
+statement = '''Let $B\subset\BH{H}$ be a unital $*$-subalgebra and $r\in\NN$. A projection $p\in B$ has rank at most $r$ in $B$ if $p=e_1+\dots+e_k$ with $k\le r$ and pairwise orthogonal projections $e_j$ minimal in $B$. For a C*-subalgebra this says that the corner $pBp$ is a direct sum of full matrix algebras of sizes $k_j$ with $\sum_jk_j\le r$, which is the term $r$-bounded of D1. The projection $0$ has rank at most $0$.'''
+lean = "CftAnyons.HasRankLE (B : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℕ) (p : H →L[ℂ] H) : Prop"
+lean_status = "todo"
+uses = ["minimal-projection", "projection"]
+
+[[definition]]
+id = "return-register"
+term = "return-suppressing register"
+statement = '''Let $0<a\le b$, $\varphi\colon\RR\to\CC$ and $n\in\NN$. A return-suppressing register of length $n$ for $(a,b,\varphi)$ is a finite-dimensional complex Hilbert space $K$ with a unit vector $e$ and self-adjoint $L_0,L_1\in\BH{K}$ such that, with $p$ the projection onto $\CC e$, (a) $a\one\le L_0\le b\one$, $L_1e=0$ and $a(\one-p)\le L_1\le b(\one-p)$, (b) $\ip{e}{\ee^{\ii tL_0}e}=\varphi(t)$ for all $t\in\RR$, (c) for every odd $k\le n$ and $\tau_1,\dots,\tau_k\in\RR$, with the colours $c_j=0$ for odd $j$ and $c_j=1$ for even $j$, $\abs{\ip{e}{\ee^{\ii\tau_1L_{c_1}}\cdots\ee^{\ii\tau_kL_{c_k}}e}}\le\sum_{j=1}^k\abs{\varphi(\tau_j)}$.'''
+lean = "CftAnyons.ReturnRegister (a b : ℝ) (φ : ℝ → ℂ) (n : ℕ)"
+lean_status = "todo"
+uses = ["self-adjoint", "loewner-order", "inner", "operator-exponential"]
+
+[[definition]]
+id = "protected-band-hamiltonian"
+term = "Hamiltonian with one protected band"
+statement = '''Let $E$ be a finite-dimensional complex Hilbert space, $P$ a projection on $E$, $D\ge0$ on $E$ with $D=PDP$, and $(K,e,L_0,L_1)$ a return-suppressing register with $p$ the projection onto $\CC e$. The Hamiltonian is $D\otimes p+P\otimes L_1+(\one-P)\otimes L_0$ on $E\otimes K$.'''
+lean = "CftAnyons.ReturnRegister.hamiltonian (P D : E →L[ℂ] E) : E ⊗[ℂ] 𝓑 →L[ℂ] E ⊗[ℂ] 𝓑"
+lean_status = "todo"
+uses = ["return-register", "projection", "loewner-order"]

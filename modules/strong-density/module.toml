@@ -1,0 +1,33 @@
+id = "strong-density"
+title = "A *-algebra of operators is strongly dense in its double commutant, with self-adjoint approximants"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["D1"]
+source_files = ["research/concentration.md", "research/reviews/concentration.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.ForMathlib.StrongDensity"
+prover = ""
+reviewer = ""
+notes = '''Input to D1, which cites Kaplansky density. Mathlib v4.36 has von Neumann algebras only as fixed points of
+the double commutant and no density theorem. The first output is von Neumann's theorem in the form that is
+used: n vectors at once, by amplification to H^n. The second follows by a real separation argument in H^n:
+if Re Σ⟨η_i, a ξ_i⟩ = 0 for all self-adjoint a in A, then the same holds for T, by approximating T with the
+first output on all ξ_i and η_i and passing to (a + a*)/2.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[output]]
+name = "dense"
+type = '''{H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (T : H →L[ℂ] H)
+  (hT : T ∈ Set.centralizer (Set.centralizer (A : Set (H →L[ℂ] H)))) {n : ℕ} (ξ : Fin n → H) {ε : ℝ} (hε : 0 < ε) : ∃ a ∈ A, ∀ i, ‖T (ξ i) - a (ξ i)‖ < ε'''
+statement = '''Let $A$ be a unital $*$-subalgebra of $\BH{H}$ for a complex Hilbert space $H$, and let $T\in\BH{H}$ commute with every operator that commutes with all of $A$. For $\xi_1,\dots,\xi_n\in H$ and $\varepsilon>0$ there is $a\in A$ with $\norm{T\xi_i-a\xi_i}<\varepsilon$ for all $i$.'''
+lean = "CftAnyons.StarSubalgebra.exists_forall_norm_sub_lt_of_mem_centralizer"
+
+[[output]]
+name = "selfadjoint"
+type = '''(same) (hsa : IsSelfAdjoint T) : ∃ a ∈ A, IsSelfAdjoint a ∧ ∀ i, ‖T (ξ i) - a (ξ i)‖ < ε'''
+statement = '''If in addition $T$ is self-adjoint, then $a$ can be chosen self-adjoint.'''
+lean = "CftAnyons.StarSubalgebra.exists_isSelfAdjoint_forall_norm_sub_lt"

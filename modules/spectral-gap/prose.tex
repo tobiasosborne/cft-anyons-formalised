@@ -1,0 +1,69 @@
+Throughout, $H$ is a finite-dimensional complex inner product space, $n=\dimn{H}$, $T$ is a self-adjoint
+operator on $H$ and $c\in\RR$. The spectral theorem is used as stated in the
+\tref{mathlib-selfadjoint-eigenbasis}.
+
+\paragraph{Coordinates.}
+By the spectral theorem there are an orthonormal basis $v_1,\dots,v_n$ of $H$ and real numbers
+$\lambda_1,\dots,\lambda_n$ with $Tv_i=\lambda_iv_i$. For $x\in H$ write $x_i=\ip{v_i}{x}$. Then
+$x=\sum_ix_iv_i$, $\ip{x}{y}=\sum_i\conj{x_i}\,y_i$ and $\norm{x}^2=\sum_i\abs{x_i}^2$. Since $T$ is self-adjoint
+and $\lambda_i$ is real, $(Tx)_i=\ip{v_i}{Tx}=\ip{Tv_i}{x}=\lambda_ix_i$. Hence
+\[
+ \norm{Tx}^2=\sum_i\lambda_i^2\abs{x_i}^2,\qquad
+ \RePart\ip{x}{Tx}=\sum_i\lambda_i\abs{x_i}^2 .
+\]
+
+The spectral subspace and its complement are coordinate subspaces:
+\[
+ \specle{T}{c}=\{x: x_i=0\text{ whenever }\lambda_i>c\},\qquad
+ \orth{\specle{T}{c}}=\{x: x_i=0\text{ whenever }\lambda_i\le c\}.
+\]
+For the first, the right side is a subspace. If $Tx=\mu x$ with $\mu\le c$ real and $\lambda_i>c$, then
+$\lambda_ix_i=\mu x_i$ and $\lambda_i\ne\mu$ force $x_i=0$, so every eigenspace $\ker(T-\mu\one)$ with $\mu\le c$
+lies in it, hence so does their sum $\specle{T}{c}$. Conversely, if $x_i=0$ whenever $\lambda_i>c$, then
+$x=\sum_{\lambda_i\le c}x_iv_i$ is a combination of eigenvectors with eigenvalue at most $c$. For the second,
+if $x\in\orth{\specle{T}{c}}$ and $\lambda_i\le c$, then $v_i\in\specle{T}{c}$ and $x_i=\ip{v_i}{x}=0$. Conversely,
+if $x_i=0$ whenever $\lambda_i\le c$ and $y\in\specle{T}{c}$, then each term of $\ip{y}{x}=\sum_i\conj{y_i}x_i$
+vanishes, because $x_i=0$ if $\lambda_i\le c$ and $y_i=0$ if $\lambda_i>c$.
+
+\paragraph{commute.}
+As $(Tx)_i=\lambda_ix_i$ vanishes whenever $x_i$ does, $T$ maps both coordinate subspaces into themselves.
+For $x\in H$ the vector $T\projon{\specle{T}{c}}x$ lies in $\specle{T}{c}$, and
+$Tx-T\projon{\specle{T}{c}}x=T(x-\projon{\specle{T}{c}}x)$ lies in $\orth{\specle{T}{c}}$. By the defining
+property of $\projon{\specle{T}{c}}$, $\projon{\specle{T}{c}}Tx=T\projon{\specle{T}{c}}x$.
+
+\paragraph{form\_le and form\_gt.}
+Let $x\in\specle{T}{c}$. For every $i$, $\lambda_i\abs{x_i}^2\le c\abs{x_i}^2$, since either $\lambda_i\le c$ or
+$x_i=0$. Summing gives $\RePart\ip{x}{Tx}\le c\norm{x}^2$. If $0\ne x\in\orth{\specle{T}{c}}$, then
+$c\abs{x_i}^2\le\lambda_i\abs{x_i}^2$ for every $i$, and the inequality is strict for some $i$: some $x_i\ne0$, and
+then $\lambda_i>c$. Summing gives $c\norm{x}^2<\RePart\ip{x}{Tx}$.
+
+\paragraph{norm\_le.}
+Let $a\le c$ with $a\norm{y}^2\le\RePart\ip{y}{Ty}$ for all $y$, and put $m=\max(\abs{a},\abs{c})$. Taking
+$y=v_i$ gives $a\le\lambda_i$ for every $i$. Let $x\in\specle{T}{c}$. If $x_i\ne0$, then $a\le\lambda_i\le c$, so
+$\abs{\lambda_i}\le m$. Hence $\lambda_i^2\abs{x_i}^2\le m^2\abs{x_i}^2$ for every $i$, and summing gives
+$\norm{Tx}\le m\norm{x}$. Finally $\norm{\projon{\specle{T}{c}}x}\le\norm{x}$ by Pythagoras, so
+$\norm{T\projon{\specle{T}{c}}}\le m$.
+
+\paragraph{count.}
+Let $W$, $a<b$ be as in the statement and $a\le c<b$. If $0\ne x\in W\cap\orth{\specle{T}{c}}$, then
+form\_gt gives $c\norm{x}^2<\RePart\ip{x}{Tx}\le a\norm{x}^2\le c\norm{x}^2$, a contradiction. If
+$0\ne x\in\orth{W}\cap\specle{T}{c}$, then form\_le gives
+$b\norm{x}^2\le\RePart\ip{x}{Tx}\le c\norm{x}^2<b\norm{x}^2$, a contradiction. Two subspaces of $H$ that meet
+only in $0$ have dimensions adding up to at most $n$, and $\dimn{V}+\dimn{\orth{V}}=n$ for every subspace $V$.
+From the first intersection,
+$\dimn{W}\le n-\dimn{\orth{\specle{T}{c}}}=\dimn{\specle{T}{c}}$. From the second,
+$\dimn{\specle{T}{c}}\le n-\dimn{\orth{W}}=\dimn{W}$. So $\dimn{\specle{T}{c}}=\dimn{W}$. The same holds with $c$
+replaced by $a$. Since $a\le c$, $\specle{T}{a}\subseteq\specle{T}{c}$, and equal dimensions give equality.
+
+\paragraph{form\_ge.}
+Under the same hypotheses no eigenvalue $\lambda_i$ lies in $(c,b)$. Otherwise $a\le c<\lambda_i<b$, and count,
+applied with $\lambda_i$ in place of $c$, gives $\specle{T}{\lambda_i}=\specle{T}{a}=\specle{T}{c}$. This space
+contains $v_i$, while $v_i\in\orth{\specle{T}{c}}$ because $\lambda_i>c$. So $\norm{v_i}^2=0$, a contradiction.
+Now let $x\in\orth{\specle{T}{c}}$. For every $i$ either $\lambda_i\le c$ and $x_i=0$, or $\lambda_i>c$ and then
+$\lambda_i\ge b$. So $b\abs{x_i}^2\le\lambda_i\abs{x_i}^2$ for every $i$, and summing gives
+$b\norm{x}^2\le\RePart\ip{x}{Tx}$.
+
+\paragraph{count, in words.}
+If $Tx=\mu x$ with $x\ne0$, then some $x_i\ne0$ and $\mu=\lambda_i$. So the eigenvalues of $T$ are the numbers
+$\lambda_i$, and with $c=a$ we have just seen that none lies in $(a,b)$. The vectors $v_i$ with $\lambda_i\le a$ are
+an orthonormal basis of $\specle{T}{a}$, so exactly $\dimn{W}$ of the $\lambda_i$ are at most $a$. \qed

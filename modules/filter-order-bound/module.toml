@@ -1,0 +1,82 @@
+id = "filter-order-bound"
+title = "R18: bounds on R-fold commutators force a zero of order R+2"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["R18"]
+source_files = ["research/moments.md", "research/reviews/moments.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.FilterOrderBound"
+prover = ""
+reviewer = ""
+notes = '''R18 items 3 (second half), 4 and 5 (moments.md §2, §3). H_N = κ_N G_N. The commutators ad_H^R(E) Ω
+equal H^R E Ω because G Ω = 0. Item 5 (`converse`) needs neither the targets nor W(1) = 2, W(−1) = 0. Only the
+staggered branch on the ground vector is controlled; nothing is claimed for the smooth branch.'''
+
+[[input]]
+kind = "module"
+name = "folding"
+ref = "filter-folding.folding"
+type = "‖(κG)^n E_k Ω‖² + ‖(κG)^n E_{−k} Ω‖² = (a²κ^{2n+2}2N/4)(|W(t)|² M_{2n}(k) + |W(−t)|² M_{2n}(k+N))"
+
+[[input]]
+kind = "module"
+name = "trig"
+ref = "odd-moment-locality.trig"
+type = "M_{2n+1}(q) = Σ_{d ≤ 2n+2} b_d cos(πdq/N), b_d bounded uniformly"
+
+[[input]]
+kind = "module"
+name = "moments_logconvex"
+ref = "moment-interpolation.operator"
+type = "Σ⟨x, G^l x⟩ is nonnegative and log-convex in l"
+
+[[input]]
+kind = "module"
+name = "even"
+ref = "staggered-lower-bound.even"
+type = "M_{2R}(N+1) ≥ μ_R > 0 for large N"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain-excitation"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain-fourier"
+
+[[input]]
+kind = "definition"
+ref = "fine-chain-moment"
+
+[[input]]
+kind = "definition"
+ref = "filtered-mode"
+
+[[input]]
+kind = "definition"
+ref = "word-invariance"
+
+[[output]]
+name = "lower_bound"
+type = '''(hypotheses of staggered-lower-bound.even) (m : ℕ) (hm : ¬ (1 + T 1) ^ (m + 1) ∣ W) :
+  ∃ γ > 0, ∀ᶠ N in atTop, γ * (N:ℝ) ^ (2*R + 3 - 2*m : ℤ) ≤ ‖((κ_N • G)^R * E 1) Ω‖^2 + ‖((κ_N • G)^R * E (-1)) Ω‖^2'''
+statement = '''For each $N\ge1$ let a fine chain on $\Zmod{2N}$ be given which for all large $N$ has the coefficient $a\ne0$ and satisfies $\norm{U_{N,r}}\le u$. Let $W$ be a real Laurent polynomial with $W(1)=2$, $W(-1)=0$, let $\kappa_N=N/2\pi$, $E_{N,k}$ the filtered modes for $(\kappa_N,W)$ and $F_{N,k}=\ip{\Omega_N}{\comm{E_{N,-k}}{\comm{\kappa_NG_N}{E_{N,k}}}\Omega_N}$. Assume $F_{N,1}\to0$ and $F_{N,2}\to2c$ with $c>0$. Let $R\ge1$ and let $\Omega_N$ be invariant on words of length at most $2R+5$ for all large $N$. If $(1+t)^{m+1}$ does not divide $W$, in particular if $m$ is the order of the zero of $W$ at $-1$, then there is $\gamma>0$ with $\norm{(\kappa_NG_N)^RE_{N,1}\Omega_N}^2+\norm{(\kappa_NG_N)^RE_{N,-1}\Omega_N}^2\ge\gamma N^{2R+3-2m}$ for all large $N$.'''
+lean = "CftAnyons.FineChain.exists_le_norm_pow_filteredMode"
+
+[[output]]
+name = "necessary"
+type = '''(same hypotheses, no m) (hb : ∃ K, ∀ᶠ N in atTop, ∀ k ∈ ({1, -1} : Set ℤ), ‖((fun X ↦ ⁅κ_N • G, X⁆)^[R] (E k)) Ω‖ ≤ K) : (1 + T 1) ^ (R + 2) ∣ W'''
+statement = '''Under the hypotheses of the output lower\_bound on the chains, $W$ and $R$: if the norms of $\ad_{\kappa_NG_N}^R(E_{N,1})\Omega_N$ and $\ad_{\kappa_NG_N}^R(E_{N,-1})\Omega_N$ are bounded for all large $N$, then $(1+t)^{R+2}$ divides $W$.'''
+lean = "CftAnyons.FineChain.one_add_T_pow_dvd_of_bounded"
+
+[[output]]
+name = "converse"
+type = '''(chains as above, no targets; any W) (hm : (1 + T 1) ^ (R + 2) ∣ W) (hT : ∀ᶠ N in atTop, WordInvariant (c N).U (c N).Ω (2*R + 3)) (k ∈ {1, -1}) :
+  ∃ K, ∀ᶠ N in atTop, ‖(κ_N * a / 2 * W (-t_{N,k})) • ((κ_N • G)^R * D (k + N)) Ω‖ ≤ K * (N:ℝ) ^ (-(1/2) : ℝ)'''
+statement = '''For each $N\ge1$ let a fine chain be given which for all large $N$ has the coefficient $a$, satisfies $\norm{U_{N,r}}\le u$ and has $\Omega_N$ invariant on words of length at most $2R+3$, where $R\ge1$. If $(1+t)^{R+2}$ divides the real Laurent polynomial $W$, then for $k\in\{1,-1\}$ the staggered part $\frac{\kappa_Na}2W(-\rou{2N}^{-k})(\kappa_NG_N)^RD_{N,k+N}\Omega_N$ of $\ad_{\kappa_NG_N}^R(E_{N,k})\Omega_N$ has norm $O(N^{-1/2})$.'''
+lean = "CftAnyons.FineChain.norm_staggered_part_le"

@@ -11,5 +11,5 @@ if ! (cd lean && scripts/check.sh); then
   echo "merge-lean.sh: gate failed, undoing the merge" >&2
   git reset -q --keep "$before"; exit 1
 fi
-if git remote get-url origin >/dev/null 2>&1; then git pull -q --rebase=merges --autostash && git push -q; fi
+if git remote get-url origin >/dev/null 2>&1; then git push -q origin main; fi
 git log --oneline -1

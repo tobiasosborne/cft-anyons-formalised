@@ -1,0 +1,94 @@
+Let $R$ be a fusion ring \dref{fusion-ring} and let $d$ be a
+Frobenius--Perron dimension \dref{fp-dimension} with some
+$d_x\notin\ZZ$. This excludes the one-label case, where the
+only value is $d_{\funit}=d(1)=1$. Suppose there are full-support
+elements $X_j\in R$
+\dref{full-support} and natural numbers $s_j\ge2$ and $k_j\ge1$
+such that $X_{j+1}^{s_j}=k_j\cdot X_j$ for every $j\in\NN$.
+
+Let $K,\delta,\phi,y$ be supplied by \mref{fpdim-conjugate.exists_conj}.
+Thus $K\subseteq\CC$ is finite-dimensional over $\QQ$, the inclusion of
+$\delta(X)$ in $\CC$ is $d(X)$, and
+$\phi(\delta(\bas{y}))\ne d_y$. Let $\alpha_j=\delta(X_j)$
+and $a_j=d(X_j)$. Since
+$a_j=\sum_{x\in\Irr}\coef{X_j}{x}d_x$ and the nonnegative summands
+include the unit term $\coef{X_j}{\funit}d(1)\ge1$, we have
+$a_j\ge1$ and $\alpha_j\ne0$. Let
+$r_j=\abs{\phi(\alpha_j)}/a_j$. The numerator is positive because
+$\phi$ sends $\alpha_j$ and its inverse to elements with product
+$1$. Full support implies nonnegativity \dref{nonnegative-element}
+and supplies the unit and $y$ bounds for
+\mref{fpdim-conjugate.strict}, applied to $\phi\circ\delta$.
+Thus $0<r_j<1$.
+
+Each unital ring homomorphism sends the sum of $k_j$ copies of
+$X_j$ to the sum of $k_j$ copies of its value on $X_j$, which is
+$k_j$ times that value. Applying $\delta$ therefore gives
+$\alpha_{j+1}^{s_j}=k_j\alpha_j$. Applying $\phi$, taking
+absolute values, and dividing by $a_{j+1}^{s_j}=k_j a_j>0$
+gives $r_{j+1}^{s_j}=r_j$.
+Since $s_j\ge2$ and $0<r_{j+1}<1$, we have $r_j<r_{j+1}$.
+Consequently the $r_j$ are pairwise distinct.
+
+Let $n$ be the positive dimension of $K$ over $\QQ$, and fix a
+rational basis. Let $M_j$ be the matrix of multiplication by
+$\alpha_j$ on $K$, let $q_j=\det M_j$, and let
+$\beta_j=\alpha_j^n/q_j\in K$. The matrix $M_j$ is invertible,
+with inverse given by multiplication by $\alpha_j^{-1}$, so
+$q_j$ is a nonzero rational number. Multiplication in $K$ gives
+$M_{j+1}^{s_j}=k_j M_j$. Taking determinants gives
+$q_{j+1}^{s_j}=k_j^n q_j$: determinants multiply under
+composition, and scaling all $n$ columns by $k_j$ multiplies the
+determinant by $k_j^n$. Hence
+\[
+  \beta_{j+1}^{s_j}
+  =\frac{(k_j\alpha_j)^n}{k_j^n q_j}=\beta_j .
+\]
+Every unital ring homomorphism $K\to\CC$ fixes rational numbers,
+as it fixes $1$, sums and negatives of $1$, and their inverses
+when nonzero. Therefore
+$\abs{\phi(\beta_j)}/\abs{\beta_j}=r_j^n$, where $\beta_j$ in
+the denominator is viewed in $\CC$ by inclusion. Since $n\ge1$
+and the $r_j$ are strictly increasing and positive, these values
+are pairwise distinct, so the $\beta_j$ are pairwise distinct.
+
+Let $D_0=1$, and let $D_{j+1}=D_j s_j$. Then $D_j\ge1$ and
+$\beta_j^{D_j}=\beta_0$ by induction from the preceding recurrence.
+Choose a positive integer $A$ such that $b=A/q_0$ is an integer.
+This is possible since if $q_0=u/v$ with integers $u\ne0$ and $v>0$,
+we can take $A=\abs{u}$. Now $A\beta_0=\delta(b\cdot X_0^n)$,
+whose inclusion in $\CC$ is $d(b\cdot X_0^n)$. By
+\mref{fpdim-conjugate.alg_int} there is a monic integer polynomial
+$p$ vanishing at that real value, and it also vanishes at
+$A\beta_0$ in $K$ by injectivity of inclusion.
+Let $m$ be its degree and write
+$p(U)=U^m+\sum_{i=0}^{m-1}p_i U^i$; $m\ge1$ because a monic
+constant cannot vanish. For every $j$,
+$(A\beta_j)^{D_j}=A^{D_j-1}(A\beta_0)$. Thus $A\beta_j$ is a
+root of the monic integer polynomial
+\[
+  U^{D_jm}+\sum_{i=0}^{m-1}p_i A^{(D_j-1)(m-i)} U^{D_j i}.
+\]
+In fact its evaluation is $A^{(D_j-1)m}p(A\beta_0)=0$.
+This proves integrality over $\ZZ$ in the fixed field $K$ for
+every $A\beta_j$.
+
+For any unital ring homomorphism $\psi\colon K\to\CC$, the map
+$\psi\circ\delta$ is a unital ring homomorphism on $R$.
+Expand $X_0$ in the basis and apply the triangle inequality and
+\mref{fpdim-conjugate.bound} to obtain
+\[
+  \abs{\psi(\alpha_0)}
+  \le\sum_{x\in\Irr}\coef{X_0}{x}\abs{\psi(\delta(\bas{x}))}
+  \le\sum_{x\in\Irr}\coef{X_0}{x}d_x=a_0.
+\]
+Let $B=\max(1,a_0^n/\abs{q_0})$. As $\psi$ fixes $q_0$,
+$\abs{\psi(\beta_j)}^{D_j}=\abs{\psi(\beta_0)}\le B$.
+A real number greater than $B\ge1$ has each of its positive
+integer powers greater than $B$, so
+$\abs{\psi(A\beta_j)}\le AB$. By
+\tref{mathlib-bounded-algebraic-integers-finite}, applied to the
+number field $K$, target $\CC$ and bound $AB$, these algebraic
+integers belong to a finite set. Yet the $A\beta_j$ are
+pairwise distinct, since $A\ne0$ and the $\beta_j$ are pairwise
+distinct. This contradiction rules out the tower.

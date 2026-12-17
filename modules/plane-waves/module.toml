@@ -2,16 +2,19 @@ id = "plane-waves"
 title = "Twisted plane waves: quasi-periodicity, orthonormal bases and eigenvectors of the twisted shift"
 kind = "lemma"
 strand = "modes"
-status = "open"
+status = "accepted"
+accepted_sha256 = "9c46772766a567d67bf6c17a0f35c0434209022db8d24ce862d13b9f7384cd7a"
 rows = ["W11", "W42"]
 source_files = ["research/hopping.md", "research/variable-bank.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.PlaneWaves"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5"
+reviewer = "GPT-6.2 Sol"
 notes = '''The one-particle facts that W11 items 2 and 5 and W42 §1 use, with one convention for both
 (\dref{plane-wave}, \dref{twisted-shift}, \dref{boundary-twist}). W42 and W31 use $\pw{n}{j}$ as here;
-W11 uses $\varphi^{(n)}_q=\pw{n}{-q}$ and calls $\gamma$ with $\ee^{2\pi\ii q}=\gamma$ its twist. Then
+W11 uses $\varphi^{(n)}_q=\pw{n}{-q}$ with the same integer argument (its sites $1,\dots,n$ are residues; moving
+them to $0,\dots,n-1$ by $y\mapsto y+1$ would add the global factor $\ee^{-2\pi\ii q/n}$, which matters when phases are
+compared across sizes) and calls $\gamma$ with $\ee^{2\pi\ii q}=\gamma$ its twist. Then
 $\tsh{\gamma}\varphi_q=\ee^{2\pi\ii q/n}\varphi_q$ is the output shift_eigen at $j=-q$. Labels are real
 numbers; the twist is a label modulo $1$. The Laplacian output is the eigen-equation of W11 item 5.'''
 
@@ -35,7 +38,7 @@ lean = "CftAnyons.Modes.planeWave_add_period"
 
 [[output]]
 name = "onb"
-type = "(n : ℕ) [NeZero n] (j₀ : ℝ) : Orthonormal ℂ (fun k : Fin n ↦ (planeWave n (j₀ + k) restricted to Fin n : EuclideanSpace ℂ (Fin n))), hence an OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n))"
+type = "(n : ℕ) [NeZero n] (j₀ : ℝ) : Orthonormal ℂ (fun k : Fin n ↦ (planeWave n (j₀ + k) restricted to Fin n : EuclideanSpace ℂ (Fin n))), hence an OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)). More generally (m : Fin n → ℤ) (hm : Pairwise fun i i' ↦ ¬ (m i ≡ m i' [ZMOD n])) : Orthonormal ℂ (fun i ↦ planeWave n (j₀ + m i) restricted to Fin n)"
 statement = '''For $n\ge1$ and every real $j_0$, the vectors $\pw{n}{j_0+k}\in\Cn{n}$, $k\in\upto{n}$, form an orthonormal basis of $\Cn{n}$. Consequently any $n$ labels in $\ZZ+j_0$ that are pairwise incongruent modulo $n$ give an orthonormal basis, by quasi_periodic.'''
 lean = "CftAnyons.Modes.orthonormal_planeWave"
 
@@ -47,7 +50,7 @@ lean = "CftAnyons.Modes.twistedShift_mulVec_planeWave"
 
 [[output]]
 name = "laplacian_eigen"
-type = "(n : ℕ) [NeZero n] (j : ℝ) (γ := exp (-2πi j)) : (n^2 • (2 • 1 - twistedShift n γ - (twistedShift n γ)ᴴ)) *ᵥ planeWave n j = (4 n^2 sin(π j / n)^2) • planeWave n j"
+type = "(n : ℕ) [NeZero n] (j : ℝ) : (n^2 • (2 • 1 - twistedShift n (exp (-2πi j)) - (twistedShift n (exp (-2πi j)))ᴴ)) *ᵥ planeWave n j = (4 n^2 sin(π j / n)^2) • planeWave n j"
 statement = '''For $n\ge1$, real $j$ and $\gamma=\ee^{-2\pi\ii j}$, $n^2(2\cdot\one-\tsh{\gamma}-\adj{\tsh{\gamma}})\pw{n}{j}=4n^2\sin^2(\pi j/n)\,\pw{n}{j}$.'''
 lean = "CftAnyons.Modes.laplacian_mulVec_planeWave"
 

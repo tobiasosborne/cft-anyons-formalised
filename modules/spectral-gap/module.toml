@@ -2,13 +2,14 @@ id = "spectral-gap"
 title = "Spectral subspaces of a self-adjoint operator and the dimension of a gapped low band"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "ecc6d0f692b8660d75796161ad61cef787f28be40ae13c36f382cae91af4c5bb"
 rows = ["L8"]
 source_files = ["research/annular-programs.md"]
 source_commit = "d907147"
 lean_module = "CftAnyons.Results.Carrier.SpectralGap"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5"
+reviewer = "GPT-6.2 Sol"
 notes = '''The Lean form of "the projection onto the bottom rank P eigenvalues" in L8 §2. Mathlib v4.36.0 has no
 spectral projection of a self-adjoint operator below a level and no Courant–Fischer theorem. We define the
 spectral subspace below a level c as a sum of eigenspaces (\dref{spectral-subspace-le}) and replace the
@@ -31,34 +32,40 @@ ref = "projection-onto-subspace"
 kind = "definition"
 ref = "self-adjoint"
 
+[[input]]
+kind = "truth"
+ref = "mathlib-selfadjoint-eigenbasis"
+
 [[output]]
 name = "commute"
 type = '''[FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (c : ℝ) :
-  Commute T (spectralSubspaceLE T c).starProjection'''
+  Commute T (spectralSubspaceLE T c).starProjection
+  (the invariance of the subspace and of its complement is a consequence and needs no separate declaration)'''
 statement = '''Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$ and $c\in\RR$. Then $T$ maps $\specle{T}{c}$ and $\orth{\specle{T}{c}}$ into themselves, and $T$ commutes with $\projon{\specle{T}{c}}$.'''
-lean = ""
+lean = "CftAnyons.commute_starProjection_spectralSubspaceLE"
 
 [[output]]
 name = "form_le"
 type = '''[FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (c : ℝ) :
   ∀ x ∈ spectralSubspaceLE T c, RCLike.re ⟪x, T x⟫_ℂ ≤ c * ‖x‖ ^ 2'''
 statement = '''In the situation of commute, $\RePart\ip{x}{Tx}\le c\norm{x}^2$ for every $x\in\specle{T}{c}$.'''
-lean = ""
+lean = "CftAnyons.re_inner_le_of_mem_spectralSubspaceLE"
 
 [[output]]
 name = "form_gt"
 type = '''[FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (c : ℝ) :
   ∀ x ∈ (spectralSubspaceLE T c)ᗮ, x ≠ 0 → c * ‖x‖ ^ 2 < RCLike.re ⟪x, T x⟫_ℂ'''
 statement = '''In the situation of commute, $c\norm{x}^2<\RePart\ip{x}{Tx}$ for every nonzero $x\in\orth{\specle{T}{c}}$.'''
-lean = ""
+lean = "CftAnyons.lt_re_inner_of_mem_orthogonal_spectralSubspaceLE"
 
 [[output]]
 name = "norm_le"
 type = '''[FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (a c : ℝ) (hac : a ≤ c)
   (hlow : ∀ y, a * ‖y‖ ^ 2 ≤ RCLike.re ⟪y, T y⟫_ℂ) :
-  ∀ x ∈ spectralSubspaceLE T c, ‖T x‖ ≤ max |a| |c| * ‖x‖'''
+  (∀ x ∈ spectralSubspaceLE T c, ‖T x‖ ≤ max |a| |c| * ‖x‖) ∧
+  ‖T ∘L (spectralSubspaceLE T c).starProjection‖ ≤ max |a| |c|'''
 statement = '''In the situation of commute, let $a\le c$ be real with $a\norm{y}^2\le\RePart\ip{y}{Ty}$ for every $y\in H$. Then $\norm{Tx}\le\max(\abs{a},\abs{c})\norm{x}$ for every $x\in\specle{T}{c}$, i.e. $\norm{T\projon{\specle{T}{c}}}\le\max(\abs{a},\abs{c})$.'''
-lean = ""
+lean = "CftAnyons.norm_apply_le_of_mem_spectralSubspaceLE"
 
 [[output]]
 name = "count"
@@ -67,13 +74,14 @@ type = '''[FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (
   (hW' : ∀ x ∈ Wᗮ, b * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ) :
   ∀ c, a ≤ c → c < b →
     spectralSubspaceLE T c = spectralSubspaceLE T a ∧
-    Module.finrank ℂ (spectralSubspaceLE T c) = Module.finrank ℂ W'''
+    Module.finrank ℂ (spectralSubspaceLE T c) = Module.finrank ℂ W
+  (the sentence about eigenvalues restates this)'''
 statement = '''Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$, $W\subseteq H$ a subspace and $a<b$ real numbers such that $\RePart\ip{x}{Tx}\le a\norm{x}^2$ for all $x\in W$ and $\RePart\ip{x}{Tx}\ge b\norm{x}^2$ for all $x\in\orth{W}$. Then for every $c$ with $a\le c<b$, $\specle{T}{c}=\specle{T}{a}$ and $\dimn{\specle{T}{c}}=\dimn{W}$. In words: $T$ has no eigenvalue in the interval $(a,b)$, and exactly $\dimn{W}$ eigenvalues, counted with multiplicity, at most $a$.'''
-lean = ""
+lean = "CftAnyons.finrank_spectralSubspaceLE_of_gap"
 
 [[output]]
 name = "form_ge"
 type = '''(same hypotheses as count) :
   ∀ c, a ≤ c → c < b → ∀ x ∈ (spectralSubspaceLE T c)ᗮ, b * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ'''
 statement = '''Under the hypotheses of count, for every $c$ with $a\le c<b$ and every $x\in\orth{\specle{T}{c}}$, $\RePart\ip{x}{Tx}\ge b\norm{x}^2$.'''
-lean = ""
+lean = "CftAnyons.le_re_inner_of_gap"

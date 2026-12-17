@@ -1,0 +1,36 @@
+id = "bank-layout"
+title = "The merged cell layout is a bijection with bounded offsets and adjacent filled pairs"
+kind = "lemma"
+strand = "modes"
+status = "open"
+rows = ["W42", "W43"]
+source_files = ["research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.BankLayout"
+prover = ""
+reviewer = ""
+notes = '''The layout of variable-bank.md §1 ("Layout on the line") and the offset computation in the proof of
+W43 item 3. Pure integer arithmetic. adjacent_pairs is the hypothesis of wedge-pairs for W42 item 5.'''
+
+[[input]]
+kind = "definition"
+ref = "bank-layout"
+
+[[output]]
+name = "bijection"
+type = "(a b : ℕ) (h : 1 ≤ a) (hab : a < b) : the map Fin (4a) ⊕ Fin (2D) ⊕ Fin (2D) → Fin (4b) of the bank layout is bijective"
+statement = '''For $1\le a<b$, the bank layout maps the $N+4D=M$ input slots bijectively onto $\upto{M}$. Equivalently, the cells $c_i$, $i\in\upto{a}$, and $c'_l$, $l\in\upto{D}$, are distinct and fill $\upto{b}$.'''
+lean = "CftAnyons.bankLayout_bijective"
+
+[[output]]
+name = "offsets"
+type = '''(i < a) : 0 ≤ c i - b i / a < 1 ∧ (l < D) : 0 < c' l - b l / D ≤ 1 (in ℚ);
+  hence |site (coarse slot x) - M x / N| ≤ 4 (C_r) for b/a ≤ C_r, and |site (detail slot u) - M u / (2D)| ≤ 6 + 2 (1 + δ)/δ for b/a ≥ 1 + δ'''
+statement = '''For $i\in\upto{a}$, $0\le c_i-\frac{bi}a<1$, and for $l\in\upto{D}$, $0<c'_l-\frac{bl}D\le1$. Consequently, if $1+\delta\le b/a\le C_r$ with $\delta>0$, the site $z$ of coarse slot $x\in\ZZ$ satisfies $-3(C_r-1)\le z-\frac{Mx}N<4$, and the site $z$ of a detail slot $u\in\ZZ$ of either detail ring satisfies $\abs{z-\frac{Mu}{2D}}\le6+\frac{2(1+\delta)}{\delta}$.'''
+lean = "CftAnyons.bankLayout_offsets"
+
+[[output]]
+name = "adjacent_pairs"
+type = "(l < D) : site (filled slot 2l+1) = site (filled slot 2l) + 1, and the sites of the filled slots are strictly increasing"
+statement = '''The filled detail slots $2l$ and $2l+1$ sit at adjacent sites $4c'_l$ and $4c'_l+1$, and the sites of the filled slots $0,1,\dots,2D-1$ are strictly increasing. So the filled slots satisfy the hypothesis of wedge-pairs.pairs for the order of the sites.'''
+lean = "CftAnyons.bankLayout_filled_adjacent"

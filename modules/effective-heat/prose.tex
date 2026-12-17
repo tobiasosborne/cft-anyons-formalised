@@ -1,0 +1,67 @@
+\paragraph{Setting.}
+Let $K,H,T,W,\lambda,K_0,\varepsilon,\kappa,\eta,D$ be as in heat\_bound. Put $Q=W\adj{W}$ and $X=\adj{W}TW$. As
+$\adj{W}W=\one_K$, $Q$ is a projection with $QW=W$ and range $\ran{W}$. The operator $X$ is self-adjoint, and
+$\varepsilon\ge0$ because $\norm{X-K_0}\le\varepsilon$. 
+
+\paragraph{Eigenbases.}
+A self-adjoint operator $S$ on a finite-dimensional complex inner product space $G$ has an orthonormal basis of
+eigenvectors, with real eigenvalues. The proof is by induction on $\dimn{G}$. The case $G=0$ is empty. Otherwise the
+characteristic polynomial has a complex root $\mu$, so $Sv=\mu v$ for a unit vector $v$, and
+$\mu=\ip{v}{Sv}=\ip{Sv}{v}=\conj{\mu}$ is real. If $\ip{v}{x}=0$, then $\ip{v}{Sx}=\mu\ip{v}{x}=0$. So the induction
+hypothesis applies to $S$ on the orthogonal complement of $v$. If $Sv=\mu v$, the exponential series gives
+$\ee^{zS}v=\ee^{z\mu}v$ for $z\in\CC$.
+
+\paragraph{$W$ intertwines $T$ and $X$.}
+By hypothesis $TQ=QT$. So $TW=TQW=QTW=W\adj{W}TW=WX$. Then $T^kW=WX^k$ for all $k\in\NN$, and the exponential series gives
+\[
+ \ee^{zT}W=W\ee^{zX},\qquad \ee^{zT}Q=W\ee^{zX}\adj{W}\qquad(z\in\CC).
+\]
+
+\paragraph{evolution\_bound.}
+For $t\in\RR$ the intertwining relation with $z=-\ii t$ gives
+\[
+ \ee^{-\ii tT}D-D\ee^{-\ii tK_0}
+ =\ee^{-\ii tT}(D-W)+W\big(\ee^{-\ii tX}-\ee^{-\ii tK_0}\big)+(W-D)\ee^{-\ii tK_0}.
+\]
+The exponentials are unitary and $\norm{W}\le1$. By \mref{exp-perturbation.unitary} the middle term has norm at most
+$\abs{t}\,\varepsilon$. Each of the other two has norm at most $\eta$.
+
+\paragraph{The complement of the band.}
+Let $t\ge0$ and $N=\orth{(\ran{W})}$. For $x\in N$ we have $Qx=0$, so $QTx=TQx=0$ and $Tx\in N$. So $T$ restricts to a
+self-adjoint operator on $N$, and $N$ has an orthonormal basis $(f_j)_{1\le j\le m}$ with $Tf_j=\lambda_jf_j$ and
+$\lambda_j$ real. By hypothesis $\lambda_j=\RePart\ip{f_j}{Tf_j}\ge\lambda$. If $(k_i)$ is an orthonormal basis of $K$,
+then $(Wk_i)$ is one of $\ran{W}$, and together with $(f_j)$ it is an orthonormal basis of $H$. So
+$m=\dimn{H}-\dimn{K}$. The operator $\ee^{-tT}(\one-Q)$ maps $Wk_i$ to $0$ and $f_j$ to $\ee^{-t\lambda_j}f_j$. It is
+positive, so by \mref{trace-norm.pos}
+\[
+ \tnorm{\ee^{-tT}(\one-Q)}=\sum_{j}\ee^{-t\lambda_j}\le(\dimn{H}-\dimn{K})\,\ee^{-t\lambda}.
+\]
+
+\paragraph{The band.}
+Let $t\ge0$ and $\tau=\Tr\ee^{-tK_0/2}$. Since $K_0\ge-\kappa\one$ and $\norm{X-K_0}\le\varepsilon$, both $X$ and $K_0$
+are at least $-(\kappa+\varepsilon)\one$. So \mref{exp-perturbation.heat} with $\kappa+\varepsilon$ in place of $\kappa$
+gives
+\[
+ \tnorm{\ee^{-tX}-\ee^{-tK_0}}\le t\varepsilon\,\ee^{t(\kappa+2\varepsilon)/2}\,\tau
+ =t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}\,\tau .
+\]
+Let $\nu_i$ be the eigenvalues of $K_0$, with multiplicity. Then $\nu_i\ge-\kappa$, so
+$\ee^{-t\nu_i}\le\ee^{t\kappa/2}\ee^{-t\nu_i/2}$. Summing over $i$,
+$\tnorm{\ee^{-tK_0}}=\Tr\ee^{-tK_0}\le\ee^{t\kappa/2}\,\tau$.
+
+\paragraph{heat\_bound.}
+Since $\ee^{-tT}Q=W\ee^{-tX}\adj{W}$,
+\[
+ \ee^{-tT}-D\ee^{-tK_0}\adj{D}=\ee^{-tT}(\one-Q)+W\big(\ee^{-tX}-\ee^{-tK_0}\big)\adj{W}
+ +(W-D)\ee^{-tK_0}\adj{W}+D\ee^{-tK_0}\adj{(W-D)} .
+\]
+By \mref{trace-norm.norm} and \mref{trace-norm.ideal} the trace norm of the sum is at most the sum of
+$(\dimn{H}-\dimn{K})\,\ee^{-t\lambda}$, $t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}\tau$ and twice
+$\eta\,\ee^{t\kappa/2}\tau$. This is the claim.
+
+\paragraph{heat\_limit.}
+Fix $t>0$ and apply heat\_bound for every $n$, with $\varepsilon_n=\norm{\adj{W_n}T_nW_n-K_{0,n}}$ and
+$\eta_n=\norm{D_n-W_n}$. The first term is at most $\dimn{H_n}\,\ee^{-t\lambda_n}\to0$. The traces
+$\Tr\ee^{-tK_{0,n}/2}$ are nonnegative and bounded by some $C$, by the hypothesis with $s=t/2$. As $\varepsilon_n\to0$,
+$\ee^{t(\kappa/2+\varepsilon_n)}\to\ee^{t\kappa/2}$, so $t\varepsilon_n\,\ee^{t(\kappa/2+\varepsilon_n)}\to0$. Also
+$2\eta_n\,\ee^{t\kappa/2}\to0$. So the whole bound tends to $0$.

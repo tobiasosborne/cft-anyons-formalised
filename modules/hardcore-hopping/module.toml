@@ -1,0 +1,50 @@
+id = "hardcore-hopping"
+title = "Hard-core hopping with internal contractions: one mark is selected in every mark count"
+kind = "theorem"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "3a2ae56b0e5c1be602d4feabf20c7e744ff2c2e33f8c2b2b464bd590e7790096"
+rows = ["L10"]
+source_files = ["research/mobile-selector.md"]
+source_commit = "d907147"
+lean_module = "CftAnyons.Results.Carrier.HardcoreHopping"
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.5"
+notes = '''L10 §2 (1), (2) without the category. In the source the component of a vector at a configuration A of marks is
+a space of morphisms, and for each move the sum over candidates q of the phases times the hopping morphisms is a
+contraction between two such spaces (a partial isometry, and a unitary conjugate of one at the seam). Here the
+spaces and the contractions are arbitrary. No relation between the contractions is assumed, so multi-mark
+holonomies are allowed. The output mark_count is G_n ≥ 0 everywhere and G_n ≥ n^{-2} outside one mark, G_n from
+(1) with its chemical term n^{-2}(M − 1).'''
+
+[[input]]
+kind = "module"
+name = "ring_bound"
+ref = "hardcore-ring-bound.bound"
+type = "4k(k²-1)/(3n²) ∑‖ψ A‖² ≤ 2k ∑‖ψ A‖² - 2 ∑_moves re (conj (ψ target) ψ source)"
+
+[[input]]
+kind = "definition"
+ref = "hardcore-move"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[output]]
+name = "form_ge"
+type = '''(n k : ℕ) (hn : 2 ≤ n) (F : Set.powersetCard (Fin n) k → Type*) [∀ A, NormedAddCommGroup (F A)] [∀ A, InnerProductSpace ℂ (F A)]
+  (X : ∀ m : HardcoreMove n k, F m.source →L[ℂ] F m.target) (hX : ∀ m, ‖X m‖ ≤ 1) (v : ∀ A, F A) :
+  (4 * k * (k ^ 2 - 1) / (3 * n ^ 2) : ℝ) * ∑ A, ‖v A‖ ^ 2 ≤
+    2 * k * ∑ A, ‖v A‖ ^ 2 - 2 * ∑ m, RCLike.re ⟪v m.target, X m (v m.source)⟫_ℂ'''
+statement = '''Let $n\ge2$ and $k\in\NN$. For every $A\subseteq\upto{n}$ with $\card{A}=k$ let $F_A$ be a complex inner product space, and for every hard-core move $(A,a)$ let $X_{A,a}\colon F_A\to F_{A^a}$ be a contraction. Then for all $v_A\in F_A$
+$$2k\sum_A\norm{v_A}^2-2\RePart\sum_{(A,a)}\ip{v_{A^a}}{X_{A,a}v_A}\ \ge\ \frac{4k(k^2-1)}{3n^2}\sum_A\norm{v_A}^2.$$'''
+lean = ""
+
+[[output]]
+name = "mark_count"
+type = '''(same data) :
+  0 ≤ 2 * k * ∑ A, ‖v A‖ ^ 2 - 2 * ∑ m, re ⟪v m.target, X m (v m.source)⟫ - ((k:ℝ) - 1) / n ^ 2 * ∑ A, ‖v A‖ ^ 2 ∧
+  (k ≠ 1 → 1 / n ^ 2 * ∑ A, ‖v A‖ ^ 2 ≤ (the same))'''
+statement = '''In the situation of form_ge, put $g(v)=2k\sum_A\norm{v_A}^2-2\RePart\sum_{(A,a)}\ip{v_{A^a}}{X_{A,a}v_A}-\frac{k-1}{n^2}\sum_A\norm{v_A}^2$. Then $g(v)\ge0$, and if $k\ne1$ then $g(v)\ge\frac1{n^2}\sum_A\norm{v_A}^2$.'''
+lean = ""

@@ -1,0 +1,136 @@
+\modulehead{exterior-inner}{The inner product on exterior powers of a complex inner product space}
+
+\begin{statement}
+Let $E$ be a finite-dimensional complex inner product space and $p\in\NN$.
+\begin{enumerate}[label=(\roman*)]
+\item (\texttt{inner\_wedge}) There is an inner product $\ip{\cdot}{\cdot}$ on $\Ext{p}{E}$
+\dref{exterior-power}, conjugate linear in the first slot and linear in the second, such that for all
+$x,y\colon\upto{p}\to E$
+$$\ip{x_0\wedge\cdots\wedge x_{p-1}}{y_0\wedge\cdots\wedge y_{p-1}}=\det\big(\ip{x_r}{y_s}\big)_{r,s\in\upto{p}} .$$
+It is unique among sesquilinear forms on $\Ext{p}{E}$ with this property. For $p=0$ both sides equal $1$
+on the empty product $1\in\CC=\Ext{0}{E}$. This is the inner product of \dref{exterior-inner}.
+\item (\texttt{onb}) Let $b=(b_i)_{i\in I}$ be an orthonormal basis of $E$ indexed by a finite linearly
+ordered set $I$. Then the wedge basis $(\wb{b}{J})_{J\in\Sub{p}{I}}$ \dref{wedge-basis} is an
+orthonormal basis of $\Ext{p}{E}$ for the inner product of (i).
+\end{enumerate}
+\end{statement}
+
+\begin{proof}
+Throughout, for a finite linearly ordered set $I$ and $J\in\Sub{p}{I}$, let $j_0<\dots<j_{p-1}$ be the
+increasing listing of $J$; so $r\mapsto j_r$ is a strictly increasing map $\upto{p}\to I$ with image $J$,
+and by \dref{wedge-basis} $\wb{b}{J}=b_{j_0}\wedge\cdots\wedge b_{j_{p-1}}$. For $x\colon\upto{p}\to E$
+write $\wedge x=x_0\wedge\cdots\wedge x_{p-1}$, and for $x,y\colon\upto{p}\to E$ let
+$G(x,y)=\det(\ip{x_r}{y_s})_{r,s\in\upto{p}}$.
+
+\step{1}{1} For every orthonormal family $(a_i)_{i\in I}$ in $E$ indexed by a finite linearly ordered set $I$,
+and all $J,K\in\Sub{p}{I}$ with listings $(j_r)$, $(k_s)$,
+$\det(\ip{a_{j_r}}{a_{k_s}})_{r,s\in\upto{p}}=\kron{J}{K}$.
+\pf
+\step{2}{1} For all $r,s\in\upto{p}$, $\ip{a_{j_r}}{a_{k_s}}=1$ if $j_r=k_s$ and $0$ otherwise.
+\pf Orthonormality of $(a_i)$.
+\step{2}{2} If $J=K$ the determinant is $1$.
+\pf Then $j_r=k_r$ for all $r$, since the increasing listing of a set is unique. As $r\mapsto j_r$ is
+injective, $j_r=j_s$ if and only if $r=s$, so by $\langle2\rangle1$ the matrix is the identity matrix of
+$\upto{p}$, whose determinant is $1$. (For $p=0$ it is the empty matrix, determinant $1$.)
+\step{2}{3} If $J\ne K$ the determinant is $0$.
+\pf Both sets have $p$ elements, so $J\ne K$ gives some $i\in J$ with $i\notin K$. Let $r$ with $j_r=i$.
+For every $s$, $k_s\in K$, so $k_s\ne j_r$ and the entry $(r,s)$ is $0$ by $\langle2\rangle1$. A matrix
+with a zero row has determinant $0$.
+\qedstep{2} \pf $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{2} Fix an orthonormal basis $\beta=(\beta_i)_{i\in\upto{d}}$ of $E$, $d=\dim E$, and let
+$\gamma_J(u)\in\CC$, for $J\in\Sub{p}{\upto{d}}$, be the coordinates of $u\in\Ext{p}{E}$ in the wedge basis
+$(\wb{\beta}{J})_J$, so $u=\sum_J\gamma_J(u)\,\wb{\beta}{J}$. Define
+$B(u,v)=\sum_{J\in\Sub{p}{\upto{d}}}\conj{\gamma_J(u)}\,\gamma_J(v)$. Then $B$ is conjugate linear in $u$,
+linear in $v$, $B(v,u)=\conj{B(u,v)}$, $B(u,u)=\sum_J\abs{\gamma_J(u)}^2\ge0$, and $B(u,u)=0$ only for
+$u=0$. So $B$ is an inner product on $\Ext{p}{E}$.
+\pf $E$ has an orthonormal basis, by induction on $d$. For $d=0$ it is empty. For $d\ge1$ take $e\in E$ with
+$\norm{e}=1$. As $\ip{e}{x-\ip{e}{x}e}=0$ for $x\in E$, $E$ is the orthogonal direct sum of $\CC e$ and
+$\{x:\ip{e}{x}=0\}$, which has dimension $d-1$; add $e$ to an orthonormal basis of the latter. (Lean:
+\texttt{stdOrthonormalBasis}.) The wedge family is a basis by \dref{wedge-basis}, so each $\gamma_J$
+is a linear functional on $\Ext{p}{E}$. Linearity in $v$ and conjugate linearity in $u$ follow from the
+linearity of $\gamma_J$, the additivity of complex conjugation and $\conj{zw}=\conj{z}\,\conj{w}$. Hermitian
+symmetry is termwise: $\conj{\conj{\gamma_J(v)}\gamma_J(u)}=\gamma_J(v)\conj{\gamma_J(u)}$.
+$B(u,u)$ is a sum of the nonnegative reals $\abs{\gamma_J(u)}^2$, and it vanishes only if every
+$\gamma_J(u)=0$, that is $u=0$, as $(\wb{\beta}{J})_J$ is a basis.
+
+\step{1}{3} For all $J,K\in\Sub{p}{\upto{d}}$, $B(\wb{\beta}{J},\wb{\beta}{K})=\kron{J}{K}
+=G(\beta\circ j,\beta\circ k)$.
+\pf $\gamma_L(\wb{\beta}{J})=\kron{L}{J}$ (coordinates of a basis vector), so the sum defining
+$B$ has the single term $L=J=K$ when $J=K$ and no nonzero term otherwise. The second equality is
+$\langle1\rangle1$ for the orthonormal family $\beta$, since $\wb{\beta}{J}=\wedge(\beta\circ j)$.
+
+\step{1}{4} Let $x\colon\upto{p}\to E$ and suppose $B(\wedge x,\wb{\beta}{K})=G(x,\beta\circ k)$ for every
+$K\in\Sub{p}{\upto{d}}$. Then $B(\wedge x,\wedge y)=G(x,y)$ for every $y\colon\upto{p}\to E$.
+\pf
+\step{2}{1} The map $y\mapsto G(x,y)$ on $E^{\upto{p}}$ is multilinear and alternating.
+\pf Column $s$ of $(\ip{x_r}{y_s})_{r,s}$ depends only on $y_s$ and linearly, since the inner product is
+linear in its second slot, and the determinant is linear in each column. If $y_s=y_{s'}$ for some
+$s\ne s'$ the matrix has two equal columns and determinant $0$.
+\step{2}{2} There is a linear functional $g$ on $\Ext{p}{E}$ with $g(\wedge y)=G(x,y)$ for all $y$.
+\pf $\langle2\rangle1$ and the universal property in \dref{exterior-power}.
+\step{2}{3} $g(v)=B(\wedge x,v)$ for every $v\in\Ext{p}{E}$.
+\pf Both sides are linear in $v$ ($\langle2\rangle2$, $\langle1\rangle2$). On the basis vector
+$\wb{\beta}{K}=\wedge(\beta\circ k)$ the left side is $G(x,\beta\circ k)$ by $\langle2\rangle2$, which is
+the right side by hypothesis. Linear maps that agree on a basis are equal \dref{wedge-basis}.
+\qedstep{2} \pf Put $v=\wedge y$ in $\langle2\rangle3$ and use $\langle2\rangle2$.
+
+\step{1}{5} For all $J\in\Sub{p}{\upto{d}}$ and $y\colon\upto{p}\to E$,
+$B(\wb{\beta}{J},\wedge y)=G(\beta\circ j,y)$.
+\pf $\langle1\rangle4$ with $x=\beta\circ j$, whose hypothesis is $\langle1\rangle3$.
+
+\step{1}{6} For all $x\colon\upto{p}\to E$ and $K\in\Sub{p}{\upto{d}}$,
+$B(\wedge x,\wb{\beta}{K})=G(x,\beta\circ k)$.
+\pf
+\step{2}{1} $B(\wedge x,\wb{\beta}{K})=\conj{G(\beta\circ k,x)}$.
+\pf Hermitian symmetry of $B$ ($\langle1\rangle2$) and $\langle1\rangle5$.
+\step{2}{2} $\conj{G(\beta\circ k,x)}=\det\big(\ip{x_s}{\beta_{k_r}}\big)_{r,s}$.
+\pf The determinant is a polynomial with integer coefficients in the entries, so complex conjugation
+commutes with it, and $\conj{\ip{\beta_{k_r}}{x_s}}=\ip{x_s}{\beta_{k_r}}$ by Hermitian symmetry of the
+inner product of $E$. (Lean: \texttt{Matrix.det\_conjTranspose} with \texttt{Matrix.det\_transpose}.)
+\step{2}{3} $\det(\ip{x_s}{\beta_{k_r}})_{r,s}=G(x,\beta\circ k)$.
+\pf The matrix is the transpose of $(\ip{x_r}{\beta_{k_s}})_{r,s}$, and transposition preserves the
+determinant.
+\qedstep{2} \pf $\langle2\rangle1$--$\langle2\rangle3$.
+
+\step{1}{7} For all $x,y\colon\upto{p}\to E$, $B(\wedge x,\wedge y)=G(x,y)$.
+\pf $\langle1\rangle4$, whose hypothesis is $\langle1\rangle6$.
+
+\step{1}{8} If $B'$ is a form on $\Ext{p}{E}$, conjugate linear in the first and linear in the second
+slot, with $B'(\wedge x,\wedge y)=G(x,y)$ for all $x,y$, then $B'=B$.
+\pf
+\step{2}{1} For every $x$ and every $v\in\Ext{p}{E}$, $B'(\wedge x,v)=B(\wedge x,v)$.
+\pf Both sides are linear in $v$ and agree on the products $\wedge y$ by hypothesis and $\langle1\rangle7$.
+The products span $\Ext{p}{E}$ \dref{exterior-power}, and the set where two linear maps agree is a
+subspace.
+\step{2}{2} For every $v$ the set $\{u:B'(u,v)=B(u,v)\}$ is a complex subspace of $\Ext{p}{E}$.
+\pf It contains $0$, and it is closed under sums and under $u\mapsto zu$, because both forms are additive
+in $u$ and multiply by $\conj{z}$ under $u\mapsto zu$.
+\qedstep{2} \pf By $\langle2\rangle1$ the subspace of $\langle2\rangle2$ contains all products, which span
+$\Ext{p}{E}$ \dref{exterior-power}. So it is $\Ext{p}{E}$ for every $v$.
+
+\step{1}{9} \texttt{inner\_wedge} holds.
+\pf Take the inner product $B$ of $\langle1\rangle2$; in Lean it gives the instances
+\texttt{NormedAddCommGroup} and \texttt{InnerProductSpace}~$\CC$ through \texttt{InnerProductSpace.Core}.
+The Gram formula is $\langle1\rangle7$, uniqueness is $\langle1\rangle8$. For $p=0$ the families $x,y$ are
+empty, $\wedge x=\wedge y=1\in\Ext{0}{E}=\CC$ \dref{exterior-power}, and the empty matrix has
+determinant $1$, so $\ip{1}{1}=1$ by $\langle1\rangle7$.
+
+\step{1}{10} \texttt{onb} holds.
+\pf The family $(\wb{b}{J})_{J\in\Sub{p}{I}}$ is a basis by \dref{wedge-basis}. For $J,K\in\Sub{p}{I}$,
+$\ip{\wb{b}{J}}{\wb{b}{K}}=G(b\circ j,b\circ k)=\kron{J}{K}$ by $\langle1\rangle9$ and $\langle1\rangle1$
+for the orthonormal family $b$. A basis that is orthonormal is an orthonormal basis (Lean:
+\texttt{Module.Basis.toOrthonormalBasis}, whose coercion is the given basis).
+
+\qedstep{1} \pf $\langle1\rangle9$ and $\langle1\rangle10$.
+\end{proof}
+
+\begin{remark}
+No Cauchy--Binet formula is used: the Gram formula is obtained by extending from wedge basis vectors in
+the second slot ($\langle1\rangle4$), transferring to the first slot by Hermitian symmetry
+($\langle1\rangle6$), and extending again. The construction of $B$ depends on the auxiliary basis $\beta$,
+but by $\langle1\rangle8$ the resulting inner product does not. Elementary facts used without a database
+entry: the determinant is multilinear and alternating in the columns, vanishes with a zero row, is invariant under transposition and
+commutes with complex conjugation of all entries; the determinant of an identity matrix (including the
+empty one) is $1$.
+\end{remark}

@@ -1,0 +1,158 @@
+\modulehead{spectral-gap}{Spectral subspaces of a self-adjoint operator and the dimension of a gapped low band}
+\begin{statement}
+\textbf{commute.} Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$
+and $c\in\RR$. Then $T$ maps $\specle{T}{c}$ and $\orth{\specle{T}{c}}$ into themselves, and $T$ commutes with
+$\projon{\specle{T}{c}}$.
+
+\textbf{form\_le.} In the situation of commute, $\RePart\ip{x}{Tx}\le c\norm{x}^2$ for every $x\in\specle{T}{c}$.
+
+\textbf{form\_gt.} In the situation of commute, $c\norm{x}^2<\RePart\ip{x}{Tx}$ for every nonzero
+$x\in\orth{\specle{T}{c}}$.
+
+\textbf{norm\_le.} In the situation of commute, let $a\le c$ be real with $a\norm{y}^2\le\RePart\ip{y}{Ty}$ for
+every $y\in H$. Then $\norm{Tx}\le\max(\abs{a},\abs{c})\norm{x}$ for every $x\in\specle{T}{c}$, i.e.
+$\norm{T\projon{\specle{T}{c}}}\le\max(\abs{a},\abs{c})$.
+
+\textbf{count.} Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$,
+$W\subseteq H$ a subspace and $a<b$ real numbers such that $\RePart\ip{x}{Tx}\le a\norm{x}^2$ for all $x\in W$
+and $\RePart\ip{x}{Tx}\ge b\norm{x}^2$ for all $x\in\orth{W}$. Then for every $c$ with $a\le c<b$,
+$\specle{T}{c}=\specle{T}{a}$ and $\dimn{\specle{T}{c}}=\dimn{W}$. In words: $T$ has no eigenvalue in the
+interval $(a,b)$, and exactly $\dimn{W}$ eigenvalues, counted with multiplicity, at most $a$.
+
+\textbf{form\_ge.} Under the hypotheses of count, for every $c$ with $a\le c<b$ and every
+$x\in\orth{\specle{T}{c}}$, $\RePart\ip{x}{Tx}\ge b\norm{x}^2$.
+\end{statement}
+\begin{proof}
+Let $H$ be a finite-dimensional complex inner product space, $n=\dimn{H}$, and $T$ a self-adjoint operator on $H$.
+
+\step{1}{1} There are an orthonormal basis $(v_i)_{1\le i\le n}$ of $H$ and real numbers
+$(\lambda_i)_{1\le i\le n}$ with $Tv_i=\lambda_iv_i$ for every $i$.
+\pf By \dref{self-adjoint}, $T$ is self-adjoint, hence symmetric. Apply the spectral theorem
+\tref{mathlib-selfadjoint-eigenbasis}. If $n=0$ the basis is empty.
+
+\step{1}{2} For $x\in H$ let $x_i=\ip{v_i}{x}$. For all $x,y\in H$: $x=\sum_ix_iv_i$,
+$\ip{x}{y}=\sum_i\conj{x_i}\,y_i$ and $\norm{x}^2=\sum_i\abs{x_i}^2$. In particular, if $x_i=0$ for every $i$, then $x=0$.
+\pf This is the expansion in the orthonormal basis of $\langle1\rangle1$ and Parseval's identity. The third identity is the second with $y=x$, and the
+last claim is the first identity.
+
+\step{1}{3} For every $x\in H$ and every $i$, $(Tx)_i=\lambda_ix_i$. Hence $\norm{Tx}^2=\sum_i\lambda_i^2\abs{x_i}^2$
+and $\RePart\ip{x}{Tx}=\sum_i\lambda_i\abs{x_i}^2$.
+\pf $(Tx)_i=\ip{v_i}{Tx}=\ip{Tv_i}{x}=\ip{\lambda_iv_i}{x}=\lambda_i\ip{v_i}{x}$, by self-adjointness of $T$
+(\dref{self-adjoint}), $\langle1\rangle1$ and because $\lambda_i$ is real. Now use $\langle1\rangle2$ for $Tx$, and for
+the pair $x,Tx$: $\ip{x}{Tx}=\sum_i\conj{x_i}\lambda_ix_i=\sum_i\lambda_i\abs{x_i}^2$, which is real.
+
+\step{1}{4} For every $c\in\RR$, $\specle{T}{c}=\{x\in H:\ x_i=0\text{ for every }i\text{ with }\lambda_i>c\}$.
+\step{2}{1} $\subseteq$.
+\pf The right side is a subspace, being the common kernel of the linear maps $x\mapsto x_i$ with $\lambda_i>c$. By
+\dref{spectral-subspace-le} it is enough that it contains $\ker(T-\mu\one)$ for every real $\mu\le c$. Let
+$Tx=\mu x$ and $\lambda_i>c$. By $\langle1\rangle3$, $\lambda_ix_i=(Tx)_i=\mu x_i$, so $(\lambda_i-\mu)x_i=0$. Since
+$\lambda_i>c\ge\mu$, $x_i=0$.
+\step{2}{2} $\supseteq$.
+\pf Let $x_i=0$ whenever $\lambda_i>c$. By $\langle1\rangle2$, $x=\sum_{i:\lambda_i\le c}x_iv_i$. For $\lambda_i\le c$,
+$v_i\in\ker(T-\lambda_i\one)\subseteq\specle{T}{c}$ by $\langle1\rangle1$ and \dref{spectral-subspace-le}. A subspace
+is closed under linear combinations, so $x\in\specle{T}{c}$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{5} For every $c\in\RR$, $\orth{\specle{T}{c}}=\{x\in H:\ x_i=0\text{ for every }i\text{ with }\lambda_i\le c\}$.
+\step{2}{1} $\subseteq$.
+\pf Let $x\in\orth{\specle{T}{c}}$ and $\lambda_i\le c$. If $\lambda_j>c$ then $j\ne i$ and $(v_i)_j=\ip{v_j}{v_i}=0$, so
+$v_i\in\specle{T}{c}$ by $\langle1\rangle4$. Hence $x_i=\ip{v_i}{x}=0$.
+\step{2}{2} $\supseteq$.
+\pf Let $x_i=0$ whenever $\lambda_i\le c$, and let $y\in\specle{T}{c}$. By $\langle1\rangle2$,
+$\ip{y}{x}=\sum_i\conj{y_i}x_i$. Each term is zero: if $\lambda_i\le c$ then $x_i=0$, and if $\lambda_i>c$ then
+$y_i=0$ by $\langle1\rangle4$. So $x\in\orth{\specle{T}{c}}$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{6} (commute) For every $c\in\RR$, $T\specle{T}{c}\subseteq\specle{T}{c}$,
+$T\orth{\specle{T}{c}}\subseteq\orth{\specle{T}{c}}$ and $T\projon{\specle{T}{c}}=\projon{\specle{T}{c}}T$.
+\step{2}{1} The two inclusions hold.
+\pf By $\langle1\rangle3$, $x_i=0$ implies $(Tx)_i=0$. Use $\langle1\rangle4$ and $\langle1\rangle5$.
+\step{2}{2} For every $x\in H$, $\projon{\specle{T}{c}}Tx=T\projon{\specle{T}{c}}x$.
+\pf By \dref{projection-onto-subspace}, $\projon{\specle{T}{c}}x\in\specle{T}{c}$ and
+$x-\projon{\specle{T}{c}}x\in\orth{\specle{T}{c}}$. By $\langle2\rangle1$, $T\projon{\specle{T}{c}}x\in\specle{T}{c}$ and
+$Tx-T\projon{\specle{T}{c}}x=T(x-\projon{\specle{T}{c}}x)\in\orth{\specle{T}{c}}$. So $T\projon{\specle{T}{c}}x$ is the
+vector $\projon{\specle{T}{c}}Tx$, by the uniqueness in \dref{projection-onto-subspace}.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{7} (form\_le) For every $c\in\RR$ and $x\in\specle{T}{c}$, $\RePart\ip{x}{Tx}\le c\norm{x}^2$.
+\pf For every $i$, $\lambda_i\abs{x_i}^2\le c\abs{x_i}^2$: if $\lambda_i\le c$ because $\abs{x_i}^2\ge0$, and if
+$\lambda_i>c$ because $x_i=0$ by $\langle1\rangle4$. Sum over $i$ and use $\langle1\rangle3$ and $\langle1\rangle2$.
+
+\step{1}{8} (form\_gt) For every $c\in\RR$ and $0\ne x\in\orth{\specle{T}{c}}$, $c\norm{x}^2<\RePart\ip{x}{Tx}$.
+\pf For every $i$, $c\abs{x_i}^2\le\lambda_i\abs{x_i}^2$: if $\lambda_i\le c$ then $x_i=0$ by $\langle1\rangle5$, and
+otherwise $c<\lambda_i$. As $x\ne0$, $\langle1\rangle2$ gives $k$ with $x_k\ne0$, then $\lambda_k>c$ by
+$\langle1\rangle5$, so the inequality is strict for $i=k$. Sum over $i$ and use $\langle1\rangle3$ and
+$\langle1\rangle2$.
+
+\step{1}{9} (norm\_le) Let $a\le c$ be real with $a\norm{y}^2\le\RePart\ip{y}{Ty}$ for every $y\in H$, and let
+$m=\max(\abs{a},\abs{c})$. Then $\norm{Tx}\le m\norm{x}$ for every $x\in\specle{T}{c}$, and
+$\norm{T\projon{\specle{T}{c}}}\le m$.
+\step{2}{1} $a\le\lambda_i$ for every $i$.
+\pf Take $y=v_i$ in the hypothesis. $\norm{v_i}=1$ and $\RePart\ip{v_i}{Tv_i}=\lambda_i$ by $\langle1\rangle1$.
+\step{2}{2} For $x\in\specle{T}{c}$ and every $i$, $\lambda_i^2\abs{x_i}^2\le m^2\abs{x_i}^2$.
+\pf If $x_i=0$ both sides are $0$. Otherwise $\lambda_i\le c$ by $\langle1\rangle4$, so with $\langle2\rangle1$
+$-m\le-\abs{a}\le a\le\lambda_i\le c\le\abs{c}\le m$. Hence $\abs{\lambda_i}\le m$ and $\lambda_i^2\le m^2$.
+\step{2}{3} $\norm{Tx}\le m\norm{x}$ for $x\in\specle{T}{c}$.
+\pf Summing $\langle2\rangle2$ and using $\langle1\rangle3$ and $\langle1\rangle2$, $\norm{Tx}^2\le m^2\norm{x}^2$. Both
+$m$ and the norms are nonnegative, so take square roots.
+\step{2}{4} $\norm{T\projon{\specle{T}{c}}}\le m$.
+\pf Let $x\in H$ and $p=\projon{\specle{T}{c}}x$. By \dref{projection-onto-subspace}, $p\in\specle{T}{c}$ and
+$x-p\in\orth{\specle{T}{c}}$, so $\ip{p}{x-p}=0$ and $\norm{x}^2=\norm{p}^2+\norm{x-p}^2\ge\norm{p}^2$. By
+$\langle2\rangle3$, $\norm{T\projon{\specle{T}{c}}x}\le m\norm{p}\le m\norm{x}$. As $m\ge0$ and $x$ was arbitrary,
+the operator norm is at most $m$.
+\qedstep{2} \pf $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{10} Let $W\subseteq H$ be a subspace and $a<b$ real with $\RePart\ip{x}{Tx}\le a\norm{x}^2$ for all
+$x\in W$ and $\RePart\ip{x}{Tx}\ge b\norm{x}^2$ for all $x\in\orth{W}$. For every $c$ with $a\le c<b$,
+$\dimn{\specle{T}{c}}=\dimn{W}$.
+\step{2}{1} $W\cap\orth{\specle{T}{c}}=\{0\}$.
+\pf If $0\ne x$ lies in both, $\langle1\rangle8$ and the hypothesis on $W$ give
+$c\norm{x}^2<\RePart\ip{x}{Tx}\le a\norm{x}^2\le c\norm{x}^2$, since $a\le c$. This is a contradiction.
+\step{2}{2} $\orth{W}\cap\specle{T}{c}=\{0\}$.
+\pf If $0\ne x$ lies in both, the hypothesis on $\orth{W}$ and $\langle1\rangle7$ give
+$b\norm{x}^2\le\RePart\ip{x}{Tx}\le c\norm{x}^2<b\norm{x}^2$, since $c<b$ and $\norm{x}>0$. This is a contradiction.
+\step{2}{3} $\dimn{W}\le\dimn{\specle{T}{c}}$.
+\pf By $\langle2\rangle1$ the two subspaces are independent, so
+$\dimn{W}+\dimn{\orth{\specle{T}{c}}}\le n$. The dimensions of a subspace and its orthogonal complement add up to $n$, so
+$\dimn{\specle{T}{c}}+\dimn{\orth{\specle{T}{c}}}=n$. Subtract.
+\step{2}{4} $\dimn{\specle{T}{c}}\le\dimn{W}$.
+\pf By $\langle2\rangle2$ the two subspaces are independent, so
+$\dimn{\orth{W}}+\dimn{\specle{T}{c}}\le n$. The dimensions of a subspace and its orthogonal complement add up to $n$, so
+$\dimn{W}+\dimn{\orth{W}}=n$. Subtract.
+\qedstep{2} \pf $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{11} (count) Under the hypotheses of $\langle1\rangle10$, $\specle{T}{c}=\specle{T}{a}$ and
+$\dimn{\specle{T}{c}}=\dimn{W}$ for every $c$ with $a\le c<b$.
+\pf The dimension is $\langle1\rangle10$. Since $a\le c$, every real $\mu\le a$ satisfies $\mu\le c$, so
+$\specle{T}{a}\subseteq\specle{T}{c}$ by \dref{spectral-subspace-le}. By $\langle1\rangle10$ for $c$ and for $a$
+(as $a\le a<b$), both have dimension $\dimn{W}$. A subspace of a finite-dimensional space contained in another of
+the same dimension equals it.
+
+\step{1}{12} (form\_ge) Under the hypotheses of $\langle1\rangle10$, $\RePart\ip{x}{Tx}\ge b\norm{x}^2$ for every $c$ with
+$a\le c<b$ and every $x\in\orth{\specle{T}{c}}$.
+\step{2}{1} There is no $i$ with $c<\lambda_i<b$.
+\pf Suppose $c<\lambda_i<b$. Then $a\le\lambda_i<b$, so $\langle1\rangle11$ with $\lambda_i$ and with $c$ in place of $c$
+gives $\specle{T}{\lambda_i}=\specle{T}{a}=\specle{T}{c}$. For $j$ with $\lambda_j>\lambda_i$ we have $j\ne i$, so
+$(v_i)_j=0$, and $v_i\in\specle{T}{\lambda_i}=\specle{T}{c}$ by $\langle1\rangle4$. For $j$ with $\lambda_j\le c$ we have
+$j\ne i$, so $(v_i)_j=0$, and $v_i\in\orth{\specle{T}{c}}$ by $\langle1\rangle5$. So $\norm{v_i}^2=\ip{v_i}{v_i}=0$,
+contradicting $\norm{v_i}=1$.
+\step{2}{2} For $x\in\orth{\specle{T}{c}}$ and every $i$, $b\abs{x_i}^2\le\lambda_i\abs{x_i}^2$.
+\pf If $\lambda_i\le c$, then $x_i=0$ by $\langle1\rangle5$. If $\lambda_i>c$, then $\lambda_i\ge b$ by
+$\langle2\rangle1$, and $\abs{x_i}^2\ge0$.
+\qedstep{2} \pf Sum $\langle2\rangle2$ over $i$ and use $\langle1\rangle3$ and $\langle1\rangle2$.
+
+\step{1}{13} (count, in words) Under the hypotheses of $\langle1\rangle10$, $T$ has no eigenvalue in $(a,b)$, and
+exactly $\dimn{W}$ of the indices $i$ satisfy $\lambda_i\le a$.
+\pf Let $Tx=\mu x$ with $x\ne0$. By $\langle1\rangle2$ some $x_i\ne0$, and $\lambda_ix_i=\mu x_i$ by $\langle1\rangle3$, so
+$\mu=\lambda_i$. By step $\langle2\rangle1$ of $\langle1\rangle12$ with $c=a$, no $\lambda_i$ lies in $(a,b)$. By
+$\langle1\rangle2$ and $\langle1\rangle4$ the orthonormal vectors $v_i$ with $\lambda_i\le a$ span $\specle{T}{a}$, so
+their number is $\dimn{\specle{T}{a}}=\dimn{W}$ ($\langle1\rangle11$ with $c=a$).
+
+\qedstep{1}
+\pf commute is $\langle1\rangle6$, form\_le is $\langle1\rangle7$, form\_gt is $\langle1\rangle8$, norm\_le is
+$\langle1\rangle9$, count is $\langle1\rangle11$ with $\langle1\rangle13$, and form\_ge is $\langle1\rangle12$.
+\end{proof}
+\begin{remark}
+The proof uses no min--max principle. If $n=0$ all sums are empty and every claim is trivial. In count and
+form\_ge the subspace $W$ may be $\{0\}$ or $H$.
+\end{remark}

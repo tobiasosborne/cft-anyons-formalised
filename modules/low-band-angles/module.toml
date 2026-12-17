@@ -2,13 +2,14 @@ id = "low-band-angles"
 title = "A perturbed gapped kernel: dimension of the low band and both angle estimates"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "c78b430ae2c786b1b3b228653c7f195e66723fabd8792ce3ce74b82d63a9c181"
 rows = ["L8"]
 source_files = ["research/annular-programs.md"]
 source_commit = "d907147"
 lean_module = "CftAnyons.Results.Carrier.LowBandAngles"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5"
+reviewer = "GPT-6.2 Sol"
 notes = '''L8 §2, first half, abstracted from the annular construction as the guide asks: finite-dimensional
 complex inner product spaces K and H of arbitrary dimension, an isometry U : K → H, P = UU*. The source's
 "Q selects the bottom rank P eigenvalues of A + B" is stated as Q = projection onto E_{≤c}(A+B) for any c with
@@ -22,25 +23,25 @@ Every constant is explicit and independent of every dimension.'''
 kind = "module"
 name = "commute"
 ref = "spectral-gap.commute"
-type = "Commute T (spectralSubspaceLE T c).starProjection"
+type = "for self-adjoint T: Commute T (spectralSubspaceLE T c).starProjection"
 
 [[input]]
 kind = "module"
 name = "norm_le"
 ref = "spectral-gap.norm_le"
-type = "a ≤ c → (∀ y, a * ‖y‖ ^ 2 ≤ re ⟪y, T y⟫) → ∀ x ∈ spectralSubspaceLE T c, ‖T x‖ ≤ max |a| |c| * ‖x‖"
+type = "for self-adjoint T: a ≤ c → (∀ y, a * ‖y‖ ^ 2 ≤ re ⟪y, T y⟫) → ∀ x ∈ spectralSubspaceLE T c, ‖T x‖ ≤ max |a| |c| * ‖x‖"
 
 [[input]]
 kind = "module"
 name = "count"
 ref = "spectral-gap.count"
-type = "form ≤ a on W, ≥ b on Wᗮ, a < b → ∀ c ∈ [a, b), E_{≤c} = E_{≤a} ∧ finrank E_{≤c} = finrank W"
+type = "for self-adjoint T: form ≤ a on W, ≥ b on Wᗮ, a < b → ∀ c ∈ [a, b), E_{≤c} = E_{≤a} ∧ finrank E_{≤c} = finrank W"
 
 [[input]]
 kind = "module"
 name = "form_ge"
 ref = "spectral-gap.form_ge"
-type = "same hypotheses as count → ∀ c ∈ [a, b), ∀ x ∈ (E_{≤c})ᗮ, b * ‖x‖ ^ 2 ≤ re ⟪x, T x⟫"
+type = "for self-adjoint T, same hypotheses as count → ∀ c ∈ [a, b), ∀ x ∈ (E_{≤c})ᗮ, b * ‖x‖ ^ 2 ≤ re ⟪x, T x⟫"
 
 [[input]]
 kind = "definition"
@@ -65,34 +66,36 @@ ref = "projection-onto-subspace"
 [[output]]
 name = "rank"
 type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (U : K →L[ℂ] H) (hU : U.adjoint ∘L U = 1)
-  (A B : H →L[ℂ] H) (β Γ c : ℝ) (P := U ∘L U.adjoint) (hAP : A ∘L P = 0) (hA : Γ • (1 - P) ≤ A)
+  (A B : H →L[ℂ] H) (β Γ c : ℝ) (let P := U ∘L U.adjoint) (hAP : A ∘L P = 0) (hA : Γ • (1 - P) ≤ A)
   (hB : IsSelfAdjoint B) (hBn : ‖B‖ ≤ β) (hΓ : 4 * β < Γ) (hc : β ≤ c) (hc' : c < Γ - β) :
   spectralSubspaceLE (A + B) c = spectralSubspaceLE (A + B) β ∧
-  Module.finrank ℂ (spectralSubspaceLE (A + B) c) = Module.finrank ℂ K'''
+  Module.finrank ℂ (spectralSubspaceLE (A + B) c) = Module.finrank ℂ K ∧
+  Module.finrank ℂ (LinearMap.range P) = Module.finrank ℂ K
+  (the sentence about the lowest eigenvalues restates this)'''
 statement = '''Setting of this module. Let $K$ and $H$ be finite-dimensional complex inner product spaces, $U\colon K\to H$ an isometry and $P=U\adj{U}$. Let $A$ and $B$ be operators on $H$ and $\beta,\Gamma\in\RR$ with $AP=0$, $A\ge\Gamma(\one-P)$ in the Loewner order, $B$ self-adjoint, $\norm{B}\le\beta$ and $\Gamma>4\beta$. Let $c$ be real with $\beta\le c<\Gamma-\beta$, and put $T=A+B$, $E=\specle{T}{c}$, $Q=\projon{E}$.
 Then $E=\specle{T}{\beta}$ and $\dimn{E}=\dimn{K}=\dimn{\ran P}$. So $Q$ is the spectral projection of $T$ onto its lowest $\dimn{\ran P}$ eigenvalues, counted with multiplicity, and it does not depend on $c$.'''
-lean = ""
+lean = "CftAnyons.LowBand.finrank_eq"
 
 [[output]]
 name = "low_norm"
 type = "(setting of rank) : ‖(A + B) ∘L Q‖ ≤ β, where Q := (spectralSubspaceLE (A + B) c).starProjection"
 statement = '''In the setting of rank, $\norm{TQ}\le\beta$. Equivalently every eigenvalue of $T$ on $\ran Q$ lies in $[-\beta,\beta]$.'''
-lean = ""
+lean = "CftAnyons.LowBand.norm_comp_proj_le"
 
 [[output]]
 name = "high_form"
 type = "(setting of rank) : ∀ x ∈ (spectralSubspaceLE (A + B) c)ᗮ, (Γ - β) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, (A + B) x⟫_ℂ"
 statement = '''In the setting of rank, $\RePart\ip{x}{Tx}\ge(\Gamma-\beta)\norm{x}^2$ for every $x\in\orth{E}$, i.e. every eigenvalue of $T$ on $\ran(\one-Q)$ is at least $\Gamma-\beta$.'''
-lean = ""
+lean = "CftAnyons.LowBand.le_re_inner"
 
 [[output]]
 name = "angle"
 type = "(setting of rank) : ‖(1 - P) ∘L Q‖ ≤ 2 * β / Γ"
 statement = '''In the setting of rank, $\norm{(\one-P)Q}\le2\beta/\Gamma$.'''
-lean = ""
+lean = "CftAnyons.LowBand.norm_compl_comp_proj_le"
 
 [[output]]
 name = "angle_rev"
-type = "(setting of rank) : ‖(1 - Q) ∘L P‖ ≤ β / (Γ - β) ∧ ‖(1 - Q) ∘L P‖ ≤ 2 * β / Γ"
+type = "(setting of rank) : ‖(1 - Q) ∘L P‖ ≤ β / (Γ - β) ∧ β / (Γ - β) ≤ 2 * β / Γ"
 statement = '''In the setting of rank, $\norm{(\one-Q)P}\le\beta/(\Gamma-\beta)\le2\beta/\Gamma$.'''
-lean = ""
+lean = "CftAnyons.LowBand.norm_proj_compl_comp_le"

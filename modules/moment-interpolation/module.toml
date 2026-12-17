@@ -1,0 +1,34 @@
+id = "moment-interpolation"
+title = "Moments of a positive operator are log-convex"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["R18"]
+source_files = ["research/moments.md", "research/reviews/moments.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.ForMathlib.MomentInterpolation"
+prover = ""
+reviewer = ""
+notes = '''Hölder for spectral moments (moments.md §3, "Moment inequalities"), at integer orders and in the
+multiplicative form with natural exponents, so that neither the spectral measure nor real powers are
+needed. The source's M_j ≤ M_i^θ M_k^{1-θ} with j = θi + (1-θ)k is the (k-i)-th root of this. The
+output `sequence` is the general fact on nonnegative log-convex sequences, including zero terms.'''
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "sequence"
+type = '''(m : ℕ → ℝ) (h0 : ∀ l, 0 ≤ m l) (h : ∀ l, m (l + 1) ^ 2 ≤ m l * m (l + 2)) {i j k : ℕ} (hij : i ≤ j) (hjk : j ≤ k) :
+  m j ^ (k - i) ≤ m i ^ (k - j) * m k ^ (j - i)'''
+statement = '''Let $m_0,m_1,\dots$ be nonnegative real numbers with $m_{l+1}^2\le m_lm_{l+2}$ for all $l$. Then $m_j^{k-i}\le m_i^{k-j}m_k^{j-i}$ for all $i\le j\le k$, with $0^0=1$.'''
+lean = "CftAnyons.pow_le_mul_pow_of_sq_le_mul"
+
+[[output]]
+name = "operator"
+type = '''{H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (G : H →L[ℂ] H) (hG : 0 ≤ G) {ι} (s : Finset ι) (x : ι → H) :
+  let m l := ∑ i ∈ s, (⟪x i, (G ^ l) (x i)⟫_ℂ).re
+  (∀ l, 0 ≤ m l) ∧ ∀ l, m (l + 1) ^ 2 ≤ m l * m (l + 2)'''
+statement = '''Let $G\ge0$ be a bounded operator on a complex Hilbert space, $x_1,\dots,x_n$ vectors and $m_l=\sum_i\ip{x_i}{G^lx_i}$. Then $m_l\ge0$ and $m_{l+1}^2\le m_lm_{l+2}$ for all $l\in\NN$.'''
+lean = "CftAnyons.sum_inner_pow_sq_le_mul"

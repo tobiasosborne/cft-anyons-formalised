@@ -26,6 +26,18 @@ WAIVER_STEPS = 20  # a module whose Lamport review is waived has at most this ma
 LEAN_KINDS = r"(?:def|structure|class|abbrev|inductive|notation|infixl?|infixr|prefix|postfix|opaque)"
 
 
+SIGNATURES = "db/truths/mathlib-signatures.txt"
+
+
+def is_mathlib(truth):
+    return truth.get("source", "").startswith("Mathlib")
+
+
+def truth_names(truth):
+    """The Lean names of a Mathlib truth. A literature truth has none."""
+    return [n.strip() for n in truth.get("lean", "").split(",") if n.strip()] if is_mathlib(truth) else []
+
+
 def load(path):
     with open(path, "rb") as f:
         return tomllib.load(f)
@@ -38,6 +50,9 @@ class DB:
         self.notation = self.table("notation")
         self.definitions = self.table("definition", "definitions")
         self.truths = self.table("truth", "truths")
+        sig = self.root / SIGNATURES
+        parts = re.split(r"^## (.+)\n", sig.read_text() if sig.exists() else "", flags=re.M)[1:]
+        self.signatures = {n.strip(): t.strip() for n, t in zip(parts[::2], parts[1::2])}
         self.modules = {}
         for p in sorted((self.root / "modules").glob("*/module.toml")):
             try:
@@ -138,6 +153,12 @@ class DB:
                 self.err(f"truth {t['id']}: status must be blessed or candidate")
             if t.get("status") == "blessed" and not t.get("checked_by"):
                 self.err(f"truth {t['id']}: blessed without checked_by")
+            if t.get("status") == "blessed" and is_mathlib(t):
+                if not truth_names(t):
+                    self.err(f"truth {t['id']}: names no Mathlib declaration in `lean`")
+                for n in truth_names(t):
+                    if n not in self.signatures:
+                        self.err(f"truth {t['id']}: no signature for {n}, run scripts/signatures.py")
 
     def check_module(self, mid):
         m = self.modules[mid]
@@ -198,7 +219,8 @@ class DB:
         m = self.modules[mid]
         if not m.get("rows"):
             self.err(f"{mid}: review_waived without an upstream row")
-        if any(i["kind"] == "truth" for i in m.get("input", [])):
+        if any(i["kind"] == "truth" and not is_mathlib(self.truths.get(i["ref"], {}))
+               for i in m.get("input", [])):
             self.err(f"{mid}: review_waived, but it uses a literature truth")
         p = m["dir"] / "lamport.tex"
         steps = len(re.findall(r"\\(?:step|qedstep)\{", p.read_text())) if p.exists() else 0
@@ -351,6 +373,8 @@ class DB:
             elif i["kind"] == "truth":
                 t = self.truths[i["ref"]]
                 print(f"[{i['ref']}] ({t['status']}) {t['statement'].strip()}\n    {t['source']}, {t['locator']}")
+                for n in truth_names(t):
+                    print(f"    {self.signatures.get(n, n + ': no signature recorded')}")
 
     def accept(self, mid):
         p = self.modules[mid]["dir"] / "module.toml"
