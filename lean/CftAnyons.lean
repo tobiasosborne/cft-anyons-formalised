@@ -3,6 +3,7 @@ import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.ClockForm
 import CftAnyons.Defs.ClockWord
+import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.Dagger.Basic
 import CftAnyons.Defs.Dagger.Dual
@@ -21,6 +22,7 @@ import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.RingRotation
@@ -43,6 +45,7 @@ import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.EuclideanCoordinates
+import CftAnyons.ForMathlib.ExpListSum
 import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
@@ -53,11 +56,13 @@ import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
+import CftAnyons.ForMathlib.GreedyColoring
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
+import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockWords
@@ -74,6 +79,7 @@ import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
+import CftAnyons.Results.Fusion.CyclicHamiltonian
 import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
@@ -82,6 +88,8 @@ import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Fusion.IntegralScheme
 import CftAnyons.Results.Fusion.InverseTwistScalar
+import CftAnyons.Results.Fusion.LayeredHeat
+import CftAnyons.Results.Fusion.LieProduct
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.RingRotation
