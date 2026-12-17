@@ -4,13 +4,13 @@ import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.ClockForm
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CyclicArc
+import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.Dagger.Basic
 import CftAnyons.Defs.Dagger.Dual
 import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
-import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
@@ -46,8 +46,8 @@ import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.ExteriorPowerReorder
-import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinRotate
+import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.GreedyColoring
@@ -94,8 +94,8 @@ import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
-import CftAnyons.Results.Modes.BandedFactorisation
 import CftAnyons.Results.Modes.BandTransfer
+import CftAnyons.Results.Modes.BandedFactorisation
 import CftAnyons.Results.Modes.FockDGamma
 import CftAnyons.Results.Modes.PlaneWaves
 import CftAnyons.Results.Modes.ShiftWedge
