@@ -17,6 +17,7 @@ import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
+import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
@@ -32,11 +33,15 @@ import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
+import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
+import CftAnyons.Results.Carrier.EffectiveHeat
+import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.SpectralGap
+import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Limits.LocalCommutatorBound
