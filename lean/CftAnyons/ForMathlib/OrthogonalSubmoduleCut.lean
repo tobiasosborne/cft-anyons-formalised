@@ -43,8 +43,7 @@ theorem exists_isometry_align_cut (P E F G : Submodule 𝕜 H) (hPE : P ≤ Eᗮ
   have hrY := finrank_cut P E G hPE hPG hG
   have heq : finrank 𝕜 X = finrank 𝕜 Y := by dsimp [X, Y]; omega
   let I : Y ≃ₗᵢ[𝕜] X :=
-    (stdOrthonormalBasis 𝕜 Y).repr.trans
-      ((stdOrthonormalBasis 𝕜 X).reindex (finCongr heq)).repr.symm
+    (stdOrthonormalBasis 𝕜 Y).equiv (stdOrthonormalBasis 𝕜 X) (finCongr heq.symm)
   let L : Y →ₗᵢ[𝕜] E := X.subtypeₗᵢ.comp I.toLinearIsometry
   refine ⟨L.extend, ?_, ?_⟩
   · intro x hx

@@ -5,9 +5,10 @@ Authors: Tobias J. Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.FinrankSpan
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 
-/-! # Ranks of prefixes in Gram–Schmidt -/
+/-! # Dimension of a partial span in Gram–Schmidt -/
 
 @[expose] public section
 
@@ -18,42 +19,24 @@ namespace InnerProductSpace
 variable {𝕜 E ι : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [LinearOrder ι] [LocallyFiniteOrderBot ι]
 
-open scoped Classical in
-private theorem finrank_span_gramSchmidtNormed_image (f : ι → E) (s : Finset ι) :
-    finrank 𝕜 (span 𝕜 (gramSchmidtNormed 𝕜 f '' (s : Set ι))) =
+/-- Finitely many outputs of `gramSchmidtNormed` span a space whose dimension is the number of
+nonzero ones. Auxiliary to `module: anchored-completion.ordered`. -/
+theorem finrank_span_gramSchmidtNormed_image (f : ι → E) (s : Finset ι)
+    [DecidablePred fun i => gramSchmidtNormed 𝕜 f i ≠ 0] :
+    finrank 𝕜 (span 𝕜 (gramSchmidtNormed 𝕜 f '' s)) =
       (s.filter fun i => gramSchmidtNormed 𝕜 f i ≠ 0).card := by
-  classical
-  let t := s.filter fun i => gramSchmidtNormed 𝕜 f i ≠ 0
-  let v : t → E := fun i => gramSchmidtNormed 𝕜 f i
-  have hspan : span 𝕜 (gramSchmidtNormed 𝕜 f '' (s : Set ι)) = span 𝕜 (Set.range v) := by
-    apply le_antisymm
-    · apply span_le.mpr
-      rintro _ ⟨i, hi, rfl⟩
-      by_cases hz : gramSchmidtNormed 𝕜 f i = 0
-      · rw [hz]
-        exact zero_mem _
-      · exact subset_span ⟨⟨i, Finset.mem_filter.mpr ⟨hi, hz⟩⟩, rfl⟩
-    · apply span_le.mpr
-      rintro _ ⟨i, rfl⟩
-      exact subset_span ⟨i, (Finset.mem_filter.mp i.property).1, rfl⟩
-  have hv : Orthonormal 𝕜 v :=
-    (gramSchmidtNormed_orthonormal' (𝕜 := 𝕜) f).comp
-      (fun i : t => ⟨i, (Finset.mem_filter.mp i.property).2⟩)
-      (fun _ _ h => Subtype.ext <|
-        congrArg (fun x : { i | gramSchmidtNormed 𝕜 f i ≠ 0 } => (x : ι)) h)
-  rw [hspan, finrank_span_eq_card hv.linearIndependent, Fintype.card_coe]
-
-/-- The non-pivot count is the size of the selection minus its span dimension.
-Auxiliary to `module: anchored-completion.ordered`. -/
-theorem finrank_span_gramSchmidtNormed_image_add_card_zeros (f : ι → E) (s : Finset ι)
-    [DecidablePred fun i => gramSchmidtNormed 𝕜 f i = 0] :
-    finrank 𝕜 (span 𝕜 (gramSchmidtNormed 𝕜 f '' (s : Set ι))) +
-      (s.filter fun i => gramSchmidtNormed 𝕜 f i = 0).card = s.card := by
-  rw [finrank_span_gramSchmidtNormed_image, add_comm]
-  convert Finset.card_filter_add_card_filter_not (s := s)
-    (fun i => gramSchmidtNormed 𝕜 f i = 0) using 2
-  congr 1
-  ext i
-  simp
+  have hli : LinearIndepOn 𝕜 (gramSchmidtNormed 𝕜 f)
+      (s.filter fun i => gramSchmidtNormed 𝕜 f i ≠ 0 : Finset ι) :=
+    LinearIndepOn.mono (s := {i | gramSchmidtNormed 𝕜 f i ≠ 0})
+      (gramSchmidtNormed_orthonormal' f).linearIndependent
+      fun i hi => (Finset.mem_filter.mp hi).2
+  rw [← hli.finrank_span_image]
+  refine congrArg (fun p : Submodule 𝕜 E => finrank 𝕜 p) (le_antisymm (span_le.mpr ?_)
+    (span_mono (Set.image_mono fun i hi => (Finset.mem_filter.mp hi).1)))
+  rintro _ ⟨i, hi, rfl⟩
+  by_cases hz : gramSchmidtNormed 𝕜 f i = 0
+  · rw [hz]
+    exact zero_mem _
+  · exact subset_span ⟨i, Finset.mem_filter.mpr ⟨hi, hz⟩, rfl⟩
 
 end InnerProductSpace

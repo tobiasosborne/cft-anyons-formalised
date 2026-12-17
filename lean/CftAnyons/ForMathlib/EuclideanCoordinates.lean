@@ -5,6 +5,7 @@ Authors: Tobias J. Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.FinrankSpan
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.UnitaryGroup
 
@@ -28,18 +29,19 @@ theorem mem_span_basisFun_image {s : Set ι} {x : EuclideanSpace 𝕜 ι} :
     OrthonormalBasis.coe_toBasis_repr_apply, basisFun_repr]
   exact forall_congr' fun _ => by tauto
 
+/-- The span of finitely many coordinate vectors has the expected dimension.
+Auxiliary to `module: anchored-completion.ordered`. -/
+theorem finrank_span_basisFun_image (s : Finset ι) :
+    finrank 𝕜 (span 𝕜 (basisFun ι 𝕜 '' s)) = s.card :=
+  ((basisFun ι 𝕜).orthonormal.linearIndependent.linearIndepOn s).finrank_span_image
+
 /-- Two spans of disjoint selections of coordinate vectors are orthogonal.
 Auxiliary to `module: banded-factorisation.two_layers`. -/
 theorem span_basisFun_image_le_orthogonal {s t : Set ι} (h : Disjoint s t) :
     span 𝕜 (basisFun ι 𝕜 '' s) ≤ (span 𝕜 (basisFun ι 𝕜 '' t))ᗮ := by
-  apply span_le.mpr
-  rintro _ ⟨i, hi, rfl⟩
-  change basisFun ι 𝕜 i ∈ (span 𝕜 (basisFun ι 𝕜 '' t))ᗮ
-  rw [mem_orthogonal']
-  intro x hx
-  classical
-  simpa [basisFun_apply, inner_single_left] using
-    (mem_span_basisFun_image.mp hx i (fun ht => Set.disjoint_left.mp h hi ht))
+  rw [← isOrtho_iff_le, isOrtho_span]
+  rintro _ ⟨i, hi, rfl⟩ _ ⟨j, hj, rfl⟩
+  exact (basisFun ι 𝕜).orthonormal.inner_eq_zero (h.ne_of_mem hi hj)
 
 end EuclideanSpace
 
@@ -49,27 +51,40 @@ variable {𝕜 ι κ : Type*} [RCLike 𝕜] [Fintype κ] [DecidableEq κ]
 
 /-- The action of a matrix on a coordinate vector is its corresponding column.
 Auxiliary to `module: anchored-completion.ordered`. -/
-theorem toEuclideanLin_basisFun (A : Matrix ι κ 𝕜) (j : κ) (i : ι) :
-    A.toEuclideanLin (EuclideanSpace.basisFun κ 𝕜 j) i = A i j := by
-  simp [EuclideanSpace.basisFun_apply, ofLp_toLpLin, mulVec, dotProduct, Pi.single_apply, mul_ite]
+theorem toEuclideanLin_basisFun (A : Matrix ι κ 𝕜) (j : κ) :
+    A.toEuclideanLin (EuclideanSpace.basisFun κ 𝕜 j) = WithLp.toLp 2 (A.col j) := by
+  rw [EuclideanSpace.basisFun_apply]
+  exact congrArg (WithLp.toLp 2) (A.mulVec_single_one j)
 
-/-- Entries of a conjugate-transpose product are inner products of columns.
+/-- A one-sided matrix inverse acts as a one-sided inverse on Euclidean space.
 Auxiliary to `module: anchored-completion.ordered`. -/
-theorem inner_toEuclideanLin_basisFun [Fintype ι] (A B : Matrix ι κ 𝕜) (i j : κ) :
-    inner 𝕜 (A.toEuclideanLin (EuclideanSpace.basisFun κ 𝕜 i))
-      (B.toEuclideanLin (EuclideanSpace.basisFun κ 𝕜 j)) = (Aᴴ * B) i j := by
-  rw [← inner_matrix_col_col]
-  congr 1 <;> ext k <;> exact toEuclideanLin_basisFun _ _ _
+theorem leftInverse_toEuclideanLin [Fintype ι] [DecidableEq ι] {A : Matrix κ ι 𝕜}
+    {B : Matrix ι κ 𝕜} (h : A * B = 1) :
+    Function.LeftInverse A.toEuclideanLin B.toEuclideanLin := fun x => by
+  rw [← LinearMap.comp_apply, ← toLpLin_mul_same, h, toLpLin_one, LinearMap.id_apply]
 
-/-- A square matrix with orthonormal columns is unitary.
+/-- A matrix with orthonormal columns preserves inner products.
 Auxiliary to `module: banded-factorisation.two_layers`. -/
-theorem mem_unitaryGroup_of_orthonormal_columns {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A : Matrix ι ι 𝕜}
-    (h : Orthonormal 𝕜 fun i => A.toEuclideanLin (EuclideanSpace.basisFun ι 𝕜 i)) :
-    A ∈ unitaryGroup ι 𝕜 := by
-  apply mem_unitaryGroup_iff'.mpr
-  ext i j
-  change (Aᴴ * A) i j = _
-  rw [← inner_toEuclideanLin_basisFun, orthonormal_iff_ite.mp h, Matrix.one_apply]
+theorem inner_toEuclideanLin_toEuclideanLin [Fintype ι] {A : Matrix ι κ 𝕜}
+    (h : Aᴴ * A = 1) (x y : EuclideanSpace 𝕜 κ) :
+    inner 𝕜 (A.toEuclideanLin x) (A.toEuclideanLin y) = inner 𝕜 x y := by
+  classical
+  rw [← LinearMap.adjoint_inner_right, ← toEuclideanLin_conjTranspose_eq_adjoint,
+    leftInverse_toEuclideanLin h]
+
+omit [Fintype κ] in
+/-- The columns of a matrix are orthonormal exactly when the matrix is an isometry.
+Auxiliary to `module: anchored-completion.ordered`. -/
+theorem orthonormal_col_iff [Fintype ι] {A : Matrix ι κ 𝕜} :
+    Orthonormal 𝕜 (fun j => (WithLp.toLp 2 (A.col j) : EuclideanSpace 𝕜 ι)) ↔ Aᴴ * A = 1 := by
+  rw [orthonormal_iff_ite, ← Matrix.ext_iff]
+  exact forall₂_congr fun i j => by rw [← inner_matrix_col_col, Matrix.one_apply]; rfl
+
+/-- A square matrix is unitary exactly when its columns are orthonormal.
+Auxiliary to `module: anchored-completion.ordered`. -/
+theorem mem_unitaryGroup_iff_orthonormal_col {A : Matrix κ κ 𝕜} :
+    A ∈ unitaryGroup κ 𝕜 ↔
+      Orthonormal 𝕜 (fun j => (WithLp.toLp 2 (A.col j) : EuclideanSpace 𝕜 κ)) :=
+  mem_unitaryGroup_iff'.trans orthonormal_col_iff.symm
 
 end Matrix
