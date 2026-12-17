@@ -31,6 +31,8 @@ Rules for all strands.
 ## Slots and queue
 
 Finished Lean branches get their review first, because nothing can build on them before that.
+Every Lean review, whatever the model, gets a control file outside the repo with planted statement errors.
+The orchestrator compares the statements before reading the verdict.
 
 | | Running | Next, in order |
 |---|---|---|
