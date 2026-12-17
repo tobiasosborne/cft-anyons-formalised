@@ -1,0 +1,79 @@
+id = "half-e8-ring"
+title = "The half-E8 fusion ring, its relations and its Frobenius–Perron dimension"
+kind = "proposition"
+strand = "fusion"
+status = "open"
+rows = ["H1"]
+source_files = ["research/half-e8.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.HalfE8Ring"
+prover = ""
+reviewer = ""
+notes = '''The fusion-ring content of H1 (half-e8.md §2). NOT covered, and reported as a gap of this formalisation,
+not of the source: that the even part of the $E_8$ module category of $SU(2)_{28}$ has this fusion ring. The
+source derives it from Kirillov–Ostrik (Thm 6.1, Thm 1.18, the $E_8$ graph) and DMNO; none of that is
+formalised, and a later module may take it as a truth. Here the ring is defined by its table
+(\dref{half-e8-fusion-ring}) and everything the source then deduces from the table is proved: that the table
+is a fusion ring, the relations, the dimensions and the site object. By fpdim-unique the character of the output
+fpdim is the Frobenius–Perron dimension; that module is not an input since uniqueness is not needed here.
+Dimensions: $d_x=[3]=\sin(3\pi/30)/\sin(\pi/30)=1+2\cos(\pi/15)$, $d_y=[5]=\gold[3]$, $d_t=\gold$. An equivalent
+algebraic form is $d_x^2=1+\gold^2d_x$, i.e. $d_x=(\gold^2+\sqrt{\gold^4+4})/2$; the prover proves the
+trigonometric form (it is the source's) and may use the algebraic one as a step.'''
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fusion-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "fp-dimension"
+
+[[input]]
+kind = "definition"
+ref = "half-e8-labels"
+
+[[input]]
+kind = "definition"
+ref = "half-e8-fusion-ring"
+
+[[output]]
+name = "axioms"
+type = "the table of half-e8-fusion-ring satisfies the axioms of a fusion ring with every label self-dual"
+statement = '''The multiplication table of \dref{half-e8-fusion-ring} on the free abelian group with basis
+$\bas{\funit},\bas{x},\bas{y},\bas{t}$ defines an associative unital ring, and with $\dual{a}=a$ for every label $a$ it
+is a fusion ring. The ring is commutative.'''
+lean = "CftAnyons.HalfE8.fusionRing"
+
+[[output]]
+name = "relations"
+type = '''let F := HalfE8.fusionRing; F.basis .t ^ 2 = 1 + F.basis .t ∧ F.basis .x * F.basis .t = F.basis .y ∧
+  F.basis .x ^ 2 = 1 + F.basis .x + F.basis .y'''
+statement = '''In the half-$E_8$ fusion ring $\bas{t}^2=1+\bas{t}$, $\bas{x}\bas{t}=\bas{y}$ and $\bas{x}^2=1+\bas{x}+\bas{y}$.'''
+lean = "CftAnyons.HalfE8.relations"
+
+[[output]]
+name = "fpdim"
+type = '''∃ d : R →+* ℝ, HalfE8.fusionRing.IsFPDim d ∧ d (b .x) = 1 + 2 * Real.cos (π / 15) ∧
+  d (b .y) = goldenRatio * (1 + 2 * Real.cos (π / 15)) ∧ d (b .t) = goldenRatio'''
+statement = '''There is a ring homomorphism $d$ from the half-$E_8$ fusion ring to $\RR$ with
+$d_{\funit}=1$, $d_x=1+2\cos(\pi/15)$, $d_y=\gold\,(1+2\cos(\pi/15))$ and $d_t=\gold$. It is a Frobenius–Perron
+dimension.'''
+lean = "CftAnyons.HalfE8.exists_fpdim"
+
+[[output]]
+name = "site"
+type = '''let X := 1 + b .x + b .y + b .t; X ^ 2 = 4 + 9 • b .x + 14 • b .y + 6 • b .t ∧
+  d X = goldenRatio ^ 2 * (1 + d (b .x)) ∧ ∑ a, d (b a) ^ 2 = (1 + goldenRatio ^ 2) * (1 + d (b .x) ^ 2)'''
+statement = '''Let $d$ be the Frobenius–Perron dimension of fpdim and $X=1+\bas{x}+\bas{y}+\bas{t}$. Then
+$X^2=4+9\bas{x}+14\bas{y}+6\bas{t}$, $d(X)=\gold^2(1+d_x)$ and $\sum_a d_a^2=(1+\gold^2)(1+d_x^2)$.'''
+lean = "CftAnyons.HalfE8.site"
+
+[[output]]
+name = "nonintegral"
+type = "∀ n : ℤ, d (b .x) ≠ n ∧ d (b .t) ≠ n"
+statement = '''For the Frobenius–Perron dimension of fpdim, neither $d_x$ nor $d_t$ is an integer.'''
+lean = "CftAnyons.HalfE8.not_integral"

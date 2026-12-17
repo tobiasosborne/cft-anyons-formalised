@@ -1,0 +1,58 @@
+id = "fusion-ring-duality"
+title = "Frobenius reciprocity and the dual anti-automorphism of a fusion ring"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = []
+source_files = ["research/kinematics.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.Duality"
+prover = ""
+reviewer = ""
+notes = '''Foundation for K2, K3 and K10. The source uses Frobenius reciprocity
+$\sum_x d_x N_{xy}^w=\sum_x d_x N_{w\bar y}^x$ (kinematics.md, Theorem B (i)) and $N_{s^*b}^a=N_{sa}^b$
+(generator.md, K10 (1)) without proof. Both are derived here from the axioms of \dref{fusion-ring}.
+No commutativity is assumed.'''
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fusion-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "fusion-dual-map"
+
+[[output]]
+name = "dual_unit"
+type = "F.dual F.unit = F.unit"
+statement = '''$\dual{\funit}=\funit$.'''
+lean = "CftAnyons.FusionRing.dual_unit"
+
+[[output]]
+name = "coeff_triple"
+type = "(F.N x y w : ℤ) = F.basis.repr (F.basis x * F.basis y * F.basis (F.dual w)) F.unit"
+statement = '''For all $x,y,w\in\Irr$, $\fus{x}{y}{w}$ is the coefficient of $\bas{\funit}$ in $\bas{x}\bas{y}\bas{\dual{w}}$.'''
+lean = "CftAnyons.FusionRing.N_eq_repr_mul_dual_unit"
+
+[[output]]
+name = "frobenius_right"
+type = "∀ x y w, F.N x y w = F.N w (F.dual y) x"
+statement = '''For all $x,y,w\in\Irr$, $\fus{x}{y}{w}=\fus{w}{\dual{y}}{x}$.'''
+lean = "CftAnyons.FusionRing.N_eq_N_dual_right"
+
+[[output]]
+name = "frobenius_left"
+type = "∀ x y w, F.N x y w = F.N (F.dual x) w y"
+statement = '''For all $x,y,w\in\Irr$, $\fus{x}{y}{w}=\fus{\dual{x}}{w}{y}$.'''
+lean = "CftAnyons.FusionRing.N_eq_N_dual_left"
+
+[[output]]
+name = "dual_anti"
+type = "F.dualMap (X * Y) = F.dualMap Y * F.dualMap X ∧ F.dualMap 1 = 1 ∧ F.dualMap (F.dualMap X) = X"
+statement = '''The dual map is an involutive anti-automorphism of $R$: for all $X,Y\in R$,
+$\dual{(XY)}=\dual{Y}\,\dual{X}$, $\dual{1}=1$ and $\dual{(\dual{X})}=X$.'''
+lean = "CftAnyons.FusionRing.dualMap_mul"

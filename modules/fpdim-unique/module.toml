@@ -1,0 +1,70 @@
+id = "fpdim-unique"
+title = "A nonnegative character of a fusion ring is its unique Frobenius–Perron dimension"
+kind = "proposition"
+strand = "fusion"
+status = "open"
+rows = []
+source_files = ["research/kinematics.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.FPDimUnique"
+prover = ""
+reviewer = ""
+notes = '''The source quotes EGNO Prop. 3.3.6(3): $d$ is the unique character of the fusion ring that is nonnegative
+on simples, and it is then strictly positive. Here the uniqueness and positivity parts are proved directly
+(elementary, no Perron–Frobenius theorem). Existence is not proved: Mathlib v4.36.0 has no Perron–Frobenius
+theorem, so every later theorem takes a Frobenius–Perron dimension $d$ as a hypothesis (\dref{fp-dimension}).
+Expected route for uniqueness: with $S=\sum_x\bas{x}$ every coefficient of $S\bas{z}$ is positive (by
+fusion-ring-duality), compare two positive characters at a label where their ratio is minimal.'''
+
+[[input]]
+kind = "module"
+name = "frobenius_right"
+ref = "fusion-ring-duality.frobenius_right"
+type = "∀ x y w, F.N x y w = F.N w (F.dual y) x"
+
+[[input]]
+kind = "module"
+name = "dual_anti"
+ref = "fusion-ring-duality.dual_anti"
+type = "F.dualMap (X * Y) = F.dualMap Y * F.dualMap X ∧ F.dualMap 1 = 1 ∧ F.dualMap (F.dualMap X) = X"
+
+[[input]]
+kind = "definition"
+ref = "fusion-ring"
+
+[[input]]
+kind = "definition"
+ref = "fusion-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "fusion-dual-map"
+
+[[input]]
+kind = "definition"
+ref = "fp-dimension"
+
+[[output]]
+name = "nonneg_pos"
+type = "∀ χ : R →+* ℝ, (∀ x, 0 ≤ χ (F.basis x)) → F.IsFPDim χ"
+statement = '''Every ring homomorphism $\chi\colon R\to\RR$ with $\chi(\bas{x})\ge0$ for all $x\in\Irr$ satisfies
+$\chi(\bas{x})>0$ for all $x$, so it is a Frobenius–Perron dimension.'''
+lean = "CftAnyons.FusionRing.isFPDim_of_nonneg"
+
+[[output]]
+name = "unique"
+type = "F.IsFPDim d → F.IsFPDim d' → d = d'"
+statement = '''Any two Frobenius–Perron dimensions $d,d'\colon R\to\RR$ of a fusion ring are equal.'''
+lean = "CftAnyons.FusionRing.IsFPDim.unique"
+
+[[output]]
+name = "dual"
+type = "F.IsFPDim d → ∀ x, d (F.basis (F.dual x)) = d (F.basis x)"
+statement = '''If $d$ is a Frobenius–Perron dimension then $d_{\dual{x}}=d_x$ for every $x\in\Irr$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.apply_dual"
+
+[[output]]
+name = "ge_one"
+type = "F.IsFPDim d → ∀ x, 1 ≤ d (F.basis x)"
+statement = '''If $d$ is a Frobenius–Perron dimension then $d_x\ge1$ for every $x\in\Irr$.'''
+lean = "CftAnyons.FusionRing.IsFPDim.one_le"
