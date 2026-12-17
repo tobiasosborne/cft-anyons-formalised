@@ -101,3 +101,79 @@ lean_status = "todo"
 uses = ["euler", "imaginary-unit", "one"]
 lean_form = '''noncomputable def momentumProj (U : H →L[ℂ] H) (M : ℕ) (s : ℝ) : H →L[ℂ] H :=
   (M : ℂ)⁻¹ • ∑ l ∈ Finset.range M, Complex.exp (-2 * Real.pi * Complex.I * s * l / M) • U ^ l'''
+
+[[definition]]
+id = "ring-hilbert-space"
+term = "Hilbert space of the punctured ring"
+statement = '''For $z=(a,e)$ in the centre and a pairing of $a$ with $a'$, the space $\Kz{z}{M}$ with the inner product of the trace
+form, $\ip{f}{g}=\adj{R_a}(\one\otimes\adj{f}g)R_a$. In Lean it is a type of its own that carries $a'$ as a parameter, so the morphism
+space itself gets no norm. All instances come from the one inner product.'''
+lean = "CategoryTheory.Center.RingSpace"
+lean_status = "todo"
+uses = ["trace-form-space", "ring-space", "unitary-centre"]
+lean_form = '''def RingSpace (z : Center C) (_a' Y : C) (M : ℕ) : Type v := z.1 ⟶ tensorPow Y M
+-- for [ExactPairing z.1 a'], from traceFormCore (X := z.1) (tensorPow Y M) a' :
+noncomputable instance : NormedAddCommGroup (RingSpace z a' Y M)
+noncomputable instance : InnerProductSpace ℂ (RingSpace z a' Y M)
+-- and FiniteDimensional ℂ, CompleteSpace'''
+
+[[definition]]
+id = "ring-operator"
+term = "linear map as an operator on the punctured ring"
+statement = '''A linear map on $\Kz{z}{M}$, read as a bounded operator on the Hilbert space of the trace form. The space is finite-dimensional, so
+every linear map is bounded. Informal proofs do not distinguish the two.'''
+lean = "CategoryTheory.Center.ringOp"
+lean_status = "todo"
+uses = ["ring-hilbert-space", "finite-linear-category"]
+lean_form = '''noncomputable def ringOp {z : Center C} (a' : C) [ExactPairing z.1 a'] {Y : C} {M : ℕ}
+    (T : (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M)) : RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M :=
+  LinearMap.toContinuousLinearMap (E := RingSpace z a' Y M) (F' := RingSpace z a' Y M) T'''
+
+[[definition]]
+id = "ring-hamiltonian"
+term = "Hamiltonian of the punctured ring"
+statement = '''For $k\le M$ and $B\in\End{Y^{\otimes k}}$, $\Hz{z}{M}=\sum_{j=0}^{M-1}B_{[j]}$ on $\Kz{z}{M}$. The same $B$ is used for every $z$.'''
+lean = "CategoryTheory.Center.ringHamiltonian"
+lean_status = "todo"
+uses = ["arc-operator", "ring-space"]
+lean_form = '''noncomputable def ringHamiltonian (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M)
+    (B : tensorPow Y k ⟶ tensorPow Y k) :
+    (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M) :=
+  ∑ j ∈ Finset.range M, arcOp z Y Y' h j B'''
+
+[[definition]]
+id = "vacuum-energy"
+term = "vacuum energy of the ring"
+statement = '''The least real eigenvalue $\Evac{M}$ of $\Hz{1}{M}$, where $1$ is the unit object of the centre, and $0$ if there is none. If $B=\adj{B}$ and
+$\Kz{1}{M}\ne0$, the least eigenvalue exists.'''
+lean = "CategoryTheory.Center.vacuumEnergy"
+lean_status = "todo"
+uses = ["ring-hamiltonian", "unitary-centre"]
+lean_form = '''noncomputable def vacuumEnergy (Y Y' : C) [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M)
+    (B : tensorPow Y k ⟶ tensorPow Y k) : ℝ :=
+  sInf {E : ℝ | Module.End.HasEigenvalue (ringHamiltonian (𝟙_ (Center C)) Y Y' h B) (E : ℂ)}'''
+
+[[definition]]
+id = "ring-generator"
+term = "generator of the heat on the punctured ring"
+statement = '''For real $v\ne0$, $\Dz{z}{M}=\frac{M}{2\pi v}(\Hz{z}{M}-\Evac{M}\one)$ on $\Kz{z}{M}$. The energy shift is the same for every $z$. In Lean $v=0$ gives
+$0$.'''
+lean = "CategoryTheory.Center.ringGenerator"
+lean_status = "todo"
+uses = ["ring-hamiltonian", "vacuum-energy", "one"]
+lean_form = '''noncomputable def ringGenerator (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {k n M : ℕ} (h : k + n = M)
+    (B : tensorPow Y k ⟶ tensorPow Y k) (v : ℝ) :
+    (z.1 ⟶ tensorPow Y M) →ₗ[ℂ] (z.1 ⟶ tensorPow Y M) :=
+  (M / (2 * Real.pi * v) : ℂ) • (ringHamiltonian z Y Y' h B - (vacuumEnergy Y Y' h B : ℂ) • LinearMap.id)'''
+
+[[definition]]
+id = "annulus-operator"
+term = "annulus operator of the punctured ring"
+statement = '''For $t\in\RR$ and $l\in\ZZ$, $\Az{z}{M}(t,l)=\ee^{-t\Dz{z}{M}}U^l$ on the Hilbert space $\Kz{z}{M}$, with the rotation $U$.'''
+lean = "CategoryTheory.Center.annulusOp"
+lean_status = "todo"
+uses = ["ring-generator", "ring-rotation", "ring-operator", "operator-exponential"]
+lean_form = '''noncomputable def annulusOp (z : Center C) (a' Y Y' : C) [ExactPairing z.1 a'] [ExactPairing Y Y'] {k n M : ℕ}
+    (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k) (v t : ℝ) (l : ℤ) :
+    RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M :=
+  exp ((-t : ℂ) • ringOp a' (ringGenerator z Y Y' h B v)) * ringOp a' (ringRotation z Y Y' M ^ l).toLinearMap'''
