@@ -64,7 +64,7 @@ type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
     (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
       sparsePrefixSpace n R V (n * R)) ∧
     finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
-statement = '''Let $n,R\ge1$, $N=nR$, $V$ a finite set with $d$ elements and $D_k$ the sparse prefix spaces (\dref{sparse-prefix-space}). Then $D_k\supseteqD_l$ for $k\le l$. If $R\ge2$ and $d\ge1$, $D_1$ is the whole space. If $N\ge2$, $\bigcap_{k=2}^{N}D_k=D_N$. The sparse code $D_N$ has dimension $Rd^n$.'''
+statement = '''Let $n,R\ge1$, $N=nR$, $V$ a finite set with $d$ elements and $D_k$ the sparse prefix spaces (\dref{sparse-prefix-space}). Then $D_k\supseteq D_l$ for $k\le l$. If $R\ge2$ and $d\ge1$, $D_1$ is the whole space. If $N\ge2$, $\bigcap_{k=2}^{N}D_k=D_N$. The sparse code $D_N$ has dimension $Rd^n$.'''
 lean = "CftAnyons.sparsePrefixSpace_spec"
 
 [[output]]
@@ -78,5 +78,5 @@ type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
       (∀ s r, s ≠ r → ∀ x y, ⟪E s x, E r y⟫_ℂ = 0) ∧ ⨆ s, (E s).toLinearMap.range = ⊤ ∧
       ∀ (s : Fin R) (x), T (E s x) =
         if h : (s : ℕ) + 1 < R then E ⟨s + 1, h⟩ x else E ⟨0, s.pos⟩ (wordShift n V x)'''
-statement = '''Let $n,R\ge1$, $N=nR$, $V$ a finite set and $D=D_N$ the sparse code. There are isometries $E_s$, $0\le s<R$, from the functions on the words $\upto{n}\toV$ to $D$ with $E_s\sv{x}=\sv{e(s,x)}$ for every word $x$, and the word shift $S_N$ restricts to a unitary $T$ of $D$. The ranges of the $E_s$ are pairwise orthogonal with sum $D$, $TE_s=E_{s+1}$ for $s<R-1$, and $TE_{R-1}=E_0S_n$ with the word shift $S_n$.'''
+statement = '''Let $n,R\ge1$, $N=nR$, $V$ a finite set and $D=D_N$ the sparse code. There are isometries $E_s$, $0\le s<R$, from the functions on the words $\upto{n}\to V$ to $D$ with $E_s\sv{x}=\sv{e(s,x)}$ for every word $x$, and the word shift $S_N$ restricts to a unitary $T$ of $D$. The ranges of the $E_s$ are pairwise orthogonal with sum $D$, $TE_s=E_{s+1}$ for $s<R-1$, and $TE_{R-1}=E_0S_n$ with the word shift $S_n$.'''
 lean = "CftAnyons.exists_sparseEmbedding"
