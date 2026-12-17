@@ -6,19 +6,20 @@ status = "open"
 rows = ["W10"]
 source_files = ["research/anyon-bank.md"]
 source_commit = "277bbb3"
-lean_module = "CftAnyons.Results.Modes.FockFunctor"
+lean_module = "CftAnyons.ForMathlib.ExteriorPowerMap"
 prover = ""
 reviewer = ""
-notes = '''The category-free part of W10 items 1 and 2, degree by degree. The source works with matrices
+notes = '''The Hilbert-space part of W10 items 1 and 2, degree by degree. The source works with matrices
 $S\colon\Cn{N}\to\Cn{M}$, $N\le M$, and the operator $\bigoplus_p\Extm{p}{S}$. Here $S$ is any linear map
 between finite-dimensional complex inner product spaces and every statement is for one degree $p$.
 This generalises the source at no cost: the source's $V_S$ is $\Extm{p}{S}\otimes\one$ in sector $p$,
 and the direct sum over $p$ is orthogonal, so each statement for $V_S$ follows degree by degree.
-The condition $N\le M$ is not needed for these identities. Composition and identity are Mathlib
-(exteriorPower.map_comp, map_id) and are recorded as outputs so that other strands cite one place.
-The minors formula, Cauchy–Binet and the block (direct sum) rule are in fock-minors.
-The norm bound uses the operator norm of the continuous linear maps that the linear maps define
-in finite dimension.'''
+The condition $N\le M$ is not needed. Composition, identity, minors, Cauchy–Binet and blocks are in
+fock-minors (over any commutative ring). Isometries and unitaries are bundled (LinearIsometry,
+LinearIsometryEquiv) with a lemma that the underlying linear map is exteriorPower.map, so that users do
+not rebuild the bundle. Everything here is general, so the Lean file is in ForMathlib, in Mathlib
+namespaces; the lean names below are suggestions. The norm bound uses the operator norm of the
+continuous linear maps that the linear maps define in finite dimension.'''
 
 [[input]]
 kind = "module"
@@ -33,8 +34,34 @@ ref = "exterior-inner.onb"
 type = "OrthonormalBasis (Set.powersetCard I p) ℂ (⋀[ℂ]^p E) with coercion b.toBasis.exteriorPower p"
 
 [[input]]
+kind = "module"
+name = "comp"
+ref = "fock-minors.comp"
+type = "exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
+
+[[input]]
+kind = "module"
+name = "id"
+ref = "fock-minors.id"
+type = "exteriorPower.map p LinearMap.id = LinearMap.id"
+
+[[input]]
+kind = "module"
+name = "minor"
+ref = "fock-minors.minor"
+type = "LinearMap.toMatrix (b.exteriorPower p) (c.exteriorPower p) (exteriorPower.map p S) T J = det of the T,J submatrix of LinearMap.toMatrix b c S"
+
+[[input]]
 kind = "definition"
 ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "exterior-inner"
+
+[[input]]
+kind = "definition"
+ref = "matrix-of-map"
 
 [[input]]
 kind = "definition"
@@ -49,46 +76,44 @@ kind = "definition"
 ref = "contraction"
 
 [[output]]
-name = "comp"
-type = "(S : E →ₗ[ℂ] F) (T : F →ₗ[ℂ] G) : exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
-statement = '''For linear maps $S\colon E\to F$ and $T\colon F\to G$ and every $p\in\NN$, $\Extm{p}{TS}=\Extm{p}{T}\,\Extm{p}{S}$.'''
-lean = "CftAnyons.Modes.extMap_comp"
-
-[[output]]
-name = "id"
-type = "exteriorPower.map p (LinearMap.id : E →ₗ[ℂ] E) = LinearMap.id"
-statement = '''$\Extm{p}{\one_E}=\one_{\Ext{p}{E}}$ for every $p\in\NN$.'''
-lean = "CftAnyons.Modes.extMap_id"
-
-[[output]]
 name = "adjoint"
 type = '''E, F finite-dimensional complex inner product spaces, S : E →ₗ[ℂ] F :
   exteriorPower.map p (LinearMap.adjoint S) = LinearMap.adjoint (exteriorPower.map p S)'''
 statement = '''For finite-dimensional complex inner product spaces $E,F$, a linear map $S\colon E\to F$ and $p\in\NN$, $\Extm{p}{\adj{S}}=\adj{(\Extm{p}{S})}$, the adjoints taken for the inner products of \dref{exterior-inner}.'''
-lean = "CftAnyons.Modes.extMap_adjoint"
+lean = "exteriorPower.map_adjoint"
+
+[[output]]
+name = "inner_minor"
+type = '''[Fintype I] [LinearOrder I] [Fintype K] [LinearOrder K]
+  (b : OrthonormalBasis I ℂ E) (c : OrthonormalBasis K ℂ F) (S : E →ₗ[ℂ] F) (J : Set.powersetCard I p) (T : Set.powersetCard K p) :
+  ⟪c.toBasis.exteriorPower p T, exteriorPower.map p S (b.toBasis.exteriorPower p J)⟫_ℂ =
+    ((LinearMap.toMatrix b.toBasis c.toBasis S).submatrix (T as Fin p ↪o K) (J as Fin p ↪o I)).det'''
+statement = '''Let $b$ and $c$ be orthonormal bases of $E$ and $F$ indexed by finite linearly ordered sets $I$ and $K$, and let $S\colon E\to F$ be linear with matrix $(S_{k,i})$ in these bases (\dref{matrix-of-map}). For $J\in\Sub{p}{I}$ and $T\in\Sub{p}{K}$, $\ip{\wb{c}{T}}{\Extm{p}{S}\,\wb{b}{J}}=\minor{S}{T}{J}$. So the matrix of $\Extm{p}{S}$ in the orthonormal wedge bases is the matrix of $p\times p$ minors of $S$.'''
+lean = "exteriorPower.inner_basis_map_basis"
 
 [[output]]
 name = "isometry"
-type = "(S : E →ₗ[ℂ] F) (hS : ∀ x, ‖S x‖ = ‖x‖) : ∀ x : ⋀[ℂ]^p E, ‖exteriorPower.map p S x‖ = ‖x‖"
+type = '''(S : E →ₗᵢ[ℂ] F) (p : ℕ) : a LinearIsometry (⋀[ℂ]^p E) →ₗᵢ[ℂ] (⋀[ℂ]^p F), say exteriorPower.mapIsometry p S,
+  with (exteriorPower.mapIsometry p S).toLinearMap = exteriorPower.map p S.toLinearMap'''
 statement = '''If $S\colon E\to F$ is an isometry then $\Extm{p}{S}$ is an isometry for every $p\in\NN$.'''
-lean = "CftAnyons.Modes.extMap_norm_map"
+lean = "exteriorPower.mapIsometry_toLinearMap"
 
 [[output]]
 name = "unitary"
-type = '''(U : E ≃ₗᵢ[ℂ] F) : (∀ x, ‖exteriorPower.map p (U : E →ₗ[ℂ] F) x‖ = ‖x‖) ∧
-  Function.Bijective (exteriorPower.map p (U : E →ₗ[ℂ] F))'''
+type = '''(U : E ≃ₗᵢ[ℂ] F) (p : ℕ) : a LinearIsometryEquiv (⋀[ℂ]^p E) ≃ₗᵢ[ℂ] (⋀[ℂ]^p F), say exteriorPower.mapIsometryEquiv p U,
+  with underlying linear map exteriorPower.map p U.toLinearMap and inverse exteriorPower.map p U.symm.toLinearMap'''
 statement = '''If $U\colon E\to F$ is unitary then $\Extm{p}{U}$ is unitary for every $p\in\NN$, with inverse $\Extm{p}{\adj{U}}$.'''
-lean = "CftAnyons.Modes.extMap_unitary"
+lean = "exteriorPower.mapIsometryEquiv_toLinearMap"
 
 [[output]]
 name = "norm_le"
 type = '''(S : E →ₗ[ℂ] F) : ‖LinearMap.toContinuousLinearMap (exteriorPower.map p S)‖ ≤
   ‖LinearMap.toContinuousLinearMap S‖ ^ p'''
-statement = '''For every linear map $S\colon E\to F$ and $p\in\NN$, $\norm{\Extm{p}{S}}\le\norm{S}^p$ in operator norm. In particular $\Extm{p}{S}$ is a contraction when $S$ is. For $p=0$, $\Ext{0}{E}=\CC$ and $\Extm{0}{S}=\one_\CC$, of norm $1=\norm{S}^0$.'''
-lean = "CftAnyons.Modes.norm_extMap_le"
+statement = '''For every linear map $S\colon E\to F$ and $p\in\NN$, $\norm{\Extm{p}{S}}\le\norm{S}^p$ in operator norm. For $p=0$, $\Ext{0}{E}=\CC$ and $\Extm{0}{S}=\one_\CC$, of norm $1=\norm{S}^0$.'''
+lean = "exteriorPower.norm_map_le"
 
 [[output]]
 name = "contraction"
 type = "‖LinearMap.toContinuousLinearMap S‖ ≤ 1 → ‖LinearMap.toContinuousLinearMap (exteriorPower.map p S)‖ ≤ 1"
 statement = '''If $\norm{S}\le1$ then $\norm{\Extm{p}{S}}\le1$ for every $p\in\NN$.'''
-lean = "CftAnyons.Modes.extMap_contraction"
+lean = "exteriorPower.norm_map_le_one"

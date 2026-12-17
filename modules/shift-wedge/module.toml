@@ -1,0 +1,56 @@
+id = "shift-wedge"
+title = "The exterior power of the twisted shift moves ordered occupations and picks up the seam sign"
+kind = "lemma"
+strand = "modes"
+status = "open"
+rows = ["W11"]
+source_files = ["research/hopping.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.ShiftWedge"
+prover = ""
+reviewer = ""
+notes = '''The scalar part of W11 items 1 and 2 (Step 3 of hopping.md): on $\Ext{p}{\Cn{n}}$ the rotation
+moves every occupied site up by one, and a particle leaving the last site comes to the front with
+the factor $(-1)^{p-1}\gamma$. With W11's rotation acting by a bend eigenvalue $\lambda$ on the word, this
+is $\Extm{p}{\tsh{\gamma}}$ for $\gamma=(-1)^{p-1}\lambda$; the categorical identification is not part of
+this module (it needs A1). The eigenvalue statement is W11 item 2 for wedges of plane waves in the
+convention of \dref{plane-wave}. Sites are 0-based: the source's slots $1,\dots,n$ are $0,\dots,n-1$.'''
+
+[[input]]
+kind = "module"
+name = "shift_eigen"
+ref = "plane-waves.shift_eigen"
+type = "twistedShift n (exp (-2πi j)) *ᵥ planeWave n j = exp (-2πi j / n) • planeWave n j"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[input]]
+kind = "definition"
+ref = "wedge-basis"
+
+[[input]]
+kind = "definition"
+ref = "plane-wave"
+
+[[output]]
+name = "wedge_shift"
+type = '''(n p : ℕ) [NeZero n] (γ : ℂ) (J : Set.powersetCard (Fin n) p) :
+  exteriorPower.map p (Matrix.toEuclideanLin (twistedShift n γ)) (stdBasis^∧ J) =
+    if (n-1) ∉ J then stdBasis^∧ (J + 1)
+    else ((-1)^(p-1) * γ) • stdBasis^∧ ({0} ∪ ((J \ {n-1}) + 1))'''
+statement = '''Let $n\ge1$, $\gamma\in\CC$, $p\in\NN$ and $J\in\Sub{p}{\upto{n}}$, and write $\sv{J}$ for the wedge of the site vectors $\sv{j}$, $j\in J$, in increasing order. If $n-1\notin J$ then $\Extm{p}{\tsh{\gamma}}\sv{J}=\sv{J+1}$. If $n-1\in J$ then $\Extm{p}{\tsh{\gamma}}\sv{J}=(-1)^{p-1}\gamma\,\sv{J'}$ with $J'=\{0\}\cup\big((J\setminus\{n-1\})+1\big)$. In particular for $p=n$, $\Extm{n}{\tsh{\gamma}}$ is multiplication by $(-1)^{n-1}\gamma$.'''
+lean = "CftAnyons.Modes.extMap_twistedShift_wedge"
+
+[[output]]
+name = "wedge_eigen"
+type = '''(n p : ℕ) [NeZero n] (j : ℝ) (q : Fin p → ℝ) (hq : ∀ i, ∃ k : ℤ, q i = j + k) :
+  exteriorPower.map p (toEuclideanLin (twistedShift n (exp (-2πi j)))) (ιMulti ℂ p (fun i ↦ planeWave n (q i))) =
+    exp (-2πi (∑ i, q i) / n) • ιMulti ℂ p (fun i ↦ planeWave n (q i))'''
+statement = '''Let $n\ge1$, $j$ real, $\gamma=\ee^{-2\pi\ii j}$ and $q_0,\dots,q_{p-1}\in j+\ZZ$. Then $\Extm{p}{\tsh{\gamma}}\big(\pw{n}{q_0}\wedge\cdots\wedge\pw{n}{q_{p-1}}\big)=\ee^{-2\pi\ii\sum_iq_i/n}\,\pw{n}{q_0}\wedge\cdots\wedge\pw{n}{q_{p-1}}$.'''
+lean = "CftAnyons.Modes.extMap_twistedShift_planeWave"

@@ -1,0 +1,58 @@
+id = "banded-factorisation"
+title = "A banded unitary on a finite line is two layers of local unitary blocks"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W9"]
+source_files = ["research/rectangular.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.BandedFactorisation"
+prover = ""
+reviewer = ""
+notes = '''Lemma W9.1 and Corollary W9.2 of rectangular.md §2, with the audit's repair (blocks B_m only for
+1 ≤ m ≤ L). Sites are 0-based. The source's cuts $k_m=2Rm$ (1-based) and intervals $(k_{m-1},k_m]$
+become the 0-based intervals $[2R(m-1),2Rm-1]$, that is, $C_{i,j}\ne0$ only if $\lfloor i/2R\rfloor=
+\lfloor j/2R\rfloor$; the windows $W_m=[k_m-R+1,k_m+R]$ become $[2Rm-R,2Rm+R-1]$, that is, $B_{i,j}\ne0$ only
+if $\lfloor (i+R)/2R\rfloor=\lfloor (j+R)/2R\rfloor$. This form also allows a block on the window
+$[0,R-1]$ ($m=0$), where the source has the identity; the statement is therefore implied by the source
+(take that block to be the identity) and is what later uses need: every block of either layer lies in an
+interval of at most $2R$ sites, and the layers are offset by $R$. The proof is the source's: bandedness
+of $U$ and $U^*$ gives $P_{k-R}\subset UP_k\subset P_{k+R}$ for the coordinate flags $P_k$.'''
+
+[[input]]
+kind = "module"
+name = "anchored"
+ref = "anchored-completion.anchored"
+type = "∃ U unitary, ∃ b : Fin N ↪o Fin M, U completes S at b, |b j - a j| ≤ r, detail columns in [k, k+2r], BandwidthLE U (2r)"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "bandwidth"
+
+[[input]]
+kind = "definition"
+ref = "slot-embedding"
+
+[[output]]
+name = "two_layers"
+type = '''(U : Matrix (Fin M) (Fin M) ℂ) (hU : U ∈ Matrix.unitaryGroup (Fin M) ℂ) (R : ℕ) (hR : 1 ≤ R)
+  (hband : BandwidthLE U R) :
+  ∃ B ∈ Matrix.unitaryGroup (Fin M) ℂ, ∃ C ∈ Matrix.unitaryGroup (Fin M) ℂ, U = Bᴴ * C ∧
+    (∀ i j : Fin M, C i j ≠ 0 → (i : ℕ) / (2 * R) = (j : ℕ) / (2 * R)) ∧
+    (∀ i j : Fin M, B i j ≠ 0 → ((i : ℕ) + R) / (2 * R) = ((j : ℕ) + R) / (2 * R))'''
+statement = '''Let $U$ be a unitary on $\Cn{M}$ of bandwidth at most $R\ge1$. Then $U=\adj{B}C$ for unitaries $B$ and $C$ on $\Cn{M}$ such that $C_{i,j}\ne0$ only if $\lfloor i/2R\rfloor=\lfloor j/2R\rfloor$, and $B_{i,j}\ne0$ only if $\lfloor(i+R)/2R\rfloor=\lfloor(j+R)/2R\rfloor$. So $C$ is block diagonal on the intervals $[2Rm,2Rm+2R-1]\cap\upto{M}$, $B$ is block diagonal on the intervals $[2Rm-R,2Rm+R-1]\cap\upto{M}$, $m\in\NN$, and every block acts on at most $2R$ consecutive sites. No site is added and nothing wraps.'''
+lean = "CftAnyons.Modes.banded_unitary_eq_two_layers"
+
+[[output]]
+name = "bank"
+type = '''(S : Matrix (Fin M) (Fin N) ℂ) (hS : Sᴴ * S = 1) (a : Fin N → ℤ) (ha : Monotone a) (r : ℕ) (hr : 1 ≤ r)
+  (hsupp : ∀ i j, S i j ≠ 0 → |(i : ℤ) - a j| ≤ r) :
+  ∃ U ∈ unitaryGroup, ∃ b : Fin N ↪o Fin M, ∃ B C ∈ unitaryGroup,
+    (∀ i j, U i (b j) = S i j) ∧ (∀ j, |(b j : ℤ) - a j| ≤ r) ∧ BandwidthLE U (2 * r) ∧ U = Bᴴ * C ∧
+    (∀ i j, C i j ≠ 0 → i / (4 * r) = j / (4 * r)) ∧ (∀ i j, B i j ≠ 0 → (i + 2 * r) / (4 * r) = (j + 2 * r) / (4 * r))'''
+statement = '''Let $S\colon\Cn{N}\to\Cn{M}$ be an isometry with radius $r\ge1$ about nondecreasing integer anchors $a_j$. Then there are a unitary $U$ on $\Cn{M}$ of bandwidth at most $2r$ and a strictly increasing $b\colon\upto{N}\to\upto{M}$ with $\abs{b(j)-a_j}\le r$ such that $U$ completes $S$ at the slots $b$, and $U=\adj{B}C$ with $C$ block diagonal on the intervals $[4rm,4rm+4r-1]\cap\upto{M}$ and $B$ block diagonal on the intervals $[4rm-2r,4rm+2r-1]\cap\upto{M}$, $m\in\NN$; all blocks have width at most $4r$.'''
+lean = "CftAnyons.Modes.exists_bank_two_layers"

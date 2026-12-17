@@ -1,0 +1,49 @@
+# One-particle notions of the strand "modes": band matrices, slots, twisted modes.
+
+[[definition]]
+id = "bandwidth"
+term = "bandwidth"
+statement = '''A matrix $U$ with rows and columns indexed by $\upto{M}$ has bandwidth at most $R\in\NN$ if $U_{i,k}=0$ whenever $\abs{i-k}>R$, the difference taken in $\ZZ$.'''
+lean = "CftAnyons.Matrix.BandwidthLE"
+lean_status = "todo"
+uses = ["fin", "abs"]
+
+[[definition]]
+id = "slot-embedding"
+term = "slot embedding"
+statement = '''For a strictly increasing map $b\colon\upto{N}\to\upto{M}$ (the coarse slots), the slot embedding is the isometry $\Cn{N}\to\Cn{M}$ with $\sv{j}\mapsto\sv{b(j)}$. A unitary $U$ on $\Cn{M}$ completes an isometry $S\colon\Cn{N}\to\Cn{M}$ at the slots $b$ if $U\sv{b(j)}=S\sv{j}$ for all $j$, that is $U_{i,b(j)}=S_{i,j}$ for all $i,j$. The other columns of $U$ are its detail columns.'''
+lean = "b : Fin N ↪o Fin M, with the condition ∀ i j, U i (b j) = S i j"
+lean_status = "mathlib"
+uses = ["fin", "euclidean", "site-vector"]
+
+[[definition]]
+id = "boundary-twist"
+term = "boundary twist"
+statement = '''A boundary twist of a ring of $n\ge1$ sites is a number $\alpha\in(0,1]$, declared separately from the mode labels, with phase $\eta=\ee^{2\pi\ii\alpha}$. Its mode labels are the $j\in\ZZ+\alpha$. Neveu–Schwarz is $\alpha=\tfrac12$, with labels in $\ZZ+\tfrac12$, and Ramond is $\alpha=1$, with labels in $\ZZ$. A statement that holds for every real label $j$ is stated so, and the twist is then $j$ modulo $1$.'''
+lean = "α : ℝ with labels j : ℝ and a hypothesis ∃ k : ℤ, j = k + α where needed"
+lean_status = "mathlib"
+uses = ["euler", "imaginary-unit", "integers"]
+
+[[definition]]
+id = "plane-wave"
+term = "plane wave"
+statement = '''For $n\ge1$ and a real label $j$, the plane wave $\pw{n}{j}\colon\ZZ\to\CC$ is $\pw{n}{j}(y)=n^{-1/2}\ee^{2\pi\ii jy/n}$. It is quasi-periodic, $\pw{n}{j}(y+n)=\eta\,\pw{n}{j}(y)$ with $\eta=\ee^{2\pi\ii j}$, so it lives in the twisted sector of the twist $j$ modulo $1$. Its restriction to the sites $\upto{n}$ is a vector of $\Cn{n}$, also written $\pw{n}{j}$. This is the convention of W31 and W42. W11 and W30 write $\varphi^{(n)}_q=\pw{n}{-q}$, with the opposite sign in the exponent.'''
+lean = "CftAnyons.planeWave"
+lean_status = "todo"
+uses = ["boundary-twist", "plane-wave-symbol", "euclidean", "fin"]
+
+[[definition]]
+id = "twisted-shift"
+term = "twisted shift"
+statement = '''For $n\ge1$ and $\gamma\in\CC$ the twisted shift $\tsh{\gamma}$ on $\Cn{n}$ has $\tsh{\gamma}\sv{y}=\sv{y+1}$ for $y<n-1$ and $\tsh{\gamma}\sv{n-1}=\gamma\sv{0}$. It is unitary when $\abs{\gamma}=1$. It is the translation $(sf)(y)=f(y-1)$ of quasi-periodic functions $f(y+n)=\eta f(y)$, restricted to $\upto{n}$, when $\gamma=\conj{\eta}$; this is the branch orientation of W11 (positive rotation moves a particle one site up).'''
+lean = "CftAnyons.twistedShift"
+lean_status = "todo"
+uses = ["twisted-shift-symbol", "euclidean", "site-vector", "boundary-twist"]
+
+[[definition]]
+id = "dgamma"
+term = "one-body second quantisation"
+statement = '''For a linear map $h$ on a complex vector space $E$ and $p\in\NN$, $\dG{p}{h}$ is the linear map on $\Ext{p}{E}$ with $\dG{p}{h}(x_0\wedge\cdots\wedge x_{p-1})=\sum_{i\in\upto{p}}x_0\wedge\cdots\wedge hx_i\wedge\cdots\wedge x_{p-1}$. It is linear in $h$, $\dG{0}{h}=0$ and $\dG{1}{h}=h$ under $\Ext{1}{E}=E$.'''
+lean = "CftAnyons.dGamma"
+lean_status = "todo"
+uses = ["dgamma-symbol", "exterior-power", "wedge"]
