@@ -1,0 +1,144 @@
+\modulehead{strip-limits}{E1 items 1 and 2: generators of the limit strips exist, with strong convergence}
+\begin{statement}
+Let a strip system as in \dref{strip-system} be given along a nontrivial
+filter $l$.
+
+\textbf{kernels.} For every label $p$, $X_p$ is injective with
+$0\le X_p\le\one$. With $A_p=\Gen{X_p}$ and $P=\one+A_0$, the domain of $P$
+is contained in that of $A_p$, and $\norm{A_px}\le c_{0,p}\norm{Px}$
+on the domain of $P$.
+
+\textbf{strips.} For each $p$ and $h>0$,
+$\Emb{i}X_{i,p}^h\adj{\Emb{i}}\to X_p^h$ strongly.
+For every $p$, $\Emb{i}\Ug{X_{i,p}}{t}\adj{\Emb{i}}\to\Ug{X_p}{t}$
+strongly, uniformly for $t$ in compact subsets of $\RR$.
+
+\textbf{heat\_lifts.} For $\tau>0$ and $\xi\in\Hlim$, let
+$x_i=X_{i,0}^{\tau}\adj{\Emb{i}}\xi$. Then $x_i\in\Esm{X_{i,0}}$
+for every $i$. With $P_i=\one+\Gen{X_{i,0}}$, for every $s\in\NN$,
+\[
+  \Emb{i}P_i^s x_i\longrightarrow P^sX_0^\tau\xi .
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For each $p$, $0\le X_p\le\one$ and for every $h>0$,
+$\Emb{i}X_{i,p}^h\adj{\Emb{i}}\to X_p^h$ strongly.
+\pf Apply \mref{strip-transfer.functions} to (M) of \dref{strip-system},
+using the lattice positive contractions and the nontrivial filter.
+For the strong limit use the compression assertion with the continuous
+function $u\mapsto u^h$ on $[0,1]$, with value $0$ at $0$.
+
+\step{1}{2} For any positive contraction $T$ on a complex Hilbert space,
+$\norm{T^h}\le1$ and $T^hv=0$ whenever $Tv=0$, for every $h>0$.
+\pf The real spectrum of $T$ lies in $[0,1]$ by \tref{mathlib-cfc-order}, and $0\le u^h\le1$ there.
+So the norm bound of \tref{mathlib-cfc-calculus} gives $\norm{T^h}\le1$.
+For any $\delta\in(0,1)$, let $f_\delta(u)=u^h/\max(u,\delta)$ on
+$[0,1]$. It is continuous, and $0\le u^h-u f_\delta(u)\le\delta^h$
+by separating $u\ge\delta$ from $u<\delta$. The calculus gives
+$\norm{T^h-f_\delta(T)T}\le\delta^h$. For $Tv=0$ this gives
+$\norm{T^hv}\le\delta^h\norm v$ for every $\delta\in(0,1)$, hence $T^hv=0$.
+
+\step{1}{3} $X_0^h\to\one$ strongly as $h\downarrow0$, and $X_0$ is injective.
+\pf Fix $\xi$ in the dense subset of (N) of \dref{strip-system} and
+$\varepsilon>0$. Choose $h_0>0$ from (N) at this $\xi,\varepsilon$.
+For each fixed $0<h<h_0$, (N) gives the eventual lower bound
+$\norm\xi^2-\varepsilon$ on the lattice quadratic form. By
+$\langle1\rangle1$ the real parts tend to $\RePart\ip{\xi}{X_0^h\xi}$,
+and the lower bound passes to the limit because the filter is
+nontrivial. This holds for every $0<h<h_0$ with this
+same $h_0$, although the eventual set may depend on $h$.
+By $\langle1\rangle2$,
+\[
+ \norm{\xi-X_0^h\xi}^2
+ \le 2\norm\xi^2-2\RePart\ip{\xi}{X_0^h\xi}\le 2\varepsilon .
+\]
+Thus strong convergence holds on the dense set. For any vector, approximate
+it by a vector of that set and use $\norm{\one-X_0^h}\le2$ to extend
+the limit. If $X_0v=0$, $\langle1\rangle2$ gives $X_0^h v=0$ for every
+$h>0$, so strong convergence gives $v=0$.
+
+Write $P=\one+\Gen{X_0}$, now defined by $\langle1\rangle1$,
+$\langle1\rangle3$ and \dref{strip-generator}, and let
+$P_i=\one+\Gen{X_{i,0}}$.
+
+\step{1}{4} For $\tau>0$, $\xi\in\Hlim$ and $s\in\NN$, if
+$x_i=X_{i,0}^\tau\adj{\Emb{i}}\xi$ and $y=X_0^\tau\xi$, then
+$x_i\in\Esm{X_{i,0}}$, $y\in\Esm{X_0}$ and
+$\Emb{i}P_i^s x_i\to P^s y$, with $\norm{P_i^s x_i}\to\norm{P^s y}$.
+\pf Apply \mref{strip-generator-calculus.powers} to the lattice
+contractions and to $X_0$ by $\langle1\rangle3$. This gives the
+smooth-domain inclusions and identifies the lifted powers with the
+calculus of the continuous function $f(u)=(1-\log u)^s u^\tau$
+with $f(0)=0$. Use \mref{strip-transfer.functions} on this function
+and label $0$, in the compressed form applied to $\xi$.
+The norm limit follows since $\Emb{i}$ is isometric.
+
+\step{1}{5} For every $\tau>0$, $y\in\ran{X_0^\tau}$, label $p$ and $h>0$,
+\[
+  \norm{y-X_p^hy}\le h c_{0,p}\norm{Py}.
+\]
+\pf Choose $\xi$ with $y=X_0^\tau\xi$ and use the lift from
+$\langle1\rangle4$. Its smooth-domain membership allows use of (C$_R$)
+at $r=0$ in \dref{strip-system}. In particular $x_i$ belongs to the domain
+of $\Gen{X_{i,p}}$, and that hypothesis and
+\mref{strip-generator-calculus.difference} give
+\[
+  \norm{x_i-X_{i,p}^h x_i}\le h\norm{\Gen{X_{i,p}}x_i}
+                       \le h c_{0,p}\norm{P_i x_i}.
+\]
+Since $\Emb{i}x_i\to y$ by $\langle1\rangle4$ at $s=0$,
+\mref{strip-transfer.functions} for label $p$ and $u\mapsto u^h$
+gives $\Emb{i}X_{i,p}^h x_i\to X_p^hy$. Take limits using isometry,
+the norm limit at $s=1$ in $\langle1\rangle4$ and nontriviality of $l$.
+
+\step{1}{6} Each $X_p$ is injective.
+\pf For $p=0$ this is $\langle1\rangle3$. For $p\ne0$, fix $\tau>0$.
+By \mref{strip-generator-calculus.powers} at $s=0$,
+$\ran{X_0^\tau}$ is dense in $\Hlim$. The bound in $\langle1\rangle5$
+implies $X_p^hy\to y$ as $h\downarrow0$ on this range. By the
+contraction bound of $\langle1\rangle2$, approximation on the range
+gives strong convergence $X_p^h\to\one$ on $\Hlim$, using
+$\norm{\one-X_p^h}\le2$ on the approximation error. A vector
+in the kernel of $X_p$ is annihilated by $X_p^h$ by $\langle1\rangle2$,
+so is zero by this strong limit.
+
+\step{1}{7} Let $A_p=\Gen{X_p}$. For every label $p$ and $\tau>0$,
+$\ran{X_0^\tau}$ is in the domain of $A_p$ and
+$\norm{A_py}\le c_{0,p}\norm{Py}$ there.
+\pf By $\langle1\rangle1$ and $\langle1\rangle6$ the generator is
+defined for every $p$. At each $y$ in the stated range,
+$\langle1\rangle5$ supplies the bound for every $h>0$ with the
+constant $c_{0,p}\norm{Py}$. The arbitrarily small $h$ hypothesis of
+\mref{strip-generator-calculus.domain_of_bounded} is therefore satisfied.
+It allows zero constants and gives $A_py=0$ in that case.
+
+\step{1}{8} The domain inclusion and bound of kernels hold for every $p$.
+\pf With $x$ in the domain of $P$, fix $\tau>0$ and choose $y_n\in
+\ran{X_0^\tau}$ with $\norm{P(y_n-x)}\to0$, using
+\mref{strip-generator-calculus.powers} at $s=1$. The same output at
+$s=0$ gives $\norm{y_n-x}\le\norm{P(y_n-x)}$, so $y_n\to x$.
+The range is a linear subspace, and by $\langle1\rangle7$,
+$\norm{A_py_n-A_py_m}\le c_{0,p}\norm{P(y_n-y_m)}$.
+Since $Py_n\to Px$, the $A_py_n$ are Cauchy and have a limit.
+Closedness of $A_p$ from \mref{strip-generator-calculus.basic}
+puts $x$ in its domain with $A_px=\lim_n A_py_n$.
+Taking the limit in $\norm{A_py_n}\le c_{0,p}\norm{Py_n}$
+proves the bound. This applies also at $p=0$ with its own constant.
+
+\step{1}{9} For every label $p$,
+$\Emb{i}\Ug{X_{i,p}}{t}\adj{\Emb{i}}\to\Ug{X_p}{t}$
+strongly, uniformly on compact time sets.
+\pf For each test vector $\xi$, use \mref{strip-transfer.unitary} with
+$y_i=\adj{\Emb{i}}\xi$ and $y=\xi$, and with the lattice injectivity of
+\dref{strip-system} and the limit injectivity of $\langle1\rangle6$.
+The convergence of the embedded test inputs is part of the stage
+embedding in \dref{strip-system}. Each nonempty compact time set is
+contained in a closed bounded interval, and for an empty set the bound
+is vacuous.
+
+\qedstep{1}
+\pf Kernels is $\langle1\rangle1$, $\langle1\rangle6$ and
+$\langle1\rangle8$. Strips is $\langle1\rangle1$ and
+$\langle1\rangle9$, and heat\_lifts is $\langle1\rangle4$.
+\end{proof}
