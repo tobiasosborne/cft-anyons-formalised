@@ -95,15 +95,31 @@ id = "local-mode-system"
 term = "local mode system"
 statement = '''Hypotheses (L) without observables and (V) of R1 (virasoro.md §1), bundled. A stage embedding $(\Hst{i},\Emb{i})$ along a filter $l$ with complete spaces and lifts $\lift{i}$ of a dense domain $\Dlim$ (\dref{domain-lifts}); ring sizes $N_i\ge1$ with $N_i\to\infty$ along $l$; constants $R\in\NN$, $C>0$; for each chirality $s\in\{1,-1\}$ self-adjoint densities $\ell^s_{i}\colon\Zmod{N_i}\to\BH{\Hst{i}}$ with $\norm{\ell^s_{i,j}}\le CN_i$ such that, for all large $i$, $2R<N_i$ and every pair $(\ell^s_i,\ell^{s'}_i)$ has commutator range at most $R$; real constants $a^s_i$; and linear maps $L^s_m\colon\Dlim\to\Dlim$ for $s\in\{1,-1\}$, $m\in\ZZ$, such that $\Emb{i}L^s_{i,m}\lift{i}\xi\to L^s_m\xi$ along $l$ for every $\xi\in\Dlim$, where $L^s_{i,m}$ is the lattice mode of $(\ell^s_i,s,a^s_i)$. One family of lifts serves all $s$ and $m$.'''
 lean = "CftAnyons.LocalModeSystem"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-embedding", "domain-lifts", "lattice-mode", "commutator-range", "ring-sites", "bounded-operators"]
+
+[[definition]]
+id = "local-mode-domain"
+term = "domain of a local mode system"
+statement = '''For a local mode system, $\Dlim\subset\Hlim$ is the dense subspace on which its lifts $\lift{i}$ are defined and on which all its limiting modes $L^s_m$ act.'''
+lean = "CftAnyons.LocalModeSystem.dom"
+lean_status = "project"
+uses = ["local-mode-system", "domain-lifts", "lift-domain"]
+
+[[definition]]
+id = "stage-mode"
+term = "stage mode of a local mode system"
+statement = '''For a local mode system, a stage $i$, a chirality $s\in\{1,-1\}$ and $m\in\ZZ$, $L^s_{i,m}\in\BH{\Hst{i}}$ is the lattice mode of $(\ell^s_i,s,a^s_i)$ at $m$.'''
+lean = "CftAnyons.LocalModeSystem.mode"
+lean_status = "project"
+uses = ["local-mode-system", "lattice-mode"]
 
 [[definition]]
 id = "smeared-bracket"
 term = "smeared bracket"
 statement = '''For a local mode system, a chirality $s$ and $g\in\Cont{\Circ}$, the smeared bracket of stage $i$ is $C^s_i(g)=\sum_{j,l\in\Zmod{N_i}}g(l/N_i)\,(\rou{N_i}^{s(j-l)}-1)^3\comm{\ell^s_{i,j}}{\ell^s_{i,l}}\in\BH{\Hst{i}}$, where $l/N_i$ is the point of $\Circ$ of the site $l$.'''
 lean = "CftAnyons.LocalModeSystem.smearedBracket"
-lean_status = "todo"
+lean_status = "project"
 uses = ["local-mode-system", "circle", "continuous-functions", "root-of-unity", "commutator"]
 
 [[definition]]
@@ -111,7 +127,7 @@ id = "coarsely-local"
 term = "coarsely local operator"
 statement = '''For a local mode system, $A\in\BH{\Hlim}$ is coarsely local if there are a closed set $I\subset\Circ$ with $I\ne\Circ$ and $A_i\in\BH{\Hst{i}}$ with $\sup_i\norm{A_i}<\infty$ such that $\Emb{i}A_i\adj{\Emb{i}}\to A$ and $\Emb{i}\adj{A_i}\adj{\Emb{i}}\to\adj{A}$ strongly along $l$, and such that for all large $i$, $A_i$ commutes with $\ell^s_{i,j}$ for both $s$ and every site $j$ for which no site $j'$ with $\cdist{j}{j'}\le R$ has $j'/N_i\in I$.'''
 lean = "CftAnyons.LocalModeSystem.CoarselyLocal"
-lean_status = "todo"
+lean_status = "project"
 uses = ["local-mode-system", "circle", "cyclic-distance", "adjoint"]
 
 [[definition]]
