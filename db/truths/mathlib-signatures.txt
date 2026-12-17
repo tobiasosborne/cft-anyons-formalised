@@ -39,6 +39,9 @@ Complex.isAlgClosed : IsAlgClosed ℂ
 @IsIntegrallyClosed.isIntegral_iff : ∀ {R : Type u_1} [inst : CommRing R] {K : Type u_2} [inst_1 : CommRing K]
   [inst_2 : Algebra R K] [ifr : IsFractionRing R K] [IsIntegrallyClosed R] {x : K},
   IsIntegral R x ↔ ∃ y, (algebraMap R K) y = x
+## IsSelfAdjoint.mem_spectrum_eq_re
+@IsSelfAdjoint.mem_spectrum_eq_re : ∀ {A : Type u_1} [inst : CStarAlgebra A] {a : A},
+  IsSelfAdjoint a → ∀ {z : ℂ}, z ∈ spectrum ℂ a → z = ↑z.re
 ## LinearMap.IsSymmetric.apply_eigenvectorBasis
 @LinearMap.IsSymmetric.apply_eigenvectorBasis : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {E : Type u_2}
   [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E]
@@ -118,6 +121,10 @@ NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : T
   [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
   (q : Polynomial R) (a : A),
   autoParam (p a) cfc_polynomial._auto_1 → cfc (fun x => Polynomial.eval x q) a = (Polynomial.aeval a) q
+## cfc_real_eq_complex
+@cfc_real_eq_complex : ∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : Ring A] [inst_2 : StarRing A]
+  [inst_3 : Algebra ℂ A] [inst_4 : ContinuousFunctionalCalculus ℂ A IsStarNormal] [T2Space A] {a : A} (f : ℝ → ℝ),
+  autoParam (IsSelfAdjoint a) cfc_real_eq_complex._auto_1 → cfc f a = cfc (fun x => ↑(f x.re)) a
 ## cfc_sub
 @cfc_sub : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R] [inst_1 : StarRing R]
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalRing R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]

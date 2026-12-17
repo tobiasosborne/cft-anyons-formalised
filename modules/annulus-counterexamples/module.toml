@@ -1,0 +1,92 @@
+id = "annulus-counterexamples"
+title = "A4: what weaker annulus tests miss"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["A4"]
+source_files = ["research/annulus-test.md", "research/reviews/annulus-test.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.AnnulusCounterexamples"
+prover = ""
+reviewer = ""
+notes = '''A4 items 1 to 3 (annulus-test.md §2) and the example under "Tail" of A3. The collar is cancelled as in the
+source: X = e^{-bD}V. Energies of eigenvectors are prescribed through e^{-tE} in `one_ratio`. The last
+sentence of item 3 (window weights under A3) is `window_weight`, for one eigenvector and one window
+(E', E] around its energy, which is what the source's open windows reduce to.'''
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "truth"
+name = "rpow"
+ref = "mathlib-cfc-rpow"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "module"
+name = "windows"
+ref = "annulus-propagation.windows"
+type = "‖(1−P_E) X e‖ ≤ ‖R e‖/(e^{−tδ} − e^{−tE}), ‖P_E' X e‖ ≤ ‖R e‖/(e^{−tE'} − e^{−tδ})"
+
+[[output]]
+name = "whitening"
+type = '''[FiniteDimensional ℂ K] (X : K →L[ℂ] H) (hM : IsUnit (X† ∘L X)) : (X ∘L (X† ∘L X) ^ (-(1/2) : ℝ))† ∘L (X ∘L (X† ∘L X) ^ (-(1/2) : ℝ)) = 1'''
+statement = '''Let $X\colon K\to H$ be a bounded map of complex Hilbert spaces, $K$ finite-dimensional, with $M_0=\adj{X}X$ invertible. Then $\tilde X=XM_0^{-1/2}$ has $\adj{\tilde X}\tilde X=\one$. So a normalisation that depends on the data passes every Gram test.'''
+lean = "CftAnyons.Annulus.adjoint_whitened_mul_whitened"
+
+[[output]]
+name = "one_ratio"
+type = '''(t b c lam u : ℝ) (ht : 0 < t) (hc : 0 < c) (hl : 0 < lam) (hu : 0 < u) (hu1 : u < 1) (h : lam * (1 + u) ≤ 1) :
+  ∃ (D : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2)) (v : EuclideanSpace ℂ (Fin 2)), 0 ≤ D ∧
+    let x := exp(-b D) v; let M j := ⟪x, exp(-j t D) x⟫_ℂ; M 0 = 2 * c^2 ∧ M 1 = lam * M 0 ∧ M 2 = lam^2 * (1 + u^2) * M 0'''
+statement = '''Let $t,c,\lambda>0$, $b\in\RR$ and $0<u<1$ with $\lambda(1+u)\le1$. There are $D\ge0$ on $\CC^2$ and $v\in\CC^2$ such that $x=\ee^{-bD}v$ and $M_j=\ip{x}{\ee^{-jtD}x}$ satisfy $M_0=2c^2$, $M_1=\lambda M_0$ and $M_2=\lambda^2(1+u^2)M_0$. So the first ratio is that of an eigenvector of energy $-\log\lambda/t$, and the second is not.'''
+lean = "CftAnyons.Annulus.exists_one_ratio"
+
+[[output]]
+name = "variance"
+type = '''(A : H →L[ℂ] H) (hA : IsSelfAdjoint A) (x : H) (hx : x ≠ 0) : let M j := (⟪x, (A^j) x⟫_ℂ).re; let μ := M 1 / M 0;
+  (M 2 - M 1 ^ 2 / M 0) / M 0 = ‖A x - (μ : ℂ) • x‖^2 / ‖x‖^2
+  and (A i, 0 ≤ A i ≤ 1, x i ≠ 0, M i 1 / M i 0 → 1) → ‖A i (x i) - x i‖ / ‖x i‖ → 0'''
+statement = '''Let $A$ be self-adjoint on a complex Hilbert space, $x\ne0$, $M_j=\ip{x}{A^jx}$ and $\mu=M_1/M_0$. Then $\frac1{M_0}\big(M_2-\frac{M_1^2}{M_0}\big)=\norm{Ax-\mu x}^2/\norm{x}^2$. At the upper endpoint the first ratio suffices: if $0\le A_i\le\one$, $x_i\ne0$ and $\ip{x_i}{A_ix_i}/\norm{x_i}^2\to1$ along a filter, then $\norm{A_ix_i-x_i}/\norm{x_i}\to0$.'''
+lean = "CftAnyons.Annulus.sewing_defect_eq_variance"
+
+[[output]]
+name = "weight_loss"
+type = '''(t b c Δ E : ℝ) (ht : 0 < t) (hc : 0 < c) (hΔ : 0 ≤ Δ) (hE : 0 ≤ E) (hne : E ≠ Δ) (θ : ℕ → ℝ) (hθ : Tendsto θ atTop (𝓝 (Real.pi / 2))) :
+  with D := diag (Δ, E) on EuclideanSpace ℂ (Fin 2), v N := c • (cos (θ N) • e₀ + (exp (-b (Δ - E)) * sin (θ N)) • e₁), x N := exp(-b D) (v N):
+  (∀ N, ‖x N‖^2 = c^2 * exp (-2 b Δ)) ∧ Tendsto (fun N ↦ ‖⟪e₀, x N⟫_ℂ‖) atTop (𝓝 0) ∧ Tendsto (fun N ↦ (⟪x N, exp(-t D) (x N)⟫_ℂ).re / ‖x N‖^2) atTop (𝓝 (exp (-t E)))'''
+statement = '''Let $t,c>0$, $b\in\RR$, $\Delta,E\ge0$ with $E\ne\Delta$, and $\vartheta_N\to\pi/2$. On $\CC^2$ with orthonormal basis $\psi_\Delta,\psi_E$ let $D\psi_\Delta=\Delta\psi_\Delta$, $D\psi_E=E\psi_E$, $v_N=c(\cos\vartheta_N\,\psi_\Delta+\ee^{-b(\Delta-E)}\sin\vartheta_N\,\psi_E)$ and $x_N=\ee^{-bD}v_N$. Then $\norm{x_N}^2=c^2\ee^{-2b\Delta}$ for every $N$, while $\ip{\psi_\Delta}{x_N}\to0$ and $\ip{x_N}{\ee^{-tD}x_N}/\norm{x_N}^2\to\ee^{-tE}$.'''
+lean = "CftAnyons.Annulus.tendsto_weight_loss"
+
+[[output]]
+name = "tail"
+type = '''(t Δ : ℝ) (ht : 0 < t) (hΔ : 0 ≤ Δ) : ∃ (D : ℕ → EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2)) (x : ℕ → EuclideanSpace ℂ (Fin 2)), (∀ N, 0 ≤ D N) ∧
+  ‖x N‖ → 1 ∧ ‖exp(-t D N) (x N) - exp(-t Δ) • x N‖ → 0 ∧ ‖D N (x N)‖ → ∞'''
+statement = '''Let $t>0$ and $\Delta\ge0$. There are $D_N\ge0$ on $\CC^2$ and $x_N\in\CC^2$ with $\norm{x_N}\to1$ and $\norm{\ee^{-tD_N}x_N-\ee^{-t\Delta}x_N}\to0$, but $\norm{D_Nx_N}\to\infty$. So the moment bound in annulus-propagation cannot be dropped.'''
+lean = "CftAnyons.Annulus.exists_unbounded_tail"
+
+[[output]]
+name = "window_weight"
+type = '''{l : Filter ι} [∀ i, FiniteDimensional ℂ (H i)] (t > 0) (D i ≥ 0) (X i : K →L[ℂ] H i) (Δ ≥ 0 on K) (e : K) (δ : ℝ) (he : Δ e = (δ : ℂ) • e) (hR : ‖exp(-t D i) X i - X i exp(-t Δ)‖ → 0)
+  (E' E : ℝ) (h1 : E' < δ) (h2 : δ < E) : Tendsto (fun i ↦ ‖X i e - ((spectralSubspaceLE (D i) E).starProjection - (spectralSubspaceLE (D i) E').starProjection) (X i e)‖) l (𝓝 0)'''
+statement = '''Let $D_i\ge0$ on finite-dimensional Hilbert spaces $H_i$, $\Delta\ge0$ on the finite-dimensional $K$, $X_i\colon K\to H_i$ and $t>0$ with $\norm{\ee^{-tD_i}X_i-X_i\ee^{-t\Delta}}\to0$ along a filter. If $\Delta e=\delta e$ and $E'<\delta<E$, then the component of $X_ie$ outside the energies in $(E',E]$ tends to $0$, that is $\norm{X_ie-(\projon{\specle{D_i}{E}}-\projon{\specle{D_i}{E'}})X_ie}\to0$.'''
+lean = "CftAnyons.Annulus.tendsto_window_weight"

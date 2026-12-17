@@ -1,0 +1,70 @@
+id = "bounded-rank-projections-vanish"
+title = "D1: projections of bounded rank in the stages of a diffuse algebra tend strongly to zero"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["D1"]
+source_files = ["research/concentration.md", "research/reviews/concentration.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.BoundedRankProjections"
+prover = ""
+reviewer = ""
+notes = '''Theorem A of concentration.md §2 with "the state statement". r-bounded is rank-bounded-projection. "No minimal
+projection" is used in the form of minimal-projection. Two adaptations avoid tools that Mathlib lacks. The
+weak limit x of the p_n is taken along an ultrafilter as the operator of the limiting sesquilinear form,
+instead of by compactness of the unit ball. The spectral projection 1_{[δ,1]}(x) is replaced by the projection
+onto the closure of the range of (x − δ)_+, which commutes with the commutant and on whose range x² ≥ δ².
+That a nonzero projection of M dominates N orthogonal nonzero ones needs care: not minimal gives a
+self-adjoint non-scalar element of the corner, and then a proper subprojection by the same device.
+Normal states are the sums Σ_j ⟨ζ_j, · ζ_j⟩ with Σ‖ζ_j‖² < ∞. The remark on GNS images is not included.'''
+
+[[input]]
+kind = "definition"
+ref = "minimal-projection"
+
+[[input]]
+kind = "definition"
+ref = "rank-bounded-projection"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[input]]
+kind = "module"
+name = "column"
+ref = "kaplansky-density.column"
+type = "e_i = e_i* in A″, Σe_i² ≤ 1 ⇒ approximants b_i in A with Σ b_i*b_i ≤ 1"
+
+[[output]]
+name = "finite_stage"
+type = '''(B : StarSubalgebra ℂ (H →L[ℂ] H)) (r : ℕ) (p : H →L[ℂ] H) (hp : HasRankLE B r p) {k : ℕ} (a : Fin k → (H →L[ℂ] H)) (ha : ∀ i, a i ∈ B) (h1 : ∑ i, star (a i) * a i ≤ 1) : ∑ i, ‖a i * p‖ ^ 2 ≤ r'''
+statement = '''Let $B\subset\BH{H}$ be a unital $*$-subalgebra, $p$ a projection of rank at most $r$ in $B$ (\dref{rank-bounded-projection}) and $a_1,\dots,a_k\in B$ with $\sum_i\adj{a_i}a_i\le\one$. Then $\sum_i\norm{a_ip}^2\le r$.'''
+lean = "CftAnyons.HasRankLE.sum_norm_mul_sq_le"
+
+[[output]]
+name = "strong"
+type = '''(B : ℕ → StarSubalgebra ℂ (H →L[ℂ] H)) (hB : Monotone B) (hcl : ∀ n, IsClosed (B n : Set (H →L[ℂ] H))) (M : VonNeumannAlgebra H) (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer (⋃ n, (B n : Set (H →L[ℂ] H)))))
+  (hdiff : ∀ e, ¬ IsMinimalProjection M.toStarSubalgebra e) (r : ℕ) (p : ℕ → (H →L[ℂ] H)) (hp : ∀ n, HasRankLE (B n) r (p n)) (ξ : H) : Tendsto (fun n ↦ p n ξ) atTop (𝓝 0)'''
+statement = '''Let $B_1\subset B_2\subset\cdots\subset\BH{H}$ be norm-closed unital $*$-subalgebras on a complex Hilbert space, and suppose that the double commutant $M$ of $\bigcup_nB_n$ has no minimal projection (\dref{minimal-projection}). Let $r\in\NN$ and let $p_n\in B_n$ be projections of rank at most $r$ in $B_n$. Then $p_n\xi\to0$ for every $\xi\in H$.'''
+lean = "CftAnyons.tendsto_zero_of_hasRankLE"
+
+[[output]]
+name = "states"
+type = '''(same B, M, r) (ζ : ℕ → H) (hζ : Summable fun j ↦ ‖ζ j‖ ^ 2) : ∀ ε > 0, ∃ n₀, ∀ n ≥ n₀, ∀ p, HasRankLE (B n) r p → ∑' j, (⟪ζ j, p (ζ j)⟫_ℂ).re < ε'''
+statement = '''Under the same hypotheses on $B_n$ and $M$, let $r\in\NN$ and $\zeta_j\in H$ with $\sum_j\norm{\zeta_j}^2<\infty$. Then $\sup\sum_j\ip{\zeta_j}{p\zeta_j}\to0$ as $n\to\infty$, the supremum over all projections $p$ of rank at most $r$ in $B_n$. So the weight that a fixed normal state of $M$ gives to projections of bounded rank tends to zero, uniformly over them.'''
+lean = "CftAnyons.eventually_weight_lt_of_hasRankLE"
