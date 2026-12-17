@@ -38,7 +38,7 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 | Opus | free, held until Claude is clearly under pace | fusion: Lean of support-iteration. carrier: proofs of clock-gap-spin, sparse-code, bottom-energies. modes: Lean of ratio-bank-phase, once ratio-bank-unitary is done. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
 | Sol | limits: Lean of R3 and A3 | carrier: proofs of two-stage-heat, reducing-sector, principal-root, offset-code. modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | advisor: the first audit of the whole library (`briefs/audit.md`) | modes: Lean of ratio-bank-unitary as a trial prover, ready since 0870375, starts when the audit is done. Lean checks the proof, so the risk is low |
+| Muse | modes: Lean of ratio-bank-unitary, as a trial prover. Lean checks the proof, so the risk is low | decided after the trial |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
@@ -89,6 +89,11 @@ H2 (half-E8 rules, no braiding), K10 (least generating site) at the level of fus
 Lean design of unitary fusion categories in `lean/CftAnyons/Defs/`, which the advisor approves before
 anything depends on it. Once it is approved, A1, A2, W10, W18 and L7 §§1 to 3 come before K1, K10 and K12,
 because the main line needs them.
+
+From the first audit (`audits/2026-12-17.md`), before the main line uses A1 and A2 for concrete objects:
+two standard pairings of the same objects give the same trace form; an endomorphism of a simple object of the
+unitary centre is a scalar. Before more K rows: Frobenius–Perron dimensions exist for every fusion ring; the
+fusion ring of a fusion category.
 
 ## Later
 
