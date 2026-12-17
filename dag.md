@@ -14,7 +14,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [fock-minors](modules/fock-minors/module.toml) | Second quantisation over a commutative ring: its matrix is the minors, Cauchy–Binet and ordered block sums | W10 | none | none | accepted |
 | [exterior-inner](modules/exterior-inner/module.toml) | The inner product on exterior powers of a complex inner product space | W10 | none | none | accepted |
 | [fock-functor](modules/fock-functor/module.toml) | Second quantisation is a dagger functor that preserves isometries, unitaries and contractions | W10 | exterior-inner, fock-minors | mathlib-selfadjoint-eigenbasis | accepted |
-| [band-transfer](modules/band-transfer/module.toml) | An isometry that matches gapped bands of equal rank carries the filled band to the filled band | W11 | exterior-inner, fock-functor, fock-minors | none | open |
+| [band-transfer](modules/band-transfer/module.toml) | An isometry that matches gapped bands of equal rank carries the filled band to the filled band | W11 | exterior-inner, fock-functor, fock-minors | mathlib-selfadjoint-eigenbasis | open |
 | [banded-factorisation](modules/banded-factorisation/module.toml) | A banded unitary on a finite line is two layers of local unitary blocks | W9 | anchored-completion | none | accepted (Lamport review waived) |
 | [bank-layout](modules/bank-layout/module.toml) | The merged cell layout is a bijection with bounded offsets and adjacent filled pairs | W42, W43 | none | none | open |
 | [binomial-filter](modules/binomial-filter/module.toml) | The shortest filter with a zero of order m at -1 is binomial | R17, R18 | none | none | open |
