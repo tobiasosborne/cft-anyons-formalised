@@ -1,0 +1,87 @@
+\modulehead{lie-product}{The Lie product formula for finitely many terms}
+\begin{statement}
+\texttt{tendsto}. Let \(A\) be a complete normed unital algebra over
+\(\CC\), with exponential \(\ee^X=\sum_{n\ge0}X^n/n!\) as in
+\dref{operator-exponential}. Let \(p\in\NN\) and \(X_1,\dots,X_p\in A\).
+As \(q\in\NN\) tends to infinity through \(q\ge1\),
+\[
+  \bigl(\ee^{X_1/q}\cdots\ee^{X_p/q}\bigr)^q
+  \longrightarrow \ee^{\sum_{r=1}^p X_r}.
+\]
+The product is in list order. The empty product is \(\one\) and the
+empty sum is \(0\).
+\end{statement}
+\begin{proof}
+\step{1}{1} For any finite ordered family \(Y_1,\ldots,Y_d\) in \(A\)
+and real \(h\ge0\), let \(C=\sum_{r=1}^d\norm{Y_r}\). The product
+\(\prod_{r=1}^d\ee^{hY_r}\) is the sum over degrees \(n\ge0\) of
+\[
+  \sum_{\substack{n_1,\ldots,n_d\in\NN\\n_1+\cdots+n_d=n}}
+  \frac{h^n}{n_1!\cdots n_d!}\,Y_1^{n_1}\cdots Y_d^{n_d}.
+\]
+The degrees \(0\) and \(1\) give \(\one\) and \(h\sum_rY_r\),
+respectively. For \(n\ge1\) the sum of the norms in degree \(n\) is at
+most \((hC)^n/n!\).
+\pf Expand by the series of \dref{operator-exponential}. For positive
+total degree, omit all factors \(Y_r^0=\one\) before taking norms and
+use submultiplicativity on the remaining factors. The multinomial
+theorem for the nonnegative reals \(\norm{Y_r}\) then gives the
+bound. The degree zero term has finite norm \(\norm{\one}\), so
+summing the bounds proves absolute summability over all tuples.
+Rectangular partial sums are products of the truncated series by
+distributivity and converge to the product by continuity of
+multiplication. In a complete normed space, absolute summability
+permits regrouping by total degree. Reading the terms with total
+degree zero and one gives the stated values. For \(d=0\) the empty
+tuple contributes just \(\one\).
+
+\step{1}{2} For any \(Y\in A\), real \(h\ge0\) and integer \(d\ge1\),
+\((\ee^{hY})^d=\ee^{dhY}\).
+\pf Use \(\langle1\rangle1\) on \(d\) copies of \(Y\). Each ordered
+product of total degree \(n\) is \(Y^n\). The multinomial theorem
+with \(d\) entries all equal to \(1\) gives the coefficient
+\(h^n d^n/n!\), including degree zero. The resulting series is
+\dref{operator-exponential} at \(dhY\).
+
+\par Let \(S=\sum_rX_r\), \(C=\sum_r\norm{X_r}\) and
+\(K=\max(1,\norm{\one})\). For each \(q\ge1\), let
+\(a_q=\prod_r\ee^{X_r/q}\) and \(b_q=\ee^{S/q}\).
+
+\step{1}{3} For each \(q\ge1\) and each \(u\in\{a_q,b_q\}\),
+\[
+ \norm{u-\one}\le\ee^{C/q}-1,\qquad
+ \norm{u-\one-S/q}\le\frac{C^2\ee^C}{2q^2}.
+\]
+\pf Use \(\langle1\rangle1\) with the given family or the singleton
+\(S\), using \(\norm S\le C\) for the singleton. The degrees \(n\ge1\)
+give the first bound. In the degrees \(n\ge2\), use
+\(n!\ge2(n-2)!\) to bound the sum by
+\((C/q)^2\ee^{C/q}/2\), and use \(C/q\le C\).
+
+\step{1}{4} For each \(q\ge1\), \(u\in\{a_q,b_q\}\), and \(n\in\NN\),
+\(\norm{u^n}\le K\ee^{nC/q}\).
+\pf Let \(y=u-\one\). The binomial theorem applies to the commuting
+elements \(\one\) and \(y\). Bound the degree zero term by \(K\)
+and each positive power \(y^j\) by \((\norm y)^j\). This gives
+\(\norm{u^n}\le K(1+\norm y)^n\) since \(K\ge1\). Apply
+\(\langle1\rangle3\).
+
+\step{1}{5} For \(q\ge1\),
+\[
+  \norm{a_q^q-b_q^q}\le K^2 C^2\ee^{2C}/q.
+\]
+\pf In the ordered sum
+\[
+  a_q^q-b_q^q=\sum_{j=0}^{q-1}a_q^{q-1-j}(a_q-b_q)b_q^j
+\]
+the expanded terms telescope, by associativity. The triangle
+inequality and \(\langle1\rangle3\) give
+\(\norm{a_q-b_q}\le C^2\ee^C/q^2\). By \(\langle1\rangle4\) the
+product of the two outer norms in each summand is at most
+\(K^2\ee^{(q-1)C/q}\le K^2\ee^C\). Sum the \(q\) bounds.
+
+\qedstep{1}
+\pf By \(\langle1\rangle2\), \(b_q^q=\ee^S\). The bound of
+\(\langle1\rangle5\) tends to zero, proving \texttt{tendsto}.
+The term at \(q=0\) does not affect the limit.
+\end{proof}

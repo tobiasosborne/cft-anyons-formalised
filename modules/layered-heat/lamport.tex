@@ -1,0 +1,105 @@
+\modulehead{layered-heat}{Layers of disjoint arcs and the local factorisation of the heat}
+\begin{statement}
+\texttt{layers}. Let \(k\ge1\) and \(M>2k\) be natural numbers.
+There is a map \(c\colon\Zmod{M}\to\{1,\ldots,2k-1\}\) such
+that if \(i\ne j\) and \(c(i)=c(j)\), their \(k\)-cell arcs
+of \dref{cyclic-arc} are disjoint.
+\par\texttt{factorisation}. Let \(A\) be a complete normed unital
+algebra over \(\CC\), let \(M\ge1\) and \(k,p\in\NN\), and let
+\(c\colon\Zmod{M}\to\{1,\ldots,p\}\) have the stated disjointness
+property. Let \(X_j\in A\) for \(j\in\Zmod{M}\), with \(X_i\)
+and \(X_j\) commuting whenever their \(k\)-cell arcs are
+disjoint. For each \(r\in\{1,\ldots,p\}\), let \(L_r\) be any
+list with no repeated sites and with \(j\in L_r\) exactly when
+\(c(j)=r\). Then as \(q\in\NN\) tends to infinity,
+\[
+  \left(\prod_{r=1}^p\prod_{j\in L_r}\ee^{X_j/q}\right)^q
+       \longrightarrow \ee^{\sum_{j\in\Zmod{M}}X_j},
+\]
+where the inner product follows the list order.
+\end{statement}
+\begin{proof}
+\step{1}{1} If \(k\ge1\) and \(M>2k\), for each \(i\in\Zmod{M}\)
+at most \(2k-2\) distinct sites \(j\ne i\) have arcs meeting
+the arc from \(i\).
+\pf By \dref{cyclic-arc}, if the two arcs meet then \(i+a=j+b\)
+in \(\Zmod{M}\) for integers \(0\le a,b<k\). Hence \(j=i+d\)
+for \(d=a-b\in\{1-k,\ldots,k-1\}\), with \(d\ne0\) since
+\(i\ne j\). There are \(2k-2\) nonzero integers in this range.
+The hypothesis \(M>2k\) ensures that these offsets are distinct
+modulo \(M\) and different from zero modulo \(M\): the absolute
+difference of any two offsets in the range, including zero, is
+at most \(2k-2<M\). This gives the bound, including zero neighbours
+for \(k=1\).
+
+\step{1}{2} Under the hypotheses of \texttt{layers}, a colouring
+with the required disjointness exists.
+\pf Enumerate the finite set of sites by their representatives
+\(0,\ldots,M-1\). Induct on the length of the initial segment to
+colour. Length zero has the empty colouring. Given a valid
+colouring of the first \(n<M\) sites, forbid at the next site
+the colours of the previously coloured sites whose arcs meet its
+arc. There are at most \(2k-2\) such sites by \(\langle1\rangle1\),
+so the image of this set under the partial colouring contains at
+most \(2k-2\) colours. At least one of the \(2k-1\) colours is
+available. Giving the next site this colour preserves the
+condition for every old pair and for each pair involving the
+new site. The induction reaches \(M\), giving the map in
+\texttt{layers}.
+
+\step{1}{3} In any complete normed unital complex algebra, if
+\(Y\) and \(Z\) commute then \(\ee^Y\ee^Z=\ee^{Y+Z}\).
+\pf The two series of \dref{operator-exponential} are absolutely
+summable: positive powers use submultiplicativity and degree zero
+has finite norm. The series of products indexed by \(a,b\in\NN\)
+is absolutely summable because the sum of its term norms is
+bounded by the product of those two sums of norms.
+Rectangular partial sums converge to the product by continuity of
+multiplication. Regrouping an absolutely summable family in the
+complete algebra by total degree \(n=a+b\) thus gives the product
+as the sum over \(n\ge0\) of the terms
+\[
+  \sum_{a=0}^n\frac{Y^a Z^{n-a}}{a!(n-a)!}
+  =\frac{(Y+Z)^n}{n!}.
+\]
+The equality uses the binomial theorem for the commuting pair
+\(Y,Z\). Summing gives \(\ee^{Y+Z}\).
+
+\step{1}{4} Under the hypotheses of \texttt{factorisation}, for
+each \(r\) let \(S_r=\sum_{j\in L_r}X_j\). For all \(q\ge1\),
+\[
+  \prod_{j\in L_r}\ee^{X_j/q}=\ee^{S_r/q}.
+\]
+\pf The different sites in the list have one colour, hence have
+disjoint arcs and commuting terms by the two commutation and
+disjointness hypotheses. Induct on the list, retaining the
+pairwise commutation property on each tail. For the empty list,
+the product is \(\one=\ee^0\) by \dref{operator-exponential}.
+For a first site \(j\) and the tail, the induction hypothesis
+replaces the tail product by the exponential of its sum divided
+by \(q\). The element \(X_j/q\) commutes with the tail sum divided
+by \(q\) by distributivity and complex bilinearity. Now
+\(\langle1\rangle3\) combines the two exponentials. This gives
+the stated equality for each allowed order.
+
+\step{1}{5} Under the hypotheses of \texttt{factorisation},
+\(\sum_r S_r=\sum_{j\in\Zmod{M}} X_j\).
+\pf Each \(j\) appears in the list with \(r=c(j)\) and in no
+other list by the membership hypothesis. The absence of repeated
+sites makes the occurrence unique within that list. Therefore
+the positions in all the lists together biject the sites, and
+reindexing the finite sum gives the equality. Empty lists supply
+no positions.
+
+\step{1}{6} The output \texttt{factorisation} holds.
+\pf By \(\langle1\rangle4\), the products before taking the
+\(q\)-th power agree for every \(q\ge1\) with the ordered product
+of exponentials for the family \(S_1,\ldots,S_p\).
+Apply \mref{lie-product.tendsto} to this family in \(A\).
+Eventual equality preserves the limit, and \(\langle1\rangle5\)
+identifies its exponent with the sum over all sites.
+
+\qedstep{1}
+\pf Steps \(\langle1\rangle2\) and \(\langle1\rangle6\) give the
+two outputs.
+\end{proof}

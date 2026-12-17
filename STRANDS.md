@@ -34,8 +34,10 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | free, held until the Claude quota reading is fresh | modes: Lean review of fock-dgamma and band-transfer, then Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of A2, then its Lean. limits: proofs of E1 |
-| Sol | modes: Lean of fock-dgamma and band-transfer | fusion: Lean review of A1, `t3/implement-fusion-lean-proofs`. carrier: Lean of low-band-heat, clock-words, coherent-mark-gap. fusion: proofs of A2. limits: Lean of the last four R1 modules. fusion: Lean review of `t3/formalize-fusion-fpdim-results`. limits: review of R18 and A4. modes: proof of ratio-bank-phase |
+| Opus | free, held until the Claude quota reading is fresh | modes: Lean review of `t3/formalize-fock-dgamma-band-transfer`. carrier: Lean review of `t3/implement-low-band-heat`, `t3/formalize-clock-words-lean` and `t3/coherent-mark-gap-proofs` in one task. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of ring-locality, lattice-annulus and annulus-heat, then the Lean of A2, then Lean of support-iteration. limits: Lean review of `t3/formalize-four-lean-modules`, then the review of E1. modes: review of ratio-bank-phase |
+| Sol | limits: proofs of strip-generator-calculus, strip-transfer, strip-limits (E1) | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). carrier: Lean of hardcore-ring-bound and hardcore-hopping, first once fock-dgamma is merged. limits: Lean of R3 and A3 |
+| Neon | free | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
+| Muse | modes: Lean review of `t3/formalize-fock-dgamma-band-transfer`, a trial | depends on the trial |
 
 ## carrier: finite selectors, clocks and spectral comparison
 

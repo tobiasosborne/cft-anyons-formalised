@@ -5,7 +5,7 @@ id = "tensor-power"
 term = "tensor power of an object"
 statement = '''$Y^{\otimes0}$ is the unit object and $Y^{\otimes(n+1)}=Y\otimes Y^{\otimes n}$.'''
 lean = "CategoryTheory.tensorPow"
-lean_status = "todo"
+lean_status = "project"
 uses = ["naturals"]
 lean_form = '''def tensorPow (Y : C) : ℕ → C
   | 0 => 𝟙_ C
@@ -18,7 +18,7 @@ statement = '''For $m+n=M$ the isomorphism $r_{m,n}\colon Y^{\otimes m}\otimes Y
 recursion on $m$: $r_{0,n}$ is the left unitor, and $r_{m+1,n}=(\one_Y\otimes r_{m,n})\,\alpha$ with the associator
 $\alpha\colon(Y\otimes Y^{\otimes m})\otimes Y^{\otimes n}\to Y\otimes(Y^{\otimes m}\otimes Y^{\otimes n})$. It is unitary in a dagger monoidal category. Informal proofs suppress it.'''
 lean = "CategoryTheory.tensorPowIso"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-power", "dagger-monoidal", "one"]
 lean_form = "def tensorPowIso (Y : C) {m n M : ℕ} (h : m + n = M) : tensorPow Y m ⊗ tensorPow Y n ≅ tensorPow Y M"
 
@@ -40,7 +40,7 @@ $\itw{z}=(\adj{R_a}\,e_{a'}\otimes\one_a)(\one_a\otimes R_a)\colon a\to a$. In t
 ribbon twist $\theta_z$ of the centre by a cited result (Ng and Schauenburg, Lemma 2.7). Here it is the definition, and that
 identification is not claimed.'''
 lean = "CategoryTheory.Center.inverseTwist"
-lean_status = "todo"
+lean_status = "project"
 uses = ["unitary-centre", "adjoint", "one"]
 lean_form = '''def inverseTwist (z : Center C) (a' : C) [ExactPairing z.1 a'] : z.1 ⟶ z.1 :=
   𝟙 z.1 ⊗≫ z.1 ◁ (ε_ z.1 a')† ⊗≫ ((z.2.β a').hom ≫ ε_ z.1 a') ▷ z.1 ⊗≫ 𝟙 z.1'''
@@ -51,7 +51,7 @@ term = "bend map as an isomorphism"
 statement = '''The bend map $L_X\colon\Hom{a}{X\otimes V}\to\Hom{a}{V\otimes X}$ as a linear isomorphism. It is invertible by the
 conjugate equations and the invertibility of $e_{X'}$.'''
 lean = "CategoryTheory.Center.bendEquiv"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bend-map", "hom-space"]
 lean_form = '''noncomputable def bendEquiv (z : Center C) (X X' V : C) [ExactPairing X X'] :
     (z.1 ⟶ X ⊗ V) ≃ₗ[ℂ] (z.1 ⟶ V ⊗ X)  -- its underlying map is bend ℂ z X X' V'''
@@ -63,7 +63,7 @@ statement = '''For $z=(a,e)$ in the centre, a site $Y$ with a pairing and $M\ge1
 $L_Y\colon\Hom{a}{Y\otimes Y^{\otimes(M-1)}}\to\Hom{a}{Y^{\otimes(M-1)}\otimes Y}$ is the bend map and both sides are $\Kz{z}{M}$ after
 regrouping. For $M=0$ it is the identity.'''
 lean = "CategoryTheory.Center.ringRotation"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bend-equivalence", "tensor-power-iso", "ring-space"]
 lean_form = '''noncomputable def ringRotation (z : Center C) (Y Y' : C) [ExactPairing Y Y'] :
     (M : ℕ) → (z.1 ⟶ tensorPow Y M) ≃ₗ[ℂ] (z.1 ⟶ tensorPow Y M)'''
