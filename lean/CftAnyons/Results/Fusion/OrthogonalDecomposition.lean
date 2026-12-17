@@ -28,7 +28,7 @@ unitary one, and the two inclusions of a biproduct, one after the other, into or
   simple objects.
 -/
 
-public section
+@[expose] public section
 
 universe v u
 
@@ -40,7 +40,8 @@ open scoped DaggerCategory
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-/-- Polar decomposition: a monomorphism becomes an isometry after an automorphism of its source. -/
+/-- A morphism that cancels source endomorphisms against zero becomes an isometry after
+precomposition with an automorphism of its source. -/
 private theorem exists_iso_comp_isometry {X Y : C} (f : X ⟶ Y)
     (hf : ∀ x : X ⟶ X, x ≫ f = 0 → x = 0) :
     ∃ h : X ≅ X, (h.hom ≫ f) ≫ (h.hom ≫ f)† = 𝟙 X := by

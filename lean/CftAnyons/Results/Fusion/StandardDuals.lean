@@ -15,9 +15,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 Module `standard-duals-exist`. For a simple object the two traces of the identity are positive, and
 a positive rescaling of a given pairing makes them equal. For an orthogonal direct sum
 `u i : S i ⟶ X` of simple objects take an orthogonal direct sum `v i : S' i ⟶ X'` of their duals and
-the sums of the evaluations and of the coevaluations. Each `(v i)†` is the transpose of `u i` for
-the resulting pairing, which gives the triangle identities and the equality of the two traces with
-single sums only.
+sum the evaluations and coevaluations. Orthogonality eliminates the off-diagonal terms in the
+triangle identities and in both traces.
 
 ## Main results
 
@@ -26,7 +25,7 @@ single sums only.
 * `CategoryTheory.hasStandardDuals`: every object has a standard pairing.
 -/
 
-public section
+@[expose] public section
 
 universe v u
 
@@ -202,7 +201,7 @@ private theorem isStandard_sumPairing [∀ i, IsStandard (S i) (S' i)]
     (hv : ∀ i, v i ≫ (v i)† = 𝟙 (S' i)) (hv' : ∀ i j, i ≠ j → v i ≫ (v j)† = 0)
     (hv₁ : ∑ i, (v i)† ≫ v i = 𝟙 Y) :
     @IsStandard C _ _ _ X Y (sumPairing hu hu' hu₁ hv hv' hv₁) := by
-  refine @IsStandard.mk _ _ _ _ _ _ (_) fun f ↦ ?_
+  refine @IsStandard.mk C _ _ _ X Y (sumPairing hu hu' hu₁ hv hv' hv₁) fun f ↦ ?_
   change (sumEvaluation u v)† ≫ Y ◁ f ≫ sumEvaluation u v =
     sumCoevaluation u v ≫ f ▷ Y ≫ (sumCoevaluation u v)†
   calc
@@ -233,10 +232,14 @@ theorem hasStandardDuals : ExactPairing.HasStandardDuals C := by
   obtain ⟨n, S, u, hS, hu, hu', hu₁⟩ := exists_orthogonal_decomposition X
   have hdual (i : Fin n) :
       ∃ (S' : C) (_ : ExactPairing (S i) S'), ExactPairing.IsStandard (S i) S' := by
+    let : Simple (S i) := hS i
     obtain ⟨⟨S', _⟩⟩ := IsFusionCategory.nonempty_hasRightDual (S i)
     exact ⟨S', ExactPairing.exists_isStandard_of_simple (S i) S'⟩
   choose S' p hp using hdual
+  let : ∀ i, ExactPairing (S i) (S' i) := p
+  let : ∀ i, @ExactPairing.IsStandard C _ _ _ (S i) (S' i) (p i) := hp
   obtain ⟨Y, v, hv, hv', hv₁⟩ := exists_orthogonal_biproduct n S'
-  exact ⟨Y, _, ExactPairing.isStandard_sumPairing hu hu' hu₁ hv hv' hv₁⟩
+  exact ⟨Y, ExactPairing.sumPairing hu hu' hu₁ hv hv' hv₁,
+    ExactPairing.isStandard_sumPairing hu hu' hu₁ hv hv' hv₁⟩
 
 end CategoryTheory

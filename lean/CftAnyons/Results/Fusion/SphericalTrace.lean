@@ -115,6 +115,7 @@ section Cyclic
 variable {X Y : C} (X' Y' : C) [ExactPairing X X'] [ExactPairing Y Y']
 
 omit [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
+/-- Transposition is additive in the morphism, so it preserves subtraction. -/
 theorem transpose_sub [MonoidalPreadditive C] (f g : X ⟶ Y) :
     transpose X' Y' (f - g) = transpose X' Y' f - transpose X' Y' g := by
   refine whiskerRight_comp_evaluation_injective (X := X) ?_
