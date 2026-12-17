@@ -34,10 +34,10 @@ Finished Lean branches get their review first, because nothing can build on them
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | fusion: Lean of lie-product, cyclic-hamiltonian and layered-heat | fusion: Lean of ring-locality, lattice-annulus and annulus-heat, then of support-iteration. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. limits: review of strip-generator-calculus, strip-transfer and strip-limits (E1). |
-| Sol | modes: Lean of fourier-injection | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3 |
-| Neon | modes: review of ratio-bank-phase | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | carrier: Lean review of `t3/implement-low-band-heat`, `t3/formalize-clock-words-lean`, `t3/coherent-mark-gap-proofs` | limits: Lean review of `t3/formalize-four-lean-modules`. carrier: Lean review of `t3/hardcore-ring-bound-hopping`. Same conditions as for Neon |
+| Opus | fusion: Lean of ring-locality, lattice-annulus and annulus-heat | fusion: Lean of support-iteration. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs, then ratio-bank-phase. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | modes: Lean of fourier-injection | fusion: Lean review of `t3/lean-product-heat-proofs`. modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of R3 and A3, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
+| Muse | limits: Lean review of `t3/formalize-four-lean-modules` | carrier: Lean review of `t3/hardcore-ring-bound-hopping`. Same conditions as for Neon |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
