@@ -35,8 +35,8 @@ Finished Lean branches get their review first, because nothing can build on them
 | | Running | Next, in order |
 |---|---|---|
 | Opus | free, held until the Claude quota reading is fresh | modes: Lean review of `t3/formalize-fock-dgamma-band-transfer`. carrier: Lean review of `t3/implement-low-band-heat`. modes: Lean of ratio-bank-unitary, ratio-bank-routing and wedge-pairs. fusion: review of ring-locality, lattice-annulus and annulus-heat, then the Lean of A2, then Lean of support-iteration. limits: proofs of E1 |
-| Sol | carrier: Lean of clock-words | carrier: Lean of coherent-mark-gap. limits: Lean of the last four R1 modules. limits: review of R18 and A4. modes: proof of ratio-bank-phase |
-| Neon | fusion: review of lie-product, cyclic-hamiltonian, layered-heat | depends on how useful that review is |
+| Sol | carrier: Lean of clock-words | carrier: Lean of coherent-mark-gap. limits: Lean of the last four R1 modules. modes: proof of ratio-bank-phase |
+| Neon | limits: review of R18 and A4 | reviews of elementary analysis and combinatorics, never of the category modules |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
