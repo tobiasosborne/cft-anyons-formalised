@@ -134,16 +134,17 @@ $S_{M_1+a,N_1+i}=(S_2)_{a,i}$, and the entries with one index in each block are 
 \pf By $\langle2\rangle2$, for the splitting $\upto{p}=\{r<m\}\sqcup\{r\ge m\}$, used for rows and
 columns alike, $X$ is block diagonal with diagonal blocks $((S_1)_{t^1_r,j^1_s})_{r,s\in\upto{m}}$ and
 $((S_2)_{t^2_r,j^2_s})_{r,s\in\upto{p-m}}$, whose determinants are $\minor{(S_1)}{T_1}{J_1}$ and
-$\minor{(S_2)}{T_2}{J_2}$ \dref{minor}. The determinant of a block-diagonal matrix is the product of the
-determinants of its diagonal blocks. No sign arises, because the same bijection
-$\upto{m}\sqcup\upto{p-m}\to\upto{p}$ reorders rows and columns. (Lean: \texttt{finSumFinEquiv},
+$\minor{(S_2)}{T_2}{J_2}$ \dref{minor}. In the Leibniz formula of $\langle1\rangle7$ the
+term of $\sigma$ is $0$ unless $\sigma$ maps $\{r<m\}$ to itself, and then also $\{r\ge m\}$. Such $\sigma$ are the
+pairs $(\sigma_1,\sigma_2)$ of permutations of the two parts, with
+$\epsilon(\sigma)=\epsilon(\sigma_1)\epsilon(\sigma_2)$. So the sum is the product of the Leibniz sums of the two blocks. (Lean: \texttt{finSumFinEquiv},
 \texttt{Matrix.det\_reindex\_self}, \texttt{Matrix.det\_fromBlocks\_zero}$_{21}$.)
 \step{2}{4} If $m\ne n$ then $\det X=0$.
 \pf If $m>n$, apply $\langle1\rangle7$ with $A=\{r<m\}$ and $C=\{s<n\}$: by $\langle2\rangle2$ the entries
 with $r<m$, $s\ge n$ are zero. If $m<n$, apply it with $A=\{r\ge m\}$ and $C=\{s\ge n\}$, of sizes
 $p-m>p-n$: the entries with $r\ge m$, $s<n$ are zero by $\langle2\rangle2$.
 \qedstep{2} \pf $\det X=\minor{S}{T}{J}$ by \dref{minor}. If $\card{T_1}=\card{J_1}$ use
-$\langle2\rangle3$, otherwise $\langle2\rangle4$. For $p=0$ all index sets are empty and both sides are $1$.
+$\langle2\rangle3$, otherwise $\langle2\rangle4$. For $p=0$ the subsets $T$, $J$ and their parts are empty and both sides are $1$.
 
 \qedstep{1} \pf $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle5$, $\langle1\rangle3$,
 $\langle1\rangle6$, $\langle1\rangle8$.
@@ -154,6 +155,6 @@ The outputs \texttt{comp} and \texttt{id} are Mathlib theorems, \texttt{exterior
 \texttt{exteriorPower.map\_id}; $\langle1\rangle1$ and $\langle1\rangle2$ show why they hold. Facts used
 without a database entry are elementary: properties of the determinant (linearity in columns, vanishing
 with a zero row or two equal columns, the Leibniz formula, invariance under transposition, the value $1$ on
-identity and empty matrices, multiplicativity on block-diagonal matrices) and the correspondence between
+identity and empty matrices) and the correspondence between
 matrices and linear maps of free modules with finite bases.
 \end{remark}

@@ -22,7 +22,7 @@ and by \dref{wedge-basis} $\wb{b}{J}=b_{j_0}\wedge\cdots\wedge b_{j_{p-1}}$. For
 write $\wedge x=x_0\wedge\cdots\wedge x_{p-1}$, and for $x,y\colon\upto{p}\to E$ let
 $G(x,y)=\det(\ip{x_r}{y_s})_{r,s\in\upto{p}}$.
 
-\step{1}{1} For every orthonormal family $(a_i)_{i\in I}$ in $E$ indexed by a linearly ordered set $I$,
+\step{1}{1} For every orthonormal family $(a_i)_{i\in I}$ in $E$ indexed by a finite linearly ordered set $I$,
 and all $J,K\in\Sub{p}{I}$ with listings $(j_r)$, $(k_s)$,
 $\det(\ip{a_{j_r}}{a_{k_s}})_{r,s\in\upto{p}}=\kron{J}{K}$.
 \pf
@@ -44,10 +44,12 @@ $(\wb{\beta}{J})_J$, so $u=\sum_J\gamma_J(u)\,\wb{\beta}{J}$. Define
 $B(u,v)=\sum_{J\in\Sub{p}{\upto{d}}}\conj{\gamma_J(u)}\,\gamma_J(v)$. Then $B$ is conjugate linear in $u$,
 linear in $v$, $B(v,u)=\conj{B(u,v)}$, $B(u,u)=\sum_J\abs{\gamma_J(u)}^2\ge0$, and $B(u,u)=0$ only for
 $u=0$. So $B$ is an inner product on $\Ext{p}{E}$.
-\pf An orthonormal basis exists since $E$ is a finite-dimensional inner product space (Gram--Schmidt; in
-Lean \texttt{stdOrthonormalBasis}). The wedge family is a basis by \dref{wedge-basis}, so each $\gamma_J$
+\pf $E$ has an orthonormal basis, by induction on $d$. For $d=0$ it is empty. For $d\ge1$ take $e\in E$ with
+$\norm{e}=1$. As $\ip{e}{x-\ip{e}{x}e}=0$ for $x\in E$, $E$ is the orthogonal direct sum of $\CC e$ and
+$\{x:\ip{e}{x}=0\}$, which has dimension $d-1$; add $e$ to an orthonormal basis of the latter. (Lean:
+\texttt{stdOrthonormalBasis}.) The wedge family is a basis by \dref{wedge-basis}, so each $\gamma_J$
 is a linear functional on $\Ext{p}{E}$. Linearity in $v$ and conjugate linearity in $u$ follow from the
-linearity of $\gamma_J$ and of complex conjugation over sums and $\conj{zw}=\conj{z}\,\conj{w}$. Hermitian
+linearity of $\gamma_J$, the additivity of complex conjugation and $\conj{zw}=\conj{z}\,\conj{w}$. Hermitian
 symmetry is termwise: $\conj{\conj{\gamma_J(v)}\gamma_J(u)}=\gamma_J(v)\conj{\gamma_J(u)}$.
 $B(u,u)$ is a sum of the nonnegative reals $\abs{\gamma_J(u)}^2$, and it vanishes only if every
 $\gamma_J(u)=0$, that is $u=0$, as $(\wb{\beta}{J})_J$ is a basis.
@@ -128,8 +130,7 @@ No Cauchy--Binet formula is used: the Gram formula is obtained by extending from
 the second slot ($\langle1\rangle4$), transferring to the first slot by Hermitian symmetry
 ($\langle1\rangle6$), and extending again. The construction of $B$ depends on the auxiliary basis $\beta$,
 but by $\langle1\rangle8$ the resulting inner product does not. Elementary facts used without a database
-entry: existence of an orthonormal basis of a finite-dimensional inner product space; the determinant is
-multilinear and alternating in the columns, vanishes with a zero row, is invariant under transposition and
+entry: the determinant is multilinear and alternating in the columns, vanishes with a zero row, is invariant under transposition and
 commutes with complex conjugation of all entries; the determinant of an identity matrix (including the
 empty one) is $1$.
 \end{remark}

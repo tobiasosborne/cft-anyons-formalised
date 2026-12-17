@@ -2,13 +2,14 @@ id = "fock-minors"
 title = "Second quantisation over a commutative ring: its matrix is the minors, Cauchy–Binet and ordered block sums"
 kind = "theorem"
 strand = "modes"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "827ae636163e7b9a2ad75eecf90e8c6c1a44390a2949ac6e2c9fa9d1a63e57dd"
 rows = ["W10"]
 source_files = ["research/anyon-bank.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.ForMathlib.ExteriorPowerMinors"
 prover = "Claude Opus 5.5"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''The coordinate part of W10 items 1 and 2, with no inner product. The source defines $V_S$ by
 its minors and proves functoriality by Cauchy–Binet. Here the order is reversed: $\Extm{p}{S}$ is
 Mathlib's basis-free exteriorPower.map (\dref{second-quantisation}), functoriality is Mathlib
@@ -21,7 +22,8 @@ minor_one is the coordinate form of $V_{\one}=\one$. The conjugate-transpose rul
 (Matrix.det_conjTranspose) and is not restated. The inner-product form of the minor formula, for
 orthonormal bases over ℂ, is fock-functor.inner_minor. All of this is general, so the Lean file is in
 ForMathlib, in Mathlib namespaces; the lean names below are suggestions. Statements here use the
-notation of the database with $\CC$ replaced by a commutative ring $R$.'''
+notation of the database with $\CC$ replaced by a commutative ring $R$. Review 1 (finding 1) suggested
+rewording the database entries for rings; the module states the replacement itself, so they stay as they are.'''
 
 [[input]]
 kind = "definition"
@@ -87,6 +89,6 @@ type = '''[CommRing R] (S₁ : Matrix (Fin M₁) (Fin N₁) R) (S₂ : Matrix (F
   minor S T J = if #T₁ = #J₁ then minor S₁ T₁ J₁ * minor S₂ T₂ J₂ else 0,
   where T₁ = preimage of T under Fin.castAdd M₂, T₂ = preimage under Fin.natAdd M₁, and likewise J₁, J₂'''
 statement = '''Over a commutative ring, let $S_1$ be an $M_1\times N_1$ and $S_2$ an $M_2\times N_2$ matrix, and let $S$ be the block-diagonal $(M_1+M_2)\times(N_1+N_2)$ matrix with $S_1$ on the rows $\upto{M_1}$ and columns $\upto{N_1}$, $S_2$ on the rows $M_1+\upto{M_2}$ and columns $N_1+\upto{N_2}$, and zeros elsewhere (the blocks in order). Let $T\in\Sub{p}{\upto{M_1+M_2}}$ and $J\in\Sub{p}{\upto{N_1+N_2}}$, and split $T=T_1\sqcup(M_1+T_2)$ with $T_1\subset\upto{M_1}$, $T_2\subset\upto{M_2}$, and $J=J_1\sqcup(N_1+J_2)$ likewise. Then
-$$\minor{S}{T}{J}=\begin{cases}\minor{S_1}{T_1}{J_1}\,\minor{S_2}{T_2}{J_2}&\text{if }\card{T_1}=\card{J_1},\\0&\text{otherwise.}\end{cases}$$
+$$\minor{S}{T}{J}=\begin{cases}\minor{(S_1)}{T_1}{J_1}\,\minor{(S_2)}{T_2}{J_2}&\text{if }\card{T_1}=\card{J_1},\\0&\text{otherwise.}\end{cases}$$
 No sign occurs because the blocks are in order.'''
 lean = "Matrix.det_submatrix_fromBlocks_powersetCard"
