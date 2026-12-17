@@ -63,3 +63,39 @@ statement = '''For $n\ge1$ and $\gamma\in\CC$ with $\abs{\gamma}=1$, the rescale
 lean = "CftAnyons.latticeLaplacian"
 lean_status = "todo"
 uses = ["twisted-shift", "euclidean", "adjoint"]
+
+[[definition]]
+id = "symmetric-transition"
+term = "symmetric transition"
+statement = '''A function $G\colon\RR\to\RR$ with $G(x)=0$ for $x\le-1$, $G(x)=1$ for $x\ge1$ and $G(-x)=1-G(x)$ for all $x$.'''
+lean = "CftAnyons.IsSymmetricTransition"
+lean_status = "todo"
+uses = ["real"]
+
+[[definition]]
+id = "ratio-bank-data"
+term = "ratio bank data"
+statement = '''For integers $1\le a<b$ and a symmetric transition $G$ put $N=4a$, $M=4b$, $D=b-a$, $h=\frac{aD}{4b}$, $s_D=(-1)^{D+1}$, and for real $j$, $t(j)=\frac\pi2G(j/h)$ and $\varphi(j)=\pi s_DG(j/h)$. Then $0<h<\frac14\min(a,D)$.'''
+lean = "CftAnyons.RatioBank (a structure with a, b, G and their hypotheses, and fields or abbreviations N, M, D, h, s, t, φ)"
+lean_status = "todo"
+uses = ["symmetric-transition"]
+
+[[definition]]
+id = "ratio-bank"
+term = "ratio bank"
+statement = '''Let $a<b$, $G$ and $N,M,D,h,t,\varphi$ be ratio bank data and let $\alpha\in(0,1]$ be a twist. The input space is the orthogonal direct sum $\Cn{N}\oplus\Cn{2D}\oplus\Cn{2D}$ of a coarse ring and two detail rings, numbered $\delta=0,1$. Write $v$, $v^{(0)}$, $v^{(1)}$ for a vector $v$ of the corresponding summand. $\Qb{\alpha}\colon\Cn{N}\oplus\Cn{2D}\oplus\Cn{2D}\to\Cn{M}$ is the linear map with, for $\delta\in\{0,1\}$ and labels in $\ZZ+\alpha$:
+(B1) $\Qb{\alpha}\pw{N}{j+2\delta a}=\cos t(j)\,\pw{M}{j-D+2\delta b}+\sin t(j)\,\pw{M}{j+D+2\delta b}$ for $-a<j\le a$;
+(B2) $\Qb{\alpha}(\pw{2D}{q})^{(\delta)}=\pw{M}{q+2\delta b}$ for $-D+h\le q\le D-h$;
+(B3) $\Qb{\alpha}(\pw{2D}{q})^{(\delta)}=\ee^{\ii\varphi(q-D)}\big(-\sin t(q-D)\,\pw{M}{q-2D+2\delta b}+\cos t(q-D)\,\pw{M}{q+2\delta b}\big)$ for $D-h<q<D+h$.
+The labels $j+2\delta a$ in (B1) run once through the window $(-a,3a]$, and the labels $q$ in (B2) and (B3) run once through $[-D+h,D+h)$, so the plane waves on the left form an orthonormal basis of the input space and the rules define $\Qb{\alpha}$.'''
+lean = "CftAnyons.RatioBank.map"
+lean_status = "todo"
+uses = ["ratio-bank-data", "ratio-bank-symbol", "plane-wave", "boundary-twist", "euclidean"]
+
+[[definition]]
+id = "half-filled-sea"
+term = "half-filled sea"
+statement = '''For $n$ divisible by $4$ and a twist $\alpha\in\{\tfrac12,1\}$, $\sea{\alpha}{n}\in\Ext{n/2}{\Cn{n}}$ is the wedge of the plane waves $\pw{n}{j}$ over the $n/2$ labels $j\in(\ZZ+\alpha)\cap(-n/4,n/4]$ in increasing order of $j$. At $\alpha=1$ (Ramond) the label $n/4$ is occupied and the label $-n/4$ is not.'''
+lean = "CftAnyons.sea"
+lean_status = "todo"
+uses = ["plane-wave", "boundary-twist", "exterior-power", "sea-symbol"]

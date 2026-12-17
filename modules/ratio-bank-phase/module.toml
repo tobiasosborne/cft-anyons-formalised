@@ -1,0 +1,94 @@
+id = "ratio-bank-phase"
+title = "The bank of any ratio gives the Neveu–Schwarz and Ramond seas the same phase"
+kind = "theorem"
+strand = "modes"
+status = "open"
+rows = ["W42"]
+source_files = ["research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.RatioBankPhase"
+prover = ""
+reviewer = ""
+notes = '''Item 4 of Theorem W42, for any symmetric transition; the symmetry $G(-x)=1-G(x)$ and the sign $s_D$ are
+both used (the source's breaking tests). The source states the last sentence for the labels $w^n_\lambda$ of W31, which
+are words of creation and annihilation operators on the sea. Here it is the output phase_excited, stated for
+occupation sets and increasing wedges, so that it needs no creation operators and implies the source's
+version whatever sign convention W31 uses for its words. A numerical check of all three outputs in this form
+(with a non-smooth symmetric G) passed to 1e-14 at sizes (1,2) to (4,8).'''
+
+[[input]]
+kind = "module"
+name = "onb"
+ref = "plane-waves.onb"
+type = "(planeWave n (j₀ + k))_{k : Fin n} is an orthonormal basis of EuclideanSpace ℂ (Fin n)"
+
+[[input]]
+kind = "module"
+name = "comp"
+ref = "fock-minors.comp"
+type = "exteriorPower.map p (T ∘ₗ S) = exteriorPower.map p T ∘ₗ exteriorPower.map p S"
+
+[[input]]
+kind = "module"
+name = "inner_minor"
+ref = "fock-functor.inner_minor"
+type = "⟪c.toBasis.exteriorPower p T, exteriorPower.map p S (b.toBasis.exteriorPower p J)⟫_ℂ = minor of the matrix of S"
+
+[[input]]
+kind = "module"
+name = "onb_wedge"
+ref = "exterior-inner.onb"
+type = "wedge basis of an orthonormal basis is orthonormal"
+
+[[input]]
+kind = "module"
+name = "blocks"
+ref = "ratio-bank-unitary.blocks"
+type = "the plane-wave matrix of d.map α is a direct sum of 1s and 2×2 blocks of determinant exp(iφ(j))"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "ratio-bank-unitary.unitary"
+type = "d.map α is a LinearIsometryEquiv"
+
+[[input]]
+kind = "definition"
+ref = "ratio-bank"
+
+[[input]]
+kind = "definition"
+ref = "ratio-bank-data"
+
+[[input]]
+kind = "definition"
+ref = "half-filled-sea"
+
+[[input]]
+kind = "definition"
+ref = "second-quantisation"
+
+[[output]]
+name = "phase"
+type = '''(d : RatioBank) (α ∈ {1/2, 1}) : exteriorPower.map (2b) (d.map α) (sea α N (coarse) ∧ (δ₀ ∧ ⋯ ∧ δ_{2D-1} in detail summand 0)) =
+  c α • sea α M, with c α = conj (det V_{2D}) * exp (-iπ (α - D) (2D - 1)) * exp (iπ s_D [α = 1] / 2),
+  V_{2D} = ((2D)^{-1/2} exp (2πi k y / 2D))_{y,k : Fin (2D)}'''
+statement = '''Let $\alpha\in\{\tfrac12,1\}$, and let $\Delta=\sv{0}\wedge\cdots\wedge\sv{2D-1}$ be the filled detail ring in the site basis of the detail summand $0$. Then
+$$\Extm{2b}{\Qb{\alpha}}\big(\sea{\alpha}{N}\wedge\Delta\big)=c_\alpha\,\sea{\alpha}{M},\qquad c_\alpha=\conj{\det V_{2D}}\;\ee^{-\ii\pi(\alpha-D)(2D-1)}\;\ee^{\ii\pi s_D[\alpha=1]/2},$$
+where $V_{2D}$ is the unitary matrix $\big((2D)^{-1/2}\ee^{2\pi\ii ky/2D}\big)_{y,k\in\upto{2D}}$ and $[\alpha=1]$ is $1$ if $\alpha=1$ and $0$ if $\alpha=\tfrac12$.'''
+lean = "CftAnyons.RatioBank.extMap_sea"
+
+[[output]]
+name = "one_phase"
+type = "(d : RatioBank) : d.seaPhase 1 = d.seaPhase (1/2)"
+statement = '''$c_1=c_{1/2}$ for every $1\le a<b$: the two references receive the same phase.'''
+lean = "CftAnyons.RatioBank.seaPhase_one_eq_half"
+
+[[output]]
+name = "phase_excited"
+type = '''(d : RatioBank) (α ∈ {1/2, 1}) (R P : Finset ℝ) (R ⊆ (ℤ+α) ∩ (-a, a]) (P ⊆ (ℤ+α) ∩ (-2a, 2a] \ (-a, a])
+  (∀ j ∈ R ∪ P, h ≤ |j| ∧ |j| ≤ 2a - h) : with A = ((ℤ+α) ∩ (-a, a] \ R) ∪ P, r j = j + sign j * D,
+  A' = ((ℤ+α) ∩ (-b, b] \ r '' R) ∪ r '' P, and e_A the wedge of planeWave · j over j ∈ A in increasing order:
+  exteriorPower.map _ (d.map α) (e^N_A ∧ δ₀ ∧ ⋯ ∧ δ_{2D-1}) = c α • e^M_{A'}'''
+statement = '''Let $\alpha\in\{\tfrac12,1\}$ and let $F_n=(\ZZ+\alpha)\cap(-n/4,n/4]$ be the occupied labels of $\sea{\alpha}{n}$. Let $R\subset F_N$ and $P\subset(\ZZ+\alpha)\cap\big((-2a,2a]\setminus(-a,a]\big)$ be finite with $h\le\abs{j}\le2a-h$ for all $j\in R\cup P$, and put $A=(F_N\setminus R)\cup P$. Let $r(j)=j+D$ for $j>0$ and $r(j)=j-D$ for $j<0$, and $A'=(F_M\setminus r(R))\cup r(P)$. Writing $\pw{n}{A}$ for the wedge of the $\pw{n}{j}$, $j\in A$, in increasing order of $j$, one has $\Extm{\card{A}+2D}{\Qb{\alpha}}(\pw{N}{A}\wedge\Delta)=c_\alpha\,\pw{M}{A'}$ with the same $c_\alpha$ as in phase.'''
+lean = "CftAnyons.RatioBank.extMap_excited"
