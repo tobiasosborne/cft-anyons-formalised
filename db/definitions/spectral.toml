@@ -28,24 +28,24 @@ uses = ["projection-onto", "orthogonal-complement", "projection"]
 id = "spectral-subspace-le"
 term = "spectral subspace below a level"
 statement = 'Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$ and $c\in\RR$. The spectral subspace $\specle{T}{c}$ is the span of all eigenvectors of $T$ whose eigenvalue is at most $c$, i.e. the sum of the eigenspaces $\ker(T-\mu\one)$ over real $\mu\le c$. The spectral projection of $T$ below $c$ is $\projon{\specle{T}{c}}$.'
-lean = "CftAnyons.spectralSubspaceLE (T : H →L[ℂ] H) (c : ℝ) : Submodule ℂ H := ⨆ (μ : ℝ) (_ : μ ≤ c), Module.End.eigenspace (T : H →ₗ[ℂ] H) (μ : ℂ)"
-lean_status = "todo"
+lean = "CftAnyons.spectralSubspaceLE"
+lean_status = "project"
 uses = ["self-adjoint", "spectral-subspace-le-symbol", "projection-onto-subspace"]
 
 [[definition]]
 id = "polar-isometry"
 term = "polar isometry"
 statement = 'Let $U\colon K\to H$ be an isometry between finite-dimensional complex inner product spaces and $Q$ a projection on $H$. Put $X=\adj{U}QU$, a positive operator on $K$. When $X$ is invertible, $\polar{U}{Q}=QUX^{-1/2}$, where $X^{-1/2}$ is given by the continuous functional calculus. (Without invertibility the Lean declaration takes the junk value of the functional calculus; every statement about it assumes invertibility.)'
-lean = "CftAnyons.polarIsometry (U : K →L[ℂ] H) (Q : H →L[ℂ] H) : K →L[ℂ] H := Q ∘L U ∘L (U.adjoint ∘L Q ∘L U) ^ (-(1 / 2) : ℝ), with CFC.rpow"
-lean_status = "todo"
+lean = "CftAnyons.polarIsometry"
+lean_status = "project"
 uses = ["isometry", "projection", "adjoint", "polar-isometry-symbol"]
 
 [[definition]]
 id = "trace-norm"
 term = "trace norm"
 statement = 'For an operator $X$ on a finite-dimensional complex inner product space $H$, $\tnorm{X}=\Tr\big((\adj{X}X)^{1/2}\big)$, a nonnegative real number. It is the sum of the singular values of $X$.'
-lean = "CftAnyons.traceNorm (X : H →L[ℂ] H) : ℝ := (LinearMap.trace ℂ H (CFC.abs X : H →ₗ[ℂ] H)).re"
-lean_status = "todo"
+lean = "CftAnyons.traceNorm"
+lean_status = "project"
 uses = ["trace", "adjoint", "trace-norm-symbol"]
 
 [[definition]]
@@ -55,3 +55,11 @@ statement = 'For an operator $X$ on a finite-dimensional complex inner product s
 lean = "NormedSpace.exp X"
 lean_status = "mathlib"
 uses = ["euler", "self-adjoint"]
+
+[[definition]]
+id = "low-band-setting"
+term = "low-band setting"
+statement = 'Let $K$ and $H$ be Hilbert spaces, $U\colon K\to H$ a bounded operator, $A$ and $B$ bounded operators on $H$ and $\beta,\Gamma\in\RR$. Put $P=U\adj{U}$. These data are in the low-band setting when (1) $\adj{U}U=\one_K$, i.e. $U$ is an isometry, (2) $AP=0$, (3) $\Gamma(\one-P)\le A$ in the Loewner order, (4) $B$ is self-adjoint, (5) $\norm{B}\le\beta$, and (6) $4\beta<\Gamma$. It follows that $\beta\ge0$, $\Gamma>0$ and that $A$ is self-adjoint. The results about it assume in addition that $K$ and $H$ are finite-dimensional.'
+lean = "CftAnyons.LowBand"
+lean_status = "project"
+uses = ["isometry", "loewner-order", "self-adjoint", "adjoint", "norm", "one", "real"]

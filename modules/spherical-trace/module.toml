@@ -1,0 +1,99 @@
+id = "spherical-trace"
+title = "Transpose, trace and partial trace for standard solutions"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = []
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.SphericalTrace"
+prover = ""
+reviewer = ""
+notes = '''Input (S) of annulus-lattice.md for given standard solutions, apart from their existence (standard-duals-exist). The source
+cites it from Penneys, arXiv:1808.00323, \S3. Every output is already proved in Lean, by one or two theorems each, which stand in
+CftAnyons.Defs.Dagger.Dual and CftAnyons.Defs.UnitaryFusion.Trace, which were written to test the definitions. They move to the
+Lean file of this module when it reaches the Lean level. Only transpose and cyclic need the positive adjoint: the modular map
+of a pair of standard solutions is trivial because the trace form is positive definite.
+Compositions are written $gf$ for "first $f$, then $g$"; Lean writes f ≫ g. Associators and unitors are suppressed.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "categorical-trace"
+
+[[input]]
+kind = "definition"
+ref = "transpose"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "unit-scalar"
+
+[[output]]
+name = "transpose"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ f : X ⟶ Y, Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
+  (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f'''
+statement = '''For standard solutions of $X$ and $Y$ and $f\colon X\to Y$, the transpose $f^\vee\colon Y'\to X'$ satisfies
+$\adj{R_Y}(\one\otimes f)=\adj{R_X}(f^\vee\otimes\one)$ and $(f^\vee\otimes\one)R_Y=(\one\otimes f)R_X$.'''
+lean = "CategoryTheory.ExactPairing.transpose_identities"
+
+[[output]]
+name = "cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+statement = '''For standard solutions of $X$ and $Y$, $f\colon X\to Y$ and $g\colon Y\to X$, the trace of $fg$ on $Y$ equals the trace of
+$gf$ on $X$.'''
+lean = "CategoryTheory.ExactPairing.trace_comp_comm"
+
+[[output]]
+name = "positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+statement = '''For every solution for $X$ and every $f\colon X\to Y$, the trace form satisfies $\ip{f}{f}\ge0$, with equality only for
+$f=0$.'''
+lean = "CategoryTheory.ExactPairing.traceForm_pos"
+
+[[output]]
+name = "partial_left"
+type = '''∀ h : X ⊗ Y ⟶ X ⊗ Y, trace (X ⊗ Y) (Y' ⊗ X') h =
+  trace Y Y' (𝟙 Y ⊗≫ (ε_ X X')† ▷ Y ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ Y ⊗≫ 𝟙 Y)'''
+statement = '''For $h\in\End{X\otimes Y}$, the trace of $h$ for the nested solution is the trace on $Y$ of
+$(\adj{R_X}\otimes\one_Y)(\one_{X'}\otimes h)(R_X\otimes\one_Y)$.'''
+lean = "CategoryTheory.ExactPairing.trace_tensor"
+
+[[output]]
+name = "partial_right"
+type = '''[IsStandard X X'] → ∀ k : W ⊗ X' ⟶ W ⊗ X', letI := daggerSwap X X'
+  trace (W ⊗ X') (X ⊗ W') k = trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ε_ X X' ⊗≫ 𝟙 W)'''
+statement = '''Let the solution for $X$ be standard and give $X'$ the adjoint pairing. For $k\in\End{W\otimes X'}$, the trace of $k$ for
+the nested solution is the trace on $W$ of $(\one_W\otimes\adj{R_X})(k\otimes\one_X)(\one_W\otimes R_X)$.'''
+lean = "CategoryTheory.ExactPairing.trace_tensor_dual"
+
+[[output]]
+name = "nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+statement = '''If the solutions for $X$ and $Y$ are standard, so is the nested solution for $X\otimes Y$.'''
+lean = "CategoryTheory.ExactPairing.isStandard_tensor"
+
+[[output]]
+name = "swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+statement = '''If the solution for $X$ is standard, so is the adjoint pairing of $X'$ with $X$.'''
+lean = "CategoryTheory.ExactPairing.isStandard_daggerSwap"

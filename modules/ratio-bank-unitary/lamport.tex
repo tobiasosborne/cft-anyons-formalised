@@ -1,0 +1,49 @@
+\modulehead{ratio-bank-unitary}{The bank of any ratio is unitary at every twist and fills each run}
+\begin{statement}
+Fix ratio bank data and $\alpha\in(0,1]$.
+\begin{description}
+\item[unitary] $\Qb{\alpha}$ is unitary. Its domain has dimension $N+4D=M$.
+\item[blocks] For $\delta\in\{0,1\}$, in the plane-wave bases of (B1)--(B3) the restriction to run $\delta$ is a direct sum of entries $1$ and one block
+\[
+\begin{pmatrix}
+\cos t(j)&-\ee^{\ii\varphi(j)}\sin t(j)\\
+\sin t(j)&\ee^{\ii\varphi(j)}\cos t(j)
+\end{pmatrix}
+\]
+of determinant $\ee^{\ii\varphi(j)}$ for each $j\in(\ZZ+\alpha)\cap(-h,h)$. Its columns are $\pw{N}{j+2\delta a}$ and $(\pw{2D}{j+D})^{(\delta)}$ and its rows are $\pw{M}{j-D+2\delta b}$ and $\pw{M}{j+D+2\delta b}$ in those orders.
+\item[fills] For $\delta\in\{0,1\}$, $\Qb{\alpha}$ maps the span of $\pw{N}{j+2\delta a}$ for $j\in(\ZZ+\alpha)\cap(-a,a]$, together with the whole detail summand $\delta$, onto the span of $\pw{M}{q+2\delta b}$ for $q\in(\ZZ+\alpha)\cap(-b,b]$. For $\delta=0$ this maps the filled coarse half plus the filled detail ring onto the filled fine half.
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} For each real $x$ and positive integer $n$, either half-open interval of length $n$ starting at $x$ contains exactly one label of $\ZZ+\alpha$ from each class modulo $n$. Its plane waves form an orthonormal basis of $\Cn{n}$.
+\pf For $(x,x+n]$ the first grid point is $\alpha+\lfloor x-\alpha\rfloor+1$. For $[x,x+n)$ it is $\alpha+\lceil x-\alpha\rceil$. In either case the consecutive list from that point through its translate by $n-1$ fits, and the grid point before and the grid point after the list are excluded. The differences of these $n$ consecutive labels represent every class modulo $n$ relative to the first label. Iterating the label identity of \mref{plane-waves.quasi_periodic} for positive and negative integer shifts identifies the plane waves for all representatives of each class. Apply \mref{plane-waves.onb} to the consecutive list.
+
+\step{1}{2} The inputs in (B1)--(B3) of \dref{ratio-bank} form an orthonormal basis of the domain, using each coarse class modulo $N$ and each detail class modulo $2D$ in its own summand once.
+\pf The coarse intervals are $(-a,a]$ and $(a,3a]$ with union $(-a,3a]$ of length $4a=N$. In either detail summand, the (B2) interval $[-D+h,D-h]$ and the (B3) interval $(D-h,D+h)$ are disjoint and cover $[-D+h,D+h)$ of length $2D$, since $h<D$ by \dref{ratio-bank-data}. Apply $\langle1\rangle1$ to the three windows and take the orthogonal direct sum. In particular, if $D+h$ is on the grid, its representative is $-D+h$ by the period $2D$, and $D-h$ belongs to (B2).
+
+\step{1}{3} The two fine run windows together supply an orthonormal basis, using every fine class modulo $M$ once.
+\pf The intervals $(-b,b]$ and $(b,3b]$ are disjoint with union $(-b,3b]$ of length $4b=M$, so $\langle1\rangle1$ applies.
+
+\step{1}{4} In each run the coarse inputs with $-a<j\le-h$ use the fine rows $(-b,-D-h]$ before the shift $2\delta b$, and those with $h\le j\le a$ use $[D+h,b]$. Each such input has entry $1$ in its row.
+\pf By \dref{symmetric-transition} and \dref{ratio-bank-data}, $t(j)$ is $0$ for $j\le-h$ and $\pi/2$ for $j\ge h$, so (B1) of \dref{ratio-bank} reduces to the $j-D$ and $j+D$ terms, respectively. Translation by $-D$ or $D$ preserves the grid and gives a bijection onto the stated intervals since $a+D=b$. This includes the respective endpoints $-h,h$.
+
+\step{1}{5} In each run, (B2) uses the fine rows $[-D+h,D-h]$ before the shift, with one entry $1$ in each row.
+\pf (B2) of \dref{ratio-bank} sends each detail label in that interval to its translate by $2\delta b$, which is a bijection because the translate is integral.
+
+\step{1}{6} In each run the remaining inputs are paired by $j\leftrightarrow j+D$ for $-h<j<h$. The respective row labels of these blocks run through $(-D-h,-D+h)$ and $(D-h,D+h)$ before the shift.
+\pf Since $h<a$ by \dref{ratio-bank-data}, every mixing label $j$ is in the coarse window. Translation by $D$ bijects these grid points with the detail grid points of (B3). For $q=j+D$ the two row labels of (B3) before the shift are $q-2D=j-D$ and $q=j+D$, the same labels as in (B1). These two translations biject the mixing interval with the two specified open intervals on the grid.
+
+\step{1}{7} In each run, the singleton rows and block rows exhaust the fine labels in $(-b,b]$ before the shift, with each row assigned to exactly one singleton or pair.
+\pf The two outer intervals in $\langle1\rangle4$, the central one in $\langle1\rangle5$, and the two open intervals in $\langle1\rangle6$ are disjoint and cover $(-b,b]$ since $h<D$ and $h<a$. The bijections in those steps preserve grid labels, and $\langle1\rangle3$ gives distinct classes after shifting into the two fine runs.
+
+\step{1}{8} The matrix has the stated single entries and mixing blocks, and every mixing block is unitary of determinant $\ee^{\ii\varphi(j)}$.
+\pf By $\langle1\rangle2$ and $\langle1\rangle7$ the assigned columns and rows give disjoint pieces of the matrix. The singleton entries are given by $\langle1\rangle4$ and $\langle1\rangle5$. In the row and column orders of the statement, (B1) and (B3) give the two displayed columns by $\langle1\rangle6$. The real rotation has orthonormal columns and determinant $1$ by $\cos^2 t(j)+\sin^2 t(j)=1$. The phase multiplying the second column has modulus $1$ and multiplies the determinant by $\ee^{\ii\varphi(j)}$.
+
+\step{1}{9} In each run, $\Qb{\alpha}$ maps the specified coarse span and the whole detail summand isometrically onto the specified fine span.
+\pf By $\langle1\rangle2$ these input spaces have the assigned orthonormal bases, and by $\langle1\rangle3$ and $\langle1\rangle7$ the assigned row vectors are the fine basis of that run. Each piece is an isometry onto its row span by $\langle1\rangle8$, so their orthogonal sum is an isometry onto the run. In run $0$ these are the filled spans in the statement.
+
+\step{1}{10} $\Qb{\alpha}$ is unitary and its domain has dimension $M$.
+\pf By $\langle1\rangle2$ and $\langle1\rangle3$ the two runs exhaust the domain and codomain as orthogonal sums. By $\langle1\rangle9$ their sum is a surjective linear isometry, hence satisfies \dref{unitary}. The dimension is $N+4D=4a+4(b-a)=M$ by \dref{ratio-bank-data}.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle10$, $\langle1\rangle8$ and $\langle1\rangle9$.
+\end{proof}

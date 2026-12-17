@@ -1,0 +1,74 @@
+id = "standard-duals-exist"
+title = "Every object of a unitary fusion category has a standard solution of the conjugate equations"
+kind = "theorem"
+strand = "fusion"
+status = "draft"
+rows = []
+source_files = ["research/annulus-lattice.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Fusion.StandardDuals"
+prover = "GPT-6.2 Sol"
+reviewer = ""
+notes = '''The existence part of input (S) of annulus-lattice.md, proved here so that A1 and A2 need no literature
+input for it. The source cites Penneys, arXiv:1808.00323. Prop. 3.24 there, for the trivial grading homomorphism
+and a simple unit, is this statement together with uniqueness up to unique unitary isomorphism. Uniqueness is not
+covered. The argument below is the one of Penneys' proof.
+Expected route. Simple $X$: both traces of $\one_X$ are positive, so a positive rescaling of the evaluation, with the
+inverse rescaling of the coevaluation, makes them equal, and $\End{X}=\CC\,\one$. General $X$: take $u_i\colon S_i\to X$
+from orthogonal-decomposition.decomposition, standard pairings of $S_i$ with $S_i'$, and $v_i\colon S_i'\to X'$ from
+orthogonal-decomposition.biproduct, and sum.'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = '''∀ X : C, ∃ (n : ℕ) (S : Fin n → C) (u : ∀ i, S i ⟶ X), (∀ i, Simple (S i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (S i)) ∧
+  (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 X'''
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = '''∀ (n : ℕ) (A : Fin n → C), ∃ (B : C) (v : ∀ i, A i ⟶ B), (∀ i, v i ≫ (v i)† = 𝟙 (A i)) ∧
+  (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧ ∑ i, (v i)† ≫ v i = 𝟙 B'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "categorical-trace"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-duals"
+
+[[output]]
+name = "simple"
+type = "Simple X → ∀ [ExactPairing X X'], ∃ p : ExactPairing X X', @ExactPairing.IsStandard C _ _ _ X X' p"
+statement = '''If $X$ is simple and $X'$ is a dual of $X$, then some solution of the conjugate equations for $X$ and $X'$ is
+standard.'''
+lean = "CategoryTheory.ExactPairing.exists_isStandard_of_simple"
+
+[[output]]
+name = "exists"
+type = "ExactPairing.HasStandardDuals C"
+statement = '''Every object of a unitary fusion category has a standard solution of the conjugate equations.'''
+lean = "CategoryTheory.hasStandardDuals"

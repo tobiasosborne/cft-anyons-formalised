@@ -1,0 +1,42 @@
+id = "output-words"
+title = "Products and time translates of probes converge in full output"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.OutputWords"
+prover = ""
+reviewer = ""
+notes = '''thermal-probes.md §2, third paragraph of the proof, and physical-time.md §2. Uniformity in a parameter set is part of full-output-convergence, so fixed words with independent times in
+compact sets follow by applying `product` repeatedly with Θ = [-T,T]. Totally bounded orbits supply the compact sets of intermediate vectors.
+REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
+norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
+Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "heat-functions.unitary"
+type = "j U_i(t) j* Jξ → J U(t) ξ uniformly for |t| ≤ T"
+
+[[output]]
+name = "product"
+type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (hC : P.FullOutput C c) : P.FullOutput (Θ := Θ × Θ') (fun p i ↦ B p.1 i ∘L C p.2 i) (fun p ↦ b p.1 ∘L c p.2)'''
+statement = '''If $B_i(\theta)$ and $C_i(\theta')$ converge to $b(\theta)$ and $c(\theta')$ in full output, uniformly on $\Theta$ and $\Theta'$, then $B_i(\theta)C_i(\theta')$ converges to $b(\theta)c(\theta')$ in full output, uniformly on $\Theta\times\Theta'$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.comp"
+
+[[output]]
+name = "translate"
+type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (T : ℝ) : P.FullOutput (Θ := Θ × Set.Icc (-T) T) (fun p i ↦ timeTranslate (X i) p.2 (B p.1 i)) (fun p ↦ timeTranslate X p.2 (b p.1))'''
+statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output uniformly on $\Theta$ and $T>0$, then $\ttr{X_i}{t}{B_i(\theta)}$ converges to $\ttr{X}{t}{b(\theta)}$ in full output, uniformly on $\Theta\times[-T,T]$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.timeTranslate"

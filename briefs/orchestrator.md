@@ -21,7 +21,7 @@ where most of the value and most of the risk sits.
    `python3 scripts/db.py accept ID` and land it.
 5. **Lean.** The moment a module is accepted and its module inputs have Lean statements on `main`,
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
-   Run several in parallel. If the inputs exist only as statements, wait.
+   Start it only with a slot from the advisor (`STRANDS.md`). If the inputs exist only as statements, wait.
 6. **Lean review.** One review on a different model (`briefs/lean-reviewer.md`), in the branch. Apply
    refactors, set the status and the `lean` names, merge with `scripts/merge-lean.sh`.
 7. Update the status, land, continue with the next layer.
@@ -79,7 +79,7 @@ Pair the models so that prover and reviewer differ:
 - Raise a hard proof to `xhigh`. Astra 6.3 needs the advisor's agreement.
 - Gemini 4 Neon and Muse Wonder Full are single shared seats. Ask the advisor before using one.
 
-Keep at most the number of running children that `STRANDS.md` gives your strand.
+Start a worker only with a slot from the advisor, see `STRANDS.md`.
 
 ## Landing
 

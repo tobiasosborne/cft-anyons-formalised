@@ -2,13 +2,14 @@ id = "filter-folding"
 title = "Folding: filtered mode moments split into a smooth and a staggered fine moment"
 kind = "proposition"
 strand = "limits"
-status = "open"
+status = "accepted"
+accepted_sha256 = "a04b2172ca6f492718a5b2687e3e1045f6345e7832a466f64e2e4b7d132b8cac"
 rows = ["R17", "R18"]
 source_files = ["research/filter.md", "research/moments.md", "research/reviews/filter.md", "research/reviews/moments.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.FilterFolding"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''Steps 1 to 3 of R17 (filter.md §3) and the folding paragraph of R18 (moments.md §3), in one module
 because R18 repeats them. Fine momenta p = πk/N are indices k ∈ Z/2N of ω_{2N}, with
 D_k = Σ_{r ∈ Z/2N} ω_{2N}^{kr} U_r the lattice mode of U on Z/2N, D(p+π) = D_{k+N}, and
@@ -61,7 +62,7 @@ type = '''{𝔄} [Ring 𝔄] [Algebra ℂ 𝔄] {N} [NeZero N] (U : ZMod (2*N) �
   let t := ZMod.stdAddChar (N := 2*N) (-k)
   latticeMode (fun j ↦ κ • filteredDensity N a W U j) 1 0 k
     = (κ * a / 2) • (W.eval t • D k + W.eval (-t) • D (k + N))
-  -- W.eval x := ∑ l, w_l x^l'''
+  -- W.eval x := LaurentPolynomial.eval₂ (algebraMap ℝ ℂ) (Units.mk0 x hx) W for x ≠ 0, i.e. ∑ l, w_l x^l'''
 statement = '''Let $N\ge1$, $U\colon\Zmod{2N}\to\mathfrak A$ a family in a complex algebra, $h$ the filtered density of $(U,a,W)$, $\kappa\in\CC$, $k\in\ZZ$ and $E_k=\kappa\sum_{j\in\Zmod{N}}\rou{N}^{kj}h_j$. With $D_q=\sum_{r\in\Zmod{2N}}\rou{2N}^{qr}U_r$ and $t=\rou{2N}^{-k}$, $E_k=\frac{\kappa a}2\big(W(t)D_k+W(-t)D_{k+N}\big)$.'''
 lean = "CftAnyons.filteredMode_eq_fold"
 
@@ -70,18 +71,19 @@ name = "folding"
 type = '''{N : ℕ} [NeZero N] {H} (c : FineChain N H) (W : ℝ[T;T⁻¹]) (κ : ℝ) (n : ℕ) (hT : WordInvariant c.U c.Ω (2*n + 2)) (k : ℤ) :
   ‖((κ • c.G)^n * c.filteredMode κ W k) c.Ω‖^2 + ‖((κ • c.G)^n * c.filteredMode κ W (-k)) c.Ω‖^2
     = c.a^2 * κ^(2*n+2) * (2*N) / 4 * (‖W t‖^2 * c.moment (2*n) k + ‖W (-t)‖^2 * c.moment (2*n) (k + N))
-  -- t = ZMod.stdAddChar (N := 2*N) (-k), W x = ∑ l, w_l x^l'''
+  -- t = ZMod.stdAddChar (N := 2*N) (-k), W x := LaurentPolynomial.eval₂ (algebraMap ℝ ℂ) (Units.mk0 x hx) W for x ≠ 0, i.e. ∑ l, w_l x^l'''
 statement = '''For a fine chain (\dref{fine-chain}) with excitation operator $G$ and moments $M_l$, a real Laurent polynomial $W$, $\kappa\in\RR$, the filtered modes $E_k$ (\dref{filtered-mode}) and $k\in\ZZ$, put $t=\rou{2N}^{-k}$. If $\Omega$ is invariant on words of length at most $2n+2$, then
 $\norm{(\kappa G)^nE_k\Omega}^2+\norm{(\kappa G)^nE_{-k}\Omega}^2=\frac{a^2\kappa^{2n+2}(2N)}4\big(\abs{W(t)}^2M_{2n}(k)+\abs{W(-t)}^2M_{2n}(k+N)\big)$.'''
 lean = "CftAnyons.FineChain.norm_pow_filteredMode_eq"
 
 [[output]]
 name = "energy"
-type = '''(c : FineChain N H) (W) (κ : ℝ) (hT : WordInvariant c.U c.Ω 3) (k : ℤ) :
-  ⟪c.Ω, ⁅c.filteredMode κ W (-k), ⁅κ • c.G, c.filteredMode κ W k⁆⁆ c.Ω⟫_ℂ = c.a^2 * κ^3 * (2*N) / 4 * (‖W t‖^2 * c.moment 1 k + ‖W (-t)‖^2 * c.moment 1 (k + N))
-  and ∀ l q, 0 ≤ c.moment l q'''
+type = '''(c : FineChain N H) :
+  (∀ l q, 0 ≤ c.moment l q) ∧
+  ∀ (W : ℝ[T;T⁻¹]) (κ : ℝ) (hT : WordInvariant c.U c.Ω 3) (k : ℤ), let t := ZMod.stdAddChar (N := 2*N) (-k);
+  ⟪c.Ω, ⁅c.filteredMode κ W (-k), ⁅κ • c.G, c.filteredMode κ W k⁆⁆ c.Ω⟫_ℂ = (c.a^2 * κ^3 * (2*N) / 4 * (‖W t‖^2 * c.moment 1 k + ‖W (-t)‖^2 * c.moment 1 (k + N)) : ℝ)'''
 statement = '''Under the same hypotheses with invariance on words of length at most three,
-$F_k:=\ip{\Omega}{\comm{E_{-k}}{\comm{\kappa G}{E_k}}\Omega}=\frac{a^2\kappa^3(2N)}4\big(\abs{W(t)}^2M_1(k)+\abs{W(-t)}^2M_1(k+N)\big)$. All moments $M_l(q)$ are nonnegative.'''
+$F_k:=\ip{\Omega}{\comm{E_{-k}}{\comm{\kappa G}{E_k}}\Omega}=\frac{a^2\kappa^3(2N)}4\big(\abs{W(t)}^2M_1(k)+\abs{W(-t)}^2M_1(k+N)\big)$. All moments $M_l(q)$ of a fine chain are nonnegative, without any invariance.'''
 lean = "CftAnyons.FineChain.energy_filteredMode_eq"
 
 [[output]]

@@ -1,0 +1,89 @@
+id = "smeared-probe"
+title = "One time smearing removes the escape to high energy"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.SmearedProbe"
+prover = ""
+reviewer = ""
+notes = '''thermal-probes.md §3, first paragraph: boundedness and the weak limit suffice. Eigenvectors of X span a dense subspace since X is a positive operator of finite trace (heat-bands.regular). The multiplier
+y ↦ F(−log y − E) extends by 0 to y = 0 by the Riemann–Lebesgue lemma, so its stage version converges in norm to an operator that factors through J*.
+REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
+norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
+Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+
+[[input]]
+kind = "definition"
+ref = "smeared-probe"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "riemann_lebesgue"
+ref = "mathlib-riemann-lebesgue"
+
+[[input]]
+kind = "truth"
+name = "compact_support"
+ref = "mathlib-l1-compact-support"
+
+[[input]]
+kind = "module"
+name = "functions"
+ref = "heat-functions.functions"
+type = "functions of the heat converge in norm"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "heat-functions.unitary"
+type = "real times converge on physical vectors"
+
+[[input]]
+kind = "module"
+name = "bands"
+ref = "heat-bands.bands"
+type = "bands converge in norm, finite rank"
+
+[[input]]
+kind = "module"
+name = "regular"
+ref = "heat-bands.regular"
+type = "finitely many spectral points above r"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t is a unitary group"
+
+[[output]]
+name = "convergence"
+type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b) (hw : P.HasWeakLimit B b) (f : ℝ → ℂ) (hf : Integrable f) : P.FullOutput (Θ := Unit) (fun _ i ↦ B_i(f)) (fun _ ↦ b(f))'''
+statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along a nontrivial filter, with weak physical limit $b$, and $f\in L^1(\RR)$. Then the time smearings $B_i(f)$ (\dref{smeared-probe}) converge to $b(f)$ in full output.'''
+lean = "CftAnyons.HeatLimit.fullOutput_smeared"
+
+[[output]]
+name = "continuity"
+type = '''(X) (injective, 0 ≤ X ≤ 1) (B : H →L[ℂ] H) (f : ℝ → ℂ) (hf : Integrable f) (t : ℝ) : ‖timeTranslate X t B(f) - B(f)‖ ≤ ‖B‖ * ∫ u, ‖f (u - t) - f u‖'''
+statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$, $B\in\BH{H}$, $f\in L^1(\RR)$ and $t\in\RR$. Then $\norm{\ttr{X}{t}{B(f)}-B(f)}\le\norm{B}\int_{\RR}\abs{f(u-t)-f(u)}\,du$.'''
+lean = "CftAnyons.norm_timeTranslate_smeared_sub_le"

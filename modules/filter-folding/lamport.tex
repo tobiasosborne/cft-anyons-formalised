@@ -1,0 +1,140 @@
+\modulehead{filter-folding}{Folding: filtered mode moments split into a smooth and a staggered fine moment}
+\begin{statement}
+\texttt{splitting}. Let $N\ge1$, $(U_r)_{r\in\Zmod{2N}}$ a family in a complex
+algebra, $a\in\RR$, $W=\sum_lw_lt^l$ a real Laurent polynomial, $h$ the filtered density of
+$(U,a,W)$, $\kappa\in\CC$, $k\in\ZZ$ and $E_k=\kappa\sum_{j\in\Zmod{N}}\rou{N}^{kj}h_j$. With
+$D_q=\sum_{r\in\Zmod{2N}}\rou{2N}^{qr}U_r$ and $t=\rou{2N}^{-k}$,
+\[
+ E_k=\frac{\kappa a}2\big(W(t)D_k+W(-t)D_{k+N}\big).
+\]
+
+\texttt{folding}. Let a fine chain on $\Zmod{2N}$, $N\ge1$, with excitation operator $G$ and moments
+$M_l$ be given, $W$ a real Laurent polynomial, $\kappa\in\RR$, $E_k$ the filtered modes, $n\in\NN$,
+$k\in\ZZ$ and $t=\rou{2N}^{-k}$. If $\Omega$ is invariant on words of length at most $2n+2$, then
+\[
+ \norm{(\kappa G)^nE_k\Omega}^2+\norm{(\kappa G)^nE_{-k}\Omega}^2
+ =\frac{a^2\kappa^{2n+2}(2N)}4\big(\abs{W(t)}^2M_{2n}(k)+\abs{W(-t)}^2M_{2n}(k+N)\big).
+\]
+
+\texttt{energy}. For the same data with $\Omega$ invariant on words of length at most three,
+\[
+ F_k:=\ip{\Omega}{\comm{E_{-k}}{\comm{\kappa G}{E_k}}\Omega}
+ =\frac{a^2\kappa^3(2N)}4\big(\abs{W(t)}^2M_1(k)+\abs{W(-t)}^2M_1(k+N)\big).
+\]
+All moments $M_l(q)$, $l\in\NN$, $q\in\Zmod{2N}$, of a fine chain are nonnegative.
+
+\texttt{first\_moment}. For a fine chain with $N\ge3$ and $\norm{U_r}\le u$ for all $r$, and
+$\Omega$ invariant on words of length at most three, there are $A,B\in\RR$ with
+$\abs{A},\abs{B}\le400\abs{a}u^3$ such that $M_1(q)=v_q(A+Bv_q)$ with
+$v_q=\sin^2\frac{\pi q}{2N}$ for every $q\in\Zmod{2N}$.
+\end{statement}
+
+\begin{proof}
+Let $\omega=\rou{2N}$. Then $\rou{N}=\omega^2$ and $\omega^N=-1$. Fine indices of $D$ and $M_l$
+are read in $\Zmod{2N}$.
+
+\step{1}{1} The identity \texttt{splitting} holds.
+\pf Let $X=W(t)D_k+W(-t)D_{k+N}$. Since $t^l=\omega^{-kl}$, $(-t)^l=\omega^{-(k+N)l}$ and
+$\omega^N=-1$, $X=\sum_lw_l\sum_{r\in\Zmod{2N}}\omega^{k(r-l)}\big(1+(-1)^{r-l}\big)U_r$, where
+$(-1)^{r-l}$ is well defined because $2N$ is even. For fixed $l$ the factor in brackets is $2$
+if $r-l$ is even and $0$ otherwise, and $j\mapsto2j+l$ is a bijection from $\Zmod{N}$ onto the
+sites $r$ with $r-l$ even. So $X=2\sum_j\omega^{2kj}\sum_lw_lU_{2j+l}$. By
+\dref{filtered-density} and \dref{lattice-mode}, $\frac{\kappa a}2X=\kappa\sum_j\rou{N}^{kj}h_j=E_k$.
+
+From here on a fine chain (\dref{fine-chain}), $W$, $\kappa\in\RR$ and $k\in\ZZ$ are given,
+$\alpha=W(t)$ and $\beta=W(-t)$.
+
+\step{1}{2} $\adj{D_q}=D_{-q}$ for $q\in\Zmod{2N}$, $\adj{E_k}=E_{-k}$, and
+$E_k=\frac{\kappa a}2(\alpha D_k+\beta D_{k+N})$.
+\pf The $U_r$ are self-adjoint, $\kappa,a,w_l$ are real and $\conj{\omega}=\omega^{-1}$. This
+gives the first two claims from \dref{fine-chain-fourier}, \dref{filtered-mode} and
+\dref{filtered-density}. The third is $\langle1\rangle1$.
+
+\step{1}{3} Let $l\in\NN$ and let $\Omega$ be invariant on words of length at most $l+2$. If
+$q,q'\in\Zmod{2N}$ are different, then $\ip{\Omega}{\adj{D_q}G^lD_{q'}\Omega}=0$.
+
+\step{2}{1} $\ip{\Omega}{U_{r+1}G^lU_{s+1}\Omega}=\ip{\Omega}{U_rG^lU_s\Omega}$ for all
+$r,s\in\Zmod{2N}$.
+\pf By \dref{fine-chain-excitation}, $G$ is a real combination of $\sum_rU_r$ and the central
+element $\one$. So $G^l=\sum_{i=0}^lg_i\sum_{u_1,\dots,u_i}U_{u_1}\cdots U_{u_i}$ with real
+$g_i$. Insert this on the left side and replace every $u_\nu$ by $u_\nu+1$, a bijection of the
+index set. The words $U_{r+1}U_{u_1+1}\cdots U_{u_i+1}U_{s+1}$ have length $i+2\le l+2$, so
+\dref{word-invariance} removes all shifts.
+
+\qedstep{2} \pf Let $x$ be the number in question. By $\langle1\rangle2$,
+$x=\sum_{r,s}\omega^{q's-qr}\ip{\Omega}{U_rG^lU_s\Omega}$. Replace $(r,s)$ by $(r+1,s+1)$ and
+use $\langle2\rangle1$. This gives $x=\omega^{q'-q}x$. Since $q\ne q'$ in $\Zmod{2N}$,
+$\omega^{q'-q}\ne1$ and $x=0$.
+
+\step{1}{4} If $l\in\NN$ and $\Omega$ is invariant on words of length at most $l+2$, then
+\[
+ \ip{\Omega}{\adj{E_k}G^lE_k\Omega}+\ip{\Omega}{E_kG^l\adj{E_k}\Omega}
+ =\frac{\kappa^2a^2(2N)}4\big(\abs\alpha^2M_l(k)+\abs\beta^2M_l(k+N)\big).
+\]
+\pf Insert the third formula of $\langle1\rangle2$. The mixed terms of the first summand are
+multiples of $\ip{\Omega}{\adj{D_q}G^lD_{q'}\Omega}$ with $\{q,q'\}=\{k,k+N\}$. Those of the second are multiples
+of $\ip{\Omega}{D_qG^l\adj{D_{q'}}\Omega}=\ip{\Omega}{\adj{D_{-q}}G^lD_{-q'}\Omega}$ with the same
+$\{q,q'\}$. Since $N\ne0$ in $\Zmod{2N}$, all vanish by $\langle1\rangle3$. The other terms are
+$\frac{\kappa^2a^2}4\abs\alpha^2$ times
+$\ip{\Omega}{\adj{D_k}G^lD_k\Omega}+\ip{\Omega}{D_kG^l\adj{D_k}\Omega}=2N\,M_l(k)$
+(\dref{fine-chain-moment}), and the same with $\beta$ and $k+N$.
+
+\step{1}{5} The identity \texttt{folding} holds.
+\pf $\kappa G$ is self-adjoint, so $\norm{(\kappa G)^nE_{\pm k}\Omega}^2
+=\kappa^{2n}\ip{\Omega}{\adj{E_{\pm k}}G^{2n}E_{\pm k}\Omega}$. By $\langle1\rangle2$,
+$E_{-k}=\adj{E_k}$. Add both signs and apply $\langle1\rangle4$ with $l=2n$.
+
+\step{1}{6} $\ip{\Omega}{\comm{\adj X}{\comm GX}\Omega}
+=\ip{\Omega}{\adj XGX\Omega}+\ip{\Omega}{XG\adj X\Omega}$ for every $X\in\BH{H}$.
+\pf The double commutator is $\adj XGX-\adj XXG-GX\adj X+XG\adj X$. By \dref{fine-chain},
+$G\Omega=0$ and $\adj G=G$, so $\ip{\Omega}{\adj XXG\Omega}=0$ and
+$\ip{\Omega}{GX\adj X\Omega}=\ip{G\Omega}{X\adj X\Omega}=0$.
+
+\step{1}{7} The output \texttt{energy} holds.
+\pf By $\langle1\rangle2$ and $\langle1\rangle6$ with $X=E_k$, $F_k$ is $\kappa$ times the left
+side of $\langle1\rangle4$ for $l=1$, which needs invariance on words of length at most three.
+For the sign of $M_l$, let $y\in H$ and $n\in\NN$. Then $\ip{y}{G^{2n}y}=\norm{G^ny}^2\ge0$
+and $\ip{y}{G^{2n+1}y}=\ip{G^ny}{G\,G^ny}\ge0$ since $G\ge0$. Apply this to $y=D_q\Omega$ and
+$y=\adj{D_q}\Omega$ in \dref{fine-chain-moment}.
+
+\step{1}{8} The output \texttt{first\_moment} holds.
+
+\step{2}{1} There is $g\colon\Zmod{2N}\to\CC$ with $\abs{g(n)}\le8\abs au^3$ for all $n$,
+$g(n)=0$ unless $n$ is the class of $-2,-1,0,1$ or $2$, and
+$M_1(q)=\sum_{n\in\Zmod{2N}}\omega^{qn}g(n)$ for every $q\in\Zmod{2N}$.
+\pf Let $Y_s=\comm{U_{s-1}+U_{s+1}}{U_s}$ and $g(n)=a\ip{\Omega}{\comm{U_{-n}}{Y_0}\Omega}$. By
+\dref{commutator-range}, and since $s-1,s,s+1$ are distinct, $\comm G{U_s}=aY_s$. So
+\dref{fine-chain-moment} and $\langle1\rangle6$ with $X=D_q$, together with $\langle1\rangle2$,
+give $2N\,M_1(q)=a\sum_{r,s}\omega^{q(s-r)}\ip{\Omega}{\comm{U_r}{Y_s}\Omega}$. The operator
+$\comm{U_r}{Y_s}$ is a combination of words of length three. By \dref{word-invariance}, used
+repeatedly, its expectation is the one at $(r-s,0)$, so the summand is $\omega^{qn}g(n)$ with
+$n=s-r$. Each $n$ occurs for $2N$ pairs $(r,s)$. If $g(n)\ne0$, then $U_{-n}$ does not commute with
+one of $U_{-1},U_0,U_1$, and $n$ is one of the five classes by \dref{commutator-range}. Since
+$\norm\Omega=1$ and $Y_0$ is a sum of two commutators, $\comm{U_{-n}}{Y_0}$ has norm at most $8u^3$.
+
+\step{2}{2} There are $b_0,b_1,b_2\in\RR$ with $\abs{b_1},\abs{b_2}\le16\abs au^3$ such that
+$M_1(q)=b_0+b_1\cos\frac{\pi q}N+b_2\cos\frac{2\pi q}N$ for every $q\in\Zmod{2N}$.
+\pf The five classes in $\langle2\rangle1$ are distinct because $2N\ge6$. By
+$\langle1\rangle2$ and \dref{fine-chain-moment}, $M_1(-q)=M_1(q)$, and by $\langle1\rangle7$ this number is
+real. Hence $M_1(q)$ is the real part of
+$\frac12(M_1(q)+M_1(-q))=\sum_{n=-2}^2g(n)\cos\frac{\pi qn}N$. Put $b_0=\RePart g(0)$ and
+$b_n=\RePart(g(n)+g(-n))$ for $n=1,2$, and use the bound of $\langle2\rangle1$.
+
+\step{2}{3} $b_0+b_1+b_2=0$.
+\pf By $\langle2\rangle2$ the sum is $M_1(0)$. By \dref{fine-chain-fourier}, $D_0=\sum_rU_r$,
+which commutes with $G$ by \dref{fine-chain-excitation}. So $\langle1\rangle6$ with $X=D_0$ gives
+$2N\,M_1(0)=0$.
+
+\qedstep{2} \pf Let $v=v_q$, which depends only on $q\in\Zmod{2N}$ because $\sin^2$ has period
+$\pi$. Then $\cos\frac{\pi q}N=1-2v$ and $\cos\frac{2\pi q}N=2(1-2v)^2-1=1-8v+8v^2$. By
+$\langle2\rangle2$ and $\langle2\rangle3$, $M_1(q)=-2b_1v+b_2(8v^2-8v)=v(A+Bv)$ with
+$A=-2b_1-8b_2$ and $B=8b_2$. So $\abs A\le160\abs au^3$ and $\abs B\le128\abs au^3$, and both are
+at most $400\abs au^3$ since $u\ge\norm{U_0}\ge0$.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle1$, $\langle1\rangle5$, $\langle1\rangle7$ and
+$\langle1\rangle8$.
+\end{proof}
+\begin{remark} The proof gives the constant $160$ in place of $400$. \texttt{splitting},
+\texttt{folding} and \texttt{energy} hold for every $N\ge1$ and do not use the commutator range.
+Only $\langle2\rangle1$ and $\langle2\rangle2$ of $\langle1\rangle8$ use $N\ge3$.
+\end{remark}

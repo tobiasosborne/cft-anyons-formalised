@@ -1,0 +1,78 @@
+id = "thermal-escape-test"
+title = "The short-time thermal test detects escape to high energy"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.ThermalEscapeTest"
+prover = ""
+reviewer = ""
+notes = '''(2) ⇔ (4) of L60, which needs no weak limit. `low_band` is the quantitative forward step: 1 − sinc x ≥ 1/2 for |x| ≥ 2.
+REMARK (advisor, 2026-12-17): as drafted, this formalises a WEAKER form of L60. The source assumes and concludes convergence in trace norm. Here `heat-limit` asks for
+norm convergence of the included heats and convergence of their traces, and traces of words converge only as scalars. Do not cite these modules as L60 without this remark.
+Before any of them goes to review, a trace-norm statement is proposed to the advisor (the finite-dimensional trace norm is CftAnyons.traceNorm).'''
+
+[[input]]
+kind = "definition"
+ref = "thermal-defect"
+
+[[input]]
+kind = "definition"
+ref = "thermal-continuity"
+
+[[input]]
+kind = "definition"
+ref = "no-energy-escape"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t is unitary with U_t X = g_t(X)"
+
+[[input]]
+kind = "module"
+name = "bands"
+ref = "heat-bands.bands"
+type = "the rank of a regular band is eventually constant"
+
+[[input]]
+kind = "module"
+name = "tail"
+ref = "heat-bands.tail"
+type = "Tr X_i(1 − band) ≤ ε eventually"
+
+[[input]]
+kind = "module"
+name = "regular"
+ref = "heat-bands.regular"
+type = "regular thresholds exist in every interval"
+
+[[output]]
+name = "formula"
+type = '''(X : K →L[ℂ] K) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (b : OrthonormalBasis κ ℂ K) (x : κ → ℝ) (hb : ∀ a, X (b a) = (x a : ℂ) • b a) (B) (δ : ℝ) (hδ : 0 < δ) : thermalDefect X δ B = 2 * ∑ a, ∑ c, x a * ‖⟪b c, B (b a)⟫_ℂ‖ ^ 2 * (1 - Real.sinc (δ * (Real.log (x a) - Real.log (x c))))'''
+statement = '''Let $K$ be finite-dimensional, $X\in\BH{K}$ injective with $0\le X\le\one$, $(b_a)$ an orthonormal basis with $Xb_a=x_ab_a$, $E_a=-\log x_a$, $B\in\BH{K}$ and $\delta>0$. With $\operatorname{sinc}(y)=\sin(y)/y$ and $\operatorname{sinc}(0)=1$, $\thd{X}{\delta}{B}=2\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\operatorname{sinc}(\delta(E_c-E_a))\big)$.'''
+lean = "CftAnyons.thermalDefect_eq_sum"
+
+[[output]]
+name = "low_band"
+type = '''(same X, B, δ) (r q : ℝ) (hq : 0 < q) (hr : r ≤ 1) (h : q ≤ r * Real.exp (-2 / δ)) : r * ‖(1 - energyBand X q) ∘L B ∘L energyBand X r‖ ^ 2 ≤ thermalDefect X δ B'''
+statement = '''For $0<r\le1$ and $0<q\le r\ee^{-2/\delta}$: $r\norm{(\one-\band{X}{q})B\band{X}{r}}^2\le\thd{X}{\delta}{B}$.'''
+lean = "CftAnyons.band_le_thermalDefect"
+
+[[output]]
+name = "equivalence"
+type = '''(P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) : P.ThermallyContinuous B ↔ P.NoEscape B'''
+statement = '''A bounded family of probes on a heat limit is thermally continuous (\dref{thermal-continuity}) if and only if it does not escape to high energy (\dref{no-energy-escape}). No weak limit is needed.'''
+lean = "CftAnyons.HeatLimit.thermallyContinuous_iff_noEscape"
