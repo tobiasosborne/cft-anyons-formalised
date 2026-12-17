@@ -1,0 +1,178 @@
+\modulehead{half-e8-ring}{The half-$E_8$ fusion ring, its relations and its Frobenius--Perron dimension}
+
+\begin{statement}
+Labels are $\funit,x,y,t$ \dref{half-e8-labels} and $\gold=(1+\sqrt5)/2$.
+\begin{itemize}[nosep]
+\item \textup{\textsf{axioms}.} The multiplication table of \dref{half-e8-fusion-ring} on the free abelian group with basis
+$\bas{\funit},\bas{x},\bas{y},\bas{t}$ defines an associative unital ring, and with $\dual{a}=a$ for every label $a$ it
+is a fusion ring. The ring is commutative.
+\item \textup{\textsf{relations}.} In the half-$E_8$ fusion ring $\bas{t}^2=1+\bas{t}$, $\bas{x}\bas{t}=\bas{y}$ and
+$\bas{x}^2=1+\bas{x}+\bas{y}$.
+\item \textup{\textsf{fpdim}.} There is a ring homomorphism $d$ from the half-$E_8$ fusion ring to $\RR$ with
+$d_{\funit}=1$, $d_x=1+2\cos(\pi/15)$, $d_y=\gold\,(1+2\cos(\pi/15))$ and $d_t=\gold$. It is a Frobenius--Perron
+dimension.
+\item \textup{\textsf{site}.} Let $d$ be the Frobenius--Perron dimension of fpdim and $X=1+\bas{x}+\bas{y}+\bas{t}$. Then
+$X^2=4+9\bas{x}+14\bas{y}+6\bas{t}$, $d(X)=\gold^2(1+d_x)$ and $\sum_a d_a^2=(1+\gold^2)(1+d_x^2)$.
+\item \textup{\textsf{nonintegral}.} For the Frobenius--Perron dimension of fpdim, neither $d_x$ nor $d_t$ is an integer.
+\end{itemize}
+\end{statement}
+
+\begin{proof}
+Let $R$ be the free abelian group with basis $\bas{\funit},\bas{x},\bas{y},\bas{t}$. Let $c_{ab}^w\in\ZZ$, for labels
+$a,b,w$, be the coefficient of $w$ in the product $ab$ of the table, where the table is completed by
+$\funit a=a\funit=a$ and $ba=ab$. Explicitly, the entry in row $a$ and column $b$ is $ab$:
+\[
+\begin{array}{c|cccc}
+ & \funit & x & y & t\\\hline
+\funit & \funit & x & y & t\\
+x & x & \funit+x+y & x+2y+t & y\\
+y & y & x+2y+t & \funit+2x+3y+t & x+y\\
+t & t & y & x+y & \funit+t
+\end{array}
+\]
+Give $R$ the $\ZZ$-bilinear product with $\bas{a}\bas{b}=\sum_w c_{ab}^w\bas{w}$, not yet known to be associative.
+Let $L_a$ be the integer matrix with rows and columns indexed by the labels in the order $\funit,x,y,t$ and entry
+$(L_a)_{w,b}=c_{ab}^w$, so that column $b$ of $L_a$ lists the coefficients of $ab$. Let $I$ be the identity matrix.
+
+\step{1}{1} $\bas{\funit}$ is a two-sided unit of $R$, the product of $R$ is commutative, and $L_{\funit}=I$.
+\pf The first row and the first column of the table say $\bas{\funit}\bas{a}=\bas{a}\bas{\funit}=\bas{a}$ for each label
+$a$. The table is symmetric. Both extend from the basis to $R$ by bilinearity. The first row also says
+$c_{\funit b}^w=1$ if $w=b$ and $0$ otherwise, which is $L_{\funit}=I$.
+
+\step{1}{2} The product of $R$ is associative if
+\begin{equation*}
+L_aL_b=\sum_w c_{ab}^wL_w\qquad\text{for all labels }a,b. \tag{A}
+\end{equation*}
+\pf Let $a,b,e,u$ be labels. The coefficient of $\bas{u}$ in $(\bas{a}\bas{b})\bas{e}$ is
+$\sum_w c_{ab}^wc_{we}^u=\sum_w c_{ab}^w(L_w)_{u,e}$. The coefficient of $\bas{u}$ in $\bas{a}(\bas{b}\bas{e})$ is
+$\sum_w c_{be}^wc_{aw}^u=\sum_w(L_a)_{u,w}(L_b)_{w,e}=(L_aL_b)_{u,e}$. By (A) they agree for all $e,u$, so
+$(\bas{a}\bas{b})\bas{e}=\bas{a}(\bas{b}\bas{e})$ for all labels $a,b,e$. Both sides of $(uv)w=u(vw)$ are
+$\ZZ$-trilinear in $u,v,w\in R$, so it holds on $R$.
+
+\step{1}{3} $L_x,L_y,L_t$ are the matrices
+\[
+L_x=\begin{pmatrix}0&1&0&0\\1&1&1&0\\0&1&2&1\\0&0&1&0\end{pmatrix},\quad
+L_y=\begin{pmatrix}0&0&1&0\\0&1&2&1\\1&2&3&1\\0&1&1&0\end{pmatrix},\quad
+L_t=\begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&1&0\\1&0&0&1\end{pmatrix}.
+\]
+\pf Read the columns from the rows $x$, $y$, $t$ of the table. For instance the columns of $L_x$ are the coefficients
+of $x$, $\funit+x+y$, $x+2y+t$ and $y$.
+
+\step{1}{4} $L_x^2=I+L_x+L_y$, $L_xL_t=L_y$, $L_tL_x=L_y$ and $L_t^2=I+L_t$.
+\pf By multiplication of the matrices of $\langle1\rangle3$:
+\[
+L_x^2=\begin{pmatrix}1&1&1&0\\1&3&3&1\\1&3&6&2\\0&1&2&1\end{pmatrix},\quad
+L_xL_t=L_tL_x=\begin{pmatrix}0&0&1&0\\0&1&2&1\\1&2&3&1\\0&1&1&0\end{pmatrix},\quad
+L_t^2=\begin{pmatrix}1&0&0&1\\0&1&1&0\\0&1&2&0\\1&0&0&2\end{pmatrix},
+\]
+and these are $I+L_x+L_y$, $L_y$ and $I+L_t$ entry by entry.
+
+\step{1}{5} (A) holds for all sixteen pairs of labels.
+\pf If $a=\funit$ or $b=\funit$, then (A) reads $L_b=L_b$ or $L_a=L_a$ by $\langle1\rangle1$. For the pairs $(x,x)$,
+$(x,t)$, $(t,x)$ and $(t,t)$ it is $\langle1\rangle4$, by the table. The other five pairs follow from
+$\langle1\rangle4$, as associativity and distributivity hold for matrices:
+\step{2}{1} $L_yL_t=L_x+L_y$ and $L_tL_y=L_x+L_y$.
+\pf By $\langle1\rangle4$, $L_yL_t=L_xL_t^2=L_x(I+L_t)=L_x+L_y$ and $L_tL_y=L_t^2L_x=(I+L_t)L_x=L_x+L_y$.
+\step{2}{2} $L_xL_y=L_x+2L_y+L_t$ and $L_yL_x=L_x+2L_y+L_t$.
+\pf By $\langle1\rangle4$ and $\langle2\rangle1$, $L_xL_y=L_x^2L_t=(I+L_x+L_y)L_t=L_t+L_y+(L_x+L_y)$ and
+$L_yL_x=L_tL_x^2=L_t(I+L_x+L_y)=L_t+L_y+(L_x+L_y)$.
+\step{2}{3} $L_y^2=I+2L_x+3L_y+L_t$.
+\pf By $\langle1\rangle4$, $L_y^2=(L_xL_t)(L_xL_t)=L_x(L_tL_x)L_t=L_x(L_xL_t)L_t=L_x^2L_t^2=(I+L_x+L_y)(I+L_t)$. By
+$\langle1\rangle4$ and $\langle2\rangle1$ this is $I+L_x+L_y+L_t+L_y+(L_x+L_y)$.
+\qedstep{2} \pf The right-hand sides of $\langle2\rangle1$--$\langle2\rangle3$ are $\sum_wc_{ab}^wL_w$ for
+$(a,b)=(y,t),(t,y),(x,y),(y,x),(y,y)$, by the table. With the pairs treated first, all sixteen are covered.
+
+\step{1}{6} Output axioms holds.
+\pf By $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle5$, $R$ is an associative commutative ring with unit
+$1=\bas{\funit}$, and $(\bas{a})$ is a $\ZZ$-basis by construction. The map $\dual{a}=a$ is an involution of the labels.
+It remains to check (i)--(iii) of \dref{fusion-ring}.
+(i) No entry of the table has a negative coefficient.
+(ii) The coefficient $c_{ab}^{\funit}$ is $1$ in the four diagonal entries of the table and $0$ in the twelve others,
+so it is $1$ if $b=a=\dual{a}$ and $0$ otherwise.
+(iii) The condition $c_{ab}^w=c_{\dual{b}\dual{a}}^{\dual{w}}$ reads $c_{ab}^w=c_{ba}^w$, which holds because the table
+is symmetric. The table of $R$ is the one of \dref{half-e8-fusion-ring}, so $R$ is the half-$E_8$ fusion ring.
+
+\step{1}{7} Output relations holds.
+\pf These are the products $t^2=\funit+t$, $xt=y$ and $x^2=\funit+x+y$ of \dref{half-e8-fusion-ring}, with
+$\bas{\funit}=1$.
+
+\step{1}{8} $\gold^2=1+\gold$ and $1<\gold<2$.
+\pf $\gold^2=(6+2\sqrt5)/4=1+\gold$. From $1<5<9$ we get $1<\sqrt5<3$, hence $1<\gold<2$.
+
+\step{1}{9} $2\cos(\pi/5)=\gold$.
+\pf
+\step{2}{1} Let $v=\cos(\pi/5)$. Then $4v^3+2v^2-3v-1=0$.
+\pf Since $2\pi/5=\pi-3\pi/5$, $\cos(2\pi/5)=-\cos(3\pi/5)$. The double and triple angle formulas turn this into
+$2v^2-1=-(4v^3-3v)$.
+\step{2}{2} $v>0$ and $(2v)^2=2v+1$.
+\pf $v>0$ because $0<\pi/5<\pi/2$. The polynomial of $\langle2\rangle1$ is $(v+1)(4v^2-2v-1)$, and $v+1\ne0$.
+\step{2}{3} $(2v-\gold)(2v+\gold-1)=0$.
+\pf The product is $(2v)^2-2v-(\gold^2-\gold)$, which is $(2v)^2-2v-1=0$ by $\langle1\rangle8$ and
+$\langle2\rangle2$.
+\qedstep{2} \pf $2v+\gold-1>0$ by $\langle2\rangle2$ and $\langle1\rangle8$, so $2v=\gold$ by $\langle2\rangle3$.
+
+\step{1}{10} Let $\theta=\pi/15$ and $D=1+2\cos\theta$. Then $D^2=1+D+\gold D$.
+\pf
+\step{2}{1} $2\cos\theta-2\cos4\theta=2\cos6\theta$.
+\pf By $\cos\alpha-\cos\beta=2\sin\frac{\alpha+\beta}2\sin\frac{\beta-\alpha}2$, the left side is
+$4\sin\frac{5\theta}2\sin\frac{3\theta}2=4\sin\frac\pi6\sin\frac\pi{10}=2\sin\frac\pi{10}$. Moreover
+$\sin\frac\pi{10}=\cos(\frac\pi2-\frac\pi{10})=\cos\frac{2\pi}5=\cos6\theta$.
+\step{2}{2} $2\cos6\theta=\gold-1$.
+\pf $3\theta=\pi/5$, so by the double angle formula, $\langle1\rangle9$ and $\langle1\rangle8$,
+$2\cos6\theta=(2\cos3\theta)^2-2=\gold^2-2=\gold-1$.
+\step{2}{3} $\gold\cdot2\cos\theta=2\cos2\theta+2\cos4\theta$.
+\pf $\gold=2\cos3\theta$ by $\langle1\rangle9$, and $2\cos\alpha\cos\beta=\cos(\alpha-\beta)+\cos(\alpha+\beta)$ with
+$\alpha=3\theta$, $\beta=\theta$.
+\step{2}{4} Let $u=2\cos\theta$. Then $u^2=1+\gold+(\gold-1)u$.
+\pf By the double angle formula $u^2=2+2\cos2\theta$. By $\langle2\rangle3$ this is $2+\gold u-2\cos4\theta$. By
+$\langle2\rangle1$ and $\langle2\rangle2$, $2\cos4\theta=u-(\gold-1)$, which gives
+$u^2=2+\gold u-u+\gold-1$.
+\qedstep{2} \pf As $D=1+u$, $\langle2\rangle4$ gives $D^2=1+2u+u^2=2+\gold+(1+\gold)u=1+(1+\gold)(1+u)=1+D+\gold D$.
+
+\step{1}{11} Let $d\colon R\to\RR$ be the $\ZZ$-linear map with $d(\bas{\funit})=1$, $d(\bas{x})=D$,
+$d(\bas{y})=\gold D$ and $d(\bas{t})=\gold$. Then $d$ is a ring homomorphism.
+\pf The map $d$ exists since $(\bas{a})$ is a basis, and $d(1)=1$. Both $d(uv)$ and $d(u)d(v)$ are bilinear in
+$u,v\in R$ and symmetric ($\langle1\rangle1$), so it suffices to check $d(\bas{a})d(\bas{b})=\sum_wc_{ab}^wd(\bas{w})$
+for one order of each pair of labels. If one of them is $\funit$ this is $1\cdot d(\bas{b})=d(\bas{b})$. The other six
+follow from $\gold^2=1+\gold$ ($\langle1\rangle8$) and $D^2=1+D+\gold D$ ($\langle1\rangle10$):
+\begin{align*}
+xx:&\quad D^2=1+D+\gold D; \qquad\qquad xt:\quad D\cdot\gold=\gold D; \qquad\qquad tt:\quad \gold^2=1+\gold;\\
+yt:&\quad \gold D\cdot\gold=(1+\gold)D=D+\gold D;\\
+xy:&\quad D\cdot\gold D=\gold(1+D+\gold D)=\gold+\gold D+(1+\gold)D=D+2\gold D+\gold;\\
+yy:&\quad (\gold D)^2=(1+\gold)D^2=D^2+\gold D^2=(1+D+\gold D)+(D+2\gold D+\gold)=1+2D+3\gold D+\gold.
+\end{align*}
+The right-hand sides are $\sum_wc_{ab}^wd(\bas{w})$ by the table.
+
+\step{1}{12} Output fpdim holds, with the $d$ of $\langle1\rangle11$.
+\pf The values of $d$ are the stated ones by the definition of $D$ in $\langle1\rangle10$. Since $0<\pi/15<\pi/2$,
+$\cos(\pi/15)>0$ and $D>1$. With $\gold>1$ ($\langle1\rangle8$), the four values $1,D,\gold D,\gold$ are positive. So
+$d$ is a Frobenius--Perron dimension by \dref{fp-dimension} and $\langle1\rangle11$.
+
+\step{1}{13} $X^2=4+9\bas{x}+14\bas{y}+6\bas{t}$ for $X=1+\bas{x}+\bas{y}+\bas{t}$.
+\pf By $\langle1\rangle1$, $X^2$ is the sum of all sixteen entries of the table. These are $1+\bas{x}+\bas{y}+\bas{t}$
+in row $\funit$, $\bas{x}+(1+\bas{x}+\bas{y})+(\bas{x}+2\bas{y}+\bas{t})+\bas{y}=1+3\bas{x}+4\bas{y}+\bas{t}$ in row
+$x$, $\bas{y}+(\bas{x}+2\bas{y}+\bas{t})+(1+2\bas{x}+3\bas{y}+\bas{t})+(\bas{x}+\bas{y})
+=1+4\bas{x}+7\bas{y}+2\bas{t}$ in row $y$, and
+$\bas{t}+\bas{y}+(\bas{x}+\bas{y})+(1+\bas{t})=1+\bas{x}+2\bas{y}+2\bas{t}$ in row $t$. The sum of the four is the
+claim.
+
+\step{1}{14} Output site holds.
+\pf The first formula is $\langle1\rangle13$. With the values of $\langle1\rangle12$ and $1+\gold=\gold^2$
+($\langle1\rangle8$), $d(X)=1+d_x+\gold d_x+\gold=(1+\gold)(1+d_x)=\gold^2(1+d_x)$ and
+$\sum_ad_a^2=1+d_x^2+\gold^2d_x^2+\gold^2=(1+\gold^2)(1+d_x^2)$.
+
+\step{1}{15} Output nonintegral holds.
+\pf No integer lies strictly between two consecutive integers. By $\langle1\rangle8$, $1<d_t<2$. The cosine is strictly
+decreasing on $[0,\pi]$ and $0<\pi/15<\pi/3$, so $1/2<\cos(\pi/15)<1$ and $2<d_x<3$.
+
+\qedstep{1} \pf By $\langle1\rangle6$, $\langle1\rangle7$, $\langle1\rangle12$, $\langle1\rangle14$ and
+$\langle1\rangle15$.
+\end{proof}
+
+\begin{remark}
+Associativity is the finite statement (A), or equally $\sum_wc_{ab}^wc_{we}^u=\sum_wc_{be}^wc_{aw}^u$ for the $4^4$
+choices of $a,b,e,u$, which \texttt{decide} can settle in place of $\langle1\rangle3$--$\langle1\rangle5$. Apart from the
+hand derivation above, the matrices, (A), all $64$ basis triples and $X^2$ were checked in exact integer arithmetic by a
+script. The outputs site and nonintegral use only the four values of $d$ and, for $X$, additivity. Not proved here: that
+the even part of the $E_8$ module category of $SU(2)_{28}$ has this fusion ring.
+\end{remark}
