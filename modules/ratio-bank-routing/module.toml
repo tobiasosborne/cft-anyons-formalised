@@ -2,16 +2,17 @@ id = "ratio-bank-routing"
 title = "The bank of any ratio routes modes near each Fermi point exactly and contracts the others"
 kind = "theorem"
 strand = "modes"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "5560cdbf79588e77a0e3b6444401c05ea4ec57d5e2547a68d76c40d054a27d3c"
 rows = ["W42"]
 source_files = ["research/variable-bank.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.RatioBankRouting"
 prover = "GPT-6.2 Sol"
-reviewer = ""
+reviewer = "Claude Opus 5.5"
 notes = '''Item 3 of Theorem W42, for any symmetric transition. A mode with label $j$ on $n$ sites has angular
 distance $\frac{2\pi}n\min_{k\in\ZZ,\,\epsilon=\pm1}\abs{j-\epsilon n/4-kn}$ to the nearer Fermi point $\pm\pi/2$.
-The source's stable range $\abs{j_F}<3a/4$ is contained in $\abs{j_F}\le a-h$ because $h<a/4$.'''
+The Fermi points modulo $n$ are the set $n/4+(n/2)\ZZ$, which the type of contraction uses. The source's stable range $\abs{j_F}<3a/4$ is contained in $\abs{j_F}\le a-h$ because $h<a/4$.'''
 
 [[input]]
 kind = "module"
@@ -49,14 +50,17 @@ ref = "boundary-twist"
 name = "route"
 type = '''(d : RatioBank) (α) (j : ℝ) (hj : j ∈ ℤ + α) :
   (h ≤ j → j ≤ 2a - h → d.map α (planeWave N j in the coarse summand) = planeWave M (j + D)) ∧
-  (-2a + h ≤ j → j ≤ -h → d.map α (planeWave N j in the coarse summand) = planeWave M (j - D))'''
+  (-2a + h ≤ j → j ≤ -h → d.map α (planeWave N j in the coarse summand) = planeWave M (j - D))
+  (the Fermi-coordinate form is the substitution j = ±a + j_F)'''
 statement = '''Let $j\in\ZZ+\alpha$. If $h\le j\le2a-h$ then $\Qb{\alpha}\pw{N}{j}=\pw{M}{j+D}$, and if $-2a+h\le j\le-h$ then $\Qb{\alpha}\pw{N}{j}=\pw{M}{j-D}$. In Fermi coordinates, $\Qb{\alpha}\pw{N}{\epsilon a+j_F}=\pw{M}{\epsilon b+j_F}$ for $\epsilon=\pm1$ whenever $\abs{j_F}\le a-h$ and $\epsilon a+j_F\in\ZZ+\alpha$.'''
 lean = "CftAnyons.RatioBank.map_planeWave_of_routed"
 
 [[output]]
 name = "contraction"
-type = '''(d : RatioBank) (α) (j q : ℝ) (hj : j ∈ ℤ + α) (hq : q ∈ ℤ + α)
-  (hne : ⟪planeWave M q, d.map α (planeWave N j in the coarse summand)⟫_ℂ ≠ 0) :
-  fermiDist M q ≤ ρ (a / b) * fermiDist N j, with ρ u = u * (5 - u) / (3 + u), and ρ (a / b) < 1'''
+type = '''(d : RatioBank) (α) (hα : 0 < α ∧ α ≤ 1) : with u = a / b,
+  u * (5 - u) / (3 + u) < 1 ∧ ∀ j q : ℝ, j ∈ ℤ + α → q ∈ ℤ + α →
+    ⟪planeWave M q, d.map α (planeWave N j in the coarse summand)⟫_ℂ ≠ 0 →
+    2π / M * Metric.infDist q {x | ∃ k : ℤ, x = M/4 + k * (M/2)} ≤
+      u * (5 - u) / (3 + u) * (2π / N * Metric.infDist j {x | ∃ k : ℤ, x = N/4 + k * (N/2)})'''
 statement = '''For $n\in\{N,M\}$ and real $j$ let $d_n(j)=\frac{2\pi}n\min_{k\in\ZZ,\,\epsilon=\pm1}\abs{j-\epsilon n/4-kn}$, the angular distance of the mode $j$ to the nearer Fermi point. Put $u=a/b$ and $\varrho(u)=u\frac{5-u}{3+u}$. Then $\varrho(u)<1$, and for all labels $j,q\in\ZZ+\alpha$ with $\ip{\pw{M}{q}}{\Qb{\alpha}\pw{N}{j}}\ne0$ one has $d_M(q)\le\varrho(u)\,d_N(j)$.'''
 lean = "CftAnyons.RatioBank.fermiDist_le"
