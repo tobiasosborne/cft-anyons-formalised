@@ -46,6 +46,7 @@ import CftAnyons.ForMathlib.ExteriorPowerMap
 import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FinRotate
+import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots

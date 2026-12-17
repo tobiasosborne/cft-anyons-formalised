@@ -9,6 +9,7 @@ public import CftAnyons.Defs.DGamma
 public import CftAnyons.Defs.FourierInjection
 public import CftAnyons.Defs.LatticeLaplacian
 public import CftAnyons.ForMathlib.DiagonalBasis
+public import CftAnyons.ForMathlib.FinsetCut
 public import CftAnyons.ForMathlib.ExteriorPowerMap
 public import CftAnyons.Results.Modes.PlaneWaves
 
@@ -319,5 +320,500 @@ theorem fourierInjection_energy (α : ℝ) (p : ℕ) :
   refine ⟨fun n _ q hq ↦ ⟨laplacian_wave α n q hq, energy_error n q⟩, ?_⟩
   intro N M hN hNM
   exact ⟨map_wedge α p N M hN hNM, norm_energy_commutator α p N M hN hNM⟩
+
+private def labels (α : ℝ) (n : ℕ) : Fin n ↪o ℝ :=
+  OrderEmbedding.ofStrictMono (fun i ↦ label α n i.rev) (by
+    intro i j hij
+    have hr : j.rev < i.rev := Fin.rev_lt_rev.mpr hij
+    have hr' : ((j.rev : ℕ) : ℝ) < (i.rev : ℕ) := by exact_mod_cast hr
+    exact sub_lt_sub_left hr' _)
+
+private def windowFinset (α : ℝ) (n : ℕ) : Finset ℝ :=
+  Finset.univ.map (labels α n).toEmbedding
+
+private theorem mem_windowFinset {α : ℝ} {n : ℕ} {q : ℝ} :
+    q ∈ windowFinset α n ↔ q ∈ window α n := by
+  rw [mem_window_iff]
+  simp only [windowFinset, Finset.mem_map, Finset.mem_univ, true_and]
+  refine ⟨fun ⟨i, hi⟩ ↦ ⟨i.rev, hi⟩, fun ⟨i, hi⟩ ↦ ⟨i.rev, ?_⟩⟩
+  change label α n i.rev.rev = q
+  rwa [Fin.rev_rev]
+
+private theorem windowFinset_card (α : ℝ) (n : ℕ) : (windowFinset α n).card = n := by
+  simp [windowFinset]
+
+private abbrev groundIndex (α : ℝ) (p n : ℕ) :=
+  {J : Set.powersetCard ℝ p // J.1 ⊆ windowFinset α n}
+
+private def windowIndexEquiv (α : ℝ) (p n : ℕ) :
+    Set.powersetCard (Fin n) p ≃ groundIndex α p n := by
+  classical
+  let e := (labels α n).toEmbedding
+  let f (J : Set.powersetCard (Fin n) p) : groundIndex α p n :=
+    ⟨Set.powersetCard.map p e J, Finset.map_subset_map.mpr (Finset.subset_univ _)⟩
+  refine Equiv.ofBijective f ⟨?_, ?_⟩
+  · intro J K h
+    exact Subtype.ext (Finset.map_injective e (congrArg (fun x : groundIndex α p n ↦ x.1.1) h))
+  · intro J
+    let A := J.1.1.preimage e e.injective.injOn
+    have he : A.map e = J.1.1 := by
+      rw [Finset.map_eq_image, Finset.image_preimage]
+      apply Finset.filter_eq_self.mpr
+      intro q hq
+      obtain ⟨i, _, hi⟩ := Finset.mem_map.mp (J.2 hq)
+      exact ⟨i, hi⟩
+    refine ⟨ofCard (show A.card = p from ?_), Subtype.ext (Subtype.ext he)⟩
+    rw [← Finset.card_map (f := e), he]
+    exact J.1.2
+
+private def windowWedge (p n : ℕ) (J : Set.powersetCard ℝ p) :
+    ⋀[ℂ]^p (EuclideanSpace ℂ (Fin n)) :=
+  ιMulti_family ℂ p (fun q ↦ planeWaveVec n (-q)) J
+
+private theorem exists_window_wedge_basis (α : ℝ) (p n : ℕ) [NeZero n] :
+    ∃ b : OrthonormalBasis (Set.powersetCard (Fin n) p) ℂ (⋀[ℂ]^p (EuclideanSpace ℂ (Fin n))),
+      ∀ J, b J = windowWedge p n (windowIndexEquiv α p n J).1 := by
+  obtain ⟨b, hb⟩ := exists_window_basis α n
+  let c := b.reindex Fin.revPerm
+  refine ⟨c.exteriorPowerComplex p, fun J ↦ ?_⟩
+  rw [c.coe_exteriorPowerComplex, ιMulti_family, windowWedge, ιMulti_family]
+  have he : (labels α n) ∘ (ofFinEmbEquiv.symm J) =
+      ⇑(ofFinEmbEquiv.symm (windowIndexEquiv α p n J).1) := by
+    refine Finset.orderEmbOfFin_unique _ (fun i ↦ ?_) ((labels α n).strictMono.comp
+      (ofFinEmbEquiv.symm J).strictMono)
+    change labels α n (ofFinEmbEquiv.symm J i) ∈ J.1.map (labels α n).toEmbedding
+    exact Finset.mem_map.mpr ⟨_, (mem_range_ofFinEmbEquiv_symm_iff_mem J _).1 ⟨i, rfl⟩, rfl⟩
+  congr 1
+  funext i
+  change (b.reindex Fin.revPerm) (ofFinEmbEquiv.symm J i) =
+    planeWaveVec n (-ofFinEmbEquiv.symm (windowIndexEquiv α p n J).1 i)
+  rw [OrthonormalBasis.reindex_apply, hb]
+  exact congrArg (fun q : ℝ ↦ planeWaveVec n (-q)) (congrFun he i)
+
+private theorem abs_le_of_mem_window {α : ℝ} {n : ℕ} {q : ℝ} (h : q ∈ window α n) :
+    |q| ≤ (n : ℝ) / 2 := abs_le.mpr ⟨by simpa only [neg_div] using h.2.1.le, h.2.2⟩
+
+private theorem energy_abs (n : ℕ) (q : ℝ) : energy n |q| = energy n q := by
+  by_cases h : 0 ≤ q
+  · rw [abs_of_nonneg h]
+  · rw [abs_of_neg (lt_of_not_ge h)]
+    unfold energy
+    rw [show Real.pi * -q / n = -(Real.pi * q / n) by ring, Real.sin_neg, neg_sq]
+
+private theorem energy_strictMono (n : ℕ) (hn : 1 ≤ n) :
+    StrictMonoOn (energy n) (Set.Icc 0 ((n : ℝ) / 2)) := by
+  have hn' : 0 < (n : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (show n ≠ 0 by omega)
+  have hp := Real.pi_pos
+  intro a ha b hb hab
+  have h (x : ℝ) (hx : x ∈ Set.Icc 0 ((n : ℝ) / 2)) :
+      Real.pi * x / n ∈ Set.Icc 0 (Real.pi / 2) := by
+    refine ⟨div_nonneg (mul_nonneg hp.le hx.1) hn'.le, (div_le_iff₀ hn').2 ?_⟩
+    have := hx.2
+    nlinarith
+  have hsa := h a ha
+  have hsb := h b hb
+  have hsin := Real.strictMonoOn_sin
+    ⟨by linarith [hsa.1], hsa.2⟩ ⟨by linarith [hsb.1], hsb.2⟩
+    (div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hab hp) hn')
+  have ha₀ := Real.sin_nonneg_of_nonneg_of_le_pi hsa.1 (by linarith [hsa.2])
+  unfold energy
+  exact mul_lt_mul_of_pos_left (pow_lt_pow_left₀ hsin ha₀ (by decide)) (by positivity)
+
+private def cutMin (α : ℝ) (p : ℕ) (A : Finset ℝ) : Prop :=
+  (∀ q ∈ windowFinset α p \ A, q = (p : ℝ) / 2) ∧
+  (∀ q ∈ A \ windowFinset α p, q = -(p : ℝ) / 2)
+
+private theorem compare_cut (α : ℝ) (p : ℕ) (A : Finset ℝ) (hc : A.card = p)
+    (hcoset : ∀ q ∈ A, ∃ k : ℤ, q = α + k) (B : Set ℝ)
+    (hB : ∀ q ∈ A ∪ windowFinset α p, |q| ∈ B) (hpB : (p : ℝ) / 2 ∈ B)
+    (f : ℝ → ℝ) (hf : StrictMonoOn f B) :
+    (∑ q ∈ windowFinset α p, f |q|) ≤ ∑ q ∈ A, f |q| ∧
+      ((∑ q ∈ A, f |q|) = (∑ q ∈ windowFinset α p, f |q|) ↔ cutMin α p A) := by
+  classical
+  let S := windowFinset α p
+  let r : ℝ := p / 2
+  have hs (q) (hq : q ∈ S \ A) : q ∈ window α p :=
+    mem_windowFinset.mp (Finset.mem_sdiff.mp hq).1
+  have ha (q) (hq : q ∈ A \ S) : q ∉ Set.Ioc (-r) r := by
+    intro h
+    exact (Finset.mem_sdiff.mp hq).2 (mem_windowFinset.mpr
+      ⟨hcoset q (Finset.mem_sdiff.mp hq).1, by simpa [r, neg_div] using h⟩)
+  have hsa (q) (hq : q ∈ S \ A) : |q| ∈ B :=
+    hB q (Finset.mem_union_right A (Finset.mem_sdiff.mp hq).1)
+  have haa (q) (hq : q ∈ A \ S) : |q| ∈ B :=
+    hB q (Finset.mem_union_left S (Finset.mem_sdiff.mp hq).1)
+  have hl (q) (hq : q ∈ A \ S) : r ≤ |q| := by
+    by_contra! h
+    exact ha q hq ⟨(abs_lt.mp h).1, (abs_lt.mp h).2.le⟩
+  obtain ⟨hle, he⟩ := Finset.sum_cut ((windowFinset_card α p).trans hc.symm)
+    (fun q ↦ f |q|) (f r)
+    (fun q hq ↦ hf.monotoneOn (hsa q hq) hpB (abs_le_of_mem_window (hs q hq)))
+    (fun q hq ↦ hf.monotoneOn hpB (haa q hq) (hl q hq))
+  refine ⟨hle, he.trans ?_⟩
+  constructor
+  · rintro ⟨hS, hA⟩
+    refine ⟨fun q hq ↦ ?_, fun q hq ↦ ?_⟩
+    · rcases abs_choice q with h | h <;> have heq := hf.injOn (hsa q hq) hpB (hS q hq)
+      · linarith
+      · have := (hs q hq).2.1
+        linarith
+    · rcases abs_choice q with h | h <;> have heq := hf.injOn (haa q hq) hpB (hA q hq)
+      · exfalso
+        apply ha q hq
+        have hr : 0 ≤ r := by positivity
+        have hpp : 0 < r := by
+          by_contra! hh
+          have hp : p = 0 := by
+            have : (p : ℝ) = 0 := by dsimp [r] at *; linarith
+            exact_mod_cast this
+          have he : A = ∅ := Finset.card_eq_zero.mp (hc.trans hp)
+          simp [he] at hq
+        dsimp [r] at hpp ⊢
+        exact ⟨by linarith, by linarith⟩
+      · linarith
+  · rintro ⟨hS, hA⟩
+    have hr : 0 ≤ r := by positivity
+    exact ⟨fun q hq ↦ by rw [hS q hq, abs_of_nonneg hr],
+      fun q hq ↦ by rw [hA q hq, neg_div, abs_neg, abs_of_nonneg hr]⟩
+
+private def minimumSets (α : ℝ) (p n : ℕ) : Set (Set.powersetCard ℝ p) :=
+  {J | J.1 ⊆ windowFinset α n ∧ cutMin α p J.1}
+
+private def groundEnergy (α : ℝ) (p n : ℕ) : ℝ :=
+  ∑ q ∈ windowFinset α p, energy n q
+
+private theorem windowFinset_mono (α : ℝ) {p n : ℕ} (h : p ≤ n) :
+    windowFinset α p ⊆ windowFinset α n :=
+  fun _ hq ↦ mem_windowFinset.mpr (window_mono α h (mem_windowFinset.mp hq))
+
+private theorem compare_energy (α : ℝ) (p n : ℕ) (hn : 1 ≤ n) (hp : p ≤ n)
+    (J : Set.powersetCard ℝ p) (hJ : J.1 ⊆ windowFinset α n) :
+    groundEnergy α p n ≤ ∑ q ∈ J.1, energy n q ∧
+      ((∑ q ∈ J.1, energy n q) = groundEnergy α p n ↔ cutMin α p J.1) := by
+  classical
+  simpa only [energy_abs, groundEnergy] using compare_cut α p J.1 J.2
+    (fun q hq ↦ (mem_windowFinset.mp (hJ hq)).1) (Set.Icc 0 ((n : ℝ) / 2))
+    (fun q hq ↦ ⟨abs_nonneg _, abs_le_of_mem_window (mem_windowFinset.mp
+      ((Finset.union_subset hJ (windowFinset_mono α hp)) hq))⟩)
+    ⟨by positivity, by gcongr⟩ (energy n) (energy_strictMono n hn)
+
+private theorem compare_radii (α : ℝ) (p : ℕ) (J : Set.powersetCard ℝ p)
+    (hJ : ∀ q ∈ J.1, ∃ k : ℤ, q = α + k) :
+    (∑ q ∈ windowFinset α p, |q|) ≤ ∑ q ∈ J.1, |q| ∧
+      ((∑ q ∈ J.1, |q|) = (∑ q ∈ windowFinset α p, |q|) ↔ cutMin α p J.1) := by
+  classical
+  exact compare_cut α p J.1 J.2 hJ Set.univ (fun _ _ ↦ trivial) trivial id
+    (strictMono_id.strictMonoOn _)
+
+private theorem sum_on_wedge (p n : ℕ) [NeZero n] (α : ℝ) (J : Set.powersetCard ℝ p)
+    (hJ : J.1 ⊆ windowFinset α n) :
+    dGamma p (latticeLaplacian n (twist α)) (windowWedge p n J) =
+      (↑(∑ q ∈ J.1, energy n q) : ℂ) • windowWedge p n J := by
+  have he : ∑ q ∈ J.1, energy n q = ∑ i, energy n (ofFinEmbEquiv.symm J i) := by
+    conv_lhs => rw [← J.1.map_orderEmbOfFin_univ J.2, Finset.sum_map]
+    rfl
+  rw [he, Complex.ofReal_sum]
+  exact energy_on_wedge α p n _ fun i ↦
+    (mem_windowFinset.mp (hJ ((mem_range_ofFinEmbEquiv_symm_iff_mem J _).1 ⟨i, rfl⟩))).1
+
+private theorem ground_spectral (α : ℝ) (p n : ℕ) (hn : 1 ≤ n) (hp : p ≤ n) :
+    letI : NeZero n := ⟨by omega⟩
+    let H := dGamma p (latticeLaplacian n (twist α))
+    IsLeast {t : ℝ | Module.End.HasEigenvalue H (t : ℂ)} (groundEnergy α p n) ∧
+      Module.End.eigenspace H (groundEnergy α p n : ℂ) =
+        Submodule.span ℂ (windowWedge p n '' minimumSets α p n) ∧
+      Module.finrank ℂ (Module.End.eigenspace H (groundEnergy α p n : ℂ)) =
+        (minimumSets α p n).ncard := by
+  classical
+  intro H
+  let : NeZero n := ⟨by omega⟩
+  obtain ⟨b, hb⟩ := exists_window_wedge_basis α p n
+  let e := windowIndexEquiv α p n
+  let d (I : Set.powersetCard (Fin n) p) : ℂ := ↑(∑ q ∈ (e I).1.1, energy n q)
+  have hd (I) : H (b I) = d I • b I := by
+    rw [hb]
+    exact sum_on_wedge p n α (e I).1 (e I).2
+  have hE (I) : groundEnergy α p n ≤ ∑ q ∈ (e I).1.1, energy n q :=
+    (compare_energy α p n hn hp _ (e I).2).1
+  have hmin (I) : d I = (groundEnergy α p n : ℂ) ↔ (e I).1 ∈ minimumSets α p n :=
+    Complex.ofReal_injective.eq_iff.trans
+      ((compare_energy α p n hn hp _ (e I).2).2.trans (by simp [minimumSets, (e I).2]))
+  let I₀ : groundIndex α p n := ⟨ofCard (windowFinset_card α p), windowFinset_mono α hp⟩
+  have hI₀ : d (e.symm I₀) = (groundEnergy α p n : ℂ) := by simp [d, I₀, groundEnergy]
+  have hs : b '' {I | d I = (groundEnergy α p n : ℂ)} =
+      windowWedge p n '' minimumSets α p n := by
+    ext x
+    constructor
+    · rintro ⟨I, hI, rfl⟩
+      exact ⟨(e I).1, (hmin I).1 hI, (hb I).symm⟩
+    · rintro ⟨J, hJ, rfl⟩
+      let I := e.symm ⟨J, hJ.1⟩
+      have hI : e I = ⟨J, hJ.1⟩ := e.apply_symm_apply _
+      refine ⟨I, (hmin _).2 (by simpa only [hI] using hJ), ?_⟩
+      rw [hb, show windowIndexEquiv α p n I = e I from rfl, hI]
+  have hncard : ({I | d I = (groundEnergy α p n : ℂ)} :
+      Set (Set.powersetCard (Fin n) p)).ncard = (minimumSets α p n).ncard := by
+    refine Set.BijOn.ncard_eq (f := fun I ↦ (e I).1) ⟨fun I hI ↦ (hmin I).1 hI, ?_, ?_⟩
+    · intro I _ J _ h
+      exact e.injective (Subtype.ext h)
+    · intro J hJ
+      let I := e.symm ⟨J, hJ.1⟩
+      have hI : e I = ⟨J, hJ.1⟩ := e.apply_symm_apply _
+      exact ⟨I, (hmin _).2 (by simpa only [hI] using hJ), congrArg Subtype.val hI⟩
+  have hei := b.toBasis.hasEigenvalue_iff_of_diagonal H d hd
+  refine ⟨⟨(hei _).2 ⟨e.symm I₀, hI₀⟩, ?_⟩, ?_, ?_⟩
+  · intro t ht
+    obtain ⟨I, hI⟩ := (hei (t : ℂ)).1 ht
+    exact (hE I).trans_eq (Complex.ofReal_injective hI)
+  · rw [b.toBasis.eigenspace_eq_span_of_diagonal H d hd, b.coe_toBasis, hs]
+  · rw [b.toBasis.eigenspace_eq_span_of_diagonal H d hd, b.coe_toBasis,
+      finrank_span_set_eq_ncard (b.orthonormal.linearIndependent.linearIndepOn_id.mono
+        (Set.image_subset_range _ _)),
+      Set.ncard_image_of_injective _ b.orthonormal.linearIndependent.injective, hncard]
+
+private theorem cutMin_other (α : ℝ) (p : ℕ) {A : Finset ℝ} (hc : A.card = p)
+    (hcut : cutMin α p A) (hne : A ≠ windowFinset α p) :
+    let r : ℝ := p / 2
+    r ∈ windowFinset α p ∧ -r ∈ A ∧
+      A = insert (-r) ((windowFinset α p).erase r) := by
+  classical
+  intro r
+  let S := windowFinset α p
+  have hc' : S.card = A.card := (windowFinset_card α p).trans hc.symm
+  obtain ⟨a, ha⟩ := Finset.sdiff_nonempty.mpr
+    (fun hs ↦ hne (Finset.eq_of_subset_of_card_le hs hc'.ge).symm)
+  obtain ⟨b, hb⟩ := Finset.sdiff_nonempty.mpr
+    (fun hs ↦ hne (Finset.eq_of_subset_of_card_le hs hc'.le))
+  have hs := Finset.mem_sdiff.mp ha
+  have ht := Finset.mem_sdiff.mp hb
+  have hsa : a = r := hcut.1 a ha
+  have htb : b = -r := by simpa only [neg_div] using hcut.2 b hb
+  rw [hsa] at hs
+  rw [htb] at ht
+  refine ⟨hs.1, ht.1, ?_⟩
+  ext q
+  rw [Finset.mem_insert, Finset.mem_erase]
+  constructor
+  · intro hq
+    by_cases h : q ∈ S
+    · exact Or.inr ⟨fun he ↦ hs.2 (he ▸ hq), h⟩
+    · exact Or.inl (by simpa only [neg_div] using hcut.2 q (Finset.mem_sdiff.mpr ⟨hq, h⟩))
+  · rintro (rfl | ⟨hq, hqS⟩)
+    · exact ht.1
+    · by_contra hn
+      exact hq (hcut.1 q (Finset.mem_sdiff.mpr ⟨hqS, hn⟩))
+
+private theorem tie_iff (α : ℝ) (p : ℕ) :
+    (∃ k : ℤ, (p : ℝ) / 2 = α + k) ↔
+      ((∃ k : ℤ, α = k) ∧ Even p) ∨ ((∃ k : ℤ, α = (1 : ℝ) / 2 + k) ∧ Odd p) := by
+  constructor
+  · rintro ⟨k, hk⟩
+    rcases Nat.even_or_odd p with ⟨a, ha⟩ | ⟨a, ha⟩
+    · left
+      refine ⟨⟨(a : ℤ) - k, ?_⟩, ⟨a, ha⟩⟩
+      have har : (p : ℝ) = a + a := by exact_mod_cast ha
+      push_cast
+      linarith
+    · right
+      refine ⟨⟨(a : ℤ) - k, ?_⟩, ⟨a, ha⟩⟩
+      have har : (p : ℝ) = 2 * a + 1 := by exact_mod_cast ha
+      push_cast
+      linarith
+  · rintro (⟨⟨k, hk⟩, ⟨a, ha⟩⟩ | ⟨⟨k, hk⟩, ⟨a, ha⟩⟩)
+    · refine ⟨(a : ℤ) - k, ?_⟩
+      have har : (p : ℝ) = a + a := by exact_mod_cast ha
+      push_cast
+      linarith
+    · refine ⟨(a : ℤ) - k, ?_⟩
+      have har : (p : ℝ) = 2 * a + 1 := by exact_mod_cast ha
+      push_cast
+      linarith
+
+open Classical in
+private theorem minimumSets_card (α : ℝ) (p n : ℕ) (hp : p ≤ n) :
+    (minimumSets α p n).ncard =
+      if p < n ∧ 1 ≤ p ∧ (∃ k : ℤ, (p : ℝ) / 2 = α + k) then 2 else 1 := by
+  classical
+  let r : ℝ := p / 2
+  let S := windowFinset α p
+  let J₀ : Set.powersetCard ℝ p := ofCard (windowFinset_card α p)
+  have hJ₀ : J₀ ∈ minimumSets α p n := ⟨windowFinset_mono α hp, by simp [cutMin, J₀]⟩
+  have hother (J : Set.powersetCard ℝ p) (hJ : J ∈ minimumSets α p n) (hne : J ≠ J₀) :=
+    cutMin_other α p J.2 hJ.2 (fun h ↦ hne (Subtype.ext h))
+  have htie (J : Set.powersetCard ℝ p) (hJ : J ∈ minimumSets α p n) (hne : J ≠ J₀) :
+      p < n ∧ 1 ≤ p ∧ (∃ k : ℤ, r = α + k) := by
+    obtain ⟨hr, hneg, _⟩ := hother J hJ hne
+    have hn' := (mem_windowFinset.mp (hJ.1 hneg)).2.1
+    have hp' := (mem_windowFinset.mp hr).2.1
+    have h₁ : (p : ℝ) < n := by linarith
+    have h₂ : (0 : ℝ) < p := by linarith
+    exact ⟨by exact_mod_cast h₁, by exact_mod_cast h₂, (mem_windowFinset.mp hr).1⟩
+  split_ifs with h
+  · obtain ⟨hpn, hp₀, k, hk⟩ := h
+    have hpr : (0 : ℝ) < p := by exact_mod_cast hp₀
+    have hnr : (p : ℝ) < n := by exact_mod_cast hpn
+    have hr : r ∈ S := mem_windowFinset.mpr ⟨⟨k, hk⟩, by dsimp [r]; exact ⟨by linarith, le_rfl⟩⟩
+    have hneg : -r ∉ S := fun hq ↦ (lt_irrefl _)
+      (by simpa only [neg_div] using (mem_windowFinset.mp hq).2.1)
+    have hnegN : -r ∈ windowFinset α n := by
+      refine mem_windowFinset.mpr ⟨⟨k - (p : ℤ), ?_⟩, ?_⟩
+      · push_cast
+        dsimp [r] at hk ⊢
+        linarith
+      · dsimp [r]
+        exact ⟨by linarith, by linarith⟩
+    let T := insert (-r) (S.erase r)
+    have hc : T.card = p := by
+      dsimp [T]
+      rw [Finset.card_insert_of_notMem (fun hh ↦ hneg (Finset.mem_of_mem_erase hh)),
+        Finset.card_erase_of_mem hr, windowFinset_card]
+      omega
+    let J₁ : Set.powersetCard ℝ p := ofCard hc
+    have hJ₁ : J₁ ∈ minimumSets α p n := by
+      refine ⟨Finset.insert_subset_iff.mpr ⟨hnegN, (Finset.erase_subset _ _).trans
+        (windowFinset_mono α hp)⟩, ?_⟩
+      constructor
+      · intro q hq
+        have hmem := Finset.mem_sdiff.mp hq
+        by_contra hq'
+        exact hmem.2 (Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hq', hmem.1⟩))
+      · intro q hq
+        obtain ⟨hq', hqS⟩ := Finset.mem_sdiff.mp hq
+        rcases Finset.mem_insert.mp hq' with he | he
+        · simpa only [neg_div] using he
+        · exact (hqS (Finset.mem_of_mem_erase he)).elim
+    have hne : J₁ ≠ J₀ := by
+      intro he
+      have hm : -r ∈ J₁.1 := Finset.mem_insert_self _ _
+      rw [he] at hm
+      exact hneg hm
+    have he : minimumSets α p n = {J₁, J₀} := by
+      ext J
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      constructor
+      · intro hJ
+        by_cases hJ' : J = J₀
+        · exact Or.inr hJ'
+        · exact Or.inl (Subtype.ext (hother J hJ hJ').2.2)
+      · rintro (rfl | rfl)
+        exacts [hJ₁, hJ₀]
+    rw [he, Set.ncard_pair hne]
+  · have he : minimumSets α p n = {J₀} := by
+      ext J
+      exact ⟨fun hJ ↦ by
+        by_contra hJ'
+        exact h (htie J hJ hJ'), fun hJ ↦ (Set.mem_singleton_iff.mp hJ).symm ▸ hJ₀⟩
+    rw [he, Set.ncard_singleton]
+
+private theorem map_windowWedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M)
+    (J : Set.powersetCard ℝ p) (hJ : J.1 ⊆ windowFinset α N) :
+    exteriorPower.map p (fourierInjection α N M) (windowWedge p N J) = windowWedge p M J :=
+  map_wedge α p N M hN hNM _ fun i ↦
+    mem_windowFinset.mp (hJ ((mem_range_ofFinEmbEquiv_symm_iff_mem J _).1 ⟨i, rfl⟩))
+
+private theorem minimumSets_mono (α : ℝ) (p : ℕ) {N M : ℕ} (hNM : N ≤ M) :
+    minimumSets α p N ⊆ minimumSets α p M :=
+  fun _ hJ ↦ ⟨hJ.1.trans (windowFinset_mono α hNM), hJ.2⟩
+
+private theorem minimumSets_eq (α : ℝ) (p : ℕ) {N M : ℕ} (hp : p < N) (hNM : N ≤ M) :
+    minimumSets α p N = minimumSets α p M := by
+  classical
+  refine Set.Subset.antisymm (minimumSets_mono α p hNM) ?_
+  intro J hJ
+  refine ⟨fun q hq ↦ ?_, hJ.2⟩
+  by_cases hS : q ∈ windowFinset α p
+  · exact windowFinset_mono α hp.le hS
+  · have hq' := hJ.2.2 q (Finset.mem_sdiff.mpr ⟨hq, hS⟩)
+    have hn' : (p : ℝ) < N := by exact_mod_cast hp
+    have hcoset := (mem_windowFinset.mp (hJ.1 hq)).1
+    exact mem_windowFinset.mpr ⟨hcoset, by exact ⟨by linarith, by linarith⟩⟩
+
+private theorem ground_transfer (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M) (hp : p ≤ N) :
+    letI : NeZero N := ⟨by omega⟩
+    letI : NeZero M := ⟨by omega⟩
+    let V := exteriorPower.map p (fourierInjection α N M)
+    let GN := Module.End.eigenspace (dGamma p (latticeLaplacian N (twist α)))
+      (groundEnergy α p N : ℂ)
+    let GM := Module.End.eigenspace (dGamma p (latticeLaplacian M (twist α)))
+      (groundEnergy α p M : ℂ)
+    (p < N → GN.map V = GM) ∧ (p = N → GN.map V ≤ GM) := by
+  intro V GN GM
+  have hs : GN.map V = Submodule.span ℂ (windowWedge p M '' minimumSets α p N) := by
+    change (Module.End.eigenspace _ _).map V = _
+    rw [(ground_spectral α p N hN hp).2.1, Submodule.map_span, Set.image_image]
+    congr 1
+    exact Set.image_congr (fun J hJ ↦ map_windowWedge α p N M hN hNM J hJ.1)
+  have ht : GM = Submodule.span ℂ (windowWedge p M '' minimumSets α p M) :=
+    (ground_spectral α p M (hN.trans hNM) (hp.trans hNM)).2.1
+  rw [hs, ht]
+  exact ⟨fun h ↦ by rw [minimumSets_eq α p h hNM], fun _ ↦
+    Submodule.span_mono (Set.image_mono (minimumSets_mono α p hNM))⟩
+
+open Classical in
+/-- The ground eigenspace is generated by the wedges of minimum total radius, equivalently
+of minimum total dispersion. Its dimension is two exactly at the partially filled ties, and
+its image under Fourier injection is the target ground space for `p < N` and is contained
+in it for `p = N`. `module: fourier-injection.ground` -/
+theorem fourierInjection_ground (α : ℝ) (p : ℕ) :
+    ∃ E : ℕ → ℝ,
+      (∀ (n : ℕ) (hn : 1 ≤ n) (hp : p ≤ n),
+        letI : NeZero n := ⟨by omega⟩
+        let H := dGamma p (latticeLaplacian n (Complex.exp (2 * Real.pi * Complex.I * α)))
+        let G := Module.End.eigenspace H (E n : ℂ)
+        let W : Set (Set.powersetCard ℝ p) := {J | ∀ q ∈ J.1,
+          (∃ k : ℤ, q = α + k) ∧ q ∈ Set.Ioc (-(n : ℝ) / 2) (n / 2)}
+        let R := fun J : Set.powersetCard ℝ p ↦ ∑ q ∈ J.1, |q|
+        let D := fun J : Set.powersetCard ℝ p ↦
+          ∑ q ∈ J.1, 4 * (n : ℝ) ^ 2 * Real.sin (Real.pi * q / n) ^ 2
+        IsLeast {t : ℝ | Module.End.HasEigenvalue H (t : ℂ)} (E n) ∧
+        (∀ J ∈ W, IsLeast (R '' W) (R J) ↔ IsLeast (D '' W) (D J)) ∧
+        G = Submodule.span ℂ ((ιMulti_family ℂ p (fun q : ℝ ↦ planeWaveVec n (-q))) ''
+          {J ∈ W | IsLeast (R '' W) (R J)}) ∧
+        Module.finrank ℂ G = if p < n ∧ 1 ≤ p ∧
+          (((∃ k : ℤ, α = k) ∧ Even p) ∨ ((∃ k : ℤ, α = (1 : ℝ) / 2 + k) ∧ Odd p))
+          then 2 else 1) ∧
+      ∀ (N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M) (_hp : p ≤ N),
+        letI : NeZero N := ⟨by omega⟩
+        letI : NeZero M := ⟨by omega⟩
+        let V := exteriorPower.map p (fourierInjection α N M)
+        let γ := Complex.exp (2 * Real.pi * Complex.I * α)
+        let GN := Module.End.eigenspace (dGamma p (latticeLaplacian N γ)) (E N : ℂ)
+        let GM := Module.End.eigenspace (dGamma p (latticeLaplacian M γ)) (E M : ℂ)
+        (p < N → GN.map V = GM) ∧ (p = N → GN.map V ≤ GM) := by
+  classical
+  refine ⟨groundEnergy α p, ?_, ground_transfer α p⟩
+  intro n hn hp H G W R D
+  let : NeZero n := ⟨by omega⟩
+  obtain ⟨hE, hG, hdim⟩ := ground_spectral α p n hn hp
+  have hw (J : Set.powersetCard ℝ p) : J ∈ W ↔ J.1 ⊆ windowFinset α n :=
+    ⟨fun h q hq ↦ mem_windowFinset.mpr (h q hq), fun h q hq ↦ mem_windowFinset.mp (h hq)⟩
+  let J₀ : Set.powersetCard ℝ p := ofCard (windowFinset_card α p)
+  have hJ₀ : J₀ ∈ W := (hw _).2 (windowFinset_mono α hp)
+  have hR (J : Set.powersetCard ℝ p) (hJ : J ∈ W) :
+      IsLeast (R '' W) (R J) ↔ cutMin α p J.1 := by
+    have hc (K : Set.powersetCard ℝ p) (hK : K ∈ W) :=
+      compare_radii α p K (fun q hq ↦ (hK q hq).1)
+    refine ⟨fun h ↦ (hc J hJ).2.1 (le_antisymm (h.2 ⟨J₀, hJ₀, rfl⟩) (hc J hJ).1),
+      fun h ↦ ⟨⟨J, hJ, rfl⟩, ?_⟩⟩
+    rintro _ ⟨K, hK, rfl⟩
+    exact ((hc J hJ).2.2 h).le.trans (hc K hK).1
+  have hD (J : Set.powersetCard ℝ p) (hJ : J ∈ W) :
+      IsLeast (D '' W) (D J) ↔ cutMin α p J.1 := by
+    have hc (K : Set.powersetCard ℝ p) (hK : K ∈ W) := compare_energy α p n hn hp K ((hw _).1 hK)
+    refine ⟨fun h ↦ (hc J hJ).2.1 (le_antisymm (h.2 ⟨J₀, hJ₀, rfl⟩) (hc J hJ).1),
+      fun h ↦ ⟨⟨J, hJ, rfl⟩, ?_⟩⟩
+    rintro _ ⟨K, hK, rfl⟩
+    exact ((hc J hJ).2.2 h).le.trans (hc K hK).1
+  refine ⟨hE, fun J hJ ↦ (hR J hJ).trans (hD J hJ).symm, ?_, ?_⟩
+  · have hs : {J ∈ W | IsLeast (R '' W) (R J)} = minimumSets α p n := by
+      ext J
+      exact ⟨fun h ↦ ⟨(hw J).1 h.1, (hR J h.1).1 h.2⟩,
+        fun h ↦ ⟨(hw J).2 h.1, (hR J ((hw J).2 h.1)).2 h.2⟩⟩
+    rw [hs]
+    exact hG
+  · change Module.finrank ℂ (Module.End.eigenspace
+      (dGamma p (latticeLaplacian n (twist α))) (groundEnergy α p n : ℂ)) = _
+    rw [hdim, minimumSets_card α p n hp]
+    simp only [tie_iff]
 
 end CftAnyons.Modes
