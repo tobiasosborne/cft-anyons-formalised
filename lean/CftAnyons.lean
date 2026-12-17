@@ -57,6 +57,7 @@ import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
+import CftAnyons.Results.Carrier.HardcoreHopping
 import CftAnyons.Results.Carrier.HardcoreRingBound
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
