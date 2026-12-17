@@ -100,14 +100,15 @@ private theorem fourierInjection_label (α : ℝ) (N M : ℕ) [NeZero N] (i : Fi
 
 /-- The Fourier injection takes a wave in the source window to the wave at the same label.
 `db: fourier-injection` -/
-theorem fourierInjection_planeWaveVec (α : ℝ) (N M : ℕ) (hN : 1 ≤ N) (_hNM : N ≤ M)
+theorem fourierInjection_planeWaveVec (α : ℝ) (N M : ℕ) (hN : 1 ≤ N)
     (q : ℝ) (hq : ∃ k : ℤ, q = α + k) (hw : q ∈ Set.Ioc (-(N : ℝ) / 2) (N / 2)) :
     fourierInjection α N M (planeWaveVec N (-q)) = planeWaveVec M (-q) := by
   let : NeZero N := ⟨by omega⟩
   obtain ⟨i, rfl⟩ := (mem_window_iff α N q).1 ⟨hq, hw⟩
   exact fourierInjection_label α N M i
 
-/-- Fourier injections preserve norms and compose along increasing sizes.
+/-- Fourier injections preserve norms and compose along increasing sizes. With the first part,
+`⟨fourierInjection α N M, _⟩` is the `LinearIsometry` of the database entry `isometry`.
 `module: fourier-injection.isometry_comp` -/
 theorem fourierInjection_isometry_comp (α : ℝ) (N M L : ℕ)
     (hN : 1 ≤ N) (hNM : N ≤ M) (hML : M ≤ L) :
@@ -133,7 +134,7 @@ theorem fourierInjection_isometry_comp (α : ℝ) (N M L : ℕ)
   refine ⟨(LinearMap.isometryOfOrthonormal _ b.orthonormal ho).norm_map, b.toBasis.ext ?_⟩
   intro i
   simp only [b.coe_toBasis, LinearMap.comp_apply, hb, fourierInjection_label]
-  exact fourierInjection_planeWaveVec α M L (hN.trans hNM) hML _ (hmem i).1 (hmem i).2
+  exact fourierInjection_planeWaveVec α M L (hN.trans hNM) _ (hmem i).1 (hmem i).2
 
 private def energy (n : ℕ) (q : ℝ) : ℝ :=
   4 * (n : ℝ) ^ 2 * Real.sin (Real.pi * q / n) ^ 2
@@ -204,7 +205,7 @@ private theorem map_wedge (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (hNM : N ≤ M
   rw [map_apply_ιMulti]
   congr 1
   funext i
-  exact fourierInjection_planeWaveVec α N M hN hNM _ (hq i).1 (hq i).2
+  exact fourierInjection_planeWaveVec α N M hN _ (hq i).1 (hq i).2
 
 private theorem energy_on_wedge (α : ℝ) (p n : ℕ) [NeZero n]
     (q : Fin p → ℝ) (hq : ∀ i, ∃ k : ℤ, q i = α + k) :
@@ -247,7 +248,7 @@ private theorem norm_energy_commutator (α : ℝ) (p N M : ℕ) (hN : 1 ≤ N) (
     apply dGamma_ιMulti_of_smul
     intro i
     have hs : S (planeWaveVec N (-q i)) = planeWaveVec M (-q i) :=
-      fourierInjection_planeWaveVec α N M hN hNM _ (hq i).1 (hq i).2
+      fourierInjection_planeWaveVec α N M hN _ (hq i).1 (hq i).2
     have hs' : S.toLinearMap.adjoint (planeWaveVec M (-q i)) = planeWaveVec N (-q i) := by
       rw [← hs]
       exact LinearMap.congr_fun S.adjoint_comp_self' _
