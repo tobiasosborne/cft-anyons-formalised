@@ -26,6 +26,9 @@ import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.EuclideanCoordinates
+import CftAnyons.ForMathlib.ExteriorPowerInner
+import CftAnyons.ForMathlib.ExteriorPowerMap
+import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
