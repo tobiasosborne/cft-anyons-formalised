@@ -24,3 +24,7 @@ cd lean && scripts/setup-worktree.sh && scripts/check.sh
 
 The Lean scripts assume this machine's shared Mathlib `v4.36.0`. Elsewhere, run `lake exe cache get` and
 `lake build` in `lean/`.
+
+## Licence
+
+[AGPL 3.0](LICENSE), as for cft-anyons. Mathlib, which this project depends on, is under Apache 2.0.
