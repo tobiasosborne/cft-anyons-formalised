@@ -1,0 +1,129 @@
+\modulehead{ward-cubic}{Möbius Ward identities fix brackets with vanishing fourth differences to the Virasoro form}
+\begin{statement}
+Let $K$ be a field of characteristic $0$ and $A$ a Lie algebra over $K$ with bracket $\comm{\cdot}{\cdot}$.
+
+\textbf{same.} Let $L\colon\ZZ\to A$ satisfy the Möbius Ward identities (\dref{mobius-ward}), and suppose that
+for every $k\in\ZZ$ the function $m\mapsto\comm{L_m}{L_{k-m}}$ on $\ZZ$ has vanishing fourth difference
+(\dref{forward-difference}). Put $B=\frac16\big(\comm{L_2}{L_{-2}}-4L_0\big)\in A$. Then for all $m,n\in\ZZ$
+\[\comm{L_m}{L_n}=(m-n)L_{m+n}+\kron{m+n}{0}(m^3-m)B,\]
+and $L$ satisfies the Virasoro relations (\dref{virasoro-relations}) with central element $12B$.
+
+\textbf{third\_diff.} Under the hypotheses of \textbf{same} and with the same $B$, for every $k\in\ZZ$ the
+third difference at $m=0$ of $m\mapsto\comm{L_m}{L_{k-m}}$ equals $6\kron k0B$.
+
+\textbf{mixed.} Let $L,L'\colon\ZZ\to A$ with $\comm{L_0}{L_m}=-mL_m$ and $\comm{L_0}{L'_n}=0$ for all
+$m,n\in\ZZ$, and suppose that for every $k\in\ZZ$ the function $m\mapsto\comm{L_m}{L'_{m-k}}$ on $\ZZ$ has
+vanishing fourth difference. Then $\comm{L_m}{L'_n}=0$ for all $m,n\in\ZZ$.
+\end{statement}
+\begin{proof}
+Steps $\langle1\rangle1$ and $\langle1\rangle2$ are general. Steps $\langle1\rangle3$ to $\langle1\rangle9$
+assume the hypotheses of \textbf{same}, with $B$ as there. Steps $\langle1\rangle10$ to $\langle1\rangle13$
+assume the hypotheses of \textbf{mixed}.
+
+\step{1}{1} If $z\in\ZZ$, $z\ne0$, $v\in A$ and $zv=0$, then $v=0$.
+\pf $zv$ is the scalar product of the image of $z$ in $K$ with $v$. The image is nonzero, since $K$ has
+characteristic $0$. Multiply by its inverse.
+
+\step{1}{2} Let $g,g'\colon\ZZ\to A$, $\psi\colon A\to A$ additive and $i\in\NN$. Then
+$\fdiff^{i+1}g=\fdiff(\fdiff^ig)$, $\fdiff^i(g-g')=\fdiff^ig-\fdiff^ig'$,
+$\fdiff^i(\psi\circ g)=\psi\circ(\fdiff^ig)$ and $\fdiff^i0=0$.
+\pf The first is the definition of the iterate (\dref{forward-difference}). The others hold for $i=0$. For
+$i=1$ they follow from $(\fdiff g)(m)=g(m+1)-g(m)$ and additivity of $\psi$. Induct with the first identity.
+
+\step{1}{3} For $k\in\ZZ$ let $D_k\colon\ZZ\to A$, $D_k(m)=\comm{L_m}{L_{k-m}}-(2m-k)L_k$. Then
+$\fdiff^4D_k=0$ on $\ZZ$.
+\pf Let $\ell(m)=(2m-k)L_k$. Then $(\fdiff\ell)(m)=2L_k$ for all $m$, so $\fdiff^2\ell=0$ and
+$\fdiff^4\ell=\fdiff^2(\fdiff^2\ell)=0$ by $\langle1\rangle2$. The fourth difference of
+$m\mapsto\comm{L_m}{L_{k-m}}$ is zero by hypothesis. Use $\langle1\rangle2$ for the difference.
+
+\step{1}{4} For all $k\in\ZZ$, $D_k(m)=0$ for $m\in\{-1,0,1\}$ and for $m\in\{k-1,k,k+1\}$.
+
+\step{2}{1} $D_k(m)=0$ for $m\in\{-1,0,1\}$.
+\pf \dref{mobius-ward} with $i=m$ and second index $k-m$ gives
+$\comm{L_m}{L_{k-m}}=(m-(k-m))L_{m+(k-m)}=(2m-k)L_k$.
+
+\step{2}{2} $D_k(m)=0$ for $m\in\{k-1,k,k+1\}$.
+\pf Let $i=k-m\in\{-1,0,1\}$. \dref{mobius-ward} with this $i$ and second index $m$ gives
+$\comm{L_{k-m}}{L_m}=(i-m)L_{i+m}=(k-2m)L_k$. By antisymmetry
+$\comm{L_m}{L_{k-m}}=-\comm{L_{k-m}}{L_m}=(2m-k)L_k$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{5} If $k\in\ZZ$ and $k\ne0$, then $D_k(m)=0$ for all $m\in\ZZ$.
+\pf If $k\ge1$ let $r=k+1\ge2$. If $k\le-1$ let $r=k-1\le-2$. In both cases $r\notin\{-1,0,1\}$ and
+$r\in\{k-1,k,k+1\}$, so $D_k(r)=0$ by $\langle1\rangle4$. Also $D_k(-1)=D_k(0)=D_k(1)=0$ by
+$\langle1\rangle4$, $\fdiff^4D_k=0$ by $\langle1\rangle3$, and $A$ has no $\ZZ$-torsion by
+$\langle1\rangle1$. So \mref{int-newton.cubic_roots}(b) applies to $f=D_k$.
+
+\step{1}{6} $D_0(m)=(m^3-m)B$ for all $m\in\ZZ$.
+
+\step{2}{1} $D_0(2)=6B$.
+\pf $D_0(2)=\comm{L_2}{L_{-2}}-4L_0$, which is $6B$ by the definition of $B$.
+
+\step{2}{2} Let $T=(\fdiff^3D_0)(-1)$. Then $6D_0(m)=(m^3-m)T$ for all $m\in\ZZ$.
+\pf By $\langle1\rangle4$ with $k=0$, $D_0$ vanishes at $-1,0,1$. By $\langle1\rangle3$, $\fdiff^4D_0=0$. Use
+\mref{int-newton.cubic_roots}(a) with $f=D_0$.
+
+\step{2}{3} $T=6B$.
+\pf $\langle2\rangle2$ at $m=2$ reads $6D_0(2)=6T$. So $6\cdot6B=6T$ by $\langle2\rangle1$, and
+$\langle1\rangle1$ applied to $6(6B-T)=0$ gives $T=6B$.
+
+\qedstep{2}
+\pf By $\langle2\rangle2$ and $\langle2\rangle3$, $6\big(D_0(m)-(m^3-m)B\big)=0$. Use $\langle1\rangle1$.
+
+\step{1}{7} For all $k,m\in\ZZ$, $\comm{L_m}{L_{k-m}}=(2m-k)L_k+\kron k0(m^3-m)B$.
+\pf By definition of $D_k$ the left side is $(2m-k)L_k+D_k(m)$. Use $\langle1\rangle5$ if $k\ne0$ and
+$\langle1\rangle6$ if $k=0$.
+
+\step{1}{8} Output \textbf{same}.
+\pf Let $m,n\in\ZZ$ and put $k=m+n$ in $\langle1\rangle7$. Then $k-m=n$ and $2m-k=m-n$, which is the first
+claim. Since $12\ne0$ in $K$, $\kron{m+n}0(m^3-m)B=\frac{m^3-m}{12}\kron{m+n}0\,(12B)$, so the first claim is
+the relation of \dref{virasoro-relations} with central element $12B$.
+
+\step{1}{9} Output \textbf{third\_diff}.
+\pf Let $k\in\ZZ$ and $g(m)=\comm{L_m}{L_{k-m}}$. Unfolding the definition of $\fdiff$ three times gives
+$(\fdiff^3g)(0)=g(3)-3g(2)+3g(1)-g(0)$. Insert $\langle1\rangle7$. The coefficient of $L_k$ is
+$(6-k)-3(4-k)+3(2-k)-(0-k)=0$. The values of $m^3-m$ at $3,2,1,0$ are $24,6,0,0$, so the coefficient of
+$\kron k0B$ is $24-18+0-0=6$.
+
+\step{1}{10} Let $k\in\ZZ$, $G\colon\ZZ\to A$, $G(m)=\comm{L_m}{L'_{m-k}}$, and $\psi\colon A\to A$,
+$\psi(v)=-\comm{L_0}v$. Then $\psi$ is additive and $\psi(G(m))=mG(m)$ for all $m\in\ZZ$.
+\pf $\psi$ is additive because the bracket is bilinear. By the Jacobi identity and the two hypotheses on
+$L_0$,
+$\comm{L_0}{\comm{L_m}{L'_{m-k}}}=\comm{\comm{L_0}{L_m}}{L'_{m-k}}+\comm{L_m}{\comm{L_0}{L'_{m-k}}}
+=-m\comm{L_m}{L'_{m-k}}+0$.
+
+\step{1}{11} For $g\colon\ZZ\to A$ let $\hat g\colon\ZZ\to A$, $\hat g(m)=m\,g(m)$. For all $i\in\NN$ and
+$m\in\ZZ$, $(\fdiff^{i+1}\hat g)(m)=m\,(\fdiff^{i+1}g)(m)+(i+1)(\fdiff^ig)(m+1)$.
+\pf Induction on $i$. For $i=0$,
+$(m+1)g(m+1)-mg(m)=m\big(g(m+1)-g(m)\big)+g(m+1)$. Assume the identity for $i$ and all $m$. By
+$\langle1\rangle2$, $(\fdiff^{i+2}\hat g)(m)=(\fdiff^{i+1}\hat g)(m+1)-(\fdiff^{i+1}\hat g)(m)$, which is
+\begin{align*}
+&(m+1)(\fdiff^{i+1}g)(m+1)-m(\fdiff^{i+1}g)(m)+(i+1)\big((\fdiff^ig)(m+2)-(\fdiff^ig)(m+1)\big)\\
+&\quad=m(\fdiff^{i+2}g)(m)+(\fdiff^{i+1}g)(m+1)+(i+1)(\fdiff^{i+1}g)(m+1)\\
+&\quad=m(\fdiff^{i+2}g)(m)+(i+2)(\fdiff^{i+1}g)(m+1).
+\end{align*}
+
+\step{1}{12} Let $k\in\ZZ$ and $G$ as in $\langle1\rangle10$, and let $i\in\NN$. If $\fdiff^{i+1}G=0$ on $\ZZ$,
+then $\fdiff^iG=0$ on $\ZZ$.
+\pf By $\langle1\rangle10$, $\hat G=\psi\circ G$. By $\langle1\rangle2$,
+$\fdiff^{i+1}\hat G=\psi\circ(\fdiff^{i+1}G)=0$, because $\psi(0)=0$. So $\langle1\rangle11$ with $g=G$ gives
+$0=(i+1)(\fdiff^iG)(m+1)$ for all $m\in\ZZ$. By $\langle1\rangle1$, $(\fdiff^iG)(m+1)=0$ for all $m\in\ZZ$.
+Every integer has the form $m+1$.
+
+\step{1}{13} Output \textbf{mixed}.
+\pf Let $m,n\in\ZZ$, $k=m-n$ and $G$ as in $\langle1\rangle10$. By hypothesis $\fdiff^4G=0$ on $\ZZ$. Apply
+$\langle1\rangle12$ for $i=3,2,1,0$ to get $G=\fdiff^0G=0$. In particular
+$\comm{L_m}{L'_n}=\comm{L_m}{L'_{m-k}}=G(m)=0$.
+
+\qedstep{1}
+\pf $\langle1\rangle8$, $\langle1\rangle9$ and $\langle1\rangle13$.
+\end{proof}
+\begin{remark}
+$B$ may be $0$. The case $k=0$ needs no separate root count, since \mref{int-newton.cubic_roots}(a) holds for
+every cubic with roots $-1,0,1$. Output \textbf{mixed} deviates from the source, which writes $G$ as a
+polynomial in $m$ and compares coefficients. The product rule $\langle1\rangle11$ replaces uniqueness of
+coefficients, which is not among the inputs. The argument works for any finite order of vanishing difference in
+place of $4$.
+\end{remark}

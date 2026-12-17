@@ -1,0 +1,42 @@
+Write $\binom xj=x(x-1)\cdots(x-j+1)/j!$ for $x\in\ZZ$ and $j\in\NN$. This is an integer, $\binom x0=1$, and
+$\binom0j=0$ for $j\ge1$ because the product contains the factor $0$. It satisfies Pascal's rule on all of
+$\ZZ$. Indeed, let $P=x(x-1)\cdots(x-j+1)=j!\binom xj$. Then $(j+1)!\binom{x+1}{j+1}=(x+1)P$ and
+$(j+1)!\binom x{j+1}=(x-j)P$, so the difference is $(j+1)P=(j+1)!\binom xj$ and
+\[\binom{x+1}{j+1}-\binom x{j+1}=\binom xj\qquad(x\in\ZZ,\ j\in\NN).\]
+Two facts about $\fdiff$ are used throughout. Iterates satisfy
+$\fdiff^{i+1}g=\fdiff(\fdiff^ig)=\fdiff^i(\fdiff g)$. And if $\fdiff g=0$ on $\ZZ$, then $g$ is constant:
+$g(m+1)=g(m)$ for all $m$ gives $g(m'+i)=g(m')$ for $i\in\NN$, and replacing $m'$ by $m'-i$ gives
+$g(m'-i)=g(m')$. This second fact is where negative arguments enter.
+
+\paragraph{Newton's formula.} We prove by induction on $n$ that, for every additive commutative group $M$ and
+every $f\colon\ZZ\to M$ with $\fdiff^nf=0$,
+\[f(m)=\sum_{j=0}^{n-1}\binom{m-m_0}j(\fdiff^jf)(m_0)\qquad(m_0,m\in\ZZ).\]
+For $n=0$ the hypothesis is $f=0$ and the sum is empty. Let the claim hold for $n$, and let
+$\fdiff^{n+1}f=0$. Fix $m_0$ and put $g(m)=\sum_{j=0}^n\binom{m-m_0}j(\fdiff^jf)(m_0)$. In $(\fdiff g)(m)$
+the term $j=0$ cancels, and Pascal's rule turns the term $j=i+1$ into
+$\binom{m-m_0}i(\fdiff^{i+1}f)(m_0)$. So
+\[(\fdiff g)(m)=\sum_{i=0}^{n-1}\binom{m-m_0}i\big(\fdiff^i(\fdiff f)\big)(m_0)=(\fdiff f)(m),\]
+by the induction hypothesis for $\fdiff f$, which applies because $\fdiff^n(\fdiff f)=\fdiff^{n+1}f=0$.
+Moreover $g(m_0)=f(m_0)$, since $\binom00=1$ and $\binom0j=0$ for $j\ge1$. So $f-g$ has zero difference and
+vanishes at $m_0$. It is constant, hence zero.
+
+\paragraph{Polynomials.} Let $K$ be a field of characteristic $0$ and $M$ a $K$-vector space. The multiple
+$zv$ of $v\in M$ by an integer $z$ is the scalar product with the image of $z$ in $K$.
+
+Suppose first that $f(m)=\sum_{p<n}m^pa_p$. The operator $\fdiff^n$ is additive and commutes with every
+additive map, by induction on $n$ from the definition. The summand $m\mapsto m^pa_p$ is the additive map
+$z\mapsto za_p$ applied to the function $m\mapsto m^p$ on $\ZZ$, whose $n$-th difference is zero because $p<n$
+(\tref{mathlib-fwddiff-pow}). So $\fdiff^nf=0$.
+
+Conversely let $\fdiff^nf=0$. Newton's formula at $m_0=0$ gives $f(m)=\sum_{j<n}\binom mj(\fdiff^jf)(0)$.
+Since $j!\ne0$ in $K$, the polynomial $P_j=\frac1{j!}\prod_{i<j}(X-i)=\sum_{p\le j}c_{j,p}X^p\in K[X]$ exists,
+and $P_j(m)$ is the image of $\binom mj$ for every $m\in\ZZ$. Hence $f(m)=\sum_{p<n}m^pa_p$ with
+$a_p=\sum_{p\le j<n}c_{j,p}(\fdiff^jf)(0)$.
+
+\paragraph{Cubics with three roots.} Let $M$ have no $\ZZ$-torsion, $\fdiff^4f=0$ and $f(-1)=f(0)=f(1)=0$.
+Put $d_j=(\fdiff^jf)(-1)$. Then $d_0=f(-1)=0$, $d_1=f(0)-f(-1)=0$ and
+$d_2=\big(f(1)-f(0)\big)-\big(f(0)-f(-1)\big)=0$. Newton's formula with $n=4$ and $m_0=-1$ reduces to
+$f(m)=\binom{m+1}3d_3$. Multiplying by $6$ and using $6\binom{m+1}3=(m+1)m(m-1)=m^3-m$ gives
+$6f(m)=(m^3-m)d_3$. This is (a). It does not need torsion-freeness. If also $f(r)=0$ with
+$r\notin\{-1,0,1\}$, then $(r-1)r(r+1)d_3=0$ with a nonzero integer factor, so $d_3=0$ and $6f(m)=0$ for all
+$m$. Hence $f=0$, which is (b).

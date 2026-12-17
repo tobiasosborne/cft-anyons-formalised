@@ -1,0 +1,51 @@
+id = "filter-zero-order"
+title = "R17: vacuum targets force a zero of order at least three at -1"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["R17"]
+source_files = ["research/filter.md", "research/reviews/filter.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.FilterZeroOrder"
+prover = ""
+reviewer = ""
+notes = '''R17 items 1 and 2 (filter.md §2, proof Steps 4 and 5). Item 3 is the module binomial-filter.
+The targets are F_1 → 0 and F_2 → 2c with c ≠ 0 (the source's (V_c)); the proof uses only
+F_1 → 0 and F_2 ↛ 0, so the statement assumes just that. Sizes N ≥ 3 along atTop, with U, Ω, λ
+depending on N, and fixed a ≠ 0, C, W. κ = N/2π as in the source.'''
+
+[[input]]
+kind = "module"
+name = "energy"
+ref = "filter-folding.energy"
+type = "F_k = (a²κ³2N/4)(|W(t)|² M_1(k) + |W(−t)|² M_1(k+N)), M_1 ≥ 0"
+
+[[input]]
+kind = "module"
+name = "first_moment"
+ref = "filter-folding.first_moment"
+type = "M_1(q) = v_q(A + B v_q), |A|,|B| ≤ K|a|C³, v_q = sin²(πq/2N)"
+
+[[input]]
+kind = "definition"
+ref = "filtered-density"
+
+[[input]]
+kind = "definition"
+ref = "word-invariance"
+
+[[output]]
+name = "necessary"
+type = '''(W : ℝ[T;T⁻¹]) (hW1 : W.eval 1 = 2) (hW0 : W.eval (-1) = 0) (a : ℝ) (ha : a ≠ 0) (C : ℝ)
+  (data at each N ≥ 3: H N, U N self-adjoint, CommRange 1, ‖U N r‖ ≤ C, Ω N unit, λ N, S N − λ N ≥ 0, (S N − λ N) Ω N = 0, WordInvariant 3)
+  (h1 : Tendsto (fun N ↦ F N 1) atTop (𝓝 0)) (h2 : ¬ Tendsto (fun N ↦ F N 2) atTop (𝓝 0)) : (1 + T 1) ^ 3 ∣ W
+  -- F N k := ⟪Ω N, [E_{-k}, [κ_N S N, E_k]] Ω N⟫, κ_N = N/2π'''
+statement = '''Let $W$ be a real Laurent polynomial with $W(1)=2$ and $W(-1)=0$, $a\ne0$ and $C>0$. For each $N\ge3$ let $U_{N,r}$, $r\in\Zmod{2N}$, be self-adjoint on a Hilbert space with $\norm{U_{N,r}}\le C$ and commutator range at most $1$, and let $\Omega_N$ be a unit vector invariant on words of length at most three with $S_N-\lambda_N\ge0$ and $(S_N-\lambda_N)\Omega_N=0$, where $S_N=a\sum_rU_{N,r}$. Let $F_{N,k}=\ip{\Omega_N}{\comm{E_{N,-k}}{\comm{\kappa_NS_N}{E_{N,k}}}\Omega_N}$ with $\kappa_N=N/2\pi$ and $E_{N,k}=\kappa_N\sum_{j}\rou{N}^{kj}h_{N,j}$. If $F_{N,1}\to0$ and $F_{N,2}$ does not tend to $0$, in particular if $F_{N,2}\to2c$ with $c\ne0$, then the zero of $W$ at $-1$ has order at least $3$, that is $(1+t)^3$ divides $W$.'''
+lean = "CftAnyons.filter_order_three_of_targets"
+
+[[output]]
+name = "staggered"
+type = '''(same data, no targets) (m : ℕ) (hm : (1 + T 1) ^ m ∣ W) (k : ℤ) :
+  ∃ K, ∀ᶠ N in atTop, ‖(a^2 * κ_N^3 * (2*N) / 4 * ‖W (-t_{N,k})‖^2 * mom_N 1 (k+N))‖ ≤ K * (N:ℝ) ^ (4 - 2*m : ℤ)'''
+statement = '''Under the same hypotheses on the data, without the targets, if $(1+t)^m$ divides $W$ then for each fixed $k\in\ZZ$ the staggered summand $\frac{a^2\kappa_N^3(2N)}4\abs{W(-t)}^2M_1(k+N)$ of $F_{N,k}$ is $O(N^{4-2m})$. In particular it tends to $0$ when $m\ge3$.'''
+lean = "CftAnyons.staggered_summand_isBigO"

@@ -1,0 +1,76 @@
+id = "filter-folding"
+title = "Folding: filtered mode moments split into a smooth and a staggered fine moment"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["R17", "R18"]
+source_files = ["research/filter.md", "research/moments.md", "research/reviews/filter.md", "research/reviews/moments.md"]
+source_commit = "213a115"
+lean_module = "CftAnyons.Results.Limits.FilterFolding"
+prover = ""
+reviewer = ""
+notes = '''Steps 1 to 3 of R17 (filter.md §3) and the folding paragraph of R18 (moments.md §3), in one module
+because R18 repeats them. Fine momenta p = πk/N are indices k ∈ Z/2N of ω_{2N}, with
+D_k = Σ_{r ∈ Z/2N} ω_{2N}^{kr} U_r the lattice mode of U on Z/2N, D(p+π) = D_{k+N}, and
+t = e^{-ip} = ω_{2N}^{-k}. M_n(k) = (⟨D_k* G^n D_k⟩ + ⟨D_k G^n D_k*⟩)/2N, with G = S − λ ≥ 0, GΩ = 0.
+R17's M(q) is 2N M_1. (T) is word-invariance, needed for words of length 2n + 2 in `folding` and 3 in
+`energy`. Because (T) concerns words in the U_r only, `folding` covers G^n for every n, which is
+what R18 (1) needs. The states are not assumed normalised (the source takes unit vectors), and this is
+used only for the bound in `first_moment`, where ‖Ω‖ = 1 is assumed.'''
+
+[[input]]
+kind = "definition"
+ref = "filtered-density"
+
+[[input]]
+kind = "definition"
+ref = "lattice-mode"
+
+[[input]]
+kind = "definition"
+ref = "commutator-range"
+
+[[input]]
+kind = "definition"
+ref = "word-invariance"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "splitting"
+type = '''{𝔄} [Ring 𝔄] [Algebra ℂ 𝔄] {N} [NeZero N] (U : ZMod (2*N) → 𝔄) (a : ℝ) (W : ℝ[T;T⁻¹]) (κ : ℂ) (k : ℤ) :
+  let D : ZMod (2*N) → 𝔄 := fun k ↦ ∑ r, ZMod.stdAddChar (k * r) • U r
+  let t := ZMod.stdAddChar (N := 2*N) (-k)
+  latticeMode (fun j ↦ κ • filteredDensity N a W U j) 1 0 k
+    = (κ * a / 2) • (W.eval t • D k + W.eval (-t) • D (k + N))
+  -- W.eval x := ∑ l, w_l x^l'''
+statement = '''Let $N\ge1$, $U\colon\Zmod{2N}\to\mathfrak A$ a family in a complex algebra, $h$ the filtered density of $(U,a,W)$, $\kappa\in\CC$, $k\in\ZZ$ and $E_k=\kappa\sum_{j\in\Zmod{N}}\rou{N}^{kj}h_j$. With $D_q=\sum_{r\in\Zmod{2N}}\rou{2N}^{qr}U_r$ and $t=\rou{2N}^{-k}$, $E_k=\frac{\kappa a}2\big(W(t)D_k+W(-t)D_{k+N}\big)$.'''
+lean = "CftAnyons.filteredMode_eq_fold"
+
+[[output]]
+name = "folding"
+type = '''(H Hilbert) (U : ZMod (2*N) → (H →L[ℂ] H)) (hsa : ∀ r, IsSelfAdjoint (U r)) (a κ : ℝ) (W) (lam : ℝ) (Ω : H)
+  (hG : 0 ≤ S - lam • 1) (hΩ : (S - lam • 1) Ω = 0) (n : ℕ) (hT : WordInvariant U Ω (2*n + 2)) (k : ℤ) :
+  ‖(κ • G)^n (E k) Ω‖^2 + ‖(κ • G)^n (E (-k)) Ω‖^2
+    = κ^(2*n+2) * a^2 * (2*N) / 4 * (‖W t‖^2 * mom (2*n) k + ‖W (-t)‖^2 * mom (2*n) (k+N))
+  -- S = a Σ U_r, G = S − lam, E k as in splitting with real κ, mom l q := re (⟪Ω, (D q)† G^l D q Ω⟫ + ⟪Ω, D q G^l (D q)† Ω⟫) / (2N)'''
+statement = '''Let $U_r$ be self-adjoint on a Hilbert space $H$, $a,\kappa\in\RR$, $S=a\sum_rU_r$ and $\Omega\in H$ with $G=S-\lambda\ge0$ and $G\Omega=0$ for some $\lambda\in\RR$. Put $M_l(q)=\frac1{2N}\big(\ip{\Omega}{\adj{D_q}G^lD_q\Omega}+\ip{\Omega}{D_qG^l\adj{D_q}\Omega}\big)$. If $\Omega$ is invariant on words of length at most $2n+2$, then
+$\norm{(\kappa G)^nE_k\Omega}^2+\norm{(\kappa G)^nE_{-k}\Omega}^2=\frac{a^2\kappa^{2n+2}(2N)}4\big(\abs{W(t)}^2M_{2n}(k)+\abs{W(-t)}^2M_{2n}(k+N)\big)$.'''
+lean = "CftAnyons.norm_pow_filteredMode_eq_fold"
+
+[[output]]
+name = "energy"
+type = '''(as folding, with WordInvariant U Ω 3) :
+  ⟪Ω, ⁅E (-k), ⁅κ • S, E k⁆⁆ Ω⟫_ℂ = κ^3 * a^2 * (2*N) / 4 * (‖W t‖^2 * mom 1 k + ‖W (-t)‖^2 * mom 1 (k+N))'''
+statement = '''If $\Omega$ is invariant on words of length at most three, then
+$F_k:=\ip{\Omega}{\comm{E_{-k}}{\comm{\kappa S}{E_k}}\Omega}=\frac{a^2\kappa^3(2N)}4\big(\abs{W(t)}^2M_1(k)+\abs{W(-t)}^2M_1(k+N)\big)$, and $M_1\ge0$.'''
+lean = "CftAnyons.energy_filteredMode_eq_fold"
+
+[[output]]
+name = "first_moment"
+type = '''(as energy, with CommRange 1 U U, 3 ≤ N, ‖Ω‖ = 1, ‖U r‖ ≤ C) : ∃ A B : ℝ, |A| ≤ 400 * |a| * C^3 ∧ |B| ≤ 400 * |a| * C^3 ∧
+  ∀ q : ZMod (2*N), mom 1 q = Real.sin (Real.pi * q.val / (2*N))^2 * (A + B * Real.sin (Real.pi * q.val / (2*N))^2)'''
+statement = '''If moreover $N\ge3$, the $U_r$ have commutator range at most $1$, $\norm{U_r}\le C$ and $\norm{\Omega}=1$, then there are $A,B\in\RR$ with $\abs{A},\abs{B}\le K\abs{a}C^3$ for an absolute constant $K$ (the type fixes $K=400$ as a target; any explicit $K$ will do) such that $M_1(q)=v_q(A+Bv_q)$ with $v_q=\sin^2\frac{\pi q}{2N}$ for every $q\in\Zmod{2N}$. The constants $A,B$ depend on $N$ and on the state, the bound does not.'''
+lean = "CftAnyons.firstMoment_eq_quadratic"
