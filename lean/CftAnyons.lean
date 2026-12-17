@@ -24,3 +24,4 @@ import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandedFactorisation
 import CftAnyons.Results.Modes.PlaneWaves
+import CftAnyons.Results.Modes.ShiftWedge
