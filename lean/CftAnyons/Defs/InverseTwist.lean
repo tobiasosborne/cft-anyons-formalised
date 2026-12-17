@@ -14,6 +14,9 @@ public import Mathlib.CategoryTheory.Monoidal.Center
 For `z = (a, e)` in the centre and a pairing of `a` with `a'`, the inverse twist is the composite
 `(R_a† e_{a'} ⊗ 1) (1 ⊗ R_a) : a → a` with `R_a = (ε_ a a')†`.
 
+This is a definition. That it is the inverse of the ribbon twist of the centre is not proved or used
+here.
+
 ## Main definitions
 
 * `CategoryTheory.Center.inverseTwist`: the inverse twist.
