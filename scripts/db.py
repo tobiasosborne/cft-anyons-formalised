@@ -43,6 +43,13 @@ def load(path):
         return tomllib.load(f)
 
 
+def lean_imports(lean, mod):
+    """The project files that a Lean file imports directly."""
+    p = lean / (mod.replace(".", "/") + ".lean")
+    text = p.read_text() if p.exists() else ""
+    return re.findall(r"^(?:public )?import (CftAnyons\.\S+)", text, flags=re.M)
+
+
 class DB:
     def __init__(self, root=ROOT):
         self.root = Path(root)
@@ -211,8 +218,8 @@ class DB:
                 self.err(f"{mid}: changed since acceptance, run a review and `db.py accept {mid}`")
         if m.get("review_waived"):
             self.check_waiver(mid)
-        if st == "verified" and not (m["dir"] / "review-lean.md").exists():
-            self.err(f"{mid}: verified without review-lean.md")
+        if st == "verified" and not (m.get("statements_checked") or (m["dir"] / "review-lean.md").exists()):
+            self.err(f"{mid}: verified without statements_checked")
 
     def check_waiver(self, mid):
         """The Lamport review may be skipped only for a short module that follows reviewed prose."""
@@ -281,6 +288,11 @@ class DB:
 
     def check_imports(self, lean):
         by_file = {m["lean_module"]: mid for mid, m in self.modules.items() if m.get("lean_module")}
+        rules = {d["rules"] for d in self.definitions.values() if d.get("rules")}
+        for p in (lean / "CftAnyons" / "Results").rglob("*.lean"):
+            mod = ".".join(p.relative_to(lean).with_suffix("").parts)
+            if mod not in by_file and mod not in rules:
+                self.err(f"{mod}: belongs to no module and is not the `rules` file of a definition")
         for mod, mid in by_file.items():
             p = lean / (mod.replace(".", "/") + ".lean")
             if not p.exists():
@@ -289,9 +301,16 @@ class DB:
                 continue
             text = p.read_text()
             deps = set(self.module_deps(mid))
-            for imp in re.findall(r"^(?:public )?import (CftAnyons\.\S+)", text, flags=re.M):
-                if imp in by_file and by_file[imp] not in deps:
-                    self.err(f"{mid}: Lean file imports {by_file[imp]}, not a declared input")
+            # follow imports through files that belong to no module, so that none hides a dependency
+            todo, seen = [mod], {mod}
+            while todo:
+                for imp in lean_imports(lean, todo.pop()):
+                    if imp in by_file:
+                        if by_file[imp] not in deps:
+                            self.err(f"{mid}: Lean file imports {by_file[imp]}, not a declared input")
+                    elif imp not in seen:
+                        seen.add(imp)
+                        todo.append(imp)
             for o in self.modules[mid].get("output", []):
                 if o.get("mathlib"):  # the output is a Mathlib theorem, do not restate it
                     continue
@@ -403,7 +422,7 @@ class DB:
                 wait = [d for d in self.module_deps(mid) if self.modules[d]["status"] not in ("lean", "verified")]
                 print(f"{mid}: accepted, needs Lean" + (f"  (waits for {', '.join(wait)})" if wait else ""))
             elif m["status"] == "lean":
-                print(f"{mid}: needs its Lean review")
+                print(f"{mid}: needs its statement check")
 
 
 def main(argv):

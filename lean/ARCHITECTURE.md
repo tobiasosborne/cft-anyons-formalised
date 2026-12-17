@@ -19,6 +19,11 @@ Imports go downward only. Within `Results/` they follow the argument DAG.
 
 A definition is stated in `db/definitions/` before it is written in Lean.
 
+The text of a definition may characterise an object by rules that its Lean form satisfies only by a theorem.
+If that proof needs a module, the rules go in their own file under `Results/<Strand>/`, named in the entry as
+`rules = "CftAnyons.Results.Modes.RatioBankRules"`. It proves only that the Lean form agrees with the database
+text. A module that imports it declares every module that file imports. `scripts/db.py check` enforces this.
+
 ## Decisions
 
 1. **Operators.** A Hilbert space is `H` with `[NormedAddCommGroup H] [InnerProductSpace ℂ H]` and

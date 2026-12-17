@@ -15,6 +15,8 @@ You own the Lean file the interface names, new files under `lean/CftAnyons/ForMa
   explicit hypothesis of the theorem.
 - Mathlib style: naming, docstrings on every public declaration, a module docstring, narrow imports,
   short proofs, `private` or `ForMathlib` for helpers. The linters stay silent.
+- Nobody polishes the code after you. Before you finish, look for instance diamonds, duplicate instances,
+  definitions Mathlib already has, unused hypotheses and proofs that should split into lemmas.
 
 Finish with `lean/scripts/check.sh`, then commit on your branch. Reply in at most ten lines: branch,
 commit, the final statements, anything in the informal proof that was wrong or missing, and what would

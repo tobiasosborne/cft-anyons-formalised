@@ -92,7 +92,7 @@ function strands() {
   const bad = sum.unreadable ? ` ${glyph("unreadable")} ${plural(sum.unreadable, "module file")} cannot be read at the moment.` : "";
   put("key", `One mark per module. Circles are proofs on paper, squares are proofs in Lean. A <b>bar under a mark</b> means that an input is not accepted yet. Counts are from the files on disk, which can be ahead of main.${bad}`);
   put("sum", `<b>${sum.verified} of ${all}</b> results verified in Lean. <b>${sum.accepted + sum.lean}</b> more accepted on paper${
-    sum.lean ? `, of which ${sum.lean} await the Lean review` : ""}. <b>${sum.rejected}</b> rejected.`);
+    sum.lean ? `, of which ${sum.lean} await the check of their Lean statements` : ""}. <b>${sum.rejected}</b> rejected.`);
 }
 
 function progress() {
