@@ -1,0 +1,76 @@
+\modulehead{reducing-sector}{A reducing sector with high energy outside carries the heat}
+\begin{statement}
+\textbf{off.} Let $H$ be a finite-dimensional complex inner product space, $(V_i)_{i\in I}$ a finite
+family of pairwise orthogonal subspaces with sum $H$, and $T$ an operator on $H$ with $TV_i\subseteq V_i$
+for all $i$. Let $i_0\in I$ and $\mu\in\RR$ with $\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$ for all $x\in V_i$
+and all $i\ne i_0$. Then $T$ commutes with $\projon{V_{i_0}}$, and $\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$
+for all $x\in\orth{V_{i_0}}$.
+
+\textbf{intertwine.} Let $J\colon H_1\to H$ be an isometry of finite-dimensional complex inner product
+spaces and $T$ an operator on $H$ that commutes with $J\adj{J}$. Then
+$\ee^{zT}J=J\ee^{z\,\adj{J}TJ}$ for every $z\in\CC$.
+
+\textbf{heat.} Let $J$ and $T$ be as in intertwine, $T$ self-adjoint, and $\mu\in\RR$ with
+$\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$ for all $x\in\orth{(\ran{J})}$. Then for every operator $X$
+on $H_1$ and every $t\ge0$
+\[
+ \tnorm{\ee^{-tT}-JX\adj{J}}\le\tnorm{\ee^{-t\,\adj{J}TJ}-X}
+     +(\dimn{H}-\dimn{H_1})\,\ee^{-t\mu}.
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} (off) In its stated setting, $T$ commutes with $\projon{V_{i_0}}$ and
+$\RePart\ip{x}{Tx}\ge\mu\norm{x}^2$ for every $x\in\orth{V_{i_0}}$.
+\step{2}{1} For each $x\in H$ write $x=\sum_{i\in I}x_i$ with $x_i\in V_i$. Then
+$\projon{V_{i_0}}x=x_{i_0}$ and $\projon{V_{i_0}}Tx=Tx_{i_0}$.
+\pf Such a decomposition exists because the $V_i$ sum to $H$. Its $i_0$ component is the projection
+by \dref{projection-onto-subspace}, since the other components sum to a vector orthogonal to $V_{i_0}$.
+The same reasoning applies to $Tx=\sum_{i\in I}Tx_i$, since $Tx_i\in V_i$.
+\step{2}{2} For each $x\in\orth{V_{i_0}}$,
+$\RePart\ip{x}{Tx}=\sum_{i\ne i_0}\RePart\ip{x_i}{Tx_i}$ and
+$\norm{x}^2=\sum_{i\ne i_0}\norm{x_i}^2$.
+\pf By $\langle2\rangle1$, $x_{i_0}=0$. For distinct indices $i,j$, both $x_j$ and $Tx_j$ lie in $V_j$,
+so $\ip{x_i}{x_j}=\ip{x_i}{Tx_j}=0$. Expand the two inner products using the decomposition.
+\qedstep{2}
+\pf The projection identities in $\langle2\rangle1$ give commutation. By $\langle2\rangle2$,
+summing the assumed lower bounds over $i\ne i_0$ gives the bound on $\orth{V_{i_0}}$. This holds
+for any real $\mu$, with both sums zero if there are no other indices.
+
+\step{1}{2} In the setting of intertwine, let $A=\adj{J}TJ$. Then $TJ=JA$.
+\pf By \dref{isometry}, $\adj{J}J=\one_{H_1}$, so
+$TJ=T(J\adj{J})J=(J\adj{J})TJ=JA$ by the assumed commutation.
+
+\step{1}{3} (intertwine) In that setting, $\ee^{zT}J=J\ee^{zA}$ for every $z\in\CC$.
+\step{2}{1} For every $m\in\NN$, $(zT)^mJ=J(zA)^m$.
+\pf At $m=0$ both sides equal $J$. If the identity holds at $m$, left multiplication by $zT$
+and $(zT)J=J(zA)$ from $\langle1\rangle2$ give the identity at $m+1$.
+\qedstep{2}
+\pf Multiply by $1/m!$ and sum the identities from $\langle2\rangle1$. Both series converge
+in operator norm by \dref{operator-exponential}. Multiplication by $J$ on either side is continuous
+by the operator norm bound on composition.
+
+\step{1}{4} In the setting of heat, with $A=\adj{J}TJ$, one has
+$\tnorm{\ee^{-tT}-J\ee^{-tA}\adj{J}}\le(\dimn{H}-\dimn{H_1})\,\ee^{-t\mu}$.
+\pf Apply \mref{effective-heat.heat_bound} with $K=H_1$, $W=D=J$, $K_0=A$, $\lambda=\mu$,
+$\varepsilon=\eta=0$ and $\kappa=\norm{A}$. The isometry has norm at most $1$ even on the zero space,
+and commutation, the off-range form bound, self-adjointness of $T$ and $t\ge0$ are assumed.
+We have $\adj{A}=\adj{J}\adj{T}J=A$, and Cauchy--Schwarz gives
+$\RePart\ip{u}{Au}\ge-\norm{u}\,\norm{Au}\ge-\norm{A}\norm{u}^2$ for $u\in H_1$.
+Thus $A\ge-\kappa\one_{H_1}$ by \dref{loewner-order}. Both errors are zero by the choices of $D$ and $K_0$.
+Injectivity of $J$ gives $\dimn{H_1}\le\dimn{H}$, so the real dimension difference agrees with the
+natural-number difference. It vanishes when the dimensions agree.
+
+\step{1}{5} (heat) In this setting the stated inequality holds for every $X$ on $H_1$ and $t\ge0$.
+\pf Decompose the difference as
+\[
+ \ee^{-tT}-JX\adj{J}=(\ee^{-tT}-J\ee^{-tA}\adj{J})+J(\ee^{-tA}-X)\adj{J}.
+\]
+By \mref{trace-norm.norm}, bound its trace norm by the sum of the two trace norms.
+The first has the bound in $\langle1\rangle4$. By \mref{trace-norm.ideal}, the second is at most
+$\norm{J}\,\tnorm{\ee^{-tA}-X}\,\norm{\adj{J}}\le\tnorm{\ee^{-tA}-X}$, since
+$\norm{\adj{J}}=\norm{J}\le1$.
+
+\qedstep{1}
+\pf The three outputs are $\langle1\rangle1$, $\langle1\rangle3$ and $\langle1\rangle5$.
+The calculations use the same identities for zero subspaces and zero Hilbert spaces.
+\end{proof}

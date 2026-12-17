@@ -1,0 +1,73 @@
+\modulehead{two-stage-heat}{Heat and time evolution of a system with two nested gaps}
+\begin{statement}
+\textbf{heat\_bound.} Let $K_2,K_1,H$ be finite-dimensional complex inner product spaces,
+$U_1\colon K_1\to H$ and $U_2\colon K_2\to K_1$ isometries, $P_2=U_2\adj{U_2}$, and $C,G,B$
+operators on $H$ with $G$ and $B$ self-adjoint. Let $\beta,b,\Gamma,\gamma\in\RR$ be such that
+$(U_1,C,G+B,\beta,\Gamma)$ is in the low-band setting \dref{low-band-setting} and $\norm{B}\le b$.
+Put $G_1=\adj{U_1}GU_1$ and $\beta'=b+8\beta^2/\Gamma$, and assume $G_1P_2=0$,
+$G_1\ge\gamma(\one-P_2)$ and $\gamma>4\beta'$. Put $T=C+G+B$, $U=U_1U_2$, $K_0=\adj{U}BU$,
+\[
+ \varepsilon=\frac{8\beta^2}{\Gamma}+\frac{8\beta'^2}{\gamma},\qquad
+ \lambda=\min(\Gamma-\beta,\gamma-\beta').
+\]
+Let $D\colon K_2\to H$ be linear with $\norm{D-U}\le\zeta$ and $\eta=4\beta/\Gamma+4\beta'/\gamma+\zeta$.
+Let $\norm{D}\le1$ and $\kappa\in\RR$ with $K_0\ge-\kappa\one$. Then for every $t\ge0$
+\[
+ \tnorm{\ee^{-tT}-D\ee^{-tK_0}\adj{D}}\le(\dimn{H}-\dimn{K_2})\,\ee^{-t\lambda}
+ +\Big(t\varepsilon\,\ee^{t(\kappa/2+\varepsilon)}+2\eta\,\ee^{t\kappa/2}\Big)\Tr\ee^{-tK_0/2}.
+\]
+
+\textbf{evolution\_bound.} In the setting of heat\_bound, without $\kappa$, for every $t\in\RR$,
+$\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\eta+\abs{t}\,\varepsilon$.
+
+\textbf{heat\_limit.} For each $n\in\NN$ let $K_{2,n},K_{1,n},H_n$ and all data be as in heat\_bound,
+with the same $\kappa$ for all $n$, and write $\beta'_n=b_n+8\beta_n^2/\Gamma_n$. Assume that for every
+$s>0$ the traces $\Tr\ee^{-sK_{0,n}}$ are bounded in $n$, that $\beta_n^2/\Gamma_n$, $\beta_n/\Gamma_n$,
+$\beta_n'^2/\gamma_n$, $\beta'_n/\gamma_n$ and $\norm{D_n-U_{1,n}U_{2,n}}$ tend to $0$, and that
+$\dimn{H_n}\,\ee^{-t\lambda_n}\to0$ for every $t>0$. Then
+$\tnorm{\ee^{-tT_n}-D_n\ee^{-tK_{0,n}}\adj{D_n}}\to0$ for every $t>0$.
+\end{statement}
+\begin{proof}
+Assume the common hypotheses of heat\_bound and evolution\_bound.
+
+\step{1}{1} $T$ and $K_0$ are self-adjoint.
+\pf By \dref{low-band-setting}, $C$ is self-adjoint. Hence $T=C+G+B$ is self-adjoint since $G,B$ are, and
+$\adj{K_0}=\adj{U}\adj{B}U=K_0$ by \dref{self-adjoint}.
+
+\step{1}{2} There is an isometry $W\colon K_2\to H$ such that $T$ commutes with $W\adj{W}$,
+$\RePart\ip{x}{Tx}\ge\lambda\norm{x}^2$ for every $x\in\orth{(\ran{W})}$,
+$\norm{\adj{W}TW-K_0}\le\varepsilon$, and $\norm{W-U}\le 4\beta/\Gamma+4\beta'/\gamma$.
+\pf With $P_1=U_1\adj{U_1}$, the low-band setting gives $\adj{U_1}U_1=\one_{K_1}$, $CP_1=0$,
+$C\ge\Gamma(\one-P_1)$, $\norm{G+B}\le\beta$ and $4\beta<\Gamma$.
+The remaining hypotheses of \mref{two-stage-band.band} are the isometry of $U_2$, self-adjointness of $G,B$,
+$\norm{B}\le b$, $G_1P_2=0$, $G_1\ge\gamma(\one-P_2)$ and $4\beta'<\gamma$, all assumed. Its conclusion gives the claim
+with the stated $\lambda$, $K_0$ and $\varepsilon$.
+
+\step{1}{3} For $W$ from $\langle1\rangle2$, $\norm{D-W}\le\eta$.
+\pf The triangle inequality gives $\norm{D-W}\le\norm{D-U}+\norm{U-W}\le\zeta+4\beta/\Gamma+4\beta'/\gamma$.
+
+\step{1}{4} Under the remaining hypotheses of heat\_bound, the claimed trace-norm inequality holds for all $t\ge0$.
+\pf Apply \mref{effective-heat.heat_bound} with $K=K_2$ and the stated $T,K_0,\lambda,\varepsilon,\eta$ and
+$W$ from $\langle1\rangle2$. Use $\langle1\rangle1$--$\langle1\rangle3$, $K_0\ge-\kappa\one$,
+$\norm{D}\le1$ and $t\ge0$. Since an isometry is injective, $\dimn{K_2}\le\dimn{H}$, so the dimension difference
+is the same whether taken in the natural numbers or the reals. Equality of dimensions makes this term zero.
+
+\step{1}{5} For every $t\in\RR$, $\norm{\ee^{-\ii tT}D-D\ee^{-\ii tK_0}}\le2\eta+\abs{t}\,\varepsilon$.
+\pf Apply \mref{effective-heat.evolution_bound} by $\langle1\rangle1$--$\langle1\rangle3$ and $\norm{D}\le1$.
+This input applies also at negative $t$.
+
+\step{1}{6} Under the hypotheses of heat\_limit, for every $t>0$ the stated trace norm tends to $0$.
+\pf For each $n$ take the corresponding $W_n$ from $\langle1\rangle2$ and let $\zeta_n=\norm{D_n-U_{1,n}U_{2,n}}$.
+\step{2}{1} $\norm{\adj{W_n}T_nW_n-K_{0,n}}\to0$ and $\norm{D_n-W_n}\to0$.
+\pf By $\langle1\rangle2$ and $\langle1\rangle3$, the norms are bounded above by
+$8\beta_n^2/\Gamma_n+8\beta_n'^2/\gamma_n$ and $4\beta_n/\Gamma_n+4\beta_n'/\gamma_n+\zeta_n$, respectively.
+Both bounds tend to zero by the five convergence hypotheses, so the two nonnegative norms tend to zero.
+\qedstep{2}
+\pf Apply \mref{effective-heat.heat_limit} with the data of $\langle1\rangle1$ and $\langle1\rangle2$ for each $n$,
+the contraction $D_n$, the two norm limits of $\langle2\rangle1$, and the assumed uniform lower bound,
+trace bounds and dimension-weighted limit.
+
+\qedstep{1}
+\pf The three outputs are $\langle1\rangle4$, $\langle1\rangle5$ and $\langle1\rangle6$.
+All the input statements apply to finite-dimensional spaces including the zero space.
+\end{proof}
