@@ -34,6 +34,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExteriorPowerInner
@@ -44,6 +45,8 @@ import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
+import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.Results.Carrier.ClockGap
@@ -58,10 +61,15 @@ import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
+import CftAnyons.Results.Fusion.Duality
+import CftAnyons.Results.Fusion.FPDimConjugate
+import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
+import CftAnyons.Results.Fusion.IntegralScheme
 import CftAnyons.Results.Fusion.InverseTwistScalar
+import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
