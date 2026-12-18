@@ -2,13 +2,14 @@ id = "ratio-bank-decay"
 title = "The line kernel has stretched exponential decay, uniformly on compact ratio ranges"
 kind = "theorem"
 strand = "modes"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "29fa1007193a8b3b1db2f57bb1c76508216a645828dec1b3f35372df3dc51608"
 rows = ["W43"]
 source_files = ["research/variable-bank.md"]
 source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.RatioBankDecay"
 prover = "GPT-6.2 Sol"
-reviewer = ""
+reviewer = "Claude Opus 5.5"
 notes = '''Item 3 of the first part of Theorem W43, with the analytic input as an explicit hypothesis on the
 transition: \dref{gevrey-fourier-bound}. The source's Gevrey cutoff satisfies it (module gevrey-cutoff, from W19′
 §3). The constants depend only on $(s_0,F,\kappa,\delta,C_r)$, in particular not on $a$, $b$ or $\gcd(a,b)$. For the prover: check this independence
@@ -62,9 +63,21 @@ ref = "bank-windows"
 kind = "definition"
 ref = "line-kernel"
 
+[[input]]
+kind = "definition"
+ref = "ratio-bank-data"
+
+[[input]]
+kind = "definition"
+ref = "symmetric-transition"
+
+[[input]]
+kind = "definition"
+ref = "bank-layout"
+
 [[output]]
 name = "decay"
 type = '''(s₀ F κ δ Cr : ℝ) (hs : 1 < s₀) (hF : 0 < F) (hκ : 0 < κ) (hδ : 0 < δ) (hCr : 1 + δ ≤ Cr) : ∃ c > 0, ∃ C > 0, ∀ (d : RatioBank)
-  (hG : GevreyFourierBound d.G s₀ F κ) (hr : 1 + δ ≤ b/a ∧ b/a ≤ Cr) (y z : ℤ), ‖lineKernel d y z‖ ≤ C * exp (-c * |y - z| ^ (1/s₀))'''
+  (hG : GevreyFourierBound d.G s₀ F κ) (hr : 1 + δ ≤ (d.b : ℝ) / d.a ∧ (d.b : ℝ) / d.a ≤ Cr) (y z : ℤ), ‖lineKernel d y z‖ ≤ C * exp (-c * |y - z| ^ (1/s₀))'''
 statement = '''Let $s_0>1$, $F,\kappa>0$, $\delta>0$ and $C_r\ge1+\delta$. There are $c,C>0$, depending only on $s_0,F,\kappa,\delta,C_r$, such that for every ratio bank with $1+\delta\le b/a\le C_r$ whose transition satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$, and all $y,z\in\ZZ$, $\abs{\Kl{y}{z}}\le C\exp\big(-c\abs{y-z}^{1/s_0}\big)$.'''
 lean = "CftAnyons.RatioBank.lineKernel_decay"
