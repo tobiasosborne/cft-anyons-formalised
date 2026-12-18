@@ -1,0 +1,128 @@
+\modulehead{principal-root}{The principal root of a unitary}
+\begin{statement}
+Let $H$ be a finite-dimensional complex inner product space, $S$ a unitary on $H$, and
+$R\in\NN$. Write $Z=\proot{R}{S}$ using \dref{principal-root}.
+
+\textbf{root.} If $R\ge1$, then $Z$ is unitary, $Z^R=S$, and for every linear operator $K$
+on $H$ with $KS=SK$, one has $KZ=ZK$.
+
+\textbf{eigen.} If $\phi\in(-\pi,\pi]$ and $\xi\in H$ satisfies
+$S\xi=\ee^{\ii\phi}\xi$, then $Z\xi=\ee^{\ii(\phi/R)}\xi$.
+
+\textbf{near.} Let $(\xi_a)_{a\in A}$ be a finite family in $H$ with
+$S\xi_a=\ee^{\ii\phi_a}\xi_a$ and $\phi_a\in(-\pi,\pi]$ for every $a$.
+Let $\xi=\sum_{a\in A}\xi_a$. For $s\in\NN$ with $s\le R$,
+\[
+ \norm{(\adj{Z})^s\xi-\xi}\le\sum_{a\in A}\abs{\phi_a}\norm{\xi_a}.
+\]
+In the statements at $R=0$, division is the totalized real division of the Lean definition.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} $H$ is complete and $S$ is normal.
+\pf The coordinates in a finite orthonormal basis identify $H$ isometrically with a finite
+product of copies of $\CC$ with the Euclidean norm, which is complete by coordinatewise
+convergence. By \dref{unitary}, $S\adj{S}=\one_H=\adj{S}S$.
+
+\step{1}{2} Every self-adjoint operator $C$ on a nonzero finite-dimensional complex inner
+product space has a unit eigenvector with real eigenvalue.
+\pf The continuous real function $v\mapsto\RePart\ip{v}{Cv}$ attains a maximum on the
+compact unit sphere. Let $u$ attain it, let $\alpha=\ip{u}{Cu}\in\RR$, and let $w=Cu-\alpha u$.
+Then $\ip{u}{w}=0$, and self-adjointness gives $\ip{u}{Cw}=\ip{Cu}{w}=\norm{w}^2$.
+For real $t$, the value at the normalization of $u+tw$ is
+\[
+ \frac{\alpha+2t\norm{w}^2+t^2\ip{w}{Cw}}{1+t^2\norm{w}^2}.
+\]
+Its derivative at its maximum at $t=0$ is $2\norm{w}^2$, hence $w=0$.
+
+\step{1}{3} If $H$ is nonzero, $S$ has a unit eigenvector $u$ with eigenvalue $z$ of
+modulus one, and $S$ restricts to a unitary on $\orth{(\Span\{u\})}$.
+\pf Let $A=(S+\adj{S})/2$ and $B=(S-\adj{S})/(2\ii)$. Taking adjoints shows that
+both are self-adjoint, and they commute since $S$ and $\adj{S}$ commute by
+$\langle1\rangle1$. Take a nonzero eigenspace of $A$ by $\langle1\rangle2$.
+It is invariant under $B$ by commutation, and the restriction of $B$ is self-adjoint
+by the inner product identity for $B$. Applying $\langle1\rangle2$ there gives a
+common unit eigenvector $u$ of $A$ and $B$, hence an eigenvector of $S=A+\ii B$.
+Its eigenvalue $z$ satisfies $\abs{z}=1$ by norm preservation in \dref{unitary}.
+Multiplication of $Su=zu$ by $\adj{S}$ gives $\adj{S}u=z^{-1}u$.
+For $x\perp u$, the adjoint inner product identities with $u$ show that both
+$Sx$ and $\adj{S}x$ are orthogonal to $u$. Their restrictions remain mutual
+inverses and adjoints, so the restriction of $S$ is unitary.
+
+\step{1}{4} There is an orthonormal basis $(u_j)$ of $H$ with $Su_j=z_j u_j$ and
+$\abs{z_j}=1$. The spectrum of $S$ is precisely the finite set of distinct $z_j$.
+\pf For the basis, induct on dimension, using the empty basis in dimension zero
+and adjoining the vector from $\langle1\rangle3$ to a basis of its orthogonal complement.
+For any $z\in\CC$, the map $z\one_H-S$ is diagonal in this basis. If a diagonal
+entry vanishes, its kernel contains the corresponding $u_j$. If all entries are nonzero,
+the map with diagonal entries $(z-z_j)^{-1}$ is a two-sided inverse and is bounded in
+finite dimension. These two alternatives give the spectrum by its definition through
+invertibility. On the zero space this gives the empty spectrum.
+
+\step{1}{5} Let $\Sigma$ be this spectrum and let $f$ be the function on $\CC$ used in
+the Lean form of \dref{principal-root}. Then $f$ is continuous on $\Sigma$ and
+$f(\ee^{\ii\phi})=\ee^{\ii(\phi/R)}$ for $\phi\in(-\pi,\pi]$.
+\pf Each point of $\Sigma$ is isolated in the subspace topology. For a point with
+other points in $\Sigma$, take a ball of radius half its minimum distance to them.
+Thus any restriction to $\Sigma$ is continuous, including for $\Sigma$ empty.
+On the unit circle the phase in $(-\pi,\pi]$ is unique because two phases with the
+same exponential differ by an integer multiple of $2\pi$. This gives the stated
+value of $f$, in particular at $\phi=\pi$. For $R=0$ the registered formula uses
+$\phi/0=0$.
+
+\step{1}{6} $Z=p(S)$ for a complex polynomial $p$ with $p|_\Sigma=f|_\Sigma$.
+\pf Let
+\[
+ p(x)=\sum_{z\in\Sigma} f(z)
+       \prod_{\substack{w\in\Sigma\\w\ne z}}\frac{x-w}{z-w}.
+\]
+At a point of $\Sigma$, only the summand with $z$ equal to that point survives,
+and its product is $1$. For the empty spectrum the polynomial is the empty sum.
+By $\langle1\rangle1$ and $\langle1\rangle5$, the normal-operator calculus of
+\tref{mathlib-cfc-calculus} applies to $S$ and $f$. Its agreement on the spectrum
+identifies the values of $p$ and $f$ at $S$ (\texttt{cfc\_congr}), and polynomial
+evaluation gives $Z=p(S)$ (\texttt{cfc\_polynomial}).
+
+\step{1}{7} (eigen) For every $\xi$ and $\phi$ as in eigen,
+$Z\xi=\ee^{\ii(\phi/R)}\xi$.
+\pf Both sides vanish if $\xi=0$. Otherwise, with $z=\ee^{\ii\phi}$, the map
+$z\one_H-S$ kills $\xi$, so $z\in\Sigma$. Induction from $S\xi=z\xi$ gives
+$S^m\xi=z^m\xi$ for every $m\in\NN$. Apply $\langle1\rangle6$ term by term and
+use $p(z)=f(z)$ and $\langle1\rangle5$.
+
+\step{1}{8} $Z$ is unitary, and $Z^R=S$ for $R\ge1$.
+\pf By $\langle1\rangle4$ each basis eigenvalue can be written
+$z_j=\ee^{\ii\phi_j}$ with $\phi_j\in(-\pi,\pi]$. By $\langle1\rangle7$, $Z$ is
+diagonal in the basis with entries $\ee^{\ii(\phi_j/R)}$ of modulus one. Its
+adjoint has the conjugate entries by the inner product identity, so both adjoint
+products have entries $1$. For $R\ge1$, the $R$-th power has entries
+$\ee^{\ii\phi_j}=z_j$, including $R=1$. Equality on the empty basis also gives
+the stated identities on the zero space.
+
+\step{1}{9} (root) For $R\ge1$, all the assertions of root hold.
+\pf The remaining assertion is commutation. If $KS=SK$, then $KS^m=S^mK$ by
+induction on $m$, including $m=0$. Commutation with the scalar multiples and
+sum in $p(S)$ gives $KZ=ZK$ by $\langle1\rangle6$. Use $\langle1\rangle8$ for
+unitarity and the power identity.
+
+\step{1}{10} For every $a$ in near, when $R\ge1$ and $s\le R$,
+\[
+ \norm{(\adj{Z})^s\xi_a-\xi_a}\le\abs{\phi_a}\norm{\xi_a}.
+\]
+\pf By $\langle1\rangle7$ and unitarity from $\langle1\rangle8$,
+$\adj{Z}\xi_a=\ee^{-\ii(\phi_a/R)}\xi_a$. Iteration gives the multiplier
+$\ee^{-\ii s\phi_a/R}$ for the $s$-th power. For real $x$,
+$\abs{\ee^{\ii x}-1}=2\abs{\sin(x/2)}\le\abs{x}$, using the exponential
+difference identity and the mean-value bound $\abs{\cos y}\le1$ for the
+derivative of sine. With $x=-s\phi_a/R$, this is at most $\abs{\phi_a}$ by
+$0\le s/R\le1$.
+
+\step{1}{11} (near) The claimed sum bound holds for every $s\le R$.
+\pf For $R\ge1$, linearity and the triangle inequality give the sum of the bounds
+in $\langle1\rangle10$, including at $s=R$. For $s=0$ the left side vanishes
+by the zeroth power convention, which also handles $R=0$. If the family is empty,
+both sides are zero.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle9$, $\langle1\rangle7$ and $\langle1\rangle11$.
+\end{proof}

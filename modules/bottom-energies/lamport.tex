@@ -1,0 +1,171 @@
+\modulehead{bottom-energies}{The bottom energies of a perturbed low band}
+\begin{statement}
+\textbf{order.} Let $T$ be self-adjoint on a finite-dimensional complex inner
+product space $H$, and let $0\le j<\dimn{H}$. For every $c\in\RR$,
+$\lowe{T}{j}\le c$ if and only if $j<\dimn{\specle{T}{c}}$. If
+$\mu_0\ge\cdots\ge\mu_{\dimn{H}-1}$ are the eigenvalues with multiplicity,
+then $\lowe{T}{j}=\mu_{\dimn{H}-1-j}$.
+
+\textbf{weyl.} Let $X,Y$ be self-adjoint on the same finite-dimensional
+complex inner product space $H$ and let $0\le j<\dimn{H}$. Then
+$\abs{\lowe{X}{j}-\lowe{Y}{j}}\le\norm{X-Y}$.
+
+\textbf{band.} Let $K,H$ be finite-dimensional complex inner product spaces,
+$T$ self-adjoint on $H$, and $W\colon K\to H$ an isometry such that $T$
+commutes with $W\adj{W}$. Suppose $\lambda\in\RR$ satisfies
+$\RePart\ip{x}{Tx}\ge\lambda\norm{x}^2$ for all $x\in\orth{(\ran{W})}$.
+Let $K_0$ be self-adjoint on $K$ with $\norm{\adj{W}TW-K_0}\le\varepsilon$
+for some $\varepsilon\in\RR$. If $0\le j<\dimn{K}$ and
+$\lowe{K_0}{j}+\varepsilon<\lambda$, then
+$\abs{\lowe{T}{j}-\lowe{K_0}{j}}\le\varepsilon$.
+
+\textbf{low\_band.} Let $(U,A,B,\beta,\Gamma)$ be in the setting of
+\dref{low-band-setting}, with $U\colon K\to H$ and $K,H$ finite-dimensional.
+For every $0\le j<\dimn{K}$,
+$\abs{\lowe{A+B}{j}-\lowe{\adj{U}BU}{j}}\le8\beta^2/\Gamma$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For any self-adjoint $T$ on a finite-dimensional $H$ and any
+orthonormal eigenbasis with respective eigenvalues $(\mu_i)_i$,
+$\dimn{\specle{T}{c}}$ is the number of indices $i$ with $\mu_i\le c$.
+\pf By \dref{spectral-subspace-le}, the basis vectors with $\mu_i\le c$
+belong to $\specle{T}{c}$. For any eigenvector with eigenvalue $t\le c$,
+expand it in the given basis. Comparing coefficients in the eigenvalue
+equation shows that each coefficient at $i$ satisfies $(\mu_i-t)z_i=0$,
+so only vectors with $\mu_i=t$ contribute. These expansions give the reverse
+inclusion of spans. The selected basis vectors are linearly independent,
+so their number is the dimension. The argument includes the empty basis.
+
+\step{1}{2} Under the hypotheses of order, both of its assertions hold.
+\pf Use \dref{self-adjoint} to obtain symmetry and
+\tref{mathlib-selfadjoint-eigenbasis} for the basis and the decreasing
+order of its eigenvalues. Write $h=\dimn{H}$ and $r=h-1-j$. If
+$\mu_r\le c$, at least the $j+1$ indices from $r$ through $h-1$ have
+eigenvalues at most $c$. If $c<\mu_r$, every index up through $r$ has
+eigenvalue greater than $c$, leaving at most $j$ qualifying indices.
+By $\langle1\rangle1$, the dimension exceeds $j$ exactly when
+$\mu_r\le c$, so the least such $c$ is $\mu_r$ by \dref{bottom-energy}.
+This also gives the equivalence in order, even when the eigenvalues at
+the threshold are repeated. The count applies at $j=0$ and $j=h-1$.
+
+\step{1}{3} For self-adjoint $X,Y$ on a common finite-dimensional $H$,
+and all $c,\varepsilon\in\RR$ with $\norm{X-Y}\le\varepsilon$,
+\[
+ \dimn{\specle{X}{c}}\le\dimn{\specle{Y}{c+\varepsilon}}.
+\]
+\pf Let $L=\specle{X}{c}$ and $N=\specle{Y}{c+\varepsilon}$.
+If $\dimn{L}>\dimn{N}$, the restriction of $\projon{N}$ to $L$,
+viewed as a map $L\to N$, cannot be injective because an injective map
+sends a basis to an independent family. Choose a nonzero vector $x$
+in its kernel. Then $x\in L\cap\orth{N}$ by
+\dref{projection-onto-subspace}. By \mref{spectral-gap.form_le} for $X,c$
+and \mref{spectral-gap.form_gt} for $Y,c+\varepsilon$, using self-adjointness,
+membership and $x\ne0$,
+\[
+ (c+\varepsilon)\norm{x}^2
+ <\RePart\ip{x}{Yx}
+ =\RePart\ip{x}{Xx}+\RePart\ip{x}{(Y-X)x}
+ \le c\norm{x}^2+\varepsilon\norm{x}^2 .
+\]
+The last bound uses $\RePart\ip{x}{(Y-X)x}\le\abs{\ip{x}{(Y-X)x}}
+\le\norm{x}\norm{(Y-X)x}\le\varepsilon\norm{x}^2$ by Cauchy--Schwarz,
+the operator norm and $\norm{Y-X}=\norm{X-Y}$. The contradiction proves
+the dimension inequality without a restriction on the sign of $c$.
+
+\step{1}{4} Under the hypotheses of weyl,
+$\abs{\lowe{X}{j}-\lowe{Y}{j}}\le\norm{X-Y}$.
+\pf Take $\varepsilon=\norm{X-Y}$ and $c=\lowe{X}{j}$ in
+$\langle1\rangle3$. By $\langle1\rangle2$, $j<\dimn{\specle{X}{c}}$,
+hence $j<\dimn{\specle{Y}{c+\varepsilon}}$ and
+$\lowe{Y}{j}\le\lowe{X}{j}+\varepsilon$. Interchanging $X,Y$ gives
+$\lowe{X}{j}\le\lowe{Y}{j}+\varepsilon$ with the same norm since
+$Y-X=-(X-Y)$. The two inequalities give the absolute value bound,
+including $\varepsilon=0$.
+
+\step{1}{5} Under the hypotheses of band let $P=W\adj{W}$,
+$L=\ran{W}$, and $C=\adj{W}TW$. Then $H=L\oplus\orth{L}$ is a
+decomposition into invariant spaces for $T$. The operator $C$ is
+self-adjoint and $TW=WC$.
+\pf The isometry identity $\adj{W}W=\one_K$ gives $P^2=P$ and
+$PW=W$, and the adjoint gives $\adj{P}=P$. The range is $L$. For
+$x\in H$ and $y\in L$, write $y=Wv$ and compute
+$\ip{y}{x-Px}=\ip{v}{\adj{W}x-\adj{W}W\adj{W}x}=0$.
+Thus $P$ is the projection onto $L$ by \dref{projection-onto-subspace}.
+Since $TP=PT$, both the range and the kernel of $P$ are invariant under
+$T$. The adjoint of $C$ is $C$ by \dref{self-adjoint} for $T$, and
+$WC=PTW=TPW=TW$.
+
+\step{1}{6} With the hypotheses and notation of $\langle1\rangle5$,
+for every $c<\lambda$,
+$\dimn{\specle{T}{c}}=\dimn{\specle{C}{c}}$.
+\pf Take an orthonormal eigenbasis of $C$ by
+\tref{mathlib-selfadjoint-eigenbasis}. Its $W$-images form an orthonormal
+basis of $L$, since $W$ is isometric and onto $L$, and are eigenvectors
+of $T$ with the same eigenvalues by $TW=WC$. The invariant restriction
+of $T$ to $\orth{L}$ is self-adjoint because its inner product
+satisfies the same symmetry identity as $T$. Take an orthonormal
+eigenbasis of that restriction by the same truth. For each of its
+eigenvectors $x$ with eigenvalue $t$, the assumed form bound is
+$\lambda\norm{x}^2\le t\norm{x}^2$, hence $\lambda\le t$.
+The two bases together are an orthonormal eigenbasis of $H$ by the
+orthogonal decomposition in $\langle1\rangle5$. At $c<\lambda$ none
+of the vectors from $\orth{L}$ contribute to the count of
+$\langle1\rangle1$. If $\dimn{K}=\dimn{H}$ the complementary basis
+is empty and the dimension equality still holds.
+
+\step{1}{7} Under the hypotheses of band, the asserted bound holds.
+\pf The isometry $W$ is injective, so $j<\dimn{K}\le\dimn{H}$.
+By $\langle1\rangle4$ for the self-adjoint $C,K_0$ on $K$,
+$\abs{\lowe{C}{j}-\lowe{K_0}{j}}\le\norm{C-K_0}\le\varepsilon$.
+Let $a=\lowe{C}{j}$ and $b=\lowe{T}{j}$. Then
+$a\le\lowe{K_0}{j}+\varepsilon<\lambda$.
+At $c=a$, $\langle1\rangle2$ and $\langle1\rangle6$ show that
+$j<\dimn{\specle{T}{a}}$, hence $b\le a$. Therefore $b<\lambda$,
+and at $c=b$ the same dimension identity and the equivalence of $\langle1\rangle2$
+give $a\le b$. Substituting $a=b$ gives band.
+
+\step{1}{8} In the low-band setting, let $T=A+B$, $K_0=\adj{U}BU$,
+$\lambda=\Gamma-\beta$ and $\varepsilon=8\beta^2/\Gamma$.
+Both $T,K_0$ are self-adjoint and $\beta<\lambda$.
+For each admissible $j$, $\lowe{K_0}{j}+\varepsilon<\lambda$.
+\pf By \dref{low-band-setting}, $A,B$ are self-adjoint, $U$ is isometric,
+$\beta\ge0$, and $\Gamma>4\beta$. Thus $T,K_0$ are self-adjoint and
+$\beta<\Gamma-\beta$. The operator norm of $K_0$ is at most $\beta$:
+for $u\in K$ the identity
+$\abs{\ip{v}{\adj{U}BUu}}=\abs{\ip{Uv}{BUu}}\le\norm{v}\beta\norm{u}$
+holds for all $v\in K$ by Cauchy--Schwarz, the isometry of $U$ and
+$\norm{B}\le\beta$. Take $v=K_0u$ and divide if $K_0u\ne0$.
+It follows by $\langle1\rangle2$ that $\lowe{K_0}{j}$ is an eigenvalue and hence at
+most $\beta$ by applying the norm bound to a nonzero eigenvector.
+Since $\Gamma>0$ and $4\beta\le\Gamma$, $\varepsilon\le2\beta$.
+Thus $\lowe{K_0}{j}+\varepsilon\le3\beta<\Gamma-\beta$,
+also at $\beta=0$.
+
+\step{1}{9} In the setting of $\langle1\rangle8$, let
+$L=\specle{T}{\beta}$, $Q=\projon{L}$ and $V=\polar{U}{Q}$.
+The map $V$ satisfies the isometry, commutation, complement form and
+compression hypotheses of band with the data of $\langle1\rangle8$.
+\pf For the low-band inputs choose the cutoff $c=\beta$, which satisfies
+$\beta\le c<\Gamma-\beta$ by $\langle1\rangle8$. Their other hypotheses
+are finite-dimensionality of $K,H$, $\adj{U}U=\one_K$,
+$AP=0$, $A\ge\Gamma(\one-P)$ for $P=U\adj{U}$, self-adjointness of $B$,
+$\norm{B}\le\beta$, and $\Gamma>4\beta$, all given by
+\dref{low-band-setting}. By \mref{low-band-compression.isometry},
+$\adj{U}QU$ is invertible, so $V$ of \dref{polar-isometry} is defined
+and satisfies $\adj{V}V=\one_K$ and $V\adj{V}=Q$. The identity
+$Q=V\adj{V}$ gives $\ran{Q}\subseteq\ran{V}$, and $QV=V$ gives
+the reverse inclusion. Thus $\ran{V}=L$. By \mref{spectral-gap.commute} for the self-adjoint $T$
+at cutoff $\beta$, $T$ commutes with $Q=V\adj{V}$. The bound on
+$\orth{L}$ follows from \mref{low-band-angles.high_form}, and
+\mref{low-band-compression.compression} gives
+$\norm{\adj{V}TV-K_0}\le\varepsilon$.
+
+\qedstep{1}
+\pf The first three outputs are $\langle1\rangle2$, $\langle1\rangle4$
+and $\langle1\rangle7$. For low\_band, apply $\langle1\rangle7$
+with $W=V$ by $\langle1\rangle8$ and $\langle1\rangle9$ and
+$0\le j<\dimn{K}$. In any zero-dimensional space with an energy index,
+that index range is empty, while the subspace arguments allow zero
+dimensions and the estimates allow negative energies.
+\end{proof}

@@ -1,0 +1,102 @@
+Let $V$ denote the coherent offset map from \dref{coherent-offset}. For $R\ge1$,
+the unitary $S$ on the finite-dimensional space $H$ meets the hypotheses of
+\mref{principal-root.root}. Hence $Z=\proot{R}{S}$ is unitary, $Z^R=S$, and
+every operator commuting with $S$ commutes with $Z$. In the following
+calculation use $V=R^{-1/2}\sum_{s=0}^{R-1}E_s(\adj{Z})^s$.
+
+When the ranges of the $E_s$ are pairwise orthogonal, all cross terms with
+different indices vanish in $\ip{Vx}{Vy}$. Each diagonal term before
+multiplication by $R^{-1}$ equals $\ip{x}{y}$, since $E_s$ and $(\adj{Z})^s$
+are isometries. Therefore $\ip{Vx}{Vy}=\ip{x}{y}$ and $\adj{V}V=\one_H$.
+
+Under the shift condition, applying $T$ to the sum gives
+\[
+ R^{1/2} TV
+   = \sum_{r=1}^{R-1} E_r(\adj{Z})^{r-1} + E_0 S(\adj{Z})^{R-1}.
+\]
+Since $\adj{Z}Z=Z\adj{Z}=\one_H$, the factor $(\adj{Z})^{r-1}$ is
+$(\adj{Z})^r Z$ for $r\ge1$. The last factor is
+$Z^R(\adj{Z})^{R-1}=Z$. Thus $TV=VZ$. At $R=1$ the first sum is empty
+and $S=Z$, so the same identity holds. The shift calculation also proves the
+rotation output when the ranges fail to be orthogonal. For $R\ge1$, apply
+\mref{principal-root.eigen} on $H$ to the unitary $S$ and the vector $\xi$
+with phase $\phi\in(-\pi,\pi]$ and $S\xi=\ee^{\ii\phi}\xi$. This gives
+$TV\xi=VZ\xi=\ee^{\ii(\phi/R)}V\xi$ by linearity, including at $\phi=\pi$.
+For $R=0$ the sum in the Lean form of \dref{coherent-offset} is empty, hence
+$V=0$ and the rotation identity is $0=0$.
+
+For energy and heat, assume $R\ge1$ and pairwise orthogonality. Let
+$P=V\adj{V}$ and $Q=\one_D-P$. Because $\adj{V}V=\one_H$, $P$ and $Q$ are
+self-adjoint idempotents with $PQ=QP=0$. The equalities $\adj{V}Q=0$ and
+$Qw=w$ for $w\in\ker\adj{V}$ show that $\ran{Q}=\ker\adj{V}$. This space
+is orthogonal to $\ran{V}$ by the adjoint identity. Every $v\in D$ splits as
+$v=Vu+w$, where $u=\adj{V}v$ and $w=Qv$. In particular
+$\norm{v}^2=\norm{u}^2+\norm{w}^2$.
+For $L=VK\adj{V}+\lambda Q$, direct multiplication using these identities
+gives
+\[
+ LP=PL=VK\adj{V},\qquad \adj{V}LV=K,\qquad LQ=QL=\lambda Q.
+\]
+In the orthogonal decomposition this means $L(Vu+w)=VKu+\lambda w$.
+Taking adjoints gives $\adj{L}=L$ when $K$ is self-adjoint and $\lambda$
+is real.
+
+Under the shift condition $TV=VZ$, unitarity gives $\adj{T}V=V\adj{Z}$
+by multiplying on the left by $\adj{T}$ and on the right by $\adj{Z}$.
+Taking adjoints yields $\adj{V}T=Z\adj{V}$. Thus $TP=VZ\adj{V}=PT$ and
+$TQ=QT$. The hypothesis $KS=SK$ and \mref{principal-root.root} give
+$KZ=ZK$, so $T VK\adj{V}=VZK\adj{V}=VKZ\adj{V}=VK\adj{V}T$.
+This proves $TL=LT$.
+
+With $M=\max(\norm{K},\abs{\lambda})$, for every $v=Vu+w$,
+\[
+ \norm{Lv}^2=\norm{Ku}^2+\abs{\lambda}^2\norm{w}^2
+       \le M^2(\norm{u}^2+\norm{w}^2)=M^2\norm{v}^2.
+\]
+Since $M\ge0$, this gives $\norm{L}\le M$ even if $D=0$. For the lower bound,
+suppose $K\ge-\kappa\one_H$ and $\lambda\ge-\kappa$ for real $\kappa$.
+The quadratic form of the self-adjoint operator $L+\kappa\one_D$ on $v$
+has real part
+\[
+ \RePart\ip{u}{(K+\kappa\one_H)u}+(\lambda+\kappa)\norm{w}^2 .
+\]
+The first term is nonnegative by $K\ge-\kappa\one_H$ and the second by
+$\lambda\ge-\kappa$. This proves $L\ge-\kappa\one_D$ by \dref{loewner-order},
+for either sign of $\lambda$ or $\kappa$.
+
+For heat, $V$ is an isometry between the finite-dimensional complex inner
+product spaces and $L$ commutes with $V\adj{V}=P$ with compression
+$\adj{V}LV=K$. Thus \mref{reducing-sector.intertwine} at the complex scalar
+$-t$ gives $\ee^{-tL}V=V\ee^{-tK}$. Right composition with $\adj{V}$
+gives the heat on $P$. On $Q$, the identity $LQ=\lambda Q$ gives
+$(-tL)^m Q=(-t\lambda)^m Q$ for all $m\in\NN$ by induction from $m=0$.
+Right composition with $Q$ is continuous in operator norm. Summing the
+exponential series \dref{operator-exponential} therefore gives
+$\ee^{-tL}Q=\ee^{-t\lambda}Q$. Since $P+Q=\one_D$,
+\[
+ \ee^{-tL}=V\ee^{-tK}\adj{V}+\ee^{-t\lambda}Q .
+\]
+For every real $t$, $\ee^{-t\lambda}>0$, and $Q$ is positive by
+$\ip{v}{Qv}=\norm{Qv}^2$ and self-adjointness. Thus the difference
+$\ee^{-t\lambda}Q$ is positive by \dref{loewner-order}. Apply
+\mref{trace-norm.pos} to this operator on $D$ to obtain its trace norm as
+its trace.
+
+Choose an orthonormal basis $(u_j)$ of $H$. The vectors $(Vu_j)$ are
+orthonormal in $D$ and span $\ran{V}$. Extend them by an orthonormal basis
+of $\ker\adj{V}$. In the resulting basis of $D$, the diagonal entries
+of $Q$ are zero on $(Vu_j)$ and one on the complementary vectors, so
+$\Tr Q=\dimn{D}-\dimn{H}$. For an operator $A$ on $H$,
+$VA\adj{V}(Vu_j)=VAu_j$ gives diagonal entries $\ip{u_j}{Au_j}$, while
+$VA\adj{V}$ vanishes on the complementary vectors. Therefore
+$\Tr(VA\adj{V})=\Tr A$. Applying this to $A=\ee^{-tK}$ and taking the trace
+of the heat identity proves
+\[
+ \tnorm{\ee^{-tL}-V\ee^{-tK}\adj{V}}
+    =(\dimn{D}-\dimn{H})\ee^{-t\lambda},\qquad
+ \Tr\ee^{-tL}=\Tr\ee^{-tK}+(\dimn{D}-\dimn{H})\ee^{-t\lambda}.
+\]
+The second identity implies the stated real-part equality. When dimensions
+are equal the complementary basis is empty and the additional term vanishes.
+If $H=0$ the basis $(u_j)$ is empty and $Q=\one_D$, and if $D=0$ both bases
+are empty. The formulas use the same sums in each case.
