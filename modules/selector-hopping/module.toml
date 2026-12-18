@@ -1,0 +1,132 @@
+id = "selector-hopping"
+title = "The hopping operator selects one mark"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L10"]
+source_files = ["research/mobile-selector.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.SelectorHopping"
+prover = ""
+reviewer = ""
+notes = '''L10 §2 (1) and (2) on the sum over words. Grouping the words by their set of mark sites gives the spaces F_A and the contractions X_{A,a} of hardcore-hopping: for a hard-core move (A, a) the sum of p_q times the hop maps of the words with B⁰_q at a and R at a + 1 is a contraction, because these words have pairwise different sources and pairwise different targets (K1). Marks A, B¹ and P do not hop; their component of X is zero. one_mark bounds G on one mark by 4, which selector-assembly uses for the perturbation β₁.'''
+
+[[input]]
+kind = "module"
+name = "mark_count"
+ref = "hardcore-hopping.mark_count"
+type = "G ≥ 0, and G ≥ n⁻² off one mark, for contractions between configuration spaces"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "hardcore-move"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[output]]
+name = "form_ge"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+    (hh : ∀ e, ‖h e‖ ≤ 1) (hn : 2 ≤ n) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w ≠ 1) :
+    ((n : ℝ) ^ 2)⁻¹ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, markHopping p h x⟫_ℂ'''
+statement = '''Under K1 ($\norm{h_e}\le1$) and $\abs{p_q}=1$, for $n\ge2$ and $x$ supported on words whose mark count is not $1$, $n^{-2}\norm{x}^2\le\RePart\ip{x}{Gx}$.'''
+lean = "CftAnyons.Selector.le_markHopping_of_ne_one"
+
+[[output]]
+name = "one_mark"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+    (hh : ∀ e, ‖h e‖ ≤ 1) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) :
+    RCLike.re ⟪x, markHopping p h x⟫_ℂ ≤ 4 * ‖x‖ ^ 2'''
+statement = '''Under K1 and $\abs{p_q}=1$, for $x$ supported on one-mark words, $\RePart\ip{x}{Gx}\le4\norm{x}^2$.'''
+lean = "CftAnyons.Selector.markHopping_le_of_one"

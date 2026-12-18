@@ -1,0 +1,405 @@
+id = "selector-assembly"
+title = "The heat and time evolution of the selector assembly"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L10", "L14", "L15"]
+source_files = ["research/mobile-selector.md", "research/mobile-sweep.md", "research/sparse-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.SelectorAssembly"
+prover = ""
+reviewer = ""
+notes = '''L10 §3 (4), L14 §3 (2) and L15 §2 at finite n, with general prefactors A₁ (s^54, n^{4p+46}) and A₂ (s^20, n^{2p+16}): 𝖪 = A₁ C + A₂ (G − b) + B, b = 2(1 − Z⁻¹). Mark counts other than one cost μ = A₂(n⁻² − b) − ‖B‖ (selector-sectors, selector-hopping, reducing-sector). On one mark the first gap is Γ = A₁Λ (selector-path) with perturbation β₁ = 4A₂ + ‖B‖ (selector-hopping.one_mark); the second gap is γ = 16A₂/(Zn²) from hopping-compression and coherent-mark-gap, with (p_z T_θ)^n = 1; the program compresses to K₀ = (1/n) Σ Kpos_j (program-compression.coherent); D is within √(2(1 − Z^{−1/2})) of the coherent kernel state (coherent-idle). two-stage-heat then gives heat and evolution. The outputs are stated on S with J K₀ J†, J the inclusion of ⋂Y_k, as in offset-code. unit_limit is the unit-only code (unit-clock-code) at the powers of L14 (2), δ = n⁻², s_n = n + log(2 + dim) + ‖K_n‖, with no hypothesis left except on K: self-adjoint, a uniform lower bound and bounded heat traces.
+
+The categorical input of the chain, for the fusion strand to prove for the actual ring space, together with a unitary from the letter part of the ring space onto the sum over words (word-space):
+K1. Every hop map is a contraction: ∀ e, ‖h e‖ ≤ 1.
+K2. For every candidate q a path chart (clock-path-chart): unitaries of the one-mark words of q at every site onto F⁰_q ⊗ S, M⁰_q ⊗ S, G⁰_q ⊗ S and F⁰_q ⊗ Y_k, under which the rows along the path are the edges of the clock form of (i⁰_q ⊗ 1, j⁰_q ⊗ 1, δ).
+K3. A bound σ > 0 for the comparison of (i⁰_q, j⁰_q) for every q, and L7 (3) for a simple puncture z: i⁰_q f = j⁰_q g forces f = 0 for q ≠ z, and f ∈ ℂ f₀ for q = z, with ‖f₀‖ = 1 and j⁰_z g₀ = i⁰_z f₀.
+K4. The hop from the idle word of z at j to that at j + 1 acts on f₀ ⊗ v as the identity, and as θ across the seam, with p_z^n θ = 1.
+K5. The program is block-diagonal, B = blockDiag κ with κ_w self-adjoint, and its compression to the clock kernel at j is Kpos_j.
+K6. The A1 rotation U takes the idle word of z at j with f₀ ⊗ v to that at j + 1 with f₀ ⊗ Sh v, times θ across the seam.'''
+
+[[input]]
+kind = "module"
+name = "nonneg"
+ref = "selector-sectors.nonneg"
+type = "0 ≤ C"
+
+[[input]]
+kind = "module"
+name = "marks"
+ref = "selector-sectors.marks"
+type = "C preserves mark sets"
+
+[[input]]
+kind = "module"
+name = "count"
+ref = "selector-sectors.count"
+type = "G preserves mark counts"
+
+[[input]]
+kind = "module"
+name = "kernel"
+ref = "selector-path.kernel"
+type = "kernel and gap Λ of C on one mark"
+
+[[input]]
+kind = "module"
+name = "form_ge"
+ref = "selector-hopping.form_ge"
+type = "G ≥ n⁻² off one mark"
+
+[[input]]
+kind = "module"
+name = "one_mark"
+ref = "selector-hopping.one_mark"
+type = "G ≤ 4 on one mark"
+
+[[input]]
+kind = "module"
+name = "compression"
+ref = "hopping-compression.compression"
+type = "compression of G to the clock kernel"
+
+[[input]]
+kind = "module"
+name = "coherent"
+ref = "program-compression.coherent"
+type = "compression of B to the coherent state"
+
+[[input]]
+kind = "module"
+name = "l14_form"
+ref = "program-compression.l14_form"
+type = "K5 for the program on the final head"
+
+[[input]]
+kind = "module"
+name = "distance"
+ref = "coherent-idle.distance"
+type = "‖D v − Ξ v‖² = 2(1 − Z^{−1/2})‖v‖²"
+
+[[input]]
+kind = "module"
+name = "gap"
+ref = "coherent-mark-gap.gap"
+type = "gap 16/(Zn²) of 2 − Z⁻¹(W + W*) for W^n = 1"
+
+[[input]]
+kind = "module"
+name = "ground"
+ref = "coherent-mark-gap.ground"
+type = "ground line of p T_θ"
+
+[[input]]
+kind = "module"
+name = "off"
+ref = "reducing-sector.off"
+type = "a sector of high energy reduces T"
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "reducing-sector.heat"
+type = "heat outside a reducing sector"
+
+[[input]]
+kind = "module"
+name = "intertwine"
+ref = "reducing-sector.intertwine"
+type = "exp and an isometry onto a reducing subspace"
+
+[[input]]
+kind = "module"
+name = "heat_bound"
+ref = "two-stage-heat.heat_bound"
+type = "heat with two nested gaps"
+
+[[input]]
+kind = "module"
+name = "evolution_bound"
+ref = "two-stage-heat.evolution_bound"
+type = "time evolution with two nested gaps"
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "unit-clock-code.scalar"
+type = "K1 and K3 for the unit-only code"
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "unit-clock-code.chart"
+type = "K2, K4, K5 and K6 for the unit-only code"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "coherent-idle-embedding"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[input]]
+kind = "definition"
+ref = "low-band-setting"
+
+[[output]]
+name = "heat"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+    (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+      (blockOp e.src e.tgt (h e)
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+          (clockPathWord z (finRotate n j) .idle) =
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+    (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ)
+    (A₁ A₂ : ℝ) (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) (κl : ℝ) (t : ℝ) (ht : 0 ≤ t) :
+    let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+    let b := 2 * (1 - Z⁻¹)
+    let Λ := min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    let B := blockDiag κ
+    let Ksel := A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + B
+    let J := (⨅ k, Y k).subtypeL
+    let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+    let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L
+      ContinuousLinearMap.adjoint J
+    let β₁ := 4 * A₂ + ‖B‖
+    let Γ := A₁ * Λ
+    let γ := 16 * A₂ / (Z * n ^ 2)
+    let β₂ := ‖B‖ + 8 * β₁ ^ 2 / Γ
+    let μ := A₂ * (((n : ℝ) ^ 2)⁻¹ - b) - ‖B‖
+    let ε := 8 * β₁ ^ 2 / Γ + 8 * β₂ ^ 2 / γ
+    let η := 4 * β₁ / Γ + 4 * β₂ / γ + Real.sqrt (2 * (1 - Z ^ (-(1 / 2 : ℝ))))
+    4 * β₁ < Γ → 4 * β₂ < γ → -κl • (J ∘L ContinuousLinearMap.adjoint J) ≤ K₀ →
+    traceNorm (NormedSpace.exp (-t • Ksel) - D ∘L NormedSpace.exp (-t • K₀) ∘L ContinuousLinearMap.adjoint D) ≤
+      ((finrank ℂ (PiLp 2 F) : ℝ) - finrank ℂ ↥(⨅ k, Y k)) * Real.exp (-t * min (min (Γ - β₁) (γ - β₂)) μ) +
+      (t * ε * Real.exp (t * (κl / 2 + ε)) + 2 * η * Real.exp (t * κl / 2)) *
+        ((LinearMap.trace ℂ S (NormedSpace.exp (-(t / 2) • K₀) : S →L[ℂ] S)).re -
+          ((finrank ℂ S : ℝ) - finrank ℂ ↥(⨅ k, Y k)))'''
+statement = '''Under K1 to K5 for a simple puncture $z$, with $A_1,A_2>0$, $t\ge0$, $4\beta_1<\Gamma$, $4\beta_2<\gamma$ and $K_0\ge-\kappa_l$ on $\bigcap_kY_k$, the trace norm of $e^{-t\mathsf K}-De^{-tK_0}\adj D$ is at most $(\dimn{H}-\dimn{\bigcap_kY_k})e^{-t\min(\Gamma-\beta_1,\gamma-\beta_2,\mu)}$ plus $(t\varepsilon e^{t(\kappa_l/2+\varepsilon)}+2\eta e^{t\kappa_l/2})$ times the trace of $e^{-tK_0/2}$ on $\bigcap_kY_k$, with the constants of the type.'''
+lean = "CftAnyons.Selector.traceNorm_heat_sub_le"
+
+[[output]]
+name = "evolution"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+    (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+      (blockOp e.src e.tgt (h e)
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+          (clockPathWord z (finRotate n j) .idle) =
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+    (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ)
+    (A₁ A₂ : ℝ) (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) (t : ℝ) :
+    let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+    let b := 2 * (1 - Z⁻¹)
+    let Λ := min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    let B := blockDiag κ
+    let Ksel := A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + B
+    let J := (⨅ k, Y k).subtypeL
+    let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+    let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L
+      ContinuousLinearMap.adjoint J
+    let β₁ := 4 * A₂ + ‖B‖
+    let Γ := A₁ * Λ
+    let γ := 16 * A₂ / (Z * n ^ 2)
+    let β₂ := ‖B‖ + 8 * β₁ ^ 2 / Γ
+    let ε := 8 * β₁ ^ 2 / Γ + 8 * β₂ ^ 2 / γ
+    let η := 4 * β₁ / Γ + 4 * β₂ / γ + Real.sqrt (2 * (1 - Z ^ (-(1 / 2 : ℝ))))
+    4 * β₁ < Γ → 4 * β₂ < γ →
+    ‖NormedSpace.exp ((-(t : ℂ) * Complex.I) • Ksel) ∘L D -
+        D ∘L NormedSpace.exp ((-(t : ℂ) * Complex.I) • K₀)‖ ≤ 2 * η + |t| * ε'''
+statement = '''Under the same hypotheses without the lower bound and $t\ge0$, $\norm{e^{-it\mathsf K}D-De^{-itK_0}}\le2\eta+\abs{t}\varepsilon$.'''
+lean = "CftAnyons.Selector.norm_evolution_sub_le"
+
+[[output]]
+name = "unit_limit"
+type = '''(S : ℕ → Type*) [∀ n, NormedAddCommGroup (S n)] [∀ n, InnerProductSpace ℂ (S n)]
+    [∀ n, FiniteDimensional ℂ (S n)] (K : ∀ n, S n →L[ℂ] S n) (hK : ∀ n, IsSelfAdjoint (K n))
+    (c₀ : ℝ) (hc₀ : ∀ n, -c₀ • (1 : S n →L[ℂ] S n) ≤ K n)
+    (htr : ∀ t : ℝ, 0 < t → ∃ M, ∀ n, (LinearMap.trace ℂ (S n)
+      (NormedSpace.exp (-t • K n) : S n →L[ℂ] S n)).re ≤ M) (t : ℝ) (ht : 0 < t) :
+    let W := fun n : ℕ ↦ Fin n → ClockLetter Unit n
+    let δ := fun n : ℕ ↦ ((n : ℝ) ^ 2)⁻¹
+    let Z := fun n : ℕ ↦ 1 + (2 * n - 1 : ℝ) * δ n ^ 2
+    let s := fun n : ℕ ↦ (n : ℝ) + Real.log (2 + finrank ℂ (PiLp 2 (fun _ : W n ↦ S n))) + ‖K n‖
+    let C := fun n : ℕ ↦ clockSelector (F := fun _ : W n ↦ S n) (M := fun _ : MoveEdge Unit n ↦ S n)
+      (δ n) (fun _ ↦ ContinuousLinearMap.id ℂ (S n)) (fun _ ↦ ContinuousLinearMap.id ℂ (S n))
+    let G := fun n : ℕ ↦ markHopping (F := fun _ : W n ↦ S n) (fun _ ↦ 1) (fun _ ↦ ContinuousLinearMap.id ℂ (S n))
+    let κ := fun n : ℕ ↦ fun w : W n ↦
+      if ∃ (j : Fin n) (k : Fin (n - 1)), k.val + 2 = n ∧ w = clockPathWord () j (.branch k)
+      then ((Z n / δ n ^ 2 : ℝ) : ℂ) • K n else 0
+    let Kn := fun n : ℕ ↦ s n ^ 54 • C n + s n ^ 20 • (G n - (2 * (1 - (Z n)⁻¹)) • 1) +
+      blockDiag (F := fun _ : W n ↦ S n) (κ n)
+    let D := fun n : ℕ ↦ ∑ j : Fin n, (((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) •
+      ((PiLp.continuousLinearEquiv 2 ℂ (fun _ : W n ↦ S n)).symm.toContinuousLinearMap ∘L
+        ContinuousLinearMap.single ℂ (fun _ : W n ↦ S n) (clockPathWord () j .idle))
+    Tendsto (fun n ↦ traceNorm (NormedSpace.exp (-t • Kn n) -
+      D n ∘L NormedSpace.exp (-t • K n) ∘L ContinuousLinearMap.adjoint (D n))) atTop (𝓝 0)'''
+statement = '''For the unit-only code at the powers of L14 (2), with $\delta=n^{-2}$, $Z=1+(2n-1)\delta^2$ and $s_n=n+\log(2+\dimn{H_n})+\norm{K_n}$, and any self-adjoint programs $K_n$ with a uniform lower bound and bounded heat traces at every $t>0$, the trace norm of $e^{-t\mathsf K_n}-D_ne^{-tK_n}\adj{D_n}$ tends to $0$ for every $t>0$.'''
+lean = "CftAnyons.UnitClock.tendsto_traceNorm_heat_sub"

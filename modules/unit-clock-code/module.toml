@@ -1,0 +1,164 @@
+id = "unit-clock-code"
+title = "The unit-only clock code satisfies the categorical input"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L7", "L10", "L14"]
+source_files = ["research/annular-selector.md", "research/mobile-selector.md", "research/mobile-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.UnitClockCode"
+prover = ""
+reviewer = ""
+notes = '''The example for the bundle clock-path-chart and for K1, K3 to K6, asked for by the advisor after the audit: the unit-only code with one candidate (), every word space equal to the spin space S, every row and hop map the identity, M e = S, F⁰ = M⁰ = G⁰ = ℂ, i⁰ = j⁰ = id, σ = √2, f₀ = g₀ = 1, θ = 1, branch length m = n − 1 with Y_k = S (the L14 form), the program (Z/δ²) K on the final head words, and the rotation U that shifts the words and applies the spin shift Sh. The chart maps are TensorProduct.lidIsometry. Nothing about K or Sh is assumed: K5 holds for every K and K6 for every unitary Sh. selector-assembly.unit_limit uses this module to show that the hypotheses of the whole chain can hold together.'''
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "scalar"
+type = '''{n : ℕ} (S : Type*) [NormedAddCommGroup S] [InnerProductSpace ℂ S] [FiniteDimensional ℂ S]
+    : (∀ e : HopEdge Unit n, ‖ContinuousLinearMap.id ℂ S‖ ≤ 1) ∧
+    (∀ f g : ℂ, ∃ f' g', (LinearIsometry.id : ℂ →ₗᵢ[ℂ] ℂ) f' = (LinearIsometry.id : ℂ →ₗᵢ[ℂ] ℂ) g' ∧
+      Real.sqrt 2 ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤
+        ‖(LinearIsometry.id : ℂ →ₗᵢ[ℂ] ℂ) f - (LinearIsometry.id : ℂ →ₗᵢ[ℂ] ℂ) g‖ ^ 2) ∧
+    (∀ f g : ℂ, (LinearIsometry.id : ℂ →ₗᵢ[ℂ] ℂ) f = (LinearIsometry.id : ℂ →ₗᵢ[ℂ] ℂ) g →
+      ∃ a : ℂ, f = a • (1 : ℂ))'''
+statement = '''K1 and K3 for the unit-only code: the identity is a contraction; $\sigma=\sqrt2$ bounds the comparison of $(\mathrm{id},\mathrm{id})$ on $\CC$; and $f=g$ only on the line of $1$.'''
+lean = "CftAnyons.UnitClock.scalar_input"
+
+[[output]]
+name = "chart"
+type = '''{n : ℕ} (S : Type*) [NormedAddCommGroup S] [InnerProductSpace ℂ S] [FiniteDimensional ℂ S]
+    [CompleteSpace S] (hn : 2 ≤ n) (δ : ℝ) (hδ : 0 < δ) (K : S →L[ℂ] S) (Sh : S ≃ₗᵢ[ℂ] S) :
+    let W := Fin n → ClockLetter Unit n
+    let Z := 1 + (2 * n - 1 : ℝ) * δ ^ 2
+    let κ : ∀ _ : W, S →L[ℂ] S := fun w ↦
+      if ∃ (j : Fin n) (k : Fin (n - 1)), k.val + 2 = n ∧ w = clockPathWord () j (.branch k)
+      then ((Z / δ ^ 2 : ℝ) : ℂ) • K else 0
+    ∃ c : ClockPathChart (F := fun _ : W ↦ S) (M := fun _ : MoveEdge Unit n ↦ S) δ
+        (fun _ ↦ ContinuousLinearMap.id ℂ S) (fun _ ↦ ContinuousLinearMap.id ℂ S) ()
+        ℂ ℂ ℂ S LinearIsometry.id LinearIsometry.id (n - 1) le_rfl (fun _ ↦ ⊤),
+      -- K4: the idle hop with θ = 1
+      (∀ (e : HopEdge Unit n) (j : Fin n), e.src = clockPathWord () j .idle → ∀ v : S,
+        (blockOp (F := fun _ : W ↦ S) e.src e.tgt (ContinuousLinearMap.id ℂ S)
+          (PiLp.single 2 (clockPathWord () j .idle) ((c.idle j).symm ((1 : ℂ) ⊗ₜ v))))
+            (clockPathWord () (finRotate n j) .idle) =
+          (c.idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then (1 : ℂ) else 1) • ((1 : ℂ) ⊗ₜ v))) ∧
+      -- K5: the program on the final head, with equal blocks K
+      (∀ j v v', ⟪c.kernelVec 1 1 j v', blockDiag κ (c.kernelVec 1 1 j v)⟫_ℂ = ⟪(v' : S), K v⟫_ℂ) ∧
+      -- K6: the rotation, with θ = 1 and spin shift Sh
+      (∃ U : PiLp 2 (fun _ : W ↦ S) ≃ₗᵢ[ℂ] PiLp 2 (fun _ : W ↦ S), ∀ j (v : S),
+        U (PiLp.single 2 (clockPathWord () j .idle) ((c.idle j).symm ((1 : ℂ) ⊗ₜ v))) =
+          PiLp.single 2 (clockPathWord () (finRotate n j) .idle)
+            ((c.idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then (1 : ℂ) else 1) • ((1 : ℂ) ⊗ₜ Sh v))))'''
+statement = '''For $n\ge2$, $\delta>0$, any operator $K$ and any unitary $Sh$ on $S$, the unit-only code has a path chart (\dref{clock-path-chart}) with $m=n-1$ and $Y_k=S$ for which K4 holds with $\theta=1$, K5 holds with equal blocks $K$ for the program $(Z/\delta^2)K$ on the final head words, $Z=1+(2n-1)\delta^2$, and K6 holds for some unitary $U$ with spin shift $Sh$.'''
+lean = "CftAnyons.UnitClock.exists_chart"

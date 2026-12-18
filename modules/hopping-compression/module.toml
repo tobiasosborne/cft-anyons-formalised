@@ -1,0 +1,159 @@
+id = "hopping-compression"
+title = "The hopping compressed to the one-mark kernel"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L10", "L14"]
+source_files = ["research/mobile-selector.md", "research/mobile-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.HoppingCompression"
+prover = ""
+reviewer = ""
+notes = '''L10 §2 after (2), and L14 §3 for the second path: on the clock kernel the compression of G is 2 − Z⁻¹(p_z T_θ + h.c.) ⊗ 1, T_θ the twisted shift. Only the idle components hop, and K4 says how: from the idle word at j to the idle word at j + 1 the hop map acts on f₀ ⊗ v as the identity, and as θ across the seam (j = n − 1). The chart rows are not used; the hop maps, the chart unitaries of the idle words and the clock kernel vectors are.'''
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[output]]
+name = "compression"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (θ : ℂ) (hθ : ‖θ‖ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+      (blockOp e.src e.tgt (h e)
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+          (clockPathWord z (finRotate n j) .idle) =
+        ((c z).idle (finRotate n j)).symm
+          ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v))) :
+    haveI : NeZero n := ⟨by omega⟩
+    ∀ j j' v v', ⟪(c z).kernelVec f₀ g₀ j' v', markHopping p h ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ((if j = j' then 2 else 0 : ℂ) - (((1 + ((n : ℝ) + m) * δ ^ 2)⁻¹ : ℝ) : ℂ) *
+        (p z * twistedShift n θ j' j + star (p z * twistedShift n θ j j'))) * ⟪(v' : S), (v : S)⟫_ℂ'''
+statement = '''Under K4, $\ip{\eta_{j'}\otimes v'}{G(\eta_j\otimes v)}=\big(2[j=j']-Z^{-1}(p_zT_{j'j}+\conj{p_zT_{jj'}})\big)\ip{v'}{v}$ with $T=\tsh{\theta}$ and $Z=1+(n+m)\delta^2$.'''
+lean = "CftAnyons.Selector.inner_kernelVec_markHopping"

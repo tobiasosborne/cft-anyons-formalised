@@ -1,0 +1,220 @@
+id = "selector-path"
+title = "Kernel and gap of the clock selector on one mark"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L7", "L14", "L15"]
+source_files = ["research/annular-selector.md", "research/mobile-sweep.md", "research/sparse-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.SelectorPath"
+prover = ""
+reviewer = ""
+notes = '''L7 §3 (6), L14 §2 and L15 §2 on the sum over words, for a simple puncture z. The categorical input is visible: the path charts (K2, clock-path-chart) of every candidate, the bound σ for (i⁰_q, j⁰_q) alone (K3, so σ does not depend on the spin dimension), and L7 (3) in the form {f | i⁰_q f ∈ ran j⁰_q} = 0 for q ≠ z and the line of f₀ for q = z, with j⁰_z g₀ = i⁰_z f₀ (K3). L7's statement for a non-simple puncture is not covered. The proof applies clock-gap-spin to each block (j, q): its compatible output discharges the compatibility hypothesis of clock-gap, so it is not a hypothesis here. All legal one-mark words are path words (clock-words.classify), and selector-sectors gives the bound 1 on the illegal ones. Z = 1 + (n + m)δ²: 1 + nδ² for L10 (m = 0), 1 + (2n − 1)δ² for L14 and L15 (m = n − 1). The constant Λ depends on no dimension.'''
+
+[[input]]
+kind = "module"
+name = "legal"
+ref = "selector-sectors.legal"
+type = "C preserves the legal one-mark words"
+
+[[input]]
+kind = "module"
+name = "illegal"
+ref = "selector-sectors.illegal"
+type = "‖x‖² ≤ re ⟪x, C x⟫ on illegal one-mark words"
+
+[[input]]
+kind = "module"
+name = "nonneg"
+ref = "selector-sectors.nonneg"
+type = "0 ≤ C"
+
+[[input]]
+kind = "module"
+name = "classify"
+ref = "clock-words.classify"
+type = "the legal one-mark words are the four families of clock-path-word"
+
+[[input]]
+kind = "module"
+name = "comparison"
+ref = "clock-gap-spin.comparison"
+type = "σ unchanged by i ⊗ 1, j ⊗ 1"
+
+[[input]]
+kind = "module"
+name = "compatible"
+ref = "clock-gap-spin.compatible"
+type = "the projection onto F ⊗ D is compatible"
+
+[[input]]
+kind = "module"
+name = "branch"
+ref = "clock-gap-spin.branch"
+type = "the branch F ⊗ Y_k is antitone with intersection F ⊗ ⋂Y"
+
+[[input]]
+kind = "module"
+name = "kernel"
+ref = "clock-gap-spin.kernel"
+type = "kernel of the spin clock form"
+
+[[input]]
+kind = "module"
+name = "gap"
+ref = "clock-gap-spin.gap"
+type = "gap of the spin clock form on the complement of its kernel"
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "clock-gap.norm"
+type = "norms of a kernel tuple"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "clock-form"
+
+[[output]]
+name = "kernel"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+    (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0) :
+    let Λ := min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    (∀ j j' v v', ⟪(c z).kernelVec f₀ g₀ j v, (c z).kernelVec f₀ g₀ j' v'⟫_ℂ =
+        if j = j' then ⟪(v : S), (v' : S)⟫_ℂ else 0) ∧
+    (∀ x : PiLp 2 F, (∀ w, x w ≠ 0 → markCount w = 1) →
+      (clockSelector δ α β x = 0 ↔ ∃ v : Fin n → ↥(⨅ k, Y k), x = ∑ j, (c z).kernelVec f₀ g₀ j (v j))) ∧
+    (∀ x : PiLp 2 F, (∀ w, x w ≠ 0 → markCount w = 1) →
+      (∀ j v, ⟪(c z).kernelVec f₀ g₀ j v, x⟫_ℂ = 0) → Λ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, clockSelector δ α β x⟫_ℂ)'''
+statement = '''Let $n\ge2$, $0<\delta\le1$, path charts for all candidates (\dref{clock-path-chart}) with common $m$ and $Y$, $\sigma>0$ bounding the comparison of every $(i^0_q,j^0_q)$, and a simple puncture $z$ with $i^0_zf=j^0_zg$ only on the line of $f_0$, $\norm{f_0}=1$, $j^0_zg_0=i^0_zf_0$, and $i^0_qf=j^0_qg$ only for $f=0$ when $q\ne z$. Then the clock kernel vectors (\dref{clock-kernel-vector}) satisfy $\ip{\eta_j\otimes v}{\eta_{j'}\otimes v'}=[j=j']\ip{v}{v'}$; a vector supported on one-mark words is in the kernel of $C$ exactly when it is $\sum_j\eta_j\otimes v_j$ with $v_j\in\bigcap_kY_k$; and on the one-mark vectors orthogonal to all of them $\RePart\ip{x}{Cx}\ge\Lambda\norm{x}^2$ with $\Lambda=\min\big(1,\delta^2\sigma^2/(8(1+\sigma)^2(n+m)^2)\big)$.'''
+lean = "CftAnyons.Selector.kernel_and_gap"

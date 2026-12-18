@@ -1,0 +1,182 @@
+id = "coherent-idle"
+title = "The coherent clock state, its idle replacement and the rotation"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L10"]
+source_files = ["research/mobile-selector.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.CoherentIdle"
+prover = ""
+reviewer = ""
+notes = '''L10 (3) and (5). distance: η and d differ in norm by √(2(1 − Z^{−1/2})) = O(n^{−3/2}), exactly, since ⟪η_j, |j, z⟩⟫ = Z^{−1/2}. rotation: K6 says that the A1 rotation U takes the idle word at j with f₀ ⊗ v to the idle word at j + 1 with f₀ ⊗ Sh v, times θ across the seam. With p^n θ = 1 this gives U^l D = p^{−l} D Sh^l, the exact idle identity (5) with p = e^{−2πi t_z/n}. U is not assumed to commute with C, G or B; nothing in the chain uses that.'''
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "coherent-idle-embedding"
+
+[[output]]
+name = "rotation"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (θ p : ℂ) (hp : p ^ n * θ = 1) (U : PiLp 2 F ≃ₗᵢ[ℂ] PiLp 2 F)
+    (Sh : S ≃ₗᵢ[ℂ] S)
+    (hU : ∀ j (v : S), U (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))) =
+      PiLp.single 2 (clockPathWord z (finRotate n j) .idle)
+        ((c z).idle (finRotate n j) |>.symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ Sh v))))
+    (l : ℕ) (v : S) :
+    let D : S → PiLp 2 F := fun v ↦ ∑ j : Fin n, ((((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * p ^ (j : ℕ)) •
+      PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))
+    (U ^ l) (D v) = p⁻¹ ^ l • D ((Sh ^ l) v)'''
+statement = '''Under K6 and $p^n\theta=1$, $U^lDv=p^{-l}D(Sh^lv)$ for the coherent idle embedding $D$ (\dref{coherent-idle-embedding}).'''
+lean = "CftAnyons.Selector.rotation_idleEmbedding"
+
+[[output]]
+name = "distance"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀) (p : ℂ) (hp : ‖p‖ = 1)
+    (hn : 1 ≤ n) (v : ↥(⨅ k, Y k)) :
+    let Ξ : ↥(⨅ k, Y k) → PiLp 2 F := fun v ↦
+      ∑ j : Fin n, ((((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * p ^ (j : ℕ)) • (c z).kernelVec f₀ g₀ j v
+    ‖(c z).idleEmbedding f₀ p v‖ = ‖v‖ ∧ ‖Ξ v‖ = ‖v‖ ∧
+      ‖(c z).idleEmbedding f₀ p v - Ξ v‖ ^ 2 =
+        2 * (1 - (1 + ((n : ℝ) + m) * δ ^ 2) ^ (-(1 / 2 : ℝ))) * ‖v‖ ^ 2'''
+statement = '''For $\norm{f_0}=1$, $j^0_zg_0=i^0_zf_0$, $\abs{p}=1$ and $n\ge1$: $\norm{Dv}=\norm{v}=\norm{\Xi v}$ and $\norm{Dv-\Xi v}^2=2(1-Z^{-1/2})\norm{v}^2$, with $\Xi v=n^{-1/2}\sum_jp^j\eta_j\otimes v$.'''
+lean = "CftAnyons.Selector.norm_idleEmbedding_sub"

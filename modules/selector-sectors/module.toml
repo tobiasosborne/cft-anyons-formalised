@@ -1,0 +1,170 @@
+id = "selector-sectors"
+title = "The clock selector and the hopping on the sum over words: positivity and sectors"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L7", "L10", "L14"]
+source_files = ["research/annular-selector.md", "research/mobile-selector.md", "research/mobile-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.SelectorSectors"
+prover = ""
+reviewer = ""
+notes = '''L7 §2 ("on its orthogonal complement the violation cost alone gives the lower bound one"), L10 §1 ("the number of marks and the locations of unused summands are preserved; with one mark its position is fixed by C_n") and L14 §2, on the sum over words of word-space. No categorical input enters: every statement holds for arbitrary row maps α, β and hop maps h. Unused summands are not words; they are a further sector handled in selector-assembly. The legal one-mark words are preserved because both directions of every clock move take legal one-mark words to legal one-mark words at the same mark site (clock-words.moves); for several marks this fails, and nothing here claims it. Support form: "x is supported on a set of words" is ∀ w, x w ≠ 0 → P w; with nonneg this gives reducing subspaces.'''
+
+[[input]]
+kind = "module"
+name = "moves"
+ref = "clock-words.moves"
+type = "both directions of a clock move keep a legal one-mark word legal, with the mark at the same site"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "nonneg"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    : (0 : PiLp 2 F →L[ℂ] PiLp 2 F) ≤ clockSelector δ α β'''
+statement = '''The clock selector $C$ of \dref{clock-selector} is positive.'''
+lean = "CftAnyons.Selector.clockSelector_nonneg"
+
+[[output]]
+name = "marks"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (A : Set (Fin n)) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → ∀ t, (w t).IsMark ↔ t ∈ A) :
+    ∀ w, clockSelector δ α β x w ≠ 0 → ∀ t, (w t).IsMark ↔ t ∈ A'''
+statement = '''$C$ preserves the sector of the words whose marks sit exactly at a given set of sites.'''
+lean = "CftAnyons.Selector.clockSelector_preserves_marks"
+
+[[output]]
+name = "count"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (k : ℕ) (x : PiLp 2 F)
+    (hx : ∀ w, x w ≠ 0 → markCount w = k) : ∀ w, markHopping p h x w ≠ 0 → markCount w = k'''
+statement = '''The hopping $G$ of \dref{mark-hopping} preserves the sector of the words with a given mark count $k$.'''
+lean = "CftAnyons.Selector.markHopping_preserves_count"
+
+[[output]]
+name = "legal"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (hn : 2 ≤ n) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1 ∧ IsClockWord w) :
+    ∀ w, clockSelector δ α β x w ≠ 0 → markCount w = 1 ∧ IsClockWord w'''
+statement = '''For $n\ge2$, $C$ preserves the sector of the legal words with one mark.'''
+lean = "CftAnyons.Selector.clockSelector_preserves_legal"
+
+[[output]]
+name = "illegal"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (hn : 2 ≤ n) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1 ∧ ¬ IsClockWord w) :
+    ‖x‖ ^ 2 ≤ RCLike.re ⟪x, clockSelector δ α β x⟫_ℂ'''
+statement = '''For $n\ge2$ and $x$ supported on illegal words with one mark, $\norm{x}^2\le\RePart\ip{x}{Cx}$.'''
+lean = "CftAnyons.Selector.le_clockSelector_of_illegal"

@@ -1,0 +1,233 @@
+id = "program-compression"
+title = "The program compressed to the one-mark kernel"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L10", "L14"]
+source_files = ["research/mobile-selector.md", "research/mobile-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.ProgramCompression"
+prover = ""
+reviewer = ""
+notes = '''K5 has one block per mark position: the compression of the block-diagonal program B = blockDiag κ to the clock kernel is diag_j Kpos_j, and only its compression to the coherent state is the average (1/n) Σ_j Kpos_j. L14 §3 has equal blocks: the program (Z/δ²) K_j sits on the final head, which the kernel vector at j meets with probability δ²/Z, so Kpos_j = K_j, and K_j = K by translation invariance (l14_form). L10 §3 (4) has the average: B_n = nZ/((n − 1)δ²) Σ E_{q,y} k̂_{q,y,n} has a head at every sweep position, so Kpos_j = (aδ²/Z) Σ_y k_{j,y} with a = nZ/((n − 1)δ²), which is n/(n − 1) times the sum over the n − 1 sites other than j; the coherent state averages this to K (l10_form). compression is the statement that different positions do not mix.'''
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "compression"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (κ : ∀ w, F w →L[ℂ] F w) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ) :
+    ∀ j j' v v', ⟪(c z).kernelVec f₀ g₀ j' v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      if j = j' then ⟪(v' : S), Kpos j v⟫_ℂ else 0'''
+statement = '''If $\ip{\eta_j\otimes v'}{B(\eta_j\otimes v)}=\ip{v'}{K^{\rm pos}_jv}$ for every $j$ (K5), then $\ip{\eta_{j'}\otimes v'}{B(\eta_j\otimes v)}=[j=j']\ip{v'}{K^{\rm pos}_jv}$.'''
+lean = "CftAnyons.Selector.inner_kernelVec_blockDiag"
+
+[[output]]
+name = "l14_form"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀) (hδ : 0 < δ)
+    (κ : ∀ w, F w →L[ℂ] F w) (hm' : m + 1 = n) (Kj : Fin n → S →L[ℂ] S)
+    (h0 : ∀ j, κ (clockPathWord z j .idle) = 0 ∧ κ (clockPathWord z j .done) = 0 ∧
+      ∀ y, κ (clockPathWord z j (.sweep y)) = 0)
+    (h1 : ∀ j (k : Fin (n - 1)), k.val + 2 ≠ n → κ (clockPathWord z j (.branch k)) = 0)
+    (hhead : ∀ j (k : Fin m), k.val + 2 = n → ∀ v v' : ↥(⨅ k, Y k),
+      ⟪((c z).branch j k).symm ⟨(Y k).subtype.lTensor (F₀ z) (f₀ ⊗ₜ ⟨(v' : S), (iInf_le Y k) v'.2⟩),
+          LinearMap.mem_range_self _ _⟩,
+        κ _ (((c z).branch j k).symm ⟨(Y k).subtype.lTensor (F₀ z) (f₀ ⊗ₜ ⟨(v : S), (iInf_le Y k) v.2⟩),
+          LinearMap.mem_range_self _ _⟩)⟫_ℂ =
+      (((1 + ((n : ℝ) + m) * δ ^ 2) / δ ^ 2 : ℝ) : ℂ) * ⟪(v' : S), Kj j v⟫_ℂ) :
+    ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kj j v⟫_ℂ'''
+statement = '''L14 form: if $m=n-1$, $\kappa$ vanishes on the idle, sweep, finished and non-final branch words of $z$, and on the final head word at $j$ its matrix elements on $f_0\otimes v$ are $(Z/\delta^2)\ip{v'}{K_jv}$, then K5 holds with $K^{\rm pos}_j=K_j$.'''
+lean = "CftAnyons.Selector.kernelVec_compression_of_head"
+
+[[output]]
+name = "l10_form"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (κ : ∀ w, F w →L[ℂ] F w) (a : ℝ) (k : Fin n → Fin (n - 1) → S →L[ℂ] S)
+    (h0 : ∀ j, κ (clockPathWord z j .idle) = 0 ∧ κ (clockPathWord z j .done) = 0 ∧
+      ∀ k' : Fin (n - 1), k'.val < m → κ (clockPathWord z j (.branch k')) = 0)
+    (hsweep : ∀ j y (v v' : ↥(⨅ k, Y k)),
+      ⟪((c z).sweep j y).symm (i₀ z f₀ ⊗ₜ (v' : S)), κ _ (((c z).sweep j y).symm (i₀ z f₀ ⊗ₜ (v : S)))⟫_ℂ =
+        (a : ℂ) * ⟪(v' : S), k j y v⟫_ℂ) :
+    ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), ((a * δ ^ 2 / (1 + ((n : ℝ) + m) * δ ^ 2) : ℝ) : ℂ) • ∑ y, k j y v⟫_ℂ'''
+statement = '''L10 form: if $\kappa$ vanishes on the idle, finished and branch words of $z$ and its matrix elements on $i^0f_0\otimes v$ at the sweep word $(j,y)$ are $a\ip{v'}{k_{j,y}v}$, then K5 holds with $K^{\rm pos}_j=(a\delta^2/Z)\sum_yk_{j,y}$.'''
+lean = "CftAnyons.Selector.kernelVec_compression_of_sweep"
+
+[[output]]
+name = "coherent"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (κ : ∀ w, F w →L[ℂ] F w) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ) (p : ℂ) (hp : ‖p‖ = 1) :
+    let Ξ : ↥(⨅ k, Y k) → PiLp 2 F := fun v ↦
+      ∑ j : Fin n, ((((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * p ^ (j : ℕ)) • (c z).kernelVec f₀ g₀ j v
+    ∀ v v', ⟪Ξ v', blockDiag κ (Ξ v)⟫_ℂ = ⟪(v' : S), ((n : ℂ)⁻¹ • ∑ j, Kpos j) v⟫_ℂ'''
+statement = '''Under K5 and $\abs{p}=1$, the coherent kernel vector $\Xi v=n^{-1/2}\sum_jp^j\eta_j\otimes v$ has $\ip{\Xi v'}{B\,\Xi v}=\ip{v'}{n^{-1}\sum_jK^{\rm pos}_jv}$.'''
+lean = "CftAnyons.Selector.coherent_compression"
