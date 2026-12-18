@@ -32,7 +32,7 @@ Rules for all strands.
 
 **One subagent at a time, across all model classes (Tobias, 2026-12-18).** The advisor hands out one task, waits
 for it to land, then hands out the next. The model for each task is the one with the most room under pace. The table
-is the queue, not a set of parallel slots.
+is the queue, not a set of parallel slots. Tobias allowed the Muse task to start next to the first Opus task.
 
 There are no separate Lean reviews any more (Tobias, 2026-12-17). The orchestrator checks the statements and
 merges. This needs no slot. The two reviews that were running when the rule changed finish and land.
@@ -42,7 +42,7 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 | Opus | carrier: Lean of two-stage-heat and reducing-sector | fusion: Lean of support-iteration. carrier: proofs of clock-gap-spin, sparse-code, bottom-energies. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
 | Sol | free | carrier: proofs of principal-root and offset-code. modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | free | modes: Lean of ratio-bank-phase. The trial went well: ratio-bank-unitary in one run of 31 minutes without repairs, but 873 lines long. So Muse gets Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief |
+| Muse | modes: Lean of ratio-bank-phase | The trial went well: ratio-bank-unitary in one run of 31 minutes without repairs, but 873 lines long. So Muse gets Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief |
 
 ## carrier: finite selectors, clocks and spectral comparison
 
