@@ -5,6 +5,8 @@ Authors: Tobias Osborne
 -/
 module
 
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-! # Clock letters and cyclic clock words -/
@@ -28,6 +30,31 @@ inductive ClockLetter (Q : Type*) (n : ℕ)
 namespace ClockLetter
 
 variable {Q : Type*} {n : ℕ}
+
+deriving instance DecidableEq for ClockLetter
+
+
+private def letterCode : ClockLetter Q n → Fin 9 × Option Q × ℕ
+  | .B0 q => (0, some q, 0) | .A q => (1, some q, 0) | .B1 q => (2, some q, 0)
+  | .P q => (3, some q, 0) | .R => (4, none, 0) | .L q => (5, some q, 0) | .H q => (6, some q, 0)
+  | .D q i _ _ => (7, some q, i) | .G q i _ _ => (8, some q, i)
+
+private lemma letterCode_injective : Function.Injective (letterCode (Q := Q) (n := n)) := by
+  intro a b h
+  cases a <;> cases b <;> simp_all [letterCode]
+
+private lemma letterCode_lt (a : ClockLetter Q n) : (letterCode a).2.2 < n + 1 := by
+  cases a <;> simp [letterCode] <;> omega
+
+/-- The clock letters form a finite type when their labels do. -/
+@[no_expose] noncomputable instance [Fintype Q] : Fintype (ClockLetter Q n) :=
+  Fintype.ofInjective
+    (fun a ↦ ((letterCode a).1, (letterCode a).2.1,
+      (⟨(letterCode a).2.2, letterCode_lt a⟩ : Fin (n + 1))))
+    (by
+      intro a b h
+      simp only [Prod.mk.injEq, Fin.mk.injEq] at h
+      exact letterCode_injective (by ext <;> simp [h]))
 
 /-- The four types of marked letters. `db: clock-mark` -/
 def IsMark : ClockLetter Q n → Prop
