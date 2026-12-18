@@ -1,0 +1,41 @@
+id = "gevrey-bump-bound"
+title = "The Gevrey bump is smooth with derivatives of Gevrey order s₀"
+kind = "lemma"
+strand = "modes"
+status = "open"
+rows = ["W19′"]
+source_files = ["research/fermi-width.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.GevreyBumpBound"
+prover = ""
+reviewer = ""
+notes = '''W19′ §3.2, first paragraph, with $s=s_0$: Cauchy's estimate on the disc $\abs{z-x}\le cx$ gives
+$\abs{\rho^{(n)}(x)}\le C_0^n(n!)^{s_0}$ with $C_0=(2(s_0-1))^{s_0-1}/c$, where $c\in(0,1)$ makes
+$\operatorname{Re}(1+\zeta)^{-p}\ge\frac12$ for $\abs{\zeta}\le c$. The bound is stated pointwise on all of $\RR$, so
+that it serves every interval and every affine change of variable without a separate rule. The real derivatives of
+$\rho$ on $(0,\infty)$ are those of the holomorphic $z\mapsto\ee^{-z^{-p}}$ on $\operatorname{Re}z>0$
+(\tref{mathlib-real-of-complex-deriv}). Upstream review: research/reviews/fermi-width.md. Normal review, no waiver.'''
+
+[[input]]
+kind = "definition"
+ref = "gevrey-bump"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-cauchy-estimate"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-real-of-complex-deriv"
+
+[[output]]
+name = "smooth"
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : ContDiff ℝ ∞ (gevreyBump s₀)'''
+statement = '''Let $s_0>1$. The Gevrey bump $\rho$ of \dref{gevrey-bump} is smooth on $\RR$.'''
+lean = "CftAnyons.contDiff_gevreyBump"
+
+[[output]]
+name = "deriv"
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : ∃ C₀ > 0, ∀ (n : ℕ) (x : ℝ), |iteratedDeriv n (gevreyBump s₀) x| ≤ C₀ ^ n * (n.factorial : ℝ) ^ s₀'''
+statement = '''Let $s_0>1$. There is $C_0>0$ such that the Gevrey bump $\rho$ satisfies $\abs{\rho^{(n)}(x)}\le C_0^n(n!)^{s_0}$ for every $n\ge0$ and every real $x$.'''
+lean = "CftAnyons.norm_iteratedDeriv_gevreyBump_le"

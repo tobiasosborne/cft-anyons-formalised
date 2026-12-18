@@ -39,3 +39,33 @@ quote = "theorem volume_eq_smul_haarAddCircle : (volume : Measure (AddCircle T))
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-18"
 lean = "AddCircle.volume_eq_smul_haarAddCircle"
+
+[[truth]]
+id = "mathlib-fourier-deriv"
+statement = '''Let $E$ be a complex normed space. For $f\colon\RR\to E$ write $\hat f(\eta)=\int_{\RR}\ee^{-2\pi\ii\eta x}f(x)\,dx$. If $f$ is integrable, differentiable at every point, and $f'$ is integrable, then $\widehat{f'}(\eta)=2\pi\ii\eta\,\hat f(\eta)$ for every real $\eta$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Fourier/FourierTransformDeriv.lean:792, Real.fourier_deriv (section variables {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]); convention: Mathlib/Analysis/Fourier/FourierTransform.lean:483, Real.fourier_real_eq, and Mathlib/Analysis/Complex/Circle.lean:238, Real.fourierChar_apply"
+quote = "theorem fourier_deriv {f : ℝ → E} (hf : Integrable f) (h'f : Differentiable ℝ f) (hf' : Integrable (deriv f)) : 𝓕 (deriv f) = fun (x : ℝ) ↦ (2 * π * I * x) • (𝓕 f x); theorem fourier_real_eq (f : ℝ → E) (w : ℝ) : 𝓕 f w = ∫ v : ℝ, 𝐞 (-(v * w)) • f v; theorem fourierChar_apply (x : ℝ) : 𝐞 x = Complex.exp (↑(2 * π * x) * Complex.I)"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "Real.fourier_deriv, Real.fourier_real_eq, Real.fourierChar_apply"
+
+[[truth]]
+id = "mathlib-cauchy-estimate"
+statement = '''Cauchy's estimate. Let $F$ be a complex Banach space, $c\in\CC$, $R>0$ and $C\in\RR$. Let $f\colon\CC\to F$ be complex differentiable on the open disc $\abs{z-c}<R$ and continuous on its closure, and let $\norm{f(z)}\le C$ for $\abs{z-c}=R$. Then for every $n\ge0$ the $n$th complex derivative satisfies $\norm{f^{(n)}(c)}\le n!\,C/R^n$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Complex/Liouville.lean:47, Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le (section variables {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F])"
+quote = "theorem norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le [CompleteSpace F] {c : ℂ} {R C : ℝ} {f : ℂ → F} (n : ℕ) (hR : 0 < R) (hf : DiffContOnCl ℂ f (ball c R)) (hC : ∀ z ∈ sphere c R, ‖f z‖ ≤ C) : ‖iteratedDeriv n f c‖ ≤ n.factorial * C / R ^ n"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le"
+
+[[truth]]
+id = "mathlib-real-of-complex-deriv"
+statement = '''Let $e\colon\CC\to\CC$ have complex derivative $e'$ at a real point $x$. Then the real function $t\mapsto\operatorname{Re}e(t)$ on $\RR$ has derivative $\operatorname{Re}e'$ at $x$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Complex/RealDeriv.lean:47, HasDerivAt.real_of_complex (section variables {e : ℂ → ℂ} {e' : ℂ} {z : ℝ})"
+quote = "theorem HasDerivAt.real_of_complex (h : HasDerivAt e e' z) : HasDerivAt (fun x : ℝ => (e x).re) e'.re z"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "HasDerivAt.real_of_complex"

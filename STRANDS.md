@@ -40,7 +40,7 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 | | Running | Next, in order |
 |---|---|---|
 | Opus | free | fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | limits: Lean of annulus-counterexamples (A4), with the two audit follow-ups | limits: Lean of strip-generator-calculus, strip-transfer and strip-limits. modes: nothing ready, ratio-bank-decay and gevrey-cutoff need interfaces and proofs first |
+| Sol | limits: Lean of annulus-counterexamples (A4), with the two audit follow-ups | limits: Lean of strip-generator-calculus, strip-transfer and strip-limits. modes: proofs of ratio-bank-decay, gevrey-norm-rules and gevrey-bump-bound (interfaces open at ac62a45, advisor read the output types), then gevrey-profiles and gevrey-cutoff. All reviewed, none waived |
 | Neon | free. Two reviews so far, bottom-energies and ratio-bank-kernel (f4ace2e), each with all three planted errors found | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | free | Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief. ratio-bank-unitary took 31 minutes. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line limit, and used a large part of a Muse session: check the Muse session window before a long task |
 

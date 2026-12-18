@@ -1,0 +1,53 @@
+id = "gevrey-norm-rules"
+title = "The Gevrey norm is submultiplicative and controls exponentials and primitives"
+kind = "lemma"
+strand = "modes"
+status = "open"
+rows = ["W19′"]
+source_files = ["research/fermi-width.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.GevreyNormRules"
+prover = ""
+reviewer = ""
+notes = '''The rules "Products" and "Integrals" of W19′ §3.1 and the exponential bound stated there, for complex
+functions on $\RR$ and any set $J$, with $s\ge1$ (the source has $s>1$ and a closed interval; the proofs do not use
+either). Added: the triangle inequality and homogeneity, which the source uses tacitly. Dropped by the advisor on
+2026-12-18: the analytic-function rule and the small-radius rule; nothing downstream uses them, since $\sin$,
+$\cos$ and $\ee^{\ii\varphi}$ of a function come from the exponential rule. Upstream review:
+research/reviews/fermi-width.md. Normal review, no waiver. In Lean, smooth means `ContDiff ℝ ∞`
+(not `⊤`, which means analytic), and the norm takes values in `ℝ≥0∞`. Keep the smoothness hypotheses to the letter in Lean: without
+them `mul` is false, since two functions with junk derivative 0 can have product $x^2$ (advisor, 2026-12-18).'''
+
+[[input]]
+kind = "definition"
+ref = "gevrey-norm"
+
+[[output]]
+name = "add"
+type = '''(s R : ℝ) (J : Set ℝ) {f g : ℝ → ℂ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) : gevreyNorm s R J (f + g) ≤ gevreyNorm s R J f + gevreyNorm s R J g'''
+statement = '''For smooth $f,g\colon\RR\to\CC$, $\gnorm{f+g}{R}{J}\le\gnorm{f}{R}{J}+\gnorm{g}{R}{J}$.'''
+lean = "CftAnyons.gevreyNorm_add_le"
+
+[[output]]
+name = "smul"
+type = '''(s R : ℝ) (J : Set ℝ) (c : ℂ) {f : ℝ → ℂ} (hf : ContDiff ℝ ∞ f) : gevreyNorm s R J (fun x ↦ c * f x) = ‖c‖ₑ * gevreyNorm s R J f'''
+statement = '''For smooth $f\colon\RR\to\CC$ and $c\in\CC$, $\gnorm{cf}{R}{J}=\abs{c}\,\gnorm{f}{R}{J}$.'''
+lean = "CftAnyons.gevreyNorm_const_mul"
+
+[[output]]
+name = "mul"
+type = '''{s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) (J : Set ℝ) {f g : ℝ → ℂ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) : gevreyNorm s R J (f * g) ≤ gevreyNorm s R J f * gevreyNorm s R J g'''
+statement = '''Let $s\ge1$ and $R>0$. For smooth $f,g\colon\RR\to\CC$ and any $J\subseteq\RR$, $\gnorm{fg}{R}{J}\le\gnorm{f}{R}{J}\,\gnorm{g}{R}{J}$.'''
+lean = "CftAnyons.gevreyNorm_mul_le"
+
+[[output]]
+name = "exp"
+type = '''{s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) (J : Set ℝ) {f : ℝ → ℂ} (hf : ContDiff ℝ ∞ f) (hfin : gevreyNorm s R J f ≠ ⊤) : gevreyNorm s R J (fun x ↦ Complex.exp (f x)) ≤ ENNReal.ofReal (Real.exp (gevreyNorm s R J f).toReal)'''
+statement = '''Let $s\ge1$ and $R>0$. For smooth $f\colon\RR\to\CC$ and any $J\subseteq\RR$ with $\gnorm{f}{R}{J}<\infty$, $\gnorm{\ee^f}{R}{J}\le\ee^{\gnorm{f}{R}{J}}$.'''
+lean = "CftAnyons.gevreyNorm_cexp_le"
+
+[[output]]
+name = "primitive"
+type = '''{s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) (J : Set ℝ) {F : ℝ → ℂ} (hF : ContDiff ℝ ∞ F) : gevreyNorm s R J F ≤ (⨆ x ∈ J, ‖F x‖ₑ) + ENNReal.ofReal R * gevreyNorm s R J (deriv F)'''
+statement = '''Let $s\ge1$ and $R>0$. For smooth $F\colon\RR\to\CC$ and any $J\subseteq\RR$, $\gnorm{F}{R}{J}\le\sup_{x\in J}\abs{F(x)}+R\,\gnorm{F'}{R}{J}$.'''
+lean = "CftAnyons.gevreyNorm_le_of_deriv"

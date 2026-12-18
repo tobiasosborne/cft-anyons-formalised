@@ -1,0 +1,88 @@
+id = "gevrey-profiles"
+title = "The Gevrey cutoff is a smooth symmetric transition whose six profiles have finite Gevrey norm"
+kind = "lemma"
+strand = "modes"
+status = "open"
+rows = ["W19′", "W43"]
+source_files = ["research/fermi-width.md", "research/variable-bank.md"]
+source_commit = "277bbb3"
+lean_module = "CftAnyons.Results.Modes.GevreyProfiles"
+prover = ""
+reviewer = ""
+notes = '''variable-bank.md §1 ("Cutoff") and the second paragraph of its "Fourier lemma", with W19′ §3.2, second
+paragraph, for the transition on $[-1,1]$. The source gets $\Phi$, $\Psi$ and $\ee^{\ii\pi s_DG}$ from the
+analytic-function rule of W19′ §3.1; here they come from the exponential rule and the seminorm rules of
+gevrey-norm-rules, since $\sin y=(\ee^{\ii y}-\ee^{-\ii y})/(2\ii)$ and $\cos y=(\ee^{\ii y}+\ee^{-\ii y})/2$ (advisor,
+2026-12-18). The factors $\rho(1\pm x)$ of $\beta$ are bounded directly by the pointwise bound of gevrey-bump-bound.
+The sign $\sigma$ plays the role of $s_D$. Upstream reviews: research/reviews/fermi-width.md and
+research/reviews/variable-bank.md. Normal review, no waiver.'''
+
+[[input]]
+kind = "module"
+name = "add"
+ref = "gevrey-norm-rules.add"
+type = "gevreyNorm s R J (f + g) ≤ gevreyNorm s R J f + gevreyNorm s R J g"
+
+[[input]]
+kind = "module"
+name = "smul"
+ref = "gevrey-norm-rules.smul"
+type = "gevreyNorm s R J (c * f) = ‖c‖ₑ * gevreyNorm s R J f"
+
+[[input]]
+kind = "module"
+name = "mul"
+ref = "gevrey-norm-rules.mul"
+type = "gevreyNorm s R J (f * g) ≤ gevreyNorm s R J f * gevreyNorm s R J g"
+
+[[input]]
+kind = "module"
+name = "exp"
+ref = "gevrey-norm-rules.exp"
+type = "gevreyNorm s R J (exp f) ≤ exp (gevreyNorm s R J f)"
+
+[[input]]
+kind = "module"
+name = "primitive"
+ref = "gevrey-norm-rules.primitive"
+type = "gevreyNorm s R J F ≤ sup_J ‖F‖ + R * gevreyNorm s R J F′"
+
+[[input]]
+kind = "module"
+name = "smooth"
+ref = "gevrey-bump-bound.smooth"
+type = "ContDiff ℝ ∞ (gevreyBump s₀)"
+
+[[input]]
+kind = "module"
+name = "deriv"
+ref = "gevrey-bump-bound.deriv"
+type = "∃ C₀ > 0, ∀ n x, |ρ⁽ⁿ⁾ x| ≤ C₀ ^ n * (n !) ^ s₀"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-norm"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-bump"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-cutoff"
+
+[[input]]
+kind = "definition"
+ref = "symmetric-transition"
+
+[[output]]
+name = "transition"
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : ContDiff ℝ ∞ (gevreyCutoff s₀) ∧ IsSymmetricTransition (gevreyCutoff s₀)'''
+statement = '''Let $s_0>1$. The Gevrey cutoff $G$ of \dref{gevrey-cutoff} is smooth and is a symmetric transition (\dref{symmetric-transition}).'''
+lean = "CftAnyons.gevreyCutoff_isSymmetricTransition"
+
+[[output]]
+name = "profiles"
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : ∃ R > 0, ∀ σ ∈ ({1, -1} : Set ℝ), ∀ f ∈ ({deriv (fun x ↦ (Real.sin (π / 2 * G x) : ℂ)), deriv (fun x ↦ (Real.cos (π / 2 * G x) : ℂ)), deriv (fun x ↦ Complex.exp (π * σ * G x * I) * Real.cos (π / 2 * G x)), deriv (fun x ↦ -Complex.exp (π * σ * G x * I) * Real.sin (π / 2 * G x))} : Set (ℝ → ℂ)), gevreyNorm s₀ R (Set.Icc (-1) 1) f ≠ ⊤, where G = gevreyCutoff s₀'''
+statement = '''Let $s_0>1$, let $G$ be the Gevrey cutoff, $\Phi=\sin(\frac\pi2G)$ and $\Psi=\cos(\frac\pi2G)$, and for $\sigma=\pm1$ let $E_\sigma=\ee^{\ii\pi\sigma G}\Psi$ and $E_{2,\sigma}=-\ee^{\ii\pi\sigma G}\Phi$. There is $R>0$ such that the six functions $\Phi',\Psi',E_1',E_{-1}',E_{2,1}',E_{2,-1}'$ have finite Gevrey norm $\gnorm{f}{R}{[-1,1]}$ with exponent $s_0$.'''
+lean = "CftAnyons.gevreyCutoff_profiles"

@@ -9,10 +9,40 @@ source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.GevreyCutoff"
 prover = ""
 reviewer = ""
-notes = '''W19′ §3.1, §3.2 and the Fourier estimate of §3.4, specialised to the transition of variable-bank.md §1
-("Cutoff") and its six profiles ("Fourier lemma"). Upstream reviews: research/reviews/fermi-width.md and
-research/reviews/variable-bank.md (the second reader did not recheck the Gevrey closure rules beyond
-reading them). No other part of W19′ is used.'''
+notes = '''The "Fourier lemma" of variable-bank.md §3, first paragraph, which integrates by parts $n$ times and chooses
+$n$ as in W19′ §3.4, then its last sentence: a common $R$ for the six profiles gives the Gevrey Fourier bound of
+the cutoff, with $\kappa=\frac{s_0}{\ee}(2\pi R)^{1/s_0}$ and $F$ the largest of the six constants
+$2\ee^{s_0}\gnorm{f}{R}{[-1,1]}$. Split from the former single module on 2026-12-18 (advisor) into
+gevrey-norm-rules, gevrey-bump-bound, gevrey-profiles and this one; `cutoff` names the concrete $G$ of
+\dref{gevrey-cutoff}. The output `fourier` is stated for $s\ge1$. For the prover: check `fourier` numerically at
+$s_0=2$ before proving, on the profile $\Phi'$ of the cutoff, against the right side with the computed norm.
+Upstream reviews: research/reviews/fermi-width.md and research/reviews/variable-bank.md (the second reader did not
+recheck the Gevrey rules beyond reading them). Normal review, no waiver. Statement check, when \dref{gevrey-fourier-bound} leaves
+`todo`: its Lean form must name the same six functions as gevrey-profiles.profiles; nobody has checked this yet.'''
+
+[[input]]
+kind = "module"
+name = "transition"
+ref = "gevrey-profiles.transition"
+type = "ContDiff ℝ ∞ (gevreyCutoff s₀) ∧ IsSymmetricTransition (gevreyCutoff s₀)"
+
+[[input]]
+kind = "module"
+name = "profiles"
+ref = "gevrey-profiles.profiles"
+type = "∃ R > 0, the six profiles of gevreyCutoff s₀ have gevreyNorm s₀ R [-1,1] f ≠ ⊤"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-deriv"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-norm"
+
+[[input]]
+kind = "definition"
+ref = "gevrey-cutoff"
 
 [[input]]
 kind = "definition"
@@ -20,11 +50,21 @@ ref = "symmetric-transition"
 
 [[input]]
 kind = "definition"
+ref = "bank-windows"
+
+[[input]]
+kind = "definition"
 ref = "gevrey-fourier-bound"
 
 [[output]]
+name = "fourier"
+type = '''{s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) {f : ℝ → ℂ} (hf : ContDiff ℝ ∞ f) (hsupp : ∀ x, 1 < |x| → f x = 0) (hfin : gevreyNorm s R (Set.Icc (-1) 1) f ≠ ⊤) (η : ℝ) : ‖𝓕 f η‖ ≤ 2 * Real.exp s * (gevreyNorm s R (Set.Icc (-1) 1) f).toReal * Real.exp (-(s / Real.exp 1) * (2 * π * R) ^ (1 / s) * |η| ^ (1 / s))'''
+statement = '''Let $s\ge1$, $R>0$, and let $f\colon\RR\to\CC$ be smooth, zero outside $[-1,1]$, with $\gnorm{f}{R}{[-1,1]}<\infty$ for the exponent $s$. Then for every real $\eta$, with $\hat f(\eta)=\int_{\RR}f(x)\ee^{-2\pi\ii\eta x}\,dx$,
+$$\abs{\hat f(\eta)}\le2\ee^{s}\gnorm{f}{R}{[-1,1]}\exp\big(-\kappa\abs{\eta}^{1/s}\big),\qquad\kappa=\tfrac{s}{\ee}(2\pi R)^{1/s}.$$'''
+lean = "CftAnyons.norm_fourier_le_of_gevreyNorm"
+
+[[output]]
 name = "cutoff"
-type = '''(s₀ : ℝ) (hs : 1 < s₀) : ∃ G, IsSymmetricTransition G ∧ ∃ F > 0, ∃ κ > 0, GevreyFourierBound G s₀ F κ;
-  concretely G x = ∫_{-1}^x β / ∫_{-1}^1 β with β x = ρ(1+x) ρ(1-x), ρ x = exp(-x^(-1/(s₀-1))) for x > 0 and 0 for x ≤ 0'''
-statement = '''Let $s_0>1$, $p=1/(s_0-1)$, $\rho(x)=\ee^{-x^{-p}}$ for $x>0$ and $\rho(x)=0$ for $x\le0$, $\beta(x)=\rho(1+x)\rho(1-x)$ and $G(x)=\int_{-1}^x\beta\big/\int_{-1}^1\beta$. Then $G$ is a symmetric transition and satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$ for some $F,\kappa>0$ that depend only on $s_0$.'''
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : IsSymmetricTransition (gevreyCutoff s₀) ∧ ∃ F > 0, ∃ κ > 0, GevreyFourierBound (gevreyCutoff s₀) s₀ F κ'''
+statement = '''Let $s_0>1$. The Gevrey cutoff $G$ of \dref{gevrey-cutoff} is a symmetric transition and satisfies the Gevrey Fourier bound (\dref{gevrey-fourier-bound}) with constants $(s_0,F,\kappa)$ for some $F,\kappa>0$, which depend only on $s_0$.'''
 lean = "CftAnyons.gevreyCutoff_fourierBound"
