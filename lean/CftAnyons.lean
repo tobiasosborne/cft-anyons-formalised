@@ -32,6 +32,7 @@ import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
+import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralSubspace
