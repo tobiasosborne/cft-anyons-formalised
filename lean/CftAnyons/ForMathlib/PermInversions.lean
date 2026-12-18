@@ -251,3 +251,35 @@ theorem card_inversions_append {m q : ℕ} {α : Type*} [LinearOrder α]
   rw [← hsplit₁, ← hsplit₂, hcc, hcd, hdd, add_assoc]
 
 end Equiv.Perm
+
+namespace Fin
+
+/-- An appended family reindexed by a cast of its total index type depends only on the
+pointwise values of its first part: if `u` and `u'` agree under the cast between their
+index types, the two reindexed appends are equal. -/
+theorem append_comp_cast_congr {E : Type*} {p p' q n : ℕ} {u : Fin p → E} {u' : Fin p' → E}
+    {w : Fin q → E} (hpp : p = p') (huv : ∀ i : Fin p, u i = u' (Fin.cast hpp i))
+    (h : n = p + q) (h' : n = p' + q) :
+    Fin.append u w ∘ Fin.cast h = Fin.append u' w ∘ Fin.cast h' := by
+  funext i
+  by_cases hi : (i : ℕ) < p
+  · have e1 : Fin.cast h i = Fin.castAdd q ⟨(i : ℕ), hi⟩ := Fin.ext rfl
+    have e2 : Fin.cast h' i = Fin.castAdd q ⟨(i : ℕ), by omega⟩ := Fin.ext rfl
+    rw [Function.comp_apply, Function.comp_apply, e1, e2, Fin.append_left, Fin.append_left]
+    exact huv ⟨(i : ℕ), hi⟩
+  · have hi2 := i.isLt
+    have e1 : Fin.cast h i = Fin.natAdd p ⟨(i : ℕ) - p, by omega⟩ := by
+      apply Fin.ext
+      change (i : ℕ) = p + ((i : ℕ) - p)
+      omega
+    have e2 : Fin.cast h' i = Fin.natAdd p' ⟨(i : ℕ) - p', by omega⟩ := by
+      apply Fin.ext
+      change (i : ℕ) = p' + ((i : ℕ) - p')
+      omega
+    rw [Function.comp_apply, Function.comp_apply, e1, e2, Fin.append_right, Fin.append_right]
+    congr 1
+    apply Fin.ext
+    change (i : ℕ) - p = (i : ℕ) - p'
+    omega
+
+end Fin

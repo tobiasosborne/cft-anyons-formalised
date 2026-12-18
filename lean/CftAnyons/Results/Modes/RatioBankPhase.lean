@@ -1104,32 +1104,6 @@ theorem extMap_sea (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) :
         ∅) ∪ ∅).card = 2 * d.a := by
     rw [hSeq]
     exact Finset.card_image_gridLabel
-  have hAval : ∀ (hc : (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
-          ∅) ∪ ∅).card =
-        (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card)
-      (i : Fin (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
-        ∅) ∪ ∅).card),
-      (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).orderEmbOfFin
-        hc i = α - (d.a : ℝ) + (i : ℕ) := by
-    rw [hSeq]
-    exact fun hc i ↦ Finset.orderEmbOfFin_image_gridLabel hc i
-  have hBval : ∀ (hc : (((Finset.univ.image fun k : Fin (2 * d.b) ↦ α - (d.b : ℝ) + (k : ℕ)) \
-          (∅ : Finset ℝ).image
-            (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))) ∪
-          (∅ : Finset ℝ).image
-            (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))).card =
-        (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card +
-          2 * d.shift)
-      (i : Fin ((((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
-        ∅) ∪ ∅).card + 2 * d.shift)),
-      (((Finset.univ.image fun k : Fin (2 * d.b) ↦ α - (d.b : ℝ) + (k : ℕ)) \
-        (∅ : Finset ℝ).image
-          (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))) ∪
-        (∅ : Finset ℝ).image
-          (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))).orderEmbOfFin
-        hc i = α - (d.b : ℝ) + (i : ℕ) := by
-    rw [hTeq]
-    exact fun hc i ↦ Finset.orderEmbOfFin_image_gridLabel hc i
   have hdeg : (4 * d.b) / 2 =
       (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card +
         2 * d.shift := by
@@ -1141,67 +1115,20 @@ theorem extMap_sea (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) :
     have hlt := d.a_lt_b
     have hs : d.shift = d.b - d.a := rfl
     omega
-  have h' : exteriorPower.map
-        ((((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card +
-          2 * d.shift) (d.map α)
-        (exteriorPower.ιMulti ℂ
-          ((((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card +
-            2 * d.shift)
-          (Fin.append (fun i : Fin (((Finset.univ.image
-                fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card ↦
-            d.coarse (planeWaveVec (4 * d.a)
-              ((((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
-                ∅) ∪ ∅).orderEmbOfFin rfl i)))
-            (fun y : Fin (2 * d.shift) ↦ d.detail 0 (EuclideanSpace.single y 1)))) =
-      c • exteriorPower.ιMulti ℂ
-        ((((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card +
-          2 * d.shift)
-        (fun i : Fin ((((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
-              ∅) ∪ ∅).card + 2 * d.shift) ↦ planeWaveVec (4 * d.b)
-          ((((Finset.univ.image fun k : Fin (2 * d.b) ↦ α - (d.b : ℝ) + (k : ℕ)) \
-            (∅ : Finset ℝ).image
-              (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))) ∪
-            (∅ : Finset ℝ).image
-              (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))).orderEmbOfFin
-            (d.card_excited α hα ∅ ∅ (by simp) (by simp) (by simp)) i)) :=
-    d.extMap_excited α hα ∅ ∅ (by simp) (by simp) (by simp)
-  simp only [hAval, hBval] at h'
+  have h := d.extMap_excited α hα ∅ ∅ (by simp) (by simp) (by simp)
+  simp only [Finset.orderEmbOfFin_of_eq_image_gridLabel hSeq,
+    Finset.orderEmbOfFin_of_eq_image_gridLabel hTeq] at h
   have key := congrArg
-    (cast (congrArg (fun n ↦ ↥(⋀[ℂ]^n (EuclideanSpace ℂ (Fin (4 * d.b))))) hdeg.symm)) h'
+    (cast (congrArg (fun n ↦ ↥(⋀[ℂ]^n (EuclideanSpace ℂ (Fin (4 * d.b))))) hdeg.symm)) h
   rw [exteriorPower.map_cast hdeg.symm, exteriorPower.ιMulti_cast hdeg.symm,
     exteriorPower.cast_smul hdeg.symm, exteriorPower.ιMulti_cast hdeg.symm] at key
   have hss : hdeg.symm.symm = hdeg := rfl
-  rw [hss] at key
-  have hfam : (Fin.append (fun i : Fin (((Finset.univ.image
-          fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card ↦
-        d.coarse (planeWaveVec (4 * d.a) (α - (d.a : ℝ) + (i : ℕ))))
-        (fun y : Fin (2 * d.shift) ↦ d.detail 0 (EuclideanSpace.single y 1))) ∘
-        Fin.cast hdeg =
-      (Fin.append (fun k : Fin (2 * d.a) ↦
-        d.coarse (planeWaveVec (4 * d.a) (α - (d.a : ℝ) + (k : ℕ))))
-        (fun y : Fin (2 * d.shift) ↦ d.detail 0 (EuclideanSpace.single y 1))) ∘
-        Fin.cast hdeg' := by
-    funext i
-    by_cases hi : (i : ℕ) < 2 * d.a
-    · have e1 : Fin.cast hdeg i = Fin.castAdd (2 * d.shift) ⟨(i : ℕ), by rwa [hScard]⟩ :=
-        Fin.ext rfl
-      have e2 : Fin.cast hdeg' i = Fin.castAdd (2 * d.shift) ⟨(i : ℕ), hi⟩ := Fin.ext rfl
-      rw [Function.comp_apply, Function.comp_apply, e1, e2, Fin.append_left, Fin.append_left]
-    · have hi2 := i.isLt
-      have e1 : Fin.cast hdeg i = Fin.natAdd
-          (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card
-          ⟨(i : ℕ) - 2 * d.a, by omega⟩ := by
-        apply Fin.ext
-        change (i : ℕ) = (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
-          ∅) ∪ ∅).card + ((i : ℕ) - 2 * d.a)
-        rw [hScard]
-        omega
-      have e2 : Fin.cast hdeg' i = Fin.natAdd (2 * d.a) ⟨(i : ℕ) - 2 * d.a, by omega⟩ := by
-        apply Fin.ext
-        change (i : ℕ) = 2 * d.a + ((i : ℕ) - 2 * d.a)
-        omega
-      rw [Function.comp_apply, Function.comp_apply, e1, e2, Fin.append_right, Fin.append_right]
-  rw [hfam] at key
+  rw [hss, Fin.append_comp_cast_congr (u := fun i : Fin (((Finset.univ.image
+        fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card ↦
+      d.coarse (planeWaveVec (4 * d.a) (α - (d.a : ℝ) + (i : ℕ))))
+    (u' := fun k : Fin (2 * d.a) ↦
+      d.coarse (planeWaveVec (4 * d.a) (α - (d.a : ℝ) + (k : ℕ))))
+    hScard (fun i ↦ rfl) hdeg hdeg'] at key
   rw [sea_four_mul d.b α]
   change exteriorPower.map ((4 * d.b) / 2) (d.map α)
       (exteriorPower.ιMulti ℂ ((4 * d.b) / 2)

@@ -101,6 +101,15 @@ theorem orderEmbOfFin_image_gridLabel {k : ℕ}
       simp only
       linarith)).symm i
 
+/-- The increasing enumeration of a finset equal to the grid labels `α - m + k` is
+`k ↦ α - m + k`. -/
+theorem orderEmbOfFin_of_eq_image_gridLabel {s : Finset ℝ} {k : ℕ}
+    (hs : s = Finset.univ.image (fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ)))
+    (h : s.card = k) (i : Fin k) :
+    s.orderEmbOfFin h i = α - (m : ℝ) + (i : ℕ) := by
+  subst hs
+  exact orderEmbOfFin_image_gridLabel h i
+
 /-- The sum of a function with `g (-x) = 1 - g x` over a finset of reals closed under
 negation is the number of its positive elements, plus a half if it contains `0`. -/
 theorem sum_eq_card_filter_pos (s : Finset ℝ) (hsym : ∀ x ∈ s, -x ∈ s) (g : ℝ → ℝ)
