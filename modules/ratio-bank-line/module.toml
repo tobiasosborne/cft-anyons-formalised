@@ -3,7 +3,7 @@ title = "The banks at all twists integrate to one unitary on the line that maps 
 kind = "theorem"
 strand = "modes"
 status = "accepted"
-accepted_sha256 = "9e6b9df03817358ce8e98e115ca75705fe11c9b91a4c127a1dcec01b68d696ad"
+accepted_sha256 = "595bd18dae1ac8616ea4760eb100520ca3f7bf033ee0d7f4be109faf87a9f034"
 rows = ["W43"]
 source_files = ["research/variable-bank.md"]
 source_commit = "277bbb3"
@@ -19,7 +19,8 @@ $c>0$, $P_c$ is the operator on $\ell^2(\ZZ)$ with kernel $\frac{\sin(\pi c(y-z)
 the diagonal), the spectral projection onto momenta $k\in(-\pi c,\pi c]$, $c=\frac12$. In the slot coordinate of
 the coarse stream the same formula applies with $x$ in place of $y$. The projection statement follows
 fibrewise from ratio-bank-unitary.fills. The source's clause that the Bloch fibre at twist $\alpha$ is $\Qb{\alpha}$ is carried
-by the kernel identity, since \dref{line-kernel} is the twist integral of the fibres; it is not a separate output.'''
+by the kernel identity, since \dref{line-kernel} is the twist integral of the fibres; it is not a separate output. On 2026-12-18 the advisor approved the Lean type of fermi in terms of
+\dref{line-reindex} and \dref{fermi-projection}: P_in is J_c P_{1/2} J_c^* + J_F J_F^* along the coarse and filled site maps.'''
 
 [[input]]
 kind = "module"
@@ -71,6 +72,26 @@ ref = "mathlib-addcircle-ioc"
 kind = "truth"
 ref = "mathlib-addcircle-haar-volume"
 
+[[input]]
+kind = "definition"
+ref = "line-space"
+
+[[input]]
+kind = "definition"
+ref = "line-reindex"
+
+[[input]]
+kind = "definition"
+ref = "fermi-projection"
+
+[[input]]
+kind = "definition"
+ref = "bank-coarse-site"
+
+[[input]]
+kind = "definition"
+ref = "bank-detail-site"
+
 [[output]]
 name = "unitary"
 type = '''(hG : Measurable d.G) : ∃ Q : unitary (ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)), (∀ y z, ⟪δ_y, Q δ_z⟫ = lineKernel d y z) ∧
@@ -80,7 +101,9 @@ lean = "CftAnyons.RatioBank.lineUnitary"
 
 [[output]]
 name = "fermi"
-type = '''(hG : Measurable d.G) : for the Q of unitary (its kernel determines it), Q ∘ P_in ∘ Q* = P_fine, where P_fine has kernel sin(π(y-z)/2)/(π(y-z)) on ℤ, and P_in acts as the kernel
-  sin(π(x-x')/2)/(π(x-x')) in the coarse slot coordinate x, as the identity on filled detail slots and as 0 on vacant detail slots'''
+type = '''(hG : Measurable d.G) (Q : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)) (hQ : ∀ y z, ⟪lp.single 2 y 1, Q (lp.single 2 z 1)⟫ = lineKernel d y z) :
+  let Jc := lineReindex (bankCoarseSite d.a d.b) _; let JF := lineReindex (bankDetailSite d.a d.b 0) _;
+  Q ∘L (Jc ∘L fermiProjection (1/2) ∘L Jc† + JF ∘L JF†) ∘L Q† = fermiProjection (1/2)
+  (Jc, JF as continuous linear maps, † the adjoint; the injectivity proofs of the two site maps are part of the statement)'''
 statement = '''Let $P_{\rm f}$ be the projection on $\ell^2(\ZZ)$ with kernel $\frac{\sin(\pi(y-z)/2)}{\pi(y-z)}$ ($\frac12$ on the diagonal), the momenta $k\in(-\frac\pi2,\frac\pi2]$ of the physical coordinate. Let $P_{\rm in}$ be the projection on $\ell^2(\ZZ)$ that acts on the coarse slots as the same kernel in the slot coordinate $x$, as the identity on the filled detail slots and as $0$ on the vacant detail slots. Then $QP_{\rm in}\adj{Q}=P_{\rm f}$.'''
 lean = "CftAnyons.RatioBank.lineUnitary_conj_fermi"
