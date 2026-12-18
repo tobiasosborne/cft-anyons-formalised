@@ -45,7 +45,7 @@ id = "block-operator"
 term = "block operator"
 statement = '''Let $(F_i)_{i\in I}$ be a finite family of complex inner product spaces and $F=\bigoplus_iF_i$ their orthogonal direct sum, with components $x_i$. For $a,b\in I$ and a linear map $T\colon F_a\to F_b$, the block operator of $T$ is the operator on $F$ that sends $x$ to the vector with component $Tx_a$ at $b$ and $0$ elsewhere. Mathlib v4.36.0 has the pieces (`PiLp.proj`, `ContinuousLinearMap.single`, `PiLp.continuousLinearEquiv`) but no block operator on `PiLp`.'''
 lean = "CftAnyons.blockOp"
-lean_status = "todo"
+lean_status = "project"
 uses = ["norm", "inner"]
 lean_form = '''def blockOp (a b : ι) (T : F a →L[ℂ] F b) : PiLp 2 F →L[ℂ] PiLp 2 F :=
   (PiLp.continuousLinearEquiv 2 ℂ F).symm.toContinuousLinearMap ∘L
@@ -56,7 +56,7 @@ id = "block-diagonal"
 term = "block-diagonal operator"
 statement = '''In the setting of \dref{block-operator}, for operators $T_i$ on $F_i$ the block-diagonal operator is $x\mapsto(T_ix_i)_i$ on $F=\bigoplus_iF_i$. In Lean it is `ContinuousLinearMap.piMap` conjugated by `PiLp.continuousLinearEquiv`; Mathlib v4.36.0 has `piMap` on the plain product only, and `LinearIsometryEquiv.piLpCongrRight` only for unitaries.'''
 lean = "CftAnyons.blockDiag"
-lean_status = "todo"
+lean_status = "project"
 uses = ["block-operator"]
 lean_form = '''def blockDiag (T : ∀ i, F i →L[ℂ] F i) : PiLp 2 F →L[ℂ] PiLp 2 F :=
   (PiLp.continuousLinearEquiv 2 ℂ F).symm.toContinuousLinearMap ∘L

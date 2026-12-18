@@ -127,7 +127,7 @@ id = "clock-path-step"
 term = "kind of a one-mark clock word"
 statement = '''The four kinds of legal clock words with one mark (\dref{clock-word}): the idle word, the sweep with its head at offset $y+1$ for $0\le y<n-1$, the finished word, and the branch with its head at offset $k+1$ for $0\le k<n-1$.'''
 lean = "CftAnyons.ClockStep"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-word"]
 lean_form = '''inductive ClockStep (n : ℕ)
   | idle
@@ -140,7 +140,7 @@ id = "clock-path-word"
 term = "one-mark clock word"
 statement = '''For a candidate $q$, a site $j\in\upto{n}$ and a kind $s$ of \dref{clock-path-step}, the word whose letter at the site $t$ depends on the offset $r=t-j$ modulo $n$: idle $B^0_qR^{n-1}$; sweep $A_qL_q^{y}H_qR^{n-2-y}$; finished $B^1_qL_q^{n-1}$; branch $P_qD_{q,1}\cdots D_{q,k}G_{q,k+1}R^{n-2-k}$, each read from the offset $0$. These are the words of \mref{clock-words.classify} with the mark moved from $0$ to $j$. In Lean it replaces the private `family` of `ClockWords.lean`, which becomes this public declaration.'''
 lean = "CftAnyons.clockPathWord"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-path-step", "clock-letter", "fin"]
 lean_form = '''def clockPathWord (q : Q) (j : Fin n) (s : ClockStep n) (t : Fin n) : ClockLetter Q n :=
   let r : ℕ := ((t - j : Fin n) : ℕ)
@@ -158,7 +158,7 @@ id = "pair-replacement"
 term = "pair replacement in a clock word"
 statement = '''For a word $w$, a site $j$ and a pair of letters $(a,b)$, the word that agrees with $w$ except for the letter $a$ at $j$ and $b$ at the cyclically next site $j+1$ (with $n-1+1=0$).'''
 lean = "CftAnyons.replacePair"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-letter", "fin"]
 lean_form = '''def replacePair (w : Fin n → ClockLetter Q n) (j : Fin n) (p : ClockLetter Q n × ClockLetter Q n) :
     Fin n → ClockLetter Q n :=
@@ -169,7 +169,7 @@ id = "mark-count"
 term = "mark count of a clock word"
 statement = '''The number $M(w)$ of sites at which the word $w$ carries a mark (\dref{clock-mark}). The marks are $B^0_q,A_q,B^1_q$ and $P_q$.'''
 lean = "CftAnyons.markCount"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-mark", "card"]
 lean_form = '''def markCount (w : Fin n → ClockLetter Q n) : ℕ := Nat.card {j // (w j).IsMark}'''
 
@@ -178,7 +178,7 @@ id = "violation-count"
 term = "violation count of a clock word"
 statement = '''The number of sites $j$ for which the cyclically adjacent pair $w_jw_{j+1}$ is not allowed (\dref{clock-adjacency}). A word is legal exactly when it is $0$.'''
 lean = "CftAnyons.violationCount"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-adjacency", "card"]
 lean_form = '''def violationCount (w : Fin n → ClockLetter Q n) : ℕ :=
   Nat.card {j // ¬ (w j).Adj (w (finRotate n j))}'''
@@ -188,7 +188,7 @@ id = "clock-move-edge"
 term = "clock move edge"
 statement = '''A triple $(w,j,(a,b))$ of a word, a site and a pair of letters such that the pair $w_jw_{j+1}$ is the source and $(a,b)$ the target of a clock move (\dref{clock-move}). Each of the five transitions of \dref{clock-word} is listed once in `ClockLetter.Move`, from source to target, so every (word, site, transition) gives exactly one edge and the clock selector has one row per transition, not two.'''
 lean = "CftAnyons.MoveEdge"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move", "clock-letter"]
 lean_form = '''abbrev MoveEdge (Q : Type*) (n : ℕ) :=
   {e : (Fin n → ClockLetter Q n) × Fin n × (ClockLetter Q n × ClockLetter Q n) //
@@ -199,7 +199,7 @@ id = "clock-move-edge-source"
 term = "source word of a clock move edge"
 statement = '''The word $w$ of the edge $(w,j,(a,b))$ of \dref{clock-move-edge}.'''
 lean = "CftAnyons.MoveEdge.src"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-edge"]
 lean_form = '''def src (e : MoveEdge Q n) : Fin n → ClockLetter Q n := e.1.1'''
 
@@ -208,7 +208,7 @@ id = "clock-move-edge-target"
 term = "target word of a clock move edge"
 statement = '''The word of \dref{pair-replacement} of $w$ at $j$ by $(a,b)$, for the edge $(w,j,(a,b))$ of \dref{clock-move-edge}.'''
 lean = "CftAnyons.MoveEdge.tgt"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-edge", "pair-replacement"]
 lean_form = '''def tgt (e : MoveEdge Q n) : Fin n → ClockLetter Q n := replacePair e.1.1 e.1.2.1 e.1.2.2'''
 
@@ -217,7 +217,7 @@ id = "clock-move-edge-weight"
 term = "weight of a clock move edge"
 statement = '''For $\delta\in\RR$, the weight of an edge of \dref{clock-move-edge} is $\delta$ when its source pair starts with $B^0_q$, that is for the moves $B^0_qR\to A_qH_q$ and $B^0_qR\to P_qG_{q,1}$, and $1$ otherwise.'''
 lean = "CftAnyons.MoveEdge.weight"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-edge"]
 lean_form = '''def weight (δ : ℝ) (e : MoveEdge Q n) : ℝ := match e.1.1 e.1.2.1 with | .B0 _ => δ | _ => 1'''
 
@@ -226,7 +226,7 @@ id = "hop-edge"
 term = "hop edge"
 statement = '''A triple $(w,j,q)$ of a word, a site and a candidate with $w_j=B^0_q$ and $w_{j+1}=R$. The hop moves the idle mark one site forward, from $B^0_qR$ to $RB^0_q$. Only idle marks hop.'''
 lean = "CftAnyons.HopEdge"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-letter"]
 lean_form = '''abbrev HopEdge (Q : Type*) (n : ℕ) :=
   {e : (Fin n → ClockLetter Q n) × Fin n × Q // e.1 e.2.1 = .B0 e.2.2 ∧ e.1 (finRotate n e.2.1) = .R}'''
@@ -236,7 +236,7 @@ id = "hop-edge-source"
 term = "source word of a hop edge"
 statement = '''The word $w$ of the hop edge $(w,j,q)$ of \dref{hop-edge}.'''
 lean = "CftAnyons.HopEdge.src"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hop-edge"]
 lean_form = '''def src (e : HopEdge Q n) : Fin n → ClockLetter Q n := e.1.1'''
 
@@ -245,7 +245,7 @@ id = "hop-edge-target"
 term = "target word of a hop edge"
 statement = '''The word of \dref{pair-replacement} of $w$ at $j$ by $(R,B^0_q)$, for the hop edge $(w,j,q)$ of \dref{hop-edge}.'''
 lean = "CftAnyons.HopEdge.tgt"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hop-edge", "pair-replacement"]
 lean_form = '''def tgt (e : HopEdge Q n) : Fin n → ClockLetter Q n := replacePair e.1.1 e.1.2.1 (.R, .B0 e.1.2.2)'''
 
@@ -254,7 +254,7 @@ id = "move-row"
 term = "row of a clock move edge"
 statement = '''Let $\bigoplus_wF_w$ be a sum over clock words (\dref{word-space}), $M_e$ a finite-dimensional complex inner product space for every edge $e$ of \dref{clock-move-edge}, and $\alpha_e\colon F_{\mathrm{src}\,e}\to M_e$, $\beta_e\colon F_{\mathrm{tgt}\,e}\to M_e$ linear maps. With $\lambda_e$ the weight of \dref{clock-move-edge-weight}, the row of $e$ is $x\mapsto\beta_ex_{\mathrm{tgt}\,e}-\lambda_e\alpha_ex_{\mathrm{src}\,e}$. L7 and L14 are the case $M_e=F_{\mathrm{tgt}\,e}$, $\beta_e=\one$, the row $(-D,\one)$ of L7 §2 with $D=\alpha_e$. The restricted head of L15 §2 is the case $M_e=F_{\mathrm{src}\,e}$, $\alpha_e=\one$, $\beta_e=J_k$.'''
 lean = "CftAnyons.moveRow"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-space", "clock-move-edge-source", "clock-move-edge-target", "clock-move-edge-weight"]
 lean_form = '''def moveRow (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e) (e : MoveEdge Q n) :
     PiLp 2 F →L[ℂ] M e :=
@@ -267,7 +267,7 @@ statement = '''In the setting of \dref{move-row}, the clock selector is the oper
 $$\ip{x}{Cx}=\sum_w v(w)\norm{x_w}^2+\sum_e\norm{\beta_ex_{\mathrm{tgt}\,e}-\lambda_e\alpha_ex_{\mathrm{src}\,e}}^2,$$
 $v(w)$ the violation count (\dref{violation-count}): one unit per violated cyclic pair and one square per (word, site, transition). It is $C_n$ of L10 §1 and the selector $C$ of L14 §2.'''
 lean = "CftAnyons.clockSelector"
-lean_status = "todo"
+lean_status = "project"
 uses = ["move-row", "violation-count", "block-diagonal", "adjoint"]
 lean_form = '''def clockSelector (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e) :
     PiLp 2 F →L[ℂ] PiLp 2 F :=
@@ -279,7 +279,7 @@ id = "mark-hopping"
 term = "mark hopping operator"
 statement = '''On a sum over clock words (\dref{word-space}), for phases $p_q\in\CC$ and linear maps $h_e\colon F_{\mathrm{src}\,e}\to F_{\mathrm{tgt}\,e}$ for the hop edges $e=(w,j,q)$ of \dref{hop-edge}, the operator $G=2M-\sum_e(p_qX_e+\conj{p_q}\adj{X_e})-n^{-2}(M-1)$ of L10 §2 (1), with $M$ the mark count (\dref{mark-count}) acting diagonally and $X_e$ the block operator (\dref{block-operator}) of $h_e$. On words without a mark it is $n^{-2}$.'''
 lean = "CftAnyons.markHopping"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hop-edge-source", "hop-edge-target", "mark-count", "block-operator", "block-diagonal", "adjoint"]
 lean_form = '''def markHopping (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) :
     PiLp 2 F →L[ℂ] PiLp 2 F :=
@@ -292,7 +292,7 @@ id = "clock-path-chart"
 term = "path chart of a candidate"
 statement = '''Categorical input K2 of the selector, as a structure. Fix the data of \dref{clock-selector}, a candidate $q$, finite-dimensional complex inner product spaces $F^0,M^0,G^0$ and a spin space $S$, isometries $i^0\colon F^0\to M^0$ and $j^0\colon G^0\to M^0$, a branch length $m\in\{0,n-1\}$ and an antitone family $Y_0\supseteq\dots\supseteq Y_{m-1}$ of subspaces of $S$. A path chart consists of unitaries from the spaces of the one-mark words of $q$ at every site $j$ (\dref{clock-path-word}): idle onto $F^0\otimes S$, sweeps onto $M^0\otimes S$, finished onto $G^0\otimes S$, branch $k<m$ onto $F^0\otimes Y_k$ (\dref{tensor-product-space}); the branch words have zero space when $m=0$. Under these unitaries every row along the path is an edge of the clock form (\dref{clock-form}) of $(i^0\otimes\one,j^0\otimes\one,\delta)$ with branch $F^0\otimes Y_k$: $\norm{\text{row}}=\norm{u_1-\delta(i^0\otimes\one)f}$, $\norm{u_{y+1}-u_y}$, $\norm{u_{n-1}-(j^0\otimes\one)g}$, $\norm{w_1-\delta f}$, $\norm{w_{k+1}-w_k}$, and the rows into branch words vanish when $m=0$. L10 is the case $m=0$, L14 the case $m=n-1$ with $Y_k=S$, L15 the case $m=n-1$ with $Y_k$ the sparse prefix spaces (\dref{sparse-prefix-space}).'''
 lean = "CftAnyons.ClockPathChart"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-selector", "clock-path-word", "clock-form", "tensor-product-space", "isometry", "unitary"]
 lean_form = '''structure ClockPathChart (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e) (q : Q)
     (F₀ M₀ G₀ S : Type*) [NormedAddCommGroup F₀] [InnerProductSpace ℂ F₀]
@@ -340,7 +340,7 @@ id = "clock-kernel-vector"
 term = "clock kernel vector"
 statement = '''For a path chart (\dref{clock-path-chart}) with unitaries $\phi$, a pair $(f_0,g_0)\in F^0\times G^0$ with $j^0g_0=i^0f_0$, a site $j$ and $v\in\bigcap_kY_k$, the vector of $\bigoplus_wF_w$ with the components $Z^{-1/2}\phi^{-1}(f_0\otimes v)$ at the idle word at $j$, $Z^{-1/2}\delta\,\phi^{-1}(i^0f_0\otimes v)$ at every sweep word, $Z^{-1/2}\delta\,\phi^{-1}(g_0\otimes v)$ at the finished word, $Z^{-1/2}\delta\,\phi^{-1}(f_0\otimes v)$ at every branch word $k<m$, and $0$ elsewhere, with $Z=1+(n+m)\delta^2$ (\dref{clock-path-word}). For $\norm{f_0}=1$ it has the norm of $v$. It is the clock state $\eta_j\otimes v$ of L10 §1 and L14 §2.'''
 lean = "CftAnyons.ClockPathChart.kernelVec"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-path-chart", "word-space"]
 lean_form = '''def kernelVec (c : ClockPathChart δ α β q F₀ M₀ G₀ S i₀ j₀ m hm Y) (f₀ : F₀) (g₀ : G₀) (j : Fin n)
     (v : ↥(⨅ k, Y k)) : PiLp 2 F :=
@@ -357,7 +357,7 @@ id = "coherent-idle-embedding"
 term = "coherent idle embedding"
 statement = '''For a path chart (\dref{clock-path-chart}) with unitaries $\phi$, $f_0\in F^0$ and $p\in\CC$, the map from $\bigcap_kY_k$ to $\bigoplus_wF_w$ that sends $v$ to the vector with the component $n^{-1/2}p^j\phi^{-1}(f_0\otimes v)$ at the idle word at $j$, for every $j\in\upto{n}$, and $0$ elsewhere. It is $D_{z,n}\colon v\mapsto d\otimes v$ of L10 §3 and (3).'''
 lean = "CftAnyons.ClockPathChart.idleEmbedding"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-path-chart", "word-space"]
 lean_form = '''def idleEmbedding [FiniteDimensional ℂ F₀] [FiniteDimensional ℂ S]
     (c : ClockPathChart δ α β q F₀ M₀ G₀ S i₀ j₀ m hm Y) (f₀ : F₀) (p : ℂ) :
