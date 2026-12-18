@@ -235,15 +235,8 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       (fun {a b} hab ↦ hq_inj (threshold_rotate_inj hqhat_apply (hq_bounds a).1 (hq_bounds a).2
         (hq_bounds b).1 (hq_bounds b).2 hab)) hcross
   set x : ℝ → ℝ := fun j ↦ if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) with hxdef
-  have hx_apply : ∀ j, x j = if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) :=
-    fun j ↦ rfl
+  have hx_apply : ∀ j, x j = if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) := fun j ↦ rfl
   have hJmem : ∀ {j : ℝ}, j ∈ Jset ↔ j ∈ A ∧ |j| < d.width := Finset.mem_filter
-  have hqk : ∀ {y : ℝ} (hy : y ∈ W),
-      q ((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩) = y :=
-    fun hy ↦ Finset.gridLabel_orderIsoOfFin_symm_apply hWcard hy
-  have hxmem : ∀ j ∈ Jset, x j ∈ W :=
-    fun j hj ↦ sign_shift_mem_image_gridLabel hα01 (by linarith) hx_apply
-      (hAgrid j (hJmem.mp hj).1) (hJmem.mp hj).2
   have hper : ∀ y : ℝ, planeWaveVec (2 * d.shift) (y + 2 * (d.shift : ℝ)) =
       planeWaveVec (2 * d.shift) y := by
     intro y
@@ -254,15 +247,6 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hwave_qhat : ∀ k, planeWaveVec (2 * d.shift) (q k) =
       planeWaveVec (2 * d.shift) (qhat (q k)) :=
     fun k ↦ (apply_threshold_rotate_of_add_two_mul hqhat_apply hper (q k)).symm
-  have hqhat_x : ∀ j ∈ Jset, qhat (x j) = j + (d.shift : ℝ) :=
-    fun j hj ↦ threshold_rotate_sign_shift (by linarith) hqhat_apply hx_apply (hJmem.mp hj).2
-  have hWbounds : ∀ {y : ℝ}, y ∈ W → -(d.shift : ℝ) < y ∧ y ≤ (d.shift : ℝ) :=
-    fun hy ↦ ⟨(memW.mp hy).2.1, (memW.mp hy).2.2⟩
-  have hμc : ∀ i : Fin A.card, μ (Fin.castAdd (2 * d.shift) i) =
-      f (A.orderEmbOfFin rfl i) := fun i ↦ by rw [hμdef, Fin.append_left]
-  have hμd : ∀ k : Fin (2 * d.shift), μ (Fin.natAdd A.card k) = qhat (q k) :=
-    fun k ↦ by rw [hμdef, Fin.append_right]
-  have hŶeq : ∀ i, Ŷ i = planeWaveVec (4 * d.b) (μ i) := fun i ↦ rfl
   have habsA : ∀ j ∈ A, |j| ≤ 2 * (d.a : ℝ) - d.width :=
     fun j hjA ↦ abs_le_of_mem_excited hα01 (by linarith)
       (fun j hj ↦ (hbound j (Finset.mem_union_right _ hj)).2) (hA.symm ▸ hjA)
@@ -302,18 +286,23 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hpairs : exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Z =
       (∏ j ∈ Jset, Complex.exp (↑(d.detailPhase j) * Complex.I)) •
         exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Ŷ := by
-    refine exteriorPower.ιMulti_eq_prod_smul_of_routed (U₁ := planeWaveVec (4 * d.a))
+    refine exteriorPower.ιMulti_eq_prod_smul_of_routed (μ := μ) (U₁ := planeWaveVec (4 * d.a))
       (U₃ := planeWaveVec (2 * d.shift)) (U₂ := planeWaveVec (4 * d.b)) (C := d.coarse)
       (D₀ := d.detail 0) (L := d.map α) (θ := d.angle)
       (T := fun j ↦ d.map α (d.coarse (planeWaveVec (4 * d.a) j)))
       (T₃ := fun j ↦ d.map α (d.detail 0 (planeWaveVec (2 * d.shift) j)))
       (φ := fun j ↦ Complex.exp (↑(d.detailPhase j) * Complex.I)) d.one_le_shift hWcard hJmem
-      hf_apply hqhat_apply hx_apply (by linarith) hqhat_x hWbounds hqk hq_inj
-      (fun k ↦ Finset.mem_image_of_mem q (Finset.mem_univ k)) hxmem hμc hμd
-      (fun j ↦ rfl) (fun j ↦ rfl) hŶeq habsA hroute hsub hdet hblocks hwavex
+      hf_apply hqhat_apply hx_apply (by linarith)
+      (fun j hj ↦ threshold_rotate_sign_shift (by linarith) hqhat_apply hx_apply (hJmem.mp hj).2)
+      (fun hy ↦ (memW.mp hy).2)
+      (fun hy ↦ Finset.gridLabel_orderIsoOfFin_symm_apply hWcard hy) hq_inj
+      (fun k ↦ Finset.mem_image_of_mem q (Finset.mem_univ k))
+      (fun j hj ↦ sign_shift_mem_image_gridLabel hα01 (by linarith) hx_apply
+        (hAgrid j (hJmem.mp hj).1) (hJmem.mp hj).2)
+      (fun i ↦ by rw [hμdef, Fin.append_left]) (fun k ↦ by rw [hμdef, Fin.append_right])
+      (fun j ↦ rfl) (fun j ↦ rfl) (fun i ↦ rfl) habsA hroute hsub hdet hblocks hwavex
   obtain ⟨σ, hσemb, hσlt⟩ := Equiv.Perm.exists_perm_orderEmbOfFin_eq hcardA' μ hμmem hμinj
-  have hŶ : Ŷ = Y ∘ σ :=
-    funext fun i ↦ congrArg (planeWaveVec (4 * d.b)) (hσemb i).symm
+  have hŶ : Ŷ = Y ∘ σ := funext fun i ↦ congrArg (planeWaveVec (4 * d.b)) (hσemb i).symm
   have hUm : (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card =
       (Jset.filter (fun j ↦ 0 < j)).card :=
     card_filter_gridLabel_sub_lt hα01 hw0 (by linarith) (by linarith)
@@ -405,7 +394,6 @@ theorem extMap_sea (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) :
     (u' := fun k : Fin (2 * d.a) ↦
       d.coarse (planeWaveVec (4 * d.a) (α - (d.a : ℝ) + (k : ℕ))))
     hScard (fun i ↦ rfl) hdeg hdeg'] at key
-  rw [sea_four_mul d.b α]
-  exact key
+  rwa [sea_four_mul d.b α]
 
 end CftAnyons.RatioBank
