@@ -338,4 +338,11 @@ theorem neg_one_pow_add_mul_mul_sub (p m n : ℕ) (hle : m ≤ 2 * n) :
       Even.add_odd (Even.mul_left ⟨n, by ring⟩ _) (hm.mul hodd)
     rw [hN.neg_one_pow, hm.neg_one_pow]
 
+/-- The parity of `p * (2n) + m * (2n - m)`, for `m ≤ 2n`, is the parity of `m`, as signs. -/
+theorem neg_one_pow_add_mul_mul_sub_units (p m n : ℕ) (hle : m ≤ 2 * n) :
+    (-1 : ℤˣ) ^ (p * (2 * n) + m * (2 * n - m)) = (-1 : ℤˣ) ^ m := by
+  refine Units.ext ?_
+  simp only [Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one]
+  exact neg_one_pow_add_mul_mul_sub p m n hle
+
 end Int

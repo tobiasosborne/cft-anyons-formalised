@@ -238,6 +238,15 @@ theorem ιMulti_comp_perm_eq_neg_one_pow_smul (Y : Fin p → E) (σ : Equiv.Perm
   simp only [Units.smul_def, Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one,
     ← Int.cast_smul_eq_zsmul R, Int.cast_pow, Int.cast_neg, Int.cast_one]
 
+/-- An identity between exterior products transports along an equality of degrees,
+reindexing both families by the corresponding cast of indices. -/
+theorem map_ιMulti_eq_of_degree_eq {p N : ℕ} (h : N = p) {F : Type*} [AddCommGroup F]
+    [Module R F] (L : E →ₗ[R] F) (v : Fin p → E) (w : Fin p → F) (c : R)
+    (hmain : map p L (ιMulti R p v) = c • ιMulti R p w) :
+    map N L (ιMulti R N (v ∘ Fin.cast h)) = c • ιMulti R N (w ∘ Fin.cast h) := by
+  subst h
+  exact hmain
+
 end exteriorPower
 
 namespace OrthonormalBasis

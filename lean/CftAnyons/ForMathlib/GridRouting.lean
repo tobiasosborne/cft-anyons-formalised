@@ -347,3 +347,45 @@ theorem card_routed_excited {a b n : ℕ} {α : ℝ} (hα : 0 < α ∧ α ≤ 1)
     rwa [hFAcard] at hle
   rw [hcardA', hcardA]
   omega
+
+/-- A value that is routed to `vec (j + s)` for `w ≤ j ≤ 2a - w` and to `vec (j - s)` for
+`-2a + w ≤ j ≤ -w` equals `vec (f j)` for the threshold shift `f` at every label with
+`w ≤ |j| ≤ 2a - w`. -/
+theorem eq_threshold_shift_of_routed {V : Type*} {vec : ℝ → V} {y : V} {f : ℝ → ℝ}
+    {w s a j : ℝ} (hw : 0 < w) (hf : ∀ j, f j = if j < w then j - s else j + s)
+    (hpos : w ≤ j → j ≤ 2 * a - w → y = vec (j + s))
+    (hneg : -2 * a + w ≤ j → j ≤ -w → y = vec (j - s))
+    (hjw : w ≤ |j|) (hjb : |j| ≤ 2 * a - w) : y = vec (f j) := by
+  by_cases hj0 : j ≤ 0
+  · have h1 : -2 * a + w ≤ j := by
+      have hle : -j ≤ 2 * a - w := le_trans (neg_le_abs j) hjb
+      linarith
+    have h2 : j ≤ -w := by
+      have hge : w ≤ -j := by rwa [abs_of_nonpos hj0] at hjw
+      linarith
+    rw [hneg h1 h2, hf, ite_eq_left (by linarith)]
+  · have hposj : 0 < j := not_le.mp hj0
+    have h1 : w ≤ j := by rwa [abs_of_pos hposj] at hjw
+    have h2 : j ≤ 2 * a - w := by rwa [abs_of_pos hposj] at hjb
+    rw [hpos h1 h2, hf, ite_eq_right (not_lt.mpr h1)]
+
+/-- A function of period `2s` takes the same value at a label and at its threshold
+rotation. -/
+theorem apply_threshold_rotate_of_add_two_mul {V : Type*} {F : ℝ → V} {s w : ℝ}
+    {ρ : ℝ → ℝ} (hρ : ∀ x, ρ x = if x < -s + w then x + 2 * s else x)
+    (hF : ∀ x, F (x + 2 * s) = F x) (x : ℝ) : F (ρ x) = F x := by
+  rw [hρ]
+  split_ifs
+  · exact hF x
+  · rfl
+
+/-- A function of period `2s` takes the same value at the sign shift of a label and at
+the label shifted up by `s`. -/
+theorem apply_sign_shift_of_add_two_mul {V : Type*} {F : ℝ → V} {s : ℝ} {x : ℝ → ℝ}
+    (hx : ∀ j, x j = if 0 < j then j - s else j + s) (hF : ∀ y, F (y + 2 * s) = F y)
+    (j : ℝ) : F (x j) = F (j + s) := by
+  rw [hx]
+  split_ifs
+  · have e : j + s = (j - s) + 2 * s := by ring
+    rw [e, hF]
+  · rfl
