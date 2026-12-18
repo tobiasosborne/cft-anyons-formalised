@@ -23,6 +23,7 @@ import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
+import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
@@ -34,6 +35,7 @@ import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LineKernel
+import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MomentumProjection
@@ -80,6 +82,7 @@ import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
+import CftAnyons.ForMathlib.FourierInterval
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
@@ -93,6 +96,8 @@ import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.LoewnerForm
+import CftAnyons.ForMathlib.LpIndicatorProjection
+import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorExponential
