@@ -2,6 +2,7 @@
 import CftAnyons.Defs.AnnulusOperator
 import CftAnyons.Defs.ArcOperator
 import CftAnyons.Defs.Bandwidth
+import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
@@ -175,6 +176,7 @@ import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
 import CftAnyons.Results.Modes.BandTransfer
 import CftAnyons.Results.Modes.BandedFactorisation
+import CftAnyons.Results.Modes.BankLayout
 import CftAnyons.Results.Modes.FockDGamma
 import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.PlaneWaves
