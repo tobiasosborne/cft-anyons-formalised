@@ -5,6 +5,7 @@ import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.ClockForm
 import CftAnyons.Defs.ClockWord
+import CftAnyons.Defs.CoherentOffset
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.Dagger.Basic
@@ -28,6 +29,7 @@ import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
+import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
@@ -48,6 +50,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
@@ -68,6 +71,7 @@ import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.GreedyColoring
 import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorExponential
@@ -84,7 +88,9 @@ import CftAnyons.Results.Carrier.HardcoreRingBound
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
+import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
+import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
