@@ -69,6 +69,7 @@ import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
 import CftAnyons.ForMathlib.GridInterval
+import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.GreedyColoring
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
