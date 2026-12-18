@@ -40,8 +40,8 @@ theorem sign_eq_neg_one_pow_inversions {p : ℕ} {α : Type*} [LinearOrder α] (
   change (if σ a < σ b then (1 : ℤˣ) else -1) = if μ b < μ a then -1 else 1
   by_cases hμ : μ b < μ a
   · have hσ : ¬ σ a < σ b := by rw [h a b]; exact hμ.not_gt
-    rw [if_neg hσ, if_pos hμ]
+    rw [ite_eq_right hσ, ite_eq_left hμ]
   · have hσ : σ a < σ b := (h a b).mpr (lt_of_le_of_ne (le_of_not_gt hμ) hne)
-    rw [if_pos hσ, if_neg hμ]
+    rw [ite_eq_left hσ, ite_eq_right hμ]
 
 end Equiv.Perm
