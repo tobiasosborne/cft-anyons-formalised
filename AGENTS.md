@@ -39,7 +39,8 @@ a Lean branch only with `scripts/merge-lean.sh BRANCH`.
 2. **One definition.** A term is defined once, in `db/definitions/`, and cited as `\dref{id}`.
    In Lean each entry is one declaration under `lean/CftAnyons/Defs/` or one Mathlib declaration.
    A public `def`, `structure`, `class`, `abbrev`, `inductive` or `notation` that the database does
-   not name is an error.
+   not name is an error. The exception is a general notion in `lean/CftAnyons/ForMathlib/` that no output
+   and no database entry names. The statement check reads through it wherever a definition unfolds to it.
 3. **Ground truth.** An external result enters only through `db/truths/`, cited as `\tref{id}`.
    It is `blessed` only when somebody read the statement in the source and recorded the locator and
    the hypotheses. Nothing is quoted from memory. A `candidate` may not be used in an accepted
