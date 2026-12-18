@@ -44,4 +44,210 @@ theorem sign_eq_neg_one_pow_inversions {p : ℕ} {α : Type*} [LinearOrder α] (
   · have hσ : σ a < σ b := (h a b).mpr (lt_of_le_of_ne (le_of_not_gt hμ) hne)
     rw [ite_eq_left hσ, ite_eq_right hμ]
 
+/-- A strictly monotone family of labels has no inversions. -/
+theorem card_inversions_eq_zero_of_strictMono {p : ℕ} {α : Type*} [LinearOrder α]
+    {μ : Fin p → α} (hμ : StrictMono μ) :
+    ((Finset.univ.sigma fun b : Fin p ↦ Finset.Iio b).filter
+      fun ab ↦ μ ab.1 < μ ab.2).card = 0 := by
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  rintro ⟨b, a⟩ hmem
+  have hab : a < b := Finset.mem_Iio.mp (Finset.mem_sigma.mp hmem).2
+  exact (hμ hab).not_gt
+
+/-- An injective family of labels with values in a finset is the increasing enumeration of
+that finset composed with a permutation, and the permutation orders the indices as the
+labels do. -/
+theorem exists_perm_orderEmbOfFin_eq {α : Type*} [LinearOrder α] {s : Finset α}
+    (μ : Fin s.card → α) (hmem : ∀ i, μ i ∈ s) (hinj : Function.Injective μ) :
+    ∃ σ : Equiv.Perm (Fin s.card), (∀ i, s.orderEmbOfFin rfl (σ i) = μ i) ∧
+      ∀ i j, σ i < σ j ↔ μ i < μ j := by
+  have hbij : Function.Bijective (fun i ↦ (s.orderIsoOfFin rfl).symm ⟨μ i, hmem i⟩) := by
+    refine Function.Injective.bijective_of_finite fun a b hab ↦ hinj ?_
+    have h := congrArg (s.orderIsoOfFin rfl) hab
+    simp only [OrderIso.apply_symm_apply] at h
+    exact congrArg Subtype.val h
+  refine ⟨Equiv.ofBijective _ hbij, fun i ↦ ?_, fun i j ↦ ?_⟩
+  · rw [Equiv.ofBijective_apply, ← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+  · rw [← (s.orderEmbOfFin rfl).lt_iff_lt, Equiv.ofBijective_apply, Equiv.ofBijective_apply,
+      ← Finset.coe_orderIsoOfFin_apply, ← Finset.coe_orderIsoOfFin_apply,
+      OrderIso.apply_symm_apply, OrderIso.apply_symm_apply]
+
+/-- The inversions of an appended pair of label families are the inversions of each family
+together with the cross inversions, the pairs of a label of the first family exceeding a
+label of the second. -/
+theorem card_inversions_append {m q : ℕ} {α : Type*} [LinearOrder α]
+    (μ₁ : Fin m → α) (μ₂ : Fin q → α) :
+    ((Finset.univ.sigma fun b : Fin (m + q) ↦ Finset.Iio b).filter
+        fun ab ↦ Fin.append μ₁ μ₂ ab.1 < Fin.append μ₁ μ₂ ab.2).card =
+      ((Finset.univ.sigma fun b : Fin m ↦ Finset.Iio b).filter
+          fun ab ↦ μ₁ ab.1 < μ₁ ab.2).card +
+        ((Finset.univ ×ˢ Finset.univ).filter
+          fun ij : Fin m × Fin q ↦ μ₂ ij.2 < μ₁ ij.1).card +
+        ((Finset.univ.sigma fun b : Fin q ↦ Finset.Iio b).filter
+          fun ab ↦ μ₂ ab.1 < μ₂ ab.2).card := by
+  classical
+  set S := (Finset.univ.sigma fun b : Fin (m + q) ↦ Finset.Iio b).filter
+    fun ab ↦ Fin.append μ₁ μ₂ ab.1 < Fin.append μ₁ μ₂ ab.2 with hS
+  have hSiff : ∀ ab : Σ _ : Fin (m + q), Fin (m + q), ab ∈ S ↔
+      ab.2 < ab.1 ∧ Fin.append μ₁ μ₂ ab.1 < Fin.append μ₁ μ₂ ab.2 := by
+    intro ab
+    rw [hS]
+    simp [Finset.mem_filter, Finset.mem_sigma, Finset.mem_Iio]
+  have app₁ : ∀ {x : Fin (m + q)} (hx : (x : ℕ) < m),
+      Fin.append μ₁ μ₂ x = μ₁ (x.castLT hx) := by
+    intro x hx
+    conv_lhs => rw [← Fin.castAdd_castLT q x hx, Fin.append_left]
+  have app₂ : ∀ {x : Fin (m + q)} (hx : m ≤ (x : ℕ)),
+      Fin.append μ₁ μ₂ x = μ₂ ⟨(x : ℕ) - m, by omega⟩ := by
+    intro x hx
+    have hx2 := x.isLt
+    have hcast : x = Fin.natAdd m ⟨(x : ℕ) - m, by omega⟩ := by
+      apply Fin.ext
+      simp only [Fin.val_natAdd]
+      omega
+    conv_lhs => rw [hcast, Fin.append_right]
+  have hcc : (S.filter (fun ab ↦ (ab.1 : ℕ) < m)).card =
+      ((Finset.univ.sigma fun b : Fin m ↦ Finset.Iio b).filter
+        fun ab ↦ μ₁ ab.1 < μ₁ ab.2).card := by
+    refine Finset.card_bij (fun ab hab ↦ ⟨ab.1.castLT (by
+      exact (Finset.mem_filter.mp hab).2), ab.2.castLT (by
+      exact (Fin.lt_def.mp ((hSiff ab).mp (Finset.mem_filter.mp hab).1).1).trans
+        (Finset.mem_filter.mp hab).2)⟩) ?_ ?_ ?_
+    · intro ab hab
+      have hp1 : (ab.1 : ℕ) < m := (Finset.mem_filter.mp hab).2
+      have hS1 := (hSiff ab).mp (Finset.mem_filter.mp hab).1
+      have hp2 : (ab.2 : ℕ) < m := (Fin.lt_def.mp hS1.1).trans hp1
+      rw [Finset.mem_filter, Finset.mem_sigma]
+      refine ⟨⟨Finset.mem_univ _, ?_⟩, ?_⟩
+      · rw [Finset.mem_Iio]
+        exact hS1.1
+      · change μ₁ (ab.1.castLT hp1) < μ₁ (ab.2.castLT hp2)
+        rw [← app₁ hp1, ← app₁ hp2]
+        exact hS1.2
+    · rintro ⟨b₁, a₁⟩ _hab₁ ⟨b₂, a₂⟩ _hab₂ h
+      have hb : b₁ = b₂ := by
+        refine Fin.ext ?_
+        have h1 := congrArg Fin.val (congrArg Sigma.fst h)
+        exact h1
+      have ha : a₁ = a₂ := by
+        refine Fin.ext ?_
+        have h2 := congrArg Fin.val (congrArg Sigma.snd h)
+        exact h2
+      cases hb
+      cases ha
+      rfl
+    · rintro ⟨b, a⟩ hab
+      obtain ⟨hmem, hineq⟩ := Finset.mem_filter.mp hab
+      have hlt' : a < b := Finset.mem_Iio.mp (Finset.mem_sigma.mp hmem).2
+      exact ⟨⟨Fin.castAdd q b, Fin.castAdd q a⟩, Finset.mem_filter.mpr
+        ⟨(hSiff _).mpr ⟨by rw [Fin.lt_def]; simpa using Fin.lt_def.mp hlt', by
+          rw [Fin.append_left, Fin.append_left]; exact hineq⟩, by simp⟩, by
+          simp [Fin.castLT_castAdd]⟩
+  have hcd : ((S.filter (fun ab ↦ ¬ (ab.1 : ℕ) < m)).filter (fun ab ↦ (ab.2 : ℕ) < m)).card =
+      ((Finset.univ ×ˢ Finset.univ).filter fun ij : Fin m × Fin q ↦ μ₂ ij.2 < μ₁ ij.1).card := by
+    refine Finset.card_bij (fun ab hab ↦ (ab.2.castLT (by
+      exact (Finset.mem_filter.mp hab).2), ⟨(ab.1 : ℕ) - m, by
+      have h1 := (Finset.mem_filter.mp (Finset.mem_filter.mp hab).1).2
+      have h2 := ab.1.isLt
+      omega⟩)) ?_ ?_ ?_
+    · intro ab hab
+      have hp1 : m ≤ (ab.1 : ℕ) :=
+        le_of_not_gt (Finset.mem_filter.mp (Finset.mem_filter.mp hab).1).2
+      have hp2 : (ab.2 : ℕ) < m := (Finset.mem_filter.mp hab).2
+      have hS1 := (hSiff ab).mp (Finset.mem_filter.mp (Finset.mem_filter.mp hab).1).1
+      rw [Finset.mem_filter, Finset.mem_product]
+      refine ⟨⟨Finset.mem_univ _, Finset.mem_univ _⟩, ?_⟩
+      change μ₂ ⟨(ab.1 : ℕ) - m, by have h2 := ab.1.isLt; omega⟩ < μ₁ (ab.2.castLT hp2)
+      rw [← app₂ hp1, ← app₁ hp2]
+      exact hS1.2
+    · rintro ⟨b₁, a₁⟩ hab₁ ⟨b₂, a₂⟩ hab₂ h
+      have hp₁ : m ≤ (b₁ : ℕ) :=
+        le_of_not_gt (Finset.mem_filter.mp (Finset.mem_filter.mp hab₁).1).2
+      have hp₂ : m ≤ (b₂ : ℕ) :=
+        le_of_not_gt (Finset.mem_filter.mp (Finset.mem_filter.mp hab₂).1).2
+      have hb : b₁ = b₂ := by
+        refine Fin.ext ?_
+        have h1 := congrArg Fin.val (congrArg Prod.snd h)
+        change (b₁ : ℕ) - m = (b₂ : ℕ) - m at h1
+        omega
+      have ha : a₁ = a₂ := by
+        refine Fin.ext ?_
+        have h2 := congrArg Fin.val (congrArg Prod.fst h)
+        exact h2
+      cases hb
+      cases ha
+      rfl
+    · rintro ⟨i, j⟩ hab
+      obtain ⟨-, hineq⟩ := Finset.mem_filter.mp hab
+      exact ⟨⟨Fin.natAdd m j, Fin.castAdd q i⟩, Finset.mem_filter.mpr
+        ⟨Finset.mem_filter.mpr ⟨(hSiff _).mpr ⟨by
+          rw [Fin.lt_def]
+          simp only [Fin.val_natAdd, Fin.val_castAdd]
+          omega, by rw [Fin.append_right, Fin.append_left]; exact hineq⟩, by simp⟩, by simp⟩, by
+          refine Prod.ext (Fin.castLT_castAdd q i) (Fin.ext ?_)
+          simp⟩
+  have hdd : ((S.filter (fun ab ↦ ¬ (ab.1 : ℕ) < m)).filter
+        (fun ab ↦ ¬ (ab.2 : ℕ) < m)).card =
+      ((Finset.univ.sigma fun b : Fin q ↦ Finset.Iio b).filter
+        fun ab ↦ μ₂ ab.1 < μ₂ ab.2).card := by
+    refine Finset.card_bij (fun ab hab ↦ ⟨⟨(ab.1 : ℕ) - m, by
+      have h1 := (Finset.mem_filter.mp (Finset.mem_filter.mp hab).1).2
+      have h2 := ab.1.isLt
+      omega⟩, ⟨(ab.2 : ℕ) - m, by
+      have h1 := (Finset.mem_filter.mp hab).2
+      have h2 := ab.2.isLt
+      omega⟩⟩) ?_ ?_ ?_
+    · intro ab hab
+      have hp1 : m ≤ (ab.1 : ℕ) :=
+        le_of_not_gt (Finset.mem_filter.mp (Finset.mem_filter.mp hab).1).2
+      have hp2 : m ≤ (ab.2 : ℕ) := le_of_not_gt (Finset.mem_filter.mp hab).2
+      have hS1 := (hSiff ab).mp (Finset.mem_filter.mp (Finset.mem_filter.mp hab).1).1
+      rw [Finset.mem_filter, Finset.mem_sigma]
+      refine ⟨⟨Finset.mem_univ _, ?_⟩, ?_⟩
+      · rw [Finset.mem_Iio, Fin.lt_def]
+        have hlt := Fin.lt_def.mp hS1.1
+        change (ab.2 : ℕ) - m < (ab.1 : ℕ) - m
+        omega
+      · change μ₂ ⟨(ab.1 : ℕ) - m, by have h2 := ab.1.isLt; omega⟩ <
+          μ₂ ⟨(ab.2 : ℕ) - m, by have h2 := ab.2.isLt; omega⟩
+        rw [← app₂ hp1, ← app₂ hp2]
+        exact hS1.2
+    · rintro ⟨b₁, a₁⟩ hab₁ ⟨b₂, a₂⟩ hab₂ h
+      have hp₁ : m ≤ (b₁ : ℕ) :=
+        le_of_not_gt (Finset.mem_filter.mp (Finset.mem_filter.mp hab₁).1).2
+      have hp₂ : m ≤ (b₂ : ℕ) :=
+        le_of_not_gt (Finset.mem_filter.mp (Finset.mem_filter.mp hab₂).1).2
+      have hpa₁ : m ≤ (a₁ : ℕ) := le_of_not_gt (Finset.mem_filter.mp hab₁).2
+      have hpa₂ : m ≤ (a₂ : ℕ) := le_of_not_gt (Finset.mem_filter.mp hab₂).2
+      have hb : b₁ = b₂ := by
+        refine Fin.ext ?_
+        have h1 := congrArg Fin.val (congrArg Sigma.fst h)
+        change (b₁ : ℕ) - m = (b₂ : ℕ) - m at h1
+        omega
+      have ha : a₁ = a₂ := by
+        refine Fin.ext ?_
+        have h2 := congrArg Fin.val (congrArg Sigma.snd h)
+        change (a₁ : ℕ) - m = (a₂ : ℕ) - m at h2
+        omega
+      cases hb
+      cases ha
+      rfl
+    · rintro ⟨b, a⟩ hab
+      obtain ⟨hmem, hineq⟩ := Finset.mem_filter.mp hab
+      have hlt' : a < b := Finset.mem_Iio.mp (Finset.mem_sigma.mp hmem).2
+      exact ⟨⟨Fin.natAdd m b, Fin.natAdd m a⟩, Finset.mem_filter.mpr
+        ⟨Finset.mem_filter.mpr ⟨(hSiff _).mpr ⟨by
+          rw [Fin.lt_def]
+          simp only [Fin.val_natAdd]
+          omega, by rw [Fin.append_right, Fin.append_right]; exact hineq⟩, by simp⟩, by simp⟩, by
+          refine Sigma.ext (Fin.ext ?_) (heq_of_eq (Fin.ext ?_)) <;> simp⟩
+  have hsplit₁ : (S.filter (fun ab ↦ (ab.1 : ℕ) < m)).card +
+      (S.filter (fun ab ↦ ¬ (ab.1 : ℕ) < m)).card = S.card :=
+    Finset.card_filter_add_card_filter_not _
+  have hsplit₂ : ((S.filter (fun ab ↦ ¬ (ab.1 : ℕ) < m)).filter (fun ab ↦ (ab.2 : ℕ) < m)).card +
+      ((S.filter (fun ab ↦ ¬ (ab.1 : ℕ) < m)).filter (fun ab ↦ ¬ (ab.2 : ℕ) < m)).card =
+      (S.filter (fun ab ↦ ¬ (ab.1 : ℕ) < m)).card :=
+    Finset.card_filter_add_card_filter_not _
+  rw [← hsplit₁, ← hsplit₂, hcc, hcd, hdd, add_assoc]
+
 end Equiv.Perm
