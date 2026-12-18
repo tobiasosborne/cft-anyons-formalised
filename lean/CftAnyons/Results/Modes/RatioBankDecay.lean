@@ -5,15 +5,10 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.Defs.GevreyFourierBound
-public import CftAnyons.Results.Modes.BankLayout
+public import CftAnyons.ForMathlib.RpowSubadditive
+public import CftAnyons.Results.Modes.RatioBankDecay.Fourier
+public import CftAnyons.Results.Modes.RatioBankDecay.Slots
 public import CftAnyons.Results.Modes.RatioBankKernel
-public import CftAnyons.Results.Modes.RatioBankLine
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Comp
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Complex.RealDeriv
-public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 
 /-! # Stretched exponential decay of the line kernel
 
@@ -31,342 +26,350 @@ namespace CftAnyons.RatioBank
 
 variable (d : RatioBank)
 
-/-- The sine profile of a transition, as a complex-valued function.
-`db: transition-profiles` -/
-private noncomputable def sinProf (G : ℝ → ℝ) (x : ℝ) : ℂ :=
-  (Real.sin (π / 2 * G x) : ℂ)
+private theorem integrable_mul_phase {f : ℝ → ℂ} (hf : Integrable f volume)
+    {g : ℝ → ℝ} (hg : Continuous g) :
+    Integrable (fun j ↦ f j * Complex.exp ((g j : ℂ) * Complex.I)) volume :=
+  hf.mul_bdd
+    (by fun_prop : Continuous (fun j ↦ Complex.exp ((g j : ℂ) * Complex.I))).aestronglyMeasurable
+    (ae_of_all _ fun j ↦ (Complex.norm_exp_ofReal_mul_I (g j)).le)
 
-/-- The cosine profile of a transition, as a complex-valued function.
-`db: transition-profiles` -/
-private noncomputable def cosProf (G : ℝ → ℝ) (x : ℝ) : ℂ :=
-  (Real.cos (π / 2 * G x) : ℂ)
-
-/-- The upper detail profile of a transition at sign `σ`.
-`db: transition-profiles` -/
-private noncomputable def expProf (G : ℝ → ℝ) (σ : ℝ) (x : ℝ) : ℂ :=
-  Complex.exp (π * σ * G x * Complex.I) * Real.cos (π / 2 * G x)
-
-/-- The lower detail profile of a transition at sign `σ`.
-`db: transition-profiles` -/
-private noncomputable def expProf2 (G : ℝ → ℝ) (σ : ℝ) (x : ℝ) : ℂ :=
-  -Complex.exp (π * σ * G x * Complex.I) * Real.sin (π / 2 * G x)
-
-/-- The bank sign `s_D = (-1) ^ (D + 1)`. `db: ratio-bank-data` -/
-private noncomputable def bankSign (d : RatioBank) : ℝ := (-1) ^ (d.shift + 1)
-
-private theorem bankSign_mem (d : RatioBank) : d.bankSign ∈ ({1, -1} : Set ℝ) := by
-  unfold bankSign
-  rcases Nat.even_or_odd (d.shift + 1) with h | h
-  · left
-    exact Even.neg_one_pow (α := ℝ) h
-  · right
-    exact Odd.neg_one_pow (α := ℝ) h
-
-private theorem contDiff_sinProf {G : ℝ → ℝ} (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (sinProf G) := by
-  have hreal : ContDiff ℝ ∞ (fun x ↦ Real.sin (π / 2 * G x)) :=
-    Real.contDiff_sin.comp (contDiff_const.mul hG)
-  unfold sinProf
-  simpa only [Complex.ofRealCLM_apply, Function.comp_def] using
-    Complex.ofRealCLM.contDiff.comp hreal
-
-private theorem contDiff_cosProf {G : ℝ → ℝ} (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (cosProf G) := by
-  have hreal : ContDiff ℝ ∞ (fun x ↦ Real.cos (π / 2 * G x)) :=
-    Real.contDiff_cos.comp (contDiff_const.mul hG)
-  unfold cosProf
-  simpa only [Complex.ofRealCLM_apply, Function.comp_def] using
-    Complex.ofRealCLM.contDiff.comp hreal
-
-private theorem contDiff_exp_arg {G : ℝ → ℝ} {σ : ℝ} (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (fun x ↦ π * σ * G x * Complex.I) := by
-  have hreal : ContDiff ℝ ∞ (fun x ↦ ((π * σ * G x : ℝ) : ℂ)) :=
-    Complex.ofRealCLM.contDiff.comp
-      ((contDiff_const.mul contDiff_const).mul hG)
-  have heq : (fun x ↦ (π : ℂ) * σ * G x * Complex.I) =
-      (fun x ↦ ((π * σ * G x : ℝ) : ℂ) * Complex.I) := by
-    funext x
-    push_cast
-    ring
-  rw [heq]
-  exact hreal.mul contDiff_const
-
-private theorem contDiff_expProf {G : ℝ → ℝ} {σ : ℝ} (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (expProf G σ) :=
-  (Complex.contDiff_exp.comp (contDiff_exp_arg hG)).mul (contDiff_cosProf hG)
-
-private theorem contDiff_expProf2 {G : ℝ → ℝ} {σ : ℝ} (hG : ContDiff ℝ ∞ G) :
-    ContDiff ℝ ∞ (expProf2 G σ) :=
-  ((Complex.contDiff_exp.comp (contDiff_exp_arg hG)).neg).mul (contDiff_sinProf hG)
-
-private theorem sinProf_of_le {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    {x : ℝ} (hx : x ≤ -1) : sinProf G x = 0 := by
-  simp [sinProf, hG.eq_zero hx]
-
-private theorem sinProf_of_ge {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    {x : ℝ} (hx : 1 ≤ x) : sinProf G x = 1 := by
-  simp [sinProf, hG.eq_one hx]
-
-private theorem cosProf_of_le {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    {x : ℝ} (hx : x ≤ -1) : cosProf G x = 1 := by
-  simp [cosProf, hG.eq_zero hx]
-
-private theorem cosProf_of_ge {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    {x : ℝ} (hx : 1 ≤ x) : cosProf G x = 0 := by
-  simp [cosProf, hG.eq_one hx]
-
-private theorem expProf_of_le {G : ℝ → ℝ} (hG : IsSymmetricTransition G) (σ : ℝ)
-    {x : ℝ} (hx : x ≤ -1) : expProf G σ x = 1 := by
-  simp [expProf, hG.eq_zero hx]
-
-private theorem expProf2_of_ge {G : ℝ → ℝ} (hG : IsSymmetricTransition G) {σ : ℝ}
-    (hσ : σ = 1 ∨ σ = -1) {x : ℝ} (hx : 1 ≤ x) : expProf2 G σ x = 1 := by
-  have hexp : Complex.exp (π * σ * (1 : ℝ) * Complex.I) = -1 := by
-    have e1 : (π * σ * (1 : ℝ) * Complex.I) = ((π * σ : ℝ) : ℂ) * Complex.I := by
-      push_cast
-      ring
-    rw [e1, Complex.exp_ofReal_mul_I]
-    rcases hσ with h | h <;> simp [h]
-  unfold expProf2
-  rw [hG.eq_one hx, hexp]
-  simp
-
-private theorem deriv_eq_zero_of_forall_lt {f : ℝ → ℂ} {c : ℂ}
-    (h : ∀ y : ℝ, y < -1 → f y = c) {x : ℝ} (hx : x < -1) : deriv f x = 0 := by
-  have hev : f =ᶠ[𝓝 x] (fun _ ↦ c) :=
-    eventuallyEq_of_mem (Iio_mem_nhds hx) (fun y hy ↦ h y hy)
-  rw [hev.deriv_eq, deriv_const]
-
-private theorem deriv_eq_zero_of_forall_gt {f : ℝ → ℂ} {c : ℂ}
-    (h : ∀ y : ℝ, 1 < y → f y = c) {x : ℝ} (hx : 1 < x) : deriv f x = 0 := by
-  have hev : f =ᶠ[𝓝 x] (fun _ ↦ c) :=
-    eventuallyEq_of_mem (Ioi_mem_nhds hx) (fun y hy ↦ h y hy)
-  rw [hev.deriv_eq, deriv_const]
-
-private theorem deriv_sinProf_of_gt {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    {x : ℝ} (hx : 1 < x) : deriv (sinProf G) x = 0 :=
-  deriv_eq_zero_of_forall_gt (fun _y hy ↦ sinProf_of_ge hG hy.le) hx
-
-private theorem deriv_cosProf_of_lt {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    {x : ℝ} (hx : x < -1) : deriv (cosProf G) x = 0 :=
-  deriv_eq_zero_of_forall_lt (fun _y hy ↦ cosProf_of_le hG hy.le) hx
-
-private theorem deriv_expProf_of_lt {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    (σ : ℝ) {x : ℝ} (hx : x < -1) : deriv (expProf G σ) x = 0 :=
-  deriv_eq_zero_of_forall_lt (fun _y hy ↦ expProf_of_le hG σ hy.le) hx
-
-private theorem deriv_expProf2_of_gt {G : ℝ → ℝ} (hG : IsSymmetricTransition G)
-    (σ : ℝ) {x : ℝ} (hx : 1 < x) : deriv (expProf2 G σ) x = 0 := by
-  apply deriv_eq_zero_of_forall_gt (c :=
-    -Complex.exp (π * σ * (1 : ℝ) * Complex.I) * Real.sin (π / 2 * (1 : ℝ))) _ hx
-  intro y hy
-  simp [expProf2, hG.eq_one hy.le]
-
-private theorem deriv_affine_comp {f : ℝ → ℂ} (hf : Differentiable ℝ f)
-    (a h x : ℝ) :
-    deriv (fun y ↦ f ((y - a) / h)) x = (h : ℂ)⁻¹ * deriv f ((x - a) / h) := by
-  have hinner : DifferentiableAt ℝ (fun y : ℝ ↦ (y - a) / h) x := by fun_prop
-  have e := deriv.scomp x (hf ((x - a) / h)) hinner
-  simp only [Function.comp_def] at e
-  rw [e]
-  have h1 : deriv (fun y : ℝ ↦ (y - a) / h) x = h⁻¹ := by simp [deriv_div_const]
-  rw [h1]
-  simp [mul_comm]
-
-/-- Derivative of a two-factor window whose transition intervals are disjoint:
-each undifferentiated factor is `1` wherever the paired derivative can be
-nonzero. This is the common argument of steps `⟨1⟩5`–`⟨1⟩7` of the Lamport
-proof of `ratio-bank-decay`. -/
-private theorem deriv_window_prod {P Q : ℝ → ℂ} (hP : Differentiable ℝ P)
-    (hQ : Differentiable ℝ Q) {h A B : ℝ} (hh : 0 < h) (hsep : 2 * h < B - A)
-    (hQ1 : ∀ x : ℝ, x ≤ -1 → Q x = 1) (hP' : ∀ x : ℝ, 1 < x → deriv P x = 0)
-    (hP1 : ∀ x : ℝ, 1 ≤ x → P x = 1) (hQ' : ∀ x : ℝ, x < -1 → deriv Q x = 0)
-    (x : ℝ) :
-    deriv (fun y ↦ P ((y - A) / h) * Q ((y - B) / h)) x =
-      (h : ℂ)⁻¹ * deriv P ((x - A) / h) + (h : ℂ)⁻¹ * deriv Q ((x - B) / h) := by
-  have hdP : DifferentiableAt ℝ (fun y ↦ P ((y - A) / h)) x :=
-    (hP _).comp x (by fun_prop)
-  have hdQ : DifferentiableAt ℝ (fun y ↦ Q ((y - B) / h)) x :=
-    (hQ _).comp x (by fun_prop)
-  have hmul := (hdP.hasDerivAt.mul hdQ.hasDerivAt).deriv
-  change deriv ((fun y ↦ P ((y - A) / h)) * (fun y ↦ Q ((y - B) / h))) x = _
-  rw [hmul, deriv_affine_comp hP A h x, deriv_affine_comp hQ B h x]
-  have ht1 : (h : ℂ)⁻¹ * deriv P ((x - A) / h) * Q ((x - B) / h) =
-      (h : ℂ)⁻¹ * deriv P ((x - A) / h) := by
-    by_cases hq : (x - B) / h ≤ -1
-    · rw [hQ1 _ hq, mul_one]
-    · have hxB : -h < x - B := by
-        have := (lt_div_iff₀ hh).mp (lt_of_not_ge hq)
-        linarith
-      have hxA : 1 < (x - A) / h := by
-        rw [lt_div_iff₀ hh]
-        linarith
-      rw [hP' _ hxA]
-      simp
-  have ht2 : P ((x - A) / h) * ((h : ℂ)⁻¹ * deriv Q ((x - B) / h)) =
-      (h : ℂ)⁻¹ * deriv Q ((x - B) / h) := by
-    by_cases hp : 1 ≤ (x - A) / h
-    · rw [hP1 _ hp, one_mul]
-    · have hxA : x - A < h := by
-        have := (div_lt_iff₀ hh).mp (lt_of_not_ge hp)
-        linarith
-      have hxB : (x - B) / h < -1 := by
-        rw [div_lt_iff₀ hh]
-        linarith
-      rw [hQ' _ hxB]
-      simp
-  rw [ht1, ht2]
-
-private theorem differentiable_of_contDiff {f : ℝ → ℂ} (h : ContDiff ℝ ∞ f) :
-    Differentiable ℝ f :=
-  h.differentiable (by norm_num)
-
-private theorem deriv_sinProf_mem (G : ℝ → ℝ) (σ : ℝ) :
-    deriv (sinProf G) ∈ transitionProfiles G σ := by
-  left
-  rfl
-
-private theorem deriv_cosProf_mem (G : ℝ → ℝ) (σ : ℝ) :
-    deriv (cosProf G) ∈ transitionProfiles G σ := by
-  right
-  left
-  rfl
-
-private theorem deriv_expProf_mem (G : ℝ → ℝ) (σ : ℝ) :
-    deriv (expProf G σ) ∈ transitionProfiles G σ := by
-  right
-  right
-  left
-  rfl
-
-private theorem deriv_expProf2_mem (G : ℝ → ℝ) (σ : ℝ) :
-    deriv (expProf2 G σ) ∈ transitionProfiles G σ := by
-  right
-  right
-  right
-  rfl
-
-private theorem windowPlus_eq_profiles :
-    (fun j ↦ (d.windowPlus j : ℂ)) =
-      fun j ↦ sinProf d.G (j / d.width) * cosProf d.G ((j - 2 * (d.a : ℝ)) / d.width) := by
-  funext j
-  simp only [windowPlus, sinProf, cosProf, angle, Complex.ofReal_mul]
-
-private theorem windowMinus_eq_profiles :
-    (fun j ↦ (d.windowMinus j : ℂ)) =
-      fun j ↦ sinProf d.G ((j + 2 * (d.a : ℝ)) / d.width) *
-        cosProf d.G (j / d.width) := by
-  funext j
-  simp only [windowMinus, windowPlus, sinProf, cosProf, angle, Complex.ofReal_mul]
-  congr 2
-  ring_nf
-
-private theorem windowDetail_eq_profiles :
-    d.windowDetail =
-      fun q ↦ expProf2 d.G d.bankSign ((q + (d.shift : ℝ)) / d.width) *
-        expProf d.G d.bankSign ((q - (d.shift : ℝ)) / d.width) := by
-  funext q
-  simp only [windowDetail, expProf2, expProf, bankSign, detailPhase, angle]
-  congr 1 <;> congr 1 <;> push_cast <;> ring
-
-private theorem deriv_windowPlus (hG : ContDiff ℝ ∞ d.G) (j : ℝ) :
-    deriv (fun j ↦ (d.windowPlus j : ℂ)) j =
-      (d.width : ℂ)⁻¹ * deriv (sinProf d.G) (j / d.width) +
-        (d.width : ℂ)⁻¹ * deriv (cosProf d.G) ((j - 2 * (d.a : ℝ)) / d.width) := by
-  have hwa : d.width < (d.a : ℝ) := by
-    have ha : (0 : ℝ) < d.a := by exact_mod_cast NeZero.pos d.a
-    linarith [d.width_lt_a]
-  have h := deriv_window_prod (differentiable_of_contDiff (contDiff_sinProf hG))
-    (differentiable_of_contDiff (contDiff_cosProf hG)) d.width_pos
-    (A := 0) (B := 2 * (d.a : ℝ)) (by linarith)
-    (fun x hx ↦ cosProf_of_le d.isSymmetricTransition hx)
-    (fun x hx ↦ deriv_sinProf_of_gt d.isSymmetricTransition hx)
-    (fun x hx ↦ sinProf_of_ge d.isSymmetricTransition hx)
-    (fun x hx ↦ deriv_cosProf_of_lt d.isSymmetricTransition hx) j
-  rw [d.windowPlus_eq_profiles]
-  simpa only [sub_zero] using h
-
-private theorem deriv_windowMinus (hG : ContDiff ℝ ∞ d.G) (j : ℝ) :
-    deriv (fun j ↦ (d.windowMinus j : ℂ)) j =
-      (d.width : ℂ)⁻¹ * deriv (sinProf d.G) ((j + 2 * (d.a : ℝ)) / d.width) +
-        (d.width : ℂ)⁻¹ * deriv (cosProf d.G) (j / d.width) := by
-  have hwa : d.width < (d.a : ℝ) := by
-    have ha : (0 : ℝ) < d.a := by exact_mod_cast NeZero.pos d.a
-    linarith [d.width_lt_a]
-  have h := deriv_window_prod (differentiable_of_contDiff (contDiff_sinProf hG))
-    (differentiable_of_contDiff (contDiff_cosProf hG)) d.width_pos
-    (A := -(2 * (d.a : ℝ))) (B := 0) (by linarith)
-    (fun x hx ↦ cosProf_of_le d.isSymmetricTransition hx)
-    (fun x hx ↦ deriv_sinProf_of_gt d.isSymmetricTransition hx)
-    (fun x hx ↦ sinProf_of_ge d.isSymmetricTransition hx)
-    (fun x hx ↦ deriv_cosProf_of_lt d.isSymmetricTransition hx) j
-  rw [d.windowMinus_eq_profiles]
-  have e1 : ∀ y : ℝ, (y - -(2 * (d.a : ℝ))) / d.width = (y + 2 * (d.a : ℝ)) / d.width := by
-    intro y
-    ring_nf
-  simp only [e1, sub_zero] at h
-  exact h
-
-private theorem deriv_windowDetail (hG : ContDiff ℝ ∞ d.G) (q : ℝ) :
-    deriv d.windowDetail q =
-      (d.width : ℂ)⁻¹ * deriv (expProf2 d.G d.bankSign) ((q + (d.shift : ℝ)) / d.width) +
-        (d.width : ℂ)⁻¹ * deriv (expProf d.G d.bankSign) ((q - (d.shift : ℝ)) / d.width) := by
-  have hwD : d.width < (d.shift : ℝ) := by
-    have hD : (0 : ℝ) < d.shift := by exact_mod_cast NeZero.pos d.shift
-    linarith [d.width_lt_shift]
-  have hσ : d.bankSign = 1 ∨ d.bankSign = -1 := by
-    have := d.bankSign_mem
-    simpa using this
-  have h := deriv_window_prod
-    (differentiable_of_contDiff (contDiff_expProf2 (σ := d.bankSign) hG))
-    (differentiable_of_contDiff (contDiff_expProf (σ := d.bankSign) hG)) d.width_pos
-    (A := -((d.shift : ℝ))) (B := (d.shift : ℝ)) (by linarith)
-    (fun x hx ↦ expProf_of_le d.isSymmetricTransition d.bankSign hx)
-    (fun x hx ↦ deriv_expProf2_of_gt d.isSymmetricTransition d.bankSign hx)
-    (fun x hx ↦ expProf2_of_ge d.isSymmetricTransition hσ hx)
-    (fun x hx ↦ deriv_expProf_of_lt d.isSymmetricTransition d.bankSign hx) q
-  rw [d.windowDetail_eq_profiles]
-  have e1 : ∀ y : ℝ, (y - -((d.shift : ℝ))) / d.width = (y + (d.shift : ℝ)) / d.width := by
-    intro y
-    ring_nf
-  simp only [e1] at h
-  exact h
-
-/-- The derivative of the positive coarse window is a sum of two rescaled
-profile derivatives at the bank sign. Step `⟨1⟩5` of the Lamport proof of
-`ratio-bank-decay`. `module: ratio-bank-decay.decay` -/
-theorem exists_deriv_windowPlus_profiles (hG : ContDiff ℝ ∞ d.G) :
-    ∃ f₁ ∈ transitionProfiles d.G ((-1 : ℝ) ^ (d.shift + 1)),
-      ∃ f₂ ∈ transitionProfiles d.G ((-1 : ℝ) ^ (d.shift + 1)),
-        ∀ j : ℝ, deriv (fun j ↦ (d.windowPlus j : ℂ)) j =
-          (d.width : ℂ)⁻¹ * f₁ (j / d.width) +
-            (d.width : ℂ)⁻¹ * f₂ ((j - 2 * (d.a : ℝ)) / d.width) :=
-  ⟨deriv (sinProf d.G), deriv_sinProf_mem _ _, deriv (cosProf d.G),
-    deriv_cosProf_mem _ _, fun j ↦ d.deriv_windowPlus hG j⟩
-
-/-- The derivative of the negative coarse window is a sum of two rescaled
-profile derivatives at the bank sign. Step `⟨1⟩6` of the Lamport proof of
-`ratio-bank-decay`. `module: ratio-bank-decay.decay` -/
-theorem exists_deriv_windowMinus_profiles (hG : ContDiff ℝ ∞ d.G) :
-    ∃ f₁ ∈ transitionProfiles d.G ((-1 : ℝ) ^ (d.shift + 1)),
-      ∃ f₂ ∈ transitionProfiles d.G ((-1 : ℝ) ^ (d.shift + 1)),
-        ∀ j : ℝ, deriv (fun j ↦ (d.windowMinus j : ℂ)) j =
-          (d.width : ℂ)⁻¹ * f₁ ((j + 2 * (d.a : ℝ)) / d.width) +
-            (d.width : ℂ)⁻¹ * f₂ (j / d.width) :=
-  ⟨deriv (sinProf d.G), deriv_sinProf_mem _ _, deriv (cosProf d.G),
-    deriv_cosProf_mem _ _, fun j ↦ d.deriv_windowMinus hG j⟩
-
-/-- The derivative of the detail window is a sum of two rescaled profile
-derivatives at the bank sign. Step `⟨1⟩7` of the Lamport proof of
-`ratio-bank-decay`. `module: ratio-bank-decay.decay` -/
-theorem exists_deriv_windowDetail_profiles (hG : ContDiff ℝ ∞ d.G) :
-    ∃ f₁ ∈ transitionProfiles d.G ((-1 : ℝ) ^ (d.shift + 1)),
-      ∃ f₂ ∈ transitionProfiles d.G ((-1 : ℝ) ^ (d.shift + 1)),
-        ∀ q : ℝ, deriv d.windowDetail q =
-          (d.width : ℂ)⁻¹ * f₁ ((q + (d.shift : ℝ)) / d.width) +
-            (d.width : ℂ)⁻¹ * f₂ ((q - (d.shift : ℝ)) / d.width) :=
-  ⟨deriv (expProf2 d.G d.bankSign), deriv_expProf2_mem _ _,
-    deriv (expProf d.G d.bankSign), deriv_expProf_mem _ _,
-    fun q ↦ d.deriv_windowDetail hG q⟩
+/-- The line kernel has stretched exponential decay, uniformly on compact
+ratio ranges. `module: ratio-bank-decay.decay` -/
+theorem lineKernel_decay (s₀ F κ δ Cr : ℝ) (hs : 1 < s₀) (hF : 0 < F) (hκ : 0 < κ)
+    (hδ : 0 < δ) (hCr : 1 + δ ≤ Cr) :
+    ∃ c > 0, ∃ C > 0, ∀ (d : RatioBank) (_hG : GevreyFourierBound d.G s₀ F κ)
+      (_hr : 1 + δ ≤ (d.b : ℝ) / d.a ∧ (d.b : ℝ) / d.a ≤ Cr) (y z : ℤ),
+      ‖lineKernel d y z‖ ≤ C * Real.exp (-c * |(y : ℝ) - z| ^ (1 / s₀)) := by
+  set p : ℝ := 1 / s₀ with hp_def
+  set B : ℝ := (1 + δ) / δ with hB_def
+  set L : ℝ := δ / (16 * Cr * (1 + δ)) with hL_def
+  set K : ℝ := max (max 4 (3 * (Cr - 1))) (6 + 2 * B) with hK_def
+  set c : ℝ := κ * L ^ p with hc_def
+  set A0 : ℝ := max (max (Real.exp c) (2 * F / π * Real.sqrt Cr))
+    (F / π * Real.sqrt (2 * B)) with hA0_def
+  set C : ℝ := A0 * Real.exp (c * K ^ p) with hC_def
+  have hs0 : 0 < s₀ := by linarith
+  have hCrpos : 0 < Cr := by linarith
+  have hp0 : 0 < p := by
+    rw [hp_def]
+    positivity
+  have hp1 : p < 1 := by
+    rw [hp_def, div_lt_one hs0]
+    exact hs
+  have hB : 0 < B := by
+    rw [hB_def]
+    exact div_pos (by linarith) hδ
+  have hL : 0 < L := by
+    rw [hL_def]
+    positivity
+  have hK4 : 4 ≤ K := le_max_of_le_left (le_max_left _ _)
+  have hKCr : 3 * (Cr - 1) ≤ K := le_max_of_le_left (le_max_right _ _)
+  have hKB : 6 + 2 * B ≤ K := le_max_right _ _
+  have hK : 0 < K := by linarith
+  have hc : 0 < c := mul_pos hκ (Real.rpow_pos_of_pos hL p)
+  have hA01 : Real.exp c ≤ A0 := le_max_of_le_left (le_max_left _ _)
+  have hA02 : 2 * F / π * Real.sqrt Cr ≤ A0 := le_max_of_le_left (le_max_right _ _)
+  have hA03 : F / π * Real.sqrt (2 * B) ≤ A0 := le_max_right _ _
+  have hA0pos : 0 < A0 := lt_of_lt_of_le (Real.exp_pos c) hA01
+  have hCpos : 0 < C := by
+    rw [hC_def]
+    positivity
+  refine ⟨c, hc, C, hCpos, ?_⟩
+  intro d hG hr y z
+  have hGmeas : Measurable d.G := hG.1.continuous.measurable
+  have hwidth : L ≤ d.width / (4 * d.b) := d.width_div_four_b_ge hδ hCr hr
+  have hbD : (d.b : ℝ) / d.shift ≤ B := d.b_div_shift_le hδ hr.1
+  have hmain : ∃ Δ : ℝ, ‖lineKernel d y z‖ ≤ A0 * Real.exp (-c * |Δ| ^ p) ∧
+      |(y : ℝ) - (z : ℝ)| ≤ |Δ| + K := by
+    rcases d.exists_slot_site z with ⟨x, hzx⟩ | ⟨δr, u, hzu⟩
+    · set Δ : ℝ := (y : ℝ) - (4 * (d.b : ℝ)) * (x : ℝ) / (4 * (d.a : ℝ)) with hΔ_def
+      refine ⟨Δ, ?_, ?_⟩
+      · by_cases hΔ1 : 1 ≤ |Δ|
+        · have ha0 : (d.a : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne d.a
+          have hb0 : (d.b : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne d.b
+          have hΔpos : (0 : ℝ) < |Δ| := lt_of_lt_of_le (by norm_num) hΔ1
+          have hΔne : Δ ≠ 0 := abs_pos.mp hΔpos
+          set ξ : ℝ := (x : ℝ) / (4 * d.a) - (y : ℝ) / (4 * d.b) with hξ_def
+          have hξeq : ξ = -Δ / (4 * (d.b : ℝ)) := by
+            rw [hξ_def, hΔ_def]
+            field_simp
+            ring
+          have hξne : ξ ≠ 0 := by
+            rw [hξeq]
+            exact div_ne_zero (neg_ne_zero.mpr hΔne) (by positivity)
+          have hξabs : |ξ| = |Δ| / (4 * (d.b : ℝ)) := by
+            rw [hξeq, abs_div, abs_neg]
+            congr 1
+            exact abs_of_pos (by positivity)
+          have hker := d.lineKernel_coarse hGmeas y x
+          have hint1 := integrable_mul_phase
+            (integrable_mul_phase (d.integrable_windowPlus hGmeas)
+              (g := fun j ↦ 2 * π * (j + d.shift) * y / (4 * d.b)) (by fun_prop))
+            (g := fun j ↦ -(2 * π * j * x / (4 * d.a))) (by fun_prop)
+          have hint2 := integrable_mul_phase
+            (integrable_mul_phase (d.integrable_windowMinus hGmeas)
+              (g := fun j ↦ 2 * π * (j - d.shift) * y / (4 * d.b)) (by fun_prop))
+            (g := fun j ↦ -(2 * π * j * x / (4 * d.a))) (by fun_prop)
+          have hplus : (∫ j, (d.windowPlus j : ℂ) *
+                Complex.exp (((2 * π * (j + d.shift) * y / (4 * d.b) : ℝ) : ℂ) * Complex.I) *
+                Complex.exp (((-(2 * π * j * x / (4 * d.a)) : ℝ) : ℂ) * Complex.I)) =
+              Complex.exp (((2 * π * d.shift * y / (4 * d.b) : ℝ) : ℂ) * Complex.I) *
+                𝓕 (fun j ↦ (d.windowPlus j : ℂ)) ξ := by
+            apply Real.integral_mul_exp_mul_exp
+            intro j
+            rw [hξ_def]
+            field_simp
+            ring
+          have hminus : (∫ j, (d.windowMinus j : ℂ) *
+                Complex.exp (((2 * π * (j - d.shift) * y / (4 * d.b) : ℝ) : ℂ) * Complex.I) *
+                Complex.exp (((-(2 * π * j * x / (4 * d.a)) : ℝ) : ℂ) * Complex.I)) =
+              Complex.exp (((-(2 * π * d.shift * y / (4 * d.b)) : ℝ) : ℂ) * Complex.I) *
+                𝓕 (fun j ↦ (d.windowMinus j : ℂ)) ξ := by
+            apply Real.integral_mul_exp_mul_exp
+            intro j
+            rw [hξ_def]
+            field_simp
+            ring
+          have hint_eq : (∫ j, ((d.windowPlus j : ℂ) *
+                  Complex.exp (((2 * π * (j + d.shift) * y / (4 * d.b) : ℝ) : ℂ) * Complex.I) +
+                  (d.windowMinus j : ℂ) *
+                  Complex.exp (((2 * π * (j - d.shift) * y / (4 * d.b) : ℝ) : ℂ) * Complex.I)) *
+                Complex.exp (((-(2 * π * j * x / (4 * d.a)) : ℝ) : ℂ) * Complex.I)) =
+              Complex.exp (((2 * π * d.shift * y / (4 * d.b) : ℝ) : ℂ) * Complex.I) *
+                  𝓕 (fun j ↦ (d.windowPlus j : ℂ)) ξ +
+                Complex.exp (((-(2 * π * d.shift * y / (4 * d.b)) : ℝ) : ℂ) * Complex.I) *
+                  𝓕 (fun j ↦ (d.windowMinus j : ℂ)) ξ := by
+            calc (∫ j, ((d.windowPlus j : ℂ) *
+                    Complex.exp (((2 * π * (j + d.shift) * y / (4 * d.b) : ℝ) : ℂ) *
+                      Complex.I) +
+                    (d.windowMinus j : ℂ) *
+                    Complex.exp (((2 * π * (j - d.shift) * y / (4 * d.b) : ℝ) : ℂ) *
+                      Complex.I)) *
+                  Complex.exp (((-(2 * π * j * x / (4 * d.a)) : ℝ) : ℂ) * Complex.I))
+                = (∫ j, (d.windowPlus j : ℂ) *
+                    Complex.exp (((2 * π * (j + d.shift) * y / (4 * d.b) : ℝ) : ℂ) *
+                      Complex.I) *
+                    Complex.exp (((-(2 * π * j * x / (4 * d.a)) : ℝ) : ℂ) * Complex.I)) +
+                  (∫ j, (d.windowMinus j : ℂ) *
+                    Complex.exp (((2 * π * (j - d.shift) * y / (4 * d.b) : ℝ) : ℂ) *
+                      Complex.I) *
+                    Complex.exp (((-(2 * π * j * x / (4 * d.a)) : ℝ) : ℂ) *
+                      Complex.I)) := by
+                  rw [← integral_add hint1 hint2]
+                  apply integral_congr_ae
+                  filter_upwards with j
+                  ring
+              _ = _ := by rw [hplus, hminus]
+          rw [hzx, hker, hint_eq]
+          have hb1 := d.norm_fourier_windowPlus_le hG hξne
+          have hb2 := d.norm_fourier_windowMinus_le hG hξne
+          have hSnn : 0 ≤ (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ := by
+            positivity
+          have hSpos : 0 < Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))) :=
+            Real.sqrt_pos.mpr (by positivity)
+          have hS : ‖(((Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ : ℝ) : ℂ)‖ =
+              (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ := by
+            rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hSnn]
+          have hpre : (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+              (2 * (F / (π * |ξ|))) ≤ A0 := by
+            have hsqrt := d.four_b_div_sqrt_le hr.2
+            have hinv : (1 : ℝ) / |Δ| ≤ 1 := by
+              rw [div_le_one hΔpos]
+              exact hΔ1
+            calc (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                  (2 * (F / (π * |ξ|)))
+                = (2 * F / π) *
+                    (((4 * (d.b : ℝ)) / Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ)))) *
+                    (1 / |Δ|)) := by
+                  rw [hξabs]
+                  field_simp [Real.pi_ne_zero, hSpos.ne', hb0, hΔpos.ne']
+              _ ≤ (2 * F / π) * Real.sqrt Cr := by
+                  apply mul_le_mul_of_nonneg_left _
+                    (div_nonneg (by linarith) Real.pi_pos.le)
+                  calc ((4 * (d.b : ℝ)) / Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ)))) *
+                        (1 / |Δ|)
+                      ≤ Real.sqrt Cr * 1 :=
+                        mul_le_mul hsqrt hinv (by positivity) (Real.sqrt_nonneg _)
+                    _ = Real.sqrt Cr := by ring
+              _ ≤ A0 := hA02
+          have hexpκ : Real.exp (-κ * (d.width * |ξ|) ^ p) ≤
+              Real.exp (-c * |Δ| ^ p) := by
+            apply Real.exp_neg_mul_rpow_le_of_le hκ.le hL.le hp0.le hc_def
+            have hwid : d.width * |ξ| = (d.width / (4 * (d.b : ℝ))) * |Δ| := by
+              rw [hξabs]
+              ring
+            rw [hwid]
+            exact mul_le_mul_of_nonneg_right hwidth (abs_nonneg _)
+          calc ‖(((Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ : ℝ) : ℂ) *
+                (Complex.exp (((2 * π * d.shift * y / (4 * d.b) : ℝ) : ℂ) * Complex.I) *
+                    𝓕 (fun j ↦ (d.windowPlus j : ℂ)) ξ +
+                  Complex.exp (((-(2 * π * d.shift * y / (4 * d.b)) : ℝ) : ℂ) * Complex.I) *
+                    𝓕 (fun j ↦ (d.windowMinus j : ℂ)) ξ)‖
+              ≤ (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                  (‖𝓕 (fun j ↦ (d.windowPlus j : ℂ)) ξ‖ +
+                    ‖𝓕 (fun j ↦ (d.windowMinus j : ℂ)) ξ‖) := by
+                rw [norm_mul, hS]
+                apply mul_le_mul_of_nonneg_left _ hSnn
+                exact (norm_add_le _ _).trans_eq (by
+                  simp only [norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul])
+            _ ≤ (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                  (2 * (F / (π * |ξ|) * Real.exp (-κ * (d.width * |ξ|) ^ p))) := by
+                apply mul_le_mul_of_nonneg_left _ hSnn
+                have h := add_le_add hb1 hb2
+                simpa [two_mul, hp_def] using h
+            _ ≤ A0 * Real.exp (-c * |Δ| ^ p) := by
+                have heq : (Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                    (2 * (F / (π * |ξ|) * Real.exp (-κ * (d.width * |ξ|) ^ p))) =
+                    ((Real.sqrt ((4 * (d.a : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                      (2 * (F / (π * |ξ|)))) * Real.exp (-κ * (d.width * |ξ|) ^ p) := by
+                  ring
+                rw [heq]
+                exact mul_le_mul hpre hexpκ (Real.exp_nonneg _) hA0pos.le
+        · exact (d.norm_lineKernel_le_one hGmeas y z).trans
+            (Real.one_le_mul_exp_neg_mul_rpow_of_abs_le_one hc hA01 hp0.le (lt_of_not_ge hΔ1).le)
+      · obtain ⟨he1, he2⟩ := d.coarseSite_sub_bounds hr.2 x
+        have hzℝ : (z : ℝ) = (bankCoarseSite d.a d.b x : ℝ) := by rw [hzx]
+        have heabs : |(bankCoarseSite d.a d.b x : ℝ) -
+            (4 * (d.b : ℝ)) * (x : ℝ) / (4 * (d.a : ℝ))| ≤ K :=
+          abs_le.mpr ⟨by linarith [he1, hKCr], by linarith [he2, hK4]⟩
+        calc |(y : ℝ) - (z : ℝ)|
+            = |Δ - ((bankCoarseSite d.a d.b x : ℝ) -
+                (4 * (d.b : ℝ)) * (x : ℝ) / (4 * (d.a : ℝ)))| := by
+              rw [hzℝ, hΔ_def]
+              congr 1
+              ring
+          _ ≤ |Δ| + |(bankCoarseSite d.a d.b x : ℝ) -
+                (4 * (d.b : ℝ)) * (x : ℝ) / (4 * (d.a : ℝ))| := abs_sub _ _
+          _ ≤ |Δ| + K := by linarith [heabs]
+    · set Δ : ℝ := (y : ℝ) - (4 * (d.b : ℝ)) * (u : ℝ) / (2 * (d.shift : ℝ)) with hΔ_def
+      refine ⟨Δ, ?_, ?_⟩
+      · by_cases hΔ1 : 1 ≤ |Δ|
+        · have hb0 : (d.b : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne d.b
+          have hΔpos : (0 : ℝ) < |Δ| := lt_of_lt_of_le (by norm_num) hΔ1
+          have hΔne : Δ ≠ 0 := abs_pos.mp hΔpos
+          set ξ : ℝ := (u : ℝ) / (2 * d.shift) - (y : ℝ) / (4 * d.b) with hξ_def
+          have hξeq : ξ = -Δ / (4 * (d.b : ℝ)) := by
+            rw [hξ_def, hΔ_def]
+            field_simp
+            ring
+          have hξne : ξ ≠ 0 := by
+            rw [hξeq]
+            exact div_ne_zero (neg_ne_zero.mpr hΔne) (by positivity)
+          have hξabs : |ξ| = |Δ| / (4 * (d.b : ℝ)) := by
+            rw [hξeq, abs_div, abs_neg]
+            congr 1
+            exact abs_of_pos (by positivity)
+          have hker := d.lineKernel_detail hGmeas δr y u
+          have hdetail_eq : (∫ q, d.windowDetail q *
+                Complex.exp (((2 * π * q * ((y : ℝ) / (4 * d.b) -
+                  (u : ℝ) / (2 * d.shift)) : ℝ) : ℂ) * Complex.I)) =
+              𝓕 d.windowDetail ξ := by
+            rw [Real.fourier_real_eq_integral_exp_smul]
+            apply integral_congr_ae
+            filter_upwards with q
+            have hre : (2 * π * q * ((y : ℝ) / (4 * d.b) -
+                (u : ℝ) / (2 * d.shift)) : ℝ) = -2 * π * q * ξ := by
+              rw [hξ_def]
+              ring
+            rw [smul_eq_mul, mul_comm (d.windowDetail q), hre]
+          rw [hzu, hker, hdetail_eq]
+          have hb := d.norm_fourier_windowDetail_le hG hξne
+          have hSnn : 0 ≤ (Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ := by
+            positivity
+          have hD0 : (0 : ℝ) < d.shift := by exact_mod_cast NeZero.pos d.shift
+          have hSpos : 0 < Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))) :=
+            Real.sqrt_pos.mpr (by positivity)
+          have hpref : ‖((-1 : ℂ) ^ ((δr : ℕ) * y : ℤ) /
+                (↑√((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))) : ℂ))‖ =
+              (Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ := by
+            rw [norm_div, norm_zpow]
+            have h1 : ‖(-1 : ℂ)‖ = 1 := by simp
+            have h2 : ‖(↑√((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))) : ℂ)‖ =
+                Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))) := by
+              rw [Complex.norm_real, Real.norm_eq_abs,
+                abs_of_nonneg (Real.sqrt_nonneg _)]
+            rw [h1, h2]
+            simp [one_div]
+          have hpre : (Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+              (F / (π * |ξ|)) ≤ A0 := by
+            have hsqrt := d.four_b_div_sqrt_detail_le hbD
+            have hinv : (1 : ℝ) / |Δ| ≤ 1 := by
+              rw [div_le_one hΔpos]
+              exact hΔ1
+            calc (Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                  (F / (π * |ξ|))
+                = (F / π) *
+                    (((4 * (d.b : ℝ)) /
+                      Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ)))) *
+                    (1 / |Δ|)) := by
+                  rw [hξabs]
+                  field_simp [Real.pi_ne_zero, hSpos.ne', hb0, hΔpos.ne']
+              _ ≤ (F / π) * Real.sqrt (2 * B) := by
+                  apply mul_le_mul_of_nonneg_left _
+                    (div_nonneg hF.le Real.pi_pos.le)
+                  calc ((4 * (d.b : ℝ)) /
+                        Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ)))) *
+                        (1 / |Δ|)
+                      ≤ Real.sqrt (2 * B) * 1 :=
+                        mul_le_mul hsqrt hinv (by positivity) (Real.sqrt_nonneg _)
+                    _ = Real.sqrt (2 * B) := by ring
+              _ ≤ A0 := hA03
+          have hexpκ : Real.exp (-κ * (d.width * |ξ|) ^ p) ≤
+              Real.exp (-c * |Δ| ^ p) := by
+            apply Real.exp_neg_mul_rpow_le_of_le hκ.le hL.le hp0.le hc_def
+            have hwid : d.width * |ξ| = (d.width / (4 * (d.b : ℝ))) * |Δ| := by
+              rw [hξabs]
+              ring
+            rw [hwid]
+            exact mul_le_mul_of_nonneg_right hwidth (abs_nonneg _)
+          calc ‖((-1 : ℂ) ^ ((δr : ℕ) * y : ℤ) /
+                  (↑√((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))) : ℂ)) *
+                𝓕 d.windowDetail ξ‖
+              ≤ (Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                  (F / (π * |ξ|) * Real.exp (-κ * (d.width * |ξ|) ^ p)) := by
+                rw [norm_mul, hpref]
+                apply mul_le_mul_of_nonneg_left _ hSnn
+                simpa [hp_def] using hb
+            _ ≤ A0 * Real.exp (-c * |Δ| ^ p) := by
+                have heq : (Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                    (F / (π * |ξ|) * Real.exp (-κ * (d.width * |ξ|) ^ p)) =
+                    ((Real.sqrt ((2 * (d.shift : ℝ)) * (4 * (d.b : ℝ))))⁻¹ *
+                      (F / (π * |ξ|))) * Real.exp (-κ * (d.width * |ξ|) ^ p) := by
+                  ring
+                rw [heq]
+                exact mul_le_mul hpre hexpκ (Real.exp_nonneg _) hA0pos.le
+        · exact (d.norm_lineKernel_le_one hGmeas y z).trans
+            (Real.one_le_mul_exp_neg_mul_rpow_of_abs_le_one hc hA01 hp0.le (lt_of_not_ge hΔ1).le)
+      · have he := d.detailSite_sub_abs_le hδ hr.1 δr u
+        have hBe : (2 : ℝ) * (1 + δ) / δ = 2 * B := by
+          rw [hB_def]
+          ring
+        have hzℝ : (z : ℝ) = (bankDetailSite d.a d.b δr u : ℝ) := by rw [hzu]
+        calc |(y : ℝ) - (z : ℝ)|
+            = |Δ - ((bankDetailSite d.a d.b δr u : ℝ) -
+                (4 * (d.b : ℝ)) * (u : ℝ) / (2 * (d.shift : ℝ)))| := by
+              rw [hzℝ, hΔ_def]
+              congr 1
+              ring
+          _ ≤ |Δ| + |(bankDetailSite d.a d.b δr u : ℝ) -
+                (4 * (d.b : ℝ)) * (u : ℝ) / (2 * (d.shift : ℝ))| := abs_sub _ _
+          _ ≤ |Δ| + K := by linarith [he, hKB, hBe]
+  obtain ⟨Δ, hΔbound, hoff⟩ := hmain
+  have hpow : |(y : ℝ) - (z : ℝ)| ^ p ≤ |Δ| ^ p + K ^ p :=
+    (Real.rpow_le_rpow (abs_nonneg _) hoff hp0.le).trans
+      (Real.add_rpow_le_add_rpow_of_le_one hp0 hp1.le (abs_nonneg _) hK.le)
+  have hexp : Real.exp (-c * |Δ| ^ p) ≤
+      Real.exp (c * K ^ p) * Real.exp (-c * |(y : ℝ) - (z : ℝ)| ^ p) := by
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    have h := mul_le_mul_of_nonneg_left hpow hc.le
+    rw [mul_add] at h
+    linarith
+  calc ‖lineKernel d y z‖ ≤ A0 * Real.exp (-c * |Δ| ^ p) := hΔbound
+    _ ≤ A0 * (Real.exp (c * K ^ p) * Real.exp (-c * |(y : ℝ) - (z : ℝ)| ^ p)) :=
+        mul_le_mul_of_nonneg_left hexp hA0pos.le
+    _ = C * Real.exp (-c * |(y : ℝ) - (z : ℝ)| ^ p) := by
+        rw [hC_def]
+        ring
 
 end CftAnyons.RatioBank
