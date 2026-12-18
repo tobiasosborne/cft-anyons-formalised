@@ -1,0 +1,141 @@
+\modulehead{hopping-compression}{The hopping compressed to the one-mark kernel}
+\begin{statement}
+Let \(Q\) be finite with decidable equality, \(n\ge2\), and let \(F_w\)
+and \(M_e\) be complete finite-dimensional complex inner product spaces
+for each word and clock move edge, respectively.
+Take \(\delta\in\RR\) and linear maps \(\alpha_e:F_{\mathrm{src}\,e}\to M_e\)
+and \(\beta_e:F_{\mathrm{tgt}\,e}\to M_e\).
+For each \(q\in Q\) take finite-dimensional complex inner product spaces
+\(F^0_q,M^0_q,G^0_q\) and isometries \(i^0_q:F^0_q\to M^0_q\),
+\(j^0_q:G^0_q\to M^0_q\). Let \(S\) be a finite-dimensional complex inner
+product space, \(0\le m\le n-1\), and \(Y_k\) subspaces of \(S\) for
+\(k\in\upto{m}\). For each \(q\) suppose \(c_q\) is a path chart for these
+data (\dref{clock-path-chart}). Fix \(z\in Q\), \(f_0\in F^0_z\),
+\(g_0\in G^0_z\) with \(\norm{f_0}=1\) and \(j^0_zg_0=i^0_zf_0\).
+Take \(p:Q\to\CC\), hop maps \(h_e:F_{\mathrm{src}\,e}\to F_{\mathrm{tgt}\,e}\)
+and \(\theta\in\CC\) with \(\abs{\theta}=1\).
+Let \(G\) be \dref{mark-hopping} for these \(p,h\).
+
+Assume K4 in the following form. For all hop edges \(e\) whose source
+is the idle word of \(z\) at a site \(j\), and all \(v\in S\), apply
+the block operator of \(h_e\) to the direct-sum vector with only
+\((c_z.\mathrm{idle}\,j)^{-1}(f_0\otimes v)\) at that word.
+Its component at the idle word of \(z\) at the cyclic successor \(j^+\)
+is \((c_z.\mathrm{idle}\,j^+)^{-1}(s_j(f_0\otimes v))\),
+where \(s_j=\theta\) for \(j=n-1\) and \(s_j=1\) otherwise.
+
+\textbf{compression.} For all \(j,j'\in\upto{n}\) and
+\(v,v'\in\bigcap_{k\in\upto{m}}Y_k\),
+\[
+ \ip{\eta_{j'}\otimes v'}{G(\eta_j\otimes v)}
+  =\bigl(2\kron{j}{j'}-Z^{-1}(p_z T_{j'j}+\conj{p_zT_{jj'}})\bigr)
+     \ip{v'}{v},
+ \qquad T=\tsh{\theta},\quad Z=1+(n+m)\delta^2 .
+\]
+The kernel vectors are for \(c_z,f_0,g_0\).
+\end{statement}
+\begin{proof}
+Let \(x_j(v)=\eta_j\otimes v\), let \(w_j\) be the idle word of \(z\)
+at \(j\), and let \(b_j(v)\) be the vector in the K4 hypothesis at \(w_j\).
+Let \(X_e\) be the block operator of \(h_e\)
+and \(A=\sum_e p_q X_e\), using the label \(q\) of each edge \(e\).
+
+\step{1}{1} All chart words at \(j\) have exactly one mark, at \(j\).
+The word sets at different sites are disjoint, and the words indexing the
+components at a single site are pairwise distinct.
+\pf By \dref{clock-path-word} the letter at offset zero is
+\(B^0_z,A_z,B^1_z,P_z\) in the idle, sweep, finished and branch families.
+All letters at nonzero offsets are ordinary by \dref{clock-mark}.
+At fixed \(j\) the mark distinguishes the four families. In each
+sweep or branch family the unique head is at offset \(y+1\) or \(k+1\),
+respectively, in \(1,\ldots,n-1\) since
+\(y\in\upto{n-1}\), \(k\in\upto{m}\), and \(m\le n-1\).
+
+\step{1}{2} For every \(j,v\), the idle component of \(x_j(v)\) is
+\(Z^{-1/2}\) times the component of \(b_j(v)\). Its \(n-1\) sweep, one
+finished and \(m\) branch components have scalar coefficient
+\(\delta Z^{-1/2}\) multiplying the respective inverse-chart tensors.
+Every remaining component is zero.
+\pf In \dref{clock-kernel-vector}, the inverse charts act on
+\(f_0\otimes v\), \(i^0_zf_0\otimes v\), \(g_0\otimes v\), and
+\(f_0\otimes v\) in the branch tensor subspace, respectively.
+The single-word vectors have inner scalars \(1\) at idle and \(\delta\)
+elsewhere, and outer scalar \(Z^{-1/2}\). Step \(\langle1\rangle1\)
+makes each coordinate select at most one summand. The branch sum is
+empty for \(m=0\) and has \(n-1\) terms for \(m=n-1\).
+
+\step{1}{3} For all \(j,j',v,v'\),
+\(\ip{x_{j'}(v')}{x_j(v)}=\kron{j}{j'}\ip{v'}{v}\).
+\pf By \(\langle1\rangle1\) and \(\langle1\rangle2\), different sites have
+disjoint support in \dref{word-space}. At equal sites the unscaled
+inner product in every component is \(\ip{v'}{v}\), since the charts are
+unitary and the tensor first factors \(f_0,i^0_z f_0,g_0\) have norm
+one. This follows from \(\norm{f_0}=1\), the two isometries and
+\(j^0_zg_0=i^0_zf_0\). The branch inclusion uses the inherited inner
+product of the tensor subspace
+(\dref{clock-path-chart}, \dref{tensor-product-space}).
+The coefficient from \(\langle1\rangle2\) is
+\(Z^{-1}(1+((n-1)+1+m)\delta^2)=1\), since \(Z\ge1\).
+
+\step{1}{4} For all \(j,j',v,v'\) the diagonal term of \(G\) has matrix
+element \(2\kron{j}{j'}\ip{v'}{v}\) on \(x_{j'}(v'),x_j(v)\).
+\pf By \(\langle1\rangle1\) the mark count on the support in
+\(\langle1\rangle2\) is \(1\). By \dref{mark-hopping} and
+\dref{block-diagonal}, the diagonal term scales these components by
+\(2\cdot1-(1-1)/n^2=2\). Apply \(\langle1\rangle3\).
+
+\step{1}{5} For every \(j\), the only hop edge with source among the
+chart words at \(j\) has source \(w_j\), label \(z\), site \(j\), and
+target \(w_{j^+}\). No sweep, finished or branch chart word is a hop target.
+\pf By \(\langle1\rangle1\) the sweep mark is \(A_z\), the finished mark is
+\(B^1_z\), the branch mark is \(P_z\), and these words contain no \(B^0_q\).
+A source must contain \(B^0_q\) at the hop site
+(\dref{hop-edge}, \dref{hop-edge-source}). A target must contain it
+at the successor (\dref{hop-edge-target}, \dref{pair-replacement}).
+In \(w_j\) the only possible hop site is \(j\) and the only possible
+label is \(z\). Its successor is distinct for \(n\ge2\), so there the
+letter is \(R\). The resulting edge writes \(R\) at \(j\) and \(B^0_z\)
+at \(j^+\), leaving all other letters \(R\). The edge triple determines
+the edge uniquely.
+
+\step{1}{6} For every \(j,v\), \(A x_j(v)=Z^{-1/2}p_z s_j b_{j^+}(v)\).
+\pf Steps \(\langle1\rangle2\) and \(\langle1\rangle5\) leave a single
+possible edge term. Its block reads only \(Z^{-1/2}\) times the component of
+\(b_j(v)\), by \dref{block-operator}. Its output is supported at
+\(w_{j^+}\), so K4 gives the full image of \(b_j(v)\). Multiply by
+\(Z^{-1/2}p_z\).
+
+\step{1}{7} For all \(j,j',v,v'\),
+\[
+ \ip{x_{j'}(v')}{A x_j(v)}
+   = Z^{-1}p_z T_{j'j}\ip{v'}{v}.
+\]
+\pf By \(\langle1\rangle6\) only the component at \(w_{j^+}\)
+can pair with the output. By \(\langle1\rangle1\) and
+\(\langle1\rangle2\) that component on the left occurs at the
+matching idle word, with coefficient \(Z^{-1/2}\). The resulting
+coefficient is \(Z^{-1}p_z s_j\kron{j'}{j^+}\), since \(Z^{-1/2}\)
+is real and the idle chart preserves inner products of the tensors
+with first factor \(f_0\) of norm one.
+By \dref{twisted-shift}, column \(j\) is \(s_j\sv{j^+}\), so
+\(T_{j'j}=s_j\kron{j'}{j^+}\).
+
+\step{1}{8} For all \(j,j',v,v'\), the sum of the adjoint hop terms in \(G\)
+before subtraction has matrix element \(Z^{-1}\conj{p_zT_{jj'}}\ip{v'}{v}\).
+\pf This sum is \(\adj{A}\) by additivity of adjoints, using
+\dref{mark-hopping}. Its matrix element is
+\(\conj{\ip{x_j(v)}{A x_{j'}(v')}}\), by the adjoint relation and conjugate
+symmetry. Apply \(\langle1\rangle7\) with the arguments exchanged and
+use that \(Z^{-1}\) is real.
+For \(n=2\), the forward and adjoint terms at row \(1\), column \(0\)
+have coefficients \(p_z\) and \(\conj{p_z\theta}\) with common
+factor \(Z^{-1}\). At row \(0\), column \(1\) they have coefficients
+\(p_z\theta\) and \(\conj{p_z}\) with the same factor. Both terms
+contribute to the sum even when successor and predecessor coincide.
+
+\qedstep{1}
+\pf Subtract \(\langle1\rangle7\) and \(\langle1\rangle8\) from
+\(\langle1\rangle4\) by \dref{mark-hopping}. The hopping entries at
+\(j=j'\) vanish because \(j^+\ne j\), and either zero spin vector
+gives zero by the displayed inner products.
+\end{proof}

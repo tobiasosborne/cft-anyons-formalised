@@ -164,7 +164,7 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
     (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
     (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
     (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀) (hδ : 0 < δ)
-    (κ : ∀ w, F w →L[ℂ] F w) (hm' : m + 1 = n) (Kj : Fin n → S →L[ℂ] S)
+    (κ : ∀ w, F w →L[ℂ] F w) (hn : 2 ≤ n) (hm' : m + 1 = n) (Kj : Fin n → S →L[ℂ] S)
     (h0 : ∀ j, κ (clockPathWord z j .idle) = 0 ∧ κ (clockPathWord z j .done) = 0 ∧
       ∀ y, κ (clockPathWord z j (.sweep y)) = 0)
     (h1 : ∀ j (k : Fin (n - 1)), k.val + 2 ≠ n → κ (clockPathWord z j (.branch k)) = 0)
@@ -176,7 +176,7 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
       (((1 + ((n : ℝ) + m) * δ ^ 2) / δ ^ 2 : ℝ) : ℂ) * ⟪(v' : S), Kj j v⟫_ℂ) :
     ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ⟪(v' : S), Kj j v⟫_ℂ'''
-statement = '''L14 form: if $m=n-1$, $\kappa$ vanishes on the idle, sweep, finished and non-final branch words of $z$, and on the final head word at $j$ its matrix elements on $f_0\otimes v$ are $(Z/\delta^2)\ip{v'}{K_jv}$, then K5 holds with $K^{\rm pos}_j=K_j$.'''
+statement = '''L14 form: if $n\ge2$, $m=n-1$, $\kappa$ vanishes on the idle, sweep, finished and non-final branch words of $z$, and on the final head word at $j$ its matrix elements on $f_0\otimes v$ are $(Z/\delta^2)\ip{v'}{K_jv}$, then K5 holds with $K^{\rm pos}_j=K_j$.'''
 lean = "CftAnyons.Selector.kernelVec_compression_of_head"
 
 [[output]]
