@@ -1,0 +1,175 @@
+\modulehead{offset-code}{Removing the multiplicity of the offsets}
+\begin{statement}
+Let $H,D$ be finite-dimensional complex inner product spaces, $R\in\NN$, $S$ a unitary on
+$H$, and $(E_s)_{0\le s<R}$ a family of isometries $H\to D$. Let $Z=\proot{R}{S}$ and let
+$V$ be the coherent offset embedding of \dref{coherent-offset}. The orthogonality
+condition is $\ip{E_s x}{E_r y}=0$ for every $s\ne r$ and $x,y\in H$.
+The shift condition on a unitary $T$ on $D$ is $TE_s=E_{s+1}$ for every index
+$s$ with $s+1<R$, and $TE_s=E_0 S$ for every index $s$ with $s+1=R$.
+For any $K$ on $H$ and $\lambda\in\RR$, write
+\[
+ L=VK\adj{V}+\lambda(\one_D-V\adj{V}).
+\]
+
+\textbf{isometry.} If $R\ge1$ and the orthogonality and shift conditions hold,
+then $\adj{V}V=\one_H$ and $TV=VZ$.
+
+\textbf{energy.} Assume $R\ge1$ and the orthogonality and shift conditions.
+If $K$ is self-adjoint and $KS=SK$, then $L$ is self-adjoint,
+$TL=LT$, and $\norm{L}\le\max(\norm{K},\abs{\lambda})$. For every
+$\kappa\in\RR$ with $K\ge-\kappa\one_H$ and $\lambda\ge-\kappa$,
+one has $L\ge-\kappa\one_D$.
+
+\textbf{heat.} Assume $R\ge1$, the orthogonality condition, and $K$ self-adjoint.
+For $\lambda,t\in\RR$,
+\[
+ \tnorm{\ee^{-tL}-V\ee^{-tK}\adj{V}}
+     =(\dimn{D}-\dimn{H})\ee^{-t\lambda},\qquad
+ \RePart\Tr\ee^{-tL}=\RePart\Tr\ee^{-tK}+(\dimn{D}-\dimn{H})\ee^{-t\lambda}.
+\]
+
+\textbf{rotation.} Assume the shift condition. If $\phi\in(-\pi,\pi]$ and
+$\xi\in H$ satisfies $S\xi=\ee^{\ii\phi}\xi$, then
+$TV\xi=\ee^{\ii(\phi/R)}V\xi$. At $R=0$ the registered sum for $V$ is empty
+and the phase uses totalized real division.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} If $R\ge1$, $Z$ is unitary and $Z^R=S$, and each operator commuting
+with $S$ commutes with $Z$.
+\pf Apply \mref{principal-root.root} to the unitary $S$ on the finite-dimensional
+complex inner product space $H$, using $R\ge1$.
+
+\step{1}{2} Under the orthogonality condition with $R\ge1$, $\adj{V}V=\one_H$.
+\pf Use $V=R^{-1/2}\sum_{s=0}^{R-1} E_s(\adj{Z})^s$ from \dref{coherent-offset}.
+For $s\ne r$, the term pairing the $s$-summand applied to $x$ with the
+$r$-summand applied to $y$ vanishes by the orthogonality condition. For each
+$s$, $E_s$ is isometric by hypothesis and $(\adj{Z})^s$ is isometric by
+$\langle1\rangle1$ and \dref{unitary}. Thus $\ip{Vx}{Vy}=R^{-1}R\ip{x}{y}$,
+which gives $\adj{V}V=\one_H$ by the adjoint inner product identity.
+
+\step{1}{3} Under the shift condition with $R\ge1$, $TV=VZ$.
+\pf The shift condition gives
+\[
+ R^{1/2}TV=\sum_{r=1}^{R-1}E_r(\adj{Z})^{r-1}+E_0 S(\adj{Z})^{R-1}.
+\]
+By $\langle1\rangle1$ and \dref{unitary}, $(\adj{Z})^{r-1}=(\adj{Z})^r Z$
+for $r\ge1$, and $S(\adj{Z})^{R-1}=Z^R(\adj{Z})^{R-1}=Z$.
+The resulting sum equals $R^{1/2}VZ$. At $R=1$ the first sum is empty
+and $S=Z$.
+
+\step{1}{4} Under the orthogonality condition with $R\ge1$, let
+$P=V\adj{V}$ and $Q=\one_D-P$. Then $P,Q$ are self-adjoint idempotents with
+$PQ=QP=0$. Every $v\in D$ has an orthogonal decomposition
+$v=Vu+w$ with $u=\adj{V}v$ and $w=Qv\in\ker\adj{V}$, and
+$\norm{v}^2=\norm{u}^2+\norm{w}^2$.
+\pf Taking adjoints gives self-adjointness, and multiplication with
+$\adj{V}V=\one_H$ from $\langle1\rangle2$ gives $P^2=P$. Substituting
+$Q=\one_D-P$ yields the other product identities. Also
+$\adj{V}Q=0$ and $Qw=w$ for any $w\in\ker\adj{V}$, so $Q$ has range
+$\ker\adj{V}$. The adjoint inner product identity makes this range
+orthogonal to $\ran{V}$. The sum $P+Q=\one_D$ gives the decomposition,
+and $\langle1\rangle2$ gives the norm identity.
+
+\step{1}{5} Under the hypotheses of $\langle1\rangle4$,
+$LP=PL=VK\adj{V}$, $\adj{V}LV=K$, $LQ=QL=\lambda Q$ and
+$L(Vu+w)=VKu+\lambda w$ for the decomposition in $\langle1\rangle4$.
+If $K$ is self-adjoint, so is $L$.
+\pf From $\langle1\rangle2$ and $\langle1\rangle4$,
+$PV=V$, $\adj{V}P=\adj{V}$, $QV=0$ and $\adj{V}Q=0$. Substitute
+these identities in the definition of $L$, and apply to $Vu+w$ using
+$\adj{V}w=0$ and $Qw=w$. Taking adjoints gives $\adj{L}=L$ for real
+$\lambda$ and self-adjoint $K$ by \dref{self-adjoint}.
+
+\step{1}{6} Under the energy hypotheses, $TL=LT$.
+\pf From $\langle1\rangle3$, $TV=VZ$. Since $T$ and $Z$ are unitary,
+multiplying this identity on the left by $\adj{T}$ and on the right
+by $\adj{Z}$ gives $\adj{T}V=V\adj{Z}$, hence $\adj{V}T=Z\adj{V}$.
+Consequently $TP=VZ\adj{V}=PT$, and $TQ=QT$. By $KS=SK$ and
+$\langle1\rangle1$, $ZK=KZ$. Thus
+$T VK\adj{V}=VZK\adj{V}=VKZ\adj{V}=VK\adj{V}T$.
+Adding the term $\lambda Q$ proves commutation.
+
+\step{1}{7} Under the energy hypotheses,
+$\norm{L}\le\max(\norm{K},\abs{\lambda})$.
+\pf Let $M=\max(\norm{K},\abs{\lambda})\ge0$. For any $v=Vu+w$ from
+$\langle1\rangle4$, the two terms in $Lv$ in $\langle1\rangle5$
+are orthogonal. Since $V$ is isometric,
+\[
+ \norm{Lv}^2=\norm{Ku}^2+\abs{\lambda}^2\norm{w}^2
+       \le M^2(\norm{u}^2+\norm{w}^2)=M^2\norm{v}^2.
+\]
+The bound on every vector gives the operator norm bound, also on the zero space.
+
+\step{1}{8} Under the energy hypotheses, every real $\kappa$ with
+$K\ge-\kappa\one_H$ and $\lambda\ge-\kappa$ satisfies $L\ge-\kappa\one_D$.
+\pf For every $v=Vu+w$ from $\langle1\rangle4$, use $\langle1\rangle5$,
+orthogonality, and the isometry of $V$ to compute
+\[
+ \RePart\ip{v}{(L+\kappa\one_D)v}
+ =\RePart\ip{u}{(K+\kappa\one_H)u}
+    +(\lambda+\kappa)\norm{w}^2 \ge0 .
+\]
+The first term is nonnegative by the assumed operator bound and
+\dref{loewner-order}. The assumed scalar bound makes the second term nonnegative.
+Self-adjointness from $\langle1\rangle5$ and reality of $\kappa$ then give the
+claimed order by \dref{loewner-order}. Both signs of $\lambda$ and $\kappa$
+are allowed by these inequalities.
+
+\step{1}{9} Under the heat hypotheses, $\ee^{-tL}P=V\ee^{-tK}\adj{V}$ for all real $t$.
+\pf Apply \mref{reducing-sector.intertwine} with the finite-dimensional spaces
+$H,D$, isometry $J=V$ by $\langle1\rangle2$, operator $L$ commuting with
+$J\adj{J}=P$ by $\langle1\rangle5$, and complex scalar $-t$. The compression
+is $\adj{V}LV=K$ by $\langle1\rangle5$. Right-compose the resulting identity
+with $\adj{V}$.
+
+\step{1}{10} Under the heat hypotheses, $\ee^{-tL}Q=\ee^{-t\lambda}Q$ for all real $t$.
+\pf For every $m\in\NN$ one has $(-tL)^m Q=(-t\lambda)^m Q$. At $m=0$ both
+sides equal $Q$. Left multiplication by $-tL$ gives the induction step
+using $LQ=\lambda Q$ from $\langle1\rangle5$. Sum the identities with weights
+$1/m!$ by \dref{operator-exponential}. Right-composition by $Q$ is continuous
+in operator norm, so it commutes with the limit of the series.
+
+\step{1}{11} Under the heat hypotheses, $\ee^{-tL}-V\ee^{-tK}\adj{V}
+=\ee^{-t\lambda}Q\ge0$ for all real $t$.
+\pf Add $\langle1\rangle9$ and $\langle1\rangle10$ using $P+Q=\one_D$.
+The operator $Q$ is self-adjoint and idempotent by $\langle1\rangle4$,
+so $\ip{v}{Qv}=\ip{Qv}{Qv}=\norm{Qv}^2$. The scalar exponential is positive
+for every real $-t\lambda$, and \dref{loewner-order} gives positivity.
+
+\step{1}{12} Under the heat hypotheses, $\Tr Q=\dimn{D}-\dimn{H}$, and
+$\Tr(VA\adj{V})=\Tr A$ for every operator $A$ on $H$.
+\pf Let $(u_j)$ be an orthonormal basis of $H$. Its images $(Vu_j)$ form
+an orthonormal basis of $\ran{V}$ by $\langle1\rangle2$. By the
+decomposition in $\langle1\rangle4$, adjoining any orthonormal basis
+of $\ker\adj{V}$ gives an orthonormal basis of $D$. In this basis $Q$ has
+diagonal entries $0$ on the first part and $1$ on the second, whose size
+is $\dimn{D}-\dimn{H}$. The diagonal entries of $VA\adj{V}$ on $Vu_j$
+are $\ip{u_j}{Au_j}$ by $\adj{V}V=\one_H$ and the inner product identity
+of $\langle1\rangle2$. Its other diagonal entries are zero because $\adj{V}$
+kills $\ker\adj{V}$. Summing the diagonal entries gives the trace identities.
+
+\step{1}{13} (heat) Both heat identities hold for every real $t$.
+\pf By $\langle1\rangle11$ the difference is positive on the finite-dimensional
+complex inner product space $D$, so \mref{trace-norm.pos} gives its trace norm
+as its trace. By $\langle1\rangle12$ this equals
+$(\dimn{D}-\dimn{H})\ee^{-t\lambda}$. Taking traces of the sum in
+$\langle1\rangle11$ and applying $\langle1\rangle12$ with $A=\ee^{-tK}$
+gives the complex trace equality, and taking real parts gives the
+stated equality. If the dimensions agree the complementary basis is empty
+and this term is zero. If $H=0$ the first basis is empty and $Q=\one_D$.
+These computations include $D=0$, when both bases are empty.
+
+\step{1}{14} (rotation) Under the rotation hypotheses, $TV\xi=\ee^{\ii(\phi/R)}V\xi$.
+\pf For $R\ge1$, $\langle1\rangle3$ gives $TV\xi=VZ\xi$ from the shift
+condition. Apply \mref{principal-root.eigen} using the unitary $S$ on $H$,
+the stated phase interval, and $S\xi=\ee^{\ii\phi}\xi$. Linearity of $V$
+pulls out the scalar, including at $\phi=\pi$ or $\xi=0$. If $R=0$, the
+sum over the empty index type in the Lean form of \dref{coherent-offset}
+gives $V=0$, so both sides are zero.
+
+\qedstep{1}
+\pf The steps for isometry are $\langle1\rangle2$ and $\langle1\rangle3$,
+those for energy are $\langle1\rangle5$--$\langle1\rangle8$, and
+$\langle1\rangle13$ and $\langle1\rangle14$ give heat and rotation.
+\end{proof}

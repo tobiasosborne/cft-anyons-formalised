@@ -1,0 +1,73 @@
+Let $S$ be unitary on the finite-dimensional complex inner product space $H$.
+Coordinates in a finite orthonormal basis give completeness, since a Cauchy
+sequence converges coordinatewise in $\CC$ and then in the Euclidean norm.
+The identities $S\adj{S}=\adj{S}S=\one_H$ in \dref{unitary} make $S$ normal.
+
+We construct an orthonormal basis of eigenvectors to determine the spectrum.
+On any nonzero finite-dimensional complex inner product space, a self-adjoint
+operator $C$ has a unit eigenvector. Indeed, let $u$ maximize the continuous
+real function $v\mapsto\RePart\ip{v}{Cv}$ on the compact unit sphere, let
+$\alpha=\ip{u}{Cu}\in\RR$, and let $w=Cu-\alpha u$. Then $\ip{u}{w}=0$.
+Self-adjointness gives $\ip{u}{Cw}=\ip{Cu}{w}=\norm{w}^2$. The value of the
+function on the normalization of $u+tw$ for real $t$ is
+\[
+ \frac{\alpha+2t\norm{w}^2+t^2\ip{w}{Cw}}{1+t^2\norm{w}^2}.
+\]
+At its maximum at $t=0$ the derivative $2\norm{w}^2$ vanishes, so $Cu=\alpha u$.
+
+Let $A=(S+\adj{S})/2$ and $B=(S-\adj{S})/(2\ii)$. They are self-adjoint by
+taking adjoints and commute since $S$ and $\adj{S}$ commute. In positive
+dimension, choose a nonzero eigenspace of $A$. Commutation makes it invariant
+under $B$, whose restriction is self-adjoint by the same inner product
+identity as on $H$. A unit eigenvector $u$ of that restriction is a common
+eigenvector of $A$ and $B$, hence $Su=zu$ for some $z\in\CC$. Preservation of
+the norm gives $\abs{z}=1$, and $\adj{S}S=\one_H$ gives $\adj{S}u=z^{-1}u$.
+Thus both $S$ and $\adj{S}$ preserve $\orth{(\Span\{u\})}$ by the adjoint
+inner product identities with $u$. Their restrictions remain adjoints and
+mutual inverses. Induction on dimension, starting with the empty basis,
+produces an orthonormal basis $(u_j)$ with $Su_j=z_j u_j$ and $\abs{z_j}=1$.
+
+The operator $z\one_H-S$ has diagonal entries $z-z_j$ in this basis. A zero
+entry gives a nonzero kernel, and if all entries are nonzero, their reciprocals
+give a bounded two-sided inverse. By the definition through invertibility, the
+spectrum $\Sigma$ is the finite set of distinct $z_j$, empty on the zero space.
+Let $f$ be the function used in the Lean form of \dref{principal-root}.
+On the unit circle it sends $\ee^{\ii\phi}$ to $\ee^{\ii(\phi/R)}$ using the
+unique phase in $(-\pi,\pi]$, since two phases with the same exponential differ
+by an integer multiple of $2\pi$. In particular the phase at $-1$ is $\pi$.
+For $R=0$ the registered formula gives the constant $1$ by totalized
+division. The restriction of $f$ to $\Sigma$ is continuous. Each point can
+be isolated by a ball of radius half the minimum distance to the other points
+when there are any, so $\Sigma$ has the discrete subspace topology.
+
+Let
+\[
+ p(x)=\sum_{z\in\Sigma} f(z)
+       \prod_{\substack{w\in\Sigma\\w\ne z}}\frac{x-w}{z-w}.
+\]
+For $x\in\Sigma$ the summand at $z=x$ is $f(x)$ and the other summands
+vanish. The empty sum gives the polynomial for the empty spectrum. By
+\tref{mathlib-cfc-calculus} for the normal operator $S$, the calculus depends
+only on the values on $\Sigma$ and evaluates polynomials as operator
+polynomials. Hence $Z=\proot{R}{S}=p(S)$.
+
+If $S\xi=\ee^{\ii\phi}\xi$ and $\xi\ne0$, then $z=\ee^{\ii\phi}\in\Sigma$
+because $z\one_H-S$ has a nonzero kernel. The powers $S^m$ act on $\xi$ by
+$z^m$ by induction, including $m=0$. Thus $Z\xi=p(z)\xi=\ee^{\ii(\phi/R)}\xi$.
+For $\xi=0$ the equality holds by linearity. Applied to the basis, this shows
+that $Z$ is diagonal with entries of modulus one. Its adjoint has conjugate
+entries, so the two adjoint products are identities, also on the zero space.
+For $R\ge1$ the $R$-th powers of its entries are those of $S$, so $Z^R=S$.
+This includes $R=1$. An operator commuting with $S$ commutes with every
+power by induction and hence commutes with $p(S)$.
+
+For the finite family in near and $R\ge1$, applying the inverse $\adj{Z}$
+to the eigenvector identity gives $\adj{Z}\xi_a=\ee^{-\ii(\phi_a/R)}\xi_a$.
+Its $s$-th power multiplies by $\ee^{-\ii s\phi_a/R}$. The scalar estimate
+$\abs{\ee^{\ii x}-1}=2\abs{\sin(x/2)}\le\abs{x}$ follows from the
+exponential difference identity and the mean-value bound on the derivative
+of sine. By $s\le R$, the norm of the difference on $\xi_a$ is at most
+$\abs{\phi_a}\norm{\xi_a}$. Linearity and the triangle inequality give the
+claimed bound for $\xi=\sum_a\xi_a$. At $s=0$ the difference vanishes,
+including when $R=0$. At $s=R\ge1$ the factor $s/R$ is $1$, so the bound
+still holds. Empty sums give zero on both sides.
