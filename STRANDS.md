@@ -59,8 +59,13 @@ over words (carrier owns it, the advisor sees its database entries first), 5. co
 
 Items 1, 2, 3 and 8 and the bottom energies of L8 are done: seven modules, all verified (8186689). The Lamport
 review may be waived for a module that follows the argument of its source in at most 20 steps. Where the source
-only states the result, the proof is reviewed. Next is item 4: carrier proposes the database entries, the advisor
-checks them, then carrier writes the interfaces.
+only states the result, the proof is reviewed. Item 4 is designed and approved (2026-12-18): the space is `PiLp 2 F` with one space per word, the
+selector is the violation count plus one square per (word, site, move), and the categorical input is six groups of
+hypotheses K1 to K6 with a bundle `ClockPathChart`, which exposes the spin factor so that no constant depends on a
+dimension. Carrier writes the interfaces of eight modules: selector-sectors, selector-path, unit-clock-code,
+selector-hopping, hopping-compression, program-compression, coherent-idle, selector-assembly. unit-clock-code proves
+all hypotheses for the unit-only code, so the chain has an example. K1 to K6 are the target of the fusion strand for
+the actual ring space.
 
 Categorical input enters as visible hypotheses that the unit-only scalar code satisfies. Fusion proves them
 later from A1 and L7 §§1 to 3. The compatibility condition of `clock-gap` is a named input at every use.
