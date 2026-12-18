@@ -28,6 +28,7 @@ import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
+import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
@@ -48,6 +49,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
@@ -85,6 +87,7 @@ import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.PolarIsometry
+import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
