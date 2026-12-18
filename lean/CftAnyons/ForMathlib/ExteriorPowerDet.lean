@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
@@ -115,4 +116,109 @@ theorem ιMulti_update_update {a b : Fin p} (hab : a ≠ b) (v : Fin p → E) (x
     smul_zero, smul_zero, smul_neg, sub_smul]
   abel
 
+/-- Expanding disjoint pairs of factors of an exterior product, one pair at a time. The slots
+`c j` and `d j` of the `j`-th pair carry combinations of the two target vectors at those
+slots, with two-by-two determinant `coef j`; every other factor already agrees with the
+target. The product is multiplied by the product of the pair determinants. -/
+theorem ιMulti_eq_prod_smul_of_pairs {ι : Type*} (Z Y : Fin p → E) (c d : ι → Fin p)
+    (coef : ι → R) (pairs : Finset ι)
+    (hdisj : ∀ j ∈ pairs, ∀ j' ∈ pairs, j ≠ j' → c j ≠ c j' ∧ d j ≠ d j' ∧ c j ≠ d j')
+    (hne : ∀ j ∈ pairs, c j ≠ d j)
+    (hsingle : ∀ i, (∀ j ∈ pairs, i ≠ c j ∧ i ≠ d j) → Z i = Y i)
+    (hpair : ∀ j ∈ pairs, ∃ c₁ c₂ d₁ d₂ : R,
+      Z (c j) = c₁ • Y (c j) + c₂ • Y (d j) ∧ Z (d j) = d₁ • Y (c j) + d₂ • Y (d j) ∧
+        coef j = c₁ * d₂ - c₂ * d₁) :
+    ιMulti R p Z = (∏ j ∈ pairs, coef j) • ιMulti R p Y := by
+  classical
+  let replaced : Finset ι → Fin p → E :=
+    fun S i ↦ if ∃ j ∈ S, i = c j ∨ i = d j then Y i else Z i
+  have hrepl : ∀ (S : Finset ι) (i : Fin p),
+      replaced S i = if ∃ j ∈ S, i = c j ∨ i = d j then Y i else Z i := fun S i ↦ rfl
+  have key : ∀ S : Finset ι, S ⊆ pairs →
+      ιMulti R p Z = (∏ j ∈ S, coef j) • ιMulti R p (replaced S) := by
+    intro S
+    induction S using Finset.induction with
+    | empty =>
+      intro _
+      have hempty : replaced (∅ : Finset ι) = Z := by
+        funext i
+        rw [hrepl]
+        simp
+      rw [hempty, Finset.prod_empty, one_smul]
+    | insert j S hjS ih =>
+      intro hsub
+      obtain ⟨hj, hSsub⟩ := Finset.insert_subset_iff.mp hsub
+      have hnotmem (a : Fin p) (ha : ∀ j' ∈ pairs, j' ≠ j → a ≠ c j' ∧ a ≠ d j') :
+          replaced S a = Z a := by
+        rw [hrepl, ite_eq_right]
+        push Not
+        intro j' hj'
+        exact ha j' (hSsub hj') (fun h ↦ hjS (h ▸ hj'))
+      have haS : replaced S (c j) = Z (c j) := hnotmem _ fun j' hj' hjne ↦
+        ⟨fun h ↦ (hdisj j hj j' hj' hjne.symm).1 (h), (hdisj j hj j' hj' hjne.symm).2.2⟩
+      have hbS : replaced S (d j) = Z (d j) := hnotmem _ fun j' hj' hjne ↦
+        ⟨fun h ↦ (hdisj j' hj' j hj hjne).2.2 h.symm, (hdisj j hj j' hj' hjne.symm).2.1⟩
+      have hupd : replaced (insert j S) =
+          Function.update (Function.update (replaced S) (c j) (Y (c j))) (d j) (Y (d j)) := by
+        funext i
+        rw [hrepl]
+        by_cases hi : i = c j
+        · subst hi
+          rw [ite_eq_left ⟨j, Finset.mem_insert_self j S, Or.inl rfl⟩,
+            Function.update_of_ne (hne j hj), Function.update_self]
+        by_cases hi' : i = d j
+        · subst hi'
+          rw [ite_eq_left ⟨j, Finset.mem_insert_self j S, Or.inr rfl⟩, Function.update_self]
+        · rw [Function.update_of_ne hi', Function.update_of_ne hi, hrepl]
+          refine if_congr ?_ rfl rfl
+          constructor
+          · rintro ⟨j', hj', h⟩
+            rcases Finset.mem_insert.mp hj' with rfl | hj'
+            · rcases h with h | h
+              · exact absurd h hi
+              · exact absurd h hi'
+            · exact ⟨j', hj', h⟩
+          · rintro ⟨j', hj', h⟩
+            exact ⟨j', Finset.mem_insert_of_mem hj', h⟩
+      obtain ⟨c₁, c₂, d₁, d₂, hZa, hZb, hcoef⟩ := hpair j hj
+      have hW : replaced S = Function.update
+          (Function.update (replaced S) (c j) (c₁ • Y (c j) + c₂ • Y (d j))) (d j)
+          (d₁ • Y (c j) + d₂ • Y (d j)) := by
+        funext i
+        by_cases hi : i = c j
+        · subst hi
+          rw [Function.update_of_ne (hne j hj), Function.update_self, ← hZa, haS]
+        by_cases hi' : i = d j
+        · subst hi'
+          rw [Function.update_self, ← hZb, hbS]
+        · rw [Function.update_of_ne hi', Function.update_of_ne hi]
+      have step : ιMulti R p (replaced S) = coef j • ιMulti R p (replaced (insert j S)) := by
+        rw [hW, hupd, ιMulti_update_update (hne j hj), ← hcoef]
+      rw [ih hSsub, step, Finset.prod_insert hjS, smul_smul, mul_comm]
+  have hfin : replaced pairs = Y := by
+    funext i
+    rw [hrepl]
+    by_cases hi : ∃ j ∈ pairs, i = c j ∨ i = d j
+    · rw [ite_eq_left hi]
+    · rw [ite_eq_right hi, hsingle i]
+      push Not at hi
+      exact hi
+  rw [key pairs (Finset.Subset.refl pairs), hfin]
+
 end exteriorPower
+
+namespace OrthonormalBasis
+
+open scoped InnerProductSpace
+
+/-- A standard basis vector of `EuclideanSpace ℂ (Fin n)` expanded in an orthonormal basis. -/
+theorem single_eq_sum {n : ℕ} (e : OrthonormalBasis (Fin n) ℂ (EuclideanSpace ℂ (Fin n)))
+    (y : Fin n) :
+    EuclideanSpace.single y 1 = ∑ k, star (e k y) • e k := by
+  classical
+  rw [← e.sum_repr (EuclideanSpace.single y 1)]
+  refine Finset.sum_congr rfl fun k _ ↦ ?_
+  rw [e.repr_apply_apply, EuclideanSpace.inner_single_right]
+  simp
+
+end OrthonormalBasis
