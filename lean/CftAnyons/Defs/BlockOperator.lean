@@ -87,6 +87,18 @@ theorem re_inner_blockDiag_real (c : ι → ℝ) (x : PiLp 2 F) :
   change Complex.re ((c i : ℂ) * (‖x i‖ : ℂ) ^ 2) = _
   rw [← Complex.ofReal_pow, ← Complex.ofReal_mul, Complex.ofReal_re]
 
+/-- A block-diagonal operator has norm at most a common bound of its blocks.
+`db: block-diagonal` -/
+theorem norm_blockDiag_le {T : ∀ i, F i →L[ℂ] F i} {C : ℝ} (hC : 0 ≤ C) (hT : ∀ i, ‖T i‖ ≤ C) :
+    ‖blockDiag T‖ ≤ C := by
+  refine ContinuousLinearMap.opNorm_le_bound _ hC fun x ↦ ?_
+  rw [← sq_le_sq₀ (norm_nonneg _) (by positivity), mul_pow, PiLp.norm_sq_eq_of_L2,
+    PiLp.norm_sq_eq_of_L2, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ ↦ ?_
+  rw [blockDiag_apply, ← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _)
+    (((T i).le_opNorm (x i)).trans (mul_le_mul_of_nonneg_right (hT i) (norm_nonneg _))) 2
+
 end
 
 end CftAnyons
