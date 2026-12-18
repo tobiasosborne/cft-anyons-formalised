@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Tactic.Linarith
@@ -18,6 +19,8 @@ of `j ∈ ℤ + α` with `-m < j ≤ m`, and its increasing enumeration is `k �
 -/
 
 @[expose] public section
+
+open scoped BigOperators
 
 namespace Finset
 
@@ -83,12 +86,95 @@ theorem mem_image_gridLabel_iff (hα : 0 < α ∧ α ≤ 1) {j : ℝ} :
 
 /-- The increasing enumeration of the labels `α - m + k`, for `k < 2m`, is
 `k ↦ α - m + k`. -/
-theorem orderEmbOfFin_image_gridLabel
-    (h : (Finset.univ.image (fun k : Fin (2 * m) ↦ α - (m : ℝ) + (k : ℕ))).card = 2 * m)
-    (i : Fin (2 * m)) :
-    (Finset.univ.image fun k : Fin (2 * m) ↦ α - (m : ℝ) + (k : ℕ)).orderEmbOfFin h i =
+theorem orderEmbOfFin_image_gridLabel {k : ℕ}
+    (h : (Finset.univ.image (fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ))).card = k)
+    (i : Fin k) :
+    (Finset.univ.image fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ)).orderEmbOfFin h i =
       α - (m : ℝ) + (i : ℕ) :=
   congrFun (Finset.orderEmbOfFin_unique h
-    (fun k ↦ Finset.mem_image.mpr ⟨k, Finset.mem_univ k, rfl⟩) strictMono_gridLabel).symm i
+    (fun i ↦ Finset.mem_image.mpr ⟨⟨(i : ℕ), by
+      have hi := i.isLt
+      have hc := card_image_gridLabel (m := m) (α := α)
+      omega⟩, Finset.mem_univ _, rfl⟩)
+    (fun a b hab ↦ by
+      have hcast : ((a : ℕ) : ℝ) < (b : ℕ) := by exact_mod_cast hab
+      simp only
+      linarith)).symm i
+
+/-- The sum of a function with `g (-x) = 1 - g x` over a finset of reals closed under
+negation is the number of its positive elements, plus a half if it contains `0`. -/
+theorem sum_eq_card_filter_pos (s : Finset ℝ) (hsym : ∀ x ∈ s, -x ∈ s) (g : ℝ → ℝ)
+    (hg : ∀ x, g (-x) = 1 - g x) :
+    ∑ x ∈ s, g x = ((s.filter (fun x ↦ 0 < x)).card : ℝ) + (if (0 : ℝ) ∈ s then 1 / 2 else 0) := by
+  classical
+  have hneg : ∑ x ∈ s, g (-x) = ∑ x ∈ s, g x := by
+    refine Finset.sum_bij (fun x _ ↦ -x) (fun x hx ↦ hsym x hx) ?_ ?_ (fun x _ ↦ rfl)
+    · intro a _ b _ h
+      exact neg_injective h
+    · intro x hx
+      exact ⟨-x, hsym x hx, neg_neg x⟩
+  have htwo : 2 * ∑ x ∈ s, g x = (s.card : ℝ) := by
+    calc 2 * ∑ x ∈ s, g x = ∑ x ∈ s, (g x + g (-x)) := by
+          rw [Finset.sum_add_distrib, hneg, two_mul]
+      _ = ∑ _x ∈ s, (1 : ℝ) := by
+          refine Finset.sum_congr rfl fun x _ ↦ ?_
+          rw [hg x]
+          ring
+      _ = (s.card : ℝ) := by simp
+  have hcardneg : (s.filter (fun x ↦ x < 0)).card = (s.filter (fun x ↦ 0 < x)).card := by
+    refine Finset.card_bij (fun x _ ↦ -x) ?_ ?_ ?_
+    · intro x hx
+      rw [Finset.mem_filter] at hx ⊢
+      exact ⟨hsym x hx.1, by linarith [hx.2]⟩
+    · intro a _ b _ h
+      exact neg_injective h
+    · intro x hx
+      rw [Finset.mem_filter] at hx
+      exact ⟨-x, Finset.mem_filter.mpr ⟨hsym x hx.1, by linarith [hx.2]⟩, neg_neg x⟩
+  have hcard : s.card = 2 * (s.filter (fun x ↦ 0 < x)).card + (if (0 : ℝ) ∈ s then 1 else 0) := by
+    have h1 : (s.filter (fun x ↦ 0 < x)).card +
+        (s.filter (fun x ↦ ¬ 0 < x)).card = s.card :=
+      Finset.card_filter_add_card_filter_not _
+    have h2 : ((s.filter (fun x ↦ ¬ 0 < x)).filter (fun x ↦ x < 0)).card +
+        ((s.filter (fun x ↦ ¬ 0 < x)).filter (fun x ↦ ¬ x < 0)).card =
+        (s.filter (fun x ↦ ¬ 0 < x)).card :=
+      Finset.card_filter_add_card_filter_not _
+    have h3 : (s.filter (fun x ↦ ¬ 0 < x)).filter (fun x ↦ x < 0) =
+        s.filter (fun x ↦ x < 0) := by
+      ext x
+      simp only [Finset.mem_filter]
+      constructor
+      · rintro ⟨⟨hx, -⟩, h⟩
+        exact ⟨hx, h⟩
+      · rintro ⟨hx, h⟩
+        exact ⟨⟨hx, by linarith⟩, h⟩
+    have h4 : ((s.filter (fun x ↦ ¬ 0 < x)).filter (fun x ↦ ¬ x < 0)).card =
+        (if (0 : ℝ) ∈ s then 1 else 0) := by
+      have h5 : (s.filter (fun x ↦ ¬ 0 < x)).filter (fun x ↦ ¬ x < 0) =
+          s.filter (fun x ↦ x = 0) := by
+        ext x
+        simp only [Finset.mem_filter]
+        constructor
+        · rintro ⟨⟨hx, h1⟩, h2⟩
+          exact ⟨hx, by linarith⟩
+        · rintro ⟨hx, rfl⟩
+          exact ⟨⟨hx, by norm_num⟩, by norm_num⟩
+      rw [h5]
+      by_cases h0 : (0 : ℝ) ∈ s <;> simp [Finset.filter_eq', h0]
+    have h3c := congrArg Finset.card h3
+    omega
+  by_cases h0 : (0 : ℝ) ∈ s
+  · have h1 : (s.card : ℝ) = 2 * ((s.filter (fun x ↦ 0 < x)).card : ℝ) + 1 := by
+      have hc := hcard
+      rw [ite_eq_left h0] at hc
+      exact_mod_cast hc
+    rw [ite_eq_left h0]
+    linarith
+  · have h1 : (s.card : ℝ) = 2 * ((s.filter (fun x ↦ 0 < x)).card : ℝ) := by
+      have hc := hcard
+      rw [ite_eq_right h0] at hc
+      exact_mod_cast hc
+    rw [ite_eq_right h0]
+    linarith
 
 end Finset

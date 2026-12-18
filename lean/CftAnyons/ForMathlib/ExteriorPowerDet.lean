@@ -205,6 +205,30 @@ theorem ιMulti_eq_prod_smul_of_pairs {ι : Type*} (Z Y : Fin p → E) (c d : ι
       exact hi
   rw [key pairs (Finset.Subset.refl pairs), hfin]
 
+/-- Casting the degree of an exterior power along an equality of degrees commutes with
+scalar multiplication. -/
+theorem cast_smul {p q : ℕ} (h : p = q) (c : R) (x : ⋀[R]^p E) :
+    cast (congrArg (fun n ↦ ↥(⋀[R]^n E)) h) (c • x) =
+      c • cast (congrArg (fun n ↦ ↥(⋀[R]^n E)) h) x := by
+  subst h
+  simp
+
+/-- Casting the degree of an exterior product reindexes its factors by the corresponding
+cast of indices. -/
+theorem ιMulti_cast {p q : ℕ} (h : p = q) (v : Fin p → E) :
+    cast (congrArg (fun n ↦ ↥(⋀[R]^n E)) h) (ιMulti R p v) =
+      ιMulti R q (v ∘ Fin.cast h.symm) := by
+  subst h
+  simp
+
+/-- Casting the degree commutes with the exterior power of a linear map. -/
+theorem map_cast {p q : ℕ} {F : Type*} [AddCommGroup F] [Module R F] (h : p = q)
+    (f : E →ₗ[R] F) (x : ⋀[R]^p E) :
+    cast (congrArg (fun n ↦ ↥(⋀[R]^n F)) h) (map p f x) =
+      map q f (cast (congrArg (fun n ↦ ↥(⋀[R]^n E)) h) x) := by
+  subst h
+  simp
+
 end exteriorPower
 
 namespace OrthonormalBasis
