@@ -7,224 +7,24 @@ module
 
 public import CftAnyons.Defs.LineKernel
 public import CftAnyons.Defs.LineReindex
-public import CftAnyons.ForMathlib.LpFiniteCoordinates
-public import CftAnyons.ForMathlib.LpPointwiseIsometry
+public import CftAnyons.ForMathlib.LpAdjoint
 public import CftAnyons.Results.Modes.BankLayout
-public import CftAnyons.Results.Modes.RatioBankRules
+public import CftAnyons.Results.Modes.RatioBankLine.FermiBand
+public import CftAnyons.Results.Modes.RatioBankLine.FibreMeasurability
 public import CftAnyons.Results.Modes.RatioBankUnitary
-public import Mathlib.Analysis.Fourier.AddCircle
-public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-public import Mathlib.Analysis.Normed.Operator.Bilinear
-public import Mathlib.Data.Int.Lemmas
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
-public import Mathlib.MeasureTheory.Function.Floor
-public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
-/-! # The unitary of the ratio bank on the integer line -/
+/-! # The ratio bank on the integer line -/
 
 @[expose] public section
 
 open Complex MeasureTheory Set
-open scoped InnerProductSpace Real ComplexConjugate lp
+open scoped InnerProductSpace InnerProduct Real ComplexConjugate lp
 
 namespace CftAnyons.RatioBank
 
 variable (d : RatioBank)
 
 local notation "Slots" => Fin (4 * d.a) ⊕ Fin (2 * d.shift) ⊕ Fin (2 * d.shift)
-local notation "Waves" => Fin 2 × Fin (2 * d.a) ⊕ Fin 2 × Fin (2 * d.shift)
-
-private noncomputable def lowerOpenLabel (s α : ℝ) (i : ℕ) : ℝ :=
-  (⌊s - α⌋ + 1 + (i : ℤ) : ℤ) + α
-
-private noncomputable def lowerClosedLabel (s α : ℝ) (i : ℕ) : ℝ :=
-  (⌈s - α⌉ + (i : ℤ) : ℤ) + α
-
-private theorem coarse_label_spec (α : ℝ) (i : Fin (2 * d.a)) :
-    let j := lowerOpenLabel (-d.a) α i
-    (∃ k : ℤ, j = k + α) ∧ -d.a < j ∧ j ≤ d.a := by
-  dsimp [lowerOpenLabel]
-  refine ⟨⟨_, rfl⟩, ?_⟩
-  have h₁ := Int.lt_floor_add_one (-(d.a : ℝ) - α)
-  have h₂ := Int.floor_le (-(d.a : ℝ) - α)
-  have hi : (i.val : ℝ) + 1 ≤ 2 * d.a := by exact_mod_cast i.isLt
-  have hz : (0 : ℝ) ≤ i.val := by positivity
-  push_cast
-  constructor <;> linarith
-
-private theorem detail_label_spec (α : ℝ) (i : Fin (2 * d.shift)) :
-    let q := lowerClosedLabel (-d.shift + d.width) α i
-    (∃ k : ℤ, q = k + α) ∧ -d.shift + d.width ≤ q ∧ q < d.shift + d.width := by
-  dsimp [lowerClosedLabel]
-  refine ⟨⟨_, rfl⟩, ?_⟩
-  have h₁ := Int.le_ceil (-(d.shift : ℝ) + d.width - α)
-  have h₂ := Int.ceil_lt_add_one (-(d.shift : ℝ) + d.width - α)
-  have hi : (i.val : ℝ) + 1 ≤ 2 * d.shift := by exact_mod_cast i.isLt
-  have hz : (0 : ℝ) ≤ i.val := by positivity
-  push_cast
-  constructor <;> linarith
-
-private noncomputable def inputVector (α : ℝ) (w : Waves) : EuclideanSpace ℂ Slots :=
-  match w with
-  | .inl (δ, i) => d.coarse (planeWaveVec (4 * d.a)
-      (lowerOpenLabel (-d.a) α i + 2 * (δ : ℕ) * d.a))
-  | .inr (δ, i) => d.detail δ (planeWaveVec (2 * d.shift)
-      (lowerClosedLabel (-d.shift + d.width) α i))
-
-private theorem exists_explicit_inputBasis (α : ℝ) :
-    ∃ b : OrthonormalBasis Waves ℂ (EuclideanSpace ℂ Slots), ⇑b = d.inputVector α := by
-  have hc := d.coarse_label_spec α
-  have hd := d.detail_label_spec α
-  have h : Orthonormal ℂ (d.inputVector α) := by
-    rw [orthonormal_iff_ite]
-    rintro (⟨δ,i⟩ | ⟨δ,i⟩) (⟨ε,k⟩ | ⟨ε,k⟩)
-    · rw [inputVector, inputVector,
-        d.inner_coarse_planeWave (hc i).1 (hc i).2.1 (hc i).2.2 (hc k).1 (hc k).2.1 (hc k).2.2]
-      simp [lowerOpenLabel, Fin.ext_iff]
-    · simp [inputVector, d.inner_coarse_detail]
-    · simp only [inputVector, reduceCtorEq, ite_false]
-      exact inner_eq_zero_symm.mp (d.inner_coarse_detail _ _ _)
-    · rw [inputVector, inputVector,
-        d.inner_detail_planeWave (hd i).1 (hd i).2.1 (hd i).2.2 (hd k).1 (hd k).2.1 (hd k).2.2]
-      simp [lowerClosedLabel, Fin.ext_iff]
-  obtain ⟨e, he⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq
-    (s := Set.univ) (by simp; ring) (h.comp Subtype.val Subtype.val_injective)
-  exact ⟨e, funext fun w ↦ he w (Set.mem_univ _)⟩
-
-private theorem measurable_waveVec (n : ℕ) :
-    Measurable (planeWaveVec n) := by
-  change Measurable (fun x ↦ WithLp.toLp 2 (fun i : Fin n ↦ planeWave n x i))
-  have h : Continuous (WithLp.toLp 2 : (Fin n → ℂ) → EuclideanSpace ℂ (Fin n)) :=
-    PiLp.continuous_toLp 2 _
-  refine h.measurable.comp (Measurable.of_eval fun i ↦ ?_)
-  unfold planeWave
-  fun_prop
-
-private theorem measurable_openLabel (s : ℝ) (i : ℕ) :
-    Measurable (fun α ↦ lowerOpenLabel s α i) := by
-  unfold lowerOpenLabel
-  fun_prop
-
-private theorem measurable_closedLabel (s : ℝ) (i : ℕ) :
-    Measurable (fun α ↦ lowerClosedLabel s α i) := by
-  unfold lowerClosedLabel
-  fun_prop
-
-private theorem measurable_inputVector (w : Waves) :
-    Measurable (fun α ↦ d.inputVector α w) := by
-  rcases w with ⟨δ,i⟩ | ⟨δ,i⟩
-  · have hj := measurable_openLabel (-d.a) i.val
-    exact d.coarse.continuous.measurable.comp
-      ((measurable_waveVec _).comp (by fun_prop))
-  · exact (d.detail δ).continuous.measurable.comp
-      ((measurable_waveVec _).comp (measurable_closedLabel _ _))
-
-private theorem measurable_map_inputVector (hG : Measurable d.G) (w : Waves) :
-    Measurable (fun α ↦ d.map α (d.inputVector α w)) := by
-  have ha : Measurable d.angle := by unfold angle; fun_prop
-  have hp : Measurable d.detailPhase := by unfold detailPhase; fun_prop
-  rcases w with ⟨δ,i⟩ | ⟨δ,i⟩
-  · let j := fun α ↦ lowerOpenLabel (-d.a) α i
-    have hj : Measurable j := measurable_openLabel _ _
-    have h : ∀ α, d.map α (d.inputVector α (.inl (δ,i))) =
-        (Real.cos (d.angle (j α)) : ℂ) •
-          planeWaveVec (4 * d.b) (j α - d.shift + 2 * (δ : ℕ) * d.b) +
-        (Real.sin (d.angle (j α)) : ℂ) •
-          planeWaveVec (4 * d.b) (j α + d.shift + 2 * (δ : ℕ) * d.b) :=
-      fun α ↦ d.map_coarse_planeWave δ (d.coarse_label_spec α i).1
-        (d.coarse_label_spec α i).2.1 (d.coarse_label_spec α i).2.2
-    simp_rw [h]
-    have hw := measurable_waveVec (4 * d.b)
-    fun_prop
-  · let q := fun α ↦ lowerClosedLabel (-d.shift + d.width) α i
-    have hq : Measurable q := measurable_closedLabel _ _
-    have h : ∀ α, d.map α (d.inputVector α (.inr (δ,i))) =
-        Complex.exp (d.detailPhase (q α - d.shift) * Complex.I) •
-          (-(Real.sin (d.angle (q α - d.shift)) : ℂ) •
-              planeWaveVec (4 * d.b) (q α - 2 * d.shift + 2 * (δ : ℕ) * d.b) +
-            (Real.cos (d.angle (q α - d.shift)) : ℂ) •
-              planeWaveVec (4 * d.b) (q α + 2 * (δ : ℕ) * d.b)) := by
-      intro α
-      have hh := d.detail_label_spec α i
-      by_cases h : d.shift - d.width < q α
-      · exact d.map_detail_planeWave_of_mixing δ hh.1 h hh.2.2
-      · have hle : q α ≤ d.shift - d.width := le_of_not_gt h
-        change d.map α (d.detail δ (planeWaveVec _ (q α))) = _
-        rw [d.map_detail_planeWave δ hh.1 hh.2.1 hle, d.detailPhase_of_le (by linarith),
-          d.angle_of_le (by linarith)]
-        simp [q]
-    simp_rw [h]
-    have hw := measurable_waveVec (4 * d.b)
-    fun_prop
-
-private theorem measurable_apply_map (hG : Measurable d.G) (v : EuclideanSpace ℂ Slots) :
-    Measurable (fun α ↦ d.map α v) := by
-  have hsum (α : ℝ) : d.map α v =
-      ∑ w : Waves, ⟪d.inputVector α w, v⟫_ℂ • d.map α (d.inputVector α w) := by
-    obtain ⟨b,hb⟩ := d.exists_explicit_inputBasis α
-    simp_rw [← hb, ← map_smul, ← map_sum, b.sum_repr']
-  simp_rw [hsum]
-  apply Finset.measurable_sum
-  intro w _
-  have hinner : Measurable (fun α ↦ ⟪d.inputVector α w, v⟫_ℂ) :=
-    (d.measurable_inputVector w).inner measurable_const
-  exact hinner.smul (d.measurable_map_inputVector hG w)
-
-
-private theorem indexForm_unique {n : ℕ} [NeZero n] {r : Fin n} {m : ℤ} :
-    (↑(r : ℕ) + (n : ℤ) * m) / n = m ∧ (↑(r : ℕ) + (n : ℤ) * m) % n = r.val := by
-  have hn : (0 : ℤ) < n := by exact_mod_cast NeZero.pos n
-  exact (Int.ediv_emod_unique'' hn.ne').2
-    ⟨rfl, by positivity, by rw [abs_of_pos hn]; exact_mod_cast r.isLt⟩
-
-private def indexForm (n : ℕ) [NeZero n] : ℤ ≃ Fin n × ℤ where
-  toFun x := (⟨(x % n).toNat, by
-    have hn : (0 : ℤ) < n := by exact_mod_cast NeZero.pos n
-    have ht := Int.emod_lt_of_pos x hn
-    omega⟩, x / n)
-  invFun rm := (rm.1 : ℕ) + (n : ℤ) * rm.2
-  left_inv x := by
-    have hn : (0 : ℤ) < n := by exact_mod_cast NeZero.pos n
-    change (((x % n).toNat : ℕ) : ℤ) + (n : ℤ) * (x / n) = x
-    rw [Int.toNat_of_nonneg (Int.emod_nonneg _ hn.ne'), Int.emod_add_mul_ediv]
-  right_inv := by
-    rintro ⟨r,m⟩
-    exact Prod.ext (Fin.ext (by simp [indexForm_unique (r := r) (m := m)]))
-      (indexForm_unique (r := r) (m := m)).1
-
-namespace Bloch
-
-local notation "Circle1" => AddCircle (1 : ℝ)
-local notation "haar" => (@AddCircle.haarAddCircle 1 (by infer_instance))
-
-variable {ρ : Type*} [Fintype ρ] [DecidableEq ρ]
-
-private noncomputable def cycleIndex (e : ℤ ≃ ρ × ℤ) := e.trans
-  (Equiv.prodCongr (Equiv.refl ρ) (Equiv.neg ℤ))
-
-private noncomputable def transform (e : ℤ ≃ ρ × ℤ) :
-    ℓ²(ℤ, ℂ) ≃ₗᵢ[ℂ] Lp (EuclideanSpace ℂ ρ) 2 haar :=
-  (LinearIsometryEquiv.ofSurjective
-    (lp.reindexIsometry (cycleIndex e) (cycleIndex e).injective)
-    (lp.reindexIsometry_surjective (cycleIndex e))).trans
-      (Lp.vectorBasis haar fourierBasis).repr.symm
-
-private theorem coeFn_transform_single (e : ℤ ≃ ρ × ℤ) (x : ℤ) :
-    transform e (lp.single 2 x 1) =ᵐ[haar] fun t : Circle1 ↦
-      EuclideanSpace.single (e x).1 (fourier (-(e x).2) t) := by
-  change (Lp.vectorBasis haar fourierBasis).repr.symm
-    (lp.reindexIsometry (cycleIndex e) (cycleIndex e).injective (lp.single 2 x 1)) =ᵐ[haar] _
-  rw [lp.reindexIsometry_single, HilbertBasis.repr_symm_single]
-  refine (Lp.coeFn_vectorBasis haar fourierBasis (cycleIndex e x)).trans ?_
-  have h : (fourierBasis (T := 1) (-(e x).2) : Circle1 → ℂ) =ᵐ[haar] fourier (-(e x).2) := by
-    rw [coe_fourierBasis]
-    exact coeFn_fourierLp 2 _
-  filter_upwards [h] with t ht
-  change EuclideanSpace.single (e x).1 (fourierBasis (-(e x).2) t) = _
-  rw [ht]
-
-end Bloch
-
 local notation "Fine" => Fin (4 * d.b)
 local notation "Circle1" => AddCircle (1 : ℝ)
 local notation "haar" => (@AddCircle.haarAddCircle 1 (by infer_instance))
@@ -233,7 +33,7 @@ private noncomputable def layout : Slots ≃ Fine :=
   Equiv.ofBijective _ (bankLayout_bijective d.a d.b d.one_le_a d.a_lt_b)
 
 private noncomputable def inputIndex : ℤ ≃ Slots × ℤ :=
-  (indexForm (4 * d.b)).trans (Equiv.prodCongr d.layout.symm (Equiv.refl ℤ))
+  (Int.periodEquiv (4 * d.b)).trans (Equiv.prodCongr d.layout.symm (Equiv.refl ℤ))
 
 private theorem inputIndex_symm (s : Slots) (m : ℤ) :
     d.inputIndex.symm (s, m) =
@@ -273,37 +73,38 @@ private theorem measurable_fibre (hG : Measurable d.G) :
 
 private noncomputable def lineIso (hG : Measurable d.G) :
     ℓ²(ℤ, ℂ) ≃ₗᵢ[ℂ] ℓ²(ℤ, ℂ) :=
-  ((Bloch.transform d.inputIndex).trans
+  ((Lp.blochTransform d.inputIndex).trans
     (Lp.pointwiseIsometryEquiv (fun t ↦ d.fibre (representative t))
       (d.measurable_fibre hG))).trans
-      (Bloch.transform (indexForm (4 * d.b))).symm
+      (Lp.blochTransform (Int.periodEquiv (4 * d.b))).symm
 
 private theorem inner_lineIso (hG : Measurable d.G) (y z : ℤ) :
     ⟪lp.single 2 y 1, d.lineIso hG (lp.single 2 z 1)⟫_ℂ = lineKernel d y z := by
-  obtain ⟨⟨r, m'⟩, rfl⟩ := (indexForm (4 * d.b)).symm.surjective y
+  obtain ⟨⟨r, m'⟩, rfl⟩ := (Int.periodEquiv (4 * d.b)).symm.surjective y
   obtain ⟨⟨s, m⟩, rfl⟩ := d.inputIndex.symm.surjective z
-  let x := (indexForm (4 * d.b)).symm (r, m')
+  let x := (Int.periodEquiv (4 * d.b)).symm (r, m')
   let u := d.inputIndex.symm (s, m)
-  have he₁ : indexForm (4 * d.b) x = (r, m') := (indexForm (4 * d.b)).apply_symm_apply _
+  have he₁ : Int.periodEquiv (4 * d.b) x = (r, m') :=
+    (Int.periodEquiv (4 * d.b)).apply_symm_apply _
   have he₂ : d.inputIndex u = (s, m) := d.inputIndex.apply_symm_apply _
   have hsub : lineKernel d x u = _ := lineKernel_at_periods d d.layout.injective r s m' m
   change ⟪lp.single 2 x 1, d.lineIso hG (lp.single 2 u 1)⟫_ℂ = lineKernel d x u
-  rw [hsub, ← (Bloch.transform (indexForm (4 * d.b))).inner_map_map]
+  rw [hsub, ← (Lp.blochTransform (Int.periodEquiv (4 * d.b))).inner_map_map]
   simp only [lineIso, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.apply_symm_apply]
   rw [L2.inner_def]
   let g (t : Circle1) : ℂ := fourier (m' - m) t *
     (d.map (representative t) (EuclideanSpace.single s 1)) r
   trans ∫ t : Circle1, g t ∂haar
   · apply integral_congr_ae
-    have hr := Bloch.coeFn_transform_single (indexForm (4 * d.b)) x
-    have hs := Bloch.coeFn_transform_single d.inputIndex u
+    have hr := Lp.coeFn_blochTransform_single (Int.periodEquiv (4 * d.b)) x
+    have hs := Lp.coeFn_blochTransform_single d.inputIndex u
     rw [he₁] at hr
     rw [he₂] at hs
     let A := fun t : Circle1 ↦ d.fibre (representative t)
     let hA := d.measurable_fibre hG
-    let F := Bloch.transform d.inputIndex (lp.single 2 u 1)
+    let F := Lp.blochTransform d.inputIndex (lp.single 2 u 1)
     filter_upwards [hr, hs, Lp.coeFn_pointwiseIsometryEquiv A hA F] with t ht hu hv
-    change ⟪Bloch.transform (indexForm (4 * d.b)) (lp.single 2 x 1) t,
+    change ⟪Lp.blochTransform (Int.periodEquiv (4 * d.b)) (lp.single 2 x 1) t,
       Lp.pointwiseIsometryEquiv A hA F t⟫_ℂ = g t
     change Lp.pointwiseIsometryEquiv A hA F t = d.fibre (representative t) (F t) at hv
     change F t = _ at hu
@@ -335,10 +136,10 @@ private theorem inner_lineIso (hG : Measurable d.G) (y z : ℤ) :
 
 private theorem lineKernel_periodic (y z : ℤ) :
     lineKernel d (y + (4 * d.b : ℕ)) (z + (4 * d.b : ℕ)) = lineKernel d y z := by
-  obtain ⟨⟨r,t⟩,rfl⟩ := (indexForm (4 * d.b)).symm.surjective y
+  obtain ⟨⟨r,t⟩,rfl⟩ := (Int.periodEquiv (4 * d.b)).symm.surjective y
   obtain ⟨⟨s,m⟩,rfl⟩ := d.inputIndex.symm.surjective z
-  have h₁ : (indexForm (4 * d.b)).symm (r,t) + (4 * d.b : ℕ) =
-      (indexForm (4 * d.b)).symm (r,t+1) := by
+  have h₁ : (Int.periodEquiv (4 * d.b)).symm (r,t) + (4 * d.b : ℕ) =
+      (Int.periodEquiv (4 * d.b)).symm (r,t+1) := by
     change (↑(r : ℕ) : ℤ) + (4 * d.b : ℕ) * t + (4 * d.b : ℕ) =
       (↑(r : ℕ) : ℤ) + (4 * d.b : ℕ) * (t + 1)
     ring
@@ -382,5 +183,244 @@ theorem lineUnitary (hG : Measurable d.G) :
     simpa only [lp.inner_single_left, RCLike.inner_apply', map_one, one_mul] using
       d.inner_lineIso hG p q
   rw [hker, hker, d.lineKernel_periodic]
+
+private theorem coarse_at_index (s : Fin (4 * d.a)) (m : ℤ) :
+    bankCoarseSite d.a d.b ((Int.periodEquiv (4 * d.a)).symm (s,m)) =
+      d.inputIndex.symm (.inl s,m) := by
+  rw [d.inputIndex_symm]
+  change bankCoarseSite d.a d.b ((s : ℕ) + (4 * d.a : ℕ) * m) = _
+  push_cast
+  rw [bankCoarseSite_add_period d.one_le_a]
+  exact congrArg (· + (4 : ℤ) * d.b * m) (bankLayout_inl d.one_le_a d.a_lt_b s).symm
+
+private theorem filled_at_index (s : Fin (2 * d.shift)) (m : ℤ) :
+    bankDetailSite d.a d.b 0 ((Int.periodEquiv (2 * d.shift)).symm (s,m)) =
+      d.inputIndex.symm (.inr (.inl s),m) := by
+  rw [d.inputIndex_symm]
+  change bankDetailSite d.a d.b 0 ((s : ℕ) + (2 * d.shift : ℕ) * m) = _
+  push_cast
+  have hD : (d.shift : ℤ) = (d.b : ℤ) - d.a := Int.ofNat_sub d.a_lt_b.le
+  rw [hD, bankDetailSite_add_period d.a_lt_b]
+  exact congrArg (· + (4 : ℤ) * d.b * m) (bankLayout_inr_inl d.one_le_a d.a_lt_b s).symm
+
+/-- Distinct coarse slots occupy distinct sites on the line. `db: bank-coarse-site` -/
+theorem coarse_injective : Function.Injective (bankCoarseSite d.a d.b) := by
+  intro x y h
+  obtain ⟨⟨r,m⟩, rfl⟩ := (Int.periodEquiv (4 * d.a)).symm.surjective x
+  obtain ⟨⟨s,n⟩, rfl⟩ := (Int.periodEquiv (4 * d.a)).symm.surjective y
+  rw [d.coarse_at_index, d.coarse_at_index] at h
+  have hh := Prod.mk.inj (d.inputIndex.symm.injective h)
+  simp [Sum.inl.inj hh.1, hh.2]
+
+/-- Distinct filled detail slots occupy distinct sites on the line. `db: bank-detail-site` -/
+theorem filled_injective : Function.Injective (bankDetailSite d.a d.b 0) := by
+  intro x y h
+  obtain ⟨⟨r,m⟩, rfl⟩ := (Int.periodEquiv (2 * d.shift)).symm.surjective x
+  obtain ⟨⟨s,n⟩, rfl⟩ := (Int.periodEquiv (2 * d.shift)).symm.surjective y
+  rw [d.filled_at_index, d.filled_at_index] at h
+  have hh := Prod.mk.inj (d.inputIndex.symm.injective h)
+  simp [Sum.inl.inj (Sum.inr.inj hh.1), hh.2]
+
+private theorem bloch_reindex {ι κ : Type*} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+    (e : ℤ ≃ ι × ℤ) (e' : ℤ ≃ κ × ℤ) (g : ι → κ) (f : ℤ → ℤ)
+    (hf : Function.Injective f) (V : EuclideanSpace ℂ ι →L[ℂ] EuclideanSpace ℂ κ)
+    (hlabel : ∀ x, e' (f x) = (g (e x).1, (e x).2))
+    (hV : ∀ i c, V (EuclideanSpace.single i c) = EuclideanSpace.single (g i) c) :
+    (Lp.blochTransform e').toLinearIsometry.toContinuousLinearMap ∘L
+      (lineReindex f hf).toContinuousLinearMap =
+      V.compLpL 2 haar ∘L (Lp.blochTransform e).toLinearIsometry.toContinuousLinearMap := by
+  apply lp.ext_unit_coordinate
+  intro x
+  change Lp.blochTransform e' (lineReindex f hf (lp.single 2 x 1)) =
+    V.compLp (Lp.blochTransform e (lp.single 2 x 1))
+  rw [lineReindex_single]
+  apply Lp.ext
+  have h := Lp.coeFn_blochTransform_single e' (f x)
+  rw [hlabel] at h
+  filter_upwards [h, Lp.coeFn_blochTransform_single e x,
+    V.coeFn_compLp (Lp.blochTransform e (lp.single 2 x 1))] with α h₁ h₂ h₃
+  rw [h₁, h₃, h₂, hV]
+
+private noncomputable abbrev standardBloch (p : ℕ) [NeZero p] :=
+  Lp.blochTransform (Int.periodEquiv (4 * p))
+
+private theorem coarse_bloch :
+    (Lp.blochTransform d.inputIndex).toLinearIsometry.toContinuousLinearMap ∘L
+      (lineReindex (bankCoarseSite d.a d.b) d.coarse_injective).toContinuousLinearMap =
+      d.coarse.toContinuousLinearMap.compLpL 2 haar ∘L
+        (standardBloch d.a).toLinearIsometry.toContinuousLinearMap := by
+  apply bloch_reindex (g := Sum.inl)
+  · intro x
+    obtain ⟨⟨r,m⟩, rfl⟩ := (Int.periodEquiv (4 * d.a)).symm.surjective x
+    rw [d.coarse_at_index, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  · intro r c
+    ext (s | s)
+    · change d.coarse (EuclideanSpace.single r c) (.inl s) = _
+      simp [d.coarse_apply, Pi.single_apply]
+    · change d.coarse (EuclideanSpace.single r c) (.inr s) = _
+      simp [d.coarse_apply]
+
+private theorem filled_bloch :
+    (Lp.blochTransform d.inputIndex).toLinearIsometry.toContinuousLinearMap ∘L
+      (lineReindex (bankDetailSite d.a d.b 0) d.filled_injective).toContinuousLinearMap =
+      (d.detail 0).toContinuousLinearMap.compLpL 2 haar ∘L
+        LinearIsometry.toContinuousLinearMap
+          (Lp.blochTransform (Int.periodEquiv (2 * d.shift))).toLinearIsometry := by
+  apply bloch_reindex (g := Sum.inr ∘ Sum.inl)
+  · intro x
+    obtain ⟨⟨r,m⟩, rfl⟩ := (Int.periodEquiv (2 * d.shift)).symm.surjective x
+    rw [d.filled_at_index, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+    rfl
+  · intro r c
+    ext (s | s | s)
+    · change d.detail 0 (EuclideanSpace.single r c) (.inl s) = _
+      simp [d.detail_zero_apply]
+    · change d.detail 0 (EuclideanSpace.single r c) (.inr (.inl s)) = _
+      simp [d.detail_zero_apply, Pi.single_apply]
+    · change d.detail 0 (EuclideanSpace.single r c) (.inr (.inr s)) = _
+      simp [d.detail_zero_apply]
+
+private noncomputable def runBand (p : ℕ) (α : ℝ) :=
+  Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -(p : ℝ) < j ∧ j ≤ p ∧
+    x = planeWaveVec (4 * p) j}
+
+local notation "adj" => ContinuousLinearMap.adjoint
+private noncomputable abbrev coarseCLM := d.coarse.toContinuousLinearMap
+private noncomputable abbrev filledCLM := (d.detail 0).toContinuousLinearMap
+private noncomputable abbrev coarseLine :=
+  (lineReindex (bankCoarseSite d.a d.b) d.coarse_injective).toContinuousLinearMap
+private noncomputable abbrev filledLine :=
+  (lineReindex (bankDetailSite d.a d.b 0) d.filled_injective).toContinuousLinearMap
+
+local notation "Bin" => Lp.blochTransform d.inputIndex
+local notation "Bc" => standardBloch d.a
+local notation "BD" => Lp.blochTransform (Int.periodEquiv (2 * d.shift))
+local notation "Bout" => standardBloch d.b
+
+private noncomputable def inputFermi : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ) :=
+  d.coarseLine ∘L fermiProjection (1 / 2) ∘L d.coarseLine† + d.filledLine ∘L d.filledLine†
+
+private theorem coeFn_inputFermi (v : ℓ²(ℤ, ℂ)) :
+    Bin (d.inputFermi v) =ᵐ[haar] fun t ↦
+      d.coarseCLM ((runBand d.a (representative t)).starProjection (adj d.coarseCLM (Bin v t))) +
+        d.filledCLM (adj d.filledCLM (Bin v t)) := by
+  have hc := DFunLike.congr_fun d.coarse_bloch (fermiProjection (1 / 2) (adj d.coarseLine v))
+  have hd := DFunLike.congr_fun d.filled_bloch (adj d.filledLine v)
+  have hc' := ContinuousLinearMap.adjoint_intertwine Bc Bin d.coarseLine
+    (d.coarseCLM.compLpL 2 haar) d.coarse_bloch v
+  have hd' := ContinuousLinearMap.adjoint_intertwine BD Bin d.filledLine
+    (d.filledCLM.compLpL 2 haar) d.filled_bloch v
+  change Bc (adj d.coarseLine v) = adj (d.coarseCLM.compLpL 2 haar) (Bin v) at hc'
+  change BD (adj d.filledLine v) = adj (d.filledCLM.compLpL 2 haar) (Bin v) at hd'
+  rw [ContinuousLinearMap.adjoint_compLp] at hc' hd'
+  change Bc (adj d.coarseLine v) = (adj d.coarseCLM).compLp (Bin v) at hc'
+  change BD (adj d.filledLine v) = (adj d.filledCLM).compLp (Bin v) at hd'
+  change Bin (d.coarseLine (fermiProjection (1 / 2) (adj d.coarseLine v))) =
+    d.coarseCLM.compLp (Bc (fermiProjection (1 / 2) (adj d.coarseLine v))) at hc
+  change Bin (d.filledLine (adj d.filledLine v)) =
+    d.filledCLM.compLp (BD (adj d.filledLine v)) at hd
+  change ⇑(Bin (d.coarseLine (fermiProjection (1 / 2) (adj d.coarseLine v)) +
+    d.filledLine (adj d.filledLine v))) =ᵐ[haar] _
+  rw [map_add, hc, hd, hd']
+  filter_upwards [Lp.coeFn_add
+      (d.coarseCLM.compLp (Bc (fermiProjection (1 / 2) (adj d.coarseLine v))))
+      (d.filledCLM.compLp ((adj d.filledCLM).compLp (Bin v))),
+    d.coarseCLM.coeFn_compLp (Bc (fermiProjection (1 / 2) (adj d.coarseLine v))),
+    d.filledCLM.coeFn_compLp ((adj d.filledCLM).compLp (Bin v)),
+    (adj d.coarseCLM).coeFn_compLp (Bin v), (adj d.filledCLM).coeFn_compLp (Bin v),
+    coeFn_bloch_fermi d.a (adj d.coarseLine v)] with t h₁ h₂ h₃ h₄ h₅ h₆
+  rw [h₁, Pi.add_apply, h₂, h₃, h₆, hc', h₄, h₅]
+  rfl
+
+private theorem fibre_projection_sum (U : Submodule ℂ (EuclideanSpace ℂ (Fin (4 * d.a))))
+    (w : EuclideanSpace ℂ Slots) :
+    (U.map d.coarse.toLinearMap ⊔ LinearMap.range (d.detail 0).toLinearMap).starProjection w =
+      d.coarseCLM (U.starProjection (adj d.coarseCLM w)) + d.filledCLM (adj d.filledCLM w) := by
+  apply Submodule.eq_starProjection_of_mem_orthogonal
+  · exact Submodule.add_mem _ (Submodule.mem_sup_left ⟨_, U.starProjection_apply_mem _, rfl⟩)
+      (Submodule.mem_sup_right ⟨_, rfl⟩)
+  · apply (Submodule.mem_orthogonal _ _).mpr
+    intro x hx
+    obtain ⟨_, ⟨y, hy, rfl⟩, _, ⟨z, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hx
+    change ⟪d.coarse y + d.detail 0 z, w - (d.coarse (U.starProjection (adj d.coarseCLM w)) +
+      d.detail 0 (adj d.filledCLM w))⟫_ℂ = 0
+    rw [inner_sub_right, inner_add_left, inner_add_left, inner_add_right, inner_add_right,
+      d.inner_coarse_detail, inner_eq_zero_symm.mp (d.inner_coarse_detail 0 _ _),
+      d.coarse.inner_map_map, (d.detail 0).inner_map_map, add_zero, zero_add]
+    change ⟪d.coarseCLM y, w⟫_ℂ + ⟪d.filledCLM z, w⟫_ℂ -
+      (⟪y, U.starProjection (adj d.coarseCLM w)⟫_ℂ + ⟪z, adj d.filledCLM w⟫_ℂ) = 0
+    rw [← ContinuousLinearMap.adjoint_inner_right d.coarseCLM,
+      ← ContinuousLinearMap.adjoint_inner_right d.filledCLM,
+      ← U.inner_starProjection_left_eq_right, U.starProjection_eq_self_iff.mpr hy, sub_self]
+
+private theorem fibre_intertwine (t : Circle1) (w : EuclideanSpace ℂ Slots) :
+    d.fibre (representative t)
+        (d.coarseCLM ((runBand d.a (representative t)).starProjection (adj d.coarseCLM w)) +
+          d.filledCLM (adj d.filledCLM w)) =
+      (runBand d.b (representative t)).starProjection (d.fibre (representative t) w) := by
+  let α := representative t
+  let e := (d.fibre α).toLinearIsometry
+  rw [← d.fibre_projection_sum]
+  change e (((runBand d.a α).map d.coarse.toLinearMap ⊔
+    LinearMap.range (d.detail 0).toLinearMap).starProjection w) =
+    (runBand d.b α).starProjection (e w)
+  rw [e.map_starProjection]
+  have hcoarse : (runBand d.a α).map d.coarse.toLinearMap =
+      Submodule.span ℂ {x | ∃ j, (∃ m : ℤ, j = m + α) ∧ -d.a < j ∧ j ≤ d.a ∧
+        x = d.coarse (planeWaveVec (4 * d.a) j)} := by
+    rw [runBand, Submodule.map_span]
+    apply congrArg (Submodule.span ℂ)
+    apply Set.ext
+    intro x
+    constructor
+    · rintro ⟨_, ⟨j,h1,h2,h3,rfl⟩,rfl⟩
+      exact ⟨j,h1,h2,h3,rfl⟩
+    · rintro ⟨j,h1,h2,h3,rfl⟩
+      exact ⟨_, ⟨j,h1,h2,h3,rfl⟩, rfl⟩
+  have he : e.toLinearMap = d.map α := (d.map_isometryEquiv α).choose_spec
+  apply congrArg (fun P : Submodule ℂ (EuclideanSpace ℂ (Fin (4 * d.b))) ↦
+    P.starProjection (e w))
+  rw [hcoarse, he, runBand]
+  have hm := d.map_run α 0
+  simp only [Fin.val_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero] at hm
+  rw [hm]
+
+private theorem coeFn_lineIso_bloch (hG : Measurable d.G) (v : ℓ²(ℤ, ℂ)) :
+    Bout (d.lineIso hG v) =ᵐ[haar] fun t ↦ d.fibre (representative t) (Bin v t) := by
+  change Bout ((Bout).symm
+    (Lp.pointwiseIsometryEquiv (fun t ↦ d.fibre (representative t)) (d.measurable_fibre hG)
+      (Bin v))) =ᵐ[haar] _
+  rw [LinearIsometryEquiv.apply_symm_apply]
+  exact Lp.coeFn_pointwiseIsometryEquiv _ _ _
+
+/-- The line operator with the bank kernel carries the input occupation projection to the line
+Fermi projection. `module: ratio-bank-line.fermi` -/
+theorem lineUnitary_conj_fermi (hG : Measurable d.G)
+    (Q : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ))
+    (hQ : ∀ y z, ⟪lp.single 2 y 1, Q (lp.single 2 z 1)⟫_ℂ = lineKernel d y z) :
+    let Jc := (lineReindex (bankCoarseSite d.a d.b) d.coarse_injective).toContinuousLinearMap
+    let JF := (lineReindex (bankDetailSite d.a d.b 0) d.filled_injective).toContinuousLinearMap
+    Q ∘L (Jc ∘L fermiProjection (1 / 2) ∘L Jc† + JF ∘L JF†) ∘L Q† =
+      fermiProjection (1 / 2) := by
+  let e := d.lineIso hG
+  have hQ' : Q = (e : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)) :=
+    lp.ext_matrix_entries fun y z ↦ (hQ y z).trans (d.inner_lineIso hG y z).symm
+  have hcomm : Q ∘L d.inputFermi = fermiProjection (1 / 2) ∘L Q := by
+    rw [hQ']
+    ext1 v
+    apply (Bout).injective
+    apply Lp.ext
+    change Bout (e (d.inputFermi v)) =ᵐ[haar] Bout (fermiProjection (1 / 2) (e v))
+    filter_upwards [d.coeFn_lineIso_bloch hG (d.inputFermi v), d.coeFn_inputFermi v,
+      coeFn_bloch_fermi d.b (e v), d.coeFn_lineIso_bloch hG v] with t hx hy hz hw
+    rw [hx, hy, hz, hw]
+    exact d.fibre_intertwine t (Bin v t)
+  change Q ∘L d.inputFermi ∘L Q† = fermiProjection (1 / 2)
+  rw [← ContinuousLinearMap.comp_assoc, hcomm, ContinuousLinearMap.comp_assoc, hQ']
+  ext1 v
+  change fermiProjection (1 / 2) (e (adj (e : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)) v)) = _
+  rw [LinearIsometryEquiv.adjoint_eq_symm]
+  simp
 
 end CftAnyons.RatioBank

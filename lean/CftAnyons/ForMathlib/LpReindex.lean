@@ -65,4 +65,14 @@ theorem reindexIsometry_surjective (e : ι ≃ κ) :
     simp
   exact fun v ↦ ⟨B v, DFunLike.congr_fun h v⟩
 
+/-- Matrix entries in the unit coordinate vectors determine a bounded operator. -/
+theorem ext_matrix_entries {A B : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)}
+    (h : ∀ y z, ⟪lp.single 2 y 1, A (lp.single 2 z 1)⟫_ℂ =
+      ⟪lp.single 2 y 1, B (lp.single 2 z 1)⟫_ℂ) : A = B := by
+  apply lp.ext_unit_coordinate
+  intro z
+  apply lp.ext
+  funext y
+  simpa only [lp.inner_single_left, RCLike.inner_apply', map_one, one_mul] using h y z
+
 end lp
