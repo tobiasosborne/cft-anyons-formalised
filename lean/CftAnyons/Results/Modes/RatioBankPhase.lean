@@ -456,31 +456,16 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       have hge : d.width ≤ A.orderEmbOfFin rfl i := not_lt.mp hjw
       linarith
   have hμinj : Function.Injective μ := by
+    rw [hμdef]
+    refine Fin.injective_append (hf_mono.injective.comp (A.orderEmbOfFin rfl).injective) ?_
+      hcross
     intro a b hab
-    cases a using Fin.addCases with
-    | left a =>
-      cases b using Fin.addCases with
-      | left b =>
-        rw [hμdef, Fin.append_left, Fin.append_left] at hab
-        have h : a = b := (A.orderEmbOfFin rfl).injective (hf_mono.injective hab)
-        rw [h]
-      | right b =>
-        rw [hμdef, Fin.append_left, Fin.append_right] at hab
-        exact absurd hab (hcross a b)
-    | right a =>
-      cases b using Fin.addCases with
-      | left b =>
-        rw [hμdef, Fin.append_right, Fin.append_left] at hab
-        exact absurd hab.symm (hcross b a)
-      | right b =>
-        rw [hμdef, Fin.append_right, Fin.append_right] at hab
-        have h : a = b := by
-          apply hq_inj
-          obtain ⟨hq1a, hq2a⟩ := hq_bounds a
-          obtain ⟨hq1b, hq2b⟩ := hq_bounds b
-          rw [hqhat_apply, hqhat_apply] at hab
-          split_ifs at hab <;> linarith
-        rw [h]
+    apply hq_inj
+    obtain ⟨hq1a, hq2a⟩ := hq_bounds a
+    obtain ⟨hq1b, hq2b⟩ := hq_bounds b
+    change qhat (q a) = qhat (q b) at hab
+    rw [hqhat_apply, hqhat_apply] at hab
+    split_ifs at hab <;> linarith
   set x : ℝ → ℝ := fun j ↦ if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) with hxdef
   have hx_apply : ∀ j, x j = if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) :=
     fun j ↦ rfl
@@ -885,20 +870,7 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       have hval : ∀ n : ℕ, (((-1 : ℤˣ) ^ n : ℤˣ) : ℤ) = (-1 : ℤ) ^ n := fun n ↦ by simp
       refine Units.ext ?_
       rw [Equiv.Perm.sign_eq_neg_one_pow_inversions μ σ hσlt, hcard, hval, hval]
-      rcases Nat.even_or_odd (Jset.filter (fun j ↦ 0 < j)).card with hm | hm
-      · have hN : Even ((Finset.univ.filter (fun i ↦ d.width ≤ A.orderEmbOfFin rfl i)).card *
-            (2 * d.shift) + (Jset.filter (fun j ↦ 0 < j)).card *
-            (2 * d.shift - (Jset.filter (fun j ↦ 0 < j)).card)) :=
-          Even.add (Even.mul_left ⟨d.shift, by ring⟩ _) (hm.mul_right _)
-        rw [hN.neg_one_pow, hm.neg_one_pow]
-      · have hodd : Odd (2 * d.shift - (Jset.filter (fun j ↦ 0 < j)).card) := by
-          obtain ⟨t, ht⟩ := hm
-          exact ⟨d.shift - t - 1, by omega⟩
-        have hN : Odd ((Finset.univ.filter (fun i ↦ d.width ≤ A.orderEmbOfFin rfl i)).card *
-            (2 * d.shift) + (Jset.filter (fun j ↦ 0 < j)).card *
-            (2 * d.shift - (Jset.filter (fun j ↦ 0 < j)).card)) :=
-          Even.add_odd (Even.mul_left ⟨d.shift, by ring⟩ _) (hm.mul hodd)
-        rw [hN.neg_one_pow, hm.neg_one_pow]
+      exact Int.neg_one_pow_add_mul_mul_sub _ _ _ hmle
     rw [hŶ, AlternatingMap.map_perm, hsignval]
     have hsmul : ∀ (n : ℕ) (w : ⋀[ℂ]^(A.card + 2 * d.shift) (EuclideanSpace ℂ (Fin (4 * d.b)))),
         ((-1 : ℤˣ) ^ n) • w = ((-1 : ℂ) ^ n) • w := by

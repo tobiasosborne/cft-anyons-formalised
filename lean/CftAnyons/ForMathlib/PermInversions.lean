@@ -282,4 +282,60 @@ theorem append_comp_cast_congr {E : Type*} {p p' q n : ℕ} {u : Fin p → E} {u
     change (i : ℕ) - p = (i : ℕ) - p'
     omega
 
+/-- An appended family takes values in a finset if and only if each of its parts does. -/
+theorem append_mem {α : Type*} {p q : ℕ} {u : Fin p → α} {v : Fin q → α} {s : Finset α} :
+    (∀ i, Fin.append u v i ∈ s) ↔ (∀ i, u i ∈ s) ∧ ∀ j, v j ∈ s := by
+  constructor
+  · intro h
+    refine ⟨fun i ↦ ?_, fun j ↦ ?_⟩
+    · have h' := h (Fin.castAdd q i)
+      rwa [Fin.append_left] at h'
+    · have h' := h (Fin.natAdd p j)
+      rwa [Fin.append_right] at h'
+  · rintro ⟨hu, hv⟩ i
+    cases i using Fin.addCases with
+    | left i => rw [Fin.append_left]; exact hu i
+    | right j => rw [Fin.append_right]; exact hv j
+
+/-- An appended family whose parts are injective and have disjoint ranges is injective. -/
+theorem injective_append {α : Type*} {p q : ℕ} {u : Fin p → α} {v : Fin q → α}
+    (hu : Function.Injective u) (hv : Function.Injective v)
+    (huv : ∀ i j, u i ≠ v j) : Function.Injective (Fin.append u v) := by
+  intro a b hab
+  cases a using Fin.addCases with
+  | left a =>
+    cases b using Fin.addCases with
+    | left b =>
+      rw [Fin.append_left, Fin.append_left] at hab
+      rw [hu hab]
+    | right b =>
+      rw [Fin.append_left, Fin.append_right] at hab
+      exact absurd hab (huv a b)
+  | right a =>
+    cases b using Fin.addCases with
+    | left b =>
+      rw [Fin.append_right, Fin.append_left] at hab
+      exact absurd hab.symm (huv b a)
+    | right b =>
+      rw [Fin.append_right, Fin.append_right] at hab
+      rw [hv hab]
+
 end Fin
+
+namespace Int
+
+/-- The parity of `p * (2n) + m * (2n - m)`, for `m ≤ 2n`, is the parity of `m`. -/
+theorem neg_one_pow_add_mul_mul_sub (p m n : ℕ) (hle : m ≤ 2 * n) :
+    (-1 : ℤ) ^ (p * (2 * n) + m * (2 * n - m)) = (-1 : ℤ) ^ m := by
+  rcases Nat.even_or_odd m with hm | hm
+  · have hN : Even (p * (2 * n) + m * (2 * n - m)) :=
+      Even.add (Even.mul_left ⟨n, by ring⟩ _) (hm.mul_right _)
+    rw [hN.neg_one_pow, hm.neg_one_pow]
+  · have hodd : Odd (2 * n - m) := by
+      obtain ⟨t, ht⟩ := hm
+      exact ⟨n - t - 1, by omega⟩
+    have hN : Odd (p * (2 * n) + m * (2 * n - m)) :=
+      Even.add_odd (Even.mul_left ⟨n, by ring⟩ _) (hm.mul hodd)
+    rw [hN.neg_one_pow, hm.neg_one_pow]
+
+end Int
