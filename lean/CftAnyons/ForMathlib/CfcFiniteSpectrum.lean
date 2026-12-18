@@ -54,8 +54,8 @@ theorem Commute.cfc_of_finite_spectrum {a b : A} (hs : (spectrum R a).Finite) (h
   by_cases ha : p a
   · obtain ⟨q, hq, -⟩ := cfc_eq_aeval_of_finite_spectrum f a hs ha
     rw [hq]
-    exact Algebra.commute_of_mem_adjoin_singleton_of_commute (Algebra.self_mem_adjoin_singleton R a
-      |> fun h ↦ (Polynomial.aeval_mem_adjoin_singleton R a)) hab
+    exact Algebra.commute_of_mem_adjoin_singleton_of_commute
+      (Polynomial.aeval_mem_adjoin_singleton R a) hab
   · rw [cfc_apply_of_not_predicate a ha]
     exact Commute.zero_right b
 
@@ -82,7 +82,7 @@ theorem mem_spectrum_of_apply_eq_smul {a : E →L[𝕜] E} {c : 𝕜} {x : E} (h
   have hux : (u : E →L[𝕜] E) x = 0 := by
     rw [hu, sub_apply, algebraMap_apply, hx, sub_self]
   have := congr((↑u⁻¹ : E →L[𝕜] E) $hux)
-  exact h0 (by rwa [← mul_apply_eq_comp, Units.inv_mul, one_def, id_apply, map_zero] at this)
+  exact h0 (by rwa [← mul_apply_eq_comp, Units.inv_mul, one_apply_eq_self, map_zero] at this)
 
 /-- A polynomial in `a` acts on an eigenvector of `a` with eigenvalue `c` as multiplication by its
 value at `c`. -/
