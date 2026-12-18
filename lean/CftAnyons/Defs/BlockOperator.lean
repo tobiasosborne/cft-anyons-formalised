@@ -57,6 +57,24 @@ theorem blockOp_adjoint (a b : ι) (T : F a →L[ℂ] F b) :
   rw [ContinuousLinearMap.adjoint_inner_right, blockOp_apply, PiLp.inner_single_left,
     blockOp_apply, PiLp.inner_single_right, ContinuousLinearMap.adjoint_inner_right]
 
+variable [∀ i, CompleteSpace (F i)] in
+/-- Taking the adjoint of a block-diagonal operator takes the adjoint of every block.
+`db: block-diagonal` -/
+@[simp]
+theorem blockDiag_adjoint (T : ∀ i, F i →L[ℂ] F i) :
+    (blockDiag T).adjoint = blockDiag fun i ↦ (T i).adjoint := by
+  ext x : 1
+  apply ext_inner_left ℂ
+  intro y
+  simp only [ContinuousLinearMap.adjoint_inner_right, PiLp.inner_apply, blockDiag_apply]
+
+variable [∀ i, CompleteSpace (F i)] in
+/-- A block-diagonal operator with self-adjoint blocks is self-adjoint. `db: block-diagonal` -/
+theorem isSelfAdjoint_blockDiag {T : ∀ i, F i →L[ℂ] F i} (hT : ∀ i, IsSelfAdjoint (T i)) :
+    IsSelfAdjoint (blockDiag T) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff', blockDiag_adjoint]
+  simp only [fun i ↦ (hT i).adjoint_eq]
+
 /-- The diagonal with real scalars contributes a weighted sum of squared component norms.
 `db: block-diagonal` -/
 theorem re_inner_blockDiag_real (c : ι → ℝ) (x : PiLp 2 F) :
