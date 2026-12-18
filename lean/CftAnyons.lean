@@ -96,7 +96,9 @@ import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.LoewnerForm
+import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorProjection
+import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NumberFieldRoots
@@ -190,6 +192,7 @@ import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.PlaneWaves
 import CftAnyons.Results.Modes.RatioBankKernel
 import CftAnyons.Results.Modes.RatioBankKernel.Common
+import CftAnyons.Results.Modes.RatioBankLine
 import CftAnyons.Results.Modes.RatioBankPhase
 import CftAnyons.Results.Modes.RatioBankRouting
 import CftAnyons.Results.Modes.RatioBankRules
