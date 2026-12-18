@@ -111,6 +111,7 @@ import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.SelectorHopping
 import CftAnyons.Results.Carrier.SelectorSectors
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
