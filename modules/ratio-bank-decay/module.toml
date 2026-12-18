@@ -41,6 +41,10 @@ ref = "bank-layout.offsets"
 type = "slots sit within bounded distance of their scaled positions"
 
 [[input]]
+kind = "truth"
+ref = "mathlib-fourier-deriv"
+
+[[input]]
 kind = "definition"
 ref = "gevrey-fourier-bound"
 
@@ -54,7 +58,7 @@ ref = "line-kernel"
 
 [[output]]
 name = "decay"
-type = '''(s₀ F κ δ Cr : ℝ) (hs : 1 < s₀) (hδ : 0 < δ) (hCr : 1 + δ ≤ Cr) : ∃ c > 0, ∃ C > 0, ∀ (d : RatioBank)
+type = '''(s₀ F κ δ Cr : ℝ) (hs : 1 < s₀) (hF : 0 < F) (hκ : 0 < κ) (hδ : 0 < δ) (hCr : 1 + δ ≤ Cr) : ∃ c > 0, ∃ C > 0, ∀ (d : RatioBank)
   (hG : GevreyFourierBound d.G s₀ F κ) (hr : 1 + δ ≤ b/a ∧ b/a ≤ Cr) (y z : ℤ), ‖lineKernel d y z‖ ≤ C * exp (-c * |y - z| ^ (1/s₀))'''
 statement = '''Let $s_0>1$, $F,\kappa>0$, $\delta>0$ and $C_r\ge1+\delta$. There are $c,C>0$, depending only on $s_0,F,\kappa,\delta,C_r$, such that for every ratio bank with $1+\delta\le b/a\le C_r$ whose transition satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$, and all $y,z\in\ZZ$, $\abs{\Kl{y}{z}}\le C\exp\big(-c\abs{y-z}^{1/s_0}\big)$.'''
 lean = "CftAnyons.RatioBank.lineKernel_decay"
