@@ -35,6 +35,7 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.SemisimpleCategory
+import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
@@ -47,6 +48,7 @@ import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
 import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.Virasoro
+import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
@@ -92,6 +94,7 @@ import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
