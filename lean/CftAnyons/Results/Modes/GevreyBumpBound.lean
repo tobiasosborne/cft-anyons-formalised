@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.GevreyBump
 public import CftAnyons.ForMathlib.ExpLogBounds
+public import CftAnyons.Results.Modes.GevreyBumpBound.Bound
 public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -352,5 +353,36 @@ theorem contDiff_gevreyBump (s₀ : ℝ) (hs : 1 < s₀) :
   refine contDiff_of_differentiable_iteratedDeriv (n := ⊤) fun m _ => ?_
   rw [iteratedDeriv_gevreyBump_eq hs m]
   exact fun x => (hasDerivAt_gevreyG hs m x).differentiableAt
+
+/-- The Gevrey bound for the derivatives of the Gevrey bump, with the
+explicit constant `(2 * (s₀ - 1)) ^ (s₀ - 1) / c`, where
+`c = log (3 / 2) / (1 / (s₀ - 1) + log (3 / 2))`. -/
+theorem abs_iteratedDeriv_gevreyBump_le (s₀ : ℝ) (hs : 1 < s₀) (n : ℕ)
+    (x : ℝ) :
+    |iteratedDeriv n (gevreyBump s₀) x|
+      ≤ ((2 * (s₀ - 1)) ^ (s₀ - 1)
+        / (Real.log (3 / 2) / (1 / (s₀ - 1) + Real.log (3 / 2)))) ^ n
+        * (n.factorial : ℝ) ^ s₀ := by
+  rw [iteratedDeriv_gevreyBump_eq hs n]
+  have hp : gevreyP s₀ * (s₀ - 1) = 1 := by
+    rw [gevreyP]
+    exact one_div_mul_cancel (sub_ne_zero.2 hs.ne')
+  exact abs_le_pow_mul_rpow_factorial_of_exp_neg_rpow_le (by linarith) hp
+    (gevreyC_pos hs) (fun n x hx => abs_gevreyG_le hs n hx)
+    (fun n x hx => gevreyG_of_nonpos s₀ n hx) n x
+
+/-- There is `C₀ > 0` such that the derivatives of the Gevrey bump satisfy
+`|ρ⁽ⁿ⁾(x)| ≤ C₀ ^ n * (n !) ^ s₀` for all `n` and `x`. The witness is the
+explicit constant of `CftAnyons.abs_iteratedDeriv_gevreyBump_le`.
+`module: gevrey-bump-bound.deriv` -/
+theorem norm_iteratedDeriv_gevreyBump_le (s₀ : ℝ) (hs : 1 < s₀) :
+    ∃ C₀ > 0, ∀ (n : ℕ) (x : ℝ),
+      |iteratedDeriv n (gevreyBump s₀) x| ≤ C₀ ^ n * (n.factorial : ℝ) ^ s₀ := by
+  have hc : 0 < Real.log (3 / 2) / (1 / (s₀ - 1) + Real.log (3 / 2)) :=
+    gevreyC_pos hs
+  exact ⟨(2 * (s₀ - 1)) ^ (s₀ - 1)
+      / (Real.log (3 / 2) / (1 / (s₀ - 1) + Real.log (3 / 2))),
+    div_pos (Real.rpow_pos_of_pos (by linarith) _) hc,
+    fun n x => abs_iteratedDeriv_gevreyBump_le s₀ hs n x⟩
 
 end CftAnyons
