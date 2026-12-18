@@ -334,3 +334,36 @@ lean_form = '''structure ClockPathChart (δ : ℝ) (α : ∀ e, F e.src →L[ℂ
   row_absent (j : Fin n) (k : Fin (n - 1)) (hm0 : m = 0) (e : MoveEdge Q n)
     (h₂ : e.tgt = clockPathWord q j (.branch k)) : moveRow δ α β e = 0'''
 
+
+[[definition]]
+id = "clock-kernel-vector"
+term = "clock kernel vector"
+statement = '''For a path chart (\dref{clock-path-chart}) with unitaries $\phi$, a pair $(f_0,g_0)\in F^0\times G^0$ with $j^0g_0=i^0f_0$, a site $j$ and $v\in\bigcap_kY_k$, the vector of $\bigoplus_wF_w$ with the components $Z^{-1/2}\phi^{-1}(f_0\otimes v)$ at the idle word at $j$, $Z^{-1/2}\delta\,\phi^{-1}(i^0f_0\otimes v)$ at every sweep word, $Z^{-1/2}\delta\,\phi^{-1}(g_0\otimes v)$ at the finished word, $Z^{-1/2}\delta\,\phi^{-1}(f_0\otimes v)$ at every branch word $k<m$, and $0$ elsewhere, with $Z=1+(n+m)\delta^2$ (\dref{clock-path-word}). For $\norm{f_0}=1$ it has the norm of $v$. It is the clock state $\eta_j\otimes v$ of L10 §1 and L14 §2.'''
+lean = "CftAnyons.ClockPathChart.kernelVec"
+lean_status = "todo"
+uses = ["clock-path-chart", "word-space"]
+lean_form = '''def kernelVec (c : ClockPathChart δ α β q F₀ M₀ G₀ S i₀ j₀ m hm Y) (f₀ : F₀) (g₀ : G₀) (j : Fin n)
+    (v : ↥(⨅ k, Y k)) : PiLp 2 F :=
+  ((((1 + ((n : ℝ) + m) * δ ^ 2) ^ (-(1 / 2 : ℝ)) : ℝ)) : ℂ) • (
+    PiLp.single 2 (clockPathWord q j .idle) ((c.idle j).symm (f₀ ⊗ₜ (v : S))) +
+    ∑ y, (δ : ℂ) • PiLp.single 2 (clockPathWord q j (.sweep y)) ((c.sweep j y).symm (i₀ f₀ ⊗ₜ (v : S))) +
+    (δ : ℂ) • PiLp.single 2 (clockPathWord q j .done) ((c.done j).symm (g₀ ⊗ₜ (v : S))) +
+    ∑ k, (δ : ℂ) • PiLp.single 2 (clockPathWord q j (.branch (Fin.castLE hm k)))
+      ((c.branch j k).symm ⟨(Y k).subtype.lTensor F₀ (f₀ ⊗ₜ ⟨(v : S), (iInf_le Y k) v.2⟩),
+        LinearMap.mem_range_self _ _⟩))'''
+
+[[definition]]
+id = "coherent-idle-embedding"
+term = "coherent idle embedding"
+statement = '''For a path chart (\dref{clock-path-chart}) with unitaries $\phi$, $f_0\in F^0$ and $p\in\CC$, the map from $\bigcap_kY_k$ to $\bigoplus_wF_w$ that sends $v$ to the vector with the component $n^{-1/2}p^j\phi^{-1}(f_0\otimes v)$ at the idle word at $j$, for every $j\in\upto{n}$, and $0$ elsewhere. It is $D_{z,n}\colon v\mapsto d\otimes v$ of L10 §3 and (3).'''
+lean = "CftAnyons.ClockPathChart.idleEmbedding"
+lean_status = "todo"
+uses = ["clock-path-chart", "word-space"]
+lean_form = '''def idleEmbedding [FiniteDimensional ℂ F₀] [FiniteDimensional ℂ S]
+    (c : ClockPathChart δ α β q F₀ M₀ G₀ S i₀ j₀ m hm Y) (f₀ : F₀) (p : ℂ) :
+    ↥(⨅ k, Y k) →L[ℂ] PiLp 2 F :=
+  ∑ j : Fin n, ((((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) * p ^ (j : ℕ)) •
+    ((PiLp.continuousLinearEquiv 2 ℂ F).symm.toContinuousLinearMap ∘L
+      ContinuousLinearMap.single ℂ F (clockPathWord q j .idle) ∘L
+      (c.idle j).symm.toLinearIsometry.toContinuousLinearMap ∘L
+      LinearMap.toContinuousLinearMap ((TensorProduct.mk ℂ F₀ S f₀) ∘ₗ (⨅ k, Y k).subtype))'''

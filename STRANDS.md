@@ -30,6 +30,9 @@ Rules for all strands.
 
 ## Slots and queue
 
+**Paused on 2026-12-18 (Tobias).** Nothing new starts until Tobias says so. The advisor's heartbeat is off. The
+Muse proof of ratio-bank-phase finishes and lands.
+
 **One subagent at a time, across all model classes (Tobias, 2026-12-18).** The advisor hands out one task, waits
 for it to land, then hands out the next. The model for each task is the one with the most room under pace. The table
 is the queue, not a set of parallel slots. Tobias allowed the Muse task to start next to the first Opus task.
@@ -39,7 +42,7 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | carrier (the orchestrator itself, no worker): database entries for item 4 | fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Opus | free | carrier (the orchestrator itself, no worker): the eight interfaces of item 4, then their proofs. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
 | Sol | free | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free. It reviewed bottom-energies and found all three planted errors of the control (ddee3aa) | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | modes: Lean of ratio-bank-phase | The trial went well: ratio-bank-unitary in one run of 31 minutes without repairs, but 873 lines long. So Muse gets Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief |
@@ -66,6 +69,12 @@ dimension. Carrier writes the interfaces of eight modules: selector-sectors, sel
 selector-hopping, hopping-compression, program-compression, coherent-idle, selector-assembly. unit-clock-code proves
 all hypotheses for the unit-only code, so the chain has an example. K1 to K6 are the target of the fusion strand for
 the actual ring space.
+
+State at the pause: the database entries are on main, including the clock kernel vector and the coherent idle
+embedding, which the advisor approved afterwards. No interface is written. The statements elaborate in
+`lean/scratch/item4b.lean` (not in git), except the finite heat bound of selector-assembly, which lacks an instance
+for the exponential on the subspace of spins. K5 has one block per mark position, because in L10 (4) the program
+compresses to K only on the coherent state; L14 has equal blocks.
 
 Categorical input enters as visible hypotheses that the unit-only scalar code satisfies. Fusion proves them
 later from A1 and L7 §§1 to 3. The compatibility condition of `clock-gap` is a named input at every use.
