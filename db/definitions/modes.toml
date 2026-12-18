@@ -188,3 +188,27 @@ statement = '''Let $s_0>1$ and $F,\kappa>0$. A symmetric transition $G$ satisfie
 lean = "CftAnyons.GevreyFourierBound"
 lean_status = "todo"
 uses = ["symmetric-transition", "bank-windows"]
+
+[[definition]]
+id = "line-space"
+term = "Hilbert space of the line"
+statement = '''The Hilbert space $\ell^2(\ZZ)$ of square-summable complex sequences on the sites $\ZZ$, with $\ip{v}{w}=\sum_y\conj{v(y)}w(y)$. For $y\in\ZZ$ the site vector $\sv{y}$ is the sequence that is $1$ at $y$ and $0$ elsewhere; the site vectors form a Hilbert basis.'''
+lean = "ℓ²(ℤ, ℂ), that is lp (fun _ : ℤ ↦ ℂ) 2, with site vectors lp.single 2 y 1"
+lean_status = "mathlib"
+uses = ["integers"]
+
+[[definition]]
+id = "line-reindex"
+term = "reindexing of the line along an injection"
+statement = '''For an injective map $f\colon\ZZ\to\ZZ$, $J_f$ is the linear isometry of $\ell^2(\ZZ)$ into itself with $J_f\sv{x}=\sv{f(x)}$ for all $x$, that is $(J_fv)(f(x))=v(x)$ and $(J_fv)(y)=0$ for $y\notin f(\ZZ)$. Translation by $k\in\ZZ$ sites is $J_{x\mapsto x+k}$, a unitary. For the bank layout, $J$ along the site map of a slot stream embeds that stream's slot coordinate in the sites.'''
+lean = "CftAnyons.lineReindex (f : ℤ → ℤ) (hf : Function.Injective f) : ℓ²(ℤ, ℂ) →ₗᵢ[ℂ] ℓ²(ℤ, ℂ)"
+lean_status = "todo"
+uses = ["line-space"]
+
+[[definition]]
+id = "fermi-projection"
+term = "Fermi projection of the line"
+statement = '''For $0<c\le1$, $P_c$ is the projection on $\ell^2(\ZZ)$ onto the momenta $k\in(-\pi c,\pi c]$: under the Fourier unitary of $L^2$ of the Haar probability measure on $\RR/\ZZ$ (Mathlib's fourierBasis at period $1$), which sends $\sv{z}$ to $x\mapsto\ee^{2\pi\ii zx}$, it is multiplication by the indicator of the set of points of $\RR/\ZZ$ whose representative in $(-1/2,1/2]$ lies in $(-c/2,c/2]$. It is an orthogonal projection, and its kernel is $\ip{\sv y}{P_c\sv z}=\frac{\sin(\pi c(y-z))}{\pi(y-z)}$ for $y\ne z$ and $c$ on the diagonal. The Fermi projection is $P_{1/2}$. The Lean definition is total in $c$: it is $0$ for $c\le0$ and the identity for $c\ge1$, and the kernel formula is stated for $0<c\le1$.'''
+lean = "CftAnyons.fermiProjection (c : ℝ) : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ), conjugating the multiplication by indicatorConstLp ∞ (S_c) 1, S_c the preimage of Ioc (-c/2) (c/2) under AddCircle.equivIoc 1 (-1/2) (Holder HSMul on Lp) with fourierBasis.repr; basic API in the Defs file: isStarProjection_fermiProjection and the kernel inner_single_fermiProjection_single"
+lean_status = "todo"
+uses = ["line-space", "projection"]

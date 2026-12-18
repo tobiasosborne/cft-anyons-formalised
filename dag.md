@@ -102,7 +102,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [program-compression](modules/program-compression/module.toml) | The program compressed to the one-mark kernel | L10, L14 | none | none | verified (Lamport review waived) |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
 | [ratio-bank-unitary](modules/ratio-bank-unitary/module.toml) | The bank of any ratio is unitary at every twist and fills each run | W42 | plane-waves | none | verified |
-| [ratio-bank-kernel](modules/ratio-bank-kernel/module.toml) | The line kernel is a Fourier integral of three compact windows | W43 | plane-waves, ratio-bank-unitary | none | accepted |
+| [ratio-bank-kernel](modules/ratio-bank-kernel/module.toml) | The line kernel is a Fourier integral of three compact windows | W43 | bank-layout, plane-waves, ratio-bank-unitary | none | accepted |
 | [ratio-bank-line](modules/ratio-bank-line/module.toml) | The banks at all twists integrate to one unitary on the line that maps Fermi projection to Fermi projection | W43 | bank-layout, ratio-bank-unitary | mathlib-fourier-l2-basis, mathlib-addcircle-ioc, mathlib-addcircle-haar-volume | accepted |
 | [ratio-bank-decay](modules/ratio-bank-decay/module.toml) | The line kernel has stretched exponential decay, uniformly on compact ratio ranges | W43 | bank-layout, ratio-bank-kernel, ratio-bank-line | none | open |
 | [ratio-bank-routing](modules/ratio-bank-routing/module.toml) | The bank of any ratio routes modes near each Fermi point exactly and contracts the others | W42 | plane-waves | none | verified |
@@ -363,6 +363,7 @@ graph BT
   heat-functions --> output-from-bands
   heat-functions --> output-words
   plane-waves --> ratio-bank-unitary
+  bank-layout --> ratio-bank-kernel
   plane-waves --> ratio-bank-kernel
   ratio-bank-unitary --> ratio-bank-kernel
   bank-layout --> ratio-bank-line
