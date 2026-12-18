@@ -75,6 +75,10 @@ ref = "gevrey-cutoff"
 kind = "definition"
 ref = "symmetric-transition"
 
+[[input]]
+kind = "definition"
+ref = "transition-profiles"
+
 [[output]]
 name = "transition"
 type = '''(s₀ : ℝ) (hs : 1 < s₀) : ContDiff ℝ ∞ (gevreyCutoff s₀) ∧ IsSymmetricTransition (gevreyCutoff s₀)'''
@@ -83,6 +87,6 @@ lean = "CftAnyons.gevreyCutoff_isSymmetricTransition"
 
 [[output]]
 name = "profiles"
-type = '''(s₀ : ℝ) (hs : 1 < s₀) : ∃ R > 0, ∀ σ ∈ ({1, -1} : Set ℝ), ∀ f ∈ ({deriv (fun x ↦ (Real.sin (π / 2 * G x) : ℂ)), deriv (fun x ↦ (Real.cos (π / 2 * G x) : ℂ)), deriv (fun x ↦ Complex.exp (π * σ * G x * I) * Real.cos (π / 2 * G x)), deriv (fun x ↦ -Complex.exp (π * σ * G x * I) * Real.sin (π / 2 * G x))} : Set (ℝ → ℂ)), gevreyNorm s₀ R (Set.Icc (-1) 1) f ≠ ⊤, where G = gevreyCutoff s₀'''
-statement = '''Let $s_0>1$, let $G$ be the Gevrey cutoff, $\Phi=\sin(\frac\pi2G)$ and $\Psi=\cos(\frac\pi2G)$, and for $\sigma=\pm1$ let $E_\sigma=\ee^{\ii\pi\sigma G}\Psi$ and $E_{2,\sigma}=-\ee^{\ii\pi\sigma G}\Phi$. There is $R>0$ such that the six functions $\Phi',\Psi',E_1',E_{-1}',E_{2,1}',E_{2,-1}'$ have finite Gevrey norm $\gnorm{f}{R}{[-1,1]}$ with exponent $s_0$.'''
+type = '''(s₀ : ℝ) (hs : 1 < s₀) : ∃ R > 0, ∀ σ ∈ ({1, -1} : Set ℝ), ∀ f ∈ transitionProfiles (gevreyCutoff s₀) σ, gevreyNorm s₀ R (Set.Icc (-1) 1) f ≠ ⊤'''
+statement = '''Let $s_0>1$ and let $G$ be the Gevrey cutoff. There is $R>0$ such that for $\sigma=\pm1$ every profile $f$ of $G$ at $\sigma$ (\dref{transition-profiles}: $\Phi',\Psi',E_\sigma',E_{2,\sigma}'$, six functions in all) has finite Gevrey norm $\gnorm{f}{R}{[-1,1]}$ with exponent $s_0$.'''
 lean = "CftAnyons.gevreyCutoff_profiles"

@@ -17,8 +17,8 @@ gevrey-norm-rules, gevrey-bump-bound, gevrey-profiles and this one; `cutoff` nam
 \dref{gevrey-cutoff}. The output `fourier` is stated for $s\ge1$. For the prover: check `fourier` numerically at
 $s_0=2$ before proving, on the profile $\Phi'$ of the cutoff, against the right side with the computed norm.
 Upstream reviews: research/reviews/fermi-width.md and research/reviews/variable-bank.md (the second reader did not
-recheck the Gevrey rules beyond reading them). Normal review, no waiver. Statement check, when \dref{gevrey-fourier-bound} leaves
-`todo`: its Lean form must name the same six functions as gevrey-profiles.profiles; nobody has checked this yet.'''
+recheck the Gevrey rules beyond reading them). Normal review, no waiver. Both \dref{gevrey-fourier-bound} and gevrey-profiles.profiles name the six functions through
+\dref{transition-profiles} (2026-12-18), so they agree by construction.'''
 
 [[input]]
 kind = "module"
@@ -30,7 +30,7 @@ type = "ContDiff ℝ ∞ (gevreyCutoff s₀) ∧ IsSymmetricTransition (gevreyCu
 kind = "module"
 name = "profiles"
 ref = "gevrey-profiles.profiles"
-type = "∃ R > 0, the six profiles of gevreyCutoff s₀ have gevreyNorm s₀ R [-1,1] f ≠ ⊤"
+type = "∃ R > 0, ∀ σ ∈ {1, -1}, ∀ f ∈ transitionProfiles (gevreyCutoff s₀) σ, gevreyNorm s₀ R [-1,1] f ≠ ⊤"
 
 [[input]]
 kind = "truth"
@@ -55,6 +55,10 @@ ref = "bank-windows"
 [[input]]
 kind = "definition"
 ref = "gevrey-fourier-bound"
+
+[[input]]
+kind = "definition"
+ref = "transition-profiles"
 
 [[output]]
 name = "fourier"

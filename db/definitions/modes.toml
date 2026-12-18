@@ -184,10 +184,18 @@ uses = ["ratio-bank-data"]
 [[definition]]
 id = "gevrey-fourier-bound"
 term = "Gevrey Fourier bound"
-statement = '''Let $s_0>1$ and $F,\kappa>0$. A symmetric transition $G$ satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$ if $G$ is smooth and each of the profiles $f\in\{\Phi',\Psi',E',E_2'\}$, for both signs $s_D=\pm1$ in $E$ and $E_2$, satisfies $\abs{\hat f(\eta)}\le F\exp(-\kappa\abs{\eta}^{1/s_0})$ for all real $\eta$, where $\hat f(\eta)=\int_{\RR}f(x)\ee^{-2\pi\ii\eta x}\,dx$.'''
+statement = '''Let $s_0>1$ and $F,\kappa>0$. A transition $G\colon\RR\to\RR$ satisfies the Gevrey Fourier bound with constants $(s_0,F,\kappa)$ if $G$ is smooth and, for both $\sigma=\pm1$, each profile $f$ of \dref{transition-profiles} satisfies $\abs{\hat f(\eta)}\le F\exp(-\kappa\abs{\eta}^{1/s_0})$ for all real $\eta$, where $\hat f(\eta)=\int_{\RR}f(x)\ee^{-2\pi\ii\eta x}\,dx$. The users apply it to a symmetric transition (\dref{symmetric-transition}): the ratio bank data carry the symmetry, and gevrey-cutoff.cutoff states it alongside. The definition itself does not assume it. In Lean: \texttt{GevreyFourierBound G s₀ F κ := ContDiff ℝ ∞ G ∧ ∀ σ ∈ (\{1, -1\} : Set ℝ), ∀ f ∈ transitionProfiles G σ, ∀ η : ℝ, ‖𝓕 f η‖ ≤ F * Real.exp (-κ * |η| ^ (1 / s₀))}, with 𝓕 the Fourier transform of Mathlib (\tref{mathlib-fourier-deriv} records its convention). Its only example so far is the Gevrey cutoff, gevrey-cutoff.cutoff.'''
 lean = "CftAnyons.GevreyFourierBound"
 lean_status = "todo"
-uses = ["symmetric-transition", "bank-windows"]
+uses = ["transition-profiles", "symmetric-transition"]
+
+[[definition]]
+id = "transition-profiles"
+term = "profiles of a transition"
+statement = '''For $G\colon\RR\to\RR$ and real $\sigma$ let $\Phi=\sin(\frac\pi2G)$, $\Psi=\cos(\frac\pi2G)$, $E_\sigma=\ee^{\ii\pi\sigma G}\Psi$ and $E_{2,\sigma}=-\ee^{\ii\pi\sigma G}\Phi$, as functions $\RR\to\CC$. The profiles of $G$ at $\sigma$ are the four derivatives $\Phi',\Psi',E_\sigma',E_{2,\sigma}'$. With $\sigma=s_D$ these are the derivatives of the factors of the bank windows (\dref{bank-windows}). In Lean: \texttt{transitionProfiles G σ : Set (ℝ → ℂ) := \{deriv (fun x ↦ (Real.sin (π / 2 * G x) : ℂ)), deriv (fun x ↦ (Real.cos (π / 2 * G x) : ℂ)), deriv (fun x ↦ Complex.exp (π * σ * G x * Complex.I) * Real.cos (π / 2 * G x)), deriv (fun x ↦ -Complex.exp (π * σ * G x * Complex.I) * Real.sin (π / 2 * G x))\}}.'''
+lean = "CftAnyons.transitionProfiles"
+lean_status = "todo"
+uses = ["real", "bank-windows"]
 
 [[definition]]
 id = "line-space"
