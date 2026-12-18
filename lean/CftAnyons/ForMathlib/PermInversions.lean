@@ -346,3 +346,23 @@ theorem neg_one_pow_add_mul_mul_sub_units (p m n : ℕ) (hle : m ≤ 2 * n) :
   exact neg_one_pow_add_mul_mul_sub p m n hle
 
 end Int
+
+namespace Equiv.Perm
+
+/-- The sign of the permutation sorting an appended pair of label families whose first
+family is strictly monotone is `(-1)^m`, when the cross inversions number `x * (2n)` and
+the inversions of the second family number `m * (2n - m)` with `m ≤ 2n`. -/
+theorem sign_append_of_strictMono {p n : ℕ} {α : Type*} [LinearOrder α] {μ₁ : Fin p → α}
+    {μ₂ : Fin (2 * n) → α} {σ : Equiv.Perm (Fin (p + 2 * n))}
+    (hσ : ∀ i j, σ i < σ j ↔ Fin.append μ₁ μ₂ i < Fin.append μ₁ μ₂ j)
+    (hmono : StrictMono μ₁) {x m : ℕ}
+    (hcross : ((Finset.univ ×ˢ Finset.univ).filter
+        fun ij : Fin p × Fin (2 * n) ↦ μ₂ ij.2 < μ₁ ij.1).card = x * (2 * n))
+    (hdd : ((Finset.univ.sigma fun b : Fin (2 * n) ↦ Finset.Iio b).filter
+        fun ab ↦ μ₂ ab.1 < μ₂ ab.2).card = m * (2 * n - m))
+    (hm : m ≤ 2 * n) : σ.sign = (-1 : ℤˣ) ^ m := by
+  rw [sign_eq_neg_one_pow_inversions (Fin.append μ₁ μ₂) σ hσ, card_inversions_append,
+    card_inversions_eq_zero_of_strictMono hmono, hcross, hdd, zero_add]
+  exact Int.neg_one_pow_add_mul_mul_sub_units _ _ _ hm
+
+end Equiv.Perm

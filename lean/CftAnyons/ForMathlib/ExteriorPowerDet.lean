@@ -280,4 +280,17 @@ theorem ιMulti_append_single {n p : ℕ} (e : OrthonormalBasis (Fin n) ℂ
     rfl
   exact exteriorPower.ιMulti_append_sum_smul u _ hz
 
+/-- The exterior power of a linear map applied to an appended exterior product whose last
+factors are site vectors, expanded in an orthonormal basis. -/
+theorem map_ιMulti_append_single {n p : ℕ} (e : OrthonormalBasis (Fin n) ℂ
+      (EuclideanSpace ℂ (Fin n))) {F G : Type*} [AddCommGroup F] [Module ℂ F]
+    [AddCommGroup G] [Module ℂ G] (D₀ : EuclideanSpace ℂ (Fin n) →ₗ[ℂ] F) (u : Fin p → F)
+    (L : F →ₗ[ℂ] G) :
+    exteriorPower.map (p + n) L
+        (exteriorPower.ιMulti ℂ (p + n)
+          (Fin.append u (fun y ↦ D₀ (EuclideanSpace.single y 1)))) =
+      (Matrix.det (Matrix.conjTranspose (Matrix.of fun y k ↦ e k y))) •
+        exteriorPower.ιMulti ℂ (p + n) (L ∘ Fin.append u (fun k ↦ D₀ (e k))) := by
+  rw [e.ιMulti_append_single D₀ u, map_smul, exteriorPower.map_apply_ιMulti]
+
 end OrthonormalBasis
