@@ -71,6 +71,7 @@ import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
+import CftAnyons.ForMathlib.ENNRealCauchyProduct
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExpListSum
 import CftAnyons.ForMathlib.ExteriorPowerDet
@@ -95,6 +96,7 @@ import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.LoewnerForm
