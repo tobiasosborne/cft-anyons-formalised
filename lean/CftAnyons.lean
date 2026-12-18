@@ -23,6 +23,7 @@ import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
+import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
@@ -34,6 +35,7 @@ import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LineKernel
+import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MomentumProjection
@@ -80,6 +82,7 @@ import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
+import CftAnyons.ForMathlib.FourierInterval
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
@@ -88,11 +91,18 @@ import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.InnerMapIsometry
+import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.LoewnerForm
+import CftAnyons.ForMathlib.LpAdjoint
+import CftAnyons.ForMathlib.LpBlochTransform
+import CftAnyons.ForMathlib.LpFiniteCoordinates
+import CftAnyons.ForMathlib.LpIndicatorProjection
+import CftAnyons.ForMathlib.LpPointwiseIsometry
+import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorExponential
@@ -185,6 +195,9 @@ import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.PlaneWaves
 import CftAnyons.Results.Modes.RatioBankKernel
 import CftAnyons.Results.Modes.RatioBankKernel.Common
+import CftAnyons.Results.Modes.RatioBankLine
+import CftAnyons.Results.Modes.RatioBankLine.FermiBand
+import CftAnyons.Results.Modes.RatioBankLine.FibreMeasurability
 import CftAnyons.Results.Modes.RatioBankPhase
 import CftAnyons.Results.Modes.RatioBankRouting
 import CftAnyons.Results.Modes.RatioBankRules
