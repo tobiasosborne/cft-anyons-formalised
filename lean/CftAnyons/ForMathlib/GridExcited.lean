@@ -63,6 +63,30 @@ theorem zero_mem_excited {a : ℕ} {α w : ℝ} (hα : 0 < α ∧ α ≤ 1) (ha 
     rw [abs_zero] at hle
     linarith
 
+/-- The labels of an excited set with `|j| < w` are closed under negation. -/
+theorem neg_mem_filter_abs_lt_excited {a : ℕ} {α w : ℝ} (hα : 0 < α ∧ α ≤ 1) (hwa : w ≤ (a : ℝ))
+    {R P : Finset ℝ} (hRw : ∀ j ∈ R, w ≤ |j|)
+    (hg : ∀ j ∈ ((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P,
+      ∃ t : ℤ, -j = t + α) :
+    ∀ j ∈ (((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P).filter
+        (fun j ↦ |j| < w),
+      -j ∈ (((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P).filter
+        (fun j ↦ |j| < w) := by
+  intro j hj
+  rw [Finset.mem_filter] at hj ⊢
+  exact ⟨neg_mem_excited hα hwa hRw (hg j hj.1) hj.2, abs_neg j ▸ hj.2⟩
+
+/-- Zero lies among the labels of an excited set with `|j| < w` if and only if `α = 1`. -/
+theorem zero_mem_filter_abs_lt_excited_iff {a : ℕ} {α w : ℝ} (hα : α = 1 / 2 ∨ α = 1)
+    (ha : (0 : ℝ) < a) (hw0 : 0 < w) {R P : Finset ℝ} (hRw : ∀ j ∈ R, w ≤ |j|)
+    (hg : ∀ j ∈ ((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P,
+      ∃ t : ℤ, j = t + α) :
+    ((0 : ℝ) ∈ (((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P).filter
+        (fun j ↦ |j| < w)) ↔ α = 1 :=
+  ⟨fun h0 ↦ eq_one_of_exists_int_add_zero hα (hg 0 (Finset.mem_filter.mp h0).1),
+    fun hα1 ↦ Finset.mem_filter.mpr ⟨zero_mem_excited (alpha_facts hα) ha hw0 hRw hα1,
+      by simpa using hw0⟩⟩
+
 /-- Every label of an excited set `(F \ R) ∪ P` lies in `ℤ + α`. -/
 theorem exists_int_add_of_mem_excited {a : ℕ} {α : ℝ} (hα : 0 < α ∧ α ≤ 1)
     {R P : Finset ℝ} (hP : ∀ j ∈ P, ∃ k : ℤ, j = k + α) {j : ℝ}
