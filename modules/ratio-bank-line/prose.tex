@@ -1,0 +1,147 @@
+Fix integers $1\le a<b$ and a ratio bank with measurable transition $G$. Use $N=4a$,
+$M=4b$, $D=b-a$ and $h=aD/(4b)$ from \dref{ratio-bank}. Let $I=(0,1]$ with
+Lebesgue measure. For each positive integer $n$, write an integer site uniquely as
+$r+mn$ with $r\in\upto n$ and $m\in\ZZ$. Reindexing by these pairs preserves the
+sum of squares, since the nonnegative terms can be grouped into the $n$ residue
+classes. Thus a line vector is equivalent to $n$ scalar square-summable sequences
+in the period index $m$.
+
+Use \tref{mathlib-fourier-l2-basis} at period $1$. The inverse of its scalar
+Fourier coordinate map takes the sequence supported at $m$ with entry $1$ to the
+character $\alpha\mapsto\ee^{2\pi\ii\alpha m}$. At period $1$ the natural volume
+on the circle is its Haar probability measure, since by definition the volume
+is the Haar probability measure scaled by the period.
+The bijection in \tref{mathlib-addcircle-ioc} with $s=0$ transports this measure
+to Lebesgue measure on $I$. Its inverse is the continuous quotient map restricted
+to $I$. Composition in the two directions therefore preserves almost-everywhere
+equality and squared integrals, giving inverse isometries on scalar $L^2$.
+The $n$ scalar $L^2$ components can be assembled into one $\Cn n$-valued
+component. In one direction take the coordinates of a measurable representative.
+In the other direction assemble representatives, which is measurable in the
+finite-dimensional space and independent of the choices outside a finite union of
+null sets. The equality between the integral of the squared vector norm and
+the sum of squared scalar norms follows from the finite sum defining that norm.
+
+In each residue, reverse the sequence index and apply the inverse scalar
+coordinate map. Reversal preserves the square sum and is its own inverse, so
+the resulting $B_n\colon\ell^2(\ZZ)\to L^2(I;\Cn n)$ is unitary.
+For finitely supported $v$ and for all $F\in L^2(I;\Cn n)$ respectively,
+\[
+ (B_nv)_\alpha(r)=\sum_m\ee^{-2\pi\ii\alpha m}v(r+mn),\qquad
+ (\adj{B_n}F)(r+mn)=\int_0^1\ee^{2\pi\ii\alpha m}F_\alpha(r)\,d\alpha .
+\]
+The first formula follows by linearity since the inverse scalar coordinate map
+takes the reversed coordinate vector at $-m$ to the character of index $-m$.
+The second is the Fourier coefficient of index $-m$ in
+\tref{mathlib-fourier-l2-basis}. The integral exists since each coordinate is
+square-integrable and $I$ has measure $1$. In particular
+$(B_n\sv{r+mn})_\alpha=\ee^{-2\pi\ii\alpha m}\sv{r}$.
+
+Set $B=B_M$. By \mref{bank-layout.bijection}, each site residue $r$ specifies
+one input slot $\sigma(r)$. Let $A_\alpha$ be the matrix on $\Cn M$ in which
+column $r$ is $\Qb{\alpha}\sv{\sigma(r)}$ in physical output coordinates.
+The permutation from site coordinates to slot coordinates is unitary, so
+\mref{ratio-bank-unitary.unitary} makes $A_\alpha$ unitary at each twist.
+
+For fixed twist each input window of length equal to its ring size contains
+that many consecutive labels in $\ZZ+\alpha$. Indeed the first label in
+$(s,s+n]$ is $\alpha+\lfloor s-\alpha\rfloor+1$ and the first label in
+$[s,s+n)$ is $\alpha+\lceil s-\alpha\rceil$. The waves at consecutive
+labels form an orthonormal basis. By \dref{plane-wave} the inner product
+of two waves is $1$ for equal labels and a geometric sum divided by the ring
+size for distinct labels. That sum is zero because the difference of the
+labels is an integer of nonzero modulus less than the ring size. Each slot
+vector therefore expands in its input basis with the conjugated wave values
+as its coefficients. As the twist varies, expand each entry of $A_\alpha$
+as a finite sum indexed by the integers in the bounded label windows shifted
+by $-I$. For each integer index insert the indicator that the label
+lies in the window of the relevant bank rule. These indicators and the
+wave values are measurable. The coefficients in (B1)--(B3) are measurable
+because they are continuous functions of $G$ at affine functions of the
+twist. The matrix entries of $A_\alpha$ are consequently measurable.
+
+Let $U$ act by $A_\alpha$ on representatives in $L^2(I;\Cn M)$. Each
+resulting coordinate is a finite sum of measurable products, and the squared
+norm is preserved pointwise. This gives a linear isometry on $L^2$ classes
+because changing a representative preserves the product almost everywhere.
+Conjugating and transposing the matrix gives another measurable matrix with
+the same norm preservation, and pointwise multiplication in either order
+gives the identity. Thus $U$ is unitary with adjoint given by multiplication by
+$\adj{A_\alpha}$. The operator $Q=\adj BUB$ is unitary by \dref{unitary}, and
+$BQ\adj B=U$ has the displayed representative $A_\alpha$ at every twist.
+For $y=r'+m'M$ and $z=r+mM$, the site-vector formula and the inverse formula for
+$B$ give
+\[
+ \ip{\sv y}{Q\sv z}
+ =\int_0^1\ee^{2\pi\ii\alpha(m'-m)}
+      \ip{\sv{r'}}{\Qb{\alpha}\sv{\sigma(r)}}\,d\alpha
+ =\Kl yz .
+\]
+The integrand is bounded by $1$ in modulus and is measurable by the entry
+calculation. This proves the claimed matrix equality with \dref{line-kernel}.
+For the translation acting by $v(y)\mapsto v(y+M)$, the inverse formula sends
+$\ee^{2\pi\ii\alpha}F_\alpha$ to the translate of $\adj B F$, since the
+exponential in the integral takes $m$ to $m+1$. The scalar multiplier
+commutes with $A_\alpha$ at every twist, so the translation commutes with $Q$.
+The inverse translation also commutes with $Q$.
+
+To identify the Fermi projections, let $n=4p$ with $p$ a positive integer,
+and use $B_n$ on the line whose site coordinate is being considered.
+Translation by one, acting by $v(x)\mapsto v(x+1)$, becomes the finite matrix
+that sends a vector $w$ to $w(r+1)$ for $r<n-1$ and to
+$\ee^{2\pi\ii\alpha}w(0)$ for $r=n-1$. Indeed the inverse formula changes
+the residue by one in the first case and the period by one in the second.
+The waves $\pw n j$ for $j\in(\ZZ+\alpha)\cap(-p,3p]$ are an orthonormal
+basis by the window calculation above. They diagonalize that matrix with
+eigenvalues $\ee^{2\pi\ii j/n}$. This follows from the formula for the
+wave at $r+1$, also at the seam since
+$\ee^{2\pi\ii j}=\ee^{2\pi\ii\alpha}$. In the chosen interval of labels the
+eigenvalues with momenta in $(-\pi/2,\pi/2]$ are exactly those with
+$j\in(-p,p]$. In particular the upper endpoint is included and the lower
+one is excluded when these labels lie on the twist grid. The spectral
+projection in this finite basis, denoted locally by $E_n(\alpha)$, sends those
+basis vectors to themselves and the other basis vectors to zero. Its matrix
+entries are the sums of
+$\pw n j(r)\conj{\pw n j(s)}$ over the retained labels. Each such sum is
+measurable by taking $j=k+\alpha$ for $k=-p,\ldots,p-1$. It defines a bounded
+operator by multiplication on $L^2$ because an orthogonal projection has
+norm at most one. This operator is idempotent and self-adjoint. Both
+identities hold at each twist, with self-adjointness passing to the space
+by integration of the pointwise inner products.
+
+Transport that operator back to the line by $B_n$. For coordinates $x,x'$,
+expand its matrix entry using the site-vector and inverse formulas. For
+$x=r+mn$ and $x'=s+m'n$, the twist phase in the integrand is
+$\ee^{2\pi\ii\alpha(m-m')}$ and the product of the waves is
+$n^{-1}\ee^{2\pi\ii j(r-s)/n}$. Since $j-\alpha$ is an integer, the product
+including the twist phase is $n^{-1}\ee^{2\pi\ii j(x-x')/n}$. Integration
+yields
+\[
+ \frac1n\int_0^1\sum_{k=-p}^{p-1}\ee^{2\pi\ii(k+\alpha)(x-x')/n}\,d\alpha
+ =\frac1n\int_{(-p,p]}\ee^{2\pi\ii j(x-x')/n}\,dj
+ =\frac1{2\pi}\int_{(-\pi/2,\pi/2]}\ee^{\ii t(x-x')}\,dt .
+\]
+The first equality translates the interval in each term to $(k,k+1]$.
+For the second use $t=2\pi j/n$. For $x=x'$ the length of the momentum interval
+is $\pi$, giving $1/2$. For $x\ne x'$ the primitive
+$\ee^{\ii t(x-x')}/(\ii(x-x'))$ gives $\sin(\pi(x-x')/2)/(\pi(x-x'))$.
+Consequently this projection is the one specified by the sinc kernel.
+A bounded operator with that kernel is unique because the matrix entries
+give every coordinate of its action on each site vector, and finite linear
+combinations of site vectors are dense by truncating the square-summable tail.
+
+Apply the calculation with $n=M$ to the fine line and $n=N$ to the coarse
+line in its slot coordinate. Under the periodically repeated layout, the
+slot $r+mN$ occupies the site of $r$ plus $mM$. The period index is therefore
+the same in the physical-site Bloch transform and in the coarse-slot
+transform. This also holds with slot period $2D$ in either detail stream.
+It gives $BP_{\rm f}\adj B$ acting by $E_M(\alpha)$, and
+$BP_{\rm in}\adj B$ acting, in the slot basis, by $E_N(\alpha)$ on coarse
+slots, the identity on the filled detail ring and zero on the vacant detail
+ring. These are orthogonal projections as in \dref{projection}. By
+\mref{ratio-bank-unitary.fills}, at every twist $A_\alpha$ takes the input
+projection's range onto the fine projection's range. A unitary maps the
+orthogonal complement of a subspace onto the orthogonal complement of its
+image, so conjugation by $A_\alpha$ sends the input projection to the fine
+projection. The identity on the fibres gives the operator identity
+$QP_{\rm in}\adj Q=P_{\rm f}$ on the line.
