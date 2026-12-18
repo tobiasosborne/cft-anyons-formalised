@@ -3,7 +3,7 @@ title = "E1 items 1 and 2: generators of the limit strips exist, with strong con
 kind = "theorem"
 strand = "limits"
 status = "accepted"
-accepted_sha256 = "f1f9b861aca5168d7529d7954da4e1ab6ce9a3a3735e53fdb8b526bc5869e27d"
+accepted_sha256 = "5bca0287807945db87efb73c90d9fb2c8710dc1fa820effee4e0bcabe864881d"
 rows = ["E1"]
 source_files = ["research/energy.md", "research/reviews/energy.md"]
 source_commit = "213a115"
@@ -12,7 +12,9 @@ prover = "GPT-6.2 Sol (high)"
 reviewer = "Claude Opus 5.5 (high)"
 notes = '''E1 items 1 and 2, Steps 1 and 2 of energy.md §3, with the heat lifts. Uses (C_0) only. The limit index set is
 any nontrivial filter. Heat lifts are x_i = X_{i,0}^τ J_i* ξ. Real powers s ≥ 0 of the source are restricted to
-natural s, which is what later steps use.'''
+natural s, which is what later steps use.
+
+Exact Lean forms per the E1 definitions design, approved by the advisor on 2026-12-18 (same statements made exact, accepted again without review). `(same X)` abbreviates `(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X)` with `[CompleteSpace H]`. Where membership in a domain is part of a claim it is stated by `∃ hx`, a dependent binder or graph membership, never by a cast. Here `(same)` is `[l.NeBot] (M : StripSystem l H 𝓗 κ R)`; the stage operators are `M.T i p`, the limit operators `M.X p`, J* is `M.S.Λ i`. The strip-system entry was changed by the advisor's ruling of 2026-12-18 (label type κ with Zero, completeness instances, named dense set N); the content is unchanged and this module is not reopened by it.'''
 
 [[input]]
 kind = "definition"
@@ -29,6 +31,10 @@ ref = "power-domain"
 [[input]]
 kind = "definition"
 ref = "smooth-domain"
+
+[[input]]
+kind = "definition"
+ref = "generator-power"
 
 [[input]]
 kind = "definition"
@@ -87,18 +93,24 @@ ref = "mathlib-selfadjoint-spectrum"
 
 [[output]]
 name = "kernels"
-type = '''[l.NeBot] (M : StripSystem l H 𝓗 R) (p) : Function.Injective (M.X p) ∧ 0 ≤ M.X p ∧ M.X p ≤ 1 ∧ powerDomain (M.X 0) 1 ≤ (stripGenerator (M.X p)).domain ∧ ∀ x ∈ powerDomain (M.X 0) 1, ‖A_p x‖ ≤ M.c 0 p * ‖P x‖'''
+type = '''[l.NeBot] (M : StripSystem l H 𝓗 κ R) (p : κ) : Function.Injective (M.X p) ∧ 0 ≤ M.X p ∧ M.X p ≤ 1 ∧
+  powerDomain (M.X 0) 1 ≤ (stripGenerator (M.X p)).domain ∧
+  ∀ x y (hx : x ∈ (stripGenerator (M.X p)).domain), (x, y) ∈ (generatorPower (M.X 0) 1).graph →
+    ‖stripGenerator (M.X p) ⟨x, hx⟩‖ ≤ M.c 0 p * ‖y‖'''
 statement = '''For a strip system (\dref{strip-system}) along a nontrivial filter, every $X_p$ is injective with $0\le X_p\le\one$. With $A_p=\Gen{X_p}$ and $P=\one+A_0$, the domain of $P$ is contained in that of $A_p$ and $\norm{A_px}\le c_{0,p}\norm{Px}$ there.'''
 lean = "CftAnyons.StripSystem.injective_limit"
 
 [[output]]
 name = "strips"
-type = '''(same) : (∀ p, ∀ h > 0, ∀ ξ, J (X i p)^h J* ξ → (X p)^h ξ) ∧ (∀ p a b ξ, J (stripUnitary (X i p) t) J* ξ → stripUnitary (X p) t ξ uniformly for t ∈ Icc a b)'''
+type = '''(same) : (∀ p, ∀ h : ℝ, 0 < h → ∀ ξ, Tendsto (fun i ↦ M.S.J i ((M.T i p ^ h) (M.S.Λ i ξ))) l (𝓝 ((M.X p ^ h) ξ))) ∧
+  ∀ p (a b : ℝ) ξ, ∀ ε > 0, ∀ᶠ i in l, ∀ t ∈ Set.Icc a b, ‖M.S.J i (stripUnitary (M.T i p) t (M.S.Λ i ξ)) - stripUnitary (M.X p) t ξ‖ < ε'''
 statement = '''For every $p$ and $h>0$, $\Emb{i}X_{i,p}^h\adj{\Emb{i}}\to X_p^h$ strongly, and $\Emb{i}\Ug{X_{i,p}}{t}\adj{\Emb{i}}\to\Ug{X_p}{t}$ strongly, uniformly for $t$ in compact subsets of $\RR$.'''
 lean = "CftAnyons.StripSystem.tendsto_strips"
 
 [[output]]
 name = "heat_lifts"
-type = '''(same) (τ > 0) (ξ : 𝓗) (s : ℕ) : (∀ i, (X i 0)^τ (J* ξ) ∈ smoothDomain (X i 0)) ∧ J ((P i)^s ((X i 0)^τ (J* ξ))) → P^s ((X 0)^τ ξ)'''
+type = '''(same) (τ : ℝ) (hτ : 0 < τ) (ξ : 𝓗) (s : ℕ) : (∀ i, (M.T i 0 ^ τ) (M.S.Λ i ξ) ∈ smoothDomain (M.T i 0)) ∧
+  ∃ (y : ∀ i, H i) (y₀ : 𝓗), (∀ i, ((M.T i 0 ^ τ) (M.S.Λ i ξ), y i) ∈ (generatorPower (M.T i 0) s).graph) ∧
+    ((M.X 0 ^ τ) ξ, y₀) ∈ (generatorPower (M.X 0) s).graph ∧ Tendsto (fun i ↦ M.S.J i (y i)) l (𝓝 y₀)'''
 statement = '''For $\tau>0$ and $\xi\in\Hlim$ put $x_i=X_{i,0}^\tau\adj{\Emb{i}}\xi\in\Esm{X_{i,0}}$. With $P_i=\one+\Gen{X_{i,0}}$, $\Emb{i}P_i^sx_i\to P^sX_0^\tau\xi$ for every $s\in\NN$.'''
 lean = "CftAnyons.StripSystem.tendsto_heat_lift"

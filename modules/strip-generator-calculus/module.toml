@@ -3,7 +3,7 @@ title = "The generator of a strip through bounded functions"
 kind = "lemma"
 strand = "limits"
 status = "accepted"
-accepted_sha256 = "aad4a61d1febddd7282faa83bca162b372e9555bd8e486a07ff92b58c48ec3db"
+accepted_sha256 = "707057d9f19c0f99dee5436c20f5e02a61af9656c470cbc55eedb8703f60496d"
 rows = ["E1"]
 source_files = ["research/energy.md", "research/reviews/energy.md"]
 source_commit = "213a115"
@@ -15,7 +15,9 @@ self-adjoint operators. Here they are derived from the bounded continuous calcul
 other. The scalar inequalities are 0 ≤ 1 − e^{−ha} ≤ ha and 0 ≤ a − (1 − e^{−ha})/h ≤ ha²/2 for a ≥ 0.
 `domain_of_bounded` replaces monotone convergence of spectral integrals: D_h = (1 − X^h)/h satisfies
 D_h ρ(X) → 1 − ρ(X) strongly and ‖D_k x − D_h x‖² ≤ ‖D_k x‖² − ‖D_h x‖² for k ≤ h. So D_h x is Cauchy along the h with the
-bound, and its limit w satisfies ρ(X)w = (1 − ρ(X))x.'''
+bound, and its limit w satisfies ρ(X)w = (1 − ρ(X))x.
+
+Exact Lean forms per the E1 definitions design, approved by the advisor on 2026-12-18 (same statements made exact, accepted again without review). `(same X)` abbreviates `(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X)` with `[CompleteSpace H]`. Where membership in a domain is part of a claim it is stated by `∃ hx`, a dependent binder or graph membership, never by a cast. In `powers`, P^s X^τ v is the graph pair, the density clause is in the preimage form (x = L^s w, P^s x = w), and the limit clause says that X^σ commutes with P^s and X^σ y → y.'''
 
 [[input]]
 kind = "definition"
@@ -32,6 +34,10 @@ ref = "strip-unitary"
 [[input]]
 kind = "definition"
 ref = "power-domain"
+
+[[input]]
+kind = "definition"
+ref = "generator-power"
 
 [[input]]
 kind = "definition"
@@ -69,27 +75,33 @@ ref = "mathlib-weierstrass"
 name = "basic"
 type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) : Function.Injective (logResolvent X) ∧ 0 ≤ logResolvent X ∧ logResolvent X ≤ 1 ∧
   Dense ((stripGenerator X).domain : Set H) ∧ IsSelfAdjoint (stripGenerator X) ∧ (stripGenerator X).IsClosed ∧ (∀ x : (stripGenerator X).domain, 0 ≤ (⟪(x : H), stripGenerator X x⟫_ℂ).re) ∧
-  (∀ t, stripUnitary X t ∘L X = cfc (g t) X ∧ (∀ V : H →L[ℂ] H, V ∘L X = cfc (g t) X → V = stripUnitary X t) ∧ stripUnitary X t ∈ unitary (H →L[ℂ] H)) ∧ ∀ s t, stripUnitary X (s + t) = stripUnitary X s * stripUnitary X t'''
+  (∀ t, stripUnitary X t ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X ∧ (∀ V : H →L[ℂ] H, V ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X → V = stripUnitary X t) ∧ stripUnitary X t ∈ unitary (H →L[ℂ] H)) ∧ ∀ s t, stripUnitary X (s + t) = stripUnitary X s * stripUnitary X t'''
 statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space. Then $\lres{X}$ is injective with $0\le\lres{X}\le\one$, $\Gen{X}$ is self-adjoint with dense domain, hence closed, and $\ip{x}{\Gen{X}x}\ge0$ on its domain. For each $t\in\RR$ there is exactly one bounded operator $\Ug{X}{t}$ with $\Ug{X}{t}X=g_t(X)$, where $g_t(0)=0$ and $g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$. It is unitary, and $\Ug{X}{s+t}=\Ug{X}{s}\Ug{X}{t}$.'''
 lean = "CftAnyons.stripGenerator_isSelfAdjoint"
 
 [[output]]
 name = "difference"
-type = '''(same X) (h : ℝ) (hh : 0 < h) : (∀ x : (stripGenerator X).domain, ‖x - X^h x‖ ≤ h * ‖stripGenerator X x‖) ∧
-  (∀ x ∈ Dom (A²), ‖A x - h⁻¹ • (x - X^h x)‖ ≤ h / 2 * ‖A (A x)‖) ∧ (∀ x ∈ Dom A, h⁻¹ • (x - X^h x) → A x as h ↓ 0)'''
+type = '''(same X) (h : ℝ) (hh : 0 < h) : (∀ x : (stripGenerator X).domain, ‖(x : H) - (X ^ h) x‖ ≤ h * ‖stripGenerator X x‖) ∧
+  (∀ x (hx : x ∈ (stripGenerator X).domain) (hx' : stripGenerator X ⟨x, hx⟩ ∈ (stripGenerator X).domain),
+    ‖stripGenerator X ⟨x, hx⟩ - h⁻¹ • (x - (X ^ h) x)‖ ≤ h / 2 * ‖stripGenerator X ⟨_, hx'⟩‖) ∧
+  ∀ x : (stripGenerator X).domain, Tendsto (fun σ : ℝ ↦ σ⁻¹ • ((x : H) - (X ^ σ) x)) (𝓝[>] 0) (𝓝 (stripGenerator X x))'''
 statement = '''For $h>0$ and $x$ in the domain of $A=\Gen{X}$: $\norm{x-X^hx}\le h\norm{Ax}$, and $\frac1h(x-X^hx)\to Ax$ as $h\downarrow0$. If also $Ax$ is in the domain of $A$, then $\norm{Ax-\frac1h(x-X^hx)}\le\frac h2\norm{A^2x}$.'''
 lean = "CftAnyons.stripGenerator_difference"
 
 [[output]]
 name = "domain_of_bounded"
-type = '''(same X) (x : H) (C : ℝ) (hC : ∃ᶠ h in 𝓝[>] (0:ℝ), ‖x - X^h x‖ ≤ h * C) : ∃ hx : x ∈ (stripGenerator X).domain, ‖stripGenerator X ⟨x, hx⟩‖ ≤ C'''
+type = '''(same X) (x : H) (C : ℝ) (hC : ∃ᶠ h in 𝓝[>] (0:ℝ), ‖x - (X ^ h) x‖ ≤ h * C) : ∃ hx : x ∈ (stripGenerator X).domain, ‖stripGenerator X ⟨x, hx⟩‖ ≤ C'''
 statement = '''If $x\in H$ and $C\in\RR$ satisfy $\norm{x-X^hx}\le hC$ for arbitrarily small $h>0$, then $x$ is in the domain of $\Gen{X}$ and $\norm{\Gen{X}x}\le C$.'''
 lean = "CftAnyons.mem_domain_stripGenerator_of_bound"
 
 [[output]]
 name = "powers"
-type = '''(same X) (s : ℕ) (τ : ℝ) (hτ : 0 < τ) : (LinearMap.range (X ^ τ) ≤ smoothDomain X) ∧ (∀ v, ∃ w, (logResolvent X)^s w = X^τ v ∧ w = cfc (fun x ↦ if x = 0 then 0 else (1 - Real.log x)^s * x^τ) X v) ∧
-  (∀ w, ∀ ε > 0, ∃ v v', X^τ v = (logResolvent X)^s v' ∧ ‖v' - w‖ < ε) ∧ (∀ x, x ∈ powerDomain X (s+1) ↔ x ∈ Dom P ∧ P x ∈ powerDomain X s) ∧
-  (∀ x ∈ powerDomain X s, P^s (X^σ x) → P^s x as σ ↓ 0) ∧ ∀ x ∈ powerDomain X (s+1), ‖P^s x‖ ≤ ‖P^(s+1) x‖'''
+type = '''(same X) (s : ℕ) (τ : ℝ) (hτ : 0 < τ) : LinearMap.range (X ^ τ).toLinearMap ≤ smoothDomain X ∧
+  (∀ v, ((X ^ τ) v, cfc (fun x : ℝ ↦ if x = 0 then 0 else (1 - Real.log x) ^ s * x ^ τ) X v) ∈ (generatorPower X s).graph) ∧
+  (∀ w, ∀ ε > 0, ∃ v v', (X ^ τ) v = (logResolvent X ^ s) v' ∧ ‖v' - w‖ < ε) ∧
+  (∀ x, x ∈ powerDomain X (s + 1) ↔ ∃ hx : x ∈ (stripGenerator X).domain, x + stripGenerator X ⟨x, hx⟩ ∈ powerDomain X s) ∧
+  (∀ x y, (x, y) ∈ (generatorPower X s).graph → (∀ σ : ℝ, 0 < σ → ((X ^ σ) x, (X ^ σ) y) ∈ (generatorPower X s).graph) ∧
+    Tendsto (fun σ : ℝ ↦ (X ^ σ) y) (𝓝[>] 0) (𝓝 y)) ∧
+  ∀ x y z, (x, y) ∈ (generatorPower X s).graph → (x, z) ∈ (generatorPower X (s + 1)).graph → ‖y‖ ≤ ‖z‖'''
 statement = '''Let $P=\one+\Gen{X}$, $s\in\NN$ and $\tau>0$. Then $\ran{X^\tau}\subset\Esm{X}$, and $P^sX^\tau$ is the value at $X$ of the continuous function $x\mapsto(1-\log x)^sx^\tau$, $0\mapsto0$. The subspace $\ran{X^\tau}$ is dense in $\Pdom{X}{s}$ for the norm $\norm{P^sx}$, and $X^\sigma x\to x$ in that norm as $\sigma\downarrow0$ for $x\in\Pdom{X}{s}$. Moreover $x\in\Pdom{X}{s+1}$ if and only if $x\in\Pdom{X}{1}$ and $Px\in\Pdom{X}{s}$, and $\norm{P^sx}\le\norm{P^{s+1}x}$ for such $x$.'''
 lean = "CftAnyons.powerDomain_core"

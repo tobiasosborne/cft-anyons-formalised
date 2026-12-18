@@ -3,7 +3,7 @@ title = "Lemma 1 of E1: functions of strips converge with the strips"
 kind = "lemma"
 strand = "limits"
 status = "accepted"
-accepted_sha256 = "0f941d0984dde14815eb22eb60c4a91084082a523c57b209f959e0fe81d6e300"
+accepted_sha256 = "cfd30f1034f953df78af319e5e8d07338c9ece0f692b9d8b822570798828bd85"
 rows = ["E1"]
 source_files = ["research/energy.md", "research/reviews/energy.md"]
 source_commit = "213a115"
@@ -13,7 +13,9 @@ reviewer = "Claude Opus 5.5 (high)"
 notes = '''Lemma 1 of energy.md §3. Part (b) of the source, for bounded functions on (0,1], is needed only for the
 unitaries x^{-it}. It is replaced by `unitary`, which has a shorter proof: on vectors Xw one has
 U_t X w = g_t(X) w with g_t continuous on [0,1], and ran X is dense. The source's splitting near 0 is avoided.
-The filter is arbitrary.'''
+The filter is arbitrary.
+
+Exact Lean forms per the E1 definitions design, approved by the advisor on 2026-12-18 (same statements made exact, accepted again without review). `(same X)` abbreviates `(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X)` with `[CompleteSpace H]`. Where membership in a domain is part of a claim it is stated by `∃ hx`, a dependent binder or graph membership, never by a cast. `ext g` is `fun z : ℂ ↦ Set.IccExtend zero_le_one (⇑g) z.re`, continuous on ℂ.'''
 
 [[input]]
 kind = "definition"
@@ -57,7 +59,7 @@ type = "U_t exists, is unitary, U_t X = g_t(X)"
 name = "functions"
 type = '''(S : StageEmbedding l H 𝓗) (T : ∀ i, H i →L[ℂ] H i) (h0 : ∀ i, 0 ≤ T i) (h1 : ∀ i, T i ≤ 1) (X : 𝓗 →L[ℂ] 𝓗) (hT : ∀ ξ, Tendsto (fun i ↦ S.J i (T i (S.Λ i ξ))) l (𝓝 (X ξ)))
   (y : ∀ i, H i) (y₀ : 𝓗) (hy : Tendsto (fun i ↦ S.J i (y i)) l (𝓝 y₀)) (𝒦 : Set C(Set.Icc (0:ℝ) 1, ℂ)) (h𝒦 : IsCompact 𝒦) :
-  (l.NeBot → 0 ≤ X ∧ X ≤ 1) ∧ ∀ ε > 0, ∀ᶠ i in l, ∀ g ∈ 𝒦, ‖S.J i (cfc (ext g) (T i) (y i)) - cfc (ext g) X y₀‖ < ε'''
+  (l.NeBot → 0 ≤ X ∧ X ≤ 1) ∧ ∀ ε > 0, ∀ᶠ i in l, ∀ g ∈ 𝒦, ‖S.J i (cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one (⇑g) z.re) (T i) (y i)) - cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one (⇑g) z.re) X y₀‖ < ε'''
 statement = '''Let a stage embedding with complete spaces along a nontrivial filter $l$ be given, $T_i\in\BH{\Hst{i}}$ with $0\le T_i\le\one$ and $\Emb{i}T_i\adj{\Emb{i}}\to X$ strongly. Then $0\le X\le\one$. If $y_i\in\Hst{i}$ and $\Emb{i}y_i\to y$, then $\Emb{i}g(T_i)y_i\to g(X)y$ for every $g\in\Cont{[0,1]}$, uniformly for $g$ in a norm-compact set. In particular $\Emb{i}g(T_i)\adj{\Emb{i}}\to g(X)$ strongly.'''
 lean = "CftAnyons.StageEmbedding.tendsto_cfc_apply"
 

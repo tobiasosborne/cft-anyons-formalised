@@ -14,7 +14,11 @@ uses = ["loewner-order", "log-resolvent-symbol", "bounded-operators"]
 id = "strip-generator"
 term = "generator of a strip"
 statement = '''Let $X$ be injective with $0\le X\le\one$. The generator $\Gen{X}=-\log X$ is the linear operator with domain $\ran{\lres{X}}$ and $\Gen{X}\lres{X}v=v-\lres{X}v$ for $v\in H$, that is $\one+\Gen{X}=\lres{X}^{-1}$. It is self-adjoint and positive, and the strip of thickness $t>0$ is $\ee^{-t\Gen{X}}=X^t$, the value at $X$ of $x\mapsto x^t$.'''
-lean = "CftAnyons.stripGenerator (X : H →L[ℂ] H) : H →ₗ.[ℂ] H"
+lean = """CftAnyons.stripGenerator (X : H →L[ℂ] H) : H →ₗ.[ℂ] H :=
+  (LinearMap.range ((CftAnyons.logResolvent X).toLinearMap.prod (LinearMap.id - (CftAnyons.logResolvent X).toLinearMap))).toLinearPMap"""
+notes = """The graph {(L v, v − L v)} with L = logResolvent X. Submodule.toLinearPMap is total: the domain is range L for every X, and
+the map is 0 when the graph is not one, that is when L is not injective. No hypothesis in the signature. The docstring names
+this junk value; the characterising lemmas (apply, graph) need 0 ≤ X ≤ 1 and X injective. Advisor ruling of 2026-12-18."""
 lean_status = "todo"
 uses = ["log-resolvent", "strip-generator-symbol", "range"]
 
@@ -22,7 +26,10 @@ uses = ["log-resolvent", "strip-generator-symbol", "range"]
 id = "strip-unitary"
 term = "unitary group of a strip generator"
 statement = '''Let $X$ be injective with $0\le X\le\one$ and $t\in\RR$. $\Ug{X}{t}$ is the unique bounded operator $U$ with $UX=g_t(X)$, where $g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$ and $g_t(0)=0$. It is unitary. Uniqueness holds because $X$ has dense range.'''
-lean = "CftAnyons.stripUnitary (X : H →L[ℂ] H) (t : ℝ) : H →L[ℂ] H"
+lean = """CftAnyons.stripUnitary (X : H →L[ℂ] H) (t : ℝ) : H →L[ℂ] H :=
+  if h : ∃ U : H →L[ℂ] H, U ∘L X = cfc (fun z : ℂ ↦ z * Complex.exp (-(t * Real.log ‖z‖) * Complex.I)) X then h.choose else 0"""
+notes = """g_t(z) = z e^{−it log‖z‖} is continuous on ℂ (Real.log 0 = 0), so the complex cfc has no side condition. The junk value
+is 0 when no such U exists. Existence, uniqueness and unitarity need 0 ≤ X ≤ 1 and X injective (strip-generator-calculus.basic)."""
 lean_status = "todo"
 uses = ["strip-generator", "strip-unitary-symbol", "unitary"]
 
@@ -35,6 +42,18 @@ lean_status = "todo"
 uses = ["strip-generator", "power-domain-symbol", "smooth-domain-symbol"]
 
 [[definition]]
+id = "generator-power"
+term = "power of one plus a strip generator"
+statement = '''Let $X$ be injective with $0\le X\le\one$, $P=\one+\Gen{X}$ and $s\in\NN$. $P^s$ is the linear operator with domain $\Pdom{X}{s}=\ran{\lres{X}^s}$ and $P^s\lres{X}^sv=v$ for $v\in H$. For $s=1$ it has the domain of $\Gen{X}$ and $Px=x+\Gen{X}x$.'''
+lean = """CftAnyons.generatorPower (X : H →L[ℂ] H) (s : ℕ) : H →ₗ.[ℂ] H :=
+  (LinearMap.range ((CftAnyons.logResolvent X ^ s).toLinearMap.prod LinearMap.id)).toLinearPMap"""
+lean_status = "todo"
+notes = """The graph {(L^s v, v)}. Total, with the zero map as junk when L^s is not injective; the domain is powerDomain X s for every X.
+The API must contain the lemma for s = 1: the domain is that of stripGenerator X and P x = x + stripGenerator X x
+(needs 0 ≤ X ≤ 1 and X injective). Mathlib has no monoid structure on LinearPMap, so P^s is not an iterate."""
+uses = ["power-domain", "log-resolvent", "strip-generator"]
+
+[[definition]]
 id = "smooth-domain"
 term = "smooth domain of a strip generator"
 statement = '''For $X$ as in power-domain, $\Esm{X}=\bigcap_{s\in\NN}\Pdom{X}{s}$.'''
@@ -45,7 +64,32 @@ uses = ["power-domain"]
 [[definition]]
 id = "strip-system"
 term = "strip system with uniform commutator bounds of order R"
-statement = '''Hypotheses (M), (N) and (C$_R$) of E1, bundled. A stage embedding $(\Hst{i},\Emb{i})$ with complete spaces along a filter $l$; a set of labels $p$ containing $0$; for each $i$ and $p$ an injective $X_{i,p}\in\BH{\Hst{i}}$ with $0\le X_{i,p}\le\one$, and $X_p\in\BH{\Hlim}$; a number $R\in\NN$ and constants $c_{r,p}\ge0$, such that the following hold. (M) $\Emb{i}X_{i,p}\adj{\Emb{i}}\to X_p$ strongly along $l$ for every $p$. (N) For all $\xi$ in a dense subset of $\Hlim$ and every $\varepsilon>0$ there is $h_0>0$ such that for each $h\in(0,h_0)$, eventually $\ip{\adj{\Emb{i}}\xi}{X_{i,0}^h\adj{\Emb{i}}\xi}\ge\norm{\xi}^2-\varepsilon$. (C$_R$) For all $i$ and $p$, $\Esm{X_{i,0}}$ is contained in the domain of $\Gen{X_{i,p}}$ and invariant under it, and $\norm{\ad_{P_i}^r(\Gen{X_{i,p}})z}\le c_{r,p}\norm{P_iz}$ for $z\in\Esm{X_{i,0}}$ and $0\le r\le R$, where $P_i=\one+\Gen{X_{i,0}}$ and the commutators are those of linear maps of $\Esm{X_{i,0}}$. Nothing is assumed about kernels of the $X_p$.'''
-lean = "CftAnyons.StripSystem"
+statement = '''Hypotheses (M), (N) and (C$_R$) of E1, bundled. A stage embedding $(\Hst{i},\Emb{i})$ with complete spaces along a filter $l$; a set of labels $p$ containing $0$; for each $i$ and $p$ an injective $X_{i,p}\in\BH{\Hst{i}}$ with $0\le X_{i,p}\le\one$, and $X_p\in\BH{\Hlim}$; a number $R\in\NN$ and constants $c_{r,p}\ge0$, such that the following hold. (M) $\Emb{i}X_{i,p}\adj{\Emb{i}}\to X_p$ strongly along $l$ for every $p$. (N) For all $\xi$ in a dense subset of $\Hlim$ and every $\varepsilon>0$ there is $h_0>0$ such that for each $h\in(0,h_0)$, eventually $\ip{\adj{\Emb{i}}\xi}{X_{i,0}^h\adj{\Emb{i}}\xi}\ge\norm{\xi}^2-\varepsilon$. (C$_R$) For all $i$ and $p$, $\Esm{X_{i,0}}$ is contained in the domain of $\Gen{X_{i,p}}$ and invariant under it, and $\norm{\ad_{P_i}^r(\Gen{X_{i,p}})z}\le c_{r,p}\norm{P_iz}$ for $z\in\Esm{X_{i,0}}$ and $0\le r\le R$, where $P_i=\one+\Gen{X_{i,0}}$ and the commutators are those of linear maps of $\Esm{X_{i,0}}$. Nothing is assumed about kernels of the $X_p$. In Lean the labels form a type $\kappa$ with a distinguished element $0$, completeness is given by instances, and the dense subset in (N) is a named field $N$.'''
+lean = """structure CftAnyons.StripSystem (l : Filter ι) (H : ι → Type*) [∀ i, NormedAddCommGroup (H i)] [∀ i, InnerProductSpace ℂ (H i)]
+    [∀ i, CompleteSpace (H i)] (𝓗 : Type*) [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
+    (κ : Type*) [Zero κ] (R : ℕ) where
+  S : StageEmbedding l H 𝓗
+  T : ∀ i, κ → H i →L[ℂ] H i
+  T_nonneg : ∀ i p, 0 ≤ T i p
+  T_le_one : ∀ i p, T i p ≤ 1
+  T_injective : ∀ i p, Function.Injective (T i p)
+  X : κ → 𝓗 →L[ℂ] 𝓗
+  tendsto_T : ∀ p ξ, Tendsto (fun i ↦ S.J i (T i p (S.Λ i ξ))) l (𝓝 (X p ξ))
+  N : Set 𝓗
+  dense_N : Dense N
+  norm_sq_sub_le : ∀ ξ ∈ N, ∀ ε > 0, ∃ h₀ > 0, ∀ h ∈ Set.Ioo (0 : ℝ) h₀, ∀ᶠ i in l,
+    ‖ξ‖ ^ 2 - ε ≤ (⟪S.Λ i ξ, (T i 0 ^ h) (S.Λ i ξ)⟫_ℂ).re
+  gen : ∀ i p, Module.End ℂ (smoothDomain (T i 0))
+  gen_spec : ∀ i p (z : smoothDomain (T i 0)),
+    ∃ hz : (z : H i) ∈ (stripGenerator (T i p)).domain, (gen i p z : H i) = stripGenerator (T i p) ⟨z, hz⟩
+  c : ℕ → κ → ℝ
+  c_nonneg : ∀ r p, 0 ≤ c r p
+  norm_comm_le : ∀ i p, ∀ r ≤ R, ∀ z,
+    ‖((((fun B ↦ ⁅1 + gen i 0, B⁆)^[r]) (gen i p) z : smoothDomain (T i 0)) : H i)‖ ≤ c r p * ‖((1 + gen i 0) z : H i)‖"""
+notes = """Advisor ruling of 2026-12-18: the labels are a type κ with Zero, completeness is by instances, the dense set of (N) is the
+field N. The same content as the statement; no module reopened. (C_R) is encoded by gen, which gen_spec determines uniquely:
+such a gen exists exactly when Esm(T i 0) lies in the domain of stripGenerator (T i p) and is invariant under it. P_i = 1 + gen i 0
+is written out. The bracket is the commutator ⁅·,·⁆ under the local instance LieRing.ofAssociativeRing (audit B6).
+The example next to the structure is the scalar case T = X = (1/2)•1 on ℂ: generator log 2, P = 1 + log 2, c = 1."""
 lean_status = "todo"
-uses = ["stage-embedding", "strip-generator", "smooth-domain", "commutator"]
+uses = ["stage-embedding", "strip-generator", "smooth-domain", "commutator", "loewner-order"]
