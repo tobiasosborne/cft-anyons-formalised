@@ -39,8 +39,8 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | carrier: review of selector-path and unit-clock-code (drafts, 52d0d59) | carrier: Lean of selector-sectors and selector-hopping with the definitions task, then Lean of the three compression modules. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | free | carrier: proofs of selector-assembly and selector-unit-limit. modes: proof of ratio-bank-line, now with measurable G. limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Opus | free | carrier: review of selector-assembly and selector-unit-limit, then Lean of selector-sectors and selector-hopping with the definitions task, then Lean of the three compression modules. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | carrier: proofs of selector-assembly and selector-unit-limit, to be landed as drafts | modes: proof of ratio-bank-line, now with measurable G. limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free. Two reviews so far, bottom-energies and ratio-bank-kernel (f4ace2e), each with all three planted errors found | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | free | Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief. ratio-bank-unitary took 31 minutes. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line limit, and used a large part of a Muse session: check the Muse session window before a long task |
 
