@@ -30,9 +30,6 @@ Rules for all strands.
 
 ## Slots and queue
 
-**Paused on 2026-12-18 (Tobias).** Nothing new starts until Tobias says so. The advisor's heartbeat is off. The
-Muse proof of ratio-bank-phase is merged (f45ed07). Nothing is running.
-
 **One subagent at a time, across all model classes (Tobias, 2026-12-18).** The advisor hands out one task, waits
 for it to land, then hands out the next. The model for each task is the one with the most room under pace. The table
 is the queue, not a set of parallel slots. Tobias allowed the Muse task to start next to the first Opus task.
@@ -42,8 +39,8 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | free | carrier (the orchestrator itself, no worker): the eight interfaces of item 4, then their proofs. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | free | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Opus | carrier (the orchestrator itself, no worker): the eight interfaces of item 4 | carrier: proofs of item 4. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43) | limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free. It reviewed bottom-energies and found all three planted errors of the control (ddee3aa) | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | free | Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief. ratio-bank-unitary took 31 minutes. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line limit, and used a large part of a Muse session: check the Muse session window before a long task |
 
