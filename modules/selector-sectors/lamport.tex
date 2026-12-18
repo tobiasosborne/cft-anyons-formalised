@@ -1,0 +1,148 @@
+\modulehead{selector-sectors}{The clock selector and the hopping on the sum over words: positivity and sectors}
+\begin{statement}
+Let $Q$ be a finite type with decidable equality and let $n\in\NN$. For
+each word $w$ in the letters of \dref{clock-letter} on $\upto{n}$ let
+$F_w$ be a complete finite-dimensional complex inner product space, and
+let $x$ range over the sum of \dref{word-space}. For each clock move edge
+$e$ let $M_e$ be a complete finite-dimensional complex inner product
+space. Fix $\delta\in\RR$ and arbitrary continuous complex-linear maps
+$\alpha_e\colon F_{\mathrm{src} e}\to M_e$ and
+$\beta_e\colon F_{\mathrm{tgt} e}\to M_e$. Write $C$ for the
+selector in \dref{clock-selector} with these data. For arbitrary
+$p\colon Q\to\CC$ and continuous complex-linear
+$h_e\colon F_{\mathrm{src} e}\to F_{\mathrm{tgt} e}$
+on the hop edges, write $G$ for \dref{mark-hopping} with these data.
+
+\textbf{nonneg.} $0\le C$ in the order of \dref{loewner-order}.
+
+\textbf{marks.} For every $A\subseteq\upto{n}$ and every $x$, if at each
+$w$ with $x_w\ne0$ the letter $w_t$ is a mark exactly when $t\in A$,
+then the same condition holds at each $w$ with $(Cx)_w\ne0$.
+
+\textbf{count.} For every $k\in\NN$ and every $x$, if each $w$ with
+$x_w\ne0$ has mark count $k$, then each $w$ with $(Gx)_w\ne0$ has
+mark count $k$.
+
+\textbf{legal.} If $n\ge2$ and every $w$ with $x_w\ne0$ is legal and
+has exactly one mark, then every $w$ with $(Cx)_w\ne0$ is legal and
+has exactly one mark.
+
+\textbf{illegal.} If $n\ge2$ and every $w$ with $x_w\ne0$ is illegal
+and has exactly one mark, then $\norm{x}^2\le\RePart\ip{x}{Cx}$.
+\end{statement}
+
+\begin{proof}
+Let $j^+$ be the cyclic successor of $j$, let $S(w)$ be the set of sites
+where $w$ carries a mark, and let $v(w)$ be its violation count. Let $D$
+act diagonally by $v(w)\one$ on $F_w$, and let $R_e$ be the row of a
+clock move edge $e$.
+
+\step{1}{1} If $n=0$ or $n=1$, the clock move and hop edge sets are empty.
+\pf At $n=0$ no site can anchor an edge. At $n=1$ the sites $j$ and $j^+$
+coincide. Each source pair in \dref{clock-move} consists of two distinct
+letters by \dref{clock-letter}, as does the source pair in \dref{hop-edge}.
+No such pair occurs at a single site.
+
+\step{1}{2} For all $x$, the violation term in $\ip{x}{Cx}$ is
+$\ip{x}{Dx}=\sum_w v(w)\norm{x_w}^2$, and
+$C=D+\sum_e\adj{R_e}R_e$.
+\pf The first equality is the component formula for the inner product in
+\dref{word-space} applied to \dref{block-diagonal}. By the adjoint
+identity, $\ip{x}{\adj{R_e}R_ex}=\norm{R_ex}^2$ for the row of
+\dref{move-row}. The right side therefore has the quadratic form in
+\dref{clock-selector}. To see that this fixes the operator, let $T$ be
+the difference of the two operators. Expanding
+$\ip{u+b}{T(u+b)}=0$ and $\ip{u+ib}{T(u+ib)}=0$ and using the vanishing
+diagonals gives both the sum and the difference of $\ip{u}{Tb}$ and
+$\ip{b}{Tu}$ equal to zero. Taking $u=Tb$ gives $Tb=0$ for all $b$.
+
+\step{1}{3} $C\ge0$.
+\pf Each scalar $v(w)$ is a natural-number count by
+\dref{violation-count}, so $D$ is self-adjoint with nonnegative form.
+Each $\adj{R_e}R_e$ is self-adjoint by the adjoint identities and has
+nonnegative form by $\langle1\rangle2$. Use \dref{loewner-order}.
+
+\step{1}{4} For each clock move edge, its source and target words have the
+same mark sites. The target pair is allowed, as is the source pair.
+\pf By \dref{clock-move}, \dref{clock-adjacency} and \dref{clock-mark},
+the five constructors have the following pairs and marked slots:
+\[
+\begin{array}{c|c|c}
+\text{source} & \text{target} & \text{marked slot in both}\\ \hline
+B^0_qR & A_qH_q & \text{first}\\
+H_qR & L_qH_q & \text{none}\\
+L_qB^1_q & H_qA_q & \text{second}\\
+B^0_qR & P_qG_{q,1} & \text{first}\\
+G_{q,i}R & D_{q,i}G_{q,i+1} & \text{none}
+\end{array}
+\]
+The two pairs in each row appear in the allowed list with the move's
+index bounds. By $\langle1\rangle1$ an edge has $n\ge2$, so the two
+sites are distinct, including at the wrap for $n=2$. By
+\dref{clock-move-edge-source}, \dref{clock-move-edge-target} and
+\dref{pair-replacement}, the other sites are unchanged. At $n=2$ the
+last row has no admissible index.
+
+\step{1}{5} Let $P$ be any predicate on words. If for every clock move
+edge $P$ holds at its source exactly when it holds at its target, then
+$x_w=0$ outside $P$ implies $(Cx)_w=0$ outside $P$.
+\pf For an edge whose endpoints both fail $P$, both components of $x$
+in its row vanish, so $R_ex=0$ by \dref{move-row}. For an edge whose
+endpoints both satisfy $P$, fix a word $w$ outside $P$. For every $y$
+supported at $w$, $R_ey=0$ because both endpoint components of $y$
+vanish. Thus $\ip{y}{\adj{R_e}R_ex}=\ip{R_ey}{R_ex}=0$.
+Choosing $y_w=(\adj{R_e}R_ex)_w$ shows that this component is zero.
+The diagonal term vanishes at $w$ because $x_w=0$. Now use
+$\langle1\rangle2$. This argument uses the endpoint condition on each
+summand separately, even if endpoints coincide or if edges share endpoints.
+
+\step{1}{6} $C$ preserves the words with mark sites exactly $A$, for
+each $A\subseteq\upto{n}$.
+\pf Apply $\langle1\rangle5$ with $P(w)$ given by $S(w)=A$,
+using $\langle1\rangle4$.
+
+\step{1}{7} Each hop edge has the same mark count at its source and target.
+\pf By $\langle1\rangle1$ its two sites are distinct.
+By \dref{hop-edge-source}, \dref{hop-edge-target} and
+\dref{pair-replacement}, the pair $B^0_qR$ becomes $RB^0_q$ and all
+other sites are unchanged. Each pair has one mark by \dref{clock-mark},
+so \dref{mark-count} gives the equality.
+
+\step{1}{8} $G$ preserves words with mark count $k$, for each $k\in\NN$.
+\pf In \dref{mark-hopping} the diagonal terms preserve support. The
+block of $h_e$ reads only the source and writes only the target by
+\dref{block-operator}. Its adjoint reads only the target and writes only
+the source, as follows by pairing with a vector supported at a single
+word and applying the adjoint identity. With $\langle1\rangle7$ each
+block and each adjoint preserves the stated support. So does their finite
+linear combination, including when the edge set is empty.
+
+\step{1}{9} For $n\ge2$ the source of a clock move edge is legal with one
+mark if and only if its target is legal with one mark.
+\pf If either word has mark count one, \dref{mark-count} gives a unique
+marked site. For a legal source, apply \mref{clock-words.moves} to the
+forward move at the site of the edge. For a legal target, apply it to
+the reverse move at the same site, using the target pair from
+$\langle1\rangle4$. Replacing that pair by the original pair recovers
+the source, since the sites are distinct and all other letters are
+unchanged by \dref{pair-replacement}. The input gives a legal word
+with its unique mark at the same site in both cases.
+
+\step{1}{10} For $n\ge2$, $C$ preserves legal one-mark words.
+\pf Use $\langle1\rangle5$ with $P(w)$ given by legality and mark count
+one, and $\langle1\rangle9$.
+
+\step{1}{11} For $n\ge2$ and $x$ supported on illegal one-mark words,
+the diagonal contribution to $\RePart\ip{x}{Cx}$ is at least $\norm{x}^2$.
+\pf By \dref{clock-word}, an illegal word has a site where the pair
+fails \dref{clock-adjacency}. The count in \dref{violation-count}
+then gives $v(w)\ge1$. Thus
+$v(w)\norm{x_w}^2\ge\norm{x_w}^2$ at every word with $x_w\ne0$, and both
+sides vanish at $x_w=0$. Sum and use $\langle1\rangle2$ and the squared
+norm formula of \dref{word-space}. The row squares only increase the
+form, so the claimed lower bound holds directly on the given vector.
+
+\qedstep{1} \pf The outputs in order are $\langle1\rangle3$,
+$\langle1\rangle6$, $\langle1\rangle8$, $\langle1\rangle10$ and
+$\langle1\rangle11$.
+\end{proof}

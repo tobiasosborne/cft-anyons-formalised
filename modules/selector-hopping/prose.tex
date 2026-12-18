@@ -1,0 +1,68 @@
+Suppose first that $n\ge2$. For a word $w$ let $S(w)$ be the set of
+marked sites. Grouping the word components according to this set is a
+unitary from the sum in \dref{word-space} onto the sum of the spaces
+$F_A=\bigoplus_{w:\,S(w)=A}F_w$. Its inverse reads each word component
+from its unique group, and the sum of the component inner products is
+unchanged. Let $v_A$ be the grouped components of $x$. Then
+$\sum_A\norm{v_A}^2=\norm{x}^2$, and the mark count is the scalar
+$\card{A}$ on $F_A$. A group with no words contributes a zero space.
+
+Write $a^+$ for the cyclic successor of $a$. A hop at $a$ replaces
+$B^0_qR$ by $RB^0_q$ at $a,a^+$, so it belongs to the hard-core move
+$(A,a)$, where $A$ is the mark set of its source. Its target belongs to
+$A^a=(A\setminus\{a\})\cup\{a^+\}$ by \dref{hop-edge} and
+\dref{hardcore-move}. Fix the move $(A,a)$. The source word determines
+$q$ at $a$, so it determines the hop within this group. The target word
+determines $q$ at $a^+$ and recovers the source by reversing the
+replacement at the two distinct sites. Thus distinct hop edges in
+a group have distinct sources and distinct targets.
+
+For each move let $X_{A,a}\colon F_A\to F_{A^a}$ be the sum of the
+blocks $p_q h_e$ of its hops. For $y\in F_A$, the squared norm
+$\norm{X_{A,a}y}^2$ is the sum of the squared norms of $p_qh_e$
+applied to the source components, because the target words are
+distinct. Each term is at most the squared norm of its source
+component since $\norm{p_q}=1$ and $\norm{h_e}\le1$. Distinct sources
+give the bound $\norm{X_{A,a}y}^2\le\norm{y}^2$, so $X_{A,a}$
+is a contraction, also when the group has no hops. The map is zero
+on any word with $A_q$, $B^1_q$ or $P_q$ at $a$, since the hop requires
+$B^0_q$ there. It is also zero on word components whose letter at
+$a^+$ is different from $R$.
+
+Under the unitary, the sum of forward blocks in \dref{mark-hopping}
+is the sum of the blocks of these $X_{A,a}$, as can be seen by
+reading the same source and writing the same target components.
+The backward sum is its adjoint. The two opposite moves between
+singleton sets on the two-site ring are indexed separately by their
+departure sites. The diagonal is $2k-n^{-2}(k-1)$ on a configuration
+with $k$ marks, with the subtraction taken in $\RR$. Thus the real
+quadratic form of $G$ on $x$ is the sum over $k$ of the forms
+\[
+  2k\sum_{\card{A}=k}\norm{v_A}^2
+  -2\sum_{(A,a):\,\card{A}=k}\RePart\ip{v_{A^a}}{X_{A,a}v_A}
+  -\frac{k-1}{n^2}\sum_{\card{A}=k}\norm{v_A}^2 .
+\]
+The two off-diagonal contributions for each move are conjugate
+inner products. The form at $k=0$ is $n^{-2}$ times the squared
+norm of that component, since there are no moves. If $x$ is
+supported off mark count one, its component at $k=1$ is zero.
+The bound of \mref{hardcore-hopping.mark_count} on every other
+cardinality gives at least $n^{-2}\sum_{\card{A}=k}\norm{v_A}^2$.
+Summing gives \textbf{form\_ge}.
+
+For the direct \textbf{one\_mark} bound at $n\ge2$, any contributing
+hop has one mark at both endpoints. Each source word determines its
+departure site by its unique mark, and each target word determines the
+departure site as the cyclic predecessor of its own unique mark.
+At that site a word determines the edge in either direction by
+the pair replacement argument above. Hence each word contributes
+to at most one squared source norm and at most one squared target
+norm when summing over these hops. For an edge with source $s$ and
+target $t$, expanding $0\le\norm{x_t+p_qh_e x_s}^2$ bounds the
+negative real hopping contribution by $\norm{x_t}^2+\norm{x_s}^2$.
+The whole hopping contribution is therefore at most $2\norm{x}^2$.
+The diagonal contributes another $2\norm{x}^2$ because the chemical
+term vanishes on one mark. At $n=1$ no hop can occur since the two
+letters of its source pair would occupy the same site. The bound
+then follows from the diagonal alone. At $n=0$ the only word is
+empty and the one-mark support hypothesis forces $x=0$.

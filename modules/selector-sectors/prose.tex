@@ -1,0 +1,58 @@
+Let $v(w)$ be the violation count from \dref{violation-count}, and let
+$R_e$ be the row from \dref{move-row} for the edge $e$. In the sum of
+\dref{word-space}, let $D$ act on $F_w$ by the scalar $v(w)$. The form
+in \dref{clock-selector} is that of $D+\sum_e\adj{R_e}R_e$. Expanding
+the form on $u+b$ and $u+ib$ recovers the inner product with the operator
+between arbitrary $u$ and $b$, so this is $C$ as an operator. The diagonal
+$D$ is self-adjoint with nonnegative coefficients, and each row square
+is self-adjoint with quadratic form $\norm{R_ex}^2$. This proves
+\textbf{nonneg} by \dref{loewner-order}.
+
+A clock move or hop needs two distinct source letters. There are no
+edges when $n=0$ (no sites) or $n=1$ (a site is its own successor).
+For every other $n$, pair replacement changes just the two distinct
+sites of the edge. This includes the wrapped pair at $n=2$. In the
+five constructors of \dref{clock-move}, $B^0_qR\to A_qH_q$ and
+$B^0_qR\to P_qG_{q,1}$ keep the mark in the first slot,
+$L_qB^1_q\to H_qA_q$ keeps the mark in the second slot, and
+$H_qR\to L_qH_q$ and $G_{q,i}R\to D_{q,i}G_{q,i+1}$ have two
+ordinary letters on each side. The mark types are those in
+\dref{clock-mark}, and each pair appearing in the five moves belongs
+to \dref{clock-adjacency} with the indicated index restrictions. In
+particular the final move has no instance when $n=2$.
+
+To check support, let $P$ be a predicate on words that holds at one
+endpoint of a clock move edge exactly when it holds at the other. If $x$
+is supported on $P$ and both endpoints fail $P$, the row applied to $x$
+vanishes. If both endpoints satisfy $P$, then at any word outside $P$
+the row square has zero component. Indeed a vector supported at that
+word is annihilated by the row, so its inner product against the row
+square applied to $x$ is zero by adjointness. The diagonal preserves
+every word. Hence $C$ preserves support on $P$. The argument applies
+edge by edge, including when edges share endpoints. Taking $P$ to
+specify exactly a given set of mark sites proves \textbf{marks}.
+
+For \textbf{count}, each hop is $B^0_qR\to RB^0_q$ at its two sites
+by \dref{hop-edge} and \dref{pair-replacement}, so both words have the
+same mark count. The block of $h_e$ writes only at the target, reading
+only the source, and its adjoint writes only at the source, reading only
+the target. This follows by testing the adjoint identity against
+vectors supported at one word. Thus each term of \dref{mark-hopping}
+preserves support at any specified count, including the diagonal terms
+and the case of an empty hop sum.
+
+If $n\ge2$ and either endpoint of a clock move is legal with mark count
+one, the count gives a unique mark site. Apply \mref{clock-words.moves}
+in the direction starting from that endpoint. In the reverse direction
+replacing the target pair by the source pair recovers the source word
+because the sites are distinct and the letters elsewhere agree.
+Thus legality with one mark holds at both endpoints whenever it holds
+at either. Apply the support argument with this predicate to obtain
+\textbf{legal}.
+
+For \textbf{illegal}, each word with $x_w\ne0$ fails an adjacency test,
+including the cyclic test at the wrap when applicable. It contributes at
+least $\norm{x_w}^2$ to the violation form because $v(w)\ge1$. At words
+where $x_w=0$ both contributions vanish. Therefore the violation form
+alone is at least $\sum_w\norm{x_w}^2=\norm{x}^2$. The row squares are
+nonnegative, which gives the lower bound on $C$ directly.

@@ -1,0 +1,154 @@
+\modulehead{selector-hopping}{The hopping operator selects one mark}
+\begin{statement}
+Let $Q$ be a finite type with decidable equality and let $n\in\NN$. For
+each word $w$ in the letters of \dref{clock-letter} on $\upto{n}$ let
+$F_w$ be a complete finite-dimensional complex inner product space.
+Let $p\colon Q\to\CC$ satisfy $\norm{p_q}=1$ for every $q$, and for each
+hop edge $e$ let $h_e\colon F_{\mathrm{src} e}\to F_{\mathrm{tgt} e}$ be
+a continuous complex-linear map with $\norm{h_e}\le1$. Let $G$ be
+\dref{mark-hopping} for these data and let $x$ range over the sum in
+\dref{word-space}.
+
+\textbf{form\_ge.} If $n\ge2$ and every word $w$ with $x_w\ne0$ has
+mark count different from $1$, then
+\[
+  \bigl((n:\RR)^2\bigr)^{-1}\norm{x}^2\le\RePart\ip{x}{Gx}.
+\]
+
+\textbf{one\_mark.} If every word $w$ with $x_w\ne0$ has mark count
+$1$, then $\RePart\ip{x}{Gx}\le4\norm{x}^2$.
+\end{statement}
+
+\begin{proof}
+Let $S(w)$ be the set of sites where the word $w$ has a mark, let $j^+$
+be the cyclic successor of $j$, and write $s_e,t_e,q_e$ for the source
+word, target word and label of a hop edge $e$. Let $X_e$ be the block
+operator of $h_e$ on the word sum, as in \dref{mark-hopping}.
+
+\step{1}{1} If $n=0$ or $n=1$, the hop set is empty and
+\textbf{one\_mark} holds.
+\pf At $n=0$ there is no site and every word has zero marks, so the
+support hypothesis forces $x=0$. At $n=1$ the two sites coincide, and
+the distinct letters $B^0_q,R$ cannot occupy the same site
+(\dref{clock-letter}, \dref{hop-edge}). On the one-mark support the
+diagonal of \dref{mark-hopping} acts by $2$, since the chemical term
+vanishes, so the real form is $2\norm{x}^2\le4\norm{x}^2$.
+
+For the remaining steps let $n\ge2$.
+
+\step{1}{2} For each set $A\subseteq\upto{n}$ let
+$F_A=\bigoplus_{w:\,S(w)=A}F_w$. Regrouping components gives a
+unitary $U$ from the word sum onto $\bigoplus_A F_A$. If $v=Ux$, then
+$\sum_A\norm{v_A}^2=\norm{x}^2$, and the mark count acts on $F_A$
+by the scalar $\card{A}$.
+\pf Each word belongs to exactly one summand. Regrouping is complex
+linear and preserves the inner product by reindexing the sum from
+\dref{word-space}. The inverse reads the $w$-component in group $S(w)$.
+The scalar assertion follows from \dref{mark-count}. A group with
+no words is a zero space.
+
+\step{1}{3} Every hop edge at site $a$ belongs to the unique hard-core
+move $(S(s_e),a)$, and $S(t_e)=S(s_e)^a$.
+\pf By \dref{hop-edge}, $a$ is marked and $a^+$ is unmarked in its
+source. By \dref{hop-edge-target} and \dref{pair-replacement}, the
+distinct sites $a,a^+$ exchange their marked and ordinary status,
+and the other sites are unchanged. This is exactly the target in
+\dref{hardcore-move}, so the two configurations have equal cardinality.
+
+\step{1}{4} In the group of hop edges of any one move $(A,a)$, source
+words are distinct for distinct edges, and target words are distinct
+for distinct edges.
+\pf In this group $a$ is fixed. The source word at $a$ determines
+$q_e$ from $B^0_{q_e}$, so the source word and $a$ determine the
+triple of \dref{hop-edge}. From the target word the letter at $a^+$
+determines $q_e$. Replacing $RB^0_{q_e}$ there by the ordered pair
+$B^0_{q_e}R$ at $a,a^+$ recovers the source, by
+\dref{hop-edge-source}, \dref{hop-edge-target} and
+\dref{pair-replacement}. These arguments use distinct sites and
+apply at the wrap, including $n=2$. Equal endpoints of two edges on
+the same side in a fixed group thus identify the edge itself.
+
+\step{1}{5} For each move $(A,a)$, let $X_{A,a}\colon F_A\to F_{A^a}$
+sum the blocks $p_{q_e}h_e$ of the edges in its group from
+$\langle1\rangle3$. Then $X_{A,a}$ is a contraction. Its restriction
+to a word whose mark at $a$ is $A_q$, $B^1_q$ or $P_q$ is zero.
+\pf By $\langle1\rangle4$ each target component receives at most
+one term. For any $y\in F_A$ the squared output norm is
+\[
+  \norm{X_{A,a}y}^2=
+  \sum_{e\ \text{in }(A,a)}\norm{p_{q_e}h_e y_{s_e}}^2
+  \le \sum_{e\ \text{in }(A,a)}\norm{y_{s_e}}^2
+  \le \norm{y}^2 .
+\]
+The first inequality uses the two norm hypotheses and the second uses
+distinct sources from $\langle1\rangle4$. This proves the operator
+norm bound in \dref{contraction}, also for a zero vector or an empty
+group. The indicated letters cannot be the $B^0_q$ required in
+\dref{hop-edge}, so such word components give zero.
+
+\step{1}{6} Conjugating $G$ by $U$ gives the operator whose diagonal
+on $F_A$ is $2\card{A}-n^{-2}(\card{A}-1)$ and whose hopping part
+is the negative sum of the blocks $X_{A,a}$ and their adjoints.
+\pf For a fixed $(A,a)$, the sum of the conjugated blocks
+$p_{q_e}X_e$ in its group reads only $F_A$ and writes only $F_{A^a}$
+by $\langle1\rangle3$. The component formula in \dref{block-operator}
+identifies it with the block of $X_{A,a}$ in $\langle1\rangle5$.
+Conjugation by the unitary in $\langle1\rangle2$ commutes with
+taking adjoints, and $\adj{(p_{q_e}X_e)}=\conj{p_{q_e}}\adj{X_e}$.
+Now sum over the partition of edges from $\langle1\rangle3$ and
+use the diagonal action in $\langle1\rangle2$ and the formula of
+\dref{mark-hopping}. At $n=2$ the two moves between the singleton
+sets have different starting sites and each retains its own summand.
+
+\step{1}{7} Let $v=Ux$. Then $\RePart\ip{x}{Gx}=\sum_{k=0}^n g_k$,
+where
+\[
+ g_k=2k\sum_{\card{A}=k}\norm{v_A}^2
+     -2\sum_{(A,a):\,\card{A}=k}\RePart\ip{v_{A^a}}{X_{A,a}v_A}
+     -\frac{k-1}{n^2}\sum_{\card{A}=k}\norm{v_A}^2 .
+\]
+Here the coefficient $(k-1)/n^2$ is computed in $\RR$.
+\pf By $\langle1\rangle6$ all terms are within one cardinality.
+The direct sum inner product pairs a move block with $v_{A^a}$,
+and the adjoint contributes the complex conjugate of that term.
+The diagonal contributes the displayed scalar times the component
+norm squared. This is the form of \mref{hardcore-hopping.mark_count}
+at cardinality $k$.
+
+\step{1}{8} Under the support hypothesis in \textbf{form\_ge},
+$\RePart\ip{x}{Gx}\ge n^{-2}\norm{x}^2$.
+\pf For each $k\ne1$, apply \mref{hardcore-hopping.mark_count} to the
+spaces of $\langle1\rangle2$, the moves of \dref{hardcore-move},
+the contractions of $\langle1\rangle5$ and the components $v_A$
+with $\card{A}=k$. It gives $g_k\ge n^{-2}\sum_{\card{A}=k}\norm{v_A}^2$.
+At $k=0$ there are no moves and the formula in $\langle1\rangle7$
+gives equality. At $k=1$ all components vanish by the support
+hypothesis, giving zero on both sides. Sum using $\langle1\rangle7$
+and the norm identity in $\langle1\rangle2$.
+
+\step{1}{9} Among the edges with one-mark source, each word occurs as
+a source at most once and as a target at most once.
+\pf The source determines the departure site as its unique marked site.
+The target also has one mark by $\langle1\rangle3$, and determines the
+departure site as the cyclic predecessor of its unique marked site.
+Thus in either case the word determines the site $a$. The source
+determines $A=S(s_e)$, and in the target case reversing the swap
+recovers the source word. Apply $\langle1\rangle4$. In particular
+the two possible directions on the two-site ring do not repeat a
+word on the same side of this sum.
+
+\step{1}{10} For $x$ supported at mark count one,
+$\RePart\ip{x}{Gx}\le4\norm{x}^2$.
+\pf The diagonal contributes $2\norm{x}^2$ by \dref{mark-hopping}.
+A hop and its adjoint contribute
+$-2\RePart\ip{x_{t_e}}{p_{q_e}h_e x_{s_e}}$. This is at most
+$\norm{x_{t_e}}^2+\norm{x_{s_e}}^2$, by expanding
+$0\le\norm{x_{t_e}+p_{q_e}h_e x_{s_e}}^2$ and using the norm hypotheses.
+By $\langle1\rangle3$ the edges outside mark count one have both
+components zero. In the remaining sum, each of the source and target
+norm sums is at most $\norm{x}^2$ by $\langle1\rangle9$.
+The bound holds also when any of these sums is empty or $x=0$.
+
+\qedstep{1} \pf The lower bound is $\langle1\rangle8$. The upper bound
+is $\langle1\rangle10$ for $n\ge2$ and $\langle1\rangle1$ for $n<2$.
+\end{proof}
