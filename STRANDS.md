@@ -39,8 +39,8 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | carrier: Lean of selector-assembly and selector-unit-limit | fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | free | modes: proof of ratio-bank-line, now with measurable G. limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Opus | free | fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | modes: proof of ratio-bank-line, with measurable G | limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free. Two reviews so far, bottom-energies and ratio-bank-kernel (f4ace2e), each with all three planted errors found | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | free | Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief. ratio-bank-unitary took 31 minutes. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line limit, and used a large part of a Muse session: check the Muse session window before a long task |
 
@@ -71,12 +71,15 @@ The interfaces are on main as `open` (a257807), and the advisor checked the cons
 L10 §3 and L14 §3. A ninth module, selector-unit-limit, takes the limit for the unit-only code. Proofs in this order:
 1. selector-sectors, selector-hopping (with the definitions task in Lean); 2. hopping-compression,
 program-compression, coherent-idle; 3. selector-path, unit-clock-code; 4. selector-assembly, selector-unit-limit.
-All nine have accepted Lamport proofs (c341b3b): five waived, four reviewed by Opus. The Lean follows in the
-same groups. K5 has one block per mark position, because in L10 (4) the program compresses to K only on the coherent
+All nine are verified (9bc8882): five proofs waived, four reviewed by Opus. K5 has one block per mark position, because in L10 (4) the program compresses to K only on the coherent
 state; L14 has equal blocks.
 
 Categorical input enters as visible hypotheses that the unit-only scalar code satisfies. Fusion proves them
 later from A1 and L7 §§1 to 3. The compatibility condition of `clock-gap` is a named input at every use.
+
+Still missing for L10, L14 and L15 as rows: K1 to K6 with the chart for the actual ring space, and the unitary
+from its letter part onto the sum over words (fusion); a limit module for the actual code at the powers of L10,
+like selector-unit-limit; the twist for the phase in L10 (5). No module covers L7 for a non-simple puncture.
 
 ## modes: one-particle waves, banks and Fock space
 
