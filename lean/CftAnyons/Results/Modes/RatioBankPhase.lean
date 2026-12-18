@@ -162,9 +162,9 @@ theorem card_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset ℝ)
   rw [hcardA', hcardA]
   omega
 
-set_option maxHeartbeats 1600000 in
--- The proof is a single long computation with the label sets and the matched families in
--- scope, and exceeds the default heartbeat budget for one command.
+-- heartbeats: one long computation with the label sets and matched families kept in scope.
+set_option maxHeartbeats 400000 in
+-- One long computation with the label sets and matched families in scope.
 /-- The bank at twist `α ∈ {1/2, 1}` acts on an excited occupation set wedged with the
 filled detail ring `0` by multiplying with the sea phase. The set `A` is the occupied
 coarse label set, obtained by removing the labels `R` from the coarse sea and adding the
