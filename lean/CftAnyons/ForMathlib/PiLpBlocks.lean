@@ -18,6 +18,30 @@ namespace PiLp
 variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace 𝕜 (F i)]
 
+omit [Fintype ι] [DecidableEq ι] in
+/-- A component of a finite sum is the sum of the components. -/
+@[simp]
+theorem sum_apply {κ : Type*} (s : Finset κ) (x : κ → PiLp 2 F) (i : ι) :
+    (∑ a ∈ s, x a) i = ∑ a ∈ s, x a i := by
+  rw [WithLp.ofLp_sum, Finset.sum_apply]
+
+omit [DecidableEq ι] in
+/-- Two vectors whose supports are disjoint are orthogonal. -/
+theorem inner_eq_zero_of_disjoint {x y : PiLp 2 F} (h : ∀ i, x i = 0 ∨ y i = 0) :
+    ⟪x, y⟫_𝕜 = 0 := by
+  rw [PiLp.inner_apply]
+  refine Finset.sum_eq_zero fun i _ ↦ ?_
+  rcases h i with h | h <;> simp [h]
+
+omit [Fintype ι] in
+/-- Scalars pull out of a single component. -/
+theorem single_smul (i : ι) (c : 𝕜) (v : F i) : single 2 i (c • v) = c • single 2 i v := by
+  ext j
+  by_cases h : j = i
+  · subst h
+    simp
+  · simp [single_eq_of_ne _ h]
+
 /-- Pairing with a vector supported at one index in the first slot reads that component. -/
 theorem inner_single_left (i : ι) (v : F i) (x : PiLp 2 F) :
     ⟪single 2 i v, x⟫_𝕜 = ⟪v, x i⟫_𝕜 := by

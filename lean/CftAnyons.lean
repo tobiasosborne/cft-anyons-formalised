@@ -7,6 +7,7 @@ import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
+import CftAnyons.Defs.ClockKernelVector
 import CftAnyons.Defs.ClockPath
 import CftAnyons.Defs.ClockPathChart
 import CftAnyons.Defs.ClockSelector
@@ -92,6 +93,7 @@ import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
+import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -99,16 +101,19 @@ import CftAnyons.Results.Carrier.BottomEnergies
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockGapSpin
 import CftAnyons.Results.Carrier.ClockWords
+import CftAnyons.Results.Carrier.CoherentIdle
 import CftAnyons.Results.Carrier.CoherentMarkGap
 import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.HardcoreHopping
 import CftAnyons.Results.Carrier.HardcoreRingBound
+import CftAnyons.Results.Carrier.HoppingCompression
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
+import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.SelectorHopping
