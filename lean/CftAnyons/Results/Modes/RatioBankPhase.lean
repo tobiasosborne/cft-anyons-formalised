@@ -17,6 +17,7 @@ public import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.ForMathlib.ExteriorPowerDet
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.PermInversions
+import CftAnyons.ForMathlib.PhaseProducts
 
 /-! # The bank of any ratio gives the Neveu–Schwarz and Ramond seas the same phase
 
@@ -69,13 +70,6 @@ theorem seaPhase_one_eq_half :
         Complex.I)
     c 1 = c (1 / 2) := by
   intro c
-  have hexp : ∀ x y : ℝ, Complex.exp (↑x * Complex.I) * Complex.exp (↑y * Complex.I) =
-      Complex.exp (↑(x + y) * Complex.I) := by
-    intro x y
-    rw [← Complex.exp_add]
-    congr 1
-    push_cast
-    ring
   have key : ∃ n : ℤ,
       -(Real.pi * (1 - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) +
           Real.pi * (-1) ^ (d.shift + 1) * 1 / 2 =
@@ -106,8 +100,8 @@ theorem seaPhase_one_eq_half :
   change (starRingEnd ℂ) _ * Complex.exp _ * Complex.exp _ =
     (starRingEnd ℂ) _ * Complex.exp _ * Complex.exp _
   rw [ite_eq_left rfl, ite_eq_right (by norm_num : ¬ (1 / 2 : ℝ) = 1)]
-  conv_lhs => rw [mul_assoc, hexp]
-  conv_rhs => rw [mul_assoc, hexp]
+  conv_lhs => rw [mul_assoc, Complex.exp_ofReal_mul_I_mul]
+  conv_rhs => rw [mul_assoc, Complex.exp_ofReal_mul_I_mul]
   rw [hn]
   congr 1
   rw [show (↑(-(Real.pi * (1 / 2 - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) +
@@ -396,51 +390,11 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
           (↑(2 * Real.pi * (α - (d.shift : ℝ)) * (y : ℕ) / (2 * d.shift)) * Complex.I) =
         Complex.exp (↑(Real.pi * (α - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) *
           Complex.I) := by
-      have h1 : ∀ y : Fin (2 * d.shift), Complex.exp
-            (↑(2 * Real.pi * (α - (d.shift : ℝ)) * (y : ℕ) / (2 * d.shift)) * Complex.I) =
-          (Complex.exp (↑(2 * Real.pi * (α - (d.shift : ℝ)) / (2 * d.shift)) *
-            Complex.I)) ^ (y : ℕ) := by
-        intro y
-        have e : (↑(2 * Real.pi * (α - (d.shift : ℝ)) * (y : ℕ) / (2 * d.shift)) : ℂ) *
-            Complex.I =
-            (y : ℕ) * ((↑(2 * Real.pi * (α - (d.shift : ℝ)) / (2 * d.shift)) : ℂ) *
-              Complex.I) := by
-          push_cast
-          ring
-        rw [e, Complex.exp_nat_mul]
-      calc ∏ y : Fin (2 * d.shift), Complex.exp
-              (↑(2 * Real.pi * (α - (d.shift : ℝ)) * (y : ℕ) / (2 * d.shift)) * Complex.I) =
-          ∏ y : Fin (2 * d.shift), (Complex.exp
-            (↑(2 * Real.pi * (α - (d.shift : ℝ)) / (2 * d.shift)) * Complex.I)) ^ (y : ℕ) :=
-          Finset.prod_congr rfl (fun y _ ↦ h1 y)
-        _ = (Complex.exp (↑(2 * Real.pi * (α - (d.shift : ℝ)) / (2 * d.shift)) *
-            Complex.I)) ^ (d.shift * (2 * d.shift - 1)) := by
-          rw [Finset.prod_pow_eq_pow_sum]
-          congr 1
-          rw [Fin.sum_univ_eq_sum_range (fun i : ℕ ↦ i) (2 * d.shift), Finset.sum_range_id,
-            show 2 * d.shift * (2 * d.shift - 1) = 2 * (d.shift * (2 * d.shift - 1)) by ring,
-            Nat.mul_div_cancel_left _ (by norm_num)]
-        _ = Complex.exp (↑(Real.pi * (α - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) *
-            Complex.I) := by
-          have hDne : ((d.shift : ℝ)) ≠ 0 := by positivity
-          have e : ((d.shift * (2 * d.shift - 1) : ℕ) : ℝ) *
-              (2 * Real.pi * (α - (d.shift : ℝ)) / (2 * d.shift)) =
-              Real.pi * (α - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1) := by
-            have hcast : ((2 * d.shift - 1 : ℕ) : ℝ) = 2 * (d.shift : ℝ) - 1 := by
-              rw [Nat.cast_sub (by omega : 1 ≤ 2 * d.shift)]
-              push_cast
-              ring
-            rw [Nat.cast_mul, hcast]
-            field_simp
-          rw [← Complex.exp_nat_mul]
-          congr 1
-          rw [← Complex.ofReal_natCast, ← mul_assoc, ← Complex.ofReal_mul, e]
-    have hstar : ∀ x : ℝ, star (Complex.exp (↑x * Complex.I)) =
-        Complex.exp (↑(-x) * Complex.I) := by
-      intro x
-      simp [← Complex.exp_conj]
-    rw [hB, Matrix.det_mul, Matrix.det_diagonal, hprod, star_mul, hstar, starRingEnd_apply,
-      mul_comm]
+      have h := Complex.prod_exp_two_pi_mul_div (n := d.shift)
+        (by have := NeZero.pos d.shift; omega) (α - (d.shift : ℝ))
+      simpa only [Nat.cast_mul, Nat.cast_ofNat] using h
+    rw [hB, Matrix.det_mul, Matrix.det_diagonal, hprod, star_mul,
+      Complex.star_exp_ofReal_mul_I, starRingEnd_apply, mul_comm]
   have hμmem : ∀ i, μ i ∈ A' := by
     intro i
     rw [hA']
@@ -1009,56 +963,13 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
         · rw [ite_eq_left hα1, ite_eq_left (h0mem.mpr hα1)]
         · rw [ite_eq_right hα1, ite_eq_right (fun hh ↦ hα1 (h0mem.mp hh))]
       rwa [hif] at h
-    have hsum' : ∑ j ∈ Jset, d.detailPhase j =
-        Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-          (((Jset.filter (fun j ↦ 0 < j)).card : ℝ) + (if α = 1 then 1 / 2 else 0)) := by
-      simp only [detailPhase, ← Finset.mul_sum, hsum]
-    have hexpm : Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-          ((Jset.filter (fun j ↦ 0 < j)).card : ℝ)) * Complex.I) =
-        (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card := by
-      have e : (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-            ((Jset.filter (fun j ↦ 0 < j)).card : ℝ)) : ℂ) * Complex.I =
-          ((Jset.filter (fun j ↦ 0 < j)).card : ℕ) *
-            ((↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1)) : ℂ) * Complex.I) := by
-        push_cast
-        ring
-      rw [e, Complex.exp_nat_mul]
-      congr 1
-      rcases Nat.even_or_odd (d.shift + 1) with h | h
-      · rw [h.neg_one_pow]
-        simp [Complex.exp_pi_mul_I]
-      · rw [h.neg_one_pow,
-          show (↑(Real.pi * (-1 : ℝ)) : ℂ) * Complex.I = -(↑Real.pi * Complex.I) by
-            push_cast; ring, Complex.exp_neg, Complex.exp_pi_mul_I]
-        simp
-    calc (∏ j ∈ Jset, Complex.exp (↑(d.detailPhase j) * Complex.I)) *
-            (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card =
-        Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-            (((Jset.filter (fun j ↦ 0 < j)).card : ℝ) + (if α = 1 then 1 / 2 else 0))) *
-            Complex.I) * (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card := by
-          rw [← Complex.exp_sum]
-          congr 2
-          rw [← Finset.sum_mul, ← Complex.ofReal_sum, hsum']
-      _ = Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-            (if α = 1 then (1 : ℝ) else 0) / 2) * Complex.I) := by
-          have hsplit : (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-                (((Jset.filter (fun j ↦ 0 < j)).card : ℝ) +
-                  (if α = 1 then (1 : ℝ) / 2 else 0))) : ℂ) * Complex.I =
-              (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-                ((Jset.filter (fun j ↦ 0 < j)).card : ℝ)) : ℂ) * Complex.I +
-                (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) * (if α = 1 then (1 : ℝ) else 0) /
-                  2) : ℂ) * Complex.I := by
-            split_ifs <;> push_cast <;> ring
-          rw [hsplit, Complex.exp_add, hexpm]
-          calc ((-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card *
-                Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-                  (if α = 1 then (1 : ℝ) else 0) / 2) * Complex.I)) *
-                (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card =
-              Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (d.shift + 1) *
-                  (if α = 1 then (1 : ℝ) else 0) / 2) * Complex.I) *
-                ((-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card *
-                  (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card) := by ring
-            _ = _ := by rw [← mul_pow]; norm_num
+    have hsum2 : ∑ j ∈ Jset, d.G (j / d.width) =
+        ((Jset.filter (fun j ↦ 0 < j)).card : ℝ) + (if α = 1 then (1 : ℝ) else 0) / 2 := by
+      rw [hsum]
+      split_ifs <;> norm_num
+    simp only [detailPhase]
+    exact Complex.prod_exp_pi_mul_mul_neg_one_pow Jset (fun j ↦ d.G (j / d.width)) d.shift
+      (Jset.filter (fun j ↦ 0 < j)).card (if α = 1 then (1 : ℝ) else 0) hsum2
   rw [hstage, hpairs, hsign, smul_smul, smul_smul, hc, hBdet]
   congr 1
   calc (starRingEnd ℂ (Matrix.det V) *
