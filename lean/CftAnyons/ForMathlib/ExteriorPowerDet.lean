@@ -229,6 +229,15 @@ theorem map_cast {p q : ℕ} {F : Type*} [AddCommGroup F] [Module R F] (h : p = 
   subst h
   simp
 
+/-- Permuting the factors of an exterior product by a permutation of sign `(-1)^m`
+multiplies the product by `(-1)^m`. -/
+theorem ιMulti_comp_perm_eq_neg_one_pow_smul (Y : Fin p → E) (σ : Equiv.Perm (Fin p))
+    {m : ℕ} (hσ : σ.sign = (-1 : ℤˣ) ^ m) :
+    ιMulti R p (Y ∘ σ) = ((-1 : R) ^ m) • ιMulti R p Y := by
+  rw [AlternatingMap.map_perm, hσ]
+  simp only [Units.smul_def, Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one,
+    ← Int.cast_smul_eq_zsmul R, Int.cast_pow, Int.cast_neg, Int.cast_one]
+
 end exteriorPower
 
 namespace OrthonormalBasis
@@ -244,5 +253,22 @@ theorem single_eq_sum {n : ℕ} (e : OrthonormalBasis (Fin n) ℂ (EuclideanSpac
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [e.repr_apply_apply, EuclideanSpace.inner_single_right]
   simp
+
+/-- Expanding the site factors of an appended exterior product in an orthonormal basis
+multiplies it by the determinant of the conjugate transpose of the basis matrix. -/
+theorem ιMulti_append_single {n p : ℕ} (e : OrthonormalBasis (Fin n) ℂ
+      (EuclideanSpace ℂ (Fin n))) {F : Type*} [AddCommGroup F] [Module ℂ F]
+    (D₀ : EuclideanSpace ℂ (Fin n) →ₗ[ℂ] F) (u : Fin p → F) :
+    exteriorPower.ιMulti ℂ (p + n) (Fin.append u (fun y ↦ D₀ (EuclideanSpace.single y 1))) =
+      (Matrix.det (Matrix.conjTranspose (Matrix.of fun y k ↦ e k y))) •
+        exteriorPower.ιMulti ℂ (p + n) (Fin.append u (fun k ↦ D₀ (e k))) := by
+  have hz : (fun y ↦ D₀ (EuclideanSpace.single y 1)) =
+      fun y ↦ ∑ k, Matrix.conjTranspose (Matrix.of fun y k ↦ e k y) k y • D₀ (e k) := by
+    funext y
+    rw [e.single_eq_sum y, map_sum]
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    rw [map_smul, Matrix.conjTranspose_apply]
+    rfl
+  exact exteriorPower.ιMulti_append_sum_smul u _ hz
 
 end OrthonormalBasis

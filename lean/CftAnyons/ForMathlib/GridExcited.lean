@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Fintype.Card
@@ -61,6 +62,27 @@ theorem zero_mem_excited {a : ℕ} {α w : ℝ} (hα : 0 < α ∧ α ≤ 1) (ha 
     have hle := hRw _ hjR
     rw [abs_zero] at hle
     linarith
+
+/-- Every label of an excited set `(F \ R) ∪ P` lies in `ℤ + α`. -/
+theorem exists_int_add_of_mem_excited {a : ℕ} {α : ℝ} (hα : 0 < α ∧ α ≤ 1)
+    {R P : Finset ℝ} (hP : ∀ j ∈ P, ∃ k : ℤ, j = k + α) {j : ℝ}
+    (hj : j ∈ ((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P) :
+    ∃ k : ℤ, j = k + α := by
+  rcases Finset.mem_union.mp hj with hj | hj
+  · exact ((Finset.mem_image_gridLabel_iff hα).mp (Finset.mem_sdiff.mp hj).1).1
+  · exact hP j hj
+
+/-- The sum of a transition function over a symmetric finset, with the zero term recorded
+by a proposition. -/
+theorem sum_transition_filter_eq {s : Finset ℝ} (hsymm : ∀ x ∈ s, -x ∈ s) {G : ℝ → ℝ}
+    (hG : ∀ x, G (-x) = 1 - G x) {P : Prop} [Decidable P] (h0 : ((0 : ℝ) ∈ s) ↔ P) :
+    ∑ j ∈ s, G j = ((s.filter (fun j ↦ 0 < j)).card : ℝ) + (if P then (1 : ℝ) else 0) / 2 := by
+  have h := Finset.sum_eq_card_filter_pos s hsymm G hG
+  rw [h]
+  by_cases hP : P
+  · rw [ite_eq_left (h0.mpr hP), ite_eq_left hP]
+  · rw [ite_eq_right (fun hh ↦ hP (h0.mp hh)), ite_eq_right hP]
+    norm_num
 
 /-- The labels `α - n + k` below `-n + w` are counted by the positive labels of
 `|j| < w` in an excited set, via `k ↦ (α - n + k) + n`. -/

@@ -242,6 +242,10 @@ theorem natAdd_orderIsoOfFin_symm_apply_eq {β : Type*} [LinearOrder β] {s : Fi
 
 end Finset
 
+/-- The twists `1 / 2` and `1` lie in `(0, 1]`. -/
+theorem alpha_facts {α : ℝ} (hα : α = 1 / 2 ∨ α = 1) : 0 < α ∧ α ≤ 1 := by
+  rcases hα with rfl | rfl <;> norm_num
+
 /-- Translating a label in `ℤ + α` by an integer stays in `ℤ + α`. -/
 theorem grid_add_int {α x : ℝ} (hx : ∃ k : ℤ, x = k + α) (m : ℤ) :
     ∃ k : ℤ, x + m = k + α := by
