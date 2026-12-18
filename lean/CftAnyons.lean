@@ -28,6 +28,7 @@ import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
+import CftAnyons.Defs.GevreyBump
 import CftAnyons.Defs.GevreyNorm
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
@@ -74,6 +75,7 @@ import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExpListSum
+import CftAnyons.ForMathlib.ExpLogBounds
 import CftAnyons.ForMathlib.ExteriorPowerDet
 import CftAnyons.ForMathlib.ExteriorPowerInner
 import CftAnyons.ForMathlib.ExteriorPowerMap
@@ -196,6 +198,7 @@ import CftAnyons.Results.Modes.BandedFactorisation
 import CftAnyons.Results.Modes.BankLayout
 import CftAnyons.Results.Modes.FockDGamma
 import CftAnyons.Results.Modes.FourierInjection
+import CftAnyons.Results.Modes.GevreyBumpBound
 import CftAnyons.Results.Modes.GevreyNormRules
 import CftAnyons.Results.Modes.GevreyNormRules.Exp
 import CftAnyons.Results.Modes.PlaneWaves
