@@ -40,8 +40,8 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 | | Running | Next, in order |
 |---|---|---|
 | Opus | free | carrier: proofs of item 4 in four groups, see the carrier section. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43) | limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
-| Neon | free. It reviewed bottom-energies and found all three planted errors of the control (ddee3aa) | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
+| Sol | carrier: proofs of selector-sectors and selector-hopping | modes: proof of ratio-bank-line, now with measurable G. limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Neon | free. It reviewed bottom-energies and found all three planted errors of the control (ddee3aa) | modes: review of ratio-bank-kernel (draft, 3b25553), next after the carrier task. Then Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | free | Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief. ratio-bank-unitary took 31 minutes. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line limit, and used a large part of a Muse session: check the Muse session window before a long task |
 
 ## carrier: finite selectors, clocks and spectral comparison
