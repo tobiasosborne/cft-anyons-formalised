@@ -1,0 +1,137 @@
+Fix the constants in the statement and let
+\[
+ p=1/s_0,\qquad B=\frac{1+\delta}{\delta},\qquad
+ L=\frac{\delta}{16C_r(1+\delta)},\qquad
+ K=\max\{4,3(C_r-1),6+2B\}.
+\]
+We will use
+\[
+ c=\kappa L^p,\qquad
+ A_0=\max\left\{\ee^c,\frac{2F}{\pi}\sqrt{C_r},
+                          \frac{F}{\pi}\sqrt{2B}\right\},\qquad
+ C=A_0\ee^{cK^p}.
+\]
+In particular $0<p<1$ and $L,c,A_0,C$ are positive. Fix a ratio bank
+satisfying the hypotheses and use $N,M,D,h,s_D$ from \dref{bank-windows}.
+Let $u=a/b$. The ratio bounds give $1/C_r\le u\le 1/(1+\delta)$, so
+$1-u\ge\delta/(1+\delta)>0$. It follows that
+\[
+ \frac bD=\frac1{1-u}\le B,\qquad
+ \frac hM=\frac{aD}{16b^2}=\frac{u(1-u)}{16}\ge L.
+\]
+Also $h/a=D/(4b)<1/4$ and $h/D=a/(4b)<1/4$, so $0<h<a$ and $h<D$.
+
+By \dref{gevrey-fourier-bound}, $G$ is smooth and hence measurable.
+The profiles $\Phi,\Psi,E,E_2$ of \dref{bank-windows} are smooth by
+composition and multiplication. On $(-\infty,-1]$ their values are
+$0,1,1,0$, respectively, by the left plateau of $G$. On $[1,\infty)$
+they are $1,0,0,1$ because $\ee^{\ii\pi s_D}=-1$ for each of the
+two signs of $s_D$. Their derivatives vanish outside $[-1,1]$.
+Each window is smooth and vanishes off a compact interval. For $W_+$,
+the first factor gives zero to the left of $-h$ and the second gives
+zero to the right of $2a+h$. Its transitions are $[-h,h]$ and
+$[2a-h,2a+h]$. On the first interval the second factor is $1$ since
+$h< a$, and on the second interval the first factor is $1$ for the
+same inequality. For $W_-$, translation gives the support bound
+$[-2a-h,h]$ and the corresponding transition intervals centred at
+$-2a$ and $0$, with the same constant factors. For $V$, the left
+factor gives zero for $q\le-D-h$ and the right factor gives zero for
+$q\ge D+h$. On $[-D-h,-D+h]$ the right factor is $1$, and on
+$[D-h,D+h]$ the left factor is $1$, since $h<D$.
+
+The product and chain rules now give, on the whole real line,
+\[
+ \begin{aligned}
+ W_+'(j)&=h^{-1}\Phi'(j/h)+h^{-1}\Psi'((j-2a)/h),\\
+ W_-'(j)&=h^{-1}\Phi'((j+2a)/h)+h^{-1}\Psi'(j/h),\\
+ V'(q)&=h^{-1}E_2'((q+D)/h)+h^{-1}E'((q-D)/h).
+ \end{aligned}
+\]
+In each product-rule term the undifferentiated factor equals $1$
+on the interval where the differentiated factor can be nonzero.
+The last line uses $E_2',E'$ at the sign $s_D$ of the bank. For each
+window $W$, both $W$ and $W'$ are integrable, since each is continuous
+and bounded on its compact support.
+
+Use the Fourier convention of \dref{gevrey-fourier-bound}. If
+$f$ is one of its six derivative profiles and $A$ is a real centre,
+the transform at $\xi$ of $x\mapsto h^{-1}f((x-A)/h)$ is
+$\ee^{-2\pi\ii\xi A}\hat f(h\xi)$. Indeed, substituting
+$x=A+ht$ scales Lebesgue measure by $h>0$, as it scales the length of
+every interval by $h$. This cancels $h^{-1}$ and the exponential
+splits into the constant phase and $\ee^{-2\pi\ii h\xi t}$.
+All integrands are integrable by compact support and continuity.
+Linearity and the bound in \dref{gevrey-fourier-bound} give
+$\abs{\widehat{W'}(\xi)}\le 2F\ee^{-\kappa(h\abs{\xi})^p}$.
+Applying \tref{mathlib-fourier-deriv} with integrable $W$,
+everywhere differentiable $W$, and integrable $W'$ yields
+$\widehat{W'}(\xi)=2\pi\ii\xi\hat W(\xi)$. For $\xi\ne0$
+we can divide, giving
+\[
+ \abs{\hat W(\xi)}
+ \le \frac{F}{\pi\abs{\xi}}\ee^{-\kappa(h\abs{\xi})^p}.
+\]
+
+Let $y,z\in\ZZ$. Divide $z$ by $M$ with remainder in $\upto M$.
+By \mref{bank-layout.bijection}, this remainder specifies one slot in
+one of the three streams. In a stream with period $n=N$ or $n=2D$,
+adding the quotient times $n$ to this slot gives the unique integer
+slot at $z$ by the periodic layout of \dref{line-kernel}. Thus the
+kernel formulas apply in every period.
+
+For a coarse slot $x$ put $\Delta=y-Mx/N$. Taking
+$\xi=x/N-y/M=-\Delta/M$ in \mref{ratio-bank-kernel.coarse}
+gives
+\[
+ \Kl{y}{z}=(NM)^{-1/2}
+ \left(\ee^{2\pi\ii Dy/M}\widehat{W_+}(\xi)
+      +\ee^{-2\pi\ii Dy/M}\widehat{W_-}(\xi)\right).
+\]
+When $\abs{\Delta}\ge1$, the window bound applies. The phases have
+modulus $1$ and $M/\sqrt{NM}=\sqrt{M/N}=\sqrt{b/a}\le\sqrt{C_r}$.
+Using $h/M\ge L$ and $1/\abs{\Delta}\le1$, we obtain
+\[
+ \abs{\Kl{y}{z}}
+ \le \frac{2F\sqrt{C_r}}{\pi\abs{\Delta}}
+             \ee^{-\kappa((h/M)\abs{\Delta})^p}
+ \le A_0\ee^{-c\abs{\Delta}^p}.
+\]
+For a detail slot $v$ in ring $\varepsilon\in\{0,1\}$, put
+$\Delta=y-Mv/(2D)$ and $\xi=v/(2D)-y/M=-\Delta/M$.
+By \mref{ratio-bank-kernel.detail},
+$\Kl{y}{z}=(-1)^{\varepsilon y}(2DM)^{-1/2}\hat V(\xi)$.
+The prefactor from $1/\abs{\xi}$ gives
+$M/\sqrt{2DM}=\sqrt{M/(2D)}=\sqrt{2b/D}\le\sqrt{2B}$.
+The sign has modulus $1$ for both rings and all integer $y$.
+When $\abs{\Delta}\ge1$ this gives
+\[
+ \abs{\Kl{y}{z}}
+ \le \frac{F\sqrt{2B}}{\pi\abs{\Delta}}
+            \ee^{-\kappa((h/M)\abs{\Delta})^p}
+ \le A_0\ee^{-c\abs{\Delta}^p}.
+\]
+For either slot type with $\abs{\Delta}<1$, \mref{ratio-bank-line.unitary}
+and Cauchy--Schwarz give $\abs{\Kl{y}{z}}\le1$ because the two site
+vectors and their unitary images have norm $1$. Since
+$\abs{\Delta}^p\le1$ and $A_0\ge\ee^c$, the same estimate
+$\abs{\Kl{y}{z}}\le A_0\ee^{-c\abs{\Delta}^p}$ holds.
+
+For coarse slots \mref{bank-layout.offsets} gives
+$\abs{z-Mx/N}\le\max\{4,3(C_r-1)\}\le K$.
+For detail slots in either ring it gives
+$\abs{z-Mv/(2D)}\le6+2B\le K$. A shift by a period adds $M$ to
+the site and to its scaled slot coordinate, so both offsets hold
+throughout the line. In either case the triangle inequality gives
+$\abs{y-z}\le\abs{\Delta}+K$. For nonnegative $t,w$,
+$(t+w)^p\le t^p+w^p$. If the sum is zero this is equality. For
+positive sum divide each summand by $t+w$ and use $r^p\ge r$ on
+$[0,1]$, which follows for $r>0$ from $r^{1-p}\le1$ and holds at
+$r=0$ since $p>0$. Multiplying back by $(t+w)^p$ gives the inequality.
+Consequently $\abs{y-z}^p\le\abs{\Delta}^p+K^p$, and
+\[
+ \abs{\Kl{y}{z}}\le A_0\ee^{-c\abs{\Delta}^p}
+ \le C\ee^{-c\abs{y-z}^p}.
+\]
+The displayed choices of $c$ and $C$ depend only on
+$(s_0,F,\kappa,\delta,C_r)$, independently of $a,b$ and their
+greatest common divisor.
