@@ -162,7 +162,7 @@ id = "bank-layout"
 term = "bank layout"
 statement = '''Let $1\le a<b$, $N=4a$, $M=4b$, $D=b-a$. The bank layout places the input slots of the ratio bank on the sites $\upto{M}$ of one period: coarse slot $4i+r$ ($i\in\upto{a}$, $r\in\upto{4}$) at $4c_i+r$ with $c_i=i+\lceil Di/a\rceil$; filled detail slot $2l+r$ of detail ring $0$ ($l\in\upto{D}$, $r\in\upto{2}$) at $4c'_l+r$ with $c'_l=l+\lfloor al/D\rfloor+1$; vacant detail slot $2l+r$ of detail ring $1$ at $4c'_l+2+r$. It is extended to $\ZZ$ with period $M$ on sites and periods $N$, $2D$, $2D$ on the three slot streams. The filled detail slots are $2l$ and $2l+1$ of detail ring $0$.'''
 lean = "CftAnyons.bankLayout"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ratio-bank-data", "fin"]
 
 [[definition]]
@@ -170,15 +170,15 @@ id = "line-kernel"
 term = "line kernel"
 statement = '''Let $\Qb{\alpha}$ be a ratio bank and let the bank layout identify the sites of one period with the input slots of $\Qb{\alpha}$. For $y,z\in\ZZ$ write $y=\bar y+m'M$ and $z=\bar z+mM$ with $\bar y,\bar z\in\upto{M}$, and let $\sigma(\bar z)$ be the input slot at $\bar z$. The line kernel is $\Kl{y}{z}=\int_0^1\ee^{2\pi\ii\alpha(m'-m)}\ip{\sv{\bar y}}{\Qb{\alpha}\sv{\sigma(\bar z)}}\,d\alpha$. It is the matrix of the operator whose Bloch fibres at twist $\alpha$ are $\Qb{\alpha}$ (W43 §1).'''
 lean = "CftAnyons.lineKernel"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ratio-bank", "bank-layout", "line-kernel-symbol"]
 
 [[definition]]
 id = "bank-windows"
 term = "bank windows"
 statement = '''For ratio bank data with transition $G$, put $\Phi(x)=\sin(\frac\pi2G(x))$, $\Psi(x)=\cos(\frac\pi2G(x))$, $E(x)=\ee^{\ii\pi s_DG(x)}\Psi(x)$ and $E_2(x)=-\ee^{\ii\pi s_DG(x)}\Phi(x)$. The bank windows are, for real $j,q$, $W_+(j)=\Phi(j/h)\Psi((j-2a)/h)$, $W_-(j)=W_+(j+2a)$ and $V(q)=E_2((q+D)/h)\,E((q-D)/h)$. They have compact support and modulus at most $1$.'''
-lean = "CftAnyons.RatioBank.windowPlus, windowMinus, windowDetail"
-lean_status = "todo"
+lean = "CftAnyons.RatioBank.windowPlus"
+lean_status = "project"
 uses = ["ratio-bank-data"]
 
 [[definition]]
@@ -212,3 +212,51 @@ statement = '''For $0<c\le1$, $P_c$ is the projection on $\ell^2(\ZZ)$ onto the 
 lean = "CftAnyons.fermiProjection (c : ℝ) : ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ), conjugating the multiplication by indicatorConstLp ∞ (S_c) 1, S_c the preimage of Ioc (-c/2) (c/2) under AddCircle.equivIoc 1 (-1/2) (Holder HSMul on Lp) with fourierBasis.repr; basic API in the Defs file: isStarProjection_fermiProjection and the kernel inner_single_fermiProjection_single"
 lean_status = "todo"
 uses = ["line-space", "projection"]
+
+[[definition]]
+id = "bank-coarse-cell"
+term = "coarse cell of the bank layout"
+statement = '''For integers $1\le a<b$ and $i\in\ZZ$, the coarse cell is $c_i=i+\lceil Di/a\rceil$ with $D=b-a$, as in \dref{bank-layout}, for every integer $i$.'''
+lean = "CftAnyons.bankCoarseCell"
+lean_status = "project"
+uses = ["bank-layout"]
+
+[[definition]]
+id = "bank-detail-cell"
+term = "detail cell of the bank layout"
+statement = '''For integers $1\le a<b$ and $l\in\ZZ$, the detail cell is $c'_l=l+\lfloor al/D\rfloor+1$ with $D=b-a$, as in \dref{bank-layout}, for every integer $l$.'''
+lean = "CftAnyons.bankDetailCell"
+lean_status = "project"
+uses = ["bank-layout"]
+
+[[definition]]
+id = "bank-coarse-site"
+term = "site of a coarse slot"
+statement = '''For integers $1\le a<b$ and a coarse slot $x\in\ZZ$, write $x=4i+r$ with $r\in\upto{4}$. The site of $x$ is $4c_i+r$, with $c_i$ as in \dref{bank-coarse-cell}. This is the layout of \dref{bank-layout} extended with period $N$ on slots and $M$ on sites.'''
+lean = "CftAnyons.bankCoarseSite"
+lean_status = "project"
+uses = ["bank-layout", "bank-coarse-cell"]
+
+[[definition]]
+id = "bank-detail-site"
+term = "site of a detail slot"
+statement = '''For integers $1\le a<b$, a detail ring $\delta\in\{0,1\}$ and a slot $u\in\ZZ$, write $u=2l+r$ with $r\in\upto{2}$. The site of $u$ is $4c'_l+2\delta+r$, with $c'_l$ as in \dref{bank-detail-cell}. Ring $0$ is filled and ring $1$ vacant. This is the layout of \dref{bank-layout} extended with period $2D$ on slots and $M$ on sites.'''
+lean = "CftAnyons.bankDetailSite"
+lean_status = "project"
+uses = ["bank-layout", "bank-detail-cell"]
+
+[[definition]]
+id = "bank-window-minus"
+term = "lower coarse bank window"
+statement = '''The window $W_-(j)=W_+(j+2a)$ of \dref{bank-windows}.'''
+lean = "CftAnyons.RatioBank.windowMinus"
+lean_status = "project"
+uses = ["bank-windows"]
+
+[[definition]]
+id = "bank-window-detail"
+term = "detail bank window"
+statement = '''The window $V(q)=E_2((q+D)/h)\,E((q-D)/h)$ of \dref{bank-windows}.'''
+lean = "CftAnyons.RatioBank.windowDetail"
+lean_status = "project"
+uses = ["bank-windows"]
