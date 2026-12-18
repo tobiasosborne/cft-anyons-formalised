@@ -9,7 +9,7 @@ source_commit = "f83bc9a"
 lean_module = "CftAnyons.Results.Carrier.SelectorAssembly"
 prover = ""
 reviewer = ""
-notes = '''L10 §3 (4), L14 §3 (2) and L15 §2 at finite n, with general prefactors A₁ (s^54, n^{4p+46}) and A₂ (s^20, n^{2p+16}): 𝖪 = A₁ C + A₂ (G − b) + B, b = 2(1 − Z⁻¹). Mark counts other than one cost μ = A₂(n⁻² − b) − ‖B‖ (selector-sectors, selector-hopping, reducing-sector). On one mark the first gap is Γ = A₁Λ (selector-path) with perturbation β₁ = 4A₂ + ‖B‖ (selector-hopping.one_mark); the second gap is γ = 16A₂/(Zn²) from hopping-compression and coherent-mark-gap, with (p_z T_θ)^n = 1; the program compresses to K₀ = (1/n) Σ Kpos_j (program-compression.coherent); D is within √(2(1 − Z^{−1/2})) of the coherent kernel state (coherent-idle). two-stage-heat then gives heat and evolution. The outputs are stated on S with J K₀ J†, J the inclusion of ⋂Y_k, as in offset-code. unit_limit is the unit-only code (unit-clock-code) at the powers of L14 (2), δ = n⁻², s_n = n + log(2 + dim) + ‖K_n‖, with no hypothesis left except on K: self-adjoint, a uniform lower bound and bounded heat traces.
+notes = '''L10 §3 (4), L14 §3 (2) and L15 §2 at finite n, with general prefactors A₁ (s^54, n^{4p+46}) and A₂ (s^20, n^{2p+16}): 𝖪 = A₁ C + A₂ (G − b) + B, b = 2(1 − Z⁻¹). Mark counts other than one cost μ = A₂(n⁻² − b) − ‖B‖ (selector-sectors, selector-hopping, reducing-sector). On one mark the first gap is Γ = A₁Λ (selector-path) with perturbation β₁ = 4A₂ + ‖B‖ (selector-hopping.one_mark); the second gap is γ = 16A₂/(Zn²) from hopping-compression and coherent-mark-gap, with (p_z T_θ)^n = 1; the program compresses to K₀ = (1/n) Σ Kpos_j (program-compression.coherent); D is within √(2(1 − Z^{−1/2})) of the coherent kernel state (coherent-idle). two-stage-heat then gives heat and evolution. The outputs are stated on S with J K₀ J†, J the inclusion of ⋂Y_k, as in offset-code. The unit-only limit is the separate module selector-unit-limit.
 
 The categorical input of the chain, for the fusion strand to prove for the actual ring space, together with a unitary from the letter part of the ring space onto the sum over words (word-space):
 K1. Every hop map is a contraction: ∀ e, ‖h e‖ ≤ 1.
@@ -120,18 +120,6 @@ kind = "module"
 name = "evolution_bound"
 ref = "two-stage-heat.evolution_bound"
 type = "time evolution with two nested gaps"
-
-[[input]]
-kind = "module"
-name = "scalar"
-ref = "unit-clock-code.scalar"
-type = "K1 and K3 for the unit-only code"
-
-[[input]]
-kind = "module"
-name = "chart"
-ref = "unit-clock-code.chart"
-type = "K2, K4, K5 and K6 for the unit-only code"
 
 [[input]]
 kind = "definition"
@@ -376,30 +364,3 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
         D ∘L NormedSpace.exp ((-(t : ℂ) * Complex.I) • K₀)‖ ≤ 2 * η + |t| * ε'''
 statement = '''Under the same hypotheses without the lower bound and $t\ge0$, $\norm{e^{-it\mathsf K}D-De^{-itK_0}}\le2\eta+\abs{t}\varepsilon$.'''
 lean = "CftAnyons.Selector.norm_evolution_sub_le"
-
-[[output]]
-name = "unit_limit"
-type = '''(S : ℕ → Type*) [∀ n, NormedAddCommGroup (S n)] [∀ n, InnerProductSpace ℂ (S n)]
-    [∀ n, FiniteDimensional ℂ (S n)] (K : ∀ n, S n →L[ℂ] S n) (hK : ∀ n, IsSelfAdjoint (K n))
-    (c₀ : ℝ) (hc₀ : ∀ n, -c₀ • (1 : S n →L[ℂ] S n) ≤ K n)
-    (htr : ∀ t : ℝ, 0 < t → ∃ M, ∀ n, (LinearMap.trace ℂ (S n)
-      (NormedSpace.exp (-t • K n) : S n →L[ℂ] S n)).re ≤ M) (t : ℝ) (ht : 0 < t) :
-    let W := fun n : ℕ ↦ Fin n → ClockLetter Unit n
-    let δ := fun n : ℕ ↦ ((n : ℝ) ^ 2)⁻¹
-    let Z := fun n : ℕ ↦ 1 + (2 * n - 1 : ℝ) * δ n ^ 2
-    let s := fun n : ℕ ↦ (n : ℝ) + Real.log (2 + finrank ℂ (PiLp 2 (fun _ : W n ↦ S n))) + ‖K n‖
-    let C := fun n : ℕ ↦ clockSelector (F := fun _ : W n ↦ S n) (M := fun _ : MoveEdge Unit n ↦ S n)
-      (δ n) (fun _ ↦ ContinuousLinearMap.id ℂ (S n)) (fun _ ↦ ContinuousLinearMap.id ℂ (S n))
-    let G := fun n : ℕ ↦ markHopping (F := fun _ : W n ↦ S n) (fun _ ↦ 1) (fun _ ↦ ContinuousLinearMap.id ℂ (S n))
-    let κ := fun n : ℕ ↦ fun w : W n ↦
-      if ∃ (j : Fin n) (k : Fin (n - 1)), k.val + 2 = n ∧ w = clockPathWord () j (.branch k)
-      then ((Z n / δ n ^ 2 : ℝ) : ℂ) • K n else 0
-    let Kn := fun n : ℕ ↦ s n ^ 54 • C n + s n ^ 20 • (G n - (2 * (1 - (Z n)⁻¹)) • 1) +
-      blockDiag (F := fun _ : W n ↦ S n) (κ n)
-    let D := fun n : ℕ ↦ ∑ j : Fin n, (((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) •
-      ((PiLp.continuousLinearEquiv 2 ℂ (fun _ : W n ↦ S n)).symm.toContinuousLinearMap ∘L
-        ContinuousLinearMap.single ℂ (fun _ : W n ↦ S n) (clockPathWord () j .idle))
-    Tendsto (fun n ↦ traceNorm (NormedSpace.exp (-t • Kn n) -
-      D n ∘L NormedSpace.exp (-t • K n) ∘L ContinuousLinearMap.adjoint (D n))) atTop (𝓝 0)'''
-statement = '''For the unit-only code at the powers of L14 (2), with $\delta=n^{-2}$, $Z=1+(2n-1)\delta^2$ and $s_n=n+\log(2+\dimn{H_n})+\norm{K_n}$, and any self-adjoint programs $K_n$ with a uniform lower bound and bounded heat traces at every $t>0$, the trace norm of $e^{-t\mathsf K_n}-D_ne^{-tK_n}\adj{D_n}$ tends to $0$ for every $t>0$.'''
-lean = "CftAnyons.UnitClock.tendsto_traceNorm_heat_sub"

@@ -1,0 +1,181 @@
+id = "selector-unit-limit"
+title = "The unit-only selector assembly converges"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L14", "L15"]
+source_files = ["research/mobile-sweep.md", "research/sparse-sweep.md"]
+source_commit = "f83bc9a"
+lean_module = "CftAnyons.Results.Carrier.SelectorUnitLimit"
+prover = ""
+reviewer = ""
+notes = '''L14 §3 (2) for the unit-only code (unit-clock-code), split off selector-assembly by the advisor. The powers are those of L14 (2): A₁ = s^54, A₂ = s^20, δ = n⁻², Z = 1 + (2n − 1)δ², s_n = n + log(2 + dim H_n) + ‖K_n‖, with the program (Z/δ²)K_n on the final head words. The proof applies selector-assembly.heat with the chart, K1 and K3 to K6 from unit-clock-code (σ = √2, θ = 1, p = 1, Y_k = S, so J = 1 and K₀ = K_n), and checks that every error term tends to 0: Γ ~ s^48, β₁ and β₂ ~ s^20, γ and μ ~ s^18, dim ≤ e^s, η ~ n^{−3/2}. The only hypotheses are on K_n: self-adjoint, a uniform lower bound and bounded heat traces at every t > 0. It shows that the hypotheses of the whole chain can hold together.'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "selector-assembly.heat"
+type = "heat bound of the selector assembly"
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "unit-clock-code.scalar"
+type = "K1 and K3 for the unit-only code"
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "unit-clock-code.chart"
+type = "K2, K4, K5 and K6 for the unit-only code"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "coherent-idle-embedding"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "unit_limit"
+type = '''(S : ℕ → Type*) [∀ n, NormedAddCommGroup (S n)] [∀ n, InnerProductSpace ℂ (S n)]
+    [∀ n, FiniteDimensional ℂ (S n)] (K : ∀ n, S n →L[ℂ] S n) (hK : ∀ n, IsSelfAdjoint (K n))
+    (c₀ : ℝ) (hc₀ : ∀ n, -c₀ • (1 : S n →L[ℂ] S n) ≤ K n)
+    (htr : ∀ t : ℝ, 0 < t → ∃ M, ∀ n, (LinearMap.trace ℂ (S n)
+      (NormedSpace.exp (-t • K n) : S n →L[ℂ] S n)).re ≤ M) (t : ℝ) (ht : 0 < t) :
+    let W := fun n : ℕ ↦ Fin n → ClockLetter Unit n
+    let δ := fun n : ℕ ↦ ((n : ℝ) ^ 2)⁻¹
+    let Z := fun n : ℕ ↦ 1 + (2 * n - 1 : ℝ) * δ n ^ 2
+    let s := fun n : ℕ ↦ (n : ℝ) + Real.log (2 + finrank ℂ (PiLp 2 (fun _ : W n ↦ S n))) + ‖K n‖
+    let C := fun n : ℕ ↦ clockSelector (F := fun _ : W n ↦ S n) (M := fun _ : MoveEdge Unit n ↦ S n)
+      (δ n) (fun _ ↦ ContinuousLinearMap.id ℂ (S n)) (fun _ ↦ ContinuousLinearMap.id ℂ (S n))
+    let G := fun n : ℕ ↦ markHopping (F := fun _ : W n ↦ S n) (fun _ ↦ 1) (fun _ ↦ ContinuousLinearMap.id ℂ (S n))
+    let κ := fun n : ℕ ↦ fun w : W n ↦
+      if ∃ (j : Fin n) (k : Fin (n - 1)), k.val + 2 = n ∧ w = clockPathWord () j (.branch k)
+      then ((Z n / δ n ^ 2 : ℝ) : ℂ) • K n else 0
+    let Kn := fun n : ℕ ↦ s n ^ 54 • C n + s n ^ 20 • (G n - (2 * (1 - (Z n)⁻¹)) • 1) +
+      blockDiag (F := fun _ : W n ↦ S n) (κ n)
+    let D := fun n : ℕ ↦ ∑ j : Fin n, (((n : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) •
+      ((PiLp.continuousLinearEquiv 2 ℂ (fun _ : W n ↦ S n)).symm.toContinuousLinearMap ∘L
+        ContinuousLinearMap.single ℂ (fun _ : W n ↦ S n) (clockPathWord () j .idle))
+    Tendsto (fun n ↦ traceNorm (NormedSpace.exp (-t • Kn n) -
+      D n ∘L NormedSpace.exp (-t • K n) ∘L ContinuousLinearMap.adjoint (D n))) atTop (𝓝 0)'''
+statement = '''For the unit-only code at the powers of L14 (2), with $\delta=n^{-2}$, $Z=1+(2n-1)\delta^2$ and $s_n=n+\log(2+\dimn{H_n})+\norm{K_n}$, and any self-adjoint programs $K_n$ with a uniform lower bound and bounded heat traces at every $t>0$, the trace norm of $e^{-t\mathsf K_n}-D_ne^{-tK_n}\adj{D_n}$ tends to $0$ for every $t>0$.'''
+lean = "CftAnyons.UnitClock.tendsto_traceNorm_heat_sub"
