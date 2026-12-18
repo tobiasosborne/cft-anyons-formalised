@@ -197,6 +197,7 @@ import CftAnyons.Results.Modes.BankLayout
 import CftAnyons.Results.Modes.FockDGamma
 import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.GevreyNormRules
+import CftAnyons.Results.Modes.GevreyNormRules.Exp
 import CftAnyons.Results.Modes.PlaneWaves
 import CftAnyons.Results.Modes.RatioBankKernel
 import CftAnyons.Results.Modes.RatioBankKernel.Common

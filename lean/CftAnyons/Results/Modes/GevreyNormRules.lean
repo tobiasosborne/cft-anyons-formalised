@@ -6,9 +6,12 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.GevreyNorm
+public import CftAnyons.Results.Modes.GevreyNormRules.Exp
 public import CftAnyons.ForMathlib.ENNRealCauchyProduct
 public import CftAnyons.ForMathlib.IteratedDerivMulBound
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Normed.Algebra.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
@@ -223,5 +226,137 @@ theorem gevreyNorm_mul_le {s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) (J : Set ℝ)
   unfold gevreyNorm
   rw [ENNReal.tsum_mul_tsum_eq_tsum_sum_range]
   exact tsum_le_tsum (term_mul_le hs hR J hf hg)
+
+/-- Every iterated derivative of the zero function is zero. -/
+private theorem iteratedDeriv_fun_zero (m : ℕ) :
+    iteratedDeriv m (fun _ : ℝ => (0 : ℂ)) = 0 := by
+  induction m with
+  | zero => rw [iteratedDeriv_zero, Pi.zero_def]
+  | succ m ih =>
+      rw [iteratedDeriv_succ']
+      have hd : deriv (fun _ : ℝ => (0 : ℂ)) = (fun _ : ℝ => (0 : ℂ)) := by
+        funext y
+        simp
+      rw [hd, ih]
+
+/-- Every positive-order iterated derivative of the constant function `f ^ 0`
+is zero. -/
+private theorem iteratedDeriv_succ_pow_zero {f : ℝ → ℂ} (m : ℕ) :
+    iteratedDeriv (m + 1) (fun z => (f z) ^ 0) = 0 := by
+  have h1 : (fun z => (f z) ^ 0) = (fun _ : ℝ => (1 : ℂ)) :=
+    funext fun z => pow_zero _
+  rw [h1, iteratedDeriv_succ']
+  have hd : deriv (fun _ : ℝ => (1 : ℂ)) = (fun _ : ℝ => (0 : ℂ)) := by
+    funext y
+    simp
+  rw [hd, iteratedDeriv_fun_zero]
+
+/-- The Gevrey norm of a power is at most the power of the Gevrey norm,
+for `s ≥ 1` and `R > 0`. -/
+private theorem gevreyNorm_pow_le {s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) (J : Set ℝ)
+    {f : ℝ → ℂ} (hf : ContDiff ℝ ∞ f) (k : ℕ) :
+    gevreyNorm s R J (fun z => (f z) ^ k) ≤
+      (gevreyNorm s R J f) ^ k := by
+  induction k with
+  | zero =>
+      have hterm : ∀ n : ℕ, ENNReal.ofReal (R ^ n / (n.factorial : ℝ) ^ s) *
+          ⨆ x ∈ J, ‖iteratedDeriv n (fun z => (f z) ^ 0) x‖ₑ ≤
+          if n = 0 then (1 : ℝ≥0∞) else 0 := by
+        intro n
+        cases n with
+        | zero =>
+            show ENNReal.ofReal (R ^ (0 : ℕ) / ((0 : ℕ).factorial : ℝ) ^ s) *
+                ⨆ x ∈ J, ‖iteratedDeriv (0 : ℕ) (fun z => (f z) ^ 0) x‖ₑ ≤
+                (if (0 : ℕ) = 0 then (1 : ℝ≥0∞) else 0)
+            rw [ite_eq_left rfl]
+            have hw : ENNReal.ofReal (R ^ (0 : ℕ) / ((0 : ℕ).factorial : ℝ) ^ s)
+                = 1 := by
+              simp only [pow_zero, Nat.factorial_zero, Nat.cast_one,
+                Real.one_rpow, div_one, ENNReal.ofReal_one]
+            rw [hw, one_mul]
+            refine iSup₂_le fun x _ => ?_
+            simp [iteratedDeriv_zero]
+        | succ m =>
+            rw [ite_eq_right (Nat.succ_ne_zero m), iteratedDeriv_succ_pow_zero]
+            have hz : (⨆ x ∈ J, ‖(0 : ℝ → ℂ) x‖ₑ) = 0 :=
+              le_antisymm (iSup₂_le fun x _ => by simp) zero_le
+            rw [hz, mul_zero]
+      calc gevreyNorm s R J (fun z => (f z) ^ 0)
+          = ∑' n : ℕ, ENNReal.ofReal (R ^ n / (n.factorial : ℝ) ^ s) *
+              ⨆ x ∈ J, ‖iteratedDeriv n (fun z => (f z) ^ 0) x‖ₑ := rfl
+        _ ≤ ∑' n : ℕ, (if n = 0 then (1 : ℝ≥0∞) else 0) := tsum_le_tsum hterm
+        _ = (1 : ℝ≥0∞) := tsum_eq_single 0 (fun b hb => ite_eq_right hb)
+        _ = (gevreyNorm s R J f) ^ 0 := (pow_zero _).symm
+  | succ k ih =>
+      have hfun : (fun z => (f z) ^ (k + 1)) = (fun z => (f z) ^ k) * f := by
+        funext z
+        simp [pow_succ]
+      rw [hfun, pow_succ]
+      exact (gevreyNorm_mul_le hs hR J (hf.pow k) hf).trans
+        (mul_le_mul ih le_rfl zero_le zero_le)
+
+/-- The Gevrey norm of `exp ∘ f` is at most the exponential of the Gevrey
+norm of `f`, for `s ≥ 1` and `R > 0`.
+`module: gevrey-norm-rules.exp` -/
+theorem gevreyNorm_cexp_le {s R : ℝ} (hs : 1 ≤ s) (hR : 0 < R) (J : Set ℝ)
+    {f : ℝ → ℂ} (hf : ContDiff ℝ ∞ f)
+    (hfin : gevreyNorm s R J f ≠ ⊤) :
+    gevreyNorm s R J (fun x => Complex.exp (f x)) ≤
+      ENNReal.ofReal (Real.exp (gevreyNorm s R J f).toReal) := by
+  have hGk : ∀ k : ℕ, (gevreyNorm s R J f) ^ k =
+      ENNReal.ofReal ((gevreyNorm s R J f).toReal ^ k) := by
+    intro k
+    conv_lhs => rw [← ENNReal.ofReal_toReal hfin]
+    rw [ENNReal.ofReal_pow ENNReal.toReal_nonneg]
+  have hdiv : ∀ k : ℕ, gevreyNorm s R J
+      (fun z => (f z) ^ k / (k.factorial : ℂ)) ≤
+      ENNReal.ofReal ((gevreyNorm s R J f).toReal ^ k / k.factorial) := by
+    intro k
+    have hfun : (fun z => (f z) ^ k / (k.factorial : ℂ)) =
+        (fun z => ((k.factorial : ℂ))⁻¹ * (f z) ^ k) := by
+      funext z
+      rw [div_eq_inv_mul]
+    have hcnorm : ‖((k.factorial : ℂ))⁻¹‖ₑ
+        = ENNReal.ofReal (1 / (k.factorial : ℝ)) := by
+      rw [← ofReal_norm]
+      congr 1
+      simp [one_div]
+    calc gevreyNorm s R J (fun z => (f z) ^ k / (k.factorial : ℂ))
+        = ‖((k.factorial : ℂ))⁻¹‖ₑ *
+            gevreyNorm s R J (fun z => (f z) ^ k) := by
+          rw [hfun]
+          exact gevreyNorm_const_mul s R J _ (hf.pow k)
+      _ ≤ ENNReal.ofReal (1 / (k.factorial : ℝ)) *
+            (gevreyNorm s R J f) ^ k := by
+          rw [hcnorm]
+          exact mul_le_mul_right (gevreyNorm_pow_le hs hR J hf k) _
+      _ = ENNReal.ofReal
+            ((gevreyNorm s R J f).toReal ^ k / k.factorial) := by
+          rw [hGk k, ← ENNReal.ofReal_mul (by positivity)]
+          congr 1
+          rw [one_div, inv_mul_eq_div]
+  have hsumA : HasSum (fun k : ℕ =>
+      (gevreyNorm s R J f).toReal ^ k / (k.factorial : ℝ))
+      (Real.exp (gevreyNorm s R J f).toReal) := by
+    rw [Real.exp_eq_exp_ℝ]
+    exact NormedSpace.expSeries_div_hasSum_exp _
+  calc gevreyNorm s R J (fun z => Complex.exp (f z))
+      = ∑' n : ℕ, ENNReal.ofReal (R ^ n / (n.factorial : ℝ) ^ s) *
+          ⨆ x ∈ J, ‖iteratedDeriv n (fun z => Complex.exp (f z)) x‖ₑ := rfl
+    _ ≤ ∑' n : ℕ, ∑' k : ℕ, ENNReal.ofReal (R ^ n / (n.factorial : ℝ) ^ s) *
+          ⨆ x ∈ J, ‖iteratedDeriv n (fun z => (f z) ^ k / (k.factorial : ℂ)) x‖ₑ :=
+        tsum_le_tsum (term_cexp_le_tsum s R J hf)
+    _ = ∑' k : ℕ, ∑' n : ℕ, ENNReal.ofReal (R ^ n / (n.factorial : ℝ) ^ s) *
+          ⨆ x ∈ J, ‖iteratedDeriv n (fun z => (f z) ^ k / (k.factorial : ℂ)) x‖ₑ :=
+        tsum_comm
+    _ = ∑' k : ℕ, gevreyNorm s R J
+          (fun z => (f z) ^ k / (k.factorial : ℂ)) :=
+        tsum_congr fun k => rfl
+    _ ≤ ∑' k : ℕ, ENNReal.ofReal
+          ((gevreyNorm s R J f).toReal ^ k / k.factorial) :=
+        tsum_le_tsum hdiv
+    _ = ENNReal.ofReal (Real.exp (gevreyNorm s R J f).toReal) := by
+        rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => by positivity) hsumA.summable,
+          hsumA.tsum_eq]
 
 end CftAnyons
