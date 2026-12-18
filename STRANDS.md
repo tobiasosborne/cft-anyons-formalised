@@ -39,8 +39,8 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | carrier: Lean of principal-root and offset-code | fusion: Lean of support-iteration. carrier: proofs of clock-gap-spin, sparse-code, bottom-energies. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | free | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
+| Opus | free | fusion: Lean of support-iteration. carrier: Lean of sparse-code, clock-gap-spin and bottom-energies. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Sol | carrier: proofs of sparse-code, clock-gap-spin and bottom-energies | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free, held while Gemini is over pace | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | modes: Lean of ratio-bank-phase | The trial went well: ratio-bank-unitary in one run of 31 minutes without repairs, but 873 lines long. So Muse gets Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief |
 
