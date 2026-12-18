@@ -57,18 +57,18 @@ theorem card_inversions_eq_zero_of_strictMono {p : ℕ} {α : Type*} [LinearOrde
 /-- An injective family of labels with values in a finset is the increasing enumeration of
 that finset composed with a permutation, and the permutation orders the indices as the
 labels do. -/
-theorem exists_perm_orderEmbOfFin_eq {α : Type*} [LinearOrder α] {s : Finset α}
-    (μ : Fin s.card → α) (hmem : ∀ i, μ i ∈ s) (hinj : Function.Injective μ) :
-    ∃ σ : Equiv.Perm (Fin s.card), (∀ i, s.orderEmbOfFin rfl (σ i) = μ i) ∧
+theorem exists_perm_orderEmbOfFin_eq {α : Type*} [LinearOrder α] {s : Finset α} {k : ℕ}
+    (h : s.card = k) (μ : Fin k → α) (hmem : ∀ i, μ i ∈ s) (hinj : Function.Injective μ) :
+    ∃ σ : Equiv.Perm (Fin k), (∀ i, s.orderEmbOfFin h (σ i) = μ i) ∧
       ∀ i j, σ i < σ j ↔ μ i < μ j := by
-  have hbij : Function.Bijective (fun i ↦ (s.orderIsoOfFin rfl).symm ⟨μ i, hmem i⟩) := by
+  have hbij : Function.Bijective (fun i ↦ (s.orderIsoOfFin h).symm ⟨μ i, hmem i⟩) := by
     refine Function.Injective.bijective_of_finite fun a b hab ↦ hinj ?_
-    have h := congrArg (s.orderIsoOfFin rfl) hab
-    simp only [OrderIso.apply_symm_apply] at h
-    exact congrArg Subtype.val h
+    have hcon := congrArg (s.orderIsoOfFin h) hab
+    simp only [OrderIso.apply_symm_apply] at hcon
+    exact congrArg Subtype.val hcon
   refine ⟨Equiv.ofBijective _ hbij, fun i ↦ ?_, fun i j ↦ ?_⟩
   · rw [Equiv.ofBijective_apply, ← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
-  · rw [← (s.orderEmbOfFin rfl).lt_iff_lt, Equiv.ofBijective_apply, Equiv.ofBijective_apply,
+  · rw [← (s.orderEmbOfFin h).lt_iff_lt, Equiv.ofBijective_apply, Equiv.ofBijective_apply,
       ← Finset.coe_orderIsoOfFin_apply, ← Finset.coe_orderIsoOfFin_apply,
       OrderIso.apply_symm_apply, OrderIso.apply_symm_apply]
 
