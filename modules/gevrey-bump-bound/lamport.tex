@@ -1,0 +1,212 @@
+\modulehead{gevrey-bump-bound}{The Gevrey bump is smooth with derivatives of Gevrey order \texorpdfstring{$s_0$}{s0}}
+\begin{statement}
+Let $s_0>1$ and let $\rho$ be the Gevrey bump of \dref{gevrey-bump}.
+\begin{description}
+\item[smooth] The function $\rho$ is smooth on $\RR$
+  ($\texttt{ContDiff}\ \RR\ \infty$).
+\item[deriv] There is $C_0>0$ such that
+  $\abs{\rho^{(n)}(x)}\le C_0^n(n!)^{s_0}$ for every integer $n\ge0$
+  and every real $x$.
+\end{description}
+\end{statement}
+\begin{proof}
+Fix $s_0>1$. Let $p=1/(s_0-1)$ as in \dref{gevrey-bump}.
+Let $H=\{z\in\CC:\RePart z>0\}$ and let $F(z)=\ee^{-z^{-p}}$
+with principal complex power (\texttt{Complex.cpow}).
+Let $L=\log(3/2)$ and $c=L/(p+L)$.
+
+\step{1}{1} One has $p>0$, $0<c<1$ and $pc/(1-c)=L$.
+\pf The hypothesis gives $s_0-1>0$. Also $L>0$, so $p+L>L>0$.
+Subtracting the defining fraction for $c$ from $1$ gives
+$1-c=p/(p+L)$ and yields the identity.
+
+\step{1}{2} The function $F$ is holomorphic on $H$. For every
+$x>0$ and $w\in H$ one has $(xw)^{-p}=x^{-p}w^{-p}$.
+Moreover $F(x)=\rho(x)$ as a real value for each $x>0$.
+\pf The half-plane avoids zero and the nonpositive real branch cut.
+There the principal power is $z^{-p}=\exp(-p\log z)$ and is
+holomorphic, so composition with the entire exponential gives
+holomorphy of $F$. For $w\in H$, multiplication by the positive
+real $x$ leaves the principal argument unchanged and multiplies
+the modulus by $x$. Therefore $\log(xw)=\log x+\log w$.
+Exponentiating $-p$ times this identity gives the product formula.
+The principal logarithm agrees with the real logarithm at $x>0$,
+so the real-value claim follows from \dref{gevrey-bump}.
+
+\step{1}{3} For every $\zeta\in\CC$ with $\abs\zeta\le c$,
+$\abs{\log(1+\zeta)}\le c/(1-c)$.
+\pf For $0\le t\le1$, both the real part and the modulus of
+$1+t\zeta$ are at least $1-c>0$ by $\langle1\rangle1$.
+The principal logarithm along this segment has real-parameter
+derivative $\zeta/(1+t\zeta)$ by the chain rule.
+Its modulus is bounded by $c/(1-c)$. Integrate from $0$ to $1$
+and use $\log 1=0$.
+
+\step{1}{4} For every $\zeta\in\CC$ with $\abs\zeta\le c$,
+$\abs{p\arg(1+\zeta)}\le L<\pi/2$ and
+$\RePart (1+\zeta)^{-p}\ge1/2$.
+\pf Set $u=-p\log(1+\zeta)$. By $\langle1\rangle1$ and
+$\langle1\rangle3$, $\abs u\le L$. The imaginary part of the
+principal logarithm is the principal argument, and its modulus
+is bounded by the modulus of the logarithm. This gives
+$\abs{p\arg(1+\zeta)}\le L$, with
+$L=\log(3/2)\le 1/2<\pi/2$ from integrating $1/t$ on $[1,3/2]$.
+Integrating the derivative $u\ee^{tu}$ along $0\le t\le1$ gives
+\[
+ \abs{\ee^u-1}\le\int_0^1\abs u\,\ee^{t\abs u}\,dt
+   =\ee^{\abs u}-1\le\ee^L-1=\tfrac12.
+\]
+The integral and its stated value are both zero when $u=0$.
+The real part of $\ee^u$ is at least $1-\abs{\ee^u-1}$, and
+$\ee^u=(1+\zeta)^{-p}$ on $H$.
+
+\step{1}{5} For every $x>0$, the ball about $x$ of radius $cx$ has
+positive radius and $F$ satisfies \texttt{DiffContOnCl} on it.
+\pf Positivity follows from $\langle1\rangle1$. If
+$\abs{z-x}\le cx$, then $\RePart z\ge x-\abs{z-x}\ge(1-c)x>0$.
+Thus the closure of the open ball is contained in $H$. By
+$\langle1\rangle2$, $F$ is complex differentiable on the ball and
+continuous at each point of its closure.
+
+\step{1}{6} For every $x>0$ and every $z$ with $\abs{z-x}=cx$,
+$\abs{F(z)}\le\ee^{-x^{-p}/2}$.
+\pf Put $\zeta=(z-x)/x$. Then $\abs\zeta=c$, $1+\zeta\in H$ by
+$\langle1\rangle1$, and $z=x(1+\zeta)$. The product formula of
+$\langle1\rangle2$ and the real-part bound of $\langle1\rangle4$
+give $\RePart z^{-p}=x^{-p}\RePart(1+\zeta)^{-p}\ge x^{-p}/2$.
+Use $\abs{\exp(-z^{-p})}=\ee^{-\RePart z^{-p}}$.
+
+\step{1}{7} For all $n\ge0$ and $x>0$,
+\[
+ \abs{F^{(n)}(x)}\le (n!/c^n)x^{-n}\ee^{-x^{-p}/2}.
+\]
+\pf In \tref{mathlib-cauchy-estimate} take the complete target
+$\CC$, the complex centre given by the real $x$, radius $cx$
+and bound $\ee^{-x^{-p}/2}$. The radius and ball hypotheses
+are $\langle1\rangle5$, and the sphere bound is
+$\langle1\rangle6$. Expand $(cx)^n=c^n x^n$, with both factors
+positive also at $n=0$.
+
+\step{1}{8} For every $n\ge0$, $F^{(n)}$ is holomorphic on $H$.
+\pf Let $P_0(v)=1$ and recursively let
+$P_{n+1}(v)=(pv-n)P_n(v)-pvP'_n(v)$ be polynomials.
+Induct on $n$ to show
+$F^{(n)}(z)=z^{-n}F(z)P_n(z^{-p})$ for all $z\in H$.
+The order-zero identity holds since $F^{(0)}=F$.
+For the step, the chain rule gives the derivatives of
+$z^{-p}$ and $F(z)$ as $-p z^{-p}/z$ and $p z^{-p}F(z)/z$.
+Differentiate the product using $\frac{d}{dz}z^{-n}=-n z^{-n-1}$,
+and factor $z^{-n-1}F(z)$ to get $P_{n+1}(z^{-p})$.
+The induction identity is on an open set, so this differentiation
+uses equality on a neighborhood at every point of $H$.
+At every order the formula is holomorphic by the product and
+composition rules on $H$ and $\langle1\rangle2$.
+
+\step{1}{9} For every $n\ge0$ and every $x>0$, the order-$n$
+real derivative exists and $\rho^{(n)}(x)=\RePart F^{(n)}(x)$.
+\pf At order zero this is $\langle1\rangle2$. Assume the identity
+for order $n$ on the positive half-line. For any $x>0$,
+$F^{(n)}$ has complex derivative $F^{(n+1)}(x)$ there by
+$\langle1\rangle8$. By \tref{mathlib-real-of-complex-deriv}, the
+real function $t\mapsto\RePart F^{(n)}(t)$ has derivative
+$\RePart F^{(n+1)}(x)$ at $x$. The induction hypothesis identifies
+this function with $\rho^{(n)}$ on a neighborhood of $x$ contained
+in the positive half-line. By locality their derivatives at $x$
+agree, proving the induction step.
+
+\step{1}{10} For every $n\ge0$ and $x>0$,
+\[
+ \abs{\rho^{(n)}(x)}\le (n!/c^n)x^{-n}\ee^{-x^{-p}/2}.
+\]
+\pf Take absolute values in $\langle1\rangle9$, use that the
+absolute real part is bounded by the complex modulus, and
+apply $\langle1\rangle7$.
+
+\step{1}{11} For every $n\ge0$ and $x<0$, the order-$n$
+real derivative exists and $\rho^{(n)}(x)=0$.
+\pf Order zero follows from \dref{gevrey-bump}. If the order-$n$
+derivative is zero on the negative half-line, it agrees locally
+with the zero function at each $x<0$. Its derivative exists
+and is zero there, giving order $n+1$.
+
+\step{1}{12} For all $n\ge0$ and $j\in\{0,1\}$,
+$x^{-(n+j)}\ee^{-x^{-p}/2}\to0$ as $x\to0^+$.
+\pf By $p>0$ from $\langle1\rangle1$, set $v=x^{-p}\to\infty$.
+The expression becomes $v^{(n+j)/p}\ee^{-v/2}$.
+Choose an integer $k>(n+j)/p$. The exponential series gives
+$\ee^{v/2}\ge (v/2)^k/k!$ for $v>0$. The expression is thus
+at most $2^k k!v^{(n+j)/p-k}$, which tends to zero.
+
+\step{1}{13} For every $n\ge0$, the order-$n$ real derivative
+exists at zero and $\rho^{(n)}(0)=0$.
+\pf At order zero use \dref{gevrey-bump}. Assume order $n$ at zero;
+existence off zero is $\langle1\rangle9$ and $\langle1\rangle11$.
+The quotient $(\rho^{(n)}(h)-\rho^{(n)}(0))/h$ is zero for $h<0$
+by $\langle1\rangle11$ and the induction hypothesis. For $h>0$
+its modulus is bounded by $(n!/c^n)h^{-(n+1)}\ee^{-h^{-p}/2}$
+by $\langle1\rangle10$. The right limit is zero by
+$\langle1\rangle12$ with $j=1$. The left limit is zero as well,
+so the derivative of order $n+1$ at zero exists and is zero.
+
+\step{1}{14} For every $n\ge0$, $\rho^{(n)}$ is continuous on $\RR$.
+\pf On the positive half-line use $\langle1\rangle9$ and the
+continuous restriction of the holomorphic function in
+$\langle1\rangle8$. On the negative half-line use
+$\langle1\rangle11$. At zero the value is zero by
+$\langle1\rangle13$ and the left limit is zero by
+$\langle1\rangle11$. The right limit is zero by
+$\langle1\rangle10$ and $\langle1\rangle12$ with $j=0$.
+
+\step{1}{15} The output \texttt{smooth} holds.
+\pf The successive real derivatives exist everywhere by
+$\langle1\rangle9$, $\langle1\rangle11$ and $\langle1\rangle13$.
+For any finite order $m$, start with continuity of $\rho^{(m)}$
+from $\langle1\rangle14$. Descend from order $m$ to zero using
+that each $\rho^{(j)}$ for $j<m$ has derivative $\rho^{(j+1)}$.
+The recursive criterion for continuous differentiability therefore
+gives $m$ continuous derivatives of $\rho$. Holding for every
+finite $m$, this is \texttt{ContDiff} $\RR\ \infty$.
+
+\step{1}{16} For every integer $n\ge0$, let $a=n(s_0-1)$. Then
+\[
+ \sup_{v>0}v^a\ee^{-v/2}=(2a/\ee)^a
+\]
+with $0^0=1$, and for $n>0$ the supremum is attained at $v=2a$.
+\pf When $n>0$, $a>0$ and differentiation gives
+$v^{a-1}\ee^{-v/2}(a-v/2)$. The derivative is positive for
+$0<v<2a$ and negative for $v>2a$, so substitution at $2a$
+gives the maximum. When $n=0$ the expression is $\ee^{-v/2}\le1$
+and tends to $1$ as $v\to0^+$.
+
+\step{1}{17} For every integer $n\ge0$, $(n/\ee)^n\le n!$,
+with $0^0=1$.
+\pf For $n\ge1$, the monotonicity of the logarithm gives
+$\log(n!)=\sum_{k=1}^n\log k\ge\int_1^n\log t\,dt
+=n\log n-n+1$. Exponentiation gives the inequality. At $n=0$
+both sides are $1$.
+
+\step{1}{18} Let $C_0=(2(s_0-1))^{s_0-1}/c$. Then $C_0>0$ and
+$\abs{\rho^{(n)}(x)}\le C_0^n(n!)^{s_0}$ for every $n\ge0$ and $x>0$.
+\pf Positivity uses $s_0>1$ and $c>0$ from $\langle1\rangle1$.
+For $x>0$ put $v=x^{-p}$ in $\langle1\rangle10$, giving
+$x^{-n}=v^{n/p}=v^{n(s_0-1)}$. If $n=0$,
+$\langle1\rangle16$ bounds the right side by $1$.
+If $n>0$, apply $\langle1\rangle16$ and rewrite its value as
+\[
+ (2(s_0-1))^{n(s_0-1)}\big((n/\ee)^n\big)^{s_0-1}.
+\]
+By $\langle1\rangle17$ and $s_0-1>0$ the second factor is bounded
+by $(n!)^{s_0-1}$. Multiplying by $n!/c^n$ gives the stated bound.
+
+\step{1}{19} For every $n\ge0$ and $x\le0$,
+$\abs{\rho^{(n)}(x)}\le C_0^n(n!)^{s_0}$ for the $C_0$ of
+$\langle1\rangle18$.
+\pf The derivative vanishes for $x<0$ by $\langle1\rangle11$
+and for $x=0$ by $\langle1\rangle13$. The right side is positive
+by $C_0>0$ and $n!>0$, including at $n=0$.
+
+\qedstep{1}
+\pf Output \texttt{smooth} is $\langle1\rangle15$. Output
+\texttt{deriv} uses the positive witness of $\langle1\rangle18$,
+with its bound for $x>0$ and $\langle1\rangle19$ for $x\le0$.
+\end{proof}

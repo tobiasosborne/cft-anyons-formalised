@@ -1,0 +1,118 @@
+Fix $s_0>1$ and let $p=1/(s_0-1)>0$ as in \dref{gevrey-bump}.
+Let $H=\{z\in\CC:\RePart z>0\}$ and let $F(z)=\ee^{-z^{-p}}$,
+where the power is the principal complex power (\texttt{Complex.cpow}).
+On $H$ it is given by $z^{-p}=\exp(-p\log z)$ with the principal
+logarithm, whose argument lies in $(-\pi/2,\pi/2)$. The power and the
+exponential are holomorphic there, so $F$ is holomorphic on $H$.
+For any $x>0$ and $w\in H$, multiplication by $x$ preserves the
+argument and multiplies the modulus by $x$. Thus
+$\log(xw)=\log x+\log w$ and $(xw)^{-p}=x^{-p}w^{-p}$. In particular
+$F(x)=\rho(x)$ as a real value for $x>0$.
+
+Let $L=\log(3/2)$ and $c=L/(p+L)$. Then $0<c<1$ and
+$p c/(1-c)=L$. If $\abs\zeta\le c$, the segment $1+t\zeta$ for
+$0\le t\le1$ lies in $H$ and has modulus at least $1-c$. The
+derivative of its principal logarithm with respect to the real
+parameter $t$ is $\zeta/(1+t\zeta)$. Integrating from $0$ to $1$
+gives $\abs{\log(1+\zeta)}\le c/(1-c)$. Consequently
+$\abs{p\arg(1+\zeta)}\le L<\pi/2$. Let $u=-p\log(1+\zeta)$.
+Integration along the segment from $0$ to $u$ gives
+\[
+ \abs{\ee^u-1}\le\int_0^1\abs u\,\ee^{t\abs u}\,dt
+   =\ee^{\abs u}-1\le\tfrac12.
+\]
+The integral identity also holds for $u=0$. Hence
+$\RePart (1+\zeta)^{-p}\ge1/2$ throughout the closed disc
+$\abs\zeta\le c$.
+
+For $x>0$, take radius $cx$. If $\abs{z-x}\le cx$, then
+$\RePart z\ge (1-c)x>0$. Thus the closed disc avoids zero and the
+branch cut. Holomorphy of $F$ on the surrounding half-plane makes
+$F$ complex differentiable on the open disc and continuous on its
+closure, the \texttt{DiffContOnCl} hypothesis. Write
+$z=x(1+\zeta)$ with $\abs\zeta\le c$. The principal-power product
+identity gives $\RePart z^{-p}\ge x^{-p}/2$, so on the circle
+$\abs{F(z)}=\ee^{-\RePart z^{-p}}\le\ee^{-x^{-p}/2}$. The target
+$\CC$ is complete and $cx>0$, so \tref{mathlib-cauchy-estimate}
+gives for all $n\ge0$
+\[
+ \abs{F^{(n)}(x)}\le\frac{n!}{c^n}x^{-n}\ee^{-x^{-p}/2}.
+\]
+
+Every successive complex derivative exists and is holomorphic on
+$H$. This can be seen directly by letting $P_0(v)=1$ and
+$P_{n+1}(v)=(pv-n)P_n(v)-pvP'_n(v)$ be polynomials in a variable $v$.
+On $H$, induction gives
+$F^{(n)}(z)=z^{-n} F(z)P_n(z^{-p})$. The initial identity is
+$F^{(0)}=F$. For the step, the chain rule gives the derivative of
+$z^{-p}$ as $-p z^{-p}/z$ and the derivative of $F$ as $p z^{-p}F(z)/z$.
+The product rule gives the displayed recurrence, and the formula
+at each order is holomorphic on $H$.
+
+On the positive real half-line the order-zero equality gives
+$\rho(x)=\RePart F(x)$. Suppose at order $n$ we have
+$\rho^{(n)}(x)=\RePart F^{(n)}(x)$ for all $x>0$. For any such $x$,
+the complex derivative of $F^{(n)}$ at $x$ is $F^{(n+1)}(x)$.
+By \tref{mathlib-real-of-complex-deriv}, the real derivative of
+$t\mapsto\RePart F^{(n)}(t)$ at $x$ is $\RePart F^{(n+1)}(x)$.
+The induction hypothesis identifies the two real functions on a
+neighborhood of $x$, so locality gives the derivative of
+$\rho^{(n)}$ there and the order-$n+1$ identity. Thus for every
+$n\ge0$ and $x>0$,
+\[
+ \abs{\rho^{(n)}(x)}
+ \le \abs{F^{(n)}(x)}
+ \le \frac{n!}{c^n}x^{-n}\ee^{-x^{-p}/2}.
+ \tag{1}
+\]
+Here and below successive derivatives are the ordinary iterated
+derivatives at points where the corresponding classical derivatives
+exist.
+
+The derivatives on $x<0$ all exist and vanish by induction, since
+$\rho$ is locally constant there and differentiation is local.
+For $j=0,1$, the expression $x^{-(n+j)}\ee^{-x^{-p}/2}$
+tends to zero as $x\to0^+$ for each $n$. Indeed $v=x^{-p}\to\infty$
+and the expression is $v^{(n+j)/p}\ee^{-v/2}$. For an integer
+$k>(n+j)/p$, the exponential series gives
+$\ee^{v/2}\ge (v/2)^k/k!$, leaving a bound proportional to a
+negative power of $v$.
+
+At zero the order-zero value is $\rho(0)=0$ by definition.
+Suppose the order-$n$ derivative is defined everywhere and
+$\rho^{(n)}(0)=0$. Its difference quotient at zero vanishes
+for negative increments. For positive increments $x$ it has
+modulus at most $(n!/c^n)x^{-(n+1)}\ee^{-x^{-p}/2}$ by (1).
+The two limits are zero, so the next derivative exists at zero
+and is zero. This proves vanishing at zero through all orders.
+For every $n$ the order-$n$ derivative is also continuous at zero:
+the left limit is zero and the right limit is zero by (1) with
+the power $x^{-n}$. Each derivative is continuous off zero by its
+holomorphic restriction on the positive side and its zero value
+on the negative side. Thus the function is continuously
+differentiable to each finite order, by the recursive definition
+using the continuous successive derivatives, and hence is
+\texttt{ContDiff} $\RR\ \infty$. This gives \texttt{smooth}.
+
+For the uniform bound take $v=x^{-p}$ in (1). For $n>0$ let
+$a=n(s_0-1)>0$, so that $x^{-n}=v^a$. Differentiation of
+$v^a\ee^{-v/2}$ gives $v^{a-1}\ee^{-v/2}(a-v/2)$.
+The derivative changes from positive to negative at $v=2a$,
+and the maximum is $(2a/\ee)^a$. At $n=0$, the supremum is
+$1$, approached as $v\to0^+$, and the same expression gives
+$1$ with $0^0=1$. For $n\ge1$, monotonicity of the real logarithm
+gives
+\[
+ \log(n!)=\sum_{k=1}^n\log k
+ \ge\int_1^n\log t\,dt=n\log n-n+1.
+\]
+Exponentiation gives $(n/\ee)^n\le n!$, which holds for $n=0$
+as well with the same power convention. Set
+$C_0=(2(s_0-1))^{s_0-1}/c>0$. For $n>0$, rewrite the maximum
+as $(2(s_0-1))^{n(s_0-1)}((n/\ee)^n)^{s_0-1}$. The factorial
+bound and (1) now give
+$\abs{\rho^{(n)}(x)}\le C_0^n(n!)^{s_0}$ for $x>0$.
+At $n=0$, (1) bounds the modulus by $1=C_0^0(0!)^{s_0}$.
+For $x\le0$ every derivative, including the value at order zero,
+vanishes by the preceding argument, so the same bound holds.
+This gives \texttt{deriv}.
