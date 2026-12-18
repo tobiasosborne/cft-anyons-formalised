@@ -128,4 +128,46 @@ theorem prod_exp_pi_mul_mul_neg_one_pow {ι : Type*} (s : Finset ι) (G : ι →
             ((-1 : ℂ) ^ m * (-1 : ℂ) ^ m) := by ring
         _ = _ := by rw [← mul_pow]; norm_num
 
+/-- The phase factor `exp (-πi (α - D) (2D - 1)) * exp (πi (-1)^(D+1) [α = 1] / 2)` at
+`α = 1` equals that at `α = 1 / 2`: the two angles differ by an integer multiple of `2π`. -/
+theorem exp_seaPhase_one_eq_half (D : ℕ) :
+    Complex.exp (↑(-(Real.pi * (1 - (D : ℝ)) * (2 * (D : ℝ) - 1))) * Complex.I) *
+        Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (D + 1) * 1 / 2) * Complex.I) =
+      Complex.exp (↑(-(Real.pi * (1 / 2 - (D : ℝ)) * (2 * (D : ℝ) - 1))) * Complex.I) *
+        Complex.exp (↑(Real.pi * (-1 : ℝ) ^ (D + 1) * 0 / 2) * Complex.I) := by
+  have key : ∃ n : ℤ,
+      -(Real.pi * (1 - (D : ℝ)) * (2 * (D : ℝ) - 1)) +
+          Real.pi * (-1 : ℝ) ^ (D + 1) * 1 / 2 =
+        -(Real.pi * (1 / 2 - (D : ℝ)) * (2 * (D : ℝ) - 1)) +
+          Real.pi * (-1 : ℝ) ^ (D + 1) * 0 / 2 + 2 * Real.pi * n := by
+    rcases Nat.even_or_odd D with ⟨t, ht⟩ | ⟨t, ht⟩
+    · refine ⟨-(t : ℤ), ?_⟩
+      have hs : ((-1 : ℝ)) ^ (D + 1) = -1 := by
+        have hodd : Odd (D + 1) := ⟨t, by omega⟩
+        exact hodd.neg_one_pow
+      rw [hs]
+      have hD : (D : ℝ) = 2 * t := by
+        have h2t : D = 2 * t := by omega
+        exact_mod_cast h2t
+      rw [hD]
+      push_cast
+      ring
+    · refine ⟨-(t : ℤ), ?_⟩
+      have hs : ((-1 : ℝ)) ^ (D + 1) = 1 := by
+        have heven : Even (D + 1) := ⟨t + 1, by omega⟩
+        exact heven.neg_one_pow
+      rw [hs]
+      have hD : (D : ℝ) = 2 * t + 1 := by exact_mod_cast ht
+      rw [hD]
+      push_cast
+      ring
+  obtain ⟨n, hn⟩ := key
+  rw [Complex.exp_ofReal_mul_I_mul, Complex.exp_ofReal_mul_I_mul, hn]
+  rw [show (↑(-(Real.pi * (1 / 2 - (D : ℝ)) * (2 * (D : ℝ) - 1)) +
+        Real.pi * (-1 : ℝ) ^ (D + 1) * 0 / 2 + 2 * Real.pi * (n : ℝ)) * Complex.I) =
+      (↑(-(Real.pi * (1 / 2 - (D : ℝ)) * (2 * (D : ℝ) - 1)) +
+        Real.pi * (-1 : ℝ) ^ (D + 1) * 0 / 2) * Complex.I) +
+        (n : ℂ) * (2 * Real.pi * Complex.I) by push_cast; ring,
+    Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
 end Complex

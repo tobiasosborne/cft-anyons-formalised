@@ -65,46 +65,12 @@ theorem seaPhase_one_eq_half :
         Complex.I)
     c 1 = c (1 / 2) := by
   intro c
-  have key : ∃ n : ℤ,
-      -(Real.pi * (1 - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) +
-          Real.pi * (-1) ^ (d.shift + 1) * 1 / 2 =
-        -(Real.pi * (1 / 2 - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) +
-          Real.pi * (-1) ^ (d.shift + 1) * 0 / 2 + 2 * Real.pi * n := by
-    rcases Nat.even_or_odd d.shift with ⟨t, ht⟩ | ⟨t, ht⟩
-    · refine ⟨-(t : ℤ), ?_⟩
-      have hs : ((-1 : ℝ)) ^ (d.shift + 1) = -1 := by
-        have hodd : Odd (d.shift + 1) := ⟨t, by omega⟩
-        exact hodd.neg_one_pow
-      rw [hs]
-      have hD : (d.shift : ℝ) = 2 * t := by
-        have h2t : d.shift = 2 * t := by omega
-        exact_mod_cast h2t
-      rw [hD]
-      push_cast
-      ring
-    · refine ⟨-(t : ℤ), ?_⟩
-      have hs : ((-1 : ℝ)) ^ (d.shift + 1) = 1 := by
-        have heven : Even (d.shift + 1) := ⟨t + 1, by omega⟩
-        exact heven.neg_one_pow
-      rw [hs]
-      have hD : (d.shift : ℝ) = 2 * t + 1 := by exact_mod_cast ht
-      rw [hD]
-      push_cast
-      ring
-  obtain ⟨n, hn⟩ := key
   change (starRingEnd ℂ) _ * Complex.exp _ * Complex.exp _ =
     (starRingEnd ℂ) _ * Complex.exp _ * Complex.exp _
   rw [ite_eq_left rfl, ite_eq_right (by norm_num : ¬ (1 / 2 : ℝ) = 1)]
-  conv_lhs => rw [mul_assoc, Complex.exp_ofReal_mul_I_mul]
-  conv_rhs => rw [mul_assoc, Complex.exp_ofReal_mul_I_mul]
-  rw [hn]
-  congr 1
-  rw [show (↑(-(Real.pi * (1 / 2 - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) +
-        Real.pi * (-1) ^ (d.shift + 1) * 0 / 2 + 2 * Real.pi * (n : ℝ)) * Complex.I) =
-      (↑(-(Real.pi * (1 / 2 - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1)) +
-        Real.pi * (-1) ^ (d.shift + 1) * 0 / 2) * Complex.I) +
-        (n : ℂ) * (2 * Real.pi * Complex.I) by push_cast; ring,
-    Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+  conv_lhs => rw [mul_assoc]
+  conv_rhs => rw [mul_assoc]
+  exact congrArg _ (Complex.exp_seaPhase_one_eq_half d.shift)
 
 /-- The excited occupation set on the fine ring has `2 * d.shift` more labels than the
 excited occupation set on the coarse ring. -/
