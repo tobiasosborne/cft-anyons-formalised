@@ -112,6 +112,7 @@ import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
+import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.SelectorHopping
