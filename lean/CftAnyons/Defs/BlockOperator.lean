@@ -57,6 +57,24 @@ theorem blockOp_adjoint (a b : ι) (T : F a →L[ℂ] F b) :
   rw [ContinuousLinearMap.adjoint_inner_right, blockOp_apply, PiLp.inner_single_left,
     blockOp_apply, PiLp.inner_single_right, ContinuousLinearMap.adjoint_inner_right]
 
+variable [∀ i, CompleteSpace (F i)] in
+/-- Taking the adjoint of a block-diagonal operator takes the adjoint of every block.
+`db: block-diagonal` -/
+@[simp]
+theorem blockDiag_adjoint (T : ∀ i, F i →L[ℂ] F i) :
+    (blockDiag T).adjoint = blockDiag fun i ↦ (T i).adjoint := by
+  ext x : 1
+  apply ext_inner_left ℂ
+  intro y
+  simp only [ContinuousLinearMap.adjoint_inner_right, PiLp.inner_apply, blockDiag_apply]
+
+variable [∀ i, CompleteSpace (F i)] in
+/-- A block-diagonal operator with self-adjoint blocks is self-adjoint. `db: block-diagonal` -/
+theorem isSelfAdjoint_blockDiag {T : ∀ i, F i →L[ℂ] F i} (hT : ∀ i, IsSelfAdjoint (T i)) :
+    IsSelfAdjoint (blockDiag T) := by
+  rw [ContinuousLinearMap.isSelfAdjoint_iff', blockDiag_adjoint]
+  simp only [fun i ↦ (hT i).adjoint_eq]
+
 /-- The diagonal with real scalars contributes a weighted sum of squared component norms.
 `db: block-diagonal` -/
 theorem re_inner_blockDiag_real (c : ι → ℝ) (x : PiLp 2 F) :
@@ -68,6 +86,18 @@ theorem re_inner_blockDiag_real (c : ι → ℝ) (x : PiLp 2 F) :
   funext i
   change Complex.re ((c i : ℂ) * (‖x i‖ : ℂ) ^ 2) = _
   rw [← Complex.ofReal_pow, ← Complex.ofReal_mul, Complex.ofReal_re]
+
+/-- A block-diagonal operator has norm at most a common bound of its blocks.
+`db: block-diagonal` -/
+theorem norm_blockDiag_le {T : ∀ i, F i →L[ℂ] F i} {C : ℝ} (hC : 0 ≤ C) (hT : ∀ i, ‖T i‖ ≤ C) :
+    ‖blockDiag T‖ ≤ C := by
+  refine ContinuousLinearMap.opNorm_le_bound _ hC fun x ↦ ?_
+  rw [← sq_le_sq₀ (norm_nonneg _) (by positivity), mul_pow, PiLp.norm_sq_eq_of_L2,
+    PiLp.norm_sq_eq_of_L2, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ ↦ ?_
+  rw [blockDiag_apply, ← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _)
+    (((T i).le_opNorm (x i)).trans (mul_le_mul_of_nonneg_right (hT i) (norm_nonneg _))) 2
 
 end
 
