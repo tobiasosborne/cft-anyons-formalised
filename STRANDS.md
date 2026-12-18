@@ -39,7 +39,7 @@ merges. This needs no slot. The two reviews that were running when the rule chan
 
 | | Running | Next, in order |
 |---|---|---|
-| Opus | carrier: Lean of sparse-code, clock-gap-spin and bottom-energies | fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
+| Opus | carrier (the orchestrator itself, no worker): database entries for item 4 | fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
 | Sol | free | modes: proofs of bank-layout, ratio-bank-line, ratio-bank-kernel (W43). limits: Lean of A4, then of strip-generator-calculus, strip-transfer and strip-limits |
 | Neon | free. It reviewed bottom-energies and found all three planted errors of the control (ddee3aa) | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
 | Muse | modes: Lean of ratio-bank-phase | The trial went well: ratio-bank-unitary in one run of 31 minutes without repairs, but 873 lines long. So Muse gets Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief |
@@ -57,10 +57,10 @@ offset multiplicity. These need no categorical input and come first. Then 4. the
 over words (carrier owns it, the advisor sees its database entries first), 5. compressions to the one-mark kernel,
 6. the coherent state and its idle replacement, 7. the scaling assembly. No constant may depend on a dimension.
 
-Items 1, 2, 3 and 8 and the bottom energies of L8 are open as seven modules (9bc2871). The advisor read all 24
-statements and agrees with them. The Lamport review may be waived for a module that follows the argument of its source
-in at most 20 steps. Where the source only states the result, as for the bottom energies, the proof is reviewed, by
-Neon if it is free. Carrier writes the database entries for item 4 when Claude is under pace.
+Items 1, 2, 3 and 8 and the bottom energies of L8 are done: seven modules, all verified (8186689). The Lamport
+review may be waived for a module that follows the argument of its source in at most 20 steps. Where the source
+only states the result, the proof is reviewed. Next is item 4: carrier proposes the database entries, the advisor
+checks them, then carrier writes the interfaces.
 
 Categorical input enters as visible hypotheses that the unit-only scalar code satisfies. Fusion proves them
 later from A1 and L7 §§1 to 3. The compatibility condition of `clock-gap` is a named input at every use.
