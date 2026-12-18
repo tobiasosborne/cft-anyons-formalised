@@ -260,3 +260,27 @@ statement = '''The window $V(q)=E_2((q+D)/h)\,E((q-D)/h)$ of \dref{bank-windows}
 lean = "CftAnyons.RatioBank.windowDetail"
 lean_status = "project"
 uses = ["bank-windows"]
+
+[[definition]]
+id = "gevrey-norm"
+term = "Gevrey norm"
+statement = '''Fix $s\ge1$. For a smooth $f\colon\RR\to\CC$, a set $J\subseteq\RR$ and $R>0$, the Gevrey norm is $\gnorm{f}{R}{J}=\sum_{n\ge0}\frac{R^n}{(n!)^s}\sup_{x\in J}\abs{f^{(n)}(x)}\in[0,\infty]$, where $f^{(n)}$ is the $n$th derivative on $\RR$. The source (W19′ §3.1) takes $s>1$ and $J$ a closed interval, and calls $f$ of class $\mathcal G$ on $J$ when $\gnorm{f}{R}{J}<\infty$ for some $R>0$.'''
+lean = "CftAnyons.gevreyNorm"
+lean_status = "todo"
+uses = ["real", "gevrey-norm-symbol"]
+
+[[definition]]
+id = "gevrey-bump"
+term = "Gevrey bump"
+statement = '''For $s_0>1$ let $p=1/(s_0-1)$. The Gevrey bump is $\rho(x)=\ee^{-x^{-p}}$ for $x>0$ and $\rho(x)=0$ for $x\le0$ (W19′ §3.2 with $s=s_0$).'''
+lean = "CftAnyons.gevreyBump"
+lean_status = "todo"
+uses = ["real"]
+
+[[definition]]
+id = "gevrey-cutoff"
+term = "Gevrey cutoff"
+statement = '''For $s_0>1$ let $\rho$ be the Gevrey bump of \dref{gevrey-bump}, $\beta(x)=\rho(1+x)\rho(1-x)$ and $G(x)=\int_{-1}^x\beta\big/\int_{-1}^1\beta$ for real $x$. The Gevrey cutoff is $G$ (variable-bank.md §1, "Cutoff").'''
+lean = "CftAnyons.gevreyCutoff"
+lean_status = "todo"
+uses = ["gevrey-bump", "real"]

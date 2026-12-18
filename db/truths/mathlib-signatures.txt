@@ -36,9 +36,18 @@ AddCircle.measurePreserving_equivIoc : ∀ (T : ℝ) [hT : Fact (0 < T)] {a : �
   autoParam (0 ≤ a) CFC.rpow_zero._auto_1 → a ^ 0 = 1
 ## Complex.isAlgClosed
 Complex.isAlgClosed : IsAlgClosed ℂ
+## Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le
+@Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℂ F] [CompleteSpace F] {c : ℂ} {R C : ℝ} {f : ℂ → F} (n : ℕ),
+  0 < R →
+    DiffContOnCl ℂ f (Metric.ball c R) →
+      (∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ C) → ‖iteratedDeriv n f c‖ ≤ ↑n.factorial * C / R ^ n
 ## ExteriorAlgebra.ι_sq_zero
 @ExteriorAlgebra.ι_sq_zero : ∀ {R : Type u_1} [inst : CommRing R] {M : Type u_2} [inst_1 : AddCommGroup M]
   [inst_2 : Module R M] (m : M), (ExteriorAlgebra.ι R) m * (ExteriorAlgebra.ι R) m = 0
+## HasDerivAt.real_of_complex
+@HasDerivAt.real_of_complex : ∀ {e : ℂ → ℂ} {e' : ℂ} {z : ℝ},
+  HasDerivAt e e' ↑z → HasDerivAt (fun x => (e ↑x).re) e'.re z
 ## IntermediateField.finiteDimensional_adjoin
 @IntermediateField.finiteDimensional_adjoin : ∀ {K : Type u_1} [inst : Field K] {L : Type u_2} [inst_1 : Field L]
   [inst_2 : Algebra K L] {S : Set L} [Finite ↑S],
@@ -94,6 +103,17 @@ NumberField.Embeddings.range_eval_eq_rootSet_minpoly : ∀ (K : Type u_1) (A : T
 @Polynomial.card_rootSet_eq_natDegree : ∀ {F : Type u_1} [inst : Field F] {K : Type u_2} [inst_1 : Field K]
   [inst_2 : Algebra F K] {p : Polynomial F},
   p.Separable → (Polynomial.map (algebraMap F K) p).Splits → Fintype.card ↑(p.rootSet K) = p.natDegree
+## Real.fourierChar_apply
+Real.fourierChar_apply : ∀ (x : ℝ), ↑(Real.fourierChar x) = Complex.exp (↑(2 * Real.pi * x) * Complex.I)
+## Real.fourier_deriv
+@Real.fourier_deriv : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℝ → E},
+  MeasureTheory.Integrable f MeasureTheory.volume →
+    Differentiable ℝ f →
+      MeasureTheory.Integrable (deriv f) MeasureTheory.volume →
+        FourierTransform.fourier (deriv f) = fun x => (2 * ↑Real.pi * Complex.I * ↑x) • FourierTransform.fourier f x
+## Real.fourier_real_eq
+@Real.fourier_real_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (f : ℝ → E) (w : ℝ),
+  FourierTransform.fourier f w = ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v
 ## Real.tendsto_integral_exp_smul_cocompact
 @Real.tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
   (f : ℝ → E), Filter.Tendsto (fun w => ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v) (Filter.cocompact ℝ) (nhds 0)
