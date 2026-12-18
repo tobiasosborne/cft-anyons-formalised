@@ -9,7 +9,9 @@ source_commit = "277bbb3"
 lean_module = "CftAnyons.Results.Modes.RatioBankLine"
 prover = ""
 reviewer = ""
-notes = '''Item 1 of the first part of Theorem W43, for any symmetric transition. The source defines the line
+notes = '''Item 1 of the first part of Theorem W43, for any measurable symmetric transition. Measurability is needed: for a
+non-measurable $G$ the twist integrand of \dref{line-kernel} can be non-measurable (prover's example at $a=1$, $b=2$:
+$G=\frac12$ on a non-measurable subset of $(0,1)$). The source's Gevrey cutoff is smooth. The source defines the line
 operator through the Bloch transform; here the kernel is the definition (\dref{line-kernel}) and the output
 says that it is the matrix of a unitary. The Fermi projections are written as convolution kernels: for real
 $c>0$, $P_c$ is the operator on $\ell^2(\ZZ)$ with kernel $\frac{\sin(\pi c(y-z))}{\pi(y-z)}$ (value $c$ on
@@ -45,14 +47,14 @@ ref = "unitary"
 
 [[output]]
 name = "unitary"
-type = '''∃ Q : unitary (ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)), (∀ y z, ⟪δ_y, Q δ_z⟫ = lineKernel d y z) ∧
+type = '''(hG : Measurable d.G) : ∃ Q : unitary (ℓ²(ℤ, ℂ) →L[ℂ] ℓ²(ℤ, ℂ)), (∀ y z, ⟪δ_y, Q δ_z⟫ = lineKernel d y z) ∧
   Q ∘ translation by M = translation by M ∘ Q'''
-statement = '''For every ratio bank there is a unitary $Q$ on $\ell^2(\ZZ)$ with $\ip{\sv{y}}{Q\sv{z}}=\Kl{y}{z}$ for all $y,z\in\ZZ$. It commutes with translation by $M$ sites, and its Bloch fibre at twist $\alpha$ is $\Qb{\alpha}$ in the bank layout.'''
+statement = '''For every ratio bank with measurable $G$ there is a unitary $Q$ on $\ell^2(\ZZ)$ with $\ip{\sv{y}}{Q\sv{z}}=\Kl{y}{z}$ for all $y,z\in\ZZ$. It commutes with translation by $M$ sites, and its Bloch fibre at twist $\alpha$ is $\Qb{\alpha}$ in the bank layout.'''
 lean = "CftAnyons.RatioBank.lineUnitary"
 
 [[output]]
 name = "fermi"
-type = '''Q ∘ P_in ∘ Q* = P_fine, where P_fine has kernel sin(π(y-z)/2)/(π(y-z)) on ℤ, and P_in acts as the kernel
+type = '''(hG : Measurable d.G) : Q ∘ P_in ∘ Q* = P_fine, where P_fine has kernel sin(π(y-z)/2)/(π(y-z)) on ℤ, and P_in acts as the kernel
   sin(π(x-x')/2)/(π(x-x')) in the coarse slot coordinate x, as the identity on filled detail slots and as 0 on vacant detail slots'''
 statement = '''Let $P_{\rm f}$ be the projection on $\ell^2(\ZZ)$ with kernel $\frac{\sin(\pi(y-z)/2)}{\pi(y-z)}$ ($\frac12$ on the diagonal), the momenta $k\in(-\frac\pi2,\frac\pi2]$ of the physical coordinate. Let $P_{\rm in}$ be the projection on $\ell^2(\ZZ)$ that acts on the coarse slots as the same kernel in the slot coordinate $x$, as the identity on the filled detail slots and as $0$ on the vacant detail slots. Then $QP_{\rm in}\adj{Q}=P_{\rm f}$.'''
 lean = "CftAnyons.RatioBank.lineUnitary_conj_fermi"

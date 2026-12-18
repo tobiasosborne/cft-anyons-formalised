@@ -1,0 +1,33 @@
+Fix a ratio bank with measurable symmetric transition $G$. On a stream of period $n$ (either $N$ or $2D$), write the slot as $v=v_0+mn$, with $v_0\in\upto{n}$. Its physical site in the layout used by \dref{line-kernel} has the same period index $m$. Write $y=y_0+m'M$ for the output. For input label $j$ and output label $k$ in $\ZZ+\alpha$, the plane-wave formula gives
+\[
+  \ee^{2\pi\ii\alpha(m'-m)}
+     \pw{M}{k}(y_0)\conj{\pw{n}{j}(v_0)}
+  =\pw{M}{k}(y)\conj{\pw{n}{j}(v)}.
+\]
+Indeed the phase from the two period indices on the right is $\ee^{2\pi\ii(km'-jm)}$, which equals the phase on the left. The plane waves in the input windows of the bank in \dref{line-kernel} give orthonormal bases of their respective streams. Each half-open window of length $n$ contains $n$ consecutive points of the twist grid, so \mref{plane-waves.onb} applies. Expanding the input site vector in this basis, each term of \dref{line-kernel} therefore evaluates the output plane wave at $y$ and the conjugate input plane wave at the full slot $v$.
+
+The following integration identity applies to each bounded window $I$ and bounded measurable coefficient $f$ on it:
+\[
+ \int_0^1\sum_{j\in(\ZZ+\alpha)\cap I} f(j)\,d\alpha
+   = \int_I f(j)\,dj .
+\]
+Extend $f$ by zero. The sum is the sum of $f(k+\alpha)$ over the finitely many $k\in\ZZ$ for which $(k,k+1]$ meets $I$. Each function is measurable by translation. The integral of each is the integral over $(k,k+1]$ by translating Lebesgue measure, and these intervals partition the real line. All terms below are integrable since they are bounded products of trigonometric factors and phases on bounded windows. Grid endpoints included or excluded by the bank rules are kept as prescribed. Assigning a different value at finitely many real labels affects neither these integrals nor the twist integral, since each such label belongs to exactly one grid with $\alpha\in(0,1]$.
+
+For a coarse slot $x$, let $j$ be the full input label, in $(-a,3a]$. In run $0$, namely $-a<j\le a$, (B1) sends this wave to labels $j+D$ and $j-D$ with coefficients $\sin t(j)$ and $\cos t(j)$, respectively. In run $1$, $a<j\le3a$, put $j'=j-2a$. The term with coefficient $\cos t(j')$ goes to $j'-D+2b=j+D$. The other term, with coefficient $\sin t(j')$, goes to $j'+D+2b=(j-N)-D+M$. For this term only, use $p=j-N\in(-3a,-a]$. On integer sites the output wave at label $p-D+M$ equals the wave at $p-D$, and the input wave at label $p+N$ equals the wave at $p$, by \mref{plane-waves.quasi_periodic} or directly by the exponential. The coefficient is then $\sin t(p+2a)$. Translation by $-N$ has unit Jacobian and preserves the twist grid.
+
+By \dref{bank-windows}, $W_+(j)$ vanishes for $j\le-h$ and $j\ge2a+h$. On $(-a,a]$ its second factor is $1$ because $j-2a\le-a<-h$. On $(a,3a]$ its first factor is $1$ because $j>a>h$. Thus the coefficients of the output label $j+D$ are exactly $W_+$ on $(-a,3a]$, with zero elsewhere. In particular $W_+(-h)=0$, $W_+(h)=1$, $W_+(a)=1$ and $W_+(3a)=0$. Translating the two pieces by $-2a$ gives $W_-(j)=\sin t(j+2a)$ on $(-3a,-a]$ and $W_-(j)=\cos t(j)$ on $(-a,a]$, with zero elsewhere. This assigns the $j-D$ term at $-a$ to the translated run $1$ and the one at $a$ to run $0$ with coefficient zero. Combining the terms and the plane-wave normalizations yields
+\[
+ \Kl{y}{z}=\frac1{\sqrt{NM}}\int_{\RR}
+   \left(W_+(j)\ee^{2\pi\ii(j+D)y/M}
+          +W_-(j)\ee^{2\pi\ii(j-D)y/M}\right)
+   \ee^{-2\pi\ii jx/N}\,dj .
+\]
+
+For detail ring $\delta$, each output label has the shift $2\delta b$. This gives the common factor $\ee^{2\pi\ii(2\delta b)y/M}=(-1)^{\delta y}$ since $M=4b$. With this factor removed, (B2) has equal input and output labels $q$ and coefficient $1$ on $[-D+h,D-h]$. On $(D-h,D+h)$ the term of (B3) that keeps label $q$ has coefficient $E((q-D)/h)$. Its other term goes to $p=q-2D$ with coefficient $E_2((p+D)/h)$. The input label can also be taken to be $p$ for this term by \mref{plane-waves.quasi_periodic} at length $2D$. Translating by $-2D$ yields the lower interval $(-D-h,-D+h)$, disjoint from the two unshifted intervals used above.
+
+The transition values at and beyond $\pm1$ give $E(x)=1$, $E_2(x)=0$ for $x\le-1$, and $E(x)=0$, $E_2(x)=1$ for $x\ge1$. The last identity uses $\ee^{\ii\pi s_D}=-1$. Thus $V(q)=1$ on $[-D+h,D-h]$. On the upper open interval $(D-h,D+h)$, $(q+D)/h>1$ since $D>h$, so $V(q)=E((q-D)/h)$. On the lower open interval $(-D-h,-D+h)$, $(q-D)/h<-1$, so $V(q)=E_2((q+D)/h)$. Outside $(-D-h,D+h)$ it vanishes. At $q=D-h$ the unshifted coefficient would be $E(-1)=1$ and the shifted term would have coefficient $E_2(-1)=0$. At the excluded input label $D+h$, the unshifted term would have coefficient $E(1)=0$ and the shifted term would have coefficient $E_2(1)=1$ at $-D+h$, which already has its (B2) representative. The prescribed intervals thus give exactly the three stated pieces, including their central endpoints. With input slot $u$ at site $z$, the two plane-wave factors now use the same label, giving
+\[
+ \Kl{y}{z}
+   =\frac{(-1)^{\delta y}}{\sqrt{2DM}}\int_{\RR}
+          V(q)\,\ee^{2\pi\ii q(y/M-u/(2D))}\,dq .
+\]

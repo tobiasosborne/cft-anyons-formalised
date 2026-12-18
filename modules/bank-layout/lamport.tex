@@ -1,0 +1,48 @@
+\modulehead{bank-layout}{The merged cell layout is a bijection with bounded offsets and adjacent filled pairs}
+\begin{statement}
+Let $1\le a<b$ be integers and let $N,M,D,c_i,c'_l$ and the site of each slot be as in \dref{bank-layout}.
+\begin{description}
+\item[bijection] The layout maps the $N+4D=M$ input slots bijectively onto $\upto{M}$. Equivalently, the cells $c_i$ for $i\in\upto{a}$ and $c'_l$ for $l\in\upto{D}$ are distinct and fill $\upto{b}$.
+\item[offsets] For $i\in\upto{a}$, $0\le c_i-bi/a<1$, and for $l\in\upto{D}$, $0<c'_l-bl/D\le1$. If $1+\delta\le b/a\le C_r$ with $\delta>0$, the site $z$ of coarse slot $x\in\ZZ$ satisfies $-3(C_r-1)\le z-Mx/N<4$, in particular $\abs{z-Mx/N}\le4C_r$. The site $z$ of detail slot $u\in\ZZ$ of either ring satisfies $\abs{z-Mu/(2D)}\le6+2(1+\delta)/\delta$.
+\item[adjacent\_pairs] The filled detail slots $2l$ and $2l+1$ for $l\in\upto{D}$ sit at adjacent sites $4c'_l$ and $4c'_l+1$. The sites of slots $0,1,\dots,2D-1$ of the filled ring are strictly increasing. This is the filled pair hypothesis of \texttt{wedge-pairs.pairs} for the order of the sites.
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} Ordering the coarse cells by $bi/a$ and the detail cells by $bl/D$ in one list, with the coarse cell first at every tie, gives a strict total ordering of $b$ entries.
+\pf Both preferred positions increase strictly within their own list, since $b,a,D>0$ by \dref{bank-layout}. Comparing positions first and ring type at equality orders every pair of distinct entries. The two lists have $a+D=b$ entries in total.
+
+\step{1}{2} For every $i\in\upto{a}$ the zero-based rank of coarse cell $i$ in $\langle1\rangle1$ is $c_i$.
+\pf There are $i$ preceding coarse entries. A detail entry precedes it exactly if $bl/D<bi/a$, or $l<Di/a$. Since $0\le Di/a<D$, for $l\in\upto{D}$ this is equivalent to $0\le l\le\lceil Di/a\rceil-1$. The latter list has $\lceil Di/a\rceil$ entries, including the empty list at $i=0$. Add the two counts and apply \dref{bank-layout}.
+
+\step{1}{3} For every $l\in\upto{D}$ the zero-based rank of detail cell $l$ in $\langle1\rangle1$ is $c'_l$.
+\pf There are $l$ preceding detail entries. A coarse entry precedes it exactly if $bi/a\le bl/D$, or $i\le al/D$, using the tie rule. Since $0\le al/D<a$, the coarse indices are $0,\dots,\lfloor al/D\rfloor$. The rank is therefore $l+\lfloor al/D\rfloor+1$ as in \dref{bank-layout}.
+
+\step{1}{4} The edge cells satisfy $c_0=0$, $c'_0=1$ and $c'_{D-1}=b-\lceil a/D\rceil$. For $D=1$, $c'_0=1$ is the only detail cell and $c_i=i+1$ for $0<i<a$. For $a=1$, $c_0=0$ is the only coarse cell and $c'_l=l+1$ for all $l\in\upto{D}$.
+\pf The rank formulas in $\langle1\rangle2$ and $\langle1\rangle3$ at $i=0$ and $l=0$ give the first two cells. At $l=D-1$ use $\lfloor a-a/D\rfloor=a-\lceil a/D\rceil$. When $D=1$, $\lceil i/a\rceil=1$ for $0<i<a$. When $a=1$, $\lfloor l/D\rfloor=0$ for $0\le l<D$. These identities also cover $D=a=1$.
+
+\step{1}{5} The cell indices form a bijection onto $\upto{b}$ and the slot sites form a bijection onto $\upto{M}$.
+\pf The rank list in $\langle1\rangle1$ has every rank $0,\dots,b-1$ once. By $\langle1\rangle2$ and $\langle1\rangle3$ these ranks are the specified cells. Every site in $\upto{M}$ has a unique quotient in $\upto{b}$ and remainder in $\upto{4}$ upon division by $4$. At a coarse quotient all four remainders give exactly one coarse slot each by \dref{bank-layout}; at a detail quotient remainders $0,1$ give the filled slots and remainders $2,3$ give the vacant slots, again uniquely.
+
+\step{1}{6} For all $i\in\upto{a}$ and $l\in\upto{D}$ the cell offsets lie in $[0,1)$ and $(0,1]$, respectively.
+\pf By \dref{bank-layout}, $c_i-bi/a=\lceil Di/a\rceil-Di/a$ and $c'_l-bl/D=1+\lfloor al/D\rfloor-al/D$. For any real $s$, $s\le\lceil s\rceil<s+1$ and $s-1<\lfloor s\rfloor\le s$. In particular the offsets at the zero indices are $0$ and $1$. At $l=D-1$ the detail offset equals $1+a/D-\lceil a/D\rceil$ by $\langle1\rangle4$, in $(0,1]$ by the same ceiling inequalities.
+
+\step{1}{7} Let $R=b/a$. For every coarse slot $x=4i+r$ in one period the offset equals $4(c_i-bi/a)+r(1-R)$.
+\pf Substitute $z=4c_i+r$ and $M/N=R$ from \dref{bank-layout}, then collect the $i$ and $r$ terms.
+
+\step{1}{8} If $R\le C_r$, the offset in $\langle1\rangle7$ lies in $[-3(C_r-1),4)$ and has absolute value at most $4C_r$.
+\pf The first term is in $[0,4)$ by $\langle1\rangle6$. Since $1<R\le C_r$ and $0\le r\le3$, the second term is in $[-3(C_r-1),0]$. Both $3(C_r-1)$ and $4$ are at most $4C_r$.
+
+\step{1}{9} Let $S=b/D$ and let $\epsilon=0$ for the filled ring and $\epsilon=1$ for the vacant ring. For every detail slot $u=2l+r$ of either ring in one period, the offset equals $4(c'_l-bl/D)+2\epsilon+r(1-2S)$ and lies in $(1-2S,6]$.
+\pf Substitute $z=4c'_l+2\epsilon+r$ and $M/(2D)=2S$ in \dref{bank-layout}. The first term is in $(0,4]$ by $\langle1\rangle6$, the second is in $[0,2]$, and the last is in $[1-2S,0]$ since $S>1$ and $r\in\{0,1\}$.
+
+\step{1}{10} If $R\ge1+\delta$ with $\delta>0$, the absolute detail offset is at most $6+2(1+\delta)/\delta$.
+\pf Since $D=b-a$, we have $S=1+1/(R-1)\le1+1/\delta$. Apply $\langle1\rangle9$ to bound the absolute offset by $\max(2S-1,6)$, which is at most the stated constant.
+
+\step{1}{11} The bounds of $\langle1\rangle8$ and $\langle1\rangle10$ hold for every integer slot of the corresponding stream.
+\pf By Euclidean division, for each positive slot period $n=N$ or $2D$, any integer slot has the form $v+mn$ with $v\in\upto{n}$ and $m\in\ZZ$. Its site is the site of $v$ plus $mM$ by \dref{bank-layout}. Subtracting $M(v+mn)/n$ from that site cancels $mM$.
+
+\step{1}{12} In one period the sites of filled slots are strictly increasing in slot order and each pair is adjacent.
+\pf By \dref{bank-layout}, the two slots for $l$ occupy $4c'_l$ and $4c'_l+1$ in that order. If $l<l'$ then $bl/D<bl'/D$, so $\langle1\rangle1$ and $\langle1\rangle3$ imply $c'_l<c'_{l'}$. These are integers, hence $4c'_l+1<4c'_{l'}$. Every filled slot belongs to one of these pairs, so the two required order properties hold.
+
+\qedstep{1} \pf The outputs follow from $\langle1\rangle5$, $\langle1\rangle6$ with $\langle1\rangle11$, and $\langle1\rangle12$.
+\end{proof}

@@ -1,0 +1,17 @@
+Order the $a$ coarse cells and $D$ detail cells by their preferred positions $bi/a$ and $bl/D$, taking the coarse cell first at equality. Each list has strictly increasing preferred positions. The rank, starting at zero, of coarse cell $i$ counts $i$ coarse predecessors and the detail indices $l<Di/a$. For $s=Di/a$ we have $0\le s<D$, so these detail indices are precisely the integers from $0$ through $\lceil s\rceil-1$. The rank is $i+\lceil Di/a\rceil=c_i$. The rank of detail cell $l$ counts $l$ detail predecessors and the coarse indices $i\le al/D$, including any tie. Since $0\le al/D<a$, the second count is $\lfloor al/D\rfloor+1$, giving rank $c'_l$. Thus the displayed cell assignments in \dref{bank-layout} enumerate $\upto{b}$ once each. Within a coarse cell the four coarse slots use all four residues modulo $4$. Within a detail cell the two filled slots use residues $0,1$ and the two vacant slots use $2,3$. Euclidean division of a site by $4$ now gives its unique input slot.
+
+In particular $c_0=0$ and $c'_0=1$, and $c'_{D-1}=b-\lceil a/D\rceil$ by the relation $\lfloor a-a/D\rfloor=a-\lceil a/D\rceil$. For $D=1$ the only detail cell is $1$, and the coarse cells after $0$ are $i+1$ for $1\le i<a$. For $a=1$ the only coarse cell is $0$, and $c'_l=l+1$ for $0\le l<D$. The last detail cell also satisfies the same rank formula when $D=1$ or $a=1$.
+
+The difference $c_i-bi/a$ is $\lceil Di/a\rceil-Di/a\in[0,1)$, while $c'_l-bl/D$ is $1+\lfloor al/D\rfloor-al/D\in(0,1]$. Write $R=b/a$ and $S=b/D$. For a coarse slot $x=4i+r$ its site satisfies
+\[
+ z-\frac{Mx}{N}=4\left(c_i-\frac{bi}{a}\right)+r(1-R).
+\]
+Since $0\le r\le3$ and $1<R\le C_r$, the first term lies in $[0,4)$ and the second in $[-3(C_r-1),0]$. This gives the two-sided bound and also $\abs{z-Mx/N}\le4C_r$, since $C_r\ge1$.
+
+For a detail slot $u=2l+r$ with $r\in\{0,1\}$, let $\epsilon$ be $0$ for the filled ring and $1$ for the vacant ring. Then
+\[
+ z-\frac{Mu}{2D}=4\left(c'_l-\frac{bl}{D}\right)+2\epsilon+r(1-2S).
+\]
+The right hand side is at most $6$ since $S>1$, and it is strictly greater than $1-2S$ since the first term is positive. If $R\ge1+\delta$ with $\delta>0$, then $S=1+1/(R-1)\le(1+\delta)/\delta$. In particular the absolute difference is at most $6+2(1+\delta)/\delta$. The two offset expressions are unchanged when adding $mM$ to the site and adding $mN$ or $m(2D)$ to the corresponding slot. Every integer slot has a unique such representation with its remainder in the indicated slot period, including negative slots. The bounds thus hold on the whole line.
+
+The filled pair in detail cell $l$ occupies $4c'_l,4c'_l+1$. If $l<l'$, the order by preferred position gives $c'_l<c'_{l'}$, so $4c'_l+1<4c'_{l'}$. This proves adjacency and strict increase in the filled slot order, as required for the pair hypothesis in the statement.

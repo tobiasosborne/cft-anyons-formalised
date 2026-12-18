@@ -1,0 +1,96 @@
+\modulehead{ratio-bank-kernel}{The line kernel is a Fourier integral of three compact windows}
+\begin{statement}
+Let $1\le a<b$ be integers and let the symmetric transition $G$ of the ratio bank be measurable. Use the sizes $N=4a$, $M=4b$, $D=b-a$, the parameter $h=aD/(4b)$, the layout used by \dref{line-kernel}, and the windows of \dref{bank-windows}.
+\begin{description}
+\item[coarse] For $y,x\in\ZZ$ and $z$ the site of coarse slot $x$,
+\[
+ \Kl{y}{z}=\frac1{\sqrt{NM}}\int_{\RR}
+ \Big(W_+(j)\ee^{2\pi\ii(j+D)y/M}+W_-(j)\ee^{2\pi\ii(j-D)y/M}\Big)
+ \ee^{-2\pi\ii jx/N}\,dj .
+\]
+\item[detail] For $y,u\in\ZZ$, detail ring $\delta\in\{0,1\}$, and $z$ the site of its slot $u$,
+\[
+ \Kl{y}{z}
+ =\frac{(-1)^{\delta y}}{\sqrt{2DM}}\int_{\RR}V(q)
+   \ee^{2\pi\ii q(y/M-u/(2D))}\,dq .
+\]
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} On each input stream the plane waves with labels in the respective window of the bank in \dref{line-kernel} form an orthonormal basis at each $\alpha\in(0,1]$.
+\pf For a positive integer $n$ and a real $s$, the $n$ points of $\ZZ+\alpha$ in $(s,s+n]$ are consecutive, beginning at $\alpha+\lfloor s-\alpha\rfloor+1$. The points in $[s,s+n)$ are consecutive, beginning at $\alpha+\lceil s-\alpha\rceil$. In either case the previous point and the point after the $n$th are outside the interval by the defining floor or ceiling inequalities. Apply \mref{plane-waves.onb} to the coarse window $(-a,3a]$ of length $N$ and the detail window $[-D+h,D+h)$ of length $2D$. The two coarse runs partition the coarse window, and the intervals of (B2) and (B3) partition the detail window in each detail ring.
+
+\step{1}{2} Let a stream have period $n=N$ or $n=2D$, let $v=v_0+mn$ be a slot of that stream with $v_0\in\upto{n}$ at site $z$, and write $y=y_0+m'M$ with $y_0\in\upto{M}$. For input and output labels $j,k\in\ZZ+\alpha$,
+\[
+ \ee^{2\pi\ii\alpha(m'-m)}\pw{M}{k}(y_0)\conj{\pw{n}{j}(v_0)}
+     =\pw{M}{k}(y)\conj{\pw{n}{j}(v)}.
+\]
+\pf The two waves on the right, by the plane-wave formula, contribute the factor $\ee^{2\pi\ii(km'-jm)}$ relative to their values at the remainders. The phase equals the displayed phase because $j-\alpha$ and $k-\alpha$ are integers. The site of $v_0$ is the remainder of $z$ modulo $M$, and the period index of $z$ is $m$, by the period rule of the layout in \dref{line-kernel}.
+
+\step{1}{3} In the twist integrand for $\Kl{y}{z}$, a branch sending input label $j$ in the stream of $v$ to output label $k$ with coefficient $c$ contributes $c\,\pw{M}{k}(y)\conj{\pw{n}{j}(v)}$.
+\pf Expand the site vector at slot $v_0$ in its stream's basis from $\langle1\rangle1$. The coefficient of label $j$ is $\conj{\pw{n}{j}(v_0)}$ by the inner product of that plane wave with the site vector. The site vector is supported in this stream, so the other streams contribute nothing. Apply the corresponding bank rule, evaluate at $y_0$, then multiply by the phase in \dref{line-kernel}. The equality of $\langle1\rangle2$ gives the contribution.
+
+\step{1}{4} For a bounded interval $I$ and bounded measurable $f:I\to\CC$,
+\[
+ \int_0^1\sum_{j\in(\ZZ+\alpha)\cap I}f(j)\,d\alpha=\int_I f(j)\,dj .
+\]
+Both sides exist, with any of the open or closed endpoint conventions for $I$.
+\pf Extend $f$ by zero. Only finitely many $k\in\ZZ$ have $(k,k+1]\cap I\ne\varnothing$. The sum equals the sum over those $k$ of $f(k+\alpha)$ for $0<\alpha\le1$. These finitely many functions are bounded and measurable. For each of them, translation by $k$ changes the integral on $(0,1]$ into the integral of $f$ on $(k,k+1]$. This follows from preservation of Lebesgue measure by translation, first for indicator functions, then by linearity and bounded approximation on these finite-measure intervals. Adding the integrals uses the partition by the disjoint intervals $(k,k+1]$. The endpoint $\alpha=0$ may be assigned any value, since a singleton has Lebesgue measure zero.
+
+\step{1}{5} All branches to which $\langle1\rangle4$ will be applied are bounded measurable functions on their bounded label intervals. Changing finitely many real labels changes at most finitely many twists in the integrand.
+\pf Each coefficient in (B1)--(B3) of the bank in \dref{line-kernel} is made by composing the measurable $G$ with affine label maps, followed by continuous sine, cosine and exponential maps and multiplication. The coefficients have modulus at most $1$ because $G$ is real. Each phase in $\langle1\rangle3$ is continuous in the real label and has modulus $1$ after removing its fixed normalization. Each real label $j$ lies in exactly one of the grids, with twist $\alpha=j-(\lceil j\rceil-1)$. Both the real-label integral and the twist integral are therefore unchanged by a finite set of such label changes.
+
+\step{1}{6} For a coarse slot $x$, unfolding (B1) for the first run gives the contribution
+\[
+ \frac1{\sqrt{NM}}\int_{(-a,a]}
+  \left(\sin t(j)\,\ee^{2\pi\ii(j+D)y/M}+\cos t(j)\,\ee^{2\pi\ii(j-D)y/M}\right)
+              \ee^{-2\pi\ii jx/N}\,dj .
+\]
+\pf The input labels in run $0$ lie in $(-a,a]$ and the two output labels and coefficients are those of (B1) of the bank in \dref{line-kernel}. Substitute them into $\langle1\rangle3$, use the plane-wave formula, and apply $\langle1\rangle4$ by $\langle1\rangle5$.
+
+\step{1}{7} For a coarse input label $j\in(a,3a]$ the run $1$ term with coefficient $\cos t(j-2a)$ has output label $j+D$. Its unfolded contribution is
+\[
+ \frac1{\sqrt{NM}}\int_{(a,3a]}
+    \cos t(j-2a)\,\ee^{2\pi\ii(j+D)y/M}\ee^{-2\pi\ii jx/N}\,dj .
+\]
+\pf In (B1) put the run-local label equal to $j-2a$, so the stated output label is $(j-2a)-D+2b=j+D$ by $b-a=D$. Use $\langle1\rangle3$ through $\langle1\rangle5$. In particular $j=a$ is in run $0$ and $j=3a$ is in run $1$ by their half-open windows.
+
+\step{1}{8} The run $1$ term with coefficient $\sin t(j-2a)$ has output label $(j-N)-D+M$. With $p=j-N$, its unfolded contribution is
+\[
+ \frac1{\sqrt{NM}}\int_{(-3a,-a]}
+    \sin t(p+2a)\,\ee^{2\pi\ii(p-D)y/M}\ee^{-2\pi\ii px/N}\,dp .
+\]
+\pf The output label in (B1) is $(j-2a)+D+2b=(j-N)-D+M$. By \mref{plane-waves.quasi_periodic} (or the exponential at integer coordinates), replacing the output label by $p-D$ and the input label by $p$ preserves both plane-wave values in $\langle1\rangle3$. The amplitude becomes $\sin t(p+2a)$ since $N=4a$. Subtracting $N$ preserves $\ZZ+\alpha$ and translates $(a,3a]$ to $(-3a,-a]$. Apply $\langle1\rangle4$ to this relabelled sum.
+
+\step{1}{9} The coefficients for output label $j+D$ in $\langle1\rangle6$ and $\langle1\rangle7$ agree with $W_+(j)$ on the two intervals. The window is zero off $(-a,3a]$.
+\pf By \dref{bank-windows}, $W_+(j)=\Phi(j/h)\Psi((j-2a)/h)$. For $-a<j\le a$, $j-2a\le-a<-h$ gives the second factor $1$, so $W_+(j)=\sin t(j)$. For $a<j\le3a$, $j>h$ gives the first factor $1$, so $W_+(j)=\cos t(j-2a)$. The cutoff values of the symmetric transition make the window zero for $j\le-h$ or $j\ge2a+h$, and $h<a$. At $-h,h,a,3a$ the respective values are $0,1,1,0$ by these formulas and the endpoint values of $G$.
+
+\step{1}{10} The coefficients for output label $j-D$ in $\langle1\rangle6$ and $\langle1\rangle8$ agree with $W_-(j)$ on their intervals. The window is zero off $(-3a,a]$.
+\pf Translate the two intervals of $\langle1\rangle9$ by $-2a$. On $(-3a,-a]$, $W_+(j+2a)=\sin t(j+2a)$. On $(-a,a]$, $W_+(j+2a)=\cos t(j)$. The support bound translates to $[-2a-h,h]\subset(-3a,a]$. Thus $W_-(-a)=1$ comes from $\langle1\rangle8$ and $W_-(a)=0$ comes from $\langle1\rangle6$. In particular $W_-(-h)=1$ and $W_-(h)=0$ by the cutoff.
+
+\step{1}{11} The output coarse holds for every $y,x\in\ZZ$.
+\pf Add the three integrals in $\langle1\rangle6$ through $\langle1\rangle8$, using $j$ for the integration variable of each. Group the terms with output labels $j+D$ and $j-D$. The intervals for each group are disjoint and the coefficients extend by zero to the corresponding windows by $\langle1\rangle9$ and $\langle1\rangle10$.
+
+\step{1}{12} In detail ring $\delta$, each shift $2\delta b$ in the output label contributes the common factor $(-1)^{\delta y}$ to the kernel at site $y$.
+\pf After $\langle1\rangle3$ the output exponential is evaluated at the full integer $y$. Then $\ee^{2\pi\ii(2\delta b)y/M}=\ee^{\pi\ii\delta y}=(-1)^{\delta y}$ by $M=4b$, for either value of $\delta$ and either sign of $y$.
+
+\step{1}{13} For (B2) the input and output labels, after removing the output shift, are both $q\in[-D+h,D-h]$. The coefficient is $1$.
+\pf This is the rule (B2) of the bank in \dref{line-kernel}; evaluate the wave term by $\langle1\rangle3$ and extract the shift factor by $\langle1\rangle12$.
+
+\step{1}{14} For the upper output of (B3), with the shift removed, the input and output labels are both $q\in(D-h,D+h)$. The coefficient is $E((q-D)/h)$.
+\pf Apply (B3) of the bank in \dref{line-kernel} and extract the shift factor by $\langle1\rangle12$. The coefficient is $\ee^{\ii\varphi(q-D)}\cos t(q-D)$, which is the indicated function by \dref{bank-windows}.
+
+\step{1}{15} For the lower output of (B3), after removing the shift, the label is $p=q-2D\in(-D-h,-D+h)$. The input wave may also be taken at label $p$, and the coefficient is $E_2((p+D)/h)$.
+\pf By (B3) and \mref{plane-waves.quasi_periodic}, the replacement of the input label $q$ by $p$ preserves that wave on integer detail slots. In the coefficient $-\ee^{\ii\varphi(q-D)}\sin t(q-D)$, substitute $q-D=p+D$ and use \dref{bank-windows}. Subtracting the integer $2D$ preserves the twist grid and gives a bijection of the two indicated intervals even if the boundary labels are on the grid.
+
+\step{1}{16} For $s\le-1$, $E(s)=1$ and $E_2(s)=0$. For $s\ge1$, $E(s)=0$ and $E_2(s)=1$.
+\pf Use $G(s)=0$ or $G(s)=1$ from the cutoff hypothesis in \dref{bank-windows}. In the second case $\sin(\pi/2)=1$, $\cos(\pi/2)=0$ and $\ee^{\ii\pi s_D}=-1$ because $s_D\in\{-1,1\}$ by $s_D=(-1)^{D+1}$ in the window definition.
+
+\step{1}{17} The three coefficients in $\langle1\rangle13$ through $\langle1\rangle15$ are exactly $V$ on their respective intervals. The remaining labels have $V=0$.
+\pf If $-D+h\le q\le D-h$, then $(q+D)/h\ge1$ and $(q-D)/h\le-1$, so the product defining $V$ has both factors $1$ by $\langle1\rangle16$. If $D-h<q<D+h$, then $(q+D)/h>1$ because $D>h$, so the first factor is $1$. If $-D-h<q<-D+h$, then $(q-D)/h<-1$, so the second factor is $1$. For $q\le-D-h$ the first factor vanishes, and for $q\ge D+h$ the second factor vanishes. At the (B3) input endpoint $D-h$, the putative coefficients of the keeping and shifted terms are $E(-1)=1$ and $E_2(-1)=0$, agreeing with (B2). At $D+h$, the keeping term would be $E(1)=0$ and the shifted term would be $E_2(1)=1$ at $-D+h$, the (B2) representative. The prescribed half-open input window keeps only that representative.
+
+\step{1}{18} The output detail holds for every $y,u\in\ZZ$ and $\delta\in\{0,1\}$.
+\pf Apply $\langle1\rangle4$ separately to $\langle1\rangle13$, $\langle1\rangle14$ and the relabelled $\langle1\rangle15$, using $\langle1\rangle5$. After the shift of $\langle1\rangle12$, the common product of the waves is $(2DM)^{-1/2}\ee^{2\pi\ii q(y/M-u/(2D))}$ by the plane-wave formula. The three label intervals are disjoint, and the coefficients extend to $V$ by $\langle1\rangle17$. Add the integrals and restore the factor of $\langle1\rangle12$.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle11$ and $\langle1\rangle18$.
+\end{proof}
