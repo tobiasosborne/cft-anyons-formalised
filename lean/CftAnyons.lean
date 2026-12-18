@@ -29,6 +29,7 @@ import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.GevreyBump
+import CftAnyons.Defs.GevreyFourierBound
 import CftAnyons.Defs.GevreyNorm
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
@@ -58,6 +59,7 @@ import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
+import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
@@ -86,6 +88,7 @@ import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
+import CftAnyons.ForMathlib.FourierAffine
 import CftAnyons.ForMathlib.FourierInterval
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
@@ -117,6 +120,7 @@ import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.RpowNegHalf
+import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -203,6 +207,10 @@ import CftAnyons.Results.Modes.GevreyBumpBound.Bound
 import CftAnyons.Results.Modes.GevreyNormRules
 import CftAnyons.Results.Modes.GevreyNormRules.Exp
 import CftAnyons.Results.Modes.PlaneWaves
+import CftAnyons.Results.Modes.RatioBankDecay
+import CftAnyons.Results.Modes.RatioBankDecay.Fourier
+import CftAnyons.Results.Modes.RatioBankDecay.Slots
+import CftAnyons.Results.Modes.RatioBankDecay.Windows
 import CftAnyons.Results.Modes.RatioBankKernel
 import CftAnyons.Results.Modes.RatioBankKernel.Common
 import CftAnyons.Results.Modes.RatioBankLine
