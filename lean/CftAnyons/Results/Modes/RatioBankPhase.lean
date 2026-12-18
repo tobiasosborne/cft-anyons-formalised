@@ -44,11 +44,9 @@ variable (d : RatioBank)
 private theorem basic_facts :
     (0 : ℝ) < d.a ∧ (0 : ℝ) < d.b ∧ (0 : ℝ) < d.shift ∧ (d.a : ℝ) + d.shift = d.b ∧
       (0 : ℝ) < d.width ∧ d.width < d.a ∧ d.width < d.shift ∧ (d.a : ℝ) < d.b := by
-  have ha : (0 : ℝ) < d.a := by exact_mod_cast NeZero.pos d.a
-  have hb : (0 : ℝ) < d.b := by exact_mod_cast NeZero.pos d.b
-  have hD : (0 : ℝ) < d.shift := by exact_mod_cast NeZero.pos d.shift
-  have hab : (d.a : ℝ) < d.b := by exact_mod_cast d.a_lt_b
-  refine ⟨ha, hb, hD, by rw [d.cast_shift]; linarith, d.width_pos, ?_, ?_, hab⟩
+  refine ⟨by exact_mod_cast NeZero.pos d.a, by exact_mod_cast NeZero.pos d.b,
+    by exact_mod_cast NeZero.pos d.shift, by rw [d.cast_shift]; linarith, d.width_pos, ?_, ?_,
+    by exact_mod_cast d.a_lt_b⟩
   · have := d.width_lt_a; linarith
   · have := d.width_lt_shift; linarith
 
@@ -187,14 +185,11 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
     fun j hj ↦ exists_int_add_of_mem_excited hα01 (fun j hj ↦ (hP j hj).1) (hA ▸ hj)
   have hq_inj : Function.Injective q := Finset.strictMono_gridLabel.injective
   have hq_grid : ∀ k, ∃ t : ℤ, q k = t + α := fun k ↦ exists_int_add_gridLabel k
-  have hq_bounds : ∀ k, -(d.shift : ℝ) < q k ∧ q k ≤ (d.shift : ℝ) := by
-    intro k
-    have hmem : q k ∈ W := Finset.mem_image_of_mem q (Finset.mem_univ k)
-    exact ⟨(memW.mp hmem).2.1, (memW.mp hmem).2.2⟩
+  have hq_bounds : ∀ k, -(d.shift : ℝ) < q k ∧ q k ≤ (d.shift : ℝ) :=
+    fun k ↦ (memW.mp (Finset.mem_image_of_mem q (Finset.mem_univ k))).2
   have hqhat_range : ∀ {x : ℝ}, -(d.shift : ℝ) < x → x ≤ (d.shift : ℝ) →
-      -(d.shift : ℝ) + d.width ≤ qhat x ∧ qhat x < (d.shift : ℝ) + d.width := by
-    intro x h1 h2
-    exact threshold_rotate_range hqhat_apply hw0 (by linarith) h1 h2
+      -(d.shift : ℝ) + d.width ≤ qhat x ∧ qhat x < (d.shift : ℝ) + d.width :=
+    fun h1 h2 ↦ threshold_rotate_range hqhat_apply hw0 (by linarith) h1 h2
   have hqhat_grid : ∀ {x : ℝ}, (∃ t : ℤ, x = t + α) → ∃ t : ℤ, qhat x = t + α :=
     fun hx ↦ exists_int_add_threshold_rotate hqhat_apply hx
   have hstage : exteriorPower.map (A.card + 2 * d.shift) (d.map α)
@@ -232,24 +227,16 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       mul_comm]
   have hfB : ∀ {j : ℝ}, j ∈ FA → f j ∈ FB :=
     fun hj ↦ threshold_shift_mem_image_gridLabel hα01 habD hf_apply hj
-  have hμmem : ∀ i, μ i ∈ A' := by
-    rw [hμdef, Fin.append_mem]
-    constructor
-    · intro i
-      show f (A.orderEmbOfFin rfl i) ∈ A'
-      have hj2 : A.orderEmbOfFin rfl i ∈ (FA \ R) ∪ P := by
-        rw [← hA]
-        exact Finset.orderEmbOfFin_mem A rfl i
-      exact threshold_shift_mem hf_eq_r hf_mono.injective hfB hj2
-    · intro k
-      show qhat (q k) ∈ A'
-      rw [hA']
-      obtain ⟨hr1, hr2⟩ := hqhat_range (hq_bounds k).1 (hq_bounds k).2
-      refine Finset.mem_union_left _ (threshold_rotate_mem hw0 hf_apply
-        (fun j hj ↦ hf_eq_r j (Finset.mem_union_left _ hj))
-        (fun j hj ↦ habs j (Finset.mem_union_left _ hj)) ?_ hr1 hr2)
-      rw [memFB]
-      exact ⟨hqhat_grid (hq_grid k), by linarith, by linarith⟩
+  have hμmem : ∀ i, μ i ∈ A' := Fin.append_mem.mpr
+    ⟨fun i ↦ threshold_shift_mem hf_eq_r hf_mono.injective hfB (by
+        rw [← hA]; exact Finset.orderEmbOfFin_mem A rfl i),
+      fun k ↦ by
+        rw [hA']
+        obtain ⟨hr1, hr2⟩ := hqhat_range (hq_bounds k).1 (hq_bounds k).2
+        refine Finset.mem_union_left _ (threshold_rotate_mem hw0 hf_apply
+          (fun j hj ↦ hf_eq_r j (Finset.mem_union_left _ hj))
+          (fun j hj ↦ habs j (Finset.mem_union_left _ hj)) ?_ hr1 hr2)
+        exact memFB.mpr ⟨hqhat_grid (hq_grid k), by linarith, by linarith⟩⟩
   have hcross : ∀ (i : Fin A.card) (k : Fin (2 * d.shift)),
       f (A.orderEmbOfFin rfl i) ≠ qhat (q k) :=
     fun i k ↦ threshold_shift_ne hf_apply (hqhat_range (hq_bounds k).1 (hq_bounds k).2).1
@@ -268,9 +255,8 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hqk : ∀ {y : ℝ} (hy : y ∈ W),
       q ((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩) = y :=
     fun hy ↦ Finset.gridLabel_orderIsoOfFin_symm_apply hWcard hy
-  have hxmem : ∀ j ∈ Jset, x j ∈ W := by
-    intro j hj
-    exact sign_shift_mem_image_gridLabel hα01 (by linarith) hx_apply
+  have hxmem : ∀ j ∈ Jset, x j ∈ W :=
+    fun j hj ↦ sign_shift_mem_image_gridLabel hα01 (by linarith) hx_apply
       (hAgrid j (hJmem.mp hj).1) (hJmem.mp hj).2
   have hper : ∀ y : ℝ, planeWaveVec (2 * d.shift) (y + 2 * (d.shift : ℝ)) =
       planeWaveVec (2 * d.shift) y := by
@@ -282,9 +268,8 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hwave_qhat : ∀ k, planeWaveVec (2 * d.shift) (q k) =
       planeWaveVec (2 * d.shift) (qhat (q k)) :=
     fun k ↦ (apply_threshold_rotate_of_add_two_mul hqhat_apply hper (q k)).symm
-  have hqhat_x : ∀ j ∈ Jset, qhat (x j) = j + (d.shift : ℝ) := by
-    intro j hj
-    exact threshold_rotate_sign_shift (by linarith) hqhat_apply hx_apply (hJmem.mp hj).2
+  have hqhat_x : ∀ j ∈ Jset, qhat (x j) = j + (d.shift : ℝ) :=
+    fun j hj ↦ threshold_rotate_sign_shift (by linarith) hqhat_apply hx_apply (hJmem.mp hj).2
   have hWbounds : ∀ {y : ℝ}, y ∈ W → -(d.shift : ℝ) < y ∧ y ≤ (d.shift : ℝ) :=
     fun hy ↦ ⟨(memW.mp hy).2.1, (memW.mp hy).2.2⟩
   have hμc : ∀ i : Fin A.card, μ (Fin.castAdd (2 * d.shift) i) =
@@ -292,11 +277,9 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hμd : ∀ k : Fin (2 * d.shift), μ (Fin.natAdd A.card k) = qhat (q k) :=
     fun k ↦ by rw [hμdef, Fin.append_right]
   have hŶeq : ∀ i, Ŷ i = planeWaveVec (4 * d.b) (μ i) := fun i ↦ rfl
-  have habsA : ∀ j ∈ A, |j| ≤ 2 * (d.a : ℝ) - d.width := by
-    intro j hjA
-    have hj2 : j ∈ (FA \ R) ∪ P := hA.symm ▸ hjA
-    exact abs_le_of_mem_excited hα01 (by linarith)
-      (fun j hj ↦ (hbound j (Finset.mem_union_right _ hj)).2) hj2
+  have habsA : ∀ j ∈ A, |j| ≤ 2 * (d.a : ℝ) - d.width :=
+    fun j hjA ↦ abs_le_of_mem_excited hα01 (by linarith)
+      (fun j hj ↦ (hbound j (Finset.mem_union_right _ hj)).2) (hA.symm ▸ hjA)
   have hroute : ∀ j ∈ A, d.width ≤ |j| → |j| ≤ 2 * (d.a : ℝ) - d.width →
       d.map α (d.coarse (planeWaveVec (4 * d.a) j)) = planeWaveVec (4 * d.b) (f j) :=
     fun j hjA hjw hjb ↦ eq_threshold_shift_of_routed hw0 hf_apply
@@ -311,9 +294,9 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
         planeWaveVec (4 * d.b) (qhat (q k)) := by
     intro k hle
     rw [hwave_qhat k]
-    have hB2 := d.map_detail_planeWave 0 (hqhat_grid (hq_grid k))
-      (hqhat_range (hq_bounds k).1 (hq_bounds k).2).1 hle
-    simpa only [Fin.val_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero] using hB2
+    simpa only [Fin.val_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero] using
+      d.map_detail_planeWave 0 (hqhat_grid (hq_grid k))
+        (hqhat_range (hq_bounds k).1 (hq_bounds k).2).1 hle
   have hblocks : ∀ j ∈ Jset,
       d.map α (d.coarse (planeWaveVec (4 * d.a) j)) =
           (Real.cos (d.angle j) : ℂ) • planeWaveVec (4 * d.b) (j - (d.shift : ℝ)) +
@@ -375,9 +358,8 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
         exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Y := by
     have hmle : (Jset.filter (fun j ↦ 0 < j)).card ≤ 2 * d.shift := by
       rw [← hUm]
-      have h := Finset.card_filter_le Finset.univ (fun k : Fin (2 * d.shift) ↦
-        q k < -(d.shift : ℝ) + d.width)
-      rwa [Finset.card_univ, Fintype.card_fin] at h
+      simpa using Finset.card_filter_le Finset.univ
+        (fun k : Fin (2 * d.shift) ↦ q k < -(d.shift : ℝ) + d.width)
     have hsignval : σ.sign = (-1 : ℤˣ) ^ (Jset.filter (fun j ↦ 0 < j)).card := by
       rw [Equiv.Perm.sign_eq_neg_one_pow_inversions μ σ hσlt, hcard]
       exact Int.neg_one_pow_add_mul_mul_sub_units _ _ _ hmle
@@ -387,30 +369,23 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
         (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card =
       Complex.exp (↑(Real.pi * (-1) ^ (d.shift + 1) * (if α = 1 then (1 : ℝ) else 0) / 2) *
         Complex.I) := by
-    have hgrid_neg : ∀ j ∈ A, ∃ t : ℤ, -j = t + α :=
-      fun j hjA ↦ exists_int_add_neg hα (hAgrid j hjA)
     have hJsymm : ∀ j ∈ Jset, -j ∈ Jset := by
       intro j hj
       obtain ⟨hjA, hjabs⟩ := hJmem.mp hj
       refine hJmem.mpr ⟨?_, by rwa [abs_neg]⟩
       rw [hA]
       exact neg_mem_excited hα01 (by linarith)
-        (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) (hgrid_neg j hjA) hjabs
-    have h0mem : ((0 : ℝ) ∈ Jset) ↔ α = 1 := by
-      constructor
-      · intro h0
-        exact eq_one_of_exists_int_add_zero hα (hAgrid 0 (hJmem.mp h0).1)
-      · intro hα1
-        refine hJmem.mpr ⟨?_, by rw [abs_zero]; exact hw0⟩
-        rw [hA]
-        exact zero_mem_excited hα01 ha hw0
-          (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) hα1
+        (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1)
+        (exists_int_add_neg hα (hAgrid j hjA)) hjabs
+    have h0mem : ((0 : ℝ) ∈ Jset) ↔ α = 1 :=
+      ⟨fun h0 ↦ eq_one_of_exists_int_add_zero hα (hAgrid 0 (hJmem.mp h0).1),
+        fun hα1 ↦ hJmem.mpr ⟨hA ▸ zero_mem_excited hα01 ha hw0
+          (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) hα1, by simpa using hw0⟩⟩
     have hsum2 : ∑ j ∈ Jset, d.G (j / d.width) =
         ((Jset.filter (fun j ↦ 0 < j)).card : ℝ) + (if α = 1 then (1 : ℝ) else 0) / 2 :=
       sum_transition_filter_eq hJsymm (fun y ↦ by
         have h2 := d.isSymmetricTransition.map_neg (y / d.width)
         rwa [← neg_div] at h2) h0mem
-    simp only [detailPhase]
     exact Complex.prod_exp_pi_mul_mul_neg_one_pow Jset (fun j ↦ d.G (j / d.width)) d.shift
       (Jset.filter (fun j ↦ 0 < j)).card (if α = 1 then (1 : ℝ) else 0) hsum2
   rw [hstage, hpairs, hsign, smul_smul, smul_smul, hc, hBdet]
@@ -457,10 +432,7 @@ theorem extMap_sea (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) :
     have hlt := d.a_lt_b
     have hs : d.shift = d.b - d.a := rfl
     omega
-  have hdeg' : (4 * d.b) / 2 = 2 * d.a + 2 * d.shift := by
-    have hlt := d.a_lt_b
-    have hs : d.shift = d.b - d.a := rfl
-    omega
+  have hdeg' : (4 * d.b) / 2 = 2 * d.a + 2 * d.shift := hScard ▸ hdeg
   have h := d.extMap_excited α hα ∅ ∅ (by simp) (by simp) (by simp)
   simp only [Finset.orderEmbOfFin_of_eq_image_gridLabel hSeq,
     Finset.orderEmbOfFin_of_eq_image_gridLabel hTeq] at h
