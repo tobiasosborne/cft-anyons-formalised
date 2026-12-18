@@ -29,6 +29,7 @@ import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
 import CftAnyons.Defs.GevreyBump
+import CftAnyons.Defs.GevreyFourierBound
 import CftAnyons.Defs.GevreyNorm
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
@@ -58,6 +59,7 @@ import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
+import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
@@ -203,6 +205,7 @@ import CftAnyons.Results.Modes.GevreyBumpBound.Bound
 import CftAnyons.Results.Modes.GevreyNormRules
 import CftAnyons.Results.Modes.GevreyNormRules.Exp
 import CftAnyons.Results.Modes.PlaneWaves
+import CftAnyons.Results.Modes.RatioBankDecay
 import CftAnyons.Results.Modes.RatioBankKernel
 import CftAnyons.Results.Modes.RatioBankKernel.Common
 import CftAnyons.Results.Modes.RatioBankLine
