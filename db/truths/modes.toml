@@ -9,3 +9,23 @@ quote = "theorem ι_sq_zero (m : M) : ι R m * ι R m = 0"
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-17"
 lean = "ExteriorAlgebra.ι_sq_zero"
+
+[[truth]]
+id = "mathlib-fourier-l2-basis"
+statement = '''Let $T>0$ and let $\mu$ be the Haar measure on $\RR/T\ZZ$ of total mass $1$. The characters $e_n(x)=\ee^{2\pi\ii nx/T}$, $n\in\ZZ$, taken as elements of $L^2(\mu)$, form a Hilbert basis of $L^2(\mu)$ indexed by $\ZZ$. Its coordinate map is a linear isometric equivalence of $L^2(\mu)$ onto $\ell^2(\ZZ)$, and the coordinate of $f\in L^2(\mu)$ at $n$ is the Fourier coefficient $\int e_{-n}f\,d\mu$, which equals $\frac1T\int_s^{s+T}\ee^{-2\pi\ii nx/T}f(x)\,dx$ for every real $s$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Fourier/AddCircle.lean:409, 415, 421, def fourierBasis, coe_fourierBasis, fourierBasis_repr; :131 fourier_coe_apply; :301 fourierCoeff_eq_intervalIntegral (section variable [hT : Fact (0 < T)])"
+quote = "theorem fourierBasis_repr (f : Lp ℂ 2 <| @haarAddCircle T hT) (i : ℤ) : fourierBasis.repr f i = fourierCoeff f i"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "fourierBasis, coe_fourierBasis, fourierBasis_repr, fourier_coe_apply, fourierCoeff_eq_intervalIntegral"
+
+[[truth]]
+id = "mathlib-addcircle-ioc"
+statement = '''Let $T>0$ and $s\in\RR$. The bijection of $\RR/T\ZZ$ onto $(s,s+T]$ that inverts the quotient map on $(s,s+T]$ is measurable and carries the Lebesgue measure of $\RR/T\ZZ$ (of total mass $T$) to the Lebesgue measure restricted to $(s,s+T]$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean:148, AddCircle.measurePreserving_equivIoc (section variable (T : ℝ) [hT : Fact (0 < T)]); Mathlib/Topology/Instances/AddCircle/Defs.lean:322, def AddCircle.equivIoc"
+quote = "lemma measurePreserving_equivIoc {a : ℝ} : MeasurePreserving (equivIoc T a) volume (Measure.comap Subtype.val volume)"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "AddCircle.measurePreserving_equivIoc"

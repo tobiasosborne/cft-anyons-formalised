@@ -1,3 +1,7 @@
+## AddCircle.measurePreserving_equivIoc
+AddCircle.measurePreserving_equivIoc : ∀ (T : ℝ) [hT : Fact (0 < T)] {a : ℝ},
+  MeasureTheory.MeasurePreserving (⇑(AddCircle.equivIoc T a)) MeasureTheory.volume
+    (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume)
 ## CFC.real_exp_eq_normedSpace_exp
 @CFC.real_exp_eq_normedSpace_exp : ∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : StarRing A]
   [inst_2 : NormedAlgebra ℝ A] [inst_3 : ContinuousFunctionalCalculus ℝ A IsSelfAdjoint] {a : A},
@@ -156,9 +160,22 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
   (f g : R → R) (a : A),
   autoParam (ContinuousOn f (spectrum R a)) _auto_626✝ →
     autoParam (ContinuousOn g (spectrum R a)) _auto_628✝ → cfc (fun x => f x - g x) a = cfc f a - cfc g a
+## coe_fourierBasis
+@coe_fourierBasis : ∀ {T : ℝ} [hT : Fact (0 < T)], ⇑fourierBasis = fourierLp 2
 ## exists_polynomial_near_continuousMap
 exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), ℝ)) (ε : ℝ),
   0 < ε → ∃ p, ‖p.toContinuousMapOn (Set.Icc a b) - f‖ < ε
+## fourierBasis
+@fourierBasis : {T : ℝ} → [hT : Fact (0 < T)] → HilbertBasis ℤ ℂ ↥(MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle)
+## fourierBasis_repr
+@fourierBasis_repr : ∀ {T : ℝ} [hT : Fact (0 < T)] (f : ↥(MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle)) (i : ℤ),
+  ↑(fourierBasis.repr f) i = fourierCoeff (↑↑f) i
+## fourierCoeff_eq_intervalIntegral
+@fourierCoeff_eq_intervalIntegral : ∀ {T : ℝ} [hT : Fact (0 < T)] {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] (f : AddCircle T → E) (n : ℤ) (a : ℝ),
+  fourierCoeff f n = (1 / T) • ∫ (x : ℝ) in a..a + T, (fourier (-n)) ↑x • f ↑x
+## fourier_coe_apply
+@fourier_coe_apply : ∀ {T : ℝ} {n : ℤ} {x : ℝ}, (fourier n) ↑x = Complex.exp (2 * ↑Real.pi * Complex.I * ↑n * ↑x / ↑T)
 ## fwdDiff_iter_eq_factorial
 @fwdDiff_iter_eq_factorial : ∀ {R : Type u_1} [inst : CommRing R] {n : ℕ},
   ((fwdDiff 1)^[n] fun r => r ^ n) = ↑n.factorial
