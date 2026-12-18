@@ -181,8 +181,8 @@ theorem kernelVec_apply_of_ne {j j' : Fin n} (h : j' ≠ j) (s : ClockStep n) (v
 
 omit [DecidableEq Q] in
 /-- The inverse of a chart onto a branch space preserves inner products. The instances on the
-range are spelled out here, so that the structure field unifies with them. -/
-private theorem inner_symm_map_map_range {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+range are spelled out here, so that the structure field unifies with them. `db: clock-path-chart` -/
+theorem inner_branch_symm_apply_apply {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
     {Y' : Submodule ℂ S} (e : G ≃ₗᵢ[ℂ] (Y'.subtype.lTensor F₀).range)
     (x y : (Y'.subtype.lTensor F₀).range) : ⟪e.symm x, e.symm y⟫_ℂ = ⟪x, y⟫_ℂ :=
   @LinearIsometryEquiv.inner_map_map ℂ _ _ _ _ _ _ _ e.symm x y
@@ -221,7 +221,7 @@ theorem inner_kernelVec (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ g₀ = i₀ f₀)
           LinearMap.mem_range_self _ _⟩, (c.branch j k).symm
         ⟨(Y k).subtype.lTensor F₀ (f₀ ⊗ₜ ⟨(v : S), (iInf_le Y k) v.2⟩),
           LinearMap.mem_range_self _ _⟩⟫_ℂ = ⟪(v' : S), v⟫_ℂ := fun k ↦ by
-      refine (inner_symm_map_map_range (c.branch j k) _ _).trans ?_
+      refine (inner_branch_symm_apply_apply (c.branch j k) _ _).trans ?_
       simp [hf₀]
     simp only [kernelVec_apply_idle, kernelVec_apply_sweep, kernelVec_apply_done,
       kernelVec_apply_branch, inner_smul_right, LinearIsometryEquiv.inner_map_map,

@@ -117,6 +117,7 @@ import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.SelectorHopping
+import CftAnyons.Results.Carrier.SelectorPath
 import CftAnyons.Results.Carrier.SelectorSectors
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
