@@ -131,6 +131,7 @@ import CftAnyons.Results.Modes.BandedFactorisation
 import CftAnyons.Results.Modes.FockDGamma
 import CftAnyons.Results.Modes.FourierInjection
 import CftAnyons.Results.Modes.PlaneWaves
+import CftAnyons.Results.Modes.RatioBankPhase
 import CftAnyons.Results.Modes.RatioBankRouting
 import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
