@@ -220,3 +220,48 @@ theorem threshold_rotate_mem {FB R : Finset ℝ} {f r : ℝ → ℝ} {D w : ℝ}
   · have hjw : j < w := by linarith
     rw [hf, ite_eq_left hjw] at hfjy
     linarith
+
+/-- A label with `w ≤ |j|` lies at or above `w`, or at or below `-w`. -/
+theorem le_or_le_neg_of_le_abs {w j : ℝ} (h : w ≤ |j|) : w ≤ j ∨ j ≤ -w := by
+  rcases abs_choice j with h' | h' <;> rw [h'] at h
+  · exact Or.inl h
+  · exact Or.inr (by linarith)
+
+/-- Outside `(-w, w)`, the threshold shift agrees with the sign shift. -/
+theorem threshold_shift_eq_sign_shift {f r : ℝ → ℝ} {D w : ℝ} (hw0 : 0 < w)
+    (hf : ∀ j, f j = if j < w then j - D else j + D)
+    (hr : ∀ j, r j = if 0 < j then j + D else j - D) {j : ℝ} (h : w ≤ j ∨ j ≤ -w) :
+    f j = r j := by
+  rcases h with hj0 | hj0
+  · rw [hf, ite_eq_right (not_lt.mpr hj0), hr, ite_eq_left (by linarith)]
+  · have hjw : j < w := by linarith
+    rw [hf, ite_eq_left hjw, hr, ite_eq_right (by linarith)]
+
+/-- The rotation by `2n` preserves the grid `ℤ + α`. -/
+theorem exists_int_add_threshold_rotate {n : ℕ} {α w : ℝ} {g : ℝ → ℝ}
+    (hg : ∀ x, g x = if x < -(n : ℝ) + w then x + 2 * (n : ℝ) else x) {x : ℝ}
+    (hx : ∃ t : ℤ, x = t + α) : ∃ t : ℤ, g x = t + α := by
+  rw [hg]
+  split_ifs with h
+  · obtain ⟨k, hk⟩ := grid_add_int hx (2 * (n : ℤ))
+    refine ⟨k, ?_⟩
+    push_cast at hk
+    linarith
+  · exact hx
+
+/-- The threshold shift by `n` sends the grid labels in `(-a, a]` into those in `(-b, b]`,
+for `a + n = b`. -/
+theorem threshold_shift_mem_image_gridLabel {a b n : ℕ} {α w : ℝ} (hα : 0 < α ∧ α ≤ 1)
+    (habD : (a : ℝ) + (n : ℝ) = (b : ℝ)) {f : ℝ → ℝ}
+    (hf : ∀ j, f j = if j < w then j - (n : ℝ) else j + (n : ℝ))
+    {j : ℝ} (hj : j ∈ Finset.univ.image (fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ))) :
+    f j ∈ Finset.univ.image (fun k : Fin (2 * b) ↦ α - (b : ℝ) + (k : ℕ)) := by
+  have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+  obtain ⟨hg, h1, h2⟩ := (Finset.mem_image_gridLabel_iff hα).mp hj
+  rw [Finset.mem_image_gridLabel_iff hα]
+  refine ⟨?_, by rw [hf]; split_ifs <;> linarith, by rw [hf]; split_ifs <;> linarith⟩
+  by_cases hjw : j < w
+  · obtain ⟨k, hk⟩ := grid_add_int hg (-(n : ℤ))
+    exact ⟨k, by rw [hf, ite_eq_left hjw]; push_cast at hk; linarith⟩
+  · obtain ⟨k, hk⟩ := grid_add_int hg (n : ℤ)
+    exact ⟨k, by rw [hf, ite_eq_right hjw]; push_cast at hk; linarith⟩

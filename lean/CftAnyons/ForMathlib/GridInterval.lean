@@ -193,6 +193,24 @@ theorem orderEmbOfFin_orderIsoOfFin_symm_apply {β : Type*} [LinearOrder β] {s 
     s.orderEmbOfFin h ((s.orderIsoOfFin h).symm ⟨j, hj⟩) = j := by
   rw [← coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
 
+/-- The grid enumeration inverts the canonical order isomorphism of the grid finset. -/
+theorem gridLabel_orderIsoOfFin_symm_apply {k : ℕ}
+    (h : (Finset.univ.image (fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ))).card = k)
+    {y : ℝ} (hy : y ∈ Finset.univ.image (fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ))) :
+    α - (m : ℝ) +
+        (((Finset.univ.image fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ)).orderIsoOfFin
+          h).symm ⟨y, hy⟩ : ℕ) = y := by
+  have h1 := orderEmbOfFin_orderIsoOfFin_symm_apply h hy
+  have h2 : (Finset.univ.image fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ)).orderEmbOfFin h
+        (((Finset.univ.image fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ)).orderIsoOfFin
+          h).symm ⟨y, hy⟩) =
+      α - (m : ℝ) +
+        (((Finset.univ.image fun i : Fin (2 * m) ↦ α - (m : ℝ) + (i : ℕ)).orderIsoOfFin
+          h).symm ⟨y, hy⟩ : ℕ) :=
+    orderEmbOfFin_image_gridLabel h _
+  rw [h2] at h1
+  exact h1
+
 /-- Distinct elements of a finset have distinct cast-add slots of their enumeration
 indices. -/
 theorem castAdd_orderIsoOfFin_symm_injective {β : Type*} [LinearOrder β] {s : Finset β}
@@ -229,3 +247,28 @@ theorem grid_add_int {α x : ℝ} (hx : ∃ k : ℤ, x = k + α) (m : ℤ) :
     ∃ k : ℤ, x + m = k + α := by
   obtain ⟨k, rfl⟩ := hx
   exact ⟨k + m, by push_cast; ring⟩
+
+/-- Every grid label `α - m + k` lies in `ℤ + α`. -/
+theorem exists_int_add_gridLabel {m : ℕ} {α : ℝ} (k : Fin (2 * m)) :
+    ∃ t : ℤ, α - (m : ℝ) + (k : ℕ) = t + α :=
+  ⟨(k : ℤ) - m, by push_cast; ring⟩
+
+/-- For `α ∈ {1/2, 1}`, the negative of a label in `ℤ + α` is again in `ℤ + α`. -/
+theorem exists_int_add_neg {α j : ℝ} (hα : α = 1 / 2 ∨ α = 1)
+    (h : ∃ k : ℤ, j = k + α) : ∃ t : ℤ, -j = t + α := by
+  obtain ⟨k, hk⟩ := h
+  rcases hα with hα | hα
+  · exact ⟨-k - 1, by rw [hk, hα]; push_cast; ring⟩
+  · exact ⟨-k - 2, by rw [hk, hα]; push_cast; ring⟩
+
+/-- For `α ∈ {1/2, 1}`, the label `0` lies in `ℤ + α` only at `α = 1`. -/
+theorem eq_one_of_exists_int_add_zero {α : ℝ} (hα : α = 1 / 2 ∨ α = 1)
+    (h : ∃ k : ℤ, (0 : ℝ) = k + α) : α = 1 := by
+  obtain ⟨k, hk⟩ := h
+  rcases hα with hα | hα
+  · exfalso
+    rw [hα] at hk
+    have h2 : ((2 * k : ℤ) : ℝ) = -1 := by push_cast; linarith
+    have h3 : 2 * k = (-1 : ℤ) := by exact_mod_cast h2
+    omega
+  · exact hα
