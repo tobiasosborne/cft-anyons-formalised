@@ -1,0 +1,261 @@
+\modulehead{gevrey-norm-rules}{The Gevrey norm is submultiplicative and controls exponentials and primitives}
+\begin{statement}
+Let $J\subseteq\RR$ and $s,R\in\RR$. All function inputs are smooth
+($\texttt{ContDiff}\ \RR\ \infty$) maps from $\RR$ to $\CC$.
+\begin{description}
+\item[add] $\gnorm{f+g}{R}{J}\le\gnorm{f}{R}{J}+\gnorm{g}{R}{J}$.
+\item[smul] For $c\in\CC$, $\gnorm{cf}{R}{J}=\abs{c}\,\gnorm{f}{R}{J}$.
+\item[mul] If $s\ge1$ and $R>0$, then
+  $\gnorm{fg}{R}{J}\le\gnorm{f}{R}{J}\,\gnorm{g}{R}{J}$.
+\item[exp] If $s\ge1$, $R>0$ and $\gnorm{f}{R}{J}<\infty$, then
+  $\gnorm{\ee^f}{R}{J}\le\ee^{\gnorm{f}{R}{J}}$, with the real
+  exponential of the finite norm embedded in $[0,\infty]$.
+\item[primitive] If $s\ge1$ and $R>0$, then
+  $\gnorm{F}{R}{J}\le\sup_{x\in J}\abs{F(x)}+R\,\gnorm{F'}{R}{J}$.
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} Fix the parameters of an output. For any smooth $u$ and
+$n\ge0$, let $A_n(u)=\sup_{x\in J}\abs{u^{(n)}(x)}$ and
+$B_n(u)=w_n A_n(u)$, where $w_n$ is the nonnegative weight at order
+$n$. Then $\gnorm{u}{R}{J}=\sum_{n\ge0}B_n(u)$ and $w_0=1$.
+For $R>0$, $w_n$ is positive and finite.
+\pf By \dref{gevrey-norm}, the real coefficient for $R>0$ is
+$R^n/(n!)^s$, with positive base in the denominator, and $0!=1$.
+The steps for add and smul use only that the weights are nonnegative.
+
+\step{1}{2} All five outputs hold for $J=\varnothing$.
+\pf In $\langle1\rangle1$ every supremum is zero. This also applies
+to the order-zero supremum in primitive. Both sides of add, smul,
+mul and primitive are zero, and exp reads $0\le\ee^0=1$.
+
+\step{1}{3} For every $n\ge0$ and $x\in\RR$,
+$(f+g)^{(n)}(x)=f^{(n)}(x)+g^{(n)}(x)$ and
+$(cf)^{(n)}(x)=c f^{(n)}(x)$.
+\pf Apply the iterated sum and constant-multiple rules for
+iterated derivatives, using the smoothness of the
+inputs to supply differentiability through order $n$.
+
+\step{1}{4} For every $n\ge0$, $B_n(f+g)\le B_n(f)+B_n(g)$.
+\pf Apply the triangle inequality to $\langle1\rangle3$.
+For every $x\in J$ the resulting sum is bounded by $A_n(f)+A_n(g)$.
+Take the supremum and multiply by $w_n$ using distributivity.
+
+\step{1}{5} For every $n\ge0$, $B_n(cf)=\abs c B_n(f)$.
+\pf By $\langle1\rangle3$ and norm multiplicativity the modulus at
+each $x$ is $\abs c\,\abs{f^{(n)}(x)}$. Fixed multiplication in
+$[0,\infty]$ preserves suprema. Multiply the resulting
+identity by $w_n$. If $c=0$, the supremum on the left vanishes
+and $0\cdot A_n(f)=0$ even for $A_n(f)=\infty$.
+
+\step{1}{6} The outputs add and smul hold.
+\pf Sum $\langle1\rangle4$ and $\langle1\rangle5$ using
+additivity of sums in $[0,\infty]$ and expand the norms by
+$\langle1\rangle1$. In smul with $c=0$ the right side is zero
+also for an infinite input norm.
+
+\step{1}{7} If $s\ge1$ and $R>0$, then for each $n\ge0$ and $x\in J$,
+\[
+ \abs{(fg)^{(n)}(x)}
+ \le\sum_{k=0}^n \binom nk\abs{f^{(k)}(x)}\abs{g^{(n-k)}(x)}.
+\]
+\pf Smoothness gives the two order-$n$ hypotheses of the iterated
+Leibniz rule \tref{mathlib-iterated-deriv-mul}. Apply the triangle
+inequality for the resulting finite sum and norm multiplicativity.
+
+\step{1}{8} If $s\ge1$, $R>0$ and $0\le k\le n$, then
+\[
+ w_n\binom nk=\binom nk^{1-s}w_k w_{n-k}\le w_k w_{n-k}.
+\]
+\pf The factorial identity
+gives $n!=\binom nk k!(n-k)!$, with $\binom nk\ge1$.
+Use $R^n=R^kR^{n-k}$ and distribute the real power $s$ over the
+positive factors. The exponent $1-s\le0$ makes the coefficient
+at most $1$, with equality at $s=1$. This uses the rules for real powers of positive bases. Embed the positive scalars
+in $[0,\infty]$.
+
+\step{1}{9} Under the hypotheses of mul, for each $n\ge0$,
+\[
+ B_n(fg)\le\sum_{k=0}^n B_k(f)B_{n-k}(g).
+\]
+\pf In $\langle1\rangle7$ bound each modulus by its $A_k(f)$ or
+$A_{n-k}(g)$ and take the supremum of the left side in $x$.
+Multiply by $w_n$, distribute through the sum, and apply
+$\langle1\rangle8$ term by term. Monotonicity, distributivity and
+associativity of extended nonnegative multiplication apply even
+when a supremum is infinite or zero.
+
+\step{1}{10} For all extended nonnegative sequences $(a_k)$ and
+$(b_l)$,
+\[
+ \sum_{n\ge0}\sum_{k=0}^n a_k b_{n-k}
+   =\left(\sum_{k\ge0}a_k\right)\left(\sum_{l\ge0}b_l\right).
+\]
+\pf Index the left sum by pairs $(n,k)$ with $k\le n$ using the
+nonnegative sum over a dependent pair. The map $(n,k)\mapsto(k,n-k)$
+has inverse $(k,l)\mapsto(k+l,k)$. Reindex along the bijection
+and take the iterated sum in $(k,l)$ by Tonelli. Move each fixed
+factor through the inner sum and then factor out $\sum_l b_l$
+from the outer sum. These are the rules for rearranging sums of nonnegative terms in $[0,\infty]$.
+
+\step{1}{11} The output mul holds. In particular, if the norm of
+$f$ is infinite and that of $g$ is zero, the norm of $fg$ is zero.
+\pf Sum $\langle1\rangle9$ and apply $\langle1\rangle10$.
+For the indicated case, nonnegativity in $\langle1\rangle1$
+implies $B_l(g)=0$ for every $l$. Since $w_l>0$, each $A_l(g)=0$.
+Then every $g^{(l)}(x)$ is zero on $J$, including for $l=0$.
+By $\langle1\rangle7$ every derivative of the product is zero
+there, and its norm is zero by $\langle1\rangle1$, as is
+$\infty\cdot0$.
+
+\step{1}{12} For exp, suppose $J\ne\varnothing$ and let $A$ be the
+finite real value of $\gnorm{f}{R}{J}$. For $k\ge0$ let
+$u_k=f^k/k!$. Then $u_k$ is smooth and
+$\gnorm{u_k}{R}{J}\le A^k/k!$.
+\pf Smoothness is preserved by products and constant multiples.
+The smooth constant $1$ has norm $1$ by $\langle1\rangle1$ and
+vanishing of its positive derivatives. Starting from $f^0=1$,
+use $\langle1\rangle11$ inductively and then apply smul
+from $\langle1\rangle6$ with $c=1/k!$.
+
+\step{1}{13} Fix any $x\in\RR$ and $n\ge0$. Let $K=[x-1,x+1]$
+and $I=(x-1,x+1)$. For any smooth $v$, let
+\[
+ T_n(v)=\sum_{j=0}^n\frac{\sup_{y\in K}\abs{v^{(j)}(y)}}{j!}.
+\]
+Use the finite real value for $T_n(v)$. Then $T_n(1)=1$ and
+$T_n(vz)\le T_n(v)T_n(z)$ for smooth $v,z$.
+\pf All successive derivatives are continuous by smoothness and their moduli are bounded
+on $K$ by compactness.
+The constant value follows from $\langle1\rangle12$'s derivative
+calculation. Apply $\langle1\rangle9$ on $K$ with $s=R=1$ and sum
+for $0\le j\le n$. The pairs of orders have sum at most $n$,
+so the resulting nonnegative sum is at most the sum over all
+pairs in $\{0,\ldots,n\}^2$, which is $T_n(v)T_n(z)$.
+
+\step{1}{14} For $0\le j\le n$ and $y\in K$ one has
+$\abs{u_k^{(j)}(y)}\le j!\,T_n(f)^k/k!$ for every $k\ge0$.
+\pf Induct on $k$ with $\langle1\rangle13$ to bound $T_n(f^k)$
+by $T_n(f)^k$. By definition its order-$j$ summand bounds
+$\abs{(f^k)^{(j)}(y)}/j!$. Apply $\langle1\rangle3$ to divide
+the derivative by $k!$.
+
+\step{1}{15} For each $0\le j\le n$, the partial sums of
+$\sum_{k\ge0}u_k^{(j)}$ converge uniformly on $K$ and absolutely
+pointwise there. At $j=0$ the pointwise limit is $\ee^f$.
+\pf The bound of $\langle1\rangle14$ is summable in $k$
+by the real exponential series for the finite real $T_n(f)$. This gives summability
+at each $y\in K$ by norm domination. Every tail is bounded in
+modulus by the same real tail bound, which tends to zero
+by convergence of the scalar series. This proves uniform
+convergence. The complex exponential series identifies the sum at order zero.
+
+\step{1}{16} For each $0\le j<n$, at every $y\in I$ the derivative
+of the sum of the series of order $j$ is the sum of the series
+of order $j+1$.
+\pf Apply \tref{mathlib-deriv-tsum} on $I$, which
+is open and connected, to $u_k^{(j)}$. Each term has derivative
+$u_k^{(j+1)}$ on $I$ by smoothness and the successor identity
+for iterated derivatives. The summable
+majorant from $\langle1\rangle14$ at order $j+1$ is valid
+throughout $I$, and the series of order $j$ converges at $x\in I$
+by $\langle1\rangle15$.
+
+\step{1}{17} For every $n\ge0$ and $x\in\RR$,
+\[
+  (\ee^f)^{(n)}(x)=\sum_{k\ge0}u_k^{(n)}(x)
+   =\lim_{N\to\infty}\left(\sum_{k=0}^{N-1}u_k\right)^{(n)}(x).
+\]
+\pf For the chosen $x,n$, start at order zero in $\langle1\rangle15$
+and use $\langle1\rangle16$ inductively at every point of the open
+interval $I$. Derivatives of equal functions on $I$ agree there
+by locality of the derivative. This gives the first equality at
+$x\in I$. By finite-sum linearity from $\langle1\rangle3$, the
+last sequence consists of the derivative series partial sums,
+which converge by $\langle1\rangle15$.
+
+\step{1}{18} For every $n\ge0$ and $x\in J$, one has
+$w_n\abs{(\ee^f)^{(n)}(x)}\le\sum_{k\ge0}B_n(u_k)$.
+\pf The triangle inequality gives the bound for every partial sum
+of $u_k^{(n)}(x)$, since each $w_n\abs{u_k^{(n)}(x)}\le B_n(u_k)$.
+For a finite right side apply continuity of the modulus and
+multiplication by the finite $w_n$ to the convergence in
+$\langle1\rangle17$, then use closedness of the real order. For an infinite right side
+the inequality holds in $[0,\infty]$. At order zero the left
+side is $\abs{\ee^{f(x)}}=\ee^{\RePart f(x)}\le\ee^{\abs{f(x)}}$
+since $\abs{\ee^w}=\ee^{\RePart w}$ and $\RePart w\le\abs w$, and the same partial-sum
+triangle bound applies.
+
+\step{1}{19} For each $n\ge0$,
+$B_n(\ee^f)\le\sum_{k\ge0}B_n(u_k)$.
+\pf Multiplication by a fixed element of $[0,\infty]$ commutes with suprema, which
+allows $w_n$ to pass through the supremum in $\langle1\rangle18$.
+
+\step{1}{20} The output exp holds.
+\pf The empty case is $\langle1\rangle2$. Smoothness of $\ee^f$
+follows by composition with the smooth complex exponential.
+Otherwise sum
+$\langle1\rangle19$ over $n$ and interchange the two
+nonnegative sums, as Tonelli's theorem for series in $[0,\infty]$ allows.
+The resulting sum is $\sum_{k\ge0}\gnorm{u_k}{R}{J}$,
+bounded by $\sum_{k\ge0}A^k/k!$ by $\langle1\rangle12$.
+The embedding of a summable nonnegative real series into $[0,\infty]$ identifies this sum with
+the embedded real sum. That sum is $\ee^A$ by the real exponential series.
+
+\step{1}{21} Under the hypotheses of primitive, for every $m\ge0$,
+$F^{(m+1)}=(F')^{(m)}$ and $w_{m+1}\le Rw_m$.
+\pf The first equality is the successor identity for
+iterated derivatives. Smoothness makes these
+classical derivatives and gives smoothness of $F'$. The identity
+also holds for the total Lean derivative. For the inequality,
+$(m+1)!=(m+1)m!$ and the rules for real powers of positive bases give $w_{m+1}=Rw_m/(m+1)^s$.
+Since $s\ge1$ the divisor is at least $1$, including for $m=0$.
+For $s=1$ the divisor is $m+1$.
+
+\step{1}{22} The output primitive holds.
+\pf By $\langle1\rangle21$, $A_{m+1}(F)=A_m(F')$ and
+$B_{m+1}(F)\le R B_m(F')$, also when $A_m(F')=\infty$.
+Split off the zeroth term of $\gnorm{F}{R}{J}$ and reindex the
+rest by $m+1$. Sum the termwise bound and move the factor $R$
+outside, which is allowed in $[0,\infty]$.
+Since $w_0=1$, the split-off term is $A_0(F)=\sup_{x\in J}\abs{F(x)}$.
+
+\qedstep{1}
+\pf The five outputs are $\langle1\rangle6$, $\langle1\rangle11$,
+$\langle1\rangle20$ and $\langle1\rangle22$.
+\end{proof}
+
+\begin{remark}
+For $J=\{x_0\}$, each $A_n$ is a modulus at $x_0$, so
+$\langle1\rangle4$, $\langle1\rangle5$, $\langle1\rangle9$,
+$\langle1\rangle18$ and $\langle1\rangle21$ give the same bounds
+on that jet. The interval in $\langle1\rangle13$ is chosen in
+$\RR$, independently of $J$.
+
+For a constant $a$ and nonempty $J$ the norm is $\abs a$,
+since the positive derivatives vanish and $w_0=1$.
+Adding a constant changes only order zero, where
+$\langle1\rangle4$ applies. A zero summand gives equality.
+Scalar multiplication of a constant is norm multiplicativity,
+including the zero function. For a constant factor in mul use
+smul and commutativity to get equality, also for a zero factor
+and an infinite other norm. For exp of a constant the bound is
+$\abs{\ee^a}\le\ee^{\abs a}$ by $\langle1\rangle18$, with
+equality at $a=0$. For a constant primitive, including zero,
+only the split-off term survives. At $s=1$ the coefficient in
+$\langle1\rangle8$ is $1$, the exp argument uses the resulting
+power bound, $\langle1\rangle21$ has divisor $m+1$, and the two
+linear estimates apply to the weights without change.
+
+For a test of the smoothness hypothesis in mul, let both inputs
+be $h$ with $h(x)=x$ at irrational points and $h(x)=-x$ at
+rational points, valued in $\CC$. Both classes are dense. At each $x\ne0$ the
+two limits are different, so $h$ is discontinuous there.
+At $0$ the difference quotients in these classes are $1$ and
+$-1$. Thus there is no differentiability point, the total Lean
+derivative is zero everywhere, and the positive iterated
+derivatives vanish. The two functions are excluded by the
+smoothness hypotheses. Their product is $x^2$, so on $J=\{0\}$
+the input norms are zero while the order-two term for the product
+is $2R^2/(2!)^s>0$.
+\end{remark}

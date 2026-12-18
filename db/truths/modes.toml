@@ -69,3 +69,23 @@ quote = "theorem HasDerivAt.real_of_complex (h : HasDerivAt e e' z) : HasDerivAt
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-18"
 lean = "HasDerivAt.real_of_complex"
+
+[[truth]]
+id = "mathlib-iterated-deriv-mul"
+statement = '''Leibniz rule. Let $K$ be a nontrivially normed field and $A$ a normed $K$-algebra. If $f,g\colonK\toA$ are $n$ times continuously differentiable at $x$, then $(fg)^{(n)}(x)=\sum_{i=0}^n\binom ni f^{(i)}(x)\,g^{(n-i)}(x)$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Calculus/IteratedDeriv/Lemmas.lean:418, iteratedDeriv_mul (section variables {𝕜 : Type*} [NontriviallyNormedField 𝕜], {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸], {n : ℕ} {x : 𝕜})"
+quote = "lemma iteratedDeriv_mul {f g : 𝕜 → 𝔸} (hf : ContDiffAt 𝕜 n f x) (hg : ContDiffAt 𝕜 n g x) : iteratedDeriv n (f * g) x = ∑ i ∈ .range (n + 1), n.choose i * iteratedDeriv i f x * iteratedDeriv (n - i) g x"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "iteratedDeriv_mul"
+
+[[truth]]
+id = "mathlib-deriv-tsum"
+statement = '''Termwise differentiation of series. Let $K$ be $\RR$ or $\CC$, $F$ a Banach space over $K$, and $t\subseteqK$ open and preconnected. Let $g_n\colonK\to F$ have derivative $g_n'(y)$ at every $y\in t$, with $\norm{g_n'(y)}\le u_n$ for all $n$ and $y\in t$, where $\sum_nu_n$ converges. If $\sum_ng_n(y_0)$ converges for one $y_0\in t$, then at every $y\in t$ the function $z\mapsto\sum_ng_n(z)$ has derivative $\sum_ng_n'(y)$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/Calculus/SmoothSeries.lean:89, hasDerivAt_tsum_of_isPreconnected (section variables {α 𝕜 F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedAddCommGroup F] [CompleteSpace F] [NormedSpace 𝕜 F] {u : α → ℝ} {g g' : α → 𝕜 → F} {t : Set 𝕜} {y₀ y : 𝕜})"
+quote = "theorem hasDerivAt_tsum_of_isPreconnected (hu : Summable u) (ht : IsOpen t) (h't : IsPreconnected t) (hg : ∀ n y, y ∈ t → HasDerivAt (g n) (g' n y) y) (hg' : ∀ n y, y ∈ t → ‖g' n y‖ ≤ u n) (hy₀ : y₀ ∈ t) (hg0 : Summable fun n => g n y₀) (hy : y ∈ t) : HasDerivAt (fun z => ∑' n, g n z) (∑' n, g' n y) y"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-18"
+lean = "hasDerivAt_tsum_of_isPreconnected"

@@ -209,6 +209,23 @@ exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), 
 ## fwdDiff_iter_pow_eq_zero_of_lt
 @fwdDiff_iter_pow_eq_zero_of_lt : ∀ {R : Type u_1} [inst : CommRing R] {j n : ℕ},
   j < n → ((fwdDiff 1)^[n] fun r => r ^ j) = 0
+## hasDerivAt_tsum_of_isPreconnected
+@hasDerivAt_tsum_of_isPreconnected : ∀ {α : Type u_1} {𝕜 : Type u_2} {F : Type u_3} [inst : NontriviallyNormedField 𝕜]
+  [IsRCLikeNormedField 𝕜] [inst_2 : NormedAddCommGroup F] [CompleteSpace F] {u : α → ℝ} [inst_4 : NormedSpace 𝕜 F]
+  {g g' : α → 𝕜 → F} {t : Set 𝕜} {y₀ y : 𝕜},
+  Summable u →
+    IsOpen t →
+      IsPreconnected t →
+        (∀ (n : α), ∀ y ∈ t, HasDerivAt (g n) (g' n y) y) →
+          (∀ (n : α), ∀ y ∈ t, ‖g' n y‖ ≤ u n) →
+            y₀ ∈ t → (Summable fun n => g n y₀) → y ∈ t → HasDerivAt (fun z => ∑' (n : α), g n z) (∑' (n : α), g' n y) y
+## iteratedDeriv_mul
+@iteratedDeriv_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {n : ℕ} {x : 𝕜} {𝔸 : Type u_2}
+  [inst_1 : NormedRing 𝔸] [inst_2 : NormedAlgebra 𝕜 𝔸] {f g : 𝕜 → 𝔸},
+  ContDiffAt 𝕜 (↑n) f x →
+    ContDiffAt 𝕜 (↑n) g x →
+      iteratedDeriv n (f * g) x =
+        ∑ i ∈ Finset.range (n + 1), ↑(n.choose i) * iteratedDeriv i f x * iteratedDeriv (n - i) g x
 ## le_algebraMap_iff_spectrum_le
 @le_algebraMap_iff_spectrum_le : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R]
   [inst_1 : PartialOrder R] [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalRing R]

@@ -1,0 +1,169 @@
+Fix $s,R,J$ as in the output under consideration. For a smooth function $u$ let
+\[
+ A_n(u)=\sup_{x\in J}\abs{u^{(n)}(x)},\qquad B_n(u)=w_n A_n(u),
+\]
+where $w_n$ is the nonnegative weight in \dref{gevrey-norm}. Its real
+value for $R>0$ is $R^n/(n!)^s$. The proofs of add and smul use only the
+nonnegativity of these weights. Suprema and sums of these quantities
+are taken in $[0,\infty]$. An empty $J$ gives zero on both sides of
+add, smul, mul and primitive, and gives $0\le1$ in exp. For a singleton
+$J=\{x_0\}$, each $A_n$ is the modulus of the ordinary derivative at
+$x_0$. All the comparisons below apply to these values. In exp the
+derivative limit is proved on an ambient neighborhood of $x_0$.
+
+\paragraph{Addition and scalar multiplication.}
+Smoothness gives the differentiability of the successive derivatives
+required for the iterated sum and constant-multiple rules
+for iterated derivatives. The triangle inequality gives
+$A_n(f+g)\le A_n(f)+A_n(g)$ by bounding at each $x\in J$ and then
+taking the supremum. Also $A_n(cf)=\abs{c}A_n(f)$
+by norm multiplicativity and preservation of suprema by multiplication
+by a fixed element of $[0,\infty]$.
+For $c=0$ the two sides are zero, including if $A_n(f)=\infty$.
+Multiplying by $w_n$ and summing gives add and smul by distributivity
+and the sum rules in $[0,\infty]$. In particular
+$0\cdot\infty=0$ even when the full norm is infinite. The zero function
+is an additive identity and has zero norm. Adding a constant changes
+only the order-zero term, where the pointwise triangle inequality
+applies. For a constant $a$ on nonempty $J$ its norm is $\abs{a}$, so
+scalar multiplication reduces to $\abs{ca}=\abs{c}\abs{a}$.
+The same proofs apply at $s=1$.
+
+\paragraph{Multiplication.}
+Assume $s\ge1$ and $R>0$. The smooth inputs satisfy the hypotheses
+of the iterated Leibniz rule \tref{mathlib-iterated-deriv-mul}.
+Taking moduli at each $x\in J$ gives
+\[
+ \abs{(fg)^{(n)}(x)}
+ \le \sum_{k=0}^n\binom nk
+       \abs{f^{(k)}(x)}\abs{g^{(n-k)}(x)}.
+\]
+Replace the factors by $A_k(f)$ and $A_{n-k}(g)$ and take the supremum.
+For $0\le k\le n$, writing $l=n-k$, factorial cancellation gives
+\[
+ w_n\binom nk
+   = \binom nk^{1-s}\,w_k w_l\le w_k w_l.
+\]
+Indeed $n!=\binom nk k!l!$ and $R^n=R^kR^l$. The binomial
+coefficient is at least $1$, so its power $1-s$ is at most $1$.
+At $s=1$ the coefficient is $1$. These identities concern positive
+finite scalars, so multiplying by the extended suprema, including zero
+or infinity, uses the extended nonnegative semiring directly. Thus
+\[
+ B_n(fg)\le \sum_{k=0}^n B_k(f)B_{n-k}(g).
+\]
+Summing uses the bijection from pairs $(n,k)$ with $k\le n$ to pairs
+$(k,l)$ with $l=n-k$, whose inverse is $(k,l)\mapsto(k+l,k)$.
+Tonelli for nonnegative series and multiplication through each sum
+give
+\[
+ \sum_{n\ge0}\sum_{k=0}^n B_k(f)B_{n-k}(g)
+   =\sum_{k\ge0}\sum_{l\ge0}B_k(f)B_l(g)
+   =\gnorm{f}{R}{J}\,\gnorm{g}{R}{J}.
+\]
+These sum rules for nonnegative terms in $[0,\infty]$
+require no finiteness. If the norm of $f$ is infinite and that of $g$
+is zero, every $B_l(g)$ vanishes. Positivity of $w_l$ implies that
+$g^{(l)}(x)=0$ for every $x\in J$, including at order zero. Every
+Leibniz term vanishes there, so the norm of $fg$ is zero, the value
+of $\infty\cdot0$. This also covers a zero factor. For a constant
+factor on nonempty $J$, the norm inequality is equality by smul.
+
+Smoothness matters here. Let $h(x)=x$ at irrational $x$ and $h(x)=-x$
+at rational $x$, with values in $\CC$. At $x\ne0$, rational and
+irrational sequences approaching $x$ give the different limits $-x$
+and $x$. At zero the two kinds of difference quotients are $-1$ and
+$1$. Thus $h$ is nowhere differentiable and its Lean derivative is
+identically zero. All positive
+iterated derivatives then vanish. Taking $f=g=h$ gives product $x^2$.
+On $J=\{0\}$ the input norms vanish while the second derivative of
+the product contributes $2R^2/(2!)^s>0$. Both functions fail the
+smoothness hypotheses of mul.
+
+\paragraph{Exponential.}
+Suppose $J$ is nonempty, and let $A$ be the finite real value of
+$\gnorm{f}{R}{J}$. For $k\ge0$ let $u_k=f^k/k!$, where $f^0$ is the
+constant $1$. Smoothness is preserved by products and multiplication
+by constants. Since the norm of $1$ is $1$, induction using mul and
+then smul gives
+\[
+ \gnorm{u_k}{R}{J}\le A^k/k!.
+\]
+For $k=0$ the upper bound is $1$ even if $A=0$.
+
+To identify the derivatives of the limit, fix any $x\in\RR$ and order
+$n\ge0$. Use the compact interval $K=[x-1,x+1]$ with interior
+$I=(x-1,x+1)$. For a smooth $v$, consider the finite real value of
+\[
+ T_n(v)=\sum_{j=0}^n\frac{\sup_{y\in K}\abs{v^{(j)}(y)}}{j!}.
+\]
+Each summand is finite by continuity of the derivative on the
+compact interval. The termwise product comparison just proved, with
+$s=R=1$ and $J=K$, gives $T_n(vz)\le T_n(v)T_n(z)$ by keeping only
+pairs of orders whose sum is at most $n$. The constant $1$ has
+$T_n(1)=1$, so $T_n(f^k)\le T_n(f)^k$. By linearity of the iterated
+derivative under constant multiplication, for $0\le j\le n$ and
+$y\in K$,
+\[
+ \abs{u_k^{(j)}(y)}\le j!\,T_n(f)^k/k!.
+\]
+The right-hand sequence in $k$ is summable by the real exponential
+series. The Weierstrass
+majorant test therefore gives absolute pointwise convergence and
+uniform convergence on $K$ of the partial sums of each derivative
+series. For order zero the pointwise limit is $\ee^{f(y)}$ by the
+complex exponential series. For each $j<n$, apply the open-interval
+termwise differentiation theorem
+\tref{mathlib-deriv-tsum} to the functions
+$u_k^{(j)}$ on $I$, with derivatives $u_k^{(j+1)}$.
+These classical derivatives exist by smoothness, the bound for order
+$j+1$ is summable and the series of order $j$ converges at $x\in I$.
+The theorem gives the derivative of the sum at every point of $I$
+as the sum of the derivatives. Induction therefore identifies the
+order-$n$ derivative of $\ee^f$ at $x$ with $\sum_{k\ge0}u_k^{(n)}(x)$.
+By finite-sum linearity, the derivatives of the exponential partial
+sums are precisely the partial sums of these derivative series.
+
+For $x\in J$, the norm triangle inequality for the convergent
+derivative series gives
+\[
+ w_n\abs{(\ee^f)^{(n)}(x)}\le\sum_{k\ge0} B_n(u_k).
+\]
+One way to see the inequality is to apply the triangle inequality
+and the individual bounds to every finite partial sum. Then take
+the limit of the weighted modulus by continuity of the norm and
+multiplication by the finite constant $w_n$, using closedness of
+the order inequality. The bound is immediate if its right side
+is infinite. At $n=0$, $w_0=1$, and in particular
+$\abs{\ee^{f(x)}}=\ee^{\RePart f(x)}\le\ee^{\abs{f(x)}}$
+since $\RePart w\le\abs w$. Taking the supremum over $x$
+commutes with multiplication by $w_n$. Summing in $n$ and using
+Tonelli,
+\[
+ \gnorm{\ee^f}{R}{J}
+ \le\sum_{n\ge0}\sum_{k\ge0}B_n(u_k)
+ =\sum_{k\ge0}\gnorm{u_k}{R}{J}
+ \le\sum_{k\ge0}A^k/k!=\ee^A .
+\]
+The last series is the sum of the embedded real terms in $[0,\infty]$.
+It equals the embedded real exponential by the embedding of
+summable nonnegative real series into $[0,\infty]$.
+For a constant $f=a$ on nonempty $J$ the estimate is
+exactly $\abs{\ee^a}\le\ee^{\abs a}$, with equality at $a=0$.
+For $s=1$ the power estimate still holds, with the same local
+derivative-limit argument.
+
+\paragraph{Primitive.}
+The successor identity for iterated derivatives
+gives $F^{(m+1)}=(F')^{(m)}$ for every $m\ge0$. The identity holds
+for the total Lean derivative. Smoothness of $F$ makes these
+classical derivatives and gives smoothness of $F'$. The factorial
+recurrence and the rules for real powers give
+\[
+ w_{m+1}=\frac{R w_m}{(m+1)^s}\le Rw_m .
+\]
+At $s=1$ the divisor is $m+1$. Multiplying this comparison by
+$A_m(F')$ and summing in $m$ bounds the contribution from all orders
+above zero by $R\,\gnorm{F'}{R}{J}$. Order zero is
+$\sup_{x\in J}\abs{F(x)}$. For a constant $F$, including $F=0$, all
+positive-order contributions vanish, so equality holds.
