@@ -1,0 +1,146 @@
+\modulehead{coherent-idle}{The coherent clock state, its idle replacement and the rotation}
+\begin{statement}
+Let \(Q\) be finite with decidable equality, \(n\in\NN\), and \(F_w,M_e\)
+complete finite-dimensional complex inner product spaces for each word
+and clock move edge, respectively.
+Take \(\delta\in\RR\) and linear maps
+\(\alpha_e:F_{\mathrm{src}\,e}\to M_e\),
+\(\beta_e:F_{\mathrm{tgt}\,e}\to M_e\).
+For each \(q\in Q\) take finite-dimensional complex inner product spaces
+\(F^0_q,M^0_q,G^0_q\) and isometries \(i^0_q:F^0_q\to M^0_q\),
+\(j^0_q:G^0_q\to M^0_q\). Let \(S\) be a finite-dimensional complex
+inner product space, \(0\le m\le n-1\) (using natural subtraction),
+and \(Y_k\) subspaces of \(S\) for \(k\in\upto{m}\).
+Suppose \(c_q\) is a path chart for these data for each \(q\)
+(\dref{clock-path-chart}). Fix \(z\in Q\), \(f_0\in F^0_z\) and \(p\in\CC\).
+For \(j\in\upto{n}\) and \(v\in S\), let \(b_j(v)\) be the
+single-word vector with \((c_z.\mathrm{idle}\,j)^{-1}(f_0\otimes v)\)
+at the idle word of \(z\) at \(j\).
+Let \(D v=\sum_{j\in\upto{n}}n^{-1/2}p^j b_j(v)\), interpreted as
+the empty sum at \(n=0\). On \(\bigcap_{k\in\upto{m}}Y_k\) this
+is \dref{coherent-idle-embedding}.
+
+\textbf{rotation.}
+Suppose \(\theta\in\CC\), \(p^n\theta=1\), \(U\) is a unitary of
+the word space, and \(Sh\) a unitary of \(S\).
+Assume K6, namely that for every \(j\in\upto{n}\) and \(v\in S\),
+\(U b_j(v)\) is the single-word vector at the idle word of \(z\)
+at the cyclic successor \(j^+\), with component
+\((c_z.\mathrm{idle}\,j^+)^{-1}(s_j(f_0\otimes Sh\,v))\),
+where \(s_j=\theta\) if \(j+1=n\) and \(s_j=1\) otherwise.
+Then for all \(l\in\NN\) and \(v\in S\),
+\[
+ U^l Dv=(p^{-1})^l D(Sh^l v).
+\]
+Here \(p^{-1}\) denotes the complex inverse, including the total inverse
+at zero as in the interface.
+
+\textbf{distance.}
+Suppose \(g_0\in G^0_z\), \(\norm{f_0}=1\),
+\(j^0_zg_0=i^0_zf_0\), \(\abs{p}=1\) and \(n\ge1\).
+For \(v\in\bigcap_{k\in\upto{m}}Y_k\) let
+\(\Xi v=n^{-1/2}\sum_{j\in\upto{n}}p^j(\eta_j\otimes v)\)
+with kernel vectors for \(c_z,f_0,g_0\).
+Then for all such \(v\), with \(Z=1+(n+m)\delta^2\),
+\[
+ \norm{Dv}=\norm{v},\qquad \norm{\Xi v}=\norm{v},\qquad
+ \norm{Dv-\Xi v}^2=2(1-Z^{-1/2})\norm{v}^2 .
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} If \(n=0\), \textbf{rotation} holds for all \(l,v\).
+\pf The sum in \(D\) is empty for both \(v\) and \(Sh^l v\), so
+both sides are zero by linearity of \(U^l\) and scalar multiplication
+of zero, for every \(p\).
+
+\step{1}{2} Under \textbf{rotation} with \(n>0\), for every
+\(j\in\upto{n}\), \(p^j s_j=p^{-1}p^{j^+}\).
+\pf The equation \(p^n\theta=1\) gives \(p\ne0\).
+Off the seam \(j^+=j+1\) and \(s_j=1\), so cancelling \(p^{-1}p\)
+gives the equality. At the seam \(j=n-1\), \(j^+=0\) and \(s_j=\theta\).
+Multiplying \(p^n\theta=1\) by \(p^{-1}\) gives
+\(p^{n-1}\theta=p^{-1}=p^{-1}p^0\).
+At \(n=1\) this last case has \(j=j^+=0\).
+
+\step{1}{3} Under \textbf{rotation} with \(n>0\), \(U Dv=p^{-1}D(Sh\,v)\)
+for every \(v\in S\).
+\pf By K6 and linearity of the inverse chart,
+\(U b_j(v)=s_j b_{j^+}(Sh\,v)\).
+Distribute \(U\) over the sum defining \(D\).
+By \(\langle1\rangle2\) the coefficient at the term with index \(j^+\)
+is \(n^{-1/2}p^{-1}p^{j^+}\). Reindex by the cyclic successor
+permutation and factor out \(p^{-1}\).
+
+\step{1}{4} Under \textbf{rotation} with \(n>0\),
+\(U^l Dv=(p^{-1})^l D(Sh^l v)\) for every \(l,v\).
+\pf Induct on \(l\). For \(l=0\) both unitary powers are identities
+and the scalar coefficient is \(1\). Apply \(U\) to the induction
+identity and move the scalar outside by linearity. Use \(\langle1\rangle3\)
+on \(Sh^l v\), and combine \((p^{-1})^lp^{-1}=(p^{-1})^{l+1}\)
+and \(Sh(Sh^l v)=Sh^{l+1}v\).
+
+For the remaining steps take the hypotheses of \textbf{distance}
+and let \(x_j(v)=\eta_j\otimes v\).
+
+\step{1}{5} The words supporting \(b_j(v)\) and \(x_j(v)\) have
+exactly one mark, at \(j\). Word sets at distinct sites are disjoint.
+At a fixed \(j\) the words indexing the components of \(x_j(v)\)
+are distinct.
+\pf By \dref{clock-path-word} and \dref{clock-mark} the only marked
+letters occur at offset zero, where the families have letters
+\(B^0_z,A_z,B^1_z,P_z\), respectively. These distinguish the families.
+Within the sweep and branch families the distinct head offsets
+\(y+1\) and \(k+1\), respectively, lie in \(1,\ldots,n-1\).
+At \(n=1\) the two words, idle and finished, have different marks.
+
+\step{1}{6} For every \(j,v\), \(\norm{b_j(v)}^2=\norm{v}^2\) and
+\(\ip{b_j(v)}{x_j(v)}=Z^{-1/2}\norm{v}^2\).
+\pf The idle chart is unitary, and the tensor norm of \(f_0\otimes v\)
+is \(\norm{v}\) by \(\norm{f_0}=1\) and \dref{tensor-product-space}.
+By \(\langle1\rangle5\), projecting the defining sum of
+\dref{clock-kernel-vector} onto the idle word selects only \(Z^{-1/2}\)
+times this idle vector. The inner product in \dref{word-space}
+with \(b_j(v)\) selects just that component.
+
+\step{1}{7} For every \(j,v\), \(\norm{x_j(v)}^2=\norm{v}^2\).
+\pf By \(\langle1\rangle5\) all terms in the defining sum of
+\dref{clock-kernel-vector} lie in different word spaces. The outer
+coefficient is \(Z^{-1/2}\), and inside the sum the idle term has
+coefficient \(1\), while each of the \(n-1\) sweep, one finished and
+\(m\) branch terms has coefficient \(\delta\). The unweighted tensor
+in every word has norm \(\norm{v}\) by
+\dref{tensor-product-space} and the unitary chart.
+Indeed \(i^0_z f_0\) has norm one by isometry and \(g_0\) has norm one
+by \(j^0_zg_0=i^0_zf_0\) and isometry of \(j^0_z\). The branch
+tensor is measured in its inherited inner product.
+The squared norm is
+\(Z^{-1}(1+((n-1)+1+m)\delta^2)\norm{v}^2=\norm{v}^2\)
+by \(n\ge1\) and \(Z\ge1\). This includes \(m=0\) and \(m=n-1\).
+
+\step{1}{8} For every \(v\), \(\norm{Dv}^2=\norm{\Xi v}^2=\norm{v}^2\).
+\pf The two sums defining \(Dv\) and \(\Xi v\) have the same
+site coefficients \(n^{-1/2}p^j\), whose squared moduli are \(1/n\)
+by \(n\ge1\) and \(\abs{p}=1\). Distinct-site cross terms vanish by
+\(\langle1\rangle5\) and \dref{word-space}. The \(n\) diagonal terms
+each contribute \(\norm{v}^2/n\) by \(\langle1\rangle6\) for \(Dv\)
+and \(\langle1\rangle7\) for \(\Xi v\).
+
+\step{1}{9} For every \(v\), \(\ip{Dv}{\Xi v}=Z^{-1/2}\norm{v}^2\).
+\pf Expand the sums. By \(\langle1\rangle5\) only the equal-site
+terms survive. The diagonal phase product is
+\(n^{-1}\conj{p^j}p^j=1/n\), as in \(\langle1\rangle8\).
+Apply \(\langle1\rangle6\) at each site and sum the \(n\) terms.
+
+\step{1}{10} For every \(v\),
+\(\norm{Dv-\Xi v}^2=2(1-Z^{-1/2})\norm{v}^2\).
+\pf Expand the inner product of the difference with itself.
+The sum of the two squared norms is \(2\norm{v}^2\) by
+\(\langle1\rangle8\). The cross terms are conjugate by conjugate
+symmetry and both equal the real value in \(\langle1\rangle9\).
+
+\qedstep{1}
+\pf Rotation is \(\langle1\rangle1\) and \(\langle1\rangle4\).
+The norms in \textbf{distance} follow from \(\langle1\rangle8\) by
+nonnegativity, and the squared distance is \(\langle1\rangle10\).
+Zero spin inputs give zero throughout by linearity in the spin argument.
+\end{proof}

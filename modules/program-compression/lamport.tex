@@ -1,0 +1,182 @@
+\modulehead{program-compression}{The program compressed to the one-mark kernel}
+\begin{statement}
+Let \(Q\) be finite with decidable equality, \(n\in\NN\), and \(F_w,M_e\)
+complete finite-dimensional complex inner product spaces for each word
+and clock move edge, respectively. Take \(\delta\in\RR\) and linear maps
+\(\alpha_e:F_{\mathrm{src}\,e}\to M_e\),
+\(\beta_e:F_{\mathrm{tgt}\,e}\to M_e\).
+For each \(q\in Q\) take finite-dimensional complex inner product spaces
+\(F^0_q,M^0_q,G^0_q\) and isometries \(i^0_q:F^0_q\to M^0_q\),
+\(j^0_q:G^0_q\to M^0_q\). Let \(S\) be a finite-dimensional complex
+inner product space, \(0\le m\le n-1\) (using natural subtraction),
+and \(Y_k\) subspaces of \(S\) for \(k\in\upto{m}\).
+Suppose \(c_q\) is a path chart for these data for each \(q\)
+(\dref{clock-path-chart}). Fix \(z\in Q\), \(f_0\in F^0_z\),
+\(g_0\in G^0_z\), and linear maps \(\kappa_w:F_w\to F_w\).
+Let \(B\) be \dref{block-diagonal} for \(\kappa\), let
+\(Z=1+(n+m)\delta^2\), and write \(x_j(v)\) for the component sum
+of \dref{clock-kernel-vector} for \(c_z,f_0,g_0\).
+Here \(j,j'\) range over \(\upto{n}\) and \(v,v'\) over
+\(\bigcap_{k\in\upto{m}}Y_k\), with the empty intersection equal to \(S\).
+
+\textbf{compression.}
+Let \(K^{\rm pos}_j:S\to S\) be linear and assume K5, namely
+\(\ip{x_j(v')}{Bx_j(v)}=\ip{v'}{K^{\rm pos}_jv}\) for all \(j,v,v'\).
+Then for all \(j,j',v,v'\),
+\[
+ \ip{x_{j'}(v')}{B x_j(v)}=\kron{j}{j'}\ip{v'}{K^{\rm pos}_jv}.
+\]
+
+\textbf{l14\_form.}
+Assume \(\norm{f_0}=1\), \(j^0_zg_0=i^0_zf_0\), \(\delta>0\),
+\(n\ge2\), and \(m+1=n\).
+Let \(K_j:S\to S\) be linear. Assume \(\kappa\) vanishes on the idle,
+finished and sweep words of \(z\) at every \(j\), and on the branch word
+of index \(k\in\upto{n-1}\) whenever \(k+2\ne n\).
+At a branch word \(w\) of index \(k\in\upto{m}\) with \(k+2=n\),
+assume the matrix element of \(\kappa_w\) between the inverse-chart
+images of \(f_0\otimes v'\) and \(f_0\otimes v\) in the tensor subspace
+for \(Y_k\) is \((Z/\delta^2)\ip{v'}{K_jv}\), for all \(j,v,v'\).
+Then \(\ip{x_j(v')}{B x_j(v)}=\ip{v'}{K_jv}\) for all \(j,v,v'\).
+
+\textbf{l10\_form.}
+Assume \(\norm{f_0}=1\) and \(j^0_zg_0=i^0_zf_0\).
+Let \(a\in\RR\) and let \(k_{j,y}:S\to S\) be linear for each
+\(y\in\upto{n-1}\).
+Assume \(\kappa\) vanishes on the idle and finished words of \(z\)
+at every \(j\), and on the branch words with index in \(\upto{n-1}\)
+less than \(m\). At the sweep word \(w\) of index \(y\) at \(j\),
+assume the matrix element of \(\kappa_w\) between the inverse-chart
+images of \(i^0_z f_0\otimes v'\) and \(i^0_z f_0\otimes v\) is
+\(a\ip{v'}{k_{j,y}v}\) for all \(j,y,v,v'\).
+Then for all \(j,v,v'\),
+\[
+ \ip{x_j(v')}{B x_j(v)}=\ip{v'}{(a\delta^2/Z)\sum_{y\in\upto{n-1}}k_{j,y}v}.
+\]
+
+\textbf{coherent.}
+Let \(K^{\rm pos}_j:S\to S\) again satisfy K5, let \(p\in\CC\) have
+\(\abs{p}=1\), and let \(\Xi v=n^{-1/2}\sum_{j\in\upto{n}}p^j x_j(v)\)
+with empty sum at \(n=0\). Then for all \(v,v'\),
+\[
+ \ip{\Xi v'}{B\Xi v}=\ip{v'}{\bigl(n^{-1}\sum_{j\in\upto{n}}K^{\rm pos}_j\bigr)v},
+\]
+using the complex inverse and empty operator sum as in the interface.
+\end{statement}
+\begin{proof}
+\step{1}{1} All chart words at \(j\) have sole mark at \(j\). The word
+sets at different sites are disjoint, and the words indexing one
+component sum are distinct.
+\pf At offset zero \dref{clock-path-word} has \(B^0_z,A_z,B^1_z,P_z\)
+in the idle, sweep, finished and branch families, respectively,
+and all nonzero offsets have ordinary letters by \dref{clock-mark}.
+This distinguishes the sites and the four families. The sweep and
+branch indices within each family are distinguished by the position
+of their unique head, at offset \(y+1\) or \(k+1\) between \(1\) and \(n-1\).
+
+\step{1}{2} For all \(j,j',v,v'\),
+\[
+ \ip{x_{j'}(v')}{B x_j(v)}
+   =\sum_w\ip{(x_{j'}(v'))_w}{\kappa_w (x_j(v))_w}.
+\]
+\pf In \dref{word-space} the summands are orthogonal and
+\dref{block-diagonal} acts by \(\kappa_w\) on each component.
+
+\step{1}{3} Under K5, \textbf{compression} holds.
+\pf For \(j'\ne j\), steps \(\langle1\rangle1\) and \(\langle1\rangle2\)
+give zero in each summand, since \dref{clock-kernel-vector} is
+supported on chart words at its site and \(\kappa_w\) sends zero to zero.
+For \(j'=j\), apply K5. At \(n=0\) there are no positions and at \(n=1\)
+only the equal-site case occurs.
+
+\step{1}{4} At each sweep or present branch word of \(x_j(v)\),
+the component is \(\delta Z^{-1/2}\) times its inverse-chart tensor.
+At idle it is \(Z^{-1/2}\) times the inverse-chart idle tensor,
+and at the finished word it is \(\delta Z^{-1/2}\) times the
+inverse-chart finished tensor. Elsewhere it is zero.
+\pf In \dref{clock-kernel-vector}, the single-word vectors at
+non-idle components have coefficient \(\delta\) inside the sum,
+the idle one has coefficient \(1\), and the sum has outer scalar
+\(Z^{-1/2}\). Project to the word using \(\langle1\rangle1\).
+The branch sum contains exactly the indices \(k<m\).
+
+\step{1}{5} In the diagonal sum of \(\langle1\rangle2\) at any sweep
+or present branch word, the summand is \(\delta^2/Z\) times its
+unscaled matrix element between inverse-chart tensors.
+\pf Expand both components using \(\langle1\rangle4\), use linearity
+of \(\kappa_w\) and sesquilinearity, and use that \(\delta Z^{-1/2}\)
+is real with square \(\delta^2/Z\) because \(Z\ge1\).
+
+\step{1}{6} Under the hypotheses of \textbf{l14\_form}, the only possible
+nonzero summand in the diagonal sum at \(j\) is at branch index \(n-2\).
+\pf Since \(n\ge2\) and \(m=n-1\), \(n-2\) belongs to \(\upto{m}\)
+and uniquely satisfies \(k+2=n\). All other words in
+\(\langle1\rangle4\) have zero program block by the vanishing
+hypotheses. At \(n=2\) there is one branch word.
+
+\step{1}{7} Under the hypotheses of \textbf{l14\_form}, its diagonal
+matrix element is \(\ip{v'}{K_jv}\) for all \(j,v,v'\).
+\pf In the unique term from \(\langle1\rangle6\), use
+\(\langle1\rangle5\) and the head hypothesis. The coefficient is
+\((\delta^2/Z)(Z/\delta^2)=1\) by \(\delta>0\) and \(Z\ge1\).
+
+\step{1}{8} Under the hypotheses of \textbf{l10\_form}, the diagonal
+matrix element is \(\ip{v'}{(a\delta^2/Z)\sum_y k_{j,y}v}\)
+for all \(j,v,v'\).
+\pf In \(\langle1\rangle2\), the vanishing hypotheses and
+\(\langle1\rangle4\) retain only sweep words. This includes \(m=0\),
+with no branch terms, and \(m=n-1\), with all branch terms killed.
+By \(\langle1\rangle5\) and the sweep hypothesis the sum is
+\(\sum_y(\delta^2/Z)a\ip{v'}{k_{j,y}v}\). Move the scalar and sum into
+the second slot. At \(n=1\) this sum is empty, at \(n=2\) it has
+one term, and at \(n=0\) there is no \(j\).
+
+\step{1}{9} Under the hypotheses of \textbf{coherent}, its matrix element
+is \(\ip{v'}{\bigl(n^{-1}\sum_jK^{\rm pos}_j\bigr)v}\) for all \(v,v'\).
+\pf At \(n=0\) both sides are zero by their empty sums. For \(n>0\)
+expand both finite sums defining \(\Xi\) and use \(\langle1\rangle3\)
+to remove the \(j'\ne j\) terms. The diagonal terms have coefficient
+\(n^{-1}\conj{p^j}p^j=1/n\) since \(\abs{p}=1\) and the real scalar
+\(n^{-1/2}\) has square \(1/n\). Collect the remaining terms in
+the second argument. At \(n=1\) the single term has coefficient \(1\).
+
+\qedstep{1}
+\pf The four outputs are \(\langle1\rangle3\), \(\langle1\rangle7\),
+\(\langle1\rangle8\), and \(\langle1\rangle9\). The formulas apply
+to zero spin arguments since tensoring with the fixed endpoint
+factors is linear, and all matrix elements are sesquilinear.
+\end{proof}
+\begin{remark}
+In L10 \S3, (4), \(m=0\), \(\delta=n^{-2}\) and \(n\ge4\).
+The head projection \(E_{q,t}\) selects the letter \(H_q\) at the
+physical site \(t\), and the lifted spin term
+\(\widehat k_{q,t,n}\) acts there as \(k_{q,t,n}\) on spins in the
+fixed physical order, preserving the word. In the chart of the
+position \(j\) of the \(z\)-mark the sweep index \(y\in\upto{n-1}\)
+places \(H_z\) at \(t=j+y+1\) modulo \(n\). Thus the terms in
+the L10 sum at that position are \(k_{j,y}=k_{z,t,n}\), with
+\(t\) ranging once over all sites other than \(j\). Substituting
+the prefactor \(a=nZ/((n-1)\delta^2)\) of \(B_n\) into
+\textbf{l10\_form} gives
+\[
+  \frac{a\delta^2}{Z}
+     =\frac{nZ}{(n-1)\delta^2}\frac{\delta^2}{Z}
+     =\frac{n}{n-1},\qquad
+  K^{\rm pos}_j=\frac{n}{n-1}\sum_{t\ne j} k_{z,t,n}.
+\]
+Each physical site \(t\) occurs for the \(n-1\) choices \(j\ne t\).
+Hence the coherent average is
+\[
+ \frac1n\sum_j K^{\rm pos}_j
+ =\frac{1}{n-1}\sum_j\sum_{t\ne j} k_{z,t,n}
+ =\sum_t k_{z,t,n}=K_{z,n}
+\]
+with \(K_{z,n}\) as defined in L10 \S3.
+The identification with \(K_{z,n}\) uses the chart matrix elements
+of L10's word-preserving spin lifts as input to \textbf{l10\_form}.
+In L14 \S3 the branch spin subspaces are all \(S\). Cyclic invariance
+makes the spin matrix on the final head equal to \(K_{z,n}\) in each
+mark chart, so every position block is \(K_{z,n}\). In L10 the formula
+omits the term at the mark in each position block and recovers
+\(K_{z,n}\) on the coherent average.
+\end{remark}
