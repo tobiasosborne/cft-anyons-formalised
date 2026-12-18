@@ -15,6 +15,7 @@ public import CftAnyons.Results.Modes.RatioBankRules
 public import CftAnyons.Results.Modes.RatioBankUnitary
 
 import CftAnyons.ForMathlib.ExteriorPowerDet
+import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.PermInversions
@@ -87,80 +88,12 @@ theorem card_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset ℝ)
       P.image (fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ))
     A'.card = A.card + 2 * d.shift := by
   intro A A'
-  obtain ⟨ha, hb, hD, habD, hw0, hwa, hwD, hab⟩ := d.basic_facts
-  have hα01 := alpha_facts hα
-  set FA : Finset ℝ := Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ) with hFA
-  set FB : Finset ℝ := Finset.univ.image fun k : Fin (2 * d.b) ↦ α - (d.b : ℝ) + (k : ℕ) with hFB
-  set r : ℝ → ℝ := fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ) with hr
-  have hA : A = (FA \ R) ∪ P := rfl
-  have hA' : A' = (FB \ R.image r) ∪ P.image r := rfl
-  have hFAcard : FA.card = 2 * d.a := Finset.card_image_gridLabel
-  have hFBcard : FB.card = 2 * d.b := Finset.card_image_gridLabel
-  have memFA : ∀ {j : ℝ}, j ∈ FA ↔ (∃ t : ℤ, j = t + α) ∧ -(d.a : ℝ) < j ∧ j ≤ (d.a : ℝ) :=
-    fun {j} ↦ Finset.mem_image_gridLabel_iff hα01
-  have memFB : ∀ {j : ℝ}, j ∈ FB ↔ (∃ t : ℤ, j = t + α) ∧ -(d.b : ℝ) < j ∧ j ≤ (d.b : ℝ) :=
-    fun {j} ↦ Finset.mem_image_gridLabel_iff hα01
-  have hr_apply : ∀ j : ℝ, r j = if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ) :=
-    fun j ↦ rfl
-  have hr_inj : Function.Injective r := by
-    intro x y hxy
-    rw [hr_apply, hr_apply] at hxy
-    split_ifs at hxy <;> linarith
-  have hRsub : R ⊆ FA := fun j hj ↦ memFA.mpr (hR j hj)
-  have hPdisj : Disjoint P FA := by
-    refine Finset.disjoint_left.mpr fun j hjP hjF ↦ ?_
-    obtain ⟨-, h₁, h₂⟩ := memFA.mp hjF
-    obtain ⟨-, -, -, h₃ | h₃⟩ := hP j hjP <;> linarith
-  have hrRsub : R.image r ⊆ FB := by
-    intro z hz
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hz
-    obtain ⟨hg, h₁, h₂⟩ := hR j hj
-    rw [memFB]
-    by_cases hj0 : 0 < j
-    · have hg' : ∃ k : ℤ, r j = k + α := by
-        obtain ⟨k, hk⟩ := grid_add_int hg (d.shift : ℤ)
-        refine ⟨k, ?_⟩
-        rw [hr_apply, ite_eq_left hj0]
-        push_cast at hk
-        linarith
-      exact ⟨hg', by rw [hr_apply, ite_eq_left hj0]; linarith, by
-        rw [hr_apply, ite_eq_left hj0]; linarith⟩
-    · have hg' : ∃ k : ℤ, r j = k + α := by
-        obtain ⟨k, hk⟩ := grid_add_int hg (-(d.shift : ℤ))
-        refine ⟨k, ?_⟩
-        rw [hr_apply, ite_eq_right hj0]
-        push_cast at hk
-        linarith
-      exact ⟨hg', by rw [hr_apply, ite_eq_right hj0]; linarith, by
-        rw [hr_apply, ite_eq_right hj0]; linarith⟩
-  have hrPdisj : Disjoint (P.image r) FB := by
-    refine Finset.disjoint_left.mpr fun z hzP hzF ↦ ?_
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hzP
-    obtain ⟨-, h₁, h₂⟩ := memFB.mp hzF
-    obtain ⟨-, -, -, h₃ | h₃⟩ := hP j hj
-    · have hj0 : ¬ 0 < j := by linarith
-      rw [hr_apply, ite_eq_right hj0] at h₁
-      linarith
-    · have hj0 : 0 < j := by linarith
-      rw [hr_apply, ite_eq_left hj0] at h₂
-      linarith
-  have hcardA : A.card = 2 * d.a - R.card + P.card := by
-    rw [hA, Finset.card_union_of_disjoint (Disjoint.mono Finset.sdiff_subset le_rfl hPdisj.symm),
-      Finset.card_sdiff, Finset.inter_eq_left.mpr hRsub, hFAcard]
-  have hcardA' : A'.card = 2 * d.b - R.card + P.card := by
-    rw [hA', Finset.card_union_of_disjoint
-        (Disjoint.mono Finset.sdiff_subset le_rfl hrPdisj.symm), Finset.card_sdiff,
-      Finset.inter_eq_left.mpr hrRsub, hFBcard, Finset.card_image_of_injective _ hr_inj,
-      Finset.card_image_of_injective _ hr_inj]
-  have hRle : R.card ≤ 2 * d.a := by
-    have hle := Finset.card_le_card hRsub
-    rwa [hFAcard] at hle
+  obtain ⟨ha, hb, hD, habD, -, -, -, hab⟩ := d.basic_facts
   have hab2 : 2 * d.b = 2 * d.a + 2 * d.shift := by
     have hs : d.shift = d.b - d.a := rfl
     have hlt := d.a_lt_b
     omega
-  rw [hcardA', hcardA]
-  omega
+  exact card_routed_excited (alpha_facts hα) ha hb hD habD hab hab2 (fun j ↦ rfl) hR hP
 
 -- heartbeats: one long computation with the label sets and matched families kept in scope.
 set_option maxHeartbeats 400000 in
@@ -469,14 +402,9 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
         by_contra h
         exact hjJ (hJmem.mpr ⟨hjA, not_le.mp h⟩)
       have hjb2 : |j| ≤ 2 * (d.a : ℝ) - d.width := by
-        have hjcases : j ∈ FA \ R ∨ j ∈ P := by
-          have hj2 : j ∈ (FA \ R) ∪ P := hA.symm ▸ hjA
-          exact Finset.mem_union.mp hj2
-        rcases hjcases with hj | hj
-        · obtain ⟨-, h1, h2⟩ := memFA.mp (Finset.mem_sdiff.mp hj).1
-          have hle : |j| ≤ (d.a : ℝ) := abs_le.mpr ⟨by linarith, h2⟩
-          linarith
-        · exact (hbound j (Finset.mem_union_right _ hj)).2
+        have hj2 : j ∈ (FA \ R) ∪ P := hA.symm ▸ hjA
+        exact abs_le_of_mem_excited hα01 (by linarith)
+          (fun j hj ↦ (hbound j (Finset.mem_union_right _ hj)).2) hj2
       have hroute := d.map_planeWave_of_routed α j (hAgrid j hjA)
       rw [hZc i]
       change d.map α (d.coarse (planeWaveVec (4 * d.a) j)) =
@@ -510,21 +438,9 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       have hle : qhat (q k) ≤ (d.shift : ℝ) - d.width := by
         by_contra hlt
         apply hjJ
-        obtain ⟨hq1, hq2⟩ := hq_bounds k
-        obtain ⟨hr1, hr2⟩ := hqhat_range hq1 hq2
         push Not at hlt
-        have habsj : |qhat (q k) - (d.shift : ℝ)| < d.width :=
-          abs_lt.mpr ⟨by linarith, by linarith⟩
-        refine hJmem.mpr ⟨?_, habsj⟩
-        rw [hA]
-        refine Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨?_, ?_⟩)
-        · rw [memFA]
-          obtain ⟨t, ht⟩ := grid_add_int (hqhat_grid (hq_grid k)) (-(d.shift : ℤ))
-          have hlt2 := abs_lt.mp habsj
-          exact ⟨⟨t, by push_cast at ht; linarith⟩, by linarith, by linarith⟩
-        · intro hjR
-          have hle2 := (hbound _ (Finset.mem_union_left _ hjR)).1
-          linarith
+        exact threshold_rotate_sub_mem_filter hα01 hw0 (by linarith) (by linarith)
+          hqhat_apply (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) hlt
       rw [hZd k]
       change d.map α (d.detail 0 (planeWaveVec (2 * d.shift) (q k))) =
         planeWaveVec (4 * d.b) (μ (Fin.natAdd A.card k))
@@ -598,42 +514,9 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
         (2 * d.shift - (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card) :=
     card_inversions_threshold_rotate hqhat_apply hq_mono hq_bounds
   have hUm : (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card =
-      (Jset.filter (fun j ↦ 0 < j)).card := by
-    refine Finset.card_bij (fun k _ ↦ q k + (d.shift : ℝ)) ?_ ?_ ?_
-    · intro k hk
-      rw [Finset.mem_filter] at hk
-      obtain ⟨hq1, hq2⟩ := hq_bounds k
-      rw [Finset.mem_filter]
-      refine ⟨?_, by linarith⟩
-      refine hJmem.mpr ⟨?_, ?_⟩
-      · rw [hA]
-        refine Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨?_, ?_⟩)
-        · rw [memFA]
-          obtain ⟨t, ht⟩ := grid_add_int (hq_grid k) (d.shift : ℤ)
-          exact ⟨⟨t, by push_cast at ht; linarith⟩, by linarith, by linarith⟩
-        · intro hjR
-          have hle := (hbound _ (Finset.mem_union_left _ hjR)).1
-          rw [abs_of_pos (by linarith : (0:ℝ) < q k + d.shift)] at hle
-          linarith [hk.2]
-      · rw [abs_of_pos (by linarith : (0:ℝ) < q k + d.shift)]
-        linarith [hk.2]
-    · intro a _ b _ h
-      apply hq_inj
-      linarith
-    · intro j hj
-      rw [Finset.mem_filter] at hj
-      obtain ⟨hjA, hjabs⟩ := hJmem.mp hj.1
-      have hmemW : j - (d.shift : ℝ) ∈ W := by
-        rw [memW]
-        obtain ⟨t, ht⟩ := grid_add_int (hAgrid j hjA) (-(d.shift : ℤ))
-        have hlt := abs_lt.mp hjabs
-        exact ⟨⟨t, by push_cast at ht; linarith⟩, by linarith, by linarith [hj.2]⟩
-      refine ⟨(W.orderIsoOfFin hWcard).symm ⟨j - (d.shift : ℝ), hmemW⟩,
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, ?_⟩
-      · rw [hqk hmemW]
-        have hlt := abs_lt.mp hjabs
-        linarith
-      · rw [hqk hmemW, sub_add_cancel]
+      (Jset.filter (fun j ↦ 0 < j)).card :=
+    card_filter_gridLabel_sub_lt hα01 hw0 (by linarith) (by linarith)
+      (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) (fun j hj ↦ (hP j hj).1)
   have hcard : ((Finset.univ.sigma fun b : Fin (A.card + 2 * d.shift) ↦ Finset.Iio b).filter
         fun ab ↦ μ ab.1 < μ ab.2).card =
       (Finset.univ.filter (fun i ↦ d.width ≤ A.orderEmbOfFin rfl i)).card * (2 * d.shift) +
@@ -674,36 +557,17 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       obtain ⟨hjA, hjabs⟩ := hJmem.mp hj
       refine hJmem.mpr ⟨?_, by rwa [abs_neg]⟩
       rw [hA]
-      refine Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨?_, ?_⟩)
-      · rw [memFA]
-        have hlt := abs_lt.mp hjabs
-        exact ⟨hgrid_neg j hjA, by linarith, by linarith⟩
-      · intro hjR
-        have hle := (hbound _ (Finset.mem_union_left _ hjR)).1
-        rw [abs_neg] at hle
-        linarith
+      exact neg_mem_excited hα01 (by linarith)
+        (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) (hgrid_neg j hjA) hjabs
     have h0mem : ((0 : ℝ) ∈ Jset) ↔ α = 1 := by
       constructor
       · intro h0
-        obtain ⟨hjA, -⟩ := hJmem.mp h0
-        obtain ⟨k, hk⟩ := hAgrid 0 hjA
-        rcases hα with hα | hα
-        · exfalso
-          rw [hα] at hk
-          have h2 : ((2 * k : ℤ) : ℝ) = -1 := by push_cast; linarith
-          have h3 : 2 * k = (-1 : ℤ) := by exact_mod_cast h2
-          omega
-        · exact hα
+        exact eq_one_of_exists_int_add_zero hα (hAgrid 0 (hJmem.mp h0).1)
       · intro hα1
         refine hJmem.mpr ⟨?_, by rw [abs_zero]; exact hw0⟩
         rw [hA]
-        refine Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨?_, ?_⟩)
-        · rw [memFA]
-          exact ⟨⟨-1, by rw [hα1]; norm_num⟩, by linarith, by linarith [ha]⟩
-        · intro hjR
-          have hle := (hbound _ (Finset.mem_union_left _ hjR)).1
-          rw [abs_zero] at hle
-          linarith
+        exact zero_mem_excited hα01 ha hw0
+          (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) hα1
     have hsum : ∑ j ∈ Jset, d.G (j / d.width) =
         ((Jset.filter (fun j ↦ 0 < j)).card : ℝ) + (if α = 1 then 1 / 2 else 0) := by
       have h := Finset.sum_eq_card_filter_pos Jset hJsymm (fun j ↦ d.G (j / d.width)) (by

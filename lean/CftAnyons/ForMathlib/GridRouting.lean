@@ -249,6 +249,14 @@ theorem exists_int_add_threshold_rotate {n : ℕ} {α w : ℝ} {g : ℝ → ℝ}
     linarith
   · exact hx
 
+/-- The sign shift `j ↦ j + D` for `j > 0`, `j - D` otherwise, is injective for `0 ≤ D`. -/
+theorem sign_shift_injective {r : ℝ → ℝ} {D : ℝ}
+    (hr : ∀ j, r j = if 0 < j then j + D else j - D) (hD : 0 ≤ D) :
+    Function.Injective r := by
+  intro x y hxy
+  rw [hr, hr] at hxy
+  split_ifs at hxy <;> linarith
+
 /-- The threshold shift by `n` sends the grid labels in `(-a, a]` into those in `(-b, b]`,
 for `a + n = b`. -/
 theorem threshold_shift_mem_image_gridLabel {a b n : ℕ} {α w : ℝ} (hα : 0 < α ∧ α ≤ 1)
@@ -265,3 +273,77 @@ theorem threshold_shift_mem_image_gridLabel {a b n : ℕ} {α w : ℝ} (hα : 0 
     exact ⟨k, by rw [hf, ite_eq_left hjw]; push_cast at hk; linarith⟩
   · obtain ⟨k, hk⟩ := grid_add_int hg (n : ℤ)
     exact ⟨k, by rw [hf, ite_eq_right hjw]; push_cast at hk; linarith⟩
+
+/-- Routing an excited set by the sign shift into the wider grid adds `2n` labels. -/
+theorem card_routed_excited {a b n : ℕ} {α : ℝ} (hα : 0 < α ∧ α ≤ 1)
+    (ha : (0 : ℝ) < a) (_hb : (0 : ℝ) < b) (hn : (0 : ℝ) < n)
+    (habD : (a : ℝ) + (n : ℝ) = (b : ℝ)) (_hab : (a : ℝ) < b) (hab2 : 2 * b = 2 * a + 2 * n)
+    {R P : Finset ℝ} {r : ℝ → ℝ}
+    (hr : ∀ j, r j = if 0 < j then j + (n : ℝ) else j - (n : ℝ))
+    (hR : ∀ j ∈ R, (∃ k : ℤ, j = k + α) ∧ -(a : ℝ) < j ∧ j ≤ (a : ℝ))
+    (hP : ∀ j ∈ P, (∃ k : ℤ, j = k + α) ∧ -(2 * (a : ℝ)) < j ∧ j ≤ 2 * (a : ℝ) ∧
+      (j ≤ -(a : ℝ) ∨ (a : ℝ) < j)) :
+    (((Finset.univ.image fun k : Fin (2 * b) ↦ α - (b : ℝ) + (k : ℕ)) \ R.image r) ∪
+        P.image r).card =
+      (((Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ)) \ R) ∪ P).card +
+        2 * n := by
+  set FA : Finset ℝ := Finset.univ.image fun k : Fin (2 * a) ↦ α - (a : ℝ) + (k : ℕ) with hFA
+  set FB : Finset ℝ := Finset.univ.image fun k : Fin (2 * b) ↦ α - (b : ℝ) + (k : ℕ) with hFB
+  have hFAcard : FA.card = 2 * a := Finset.card_image_gridLabel
+  have hFBcard : FB.card = 2 * b := Finset.card_image_gridLabel
+  have memFA : ∀ {j : ℝ}, j ∈ FA ↔ (∃ t : ℤ, j = t + α) ∧ -(a : ℝ) < j ∧ j ≤ (a : ℝ) :=
+    fun {j} ↦ Finset.mem_image_gridLabel_iff hα
+  have memFB : ∀ {j : ℝ}, j ∈ FB ↔ (∃ t : ℤ, j = t + α) ∧ -(b : ℝ) < j ∧ j ≤ (b : ℝ) :=
+    fun {j} ↦ Finset.mem_image_gridLabel_iff hα
+  have hr_inj : Function.Injective r := sign_shift_injective hr hn.le
+  have hRsub : R ⊆ FA := fun j hj ↦ memFA.mpr (hR j hj)
+  have hPdisj : Disjoint P FA := by
+    refine Finset.disjoint_left.mpr fun j hjP hjF ↦ ?_
+    obtain ⟨-, h₁, h₂⟩ := memFA.mp hjF
+    obtain ⟨-, -, -, h₃ | h₃⟩ := hP j hjP <;> linarith
+  have hrRsub : R.image r ⊆ FB := by
+    intro z hz
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨hg, h₁, h₂⟩ := hR j hj
+    rw [memFB]
+    by_cases hj0 : 0 < j
+    · have hg' : ∃ k : ℤ, r j = k + α := by
+        obtain ⟨k, hk⟩ := grid_add_int hg (n : ℤ)
+        refine ⟨k, ?_⟩
+        rw [hr, ite_eq_left hj0]
+        push_cast at hk
+        linarith
+      exact ⟨hg', by rw [hr, ite_eq_left hj0]; linarith, by
+        rw [hr, ite_eq_left hj0]; linarith⟩
+    · have hg' : ∃ k : ℤ, r j = k + α := by
+        obtain ⟨k, hk⟩ := grid_add_int hg (-(n : ℤ))
+        refine ⟨k, ?_⟩
+        rw [hr, ite_eq_right hj0]
+        push_cast at hk
+        linarith
+      exact ⟨hg', by rw [hr, ite_eq_right hj0]; linarith, by
+        rw [hr, ite_eq_right hj0]; linarith⟩
+  have hrPdisj : Disjoint (P.image r) FB := by
+    refine Finset.disjoint_left.mpr fun z hzP hzF ↦ ?_
+    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hzP
+    obtain ⟨-, h₁, h₂⟩ := memFB.mp hzF
+    obtain ⟨-, -, -, h₃ | h₃⟩ := hP j hj
+    · have hj0 : ¬ 0 < j := by linarith
+      rw [hr, ite_eq_right hj0] at h₁
+      linarith
+    · have hj0 : 0 < j := by linarith
+      rw [hr, ite_eq_left hj0] at h₂
+      linarith
+  have hcardA : ((FA \ R) ∪ P).card = 2 * a - R.card + P.card := by
+    rw [Finset.card_union_of_disjoint (Disjoint.mono Finset.sdiff_subset le_rfl hPdisj.symm),
+      Finset.card_sdiff, Finset.inter_eq_left.mpr hRsub, hFAcard]
+  have hcardA' : ((FB \ R.image r) ∪ P.image r).card = 2 * b - R.card + P.card := by
+    rw [Finset.card_union_of_disjoint
+        (Disjoint.mono Finset.sdiff_subset le_rfl hrPdisj.symm), Finset.card_sdiff,
+      Finset.inter_eq_left.mpr hrRsub, hFBcard, Finset.card_image_of_injective _ hr_inj,
+      Finset.card_image_of_injective _ hr_inj]
+  have hRle : R.card ≤ 2 * a := by
+    have hle := Finset.card_le_card hRsub
+    rwa [hFAcard] at hle
+  rw [hcardA', hcardA]
+  omega
