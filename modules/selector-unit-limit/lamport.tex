@@ -1,0 +1,165 @@
+\modulehead{selector-unit-limit}{The unit-only selector assembly converges}
+\begin{statement}
+\textbf{unit\_limit.} For each $n\in\NN$ let $S_n$ be a finite-dimensional complex inner product space
+and $K_n:S_n\to S_n$ self-adjoint. Suppose there is $c_0\in\RR$ such that $K_n\ge-c_0\one_{S_n}$
+for every $n$. Suppose also that for every $u>0$ there is $M\in\RR$ such that
+$\RePart\Tr_{S_n}\ee^{-uK_n}\le M$ for every $n$.
+
+Use the single candidate $()$. Let $W_n$ be the set of all size-$n$ clock words and $H_n=\bigoplus_{w\in W_n}S_n$
+as in \dref{word-space}. Put
+\[
+ \delta_n=(n^2)^{-1},\qquad Z_n=1+(2n-1)\delta_n^2,\qquad
+ s_n=n+\log(2+\dimn{H_n})+\norm{K_n}.
+\]
+Use the real inverse convention $0^{-1}=0$.
+Let $C_n$ be the operator of \dref{clock-selector} with weight parameter $\delta_n$, row spaces $S_n$ and
+both row maps equal to $\one_{S_n}$. Let $G_n$ be the operator of \dref{mark-hopping} with phase $1$
+and all hop maps $\one_{S_n}$. For a word $w$, let $\kappa_{n,w}=(Z_n/\delta_n^2)K_n$ when $w$ is a branch
+word at a mark position $j$ with index $k\in\upto{n-1}$ satisfying $k+2=n$, and zero otherwise.
+Let $B_n$ be their block-diagonal operator (\dref{block-diagonal}) and set
+\[
+ K_{\mathrm{sel},n}=s_n^{54}C_n+s_n^{20}\bigl(G_n-2(1-Z_n^{-1})\one_{H_n}\bigr)+B_n.
+\]
+Let $D_n:S_n\to H_n$ send $v$ to the sum over $j\in\upto n$ of the vector having the sole component
+$n^{-1/2}v$ at the idle word at $j$. For each $t>0$,
+$\tnorm{\ee^{-tK_{\mathrm{sel},n}}-D_n\ee^{-tK_n}\adj{D_n}}\to0$ as $n\to\infty$.
+\end{statement}
+
+\begin{proof}
+Fix $t>0$. Work at $n\ge2$ for the assembly estimates.
+
+\step{1}{1} The unit-clock inputs give the chart, hop and comparison hypotheses for \mref{selector-assembly.heat}
+with $m=n-1$, $Y_k=S_n$, $p=\theta=1$, $\sigma=\sqrt2$ and $K^{\mathrm{pos}}_j=K_n$.
+\pf Here $0<n^{-2}\le1$. Use \mref{unit-clock-code.scalar} for the hop contractions and the scalar comparison
+on $F^0=M^0=G^0=\CC$, with $i^0=j^0=\one_\CC$ and $f_0=g_0=1$. The hypothesis for candidates other
+than $z=()$ is vacuous. Use \mref{unit-clock-code.chart} with spin shift $\one_{S_n}$ for the chart, the idle
+hop with seam factor $1$, and the asserted program matrix elements. That input also supplies the rotation.
+The spaces are complete since a Cauchy sequence in an orthonormal basis converges in each of finitely many complex
+coordinates. The blocks $\kappa_{n,w}$ are self-adjoint by the real prefactor and the hypothesis on $K_n$.
+The spin intersection is all of $S_n$, so the inclusion is the identity after identifying it with $S_n$.
+Consequently the compressed program on $S_n$ is the average of $n$ copies of $K_n$, which is $K_n$.
+Its required lower bound holds with $\kappa_l=c_0$.
+
+\step{1}{2} The heat comparison using the chart of $\langle1\rangle1$ has comparison operator
+$D_n\ee^{-tK_n}\adj{D_n}$.
+\pf Use the three coordinate assertions below.
+
+\step{2}{1} For each $j$ let $V_jv=(c.\texttt{idle}_j)^{-1}(1\otimes v)$, for the chart $c$ of $\langle1\rangle1$.
+Then all $V_j$ equal one unitary $V$ of $S_n$.
+\pf The map $v\mapsto1\otimes v$ is an isometry by \dref{tensor-product-space} and is onto because
+$a\otimes v=1\otimes av$ and simple tensors span. Each idle chart inverse is unitary, so each $V_j$ is unitary.
+The hop from the idle word at $j$ to that at its successor exists by the swap in \dref{hop-edge} and
+\dref{hop-edge-target}. It carries the physical component unchanged because its hop map is the identity.
+The chart hop identity therefore says $V_{j^+}v=V_jv$ for every $v$. Iterating over the $n$ sites gives the claim.
+
+\step{2}{2} The final branch component of the chart kernel vector at $j$ on input $v$ is
+$Z_n^{-1/2}\delta_n V_jv$.
+\pf For each branch index $k$, denote the physical inverse chart image of the branch tensor $1\otimes v$
+by $V_{j,k}v$. This tensor is allowed because $Y_k=S_n$. For the edge from idle to the first branch,
+use physical components $V_jv$ and $\delta_n V_{j,0}v$. Their chart row has norm zero, since its chart
+coordinates subtract $\delta_n(1\otimes v)$ from itself by \dref{clock-path-chart}. The physical row of
+\dref{move-row} is $\delta_n(V_{j,0}v-V_jv)$ since both row maps are identities. As $\delta_n>0$, this gives
+$V_{j,0}v=V_jv$. For every successive branch edge use physical components $V_{j,k}v$ and $V_{j,k+1}v$.
+The chart difference is again zero, and this time the edge weight is $1$, giving $V_{j,k+1}v=V_{j,k}v$.
+The edges exist by the start and extension moves of \dref{clock-move} on the words of \dref{clock-path-word}.
+There is a final index $n-2$, even at $n=2$. All its inverse coordinates are therefore $V_jv$, and
+\dref{clock-kernel-vector} gives the claimed factor.
+
+\step{2}{3} $K_n V=V K_n$.
+\pf The sole word in the kernel tuple at $j$ that satisfies the predicate for a program block is its final branch.
+Indeed, the branch mark distinguishes the branch from the other families, and its position and head offset
+identify $j$ and $k$ within the branch family by \dref{clock-path-word}. By $\langle2\rangle2$, the two final
+components contribute a scalar factor $\delta_n^2/Z_n$, which cancels the prefactor $Z_n/\delta_n^2$ of the block.
+Thus the program matrix elements asserted in \mref{unit-clock-code.chart} read
+$\ip{V_jv'}{K_n V_jv}=\ip{v'}{K_nv}$ for every $v,v'$. Since $V_j=V$ is unitary by $\langle2\rangle1$,
+this is $\adj V K_n V=K_n$, which gives the claim.
+
+\qedstep{2}
+\pf With $p=1$ the idle embedding of the chart is $D_nV$ by \dref{coherent-idle-embedding} and
+$\langle2\rangle1$. The commutation of $\langle2\rangle3$ passes term by term to the exponential series, so
+$(D_n V)\ee^{-tK_n}\adj{(D_n V)}=D_n\ee^{-tK_n}\adj{D_n}$.
+
+\step{1}{3} For $n\ge2$ one has $1\le Z_n\le2$, $s_n\ge n$, and $\norm{B_n}\le2s_n^5$.
+\pf The inequality $0\le Z_n-1=(2n-1)n^{-4}\le2n^{-3}\le1$ bounds $Z_n$. The logarithm in $s_n$ is
+nonnegative, so $s_n\ge n$ and $s_n\ge\norm{K_n}$. On each word the block norm is bounded by
+$Z_n n^4\norm{K_n}\le 2s_n^5$, and summing the component norm squares bounds the norm of the block diagonal
+by the same number. In particular $s_n\to\infty$.
+
+\step{1}{4} For $a=1/(16(1+\sqrt2)^2)$ the first gap is
+\[
+ \Gamma_n=\frac{s_n^{54}}{4(1+\sqrt2)^2 n^4(2n-1)^2}\ge a s_n^{48}.
+\]
+\pf The second entry of the minimum defining $\Lambda$ in \mref{selector-assembly.heat} is
+$n^{-4}(\sqrt2)^2/[8(1+\sqrt2)^2(2n-1)^2]$, which is positive and at most $1$ for $n\ge2$.
+Multiplying by $A_1=s_n^{54}$ gives the equality. Use $(2n-1)^2\le4n^2$ and $n^6\le s_n^6$ for the lower bound.
+
+\step{1}{5} With $A_2=s_n^{20}$, $0\le\beta_{1,n}\le6s_n^{20}$ and $\gamma_n\ge8s_n^{18}$ for $n\ge2$.
+\pf By \mref{selector-assembly.heat} and $\langle1\rangle3$,
+$\beta_{1,n}=4s_n^{20}+\norm{B_n}\le4s_n^{20}+2s_n^5\le6s_n^{20}$ since $s_n\ge1$.
+Also $\gamma_n=16s_n^{20}/(Z_n n^2)\ge8s_n^{20}/s_n^2$.
+
+\step{1}{6} $\beta_{1,n}^2/\Gamma_n\to0$.
+\pf By $\langle1\rangle4$--$\langle1\rangle5$, the quotient lies between $0$ and
+$(36/a)s_n^{40-48}=(36/a)s_n^{-8}$.
+
+\step{1}{7} $\beta_{1,n}/\Gamma_n\to0$.
+\pf The same numerator and denominator bounds for the unsquared quotient give
+$0\le\beta_{1,n}/\Gamma_n\le(6/a)s_n^{20-48}=(6/a)s_n^{-34}$.
+
+\step{1}{8} Let $r=2+288/a$. For $n\ge2$, $0\le\beta_{2,n}\le r s_n^5$.
+\pf This is the assembly constant $\beta_{2,n}=\norm{B_n}+8\beta_{1,n}^2/\Gamma_n$. Apply
+$\langle1\rangle3$ and $\langle1\rangle6$ to obtain $2s_n^5+(288/a)s_n^{-8}\le r s_n^5$.
+
+\step{1}{9} $\beta_{2,n}^2/\gamma_n\to0$.
+\pf By $\langle1\rangle5$ and $\langle1\rangle8$, its upper bound is
+$(r^2/8)s_n^{10-18}=(r^2/8)s_n^{-8}$ and its lower bound is $0$.
+
+\step{1}{10} $\beta_{2,n}/\gamma_n\to0$.
+\pf With the same bounds, $0\le\beta_{2,n}/\gamma_n\le(r/8)s_n^{5-18}=(r/8)s_n^{-13}$.
+
+\step{1}{11} For all sufficiently large $n$, $4\beta_{1,n}<\Gamma_n$ and $4\beta_{2,n}<\gamma_n$.
+\pf Both denominators are positive by $\langle1\rangle4$--$\langle1\rangle5$. Choose the tail on which the
+ratios from $\langle1\rangle7$ and $\langle1\rangle10$ are both strictly below $1/4$.
+
+\step{1}{12} The distance term satisfies $0\le\sqrt{2(1-Z_n^{-1/2})}\le\sqrt2\,n^{-3/2}$ at $n\ge2$.
+\pf Rationalize the difference to get
+$1-Z_n^{-1/2}=(Z_n-1)/(\sqrt{Z_n}(1+\sqrt{Z_n}))\le(Z_n-1)/2\le n^{-3}$ by $\langle1\rangle3$.
+
+\step{1}{13} Both $\varepsilon_n$ and $\eta_n$ of the assembly tend to zero.
+\pf From $\langle1\rangle6$ and $\langle1\rangle9$ one has
+$0\le\varepsilon_n\le (288/a+r^2)s_n^{-8}$. From $\langle1\rangle7$, $\langle1\rangle10$ and
+$\langle1\rangle12$ one has
+$0\le\eta_n\le (24/a)s_n^{-34}+(r/2)s_n^{-13}+\sqrt2\,n^{-3/2}$. All terms vanish because $s_n\ge n$.
+
+\step{1}{14} For all sufficiently large $n$, $\mu_n\ge s_n^{18}/4$.
+\pf Since $b_n=2(Z_n-1)/Z_n\le4n^{-3}$ by $\langle1\rangle3$, at $n\ge8$ we have
+$n^{-2}-b_n\ge n^{-2}/2$. By the definition of $\mu$ in \mref{selector-assembly.heat},
+$\mu_n\ge s_n^{20}/(2n^2)-2s_n^5\ge s_n^{18}/2-2s_n^5$. The latter is at least $s_n^{18}/4$
+whenever $s_n^{13}\ge8$.
+
+\step{1}{15} For $\lambda_n=\min(\min(\Gamma_n-\beta_{1,n},\gamma_n-\beta_{2,n}),\mu_n)$,
+$\dimn{H_n}\,\ee^{-u\lambda_n}\to0$ for every $u>0$.
+\pf By $\langle1\rangle11$, the first two differences eventually exceed half their respective gaps.
+By $\langle1\rangle4$ and $\langle1\rangle5$ these halves bound $s_n^{18}/4$ from above for all large $n$.
+The same lower bound for $\mu_n$ follows from $\langle1\rangle14$. Hence $\lambda_n\ge s_n^{18}/4$
+on a tail. By $s_n\ge\log(2+\dimn{H_n})$ the dimension is at most $\ee^{s_n}$. For fixed $u>0$,
+$u s_n^{18}/4\ge 2s_n$ once $s_n^{17}\ge8/u$. The product is then bounded by
+$\ee^{-s_n}\le(1+s_n)^{-1}$, using $\ee^{s_n}\ge1+s_n$, and tends to zero.
+
+\step{1}{16} The assembly trace term is uniformly bounded and its prefactor tends to zero.
+\pf By $\langle1\rangle1$, the dimension correction vanishes and the trace is $\RePart\Tr_{S_n}\ee^{-(t/2)K_n}$.
+It is nonnegative because the exponential is the adjoint square of $\ee^{-(t/4)K_n}$ by self-adjointness and the
+exponential series. It is uniformly bounded by the trace hypothesis at $t/2>0$. The uniform program lower bound
+allows the same $c_0$ in every prefactor. By $\langle1\rangle13$, eventually $0\le\varepsilon_n\le1$, so
+$t\varepsilon_n\ee^{t(c_0/2+\varepsilon_n)}+2\eta_n\ee^{tc_0/2}$ is bounded by
+$t\varepsilon_n\ee^{t(c_0/2+1)}+2\eta_n\ee^{tc_0/2}$, which tends to zero.
+
+\qedstep{1}
+\pf On the tail of $\langle1\rangle11$, apply \mref{selector-assembly.heat} with $A_1=s_n^{54}$, $A_2=s_n^{20}$
+and the data of $\langle1\rangle1$. Its operator and comparison are the stated ones by $\langle1\rangle2$.
+The dimension difference in the high-energy term is nonnegative and at most $\dimn{H_n}$, since $S_n$ embeds in
+an idle word for $n\ge2$. The term tends to zero by $\langle1\rangle15$ at $u=t$, and the other term tends to
+zero by $\langle1\rangle16$. Given a positive tolerance, take a common tail where the bound applies and each
+of the two upper bounds is smaller than half the tolerance. Nonnegativity of the trace norm gives the claim
+on that tail, which suffices for convergence on $\NN$.
+\end{proof}
