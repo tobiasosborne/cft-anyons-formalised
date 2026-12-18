@@ -1,0 +1,216 @@
+\modulehead{unit-clock-code}{The unit-only clock code satisfies the categorical input}
+\begin{statement}
+Let \(n\) be a natural number and \(S\) a finite-dimensional
+complex inner product space. Use the single candidate \(()\).
+
+\textbf{scalar.} For every hop edge at size \(n\), the operator norm
+of the identity of \(S\) is at most \(1\). For every \(f,g\in\CC\)
+there exist \(f',g'\in\CC\) with \(i^0 f'=j^0g'\) and
+\[
+(\sqrt{2})^2\bigl(\norm{f-f'}^2+\norm{g-g'}^2\bigr)
+ \le \norm{i^0 f-j^0 g}^2 ,
+\qquad i^0=j^0=\one_\CC.
+\]
+For every \(f,g\in\CC\) with \(i^0f=j^0g\), there exists
+\(a\in\CC\) with \(f=a\cdot1\).
+
+\textbf{chart.} Further suppose \(S\) is complete, \(n\ge2\) and
+\(\delta>0\). Let \(K:S\to S\) be any continuous complex-linear
+map and \(Sh:S\to S\) any unitary. Let \(W\) be the set of all
+clock words at size \(n\) for the single candidate. Set
+\(F_w=S\) for \(w\in W\), \(M_e=S\) for every move edge, and
+\(\alpha_e=\beta_e=\one_S\). Let \(Z=1+(2n-1)\delta^2\), and
+let \(\kappa_w=(Z/\delta^2)K\) if \(w\) is a branch word
+of \dref{clock-path-word} at a site \(j\) with branch index
+\(k\in\upto{n-1}\) satisfying \(k+2=n\), and \(\kappa_w=0\)
+otherwise. Let \(j^+\) be the cyclic successor of \(j\).
+There exists a chart \(c\) of \dref{clock-path-chart} for
+\(F^0=M^0=G^0=\CC\), \(i^0=j^0=\one_\CC\), \(m=n-1\) and
+\(Y_k=S\), with all the following properties.
+\begin{itemize}
+\item K4. For every hop edge \(e\) and \(j\) such that its source
+is the idle word at \(j\), and every \(v\in S\), apply the block
+of \(\one_S\) from the source to the target of \(e\) to the
+vector with sole component \((c.\texttt{idle}_j)^{-1}(1\otimes v)\)
+at the idle word at \(j\). Its component at the idle word at
+\(j^+\) is \((c.\texttt{idle}_{j^+})^{-1}(1\otimes v)\),
+with scalar \(1\) both when \(j+1=n\) and otherwise.
+\item K5. For all \(j\in\upto{n}\) and \(v,v'\in\bigcap_k Y_k\),
+the matrix element of the diagonal operator of \(\kappa\)
+between \(c.\texttt{kernelVec}(1,1,j,v')\) and
+\(c.\texttt{kernelVec}(1,1,j,v)\) is \(\ip{v'}{Kv}\), in that
+order.
+\item K6. There exists a unitary \(U\) on \(\bigoplus_{w\in W}S\)
+such that for each \(j\in\upto{n}\) and \(v\in S\), \(U\) sends
+the vector concentrated at the idle word at \(j\) with component
+\((c.\texttt{idle}_j)^{-1}(1\otimes v)\) to the vector
+concentrated at the idle word at \(j^+\) with component
+\((c.\texttt{idle}_{j^+})^{-1}(1\otimes Sh\,v)\), with scalar
+\(1\) both when \(j+1=n\) and otherwise.
+\end{itemize}
+\end{statement}
+
+\begin{proof}
+\step{1}{1} K1 holds for the identity hop maps.
+\pf For every \(s\in S\) one has \(\norm{\one_Ss}=\norm{s}\),
+so \(1\) is an operator norm bound, also if \(S=0\).
+This bound is independent of the hop edge and of \(n\).
+
+\step{1}{2} K3 holds for the two scalar endpoint identities with
+\(\sigma=\sqrt 2\) and \(f_0=g_0=1\).
+\pf Given \(f,g\in\CC\), let \(f'=g'=(f+g)/2\). Then
+\(i^0 f'=j^0g'\) and \(f-f'=(f-g)/2\), \(g-g'=(g-f)/2\).
+Taking squared norms and adding gives \(\norm{f-g}^2/2\),
+which becomes \(\norm{i^0 f-j^0 g}^2\) after multiplication by
+\((\sqrt 2)^2=2\). For a matching pair take \(a=f\), giving
+\(f=a\cdot1\). The distinguished pair matches since both maps
+are identities and \(\norm{1}=1\).
+
+\step{1}{3} The scalar tensor identifications give all space
+and index fields of the requested chart.
+\pf Use \(\langle2\rangle1\)--\(\langle2\rangle4\).
+
+\step{2}{1} The \texttt{length} and \texttt{antitone} fields hold.
+\pf The length is \(m=n-1\), the second alternative of
+\dref{clock-path-chart}. For any two indices \(k\le k'\),
+\(Y_{k'}=Y_k=S\), giving the required reverse inclusion.
+
+\step{2}{2} The \texttt{idle}, \texttt{sweep} and \texttt{done}
+fields at every index are the unitary \(T(s)=1\otimes s\).
+\pf By \dref{tensor-product-space} this map preserves inner
+products since \(\ip{1}{1}=1\). It is onto because simple tensors
+span and \(a\otimes s=1\otimes(as)\). The inverse takes
+\(a\otimes s\) to \(as\). The three chart codomains are all
+\(\CC\otimes S\). The two endpoint tensor maps are identities
+because they fix all simple tensors.
+
+\step{2}{3} The \texttt{branch} field at each \(j,k\) is \(T\)
+with its values in the range of the tensor inclusion
+\(\CC\otimes Y_k\to\CC\otimes S\).
+\pf This is the prescribed target in \dref{clock-path-chart}.
+The tensor \(1\otimes s\) lifts since \(s\in Y_k=S\), and its
+range norm is the ambient norm, so the map preserves the inner
+product by \(\langle2\rangle2\). Each element of the range has
+ambient value \(T(s)\) by surjectivity of \(T\); this determines
+the range element by injectivity of inclusion. Hence the map is
+onto the range as required. Its inverse takes the range element
+represented by \(1\otimes s\) to \(s\).
+
+\step{2}{4} The \texttt{absent} and \texttt{row\_absent} fields
+hold.
+\pf Both take \(m=0\) as a hypothesis. This is impossible by
+\(m=n-1\ge1\), so both implications hold for every index and
+edge.
+
+\step{1}{4} The five remaining row fields hold for these chart
+maps and all vectors in the word sum.
+\pf For any edge let \(s\) and \(t\) be the source and target
+components of the vector. The row is \(t-\lambda_e s\) by the
+identity row maps and \dref{move-row}. Applying the isometric
+\(T\) gives \(T(t)-\lambda_e T(s)\) in \(\CC\otimes S\).
+On branch entries this is the ambient value of the
+\(\langle2\rangle3\) branch map. The weights and endpoints in
+each field are checked below.
+
+\step{2}{5} The \texttt{row\_start} identity holds.
+\pf The idle source has exactly one \(B^0_{()}\), and the move
+to the first sweep replaces \(B^0_{()}R\) by \(A_{()}H_{()}\).
+By \dref{clock-move-edge-weight} its weight is \(\delta\).
+Thus the transformed row is the first sweep coordinate minus
+\(\delta\) times the idle coordinate. This is the required
+difference because \(i^0\otimes\one_S\) is the identity by
+\(\langle2\rangle2\).
+
+\step{2}{6} The \texttt{row\_sweep} identity holds.
+\pf The sweep source has no \(B^0_{()}\), so the weight is \(1\).
+The target and source coordinates of the field are two consecutive
+sweeps. Applying \(\langle1\rangle4\) gives the higher sweep
+coordinate minus the lower, with the same norm.
+
+\step{2}{7} The \texttt{row\_done} identity holds.
+\pf The finished source has no \(B^0_{()}\), so the weight is
+\(1\). The target is the last sweep, and
+\(j^0\otimes\one_S\) is the identity by \(\langle2\rangle2\).
+Thus the transformed row is the last sweep coordinate minus the
+finished coordinate.
+
+\step{2}{8} The \texttt{row\_branch} identity holds.
+\pf The move from the idle source to the first branch replaces
+\(B^0_{()}R\) by \(P_{()}G_{(),1}\). The weight is \(\delta\),
+so the transformed row is the first branch coordinate included
+in the ambient tensor space minus \(\delta\) times the idle
+coordinate.
+
+\step{2}{9} The \texttt{row\_extend} identity holds.
+\pf The branch source has no \(B^0_{()}\), giving weight \(1\).
+Consequently the transformed row is the target branch
+coordinate minus the source branch coordinate, both included
+in the same ambient space, as required.
+
+\step{1}{5} K4 holds with factor \(1\) at the seam.
+\pf If a hop has the idle source at \(j\), its anchor is the
+unique idle mark \(j\) by \dref{hop-edge} and
+\dref{hop-edge-source}. The ordered pair at \(j,j^+\) becomes
+\(RB^0_{()}\) by \dref{hop-edge-target}; the sites are distinct
+since \(n\ge2\), and every other letter remains \(R\). This is
+the idle word at \(j^+\), including \(j^+=0\) when \(j=n-1\).
+The block of \dref{block-operator} sends the source component
+\(T^{-1}(1\otimes v)=v\) to \(v\) at the target, as the hop
+map is the identity. By \(\langle2\rangle2\) this is the
+requested target component with either scalar equal to \(1\).
+
+\step{1}{6} K5 holds for the diagonal program with entries
+\(\kappa_w\).
+\pf Use the two component checks below. By \dref{block-diagonal}
+and the inner product in \dref{word-space}, the only possible
+contribution comes from the final branch word at \(j\). Its
+matrix element is
+\[
+\ip{\delta Z^{-1/2}v'}{(Z/\delta^2)K(\delta Z^{-1/2}v)}
+ =\ip{v'}{Kv}.
+\]
+The scalar cancels since it is real and \(Z,\delta\) are positive.
+
+\step{2}{10} The only component among the chart entries at \(j\)
+on which \(\kappa\) can be nonzero is the branch with index
+\(k=n-2\).
+\pf In \dref{clock-path-word} the idle, sweep and finished
+entries have marks different from \(P_{()}\). A branch word
+determines its mark position uniquely, and its head has offset
+\(k+1\); hence another mark position or another branch index
+gives a distinct word. The unique index satisfying \(k+2=n\)
+is \(n-2\), which exists since \(n\ge2\). At every other word
+in the chart tuple the predicate for \(\kappa_w\) fails. The
+vector has zero components outside that tuple by
+\dref{clock-kernel-vector}.
+
+\step{2}{11} The final branch component of
+\(c.\texttt{kernelVec}(1,1,j,v)\) is \(\delta Z^{-1/2}v\).
+\pf By \dref{clock-kernel-vector} the branch entry is the
+inverse branch map on the included \(1\otimes v\), scaled by
+\(\delta(1+(n+m)\delta^2)^{-1/2}\). The inverse gives \(v\)
+by \(\langle2\rangle3\), and \(n+m=2n-1\), so the squared
+norm is \((\delta^2/Z)\norm{v}^2\).
+
+\step{1}{7} K6 holds for the rotation of the words composed
+with \(Sh\) on the components.
+\pf Let \(r\) send the letter at \(t\) of each word to \(t^+\).
+This is a bijection of \(W\), inverted by shifting to
+predecessor sites. Define \(U\) by \((Ux)_{r(w)}=Sh(x_w)\).
+This is linear and preserves the inner product by reindexing
+the sum of component inner products and using the isometry of
+\(Sh\). Its inverse is given by \(x_w=Sh^{-1}((Ux)_{r(w)})\),
+so \(U\) is unitary by \dref{unitary}. The unique idle mark at
+\(j\) moves to \(j^+\) and every \(R\) moves to an \(R\) position
+of that word. Therefore an input supported at that idle word
+with component \(v=T^{-1}(1\otimes v)\) has image supported at
+the idle word at \(j^+\), with component
+\(Sh\,v=T^{-1}(1\otimes Sh\,v)\). The formula includes the wrap
+and multiplies the target component by the required scalar \(1\).
+
+\qedstep{1} \pf The scalar claims are \(\langle1\rangle1\) and
+\(\langle1\rangle2\). The fields in \(\langle1\rangle3\) and
+\(\langle1\rangle4\) give the existential chart, and
+\(\langle1\rangle5\)--\(\langle1\rangle7\) give its three
+required properties.
+\end{proof}

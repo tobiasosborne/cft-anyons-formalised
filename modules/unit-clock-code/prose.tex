@@ -1,0 +1,103 @@
+Take the single candidate \(()\), set \(F_w=M_e=S\) for all words
+and move edges, and use \(\one_S\) for every row map \(\alpha_e,\beta_e\)
+and every hop map. The identity satisfies
+\(\norm{\one_S s}=\norm{s}\) for all \(s\), hence its operator
+norm is at most \(1\), including on the zero space. This gives K1
+for every \(n\). For K3 take \(F^0=M^0=G^0=\CC\),
+\(i^0=j^0=\one_{\CC}\), \(f_0=g_0=1\). Given \(f,g\in\CC\),
+choose \(f'=g'=(f+g)/2\). The two differences have norms
+\(\norm{f-g}/2\) by homogeneity, so
+\[
+(\sqrt{2})^2\bigl(\norm{f-f'}^2+\norm{g-g'}^2\bigr)
+=\norm{f-g}^2 .
+\]
+The two endpoint maps agree on this pair. Any \(f\) in a matching
+pair satisfies \(f=f\cdot1\), so all matching idle entries are on the
+line of \(1\), and every point on the line matches itself.
+The distinguished pair matches and \(1\) has norm one.
+
+For the chart take \(n\ge2\), \(\delta>0\), \(m=n-1\) and
+\(Y_k=S\) for each index. The \texttt{length} field is satisfied by
+\(m=n-1\) and \texttt{antitone} holds by equality of the subspaces.
+Let \(T:S\to\CC\otimes S\) send \(s\) to \(1\otimes s\). This
+linear map preserves inner products by \dref{tensor-product-space}
+and is onto because \(a\otimes s=1\otimes(as)\) and simple tensors
+span. It is the inverse of the scalar multiplication unitary.
+Set \texttt{idle}, \texttt{sweep} and \texttt{done} all to \(T\)
+at every index. Set each \texttt{branch} to the same map with
+codomain restricted to the range of
+\(\CC\otimes Y_k\to\CC\otimes S\). It lands there since
+\(1\otimes s\) lifts to \(1\otimes s\) with \(s\in Y_k=S\).
+Every element of the range has ambient value \(T(s)\) for some \(s\)
+by surjectivity of \(T\), and equality of ambient values is
+equality in the range. Thus each branch map is a unitary as well.
+The \texttt{absent} and \texttt{row\_absent} fields follow from
+the contradiction \(m=0\) with \(n\ge2\).
+
+Since the row maps are identities, \dref{move-row} gives a
+difference in \(S\) between the target value and the weighted
+source value. The endpoint tensor maps \(i^0\otimes\one_S\) and
+\(j^0\otimes\one_S\) are identities, since they act identically
+on simple tensors. For \texttt{row\_start}, the idle source begins
+the move at its unique \(B^0_{()}\), so the row becomes target
+minus \(\delta\) times source by \dref{clock-move-edge-weight}.
+Applying \(T\) gives the first sweep entry minus \(\delta\) times
+the idle entry, with equal norm. For \texttt{row\_sweep} the
+source is a sweep and has no \(B^0_{()}\), hence the weight is \(1\).
+Applying \(T\) gives the difference of the consecutive sweep
+coordinates. For \texttt{row\_done}, the source is the finished
+word with no \(B^0_{()}\), so its weight is \(1\) and \(T\) takes
+the row to the last sweep entry minus the finished entry. For
+\texttt{row\_branch}, the idle source again forces the move to
+start at \(B^0_{()}\) and gives weight \(\delta\); applying \(T\)
+gives the included first branch entry minus \(\delta\) times the
+idle entry. For \texttt{row\_extend}, the source branch has no
+\(B^0_{()}\) so the weight is \(1\); applying \(T\) gives the
+difference of the included consecutive branch entries. This
+verifies the five row norm identities of \dref{clock-path-chart}.
+
+For K4, let \(j^+\) denote the cyclic successor of \(j\). A hop
+with the idle word at \(j\) as its source must be anchored at \(j\),
+because that word has only one idle mark. By \dref{hop-edge-source},
+\dref{hop-edge-target} and \dref{pair-replacement}, the hop
+replaces \(B^0_{()}R\) by \(RB^0_{()}\), leaving all other
+letters \(R\), so the target is exactly the idle word at \(j^+\).
+When \(j=n-1\) this replaces the letters at \(n-1\) and \(0\).
+The block of \dref{block-operator} applies \(\one_S\) to the
+source component \(T^{-1}(1\otimes v)=v\). Its value at the
+target is \(v\), which is the target chart's inverse applied to
+\(1\otimes v\), with seam scalar \(1\).
+
+For K5 let \(Z=1+(2n-1)\delta^2\) and use the specified diagonal
+program. For each \(j\) the final branch word is the unique
+branch at that mark with chart index value \(k=n-2\). The idle,
+sweep and finished words have different marks from a branch word.
+A branch with an earlier head offset cannot equal a final branch
+at \(j\), nor can any word at \(j\) equal a branch marked at
+another site. Thus the program is zero on all other components of
+\(\eta_j\otimes v\). The normalizer of \dref{clock-kernel-vector}
+is \(Z^{-1/2}\) since \(n+m=2n-1\), and the final branch
+component is \(\delta Z^{-1/2}v\), by the inverse of the branch
+map. Its squared norm is \((\delta^2/Z)\norm{v}^2\).
+Consequently the program matrix element for \(v',v\) at \(j\)
+is
+\[
+ \ip{\delta Z^{-1/2}v'}{(Z/\delta^2)K(\delta Z^{-1/2}v)}
+ =\ip{v'}{Kv}.
+\]
+Here \(\delta>0\) and \(Z>0\) allow cancellation and all scalars
+in the prefactor are real. No symmetry of \(K\) is used.
+
+For K6 let \(r\) be the permutation of words moving the letter
+at \(t\) to \(t^+\), and let \(U\) act by
+\((Ux)_{r(w)}=Sh(x_w)\) for every word \(w\).
+The inverse permutation shifts letters one position back.
+The sum inner product is preserved by reindexing along \(r\)
+and applying the unitary \(Sh\) in each component. The inverse
+applies \(Sh^{-1}\) and the inverse permutation, so \(U\) is a
+unitary on the entire word sum. The rotated idle word has its
+sole \(B^0_{()}\) at \(j^+\) and all other letters \(R\).
+A vector with just the idle component \(T^{-1}(1\otimes v)\)
+at \(j\) therefore goes to the vector with component
+\(Sh\,v=T^{-1}(1\otimes Sh\,v)\) only at the idle word at \(j^+\),
+including the seam where the scalar is \(1\).

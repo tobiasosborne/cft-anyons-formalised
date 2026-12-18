@@ -1,0 +1,128 @@
+Write \(C\) for the operator of \dref{clock-selector}. It is the
+self-adjoint sum of the real violation diagonal and the adjoint
+square of each row of \dref{move-row}. Given a one-mark vector \(x\),
+let \(b\) and \(d\) be its restrictions to legal and illegal words
+extended by zero. By \mref{selector-sectors.legal}, \(Cb\) is
+orthogonal to \(d\), and self-adjointness gives the other vanishing
+cross term. The energy of \(d\) is at least \(\norm{d}^2\) by
+\mref{selector-sectors.illegal}.
+
+For each mark site \(j\), read the letters from \(j\) in cyclic
+order. This preserves legality, so \mref{clock-words.classify} and
+\dref{clock-path-word} identify the legal words by their \(j,q\)
+and path step. The unique mark determines \(j,q\) and the family,
+and the head offset distinguishes the sweep and branch steps inside
+their respective families. On this support there is no violation cost.
+
+Number the sweeps and branches from \(1\), by their head offsets.
+The complete list of moves incident to these words is
+\[
+\begin{array}{c|c|c|l|c}
+\text{Source pair}&\text{Target pair}&\text{Anchor offset}
+ &\text{Steps}&\lambda_e\\ \hline
+B^0_qR&A_qH_q&0&\text{idle to sweep }1&\delta\\
+H_qR&L_qH_q&y&y\text{ to }y+1,\ 1\le y<n-1&1\\
+L_qB^1_q&H_qA_q&n-1&\text{finished to sweep }n-1&1\\
+B^0_qR&P_qG_{q,1}&0&\text{idle to branch }1&\delta\\
+G_{q,k}R&D_{q,k}G_{q,k+1}&k&k\text{ to }k+1,\ 1\le k<n-1&1
+\end{array}
+\]
+Indeed the first and fourth rows match at the mark at either
+endpoint. In the sweep extension, the \(H_q\) followed by \(R\)
+anchors the source pair, while the \(L_q\) immediately before the
+head anchors the target pair. In the finished move the mark must
+be second, immediately after \(L_q\) or the last-offset \(H_q\).
+In the branch extension the source index and offset both equal
+\(k\), and the target has its head at \(k+1\) with \(D_{q,k}\)
+immediately before it. In each case, \dref{pair-replacement} from
+the source, or its reversal from the target, yields the stated
+other word. The sites are distinct even at \(n=2\), when the
+extension ranges are empty and the finished move uses offset
+one followed by zero. These exhaust the pairs of \dref{clock-move}.
+By \dref{clock-move-edge}, \dref{clock-move-edge-source} and
+\dref{clock-move-edge-target} each transition gives one row.
+The weights follow from \dref{clock-move-edge-weight}, since only
+the idle source pairs begin with \(B_q^0\). Thus every row touching
+a legal word stays in its own \((j,q)\) block.
+
+Apply the chart \(c_q\) of \dref{clock-path-chart} to the idle, sweep,
+finished and active branch components, obtaining
+\(f,u_1,\ldots,u_{n-1},g,w_1,\ldots,w_m\). Regard the branch coordinates
+as lying in the ambient \(F^0_q\otimes S\).
+The \texttt{length} field gives \(m=0\) or \(m=n-1\).
+For \(m=0\), \texttt{absent} makes all branch spaces zero, and
+\texttt{row\_absent} makes both kinds of branch row zero because both
+target branch words. For \(m=n-1\) the \texttt{branch} field covers
+every branch word. Let \(i=i^0_q\otimes\one_S\) and
+\(j_{\mathrm{end}}=j^0_q\otimes\one_S\). In the order of the table,
+\texttt{row\_start}, \texttt{row\_sweep}, \texttt{row\_done},
+\texttt{row\_branch} and \texttt{row\_extend} give the row norms
+\[
+\norm{u_1-\delta i f},\quad
+\norm{u_{y+1}-u_y},\quad
+\norm{u_{n-1}-j_{\mathrm{end}}g},\quad
+\norm{w_1-\delta f},\quad
+\norm{w_{k+1}-w_k}.
+\]
+Omit the last two families if \(m=0\). These squares, with the
+multiplicities in the table, are exactly \dref{clock-form} with
+\(n-1\ge1\) sweep entries. The direct sum of the chart unitaries
+preserves the block inner product. The legal form is the sum of
+these clock forms, because all remaining rows read only zero
+components on a legal vector.
+
+Let \(D=\bigcap_k Y_k\), with \(D=S\) for the empty family. The chart's
+\texttt{antitone} field and \mref{clock-gap-spin.branch} give decreasing
+branch subspaces in \(F^0_q\otimes S\) with intersection \(F^0_q\otimes D\).
+Let \(F_0\) be the subspace of \(F^0_q\) whose image under \(i^0_q\)
+lies in \(\ran{j^0_q}\). K3 gives \(F_0=0\) for \(q\ne z\).
+For \(q=z\), the hypothesis on matching pairs gives \(F_0\subseteq
+\Span\{f_0\}\), and \(j^0_zg_0=i^0_zf_0\) gives the reverse inclusion
+by linearity. By \mref{clock-gap-spin.kernel} a zero tuple has
+\(f\in F_0\otimes D\), all \(u_y=\delta i f\),
+\(j_{\mathrm{end}}g=\delta i f\), and all \(w_k=\delta f\) in the ambient
+space. For \(q\ne z\) this tuple is zero, using injectivity of the
+finished isometry. For \(q=z\) the idle entry has the unique form
+\(f_0\otimes a\) with \(a\in D\), by combining simple tensors on the
+line and using \(\norm{f_0}=1\). The finished entry is then
+\(\delta g_0\otimes a\) by injectivity, and the branch entries are
+the unique preimages of \(\delta f_0\otimes a\) under their
+inclusions. Conversely these entries satisfy the kernel conditions.
+
+By \mref{clock-gap.norm}, the squared norm of this tuple is
+\(Z\norm{a}^2\), with \(Z=1+((n-1)+m+1)\delta^2=1+(n+m)\delta^2\).
+Set \(a=Z^{-1/2}v\). Inverting the chart gives exactly the components
+of \(\eta_j\otimes v\) of \dref{clock-kernel-vector}. In particular
+the idle component contributes \(Z^{-1}\ip{v}{v'}\) to the inner
+product, and each of the \(n+m\) other components contributes
+\(\delta^2 Z^{-1}\ip{v}{v'}\), since \(i^0_zf_0\) and \(g_0\) are
+unit vectors. Distinct sites have disjoint support and thus zero
+inner product.
+
+A vector has zero selector energy exactly when \(C\) annihilates it.
+In the forward direction, vanishing of the nonnegative summands
+forces every row and every positive-weight word component to vanish,
+so every operator summand annihilates the vector. The reverse
+direction follows by pairing with the vector. For one-mark support,
+zero energy forces the illegal part to be zero and each legal clock
+form to vanish. Thus the kernel on this sector consists exactly of
+the sums of \(\eta_j\otimes v_j\).
+
+If \(x\) is supported on one-mark words and is orthogonal to every
+\(\eta_j\otimes v\), each legal projection is orthogonal, in chart
+coordinates, to every zero tuple of its clock form. For \(q=z\),
+each such tuple pulls back to one of the vectors tested by the
+hypothesis, supported in that block. For \(q\ne z\), the only
+tuple to test is zero. The given endpoint comparison for
+\(i^0_q,j^0_q\) carries over with the same \(\sigma\) by
+\mref{clock-gap-spin.comparison}. Projection onto \(F^0_q\otimes D\)
+preserves endpoint compatibility by \mref{clock-gap-spin.compatible}.
+Apply \mref{clock-gap-spin.gap} with the original endpoint maps,
+the chart's decreasing family and \(n-1\) sweep entries. Its bound is
+\[
+\frac{\delta^2\sigma^2}{8(1+\sigma)^2((n-1)+m+1)^2}
+=\frac{\delta^2\sigma^2}{8(1+\sigma)^2(n+m)^2}.
+\]
+Taking the minimum with \(1\) gives a coefficient valid for each
+legal block and for the illegal sector. Summing and using the
+orthogonal decomposition gives \(\RePart\ip{x}{Cx}\ge\Lambda\norm{x}^2\).
