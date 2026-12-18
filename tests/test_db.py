@@ -178,6 +178,20 @@ class Check(unittest.TestCase):
         self.write("db/definitions/a.toml", DEFS + 'rules = "CftAnyons.Results.BankRules"\n')
         self.assertNotIn("belongs to no module", self.errors())
 
+    def test_part_files(self):
+        self.write("modules/a/module.toml", module("a", extra='lean_module = "CftAnyons.Results.A"'))
+        self.write("modules/b/module.toml", module("b", extra='lean_module = "CftAnyons.Results.B"'))
+        self.write("modules/b/lamport.tex", "")
+        self.write("lean/CftAnyons/Results/A.lean", "import CftAnyons.Results.A.Blocks\n")
+        self.write("lean/CftAnyons/Results/A/Blocks.lean", "")
+        self.assertEqual(self.errors(), "")
+        self.write("lean/CftAnyons/Results/B.lean", "import CftAnyons.Results.A.Blocks\n")
+        self.assertIn("CftAnyons.Results.B: imports CftAnyons.Results.A.Blocks, a part of another module",
+                      self.errors())
+        self.write("lean/CftAnyons/Results/B.lean", "")
+        self.write("lean/CftAnyons/Results/C/Blocks.lean", "")
+        self.assertIn("CftAnyons.Results.C.Blocks: belongs to no module", self.errors())
+
     def test_mathlib_output_needs_no_restatement(self):
         head = 'lean_module = "CftAnyons.Results.A"'
         self.write("lean/CftAnyons/Results/A.lean", "")

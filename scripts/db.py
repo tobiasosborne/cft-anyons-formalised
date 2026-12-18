@@ -291,8 +291,13 @@ class DB:
         rules = {d["rules"] for d in self.definitions.values() if d.get("rules")}
         for p in (lean / "CftAnyons" / "Results").rglob("*.lean"):
             mod = ".".join(p.relative_to(lean).with_suffix("").parts)
-            if mod not in by_file and mod not in rules:
+            owner = mod.rsplit(".", 1)[0]  # Results/<Strand>/<Module>/<Part>.lean is a part of <Module>
+            if mod not in by_file and mod not in rules and owner not in by_file:
                 self.err(f"{mod}: belongs to no module and is not the `rules` file of a definition")
+            for imp in lean_imports(lean, mod):
+                part_of = imp.rsplit(".", 1)[0]
+                if imp not in by_file and part_of in by_file and part_of not in (mod, owner):
+                    self.err(f"{mod}: imports {imp}, a part of another module")
         for mod, mid in by_file.items():
             p = lean / (mod.replace(".", "/") + ".lean")
             if not p.exists():
