@@ -1,0 +1,100 @@
+By \tref{mathlib-selfadjoint-eigenbasis}, a self-adjoint operator $T$ on
+a finite-dimensional space $H$ has an orthonormal eigenbasis with eigenvalues
+in decreasing order $\mu_0\ge\cdots\ge\mu_{h-1}$, where $h=\dimn{H}$.
+For any eigenbasis, the dimension of $\specle{T}{c}$ counts the basis
+vectors with eigenvalue at most $c$. Indeed each of these vectors is
+in the spectral subspace by \dref{spectral-subspace-le}. Conversely, when
+an eigenvector of eigenvalue $t\le c$ is expanded in the basis, the
+eigenvalue equation gives $(\mu_i-t)z_i=0$ at every coefficient $z_i$.
+Only the basis vectors with eigenvalue $t$ can occur. Thus the specified
+subset of the basis spans the spectral subspace and is independent.
+
+For $0\le j<h$ let $r=h-1-j$. If $\mu_r\le c$, the $j+1$ entries from
+$r$ to $h-1$ all qualify. If $c<\mu_r$, the entries from $0$ to $r$ all
+exceed $c$, so at most $j$ qualify. Consequently $j<\dimn{\specle{T}{c}}$
+holds exactly when $c\ge\mu_r$. This establishes both the stated order
+criterion and $\lowe{T}{j}=\mu_r$ by \dref{bottom-energy}. The count
+includes repeated eigenvalues and both endpoint indices.
+
+For the comparison on a common space, fix $c\in\RR$ and
+$\varepsilon\ge\norm{X-Y}$. Let $L=\specle{X}{c}$ and
+$N=\specle{Y}{c+\varepsilon}$. If $\dimn{L}>\dimn{N}$, the orthogonal
+projection onto $N$ restricted to $L$ must have a nonzero kernel, since an
+injective map would carry a basis of $L$ to a linearly independent family
+in $N$. Choose a nonzero $x$ in this kernel, so $x\in L\cap\orth{N}$
+by \dref{projection-onto-subspace}. Applying \mref{spectral-gap.form_le}
+to $X,c,x$ and \mref{spectral-gap.form_gt} to $Y,c+\varepsilon,x$ gives
+\[
+ (c+\varepsilon)\norm{x}^2<\RePart\ip{x}{Yx}
+ \le c\norm{x}^2+\abs{\ip{x}{(Y-X)x}}
+ \le(c+\varepsilon)\norm{x}^2 .
+\]
+Here the last inequality uses Cauchy--Schwarz and the operator norm bound.
+This contradiction gives $\dimn{L}\le\dimn{N}$. Put $c=\lowe{X}{j}$.
+By the order criterion $\dimn{L}>j$, so $\dimn{N}>j$ and
+$\lowe{Y}{j}\le\lowe{X}{j}+\varepsilon$. Interchanging $X,Y$
+gives the reverse bound with the same error. Choosing
+$\varepsilon=\norm{X-Y}$ gives weyl, including when the error is zero.
+The argument uses the order of real thresholds for any sign of $c$.
+
+In the setting of band, let $L=\ran{W}$, $P=W\adj{W}$ and
+$C=\adj{W}TW$. Since $\adj{W}W=\one_K$, $P^2=P$ and $PW=W$.
+Also $x-Px$ is orthogonal to $L$, because
+$\adj{W}(x-Px)=0$ and every vector of $L$ is of the form $Wv$.
+Thus $P$ is the orthogonal projection onto $L$. Commutation with $P$
+makes both $L$ and $\orth{L}$ invariant under $T$. Since $T$ is
+self-adjoint, so is $C$, and $WC=PTW=TPW=TW$.
+Take an orthonormal eigenbasis of $C$ by \tref{mathlib-selfadjoint-eigenbasis}.
+Its images under $W$ form an orthonormal eigenbasis of the restriction
+of $T$ to $L$, with the same eigenvalues. On $\orth{L}$ the restriction
+of $T$ is self-adjoint by the symmetry of its inner product pairing.
+Choose its orthonormal eigenbasis by the same truth. For a basis
+eigenvector $x$ with eigenvalue $t$, the assumed form bound gives
+$\lambda\norm{x}^2\le t\norm{x}^2$, hence $t\ge\lambda$.
+The union of the two bases is an orthonormal eigenbasis on $H$. Thus
+for every $c<\lambda$ the spectral count on $H$ agrees with the count
+for $C$ on $K$. For equal dimensions of $K,H$, the complementary
+basis is empty.
+
+Let $a=\lowe{C}{j}$, which is defined since $j<\dimn{K}$.
+By \mref{bottom-energies.weyl} applied to $C,K_0$,
+$\abs{a-\lowe{K_0}{j}}\le\norm{C-K_0}\le\varepsilon$, so the threshold
+hypothesis gives $a<\lambda$. Since $W$ is injective,
+$j<\dimn{K}\le\dimn{H}$ and $b=\lowe{T}{j}$ is defined.
+The count at $c=a$ for $C$ exceeds $j$, so the equal count for $T$
+does too and $b\le a$. This gives $b<\lambda$. Applying the count
+equality at $c=b$ gives $a\le b$. Substituting $a=b$ in the compression
+estimate proves band.
+
+Finally, in \dref{low-band-setting}, let $T=A+B$, $K_0=\adj{U}BU$,
+$\varepsilon=8\beta^2/\Gamma$ and $\lambda=\Gamma-\beta$. The operator
+$T$ is self-adjoint by self-adjointness of $A,B$ and $K_0$ is self-adjoint
+by that of $B$. For $u,v\in K$ the isometry of $U$ and $\norm{B}\le\beta$
+give
+\[
+ \abs{\ip{v}{K_0u}}=\abs{\ip{Uv}{BUu}}\le\beta\norm{v}\norm{u}.
+\]
+With $v=K_0u$ this gives $\norm{K_0u}\le\beta\norm{u}$, also when
+$K_0u=0$. Thus every eigenvalue of $K_0$, including $\lowe{K_0}{j}$,
+is at most $\beta$. Since $\beta\ge0$ and $\Gamma>4\beta$, we have
+$\Gamma>0$, $\varepsilon\le2\beta$ and
+$\lowe{K_0}{j}+\varepsilon\le3\beta<\Gamma-\beta$.
+
+Choose $c=\beta$, an allowed cutoff since $\beta<\Gamma-\beta$,
+and let $L=\specle{T}{\beta}$ and $Q=\projon{L}$. The finite-dimensional
+spaces and all the remaining hypotheses of the low-band inputs come from
+\dref{low-band-setting}: $\adj{U}U=\one_K$, $AP=0$ and
+$A\ge\Gamma(\one-P)$ for $P=U\adj{U}$, self-adjointness of $B$,
+$\norm{B}\le\beta$ and $\Gamma>4\beta$. By
+\mref{low-band-compression.isometry}, $\adj{U}QU$ is invertible and
+$V=\polar{U}{Q}$ satisfies $\adj{V}V=\one_K$, $V\adj{V}=Q$. Because
+$QV=V$ and $Q=V\adj{V}$, its range is $L$. The input
+\mref{spectral-gap.commute} makes $T$ commute with $Q$.
+The form bound on $\orth{L}$ with constant $\lambda$ comes from
+\mref{low-band-angles.high_form}, and the compression bound with error
+$\varepsilon$ comes from \mref{low-band-compression.compression}.
+All the hypotheses of \mref{bottom-energies.band} now hold with $W=V$
+for every allowed $j$. Its bound is exactly the claimed low-band
+estimate. If an ambient space for an energy index is zero-dimensional,
+there is no admissible index. The subspace counts and projection
+arguments also allow zero-dimensional subspaces throughout.

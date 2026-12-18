@@ -1,0 +1,158 @@
+\modulehead{clock-gap-spin}{The clock gap does not see a spin factor}
+\begin{statement}
+Let $F,M,G,S$ be finite-dimensional complex inner product spaces and let
+$i\colon F\to M$, $j\colon G\to M$ be isometries. Let
+$I=i\otimes\one_S$ and $J=j\otimes\one_S$ as in \dref{tensor-product-space}.
+
+\textbf{comparison.} Suppose $\sigma\in\RR$ and for all $a\in F$, $b\in G$
+there are $a'\in F$, $b'\in G$ with $ia'=jb'$ and
+$\sigma^2(\norm{a-a'}^2+\norm{b-b'}^2)\le\norm{ia-jb}^2$.
+For all $f\in F\otimes S$, $g\in G\otimes S$ there are $f',g'$ in the
+respective spaces with $If'=Jg'$ and
+$\sigma^2(\norm{f-f'}^2+\norm{g-g'}^2)\le\norm{If-Jg}^2$.
+
+\textbf{compatible.} For any subspace $D\subseteq S$ and any $f\in F\otimes S$,
+$g\in G\otimes S$ with $If=Jg$, there exists $g'\in G\otimes S$ with
+$I\projon{F\otimes D}f=Jg'$.
+
+\textbf{branch.} For $m\in\NN$ and $Y_1\supseteq\cdots\supseteq Y_m$
+subspaces of $S$, the subspaces $F\otimes Y_k$ are decreasing and
+$\bigcap_k(F\otimes Y_k)=F\otimes\bigcap_kY_k$.
+An empty intersection is the whole ambient space.
+
+For the next two outputs let $n,m\in\NN$, $n\ge1$, $\delta>0$ and let
+the $Y_k$ be as in branch. Let $D=\bigcap_kY_k$ and
+$F_0=\{a\in F:ia\in\ran{j}\}$. Let $x=(f,u_1,\ldots,u_n,g,w_1,\ldots,w_m)$
+with $f\in F\otimes S$, $u_y\in M\otimes S$, $g\in G\otimes S$ and
+$w_k\in F\otimes Y_k$. Let $E_\delta$ denote the form of
+\dref{clock-form} for $I,J$ at scale $\delta$ on these tuples.
+
+\textbf{kernel.} $E_\delta(x)=0$ if and only if $f\in F_0\otimes D$,
+$Jg=\delta If$, $u_y=\delta If$ for all $y$ and $w_k=\delta f$ for all $k$.
+
+\textbf{gap.} Assume additionally $\delta\le1$ and $\sigma>0$ satisfying
+the hypothesis of comparison. If $x$ is orthogonal to every tuple $x_0$
+with $E_\delta(x_0)=0$ in the direct sum inner product, then
+\[
+ E_\delta(x)\ge\frac{\delta^2\sigma^2}{8(1+\sigma)^2(n+m+1)^2}
+ \left(\norm{f}^2+\sum_y\norm{u_y}^2+\norm{g}^2+\sum_k\norm{w_k}^2\right).
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For any finite-dimensional complex inner product space $E$
+and any orthonormal basis $(b_t)_t$ of $S$, every $z\in E\otimes S$ has
+unique coefficients $z_t\in E$ with
+$z=\sum_t z_t\otimes b_t$ and $\norm{z}^2=\sum_t\norm{z_t}^2$.
+\pf Take an orthonormal basis $(a_p)_p$ of $E$. Such bases can be
+constructed by repeatedly choosing a vector outside the current span,
+subtracting its components along the chosen vectors and normalizing the
+nonzero remainder, stopping at the dimension. By
+\tref{mathlib-tensor-orthonormal-basis}, the products $a_p\otimes b_t$
+form an orthonormal basis. Expand $z$ with coefficients
+$c_{pt}=\ip{a_p\otimes b_t}{z}$ using \tref{mathlib-parseval}.
+Let $z_t=\sum_p c_{pt}a_p$ and group the sum by $t$. Uniqueness follows
+by expanding any proposed coefficients in $(a_p)_p$ and comparing product
+coordinates. The same norm identity in the product basis gives
+$\norm{z}^2=\sum_{p,t}\abs{c_{pt}}^2=\sum_t\norm{z_t}^2$ by orthonormality
+of $(a_p)_p$. Exchanging the grouping gives the analogous unique
+expansion $z=\sum_p a_p\otimes s_p$ with $s_p\in S$. By
+\dref{tensor-product-space}, any map $L\otimes\one_S$ used here acts by
+$z_t\mapsto Lz_t$.
+
+\step{1}{2} For any subspace $Y\subseteq S$, $z\in F\otimes Y$ if and only
+if each coefficient $s_p$ in the expansion by the first basis of
+$\langle1\rangle1$ lies in $Y$. In particular the output branch holds.
+\pf For a generator $a\otimes y$ of $F\otimes Y$ with $y\in Y$, writing
+$a$ in the first basis gives coefficients which are multiples of $y$.
+Uniqueness of the expansion makes the coefficient maps linear, so the
+same membership holds on their span. Conversely if all $s_p\in Y$, all
+terms of the expansion are generators of $F\otimes Y$ by
+\dref{tensor-product-space}. Apply the criterion to the inclusions
+$Y_l\subseteq Y_k$ for $k\le l$ and to the condition that each $s_p$
+belongs to every $Y_k$. When $m=0$ the condition is vacuous and every
+$s_p$ is in $D=S$.
+
+\step{1}{3} Under the hypothesis of comparison, the asserted witnesses
+$f',g'$ exist with the same $\sigma$.
+\pf Expand $f,g$ in one spin basis as in $\langle1\rangle1$, with
+coefficients $f_t,g_t$. For each $t$, use the hypothesis on that pair,
+choosing $f_t',g_t'$ with $if_t'=jg_t'$ and the assumed inequality.
+Let $f'=\sum_t f_t'\otimes b_t$ and $g'=\sum_t g_t'\otimes b_t$.
+The coefficient identity gives $If'=Jg'$. Summing the inequalities over
+$t$ and using $\langle1\rangle1$ for each of $f-f'$, $g-g'$ and
+$If-Jg$ gives the asserted bound. Empty bases yield empty sums.
+
+\step{1}{4} Fix $D\subseteq S$ and let $(b_t)_t$ be a spin basis made
+from orthonormal bases of $D$ and $\orth{D}$. Let $B$ be the set of its
+indices coming from $D$. For any subspace $A\subseteq E$, an expansion
+$z=\sum_t z_t\otimes b_t$ in $E\otimes S$ belongs to $A\otimes D$ exactly
+when $z_t\in A$ for $t\in B$ and $z_t=0$ for $t\notin B$. Moreover
+$\projon{E\otimes D}z=\sum_{t\in B}z_t\otimes b_t$.
+\pf The projection of \dref{projection-onto-subspace} gives the orthogonal
+decomposition of $S$ into $D$ and $\orth{D}$, so the two orthonormal bases
+give the stated basis. Its existence in each summand follows as in
+$\langle1\rangle1$. Expanding the second factor of a generator $a\otimes d$
+with $a\in A$ and $d\in D$ gives the coefficient conditions, and they
+are preserved by linear combinations. Conversely the expansion with these
+conditions is a sum of such generators by \dref{tensor-product-space}.
+For $A=E$ the truncated sum belongs to $E\otimes D$. Each omitted term
+has spin factor orthogonal to $D$, so it is orthogonal to each generator
+of $E\otimes D$ by \tref{mathlib-tensor-orthonormal-basis}. The definition
+of projection now gives the formula.
+
+\step{1}{5} Under the hypothesis of compatible, $I\projon{F\otimes D}f=Jg'$
+for some $g'\in G\otimes S$.
+\pf Use the spin basis and $B$ of $\langle1\rangle4$. Equality $If=Jg$
+and coefficient uniqueness in $M\otimes S$ give $if_t=jg_t$ for every $t$.
+For $g'=\sum_{t\in B}g_t\otimes b_t$, the projection formula of
+$\langle1\rangle4$ and the coefficient action in $\langle1\rangle1$
+give the required equality.
+
+\step{1}{6} Under the kernel hypotheses, $E_\delta(x)=0$ is equivalent
+to $f\in F\otimes D$, $Jg=\delta If$, $u_y=\delta If$ for all $y$ and
+$w_k=\delta f$ for all $k$.
+\pf Keep $f$ and divide $u_y,g,w_k$ by $\delta$ to obtain a tuple $x'$.
+Each scaled $w_k$ still belongs to $X_k=F\otimes Y_k$. By
+\dref{clock-form}, each edge difference at $x$ equals $\delta$
+times the difference at $x'$ with scale $1$, so $E_\delta(x)=\delta^2E_1(x')$.
+Since $\delta>0$, the zeros are equivalent. Apply \mref{clock-gap.kernel}
+at scale $1$ to the finite-dimensional tensor products of
+$\langle1\rangle1$, with isometries $I,J$ by \dref{tensor-product-space},
+$n\ge1$ and $m\ge0$, decreasing $X_k$ by $\langle1\rangle2$, and the entries
+of $x'$. Its condition on $f$ is membership in all $X_k$, which equals
+$F\otimes D$ by $\langle1\rangle2$. Multiplying its entry equalities by
+$\delta$ gives the stated conditions.
+
+\step{1}{7} In the presence of $Jg=\delta If$ with $\delta>0$,
+$f\in F\otimes D$ if and only if $f\in F_0\otimes D$.
+\pf In the basis of $\langle1\rangle4$ the equality of entries gives
+$j g_t=\delta i f_t$ by $\langle1\rangle1$, hence
+$i f_t=j(g_t/\delta)$ and $f_t\in F_0$ for each $t$. Membership
+in $F\otimes D$ gives zero coefficients outside $B$. Therefore
+$\langle1\rangle4$ with $A=F_0$ gives membership in $F_0\otimes D$.
+The reverse implication follows since the generators with first factor
+in $F_0$ also have first factor in $F$.
+
+\step{1}{8} The inequality of gap holds under its stated hypotheses.
+\pf Apply \mref{clock-gap.complement} to $I,J$ and $X_k=F\otimes Y_k$.
+The spaces are finite-dimensional by $\langle1\rangle1$, and $I,J$ are
+isometries by \dref{tensor-product-space}. Use $0<\delta\le1$,
+$n\ge1$, $m\ge0$, the nesting in \mref{clock-gap-spin.branch},
+and the given entries in the indicated spaces. The given $\sigma>0$
+and \mref{clock-gap-spin.comparison} supply the comparison hypothesis
+with that same $\sigma$. The intersection of the $X_k$ is $F\otimes D$
+by \mref{clock-gap-spin.branch}, so \mref{clock-gap-spin.compatible}
+is the projection compatibility hypothesis for that intersection.
+The orthogonality hypothesis is exactly orthogonality to all zeros for
+this form with the direct sum inner product. The output gives the
+displayed constant and squared norm. For $n=1$ the main internal edge
+sum is empty, and for $m=0$ the branch terms are absent, as allowed by
+\dref{clock-form}.
+
+\qedstep{1}
+\pf The outputs comparison, compatible and branch are $\langle1\rangle3$,
+$\langle1\rangle5$ and $\langle1\rangle2$. The kernel equivalence follows
+from $\langle1\rangle6$ and $\langle1\rangle7$, and gap is
+$\langle1\rangle8$. The basis arguments allow zero spaces throughout.
+\end{proof}

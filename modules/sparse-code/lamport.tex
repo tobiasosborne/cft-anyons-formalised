@@ -1,0 +1,75 @@
+\modulehead{sparse-code}{The sparse code, its prefix spaces and its shift}
+\begin{statement}
+Let $n,R\in\NN$, $n\ge1$, $N=nR$, and let $V$ be a finite set with $d$ elements.
+Let $D_k$ be the sparse prefix spaces of \dref{sparse-prefix-space} and let $D=D_N$.
+
+\textbf{spaces.} For all $k,l\in\NN$ with $k\le l$, $D_l\subseteq D_k$.
+If $R\ge2$ and $d\ge1$, $D_1$ is the whole ambient space. If $N\ge2$,
+$\bigcap_{k=2}^N D_k=D_N$. Also $\dimn{D}=Rd^n$.
+
+\textbf{embedding.} There are isometries $E_s$ from the space of complex
+functions on words $x\colon\upto{n}\to V$ to $D$, for $0\le s<R$,
+with $E_s\sv{x}=\sv{e(s,x)}$, and a unitary $T$ of $D$ which is the restriction
+of the word shift $S_N$ of \dref{word-shift}. The ranges of the $E_s$ are pairwise
+orthogonal and their sum is $D$. For $s+1<R$, $TE_s=E_{s+1}$, and for
+$s+1=R$, $TE_s=E_0 S_n$, where $S_n$ is the word shift on the input space.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For each $k\in\NN$, let $A_k$ be the set of ambient words whose
+first $\min(k,N)$ letters agree with those of some sparse word. The vectors
+$\sv{w}$ for $w\in A_k$ form an orthonormal basis of $D_k$.
+\pf By \dref{sparse-prefix-space}, the agreement test is over positions $t<k$
+in $\upto{N}$. An ambient vector is the unique sum of its word coordinates
+times the standard basis vectors. It is in the indicated span exactly when
+its coordinates outside $A_k$ vanish. The basis claim follows, including
+the empty span.
+
+\step{1}{2} For all $k\le l$, $D_l\subseteq D_k$. If $R\ge2$ and $d\ge1$,
+$D_1$ is the whole ambient space. If $N\ge2$, $\bigcap_{k=2}^N D_k=D_N$.
+\pf For $w\in A_l$, restrict its prefix successively from length
+$\min(l,N)$ to length $\min(k,N)$ using \mref{sparse-prefixes.prefix_restrict}
+at lengths at most $N$. With equal lengths the witness is unchanged.
+Thus $A_l\subseteq A_k$ and $\langle1\rangle1$ gives the inclusion of spans.
+For $R\ge2$ and $d\ge1$, $N\ge2$ and every possible first letter, including
+the blank, is a length-one prefix by the same input. Hence every ambient
+word is in $A_1$. For the intersection, $D_N$ is contained in each member
+by the inclusion and is one of the members.
+
+\step{1}{3} $\dimn{D}=Rd^n$.
+\pf The set $A_N$ consists of the full sparse words by
+\mref{sparse-prefixes.prefix_restrict} when $R\ge1$. There are $Rd^n$
+by \mref{sparse-prefixes.card_words}, using $n\ge1$ and $R\ge1$.
+Apply $\langle1\rangle1$. If $R=0$, there is no offset in $\upto{R}$,
+so $A_N$ is empty even though $N=0$. Its span is zero and $Rd^n=0$.
+
+\step{1}{4} For each $s\in\upto{R}$, there is an isometry $E_s$ with
+$E_s\sv{x}=\sv{e(s,x)}$. The ranges are pairwise orthogonal and sum to $D$.
+\pf For such an $s$, $R\ge1$. The indicated images lie in $D$ by
+$\langle1\rangle1$ and are distinct standard basis vectors by
+\mref{sparse-prefixes.card_words}. Define the map by linear extension on
+the input word basis. Inner products are sums of the corresponding products
+of coefficients in the two bases, so the extension is isometric by
+\dref{isometry}. Distinct offsets label disjoint subsets of the ambient basis
+by the same injectivity input. Their spans are therefore orthogonal.
+Every basis vector of $D$ occurs in one of these ranges, so the sum is $D$.
+If $R=0$ the sum is empty and $D=0$ by $\langle1\rangle3$.
+If $d=0$ there are no input words since $n\ge1$, and the extension has zero domain.
+
+\step{1}{5} The restriction $T=S_N|_D$ is unitary and has the claimed action
+on the $E_s$.
+\pf By \dref{word-shift}, $S_N$ sends a basis vector to the basis vector
+at the cyclic right shift of the word. For each sparse word, the shifted
+word is again sparse by \mref{sparse-prefixes.shift}. This maps $A_N$ into
+itself and is injective, so by finiteness it maps $A_N$ onto itself.
+Consequently the restriction permutes the basis of $D$ and is unitary by
+\dref{unitary}, including when $D=0$. The same shift input gives
+$T E_s\sv{x}=E_{s+1}\sv{x}$ for $s+1<R$ and
+$T E_s\sv{x}=E_0 S_n\sv{x}$ for $s+1=R$. Extend both identities to
+all input vectors by linearity. When $R=1$ only the wrap case occurs.
+When $n=1$ the input word shift fixes every word.
+
+\qedstep{1}
+\pf The output spaces follows from $\langle1\rangle2$ and $\langle1\rangle3$.
+The output embedding follows from $\langle1\rangle4$ and $\langle1\rangle5$.
+\end{proof}
