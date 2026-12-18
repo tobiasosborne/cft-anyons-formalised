@@ -54,12 +54,6 @@ private theorem basic_facts :
 private theorem alpha_facts {α : ℝ} (hα : α = 1 / 2 ∨ α = 1) : 0 < α ∧ α ≤ 1 := by
   rcases hα with rfl | rfl <;> norm_num
 
-/-- Translating a label in `ℤ + α` by an integer stays in `ℤ + α`. -/
-private theorem grid_add_int {α x : ℝ} (hx : ∃ k : ℤ, x = k + α) (m : ℤ) :
-    ∃ k : ℤ, x + m = k + α := by
-  obtain ⟨k, rfl⟩ := hx
-  exact ⟨k + m, by push_cast; ring⟩
-
 /-- The phase at the Ramond twist equals the phase at the Neveu–Schwarz twist.
 `module: ratio-bank-phase.one_phase` -/
 theorem seaPhase_one_eq_half :
@@ -448,14 +442,13 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
     intro j hjA
     simp only [hcslotdef, dite_eq_left hjA]
   have hℓcslot : ∀ {j : ℝ} (hjA : j ∈ A),
-      A.orderEmbOfFin rfl ((A.orderIsoOfFin rfl).symm ⟨j, hjA⟩) = j := by
-    intro j hjA
-    rw [← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+      A.orderEmbOfFin rfl ((A.orderIsoOfFin rfl).symm ⟨j, hjA⟩) = j :=
+    fun hjA ↦ Finset.orderEmbOfFin_orderIsoOfFin_symm_apply rfl hjA
   have hqk : ∀ {y : ℝ} (hy : y ∈ W),
       q ((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩) = y := by
     intro y hy
-    have h1 : W.orderEmbOfFin hWcard ((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩) = y := by
-      rw [← Finset.coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+    have h1 : W.orderEmbOfFin hWcard ((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩) = y :=
+      Finset.orderEmbOfFin_orderIsoOfFin_symm_apply hWcard hy
     have h2 : W.orderEmbOfFin hWcard ((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩) =
         α - (d.shift : ℝ) + (((W.orderIsoOfFin hWcard).symm ⟨y, hy⟩ : Fin (2 * d.shift)) : ℕ) :=
       Finset.orderEmbOfFin_image_gridLabel hWcard _
@@ -490,27 +483,21 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       omega⟩
     · intro hcon
       apply hjne
-      have hsymm : (A.orderIsoOfFin rfl).symm ⟨j, (hJmem.mp hj).1⟩ =
-          (A.orderIsoOfFin rfl).symm ⟨j', (hJmem.mp hj').1⟩ := by
-        refine Fin.ext ?_
-        have h1 := congrArg Fin.val hcon
-        rw [hcslot_eq, hcslot_eq, Fin.val_castAdd, Fin.val_castAdd] at h1
-        exact h1
-      have h2 := congrArg (A.orderIsoOfFin rfl) hsymm
-      simp only [OrderIso.apply_symm_apply] at h2
-      exact congrArg Subtype.val h2
+      have hcon' : Fin.castAdd (2 * d.shift)
+            ((A.orderIsoOfFin rfl).symm ⟨j, (hJmem.mp hj).1⟩) =
+          Fin.castAdd (2 * d.shift)
+            ((A.orderIsoOfFin rfl).symm ⟨j', (hJmem.mp hj').1⟩) := by
+        rw [← hcslot_eq, ← hcslot_eq]
+        exact hcon
+      exact Finset.castAdd_orderIsoOfFin_symm_injective rfl _ _ hcon'
     · intro hcon
       apply hjne
-      have hsymm : (W.orderIsoOfFin hWcard).symm ⟨x j, hxmem j hj⟩ =
-          (W.orderIsoOfFin hWcard).symm ⟨x j', hxmem j' hj'⟩ := by
-        refine Fin.ext ?_
-        have h1 := congrArg Fin.val hcon
-        rw [hdslot_eq hj, hdslot_eq hj', Fin.val_natAdd, Fin.val_natAdd] at h1
-        omega
-      have hx : x j = x j' := by
-        have h2 := congrArg (W.orderIsoOfFin hWcard) hsymm
-        simp only [OrderIso.apply_symm_apply] at h2
-        exact congrArg Subtype.val h2
+      have hcon' : Fin.natAdd A.card ((W.orderIsoOfFin hWcard).symm ⟨x j, hxmem j hj⟩) =
+          Fin.natAdd A.card ((W.orderIsoOfFin hWcard).symm ⟨x j', hxmem j' hj'⟩) := by
+        rw [← hdslot_eq hj, ← hdslot_eq hj']
+        exact hcon
+      have hx : x j = x j' :=
+        Finset.natAdd_orderIsoOfFin_symm_apply_eq hWcard _ _ hcon'
       rw [hx_apply, hx_apply] at hx
       exact sign_shift_injOn (by linarith) (hJmem.mp hj).2 (hJmem.mp hj').2 hx
   have hhne : ∀ j ∈ Jset, cslot j ≠ dslot j := by

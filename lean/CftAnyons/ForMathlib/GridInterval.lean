@@ -186,4 +186,46 @@ theorem sum_eq_card_filter_pos (s : Finset ℝ) (hsym : ∀ x ∈ s, -x ∈ s) (
     rw [ite_eq_right h0]
     linarith
 
+/-- The increasing enumeration of a finset inverts its canonical order isomorphism from
+`Fin k`. -/
+theorem orderEmbOfFin_orderIsoOfFin_symm_apply {β : Type*} [LinearOrder β] {s : Finset β}
+    {k : ℕ} (h : s.card = k) {j : β} (hj : j ∈ s) :
+    s.orderEmbOfFin h ((s.orderIsoOfFin h).symm ⟨j, hj⟩) = j := by
+  rw [← coe_orderIsoOfFin_apply, OrderIso.apply_symm_apply]
+
+/-- Distinct elements of a finset have distinct cast-add slots of their enumeration
+indices. -/
+theorem castAdd_orderIsoOfFin_symm_injective {β : Type*} [LinearOrder β] {s : Finset β}
+    {k q : ℕ} (h : s.card = k) {j j' : β} (hj : j ∈ s) (hj' : j' ∈ s)
+    (hcon : Fin.castAdd q ((s.orderIsoOfFin h).symm ⟨j, hj⟩) =
+      Fin.castAdd q ((s.orderIsoOfFin h).symm ⟨j', hj'⟩)) : j = j' := by
+  have hsymm : (s.orderIsoOfFin h).symm ⟨j, hj⟩ = (s.orderIsoOfFin h).symm ⟨j', hj'⟩ := by
+    refine Fin.ext ?_
+    have h1 := congrArg Fin.val hcon
+    rwa [Fin.val_castAdd, Fin.val_castAdd] at h1
+  have h2 := congrArg (s.orderIsoOfFin h) hsymm
+  simp only [OrderIso.apply_symm_apply] at h2
+  exact congrArg Subtype.val h2
+
+/-- Distinct elements of a finset have distinct nat-add slots of their enumeration
+indices. -/
+theorem natAdd_orderIsoOfFin_symm_apply_eq {β : Type*} [LinearOrder β] {s : Finset β}
+    {k p : ℕ} (h : s.card = k) {y y' : β} (hy : y ∈ s) (hy' : y' ∈ s)
+    (hcon : Fin.natAdd p ((s.orderIsoOfFin h).symm ⟨y, hy⟩) =
+      Fin.natAdd p ((s.orderIsoOfFin h).symm ⟨y', hy'⟩)) : y = y' := by
+  have hsymm : (s.orderIsoOfFin h).symm ⟨y, hy⟩ = (s.orderIsoOfFin h).symm ⟨y', hy'⟩ := by
+    refine Fin.ext ?_
+    have h1 := congrArg Fin.val hcon
+    rw [Fin.val_natAdd, Fin.val_natAdd] at h1
+    omega
+  have h2 := congrArg (s.orderIsoOfFin h) hsymm
+  simp only [OrderIso.apply_symm_apply] at h2
+  exact congrArg Subtype.val h2
+
 end Finset
+
+/-- Translating a label in `ℤ + α` by an integer stays in `ℤ + α`. -/
+theorem grid_add_int {α x : ℝ} (hx : ∃ k : ℤ, x = k + α) (m : ℤ) :
+    ∃ k : ℤ, x + m = k + α := by
+  obtain ⟨k, rfl⟩ := hx
+  exact ⟨k + m, by push_cast; ring⟩
