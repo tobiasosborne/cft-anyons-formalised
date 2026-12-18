@@ -68,6 +68,37 @@ structure LocalModeSystem (l : Filter ι) (H : ι → Type*) [∀ i, NormedAddCo
 
 attribute [instance] LocalModeSystem.neZero_N
 
+-- Use constant one-dimensional stages and the full domain. Every density and mode vanishes.
+noncomputable example : LocalModeSystem atTop (fun _ : ℕ ↦ ℂ) ℂ where
+  S := {
+    Λ := fun _ ↦ ContinuousLinearMap.id ℂ ℂ
+    norm_le_one := fun _ ↦ ContinuousLinearMap.norm_id_le
+    tendsto_norm := fun _ ↦ tendsto_const_nhds
+    J := fun _ ↦ LinearIsometry.id
+    inner_Λ_left := fun _ _ _ ↦ rfl }
+  lifts := {
+    dom := ⊤
+    dense_dom := by simp
+    lift := fun _ ↦ Submodule.subtype ⊤
+    tendsto_norm_sub := fun _ ↦ by simp }
+  N i := i + 1
+  neZero_N i := ⟨Nat.succ_ne_zero i⟩
+  tendsto_N := tendsto_atTop_mono (fun i ↦ Nat.le_succ i) tendsto_id
+  R := 0
+  C := 1
+  C_pos := zero_lt_one
+  density := fun _ _ _ ↦ 0
+  isSelfAdjoint_density := by simp
+  norm_density_le := by
+    intro i _ _
+    rw [norm_zero, one_mul]
+    positivity
+  eventually_two_mul_lt := Eventually.of_forall fun i ↦ by simp
+  eventually_commRange := Eventually.of_forall fun _ _ _ ↦ by simp [CommRange, Ring.lie_def]
+  a := fun _ _ ↦ 0
+  L := fun _ _ ↦ 0
+  tendsto_mode := fun _ _ _ ↦ by simp [latticeMode]
+
 namespace LocalModeSystem
 
 variable {l : Filter ι} {H : ι → Type*} [∀ i, NormedAddCommGroup (H i)]
