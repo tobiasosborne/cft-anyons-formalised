@@ -101,6 +101,7 @@ import CftAnyons.Results.Carrier.BottomEnergies
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockGapSpin
 import CftAnyons.Results.Carrier.ClockWords
+import CftAnyons.Results.Carrier.CoherentIdle
 import CftAnyons.Results.Carrier.CoherentMarkGap
 import CftAnyons.Results.Carrier.EffectiveHeat
 import CftAnyons.Results.Carrier.ExpPerturbation
