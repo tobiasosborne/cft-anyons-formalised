@@ -85,9 +85,7 @@ theorem card_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset ℝ)
   intro A A'
   obtain ⟨ha, hb, hD, habD, -, -, -, hab⟩ := d.basic_facts
   have hab2 : 2 * d.b = 2 * d.a + 2 * d.shift := by
-    have hs : d.shift = d.b - d.a := rfl
-    have hlt := d.a_lt_b
-    omega
+    have hs : d.shift = d.b - d.a := rfl; have hlt := d.a_lt_b; omega
   exact card_routed_excited (alpha_facts hα) ha hb hD habD hab hab2 (fun j ↦ rfl) hR hP
 
 -- heartbeats: one long computation with the label sets and matched families kept in scope.
@@ -127,16 +125,15 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   intro A A' c
   obtain ⟨ha, hb, hD, habD, hw0, hwa, hwD, hab⟩ := d.basic_facts
   have hα01 := alpha_facts hα
-  have hshift1 := d.one_le_shift
-  have : NeZero (2 * d.shift) := ⟨by omega⟩
+  have : NeZero (2 * d.shift) := ⟨by have h1 := d.one_le_shift; omega⟩
   set FA : Finset ℝ := Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ) with hFAdef
   set FB : Finset ℝ := Finset.univ.image fun k : Fin (2 * d.b) ↦ α - (d.b : ℝ) + (k : ℕ) with hFBdef
-  set W : Finset ℝ := Finset.univ.image fun k : Fin (2 * d.shift) ↦
-    α - (d.shift : ℝ) + (k : ℕ) with hWdef
+  set W : Finset ℝ := Finset.univ.image fun k : Fin (2 * d.shift) ↦ α - (d.shift : ℝ) + (k : ℕ)
+    with hWdef
   set r : ℝ → ℝ := fun j ↦ if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ) with hrdef
   set f : ℝ → ℝ := fun j ↦ if j < d.width then j - (d.shift : ℝ) else j + (d.shift : ℝ) with hfdef
-  set qhat : ℝ → ℝ := fun x ↦ if x < -(d.shift : ℝ) + d.width then
-    x + 2 * (d.shift : ℝ) else x with hqhatdef
+  set qhat : ℝ → ℝ := fun x ↦ if x < -(d.shift : ℝ) + d.width then x + 2 * (d.shift : ℝ) else x
+    with hqhatdef
   set q : Fin (2 * d.shift) → ℝ := fun k ↦ α - (d.shift : ℝ) + (k : ℕ) with hqdef
   set Jset : Finset ℝ := A.filter (fun j ↦ |j| < d.width) with hJdef
   set μ : Fin (A.card + 2 * d.shift) → ℝ :=
@@ -154,7 +151,6 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hcardA' : A'.card = A.card + 2 * d.shift := d.card_excited α hα R P hR hP hbound
   set Y : Fin (A.card + 2 * d.shift) → EuclideanSpace ℂ (Fin (4 * d.b)) :=
     fun i ↦ planeWaveVec (4 * d.b) (A'.orderEmbOfFin (d.card_excited α hα R P hR hP hbound) i)
-    with hYdef
   set Z : Fin (A.card + 2 * d.shift) → EuclideanSpace ℂ (Fin (4 * d.b)) :=
     d.map α ∘ Fin.append (fun i ↦ d.coarse (planeWaveVec (4 * d.a) (A.orderEmbOfFin rfl i)))
       (fun k ↦ d.detail 0 (planeWaveVec (2 * d.shift) (q k))) with hZdef
@@ -164,18 +160,16 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
     Matrix.of fun y k ↦ planeWave (2 * d.shift) (α - (d.shift : ℝ) + (k : ℕ)) ((y : ℕ) : ℤ)
     with hBdef
   set V : Matrix (Fin (2 * d.shift)) (Fin (2 * d.shift)) ℂ :=
-    Matrix.of fun y k : Fin (2 * d.shift) ↦ planeWave (2 * d.shift) (k : ℕ) ((y : ℕ) : ℤ)
-    with hVdef
+    Matrix.of fun y k : Fin (2 * d.shift) ↦ planeWave (2 * d.shift) (k : ℕ) ((y : ℕ) : ℤ) with hVdef
   have hc : c = (starRingEnd ℂ) (Matrix.det V) *
       Complex.exp (↑(-(Real.pi * (α - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1))) * Complex.I) *
       Complex.exp (↑(Real.pi * (-1) ^ (d.shift + 1) * (if α = 1 then (1 : ℝ) else 0) / 2) *
         Complex.I) := rfl
-  have hr_apply : ∀ j, r j = if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ) :=
-    fun j ↦ rfl
+  have hr_apply : ∀ j, r j = if 0 < j then j + (d.shift : ℝ) else j - (d.shift : ℝ) := fun j ↦ rfl
   have hf_apply : ∀ j, f j = if j < d.width then j - (d.shift : ℝ) else j + (d.shift : ℝ) :=
     fun j ↦ rfl
-  have hqhat_apply : ∀ x, qhat x =
-      if x < -(d.shift : ℝ) + d.width then x + 2 * (d.shift : ℝ) else x := fun x ↦ rfl
+  have hqhat_apply : ∀ x, qhat x = if x < -(d.shift : ℝ) + d.width then x + 2 * (d.shift : ℝ)
+      else x := fun x ↦ rfl
   have hf_mono : StrictMono f := strictMono_of_threshold_shift hf_apply (by linarith)
   have habs : ∀ j ∈ R ∪ P, d.width ≤ j ∨ j ≤ -d.width :=
     fun j hj ↦ le_or_le_neg_of_le_abs (hbound j hj).1
@@ -198,17 +192,11 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
             (fun y : Fin (2 * d.shift) ↦ d.detail 0 (EuclideanSpace.single y 1)))) =
       star (Matrix.det B) • exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Z := by
     obtain ⟨e, he⟩ := (Modes.orthonormal_planeWave (2 * d.shift) (α - (d.shift : ℝ))).1
-    have hι : exteriorPower.ιMulti ℂ (A.card + 2 * d.shift)
-          (Fin.append (fun i ↦ d.coarse (planeWaveVec (4 * d.a) (A.orderEmbOfFin rfl i)))
-            (fun y : Fin (2 * d.shift) ↦ d.detail 0 (EuclideanSpace.single y 1))) =
-        (Matrix.det Bᴴ) • exteriorPower.ιMulti ℂ (A.card + 2 * d.shift)
-          (Fin.append (fun i ↦ d.coarse (planeWaveVec (4 * d.a) (A.orderEmbOfFin rfl i)))
-            (fun k ↦ d.detail 0 (planeWaveVec (2 * d.shift) (q k)))) := by
-      have hι := e.ιMulti_append_single (d.detail 0).toLinearMap
-        (fun i ↦ d.coarse (planeWaveVec (4 * d.a) (A.orderEmbOfFin rfl i)))
-      simp only [he, planeWaveVec_apply] at hι
-      exact hι
-    rw [hι, map_smul, exteriorPower.map_apply_ιMulti, Matrix.det_conjTranspose]
+    have hι := e.map_ιMulti_append_single (d.detail 0).toLinearMap
+      (fun i ↦ d.coarse (planeWaveVec (4 * d.a) (A.orderEmbOfFin rfl i))) (d.map α)
+    rw [Matrix.det_conjTranspose] at hι
+    simp only [he, planeWaveVec_apply] at hι
+    exact hι
   have hBdet : star (Matrix.det B) = (starRingEnd ℂ) (Matrix.det V) *
       Complex.exp (↑(-(Real.pi * (α - (d.shift : ℝ)) * (2 * (d.shift : ℝ) - 1))) *
         Complex.I) := by
@@ -243,11 +231,9 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       (hqhat_range (hq_bounds k).1 (hq_bounds k).2).2
   have hμinj : Function.Injective μ := by
     rw [hμdef]
-    refine Fin.injective_append (hf_mono.injective.comp (A.orderEmbOfFin rfl).injective) ?_
-      hcross
-    intro a b hab
-    exact hq_inj (threshold_rotate_inj hqhat_apply (hq_bounds a).1 (hq_bounds a).2
-      (hq_bounds b).1 (hq_bounds b).2 hab)
+    exact Fin.injective_append (hf_mono.injective.comp (A.orderEmbOfFin rfl).injective)
+      (fun {a b} hab ↦ hq_inj (threshold_rotate_inj hqhat_apply (hq_bounds a).1 (hq_bounds a).2
+        (hq_bounds b).1 (hq_bounds b).2 hab)) hcross
   set x : ℝ → ℝ := fun j ↦ if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) with hxdef
   have hx_apply : ∀ j, x j = if 0 < j then j - (d.shift : ℝ) else j + (d.shift : ℝ) :=
     fun j ↦ rfl
@@ -321,38 +307,19 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       (D₀ := d.detail 0) (L := d.map α) (θ := d.angle)
       (T := fun j ↦ d.map α (d.coarse (planeWaveVec (4 * d.a) j)))
       (T₃ := fun j ↦ d.map α (d.detail 0 (planeWaveVec (2 * d.shift) j)))
-      (φ := fun j ↦ Complex.exp (↑(d.detailPhase j) * Complex.I)) hshift1 hWcard hJmem
+      (φ := fun j ↦ Complex.exp (↑(d.detailPhase j) * Complex.I)) d.one_le_shift hWcard hJmem
       hf_apply hqhat_apply hx_apply (by linarith) hqhat_x hWbounds hqk hq_inj
       (fun k ↦ Finset.mem_image_of_mem q (Finset.mem_univ k)) hxmem hμc hμd
       (fun j ↦ rfl) (fun j ↦ rfl) hŶeq habsA hroute hsub hdet hblocks hwavex
   obtain ⟨σ, hσemb, hσlt⟩ := Equiv.Perm.exists_perm_orderEmbOfFin_eq hcardA' μ hμmem hμinj
   have hŶ : Ŷ = Y ∘ σ :=
     funext fun i ↦ congrArg (planeWaveVec (4 * d.b)) (hσemb i).symm
-  have hq_mono : StrictMono q := Finset.strictMono_gridLabel
-  have hcrosscard : ((Finset.univ ×ˢ Finset.univ).filter
-        fun ij : Fin A.card × Fin (2 * d.shift) ↦
-          qhat (q ij.2) < f (A.orderEmbOfFin rfl ij.1)).card =
-      (Finset.univ.filter (fun i ↦ d.width ≤ A.orderEmbOfFin rfl i)).card * (2 * d.shift) :=
-    card_filter_cross_threshold hf_apply
-      fun k ↦ hqhat_range (hq_bounds k).1 (hq_bounds k).2
-  have hddcard : ((Finset.univ.sigma fun b : Fin (2 * d.shift) ↦ Finset.Iio b).filter
-        fun ab ↦ qhat (q ab.1) < qhat (q ab.2)).card =
-      (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card *
-        (2 * d.shift - (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card) :=
-    card_inversions_threshold_rotate hqhat_apply hq_mono hq_bounds
   have hUm : (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card =
       (Jset.filter (fun j ↦ 0 < j)).card :=
     card_filter_gridLabel_sub_lt hα01 hw0 (by linarith) (by linarith)
       (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) (fun j hj ↦ (hP j hj).1)
-  have hcard : ((Finset.univ.sigma fun b : Fin (A.card + 2 * d.shift) ↦ Finset.Iio b).filter
-        fun ab ↦ μ ab.1 < μ ab.2).card =
-      (Finset.univ.filter (fun i ↦ d.width ≤ A.orderEmbOfFin rfl i)).card * (2 * d.shift) +
-        (Jset.filter (fun j ↦ 0 < j)).card *
-          (2 * d.shift - (Jset.filter (fun j ↦ 0 < j)).card) := by
-    have hmono1 : StrictMono (fun i ↦ f (A.orderEmbOfFin rfl i)) :=
-      fun a b hab ↦ hf_mono ((A.orderEmbOfFin rfl).strictMono hab)
-    rw [hμdef, Equiv.Perm.card_inversions_append,
-      Equiv.Perm.card_inversions_eq_zero_of_strictMono hmono1, hcrosscard, hddcard, hUm, zero_add]
+  have hmono1 : StrictMono (fun i ↦ f (A.orderEmbOfFin rfl i)) :=
+    fun a b hab ↦ hf_mono ((A.orderEmbOfFin rfl).strictMono hab)
   have hsign : exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Ŷ =
       ((-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card) •
         exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Y := by
@@ -360,27 +327,26 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       rw [← hUm]
       simpa using Finset.card_filter_le Finset.univ
         (fun k : Fin (2 * d.shift) ↦ q k < -(d.shift : ℝ) + d.width)
-    have hsignval : σ.sign = (-1 : ℤˣ) ^ (Jset.filter (fun j ↦ 0 < j)).card := by
-      rw [Equiv.Perm.sign_eq_neg_one_pow_inversions μ σ hσlt, hcard]
-      exact Int.neg_one_pow_add_mul_mul_sub_units _ _ _ hmle
+    have hsignval : σ.sign = (-1 : ℤˣ) ^ (Jset.filter (fun j ↦ 0 < j)).card :=
+      Equiv.Perm.sign_append_of_strictMono (m := (Jset.filter (fun j ↦ 0 < j)).card) hσlt hmono1
+        (card_filter_cross_threshold hf_apply fun k ↦ hqhat_range (hq_bounds k).1 (hq_bounds k).2)
+        (by
+          rw [← hUm]
+          exact card_inversions_threshold_rotate hqhat_apply Finset.strictMono_gridLabel
+            hq_bounds) hmle
     rw [hŶ]
     exact exteriorPower.ιMulti_comp_perm_eq_neg_one_pow_smul Y σ hsignval
   have hprod : (∏ j ∈ Jset, Complex.exp (↑(d.detailPhase j) * Complex.I)) *
         (-1 : ℂ) ^ (Jset.filter (fun j ↦ 0 < j)).card =
       Complex.exp (↑(Real.pi * (-1) ^ (d.shift + 1) * (if α = 1 then (1 : ℝ) else 0) / 2) *
         Complex.I) := by
-    have hJsymm : ∀ j ∈ Jset, -j ∈ Jset := by
-      intro j hj
-      obtain ⟨hjA, hjabs⟩ := hJmem.mp hj
-      refine hJmem.mpr ⟨?_, by rwa [abs_neg]⟩
-      rw [hA]
-      exact neg_mem_excited hα01 (by linarith)
+    have hJsymm : ∀ j ∈ Jset, -j ∈ Jset :=
+      neg_mem_filter_abs_lt_excited hα01 (by linarith)
         (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1)
-        (exists_int_add_neg hα (hAgrid j hjA)) hjabs
+        (fun j hjA ↦ exists_int_add_neg hα (hAgrid j hjA))
     have h0mem : ((0 : ℝ) ∈ Jset) ↔ α = 1 :=
-      ⟨fun h0 ↦ eq_one_of_exists_int_add_zero hα (hAgrid 0 (hJmem.mp h0).1),
-        fun hα1 ↦ hJmem.mpr ⟨hA ▸ zero_mem_excited hα01 ha hw0
-          (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) hα1, by simpa using hw0⟩⟩
+      zero_mem_filter_abs_lt_excited_iff hα ha hw0
+        (fun j hj ↦ (hbound j (Finset.mem_union_left _ hj)).1) hAgrid
     have hsum2 : ∑ j ∈ Jset, d.G (j / d.width) =
         ((Jset.filter (fun j ↦ 0 < j)).card : ℝ) + (if α = 1 then (1 : ℝ) else 0) / 2 :=
       sum_transition_filter_eq hJsymm (fun y ↦ by
@@ -423,15 +389,11 @@ theorem extMap_sea (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) :
       Finset.univ.image fun k : Fin (2 * d.b) ↦ α - (d.b : ℝ) + (k : ℕ) := by simp
   have hScard : (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \
         ∅) ∪ ∅).card = 2 * d.a := by
-    rw [hSeq]
-    exact Finset.card_image_gridLabel
+    rw [hSeq]; exact Finset.card_image_gridLabel
   have hdeg : (4 * d.b) / 2 =
       (((Finset.univ.image fun k : Fin (2 * d.a) ↦ α - (d.a : ℝ) + (k : ℕ)) \ ∅) ∪ ∅).card +
         2 * d.shift := by
-    rw [hScard]
-    have hlt := d.a_lt_b
-    have hs : d.shift = d.b - d.a := rfl
-    omega
+    have hs : d.shift = d.b - d.a := rfl; have hlt := d.a_lt_b; omega
   have hdeg' : (4 * d.b) / 2 = 2 * d.a + 2 * d.shift := hScard ▸ hdeg
   have h := d.extMap_excited α hα ∅ ∅ (by simp) (by simp) (by simp)
   simp only [Finset.orderEmbOfFin_of_eq_image_gridLabel hSeq,
