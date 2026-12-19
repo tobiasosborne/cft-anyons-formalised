@@ -29,40 +29,40 @@ uses = ["loewner-order", "projection", "energy-band-symbol"]
 id = "time-translate"
 term = "time translate of an operator"
 statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$, $B\in\BH{H}$ and $t\in\RR$. Then $\ttr{X}{t}{B}=\Ug{X}{t}B\,\Ug{X}{-t}$.'''
-lean = "CftAnyons.timeTranslate (X : H →L[ℂ] H) (t : ℝ) (B : H →L[ℂ] H) : H →L[ℂ] H := stripUnitary X t ∘L B ∘L stripUnitary X (-t)"
-lean_status = "todo"
+lean = "CftAnyons.timeTranslate"
+lean_status = "project"
 uses = ["strip-unitary", "time-translate-symbol"]
 
 [[definition]]
 id = "thermal-defect"
 term = "thermal defect of a probe"
 statement = '''Let $K$ be a finite-dimensional complex inner product space, $X\in\BH{K}$ injective with $0\le X\le\one$, $B\in\BH{K}$ and $\delta>0$. With $B_t=\ttr{X}{t}{B}$, $\thd{X}{\delta}{B}=\frac1{2\delta}\int_{-\delta}^{\delta}\Tr\big(X\adj{(B_t-B)}(B_t-B)\big)\,dt$, a nonnegative real number.'''
-lean = "CftAnyons.thermalDefect (X : K →L[ℂ] K) (δ : ℝ) (B : K →L[ℂ] K) : ℝ := (2 * δ)⁻¹ * ∫ t in (-δ)..δ, (LinearMap.trace ℂ K (X ∘L (timeTranslate X t B - B)† ∘L (timeTranslate X t B - B))).re"
-lean_status = "todo"
+lean = "CftAnyons.thermalDefect"
+lean_status = "project"
 uses = ["time-translate", "trace", "thermal-defect-symbol"]
 
 [[definition]]
 id = "probe-family"
 term = "bounded family of probes"
 statement = '''For a heat limit (\dref{heat-limit}), a bounded family of probes is a choice of $B_i\in\BH{K_i}$ for every $i$ with $\sup_i\norm{B_i}<\infty$. It has weak physical limit $b\in\BH{\Hlim}$ if $\ip{J\eta}{j_iB_i\adj{j_i}J\xi}\to\ip{\eta}{b\xi}$ along $l$ for all $\xi,\eta\in\Hlim$.'''
-lean = "B : ∀ i, K i →L[ℂ] K i with ∃ M, ∀ i, ‖B i‖ ≤ M; CftAnyons.HeatLimit.HasWeakLimit (P : HeatLimit l K G 𝓗) B b"
-lean_status = "todo"
+lean = "CftAnyons.HeatLimit.HasWeakLimit"
+lean_status = "project"
 uses = ["heat-limit", "bounded-operators"]
 
 [[definition]]
 id = "thermal-continuity"
 term = "thermally continuous family of probes"
 statement = '''A bounded family of probes $(B_i)$ on a heat limit is thermally continuous if for every $\varepsilon>0$ there is $\delta_0>0$ such that for every $\delta\in(0,\delta_0)$, eventually along $l$, $\thd{X_i}{\delta}{B_i}+\thd{X_i}{\delta}{\adj{B_i}}\le\varepsilon$. This is the test (2) of L60.'''
-lean = "CftAnyons.HeatLimit.ThermallyContinuous (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) : Prop"
-lean_status = "todo"
+lean = "CftAnyons.HeatLimit.ThermallyContinuous"
+lean_status = "project"
 uses = ["probe-family", "thermal-defect"]
 
 [[definition]]
 id = "no-energy-escape"
 term = "family of probes without escape to high energy"
 statement = '''A bounded family of probes $(B_i)$ on a heat limit does not escape to high energy if for every $r\in(0,1]$ and $\varepsilon>0$ there is $q_0\in(0,1]$ such that for every $q\in(0,q_0]$, eventually along $l$, $\norm{(\one-\band{X_i}{q})C_i\band{X_i}{r}}\le\varepsilon$ for $C_i=B_i$ and for $C_i=\adj{B_i}$. This is (4) of L60 with $r=\ee^{-\beta R}$ and $q=\ee^{-\beta M}$.'''
-lean = "CftAnyons.HeatLimit.NoEscape (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) : Prop"
-lean_status = "todo"
+lean = "CftAnyons.HeatLimit.NoEscape"
+lean_status = "project"
 uses = ["probe-family", "energy-band"]
 
 [[definition]]
@@ -70,8 +70,8 @@ id = "full-output-convergence"
 term = "full output convergence"
 statement = '''Let a heat limit and a set $\Theta$ of parameters be given, $B_i(\theta)\in\BH{K_i}$ and $b(\theta)\in\BH{\Hlim}$ for $\theta\in\Theta$. The family $B_i$ converges to $b$ in full output, uniformly on $\Theta$, if there is $M$ with $\norm{B_i(\theta)},\norm{b(\theta)}\le M$ for all $i,\theta$, and for every $\xi\in\Hlim$ the sets $\{b(\theta)\xi\}$ and $\{\adj{b(\theta)}\xi\}$ are totally bounded, and
 $\sup_\theta\norm{j_iB_i(\theta)\adj{j_i}J\xi-Jb(\theta)\xi}\to0$ and $\sup_\theta\norm{j_i\adj{B_i(\theta)}\adj{j_i}J\xi-J\adj{b(\theta)}\xi}\to0$ along $l$. For a single family of probes, $\Theta$ is a point; this is (5) of L60.'''
-lean = "CftAnyons.HeatLimit.FullOutput (P : HeatLimit l K G 𝓗) (B : Θ → ∀ i, K i →L[ℂ] K i) (b : Θ → 𝓗 →L[ℂ] 𝓗) : Prop"
-lean_status = "todo"
+lean = "CftAnyons.HeatLimit.FullOutput"
+lean_status = "project"
 uses = ["probe-family"]
 
 [[definition]]
