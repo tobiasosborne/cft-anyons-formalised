@@ -14,35 +14,58 @@ branches with fewer or no external inputs.
 
 Rules for all strands.
 
-- **Slow running (Tobias, 2026-12-17).** Work already running finishes and lands. Nothing new starts until
-  the advisor gives your strand a slot.
-- **One slot per model class, for the whole project**: one Opus worker, one Sol worker, one Gemini Neon,
-  one Muse Wonder Full at any time. The advisor hands out the slots. A slot covers one task. When that task has
-  landed, report in a few lines and name your next ready task. Orchestrators do not count as workers, so
-  they only integrate and otherwise stay idle. They do no proofs or reviews themselves.
-- Stay at or under pace on Claude and Codex. Run `scripts/pace.py` before every start, and start nothing on a
-  provider that is at or over pace. cft-anyons shares the quota. Codex may burn at most 15 weekly points per day:
-  `scripts/pace.py --codex-start 2026-12-17T05:40:54+00:00 26` shows today's burn.
+- **Two subagents at a time, for the whole project (Tobias, 2026-12-19).** The advisor dispatches the workers
+  itself, checks the statements, merges and lands. There are no strand orchestrators for now. This replaces the
+  slow running of 2026-12-17 and the single slot of 2026-12-18.
+- **Quota on 2026-12-19 (Tobias).** Codex is to be used up by 18:00 CET, together with cft-anyons, which takes the
+  larger share. When either thread sees Codex at 95% or a short cap, it tells the other: running work finishes and
+  no new Sol task starts. Claude stays at or under pace, with room for a few Opus checks upstream. No Gemini. Muse
+  Wonder Full may be used fully. Run `scripts/pace.py` before every start. This holds for that day only.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
-  End with a report. The advisor starts the next tranche.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
+- There are no separate Lean reviews (Tobias, 2026-12-17). Whoever merges checks the statements.
 
-## Slots and queue
+## Machine
 
-**One subagent at a time, across all model classes (Tobias, 2026-12-18).** The advisor hands out one task, waits
-for it to land, then hands out the next. The model for each task is the one with the most room under pace. The table
-is the queue, not a set of parallel slots. Tobias allowed the Muse task to start next to the first Opus task.
+Since 2026-12-19 the work runs on Spiral (WSL). The shared Mathlib `~/.cache/aipm-lean/packages-v4.36.0` was
+created there by `lake exe cache get` through `lean/scripts/lake.sh`, after linking it as `setup-worktree.sh`
+does. The full gate takes about eight minutes. A Lean worker may copy `lean/.lake/build` of the main checkout
+into its worktree to skip the first build.
 
-There are no separate Lean reviews any more (Tobias, 2026-12-17). The orchestrator checks the statements and
-merges. This needs no slot. The two reviews that were running when the rule changed finish and land.
+## Queue
 
-| | Running | Next, in order |
-|---|---|---|
-| Opus | free. Claude was 1.5 points under pace at 19:49 on 2026-12-18. The next task starts when a provider is at least 2 points under pace | limits: the six E1 definitions in Lean (log-resolvent, strip-generator, strip-unitary, power-domain, smooth-domain, strip-system), from the design the advisor has read; then Sol reviews strip-generator and strip-system before anything builds on them. fusion: Lean of support-iteration. limits: proofs of strip-commutators, strip-words, strip-combinations and commutator-criterion (E1). |
-| Sol | free. Codex was 0.9 points under pace at 19:49 on 2026-12-18, with its day nearly used. The Codex day starts at 05:00 UTC | modes: proofs of gevrey-profiles and gevrey-cutoff. All reviewed, none waived. Then Lean of both. limits: Lean of strip-generator-calculus, strip-transfer and strip-limits, after the definitions and their review |
-| Neon | free. Two reviews so far, bottom-energies and ratio-bank-kernel (f4ace2e), each with all three planted errors found | Lamport reviews of elementary analysis and combinatorics, never of the category modules. Each review gets a control text with planted errors, and the orchestrator reads along |
-| Muse | free. Its week was 1.4 points under pace at 20:00 on 2026-12-18, so nothing more until it has room. Its Lean of gevrey-norm-rules (1cc7e99), gevrey-bump-bound (76fbb1b) and ratio-bank-decay (90a1a32) took 30 to 45 minutes and 3 to 9 weekly points each. Good next tasks: Lean of the eight accepted filter modules of limits (R17, R18). Two Lamport reviews done (gevrey-norm-rules 54d955b, gevrey-bump-bound 464f854), each with all three planted errors found and no false finding | Lean of modules with an accepted proof and their lemmas in place, with a line limit in the brief. ratio-bank-unitary took 31 minutes. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line limit, and used a large part of a Muse session: check the Muse session window before a long task |
+Running at 07:25 on 2026-12-19: Sol writes the seven strip definitions of E1 in Lean (log-resolvent,
+strip-generator, strip-unitary, power-domain, generator-power, smooth-domain, strip-system). Opus reviews the
+drafts of gevrey-profiles and gevrey-cutoff, which Sol wrote.
+
+Next, in this order. Sol takes the Lean and the proofs. Opus and Muse review, since the reviewer must differ.
+
+1. limits: an independent review of `stripGenerator` and `StripSystem` in Lean, before anything builds on them.
+2. limits: Lean of strip-generator-calculus, then strip-transfer, then strip-limits.
+3. limits: Lean of the seven filter definitions together with filter-folding. Then filter-current, binomial-filter,
+   odd-moment-locality, moment-interpolation and filter-zero-order. Then staggered-lower-bound and
+   filter-order-bound.
+4. fusion: Lean of support-iteration.
+5. modes: Lean of gevrey-profiles and gevrey-cutoff with the definition gevrey-cutoff, once both are accepted.
+6. limits: proofs of strip-words, strip-commutators, strip-combinations and commutator-criterion (E1), then
+   alternating-register and the other modules of L65, then D1, D2 and L60.
+7. New interfaces from the upstream sync below.
+
+The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
+(54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
+control text with planted errors, and the advisor reads along. Neon never reviews the category modules. Muse's
+Lean of gevrey-norm-rules (1cc7e99), gevrey-bump-bound (76fbb1b) and ratio-bank-decay (90a1a32) took 30 to 45
+minutes and 3 to 9 weekly points each. ratio-bank-phase took 3.5 hours, more than an hour of it to meet the line
+limit: give Muse a line limit in the brief and check its session window before a long task.
+
+## Upstream sync
+
+2026-12-19, with the owner thread of cft-anyons at b187049. No reviewed row that we cover was retracted or
+narrowed. W10 §2 stays pinned at or after 8d02623. After the queue above, upstream wants PR2 §1 (V1, finite
+commutant approximation), PR3 §1 (M1, one-sided continuity) and PR2 §2 (V2, ordered limits) first, all pinned at
+b187049, with the reviews `research/reviews/reconstruction/vacuum-review.md` and `overlap-review.md`. Then L41,
+L40, L42, L57, L38 and L39, the common route to L94. L26 §3 is needed only for the pure Haagerup carrier.
 
 ## carrier: finite selectors, clocks and spectral comparison
 

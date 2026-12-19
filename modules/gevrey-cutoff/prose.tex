@@ -1,0 +1,84 @@
+\paragraph{Fourier estimate.}
+Fix $s\ge1$ and $R>0$, and let $f$ be smooth on $\RR$, zero outside
+$J=[-1,1]$, with finite Gevrey norm at exponent $s$ and radius $R$.
+Let $A$ be the finite real value of $\gnorm{f}{R}{J}$ in
+\dref{gevrey-norm}. All derivatives $f^{(n)}$ vanish outside $J$.
+Indeed, $f$ vanishes there by hypothesis, and if a derivative vanishes
+on this open exterior, its derivative is zero there by the local
+difference quotient. Each $f^{(n)}$ is continuous, so its exterior
+limits also show $f^{(n)}(\pm1)=0$. Thus every $f^{(n)}$ is continuous,
+bounded on $J$, and zero off $J$, hence integrable on $\RR$.
+
+With the convention $\hat f(\eta)=\int_{\RR}f(x)\ee^{-2\pi\ii\eta x}\,dx$,
+\tref{mathlib-fourier-deriv} applied to $f^{(n)}$ gives
+$\widehat{f^{(n+1)}}(\eta)=2\pi\ii\eta\,\widehat{f^{(n)}}(\eta)$,
+since $f^{(n)}$ is differentiable and it and its derivative are
+integrable. Starting with $f^{(0)}=f$ and iterating yields
+\[
+ \widehat{f^{(n)}}(\eta)=(2\pi\ii\eta)^n\hat f(\eta)
+ \qquad(n\ge0).
+\]
+The integrand of $\widehat{f^{(n)}}(\eta)$ has modulus
+$\abs{f^{(n)}(x)}$, so the triangle inequality for the integral
+bounds its modulus by $2\sup_{x\in J}\abs{f^{(n)}(x)}$, since $J$
+has length $2$. By nonnegativity in \dref{gevrey-norm}, the term
+of index $n$ is at most $A$, which gives
+$\sup_{x\in J}\abs{f^{(n)}(x)}\le A(n!)^s/R^n$. In particular,
+$n=0$ gives $\abs{\hat f(\eta)}\le 2A$ for every $\eta$. For
+$\eta\ne0$, taking the modulus of the iterated Fourier identity
+and dividing by $(2\pi\abs{\eta})^n$ gives
+\[
+ \abs{\hat f(\eta)}\le 2A\,\frac{(n!)^s}{(2\pi R\abs{\eta})^n}.
+\]
+
+For each $\eta\in\RR$ let
+$q=(2\pi R\abs{\eta})^{1/s}/\ee$ and $n=\lfloor q\rfloor$. If
+$n=0$, the order-zero estimate gives
+$\abs{\hat f(\eta)}\le2A\exp(-sn)$. This includes $\eta=0$,
+where $q=0$. If $n\ge1$, then $q\ge n>0$, so $\eta\ne0$.
+Each factor of $n!$ is at most $n$, hence $n!\le n^n$. Since
+$s>0$, $n^s\le q^s=\ee^{-s}(2\pi R\abs{\eta})$, so the last
+display again gives $\abs{\hat f(\eta)}\le2A\exp(-sn)$. Now
+$q<n+1$, so $\exp(-sn)\le\ee^s\exp(-sq)$. Distributing the
+positive power $1/s$ gives
+\[
+ sq=\kappa\abs{\eta}^{1/s},
+ \qquad
+ \kappa=\frac{s}{\ee}(2\pi R)^{1/s}.
+\]
+The identity holds at $\eta=0$ as both sides vanish. This proves
+fourier with factor $2\ee^s$. At $s=1$, the same argument takes
+$q=2\pi R\abs{\eta}/\ee$ and gives $\kappa=2\pi R/\ee$.
+
+\paragraph{Application to the cutoff.}
+Fix $s_0>1$. By \mref{gevrey-profiles.transition}, the cutoff $G$
+of \dref{gevrey-cutoff} is smooth and satisfies
+\dref{symmetric-transition}. Thus $G$ is constant on each of
+$(-\infty,-1]$ and $[1,\infty)$. Each of $\Phi,\Psi,E_\sigma,
+E_{2,\sigma}$ in \dref{transition-profiles} is smooth by smooth
+composition and multiplication, and constant on each of those two
+sets because its value depends only on $G(x)$. Its derivative
+vanishes on the open exterior of $J$, and continuity gives zero
+at both endpoints. Consequently all profiles satisfy the support
+and smoothness hypotheses of fourier.
+
+Choose the common radius $R>0$ from \mref{gevrey-profiles.profiles}.
+Put $\kappa=\frac{s_0}{\ee}(2\pi R)^{1/s_0}>0$ and let $F$ be
+the maximum of the six numbers $2\ee^{s_0}\gnorm{f}{R}{J}$,
+using the finite real values and counting $\Phi',\Psi'$ once
+each and $E_\sigma',E_{2,\sigma}'$ for each sign. To see that $F$
+is positive, use the definition of the Fourier transform, the
+support of $\Phi'$, and the fundamental theorem of calculus to get
+\[
+ \widehat{\Phi'}(0)=\int_{-1}^1\Phi'(x)\,dx
+   =\Phi(1)-\Phi(-1)=1.
+\]
+Here $G(-1)=0$ and $G(1)=1$, so $\Phi(-1)=0$ and $\Phi(1)=1$.
+The order-zero estimate gives $1\le 2\gnorm{\Phi'}{R}{J}$, and
+hence $F\ge\ee^{s_0}>0$. Applying fourier to each profile at
+$s=s_0$ and bounding its prefactor by $F$ gives the estimate in
+\dref{gevrey-fourier-bound} for every real $\eta$. Smoothness and
+the symmetric transition property are already given by
+\mref{gevrey-profiles.transition}, completing cutoff. The cutoff,
+the common radius and the six norms used for $F$ and $\kappa$
+depend only on $s_0$.

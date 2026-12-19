@@ -1,0 +1,143 @@
+\modulehead{gevrey-cutoff}{The Gevrey cutoff has profiles with stretched exponential Fourier decay}
+\begin{statement}
+\begin{description}
+\item[fourier] Let $s\ge1$, $R>0$, and let $f\colon\RR\to\CC$ be
+  smooth, zero outside $[-1,1]$, with $\gnorm{f}{R}{[-1,1]}<\infty$
+  at exponent $s$. For every $\eta\in\RR$, with
+  $\hat f(\eta)=\int_{\RR}f(x)\ee^{-2\pi\ii\eta x}\,dx$, one has
+  \[
+    \abs{\hat f(\eta)}
+    \le 2\ee^s\gnorm{f}{R}{[-1,1]}\exp(-\kappa\abs{\eta}^{1/s}),
+    \qquad
+    \kappa=\tfrac{s}{\ee}(2\pi R)^{1/s},
+  \]
+  where the finite Gevrey norm is taken as a real value.
+\item[cutoff] For $s_0>1$, the cutoff $G$ of \dref{gevrey-cutoff}
+  is a symmetric transition and satisfies \dref{gevrey-fourier-bound}
+  with constants $(s_0,F,\kappa)$ for some $F,\kappa>0$ depending
+  only on $s_0$.
+\end{description}
+\end{statement}
+\begin{proof}
+\step{1}{1} The output fourier holds.
+\pf Fix $s,R,f$ as in fourier, let $J=[-1,1]$, and let $A$ be the
+finite real value of $\gnorm{f}{R}{J}$.
+
+\step{2}{1} For every $n\ge0$, $f^{(n)}$ vanishes on the exterior
+of $J$ and at both endpoints, and it is integrable on $\RR$.
+\pf For $n=0$, vanishing in the exterior is the support
+hypothesis. A function zero on that open set has zero local
+difference quotients there, giving the induction step. Smoothness
+gives continuity of $f^{(n)}$, so the exterior limits at $\pm1$
+give zero at the endpoints. Its modulus is bounded on compact
+$J$ by continuity, and is zero off $J$, so it is integrable over
+the interval of length $2$ and hence over $\RR$.
+
+\step{2}{2} For all $n\ge0$ and $\eta\in\RR$,
+$\widehat{f^{(n)}}(\eta)=(2\pi\ii\eta)^n\hat f(\eta)$.
+\pf At order zero this is $\hat f(\eta)=1\cdot\hat f(\eta)$.
+At the successor, \tref{mathlib-fourier-deriv} applies to
+$f^{(n)}$ by differentiability from smoothness and integrability of
+$f^{(n)}$ and $f^{(n+1)}$ from $\langle2\rangle1$.
+It introduces one more factor $2\pi\ii\eta$ under the stated
+Fourier convention, giving the induction.
+
+\step{2}{3} For every $n\ge0$ and $\eta\in\RR$,
+\[
+ \abs{\widehat{f^{(n)}}(\eta)}
+ \le 2\sup_{x\in J}\abs{f^{(n)}(x)}
+ \le 2A(n!)^s/R^n.
+\]
+\pf The Fourier kernel in \tref{mathlib-fourier-deriv} has
+modulus $1$. Use $\langle2\rangle1$ to restrict the integral to
+$J$, then apply the triangle inequality for the integral and its
+length $2$. In \dref{gevrey-norm}, the order-$n$ summand is
+nonnegative and bounded by the full finite sum $A$. Its weight
+$R^n/(n!)^s$ is positive, so dividing proves the second inequality.
+
+\step{2}{4} For every $\eta\in\RR$,
+$\abs{\hat f(\eta)}\le2A$, and for every $\eta\ne0$ and $n\ge0$,
+\[
+ \abs{\hat f(\eta)}\le2A\,\frac{(n!)^s}{(2\pi R\abs{\eta})^n}.
+\]
+\pf Take $n=0$ in $\langle2\rangle3$ for the first bound.
+For the second, take moduli in $\langle2\rangle2$, use
+$\abs{2\pi\ii\eta}=2\pi\abs{\eta}$, and divide
+$\langle2\rangle3$ by $(2\pi\abs{\eta})^n>0$.
+
+\step{2}{5} Given any $\eta\in\RR$, let
+$q=(2\pi R\abs{\eta})^{1/s}/\ee$ and let $n=\lfloor q\rfloor$,
+a nonnegative integer. Then $\abs{\hat f(\eta)}\le2A\exp(-sn)$.
+\pf If $n=0$, apply the first bound of $\langle2\rangle4$.
+In particular $\eta=0$ gives $q=n=0$ since $1/s>0$.
+If $n\ge1$, then $q\ge n>0$ implies $\eta\ne0$.
+Every factor of $n!$ is at most $n$, giving $n!\le n^n$.
+Because $s>0$ and the bases here are positive,
+$n^s\le q^s=\ee^{-s}(2\pi R\abs{\eta})$.
+Thus $(n!)^s/(2\pi R\abs{\eta})^n\le\ee^{-sn}$, and the second
+bound of $\langle2\rangle4$ gives the claim.
+
+\qedstep{2}
+\pf The floor satisfies $q<n+1$, so $-sn\le s-sq$ using $s>0$.
+Also $sq=\frac{s}{\ee}(2\pi R)^{1/s}\abs{\eta}^{1/s}$ by the
+product rule for positive real powers when $\eta\ne0$, and by
+$0^{1/s}=0$ at $\eta=0$. Insert these identities and inequalities
+in $\langle2\rangle5$. At $s=1$ the choices reduce to
+$q=2\pi R\abs{\eta}/\ee$ and $\kappa=2\pi R/\ee$, with the same
+two cases for $n$.
+
+\step{1}{2} The output cutoff holds.
+\pf Fix $s_0>1$, let $G$ be the cutoff of \dref{gevrey-cutoff}
+and let $J=[-1,1]$, with exponent $s_0$ for the norm.
+
+\step{2}{1} The function $G$ is smooth and a symmetric
+transition. Every profile of $G$ at $\sigma=\pm1$ is smooth and
+zero on $\{x:\abs{x}\ge1\}$.
+\pf The claim on $G$ is \mref{gevrey-profiles.transition}.
+By \dref{symmetric-transition} its values are constant on
+$(-\infty,-1]$ and on $[1,\infty)$. Each of the four compositions
+in \dref{transition-profiles} is smooth by the smoothness of $G$,
+sine, cosine, exponential, and products. Each is constant on
+each exterior interval since its value depends only on $G(x)$.
+Thus each derivative is smooth, is zero on both open exterior
+intervals, and by continuity has value zero at $\pm1$.
+
+\step{2}{2} Choose the common $R>0$ of \mref{gevrey-profiles.profiles}
+and set
+\[
+ \kappa=\frac{s_0}{\ee}(2\pi R)^{1/s_0},
+ \qquad
+ F=\max\{2\ee^{s_0}\gnorm{f}{R}{J}:
+   \sigma\in\{1,-1\},\ f\text{ is a profile of }G\text{ at }\sigma\}.
+\]
+Then $\kappa>0$ and $0<F<\infty$, and these constants depend only
+on $s_0$.
+\pf Positivity of $\kappa$ uses $s_0>1$ and $R>0$.
+The maximum is over a nonempty finite set since
+\dref{transition-profiles} lists $\Phi',\Psi'$ and the two
+sign-dependent derivatives for each sign. All six norm values
+are finite by the choice of $R$. By $\langle2\rangle1$ for cutoff,
+$\Phi'$ is supported in $J$, so by the Fourier convention and the
+fundamental theorem of calculus,
+$\widehat{\Phi'}(0)=\int_{-1}^1\Phi'(x)\,dx=\Phi(1)-\Phi(-1)=1$.
+The last equality uses $G(-1)=0$, $G(1)=1$ and the sine formula in
+\dref{transition-profiles}. Apply $\langle2\rangle4$ of fourier
+at $\eta=0$ with $f=\Phi'$ and the chosen $R$ to obtain
+$2\gnorm{\Phi'}{R}{J}\ge1$. Hence $F\ge\ee^{s_0}>0$.
+The definition of $G$ and the witness $R$ for this $G$ require
+only $s_0$, and the formulas above then determine $F,\kappa$.
+
+\qedstep{2}
+\pf Each profile at each sign satisfies the hypotheses of
+$\langle1\rangle1$ by $\langle2\rangle1$ of cutoff and the choice
+of $R$ in $\langle2\rangle2$. Use $s=s_0$ and that radius in
+fourier. The prefactor of each estimate is at most $F$, and its
+exponent uses the same $\kappa$ for all profiles by
+$\langle2\rangle2$. These estimates and smoothness from
+$\langle2\rangle1$ give \dref{gevrey-fourier-bound}. The symmetric
+transition property is also supplied by $\langle2\rangle1$.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle2$ give the
+two outputs.
+\end{proof}
