@@ -1,0 +1,184 @@
+\modulehead{trace-in-bases}{Traces of positive and of trace class operators in orthonormal bases}
+\begin{statement}
+\textbf{basis.} Let $X\ge0$ in $\BH{H}$ and let $(b_n)$ be an orthonormal basis of the Hilbert space $H$. Then $\xtnorm{X}=\sum_n\ip{b_n}{Xb_n}$ in $[0,\infty]$.
+
+\textbf{finite.} If $H$ is finite-dimensional and $X\ge0$ in $\BH{H}$, then $\xtnorm{X}=\Tr X$, and $\Tr X$ is a nonnegative real number.
+
+\textbf{few\_large.} If $X\in\BH{H}$ has $\xtnorm{X}<\infty$, $r>0$ and a subspace $V\subset H$, not assumed closed, has $\RePart\ip{x}{Xx}\ge r\norm{x}^2$ for all $x\in V$, then $V$ is finite-dimensional and $r\dimn{V}\le\xtnorm{X}$.
+
+\textbf{trace.} Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$ and $(b_n)$ an orthonormal basis of $H$. Then $\sum_n\ip{b_n}{Tb_n}$ converges absolutely and its absolute value is at most $\xtnorm{T}$. If $V\colon H\to H'$ is an isometry into a Hilbert space with orthonormal basis $(b'_n)$, then $\sum_n\ip{b'_n}{VT\adj{V}b'_n}=\sum_n\ip{b_n}{Tb_n}$. For $V=\one$ this says that the sum does not depend on the basis.
+\end{statement}
+\begin{proof}
+Throughout, $H,H'$ are complex Hilbert spaces of any dimension and operators are bounded. An orthonormal basis
+$(b_n)_{n\in\kappa}$ is a Hilbert basis: an orthonormal family, indexed by any set $\kappa$, with
+$x=\sum_n\ip{b_n}{x}b_n$ for every $x$, the limit being taken along the finite subsets of $\kappa$ ordered by
+inclusion. This directed set is nonempty, so its filter of tails is nontrivial. Parseval's identity in the form
+used below is $\sum_n\ip{x}{b_n}\ip{b_n}{y}=\ip{x}{y}$, an unconditionally convergent sum in $\CC$. Nonnegative reals are embedded in $[0,\infty]$, the
+embedding respects finite sums and order, and a sum over $\kappa$ in $[0,\infty]$ is the supremum of its finite
+partial sums. For a closed subspace $E\subset H$ the inclusion $\iota_E\colon E\to H$ is an isometry of Hilbert
+spaces (\dref{isometry}). If $H=0$ then $\kappa$ is empty, and all sums over $\kappa$ are $0$. No step excludes
+this case.
+
+\step{1}{1} (Testing sums) Let $T\colon H\to K$ be bounded between Hilbert spaces. (a) For every finite set $I$ and orthonormal families
+$(e_i)_{i\in I}$ in $H$, $(f_i)_{i\in I}$ in $K$, $\sum_{i\in I}\abs{\ip{f_i}{Te_i}}\le\xtnorm{T}$ in
+$[0,\infty]$. (b) If $C\in[0,\infty]$ bounds all these sums with $I=\upto{n}$, $n\in\NN$, then $\xtnorm{T}\le C$.
+\pf By \dref{extended-trace-norm}, $\xtnorm{T}$ is the supremum of these sums over $I=\upto{n}$, $n\in\NN$.
+This is (b), and it is (a) for $I=\upto{n}$. For general $I$ choose a bijection $\upto{n}\to I$ with $n=\card{I}$.
+Reindexing along it keeps both families orthonormal and keeps the sum.
+
+\step{1}{2} If $X\ge0$ in $\BH{H}$ and $x\in H$, then $\ip{x}{Xx}=\RePart\ip{x}{Xx}=\abs{\ip{x}{Xx}}\ge0$.
+\pf By \dref{loewner-order} with $S=0$, $X$ is self-adjoint and $\RePart\ip{x}{Xx}\ge0$. Self-adjointness gives
+$\conj{\ip{x}{Xx}}=\ip{Xx}{x}=\ip{x}{Xx}$, so the number is real.
+
+\step{1}{3} (Output \textbf{finite}) Let $H$ be finite-dimensional and $X\ge0$ in $\BH{H}$. Then $\Tr X$ is a
+nonnegative real number and $\xtnorm{X}$ is its image in $[0,\infty]$.
+\pf By \mref{trace-norm.pos}, $\Tr X=\tnorm{X}$ as complex numbers, and $\tnorm{X}$ is a nonnegative real
+(\dref{trace-norm}). Hence $\RePart\Tr X=\tnorm{X}$. By \mref{extended-trace-norm.finite_dim}, $\xtnorm{X}$ is
+the image of $\tnorm{X}$. For $H=0$ or $X=0$ all three numbers are $0$.
+
+\step{1}{4} (Finite sections) Let $(b_n)_{n\in\kappa}$ be an orthonormal basis of $H$. For finite $F\subset\kappa$
+let $P_F\in\BH{H}$, $P_Fx=\sum_{n\in F}\ip{b_n}{x}b_n$.
+(a) $\adj{P_F}=P_F$, and $P_Fx\to x$ along the finite subsets $F$, for every $x\in H$.
+(b) If $X\ge0$ in $\BH{H}$, then $\xtnorm{P_FXP_F}=\sum_{n\in F}\abs{\ip{b_n}{Xb_n}}$ for every finite
+$F\subset\kappa$.
+\step{2}{1} Part (a) holds.
+\pf $\ip{y}{P_Fx}=\sum_{n\in F}\ip{b_n}{x}\ip{y}{b_n}=\ip{P_Fy}{x}$ for all $x,y$. The convergence is the
+defining property of the orthonormal basis.
+\step{2}{2} Fix $F$, let $E=\Span\{b_n:n\in F\}$ and $\iota=\iota_E$. Then $E$ is a finite-dimensional Hilbert
+space with orthonormal basis $(b_n)_{n\in F}$, and $\iota\adj{\iota}=P_F$.
+\pf $E$ is finite-dimensional, hence complete, and $(b_n)_{n\in F}$ is orthonormal and spans it. For $x\in H$
+the vector $P_Fx$ lies in $E$, and $\ip{b_m}{P_Fx}=\ip{b_m}{x}$ for $m\in F$ by orthonormality. Hence
+$\ip{y}{P_Fx}=\ip{y}{x}=\ip{\iota y}{x}$ for every $y$ in the span $E$, so $\adj{\iota}x=P_Fx$ as an element of $E$.
+\step{2}{3} $X_F=\adj{\iota}X\iota\in\BH{E}$ satisfies $X_F\ge0$ and $\ip{y}{X_Fy}=\ip{y}{Xy}$ for $y\in E$.
+\pf $\ip{y}{\adj{\iota}X\iota y}=\ip{\iota y}{X\iota y}$ has nonnegative real part by $\langle1\rangle2$, and
+$\adj{X_F}=\adj{\iota}\adj{X}\iota=X_F$ because $X$ is self-adjoint. Now use \dref{loewner-order}.
+\step{2}{4} $\xtnorm{X_F}=\sum_{n\in F}\abs{\ip{b_n}{Xb_n}}$.
+\pf By $\langle1\rangle3$ on $E$, $\xtnorm{X_F}=\Tr X_F$. By \tref{mathlib-trace-orthonormal-basis} with the
+orthonormal basis of $\langle2\rangle2$, $\Tr X_F=\sum_{n\in F}\ip{b_n}{X_Fb_n}$, which is
+$\sum_{n\in F}\ip{b_n}{Xb_n}$ by $\langle2\rangle3$. The terms equal their absolute values by $\langle1\rangle2$.
+\qedstep{2}
+\pf Part (a) is $\langle2\rangle1$. By $\langle2\rangle2$, $\iota X_F\adj{\iota}=P_FXP_F$. By
+\mref{extended-trace-norm.isometry} with $V=W=\iota$, $\xtnorm{\iota X_F\adj{\iota}}=\xtnorm{X_F}$. Conclude
+(b) with $\langle2\rangle4$. If $F$ is empty, then $E=0$ and both sides of (b) are $0$.
+
+\step{1}{5} (Output \textbf{basis}) Let $X\ge0$ in $\BH{H}$ and let $(b_n)_{n\in\kappa}$ be an orthonormal basis of
+$H$. Then $\xtnorm{X}=\sum_n\abs{\ip{b_n}{Xb_n}}$ in $[0,\infty]$, and $\abs{\ip{b_n}{Xb_n}}=\ip{b_n}{Xb_n}$ for
+every $n$.
+\step{2}{1} $\sum_n\abs{\ip{b_n}{Xb_n}}\le\xtnorm{X}$.
+\pf For finite $F\subset\kappa$ the family $(b_n)_{n\in F}$ is orthonormal. By $\langle1\rangle1$(a) with $I=F$ and
+$e=f=(b_n)_{n\in F}$, $\sum_{n\in F}\abs{\ip{b_n}{Xb_n}}\le\xtnorm{X}$. Take the supremum over $F$.
+\step{2}{2} For all $x,y\in H$, $\ip{y}{P_FXP_Fx}\to\ip{y}{Xx}$ along the finite subsets $F\subset\kappa$.
+\pf By $\langle1\rangle4$(a), $\ip{y}{P_FXP_Fx}=\ip{P_Fy}{XP_Fx}$, $P_Fy\to y$ and $P_Fx\to x$. The operator $X$ and
+the inner product are continuous.
+\step{2}{3} $\xtnorm{X}\le\sum_n\abs{\ip{b_n}{Xb_n}}$.
+\pf Let $C\in[0,\infty]$ be the right side. By $\langle1\rangle4$(b), $\xtnorm{P_FXP_F}$ is a finite partial sum of
+$C$, so it is at most $C$ for every $F$. The filter is nontrivial, so $\langle2\rangle2$ and
+\mref{extended-trace-norm.lower_semicontinuous} give $\xtnorm{X}\le C$. For $C=\infty$ this says nothing, and the
+equality then comes from $\langle2\rangle1$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle3$ give the equality, finite or not. The last claim is
+$\langle1\rangle2$.
+
+\step{1}{6} Let $X\in\BH{H}$ with $\xtnorm{X}<\infty$, and let $C\ge0$ be the real number $\xtnorm{X}$. Let $r>0$
+and let $V\subset H$ be a subspace with $r\norm{x}^2\le\RePart\ip{x}{Xx}$ for $x\in V$. If
+$(v_k)_{k\in\upto{n}}$ is an orthonormal family of vectors of $V$, then $rn\le C$.
+\pf $r=r\norm{v_k}^2\le\RePart\ip{v_k}{Xv_k}\le\abs{\ip{v_k}{Xv_k}}$ for each $k$. Sum over $k$ and use
+$\langle1\rangle1$(a) with $e=f=(v_k)$: $rn\le\sum_k\abs{\ip{v_k}{Xv_k}}\le C$. For $n=0$ it says $0\le C$.
+
+\step{1}{7} (Output \textbf{few\_large}) Let $X\in\BH{H}$, $C=\xtnorm{X}<\infty$, and $r>0$, and let $V\subset H$ be a
+subspace, not assumed closed, with $r\norm{x}^2\le\RePart\ip{x}{Xx}$ for all $x\in V$. Then $V$ is
+finite-dimensional and $r\dimn{V}\le C$.
+\step{2}{1} $V$ is finite-dimensional.
+\pf Suppose not. Choose $n\in\NN$ with $n>C/r$. Then $V$ contains $n$ linearly independent vectors. Their span is a
+finite-dimensional inner product space of dimension $n$, so it has an orthonormal basis of $n$ vectors, which is
+an orthonormal family in $V$. By $\langle1\rangle6$, $rn\le C$, a contradiction.
+\step{2}{2} $r\dimn{V}\le C$.
+\pf By $\langle2\rangle1$, $V$ has an orthonormal basis $(v_k)_{k\in\upto{n}}$ with $n=\dimn{V}$. Apply
+$\langle1\rangle6$. For $V=0$ this is $0\le C$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{8} (Absolute convergence) Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$ and let $(b_n)_{n\in\kappa}$ be an
+orthonormal basis of $H$. Then $\sum_n\abs{\ip{b_n}{Tb_n}}\le\xtnorm{T}$ in $[0,\infty]$, the family
+$(\ip{b_n}{Tb_n})_n$ is summable in $\CC$, and $\abs{\sum_n\ip{b_n}{Tb_n}}\le\xtnorm{T}$.
+\pf For finite $F\subset\kappa$, $\langle1\rangle1$(a) with $I=F$ and $e=f=(b_n)_{n\in F}$ gives
+$\sum_{n\in F}\abs{\ip{b_n}{Tb_n}}\le\xtnorm{T}$. The supremum over $F$ is the first claim. Since
+$\xtnorm{T}<\infty$, the absolute values have a finite sum, so the family is summable in the complete space $\CC$.
+The absolute value of its sum is at most the sum of the absolute values. For $T=0$ all terms are $0$.
+
+\step{1}{9} (Rank one) For $u,v\in H$ let $\theta_{u,v}\in\BH{H}$, $\theta_{u,v}x=\ip{v}{x}u$. Let $V\colon H\to H'$ be
+an isometry and $(b'_m)_{m\in\kappa'}$ an orthonormal basis of $H'$. Then
+$(\ip{b'_m}{V\theta_{u,v}\adj{V}b'_m})_m$ is summable in $\CC$ with sum $\ip{v}{u}$.
+\pf $V\theta_{u,v}\adj{V}y=\ip{v}{\adj{V}y}Vu=\ip{Vv}{y}Vu$ for $y\in H'$. So the term with index $m$ is
+$\ip{Vv}{b'_m}\ip{b'_m}{Vu}$. By Parseval in $H'$ the family is summable with sum $\ip{Vv}{Vu}$, and
+$\ip{Vv}{Vu}=\ip{v}{\adj{V}Vu}=\ip{v}{u}$ by \dref{isometry}. Surjectivity of $V$ is not used.
+
+\step{1}{10} (Cut-off) Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$ and let $\varepsilon>0$ be real. There are
+$R\in\BH{H}$, $N\in\NN$ and vectors $u_j,w_j\in H$ for $j\in\upto{N}$ with
+$T=R+\sum_{j\in\upto{N}}\theta_{u_j,w_j}$ and $\xtnorm{R}\le\varepsilon$.
+\step{2}{1} Let $C\ge0$ be the real number $\xtnorm{T}$. There are $n\in\NN$ and orthonormal families
+$(e_k)_{k\in\upto{n}}$, $(f_k)_{k\in\upto{n}}$ in $H$ with
+$s=\sum_{k\in\upto{n}}\abs{\ip{f_k}{Te_k}}\ge C-\varepsilon$.
+\pf If $C-\varepsilon<0$ take $n=0$, so that $s=0$. If $C-\varepsilon\ge0$, then $C-\varepsilon<C=\xtnorm{T}$, so by
+$\langle1\rangle1$(b) the number $C-\varepsilon$ does not bound all testing sums. Choose one that exceeds it.
+\step{2}{2} Fix these families. Let $E=\Span\{e_k:k\in\upto{n}\}$, $G=\Span\{f_k:k\in\upto{n}\}$,
+$\iota=\iota_{\orth{E}}\colon\orth{E}\to H$ and $\jmath=\iota_{\orth{G}}\colon\orth{G}\to H$. Then
+$\iota\adj{\iota}x=x-\sum_k\ip{e_k}{x}e_k$ and $\jmath\adj{\jmath}x=x-\sum_k\ip{f_k}{x}f_k$ for every $x\in H$.
+\pf $\orth{E}$ is closed, hence a Hilbert space. Let $x\in H$ and $x'=x-\sum_k\ip{e_k}{x}e_k$. By orthonormality
+$\ip{e_l}{x'}=0$ for every $l$, so $x'\in\orth{E}$. For $y\in\orth{E}$, $\ip{y}{e_k}=0$ for every $k$, so
+$\ip{y}{x'}=\ip{y}{x}=\ip{\iota y}{x}$. Hence $\adj{\iota}x=x'$. The same computation with $f_k$ and $\orth{G}$ in place of $e_k$ and $\orth{E}$
+gives the second formula. For $n=0$ both operators are $\one$.
+\step{2}{3} Let $T'=\adj{\jmath}T\iota\colon\orth{E}\to\orth{G}$. Then $\xtnorm{T'}\le\varepsilon$.
+\pf Let $(e'_l)_{l\in\upto{m}}$ in $\orth{E}$ and $(f'_l)_{l\in\upto{m}}$ in $\orth{G}$ be orthonormal, and
+$s'=\sum_l\abs{\ip{f'_l}{T'e'_l}}=\sum_l\abs{\ip{f'_l}{Te'_l}}$, the last inner products taken in $H$. Let $I$ be the disjoint
+union of $\upto{n}$ and $\upto{m}$. The family over $I$ that consists of the $e_k$ and the $e'_l$ is orthonormal
+in $H$, since $e_k\in E$ and $e'_l\in\orth{E}$. The family of the $f_k$ and the $f'_l$ is orthonormal, since
+$f_k\in G$ and $f'_l\in\orth{G}$. By $\langle1\rangle1$(a) for $T$ and $I$, $s+s'\le C$. Hence
+$s'\le C-s\le\varepsilon$ by $\langle2\rangle1$. Apply $\langle1\rangle1$(b) to $T'$. If $\orth{E}=0$ or $\orth{G}=0$,
+only $m=0$ and $s'=0$ occur.
+\step{2}{4} Let $R=\jmath T'\adj{\iota}\in\BH{H}$. Then $\xtnorm{R}\le\varepsilon$.
+\pf $\xtnorm{R}=\xtnorm{T'}$ by \mref{extended-trace-norm.isometry} for $T'\colon\orth{E}\to\orth{G}$ with the
+isometries $\jmath$ and $\iota$. Use $\langle2\rangle3$.
+\step{2}{5} $T-R=\sum_{k\in\upto{n}}\theta_{f_k,\adj{T}f_k}+\sum_{k\in\upto{n}}\theta_{g_k,e_k}$ with
+$g_k=\jmath\adj{\jmath}Te_k$.
+\pf $R=Q\,T\,Q'$ with $Q=\jmath\adj{\jmath}$ and $Q'=\iota\adj{\iota}$, so
+$T-R=(\one-Q)T+QT(\one-Q')$. Let $x\in H$. By $\langle2\rangle2$,
+$(\one-Q)Tx=\sum_k\ip{f_k}{Tx}f_k=\sum_k\ip{\adj{T}f_k}{x}f_k$ and
+$QT(\one-Q')x=\sum_k\ip{e_k}{x}QTe_k$.
+\qedstep{2}
+\pf Take $N=2n$ and list the $2n$ pairs of $\langle2\rangle5$. The bound is $\langle2\rangle4$. For $n=0$ the sum is
+empty and $R=T$.
+
+\step{1}{11} (Invariance) Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$, let $(b_n)_{n\in\kappa}$ be an orthonormal basis of
+$H$, $V\colon H\to H'$ an isometry and $(b'_m)_{m\in\kappa'}$ an orthonormal basis of $H'$. Then
+$\sum_m\ip{b'_m}{VT\adj{V}b'_m}=\sum_n\ip{b_n}{Tb_n}$ in $\CC$.
+\step{2}{1} Let $S\in\BH{H}$ with $\xtnorm{S}<\infty$. The families $(\ip{b_n}{Sb_n})_n$ and
+$(\ip{b'_m}{VS\adj{V}b'_m})_m$ are summable in $\CC$. Let $\tau(S)$ and $\tau'(S)$ be their sums. Then
+$\abs{\tau(S)}\le\xtnorm{S}$ and $\abs{\tau'(S)}\le\xtnorm{S}$.
+\pf The claims for $\tau$ are $\langle1\rangle8$. By \mref{extended-trace-norm.isometry} with $W=V$,
+$\xtnorm{VS\adj{V}}=\xtnorm{S}<\infty$. So $\langle1\rangle8$ for $VS\adj{V}$ and $(b'_m)$ gives the claims for
+$\tau'$.
+\step{2}{2} Let $u_j,w_j\in H$ for $j\in\upto{N}$ and $L=\sum_{j\in\upto{N}}\theta_{u_j,w_j}$. The families
+$(\ip{b_n}{Lb_n})_n$ and $(\ip{b'_m}{VL\adj{V}b'_m})_m$ are both summable with sum
+$\sum_{j\in\upto{N}}\ip{w_j}{u_j}$.
+\pf Each family is a finite sum over $j$ of the families of $\theta_{u_j,w_j}$. For the second use
+$\langle1\rangle9$ with $V$ and $(b'_m)$, for the first $\langle1\rangle9$ with $V=\one\colon H\to H$ and
+$(b_n)$. A finite sum of summable families is summable, and the sums add.
+\step{2}{3} $\abs{\tau'(T)-\tau(T)}\le2\varepsilon$ for every real $\varepsilon>0$.
+\pf Take $R$ and $L=T-R$ from $\langle1\rangle10$. Since $\xtnorm{R}\le\varepsilon<\infty$, $\langle2\rangle1$ applies to
+$R$. The terms of $T$ are the sums of those of $R$ and of $L$, in both bases, so by $\langle2\rangle2$
+$\tau(T)=\tau(R)+\sum_j\ip{w_j}{u_j}$ and $\tau'(T)=\tau'(R)+\sum_j\ip{w_j}{u_j}$. Hence
+$\abs{\tau'(T)-\tau(T)}=\abs{\tau'(R)-\tau(R)}\le2\xtnorm{R}\le2\varepsilon$.
+\qedstep{2}
+\pf By $\langle2\rangle3$ the nonnegative real $\abs{\tau'(T)-\tau(T)}$ is at most every positive real, so it is $0$.
+
+\qedstep{1}
+\pf \textbf{basis} is $\langle1\rangle5$, \textbf{finite} is $\langle1\rangle3$, \textbf{few\_large} is
+$\langle1\rangle7$. The first sentence of \textbf{trace} is $\langle1\rangle8$ and the second is
+$\langle1\rangle11$. The last sentence is the case $H'=H$, $V=\one$.
+\end{proof}
+\begin{remark}
+In Lean the terms are extended norms (\texttt{enorm}) of complex numbers, which are the embedded absolute values used here.
+The proof of \textbf{trace} uses no positivity, no functional calculus and no exchange of infinite sums. The statement
+of \textbf{few\_large} does not assume $X\ge0$.
+\end{remark}
