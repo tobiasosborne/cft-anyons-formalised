@@ -178,6 +178,12 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
   (f g : R → R) (a : A),
   autoParam (ContinuousOn f (spectrum R a)) cfc_mul._auto_1 →
     autoParam (ContinuousOn g (spectrum R a)) cfc_mul._auto_3 → cfc (fun x => f x * g x) a = cfc f a * cfc g a
+## cfc_nonneg
+@cfc_nonneg : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : PartialOrder R]
+  [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalSemiring R] [inst_5 : ContinuousStar R]
+  [ContinuousSqrt R] [StarOrderedRing R] [inst_8 : TopologicalSpace A] [inst_9 : Ring A] [inst_10 : StarRing A]
+  [inst_11 : PartialOrder A] [StarOrderedRing A] [inst_13 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  {f : R → R} {a : A}, (∀ x ∈ spectrum R a, 0 ≤ f x) → 0 ≤ cfc f a
 ## cfc_polynomial
 @cfc_polynomial : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
@@ -188,6 +194,11 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
 @cfc_real_eq_complex : ∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : Ring A] [inst_2 : StarRing A]
   [inst_3 : Algebra ℂ A] [inst_4 : ContinuousFunctionalCalculus ℂ A IsStarNormal] [T2Space A] {a : A} (f : ℝ → ℝ),
   autoParam (IsSelfAdjoint a) cfc_real_eq_complex._auto_1 → cfc f a = cfc (fun x => ↑(f x.re)) a
+## cfc_star
+@cfc_star : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  (f : R → R) (a : A), cfc (fun x => star (f x)) a = star (cfc f a)
 ## cfc_sub
 @cfc_sub : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R] [inst_1 : StarRing R]
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalRing R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
@@ -248,6 +259,13 @@ exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), 
 ## minpoly.natDegree_eq_one_iff
 @minpoly.natDegree_eq_one_iff : ∀ {A : Type u_1} {B : Type u_2} [inst : CommRing A] [inst_1 : Ring B]
   [inst_2 : Algebra A B] {x : B} [Nontrivial B], (minpoly A x).natDegree = 1 ↔ x ∈ (algebraMap A B).range
+## norm_apply_le_norm_cfc
+@norm_apply_le_norm_cfc : ∀ {𝕜 : Type u_1} {A : Type u_2} {p : outParam (A → Prop)} [inst : RCLike 𝕜]
+  [inst_1 : NormedRing A] [inst_2 : StarRing A] [inst_3 : NormedAlgebra 𝕜 A]
+  [inst_4 : IsometricContinuousFunctionalCalculus 𝕜 A p] (f : 𝕜 → 𝕜) (a : A) ⦃x : 𝕜⦄,
+  x ∈ spectrum 𝕜 a →
+    autoParam (ContinuousOn f (spectrum 𝕜 a)) norm_apply_le_norm_cfc._auto_1 →
+      autoParam (p a) norm_apply_le_norm_cfc._auto_3 → ‖f x‖ ≤ ‖cfc f a‖
 ## norm_cfc_le
 @norm_cfc_le : ∀ {𝕜 : Type u_1} {A : Type u_2} {p : outParam (A → Prop)} [inst : RCLike 𝕜] [inst_1 : NormedRing A]
   [inst_2 : StarRing A] [inst_3 : NormedAlgebra 𝕜 A] [inst_4 : IsometricContinuousFunctionalCalculus 𝕜 A p] {f : 𝕜 → 𝕜}

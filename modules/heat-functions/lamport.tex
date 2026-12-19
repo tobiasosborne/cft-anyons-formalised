@@ -1,0 +1,199 @@
+\modulehead{heat-functions}{Functions and real times of a heat limit}
+\begin{statement}
+Let a heat limit (\dref{heat-limit}) be given: a filter $l$ on an index set, finite-dimensional $K_i$ with injective
+$0\le X_i\le\one$, complex Hilbert spaces $G$ and $\Hlim$ with an injective $0\le X\le\one$ on $\Hlim$, and isometries
+$j_i\colon K_i\to G$, $J\colon\Hlim\to G$, such that $\xtnorm{X}<\infty$ and
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. The filter is arbitrary.
+
+\textbf{consequences.} $j_iX_i\adj{j_i}\to JX\adj{J}$ in operator norm and $\Tr X_i\to\xtnorm{X}$ along $l$, the
+second as a limit of real numbers.
+
+\textbf{functions.} Let $F\subset\Cont{[0,1]}$ be norm-compact with $g(0)=0$ for every $g\in F$. For
+every $\varepsilon>0$, eventually along $l$, for all $g\in F$ at once,
+$\norm{j_ig(X_i)\adj{j_i}-Jg(X)\adj{J}}<\varepsilon$.
+
+\textbf{unitary.} Let $\xi\in\Hlim$ and $T\in\RR$. For every $\varepsilon>0$, eventually along $l$, for all $t$ with
+$-T\le t\le T$ at once, $\norm{j_i\Ug{X_i}{t}\adj{j_i}J\xi-J\Ug{X}{t}\xi}<\varepsilon$. In particular, for $T>0$,
+$\sup_{\abs{t}\le T}\norm{j_i\Ug{X_i}{t}\adj{j_i}J\xi-J\Ug{X}{t}\xi}\to0$ along $l$.
+
+\textbf{identity.} For every $\xi\in\Hlim$, $j_i\adj{j_i}J\xi\to J\xi$ along $l$.
+\end{statement}
+\begin{proof}
+Operators are bounded. Finite-dimensional inner product spaces are Hilbert spaces. Let $Y_i=j_iX_i\adj{j_i}$ and
+$Y=JX\adj{J}$ in $\BH{G}$. ``Eventually'' means for all $i$ in some member of $l$. Finitely many
+eventual statements hold eventually together, and a statement true for all $i$ holds eventually. No step uses that $l$
+is nontrivial. For $g\in\Cont{[0,1]}$ let $\norm{g}_\infty=\sup_{x\in[0,1]}\abs{g(x)}$. A nonnegative real is also read
+as an element of $[0,\infty]$, and this embedding respects order and sums.
+
+\step{1}{1} (Spectrum) Let $H$ be a complex Hilbert space and $Q\in\BH{H}$ with $0\le Q\le\one$. Then $Q$ is self-adjoint and
+its complex spectrum is contained in $[0,1]$.
+\step{2}{1} $Q$ is self-adjoint and $\ip{x}{Qx}$ is a real number in $[0,\norm{x}^2]$ for every $x\in H$.
+\pf This is the meaning of $0\le Q\le\one$: $Q$ is self-adjoint, so $\ip{x}{Qx}$ is real, and
+$\RePart\ip{x}{Qx}\ge0$, $\RePart\ip{x}{(\one-Q)x}\ge0$.
+\step{2}{2} Let $z\in\CC$, $z\notin[0,1]$. There is $d>0$ with $\norm{(Q-z\one)x}\ge d\norm{x}$ and
+$\norm{(Q-\conj{z}\one)x}\ge d\norm{x}$ for all $x\in H$.
+\pf Let $d=\inf_{s\in[0,1]}\abs{s-z}$, which is positive because $[0,1]$ is closed. It is also
+$\inf_{s\in[0,1]}\abs{s-\conj{z}}$. For $x=0$ the claim is $0\ge0$. For $x\ne0$ let $s=\ip{x}{Qx}/\norm{x}^2$, which is in
+$[0,1]$ by $\langle2\rangle1$. Then $\norm{x}\,\norm{(Q-z\one)x}\ge\abs{\ip{x}{(Q-z\one)x}}=\abs{s-z}\,\norm{x}^2\ge
+d\norm{x}^2$. Divide by $\norm{x}$. The same computation applies to $\conj{z}$.
+\step{2}{3} For $z$ as in $\langle2\rangle2$, $Q-z\one$ is a bijection of $H$ with bounded inverse.
+\pf Let $R=Q-z\one$. By $\langle2\rangle2$ it is injective, and its range is closed: if $Rx_n$ converges, then $(x_n)$ is
+Cauchy, and its limit $x$ has $Rx=\lim Rx_n$. If $y$ is orthogonal to the range, then $\ip{\adj{R}y}{x}=\ip{y}{Rx}=0$ for
+all $x$, so $\adj{R}y=0$. As $\adj{R}=Q-\conj{z}\one$, $\langle2\rangle2$ gives $y=0$. A closed subspace with zero orthogonal
+complement is $H$. The inverse has norm at most $1/d$.
+\qedstep{2}
+\pf By $\langle2\rangle3$ no $z\notin[0,1]$ is in the spectrum.
+
+\step{1}{2} (Calculus on $[0,1]$) Let $Q$ be as in $\langle1\rangle1$ and $g,h\in\Cont{[0,1]}$. Let $g(Q)$ be the value at $Q$
+of any function $\CC\to\CC$ that agrees with $g$ on $[0,1]$. Then (a) $g(Q)$ is defined and does not depend on the
+choice of that function; (b) $(g-h)(Q)=g(Q)-h(Q)$; (c) $\norm{g(Q)}\le\norm{g}_\infty$; (d) if $g(x)=\sum_{k=0}^nc_kx^k$ on
+$[0,1]$ with $c_k\in\CC$, then $g(Q)=\sum_{k=0}^nc_kQ^k$.
+\pf $Q$ is self-adjoint, hence normal, and its spectrum is in $[0,1]$ by $\langle1\rangle1$. A function that agrees with $g$
+on $[0,1]$ is continuous on the spectrum, and by \tref{mathlib-cfc-calculus} its value at $Q$ exists and depends only
+on its restriction to the spectrum. This is (a). Additivity in \tref{mathlib-cfc-calculus} for $g=(g-h)+h$ is
+(b). The norm bound there with $c=\norm{g}_\infty\ge0$ is (c), and its polynomial rule is (d).
+
+\step{1}{3} (Isometries) Let $V\colon H\to G$ be an isometry of Hilbert spaces. Then $\adj{V}V=\one$, $\norm{V}\le1$ and
+$\norm{\adj{V}}\le1$. For $S\in\BH{H}$, $\norm{VS\adj{V}}\le\norm{S}$, and $(VS\adj{V})^k=VS^k\adj{V}$ for every integer
+$k\ge1$.
+\pf The first three claims are the definition of an isometry and $\norm{\adj{V}}=\norm{V}$. They give
+$\norm{VS\adj{V}}\le\norm{S}$. The power formula is trivial for $k=1$, and
+$VS^k\adj{V}\,VS\adj{V}=VS^k(\adj{V}V)S\adj{V}=VS^{k+1}\adj{V}$ is the induction step. For $k=0$ the formula fails unless
+$V\adj{V}=\one$.
+
+\step{1}{4} (Output \textbf{consequences}, first half) $\norm{Y_i-Y}\to0$ along $l$.
+\pf By \mref{extended-trace-norm.norm}, $\norm{Y_i-Y}\le\xtnorm{Y_i-Y}$ in $[0,\infty]$ for every $i$. By
+\dref{heat-limit}, for each real $\varepsilon>0$ eventually $\xtnorm{Y_i-Y}<\varepsilon$, hence $\norm{Y_i-Y}<\varepsilon$.
+
+\step{1}{5} (Output \textbf{consequences}, second half) $\Tr X_i\to\xtnorm{X}$ along $l$, as real numbers.
+\step{2}{1} For every $i$, $\Tr X_i$ is a nonnegative real number and $\xtnorm{Y_i}=\xtnorm{X_i}=\Tr X_i<\infty$.
+\pf The first equality is \mref{extended-trace-norm.isometry} with $V=W=j_i$. The second one, and that $\Tr X_i$ is
+a nonnegative real, is \mref{trace-in-bases.finite}, as $K_i$ is finite-dimensional and $X_i\ge0$.
+\step{2}{2} $\xtnorm{Y}=\xtnorm{X}<\infty$.
+\pf \mref{extended-trace-norm.isometry} with $V=W=J$, and \dref{heat-limit}.
+\step{2}{3} For every $i$, $\xtnorm{Y_i}\le\xtnorm{Y}+\xtnorm{Y_i-Y}$ and $\xtnorm{Y}\le\xtnorm{Y_i}+\xtnorm{Y_i-Y}$ in
+$[0,\infty]$.
+\pf Use the triangle inequality of \mref{extended-trace-norm.norm} for $Y_i=Y+(Y_i-Y)$ and for $Y=Y_i+(Y-Y_i)$. Its
+homogeneity with $c=-1$ gives $\xtnorm{Y-Y_i}=\xtnorm{Y_i-Y}$.
+\step{2}{4} If $\xtnorm{Y_i-Y}<\varepsilon$ with a real $\varepsilon>0$, then the real numbers $\Tr X_i$ and $\xtnorm{X}$
+satisfy $\abs{\Tr X_i-\xtnorm{X}}<\varepsilon$.
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ and the assumption, all terms in $\langle2\rangle3$ are finite. So both
+inequalities hold between real numbers, where $\xtnorm{Y_i}=\Tr X_i$ and $\xtnorm{Y}=\xtnorm{X}$. Subtract.
+\qedstep{2}
+\pf By \dref{heat-limit} the assumption of $\langle2\rangle4$ holds eventually for each real $\varepsilon>0$.
+
+\step{1}{6} (Differences) For $g\in\Cont{[0,1]}$ let $D_i(g)=j_ig(X_i)\adj{j_i}-Jg(X)\adj{J}\in\BH{G}$. For all $i$ and all
+$g,h\in\Cont{[0,1]}$, $\norm{D_i(g)}\le\norm{D_i(h)}+2\norm{g-h}_\infty$.
+\pf By \dref{heat-limit}, $\langle1\rangle2$ applies to $X_i$ and to $X$. Part (b) gives $D_i(g)-D_i(h)=D_i(g-h)$. By
+$\langle1\rangle3$ and $\langle1\rangle2$(c),
+$\norm{D_i(g-h)}\le\norm{(g-h)(X_i)}+\norm{(g-h)(X)}\le2\norm{g-h}_\infty$.
+
+\step{1}{7} (Polynomials without constant term) Let $n\ge1$, $c_1,\dots,c_n\in\CC$ and $p(x)=\sum_{k=1}^nc_kx^k$ on $[0,1]$.
+Then $j_ip(X_i)\adj{j_i}=\sum_{k=1}^nc_kY_i^k$ for every $i$, $Jp(X)\adj{J}=\sum_{k=1}^nc_kY^k$, and $\norm{D_i(p)}\to0$ along
+$l$.
+\pf By $\langle1\rangle2$(d), $p(X_i)=\sum_{k=1}^nc_kX_i^k$ and $p(X)=\sum_{k=1}^nc_kX^k$. Every exponent is at least $1$, so
+$\langle1\rangle3$ with $V=j_i$ and with $V=J$ gives the two formulas. By $\langle1\rangle4$, $Y_i\to Y$ in the normed algebra
+$\BH{G}$. Products and finite linear combinations are continuous there, so $\sum_kc_kY_i^k\to\sum_kc_kY^k$.
+
+\step{1}{8} (Approximation) Let $g\in\Cont{[0,1]}$ with $g(0)=0$ and $\delta>0$. There are $n\ge1$ and $c_1,\dots,c_n\in\CC$ such
+that $p(x)=\sum_{k=1}^nc_kx^k$ satisfies $\norm{g-p}_\infty\le\delta$.
+\pf By \tref{mathlib-weierstrass} on $[0,1]$ there are real polynomials $a,b$ with $\abs{a(x)-\RePart g(x)}<\delta/4$ and
+$\abs{b(x)-\ImPart g(x)}<\delta/4$ for $x\in[0,1]$. Let $q=a+\ii b$, a complex polynomial, so $\abs{q(x)-g(x)}<\delta/2$ on
+$[0,1]$. In particular $\abs{q(0)}=\abs{q(0)-g(0)}<\delta/2$. Then $p=q-q(0)$ has no constant term and
+$\abs{p(x)-g(x)}\le\abs{q(x)-g(x)}+\abs{q(0)}<\delta$. If $q$ is constant, then $p=0$, with $n=1$ and $c_1=0$.
+
+\step{1}{9} (Output \textbf{functions}) Let $F\subset\Cont{[0,1]}$ be norm-compact with $g(0)=0$ for all
+$g\in F$, and let $\varepsilon>0$. Eventually along $l$, $\norm{D_i(g)}<\varepsilon$ for all $g\in F$.
+\step{2}{1} There are $N\in\NN$ and $g_1,\dots,g_N\in F$ such that every $g\in F$ has some $m$ with
+$\norm{g-g_m}_\infty<\varepsilon/8$.
+\pf The open balls of radius $\varepsilon/8$ around the points of the compact set $F$ cover it, so finitely
+many of them do. For $F=\emptyset$ take $N=0$.
+\step{2}{2} For each $m$ there is a polynomial $p_m$ without constant term, as in $\langle1\rangle7$, with
+$\norm{g_m-p_m}_\infty\le\varepsilon/8$.
+\pf $g_m\in F$, so $g_m(0)=0$, and $\langle1\rangle8$ applies with $\delta=\varepsilon/8$.
+\step{2}{3} Eventually along $l$, $\norm{D_i(p_m)}<\varepsilon/2$ for all $m\in\{1,\dots,N\}$.
+\pf By $\langle1\rangle7$ this holds eventually for each $m$, and there are finitely many $m$. For $N=0$ it holds for all $i$.
+\qedstep{2}
+\pf Let $i$ be as in $\langle2\rangle3$ and $g\in F$. Choose $m$ by $\langle2\rangle1$. Then
+$\norm{g-p_m}_\infty\le\varepsilon/4$ by $\langle2\rangle1$ and $\langle2\rangle2$, and $\langle1\rangle6$ with $h=p_m$ gives
+$\norm{D_i(g)}<\varepsilon/2+2\cdot\varepsilon/4=\varepsilon$. The choice of $i$ did not depend on $g$.
+
+\step{1}{10} (The functions $g_t$) For $t\in\RR$ let $g_t(0)=0$ and $g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$. Then
+$g_t\in\Cont{[0,1]}$, and $\norm{g_t-g_s}_\infty\le\abs{t-s}$ for all $s,t\in\RR$. For every $T\in\RR$ the set
+$\{g_t:-T\le t\le T\}$ is norm-compact in $\Cont{[0,1]}$.
+\step{2}{1} $g_t$ is continuous on $[0,1]$.
+\pf On $(0,1]$ it is composed of continuous functions. At $0$, $\abs{g_t(x)-g_t(0)}=x$ for all $x\in[0,1]$,
+because $t\log x$ is real.
+\step{2}{2} $x\abs{\log x}\le1$ for $0<x\le1$.
+\pf $\log u\le u-1$ for $u>0$. With $u=1/x$ this is $\abs{\log x}=-\log x\le1/x-1$, so $x\abs{\log x}\le1-x\le1$.
+\step{2}{3} $\abs{\ee^{-\ii a}-\ee^{-\ii b}}\le\abs{a-b}$ for real $a,b$.
+\pf The left side is $\abs{\ee^{-\ii(a-b)}-1}=2\abs{\sin((a-b)/2)}$, and $\abs{\sin u}\le\abs{u}$.
+\step{2}{4} $\abs{g_t(x)-g_s(x)}\le\abs{t-s}$ for all $x\in[0,1]$.
+\pf For $x=0$ the left side is $0$. For $x>0$ it is
+$x\abs{\ee^{-\ii t\log x}-\ee^{-\ii s\log x}}\le x\abs{\log x}\abs{t-s}\le\abs{t-s}$ by $\langle2\rangle3$ and $\langle2\rangle2$.
+\qedstep{2}
+\pf By $\langle2\rangle1$ and $\langle2\rangle4$ the map $\RR\to\Cont{[0,1]}$, $t\mapsto g_t$, is defined and Lipschitz, hence
+continuous. The set is the image of the interval $\{t:-T\le t\le T\}$, which is compact, and empty for $T<0$.
+
+\step{1}{11} (Dense range) For all $\xi\in\Hlim$ and $\delta>0$ there is $\eta\in\Hlim$ with $\norm{\xi-X\eta}<\delta$.
+\pf Let $\zeta$ be orthogonal to the range of $X$. As $X$ is self-adjoint, $\ip{X\zeta}{x}=\ip{\zeta}{Xx}=0$ for all
+$x$, so $X\zeta=0$, and $\zeta=0$ because $X$ is injective. The closure $M$ of the range is a closed
+subspace, so $\xi=\xi_0+\zeta$ with $\xi_0\in M$ and $\zeta$ orthogonal to $M$. Hence $\zeta=0$ and $\xi\in M$.
+
+\step{1}{12} (Moving the heat through $\adj{j_i}J$) For all $i$ and $\eta\in\Hlim$,
+$\norm{\adj{j_i}JX\eta-X_i\adj{j_i}J\eta}\le\norm{Y_i-Y}\,\norm{\eta}$.
+\pf By $\langle1\rangle3$, $\adj{J}J=\one$ and $\adj{j_i}j_i=\one$, so $YJ\eta=JX\eta$ and $\adj{j_i}Y_i=X_i\adj{j_i}$. Hence the
+vector on the left is $\adj{j_i}(Y-Y_i)J\eta$. Now $\norm{\adj{j_i}}\le1$ and $\norm{J\eta}=\norm{\eta}$.
+
+\step{1}{13} (Times on the range of $X$) For all $i$, $t\in\RR$ and $\eta\in\Hlim$,
+$\norm{j_i\Ug{X_i}{t}\adj{j_i}JX\eta-J\Ug{X}{t}X\eta}\le\big(\norm{Y_i-Y}+\norm{D_i(g_t)}\big)\norm{\eta}$.
+\step{2}{1} $\Ug{X_i}{t}$ and $\Ug{X}{t}$ are unitary, $\Ug{X_i}{t}X_i=g_t(X_i)$ and $\Ug{X}{t}X=g_t(X)$.
+\pf \mref{strip-generator-calculus.basic} for $X_i$ on $K_i$ and for $X$ on $\Hlim$. Both are injective and between $0$
+and $\one$ by \dref{heat-limit}. The operators are those of \dref{strip-unitary}, and $g_t$ is the function of
+$\langle1\rangle10$.
+\step{2}{2} $j_i\Ug{X_i}{t}\adj{j_i}JX\eta-J\Ug{X}{t}X\eta
+=j_i\Ug{X_i}{t}\big(\adj{j_i}JX\eta-X_i\adj{j_i}J\eta\big)+D_i(g_t)J\eta$.
+\pf By $\langle2\rangle1$, $j_i\Ug{X_i}{t}X_i\adj{j_i}J\eta=j_ig_t(X_i)\adj{j_i}J\eta$. By $\langle2\rangle1$ and $\adj{J}J=\one$,
+$J\Ug{X}{t}X\eta=Jg_t(X)\adj{J}J\eta$. The difference of these two vectors is $D_i(g_t)J\eta$.
+\qedstep{2}
+\pf In $\langle2\rangle2$, $j_i$ and $\Ug{X_i}{t}$ preserve norms, so $\langle1\rangle12$ bounds the first term by
+$\norm{Y_i-Y}\,\norm{\eta}$. The second one is at most $\norm{D_i(g_t)}\,\norm{J\eta}=\norm{D_i(g_t)}\,\norm{\eta}$.
+
+\step{1}{14} (Output \textbf{unitary}) Let $\xi\in\Hlim$, $T\in\RR$ and $\varepsilon>0$. Eventually along $l$,
+$\norm{j_i\Ug{X_i}{t}\adj{j_i}J\xi-J\Ug{X}{t}\xi}<\varepsilon$ for all $t$ with $-T\le t\le T$. For $T>0$ the supremum of this
+norm over $\abs{t}\le T$ tends to $0$ along $l$.
+\step{2}{1} Let $E_{i,t}=j_i\Ug{X_i}{t}\adj{j_i}J-J\Ug{X}{t}\colon\Hlim\to G$. Then $\norm{E_{i,t}}\le2$ for all $i$ and $t$.
+\pf Each of the two terms is a product of operators of norm at most $1$, by $\langle1\rangle3$ and because
+$\Ug{X_i}{t}$ and $\Ug{X}{t}$ are unitary (\mref{strip-generator-calculus.basic}).
+\step{2}{2} There is $\eta\in\Hlim$ with $\norm{\xi-X\eta}<\varepsilon/8$. Fix it and let $c=\norm{\eta}+1>0$.
+\pf $\langle1\rangle11$.
+\step{2}{3} Eventually along $l$, $\norm{Y_i-Y}<\varepsilon/(4c)$, and $\norm{D_i(g_t)}<\varepsilon/(4c)$ for all $t$ with
+$-T\le t\le T$.
+\pf The first claim is $\langle1\rangle4$. By $\langle1\rangle10$ the set $\{g_t:-T\le t\le T\}$ is norm-compact, and
+$g_t(0)=0$. So $\langle1\rangle9$ gives the second one. The vector $\eta$ was fixed before $i$.
+\step{2}{4} For $i$ as in $\langle2\rangle3$ and $-T\le t\le T$, $\norm{E_{i,t}\xi}\le3\varepsilon/4$.
+\pf $\norm{E_{i,t}\xi}\le\norm{E_{i,t}(\xi-X\eta)}+\norm{E_{i,t}X\eta}$. The first term is at most $\varepsilon/4$ by
+$\langle2\rangle1$ and $\langle2\rangle2$. The second one is at most $2\,\varepsilon/(4c)\,\norm{\eta}\le\varepsilon/2$ by
+$\langle1\rangle13$, $\langle2\rangle3$ and $\norm{\eta}\le c$.
+\qedstep{2}
+\pf $3\varepsilon/4<\varepsilon$ gives the first claim. For $T>0$ the supremum is over a nonempty set, and by
+$\langle2\rangle4$ it is eventually at most $3\varepsilon/4<\varepsilon$. This is the second claim, as $\varepsilon>0$ was
+arbitrary.
+
+\step{1}{15} (Output \textbf{identity}) For every $\xi\in\Hlim$, $j_i\adj{j_i}J\xi\to J\xi$ along $l$.
+\pf By \mref{strip-generator-calculus.basic} the operators $\Ug{X_i}{0}$ and $\Ug{X}{0}$ are unitary and equal to their
+squares, so they are $\one$. Apply $\langle1\rangle14$ with $T=0$ and $t=0$: for each $\varepsilon>0$, eventually
+$\norm{j_i\adj{j_i}J\xi-J\xi}<\varepsilon$.
+
+\qedstep{1}
+\pf \textbf{consequences} is $\langle1\rangle4$ and $\langle1\rangle5$, \textbf{functions} is $\langle1\rangle9$, \textbf{unitary} is
+$\langle1\rangle14$ and \textbf{identity} is $\langle1\rangle15$.
+\end{proof}
+\begin{remark}
+The hypothesis $g(0)=0$ is used in $\langle1\rangle8$, to remove the constant term, and it cannot be dropped. Let $G=\Hlim$ be
+the square-summable sequences with standard basis $(b_k)_{k\in\NN}$, $J=\one$, $Xb_k=2^{-k}b_k$, $K_n$ the span of
+$b_0,\dots,b_{n-1}$, $j_n$ the inclusion, $X_n$ the restriction of $X$, and $n\to\infty$. This is a heat limit, as the trace norm of the
+difference is $\sum_{k\ge n}2^{-k}$. For $g=1$ the difference $j_n\adj{j_n}-\one$ has norm $1$ for every $n$. For the same
+reason \textbf{identity} and \textbf{unitary} are not claimed uniformly in $\xi$, nor for vectors of $G$ outside
+$\ran{J}$.
+\end{remark}

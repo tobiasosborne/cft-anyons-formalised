@@ -1,0 +1,466 @@
+\modulehead{heat-bands}{Low energy bands converge in norm and carry all but a small part of the heat}
+\begin{statement}
+\textbf{regular.} Let $H$ be a complex Hilbert space, $X\in\BH{H}$ with $0\le X\le\one$ and
+$\xtnorm{X}<\infty$, and let $r\in\RR$ with $r>0$. Then the real spectrum of $X$ has finitely many
+points in $[r,\infty)$, and if $r$ is not in the real spectrum of $X$ then $\ran{\band{X}{r}}$ is
+finite-dimensional.
+
+For \textbf{bands} and \textbf{tail} let a heat limit (\dref{heat-limit}) be given: a filter $l$ on an index
+set, finite-dimensional $K_i$ with injective $0\le X_i\le\one$, complex Hilbert spaces $G$ and $\Hlim$
+with an injective $0\le X\le\one$ on $\Hlim$, and isometries $j_i\colon K_i\to G$, $J\colon\Hlim\to G$,
+such that $\xtnorm{X}<\infty$ and $\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. The filter is
+arbitrary.
+
+\textbf{bands.} Let $r\in\RR$ with $0<r\le1$ and $r$ not in the real spectrum of $X$. Then
+$j_i\band{X_i}{r}\adj{j_i}\to J\band{X}{r}\adj{J}$ in operator norm along $l$, and eventually
+$\dimn{\ran{\band{X_i}{r}}}=\dimn{\ran{\band{X}{r}}}$.
+
+\textbf{tail.} Let $\varepsilon\in\RR$ with $\varepsilon>0$. There is $r_0\in(0,1]$ such that for every
+$r\in(0,r_0]$, eventually along $l$,
+$\RePart\Tr\big(X_i(\one-\band{X_i}{r})\big)\le\varepsilon$, where the trace is on $K_i$.
+\end{statement}
+\begin{proof}
+Operators are bounded. Finite-dimensional inner product spaces are Hilbert spaces. For a self-adjoint
+operator $Q$ let $\Sigma_Q$ be its real spectrum, and for $f\colon\RR\to\RR$ continuous on $\Sigma_Q$
+let $f(Q)$ be its value in the real continuous functional calculus. ``Eventually'' means for all $i$ in
+some member of $l$. Finitely many eventual statements hold eventually together, and if $A\subset B$ are
+sets of indices and $A$ is in $l$ then $B$ is in $l$. No step uses that $l$ is nontrivial; for $l=\bot$
+every eventual statement in the proof is obtained from another one by such an inclusion or a finite
+intersection. A nonnegative real is also read as an element of $[0,\infty]$, and a finite element of
+$[0,\infty]$ is also read as the nonnegative real with that image.
+
+\step{1}{1} (Spectrum in $[0,1]$) Let $H$ be a complex Hilbert space and $Q\in\BH{H}$ with
+$0\le Q\le\one$. Then $Q$ is self-adjoint and $\Sigma_Q\subset[0,1]$.
+\pf That $0\le Q$ forces $Q$ self-adjoint is the meaning of the order: $Q-0$ is self-adjoint and
+$\RePart\ip{x}{Qx}\ge0$ for all $x$. By \tref{mathlib-cfc-order} with $r=0$, $0\le Q$ gives $0\le x$
+for all $x\in\Sigma_Q$, and with $r=1$, $Q\le\one$ gives $x\le1$ for all $x\in\Sigma_Q$. If $H=0$ there
+is nothing to exclude: the two implications are read for the points of $\Sigma_Q$, if any.
+
+\step{1}{2} (CFC adjoint, order and lower norm bound) Let $Q$ be as in $\langle1\rangle1$ and let
+$f,g\colon\RR\to\RR$ be continuous on $\Sigma_Q$. Then (a) $\adj{f(Q)}=f(Q)$; (b) if $f(x)\le g(x)$
+for all $x\in\Sigma_Q$ then $f(Q)\le g(Q)$; (c) if $\lambda\in\Sigma_Q$ then
+$\abs{f(\lambda)}\le\norm{f(Q)}$.
+\pf $Q$ is self-adjoint by $\langle1\rangle1$ and $f$ is real, so (a) is
+\tref{mathlib-cfc-star-nonneg}, which also gives $h(Q)\ge0$ for every real $h$ with $h\ge0$ on
+$\Sigma_Q$. Part (c) is \tref{mathlib-cfc-norm-attained} for the real calculus of the self-adjoint
+$Q$, $f$ being continuous on $\Sigma_Q$. For (b), put $h=g-f$, which is continuous on $\Sigma_Q$
+and $h\ge0$ there, so $h(Q)\ge0$ as just noted; since $h+f=g$ pointwise, the additivity in
+\tref{mathlib-cfc-calculus} gives $h(Q)+f(Q)=g(Q)$, i.e. $f(Q)\le g(Q)$. No other step uses a
+spectral theorem, spectral mapping, or compactness.
+
+\step{1}{3} (CFC algebra) Let $Q$ be as in $\langle1\rangle1$ and $f,g,h\colon\RR\to\RR$ continuous on
+$\Sigma_Q$. Then (a) if $f=g$ on $\Sigma_Q$ then $f(Q)=g(Q)$; (b) if $f+g=h$ pointwise then
+$f(Q)+g(Q)=h(Q)$; (c) $(fg)(Q)=f(Q)g(Q)$, in particular $f(Q)$ and $g(Q)$ commute; (d) the identity
+function gives $Q$ and a constant function $c\in\RR$ gives $c\one$; (e) if $\abs{f(x)}\le c$ on
+$\Sigma_Q$ with $c\ge0$ then $\norm{f(Q)}\le c$.
+\pf All parts are \tref{mathlib-cfc-calculus} for the self-adjoint $Q$ of $\langle1\rangle1$: its value
+depends only on the function on the spectrum, which is (a); additivity is (b); multiplicativity is
+(c), and commutation follows because $fg=gf$ pointwise; the identity and polynomial rules are (d),
+the constant $c$ being the polynomial with only a constant term; the norm bound there is (e).
+In particular, for $c\in\RR$ the product of the constant function $c$ with $f$ gives
+$(cf)(Q)=c\,f(Q)$ as an operator, by (c) and (d). A
+difference is used only in the form (b): if $u$ is continuous on $\Sigma_Q$ and $u+f=g$ pointwise,
+then $u(Q)=g(Q)-f(Q)$ by rearranging (b).
+
+\step{1}{4} (Lower bound on a range) Let $Q$ be as in $\langle1\rangle1$, let $r'>0$ and let
+$\varphi\colon\RR\to\RR$ be continuous on $\Sigma_Q$ with $x\varphi(x)^2\ge r'\varphi(x)^2$ for all
+$x\in\Sigma_Q$. Then $\RePart\ip{y}{Qy}\ge r'\norm{y}^2$ for every $y\in\ran{\varphi(Q)}$.
+\step{2}{1} For $y=\varphi(Q)x$ one has $\ip{y}{Qy}=\ip{x}{u(Q)x}$ and $\norm{y}^2=\ip{x}{v(Q)x}$,
+where $u(x)=x\varphi(x)^2$ and $v(x)=\varphi(x)^2$.
+\pf By $\langle1\rangle2$(a), $\adj{\varphi(Q)}=\varphi(Q)$, so
+$\ip{y}{Qy}=\ip{x}{\varphi(Q)Q\varphi(Q)x}$ and $\ip{y}{y}=\ip{x}{\varphi(Q)^2x}$. By
+$\langle1\rangle3$(c) and (d), $\varphi(Q)Q\varphi(Q)=u(Q)$ and $\varphi(Q)^2=v(Q)$, since the
+corresponding products of functions are $u$ and $v$ pointwise, and all of them are continuous on
+$\Sigma_Q$ because $\varphi$ and the identity are.
+\qedstep{2}
+\pf The function $u-r'v$ is continuous on $\Sigma_Q$ and nonnegative there by the hypothesis, and
+$(u-r'v)+r'v=u$ pointwise. By $\langle1\rangle2$(b) and $\langle1\rangle3$(b) the operator
+$u(Q)-r'v(Q)$ is $\ge0$, so $\RePart\ip{x}{(u(Q)-r'v(Q))x}\ge0$ for all $x$. With $\langle2\rangle1$
+this is the claim, and $\ip{y}{Qy}$ is real because $Q$ is self-adjoint.
+
+\step{1}{5} (Finitely many spectral points above $r$) Let $Q$ be as in $\langle1\rangle1$ with
+$\xtnorm{Q}<\infty$ (\dref{extended-trace-norm}) and let $r>0$. Then $\Sigma_Q\cap[r,\infty)$ is finite.
+\step{2}{1} Let $n\ge1$ and let $\lambda_1,\dots,\lambda_n\in\Sigma_Q$ be distinct with
+$\lambda_k\ge r$ for all $k$. There are $\delta>0$ and continuous $\varphi_k\colon\RR\to\RR$ with
+$\varphi_k(\lambda_k)=1$, $0\le\varphi_k\le1$, $\varphi_k(x)=0$ for $\abs{x-\lambda_k}\ge\delta$, the
+closed intervals $[\lambda_k-\delta,\lambda_k+\delta]$ pairwise disjoint and contained in
+$(r/2,\infty)$.
+\pf If $n=1$ put $\delta=r/3$. If $n\ge2$ put
+$\delta=\min\big(r/3,\min_{k\ne j}\abs{\lambda_k-\lambda_j}/3\big)$, which is positive because the
+$\lambda_k$ are distinct and there are finitely many pairs. For $k\ne j$,
+$\abs{\lambda_k-\lambda_j}\ge3\delta$, so the intervals of radius $\delta$ are disjoint. Since
+$\lambda_k\ge r$ and $\delta\le r/3$, $\lambda_k-\delta\ge2r/3>r/2$. Put
+$\varphi_k(x)=\max(0,1-\abs{x-\lambda_k}/\delta)$, which is continuous and has the stated values.
+\step{2}{2} Let $P_k=\varphi_k(Q)$. Then $P_k\ne0$ for all $k$, and $P_kP_j=0$ for $k\ne j$, so the
+subspaces $\ran{P_k}$ are pairwise orthogonal.
+\pf By $\langle1\rangle2$(c) at $\lambda_k\in\Sigma_Q$,
+$1=\abs{\varphi_k(\lambda_k)}\le\norm{P_k}$, so $P_k\ne0$. For $k\ne j$ the product
+$\varphi_k\varphi_j$ is the zero function: if $\varphi_k(x)\ne0$ then
+$\abs{x-\lambda_k}<\delta$, so $x$ is not in $[\lambda_j-\delta,\lambda_j+\delta]$ by
+$\langle2\rangle1$ and $\varphi_j(x)=0$. By $\langle1\rangle3$(c) and (d), $P_kP_j=0$. For
+$y=P_kx$ and $z=P_jw$ we get $\ip{y}{z}=\ip{x}{P_kP_jw}=0$ using $\langle1\rangle2$(a).
+\step{2}{3} Let $V=\ran{P_1}+\cdots+\ran{P_n}$. Then $\RePart\ip{y}{Qy}\ge(r/2)\norm{y}^2$ for all
+$y\in V$.
+\pf Write $y=\sum_{k=1}^ny_k$ with $y_k\in\ran{P_k}$, which is the definition of the sum of
+subspaces. For each $k$, $\langle1\rangle4$ applies to $\varphi_k$ with $r'=r/2$: if
+$x\in\Sigma_Q$ and $\varphi_k(x)\ne0$ then $x\in[\lambda_k-\delta,\lambda_k+\delta]\subset(r/2,\infty)$
+by $\langle2\rangle1$, so $x\varphi_k(x)^2\ge(r/2)\varphi_k(x)^2$, and if $\varphi_k(x)=0$ both
+sides are $0$. Hence $\RePart\ip{y_k}{Qy_k}\ge(r/2)\norm{y_k}^2$. For $k\ne j$ the mixed terms
+vanish: with $y_k=P_kx_k$ and $y_j=P_jx_j$,
+$\ip{y_k}{Qy_j}=\ip{x_k}{P_kQP_jx_j}=0$ because $P_kQP_j$ is the value of
+$x\mapsto\varphi_k(x)\,x\,\varphi_j(x)$ at $Q$, hence $0$
+by $\langle1\rangle3$(c), the product of the three functions being zero pointwise as in
+$\langle2\rangle2$. Expanding $\ip{y}{Qy}$ by sesquilinearity, only the diagonal terms survive.
+By $\langle2\rangle2$ the $y_k$ are pairwise orthogonal, so
+$\norm{y}^2=\sum_k\norm{y_k}^2$ by finite induction on the two-vector identity
+$\norm{a+b}^2=\norm{a}^2+\norm{b}^2$ for $\ip{a}{b}=0$. Summing the diagonal bounds gives the claim;
+no uniqueness of the writing of $y$ is needed.
+\step{2}{4} With $V$ as in $\langle2\rangle3$, $(r/2)\,n\le\xtnorm{Q}$ read as a real number, for
+every list as in $\langle2\rangle1$.
+\pf Apply \mref{trace-in-bases.few_large} to $Q$, $V$ and $r/2>0$: the hypothesis is
+$\langle2\rangle3$ and $\xtnorm{Q}<\infty$ is assumed, so $V$ is finite-dimensional and
+$(r/2)\dimn{V}\le\xtnorm{Q}$ as real numbers. It remains that $n\le\dimn{V}$. By $\langle2\rangle2$,
+$P_k\ne0$, so choose $x_k$ with $P_kx_k\ne0$ and put $e_k=P_kx_k/\norm{P_kx_k}\in\ran{P_k}\subset V$;
+then $\norm{e_k}=1$ and the $e_k$ are pairwise orthogonal by $\langle2\rangle2$. They are linearly
+independent: if $\sum_kc_ke_k=0$, taking the inner product with $e_j$ gives $c_j=0$ for each $j$.
+A finite-dimensional space has no linearly independent family with more than $\dimn{V}$ members,
+so $n\le\dimn{V}$.
+\qedstep{2}
+\pf For $n=0$ there is nothing to bound. By $\langle2\rangle4$ every finite subset of
+$\Sigma_Q\cap[r,\infty)$ has at most $N$ elements, where $N$ is any natural number with
+$N\ge2\xtnorm{Q}/r$ as reals; such an $N$ exists because $\xtnorm{Q}<\infty$. If the set were
+infinite it would contain a subset with $N+1$ distinct elements, by choosing its elements one at a
+time, contradicting the bound. Hence it is finite. This covers $Q=0$ and $H=0$: then the assumed
+lists in $\langle2\rangle1$ either do not exist or $\langle2\rangle4$ bounds them, and in either case
+the conclusion is the bound just proved.
+
+\step{1}{6} (The band is a finite rank projection) Let $Q$ be as in $\langle1\rangle5$ and $r>0$.
+Let $\chi_r\colon\RR\to\RR$ be $1$ on $[r,\infty)$ and $0$ on $(-\infty,r)$. Then (a) $\chi_r$ is
+continuous on $\Sigma_Q$; (b) when $0<r\le1$ and ($H$ is finite-dimensional or $r\notin\Sigma_Q$), so that
+$\band{Q}{r}$ is as in \dref{energy-band}, $\band{Q}{r}=\chi_r(Q)$ is a projection, it commutes with
+$Q$, both $Q\band{Q}{r}\ge0$ and $Q(\one-\band{Q}{r})\ge0$, and $\ran{\band{Q}{r}}$ is
+finite-dimensional.
+\step{2}{1} $\chi_r$ is locally constant on $\Sigma_Q$, hence continuous on $\Sigma_Q$.
+\pf Let $F=\Sigma_Q\cap[r/2,\infty)$, finite by $\langle1\rangle5$ at $r/2>0$, and let
+$s\in\Sigma_Q$. If $s<r$, then with $\delta=(r-s)/2>0$ every point of $\Sigma_Q\cap(s-\delta,s+\delta)$
+is $<r$, so $\chi_r$ is constantly $0$ there. If $s\ge r$, then $s\in F$; put
+$\delta=\min\big(r/2,\min_{t\in F,\,t\ne s}\abs{s-t}/2\big)>0$, the inner minimum being omitted if
+$F=\{s\}$. If $t\in\Sigma_Q\cap(s-\delta,s+\delta)$ then $t>s-r/2\ge r/2$, so $t\in F$, and
+$\abs{t-s}<\delta$ forces $t=s$; hence $\chi_r$ is constantly $1$ on that intersection. A function
+that is constant on a relative neighbourhood of each point of $\Sigma_Q$ is continuous on
+$\Sigma_Q$. In particular no gap at $r$ is needed for this continuity when $\xtnorm{Q}<\infty$:
+$F$ being finite isolates every spectral point at or above $r/2$.
+\step{2}{2} Under the hypothesis of (b), $P=\band{Q}{r}$ satisfies $\adj{P}=P=P^2$ and $PQ=QP$, and
+$QP=(x\chi_r(x))(Q)\ge0$, $Q(\one-P)=(x(1-\chi_r(x)))(Q)\ge0$.
+\pf By \dref{energy-band}, $P$ is the value at $Q$ of the function that is $1$ on $[r,1]$ and $0$ on
+$[0,r)$; on $\Sigma_Q\subset[0,1]$ that function agrees with $\chi_r$, so $P=\chi_r(Q)$ by
+$\langle1\rangle3$(a), using $\langle2\rangle1$ for the continuity on $\Sigma_Q$ that the calculus
+needs. Then $\adj{P}=P$ is $\langle1\rangle2$(a); $P^2=P$ is $\langle1\rangle3$(c) because
+$\chi_r^2=\chi_r$ pointwise; $PQ=QP$ is the commutation in $\langle1\rangle3$(c). The products are
+$\langle1\rangle3$(c) applied to $x\mapsto x$ times $\chi_r$ and $1-\chi_r$, where $1-\chi_r$ is
+continuous on $\Sigma_Q$ by $\langle2\rangle1$ and its value is $\one-P$ by $\langle1\rangle3$(b)
+applied to $(1-\chi_r)+\chi_r=1$. Both functions $x\chi_r(x)$ and $x(1-\chi_r(x))$ are $\ge0$ on
+$\Sigma_Q\subset[0,1]$, so the two operators are $\ge0$ by $\langle1\rangle2$(b) with the zero
+function.
+\qedstep{2}
+\pf Part (a) is $\langle2\rangle1$ and the algebraic claims of (b) are $\langle2\rangle2$. For the
+rank, $\langle1\rangle4$ applies to $\varphi=\chi_r$ with $r'=r$: for $x\in\Sigma_Q$,
+$x\chi_r(x)^2=x\chi_r(x)\ge r\chi_r(x)=r\chi_r(x)^2$ because either $\chi_r(x)=0$ or $x\ge r$. Hence
+$\RePart\ip{y}{Qy}\ge r\norm{y}^2$ for $y\in\ran{P}$, and \mref{trace-in-bases.few_large} with
+$\xtnorm{Q}<\infty$ gives that $\ran{P}$ is finite-dimensional. The cases $P=0$ (empty band, for
+instance $Q=0$ with $r>0$) and $P=\one$ (whole space, possible only if already
+$\RePart\ip{y}{Qy}\ge r\norm{y}^2$ on all of $H$) are included: the argument is about $\ran{P}$ in
+both cases. If $r>1$, the case not named in \dref{energy-band}, then $\chi_r$ is $0$ on
+$\Sigma_Q\subset[0,1]$, so the calculus value $\chi_r(Q)$, which is the Lean form of $\band{Q}{r}$ in
+that definition, is $0$ by $\langle1\rangle3$(a) and (d); its range is $0$ and it is a projection
+commuting with $Q$ with $Q\chi_r(Q)=0$.
+
+\step{1}{7} (Output \textbf{regular}) Let $X$ and $r$ be as in \textbf{regular}. Then
+$\Sigma_X\cap[r,\infty)$ is finite, and if $r\notin\Sigma_X$ then $\ran{\band{X}{r}}$ is
+finite-dimensional.
+\pf The first claim is $\langle1\rangle5$ with $Q=X$. For the second, if $r\le1$ use
+$\langle1\rangle6$(b) with $Q=X$, whose hypothesis $r\notin\Sigma_X$ is exactly the one assumed; if
+$r>1$ use the last part of the proof of $\langle1\rangle6$, where the band is $0$. Note that
+$\langle1\rangle6$ in fact gives the finite rank for every $r>0$ under $\xtnorm{X}<\infty$ in the
+cases where the band is formed; the output only asks for it at regular $r$.
+
+\step{1}{8} (Gap at a regular threshold) Let a heat limit (\dref{heat-limit}) be given and $r\in(0,1]$
+with $r\notin\Sigma_X$. There is $\eta$ with $0<\eta\le r/2$ and
+$\Sigma_X\cap(r-\eta,r+\eta)=\emptyset$.
+\pf Let $F=\Sigma_X\cap[r/2,\infty)$, finite by $\langle1\rangle5$ applied to $X$, which satisfies
+$\xtnorm{X}<\infty$ by \dref{heat-limit}. If $F=\emptyset$ put $\eta=r/2$. Otherwise
+$d=\min_{t\in F}\abs{t-r}$ is a minimum of finitely many positive numbers, positive because
+$r\notin\Sigma_X$; put $\eta=\min(r/2,d/2)>0$. If $t\in\Sigma_X\cap(r-\eta,r+\eta)$ then
+$t>r-\eta\ge r/2$, so $t\in F$ (also in the case $F=\emptyset$ this already gives a contradiction),
+and $\abs{t-r}<\eta\le d/2$ contradicts the definition of $d$.
+
+\step{1}{9} (Ramp and bump) Let $r$ and $\eta$ be as in $\langle1\rangle8$ and put
+$\alpha=r-\eta/2$, $\beta=r+\eta/2$. Let $f\colon\RR\to\RR$ be $0$ on $(-\infty,\alpha]$,
+$(x-\alpha)/\eta$ on $[\alpha,\beta]$ and $1$ on $[\beta,\infty)$, and let $u\colon\RR\to\RR$ be
+$0$ on $(-\infty,r-\eta]$, $2(x-r+\eta)/\eta$ on $[r-\eta,\alpha]$, $1$ on $[\alpha,\beta]$,
+$2(r+\eta-x)/\eta$ on $[\beta,r+\eta]$ and $0$ on $[r+\eta,\infty)$. Then $f$ and $u$ are continuous,
+$0\le f\le1$, $0\le u\le1$, $f(0)=u(0)=0$, $f(X)=\band{X}{r}$ and $u(X)=0$.
+\pf Both functions are piecewise linear with matching values at the finitely many joints, for
+instance $f$ has value $0$ at $\alpha$ from both sides and value $1$ at $\beta$ from both sides
+because $\beta-\alpha=\eta$. Since $\eta\le r/2$, $r-\eta\ge r/2>0$, so $0$ lies in the region where
+both functions are $0$. On $\Sigma_X$ the functions are as follows. If $x\in\Sigma_X$ then
+$x\notin(r-\eta,r+\eta)$ by $\langle1\rangle8$. If $x\le r-\eta$ then $f(x)=0$ because
+$r-\eta<\alpha$, and $\chi_r(x)=0$ because $x<r$; if $x\ge r+\eta$ then $f(x)=1$ because
+$r+\eta>\beta$, and $\chi_r(x)=1$. Hence $f=\chi_r$ on $\Sigma_X$ and
+$f(X)=\chi_r(X)=\band{X}{r}$ by $\langle1\rangle3$(a) and $\langle1\rangle6$. If $u(x)\ne0$ then
+$r-\eta<x<r+\eta$, so $x\notin\Sigma_X$; thus $u$ equals the zero function on $\Sigma_X$ and
+$u(X)=0$ by $\langle1\rangle3$(a) and (d).
+
+\step{1}{10} (Stage spectra avoid the gap) With $r,\alpha,\beta,f$ as in $\langle1\rangle9$,
+eventually along $l$ one has $\Sigma_{X_i}\cap[\alpha,\beta]=\emptyset$ and
+$f(X_i)=\band{X_i}{r}$.
+\step{2}{1} Eventually $\norm{u(X_i)}<1/2$, where $u$ is as in $\langle1\rangle9$.
+\pf Read $u$ restricted to $[0,1]$ as a complex-valued continuous function with $u(0)=0$; the
+singleton containing it is norm-compact. \mref{heat-functions.functions} with $\varepsilon=1/2$ gives,
+eventually, $\norm{j_iu(X_i)\adj{j_i}-Ju(X)\adj{J}}<1/2$, where the values for the real function $u$
+are identified with the complex calculus of that output by \tref{mathlib-selfadjoint-spectrum}:
+$X_i$ and $X$ are self-adjoint, $u$ is real, and that truth says the real calculus of $u$ at a
+self-adjoint operator equals the complex calculus of $z\mapsto u(\RePart z)$ there, which on the
+spectrum only sees the restriction of $u$ to $[0,1]$ by the dependence only on the spectrum in
+\tref{mathlib-cfc-calculus}. By $\langle1\rangle9$, $u(X)=0$, so eventually
+$\norm{j_iu(X_i)\adj{j_i}}<1/2$. For any $S\in\BH{K_i}$,
+$\norm{j_iS\adj{j_i}}=\norm{S}$: the inequality $\le$ is submultiplicativity with
+$\norm{j_i},\norm{\adj{j_i}}\le1$; for $\ge$, if $S=0$ both sides are $0$, and otherwise, for
+$x\in K_i$, $j_iS\adj{j_i}j_ix=j_iSx$ because $\adj{j_i}j_i=\one$, so
+$\norm{Sx}=\norm{j_iSx}\le\norm{j_iS\adj{j_i}}\norm{x}$ since $\norm{j_ix}=\norm{x}$, and taking the
+supremum over $x$ with $\norm{x}=1$ (there is such an $x$ when $S\ne0$, because then $K_i\ne0$)
+gives $\norm{S}\le\norm{j_iS\adj{j_i}}$. Hence eventually $\norm{u(X_i)}<1/2$.
+\qedstep{2}
+\pf For every $i$, if $\norm{u(X_i)}<1/2$ then $\Sigma_{X_i}\cap[\alpha,\beta]=\emptyset$: a point
+$\lambda$ in that intersection would have $u(\lambda)=1$ by $\langle1\rangle9$, hence
+$1\le\norm{u(X_i)}$ by $\langle1\rangle2$(c) applied to the self-adjoint $X_i$, which is a
+contradiction. So the eventual set of $\langle2\rangle1$ is contained in the set of $i$ with the
+avoidance, and the avoidance holds eventually. For such an $i$, $f=\chi_r$ on
+$\Sigma_{X_i}\subset[0,1]$ by $\langle1\rangle1$: a point $x\in\Sigma_{X_i}$ is not in
+$[\alpha,\beta]$; if $x<\alpha$ then $x<r$ and $f(x)=0=\chi_r(x)$; if $x>\beta$ then $x>r$ and
+$f(x)=1=\chi_r(x)$. Hence $f(X_i)=\chi_r(X_i)=\band{X_i}{r}$ by $\langle1\rangle3$(a) and
+$\langle1\rangle6$, the latter applied to $X_i$, which has $\xtnorm{X_i}<\infty$ by
+\mref{trace-in-bases.finite} as $K_i$ is finite-dimensional and $X_i\ge0$, and whose band is defined
+by the finite-dimensional alternative of \dref{energy-band}.
+
+\step{1}{11} (Norm convergence of the bands) Let $r\in(0,1]$ with $r\notin\Sigma_X$. Then
+$j_i\band{X_i}{r}\adj{j_i}\to J\band{X}{r}\adj{J}$ in operator norm along $l$; in particular
+eventually $\norm{j_i\band{X_i}{r}\adj{j_i}-J\band{X}{r}\adj{J}}<1/2$.
+\pf Let $\varepsilon>0$. Apply \mref{heat-functions.functions} to the singleton containing the ramp
+$f$ of $\langle1\rangle9$ restricted to $[0,1]$, read as a complex-valued function with $f(0)=0$ and
+identified with the real calculus by \tref{mathlib-selfadjoint-spectrum} as in $\langle1\rangle10$: eventually
+$\norm{j_if(X_i)\adj{j_i}-Jf(X)\adj{J}}<\varepsilon$. Intersect this eventual set with the one of
+$\langle1\rangle10$; on the intersection $f(X_i)=\band{X_i}{r}$, and $f(X)=\band{X}{r}$ for all $i$
+by $\langle1\rangle9$. Hence eventually
+$\norm{j_i\band{X_i}{r}\adj{j_i}-J\band{X}{r}\adj{J}}<\varepsilon$. Since $\varepsilon>0$ was
+arbitrary, this is convergence in operator norm along $l$. The last claim is the case
+$\varepsilon=1/2$.
+
+\step{1}{12} (Eventual equality of the ranks; output \textbf{bands}) Let $r\in(0,1]$ with
+$r\notin\Sigma_X$. Eventually along $l$,
+$\dimn{\ran{\band{X_i}{r}}}=\dimn{\ran{\band{X}{r}}}$.
+\step{2}{1} Let $P=\band{X}{r}$, $P_i=\band{X_i}{r}$, $p=JP\adj{J}$ and $p_i=j_iP_i\adj{j_i}$. Then
+$P,P_i$ are projections, $p,p_i$ are projections on $G$, $\ran{p}=J(\ran{P})$ and
+$\ran{p_i}=j_i(\ran{P_i})$ as sets, and $\dimn{\ran{p}}=\dimn{\ran{P}}$,
+$\dimn{\ran{p_i}}=\dimn{\ran{P_i}}$, all four ranges being finite-dimensional.
+\pf $P$ is a projection by $\langle1\rangle6$ and $P_i$ is one by the same step applied to $X_i$ as
+in $\langle1\rangle10$. For an isometry $V$ and a projection $S$, $V S\adj{V}$ is a projection:
+$\adj{(VS\adj{V})}=V\adj{S}\adj{V}=VS\adj{V}$ by reversing the order under the adjoint, and
+$(VS\adj{V})^2=VS(\adj{V}V)S\adj{V}=VS^2\adj{V}=VS\adj{V}$ because $\adj{V}V=\one$. Its range is
+$V(\ran{S})$: $VS\adj{V}y=V(S(\adj{V}y))$ lies in $V(\ran{S})$, and $VSx=VS\adj{V}(Vx)$ for $x$ in the
+domain, so every point of $V(\ran{S})$ is in the range. The restriction of $V$ to $\ran{S}$ is a
+linear bijection onto that range, $V$ being injective, with inverse the restriction of $\adj{V}$;
+a linear bijection sends a basis to a basis, so the two finite dimensions agree. $\ran{P}$ is
+finite-dimensional by $\langle1\rangle6$ and $\ran{P_i}$ is, by $\langle1\rangle6$ for $X_i$ and also
+because $K_i$ is finite-dimensional. This gives the ranks on $\Hlim$ and $K_i$, not on $G$: $p$ and
+$p_i$ are only the transports of $P$ and $P_i$.
+\step{2}{2} Let $p,q$ be projections on a Hilbert space with finite-dimensional ranges and
+$\norm{p-q}<1$. Then $\dimn{\ran{p}}=\dimn{\ran{q}}$.
+\pf The linear map $L\colon\ran{p}\to\ran{q}$, $x\mapsto qx$, lands in $\ran{q}$ by definition and is
+linear because $q$ is. It is injective: if $x\in\ran{p}$ then $px=x$, because $x=py$ gives
+$px=p^2y=py=x$; if also $qx=0$ then $\norm{x}=\norm{px-qx}\le\norm{p-q}\norm{x}$, and $x\ne0$ would
+give $1\le\norm{p-q}$ after dividing by $\norm{x}$, a contradiction; hence $x=0$. The image of a
+basis of $\ran{p}$ under an injective linear map is linearly independent in $\ran{q}$, so
+$\dimn{\ran{p}}\le\dimn{\ran{q}}$. Interchanging $p$ and $q$ gives the reverse inequality. The case
+$p=0$ is included: then $\ran{p}=0$, $L$ is injective vacuously, and the interchanged argument gives
+$\dimn{\ran{q}}\le0$ from $\norm{q}<1$ unless $q=0$.
+\qedstep{2}
+\pf By $\langle1\rangle11$, eventually $\norm{p_i-p}<1/2<1$ with $p,p_i$ as in $\langle2\rangle1$.
+For such $i$, $\langle2\rangle2$ gives $\dimn{\ran{p_i}}=\dimn{\ran{p}}$, and $\langle2\rangle1$
+rewrites both sides as $\dimn{\ran{P_i}}$ and $\dimn{\ran{P}}$. Together with $\langle1\rangle11$
+this is \textbf{bands}.
+
+\step{1}{13} (Small tail of the limit at a regular threshold) Let a heat limit be given and
+$\varepsilon>0$. There is $s\in(0,1]$ with $s\notin\Sigma_X$ and
+$\xtnorm{X(\one-\band{X}{s})}<\varepsilon$ in $[0,\infty]$.
+\step{2}{1} For every $t\in(0,1]$ with $t\notin\Sigma_X$, put $Y_t=X(\one-\band{X}{t})$. Then
+$Y_t=h_t(X)\ge0$ for $h_t(x)=x(1-\chi_t(x))$, $X-Y_t=X\band{X}{t}\ge0$ and $t\one-Y_t\ge0$.
+\pf The first equality and $Y_t\ge0$, $X\band{X}{t}\ge0$ are $\langle1\rangle6$ for $X$ at the
+regular $t$, and $X=X\band{X}{t}+X(\one-\band{X}{t})$ by distributivity. For the last claim,
+$h_t(x)\le t$ for all $x\in\Sigma_X$: if $x<t$ then $h_t(x)=x<t$ (note $x\ge0$), and if $x\ge t$
+then $h_t(x)=0\le t$. The constant function $t$ has value $t\one$ by $\langle1\rangle3$(d), and
+$\langle1\rangle2$(b) applied to $h_t$ and the constant $t$ gives $Y_t\le t\one$.
+\step{2}{2} Let $(b_n)_{n\in\kappa}$ be an orthonormal basis of $\Hlim$ (with $\kappa=\emptyset$ if
+$\Hlim=0$), $a_n=\ip{b_n}{Xb_n}$ and $a_n(t)=\ip{b_n}{Y_tb_n}$ for regular $t$. Then
+$0\le a_n(t)\le a_n$ and $a_n(t)\le t$ for all $n$, $\sum_na_n=\xtnorm{X}<\infty$ in $[0,\infty]$ and
+$\sum_na_n(t)=\xtnorm{Y_t}$ in $[0,\infty]$.
+\pf An orthonormal basis exists in every Hilbert space. The sums are \mref{trace-in-bases.basis}
+applied to the positive operators $X$ and $Y_t$; their terms are nonnegative reals because for
+$Z\ge0$ the number $\ip{x}{Zx}$ is real and $\ge0$. The inequalities are the same basis vectors in
+$Y_t\ge0$, $X-Y_t\ge0$ and $t\one-Y_t\ge0$ from $\langle2\rangle1$, using $\norm{b_n}=1$. Note that
+injectivity of $X$ is not used in $\langle1\rangle13$; only $a_n(t)\le a_n$ off a finite set of
+indices and $a_n(t)\le t$ on that finite set will be used.
+\step{2}{3} There is a finite $F\subset\kappa$ with $\sum_{n\notin F}a_n<\varepsilon/2$ in
+$[0,\infty]$, and for every regular $t$ one has $\xtnorm{Y_t}\le\card{F}\,t+\sum_{n\notin F}a_n$ in
+$[0,\infty]$, with $\card{F}\,t$ read as a real number.
+\pf The sum $\sum_na_n$ in $[0,\infty]$ is the supremum of its finite partial sums and it is finite
+by $\langle2\rangle2$. Hence some finite $F$ has partial sum within $\varepsilon/2$ of the total
+(if the total is $<\varepsilon/2$, take $F=\emptyset$), and
+$\sum_na_n=\sum_{n\in F}a_n+\sum_{n\notin F}a_n$ in $[0,\infty]$ by splitting the index set into
+two disjoint parts, so the second term is $<\varepsilon/2$. The same split for $a_n(t)$ and
+$\langle2\rangle2$ give $\sum_na_n(t)=\sum_{n\in F}a_n(t)+\sum_{n\notin F}a_n(t)\le
+\card{F}\,t+\sum_{n\notin F}a_n$, using $a_n(t)\le t$ on the finite set $F$ (an empty sum is $0$)
+and $a_n(t)\le a_n$ off $F$, with monotonicity of sums of nonnegative terms in $[0,\infty]$.
+\qedstep{2}
+\pf Choose a real $\rho$ with $0<\rho\le1$ and $\card{F}\,\rho<\varepsilon/2$: for instance
+$\rho=1$ if $F=\emptyset$ and $\rho=\min(1,\varepsilon/(4\card{F}))$ otherwise. Choose
+$s\in(\rho/2,\rho]$ with $s\notin\Sigma_X$: the set $\Sigma_X\cap[\rho/2,\infty)$ is finite by
+$\langle1\rangle5$ at $\rho/2>0$, the interval $(\rho/2,\rho]$ is infinite, and removing the finite
+set leaves a point, which is not in $\Sigma_X$ because a point of $\Sigma_X$ in that interval would
+lie in the finite set. Then $s$ is regular, $s\le\rho$, and $\langle2\rangle3$ gives
+$\xtnorm{Y_s}\le\card{F}\,s+\sum_{n\notin F}a_n<\varepsilon/2+\varepsilon/2=\varepsilon$.
+
+\step{1}{14} (Stage tail at a regular threshold converges) Let $s\in(0,1]$ with
+$s\notin\Sigma_X$. Then $\RePart\Tr\big(X_i(\one-\band{X_i}{s})\big)$ converges along $l$ to the real
+number $\xtnorm{X(\one-\band{X}{s})}$.
+\step{2}{1} Put $P=\band{X}{s}$, $P_i=\band{X_i}{s}$, $A=J(XP)\adj{J}$ and $A_i=j_i(X_iP_i)\adj{j_i}$.
+Then $XP\ge0$, $X_iP_i\ge0$, $\ran{XP}\subset\ran{P}$, $\ran{X_iP_i}\subset\ran{P_i}$, and
+$\RePart\Tr\big(X_i(\one-P_i)\big)=\RePart\Tr X_i-\RePart\Tr(X_iP_i)$ for every $i$.
+\pf Positivity is $\langle1\rangle6$ for $X$ and for $X_i$. For the ranges,
+$P(XP)$ is the value at $X$ of $x\mapsto\chi_s(x)\,x\,\chi_s(x)$, which equals $XP$ by
+$\langle1\rangle3$(c), since
+$\chi_s^2=\chi_s$ pointwise; hence every $y=XPx$ satisfies $y=Py\in\ran{P}$. The same holds at stage
+$i$. The operators $X_i$, $X_iP_i$ and $X_i(\one-P_i)=X_i-X_iP_i$ are all $\ge0$ by
+$\langle1\rangle6$, so by \mref{trace-in-bases.finite} each of their traces on the finite-dimensional
+$K_i$ has imaginary part $0$; and the trace is additive on $K_i$: in a finite orthonormal basis it
+is the sum of $\ip{b}{Tb}$ by \tref{mathlib-trace-orthonormal-basis}, and finite sums split over
+$T=X_i-X_iP_i$ by sesquilinearity.
+\step{2}{2} $A_i\to A$ in operator norm along $l$.
+\pf Use the ramp $f$ of $\langle1\rangle9$ at $r=s$ and put $a(x)=xf(x)$, continuous on $\RR$ with
+$a(0)=0$. On $\Sigma_X$, $f=\chi_s$ by $\langle1\rangle9$, so $a$ equals $x\chi_s(x)$ there and
+$a(X)=XP$ by $\langle1\rangle3$(a), (c). Eventually, on $\Sigma_{X_i}$ also $f=\chi_s$ by
+$\langle1\rangle10$, so eventually $a(X_i)=X_iP_i$ in the same way. \mref{heat-functions.functions}
+for the singleton $\{a|_{[0,1]}\}$, with the real-to-complex identification by
+\tref{mathlib-selfadjoint-spectrum} as in $\langle1\rangle10$, gives $j_ia(X_i)\adj{j_i}\to Ja(X)\adj{J}$ in norm; replacing $a(X_i)$ by
+$X_iP_i$ on the eventual set and $a(X)$ by $XP$ gives $A_i\to A$: for each $\varepsilon>0$ the
+intersection of the two eventual sets is eventual and $\norm{A_i-A}<\varepsilon$ there.
+\step{2}{3} Let $d=\dimn{\ran{P}}$, finite by $\langle1\rangle6$. Eventually
+$\dimn{\ran{(A_i-A)}}\le2d$, and $\ran{(A_i-A)}$ is finite-dimensional for every $i$.
+\pf As in $\langle1\rangle12$, $\ran{A}=J(\ran{XP})$ and $\ran{A_i}=j_i(\ran{X_iP_i})$ as sets, with
+the same dimensions as $\ran{XP}$ and $\ran{X_iP_i}$: this is the range computation of
+$\langle1\rangle12$ with $S=XP$, not needing $S$ a projection. Hence
+$\dimn{\ran{A}}\le d$ by $\langle2\rangle1$, a subspace of a finite-dimensional space having at most
+its dimension, and $\dimn{\ran{A_i}}\le\dimn{\ran{P_i}}$ for the same reason, which is
+eventually equal to $d$ by $\langle1\rangle12$. For every $y$, $(A_i-A)y=A_iy-Ay\in
+\ran{A_i}+\ran{A}$, so $\ran{(A_i-A)}\subset\ran{A_i}+\ran{A}$; the sum of two finite-dimensional
+subspaces is spanned by the union of bases, so its dimension is at most the sum of the dimensions.
+This gives the bound eventually and finite-dimensionality for every $i$, since $\ran{A_i}$ is
+finite-dimensional for every $i$ ($K_i$ is). If $d=0$ then $P=0$, so $A=0$, and eventually
+$\dimn{\ran{P_i}}=0$, so $P_i=0$ and $A_i=0$: the bound then says $A_i-A=0$ eventually.
+\step{2}{4} $\RePart\Tr(X_iP_i)$ converges along $l$ to the real number $\xtnorm{XP}$.
+\pf Choose orthonormal bases $(c_m)$ of $G$ and $(b_n)$ of $\Hlim$, and for each $i$ a finite
+orthonormal basis of $K_i$. For $T\in\BH{G}$ with $\xtnorm{T}<\infty$ let
+$\tau(T)=\sum_m\ip{c_m}{Tc_m}$, which converges absolutely with $\abs{\tau(T)}\le\xtnorm{T}$ in
+$[0,\infty]$ by \mref{trace-in-bases.trace}. Each $A_i$, $A$ and $D_i=A_i-A$ has finite extended
+trace norm: by \mref{extended-trace-norm.finite_rank}, $\xtnorm{T}\le\dimn{\ran{T}}\norm{T}$
+in $[0,\infty]$ for $T$ of finite rank, and the three operators have finite rank by
+$\langle2\rangle3$ and its proof. Hence $\tau(A_i)$, $\tau(A)$ and $\tau(D_i)$ are defined,
+$\tau(D_i)=\tau(A_i)-\tau(A)$ because the summand for $D_i$ is the difference of the two summable
+summands, and $\abs{\tau(A_i)-\tau(A)}\le\xtnorm{D_i}\le\dimn{\ran{D_i}}\norm{D_i}$ in $[0,\infty]$.
+Eventually $\dimn{\ran{D_i}}\le2d$ by $\langle2\rangle3$. If $d>0$, for $\varepsilon'>0$ use
+$\langle2\rangle2$ to get eventually $\norm{D_i}<\varepsilon'/(2d)$ as well, so eventually
+$\abs{\tau(A_i)-\tau(A)}<\varepsilon'$ as real numbers (all quantities finite); if $d=0$ then
+eventually $D_i=0$ by $\langle2\rangle3$. Thus $\tau(A_i)\to\tau(A)$ in $\CC$.
+
+It remains to identify the two traces. First, $\tau(A_i)=\Tr(X_iP_i)$: $X_iP_i$ has
+$\xtnorm{X_iP_i}<\infty$ by \mref{trace-in-bases.finite} since it is $\ge0$ on a finite-dimensional
+space, and the invariance part of \mref{trace-in-bases.trace} for the isometry $j_i$, the
+finite basis of $K_i$ and the basis $(c_m)$ of $G$ gives
+$\sum_m\ip{c_m}{j_i(X_iP_i)\adj{j_i}c_m}=\sum_{b}\ip{b}{(X_iP_i)b}$, the right side being
+$\Tr(X_iP_i)$ by \tref{mathlib-trace-orthonormal-basis}. It is a nonnegative real by
+\mref{trace-in-bases.finite}. Second, $\tau(A)=\xtnorm{XP}$ as a real number: $XP$ has finite
+extended trace norm by \mref{extended-trace-norm.finite_rank} since $\ran{XP}\subset\ran{P}$ has dimension at most $d$, and
+the invariance for the isometry $J$, the basis $(b_n)$ of $\Hlim$ and $(c_m)$ gives
+$\tau(A)=\sum_n\ip{b_n}{XPb_n}$ in $\CC$. The terms are nonnegative reals because $XP\ge0$, and by
+\mref{trace-in-bases.basis} their sum in $[0,\infty]$ is $\xtnorm{XP}$, which is finite; a
+summable family of nonnegative reals has the same value as a real sum, as a complex sum and in
+$[0,\infty]$, because all three are limits of the same finite partial sums. Hence
+$\Tr(X_iP_i)$, a sequence of nonnegative reals along $l$, converges in $\CC$ and therefore in $\RR$
+to the real $\xtnorm{XP}$.
+\step{2}{5} As real numbers,
+$\xtnorm{X}=\xtnorm{XP}+\xtnorm{X(\one-P)}$, all three terms finite.
+\pf With the basis $(b_n)$ of $\langle2\rangle4$ and $X=XP+X(\one-P)$,
+$\ip{b_n}{Xb_n}=\ip{b_n}{XPb_n}+\ip{b_n}{X(\one-P)b_n}$ for every $n$, three nonnegative reals
+because the three operators are $\ge0$ by $\langle1\rangle6$. Summing in $[0,\infty]$ term by term
+(the sum of two sums of nonnegative terms is the sum of the sums, by taking suprema over finite
+partial sums) and using \mref{trace-in-bases.basis} three times gives the equality in $[0,\infty]$.
+The first term is finite by \dref{heat-limit}, so the other two, each at most the total, are finite,
+and the equality holds between the corresponding real numbers.
+\qedstep{2}
+\pf By \mref{heat-functions.consequences}, $\RePart\Tr X_i\to\xtnorm{X}$ as real numbers along $l$.
+Subtract the conclusion of $\langle2\rangle4$ and use $\langle2\rangle1$ for the stage splitting
+and $\langle2\rangle5$ for the limit splitting: $\RePart\Tr\big(X_i(\one-P_i)\big)\to
+\xtnorm{X}-\xtnorm{XP}=\xtnorm{X(\one-P)}$ as real numbers.
+
+\step{1}{15} (Stage tail is monotone in the threshold) For every $i$ and $0<r\le s\le1$,
+$\RePart\Tr\big(X_i(\one-\band{X_i}{r})\big)\le\RePart\Tr\big(X_i(\one-\band{X_i}{s})\big)$.
+\step{2}{1} Put $P_r=\band{X_i}{r}$ and $P_s=\band{X_i}{s}$. Then $P_rP_s=P_sP_r=P_s$ and
+$Q=P_r-P_s$ is a projection commuting with $X_i$, and $X_iQ\ge0$.
+\pf All bands at stage $i$ are given by $\langle1\rangle6$ for $X_i$, which has
+$\xtnorm{X_i}<\infty$ by \mref{trace-in-bases.finite}. The functions satisfy
+$\chi_r\chi_s=\chi_s$ pointwise because $x\ge s$ implies $x\ge r$, and each $\chi$ is continuous on
+$\Sigma_{X_i}$ by $\langle1\rangle6$(a) for $X_i$; hence $P_rP_s=P_s$ by $\langle1\rangle3$(c).
+Taking adjoints and using that both are self-adjoint projections gives $P_sP_r=P_s$. Then
+$\adj{Q}=Q$ and $Q^2=P_r^2-P_rP_s-P_sP_r+P_s^2=P_r-P_s-P_s+P_s=Q$, so $Q$ is a projection; it commutes
+with $X_i$ because $P_r$ and $P_s$ do, by $\langle1\rangle6$. Finally
+$X_iQ=QX_iQ$: the right side is $X_iQ^2$ by commutation, and $Q^2=Q$. Hence $X_iQ$ is self-adjoint
+($\adj{(X_iQ)}=QX_i=X_iQ$) and $\ip{x}{X_iQx}=\ip{Qx}{X_i(Qx)}$ is real and $\ge0$ because
+$X_i\ge0$; that is $X_iQ\ge0$.
+\qedstep{2}
+\pf The difference of the two tail operators is
+$X_i(\one-P_s)-X_i(\one-P_r)=X_i(P_r-P_s)=X_iQ\ge0$ by $\langle2\rangle1$. All three operators are
+$\ge0$ (the tails by $\langle1\rangle6$), so their traces are real by \mref{trace-in-bases.finite},
+and additivity of the finite trace, as in $\langle1\rangle14$, gives
+$\RePart\Tr\big(X_i(\one-P_s)\big)-\RePart\Tr\big(X_i(\one-P_r)\big)=\RePart\Tr(X_iQ)\ge0$, the last
+inequality being \mref{trace-in-bases.finite} for the positive $X_iQ$. The case $r=s$ is equality,
+and $P_r=\one$ or $P_s=0$ are allowed: then $Q$ is $\one-P_s$ or $P_r$ and the computation is the
+same.
+
+\step{1}{16} (Output \textbf{tail}) Let $\varepsilon>0$. There is $r_0\in(0,1]$ such that for every
+$r\in(0,r_0]$, eventually $\RePart\Tr\big(X_i(\one-\band{X_i}{r})\big)\le\varepsilon$.
+\pf Apply $\langle1\rangle13$ with $\varepsilon/2$ in place of $\varepsilon$: there is a regular
+$s\in(0,1]$ with $\tau=\xtnorm{X(\one-\band{X}{s})}<\varepsilon/2$ as a real number. Put $r_0=s$;
+it depends only on $\varepsilon$ (and the heat limit), not on $r$ or $i$. Let $r\in(0,r_0]$. By
+$\langle1\rangle14$ at the regular threshold $s$, eventually
+$\abs{\RePart\Tr\big(X_i(\one-\band{X_i}{s})\big)-\tau}<\varepsilon/2$, hence eventually
+$\RePart\Tr\big(X_i(\one-\band{X_i}{s})\big)<\tau+\varepsilon/2<\varepsilon$. For every such $i$,
+$\langle1\rangle15$ with $r\le s=r_0$ gives
+$\RePart\Tr\big(X_i(\one-\band{X_i}{r})\big)\le\RePart\Tr\big(X_i(\one-\band{X_i}{s})\big)
+<\varepsilon$, hence $\le\varepsilon$. The eventual set used is the one for $s$; it works for the
+given $r$, and in fact for all $r\in(0,r_0]$ at once. This handles non-regular $r$ without ever
+forming a band of $X$ at $r$, and it is valid also for $l=\bot$.
+
+\qedstep{1}
+\pf \textbf{regular} is $\langle1\rangle7$, \textbf{bands} is $\langle1\rangle11$ and
+$\langle1\rangle12$, and \textbf{tail} is $\langle1\rangle16$.
+\end{proof}
+\begin{remark}
+Injectivity of $X$ and of the $X_i$, from the heat-limit definition, is not used in any of the three
+outputs, and nontriviality of the filter $l$ is not used either. No spectral theorem, no spectral
+measure, no compactness and no spectral mapping are used: every spectral point is handled through
+$\langle1\rangle2$(c) and explicit continuous functions. Nothing further is claimed: in particular
+the proof gives no rate in $\langle1\rangle11$, and for non-regular thresholds in
+$\langle1\rangle16$ no convergence of the stage bands or tails at that threshold is asserted.
+\end{remark}
+
+

@@ -2,18 +2,20 @@ id = "heat-functions"
 title = "Functions and real times of a heat limit"
 kind = "lemma"
 strand = "limits"
-status = "open"
+status = "accepted"
+accepted_sha256 = "344a674f56babd79e43434a4f83552f7670a9061b3aa8f1eb0fde7e7d549d381"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.HeatFunctions"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5 (high)"
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''The argument of physical-time.md §1 (L57), which thermal-probes.md §2 quotes; it only uses the norm convergence of the heat, which the output consequences derives from the trace-norm hypothesis. In B(G) the
 extended heats Y_i = j_i X_i j_i* converge in norm to Y = J X J*, and g(Y_i) = j_i g(X_i) j_i* when g(0) = 0. `unitary` uses g_t(x) = x e^{-it log x} on the dense range of X.
 L61 and the later clock rows use this module as well.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
-the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
+the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).
+The output unitary is about the strip unitaries of the heats only. It says nothing about represented evolutions σ(e^{itH}) of L57, so a later module must not cite it for them (review, 2026-12-19).'''
 
 [[input]]
 kind = "definition"
@@ -43,7 +45,7 @@ type = "U_t exists, is unitary, U_t X = g_t(X), U_{s+t} = U_s U_t"
 kind = "module"
 name = "trace_norm"
 ref = "extended-trace-norm.norm"
-type = "‖T‖ ≤ ‖T‖_tr, triangle inequality"
+type = "‖T‖ ≤ ‖T‖_tr, triangle inequality, ‖cT‖_tr = |c| ‖T‖_tr"
 
 [[input]]
 kind = "module"
@@ -53,20 +55,9 @@ type = "‖V T W*‖_tr = ‖T‖_tr"
 
 [[input]]
 kind = "module"
-name = "trace_basis"
-ref = "trace-in-bases.basis"
-type = "‖X‖_tr = Σ ⟨b_n, X b_n⟩ for X ≥ 0"
-
-[[input]]
-kind = "module"
 name = "trace_finite"
 ref = "trace-in-bases.finite"
 type = "‖X‖_tr = Tr X for X ≥ 0 on a finite-dimensional space"
-
-[[input]]
-kind = "truth"
-name = "trace_formula"
-ref = "mathlib-trace-orthonormal-basis"
 
 [[output]]
 name = "consequences"
@@ -76,14 +67,14 @@ lean = "CftAnyons.HeatLimit.tendsto_heat_and_trace"
 
 [[output]]
 name = "functions"
-type = '''(P : HeatLimit l K G 𝓗) (𝒦 : Set C(Set.Icc (0:ℝ) 1, ℂ)) (h𝒦 : IsCompact 𝒦) (h0 : ∀ g ∈ 𝒦, g 0 = 0) : ∀ ε > 0, ∀ᶠ i in l, ∀ g ∈ 𝒦, ‖j i ∘L cfc (ext g) (X i) ∘L (j i)† - J ∘L cfc (ext g) X ∘L J†‖ < ε'''
+type = '''(P : HeatLimit l K G 𝓗) (𝒦 : Set C(Set.Icc (0:ℝ) 1, ℂ)) (h𝒦 : IsCompact 𝒦) (h0 : ∀ g ∈ 𝒦, g 0 = 0) : ∀ ε > 0, ∀ᶠ i in l, ∀ g ∈ 𝒦, ‖j i ∘L cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) (X i) ∘L (j i)† - J ∘L cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X ∘L J†‖ < ε'''
 statement = '''For a heat limit (\dref{heat-limit}) and $g\in\Cont{[0,1]}$ with $g(0)=0$: $j_ig(X_i)\adj{j_i}\to Jg(X)\adj{J}$ in operator norm, uniformly for $g$ in a norm-compact set of such functions.'''
 lean = "CftAnyons.HeatLimit.tendsto_cfc"
 
 [[output]]
 name = "unitary"
 type = '''(P : HeatLimit l K G 𝓗) (T : ℝ) (ξ : 𝓗) : ∀ ε > 0, ∀ᶠ i in l, ∀ t ∈ Set.Icc (-T) T, ‖j i (stripUnitary (X i) t ((j i)† (J ξ))) - J (stripUnitary X t ξ)‖ < ε'''
-statement = '''For every $\xi\in\Hlim$ and $T>0$, $\sup_{\abs{t}\le T}\norm{j_i\Ug{X_i}{t}\adj{j_i}J\xi-J\Ug{X}{t}\xi}\to0$ along $l$.'''
+statement = '''For a heat limit (\dref{heat-limit}), every $\xi\in\Hlim$, every $T\in\RR$ and every $\varepsilon>0$: eventually along $l$, $\norm{j_i\Ug{X_i}{t}\adj{j_i}J\xi-J\Ug{X}{t}\xi}<\varepsilon$ for all $t$ with $-T\le t\le T$ at once. For $T>0$ this says $\sup_{\abs{t}\le T}\norm{j_i\Ug{X_i}{t}\adj{j_i}J\xi-J\Ug{X}{t}\xi}\to0$ along $l$.'''
 lean = "CftAnyons.HeatLimit.tendsto_stripUnitary"
 
 [[output]]
