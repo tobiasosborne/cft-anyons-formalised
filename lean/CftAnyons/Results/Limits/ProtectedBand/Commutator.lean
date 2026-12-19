@@ -51,7 +51,7 @@ set_option maxHeartbeats 600000 in
 -- Elaborating the compositions across the two Hilbert spaces takes extra reduction steps.
 /-- The excess compressed commutator is given by the two return amplitudes.
 `module: protected-band.commutator` -/
-theorem compression_commutator (_ha : 0 < a) (_hab : a ≤ b)
+theorem compression_commutator
     (P D : Op) (hP : IsStarProjection P) (_hD : 0 ≤ D) (hPD : P * D * P = D)
     (_hn : 1 ≤ n) (X Y : Op) (t : ℝ) :
     let K := S.hamiltonian P D

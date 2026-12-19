@@ -286,7 +286,7 @@ private theorem ordered_bound (P D : Op) (hP : IsStarProjection P) (hD : 0 ≤ D
 
 /-- An ordered word of spectator probes differs from the compressed data word by the stated
 return-suppression bound. `module: protected-band.words` -/
-theorem norm_compression_word_sub_le (_ha : 0 < a) (_hab : a ≤ b)
+theorem norm_compression_word_sub_le
     (P D : Op) (hP : IsStarProjection P) (hD : 0 ≤ D) (hPD : P * D * P = D)
     {m : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n + 1) (A : Fin m → Op) (hA : ∀ j, ‖A j‖ ≤ 1)
     (t : Fin m → ℝ) (q : ℝ) (hq : ∀ i j, i ≠ j → ‖φ (t i - t j)‖ ≤ q) :

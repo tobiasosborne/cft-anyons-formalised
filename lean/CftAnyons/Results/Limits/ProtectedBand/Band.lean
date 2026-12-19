@@ -95,7 +95,7 @@ private theorem trace_heat_le {H : Type*} [NormedAddCommGroup H] [InnerProductSp
 /-- The Hamiltonian acts by the data Hamiltonian on the protected band, is self-adjoint,
 and has the stated complementary lower bound and heat trace bound.
 `module: protected-band.band` -/
-theorem hamiltonian_band (_ha : 0 < a) (_hab : a ≤ b)
+theorem hamiltonian_band
     (P D : Op) (hP : IsStarProjection P) (hD : 0 ≤ D) (hPD : P * D * P = D) :
     let K := S.hamiltonian P D
     let V := (TensorProduct.mkL ℂ E S.space).flip S.e
