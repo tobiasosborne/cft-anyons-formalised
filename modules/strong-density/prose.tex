@@ -1,0 +1,66 @@
+If the family of test vectors is empty or $T=0$, take $a=0$. This also
+covers the zero space. In dimension one, every operator is a scalar
+multiple of the identity and hence belongs to $A$, so take $a=T$. These
+choices preserve self-adjointness when it is required.
+
+For the general argument, let $K$ be the space of tuples
+$(u_i)_{i\in\upto{n}}$ in $H$ with inner product given by the sum of the
+component inner products. It is complete since $H$ is complete. For
+$b\in\BH{H}$ let $D(b)$ act on each coordinate by $b$. It is bounded by
+$\norm{b}$, and the sum inner product gives
+$\adj{D(b)}=D(\adj{b})$. Let $W$ be the closure of the complex subspace
+$\{D(b)\xi:b\in A\}$. This contains $\xi$ because $\one_H\in A$. For each
+$b\in A$, both $D(b)$ and $\adj{D(b)}$ preserve $W$. Indeed, multiplication
+by $b$ or $\adj{b}$ preserves $A$, and the two diagonal actions are
+continuous. If $z\in\orth{W}$ and $w\in W$, then
+$\ip{w}{D(b)z}=\ip{\adj{D(b)}w}{z}=0$, so $D(b)$ also preserves $\orth{W}$.
+
+By the Hilbert space decomposition for a complete subspace, every
+$u\in K$ has a component $p\in W$ with $u-p\in\orth{W}$. This component
+is unique since a vector in both spaces has squared norm zero. Let $Pu=p$.
+Uniqueness applied to linear combinations gives linearity, and the
+Pythagorean identity gives $\norm{Pu}\le\norm{u}$. Thus $P\in\BH{K}$.
+For $b\in A$, the two components of $u$ are sent into their respective
+spaces by $D(b)$, so $PD(b)u=D(b)Pu$.
+
+Let $\iota_j$ insert a vector in coordinate $j$, let $\pi_i$ extract
+coordinate $i$, and let $P_{ij}=\pi_i P\iota_j$. Each is bounded because
+insertion preserves the norm and extraction is bounded by the tuple norm.
+Taking the $(i,j)$ entry of $PD(b)=D(b)P$ gives $P_{ij}b=bP_{ij}$ for
+every $b\in A$, also when $i=j$. The hypothesis on $T$ now gives
+$P_{ij}T=TP_{ij}$. Since $u=\sum_j\iota_j u_j$, these equations imply
+$PD(T)=D(T)P$. We have $P\xi=\xi$ and so $D(T)\xi=PD(T)\xi\in W$.
+By the definition of closure there is $a\in A$ with
+$\norm{D(T)\xi-D(a)\xi}<\varepsilon$. Each component norm is bounded
+by the tuple norm. This proves \texttt{dense}.
+
+Now suppose $\adj{T}=T$ by \dref{self-adjoint}. Regard $K$ as a real
+Hilbert space with inner product the real part of its complex inner
+product and the same norm. Let $V$ be the closure of
+$\{D(b)\xi:b\in A,\ \adj{b}=b\}$ in this real space. It is a real
+subspace since sums and real scalar multiples preserve self-adjointness.
+Let $x=D(T)\xi$. Decompose $x=y+\eta$ with $y\in V$ and $\eta$ real
+orthogonal to $V$. Real orthogonality yields
+\[
+  \RePart\sum_i\ip{\eta_i}{x_i}=\norm{\eta}^{2},
+  \qquad
+  \RePart\sum_i\ip{\eta_i}{b\xi_i}=0
+  \quad (b\in A,\ \adj{b}=b).
+\]
+
+Let $\delta>0$ and $C=\sum_i(\norm{\eta_i}+\norm{\xi_i})$. Apply
+\texttt{dense} to the two families $\xi$ and $\eta$ together with
+tolerance $2\delta/(1+C)$. This gives one $b\in A$ approximating $T$ on
+both families. Let $s=(b+\adj{b})/2$, a self-adjoint member of $A$.
+The adjoint identity and conjugate symmetry give
+\[
+  \RePart\ip{\eta_i}{(T-s)\xi_i}
+    =\tfrac12\RePart\bigl(
+       \ip{\eta_i}{(T-b)\xi_i}+\ip{\xi_i}{(T-b)\eta_i}\bigr).
+\]
+The sum on the left is $\norm{\eta}^2$ since $s$ is self-adjoint.
+The triangle inequality and Cauchy--Schwarz bound the absolute value
+of the sum on the right by $\delta C/(1+C)<\delta$. Since $\delta>0$
+was arbitrary, $\eta=0$ and $x\in V$. Choose a self-adjoint $a\in A$
+whose tuple is within $\varepsilon$ of $x$ and use the component norm
+bound. This proves \texttt{selfadjoint}.

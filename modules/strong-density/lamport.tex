@@ -1,0 +1,149 @@
+\modulehead{strong-density}{Strong density with self-adjoint approximants}
+\begin{statement}
+\textbf{dense.} Let $H$ be a complete complex inner product space, let
+$A\subseteq\BH{H}$ be a unital $*$-subalgebra, and let $T\in\BH{H}$
+commute with every bounded operator commuting with all members of $A$.
+For every $n\in\NN$, $\xi:\upto{n}\to H$ and $\varepsilon>0$, there
+exists $a\in A$ such that
+$\norm{T\xi_i-a\xi_i}<\varepsilon$ for every $i\in\upto{n}$.
+
+\textbf{selfadjoint.} Under the hypotheses of \textbf{dense}, if $T$ is
+self-adjoint, there exists a self-adjoint $a\in A$ such that
+$\norm{T\xi_i-a\xi_i}<\varepsilon$ for every $i\in\upto{n}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Both outputs hold when $n=0$, when $T=0$, or when $H$ has
+dimension zero or one.
+\pf If $n=0$, the coordinate condition is vacuous. If $T=0$, every
+coordinate error for $a=0$ is $0<\varepsilon$. On the zero space every
+operator is zero. In dimension one a nonzero vector is a basis, so $T$
+acts by a scalar and is a scalar multiple of $\one_H\in A$. Use $a=T$
+in dimension one and $a=0$ in the other cases. Both choices are
+self-adjoint under the hypothesis of \texttt{selfadjoint}.
+
+\step{1}{2} Let $K$ be the finite tuple space of $H$ indexed by $\upto{n}$
+with sum inner product. It is complete, and for every $u\in K$ and
+$i\in\upto{n}$, $\norm{u_i}\le\norm{u}$. For $b\in\BH{H}$ the
+coordinate action $D(b)$ is bounded and $\adj{D(b)}=D(\adj{b})$.
+\pf Coordinate Cauchy sequences have limits by completeness of $H$,
+and the sum of finitely many squared errors tends to zero. The
+component bound follows from $\norm{u}^2=\sum_i\norm{u_i}^2$.
+The sum of $\norm{bu_i}^2\le\norm{b}^2\norm{u_i}^2$ bounds the
+linear map $D(b)$. For all $u,v\in K$ the adjoint property follows by
+summing $\ip{u_i}{bv_i}=\ip{\adj{b}u_i}{v_i}$.
+
+\step{1}{3} Let $W=\clo{\{D(b)\xi:b\in A\}}$. It is a closed complex
+subspace containing $\xi$. Every $D(b)$ for $b\in A$ preserves $W$
+and $\orth{W}$.
+\pf Evaluation at $\xi$ is linear, so its image of $A$ is a subspace,
+and closure preserves addition and scalar multiplication by continuity.
+The image includes $D(\one_H)\xi=\xi$. On the image, $D(b)$ and
+$D(\adj{b})$ act by left multiplication, which preserves $A$.
+Continuity from $\langle1\rangle2$ extends both invariances to $W$.
+For $w\in W$ and $z\in\orth{W}$,
+$\ip{w}{D(b)z}=\ip{D(\adj{b})w}{z}=0$ by the second invariance.
+
+\step{1}{4} There is a bounded linear operator $P$ on $K$ such that
+for every $u\in K$, $Pu\in W$ and $u-Pu\in\orth{W}$. These two
+properties uniquely determine $Pu$. In particular $P\xi=\xi$.
+\pf The Hilbert space decomposition for a complete subspace
+(\texttt{Submodule.}\allowbreak\texttt{HasOrthogonalProjection.}\allowbreak\texttt{exists\_orthogonal} in
+Mathlib) gives a component $p\in W$ with $u-p\in\orth{W}$, since
+$W$ is closed in the complete space of $\langle1\rangle2$.
+Two such components differ by a vector in $W\cap\orth{W}$, whose
+inner product with itself is zero. For any linear combination of
+vectors, the same linear combination of their components lies in
+$W$ and leaves a remainder in $\orth{W}$. Uniqueness gives linearity
+of $u\mapsto p$. Expanding the squared norm of $u=p+(u-p)$ gives
+$\norm{u}^2=\norm{p}^2+\norm{u-p}^2$, hence boundedness. For
+$u=\xi\in W$ by $\langle1\rangle3$, the remainder for $p=\xi$ is zero.
+
+\step{1}{5} For every $b\in A$, $PD(b)=D(b)P$.
+\pf For each $u\in K$, $D(b)Pu\in W$ and
+$D(b)u-D(b)Pu\in\orth{W}$ by $\langle1\rangle3$ and
+$\langle1\rangle4$. Uniqueness in $\langle1\rangle4$ identifies
+$PD(b)u$ with $D(b)Pu$.
+
+\step{1}{6} Let $\iota_j:H\to K$ insert a vector at $j$ and let
+$\pi_i:K\to H$ extract coordinate $i$. For every $i,j\in\upto{n}$,
+$P_{ij}=\pi_iP\iota_j$ is in $\BH{H}$ and commutes with every $b\in A$.
+\pf Insertion preserves the norm, and extraction is bounded by
+$\langle1\rangle2$. For any $b$, $D(b)\iota_j=\iota_jb$ and
+$\pi_i D(b)=b\pi_i$ by their coordinate actions, including when $i=j$.
+Apply $\pi_i$ and $\iota_j$ to the commutation equation of
+$\langle1\rangle5$ to obtain $P_{ij}b=bP_{ij}$.
+
+\step{1}{7} $PD(T)=D(T)P$ and $D(T)\xi\in W$.
+\pf By the hypothesis on $T$ and $\langle1\rangle6$,
+$P_{ij}T=TP_{ij}$ for every $i,j$. For every $u\in K$,
+$u=\sum_j\iota_j u_j$, so the $i$th component of $PD(T)u$ is
+$\sum_jP_{ij}Tu_j=\sum_jTP_{ij}u_j$, the $i$th component of
+$D(T)Pu$. Apply the operator equality to $\xi$ and use
+$P\xi=\xi$ and $P(K)\subseteq W$ from $\langle1\rangle4$.
+
+\step{1}{8} The output \texttt{dense} holds.
+\pf The closure in $\langle1\rangle3$ and membership in
+$\langle1\rangle7$ give an $a\in A$ with
+$\norm{D(T)\xi-D(a)\xi}<\varepsilon$. Apply the component
+bound from $\langle1\rangle2$ to each coordinate. Step
+$\langle1\rangle1$ covers the degenerate cases.
+
+\step{1}{9} Suppose $\adj{T}=T$. Let $V$ be the closure of
+$\{D(b)\xi:b\in A,\ \adj{b}=b\}$ in $K$ as a real Hilbert space.
+It is a closed real subspace. For $x=D(T)\xi$ there are $y\in V$ and
+$\eta$ with $x=y+\eta$ such that
+\[
+    \RePart\sum_i\ip{\eta_i}{x_i}=\norm{\eta}^2,
+    \qquad
+    \RePart\sum_i\ip{\eta_i}{s\xi_i}=0
+    \quad\text{for every } s\in A\text{ with }\adj{s}=s .
+\]
+\pf Restrict scalars to $\RR$ and take the real part of the inner
+product. This retains the norm and completeness in $\langle1\rangle2$.
+The operators fixed by the adjoint are stable under addition and
+real scalar multiplication, so the image and its closure are real
+subspaces. The decomposition used in $\langle1\rangle4$, over
+$\RR$, gives $x=y+\eta$ with $\eta$ real orthogonal to $V$. Take its
+real inner product with $x=y+\eta$ and with the tuples in the image
+to obtain the two equalities.
+
+\step{1}{10} For every $b\in A$, let $s=(b+\adj{b})/2$. Then $s\in A$,
+$\adj{s}=s$, and for each $i\in\upto{n}$,
+\[
+  2\RePart\ip{\eta_i}{(T-s)\xi_i}
+    =\RePart\bigl(\ip{\eta_i}{(T-b)\xi_i}
+                    +\ip{\xi_i}{(T-b)\eta_i}\bigr).
+\]
+\pf Membership uses closure under adjoint, addition and scalar
+multiplication. The scalar $1/2$ is real, so taking adjoints leaves $s$
+fixed. By \dref{self-adjoint},
+$2(T-s)=(T-b)+\adj{(T-b)}$. In the second term,
+$\ip{\eta_i}{\adj{(T-b)}\xi_i}=\ip{(T-b)\eta_i}{\xi_i}$, whose
+real part is $\RePart\ip{\xi_i}{(T-b)\eta_i}$ by conjugate symmetry.
+
+\step{1}{11} For every $\delta>0$, $\norm{\eta}^{2}<\delta$.
+\pf Let $C=\sum_i(\norm{\eta_i}+\norm{\xi_i})\ge0$. Use
+$\langle1\rangle8$ on the $2n$ vectors obtained by concatenating
+$\xi$ and $\eta$, with tolerance $2\delta/(1+C)>0$. For its
+approximant $b$, use $s$ from $\langle1\rangle10$. The equalities in
+$\langle1\rangle9$ identify the sum on the left of the identity in
+$\langle1\rangle10$ with $2\norm{\eta}^{2}$. The triangle inequality
+and Cauchy--Schwarz bound the absolute value of the sum on the right by
+\[
+  \sum_i\bigl(\norm{\eta_i}\norm{(T-b)\xi_i}
+         +\norm{\xi_i}\norm{(T-b)\eta_i}\bigr)
+   \le \frac{2\delta C}{1+C}<2\delta .
+\]
+The non-strict bound also holds when some or all coefficients vanish.
+
+\step{1}{12} The output \texttt{selfadjoint} holds.
+\pf Nonnegativity and $\langle1\rangle11$ give $\norm{\eta}^2=0$,
+since a positive squared norm could serve as $\delta$. Then
+$x=y\in V$ in $\langle1\rangle9$. The closure defining $V$ gives
+$a\in A$ with $\adj{a}=a$ and $\norm{x-D(a)\xi}<\varepsilon$.
+Use $\langle1\rangle2$ and $\langle1\rangle1$.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle8$ and $\langle1\rangle12$.
+\end{proof}

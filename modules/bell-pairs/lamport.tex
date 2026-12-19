@@ -1,0 +1,115 @@
+\modulehead{bell-pairs}{Bell-pair states give the trace on fixed levels}
+\begin{statement}
+For $n\in\NN$ use the orthonormal coordinates indexed by
+$x\in\{0,1\}^{\upto{n}}$ on $\bigotimes^n\CC^2$. The vector $\Phi_n$
+has coordinate $2^{-\lfloor n/2\rfloor/2}$ if $x_j=x_{n-1-j}$ for all
+$j\in\upto{n}$ and $x_j=0$ at any index with $j=n-1-j$, and has
+coordinate $0$ otherwise.
+
+\textbf{trace.} For $n,k\in\NN$ with $2k\le n$ and any complex matrix
+$a$ indexed by length-$k$ binary strings,
+\[
+  \ip{\Phi_n}{(a\otimes\one)\Phi_n}=2^{-k}\Tr a .
+\]
+Here $(a\otimes\one)_{x,y}=a_{x|_{\upto{k}},y|_{\upto{k}}}$ if
+$x_j=y_j$ for all $k\le j<n$, and is zero otherwise. The matrix acts
+by the linear operator in the indicated orthonormal coordinates.
+
+\textbf{raw\_weight.} For every $n\in\NN$, $\norm{\Phi_n}=1$ and the
+orthogonal projection $P$ onto $\CC\Phi_n$ satisfies
+$\ip{\Phi_n}{P\Phi_n}=1$. For every $k\in\NN$ with $2k\le n$ and
+every unit vector $v$ on $k$ qubits, the orthogonal projection $E$
+onto $\CC v$ satisfies $\ip{\Phi_n}{(E\otimes\one)\Phi_n}=2^{-k}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Let $m=\lfloor n/2\rfloor$ and let $r=n-2m$, so
+$r\in\{0,1\}$. Reversal $j\mapsto n-1-j$ is an involution of
+$\upto{n}$. It exchanges the indices $j<m$ with those $j\ge m+r$.
+The fixed index exists exactly for $r=1$, when it is $m$.
+\pf For $0\le j<n$, the reverse is between $0$ and $n-1$, and
+reversing twice gives $j$. For $j<m$ the reverse is at least
+$n-m=m+r$. For $j\ge m+r$ the reverse is at most $m-1$. The
+equation $2j=n-1$ is impossible for even $n$ and has the unique
+solution $j=m$ for odd $n$. When $n=0$ there are no indices.
+
+\step{1}{2} Let $S$ be the set of strings satisfying the two
+coordinate conditions for $\Phi_n$. Restricting to the first $m$
+coordinates is a bijection from $S$ to $\{0,1\}^{\upto{m}}$. For each
+$0\le k\le m$ and $u\in\{0,1\}^{\upto{k}}$, exactly $2^{m-k}$
+strings in $S$ restrict to $u$ on $\upto{k}$.
+\pf Given the first $m$ bits, assign to each index $j\ge m+r$ the
+bit at $n-1-j$ and assign $0$ at $m$ if $r=1$. Step
+$\langle1\rangle1$ shows this extension satisfies the reversal
+condition at all indices and that each bit outside the first $m$
+is forced. Thus extension and restriction are inverses. To obtain
+an extension of $u$, choose each of the $m-k$ remaining first-half
+bits freely. There are two choices per bit, so the count is
+$2^{m-k}$. For $k=0$ the prefix is empty, and for $k=m$ the
+remaining string is empty. Each empty index set has one binary
+string.
+
+\step{1}{3} For every $n\in\NN$, $\norm{\Phi_n}=1$.
+\pf On $S$ the amplitude is the positive real $2^{-m/2}$, so its
+squared modulus is $2^{-m}$. Off $S$ the amplitude is zero.
+By $\langle1\rangle2$ with $k=0$, the sum of squared moduli is
+$2^m2^{-m}=1$, giving the norm by nonnegativity. When $n=0$ the
+single coordinate is that of the empty string. When $n=1$ only the
+coordinate of the zero bit is supported. In both cases $m=0$ and
+the supported amplitude is $1$.
+
+\step{1}{4} If $2k\le n$ and $x,y\in S$ agree at every index
+$j\ge k$, then $x=y$.
+\pf For any $j<k$, $n-1-j\ge n-k\ge k$. The reversal condition
+and the tail agreement give $x_j=x_{n-1-j}=y_{n-1-j}=y_j$.
+For all other indices use tail agreement itself. If $k=0$ the
+tail is the full string.
+
+\step{1}{5} Under the hypotheses of \texttt{trace}, one has
+\[
+  \ip{\Phi_n}{(a\otimes\one)\Phi_n}
+     =2^{-m}\sum_{x\in S} a_{x|_{\upto{k}},x|_{\upto{k}}}.
+\]
+\pf Expand the left as the finite sum over $x,y$ of
+$\conj{\Phi_n(x)}(a\otimes\one)_{x,y}\Phi_n(y)$ by matrix-vector
+multiplication and the coordinate inner product. The coefficients
+annihilate all terms with $x$ or $y$ outside $S$, and the matrix
+entry annihilates all pairs that disagree on the tail. By
+$\langle1\rangle4$ this leaves only $x=y\in S$. Each such term
+uses the diagonal entry with prefix $x|_{\upto{k}}$ and the
+squared modulus from $\langle1\rangle3$.
+
+\step{1}{6} The output \texttt{trace} holds.
+\pf From $2k\le n$ one has $k\le m$. Partition the sum in
+$\langle1\rangle5$ by the prefix $u=x|_{\upto{k}}$. Every part
+contributes $2^{m-k}a_{u,u}$ by $\langle1\rangle2$. The resulting
+sum is $2^{-m}2^{m-k}\Tr a=2^{-k}\Tr a$. All counts are natural
+powers of $2$, and the inverse power uses $2\ne0$. At $k=0$ the
+trace is the unique diagonal entry, and the same sum applies
+when $a=0$.
+
+\step{1}{7} For a unit vector $v$ on any number of qubits, the
+orthogonal projection $E$ onto $\CC v$ is $Eu=\ip{v}{u}v$.
+It fixes $v$, and its matrix has trace $1$.
+\pf The displayed map is linear by linearity in the second
+slot and bounded by Cauchy--Schwarz. It fixes $v$ since
+$\ip{v}{v}=1$, and its image is the line $\CC v$. Hence the map
+is idempotent. Its adjoint equals itself since both
+$\ip{u}{Ew}$ and $\ip{Eu}{w}$ equal $\ip{u}{v}\ip{v}{w}$,
+so it is a projection by \dref{projection}. Its remainder
+$u-\ip{v}{u}v$ is orthogonal to $v$, and any scalar multiple
+$c v$ leaving an orthogonal remainder must satisfy
+$0=\ip{v}{u}-c$, which verifies uniqueness. The coordinate
+matrix entries are $v(x)\conj{v(y)}$, so the trace is
+$\sum_x\abs{v(x)}^2=\norm{v}^2=1$.
+
+\step{1}{8} The output \texttt{raw\_weight} holds.
+\pf The norm is given by $\langle1\rangle3$. For $v=\Phi_n$,
+$\langle1\rangle7$ gives $P\Phi_n=\Phi_n$ and therefore
+$\ip{\Phi_n}{P\Phi_n}=1$. For any unit vector on $k$ qubits
+with $2k\le n$, apply $\langle1\rangle6$ to its projection
+matrix and use the trace $1$ from $\langle1\rangle7$.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle6$ and $\langle1\rangle8$.
+\end{proof}

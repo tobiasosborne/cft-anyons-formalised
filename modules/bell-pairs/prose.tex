@@ -1,0 +1,50 @@
+Fix $n\in\NN$ and let $m=\lfloor n/2\rfloor$. Use the coordinates indexed
+by strings in $\{0,1\}^{\upto{n}}$. Let $S$ consist of the strings satisfying
+the reversal and fixed-coordinate conditions for $\Phi_n$. Reversal sends
+$j$ to $n-1-j$. It pairs each index $j<m$ with an index in the last $m$
+positions, and pairs each index in the last $m$ positions back with one
+in the first $m$. If $n=2m+1$, index $m$ is fixed and its bit must be $0$.
+An arbitrary string of length $m$ therefore extends uniquely to $S$ by
+copying its bits at their partners and setting the middle bit to $0$
+when present. In particular $\card{S}=2^m$. At each string in $S$ the
+squared modulus of $\Phi_n(x)$ is $2^{-m}$, since its amplitude is the
+positive real $2^{-m/2}$ regarded as complex. The squared norm is
+$2^m2^{-m}=1$. For $n=0$, the only string is empty and its amplitude
+is $1$. For $n=1$, the only supported string has bit $0$ and its
+amplitude is $1$.
+
+Suppose $2k\le n$, and let $x|_{\upto{k}}$ denote the restriction to
+the first $k$ indices. In the coordinate expansion of
+$\ip{\Phi_n}{(a\otimes\one)\Phi_n}$, a summand for $x,y$ vanishes unless
+both strings are in $S$ and $x_j=y_j$ throughout the tail $k\le j<n$.
+For any $j<k$, the partner $n-1-j$ is at least $n-k\ge k$. Thus tail
+agreement implies $x_j=x_{n-1-j}=y_{n-1-j}=y_j$. The two strings coincide.
+The remaining terms sum to
+\[
+  2^{-m}\sum_{x\in S}a_{x|_{\upto{k}},x|_{\upto{k}}}.
+\]
+Since $k\le m$, each length-$k$ prefix occurs in exactly $2^{m-k}$
+strings in $S$, by the free choice of the other $m-k$ bits in the first
+half. The sum is $2^{-m}2^{m-k}\Tr a=2^{-k}\Tr a$. For $k=0$ there is
+one prefix, and for $k=m$ there is exactly one supported string per
+prefix. This proves \texttt{trace}, including the empty and one-qubit
+stages and the zero matrix.
+
+For a unit vector $v$ on any number of qubits, the map
+$u\mapsto\ip{v}{u}v$ is linear and bounded by Cauchy--Schwarz. Its range
+is $\CC v$, and it fixes $v$, so it is idempotent. It is self-adjoint
+since the inner product of $u$ with the image of $w$ is
+$\ip{u}{v}\ip{v}{w}$, which also equals the inner product of the image
+of $u$ with $w$. Thus it is the orthogonal projection onto $\CC v$ by
+\dref{projection}. Equivalently, its image of $u$ is the unique vector
+in $\CC v$ whose difference from $u$ is orthogonal to $v$; the scalar
+coefficient is forced by $\ip{v}{v}=1$. Its matrix has entries
+$v(x)\conj{v(y)}$, so its trace is $\sum_x\abs{v(x)}^2=1$.
+Applying this projection formula to $v=\Phi_n$ gives $P\Phi_n=\Phi_n$
+and $\ip{\Phi_n}{P\Phi_n}=1$. Applying \texttt{trace} to the matrix
+of the projection onto a unit vector on the first $k$ qubits gives
+weight $2^{-k}$ when $2k\le n$. This proves \texttt{raw\_weight}.
+
+At each fixed level $k$ the trace formula holds for every $n\ge 2k$.
+The full-stage weight equals $1$ for every $n$, precluding a decaying
+bound from fixed-level convergence alone.
