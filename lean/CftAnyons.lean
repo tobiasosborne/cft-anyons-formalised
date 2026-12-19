@@ -4,6 +4,7 @@ import CftAnyons.Defs.ArcOperator
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BankWindows
+import CftAnyons.Defs.BellPairVector
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
@@ -61,6 +62,7 @@ import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.ProperArc
 import CftAnyons.Defs.ProtectedBandHamiltonian
+import CftAnyons.Defs.QubitPrefixMatrix
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.ReturnRegister
 import CftAnyons.Defs.RingHamiltonian
@@ -239,6 +241,7 @@ import CftAnyons.Results.Limits.AlternatingRegister.Construction
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
