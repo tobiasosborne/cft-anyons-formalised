@@ -131,7 +131,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [strip-limits](modules/strip-limits/module.toml) | E1 items 1 and 2: generators of the limit strips exist, with strong convergence | E1 | strip-generator-calculus, strip-transfer | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-selfadjoint-spectrum | verified |
 | [strip-words](modules/strip-words/module.toml) | E1 item 4: words of strip generators converge on lifts with bounded energy | E1 | strip-generator-calculus, strip-limits, strip-transfer | mathlib-cfc-calculus | accepted |
 | [strip-commutators](modules/strip-commutators/module.toml) | E1 item 3: commutator bounds pass to the limit generators | E1 | strip-generator-calculus, strip-limits, strip-transfer, strip-words | mathlib-cfc-calculus | open |
-| [strip-combinations](modules/strip-combinations/module.toml) | E1 item 5: real combinations of strip generators are essentially self-adjoint | E1 | commutator-criterion, strip-commutators, strip-generator-calculus | mathlib-cfc-calculus | open |
+| [strip-combinations](modules/strip-combinations/module.toml) | E1 item 5: real combinations of strip generators are essentially self-adjoint | E1 | commutator-criterion, strip-commutators, strip-generator-calculus, strip-limits | mathlib-cfc-calculus | open |
 | [support-iteration](modules/support-iteration/module.toml) | Supports of powers of a site with a vacancy grow until they fill a fusion subset | K10 | fpdim-unique, fusion-ring-duality | none | verified |
 | [thermal-probe-criterion](modules/thermal-probe-criterion/module.toml) | Main theorem of L60: four equivalent conditions on a bounded probe | L60 | extended-trace-norm, heat-trace, output-from-bands, output-words, thermal-escape-test, trace-in-bases | none | open |
 | [thermal-sectors](modules/thermal-sectors/module.toml) | Probes between two labels are probes on the direct sum | L60 | extended-trace-norm, strip-generator-calculus | mathlib-cfc-calculus | open |
@@ -439,6 +439,7 @@ graph BT
   commutator-criterion --> strip-combinations
   strip-commutators --> strip-combinations
   strip-generator-calculus --> strip-combinations
+  strip-limits --> strip-combinations
   fpdim-unique --> support-iteration
   fusion-ring-duality --> support-iteration
   extended-trace-norm --> thermal-probe-criterion
