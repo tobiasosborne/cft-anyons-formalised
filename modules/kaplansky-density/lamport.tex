@@ -1,0 +1,169 @@
+\modulehead{kaplansky-density}{Kaplansky density for self-adjoint operators and columns}
+\begin{statement}
+\textbf{selfadjoint.} Let $H$ be a complex Hilbert space, $A\subseteq\BH{H}$
+a norm-closed unital $*$-subalgebra, and $T\in\cmt{{\cmt{A}}}$ self-adjoint
+with $\norm{T}\le1$. For every $n\in\NN$, $\xi:\upto{n}\to H$ and
+$\varepsilon>0$, there is $a\in A$ with $\adj{a}=a$, $\norm{a}\le1$ and
+$\norm{T\xi_j-a\xi_j}<\varepsilon$ for every $j\in\upto{n}$.
+
+\textbf{column.} Let $A$ and $H$ be as above. For $k,n\in\NN$, let
+$e:\upto{k}\to\BH{H}$ have self-adjoint entries in $\cmt{{\cmt{A}}}$
+with $\sum_{i\in\upto{k}} e_i^2\le\one_H$. For $\xi:\upto{n}\to H$
+and $\varepsilon>0$, there is $b:\upto{k}\to\BH{H}$ with $b_i\in A$
+for every $i$, $\sum_i\adj{b_i}b_i\le\one_H$, and
+$\norm{e_i\xi_j-b_i\xi_j}<\varepsilon$ for every $i,j$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} If $H$ is the zero space or $n=0$, both outputs hold with
+zero approximants. Zero approximants also work when the target or all
+column entries are zero. When $k=0$ the empty column works. In
+dimension one the target and each entry already belong to $A$.
+\pf The inequalities on the empty families are vacuous and
+$0\le\one_H$ by \dref{loewner-order}. On a one-dimensional space
+every operator acts by a scalar on a basis, so is a scalar multiple
+of $\one_H\in A$. Take each target unchanged there and use
+$\adj{e_i}e_i=e_i^2$ by \dref{self-adjoint}.
+
+\step{1}{2} For any self-adjoint $D\in\BH{H}$ put
+$c=(1+\norm{D}^2)^{-1}$, $r=1-c$ and $Q=\one_H-c(\one_H+D^2)$.
+Then $0\le r<1$ and $\norm{Q}\le r$.
+\pf For every $v\in H$, expansion using self-adjointness gives
+\[
+  \norm{Qv}^2=r^2\norm{v}^2-2rc\norm{Dv}^2+c^2\norm{D^2v}^2
+  \le r^2\norm{v}^2-rc\norm{Dv}^2.
+\]
+Here $\norm{D^2v}\le\norm{D}\norm{Dv}$ and $c\norm{D}^2=r$.
+Take square roots and use the operator norm bound criterion
+(\texttt{ContinuousLinearMap.opNorm\_le\_bound}).
+
+\step{1}{3} For each such $D$ the operator
+$G_D=\lim_{m\to\infty}c\sum_{j=0}^{m-1}Q^j$ commutes with $D$, is
+self-adjoint, and is a two-sided inverse of $\one_H+D^2$. If $D\in A$,
+then $G_D\in A$.
+\pf The partial sums are norm Cauchy because for $m'\ge m\ge1$
+the tail has norm at most $c\sum_{j=m}^{m'-1}r^j\le r^m$, which tends
+to zero. Use completeness of the space of continuous linear maps.
+The partial sums are polynomials in $D$ with real coefficients.
+Their commutation and adjoint equations pass to the limit by continuity
+of multiplication and the isometry of the adjoint. Multiplication on
+either side by $\one_H+D^2$ gives $\one_H-Q^m$ by telescoping
+$c(\one_H+D^2)=\one_H-Q$ from $\langle1\rangle2$. Use
+$\norm{Q^m}\le r^m$ for $m\ge1$. Closedness of $A$ gives the membership.
+In Mathlib use completeness and composition for continuous linear maps,
+and \texttt{ContinuousLinearMap.adjoint} as a conjugate-linear isometry over $\CC$.
+
+\step{1}{4} For each sign $s\in\{-1,1\}$ set
+$R_s(D)=(D-s\ii\one_H)G_D$. This is a two-sided inverse of
+$D+s\ii\one_H$ with norm at most $1$. Also $\norm{G_D}\le1$.
+\pf The two factors $D\pm\ii\one_H$ commute with $G_D$ and their
+product in either order is $\one_H+D^2$. This gives the inverse
+identities by $\langle1\rangle3$. The reality of $\ip{v}{Dv}$ gives
+$\norm{(D+s\ii\one_H)v}^2=\norm{Dv}^2+\norm{v}^2$.
+Put $v=R_s(D)w$ to obtain $\norm{R_s(D)w}\le\norm{w}$ for every $w$.
+The product $R_1(D)R_{-1}(D)$ is
+$(\one_H+D^2)G_D^2=G_D$, so the bound for $G_D$ follows by
+submultiplicativity.
+
+\step{1}{5} Set $F(D)=R_1(D)+R_{-1}(D)=2DG_D$. Then $F(D)$ is
+self-adjoint, has norm at most $1$, and belongs to $A$ if $D\in A$.
+\pf The sum formula is by cancellation. Use commutation,
+self-adjointness and membership from $\langle1\rangle3$. For every
+$v$,
+\[
+  \norm{(\one_H+D^2)v}^2-4\norm{Dv}^2
+   =\norm{(\one_H-D^2)v}^2\ge0
+\]
+by expanding the squared norms and using
+$\ip{v}{D^2v}=\norm{Dv}^2$. Substitute $v=G_Dw$ and use
+$\langle1\rangle3$ to obtain $\norm{F(D)w}\le\norm{w}$.
+
+\step{1}{6} For any self-adjoint $D,S$ and any $v\in H$,
+\[
+  \norm{(F(D)-F(S))v}
+    \le\sum_{s\in\{-1,1\}}\norm{(S-D)R_s(S)v}.
+\]
+\pf Inserting the two inverse identities of $\langle1\rangle4$ gives
+$R_s(D)-R_s(S)=R_s(D)(S-D)R_s(S)$ for each sign. Use the norm bound
+for $R_s(D)$ and the sum defining $F$ in $\langle1\rangle5$.
+
+\step{1}{7} Let $0<\rho<1$, $U=\rho T$, and define $S_0=0$ and
+$S_{m+1}=\tfrac12 U(\one_H+S_m^2)$. For every $m\ge0$,
+$S_m$ is self-adjoint, lies in $\cmt{{\cmt{A}}}$, commutes with $U$
+and has norm at most $1$. Moreover
+$\norm{S_{m+1}-S_m}\le\rho^{m+1}/2$.
+\pf Each $S_m$ is a real polynomial in $U$, so it has the stated
+membership, commutation and adjoint properties. Since
+$\norm{U}\le\rho$ and $\norm{\one_H}\le1$, induction gives
+$\norm{S_{m+1}}\le\tfrac\rho2(1+\norm{S_m}^2)\le\rho$.
+The base difference is $U/2$. For the induction step use
+$S_{m+1}^2-S_m^2=S_{m+1}(S_{m+1}-S_m)+(S_{m+1}-S_m)S_m$,
+so the next difference has norm at most $\rho$ times the preceding one.
+
+\step{1}{8} The output \texttt{selfadjoint} holds, including
+$\norm{T}=1$.
+\pf Let $L=1+\sum_j\norm{\xi_j}$ and choose $0<\rho<1$ with
+$(1-\rho)L<\varepsilon/3$. Choose $m$ with
+$\rho^{m+1}L<\varepsilon/3$. By $\langle1\rangle3$,
+$F(S_m)-U=2(S_m-S_{m+1})G_{S_m}$, so
+$\norm{F(S_m)-U}\le\rho^{m+1}$ by $\langle1\rangle4$ and
+$\langle1\rangle7$. Thus both
+$\norm{(T-U)\xi_j}$ and $\norm{(U-F(S_m))\xi_j}$ are less than
+$\varepsilon/3$. Apply \mref{strong-density.selfadjoint} to $S_m$ on
+the $2n$ vectors $R_s(S_m)\xi_j$ with tolerance $\varepsilon/6$.
+For its self-adjoint approximant $D\in A$, $\langle1\rangle6$ gives
+$\norm{(F(D)-F(S_m))\xi_j}<\varepsilon/3$. Take $a=F(D)$ using
+$\langle1\rangle5$ and the triangle inequality. Step $\langle1\rangle1$
+covers the empty cases.
+
+\step{1}{9} For $k>0$, let $K$ be the Hilbert space of $k+1$
+copies of $H$, indexed by $0,1,\ldots,k$ with the sum inner product.
+Write $J_i$ for insertion and $P_i$ for extraction at slot $i$.
+The operators $C$ on $K$ with $P_iCJ_j\in A$ for all $i,j$
+form a norm-closed unital $*$-subalgebra, say $E$.
+\pf Use the finite direct sum \texttt{PiLp 2}. Each $J_i$ preserves
+norm and $\norm{P_i v}\le\norm{v}$. The coordinate formula
+$Cv=\sum_{i,j}J_i(P_iCJ_j)v_j$ identifies products with sums of
+products of entries. Adjoints transpose the entries and take
+their adjoints, by expanding the sum inner product. The identity
+has entries $\one_H$ for $i=j$ and $0$ for $i\ne j$.
+Every entry map is bounded in operator norm by $\norm{C}$,
+so the preimages of the closed set $A$ are closed.
+
+\step{1}{10} The self-adjoint block operator $W$ with
+$W_{i0}=W_{0i}=e_i$ for $1\le i\le k$ and all other entries zero
+belongs to $\cmt{{\cmt{E}}}$ and has norm at most $1$.
+\pf If $C$ commutes with $E$, then for each $a\in A$ it commutes with
+the diagonal action of $a$. Taking entries shows that each $C_{ij}$
+commutes with every $a\in A$. Commuting with the operators $J_iP_j$
+in $E$ gives $C_{ui}=0$ for $u\ne i$ by the $(u,j)$ entry, and
+$C_{ii}=C_{jj}$ by the $(i,j)$ entry. The common diagonal entry
+therefore commutes with every $e_i$, so $CW=WC$ by
+$\langle1\rangle9$.
+Let $V:H\to H^k$ send $v$ to $(e_iv)_i$. By \dref{loewner-order},
+$\norm{Vv}^2=\ip{v}{(\sum_i e_i^2)v}\le\norm{v}^2$.
+Here and below the quadratic forms of self-adjoint operators are
+real. The adjoint has norm at most $1$ as well.
+Since $W(v,w)=(\adj{V}w,Vv)$, the sum of the squared norms
+is at most $\norm{v}^2+\norm{w}^2$, and the adjoint equation follows
+from the block formula.
+
+\step{1}{11} The output \texttt{column} holds.
+\pf Apply $\langle1\rangle8$ on $K$ to $E$ and $W$ from
+$\langle1\rangle9$ and $\langle1\rangle10$, on the $n$ vectors
+$J_0\xi_j$ with tolerance $\varepsilon$. Let $C\in E$ be its
+contractive approximant and put $b_i=P_iCJ_0$ for $1\le i\le k$,
+using these slots to label $\upto{k}$. Membership follows from
+$C\in E$. For every $v\in H$,
+\[
+ \ip{v}{(\sum_i\adj{b_i}b_i)v}
+    =\sum_i\norm{b_iv}^2\le\norm{CJ_0v}^2\le\norm{v}^2 .
+\]
+The sum is self-adjoint, so \dref{loewner-order} gives the required
+order bound. Each error $\norm{P_i(W-C)J_0\xi_j}$ is at most the
+whole tuple error, hence less than $\varepsilon$. Use
+$\langle1\rangle1$ for $k=0$.
+
+\qedstep{1}
+\pf The two outputs are $\langle1\rangle8$ and $\langle1\rangle11$.
+\end{proof}

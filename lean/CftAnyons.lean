@@ -166,6 +166,7 @@ import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
+import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorOperator

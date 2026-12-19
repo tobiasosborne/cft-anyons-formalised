@@ -1,0 +1,91 @@
+For a self-adjoint bounded operator $D$, let
+$c=(1+\norm{D}^2)^{-1}$, $r=1-c$, and $Q=r\one_H-cD^2$. By
+self-adjointness (\dref{self-adjoint}), for every $v\in H$,
+\[
+ \norm{Qv}^2
+ =r^2\norm{v}^2-2rc\norm{Dv}^2+c^2\norm{D^2v}^2
+ \le r^2\norm{v}^2-rc\norm{Dv}^2,
+\]
+where $c\norm{D}^2=r$. Hence $\norm{Q}\le r<1$. The partial sums
+$c\sum_{j=0}^{m-1}Q^j$ are norm Cauchy, with tails starting at $m$
+bounded by $r^m$. Their limit $G_D$ is self-adjoint, commutes with $D$,
+and belongs to $A$ when $D\in A$. These properties hold for the real
+polynomial partial sums and pass to their norm limit. On either side,
+multiplying the partial sum by $\one_H+D^2$ gives $\one_H-Q^m$,
+so $G_D$ is a two-sided inverse of $\one_H+D^2$.
+
+For $s\in\{-1,1\}$, let $R_s(D)=(D-s\ii\one_H)G_D$. The product
+of $D+\ii\one_H$ with $D-\ii\one_H$ in either order equals
+$\one_H+D^2$, giving $R_s(D)$ as the two-sided inverse of
+$D+s\ii\one_H$. As $D$ is self-adjoint,
+$\norm{(D+s\ii\one_H)v}^2=\norm{Dv}^2+\norm{v}^2$.
+Substitution of $v=R_s(D)w$ gives $\norm{R_s(D)}\le1$.
+Also $G_D=R_1(D)R_{-1}(D)$ and $\norm{G_D}\le1$.
+
+Let $F(D)=R_1(D)+R_{-1}(D)=2DG_D$. It is self-adjoint and belongs
+to $A$ if $D$ does. The identity
+\[
+ \norm{(\one_H+D^2)v}^2-4\norm{Dv}^2=\norm{(\one_H-D^2)v}^2
+\]
+follows by expanding both sides. Applying it to $v=G_Dw$ gives
+$\norm{F(D)w}\le\norm{w}$. For any other self-adjoint $S$, the
+two inverse identities give
+$R_s(D)-R_s(S)=R_s(D)(S-D)R_s(S)$. Therefore, for every $v$,
+\[
+ \norm{(F(D)-F(S))v}
+ \le \sum_{s\in\{-1,1\}}\norm{(S-D)R_s(S)v}.
+\]
+
+Given $T$ in the first output, put $L=1+\sum_j\norm{\xi_j}$.
+Choose $0<\rho<1$ with $(1-\rho)L<\varepsilon/3$, and set $U=\rho T$.
+Define $S_0=0$ and $S_{m+1}=\tfrac12 U(\one_H+S_m^2)$.
+Each $S_m$ is a real polynomial in $U$, so it is self-adjoint and
+belongs to $\cmt{{\cmt{A}}}$. Induction from $\norm{U}\le\rho$ yields
+$\norm{S_m}\le1$. The first difference has norm at most $\rho/2$.
+The difference of two successive squares has norm at most twice
+the norm of the corresponding difference of the operators, by
+expanding $X^2-Y^2=X(X-Y)+(X-Y)Y$. Thus
+$\norm{S_{m+1}-S_m}\le\rho^{m+1}/2$. Since
+$F(S_m)-U=2(S_m-S_{m+1})G_{S_m}$, its norm is at most $\rho^{m+1}$.
+
+Choose $m$ with $\rho^{m+1}L<\varepsilon/3$. Apply
+\mref{strong-density.selfadjoint} to $S_m$ on the $2n$ vectors
+$R_s(S_m)\xi_j$ with tolerance $\varepsilon/6$. For the resulting
+self-adjoint $D\in A$, the resolvent estimate gives
+$\norm{(F(D)-F(S_m))\xi_j}<\varepsilon/3$. The errors of passing
+from $F(S_m)$ to $U$ and from $U$ to $T$ each contribute less than
+$\varepsilon/3$ on each vector. The approximant $a=F(D)$ proves the
+first output, including at $\norm{T}=1$.
+
+For the column, let $K$ be the direct sum of $k+1$ copies of $H$
+with the sum inner product, with insertion maps $J_i$ and extraction
+maps $P_i$ at slots $0,1,\ldots,k$. The operators with all entries
+$P_iCJ_j$ in $A$ form a unital $*$-subalgebra $E$. Coordinate
+expansion gives matrix multiplication and conjugate transposition of
+entries under the adjoint. Each entry map is norm continuous, since
+insertion preserves norms and extraction is contractive, so $E$ is
+norm closed. If $C$ commutes with $E$, then commuting with the
+diagonal action of each $a\in A$ shows that every entry of $C$
+commutes with $A$. Commuting with $J_iP_j$ forces the off-diagonal
+entries to vanish and all diagonal entries to be equal, by taking
+entries of the commutation equation.
+
+Let $Vv=(e_iv)_i$, numbering the last $k$ slots by $1,\ldots,k$.
+The bound $\sum_i e_i^2\le\one_H$ implies $\norm{Vv}^2\le\norm{v}^2$
+by \dref{loewner-order}. The block operator
+$W(v,w)=(\adj{V}w,Vv)$ is self-adjoint and contractive. Its entries
+are zero or among the $e_i$ because these are self-adjoint, and
+hence commute with the common diagonal entry of any $C$ commuting
+with $E$. Thus $W\in\cmt{{\cmt{E}}}$.
+
+Apply the first output to $W$ over $E$ on the vectors $J_0\xi_j$,
+with tolerance $\varepsilon$. For the resulting $C\in E$ with
+$\norm{C}\le1$, put $b_i=P_iCJ_0$ in the last $k$ slots.
+Then $b_i\in A$ and $\sum_i\norm{b_iv}^2\le\norm{CJ_0v}^2\le\norm{v}^2$
+for every $v$. This is the order bound for $\sum_i\adj{b_i}b_i$.
+Extracting the $i$th component of $(W-C)J_0\xi_j$ gives the claimed error.
+
+Zero approximants suffice on the zero space, for an empty test family,
+or for a zero target or column. The empty column has sum zero.
+In dimension one each target is a scalar multiple of the identity
+and already belongs to $A$.

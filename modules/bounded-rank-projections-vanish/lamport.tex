@@ -1,0 +1,318 @@
+\modulehead{bounded-rank-projections-vanish}{Bounded-rank projections in diffuse limits}
+\begin{statement}
+\textbf{finite\_stage.} Let $H$ be a complex Hilbert space, $B\subseteq\BH{H}$
+a unital $*$-subalgebra, $r\in\NN$, and $p$ of rank at most $r$ in $B$
+(\dref{rank-bounded-projection}). For every $k\in\NN$ and
+$a:\upto{k}\to\BH{H}$ with $a_i\in B$ and $\sum_i\adj{a_i}a_i\le\one_H$,
+one has $\sum_i\norm{a_ip}^2\le r$.
+
+\textbf{strong.} Let $(B_n)_{n\in\NN}$ be increasing norm-closed unital
+$*$-subalgebras of $\BH{H}$, and let $M$ be a von Neumann algebra equal
+to the double commutant of $\bigcup_n B_n$. Assume that no $e\in\BH{H}$
+is a minimal projection in $M$ (\dref{minimal-projection}). For every
+$r\in\NN$ and every sequence $p_n$ of rank at most $r$ in $B_n$,
+$p_n\xi\to0$ for every $\xi\in H$.
+
+\textbf{states.} Under the same hypotheses on $(B_n)$, $M$ and $r$,
+for every $\zeta:\NN\to H$ with $\sum_j\norm{\zeta_j}^2<\infty$ and
+every $\varepsilon>0$, there is $n_0\in\NN$ such that for every $n\ge n_0$
+and every $p$ of rank at most $r$ in $B_n$,
+$\sum_j\RePart\ip{\zeta_j}{p\zeta_j}<\varepsilon$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} If $p=\sum_{\ell\in\upto{h}}q_\ell$ is a decomposition as
+in \dref{rank-bounded-projection}, then $p$ is an orthogonal projection,
+$\norm{pv}^2=\ip{v}{pv}\le\norm{v}^2$ for all $v$, and
+$\sum_\ell\norm{q_\ell v}^2=\norm{pv}^2$.
+\pf By \dref{projection}, each summand is self-adjoint and
+idempotent. The unequal-index products vanish and the equal-index
+products are $q_\ell$. Hence $p$ is self-adjoint and idempotent.
+For any projection $q$, $qv$ is orthogonal to $(\one_H-q)v$ by
+$q(\one_H-q)=0$. This gives the bound and the quadratic-form identity.
+Unequal-index vectors $q_\ell v$ are orthogonal by the product
+equations, giving the squared norm sum. If $h=0$ then $p=0$, in
+particular whenever $r=0$.
+
+\step{1}{2} Under the hypotheses of \texttt{finite\_stage}, for every
+$i,\ell$ there is $\lambda_{i\ell}\ge0$ with
+$\norm{a_iq_\ell v}^2=\lambda_{i\ell}\norm{q_\ell v}^2$ for all $v$,
+and for each $\ell$ one has $\sum_i\lambda_{i\ell}\le1$.
+\pf Since $\adj{a_i}a_i\in B$, \dref{minimal-projection} writes its
+compression by $q_\ell$ as a complex scalar times $q_\ell$.
+A unit vector in the range of $q_\ell$ exists by normalizing a
+nonzero image, and its quadratic form identifies the scalar with
+the real squared norm of its image under $a_i$. This gives the
+identity on all $v$. Evaluating the column order bound on that
+unit vector gives the sum bound by \dref{loewner-order}.
+
+\step{1}{3} The output \texttt{finite\_stage} holds.
+\pf For each $i$, use the triangle inequality and Cauchy--Schwarz
+on the finite sum to obtain
+\[
+ \norm{a_ip v}^2\le
+ \left(\sum_\ell\sqrt{\lambda_{i\ell}}\norm{q_\ell v}\right)^2
+ \le \left(\sum_\ell\lambda_{i\ell}\right)\norm{v}^2
+\]
+by $\langle1\rangle1$ and $\langle1\rangle2$. The operator norm
+criterion gives $\norm{a_ip}^2\le\sum_\ell\lambda_{i\ell}$.
+Sum over $i$ and use $\langle1\rangle2$ to get at most $h\le r$.
+Empty families and the zero space satisfy the same inequalities.
+
+\step{1}{4} If \texttt{strong} fails for a vector $\xi$, there are
+$\gamma>0$ and an unbounded set $I\subseteq\NN$ with
+$\ip{\xi}{p_n\xi}\ge\gamma$ for all $n\in I$. There is an
+ultrafilter on $\NN$ containing $I$ and every tail.
+\pf Failure of convergence gives $\eta>0$ with
+$\norm{p_n\xi}\ge\eta$ at arbitrarily large $n$. Use
+$\gamma=\eta^2$ and $\langle1\rangle1$. The intersections of
+$I$ with the tails form a proper filter base. Extend its filter
+to a maximal proper filter by the maximal principle, since
+unions of nonempty chains of proper filters are proper filters.
+If a set is absent from such a maximal filter, adding it would
+make the filter improper, so it is disjoint from a member and
+its complement is in the filter. This is the ultrafilter property.
+In Mathlib use \texttt{Ultrafilter.of} and \texttt{Ultrafilter.of\_le}
+on the proper filter.
+
+\step{1}{5} Along this ultrafilter, for each $u,v\in H$ the coefficients
+$\ip{u}{p_nv}$ converge to a number $f(u,v)$. The form $f$ is
+conjugate linear in $u$, linear in $v$, Hermitian and satisfies
+$\abs{f(u,v)}\le\norm{u}\norm{v}$ and
+$0\le f(v,v)\le\norm{v}^2$. Also $f(\xi,\xi)\ge\gamma$.
+\pf The coefficients belong to a closed square in $\CC$ by
+$\langle1\rangle1$ and Cauchy--Schwarz. Bisect each side and
+choose a subsquare whose inverse image is in the ultrafilter,
+which exists since a finite union of sets belongs to an ultrafilter
+only if a member of the union does. Continue within that subsquare.
+The centers converge by completeness since the diameters tend
+to zero. The limit belongs to every chosen square and its
+neighborhoods contain all sufficiently small chosen squares,
+so this is the coefficient limit. Uniqueness and continuity of
+addition, multiplication by a fixed scalar, conjugation and norm
+give the form properties and the estimates from the corresponding
+coefficient identities. The closed diagonal interval and the lower
+bound on $I$ pass to the limit. The scalar-limit construction is
+also available via \texttt{isCompact\_closedBall} and
+\texttt{IsCompact.ultrafilter\_le\_nhds}.
+
+\step{1}{6} For any closed linear subspace $L\subseteq H$ there is a
+bounded orthogonal projection onto $L$.
+\pf For each $v$, choose $u_m\in L$ with $\norm{v-u_m}$ tending
+to the infimum distance $d$ to $L$. The midpoint lies in $L$, so
+the parallelogram identity gives
+\[
+ \norm{u_m-u_l}^2\le 2\norm{v-u_m}^2+2\norm{v-u_l}^2-4d^2.
+\]
+Thus the sequence converges to $u\in L$ with $\norm{v-u}=d$.
+For any nonzero $w\in L$, if $\ip{w}{v-u}\ne0$, subtracting
+$\ip{w}{v-u}w/\norm{w}^2$ from $v-u$ decreases its squared norm,
+contrary to minimality. Thus $v-u\in\orth{L}$.
+Uniqueness follows from $L\cap\orth{L}=\{0\}$ and gives linearity
+by taking linear combinations of decompositions. Pythagoras gives
+contractivity. The two orthogonal summands give self-adjointness
+and idempotence. The Mathlib construction is \texttt{Submodule.starProjection}.
+
+\step{1}{7} There is an operator $x\in M$ with
+$\ip{u}{xv}=f(u,v)$ for every $u,v$. It satisfies $0\le x\le\one_H$
+and $\ip{\xi}{x\xi}\ge\gamma$.
+\pf For fixed $v$, the linear functional $g(u)=\conj{f(u,v)}$
+is bounded by $\langle1\rangle5$. If $g=0$ take $xv=0$.
+Otherwise take a vector outside its closed kernel and subtract
+its projection onto that kernel using $\langle1\rangle6$. This
+gives $w$ orthogonal to the kernel with $g(w)\ne0$. For every $u$,
+$u-g(u)w/g(w)$ lies in the kernel. Consequently
+$g(u)=\ip{\conj{g(w)}w/\norm{w}^2}{u}$, giving the representing
+vector $xv=\conj{g(w)}w/\norm{w}^2$. Uniqueness follows by testing
+against a difference of representing vectors. Hence $v\mapsto xv$
+is linear by $\langle1\rangle5$ and $\norm{xv}\le\norm{v}$ by
+testing against $xv$. Mathlib's corresponding construction is
+\texttt{InnerProductSpace.toDual}. The Hermitian identity gives
+self-adjointness and the diagonal bounds give the order and
+the bound at $\xi$ by \dref{loewner-order}.
+For each $d$ commuting with every $B_n$, each $p_n$ commutes with
+$d$, so $\ip{u}{p_ndv}=\ip{\adj{d}u}{p_nv}$. Taking the coefficient
+limits gives $xd=dx$, so $x\in M$ by the defining hypothesis on $M$.
+
+\step{1}{8} Let $A$ be the norm closure of $\bigcup_n B_n$. It is a
+norm-closed unital $*$-subalgebra with double commutant $M$.
+For any finite column $(a_i)$ from a single stage $B_m$ with
+$\sum_i\adj{a_i}a_i\le\one_H$ and any $\norm{u_i},\norm{v_i}\le1$,
+\[
+  \sum_i\abs{\ip{u_i}{a_i x v_i}}^2\le r .
+\]
+\pf Any finite family in the union belongs to the stage at the
+maximum of its indices, by monotonicity, also at equal indices.
+This proves the algebra properties of the union. They pass to
+the closure by norm continuity of the operations. Commuting
+with the union is equivalent to commuting with its closure
+by norm continuity of left and right multiplication.
+For $n\ge m$ each $a_i\in B_n$. By Cauchy--Schwarz and
+$\langle1\rangle3$, the coefficient sum with $p_n$ in place of
+$x$ is bounded by $\sum_i\norm{a_i p_n}^2\le r$.
+For each $i$ the coefficient tends along the ultrafilter to
+$\ip{u_i}{a_i x v_i}$, by $\langle1\rangle5$ and $\langle1\rangle7$
+on $(\adj{a_i}u_i,v_i)$. A tail belongs to the ultrafilter
+by $\langle1\rangle4$, so the bound passes by continuity and closedness.
+
+\step{1}{9} The coefficient bound of $\langle1\rangle8$ holds for
+every finite column from $A$ with $\sum_i\adj{a_i}a_i\le\one_H$.
+\pf Let $k$ be its length. For every $t>0$, choose $d_i$ from
+the union with $\norm{d_i-a_i}<t$ and put them into a common stage
+as in $\langle1\rangle8$. For every $v$, the tuple norm of
+$(d_iv)_i$ is at most $(1+kt)\norm{v}$ by the triangle inequality,
+$\norm{(a_iv)_i}\le\norm{v}$, and the bound of a tuple norm by
+the sum of its component norms. Thus $b_i=d_i/(1+kt)$ satisfies
+the column order bound by testing the quadratic form on $v$.
+The order bound for $(a_i)$ gives $\norm{a_i}\le1$. Hence
+$\norm{b_i-a_i}\le (1+k)t$ by subtracting and bounding the
+numerator by $\norm{d_i-a_i}+kt\norm{a_i}$. Apply
+$\langle1\rangle8$ to $(b_i)$ and let $t$ tend to zero.
+For an empty column the coefficient sum is zero.
+
+\step{1}{10} For every finite self-adjoint column $(e_i)$ in $M$
+with $\sum_i e_i^2\le\one_H$ and all $\norm{u_i},\norm{v_i}\le1$,
+$\sum_i\abs{\ip{u_i}{e_i x v_i}}^2\le r$.
+\pf Apply \mref{kaplansky-density.column} to $A$ from
+$\langle1\rangle8$, on all the vectors $xv_j$ with any
+tolerance $t>0$. For its approximating column $(b_i)$ in $A$,
+$\abs{\ip{u_i}{(e_i-b_i)xv_i}}\le t$ by Cauchy--Schwarz, using
+the condition at $j=i$. Apply $\langle1\rangle9$ to $(b_i)$ and
+pass to the limit in the finite sum as the tolerance tends to
+zero. This uses only the column output.
+
+\step{1}{11} For any self-adjoint $y\in M$, there are positive
+$z_+,z_-\in M$ with $z_+-z_-=y$, $z_+z_-=z_-z_+=0$ and the
+following property. If a projection $q\in M$ satisfies $qy=y$,
+then $qz_+=z_+$ and $qz_-=z_-$.
+\pf The zero space is immediate. Otherwise take $L=1+\norm{y}$.
+The real spectrum of $y$ lies in $[-L,L]$: for $\abs{t}>\norm{y}$,
+$\sum_{j\ge0}y^j/t^{j+1}$ converges in norm by the geometric
+bound and telescopes to the inverse of $t\one_H-y$ on both
+sides (Mathlib \texttt{spectrum.norm\_le\_norm\_of\_mem}).
+For $g(t)=\max(\pm t,0)$ and $g(t)=\sqrt{\max(\pm t,0)}$,
+the real calculus gives self-adjoint $g(y)\in M$ as follows.
+On $[-L,L]$ write $u=(t+L)/(2L)$ and use the polynomials
+\[
+ P_m(t)=\sum_{j=0}^m w_j\,g(2Lj/m-L),\qquad
+ w_j=\ibinom{m}{j} u^j(1-u)^{m-j},\quad m\ge1.
+\]
+The weights are nonnegative and sum to $1$. Their second
+moment about $u$ for the points $j/m$ is $u(1-u)/m$.
+Indeed the binomial theorem gives total mass $1$ and, after
+multiplying the coefficients by $j$ and by $j(j-1)$,
+gives the sums $mu$ and $m(m-1)u^2$, respectively.
+The positive parts are $1$-Lipschitz, and
+$\abs{\sqrt a-\sqrt b}\le\sqrt{\abs{a-b}}$ for $a,b\ge0$ by
+squaring. With $V=u(1-u)/m\le1/(4m)$, weighted Cauchy--Schwarz
+bounds the errors by $2L\sqrt V$ for the positive parts and
+$\sqrt{2L}V^{1/4}$ for their square roots, using it twice in the
+second case. This gives uniform approximation.
+The polynomial rule, addition applied to $g=(g-P_m)+P_m$ and the norm estimate of
+\tref{mathlib-cfc-calculus} give
+$\norm{g(y)-P_m(y)}\to0$. The polynomial evaluations are
+self-adjoint and commute with every operator commuting with the
+union of the stages. Those properties pass by norm continuity,
+so $g(y)$ is self-adjoint and belongs to $M$.
+For $g(0)=0$ one may replace $P_m$ by $P_m-P_m(0)$,
+which still converges uniformly. These polynomials have zero
+constant term. If $qy=y$, then $qy^j=y^j$ for $j\ge1$, so
+$qg(y)=g(y)$ by continuity. Now let $z_\pm$ be the values
+of $\max(\pm t,0)$ at $y$. The multiplication rule expresses
+each as the square of the corresponding self-adjoint square-root
+value, hence positive. The scalar identities for the positive
+parts give the difference and both zero products by
+\texttt{cfc\_id}, \texttt{cfc\_add}, \texttt{cfc\_mul},
+\texttt{cfc\_congr} and the polynomial value of zero.
+
+\step{1}{12} For each self-adjoint $z\in M$, the orthogonal projection
+$e$ onto the norm closure of the range $\ran{z}$ belongs to $M$.
+If $q$ is a projection with $qz=z$, then $qe=eq=e$.
+If an operator $w$ satisfies $wz=0$, then $we=0$.
+\pf The closure of the range is a closed subspace, so apply
+$\langle1\rangle6$. The commutant of the union is closed under
+adjoint by taking adjoints of the commutation equations for all
+members of the $*$-algebras. Thus $d$ and $\adj{d}$ both commute
+with $z$ whenever $d$ is in that commutant. They preserve the
+range and its closure, so $d$ preserves also the orthogonal
+complement by the adjoint identity. Apply $d$ to the two
+components of the orthogonal decomposition to obtain $ed=de$,
+which gives $e\in M$. The equation $qz=z$ passes to the
+range closure, so $qe=e$. Taking adjoints gives $eq=e$.
+Likewise $w$ vanishes on the range closure when $wz=0$.
+
+\step{1}{13} Every nonzero projection $q\in M$ is the sum of two
+nonzero orthogonal projections in $M$.
+\pf By diffuseness and \dref{minimal-projection}, there is $b\in M$
+such that $qbq$ is no scalar multiple of $q$. At least one of the
+two self-adjoint parts $(qbq+q\adj{b}q)/2$ and
+$(qbq-q\adj{b}q)/(2\ii)$ is no real multiple of $q$, since their
+combination would otherwise make $qbq$ scalar. Let $h$ be such
+a part, so $qh=hq=h$. There are unit vectors in the range of
+$q$ with different quadratic values for $h$. Indeed, if the
+unit quadratic value were constant $c$, the form of $h-cq$
+would have zero diagonal on the range by homogeneity. Expanding
+on $u+v$ and $u+\ii v$ gives zero real and imaginary parts of
+each off-diagonal entry. Thus $h-cq=0$ on the range, and it
+vanishes on the orthogonal complement from $hq=h$, a contradiction.
+Choose $c$ strictly between the two real quadratic values and
+apply $\langle1\rangle11$ to $y=h-cq$. Its two parts $z_+,z_-$
+are nonzero by the opposite strict signs on the two vectors.
+Let $e$ be the projection from $\langle1\rangle12$ for $z_+$.
+It is nonzero and $qe=eq=e$. Also $z_-e=0$ while $z_-\ne0$
+and $qz_-=z_-$, so $e\ne q$. The projection $q-e$ is nonzero
+and belongs to $M$. Expanding its square and its products
+with $e$ gives idempotence and orthogonality using $qe=eq=e$.
+
+\step{1}{14} Let $q$ be a nonzero projection in $M$. For every
+$N\in\NN$ there are $N$ pairwise orthogonal nonzero projections
+in $M$ with $qe_i=e_iq=e_i$.
+\pf The empty family works for $N=0$ and $(q)$ for $N=1$.
+For the induction from $N\ge1$, split one entry by
+$\langle1\rangle13$ into two. Each new summand is fixed by
+multiplication on either side by the old entry, hence remains
+below $q$ and has zero products with every distinct old entry.
+Equal-index products are the entries themselves by idempotence.
+
+\step{1}{15} The output \texttt{strong} holds.
+\pf Suppose it fails and use $x$ from $\langle1\rangle7$. In
+particular $\xi\ne0$. Set $\delta=\gamma/(2\norm{\xi}^2)>0$
+and $y=x-\delta\one_H$. Then $\ip{\xi}{y\xi}\ge\gamma/2>0$.
+The positive part $z_+$ from $\langle1\rangle11$ is nonzero,
+and the projection $q$ from $\langle1\rangle12$ onto its range
+closure is nonzero. Since $z_-z_+=0$, $z_-q=0$ by
+$\langle1\rangle12$. Thus for every unit vector $v$ in this
+range closure, $\ip{v}{xv}=\delta+\ip{v}{z_+v}\ge\delta$.
+Choose $N$ with $N\delta^2>r$. Use $\langle1\rangle14$ for
+projections $e_i$ below $q$ and take a unit vector $v_i$ in
+each range. Their sum is a projection by the product equations
+as in $\langle1\rangle1$, so $\sum_i e_i^2=\sum_i e_i\le\one_H$
+by the quadratic-form criterion. For each $i$,
+$\ip{v_i}{e_i x v_i}=\ip{v_i}{xv_i}\ge\delta$. Using
+$u_i=v_i$ in $\langle1\rangle10$ gives $N\delta^2\le r$,
+a contradiction. When $r=0$ all $p_n=0$ by $\langle1\rangle1$.
+The zero space gives the zero sequence. In dimension one,
+$\one_H$ is a nonzero minimal projection in every unital
+subalgebra since every operator is scalar, so diffuseness
+precludes that dimension.
+
+\step{1}{16} The output \texttt{states} holds.
+\pf If it fails, choose $\varepsilon>0$ and at each index $n$
+with a counterexample choose such a projection $p_n$, setting
+$p_n=0$ otherwise. The counterexample indices are unbounded,
+and the zero projection has rank at most $r$.
+By $\langle1\rangle1$ each weight summand equals
+$\norm{p_n\zeta_j}^2$, bounded by $\norm{\zeta_j}^2$,
+so the series converges and every tail is bounded by the
+corresponding tail of the given summable series.
+Choose $J$ with this tail less than $\varepsilon/2$.
+By $\langle1\rangle15$, for each $j<J$ the summand tends to
+zero. The finite head sum tends to zero, including if $J=0$,
+so it is eventually less than $\varepsilon/2$. This contradicts
+the lower bound $\varepsilon$ on an unbounded set of $n$.
+Zero vectors and rank bound zero therefore cause no exception.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle3$, $\langle1\rangle15$ and
+$\langle1\rangle16$.
+\end{proof}

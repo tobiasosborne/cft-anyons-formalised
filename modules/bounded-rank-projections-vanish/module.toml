@@ -2,13 +2,14 @@ id = "bounded-rank-projections-vanish"
 title = "D1: projections of bounded rank in the stages of a diffuse algebra tend strongly to zero"
 kind = "theorem"
 strand = "limits"
-status = "open"
+status = "accepted"
+accepted_sha256 = "6476b42965b50006f8d3568057a60841d266ce0f0834ffc0e213430def9855d3"
 rows = ["D1"]
 source_files = ["research/concentration.md", "research/reviews/concentration.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.BoundedRankProjections"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (xhigh)"
+reviewer = "GPT-6.2 Sol (xhigh)"
 notes = '''Theorem A of concentration.md §2 with "the state statement". r-bounded is rank-bounded-projection. "No minimal
 projection" is used in the form of minimal-projection. Two adaptations avoid tools that Mathlib lacks. The
 weak limit x of the p_n is taken along an ultrafilter as the operator of the limiting sesquilinear form,
@@ -16,7 +17,9 @@ instead of by compactness of the unit ball. The spectral projection 1_{[δ,1]}(x
 onto the closure of the range of (x − δ)_+, which commutes with the commutant and on whose range x² ≥ δ².
 That a nonzero projection of M dominates N orthogonal nonzero ones needs care: not minimal gives a
 self-adjoint non-scalar element of the corner, and then a proper subprojection by the same device.
-Normal states are the sums Σ_j ⟨ζ_j, · ζ_j⟩ with Σ‖ζ_j‖² < ∞. The remark on GNS images is not included.'''
+Normal states are the sums Σ_j ⟨ζ_j, · ζ_j⟩ with Σ‖ζ_j‖² < ∞. The remark on GNS images is not included.
+The proof does not use hcl, the norm-closedness of the single stages: the closed algebra it needs is the norm
+closure of their union. The hypothesis stays because Theorem A of the source states it.'''
 
 [[input]]
 kind = "definition"
@@ -40,11 +43,6 @@ name = "cfc"
 ref = "mathlib-cfc-calculus"
 
 [[input]]
-kind = "truth"
-name = "order"
-ref = "mathlib-cfc-order"
-
-[[input]]
 kind = "module"
 name = "column"
 ref = "kaplansky-density.column"
@@ -65,6 +63,6 @@ lean = "CftAnyons.tendsto_zero_of_hasRankLE"
 
 [[output]]
 name = "states"
-type = '''(same B, M, r) (ζ : ℕ → H) (hζ : Summable fun j ↦ ‖ζ j‖ ^ 2) : ∀ ε > 0, ∃ n₀, ∀ n ≥ n₀, ∀ p, HasRankLE (B n) r p → ∑' j, (⟪ζ j, p (ζ j)⟫_ℂ).re < ε'''
-statement = '''Under the same hypotheses on $B_n$ and $M$, let $r\in\NN$ and $\zeta_j\in H$ with $\sum_j\norm{\zeta_j}^2<\infty$. Then $\sup\sum_j\ip{\zeta_j}{p\zeta_j}\to0$ as $n\to\infty$, the supremum over all projections $p$ of rank at most $r$ in $B_n$. So the weight that a fixed normal state of $M$ gives to projections of bounded rank tends to zero, uniformly over them.'''
+type = '''(same B, M, r) (ζ : ℕ → H) (hζ : Summable fun j ↦ ‖ζ j‖ ^ 2) : ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ p, HasRankLE (B n) r p → ∑' j, (⟪ζ j, p (ζ j)⟫_ℂ).re < ε'''
+statement = '''Under the same hypotheses on $B_n$ and $M$, let $r\in\NN$ and $\zeta_j\in H$ with $\sum_j\norm{\zeta_j}^2<\infty$. Then $\sup\sum_j\ip{\zeta_j}{p\zeta_j}\to0$ as $n\to\infty$, the supremum over all projections $p$ of rank at most $r$ in $B_n$. So the weight that the functional $\sum_j\ip{\zeta_j}{\,\cdot\,\zeta_j}$ gives to projections of bounded rank tends to zero, uniformly over them. Every normal state of $M$ is of this form with $\sum_j\norm{\zeta_j}^2=1$, and that identification is not part of the module.'''
 lean = "CftAnyons.eventually_weight_lt_of_hasRankLE"
