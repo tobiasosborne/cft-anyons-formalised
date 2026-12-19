@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 12:05 on 2026-12-19: 117 verified, 3 accepted, 8 open. Verified today, all with Lean by Sol: the seven
+State at 12:35 on 2026-12-19: 118 verified, 4 accepted, 1 draft, 5 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -80,12 +80,21 @@ heat-trace is accepted (ea6517f; proof and review by Opus, two minors): its outp
 `ENNReal.ofReal ε`, and `scalar` states the summability of the limit sum. The same ε repair went into the open
 interface of smeared-products. New blessed truth: `mathlib-exists-hilbert-basis`.
 
-Running at 12:05, both Muse: the Lean of heat-functions, and the Lean definitions `timeTranslate`, `thermalDefect`,
-`HasWeakLimit`, `ThermallyContinuous`, `NoEscape` and `FullOutput`, in the literal forms the advisor wrote from the
-database. `smearedProduct` comes with its module. Then the Lean of heat-bands, which needs heat-functions, and of
-heat-trace, which needs `FullOutput` and heat-bands. Muse stood at 86% of its week at 12:00, so about three more
-Lean jobs fit. Claude was 0.2 points under pace at 12:00: Opus writes one proof at a time when the pace has room
-(next thermal-sectors, output-words, output-from-bands, thermal-escape-test).
+Since then, at 12:35: heat-functions is verified (bb1c65c, Lean by Muse). The six probe definitions `timeTranslate`,
+`thermalDefect`, `HasWeakLimit`, `ThermallyContinuous`, `NoEscape` and `FullOutput` are on main (95b02ca, by Muse, in
+the literal forms the advisor wrote from the database); `smearedProduct` comes with its module. Accepted, each after
+one review by Opus with nits only: thermal-escape-test (4630352) and output-from-bands (f66a2a9). output-words has
+its proof (048dceb, draft) and waits for its review. Interface changes before the proofs, by the advisor: both
+outputs of output-from-bands hold for every filter, so `[l.NeBot]` and "nontrivial" are gone; output-words got the
+inputs for the strong continuity of the limit unitaries, and `translate` is stated for every real T. New notation
+`sinc`, new blessed truth `mathlib-dense-of-orthogonal-trivial`. For the Lean of output-from-bands: first prove that
+`energyBand X r` is a star projection for every self-adjoint X and every real r (review-1, nit 1).
+
+Running at 12:35: Muse on the Lean of heat-bands. Then the Lean of heat-trace, which needs heat-bands. Muse stood at
+91% of its week at 12:24, so these two are about the last Lean jobs that fit; the Lean of thermal-escape-test and
+output-from-bands waits for quota. Claude showed 55% and 0.5 points over pace at 12:31, so no Opus job starts until
+the reading is at or under pace again. Then: the review of output-words, the proofs of thermal-probe-criterion
+(needs output-words), thermal-sectors, smeared-probe, smeared-products and growing-gap-swap.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
