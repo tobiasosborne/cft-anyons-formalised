@@ -35,27 +35,27 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 09:27 on 2026-12-19: 106 verified, 1 accepted, 21 open. Verified today, all with Lean by Sol: the seven
+State at 09:30 on 2026-12-19: 107 verified, 0 accepted, 21 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
 staggered-lower-bound, filter-order-bound), gevrey-profiles, gevrey-cutoff, support-iteration, and from the
-reconstruction strand finite-bicommutant, domination-inequality (V1) and domination-test (V2). An independent
+reconstruction strand finite-bicommutant, domination-inequality (V1), domination-test (V2) and
+overlap-continuity (M1), which completes the tranche upstream asked for. An independent
 review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
 of its module's file (83bd0c4).
 
-Running: Sol on the Lean of overlap-continuity (M1), and Sol on the design of the definition of a
-Möbius-covariant net (see the strand "nets" below).
+Running: Sol on the design of the definition of a Möbius-covariant net (see the strand "nets" below), and Sol on
+the proofs of spreading-phase and alternating-register (L65).
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
 round (AGENTS.md, 2026-12-19).
 
-1. reconstruction: statement check and merge of overlap-continuity.
-2. nets: the advisor's check of the net definition, then one independent review of it.
-3. limits: L65 (alternating-register, protected-band, spreading-phase, then finite-records), then D1 and D2
-   (strong-density, bell-pairs, kaplansky-density, bounded-rank-projections-vanish), then L60 (extended-trace-norm
-   first, then the twelve modules that rest on it).
+1. nets: the advisor's check of the net definition, then one independent review of it.
+2. limits: L65 (review and Lean of spreading-phase and alternating-register; proofs of protected-band and
+   finite-records), then D1 and D2 (strong-density, bell-pairs, kaplansky-density,
+   bounded-rank-projections-vanish), then L60 (extended-trace-norm first, then the twelve modules that rest on it).
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
 (54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
