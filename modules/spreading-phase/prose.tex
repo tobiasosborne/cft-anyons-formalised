@@ -1,0 +1,60 @@
+Fix $0<a<b$ and a natural number $d\ge 1$. Let $h=(b-a)/d$,
+$L=\log(b/a)$, and $x_j=a+jh$ for $0\le j\le d$. Both $h$ and $L$
+are positive. For $r\in\upto{d}$ choose
+\[
+  \lambda_r=x_r,\qquad
+  w_r=\frac{\log x_{r+1}-\log x_r}{L}
+      =\frac{1}{L}\int_{x_r}^{x_{r+1}}\frac{dx}{x}.
+\]
+The last equality follows by differentiating $\log x$ on $[a,b]$.
+Each node lies in $[a,b]$ and each weight is positive because $x_{r+1}>x_r$.
+The logarithmic differences telescope to $\log b-\log a=L$, giving
+$\sum_r w_r=1$. For $d=1$ the sole node is $a$ and the sole weight is $1$.
+
+Let $\varphi(t)=\sum_{r\in\upto{d}}w_r\ee^{\ii t\lambda_r}$ and, for real
+$t$, let $F(t)=L^{-1}\int_a^b \ee^{\ii tx}\,dx/x$. The derivative of
+$x\mapsto\ee^{\ii tx}$ has norm $\abs{t}$, since $\abs{\ee^{\ii tx}}=1$.
+Thus for $x_r\le x\le x_{r+1}$, integrating the derivative gives
+$\abs{\ee^{\ii tx_r}-\ee^{\ii tx}}\le \abs{t}(x-x_r)\le\abs{t}h$.
+Split the integral for $F(t)$ over the subintervals and write each term of
+$\varphi(t)$ using the integral for its weight. The triangle inequality
+bounds the discrepancy by $\sum_r\abs{t}h\,w_r=\abs{t}h$.
+
+For $t\ne0$, differentiating $\ee^{\ii tx}/(\ii tx)$ and integrating gives
+\[
+  L F(t)=
+    \left[\frac{\ee^{\ii tx}}{\ii tx}\right]_a^b
+    +\frac{1}{\ii t}\int_a^b\frac{\ee^{\ii tx}}{x^2}\,dx.
+\]
+The boundary term has norm at most $(1/a+1/b)/\abs{t}$ and the integral
+term has norm at most $(1/a-1/b)/\abs{t}$, by integrating $x^{-2}$.
+Their sum is $2/(a\abs{t})$. After dividing by $L$ and adding the
+discretisation error this gives
+\[
+  \abs{\varphi(t)}\le \frac{\abs{t}(b-a)}d+\frac{2}{a\abs{t}\log(b/a)}.
+\]
+
+For the imaginary part, first take $t\ne0$ and let $s=\abs{t}$.
+By oddness of sine,
+\[
+  L\abs{\ImPart F(t)}=\abs{\int_a^b\frac{\sin(sx)}{x}\,dx}.
+\]
+Let $c=\max(a,\min(b,1/s))$. If $a<c$, then $c\le1/s$ and
+$\abs{\sin(sx)}\le sx$ on $[a,c]$ by integrating $\cos$ from $0$ to $sx$.
+The absolute integral over that interval is at most $s(c-a)\le1$.
+If $a=c$ the integral is zero. If $c<b$, then $c\ge1/s$.
+Differentiating $-\cos(sx)/(sx)$ and integrating gives
+\[
+  \int_c^b\frac{\sin(sx)}{x}\,dx
+   = \left[-\frac{\cos(sx)}{sx}\right]_c^b
+       -\frac{1}{s}\int_c^b\frac{\cos(sx)}{x^2}\,dx .
+\]
+This has absolute value at most
+$(1/c+1/b)/s+(1/c-1/b)/s=2/(sc)\le2$. If $c=b$ the integral is zero.
+Adding the two estimates gives $\abs{\ImPart F(t)}\le3/L$.
+Since $\abs{\ImPart(\varphi(t)-F(t))}\le\abs{\varphi(t)-F(t)}$, we obtain
+\[
+  \abs{\ImPart\varphi(t)}\le \frac{\abs{t}(b-a)}d+\frac{3}{\log(b/a)}.
+\]
+At $t=0$ we have $\varphi(0)=1$ by the weight sum, so its imaginary
+part is zero and the same bound holds.

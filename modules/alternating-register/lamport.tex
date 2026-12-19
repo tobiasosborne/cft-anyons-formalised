@@ -1,0 +1,151 @@
+\modulehead{alternating-register}{The alternating register suppresses returns in words of two Hamiltonians}
+\begin{statement}
+\texttt{exists\_register}. Let $a,b\in\RR$ with $0<a\le b$, $d,n\in\NN$
+with $1\le n$, and $\lambda,w\colon\upto{d}\to\RR$ with
+$a\le\lambda_r\le b$ and $0\le w_r$ for all $r\in\upto{d}$ and
+$\sum_{r\in\upto{d}} w_r=1$. Let
+$\varphi(t)=\sum_{r\in\upto{d}}w_r\ee^{\ii t\lambda_r}$.
+There is a return-suppressing register (\dref{return-register})
+of length $n$ for $(a,b,\varphi)$ whose space $K$ has
+$\dimn K\le(n+1)d^n$.
+\end{statement}
+\begin{proof}
+\step{1}{1} We have $1\le d$. In $F=\Cn{d}$ let $g_r=\sv{r}$
+and let $D$ have diagonal $\lambda_r$ in this basis. Then the vector
+$o=\sum_{r\in\upto{d}}\sqrt{w_r}\,g_r$ has norm one and
+$\ip{o}{\ee^{\ii tD}o}=\varphi(t)$ for every $t\in\RR$.
+\pf If $d=0$, the weight sum is the empty sum and equals zero.
+The coordinate norm of $o$ squared is $\sum_r w_r=1$ since $w_r\ge0$.
+Every power of $D$ acts diagonally, so the exponential series from
+\dref{operator-exponential} acts on $g_r$ by $\ee^{\ii t\lambda_r}$.
+The inner product with $o$ therefore has the stated sum.
+
+\step{1}{2} There is an orthonormal basis of $F$ with first vector $o$
+and remaining vectors $f_s$ indexed by $s\in\upto{d-1}$.
+\pf By $\langle1\rangle1$, let $v=g_0+o$ and note that
+$\norm{v}^2=2(1+\sqrt{w_0})>0$. Let
+$P_vx=v\ip{v}{x}/\norm{v}^2$ for every $x\in F$.
+By computing the inner product and applying the formula twice,
+$\adj{P_v}=P_v=P_v^2$. Thus $R=2P_v-\one$ satisfies
+$\adj{R}=R$ and $R^2=\one$. Since $\ip{v}{g_0}=1+\sqrt{w_0}$,
+$Rg_0=v-g_0=o$. Take $f_s=Rg_{s+1}$. This computation allows $w_r=0$
+and, for $d=1$, there are no $f_s$.
+
+\step{1}{3} Let $I$ consist of all words of length at most $n$ in the
+alphabet $\upto{d-1}$, with the empty word included.
+Let $K$ be the space of functions from $I$ to $\CC$ with the coordinate
+inner product. Write $K_r$ for the span of the basis vectors $\sv{u}$
+for words $u$ of length $r$. Then $e=\sv{\emptyset}$ is a unit vector,
+$K$ is the orthogonal sum of $K_0,\dots,K_n$, and
+$\dimn K=\sum_{r=0}^n(d-1)^r\le(n+1)d^n$.
+\pf Distinct words have orthogonal unit coordinate vectors and these
+span $K$. At length $r$ each position has $d-1$ choices, including the
+single empty word at $r=0$. Since $1\le d$ by $\langle1\rangle1$,
+$(d-1)^r\le d^r\le d^n$ for $0\le r\le n$.
+If $d=1$, all positive-length spaces are zero and the dimension is one.
+
+\step{1}{4} For each $c\in\{0,1\}$ the word basis admits the following
+partition. For every $u$ of length $r<n$ and parity $r\equiv c\pmod2$,
+the block at $u$ consists of $\sv{u}$ and the $\sv{su}$ for all
+$s\in\upto{d-1}$, with $su$ formed by prepending $s$.
+The remaining parts are singletons at length $n$ of parity $c$,
+and the empty word for $c=1$.
+\pf A word of parity $c$ is a base when its length is below $n$ and a
+singleton at length $n$. A nonempty word of opposite parity has a unique
+first letter and a unique tail, and the tail has parity $c$ and length
+below $n$. Thus the word is a child in exactly that block. By $1\le n$,
+the empty word is a base for $c=0$, and for $c=1$ it is the only
+word of opposite parity without a tail. This covers all coordinates of
+$\langle1\rangle3$, including the empty alphabet.
+
+\step{1}{5} For a base $u$ in $\langle1\rangle4$, let $J_u$ be the linear
+map from $F$ sending $o$ to $\sv{u}$ and $f_s$ to $\sv{su}$. This is an
+isometry onto the block span. For each $c\in\{0,1\}$ there is a
+self-adjoint $L_c$ acting by $J_u D J_u^{-1}$ on every block for $c$,
+by $a$ on the unmatched length-$n$ coordinates, and by zero on $e$
+when $c=1$.
+\pf The map identifies two orthonormal bases by $\langle1\rangle2$ and
+$\langle1\rangle3$. The actions prescribe a linear operator on the
+orthogonal partition of $\langle1\rangle4$. In each block $J_u g_r$
+is an orthonormal eigenbasis with real eigenvalues $\lambda_r$
+by $\langle1\rangle1$. Combine these with the unmatched coordinate
+vectors to obtain a real diagonal in an orthonormal basis, which gives
+self-adjointness by \dref{self-adjoint}. At $n=1$ there is just the
+empty-word block for $c=0$, while $c=1$ has only singleton parts.
+At $d=1$ the only coordinate is $e$, giving $L_0e=\lambda_0e$ and $L_1e=0$.
+
+\step{1}{6} With $p$ the projection onto $\CC e$,
+$a\one\le L_0\le b\one$, $L_1e=0$, and
+$a(\one-p)\le L_1\le b(\one-p)$.
+\pf For $L_0$, every eigenvalue from $\langle1\rangle5$ belongs to
+$[a,b]$ by the bounds on $\lambda$ and $a\le b$. For $L_1$,
+$e$ is an eigenvector of eigenvalue zero and every other eigenvector
+in that basis is orthogonal to $e$ with eigenvalue in $[a,b]$.
+Each order difference is real diagonal with nonnegative entries in
+the relevant basis, so its quadratic form is a sum of the entries
+times squared coordinate moduli. Apply \dref{loewner-order}.
+
+\step{1}{7} Let $U_c(t)=\ee^{\ii tL_c}$ for $c\in\{0,1\}$ and
+$t\in\RR$. It is unitary, and on each block at $u$ for $c$ it acts
+by $J_u\ee^{\ii tD}J_u^{-1}$. For every real $t$,
+$\ip{e}{U_0(t)e}=\varphi(t)$.
+\pf By the eigenbases from $\langle1\rangle5$, the series in
+\dref{operator-exponential} gives diagonal entries $\ee^{\ii t\mu}$,
+where $\mu$ ranges over the real eigenvalues. All entries have modulus one,
+which implies unitarity and gives the block formula. The empty word
+is a base for $c=0$ by $\langle1\rangle4$ and $J_{\emptyset}o=e$,
+so $\langle1\rangle1$ gives the stated matrix element.
+
+\step{1}{8} For every $r<n$, $c\in\{0,1\}$ with $r\equiv c\pmod2$,
+$t\in\RR$ and $x\in K_r$, the vector
+$U_c(t)x-\varphi(t)x$ belongs to $K_{r+1}$ and has norm at most $\norm{x}$.
+\pf On each base vector $\sv{u}$ of length $r$, the block formula
+$\langle1\rangle7$ gives its coefficient along $\sv{u}$ as
+$\ip{o}{\ee^{\ii tD}o}=\varphi(t)$ by $\langle1\rangle1$.
+The other coordinates are the $\sv{su}$ of length $r+1$ by
+$\langle1\rangle4$. Extend linearly over $K_r$.
+The stated vector is orthogonal to $\varphi(t)x$ by $\langle1\rangle3$.
+Pythagoras and unitarity from $\langle1\rangle7$ bound its norm.
+If $K_{r+1}=0$, its membership in that space makes the difference zero.
+
+\step{1}{9} For every odd $k\le n$, and all $\tau_1,\dots,\tau_k\in\RR$,
+the bound of \dref{return-register} holds for
+$c_j=0$ at odd $j$ and $c_j=1$ at even $j$.
+\pf Fix these parameters. Let $x_0=y_0=e$ and for $0\le m<k$ set
+$j=k-m$ and
+\[
+  x_{m+1}=U_{c_j}(\tau_j)x_m,\qquad
+  y_{m+1}=U_{c_j}(\tau_j)y_m-\varphi(\tau_j)y_m.
+\]
+\step{2}{1} For each $0\le m\le k$, $y_m\in K_m$ and $\norm{y_m}\le1$.
+\pf The initial case is $\langle1\rangle3$. For $m<k$, we have $m<n$.
+Oddness of $k$ means $k-m$ is odd exactly when $m$ is even, so
+$c_{k-m}\equiv m\pmod2$. Apply $\langle1\rangle8$ at length $m$
+to the recurrence for $y_{m+1}$.
+\step{2}{2} For each $0\le m\le k$,
+$\norm{x_m-y_m}\le\sum_{j=k-m+1}^k\abs{\varphi(\tau_j)}$.
+\pf The initial difference and the empty sum both vanish.
+For $m<k$, with $j=k-m$, subtract the recurrences to obtain
+\[
+ x_{m+1}-y_{m+1}
+  =U_{c_j}(\tau_j)(x_m-y_m)+\varphi(\tau_j)y_m.
+\]
+Use the triangle inequality, unitarity from $\langle1\rangle7$ and
+$\norm{y_m}\le1$ from $\langle2\rangle1$ to add at most
+$\abs{\varphi(\tau_j)}$ to the previous bound. This also applies
+if $\tau_j=0$, since $\varphi(0)=1$ from the weight sum.
+\qedstep{2}
+\pf The recurrence for $x_m$ gives
+$x_k=U_{c_1}(\tau_1)\cdots U_{c_k}(\tau_k)e$.
+Since $k$ is odd it is positive, so $\langle2\rangle1$ and
+$\langle1\rangle3$ give $\ip{e}{y_k}=0$.
+Use $\abs{\ip{e}{x_k-y_k}}\le\norm{x_k-y_k}$ and $\langle2\rangle2$
+at $m=k$. At $k=1$ the bound is equality by $\langle1\rangle7$.
+
+\qedstep{1}
+\pf The space and unit vector are from $\langle1\rangle3$,
+self-adjointness from $\langle1\rangle5$, order and the action on $e$
+from $\langle1\rangle6$, the single return from $\langle1\rangle7$, and
+the word estimate from $\langle1\rangle9$. These supply
+\dref{return-register}. The dimension bound is $\langle1\rangle3$.
+\end{proof}
