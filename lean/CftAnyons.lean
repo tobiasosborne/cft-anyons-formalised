@@ -23,6 +23,7 @@ import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
+import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FilteredDensity
 import CftAnyons.Defs.FilteredMode
@@ -105,6 +106,7 @@ import CftAnyons.ForMathlib.FactorialDecay
 import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteMinimizers
+import CftAnyons.ForMathlib.FiniteOperatorAlgebra
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
@@ -137,7 +139,9 @@ import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
+import CftAnyons.ForMathlib.OperatorAmplification
 import CftAnyons.ForMathlib.OperatorExponential
+import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
@@ -271,3 +275,4 @@ import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
+import CftAnyons.Results.Reconstruction.DominationInequality
