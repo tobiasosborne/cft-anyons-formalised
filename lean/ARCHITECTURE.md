@@ -15,7 +15,7 @@ Imports go downward only. Within `Results/` they follow the argument DAG.
 |---|---|
 | `CftAnyons/ForMathlib/` | General facts missing from Mathlib, in Mathlib namespaces and style |
 | `CftAnyons/Defs/` | Every project definition, one concept per file, with its basic API |
-| `CftAnyons/Results/<Strand>/` | One file per module of the DAG, named in its interface. A long module may add parts in `Results/<Strand>/<Module>/`, which only that module imports |
+| `CftAnyons/Results/<Strand>/` | One file per module of the DAG, named in its interface. A long module may add parts in `Results/<Strand>/<Module>/`, which only that module imports. An output is stated in the module's file or in a part that the file imports publicly |
 
 A definition is stated in `db/definitions/` before it is written in Lean.
 
