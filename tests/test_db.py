@@ -200,6 +200,15 @@ class Check(unittest.TestCase):
         self.write("modules/a/module.toml", module("a", "lean", extra=head) + 'lean = "Foo.bar"\nmathlib = true\n')
         self.assertNotIn("no Lean declaration", self.errors())
 
+    def test_output_in_a_part(self):
+        head = 'lean_module = "CftAnyons.Results.A"'
+        self.write("lean/CftAnyons/Results/A.lean", "public import CftAnyons.Results.A.Blocks\n")
+        self.write("lean/CftAnyons/Results/A/Blocks.lean", "")
+        self.write("modules/a/module.toml", module("a", "lean", extra=head) + 'lean = "Foo.bar"\n')
+        self.assertIn("no Lean declaration", self.errors())
+        self.write("lean/CftAnyons/Results/A/Blocks.lean", "theorem Foo.bar : True := trivial\n")
+        self.assertNotIn("no Lean declaration", self.errors())
+
 
 if __name__ == "__main__":
     unittest.main()

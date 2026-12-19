@@ -304,7 +304,8 @@ class DB:
                 if self.modules[mid]["status"] in ("lean", "verified"):
                     self.err(f"{mid}: {p.relative_to(self.root)} is missing")
                 continue
-            text = p.read_text()
+            # an output may be stated in the module's file or in one of its parts
+            text = "\n".join(q.read_text() for q in [p, *sorted(p.with_suffix("").rglob("*.lean"))])
             deps = set(self.module_deps(mid))
             # follow imports through files that belong to no module, so that none hides a dependency
             todo, seen = [mod], {mod}
