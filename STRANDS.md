@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:16 on 2026-12-19: 109 verified, 4 accepted, 15 open. Verified today, all with Lean by Sol: the seven
+State at 10:43 on 2026-12-19: 112 verified, 3 accepted, 13 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -47,20 +47,24 @@ main (17c65bd), see the strand "nets". An independent
 review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
 of its module's file (83bd0c4).
 
-Accepted and waiting for Lean or in Lean: protected-band, finite-records, bell-pairs, strong-density. The first
-form of the finite-records interface was false: it asked for a register at every l, and none exists for 2 ≤ l ≤ 8,
-where l⁴ > e^l. The prover found it and stopped. The interface now has registers for l ≥ l₀, and its outputs words
-and heat hold for every family of registers with the stated properties (1976b06).
+Also verified today: strong-density (von Neumann's density theorem on finitely many vectors, with its
+self-adjoint version, which Mathlib lacks), protected-band and bell-pairs. Accepted and in Lean: finite-records,
+kaplansky-density, bounded-rank-projections-vanish. The first form of the finite-records interface was false: it
+asked for a register at every l, and none exists for 2 ≤ l ≤ 8, where l⁴ > e^l. The prover found it and stopped.
+The interface now has registers for l ≥ l₀, and its outputs words and heat hold for every family of registers with
+the stated properties (1976b06). The Lean of protected-band came back with two unused hypotheses, 0 < a and
+a ≤ b, that the interface does not state; the advisor removed them at the statement check (5ba5bda).
 
-Running: Sol on the Lean of protected-band and bell-pairs (one worker), and Sol on the Lean of strong-density.
+Running: Sol on the Lean of finite-records, which completes L65, and Sol on the Lean of kaplansky-density and
+bounded-rank-projections-vanish, which completes D1. Codex was at 94% of its week at 10:43. These are the
+last Sol jobs. After them Muse and Opus take the proofs of L60.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
 round (AGENTS.md, 2026-12-19).
 
-1. limits: the Lean of finite-records once protected-band is merged, which completes L65; the proofs of
-   kaplansky-density and bounded-rank-projections-vanish (D1); then L60 (extended-trace-norm first, then the twelve
-   modules that rest on it).
+1. limits: statement checks and merges of the three modules in Lean; then L60 (extended-trace-norm first, then
+   the twelve modules that rest on it).
 2. nets: the first statements over `ProperArc →o VonNeumannAlgebra H` and `LocalMobiusNet`, once the advisor and
    upstream have agreed which rows come first.
 
