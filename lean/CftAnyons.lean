@@ -4,6 +4,7 @@ import CftAnyons.Defs.ArcOperator
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BankWindows
+import CftAnyons.Defs.BellPairVector
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
@@ -60,6 +61,8 @@ import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.ProperArc
+import CftAnyons.Defs.ProtectedBandHamiltonian
+import CftAnyons.Defs.QubitPrefixMatrix
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.ReturnRegister
 import CftAnyons.Defs.RingHamiltonian
@@ -166,6 +169,7 @@ import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
+import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -238,6 +242,7 @@ import CftAnyons.Results.Limits.AlternatingRegister.Construction
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
@@ -253,6 +258,12 @@ import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
+import CftAnyons.Results.Limits.ProtectedBand
+import CftAnyons.Results.Limits.ProtectedBand.Band
+import CftAnyons.Results.Limits.ProtectedBand.Common
+import CftAnyons.Results.Limits.ProtectedBand.Commutator
+import CftAnyons.Results.Limits.ProtectedBand.Returns
+import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.SpreadingPhase
 import CftAnyons.Results.Limits.SpreadingPhase.IntegralBounds
