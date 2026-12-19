@@ -62,8 +62,9 @@ lean = "CftAnyons.fock_comp"
 If Mathlib already proves an output, put its Mathlib name in `lean` and add `mathlib = true`. Do not
 restate it in our library.
 
-A definition that has no Lean declaration yet has `lean_status = "todo"`. The branch that writes the
-declaration sets it to `project`.
+A definition that has no Lean declaration yet has `lean_status = "todo"`, and its `lean` field may carry the
+planned signature. The branch that writes the declaration sets the status to `project` and the `lean` field to the
+bare declaration name, which is what `db.py check` compares. Say both in the Lean prover's task.
 
 ## The statement check
 

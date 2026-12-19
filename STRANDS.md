@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 09:30 on 2026-12-19: 107 verified, 0 accepted, 21 open. Verified today, all with Lean by Sol: the seven
+State at 09:48 on 2026-12-19: 107 verified, 2 accepted, 19 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -45,16 +45,16 @@ overlap-continuity (M1), which completes the tranche upstream asked for. An inde
 review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
 of its module's file (83bd0c4).
 
-Running: Sol on the design of the definition of a Möbius-covariant net (see the strand "nets" below), and Sol on
-the proofs of spreading-phase and alternating-register (L65).
+Running: Sol on the additions to the net definition that its review asks for (see the strand "nets" below), and
+Sol on the Lean of spreading-phase and alternating-register (L65), both accepted with the review waived (09824b2).
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
 round (AGENTS.md, 2026-12-19).
 
-1. nets: the advisor's check of the net definition, then one independent review of it.
-2. limits: L65 (review and Lean of spreading-phase and alternating-register; proofs of protected-band and
-   finite-records), then D1 and D2 (strong-density, bell-pairs, kaplansky-density,
+1. nets: the advisor's check of the additions, then the merge of the definition.
+2. limits: L65 (statement check and merge of spreading-phase and alternating-register; proofs of protected-band
+   and finite-records), then D1 and D2 (strong-density, bell-pairs, kaplansky-density,
    bounded-rank-projections-vanish), then L60 (extended-trace-norm first, then the twelve modules that rest on it).
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
@@ -166,18 +166,33 @@ step by step and are transcribed with `upstream_review`. The test (V) is written
 
 ## nets: Möbius-covariant nets
 
-Goal of the strand: a definition that the net rows of upstream (R8 to R13, W36, T13, L94, PR1) can be stated
-against. Until 2026-12-19 the library had no net of any kind, only rule 8 of `lean/ARCHITECTURE.md`.
+Goal of the strand: definitions that the net rows of upstream can be stated against. Until 2026-12-19 the library
+had no net of any kind, only rule 8 of `lean/ARCHITECTURE.md`.
 
-Tranche 1, a definition and no theorem: proper arcs of the circle with inclusion, disjointness and complement; the
-Möbius group with its action on arcs and the rotation subgroup; one structure for a local Möbius-covariant net of
-von Neumann algebras (isotony, locality, covariance under a strongly continuous unitary representation, positive
-energy, an invariant cyclic unit vacuum), with uniqueness of the vacuum as a separate predicate; the trivial net
-on ℂ as the example. The source is Guido and Longo, hep-th/9505059 §1, axioms A to F, read by the designer and
-not quoted from memory. Positive energy is stated through the integer weights of the rotation subgroup, so that
-it needs no Stone theorem. Many modules will rest on this, so the definition gets an independent review before
-anything is stated against it. Not included: diffeomorphism covariance, Haag duality, additivity, the split
-property, modular theory, any nontrivial example.
+Tranche 1, a definition and no theorem (branch `t3/mobius-covariant-net-definition`, design and Lean by Sol): proper
+arcs of the circle, modelled on the real projective line with a Cayley map to the unit circle, with inclusion,
+disjointness and complement; PSL(2,ℝ) with its action on arcs and the rotation, translation and dilation
+families; the structure `LocalMobiusNet` (isotony, locality, covariance under a strongly continuous unitary
+representation, positive energy, an invariant cyclic unit vacuum), with uniqueness of the vacuum as a separate
+predicate; the trivial net on ℂ as the example. It is axioms A to E of Kawahigashi and Longo, math-ph/0201015
+§2.1, read by the designer and by the reviewer. Positive energy is stated through the integer weights of the
+rotation subgroup, so that it needs no Stone theorem. The equivalence with L₀ ≥ 0 is cited, not proved.
+
+The independent review (Opus, `audits/2026-12-19-net-definition.md`) has no A finding, and the structure stays as it
+is. State at 09:48 on 2026-12-19: the designer adds what the review asks for (concrete arcs, lemmas for the
+one-parameter groups, the global algebra, notes), then the advisor merges. Rulings from the review:
+
+- **Scope.** `LocalMobiusNet` is a chiral net. It fits R12, T13 and the chiral case of L94. It does not fit W36 and
+  the full case of L94: their time-zero rotations are generated by L₀ − L̄₀, so positive energy fails, and W36 needs
+  the covering group. R8, R9, R13 and W36 are stated over the bare monotone map `ProperArc →o VonNeumannAlgebra H`,
+  with locality as a separate predicate. Charged sectors (L94, PR1) need representations of the universal cover,
+  which the library does not have.
+- **Modular flow.** With our conventions the modular group of the half-line is Δ^{it} = U(mobiusDilate (−2πt)), as
+  in Longo's lectures, Part II, (6.2.1). Guido and Longo (1.1) and Kawahigashi and Longo (1) print the opposite
+  sign. A ground-truth entry for Bisognano–Wichmann takes the sign of Longo's lectures and says so.
+
+Not included: diffeomorphism covariance, Haag duality, additivity, the split property, modular theory, any
+nontrivial example.
 
 ## Later
 
