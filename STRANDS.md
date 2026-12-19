@@ -35,22 +35,21 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 08:00 on 2026-12-19: 89 verified, 10 accepted, 25 open. Since the morning the seven strip definitions of E1
-and the seven filter definitions are in Lean, and strip-generator-calculus, filter-folding, gevrey-profiles and
-gevrey-cutoff are verified. An independent review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`.
+State at 08:30 on 2026-12-19: 94 verified, 5 accepted, 25 open. Since the morning the seven strip definitions of E1
+and the seven filter definitions are in Lean, and ten modules are verified: strip-generator-calculus, filter-folding,
+gevrey-profiles, gevrey-cutoff, moment-interpolation, binomial-filter, filter-current, odd-moment-locality and
+filter-zero-order, all with Lean by Sol. An independent review of the strip definitions is in
+`audits/2026-12-19-strip-definitions.md`. An output may now be stated in a part of its module's file (83bd0c4).
 
-Running: Sol on the Lean of moment-interpolation, binomial-filter and filter-current, and Sol on the Lean of
-odd-moment-locality and filter-zero-order.
+Running: Sol on the Lean of strip-transfer and strip-limits, and Sol on the Lean of support-iteration.
 
 Next, in this order. Sol takes the Lean and the proofs while Codex lasts. Opus and Muse review, since the reviewer
 must differ, and take over the Lean when Codex is used up.
 
-1. limits: Lean of strip-transfer and strip-limits.
-2. limits: Lean of staggered-lower-bound and filter-order-bound.
-3. fusion: Lean of support-iteration.
-4. limits: proofs of strip-words, strip-commutators, strip-combinations and commutator-criterion (E1), then
+1. limits: Lean of staggered-lower-bound and filter-order-bound, which completes R18.
+2. limits: proofs of strip-words, strip-commutators, strip-combinations and commutator-criterion (E1), then
    alternating-register and the other modules of L65, then D1, D2 and L60.
-5. New interfaces from the upstream sync below.
+3. New interfaces from the upstream sync below.
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
 (54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
