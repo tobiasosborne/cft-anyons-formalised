@@ -2,14 +2,15 @@ id = "thermal-escape-test"
 title = "The short-time thermal test detects escape to high energy"
 kind = "theorem"
 strand = "limits"
-status = "open"
+status = "draft"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.ThermalEscapeTest"
-prover = ""
+prover = "Claude Opus 5.5 (high)"
 reviewer = ""
 notes = '''(2) ⇔ (4) of L60, which needs no weak limit. `low_band` is the quantitative forward step: 1 − sinc x ≥ 1/2 for |x| ≥ 2.
+The proof (Opus, 2026-12-19) bounds the escaping part in (4) ⇒ (2) by 4‖(1 − band_q) C band_r‖² Tr X_i instead of by the rank of the band, so no threshold has to be regular and heat-bands.bands and heat-bands.regular are not used.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
@@ -35,6 +36,21 @@ name = "eigenbasis"
 ref = "mathlib-selfadjoint-eigenbasis"
 
 [[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "trace_formula"
+ref = "mathlib-trace-orthonormal-basis"
+
+[[input]]
+kind = "truth"
+name = "parseval"
+ref = "mathlib-parseval"
+
+[[input]]
 kind = "module"
 name = "basic"
 ref = "strip-generator-calculus.basic"
@@ -42,21 +58,9 @@ type = "U_t is unitary with U_t X = g_t(X)"
 
 [[input]]
 kind = "module"
-name = "bands"
-ref = "heat-bands.bands"
-type = "the rank of a regular band is eventually constant"
-
-[[input]]
-kind = "module"
 name = "tail"
 ref = "heat-bands.tail"
 type = "Tr X_i(1 − band) ≤ ε eventually"
-
-[[input]]
-kind = "module"
-name = "regular"
-ref = "heat-bands.regular"
-type = "regular thresholds exist in every interval"
 
 [[input]]
 kind = "module"
@@ -67,7 +71,7 @@ type = "Tr X_i → ‖X‖_tr, so Tr X_i is eventually bounded"
 [[output]]
 name = "formula"
 type = '''(X : K →L[ℂ] K) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (b : OrthonormalBasis κ ℂ K) (x : κ → ℝ) (hb : ∀ a, X (b a) = (x a : ℂ) • b a) (B) (δ : ℝ) (hδ : 0 < δ) : thermalDefect X δ B = 2 * ∑ a, ∑ c, x a * ‖⟪b c, B (b a)⟫_ℂ‖ ^ 2 * (1 - Real.sinc (δ * (Real.log (x a) - Real.log (x c))))'''
-statement = '''Let $K$ be finite-dimensional, $X\in\BH{K}$ injective with $0\le X\le\one$, $(b_a)$ an orthonormal basis with $Xb_a=x_ab_a$, $E_a=-\log x_a$, $B\in\BH{K}$ and $\delta>0$. With $\operatorname{sinc}(y)=\sin(y)/y$ and $\operatorname{sinc}(0)=1$, $\thd{X}{\delta}{B}=2\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\operatorname{sinc}(\delta(E_c-E_a))\big)$.'''
+statement = '''Let $K$ be finite-dimensional, $X\in\BH{K}$ injective with $0\le X\le\one$, $(b_a)$ an orthonormal basis with $Xb_a=x_ab_a$, $E_a=-\log x_a$, $B\in\BH{K}$ and $\delta>0$. With $\sinc(y)=\sin(y)/y$ and $\sinc(0)=1$, $\thd{X}{\delta}{B}=2\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta(E_c-E_a))\big)$.'''
 lean = "CftAnyons.thermalDefect_eq_sum"
 
 [[output]]

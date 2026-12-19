@@ -1,0 +1,252 @@
+\modulehead{thermal-escape-test}{The short-time thermal test detects escape to high energy}
+\begin{statement}
+For $y\in\RR$ let $\sinc(y)=\sin(y)/y$ if $y\ne0$, and $\sinc(0)=1$.
+
+\textbf{formula.} Let $K$ be finite-dimensional, $X\in\BH{K}$ injective with $0\le X\le\one$, $(b_a)$ an
+orthonormal basis of $K$ and $x_a\in\RR$ with $Xb_a=x_ab_a$ for every $a$, $E_a=-\log x_a$,
+$B\in\BH{K}$ and $\delta\in\RR$ with $\delta>0$. Then
+\[
+ \thd{X}{\delta}{B}=2\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta(E_c-E_a))\big),
+ \qquad E_c-E_a=\log x_a-\log x_c .
+\]
+
+\textbf{low\_band.} Let $K$, $X$, $B$ and $\delta$ be as in \textbf{formula} and let $r,q\in\RR$ with
+$0<r\le1$ and $0<q\le r\ee^{-2/\delta}$. Then
+$r\norm{(\one-\band{X}{q})B\band{X}{r}}^2\le\thd{X}{\delta}{B}$.
+
+\textbf{equivalence.} Let a heat limit along any filter $l$ be given, with finite stages $X_i\in\BH{K_i}$, and let
+$B_i\in\BH{K_i}$ for every $i$ with $\norm{B_i}\le M$ for all $i$ and one $M\in\RR$. Then
+$(B_i)$ is thermally continuous (\dref{thermal-continuity}) if and only if it does not escape to high energy
+(\dref{no-energy-escape}).
+\end{statement}
+\begin{proof}
+In $\langle1\rangle1$ to $\langle1\rangle16$, $K$ is a finite-dimensional complex inner product space, $X\in\BH{K}$
+is injective with $0\le X\le\one$, $(b_a)$ is an orthonormal basis of $K$ with a finite index set, and $x_a\in\RR$ with
+$Xb_a=x_ab_a$ for every $a$. The $x_a$ need not be distinct. If $K=0$ the index set is empty and all sums are $0$.
+Put $\omega_{ac}=\log x_a-\log x_c$. For a real $s$ let $\chi_s\colon\RR\to\RR$ be $1$ on $[s,\infty)$ and $0$
+on $(-\infty,s)$.
+
+\step{1}{1} $0<x_a\le1$ for every $a$.
+\pf $\ip{b_a}{Xb_a}=x_a\norm{b_a}^2=x_a$. From $0\le X$ and $0\le\one-X$ we get $x_a\ge0$ and $1-x_a\ge0$. If
+$x_a=0$ then $Xb_a=0$, so $b_a=0$ by injectivity, against $\norm{b_a}=1$.
+
+\step{1}{2} (Functions of $X$ on an eigenvector) (a) The complex spectrum of $X$ is contained in the finite set
+$\{x_a\}$, and so is the real one. (b) For every $f\colon\CC\to\CC$ and every $a$, $f(X)b_a=f(x_a)b_a$ in
+the complex calculus of the normal operator $X$. For every $f\colon\RR\to\RR$ and every $a$, $f(X)b_a=f(x_a)b_a$
+in the real calculus of the self-adjoint operator $X$.
+\step{2}{1} Part (a).
+\pf Let $\lambda\in\CC$ with $\lambda\ne x_a$ for all $a$. The linear map $R$ with
+$Rb_a=(x_a-\lambda)^{-1}b_a$ satisfies $R(X-\lambda\one)b_a=b_a=(X-\lambda\one)Rb_a$ for every $a$, so $X-\lambda\one$
+is invertible and $\lambda$ is not in the spectrum. For real $\lambda$ this is the claim on the real spectrum.
+\qedstep{2}
+\pf $X$ is self-adjoint because $0\le X$, hence normal. By $\langle2\rangle1$ the spectrum is finite, so
+every function on it is continuous and $f(X)$ is defined. Let $p=\sum_jc_jz^j$ be a polynomial with
+coefficients in the field of $f$ and $p(x_a)=f(x_a)$ for all $a$. It exists by interpolation at the finitely
+many distinct values among the $x_a$. By $\langle2\rangle1$, $p=f$ on the spectrum, so $f(X)=p(X)=\sum_jc_jX^j$ by
+\tref{mathlib-cfc-calculus}. Since $X^jb_a=x_a^jb_a$ by induction on $j$, $f(X)b_a=p(x_a)b_a=f(x_a)b_a$.
+
+\step{1}{3} (Band projection) For every $s\in(0,1]$ and every $a$, $\band{X}{s}b_a=\chi_s(x_a)b_a$. Hence
+$\band{X}{s}b_a=b_a$ if $x_a\ge s$ and $\band{X}{s}b_a=0$ if $x_a<s$.
+\pf By \dref{energy-band}, with $K$ finite-dimensional, $\band{X}{s}$ is the value at $X$ in the real calculus of a
+function that agrees with $\chi_s$ on $[0,1]$, also when $s$ is one of the $x_a$. The spectrum lies in
+$[0,1]$ by $\langle1\rangle2$(a) and $\langle1\rangle1$. So $\band{X}{s}=\chi_s(X)$ by \tref{mathlib-cfc-calculus}, and
+$\langle1\rangle2$(b) applies.
+
+\step{1}{4} (Strip unitary) For every $t\in\RR$ and every $a$, $\Ug{X}{t}b_a=\ee^{-\ii t\log x_a}b_a$.
+\pf By \mref{strip-generator-calculus.basic}, $\Ug{X}{t}X=g_t(X)$ with $g_t(x)=x\,\ee^{-\ii t\log x}$ for
+$0<x\le1$. Apply both sides to $b_a$. The left side gives $x_a\Ug{X}{t}b_a$. The right side gives
+$x_a\ee^{-\ii t\log x_a}b_a$ by $\langle1\rangle2$(b) and $\langle1\rangle1$. Divide by $x_a\ne0$.
+
+\step{1}{5} (Matrix of the translate) For every $B\in\BH{K}$, $t\in\RR$ and all $a,c$,
+$\ip{b_c}{(\ttr{X}{t}{B}-B)b_a}=(\ee^{\ii t\omega_{ac}}-1)\ip{b_c}{Bb_a}$.
+\step{2}{1} For every $v\in K$, $\ip{b_c}{\Ug{X}{t}v}=\ee^{-\ii t\log x_c}\ip{b_c}{v}$.
+\pf By \tref{mathlib-parseval}, $v=\sum_d\ip{b_d}{v}b_d$, so $\Ug{X}{t}v=\sum_d\ip{b_d}{v}\ee^{-\ii t\log x_d}b_d$ by
+$\langle1\rangle4$. Take the inner product with $b_c$ and use orthonormality.
+\qedstep{2}
+\pf By \dref{thermal-defect} and the definition of the translate it uses,
+$\ttr{X}{t}{B}=\Ug{X}{t}B\,\Ug{X}{-t}$. By $\langle1\rangle4$ at $-t$, $\Ug{X}{-t}b_a=\ee^{\ii t\log x_a}b_a$.
+By $\langle2\rangle1$ with $v=Bb_a$,
+$\ip{b_c}{\ttr{X}{t}{B}b_a}=\ee^{-\ii t\log x_c}\ee^{\ii t\log x_a}\ip{b_c}{Bb_a}
+=\ee^{\ii t\omega_{ac}}\ip{b_c}{Bb_a}$. Subtract $\ip{b_c}{Bb_a}$.
+
+\step{1}{6} (Weighted trace) For every $D\in\BH{K}$,
+$\Tr(X\adj{D}D)=\sum_ax_a\norm{Db_a}^2=\sum_{a,c}x_a\abs{\ip{b_c}{Db_a}}^2$.
+\pf By \tref{mathlib-trace-orthonormal-basis}, $\Tr(X\adj{D}D)=\sum_a\ip{b_a}{X\adj{D}Db_a}$. Since $\adj{X}=X$ and $x_a$ is real,
+$\ip{b_a}{X\adj{D}Db_a}=\ip{Xb_a}{\adj{D}Db_a}=x_a\ip{Db_a}{Db_a}=x_a\norm{Db_a}^2$. The second equality is
+\tref{mathlib-parseval} for $Db_a$.
+
+\step{1}{7} (Traces of the heat) $\Tr X=\sum_ax_a$, and
+$\Tr\big(X(\one-\band{X}{s})\big)=\sum_{a:\,x_a<s}x_a$ for every $s\in(0,1]$.
+\pf By \tref{mathlib-trace-orthonormal-basis}, with $\ip{b_a}{Xb_a}=x_a$, and
+$\ip{b_a}{X(\one-\band{X}{s})b_a}=(1-\chi_s(x_a))x_a$ by $\langle1\rangle3$.
+
+\step{1}{8} (Mean over times) For all $\omega,\delta\in\RR$ with $\delta>0$,
+$\frac1{2\delta}\int_{-\delta}^{\delta}\abs{\ee^{\ii t\omega}-1}^2\,dt=2\big(1-\sinc(\delta\omega)\big)$.
+\pf For real $\theta$,
+$\abs{\ee^{\ii\theta}-1}^2=(\cos\theta-1)^2+\sin^2\theta=2(1-\cos\theta)$. The integrand is thus
+$2(1-\cos(t\omega))$, which is continuous in $t$. If $\omega=0$, both sides are $0$. If $\omega\ne0$, then
+$t\mapsto\sin(t\omega)/\omega$ has derivative $\cos(t\omega)$, so
+$\int_{-\delta}^{\delta}\cos(t\omega)\,dt=2\sin(\delta\omega)/\omega=2\delta\,\sinc(\delta\omega)$, and the left
+side is $\frac1{2\delta}\big(4\delta-4\delta\,\sinc(\delta\omega)\big)$.
+
+\step{1}{9} (Output \textbf{formula}) For every $B\in\BH{K}$ and every real $\delta>0$,
+$\thd{X}{\delta}{B}=2\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta\omega_{ac})\big)$.
+\pf By $\langle1\rangle6$ with $D=\ttr{X}{t}{B}-B$ and $\langle1\rangle5$, for every $t\in\RR$,
+$\Tr\big(X\adj{D}D\big)=\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\abs{\ee^{\ii t\omega_{ac}}-1}^2$,
+which is real. This is a finite sum of continuous functions of $t$. By
+\dref{thermal-defect} and linearity of the integral,
+$\thd{X}{\delta}{B}=\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\frac1{2\delta}\int_{-\delta}^{\delta}
+\abs{\ee^{\ii t\omega_{ac}}-1}^2\,dt$. Use $\langle1\rangle8$ with $\omega=\omega_{ac}$. This is the output, since
+$E_c-E_a=\omega_{ac}$.
+
+\step{1}{10} (Bounds on $\sinc$) For every $y\in\RR$: (a) $0\le1-\sinc(y)\le2$; (b) if $\abs{y}\ge2$ then
+$1-\sinc(y)\ge\frac12$; (c) $1-\sinc(y)\le y^2/6$.
+\pf For $y=0$, (a) and (c) read $0\le0\le2$ and $0\le0$, and (b) is void. Let $y\ne0$. Since $\sinc$ is even, let
+$y>0$. (a) From $\abs{\sin y}\le y$, $\abs{\sinc(y)}\le1$. (b) From $\sin y\le1$,
+$\sinc(y)\le1/y\le\frac12$ for $y\ge2$. (c) For real $s$,
+$1-\cos s=2\sin^2(s/2)\le s^2/2$. Integrate over $[0,y]$: $y-\sin y\le y^3/6$. Divide by $y$.
+
+\step{1}{11} (The defect is nonnegative) $\thd{X}{\delta}{B}\ge0$ for every $B\in\BH{K}$ and every real $\delta>0$.
+\pf Every term of the sum in $\langle1\rangle9$ is nonnegative by $\langle1\rangle1$ and $\langle1\rangle10$(a).
+
+\step{1}{12} (Operator norm and Hilbert--Schmidt sum) For every $S\in\BH{K}$,
+$\norm{S}^2\le\sum_a\norm{Sb_a}^2=\sum_{a,c}\abs{\ip{b_c}{Sb_a}}^2$.
+\pf The equality is \tref{mathlib-parseval} for each $Sb_a$. For $v\in K$, \tref{mathlib-parseval} gives $Sv=\sum_a\ip{b_a}{v}Sb_a$. By the triangle inequality
+and the Cauchy--Schwarz inequality for finite sums,
+$\norm{Sv}^2\le\big(\sum_a\abs{\ip{b_a}{v}}\norm{Sb_a}\big)^2
+\le\sum_a\abs{\ip{b_a}{v}}^2\,\sum_a\norm{Sb_a}^2=\norm{v}^2\sum_a\norm{Sb_a}^2$.
+
+\step{1}{13} (Entries of the escaping part) Let $q,r\in(0,1]$, $B\in\BH{K}$ and
+$S=(\one-\band{X}{q})B\band{X}{r}$. For all $a,c$: if $x_a\ge r$ and $x_c<q$ then $\ip{b_c}{Sb_a}=\ip{b_c}{Bb_a}$, and
+otherwise $\ip{b_c}{Sb_a}=0$.
+\step{2}{1} For every $v\in K$, $\ip{b_c}{(\one-\band{X}{q})v}=(1-\chi_q(x_c))\ip{b_c}{v}$.
+\pf By \tref{mathlib-parseval} and $\langle1\rangle3$, $(\one-\band{X}{q})v=\sum_d\ip{b_d}{v}(1-\chi_q(x_d))b_d$. Take the inner product with
+$b_c$.
+\qedstep{2}
+\pf By $\langle1\rangle3$, $\band{X}{r}b_a=\chi_r(x_a)b_a$. With $\langle2\rangle1$ for $v=Bb_a$,
+$\ip{b_c}{Sb_a}=(1-\chi_q(x_c))\chi_r(x_a)\ip{b_c}{Bb_a}$, and the factor is $1$ if $x_a\ge r$ and $x_c<q$ and
+$0$ otherwise.
+
+\step{1}{14} (Output \textbf{low\_band}) Let $B\in\BH{K}$ and $\delta,r,q\in\RR$ with $\delta>0$, $r\le1$ and
+$0<q\le r\ee^{-2/\delta}$. Then $r\in(0,1]$, $q\in(0,1]$ and
+$r\norm{(\one-\band{X}{q})B\band{X}{r}}^2\le\thd{X}{\delta}{B}$.
+\step{2}{1} $0<q<r\le1$.
+\pf $r\ge q\ee^{2/\delta}>q>0$, since $\ee^{2/\delta}>1$.
+\step{2}{2} If $x_a\ge r$ and $x_c<q$ then $\delta\omega_{ac}\ge2$.
+\pf By $\langle1\rangle1$ and monotonicity of $\log$ on $(0,\infty)$, $\log x_a\ge\log r$ and
+$\log x_c\le\log q\le\log r-2/\delta$. Hence $\omega_{ac}\ge2/\delta$.
+\step{2}{3} With $S=(\one-\band{X}{q})B\band{X}{r}$, for all $a,c$,
+$r\abs{\ip{b_c}{Sb_a}}^2\le2x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta\omega_{ac})\big)$.
+\pf By $\langle2\rangle1$, $\langle1\rangle13$ applies. If $x_a\ge r$ and $x_c<q$, then $\ip{b_c}{Sb_a}=\ip{b_c}{Bb_a}$,
+$r\le x_a$, and $2(1-\sinc(\delta\omega_{ac}))\ge1$ by $\langle2\rangle2$ and $\langle1\rangle10$(b). Otherwise the
+left side is $0$ and the right side is nonnegative by $\langle1\rangle1$ and $\langle1\rangle10$(a).
+\qedstep{2}
+\pf Sum $\langle2\rangle3$ over $a$ and $c$. The right side becomes $\thd{X}{\delta}{B}$ by $\langle1\rangle9$, and the left
+side is at least $r\norm{S}^2$ by $\langle1\rangle12$ and $r>0$. The basis is arbitrary, and one exists by
+\tref{mathlib-selfadjoint-eigenbasis}, so the claim holds for every $X$ as in the statement.
+
+\step{1}{15} (One row of the split) Let $0<q\le r\le1$, $B\in\BH{K}$, $M\ge0$ with $\norm{B}\le M$, $\delta>0$,
+$S=(\one-\band{X}{q})B\band{X}{r}$ and $L=\log(1/q)$, so $L\ge0$. For every $a$ put
+$T_a=2\sum_c\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta\omega_{ac})\big)$. Then:
+(a) $T_a\le4M^2$; (b) if $x_a\ge r$ then $T_a\le4\norm{S}^2+\frac13\delta^2L^2M^2$.
+\step{2}{1} $\sum_c\abs{\ip{b_c}{Bb_a}}^2\le M^2$ for every $a$.
+\pf By \tref{mathlib-parseval} the sum is $\norm{Bb_a}^2\le\norm{B}^2\norm{b_a}^2\le M^2$.
+\step{2}{2} Part (a).
+\pf By $\langle1\rangle10$(a), $2(1-\sinc(\delta\omega_{ac}))\le4$. Use $\langle2\rangle1$.
+\step{2}{3} If $x_a\ge r$ and $x_c\ge q$ then
+$2\big(1-\sinc(\delta\omega_{ac})\big)\le\frac13\delta^2L^2$.
+\pf Both $x_a$ and $x_c$ lie in $[q,1]$, by $q\le r$ and $\langle1\rangle1$. So $\log x_a$ and $\log x_c$ lie in $[-L,0]$
+and $\abs{\omega_{ac}}\le L$. Use $\langle1\rangle10$(c) at $y=\delta\omega_{ac}$, where $y^2\le\delta^2L^2$.
+\step{2}{4} If $x_a\ge r$ and $x_c<q$ then
+$2\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta\omega_{ac})\big)\le4\abs{\ip{b_c}{Sb_a}}^2$.
+\pf By $\langle1\rangle13$, $\ip{b_c}{Bb_a}=\ip{b_c}{Sb_a}$. Use $\langle1\rangle10$(a).
+\qedstep{2}
+\pf Part (a) is $\langle2\rangle2$. For (b) let $x_a\ge r$. By $\langle2\rangle3$ and $\langle2\rangle4$, in both cases
+for $c$, the term of $T_a$ with index $c$ is at most
+$4\abs{\ip{b_c}{Sb_a}}^2+\frac13\delta^2L^2\abs{\ip{b_c}{Bb_a}}^2$. Sum over $c$. By \tref{mathlib-parseval}
+$\sum_c\abs{\ip{b_c}{Sb_a}}^2=\norm{Sb_a}^2\le\norm{S}^2$, and $\langle2\rangle1$ bounds the other sum.
+
+\step{1}{16} (Upper bound on the defect) Let $0<q\le r\le1$, $B\in\BH{K}$, $M\ge0$ with $\norm{B}\le M$, $\delta>0$
+and $L=\log(1/q)$. Then
+\[
+ \thd{X}{\delta}{B}\le4M^2\,\RePart\Tr\big(X(\one-\band{X}{r})\big)
+ +\Big(4\norm{(\one-\band{X}{q})B\band{X}{r}}^2+\tfrac13\delta^2L^2M^2\Big)\RePart\Tr X .
+\]
+\pf By $\langle1\rangle9$, $\thd{X}{\delta}{B}=\sum_ax_aT_a$ with $T_a$ as in $\langle1\rangle15$. By
+$\langle1\rangle1$ and $\langle1\rangle15$(a),
+$\sum_{a:\,x_a<r}x_aT_a\le4M^2\sum_{a:\,x_a<r}x_a=4M^2\,\Tr\big(X(\one-\band{X}{r})\big)$, by $\langle1\rangle7$. By
+$\langle1\rangle15$(b), the sum over $a$ with $x_a\ge r$ is at most the bracket times
+$\sum_{a:\,x_a\ge r}x_a$. The bracket is nonnegative and $\sum_{a:\,x_a\ge r}x_a\le\sum_ax_a=\Tr X$, by
+$\langle1\rangle1$ and $\langle1\rangle7$. Both traces are real by $\langle1\rangle7$.
+
+\smallskip
+For the remaining steps let a heat limit and $(B_i)$ be as in \textbf{equivalence}. ``Eventually'' means for all
+$i$ in some member of the filter $l$. Let $M\ge0$ with $\norm{B_i}\le M$ for all $i$: replace the given bound by its maximum
+with $0$. Then $\norm{\adj{B_i}}=\norm{B_i}\le M$. Each $X_i$ has an orthonormal eigenbasis with real eigenvalues by
+\tref{mathlib-selfadjoint-eigenbasis}, so $\langle1\rangle11$, $\langle1\rangle14$ and $\langle1\rangle16$, whose claims
+do not mention the basis, hold for $X_i$. No step uses that $l$ is nontrivial.
+
+\step{1}{17} (Thermal continuity excludes escape) If $(B_i)$ is thermally continuous then it does not escape to high
+energy.
+\step{2}{1} Let $r\in(0,1]$ and $\varepsilon>0$. There are $\delta>0$ and $A\in l$ such that
+$\thd{X_i}{\delta}{B_i}+\thd{X_i}{\delta}{\adj{B_i}}\le r\varepsilon^2$ for all $i\in A$.
+\pf Apply \dref{thermal-continuity} to $r\varepsilon^2>0$, which gives $\delta_0>0$, and take $\delta=\delta_0/2$.
+\step{2}{2} With $\delta$ and $A$ as in $\langle2\rangle1$, $q_0=r\ee^{-2/\delta}$ lies in $(0,1]$, and for all $q\in(0,q_0]$, all
+$i\in A$ and $C\in\{B_i,\adj{B_i}\}$, $\norm{(\one-\band{X_i}{q})C\band{X_i}{r}}\le\varepsilon$.
+\pf $0<q_0\le r\le1$. By $\langle1\rangle14$, $r$ times the square of the norm is at most $\thd{X_i}{\delta}{C}$. Both defects are
+nonnegative by $\langle1\rangle11$, so this is at most their sum, which is at most $r\varepsilon^2$ by
+$\langle2\rangle1$. Divide by $r>0$ and take square roots.
+\qedstep{2}
+\pf For given $r$ and $\varepsilon$, the $q_0$ of $\langle2\rangle2$ is as \dref{no-energy-escape} asks. The set $A$
+serves for every $q\in(0,q_0]$.
+
+\step{1}{18} (No escape implies thermal continuity) If $(B_i)$ does not escape to high energy then it is thermally
+continuous.
+\step{2}{1} There are $\tau\ge1$ and $A_1\in l$ with $\RePart\Tr X_i\le\tau$ for all $i\in A_1$.
+\pf By \mref{heat-functions.consequences}, $\RePart\Tr X_i$ converges along $l$ to a real number $\tau_0\ge0$, the extended
+trace norm of the limit heat, which is finite in a heat limit. Take $\tau=\tau_0+1$.
+\step{2}{2} Let $\varepsilon>0$. There are $r\in(0,1]$ and $A_2\in l$ with
+$4M^2\,\RePart\Tr\big(X_i(\one-\band{X_i}{r})\big)\le\varepsilon/6$ for all $i\in A_2$.
+\pf Apply \mref{heat-bands.tail} to $\varepsilon_1=\varepsilon/(24(M^2+1))>0$, which gives $r_0\in(0,1]$, and take $r=r_0$.
+Then $4M^2\varepsilon_1\le\varepsilon/6$.
+\step{2}{3} With $\varepsilon$ and $r$ as in $\langle2\rangle2$ and $\tau$ as in $\langle2\rangle1$, there are $q$ with $0<q\le r$ and $A_3\in l$ such that
+$4\tau\norm{(\one-\band{X_i}{q})C\band{X_i}{r}}^2\le\varepsilon/6$ for all $i\in A_3$ and $C\in\{B_i,\adj{B_i}\}$.
+\pf Apply \dref{no-energy-escape} to $r$ and $\varepsilon_2=\sqrt{\varepsilon/(24\tau)}>0$, which gives
+$q_0\in(0,1]$. Take $q=\min(q_0,r)\in(0,q_0]$. The definition gives one eventual statement with both
+norms at most $\varepsilon_2$, and $4\tau\varepsilon_2^2=\varepsilon/6$.
+\step{2}{4} With $\varepsilon$, $r$, $q$, $\tau$ as before and $L=\log(1/q)$, put
+$\delta_0=\sqrt{\varepsilon/(2\tau(M^2+1)(L^2+1))}$. Then $\delta_0>0$, and
+$\frac13\delta^2L^2M^2\tau\le\varepsilon/6$ for every $\delta\in(0,\delta_0)$.
+\pf $\delta^2L^2M^2\tau\le\delta_0^2(L^2+1)(M^2+1)\tau=\varepsilon/2$. Divide by $3$.
+\step{2}{5} For every $\delta\in(0,\delta_0)$, every $i\in A_1\cap A_2\cap A_3$ and $C\in\{B_i,\adj{B_i}\}$,
+$\thd{X_i}{\delta}{C}\le\varepsilon/2$.
+\pf Use $\langle1\rangle16$ for $X_i$, $C$, $M$, $r$, $q$. The bracket there is nonnegative and $\RePart\Tr X_i\le\tau$ by
+$\langle2\rangle1$. So $\langle2\rangle2$, $\langle2\rangle3$ and $\langle2\rangle4$ bound the three contributions by $\varepsilon/6$
+each.
+\qedstep{2}
+\pf Let $\varepsilon>0$ and take $r$, $q$ and $\delta_0$ as in $\langle2\rangle2$ to $\langle2\rangle4$. The set
+$A_1\cap A_2\cap A_3$ is in $l$ and does not depend on $\delta$. For every $\delta\in(0,\delta_0)$ and every $i$ in it, the sum
+of the defects of $B_i$ and $\adj{B_i}$ is at most $\varepsilon$ by $\langle2\rangle5$. This is
+\dref{thermal-continuity}.
+
+\qedstep{1}
+\pf \textbf{formula} is $\langle1\rangle9$, \textbf{low\_band} is $\langle1\rangle14$, and \textbf{equivalence} is
+$\langle1\rangle17$ and $\langle1\rangle18$.
+\end{proof}
+\begin{remark}
+(1) The two directions are stronger than the definitions ask: in $\langle1\rangle17$ one eventual set serves for all
+$q\in(0,q_0]$, and in $\langle1\rangle18$ one eventual set serves for all $\delta\in(0,\delta_0)$. The source bounds the
+escaping part by the rank of the band at a regular threshold. Here the weights $x_a$ are kept and summed to
+$\Tr X_i$, so no threshold has to be regular, and \textsf{heat-bands.bands} and \textsf{heat-bands.regular} are not used.
+
+(2) For Lean, existing lemmas that give steps of this proof:
+\begin{itemize}
+\item $\langle1\rangle2$, in \texttt{CftAnyons/ForMathlib}: \texttt{cfc\_apply\_of\_apply\_eq\_smul} and
+\texttt{cfc\_real\_apply\_of\_apply\_eq\_smul};
+\item $\langle1\rangle8$, in Mathlib: \texttt{integral\_cos} or \texttt{integral\_exp\_mul\_I\_eq\_sinc};
+\item $\langle1\rangle10$, in Mathlib: \texttt{Real.abs\_sinc\_le\_one}, \texttt{Real.sinc\_le\_inv\_abs},
+\texttt{Real.sin\_gt\_sub\_cube}.
+\end{itemize}
+The Lean band is the calculus value of $\chi_s$ itself, so $\langle1\rangle3$
+holds there for every real $s$.
+\end{remark}
