@@ -1,0 +1,155 @@
+Let $(u_i)_{i\in I}$ and $(v_j)_{j\in I}$ be the given orthonormal
+eigenbases and let $c_{ij}=\ip{u_i}{v_j}$. For $k>1$ let
+$J_k=\{(i,j):r_i>ks_j\}$, so $T(k)=\sum_{(i,j)\in J_k}r_i\abs{c_{ij}}^2$.
+Let $d(L)=\Tr((R-LS)_+)$ and, for $0<t<1$, let
+$q(t)=\Tr(R^{1-t}S^t)$. The positive part is the calculus of
+$x\mapsto\max(x,0)$. For a self-adjoint operator in an orthonormal
+eigenbasis, the calculus of a real function acts by its values on the
+eigenvalues. Indeed, interpolate the values on the finite spectrum
+by a real polynomial and use the agreement and polynomial rules of
+\tref{mathlib-cfc-calculus}. For positive powers, use
+\tref{mathlib-cfc-rpow} with $0^x=0$ for $x>0$.
+
+The self-adjoint operators used below admit such a basis in every
+finite dimension. For a self-adjoint $A$ in positive dimension, let a unit
+vector $u$ maximize the real quadratic form on the compact unit sphere.
+Set $\lambda=\ip{u}{Au}$ and $w=Au-\lambda u$. Then $w\perp u$, and
+maximality applied to $(u+a w)/\norm{u+a w}$ for $a>0$ gives
+\[
+ 2a\norm w^2+a^2\big(\ip{w}{Aw}-\lambda\norm w^2\big)\le0 .
+\]
+Dividing by $a$ and letting $a$ decrease to zero gives $w=0$.
+The orthogonal complement of $u$ is invariant by self-adjointness, so
+induction starting with the empty basis gives the assertion.
+
+For an orthogonal projection $P$ let $r=\Tr(RP)$ and $s=\Tr(SP)$,
+both real and nonnegative by the trace formulas in the respective
+eigenbases. Expanding $u_i$ in the basis $(v_j)_j$ gives
+\[
+ r=\sum_{i,j}r_i\,\ip{u_i}{Pv_j}\conj{c_{ij}} .
+\]
+By Parseval,
+$\sum_j\abs{\ip{u_i}{Pv_j}}^2=\norm{Pu_i}^2=\ip{u_i}{Pu_i}$.
+On $J_k$, Cauchy--Schwarz therefore bounds the absolute value of
+the sum by $\sqrt{T(k)r}$. On the complement of $J_k$,
+$\sum r_i\abs{c_{ij}}^2\le1$ because the sum over all pairs is
+$\sum_i r_i=1$. The other Cauchy--Schwarz factor has square at most
+$k\sum_{i,j}s_j\abs{\ip{u_i}{Pv_j}}^2=ks$, by $r_i\le ks_j$ on
+the complement and Parseval in $(u_i)_i$. Hence
+$r\le\sqrt{T(k)r}+\sqrt{ks}$.
+
+For $L>0$, use $2\sqrt{T(k)r}\le T(k)+r$ and the nonnegative square
+$(\sqrt{Ls}-\sqrt{k/L})^2$ to conclude
+\[
+ r-Ls\le T(k)+2\sqrt{ks}-Ls\le T(k)+k/L .
+\]
+In an orthonormal eigenbasis of $R-LS$,
+$\Tr((R-LS)P)$ is the sum of its eigenvalues times the diagonal
+expectations of $P$ in $[0,1]$. It is at most the sum of the positive
+eigenvalues, and attains that value when $P$ projects onto their span.
+This proves \textbf{defect\_le} and identifies $d(L)$ as the maximum of
+$\Tr((R-LS)P)$ over orthogonal projections for all real $L$. Since
+$\Tr(SP)\ge0$, that maximum is nonincreasing in $L$, and it is in
+$[0,1]$ for $L\ge0$, using $P=0$ for the lower bound and
+$\Tr(RP)\le\Tr R=1$ for the upper bound.
+
+For \textbf{tail\_le}, the operator factorization needed is the
+following. If $\adj X X\le\adj Y Y+\adj Z Z$ for operators on $K$,
+let $W x=(Yx,Zx)$ in the orthogonal sum $K\oplus K$. The order
+inequality gives $\norm{Xx}\le\norm{Wx}$ for every $x$. Applying it
+to differences proves that $Wx\mapsto Xx$ is well defined, and this
+map is linear and contractive on $\ran W$. Extend it by zero on
+$\orth{\ran W}$. The extension is a contraction by Pythagoras and,
+on writing its restrictions to the two summands as $B,C$, it is
+$[B\ C]$ and $X=BY+CZ$. In particular both $\norm B$ and $\norm C$
+are at most $1$.
+
+Let $D=(R-LS)_+$. The inequality $R\le LS+D$ holds because in an
+eigenbasis of $R-LS$ the difference $D-(R-LS)$ has nonnegative
+eigenvalues. Apply the factorization to
+$X=R^{1/2}$, $Y=\sqrt L S^{1/2}$ and $Z=D^{1/2}$. Then
+$R^{1/2}=\sqrt L B S^{1/2}+C D^{1/2}$. For the matrix entries with
+row basis $(u_i)_i$, column basis $(v_j)_j$ and indices in $J_k$,
+the squared sum for $R^{1/2}$ is $T(k)$. For the first term on the
+right that sum is bounded by
+\[
+ L\sum_{(i,j)\in J_k}s_j\abs{\ip{u_i}{Bv_j}}^2
+ \le (L/k)\sum_i r_i\norm{\adj B u_i}^2\le L/k ,
+\]
+where $s_j\le r_i/k$ holds on $J_k$ and the sum over all columns
+of each squared row is $\norm{\adj B u_i}^2$. The squared sum of
+the selected entries for the second term is at most the sum over
+all entries. By Parseval in the row basis and contractivity of $C$,
+that full sum is at most $\sum_j\norm{D^{1/2}v_j}^2=\Tr D=d(L)$.
+The triangle inequality for the finite vector of selected entries
+gives $\sqrt{T(k)}\le\sqrt{d(L)}+\sqrt{L/k}$.
+
+For \textbf{overlap}, expanding the trace in the eigenbases gives
+$q(t)=\sum_{i,j}r_i^{1-t}s_j^t\abs{c_{ij}}^2$. Omit $r_i=0$,
+whose trace terms and weights vanish. On the remaining pairs let
+$w_{ij}=r_i\abs{c_{ij}}^2$ and $x_{ij}=s_j/r_i$, allowing
+$x_{ij}=0$. The weights sum to one and
+$\sum w_{ij}x_{ij}\le\sum_j s_j=1$ by Parseval in $(u_i)_i$.
+Then $q(t)=\sum w_{ij}x_{ij}^t\ge0$. For $0<t<1$ and $x\ge0$,
+$x^t\le1+t(x-1)$ by the decreasing derivative of $x^t$ on
+$(0,\infty)$ and continuity at zero. Summing yields $q(t)\le1$.
+On $J_k$ one has $1-x_{ij}^t\ge1-k^{-t}$. The negative contribution
+to $1-q(t)$ is at most
+$t\sum w_{ij}\max(x_{ij}-1,0)\le t\sum w_{ij}x_{ij}\le t$.
+On the complement of $J_k$ among the retained pairs,
+$x_{ij}^t\ge k^{-t}$. Consequently
+$q(t)\ge k^{-t}(1-T(k))$. These estimates give both bounds
+for $1-q(t)$.
+
+For \textbf{tests\_iff}, choose orthonormal eigenbases for $R_N,S_N$
+at each index, using the same index set $\upto{\dimn{K_N}}$ for each
+pair. Positivity gives self-adjointness by \dref{loewner-order} and
+nonnegative eigenvalues by testing at their eigenvectors. Taking
+the trace in each basis gives sums of eigenvalues equal to one.
+Thus the preceding bounds apply to every $N$. For these choices
+write $T_N(k)$ for the resulting tail. Consider the condition that
+for every $\theta>0$ there is $k>1$ with $T_N(k)\le\theta$
+eventually along the given filter.
+
+Suppose (a) holds and fix $\theta>0$. Use (a) at tolerance
+$\theta/4$ and enlarge its witness to $L\ge\max(2,4/\theta)$,
+using monotonicity of $d_N$. Choose $k=L^2$, so $L=\sqrt k$
+and $L/k=1/L\le\theta/4$. The bound for $\sqrt{T_N(k)}$ is then
+$2\sqrt{\theta/4}=\sqrt\theta$ eventually. Conversely, from the tail
+condition with tolerance $\varepsilon/2$, enlarge its cutoff to
+$k\ge2/\varepsilon$, which preserves the bound because $s_j\ge0$
+makes $T_N$ nonincreasing. Choose $L=k^2$ so that $k=\sqrt L$
+and $k/L=1/k\le\varepsilon/2$. Then $d_N(L)\le\varepsilon$
+eventually by \textbf{defect\_le}. This proves equivalence of (a)
+and the tail condition.
+
+From the tail condition, fix $\varepsilon>0$ and choose $k>1$
+with eventual tail bound $\varepsilon/2$. Choose
+$t_0=\min(1,\varepsilon/(2\log k))>0$. For each $0<t<t_0$,
+$1-k^{-t}\le t\log k\le\varepsilon/2$ by
+$1-\ee^{-x}\le x$ for $x\ge0$. The upper bound on $1-q_N(t)$
+then proves (b). Conversely, given $\theta>0$, use (b) at tolerance
+$\theta/4$ to obtain $t_0$. Fix $t=\min(t_0/2,\theta/4)>0$, so that
+$t<t_0$ and $1-q_N(t)\le\theta/4$ eventually. With $t$ fixed, choose
+$k=2^{1/t}>1$, so $1-k^{-t}=1/2$. The lower overlap bound then gives
+\[
+ \tfrac12 T_N(k)\le 1-q_N(t)+t\le\theta/2
+\]
+on the eventual set for this $t$. This proves the tail condition
+and hence (a). Each use of a bound is on the eventual set for the
+preceding fixed parameters. The argument applies to any filter,
+including the bottom filter where every eventual assertion holds.
+
+Zero eigenvalues in the first basis never contribute to $T(k)$
+because $s_j\ge0$. In the second basis they contribute zero to the
+first term of the factorization estimate and zero to the fractional
+trace, while their weights with $r_i>0$ are included in $T(k)$.
+For orthogonal supports, every pair with both eigenvalues positive
+has zero overlap, and for each $r_i>0$ all its overlap weight lies
+in the kernel of $S$. Thus $T(k)=1$ and $q(t)=0$, and $d(L)=1$
+for $L>0$ since $R-LS$ acts on the two supports by $R$ and $-LS$.
+If $R=S$, self-adjointness forces overlaps of distinct eigenvalues
+to vanish, so $T(k)=0$ and $q(t)=1$ for the stated ranges, and
+$d(L)=\max(1-L,0)$ by the calculus. All formulas allow
+one-dimensional spaces. Trace one excludes dimension zero at every
+index carrying such operators.

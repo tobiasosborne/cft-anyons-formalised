@@ -1,0 +1,264 @@
+\modulehead{overlap-continuity}{M1: the positive part of \texorpdfstring{$R-LS$}{R-LS}, the upper tail of \texorpdfstring{$R$}{R} against \texorpdfstring{$S$}{S} and the fractional overlap control each other}
+\begin{statement}
+Let $K$ be a finite-dimensional complex inner product space, let
+$(u_i)_{i\in I}$ and $(v_j)_{j\in I}$ be orthonormal bases, and let
+$r_i,s_j\ge0$ with $\sum_i r_i=\sum_j s_j=1$. Let $R,S\in\BH{K}$
+satisfy $Ru_i=r_i u_i$ and $Sv_j=s_j v_j$. For $L,k\in\RR$ let
+\[
+ d(L)=\Tr((R-LS)_+),\qquad
+ T(k)=\sum_{(i,j):\,r_i>ks_j} r_i\abs{\ip{u_i}{v_j}}^2 .
+\]
+The positive part uses the functional calculus.
+
+\textbf{defect\_le.} For $L>0$ and $k>1$,
+$d(L)\le T(k)+k/L$.
+
+\textbf{tail\_le.} For $L>0$ and $k>1$,
+$\sqrt{T(k)}\le\sqrt{d(L)}+\sqrt{L/k}$.
+
+\textbf{overlap.} For $0<t<1$ let $q(t)=\Tr(R^{1-t}S^t)$, with the
+real powers of the functional calculus and $0^x=0$ for $x>0$.
+Then $0\le q(t)\le1$ and for every $k>1$,
+\[
+ (1-k^{-t})T(k)-t\le1-q(t)\le1-k^{-t}+T(k).
+\]
+
+\textbf{tests\_iff.} Let $l$ be any filter on an index set. For each
+index $N$, let $K_N$ be a finite-dimensional complex inner product space
+and $R_N,S_N\in\BH{K_N}$ positive operators of trace $1$. Write
+$d_N(L)=\Tr((R_N-LS_N)_+)$ and $q_N(t)=\Tr(R_N^{1-t}S_N^t)$.
+The following statements are equivalent.
+\begin{itemize}
+\item[(a)] For every $\varepsilon>0$ there is $L\in\RR$ such that
+$d_N(L)\le\varepsilon$ eventually along $l$.
+\item[(b)] For every $\varepsilon>0$ there is $0<t_0\le1$ such that
+for every $0<t<t_0$, $q_N(t)\ge1-\varepsilon$ eventually along $l$.
+\end{itemize}
+\end{statement}
+
+\begin{proof}
+For the given bases let $c_{ij}=\ip{u_i}{v_j}$ and, for $k>1$, let
+$J_k=\{(i,j):r_i>ks_j\}$. By \dref{loewner-order}, $R,S$ are
+positive since each is diagonal with nonnegative real entries in
+its own orthonormal basis. Their traces are one by the diagonal sums.
+
+\step{1}{1} For each orthogonal projection $P$ and $k>1$, let
+$r=\Tr(RP)$ and $s=\Tr(SP)$. Then $r,s\ge0$ and
+$r\le\sqrt{T(k)r}+\sqrt{ks}$.
+\pf Moving $R$ to the first slot in the diagonal terms of $\Tr(RP)$
+gives $r=\sum_i r_i\ip{u_i}{Pu_i}$. The formula for $s$ uses
+$s_j,v_j$ in place of $r_i,u_i$. Both are nonnegative since a
+projection has quadratic form $\norm{Px}^2$. Expanding $u_i$ in
+the basis $(v_j)_j$ gives
+$r=\sum_{i,j}r_i\ip{u_i}{Pv_j}\conj{c_{ij}}$.
+
+\step{2}{1} The absolute value of the contribution on $J_k$ is at
+most $\sqrt{T(k)r}$.
+\pf By Cauchy--Schwarz the squared first factor can be taken to be
+$\sum_{J_k}r_i\abs{c_{ij}}^2=T(k)$. The squared second factor is
+$\sum_{J_k}r_i\abs{\ip{u_i}{Pv_j}}^2\le
+\sum_i r_i\norm{Pu_i}^2=r$, by Parseval in $(v_j)_j$ and
+$P=\adj P=P^2$.
+
+\step{2}{2} The absolute value of the contribution outside $J_k$ is
+at most $\sqrt{ks}$.
+\pf One Cauchy--Schwarz factor has square at most
+$\sum_{i,j}r_i\abs{c_{ij}}^2=\sum_i r_i=1$ by Parseval. The
+other has square at most $k\sum_{i,j}s_j\abs{\ip{u_i}{Pv_j}}^2$
+because $r_i\le ks_j$ on this part of the sum. Parseval in
+$(u_i)_i$ and $\norm{Pv_j}^2=\ip{v_j}{Pv_j}$ give $ks$.
+
+\qedstep{2}
+\pf Add the bounds of $\langle2\rangle1$ and $\langle2\rangle2$
+using the expansion for $r$.
+
+\step{1}{2} For all $L>0$, $k>1$, the inequality of
+\textbf{defect\_le} holds.
+\pf For an orthogonal projection $P$, use $\langle1\rangle1$ and
+$2\sqrt{T(k)r}\le T(k)+r$ to get
+$r-Ls\le T(k)+2\sqrt{ks}-Ls$. Expanding
+$(\sqrt{Ls}-\sqrt{k/L})^2\ge0$ gives $2\sqrt{ks}-Ls\le k/L$.
+We next choose the projection that attains the defect.
+
+\step{2}{3} A self-adjoint operator $A$ on $K$ has an orthonormal
+eigenbasis with real eigenvalues. Its real functional calculus acts on
+these basis vectors by the values of the function at the eigenvalues.
+\pf The zero-dimensional basis is empty. Otherwise maximize the real
+quadratic form on the compact unit sphere at a unit $u$. Put
+$\lambda=\ip{u}{Au}$ and $w=Au-\lambda u$, so $w\perp u$. For
+each real $a>0$, maximality compared to $(u+a w)/\norm{u+a w}$ gives
+\[
+ 2a\norm w^2+a^2\big(\ip{w}{Aw}-\lambda\norm w^2\big)\le0 .
+\]
+This follows by expansion using $\ip{w}{Au}=\norm w^2$.
+Dividing by $a$ and letting $a$ decrease to zero gives $w=0$.
+The orthogonal complement of $u$ is preserved by $A$ by the
+adjoint identity, so induction gives the eigenbasis. Its finite
+set of eigenvalues is the spectrum, since away from them the
+diagonal operator $A-x\one$ is invertible. Given a real function $f$,
+interpolate its values there by a polynomial, with term
+$f(\lambda_i)\prod_{j\ne i}(x-\lambda_j)/(\lambda_i-\lambda_j)$
+for each distinct eigenvalue $\lambda_i$. By
+\tref{mathlib-cfc-calculus} the calculus value equals that polynomial
+in $A$, which acts diagonally by the prescribed values.
+
+\step{2}{4} For each $L\in\RR$, $d(L)$ is the maximum of
+$\Tr((R-LS)P)$ over all orthogonal projections $P$. It is
+nonincreasing in $L$, and $0\le d(L)\le1$ for $L\ge0$.
+\pf In an orthonormal eigenbasis of $R-LS$ from $\langle2\rangle3$,
+the pairing is the sum of its real eigenvalues times diagonal
+expectations of $P$ in $[0,1]$. It is at most the sum of the
+positive eigenvalues and attains that value at the projection
+onto their span. This sum is $d(L)$ by $\langle2\rangle3$ applied
+to $x\mapsto\max(x,0)$. For every fixed projection,
+$\Tr((R-LS)P)=\Tr(RP)-L\Tr(SP)$ is nonincreasing because
+$\Tr(SP)\ge0$ by $\langle1\rangle1$. Hence its maximum is also
+nonincreasing. The zero projection gives the lower bound and
+for $L\ge0$ the pairing is bounded by $\Tr(RP)\le\sum_i r_i=1$.
+
+\qedstep{2}
+\pf Apply the bound $r-Ls\le T(k)+k/L$ to the maximizing
+projection of $\langle2\rangle4$.
+
+\step{1}{3} For all $L>0$, $k>1$, the inequality of
+\textbf{tail\_le} holds.
+\pf Write $D=(R-LS)_+$. In an eigenbasis of $R-LS$ the
+eigenvalues of $D-(R-LS)$ are nonnegative by $\langle2\rangle3$
+of $\langle1\rangle2$, so $R\le LS+D$ by \dref{loewner-order}.
+
+\step{2}{5} For any operators $X,Y,Z$ on $K$ satisfying
+$\adj X X\le\adj Y Y+\adj Z Z$, there are $B,C$ such that
+$X=BY+CZ$ and the row $[B\ C]:K\oplus K\to K$ is a contraction.
+\pf Put $Wx=(Yx,Zx)$ in the orthogonal sum. The order hypothesis
+says $\norm{Xx}^2\le\norm{Wx}^2$ for every $x$ by
+\dref{loewner-order}. If $Wx=Wx'$, apply the estimate to $x-x'$,
+giving $Xx=Xx'$. Thus $Wx\mapsto Xx$ is well defined, linear, and
+contractive on $\ran W$. Extend it by zero on $\orth{\ran W}$,
+which gives a contraction since the orthogonal projection onto
+$\ran W$ is contractive. Its restrictions to the summands are
+$B,C$, giving the identity and $\norm B,\norm C\le1$.
+
+\step{2}{6} With $R^{1/2}=\sqrt L B S^{1/2}+C D^{1/2}$ from
+$\langle2\rangle5$, the sums of squared entries on $J_k$ are
+$T(k)$ for $R^{1/2}$, at most $L/k$ for $\sqrt L B S^{1/2}$,
+and at most $d(L)$ for $C D^{1/2}$, in the row basis $(u_i)_i$
+and column basis $(v_j)_j$.
+\pf In $\langle2\rangle5$ take $X=R^{1/2}$,
+$Y=\sqrt L S^{1/2}$ and $Z=D^{1/2}$. The adjoint squares are
+$R,LS,D$ by the square-root calculus, which acts by the
+nonnegative scalar square roots by $\langle2\rangle3$ of
+$\langle1\rangle2$ and \tref{mathlib-cfc-rpow}. The entries of
+$R^{1/2}$ are $\sqrt{r_i}\,c_{ij}$ by self-adjointness, giving
+the first claim. For the first term on the right, $s_j\le r_i/k$
+on $J_k$, so its squared entry sum is bounded by
+\[
+ (L/k)\sum_{i,j}r_i\abs{\ip{u_i}{Bv_j}}^2
+ = (L/k)\sum_i r_i\norm{\adj B u_i}^2
+ \le L/k .
+\]
+The equality is Parseval in the column basis and the bound uses
+$\norm{\adj B}=\norm B\le1$. For the second term, extend the
+sum to all entries. Parseval in the row basis and
+$\norm C\le1$ bound this full sum by
+$\sum_j\norm{D^{1/2}v_j}^2=\Tr D=d(L)$.
+
+\qedstep{2}
+\pf Take the Euclidean norm of the vectors of entries selected by $J_k$.
+The triangle inequality and $\langle2\rangle6$ give the claimed bound.
+
+\step{1}{4} For every $0<t<1$, $k>1$, the bounds of
+\textbf{overlap} hold.
+\pf In the two eigenbases the eigenvalues of the powers are
+$r_i^{1-t}$ and $s_j^t$ by $\langle2\rangle3$ of $\langle1\rangle2$
+and \tref{mathlib-cfc-rpow}. The trace expansion gives
+$q(t)=\sum_{i,j}r_i^{1-t}s_j^t\abs{c_{ij}}^2$, which is real.
+For pairs with $r_i>0$ let $w_{ij}=r_i\abs{c_{ij}}^2$ and
+$x_{ij}=s_j/r_i\ge0$. The omitted pairs have weight and trace
+term zero. By Parseval,
+\[
+ \sum w_{ij}=1,\qquad
+ \sum w_{ij}x_{ij}=\sum_j s_j\sum_{i:\,r_i>0}\abs{c_{ij}}^2\le1,\qquad
+ q(t)=\sum w_{ij}x_{ij}^t .
+\]
+
+\step{2}{7} The overlap satisfies $0\le q(t)\le1$ and
+$(1-k^{-t})T(k)-t\le1-q(t)$.
+\pf The nonnegative weighted sum gives $q(t)\ge0$. The tangent
+bound $x^t\le1+t(x-1)$ for $x\ge0$ follows from the decreasing
+derivative on $x>0$ and continuity at $x=0$. Summing it against
+the weights gives $q(t)\le1$. On $J_k$ one has $r_i>0$ and
+$x_{ij}<1/k$, so $1-x_{ij}^t\ge1-k^{-t}$. The total negative
+part of the weighted sum of $1-x_{ij}^t$ is at most
+$t\sum w_{ij}\max(x_{ij}-1,0)\le t\sum w_{ij}x_{ij}\le t$
+by the same tangent bound. This proves the lower bound.
+
+\qedstep{2}
+\pf Off $J_k$, for each retained pair, $x_{ij}\ge1/k$,
+so those terms alone give $q(t)\ge k^{-t}(1-T(k))$.
+As $k^{-t}\le1$, we obtain $1-q(t)\le1-k^{-t}+T(k)$.
+The other bounds are $\langle2\rangle7$.
+
+\qedstep{1}
+\pf The finite inequalities are $\langle1\rangle2$--$\langle1\rangle4$.
+For \textbf{tests\_iff}, at each $N$ choose eigenbases of $R_N,S_N$
+by $\langle2\rangle3$ of $\langle1\rangle2$, using
+$\upto{\dimn{K_N}}$ as the common index set at that $N$.
+Positivity in \dref{loewner-order} gives self-adjointness and
+nonnegative eigenvalues on evaluating the quadratic forms on the
+bases. Their diagonal sums are one by the trace hypotheses.
+Write $T_N(k)$ for the tail in the chosen bases and consider the
+statement that for every $\theta>0$ there is $k>1$ with
+$T_N(k)\le\theta$ eventually along $l$.
+
+\step{2}{8} Condition (a) is equivalent to this tail statement.
+\pf Given (a) and $\theta>0$, use (a) with tolerance $\theta/4$.
+Enlarge the witness to $L\ge\max(2,4/\theta)$ using
+$\langle2\rangle4$ of $\langle1\rangle2$. Choose $k=L^2>1$,
+so $L=\sqrt k$ and $L/k\le\theta/4$. On the eventual set for
+$d_N(L)\le\theta/4$, $\langle1\rangle3$ yields
+$\sqrt{T_N(k)}\le2\sqrt{\theta/4}=\sqrt\theta$.
+Conversely, for tolerance $\varepsilon>0$ use the tail statement
+with $\theta=\varepsilon/2$. Enlarge its witness to $k\ge2/\varepsilon$
+if needed, preserving $k>1$, since $s_j\ge0$ implies $J_k$ shrinks
+when $k$ increases, so the nonnegative tail sums decrease. Choose
+$L=k^2$, so $k=\sqrt L$ and $k/L=1/k\le\varepsilon/2$.
+On the eventual set for $T_N(k)\le\varepsilon/2$, $\langle1\rangle2$
+gives $d_N(L)\le\varepsilon$.
+
+\step{2}{9} The tail statement is equivalent to (b).
+\pf Given the tail statement and $\varepsilon>0$, fix $k>1$
+with eventual tail bound $\varepsilon/2$. Let
+$t_0=\min(1,\varepsilon/(2\log k))>0$. For every $0<t<t_0$,
+$1-k^{-t}\le t\log k\le\varepsilon/2$ by $1-\ee^{-x}\le x$ for
+$x\ge0$. On the eventual tail set, $\langle1\rangle4$ gives
+$1-q_N(t)\le\varepsilon$, as required by (b).
+Given (b) and $\theta>0$, obtain $t_0$ at tolerance $\theta/4$ and
+fix $t=\min(t_0/2,\theta/4)>0$. Thus $t<t_0$ and
+$1-q_N(t)\le\theta/4$ eventually. With $t$ fixed let
+$k=2^{1/t}>1$, so $1-k^{-t}=1/2$. On the eventual set for
+this $t$, $\langle1\rangle4$ yields
+$\tfrac12 T_N(k)\le1-q_N(t)+t\le\theta/2$.
+
+\step{2}{10} The inequalities allow zero eigenvalues, orthogonal
+supports, equality $R=S$, and one-dimensional $K$.
+\pf If $r_i=0$ the pair cannot lie in $J_k$ and its fractional
+trace term vanishes. If $s_j=0$ and $r_i>0$, the pair lies in
+$J_k$, where the first term of $\langle2\rangle6$ on the right
+of the factorization contributes zero at that entry, and the
+ratio in $\langle1\rangle4$ equals zero. For orthogonal supports,
+$c_{ij}=0$ whenever both eigenvalues are positive, and each
+positive-$r_i$ row has all its overlap weight on $s_j=0$.
+Thus $T(k)=1$, $q(t)=0$, and $d(L)=1$ for $L>0$ since
+$R-LS$ acts on the two supports by $R$ and $-LS$. For $R=S$,
+self-adjointness gives $(r_i-s_j)c_{ij}=0$. Consequently
+$T(k)=0$ and $q(t)=1$ for the stated ranges, and
+$d(L)=\max(1-L,0)$ by the diagonal values of $(R-LS)_+$.
+These formulas include dimension one. In dimension zero the trace
+of an operator is zero, excluding the trace-one data there.
+
+\qedstep{2}
+\pf Steps $\langle2\rangle8$ and $\langle2\rangle9$ prove
+the equivalence for any filter. Every eventual estimate used
+has fixed parameters before it is applied. For the bottom filter
+both tests hold because every assertion is eventual.
+\end{proof}

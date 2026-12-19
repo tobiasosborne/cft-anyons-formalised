@@ -1,0 +1,251 @@
+\modulehead{domination-test}{V2: vanishing domination defect, preparation from one vector and separation by effects}
+\begin{statement}
+For each $N\in\NN$ let $K_N$ be a finite-dimensional complex inner
+product space, $D_N\subset\BH{K_N}$ a unital star subalgebra, and
+$\Omega_N\in K_N$. All eventual statements below are as $N$ tends to
+infinity in $\NN$. For the outputs involving heat, let
+$\norm{\Omega_N}=1$, $H_N\ge0$ on $K_N$, $\beta>0$, and
+$\delta_N(L)=\ddef{D_N}{\Omega_N}{\ee^{-\beta H_N}}{L}$ for $L\in\RR$.
+Let (V) mean that for every $\varepsilon>0$ there is $L\in\RR$ such that
+$\delta_N(L)\le\varepsilon$ for all large $N$.
+
+\textbf{heat\_bounded.} If (V) holds, there exists $Z\in\RR$ with
+$\Tr\ee^{-\beta H_N}\le Z$ for every $N$.
+
+\textbf{preparation.} If (V) holds, then for every $E\in\RR$ and
+$\varepsilon>0$ there is $C\in\RR$ such that for all large $N$ every
+unit $\xi\in\specle{H_N}{E}$ admits $A\in\cmt{D_N}$ with
+$\norm A\le C$ and $\norm{\xi-A\Omega_N}\le\varepsilon$.
+
+\textbf{preparation\_iff\_separation.} For arbitrary $H_N\in\BH{K_N}$,
+arbitrary $\Omega_N\in K_N$, and each $E\in\RR$, let
+$P_N=\projon{\specle{H_N}{E}}$. Here the subspace is the sum of
+eigenspaces for real eigenvalues at most $E$, as in the Lean interface.
+The following statements are equivalent.
+\begin{itemize}
+\item Prep($E$) asserts that for every $\varepsilon>0$ there is
+$C\in\RR$ such that for all large $N$ every unit $\xi\in\ran P_N$
+admits $A\in\cmt{D_N}$ with $\norm A\le C$ and
+$\norm{\xi-A\Omega_N}\le\varepsilon$.
+\item Sep($E$) asserts that for every sequence of effects $F_N\in D_N$,
+if $\ip{\Omega_N}{F_N\Omega_N}\to0$, then $\norm{P_NF_NP_N}\to0$.
+\end{itemize}
+
+\textbf{converse.} With the heat data above, suppose $\beta_0<\beta$
+and there exists a real bound for $\Tr\ee^{-\beta_0H_N}$ for every
+$N$. If Sep($E$) holds for every $E\in\RR$, then (V) holds.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Test (V) implies heat\_bounded and preparation.
+\pf Let $G_N=\ee^{-\beta H_N}$ and $Z_N=\Tr G_N$. We first record
+the finite-dimensional diagonalization and defect estimates used here.
+
+\step{2}{1} Every self-adjoint operator $T$ on a finite-dimensional
+complex inner product space has an orthonormal eigenbasis with real
+eigenvalues. If $T\ge0$ its eigenvalues are nonnegative. For any real
+function on its eigenvalues, its calculus value acts diagonally by
+those values and belongs to any unital star subalgebra containing $T$.
+\pf The zero-dimensional basis is empty. In positive dimension, on the
+compact unit sphere choose a maximizing unit vector $u$ for the real
+quadratic form of $T$, and let $\lambda=\ip{u}{Tu}$ and
+$w=Tu-\lambda u$. Then $w\perp u$. For $a>0$, the normalized
+$u+aw$ has quadratic form at most $\lambda$, giving
+\[
+ 2a\norm{w}^2+a^2\big(\ip{w}{Tw}-\lambda\norm w^2\big)\le0
+\]
+by expansion, using $\ip{w}{Tu}=\norm w^2$. Divide by $a$ and let
+$a$ decrease to zero to get $w=0$. Self-adjointness preserves
+$\orth{\CC u}$, so induction there gives the basis. Positivity on the
+basis vectors gives the eigenvalue sign by \dref{loewner-order}.
+The spectrum in these coordinates is the finite set of eigenvalues
+since away from them each diagonal entry of $T-t\one$ is invertible.
+For distinct eigenvalues $\lambda_1,\ldots,\lambda_d$, the polynomial
+whose term indexed by $i$ is $f(\lambda_i)
+\prod_{j\ne i}(t-\lambda_j)/(\lambda_i-\lambda_j)$ agrees with $f$
+at each $\lambda_i$. The agreement and polynomial rules of
+\tref{mathlib-cfc-calculus} give its value at $T$ as the desired
+operator, in the algebra by closure under products and linear
+combinations. The empty-spectrum operator is zero.
+
+\step{2}{2} For any effect $F\in D_N$, its defect pairing is at most
+$\delta_N(L)$ and $\delta_N(L)\ge0$. If all pairings are at most
+$a\in\RR$, then $\delta_N(L)\le a$. Also, $\delta_N$ is nonincreasing
+on $\RR$.
+\pf The pairings form a bounded set by \dref{domination-defect} and
+include zero by the zero effect. Apply the least-upper-bound property.
+The vacuum expectation is nonnegative by \dref{effect}, so increasing $L$
+decreases the pairing for every effect. Apply the upper-bound property
+to the new supremum. These supremum arguments apply also to any other
+operator in place of $G_N$.
+
+\step{2}{3} (V) gives one finite real bound for all $Z_N$.
+\pf At tolerance $1$, (V) gives a real $L$ and $n_0\in\NN$ with
+$\delta_N(L)\le1$ for $N\ge n_0$. The identity effect and the unit
+norm of $\Omega_N$ give $Z_N-L\le\delta_N(L)$ by $\langle2\rangle2$.
+Take the maximum of the finite nonempty set consisting of $L+1$
+and the $Z_N$ for $N<n_0$.
+
+\qedstep{2}
+\pf For preparation fix $E\in\RR$ and $\varepsilon>0$, let
+$\gamma=\ee^{-\beta E}>0$, and apply (V) with tolerance
+$\gamma\varepsilon^2$. If the witness is $L_0$, use
+$L=\max(L_0,0)$ and $\langle2\rangle2$ to keep the same bound on
+$\delta_N(L)$ for all sufficiently large $N$. For each such $N$,
+use $\langle2\rangle1$ to choose an orthonormal eigenbasis $(b_j)_j$
+of $H_N$ with eigenvalues $E_j\ge0$. With $g_j=\ee^{-\beta E_j}$,
+the exponential of \dref{operator-exponential} acts by $G_N b_j=g_j b_j$
+by \tref{mathlib-cfc-exp} and $\langle2\rangle1$ on $-\beta H_N$.
+Since $\beta>0$,
+$\gamma\le g_j$ if and only if $E_j\le E$. By
+\dref{spectral-subspace-le}, the span selected by this condition is
+$\specle{H_N}{E}$, since expanding any eigenvector of a given
+eigenvalue uses only basis vectors of that eigenvalue.
+Apply \mref{domination-inequality.preparation} with this $(b,g)$ and
+$(D_N,\Omega_N,G_N,L,\gamma)$. For every unit vector in the subspace,
+this gives an operator in $\cmt{D_N}$ with norm at most
+$C=\sqrt{L/\gamma}$ and error at most
+$\sqrt{\delta_N(L)/\gamma}\le\varepsilon$. If the subspace is zero
+there are no unit vectors to test. The heat bound is $\langle2\rangle3$.
+
+\step{1}{2} For every $E\in\RR$, Prep($E$) implies Sep($E$).
+\pf Fix a sequence of effects $F_N\in D_N$ whose vacuum probabilities
+tend to zero. Fix $a>0$ and use Prep($E$) with tolerance
+$\sqrt a/2$ and norm bound $C$, enlarged to $\max(C,0)$ if necessary.
+
+\step{2}{4} For each sufficiently large $N$ and every unit
+$\xi\in\ran P_N$,
+\[
+ \norm{F_N^{1/2}\xi}\le\sqrt a/2+C\norm{F_N^{1/2}\Omega_N}.
+\]
+\pf By $\langle2\rangle1$ of $\langle1\rangle1$,
+$F_N^{1/2}\in D_N$, and
+$\norm{F_N^{1/2}x}^2=\ip{x}{F_Nx}\le\norm x^2$ by \dref{effect}
+and \dref{loewner-order}. For the preparation operator $A$, apply
+this contraction to $\xi-A\Omega_N$ and use \dref{commutant} to
+commute $A$ with $F_N^{1/2}$ in the other term. The triangle inequality
+and $\norm A\le C$ give the bound.
+
+\qedstep{2}
+\pf If $C=0$ the right side is at most $\sqrt a$. If $C>0$,
+eventually $\ip{\Omega_N}{F_N\Omega_N}\le a/(4C^2)$, so the same
+bound follows from $\langle2\rangle4$ and the squared norm formula.
+For each $x$ with $P_Nx\ne0$, apply the bound to $P_Nx/\norm{P_Nx}$
+and use $\norm{P_Nx}\le\norm x$ by \dref{projection-onto-subspace}.
+When $P_Nx=0$ the weighted vector is zero. Hence
+$\norm{F_N^{1/2}P_N}\le\sqrt a$. The adjoint of $F_N^{1/2}P_N$
+times itself is $P_NF_NP_N$, so its norm is at most $a$ by the
+adjoint norm identity and submultiplicativity. This also covers
+$P_N=0$. The eventual bound for every $a>0$ gives convergence to zero
+(for a strict tolerance use half that tolerance).
+
+\step{1}{3} For every $E\in\RR$, Sep($E$) implies Prep($E$).
+\pf Suppose Prep($E$) fails. Its negation says there is
+$\varepsilon>0$ such that for every $C\in\RR$ and every $n\in\NN$
+there are $N\ge n$ and a unit vector $\xi\in\ran P_N$ for which
+$\norm{\xi-A\Omega_N}>\varepsilon$ for all $A\in\cmt{D_N}$ with
+$\norm A\le C$. Recursively choose such $N_m,\xi_m$ for positive
+integers $m$ with $C=m$ and $n=0$ for $m=1$ or $n=N_{m-1}+1$ for
+$m>1$. Thus $N_m$ is strictly increasing with $N_m\ge m-1$.
+
+\step{2}{5} For each $m\ge1$, let $G$ at stage $N_m$ act by
+$Gx=\ip{\xi_m}{x}\xi_m$. Then
+$\ddef{D_{N_m}}{\Omega_{N_m}}{G}{m^2}>\varepsilon^2$.
+\pf Extend $\xi_m$ to an orthonormal basis. Give its coordinate
+weight $1$ and every other coordinate weight $0$, so $G$ acts
+diagonally by these weights. Apply \mref{domination-inequality.column}
+with $L=m^2$ and these data. Its operator for the $\xi_m$ coordinate
+has norm at most $m$, since its squared norm on every $x$ is at
+most the sum of the squared column norms on $x$, which is at most
+$m^2\norm x^2$. Its squared error on $\xi_m$ is at most the sum of
+the column errors, hence at most the defect. By choice of $\xi_m$
+this squared error exceeds $\varepsilon^2$.
+
+\step{2}{6} For each $m\ge1$ there is an effect $F_{N_m}\in D_{N_m}$
+attaining the defect in $\langle2\rangle5$.
+\pf Let $Qx=\ip{\Omega_{N_m}}{x}\Omega_{N_m}$. In the real
+inner product $\RePart\Tr(\adj U V)$, let $Y$ be the orthogonal
+projection of $G-m^2 Q$ onto the real subspace of self-adjoint
+elements of $D_{N_m}$. The inner product is positive definite
+by the sum of $\RePart\ip{Ub_j}{Vb_j}$ over an orthonormal basis.
+The projection exists by orthonormal expansion on the subspace.
+For every effect $F\in D_{N_m}$, orthogonality and the formula
+for the trace of each rank-one product from basis expansion give
+\[
+ \RePart\Tr(YF)=\ip{\xi_m}{F\xi_m}
+            -m^2\ip{\Omega_{N_m}}{F\Omega_{N_m}} .
+\]
+In an eigenbasis of $Y$, the left side is a sum of the eigenvalues
+times diagonal expectations in $[0,1]$ by \dref{effect}. It cannot
+exceed the sum of the positive eigenvalues, attained by the
+orthogonal projection onto their eigenvectors. By
+$\langle2\rangle1$ of $\langle1\rangle1$ that projection is a
+polynomial in $Y$ and lies in $D_{N_m}$. Take it for $F_{N_m}$.
+
+\qedstep{2}
+\pf For $N$ in the range of $m\mapsto N_m$ use the effect from
+$\langle2\rangle6$ at the unique $m$. At every other $N$ set $F_N=0$.
+By $\langle2\rangle5$ and $\langle2\rangle6$,
+$\ip{\xi_m}{F_{N_m}\xi_m}>\varepsilon^2$ and
+$\ip{\Omega_{N_m}}{F_{N_m}\Omega_{N_m}}\le1/m^2$, using
+$0\le\ip{\xi_m}{F_{N_m}\xi_m}\le1$. For any $a>0$, choose $m_0\ge1$
+with $1/m_0^2\le a$. At every $N\ge N_{m_0}$ the vacuum probability
+is at most $a$, either by the subsequence bound or by zero extension.
+The compression norm on $N_m$ is at least the expectation on
+$\xi_m$ since $P_{N_m}\xi_m=\xi_m$. It exceeds $\varepsilon^2$ at
+these unbounded indices, contradicting Sep($E$).
+
+\qedstep{1}
+\pf Steps $\langle1\rangle1$--$\langle1\rangle3$ give the first three
+outputs. For the converse fix the smaller $\beta_0$ and enlarge its
+trace bound to $Z\ge1$. Since $H_N\ge0$ and $\beta_0<\beta$,
+comparison of the weights at every eigenvalue in
+$\langle2\rangle1$ of $\langle1\rangle1$ gives $Z_N\le Z$.
+
+\step{2}{7} If (V) fails, there are $\eta>0$, strictly increasing
+$N_m$ for $m\ge1$, and effects $F_N\in D_N$ for every $N\in\NN$ with
+$\ip{\Omega_N}{F_N\Omega_N}\to0$ and
+$\Tr(G_{N_m}F_{N_m})>\eta$ for all $m\ge1$.
+\pf Negating (V) gives $\eta>0$ such that for every $L\in\RR$ and
+every $n\in\NN$ some $N\ge n$ has $\delta_N(L)>\eta$. For $m\ge1$,
+choose such $N_m$ with $L=m$ and $n=0$ at $m=1$, or
+$n=N_{m-1}+1$ otherwise. By $\langle2\rangle2$ of
+$\langle1\rangle1$, at $N_m$ some effect $F_{N_m}$ has pairing
+$\Tr(G_{N_m}F_{N_m})-m\ip{\Omega_{N_m}}{F_{N_m}\Omega_{N_m}}>\eta$,
+since a bound by $\eta$ for all effects would bound the supremum.
+This yields the strict trace lower bound since the vacuum expectation
+is nonnegative. The trace pairing is at most $Z$ by the diagonal
+sum in the heat eigenbasis and the effect bound by $\one$. Thus the
+vacuum probability is at most $Z/m$. Set $F_N=0$ for all other indices.
+For $a>0$ choose $m_0\ge1$ with $Z/m_0\le a$. All $N\ge N_{m_0}$
+have vacuum probability at most $a$ as claimed.
+
+\step{2}{8} The effects of $\langle2\rangle7$ contradict Sep($E$) at
+some fixed real $E$.
+\pf Let $\Delta=\beta-\beta_0>0$ and choose
+$E=\max(0,\log(2Z/\eta)/\Delta)+1$, so $\ee^{-\Delta E}Z<\eta/2$.
+In an eigenbasis of $H_N$ each contribution at energy $E_j>E$
+is at most $\ee^{-\Delta E}\ee^{-\beta_0E_j}$ since the expectation
+of $F_N$ is at most $1$. Their sum is bounded by
+$\ee^{-\Delta E}Z$. Each basis vector at $E_j\le E$ lies in
+$\ran P_N$, and its expectation is at most $\norm{P_NF_NP_N}$.
+Summing with the heat weights therefore gives
+\[
+ \Tr(G_N F_N)\le Z\norm{P_NF_NP_N}+\ee^{-\Delta E}Z .
+\]
+At every $N_m$, the strict lower bound in $\langle2\rangle7$
+implies $\norm{P_{N_m}F_{N_m}P_{N_m}}>\eta/(2Z)$. Since
+$N_m\ge m-1$, Sep($E$) and the vacuum convergence in
+$\langle2\rangle7$ give a contradiction. This proves (V).
+
+\qedstep{2}
+\pf The converse follows from $\langle2\rangle7$--$\langle2\rangle8$.
+The zero spectral subspace has vacuous preparation and zero
+compression, as used in $\langle1\rangle1$--$\langle1\rangle3$.
+The interface uses the filter at infinity on $\NN$. For the bottom
+filter, all eventual inequalities and conclusions of convergence are
+automatic. The uniform heat bound depends on the specified filter.
+For example, with $K_N=\CC^{N+1}$, $H_N=0$, $\Omega_N$ the first unit
+coordinate vector and $D_N=\CC\one$, the bottom-filter version of (V)
+holds automatically and the heat trace equals $N+1$.
+\end{proof}
