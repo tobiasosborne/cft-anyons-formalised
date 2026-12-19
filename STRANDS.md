@@ -35,24 +35,27 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 08:47 on 2026-12-19: 101 verified, 2 accepted, 25 open. Since the morning the seven strip
-definitions of E1 and the seven filter definitions are in Lean, and sixteen modules are verified, all with Lean by
-Sol: strip-generator-calculus, strip-transfer, strip-limits, strip-words, commutator-criterion, filter-folding,
-moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order, staggered-lower-bound,
-filter-order-bound, gevrey-profiles, gevrey-cutoff and support-iteration. R18 is complete. An independent review of
-the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may now be stated in a part of its
-module's file (83bd0c4).
+State at 09:27 on 2026-12-19: 106 verified, 1 accepted, 21 open. Verified today, all with Lean by Sol: the seven
+strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
+commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
+(filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
+staggered-lower-bound, filter-order-bound), gevrey-profiles, gevrey-cutoff, support-iteration, and from the
+reconstruction strand finite-bicommutant, domination-inequality (V1) and domination-test (V2). An independent
+review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
+of its module's file (83bd0c4).
 
-Running: Sol on the Lean of strip-commutators and strip-combinations, which completes E1, and Sol on the proofs of
-finite-bicommutant and domination-inequality.
+Running: Sol on the Lean of overlap-continuity (M1), and Sol on the design of the definition of a
+Möbius-covariant net (see the strand "nets" below).
 
-Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex lasts. The reviewer no longer has
-to be another model, and a proof is reviewed once, without a second round (AGENTS.md, 2026-12-19). Opus and
-Muse take over when Codex is used up.
+Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
+up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
+round (AGENTS.md, 2026-12-19).
 
-1. reconstruction: review and Lean of finite-bicommutant and domination-inequality, and the transcription of
-   domination-test and overlap-continuity, then their Lean.
-2. limits: alternating-register and the other modules of L65, then D1, D2 and L60.
+1. reconstruction: statement check and merge of overlap-continuity.
+2. nets: the advisor's check of the net definition, then one independent review of it.
+3. limits: L65 (alternating-register, protected-band, spreading-phase, then finite-records), then D1 and D2
+   (strong-density, bell-pairs, kaplansky-density, bounded-rank-projections-vanish), then L60 (extended-trace-norm
+   first, then the twelve modules that rest on it).
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
 (54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
@@ -160,6 +163,21 @@ star algebra on a Hilbert space nor the bicommutant theorem, so the proof of V1 
 is reviewed in full. V2 is domination-test and M1 is overlap-continuity. Both follow the reviewed upstream proofs
 step by step and are transcribed with `upstream_review`. The test (V) is written as "for every ε there is L with
 δ_N(L) ≤ ε eventually": `Filter.limsup` of an unbounded real sequence is a junk value.
+
+## nets: Möbius-covariant nets
+
+Goal of the strand: a definition that the net rows of upstream (R8 to R13, W36, T13, L94, PR1) can be stated
+against. Until 2026-12-19 the library had no net of any kind, only rule 8 of `lean/ARCHITECTURE.md`.
+
+Tranche 1, a definition and no theorem: proper arcs of the circle with inclusion, disjointness and complement; the
+Möbius group with its action on arcs and the rotation subgroup; one structure for a local Möbius-covariant net of
+von Neumann algebras (isotony, locality, covariance under a strongly continuous unitary representation, positive
+energy, an invariant cyclic unit vacuum), with uniqueness of the vacuum as a separate predicate; the trivial net
+on ℂ as the example. The source is Guido and Longo, hep-th/9505059 §1, axioms A to F, read by the designer and
+not quoted from memory. Positive energy is stated through the integer weights of the rotation subgroup, so that
+it needs no Stone theorem. Many modules will rest on this, so the definition gets an independent review before
+anything is stated against it. Not included: diffeomorphism covariance, Haag duality, additivity, the split
+property, modular theory, any nontrivial example.
 
 ## Later
 
