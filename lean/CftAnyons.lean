@@ -24,6 +24,12 @@ import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.FermiProjection
+import CftAnyons.Defs.FilteredDensity
+import CftAnyons.Defs.FilteredMode
+import CftAnyons.Defs.FineChain
+import CftAnyons.Defs.FineChainExcitation
+import CftAnyons.Defs.FineChainFourier
+import CftAnyons.Defs.FineChainMoment
 import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
@@ -72,6 +78,7 @@ import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
 import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.Virasoro
+import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
@@ -121,6 +128,7 @@ import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
+import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
@@ -133,6 +141,7 @@ import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
+import CftAnyons.ForMathlib.ZModAddChar
 import CftAnyons.Results.Carrier.BottomEnergies
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockGapSpin
@@ -199,6 +208,10 @@ import CftAnyons.Results.Limits.AnnulusThreeWidths
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
+import CftAnyons.Results.Limits.FilterFolding
+import CftAnyons.Results.Limits.FilterFolding.FirstMoment
+import CftAnyons.Results.Limits.FilterFolding.Folding
+import CftAnyons.Results.Limits.FilterFolding.Splitting
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
