@@ -35,6 +35,7 @@ import CftAnyons.Defs.FineChainExcitation
 import CftAnyons.Defs.FineChainFourier
 import CftAnyons.Defs.FineChainMoment
 import CftAnyons.Defs.FourierInjection
+import CftAnyons.Defs.FullOutput
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
@@ -45,6 +46,7 @@ import CftAnyons.Defs.GevreyFourierBound
 import CftAnyons.Defs.GevreyNorm
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
+import CftAnyons.Defs.HasWeakLimit
 import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeLaplacian
@@ -60,6 +62,7 @@ import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NetCayley
+import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.PowerDomain
@@ -85,6 +88,9 @@ import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPower
+import CftAnyons.Defs.ThermalDefect
+import CftAnyons.Defs.ThermallyContinuous
+import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionProfiles

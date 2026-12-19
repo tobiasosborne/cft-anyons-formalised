@@ -1,0 +1,103 @@
+For real $y$ let $\sinc(y)=\sin(y)/y$ if $y\ne0$, and $\sinc(0)=1$.
+
+\textbf{One heat in an eigenbasis.} Let $K$ be finite-dimensional and $X\in\BH{K}$ injective with
+$0\le X\le\one$. Let $(b_a)$ be an orthonormal basis of eigenvectors, $Xb_a=x_ab_a$ with $x_a$ real, which exists by
+\tref{mathlib-selfadjoint-eigenbasis}. Eigenvalues may repeat. Since $x_a=\ip{b_a}{Xb_a}$, the bounds on $X$ give
+$0\le x_a\le1$, and injectivity excludes $0$. So $0<x_a\le1$.
+
+The spectrum of $X$ is contained in the finite set of the $x_a$, because $X-\lambda\one$ is diagonal in the basis with entries
+$x_a-\lambda$. Every function $f$ on the spectrum is therefore continuous and agrees there with a polynomial $p$ that
+interpolates $f$ at the $x_a$. The continuous functional calculus depends only on the values on the spectrum and is the ordinary
+one for polynomials, so $f(X)b_a=p(X)b_a=f(x_a)b_a$. We use this twice.
+
+First, the band $\band{X}{s}$ of \dref{energy-band} is the value at $X$ of the function that is $1$ on $[s,1]$ and
+$0$ on $[0,s)$. So it fixes $b_a$ if $x_a\ge s$ and sends it to $0$ if $x_a<s$. This holds for every $s\in(0,1]$, also if
+$s$ is an eigenvalue.
+
+Second, \mref{strip-generator-calculus.basic} says $\Ug{X}{t}X=g_t(X)$ with $g_t(x)=x\,\ee^{-\ii t\log x}$ for
+$0<x\le1$. Applied to $b_a$ this reads $x_a\Ug{X}{t}b_a=x_a\ee^{-\ii t\log x_a}b_a$. Since $x_a\ne0$,
+$\Ug{X}{t}b_a=\ee^{-\ii t\log x_a}b_a$.
+
+\textbf{The formula.} Let $B\in\BH{K}$, $\delta>0$ and $\omega_{ac}=\log x_a-\log x_c=E_c-E_a$. Expanding in the basis gives
+$\ip{b_c}{\Ug{X}{t}v}=\ee^{-\ii t\log x_c}\ip{b_c}{v}$ for every $v$. With $\Ug{X}{-t}b_a=\ee^{\ii t\log x_a}b_a$ we get
+\[
+  \ip{b_c}{(\ttr{X}{t}{B}-B)b_a}=(\ee^{\ii t\omega_{ac}}-1)\ip{b_c}{Bb_a}.
+\]
+For any $D\in\BH{K}$ the trace in the eigenbasis is
+$\Tr(X\adj{D}D)=\sum_a\ip{Xb_a}{\adj{D}Db_a}=\sum_ax_a\norm{Db_a}^2=\sum_{a,c}x_a\abs{\ip{b_c}{Db_a}}^2$. With
+$D=\ttr{X}{t}{B}-B$,
+\[
+  \Tr\big(X\adj{D}D\big)=\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\abs{\ee^{\ii t\omega_{ac}}-1}^2,
+\]
+a finite sum of continuous functions of $t$. Now $\abs{\ee^{\ii\theta}-1}^2=2(1-\cos\theta)$, and
+$\int_{-\delta}^\delta\cos(t\omega)\,dt=2\delta\,\sinc(\delta\omega)$, for $\omega=0$ by the value $\sinc(0)=1$.
+Hence $\frac1{2\delta}\int_{-\delta}^{\delta}\abs{\ee^{\ii t\omega}-1}^2dt=2(1-\sinc(\delta\omega))$. Averaging term by
+term gives \textbf{formula} by \dref{thermal-defect}:
+\[
+  \thd{X}{\delta}{B}=2\sum_{a,c}x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta\omega_{ac})\big).
+\]
+
+Three elementary bounds are needed. Since $\abs{\sin y}\le\abs{y}$, $0\le1-\sinc(y)\le2$ for all $y$. So all terms of
+the formula, and the defect itself, are nonnegative. Since $\abs{\sin y}\le1$, $\sinc(y)\le1/\abs{y}$ for $y\ne0$, and so
+$1-\sinc(y)\ge\frac12$ for $\abs{y}\ge2$. Finally $1-\cos s=2\sin^2(s/2)\le s^2/2$. Integrating from $0$ to $y>0$ gives
+$y-\sin y\le y^3/6$, so $1-\sinc(y)\le y^2/6$ for $y>0$, hence for all $y$, since $\sinc$ is even and the case $y=0$ is
+trivial.
+
+\textbf{The low band.} Let $0<r\le1$ and $0<q\le r\ee^{-2/\delta}$, so $q<r$, and let $S=(\one-\band{X}{q})B\band{X}{r}$. By the
+action of the bands on the basis, $\ip{b_c}{Sb_a}$ equals $\ip{b_c}{Bb_a}$ if $x_a\ge r$ and $x_c<q$, and is $0$ otherwise. In
+the first case
+\[
+  \delta\omega_{ac}\ge\delta(\log r-\log q)\ge2,\qquad\text{so}\qquad
+  r\abs{\ip{b_c}{Bb_a}}^2\le2x_a\abs{\ip{b_c}{Bb_a}}^2\big(1-\sinc(\delta\omega_{ac})\big).
+\]
+In the second case the same bound holds with $0$ on the left. Summing over $a$ and $c$ gives
+$r\sum_{a,c}\abs{\ip{b_c}{Sb_a}}^2\le\thd{X}{\delta}{B}$.
+The operator norm is bounded by this sum of squares. Indeed, for $v\in K$ the Cauchy--Schwarz inequality gives
+\[
+  \norm{Sv}^2\le\Big(\sum_a\abs{\ip{b_a}{v}}\norm{Sb_a}\Big)^2\le\norm{v}^2\sum_a\norm{Sb_a}^2
+  =\norm{v}^2\sum_{a,c}\abs{\ip{b_c}{Sb_a}}^2 .
+\]
+This proves \textbf{low\_band}.
+
+\textbf{An upper bound.} Let $0<q\le r\le1$, $\norm{B}\le M$ and $L=\log(1/q)\ge0$. With $S$ as before we claim
+\[
+ \thd{X}{\delta}{B}\le4M^2\,\Tr\big(X(\one-\band{X}{r})\big)
+ +\Big(4\norm{S}^2+\tfrac13\delta^2L^2M^2\Big)\Tr X .
+\]
+Fix $a$ and consider the part of the formula with this $a$, which is $x_a$ times
+$T_a=2\sum_c\abs{\ip{b_c}{Bb_a}}^2(1-\sinc(\delta\omega_{ac}))$. Always
+$T_a\le4\norm{Bb_a}^2\le4M^2$. We use this for $x_a<r$. These $a$ contribute at most
+$4M^2\sum_{a:\,x_a<r}x_a=4M^2\,\Tr(X(\one-\band{X}{r}))$. Now let $x_a\ge r$. The $c$ with $x_c<q$ contribute
+to $T_a$ at most
+$4\sum_c\abs{\ip{b_c}{Sb_a}}^2=4\norm{Sb_a}^2\le4\norm{S}^2$. For the $c$ with $x_c\ge q$, both $\log x_a$ and $\log x_c$ lie in
+$[-L,0]$, so $\abs{\omega_{ac}}\le L$ and $2(1-\sinc(\delta\omega_{ac}))\le\frac13\delta^2L^2$. They contribute at
+most $\frac13\delta^2L^2\norm{Bb_a}^2\le\frac13\delta^2L^2M^2$. Multiply by $x_a$, sum over the $a$ with $x_a\ge r$, and use
+$\sum_{a:\,x_a\ge r}x_a\le\Tr X$.
+
+\textbf{The equivalence.} Let a heat limit along a filter $l$ with finite stages $X_i$ be given, and let $B_i\in\BH{K_i}$ with
+$\norm{B_i}\le M$ for all $i$, where we may take $M\ge0$. Then also $\norm{\adj{B_i}}\le M$.
+
+Let $(B_i)$ be thermally continuous, $r\in(0,1]$ and $\varepsilon>0$. By \dref{thermal-continuity}, applied to
+$r\varepsilon^2$, there is one $\delta>0$ with
+$\thd{X_i}{\delta}{B_i}+\thd{X_i}{\delta}{\adj{B_i}}\le r\varepsilon^2$ eventually. Put $q_0=r\ee^{-2/\delta}\in(0,1]$. For every
+$q\in(0,q_0]$ and $C_i=B_i$ or $\adj{B_i}$, \textbf{low\_band} and the nonnegativity of both defects give
+$r\norm{(\one-\band{X_i}{q})C_i\band{X_i}{r}}^2\le r\varepsilon^2$ for all these $i$. So the norm is at most $\varepsilon$,
+which is \dref{no-energy-escape}.
+
+Conversely let $(B_i)$ not escape to high energy, and let $\varepsilon>0$. By \mref{heat-functions.consequences},
+$\Tr X_i$ converges to a finite limit, so there is $\tau\ge1$ with $\Tr X_i\le\tau$ eventually. The other choices are made in
+this order.
+\begin{itemize}
+\item By \mref{heat-bands.tail} there is $r\in(0,1]$ with
+$4M^2\,\Tr(X_i(\one-\band{X_i}{r}))\le\varepsilon/6$ eventually.
+\item By \dref{no-energy-escape} at this $r$ there is $q$ with $0<q\le r$ such that eventually, for both $C_i=B_i$ and
+$C_i=\adj{B_i}$, $4\tau\norm{(\one-\band{X_i}{q})C_i\band{X_i}{r}}^2\le\varepsilon/6$. If the definition gives $q_0$, take
+$q=\min(q_0,r)$.
+\item With $L=\log(1/q)$ there is $\delta_0>0$ with $\frac13\delta^2L^2M^2\tau\le\varepsilon/6$ for all
+$\delta\in(0,\delta_0)$, for instance $\delta_0=\sqrt{\varepsilon/(2\tau(M^2+1)(L^2+1))}$.
+\end{itemize}
+The three eventual statements hold together eventually, on a set of $i$ that does not depend on $\delta$. For these $i$ and every
+$\delta\in(0,\delta_0)$ the upper bound gives $\thd{X_i}{\delta}{C_i}\le\varepsilon/2$ for both choices of $C_i$. So the sum of
+the two defects is at most $\varepsilon$, which is \dref{thermal-continuity}. This proves \textbf{equivalence}.
+
+Nothing required $l$ to be nontrivial, $K_i\ne0$ or $M>0$. If $K_i=0$ all sums are empty. No weak limit of the probes was used.
