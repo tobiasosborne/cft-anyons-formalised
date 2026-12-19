@@ -9,7 +9,6 @@ public import CftAnyons.Defs.ProperArc
 public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-! # The real Möbius group acting on points and arcs -/
 
@@ -24,22 +23,8 @@ local notation "SL" => Matrix.SpecialLinearGroup (Fin 2) ℝ
 local notation "PSL" => Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ
 local notation "RP" => ℙ ℝ (Fin 2 → ℝ)
 
-private theorem center_fixes_projective {g : SL} (hg : g ∈ Subgroup.center SL) (x : RP) :
-    g • x = x := by
-  obtain ⟨r, hr, hg⟩ := Matrix.SpecialLinearGroup.mem_center_iff.mp hg
-  rw [← Projectivization.mk_rep x, Projectivization.smul_mk, Projectivization.mk_eq_mk_iff']
-  refine ⟨r, ?_⟩
-  rw [Matrix.SpecialLinearGroup.smul_def, ← hg, Matrix.smul_eq_mulVec, Matrix.scalar_apply]
-  ext i
-  exact (Matrix.mulVec_diagonal (fun _ : Fin 2 ↦ r) x.rep i).symm
-
-private noncomputable def projectivePerm : PSL →* Equiv.Perm RP :=
-  QuotientGroup.lift _ (MulAction.toPermHom SL RP) fun _ hg ↦
-    MonoidHom.mem_ker.mpr (Equiv.ext (center_fixes_projective hg))
-
 /-- The projective matrix action in compactified real-line coordinates. `db: net-mobius-action` -/
 @[no_expose] noncomputable instance instMobiusMulAction : MulAction PSL (OnePoint ℝ) :=
-  letI : MulAction PSL RP := MulAction.compHom RP projectivePerm
   (OnePoint.equivProjectivization ℝ).mulAction PSL
 
 /-- A projective group element acts by the projectivization of its matrix representative.
@@ -48,8 +33,16 @@ theorem mobius_mk_smul (g : SL) (p : OnePoint ℝ) :
     (g : PSL) • p =
       (OnePoint.equivProjectivization ℝ).symm (g • OnePoint.equivProjectivization ℝ p) := by
   change (OnePoint.equivProjectivization ℝ).symm
-    (projectivePerm (g : PSL) (OnePoint.equivProjectivization ℝ p)) = _
-  rw [projectivePerm, QuotientGroup.lift_mk]
+    ((g : PSL) • OnePoint.equivProjectivization ℝ p) = _
+  rw [ProjectiveSpecialLinearGroup.smul_proj_mk]
+
+/-- On representatives the projective action agrees with Mathlib's general linear action.
+`db: net-mobius-action` -/
+theorem mobius_mk_smul_eq_toGL (g : SL) (p : OnePoint ℝ) :
+    (g : PSL) • p = g.toGL • p := by
+  rw [mobius_mk_smul]
+  change (OnePoint.equivProjectivization ℝ).symm (g • OnePoint.equivProjectivization ℝ p) =
+    (OnePoint.equivProjectivization ℝ).symm (g.toGL • OnePoint.equivProjectivization ℝ p)
   rfl
 
 /-- The projective matrix action in the finite real chart, including its pole.
@@ -66,19 +59,48 @@ theorem mobius_mk_smul_infty (g : SL) :
       if g 1 0 = 0 then ∞ else ↑(g 0 0 / g 1 0) := by
   simp [mobius_mk_smul, Matrix.SpecialLinearGroup.smul_def, div_eq_inv_mul]
 
-private theorem continuous_projective_smul (g : SL) : Continuous ((g • ·) : RP → RP) := by
-  rw [Projectivization.continuous_iff]
-  exact Projectivization.continuous_mk
-    (f := fun v : {v : Fin 2 → ℝ // v ≠ 0} ↦ g • v.val)
-    (g.toLin'_equiv.val.toContinuousLinearEquiv.continuous.comp continuous_subtype_val)
-    (fun v ↦ (smul_ne_zero_iff_ne g).mpr v.property)
+private theorem continuous_projective_smul :
+    Continuous (fun gp : SL × RP ↦ gp.1 • gp.2) := by
+  rw [← (IsOpenQuotientMap.id.prodMap Projectivization.isOpenQuotientMap_mk').continuous_comp_iff]
+  change Continuous (fun gv : SL × {v : Fin 2 → ℝ // v ≠ 0} ↦
+    Projectivization.mk ℝ (gv.1 • gv.2.val) ((smul_ne_zero_iff_ne _).mpr gv.2.property))
+  apply Projectivization.continuous_mk
+  simp only [Matrix.SpecialLinearGroup.smul_def, Matrix.smul_eq_mulVec, Matrix.mulVec_fin_two]
+  have entry (i j : Fin 2) : Continuous
+      (fun gv : SL × {v : Fin 2 → ℝ // v ≠ 0} ↦ gv.1 i j) :=
+    (continuous_apply j).comp (Matrix.SpecialLinearGroup.continuous_apply _ continuous_fst i)
+  have coord (i : Fin 2) : Continuous
+      (fun gv : SL × {v : Fin 2 → ℝ // v ≠ 0} ↦ gv.2.val i) :=
+    (continuous_apply i).comp (continuous_subtype_val.comp continuous_snd)
+  apply continuous_pi
+  intro i
+  fin_cases i <;> fun_prop
+
+/-- The projective action is jointly continuous in the group element and the point.
+`db: net-mobius-action` -/
+instance instMobiusContinuousSMul : ContinuousSMul PSL (OnePoint ℝ) where
+  continuous_smul := by
+    rw [← (QuotientGroup.isOpenQuotientMap_mk.prodMap
+      IsOpenQuotientMap.id).continuous_comp_iff]
+    change Continuous (fun gp : SL × OnePoint ℝ ↦ (gp.1 : PSL) • gp.2)
+    simpa only [Function.comp_def, mobius_mk_smul] using
+      continuous_projectiveCoordinates_symm.comp (continuous_projective_smul.comp
+        (continuous_fst.prodMk (continuous_projectiveCoordinates.comp continuous_snd)))
 
 /-- Each Möbius transformation is continuous on the compactified line. `db: net-mobius-action` -/
-theorem continuous_mobius_smul (g : PSL) : Continuous ((g • ·) : OnePoint ℝ → OnePoint ℝ) := by
-  induction g using QuotientGroup.induction_on with
-  | _ g =>
-    simpa only [mobius_mk_smul, Function.comp_def] using continuous_projectiveCoordinates_symm.comp
-      ((continuous_projective_smul g).comp continuous_projectiveCoordinates)
+theorem continuous_mobius_smul (g : PSL) : Continuous ((g • ·) : OnePoint ℝ → OnePoint ℝ) :=
+  (continuous_smul (M := PSL)).comp (continuous_const.prodMk continuous_id)
+
+private theorem eq_of_mobius_smul_eq {g h : PSL} (he : ∀ p : OnePoint ℝ, g • p = h • p) :
+    g = h := by
+  apply eq_of_smul_eq_smul (α := RP)
+  intro x
+  have hp := he ((OnePoint.equivProjectivization ℝ).symm x)
+  change (OnePoint.equivProjectivization ℝ).symm
+    (g • OnePoint.equivProjectivization ℝ ((OnePoint.equivProjectivization ℝ).symm x)) =
+    (OnePoint.equivProjectivization ℝ).symm
+      (h • OnePoint.equivProjectivization ℝ ((OnePoint.equivProjectivization ℝ).symm x)) at hp
+  simpa only [Equiv.apply_symm_apply] using (OnePoint.equivProjectivization ℝ).symm.injective hp
 
 private noncomputable def pointHomeomorph (g : PSL) : OnePoint ℝ ≃ₜ OnePoint ℝ where
   toEquiv := MulAction.toPerm g
@@ -131,6 +153,14 @@ private noncomputable def rotationMatrix (θ : ℝ) : SL :=
 /-- Counterclockwise rotation through `θ` radians in the Cayley coordinate.
 `db: net-mobius-rotation` -/
 @[no_expose] noncomputable def mobiusRot (θ : ℝ) : PSL := rotationMatrix θ
+
+/-- The matrix representative of a rotation in the real Cayley coordinate.
+`db: net-mobius-rotation` -/
+theorem mobiusRot_matrix (θ : ℝ) :
+    ∃ g : SL, (g : PSL) = mobiusRot θ ∧
+      (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] :=
+  ⟨rotationMatrix θ, rfl, rfl⟩
 
 /-- The rotation subgroup is continuous in the quotient of the matrix subspace topology.
 `db: net-mobius-rotation` -/
@@ -210,6 +240,30 @@ noncomputable def mobiusTranslate (t : ℝ) : PSL :=
     mobiusTranslate t • (∞ : OnePoint ℝ) = ∞ := by
   simp [mobiusTranslate, mobius_mk_smul_infty]
 
+/-- Translation by zero is the identity. `db: net-mobius-translation` -/
+@[simp] theorem mobiusTranslate_zero : mobiusTranslate 0 = 1 := by
+  apply eq_of_mobius_smul_eq
+  intro p
+  induction p using OnePoint.rec <;> simp
+
+/-- Addition of translation parameters composes translations. `db: net-mobius-translation` -/
+theorem mobiusTranslate_add (s t : ℝ) :
+    mobiusTranslate (s + t) = mobiusTranslate s * mobiusTranslate t := by
+  apply eq_of_mobius_smul_eq
+  intro p
+  induction p using OnePoint.rec with
+  | infty => simp [mul_smul]
+  | coe x =>
+    simp only [mul_smul, mobiusTranslate_smul_coe, OnePoint.coe_eq_coe]
+    abel
+
+/-- The translation subgroup is continuous. `db: net-mobius-translation` -/
+theorem continuous_mobiusTranslate : Continuous mobiusTranslate := by
+  refine continuous_quotient_mk'.comp (Continuous.subtype_mk ?_ _)
+  apply continuous_matrix
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply] <;> fun_prop
+
 /-- Dilation by `exp s` in the real Cayley coordinate. `db: net-mobius-dilation` -/
 noncomputable def mobiusDilate (s : ℝ) : PSL :=
   (Matrix.SpecialLinearGroup.mk !![Real.exp (s / 2), 0; 0, Real.exp (-(s / 2))] (by
@@ -226,5 +280,36 @@ noncomputable def mobiusDilate (s : ℝ) : PSL :=
 @[simp] theorem mobiusDilate_smul_infty (s : ℝ) :
     mobiusDilate s • (∞ : OnePoint ℝ) = ∞ := by
   simp [mobiusDilate, mobius_mk_smul_infty]
+
+/-- Dilation by the exponential of zero is the identity. `db: net-mobius-dilation` -/
+@[simp] theorem mobiusDilate_zero : mobiusDilate 0 = 1 := by
+  apply eq_of_mobius_smul_eq
+  intro p
+  induction p using OnePoint.rec <;> simp
+
+/-- Addition of dilation parameters composes dilations. `db: net-mobius-dilation` -/
+theorem mobiusDilate_add (s t : ℝ) : mobiusDilate (s + t) = mobiusDilate s * mobiusDilate t := by
+  apply eq_of_mobius_smul_eq
+  intro p
+  induction p using OnePoint.rec <;> simp [mul_smul, Real.exp_add, mul_assoc]
+
+/-- The dilation subgroup is continuous. `db: net-mobius-dilation` -/
+theorem continuous_mobiusDilate : Continuous mobiusDilate := by
+  refine continuous_quotient_mk'.comp (Continuous.subtype_mk ?_ _)
+  apply continuous_matrix
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply] <;> fun_prop
+
+/-- Conjugation by a dilation scales the translation parameter. `db: net-mobius-dilation` -/
+theorem mobiusDilate_mul_translate_mul_neg (s t : ℝ) :
+    mobiusDilate s * mobiusTranslate t * mobiusDilate (-s) =
+      mobiusTranslate (Real.exp s * t) := by
+  apply eq_of_mobius_smul_eq
+  intro p
+  induction p using OnePoint.rec with
+  | infty => simp [mul_smul]
+  | coe x =>
+    simp only [mul_smul, mobiusDilate_smul_coe, mobiusTranslate_smul_coe, mul_add]
+    rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
 
 end CftAnyons

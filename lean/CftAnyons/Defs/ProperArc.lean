@@ -55,6 +55,43 @@ def map (e : OnePoint ℝ ≃ₜ OnePoint ℝ) (I : ProperArc) : ProperArc :=
 @[simp] theorem coe_map (e : OnePoint ℝ ≃ₜ OnePoint ℝ) (I : ProperArc) :
     (I.map e : Set (OnePoint ℝ)) = e '' (I : Set (OnePoint ℝ)) := rfl
 
+private theorem coe_Iio_subset_interior_compl {a : ℝ} {s : Set ℝ} (hs : s ⊆ Ici a) :
+    ((↑) : ℝ → OnePoint ℝ) '' Iio a ⊆ interior (((↑) : ℝ → OnePoint ℝ) '' s)ᶜ := by
+  apply interior_maximal _ (OnePoint.isOpenMap_coe _ isOpen_Iio)
+  exact ((Set.disjoint_image_iff OnePoint.coe_injective).mpr
+    (Set.disjoint_left.mpr fun _ hl hr ↦ (not_lt_of_ge (hs hr)) hl)).subset_compl_right
+
+/-- A bounded open real interval, viewed as an arc of the compactified line.
+`db: net-affine-interval` -/
+@[no_expose] def ofIoo (a b : ℝ) (h : a < b) : ProperArc :=
+  ⟨((↑) : ℝ → OnePoint ℝ) '' Ioo a b, OnePoint.isOpenMap_coe _ isOpen_Ioo,
+    (isConnected_Ioo h).image _ OnePoint.continuous_coe.continuousOn,
+    ((nonempty_Iio (a := a)).image _).mono
+      (coe_Iio_subset_interior_compl fun _ hx ↦ hx.1.le)⟩
+
+/-- The underlying set of a bounded real interval arc. `db: net-affine-interval` -/
+@[simp] theorem coe_ofIoo (a b : ℝ) (h : a < b) :
+    (ofIoo a b h : Set (OnePoint ℝ)) = ((↑) : ℝ → OnePoint ℝ) '' Ioo a b := by
+  unfold ofIoo
+  rfl
+
+/-- The positive half-line, identified with the upper semicircle by the Cayley map.
+`db: net-positive-half-line` -/
+@[no_expose] def positiveHalfLine : ProperArc :=
+  ⟨((↑) : ℝ → OnePoint ℝ) '' Ioi 0, OnePoint.isOpenMap_coe _ isOpen_Ioi,
+    isConnected_Ioi.image _ OnePoint.continuous_coe.continuousOn,
+    ((nonempty_Iio (a := (0 : ℝ))).image _).mono
+      (coe_Iio_subset_interior_compl Ioi_subset_Ici_self)⟩
+
+/-- The underlying set of the positive half-line arc. `db: net-positive-half-line` -/
+@[simp] theorem coe_positiveHalfLine :
+    (positiveHalfLine : Set (OnePoint ℝ)) = ((↑) : ℝ → OnePoint ℝ) '' Ioi 0 := by
+  unfold positiveHalfLine
+  rfl
+
+/-- Proper arcs exist, for example the positive half-line. `db: proper-circle-arc` -/
+instance : Nonempty ProperArc := ⟨positiveHalfLine⟩
+
 private theorem eq_boundedInterval_of_infty (I : ProperArc)
     (hinfty : ∞ ∈ interior ((I : Set (OnePoint ℝ))ᶜ)) :
     ∃ a b : ℝ, a < b ∧ (I : Set (OnePoint ℝ)) = ((↑) : ℝ → OnePoint ℝ) '' Ioo a b := by
@@ -81,6 +118,14 @@ private theorem eq_boundedInterval_of_infty (I : ProperArc)
   have he : s = Ioo (sInf s) (sSup s) :=
     hsub.antisymm (hc.Ioo_csInf_csSup_subset hb ha)
   exact ⟨sInf s, sSup s, nonempty_Ioo.mp (he ▸ hc.nonempty), hsimage.symm.trans (congrArg _ he)⟩
+
+/-- An arc with infinity in its complementary interior is a bounded real interval.
+`db: net-affine-interval` -/
+theorem eq_ofIoo_of_infty_mem_interior_compl (I : ProperArc)
+    (hinfty : ∞ ∈ interior ((I : Set (OnePoint ℝ))ᶜ)) :
+    ∃ (a b : ℝ) (h : a < b), I = ofIoo a b h := by
+  obtain ⟨a, b, hab, h⟩ := eq_boundedInterval_of_infty I hinfty
+  exact ⟨a, b, hab, ProperArc.ext (h.trans (coe_ofIoo a b hab).symm)⟩
 
 private theorem closure_affineInterval {a b : ℝ} (hab : a < b) :
     closure (((↑) : ℝ → OnePoint ℝ) '' Ioo a b) = ((↑) : ℝ → OnePoint ℝ) '' Icc a b := by

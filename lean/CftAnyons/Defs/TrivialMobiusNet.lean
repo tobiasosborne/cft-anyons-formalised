@@ -60,4 +60,27 @@ private noncomputable def scalarAlgebra : VonNeumannAlgebra ℂ where
     · exact dense_univ
     · exact fun z ↦ ⟨z • (1 : ℂ →L[ℂ] ℂ), by simp [smul_eq_mul]⟩
 
+/-- The local algebras of the trivial net consist of all operators on `ℂ`.
+`db: trivial-mobius-net` -/
+@[simp] theorem trivialMobiusNet_algebras (I : ProperArc) :
+    (trivialMobiusNet.algebras I : Set (ℂ →L[ℂ] ℂ)) = Set.univ := by
+  unfold trivialMobiusNet scalarAlgebra
+  rfl
+
+/-- The Möbius representation of the trivial net is constant. `db: trivial-mobius-net` -/
+@[simp] theorem trivialMobiusNet_U : trivialMobiusNet.U = 1 := by
+  unfold trivialMobiusNet
+  rfl
+
+/-- The chosen vacuum of the trivial net is `1`. `db: trivial-mobius-net` -/
+@[simp] theorem trivialMobiusNet_vacuum : trivialMobiusNet.vacuum = 1 := by
+  unfold trivialMobiusNet
+  rfl
+
+/-- All invariant vectors of the trivial net lie in its vacuum line.
+`db: net-vacuum-uniqueness` -/
+theorem trivialMobiusNet_hasUniqueVacuum : trivialMobiusNet.HasUniqueVacuum := by
+  intro ξ _
+  exact ⟨ξ, by simp [smul_eq_mul]⟩
+
 end CftAnyons
