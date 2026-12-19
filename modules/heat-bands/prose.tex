@@ -1,0 +1,122 @@
+The three outputs concern the spectral bands of a positive contraction whose heat has finite trace.
+Throughout, $0\le Q\le\one$ on a complex Hilbert space, so $Q$ is self-adjoint and its real spectrum
+lies in $[0,1]$ by \tref{mathlib-cfc-order}. For a real function $f$ continuous on that spectrum we
+write $f(Q)$ for its value in the continuous functional calculus (\tref{mathlib-cfc-calculus}), which
+is additive and multiplicative, sends the identity function to $Q$ and a constant $c$ to $c\one$,
+depends only on $f$ on the spectrum, and satisfies $\norm{f(Q)}\le c$ whenever $\abs{f}\le c$ on the
+spectrum. Two further facts about the calculus are needed and are not consequences of the declared
+truths as stated, so they are proposed as new database entries and every use is marked: first, that
+$\abs{f(\lambda)}\le\norm{f(Q)}$ for $\lambda$ in the spectrum (Mathlib
+\texttt{norm\_apply\_le\_norm\_cfc}); and second, that $\adj{f(Q)}=f(Q)$ for real $f$ and that
+$f(Q)\ge0$ when $f\ge0$ on the spectrum (Mathlib \texttt{cfc\_star} and \texttt{cfc\_nonneg}), from
+which $f\le g$ on the spectrum implies $f(Q)\le g(Q)$ by applying positivity to $g-f$. Nothing else
+from spectral theory is used: no spectral theorem, no spectral measure, no compactness and no
+spectral mapping.
+
+The basic estimate is that the range of a function of $Q$ that lives high in the spectrum is a
+subspace on which $Q$ is bounded below. Precisely, if $\varphi$ is continuous on the spectrum and
+$x\varphi(x)^2\ge r'\varphi(x)^2$ there, then $\RePart\ip{y}{Qy}\ge r'\norm{y}^2$ for all
+$y\in\ran{\varphi(Q)}$: writing $y=\varphi(Q)z$ and using self-adjointness and multiplicativity, the
+two sides are the values at $z$ of the quadratic forms of $(x\varphi^2)(Q)$ and $r'(\varphi^2)(Q)$,
+whose difference is the value of a nonnegative function and hence positive. The module
+\mref{trace-in-bases.few_large} then bounds the dimension of any such subspace by $r'^{-1}\xtnorm{Q}$
+whenever $\xtnorm{Q}<\infty$.
+
+For \textbf{regular}, fix $r>0$ and finitely many distinct spectral points
+$\lambda_1,\dots,\lambda_n\ge r$. Choose $\delta>0$ so small that the intervals
+$[\lambda_k-\delta,\lambda_k+\delta]$ are disjoint and lie in $(r/2,\infty)$, and let $\varphi_k$ be
+the tent function $\max(0,1-\abs{x-\lambda_k}/\delta)$. Then $\varphi_k(Q)\ne0$ because
+$1=\abs{\varphi_k(\lambda_k)}\le\norm{\varphi_k(Q)}$, and $\varphi_k(Q)\varphi_j(Q)=0$ for $k\ne j$
+because the product of the functions is identically zero. The ranges are therefore pairwise
+orthogonal, each satisfies the lower bound with $r'=r/2$ by the basic estimate, and the mixed terms
+$\ip{y_k}{Qy_j}$ vanish for $k\ne j$ because $\varphi_k\cdot x\cdot\varphi_j$ is the zero function;
+so the sum $V$ of the ranges satisfies $\RePart\ip{y}{Qy}\ge(r/2)\norm{y}^2$ throughout. Choosing
+one unit vector in each range gives $n$ orthonormal vectors in $V$, so $n\le\dimn{V}$ once
+\mref{trace-in-bases.few_large} gives $V$ finite-dimensional with $(r/2)\dimn{V}\le\xtnorm{Q}$.
+Every finite set of spectral points above $r$ thus has bounded cardinality, so there are only
+finitely many such points. This also covers $Q=0$ and the zero space, where no such list with
+$n\ge1$ can satisfy the bounds.
+
+The band $\band{Q}{r}$ is the value of the indicator $\chi_r$ of $[r,\infty)$, and $\chi_r$ is
+continuous on the spectrum as soon as $\xtnorm{Q}<\infty$: indeed the spectral points at or above
+$r/2$ form a finite set by the first part, so each is isolated in the spectrum, while below $r$ the
+indicator is locally $0$; hence $\chi_r$ is locally constant on the spectrum. When $r$ is not itself
+a spectral point there is a shorter reason for continuity, but the finite-trace reason works for
+every $r>0$ and is what the later outputs use at the finite stages. Since $\chi_r^2=\chi_r$ the band
+is a self-adjoint idempotent, i.e.\ a projection; it commutes with $Q$; $Q\band{Q}{r}$ and
+$Q(\one-\band{Q}{r})$ are the values of the nonnegative functions $x\chi_r(x)$ and
+$x(1-\chi_r(x))$, hence positive; and the range of the band satisfies the basic estimate with
+$r'=r$, so it is finite-dimensional by \mref{trace-in-bases.few_large}. This proves \textbf{regular},
+the second claim already under the stated regularity of $r$.
+
+Now let a heat limit (\dref{heat-limit}) be given, with stages $X_i$ on finite-dimensional spaces
+$K_i$ and limit $X$, and let $r\in(0,1]$ lie outside the spectrum of $X$. The spectral points of $X$
+at or above $r/2$ are finite in number and none equals $r$, so some whole interval
+$(r-\eta,r+\eta)$ with $0<\eta\le r/2$ contains no spectral point of $X$. Replace the discontinuous
+$\chi_r$ by the ramp $f$ that is $0$ up to $r-\eta/2$, rises linearly to $1$ at $r+\eta/2$ and is $1$
+afterwards. Then $f$ is continuous on $[0,1]$, $f(0)=0$, and $f=\chi_r$ on the spectrum of $X$, so
+$f(X)=\band{X}{r}$. To see that the same holds at large stages, take also the bump $u$ that is $1$
+on $[r-\eta/2,r+\eta/2]$, supported inside $(r-\eta,r+\eta)$ and $0$ at $0$; then $u(X)=0$, so
+\mref{heat-functions.functions} and the identity $\norm{j_iS\adj{j_i}}=\norm{S}$ for isometries give
+$\norm{u(X_i)}\to0$ along $l$ in the sense that eventually $\norm{u(X_i)}<1/2$. A spectral point of
+$X_i$ in $[r-\eta/2,r+\eta/2]$ would force $\norm{u(X_i)}\ge1$, so eventually there is none, and for
+such $i$ again $f=\chi_r$ on the spectrum of $X_i$, i.e.\ $f(X_i)=\band{X_i}{r}$ (the band at a stage
+is defined since $K_i$ is finite-dimensional, \dref{energy-band}, and $\xtnorm{X_i}<\infty$ by
+\mref{trace-in-bases.finite}). Applying \mref{heat-functions.functions} once more, now to $f$, gives
+$j_i\band{X_i}{r}\adj{j_i}\to J\band{X}{r}\adj{J}$ in operator norm. This uses that the real
+calculus for $f$ and $u$ agrees with the complex calculus in that output, which is the existing truth
+mathlib-selfadjoint-spectrum, not declared here and listed in the report.
+
+For the ranks, transport the two projections to $G$: if $V$ is an isometry and $S$ a projection then
+$VS\adj{V}$ is a projection with range $V(\ran{S})$, and $V$ restricts to a bijection of $\ran{S}$
+onto it, so their dimensions agree; these are still the ranks on $\Hlim$ and $K_i$. Two projections
+$p,q$ on one Hilbert space with $\norm{p-q}<1$ have ranges of equal finite dimension, because
+$x\mapsto qx$ maps $\ran{p}$ into $\ran{q}$ injectively: for $x\in\ran{p}$ with $qx=0$ one has
+$\norm{x}=\norm{px-qx}\le\norm{p-q}\norm{x}$, forcing $x=0$. Hence each dimension is at most the
+other. Norm convergence of the bands makes $\norm{p_i-p}<1/2$ eventually, proving \textbf{bands},
+including the empty band where the common rank is $0$.
+
+For \textbf{tail} the work divides into three pieces. First, the tail of the limit itself is small
+below a small regular threshold. For regular $t$ put $Y_t=X(\one-\band{X}{t})$, the value of
+$h_t(x)=x$ for $x<t$ and $0$ for $x\ge t$; it is positive, below $X$ and below $t\one$ because the
+function satisfies $0\le h_t(x)\le x$ and $h_t(x)\le t$ on the spectrum. In an orthonormal basis
+$(b_n)$ of $\Hlim$, \mref{trace-in-bases.basis} writes $\xtnorm{X}=\sum_n\ip{b_n}{Xb_n}<\infty$ and
+$\xtnorm{Y_t}=\sum_n\ip{b_n}{Y_tb_n}$ in $[0,\infty]$, with each tail term at most the corresponding
+term for $X$ and at most $t$. Given $\varepsilon>0$, split the index set into a finite head outside
+which the $X$-terms sum to less than $\varepsilon/2$, and then take $t$ so small that the head
+contributes less than $\varepsilon/2$; such a $t$ can be chosen regular because the spectral points
+in any $[\rho/2,\infty)$ are finite while $(\rho/2,\rho]$ is infinite. Injectivity of $X$ is not
+needed for this: the low part is still multiplied by $X$ itself.
+
+Second, at one fixed regular threshold $s$ the stage tails converge to the limit tail. Write the
+stage tail trace as $\Tr X_i-\Tr(X_i\band{X_i}{s})$, using additivity of the finite trace
+(\tref{mathlib-trace-orthonormal-basis}) and that all three operators are positive, so their traces
+are real (\mref{trace-in-bases.finite}). The first term converges to $\xtnorm{X}$ by
+\mref{heat-functions.consequences}. For the second, $A_i=j_i(X_i\band{X_i}{s})\adj{j_i}$ converges in
+norm to $A=J(X\band{X}{s})\adj{J}$ by \mref{heat-functions.functions} applied to $x\mapsto xf(x)$
+for the ramp at $s$, which agrees with $x\chi_s(x)$ on the spectrum of $X$ and eventually on those
+of the $X_i$. Norm convergence alone does not move traces, but here the ranges are eventually
+confined to a $2d$-dimensional bound, where $d=\dimn{\ran{\band{X}{s}}}$: the ranges of $X\band{X}{s}$
+and $X_i\band{X_i}{s}$ lie in the ranges of the bands because the functions commute and
+$\chi_s^2=\chi_s$, and \textbf{bands} makes the stage rank eventually $d$. The trace of an operator
+$T$ on $G$ in an orthonormal basis exists for $\xtnorm{T}<\infty$, is bounded by $\xtnorm{T}$, does
+not change under transport by an isometry (the output trace of trace-in-bases), and
+$\xtnorm{T}\le\dimn{\ran{T}}\norm{T}$ for finite rank $T$ (the output finite\_rank of
+extended-trace-norm); these two outputs are not declared and are listed in the report. Hence the
+traces of $A_i$ converge to that of $A$, and they are identified as $\Tr(X_i\band{X_i}{s})$ and
+$\xtnorm{X\band{X}{s}}$, the latter because $X\band{X}{s}\ge0$ and its basis sum in $[0,\infty]$ is
+its extended trace norm by \mref{trace-in-bases.basis}. Splitting
+$\xtnorm{X}=\xtnorm{X\band{X}{s}}+\xtnorm{X(\one-\band{X}{s})}$ in the same basis gives convergence
+of the stage tail at $s$ to the limit tail at $s$.
+
+Third, the stage tail decreases as the threshold decreases: for $0<r\le s\le1$ the identity
+$\chi_r\chi_s=\chi_s$ gives $\band{X_i}{r}\band{X_i}{s}=\band{X_i}{s}$, so the difference of the two
+bands is a projection commuting with $X_i$, the difference of the two tails is $X_i$ times that
+projection, which is positive since for a projection $Q$ commuting with $X_i$ one has
+$X_iQ=QX_iQ$, and its trace is therefore nonnegative. Now assemble: given $\varepsilon>0$, choose a
+regular $s$ with limit tail below $\varepsilon/2$ by the first piece and put $r_0=s$, which depends
+only on $\varepsilon$. For any $r\le r_0$, regular or not, the second piece makes the stage tail at
+$s$ eventually below $\varepsilon$, and monotonicity bounds the stage tail at $r$ by the one at $s$
+for the same stages. The quantifiers are exactly those of \textbf{tail}; no non-triviality of the
+filter $l$ is ever used, so $l=\bot$ is included, and the degenerate cases of a zero space, an empty
+band and a band equal to $\one$ are covered by the range formulation throughout.

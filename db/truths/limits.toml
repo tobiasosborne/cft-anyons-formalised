@@ -133,3 +133,23 @@ quote = "variable {𝕜 E ι : Type*} [RCLike 𝕜] [Fintype ι] variable [Norme
 status = "blessed"
 checked_by = "Claude Fable 5.2 (advisor), 2026-12-19, read in ~/.cache/aipm-lean/packages-v4.36.0/mathlib at the pinned version"
 lean = "LinearMap.trace_eq_sum_inner"
+
+[[truth]]
+id = "mathlib-cfc-norm-attained"
+statement = '''Let $H$ be a complex Hilbert space. Either let $F=\RR$ and $a\in\BH{H}$ be self-adjoint, or let $F=\CC$ and $a\in\BH{H}$ be normal, and let $\sigma(a)\subset F$ be its spectrum. If $f\colon F\to F$ is continuous on $\sigma(a)$ and $x\in\sigma(a)$, then $\abs{f(x)}\le\norm{f(a)}$. In particular $f(a)\ne0$ as soon as $f$ does not vanish at some point of the spectrum.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean:58-60 and 95-100, norm_apply_le_norm_cfc"
+quote = "variable {𝕜 A : Type*} {p : outParam (A → Prop)} variable [RCLike 𝕜] [NormedRing A] [StarRing A] [NormedAlgebra 𝕜 A] variable [IsometricContinuousFunctionalCalculus 𝕜 A p] lemma norm_apply_le_norm_cfc (f : 𝕜 → 𝕜) (a : A) ⦃x : 𝕜⦄ (hx : x ∈ σ 𝕜 a) (hf : ContinuousOn f (σ 𝕜 a) := by cfc_cont_tac) (ha : p a := by cfc_tac) : ‖f x‖ ≤ ‖cfc f a‖"
+status = "blessed"
+checked_by = "Claude Fable 5.2 (advisor), 2026-12-19, read in ~/.cache/aipm-lean/packages-v4.36.0/mathlib at the pinned version; the same class carries norm_cfc_le of mathlib-cfc-calculus"
+lean = "norm_apply_le_norm_cfc"
+
+[[truth]]
+id = "mathlib-cfc-star-nonneg"
+statement = '''Let $a$ be a bounded self-adjoint operator on a complex Hilbert space, with real spectrum $\sigma(a)$, and let $f\colon\RR\to\RR$. Then the value $f(a)$ of the real continuous functional calculus is self-adjoint. If $f(x)\ge0$ for all $x\in\sigma(a)$, then $f(a)\ge0$. Both hold also when $f$ is not continuous on $\sigma(a)$, where Mathlib sets $f(a)=0$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean:542-547, cfc_star, and 905-908 with 958-962, cfc_nonneg"
+quote = "lemma cfc_star (f : R → R) (a : A) : cfc (fun x ↦ star (f x)) a = star (cfc f a); variable {R A : Type*} {p : A → Prop} [CommSemiring R] [PartialOrder R] [StarRing R] [MetricSpace R] variable [IsTopologicalSemiring R] [ContinuousStar R] [ContinuousSqrt R] [StarOrderedRing R] variable [TopologicalSpace A] [Ring A] [StarRing A] [PartialOrder A] [StarOrderedRing A] variable [Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p] lemma cfc_nonneg {f : R → R} {a : A} (h : ∀ x ∈ spectrum R a, 0 ≤ f x) : 0 ≤ cfc f a"
+status = "blessed"
+checked_by = "Claude Fable 5.2 (advisor), 2026-12-19, read in ~/.cache/aipm-lean/packages-v4.36.0/mathlib at the pinned version; for R = ℝ the star is the identity, so cfc_star says that f(a) is self-adjoint"
+lean = "cfc_star, cfc_nonneg"
