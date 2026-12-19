@@ -178,7 +178,7 @@ private theorem finrank_range_le_of_isStarProjection_of_norm_sub_lt_one {p q : H
 /-- Two star projections at distance less than `1` have ranges of the same
 finite dimension. -/
 theorem finrank_range_eq_of_isStarProjection_of_norm_sub_lt_one {p q : H →L[ℂ] H}
-    (hp : IsStarProjection p) (_hq : IsStarProjection q)
+    (hp : IsStarProjection p) (hq : IsStarProjection q)
     [FiniteDimensional ℂ (LinearMap.range p.toLinearMap)]
     [FiniteDimensional ℂ (LinearMap.range q.toLinearMap)] (h : ‖p - q‖ < 1) :
     Module.finrank ℂ (LinearMap.range p.toLinearMap) =
