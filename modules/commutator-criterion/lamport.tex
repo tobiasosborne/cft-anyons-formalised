@@ -1,0 +1,153 @@
+\modulehead{commutator-criterion}{A symmetric operator with a first-order commutator bound is essentially self-adjoint}
+\begin{statement}
+\textbf{essentially\_selfadjoint.}
+Let $Q\ge0$ be a bounded injective operator on a complex Hilbert space
+$H$, and $P=Q^{-1}$ with domain $\ran{Q}$. Let $E\subset\ran{Q}$
+be a linear subspace with $PE\subset E$ and
+$(\one+\delta P)^{-1}E\subset E$ for all real $\delta>0$, and assume
+$E$ is dense in $\ran{Q}$ for the norm $\norm{Px}$.
+Let $B$ be a linear operator on domain $E$, symmetric there
+(\dref{self-adjoint-operator}), with $BE\subset\ran{Q}$.
+Assume that a single $C\in\RR$ satisfies
+$\norm{Bx}+\norm{PBx-BPx}\le C\norm{Px}$ for all $x\in E$.
+Then $\clo{B}$ is self-adjoint, $\ran{Q}\subset\Dom\clo{B}$, and
+$\norm{\clo{B}x}\le C\norm{Px}$ for every $x\in\ran{Q}$.
+\end{statement}
+
+\begin{proof}
+Let $D=\ran{Q}$.
+
+\step{1}{1} The operator $P$ is symmetric on $D$. For every $u\in D$
+there is a sequence $(u_m)$ in $E$ with $Pu_m\to Pu$ and $u_m\to u$
+in Hilbert norm. Both $E$ and $D$ are dense in $H$.
+\pf By \dref{loewner-order} and \dref{self-adjoint}, $Q$ is self-adjoint.
+For $u=Qa$ and $v=Qb$, injectivity gives $Pu=a$, $Pv=b$, so
+$\ip{Pu}{v}=\ip{a}{Qb}=\ip{Qa}{b}=\ip{u}{Pv}$, the symmetry
+identity of \dref{self-adjoint-operator}.
+Since $P$ maps $D$ onto $H$ with $\norm{Pu}$ equal to the stated norm
+of $u$ in $D$, the density hypothesis gives density of $P(E)$.
+This also gives density of $E$ and $D$ by $P(E)\subset E\subset D$.
+For $m\ge1$ choose $u_m\in E$ with $\norm{Pu_m-Pu}<1/m$.
+Since $u_m=QPu_m$ and $u=QPu$, boundedness of $Q$
+then gives $\norm{u_m-u}\le\norm{Q}\norm{Pu_m-Pu}$ and thus norm convergence.
+
+\step{1}{2} The closure $G$ of the graph of $B$ in the product
+Hilbert norm is the graph of a closed symmetric operator $\clo{B}$
+extending $B$.
+\pf By \dref{operator-closure} it suffices to show that graph limits
+have unique second coordinates. If $(0,w)\in G$, choose $x_m\in E$
+with $x_m\to0$ and $Bx_m\to w$ in norm. For all $t\in E$, symmetry gives
+$\ip{w}{t}=\lim_m\ip{Bx_m}{t}=\lim_m\ip{x_m}{Bt}=0$. By
+$\langle1\rangle1$, $w=0$. The closure of a linear subspace is
+linear, so a difference at equal first coordinates proves uniqueness
+of the second coordinate. Thus $G$ is a graph, with $B$ included by
+construction. For any two pairs in $G$, take norm-convergent
+approximations by pairs in the graph of $B$. Passing to the limit in
+their symmetry identity gives symmetry on $\Dom\clo{B}$.
+
+Let $K\colon E\to H$ be given by $Kx=PBx-BPx$. These terms use
+$BE\subset D$ and $PE\subset E$, respectively.
+
+\step{1}{3} For every $t,x\in E$, $\ip{t}{Kx}=-\ip{Kt}{x}$.
+\pf By symmetry of $P$ on $D$ from $\langle1\rangle1$ and symmetry of
+$B$ on $E$,
+\[
+  \ip{t}{Kx}=\ip{Pt}{Bx}-\ip{t}{BPx}
+            =\ip{BPt}{x}-\ip{PBt}{x}=-\ip{Kt}{x}.
+\]
+Here $Pt,Px\in E$ and $Bt,Bx\in D$ by hypothesis.
+
+\step{1}{4} There are linear extensions $B_1,K_1$ of $B,K$ on $D$.
+For $u\in D$ one has $u\in\Dom\clo{B}$, $\clo{B}u=B_1u$ and
+$\norm{B_1u}+\norm{K_1u}\le C\norm{Pu}$. For $t,u\in D$,
+$\ip{t}{K_1u}=-\ip{K_1t}{u}$.
+\pf Use the approximants $u_m$ of $\langle1\rangle1$. The sum bound
+applied to $u_m-u_n\in E$ makes both $Bu_m$ and $Ku_m$ Cauchy in norm.
+Define the values by their limits in $H$. The same estimate on the
+difference between two choices of approximants proves independence.
+Linear combinations of approximants give linearity and a constant
+approximant works on $E$. Membership of $(u,B_1u)$ in $G$ follows
+from $\langle1\rangle2$ and norm convergence of both coordinates.
+The bound follows by taking limits, preserving the original $C$.
+The skew identity follows from $\langle1\rangle3$ by using
+approximants for both arguments and continuity of the inner product.
+
+\step{1}{5} For every $\delta>0$, the bounded inverse
+$S_\delta=(Q+\delta\one)^{-1}$ exists. Let $R_\delta=S_\delta Q$.
+Then $R_\delta$ is self-adjoint, $\norm{R_\delta}\le1$,
+$\norm{\one-R_\delta}\le1$, and $R_\delta H\subset D$. For $w\in H$
+and $u\in D$,
+\[
+  (\one+\delta P)R_\delta w=w,\qquad
+  \delta PR_\delta w=(\one-R_\delta)w,\qquad
+  R_\delta(\one+\delta P)u=u.
+\]
+\pf The real spectrum of $Q$ is in $[0,\infty)$ by $0\le Q$ and
+\tref{mathlib-cfc-order}. By \tref{mathlib-cfc-calculus} the value
+of $t\mapsto(t+\delta)^{-1}$ gives a two-sided inverse by multiplication
+with $t+\delta$. This identifies it with the ring inverse in the
+invariance hypothesis. It commutes with $Q$ by the same calculus.
+The inverse of $Q+\delta\one$ is self-adjoint by taking adjoints of
+the inverse equations, and its product with $Q$ is self-adjoint
+by commutation. The norm bounds follow from the symbols
+$t/(t+\delta)$ and $\delta/(t+\delta)$, which lie in $[0,1]$
+on the spectrum. Since $R_\delta w=QS_\delta w$, $PR_\delta w=S_\delta w$.
+The first two identities now follow from
+$(Q+\delta\one)S_\delta=\one$. For the last identity, write $u=Qv$
+and use $S_\delta Q(Q+\delta\one)v=Qv$.
+The two inverse identities give $R_\delta=(\one+\delta P)^{-1}$.
+
+\step{1}{6} $R_\delta\to\one$ strongly as $\delta\downarrow0$.
+\pf By the identities of $\langle1\rangle5$ and commutation with $Q$,
+$(\one-R_\delta)Qv=\delta R_\delta v$. Thus for $w,v\in H$,
+$\norm{(\one-R_\delta)w}\le\norm{w-Qv}+\delta\norm{v}$.
+For each $w$ choose $Qv$ arbitrarily close to $w$ by density of $D$
+from $\langle1\rangle1$, then let $\delta\downarrow0$.
+
+\step{1}{7} For $\delta>0$ and $x\in E$,
+$BR_\delta x-R_\delta Bx=\delta R_\delta K R_\delta x$.
+\pf The invariance hypothesis gives $R_\delta x\in E$, so
+$BR_\delta x\in D$ and $PR_\delta x\in E$. Hence the defining
+identity for $K$ at $R_\delta x$ gives
+\[
+  (\one+\delta P)BR_\delta x-B(\one+\delta P)R_\delta x
+     =\delta K R_\delta x.
+\]
+By $\langle1\rangle5$ the argument of the second $B$ is $x$. Applying
+$R_\delta$ to this equation gives the claim, using its left inverse
+identity on $D$ at $BR_\delta x$.
+
+\step{1}{8} For every $y\in\Dom\adj{B}$, with $w=\adj{B}y$, and
+every $\delta>0$,
+$B_1R_\delta y=R_\delta w+\delta R_\delta K_1R_\delta y$.
+\pf In the adjoint graph condition from \dref{self-adjoint-operator},
+$\ip{y}{Bx}=\ip{w}{x}$ for
+$x\in E$, the second coordinate is unique by $\langle1\rangle1$.
+Pair $\langle1\rangle7$ with $y$ in the first slot. Its first term
+becomes $\ip{R_\delta w}{x}$ by $R_\delta x\in E$ and
+self-adjointness from $\langle1\rangle5$. Its second term before
+subtraction becomes $\ip{B_1R_\delta y}{x}$ by self-adjointness
+of $R_\delta$, $R_\delta y\in D$, and symmetry from
+$\langle1\rangle2$ and $\langle1\rangle4$. The right side becomes
+$-\delta\ip{R_\delta K_1R_\delta y}{x}$ by $\langle1\rangle4$
+on $R_\delta y,R_\delta x\in D$ and self-adjointness of $R_\delta$.
+Equality for all $x\in E$ gives the claim by density.
+
+\step{1}{9} $\adj{B}=\clo{B}$.
+\pf In $\langle1\rangle8$ the error has norm bounded by
+$\abs{C}\delta\norm{PR_\delta y}=\abs{C}\norm{(\one-R_\delta)y}$
+by $\langle1\rangle4$ and $\langle1\rangle5$. This tends to zero by
+$\langle1\rangle6$. Thus $(R_\delta y,B_1R_\delta y)$, a pair
+in $G$ by $\langle1\rangle4$, tends to $(y,w)$ in product norm.
+Closedness of $G$ gives $(y,w)\in G$. Conversely, if $(y,w)\in G$,
+symmetry from $\langle1\rangle2$ gives $\ip{y}{Bx}=\ip{w}{x}$
+for every $x\in E$, so $(y,w)$ belongs to the adjoint graph.
+
+\qedstep{1}
+\pf The adjoint graph condition on $G$ is equivalent to the
+condition on the graph of $B$, since the condition is continuous
+in each graph pair and $G$ is its norm closure by $\langle1\rangle2$.
+Hence $\adj{\clo{B}}=\adj{B}=\clo{B}$ by $\langle1\rangle9$, which gives
+self-adjointness by \dref{self-adjoint-operator}.
+The domain inclusion and the bound are in $\langle1\rangle4$.
+\end{proof}

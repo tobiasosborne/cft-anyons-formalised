@@ -1,0 +1,215 @@
+\modulehead{strip-words}{E1 item 4. Words of strip generators converge on lifts with bounded energy}
+\begin{statement}
+Let a strip system of order $R$ be given. Write $A_{i,p}=\Gen{X_{i,p}}$,
+let $P_i=\one+A_{i,0}$ on $\Pdom{X_{i,0}}{1}$, and for $s\in\NN$
+write $D_i^s=\Pdom{X_{i,0}}{s}$ for the domain of $P_i^s$
+(\dref{power-domain}, \dref{generator-power}). Let
+$C_{s,p}=\sum_{r=0}^{s}\binom{s}{r}c_{r,p}$.
+
+\textbf{lattice.}
+For each stage $i$, label $p$, and $s\in\NN$ with $s\le R$, every
+$z\in D_i^{s+1}$ satisfies
+\[
+  z\in\Dom A_{i,p},\qquad A_{i,p}z\in D_i^s,\qquad
+  \norm{P_i^s A_{i,p}z}\le C_{s,p}\norm{P_i^{s+1}z}.
+\]
+
+\textbf{words.}
+Assume the filter $l$ is nontrivial. Let $k\in\NN$ with $k\le R$,
+let $p_j$ be labels indexed by $0\le j<k$, and let $x_i\in D_i^{k+1}$
+for every $i$. Suppose $\Emb{i}x_i\to x$ in norm along $l$ and
+there exists a real bound for $\norm{P_i^{k+1}x_i}$ eventually
+along $l$. Let $A_p=\Gen{X_p}$. There exist
+$y_0,\ldots,y_k\in\Hlim$ with $y_k=x$ and for every $0\le j<k$,
+\[
+   y_{j+1}\in\Dom A_{p_j},\qquad y_j=A_{p_j}y_{j+1}.
+\]
+The lattice word is defined at every $x_i$ and
+$\Emb{i}(A_{i,p_0}\cdots A_{i,p_{k-1}}x_i)\to y_0$ in norm along
+$l$. At $k=0$ the lattice word is the identity.
+\end{statement}
+
+\begin{proof}
+Let $L_{i,p}=\lres{X_{i,p}}$ and $E_i=\Esm{X_{i,0}}$
+as in \dref{smooth-domain}.
+
+\step{1}{1} For each stage $i$, label $p$ and $s\in\NN$, $A_{i,p}$
+and $P_i^s$ have closed graphs. Also $P_i^0=\one$ on $D_i^0=\Hst{i}$,
+and on $E_i$ products of the powers of $P_i$ add exponents.
+For $a\le b$ one has $D_i^b\subset D_i^a$ and
+$\norm{P_i^a z}\le\norm{P_i^b z}$ for all $z\in D_i^b$.
+\pf The stage strips are injective positive contractions by
+\dref{strip-system}, so their log-resolvents are bounded and
+injective. By \dref{strip-generator}, $(z,w)$ is in the graph
+of $A_{i,p}$ exactly when $z=L_{i,p}(z+w)$. By \dref{generator-power},
+$(z,w)$ is in the graph of $P_i^s$ exactly when $z=L_{i,0}^s w$.
+Both equations describe closed subsets in product norm by
+continuity. At $s=0$ the second equation says $z=w$.
+For $z=L_{i,0}^{a+b}v\in E_i$, factorisation gives
+$P_i^b z=L_{i,0}^a v\in D_i^a$ and $P_i^aP_i^b z=v=P_i^{a+b}z$.
+For $a\le b$ the factorisation
+$L_{i,0}^b=L_{i,0}^a L_{i,0}^{b-a}$ gives the domain inclusion.
+Apply the adjacent norm comparison in
+\mref{strip-generator-calculus.powers} at each exponent from $a$
+through $b-1$ using those inclusions. At $a=b$ equality gives the claim.
+
+\step{1}{2} For every $i,p$ and $s\in\NN$, the following identity is
+an equality of endomorphisms of $E_i$, where $K_0=A_{i,p}|_{E_i}$ and
+$K_{r+1}=P_iK_r-K_rP_i$ on $E_i$,
+\[
+   P_i^s A_{i,p}=\sum_{r=0}^{s}\binom{s}{r}K_r P_i^{s-r}.
+\]
+\pf The smooth-domain actions in \dref{strip-system} agree with
+$A_{i,p}$ and $P_i$ there. In particular both preserve $E_i$.
+The power law from $\langle1\rangle1$ identifies the powers
+of this endomorphism with the indicated restrictions of $P_i^s$.
+At $s=0$ both sides are $K_0$. Multiplying the formula for $s$ on
+the left by $P_i$ and using $P_iK_r=K_rP_i+K_{r+1}$ gives the sum of
+$\sum_{r=0}^s\binom sr K_rP_i^{s+1-r}$ and
+$\sum_{r=0}^s\binom sr K_{r+1}P_i^{s-r}$.
+For $1\le r\le s$ reindexing the second sum gives coefficient
+$\binom sr+\binom{s}{r-1}=\binom{s+1}{r}$. At $0$ and $s+1$ the
+respective coefficients are both $1$. This proves the successor
+formula, including when $s=0$ and there are no middle coefficients.
+
+\step{1}{3} For $i,p$, $0\le s\le R$ and $z\in E_i$,
+$\norm{P_i^s A_{i,p}z}\le C_{s,p}\norm{P_i^{s+1}z}$.
+\pf In $\langle1\rangle2$ the vector $P_i^{s-r}z$ is in $E_i$.
+For each $r\le s\le R$, the strip-system bound
+(\dref{strip-system}) gives
+$\norm{K_rP_i^{s-r}z}\le c_{r,p}\norm{P_i^{s-r+1}z}$.
+By $\langle1\rangle1$ and $c_{r,p}\ge0$, the right side is at most
+$c_{r,p}\norm{P_i^{s+1}z}$. Sum with the binomial coefficients by
+the triangle inequality. At $s=0$ this gives
+$\norm{A_{i,p}z}\le c_{0,p}\norm{P_i z}$.
+
+\step{1}{4} For every $i,p$, $s\le R$ and $z\in D_i^{s+1}$,
+the conclusions of \textbf{lattice} hold.
+\pf For $m\ge1$ let $z_m=X_{i,0}^{1/m}z$.
+The heat range and graph-norm convergence clauses of
+\mref{strip-generator-calculus.powers} give $z_m\in E_i$ and
+$P_i^{s+1}z_m\to P_i^{s+1}z$ in norm. The comparison with power zero
+from $\langle1\rangle1$ applied to $z_m-z$ gives norm convergence
+$z_m\to z$. On $z_m-z_n\in E_i$, the estimate
+$\langle1\rangle3$ at $s$ makes $(P_i^sA_{i,p}z_m)_m$ Cauchy in norm.
+The same estimate at $0$ and the comparison of powers $1$ and
+$s+1$ make $(A_{i,p}z_m)_m$ Cauchy in norm. Both limits exist by
+completeness. The graph of $A_{i,p}$, closed by $\langle1\rangle1$,
+shows that $z$ is in its domain and that the second sequence tends
+to $A_{i,p}z$ in norm. The closed graph of $P_i^s$ then puts
+$A_{i,p}z$ in $D_i^s$ and identifies the norm limit of the first
+sequence as $P_i^s A_{i,p}z$. Take limits in $\langle1\rangle3$.
+For $s=0$ this target domain is $\Hst{i}$ by $\langle1\rangle1$.
+
+\step{1}{5} For any $k\le R$, labels $(p_j)_{0\le j<k}$, and
+$x_i\in D_i^{k+1}$, there is a unique stage sequence
+$(z_{i,j})_{0\le j\le k}$ satisfying $z_{i,k}=x_i$ and
+$z_{i,j+1}\in\Dom A_{i,p_j}$, $z_{i,j}=A_{i,p_j}z_{i,j+1}$ for
+$j<k$. For every $0\le j\le k$, $z_{i,j}\in D_i^{j+1}$ and
+\[
+  \norm{P_i^{j+1}z_{i,j}}
+     \le \left(\prod_{m=j}^{k-1} C_{m+1,p_m}\right)
+                 \norm{P_i^{k+1}x_i}.
+\]
+\pf At $j=k$ the input hypothesis gives the domain and the empty
+product gives the bound with equality. For $j<k$, the result for
+$j+1$ gives $z_{i,j+1}\in D_i^{j+2}$. Apply $\langle1\rangle4$ at
+$s=j+1\le k\le R$ to define $z_{i,j}$, put it in $D_i^{j+1}$, and
+bound its $(j+1)$st power norm by $C_{j+1,p_j}$ times the preceding
+bound. All constants are nonnegative by \dref{strip-system}.
+At each index the operator value is unique, so backward induction
+gives uniqueness as well.
+
+\step{1}{6} Let $l$ be nontrivial and fix any label $p$.
+Suppose stage vectors $u_i\in\Dom A_{i,p}$ satisfy
+$A_{i,p}u_i\in\Dom A_{i,p}$ and $\Emb{i}u_i\to u$ in norm along $l$.
+If $\norm{A_{i,p}u_i}\le M_1$ and $\norm{A_{i,p}^2u_i}\le M_2$
+eventually along $l$ for some $M_1,M_2\ge0$, then
+$u\in\Dom A_p$ and $\Emb{i}A_{i,p}u_i\to A_pu$ in norm along $l$.
+\pf By \mref{strip-limits.kernels}, $X_p$ is an injective positive
+contraction so that the limit generator calculus applies. Split
+the argument into the next three steps.
+
+\step{2}{1} For every fixed $h>0$, letting
+$F_{i,h}=(\one-X_{i,p}^h)/h$ and $F_h=(\one-X_p^h)/h$, one has
+$\Emb{i}F_{i,h}u_i\to F_hu$ in norm along $l$.
+\pf Let $f_h(t)=(1-t^h)/h$, continuous on $[0,1]$ with value $1/h$
+at zero. By \dref{strip-generator}, $X^h$ is the calculus value of
+$t\mapsto t^h$ for each of the strips at label $p$. Composition with
+the polynomial $v\mapsto(1-v)/h$ by \tref{mathlib-cfc-calculus} gives
+$f_h(X)=(\one-X^h)/h$ on each such strip. Apply
+\mref{strip-transfer.functions} in its real-symbol specialisation to
+the singleton $\{f_h\}$. The embedding,
+stage order bounds and strong limit of the strips at label $p$
+come from \dref{strip-system}. The vector convergence is the
+hypothesis of $\langle1\rangle6$.
+
+\step{2}{2} The vector $u$ lies in $\Dom A_p$.
+\pf For every $h>0$, the first bound of
+\mref{strip-generator-calculus.difference} on $u_i\in\Dom A_{i,p}$
+gives $\norm{F_{i,h}u_i}\le\norm{A_{i,p}u_i}$, hence the left side
+is eventually at most $M_1$. By isometry and $\langle2\rangle1$,
+its norm limit along $l$ is $\norm{F_hu}$. Since $l$ is
+nontrivial, that limit is at most $M_1$. This supplies
+$\norm{u-X_p^hu}\le hM_1$ for every $h>0$, so apply
+\mref{strip-generator-calculus.domain_of_bounded}.
+
+\step{2}{3} $\Emb{i}A_{i,p}u_i\to A_pu$ in norm along $l$.
+\pf Given $\varepsilon>0$, use the norm convergence
+$F_hu\to A_pu$ as $h\downarrow0$ from
+\mref{strip-generator-calculus.difference} and $\langle2\rangle2$
+to choose $h>0$ with $\norm{F_hu-A_pu}<\varepsilon/3$ and
+$hM_2/2<\varepsilon/3$. With this $h$ fixed, its second estimate
+applies because $u_i,A_{i,p}u_i\in\Dom A_{i,p}$. Thus
+$\norm{A_{i,p}u_i-F_{i,h}u_i}\le hM_2/2$ eventually. The difference
+$\norm{\Emb{i}F_{i,h}u_i-F_hu}$ is eventually less than
+$\varepsilon/3$ by $\langle2\rangle1$. Combine these estimates by
+the triangle inequality and isometry.
+
+\qedstep{2} \pf Steps $\langle2\rangle2$ and $\langle2\rangle3$
+give membership and convergence.
+
+\step{1}{7} For each $0\le k\le R$ under the hypotheses of
+\textbf{words}, the sequence $y_0,\ldots,y_k$ exists and
+$\Emb{i}z_{i,0}\to y_0$ in norm along $l$.
+\pf Induct on $k$. At $k=0$ there is just $y_0=x$, and
+$\Emb{i}z_{i,0}=\Emb{i}x_i\to x$ in norm by hypothesis.
+For $k\ge1$ use the next three steps.
+
+\step{2}{4} For the suffix of length $k-1$, there exist
+$y_1,\ldots,y_k$ with $y_k=x$ and $y_{j+1}\in\Dom A_{p_j}$,
+$y_j=A_{p_j}y_{j+1}$ for $1\le j<k$, and
+$\Emb{i}z_{i,1}\to y_1$ in norm along $l$.
+\pf From $\langle1\rangle1$, $x_i\in D_i^k$ and
+$\norm{P_i^k x_i}\le\norm{P_i^{k+1}x_i}$. Thus the induction
+hypothesis at $k-1\le R$ applies to the same inputs and the
+suffix labels. The stage evaluations coincide with the suffix of
+$(z_{i,j})$ by uniqueness in $\langle1\rangle5$.
+
+\step{2}{5} With $u_i=z_{i,1}$ and $p=p_0$, the domain and eventual
+norm bound hypotheses in $\langle1\rangle6$ hold.
+\pf Let $B\ge0$ be the maximum of the given eventual bound for
+$\norm{P_i^{k+1}x_i}$ and zero. Put
+$L=B\prod_{m=1}^{k-1} C_{m+1,p_m}$. By $\langle1\rangle5$ at $j=1$,
+$u_i\in D_i^2$ and $\norm{P_i^2 u_i}\le L$ eventually. This
+includes $k=1$ with $u_i=x_i$ and the product equal to $1$.
+By $\langle1\rangle4$ at $s=1\le k\le R$, $u_i\in\Dom A_{i,p}$
+and $A_{i,p}u_i\in D_i^1$, with
+$\norm{P_i A_{i,p}u_i}\le C_{1,p}L$ eventually. By
+$\langle1\rangle1$ this also bounds $\norm{A_{i,p}u_i}$.
+Apply $\langle1\rangle4$ at $s=0$ to $A_{i,p}u_i\in D_i^1$
+to get $A_{i,p}u_i\in\Dom A_{i,p}$ and the eventual bound
+$\norm{A_{i,p}^2u_i}\le C_{0,p} C_{1,p}L$.
+
+\step{2}{6} There is a $y_0$ with $y_1\in\Dom A_{p_0}$,
+$y_0=A_{p_0}y_1$, and $\Emb{i}z_{i,0}\to y_0$ in norm along $l$.
+\pf Apply $\langle1\rangle6$ using $\langle2\rangle4$ and
+$\langle2\rangle5$ and take $y_0=A_{p_0}y_1$. By $\langle1\rangle5$,
+$A_{i,p_0}u_i=z_{i,0}$.
+
+\qedstep{2} \pf Adjoin $y_0$ from $\langle2\rangle6$ to the suffix
+from $\langle2\rangle4$, completing the induction.
+
+\qedstep{1} \pf Step $\langle1\rangle4$ proves \textbf{lattice}.
+Steps $\langle1\rangle5$ and $\langle1\rangle7$ prove \textbf{words}.
+\end{proof}

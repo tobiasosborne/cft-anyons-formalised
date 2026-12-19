@@ -1,0 +1,126 @@
+Fix a strip system as in \dref{strip-system}. For each stage $i$ and
+label $p$, let $A_{i,p}=\Gen{X_{i,p}}$, let
+$L_{i,p}=\lres{X_{i,p}}$, and let $P_i=\one+A_{i,0}$ on
+$\Pdom{X_{i,0}}{1}$. Let $D_i^s=\Pdom{X_{i,0}}{s}$ and
+$E_i=\Esm{X_{i,0}}$ as in \dref{smooth-domain}. The stage strips satisfy
+the positivity, contraction and injectivity hypotheses of \dref{strip-generator} and
+\dref{power-domain}. In particular the bounded maps $L_{i,p}$ are
+injective. The graph of $A_{i,p}$ consists of $(z,w)$ with
+$z=L_{i,p}(z+w)$, by the formula for $A_{i,p}L_{i,p}$ in
+\dref{strip-generator}. The graph of $P_i^s$ consists of $(z,w)$ with
+$z=L_{i,0}^s w$, by \dref{generator-power}. These equations pass to
+limits in product norm, so both graphs are closed. For $a\le b$ the
+factorisation $L_{i,0}^b=L_{i,0}^a L_{i,0}^{b-a}$ gives
+$D_i^b\subset D_i^a$, and the adjacent norm comparison in
+\mref{strip-generator-calculus.powers} then gives
+$\norm{P_i^a z}\le\norm{P_i^b z}$ on $D_i^b$. In particular $P_i^0=\one$
+on $D_i^0=\Hst{i}$. To check the power law on $E_i$, write
+$z=L_{i,0}^{a+b}v\in E_i$. Then $P_i^b z=L_{i,0}^a v$ and
+$P_i^aP_i^b z=v=P_i^{a+b}z$.
+
+For the lattice estimate, work first on $E_i$. The smooth-domain
+action of $A_{i,p}$ from \dref{strip-system} and the reference action of
+$P_i$ are endomorphisms of $E_i$. For fixed $i,p$, let
+$K_0=A_{i,p}|_{E_i}$ and let $K_{r+1}=P_iK_r-K_rP_i$ on $E_i$.
+These are the iterated commutators used by the strip-system bound.
+On $E_i$ one has
+\[
+  P_i^s A_{i,p}=\sum_{r=0}^{s}\binom{s}{r} K_r P_i^{s-r}.
+\]
+For $s=0$ this is the defining equality for $K_0$. Multiplying the
+identity on the left by $P_i$ and substituting $P_iK_r=K_rP_i+K_{r+1}$
+gives the sums with terms $\binom sr K_rP_i^{s+1-r}$ and
+$\binom sr K_{r+1}P_i^{s-r}$, respectively. Reindexing the second sum
+and using Pascal's identity, including coefficient $1$ at $r=0$ and
+$r=s+1$, gives the assertion at $s+1$.
+
+For $s\le R$ and $z\in E_i$, apply the commutator bound to each
+$P_i^{s-r}z\in E_i$. The adjacent power comparisons give
+$\norm{P_i^{s-r+1}z}\le\norm{P_i^{s+1}z}$. The triangle inequality yields
+\[
+  \norm{P_i^s A_{i,p}z}\le C_{s,p}\norm{P_i^{s+1}z},
+  \qquad C_{s,p}=\sum_{r=0}^{s}\binom{s}{r}c_{r,p}.
+\]
+In particular $C_{0,p}=c_{0,p}$ bounds $\norm{A_{i,p}z}$ against
+$\norm{P_i z}$. Now take $z\in D_i^{s+1}$ and for $m\ge1$ let
+$z_m=X_{i,0}^{1/m}z$. By \mref{strip-generator-calculus.powers},
+$z_m\in E_i$ and $P_i^{s+1}z_m\to P_i^{s+1}z$ in norm.
+Consequently $z_m\to z$ in norm by the power comparison at $a=0$.
+The smooth estimate on $z_m-z_n$ makes $P_i^s A_{i,p}z_m$ Cauchy
+in norm. The $s=0$ estimate on the same difference makes
+$A_{i,p}z_m$ Cauchy in norm since
+$\norm{P_i(z_m-z_n)}\le\norm{P_i^{s+1}(z_m-z_n)}$.
+Completeness and closedness of the graph of $A_{i,p}$ give
+$z\in\Dom A_{i,p}$ and $A_{i,p}z_m\to A_{i,p}z$ in norm.
+Closedness of the graph of $P_i^s$ gives $A_{i,p}z\in D_i^s$
+and $P_i^s A_{i,p}z_m\to P_i^s A_{i,p}z$ in norm. Taking limits
+in the smooth estimate proves \mref{strip-words.lattice}, also for
+$s=0$ where the target domain is the whole stage space.
+
+For the word statement, assume $l$ is nontrivial and let $A_p=\Gen{X_p}$.
+The injectivity and order bounds on each $X_p$ required by
+\dref{strip-generator} come from \mref{strip-limits.kernels}. Index the $k$ labels
+by $p_j$ for $0\le j<k$. For input $x_i\in D_i^{k+1}$, let
+$z_{i,k}=x_i$ and construct $z_{i,j}=A_{i,p_j}z_{i,j+1}$ backwards
+for $j=k-1,\ldots,0$. By backwards induction the lattice estimate
+with $s=j+1\le k\le R$ puts $z_{i,j}$ in $D_i^{j+1}$ and gives
+\[
+  \norm{P_i^{j+1} z_{i,j}}
+     \le \left(\prod_{m=j}^{k-1} C_{m+1,p_m}\right)
+              \norm{P_i^{k+1}x_i} \qquad (0\le j\le k).
+\]
+At $j=k$ the product is $1$. At a preceding index the input is in
+$D_i^{j+2}$ by induction, so the lattice estimate defines the
+application and multiplies the preceding bound by $C_{j+1,p_j}$.
+
+We now induct on $k$ to construct the limit vectors $y_0,\ldots,y_k$.
+At $k=0$ put $y_0=x$, the norm limit of $\Emb{i}x_i$ along $l$.
+There are no generator applications. For $1\le k\le R$, apply the
+induction hypothesis to the labels $p_1,\ldots,p_{k-1}$ with the same
+inputs. Indeed $x_i\in D_i^k$ and $\norm{P_i^k x_i}$ is eventually
+bounded by the comparison with the $(k+1)$st power. This gives
+$y_1,\ldots,y_k$, with $y_k=x$ and the required domain and value
+conditions for the suffix. It gives $\Emb{i}z_{i,1}\to y_1$ in
+norm along $l$.
+
+Let $B\ge0$ be an eventual bound for $\norm{P_i^{k+1}x_i}$ and let
+$L=B\prod_{m=1}^{k-1}C_{m+1,p_m}$. Thus $\norm{P_i^2 z_{i,1}}\le L$
+eventually, including $k=1$ with $z_{i,1}=x_i$ and the empty product.
+Let $a_i=A_{i,p_0}z_{i,1}$. The lattice estimate with $s=1\le R$
+gives $a_i\in D_i^1$ and bounds $\norm{P_i a_i}$ eventually by
+$C_{1,p_0}L$. Its $s=0$ case gives $a_i\in\Dom A_{i,p_0}$ and the
+eventual bound $\norm{A_{i,p_0}a_i}\le C_{0,p_0}C_{1,p_0}L$.
+By the power comparison, $\norm{a_i}\le C_{1,p_0}L$ eventually.
+
+For fixed $h>0$, let $F_{i,h}=(\one-X_{i,p_0}^h)/h$ and
+$F_h=(\one-X_{p_0}^h)/h$. Let $f_h(t)=(1-t^h)/h$, continuous on
+$[0,1]$ with value $1/h$ at zero. By \dref{strip-generator},
+$X^h$ is the calculus value of $t\mapsto t^h$ for either strip $X$.
+Composition with the polynomial $v\mapsto(1-v)/h$ in
+\tref{mathlib-cfc-calculus} gives $f_h(X)=(\one-X^h)/h$.
+Use \mref{strip-transfer.functions} for this real symbol on the
+moving vectors $z_{i,1}$, using the strong convergence at label $p_0$
+in \dref{strip-system}. This gives
+$\Emb{i}F_{i,h}z_{i,1}\to F_hy_1$ in norm along $l$. The first
+estimate of \mref{strip-generator-calculus.difference} on $z_{i,1}$
+bounds $\norm{F_{i,h}z_{i,1}}$ by $\norm{a_i}$, which is eventually
+at most $C_{1,p_0}L$. Isometry of $\Emb{i}$ and nontriviality of
+$l$ let us pass this bound to the norm limit. Thus for every $h>0$,
+$\norm{y_1-X_{p_0}^h y_1}\le h C_{1,p_0}L$.
+By \mref{strip-generator-calculus.domain_of_bounded},
+$y_1\in\Dom A_{p_0}$. Put $y_0=A_{p_0}y_1$.
+By \mref{strip-generator-calculus.difference},
+$F_hy_1\to y_0$ in norm as $h\downarrow0$, and since
+$z_{i,1},a_i\in\Dom A_{i,p_0}$, its second estimate gives
+\[
+ \norm{a_i-F_{i,h}z_{i,1}}\le \frac h2 C_{0,p_0}C_{1,p_0}L
+ \quad\text{eventually along }l.
+\]
+Given $\varepsilon>0$, choose $h>0$ with this error bound and
+$\norm{F_hy_1-y_0}$ both less than $\varepsilon/3$.
+At that fixed $h$ the norm difference
+$\norm{\Emb{i}F_{i,h}z_{i,1}-F_hy_1}$ is eventually less than
+$\varepsilon/3$. The triangle inequality and isometry give
+$\norm{\Emb{i}a_i-y_0}<\varepsilon$ eventually. Since $a_i=z_{i,0}$,
+this proves the norm convergence of the word and completes the
+sequence of domain and value identities.
