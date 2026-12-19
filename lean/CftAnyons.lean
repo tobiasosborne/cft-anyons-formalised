@@ -264,6 +264,7 @@ import CftAnyons.Results.Limits.FilterFolding
 import CftAnyons.Results.Limits.FilterFolding.FirstMoment
 import CftAnyons.Results.Limits.FilterFolding.Folding
 import CftAnyons.Results.Limits.FilterFolding.Splitting
+import CftAnyons.Results.Limits.ExtendedTraceNorm
 import CftAnyons.Results.Limits.ExtendedTraceNorm.Basic
 import CftAnyons.Results.Limits.ExtendedTraceNorm.Svd
 import CftAnyons.Results.Limits.FilterZeroOrder
