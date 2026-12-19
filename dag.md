@@ -86,16 +86,16 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [gevrey-profiles](modules/gevrey-profiles/module.toml) | The Gevrey cutoff is a smooth symmetric transition whose six profiles have finite Gevrey norm | W19′, W43 | gevrey-bump-bound, gevrey-norm-rules | none | verified |
 | [gevrey-cutoff](modules/gevrey-cutoff/module.toml) | The Gevrey cutoff has profiles with stretched exponential Fourier decay | W19′, W43 | gevrey-profiles | mathlib-fourier-deriv | verified |
 | [strip-generator-calculus](modules/strip-generator-calculus/module.toml) | The generator of a strip through bounded functions | E1 | none | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-selfadjoint-spectrum, mathlib-weierstrass | verified |
-| [trace-in-bases](modules/trace-in-bases/module.toml) | Traces of positive and of trace class operators in orthonormal bases | L60 | extended-trace-norm | mathlib-cfc-calculus, mathlib-cfc-rpow | open |
-| [heat-functions](modules/heat-functions/module.toml) | Functions and real times of a heat limit | L60 | extended-trace-norm, strip-generator-calculus, trace-in-bases | mathlib-cfc-calculus, mathlib-weierstrass | open |
-| [heat-bands](modules/heat-bands/module.toml) | Low energy bands converge in norm and carry all but a small part of the heat | L60 | heat-functions, trace-in-bases | mathlib-cfc-calculus, mathlib-cfc-order | open |
+| [trace-in-bases](modules/trace-in-bases/module.toml) | Traces of positive and of trace class operators in orthonormal bases | L60 | extended-trace-norm, trace-norm | mathlib-cfc-calculus, mathlib-cfc-rpow, mathlib-trace-orthonormal-basis | open |
+| [heat-functions](modules/heat-functions/module.toml) | Functions and real times of a heat limit | L60 | extended-trace-norm, strip-generator-calculus, trace-in-bases | mathlib-cfc-calculus, mathlib-weierstrass, mathlib-trace-orthonormal-basis | open |
+| [heat-bands](modules/heat-bands/module.toml) | Low energy bands converge in norm and carry all but a small part of the heat | L60 | heat-functions, trace-in-bases | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-trace-orthonormal-basis | open |
 | [thermal-escape-test](modules/thermal-escape-test/module.toml) | The short-time thermal test detects escape to high energy | L60 | heat-bands, strip-generator-calculus | mathlib-selfadjoint-eigenbasis | open |
 | [growing-gap-swap](modules/growing-gap-swap/module.toml) | A probe whose distributional limit misses its equal-time value | L60 | extended-trace-norm, thermal-escape-test | mathlib-riemann-lebesgue | open |
 | [half-e8-ring](modules/half-e8-ring/module.toml) | The half-E8 fusion ring, its relations and its Frobenius–Perron dimension | H1 | none | none | verified |
 | [half-e8-fusion-subsets](modules/half-e8-fusion-subsets/module.toml) | The half-E8 fusion ring has three fusion subsets and no complement to the Fibonacci one | H2 | half-e8-ring | none | verified (Lamport review waived) |
 | [hardcore-ring-bound](modules/hardcore-ring-bound/module.toml) | Lower bound for hard-core hopping of k particles on a ring (L10 §2 (2)) | L10 | exterior-inner, fock-dgamma, plane-waves | none | verified |
 | [hardcore-hopping](modules/hardcore-hopping/module.toml) | Hard-core hopping with internal contractions: one mark is selected in every mark count | L10 | hardcore-ring-bound | none | verified |
-| [heat-trace](modules/heat-trace/module.toml) | Heat times converging bounded operators converges in trace norm | L60 | extended-trace-norm, heat-bands, trace-in-bases | mathlib-cfc-calculus | open |
+| [heat-trace](modules/heat-trace/module.toml) | Heat times converging bounded operators converges in trace norm | L60 | extended-trace-norm, heat-bands, trace-in-bases | mathlib-cfc-calculus, mathlib-trace-orthonormal-basis | open |
 | [hopping-compression](modules/hopping-compression/module.toml) | The hopping compressed to the one-mark kernel | L10, L14 | none | none | verified (Lamport review waived) |
 | [integral-scheme-dichotomy](modules/integral-scheme-dichotomy/module.toml) | A full-support typed scheme of a fusion ring exists exactly when the ring is integral | K2 | fpdim-conjugate, fpdim-unique, fusion-ring-duality | none | verified |
 | [low-band-heat](modules/low-band-heat/module.toml) | Heat and time evolution of a perturbed gapped system converge to those of the compressed perturbation (L8 (4)) | L8 | effective-heat, low-band-angles, low-band-compression, spectral-gap | none | verified (Lamport review waived) |
@@ -346,6 +346,7 @@ graph BT
   gevrey-norm-rules --> gevrey-profiles
   gevrey-profiles --> gevrey-cutoff
   extended-trace-norm --> trace-in-bases
+  trace-norm --> trace-in-bases
   extended-trace-norm --> heat-functions
   strip-generator-calculus --> heat-functions
   trace-in-bases --> heat-functions

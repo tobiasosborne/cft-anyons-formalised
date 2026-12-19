@@ -10,7 +10,8 @@ lean_module = "CftAnyons.Results.Limits.TraceInBases"
 prover = ""
 reviewer = ""
 notes = '''Helper for L60; the source uses these facts without proof. `basis`: Cauchy–Schwarz for the form ⟨f, Xe⟩ reduces the supremum to f = e, then Σ_F ‖X^{1/2}e‖² = Σ_F Σ_n |⟨X^{1/2}b_n, e⟩|², Tonelli and Bessel.
-`few_large` is the counting bound that replaces compactness of X. `trace`: a self-adjoint T is T₊ − T₋, and T₊ is the norm limit of T f_ε(T) with 0 ≤ f_ε ≤ 1, so both parts have finite trace norm and `basis` applies.'''
+`few_large` is the counting bound that replaces compactness of X. `trace`: a self-adjoint T is T₊ − T₋, and T₊ is the norm limit of T f_ε(T) with 0 ≤ f_ε ≤ 1, so both parts have finite trace norm and `basis` applies.
+`finite` was a sentence of `basis` without a Lean type until 2026-12-19; it is the link from Tr X_i of the finite stages to the extended trace norm, from `extended-trace-norm.finite_dim` and `trace-norm.pos`.'''
 
 [[input]]
 kind = "definition"
@@ -58,11 +59,38 @@ name = "lsc"
 ref = "extended-trace-norm.lower_semicontinuous"
 type = "‖T‖_tr ≤ C for weak limits"
 
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "truth"
+name = "trace_formula"
+ref = "mathlib-trace-orthonormal-basis"
+
+[[input]]
+kind = "module"
+name = "finite_dim"
+ref = "extended-trace-norm.finite_dim"
+type = "‖X‖_tr = ‖X‖₁ on a finite-dimensional space"
+
+[[input]]
+kind = "module"
+name = "pos"
+ref = "trace-norm.pos"
+type = "‖X‖₁ = Tr X for X ≥ 0 on a finite-dimensional space"
+
 [[output]]
 name = "basis"
 type = '''(X : H →L[ℂ] H) (hX : 0 ≤ X) (b : HilbertBasis κ ℂ H) : extendedTraceNorm X = ∑' n, ‖⟪b n, X (b n)⟫_ℂ‖ₑ'''
-statement = '''Let $X\ge0$ in $\BH{H}$ and let $(b_n)$ be an orthonormal basis of the Hilbert space $H$. Then $\xtnorm{X}=\sum_n\ip{b_n}{Xb_n}$ in $[0,\infty]$. If $H$ is finite-dimensional, $\xtnorm{X}=\Tr X$.'''
+statement = '''Let $X\ge0$ in $\BH{H}$ and let $(b_n)$ be an orthonormal basis of the Hilbert space $H$. Then $\xtnorm{X}=\sum_n\ip{b_n}{Xb_n}$ in $[0,\infty]$.'''
 lean = "CftAnyons.extendedTraceNorm_eq_tsum"
+
+[[output]]
+name = "finite"
+type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : extendedTraceNorm X = ENNReal.ofReal (LinearMap.trace ℂ H X).re'''
+statement = '''If $H$ is finite-dimensional and $X\ge0$ in $\BH{H}$, then $\xtnorm{X}=\Tr X$, and $\Tr X$ is a nonnegative real number.'''
+lean = "CftAnyons.extendedTraceNorm_eq_trace"
 
 [[output]]
 name = "few_large"
