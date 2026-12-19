@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 09:57 on 2026-12-19: 109 verified, 0 accepted, 19 open. Verified today, all with Lean by Sol: the seven
+State at 10:16 on 2026-12-19: 109 verified, 4 accepted, 15 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -47,16 +47,20 @@ main (17c65bd), see the strand "nets". An independent
 review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
 of its module's file (83bd0c4).
 
-Running: Sol on the proofs of protected-band and finite-records (L65), and Sol on the proofs of strong-density
-and bell-pairs (D1, D2).
+Accepted and waiting for Lean or in Lean: protected-band, finite-records, bell-pairs, strong-density. The first
+form of the finite-records interface was false: it asked for a register at every l, and none exists for 2 ≤ l ≤ 8,
+where l⁴ > e^l. The prover found it and stopped. The interface now has registers for l ≥ l₀, and its outputs words
+and heat hold for every family of registers with the stated properties (1976b06).
+
+Running: Sol on the Lean of protected-band and bell-pairs (one worker), and Sol on the Lean of strong-density.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
 round (AGENTS.md, 2026-12-19).
 
-1. limits: one review and the Lean of protected-band and finite-records, which completes L65; the same for
-   strong-density and bell-pairs, then kaplansky-density and bounded-rank-projections-vanish (D1, D2); then L60
-   (extended-trace-norm first, then the twelve modules that rest on it).
+1. limits: the Lean of finite-records once protected-band is merged, which completes L65; the proofs of
+   kaplansky-density and bounded-rank-projections-vanish (D1); then L60 (extended-trace-norm first, then the twelve
+   modules that rest on it).
 2. nets: the first statements over `ProperArc →o VonNeumannAlgebra H` and `LocalMobiusNet`, once the advisor and
    upstream have agreed which rows come first.
 
@@ -79,6 +83,11 @@ L40, L42, L57, L38 and L39, the common route to L94. L26 §3 is needed only for 
 follows from the fixed setup, the joint gap, joint heat growth and preparation (I). For PR2, upstream names the
 closure V5 from V4 and the gap, apart from its last implication to generators, as the useful split. No retraction
 and no changed scope for earlier rows.
+
+2026-12-19, 10:16, upstream main at d4fb8ac: PR93 and PR94 are published. No retraction and no changed scope for
+earlier rows. Upstream was told that V1, V2 and M1 are verified with no gap, which hypotheses their Lean proofs do
+not use, and the two rulings of the nets strand (chiral scope, sign of the modular flow). Codex was at 90% of its
+week on both sides; the rule stays that whoever first sees 95% tells the other.
 
 ## carrier: finite selectors, clocks and spectral comparison
 
