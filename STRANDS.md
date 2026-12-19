@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 08:35 on 2026-12-19: 97 verified, 2 accepted, 29 open. Since the morning the seven strip definitions of E1
+State at 08:29 on 2026-12-19: 97 verified, 2 accepted, 29 open. Since the morning the seven strip definitions of E1
 and the seven filter definitions are in Lean, and twelve modules are verified, all with Lean by Sol:
 strip-generator-calculus, strip-transfer, strip-limits, filter-folding, moment-interpolation, binomial-filter,
 filter-current, odd-moment-locality, filter-zero-order, gevrey-profiles, gevrey-cutoff and support-iteration. An
@@ -46,7 +46,8 @@ Running: Sol on the Lean of staggered-lower-bound and filter-order-bound, which 
 proofs of commutator-criterion and strip-words.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex lasts. The reviewer no longer has
-to be another model (AGENTS.md, 2026-12-19). Opus and Muse take over when Codex is used up.
+to be another model, and a proof is reviewed once, without a second round (AGENTS.md, 2026-12-19). Opus and
+Muse take over when Codex is used up.
 
 1. limits: review of commutator-criterion and strip-words, then proofs of strip-commutators and strip-combinations,
    which completes E1.
