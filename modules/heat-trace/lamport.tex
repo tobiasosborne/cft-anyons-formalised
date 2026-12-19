@@ -3,7 +3,8 @@
 Let a heat limit (\dref{heat-limit}) be given: a filter $l$ on an index set, finite-dimensional $K_i$ with
 injective $0\le X_i\le\one$, complex Hilbert spaces $G$ and $\Hlim$ with an injective $0\le X\le\one$ on
 $\Hlim$, and isometries $j_i\colon K_i\to G$, $J\colon\Hlim\to G$, such that $\xtnorm{X}<\infty$ and
-$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. Let $\Theta$ be a set, $W_i(\theta)\in\BH{K_i}$ and
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$, where $\xtnorm{\cdot}$ is the extended trace norm
+(\dref{extended-trace-norm}). Let $\Theta$ be a set, $W_i(\theta)\in\BH{K_i}$ and
 $w(\theta)\in\BH{\Hlim}$ for $\theta\in\Theta$, and suppose that $W_i$ converges to $w$ in full output,
 uniformly on $\Theta$ (\dref{full-output-convergence}). The filter may be trivial and $\Theta$ may be empty.
 
@@ -11,7 +12,8 @@ uniformly on $\Theta$ (\dref{full-output-convergence}). The filter may be trivia
 \[\xtnorm{j_iW_i(\theta)X_i\adj{j_i}-Jw(\theta)X\adj{J}}<\varepsilon\quad\text{and}\quad
 \xtnorm{j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}}<\varepsilon .\]
 
-\textbf{scalar.} Let $(b_n)$ be an orthonormal basis of the Hilbert space $\Hlim$, with any index set. For every real
+\textbf{scalar.} Let $(b_n)$ be an orthonormal basis of the Hilbert space $\Hlim$, with any index set. For every
+$\theta\in\Theta$ the sum $\sum_n\ip{b_n}{Xw(\theta)b_n}$ converges absolutely. For every real
 $\varepsilon>0$, eventually along $l$, for all $\theta\in\Theta$,
 \[\abs{\Tr(X_iW_i(\theta))-\sum_n\ip{b_n}{Xw(\theta)b_n}}<\varepsilon .\]
 \end{statement}
@@ -136,11 +138,7 @@ $\xtnorm{j_i\adj{W_i(\theta)}X_i\adj{j_i}-J\adj{w(\theta)}X\adj{J}}$. Apply $\la
 $\langle1\rangle7$.
 
 \step{1}{10} (A basis of $G$) The Hilbert space $G$ has an orthonormal basis $(g_m)_{m\in\kappa}$.
-\pf This is \tref{mathlib-exists-hilbert-basis}. A direct proof: the orthonormal subsets of $G$ are ordered by inclusion, the empty set is one, and the union of a nonempty chain of
-them is one, since any two of its vectors lie in one member of the chain. By Zorn's lemma there is a maximal one,
-$\kappa\subset G$. Let $E$ be the closed span of $\kappa$. If $\orth{E}$ had a vector $x\ne0$, then
-$\kappa\cup\{x/\norm{x}\}$ would be a larger orthonormal set. So $\orth{E}=0$, and $E=G$ because $G$ is complete. An
-orthonormal family with dense span in a Hilbert space is an orthonormal basis. For $G=0$ it is empty.
+\pf This is \tref{mathlib-exists-hilbert-basis}. For $G=0$ it is empty.
 
 \step{1}{11} (Both traces in $G$) Let $(b_n)$ be an orthonormal basis of $\Hlim$ and $(g_m)$ one of $G$. Let $i$ be an
 index, $S\in\BH{K_i}$, and $T\in\BH{\Hlim}$ with $\xtnorm{T}<\infty$. Put $F=j_iS\adj{j_i}-JT\adj{J}\in\BH{G}$. Then
@@ -166,13 +164,17 @@ $\xtnorm{F}\le\xtnorm{j_iS\adj{j_i}}+\xtnorm{JT\adj{J}}<\infty$.
 the basis $(g_m)$ and gives $\abs{\sum_m\ip{g_m}{Fg_m}}\le\xtnorm{F}$. Conclude with $\langle2\rangle3$. If $K_i=0$ or
 $\Hlim=0$, the corresponding trace or sum is $0$ and the argument is unchanged.
 
-\step{1}{12} (Output \textbf{scalar}) Let $(b_n)$ be an orthonormal basis of $\Hlim$. For every real $\varepsilon>0$,
+\step{1}{12} (Output \textbf{scalar}) Let $(b_n)$ be an orthonormal basis of $\Hlim$. For every $\theta\in\Theta$ the
+family $(\ip{b_n}{Xw(\theta)b_n})_n$ is absolutely summable. For every real $\varepsilon>0$,
 eventually, for all $\theta\in\Theta$, $\abs{\Tr(X_iW_i(\theta))-\sum_n\ip{b_n}{Xw(\theta)b_n}}<\varepsilon$.
 \step{2}{1} $\xtnorm{Xw(\theta)}<\infty$ for every $\theta\in\Theta$.
 \pf \mref{extended-trace-norm.ideal} with $A=\one$, $T=X$, $B=w(\theta)$ gives
 $\xtnorm{Xw(\theta)}\le\xtnorm{X}\,\norm{w(\theta)}$. Both factors are finite, the first by \dref{heat-limit}.
+\step{2}{2} $(\ip{b_n}{Xw(\theta)b_n})_n$ is absolutely summable for every $\theta\in\Theta$.
+\pf $\langle2\rangle1$ and \mref{trace-in-bases.trace} for $T=Xw(\theta)$ and the basis $(b_n)$. No index $i$ enters, so this
+holds also when the index set is empty.
 \qedstep{2}
-\pf Take $(g_m)$ from $\langle1\rangle10$. Let $i$ be in the eventual set of $\langle1\rangle9$ for $\varepsilon$, and let
+\pf Summability is $\langle2\rangle2$. Take $(g_m)$ from $\langle1\rangle10$. Let $i$ be in the eventual set of $\langle1\rangle9$ for $\varepsilon$, and let
 $\theta\in\Theta$. Apply $\langle1\rangle11$ with $S=X_iW_i(\theta)$ and $T=Xw(\theta)$, which is allowed by
 $\langle2\rangle1$. The absolute value in the claim is at most
 $\xtnorm{j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}}<\varepsilon$.

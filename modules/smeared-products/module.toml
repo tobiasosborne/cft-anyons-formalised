@@ -67,8 +67,8 @@ lean = "CftAnyons.HeatLimit.fullOutput_smearedProduct"
 
 [[output]]
 name = "trace"
-type = '''(same hypotheses) (β : HilbertBasis κ ℂ 𝓗) : ∀ ε > 0, ∀ᶠ i in l, ∀ g ∈ 𝒦, let W := smearedProduct (X i) (B · i) g; let w := smearedProduct X b g;
-  extendedTraceNorm (j i ∘L W ∘L X i ∘L (j i)† - J ∘L w ∘L X ∘L J†) < ε ∧ extendedTraceNorm (j i ∘L X i ∘L W ∘L (j i)† - J ∘L X ∘L w ∘L J†) < ε ∧
+type = '''(same hypotheses) (β : HilbertBasis κ ℂ 𝓗) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ i in l, ∀ g ∈ 𝒦, let W := smearedProduct (X i) (B · i) g; let w := smearedProduct X b g;
+  extendedTraceNorm (j i ∘L W ∘L X i ∘L (j i)† - J ∘L w ∘L X ∘L J†) < ENNReal.ofReal ε ∧ extendedTraceNorm (j i ∘L X i ∘L W ∘L (j i)† - J ∘L X ∘L w ∘L J†) < ENNReal.ofReal ε ∧
   ‖LinearMap.trace ℂ (K i) (X i ∘L W) - ∑' n, ⟪β n, (X ∘L w) (β n)⟫_ℂ‖ < ε'''
 statement = '''Under the same hypotheses let $W_i(g)$ and $w(g)$ be the smeared products for $g\in L^1(\RR^m)$ and $(\beta_n)$ an orthonormal basis of $\Hlim$. Then $\xtnorm{j_iW_i(g)X_i\adj{j_i}-Jw(g)X\adj{J}}\to0$, $\xtnorm{j_iX_iW_i(g)\adj{j_i}-JXw(g)\adj{J}}\to0$ and $\Tr(X_iW_i(g))\to\sum_n\ip{\beta_n}{Xw(g)\beta_n}$ along $l$, uniformly for $g$ in a norm-compact subset of $L^1(\RR^m)$.'''
 lean = "CftAnyons.HeatLimit.tendsto_traceNorm_smearedProduct"
