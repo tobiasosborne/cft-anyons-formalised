@@ -118,6 +118,7 @@ import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
+import CftAnyons.ForMathlib.LaurentPolynomialEval
 import CftAnyons.ForMathlib.LoewnerForm
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpBlochTransform
@@ -211,10 +212,11 @@ import CftAnyons.Results.Limits.FilterFolding
 import CftAnyons.Results.Limits.FilterFolding.FirstMoment
 import CftAnyons.Results.Limits.FilterFolding.Folding
 import CftAnyons.Results.Limits.FilterFolding.Splitting
-import CftAnyons.Results.Limits.OddMomentLocality
+import CftAnyons.Results.Limits.FilterZeroOrder
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
+import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
