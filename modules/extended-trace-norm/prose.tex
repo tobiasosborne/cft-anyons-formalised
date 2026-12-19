@@ -1,0 +1,149 @@
+Throughout, $H,K,H',K'$ are complex Hilbert spaces and operators between them are bounded unless a paragraph
+says otherwise. For $T\colon H\to K$ the extended trace norm $\xtnorm{T}\in[0,\infty]$ is the supremum of
+$\sum_{k<n}\abs{\ip{f_k}{Te_k}}$ over $n\in\NN$ and orthonormal families $(e_k)_{k<n}$ in $H$ and
+$(f_k)_{k<n}$ in $K$ (\dref{extended-trace-norm}). We call such a finite sum a testing sum. It is a finite
+nonnegative real number, which we also read as an element of $[0,\infty]$; likewise $\norm{T}$, $\abs{c}$ and
+the nonnegative real $\tnorm{X}$ (\dref{trace-norm}) are compared in $[0,\infty]$ after embedding. In
+$[0,\infty]$ addition and multiplication are monotone in each factor and $0\cdot\infty=0$. The family with
+$n=0$ is empty and its sum is $0$; in the zero space there is no other orthonormal family. Two facts about
+the supremum organise everything: every testing sum is at most $\xtnorm{T}$, and $\xtnorm{T}\le C$ follows
+as soon as every testing sum is at most $C$, for any $C\in[0,\infty]$. We use $\ip{Tx}{y}=\ip{x}{\adj{T}y}$,
+$\adj{(\adj{T})}=T$, $\norm{\adj{T}}=\norm{T}$ and $\norm{Tx}\le\norm{T}\norm{x}$.
+
+\paragraph{Bessel's inequality and finite Cauchy--Schwarz.}
+For an orthonormal family $(g_k)_{k<n}$ in any Hilbert space and any vector $x$,
+$\sum_k\abs{\ip{g_k}{x}}^2\le\norm{x}^2$: with $y=x-\sum_k\ip{g_k}{x}g_k$, expansion of $\norm{y}^2$ by
+orthonormality gives $\norm{y}^2=\norm{x}^2-\sum_k\abs{\ip{g_k}{x}}^2$, and $\norm{y}^2\ge0$. We also use
+that for nonnegative reals $a_k,b_k$,
+$\sum_k a_kb_k\le(\sum_k a_k^2)^{1/2}(\sum_k b_k^2)^{1/2}$, which is Cauchy--Schwarz for the vectors
+$(a_k)$ and $(b_k)$.
+
+\paragraph{Orthonormal bases in finite dimension.}
+Every finite-dimensional complex inner product space $E$ has an orthonormal basis indexed by
+$\upto{\dimn{E}}$: apply \tref{mathlib-selfadjoint-eigenbasis} to the zero operator on $E$, which is
+self-adjoint, and forget the eigenvalues. For such a basis $(v_j)$ every $x$ expands as
+$x=\sum_j\ip{v_j}{x}v_j$. The zero space has the empty basis.
+
+\paragraph{Singular value decomposition in finite dimension.}
+Let $E,F$ be finite-dimensional and $Z\colon E\to F$ linear. We build an orthonormal basis $(v_j)$ of $E$,
+numbers $s_j\ge0$, an orthonormal family $(u_j)$ in $F$ indexed only by those $j$ with $s_j>0$, such that
+$Zv_j=s_ju_j$ for those $j$, $Zv_j=0$ when $s_j=0$, and $Zx=\sum_{j:s_j>0}s_j\ip{v_j}{x}u_j$ for all $x$.
+Indeed, $\adj{Z}Z$ is self-adjoint and nonnegative (\dref{loewner-order}), because
+$\ip{x}{\adj{Z}Zx}=\norm{Zx}^2$. By \tref{mathlib-selfadjoint-eigenbasis} it has an orthonormal eigenbasis
+$(v_j)$ with $\adj{Z}Zv_j=\lambda_j v_j$, where $\lambda_j=\norm{Zv_j}^2\ge0$; let $s_j$ be its
+nonnegative square root. Then $\ip{Zv_i}{Zv_j}=\ip{v_i}{\adj{Z}Zv_j}=s_j^2\kron{i}{j}$, so $\norm{Zv_j}=s_j$.
+For $s_j>0$ put $u_j=s_j^{-1}Zv_j$; these $u_j$ are orthonormal and $Zv_j=s_ju_j$,
+$\ip{u_j}{Zv_j}=s_j$. For $s_j=0$ we have $Zv_j=0$ from the norm formula, so no vector $u_j$ is needed and
+the term drops out. Expanding $x$ in the basis $(v_j)$ and applying $Z$ gives the formula. If $E=0$ the
+basis is empty; if $F=0$ then $Z=0$ and every $s_j$ is $0$.
+
+\paragraph{Compressions.}
+Let $T\colon H\to K$ be bounded, $E\subseteq H$ and $F\subseteq K$ finite-dimensional subspaces, and apply
+the decomposition above to $Z\colon E\to F$, $Zx=\projon{F}Tx$, where $\projon{F}$ is the orthogonal
+projection onto $F$ (which exists since $F$ is finite-dimensional, hence closed; it is the sum
+$\sum_j\ip{w_j}{\cdot}w_j$ over an orthonormal basis of $F$, a projection in the sense of \dref{projection}).
+Keep the resulting $v_j,s_j,u_j$, read in $H$ and $K$ through the inclusions. Then:
+(i) $\sum_{j:s_j>0}s_j\le\xtnorm{T}$, and (ii) $\ip{y}{Tx}=\sum_{j:s_j>0}s_j\ip{v_j}{x}\ip{y}{u_j}$ for
+$x\in E$, $y\in F$. For (i), $\ip{u_j}{Tv_j}=\ip{u_j}{\projon{F}Tv_j}$ because $u_j\in F$ is orthogonal to
+the part of $Tv_j$ outside $F$, so $\abs{\ip{u_j}{Tv_j}}=s_j$, and the sum is a testing sum for $T$. For
+(ii), $\ip{y}{Tx}=\ip{y}{\projon{F}Tx}$ for the same reason with $y\in F$, and then substitute the
+decomposition $Zx=\sum_j s_j\ip{v_j}{x}u_j$.
+
+\paragraph{The norm properties.}
+First $\norm{T}\le\xtnorm{T}$. If $\xtnorm{T}=\infty$ this is clear from the finiteness of the real
+$\norm{T}$. Otherwise $\xtnorm{T}$ is the image of a real $r\ge0$, and we show $\norm{Tx}\le r\norm{x}$
+for all $x$: for $x\ne0$ and $Tx\ne0$ the singleton family $e=x/\norm{x}$, $f=Tx/\norm{Tx}$ gives one
+testing term $\ip{f}{Te}=\norm{Tx}/\norm{x}$, which is at most $r$; the cases $x=0$ or $Tx=0$ (including
+$H=0$ or $K=0$) are immediate. Since the operator norm is at most any such $r$, $\norm{T}\le r$.
+In particular $\xtnorm{T}=0$ forces $T=0$, while $\xtnorm{0}=0$ because every testing sum for the zero
+operator is $0$.
+
+The triangle inequality holds term by term in finite real sums:
+$\sum_k\abs{\ip{f_k}{(S+T)e_k}}\le\sum_k\abs{\ip{f_k}{Se_k}}+\sum_k\abs{\ip{f_k}{Te_k}}$, and each sum on
+the right is at most the corresponding extended trace norm; addition in $[0,\infty]$ is monotone even with
+$\infty$ involved.
+
+For homogeneity, a testing sum for $cT$ is $\abs{c}$ times the testing sum for $T$, an identity between
+finite reals; hence $\xtnorm{cT}\le\abs{c}\xtnorm{T}$ in $[0,\infty]$ (if $c=0$ this says $0\le0$). For
+equality: if $c=0$, both sides are $0$, the right one because $0\cdot\infty=0$ covers
+$\xtnorm{T}=\infty$; if $c\ne0$, applying the inequality to $c^{-1}$ and $cT$ and multiplying by the finite
+positive $\abs{c}$ gives the reverse inequality, also when the values are $\infty$.
+
+For the adjoint, $\abs{\ip{h_k}{\adj{T}g_k}}=\abs{\ip{g_k}{Th_k}}$ by the definition of $\adj{T}$, so the
+testing sums for $\adj{T}$ are exactly, term by term, testing sums for $T$ with the two families swapped.
+Hence $\xtnorm{\adj{T}}\le\xtnorm{T}$, and the same sentence for $\adj{T}$ gives equality.
+
+\paragraph{The ideal inequality.}
+Let $B\colon H'\to H$, $T\colon H\to K$, $A\colon K\to K'$ be bounded. If one of $A,B,T$ is $0$ then
+$ATB=0$; the left side of $\xtnorm{ATB}\le\norm{A}\xtnorm{T}\norm{B}$ is $0$, and the right side is $0$
+too, because one factor vanishes and $0\cdot\infty=0$ when it is the factor next to a possibly infinite
+$\xtnorm{T}$. For the argument fix a testing family $(e_k)$ in $H'$, $(f_k)$ in $K'$, and set
+$b_k=Be_k$, $a_k=\adj{A}f_k$, $E=\Span\{b_k\}$, $F=\Span\{a_k\}$. Then
+$\ip{f_k}{ATBe_k}=\ip{a_k}{Tb_k}$ by the adjoint property. Compress $T$ to $E$ and $F$ as above. Using the
+expansion (ii) with $x=b_k$ and $y=a_k$ and $\ip{a_k}{u_j}=\ip{f_k}{Au_j}$, the triangle inequality gives
+\[
+ \sum_k\abs{\ip{f_k}{ATBe_k}}\;\le\;\sum_j s_j\sum_k\abs{\ip{v_j}{Be_k}}\,\abs{\ip{f_k}{Au_j}} .
+\]
+For fixed $j$ the inner sum is at most $\norm{A}\norm{B}$: by finite Cauchy--Schwarz it is bounded by the
+product of two square roots; $\sum_k\abs{\ip{v_j}{Be_k}}^2=\sum_k\abs{\ip{e_k}{\adj{B}v_j}}^2\le
+\norm{\adj{B}v_j}^2\le\norm{B}^2$ by Bessel applied to $(e_k)$, and
+$\sum_k\abs{\ip{f_k}{Au_j}}^2\le\norm{Au_j}^2\le\norm{A}^2$ by Bessel applied to $(f_k)$. Since $s_j\ge0$,
+the testing sum is at most the finite real $\norm{A}\norm{B}\sum_j s_j$. Embedding in $[0,\infty]$ and
+using (i), $\sum_j s_j\le\xtnorm{T}$, with monotonicity of multiplication finishes: every testing sum is
+at most $\norm{A}\xtnorm{T}\norm{B}$.
+
+\paragraph{Isometries.}
+Let $V\colon K\to K'$ and $W\colon H\to H'$ be isometries (\dref{isometry}), not assumed surjective. Then
+$\norm{V}\le1$ and $\norm{\adj{W}}=\norm{W}\le1$, because an isometry preserves each norm (also in the zero
+space, where the norm is $0$). The ideal inequality with outer operators $V$ and $\adj{W}$ therefore gives
+$\xtnorm{VT\adj{W}}\le\xtnorm{T}$. For the other direction map testing families along the isometries: from
+orthonormal $(e_k)$ in $H$ and $(f_k)$ in $K$ form $e'_k=We_k$ and $f'_k=Vf_k$, which are orthonormal
+since $\adj{W}W=\one$ and $\adj{V}V=\one$ (\dref{isometry}); and
+$\ip{f'_k}{VT\adj{W}e'_k}=\ip{Vf_k}{VTe_k}=\ip{f_k}{Te_k}$ because $\adj{W}We_k=e_k$ and
+$\adj{V}V=\one$. So every testing sum for $T$ already occurs as a testing sum for $VT\adj{W}$, giving
+$\xtnorm{T}\le\xtnorm{VT\adj{W}}$.
+
+\paragraph{Finite rank.}
+Suppose $F=\ran{T}$ has finite dimension $r$. If $r=0$ then $T=0$ and both sides of
+$\xtnorm{T}\le r\norm{T}$ are $0$. In general let $(u_j)_{j<r}$ be an orthonormal basis of $F$. Every
+$Te_k$ lies in $F$, so $Te_k=\sum_j\ip{u_j}{Te_k}u_j$ and
+$\ip{f_k}{Te_k}=\sum_j\ip{u_j}{Te_k}\ip{f_k}{u_j}$. Therefore a testing sum is at most
+$\sum_j\sum_k\abs{\ip{u_j}{Te_k}}\abs{\ip{f_k}{u_j}}$. For fixed $j$ the inner sum is at most $\norm{T}$:
+finite Cauchy--Schwarz together with $\sum_k\abs{\ip{u_j}{Te_k}}^2\le\norm{\adj{T}u_j}^2\le\norm{T}^2$
+(Bessel for $(e_k)$) and $\sum_k\abs{\ip{f_k}{u_j}}^2\le\norm{u_j}^2=1$ (Bessel for $(f_k)$). With $r$
+terms the testing sum is at most the finite real $r\norm{T}$ (which is $0$ when $T=0$), and embedding
+gives $\xtnorm{T}\le r\norm{T}$ in $[0,\infty]$.
+
+\paragraph{Lower semicontinuity.}
+Let matrix elements converge, $\ip{y}{T_ix}\to\ip{y}{T_0x}$ for all $x,y$, along a nontrivial filter, and
+let $\xtnorm{T_i}\le C$ eventually, with $C\in[0,\infty]$ allowed to be $\infty$ (in which case there is
+nothing to prove). Fix one testing family. Its testing sum $\phi(i)=\sum_k\abs{\ip{f_k}{T_ie_k}}$ is a
+finite sum of absolute values of matrix elements, so $\phi(i)$ converges to the corresponding sum $\phi_0$
+for $T_0$, as real numbers and hence in $[0,\infty]$. Eventually $\phi(i)\le\xtnorm{T_i}\le C$, and the set
+of points of $[0,\infty]$ at most $C$ is closed; nontriviality of the filter is what makes the limit
+inherit the bound, so $\phi_0\le C$. The family was arbitrary, hence $\xtnorm{T_0}\le C$.
+
+\paragraph{Finite dimension.}
+Let now $H$ be finite-dimensional and $X$ an operator on $H$; $\tnorm{X}$ is the finite-dimensional trace
+norm of \dref{trace-norm}, a finite nonnegative real. We use \mref{trace-norm.dual} in both directions and
+$\Tr Z=\sum_j\ip{v_j}{Zv_j}$ for orthonormal bases of $H$.
+
+Every testing sum $S=\sum_k\abs{\ip{f_k}{Xe_k}}$ is at most $\tnorm{X}$: choose phases
+$\abs{\varphi_k}=1$ with $\varphi_k\ip{f_k}{Xe_k}=\abs{\ip{f_k}{Xe_k}}$ (namely
+$\varphi_k=\conj{\alpha_k}/\abs{\alpha_k}$ for $\alpha_k=\ip{f_k}{Xe_k}\ne0$, and $\varphi_k=1$ when
+$\alpha_k=0$) and let $Yh=\sum_k\varphi_k\ip{f_k}{h}e_k$. Because the $e_k$ are orthonormal,
+$\norm{Yh}^2=\sum_k\abs{\ip{f_k}{h}}^2\le\norm{h}^2$ by Bessel, so $\norm{Y}\le1$ (with $Y=0$ if $n=0$).
+Computing $\Tr(YX)$ in an orthonormal basis $(v_j)$ of $H$ and collapsing
+$\sum_j\ip{v_j}{e_k}v_j=e_k$ gives $\Tr(YX)=\sum_k\varphi_k\ip{f_k}{Xe_k}=S$. The first part of
+\mref{trace-norm.dual} gives $S=\abs{\Tr(YX)}\le\tnorm{X}$. Embedding yields $\xtnorm{X}\le\tnorm{X}$ in
+$[0,\infty]$.
+
+Conversely, decompose $X$ itself by the finite-dimensional decomposition above, with singular values
+$s_j$ and families $v_j$, $u_j$ for $s_j>0$. Since $s_j=\abs{\ip{u_j}{Xv_j}}$, the sum $\sum_{j:s_j>0}s_j$
+is a testing sum, so $\sum_j s_j\le\xtnorm{X}$. Also $\tnorm{X}\le\sum_j s_j$: take $Y$ from the second
+part of \mref{trace-norm.dual}, so $\norm{Y}\le1$ and $\Tr(YX)=\tnorm{X}$, and evaluate the trace in the
+basis $(v_j)$. The terms with $s_j=0$ vanish because $Xv_j=0$, and for $s_j>0$ Cauchy--Schwarz gives
+$\abs{\ip{v_j}{YXv_j}}=s_j\abs{\ip{v_j}{Yu_j}}\le s_j$. Hence
+$\tnorm{X}=\abs{\Tr(YX)}\le\sum_j s_j$ as finite reals (if $H=0$, the trace is an empty sum and
+\mref{trace-norm.dual} gives $\tnorm{X}=0$). Embedding gives $\tnorm{X}\le\xtnorm{X}$. The two inequalities
+in $[0,\infty]$ give $\xtnorm{X}=\tnorm{X}$.

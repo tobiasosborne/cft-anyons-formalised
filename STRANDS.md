@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:16 on 2026-12-19: 109 verified, 4 accepted, 15 open. Verified today, all with Lean by Sol: the seven
+State at 10:55 on 2026-12-19: 113 verified, 2 accepted, 13 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -47,20 +47,27 @@ main (17c65bd), see the strand "nets". An independent
 review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
 of its module's file (83bd0c4).
 
-Accepted and waiting for Lean or in Lean: protected-band, finite-records, bell-pairs, strong-density. The first
-form of the finite-records interface was false: it asked for a register at every l, and none exists for 2 ≤ l ≤ 8,
-where l⁴ > e^l. The prover found it and stopped. The interface now has registers for l ≥ l₀, and its outputs words
-and heat hold for every family of registers with the stated properties (1976b06).
+Also verified today: strong-density (von Neumann's density theorem on finitely many vectors, with its
+self-adjoint version, which Mathlib lacks), protected-band and bell-pairs. Accepted and in Lean: finite-records,
+kaplansky-density, bounded-rank-projections-vanish. The first form of the finite-records interface was false: it
+asked for a register at every l, and none exists for 2 ≤ l ≤ 8, where l⁴ > e^l. The prover found it and stopped.
+The interface now has registers for l ≥ l₀, and its outputs words and heat hold for every family of registers with
+the stated properties (1976b06). The Lean of protected-band came back with two unused hypotheses, 0 < a and
+a ≤ b, that the interface does not state; the advisor removed them at the statement check (5ba5bda).
 
-Running: Sol on the Lean of protected-band and bell-pairs (one worker), and Sol on the Lean of strong-density.
+finite-records is verified too (bae9f45, Lean by Sol, with l₀ = 32 and C = 3), which completes L65.
+
+Running: Sol on the Lean of kaplansky-density and bounded-rank-projections-vanish, which completes D1, and Muse
+Wonder Full on the proofs of extended-trace-norm, the first module of L60. Codex was at 94% of its week at 10:53,
+so the D1 job is the last Sol job. Muse and Opus take the proofs, the reviews and the Lean of L60: the proofs of
+its thirteen modules can be written side by side, since each uses its inputs only as their interfaces state them.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
 round (AGENTS.md, 2026-12-19).
 
-1. limits: the Lean of finite-records once protected-band is merged, which completes L65; the proofs of
-   kaplansky-density and bounded-rank-projections-vanish (D1); then L60 (extended-trace-norm first, then the twelve
-   modules that rest on it).
+1. limits: statement checks and merges of the three modules in Lean; then L60 (extended-trace-norm first, then
+   the twelve modules that rest on it).
 2. nets: the first statements over `ProperArc →o VonNeumannAlgebra H` and `LocalMobiusNet`, once the advisor and
    upstream have agreed which rows come first.
 
@@ -88,6 +95,11 @@ and no changed scope for earlier rows.
 earlier rows. Upstream was told that V1, V2 and M1 are verified with no gap, which hypotheses their Lean proofs do
 not use, and the two rulings of the nets strand (chiral scope, sign of the modular flow). Codex was at 90% of its
 week on both sides; the rule stays that whoever first sees 95% tells the other.
+
+2026-12-19, 10:55, upstream main at 476c2fe: PR43 to PR101 are tested upstream. PR100 and PR101 rule out the mobile
+bond of PR93 for Haagerup, and they use PR93; no older scope is narrowed and nothing is retracted. PR95 to PR98 are
+the most relevant new wavelet results. Upstream sees no issue in the weaker hypotheses of V1, V2 and M1 and asks for
+no new worker. On the nets it asks that later statements keep room for further structure, see the strand "nets".
 
 ## carrier: finite selectors, clocks and spectral comparison
 
@@ -205,6 +217,13 @@ waits for its first user. Rulings from the review:
 - **Modular flow.** With our conventions the modular group of the half-line is Δ^{it} = U(mobiusDilate (−2πt)), as
   in Longo's lectures, Part II, (6.2.1). Guido and Longo (1.1) and Kawahigashi and Longo (1) print the opposite
   sign. A ground-truth entry for Bisognano–Wichmann takes the sign of Longo's lectures and says so.
+
+- **Room for further structure (upstream, 2026-12-19).** The chiral vacuum net with separate uniqueness is useful
+  as it stands. Later statements must not build more into it: the physical full net of PR1 uses two light rays, its
+  charged comparison uses a cut line, the stress-flow results need local conformal implementers, and L94
+  distinguishes chiral arcs from time-zero double-cone algebras. Each of these is a separate extension, added when
+  its first result needs it. No statement may assume that a general sector action descends to an honest action of
+  PSL(2,ℝ) on the circle with a vacuum.
 
 Not included: diffeomorphism covariance, Haag duality, additivity, the split property, modular theory, any
 nontrivial example.
