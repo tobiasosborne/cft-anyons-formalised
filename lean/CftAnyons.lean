@@ -115,6 +115,7 @@ import CftAnyons.ForMathlib.GreedyColoring
 import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
+import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
@@ -148,6 +149,7 @@ import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
 import CftAnyons.ForMathlib.ZModAddChar
+import CftAnyons.ForMathlib.ZModCircleAsymptotics
 import CftAnyons.ForMathlib.ZModCyclicDistance
 import CftAnyons.Results.Carrier.BottomEnergies
 import CftAnyons.Results.Carrier.ClockGap
@@ -218,6 +220,7 @@ import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
 import CftAnyons.Results.Limits.FilterCurrent
+import CftAnyons.Results.Limits.FilterOrderBound
 import CftAnyons.Results.Limits.FilterFolding
 import CftAnyons.Results.Limits.FilterFolding.FirstMoment
 import CftAnyons.Results.Limits.FilterFolding.Folding
@@ -228,6 +231,9 @@ import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.RangeCentralCharge
+import CftAnyons.Results.Limits.StaggeredLowerBound
+import CftAnyons.Results.Limits.StaggeredLowerBound.FirstMoment
+import CftAnyons.Results.Limits.StaggeredLowerBound.MomentBounds
 import CftAnyons.Results.Limits.StripGeneratorCalculus
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Difference
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
