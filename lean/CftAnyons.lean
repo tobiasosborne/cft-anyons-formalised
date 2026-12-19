@@ -101,6 +101,7 @@ import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
+import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
@@ -275,6 +276,7 @@ import CftAnyons.Results.Limits.TraceInBases.Basic
 import CftAnyons.Results.Limits.TraceInBases.Trace
 import CftAnyons.Results.Limits.FilterZeroOrder
 import CftAnyons.Results.Limits.FiniteRecords
+import CftAnyons.Results.Limits.HeatFunctions.Trace
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
