@@ -11,8 +11,17 @@ prover = ""
 reviewer = ""
 notes = '''thermal-probes.md §2, third paragraph of the proof, and physical-time.md §2. Uniformity in a parameter set is part of full-output-convergence, so fixed words with independent times in
 compact sets follow by applying `product` repeatedly with Θ = [-T,T]. Totally bounded orbits supply the compact sets of intermediate vectors.
+The total boundedness that `translate` must show for the limit needs the strong continuity of t ↦ U_t ξ on the limit space, for every filter, also the trivial one; it follows from U_t X = g_t(X), the norm bound of the functional calculus and the dense range of X (advisor, 2026-12-19, inputs added for it).
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
 
 [[input]]
 kind = "definition"
@@ -28,6 +37,28 @@ name = "unitary"
 ref = "heat-functions.unitary"
 type = "j U_i(t) j* Jξ → J U(t) ξ uniformly for |t| ≤ T"
 
+[[input]]
+kind = "module"
+name = "identity"
+ref = "heat-functions.identity"
+type = "j j* Jξ → Jξ"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t is unitary, U_t X = g_t(X), U_{s+t} = U_s U_t"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "dense"
+ref = "mathlib-dense-of-orthogonal-trivial"
+
 [[output]]
 name = "product"
 type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (hC : P.FullOutput C c) : P.FullOutput (Θ := Θ × Θ') (fun p i ↦ B p.1 i ∘L C p.2 i) (fun p ↦ b p.1 ∘L c p.2)'''
@@ -37,5 +68,5 @@ lean = "CftAnyons.HeatLimit.FullOutput.comp"
 [[output]]
 name = "translate"
 type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (T : ℝ) : P.FullOutput (Θ := Θ × Set.Icc (-T) T) (fun p i ↦ timeTranslate (X i) p.2 (B p.1 i)) (fun p ↦ timeTranslate X p.2 (b p.1))'''
-statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output uniformly on $\Theta$ and $T>0$, then $\ttr{X_i}{t}{B_i(\theta)}$ converges to $\ttr{X}{t}{b(\theta)}$ in full output, uniformly on $\Theta\times[-T,T]$.'''
+statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output uniformly on $\Theta$ and $T\in\RR$, then $\ttr{X_i}{t}{B_i(\theta)}$ converges to $\ttr{X}{t}{b(\theta)}$ in full output, uniformly on $\Theta\times[-T,T]$. For $T<0$ the parameter set is empty.'''
 lean = "CftAnyons.HeatLimit.FullOutput.timeTranslate"
