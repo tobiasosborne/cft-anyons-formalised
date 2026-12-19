@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Results.Limits.ExtendedTraceNorm.Basic
+public import CftAnyons.Results.Limits.ExtendedTraceNorm.FiniteDim
 public import CftAnyons.Results.Limits.ExtendedTraceNorm.Svd
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
