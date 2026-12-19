@@ -1,0 +1,271 @@
+\modulehead{protected-band}{Words of spectator measurements at distinct times see only the protected band}
+\begin{statement}
+Let $E$ be a finite-dimensional complex Hilbert space, $P\in\BH{E}$ a
+projection, and $D\in\BH{E}$ with $0\le D=PDP$. Let
+$S=(K,e,L_0,L_1)$ be a return-suppressing register of length $n$ for
+$(a,b,\varphi)$ with $0<a\le b$, as in \dref{return-register}.
+Let $p$ be the projection onto $\CC e$, $Vx=x\otimes e$,
+$\Pi=VP\adj V$, and $T=D\otimes p+P\otimes L_1+(\one-P)\otimes L_0$
+as in \dref{protected-band-hamiltonian}.
+
+\texttt{band}. For every $x\in E$ with $Px=x$,
+$T(Vx)=V(Dx)$. The operator $T$ is self-adjoint and
+$a(\one-\Pi)\le(\one-\Pi)T(\one-\Pi)$. For every $\beta\ge0$,
+\[
+ \RePart\Tr\bigl((\one-\Pi)\ee^{-\beta T}\bigr)
+ \le \dimn E\,\dimn K\,\ee^{-\beta a}.
+\]
+
+\texttt{words}. Let $1\le m\le n+1$, $A_j\in\BH{E}$ with
+$\norm{A_j}\le1$, and $t_j\in\RR$ for $1\le j\le m$. Let $q\in\RR$
+satisfy $\abs{\varphi(t_i-t_j)}\le q$ for every $i\ne j$.
+Products are in increasing index order from left to right. Write
+\[
+\begin{aligned}
+ C&=\adj V(P\otimes\one)
+    \prod_{j=1}^m\bigl(\ee^{\ii t_jT}(A_j\otimes\one)\ee^{-\ii t_jT}\bigr)
+    (P\otimes\one)V,\\
+ F&=P\prod_{j=1}^m\bigl(\ee^{\ii t_jD}(P A_j P)\ee^{-\ii t_jD}\bigr)P .
+\end{aligned}
+\]
+Then $\norm{C-F}\le 6^{m-1}(m-1)q$.
+
+\texttt{commutator}. Let $n\ge1$, $X,Y\in\BH{E}$ and $t\in\RR$.
+For $X(t)=\ee^{\ii tT}(X\otimes\one)\ee^{-\ii tT}$,
+\[
+\begin{aligned}
+ &\adj V(P\otimes\one)\comm{X(t)}{Y\otimes\one}(P\otimes\one)V
+    -\comm{\ee^{\ii tD}PXP\ee^{-\ii tD}}{PYP}\\
+ &=\varphi(-t)\ee^{\ii tD}PX(\one-P)YP
+    -\varphi(t)PY(\one-P)XP\ee^{-\ii tD}.
+\end{aligned}
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} Let $Q=\one-P$ and $R=\one-\Pi$. Then $PD=DP=D$,
+$\adj V(x\otimes z)=x\ip{e}{z}$ for all $x\in E$ and $z\in K$, and
+$\Pi=P\otimes p$. The orthogonal subspaces
+$PE\otimes\CC e$, $PE\otimes\orth{e}$ and $QE\otimes K$
+sum to $E\otimes K$, and the last two sum to the range of $R$.
+\pf Multiply $D=PDP$ by $P$ on each side and use $P^2=P$ from
+\dref{projection}. The adjoint formula follows by testing the inner
+product with $Vy$ for every $y\in E$. Since $pz=e\ip{e}{z}$ by unit
+norm of $e$, the formula for $\Pi$ follows on simple tensors.
+The three subspaces are orthogonal by the tensor inner product and
+span by expanding simple tensors using $P+Q=\one$ and
+$p+(\one-p)=\one$.
+
+\step{1}{2} The three subspaces of $\langle1\rangle1$ are invariant
+under $T$, and its actions on them are respectively $D$ under $V$,
+$\one\otimes L_1$, and $\one\otimes L_0$. Consequently $T$ is
+self-adjoint and $T(Vx)=V(Dx)$ for all $x$ with $Px=x$.
+\pf Apply \dref{protected-band-hamiltonian} to simple tensors using
+$PD=DP=D$ and the actions of $p,P,Q$ on the factors of each subspace.
+By \dref{return-register}, $L_1e=0$ and $L_1$ is self-adjoint, so
+$\ip{e}{L_1z}=\ip{L_1e}{z}=0$ for every $z\in\orth{e}$.
+The three actions are self-adjoint in their respective subspaces
+by the tensor inner product, self-adjointness of $L_0,L_1$, and
+positivity of $D$ in \dref{loewner-order}. Their orthogonality in
+$\langle1\rangle1$ implies self-adjointness of $T$.
+
+\step{1}{3} We have $aR\le RTR$.
+\pf On each of the two complementary subspaces of
+$\langle1\rangle1$ write a vector as $\sum_h u_h\otimes z_h$,
+with $(u_h)_h$ an orthonormal basis of its data factor.
+Using $\langle1\rangle2$, its quadratic form for $T$ equals
+$\sum_h\ip{z_h}{L_c z_h}$, with $c=1$ on $PE\otimes\orth{e}$
+and $c=0$ on $QE\otimes K$. The lower bounds of
+\dref{return-register} give at least $a\sum_h\norm{z_h}^2$ in
+both cases. On the first subspace $RTR-aR$ is zero, so
+\dref{loewner-order} gives the inequality. A zero summand contributes
+the empty sum.
+
+\step{1}{4} Let $B=T|_{R(E\otimes K)}-a\one$. For every $z$ in
+the range of $R$ and $\beta\ge0$,
+$0\le\ip{z}{\ee^{-\beta B}z}\le\norm{z}^2$.
+
+\step{2}{1} For each such $z$ the function
+$s\mapsto\norm{\ee^{-sB}z}^2$ has derivative
+$-2\RePart\ip{\ee^{-sB}z}{B\ee^{-sB}z}\le0$ at every real $s$.
+\pf The restriction is self-adjoint by $\langle1\rangle2$ and
+$B$ is positive by $\langle1\rangle3$. The series in
+\dref{operator-exponential} gives
+$\ee^{-hB}=\one-hB+O(h^2)$ in operator norm as $h\to0$, by bounding
+the tail by $\sum_{k\ge2}\abs{h}^k\norm{B}^k/k!$.
+The absolutely convergent Cauchy product and the binomial formula
+give $\ee^{-(s+h)B}=\ee^{-hB}\ee^{-sB}$. Substitute the first
+formula into the second and expand the squared norm to get the
+derivative. Its sign follows from \dref{loewner-order}.
+
+\step{2}{2} For each such $z$ and $\beta\ge0$,
+$\ip{z}{\ee^{-\beta B}z}=\norm{\ee^{-\beta B/2}z}^2$.
+\pf By self-adjointness of $B$ and termwise adjoints in
+\dref{operator-exponential}, $\ee^{-\beta B/2}$ is self-adjoint.
+Use the exponential product law of $\langle2\rangle1$ at
+$s=h=\beta/2$.
+
+\qedstep{2}
+\pf The mean value theorem and $\langle2\rangle1$ give
+$\norm{\ee^{-sB}z}^2\le\norm{z}^2$ for every $s\ge0$, with
+equality at $s=0$. Apply this to the squared norm in $\langle2\rangle2$.
+
+\step{1}{5} For every $\beta\ge0$ the trace of $R\ee^{-\beta T}$
+is real and belongs to $[0,\dimn E\,\dimn K\,\ee^{-\beta a}]$.
+\pf By $\langle1\rangle2$ and the series in \dref{operator-exponential},
+the exponential preserves the band and its complement. On the band
+$R\ee^{-\beta T}$ vanishes, and on the complement it is
+$\ee^{-\beta a}\ee^{-\beta B}$ by multiplying the series for
+the two commuting terms $-\beta a\one$ and $-\beta B$.
+In an orthonormal basis adapted to the band and its complement,
+$\langle1\rangle4$ thus bounds every diagonal entry between zero
+and $\ee^{-\beta a}$. The trace sums these entries. The number of
+entries is $\dimn E\,\dimn K$ because simple tensors of two
+orthonormal bases are orthonormal by the tensor inner product and
+span by expansion of simple tensors. For $E=0$ the trace is an empty
+sum and the bound is zero.
+
+\step{1}{6} Write $U(s)=\ee^{\ii sT}$, $U_D(s)=\ee^{\ii sD}$ and
+$U_c(s)=\ee^{\ii sL_c}$ for $c=0,1$. For every real $s$,
+\[
+ \begin{split}
+ U(s)VP&=VP U_D(s),\\
+ U(s)&=Q\otimes U_0(s)+P\otimes U_1(s)
+           +P(U_D(s)-\one)\otimes p .
+ \end{split}
+\]
+\pf By $\langle1\rangle2$, the series in \dref{operator-exponential}
+acts on the band by $U_D(s)$ under $V$, on $PE\otimes\orth{e}$
+by $\one\otimes U_1(s)$ and on $QE\otimes K$ by $\one\otimes U_0(s)$.
+The series and $L_1e=0$ give $U_1(s)e=e$, and $PD=DP$ gives
+$PU_D(s)=U_D(s)P$. The right sides have the same actions on
+these summands by $\langle1\rangle1$. If $P=0$, only the first
+tensor term survives. If $P=\one$, the $Q$ term vanishes.
+
+\step{1}{7} Let $1\le m\le n+1$ and fix probes and times as in
+\texttt{words}. For $1\le j<m$ let $s_j=t_{j+1}-t_j$.
+The full compressed word equals
+\[
+ U_D(t_1)P\adj V (A_1\otimes\one)
+ U(s_1)(A_2\otimes\one)\cdots U(s_{m-1})(A_m\otimes\one)
+ VP U_D(-t_m),
+\]
+with just $A_1\otimes\one$ between $\adj V$ and $V$ when $m=1$.
+\pf Use $(P\otimes\one)V=VP$ by $\langle1\rangle1$ and
+$U(-t_j)U(t_{j+1})=U(s_j)$ by the Cauchy product of the exponential
+series as in $\langle1\rangle4$. Use the first identity in
+$\langle1\rangle6$ on the right, and its adjoint at $-t_1$ on
+the left. The adjoints of exponentials follow by taking adjoints
+in the series and using self-adjointness from $\langle1\rangle2$.
+
+\step{1}{8} The estimate holds for $m=1$. If $m\ge2$, then $q\ge0$.
+\pf In $\langle1\rangle7$ for $m=1$ we have
+$\adj V(A_1\otimes\one)V=A_1$ by $\langle1\rangle1$. This gives
+the band word since $P$ commutes with $U_D(s)$ by $\langle1\rangle6$.
+The bound is zero even when $q<0$. For $m\ge2$ apply the
+hypothesis for indices $1,2$ and use nonnegativity of the
+absolute value. The empty word is outside the quantified range.
+If included, both compressed empty products are $P$ by
+$\langle1\rangle1$. Length $n=0$ forces $m=1$.
+
+\step{1}{9} Suppose $m\ge2$. The word in $\langle1\rangle7$ is a sum
+over $3^{m-1}$ choices of terms in $\langle1\rangle6$. Each summand
+is a data operator of norm at most $2^{m-1}$ multiplied by
+$\ip{e}{M_1\cdots M_{m-1}e}$, where $M_j$ is $U_0(s_j)$,
+$U_1(s_j)$, or $p$ according to the choice at $j$.
+\pf Distribute over the three choices at each index, and multiply
+tensors on simple tensors. All probes act as the identity on the
+register, so $\langle1\rangle1$ gives the scalar multiplier. The
+data factors at each index are $Q$, $P$, or $P(U_D(s_j)-\one)$,
+of norms at most $1,1,2$. Indeed $P,Q$ are orthogonal projections
+and $U_D(s_j)$ is unitary by \dref{operator-exponential}.
+Use the norm bounds on the probes and the outer factors and
+submultiplicativity of the operator norm.
+
+\step{1}{10} In $\langle1\rangle9$ the sum of terms with no
+$U_0(s_j)$ equals the band word in \texttt{words}.
+\pf Every remaining register factor fixes $e$ by $\langle1\rangle6$
+and the definition of $p$. Each choice thus has scalar one.
+Distributivity recombines its data choices at each index into
+$P+P(U_D(s_j)-\one)=PU_D(s_j)$. The band word has these very
+factors between its probes by $P^2=P$, $PU_D(s)=U_D(s)P$ from
+$\langle1\rangle6$, and the exponential product law used in
+$\langle1\rangle7$.
+
+\step{1}{11} For any choice of $\langle1\rangle9$ containing
+$U_0(s_j)$, its scalar multiplier has modulus at most $(m-1)q$.
+
+\step{2}{1} The scalar in $\langle1\rangle9$ is a product of
+matrix elements between $e$ and $e$ of the consecutive segments
+between successive $p$ factors, including the segments at the ends.
+Every factor in this scalar product has modulus at most one.
+\pf Each $p$ splits the matrix element by $pz=e\ip{e}{z}$.
+Repeated splitting gives the product. Empty segments contribute one
+and the other segments are products of unitaries, so Cauchy--Schwarz
+gives the bound.
+
+\step{2}{2} For every segment of $\langle2\rangle1$ containing
+$U_0$, the same matrix element is given by an alternating sequence
+starting and ending at colour $0$, of odd length $1\le k\le m-1$.
+Every time in that sequence has phase modulus at most $q$.
+\pf Combine each maximal consecutive run of one colour by the
+exponential product law of $\langle1\rangle7$. Remove any initial or
+final colour-$1$ run using $U_1(s)e=\adj{U_1(s)}e=e$ by
+$\langle1\rangle6$ and unitarity. A colour-$0$ run survives by the
+choice of segment. Each retained run spans consecutive positions
+$r,\dots,u$ of the original propagators, and its time is
+$\sum_{j=r}^u s_j=t_{u+1}-t_r$. Because $r<u+1\le m$, the hypothesis
+bounds its phase modulus by $q$, including when $t_r=t_{u+1}$.
+
+\qedstep{2}
+\pf Some segment contains $U_0$ by the choice of terms. For that
+segment, $k\le m-1\le n$ by $\langle2\rangle2$, so the alternating
+estimate of \dref{return-register} bounds its matrix element by
+$kq\le(m-1)q$ using $\langle1\rangle8$. The other segments have
+modulus at most one by $\langle2\rangle1$.
+
+\step{1}{12} The norm error in \texttt{words} is at most
+$6^{m-1}(m-1)q$ for all allowed $m$.
+\pf For $m=1$ use $\langle1\rangle8$. Otherwise subtract the terms
+of $\langle1\rangle10$ from the expansion in $\langle1\rangle9$.
+By $\langle1\rangle9$ and $\langle1\rangle11$ each remaining
+summand has norm at most $2^{m-1}(m-1)q$. Sum over at most
+$3^{m-1}$ choices, using $q\ge0$ from $\langle1\rangle8$.
+If $P=0$, both words are zero. If $P=\one$, all terms with $Q$
+vanish by $\langle1\rangle6$, giving equality. If $E=0$, every
+operator on $E$ is zero.
+
+\step{1}{13} For every real $s$,
+$\adj V U(s)V=PU_D(s)+\varphi(s)Q$.
+\pf Compress the second identity of $\langle1\rangle6$ using
+the simple tensor formula of $\langle1\rangle1$.
+The scalar factors are $\varphi(s),1,1$ respectively by
+\dref{return-register} and $pe=e$.
+
+\step{1}{14} For $X,Y,t$ as in \texttt{commutator}, we have
+\begin{align*}
+ \adj V(P\otimes\one)X(t)(Y\otimes\one)(P\otimes\one)V
+ &=U_D(t)PX\bigl(PU_D(-t)+\varphi(-t)Q\bigr)YP,\\
+ \adj V(P\otimes\one)(Y\otimes\one)X(t)(P\otimes\one)V
+ &=PY\bigl(PU_D(t)+\varphi(t)Q\bigr)XP U_D(-t).
+\end{align*}
+\pf For the first equation use the outside $U(t)$ on the left
+by the adjoint of $\langle1\rangle6$ at $-t$. The middle $U(-t)$
+is compressed by $\langle1\rangle13$ since the probes pass through
+$V$ and $\adj V$ on simple tensors by $\langle1\rangle1$.
+For the second equation use the outside $U(-t)$ on the right by
+$\langle1\rangle6$ and compress the middle $U(t)$ by
+$\langle1\rangle13$ and the same simple tensor identities.
+
+\step{1}{15} The difference in \texttt{commutator} equals
+$\varphi(-t)U_D(t)PXQYP-\varphi(t)PYQXP U_D(-t)$.
+\pf Subtract the second equation of $\langle1\rangle14$ from the
+first. The middle $P$ terms give the band commutator by
+$PU_D(s)=U_D(s)P$ and $P^2=P$. The middle $Q$ terms are the
+stated difference, including at $t=0$. No return bound for longer
+words is needed.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle2$, $\langle1\rangle3$ and
+$\langle1\rangle5$ give \texttt{band}. Steps $\langle1\rangle12$
+and $\langle1\rangle15$ give \texttt{words} and \texttt{commutator}.
+\end{proof}
