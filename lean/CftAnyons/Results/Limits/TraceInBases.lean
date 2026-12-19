@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Results.Limits.TraceInBases.Basic
+public import CftAnyons.Results.Limits.TraceInBases.Trace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Trace
 
