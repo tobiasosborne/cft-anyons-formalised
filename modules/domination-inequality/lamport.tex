@@ -1,0 +1,332 @@
+\modulehead{domination-inequality}{The domination defect and the cost of preparing a positive operator from one vector bound each other}
+\begin{statement}
+Let $K$ be a finite-dimensional complex inner product space, $D\subset\BH{K}$
+a subalgebra that contains $\one$ and is closed under adjoints, and
+$\Omega\in K$. Let $(\xi_j)_{j\in I}$ be an orthonormal basis of $K$ with
+$I$ finite, let $g_j\ge0$ for every $j$, and let $G\in\BH{K}$ satisfy
+$G\xi_j=g_j\xi_j$ for every $j$.
+
+\textbf{column.} For $L\ge0$ there are $A_j\in\cmt{D}$, $j\in I$, with
+\[
+ \sum_j\adj{A_j}A_j\le L\one,\qquad
+ \sum_j\norm{\sqrt{g_j}\,\xi_j-A_j\Omega}^2\le\ddef{D}{\Omega}{G}{L}.
+\]
+
+\textbf{defect\_le.} For $L\in\RR$, every family $A_j\in\cmt{D}$, $j\in I$,
+with $\sum_j\adj{A_j}A_j\le L\one$ satisfies, with $Z=\sum_jg_j=\Tr G$,
+\[
+ \ddef{D}{\Omega}{G}{L}\le
+ 2\sqrt{Z\sum_j\norm{\sqrt{g_j}\,\xi_j-A_j\Omega}^2}.
+\]
+
+\textbf{preparation.} Let $L\ge0$ and $\gamma>0$, and let $K_\gamma$ be the
+span of the $\xi_j$ with $g_j\ge\gamma$. There is a complex linear map
+$\xi\mapsto A(\xi)$ from $K$ to $\cmt D$ such that every $\xi\in K_\gamma$
+satisfies
+\[
+ \norm{A(\xi)}\le\sqrt{L/\gamma}\,\norm{\xi},\qquad
+ \norm{A(\xi)\Omega-\xi}\le\sqrt{\ddef{D}{\Omega}{G}{L}/\gamma}\,\norm{\xi}.
+\]
+\end{statement}
+
+\begin{proof}
+Let $\eta_j=\sqrt{g_j}\,\xi_j$, $Z=\sum_jg_j$ and
+$\delta=\ddef{D}{\Omega}{G}{L}$. Use the sum inner product on $K^I$.
+For effects $F\in D$, let $d(F)=\RePart\Tr(GF)-L\RePart\ip{\Omega}{F\Omega}$.
+
+\step{1}{1} For each effect $F\in D$, $d(F)\le\delta$, and for each
+$c\in\RR$, if $d(F)\le c$ for every effect $F\in D$, then $\delta\le c$.
+In particular $\delta\ge0$.
+\pf By \dref{domination-defect}, $\delta$ is the real supremum of the values
+$d(F)$ and these values have a finite common bound in absolute value. By
+\dref{effect} the set of effects contains $0\in D$, so the set of values
+is nonempty. The supremum of a nonempty bounded set of reals is an upper
+bound and is at most every upper bound. Apply the first property at
+$F=0$, where $d(0)=0$.
+
+\step{1}{2} All three outputs hold when $K=0$.
+\pf An orthonormal basis of $K=0$ has no index, since a basis vector would
+have norm one. The only effect is zero and $d(0)=0$, so $\delta=0$ by
+$\langle1\rangle1$. All operators on $K$ are zero, including the identity.
+The empty column has zero error and satisfies the order bound for every $L$.
+In defect\_le the right side is zero since both sums are empty. In preparation
+the zero linear map takes values in $\cmt D$ by \dref{commutant} and both
+norms are zero. Assume $K\ne0$ in the remaining steps.
+
+\step{1}{3} $G$ is self-adjoint and positive. For every $X\in\BH{K}$,
+$\Tr(GX)=\sum_j\ip{\eta_j}{X\eta_j}$, and $\Tr G=Z$.
+\pf On expanding vectors in the basis, the eigenvalues $g_j\in\RR$
+give $\ip{v}{Gw}=\ip{Gv}{w}$ and
+$\ip{v}{Gv}=\sum_jg_j\abs{\ip{\xi_j}{v}}^2\ge0$. Use \dref{loewner-order}.
+The trace of $GX$ in this basis is $\sum_j\ip{\xi_j}{GX\xi_j}$.
+Move $G$ to the first slot and use $G\xi_j=g_j\xi_j$ and
+$(\sqrt{g_j})^2=g_j$. Take $X=\one$ for $\Tr G=Z$.
+
+\step{1}{4} On $\BH{K}$ the Hilbert--Schmidt inner product is
+$\ip{U}{V}_2=\Tr(\adj U V)=\sum_j\ip{U\xi_j}{V\xi_j}$.
+The map $U\mapsto(U\xi_j)_j$ is an inner product preserving linear
+bijection to $K^I$.
+For all $U,V\in\BH{K}$ one has
+$\Tr(\adj U)=\conj{\Tr U}$ and $\Tr(UV)=\Tr(VU)$.
+\pf The diagonal sum for $\Tr(\adj U V)$ yields the displayed inner
+product, which is positive definite since an operator vanishing on
+every $\xi_j$ is zero. The sum formula shows that the map preserves
+inner products. It is onto since a tuple $(v_j)_j$ defines an operator
+by sending $\sum_j c_j\xi_j$ to $\sum_j c_jv_j$, bounded in finite dimension.
+Conjugation of the trace under taking adjoints
+follows by conjugating each diagonal term. For cyclicity, for $a,b\in K$
+let $R$ be the map $v\mapsto\ip{b}{v}a$. Its trace is $\ip{b}{a}$
+by orthonormal expansion. Now $UR$ uses $Ua$ in place of $a$, and $RU$
+uses $\adj U b$ in place of $b$. Both traces equal $\ip{b}{Ua}$.
+Every $V$ is the sum of these maps with $a=V\xi_j$ and $b=\xi_j$,
+since their sum agrees with $V$ on every vector by basis expansion.
+Linearity of trace proves cyclicity for every $V$.
+
+\step{1}{5} For a self-adjoint $a\in D$, every real function $f$ on $\RR$
+has a calculus value $f(a)$ that is self-adjoint and in $D$. If $f\ge0$
+on the real spectrum of $a$, then $f(a)\ge0$. In particular for every
+$a\in D$ with $a\ge0$ there is $S\in D$ with $S\ge0$ and $S^2=a$.
+\pf Let $\Sigma$ be the real spectrum of $a$. The space $K$ is complete
+since a Cauchy sequence converges in its finitely many orthonormal
+coordinates, so the Hilbert-space calculus applies.
+
+\step{2}{1} $\Sigma$ is finite.
+\pf The powers of $a$ are linearly dependent over $\RR$ because $\BH{K}$
+is finite-dimensional over $\RR$. Thus some nonzero real polynomial $p$
+satisfies $p(a)=0$. For $t\in\RR$ with $p(t)\ne0$, factor
+$p(x)-p(t)=(x-t)q(x)$ by factoring the monomial differences. On evaluating
+at $a$ one gets $(t\one-a)q(a)=p(t)\one$. The factors commute because
+both are polynomials in $a$. Hence $q(a)/p(t)$ is an inverse for
+$t\one-a$. This confines $\Sigma$ to the finite root set of $p$.
+
+\step{2}{2} For each real function $f$, $f(a)$ is a real polynomial in $a$.
+\pf By $\langle2\rangle1$ every point of $\Sigma$ is isolated, so the
+restriction of $f$ to $\Sigma$ is continuous. The polynomial
+\[
+ x\longmapsto
+ \sum_{t\in\Sigma} f(t)\prod_{\substack{s\in\Sigma\\ s\ne t}}
+                           \frac{x-s}{t-s}
+\]
+agrees with $f$ on $\Sigma$, since at $t$ the corresponding product
+is $1$ and the other summands vanish. An empty product is $1$ and an
+empty sum is $0$. By agreement on the spectrum and the polynomial rule
+of \tref{mathlib-cfc-calculus}, its value at $a$ equals $f(a)$.
+
+\step{2}{3} If $f\ge0$ on $\Sigma$, then $f(a)\ge0$.
+\pf Put $h(t)=\sqrt{\max(f(t),0)}$. On $\Sigma$, $h(t)^2=f(t)$.
+The calculus agreement and product rules in \tref{mathlib-cfc-calculus}
+give $f(a)=h(a)^2$. By $\langle2\rangle2$, $h(a)$ is a real polynomial
+in a self-adjoint operator, hence self-adjoint. Thus $h(a)^2$ is
+self-adjoint with quadratic forms $\norm{h(a)v}^2$ for every $v\in K$.
+Use \dref{loewner-order}.
+
+\qedstep{2}
+\pf The real polynomial in $\langle2\rangle2$ belongs to $D$ by closure
+under the unit, products and real linear combinations, and is
+self-adjoint. If $a\ge0$, it is self-adjoint by \dref{loewner-order} and
+the spectrum is nonnegative by \tref{mathlib-cfc-order}. Apply
+$\langle2\rangle2$ and $\langle2\rangle3$ to $t\mapsto\sqrt{\max(t,0)}$.
+Its square equals $t$ on $\Sigma$, so $S^2=a$ by the agreement, product
+and identity rules of \tref{mathlib-cfc-calculus}.
+
+\step{1}{6} Let $\ell(F)=\Tr(GF)-L\ip{\Omega}{F\Omega}$ for $F\in D$.
+There is a self-adjoint $Y\in D$ with $\Tr(YF)=\ell(F)$ for every $F\in D$.
+\pf For a finite orthonormal basis $(E_k)_k$ of $D$ in the inner product
+from $\langle1\rangle4$, take $Y=\sum_k\conj{\ell(E_k)}E_k$. It lies
+in $D$ and satisfies $\Tr(\adj Y F)=\ell(F)$ on each basis vector by
+orthonormality and on $D$ by linearity in $F$. For $F\in D$,
+$\ell(\adj F)=\conj{\ell(F)}$ by self-adjointness of $G$ from
+$\langle1\rangle3$, the trace identities from $\langle1\rangle4$ and
+the adjoint identity in the vector term. Taking the conjugate of
+$\Tr(\adj Y\,\adj F)=\ell(\adj F)$ and using the trace identities gives
+$\Tr(YF)=\ell(F)$. Thus $\ip{Y-\adj Y}{F}_2=0$ for every $F\in D$.
+Take $F=Y-\adj Y\in D$. Positive definiteness in $\langle1\rangle4$
+implies $Y=\adj Y$.
+
+\step{1}{7} There are $\Delta,S\in D$ with
+$\Delta\ge0$, $\Delta\ge Y$, $S\ge0$, $S^2=\Delta$, and
+$\Tr\Delta\le\delta$ with real trace.
+\pf Let $f(t)=\max(t,0)$ and let $p(t)$ be $1$ for $t>0$ and $0$ for
+$t\le0$. Put $\Delta=f(Y)$ and $P=p(Y)$. By $\langle1\rangle5$ both
+operators lie in $D$, and the nonnegative functions $f$, $f-\mathrm{id}$,
+$p$, and $1-p$ give $\Delta\ge0$, $\Delta-Y\ge0$, $P\ge0$, and
+$\one-P\ge0$, using the sum, identity and polynomial rules of
+\tref{mathlib-cfc-calculus}. Thus $P$ is an effect by \dref{effect}.
+The pointwise identity $tp(t)=f(t)$ gives $YP=\Delta$ by the same
+calculus. By $\langle1\rangle6$ and self-adjointness of $\Delta$,
+$\Tr\Delta=\RePart\Tr(YP)=d(P)\le\delta$ by $\langle1\rangle1$.
+Take $S$ from $\langle1\rangle5$ with $a=\Delta$.
+
+\step{1}{8} For every $F\in D$,
+\[
+ \sum_j\norm{F\eta_j}^2\le L\norm{F\Omega}^2+\norm{FS}_2^2 .
+\]
+\pf Apply $\langle1\rangle3$ to $X=\adj F F$ and
+$\langle1\rangle6$ to $\adj F F\in D$. They give the sum of squares as
+$L\norm{F\Omega}^2+\RePart\Tr(Y\adj F F)$.
+By $\langle1\rangle7$, $F(\Delta-Y)\adj F$ has nonnegative quadratic
+forms, tested using $\adj F v$ in \dref{loewner-order}. Its trace is
+the sum of those forms on the basis, and by cyclicity from
+$\langle1\rangle4$ is $\Tr((\Delta-Y)\adj F F)$. This proves the
+inequality since
+$\Tr(\Delta\adj F F)=\Tr(S\adj F FS)=\norm{FS}_2^2$ by
+$S=\adj S$, $S^2=\Delta$ and $\langle1\rangle4$.
+
+\step{1}{9} If $L\ge0$, there is a linear contraction $T:K\oplus\BH{K}\to K^I$
+intertwining the left actions of $D$, with
+$T(\sqrt L F\Omega,FS)=(F\eta_j)_j$ for every $F\in D$.
+\pf Use the sum inner product on the domain with the Hilbert--Schmidt
+inner product from $\langle1\rangle4$ in its second component.
+For $B\in D$ let its domain action be $(v,X)\mapsto(Bv,BX)$ and its
+target action be $(v_j)_j\mapsto(Bv_j)_j$.
+
+\step{2}{1} Let $U(F)=(\sqrt L F\Omega, FS)$ and $V(F)=(F\eta_j)_j$
+for $F\in D$. Then $W=U(D)$ is a subspace and
+$U(F)\mapsto V(F)$ defines a linear contraction $T_0:W\to K^I$.
+\pf Both $U$ and $V$ are complex linear on $D$, so $W$ is a subspace.
+By $\langle1\rangle8$ and $L\ge0$, $\norm{V(F)}^2\le\norm{U(F)}^2$.
+If $U(F)=U(F')$, use this at $F-F'$ to get $V(F)=V(F')$.
+Linearity then follows from the linearity of $U,V$ on representatives,
+and the same inequality gives contractivity on all of $W$.
+
+\step{2}{2} For each $B\in D$, its domain action preserves $W$ and
+$\orth W$, and $T_0$ intertwines its action on $W$ with its target action.
+\pf The actions send $U(F)$ to $U(BF)$ and $V(F)$ to $V(BF)$, with
+$BF\in D$. This proves preservation of $W$ and the intertwining identity
+for $T_0$. The domain action of $\adj B$ is the adjoint of the domain
+action of $B$: in the second summand
+$\ip{X}{BZ}_2=\Tr(\adj X BZ)=\ip{\adj B X}{Z}_2$,
+and the first uses the adjoint identity on $K$. Since $\adj B\in D$,
+this adjoint action preserves $W$. Therefore the action of $B$
+on any $w'\in\orth W$ is orthogonal to each $w\in W$ by the adjoint
+identity, proving invariance of $\orth W$.
+
+\qedstep{2}
+\pf Each domain vector has a unique decomposition $w+w'$ with
+$w\in W$ and $w'\in\orth W$. For existence take the finite orthonormal
+expansion along a basis of $W$ and subtract it, and for uniqueness a
+vector in $W\cap\orth W$ has norm zero. Define $T(w+w')=T_0w$. The
+decomposition is linear by uniqueness, and Pythagoras and
+$\langle2\rangle1$ give $\norm{T(w+w')}\le\norm w\le\norm{w+w'}$.
+By $\langle2\rangle2$ the action of $B$ preserves both summands and $T_0$
+intertwines on the first, so $T$ intertwines on the whole domain. Its
+prescribed values follow from $\langle2\rangle1$.
+
+\step{1}{10} (\textbf{column}) If $L\ge0$, the operators
+$A_jv=\sqrt L\,(T(v,0))_j$ satisfy all the column bounds.
+\pf Insertion into the first domain summand and extraction of the $j$th
+target component respect the two actions in $\langle1\rangle9$.
+Its intertwining identity therefore gives $A_jB=BA_j$ for every
+$B\in D$, hence $A_j\in\cmt D$ by \dref{commutant}. These are bounded by
+contractivity of $T$ and of the insertions and extractions in the sum
+norms. For every $v\in K$,
+\[
+ \sum_j\norm{A_jv}^2=L\norm{T(v,0)}^2\le L\norm v^2.
+\]
+Since $L\in\RR$ and each $\adj{A_j}A_j$ is self-adjoint, this is the
+order bound by \dref{loewner-order}. Taking $F=\one$ in
+$\langle1\rangle9$ gives $T(\sqrt L\,\Omega,S)=(\eta_j)_j$. By linearity
+the vector $(\eta_j-A_j\Omega)_j$ equals $T(0,S)$, so its squared
+norm is at most $\norm S_2^2=\Tr\Delta\le\delta$ by
+$\langle1\rangle4$ and $\langle1\rangle7$.
+
+\step{1}{11} (\textbf{defect\_le}) For any real $L$ and any admissible
+column let $e=\sum_j\norm{\eta_j-A_j\Omega}^2$. Then $\delta\le2\sqrt{Ze}$.
+\pf Fix the column. Its order bound implies
+$\sum_j\norm{A_jx}^2\le L\norm x^2$ for every $x$ by \dref{loewner-order}.
+For $x\ne0$ this forces $L\ge0$, so the quantified conclusion is vacuous
+for $L<0$ on $K\ne0$.
+
+\step{2}{1} For each effect $F\in D$ there exist $u,v\in K^I$ with
+$\norm u^2\le Z$, $\norm{u-v}^2\le e$, and
+$d(F)\le\norm u^2-\norm v^2$.
+\pf Let $S_F\in D$ be the positive square root from $\langle1\rangle5$.
+For all $x$, $\norm{S_Fx}^2=\ip{x}{Fx}\le\norm x^2$ by
+\dref{effect} and \dref{loewner-order}. Take
+$u=(S_F\eta_j)_j$ and $v=(S_FA_j\Omega)_j$. Contractivity of $S_F$
+gives $\norm u^2\le\sum_j\norm{\eta_j}^2=Z$ and $\norm{u-v}^2\le e$.
+By $\langle1\rangle3$, $\norm u^2=\Tr(GF)$. Since $S_F\in D$,
+\dref{commutant} gives $S_FA_j\Omega=A_jS_F\Omega$ for every $j$.
+Thus the order bound at $S_F\Omega$ yields
+$\norm v^2\le L\norm{S_F\Omega}^2=L\ip{\Omega}{F\Omega}$.
+These two trace and form expressions are real, giving the inequality
+for $d(F)$.
+
+\step{2}{2} Every effect $F\in D$ satisfies $d(F)\le2\sqrt{Ze}$.
+\pf Use $u,v$ from $\langle2\rangle1$. If $\norm u\le\norm v$ then
+$d(F)\le0\le 2\sqrt{Ze}$ since $Z,e\ge0$. Otherwise
+$0<\norm u-\norm v\le\norm{u-v}\le\sqrt e$ by the triangle inequality,
+and $\norm u+\norm v\le 2\norm u\le2\sqrt Z$. Factor the difference
+of squares and use $\sqrt Z\sqrt e=\sqrt{Ze}$ for the two nonnegative
+factors.
+
+\qedstep{2}
+\pf The bound from $\langle2\rangle2$ is uniform over the effects, so
+$\langle1\rangle1$ bounds their supremum $\delta$ by $2\sqrt{Ze}$.
+
+\step{1}{12} (\textbf{preparation}) For $L\ge0$ and $\gamma>0$, the
+column of $\langle1\rangle10$ gives a linear map on $K$ into $\cmt D$
+with the required bounds on $K_\gamma$.
+\pf Let $J=\{j\in I:g_j\ge\gamma\}$. For $\xi\in K$ let
+$c_j(\xi)=\ip{\xi_j}{\xi}/\sqrt{g_j}$ for $j\in J$ and $c_j(\xi)=0$
+otherwise.
+
+\step{2}{1} The coefficients $c_j$ are linear and satisfy
+$\sum_j\abs{c_j(\xi)}^2\le\norm\xi^2/\gamma$ for every $\xi\in K$.
+If $\xi\in K_\gamma$, then $\xi=\sum_jc_j(\xi)\eta_j$.
+\pf On $J$, $g_j\ge\gamma>0$, so the denominator is nonzero and the
+coefficient is linear in $\xi$. Outside $J$ the coefficient is zero.
+For $j\in J$, $\abs{c_j(\xi)}^2=\abs{\ip{\xi_j}{\xi}}^2/g_j
+\le\abs{\ip{\xi_j}{\xi}}^2/\gamma$; summing and using the orthonormal
+expansion gives the stated bound. Each $\xi_j$ outside $J$ is
+orthogonal to the span defining $K_\gamma$, so for $\xi$ in that
+span the orthonormal expansion only uses $J$. There the factor
+$\sqrt{g_j}$ cancels in $c_j(\xi)\eta_j$, giving the identity.
+
+\step{2}{2} The map $A(\xi)=\sum_jc_j(\xi)A_j$ is linear on $K$, has
+values in $\cmt D$, and satisfies
+$\norm{A(\xi)}\le\sqrt{L/\gamma}\,\norm{\xi}$ for every $\xi\in K$.
+\pf Linearity follows from $\langle2\rangle1$. Every sum commutes with
+$D$ by \dref{commutant} and $\langle1\rangle10$. For $x\in K$, the
+triangle and Cauchy--Schwarz inequalities give
+\[
+ \norm{A(\xi)x}\le
+  \left(\sum_j\abs{c_j(\xi)}^2\right)^{1/2}
+  \left(\sum_j\norm{A_jx}^2\right)^{1/2}
+ \le\sqrt{L/\gamma}\,\norm\xi\norm x
+\]
+by $\langle2\rangle1$ and the quadratic bound in $\langle1\rangle10$.
+This pointwise bound gives the operator norm bound.
+
+\qedstep{2}
+\pf For $\xi\in K_\gamma$, $\langle2\rangle1$ gives
+$A(\xi)\Omega-\xi=\sum_jc_j(\xi)(A_j\Omega-\eta_j)$.
+The triangle and Cauchy--Schwarz inequalities bound its norm by
+$(\sum_j\abs{c_j(\xi)}^2)^{1/2}(\sum_j\norm{A_j\Omega-\eta_j}^2)^{1/2}$.
+Apply $\langle2\rangle1$ and $\langle1\rangle10$ to get the upper
+bound $\sqrt{\delta/\gamma}\,\norm{\xi}$. The first bound and linear
+map properties are $\langle2\rangle2$.
+
+\step{1}{13} If $L=0$ or $\Omega=0$, then $\delta=Z$ and for $L\ge0$
+the zero column meets the bounds. If all $g_j=0$ and $L\ge0$, then
+$\delta=0$ and the zero column has zero error. Each index with $g_j=0$
+is omitted from the preparation sum, and if $J$ of $\langle1\rangle12$ is empty then the
+preparation map is zero on $K$ and $K_\gamma=\{0\}$.
+\pf For $L=0$ or $\Omega=0$, only the trace term remains in $d(F)$.
+It is at most $Z$ by $\langle1\rangle3$ and $F\le\one$, which gives
+$\ip{\eta_j}{F\eta_j}\le\norm{\eta_j}^2$ for each $j$ by
+\dref{loewner-order}. Equality holds for the identity effect.
+Apply both bounds in $\langle1\rangle1$. The zero column has error
+$\sum_j\norm{\eta_j}^2=Z$ and order bound $0\le L\one$. If all $g_j=0$,
+then every $\eta_j$ is zero by its definition, and the trace term is
+zero by $\langle1\rangle3$. For $L\ge0$ the remaining term is
+nonpositive for every effect by \dref{effect} and \dref{loewner-order}.
+Thus $\delta=0$ by $\langle1\rangle1$. Finally $\gamma>0$ excludes
+$g_j=0$ from $J$. When $J$ is empty all the coefficients defined
+in $\langle1\rangle12$ vanish and the span of the empty set is zero.
+
+\qedstep{1}
+\pf The outputs on $K\ne0$ are $\langle1\rangle10$,
+$\langle1\rangle11$ and $\langle1\rangle12$, with degenerate data
+covered by $\langle1\rangle13$. The zero-space case is $\langle1\rangle2$.
+\end{proof}
