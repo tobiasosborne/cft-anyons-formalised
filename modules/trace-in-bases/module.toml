@@ -2,13 +2,14 @@ id = "trace-in-bases"
 title = "Traces of positive and of trace class operators in orthonormal bases"
 kind = "lemma"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "9b031ad71a96e7d2f7b4af23be47fb00e55f78465f81bd31f9a10b8e6a1b26c1"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.TraceInBases"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''Helper for L60; the source uses these facts without proof. Route of the proof (Opus, 2026-12-19), which needs no functional calculus: `finite` first, from extended-trace-norm.finite_dim and trace-norm.pos;
 `basis` through the finite sections P_F X P_F, the trace formula, the isometry output and lower semicontinuity along the finite subsets; `few_large` by counting an orthonormal family in V, without X ≥ 0, so that hypothesis was dropped;
 `trace`: summability and the bound are testing sums with e = f = b; for invariance cut T by a near-optimal pair of families into a finite sum of rank-one operators, where Parseval applies, and a rest of trace norm at most ε.
@@ -67,7 +68,7 @@ lean = "CftAnyons.extendedTraceNorm_eq_tsum"
 
 [[output]]
 name = "finite"
-type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : extendedTraceNorm X = ENNReal.ofReal (LinearMap.trace ℂ H X).re'''
+type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : extendedTraceNorm X = ENNReal.ofReal (LinearMap.trace ℂ H X).re ∧ 0 ≤ (LinearMap.trace ℂ H X).re ∧ (LinearMap.trace ℂ H X).im = 0'''
 statement = '''If $H$ is finite-dimensional and $X\ge0$ in $\BH{H}$, then $\xtnorm{X}=\Tr X$, and $\Tr X$ is a nonnegative real number.'''
 lean = "CftAnyons.extendedTraceNorm_eq_trace"
 
@@ -80,6 +81,7 @@ lean = "CftAnyons.finrank_le_of_extendedTraceNorm"
 [[output]]
 name = "trace"
 type = '''(T : H →L[ℂ] H) (hT : extendedTraceNorm T ≠ ⊤) (b : HilbertBasis κ ℂ H) (V : H →ₗᵢ[ℂ] H') (b' : HilbertBasis κ' ℂ H') : Summable (fun n ↦ ⟪b n, T (b n)⟫_ℂ) ∧ ‖∑' n, ⟪b n, T (b n)⟫_ℂ‖ₑ ≤ extendedTraceNorm T ∧
+  Summable (fun n ↦ ⟪b' n, (V.toContinuousLinearMap ∘L T ∘L (V.toContinuousLinearMap)†) (b' n)⟫_ℂ) ∧
   ∑' n, ⟪b' n, (V.toContinuousLinearMap ∘L T ∘L (V.toContinuousLinearMap)†) (b' n)⟫_ℂ = ∑' n, ⟪b n, T (b n)⟫_ℂ'''
-statement = '''Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$ and $(b_n)$ an orthonormal basis of $H$. Then $\sum_n\ip{b_n}{Tb_n}$ converges absolutely and its absolute value is at most $\xtnorm{T}$. If $V\colon H\to H'$ is an isometry into a Hilbert space with orthonormal basis $(b'_n)$, then $\sum_n\ip{b'_n}{VT\adj{V}b'_n}=\sum_n\ip{b_n}{Tb_n}$. For $V=\one$ this says that the sum does not depend on the basis.'''
+statement = '''Let $T\in\BH{H}$ with $\xtnorm{T}<\infty$ and $(b_n)$ an orthonormal basis of $H$. Then $\sum_n\ip{b_n}{Tb_n}$ converges absolutely and its absolute value is at most $\xtnorm{T}$. If $V\colon H\to H'$ is an isometry into a Hilbert space with orthonormal basis $(b'_n)$, then $\sum_n\ip{b'_n}{VT\adj{V}b'_n}$ converges absolutely as well and $\sum_n\ip{b'_n}{VT\adj{V}b'_n}=\sum_n\ip{b_n}{Tb_n}$. For $V=\one$ this says that the sum does not depend on the basis.'''
 lean = "CftAnyons.summable_inner_of_extendedTraceNorm"
