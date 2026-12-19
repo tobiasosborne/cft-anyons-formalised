@@ -25,6 +25,7 @@ import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DominationDefect
+import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FilteredDensity
@@ -44,6 +45,7 @@ import CftAnyons.Defs.GevreyFourierBound
 import CftAnyons.Defs.GevreyNorm
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
+import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
