@@ -1,0 +1,187 @@
+\modulehead{strip-combinations}{E1 item 5. Real combinations of strip generators are essentially self-adjoint}
+\begin{statement}
+Let a strip system of order \(R\ge1\) along a nontrivial filter \(l\)
+be given (\dref{strip-system}). Let \(A_p=\Gen{X_p}\),
+\(P=\one+A_0\) on \(\Pdom{X_0}{1}\) and \(E=\Esm{X_0}\).
+
+\textbf{combinations.} For a finite set \(F\) of labels and
+\(\beta_p\in\RR\) for \(p\in F\), let
+\(B=\sum_{p\in F}\beta_p A_p\) with domain \(E\).
+Then \(\clo{B}\) is self-adjoint and
+\(\Pdom{X_0}{1}\subset\Dom\clo{B}\).
+
+\textbf{currents.} If \(R\ge2\), for finite sets \(F,G\) of labels
+and \(\beta_p,\gamma_q\in\RR\) for \(p\in F,q\in G\), let
+\[
+  B=\sum_{p\in F}\beta_p A_p+
+     \sum_{q\in G}\gamma_q\ii(A_0A_q-A_qA_0)
+  \quad\text{with domain }E.
+\]
+Then \(\clo{B}\) is self-adjoint and
+\(\Pdom{X_0}{1}\subset\Dom\clo{B}\).
+\end{statement}
+
+\begin{proof}
+Let \(Q=\lres{X_0}\) and \(D_s=\Pdom{X_0}{s}\) for \(s\in\NN\).
+
+\step{1}{1} The operator \(Q\) is bounded, positive and injective.
+Moreover, \(P=Q^{-1}\) on \(D_1=\ran{Q}\), \(P\) is symmetric there,
+and each \(A_p\) is self-adjoint with \(D_1\subset\Dom A_p\).
+\pf \mref{strip-limits.kernels} gives that every \(X_p\) is an
+injective positive contraction and gives the domain inclusion.
+Apply \mref{strip-generator-calculus.basic} at \(p=0\) for \(Q\)
+and at every \(p\) for self-adjointness of \(A_p\).
+By \dref{strip-generator} and \dref{power-domain},
+\(P(Qv)=v\) for every \(v\in\Hlim\) and its domain is \(D_1\).
+The sum \(\one+A_0\) is symmetric on this domain by
+self-adjointness of \(A_0\).
+
+\step{1}{2} The subspace \(E\) is contained in \(D_1\) and
+\(PE\subset E\). For \(s\in\NN\), \(P(D_{s+1})\subset D_s\),
+and for \(x\in D_2\), \(P^2x=P(Px)\).
+\pf By \dref{smooth-domain} and \dref{power-domain},
+\(E=\bigcap_{s\in\NN}D_s\) and \(D_s=\ran{Q^s}\).
+If \(x=Q^{s+1}v\), then \(Px=Q^s v\) by \(\langle1\rangle1\).
+For \(s=1\) this gives \(Px\in D_1\) and \(P(Px)=v=P^2x\).
+On \(E\) the inclusion for every \(s\) puts \(Px\in E\).
+In particular, \(Qu\in E\) implies \(u=P(Qu)\in E\).
+
+\step{1}{3} For every \(w\in\Hlim\) and \(\varepsilon>0\) there is
+\(v\in\Hlim\) with \(Qv\in E\) and \(\norm{v-w}<\varepsilon\).
+\pf Use \mref{strip-generator-calculus.powers} at \(X_0\),
+\(s=1,\tau=1\), with the strip hypotheses from
+\mref{strip-limits.kernels}. The heat-core clause gives \(u,v\)
+with \(X_0u=Qv\) and \(\norm{v-w}<\varepsilon\). Its range clause
+gives \(X_0u\in E\). This is density in \(D_1\) for the norm
+\(\norm{Px}\), since \(P(Qv)=v\) by \(\langle1\rangle1\).
+
+\step{1}{4} For every real \(\delta>0\), the bounded operator
+\(R_\delta=(Q+\delta\one)^{-1}Q\) is defined and maps \(E\) into
+\(E\). It equals \((\one+\delta P)^{-1}\).
+\pf Let \(q(t)=(1-\log t)^{-1}\) for \(0<t\le1\) and \(q(0)=0\),
+the symbol of \(Q\). The value of \(t\mapsto(q(t)+\delta)^{-1}\)
+at \(X_0\) is a two-sided inverse of \(Q+\delta\one\) by
+\tref{mathlib-cfc-calculus} and the pointwise product with
+\(q+\delta\). It commutes with \(Q\) by the same calculus.
+For each \(s\), an \(x\in E\) can be written \(x=Q^s v_s\)
+by \(\langle1\rangle2\). Then \(R_\delta x=Q^s R_\delta v_s\)
+lies in \(D_s\). This proves the required invariance for the ring
+inverse times \(Q\).
+For \(z\in\Hlim\), \(R_\delta z=Q(Q+\delta\one)^{-1}z\in D_1\)
+and \((\one+\delta P)R_\delta z=z\) by \(\langle1\rangle1\).
+For \(x=Qv\in D_1\), \((\one+\delta P)x=(Q+\delta\one)v\)
+and \(R_\delta(\one+\delta P)x=Qv=x\). These identities give
+the asserted inverse on the domain \(D_1\).
+
+Let \(B_0x=\sum_{p\in F}\beta_p A_p x\) on \(E\) and
+\(C_0=\sum_{p\in F}\abs{\beta_p}(c_{0,p}+c_{1,p})\).
+
+\step{1}{5} The operator \(B_0\) is complex linear and symmetric
+on \(E\), and \(B_0 E\subset D_1\).
+\pf By \(\langle1\rangle1\) and \(\langle1\rangle2\), each
+\(A_p\) is defined on \(E\). Their restrictions to \(E\) are
+linear, and their symmetry transfers to the sum because
+\(\beta_p=\conj{\beta_p}\).
+Apply \mref{strip-commutators.powers} at \(s=1\le R\) to
+\(x\in E\subset D_2\), obtaining \(A_p x\in D_1\).
+The sum is in the subspace \(D_1\), including the zero sum
+on \(E\) when \(F\) is empty.
+
+\step{1}{6} For every \(x\in E\),
+\(\norm{B_0x}+\norm{PB_0x-B_0Px}\le C_0\norm{Px}\).
+\pf By \(\langle1\rangle5\), \(PB_0x\) is defined on these
+values in \(D_1\). By \(\langle1\rangle2\), \(Px\in E\), the
+domain of \(B_0\). Expand the difference as
+\(\sum_{p\in F}\beta_p(PA_p x-A_pPx)\) by linearity on these domains.
+The \(r=0\) case of \mref{strip-commutators.commutators}
+bounds \(\norm{A_p x}\) by \(c_{0,p}\norm{Px}\). The \(r=1\) case
+bounds \(\norm{PA_p x-A_pPx}\) by \(c_{1,p}\norm{Px}\).
+The triangle inequality gives the displayed combined bound.
+
+\step{1}{7} Assume \(R\ge2\). For each \(q\), let \(T_q\) on \(E\)
+be given by \(T_q x=\ii(PA_q x-A_qPx)\). It is complex linear,
+\(T_q E\subset D_1\), and \(T_q x=\ii(A_0A_q x-A_qA_0 x)\).
+\pf By \mref{strip-commutators.powers} at \(s=2\le R\) on
+\(x\in E\subset D_3\), \(A_q x\in D_2\). Hence \(PA_q x\in D_1\)
+by \(\langle1\rangle2\), and \(A_0A_q x\) is defined because
+\(D_2=\ran{Q^2}\subset\ran{Q}=\Dom A_0\).
+Since \(Px\in E\subset D_2\), the \(s=1\) case of the same input
+gives \(A_qPx\in D_1\). The difference and its scalar multiple
+lie in \(D_1\) and are linear in \(x\) on \(E\).
+Moreover \(A_0x=Px-x\in E\subset\Dom A_q\).
+Expand \(PA_q x=A_qx+A_0A_qx\) on \(D_1\) and
+\(A_qPx=A_qx+A_qA_0x\) using linearity on \(\Dom A_q\).
+Subtract to obtain the stated identity.
+
+\step{1}{8} Under \(R\ge2\), \(T_q\) is symmetric on \(E\) for each \(q\).
+\pf For \(x,y\in E\), \(\langle1\rangle7\) puts \(A_qx,A_qy\) in
+\(D_1\), and \(\langle1\rangle2\) gives \(Px,Py\in E\subset\Dom A_q\).
+Using the symmetry from \(\langle1\rangle1\) on each of these
+domains yields
+\[
+  \ip{x}{PA_q y-A_qPy}
+    =\ip{Px}{A_q y}-\ip{A_q x}{Py}
+    =\ip{A_qPx-PA_q x}{y}.
+\]
+Multiplying by \(\ii\) gives \(\ip{x}{T_q y}=\ip{T_q x}{y}\),
+since \(\conj{\ii}=-\ii\) in the first slot.
+
+\step{1}{9} Under \(R\ge2\), for each \(q\) and \(x\in E\),
+\[
+  \norm{T_qx}\le c_{1,q}\norm{Px},\qquad
+  \norm{PT_qx-T_qPx}\le c_{2,q}\norm{Px}.
+\]
+\pf The order \(r=1\) case of \mref{strip-commutators.commutators}
+and \(\abs{\ii}=1\) give the first bound.
+For the second, \(T_qx\in D_1\) and \(Px\in E\) by
+\(\langle1\rangle7\) and \(\langle1\rangle2\), respectively.
+Expand by linearity on these domains to get
+\[
+  PT_qx-T_qPx=\ii(P^2A_qx-2P A_qPx+A_qP^2x).
+\]
+Here \(A_qx\in D_2\) and \(A_qPx\in D_1\) by \(\langle1\rangle7\),
+and \(P^2x=P(Px)\in E\subset\Dom A_q\) by \(\langle1\rangle2\).
+The order \(r=2\) case of \mref{strip-commutators.commutators}
+bounds the norm of the alternating sum in parentheses.
+
+\step{1}{10} Under \(R\ge2\), let \(B=B_0+\sum_{q\in G}\gamma_q T_q\)
+on \(E\). Then \(B\) is complex linear and symmetric with \(BE\subset D_1\),
+and for \(x\in E\),
+\[
+  \norm{Bx}+\norm{PBx-BPx}\le C\norm{Px},
+  \qquad C=C_0+\sum_{q\in G}\abs{\gamma_q}(c_{1,q}+c_{2,q}).
+\]
+\pf The domain, linearity and symmetry follow from
+\(\langle1\rangle5\), \(\langle1\rangle7\) and \(\langle1\rangle8\)
+using reality of \(\gamma_q\) and the subspace property of \(D_1\).
+Since \(BE\subset D_1\) and \(PE\subset E\), linearity permits
+\(PBx-BPx=(PB_0x-B_0Px)+\sum_{q\in G}\gamma_q(PT_qx-T_qPx)\).
+Apply \(\langle1\rangle6\) and \(\langle1\rangle9\) and sum the
+norm bounds. If \(G\) is empty the added sum is zero on \(E\) and
+\(C=C_0\). An index in both \(F\) and \(G\) contributes separately
+to the two sums.
+
+\step{1}{11} The criterion gives the claimed closure and domain
+inclusion for \(B_0\), and for \(B\) when \(R\ge2\).
+\pf Let \(L\) denote \(B_0\) or \(B\), with its corresponding
+constant \(C_0\) or \(C\).
+The hypotheses on \(Q\) and \(P\) are \(\langle1\rangle1\).
+The domain \(E\) lies in \(D_1\), is \(P\)-invariant by
+\(\langle1\rangle2\), satisfies the core condition by
+\(\langle1\rangle3\), and is invariant under the required
+regularising inverse by \(\langle1\rangle4\).
+The operator \(L\) is linear, symmetric and \(LE\subset D_1\)
+by \(\langle1\rangle5\) or \(\langle1\rangle10\).
+Given \(Qu\in E\) and \(Qv=L(Qu)\), one has \(P(Qu)=u\in E\)
+and \(PL(Qu)=v\) by \(\langle1\rangle1\) and \(\langle1\rangle2\).
+The norm bound of \(\langle1\rangle6\) or \(\langle1\rangle10\)
+at \(x=Qu\) therefore bounds \(\norm{L(Qu)}+\norm{v-Lu}\) by the
+chosen constant times \(\norm{u}\), the preimage inequality.
+Apply \mref{commutator-criterion.essentially_selfadjoint} to obtain
+self-adjointness of \(\clo{L}\) and
+\(D_1=\ran{Q}\subset\Dom\clo{L}\).
+
+\qedstep{1} \pf Step \(\langle1\rangle11\) proves
+\textbf{combinations} with \(L=B_0\) and \textbf{currents} with
+\(L=B\), using \(\langle1\rangle7\) to identify the current terms.
+\end{proof}

@@ -1,0 +1,211 @@
+\modulehead{strip-commutators}{E1 item 3. Commutator bounds pass to the limit generators}
+\begin{statement}
+Let a strip system of order \(R\ge1\) along a nontrivial filter \(l\) be
+given (\dref{strip-system}). Let \(A_p=\Gen{X_p}\) and \(P=\one+A_0\).
+For \(s\in\NN\), let \(C_{s,p}=\sum_{a=0}^s\binom{s}{a}c_{a,p}\).
+
+\textbf{powers.} For every label \(p\), \(0\le s\le R\) and
+\(x\in\Pdom{X_0}{s+1}\), \(A_p x\in\Pdom{X_0}{s}\) and
+\(\norm{P^s A_p x}\le C_{s,p}\norm{P^{s+1}x}\).
+
+\textbf{commutators.} For every label \(p\), \(0\le r\le R\) and
+\(x\in\Esm{X_0}\), all terms below are defined and
+\[
+  \norm{\sum_{j=0}^r\binom rj(-1)^j P^{r-j}A_pP^j x}
+    \le c_{r,p}\norm{Px}.
+\]
+\end{statement}
+
+\begin{proof}
+Let \(A_{i,p}=\Gen{X_{i,p}}\), \(P_i=\one+A_{i,0}\),
+\(Q_i=\lres{X_{i,0}}\), and \(Q=\lres{X_0}\).
+
+\step{1}{1} All stage and limit strips are injective positive
+contractions. Each \(P^a\) is symmetric and closed on \(\ran{Q^a}\),
+\(P^0=\one\) has full domain, and \(P^aP^b=P^{a+b}\) on
+\(\ran{Q^{a+b}}\). The corresponding claims hold for \(P_i^a\)
+with \(Q_i\). Also \(\ran{Q}\) is dense in \(\Hlim\).
+\pf The stage properties are in \dref{strip-system} and the limit
+properties follow from \mref{strip-limits.kernels}.
+By \mref{strip-generator-calculus.basic} each log-resolvent is
+injective, bounded and self-adjoint. By \dref{power-domain},
+the graph equation for \(P^a\) is \(u=Q^a v\) for the input \(u\)
+and output \(v\). Boundedness gives closedness in product norm,
+and at \(a=0\) the equation is \(u=v\). For \(u=Q^a u'\) and
+\(v=Q^a v'\), self-adjointness of \(Q^a\) gives
+\(\ip{P^a u}{v}=\ip{u'}{Q^a v'}=\ip{u}{P^a v}\).
+For \(z=Q^{a+b}v\), factorisation gives \(P^b z=Q^a v\), so
+\(P^aP^b z=v=P^{a+b}z\). The identical graph equation with \(Q_i\)
+in place of \(Q\) gives each stage claim by the same equalities.
+The range of \(Q\) is \(\Dom A_0\) by \dref{strip-generator},
+which is dense by \mref{strip-generator-calculus.basic}.
+
+\step{1}{2} For \(p\), \(\tau>0\) and \(\xi\in\Hlim\), let
+\(y=X_0^\tau\xi\) and \(x_i=X_{i,0}^\tau\adj{\Emb{i}}\xi\).
+Then \(x_i\in\Esm{X_{i,0}}\), \(y\in\Esm{X_0}\),
+\(\Emb{i}P_i^a x_i\to P^a y\) in norm along \(l\) for all
+\(a\in\NN\), and \(\Emb{i}A_{i,p}x_i\to A_p y\) in norm along \(l\).
+\pf Apply \mref{strip-limits.heat_lifts} at every \(a\) and
+\dref{smooth-domain} for the smoothness of \(y\). With \(a=0\) the
+norm convergence is \(\Emb{i}x_i\to y\).
+With \(a=2\), isometry gives \(\norm{P_i^2 x_i}\le\norm{P^2y}+1\)
+eventually along \(l\). Since \(x_i\in\Pdom{X_{i,0}}{2}\),
+\mref{strip-words.words} with \(k=1\le R\) yields the generator
+convergence and the stage and limit generator domains for these inputs.
+
+\step{1}{3} For \(1\le s\le R\) and \(y\) as in \(\langle1\rangle2\),
+let \(v=A_p y\) and \(v_i=A_{i,p}x_i\). There exist continuous real
+functions \(g_m,h_m\) on \([0,1]\), \(m\ge1\), satisfying
+\[
+  q^s g_m=h_m,\qquad 0\le h_m\le1,\qquad
+  \norm{g_m(X_0)v}\le C_{s,p}\norm{P^{s+1}y},
+\]
+where \(q(t)=(1-\log t)^{-1}\) for \(0<t\le1\) and \(q(0)=0\).
+\pf Let \(\chi(u)=\max(0,\min(1,2-u))\) for \(u\ge0\), and for
+\(t>0\) let \(h_m(t)=\chi(2^{-m}/q(t))\),
+\(g_m(t)=q(t)^{-s}h_m(t)\). Set both functions to zero at zero.
+They vanish near zero, since \(q\) tends to zero there and
+\(\chi=0\) on \([2,\infty)\). This proves continuity and the stated
+pointwise identities.
+Since \(x_i\in\Pdom{X_{i,0}}{s+1}\) and \(s\le R\),
+\mref{strip-words.lattice} puts \(v_i\in\Pdom{X_{i,0}}{s}\) and
+gives \(\norm{P_i^s v_i}\le C_{s,p}\norm{P_i^{s+1}x_i}\).
+Write \(v_i=Q_i^sP_i^s v_i\) by \(\langle1\rangle1\). The
+log-resolvent symbol from \dref{strip-generator} and
+\tref{mathlib-cfc-calculus} give
+\(g_m(X_{i,0})v_i=h_m(X_{i,0})P_i^s v_i\) with
+\(\norm{h_m(X_{i,0})}\le1\).
+Use \mref{strip-transfer.functions} for the singleton \(\{g_m\}\),
+with the strip convergence and bounds at label \(0\) from
+\dref{strip-system} and the norm convergence
+\(\Emb{i}v_i\to v\) from \(\langle1\rangle2\).
+This gives \(\Emb{i}g_m(X_{i,0})v_i\to g_m(X_0)v\) in norm along \(l\).
+By \(\langle1\rangle2\) at \(a=s+1\), isometry and \(l\) nontrivial,
+the stage estimate passes to the displayed bound.
+
+\step{1}{4} Under the hypotheses of \(\langle1\rangle3\), the vectors
+\(w_m=g_m(X_0)v\) converge in norm to a vector \(w\) with
+\(Q^s w=v\) and \(\norm{w}\le C_{s,p}\norm{P^{s+1}y}\).
+\pf For \(n>m\) and \(t>0\) with \(h_m(t)\ne0\),
+\(2^{-n}/q(t)\le 2^{-(m+1)}/q(t)<1\).
+Thus \(h_n=1\) wherever \(h_m\ne0\) and \(g_m=h_m g_n\) on
+\([0,1]\). By \tref{mathlib-cfc-calculus},
+\(2w_m-w_n=(2h_m-1)(X_0)w_n\) has norm at most \(\norm{w_n}\).
+The parallelogram identity gives
+\(\norm{w_n-w_m}^2\le\norm{w_n}^2-\norm{w_m}^2\).
+The squared norms are increasing and bounded by \(\langle1\rangle3\),
+so they converge in \(\RR\). The displayed inequality makes
+\((w_m)\) Cauchy in norm and completeness gives \(w\) with the
+stated norm bound.
+
+By \(\langle1\rangle3\) and the calculus, \(Q^s w_m=h_m(X_0)v\).
+On \([0,1]\), \(\abs{1-h_m}\le1\) and
+\(\abs{(1-h_m)q}\le2^{-m}\) since \(h_m=1\) when \(q\ge2^{-m}\).
+For any \(\eta\in\Hlim\) the calculus and the triangle inequality give
+\(\norm{(\one-h_m(X_0))v}\le\norm{v-Q\eta}+2^{-m}\norm{\eta}\).
+Use density of \(\ran{Q}\) from \(\langle1\rangle1\) to choose
+\(Q\eta\) arbitrarily close to \(v\), then let \(m\to\infty\).
+Thus \(h_m(X_0)v\to v\) in norm. Continuity of \(Q^s\) gives
+\(Q^s w=v\).
+
+\step{1}{5} The output \textbf{powers} holds for all \(s\le R\).
+\pf For \(s=0\) apply \mref{strip-limits.kernels} and use
+\(C_{0,p}=c_{0,p}\), \(\Pdom{X_0}{0}=\Hlim\) and \(P^0=\one\).
+For \(1\le s\le R\), \(\langle1\rangle4\) and the graph equation
+in \(\langle1\rangle1\) give the output on \(\ran{X_0^\tau}\)
+for each fixed \(\tau>0\).
+For general \(x\in\Pdom{X_0}{s+1}\), use the fixed heat core at
+\(\tau=1\) of \mref{strip-generator-calculus.powers} to choose
+\(y_m=X_0\xi_m\) with \(\norm{P^{s+1}(y_m-x)}<1/m\).
+At each fixed \(m\), the heat proof used the stage vectors
+\(X_{i,0}\adj{\Emb{i}}\xi_m\) with the bounds of
+\(\langle1\rangle2\) and \(\langle1\rangle3\).
+The domain inclusion \(\ran{Q^{s+1}}\subset\ran{Q}\) follows by
+factorisation. The adjacent norm comparison in
+\mref{strip-generator-calculus.powers} applied to \(y_m-x\)
+gives \(Py_m\to Px\) in norm. Hence \mref{strip-limits.kernels}
+on \(\Pdom{X_0}{1}\) gives \(x\in\Dom A_p\) and
+\(A_p y_m\to A_p x\) in norm. The difference \(y_m-y_n\)
+is in \(\ran{X_0}\), so the heat bound applied to that difference
+shows \(P^s A_p y_m\) is Cauchy in norm. The closed graph of
+\(P^s\) from \(\langle1\rangle1\) now gives \(A_p x\in\Pdom{X_0}{s}\)
+and \(P^s A_p y_m\to P^s A_p x\) in norm. Take norm limits in the
+bound on \(y_m\).
+
+\step{1}{6} For \(x\in\Esm{X_0}\), \(0\le j\le r\le R\), the term
+\(P^{r-j}A_pP^j x\) is defined and
+\(\norm{P^{r-j}A_pP^j x}\le C_{r-j,p}\norm{P^{r+1}x}\).
+The output \textbf{commutators} holds at \(r=0\).
+\pf By \dref{smooth-domain} and the power law of
+\(\langle1\rangle1\), \(P^j x\in\Pdom{X_0}{r-j+1}\subset\Pdom{X_0}{1}\)
+and \(P^{r-j+1}P^j x=P^{r+1}x\). The first domain inclusion places
+\(P^j x\) in \(\Dom A_p\) by \mref{strip-limits.kernels}.
+Apply \(\langle1\rangle5\) with \(s=r-j\le R\) to obtain the
+target domain and bound. At \(r=0\), \(P^0=\one\), so the sum is
+\(A_p x\) and the bound is \(\langle1\rangle5\) at \(s=0\).
+
+\step{1}{7} Let \(1\le r\le R\), \(\tau>0\), and \(y=X_0^\tau\xi\),
+\(u=X_0^\tau\eta\) for \(\xi,\eta\in\Hlim\).
+Let \(x_i=X_{i,0}^\tau\adj{\Emb{i}}\xi\) and
+\(u_i=X_{i,0}^\tau\adj{\Emb{i}}\eta\).
+For each \(0\le j\le r\),
+\[
+  \ip{u_i}{P_i^{r-j}A_{i,p}P_i^j x_i}
+    \ \longrightarrow\ \ip{u}{P^{r-j}A_pP^j y}
+\]
+as scalars along \(l\).
+\pf By \dref{strip-system} and \dref{power-domain},
+\(P_i^j x_i\) and \(A_{i,p}P_i^j x_i\) lie in \(\Esm{X_{i,0}}\).
+In particular \(P_i^j x_i\in\Pdom{X_{i,0}}{2}\).
+By \(\langle1\rangle2\) and the power law,
+\(\Emb{i}P_i^j x_i\to P^j y\) in norm and
+\(\norm{P_i^2P_i^j x_i}=\norm{P_i^{j+2}x_i}\le\norm{P^{j+2}y}+1\)
+eventually along \(l\). The heat lift bound is available for every
+integer exponent, even if \(j+2>R\). Apply \mref{strip-words.words}
+with \(k=1\le R\) to these shifted inputs to get
+\(\Emb{i}A_{i,p}P_i^j x_i\to A_pP^j y\) in norm along \(l\).
+The first argument \(\Emb{i}P_i^{r-j}u_i\) also converges in norm,
+to \(P^{r-j}u\), by \(\langle1\rangle2\).
+By symmetry on \(\Pdom{X_{i,0}}{r-j}\) from \(\langle1\rangle1\)
+and isometry, the stage scalar equals
+\(\ip{\Emb{i}P_i^{r-j}u_i}{\Emb{i}A_{i,p}P_i^j x_i}\).
+Continuity of the inner product gives its limit, and symmetry on
+\(\Pdom{X_0}{r-j}\) identifies the limit with the stated scalar.
+Here \(\langle1\rangle6\) supplies the domain of the leftmost
+power at \(A_pP^j y\) and \(u\) belongs to that domain by smoothness.
+
+\step{1}{8} The output \textbf{commutators} holds for \(1\le r\le R\)
+and each \(y\in\ran{X_0^\tau}\), \(\tau>0\).
+\pf Let \(K_r y\) denote the alternating sum from the statement at
+\(y\). On the stage smooth domain the corresponding sum is the
+\(r\)-fold commutator from \dref{strip-system}. Indeed left and right
+multiplication by \(P_i\) commute there on endomorphisms, and the
+binomial theorem applied to their difference gives the sum.
+By \(\langle1\rangle7\) every matrix element in the finite sum
+converges as a scalar for each \(u\in\ran{X_0^\tau}\).
+Cauchy--Schwarz and the stage bound at \(r\le R\) bound the absolute
+value of the stage sum of matrix elements by
+\(c_{r,p}\norm{u_i}\norm{P_i x_i}\). The two norms converge along \(l\)
+by \(\langle1\rangle2\) at exponents \(0\) and \(1\) and by isometry.
+Since \(l\) is nontrivial this yields
+\(\abs{\ip{u}{K_r y}}\le c_{r,p}\norm{u}\norm{Py}\).
+The heat core of \mref{strip-generator-calculus.powers} at \(s=0\)
+gives a sequence of such \(u\) tending to \(K_r y\) in Hilbert norm.
+If \(K_r y=0\) the estimate holds. Otherwise take the scalar limit
+in the bound and divide by \(\norm{K_r y}\).
+
+\step{1}{9} The output \textbf{commutators} holds for \(1\le r\le R\)
+and every \(x\in\Esm{X_0}\).
+\pf Let \(y_m=X_0^{1/m}x\), with stage vectors
+\(X_{i,0}^{1/m}\adj{\Emb{i}}x\) at each fixed \(m\).
+\mref{strip-generator-calculus.powers} gives smoothness of \(y_m\)
+and norm convergence \(P^{r+1}y_m\to P^{r+1}x\) and \(Py_m\to Px\).
+Apply \(\langle1\rangle6\) to \(y_m-x\in\Esm{X_0}\) to see that
+each term of the alternating sum at \(y_m\) tends in norm to its
+value at \(x\). The whole sum therefore converges in norm.
+Taking norm limits in \(\langle1\rangle8\) proves the estimate.
+
+\qedstep{1} \pf The powers assertion is \(\langle1\rangle5\).
+The commutator assertion is \(\langle1\rangle6\) at \(r=0\) and
+\(\langle1\rangle9\) for \(1\le r\le R\).
+\end{proof}

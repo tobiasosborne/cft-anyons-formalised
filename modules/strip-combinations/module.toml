@@ -2,13 +2,14 @@ id = "strip-combinations"
 title = "E1 item 5: real combinations of strip generators are essentially self-adjoint"
 kind = "theorem"
 strand = "limits"
-status = "open"
+status = "accepted"
+accepted_sha256 = "1299258a0f4b4337106248a300af140c16b003fbef1e65b517ee69f0e90e4f78"
 rows = ["E1"]
 source_files = ["research/energy.md", "research/reviews/energy.md"]
 source_commit = "213a115"
 lean_module = "CftAnyons.Results.Limits.StripCombinations"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (xhigh)"
+reviewer = "GPT-6.2 Sol (xhigh), separate session"
 notes = '''E1 item 5, the application of Step 6 in energy.md §3. Together with strip-limits, strip-words and
 strip-commutators this is all of E1. The current terms i[H, A_q] need R ≥ 2. Products of closures, rates, energy
 densities, locality and Virasoro relations are not claimed.'''
@@ -28,10 +29,6 @@ ref = "power-domain"
 [[input]]
 kind = "definition"
 ref = "smooth-domain"
-
-[[input]]
-kind = "definition"
-ref = "strip-unitary"
 
 [[input]]
 kind = "module"
@@ -74,14 +71,30 @@ kind = "truth"
 name = "cfc"
 ref = "mathlib-cfc-calculus"
 
+[[input]]
+kind = "definition"
+ref = "log-resolvent"
+
+[[input]]
+kind = "definition"
+ref = "generator-power"
+
+[[input]]
+kind = "definition"
+ref = "operator-closure"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint-operator"
+
 [[output]]
 name = "combinations"
-type = '''[l.NeBot] (M : StripSystem l H 𝓗 κ R) (hR : 1 ≤ R) (F : Finset κ) (β : κ → ℝ) : let B : 𝓗 →ₗ.[ℂ] 𝓗 := ∑ p ∈ F, β p • A_p restricted to smoothDomain (M.X 0); IsSelfAdjoint B.closure ∧ powerDomain (M.X 0) 1 ≤ B.closure.domain'''
+type = '''[l.NeBot] (M : StripSystem l H 𝓗 κ R) (hR : 1 ≤ R) (F : Finset κ) (β : κ → ℝ) : let B : 𝓗 →ₗ.[ℂ] 𝓗 := ⟨smoothDomain (M.X 0), x ↦ ∑ p ∈ F, (β p : ℂ) • A_p x⟩, with domain exactly smoothDomain (M.X 0), also when F = ∅; IsSelfAdjoint B.closure ∧ powerDomain (M.X 0) 1 ≤ B.closure.domain'''
 statement = '''Let a strip system of order $R\ge1$ along a nontrivial filter be given and $\beta_p\in\RR$ for $p$ in a finite set of labels. Then $B=\sum_p\beta_pA_p$ with domain $\Esm{X_0}$ is essentially self-adjoint, and the domain of $P=\one+A_0$ is contained in that of its closure.'''
 lean = "CftAnyons.StripSystem.isSelfAdjoint_closure_combination"
 
 [[output]]
 name = "currents"
-type = '''(same) (hR : 2 ≤ R) (F G : Finset κ) (β γ : κ → ℝ) : the same for B = ∑ p ∈ F, β p • A_p + ∑ q ∈ G, (γ q * I) • (A_0 A_q - A_q A_0) on smoothDomain (M.X 0)'''
+type = '''(same) (hR : 2 ≤ R) (F G : Finset κ) (β γ : κ → ℝ) : the same for B = ⟨smoothDomain (M.X 0), x ↦ ∑ p ∈ F, (β p : ℂ) • A_p x + ∑ q ∈ G, ((γ q : ℂ) * Complex.I) • (A_0 (A_q x) - A_q (A_0 x))⟩, with domain exactly smoothDomain (M.X 0)'''
 statement = '''If $R\ge2$, the same holds for $B=\sum_p\beta_pA_p+\sum_q\gamma_q\ii(A_0A_q-A_qA_0)$ on $\Esm{X_0}$ with finitely many $\beta_p,\gamma_q\in\RR$.'''
 lean = "CftAnyons.StripSystem.isSelfAdjoint_closure_currents"
