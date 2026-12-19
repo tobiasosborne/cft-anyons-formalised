@@ -1,0 +1,81 @@
+id = "domination-inequality"
+title = "V1: the domination defect and the cost of preparing a positive operator from one vector bound each other"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR2"]
+source_files = ["research/reconstruction/vacuum.md", "research/reviews/reconstruction/vacuum-review.md"]
+source_commit = "b187049"
+lean_module = "CftAnyons.Results.Reconstruction.DominationInequality"
+prover = ""
+reviewer = ""
+notes = '''PR2 §1, output V1: (1) is `column` with `defect_le`, (2) is `preparation`. Differences from the source.
+1. The source takes the accessible algebra M and puts D = M′. Here the unital star algebra D is given and the columns
+lie in D′. With D = M′ the columns lie in M″, which is M by finite-bicommutant. The proof needs no bicommutant.
+2. The source proves ⟨1⟩1 to ⟨1⟩3 in matrix block coordinates of M (L78 §2). Mathlib v4.36.0 has none. The same
+contraction argument runs without coordinates, and the prover should write it so. Let η_j = √g_j ξ_j. Let Y ∈ D be
+the self-adjoint element with Tr(YF) = Tr(GF) − L⟨Ω,FΩ⟩ for all F ∈ D (the projection of G − L|Ω⟩⟨Ω| to D for the
+Hilbert–Schmidt inner product) and Δ ∈ D its positive part. Then Tr Δ ≤ δ, and Σ_j‖Fη_j‖² ≤ L‖FΩ‖² + Tr(ΔF*F) for
+F ∈ D. So (√L FΩ, FΔ^{1/2}) ↦ (Fη_j)_j is a well-defined contraction from a D-invariant subspace of K ⊕ B(K),
+with the Hilbert–Schmidt inner product on B(K), to K^ι. It intertwines the left actions of D, and so does its
+extension by 0 on the orthogonal complement. The components B_j of its restriction to K commute with D, and
+A_j = √L B_j. Because the argument is not the reviewed one, the Lamport proof gets a full review.
+3. The minimum e_M(G,L) is not defined. `column` gives one column with error at most δ, `defect_le` bounds δ by
+every admissible column. Together they are (1). That the minimum is attained is not claimed.
+4. Ω is any vector, L ≥ 0 instead of L > 0, and K may be zero. The source has a unit vector, L > 0 and K ≠ 0.
+5. `preparation` has a threshold γ > 0 on the eigenvalues of G in place of G = e^{−βH} and an energy E. The source's
+(2) is γ = e^{−βE} with g_j = e^{−βE_j}, where the span of the ξ_j with g_j ≥ γ is 1_{[0,E]}(H)K.
+6. The formula δ = Tr(R − LS)_+ for the densities of the two functionals on D, stated in the source's Inputs, is not
+an output. It depends on the trace chosen on D and comes with M2.
+G is given with an orthonormal eigenbasis (b, g), as in the source. Z = Tr G = Σ_j g_j.'''
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "effect"
+
+[[input]]
+kind = "definition"
+ref = "domination-defect"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[output]]
+name = "column"
+type = '''{K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] {ι : Type*} [Fintype ι]
+  (D : StarSubalgebra ℂ (K →L[ℂ] K)) (Ω : K) (b : OrthonormalBasis ι ℂ K) (g : ι → ℝ) (hg : ∀ j, 0 ≤ g j)
+  (G : K →L[ℂ] K) (hG : ∀ j, G (b j) = (g j : ℂ) • b j) (L : ℝ) (hL : 0 ≤ L) :
+  ∃ A : ι → K →L[ℂ] K, (∀ j, A j ∈ Set.centralizer (D : Set (K →L[ℂ] K))) ∧ ∑ j, star (A j) * A j ≤ (L : ℂ) • 1 ∧
+    ∑ j, ‖(√(g j) : ℂ) • b j - A j Ω‖ ^ 2 ≤ dominationDefect D Ω G L'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $D\subset\BH{K}$ a subalgebra that contains $\one$ and is closed under adjoints, and $\Omega\in K$. Let $(\xi_j)_{j\in I}$ be an orthonormal basis of $K$, $g_j\ge0$, and $G\in\BH{K}$ the operator with $G\xi_j=g_j\xi_j$ for all $j$. Let $L\ge0$. Then there are $A_j\in\cmt{D}$, $j\in I$, with $\sum_j\adj{A_j}A_j\le L\one$ and $\sum_j\norm{\sqrt{g_j}\,\xi_j-A_j\Omega}^2\le\ddef{D}{\Omega}{G}{L}$.'''
+lean = "CftAnyons.exists_column_le_dominationDefect"
+
+[[output]]
+name = "defect_le"
+type = '''(same data, without hL) (A : ι → K →L[ℂ] K) (hA : ∀ j, A j ∈ Set.centralizer (D : Set (K →L[ℂ] K))) (hAL : ∑ j, star (A j) * A j ≤ (L : ℂ) • 1) :
+  dominationDefect D Ω G L ≤ 2 * √((∑ j, g j) * ∑ j, ‖(√(g j) : ℂ) • b j - A j Ω‖ ^ 2)'''
+statement = '''With $K$, $D$, $\Omega$, $(\xi_j)$, $(g_j)$ and $G$ as in the output column and $L\in\RR$: for all $A_j\in\cmt{D}$, $j\in I$, with $\sum_j\adj{A_j}A_j\le L\one$, $\ddef{D}{\Omega}{G}{L}\le2\sqrt{Z\sum_j\norm{\sqrt{g_j}\,\xi_j-A_j\Omega}^2}$ with $Z=\sum_jg_j=\Tr G$.'''
+lean = "CftAnyons.dominationDefect_le_of_column"
+
+[[output]]
+name = "preparation"
+type = '''(same data as column) (γ : ℝ) (hγ : 0 < γ) :
+  ∃ A : K →ₗ[ℂ] K →L[ℂ] K, (∀ ξ, A ξ ∈ Set.centralizer (D : Set (K →L[ℂ] K))) ∧
+    ∀ ξ ∈ Submodule.span ℂ (b '' {j | γ ≤ g j}), ‖A ξ‖ ≤ √(L / γ) * ‖ξ‖ ∧ ‖A ξ Ω - ξ‖ ≤ √(dominationDefect D Ω G L / γ) * ‖ξ‖'''
+statement = '''With the data of the output column and $\gamma>0$, let $K_\gamma$ be the span of the $\xi_j$ with $g_j\ge\gamma$. There is a linear map $\xi\mapsto A(\xi)$ from $K$ to $\cmt{D}$ such that for every $\xi\in K_\gamma$, $\norm{A(\xi)}\le\sqrt{L/\gamma}\,\norm{\xi}$ and $\norm{A(\xi)\Omega-\xi}\le\sqrt{\ddef{D}{\Omega}{G}{L}/\gamma}\,\norm{\xi}$.'''
+lean = "CftAnyons.exists_linear_preparation"

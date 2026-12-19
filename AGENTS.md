@@ -76,7 +76,8 @@ fails the check until the module is accepted again.
 
 ## Review of Lamport proofs
 
-The reviewer is a different model from the prover, from another provider when quota allows.
+The reviewer is a separate agent that starts without the prover's context. It may be the same model as the
+prover: the proof goes on to Lean, which is the sharper test (Tobias, 2026-12-19).
 Findings are graded.
 
 - **blocker**: the statement is false, or the argument cannot be repaired locally.
@@ -84,10 +85,15 @@ Findings are graded.
 - **minor**: a local repair that the reviewer can state in a line or two.
 - **nit**: wording, notation, typography.
 
-At most three rounds. If a round finds only minors and nits, the proof is accepted at once and
-they get fixed. A blocker or major sends it to round 2. Round 3 happens only when the remaining
-blocker or major can be reduced to a nit. Otherwise the module is rejected, and the orchestrator
-restates, splits or drops it.
+**One review, no loop** (Tobias, 2026-12-19). Lean is the final judge of the argument. The review is one
+pass, and it is there for what is expensive to find in Lean: a false or badly stated result, and a step
+that needs a new idea.
+
+- Only minors and nits: the proof is accepted at once. The orchestrator fixes what touches an interface
+  or the database. The rest goes to the Lean prover together with the review.
+- A blocker: the module is rejected. The orchestrator restates, splits or drops it.
+- A major and no blocker: the prover repairs it once. The orchestrator reads the repair against the finding
+  and accepts it without a second review. If the repair fails, the module is rejected.
 
 **No second review of a reviewed Lamport proof.** If cft-anyons already has a Lamport proof with a
 signed independent review, transcribe it into our notation, set `upstream_review` in the interface to
@@ -103,7 +109,8 @@ module after reading the statement against the source. All of these must hold.
 - The proof has at most 20 steps and uses no literature truth.
 
 Helper modules without an upstream row, longer modules and conditional results are reviewed as usual.
-If Lean finds a gap in a waived module, the waiver is void and the module goes to review.
+If Lean finds a gap in any module, the Lean prover stops and reports it, and the orchestrator repairs the
+statement or the proof. A gap in a result that upstream marks reviewed goes to the cft-anyons thread at once.
 
 ## Check of Lean
 
@@ -134,7 +141,7 @@ Mathlib naming, style and docstrings. Reuse Mathlib before defining anything. Ge
   `briefs/orchestrator.md`.
 - **Provers and reviewers** edit only the files their task names. They do not commit to `main`,
   push or delegate.
-- **Workhorses** are Claude Opus 5.5 and GPT-6.2 Sol, as provers and as each other's reviewers.
+- **Workhorses** are Claude Opus 5.5 and GPT-6.2 Sol, as provers and as reviewers.
 - At most one Gemini 4 Neon and one Muse Wonder Full subagent at a time. No other Gemini or Muse
   model. No Fable subagents.
 - GPT-6.3 Astra only as an exceptional prover for a critical blocker.

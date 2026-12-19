@@ -1,0 +1,33 @@
+id = "finite-bicommutant"
+title = "A unital star algebra of operators on a finite-dimensional space is its own bicommutant"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR2"]
+source_files = ["research/reconstruction/vacuum.md"]
+source_commit = "b187049"
+lean_module = "CftAnyons.ForMathlib.FiniteBicommutant"
+prover = ""
+reviewer = ""
+notes = '''A helper without a row of its own, von Neumann's bicommutant theorem in finite dimension. PR2 §1 takes an
+algebra M, puts D = M′ and works in matrix block coordinates of M (L78 §2), which contain this fact. Mathlib v4.36.0
+has `Set.centralizer` and `StarSubalgebra.centralizer`, but neither block coordinates of a star algebra on a Hilbert
+space nor the bicommutant theorem. domination-inequality is stated for a given D with columns in D′, and this
+module turns D = M′ into columns in M. The usual proof: for x ∈ M″ and v ∈ K the projection onto Mv lies in M′, so
+xv ∈ Mv, and the same on K^n with M acting diagonally, at a basis v = (e_1, …, e_n), gives a ∈ M with a = x.
+Only the inclusion M″ ⊂ M needs a proof. The unit is needed: the zero algebra on K ≠ 0 has bicommutant ℂ·1.'''
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[output]]
+name = "main"
+type = '''{K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (M : StarSubalgebra ℂ (K →L[ℂ] K)) :
+  Set.centralizer (Set.centralizer (M : Set (K →L[ℂ] K))) = (M : Set (K →L[ℂ] K))'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space and $M\subset\BH{K}$ a subalgebra that contains $\one$ and is closed under adjoints. Then $\cmt{(\cmt{M})}=M$.'''
+lean = "CftAnyons.StarSubalgebra.centralizer_centralizer_eq"

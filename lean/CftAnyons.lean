@@ -144,6 +144,7 @@ import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
+import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -210,6 +211,7 @@ import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
+import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
@@ -235,6 +237,8 @@ import CftAnyons.Results.Limits.StaggeredLowerBound.MomentBounds
 import CftAnyons.Results.Limits.StripGeneratorCalculus
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Difference
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
+import CftAnyons.Results.Limits.StripLimits
+import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion

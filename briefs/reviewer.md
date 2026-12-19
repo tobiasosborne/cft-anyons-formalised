@@ -29,8 +29,9 @@ Verdict: ACCEPT | REVISE | REJECT
 What you re-derived or computed, so that the reader knows what the verdict rests on.
 ```
 
-Only minors and nits: ACCEPT. A blocker or major in round 1: REVISE. In round 2: REJECT, unless you can
-say precisely how each remaining blocker or major reduces to a nit, then REVISE once more. Round 3 is
-ACCEPT or REJECT. From round 2 on, check the repairs and what they touch, not the whole proof again.
+Only minors and nits: ACCEPT. Any blocker: REJECT. A major and no blocker: REVISE, and say for each major what
+would repair it. There is one review and no second round: the orchestrator judges the repair, and Lean checks the
+argument afterwards. So spend the effort on the statement
+and on steps that need an idea, not on steps a Lean prover fills in.
 
 Reply with the verdict and one line per blocker or major.
