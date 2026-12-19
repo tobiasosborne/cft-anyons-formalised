@@ -10,6 +10,7 @@ lean_module = "CftAnyons.Results.Limits.OutputFromBands"
 prover = ""
 reviewer = ""
 notes = '''(3) and (4) ⇒ (5), and (5) ⇔ (3) with the two square limits, from thermal-probes.md §2.
+Both outputs are stated for every filter (advisor, 2026-12-19): for the trivial filter the weak limit, no escape and the limits in full output all hold for every b, and full output only asks in addition for a bound, which a single b has. The first form had `[l.NeBot]` in `squares` and "nontrivial" in the text of `escape` but not in its type.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
@@ -52,14 +53,26 @@ name = "identity"
 ref = "heat-functions.identity"
 type = "j j* Jξ → Jξ"
 
+[[input]]
+kind = "module"
+name = "limit_tail"
+ref = "heat-bands.limit_tail"
+type = "a regular threshold s with ‖X(1 − P_s)‖_tr < ε, so the ranges of the regular bands are dense together"
+
+[[input]]
+kind = "module"
+name = "trace_norm"
+ref = "extended-trace-norm.norm"
+type = "‖T‖ ≤ ‖T‖_tr"
+
 [[output]]
 name = "escape"
 type = '''(P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b : 𝓗 →L[ℂ] 𝓗) (hw : P.HasWeakLimit B b) (hE : P.NoEscape B) : P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b)'''
-statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along a nontrivial filter, with weak physical limit $b$, that does not escape to high energy. Then it converges to $b$ in full output.'''
+statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along any filter, with weak physical limit $b$, that does not escape to high energy. Then it converges to $b$ in full output.'''
 lean = "CftAnyons.HeatLimit.fullOutput_of_noEscape"
 
 [[output]]
 name = "squares"
-type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b) : P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b) ↔ P.HasWeakLimit B b ∧ P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b) ∧ P.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†)'''
-statement = '''A bounded family of probes $(B_i)$ on a heat limit along a nontrivial filter converges to $b$ in full output if and only if $B_i$, $\adj{B_i}B_i$ and $B_i\adj{B_i}$ have the weak physical limits $b$, $\adj{b}b$ and $b\adj{b}$.'''
+type = '''(P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b : 𝓗 →L[ℂ] 𝓗) : P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b) ↔ P.HasWeakLimit B b ∧ P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b) ∧ P.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†)'''
+statement = '''A bounded family of probes $(B_i)$ on a heat limit along any filter converges to $b\in\BH{\Hlim}$ in full output if and only if $B_i$, $\adj{B_i}B_i$ and $B_i\adj{B_i}$ have the weak physical limits $b$, $\adj{b}b$ and $b\adj{b}$.'''
 lean = "CftAnyons.HeatLimit.fullOutput_iff_squares"

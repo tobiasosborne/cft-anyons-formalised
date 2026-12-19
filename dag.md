@@ -103,7 +103,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [principal-root](modules/principal-root/module.toml) | The principal root of a unitary | L15 | none | mathlib-cfc-calculus | verified (Lamport review waived) |
 | [reducing-sector](modules/reducing-sector/module.toml) | A reducing sector with high energy outside carries the heat | L10, L14 | effective-heat, trace-norm | none | verified (Lamport review waived) |
 | [offset-code](modules/offset-code/module.toml) | Removing the multiplicity of the offsets | L15 | principal-root, reducing-sector, trace-norm | none | verified (Lamport review waived) |
-| [output-from-bands](modules/output-from-bands/module.toml) | No escape to high energy gives full output convergence | L60 | heat-bands, heat-functions | mathlib-cfc-calculus | open |
+| [output-from-bands](modules/output-from-bands/module.toml) | No escape to high energy gives full output convergence | L60 | extended-trace-norm, heat-bands, heat-functions | mathlib-cfc-calculus | open |
 | [output-words](modules/output-words/module.toml) | Products and time translates of probes converge in full output | L60 | heat-functions | none | open |
 | [overlap-continuity](modules/overlap-continuity/module.toml) | M1: the positive part of R − LS, the upper tail of R against S and the fractional overlap control each other | PR3 | none | mathlib-cfc-calculus, mathlib-cfc-rpow | verified |
 | [program-compression](modules/program-compression/module.toml) | The program compressed to the one-mark kernel | L10, L14 | none | none | verified (Lamport review waived) |
@@ -380,6 +380,7 @@ graph BT
   principal-root --> offset-code
   reducing-sector --> offset-code
   trace-norm --> offset-code
+  extended-trace-norm --> output-from-bands
   heat-bands --> output-from-bands
   heat-functions --> output-from-bands
   heat-functions --> output-words
