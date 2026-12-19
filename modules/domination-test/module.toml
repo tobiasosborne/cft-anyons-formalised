@@ -1,0 +1,107 @@
+id = "domination-test"
+title = "V2: vanishing domination defect, preparation from one vector and separation by effects"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR2"]
+source_files = ["research/reconstruction/vacuum.md", "research/reviews/reconstruction/vacuum-review.md"]
+source_commit = "b187049"
+lean_module = "CftAnyons.Results.Reconstruction.DominationTest"
+prover = ""
+reviewer = ""
+notes = '''PR2 §2, output V2. Throughout δ_N(L) is the domination defect of e^{−βH_N} for (D_N, Ω_N), and the test (V) at β is:
+for every ε > 0 there is L with δ_N(L) ≤ ε for all large N. The statements Prep(E) and Sep(E) are spelled out in
+the output preparation_iff_separation. Differences from the source.
+1. As in domination-inequality, the unital star algebra D_N is given and M_N is its commutant. With D_N = M_N′ for a
+given M_N this is the source's form by finite-bicommutant.
+2. The source writes (V) as lim_L limsup_N δ_N(L) = 0. Since δ_N(L) ≥ 0 and δ_N(L) is nonincreasing in L, that is
+the form above. `Filter.limsup` of a real sequence that is not bounded is a junk value in Lean (0 here), which would
+make (V) hold for unbounded heat traces, so the form above is the one to use.
+3. The source assumes H_NΩ_N = 0. No step uses it, and it is dropped.
+4. The source states 1 ⇔ 2 for all E at once. The proof gives it for each E, which is preparation_iff_separation.
+5. The index is ℕ with N → ∞, as in the source: steps ⟨1⟩3 and QED choose subsequences.
+The argument is the reviewed one (⟨1⟩1 to ⟨1⟩3 and QED), so the proof is transcribed and accepted with
+`upstream_review`, unless the transcription has to change a step.'''
+
+[[input]]
+kind = "module"
+name = "column"
+ref = "domination-inequality.column"
+type = "∃ column A in D′ with Σ A_j* A_j ≤ L and Σ ‖√g_j ξ_j − A_j Ω‖² ≤ δ_D(G, L)"
+
+[[input]]
+kind = "module"
+name = "linear_preparation"
+ref = "domination-inequality.preparation"
+type = "linear A : K → D′ with ‖A ξ‖ ≤ √(L/γ) ‖ξ‖ and ‖A ξ Ω − ξ‖ ≤ √(δ/γ) ‖ξ‖ on the span of the ξ_j with g_j ≥ γ"
+
+[[input]]
+kind = "definition"
+ref = "domination-defect"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "effect"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "cfc_exp"
+ref = "mathlib-cfc-exp"
+
+[[output]]
+name = "heat_bounded"
+type = '''{K : ℕ → Type*} [∀ N, NormedAddCommGroup (K N)] [∀ N, InnerProductSpace ℂ (K N)] [∀ N, FiniteDimensional ℂ (K N)]
+  (D : ∀ N, StarSubalgebra ℂ (K N →L[ℂ] K N)) (Ω : ∀ N, K N) (hΩ : ∀ N, ‖Ω N‖ = 1) (H : ∀ N, K N →L[ℂ] K N) (hH : ∀ N, 0 ≤ H N) (β : ℝ) (hβ : 0 < β)
+  (hV : ∀ ε > 0, ∃ L : ℝ, ∀ᶠ N in atTop, dominationDefect (D N) (Ω N) (NormedSpace.exp (-β • H N)) L ≤ ε) :
+  ∃ Z : ℝ, ∀ N, (LinearMap.trace ℂ (K N) (NormedSpace.exp (-β • H N))).re ≤ Z'''
+statement = '''For each $N\in\NN$ let $K_N$ be a finite-dimensional complex inner product space, $D_N\subset\BH{K_N}$ a subalgebra that contains $\one$ and is closed under adjoints, $\Omega_N\in K_N$ a unit vector and $H_N\ge0$ an operator on $K_N$. Let $\beta>0$ and $\delta_N(L)=\ddef{D_N}{\Omega_N}{\ee^{-\beta H_N}}{L}$. Assume the test (V): for every $\varepsilon>0$ there is $L\in\RR$ with $\delta_N(L)\le\varepsilon$ for all large $N$. Then $\sup_N\Tr\ee^{-\beta H_N}<\infty$.'''
+lean = "CftAnyons.exists_trace_exp_le_of_dominationTest"
+
+[[output]]
+name = "preparation"
+type = '''(same data, hV) (E : ℝ) : ∀ ε > 0, ∃ C : ℝ, ∀ᶠ N in atTop, ∀ ξ ∈ spectralSubspaceLE (H N) E, ‖ξ‖ = 1 →
+  ∃ A ∈ Set.centralizer (D N : Set (K N →L[ℂ] K N)), ‖A‖ ≤ C ∧ ‖ξ - A (Ω N)‖ ≤ ε'''
+statement = '''Under the hypotheses of the output heat\_bounded, including the test (V): for every $E\in\RR$ and $\varepsilon>0$ there is $C<\infty$ such that for all large $N$ every unit vector $\xi\in\specle{H_N}{E}$ has an $A\in\cmt{D_N}$ with $\norm{A}\le C$ and $\norm{\xi-A\Omega_N}\le\varepsilon$.'''
+lean = "CftAnyons.exists_preparation_of_dominationTest"
+
+[[output]]
+name = "preparation_iff_separation"
+type = '''(same data, without hV, hΩ, hH, β) (E : ℝ) :
+  (∀ ε > 0, ∃ C : ℝ, ∀ᶠ N in atTop, ∀ ξ ∈ spectralSubspaceLE (H N) E, ‖ξ‖ = 1 → ∃ A ∈ Set.centralizer (D N : Set (K N →L[ℂ] K N)), ‖A‖ ≤ C ∧ ‖ξ - A (Ω N)‖ ≤ ε) ↔
+  ∀ F : ∀ N, K N →L[ℂ] K N, (∀ N, F N ∈ D N ∧ 0 ≤ F N ∧ F N ≤ 1) → Tendsto (fun N ↦ (⟪Ω N, F N (Ω N)⟫_ℂ).re) atTop (𝓝 0) →
+    Tendsto (fun N ↦ ‖(spectralSubspaceLE (H N) E).starProjection ∘L F N ∘L (spectralSubspaceLE (H N) E).starProjection‖) atTop (𝓝 0)'''
+statement = '''For each $N\in\NN$ let $K_N$ be a finite-dimensional complex inner product space, $D_N\subset\BH{K_N}$ a subalgebra that contains $\one$ and is closed under adjoints, $\Omega_N\in K_N$ and $H_N\in\BH{K_N}$. Let $E\in\RR$ and $P_N=\projon{\specle{H_N}{E}}$. The following are equivalent. Prep($E$): for every $\varepsilon>0$ there is $C<\infty$ such that for all large $N$ every unit vector $\xi\in\specle{H_N}{E}$ has an $A\in\cmt{D_N}$ with $\norm{A}\le C$ and $\norm{\xi-A\Omega_N}\le\varepsilon$. Sep($E$): for every sequence of effects $F_N\in D_N$ with $\ip{\Omega_N}{F_N\Omega_N}\to0$, $\norm{P_NF_NP_N}\to0$.'''
+lean = "CftAnyons.preparation_iff_separation"
+
+[[output]]
+name = "converse"
+type = '''(same data as heat_bounded, without hV) (β₀ : ℝ) (hβ₀ : β₀ < β) (hZ : ∃ Z : ℝ, ∀ N, (LinearMap.trace ℂ (K N) (NormedSpace.exp (-β₀ • H N))).re ≤ Z)
+  (hsep : ∀ E : ℝ, Sep E, the second statement of preparation_iff_separation) :
+  ∀ ε > 0, ∃ L : ℝ, ∀ᶠ N in atTop, dominationDefect (D N) (Ω N) (NormedSpace.exp (-β • H N)) L ≤ ε'''
+statement = '''With the data of the output heat\_bounded, without the test (V): let $\beta_0<\beta$ with $\sup_N\Tr\ee^{-\beta_0H_N}<\infty$, and assume Sep($E$) of the output preparation\_iff\_separation for every $E\in\RR$. Then the test (V) holds at $\beta$: for every $\varepsilon>0$ there is $L$ with $\ddef{D_N}{\Omega_N}{\ee^{-\beta H_N}}{L}\le\varepsilon$ for all large $N$.'''
+lean = "CftAnyons.dominationTest_of_separation"

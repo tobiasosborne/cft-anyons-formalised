@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 08:20 on 2026-12-19: 97 verified, 2 accepted, 27 open. Since the morning the seven strip definitions of E1
+State at 08:35 on 2026-12-19: 97 verified, 2 accepted, 29 open. Since the morning the seven strip definitions of E1
 and the seven filter definitions are in Lean, and twelve modules are verified, all with Lean by Sol:
 strip-generator-calculus, strip-transfer, strip-limits, filter-folding, moment-interpolation, binomial-filter,
 filter-current, odd-moment-locality, filter-zero-order, gevrey-profiles, gevrey-cutoff and support-iteration. An
@@ -50,7 +50,8 @@ must differ, and take over the proofs and the Lean when Codex is used up.
 
 1. limits: review of commutator-criterion and strip-words, then proofs of strip-commutators and strip-combinations,
    which completes E1.
-2. reconstruction: proofs of finite-bicommutant and domination-inequality, then the interfaces of V2 and M1.
+2. reconstruction: proofs of finite-bicommutant and domination-inequality, and the transcription of
+   domination-test and overlap-continuity.
 3. limits: alternating-register and the other modules of L65, then D1, D2 and L60.
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
@@ -156,8 +157,9 @@ upstream asked on 2026-12-19: PR2 §1 (V1), PR2 §2 (V2) and PR3 §1 (M1), all p
 Tranche 1: V1 as domination-inequality, for a unital star algebra D with the columns in its commutant, and
 finite-bicommutant, which gives the source's form with D = M′. Mathlib has neither matrix block coordinates of a
 star algebra on a Hilbert space nor the bicommutant theorem, so the proof of V1 is written without coordinates and
-is reviewed in full. Then V2 (the test on a sequence) and M1 (the fractional overlap). The test (V) is written as
-"for every ε there is L with δ_N(L) ≤ ε eventually": `Filter.limsup` of an unbounded real sequence is a junk value.
+is reviewed in full. V2 is domination-test and M1 is overlap-continuity. Both follow the reviewed upstream proofs
+step by step and are transcribed with `upstream_review`. The test (V) is written as "for every ε there is L with
+δ_N(L) ≤ ε eventually": `Filter.limsup` of an unbounded real sequence is a junk value.
 
 ## Later
 

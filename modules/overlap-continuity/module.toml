@@ -1,0 +1,72 @@
+id = "overlap-continuity"
+title = "M1: the positive part of R − LS, the upper tail of R against S and the fractional overlap control each other"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR3"]
+source_files = ["research/reconstruction/overlap.md", "research/reviews/reconstruction/overlap-review.md"]
+source_commit = "b187049"
+lean_module = "CftAnyons.Results.Reconstruction.OverlapContinuity"
+prover = ""
+reviewer = ""
+notes = '''PR3 §1, output M1: (1) is `defect_le`, `tail_le` and `overlap`, (2) is `tests_iff`. Throughout
+d(L) = Tr (R − LS)_+, q(t) = Tr(R^{1−t} S^t) and T(k) = Σ_{r_i > k s_j} r_i |⟨u_i, v_j⟩|². Differences from the source.
+1. The source puts R and S in a direct sum of matrix blocks with the sum of the ordinary traces. That algebra is a
+unital star algebra of operators on the direct sum K of the block spaces, its trace is the trace of K, and positive
+parts, powers and eigenvectors are the same in the algebra and in B(K). So the statement is about two positive
+operators of trace one on K, and the block-respecting eigenbases of the source are among the eigenbases here.
+2. R and S are given with orthonormal eigenbases (u, r) and (v, s), zeros included, as in the source. `tests_iff`
+does not mention T and takes positive operators of trace one.
+3. (2) is written without limsup and liminf: d_N(L) lies in [0, 1] and is nonincreasing in L, and q_N(t) ≤ 1, so
+the two sides of (2) are the two sides of `tests_iff`. The index runs along any filter, because the proof takes no
+subsequence.
+4. ⟨1⟩3 cites the contraction argument of V1 ⟨1⟩2. Here it is the direct statement for operators: if X*X ≤ Y*Y + Z*Z
+then X = BY + CZ with a contraction [B C].
+The real powers are those of the functional calculus on [0, ∞), with 0^x = 0 for x > 0. The argument is the reviewed
+one (⟨1⟩1 to ⟨1⟩4 and QED), so the proof is transcribed and accepted with `upstream_review`, unless the
+transcription has to change a step.'''
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "rpow"
+ref = "mathlib-cfc-rpow"
+
+[[output]]
+name = "defect_le"
+type = '''{K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] {ι : Type*} [Fintype ι]
+  (u v : OrthonormalBasis ι ℂ K) (r s : ι → ℝ) (hr : ∀ i, 0 ≤ r i) (hs : ∀ j, 0 ≤ s j) (hr1 : ∑ i, r i = 1) (hs1 : ∑ j, s j = 1)
+  (R S : K →L[ℂ] K) (hR : ∀ i, R (u i) = (r i : ℂ) • u i) (hS : ∀ j, S (v j) = (s j : ℂ) • v j) (L : ℝ) (hL : 0 < L) (k : ℝ) (hk : 1 < k) :
+  (LinearMap.trace ℂ K ((R - (L : ℂ) • S)⁺)).re ≤ (∑ i, ∑ j, if k * s j < r i then r i * ‖⟪u i, v j⟫_ℂ‖ ^ 2 else 0) + k / L'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $(u_i)_{i\in I}$ and $(v_j)_{j\in I}$ orthonormal bases of $K$, $r_i,s_j\ge0$ with $\sum_ir_i=\sum_js_j=1$, and $R,S\in\BH{K}$ the operators with $Ru_i=r_iu_i$ and $Sv_j=s_jv_j$. For $L\in\RR$ let $d(L)=\Tr\big((R-LS)_+\big)$, the trace of the positive part, and for $k\in\RR$ let $T(k)=\sum r_i\abs{\ip{u_i}{v_j}}^2$, the sum over all pairs $(i,j)$ with $r_i>ks_j$. Then for $L>0$ and $k>1$, $d(L)\le T(k)+k/L$.'''
+lean = "CftAnyons.trace_posPart_le_tail"
+
+[[output]]
+name = "tail_le"
+type = '''(same data) : √(T k) ≤ √(d L) + √(L / k), with T k and d L the two expressions of defect_le'''
+statement = '''With the data and notation of the output defect\_le, for $L>0$ and $k>1$, $\sqrt{T(k)}\le\sqrt{d(L)}+\sqrt{L/k}$.'''
+lean = "CftAnyons.sqrt_tail_le"
+
+[[output]]
+name = "overlap"
+type = '''(same data, without L) (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) : let q := (LinearMap.trace ℂ K (R ^ (1 - t) * S ^ t)).re
+  0 ≤ q ∧ q ≤ 1 ∧ (1 - k ^ (-t)) * T k - t ≤ 1 - q ∧ 1 - q ≤ 1 - k ^ (-t) + T k'''
+statement = '''With the data and notation of the output defect\_le, let $0<t<1$ and $q(t)=\Tr(R^{1-t}S^t)$, with the powers of the functional calculus. Then $0\le q(t)\le1$, and for $k>1$, $(1-k^{-t})T(k)-t\le1-q(t)\le1-k^{-t}+T(k)$.'''
+lean = "CftAnyons.fractional_overlap_bounds"
+
+[[output]]
+name = "tests_iff"
+type = '''{α : Type*} (l : Filter α) {K : α → Type*} [∀ N, NormedAddCommGroup (K N)] [∀ N, InnerProductSpace ℂ (K N)] [∀ N, FiniteDimensional ℂ (K N)]
+  (R S : ∀ N, K N →L[ℂ] K N) (hR : ∀ N, 0 ≤ R N) (hS : ∀ N, 0 ≤ S N) (hR1 : ∀ N, LinearMap.trace ℂ (K N) (R N) = 1) (hS1 : ∀ N, LinearMap.trace ℂ (K N) (S N) = 1) :
+  (∀ ε > 0, ∃ L : ℝ, ∀ᶠ N in l, (LinearMap.trace ℂ (K N) ((R N - (L : ℂ) • S N)⁺)).re ≤ ε) ↔
+  (∀ ε > 0, ∃ t₀ : ℝ, 0 < t₀ ∧ t₀ ≤ 1 ∧ ∀ t, 0 < t → t < t₀ → ∀ᶠ N in l, 1 - ε ≤ (LinearMap.trace ℂ (K N) (R N ^ (1 - t) * S N ^ t)).re)'''
+statement = '''Let $l$ be a filter on a set of indices. For each index $N$ let $K_N$ be a finite-dimensional complex inner product space and $R_N,S_N\ge0$ operators on $K_N$ of trace $1$, with $d_N(L)=\Tr\big((R_N-LS_N)_+\big)$ and $q_N(t)=\Tr(R_N^{1-t}S_N^t)$. The following are equivalent. (a) For every $\varepsilon>0$ there is $L\in\RR$ with $d_N(L)\le\varepsilon$ eventually along $l$. (b) For every $\varepsilon>0$ there is $t_0\in(0,1]$ such that for every $t\in(0,t_0)$, $q_N(t)\ge1-\varepsilon$ eventually along $l$.'''
+lean = "CftAnyons.posPart_test_iff_fractional_overlap_test"
