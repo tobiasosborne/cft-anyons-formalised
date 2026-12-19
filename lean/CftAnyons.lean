@@ -243,6 +243,8 @@ import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.RangeCentralCharge
+import CftAnyons.Results.Limits.SpreadingPhase
+import CftAnyons.Results.Limits.SpreadingPhase.IntegralBounds
 import CftAnyons.Results.Limits.StaggeredLowerBound
 import CftAnyons.Results.Limits.StaggeredLowerBound.FirstMoment
 import CftAnyons.Results.Limits.StaggeredLowerBound.MomentBounds
