@@ -4,12 +4,11 @@ lies in $[0,1]$ by \tref{mathlib-cfc-order}. For a real function $f$ continuous 
 write $f(Q)$ for its value in the continuous functional calculus (\tref{mathlib-cfc-calculus}), which
 is additive and multiplicative, sends the identity function to $Q$ and a constant $c$ to $c\one$,
 depends only on $f$ on the spectrum, and satisfies $\norm{f(Q)}\le c$ whenever $\abs{f}\le c$ on the
-spectrum. Two further facts about the calculus are needed and are not consequences of the declared
-truths as stated, so they are proposed as new database entries and every use is marked: first, that
-$\abs{f(\lambda)}\le\norm{f(Q)}$ for $\lambda$ in the spectrum (Mathlib
-\texttt{norm\_apply\_le\_norm\_cfc}); and second, that $\adj{f(Q)}=f(Q)$ for real $f$ and that
-$f(Q)\ge0$ when $f\ge0$ on the spectrum (Mathlib \texttt{cfc\_star} and \texttt{cfc\_nonneg}), from
-which $f\le g$ on the spectrum implies $f(Q)\le g(Q)$ by applying positivity to $g-f$. Nothing else
+spectrum. Two further facts about the calculus are used: that
+$\abs{f(\lambda)}\le\norm{f(Q)}$ for $\lambda$ in the spectrum
+(\tref{mathlib-cfc-norm-attained}), and that $\adj{f(Q)}=f(Q)$ for real $f$ and $f(Q)\ge0$ when
+$f\ge0$ on the spectrum (\tref{mathlib-cfc-star-nonneg}, applied to the self-adjoint $Q$ and real
+$h=g-f$ to get $f(Q)\le g(Q)$ whenever $f\le g$ on the spectrum). Nothing else
 from spectral theory is used: no spectral theorem, no spectral measure, no compactness and no
 spectral mapping.
 
@@ -65,7 +64,8 @@ is defined since $K_i$ is finite-dimensional, \dref{energy-band}, and $\xtnorm{X
 \mref{trace-in-bases.finite}). Applying \mref{heat-functions.functions} once more, now to $f$, gives
 $j_i\band{X_i}{r}\adj{j_i}\to J\band{X}{r}\adj{J}$ in operator norm. This uses that the real
 calculus for $f$ and $u$ agrees with the complex calculus in that output, which is the existing truth
-mathlib-selfadjoint-spectrum, not declared here and listed in the report.
+\tref{mathlib-selfadjoint-spectrum}, which for real $u$ and self-adjoint stage and limit heats
+identifies the real calculus of $u$ with the complex calculus of $z\mapsto u(\RePart z)$.
 
 For the ranks, transport the two projections to $G$: if $V$ is an isometry and $S$ a projection then
 $VS\adj{V}$ is a projection with range $V(\ran{S})$, and $V$ restricts to a bijection of $\ran{S}$
@@ -100,9 +100,9 @@ confined to a $2d$-dimensional bound, where $d=\dimn{\ran{\band{X}{s}}}$: the ra
 and $X_i\band{X_i}{s}$ lie in the ranges of the bands because the functions commute and
 $\chi_s^2=\chi_s$, and \textbf{bands} makes the stage rank eventually $d$. The trace of an operator
 $T$ on $G$ in an orthonormal basis exists for $\xtnorm{T}<\infty$, is bounded by $\xtnorm{T}$, does
-not change under transport by an isometry (the output trace of trace-in-bases), and
-$\xtnorm{T}\le\dimn{\ran{T}}\norm{T}$ for finite rank $T$ (the output finite\_rank of
-extended-trace-norm); these two outputs are not declared and are listed in the report. Hence the
+not change under transport by an isometry (\mref{trace-in-bases.trace}), and
+$\xtnorm{T}\le\dimn{\ran{T}}\norm{T}$ for finite rank $T$
+(\mref{extended-trace-norm.finite_rank}). Hence the
 traces of $A_i$ converge to that of $A$, and they are identified as $\Tr(X_i\band{X_i}{s})$ and
 $\xtnorm{X\band{X}{s}}$, the latter because $X\band{X}{s}\ge0$ and its basis sum in $[0,\infty]$ is
 its extended trace norm by \mref{trace-in-bases.basis}. Splitting

@@ -27,8 +27,7 @@ some member of $l$. Finitely many eventual statements hold eventually together, 
 sets of indices and $A$ is in $l$ then $B$ is in $l$. No step uses that $l$ is nontrivial; for $l=\bot$
 every eventual statement in the proof is obtained from another one by such an inclusion or a finite
 intersection. A nonnegative real is also read as an element of $[0,\infty]$, and a finite element of
-$[0,\infty]$ is also read as the nonnegative real with that image. Steps marked [P] use the
-proposed truths of $\langle1\rangle2$, which are not consequences of the declared truths as stated.
+$[0,\infty]$ is also read as the nonnegative real with that image.
 
 \step{1}{1} (Spectrum in $[0,1]$) Let $H$ be a complex Hilbert space and $Q\in\BH{H}$ with
 $0\le Q\le\one$. Then $Q$ is self-adjoint and $\Sigma_Q\subset[0,1]$.
@@ -37,17 +36,17 @@ $\RePart\ip{x}{Qx}\ge0$ for all $x$. By \tref{mathlib-cfc-order} with $r=0$, $0\
 for all $x\in\Sigma_Q$, and with $r=1$, $Q\le\one$ gives $x\le1$ for all $x\in\Sigma_Q$. If $H=0$ there
 is nothing to exclude: the two implications are read for the points of $\Sigma_Q$, if any.
 
-\step{1}{2} (Proposed CFC facts [P]) Let $Q$ be as in $\langle1\rangle1$ and let $f,g\colon\RR\to\RR$ be
-continuous on $\Sigma_Q$. Then (a) $\adj{f(Q)}=f(Q)$; (b) if $f(x)\le g(x)$ for all $x\in\Sigma_Q$ then
-$f(Q)\le g(Q)$; (c) if $\lambda\in\Sigma_Q$ then $\abs{f(\lambda)}\le\norm{f(Q)}$.
-\pf These are the proposed truths P1 and P2 of the remark at the end: (a) and the case $0\le g-f$ of
-(b) are Mathlib \texttt{cfc\_star} and \texttt{cfc\_nonneg}, and (c) is Mathlib
-\texttt{norm\_apply\_le\_norm\_cfc}. The declared \tref{mathlib-cfc-calculus} states the algebra rules
-and the upper norm bound, but neither the adjoint, nor positivity, nor the lower norm bound in (c).
-Given P2, part (b) for general $f\le g$ follows from the additivity in that same declared truth: put
-$h=g-f$, which is continuous on $\Sigma_Q$ and $h\ge0$ there, so $h(Q)\ge0$ by P2, and $h+f=g$
-pointwise gives $h(Q)+f(Q)=g(Q)$. Every later use is marked
-[P]. No other step uses a spectral theorem, spectral mapping, or compactness.
+\step{1}{2} (CFC adjoint, order and lower norm bound) Let $Q$ be as in $\langle1\rangle1$ and let
+$f,g\colon\RR\to\RR$ be continuous on $\Sigma_Q$. Then (a) $\adj{f(Q)}=f(Q)$; (b) if $f(x)\le g(x)$
+for all $x\in\Sigma_Q$ then $f(Q)\le g(Q)$; (c) if $\lambda\in\Sigma_Q$ then
+$\abs{f(\lambda)}\le\norm{f(Q)}$.
+\pf $Q$ is self-adjoint by $\langle1\rangle1$ and $f$ is real, so (a) is
+\tref{mathlib-cfc-star-nonneg}, which also gives $h(Q)\ge0$ for every real $h$ with $h\ge0$ on
+$\Sigma_Q$. Part (c) is \tref{mathlib-cfc-norm-attained} for the real calculus of the self-adjoint
+$Q$, $f$ being continuous on $\Sigma_Q$. For (b), put $h=g-f$, which is continuous on $\Sigma_Q$
+and $h\ge0$ there, so $h(Q)\ge0$ as just noted; since $h+f=g$ pointwise, the additivity in
+\tref{mathlib-cfc-calculus} gives $h(Q)+f(Q)=g(Q)$, i.e. $f(Q)\le g(Q)$. No other step uses a
+spectral theorem, spectral mapping, or compactness.
 
 \step{1}{3} (CFC algebra) Let $Q$ be as in $\langle1\rangle1$ and $f,g,h\colon\RR\to\RR$ continuous on
 $\Sigma_Q$. Then (a) if $f=g$ on $\Sigma_Q$ then $f(Q)=g(Q)$; (b) if $f+g=h$ pointwise then
@@ -68,14 +67,14 @@ $\varphi\colon\RR\to\RR$ be continuous on $\Sigma_Q$ with $x\varphi(x)^2\ge r'\v
 $x\in\Sigma_Q$. Then $\RePart\ip{y}{Qy}\ge r'\norm{y}^2$ for every $y\in\ran{\varphi(Q)}$.
 \step{2}{1} For $y=\varphi(Q)x$ one has $\ip{y}{Qy}=\ip{x}{u(Q)x}$ and $\norm{y}^2=\ip{x}{v(Q)x}$,
 where $u(x)=x\varphi(x)^2$ and $v(x)=\varphi(x)^2$.
-\pf By $\langle1\rangle2$(a) [P], $\adj{\varphi(Q)}=\varphi(Q)$, so
+\pf By $\langle1\rangle2$(a), $\adj{\varphi(Q)}=\varphi(Q)$, so
 $\ip{y}{Qy}=\ip{x}{\varphi(Q)Q\varphi(Q)x}$ and $\ip{y}{y}=\ip{x}{\varphi(Q)^2x}$. By
 $\langle1\rangle3$(c) and (d), $\varphi(Q)Q\varphi(Q)=u(Q)$ and $\varphi(Q)^2=v(Q)$, since the
 corresponding products of functions are $u$ and $v$ pointwise, and all of them are continuous on
 $\Sigma_Q$ because $\varphi$ and the identity are.
 \qedstep{2}
 \pf The function $u-r'v$ is continuous on $\Sigma_Q$ and nonnegative there by the hypothesis, and
-$(u-r'v)+r'v=u$ pointwise. By $\langle1\rangle2$(b) [P] and $\langle1\rangle3$(b) the operator
+$(u-r'v)+r'v=u$ pointwise. By $\langle1\rangle2$(b) and $\langle1\rangle3$(b) the operator
 $u(Q)-r'v(Q)$ is $\ge0$, so $\RePart\ip{x}{(u(Q)-r'v(Q))x}\ge0$ for all $x$. With $\langle2\rangle1$
 this is the claim, and $\ip{y}{Qy}$ is real because $Q$ is self-adjoint.
 
@@ -94,12 +93,12 @@ $\lambda_k\ge r$ and $\delta\le r/3$, $\lambda_k-\delta\ge2r/3>r/2$. Put
 $\varphi_k(x)=\max(0,1-\abs{x-\lambda_k}/\delta)$, which is continuous and has the stated values.
 \step{2}{2} Let $P_k=\varphi_k(Q)$. Then $P_k\ne0$ for all $k$, and $P_kP_j=0$ for $k\ne j$, so the
 subspaces $\ran{P_k}$ are pairwise orthogonal.
-\pf By $\langle1\rangle2$(c) [P] at $\lambda_k\in\Sigma_Q$,
+\pf By $\langle1\rangle2$(c) at $\lambda_k\in\Sigma_Q$,
 $1=\abs{\varphi_k(\lambda_k)}\le\norm{P_k}$, so $P_k\ne0$. For $k\ne j$ the product
 $\varphi_k\varphi_j$ is the zero function: if $\varphi_k(x)\ne0$ then
 $\abs{x-\lambda_k}<\delta$, so $x$ is not in $[\lambda_j-\delta,\lambda_j+\delta]$ by
 $\langle2\rangle1$ and $\varphi_j(x)=0$. By $\langle1\rangle3$(c) and (d), $P_kP_j=0$. For
-$y=P_kx$ and $z=P_jw$ we get $\ip{y}{z}=\ip{x}{P_kP_jw}=0$ using $\langle1\rangle2$(a) [P].
+$y=P_kx$ and $z=P_jw$ we get $\ip{y}{z}=\ip{x}{P_kP_jw}=0$ using $\langle1\rangle2$(a).
 \step{2}{3} Let $V=\ran{P_1}+\cdots+\ran{P_n}$. Then $\RePart\ip{y}{Qy}\ge(r/2)\norm{y}^2$ for all
 $y\in V$.
 \pf Write $y=\sum_{k=1}^ny_k$ with $y_k\in\ran{P_k}$, which is the definition of the sum of
@@ -156,12 +155,12 @@ $QP=(x\chi_r(x))(Q)\ge0$, $Q(\one-P)=(x(1-\chi_r(x)))(Q)\ge0$.
 \pf By \dref{energy-band}, $P$ is the value at $Q$ of the function that is $1$ on $[r,1]$ and $0$ on
 $[0,r)$; on $\Sigma_Q\subset[0,1]$ that function agrees with $\chi_r$, so $P=\chi_r(Q)$ by
 $\langle1\rangle3$(a), using $\langle2\rangle1$ for the continuity on $\Sigma_Q$ that the calculus
-needs. Then $\adj{P}=P$ is $\langle1\rangle2$(a) [P]; $P^2=P$ is $\langle1\rangle3$(c) because
+needs. Then $\adj{P}=P$ is $\langle1\rangle2$(a); $P^2=P$ is $\langle1\rangle3$(c) because
 $\chi_r^2=\chi_r$ pointwise; $PQ=QP$ is the commutation in $\langle1\rangle3$(c). The products are
 $\langle1\rangle3$(c) applied to $x\mapsto x$ times $\chi_r$ and $1-\chi_r$, where $1-\chi_r$ is
 continuous on $\Sigma_Q$ by $\langle2\rangle1$ and its value is $\one-P$ by $\langle1\rangle3$(b)
 applied to $(1-\chi_r)+\chi_r=1$. Both functions $x\chi_r(x)$ and $x(1-\chi_r(x))$ are $\ge0$ on
-$\Sigma_Q\subset[0,1]$, so the two operators are $\ge0$ by $\langle1\rangle2$(b) [P] with the zero
+$\Sigma_Q\subset[0,1]$, so the two operators are $\ge0$ by $\langle1\rangle2$(b) with the zero
 function.
 \qedstep{2}
 \pf Part (a) is $\langle2\rangle1$ and the algebraic claims of (b) are $\langle2\rangle2$. For the
@@ -219,10 +218,11 @@ $f(X_i)=\band{X_i}{r}$.
 \pf Read $u$ restricted to $[0,1]$ as a complex-valued continuous function with $u(0)=0$; the
 singleton containing it is norm-compact. \mref{heat-functions.functions} with $\varepsilon=1/2$ gives,
 eventually, $\norm{j_iu(X_i)\adj{j_i}-Ju(X)\adj{J}}<1/2$, where the values for the real function $u$
-are identified with the complex calculus of that output by the truth mathlib-selfadjoint-spectrum
-(not declared in the interface; listed in the report), which says the real and complex calculi agree
-on real functions of a self-adjoint operator, together with the dependence only on the spectrum in
-\tref{mathlib-cfc-calculus} to read the function on $[0,1]$. By $\langle1\rangle9$, $u(X)=0$, so eventually
+are identified with the complex calculus of that output by \tref{mathlib-selfadjoint-spectrum}:
+$X_i$ and $X$ are self-adjoint, $u$ is real, and that truth says the real calculus of $u$ at a
+self-adjoint operator equals the complex calculus of $z\mapsto u(\RePart z)$ there, which on the
+spectrum only sees the restriction of $u$ to $[0,1]$ by the dependence only on the spectrum in
+\tref{mathlib-cfc-calculus}. By $\langle1\rangle9$, $u(X)=0$, so eventually
 $\norm{j_iu(X_i)\adj{j_i}}<1/2$. For any $S\in\BH{K_i}$,
 $\norm{j_iS\adj{j_i}}=\norm{S}$: the inequality $\le$ is submultiplicativity with
 $\norm{j_i},\norm{\adj{j_i}}\le1$; for $\ge$, if $S=0$ both sides are $0$, and otherwise, for
@@ -233,7 +233,7 @@ gives $\norm{S}\le\norm{j_iS\adj{j_i}}$. Hence eventually $\norm{u(X_i)}<1/2$.
 \qedstep{2}
 \pf For every $i$, if $\norm{u(X_i)}<1/2$ then $\Sigma_{X_i}\cap[\alpha,\beta]=\emptyset$: a point
 $\lambda$ in that intersection would have $u(\lambda)=1$ by $\langle1\rangle9$, hence
-$1\le\norm{u(X_i)}$ by $\langle1\rangle2$(c) [P] applied to the self-adjoint $X_i$, which is a
+$1\le\norm{u(X_i)}$ by $\langle1\rangle2$(c) applied to the self-adjoint $X_i$, which is a
 contradiction. So the eventual set of $\langle2\rangle1$ is contained in the set of $i$ with the
 avoidance, and the avoidance holds eventually. For such an $i$, $f=\chi_r$ on
 $\Sigma_{X_i}\subset[0,1]$ by $\langle1\rangle1$: a point $x\in\Sigma_{X_i}$ is not in
@@ -248,7 +248,7 @@ $j_i\band{X_i}{r}\adj{j_i}\to J\band{X}{r}\adj{J}$ in operator norm along $l$; i
 eventually $\norm{j_i\band{X_i}{r}\adj{j_i}-J\band{X}{r}\adj{J}}<1/2$.
 \pf Let $\varepsilon>0$. Apply \mref{heat-functions.functions} to the singleton containing the ramp
 $f$ of $\langle1\rangle9$ restricted to $[0,1]$, read as a complex-valued function with $f(0)=0$ and
-identified with the real calculus as in $\langle1\rangle10$: eventually
+identified with the real calculus by \tref{mathlib-selfadjoint-spectrum} as in $\langle1\rangle10$: eventually
 $\norm{j_if(X_i)\adj{j_i}-Jf(X)\adj{J}}<\varepsilon$. Intersect this eventual set with the one of
 $\langle1\rangle10$; on the intersection $f(X_i)=\band{X_i}{r}$, and $f(X)=\band{X}{r}$ for all $i$
 by $\langle1\rangle9$. Hence eventually
@@ -299,7 +299,7 @@ $Y_t=h_t(X)\ge0$ for $h_t(x)=x(1-\chi_t(x))$, $X-Y_t=X\band{X}{t}\ge0$ and $t\on
 regular $t$, and $X=X\band{X}{t}+X(\one-\band{X}{t})$ by distributivity. For the last claim,
 $h_t(x)\le t$ for all $x\in\Sigma_X$: if $x<t$ then $h_t(x)=x<t$ (note $x\ge0$), and if $x\ge t$
 then $h_t(x)=0\le t$. The constant function $t$ has value $t\one$ by $\langle1\rangle3$(d), and
-$\langle1\rangle2$(b) [P] applied to $h_t$ and the constant $t$ gives $Y_t\le t\one$.
+$\langle1\rangle2$(b) applied to $h_t$ and the constant $t$ gives $Y_t\le t\one$.
 \step{2}{2} Let $(b_n)_{n\in\kappa}$ be an orthonormal basis of $\Hlim$ (with $\kappa=\emptyset$ if
 $\Hlim=0$), $a_n=\ip{b_n}{Xb_n}$ and $a_n(t)=\ip{b_n}{Y_tb_n}$ for regular $t$. Then
 $0\le a_n(t)\le a_n$ and $a_n(t)\le t$ for all $n$, $\sum_na_n=\xtnorm{X}<\infty$ in $[0,\infty]$ and
@@ -350,8 +350,8 @@ $T=X_i-X_iP_i$ by sesquilinearity.
 $a(0)=0$. On $\Sigma_X$, $f=\chi_s$ by $\langle1\rangle9$, so $a$ equals $x\chi_s(x)$ there and
 $a(X)=XP$ by $\langle1\rangle3$(a), (c). Eventually, on $\Sigma_{X_i}$ also $f=\chi_s$ by
 $\langle1\rangle10$, so eventually $a(X_i)=X_iP_i$ in the same way. \mref{heat-functions.functions}
-for the singleton $\{a|_{[0,1]}\}$, with the real-to-complex identification as in
-$\langle1\rangle10$, gives $j_ia(X_i)\adj{j_i}\to Ja(X)\adj{J}$ in norm; replacing $a(X_i)$ by
+for the singleton $\{a|_{[0,1]}\}$, with the real-to-complex identification by
+\tref{mathlib-selfadjoint-spectrum} as in $\langle1\rangle10$, gives $j_ia(X_i)\adj{j_i}\to Ja(X)\adj{J}$ in norm; replacing $a(X_i)$ by
 $X_iP_i$ on the eventual set and $a(X)$ by $XP$ gives $A_i\to A$: for each $\varepsilon>0$ the
 intersection of the two eventual sets is eventual and $\norm{A_i-A}<\varepsilon$ there.
 \step{2}{3} Let $d=\dimn{\ran{P}}$, finite by $\langle1\rangle6$. Eventually
@@ -371,9 +371,8 @@ $\dimn{\ran{P_i}}=0$, so $P_i=0$ and $A_i=0$: the bound then says $A_i-A=0$ even
 \pf Choose orthonormal bases $(c_m)$ of $G$ and $(b_n)$ of $\Hlim$, and for each $i$ a finite
 orthonormal basis of $K_i$. For $T\in\BH{G}$ with $\xtnorm{T}<\infty$ let
 $\tau(T)=\sum_m\ip{c_m}{Tc_m}$, which converges absolutely with $\abs{\tau(T)}\le\xtnorm{T}$ in
-$[0,\infty]$ by the output trace of trace-in-bases (not declared in the interface; listed in the
-report). Each $A_i$, $A$ and $D_i=A_i-A$ has finite extended trace norm: by the output finite\_rank
-of extended-trace-norm (not declared; listed in the report), $\xtnorm{T}\le\dimn{\ran{T}}\norm{T}$
+$[0,\infty]$ by \mref{trace-in-bases.trace}. Each $A_i$, $A$ and $D_i=A_i-A$ has finite extended
+trace norm: by \mref{extended-trace-norm.finite_rank}, $\xtnorm{T}\le\dimn{\ran{T}}\norm{T}$
 in $[0,\infty]$ for $T$ of finite rank, and the three operators have finite rank by
 $\langle2\rangle3$ and its proof. Hence $\tau(A_i)$, $\tau(A)$ and $\tau(D_i)$ are defined,
 $\tau(D_i)=\tau(A_i)-\tau(A)$ because the summand for $D_i$ is the difference of the two summable
@@ -385,12 +384,12 @@ eventually $D_i=0$ by $\langle2\rangle3$. Thus $\tau(A_i)\to\tau(A)$ in $\CC$.
 
 It remains to identify the two traces. First, $\tau(A_i)=\Tr(X_iP_i)$: $X_iP_i$ has
 $\xtnorm{X_iP_i}<\infty$ by \mref{trace-in-bases.finite} since it is $\ge0$ on a finite-dimensional
-space, and the invariance part of the output trace of trace-in-bases for the isometry $j_i$, the
+space, and the invariance part of \mref{trace-in-bases.trace} for the isometry $j_i$, the
 finite basis of $K_i$ and the basis $(c_m)$ of $G$ gives
 $\sum_m\ip{c_m}{j_i(X_iP_i)\adj{j_i}c_m}=\sum_{b}\ip{b}{(X_iP_i)b}$, the right side being
 $\Tr(X_iP_i)$ by \tref{mathlib-trace-orthonormal-basis}. It is a nonnegative real by
 \mref{trace-in-bases.finite}. Second, $\tau(A)=\xtnorm{XP}$ as a real number: $XP$ has finite
-extended trace norm by finite\_rank since $\ran{XP}\subset\ran{P}$ has dimension at most $d$, and
+extended trace norm by \mref{extended-trace-norm.finite_rank} since $\ran{XP}\subset\ran{P}$ has dimension at most $d$, and
 the invariance for the isometry $J$, the basis $(b_n)$ of $\Hlim$ and $(c_m)$ gives
 $\tau(A)=\sum_n\ip{b_n}{XPb_n}$ in $\CC$. The terms are nonnegative reals because $XP\ge0$, and by
 \mref{trace-in-bases.basis} their sum in $[0,\infty]$ is $\xtnorm{XP}$, which is finite; a
@@ -456,20 +455,12 @@ forming a band of $X$ at $r$, and it is valid also for $l=\bot$.
 $\langle1\rangle12$, and \textbf{tail} is $\langle1\rangle16$.
 \end{proof}
 \begin{remark}
-[P] marks every use of the proposed truths in $\langle1\rangle2$. Proposed database entries:
-(P1) for a bounded self-adjoint $a$ on a complex Hilbert space, $f\colon\RR\to\RR$ continuous on the
-real spectrum of $a$ and $\lambda$ in that spectrum, $\abs{f(\lambda)}\le\norm{f(a)}$ (Mathlib
-\texttt{norm\_apply\_le\_norm\_cfc}, ContinuousFunctionalCalculus/Isometric.lean:95); used in
-$\langle1\rangle5$ and $\langle1\rangle10$. (P2) for such $a$ and $f\colon\RR\to\RR$,
-$\adj{f(a)}=f(a)$, and if $f\ge0$ on the real spectrum then $f(a)\ge0$ (Mathlib \texttt{cfc\_star},
-Unital.lean:542, and \texttt{cfc\_nonneg}, Unital.lean:958); used in $\langle1\rangle4$,
-$\langle1\rangle6$ and $\langle1\rangle13$. Undeclared entries of existing databases used:
-extended-trace-norm.finite\_rank and trace-in-bases.trace in $\langle1\rangle14$, and the truth
-mathlib-selfadjoint-spectrum for the real-to-complex identification in $\langle1\rangle10$,
-$\langle1\rangle11$ and $\langle1\rangle14$. Injectivity of $X$ and of the $X_i$, from the
-heat-limit definition, is not used in any of the three outputs. No spectral theorem, no spectral
+Injectivity of $X$ and of the $X_i$, from the heat-limit definition, is not used in any of the three
+outputs, and nontriviality of the filter $l$ is not used either. No spectral theorem, no spectral
 measure, no compactness and no spectral mapping are used: every spectral point is handled through
-$\langle1\rangle2$(c) and explicit continuous functions.
+$\langle1\rangle2$(c) and explicit continuous functions. Nothing further is claimed: in particular
+the proof gives no rate in $\langle1\rangle11$, and for non-regular thresholds in
+$\langle1\rangle16$ no convergence of the stage bands or tails at that threshold is asserted.
 \end{remark}
 
 
