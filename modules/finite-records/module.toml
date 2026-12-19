@@ -12,7 +12,12 @@ reviewer = ""
 notes = '''The asymptotic statement of finite-records.md, assembled with a_l = l⁴, b_l = e^l, d = ⌈e^{2l}⌉ and register length
 l. Uniform in the data space E, the projection P, the Hamiltonian D, the contractions A_j and the times with
 pairwise gaps in [ε, T]. Word length is fixed before l. Repeated times are excluded, and the review shows they
-must be. Only compressions to the protected band are controlled, not norms at high energy.'''
+must be. Only compressions to the protected band are controlled, not norms at high energy.
+Registers exist only for l ≥ l₀: for 2 ≤ l ≤ 8, l⁴ > e^l and a unit vector e would need l⁴ ≤ ⟨e, L₀ e⟩ ≤ e^l. The
+first form of this interface asked for a register at every l and was false (found by the prover, 2026-12-19). The
+source takes l "through sufficiently large integers". The outputs words and heat are stated for every family of
+registers with the properties that the output registers provides, so no family has to be chosen: words needs only the
+decay of φ_l, heat only the lower energy l⁴ and the dimension bound. Both are more general than the source.'''
 
 [[input]]
 kind = "module"
@@ -52,20 +57,27 @@ ref = "operator-exponential"
 
 [[output]]
 name = "registers"
-type = '''∃ (C : ℝ) (l₀ : ℕ) (φ : ℕ → ℝ → ℂ) (S : ∀ l : ℕ, ReturnRegister (l^4) (Real.exp l) (φ l) l), (∀ l ≥ l₀, (finrank ℂ (S l).space : ℝ) ≤ Real.exp (C * l^2)) ∧
-  (∀ ε T, 0 < ε → ∀ δ > 0, ∃ l₁, ∀ l ≥ l₁, ∀ t, ε ≤ |t| → |t| ≤ T → ‖φ l t‖ ≤ δ) ∧ (∀ T, ∀ δ > 0, ∃ l₁, ∀ l ≥ l₁, ∀ t, |t| ≤ T → |(φ l t).im| ≤ δ)
-  -- registers only for l ≥ l₀; in Lean index the family by {l // l₀ ≤ l}'''
-statement = '''There are a constant $C$, an index $l_0$ and for every integer $l\ge l_0$ a function $\varphi_l$ and a return-suppressing register $S_l$ of length $l$ for $(l^4,\ee^l,\varphi_l)$ of dimension at most $\ee^{Cl^2}$, such that $\sup_{\varepsilon\le\abs{t}\le T}\abs{\varphi_l(t)}\to0$ for all $0<\varepsilon\le T$ and $\sup_{\abs{t}\le T}\abs{\ImPart\varphi_l(t)}\to0$ for all $T>0$.'''
+type = '''∃ (C : ℝ) (l₀ : ℕ) (φ : ℕ → ℝ → ℂ),
+  (∀ l ≥ l₀, ∃ S : ReturnRegister ((l : ℝ) ^ 4) (Real.exp l) (φ l) l, (Module.finrank ℂ S.space : ℝ) ≤ Real.exp (C * (l : ℝ) ^ 2)) ∧
+  (∀ ε T : ℝ, 0 < ε → ∀ δ : ℝ, 0 < δ → ∃ l₁ : ℕ, ∀ l ≥ l₁, ∀ t : ℝ, ε ≤ |t| → |t| ≤ T → ‖φ l t‖ ≤ δ) ∧
+  (∀ T δ : ℝ, 0 < δ → ∃ l₁ : ℕ, ∀ l ≥ l₁, ∀ t : ℝ, |t| ≤ T → |(φ l t).im| ≤ δ)'''
+statement = '''There are a constant $C$, an index $l_0$ and functions $\varphi_l\colon\RR\to\CC$ for $l\in\NN$ such that for every integer $l\ge l_0$ there is a return-suppressing register (\dref{return-register}) of length $l$ for $(l^4,\ee^l,\varphi_l)$ of dimension at most $\ee^{Cl^2}$, and such that for all $\varepsilon>0$, $T$ and $\delta>0$ there is $l_1$ with $\abs{\varphi_l(t)}\le\delta$ for all $l\ge l_1$ and $\varepsilon\le\abs{t}\le T$, and for all $T$ and $\delta>0$ there is $l_1$ with $\abs{\ImPart\varphi_l(t)}\le\delta$ for all $l\ge l_1$ and $\abs{t}\le T$.'''
 lean = "CftAnyons.exists_returnRegister_seq"
 
 [[output]]
 name = "words"
-type = '''(S l, φ l from registers) (m : ℕ) (hm : 1 ≤ m) (ε T : ℝ) (hε : 0 < ε) (δ > 0) : ∃ l₁, ∀ l ≥ l₁, ∀ (E P D A t) as in protected-band.words with ε ≤ |t i - t j| ≤ T for i ≠ j: the norm difference of protected-band.words is ≤ δ'''
-statement = '''For the registers $S_l$ of the output registers, every $m\ge1$, $0<\varepsilon\le T$ and $\delta>0$ there is $l_1$ such that for all $l\ge l_1$, all finite-dimensional $E$ with projection $P$ and $D=PDP\ge0$, all contractions $A_1,\dots,A_m$ on $E$ and all times with $\varepsilon\le\abs{t_i-t_j}\le T$ for $i\ne j$, the compressed word and the band word of protected-band differ in norm by at most $\delta$.'''
+type = '''(φ : ℕ → ℝ → ℂ) (hφ : ∀ ε T : ℝ, 0 < ε → ∀ δ : ℝ, 0 < δ → ∃ l₁ : ℕ, ∀ l ≥ l₁, ∀ t : ℝ, ε ≤ |t| → |t| ≤ T → ‖φ l t‖ ≤ δ)
+  (m : ℕ) (hm : 1 ≤ m) (ε T : ℝ) (hε : 0 < ε) (δ : ℝ) (hδ : 0 < δ) :
+  ∃ l₁ : ℕ, ∀ l ≥ l₁, ∀ (a b : ℝ) (S : ReturnRegister a b (φ l) l), ∀ E P D (A : Fin m → (E →L[ℂ] E)) (t : Fin m → ℝ) with the hypotheses hP, hD, hPD, hA of protected-band.words,
+  (∀ i j, i ≠ j → ε ≤ |t i - t j| ∧ |t i - t j| ≤ T) → ‖the difference of protected-band.words for S, P, D, A, t‖ ≤ δ'''
+statement = '''Let $\varphi_l\colon\RR\to\CC$, $l\in\NN$, be functions such that for all $\varepsilon>0$, $T$ and $\delta>0$ there is $l_1$ with $\abs{\varphi_l(t)}\le\delta$ for all $l\ge l_1$ and $\varepsilon\le\abs{t}\le T$. For every $m\ge1$, $\varepsilon>0$, $T$ and $\delta>0$ there is $l_1$ such that for all $l\ge l_1$, all $a,b$ and every return-suppressing register of length $l$ for $(a,b,\varphi_l)$, all finite-dimensional $E$ with projection $P$ and $D=PDP\ge0$, all $A_1,\dots,A_m\in\BH{E}$ with $\norm{A_j}\le1$ and all times with $\varepsilon\le\abs{t_i-t_j}\le T$ for $i\ne j$, the compressed word and the band word of the output words of protected-band differ in norm by at most $\delta$.'''
 lean = "CftAnyons.eventually_norm_compression_word_sub_le"
 
 [[output]]
 name = "heat"
-type = '''(β > 0) (E l with Real.log (finrank E l) / l^4 → 0) : the heat trace of the complement of the band at β tends to 0'''
-statement = '''If $E_l\ne0$ are data spaces with $\log(\dimn{E_l})/l^4\to0$, with any $P_l$, $D_l$, then for every $\beta>0$ the heat trace $\Tr\big((\one-\Pi_l)\ee^{-\beta T_l}\big)$ off the protected band tends to $0$.'''
-lean = "CftAnyons.tendsto_heat_trace_compl"
+type = '''(C β : ℝ) (hβ : 0 < β) (N : ℕ → ℕ) (hN : Tendsto (fun l ↦ Real.log (N l) / (l : ℝ) ^ 4) atTop (𝓝 0)) (δ : ℝ) (hδ : 0 < δ) :
+  ∃ l₁ : ℕ, ∀ l ≥ l₁, ∀ (b : ℝ) (φ : ℝ → ℂ) (n : ℕ) (S : ReturnRegister ((l : ℝ) ^ 4) b φ n), (Module.finrank ℂ S.space : ℝ) ≤ Real.exp (C * (l : ℝ) ^ 2) →
+  ∀ E P D with the hypotheses hP, hD, hPD of protected-band.band, Module.finrank ℂ E = N l →
+  (the heat trace of protected-band.band for S, P, D at β, (trace ((1 - V P V†) exp(-β K))).re) ≤ δ'''
+statement = '''Let $C\in\RR$, $\beta>0$ and $\delta>0$, and let $N_l\in\NN$ with $\log(N_l)/l^4\to0$. There is $l_1$ such that for all $l\ge l_1$, every return-suppressing register with lower energy $l^4$ and dimension at most $\ee^{Cl^2}$, and every data space $E$ of dimension $N_l$ with $P$ and $D$ as in \dref{protected-band-hamiltonian}, the heat trace $\RePart\Tr\big((\one-\Pi)\ee^{-\beta T}\big)$ off the protected band, in the notation of the output band of protected-band, is at most $\delta$.'''
+lean = "CftAnyons.eventually_heat_trace_compl_le"
