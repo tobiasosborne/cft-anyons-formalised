@@ -45,8 +45,8 @@ stated in a part of its module's file (83bd0c4).
 Running: Sol on the Lean of staggered-lower-bound and filter-order-bound, which completes R18, and Sol on the
 proofs of commutator-criterion and strip-words.
 
-Next, in this order. Sol takes the Lean and the proofs while Codex lasts. Opus and Muse review, since the reviewer
-must differ, and take over the proofs and the Lean when Codex is used up.
+Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex lasts. The reviewer no longer has
+to be another model (AGENTS.md, 2026-12-19). Opus and Muse take over when Codex is used up.
 
 1. limits: review of commutator-criterion and strip-words, then proofs of strip-commutators and strip-combinations,
    which completes E1.

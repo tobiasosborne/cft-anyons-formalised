@@ -76,7 +76,8 @@ fails the check until the module is accepted again.
 
 ## Review of Lamport proofs
 
-The reviewer is a different model from the prover, from another provider when quota allows.
+The reviewer is a separate agent that starts without the prover's context. It may be the same model as the
+prover: the proof goes on to Lean, which is the sharper test (Tobias, 2026-12-19).
 Findings are graded.
 
 - **blocker**: the statement is false, or the argument cannot be repaired locally.
@@ -134,7 +135,7 @@ Mathlib naming, style and docstrings. Reuse Mathlib before defining anything. Ge
   `briefs/orchestrator.md`.
 - **Provers and reviewers** edit only the files their task names. They do not commit to `main`,
   push or delegate.
-- **Workhorses** are Claude Opus 5.5 and GPT-6.2 Sol, as provers and as each other's reviewers.
+- **Workhorses** are Claude Opus 5.5 and GPT-6.2 Sol, as provers and as reviewers.
 - At most one Gemini 4 Neon and one Muse Wonder Full subagent at a time. No other Gemini or Muse
   model. No Fable subagents.
 - GPT-6.3 Astra only as an exceptional prover for a critical blocker.

@@ -81,3 +81,21 @@ The example next to the structure is the scalar case T = X = (1/2)•1 on ℂ: g
 In (N), T_nonneg and h > 0 exclude the real-power calculus fallback to the junk operator 0."""
 lean_status = "project"
 uses = ["stage-embedding", "strip-generator", "smooth-domain", "commutator", "loewner-order"]
+
+[[definition]]
+id = "operator-closure"
+term = "closure of an operator"
+statement = '''Let $B$ be a linear operator on a Hilbert space $H$ with domain $\Dom B$, a subspace of $H$. It is closable if the closure of its graph in $H\times H$ is the graph of a linear operator, and then that operator is the closure $\clo{B}$. So $x\in\Dom\clo{B}$ with $\clo{B}x=y$ if and only if there are $x_n\in\Dom B$ with $x_n\to x$ and $Bx_n\to y$. A symmetric operator with dense domain is closable, and its closure is symmetric.'''
+lean = "LinearPMap.closure"
+notes = """Mathlib sets B.closure = B when B is not closable. The modules use the closure only for symmetric operators with dense domain."""
+lean_status = "mathlib"
+uses = ["operator-closure-symbol", "domain"]
+
+[[definition]]
+id = "self-adjoint-operator"
+term = "self-adjoint operator, essentially self-adjoint"
+statement = '''Let $A$ be a linear operator on a complex Hilbert space $H$ with dense domain. Its adjoint $\adj{A}$ has as domain the set of $y\in H$ for which $x\mapsto\ip{y}{Ax}$ is bounded on $\Dom A$, and $\ip{\adj{A}y}{x}=\ip{y}{Ax}$ for $x\in\Dom A$. The operator $A$ is symmetric if $\ip{Ax}{y}=\ip{x}{Ay}$ for $x,y\in\Dom A$, and self-adjoint if $\adj{A}=A$, domains included. A symmetric operator $B$ with dense domain is essentially self-adjoint if its closure $\clo{B}$ is self-adjoint. For a bounded operator defined on all of $H$ this is the entry self-adjoint.'''
+lean = "IsSelfAdjoint A for A : H →ₗ.[ℂ] H, that is LinearPMap.adjoint A = A"
+notes = """Mathlib's adjoint of an operator whose domain is not dense is the zero map on its adjoint domain (LinearPMap.adjoint_apply_of_not_dense). The modules state self-adjointness only where the domain is dense."""
+lean_status = "mathlib"
+uses = ["operator-closure", "adjoint", "inner", "domain"]
