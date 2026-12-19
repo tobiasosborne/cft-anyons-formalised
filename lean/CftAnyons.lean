@@ -34,6 +34,7 @@ import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
+import CftAnyons.Defs.GeneratorPower
 import CftAnyons.Defs.GevreyBump
 import CftAnyons.Defs.GevreyFourierBound
 import CftAnyons.Defs.GevreyNorm
@@ -46,10 +47,12 @@ import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalModeSystem
+import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
+import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RingHamiltonian
@@ -57,10 +60,14 @@ import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SemisimpleCategory
+import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
+import CftAnyons.Defs.StripGenerator
+import CftAnyons.Defs.StripSystem
+import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TraceFormCore
