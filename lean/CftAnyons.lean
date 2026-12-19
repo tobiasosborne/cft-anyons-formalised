@@ -95,6 +95,7 @@ import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
+import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
@@ -151,6 +152,7 @@ import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorAmplification
 import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorTrace
+import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
@@ -160,6 +162,7 @@ import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
+import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
 import CftAnyons.ForMathlib.ZModAddChar
@@ -288,3 +291,5 @@ import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Reconstruction.DominationInequality
 import CftAnyons.Results.Reconstruction.DominationTest
+import CftAnyons.Results.Reconstruction.OverlapContinuity
+import CftAnyons.Results.Reconstruction.OverlapContinuity.Finite

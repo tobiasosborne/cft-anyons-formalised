@@ -1,0 +1,95 @@
+\modulehead{spreading-phase}{A finite spectrum whose return amplitude decays at every fixed nonzero time}
+\begin{statement}
+\texttt{phase}. Let $a,b\in\RR$ with $0<a<b$ and $d\in\NN$ with $1\le d$.
+There are $\lambda,w\colon\upto{d}\to\RR$ with
+$a\le\lambda_r\le b$ and $0<w_r$ for every $r\in\upto{d}$ and
+$\sum_{r\in\upto{d}}w_r=1$. With
+$\varphi(t)=\sum_{r\in\upto{d}}w_r\ee^{\ii t\lambda_r}$, these satisfy
+\[
+  \abs{\varphi(t)}
+     \le\frac{\abs{t}(b-a)}d+\frac{2}{a\abs{t}\log(b/a)}
+     \quad(t\in\RR,\ t\ne0),\qquad
+  \abs{\ImPart\varphi(t)}
+     \le\frac{\abs{t}(b-a)}d+\frac{3}{\log(b/a)}
+     \quad(t\in\RR).
+\]
+\end{statement}
+\begin{proof}
+\step{1}{1} Let $h=(b-a)/d$, $L=\log(b/a)$, and $x_j=a+jh$
+for $0\le j\le d$. Then $h,L>0$, $x_0=a$, $x_d=b$, and
+$a\le x_r<x_{r+1}\le b$ for all $r\in\upto{d}$.
+\pf Use $d\ge1$ and $b>a$ to obtain $h>0$ and the endpoint
+identities. Since $a>0$, $b/a>1$ and $\log(b/a)>0$.
+
+\step{1}{2} Let $\lambda_r=x_r$ and
+$w_r=(\log x_{r+1}-\log x_r)/L$ for $r\in\upto{d}$.
+Then $a\le\lambda_r\le b$, $w_r>0$, $\sum_r w_r=1$, and
+$w_r=L^{-1}\int_{x_r}^{x_{r+1}}dx/x$ for each $r\in\upto{d}$.
+\pf Use $\langle1\rangle1$ and the derivative $1/x>0$ of $\log x$
+on the positive interval. Integrating gives the weight formula.
+The sum of log differences telescopes to $\log b-\log a=L$.
+If $d=1$, the single node is $a$ and its weight is $L/L=1$.
+
+\step{1}{3} For every $t\in\RR$, every $r\in\upto{d}$ and every
+$x\in[x_r,x_{r+1}]$, $\abs{\ee^{\ii t x_r}-\ee^{\ii tx}}\le\abs{t}h$.
+\pf The derivative of $y\mapsto\ee^{\ii ty}$ is $\ii t\ee^{\ii ty}$
+and has norm $\abs{t}$. Integrate it between $x_r$ and $x$ and take norms.
+The result is at most $\abs{t}(x-x_r)\le\abs{t}h$ by $\langle1\rangle1$.
+
+\step{1}{4} Let $F(t)=L^{-1}\int_a^b \ee^{\ii tx}\,dx/x$ and
+$\varphi(t)=\sum_{r\in\upto{d}}w_r\ee^{\ii t\lambda_r}$.
+For every $t\in\RR$, $\abs{\varphi(t)-F(t)}\le\abs{t}h$.
+\pf By $\langle1\rangle1$ and $\langle1\rangle2$, the difference is
+the sum of the subinterval integrals of
+$(\ee^{\ii tx_r}-\ee^{\ii tx})/(Lx)$.
+Each has norm at most $\abs{t}h\,w_r$ by $\langle1\rangle3$ and positivity
+of $Lx$. The triangle inequality and $\sum_rw_r=1$ give the bound.
+
+\step{1}{5} For every $t\in\RR$ with $t\ne0$,
+$\abs{F(t)}\le 2/(a\abs{t}L)$.
+\pf Differentiate $\ee^{\ii tx}/(\ii tx)$ on $[a,b]$ and integrate to obtain
+\[
+  LF(t)=\left[\frac{\ee^{\ii tx}}{\ii tx}\right]_a^b
+         +\frac{1}{\ii t}\int_a^b\frac{\ee^{\ii tx}}{x^2}\,dx.
+\]
+The boundary contribution has norm at most $(1/a+1/b)/\abs{t}$.
+The integral contribution has norm at most $(1/a-1/b)/\abs{t}$ by
+integrating $x^{-2}$. Add and divide by $L>0$ from $\langle1\rangle1$.
+
+\step{1}{6} For every $t\in\RR$ with $t\ne0$, $\abs{\ImPart F(t)}\le 3/L$.
+\pf Fix such $t$. Let $s=\abs{t}>0$ and $c=\max(a,\min(b,1/s))$.
+Taking the imaginary part under the integral and using oddness of sine gives
+$L\abs{\ImPart F(t)}=\abs{\int_a^b\sin(sx)\,dx/x}$.
+\step{2}{1} $\abs{\int_a^c\sin(sx)\,dx/x}\le1$.
+\pf If $c=a$ the integral is zero. If $a<c$, then $c=\min(b,1/s)\le1/s$.
+Integrating the derivative $\cos$ of sine from $0$ to $sx$ gives
+$\abs{\sin(sx)}\le sx$ for $x\ge a>0$. Hence the bound is
+$s(c-a)\le sc\le1$.
+\step{2}{2} $\abs{\int_c^b\sin(sx)\,dx/x}\le2$.
+\pf If $c=b$ the integral is zero. If $c<b$, then $1/s<b$ and
+$c\ge 1/s$. Differentiating $-\cos(sx)/(sx)$ gives
+\[
+ \int_c^b\frac{\sin(sx)}x\,dx
+   =\left[-\frac{\cos(sx)}{sx}\right]_c^b
+      -\frac{1}{s}\int_c^b\frac{\cos(sx)}{x^2}\,dx .
+\]
+The two terms are bounded in absolute value by $(1/c+1/b)/s$ and
+$(1/c-1/b)/s$ respectively, since $\abs{\cos(sx)}\le 1$. The sum
+is $2/(sc)\le 2$.
+\qedstep{2}
+\pf Since $a\le c\le b$, split at $c$, apply
+$\langle2\rangle1$ and $\langle2\rangle2$, and divide by $L$.
+
+\step{1}{7} For all $t\in\RR$,
+$\abs{\ImPart\varphi(t)}\le\abs{t}h+3/L$.
+\pf If $t=0$, then $\varphi(0)=1$ by $\langle1\rangle2$,
+and $3/L>0$ by $\langle1\rangle1$. If $t\ne0$, use the triangle
+inequality, $\abs{\ImPart z}\le\abs{z}$ for $z\in\CC$,
+and $\langle1\rangle4$ and $\langle1\rangle6$.
+
+\qedstep{1}
+\pf Use the witnesses of $\langle1\rangle2$. For the nonzero-time
+norm bound, add $\langle1\rangle4$ and $\langle1\rangle5$ by the
+triangle inequality. Use $\langle1\rangle7$ for the imaginary-part bound
+and substitute $h$ and $L$ from $\langle1\rangle1$.
+\end{proof}

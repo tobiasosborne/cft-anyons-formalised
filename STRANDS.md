@@ -35,24 +35,27 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 08:47 on 2026-12-19: 101 verified, 2 accepted, 25 open. Since the morning the seven strip
-definitions of E1 and the seven filter definitions are in Lean, and sixteen modules are verified, all with Lean by
-Sol: strip-generator-calculus, strip-transfer, strip-limits, strip-words, commutator-criterion, filter-folding,
-moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order, staggered-lower-bound,
-filter-order-bound, gevrey-profiles, gevrey-cutoff and support-iteration. R18 is complete. An independent review of
-the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may now be stated in a part of its
-module's file (83bd0c4).
+State at 09:48 on 2026-12-19: 107 verified, 2 accepted, 19 open. Verified today, all with Lean by Sol: the seven
+strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
+commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
+(filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
+staggered-lower-bound, filter-order-bound), gevrey-profiles, gevrey-cutoff, support-iteration, and from the
+reconstruction strand finite-bicommutant, domination-inequality (V1), domination-test (V2) and
+overlap-continuity (M1), which completes the tranche upstream asked for. An independent
+review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may be stated in a part
+of its module's file (83bd0c4).
 
-Running: Sol on the Lean of strip-commutators and strip-combinations, which completes E1, and Sol on the proofs of
-finite-bicommutant and domination-inequality.
+Running: Sol on the additions to the net definition that its review asks for (see the strand "nets" below), and
+Sol on the Lean of spreading-phase and alternating-register (L65), both accepted with the review waived (09824b2).
 
-Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex lasts. The reviewer no longer has
-to be another model, and a proof is reviewed once, without a second round (AGENTS.md, 2026-12-19). Opus and
-Muse take over when Codex is used up.
+Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
+up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
+round (AGENTS.md, 2026-12-19).
 
-1. reconstruction: review and Lean of finite-bicommutant and domination-inequality, and the transcription of
-   domination-test and overlap-continuity, then their Lean.
-2. limits: alternating-register and the other modules of L65, then D1, D2 and L60.
+1. nets: the advisor's check of the additions, then the merge of the definition.
+2. limits: L65 (statement check and merge of spreading-phase and alternating-register; proofs of protected-band
+   and finite-records), then D1 and D2 (strong-density, bell-pairs, kaplansky-density,
+   bounded-rank-projections-vanish), then L60 (extended-trace-norm first, then the twelve modules that rest on it).
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
 (54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
@@ -160,6 +163,36 @@ star algebra on a Hilbert space nor the bicommutant theorem, so the proof of V1 
 is reviewed in full. V2 is domination-test and M1 is overlap-continuity. Both follow the reviewed upstream proofs
 step by step and are transcribed with `upstream_review`. The test (V) is written as "for every ε there is L with
 δ_N(L) ≤ ε eventually": `Filter.limsup` of an unbounded real sequence is a junk value.
+
+## nets: Möbius-covariant nets
+
+Goal of the strand: definitions that the net rows of upstream can be stated against. Until 2026-12-19 the library
+had no net of any kind, only rule 8 of `lean/ARCHITECTURE.md`.
+
+Tranche 1, a definition and no theorem (branch `t3/mobius-covariant-net-definition`, design and Lean by Sol): proper
+arcs of the circle, modelled on the real projective line with a Cayley map to the unit circle, with inclusion,
+disjointness and complement; PSL(2,ℝ) with its action on arcs and the rotation, translation and dilation
+families; the structure `LocalMobiusNet` (isotony, locality, covariance under a strongly continuous unitary
+representation, positive energy, an invariant cyclic unit vacuum), with uniqueness of the vacuum as a separate
+predicate; the trivial net on ℂ as the example. It is axioms A to E of Kawahigashi and Longo, math-ph/0201015
+§2.1, read by the designer and by the reviewer. Positive energy is stated through the integer weights of the
+rotation subgroup, so that it needs no Stone theorem. The equivalence with L₀ ≥ 0 is cited, not proved.
+
+The independent review (Opus, `audits/2026-12-19-net-definition.md`) has no A finding, and the structure stays as it
+is. State at 09:48 on 2026-12-19: the designer adds what the review asks for (concrete arcs, lemmas for the
+one-parameter groups, the global algebra, notes), then the advisor merges. Rulings from the review:
+
+- **Scope.** `LocalMobiusNet` is a chiral net. It fits R12, T13 and the chiral case of L94. It does not fit W36 and
+  the full case of L94: their time-zero rotations are generated by L₀ − L̄₀, so positive energy fails, and W36 needs
+  the covering group. R8, R9, R13 and W36 are stated over the bare monotone map `ProperArc →o VonNeumannAlgebra H`,
+  with locality as a separate predicate. Charged sectors (L94, PR1) need representations of the universal cover,
+  which the library does not have.
+- **Modular flow.** With our conventions the modular group of the half-line is Δ^{it} = U(mobiusDilate (−2πt)), as
+  in Longo's lectures, Part II, (6.2.1). Guido and Longo (1.1) and Kawahigashi and Longo (1) print the opposite
+  sign. A ground-truth entry for Bisognano–Wichmann takes the sign of Longo's lectures and says so.
+
+Not included: diffeomorphism covariance, Haag duality, additivity, the split property, modular theory, any
+nontrivial example.
 
 ## Later
 

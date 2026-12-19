@@ -1,0 +1,94 @@
+Fix $a,b,\lambda,w,d,n$ as in the statement. If $d=0$ the weight sum is
+zero, which contradicts $\sum_r w_r=1$. In $F=\Cn{d}$, let
+$g_r=\sv{r}$ be the standard coordinate vectors and let $D$ be the
+diagonal operator $Dg_r=\lambda_rg_r$. Let $o=\sum_r\sqrt{w_r}\,g_r$.
+The nonnegative weights make the square roots real, and their sum makes
+$o$ a unit vector. The power series for the exponential
+(\dref{operator-exponential}) gives $\ee^{\ii tD}g_r=\ee^{\ii t\lambda_r}g_r$,
+so $\ip{o}{\ee^{\ii tD}o}=\varphi(t)$ for every real $t$.
+
+Choose an orthonormal basis of $F$ beginning with $o$ as follows. Let
+$v=g_0+o$ and let $P_v$ be the map $x\mapsto
+v\ip{v}{x}/\norm{v}^2$. The denominator is positive because
+$\norm{v}^2=2(1+\sqrt{w_0})$. The map is a self-adjoint idempotent by
+its formula, so $R=2P_v-\one$ is self-adjoint and $R^2=\one$.
+Since $\ip{v}{g_0}=1+\sqrt{w_0}$, $Rg_0=v-g_0=o$. Use the remaining
+basis vectors $f_s=Rg_{s+1}$ for $s\in\upto{d-1}$. These formulas hold
+also when some of the weights vanish.
+
+Let $I$ be the set of words of length $0$ through $n$ in the alphabet
+$\upto{d-1}$. Let $K$ be the space of complex-valued functions on $I$ with
+its coordinate inner product, with standard orthonormal basis $\sv{u}$
+for $u\in I$. Let $e=\sv{\emptyset}$, where $\emptyset$ is the empty word,
+and $K_r=\Span\{\sv{u}:\text{$u$ has length $r$}\}$. For length $r$ there
+are $(d-1)^r$ words, one of length zero even when the alphabet is empty.
+Consequently
+\[
+  \dimn K=\sum_{r=0}^n(d-1)^r\le (n+1)d^n,
+\]
+because $1\le d$ and each summand is at most $d^n$.
+
+For each $c\in\{0,1\}$, use the following partition of the word basis to
+define $L_c$. For every word $u$ of length $r<n$ with $r\equiv c\pmod 2$,
+put $\sv{u}$ together with all $\sv{su}$, where $su$ is the word obtained
+by prepending $s\in\upto{d-1}$. On their span use $J_u D J_u^{-1}$,
+where $J_u$ is the linear isometry onto this span sending $o$ to
+$\sv{u}$ and each $f_s$ to $\sv{su}$. Give the unmatched length-$n$ words
+energy $a$. The only other unmatched word is the empty word for
+$c=1$, and it has energy zero. To see the partition, a nonempty word
+whose length has parity $c$ is either a base word or has length $n$.
+One of opposite parity has a unique first letter and a unique tail of
+length below $n$ and of parity $c$, so it belongs to exactly one block
+as a child. The empty word is a base for $c=0$ since $n\ge1$.
+In particular at $n=1$, $L_0$ uses just the empty-word block, and
+$L_1$ assigns zero to the empty word and $a$ to all one-letter words.
+When $d=1$, there are no positive-length words, $w_0=1$, and the same
+partition gives $K=\CC e$, $L_0=\lambda_0\one$ and $L_1=0$.
+
+On each block the vectors $J_u g_r$ give an orthonormal eigenbasis with
+real eigenvalues in $[a,b]$. With the unmatched coordinate vectors
+these give an orthonormal eigenbasis of $K$ for each operator. Thus both
+operators are self-adjoint by \dref{self-adjoint}. With $p$ the projection
+onto $\CC e$, we have $a\one\le L_0\le b\one$, $L_1e=0$ and
+$a(\one-p)\le L_1\le b(\one-p)$. Indeed, each difference in these
+inequalities has a diagonal with nonnegative entries in the corresponding
+basis. For the $L_1$ differences the entry on $e$ is zero and all others
+use eigenvalues in $[a,b]$. These diagonal entries give nonnegative
+quadratic forms as required by \dref{loewner-order}.
+
+For each real $t$, let $U_c(t)=\ee^{\ii tL_c}$. On a block indexed by $u$
+this is $J_u\ee^{\ii tD}J_u^{-1}$ by the power series, and on an unmatched
+basis vector of energy $\mu$ it multiplies by $\ee^{\ii t\mu}$. All its
+diagonal entries in the eigenbasis have modulus one, so it is unitary.
+The coefficient of $\sv{u}$ in $U_c(t)\sv{u}$ for a base word $u$ is
+$\ip{o}{\ee^{\ii tD}o}=\varphi(t)$. In particular the empty-word
+block for $L_0$ gives $\ip{e}{U_0(t)e}=\varphi(t)$. For every $r<n$
+and colour $c$ of parity $r$, applying the block formula to each
+coordinate of $x\in K_r$ shows that
+$U_c(t)x-\varphi(t)x$ lies in $K_{r+1}$. This difference is orthogonal
+to $\varphi(t)x$ and thus has norm at most $\norm{x}$ by unitarity.
+For $d=1$, the difference at $r=0$ is zero, in agreement with $K_1=0$.
+
+For the return estimate in \dref{return-register}, let $k\le n$ be odd
+and fix the times $\tau_j\in\RR$ for $1\le j\le k$. Let $c_j=0$ for odd
+$j$ and $c_j=1$ for even $j$. Set $x_0=y_0=e$. Read the runs from the
+right, so at step $m+1$ for $0\le m<k$ let $j=k-m$ and take
+\[
+  x_{m+1}=U_{c_j}(\tau_j)x_m,\qquad
+  y_{m+1}=U_{c_j}(\tau_j)y_m-\varphi(\tau_j)y_m.
+\]
+Because $k$ is odd, $c_{k-m}\equiv m\pmod2$. Induction by the block
+formula gives $y_m\in K_m$ and $\norm{y_m}\le1$ for all $0\le m\le k$.
+Subtracting the two recurrences and using unitarity gives
+\[
+  \norm{x_{m+1}-y_{m+1}}
+   \le \norm{x_m-y_m}+\abs{\varphi(\tau_{k-m})}.
+\]
+It follows from $x_0=y_0$ that
+$\norm{x_k-y_k}\le\sum_{j=1}^k\abs{\varphi(\tau_j)}$.
+Since $k\ge1$, $y_k$ is orthogonal to $e$. Taking the coefficient along
+the unit vector $e$ gives the required bound on $x_k$. In the single-run
+case this is equality by the empty-word formula. The recurrence also
+covers a zero duration, where $U_c(0)=\one$ and $\varphi(0)=1$.
+The constructed $(K,e,L_0,L_1)$ satisfies all the register conditions
+with the dimension bound above.
