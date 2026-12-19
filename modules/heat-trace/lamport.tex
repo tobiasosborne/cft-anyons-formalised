@@ -1,0 +1,190 @@
+\modulehead{heat-trace}{Heat times converging bounded operators converges in trace norm}
+\begin{statement}
+Let a heat limit (\dref{heat-limit}) be given: a filter $l$ on an index set, finite-dimensional $K_i$ with
+injective $0\le X_i\le\one$, complex Hilbert spaces $G$ and $\Hlim$ with an injective $0\le X\le\one$ on
+$\Hlim$, and isometries $j_i\colon K_i\to G$, $J\colon\Hlim\to G$, such that $\xtnorm{X}<\infty$ and
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. Let $\Theta$ be a set, $W_i(\theta)\in\BH{K_i}$ and
+$w(\theta)\in\BH{\Hlim}$ for $\theta\in\Theta$, and suppose that $W_i$ converges to $w$ in full output,
+uniformly on $\Theta$ (\dref{full-output-convergence}). The filter may be trivial and $\Theta$ may be empty.
+
+\textbf{limit.} For every real $\varepsilon>0$, eventually along $l$, for all $\theta\in\Theta$,
+\[\xtnorm{j_iW_i(\theta)X_i\adj{j_i}-Jw(\theta)X\adj{J}}<\varepsilon\quad\text{and}\quad
+\xtnorm{j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}}<\varepsilon .\]
+
+\textbf{scalar.} Let $(b_n)$ be an orthonormal basis of the Hilbert space $\Hlim$, with any index set. For every real
+$\varepsilon>0$, eventually along $l$, for all $\theta\in\Theta$,
+\[\abs{\Tr(X_iW_i(\theta))-\sum_n\ip{b_n}{Xw(\theta)b_n}}<\varepsilon .\]
+\end{statement}
+\begin{proof}
+Operators are bounded and linear. ``Eventually'' means for all $i$ in some set that belongs to $l$. If finitely many
+statements hold eventually, so does their conjunction, and so does everything that follows from it for each single $i$.
+Nothing else about $l$ is used, so $l$ may be trivial. Nonnegative reals are read as elements of $[0,\infty]$, and the
+embedding keeps order, finite sums and products. An isometry $V$ satisfies $\adj{V}V=\one$ and $\norm{Vx}=\norm{x}$ for all
+$x$, so $\norm{V}\le1$ and $\norm{\adj{V}}=\norm{V}\le1$. A projection is an operator $P$ with $P=\adj{P}=P^2$. Orthonormal bases of Hilbert spaces are Hilbert bases, as in
+\mref{trace-in-bases.trace}. Put $D_i=j_iX_i\adj{j_i}-JX\adj{J}\in\BH{G}$.
+
+\step{1}{1} (Rank one) Let $H,K$ be Hilbert spaces, $u\in K$, $v\in H$, and $T\colon H\to K$, $Tx=\ip{v}{x}u$. Then
+$\xtnorm{T}\le\norm{u}\norm{v}$.
+\pf $\norm{Tx}\le\norm{v}\norm{x}\norm{u}$, so $T$ is bounded with $\norm{T}\le\norm{u}\norm{v}$. The range of $T$ is
+contained in the span of $u$, so it is finite-dimensional with $\dimn{\ran{T}}\le1$. By
+\mref{extended-trace-norm.finite_rank}, $\xtnorm{T}\le\dimn{\ran{T}}\,\norm{T}\le\norm{u}\norm{v}$.
+
+\step{1}{2} (Finite sums) Let $H,K$ be Hilbert spaces, $n\in\NN$, $T_0,\dots,T_{n-1}\colon H\to K$ bounded and
+$T=\sum_{k\in\upto{n}}T_k$. Then $\xtnorm{T}\le\sum_{k\in\upto{n}}\xtnorm{T_k}$ in $[0,\infty]$.
+\pf Induction on $n$. For $n=0$, $T=0$ and $\xtnorm{0}=0$ by the last clause of \mref{extended-trace-norm.norm}. The step
+from $n$ to $n+1$ is the triangle inequality of \mref{extended-trace-norm.norm} for $\sum_{k\in\upto{n}}T_k$ and $T_n$.
+
+\step{1}{3} (An operator on a finite-dimensional band) Let $H,K$ be Hilbert spaces, $P\in\BH{H}$ a projection
+with finite-dimensional range, $(v_k)_{k\in\upto{n}}$ an orthonormal basis of $\ran{P}$ and
+$A\colon H\to K$ bounded. Then $\xtnorm{AP}\le\sum_{k\in\upto{n}}\norm{Av_k}$.
+\step{2}{1} $Pv_k=v_k$ for all $k\in\upto{n}$.
+\pf $v_k\in\ran{P}$, so $v_k=Py$ for some $y\in H$, and $Pv_k=P^2y=Py=v_k$ because $P^2=P$.
+\step{2}{2} $Px=\sum_{k\in\upto{n}}\ip{v_k}{x}v_k$ for all $x\in H$.
+\pf $Px\in\ran{P}$, so $Px=\sum_k\ip{v_k}{Px}v_k$. By $\adj{P}=P$ and $\langle2\rangle1$,
+$\ip{v_k}{Px}=\ip{Pv_k}{x}=\ip{v_k}{x}$.
+\qedstep{2}
+\pf By $\langle2\rangle2$ and linearity of $A$, $AP=\sum_{k\in\upto{n}}T_k$ with $T_kx=\ip{v_k}{x}Av_k$. By
+$\langle1\rangle1$ and $\norm{v_k}=1$, $\xtnorm{T_k}\le\norm{Av_k}$. Sum with $\langle1\rangle2$. If $P=0$ then $n=0$,
+$AP=0$ and both sides are $0$.
+
+\step{1}{4} (Decomposition) Let $i$ be an index, $W\in\BH{K_i}$ and $b\in\BH{\Hlim}$. Put
+$\widehat W=j_iW\adj{j_i}\in\BH{G}$ and $E=\widehat WJ-Jb\colon\Hlim\to G$. Then
+\[j_iWX_i\adj{j_i}-JbX\adj{J}=\widehat WD_i+EX\adj{J}.\]
+\pf Since $\adj{j_i}j_i=\one$ on $K_i$, as $j_i$ is an isometry (\dref{heat-limit}),
+$\widehat W(j_iX_i\adj{j_i})=j_iW(\adj{j_i}j_i)X_i\adj{j_i}=j_iWX_i\adj{j_i}$. Hence
+$\widehat WD_i=j_iWX_i\adj{j_i}-\widehat WJX\adj{J}$. Add $EX\adj{J}=\widehat WJX\adj{J}-JbX\adj{J}$. This is the only
+place where $\adj{j_i}j_i=\one$ is used. Neither $\adj{J}J=\one$ nor a relation between $j_i\adj{j_i}$ and
+$J\adj{J}$ is used.
+
+\step{1}{5} (Bound for one index) Let $i$, $W$, $b$, $\widehat W$ and $E$ be as in $\langle1\rangle4$, let $M\ge0$ be real
+with $\norm{W}\le M$ and $\norm{b}\le M$, let $P\in\BH{\Hlim}$ be a projection with finite-dimensional range and let
+$(v_k)_{k\in\upto{n}}$ be an orthonormal basis of $\ran{P}$. Then, in $[0,\infty]$,
+\[\xtnorm{j_iWX_i\adj{j_i}-JbX\adj{J}}\le M\,\xtnorm{D_i}+2M\,\xtnorm{X(\one-P)}+\sum_{k\in\upto{n}}\norm{EXv_k}.\]
+\step{2}{1} $\norm{\widehat W}\le M$ and $\norm{E}\le2M$.
+\pf $\norm{\widehat W}\le\norm{j_i}\norm{W}\norm{\adj{j_i}}\le M$ and
+$\norm{E}\le\norm{\widehat W}\norm{J}+\norm{J}\norm{b}\le2M$, since $\norm{j_i},\norm{\adj{j_i}},\norm{J}\le1$.
+\step{2}{2} $\xtnorm{\widehat WD_i}\le M\,\xtnorm{D_i}$.
+\pf \mref{extended-trace-norm.ideal} with $A=\widehat W$, $T=D_i$, $B=\one$, and $\langle2\rangle1$, $\norm{\one}\le1$.
+\step{2}{3} $\xtnorm{EX(\one-P)\adj{J}}\le2M\,\xtnorm{X(\one-P)}$.
+\pf \mref{extended-trace-norm.ideal} with $A=E$, $T=X(\one-P)$, $B=\adj{J}$, and $\langle2\rangle1$,
+$\norm{\adj{J}}\le1$.
+\step{2}{4} $\xtnorm{EXP\adj{J}}\le\sum_{k\in\upto{n}}\norm{EXv_k}$.
+\pf \mref{extended-trace-norm.ideal} with $A=\one$, $T=EXP$, $B=\adj{J}$ gives $\xtnorm{EXP\adj{J}}\le\xtnorm{EXP}$. Apply
+$\langle1\rangle3$ with the operator $EX\colon\Hlim\to G$. That $X$ and $P$ commute is not used.
+\qedstep{2}
+\pf By $\langle1\rangle4$ and $X=XP+X(\one-P)$, the operator on the left is
+$\widehat WD_i+EX(\one-P)\adj{J}+EXP\adj{J}$. Use the triangle inequality of \mref{extended-trace-norm.norm} twice, and
+$\langle2\rangle2$, $\langle2\rangle3$, $\langle2\rangle4$. No subtraction in $[0,\infty]$ occurs, so no finiteness is
+needed here.
+
+\step{1}{6} (Heat on the right, from the forward limits only) Let $\Theta$ be a set, $B_i(\theta)\in\BH{K_i}$ and
+$b(\theta)\in\BH{\Hlim}$ for $\theta\in\Theta$, and $M\in\RR$ with $\norm{B_i(\theta)}\le M$ and $\norm{b(\theta)}\le M$ for
+all $i$ and $\theta$. Suppose that for every $\xi\in\Hlim$ and every real $\delta>0$, eventually, for all $\theta\in\Theta$,
+$\norm{j_iB_i(\theta)\adj{j_i}J\xi-Jb(\theta)\xi}<\delta$. Then for every real $\varepsilon>0$, eventually, for all
+$\theta\in\Theta$, $\xtnorm{j_iB_i(\theta)X_i\adj{j_i}-Jb(\theta)X\adj{J}}<\varepsilon$.
+\step{2}{1} We may assume $M\ge0$. Fix a real $\varepsilon>0$ and put $\tau=\varepsilon/(6(M+1))>0$.
+\pf Replacing $M$ by $\max(M,0)$ keeps the two bounds and does not change the conclusion. If $\Theta$ or the index set is
+empty, the given $M$ may be negative.
+\step{2}{2} There is $s\in(0,1]$, not in the real spectrum of $X$, such that $P=\band{X}{s}$ has
+$\xtnorm{X(\one-P)}<\tau$. This $P$ is a projection with finite-dimensional range.
+\pf By \dref{heat-limit}, $0\le X\le\one$ and $\xtnorm{X}<\infty$. So \mref{heat-bands.limit_tail} with $\tau$ gives $s$. As
+$0<s\le1$ and $s$ is not in the spectrum, $P$ is a projection by \dref{energy-band}. Its range is finite-dimensional by
+\mref{heat-bands.regular} with $r=s$.
+\step{2}{3} Choose an orthonormal basis $(v_k)_{k\in\upto{n}}$ of $\ran{P}$, with $n=\dimn{\ran{P}}$. Eventually, for all
+$\theta\in\Theta$ and all $k\in\upto{n}$,
+$\norm{\big(j_iB_i(\theta)\adj{j_i}J-Jb(\theta)\big)Xv_k}<\varepsilon/(3(n+1))$.
+\pf The basis exists because $\ran{P}$ is finite-dimensional by $\langle2\rangle2$. Neither $n$ nor the $v_k$ depend on
+$i$ or $\theta$. For each $k$ apply the hypothesis with $\xi=Xv_k$ and $\delta=\varepsilon/(3(n+1))$, and intersect the $n$
+eventual sets. For $n=0$ there is no condition.
+\step{2}{4} Eventually $\xtnorm{D_i}<\varepsilon/(3(M+1))$.
+\pf $\xtnorm{D_i}\to0$ in $[0,\infty]$ by \dref{heat-limit}, and $\varepsilon/(3(M+1))>0$.
+\qedstep{2}
+\pf Let $i$ be in both eventual sets of $\langle2\rangle3$ and $\langle2\rangle4$, and let $\theta\in\Theta$. Neither set
+depends on $\theta$. By $\langle1\rangle5$ with $W=B_i(\theta)$, $b=b(\theta)$ and this $P$, the trace norm in the claim is at
+most
+\[M\,\xtnorm{D_i}+2M\,\xtnorm{X(\one-P)}+\sum_{k\in\upto{n}}\norm{(j_iB_i(\theta)\adj{j_i}J-Jb(\theta))Xv_k}
+\le\frac{M\varepsilon}{3(M+1)}+\frac{2M\varepsilon}{6(M+1)}+\frac{n\varepsilon}{3(n+1)}.\]
+The right side is a sum of three reals, each less than $\varepsilon/3$ since $M<M+1$ and $n<n+1$. So the trace norm is less
+than $\varepsilon$, and in particular finite. For $M=0$ or $n=0$ the corresponding terms are $0$.
+
+\step{1}{7} (What full output convergence gives) There is $M\in\RR$ such that the hypotheses of $\langle1\rangle6$
+hold with this $M$ for the pair $B_i(\theta)=W_i(\theta)$, $b(\theta)=w(\theta)$ and also for the pair
+$B_i(\theta)=\adj{W_i(\theta)}$, $b(\theta)=\adj{w(\theta)}$.
+\pf Take $M$ from \dref{full-output-convergence}. It bounds the first pair by definition and the second because
+$\norm{\adj{T}}=\norm{T}$. The definition says, for every $\xi\in\Hlim$, that
+$\sup_\theta\norm{j_iW_i(\theta)\adj{j_i}J\xi-Jw(\theta)\xi}$ and
+$\sup_\theta\norm{j_i\adj{W_i(\theta)}\adj{j_i}J\xi-J\adj{w(\theta)}\xi}$ tend to $0$ along $l$. If such a supremum is less
+than $\delta$, so is the norm for every $\theta$. For $\Theta=\emptyset$ there is nothing to show. The total boundedness
+of the orbits is not used.
+
+\step{1}{8} (First half of \textbf{limit}) For every real $\varepsilon>0$, eventually, for all $\theta\in\Theta$,
+$\xtnorm{j_iW_i(\theta)X_i\adj{j_i}-Jw(\theta)X\adj{J}}<\varepsilon$.
+\pf $\langle1\rangle6$ for the first pair of $\langle1\rangle7$.
+
+\step{1}{9} (Second half of \textbf{limit}) For every real $\varepsilon>0$, eventually, for all $\theta\in\Theta$,
+$\xtnorm{j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}}<\varepsilon$.
+\step{2}{1} For all $i$ and $\theta$,
+\[j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}=\adj{\big(j_i\adj{W_i(\theta)}X_i\adj{j_i}-J\adj{w(\theta)}X\adj{J}\big)}.\]
+\pf $\adj{X_i}=X_i$ and $\adj{X}=X$ because $X_i\ge0$ and $X\ge0$ (\dref{heat-limit}), and the order
+$T\ge0$ includes that $T$ is self-adjoint. The adjoint reverses products,
+is additive and is an involution, so
+\[\adj{(j_i\adj{W_i(\theta)}X_i\adj{j_i})}=j_iX_iW_i(\theta)\adj{j_i}\quad\text{and}\quad
+\adj{(J\adj{w(\theta)}X\adj{J})}=JXw(\theta)\adj{J}.\]
+\qedstep{2}
+\pf By $\langle2\rangle1$ and $\xtnorm{\adj{T}}=\xtnorm{T}$ (\mref{extended-trace-norm.norm}), the trace norm in the claim is
+$\xtnorm{j_i\adj{W_i(\theta)}X_i\adj{j_i}-J\adj{w(\theta)}X\adj{J}}$. Apply $\langle1\rangle6$ to the second pair of
+$\langle1\rangle7$.
+
+\step{1}{10} (A basis of $G$) The Hilbert space $G$ has an orthonormal basis $(g_m)_{m\in\kappa}$.
+\pf This is \tref{mathlib-exists-hilbert-basis}. A direct proof: the orthonormal subsets of $G$ are ordered by inclusion, the empty set is one, and the union of a nonempty chain of
+them is one, since any two of its vectors lie in one member of the chain. By Zorn's lemma there is a maximal one,
+$\kappa\subset G$. Let $E$ be the closed span of $\kappa$. If $\orth{E}$ had a vector $x\ne0$, then
+$\kappa\cup\{x/\norm{x}\}$ would be a larger orthonormal set. So $\orth{E}=0$, and $E=G$ because $G$ is complete. An
+orthonormal family with dense span in a Hilbert space is an orthonormal basis. For $G=0$ it is empty.
+
+\step{1}{11} (Both traces in $G$) Let $(b_n)$ be an orthonormal basis of $\Hlim$ and $(g_m)$ one of $G$. Let $i$ be an
+index, $S\in\BH{K_i}$, and $T\in\BH{\Hlim}$ with $\xtnorm{T}<\infty$. Put $F=j_iS\adj{j_i}-JT\adj{J}\in\BH{G}$. Then
+$(\ip{b_n}{Tb_n})_n$ is summable and $\abs{\Tr S-\sum_n\ip{b_n}{Tb_n}}\le\xtnorm{F}$ in $[0,\infty]$.
+\step{2}{1} $\xtnorm{S}<\infty$, and $(\ip{g_m}{j_iS\adj{j_i}g_m})_m$ is summable with sum $\Tr S$.
+\pf Let $(e_k)$ be a finite orthonormal basis of the finite-dimensional space $K_i$. It is also an orthonormal basis in the
+sense of Hilbert spaces. By \tref{mathlib-trace-orthonormal-basis}, $\Tr S=\sum_k\ip{e_k}{Se_k}$. The range of $S$ is
+finite-dimensional, so $\xtnorm{S}\le\dimn{\ran{S}}\,\norm{S}<\infty$ by \mref{extended-trace-norm.finite_rank}. Now
+\mref{trace-in-bases.trace} for $S$, $(e_k)$, the isometry $j_i\colon K_i\to G$ and $(g_m)$ gives the claim.
+\step{2}{2} $(\ip{b_n}{Tb_n})_n$ and $(\ip{g_m}{JT\adj{J}g_m})_m$ are summable, with the same sum.
+\pf \mref{trace-in-bases.trace} for $T$, $(b_n)$, the isometry $J\colon\Hlim\to G$ and $(g_m)$, since $\xtnorm{T}<\infty$.
+\step{2}{3} $\Tr S-\sum_n\ip{b_n}{Tb_n}=\sum_m\ip{g_m}{Fg_m}$.
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$ the left side is the difference of two sums over the same index set
+$\kappa$, both summable. It is the sum of the differences
+$\ip{g_m}{j_iS\adj{j_i}g_m}-\ip{g_m}{JT\adj{J}g_m}=\ip{g_m}{Fg_m}$.
+\step{2}{4} $\xtnorm{F}<\infty$.
+\pf By \mref{extended-trace-norm.ideal} and $\norm{j_i},\norm{\adj{j_i}},\norm{J},\norm{\adj{J}}\le1$,
+$\xtnorm{j_iS\adj{j_i}}\le\xtnorm{S}$ and $\xtnorm{JT\adj{J}}\le\xtnorm{T}$. Both are finite, the first by
+$\langle2\rangle1$. By \mref{extended-trace-norm.norm} with $c=-1$ and the triangle inequality,
+$\xtnorm{F}\le\xtnorm{j_iS\adj{j_i}}+\xtnorm{JT\adj{J}}<\infty$.
+\qedstep{2}
+\pf Summability is in $\langle2\rangle2$. By $\langle2\rangle4$, \mref{trace-in-bases.trace} applies to $F$ on $G$ with
+the basis $(g_m)$ and gives $\abs{\sum_m\ip{g_m}{Fg_m}}\le\xtnorm{F}$. Conclude with $\langle2\rangle3$. If $K_i=0$ or
+$\Hlim=0$, the corresponding trace or sum is $0$ and the argument is unchanged.
+
+\step{1}{12} (Output \textbf{scalar}) Let $(b_n)$ be an orthonormal basis of $\Hlim$. For every real $\varepsilon>0$,
+eventually, for all $\theta\in\Theta$, $\abs{\Tr(X_iW_i(\theta))-\sum_n\ip{b_n}{Xw(\theta)b_n}}<\varepsilon$.
+\step{2}{1} $\xtnorm{Xw(\theta)}<\infty$ for every $\theta\in\Theta$.
+\pf \mref{extended-trace-norm.ideal} with $A=\one$, $T=X$, $B=w(\theta)$ gives
+$\xtnorm{Xw(\theta)}\le\xtnorm{X}\,\norm{w(\theta)}$. Both factors are finite, the first by \dref{heat-limit}.
+\qedstep{2}
+\pf Take $(g_m)$ from $\langle1\rangle10$. Let $i$ be in the eventual set of $\langle1\rangle9$ for $\varepsilon$, and let
+$\theta\in\Theta$. Apply $\langle1\rangle11$ with $S=X_iW_i(\theta)$ and $T=Xw(\theta)$, which is allowed by
+$\langle2\rangle1$. The absolute value in the claim is at most
+$\xtnorm{j_iX_iW_i(\theta)\adj{j_i}-JXw(\theta)\adj{J}}<\varepsilon$.
+
+\qedstep{1}
+\pf Output \textbf{limit} is the conjunction of $\langle1\rangle8$ and $\langle1\rangle9$, on the intersection of two
+eventual sets that do not depend on $\theta$. Output \textbf{scalar} is $\langle1\rangle12$. If the $\varepsilon$ of
+\textbf{limit} is read in $[0,\infty]$, the case $\varepsilon=\infty$ follows from $\varepsilon=1$.
+\end{proof}
+\begin{remark}
+The total boundedness in \dref{full-output-convergence}, the injectivity of $X_i$ and $X$, and the bounds
+$X_i\le\one$ are not used. The bounds $0\le X\le\one$ are used for \mref{heat-bands.limit_tail},
+\mref{heat-bands.regular} and \dref{energy-band}. With the bound $M$, the limits of $W_i$ alone give
+$\langle1\rangle8$, and the limits of the adjoints alone give $\langle1\rangle9$ and \textbf{scalar}.
+\end{remark}

@@ -2,18 +2,19 @@ id = "heat-trace"
 title = "Heat times converging bounded operators converges in trace norm"
 kind = "lemma"
 strand = "limits"
-status = "open"
+status = "draft"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.HeatTrace"
-prover = ""
+prover = "Claude Opus 5.5 (high)"
 reviewer = ""
 notes = '''The step "replace the heat in the trace by the limit, approximate by a finite spectral sum" of thermal-probes.md §2, and the trace-norm convergence of closed words at the end of §3 (with smeared-products),
 uniform in a parameter because the filter need not be countably generated. With Ŵ = j_i W_i j_i*: j_i W_i X_i j_i* − J w X J* = Ŵ(j_i X_i j_i* − J X J*) + (ŴJ − Jw) X J*. In the second term split X at a
 regular threshold into a part of finite rank and a part of small trace norm. The side with the heat on the left is the adjoint statement, since full-output-convergence contains the adjoints.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
-the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
+the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).
+The proof (Opus, 2026-12-19) never commutes the band with X: the finite-rank part is tested on the vectors X v_k for an orthonormal basis v_k of the range of the band, so no functional calculus is needed. Total boundedness in full-output-convergence and injectivity of the heats are not used; the adjoint half of full output convergence is needed for the order X W.'''
 
 [[input]]
 kind = "definition"
@@ -28,11 +29,6 @@ kind = "definition"
 ref = "energy-band"
 
 [[input]]
-kind = "truth"
-name = "cfc"
-ref = "mathlib-cfc-calculus"
-
-[[input]]
 kind = "module"
 name = "limit_tail"
 ref = "heat-bands.limit_tail"
@@ -43,12 +39,6 @@ kind = "module"
 name = "regular"
 ref = "heat-bands.regular"
 type = "finitely many spectral points above r"
-
-[[input]]
-kind = "module"
-name = "basis"
-ref = "trace-in-bases.basis"
-type = "‖X‖_tr = Σ ⟨b_n, X b_n⟩ for X ≥ 0"
 
 [[input]]
 kind = "definition"
@@ -79,15 +69,14 @@ ref = "trace-in-bases.trace"
 type = "absolute convergence, bound and basis independence of the trace"
 
 [[input]]
-kind = "module"
-name = "trace_finite"
-ref = "trace-in-bases.finite"
-type = "‖X‖_tr = Tr X for X ≥ 0 on a finite-dimensional space"
-
-[[input]]
 kind = "truth"
 name = "trace_formula"
 ref = "mathlib-trace-orthonormal-basis"
+
+[[input]]
+kind = "truth"
+name = "hilbert_basis"
+ref = "mathlib-exists-hilbert-basis"
 
 [[output]]
 name = "limit"
