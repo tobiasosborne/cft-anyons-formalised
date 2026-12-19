@@ -204,6 +204,7 @@ import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.BinomialFilter
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
