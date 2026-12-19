@@ -223,6 +223,7 @@ import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.StripGeneratorCalculus
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Difference
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
+import CftAnyons.Results.Limits.StripLimits
 import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
