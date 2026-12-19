@@ -1,0 +1,374 @@
+\modulehead{extended-trace-norm}{The trace norm between Hilbert spaces of any dimension}
+\begin{statement}
+\textbf{norm.} Let $S,T\colon H\to K$ be bounded operators between complex Hilbert spaces and $c\in\CC$. Then $\norm{T}\le\xtnorm{T}$, $\xtnorm{S+T}\le\xtnorm{S}+\xtnorm{T}$, $\xtnorm{cT}=\abs{c}\,\xtnorm{T}$ with $0\cdot\infty=0$, $\xtnorm{\adj{T}}=\xtnorm{T}$, and $\xtnorm{T}=0$ only for $T=0$.
+
+\textbf{ideal.} Let $B\colon H'\to H$, $T\colon H\to K$ and $A\colon K\to K'$ be bounded operators between complex Hilbert spaces. Then $\xtnorm{ATB}\le\norm{A}\,\xtnorm{T}\,\norm{B}$, with $0\cdot\infty=0$.
+
+\textbf{isometry.} For $T\colon H\to K$ bounded and isometries $V\colon K\to K'$, $W\colon H\to H'$ of complex Hilbert spaces, $\xtnorm{VT\adj{W}}=\xtnorm{T}$.
+
+\textbf{finite\_rank.} If $T\colon H\to K$ is bounded and has finite rank, then $\xtnorm{T}\le\dimn{\ran{T}}\,\norm{T}$.
+
+\textbf{lower\_semicontinuous.} Let $T_i,T\colon H\to K$ be bounded with $\ip{y}{T_ix}\to\ip{y}{Tx}$ along a nontrivial filter for all $x\in H$, $y\in K$, and $\xtnorm{T_i}\le C$ eventually, where $C\in[0,\infty]$. Then $\xtnorm{T}\le C$.
+
+\textbf{finite\_dim.} If $H$ is finite-dimensional and $X$ is an operator on $H$, then $\xtnorm{X}=\tnorm{X}$.
+\end{statement}
+\begin{proof}
+Throughout, $H,K,H',K'$ are complex Hilbert spaces and operators between them are bounded (continuous linear)
+unless a step says otherwise. A finite sum $\sum_k\abs{\ip{f_k}{Te_k}}$ is a finite nonnegative real number; we
+also write it for its image in $[0,\infty]$, which is the sum in \dref{extended-trace-norm} (a finite sum of
+images is the image of the sum). Likewise $\norm{T}$, $\abs{c}$ and $\tnorm{X}\ge0$
+(\dref{trace-norm}) are compared with elements of $[0,\infty]$ after this embedding, and a product of embedded
+finite nonnegative reals is the embedding of the product. In $[0,\infty]$ addition and multiplication are
+monotone in each factor, $0\cdot\infty=0$, and $a\cdot\infty=\infty$ for an embedded real $a>0$. An
+orthonormal family of length $0$ is empty and its sum is $0$; in the zero space this is the only orthonormal
+family. For bounded $T$ we use $\ip{Tx}{y}=\ip{x}{\adj{T}y}$, $\adj{(\adj{T})}=T$,
+$\norm{\adj{T}}=\norm{T}$ and $\norm{Tx}\le\norm{T}\,\norm{x}$.
+
+\step{1}{1} (Testing sums) Let $T\colon H\to K$ be bounded. (a) For every $n\in\NN$ and all orthonormal families
+$(e_k)_{k\in\upto{n}}$ in $H$ and $(f_k)_{k\in\upto{n}}$ in $K$,
+$\sum_{k\in\upto{n}}\abs{\ip{f_k}{Te_k}}\le\xtnorm{T}$ in $[0,\infty]$. (b) If $C\in[0,\infty]$ and every such
+sum is at most $C$, then $\xtnorm{T}\le C$.
+\pf By \dref{extended-trace-norm}, $\xtnorm{T}$ is the supremum in $[0,\infty]$ of exactly these sums, over
+$n$ and over the two orthonormality conditions. Part (a) is that each term of a supremum is at most the
+supremum, and (b) is that the supremum is the least upper bound. For $n=0$ the sum is the empty sum $0$.
+
+\step{1}{2} (Bessel) Let $(g_k)_{k\in\upto{n}}$ be orthonormal in a complex Hilbert space $G$ and let $x\in G$.
+Then $\sum_{k\in\upto{n}}\abs{\ip{g_k}{x}}^2\le\norm{x}^2$ (real numbers).
+\pf Let $y=x-\sum_k\ip{g_k}{x}g_k$. Expanding $\norm{y}^2=\ip{y}{y}$ and using
+$\ip{g_k}{g_j}=\kron{k}{j}$ gives
+$\norm{y}^2=\norm{x}^2-\sum_k\abs{\ip{g_k}{x}}^2$. The left side is nonnegative. For $n=0$ this says
+$0\le\norm{x}^2$.
+
+\step{1}{3} (Finite Cauchy--Schwarz) For nonnegative reals $a_k,b_k$, $k\in\upto{n}$,
+$\sum_k a_kb_k\le\big(\sum_k a_k^2\big)^{1/2}\big(\sum_k b_k^2\big)^{1/2}$.
+\pf This is the Cauchy--Schwarz inequality for the two vectors $(a_k)$ and $(b_k)$ with the standard inner
+product; if one vector is $0$ both sides are $0$ after the obvious reading, and $n=0$ gives $0\le0$.
+
+\step{1}{4} Every finite-dimensional complex inner product space $E$ has an orthonormal basis
+$(v_j)_{j\in\upto{p}}$ with $p=\dimn{E}$, and every $x\in E$ satisfies
+$x=\sum_{j\in\upto{p}}\ip{v_j}{x}v_j$.
+\pf Apply \tref{mathlib-selfadjoint-eigenbasis} to the zero operator on $E$, which is self-adjoint; the
+eigenvector family there is an orthonormal basis indexed by $\upto{p}$. For the expansion, write
+$x=\sum_j c_jv_j$ (a basis represents every vector); taking the inner product with $v_j$ and using
+orthonormality gives $c_j=\ip{v_j}{x}$. If
+$E=0$ then $p=0$, the basis is empty and the formula says $x=0$, which holds.
+
+\step{1}{5} (Finite-dimensional singular value decomposition) Let $E,F$ be finite-dimensional complex inner
+product spaces and $Z\colon E\to F$ linear. Let $p=\dimn{E}$. There are an orthonormal basis
+$(v_j)_{j\in\upto{p}}$ of $E$, reals $s_j\ge0$, the set $J=\{j\in\upto{p}:s_j>0\}$ and an orthonormal family
+$(u_j)_{j\in J}$ in $F$ such that: (a) for $j\in J$, $Zv_j=s_ju_j$, $\ip{u_j}{Zv_j}=s_j$ and
+$\norm{Zv_j}=s_j$; (b) for $j\in\upto{p}$ with $j\notin J$, $Zv_j=0$;
+(c) for every $x\in E$, $Zx=\sum_{j\in J}s_j\ip{v_j}{x}u_j$.
+\step{2}{1} $\adj{Z}Z\ge0$ on $E$, where $\adj{Z}\colon F\to E$ is the adjoint of $Z$, characterised by
+$\ip{Zx}{y}=\ip{x}{\adj{Z}y}$ for $x\in E$, $y\in F$.
+\pf $\adj{Z}Z$ is self-adjoint, since $\adj{(\adj{Z}Z)}=\adj{Z}\adj{(\adj{Z})}=\adj{Z}Z$, and
+$\ip{x}{\adj{Z}Zx}=\norm{Zx}^2\ge0$ for every $x$. This is $\adj{Z}Z\ge0$ by \dref{loewner-order}. The adjoint
+$\adj{Z}$ exists explicitly: in orthonormal bases of $E$ and $F$ from $\langle1\rangle4$ it is given by the
+conjugate transpose of the matrix of $Z$, and a direct computation in these bases gives
+$\ip{Zx}{y}=\ip{x}{\adj{Z}y}$; in the Hilbert-space reading $Z$ is bounded because $E$ is finite-dimensional,
+and this $\adj{Z}$ is its bounded adjoint.
+\step{2}{2} There are an orthonormal basis $(v_j)_{j\in\upto{p}}$ of $E$ and reals $s_j\ge0$ with
+$\adj{Z}Zv_j=s_j^2v_j$ for every $j$.
+\pf Apply \tref{mathlib-selfadjoint-eigenbasis} to the self-adjoint operator $\adj{Z}Z$ of
+$\langle2\rangle1$. Its eigenvalues $\lambda_j$ are real and
+$\lambda_j=\ip{v_j}{\adj{Z}Zv_j}=\norm{Zv_j}^2\ge0$. Let $s_j$ be the nonnegative square root of $\lambda_j$.
+If $E=0$ then $p=0$ and there is nothing to choose.
+\step{2}{3} For all $i,j\in\upto{p}$, $\ip{Zv_i}{Zv_j}=s_j^2\,\kron{i}{j}$, and $\norm{Zv_j}=s_j$.
+\pf $\ip{Zv_i}{Zv_j}=\ip{v_i}{\adj{Z}Zv_j}=s_j^2\ip{v_i}{v_j}$ by $\langle2\rangle2$ and orthonormality. For
+$i=j$ take nonnegative square roots.
+\step{2}{4} Parts (a) and (b) hold for $J=\{j:s_j>0\}$ and $u_j=s_j^{-1}Zv_j$ for $j\in J$.
+\pf For $i,j\in J$, $\ip{u_i}{u_j}=(s_is_j)^{-1}s_j^2\,\kron{i}{j}=\kron{i}{j}$ by $\langle2\rangle3$, so
+$(u_j)_{j\in J}$ is orthonormal. By definition $Zv_j=s_ju_j$ and
+$\ip{u_j}{Zv_j}=s_j\ip{u_j}{u_j}=s_j$ for $j\in J$. For $j\notin J$, $s_j=0$, so $\norm{Zv_j}=0$ by
+$\langle2\rangle3$ and $Zv_j=0$. No vector $u_j$ is needed for $j\notin J$, because its term in (c) would be
+multiplied by $s_j=0$ and in fact $Zv_j$ itself is $0$. If $F=0$ then $Z=0$, every $s_j$ is $0$ and $J$ is
+empty.
+\step{2}{5} Part (c) holds.
+\pf Let $x\in E$. By $\langle1\rangle4$ for the basis of $\langle2\rangle2$,
+$x=\sum_{j\in\upto{p}}\ip{v_j}{x}v_j$. Apply the linear map $Z$: $Zx=\sum_{j\in\upto{p}}\ip{v_j}{x}Zv_j$. The
+terms with $j\notin J$ are $0$ by $\langle2\rangle4$, and the terms with $j\in J$ are
+$s_j\ip{v_j}{x}u_j$.
+\qedstep{2}
+\pf $\langle2\rangle4$ is (a) and (b), and $\langle2\rangle5$ is (c).
+
+\step{1}{6} (Compression) Let $T\colon H\to K$ be bounded, let $E$ be a finite-dimensional subspace of $H$ and
+$F$ a finite-dimensional subspace of $K$, viewed as inner product spaces with inclusions into $H$ and $K$.
+Let $\projon{F}$ be the orthogonal projection of $K$ onto $F$. There are an orthonormal basis
+$(v_j)_{j\in\upto{p}}$ of $E$ (hence an orthonormal family in $H$), reals $s_j\ge0$, $J=\{j:s_j>0\}$ and an
+orthonormal family $(u_j)_{j\in J}$ in $F$ (hence in $K$) such that:
+(a) $\sum_{j\in J}s_j\le\xtnorm{T}$ in $[0,\infty]$, the left side being a finite real sum;
+(b) for every $x\in E$ and every $y\in F$, $\ip{y}{Tx}=\sum_{j\in J}s_j\ip{v_j}{x}\ip{y}{u_j}$, all inner
+products taken in $H$ or $K$ as appropriate.
+\step{2}{1} $\projon{F}$ exists, is a projection in the sense of \dref{projection}, satisfies $\projon{F}y=y$
+for $y\in F$, and $\ip{y}{\projon{F}z}=\ip{y}{z}$ for all $y\in F$ and $z\in K$.
+\pf $F$ is finite-dimensional, hence closed in $K$, so orthogonal projection onto $F$ exists: with an
+orthonormal basis $(w_j)$ of $F$ from $\langle1\rangle4$ it is $z\mapsto\sum_j\ip{w_j}{z}w_j$, which is
+bounded by Bessel ($\langle1\rangle2$), self-adjoint and idempotent by orthonormality, is the identity on
+$F$ by the expansion of $\langle1\rangle4$, and $z-\projon{F}z$ is orthogonal to every $w_j$, hence to every
+$y\in F$. If $F=0$ this is the zero operator.
+\step{2}{2} Apply $\langle1\rangle5$ to $Z\colon E\to F$, $Zx=\projon{F}(Tx)$ viewed as an element of $F$.
+Part (a) holds for the resulting $v_j,s_j,J,u_j$.
+\pf $Z$ is linear $E\to F$. For $j\in J$, $\langle1\rangle5$(a) in $F$ says $\ip{u_j}{Zv_j}=s_j$ (a real
+number, as a complex number). In $K$, $\ip{u_j}{Tv_j}=\ip{u_j}{\projon{F}(Tv_j)}$ by $\langle2\rangle1$ with
+$y=u_j\in F$, and the right side is the same inner product $\ip{u_j}{Zv_j}$ computed in $F$. Hence
+$\abs{\ip{u_j}{Tv_j}}=s_j$. The families $(v_j)_{j\in J}$ in $H$ and $(u_j)_{j\in J}$ in $K$ are orthonormal
+because the inclusions of $E$ and $F$ preserve inner products, so $\langle1\rangle1$(a) for $T$ gives
+$\sum_{j\in J}s_j\le\xtnorm{T}$. If $J$ is empty the left side is $0$.
+\qedstep{2}
+\pf Part (a) is $\langle2\rangle2$. For (b), let $x\in E$ and $y\in F$. Then
+$\ip{y}{Tx}=\ip{y}{\projon{F}(Tx)}$ by $\langle2\rangle1$. By $\langle1\rangle5$(c) in $F$,
+$\projon{F}(Tx)=Zx=\sum_{j\in J}s_j\ip{v_j}{x}u_j$ as elements of $F$, hence of $K$. Taking the inner product
+with $y$, which is linear in the second slot, and using that $s_j$ is real gives (b).
+
+\step{1}{7} For every bounded $T\colon H\to K$, $\norm{T}\le\xtnorm{T}$.
+\step{2}{1} The claim holds if $\xtnorm{T}=\infty$.
+\pf $\norm{T}$ is a finite nonnegative real, and its image in $[0,\infty]$ is at most $\infty$.
+\step{2}{2} The claim holds if $\xtnorm{T}<\infty$.
+\pf Let $r\ge0$ be the real number whose image in $[0,\infty]$ is $\xtnorm{T}$; it exists because
+$\xtnorm{T}<\infty$. We show $\norm{Tx}\le r\norm{x}$ for every $x\in H$. If $x=0$ or $Tx=0$ both sides are
+$0$ or the inequality is $0\le r\norm{x}$. Otherwise let $e=\norm{x}^{-1}x$ in $H$ and
+$f=\norm{Tx}^{-1}Tx$ in $K$; each is a unit vector, so $(e)$ and $(f)$ are orthonormal families of length
+$1$. Now $\ip{f}{Te}=\norm{Tx}/\norm{x}$ (a positive real), so $\langle1\rangle1$(a) gives
+$\norm{Tx}/\norm{x}\le r$ as finite embedded reals, hence as reals. Multiply by $\norm{x}>0$. Therefore
+$\norm{T}\le r$, because the operator norm is at most any $r\ge0$ with $\norm{Tx}\le r\norm{x}$ for all $x$.
+Embedding this real inequality gives $\norm{T}\le\xtnorm{T}$. If $H=0$ only $x=0$ occurs, and if $K=0$ only
+$Tx=0$ occurs.
+\qedstep{2}
+\pf Every element of $[0,\infty]$ is either $\infty$ or finite, so $\langle2\rangle1$ and $\langle2\rangle2$
+cover all cases.
+
+\step{1}{8} $\xtnorm{0}=0$, and for every bounded $T\colon H\to K$, $\xtnorm{T}=0$ if and only if $T=0$.
+\pf For $T=0$ every testing sum in $\langle1\rangle1$ is $0$, because every $\ip{f_k}{0}=0$; by
+$\langle1\rangle1$(b) with $C=0$, $\xtnorm{0}\le0$, and an element of $[0,\infty]$ at most $0$ is $0$. If
+$\xtnorm{T}=0$ then $\langle1\rangle7$ gives the embedded real $\norm{T}$ at most $0$, so $\norm{T}=0$ and
+$T=0$. The converse is the first sentence.
+
+\step{1}{9} For all bounded $S,T\colon H\to K$, $\xtnorm{S+T}\le\xtnorm{S}+\xtnorm{T}$ in $[0,\infty]$.
+\pf Fix $n$ and orthonormal $(e_k)$ in $H$, $(f_k)$ in $K$. As finite real sums, by the triangle inequality
+for complex numbers term by term,
+$\sum_k\abs{\ip{f_k}{(S+T)e_k}}\le\sum_k\abs{\ip{f_k}{Se_k}}+\sum_k\abs{\ip{f_k}{Te_k}}$.
+Embed in $[0,\infty]$ and bound each sum on the right by $\langle1\rangle1$(a); addition in $[0,\infty]$ is
+monotone, including when one side is $\infty$. Hence every testing sum for $S+T$ is at most
+$\xtnorm{S}+\xtnorm{T}$, and $\langle1\rangle1$(b) finishes. For $n=0$ this reads $0\le\xtnorm{S}+\xtnorm{T}$.
+
+\step{1}{10} For every $c\in\CC$ and bounded $T\colon H\to K$, $\xtnorm{cT}=\abs{c}\,\xtnorm{T}$ in
+$[0,\infty]$, with $0\cdot\infty=0$.
+\step{2}{1} For all $c\in\CC$ and all bounded $T$, $\xtnorm{cT}\le\abs{c}\,\xtnorm{T}$.
+\pf Fix a testing family as in $\langle1\rangle1$. As finite real sums,
+$\sum_k\abs{\ip{f_k}{(cT)e_k}}=\abs{c}\sum_k\abs{\ip{f_k}{Te_k}}$, because
+$\ip{f_k}{cTe_k}=c\ip{f_k}{Te_k}$. Both factors on the right are finite reals, so embedding gives a product
+of embedded finite reals; there is no $0\cdot\infty$ at this finite stage. Bound the second factor by
+$\xtnorm{T}$ using $\langle1\rangle1$(a) and monotonicity of multiplication by the embedded finite real
+$\abs{c}$ (if $\abs{c}=0$ this says $0\le0\cdot\xtnorm{T}=0$). Then use $\langle1\rangle1$(b).
+\qedstep{2}
+\pf If $c=0$, the left side is $\xtnorm{0}=0$ by $\langle1\rangle8$ and the right side is
+$0\cdot\xtnorm{T}=0$ in $[0,\infty]$ even if $\xtnorm{T}=\infty$. If $c\ne0$,
+$\langle2\rangle1$ applied to $c^{-1}$ and $cT$ gives $\xtnorm{T}\le\abs{c}^{-1}\xtnorm{cT}$. Multiply in
+$[0,\infty]$ by the embedded finite positive real $\abs{c}$:
+$\abs{c}\,\xtnorm{T}\le(\abs{c}\abs{c}^{-1})\xtnorm{cT}=\xtnorm{cT}$, where the last equality also holds if
+$\xtnorm{cT}=\infty$ because the scalar factor is the finite real $1$. Combined with $\langle2\rangle1$ this
+is equality.
+
+\step{1}{11} For every bounded $T\colon H\to K$, $\xtnorm{\adj{T}}=\xtnorm{T}$.
+\pf We show $\xtnorm{\adj{T}}\le\xtnorm{T}$; applying the same argument to $\adj{T}$, whose adjoint is $T$,
+gives the reverse inequality. Fix orthonormal $(g_k)_{k\in\upto{n}}$ in $K$ (the domain of $\adj{T}$) and
+$(h_k)_{k\in\upto{n}}$ in $H$ (its codomain). By the defining property of the adjoint,
+$\ip{h_k}{\adj{T}g_k}=\ip{Th_k}{g_k}$, whose absolute value is $\abs{\ip{g_k}{Th_k}}$. Hence the testing sum
+for $\adj{T}$ with families $g,h$ equals, as a finite real sum, the testing sum for $T$ with the orthonormal
+families $h$ in $H$ and $g$ in $K$. By $\langle1\rangle1$(a) it is at most $\xtnorm{T}$, and
+$\langle1\rangle1$(b) gives $\xtnorm{\adj{T}}\le\xtnorm{T}$.
+
+\step{1}{12} (ideal) Let $B\colon H'\to H$, $T\colon H\to K$ and $A\colon K\to K'$ be bounded. Then
+$\xtnorm{ATB}\le\norm{A}\,\xtnorm{T}\,\norm{B}$ in $[0,\infty]$, with $0\cdot\infty=0$.
+\step{2}{1} The claim holds if $A=0$, if $B=0$, or if $T=0$.
+\pf In each case $ATB=0$, so the left side is $0$ by $\langle1\rangle8$. If $A=0$ then $\norm{A}=0$ and the
+right side is $0\cdot\xtnorm{T}\cdot\norm{B}=0$ in $[0,\infty]$, also when $\xtnorm{T}=\infty$; the case
+$B=0$ is the same in the last factor. If $T=0$ then $\xtnorm{T}=0$ by $\langle1\rangle8$ and the right side
+is a product with middle factor $0$ and finite outer factors, hence $0$.
+\step{2}{2} Let $n\in\NN$, let $(e_k)_{k\in\upto{n}}$ be orthonormal in $H'$ and
+$(f_k)_{k\in\upto{n}}$ orthonormal in $K'$. Let $b_k=Be_k\in H$ and $a_k=\adj{A}f_k\in K$. Let
+$E=\Span\{b_k:k\in\upto{n}\}$ in $H$ and $F=\Span\{a_k:k\in\upto{n}\}$ in $K$. Then $E$ and $F$ are
+finite-dimensional, $b_k\in E$, $a_k\in F$, and $\ip{f_k}{ATBe_k}=\ip{a_k}{Tb_k}$ for every $k$.
+\pf A span of finitely many vectors is finite-dimensional (its dimension is at most $n$; for $n=0$ it is the
+zero subspace). The identity is the adjoint property
+$\ip{f_k}{A(Tb_k)}=\ip{\adj{A}f_k}{Tb_k}$.
+\step{2}{3} With the notation of $\langle2\rangle2$, take $v_j,s_j,J,u_j$ from $\langle1\rangle6$ applied to
+$T$, $E$ and $F$. Then, as finite real sums,
+$\sum_{k}\abs{\ip{f_k}{ATBe_k}}\le\sum_{j\in J}s_j\sum_{k}\abs{\ip{v_j}{b_k}}\,\abs{\ip{f_k}{Au_j}}$,
+the sums over $k$ being over $\upto{n}$.
+\pf By $\langle2\rangle2$ and $\langle1\rangle6$(b) with $x=b_k\in E$ and $y=a_k\in F$,
+$\ip{f_k}{ATBe_k}=\ip{a_k}{Tb_k}=\sum_{j\in J}s_j\ip{v_j}{b_k}\ip{a_k}{u_j}$.
+Now $\ip{a_k}{u_j}=\ip{\adj{A}f_k}{u_j}=\ip{f_k}{Au_j}$ by the adjoint property, so their absolute values
+are equal. Take absolute values, use the triangle inequality for the finite sum over $J$, sum over $k$, and
+interchange the two finite sums. Since $s_j\ge0$, $\abs{s_j\ip{v_j}{b_k}\ip{a_k}{u_j}}$ is the displayed
+product. If $n=0$ or $J$ is empty the relevant side is an empty sum $0$.
+\step{2}{4} For every $j\in J$,
+$\sum_{k\in\upto{n}}\abs{\ip{v_j}{Be_k}}\,\abs{\ip{f_k}{Au_j}}\le\norm{A}\,\norm{B}$ (finite reals).
+\pf By $\langle1\rangle3$ it suffices to bound the two square sums. First,
+$\abs{\ip{v_j}{Be_k}}=\abs{\ip{\adj{B}v_j}{e_k}}$ (adjoint property, then absolute value of a conjugate), so
+$\sum_k\abs{\ip{v_j}{Be_k}}^2=\sum_k\abs{\ip{e_k}{\adj{B}v_j}}^2\le\norm{\adj{B}v_j}^2$ by
+$\langle1\rangle2$ for the orthonormal family $(e_k)$ in $H'$ applied to the vector $\adj{B}v_j$.
+And $\norm{\adj{B}v_j}\le\norm{\adj{B}}\,\norm{v_j}=\norm{B}$, using $\norm{\adj{B}}=\norm{B}$ and
+$\norm{v_j}=1$. Second, $\sum_k\abs{\ip{f_k}{Au_j}}^2\le\norm{Au_j}^2$ by $\langle1\rangle2$ for the
+orthonormal family $(f_k)$ in $K'$ applied to $Au_j$, and $\norm{Au_j}\le\norm{A}$ since $\norm{u_j}=1$.
+Take nonnegative square roots in $\langle1\rangle3$. Note $b_k=Be_k$, so this is the inner sum of
+$\langle2\rangle3$.
+\step{2}{5} Every testing sum for $ATB$ is at most $\norm{A}\,\xtnorm{T}\,\norm{B}$ in $[0,\infty]$.
+\pf From $\langle2\rangle3$ and $\langle2\rangle4$, as finite real sums with $s_j\ge0$,
+$\sum_k\abs{\ip{f_k}{ATBe_k}}\le\norm{A}\,\norm{B}\sum_{j\in J}s_j$.
+All three factors are finite nonnegative reals, so embedding in $[0,\infty]$ turns the right side into the
+product of the embeddings. By $\langle1\rangle6$(a), the embedded $\sum_{j\in J}s_j$ is at most
+$\xtnorm{T}$ in $[0,\infty]$. Multiplication in $[0,\infty]$ is monotone in the middle factor (also if an
+outer factor is $0$, already covered by $\langle2\rangle1$, or if $\xtnorm{T}=\infty$), and multiplication
+is commutative, so the embedded testing sum is at most $\norm{A}\,\xtnorm{T}\,\norm{B}$.
+\qedstep{2}
+\pf By $\langle2\rangle5$ and $\langle1\rangle1$(b) applied to $ATB$,
+$\xtnorm{ATB}\le\norm{A}\,\xtnorm{T}\,\norm{B}$. The cases $A=0$, $B=0$, $T=0$ are also
+$\langle2\rangle1$; the argument of $\langle2\rangle2$--$\langle2\rangle5$ needs no nonvanishing assumption.
+
+\step{1}{13} (isometry) Let $T\colon H\to K$ be bounded and let $V\colon K\to K'$, $W\colon H\to H'$ be
+isometries, not assumed surjective. Then $\xtnorm{VT\adj{W}}=\xtnorm{T}$.
+\step{2}{1} $\norm{V}\le1$ and $\norm{\adj{W}}\le1$ (operator norms of the underlying bounded operators).
+\pf By \dref{isometry}, $\norm{Vx}=\norm{x}$ for every $x\in K$ and $\norm{Wx}=\norm{x}$ for every $x\in H$,
+so each operator norm is at most $1$: the operator norm is at most any constant $C\ge0$ bounding
+$\norm{Vx}\le C\norm{x}$ for all $x$, here $C=1$. This holds also if $K=0$ or $H=0$, where the norm is $0$.
+Finally $\norm{\adj{W}}=\norm{W}\le1$.
+\step{2}{2} $\xtnorm{VT\adj{W}}\le\xtnorm{T}$.
+\pf Apply $\langle1\rangle12$ with $A$ the bounded operator underlying $V$ and $B=\adj{W}$:
+$\xtnorm{VT\adj{W}}\le\norm{V}\,\xtnorm{T}\,\norm{\adj{W}}$ in $[0,\infty]$. By $\langle2\rangle1$ the two
+outer embedded factors are at most $1$, and multiplication in $[0,\infty]$ is monotone in each factor, so
+the right side is at most $1\cdot\xtnorm{T}\cdot1=\xtnorm{T}$. This monotonicity is valid also when
+$\xtnorm{T}=\infty$ and when an outer factor is $0$ (the zero-space case of $\langle2\rangle1$, where then
+$T=0$ or $VT\adj{W}=0$ as well).
+\step{2}{3} $\xtnorm{T}\le\xtnorm{VT\adj{W}}$.
+\pf Fix orthonormal $(e_k)_{k\in\upto{n}}$ in $H$ and $(f_k)_{k\in\upto{n}}$ in $K$, and let
+$e'_k=We_k\in H'$, $f'_k=Vf_k\in K'$. These families are orthonormal: by \dref{isometry},
+$\adj{W}W=\one$ on $H$ and $\adj{V}V=\one$ on $K$, so
+$\ip{e'_i}{e'_j}=\ip{e_i}{\adj{W}We_j}=\ip{e_i}{e_j}=\kron{i}{j}$, and likewise for $f'$. Moreover
+$\adj{W}e'_k=\adj{W}We_k=e_k$, so for every $k$,
+$\ip{f'_k}{VT\adj{W}e'_k}=\ip{Vf_k}{VTe_k}=\ip{f_k}{\adj{V}VTe_k}=\ip{f_k}{Te_k}$.
+Hence the testing sum for $T$ with families $e,f$ equals the testing sum for $VT\adj{W}$ with families
+$e',f'$, which by $\langle1\rangle1$(a) is at most $\xtnorm{VT\adj{W}}$. Now $\langle1\rangle1$(b) gives
+$\xtnorm{T}\le\xtnorm{VT\adj{W}}$. For $n=0$ both testing sums are $0$.
+\qedstep{2}
+\pf $\langle2\rangle2$ and $\langle2\rangle3$ are opposite inequalities in $[0,\infty]$, hence equality.
+
+\step{1}{14} (finite\_rank) Let $T\colon H\to K$ be bounded with $\ran{T}$ finite-dimensional, and let
+$r=\dimn{\ran{T}}\in\NN$. Then $\xtnorm{T}\le r\,\norm{T}$ in $[0,\infty]$, where $r$ is embedded as a
+finite nonnegative real.
+\step{2}{1} The claim holds if $r=0$.
+\pf Then $\ran{T}=0$, so $Tx=0$ for every $x$, i.e.\ $T=0$. The left side is $0$ by $\langle1\rangle8$ and
+the right side is the embedded finite real $0\cdot\norm{T}=0$.
+\step{2}{2} Every testing sum for $T$ is at most the finite real $r\norm{T}$.
+\pf Let $F=\ran{T}$, a subspace of $K$ of dimension $r$, and let $(u_j)_{j\in\upto{r}}$ be an orthonormal
+basis of $F$ from $\langle1\rangle4$, viewed in $K$. Fix orthonormal $(e_k)_{k\in\upto{n}}$ in $H$ and
+$(f_k)_{k\in\upto{n}}$ in $K$. Since $Te_k\in F$, $\langle1\rangle4$ in $F$ gives
+$Te_k=\sum_{j\in\upto{r}}\ip{u_j}{Te_k}u_j$, hence
+$\ip{f_k}{Te_k}=\sum_{j\in\upto{r}}\ip{u_j}{Te_k}\ip{f_k}{u_j}$.
+Summing absolute values, using the triangle inequality and interchanging finite sums,
+$\sum_k\abs{\ip{f_k}{Te_k}}\le\sum_{j\in\upto{r}}\sum_k\abs{\ip{u_j}{Te_k}}\,\abs{\ip{f_k}{u_j}}$.
+For each fixed $j$, the inner sum is at most $\norm{T}$: by $\langle1\rangle3$ it suffices that
+$\sum_k\abs{\ip{u_j}{Te_k}}^2\le\norm{T}^2$ and $\sum_k\abs{\ip{f_k}{u_j}}^2\le1$. The first holds because
+$\ip{u_j}{Te_k}=\ip{\adj{T}u_j}{e_k}$, so the sum equals
+$\sum_k\abs{\ip{e_k}{\adj{T}u_j}}^2\le\norm{\adj{T}u_j}^2\le\norm{T}^2$ by $\langle1\rangle2$ for $(e_k)$,
+$\norm{\adj{T}}=\norm{T}$ and $\norm{u_j}=1$. The second is $\langle1\rangle2$ for $(f_k)$ applied to $u_j$,
+with $\norm{u_j}=1$. There are $r$ values of $j$, so the testing sum is at most $r\norm{T}$ as a finite
+real. If $T=0$ this bound is $0$; if $n=0$ the testing sum is $0$.
+\qedstep{2}
+\pf Embed the finite real inequality of $\langle2\rangle2$ in $[0,\infty]$; the embedded product
+$r\norm{T}$ is the right side of the claim (a natural number times the embedded operator norm, both
+finite). Then $\langle1\rangle1$(b) gives $\xtnorm{T}\le r\norm{T}$. The case $r=0$ is $\langle2\rangle1$
+and also follows from $\langle2\rangle2$ with an empty $j$-sum.
+
+\step{1}{15} (lower\_semicontinuous) Let $l$ be a nontrivial filter on an index set, let $T_i\colon H\to K$
+and $T_0\colon H\to K$ be bounded, assume $\ip{y}{T_ix}\to\ip{y}{T_0x}$ along $l$ for all $x\in H$ and
+$y\in K$, and assume $\xtnorm{T_i}\le C$ eventually along $l$ for some $C\in[0,\infty]$. Then
+$\xtnorm{T_0}\le C$.
+\pf If $C=\infty$ there is nothing to prove, since every element of $[0,\infty]$ is at most $\infty$; the
+following argument also covers this case. Fix $n$ and orthonormal $(e_k)$ in $H$, $(f_k)$ in $K$. For each
+index $i$ let $\phi(i)=\sum_k\abs{\ip{f_k}{T_ie_k}}$, a finite nonnegative real, and let $\phi_0$ be the
+same sum for $T_0$. By the hypothesis with $x=e_k$ and $y=f_k$, each of the finitely many terms
+$\ip{f_k}{T_ie_k}$ tends to $\ip{f_k}{T_0e_k}$ along $l$; absolute value is continuous and a finite sum of
+convergent nets converges to the sum of the limits, so $\phi(i)\to\phi_0$ in $\RR$, and hence for the
+images in $[0,\infty]$ as well (all values are finite and the embedding of nonnegative reals is continuous
+for the order topology on finite values). For $n=0$, $\phi$ is constantly $0$. By
+$\langle1\rangle1$(a) the embedded $\phi(i)$ is at most $\xtnorm{T_i}$, and by hypothesis
+$\xtnorm{T_i}\le C$ eventually along $l$; hence embedded $\phi(i)\le C$ eventually. The set
+$\{z\in[0,\infty]:z\le C\}$ is closed and $l$ is nontrivial, so a limit along $l$ of values eventually in
+this set lies in this set: embedded $\phi_0\le C$. (Nontriviality is used exactly here: along the trivial
+filter every net converges to every point.) Since the testing family was arbitrary,
+$\langle1\rangle1$(b) gives $\xtnorm{T_0}\le C$.
+
+\step{1}{16} (finite\_dim, one inequality) Let $H$ be a finite-dimensional complex inner product space and
+$X$ an operator on $H$. Then $\xtnorm{X}\le\tnorm{X}$ in $[0,\infty]$, the right side being the embedding of
+the finite nonnegative real $\tnorm{X}$. About $\Tr$ on $H$ we use in $\langle1\rangle16$ and
+$\langle1\rangle17$ only that $\Tr Z=\sum_j\ip{v_j}{Zv_j}$ for every orthonormal basis $(v_j)$ of $H$.
+\step{2}{1} For every $n$ and all orthonormal $(e_k)_{k\in\upto{n}}$, $(f_k)_{k\in\upto{n}}$ in $H$, the
+finite real testing sum $S=\sum_k\abs{\ip{f_k}{Xe_k}}$ satisfies $S\le\tnorm{X}$.
+\pf For each $k$ let $\alpha_k=\ip{f_k}{Xe_k}$ and choose $\varphi_k\in\CC$ with $\abs{\varphi_k}=1$ and
+$\varphi_k\alpha_k=\abs{\alpha_k}$: take $\varphi_k=\conj{\alpha_k}/\abs{\alpha_k}$ if $\alpha_k\ne0$ and
+$\varphi_k=1$ if $\alpha_k=0$. Define a linear operator $Y$ on $H$ by
+$Yh=\sum_{k\in\upto{n}}\varphi_k\ip{f_k}{h}e_k$ for $h\in H$ (the zero operator if $n=0$).
+First, $\norm{Y}\le1$: the vectors $e_k$ are orthonormal and $\abs{\varphi_k}=1$, so expanding the squared
+norm of an orthogonal sum gives $\norm{Yh}^2=\sum_k\abs{\ip{f_k}{h}}^2$, which is at most $\norm{h}^2$ by
+$\langle1\rangle2$ for the orthonormal family $(f_k)$; hence $Y$ is bounded with $\norm{Yh}\le\norm{h}$ for
+all $h$, so $\norm{Y}\le1$.
+Second, $\Tr(YX)=S$ as complex numbers, where $S$ is read as a nonnegative real: let $(v_j)$ be an
+orthonormal basis of $H$ from $\langle1\rangle4$. Then
+$\Tr(YX)=\sum_j\ip{v_j}{YXv_j}=\sum_j\sum_k\varphi_k\ip{f_k}{Xv_j}\ip{v_j}{e_k}$, because
+$YXv_j=\sum_k\varphi_k\ip{f_k}{Xv_j}e_k$ and the inner product is linear in the second slot. Interchange
+the finite sums and use linearity of $X$ and of the second slot to write
+$\sum_j\ip{v_j}{e_k}\ip{f_k}{Xv_j}=\ip{f_k}{X(\sum_j\ip{v_j}{e_k}v_j)}=\ip{f_k}{Xe_k}=\alpha_k$, where the
+middle equality is the basis expansion $e_k=\sum_j\ip{v_j}{e_k}v_j$ of $\langle1\rangle4$. Hence
+$\Tr(YX)=\sum_k\varphi_k\alpha_k=\sum_k\abs{\alpha_k}=S$.
+By \mref{trace-norm.dual}, first part, applied to this $Y$ with $\norm{Y}\le1$,
+$\abs{\Tr(YX)}\le\tnorm{X}$. Since $\Tr(YX)=S\ge0$ is real, $\abs{\Tr(YX)}=S$. If $H=0$, then the only
+orthonormal family has $n=0$, $S=0$ and $Y=0$, and the same computation with empty sums gives
+$\Tr(YX)=0$.
+\qedstep{2}
+\pf By \dref{trace-norm} $\tnorm{X}$ is a finite nonnegative real, so embedding the real inequality of
+$\langle2\rangle1$ in $[0,\infty]$ shows every testing sum for $X$ is at most the embedded $\tnorm{X}$.
+Then $\langle1\rangle1$(b) gives $\xtnorm{X}\le\tnorm{X}$.
+
+\step{1}{17} (finite\_dim, the other inequality) Let $H$ be a finite-dimensional complex inner product
+space and $X$ an operator on $H$. Then $\tnorm{X}\le\xtnorm{X}$ in $[0,\infty]$.
+\step{2}{1} There are an orthonormal basis $(v_j)_{j\in\upto{p}}$ of $H$, reals $s_j\ge0$, $J=\{j:s_j>0\}$
+and an orthonormal family $(u_j)_{j\in J}$ in $H$ with $Xv_j=s_ju_j$ for $j\in J$, $Xv_j=0$ for
+$j\notin J$, and $\sum_{j\in J}s_j\le\xtnorm{X}$ in $[0,\infty]$.
+\pf Apply $\langle1\rangle5$ to $Z=X$ with $E=F=H$. The vectors and formulas are $\langle1\rangle5$(a) and
+(b). For $j\in J$, $\abs{\ip{u_j}{Xv_j}}=s_j$ by $\langle1\rangle5$(a), the family $(v_j)_{j\in J}$ is
+orthonormal as part of a basis, and $(u_j)_{j\in J}$ is orthonormal; so $\langle1\rangle1$(a) for $X$ with
+these two families gives $\sum_{j\in J}s_j\le\xtnorm{X}$. If $J$ is empty the sum is $0$, and if $H=0$ then
+$p=0$ and $J$ is empty.
+\step{2}{2} $\tnorm{X}\le\sum_{j\in J}s_j$ as finite nonnegative reals, with $s_j,J$ from
+$\langle2\rangle1$.
+\pf By \mref{trace-norm.dual}, second part, there is an operator $Y$ on $H$ with $\norm{Y}\le1$ and
+$\Tr(YX)=\tnorm{X}$ as complex numbers, the right side being the finite nonnegative real $\tnorm{X}$ of
+\dref{trace-norm}; hence $\abs{\Tr(YX)}=\tnorm{X}$. Compute the trace in the basis $(v_j)$ of
+$\langle2\rangle1$: $\Tr(YX)=\sum_{j\in\upto{p}}\ip{v_j}{YXv_j}$. For $j\notin J$ the term is $0$ because
+$Xv_j=0$. For $j\in J$, $Xv_j=s_ju_j$, and by Cauchy--Schwarz
+$\abs{\ip{v_j}{YXv_j}}=s_j\abs{\ip{v_j}{Yu_j}}\le s_j\norm{v_j}\,\norm{Yu_j}\le s_j$, using $s_j\ge0$,
+$\norm{v_j}=\norm{u_j}=1$ and $\norm{Yu_j}\le\norm{Y}\le1$. The triangle inequality for the finite sum over
+$\upto{p}$ gives $\tnorm{X}=\abs{\Tr(YX)}\le\sum_{j\in J}s_j$. If $H=0$ then $p=0$, the trace sum is empty,
+so \mref{trace-norm.dual} gives $\tnorm{X}=0$ and the inequality is $0\le0$.
+\qedstep{2}
+\pf Embed the finite real inequality $\langle2\rangle2$ in $[0,\infty]$ (possible because $\tnorm{X}\ge0$
+by \dref{trace-norm}) and combine with $\sum_{j\in J}s_j\le\xtnorm{X}$ from $\langle2\rangle1$.
+
+\qedstep{1}
+\pf (norm) is $\langle1\rangle7$ for $\norm{T}\le\xtnorm{T}$, $\langle1\rangle9$ for the triangle
+inequality, $\langle1\rangle10$ for homogeneity, $\langle1\rangle11$ for the adjoint, and
+$\langle1\rangle8$ for $\xtnorm{T}=0$ if and only if $T=0$ (in particular $\xtnorm{T}=0$ only for $T=0$).
+(ideal) is $\langle1\rangle12$. (isometry) is $\langle1\rangle13$. (finite\_rank) is $\langle1\rangle14$.
+(lower\_semicontinuous) is $\langle1\rangle15$. (finite\_dim) is $\langle1\rangle16$ and
+$\langle1\rangle17$, which are opposite inequalities in $[0,\infty]$ between $\xtnorm{X}$ and the embedded
+finite nonnegative real $\tnorm{X}$, hence equality $\xtnorm{X}=\tnorm{X}$, the right side in the Lean type
+being the image of $\tnorm{X}$ in $[0,\infty]$.
+\end{proof}
+\begin{remark}
+Nothing about compact operators, about a singular value decomposition in infinite dimension, or about
+finiteness of $\xtnorm{T}$ beyond the six outputs is proved or used. The only singular value decomposition
+in the proof is $\langle1\rangle5$, in finite dimension, built from
+\tref{mathlib-selfadjoint-eigenbasis}.
+\end{remark}
+
