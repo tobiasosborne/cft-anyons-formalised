@@ -1,0 +1,25 @@
+# Commutants, effects and the domination defect (PR2 §§1 and 2, PR3 §1). Strand "reconstruction".
+
+[[definition]]
+id = "commutant"
+term = "commutant"
+statement = 'For a set $S$ of bounded operators on a Hilbert space $K$, the commutant $\cmt{S}$ is the set of all $A\in\BH{K}$ with $FA=AF$ for every $F\in S$. It is a unital subalgebra of $\BH{K}$, and it is closed under adjoints when $S$ is.'
+lean = "Set.centralizer S"
+lean_status = "mathlib"
+uses = ["commutant-symbol"]
+
+[[definition]]
+id = "effect"
+term = "effect"
+statement = 'An effect on a Hilbert space $K$ is an operator $F\in\BH{K}$ with $0\le F\le\one$ in the Loewner order.'
+lean = "0 ≤ F ∧ F ≤ 1"
+lean_status = "mathlib"
+uses = ["loewner-order", "one"]
+
+[[definition]]
+id = "domination-defect"
+term = "domination defect"
+statement = 'Let $K$ be a finite-dimensional complex inner product space, $D\subset\BH{K}$ a set of operators, $\Omega\in K$, $G\in\BH{K}$ and $L\in\RR$. The domination defect $\ddef{D}{\Omega}{G}{L}$ is the supremum of $\RePart\Tr(GF)-L\,\RePart\ip{\Omega}{F\Omega}$ over all effects $F\in D$. These numbers are bounded in absolute value by $\tnorm{G}+\abs{L}\norm{\Omega}^2$. If $0\in D$, in particular if $D$ is a subalgebra, the defect is at least $0$. If $D$ contains no effect, the Lean value is $0$. For an effect $F$ the number $\ip{\Omega}{F\Omega}$ is real and nonnegative, and so is $\Tr(GF)$ when $G\ge0$.'
+lean = "CftAnyons.dominationDefect (D : Set (K →L[ℂ] K)) (Ω : K) (G : K →L[ℂ] K) (L : ℝ) : ℝ := sSup ((fun F : K →L[ℂ] K ↦ (LinearMap.trace ℂ K (G ∘L F)).re - L * (⟪Ω, F Ω⟫_ℂ).re) '' {F | F ∈ D ∧ 0 ≤ F ∧ F ≤ 1})"
+lean_status = "todo"
+uses = ["effect", "trace", "trace-norm", "inner", "real-part", "domination-defect-symbol"]
