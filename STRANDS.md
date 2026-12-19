@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 11:40 on 2026-12-19: 116 verified, 3 accepted, 9 open. Verified today, all with Lean by Sol: the seven
+State at 12:05 on 2026-12-19: 117 verified, 3 accepted, 8 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -74,12 +74,18 @@ proofs uses a spectral theorem or compactness, and heat-bands does not use injec
 jobs, and Codex is spent. Tobias released the Muse quota for the day, so the limit of one Muse subagent at a time
 in `AGENTS.md` is lifted for this day: both slots may hold Muse. Opus takes a job only when the pace has room.
 
-Running at 11:40: Muse on the Lean of trace-in-bases, and Muse on the Lean definitions `HeatLimit` (with the
-constant family as an example) and `energyBand`. The other thermal definitions (`timeTranslate`, `thermalDefect`,
-the probe predicates, `smearedProduct`) come with their first modules. Then the Lean of heat-functions and of
-heat-bands. One Muse Lean job costs about five points of the Muse week, which stood at 78% at 11:36, so about
-four more fit. Opus writes and reviews the next proofs (thermal-sectors, output-words, heat-trace) as the Claude
-pace allows; they will wait for Lean.
+trace-in-bases is verified (2b35ad1, Lean by Muse in 50 minutes, about three points of the Muse week). The
+definitions `HeatLimit`, with the constant family as an example, and `energyBand` are on main (2dff4d4, by Muse).
+heat-trace is accepted (ea6517f; proof and review by Opus, two minors): its outputs now take a real ε with
+`ENNReal.ofReal ε`, and `scalar` states the summability of the limit sum. The same ε repair went into the open
+interface of smeared-products. New blessed truth: `mathlib-exists-hilbert-basis`.
+
+Running at 12:05, both Muse: the Lean of heat-functions, and the Lean definitions `timeTranslate`, `thermalDefect`,
+`HasWeakLimit`, `ThermallyContinuous`, `NoEscape` and `FullOutput`, in the literal forms the advisor wrote from the
+database. `smearedProduct` comes with its module. Then the Lean of heat-bands, which needs heat-functions, and of
+heat-trace, which needs `FullOutput` and heat-bands. Muse stood at 86% of its week at 12:00, so about three more
+Lean jobs fit. Claude was 0.2 points under pace at 12:00: Opus writes one proof at a time when the pace has room
+(next thermal-sectors, output-words, output-from-bands, thermal-escape-test).
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
