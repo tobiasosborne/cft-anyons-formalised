@@ -1,0 +1,180 @@
+Let $\eta_j=\sqrt{g_j}\,\xi_j$, $Z=\sum_jg_j$ and
+$\delta=\ddef{D}{\Omega}{G}{L}$. Use the sum inner product on $K^I$.
+For an effect $F\in D$, let
+$d(F)=\RePart\Tr(GF)-L\RePart\ip{\Omega}{F\Omega}$.
+The set of these values is nonempty because $0\in D$ is an effect, and
+bounded by the bound in \dref{domination-defect}. Thus $d(F)\le\delta$ for
+each effect and $\delta\le c$ whenever $d(F)\le c$ for every effect, by the
+least-upper-bound property of its real supremum. In particular $0\le\delta$.
+If $K=0$, the basis is empty, the only effect is zero and $\delta=Z=0$.
+The empty column and the zero preparation map give the outputs for this case,
+including the bound in defect\_le for any real $L$. Assume below that $K\ne0$.
+
+The eigenbasis and the real numbers $g_j$ show that $G$ is self-adjoint and
+positive by \dref{loewner-order}. For any operator $X$, the trace in that basis
+gives
+\[
+  \Tr(GX)=\sum_j g_j\ip{\xi_j}{X\xi_j}
+          =\sum_j\ip{\eta_j}{X\eta_j},\qquad \Tr G=Z.
+\]
+Indeed one moves $G$ to the first slot of each diagonal term by self-adjointness.
+We use the Hilbert--Schmidt inner product
+\[
+ \ip{U}{V}_2=\Tr(\adj U V)=\sum_j\ip{U\xi_j}{V\xi_j}
+\]
+on $\BH{K}$, with norm $\norm{\cdot}_2$. The sum formula identifies this
+space isometrically with $K^I$ via $U\mapsto(U\xi_j)_j$, since specifying
+a tuple of basis images defines a unique bounded operator. Taking adjoints
+conjugates the trace by the diagonal sum formula. To see cyclicity, for
+$a,b\in K$ let $R$ be the
+map $v\mapsto\ip{b}{v}a$. Its trace is $\ip{b}{a}$ by expansion in the
+basis, so $\Tr(UR)=\ip{b}{Ua}=\Tr(RU)$ for any $U$, since $RU$ acts by
+$v\mapsto\ip{\adj U b}{v}a$. Every $V$ is a sum of such maps, taking
+$a=V\xi_j$ and $b=\xi_j$, so $\Tr(UV)=\Tr(VU)$.
+
+We first check the functional calculus needed in $D$. For any self-adjoint
+$a\in D$, let $\Sigma$ be its real spectrum. The powers of $a$, including
+$\one$, are linearly dependent over $\RR$ because $\BH{K}$ has finite real
+dimension. Choose a nonzero real polynomial $p$ with $p(a)=0$. If
+$p(t)\ne0$ at $t\in\RR$, write $p(x)-p(t)=(x-t)q(x)$ by factoring each
+monomial difference. Then $(t\one-a)q(a)=p(t)\one$, with the factors
+commuting. This gives a two-sided inverse for $t\one-a$, so $\Sigma$ is
+contained in the finite real root set of $p$.
+Every real function $f$ on $\RR$ is continuous on $\Sigma$, whose points
+are isolated, and agrees there with the real polynomial
+\[
+  x\longmapsto
+  \sum_{t\in\Sigma} f(t)
+             \prod_{s\in\Sigma,\ s\ne t}\frac{x-s}{t-s}.
+\]
+At each $t\in\Sigma$ the term indexed by $t$ gives $f(t)$ and every
+other term vanishes. By \tref{mathlib-cfc-calculus}, $f(a)$ equals that
+polynomial evaluated at $a$, so it is self-adjoint and belongs to $D$ by
+closure under real linear combinations, multiplication and the unit. When
+$f\ge0$ on $\Sigma$, the function $h(t)=\sqrt{\max(f(t),0)}$ satisfies
+$h^2=f$ there. Thus $f(a)=h(a)^2=\adj{h(a)}h(a)\ge0$ by the product rule
+and \dref{loewner-order}. In particular if $a\ge0$, then
+\tref{mathlib-cfc-order} gives $t\ge0$ on $\Sigma$. The function
+$t\mapsto\sqrt{\max(t,0)}$ therefore gives a positive $S\in D$ with
+$S^2=a$.
+
+For column, suppose $L\ge0$ and let
+$\ell(F)=\Tr(GF)-L\ip{\Omega}{F\Omega}$ for $F\in D$. This is complex
+linear. Choose a finite orthonormal basis $(E_k)_k$ of $D$ for
+$\ip{\cdot}{\cdot}_2$ and let $Y=\sum_k\conj{\ell(E_k)} E_k\in D$.
+The identity $\Tr(\adj Y F)=\ell(F)$ holds on each $E_k$ by
+orthonormality and extends by linearity to $D$. By cyclicity, conjugation
+of trace under adjoints, and self-adjointness of $G$, one has
+$\ell(\adj F)=\conj{\ell(F)}$. Applying the trace identity to $\adj F\in D$
+and conjugating gives $\Tr(YF)=\ell(F)$. Thus
+$\ip{Y-\adj Y}{F}_2=0$ for every $F\in D$. Taking $F=Y-\adj Y\in D$
+shows $Y=\adj Y$.
+
+For this $Y$ let $\Delta=f(Y)$ with $f(t)=\max(t,0)$ and let
+$P=p(Y)$ with $p(t)=1$ for $t>0$ and $p(t)=0$ for $t\le0$.
+The preceding calculus gives $\Delta,P\in D$, $\Delta\ge0$ and
+$\Delta-Y\ge0$ from the function $t\mapsto\max(-t,0)$. Also $P$ is
+an effect since $p$ and $1-p$ are nonnegative, and $YP=\Delta$
+since $tp(t)=f(t)$. Therefore $\Tr\Delta=\RePart\ell(P)=d(P)\le\delta$,
+where the trace is real by self-adjointness. Let $S\in D$ be the
+positive square root of $\Delta$ constructed above.
+
+For $F\in D$, the trace identity for $Y$ at $\adj F F\in D$ gives
+\[
+\begin{aligned}
+ \sum_j\norm{F\eta_j}^2
+ &=L\norm{F\Omega}^2+\RePart\Tr(Y\adj F F)\\
+ &\le L\norm{F\Omega}^2+\RePart\Tr(\Delta\adj F F)
+ =L\norm{F\Omega}^2+\norm{FS}_2^2 .
+\end{aligned}
+\]
+The inequality follows because the trace of
+$F(\Delta-Y)\adj F$ is nonnegative, as each diagonal term is a
+nonnegative quadratic form, and cyclicity identifies this trace with
+$\Tr((\Delta-Y)\adj F F)$. For the last equality use $S=\adj S$,
+$S^2=\Delta$ and cyclicity in $\Tr(S\adj F FS)$.
+
+Give $K\oplus\BH{K}$ the sum inner product with the Hilbert--Schmidt
+inner product on its second summand. For $F\in D$ let
+$U(F)=(\sqrt L F\Omega, FS)$ and $V(F)=(F\eta_j)_j$.
+The inequality is $\norm{V(F)}\le\norm{U(F)}$. Both maps are linear,
+and applying the inequality to $F-F'$ shows that $U(F)=U(F')$
+implies $V(F)=V(F')$. Thus $U(F)\mapsto V(F)$ defines a linear contraction
+on the image $W=U(D)$.
+For each $B\in D$ let its action on the domain be
+$(v,X)\mapsto(Bv,BX)$ and on the target be $(v_j)_j\mapsto(Bv_j)_j$.
+It sends $U(F)$ to $U(BF)$ and $V(F)$ to $V(BF)$, so the contraction
+intertwines these actions on $W$. The adjoint of the domain action is
+the action of $\adj B$, by the defining inner products.
+Since $\adj B\in D$, this adjoint action preserves $W$, so the action
+of $B$ preserves $\orth W$ by orthogonality. Extend the contraction to
+a map $T$ on the whole domain by assigning zero on $\orth W$. The
+decomposition $w+w'$ with $w\in W$ and $w'\in\orth W$ is obtained by
+subtracting the finite orthonormal expansion along a basis of $W$.
+It is unique since $W\cap\orth W=\{0\}$. This makes $T$ linear and
+contractive by Pythagoras. The invariance of both summands makes it
+intertwine on the whole domain.
+
+For each $j$ let $A_jv=\sqrt L\,(T(v,0))_j$, a bounded linear operator
+on $K$. Inserting $v$ as $(v,0)$ and extracting component $j$ both
+commute with applying the domain or target actions just described. Thus
+$A_jB=BA_j$ for every $B\in D$, giving $A_j\in\cmt D$ by
+\dref{commutant}. Contractivity gives
+$\sum_j\norm{A_jv}^2=L\norm{T(v,0)}^2\le L\norm v^2$, which is the
+column order bound by \dref{loewner-order}, since each $\adj{A_j}A_j$
+is self-adjoint. The unit in $D$ gives
+$T(\sqrt L\,\Omega,S)=(\eta_j)_j$. Subtracting $T(\sqrt L\,\Omega,0)$
+shows that the error vector is $T(0,S)$ and hence its squared norm is
+at most $\norm S_2^2=\Tr\Delta\le\delta$.
+
+For defect\_le take any real $L$ and a column satisfying the indicated
+order and commutation bounds. Its order bound implies
+$\sum_j\norm{A_jv}^2\le L\norm v^2$ for all $v$. Evaluating at a nonzero
+$v$ shows that when $L<0$ no column is admissible on $K\ne0$.
+Let $e=\sum_j\norm{\eta_j-A_j\Omega}^2$ and fix an effect $F\in D$.
+Let $S\in D$ be its positive square root from the calculus above.
+Since $\norm{Sv}^2=\ip{v}{Fv}\le\norm v^2$, it is contractive.
+Let $u=(S\eta_j)_j$ and $v=(SA_j\Omega)_j$. The trace identity for $G$
+gives $\norm u^2=\Tr(GF)$, and $\norm u^2\le Z$ by contractivity.
+Since each $A_j$ commutes with $S\in D$, the order bound at $S\Omega$
+gives $\norm v^2\le L\ip{\Omega}{F\Omega}$. Also
+$\norm{u-v}^2\le e$. It follows that
+$d(F)\le\norm u^2-\norm v^2$. If $\norm u\le\norm v$, this gives
+$d(F)\le0$. If $\norm u>\norm v$, the sum of the norms is at most
+$2\sqrt Z$ and their difference is at most $\norm{u-v}\le\sqrt e$
+by the triangle inequality. Multiplying gives $d(F)\le2\sqrt{Ze}$.
+This upper bound holds for every effect, so it bounds $\delta$.
+
+For preparation, take the column constructed for $L\ge0$, fix
+$\gamma>0$, and let $J=\{j\in I:g_j\ge\gamma\}$.
+For every $\xi\in K$ define $c_j(\xi)=\ip{\xi_j}{\xi}/\sqrt{g_j}$
+for $j\in J$, and $c_j(\xi)=0$ for $j\notin J$. The denominators
+for $j\in J$ are positive. Set $A(\xi)=\sum_jc_j(\xi)A_j$.
+The coefficients are complex linear in $\xi$ and the commutant is
+closed under linear combinations by \dref{commutant}.
+Orthonormal expansion gives
+$\sum_j\abs{c_j(\xi)}^2\le\norm\xi^2/\gamma$. The triangle and
+Cauchy--Schwarz inequalities give, for every $x\in K$,
+\[
+ \norm{A(\xi)x}
+ \le \left(\sum_j\abs{c_j(\xi)}^2\right)^{1/2}
+     \left(\sum_j\norm{A_jx}^2\right)^{1/2}
+ \le \sqrt{L/\gamma}\,\norm\xi\norm x.
+\]
+Taking the operator norm proves the first bound.
+If $\xi\in K_\gamma=\Span\{\xi_j:j\in J\}$, then the coefficients
+of $\xi$ outside $J$ vanish by orthogonality, so
+$\xi=\sum_jc_j(\xi)\eta_j$. Applying the same two inequalities to
+$A(\xi)\Omega-\xi=\sum_jc_j(\xi)(A_j\Omega-\eta_j)$ and using the
+column error bound gives
+$\norm{A(\xi)\Omega-\xi}\le\sqrt{\delta/\gamma}\,\norm\xi$.
+
+When $L=0$ or $\Omega=0$ the term $L\ip{\Omega}{F\Omega}$ vanishes for
+every effect. Then $\delta=Z$: the identity effect gives $Z$ and
+$F\le\one$ makes each $\ip{\eta_j}{F\eta_j}\le\norm{\eta_j}^2$.
+The zero column has error $Z$ and meets the order bound for $L\ge0$.
+Zero $g_j$ yield zero $\eta_j$, and their indices are outside $J$.
+If all $g_j=0$ and $L\ge0$, then $\delta=0$, since every effect value
+is nonpositive and $d(0)=0$. The zero column gives zero error, and
+$K_\gamma=\{0\}$. An empty $J$ always gives the zero preparation map
+and $K_\gamma=\{0\}$.

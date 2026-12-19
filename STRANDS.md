@@ -35,25 +35,24 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 08:29 on 2026-12-19: 97 verified, 2 accepted, 29 open. Since the morning the seven strip definitions of E1
-and the seven filter definitions are in Lean, and twelve modules are verified, all with Lean by Sol:
-strip-generator-calculus, strip-transfer, strip-limits, filter-folding, moment-interpolation, binomial-filter,
-filter-current, odd-moment-locality, filter-zero-order, gevrey-profiles, gevrey-cutoff and support-iteration. An
-independent review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may now be
-stated in a part of its module's file (83bd0c4).
+State at 08:47 on 2026-12-19: 101 verified, 2 accepted, 25 open. Since the morning the seven strip
+definitions of E1 and the seven filter definitions are in Lean, and sixteen modules are verified, all with Lean by
+Sol: strip-generator-calculus, strip-transfer, strip-limits, strip-words, commutator-criterion, filter-folding,
+moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order, staggered-lower-bound,
+filter-order-bound, gevrey-profiles, gevrey-cutoff and support-iteration. R18 is complete. An independent review of
+the strip definitions is in `audits/2026-12-19-strip-definitions.md`. An output may now be stated in a part of its
+module's file (83bd0c4).
 
-Running: Sol on the Lean of staggered-lower-bound and filter-order-bound, which completes R18, and Sol on the
-proofs of commutator-criterion and strip-words.
+Running: Sol on the Lean of strip-commutators and strip-combinations, which completes E1, and Sol on the proofs of
+finite-bicommutant and domination-inequality.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex lasts. The reviewer no longer has
 to be another model, and a proof is reviewed once, without a second round (AGENTS.md, 2026-12-19). Opus and
 Muse take over when Codex is used up.
 
-1. limits: review of commutator-criterion and strip-words, then proofs of strip-commutators and strip-combinations,
-   which completes E1.
-2. reconstruction: proofs of finite-bicommutant and domination-inequality, and the transcription of
-   domination-test and overlap-continuity.
-3. limits: alternating-register and the other modules of L65, then D1, D2 and L60.
+1. reconstruction: review and Lean of finite-bicommutant and domination-inequality, and the transcription of
+   domination-test and overlap-continuity, then their Lean.
+2. limits: alternating-register and the other modules of L65, then D1, D2 and L60.
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
 (54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
