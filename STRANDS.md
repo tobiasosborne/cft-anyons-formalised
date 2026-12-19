@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 11:23 on 2026-12-19: 115 verified, 3 accepted, 10 open. Verified today, all with Lean by Sol: the seven
+State at 11:40 on 2026-12-19: 116 verified, 3 accepted, 9 open. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -60,21 +60,26 @@ and bounded-rank-projections-vanish are verified (1706466, Lean by Sol, with the
 and `HasRankLE`), which completes D1 as far as its modules go. That was the last Sol job: Codex reached 95% of its
 week at 11:00 and upstream was told.
 
-L60 from here on with Muse Wonder Full and Opus. Accepted, each after one review with no blocker, major or
-open minor: extended-trace-norm (proof and review by Muse, 9b6410c), trace-in-bases (proof and review by Opus,
-9a957b7) and heat-functions (proof and review by Opus, ba26d2d). The interface of trace-in-bases was corrected
-(b61d4bb): the finite-dimensional case ‖X‖_tr = Tr X for X ≥ 0 was a sentence of the output `basis` without a Lean
-type, and is now the output `finite`, with the new Mathlib truth `mathlib-trace-orthonormal-basis`. Its proof
-needs no functional calculus, and `few_large` no longer assumes X ≥ 0.
+L60 from here on with Muse Wonder Full and Opus. extended-trace-norm is verified (e1dccda): proof, review and
+Lean by Muse, whose first Lean job took 28 minutes and passed the gate at once. Accepted, each after one review
+with no blocker or major: trace-in-bases (proof and review by Opus, 9a957b7), heat-functions (proof and review by
+Opus, ba26d2d) and heat-bands (proof by Muse, review by Opus, 9517208). Interface changes on the way, all before
+acceptance: in trace-in-bases the finite-dimensional case ‖X‖_tr = Tr X is its own output `finite`, `few_large`
+no longer assumes X ≥ 0, and `trace` states summability in the second basis; in heat-bands the small tail of the
+limit heat is a fourth output `limit_tail`, which heat-trace declares. New blessed Mathlib truths, read by the
+advisor: `mathlib-trace-orthonormal-basis`, `mathlib-cfc-norm-attained`, `mathlib-cfc-star-nonneg`. None of these
+proofs uses a spectral theorem or compactness, and heat-bands does not use injectivity of the heats.
 
 **Muse in both slots, for 2026-12-19 only (advisor).** Claude was 0.8 points under pace at 11:22 after three Opus
 jobs, and Codex is spent. Tobias released the Muse quota for the day, so the limit of one Muse subagent at a time
 in `AGENTS.md` is lifted for this day: both slots may hold Muse. Opus takes a job only when the pace has room.
 
-Running at 11:23: Muse on the Lean of extended-trace-norm, its first Lean job, and Muse on the proofs of heat-bands.
-The thermal definitions (`HeatLimit`, `energyBand`, `timeTranslate`, `thermalDefect`, the probe predicates,
-`smearedProduct`) need one Lean definitions task before heat-functions, with an example of a heat limit. It
-starts when extended-trace-norm is merged.
+Running at 11:40: Muse on the Lean of trace-in-bases, and Muse on the Lean definitions `HeatLimit` (with the
+constant family as an example) and `energyBand`. The other thermal definitions (`timeTranslate`, `thermalDefect`,
+the probe predicates, `smearedProduct`) come with their first modules. Then the Lean of heat-functions and of
+heat-bands. One Muse Lean job costs about five points of the Muse week, which stood at 78% at 11:36, so about
+four more fit. Opus writes and reviews the next proofs (thermal-sectors, output-words, heat-trace) as the Claude
+pace allows; they will wait for Lean.
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
