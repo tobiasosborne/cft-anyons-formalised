@@ -35,22 +35,22 @@ into its worktree to skip the first build.
 
 ## Queue
 
-Running at 07:25 on 2026-12-19: Sol writes the seven strip definitions of E1 in Lean (log-resolvent,
-strip-generator, strip-unitary, power-domain, generator-power, smooth-domain, strip-system). Opus reviews the
-drafts of gevrey-profiles and gevrey-cutoff, which Sol wrote.
+State at 08:00 on 2026-12-19: 89 verified, 10 accepted, 25 open. Since the morning the seven strip definitions of E1
+and the seven filter definitions are in Lean, and strip-generator-calculus, filter-folding, gevrey-profiles and
+gevrey-cutoff are verified. An independent review of the strip definitions is in `audits/2026-12-19-strip-definitions.md`.
 
-Next, in this order. Sol takes the Lean and the proofs. Opus and Muse review, since the reviewer must differ.
+Running: Sol on the Lean of moment-interpolation, binomial-filter and filter-current, and Sol on the Lean of
+odd-moment-locality and filter-zero-order.
 
-1. limits: an independent review of `stripGenerator` and `StripSystem` in Lean, before anything builds on them.
-2. limits: Lean of strip-generator-calculus, then strip-transfer, then strip-limits.
-3. limits: Lean of the seven filter definitions together with filter-folding. Then filter-current, binomial-filter,
-   odd-moment-locality, moment-interpolation and filter-zero-order. Then staggered-lower-bound and
-   filter-order-bound.
-4. fusion: Lean of support-iteration.
-5. modes: Lean of gevrey-profiles and gevrey-cutoff with the definition gevrey-cutoff, once both are accepted.
-6. limits: proofs of strip-words, strip-commutators, strip-combinations and commutator-criterion (E1), then
+Next, in this order. Sol takes the Lean and the proofs while Codex lasts. Opus and Muse review, since the reviewer
+must differ, and take over the Lean when Codex is used up.
+
+1. limits: Lean of strip-transfer and strip-limits.
+2. limits: Lean of staggered-lower-bound and filter-order-bound.
+3. fusion: Lean of support-iteration.
+4. limits: proofs of strip-words, strip-commutators, strip-combinations and commutator-criterion (E1), then
    alternating-register and the other modules of L65, then D1, D2 and L60.
-7. New interfaces from the upstream sync below.
+5. New interfaces from the upstream sync below.
 
 The models so far. Neon reviewed bottom-energies and ratio-bank-kernel (f4ace2e), Muse reviewed gevrey-norm-rules
 (54d955b) and gevrey-bump-bound (464f854), each with all three planted errors found. A review by either gets a
@@ -66,6 +66,11 @@ narrowed. W10 §2 stays pinned at or after 8d02623. After the queue above, upstr
 commutant approximation), PR3 §1 (M1, one-sided continuity) and PR2 §2 (V2, ordered limits) first, all pinned at
 b187049, with the reviews `research/reviews/reconstruction/vacuum-review.md` and `overlap-review.md`. Then L41,
 L40, L42, L57, L38 and L39, the common route to L94. L26 §3 is needed only for the pure Haagerup carrier.
+
+2026-12-19, 08:00, upstream main at 7fc8c2d: PR51, PR58 and PR59 are reviewed. PR59 shows that generator survival
+follows from the fixed setup, the joint gap, joint heat growth and preparation (I). For PR2, upstream names the
+closure V5 from V4 and the gap, apart from its last implication to generators, as the useful split. No retraction
+and no changed scope for earlier rows.
 
 ## carrier: finite selectors, clocks and spectral comparison
 
