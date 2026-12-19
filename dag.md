@@ -89,7 +89,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [trace-in-bases](modules/trace-in-bases/module.toml) | Traces of positive and of trace class operators in orthonormal bases | L60 | extended-trace-norm, trace-norm | mathlib-trace-orthonormal-basis | verified |
 | [heat-functions](modules/heat-functions/module.toml) | Functions and real times of a heat limit | L60 | extended-trace-norm, strip-generator-calculus, trace-in-bases | mathlib-cfc-calculus, mathlib-weierstrass | accepted |
 | [heat-bands](modules/heat-bands/module.toml) | Low energy bands converge in norm and carry all but a small part of the heat | L60 | extended-trace-norm, heat-functions, trace-in-bases | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-trace-orthonormal-basis, mathlib-cfc-norm-attained, mathlib-cfc-star-nonneg, mathlib-selfadjoint-spectrum | accepted |
-| [thermal-escape-test](modules/thermal-escape-test/module.toml) | The short-time thermal test detects escape to high energy | L60 | heat-bands, strip-generator-calculus | mathlib-selfadjoint-eigenbasis | open |
+| [thermal-escape-test](modules/thermal-escape-test/module.toml) | The short-time thermal test detects escape to high energy | L60 | heat-bands, heat-functions, strip-generator-calculus | mathlib-selfadjoint-eigenbasis | open |
 | [growing-gap-swap](modules/growing-gap-swap/module.toml) | A probe whose distributional limit misses its equal-time value | L60 | extended-trace-norm, thermal-escape-test | mathlib-riemann-lebesgue | open |
 | [half-e8-ring](modules/half-e8-ring/module.toml) | The half-E8 fusion ring, its relations and its Frobenius–Perron dimension | H1 | none | none | verified |
 | [half-e8-fusion-subsets](modules/half-e8-fusion-subsets/module.toml) | The half-E8 fusion ring has three fusion subsets and no complement to the Fibonacci one | H2 | half-e8-ring | none | verified (Lamport review waived) |
@@ -354,6 +354,7 @@ graph BT
   heat-functions --> heat-bands
   trace-in-bases --> heat-bands
   heat-bands --> thermal-escape-test
+  heat-functions --> thermal-escape-test
   strip-generator-calculus --> thermal-escape-test
   extended-trace-norm --> growing-gap-swap
   thermal-escape-test --> growing-gap-swap
