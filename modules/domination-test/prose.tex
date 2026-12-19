@@ -1,0 +1,169 @@
+For each stage let $G_N=\ee^{-\beta H_N}$, $Z_N=\Tr G_N$, and
+$\delta_N(L)=\ddef{D_N}{\Omega_N}{G_N}{L}$. By \dref{domination-defect},
+the supremum defining $\delta_N(L)$ is over a nonempty bounded set of real
+values. The zero effect gives $\delta_N(L)\ge0$. Every effect has
+$\ip{\Omega_N}{F\Omega_N}\ge0$, so increasing $L$ decreases each value
+in the supremum and hence cannot increase $\delta_N(L)$.
+
+We use finite-dimensional diagonalization in the following form. For a
+self-adjoint $T$ on a nonzero space, choose a unit vector $u$ maximizing
+the real quadratic form on the compact unit sphere. Let
+$\lambda=\ip{u}{Tu}$ and $w=Tu-\lambda u$. Then $w\perp u$. Applying
+maximality to the normalization of $u+a w$ for real $a>0$ gives
+\[
+ 2a\norm{w}^2+a^2\big(\ip{w}{Tw}-\lambda\norm w^2\big)\le0 .
+\]
+Divide by $a$ and let $a$ decrease to zero to get $w=0$. By
+self-adjointness, $\orth{\CC u}$ is invariant. Induction on its dimension,
+starting with the empty basis in dimension zero, gives an orthonormal
+eigenbasis with real eigenvalues. The inequality $T\ge0$ makes these
+eigenvalues nonnegative by testing at their eigenvectors. On a
+self-adjoint operator, any real function of its eigenvalues can be
+evaluated by a real polynomial taking those values at the distinct
+eigenvalues, by interpolation and \tref{mathlib-cfc-calculus}. In
+particular, the operator so obtained belongs to any unital star
+subalgebra containing $T$.
+
+For \textbf{heat\_bounded}, apply (V) with tolerance $1$ to get $L$ and
+$n_0$ with $\delta_N(L)\le1$ for $N\ge n_0$. The identity effect, with
+$\norm{\Omega_N}=1$, gives $Z_N-L\le\delta_N(L)$. Thus
+$\max\big(\{L+1\}\cup\{Z_N:N<n_0\}\big)$ bounds every trace.
+
+For \textbf{preparation}, fix $E\in\RR$ and $\varepsilon>0$ and let
+$\gamma=\ee^{-\beta E}>0$. Use (V) with tolerance
+$\gamma\varepsilon^2$. Replace its real witness $L$ by $\max(L,0)$,
+still denoted by $L$, using monotonicity of the defect. Let $N$ be
+large enough that $\delta_N(L)\le\gamma\varepsilon^2$. Choose an
+orthonormal eigenbasis $(b_j)_j$ of $H_N$, with eigenvalues $E_j\ge0$.
+Let $g_j=\ee^{-\beta E_j}$. By \tref{mathlib-cfc-exp} the operator
+exponential of \dref{operator-exponential} agrees with the calculus
+of the scalar exponential on $-\beta H_N$, so it acts on $b_j$ by $g_j$.
+Since $\beta>0$, $g_j\ge\gamma$ holds exactly when $E_j\le E$. These
+$b_j$ span $\specle{H_N}{E}$ by \dref{spectral-subspace-le}, since
+expanding an eigenvector in the basis gives zero coordinates at all
+other eigenvalues. Use \mref{domination-inequality.preparation} with this
+basis, these weights and $(D_N,\Omega_N,G_N,L,\gamma)$. It gives for
+each unit vector in the subspace an $A\in\cmt{D_N}$ of norm at most
+$C=\sqrt{L/\gamma}$ and error at most
+$\sqrt{\delta_N(L)/\gamma}\le\varepsilon$.
+
+For \textbf{preparation\_iff\_separation}, fix $E$ and let $P_N$ be
+the orthogonal projection onto the subspace in the interface. In this
+equivalence the subspace is the sum of the eigenspaces for the real
+eigenvalues $\mu\le E$, as specified by the Lean definition. Only its
+orthogonal projection enters what follows. Let $F_N\in D_N$ be effects
+with $\ip{\Omega_N}{F_N\Omega_N}\to0$. The square root $F_N^{1/2}$ lies
+in $D_N$ by the polynomial description above and is a contraction,
+since $\norm{F_N^{1/2}x}^2=\ip{x}{F_Nx}\le\norm x^2$ by \dref{effect}
+and \dref{loewner-order}. For any effect $F$ and orthogonal projection
+$P$, the operator norm of $PFP=\adj{(F^{1/2}P)}(F^{1/2}P)$ is
+$\norm{F^{1/2}P}^2$. Indeed its norm is at most that square by
+submultiplicativity and the adjoint norm identity, and its forms on
+unit vectors are $\norm{F^{1/2}Px}^2$, which give the reverse bound.
+Consequently $\norm{PFP}$ is bounded by $c^2$ if
+$\norm{F^{1/2}\xi}\le c$ for every unit vector in $\ran P$ and $c\ge0$.
+To see this, apply the bound to $Px/\norm{Px}$ when $Px\ne0$ and
+use $\norm{Px}\le\norm x$ by \dref{projection-onto-subspace}. If the
+subspace is zero, the preparation condition for unit vectors is vacuous
+and the compression is zero.
+
+Assume Prep($E$) and fix a desired compression bound $a>0$. Use
+preparation with error $\sqrt a/2$ and let $C$ be its norm bound, enlarged
+to be nonnegative. At every sufficiently large $N$, each unit vector
+$\xi\in\ran P_N$ and its corresponding $A\in\cmt{D_N}$ satisfy
+\[
+ \norm{F_N^{1/2}\xi}
+ \le \sqrt a/2+C\norm{F_N^{1/2}\Omega_N}.
+\]
+This follows from contractivity on the error vector and commutation of
+$A$ with $F_N^{1/2}\in D_N$ by \dref{commutant}. If $C=0$ the last
+term vanishes. If $C>0$, it is at most $\sqrt a/2$ once the vacuum
+probability is at most $a/(4C^2)$. The compression norm is thus
+eventually at most $a$ for every $a>0$, proving Sep($E$).
+
+For the reverse implication, suppose Prep($E$) fails. There is
+$\varepsilon>0$ such that for every $C\in\RR$ and every $n\in\NN$
+there are $N\ge n$ and a unit vector $\xi\in\ran P_N$ with
+$\norm{\xi-A\Omega_N}>\varepsilon$ for every $A\in\cmt{D_N}$ with
+$\norm A\le C$. For each positive integer $m$ choose $N_m$ and
+$\xi_m$ using $C=m$ and $n=0$ for $m=1$, and $n=N_{m-1}+1$ thereafter.
+At stage $N_m$ let $G$ be the rank-one projection
+$x\mapsto\ip{\xi_m}{x}\xi_m$. Extend $\xi_m$ to an orthonormal basis
+and give its coordinate weight $1$ and all other coordinates weight $0$.
+With these data, \mref{domination-inequality.column} at $L=m^2$ gives a
+commutant operator for the $\xi_m$ coordinate with norm at most $m$
+and squared error at most $\ddef{D_{N_m}}{\Omega_{N_m}}{G}{m^2}$.
+The norm bound follows by testing the column order bound on an
+arbitrary vector and dropping the other squared norms. The offending
+vector therefore gives $\ddef{D_{N_m}}{\Omega_{N_m}}{G}{m^2}>\varepsilon^2$.
+
+To realize this defect, let $Q$ be the map
+$x\mapsto\ip{\Omega_{N_m}}{x}\Omega_{N_m}$. In the real inner
+product $\RePart\Tr(\adj U V)$ on operators, project $G-m^2 Q$
+orthogonally onto the real subspace of self-adjoint elements of $D_{N_m}$,
+and let $Y$ be the projection. The inner product is the real part of
+the sum $\sum_j\ip{Ub_j}{Vb_j}$ in an orthonormal basis, and the
+projection is obtained by expanding in a real orthonormal basis of the
+subspace. For any effect $F\in D_{N_m}$, this gives
+\[
+  \RePart\Tr(YF)=\ip{\xi_m}{F\xi_m}
+            -m^2\ip{\Omega_{N_m}}{F\Omega_{N_m}} .
+\]
+Here the trace of the product of each rank-one map with $F$ is the
+corresponding quadratic form by orthonormal expansion. In an eigenbasis of
+$Y$, each diagonal expectation of $F$ lies in $[0,1]$. Thus the trace
+pairing is at most the sum of the positive eigenvalues of $Y$, and
+equality holds for its positive spectral projection. That projection
+belongs to $D_{N_m}$ by polynomial interpolation as above. Let $F_{N_m}$
+be this effect and set $F_N=0$ at every index outside the strictly
+increasing sequence. Then
+\[
+ \ip{\xi_m}{F_{N_m}\xi_m}>\varepsilon^2,\qquad
+ 0\le\ip{\Omega_{N_m}}{F_{N_m}\Omega_{N_m}}\le 1/m^2 .
+\]
+These follow from the positive defect value at $F_{N_m}$ and the bound
+$\ip{\xi_m}{F_{N_m}\xi_m}\le1$. For any $a>0$ choose $m_0\ge1$
+with $1/m_0^2\le a$. For $N\ge N_{m_0}$ the vacuum probability is
+at most $a$, either by the bound on the subsequence or by the zero
+effect. But the compression norms at $N_m$ exceed $\varepsilon^2$
+by testing them at $\xi_m$. As $N_m\ge m-1$, this contradicts Sep($E$).
+
+For \textbf{converse}, choose a bound $Z\ge1$ for
+$\Tr\ee^{-\beta_0H_N}$ for every $N$, enlarging the given bound if needed.
+The nonnegative energies and $\beta_0<\beta$ give $Z_N\le Z$ by
+comparison in an eigenbasis. If (V) fails there is $\eta>0$ such that
+for every real $L$ and each $n\in\NN$ some $N\ge n$ has
+$\delta_N(L)>\eta$. For $m\ge1$, use $L=m$ and choose strictly
+increasing $N_m$ as before, using $n=0$ for $m=1$ and $n=N_{m-1}+1$
+afterwards. Since $\delta_{N_m}(m)>\eta$, some effect
+$F_{N_m}\in D_{N_m}$ gives
+\[
+ \Tr(G_{N_m}F_{N_m})-m\ip{\Omega_{N_m}}{F_{N_m}\Omega_{N_m}}>\eta .
+\]
+If every effect gave at most $\eta$, the supremum would be at most
+$\eta$. Extend these effects by zero to every other index. The trace
+pairing is at most $Z$ since all diagonal expectations of an effect
+are in $[0,1]$ in the heat eigenbasis. The vacuum probabilities are
+therefore at most $Z/m$ on the subsequence and zero elsewhere, so
+they tend to zero.
+
+Let $\Delta=\beta-\beta_0>0$ and fix
+$E=\max(0,\log(2Z/\eta)/\Delta)+1$. Then
+$\ee^{-\Delta E}Z<\eta/2$. In the heat trace pairing, an eigenvector
+of energy $E_j>E$ contributes at most
+$\ee^{-\Delta E}\ee^{-\beta_0E_j}$, so the sum of these
+contributions is less than $\eta/2$. For $E_j\le E$, the vector
+lies in $\ran P_N$ and its effect expectation is at most
+$\norm{P_NF_NP_N}$ by the unit vector norm bound. This gives
+\[
+ \Tr(G_N F_N)\le Z\norm{P_NF_NP_N}+\ee^{-\Delta E}Z.
+\]
+At each $N_m$ the left side exceeds $\eta$, forcing
+$\norm{P_{N_m}F_{N_m}P_{N_m}}>\eta/(2Z)$. This contradicts Sep($E$)
+at the fixed cutoff $E$. All limits here are along $\NN$ at infinity.
+For the bottom filter every eventual statement is true and convergence
+to zero is automatic. The uniform heat bound in the interface requires
+the specified filter. For example, with $K_N=\CC^{N+1}$, $H_N=0$,
+$\Omega_N$ the first unit coordinate vector and $D_N=\CC\one$,
+the bottom-filter version of (V) is automatic while the heat trace
+is $N+1$.

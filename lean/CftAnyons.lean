@@ -87,6 +87,7 @@ import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.CosPiDivFifteen
@@ -240,6 +241,8 @@ import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.StaggeredLowerBound
 import CftAnyons.Results.Limits.StaggeredLowerBound.FirstMoment
 import CftAnyons.Results.Limits.StaggeredLowerBound.MomentBounds
+import CftAnyons.Results.Limits.StripCombinations
+import CftAnyons.Results.Limits.StripCommutators
 import CftAnyons.Results.Limits.StripGeneratorCalculus
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Difference
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
