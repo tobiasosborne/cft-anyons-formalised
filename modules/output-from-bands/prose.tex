@@ -1,0 +1,107 @@
+Fix a heat limit (\dref{heat-limit}) along an arbitrary filter $l$, with heats $X_i$ on $K_i$ and $X$ on $\Hlim$ and
+isometries $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$. All limits are along $l$. A number $s\in(0,1]$ is called
+regular if it is not in the spectrum of $X$. For regular $s$ the band $\band{X}{s}$ is a projection
+(\dref{energy-band}) of finite rank (\mref{heat-bands.regular}), and
+$j_i\band{X_i}{s}\adj{j_i}\to J\band{X}{s}\adj{J}$ in operator norm (\mref{heat-bands.bands}). The bands
+$\band{X_i}{s}$ are projections for every $s\in(0,1]$, because $K_i$ is finite-dimensional. A projection $P$ and its
+complement $\one-P$ have norm at most $1$. A family $C_i\in\BH{K_i}$ has weak limit $c$ if
+$\ip{J\eta}{j_iC_i\adj{j_i}J\xi}\to\ip{\eta}{c\xi}$ for all $\xi,\eta\in\Hlim$ (\dref{probe-family}).
+
+\paragraph{Low bands exhaust every vector.}
+There are regular numbers below every $\rho\in(0,1]$, since $[\rho/2,\rho]$ contains only finitely many spectral points by
+\mref{heat-bands.regular}. If $q\le s$ are regular, then $\band{X}{q}\band{X}{s}=\band{X}{s}$, because the indicator
+functions of $[q,\infty)$ and $[s,\infty)$ multiply to the second one and the functional calculus is multiplicative
+(\tref{mathlib-cfc-calculus}).
+
+We claim that for $\xi\in\Hlim$ and $\varepsilon>0$ there is a regular $s$ with
+$\norm{\xi-\band{X}{q}\xi}\le\varepsilon$ for every regular $q\le s$. The operator $X$ is self-adjoint and injective, so
+its range is dense: a vector $y$ orthogonal to it satisfies $Xy=0$. Choose $\zeta$ with
+$\norm{\xi-X\zeta}\le\varepsilon/2$. By \mref{heat-bands.limit_tail} and the bound of the norm by the extended trace norm
+(\mref{extended-trace-norm.norm}) there is a regular $s$ with
+\[
+ \norm{X(\one-\band{X}{s})}\le\frac{\varepsilon}{2(\norm{\zeta}+1)} .
+\]
+The adjoint $(\one-\band{X}{s})X$ has the same norm. Hence
+\[
+ \norm{(\one-\band{X}{s})\xi}\le\norm{\xi-X\zeta}+\norm{(\one-\band{X}{s})X}\norm{\zeta}\le\varepsilon .
+\]
+For regular $q\le s$ we have $(\one-\band{X}{q})\band{X}{s}=0$, so
+$(\one-\band{X}{q})\xi=(\one-\band{X}{q})(\one-\band{X}{s})\xi$, which has norm at most $\varepsilon$.
+
+\paragraph{The input at a finite stage.}
+Let $\xi\in\Hlim$, let $s$ be regular and put $u_i=\adj{j_i}J\xi$, so that $\norm{u_i}\le\norm{\xi}$. By
+\mref{heat-functions.identity}, $j_iu_i\to J\xi$, and by the convergence of the bands
+$j_i\band{X_i}{s}u_i\to J\band{X}{s}\adj{J}J\xi=J\band{X}{s}\xi$. Subtracting and using that $j_i$ and $J$ are isometric,
+\[
+ \norm{(\one-\band{X_i}{s})u_i}\longrightarrow\norm{\xi-\band{X}{s}\xi} .
+\]
+
+\paragraph{The main estimate.}
+Let $C_i\in\BH{K_i}$ with $\norm{C_i}\le M'$ for all $i$, where $M'\ge0$, and let $(C_i)$ have weak limit $c$. Suppose that for
+every $r\in(0,1]$ and $\varepsilon>0$ there is $q_0\in(0,1]$ such that for every $q\in(0,q_0]$ eventually
+$\norm{(\one-\band{X_i}{q})C_i\band{X_i}{r}}\le\varepsilon$. We show that $v_i=j_iC_i\adj{j_i}J\xi$ converges to $Jc\xi$ in
+norm for every $\xi\in\Hlim$.
+
+Let $\varepsilon>0$. By the first two paragraphs there is a regular $s$ such that eventually
+$\norm{(\one-\band{X_i}{s})u_i}\le2\varepsilon$. Apply the first paragraph also to the vector $c\xi$, and the hypothesis with
+$r=s$. This gives a regular $q$, small enough for both, such that
+\[
+ \norm{c\xi-\band{X}{q}c\xi}\le\varepsilon\qquad\text{and eventually}\qquad
+ \norm{(\one-\band{X_i}{q})C_i\band{X_i}{s}}\le\varepsilon .
+\]
+Since $\adj{j_i}j_i=\one$, the vector $v_i-j_i\band{X_i}{q}\adj{j_i}v_i$ equals $j_i(\one-\band{X_i}{q})C_iu_i$. Insert
+$u_i=\band{X_i}{s}u_i+(\one-\band{X_i}{s})u_i$. Eventually
+\[
+ \norm{v_i-j_i\band{X_i}{q}\adj{j_i}v_i}\le\varepsilon\norm{\xi}+2M'\varepsilon .
+\]
+The vectors $v_i$ are bounded by $M'\norm{\xi}$, and the bands at $q$ converge in operator norm. So eventually
+\[
+ \norm{v_i-J\band{X}{q}\adj{J}v_i}\le\varepsilon\norm{\xi}+2M'\varepsilon+\varepsilon .
+\]
+Now the weak limit enters. For every $\eta\in\Hlim$,
+$\ip{\eta}{\adj{J}v_i}=\ip{J\eta}{v_i}\to\ip{\eta}{c\xi}$. The projection $\band{X}{q}$ has finite rank. With an orthonormal basis
+$(e_k)$ of its range, $\band{X}{q}x=\sum_k\ip{e_k}{x}e_k$ for every $x$, a finite sum. Hence
+$\band{X}{q}\adj{J}v_i\to\band{X}{q}c\xi$ in norm, and eventually
+$\norm{J\band{X}{q}\adj{J}v_i-J\band{X}{q}c\xi}\le\varepsilon$. Together with the choice of $q$, eventually
+\[
+ \norm{v_i-Jc\xi}\le(\norm{\xi}+2M'+3)\varepsilon .
+\]
+The factor does not depend on $\varepsilon$, so $v_i\to Jc\xi$.
+
+\paragraph{Adjoints.}
+If $(C_i)$ has weak limit $c$, then $(\adj{C_i})$ has weak limit $\adj{c}$, because
+\[
+ \ip{J\eta}{j_i\adj{C_i}\adj{j_i}J\xi}=\conj{\ip{J\xi}{j_iC_i\adj{j_i}J\eta}}
+   \longrightarrow\conj{\ip{\xi}{c\eta}}=\ip{\eta}{\adj{c}\xi} .
+\]
+
+\paragraph{Proof of \textbf{escape}.}
+Let $\norm{B_i}\le M$ for all $i$, let $(B_i)$ have weak limit $b$, and suppose that it does not escape to high energy
+(\dref{no-energy-escape}). The main estimate applies to $C_i=B_i$, $c=b$ and to $C_i=\adj{B_i}$, $c=\adj{b}$, in both cases with
+$M'=\max(M,0)$, since the definition of no escape contains both families. This gives
+$j_iB_i\adj{j_i}J\xi\to Jb\xi$ and $j_i\adj{B_i}\adj{j_i}J\xi\to J\adj{b}\xi$ for every $\xi\in\Hlim$. The other
+requirements of full output (\dref{full-output-convergence}) for a single family are immediate: $\max(M,\norm{b})$ is a common
+bound, and a set with one point is totally bounded.
+
+\paragraph{Proof of \textbf{squares}.}
+Consider a family $C_i\in\BH{K_i}$ and $c\in\BH{\Hlim}$, and put $v_i(\xi)=j_iC_i\adj{j_i}J\xi$. Since $j_i$ is isometric,
+\[
+ \ip{J\eta}{j_i\adj{C_i}C_i\adj{j_i}J\xi}=\ip{C_i\adj{j_i}J\eta}{C_i\adj{j_i}J\xi}=\ip{v_i(\eta)}{v_i(\xi)} .
+\]
+Suppose that $v_i(\xi)\to Jc\xi$ for every $\xi$. By continuity of the inner product $(C_i)$ has weak limit $c$, and the
+right side converges to $\ip{c\eta}{c\xi}=\ip{\eta}{\adj{c}c\xi}$, so $(\adj{C_i}C_i)$ has weak limit $\adj{c}c$.
+
+Conversely suppose that $(C_i)$ and $(\adj{C_i}C_i)$ have the weak limits $c$ and $\adj{c}c$. Then
+$\norm{v_i(\xi)}^2\to\ip{\xi}{\adj{c}c\xi}=\norm{c\xi}^2$ and $\ip{Jc\xi}{v_i(\xi)}\to\norm{c\xi}^2$. Therefore
+\[
+ \norm{v_i(\xi)-Jc\xi}^2=\norm{v_i(\xi)}^2-2\RePart\ip{Jc\xi}{v_i(\xi)}+\norm{c\xi}^2\longrightarrow0 .
+\]
+
+Apply this equivalence to $C_i=B_i$, $c=b$ and to $C_i=\adj{B_i}$, $c=\adj{b}$. If $(B_i)$ converges to $b$ in full output, the first
+case gives the weak limits of $B_i$ and $\adj{B_i}B_i$, and the second that of $B_i\adj{B_i}$. If the three weak limits
+hold, then $(\adj{B_i})$ has weak limit $\adj{b}$ by the paragraph on adjoints, and the two cases give the two norm limits in
+full output. The common bound is $\max(M,\norm{b})$ as before.
+
+\paragraph{Arbitrary filters.}
+Nothing above uses that $l$ is nontrivial, and no limit is claimed to be unique. For the trivial filter all limits and all
+eventual statements hold for every $b$, and full output reduces to the existence of a common bound.
