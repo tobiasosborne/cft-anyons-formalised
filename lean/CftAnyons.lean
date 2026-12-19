@@ -52,6 +52,7 @@ import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NetCayley
@@ -60,6 +61,7 @@ import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.ProperArc
+import CftAnyons.Defs.RankBoundedProjection
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.ReturnRegister
 import CftAnyons.Defs.RingHamiltonian
@@ -161,6 +163,7 @@ import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
+import CftAnyons.ForMathlib.ProjectionCoefficients
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.KaplanskyDensity
@@ -241,6 +244,11 @@ import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
 import CftAnyons.Results.Limits.BinomialFilter
+import CftAnyons.Results.Limits.BoundedRankProjections
+import CftAnyons.Results.Limits.BoundedRankProjections.ColumnBound
+import CftAnyons.Results.Limits.BoundedRankProjections.Diffuse
+import CftAnyons.Results.Limits.BoundedRankProjections.FiniteStage
+import CftAnyons.Results.Limits.BoundedRankProjections.WeakLimit
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
