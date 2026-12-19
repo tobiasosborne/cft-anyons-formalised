@@ -288,6 +288,7 @@ import CftAnyons.Results.Limits.HeatFunctions.Cfc
 import CftAnyons.Results.Limits.HeatFunctions.Proj
 import CftAnyons.Results.Limits.HeatFunctions.Strip
 import CftAnyons.Results.Limits.HeatFunctions.Trace
+import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
