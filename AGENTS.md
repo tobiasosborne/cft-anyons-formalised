@@ -91,9 +91,9 @@ that needs a new idea.
 
 - Only minors and nits: the proof is accepted at once. The orchestrator fixes what touches an interface
   or the database. The rest goes to the Lean prover together with the review.
-- A blocker or major: the prover repairs it once. The orchestrator reads the repair against the finding
-  and accepts it without a second review. If the repair fails or needs a statement that the orchestrator
-  will not grant, the module is rejected, and the orchestrator restates, splits or drops it.
+- A blocker: the module is rejected. The orchestrator restates, splits or drops it.
+- A major and no blocker: the prover repairs it once. The orchestrator reads the repair against the finding
+  and accepts it without a second review. If the repair fails, the module is rejected.
 
 **No second review of a reviewed Lamport proof.** If cft-anyons already has a Lamport proof with a
 signed independent review, transcribe it into our notation, set `upstream_review` in the interface to

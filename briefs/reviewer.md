@@ -29,9 +29,9 @@ Verdict: ACCEPT | REVISE | REJECT
 What you re-derived or computed, so that the reader knows what the verdict rests on.
 ```
 
-Only minors and nits: ACCEPT. A blocker or major: REVISE, and say for each one what would repair it. If the
-statement is false or the argument cannot be repaired, say REJECT. There is one review and no second round: the
-orchestrator judges the repair, and Lean checks the argument afterwards. So spend the effort on the statement
+Only minors and nits: ACCEPT. Any blocker: REJECT. A major and no blocker: REVISE, and say for each major what
+would repair it. There is one review and no second round: the orchestrator judges the repair, and Lean checks the
+argument afterwards. So spend the effort on the statement
 and on steps that need an idea, not on steps a Lean prover fills in.
 
 Reply with the verdict and one line per blocker or major.
