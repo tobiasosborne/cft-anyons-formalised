@@ -94,6 +94,7 @@ import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
+import CftAnyons.ForMathlib.EffectCompression
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExpListSum
 import CftAnyons.ForMathlib.ExpNegQuadratic
@@ -121,6 +122,7 @@ import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HarmonicBounds
+import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
@@ -280,3 +282,4 @@ import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Reconstruction.DominationInequality
+import CftAnyons.Results.Reconstruction.DominationTest
