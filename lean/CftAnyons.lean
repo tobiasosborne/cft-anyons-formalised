@@ -236,6 +236,7 @@ import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.StaggeredLowerBound
 import CftAnyons.Results.Limits.StaggeredLowerBound.FirstMoment
 import CftAnyons.Results.Limits.StaggeredLowerBound.MomentBounds
+import CftAnyons.Results.Limits.StripCombinations
 import CftAnyons.Results.Limits.StripCommutators
 import CftAnyons.Results.Limits.StripGeneratorCalculus
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Difference
