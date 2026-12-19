@@ -163,6 +163,8 @@ import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
+import CftAnyons.ForMathlib.KaplanskyDensity
+import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
