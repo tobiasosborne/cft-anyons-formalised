@@ -35,7 +35,8 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 12:35 on 2026-12-19: 118 verified, 4 accepted, 1 draft, 5 open. Verified today, all with Lean by Sol: the seven
+State at 13:10 on 2026-12-19, when the work stopped for the day (Tobias): 119 verified, 3 accepted, 1 draft, 5 open.
+Nothing is running and nothing is unmerged. Verified today, all with Lean by Sol: the seven
 strip modules, which complete E1 (strip-generator-calculus, strip-transfer, strip-limits, strip-words,
 commutator-criterion, strip-commutators, strip-combinations), the filter modules, which complete R18
 (filter-folding, moment-interpolation, binomial-filter, filter-current, odd-moment-locality, filter-zero-order,
@@ -90,11 +91,22 @@ inputs for the strong continuity of the limit unitaries, and `translate` is stat
 `sinc`, new blessed truth `mathlib-dense-of-orthogonal-trivial`. For the Lean of output-from-bands: first prove that
 `energyBand X r` is a star projection for every self-adjoint X and every real r (review-1, nit 1).
 
-Running at 12:35: Muse on the Lean of heat-bands. Then the Lean of heat-trace, which needs heat-bands. Muse stood at
-91% of its week at 12:24, so these two are about the last Lean jobs that fit; the Lean of thermal-escape-test and
-output-from-bands waits for quota. Claude showed 55% and 0.5 points over pace at 12:31, so no Opus job starts until
-the reading is at or under pace again. Then: the review of output-words, the proofs of thermal-probe-criterion
-(needs output-words), thermal-sectors, smeared-probe, smeared-products and growing-gap-swap.
+heat-bands is verified (98550b2, Lean by Muse, 43 minutes, about eight points of the Muse week, the gate at 369
+outputs). That was the last job of the day. Quota at 13:10: Muse 99% of its week (resets in a day and a half), Codex
+99%, Claude 55% and 0.1 points over pace. The Muse limit of one subagent at a time in `AGENTS.md` holds again from
+the next day on.
+
+Where L60 stands, for whoever continues.
+- Verified: extended-trace-norm, trace-in-bases, heat-functions, heat-bands. All thermal definitions are in Lean
+  except `smearedProduct`.
+- Accepted, Lean next, all inputs on main: heat-trace, thermal-escape-test, output-from-bands. Each brief should
+  give the literal statements with the fields `heat`, `limitHeat`, `emb`, `limitEmb`, as the briefs of today did,
+  and pass the review on. For output-from-bands, first prove that `energyBand X r` is a star projection for every
+  self-adjoint X and real r (review-1, nit 1). heat-trace uses `FullOutput` and `exists_extendedTraceNorm_tail_lt`.
+- Draft: output-words (048dceb). It needs its one review, then acceptance.
+- Open, proofs next: thermal-probe-criterion (the main theorem, needs output-words), thermal-sectors, smeared-probe,
+  smeared-products, growing-gap-swap. The advisor has not yet read these five statements for truth; do that before
+  dispatching, as for the others (two of today's interfaces were wrong or loose before their proofs).
 
 Next, in this order. Sol takes the Lean, the proofs and the reviews while Codex is below 95% of its week. Then Opus,
 up to the Claude pace, and Muse. A proof is reviewed once, by a separate agent of any model, without a second
