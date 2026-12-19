@@ -150,6 +150,7 @@ import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.IsometryConjugation
 import CftAnyons.ForMathlib.IteratedDeriv
 import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
@@ -287,6 +288,7 @@ import CftAnyons.Results.Limits.HeatFunctions.Cfc
 import CftAnyons.Results.Limits.HeatFunctions.Proj
 import CftAnyons.Results.Limits.HeatFunctions.Strip
 import CftAnyons.Results.Limits.HeatFunctions.Trace
+import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
