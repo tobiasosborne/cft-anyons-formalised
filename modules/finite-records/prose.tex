@@ -1,0 +1,104 @@
+\paragraph{Registers.}
+Take $l_0=32$ and $C=3$. For $l\ge l_0$ let
+$a_l=l^4$, $b_l=\ee^l$ and $d_l=\lceil\ee^{2l}\rceil$.
+First, $l\le\ee^{l/8}$ for every such $l$. At $l=32$ the terms
+through degree four of the scalar exponential series give
+$\ee^4\ge1+4+8+64/6+256/24>32$. For the induction step,
+$\ee^{(l+1)/8}\ge l(1+1/8)\ge l+1$, using $\ee^{1/8}\ge1+1/8$.
+It follows that $0<a_l\le\ee^{l/2}<b_l$ and
+$\log(b_l/a_l)=l-4\log l\ge l/2$. Also
+$1\le b_l^2\le d_l\le b_l^2+1\le 2b_l^2$.
+
+For each $l\ge32$, apply \mref{spreading-phase.phase} at
+$(a_l,b_l,d_l)$ and choose the energies $\lambda_{l,r}$ and weights
+$w_{l,r}$ it provides. Set
+\[
+ \varphi_l(t)=\sum_{r\in\upto{d_l}}w_{l,r}\ee^{\ii t\lambda_{l,r}}
+ \qquad(l\ge32),
+\]
+and take $\varphi_l(t)=0$ for $l<32$. Taking $n=l\ge1$ and using
+the energy bounds and the nonnegative weights of total mass one,
+\mref{alternating-register.exists_register} gives a register as in
+\dref{return-register} with parameters $(a_l,b_l,\varphi_l)$.
+The dimension bound from that output satisfies
+\[
+ (l+1)d_l^l
+ \le \ee^l(2\ee^{2l})^l
+ \le \ee^{2l^2+2l}
+ \le \ee^{3l^2}.
+\]
+Here $l+1\le\ee^l$ and $2\le\ee$ follow from the first two
+terms of the exponential series, and $2l\le l^2$ for $l\ge32$.
+
+For a real time bound $T$ let $T_+=\max(T,0)$. For $l\ge32$,
+$(b_l-a_l)/d_l\le 1/b_l=\ee^{-l}$. Thus for
+$0<\varepsilon\le\abs{t}\le T$, the first bound of
+\mref{spreading-phase.phase} gives
+\[
+ \abs{\varphi_l(t)}
+ \le T_+\ee^{-l}+\frac{4}{\varepsilon l^5}
+ \le\frac{T_++4/\varepsilon}{l}.
+\]
+For $\abs{t}\le T$, the second bound of the same output gives
+\[
+ \abs{\ImPart\varphi_l(t)}
+ \le T_+\ee^{-l}+\frac{6}{l}
+ \le\frac{T_++6}{l}.
+\]
+Both estimates use $\log(b_l/a_l)\ge l/2$ and $\ee^l\ge l$.
+The modulus estimate uses $t\ne0$ and $l^5\ge l$. The imaginary
+part estimate holds at $t=0$. Given $\delta>0$, thresholds
+$\max(32,\lceil(T_++4/\varepsilon)/\delta\rceil)$ and
+$\max(32,\lceil(T_++6)/\delta\rceil)$, respectively, make these
+bounds at most $\delta$. When $T<\varepsilon$ the first window
+is empty, and when $T<0$ the second window is empty.
+
+\paragraph{Words.}
+Fix any family $\varphi_l$ with the modulus decay in the interface,
+and fix $m\ge1$, $\varepsilon>0$, $T\in\RR$ and $\delta>0$.
+Put
+\[
+ q=\frac{\delta}{6^{m-1}\max(m-1,1)}.
+\]
+If $m=1$, the phase premise of \mref{protected-band.words} is
+vacuous and $m\le l+1$ at every $l$. That output gives zero norm
+difference, so $l_1=0$ suffices. For $m\ge2$ the decay hypothesis
+at tolerance $q>0$ gives an index $k$ so that
+$\abs{\varphi_l(s)}\le q$ for $l\ge k$ and
+$\varepsilon\le\abs{s}\le T$. Take $l_1=\max(k,m-1)$.
+For every register of length $l\ge l_1$ with phase $\varphi_l$,
+and every admissible choice of data and times, apply this bound at
+$s=t_i-t_j$ for each pair of distinct indices. The length condition
+$m\le l+1$ now holds. By \mref{protected-band.words} the norm
+difference is bounded by $6^{m-1}(m-1)q=\delta$.
+This applies to arbitrary register energies and data, including
+$P=0$, $P=\one$ and the zero data space. When $T<\varepsilon$ and
+$m\ge2$ no tuple of times satisfies the gap premise.
+
+\paragraph{Heat.}
+Fix real $C$, positive $\beta,\delta$, and natural numbers $N_l$
+with $\log(N_l)/l^4\to0$. Let $C_+=\max(C,0)$ and choose $k$ so
+that $\abs{\log(N_l)/l^4}\le\beta/4$ whenever $l\ge k$. Take
+\[
+ l_1=\max\bigl(1,k,\lceil4C_+/\beta\rceil,
+                      \lceil2/(\beta\delta)\rceil\bigr).
+\]
+Fix $l\ge l_1$ and any register with lower energy $l^4$ and
+dimension at most $\ee^{Cl^2}$, and data of dimension $N_l$ with
+$P,D$ as in \dref{protected-band-hamiltonian}. At $\beta$ the
+real part of the complementary trace is at most
+$N_l\ee^{Cl^2}\ee^{-\beta l^4}$ by \mref{protected-band.band}.
+If $N_l=0$ this upper bound is zero. Otherwise the choice of $k$
+gives $\log(N_l)\le\beta l^4/4$, so
+$N_l\le\ee^{\beta l^4/4}$. Since $l\ge1$ and $l\ge4C_+/\beta$,
+we have $C\le C_+\le\beta l/4\le\beta l^2/4$ and hence
+$Cl^2\le\beta l^4/4$. This also covers $C\le0$, for which
+$Cl^2\le0$. Combining these estimates bounds the trace by
+$\ee^{-\beta l^4/2}$. The scalar inequality $\ee^x\ge1+x$ at
+$x=\beta l^4/2>0$ gives
+\[
+ \ee^{-\beta l^4/2}\le\frac{2}{\beta l^4}
+ \le\frac{2}{\beta l}\le\delta.
+\]
+Thus the threshold depends only on $C,\beta,\delta$ and the data
+dimension sequence through its stated convergence.
