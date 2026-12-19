@@ -23,6 +23,7 @@ import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
+import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FilteredDensity
 import CftAnyons.Defs.FilteredMode
@@ -86,14 +87,15 @@ import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.CommutatorCriterion
-import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
+import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
+import CftAnyons.ForMathlib.EffectCompression
 import CftAnyons.ForMathlib.EuclideanCoordinates
 import CftAnyons.ForMathlib.ExpListSum
 import CftAnyons.ForMathlib.ExpNegQuadratic
@@ -106,7 +108,9 @@ import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FactorialDecay
 import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinSquareSum
+import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
+import CftAnyons.ForMathlib.FiniteOperatorAlgebra
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
@@ -119,6 +123,7 @@ import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HarmonicBounds
+import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
@@ -139,7 +144,9 @@ import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
+import CftAnyons.ForMathlib.OperatorAmplification
 import CftAnyons.ForMathlib.OperatorExponential
+import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.PermInversions
@@ -277,5 +284,7 @@ import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
+import CftAnyons.Results.Reconstruction.DominationInequality
+import CftAnyons.Results.Reconstruction.DominationTest
 import CftAnyons.Results.Reconstruction.OverlapContinuity
 import CftAnyons.Results.Reconstruction.OverlapContinuity.Finite
