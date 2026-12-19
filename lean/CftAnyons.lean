@@ -276,6 +276,7 @@ import CftAnyons.Results.Limits.TraceInBases.Basic
 import CftAnyons.Results.Limits.TraceInBases.Trace
 import CftAnyons.Results.Limits.FilterZeroOrder
 import CftAnyons.Results.Limits.FiniteRecords
+import CftAnyons.Results.Limits.HeatFunctions.Proj
 import CftAnyons.Results.Limits.HeatFunctions.Trace
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
