@@ -36,7 +36,7 @@ into its worktree to skip the first build.
 ## Queue
 
 State at 08:30 on 2026-12-19: 94 verified, 5 accepted, 25 open. Since the morning the seven strip definitions of E1
-and the seven filter definitions are in Lean, and ten modules are verified: strip-generator-calculus, filter-folding,
+and the seven filter definitions are in Lean, and nine modules are verified: strip-generator-calculus, filter-folding,
 gevrey-profiles, gevrey-cutoff, moment-interpolation, binomial-filter, filter-current, odd-moment-locality and
 filter-zero-order, all with Lean by Sol. An independent review of the strip definitions is in
 `audits/2026-12-19-strip-definitions.md`. An output may now be stated in a part of its module's file (83bd0c4).
