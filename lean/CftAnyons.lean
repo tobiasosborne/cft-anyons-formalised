@@ -105,6 +105,7 @@ import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FactorialDecay
 import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinSquareSum
+import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FiniteOperatorAlgebra
 import CftAnyons.ForMathlib.FinrankSpan
