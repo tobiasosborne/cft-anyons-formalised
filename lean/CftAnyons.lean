@@ -268,6 +268,8 @@ import CftAnyons.Results.Limits.ExtendedTraceNorm
 import CftAnyons.Results.Limits.ExtendedTraceNorm.Basic
 import CftAnyons.Results.Limits.ExtendedTraceNorm.FiniteDim
 import CftAnyons.Results.Limits.ExtendedTraceNorm.Svd
+import CftAnyons.Results.Limits.TraceInBases
+import CftAnyons.Results.Limits.TraceInBases.Basic
 import CftAnyons.Results.Limits.FilterZeroOrder
 import CftAnyons.Results.Limits.FiniteRecords
 import CftAnyons.Results.Limits.LiftForms
