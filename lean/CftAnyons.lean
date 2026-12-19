@@ -143,6 +143,7 @@ import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
+import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -230,6 +231,8 @@ import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.StripGeneratorCalculus
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Difference
 import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
+import CftAnyons.Results.Limits.StripLimits
+import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
