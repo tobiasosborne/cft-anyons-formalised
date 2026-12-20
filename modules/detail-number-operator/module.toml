@@ -3,7 +3,7 @@ title = "A number operator with bounded multiplicities: its gap and its heat tra
 kind = "proposition"
 strand = "reconstruction"
 status = "accepted"
-accepted_sha256 = "b10c3159967c6945ca1b1488da30bca6e8268deb071cbbc535ef7ac24f34bf79"
+accepted_sha256 = "abc356097c9a246bec309021ecfe5bdaf7b7a1c8167bcc54502ff44f46472d31"
 rows = ["PR95"]
 source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
 source_commit = "3f1acb2"
@@ -15,7 +15,8 @@ notes = '''The detail of PR95 §1: a finite space F_n with a nonnegative integer
 `gap` shows that such an operator satisfies what refinement-gap assumes of N: N ≥ 0, and ⟨y, Ny⟩ ≥ ‖y‖² on the complement of the zero vector. The source uses this as "every remaining level pays γn or more".
 `heat` is the last factor of step ⟨1⟩3: Tr e^{-τN} = Σ_l dim ker(N − l) e^{-τl} ≤ Σ_{l ≤ M} (M choose l) C^l e^{-τl} = (1 + C e^{-τ})^M with M = ⌈An⌉. It holds for every real τ.
 In `heat` the multiplicity bound is asked for every l ≥ 0. At l = 0 it says dim ker N ≤ 1, which is the source's one zero vector. For l > M the binomial coefficient is 0, so l is not an eigenvalue.
-"Nonnegative integer number operator" is: N self-adjoint and every eigenvalue a natural number.'''
+"Nonnegative integer number operator" is: N self-adjoint and every eigenvalue a natural number.
+After Lean (advisor, 2026-12-20): the hypothesis C ≥ 0 of `heat` was not used and is dropped; the binomial theorem needs no sign.'''
 
 [[input]]
 kind = "definition"
@@ -42,6 +43,6 @@ lean = "CftAnyons.number_operator_gap"
 
 [[output]]
 name = "heat"
-type = '''[FiniteDimensional ℂ F] (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (hspec : ∀ μ : ℂ, Module.End.HasEigenvalue (N : F →ₗ[ℂ] F) μ → ∃ l : ℕ, μ = l) (M : ℕ) (C : ℝ) (hC : 0 ≤ C) (hmult : ∀ l : ℕ, (Module.finrank ℂ (Module.End.eigenspace (N : F →ₗ[ℂ] F) (l : ℂ)) : ℝ) ≤ M.choose l * C ^ l) (τ : ℝ) : (LinearMap.trace ℂ F (NormedSpace.exp (-τ • N) : F →L[ℂ] F)).re ≤ (1 + C * Real.exp (-τ)) ^ M'''
-statement = '''Let $N$ be a self-adjoint operator on a finite-dimensional complex inner product space $F$ whose eigenvalues are natural numbers. Let $M\in\NN$ and $C\ge0$ with $\dimn{\ker(N-l\one)}\le\binom{M}{l}C^l$ for every $l\in\NN$. Then $\Tr\ee^{-\tau N}\le\big(1+C\ee^{-\tau}\big)^M$ for every $\tau\in\RR$ (\dref{operator-exponential}).'''
+type = '''[FiniteDimensional ℂ F] (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (hspec : ∀ μ : ℂ, Module.End.HasEigenvalue (N : F →ₗ[ℂ] F) μ → ∃ l : ℕ, μ = l) (M : ℕ) (C : ℝ) (hmult : ∀ l : ℕ, (Module.finrank ℂ (Module.End.eigenspace (N : F →ₗ[ℂ] F) (l : ℂ)) : ℝ) ≤ M.choose l * C ^ l) (τ : ℝ) : (LinearMap.trace ℂ F (NormedSpace.exp (-τ • N) : F →L[ℂ] F)).re ≤ (1 + C * Real.exp (-τ)) ^ M'''
+statement = '''Let $N$ be a self-adjoint operator on a finite-dimensional complex inner product space $F$ whose eigenvalues are natural numbers. Let $M\in\NN$ and $C\in\RR$ with $\dimn{\ker(N-l\one)}\le\binom{M}{l}C^l$ for every $l\in\NN$. Then $\Tr\ee^{-\tau N}\le\big(1+C\ee^{-\tau}\big)^M$ for every $\tau\in\RR$ (\dref{operator-exponential}).'''
 lean = "CftAnyons.number_operator_heat_trace_le"
