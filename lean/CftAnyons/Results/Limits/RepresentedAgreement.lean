@@ -67,4 +67,31 @@ theorem HeatLimit.tendsto_represented_stripUnitary (P : HeatLimit l K G 𝓗)
   exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans_lt
     ((add_lt_add (h₁ t) (h₂ t ht)).trans_eq (add_halves ε))
 
+/-- If the families `B θ` converge in full output to `b θ`, and uniformly bounded operators
+`A θ i` on the comparison space and their adjoints restrict to `B θ i` and its adjoint, then
+`A θ i` and its adjoint converge on the embedded limit space to `b θ` and its adjoint, uniformly
+in `θ`. `module: represented-agreement.full_output` -/
+theorem HeatLimit.FullOutput.represented (P : HeatLimit l K G 𝓗) {Θ : Type*}
+    (A : Θ → ι → G →L[ℂ] G) (B : Θ → ∀ i, K i →L[ℂ] K i) (b : Θ → 𝓗 →L[ℂ] 𝓗) (M : ℝ)
+    (hM : ∀ θ i, ‖A θ i‖ ≤ M)
+    (hAB : ∀ θ i (ψ : K i), A θ i (P.emb i ψ) = P.emb i (B θ i ψ))
+    (hAB' : ∀ θ i (ψ : K i), ((A θ i)†) (P.emb i ψ) = P.emb i (((B θ i)†) ψ))
+    (hB : P.FullOutput B b) :
+    (∀ ξ : 𝓗, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ,
+        ‖A θ i (P.limitEmb ξ) - P.limitEmb (b θ ξ)‖ < ε) ∧
+      ∀ ξ : 𝓗, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ,
+        ‖((A θ i)†) (P.limitEmb ξ) - P.limitEmb (((b θ)†) ξ)‖ < ε := by
+  refine ⟨fun ξ ε hε ↦ ?_, fun ξ ε hε ↦ ?_⟩
+  · filter_upwards [P.eventually_norm_represented_sub_lt A B M hM hAB ξ (ε / 2) (half_pos hε),
+      hB.tendsto ξ (ε / 2) (half_pos hε)] with i h₁ h₂ θ
+    exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans_lt
+      ((add_lt_add (h₁ θ) (h₂ θ)).trans_eq (add_halves ε))
+  · filter_upwards [P.eventually_norm_represented_sub_lt (fun θ i ↦ (A θ i)†)
+        (fun θ i ↦ (B θ i)†) M
+        (fun θ i ↦ (ContinuousLinearMap.adjoint.norm_map _).trans_le (hM θ i))
+        hAB' ξ (ε / 2) (half_pos hε),
+      hB.tendsto_adjoint ξ (ε / 2) (half_pos hε)] with i h₁ h₂ θ
+    exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans_lt
+      ((add_lt_add (h₁ θ) (h₂ θ)).trans_eq (add_halves ε))
+
 end CftAnyons
