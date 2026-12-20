@@ -283,3 +283,9 @@ exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), 
 ## span_fourier_closure_eq_top
 @span_fourier_closure_eq_top : ∀ {T : ℝ} [hT : Fact (0 < T)],
   (Submodule.span ℂ (Set.range fourier)).topologicalClosure = ⊤
+## tendsto_integral_exp_smul_cocompact
+@tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] (f : V → E) [inst_2 : AddCommGroup V] [inst_3 : TopologicalSpace V]
+  [IsTopologicalAddGroup V] [T2Space V] [inst_6 : MeasurableSpace V] [BorelSpace V] [inst_8 : Module ℝ V]
+  [ContinuousSMul ℝ V] [FiniteDimensional ℝ V] (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure],
+  Filter.Tendsto (fun w => ∫ (v : V), Real.fourierChar (-w v) • f v ∂μ) (Filter.cocompact (StrongDual ℝ V)) (nhds 0)
