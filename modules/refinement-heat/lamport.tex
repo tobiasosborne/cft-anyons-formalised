@@ -1,0 +1,210 @@
+\modulehead{refinement-heat}{The heat trace along a refinement chain: a bound uniform in the depth}
+\begin{statement}
+All spaces are finite-dimensional complex inner product spaces and may be $0$. The exponential of an operator is
+that of \dref{operator-exponential}, tensor products carry the inner product of \dref{tensor-product-space}, and
+$\le$ between operators is \dref{loewner-order}.
+
+\textbf{chain.} Let $L\ge0$. For $0\le k\le L$ let $D_k$ be a self-adjoint operator (\dref{self-adjoint}) on $K_k$,
+with $D_0\ge0$. For $0\le k<L$ let $N_k\ge0$ on $F_k$, $U_k\colon K_{k+1}\to K_k\otimes F_k$ an isometry
+(\dref{isometry}), $c_k\ge0$ and $\varepsilon_k\ge0$ with
+$\adj{U_k}\big(\one+D_k\otimes\one+c_k\,\one\otimes N_k\big)U_k\le(1+\varepsilon_k)(\one+D_{k+1})$.
+Let $r>0$ with $r\prod_{k<L}(1+\varepsilon_k)\le1$. Then for every $s\ge0$ and every $0\le k\le L$,
+\[
+ \Tr\ee^{-sD_k}\le\ee^{s}\,\dimn{K_0}\,\prod_{j<k}\Tr\ee^{-rsc_jN_j}.
+\]
+
+\textbf{schedule.} Let $0<\beta<1$, $x>0$ and $m\ge0$, and let $n_0,n_1,\dots$ be real with $n_0\ge0$ and
+$n_k\le\beta n_{k+1}$ whenever $k+1<m$. Then $\sum_{k<m}n_k\,\ee^{-xn_k}\le\dfrac{1}{(1-\beta)x}$.
+
+\textbf{bound.} In the setting of chain, without the hypothesis on the signs of the $c_k$, let $A,C\ge0$,
+$\gamma>0$ and $0<\beta<1$. Let $n_0,n_1,\dots$ be real with $n_0\ge1$ and $n_k\le\beta n_{k+1}$ whenever
+$k+1<L$, and let $M_k\in\NN$. For every $k<L$ suppose $c_k=\gamma n_k$, $M_k\le An_k+1$ and
+$\Tr\ee^{-\tau N_k}\le\big(1+C\ee^{-\tau}\big)^{M_k}$ for all $\tau\ge0$. Then for every $0\le k\le L$ and every
+$s>0$,
+\[
+ \Tr\ee^{-sD_k}\le\ee^{s}\,\dimn{K_0}\,\exp\!\Big(\frac{C(A+1)}{(1-\beta)r\gamma s}\Big).
+\]
+If moreover $s\le1$, then $\Tr\ee^{-sD_k}\le\exp(C'/s)$ with
+$C'=1+\log\dimn{K_0}+\dfrac{C(A+1)}{(1-\beta)r\gamma}$, where $\log\dimn{K_0}$ is read as $0$ if $K_0=0$. The
+constant $C'$ does not depend on $L$.
+\end{statement}
+
+\begin{proof}
+In $\langle1\rangle1$ to $\langle1\rangle4$ let the data be as in chain. Let $d=\dimn{K_0}$. For $k\le L$ and
+$t\in\RR$ let $Z_k(t)=\Tr\ee^{-tD_k}$. For $j<L$ and $\tau\in\RR$ let $\zeta_j(\tau)=\Tr\ee^{-\tau N_j}$. These
+traces are real by $\langle1\rangle1$. For $i<L$ let $a_i=(1+\varepsilon_i)^{-1}$, and for $k\le L$ let
+$\rho_k=\prod_{i<k}a_i$. An empty product is $1$ and an empty sum is $0$.
+
+\step{1}{1} For $k\le L$ and $t\in\RR$, $Z_k(t)$ is real and $\ge0$. For $j<L$ and $\tau\in\RR$, $\zeta_j(\tau)$ is
+real and $\ge0$, and $\zeta_j(\tau')\le\zeta_j(\tau)$ for all real $\tau\le\tau'$. For $t\ge0$, $Z_0(t)\le d$.
+\pf $D_k$ is self-adjoint by hypothesis, and $N_j\ge0$ is self-adjoint by \dref{loewner-order}. So
+\mref{refinement-heat-step.trace_sum} gives the reality and the sign. \mref{refinement-heat-step.monotone} with
+$T=N_j$ gives the monotonicity, and with $T=D_0\ge0$ the bound $Z_0(t)\le d$.
+
+\step{1}{2} $\rho_0=1$. For $k<L$, $\rho_{k+1}=a_k\rho_k$, $0<a_k\le1$ and $\rho_{k+1}\le a_k$. For $k\le L$,
+$0<\rho_k\le1$ and $r\le\rho_k$.
+
+\step{2}{1} $\rho_0=1$, and for $k<L$, $\rho_{k+1}=a_k\rho_k$ and $0<a_k\le1$.
+\pf The first two are the definition of $\rho$. As $\varepsilon_k\ge0$, $1+\varepsilon_k\ge1>0$.
+
+\step{2}{2} For $k\le L$, $0<\rho_k\le1$.
+\pf $\rho_k$ is a product of numbers in $(0,1]$ by $\langle2\rangle1$.
+
+\step{2}{3} For $k<L$, $\rho_{k+1}\le a_k$.
+\pf $\rho_{k+1}=a_k\rho_k\le a_k$, by $\langle2\rangle1$, $\langle2\rangle2$ and $a_k>0$.
+
+\step{2}{4} For $k\le L$, $\prod_{i<k}(1+\varepsilon_i)\le\prod_{i<L}(1+\varepsilon_i)$.
+\pf The additional factors, those with $k\le i<L$, are $\ge1$, and all factors are positive. Mathlib:
+\texttt{Finset.\allowbreak prod\_le\_prod\_\allowbreak of\_subset\_\allowbreak of\_one\_le$_0$}, line 128 of
+\texttt{Algebra/\allowbreak Order/\allowbreak BigOperators/\allowbreak GroupWithZero/\allowbreak Finset.lean}.
+
+\qedstep{2}
+\pf It remains to show $r\le\rho_k$ for $k\le L$. Let $P=\prod_{i<k}(1+\varepsilon_i)>0$, so $\rho_k=P^{-1}$. By
+$\langle2\rangle4$, $r>0$ and the hypothesis on $r$, $rP\le r\prod_{i<L}(1+\varepsilon_i)\le1$. Divide by $P$.
+
+\step{1}{3} For every $k\le L$: for all $t\ge0$,
+$Z_k(t)\le\ee^{t(1-\rho_k)}\,d\,\prod_{j<k}\zeta_j(\rho_ktc_j)$.
+\pf Induction on $k$. The claim at $k$ is the statement for all $t\ge0$ at once.
+
+\step{2}{1} The claim holds for $k=0$.
+\pf $\rho_0=1$ by $\langle1\rangle2$, so the right side is $\ee^0\cdot d\cdot1=d$. Use $\langle1\rangle1$.
+
+\step{2}{2} Let $k<L$ and suppose the claim at $k$. Let $t\ge0$. Then
+$Z_{k+1}(t)\le\ee^{t(1-a_k)}\,Z_k(a_kt)\,\zeta_k(a_ktc_k)$.
+\pf \mref{refinement-heat-step.refinement} with $E=K_k$, $F=F_k$, $K=K_{k+1}$, $D'=D_k$, $N=N_k$, $c=c_k$,
+$D=D_{k+1}$, $U=U_k$, $\varepsilon=\varepsilon_k$, $s=t$. $D_k$ and $D_{k+1}$ are self-adjoint as $k+1\le L$, and
+$N_k$ is self-adjoint by \dref{loewner-order}. The operator inequality is the hypothesis at $k$.
+
+\step{2}{3} In the situation of $\langle2\rangle2$,
+$Z_k(a_kt)\le\ee^{a_kt(1-\rho_k)}\,d\,\prod_{j<k}\zeta_j(\rho_{k+1}tc_j)$.
+\pf $a_kt\ge0$ by $\langle1\rangle2$. Use the claim at $k$ for the time $a_kt$, and
+$\rho_ka_kt=\rho_{k+1}t$ by $\langle1\rangle2$.
+
+\step{2}{4} In the situation of $\langle2\rangle2$, $\zeta_k(a_ktc_k)\le\zeta_k(\rho_{k+1}tc_k)$.
+\pf $tc_k\ge0$ and $\rho_{k+1}\le a_k$ by $\langle1\rangle2$, so $\rho_{k+1}tc_k\le a_ktc_k$. Now
+$\langle1\rangle1$.
+
+\step{2}{5} In the situation of $\langle2\rangle2$, the claim holds at $k+1$ and $t$.
+\pf The factors $\ee^{t(1-a_k)}$, $Z_k(a_kt)$, $\zeta_k(a_ktc_k)$ and both right sides in $\langle2\rangle3$ and
+$\langle2\rangle4$ are $\ge0$ by $\langle1\rangle1$ and $d\ge0$. So $\langle2\rangle3$ and $\langle2\rangle4$ may be
+multiplied, and with $\langle2\rangle2$
+\[
+ Z_{k+1}(t)\le\ee^{t(1-a_k)+a_kt(1-\rho_k)}\,d\,
+ \Big(\prod_{j<k}\zeta_j(\rho_{k+1}tc_j)\Big)\zeta_k(\rho_{k+1}tc_k).
+\]
+The exponent is $t-a_k\rho_kt=t(1-\rho_{k+1})$ by $\langle1\rangle2$, and the last two factors make up
+$\prod_{j<k+1}\zeta_j(\rho_{k+1}tc_j)$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ is the base. $\langle2\rangle5$, for all $t\ge0$, is the induction step from $k$ to
+$k+1\le L$.
+
+\step{1}{4} (chain.) For every $s\ge0$ and $k\le L$, $Z_k(s)\le\ee^s\,d\,\prod_{j<k}\zeta_j(rsc_j)$.
+\pf Use $\langle1\rangle3$ with $t=s$. As $\rho_k>0$ and $s\ge0$, $s(1-\rho_k)\le s$ and
+$\ee^{s(1-\rho_k)}\le\ee^s$. For $j<k$, $sc_j\ge0$ and $r\le\rho_k$ by $\langle1\rangle2$, so
+$rsc_j\le\rho_ksc_j$ and $0\le\zeta_j(\rho_ksc_j)\le\zeta_j(rsc_j)$ by $\langle1\rangle1$. Multiply these
+inequalities between nonnegative numbers (Mathlib: \texttt{Finset.\allowbreak prod\_le\_prod$_0$}, same file as in
+$\langle1\rangle2\langle2\rangle4$, line 41), and multiply by $d\ge0$. For $k=0$, in particular for $L=0$, the
+claim is $Z_0(s)\le\ee^s\,d$. For $s=0$ it is $\dimn{K_k}\le d\prod_{j<k}\dimn{F_j}$.
+
+\step{1}{5} Let $\beta,x,y\in\RR$. Then
+$(1-\beta)x\cdot y\,\ee^{-xy}\le\ee^{-x\beta y}-\ee^{-xy}$.
+\pf One has $w\le\ee^w-1$ for every real number $w$ (in Mathlib this is \texttt{Real.\allowbreak add\_one\_\allowbreak le\_exp},
+\texttt{Analysis/\allowbreak Complex/\allowbreak Exponential.lean}, line 628). Put $w=x(1-\beta)y$ and multiply by
+$\ee^{-xy}>0$. The right side becomes $\ee^{x(1-\beta)y-xy}-\ee^{-xy}=\ee^{-x\beta y}-\ee^{-xy}$. No sign is used.
+
+\step{1}{6} Let $\beta,x,m$ and $n_0,n_1,\dots$ be as in schedule. Then for every $p\ge0$ with $p<m$,
+$(1-\beta)x\sum_{k<p+1}n_k\,\ee^{-xn_k}\le1-\ee^{-xn_p}$.
+\pf Induction on $p$.
+
+\step{2}{1} The claim holds for $p=0$ if $0<m$.
+\pf By $\langle1\rangle5$ with $y=n_0$ the left side is at most $\ee^{-x\beta n_0}-\ee^{-xn_0}$. As
+$x\beta n_0\ge0$, $\ee^{-x\beta n_0}\le1$.
+
+\step{2}{2} Let $p+1<m$ and suppose the claim at $p$. Then it holds at $p+1$.
+\pf By the claim at $p$, and $\langle1\rangle5$ with $y=n_{p+1}$ for the new term $k=p+1$, the left side at $p+1$
+is at most
+\[
+ 1-\ee^{-xn_p}+\ee^{-x\beta n_{p+1}}-\ee^{-xn_{p+1}}.
+\]
+Since $p+1<m$, $n_p\le\beta n_{p+1}$. With $x>0$, $-x\beta n_{p+1}\le-xn_p$ and
+$\ee^{-x\beta n_{p+1}}\le\ee^{-xn_p}$. So the sum of the two middle terms is $\le0$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$. In $\langle2\rangle2$ the claim at $p$ is available, because
+$p+1<m$ gives $p<m$.
+
+\step{1}{7} (schedule.) Let $\beta,x,m$ and $n_0,n_1,\dots$ be as in schedule. Then
+$\sum_{k<m}n_k\,\ee^{-xn_k}\le\dfrac1{(1-\beta)x}$.
+\pf $(1-\beta)x>0$. If $m=0$ the sum is $0$ and the right side is positive. If $m\ge1$, $\langle1\rangle6$ with
+$p=m-1$ gives $(1-\beta)x\sum_{k<m}n_k\,\ee^{-xn_k}\le1-\ee^{-xn_{m-1}}\le1$. Divide by $(1-\beta)x$.
+
+\medskip\noindent
+In $\langle1\rangle8$ to $\langle1\rangle12$ let the data be as in bound, with $d$, $Z_k$, $\zeta_j$ as before. Let
+$Q=\dfrac{C(A+1)}{(1-\beta)r\gamma}$, so $Q\ge0$.
+
+\step{1}{8} For every $k<L$, $n_k\ge1$ and $c_k>0$. In particular the hypotheses of chain hold.
+\pf Induction on $k$ for $n_k\ge1$. For $k=0$ this is the hypothesis $n_0\ge1$. Let $k+1<L$ and $n_k\ge1$. Then
+$\beta n_{k+1}\ge n_k\ge1$ and $\beta>0$, so $n_{k+1}>0$, and $\beta<1$ gives $n_{k+1}\ge\beta n_{k+1}\ge1$. Then
+$c_k=\gamma n_k>0$ as $\gamma>0$. The other hypotheses of chain are assumed in bound.
+
+\step{1}{9} Let $j<L$ and $\tau\ge0$. Then $\zeta_j(\tau)\le\exp\big(C(A+1)\,n_j\,\ee^{-\tau}\big)$.
+
+\step{2}{1} $\zeta_j(\tau)\le\exp(M_jC\ee^{-\tau})$.
+\pf Let $u=C\ee^{-\tau}\ge0$. The hypothesis of bound is $\zeta_j(\tau)\le(1+u)^{M_j}$. As $0\le1+u\le\ee^u$,
+$(1+u)^{M_j}\le(\ee^u)^{M_j}=\ee^{M_ju}$. For $M_j=0$ all three are $1$.
+
+\step{2}{2} $M_j\le(A+1)n_j$.
+\pf $M_j\le An_j+1\le An_j+n_j$, by hypothesis and $\langle1\rangle8$.
+
+\qedstep{2}
+\pf Multiply $\langle2\rangle2$ by $C\ee^{-\tau}\ge0$. The exponential is increasing. For $C=0$ the bound is $1$.
+
+\step{1}{10} Let $k\le L$ and $s>0$. Then $\prod_{j<k}\zeta_j(rsc_j)\le\ee^{Q/s}$.
+
+\step{2}{1} $\prod_{j<k}\zeta_j(rsc_j)\le\exp\Big(C(A+1)\sum_{j<k}n_j\,\ee^{-rs\gamma n_j}\Big)$.
+\pf Let $j<k$, so $j<L$. By $\langle1\rangle8$, $rsc_j=rs\gamma n_j\ge0$. So $\langle1\rangle9$ with
+$\tau=rs\gamma n_j$ bounds $\zeta_j(rsc_j)$ by $\exp\big(C(A+1)n_j\ee^{-rs\gamma n_j}\big)$. The factors
+$\zeta_j(rsc_j)$ are $\ge0$ by $\langle1\rangle1$, which uses only $N_j\ge0$. Multiply over $j<k$ as in
+$\langle1\rangle4$. A product of exponentials is the exponential of the sum.
+
+\step{2}{2} $\sum_{j<k}n_j\,\ee^{-rs\gamma n_j}\le\dfrac1{(1-\beta)rs\gamma}$.
+\pf $\langle1\rangle7$ with $x=rs\gamma>0$ and $m=k$. Its hypotheses hold: $n_0\ge1\ge0$, and $j+1<k$ implies
+$j+1<L$, hence $n_j\le\beta n_{j+1}$.
+
+\qedstep{2}
+\pf Multiply $\langle2\rangle2$ by $C(A+1)\ge0$. The right side is $Q/s$. Insert this in $\langle2\rangle1$. For
+$k=0$ the product is $1\le\ee^{Q/s}$.
+
+\step{1}{11} (bound, first part.) For $k\le L$ and $s>0$,
+$Z_k(s)\le\ee^s\,d\,\exp\Big(\dfrac{C(A+1)}{(1-\beta)r\gamma s}\Big)$.
+\pf By $\langle1\rangle8$, $\langle1\rangle4$ applies and gives $Z_k(s)\le\ee^s\,d\prod_{j<k}\zeta_j(rsc_j)$. Use
+$\langle1\rangle10$ and $\ee^s\,d\ge0$. The last exponent is $Q/s$.
+
+\step{1}{12} (bound, second part.) For $k\le L$ and $0<s\le1$, $Z_k(s)\le\exp(C'/s)$ with $C'=1+\log d+Q$, where
+$\log d$ is read as $0$ if $d=0$.
+
+\step{2}{1} $\ee^s\le\ee^{1/s}$.
+\pf $0<s\le1$ gives $s\le1\le1/s$.
+
+\step{2}{2} $d\le\exp\big((\log d)/s\big)$.
+\pf If $d=0$, the right side is positive. If $d\ge1$, then $\log d\ge0$ and $1/s\ge1$, so $\log d\le(\log d)/s$ and
+$d=\ee^{\log d}\le\exp\big((\log d)/s\big)$.
+
+\qedstep{2}
+\pf All factors are $\ge0$. So $\langle1\rangle11$, $\langle2\rangle1$ and $\langle2\rangle2$ give
+$Z_k(s)\le\ee^{1/s}\,\ee^{(\log d)/s}\,\ee^{Q/s}=\exp(C'/s)$. For $d=0$, $\langle1\rangle11$ reads $Z_k(s)\le0$, which
+is stronger.
+
+\qedstep{1}
+\pf chain is $\langle1\rangle4$, schedule is $\langle1\rangle7$, and bound is $\langle1\rangle11$ and
+$\langle1\rangle12$. The formula for $C'$ contains $\dimn{K_0}$, $A$, $C$, $\gamma$, $\beta$ and $r$, and neither
+$L$ nor $k$.
+\end{proof}
+
+\begin{remark}
+No gap, no zero vector and no positivity of $D_k$ for $k\ge1$ is assumed. The number $r$ may depend on the chain,
+since $r\prod_{k<L}(1+\varepsilon_k)\le1$. A bound uniform over a family of chains needs a common $r>0$ and a common
+bound on $\dimn{K_0}$. Not proved here: that the lattice data of the source satisfy the hypotheses, the powers
+$p>1$, and the rank assertion (4) of the source.
+\end{remark}
