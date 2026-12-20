@@ -22,6 +22,7 @@ both sizes; 2 ≤ n/m is the schedule. Neither b′_s being an eigenvalue nor ei
 9/10 + (1/2)(19/10)³ = 4.3295 < 28/5 and 4 (19/10)³ = 27.436 ≤ 28. `arithmetic` needs no sign of m, n or μ: for n ≤ 0 the claim is trivial since κ ≥ 0, and for n > 0, n − m ≥ n/2 > 0.
 `near` is the "spectral theorem there" of ⟨1⟩1: restrict D′ to S, expand ζ in an orthonormal eigenbasis of the restriction (truth mathlib-selfadjoint-eigenbasis applied to S), and use
 ‖(D′ − e)ζ‖² = Σ |e_i − e|² |c_i|² ≥ min_i |e_i − e|² ‖ζ‖². `weighted` uses that a function of D acts on an eigenvector by the value of the function.
+`difference` is the estimate before the splittings are substituted: the difference of the two bottoms changes by at most the sum of the two comparison errors, with a threshold G_s for each sign. Upstream asked for it on 2026-12-20, for splittings with a finite-size remainder.
 Not here: PR108.1 and PR108.2 (the band structure, the bottoms and (5)), steps ⟨1⟩2–⟨1⟩4 (the scaled mass is small), the choice of n₀ and δ₀, PR108.4–9.
 Checked by the advisor before the proof: `weighted` and `step` on 4000 random Hermitian pairs with a random isometry and p from 0 to 4, `arithmetic` on 200000 random inputs, no violation; the rest by hand,
 including δ < 0 (impossible, the norm is nonnegative), S = 0 (vacuous), p = 0 and n ≤ 0.'''
@@ -67,6 +68,12 @@ name = "bottom"
 type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (p : ℕ) (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ δ) (S : Submodule ℂ K') (hS : ∀ ζ ∈ S, D' ζ ∈ S) (e : ℝ) (ξ : K) (hξ : ξ ≠ 0) (he : D ξ = (e : ℂ) • ξ) (hV : V ξ ∈ S) (b' G : ℝ) (hsep : ∀ e' : ℝ, ∀ ζ ∈ S, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = b' ∨ G ≤ e') (hG : e + δ * (1 + |e|) ^ p < G) : |b' - e| ≤ δ * (1 + |e|) ^ p'''
 statement = '''Let the data of `step` be given, and $b',G\in\RR$ such that every $e'\in\RR$ with $D'\zeta=e'\zeta$ for some $\zeta\in S$, $\zeta\ne0$, satisfies $e'=b'$ or $e'\ge G$. If $e+\delta(1+\abs{e})^p<G$, then $\abs{b'-e}\le\delta(1+\abs{e})^p$.'''
 lean = "CftAnyons.abs_bottom_sub_le_of_defect"
+
+[[output]]
+name = "difference"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (p : ℕ) (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ δ) (Sp Sm : Submodule ℂ K') (hSp : ∀ ζ ∈ Sp, D' ζ ∈ Sp) (hSm : ∀ ζ ∈ Sm, D' ζ ∈ Sm) (bp bm bp' bm' : ℝ) (ξp ξm : K) (hξp : ξp ≠ 0) (hξm : ξm ≠ 0) (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hVp : V ξp ∈ Sp) (hVm : V ξm ∈ Sm) (Gp Gm : ℝ) (hsepp : ∀ e' : ℝ, ∀ ζ ∈ Sp, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bp' ∨ Gp ≤ e') (hsepm : ∀ e' : ℝ, ∀ ζ ∈ Sm, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bm' ∨ Gm ≤ e') (hGp : bp + δ * (1 + |bp|) ^ p < Gp) (hGm : bm + δ * (1 + |bm|) ^ p < Gm) : |(bm' - bp') - (bm - bp)| ≤ δ * (1 + |bp|) ^ p + δ * (1 + |bm|) ^ p'''
+statement = '''Let $K$, $K'$, $D$, $D'$, $V$, $p$, $W_p$ and $\delta$ be as in `step`. For each sign $s=\pm$ let $S_s\subseteq K'$ be a linear subspace with $D'S_s\subseteq S_s$, let $b_s\in\RR$ and $\xi_s\in K$, $\xi_s\ne0$, with $D\xi_s=b_s\xi_s$ and $V\xi_s\in S_s$, and let $b'_s,G_s\in\RR$ be such that every $e'\in\RR$ with $D'\zeta=e'\zeta$ for some $\zeta\in S_s$, $\zeta\ne0$, satisfies $e'=b'_s$ or $e'\ge G_s$, and $b_s+\delta(1+\abs{b_s})^p<G_s$. Then $\abs{(b'_--b'_+)-(b_--b_+)}\le\delta(1+\abs{b_+})^p+\delta(1+\abs{b_-})^p$.'''
+lean = "CftAnyons.abs_splitting_sub_le_of_defect"
 
 [[output]]
 name = "arithmetic"
