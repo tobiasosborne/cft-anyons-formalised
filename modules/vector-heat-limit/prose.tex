@@ -1,0 +1,75 @@
+All Hilbert spaces are complex. The filter $l$ is arbitrary. If it is trivial, every limit along it holds, and this covers the empty index
+set. ``Eventually'' means for all $i$ in some member of $l$. Extended trace norms (\dref{extended-trace-norm}) are in $[0,\infty]$, and we use
+that they satisfy the triangle inequality, dominate the operator norm and do not change under a sign (\mref{extended-trace-norm.norm}).
+
+The idea is this. A heat of finite trace norm is, up to a small error in trace norm, supported on a finite-dimensional band of low energy. On
+a finite-dimensional space strong convergence is norm convergence. So conjugation with strongly convergent bounded operators converges in trace
+norm.
+
+\paragraph{Strong convergence on a finite-dimensional range.}
+Let $E$ be a projection on $\Hlim$ with finite-dimensional range, and $T_i\colon\Hlim\to G$ bounded operators with $T_i\xi\to0$ for every $\xi$.
+Then $\norm{T_iE}\to0$. Indeed let $b_1,\dots,b_n$ be an orthonormal basis of $\ran{E}$. Since $Eb_a=b_a$ and $\adj{E}=E$,
+$E\xi=\sum_a\ip{b_a}{\xi}b_a$, hence
+\[
+ \norm{T_iE\xi}\le\norm{\xi}\sum_{a=1}^n\norm{T_ib_a},
+\]
+and the finite sum tends to $0$. If $E=0$ the sum is empty.
+
+\paragraph{Conjugation.}
+Let $0\le X\le\one$ on $\Hlim$ (\dref{loewner-order}) with $\tau=\xtnorm{X}<\infty$, and let $\norm{W_i}\le C$ and $W_i\xi\to W\xi$ for every
+$\xi\in\Hlim$. We show $\xtnorm{W_iX\adj{W_i}-WX\adj{W}}\to0$. Let $l$ be nontrivial. Then there is an index, so $C\ge0$, and
+$\norm{W\xi}=\lim\norm{W_i\xi}\le C\norm{\xi}$, so $\norm{W}\le C$.
+
+Let $\varepsilon>0$ and $\delta>0$. By \mref{heat-bands.limit_tail} there is $s\in(0,1]$ outside the spectrum of $X$ such that $E=\band{X}{s}$
+satisfies $\xtnorm{X(\one-E)}<\delta$. By \dref{energy-band} $E$ is a projection, and by \mref{heat-bands.regular} its range is
+finite-dimensional. It commutes with $X$, because $E$ and $X$ are both values at $X$ of the real continuous functional calculus, for the
+function that defines the band and for the identity function, and such values commute. Therefore $XE=XE^2=EXE$ and
+\[
+ X=X(\one-E)+EXE .
+\]
+Since $\adj{(W_iE)}=E\adj{W_i}$, this gives
+\begin{align*}
+ W_iX\adj{W_i}-WX\adj{W}
+ ={}&\big(W_iX(\one-E)\adj{W_i}-WX(\one-E)\adj{W}\big)\\
+ &+\big((W_i-W)E\big)\,X\,\adj{(W_iE)}+(WE)\,X\,\adj{\big((W_i-W)E\big)} .
+\end{align*}
+By \mref{extended-trace-norm.ideal} the first bracket has extended trace norm at most $2C^2\delta$. A projection has norm at most $1$, so
+$\norm{W_iE}\le C$ and $\norm{WE}\le C$, and the other two terms have together extended trace norm at most $2C\tau\norm{(W_i-W)E}$. Hence
+\[
+ \xtnorm{W_iX\adj{W_i}-WX\adj{W}}\le2C^2\delta+2C\tau\norm{(W_i-W)E},
+\]
+and all numbers on the right are finite. Take $\delta=\varepsilon/(4(C^2+1))$ first. This fixes $E$, which does not depend on $i$. By the
+preceding paragraph for $T_i=W_i-W$, eventually $\norm{(W_i-W)E}<\varepsilon/(4(C\tau+1))$. Then the right side is at most $\varepsilon$. As
+$\varepsilon$ was arbitrary, \textbf{conjugation} is proved.
+
+\paragraph{The embedded heats.}
+Let $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ be isometries (\dref{isometry}), not necessarily surjective, and $\Lambda_i\colon\Hlim\to K_i$
+contractions (\dref{contraction}) with $j_i\Lambda_i\xi\to J\xi$ for every $\xi$. Let $X$ be as before and
+$\xtnorm{X_i-\Lambda_iX\adj{\Lambda_i}}\to0$. Put $W_i=j_i\Lambda_i$. Then $\norm{W_i}\le1$, $\adj{W_i}=\adj{\Lambda_i}\adj{j_i}$ and
+\[
+ j_iX_i\adj{j_i}-JX\adj{J}=j_i\big(X_i-\Lambda_iX\adj{\Lambda_i}\big)\adj{j_i}+\big(W_iX\adj{W_i}-JX\adj{J}\big).
+\]
+By \mref{extended-trace-norm.isometry} the first term has the same extended trace norm as $X_i-\Lambda_iX\adj{\Lambda_i}$, which tends to $0$ by
+hypothesis. The second tends to $0$ in extended trace norm by \textbf{conjugation} with $W=J$ and $C=1$. This proves \textbf{heat}.
+
+If moreover the $K_i$ are finite-dimensional and $X$ and the $X_i$ are injective with $0\le X_i\le\one$, then $X_i$, $X$, $j_i$ and $J$ satisfy
+every condition of \dref{heat-limit}: the convergence in extended trace norm is \textbf{heat}, and all other conditions are hypotheses. This is
+\textbf{heat\_limit}.
+
+\paragraph{The represented heats.}
+Now the index is $k\in\NN$. Let $S_k=j_kX_k\adj{j_k}$ and $S=JX\adj{J}$ with $\xtnorm{S_k-S}\to0$, let the union of the ranges of the $j_k$ be
+dense in $G$, and let $Y_k\in\BH{G}$ with $\norm{Y_k}\le C$ and $Y_kj_m\psi=S_kj_m\psi$ for all $m\le k$ and $\psi\in K_m$.
+
+Let first $\zeta=j_m\psi$. For $k\ge m$ we have $Y_k\zeta=S_k\zeta$, so by \mref{extended-trace-norm.norm}
+\[
+ \norm{Y_k\zeta-S\zeta}=\norm{(S_k-S)\zeta}\le\norm{S_k-S}\norm{\zeta}\le\xtnorm{S_k-S}\norm{\zeta}
+\]
+as soon as $\xtnorm{S_k-S}$ is finite, which holds for all large $k$. The right side tends to $0$.
+
+Let now $\zeta\in G$ be arbitrary and $\varepsilon>0$. Let $M=\max(C,\norm{S})\ge0$. Choose first $\zeta'$ in the range of some $j_m$ with
+$\norm{\zeta-\zeta'}<\varepsilon/(3(M+1))$, and then $k_0$ such that $\norm{Y_k\zeta'-S\zeta'}<\varepsilon/3$ for all $k\ge k_0$. For these $k$
+\[
+ \norm{Y_k\zeta-S\zeta}\le\norm{Y_k(\zeta-\zeta')}+\norm{Y_k\zeta'-S\zeta'}+\norm{S(\zeta'-\zeta)}
+ \le2M\norm{\zeta-\zeta'}+\frac{\varepsilon}{3}<\varepsilon .
+\]
+This proves \textbf{represented}. Nothing was used about $Y_k$ outside the ranges of the $j_m$ with $m\le k$ except the bound $C$.

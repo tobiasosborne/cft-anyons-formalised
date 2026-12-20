@@ -1,0 +1,182 @@
+\modulehead{vector-heat-limit}{Heats that follow the vector comparisons converge in trace norm, and the represented heats converge strongly}
+\begin{statement}
+All Hilbert spaces are complex and may be zero. In the first three outputs $l$ is any filter on any index set. The set may be
+empty and the filter trivial.
+
+\textbf{conjugation.} Let $\Hlim$ and $G$ be Hilbert spaces and $X\in\BH{\Hlim}$ with $0\le X\le\one$ (\dref{loewner-order}) and
+$\xtnorm{X}<\infty$ (\dref{extended-trace-norm}). Let $W_i,W\colon\Hlim\to G$ be bounded operators and $C\in\RR$ with
+$\norm{W_i}\le C$ for all $i$, and $W_i\xi\to W\xi$ along $l$ for every $\xi\in\Hlim$. Then
+$\xtnorm{W_iX\adj{W_i}-WX\adj{W}}\to0$ along $l$.
+
+\textbf{heat.} Let $\Hlim$, $G$ and $K_i$ be Hilbert spaces, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ isometries
+(\dref{isometry}), and $\Lambda_i\colon\Hlim\to K_i$ contractions (\dref{contraction}) with $j_i\Lambda_i\xi\to J\xi$ along $l$ for
+every $\xi\in\Hlim$. Let $X\in\BH{\Hlim}$ with $0\le X\le\one$ and $\xtnorm{X}<\infty$, and let $X_i\in\BH{K_i}$ with
+$\xtnorm{X_i-\Lambda_iX\adj{\Lambda_i}}\to0$ along $l$. Then $\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$.
+
+\textbf{heat\_limit.} In the setting of \textbf{heat}, let the $K_i$ be finite-dimensional, and let $X$ and all $X_i$ be injective
+with $0\le X_i\le\one$. Then the heats $X_i$, the limit heat $X$ and the isometries $j_i$ and $J$ form a \dref{heat-limit} along $l$.
+
+\textbf{represented.} Let $\Hlim$, $G$ and $K_k$ for $k\in\NN$ be Hilbert spaces, $j_k\colon K_k\to G$ and $J\colon\Hlim\to G$
+isometries such that the union of the ranges of the $j_k$ is dense in $G$, and $X_k\in\BH{K_k}$, $X\in\BH{\Hlim}$ with
+$\xtnorm{j_kX_k\adj{j_k}-JX\adj{J}}\to0$ as $k\to\infty$. Let $Y_k\in\BH{G}$ and $C\in\RR$ with $\norm{Y_k}\le C$ for all $k$, and
+$Y_kj_m\psi=j_kX_k\adj{j_k}j_m\psi$ for all $m\le k$ and $\psi\in K_m$. Then $Y_k\zeta\to JX\adj{J}\zeta$ for every $\zeta\in G$.
+\end{statement}
+\begin{proof}
+Operators are bounded. ``Eventually'' means for all $i$ in some member of $l$, and for all large $k$ in the last output. Finitely many
+eventual statements hold eventually together. The filter $l$ is trivial if the empty set is a member; then every statement holds
+eventually and every limit along $l$ holds. On an empty index set every filter is trivial.
+
+Extended trace norms are in $[0,\infty]$, where $0\cdot\infty=0$, and operator norms are read there when they are multiplied with
+them. Numbers $t_i\in[0,\infty]$ tend to $0$ if and only if for every real $\varepsilon>0$ eventually $t_i\le\varepsilon$.
+If $0\le t_i\le u_i$ and $u_i\to0$, then $t_i\to0$, and if $u_i\to0$ and $v_i\to0$, then $u_i+v_i\to0$.
+
+For operators $S,T$ between the same spaces, $\xtnorm{S-T}\le\xtnorm{S}+\xtnorm{T}$. This is the triangle inequality for $S$ and
+$(-1)T$ with $\xtnorm{(-1)T}=\xtnorm{T}$, both from \mref{extended-trace-norm.norm}.
+
+\step{1}{1} (Norm of a projection) Let $E$ be a projection on a Hilbert space $H$, that is $E=\adj{E}=E^2$. Then $\norm{E}\le1$.
+\pf For $x\in H$, $\norm{Ex}^2=\ip{Ex}{Ex}=\ip{x}{Ex}\le\norm{x}\norm{Ex}$. So $\norm{Ex}\le\norm{x}$, also when $Ex=0$.
+
+\step{1}{2} (Strong convergence is norm convergence on a finite-dimensional range) Let $E$ be a projection on $\Hlim$ with
+$\ran{E}$ finite-dimensional, and $T_i\colon\Hlim\to G$ operators with $T_i\xi\to0$ along $l$ for every $\xi\in\Hlim$. Then
+$\norm{T_iE}\to0$ along $l$.
+
+Let $(b_a)_{a<n}$ be an orthonormal basis of $\ran{E}$, with $n=0$ if $E=0$, and let $m_i=\sum_{a<n}\norm{T_ib_a}\ge0$.
+\step{2}{1} $E\xi=\sum_{a<n}\ip{b_a}{\xi}b_a$ for every $\xi\in\Hlim$.
+\pf $E\xi\in\ran{E}$, so $E\xi=\sum_{a<n}\ip{b_a}{E\xi}b_a$. As $b_a\in\ran{E}$ and $E^2=E$, $Eb_a=b_a$. Hence
+$\ip{b_a}{E\xi}=\ip{Eb_a}{\xi}=\ip{b_a}{\xi}$.
+\step{2}{2} $\norm{T_iE}\le m_i$ for every $i$.
+\pf For $\xi\in\Hlim$, $\langle2\rangle1$ gives
+$\norm{T_iE\xi}\le\sum_{a<n}\abs{\ip{b_a}{\xi}}\norm{T_ib_a}\le m_i\norm{\xi}$, because $\norm{b_a}=1$.
+\step{2}{3} $m_i\to0$ along $l$.
+\pf It is a sum of $n$ terms, $n$ does not depend on $i$, and each term tends to $0$ by hypothesis. For $n=0$ it is $0$.
+\qedstep{2}
+\pf $0\le\norm{T_iE}\le m_i$ with $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{3} (Finite-rank cut of the heat) Let $X\in\BH{\Hlim}$ with $0\le X\le\one$ and $\xtnorm{X}<\infty$, and let $\delta>0$ be
+real. There is a projection $E$ on $\Hlim$ with $\ran{E}$ finite-dimensional, $EX=XE$ and $\xtnorm{X(\one-E)}<\delta$.
+\step{2}{1} There is $s\in(0,1]$ outside the real spectrum of $X$ with $\xtnorm{X(\one-\band{X}{s})}<\delta$. Let $E=\band{X}{s}$.
+\pf \mref{heat-bands.limit_tail} for $\varepsilon=\delta$.
+\step{2}{2} $E$ is a projection and $\ran{E}$ is finite-dimensional.
+\pf The first claim is \dref{energy-band}, as $0<s\le1$ and $s$ is not in the spectrum. The second is \mref{heat-bands.regular} with
+$r=s>0$.
+\step{2}{3} $EX=XE$.
+\pf $X$ is self-adjoint because $0\le X$ (\dref{loewner-order}). By \dref{energy-band}, $E$ is the value at $X$ of a real function in
+the real continuous functional calculus, and $X$ is the value of the identity function. Two values at the same operator commute
+by the product rule of \tref{mathlib-cfc-calculus} for the two functions, which are continuous on the spectrum of $X$
+(Mathlib \texttt{cfc\_commute\_cfc} and \texttt{cfc\_id}).
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{4} (The limit has the same bound) Let $W_i$, $W$ and $C$ be as in \textbf{conjugation} and let $l$ be nontrivial. Then
+$0\le C$ and $\norm{W}\le C$.
+\pf As $l$ is nontrivial, there is an index $i$, and $0\le\norm{W_i}\le C$. Let $\xi\in\Hlim$. Then $\norm{W_i\xi}\le C\norm{\xi}$ for
+all $i$ and $\norm{W_i\xi}\to\norm{W\xi}$ along $l$, because the norm is continuous. A limit along a nontrivial filter of real numbers at
+most $C\norm{\xi}$ is at most $C\norm{\xi}$. So $\norm{W\xi}\le C\norm{\xi}$ for all $\xi$, and $C\ge0$ gives $\norm{W}\le C$.
+
+\step{1}{5} (Splitting the difference) Let $X\in\BH{\Hlim}$, let $E$ be a projection on $\Hlim$ with $EX=XE$, and let
+$U,W\colon\Hlim\to G$ be operators. Then $UX\adj{U}-WX\adj{W}=A+B$ with
+\begin{align*}
+ A&=U\,X(\one-E)\,\adj{U}-W\,X(\one-E)\,\adj{W},\\
+ B&=\big((U-W)E\big)\,X\,\adj{(UE)}+(WE)\,X\,\adj{\big((U-W)E\big)} .
+\end{align*}
+\step{2}{1} $X=X(\one-E)+EXE$.
+\pf $EXE=XE^2=XE$ by $EX=XE$ and $E^2=E$.
+\step{2}{2} For $V\colon\Hlim\to G$, $VX\adj{V}=V\,X(\one-E)\,\adj{V}+(VE)\,X\,\adj{(VE)}$.
+\pf Insert $\langle2\rangle1$. As $\adj{E}=E$, $\adj{(VE)}=E\adj{V}$, so $(VE)X\adj{(VE)}=V\,EXE\,\adj{V}$.
+\step{2}{3} $(UE)X\adj{(UE)}-(WE)X\adj{(WE)}=B$.
+\pf $(U-W)E=UE-WE$ and the adjoint is additive, so
+$B=(UE)X\adj{(UE)}-(WE)X\adj{(UE)}+(WE)X\adj{(UE)}-(WE)X\adj{(WE)}$.
+\qedstep{2}
+\pf Subtract $\langle2\rangle2$ for $V=W$ from $\langle2\rangle2$ for $V=U$ and use $\langle2\rangle3$.
+
+\step{1}{6} (Bound of the difference) Let $X,E,U,W$ be as in $\langle1\rangle5$ and let $C\ge0$ be real with $\norm{U}\le C$ and
+$\norm{W}\le C$. Then in $[0,\infty]$
+\[
+ \xtnorm{UX\adj{U}-WX\adj{W}}\le2C^2\,\xtnorm{X(\one-E)}+2C\,\xtnorm{X}\,\norm{(U-W)E} .
+\]
+\step{2}{1} With $A$ as in $\langle1\rangle5$, $\xtnorm{A}\le2C^2\,\xtnorm{X(\one-E)}$.
+\pf By \mref{extended-trace-norm.ideal} and $\norm{\adj{U}}=\norm{U}\le C$,
+$\xtnorm{U\,X(\one-E)\,\adj{U}}\le C\,\xtnorm{X(\one-E)}\,C$. The same holds for $W$ in place of $U$. Use the bound for a difference.
+\step{2}{2} $\norm{UE}\le C$ and $\norm{WE}\le C$.
+\pf $\norm{UE}\le\norm{U}\norm{E}\le C$ by $\langle1\rangle1$, and the same for $W$.
+\step{2}{3} With $B$ as in $\langle1\rangle5$, $\xtnorm{B}\le2C\,\xtnorm{X}\,\norm{(U-W)E}$.
+\pf An operator and its adjoint have the same norm. By \mref{extended-trace-norm.ideal} and $\langle2\rangle2$ the first term of $B$ has
+extended trace norm at most $\norm{(U-W)E}\,\xtnorm{X}\,C$ and the second at most $C\,\xtnorm{X}\,\norm{(U-W)E}$. Use the triangle
+inequality in \mref{extended-trace-norm.norm}.
+\qedstep{2}
+\pf $\langle1\rangle5$, the triangle inequality in \mref{extended-trace-norm.norm}, $\langle2\rangle1$ and $\langle2\rangle3$.
+
+\step{1}{7} (\textbf{conjugation}) With the hypotheses of \textbf{conjugation}, $\xtnorm{W_iX\adj{W_i}-WX\adj{W}}\to0$ along $l$.
+
+If $l$ is trivial there is nothing to prove. Let $l$ be nontrivial and let $\varepsilon>0$ be real. Let $\tau=\xtnorm{X}$, a real number
+by hypothesis. By $\langle1\rangle4$, $C\ge0$ and $\norm{W}\le C$. Let $\delta=\varepsilon/(4(C^2+1))>0$ and
+$\delta'=\varepsilon/(4(C\tau+1))>0$.
+\step{2}{1} There is a projection $E$ on $\Hlim$, the same for all $i$, with $\ran{E}$ finite-dimensional, $EX=XE$ and
+$\xtnorm{X(\one-E)}<\delta$.
+\pf $\langle1\rangle3$ for $\delta$, which does not depend on $i$.
+\step{2}{2} Eventually $\norm{(W_i-W)E}<\delta'$.
+\pf $\langle1\rangle2$ for $T_i=W_i-W$ and the $E$ of $\langle2\rangle1$: $T_i\xi=W_i\xi-W\xi\to0$ for every $\xi$.
+\step{2}{3} For every $i$ with $\norm{(W_i-W)E}<\delta'$, $\xtnorm{W_iX\adj{W_i}-WX\adj{W}}\le\varepsilon$.
+\pf $\langle1\rangle6$ with $U=W_i$, for which $\norm{W_i}\le C$. All numbers in the bound are finite, and it is at most
+$2C^2\delta+2C\tau\delta'\le\varepsilon/2+\varepsilon/2$, because $C^2/(C^2+1)\le1$ and $C\tau/(C\tau+1)\le1$.
+\qedstep{2}
+\pf By $\langle2\rangle2$ and $\langle2\rangle3$ eventually $\xtnorm{W_iX\adj{W_i}-WX\adj{W}}\le\varepsilon$, and $\varepsilon>0$ was any real
+number.
+
+\step{1}{8} (\textbf{heat}) With the hypotheses of \textbf{heat}, $\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$.
+
+Let $W_i=j_i\Lambda_i\colon\Hlim\to G$.
+\step{2}{1} $\norm{W_i}\le1$ for all $i$, and $W_i\xi\to J\xi$ along $l$ for every $\xi\in\Hlim$.
+\pf $\norm{j_i\Lambda_i\xi}=\norm{\Lambda_i\xi}\le\norm{\xi}$ by \dref{isometry} and \dref{contraction}. The limit is a hypothesis.
+\step{2}{2} $\xtnorm{W_iX\adj{W_i}-JX\adj{J}}\to0$ along $l$.
+\pf $\langle1\rangle7$ with $W=J$ and $C=1$, by $\langle2\rangle1$.
+\step{2}{3} For every $i$,
+$j_iX_i\adj{j_i}-JX\adj{J}=j_i(X_i-\Lambda_iX\adj{\Lambda_i})\adj{j_i}+(W_iX\adj{W_i}-JX\adj{J})$.
+\pf $\adj{W_i}=\adj{\Lambda_i}\adj{j_i}$, so $W_iX\adj{W_i}=j_i\Lambda_iX\adj{\Lambda_i}\adj{j_i}$.
+\step{2}{4} For every $i$, $\xtnorm{j_i(X_i-\Lambda_iX\adj{\Lambda_i})\adj{j_i}}=\xtnorm{X_i-\Lambda_iX\adj{\Lambda_i}}$.
+\pf \mref{extended-trace-norm.isometry} with both isometries equal to $j_i$, which need not be surjective.
+\qedstep{2}
+\pf By $\langle2\rangle3$, the triangle inequality in \mref{extended-trace-norm.norm} and $\langle2\rangle4$,
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\le\xtnorm{X_i-\Lambda_iX\adj{\Lambda_i}}+\xtnorm{W_iX\adj{W_i}-JX\adj{J}}$. The first term tends to
+$0$ by hypothesis and the second by $\langle2\rangle2$.
+
+\step{1}{9} (\textbf{heat\_limit}) With the hypotheses of \textbf{heat\_limit}, $X_i$, $X$, $j_i$ and $J$ form a heat limit along $l$.
+\pf The conditions of \dref{heat-limit} are these. The $K_i$ are finite-dimensional, each $X_i$ is injective with $0\le X_i\le\one$, $X$ is
+injective with $0\le X\le\one$, $j_i$ and $J$ are isometries, and $\xtnorm{X}<\infty$: all are hypotheses. The last condition is
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. This is $\langle1\rangle8$, which applies because a finite-dimensional inner product
+space is a Hilbert space.
+
+For the remaining steps let the hypotheses of \textbf{represented} hold. Let $S_k=j_kX_k\adj{j_k}$ and $S=JX\adj{J}$, operators on $G$.
+
+\step{1}{10} (The represented heats on the union of the ranges) Let $m\in\NN$, $\psi\in K_m$ and $\zeta=j_m\psi$. Then
+$Y_k\zeta\to S\zeta$ as $k\to\infty$.
+\step{2}{1} $\norm{S_k-S}\to0$ as $k\to\infty$.
+\pf $\norm{S_k-S}\le\xtnorm{S_k-S}$ in $[0,\infty]$ by \mref{extended-trace-norm.norm}, and the right side tends to $0$ by hypothesis.
+\step{2}{2} For every $k\ge m$, $\norm{Y_k\zeta-S\zeta}\le\norm{S_k-S}\norm{\zeta}$.
+\pf By the hypothesis of agreement for $m\le k$, $Y_k\zeta=S_k\zeta$, so $Y_k\zeta-S\zeta=(S_k-S)\zeta$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$, as all large $k$ are at least $m$.
+
+\step{1}{11} (\textbf{represented}) For every $\zeta\in G$, $Y_k\zeta\to S\zeta$ as $k\to\infty$.
+
+Let $\zeta\in G$ and let $\varepsilon>0$ be real. Let $M=\max(C,\norm{S})\ge0$.
+\step{2}{1} There are $m\in\NN$ and $\psi\in K_m$ with $\norm{\zeta-j_m\psi}<\varepsilon/(3(M+1))$. Let $\zeta'=j_m\psi$.
+\pf The union of the ranges of the $j_k$ is dense in $G$, and $\varepsilon/(3(M+1))>0$.
+\step{2}{2} For all large $k$, $\norm{Y_k\zeta'-S\zeta'}<\varepsilon/3$.
+\pf $\langle1\rangle10$ for the $m$ and $\psi$ of $\langle2\rangle1$, which do not depend on $k$.
+\step{2}{3} For every $k$, $\norm{Y_k\zeta-S\zeta}\le2M\norm{\zeta-\zeta'}+\norm{Y_k\zeta'-S\zeta'}$.
+\pf $Y_k\zeta-S\zeta=Y_k(\zeta-\zeta')+(Y_k\zeta'-S\zeta')-S(\zeta-\zeta')$, with $\norm{Y_k}\le C\le M$ and $\norm{S}\le M$.
+\qedstep{2}
+\pf For the $k$ of $\langle2\rangle2$, by $\langle2\rangle1$ and $\langle2\rangle3$,
+$\norm{Y_k\zeta-S\zeta}<2M\varepsilon/(3(M+1))+\varepsilon/3\le\varepsilon$.
+
+\qedstep{1}
+\pf $\langle1\rangle7$, $\langle1\rangle8$, $\langle1\rangle9$ and $\langle1\rangle11$ are the four outputs.
+\end{proof}
+\begin{remark}
+In \textbf{represented} neither $0\le X\le\one$ nor $\xtnorm{X}<\infty$ is assumed, the ranges of the $j_k$ need not increase, and
+nothing is said about the extended trace norm of $Y_k$. The convergence there is strong only. The upper bound $X\le\one$ and $0\le X$ in
+\textbf{conjugation} are used only through the bands in $\langle1\rangle3$. The hypothesis
+$\xtnorm{X_i-\Lambda_iX\adj{\Lambda_i}}\to0$, the strong limit $J$ and the bound on the $Y_k$ are inputs from the source and are not
+proved here.
+\end{remark}
