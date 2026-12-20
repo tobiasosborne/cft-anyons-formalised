@@ -2,13 +2,14 @@ id = "parity-sector-gap"
 title = "Traces of a pair of seams with parity give a simple ground vector in the unit puncture, a joint gap and bounded bottoms, for operators"
 kind = "theorem"
 strand = "reconstruction"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "8d1365e3f4da6a17ae15a753b37d6e845da4c141b812a9aae9111720f45be199"
 rows = ["PR111"]
 source_files = ["research/reconstruction/ising-quartic.md", "research/reviews/reconstruction/ising-quartic.md"]
 source_commit = "8743be0"
 lean_module = "CftAnyons.Results.Reconstruction.ParitySectorGap"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''PR111 §§1–2 and §4 for operators. Upstream asked for it on 2026-12-20 (21:25): lift the verified trace-to-gap result to finite self-adjoint operators with commuting parity involutions and common subtraction;
 separate the trace decomposition from the R-parity equality and require a parity-flipping commuting symmetry only for the latter; keep the CAR implementation and (T) as hypotheses.
 The data. A seam is a finite-dimensional space H with a self-adjoint S and a self-adjoint involution P commuting with S; its two punctures are {Px = x} and {Px = −x}. S stands for the operator in the heat, the
@@ -23,7 +24,7 @@ two R punctures have the same levels with multiplicity (PR111.1 (ii)). The exist
 trace-gap-stability. Proof: `eigenbasis` on both seams, `decomposition` and `flip` (so both R punctures have the sum Tr e^{−uS_R}/2), then trace-gap-stability.stability with the two R punctures as its family of
 further sectors, and back to operators through the bases: a level bound for all basis vectors but one is the form bound on the orthogonal complement.
 Conclusions: Ω is a unit ground vector in the unit puncture with energy e₀; (a) it is the strict minimum of the unit puncture (simple even if m ≥ 1); (b), (c) every other joint level on both seams is at least
-e₀ − s⁻¹ log m, in form language, which for m < 1 is the gap g = −s⁻¹ log m > 0 (trace-gap-stability and purity-gap.threshold say when m < 1); (d), (e) the bottoms of the R punctures and of {P_N x = −x} are
+e₀ − s⁻¹ log m, in form language, which for 0 < m < 1 is the gap g = −s⁻¹ log m > 0 (m < 0 is excluded by the third lower bound, and at m = 0 Lean's log is 0) (trace-gap-stability and purity-gap.threshold say when m < 1); (d), (e) the bottoms of the R punctures and of {P_N x = −x} are
 bounded above. As in trace-gap-stability the statement is true as typed for every real m satisfying the three lower bounds, with Lean's log.
 Checked by the advisor before the proof: the five types elaborate in Lean; `gap` on 83000 random spectra with paired R punctures, random bulk term and errors c up to 0.15, free values drawn within the allowed factors: no violation of (b)–(e), 74000 of them with m < 1.
 Nonemptiness is derived, not assumed: the unit puncture is nonempty because (Tr + Tr P)/2 ≥ Y₊ e^{β−c} > 0 at s; in (d) τ > 0 and τY′₊ ≤ Y′_R give Y′_R > 0, so each R puncture has the positive sum Tr e^{−2sS_R}/2; in (e) an empty puncture {P_N x = −x} would give (Y′₊ + Y′₋) ≤ (Y′₊ − Y′₋) e^{2c}, hence τ ≤ tanh c ≤ e^c − 1 (c ≥ 0 follows from the two-sided bound hA), against τ > e^c − 1.
