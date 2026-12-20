@@ -35,9 +35,9 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:05 on 2026-12-20: 131 verified, 0 accepted, 0 draft, 3 open (smeared-convergence and
-refinement-heat in proof, smeared-products deferred). Nothing is unmerged. All work of the day is by Opus 5.5
-(high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
+State at 10:25 on 2026-12-20: 133 verified, 0 accepted, 0 draft, 3 open (vector-limit and vector-heat-limit
+in proof, smeared-products deferred). Nothing is unmerged; the gate reports 419 outputs. All work of the day is
+by Opus 5.5 (high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
 
 Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - heat-trace (3cf7d07), thermal-escape-test (1fba7c6), output-from-bands (17774bb), output-words (c89ee2f).
@@ -58,6 +58,9 @@ Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - eigenvalue-compression (e145412), refinement-gap (50ef3af), refinement-heat-step and detail-number-operator
   (338dfbb), see the reconstruction strand.
 - smeared-probe (036943d), with the definition `CftAnyons.smearedProbe` in `Defs/SmearedProbe.lean`.
+- refinement-heat (a371fb9), which completes PR95.1 at p = 1, and smeared-convergence (b1035d1), which completes
+  L60 §3 for product kernels. Both had one review (ACCEPT, no major) and their Lean statements are the binding
+  ones letter for letter. Neither Lean proof found a gap or an unused hypothesis.
 
 Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured by the advisor on 2026-12-20 (b667d89).
 - The definition entry `smeared-probe` is now the single time smearing B(f)ξ = ∫ f(t) B_t ξ dt, as the bounded
@@ -72,19 +75,25 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   eigenvector, the density of the span of the eigenvectors of a heat of finite trace norm, and the integrability in
   the multiplier formula. New general lemma `ForMathlib/CfcEigenvector.lean`: the functional calculus on an
   eigenvector, in any dimension.
-- smeared-convergence (open, proof running): bounded probes with a weak limit, smeared against a family of kernels that is
-  totally bounded in L¹(ℝ), converge in full output, for every filter. Products of smeared probes and their heat
-  traces then follow from the verified output-words.product and heat-trace. This is §3 for product kernels.
+- smeared-convergence (verified, `HeatLimit.fullOutput_smearedProbe`): bounded probes with a weak limit, smeared
+  against a family of kernels that is totally bounded in L¹(ℝ), converge in full output, for every filter.
+  Products of smeared probes and their heat traces then follow from the verified output-words.product and
+  heat-trace. This is §3 for product kernels. It has one label; the two-label form uniform in the kernel needs
+  two short facts on the direct sum that thermal-sectors does not state (its `transfer` has the parameter type
+  `Unit`, and no output gives the block form of a smeared probe).
 - smeared-products (open, deferred): general kernels in L¹(ℝ^m). What is left there is the definition
   `smearedProduct` in Lean, Fubini for vector integrals over ℝ^m and the density of sums of product kernels. Its
   interface is the one of 2026-12-19 and must be restated before a proof starts.
 - Not written: the criterion between two labels as one statement (thermal-probe-criterion applied to the block
   family through thermal-sectors.transfer).
 
-Next, in this order, with one slot for each of the first two items.
-1. L60: smeared-convergence (proof, one review, Lean); smeared-products last.
-2. reconstruction, tranche 2 (PR95.1, see that strand): refinement-heat (proof, one review, Lean).
-3. Then the old list of upstream: L41, L40, L42, L57, L38, L39.
+Next, in this order.
+1. L42 §1–§2 in abstract form (see the limits strand): vector-limit and vector-heat-limit, one slot each
+   (proof, one review unless the proof has at most 20 steps, Lean). Then the ground vectors of §2.
+2. The abstract part of L57 (physical time), after reading it against L42 and L60.
+3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
+4. The rest of the old list of upstream (L41, L40, L38, L39) needs the lattice or the nets and is not started.
+   The rank estimate (4) and odd p > 1 of PR95 are separate and not started.
 
 The helpers of the advisor for checking and merging a Lean branch (`showcheck.py`, `premerge.sh`, `regmerge.sh`)
 live in the session scratchpad and are lost with it; their text is in the session transcript. A Claude worktree has
@@ -219,6 +228,11 @@ c_k ≥ g_* (the size-linked costs, the geometric schedule and the multiplicitie
 cumulative detail log-partition functions), because a fixed positive cost and a fresh two-level detail at each step
 let the heat trace grow with the depth. refinement-heat has both forms (`chain` and `bound`).
 
+2026-12-20, 09:55 and 10:20, upstream main at d5f7a65 (no covered row changed): upstream was told that PR95.1 at
+p = 1 is verified with no gap (gap chain, heat chain and the bound uniform in the depth, with the remarks that the
+ratios ρ_k and D_0 ≥ 0 are not needed), that L60 §3 is verified for product kernels with one label, and that
+L42 §1–§2 is next in the abstract form above, then the ground vectors and the abstract part of L57. No answer yet.
+
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
@@ -274,6 +288,20 @@ Tranche 1: R1 and R1′ (Virasoro from Ward identities and locality), R17 and R1
 R3 (range obstruction), E1 (generators from strip limits), A3 and A4 (annular certification), D1 and D2
 (concentration of raw weights). Then L60 and L65, which need no net input.
 
+Tranche L42 §1–§2 (2026-12-20, at d5f7a65, interfaces 08eb76e), abstract and without the net: it produces the
+hypothesis of the L60 modules from the vector comparisons.
+- vector-limit: Hilbert spaces K_k, G, 𝓗 of any dimension; isometries V_k : K_k → K_{k+1} and j_k : K_k → G with
+  j_{k+1} V_k = j_k (G need not be the direct limit); Λ_k with Λ_k* Λ_k = P_k projections, P_{k+1} P_k = P_k,
+  P_k → 1 strongly and Σ ‖V_k Λ_k − Λ_{k+1} P_k‖ < ∞. Then j_k Λ_k → J strongly for an isometry J, with
+  ‖(j_k Λ_k − J) P_m‖ ≤ Σ_{i ≥ k} δ_i for m ≤ k.
+- vector-heat-limit: `conjugation` (W ↦ W X W* is continuous from the strong topology on bounded sets to the trace
+  norm, for 0 ≤ X ≤ 1 of finite trace norm; the finite-rank approximants are the energy bands), `heat` (formula
+  (3), for any filter, from contractions Λ_i, the strong limit and ‖X_i − Λ_i X Λ_i*‖_tr → 0), `heat_limit`
+  (this is a `HeatLimit`) and `represented` (formula (4): operators Y_k on G of bounded norm that agree with
+  j_k X_k j_k* on j_l K_l for l ≤ k converge strongly to J X J*, when the union of the j_l K_l is dense).
+- Not in these two: the ground vectors and the GNS statement of §2 (next), real times and rotations, and §3
+  (local algebras, Haag duality), which waits for the nets.
+
 From the first audit, with the next Lean task: the trivial local mode system as an `example` next to its
 definition, and the local instance `LieRing.ofAssociativeRing` in every new file about brackets of operators.
 L60 must not use `spectralSubspaceLE`, which misses the continuous spectrum.
@@ -327,8 +355,8 @@ finite-dimensional spaces, self-adjoint operators, isometries into a tensor prod
    U*(Ω′ ⊗ ω) the form of D_{k+1} is at least a(1 + min(g′, c)) − 1. The image condition on U is not needed. r > 0
    is a hypothesis: without it r = −1, g_* = −3 is a counterexample. The strict margin in the step cannot be
    weakened to ≤ (review-1 has a 2 × 2 example).
-3. The heat bound, three modules (interfaces 57dbb8b). The first two are verified (338dfbb), with the review
-   waived (15 and 9 steps, following the reviewed ⟨1⟩3); refinement-heat is in proof.
+3. The heat bound, three modules (interfaces 57dbb8b), all verified. The first two (338dfbb) had the review
+   waived (15 and 9 steps, following the reviewed ⟨1⟩3); refinement-heat (a371fb9) had one review.
    - refinement-heat-step: Tr e^{-sT} = Σ_j e^{-sλ_j(T)}; for T ≥ 0 the heat trace decreases in s and is at most the
      dimension; Tr e^{-sD} ≤ e^{s(1−a)} Tr e^{-saB} from the compression inequality, with no positivity assumed;
      Tr e^{-τ(D′⊗1 + c 1⊗N)} = Tr e^{-τD′} Tr e^{-τcN}; and the step ⟨1⟩3 without the multiplicity bound.
@@ -340,7 +368,9 @@ finite-dimensional spaces, self-adjoint operators, isometries into a tensor prod
      c_j ≥ 0 and no growth assumption; `schedule`, Σ n_k e^{-x n_k} ≤ 1/((1 − β)x) along n_k ≤ β n_{k+1}, by
      telescoping and without integrals; `bound`, with costs c_k = γ n_k, exponents M_k ≤ A n_k + 1 and sizes ≥ 1:
      Z_k(s) ≤ e^s dim K_0 exp(C(A + 1)/((1 − β) r γ s)) for s > 0, and ≤ exp(C′/s) for 0 < s ≤ 1 with
-     C′ = 1 + log dim K_0 + C(A + 1)/((1 − β) r γ), independent of the length of the chain.
+     C′ = 1 + log dim K_0 + C(A + 1)/((1 − β) r γ), independent of the length of the chain. The Lean proof of
+     `chain` is the direct induction, without the ratios ρ_k of the source. Hypotheses stronger than needed are
+     kept to match refinement-gap.chain: r > 0 in `chain`, D_0 ≥ 0 where D_0 ≥ −1 would do.
 The rank estimate (4) is a separate module, later. General odd p (p = 11 in PR95 §2) is later too.
 
 ## nets: Möbius-covariant nets
