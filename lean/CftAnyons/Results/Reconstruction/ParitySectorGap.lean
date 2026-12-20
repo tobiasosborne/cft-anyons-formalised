@@ -140,4 +140,32 @@ theorem trace_exp_and_parity_eq_sums {H : Type*} [NormedAddCommGroup H] [InnerPr
     rw [Complex.ofReal_sub, Complex.ofReal_sum, Complex.ofReal_sum, sub_eq_add_neg]
     simp only [coe_coe, comp_apply, hplus, hminus, Finset.sum_neg_distrib]
 
+/-- An invertible parity flip forces the parity-weighted heat trace to vanish.
+`module: parity-sector-gap.flip` -/
+theorem trace_parity_comp_exp_eq_zero_of_anticommute {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (S P T : H →L[ℂ] H) (hT : IsUnit T) (hTS :
+    Commute T S) (hTP : T ∘L P = -(P ∘L T)) (t : ℝ) : LinearMap.trace ℂ H (P ∘L NormedSpace.exp
+    (-t • S) : H →L[ℂ] H) = 0 := by
+  obtain ⟨U, rfl⟩ := hT
+  let E := NormedSpace.exp (-t • S)
+  let A := P * E
+  have hE : Commute (U : H →L[ℂ] H) E :=
+    (exp_comp_eq_comp_exp (hTS.smul_right (-t)).symm.eq).symm
+  have hanti : (U : H →L[ℂ] H) * A = -(A * U) := by
+    change (U : H →L[ℂ] H) * P = -(P * U) at hTP
+    dsimp [A]
+    rw [← mul_assoc, hTP, neg_mul, mul_assoc, hE.eq, ← mul_assoc]
+  have hconj : (↑U⁻¹ : H →L[ℂ] H) * (A * U) = -A := by
+    rw [← neg_eq_iff_eq_neg, ← mul_neg, ← hanti, ← mul_assoc, Units.inv_mul, one_mul]
+  change LinearMap.trace ℂ H (A : H →ₗ[ℂ] H) = 0
+  apply CharZero.eq_neg_self_iff.mp
+  calc
+    LinearMap.trace ℂ H (A : H →ₗ[ℂ] H) =
+        LinearMap.trace ℂ H (((A * U) * ↑U⁻¹ : H →L[ℂ] H) : H →ₗ[ℂ] H) := by
+      rw [mul_assoc, Units.mul_inv, mul_one]
+    _ = LinearMap.trace ℂ H ((↑U⁻¹ * (A * U) : H →L[ℂ] H) : H →ₗ[ℂ] H) := by
+      simp only [toLinearMap_mul]
+      exact LinearMap.trace_mul_comm ℂ (↑(A * U) : H →ₗ[ℂ] H) (↑(↑U⁻¹ : H →L[ℂ] H))
+    _ = _ := by rw [hconj, toLinearMap_neg, map_neg]
+
 end CftAnyons
