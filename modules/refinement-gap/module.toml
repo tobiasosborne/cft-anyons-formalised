@@ -1,0 +1,75 @@
+id = "refinement-gap"
+title = "A refinement inequality at the first power propagates a simple zero and a gap along a chain"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR95"]
+source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
+source_commit = "3f1acb2"
+lean_module = "CftAnyons.Results.Reconstruction.RefinementGap"
+prover = ""
+reviewer = ""
+notes = '''PR95.1 at p = 1: step ⟨1⟩2 with ⟨2⟩1 and ⟨2⟩2, without the rank assertion (4), which is a separate module. Stated without the lattice, as agreed with upstream on 2026-12-20.
+The dictionary. A chain of sizes n_0 (a base size) < n_1 < … < n_L. K_k is the joint space at n_k and D_k = n_k(S − e) there; F_k, N_k, ω_k are the detail space, its number operator and its zero vector 0_n
+for the step from n_k to n_{k+1}; U_k is the analysis map; c_k = γ n_{k+1} is the detail cost and ε_k = ε_{n_{k+1}}. g_* = min(g, γ n_*) is any number below g and below every c_k.
+r is any positive number with r·∏_{k<L}(1 + ε_k) ≤ 1; since every factor is at least 1, r is then below every partial product of the a_k = (1 + ε_k)^{-1}, as the source asks.
+What is assumed and what is not. "Simple zero and gap g" is the form bound ⟨x, Dx⟩ ≥ g‖x‖² on the complement of a unit zero vector; eigenvalue-compression.gap translates it to ordered eigenvalues.
+The number operator enters only through: N self-adjoint, Nω = 0 for a unit vector ω, and ⟨y, Ny⟩ ≥ ‖y‖² on the complement of ω. That holds for a nonnegative integer number operator with one zero vector.
+The unit copy enters only through "D_{k+1} has a unit zero vector Ω_{k+1}", which the source has by the definition of the ground subtraction. That the image of U contains K_k ⊗ ω_k is not needed here.
+No D_k is assumed positive: positivity is a conclusion, as in the source.
+The step does not go through ordered eigenvalues of the comparison operator: on the vectors orthogonal to U*(Ω′ ⊗ ω) the inequality (1) gives the form bound directly, eigenvalue-compression.codim_one
+turns it into λ_j(D) ≥ the new gap for j ≥ 1, and eigenvalue-compression.gap turns that back into the form bound on the complement of the zero vector of D.
+r > 0 is a hypothesis of `chain`: for r = −1 and g_* = −3 the margin r(1 + g_*) > 1 holds and the conclusion fails at the base. With r > 0 the hypotheses give r ≤ 1 and g_* > 0.
+`product` is formula (2) at p = 1 for one chain: n k is the larger size of step k, so n 0 ≥ n_* is the first nonbase size and n k ≤ β n (k+1).'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "codim_one"
+ref = "eigenvalue-compression.codim_one"
+type = "a form bound g on the complement of one vector gives λ_j ≥ g for j ≥ 1"
+
+[[input]]
+kind = "module"
+name = "gap"
+ref = "eigenvalue-compression.gap"
+type = "for a unit zero vector Ω and g > 0: form bound on the complement of Ω ↔ λ_j ≥ g for j ≥ 1"
+
+[[output]]
+name = "tensor"
+type = '''[FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (D : E →L[ℂ] E) (hD : IsSelfAdjoint D) (Ω : E) (hΩ : ‖Ω‖ = 1) (hDΩ : D Ω = 0) (g : ℝ) (hg : 0 ≤ g) (hgap : ∀ x, ⟪Ω, x⟫_ℂ = 0 → g * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ) (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 0 ≤ c) : (D.rTensor F + c • N.lTensor E) (Ω ⊗ₜ[ℂ] ω) = 0 ∧ ∀ z : E ⊗[ℂ] F, ⟪Ω ⊗ₜ[ℂ] ω, z⟫_ℂ = 0 → min g c * ‖z‖ ^ 2 ≤ RCLike.re ⟪z, (D.rTensor F + c • N.lTensor E) z⟫_ℂ'''
+statement = '''Let $E,F$ be finite-dimensional complex inner product spaces. Let $D$ be self-adjoint on $E$ with a unit vector $\Omega$, $D\Omega=0$, and $\RePart\ip{x}{Dx}\ge g\norm{x}^2$ for all $x$ with $\ip{\Omega}{x}=0$, where $g\ge0$. Let $N$ be self-adjoint on $F$ with a unit vector $\omega$, $N\omega=0$, and $\RePart\ip{y}{Ny}\ge\norm{y}^2$ for all $y$ with $\ip{\omega}{y}=0$. Let $c\ge0$ and $B=D\otimes\one+c\,\one\otimes N$ on $E\otimes F$ (\dref{tensor-product-space}). Then $B(\Omega\otimes\omega)=0$ and $\RePart\ip{z}{Bz}\ge\min(g,c)\norm{z}^2$ for all $z$ with $\ip{\Omega\otimes\omega}{z}=0$.'''
+lean = "CftAnyons.tensor_gap"
+
+[[output]]
+name = "step"
+type = '''[FiniteDimensional ℂ E] [FiniteDimensional ℂ F] [FiniteDimensional ℂ K] (D' : E →L[ℂ] E) (hD' : IsSelfAdjoint D') (Ω' : E) (hΩ' : ‖Ω'‖ = 1) (hD'Ω' : D' Ω' = 0) (g' : ℝ) (hg' : 0 ≤ g') (hgap : ∀ x, ⟪Ω', x⟫_ℂ = 0 → g' * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 0 ≤ c) (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (Ω : K) (hΩ : ‖Ω‖ = 1) (hDΩ : D Ω = 0) (U : K →L[ℂ] E ⊗[ℂ] F) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + (D'.rTensor F + c • N.lTensor E)) ∘L U ≤ (1 + ε) • (1 + D)) (hpos : 1 + ε < 1 + min g' c) : ∀ x, ⟪Ω, x⟫_ℂ = 0 → ((1 + ε)⁻¹ * (1 + min g' c) - 1) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ'''
+statement = '''Let $E,F,K$ be finite-dimensional complex inner product spaces, and $D'$, $\Omega'$, $g'\ge0$, $N$, $\omega$, $c\ge0$ and $B=D'\otimes\one+c\,\one\otimes N$ as in the output `tensor` (there $D$, $\Omega$, $g$). Let $D$ be self-adjoint on $K$ with a unit vector $\Omega$ and $D\Omega=0$, $U\colon K\to E\otimes F$ an isometry and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$ and $1+\varepsilon<1+\min(g',c)$. Then $\RePart\ip{x}{Dx}\ge\big((1+\varepsilon)^{-1}(1+\min(g',c))-1\big)\norm{x}^2$ for all $x$ with $\ip{\Omega}{x}=0$. So $0$ is a simple eigenvalue of $D$ and $D\ge0$.'''
+lean = "CftAnyons.refinement_gap_step"
+
+[[output]]
+name = "chain"
+type = '''(L : ℕ) (K F : ℕ → Type*) [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] [the same for F] (D : ∀ k, K k →L[ℂ] K k) (Ω : ∀ k, K k) (N : ∀ k, F k →L[ℂ] F k) (ω : ∀ k, F k) (U : ∀ k, K (k + 1) →L[ℂ] K k ⊗[ℂ] F k) (c ε : ℕ → ℝ) (g gstar r : ℝ) (hD : ∀ k ≤ L, IsSelfAdjoint (D k)) (hΩ : ∀ k ≤ L, ‖Ω k‖ = 1) (hDΩ : ∀ k ≤ L, D k (Ω k) = 0) (hbase : ∀ x, ⟪Ω 0, x⟫_ℂ = 0 → g * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D 0 x⟫_ℂ) (hN : ∀ k < L, IsSelfAdjoint (N k)) (hω : ∀ k < L, ‖ω k‖ = 1) (hNω : ∀ k < L, N k (ω k) = 0) (hN1 : ∀ k < L, ∀ y, ⟪ω k, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N k y⟫_ℂ) (hU : ∀ k < L, (U k)† ∘L U k = 1) (hε : ∀ k < L, 0 ≤ ε k) (hstep : ∀ k < L, (U k)† ∘L (1 + ((D k).rTensor (F k) + c k • (N k).lTensor (K k))) ∘L U k ≤ (1 + ε k) • (1 + D (k + 1))) (hg : gstar ≤ g) (hc : ∀ k < L, gstar ≤ c k) (hr0 : 0 < r) (hr : r * ∏ k ∈ Finset.range L, (1 + ε k) ≤ 1) (hmargin : 1 < r * (1 + gstar)) : ∀ k ≤ L, ∀ x, ⟪Ω k, x⟫_ℂ = 0 → (r * (1 + gstar) - 1) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D k x⟫_ℂ'''
+statement = '''Let $L\ge0$. For $0\le k\le L$ let $K_k$ be a finite-dimensional complex inner product space and $D_k$ a self-adjoint operator on it with a unit vector $\Omega_k$, $D_k\Omega_k=0$. For $0\le k<L$ let $F_k$ be a finite-dimensional complex inner product space, $N_k$ self-adjoint on $F_k$ with a unit vector $\omega_k$, $N_k\omega_k=0$ and $\RePart\ip{y}{N_ky}\ge\norm{y}^2$ for all $y$ with $\ip{\omega_k}{y}=0$, $U_k\colon K_{k+1}\to K_k\otimes F_k$ an isometry, $c_k$ real and $\varepsilon_k\ge0$ with $\adj{U_k}\big(\one+D_k\otimes\one+c_k\,\one\otimes N_k\big)U_k\le(1+\varepsilon_k)(\one+D_{k+1})$. Let $g$, $g_*$ and $r$ be real with $\RePart\ip{x}{D_0x}\ge g\norm{x}^2$ for all $x$ with $\ip{\Omega_0}{x}=0$, $g_*\le g$, $g_*\le c_k$ for all $k<L$, $r>0$, $r\prod_{k<L}(1+\varepsilon_k)\le1$ and $r(1+g_*)>1$. Then for every $0\le k\le L$, $\RePart\ip{x}{D_kx}\ge\big(r(1+g_*)-1\big)\norm{x}^2$ for all $x$ with $\ip{\Omega_k}{x}=0$. So at every stage $0$ is a simple eigenvalue, $D_k\ge0$, and all other eigenvalues are at least $r(1+g_*)-1>0$.'''
+lean = "CftAnyons.refinement_gap_chain"
+
+[[output]]
+name = "product"
+type = '''(C δ β nstar : ℝ) (hC : 0 ≤ C) (hδ : 0 < δ) (hβ0 : 0 < β) (hβ1 : β < 1) (hnstar : 0 < nstar) (n ε : ℕ → ℝ) (hn0 : nstar ≤ n 0) (hn : ∀ k, n k ≤ β * n (k + 1)) (hε0 : ∀ k, 0 ≤ ε k) (hε : ∀ k, ε k ≤ C * n k ^ (-δ)) (m : ℕ) : Real.exp (-(C * nstar ^ (-δ) / (1 - β ^ δ))) * ∏ k ∈ Finset.range m, (1 + ε k) ≤ 1'''
+statement = '''Let $C\ge0$, $\delta>0$, $0<\beta<1$ and $n_*>0$. Let $n_0,n_1,\dots$ be real with $n_0\ge n_*$ and $n_k\le\beta n_{k+1}$, and $0\le\varepsilon_k\le Cn_k^{-\delta}$ for all $k$. Then $\prod_{k<m}(1+\varepsilon_k)\le\exp\big(Cn_*^{-\delta}/(1-\beta^\delta)\big)$ for every $m\ge0$. So $r=\exp\big(-Cn_*^{-\delta}/(1-\beta^\delta)\big)$ satisfies $r>0$ and $r\prod_{k<m}(1+\varepsilon_k)\le1$. This is (2) of the source at $p=1$, with $C$ for its $L$.'''
+lean = "CftAnyons.refinement_product_bound"
