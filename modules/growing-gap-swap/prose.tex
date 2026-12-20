@@ -1,0 +1,64 @@
+Write $v=v_0e_0+v_1e_1$ for $v\in\CC^2$. For $y\in\RR$ let $\sinc(y)=\sin(y)/y$ if $y\ne0$, and $\sinc(0)=1$. The index $k$ runs over
+$\NN$ including $0$, where $X_0=\one$. Recall $X_ke_0=e_0$ and $X_ke_1=\ee^{-k}e_1$.
+
+\textbf{The heat limit.} Since $0<\ee^{-k}\le1$, the operator $X_k$ is self-adjoint,
+$\ip{v}{X_kv}=\abs{v_0}^2+\ee^{-k}\abs{v_1}^2\ge0$ and $\ip{v}{(\one-X_k)v}=(1-\ee^{-k})\abs{v_1}^2\ge0$. So $0\le X_k\le\one$, and $X_k$ is
+injective because its eigenvalues are not zero. On $\Hlim=\CC$ the operator $\one$ is injective with $0\le\one\le\one$, and
+$\xtnorm{\one}\le1$ by \mref{extended-trace-norm.finite_rank}. The maps $j_k=\one$ and $J$ are isometries, and $\adj{J}v=v_0$
+because $\ip{Jz}{v}=\conj{z}v_0$. Therefore
+\[
+ \big(j_kX_k\adj{j_k}-J\one\adj{J}\big)v=v_0e_0+\ee^{-k}v_1e_1-v_0e_0=\ee^{-k}v_1e_1 .
+\]
+This operator has rank at most one and norm at most $\ee^{-k}$, so its extended trace norm is at most $\ee^{-k}$, again by
+\mref{extended-trace-norm.finite_rank}. It tends to $0$ in $[0,\infty]$. All requirements of \dref{heat-limit} hold.
+
+\textbf{The weak limit.} The swap is $Bv=v_1e_0+v_0e_1$. It preserves the norm, so the constant family is bounded, and it is self-adjoint,
+because $\ip{u}{Bv}=\conj{u_0}v_1+\conj{u_1}v_0=\ip{Bu}{v}$. For $\xi,\eta\in\CC$ and every $k$,
+$\ip{J\eta}{j_kB\adj{j_k}J\xi}=\conj{\eta}\xi\ip{e_0}{e_1}=0$. So the weak physical limit is $0$ (\dref{probe-family}).
+
+\textbf{The time translates.} The spectrum of $X_k$ is contained in $\{1,\ee^{-k}\}$, since $X_k-\lambda\one$ is diagonal with entries $1-\lambda$
+and $\ee^{-k}-\lambda$. Let $f\colon\CC\to\CC$ be any function. It is continuous on this finite set and agrees there with a polynomial
+$p(z)=c+dz$: a linear interpolation if $k\ge1$, and the constant $f(1)$ if $k=0$. By \tref{mathlib-cfc-calculus} the value
+$f(X_k)$ depends only on $f$ on the spectrum and is the ordinary one for polynomials. So $f(X_k)=c\one+dX_k$, and
+$f(X_k)e_0=f(1)e_0$, $f(X_k)e_1=f(\ee^{-k})e_1$.
+
+By \mref{strip-generator-calculus.basic}, the unitary of \dref{strip-unitary} satisfies $\Ug{X_k}{t}X_k=g_t(X_k)$ with
+$g_t(x)=x\,\ee^{-\ii t\log x}$ for $0<x\le1$. Here $g_t(1)=1$ and $g_t(\ee^{-k})=\ee^{-k}\ee^{\ii kt}$. Applied to $e_0$ the equation
+reads $\Ug{X_k}{t}e_0=e_0$. Applied to $e_1$ it reads $\ee^{-k}\Ug{X_k}{t}e_1=\ee^{-k}\ee^{\ii kt}e_1$. Hence
+\[
+ \Ug{X_k}{t}e_0=e_0,\qquad\Ug{X_k}{t}e_1=\ee^{\ii kt}e_1 .
+\]
+By \dref{time-translate}, $\ttr{X_k}{t}{B}=\Ug{X_k}{t}B\,\Ug{X_k}{-t}$. So
+\[
+ \ttr{X_k}{t}{B}e_0=\Ug{X_k}{t}e_1=\ee^{\ii kt}e_1,\qquad
+ \ttr{X_k}{t}{B}e_1=\ee^{-\ii kt}\Ug{X_k}{t}e_0=\ee^{-\ii kt}e_0 .
+\]
+Apply the first at time $s$ and then the second at time $t$: $\ttr{X_k}{t}{B}\ttr{X_k}{s}{B}e_0=\ee^{\ii ks}\ee^{-\ii kt}e_0$. The matrix element
+with $e_0$ is $\ee^{\ii k(s-t)}$, and it is $1$ at $s=t$.
+
+\textbf{The distributional limit.} Let $g\in L^1(\RR^2)$ and $w_k(t,s)=k(t-s)/(2\pi)$, a continuous linear functional on $\RR^2$. Then
+$\ee^{-2\pi\ii w_k(t,s)}=\ee^{\ii k(s-t)}$. With the maximum norm on $\RR^2$ the vector $(1,0)$ has norm $1$, so
+$\norm{w_k}\ge\abs{w_k(1,0)}=k/(2\pi)$. A compact subset of the dual is bounded, so it contains $w_k$ for no large $k$. Thus $w_k$
+leaves every compact set as $k\to\infty$. Lebesgue measure on $\RR^2$ is an additive Haar measure, and
+\tref{mathlib-riemann-lebesgue-vector} gives
+\[
+ \int_{\RR^2}g(t,s)\ee^{\ii k(s-t)}\,dt\,ds=\int_{\RR^2}\ee^{-2\pi\ii w_k(t,s)}g(t,s)\,dt\,ds\to0 .
+\]
+
+\textbf{The defect.} Let $\delta>0$. The formula \mref{thermal-escape-test.formula} in the basis $(e_0,e_1)$ has energies $E_0=0$ and $E_1=k$.
+The numbers $\abs{\ip{e_c}{Be_a}}^2$ are $1$ for $c\ne a$ and $0$ for $c=a$. The two remaining terms have weights $1$ and $\ee^{-k}$ and energy
+differences $k$ and $-k$. Since $\sinc$ is even,
+\[
+ \thd{X_k}{\delta}{B}=2(1+\ee^{-k})\big(1-\sinc(\delta k)\big).
+\]
+The definition gives the same value directly. With $D=\ttr{X_k}{t}{B}-B$ we have $De_0=(\ee^{\ii kt}-1)e_1$ and $De_1=(\ee^{-\ii kt}-1)e_0$, so
+$\Tr(X_k\adj{D}D)=(1+\ee^{-k})\abs{\ee^{\ii kt}-1}^2=2(1+\ee^{-k})(1-\cos kt)$, and the mean of $\cos kt$ over
+$[-\delta,\delta]$ is $\sinc(\delta k)$ (\dref{thermal-defect}).
+
+For $k\ge1$, $\abs{\sinc(\delta k)}=\abs{\sin(\delta k)}/(\delta k)\le1/(\delta k)$, which tends to $0$ as $k\to\infty$ because $\delta>0$ is fixed.
+Also $\ee^{-k}\to0$. So $\thd{X_k}{\delta}{B}\to2$ for every $\delta>0$.
+
+\textbf{The test fails.} Since $\adj{B}=B$, $\thd{X_k}{\delta}{B}+\thd{X_k}{\delta}{\adj{B}}\to4$ for every $\delta>0$. Suppose that the family were
+thermally continuous (\dref{thermal-continuity}). For $\varepsilon=1$ there would be $\delta_0>0$ such that for every
+$\delta\in(0,\delta_0)$ the sum is at most $1$ for all large $k$. Take $\delta=\delta_0/2$. The sum is also greater than $3$ for all large
+$k$, and some $k$ satisfies both. This is a contradiction, so $B$ is not thermally continuous. \qed
