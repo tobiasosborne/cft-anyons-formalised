@@ -51,4 +51,20 @@ theorem HeatLimit.eventually_norm_represented_sub_lt (P : HeatLimit l K G 𝓗) 
   rw [← hAB, ← map_sub]
   exact ((A θ i).le_of_opNorm_le ((hM θ i).trans (by linarith [le_abs_self M])) _).trans_lt hi
 
+/-- Uniformly bounded operators `W i t` on the comparison space that restrict to the strip
+unitaries of the stages converge on the embedded limit space to the strip unitaries of the limit
+heat, uniformly for `t` in a bounded interval. `module: represented-agreement.dynamics` -/
+theorem HeatLimit.tendsto_represented_stripUnitary (P : HeatLimit l K G 𝓗)
+    (W : ι → ℝ → G →L[ℂ] G) (M : ℝ) (hM : ∀ i t, ‖W i t‖ ≤ M)
+    (hW : ∀ i t (ψ : K i), W i t (P.emb i ψ) = P.emb i (stripUnitary (P.heat i) t ψ))
+    (T : ℝ) (ξ : 𝓗) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ t ∈ Set.Icc (-T) T,
+      ‖W i t (P.limitEmb ξ) - P.limitEmb (stripUnitary P.limitHeat t ξ)‖ < ε := by
+  intro ε hε
+  filter_upwards [P.eventually_norm_represented_sub_lt (fun t i ↦ W i t)
+      (fun t i ↦ stripUnitary (P.heat i) t) M (fun t i ↦ hM i t) (fun t i ↦ hW i t) ξ
+      (ε / 2) (half_pos hε), P.tendsto_stripUnitary T ξ (ε / 2) (half_pos hε)] with i h₁ h₂ t ht
+  exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans_lt
+    ((add_lt_add (h₁ t) (h₂ t ht)).trans_eq (add_halves ε))
+
 end CftAnyons
