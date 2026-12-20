@@ -296,6 +296,7 @@ import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
+import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
