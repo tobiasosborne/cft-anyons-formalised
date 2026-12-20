@@ -1,0 +1,171 @@
+\modulehead{trace-gap-stability}{Three traces within a common bulk factor of free values with a purity margin give a simple ground level, a gap and bounded sector bottoms}
+\begin{statement}
+\textbf{stability.} Let $X$ be a set, $I_+$ a nonempty finite set, and
+$I_-$ and each $I_x$ for $x\in X$ finite sets. Let $E^+_i$, $E^-_j$ and
+$E^x_j$ be real energies on $I_+$, $I_-$ and $I_x$ respectively. For
+$u\in\RR$ let
+\[
+ Z_+(u)=\sum_{i\in I_+}\ee^{-uE^+_i},\qquad
+ Z_-(u)=\sum_{j\in I_-}\ee^{-uE^-_j},\qquad
+ Z_x(u)=\sum_{j\in I_x}\ee^{-uE^x_j}.
+\]
+Let $s>0$ and $\beta,c\in\RR$. Let $Y_+,Y_-,Y'_+,Y'_-$ and $Y_x,Y'_x$
+for $x\in X$ be reals with $0\le Y_-\le Y_+$, $Y_+>0$, $Y'_-\ge0$,
+$Y'_+>0$ and $Y_x,Y'_x\ge0$ for all $x$. Assume the following bounds,
+with (R) and (R$'$) for every $x\in X$:
+\begin{align*}
+ (Y_++Y_-)\ee^{\beta-c}&\le Z_+(s)+Z_-(s)\le(Y_++Y_-)\ee^{\beta+c}
+   &&\text{(A)}\\
+ (Y_+-Y_-)\ee^{\beta-c}&\le Z_+(s)-Z_-(s)\le(Y_+-Y_-)\ee^{\beta+c}
+   &&\text{(P)}\\
+ Y_x\ee^{\beta-c}&\le Z_x(s)\le Y_x\ee^{\beta+c} &&\text{(R)}\\
+ (Y'_++Y'_-)\ee^{2\beta-c}&\le Z_+(2s)+Z_-(2s)\le(Y'_++Y'_-)\ee^{2\beta+c}
+   &&\text{(A$'$)}\\
+ (Y'_+-Y'_-)\ee^{2\beta-c}&\le Z_+(2s)-Z_-(2s)\le(Y'_+-Y'_-)\ee^{2\beta+c}
+   &&\text{(P$'$)}\\
+ Y'_x\ee^{2\beta-c}&\le Z_x(2s)\le Y'_x\ee^{2\beta+c} &&\text{(R$'$)}.
+\end{align*}
+Let $r_0,t_-,t_R\in\RR$ satisfy $r_0Y_+^2\le Y'_+$, $Y_-\le t_-Y_+$ and
+$Y_x\le t_RY_+$ for every $x$. Let $r=\ee^{-3c}r_0$ and assume $r>\tfrac12$.
+Let $a=(1+\sqrt{2r-1})/2$ and let $m\in\RR$ satisfy
+\[
+ \frac{1-a}{a}\le m,\qquad
+ \frac{\ee^c(t_-+(\ee^c-1))}{a}\le m,\qquad
+ \frac{\ee^{2c}t_R}{a}\le m .
+\]
+Then there is $i_0\in I_+$ with $E^+_{i_0}<E^+_i$ for all $i\ne i_0$.
+With $g=-s^{-1}\log m$, this same $i_0$ satisfies the following.
+\begin{enumerate}[label=(\roman*)]
+\item $E^+_{i_0}+g\le E^+_i$ for all $i\ne i_0$,
+      $E^+_{i_0}+g\le E^-_j$ for all $j\in I_-$, and
+      $E^+_{i_0}+g\le E^x_j$ for all $x\in X$ and $j\in I_x$.
+\item For every $x$ with $I_x$ nonempty and every $\tau>0$ with
+      $\tau Y'_+\le Y'_x$, the least of the $E^x_j$ is at most
+      $E^+_{i_0}+s^{-1}\log\big(\ee^{4c}t_R/(a\tau)\big)$.
+\item If $I_-$ is nonempty, then for every $\tau>\ee^c-1$ with
+      $\tau Y'_+\le Y'_-$, the least of the $E^-_j$ is at most
+      $E^+_{i_0}+s^{-1}\log\big(\ee^{2c}(t_-+(\ee^c-1))/(a(\tau-(\ee^c-1)))\big)$.
+\end{enumerate}
+Here $\log$ is Lean's real logarithm. This is PR111.4 for finite spectra
+with the trace comparison (T) and the free margins as hypotheses.
+\end{statement}
+
+\begin{proof}
+Let the data and hypotheses of \textbf{stability} be given. Let
+$d=\ee^c-1$, $b_-=\ee^c(t_-+d)$ and $b_R=\ee^{2c}t_R$.
+
+\step{1}{1} $a>0$ and, for every $u\in\RR$, $Z_+(u)>0$.
+Also $Z_-(u)>0$ if $I_-$ is nonempty, and $Z_x(u)>0$ if $I_x$ is nonempty.
+\pf The square root in $a$ is nonnegative. Each nonempty sum has positive terms.
+
+\step{1}{2} The following bounds hold, with the third and fourth for all $x$:
+\begin{align*}
+ \ee^{-3c}(Y'_+/Y_+^2)&\le Z_+(2s)/Z_+(s)^2,\\
+ Z_-(s)/Z_+(s)&\le \ee^c(Y_-/Y_++d),\\
+ Z_x(s)/Z_+(s)&\le \ee^{2c}(Y_x/Y_+),\\
+ \ee^{-2c}(Y'_x/Y'_+)&\le Z_x(2s)/Z_+(2s),\\
+ dY'_+\le Y'_- &\ \Longrightarrow\
+ \ee^{-c}(Y'_-/Y'_+-d)\le Z_-(2s)/Z_+(2s).
+\end{align*}
+\pf For each $x$, apply \mref{trace-margins.ratios} to the plus, minus and $x$
+sums and free values at $s$ and $2s$. Its premises are the sign and order hypotheses
+on the free values and (A), (P), (R), (A$'$), (P$'$), (R$'$), with bulk exponents
+$\beta$ and $2\beta$. Take the first, second and fifth bounds at any $x$ if $X$
+is nonempty. If $X$ is empty, take the third sum and its free value to be $0$
+at each temperature in one application. Their sign and comparison inequalities
+reduce to $0\le0$, and the other premises are as before.
+
+\step{1}{3} $rZ_+(s)^2\le Z_+(2s)$.
+\pf Divide $r_0Y_+^2\le Y'_+$ by $Y_+^2>0$ and multiply by $\ee^{-3c}>0$.
+Use the first bound of $\langle1\rangle2$ and multiply by $Z_+(s)^2>0$
+from $\langle1\rangle1$.
+
+\step{1}{4} $Z_-(s)\le b_-Z_+(s)$, and each $x\in X$ satisfies $Z_x(s)\le b_R Z_+(s)$.
+\pf Divide $Y_-\le t_-Y_+$ and $Y_x\le t_RY_+$ by $Y_+>0$.
+Use the resulting bounds in the second and third inequalities of $\langle1\rangle2$
+using $\ee^c,\ee^{2c}>0$, and multiply by $Z_+(s)>0$ from $\langle1\rangle1$.
+
+\step{1}{5} Let the other spectra be indexed by $\texttt{Option}\,X$,
+with $I_-,E^-$ at \texttt{none} and $I_x,E^x$ at $\texttt{some}\,x$.
+Let $t=\max\{b_-,b_R\}$. Every sum of this family at $s$ is at most $tZ_+(s)$, and $t/a\le m$.
+\pf The index sets are finite by hypothesis. Use $\langle1\rangle4$,
+$b_-,b_R\le t$ and $Z_+(s)>0$ from $\langle1\rangle1$ for the sum bounds.
+Since $a>0$, the last two bounds on $m$ give $b_-,b_R\le am$. Take their maximum and divide by $a$.
+
+\step{1}{6} There is $i_0\in I_+$ with $E^+_{i_0}<E^+_i$ for every
+$i\ne i_0$ and with the three bounds in (i).
+\pf Apply \mref{purity-gap.gap} to the nonempty finite $I_+$,
+$s>0$, $r>\tfrac12$, the purity bound $\langle1\rangle3$, the given
+formula for $a$, the family and bounds in $\langle1\rangle5$, and
+$(1-a)/a\le m$. Evaluate its other-sector inequality at \texttt{none}
+and at each $\texttt{some}\,x$.
+
+\step{1}{7} Let $i_0$ be the witness of $\langle1\rangle6$. Then
+$aZ_+(s)\le\ee^{-sE^+_{i_0}}$ and for each $i\ne i_0$,
+$\ee^{-s(E^+_i-E^+_{i_0})}\le(1-a)/a$.
+\pf Apply \mref{purity-gap.ground} with $I_+$, $s>0$, $r>\tfrac12$
+and $\langle1\rangle3$ to obtain a strict minimiser $i_1$. If $i_1\ne i_0$,
+its strict inequality and $\langle1\rangle6$ give $E^+_{i_1}<E^+_{i_0}<E^+_{i_1}$.
+Thus $i_1=i_0$. Use the formula for $a$ in the two bounds.
+
+\step{1}{8} Whenever (i) is evaluated at a level, $m>0$.
+\pf At $i\ne i_0$, the positive exponential in $\langle1\rangle7$
+is at most $(1-a)/a\le m$. If $j\in I_-$, then $0<Z_-(s)\le b_-Z_+(s)$
+by $\langle1\rangle1$ and $\langle1\rangle4$, so $b_->0$ and $m\ge b_-/a>0$.
+If $j\in I_x$, those steps give $0<Z_x(s)\le b_R Z_+(s)$, so $b_R>0$
+and $m\ge b_R/a>0$. For $m\le0$ all three bounds in (i) are vacuous.
+
+\step{1}{9} The witness $i_0$ satisfies (ii).
+\pf Let $x\in X$ have $I_x$ nonempty and let $\tau>0$ satisfy
+$\tau Y'_+\le Y'_x$. Let $\tau_2=\ee^{-2c}\tau$.
+
+\step{2}{1} $\tau_2>0$ and $\tau_2Z_+(2s)\le Z_x(2s)$.
+\pf Divide the lower free margin by $Y'_+>0$, multiply by
+$\ee^{-2c}>0$, use the fourth bound in $\langle1\rangle2$, and
+multiply by $Z_+(2s)>0$ from $\langle1\rangle1$.
+
+\step{2}{2} $b_R/(a\tau_2)=\ee^{4c}t_R/(a\tau)>0$.
+\pf By $\langle1\rangle1$ and $\langle1\rangle4$,
+$0<Z_x(s)\le b_R Z_+(s)$, so $b_R>0$. The denominator is positive
+by $\langle1\rangle1$ and $\langle2\rangle1$. Substitute $b_R$ and
+$\tau_2$ and use $\ee^{-2c}\ee^{4c}=\ee^{2c}$.
+
+\qedstep{2}
+\pf Apply \mref{purity-gap.bottom} with the nonempty $I_x$, $E^x$,
+$s\ge0$ from $s>0$, $i_0$, $a>0$ and its weight bound
+($\langle1\rangle1$, $\langle1\rangle7$), and $\tau_1=b_R$, $\tau_2$ as above.
+The trace bounds are $\langle1\rangle4$ and $\langle2\rangle1$.
+Take its minimising index and the log bound by $s>0$ and $\tau_2>0$,
+using the positive argument from $\langle2\rangle2$.
+
+\step{1}{10} The witness $i_0$ satisfies (iii).
+\pf Let $I_-$ be nonempty and let $\tau>d$ satisfy $\tau Y'_+\le Y'_-$.
+Let $\tau_2=\ee^{-c}(\tau-d)$.
+
+\step{2}{1} $\tau_2>0$ and $\tau_2Z_+(2s)\le Z_-(2s)$.
+\pf Since $Y'_+>0$, $dY'_+<\tau Y'_+\le Y'_-$, giving the premise of
+the fifth bound of $\langle1\rangle2$. Divide $\tau Y'_+\le Y'_-$ by
+$Y'_+$, subtract $d$, and multiply by $\ee^{-c}>0$. This gives
+$\tau_2\le\ee^{-c}(Y'_-/Y'_+-d)\le Z_-(2s)/Z_+(2s)$.
+Multiply by $Z_+(2s)>0$ from $\langle1\rangle1$. Positivity of
+$\tau_2$ follows from $\tau>d$.
+
+\step{2}{2} $b_-/(a\tau_2)=\ee^{2c}(t_-+d)/(a(\tau-d))>0$.
+\pf By $\langle1\rangle1$ and $\langle1\rangle4$,
+$0<Z_-(s)\le b_-Z_+(s)$, so $b_->0$. The denominator is positive
+by $\langle1\rangle1$ and $\langle2\rangle1$. Substitute $b_-$ and
+$\tau_2$ and use $\ee^{-c}\ee^{2c}=\ee^c$.
+
+\qedstep{2}
+\pf Apply \mref{purity-gap.bottom} with the nonempty $I_-$, $E^-$,
+$s\ge0$ from $s>0$, $i_0$, $a>0$ and its weight bound
+($\langle1\rangle1$, $\langle1\rangle7$), and $\tau_1=b_-$, $\tau_2$ as above.
+The trace bounds are $\langle1\rangle4$ and $\langle2\rangle1$.
+Take its minimising index and the log bound by $s>0$ and $\tau_2>0$,
+using the positive argument from $\langle2\rangle2$.
+
+\qedstep{1}
+\pf Combine $\langle1\rangle6$, $\langle1\rangle9$ and $\langle1\rangle10$
+for the same $i_0$. The log in (i) is covered by $\langle1\rangle8$.
+The bottom clause is vacuous if its sector is empty or no $\tau$ satisfies its premises.
+\end{proof}
