@@ -1,0 +1,89 @@
+id = "defect-identities"
+title = "The identities for d₁d₀ and d₂d₁ of the relative deformation complex at one refinement step with arbitrary defect, and their weighted bounds"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR108"]
+source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
+source_commit = "fcf0e13"
+lean_module = "CftAnyons.Results.Reconstruction.DefectIdentities"
+prover = ""
+reviewer = ""
+notes = '''PR108.6: the identities (8) and the two norm bounds, for one step of a tower. The differentials of the source act step by step: the only data shared between steps are the density change u, through the
+derivatives of the generators, and the coordinate changes α_l, each of which enters two neighbouring steps. So (8) for a tower is these identities at every step, with A = Ḋ_{l−1}(u), A′ = Ḋ_l(u) for one u and
+α₀ = α_{l−1}, α₁ = α_l. Upstream asked for this on 2026-12-20 (21:25): the algebraic identities at arbitrary defect first, the one-body derivative as an input, the puncture blocks kept.
+Naming: K is the coarse ring (the source's K_{l−1}) and K′ the fine one (K_l), as in mass-separation; D, D′ their generators, V : K → K′, E = D′V − VD. Here V is a continuous linear map with V†V = 1 where that
+is needed (mass-separation has a linear isometry).
+The derivative of the generator along a density change is an input. `first_generator` uses only that it is tD and tD′ at the two sizes for the change th + b⊗1 − 1⊗b (the source: Ḋ(h) = D and a divergence
+contributes 0; these two facts belong to the later module that defines the complex). `second_isometry` takes two self-adjoint operators A, A′.
+The puncture projections are finite families P_i on K and P′_i on K′ over one index type, with P_i idempotent and Σ P_i = 1 on the coarse space, and q(Y) = Y − Σ_i P′_i Y P_i. Orthogonality and self-adjointness
+of the projections, idempotence of the P′_i and Σ P′_i = 1 are not needed and not assumed.
+Each output has only the hypotheses it uses. The three components of d₁d₀: `first_generator` (tE + α₁E − Eα₀; no adjoint, so no completeness), `first_isometry` (0, from V†V = 1 and α† = −α),
+`first_puncture` (0). The two components of d₂d₁: `second_isometry` (E†v − v†E; needs V†V = 1 and A, A′, D, D′ self-adjoint) and `second_puncture` (0, in the form q(X) − D′q(v) + q(v)D = 0). `diagonal` is the
+common reason for the puncture components. `first_bound` and `second_bound` hold for every operator E in place of the defect and every p; the source has p = 3. The weighted norm is written out with the real
+functional calculus, as in mass-separation: |E|_p = ‖E W_p‖. In `first_bound` α₀ commutes with D, hence with W_p; in `second_bound` W_p is self-adjoint with norm at most 1.
+Not here: the graded spaces and the differentials as definitions, the statement "d₁d₀ and d₂d₁ vanish at an exact tower" for a tower (immediate from these at E = 0), and PR108.7 (iii). The mass functional is
+the module mass-functional.
+Checked by the advisor before the proof: every identity by expanding, and all eight outputs on 3000 random instances with block-diagonal data and a block-preserving isometry (identities to 3e-13; the two
+bounds on 12000 cases, also with a random E, no violation).'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "first_generator"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (V : K →L[ℂ] K') (t : ℝ) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀D : Commute α₀ D) (hα₁D : Commute α₁ D') : (t • D') ∘L V - V ∘L (t • D) + D' ∘L (α₁ ∘L V - V ∘L α₀) - (α₁ ∘L V - V ∘L α₀) ∘L D = t • (D' ∘L V - V ∘L D) + α₁ ∘L (D' ∘L V - V ∘L D) - (D' ∘L V - V ∘L D) ∘L α₀'''
+statement = '''Let $K$, $K'$ be complex inner product spaces, $D\in\BH{K}$, $D'\in\BH{K'}$, $V\colon K\to K'$ bounded and linear and $E=D'V-VD$. Let $t\in\RR$, $\alpha_0\in\BH{K}$ with $\comm{\alpha_0}{D}=0$ and $\alpha_1\in\BH{K'}$ with $\comm{\alpha_1}{D'}=0$, and put $v=\alpha_1V-V\alpha_0$. Then $(tD')V-V(tD)+D'v-vD=tE+\alpha_1E-E\alpha_0$. This is the generator component of $d_1d_0$ in (8) of PR108.6 at one step: the density change of $d_0(t,b,\alpha)$ has the derivatives $tD$ and $tD'$ of the two generators.'''
+lean = "CftAnyons.refinement_d1_d0_generator"
+
+[[output]]
+name = "first_isometry"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (V : K →L[ℂ] K') (hV : V† ∘L V = 1) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀ : α₀† = -α₀) (hα₁ : α₁† = -α₁) : V† ∘L (α₁ ∘L V - V ∘L α₀) + (α₁ ∘L V - V ∘L α₀)† ∘L V = 0'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $V\colon K\to K'$ linear with $\adj{V}V=\one$ (\dref{isometry}), $\alpha_0\in\BH{K}$ and $\alpha_1\in\BH{K'}$ with $\adj{\alpha_0}=-\alpha_0$ and $\adj{\alpha_1}=-\alpha_1$, and $v=\alpha_1V-V\alpha_0$. Then $\adj{V}v+\adj{v}V=0$. This is the isometry component of $d_1d_0$ in (8).'''
+lean = "CftAnyons.refinement_d1_d0_isometry"
+
+[[output]]
+name = "diagonal"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] {ι : Type*} [Fintype ι] (P : ι → K →L[ℂ] K) (P' : ι → K' →L[ℂ] K') (hP : ∀ i, P i ∘L P i = P i) (hsum : ∑ i, P i = 1) (Y : K →L[ℂ] K') (hY : ∀ i, Y ∘L P i = P' i ∘L Y) : Y - ∑ i, P' i ∘L Y ∘L P i = 0'''
+statement = '''Let $K$, $K'$ be complex inner product spaces. Let $I$ be a finite set and $(P_i)_{i\in I}$ in $\BH{K}$, $(P'_i)_{i\in I}$ in $\BH{K'}$ families with $P_i^2=P_i$ for every $i$ and $\sum_iP_i=\one$. For bounded linear $Y\colon K\to K'$ put $q(Y)=Y-\sum_iP'_iYP_i$. If $YP_i=P'_iY$ for every $i$, then $q(Y)=0$.'''
+lean = "CftAnyons.sub_sum_comp_eq_zero_of_intertwines"
+
+[[output]]
+name = "first_puncture"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (V : K →L[ℂ] K') {ι : Type*} [Fintype ι] (P : ι → K →L[ℂ] K) (P' : ι → K' →L[ℂ] K') (hP : ∀ i, P i ∘L P i = P i) (hsum : ∑ i, P i = 1) (hVP : ∀ i, V ∘L P i = P' i ∘L V) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀P : ∀ i, Commute α₀ (P i)) (hα₁P : ∀ i, Commute α₁ (P' i)) : (α₁ ∘L V - V ∘L α₀) - ∑ i, P' i ∘L (α₁ ∘L V - V ∘L α₀) ∘L P i = 0'''
+statement = '''Let $K$, $K'$ be complex inner product spaces and $V\colon K\to K'$ bounded and linear. Let $I$ be a finite set and $(P_i)_{i\in I}$ in $\BH{K}$, $(P'_i)_{i\in I}$ in $\BH{K'}$ families with $P_i^2=P_i$ for every $i$ and $\sum_iP_i=\one$. For bounded linear $Y\colon K\to K'$ put $q(Y)=Y-\sum_iP'_iYP_i$. Assume $VP_i=P'_iV$ for every $i$, and let $\alpha_0\in\BH{K}$ commute with every $P_i$ and $\alpha_1\in\BH{K'}$ with every $P'_i$. Then $q(\alpha_1V-V\alpha_0)=0$. This is the puncture component of $d_1d_0$ in (8).'''
+lean = "CftAnyons.refinement_d1_d0_puncture"
+
+[[output]]
+name = "second_isometry"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (hV : V† ∘L V = 1) (A : K →L[ℂ] K) (A' : K' →L[ℂ] K') (hA : IsSelfAdjoint A) (hA' : IsSelfAdjoint A') (v : K →L[ℂ] K') : V† ∘L (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) - (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D)† ∘L V - (D ∘L (V† ∘L v + v† ∘L V) - (V† ∘L v + v† ∘L V) ∘L D) = (D' ∘L V - V ∘L D)† ∘L v - v† ∘L (D' ∘L V - V ∘L D)'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}), $V\colon K\to K'$ linear with $\adj{V}V=\one$ and $E=D'V-VD$. Let $A\in\BH{K}$ and $A'\in\BH{K'}$ be self-adjoint and $v\colon K\to K'$ linear. Put $X=A'V-VA+D'v-vD$ and $J=\adj{V}v+\adj{v}V$. Then $\adj{V}X-\adj{X}V-\comm{D}{J}=\adj{E}v-\adj{v}E$. This is the first component of $d_2d_1$ in (8), with $A$ and $A'$ the derivatives of the two generators along one density change.'''
+lean = "CftAnyons.refinement_d2_d1_isometry"
+
+[[output]]
+name = "second_puncture"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (V : K →L[ℂ] K') {ι : Type*} [Fintype ι] (P : ι → K →L[ℂ] K) (P' : ι → K' →L[ℂ] K') (hP : ∀ i, P i ∘L P i = P i) (hsum : ∑ i, P i = 1) (hVP : ∀ i, V ∘L P i = P' i ∘L V) (hDP : ∀ i, Commute D (P i)) (hDP' : ∀ i, Commute D' (P' i)) (A : K →L[ℂ] K) (A' : K' →L[ℂ] K') (hAP : ∀ i, Commute A (P i)) (hAP' : ∀ i, Commute A' (P' i)) (v : K →L[ℂ] K') : ((A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) - ∑ i, P' i ∘L (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ∘L P i) - D' ∘L (v - ∑ i, P' i ∘L v ∘L P i) + (v - ∑ i, P' i ∘L v ∘L P i) ∘L D = 0'''
+statement = '''Let $K$, $K'$ be complex inner product spaces, $D\in\BH{K}$, $D'\in\BH{K'}$, $V\colon K\to K'$ bounded and linear and $E=D'V-VD$. Let $I$ be a finite set and $(P_i)_{i\in I}$ in $\BH{K}$, $(P'_i)_{i\in I}$ in $\BH{K'}$ families with $P_i^2=P_i$ for every $i$ and $\sum_iP_i=\one$. For bounded linear $Y\colon K\to K'$ put $q(Y)=Y-\sum_iP'_iYP_i$. Assume $VP_i=P'_iV$ for every $i$, that $D$ and $A\in\BH{K}$ commute with every $P_i$ and that $D'$ and $A'\in\BH{K'}$ commute with every $P'_i$. Let $v\colon K\to K'$ be bounded and linear and $X=A'V-VA+D'v-vD$. Then $q(X)-D'q(v)+q(v)D=0$. This is the second component of $d_2d_1$ in (8).'''
+lean = "CftAnyons.refinement_d2_d1_puncture"
+
+[[output]]
+name = "first_bound"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (p : ℕ) (E : K →L[ℂ] K') (t : ℝ) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀D : Commute α₀ D) : ‖(t • E + α₁ ∘L E - E ∘L α₀) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ (|t| + ‖α₁‖ + ‖α₀‖) * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $K'$ a complex inner product space, $D\in\BH{K}$ self-adjoint, $p\ge0$ an integer and $W_p$ the value at $D$ of the function $x\mapsto(1+\abs{x})^{-p}$ on $\RR$ in the continuous functional calculus. Let $E\colon K\to K'$ be bounded and linear, $t\in\RR$, $\alpha_0\in\BH{K}$ with $\comm{\alpha_0}{D}=0$ and $\alpha_1\in\BH{K'}$. Then $\norm{(tE+\alpha_1E-E\alpha_0)W_p}\le(\abs{t}+\norm{\alpha_1}+\norm{\alpha_0})\norm{EW_p}$. The source has $p=3$ and $E$ the defect.'''
+lean = "CftAnyons.norm_refinement_d1_d0_comp_le"
+
+[[output]]
+name = "second_bound"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (p : ℕ) (E v : K →L[ℂ] K') : ‖cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D ∘L (E† ∘L v - v† ∘L E) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ 2 * ‖v‖ * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$ self-adjoint, $p\ge0$ an integer and $W_p$ as in `first_bound`. Let $E,v\colon K\to K'$ be linear. Then $\norm{W_p(\adj{E}v-\adj{v}E)W_p}\le2\norm{v}\norm{EW_p}$.'''
+lean = "CftAnyons.norm_comp_refinement_d2_d1_comp_le"

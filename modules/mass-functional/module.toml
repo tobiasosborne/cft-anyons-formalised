@@ -1,0 +1,102 @@
+id = "mass-functional"
+title = "The mass functional of a refinement step: its value on the defect, its weighted bound, its response to a deformation and its rank-one cocycles"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR108"]
+source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
+source_commit = "fcf0e13"
+lean_module = "CftAnyons.Results.Reconstruction.MassFunctional"
+prover = ""
+reviewer = ""
+notes = '''PR108.7 (i), (ii), (9) and the one-step parts of (iii), for one step m → n of a tower, with the conventions of mass-separation and defect-identities: K coarse, K′ fine, D, D′ the generators, V : K → K′,
+E = D′V − VD, and for each sign s = ± a coarse vector ξ_s and a fine vector ξ′_s (in the source the bottom vectors of R_s at the two sizes). Upstream asked for it on 2026-12-20 (21:25): nonzero overlaps and matched
+bottoms kept distinct, the signed splitting and its derivative as inputs. In the Lean names p and m stand for the signs + and −.
+The mass functional Λ_V(X) = Σ_s (−s) Re(t_s⁻¹ ⟨ξ′_s, X ξ_s⟩), t_s = ⟨ξ′_s, V ξ_s⟩, is written out in each type as Re(t_−⁻¹⟨ξ′_−, Xξ_−⟩) − Re(t_+⁻¹⟨ξ′_+, Xξ_+⟩) with t_s spelled ⟪ξ′_s, V ξ_s⟫; no definition is introduced yet (it
+comes with the definitions of the complex). In Lean x⁻¹ = 0 for x = 0. `defect` and `defect_mass` need t_s ≠ 0 and assume it. `bound` and `prescribed` are true as typed also when an overlap vanishes, so they do
+not assume it. Under matching the overlap is the given number of modulus one.
+Each output has only the hypotheses it uses.
+`overlap`: ⟨ξ′, Eξ⟩ = (b′ − b)⟨ξ′, Vξ⟩ for one pair of eigenvectors; D′ self-adjoint moves D′ to the left, D need not be self-adjoint, V is any operator. `defect`: Λ(E) = (b′_− − b′_+) − (b_− − b_+), the change of
+the difference of the two bottoms, before the splittings are substituted. `defect_mass`: (i), = (n − m)μ under b_− − b_+ = mμ and b′_− − b′_+ = nμ (equation (5) of PR108.2 at the two sizes; m, n, μ are any reals).
+`bound`: for unit vectors, |Λ(X)| ≤ Σ_s |t_s|⁻¹(1 + |b_s|)^p |X|_p by mass-separation.weighted; no eigenvector property of ξ′_s and nothing about D′ is used. `response`: (9) with matched bottoms. For
+X = A′V − VA + D′v − vD, matching gives t_s⁻¹⟨ξ′_s, (A′V − VA)ξ_s⟩ = ⟨ξ′_s, A′ξ′_s⟩ − ⟨ξ_s, Aξ_s⟩ (from V†ξ′_s = t_s⁻¹ξ_s and conj(t_s⁻¹) = t_s) and ⟨ξ′_s, (D′v − vD)ξ_s⟩ = (b′_s − b_s)⟨ξ′_s, vξ_s⟩, while
+Eξ_s = (b′_s − b_s)t_sξ′_s gives |b′_s − b_s| = ‖Eξ_s‖ ≤ (1 + |b_s|)^p|E|_p (‖ξ_s‖ = 1 follows from matching). A and A′ need not be self-adjoint, since only real parts of expectations enter. `response_mass`: the
+source identifies ⟨ξ_s, Ḋ(u)ξ_s⟩ with the derivative of the simple bottom b_s (first-order perturbation theory) and the signed sums with m·dμ_h(u) and n·dμ_h(u) by (5); here these are the hypotheses hdm, hdn.
+`exact`: at D′V = VD the response is exact, without the eigenvector property of ξ′_s (it follows) and without D self-adjoint; with A = A′ = 0 the functional kills map changes, and with hdm, hdn it gives
+Λ(X) = (n − m)dμ, so Λ_l/(N_l − N_{l−1}) is the same number dμ_h(u) at every step of an exact matched tower: the first two claims of (iii). `prescribed`: X_r = r t_− |ξ′_−⟩⟨ξ_−| has V†X_r − X_r†V = 0 and
+Λ(X_r) = r, given matching of the minus bottom only and ξ_− ⊥ ξ_+ (different parity sectors in the source).
+Not here: q(X_r) = 0 (needs the vectors inside one puncture block and belongs with the complex), the lower bound L − 1 for the degree-two cohomology in (iii) (needs the complex as a definition),
+first-order perturbation theory, PR108.1–2 and the numerical bound M ≤ 2(2 + |x_m|)^3.
+Checked by the advisor before the proof: each output by expanding, including the conjugations under matching and the signs; `overlap`, `defect`, `exact` and `prescribed` on 4000 random instances to 3e-14,
+`bound` and `response` on 8000 cases with p from 0 to 4 and A, A′ not self-adjoint, no violation (largest ratio of the two sides of (9) seen: 0.75).'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "rank-one-operator"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "module"
+name = "weighted"
+ref = "mass-separation.weighted"
+type = "‖Xξ‖ ≤ ‖X(1+|D|)^{−p}‖ (1+|e|)^p ‖ξ‖ for Dξ = eξ"
+
+[[output]]
+name = "overlap"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (b b' : ℝ) (ξ : K) (ξ' : K') (hb : D ξ = (b : ℂ) • ξ) (hb' : D' ξ' = (b' : ℂ) • ξ') : ⟪ξ', (D' ∘L V - V ∘L D) ξ⟫_ℂ = ((b' - b : ℝ) : ℂ) * ⟪ξ', V ξ⟫_ℂ'''
+statement = '''Let $K$ be a complex inner product space, $K'$ a finite-dimensional one, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}) and $V\colon K\to K'$ bounded and linear. Let $b,b'\in\RR$, $\xi\in K$ and $\xi'\in K'$ with $D\xi=b\xi$ and $D'\xi'=b'\xi'$. Then $\ip{\xi'}{(D'V-VD)\xi}=(b'-b)\ip{\xi'}{V\xi}$.'''
+lean = "CftAnyons.inner_defect_eigenvectors"
+
+[[output]]
+name = "defect"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (bp bm bp' bm' : ℝ) (ξp ξm : K) (ξp' ξm' : K') (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hbp' : D' ξp' = (bp' : ℂ) • ξp') (hbm' : D' ξm' = (bm' : ℂ) • ξm') (htp : ⟪ξp', V ξp⟫_ℂ ≠ 0) (htm : ⟪ξm', V ξm⟫_ℂ ≠ 0) : RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', (D' ∘L V - V ∘L D) ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', (D' ∘L V - V ∘L D) ξp⟫_ℂ) = (bm' - bp') - (bm - bp)'''
+statement = '''Let $K$ be a complex inner product space, $K'$ a finite-dimensional one, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint, $V\colon K\to K'$ bounded and linear and $E=D'V-VD$. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Let $b_\pm,b'_\pm\in\RR$ with $D\xi_s=b_s\xi_s$ and $D'\xi'_s=b'_s\xi'_s$, and assume $t_+\ne0$ and $t_-\ne0$. Then $\Lambda(E)=(b'_--b'_+)-(b_--b_+)$.'''
+lean = "CftAnyons.mass_functional_defect"
+
+[[output]]
+name = "defect_mass"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (bp bm bp' bm' : ℝ) (ξp ξm : K) (ξp' ξm' : K') (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hbp' : D' ξp' = (bp' : ℂ) • ξp') (hbm' : D' ξm' = (bm' : ℂ) • ξm') (htp : ⟪ξp', V ξp⟫_ℂ ≠ 0) (htm : ⟪ξm', V ξm⟫_ℂ ≠ 0) (μ m n : ℝ) (hm : bm - bp = m * μ) (hn : bm' - bp' = n * μ) : RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', (D' ∘L V - V ∘L D) ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', (D' ∘L V - V ∘L D) ξp⟫_ℂ) = (n - m) * μ'''
+statement = '''Let $K$ be a complex inner product space, $K'$ a finite-dimensional one, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint, $V\colon K\to K'$ bounded and linear and $E=D'V-VD$. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Let $b_\pm,b'_\pm\in\RR$ with $D\xi_s=b_s\xi_s$ and $D'\xi'_s=b'_s\xi'_s$, and assume $t_+\ne0$ and $t_-\ne0$. Let $\mu,m,n\in\RR$ with $b_--b_+=m\mu$ and $b'_--b'_+=n\mu$. Then $\Lambda(E)=(n-m)\mu$. This is PR108.7 (i), with the exact splittings (5) of PR108.2 at the two sizes as hypotheses.'''
+lean = "CftAnyons.mass_functional_defect_eq_mul"
+
+[[output]]
+name = "bound"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (V : K →L[ℂ] K') (bp bm : ℝ) (ξp ξm : K) (ξp' ξm' : K') (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hξp : ‖ξp‖ = 1) (hξm : ‖ξm‖ = 1) (hξp' : ‖ξp'‖ = 1) (hξm' : ‖ξm'‖ = 1) (p : ℕ) (X : K →L[ℂ] K') : |RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', X ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', X ξp⟫_ℂ)| ≤ (‖⟪ξp', V ξp⟫_ℂ‖⁻¹ * (1 + |bp|) ^ p + ‖⟪ξm', V ξm⟫_ℂ‖⁻¹ * (1 + |bm|) ^ p) * ‖X ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $K'$ a complex inner product space, $D\in\BH{K}$ self-adjoint, $V\colon K\to K'$ bounded and linear, $p\ge0$ an integer and $W_p$ the value at $D$ of the function $x\mapsto(1+\abs{x})^{-p}$ on $\RR$ in the continuous functional calculus. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Let the four vectors have norm $1$ and $b_\pm\in\RR$ with $D\xi_s=b_s\xi_s$. Then $\abs{\Lambda(X)}\le\big(\abs{t_+}^{-1}(1+\abs{b_+})^p+\abs{t_-}^{-1}(1+\abs{b_-})^p\big)\norm{XW_p}$ for every bounded linear $X\colon K\to K'$. For $\abs{t_\pm}=1$ and $p=3$ this is $\abs{\Lambda(X)}\le M\abs{X}_3$ of PR108.7 (ii).'''
+lean = "CftAnyons.abs_mass_functional_le"
+
+[[output]]
+name = "response"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (hV : V† ∘L V = 1) (bp bm bp' bm' : ℝ) (ξp ξm : K) (ξp' ξm' : K') (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hbp' : D' ξp' = (bp' : ℂ) • ξp') (hbm' : D' ξm' = (bm' : ℂ) • ξm') (tp tm : ℂ) (htp : ‖tp‖ = 1) (htm : ‖tm‖ = 1) (hVp : V ξp = tp • ξp') (hVm : V ξm = tm • ξm') (hξp' : ‖ξp'‖ = 1) (hξm' : ‖ξm'‖ = 1) (p : ℕ) (A : K →L[ℂ] K) (A' : K' →L[ℂ] K') (v : K →L[ℂ] K') : |(RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ξp⟫_ℂ)) - ((RCLike.re ⟪ξm', A' ξm'⟫_ℂ - RCLike.re ⟪ξm, A ξm⟫_ℂ) - (RCLike.re ⟪ξp', A' ξp'⟫_ℂ - RCLike.re ⟪ξp, A ξp⟫_ℂ))| ≤ ((1 + |bp|) ^ p + (1 + |bm|) ^ p) * ‖v‖ * ‖(D' ∘L V - V ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint, $V\colon K\to K'$ linear with $\adj{V}V=\one$ (\dref{isometry}), $E=D'V-VD$, $p\ge0$ an integer and $W_p$ the value at $D$ of $x\mapsto(1+\abs{x})^{-p}$ in the continuous functional calculus. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Assume matched bottoms: $\norm{\xi'_\pm}=1$ and $V\xi_s=t_s\xi'_s$ with complex numbers of modulus $\abs{t_s}=1$ for both $s$ (then $t_s=\ip{\xi'_s}{V\xi_s}$). Let $b_\pm,b'_\pm\in\RR$ with $D\xi_s=b_s\xi_s$ and $D'\xi'_s=b'_s\xi'_s$. Let $A\in\BH{K}$, $A'\in\BH{K'}$ and $v\colon K\to K'$ linear, $X=A'V-VA+D'v-vD$, $a_s=\RePart\ip{\xi_s}{A\xi_s}$ and $a'_s=\RePart\ip{\xi'_s}{A'\xi'_s}$. Then $\big|\Lambda(X)-\big((a'_--a_-)-(a'_+-a_+)\big)\big|\le\big((1+\abs{b_+})^p+(1+\abs{b_-})^p\big)\norm{v}\norm{EW_p}$. This is (9) of PR108.7 before the expectations are identified with derivatives of the bottoms.'''
+lean = "CftAnyons.abs_mass_functional_response_sub_le"
+
+[[output]]
+name = "response_mass"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (hV : V† ∘L V = 1) (bp bm bp' bm' : ℝ) (ξp ξm : K) (ξp' ξm' : K') (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hbp' : D' ξp' = (bp' : ℂ) • ξp') (hbm' : D' ξm' = (bm' : ℂ) • ξm') (tp tm : ℂ) (htp : ‖tp‖ = 1) (htm : ‖tm‖ = 1) (hVp : V ξp = tp • ξp') (hVm : V ξm = tm • ξm') (hξp' : ‖ξp'‖ = 1) (hξm' : ‖ξm'‖ = 1) (p : ℕ) (A : K →L[ℂ] K) (A' : K' →L[ℂ] K') (v : K →L[ℂ] K') (dμ m n : ℝ) (hdm : RCLike.re ⟪ξm, A ξm⟫_ℂ - RCLike.re ⟪ξp, A ξp⟫_ℂ = m * dμ) (hdn : RCLike.re ⟪ξm', A' ξm'⟫_ℂ - RCLike.re ⟪ξp', A' ξp'⟫_ℂ = n * dμ) : |(RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ξp⟫_ℂ)) - (n - m) * dμ| ≤ ((1 + |bp|) ^ p + (1 + |bm|) ^ p) * ‖v‖ * ‖(D' ∘L V - V ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint, $V\colon K\to K'$ linear with $\adj{V}V=\one$ (\dref{isometry}), $E=D'V-VD$, $p\ge0$ an integer and $W_p$ the value at $D$ of $x\mapsto(1+\abs{x})^{-p}$ in the continuous functional calculus. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Assume matched bottoms: $\norm{\xi'_\pm}=1$ and $V\xi_s=t_s\xi'_s$ with complex numbers of modulus $\abs{t_s}=1$ for both $s$ (then $t_s=\ip{\xi'_s}{V\xi_s}$). Let $b_\pm,b'_\pm\in\RR$ with $D\xi_s=b_s\xi_s$ and $D'\xi'_s=b'_s\xi'_s$. Let $A\in\BH{K}$, $A'\in\BH{K'}$ and $v\colon K\to K'$ linear, $X=A'V-VA+D'v-vD$, $a_s=\RePart\ip{\xi_s}{A\xi_s}$ and $a'_s=\RePart\ip{\xi'_s}{A'\xi'_s}$. Let $d\mu,m,n\in\RR$ with $a_--a_+=m\,d\mu$ and $a'_--a'_+=n\,d\mu$. Then $\abs{\Lambda(X)-(n-m)\,d\mu}\le\big((1+\abs{b_+})^p+(1+\abs{b_-})^p\big)\norm{v}\norm{EW_p}$. This is (9) of PR108.7, with the derivative of the signed splitting at the two sizes as hypotheses.'''
+lean = "CftAnyons.abs_mass_functional_response_sub_mul_le"
+
+[[output]]
+name = "exact"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD' : IsSelfAdjoint D') (V : K →L[ℂ] K') (hV : V† ∘L V = 1) (hE : D' ∘L V = V ∘L D) (bp bm : ℝ) (ξp ξm : K) (ξp' ξm' : K') (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (tp tm : ℂ) (htp : ‖tp‖ = 1) (htm : ‖tm‖ = 1) (hVp : V ξp = tp • ξp') (hVm : V ξm = tm • ξm') (hξp' : ‖ξp'‖ = 1) (hξm' : ‖ξm'‖ = 1) (A : K →L[ℂ] K) (A' : K' →L[ℂ] K') (v : K →L[ℂ] K') : RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', (A' ∘L V - V ∘L A + D' ∘L v - v ∘L D) ξp⟫_ℂ) = ((RCLike.re ⟪ξm', A' ξm'⟫_ℂ - RCLike.re ⟪ξm, A ξm⟫_ℂ) - (RCLike.re ⟪ξp', A' ξp'⟫_ℂ - RCLike.re ⟪ξp, A ξp⟫_ℂ))'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint and $V\colon K\to K'$ linear with $\adj{V}V=\one$ and $D'V=VD$. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Assume matched bottoms: $\norm{\xi'_\pm}=1$ and $V\xi_s=t_s\xi'_s$ with complex numbers of modulus $\abs{t_s}=1$ for both $s$ (then $t_s=\ip{\xi'_s}{V\xi_s}$). Let $b_\pm\in\RR$ with $D\xi_s=b_s\xi_s$. Let $A\in\BH{K}$, $A'\in\BH{K'}$ and $v\colon K\to K'$ linear, $X=A'V-VA+D'v-vD$, $a_s=\RePart\ip{\xi_s}{A\xi_s}$ and $a'_s=\RePart\ip{\xi'_s}{A'\xi'_s}$. Then $\Lambda(X)=(a'_--a_-)-(a'_+-a_+)$. In particular $\Lambda(D'v-vD)=0$: at an exact step the functional kills map changes, the first claim of PR108.7 (iii).'''
+lean = "CftAnyons.mass_functional_response_of_exact"
+
+[[output]]
+name = "prescribed"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (V : K →L[ℂ] K') (hV : V† ∘L V = 1) (ξp ξm : K) (ξp' ξm' : K') (tm : ℂ) (htm : ‖tm‖ = 1) (hVm : V ξm = tm • ξm') (hξm' : ‖ξm'‖ = 1) (hort : ⟪ξm, ξp⟫_ℂ = 0) (r : ℝ) : V† ∘L (((r : ℂ) * tm) • InnerProductSpace.rankOne ℂ ξm' ξm) - (((r : ℂ) * tm) • InnerProductSpace.rankOne ℂ ξm' ξm)† ∘L V = 0 ∧ RCLike.re ((⟪ξm', V ξm⟫_ℂ)⁻¹ * ⟪ξm', (((r : ℂ) * tm) • InnerProductSpace.rankOne ℂ ξm' ξm) ξm⟫_ℂ) - RCLike.re ((⟪ξp', V ξp⟫_ℂ)⁻¹ * ⟪ξp', (((r : ℂ) * tm) • InnerProductSpace.rankOne ℂ ξm' ξm) ξp⟫_ℂ) = r'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $V\colon K\to K'$ linear with $\adj{V}V=\one$. For vectors $\xi_+,\xi_-\in K$ and $\xi'_+,\xi'_-\in K'$ put $t_s=\ip{\xi'_s}{V\xi_s}$ for $s=\pm$, and for bounded linear $X\colon K\to K'$ let $\Lambda(X)=\RePart\big(t_-^{-1}\ip{\xi'_-}{X\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{X\xi_+}\big)$, the mass functional of PR108.7 (a term with $t_s=0$ is read as $0$, as in Lean). Assume $\norm{\xi'_-}=1$, $V\xi_-=t\xi'_-$ with $\abs{t}=1$, and $\ip{\xi_-}{\xi_+}=0$. For $r\in\RR$ let $X_r=rt\,R$ with $R$ the rank-one operator $z\mapsto\ip{\xi_-}{z}\xi'_-$ (\dref{rank-one-operator}). Then $\adj{V}X_r-\adj{X_r}V=0$ and $\Lambda(X_r)=r$. These are the cocycles with prescribed values in the proof of PR108.7 (iii).'''
+lean = "CftAnyons.mass_functional_rankOne"
