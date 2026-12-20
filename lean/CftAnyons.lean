@@ -190,6 +190,7 @@ import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.ThermalMatrixElements
+import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -304,6 +305,7 @@ import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.OutputFromBands
+import CftAnyons.Results.Limits.OutputWords
 import CftAnyons.Results.Limits.ProtectedBand
 import CftAnyons.Results.Limits.ProtectedBand.Band
 import CftAnyons.Results.Limits.ProtectedBand.Common
