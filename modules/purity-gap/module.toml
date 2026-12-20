@@ -1,0 +1,56 @@
+id = "purity-gap"
+title = "A purity above one half at one temperature gives a simple ground level, a gap and bounded bottoms of the other sectors"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR111"]
+source_files = ["research/reconstruction/ising-quartic.md", "research/reviews/reconstruction/ising-quartic.md"]
+source_commit = "8743be0"
+lean_module = "CftAnyons.Results.Reconstruction.PurityGap"
+prover = ""
+reviewer = ""
+notes = '''PR111.2, equation (3) with its steps ⟨1⟩1 and ⟨1⟩2, and the spectral part of PR111.4 ⟨1⟩2, for abstract finite spectra. Upstream asked for this first on 2026-12-20: the finite two-temperature
+trace-to-gap implication, with the trace margins supplied.
+Form of the statement. A sector is a finite family of real energies E : ι → ℝ, with multiplicity, and Z(u) = Σ_i e^{−uE_i}. No operator, no trace and no puncture appears: for a self-adjoint operator on a
+finite-dimensional space Z(u) is the trace of its heat (ForMathlib `trace_exp_neg_smul_eq_sum`), and an operator form can be a later module. The hypothesis r Z(s)² ≤ Z(2s) is the source's r ≥ r_* without a
+division. All ratios are invariant under a common shift of the energies, so the source's subtraction e_n and its factor n are absorbed in E and s.
+`ground` is ⟨1⟩1 with the strictness: the Gibbs weights p_i = e^{−sE_i}/Z(s) have Σ p_i² ≥ r, so the largest is at least r > 1/2, it is attained once, and p ≥ a = (1 + √(2r − 1))/2 from
+r ≤ p² + (1 − p)². Its last clause is the first half of ⟨1⟩2, with (1 − a)/a = (1 − √(2r − 1))/(1 + √(2r − 1)).
+`sector` is the second half of ⟨1⟩2 for one other sector, with any a > 0 for which a Z(s) ≤ e^{−sE_{i₀}}; it needs no sign of s or of t.
+`gap` is (3): for every m ≥ max{(1 − a)/a, t/a} all other levels of all sectors are at least E_{i₀} − s⁻¹ log m. The other sectors are a family over an arbitrary index type, each with heat at most t Z(s).
+If m ≤ 0 there is no other level, so the statement is true with Lean's log 0 = 0. `threshold` records 1/2 < a ≤ 1 and max{(1 − a)/a, t/a} < 1 for t < a, so that g = −s⁻¹ log m > 0 for
+m = max{…} > 0, as (3) says. The hypothesis r ≤ 1 there follows from the hypothesis of `ground` and is stated because `threshold` is about numbers only.
+`bottom` is the spectral part of PR111.4 ⟨1⟩2: Z′(2s) ≤ e^{−s min E′} Z′(s), Z(2s) ≥ e^{−2sE_{i₀}} and Z(s) ≤ e^{−sE_{i₀}}/a give a τ₂/τ₁ ≤ e^{−s(min E′ − E_{i₀})} when Z′(s) ≤ τ₁ Z(s) and τ₂ Z(2s) ≤ Z′(2s).
+For τ₂ ≤ 0 the bound is trivial. The source's bounds on τ₁ and τ₂ from the trace comparison are in the module trace-margins.
+Not here: the free values (4) of ⟨1⟩3, the choice of s₀ and η, the numbers at s = 4 and the counterexample ⟨1⟩5.
+Checked by the advisor by hand before the proof: each output, with ι of one element, with r = 1, with empty other sectors, and with t ≤ 0.'''
+
+[[output]]
+name = "ground"
+type = '''{ι : Type*} [Fintype ι] [Nonempty ι] (E : ι → ℝ) (s : ℝ) (hs : 0 < s) (r : ℝ) (hr : 1 / 2 < r) (h : r * (∑ i, Real.exp (-(s * E i))) ^ 2 ≤ ∑ i, Real.exp (-(2 * s * E i))) : ∃ i₀ : ι, (∀ i, i ≠ i₀ → E i₀ < E i) ∧ (1 + Real.sqrt (2 * r - 1)) / 2 * ∑ i, Real.exp (-(s * E i)) ≤ Real.exp (-(s * E i₀)) ∧ ∀ i, i ≠ i₀ → Real.exp (-(s * (E i - E i₀))) ≤ (1 - Real.sqrt (2 * r - 1)) / (1 + Real.sqrt (2 * r - 1))'''
+statement = '''Let $E_i\in\RR$ for $i$ in a nonempty finite set $I$, and $Z(u)=\sum_{i\in I}\ee^{-uE_i}$. Let $s>0$ and $r>\tfrac12$ with $r\,Z(s)^2\le Z(2s)$, and put $q=\sqrt{2r-1}$ and $a=(1+q)/2$. Then there is $i_0\in I$ with $E_{i_0}<E_i$ for all $i\ne i_0$, with $a\,Z(s)\le\ee^{-sE_{i_0}}$, and with $\ee^{-s(E_i-E_{i_0})}\le(1-q)/(1+q)$ for all $i\ne i_0$.'''
+lean = "CftAnyons.exists_gibbs_ground_of_purity"
+
+[[output]]
+name = "sector"
+type = '''{ι : Type*} [Fintype ι] (E : ι → ℝ) (s : ℝ) (i₀ : ι) (a : ℝ) (ha : 0 < a) (h₀ : a * ∑ i, Real.exp (-(s * E i)) ≤ Real.exp (-(s * E i₀))) {κ : Type*} [Fintype κ] (E' : κ → ℝ) (t : ℝ) (ht : ∑ j, Real.exp (-(s * E' j)) ≤ t * ∑ i, Real.exp (-(s * E i))) (j : κ) : Real.exp (-(s * (E' j - E i₀))) ≤ t / a'''
+statement = '''Let $E_i\in\RR$ for $i$ in a finite set $I$ and $E'_j\in\RR$ for $j$ in a finite set $I'$, with $Z(u)=\sum_{i\in I}\ee^{-uE_i}$ and $Z'(u)=\sum_{j\in I'}\ee^{-uE'_j}$. Let $s,t\in\RR$, $i_0\in I$ and $a>0$ with $a\,Z(s)\le\ee^{-sE_{i_0}}$ and $Z'(s)\le t\,Z(s)$. Then $\ee^{-s(E'_j-E_{i_0})}\le t/a$ for every $j\in I'$.'''
+lean = "CftAnyons.exp_neg_sector_sub_le"
+
+[[output]]
+name = "gap"
+type = '''{ι : Type*} [Fintype ι] [Nonempty ι] (E : ι → ℝ) (s : ℝ) (hs : 0 < s) (r : ℝ) (hr : 1 / 2 < r) (h : r * (∑ i, Real.exp (-(s * E i))) ^ 2 ≤ ∑ i, Real.exp (-(2 * s * E i))) (a : ℝ) (ha : a = (1 + Real.sqrt (2 * r - 1)) / 2) {α : Type*} {κ : α → Type*} [∀ x, Fintype (κ x)] (E' : ∀ x, κ x → ℝ) (t : ℝ) (ht : ∀ x, ∑ j, Real.exp (-(s * E' x j)) ≤ t * ∑ i, Real.exp (-(s * E i))) (m : ℝ) (hm₁ : (1 - a) / a ≤ m) (hm₂ : t / a ≤ m) : ∃ i₀ : ι, (∀ i, i ≠ i₀ → E i₀ < E i) ∧ (∀ i, i ≠ i₀ → E i₀ - s⁻¹ * Real.log m ≤ E i) ∧ ∀ x j, E i₀ - s⁻¹ * Real.log m ≤ E' x j'''
+statement = '''Let $I$, $E$, $Z$, $s$, $r$ and $a$ be as in `ground`. Let $E'_{x,j}\in\RR$ for $x$ in a set $X$ and $j$ in a finite set $I'_x$, and $t\in\RR$ with $\sum_{j\in I'_x}\ee^{-sE'_{x,j}}\le t\,Z(s)$ for every $x\in X$. Let $m\in\RR$ with $m\ge(1-a)/a$ and $m\ge t/a$. Then there is $i_0\in I$ with $E_{i_0}<E_i$ for all $i\ne i_0$, such that $E_i\ge E_{i_0}-s^{-1}\log m$ for all $i\ne i_0$ and $E'_{x,j}\ge E_{i_0}-s^{-1}\log m$ for all $x\in X$ and $j\in I'_x$. If $m\le0$, there are no such $i$ and no such $(x,j)$. This is PR111.2 (3) with $g=-s^{-1}\log m$.'''
+lean = "CftAnyons.exists_gap_of_purity"
+
+[[output]]
+name = "threshold"
+type = '''(r : ℝ) (hr : 1 / 2 < r) (hr1 : r ≤ 1) (a : ℝ) (ha : a = (1 + Real.sqrt (2 * r - 1)) / 2) (t : ℝ) (ht : t < a) : 1 / 2 < a ∧ a ≤ 1 ∧ 0 ≤ (1 - a) / a ∧ max ((1 - a) / a) (t / a) < 1'''
+statement = '''Let $\tfrac12<r\le1$, $a=(1+\sqrt{2r-1})/2$ and $t<a$. Then $\tfrac12<a\le1$, $(1-a)/a\ge0$ and $\max\{(1-a)/a,\,t/a\}<1$.'''
+lean = "CftAnyons.purity_threshold_lt_one"
+
+[[output]]
+name = "bottom"
+type = '''{ι : Type*} [Fintype ι] (E : ι → ℝ) (s : ℝ) (hs : 0 ≤ s) (i₀ : ι) (a : ℝ) (ha : 0 < a) (h₀ : a * ∑ i, Real.exp (-(s * E i)) ≤ Real.exp (-(s * E i₀))) {κ : Type*} [Fintype κ] [Nonempty κ] (E' : κ → ℝ) (τ₁ τ₂ : ℝ) (h₁ : ∑ j, Real.exp (-(s * E' j)) ≤ τ₁ * ∑ i, Real.exp (-(s * E i))) (h₂ : τ₂ * ∑ i, Real.exp (-(2 * s * E i)) ≤ ∑ j, Real.exp (-(2 * s * E' j))) : ∃ j : κ, (∀ j', E' j ≤ E' j') ∧ a * τ₂ / τ₁ ≤ Real.exp (-(s * (E' j - E i₀))) ∧ (0 < s → 0 < τ₂ → E' j ≤ E i₀ + s⁻¹ * Real.log (τ₁ / (a * τ₂)))'''
+statement = '''Let $I$, $I'$, $E$, $E'$, $Z$, $Z'$ be as in `sector`, with $I'$ nonempty. Let $s\ge0$, $i_0\in I$ and $a>0$ with $a\,Z(s)\le\ee^{-sE_{i_0}}$, and $\tau_1,\tau_2\in\RR$ with $Z'(s)\le\tau_1Z(s)$ and $\tau_2Z(2s)\le Z'(2s)$. Then there is $j\in I'$ with $E'_j\le E'_{j'}$ for all $j'\in I'$ and $a\tau_2/\tau_1\le\ee^{-s(E'_j-E_{i_0})}$. If $s>0$ and $\tau_2>0$, then $E'_j\le E_{i_0}+s^{-1}\log\big(\tau_1/(a\tau_2)\big)$.'''
+lean = "CftAnyons.exists_sector_bottom_le"
