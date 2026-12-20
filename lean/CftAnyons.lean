@@ -288,6 +288,7 @@ import CftAnyons.Results.Limits.TraceInBases.Basic
 import CftAnyons.Results.Limits.TraceInBases.Trace
 import CftAnyons.Results.Limits.FilterZeroOrder
 import CftAnyons.Results.Limits.FiniteRecords
+import CftAnyons.Results.Limits.GrowingGapSwap
 import CftAnyons.Results.Limits.HeatFunctions
 import CftAnyons.Results.Limits.HeatFunctions.Cfc
 import CftAnyons.Results.Limits.HeatFunctions.Proj
