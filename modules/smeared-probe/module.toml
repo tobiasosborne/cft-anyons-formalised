@@ -2,13 +2,14 @@ id = "smeared-probe"
 title = "The time smearing of a probe: existence, adjoint, continuity in time and its action on eigenvectors"
 kind = "proposition"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "cc80398eb068b5afa715e9b0b63067abc1bc1c03a271448e3ec59c090865e4fe"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.SmearedProbe"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''thermal-probes.md §3, first paragraph, the part on one Hilbert space: the smearing A(f) = ∫ f(t) A(t) dt exists as a bounded operator, ‖A(f)(t) − A(f)‖ ≤ ‖A‖ ‖f(· − t) − f‖₁, and on an eigenvector of
 energy E it is F(H − E) A with F(x) = ∫ f(t) e^{itx} dt. The convergence along a heat limit is the module smeared-convergence.
 The definition (database entry smeared-probe) is by the integrals of vectors W ξ = ∫ f(t) B_t ξ dt: t ↦ B_t is continuous in the strong topology only, by output-words.continuity. `apply` proves that this W exists.
@@ -17,7 +18,8 @@ m_E(y) = ∫ f(t) e^{-it(E + log y)} dt for 0 < y ≤ 1, which is the source's F
 `multiplier` needs the eigenvectors of X to span a dense subspace, which holds when X has finite extended trace norm (the limit heat, and every operator on a finite-dimensional space): the bands of X above a
 regular threshold have finite rank (heat-bands.regular), are invariant, and exhaust every vector (heat-bands.limit_tail with extended-trace-norm.norm). The library has no spectral theorem in infinite dimension.
 The functions of X are written as in heat-functions.functions: for g ∈ C([0,1]) the operator g(X) is the complex functional calculus of z ↦ g̃(Re z), with g̃ the extension of g that is constant outside [0,1].
-In `multiplier` the continuous g is any function with the stated values on (0,1]; its value at 0 is then 0.'''
+In `multiplier` the continuous g is any function with the stated values on (0,1]; its value at 0 is then 0.
+After review-1 (advisor, 2026-12-20): the outputs `eigenvector` (step ⟨1⟩12) and `eigenvectors` (step ⟨1⟩14) and the integrability in the first part of `multiplier` (step ⟨1⟩15) were proved but not stated; smeared-convergence needs all three.'''
 
 [[input]]
 kind = "definition"
@@ -110,7 +112,19 @@ statement = '''Let $f\in L^1(\RR)$ and $E\in\RR$. The function $m_E$ on $[0,1]$ 
 lean = "CftAnyons.exists_smearing_symbol"
 
 [[output]]
+name = "eigenvector"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (y : ℝ) (hy : 0 < y) (ζ : H) (hζ : X ζ = (y : ℂ) • ζ) (t : ℝ) : stripUnitary X t ζ = Complex.exp (-(t * Real.log y) * Complex.I) • ζ'''
+statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space $H$, $y>0$ real and $\zeta\in H$ with $X\zeta=y\zeta$. Then $\Ug{X}{t}\zeta=\ee^{-\ii t\log y}\zeta$ for every $t\in\RR$ (\dref{strip-unitary}).'''
+lean = "CftAnyons.stripUnitary_apply_of_apply_eq_smul"
+
+[[output]]
+name = "eigenvectors"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (hT : extendedTraceNorm X ≠ ⊤) : Dense (Submodule.span ℂ {ζ : H | ∃ y : ℝ, 0 < y ∧ y ≤ 1 ∧ X ζ = (y : ℂ) • ζ} : Set H)'''
+statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space $H$ with $\xtnorm{X}<\infty$ (\dref{extended-trace-norm}). Then the linear span of the vectors $\zeta\in H$ with $X\zeta=y\zeta$ for some real $0<y\le1$ is dense in $H$.'''
+lean = "CftAnyons.dense_span_eigenvectors_of_extendedTraceNorm"
+
+[[output]]
 name = "multiplier"
-type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (hT : extendedTraceNorm X ≠ ⊤) (f : ℝ → ℂ) (hf : Integrable f) (E : ℝ) (g : C(Set.Icc (0:ℝ) 1, ℂ)) (hg : ∀ y : Set.Icc (0:ℝ) 1, 0 < (y : ℝ) → g y = ∫ t, f t * Complex.exp (-(t * (E + Real.log y)) * Complex.I)) : (∀ ζ, ∫ t, (f t * Complex.exp (-(t * E) * Complex.I)) • stripUnitary X t ζ = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X ζ) ∧ ∀ (B : H →L[ℂ] H) (ξ : H), X ξ = (Real.exp (-E) : ℂ) • ξ → smearedProbe X B f ξ = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X (B ξ)'''
-statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space $H$ with $\xtnorm{X}<\infty$, $f\in L^1(\RR)$, $E\in\RR$, and $m_E\in\Cont{[0,1]}$ the function of `symbol`. Then $\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt=m_E(X)\zeta$ for every $\zeta\in H$. Hence for every $B\in\BH{H}$ and every $\xi$ with $X\xi=\ee^{-E}\xi$: $\smear{X}{B}{f}\xi=m_E(X)B\xi$.'''
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (hT : extendedTraceNorm X ≠ ⊤) (f : ℝ → ℂ) (hf : Integrable f) (E : ℝ) (g : C(Set.Icc (0:ℝ) 1, ℂ)) (hg : ∀ y : Set.Icc (0:ℝ) 1, 0 < (y : ℝ) → g y = ∫ t, f t * Complex.exp (-(t * (E + Real.log y)) * Complex.I)) : (∀ ζ, Integrable (fun t ↦ (f t * Complex.exp (-(t * E) * Complex.I)) • stripUnitary X t ζ) ∧ ∫ t, (f t * Complex.exp (-(t * E) * Complex.I)) • stripUnitary X t ζ = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X ζ) ∧ ∀ (B : H →L[ℂ] H) (ξ : H), X ξ = (Real.exp (-E) : ℂ) • ξ → smearedProbe X B f ξ = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X (B ξ)'''
+statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space $H$ with $\xtnorm{X}<\infty$, $f\in L^1(\RR)$, $E\in\RR$, and $m_E\in\Cont{[0,1]}$ any continuous function with $m_E(y)=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$, for instance the one of `symbol`. Then for every $\zeta\in H$ the map $t\mapsto f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta$ is Bochner integrable and $\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt=m_E(X)\zeta$. Hence for every $B\in\BH{H}$ and every $\xi$ with $X\xi=\ee^{-E}\xi$: $\smear{X}{B}{f}\xi=m_E(X)B\xi$.'''
 lean = "CftAnyons.smearedProbe_apply_eigenvector"
