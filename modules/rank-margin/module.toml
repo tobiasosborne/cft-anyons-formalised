@@ -2,13 +2,14 @@ id = "rank-margin"
 title = "A refinement inequality at the first power propagates a bound on the number of low eigenvalues in a sector"
 kind = "proposition"
 strand = "reconstruction"
-status = "open"
+status = "accepted"
+accepted_sha256 = "02cbf780423775c87011d476461922752c7f2c47c66a4b4ebed6cf2fedf0297e"
 rows = ["PR95"]
 source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
 source_commit = "3f1acb2"
 lean_module = "CftAnyons.Results.Reconstruction.RankMargin"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''PR95.1, the rank assertion (4) with its proof ⟨1⟩2 ⟨2⟩QED, at the first power p = 1 (which suffices for §1 of the source), stated without the lattice in the conventions of refinement-gap: finite-dimensional
 spaces, an isometry U : K → E ⊗ F into predecessor ⊗ detail, B = D′ ⊗ 1 + c 1 ⊗ N, and the inequality (1) as U†(1 + B)U ≤ (1 + ε)(1 + D). Upstream asked for it on 2026-12-20.
 How "at most b unit eigenvalues are below w" is said. S is the unit puncture, any linear subspace. The statement used along the chain is a form bound: there is a subspace P with dim P ≤ b such that the form
@@ -27,6 +28,11 @@ and 1 + w_* ≥ 0; then r ≤ (∏_{j<k}(1 + ε_j))⁻¹. The source's w′ = r(
 refinement-gap.chain with refinement-gap.simple. Nothing is assumed about D_L beyond the inequality.
 The sign of r is not assumed (the prover found r > 0 unused, and the advisor removed it before the review): 1 + w_* ≥ 0 gives r(1 + w_*) ≤ A_k(1 + w_*) for every real r ≤ A_k. In refinement-gap.chain
 r > 0 is needed because g_* has no sign there.
+After review-1 (advisor, 2026-12-20). (i) How a consumer should say "at most b eigenvalues of D below v in S": as (b) "every subspace Q ⊆ S on which the form of D is below v off zero has dim Q ≤ b". For a
+self-adjoint D and an invariant S this is equivalent to the form statement (a) "there is P with dim P ≤ b and the form at least v on the vectors of S orthogonal to P": `count` is (a) ⇒ (b), and `split` is
+(b) ⇒ (a), since its P is such a Q. No output mentions eigenvalues literally; k orthonormal eigenvectors in S with eigenvalues below v span a Q of dimension k, which is how PR95.2 ⟨1⟩4 uses (4) with b = 2.
+(ii) Scope. §2 of the source uses (4) under (1) with p = 11. This module covers that use when (1) also holds at p = 1, which PR95.4 provides (it states (1) for p = 1 and for p = 11, each with its own ε_n).
+(iii) ‖ω‖ = 1 is not needed for the truth of `tensor` and `step` (every hypothesis is homogeneous in ω); it is kept, as in refinement-gap, and the proof uses it.
 Not here: odd p > 1 (the form argument needs the first power; odd powers need the ordered eigenvalues of the restrictions), and the formula (2) for r (refinement-gap.product).
 Checked by the advisor before the proof: `tensor` on 2355 random instances with random subspaces S′, P′ and w equal to or below the least form value, no violation and the bound attained; the other outputs by
 hand, including P′ = 0, S′ = 0, S′ = E, w < 0 in `tensor` and `step`, L = 0 and ε = 0 in `chain`.'''
