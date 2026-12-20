@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 Tobias Osborne. All rights reserved.
+Released under AGPL 3.0 license as described in the file LICENSE.
+Authors: Tobias Osborne
+-/
+module
+
+public import CftAnyons.ForMathlib.HeatTraceEigenbasis
+public import CftAnyons.ForMathlib.OperatorTraceEigenbasis
+public import CftAnyons.Results.Reconstruction.TraceGapStability
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+
+/-! # Spectral and trace bounds for parity sectors -/
+
+@[expose] public section
+
+open scoped InnerProduct InnerProductSpace
+open ContinuousLinearMap Module
+
+namespace CftAnyons
+
+local instance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] : CompleteSpace H :=
+  FiniteDimensional.completeSpace ℂ H
+
+/-- A commuting operator preserves the eigenspaces of the other operator. -/
+private theorem mapsTo_eigenspace_of_commute {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] {S P : H →L[ℂ] H} (hSP : Commute S P) (z : ℂ) :
+    ∀ x ∈ Module.End.eigenspace (P : H →ₗ[ℂ] H) z,
+      S x ∈ Module.End.eigenspace (P : H →ₗ[ℂ] H) z := by
+  intro x hx
+  have hx' : P x = z • x := Module.End.mem_eigenspace_iff.mp hx
+  have h : S (P x) = P (S x) := DFunLike.congr_fun hSP.eq x
+  apply Module.End.mem_eigenspace_iff.mpr
+  change P (S x) = z • S x
+  rw [← h, hx', map_smul]
+
+/-- Commuting self-adjoint operators with an involutive parity have a joint orthonormal basis.
+`module: parity-sector-gap.eigenbasis` -/
+theorem exists_orthonormalBasis_sum_of_commute_involution {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (S P : H →L[ℂ] H) (hS : IsSelfAdjoint S) (hP :
+    IsSelfAdjoint P) (hP2 : P ∘L P = 1) (hSP : Commute S P) : ∃ (np nm : ℕ) (u : OrthonormalBasis
+    (Fin np ⊕ Fin nm) ℂ H) (Ep : Fin np → ℝ) (Em : Fin nm → ℝ), (∀ i, S (u (Sum.inl i)) = (Ep i :
+    ℂ) • u (Sum.inl i) ∧ P (u (Sum.inl i)) = u (Sum.inl i)) ∧ ∀ j, S (u (Sum.inr j)) = (Em j : ℂ)
+    • u (Sum.inr j) ∧ P (u (Sum.inr j)) = -u (Sum.inr j) := by
+  classical
+  let Vp := Module.End.eigenspace (P : H →ₗ[ℂ] H) 1
+  let Vm := Module.End.eigenspace (P : H →ₗ[ℂ] H) (-1)
+  have hp := hS.isSymmetric.restrict_invariant (mapsTo_eigenspace_of_commute hSP 1)
+  have hm := hS.isSymmetric.restrict_invariant (mapsTo_eigenspace_of_commute hSP (-1))
+  let bp : OrthonormalBasis (Fin (finrank ℂ Vp)) ℂ Vp := hp.eigenvectorBasis rfl
+  let bm : OrthonormalBasis (Fin (finrank ℂ Vm)) ℂ Vm := hm.eigenvectorBasis rfl
+  let v : Fin (finrank ℂ Vp) ⊕ Fin (finrank ℂ Vm) → H :=
+    Sum.elim (fun i ↦ (bp i : H)) (fun j ↦ (bm j : H))
+  have p_mem (x : Vp) : P (x : H) = x := by
+    simpa using Module.End.mem_eigenspace_iff.mp x.property
+  have m_mem (x : Vm) : P (x : H) = -(x : H) := by
+    simpa using Module.End.mem_eigenspace_iff.mp x.property
+  have horth (x : Vp) (y : Vm) : ⟪(x : H), (y : H)⟫_ℂ = 0 := by
+    have h := hP.isSymmetric (x : H) (y : H)
+    change ⟪P (x : H), (y : H)⟫_ℂ = ⟪(x : H), P (y : H)⟫_ℂ at h
+    rw [p_mem x, m_mem y, inner_neg_right] at h
+    exact CharZero.eq_neg_self_iff.mp h
+  have hv : Orthonormal ℂ v := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    rcases i with i | i <;> rcases j with j | j
+    · simpa only [v, Sum.elim_inl, Sum.inl.injEq, Submodule.coe_inner] using
+        orthonormal_iff_ite.mp bp.orthonormal i j
+    · simp [v, horth (bp i) (bm j)]
+    · simpa [v, inner_conj_symm] using congrArg star (horth (bp j) (bm i))
+    · simpa only [v, Sum.elim_inr, Sum.inr.injEq, Submodule.coe_inner] using
+        orthonormal_iff_ite.mp bm.orthonormal i j
+  have hspan : ⊤ ≤ Submodule.span ℂ (Set.range v) := by
+    intro x _
+    have hPx : P (P x) = x := DFunLike.congr_fun hP2 x
+    let xp : Vp := ⟨(2 : ℂ)⁻¹ • (x + P x), Module.End.mem_eigenspace_iff.mpr (by
+      change P ((2 : ℂ)⁻¹ • (x + P x)) = _
+      rw [map_smul, map_add, hPx, add_comm (P x), one_smul])⟩
+    let xm : Vm := ⟨(2 : ℂ)⁻¹ • (x - P x), Module.End.mem_eigenspace_iff.mpr (by
+      change P ((2 : ℂ)⁻¹ • (x - P x)) = _
+      rw [map_smul, map_sub, hPx, neg_one_smul, ← smul_neg, neg_sub])⟩
+    have hxp : (xp : H) ∈ Submodule.span ℂ (Set.range v) := by
+      have h := congrArg Vp.subtype (bp.sum_repr xp)
+      rw [map_sum] at h
+      change Vp.subtype xp ∈ Submodule.span ℂ (Set.range v)
+      rw [← h]
+      exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _
+        (Submodule.subset_span ⟨Sum.inl i, rfl⟩)
+    have hxm : (xm : H) ∈ Submodule.span ℂ (Set.range v) := by
+      have h := congrArg Vm.subtype (bm.sum_repr xm)
+      rw [map_sum] at h
+      change Vm.subtype xm ∈ Submodule.span ℂ (Set.range v)
+      rw [← h]
+      exact Submodule.sum_mem _ fun j _ ↦ Submodule.smul_mem _ _
+        (Submodule.subset_span ⟨Sum.inr j, rfl⟩)
+    have hsplit : (xp : H) + (xm : H) = x := by
+      change (2 : ℂ)⁻¹ • (x + P x) + (2 : ℂ)⁻¹ • (x - P x) = x
+      rw [← smul_add, add_add_sub_cancel, ← two_smul ℂ, smul_smul]
+      norm_num
+    exact hsplit ▸ Submodule.add_mem _ hxp hxm
+  refine ⟨_, _, OrthonormalBasis.mk hv hspan, hp.eigenvalues rfl, hm.eigenvalues rfl, ?_, ?_⟩
+  · intro i
+    simp only [OrthonormalBasis.coe_mk]
+    exact ⟨congrArg Vp.subtype (hp.apply_eigenvectorBasis rfl i), p_mem (bp i)⟩
+  · intro j
+    simp only [OrthonormalBasis.coe_mk]
+    exact ⟨congrArg Vm.subtype (hm.apply_eigenvectorBasis rfl j), m_mem (bm j)⟩
+
+end CftAnyons
