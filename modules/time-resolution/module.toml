@@ -2,24 +2,27 @@ id = "time-resolution"
 title = "One vanishing time resolution projects onto the physical space"
 kind = "theorem"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "346db3f1bfc2f1e4d794d7c49fd90d85af111bef81ef45d1c2aaed36ca828483"
 rows = ["L57"]
 source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
 source_commit = "d5f7a65"
 lean_module = "CftAnyons.Results.Limits.TimeResolution"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''physical-time.md §3, formula (4), for the actual evolution: there is a sequence ε_k ↓ 0 with ∫ f(u) U_k(ε_k u) du → P = J J* strongly on all of G. The choice precedes every choice of observable.
 Form of the statement. The integral is written with the rescaled kernel f_ε(t) = ε^{-1} f(t/ε), so ∫ f(u) U(εu) du = ∫ f_ε(t) U(t) dt; averaged-probes uses the same kernel. U^k_t = stripUnitary (X_k) t,
 with the fixed temperature absorbed as in the L60 modules. The source's f is nonnegative, of integral one and supported in [−1, 1]; only integrability and ∫ f = 1 are used.
-Stronger than the source in two ways, at no cost. (i) Robust: every slower sequence ε_k ≥ ε⁰_k with ε_k → 0 works too, so two kernels (f and its conjugate, for the adjoints) have a common sequence, the
-larger of the two. (ii) No separability of G and no diagonal choice over a dense list: at a fixed ε the convergence is in operator norm (heat-functions.functions), uniformly for ε in a compact subset of (0, ∞).
+Stronger than the source in two ways, at no cost. (i) Robust: every slower sequence ε_k ≥ ε⁰_k with ε_k → 0 works too, so finitely many kernels have a common sequence, the
+largest of their ε⁰. Two kernels occur, both integrable with integral one: conj f for the adjoint of an averaged probe (smeared-probe.adjoint; the hypothesis hres' of averaged-probes), and u ↦ conj f(−u) for the
+adjoint of the average in (4) itself, because the adjoint of ∫ f_ε(t) U_t dt is ∫ conj f_ε(−t) U_t dt (review 1, minor). (ii) No separability of G and no diagonal choice over a dense list: at a fixed ε the convergence is in operator norm (heat-functions.functions), uniformly for ε in a compact subset of (0, ∞).
 Only for sequences: along a principal filter no such ε exists, since ε_k → 0 with ε_k > 0 is then impossible.
-The represented evolution of the source follows with represented-agreement on physical vectors; on all of G it needs the dense union of the stages and is not stated here.
+The represented evolution of the source follows with represented-agreement on physical vectors. On all of G, and already for the represented form of (5), which uses (4) at A Jξ outside J𝓗, it needs
+‖(1 − j_k j_k*) ζ‖ → 0 for every ζ ∈ G, that is the dense union of the stages; then the difference in (4) is at most ‖f‖₁ ‖(1 − j_k j_k*) ζ‖ and no new width is needed. This is not stated here.
 The route. With F(x) = ∫ f(u) e^{-iux} du, continuous, bounded by ‖f‖₁, F(0) = 1 and F → 0 at infinity (Riemann–Lebesgue), the symbol of f_ε at energy 0 (smeared-probe.symbol) is g_ε(y) = F(ε log y) for
 0 < y ≤ 1 and g_ε(0) = 0. By smeared-probe.multiplier, ∫ f_ε(t) U_t ψ dt = g_ε(X) ψ, at the stages and on the limit. ε ↦ g_ε is continuous into C([0, 1]) on (0, ∞): F is uniformly continuous and vanishes at
 infinity. So {g_ε : a ≤ ε ≤ 1} is compact and heat-functions.functions gives sup over a ≤ ε ≤ 1 of ‖j_k g_ε(X_k) j_k* − J g_ε(X) J*‖ → 0 for every a > 0. Choose thresholds N_1 < N_2 < … with this
-supremum below 1/m for a = 1/m and k ≥ N_m, and ε⁰_k = 1/m on [N_m, N_{m+1}). Finally g_ε(X) → 1 strongly as ε → 0: on an eigenvector of eigenvalue y > 0 it is multiplication by F(ε log y) → 1, the span of
+supremum below 1/m for a = 1/m and k ≥ N_m, and ε⁰_k = 1/m on [N_m, N_{m+1}) (the proof takes 1/m for the greatest m ≤ k with n_m ≤ k, which needs no increasing thresholds). Finally g_ε(X) → 1 strongly as ε → 0: on an eigenvector of eigenvalue y > 0 it is multiplication by F(ε log y) → 1, the span of
 the eigenvectors is dense (smeared-probe.eigenvectors) and ‖g_ε(X)‖ ≤ ‖f‖₁.'''
 
 [[input]]
@@ -82,6 +85,6 @@ type = "on a finite-dimensional space the extended trace norm of X ≥ 0 is the 
 
 [[output]]
 name = "resolution"
-type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (P : HeatLimit atTop K G 𝓗) (f : ℝ → ℂ) (hf : Integrable f) (hf1 : ∫ u, f u = 1) : ∃ ε₀ : ℕ → ℝ, (∀ k, 0 < ε₀ k) ∧ Tendsto ε₀ atTop (𝓝 0) ∧ ∀ ε : ℕ → ℝ, (∀ k, ε₀ k ≤ ε k) → Tendsto ε atTop (𝓝 0) → ∀ ζ : G, Tendsto (fun k ↦ P.emb k (∫ t, ((ε k : ℂ)⁻¹ * f (t / ε k)) • stripUnitary (P.heat k) t ((P.emb k).toContinuousLinearMap† ζ))) atTop (𝓝 (P.limitEmb (P.limitEmb.toContinuousLinearMap† ζ)))'''
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (P : HeatLimit atTop K G 𝓗) (f : ℝ → ℂ) (hf : Integrable f) (hf1 : ∫ u, f u = 1) : ∃ ε₀ : ℕ → ℝ, (∀ k, 0 < ε₀ k) ∧ Tendsto ε₀ atTop (𝓝 0) ∧ ∀ ε : ℕ → ℝ, (∀ k, ε₀ k ≤ ε k) → Tendsto ε atTop (𝓝 0) → ∀ ζ : G, Tendsto (fun k ↦ P.emb k (∫ t, ((ε k : ℂ)⁻¹ * f (t / ε k)) • stripUnitary (P.heat k) t (((P.emb k).toContinuousLinearMap†) ζ))) atTop (𝓝 (P.limitEmb ((P.limitEmb.toContinuousLinearMap†) ζ)))'''
 statement = '''Let $X_k\in\BH{K_k}$, $X\in\BH{\Hlim}$, $j_k\colon K_k\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along $k\to\infty$, $k\in\NN$. Let $f\colon\RR\to\CC$ be integrable with $\int f(u)\,du=1$, and for $\varepsilon>0$ let $f_\varepsilon(t)=\varepsilon^{-1}f(t/\varepsilon)$. Then there are real numbers $\varepsilon^0_k>0$ with $\varepsilon^0_k\to0$ such that for every real sequence with $\varepsilon_k\ge\varepsilon^0_k$ for all $k$ and $\varepsilon_k\to0$, and for every $\zeta\in G$, $j_k\int f_{\varepsilon_k}(t)\,\Ug{X_k}{t}\adj{j_k}\zeta\,dt\to J\adj{J}\zeta$ as $k\to\infty$.'''
 lean = "CftAnyons.HeatLimit.exists_time_resolution"
