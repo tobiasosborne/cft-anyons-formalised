@@ -35,9 +35,10 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:25 on 2026-12-20: 133 verified, 0 accepted, 0 draft, 3 open (vector-limit and vector-heat-limit
-in proof, smeared-products deferred). Nothing is unmerged; the gate reports 419 outputs. All work of the day is
-by Opus 5.5 (high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
+State at 10:45 on 2026-12-20: 136 verified, 1 accepted (represented-agreement, Lean not started), 2 draft
+(ground-vector-limit in its one repair, time-resolution in review), 2 open (averaged-probes, and smeared-products
+deferred). Nothing is unmerged; the gate reports 426 outputs. All work of the day is by Opus 5.5 (high): proofs,
+reviews and Lean, with the statement checks and merges by the advisor.
 
 Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - heat-trace (3cf7d07), thermal-escape-test (1fba7c6), output-from-bands (17774bb), output-words (c89ee2f).
@@ -61,6 +62,9 @@ Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - refinement-heat (a371fb9), which completes PR95.1 at p = 1, and smeared-convergence (b1035d1), which completes
   L60 §3 for product kernels. Both had one review (ACCEPT, no major) and their Lean statements are the binding
   ones letter for letter. Neither Lean proof found a gap or an unused hypothesis.
+- vector-limit (ccd3526), vector-heat-limit (e308bab) and tower-heat-limit (6b98410): L42 §1–§2 in abstract
+  form, see the limits strand. Each of the first two had one review (ACCEPT, no major); tower-heat-limit has four
+  steps and its review is waived. No Lean proof found a gap.
 
 Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured by the advisor on 2026-12-20 (b667d89).
 - The definition entry `smeared-probe` is now the single time smearing B(f)ξ = ∫ f(t) B_t ξ dt, as the bounded
@@ -88,9 +92,9 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   family through thermal-sectors.transfer).
 
 Next, in this order.
-1. L42 §1–§2 in abstract form (see the limits strand): vector-limit and vector-heat-limit, one slot each
-   (proof, one review unless the proof has at most 20 steps, Lean). Then the ground vectors of §2.
-2. The abstract part of L57 (physical time), after reading it against L42 and L60.
+1. ground-vector-limit: read the repair against the major finding, accept or reject, then Lean.
+2. The abstract part of L57 (see the limits strand): Lean of represented-agreement; time-resolution after its
+   review; then averaged-probes (proof, one review, Lean).
 3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
 4. The rest of the old list of upstream (L41, L40, L38, L39) needs the lattice or the nets and is not started.
    The rank estimate (4) and odd p > 1 of PR95 are separate and not started.
@@ -231,7 +235,8 @@ let the heat trace grow with the depth. refinement-heat has both forms (`chain` 
 2026-12-20, 09:55 and 10:20, upstream main at d5f7a65 (no covered row changed): upstream was told that PR95.1 at
 p = 1 is verified with no gap (gap chain, heat chain and the bound uniform in the depth, with the remarks that the
 ratios ρ_k and D_0 ≥ 0 are not needed), that L60 §3 is verified for product kernels with one label, and that
-L42 §1–§2 is next in the abstract form above, then the ground vectors and the abstract part of L57. No answer yet.
+L42 §1–§2 is next in the abstract form above, then the ground vectors and the abstract part of L57. Upstream took
+note and saw no reason to change its direction.
 
 ## carrier: finite selectors, clocks and spectral comparison
 
@@ -299,8 +304,39 @@ hypothesis of the L60 modules from the vector comparisons.
   (3), for any filter, from contractions Λ_i, the strong limit and ‖X_i − Λ_i X Λ_i*‖_tr → 0), `heat_limit`
   (this is a `HeatLimit`) and `represented` (formula (4): operators Y_k on G of bounded norm that agree with
   j_k X_k j_k* on j_l K_l for l ≤ k converge strongly to J X J*, when the union of the j_l K_l is dense).
-- Not in these two: the ground vectors and the GNS statement of §2 (next), real times and rotations, and §3
+- Both are verified. vector-limit has a second output `tower` for the existing definition `stage-tower`
+  (`StageTower.exists_isometry_tendsto`), added after its review, which found that the definition already bundles
+  the hypotheses. vector-heat-limit: in the application the heats are e^{-tc}e^{-tH_k} and e^{-tc}e^{-tD} with one
+  common shift c ≥ 0 such that H_k ≥ −c for all k; the source's hypothesis gives only H_k ≥ −o(1), so c = 0 is not
+  always possible (its review, minor).
+- tower-heat-limit (verified): `StageTower.exists_heatLimit`. A stage tower with compatible isometries j_k into G and
+  heats with ‖X_k − Λ_k X Λ_k*‖_tr → 0 gives a `HeatLimit atTop K G 𝓗` with the same heats and embeddings, whose
+  limit embedding is the strong limit of j_k Λ_k. This is the bridge from the L39 to L41 data to every L60 module.
+- ground-vector-limit (draft, in repair): for any heat limit with a simple largest eigenvalue ν of the limit heat,
+  `isolated` (a threshold 0 < s < ν with band_s(X) = |Ω⟩⟨Ω|), `ground` (the top eigenvalues μ_i → ν and the finite
+  ground vectors converge to JΩ after phases), `states` (their vector states converge uniformly on bounded sets) and
+  `unique` (eventually the finite ground vector is unique and the gap is uniform). Its review found no wrong step
+  and one major on the statement: the first form had the vacuum at eigenvalue exactly 1, which the common shift
+  destroys (K_k = 𝓗 = G = ℂ, D = 0, H_k = −1/k). The advisor restated it with ν (bc304ef); the prover repairs the
+  proof once.
+- Not in these: the GNS statement and the cyclicity of JΩ of §2, real times and rotations (see L57 below), and §3
   (local algebras, Haag duality), which waits for the nets.
+
+Tranche L57, the abstract part (2026-12-20, at d5f7a65, interfaces c73b8d5), stated for a heat limit with the
+existing definitions and no new one.
+- represented-agreement (accepted, 7 steps, review waived): operators A on G with A j_i = j_i B and ‖A‖ ≤ M agree
+  with j_i B j_i* on every physical vector Jξ in the limit, uniformly in a parameter. Outputs `agree`, `dynamics`
+  (operators that restrict to the stage evolutions converge to the limit evolution on physical vectors, uniformly
+  on bounded times) and `full_output` (with full output convergence of the B, also for adjoints). This is L57 (2)
+  and (3) for the represented operators.
+- time-resolution (draft, 20 steps, in review): for a heat limit along ℕ and an integrable f with integral 1 there
+  are widths ε⁰_k → 0 such that for every ε_k ≥ ε⁰_k with ε_k → 0 the averages j_k ∫ f_{ε_k}(t) U^k_t j_k* dt
+  converge strongly to J J* on all of G. This is formula (4) without separability, and it is false for general
+  filters, so it is stated for sequences.
+- averaged-probes (open): probes B_k with a strong limit A on physical vectors, averaged over the width ε_k and
+  then evolved, converge in full output uniformly on bounded times (formula (5)). The resolution enters as a
+  hypothesis, so the concrete width of L57 §4 can be used instead of the one of time-resolution.
+- Not in these: the rate (1), which is L41, and the concrete width of §4 under its hypothesis (6).
 
 From the first audit, with the next Lean task: the trivial local mode system as an `example` next to its
 definition, and the local instance `LieRing.ofAssociativeRing` in every new file about brackets of operators.
