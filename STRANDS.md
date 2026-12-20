@@ -35,10 +35,9 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 09:55 on 2026-12-20: 128 verified, 0 accepted, 1 draft (smeared-probe, in review), 6 open
-(refinement-heat-step and detail-number-operator in proof, refinement-heat, smeared-convergence, smeared-products,
-and nothing else). Nothing is unmerged. All work of the day is by Opus 5.5 (high): proofs, reviews and Lean, with
-the statement checks and merges by the advisor.
+State at 10:05 on 2026-12-20: 131 verified, 0 accepted, 0 draft, 3 open (smeared-convergence and
+refinement-heat in proof, smeared-products deferred). Nothing is unmerged. All work of the day is by Opus 5.5
+(high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
 
 Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - heat-trace (3cf7d07), thermal-escape-test (1fba7c6), output-from-bands (17774bb), output-words (c89ee2f).
@@ -56,7 +55,9 @@ Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
   form of every field), `thermalDefect_block`, `norm_energyBand_block` and `HeatLimit.transfer_block`, which was
   added after the review: weak limits, no escape and thermal continuity of an off-diagonal block family are those of
   the two-label statement. New definition entry `hilbert-sum-two` (Mathlib's `WithLp 2 (E × F)`).
-- eigenvalue-compression (e145412) and refinement-gap (50ef3af), see the reconstruction strand.
+- eigenvalue-compression (e145412), refinement-gap (50ef3af), refinement-heat-step and detail-number-operator
+  (338dfbb), see the reconstruction strand.
+- smeared-probe (036943d), with the definition `CftAnyons.smearedProbe` in `Defs/SmearedProbe.lean`.
 
 Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured by the advisor on 2026-12-20 (b667d89).
 - The definition entry `smeared-probe` is now the single time smearing B(f)ξ = ∫ f(t) B_t ξ dt, as the bounded
@@ -64,11 +65,14 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   created by the Lean job of the module smeared-probe). A Bochner integral in the operator norm is wrong here: on
   the limit space t ↦ U_t b U_{-t} is only strongly continuous. The old m-fold kernel definition is the new entry
   `smeared-product`. Only the two open modules used the changed entry.
-- smeared-probe (draft, proof by Opus, 37 steps, review running): existence and ‖B(f)‖ ≤ ‖f‖₁‖B‖, the adjoint, the
-  Lipschitz bound in f, ‖B(f)_t − B(f)‖ ≤ ‖B‖ ‖f(· − t) − f‖₁, the continuous symbol
-  m_E(y) = ∫ f(t) e^{-it(E + log y)} dt with m_E(0) = 0, and B(f)ξ = m_E(X) B ξ on an eigenvector of energy E, for a
-  heat of finite trace norm (where the eigenvectors span a dense subspace, from heat-bands).
-- smeared-convergence (open, new): bounded probes with a weak limit, smeared against a family of kernels that is
+- smeared-probe (verified): existence and ‖B(f)‖ ≤ ‖f‖₁‖B‖, the adjoint, the Lipschitz bound in f,
+  ‖B(f)_t − B(f)‖ ≤ ‖B‖ ‖f(· − t) − f‖₁, the continuous symbol m_E(y) = ∫ f(t) e^{-it(E + log y)} dt with
+  m_E(0) = 0, and B(f)ξ = m_E(X) B ξ on an eigenvector of energy E, for a heat of finite trace norm. After its
+  review three facts that were proved but not stated became outputs or clauses: U_t ζ = e^{-it log y} ζ on an
+  eigenvector, the density of the span of the eigenvectors of a heat of finite trace norm, and the integrability in
+  the multiplier formula. New general lemma `ForMathlib/CfcEigenvector.lean`: the functional calculus on an
+  eigenvector, in any dimension.
+- smeared-convergence (open, proof running): bounded probes with a weak limit, smeared against a family of kernels that is
   totally bounded in L¹(ℝ), converge in full output, for every filter. Products of smeared probes and their heat
   traces then follow from the verified output-words.product and heat-trace. This is §3 for product kernels.
 - smeared-products (open, deferred): general kernels in L¹(ℝ^m). What is left there is the definition
@@ -78,9 +82,8 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   family through thermal-sectors.transfer).
 
 Next, in this order, with one slot for each of the first two items.
-1. L60: smeared-probe to Lean after its review, then smeared-convergence; smeared-products last.
-2. reconstruction, tranche 2 (PR95.1, see that strand): refinement-heat-step, detail-number-operator,
-   refinement-heat.
+1. L60: smeared-convergence (proof, one review, Lean); smeared-products last.
+2. reconstruction, tranche 2 (PR95.1, see that strand): refinement-heat (proof, one review, Lean).
 3. Then the old list of upstream: L41, L40, L42, L57, L38, L39.
 
 The helpers of the advisor for checking and merging a Lean branch (`showcheck.py`, `premerge.sh`, `regmerge.sh`)
@@ -324,13 +327,15 @@ finite-dimensional spaces, self-adjoint operators, isometries into a tensor prod
    U*(Ω′ ⊗ ω) the form of D_{k+1} is at least a(1 + min(g′, c)) − 1. The image condition on U is not needed. r > 0
    is a hypothesis: without it r = −1, g_* = −3 is a counterexample. The strict margin in the step cannot be
    weakened to ≤ (review-1 has a 2 × 2 example).
-3. The heat bound, three modules (interfaces 57dbb8b):
+3. The heat bound, three modules (interfaces 57dbb8b). The first two are verified (338dfbb), with the review
+   waived (15 and 9 steps, following the reviewed ⟨1⟩3); refinement-heat is in proof.
    - refinement-heat-step: Tr e^{-sT} = Σ_j e^{-sλ_j(T)}; for T ≥ 0 the heat trace decreases in s and is at most the
      dimension; Tr e^{-sD} ≤ e^{s(1−a)} Tr e^{-saB} from the compression inequality, with no positivity assumed;
      Tr e^{-τ(D′⊗1 + c 1⊗N)} = Tr e^{-τD′} Tr e^{-τcN}; and the step ⟨1⟩3 without the multiplicity bound.
    - detail-number-operator: a self-adjoint N with natural eigenvalues and a one-dimensional kernel is ≥ 0 with form
      at least 1 on the complement of its zero vector, which is the hypothesis of refinement-gap; and
-     Tr e^{-τN} ≤ (1 + C e^{-τ})^M from dim ker(N − l) ≤ (M choose l) C^l for all l ≥ 0.
+     Tr e^{-τN} ≤ (1 + C e^{-τ})^M from dim ker(N − l) ≤ (M choose l) C^l for all l ≥ 0, for every real C and τ
+     (Lean showed that C ≥ 0 is not needed; the hypothesis was dropped).
    - refinement-heat: `chain`, Z_k(s) ≤ e^s dim K_0 ∏_{j<k} Tr e^{-r s c_j N_j} for s ≥ 0 with D_0 ≥ 0, N_j ≥ 0,
      c_j ≥ 0 and no growth assumption; `schedule`, Σ n_k e^{-x n_k} ≤ 1/((1 − β)x) along n_k ≤ β n_{k+1}, by
      telescoping and without integrals; `bound`, with costs c_k = γ n_k, exponents M_k ≤ A n_k + 1 and sizes ≥ 1:
