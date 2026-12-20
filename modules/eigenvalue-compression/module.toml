@@ -1,0 +1,87 @@
+id = "eigenvalue-compression"
+title = "Ordered eigenvalues under the Loewner order and under compression, and the refinement step at the first power"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR95"]
+source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
+source_commit = "3f1acb2"
+lean_module = "CftAnyons.Results.Reconstruction.EigenvalueCompression"
+prover = ""
+reviewer = ""
+notes = '''PR95.1 ⟨1⟩1 at p = 1, which the source says suffices for PR95.1: from U*(1 + B)U ≤ (1 + ε)(1 + D) the ordered eigenvalues satisfy 1 + λ_j(B) ≤ (1 + ε)(1 + λ_j(D)), that is
+1 + λ_j(D) ≥ a(1 + λ_j(B)) with a = (1 + ε)^{-1}. The source cites min–max. Mathlib v4.36.0 has no min–max principle, so the three facts behind it are outputs: monotonicity in the Loewner order,
+the lower half of Cauchy interlacing for a compression, and affine maps. Each follows from the counting characterisation of bottom-energies.order by a dimension count, as weyl does there.
+`gap` is the dictionary between the two ways to say "0 is the simple lowest eigenvalue and all others are at least g": by ordered eigenvalues, as the source does, and by the quadratic form on the
+complement of the zero vector, as the modules refinement-gap and refinement-heat state it. It needs g > 0: for D = diag(0, −1) and g = −1/2 the eigenvalue side holds and the form side fails.
+Everything is for j below the dimension, where λ_j is an eigenvalue; above it `bottomEnergy` is the junk value 0. No positivity of B or D is assumed in `step`, as the source stresses.
+General odd p (the source needs p = 11 in later sections) is left to a later module. Upstream asked for this order on 2026-12-20: p = 1, the one-step comparison, its iteration to the joint gap,
+then the heat bound; the rank estimate (4) separately.'''
+
+[[input]]
+kind = "definition"
+ref = "bottom-energy"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "order"
+ref = "bottom-energies.order"
+type = "λ_j(T) ≤ c ↔ j < dim E_{≤c}(T), for j < dim H"
+
+[[input]]
+kind = "module"
+name = "form_le"
+ref = "spectral-gap.form_le"
+type = "⟨x, Tx⟩ ≤ c‖x‖² on E_{≤c}(T)"
+
+[[input]]
+kind = "module"
+name = "form_gt"
+ref = "spectral-gap.form_gt"
+type = "⟨x, Tx⟩ > c‖x‖² for nonzero x orthogonal to E_{≤c}(T)"
+
+[[output]]
+name = "monotone"
+type = '''[FiniteDimensional ℂ H] (A B : H →L[ℂ] H) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) (h : A ≤ B) (j : ℕ) (hj : j < finrank ℂ H) : bottomEnergy A j ≤ bottomEnergy B j'''
+statement = '''Let $A\le B$ be self-adjoint operators on a finite-dimensional complex inner product space $H$ (\dref{loewner-order}). Then $\lowe{A}{j}\le\lowe{B}{j}$ for every $0\le j<\dimn{H}$ (\dref{bottom-energy}).'''
+lean = "CftAnyons.bottomEnergy_mono"
+
+[[output]]
+name = "compression"
+type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (W : K →L[ℂ] H) (hW : W† ∘L W = 1) (j : ℕ) (hj : j < finrank ℂ K) : bottomEnergy T j ≤ bottomEnergy (W† ∘L T ∘L W) j'''
+statement = '''Let $K,H$ be finite-dimensional complex inner product spaces, $T$ a self-adjoint operator on $H$ and $W\colon K\to H$ an isometry (\dref{isometry}). Then $\lowe{T}{j}\le\lowe{\adj{W}TW}{j}$ for every $0\le j<\dimn{K}$.'''
+lean = "CftAnyons.bottomEnergy_le_bottomEnergy_compression"
+
+[[output]]
+name = "affine"
+type = '''[FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (a b : ℝ) (ha : 0 ≤ a) (j : ℕ) (hj : j < finrank ℂ H) : bottomEnergy (a • T + b • 1) j = a * bottomEnergy T j + b'''
+statement = '''Let $T$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$, and $a\ge0$, $b$ real. Then $\lowe{aT+b\one}{j}=a\,\lowe{T}{j}+b$ for every $0\le j<\dimn{H}$.'''
+lean = "CftAnyons.bottomEnergy_smul_add"
+
+[[output]]
+name = "step"
+type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ H] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (B : H →L[ℂ] H) (hB : IsSelfAdjoint B) (W : K →L[ℂ] H) (hW : W† ∘L W = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : W† ∘L (1 + B) ∘L W ≤ (1 + ε) • (1 + D)) (j : ℕ) (hj : j < finrank ℂ K) : 1 + bottomEnergy B j ≤ (1 + ε) * (1 + bottomEnergy D j)'''
+statement = '''Let $K,H$ be finite-dimensional complex inner product spaces, $D$ and $B$ self-adjoint operators on $K$ and on $H$, $W\colon K\to H$ an isometry and $\varepsilon\ge0$ with $\adj{W}(\one+B)W\le(1+\varepsilon)(\one+D)$. Then $1+\lowe{B}{j}\le(1+\varepsilon)\big(1+\lowe{D}{j}\big)$ for every $0\le j<\dimn{K}$. Neither $B$ nor $D$ is assumed positive. This is PR95.1 $\langle1\rangle1$ at $p=1$, with $a=(1+\varepsilon)^{-1}$.'''
+lean = "CftAnyons.one_add_bottomEnergy_le_of_compression_le"
+
+[[output]]
+name = "gap"
+type = '''[FiniteDimensional ℂ H] (D : H →L[ℂ] H) (hD : IsSelfAdjoint D) (Ω : H) (hΩ : ‖Ω‖ = 1) (hDΩ : D Ω = 0) (g : ℝ) (hg : 0 < g) : ((∀ x, ⟪Ω, x⟫_ℂ = 0 → g * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ) ↔ ∀ j, 1 ≤ j → j < finrank ℂ H → g ≤ bottomEnergy D j) ∧ ((∀ x, ⟪Ω, x⟫_ℂ = 0 → g * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ) → bottomEnergy D 0 = 0)'''
+statement = '''Let $D$ be a self-adjoint operator on a finite-dimensional complex inner product space $H$, $\Omega\in H$ a unit vector with $D\Omega=0$, and $g>0$. Then $\RePart\ip{x}{Dx}\ge g\norm{x}^2$ for all $x$ with $\ip{\Omega}{x}=0$ if and only if $\lowe{D}{j}\ge g$ for all $1\le j<\dimn{H}$. In that case $\lowe{D}{0}=0$.'''
+lean = "CftAnyons.gap_form_iff_bottomEnergy"
