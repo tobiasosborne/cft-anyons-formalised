@@ -191,8 +191,9 @@ theorem tendsto_extendedTraceNorm_heat_of_comparison {ι : Type*} {l : Filter ι
 
 section HeatLimit
 
-local instance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [FiniteDimensional ℂ H] : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
+local instance instCompleteSpaceVectorHeatLimit {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] : CompleteSpace H :=
+  FiniteDimensional.completeSpace ℂ H
 
 /-- Injective positive contractions on finite-dimensional stages that follow the vector
 comparisons form a heat limit. `module: vector-heat-limit.heat_limit` -/
