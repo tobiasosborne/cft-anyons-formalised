@@ -35,7 +35,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:05 on 2026-12-20: 125 verified, 0 accepted, 1 draft (thermal-sectors, in review), 3 open
+State at 09:25 on 2026-12-20: 125 verified, 0 accepted, 1 draft (thermal-sectors, in review), 3 open
 (eigenvalue-compression in proof, smeared-probe, smeared-products). Nothing is unmerged. All work of the day is by
 Opus 5.5 (high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
 
@@ -194,7 +194,7 @@ log-heat bound at all temperatures with the detail multiplicities; the rank esti
 the reusable spectral core of its new repair effort. PR108 and PR109 are not yet targets. The old list resumes
 afterwards. Upstream runs an Opus orchestrator on the same Claude quota and staggers its work with ours.
 
-2026-12-20, 10:00: upstream was told that L60 §2 and the warning of §3 are verified with no gap, that r ≤ 1 is
+2026-12-20, 09:20: upstream was told that L60 §2 and the warning of §3 are verified with no gap, that r ≤ 1 is
 unused in the band estimate, and how the chain of PR95.1 will be stated (see the reconstruction strand).
 
 ## carrier: finite selectors, clocks and spectral comparison

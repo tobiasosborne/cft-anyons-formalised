@@ -1,0 +1,225 @@
+\modulehead{eigenvalue-compression}{Ordered eigenvalues under the Loewner order and under compression, and the refinement step at the first power}
+\begin{statement}
+All spaces are finite-dimensional complex inner product spaces and may be $0$.
+
+\textbf{monotone.} Let $A\le B$ be self-adjoint operators on $H$
+(\dref{loewner-order}). Then $\lowe{A}{j}\le\lowe{B}{j}$ for every
+$0\le j<\dimn{H}$ (\dref{bottom-energy}).
+
+\textbf{compression.} Let $T$ be a self-adjoint operator on $H$ and
+$W\colon K\to H$ an isometry (\dref{isometry}). Then
+$\lowe{T}{j}\le\lowe{\adj{W}TW}{j}$ for every $0\le j<\dimn{K}$.
+
+\textbf{affine.} Let $T$ be a self-adjoint operator on $H$, and $a\ge0$, $b$
+real. Then $\lowe{aT+b\one}{j}=a\,\lowe{T}{j}+b$ for every $0\le j<\dimn{H}$.
+
+\textbf{step.} Let $D$ and $B$ be self-adjoint operators on $K$ and on $H$,
+$W\colon K\to H$ an isometry and $\varepsilon\ge0$ with
+$\adj{W}(\one+B)W\le(1+\varepsilon)(\one+D)$. Then
+$1+\lowe{B}{j}\le(1+\varepsilon)\big(1+\lowe{D}{j}\big)$ for every
+$0\le j<\dimn{K}$. Neither $B$ nor $D$ is assumed positive.
+
+\textbf{gap.} Let $D$ be a self-adjoint operator on $H$, $\Omega\in H$ a unit
+vector with $D\Omega=0$, and $g>0$. Then $\RePart\ip{x}{Dx}\ge g\norm{x}^2$ for
+all $x$ with $\ip{\Omega}{x}=0$ if and only if $\lowe{D}{j}\ge g$ for all
+$1\le j<\dimn{H}$. In that case $\lowe{D}{0}=0$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} (Counting.) Let $T$ be self-adjoint on $H$, $c\in\RR$ and
+$V\subseteq H$ a subspace with $\RePart\ip{x}{Tx}\le c\norm{x}^2$ for all
+$x\in V$. Then $\dimn{V}\le\dimn{\specle{T}{c}}$.
+\pf Write $E=\specle{T}{c}$.
+
+\step{2}{1} $V\cap\orth{E}=0$.
+\pf Let $x\in V\cap\orth{E}$ and suppose $x\ne0$. By
+\mref{spectral-gap.form_gt}, $c\norm{x}^2<\RePart\ip{x}{Tx}$, and the hypothesis
+on $V$ gives $\RePart\ip{x}{Tx}\le c\norm{x}^2$, a contradiction.
+
+\step{2}{2} $\dimn{V}+\dimn{\orth{E}}\le\dimn{H}$ and
+$\dimn{E}+\dimn{\orth{E}}=\dimn{H}$.
+\pf The first is the dimension formula
+$\dimn{(V+\orth{E})}+\dimn{(V\cap\orth{E})}=\dimn{V}+\dimn{\orth{E}}$ with
+$\langle2\rangle1$ and $V+\orth{E}\subseteq H$ (Mathlib:
+\texttt{Submodule.finrank\_add\_finrank\_le\_of\_disjoint}). The second is
+$H=E\oplus\orth{E}$ (Mathlib:
+\texttt{Submodule.finrank\_add\_finrank\_orthogonal}).
+
+\qedstep{2}
+\pf Subtract $\dimn{\orth{E}}$ in $\langle2\rangle2$. The cases $V=0$, $E=0$
+and $H=0$ are included.
+
+\step{1}{2} (monotone.) Let $A\le B$ be self-adjoint on $H$ and
+$0\le j<\dimn{H}$. Then $\lowe{A}{j}\le\lowe{B}{j}$.
+\pf Let $c=\lowe{B}{j}$. By \mref{bottom-energies.order} for $B$ and this $c$,
+$j<\dimn{\specle{B}{c}}$. For $x\in\specle{B}{c}$,
+\[
+ \RePart\ip{x}{Ax}\le\RePart\ip{x}{Bx}\le c\norm{x}^2
+\]
+by \dref{loewner-order}, i.e. $\RePart\ip{x}{(B-A)x}\ge0$, and
+\mref{spectral-gap.form_le} for $B$. By $\langle1\rangle1$ for the self-adjoint
+$A$ and $V=\specle{B}{c}$, $j<\dimn{\specle{B}{c}}\le\dimn{\specle{A}{c}}$. By
+\mref{bottom-energies.order} for $A$, $\lowe{A}{j}\le c$.
+
+\step{1}{3} Let $W\colon K\to H$ be an isometry and $T$ self-adjoint on $H$. Then
+$\adj{W}TW$ is self-adjoint on $K$; for all $x\in K$, $\norm{Wx}=\norm{x}$ and
+$\ip{Wx}{TWx}=\ip{x}{\adj{W}TWx}$; for every subspace $L\subseteq K$,
+$\dimn{W(L)}=\dimn{L}$; and $\dimn{K}\le\dimn{H}$.
+\pf $\adj{(\adj{W}TW)}=\adj{W}\adj{T}W=\adj{W}TW$ by \dref{self-adjoint}. The norm
+identity is \dref{isometry}, and the other identity is the definition of
+$\adj{W}$. If $Wx=0$ then $\norm{x}=\norm{Wx}=0$, so $W$ is injective and
+restricts to a linear bijection $L\to W(L)$. With $L=K$,
+$\dimn{K}=\dimn{W(K)}\le\dimn{H}$.
+
+\step{1}{4} (compression.) Let $T$ be self-adjoint on $H$, $W\colon K\to H$ an
+isometry and $0\le j<\dimn{K}$. Then $\lowe{T}{j}\le\lowe{\adj{W}TW}{j}$.
+\pf Let $C=\adj{W}TW$, self-adjoint by $\langle1\rangle3$, let $c=\lowe{C}{j}$,
+$L=\specle{C}{c}$ and $V=W(L)$. By \mref{bottom-energies.order} for $C$ on $K$,
+$j<\dimn{L}$, and $\dimn{L}=\dimn{V}$ by $\langle1\rangle3$. Each element of $V$
+is $Wx$ with $x\in L$, and by $\langle1\rangle3$ and \mref{spectral-gap.form_le}
+for $C$
+\[
+ \RePart\ip{Wx}{TWx}=\RePart\ip{x}{Cx}\le c\norm{x}^2=c\norm{Wx}^2 .
+\]
+By $\langle1\rangle1$, $j<\dimn{V}\le\dimn{\specle{T}{c}}$. Since
+$j<\dimn{K}\le\dimn{H}$ by $\langle1\rangle3$, \mref{bottom-energies.order}
+applies to $T$ on $H$ and gives $\lowe{T}{j}\le c$.
+
+\step{1}{5} Let $T$ be an operator on $H$, $a>0$ and $b,c\in\RR$. Then
+$\specle{aT+b\one}{c}=\specle{T}{(c-b)/a}$.
+\pf For $\mu\in\RR$ and $x\in H$, $(aT+b\one)x=\mu x$ if and only if
+$Tx=\frac{\mu-b}{a}x$, as $a\ne0$. So
+$\ker(aT+b\one-\mu\one)=\ker\big(T-\frac{\mu-b}{a}\one\big)$. As $a>0$,
+$\mu\mapsto\frac{\mu-b}{a}$ is a bijection of $\{\mu\le c\}$ onto
+$\{\nu\le\frac{c-b}{a}\}$. The two sums of eigenspaces in
+\dref{spectral-subspace-le} therefore have the same terms.
+
+\step{1}{6} Let $T$ be self-adjoint on $H$, $a>0$, $b\in\RR$ and
+$0\le j<\dimn{H}$. Then $\lowe{aT+b\one}{j}=a\,\lowe{T}{j}+b$.
+\pf $aT+b\one$ is self-adjoint because $a,b$ are real. For every $c\in\RR$, by
+\mref{bottom-energies.order} for $aT+b\one$, $\langle1\rangle5$, and
+\mref{bottom-energies.order} for $T$,
+\[
+ \lowe{aT+b\one}{j}\le c
+ \iff j<\dimn{\specle{T}{(c-b)/a}}
+ \iff \lowe{T}{j}\le\tfrac{c-b}{a}
+ \iff a\,\lowe{T}{j}+b\le c ,
+\]
+the last because $a>0$. Two real numbers with the same upper bounds are equal:
+take $c$ to be each of them.
+
+\step{1}{7} Let $b\in\RR$ and $0\le j<\dimn{H}$. Then $\lowe{b\one}{j}=b$.
+\pf $b\one$ is self-adjoint. For $\mu\in\RR$, $\ker(b\one-\mu\one)$ is $H$ if
+$\mu=b$ and $0$ if $\mu\ne b$. By \dref{spectral-subspace-le},
+$\specle{b\one}{c}=H$ for $c\ge b$ and $\specle{b\one}{c}=0$ for $c<b$. As
+$0\le j<\dimn{H}$, $j<\dimn{\specle{b\one}{c}}$ if and only if $b\le c$. By
+\mref{bottom-energies.order}, $\lowe{b\one}{j}\le c$ if and only if $b\le c$, for
+every $c$. So the two numbers are equal.
+
+\step{1}{8} (affine.) Let $T$ be self-adjoint on $H$, $a\ge0$, $b\in\RR$ and
+$0\le j<\dimn{H}$. Then $\lowe{aT+b\one}{j}=a\,\lowe{T}{j}+b$.
+\pf If $a>0$ this is $\langle1\rangle6$. If $a=0$ then $aT+b\one=b\one$ and
+$a\,\lowe{T}{j}+b=b$, and $\langle1\rangle7$ applies.
+
+\step{1}{9} (step.) Let $D$, $B$ be self-adjoint on $K$ and on $H$,
+$W\colon K\to H$ an isometry, $\varepsilon\ge0$,
+$\adj{W}(\one+B)W\le(1+\varepsilon)(\one+D)$ and $0\le j<\dimn{K}$. Then
+$1+\lowe{B}{j}\le(1+\varepsilon)\big(1+\lowe{D}{j}\big)$.
+\pf Put $S=\one+B=1\cdot B+1\cdot\one$ and
+$R=(1+\varepsilon)(\one+D)=(1+\varepsilon)D+(1+\varepsilon)\one$. Both are
+self-adjoint, as real combinations of self-adjoint operators, and so is
+$\adj{W}SW$ by $\langle1\rangle3$. By $\langle1\rangle3$,
+$j<\dimn{K}\le\dimn{H}$. Hence
+\[
+ 1+\lowe{B}{j}=\lowe{S}{j}\le\lowe{\adj{W}SW}{j}\le\lowe{R}{j}
+ =(1+\varepsilon)\lowe{D}{j}+(1+\varepsilon).
+\]
+The first equality is $\langle1\rangle8$ on $H$ with $a=b=1$. The first
+inequality is $\langle1\rangle4$ for $S$. The second is $\langle1\rangle2$ on $K$
+for $\adj{W}SW\le R$. The last equality is $\langle1\rangle8$ on $K$ with
+$a=b=1+\varepsilon\ge0$. The case $\varepsilon=0$ is included, and no sign of $B$
+or $D$ was used.
+
+\step{1}{10} Let $D$ be self-adjoint on $H$, $\Omega\in H$, and $g\in\RR$ with
+$\RePart\ip{x}{Dx}\ge g\norm{x}^2$ for all $x$ with $\ip{\Omega}{x}=0$. Then
+$\lowe{D}{j}\ge g$ for all $1\le j<\dimn{H}$.
+\pf Let $c<g$ and $E=\specle{D}{c}$. If $x\in E$ and $\ip{\Omega}{x}=0$, then
+$g\norm{x}^2\le\RePart\ip{x}{Dx}\le c\norm{x}^2$ by hypothesis and
+\mref{spectral-gap.form_le}, so $(g-c)\norm{x}^2\le0$ and $x=0$. Thus the linear
+map $E\to\CC$, $x\mapsto\ip{\Omega}{x}$, is injective, and $\dimn{E}\le1\le j$.
+By \mref{bottom-energies.order}, $\lowe{D}{j}\le c$ fails. So $c<\lowe{D}{j}$ for
+every $c<g$, which gives $g\le\lowe{D}{j}$. For $\dimn{H}\le1$ there is no such
+$j$.
+
+\step{1}{11} Let $D$ be self-adjoint on $H$, $\Omega\in H$ with $\norm{\Omega}=1$
+and $D\Omega=0$, and $g>0$ with $\RePart\ip{x}{Dx}\ge g\norm{x}^2$ for all $x$
+with $\ip{\Omega}{x}=0$. Then $0<\dimn{H}$ and $\lowe{D}{0}=0$.
+\pf $\Omega\ne0$, so $0<\dimn{H}$ and \mref{bottom-energies.order} applies with
+$j=0$.
+
+\step{2}{1} $\lowe{D}{0}\le0$.
+\pf $\Omega$ lies in $\ker(D-0\cdot\one)\subseteq\specle{D}{0}$ by
+\dref{spectral-subspace-le}, and $\Omega\ne0$. So $0<\dimn{\specle{D}{0}}$, and
+\mref{bottom-energies.order} gives the claim.
+
+\step{2}{2} $\RePart\ip{x}{Dx}\ge0$ for every $x\in H$.
+\pf Let $\alpha=\ip{\Omega}{x}$ and $y=x-\alpha\Omega$. Then
+$\ip{\Omega}{y}=\alpha-\alpha\norm{\Omega}^2=0$. As $D\Omega=0$, $Dx=Dy$, and
+$\ip{\Omega}{Dy}=\ip{D\Omega}{y}=0$ by \dref{self-adjoint}. So
+$\ip{x}{Dx}=\ip{\alpha\Omega+y}{Dy}=\ip{y}{Dy}$, whose real part is at least
+$g\norm{y}^2\ge0$, as $g\ge0$.
+
+\step{2}{3} $c<\lowe{D}{0}$ for every $c<0$.
+\pf Let $x\in\specle{D}{c}$. By $\langle2\rangle2$ and
+\mref{spectral-gap.form_le}, $0\le\RePart\ip{x}{Dx}\le c\norm{x}^2$, so $x=0$ as
+$c<0$. Thus $\dimn{\specle{D}{c}}=0$, and by \mref{bottom-energies.order}
+$\lowe{D}{0}\le c$ fails.
+
+\qedstep{2}
+\pf $\langle2\rangle3$ gives $\lowe{D}{0}\ge0$, and $\langle2\rangle1$ the other
+inequality.
+
+\step{1}{12} Let $D$ be self-adjoint on $H$, $\Omega\in H$ with $\norm{\Omega}=1$
+and $D\Omega=0$, and $g>0$ with $\lowe{D}{j}\ge g$ for all $1\le j<\dimn{H}$. Then
+$\RePart\ip{x}{Dx}\ge g\norm{x}^2$ for all $x$ with $\ip{\Omega}{x}=0$.
+\pf We identify $\specle{D}{c}$ for the levels $0\le c<g$ and let $c$ tend to $g$.
+
+\step{2}{1} For $0\le c<g$, $\dimn{\specle{D}{c}}\le1$.
+\pf Suppose $1<\dimn{\specle{D}{c}}$. Then $1<\dimn{H}$, and
+\mref{bottom-energies.order} with $j=1$ gives $\lowe{D}{1}\le c<g$, against the
+hypothesis. For $\dimn{H}=1$ the supposition itself is impossible.
+
+\step{2}{2} For $0\le c<g$, $\specle{D}{c}=\CC\Omega$.
+\pf As $0\le c$ and $D\Omega=0\cdot\Omega$, $\Omega\in\specle{D}{c}$ by
+\dref{spectral-subspace-le}. So $\CC\Omega\subseteq\specle{D}{c}$, with
+$\dimn{\CC\Omega}=1$ as $\Omega\ne0$. Equality follows by $\langle2\rangle1$.
+
+\step{2}{3} For $0\le c<g$ and $x$ with $\ip{\Omega}{x}=0$,
+$c\norm{x}^2\le\RePart\ip{x}{Dx}$.
+\pf By $\langle2\rangle2$, $x\in\orth{\specle{D}{c}}$. If $x\ne0$,
+\mref{spectral-gap.form_gt} gives the strict inequality. If $x=0$ both sides are
+$0$.
+
+\qedstep{2}
+\pf Let $\ip{\Omega}{x}=0$. As $g>0$, $g$ is the limit of numbers $c$ with
+$0\le c<g$. In $\langle2\rangle3$ let $c\uparrow g$ with $x$ fixed: the left side
+is continuous in $c$ and the right side does not depend on $c$.
+
+\qedstep{1}
+\pf The outputs monotone, compression, affine and step are $\langle1\rangle2$,
+$\langle1\rangle4$, $\langle1\rangle8$ and $\langle1\rangle9$. In gap the two
+implications are $\langle1\rangle10$ and $\langle1\rangle12$, and the last
+sentence is $\langle1\rangle11$. If $K=0$, or $H=0$ in monotone and affine, there
+is no index $j$. In gap $H\ne0$, and for $\dimn{H}=1$ both sides of the
+equivalence hold: there is no $j\ge1$, and $\ip{\Omega}{x}=0$ forces $x=0$.
+\end{proof}
+
+\begin{remark}
+In gap the hypothesis $g>0$ is used in $\langle1\rangle11$, where $g\ge0$ would
+do, and in $\langle1\rangle12$, where it provides levels $c$ with $0\le c<g$. The
+implication $\langle1\rangle10$ holds for every real $g$. The other implication
+fails for $g<0$: for $D(u,v)=(0,-v)$ on $\CC^2$, $\Omega=(1,0)$ and
+$g=-\frac12$ one has $\lowe{D}{0}=-1$ and $\lowe{D}{1}=0\ge g$, but the form is
+$-1<g$ at $(0,1)$. Only the first power $p=1$ of the source inequality (1) is
+treated. The iteration over a chain of sizes is not part of this module.
+\end{remark}
