@@ -1,0 +1,85 @@
+id = "ordered-eigenbasis"
+title = "The ordered eigenvalues have an orthonormal eigenbasis, are determined by one, and commute with nondecreasing functions"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR95"]
+source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
+source_commit = "3f1acb2"
+lean_module = "CftAnyons.Results.Reconstruction.OrderedEigenbasis"
+prover = ""
+reviewer = ""
+notes = '''Helper for PR95.1 at an odd power p (step ⟨1⟩1 of the source: "use monotonicity of the odd power on the entire real line"), and a general tool: the ordered eigenvalues λ_0 ≤ λ_1 ≤ … of the library
+(bottomEnergy, defined by dimension counts of spectral subspaces) come with an orthonormal eigenbasis, are determined by any orthonormal eigenbasis with nondecreasing eigenvalues, and commute with nondecreasing
+functions of the operator. The library has no min–max principle; these are dimension counts from bottom-energies.order.
+`basis`: bottom-energies.order identifies bottomEnergy T j with Mathlib's eigenvalues in the reversed order, so Mathlib's eigenvector basis, reindexed, works. `unique`: for every c the spectral subspace below c is
+the span of the u_j with e_j ≤ c (an eigenvector of T with eigenvalue μ has no component along u_j with e_j ≠ μ), these j form an initial segment, and bottom-energies.order gives bottomEnergy T j ≤ c ⟺ e_j ≤ c.
+`function`: f(T) u_j = f(λ_j) u_j and f(λ_j) is nondecreasing in j; in finite dimension the real functional calculus needs no continuity (ForMathlib `ContinuousLinearMap.cfc_real_apply_of_apply_eq_smul` is stated
+for every f). f(T) is self-adjoint. `power`: the same with (1 + T)^p u_j = (1 + λ_j)^p u_j, an odd power being nondecreasing on ℝ; no functional calculus is needed. For even p it is false (T with eigenvalues −3 and 0:
+(1 + T)² has the eigenvalues 1 ≤ 4, but (1 + λ_0)² = 4).
+`realign`: an eigenvalue comparison 1 + λ_j(B) ≤ c(1 + λ_j(D)) for all j < dim K is realised by an isometry: W sends the ordered eigenbasis of D to the first dim K vectors of the ordered eigenbasis of B; then
+W†(1 + B)W and c(1 + D) are diagonal in the eigenbasis of D with entries 1 + λ_j(B) ≤ c(1 + λ_j(D)). So every consequence of the first-power inequality U†(1 + B)U ≤ (1 + ε)(1 + D) that does not mention U
+(refinement-gap.chain, refinement-heat.chain and bound) holds under the eigenvalue comparison alone; odd-power-refinement uses this. No sign of c is assumed.
+Checked by the advisor before the proof: `realign` and the odd-power comparison on 4000 random instances (p = 1, 3, 5), no violation; `unique` and `function` by hand, with repeated eigenvalues and with dim H = 0.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "bottom-energy"
+
+[[input]]
+kind = "definition"
+ref = "spectral-subspace-le"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "module"
+name = "order"
+ref = "bottom-energies.order"
+type = "bottomEnergy T j ≤ c ⟺ j < dim of the spectral subspace below c, and bottomEnergy T j is the j-th eigenvalue from below"
+
+[[output]]
+name = "basis"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) : ∃ u : OrthonormalBasis (Fin (Module.finrank ℂ H)) ℂ H, ∀ j : Fin (Module.finrank ℂ H), T (u j) = (bottomEnergy T j : ℂ) • u j'''
+statement = '''Let $T$ be a self-adjoint operator (\dref{self-adjoint}) on a complex inner product space $H$ of finite dimension $n$. Then there is an orthonormal basis $(u_j)_{j\in\upto{n}}$ of $H$ with $Tu_j=\lowe{T}{j}u_j$ for every $j$ (\dref{bottom-energy}).'''
+lean = "CftAnyons.exists_orthonormalBasis_bottomEnergy"
+
+[[output]]
+name = "unique"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (u : OrthonormalBasis (Fin (Module.finrank ℂ H)) ℂ H) (e : Fin (Module.finrank ℂ H) → ℝ) (he : Monotone e) (hu : ∀ j, T (u j) = (e j : ℂ) • u j) (j : Fin (Module.finrank ℂ H)) : bottomEnergy T j = e j'''
+statement = '''Let $T$ and $n$ be as in `basis`. Let $(u_j)_{j\in\upto{n}}$ be an orthonormal basis of $H$ and $e_0\le e_1\le\dots\le e_{n-1}$ real numbers with $Tu_j=e_ju_j$ for every $j$. Then $\lowe{T}{j}=e_j$ for every $j$.'''
+lean = "CftAnyons.bottomEnergy_eq_of_orthonormalBasis"
+
+[[output]]
+name = "function"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (f : ℝ → ℝ) (hf : Monotone f) (j : ℕ) (hj : j < Module.finrank ℂ H) : bottomEnergy (cfc f T) j = f (bottomEnergy T j)'''
+statement = '''Let $T$ and $n$ be as in `basis`, $f\colon\RR\to\RR$ a nondecreasing function and $f(T)$ its value at $T$ in the real functional calculus (the spectrum of $T$ is finite, so no continuity of $f$ is needed). Then $\lowe{f(T)}{j}=f(\lowe{T}{j})$ for every $j<n$.'''
+lean = "CftAnyons.bottomEnergy_cfc_of_monotone"
+
+[[output]]
+name = "power"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (T : H →L[ℂ] H) (hT : IsSelfAdjoint T) (p : ℕ) (hp : Odd p) (j : ℕ) (hj : j < Module.finrank ℂ H) : bottomEnergy ((1 + T) ^ p) j = (1 + bottomEnergy T j) ^ p'''
+statement = '''Let $T$ and $n$ be as in `basis` and $p$ an odd natural number. Then $\lowe{(\one+T)^p}{j}=(1+\lowe{T}{j})^p$ for every $j<n$.'''
+lean = "CftAnyons.bottomEnergy_one_add_pow"
+
+[[output]]
+name = "realign"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (B : H →L[ℂ] H) (hB : IsSelfAdjoint B) (c : ℝ) (hKH : Module.finrank ℂ K ≤ Module.finrank ℂ H) (h : ∀ j < Module.finrank ℂ K, 1 + bottomEnergy B j ≤ c * (1 + bottomEnergy D j)) : ∃ W : K →L[ℂ] H, W† ∘L W = 1 ∧ W† ∘L (1 + B) ∘L W ≤ c • (1 + D)'''
+statement = '''Let $K$, $H$ be finite-dimensional complex inner product spaces with $\dimn{K}\le\dimn{H}$, $D\in\BH{K}$ and $B\in\BH{H}$ self-adjoint, and $c\in\RR$ with $1+\lowe{B}{j}\le c\,(1+\lowe{D}{j})$ for every $j<\dimn{K}$. Then there is a linear map $W\colon K\to H$ with $\adj{W}W=\one$ and $\adj{W}(\one+B)W\le c\,(\one+D)$ (\dref{loewner-order}).'''
+lean = "CftAnyons.exists_isometry_compression_le_of_bottomEnergy_le"
