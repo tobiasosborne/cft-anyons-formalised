@@ -1,0 +1,109 @@
+Throughout, $H$ is a complex Hilbert space of any dimension and $X\in\BH{H}$ is injective with $0\le X\le\one$. So $X$ is
+self-adjoint and $0\le\ip{x}{Xx}\le\norm{x}^2$ for all $x$. For a continuous function $h\colon\CC\to\CC$ we write $h(X)$ for its
+value in the complex functional calculus (\tref{mathlib-cfc-calculus}). For $g\in\Cont{[0,1]}$ we extend $g$ to $\RR$ by
+constants, compose with the real part to get a continuous $\hat g\colon\CC\to\CC$, and write $g(X)=\hat g(X)$.
+
+\paragraph{The unitaries and the translates.} By \mref{strip-generator-calculus.basic} the $\Ug{X}{t}$ are unitary and
+$\Ug{X}{s+t}=\Ug{X}{s}\Ug{X}{t}$. At $s=t=0$ this gives $\Ug{X}{0}=\Ug{X}{0}\Ug{X}{0}$, so $\Ug{X}{0}=\one$, because $\Ug{X}{0}$ is
+invertible. Then $\Ug{X}{t}\Ug{X}{-t}=\one$, so $\adj{(\Ug{X}{t})}=\Ug{X}{-t}$. For $B\in\BH{H}$ the translate
+$\ttr{X}{t}{B}=\Ug{X}{t}B\,\Ug{X}{-t}$ (\dref{time-translate}) therefore satisfies
+\[
+ \norm{\ttr{X}{t}{B}\xi}\le\norm{B}\norm{\xi},\qquad \adj{\ttr{X}{t}{B}}=\ttr{X}{t}{\adj{B}}.
+\]
+For fixed $\xi$ the map $t\mapsto\ttr{X}{t}{B}\xi$ is continuous. To see this put $\eta(t)=B\,\Ug{X}{-t}\xi$, which is continuous by
+\mref{output-words.continuity}. Then
+\[
+ \ttr{X}{t}{B}\xi-\ttr{X}{s}{B}\xi=\Ug{X}{t}\big(\eta(t)-\eta(s)\big)+\big(\Ug{X}{t}-\Ug{X}{s}\big)\eta(s).
+\]
+The first term has norm $\norm{\eta(t)-\eta(s)}$, and the second tends to $0$ as $t\to s$ by \mref{output-words.continuity} for
+the fixed vector $\eta(s)$.
+
+\paragraph{Integrals against $f$.} Let $c$ be a continuous map from $\RR$ to a Hilbert space with $\norm{c(t)}\le M$ for all
+$t$, and let $f\in L^1(\RR)$. A continuous map on $\RR$ is strongly measurable, even if the target is not separable. So
+$t\mapsto f(t)c(t)$ is almost everywhere strongly measurable with norm at most $\abs{f(t)}M$. It is Bochner integrable, and
+$\norm{\int_{\RR}f(t)c(t)\,dt}\le\norm{f}_1M$.
+
+\paragraph{apply.} Take $c(t)=\ttr{X}{t}{B}\xi$ and $M=\norm{B}\norm{\xi}$. The integral
+$W\xi=\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt$ exists for every $\xi$, depends linearly on $\xi$, and has norm at most
+$\norm{f}_1\norm{B}\norm{\xi}$. So $W$ is a bounded operator with the property that defines $\smear{X}{B}{f}$ in
+\dref{smeared-probe}. The property determines the operator, so $\smear{X}{B}{f}=W$ and
+$\norm{\smear{X}{B}{f}}\le\norm{f}_1\norm{B}$.
+
+\paragraph{adjoint.} The function $\conj{f}$ is integrable. A bounded linear functional commutes with the integral, so for
+all $\eta,\xi\in H$
+\[
+ \ip{\eta}{\smear{X}{B}{f}\xi}=\int_{\RR}f(t)\ip{\eta}{\ttr{X}{t}{B}\xi}\,dt
+ =\int_{\RR}f(t)\ip{\ttr{X}{t}{\adj{B}}\eta}{\xi}\,dt.
+\]
+The right side is the complex conjugate of
+$\int_{\RR}\conj{f(t)}\ip{\xi}{\ttr{X}{t}{\adj{B}}\eta}\,dt=\ip{\xi}{\smear{X}{\adj{B}}{\conj{f}}\eta}$, that is
+$\ip{\smear{X}{\adj{B}}{\conj{f}}\eta}{\xi}$. Hence $\adj{\smear{X}{B}{f}}=\smear{X}{\adj{B}}{\conj{f}}$.
+
+\paragraph{lipschitz.} By linearity of the integral $\smear{X}{B}{f}-\smear{X}{B}{f'}=\smear{X}{B}{f-f'}$, and the bound in apply for
+$f-f'$ is the claim.
+
+\paragraph{continuity.} Let $f_t(u)=f(u-t)$, again an integrable function. The group law gives
+$\Ug{X}{t}\,\ttr{X}{u}{B}\,\Ug{X}{-t}=\ttr{X}{u+t}{B}$. The bounded operator $\Ug{X}{t}$ commutes with the integral, and Lebesgue measure is
+translation invariant, so
+\[
+ \ttr{X}{t}{\smear{X}{B}{f}}\xi=\int_{\RR}f(u)\,\ttr{X}{u+t}{B}\xi\,du=\int_{\RR}f(u-t)\,\ttr{X}{u}{B}\xi\,du
+ =\smear{X}{B}{f_t}\xi .
+\]
+Now apply lipschitz to $f_t$ and $f$.
+
+\paragraph{symbol.} Let $\varphi(w)=\int_{\RR}f(t)\,\ee^{-\ii tw}\,dt$ for $w\in\RR$. The integrand is continuous in $w$ and
+dominated by $\abs{f}$, so $\varphi$ is continuous. Since $\varphi(w)=\int_{\RR}\ee^{-2\pi\ii v(w/2\pi)}f(v)\,dv$, the
+Riemann--Lebesgue lemma (\tref{mathlib-riemann-lebesgue}) gives $\varphi(w)\to0$ as $\abs{w}\to\infty$. For $0<y\le1$ we have
+$m_E(y)=\varphi(E+\log y)$, which is continuous in $y$ on $(0,1]$. As $y\to0$ from above, $E+\log y\to-\infty$ and so
+$m_E(y)\to0=m_E(0)$. Hence $m_E$ is continuous on $[0,1]$.
+
+\paragraph{Functions of $X$ on an eigenvector.} Let $h\colon\CC\to\CC$ be continuous and $X\zeta=y\zeta$ with $y\in\CC$. We claim
+$h(X)\zeta=h(y)\zeta$. Given $\varepsilon>0$ choose $\delta>0$ with $\abs{h(z)-h(y)}\le\varepsilon$ for $\abs{z-y}<\delta$, and let
+$d(z)=\max(\abs{z-y},\delta)$. Then
+\[
+ h(z)=h(y)+u(z)(z-y)+r(z),\quad u(z)=\frac{(h(z)-h(y))\,\conj{(z-y)}}{d(z)^2},\quad
+ r(z)=\big(h(z)-h(y)\big)\Big(1-\frac{\abs{z-y}^2}{d(z)^2}\Big).
+\]
+Both $u$ and $r$ are continuous, because $d\ge\delta>0$. The function $r$ vanishes where $\abs{z-y}\ge\delta$, and elsewhere
+$\abs{r(z)}\le\abs{h(z)-h(y)}\le\varepsilon$. By the rules of the functional calculus,
+$h(X)=h(y)\one+u(X)(X-y\one)+r(X)$ with $\norm{r(X)}\le\varepsilon$. Apply this to $\zeta$. The middle term vanishes, and
+$\norm{h(X)\zeta-h(y)\zeta}\le\varepsilon\norm{\zeta}$ for every $\varepsilon>0$.
+
+In particular let $y>0$ be real and $X\zeta=y\zeta$. By \mref{strip-generator-calculus.basic}, $\Ug{X}{t}X=g_t(X)$, where
+$g_t$ is the restriction of the continuous function $z\mapsto z\,\ee^{-\ii t\log\abs{z}}$ on $\CC$ with value $0$ at $0$. So
+$y\,\Ug{X}{t}\zeta=y\,\ee^{-\ii t\log y}\zeta$, and
+\[
+ \Ug{X}{t}\zeta=\ee^{-\ii t\log y}\zeta\qquad(t\in\RR).
+\]
+
+\paragraph{The eigenvectors span a dense subspace if $\xtnorm{X}<\infty$.} If $X\zeta=\mu\zeta$ with $\zeta\ne0$, then
+$\mu\norm{\zeta}^2=\ip{\zeta}{X\zeta}\in[0,\norm{\zeta}^2]$, so $\mu$ is real with $0\le\mu\le1$, and $\mu\ne0$ because $X$ is
+injective. Let $D$ be the span of all eigenvectors of $X$.
+
+Let $s\in(0,1]$ be outside the spectrum of $X$ and $P=\band{X}{s}$ (\dref{energy-band}). It is a value of the real
+functional calculus of $X$, so $PX=XP$. The range of $P$ has finite dimension by \mref{heat-bands.regular}, and $X$ maps
+it into itself. The restriction of $X$ to this range is symmetric, so by the spectral theorem in finite dimension the range is
+spanned by eigenvectors of $X$. Thus $\ran{P}\subset D$.
+
+Let $v\in H$ and $\varepsilon>0$. By \mref{heat-bands.limit_tail} we can choose $s$ with $\xtnorm{X(\one-P)}<\varepsilon$, and then
+$\norm{X(\one-P)}<\varepsilon$ by \mref{extended-trace-norm.norm}. Therefore
+$\norm{Xv-PXv}=\norm{X(\one-P)v}\le\varepsilon\norm{v}$ with $PXv\in D$. So the closure of $D$ contains $\ran{X}$. The range of $X$ is
+dense: a vector $y$ orthogonal to it satisfies $\ip{Xy}{x}=\ip{y}{Xx}=0$ for all $x$, so $Xy=0$ and $y=0$. Hence $D$ is
+dense. For $H=0$ there is nothing to prove.
+
+\paragraph{multiplier, first part.} Let $\xtnorm{X}<\infty$ and let $g\in\Cont{[0,1]}$ have the values
+$g(y)=\varphi(E+\log y)$ for $0<y\le1$. The map $t\mapsto\ee^{-\ii tE}\,\Ug{X}{t}\zeta$ is continuous with constant norm
+$\norm{\zeta}$. So $L\zeta=\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt$ defines a bounded operator $L$ with
+$\norm{L}\le\norm{f}_1$. If $X\zeta=y\zeta$ with $0<y\le1$, then
+\[
+ L\zeta=\int_{\RR}f(t)\,\ee^{-\ii tE}\,\ee^{-\ii t\log y}\,dt\;\zeta=\varphi(E+\log y)\,\zeta=g(y)\zeta=g(X)\zeta .
+\]
+The bounded operators $L$ and $g(X)$ agree on the dense subspace $D$, so $L=g(X)$. The value $g(0)$, which is $0$ by
+continuity, plays no role.
+
+\paragraph{multiplier, second part.} Let $X\xi=\ee^{-E}\xi$. The formula for the unitaries on an eigenvector with
+$y=\ee^{-E}$, at the time $-t$, gives $\Ug{X}{-t}\xi=\ee^{\ii t\log y}\xi=\ee^{-\ii tE}\xi$. This also holds for $\xi=0$, which is the
+only possibility when $E<0$. So $\ttr{X}{t}{B}\xi=\ee^{-\ii tE}\,\Ug{X}{t}B\xi$. By apply and the first part with $\zeta=B\xi$,
+\[
+ \smear{X}{B}{f}\xi=\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}B\xi\,dt=g(X)B\xi .
+\]
