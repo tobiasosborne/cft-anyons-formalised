@@ -36,8 +36,9 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 21:10 on 2026-12-20, work running: 144 verified, 1 accepted (mass-separation, in Lean with Opus), 2 open
-(rank-margin, proof with Sol, and smeared-products, deferred). The gate reports 445 outputs.
+State at 21:17 on 2026-12-20, work running: 145 verified, 4 open (rank-margin, proof written by Sol and in review
+with Opus; ordered-eigenbasis, proof with Opus; odd-power-refinement, interface only; smeared-products, deferred).
+The gate reports 454 outputs.
 
 Evening of 2026-12-20. ground-correlations (0fb24be, proof by Opus, nine steps, review waived, Lean by Sol) and
 averaged-probes (cd90308, proof, review and Lean by Opus; the review was ACCEPT with one minor on the notes) are
@@ -73,7 +74,8 @@ Not in the tranche: the free values (4) of PR111.2 ⟨1⟩3 and the choice of s�
 counterexample ⟨1⟩5, the pairing of the traces with punctures (PR111.1) and the operator form.
 
 The PR108 tranche, one module (interface 5132a4b, extended c858595 and 76974b7).
-- mass-separation (accepted 2e56e39; 29 steps by Opus, review by Sol: ACCEPT with two nits, applied): the part of
+- mass-separation (verified 05cbbbe; 29 steps by Opus, review by Sol: ACCEPT with two nits, applied; Lean by Opus,
+  all nine statements equal to the interface, no gap and no unused hypothesis; upstream told at 21:14): the part of
   PR108.3 without the band structure, for finite-dimensional K, K′, self-adjoint D, D′, an isometry V and the
   weighted norm ‖(D′V − VD)(1 + |D|)^{−p}‖ ≤ δ, written with the real functional calculus and no new definition.
   Outputs: `weighted`, `near` (an approximate eigenvector in an invariant subspace has an eigenvalue nearby in that
@@ -87,7 +89,10 @@ The second PR95 tranche.
   in the sector S" is a form bound on the vectors of S orthogonal to a subspace of dimension at most b; `count` and
   `split` are the dictionary to eigenvalues. Outputs `compress`, `tensor`, `step`, `chain`, `count`, `split`.
   The predecessors must be nonnegative, and only one consequence of "the synthesis preserves punctures" is assumed.
-- Odd powers, not written yet. Plan: (a) ordered eigenvalues commute with a monotone function of the operator, so
+  The prover found r > 0 unused in `chain` (w_* ≥ 0 suffices); the advisor removed it before the review.
+- Odd powers, two modules with interfaces 2a7206c: ordered-eigenbasis (outputs `basis`, `unique`, `function`,
+  `power`, `realign`) and odd-power-refinement (outputs `step`, `first_power`, `gap_chain`, `heat_chain`,
+  `heat_bound`; its Lean needs the Lean of ordered-eigenbasis on main). Plan: (a) ordered eigenvalues commute with a monotone function of the operator, so
   (1) at an odd power p gives 1 + λ_j(B) ≤ (1 + ε)^{1/p}(1 + λ_j(D)); (b) such an eigenvalue comparison is realised
   by another isometry Ũ with Ũ†(1 + B)Ũ ≤ (1 + ε)^{1/p}(1 + D) (send the ordered eigenbasis of D to that of B); (c)
   then refinement-gap.chain and refinement-heat.bound apply unchanged with ε̃ = (1 + ε)^{1/p} − 1. The rank estimate
@@ -151,9 +156,9 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   family through thermal-sectors.transfer).
 
 Next, in this order.
-1. PR108: Lean of mass-separation, statement check, merge.
-2. PR95 §1: rank-margin (proof, one review, Lean); then the odd powers as planned above (two modules: the ordered
-   eigenbasis facts, and the chain results at odd p).
+1. PR95 §1: rank-margin (review, then Lean); ordered-eigenbasis (proof, one review, Lean) and
+   odd-power-refinement (proof, one review, Lean after ordered-eigenbasis is merged).
+2. Ask upstream what comes after PR95 §1 that needs neither the lattice nor the nets.
 3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
 4. L41, L40, L38, L39 need the lattice or the nets and are not started.
 5. Muse Wonder Full is free again from 01:00 on 2026-12-21: use it for reviews first.
