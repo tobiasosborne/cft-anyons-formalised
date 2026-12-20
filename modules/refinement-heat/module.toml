@@ -1,0 +1,80 @@
+id = "refinement-heat"
+title = "The heat trace along a refinement chain: a bound uniform in the depth"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR95"]
+source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
+source_commit = "3f1acb2"
+lean_module = "CftAnyons.Results.Reconstruction.RefinementHeat"
+prover = ""
+reviewer = ""
+notes = '''PR95.1 at p = 1, the assertion log Tr e^{-sD_n} ≤ C′/s for 0 < s ≤ 1, uniformly: step ⟨1⟩QED. Stated without the lattice, for one chain, with the dictionary of refinement-gap: K_k, D_k the joint space
+and D = n(S − e) at the size n_k of a chain n_0 < n_1 < … < n_L from a base size; F_k, N_k the detail and its number operator for the step from n_k to n_{k+1}; U_k the analysis map; c_k the detail cost;
+ε_k the error of (1); r > 0 with r ∏_{k<L}(1 + ε_k) ≤ 1.
+The growth assumption is explicit, as upstream asked on 2026-12-20: a floor c_k ≥ g_* alone does not bound the heat trace, since a fixed cost and a fresh two-level detail at each step let it grow with the depth.
+`chain` is the bound by the cumulative partition functions of the details, with no assumption on their growth: Z_k(s) ≤ e^s · dim K_0 · ∏_{j<k} Tr e^{-r s c_j N_j}. It needs D_0 ≥ 0, N_j ≥ 0, c_j ≥ 0 and s ≥ 0, and neither a
+gap nor a zero vector. The proof iterates refinement-heat-step.refinement with the claim Z_k(t) ≤ e^{t(1 − ρ_k)} dim K_0 ∏_{j<k} Tr e^{-ρ_k t c_j N_j} for all t ≥ 0, where ρ_k = ∏_{i<k}(1 + ε_i)^{-1} ≥ r: the scalar
+exponents telescope, and refinement-heat-step.monotone moves each time down to r.
+`schedule` replaces the integral comparison of the source: (1 − β) x n e^{-xn} ≤ e^{-xβn} − e^{-xn}, and the right sides telescope along n_k ≤ β n_{k+1}.
+`bound` has the size-linked data of PR95: n k is the larger size of step k (as in refinement-gap.product), the cost is c_k = γ n_k, the multiplicity exponent is M_k ≤ A n_k + 1 (the source's ⌈A n⌉), and the
+details satisfy Tr e^{-τN_k} ≤ (1 + C e^{-τ})^{M_k}, which is detail-number-operator.heat. Sizes are at least 1, so M_k ≤ (A + 1) n_k. The constant C′ = 1 + log dim K_0 + C(A + 1)/((1 − β) r γ) does not
+depend on the length of the chain. In the source the base sizes are finitely many, so dim K_0 is bounded.
+In `bound` the positivity of the costs follows from γ > 0 and n_k ≥ 1 and is not assumed separately. If K_0 = 0 all spaces are 0 and the bounds hold trivially (Lean's log 0 is 0).
+Not here: that the lattice data satisfy the hypotheses, the powers p > 1, and the rank assertion (4).'''
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "refinement"
+ref = "refinement-heat-step.refinement"
+type = "Tr e^{-sD} ≤ e^{s(1−a)} Tr e^{-saD′} Tr e^{-sacN} for s ≥ 0, a = (1 + ε)^{-1}"
+
+[[input]]
+kind = "module"
+name = "monotone"
+ref = "refinement-heat-step.monotone"
+type = "for T ≥ 0 the heat trace decreases in s and is at most the dimension for s ≥ 0"
+
+[[input]]
+kind = "module"
+name = "trace_sum"
+ref = "refinement-heat-step.trace_sum"
+type = "Tr e^{-sT} = Σ_j e^{-sλ_j(T)}, in particular nonnegative"
+
+[[output]]
+name = "chain"
+type = '''(L : ℕ) (K F : ℕ → Type*) [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] [the same for F] (D : ∀ k, K k →L[ℂ] K k) (N : ∀ k, F k →L[ℂ] F k) (U : ∀ k, K (k + 1) →L[ℂ] K k ⊗[ℂ] F k) (c ε : ℕ → ℝ) (r : ℝ) (hD : ∀ k ≤ L, IsSelfAdjoint (D k)) (hD0 : 0 ≤ D 0) (hN : ∀ k < L, 0 ≤ N k) (hc : ∀ k < L, 0 ≤ c k) (hU : ∀ k < L, (U k)† ∘L U k = 1) (hε : ∀ k < L, 0 ≤ ε k) (hstep : ∀ k < L, (U k)† ∘L (1 + ((D k).rTensor (F k) + c k • (N k).lTensor (K k))) ∘L U k ≤ (1 + ε k) • (1 + D (k + 1))) (hr0 : 0 < r) (hr : r * ∏ k ∈ Finset.range L, (1 + ε k) ≤ 1) (s : ℝ) (hs : 0 ≤ s) : ∀ k ≤ L, (LinearMap.trace ℂ (K k) (NormedSpace.exp (-s • D k) : K k →L[ℂ] K k)).re ≤ Real.exp s * (Module.finrank ℂ (K 0) : ℝ) * ∏ j ∈ Finset.range k, (LinearMap.trace ℂ (F j) (NormedSpace.exp (-(r * s * c j) • N j) : F j →L[ℂ] F j)).re'''
+statement = '''Let $L\ge0$. For $0\le k\le L$ let $K_k$ be a finite-dimensional complex inner product space and $D_k$ a self-adjoint operator on it, with $D_0\ge0$. For $0\le k<L$ let $F_k$ be a finite-dimensional complex inner product space, $N_k\ge0$ on $F_k$, $U_k\colon K_{k+1}\to K_k\otimes F_k$ an isometry, $c_k\ge0$ and $\varepsilon_k\ge0$ with $\adj{U_k}\big(\one+D_k\otimes\one+c_k\,\one\otimes N_k\big)U_k\le(1+\varepsilon_k)(\one+D_{k+1})$. Let $r>0$ with $r\prod_{k<L}(1+\varepsilon_k)\le1$. Then for every $s\ge0$ and every $0\le k\le L$, $\Tr\ee^{-sD_k}\le\ee^{s}\,\dimn{K_0}\,\prod_{j<k}\Tr\ee^{-rsc_jN_j}$.'''
+lean = "CftAnyons.refinement_heat_chain"
+
+[[output]]
+name = "schedule"
+type = '''(β x : ℝ) (hβ0 : 0 < β) (hβ1 : β < 1) (hx : 0 < x) (n : ℕ → ℝ) (m : ℕ) (hn0 : 0 ≤ n 0) (hn : ∀ k, k + 1 < m → n k ≤ β * n (k + 1)) : ∑ k ∈ Finset.range m, n k * Real.exp (-(x * n k)) ≤ 1 / ((1 - β) * x)'''
+statement = '''Let $0<\beta<1$, $x>0$ and $m\ge0$, and let $n_0,n_1,\dots$ be real with $n_0\ge0$ and $n_k\le\beta n_{k+1}$ whenever $k+1<m$. Then $\sum_{k<m}n_k\,\ee^{-xn_k}\le\dfrac{1}{(1-\beta)x}$.'''
+lean = "CftAnyons.sum_mul_exp_neg_le_of_geometric"
+
+[[output]]
+name = "bound"
+type = '''(L, K, F, D, N, U, c, ε, r, hD, hD0, hN, hU, hε, hstep, hr0, hr as in `chain`) (n : ℕ → ℝ) (M : ℕ → ℕ) (A C γ β : ℝ) (hA : 0 ≤ A) (hC : 0 ≤ C) (hγ : 0 < γ) (hβ0 : 0 < β) (hβ1 : β < 1) (hn0 : 1 ≤ n 0) (hn : ∀ k, k + 1 < L → n k ≤ β * n (k + 1)) (hcn : ∀ k < L, c k = γ * n k) (hM : ∀ k < L, (M k : ℝ) ≤ A * n k + 1) (hζ : ∀ k < L, ∀ τ : ℝ, 0 ≤ τ → (LinearMap.trace ℂ (F k) (NormedSpace.exp (-τ • N k) : F k →L[ℂ] F k)).re ≤ (1 + C * Real.exp (-τ)) ^ M k) : ∀ k ≤ L, ∀ s : ℝ, 0 < s → (LinearMap.trace ℂ (K k) (NormedSpace.exp (-s • D k) : K k →L[ℂ] K k)).re ≤ Real.exp s * (Module.finrank ℂ (K 0) : ℝ) * Real.exp (C * (A + 1) / ((1 - β) * r * γ * s)) ∧ (s ≤ 1 → (LinearMap.trace ℂ (K k) (NormedSpace.exp (-s • D k) : K k →L[ℂ] K k)).re ≤ Real.exp ((1 + Real.log (Module.finrank ℂ (K 0)) + C * (A + 1) / ((1 - β) * r * γ)) / s))'''
+statement = '''In the setting of `chain`, without the hypothesis on the signs of the $c_k$, let $A,C\ge0$, $\gamma>0$ and $0<\beta<1$. Let $n_0,n_1,\dots$ be real with $n_0\ge1$ and $n_k\le\beta n_{k+1}$ whenever $k+1<L$, and let $M_k\in\NN$. For every $k<L$ suppose $c_k=\gamma n_k$, $M_k\le An_k+1$ and $\Tr\ee^{-\tau N_k}\le\big(1+C\ee^{-\tau}\big)^{M_k}$ for all $\tau\ge0$. Then for every $0\le k\le L$ and every $s>0$, $\Tr\ee^{-sD_k}\le\ee^{s}\,\dimn{K_0}\,\exp\!\Big(\dfrac{C(A+1)}{(1-\beta)r\gamma s}\Big)$. If moreover $s\le1$, then $\Tr\ee^{-sD_k}\le\exp(C'/s)$ with $C'=1+\log\dimn{K_0}+\dfrac{C(A+1)}{(1-\beta)r\gamma}$, where $\log\dimn{K_0}$ is read as $0$ if $K_0=0$. The constant $C'$ does not depend on $L$.'''
+lean = "CftAnyons.refinement_heat_bound"

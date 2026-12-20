@@ -1,0 +1,278 @@
+\modulehead{smeared-probe}{The time smearing of a probe: existence, adjoint, continuity in time and its action on eigenvectors}
+\begin{statement}
+Let $H$ be a complex Hilbert space of any dimension, possibly $0$. In every output except \textbf{symbol},
+$X\in\BH{H}$ is injective with $0\le X\le\one$. Integrals over $\RR$ are Bochner integrals for Lebesgue measure,
+$L^1(\RR)$ is the set of integrable functions $f\colon\RR\to\CC$, and $\norm{f}_1=\int_{\RR}\abs{f(t)}\,dt$.
+
+\textbf{apply.} Let $B\in\BH{H}$ and $f\in L^1(\RR)$. For every $\xi\in H$ the map
+$t\mapsto f(t)\,\ttr{X}{t}{B}\xi$ is Bochner integrable, $\smear{X}{B}{f}\xi=\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt$
+(\dref{smeared-probe}), and $\norm{\smear{X}{B}{f}}\le\norm{f}_1\norm{B}$.
+
+\textbf{adjoint.} For $B\in\BH{H}$ and $f\in L^1(\RR)$, $\adj{\smear{X}{B}{f}}=\smear{X}{\adj{B}}{\conj{f}}$.
+
+\textbf{lipschitz.} For $B\in\BH{H}$ and $f,f'\in L^1(\RR)$,
+$\norm{\smear{X}{B}{f}-\smear{X}{B}{f'}}\le\norm{f-f'}_1\norm{B}$.
+
+\textbf{continuity.} For $B\in\BH{H}$, $f\in L^1(\RR)$ and $t\in\RR$,
+$\norm{\ttr{X}{t}{\smear{X}{B}{f}}-\smear{X}{B}{f}}\le\norm{B}\int_{\RR}\abs{f(u-t)-f(u)}\,du$.
+
+\textbf{symbol.} Let $f\in L^1(\RR)$ and $E\in\RR$. The function $m_E$ on $[0,1]$ with
+$m_E(y)=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$ and $m_E(0)=0$ is continuous.
+
+\textbf{multiplier.} Let $\xtnorm{X}<\infty$ (\dref{extended-trace-norm}), $f\in L^1(\RR)$, $E\in\RR$, and let
+$m_E\in\Cont{[0,1]}$ be any continuous function with
+$m_E(y)=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$, for instance the one of symbol. Then
+$\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt=m_E(X)\zeta$ for every $\zeta\in H$. Hence for every $B\in\BH{H}$ and
+every $\xi\in H$ with $X\xi=\ee^{-E}\xi$: $\smear{X}{B}{f}\xi=m_E(X)B\xi$.
+\end{statement}
+\begin{proof}
+From $\langle1\rangle1$ on, $H$ is a complex Hilbert space and $X\in\BH{H}$ is injective with $0\le X\le\one$. This order
+means that $X$ is self-adjoint and $0\le\ip{x}{Xx}\le\norm{x}^2$ for every $x\in H$. For a continuous $h\colon\CC\to\CC$ let
+$h(X)$ be the value of the complex functional calculus (\tref{mathlib-cfc-calculus} with $F=\CC$; $X$ is
+self-adjoint, hence normal). For $g\in\Cont{[0,1]}$ let $\hat g(z)=\tilde g(\RePart z)$, where $\tilde g\colon\RR\to\CC$ is the
+extension of $g$ that is constant on $(-\infty,0]$ and on $[1,\infty)$; $\hat g$ is continuous on $\CC$, and $g(X)$ means
+$\hat g(X)$. In \dref{strip-unitary} and \mref{strip-generator-calculus.basic}, $g_t(X)$ is the value at $X$ of the function
+$\CC\to\CC$, $z\mapsto z\,\ee^{-\ii t\log\abs{z}}$ with value $0$ at $0$. It is continuous on $\CC$: away from $0$
+as a composition, and at $0$ because its absolute value is $\abs{z}$.
+The Mathlib facts on integrals that are used are listed in the remark at the end.
+
+\step{1}{1} (Group) $\Ug{X}{0}=\one$, and for all $t\in\RR$ and $\eta\in H$: $\adj{(\Ug{X}{t})}=\Ug{X}{-t}$ and
+$\norm{\Ug{X}{t}\eta}=\norm{\eta}$.
+\pf By \mref{strip-generator-calculus.basic} each $\Ug{X}{t}$ is unitary and $\Ug{X}{s+t}=\Ug{X}{s}\Ug{X}{t}$. A unitary
+preserves norms. With $s=t=0$, $\Ug{X}{0}=\Ug{X}{0}\Ug{X}{0}$; multiply by $\adj{(\Ug{X}{0})}$ to get
+$\one=\Ug{X}{0}$. Hence $\Ug{X}{t}\Ug{X}{-t}=\Ug{X}{0}=\one$; multiply on the left by $\adj{(\Ug{X}{t})}$ to get
+$\Ug{X}{-t}=\adj{(\Ug{X}{t})}$.
+
+\step{1}{2} (Translates) For all $B\in\BH{H}$, $t\in\RR$ and $\xi\in H$: $\norm{\ttr{X}{t}{B}\xi}\le\norm{B}\norm{\xi}$ and
+$\adj{\ttr{X}{t}{B}}=\ttr{X}{t}{\adj{B}}$.
+\pf $\ttr{X}{t}{B}=\Ug{X}{t}B\,\Ug{X}{-t}$ by \dref{time-translate}. By $\langle1\rangle1$,
+$\norm{\Ug{X}{t}B\,\Ug{X}{-t}\xi}=\norm{B\,\Ug{X}{-t}\xi}\le\norm{B}\norm{\Ug{X}{-t}\xi}=\norm{B}\norm{\xi}$. Also
+$\adj{(\Ug{X}{t}B\,\Ug{X}{-t})}=\adj{(\Ug{X}{-t})}\adj{B}\adj{(\Ug{X}{t})}=\Ug{X}{t}\adj{B}\,\Ug{X}{-t}$ by
+$\langle1\rangle1$ at $-t$ and at $t$.
+
+\step{1}{3} (Strong continuity) For all $B\in\BH{H}$ and $\xi\in H$ the map $\RR\to H$, $t\mapsto\ttr{X}{t}{B}\xi$, is
+continuous.
+\pf Let $\eta(t)=B\,\Ug{X}{-t}\xi$. By \mref{output-words.continuity}, $t\mapsto\Ug{X}{t}\xi$ is continuous, so $\eta$ is
+continuous, as the composition of $t\mapsto-t$, this map and the bounded operator $B$. For $s,t\in\RR$,
+\[
+ \ttr{X}{t}{B}\xi-\ttr{X}{s}{B}\xi=\Ug{X}{t}\eta(t)-\Ug{X}{s}\eta(s)
+ =\Ug{X}{t}\big(\eta(t)-\eta(s)\big)+\big(\Ug{X}{t}\eta(s)-\Ug{X}{s}\eta(s)\big).
+\]
+By $\langle1\rangle1$ the first term has norm $\norm{\eta(t)-\eta(s)}$, which tends to $0$ as $t\to s$. The
+second tends to $0$ as $t\to s$ by \mref{output-words.continuity} for the fixed vector $\eta(s)$.
+
+\step{1}{4} (Integrals against $f$) Let $K$ be a complex Hilbert space, $c\colon\RR\to K$ continuous, $M\ge0$ with
+$\norm{c(t)}\le M$ for all $t$, and $f\in L^1(\RR)$. Then $t\mapsto f(t)c(t)$ is Bochner integrable and
+$\norm{\int_{\RR}f(t)c(t)\,dt}\le\norm{f}_1M$.
+\pf A continuous map on $\RR$ is strongly measurable, also when $K$ is not separable, because $\RR$ is second
+countable. So $fc$ is almost everywhere strongly measurable, and $\norm{f(t)c(t)}\le\abs{f(t)}M$, which is
+integrable. Hence $fc$ is integrable, and the norm of its integral is at most $\int_{\RR}\abs{f(t)}M\,dt$.
+
+\step{1}{5} (Output apply) Let $B\in\BH{H}$ and $f\in L^1(\RR)$. For every $\xi\in H$ the map
+$t\mapsto f(t)\,\ttr{X}{t}{B}\xi$ is integrable, $\smear{X}{B}{f}\xi=\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt$, and
+$\norm{\smear{X}{B}{f}}\le\norm{f}_1\norm{B}$.
+\step{2}{1} For every $\xi\in H$ the map $t\mapsto f(t)\,\ttr{X}{t}{B}\xi$ is integrable and
+$\norm{\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt}\le\norm{f}_1\norm{B}\norm{\xi}$.
+\pf $\langle1\rangle4$ with $K=H$, $c(t)=\ttr{X}{t}{B}\xi$ and $M=\norm{B}\norm{\xi}$. The hypotheses are
+$\langle1\rangle3$ and $\langle1\rangle2$.
+\step{2}{2} There is $W\in\BH{H}$ with $W\xi=\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt$ for every $\xi\in H$.
+\pf Define $W\xi$ by this formula. Each $\ttr{X}{t}{B}$ is linear, and the integral is additive on integrable maps and
+commutes with multiplication by a complex scalar. So $W$ is linear by $\langle2\rangle1$, and it is bounded by the
+estimate in $\langle2\rangle1$.
+\qedstep{2}
+\pf By $\langle2\rangle2$ and \dref{smeared-probe}, $\smear{X}{B}{f}$ is a bounded operator with the formula, for
+every $\xi$. Then $\norm{\smear{X}{B}{f}\xi}\le\norm{f}_1\norm{B}\norm{\xi}$ for every $\xi$ by $\langle2\rangle1$, and
+$\norm{f}_1\norm{B}\ge0$, so the norm bound follows. Integrability is $\langle2\rangle1$.
+
+\step{1}{6} (Output adjoint) For $B\in\BH{H}$ and $f\in L^1(\RR)$: $\conj{f}\in L^1(\RR)$ and
+$\adj{\smear{X}{B}{f}}=\smear{X}{\adj{B}}{\conj{f}}$.
+\step{2}{1} $\conj{f}\in L^1(\RR)$.
+\pf Conjugation is an isometry of $\CC$, so $\conj{f}$ is almost everywhere strongly measurable with
+$\abs{\conj{f(t)}}=\abs{f(t)}$.
+\step{2}{2} For all $\eta,\xi\in H$: $\ip{\eta}{\smear{X}{B}{f}\xi}=\int_{\RR}f(t)\ip{\eta}{\ttr{X}{t}{B}\xi}\,dt$.
+\pf $\langle1\rangle5$, and the bounded linear functional $\ip{\eta}{\cdot}$ commutes with the integral of an integrable
+map.
+\step{2}{3} For all $\eta,\xi\in H$:
+$\ip{\smear{X}{\adj{B}}{\conj{f}}\eta}{\xi}=\int_{\RR}f(t)\ip{\ttr{X}{t}{\adj{B}}\eta}{\xi}\,dt$.
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ applies to $\adj{B}$, $\conj{f}$ and the vectors $\xi,\eta$:
+$\ip{\xi}{\smear{X}{\adj{B}}{\conj{f}}\eta}=\int_{\RR}\conj{f(t)}\ip{\xi}{\ttr{X}{t}{\adj{B}}\eta}\,dt$. Take complex
+conjugates of both sides. Conjugation commutes with the integral, and $\conj{\ip{a}{b}}=\ip{b}{a}$.
+\qedstep{2}
+\pf By $\langle1\rangle2$, $\ip{\ttr{X}{t}{\adj{B}}\eta}{\xi}=\ip{\adj{\ttr{X}{t}{B}}\eta}{\xi}=\ip{\eta}{\ttr{X}{t}{B}\xi}$ for every
+$t$. So the integrals in $\langle2\rangle2$ and $\langle2\rangle3$ agree, and
+$\ip{\smear{X}{\adj{B}}{\conj{f}}\eta}{\xi}=\ip{\eta}{\smear{X}{B}{f}\xi}$ for all $\eta,\xi$. This characterises the adjoint.
+
+\step{1}{7} (Output lipschitz) For $B\in\BH{H}$ and $f,f'\in L^1(\RR)$:
+$\norm{\smear{X}{B}{f}-\smear{X}{B}{f'}}\le\norm{f-f'}_1\norm{B}$.
+\pf $f-f'\in L^1(\RR)$. For $\xi\in H$, by $\langle1\rangle5$ for $f$, $f'$ and $f-f'$ and additivity of the integral on
+integrable maps,
+\[
+ \smear{X}{B}{f}\xi-\smear{X}{B}{f'}\xi=\int_{\RR}\big(f(t)-f'(t)\big)\ttr{X}{t}{B}\xi\,dt=\smear{X}{B}{f-f'}\xi.
+\]
+So $\smear{X}{B}{f}-\smear{X}{B}{f'}=\smear{X}{B}{f-f'}$, whose norm is at most $\norm{f-f'}_1\norm{B}$ by
+$\langle1\rangle5$.
+
+\step{1}{8} (Output continuity) For $B\in\BH{H}$, $f\in L^1(\RR)$ and $t\in\RR$:
+$\norm{\ttr{X}{t}{\smear{X}{B}{f}}-\smear{X}{B}{f}}\le\norm{B}\int_{\RR}\abs{f(u-t)-f(u)}\,du$.
+\step{2}{1} For $s,t\in\RR$: $\Ug{X}{t}\,\ttr{X}{s}{B}\,\Ug{X}{-t}=\ttr{X}{s+t}{B}$.
+\pf By \dref{time-translate} the left side is $\Ug{X}{t}\Ug{X}{s}B\,\Ug{X}{-s}\Ug{X}{-t}$. By the group law in
+\mref{strip-generator-calculus.basic} it is $\Ug{X}{s+t}B\,\Ug{X}{-(s+t)}$.
+\step{2}{2} Let $f_t(u)=f(u-t)$. Then $f_t\in L^1(\RR)$ and $\ttr{X}{t}{\smear{X}{B}{f}}=\smear{X}{B}{f_t}$.
+\pf $f_t$ is integrable by translation invariance of Lebesgue measure. Let $\xi\in H$. By \dref{time-translate},
+$\langle1\rangle5$ for the vector $\Ug{X}{-t}\xi$, the fact that the bounded operator $\Ug{X}{t}$ commutes with the integral
+of an integrable map, and $\langle2\rangle1$,
+\[
+ \ttr{X}{t}{\smear{X}{B}{f}}\xi=\Ug{X}{t}\int_{\RR}f(u)\,\ttr{X}{u}{B}\,\Ug{X}{-t}\xi\,du
+ =\int_{\RR}f(u)\,\ttr{X}{u+t}{B}\xi\,du.
+\]
+The last integrand is $k(u+t)$ with $k(v)=f(v-t)\,\ttr{X}{v}{B}\xi$. By translation invariance the integral is
+$\int_{\RR}k(v)\,dv$, which is $\smear{X}{B}{f_t}\xi$ by $\langle1\rangle5$.
+\qedstep{2}
+\pf $\langle2\rangle2$ and $\langle1\rangle7$ for $f_t$ and $f$.
+
+\step{1}{9} (The transform of $f$) Let $f\in L^1(\RR)$ and $\varphi(w)=\int_{\RR}f(t)\,\ee^{-\ii tw}\,dt$ for $w\in\RR$. Then
+$\varphi\colon\RR\to\CC$ is continuous, and $\varphi(w)\to0$ as $\abs{w}\to\infty$.
+\step{2}{1} $\varphi$ is continuous.
+\pf For every $w$ the integrand is almost everywhere strongly measurable with absolute value $\abs{f(t)}$,
+which is integrable and does not depend on $w$. For every $t$ it is continuous in $w$. This is dominated convergence.
+\step{2}{2} $\varphi(w)\to0$ as $\abs{w}\to\infty$.
+\pf $\varphi(w)=\int_{\RR}\ee^{-2\pi\ii v(w/2\pi)}f(v)\,dv$, and $\abs{w/2\pi}\to\infty$ as $\abs{w}\to\infty$. Use
+\tref{mathlib-riemann-lebesgue}.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{10} (Output symbol) Let $f\in L^1(\RR)$ and $E\in\RR$. The function $m_E\colon[0,1]\to\CC$ with $m_E(0)=0$ and
+$m_E(y)=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$ is continuous.
+\pf Let $\varphi$ be as in $\langle1\rangle9$, so $m_E(y)=\varphi(E+\log y)$ for $0<y\le1$.
+\step{2}{1} $m_E$ is continuous at every $y\in(0,1]$.
+\pf $(0,1]$ is open in $[0,1]$, and on it $m_E$ is the composition of $\varphi$, continuous by $\langle1\rangle9$, with
+$y\mapsto E+\log y$, which is continuous there.
+\step{2}{2} $m_E$ is continuous at $0$.
+\pf Let $\varepsilon>0$. By $\langle1\rangle9$ there is $R>0$ with $\abs{\varphi(w)}<\varepsilon$ for all real $w<-R$. Let
+$\delta=\ee^{-R-E}>0$ and $y\in[0,1]$ with $y<\delta$. If $y=0$ then $m_E(y)=0$. If $y>0$ then $E+\log y<-R$, so
+$\abs{m_E(y)}<\varepsilon$. In both cases $\abs{m_E(y)-m_E(0)}<\varepsilon$.
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{11} (A function of $X$ on an eigenvector) Let $h\colon\CC\to\CC$ be continuous, $y\in\CC$ and $\zeta\in H$ with
+$X\zeta=y\zeta$. Then $h(X)\zeta=h(y)\zeta$.
+\pf Let $\varepsilon>0$. By continuity of $h$ at $y$ choose $\delta>0$ with $\abs{h(z)-h(y)}\le\varepsilon$ whenever
+$\abs{z-y}<\delta$. For $z\in\CC$ let $d(z)=\max(\abs{z-y},\delta)$ and
+\[
+ u(z)=\big(h(z)-h(y)\big)\,\conj{(z-y)}\,d(z)^{-2},\qquad
+ r(z)=\big(h(z)-h(y)\big)\big(1-\abs{z-y}^2d(z)^{-2}\big).
+\]
+\step{2}{1} $u$ and $r$ are continuous on $\CC$, and $h(z)=h(y)+u(z)(z-y)+r(z)$ for every $z\in\CC$.
+\pf $d$ is continuous and $d\ge\delta>0$. The identity is $\conj{(z-y)}(z-y)=\abs{z-y}^2$.
+\step{2}{2} $\abs{r(z)}\le\varepsilon$ for every $z\in\CC$.
+\pf If $\abs{z-y}\ge\delta$ then $d(z)=\abs{z-y}$ and $r(z)=0$. If $\abs{z-y}<\delta$ then
+$0\le1-\abs{z-y}^2d(z)^{-2}\le1$ and $\abs{h(z)-h(y)}\le\varepsilon$.
+\step{2}{3} $h(X)=h(y)\one+u(X)(X-y\one)+r(X)$ and $\norm{r(X)}\le\varepsilon$.
+\pf \tref{mathlib-cfc-calculus} for the normal operator $X$. All functions in $\langle2\rangle1$ are continuous, so the
+sum and product rules apply; the polynomial $h(y)$ has the value $h(y)\one$ and the polynomial $z-y$ has the value
+$X-y\one$. The bound is the norm bound there with $\langle2\rangle2$.
+\qedstep{2}
+\pf $(X-y\one)\zeta=0$, so $\langle2\rangle3$ gives $\norm{h(X)\zeta-h(y)\zeta}=\norm{r(X)\zeta}\le\varepsilon\norm{\zeta}$. This
+holds for every $\varepsilon>0$.
+
+\step{1}{12} (The unitaries on an eigenvector) Let $y\in\RR$ with $y>0$ and $\zeta\in H$ with $X\zeta=y\zeta$. Then
+$\Ug{X}{t}\zeta=\ee^{-\ii t\log y}\zeta$ for every $t\in\RR$.
+\pf By \mref{strip-generator-calculus.basic}, $\Ug{X}{t}X=g_t(X)$, the value at $X$ of the continuous function
+$z\mapsto z\,\ee^{-\ii t\log\abs{z}}$. At $z=y$ its value is $y\,\ee^{-\ii t\log y}$, as $y>0$. So $\langle1\rangle11$ gives
+$y\,\Ug{X}{t}\zeta=\Ug{X}{t}X\zeta=y\,\ee^{-\ii t\log y}\zeta$. Divide by $y\ne0$.
+
+\step{1}{13} (Eigenvalues) Let $\mu\in\CC$ and $\zeta\in H$ with $\zeta\ne0$ and $X\zeta=\mu\zeta$. Then $\mu$ is real and
+$0<\mu\le1$.
+\pf $\mu\norm{\zeta}^2=\ip{\zeta}{X\zeta}$ is real and in $[0,\norm{\zeta}^2]$, because $0\le X\le\one$. Divide by
+$\norm{\zeta}^2>0$: $\mu$ is real and $0\le\mu\le1$. If $\mu=0$ then $X\zeta=0$, and $\zeta=0$ because $X$ is injective, a
+contradiction.
+
+\step{1}{14} (Density of the eigenvectors) Let $\xtnorm{X}<\infty$, and let $D$ be the linear span of the set of all
+$\zeta\in H$ for which there is a real $y$ with $0<y\le1$ and $X\zeta=y\zeta$. Then $D$ is dense in $H$.
+\step{2}{1} Let $s\in(0,1]$ be outside the real spectrum of $X$ and $P=\band{X}{s}$. Then $PX=XP$.
+\pf By \dref{energy-band}, $P$ is the value at $X$, in the real calculus of the self-adjoint $X$, of the function $\chi$ that is
+$1$ on $[s,\infty)$ and $0$ on $(-\infty,s)$, and $\chi$ is continuous on the spectrum because $s$ is not in it. By
+the product rule and the rule for the identity function in \tref{mathlib-cfc-calculus} with $F=\RR$, both $PX$ and
+$XP$ are the value at $X$ of $x\mapsto x\chi(x)$.
+\step{2}{2} With $s$ and $P$ as in $\langle2\rangle1$, $\ran{P}\subset D$.
+\pf Let $V=\ran{P}$. It is finite-dimensional by \mref{heat-bands.regular} with $r=s>0$, which uses
+$\xtnorm{X}<\infty$. By $\langle2\rangle1$, $XPv=PXv\in V$ for $v\in H$, so $X$ maps $V$ into $V$. Let $T\colon V\to V$ be the
+restriction of $X$. It is symmetric for the inner product of $V$, because $X$ is self-adjoint. By the spectral theorem for
+a symmetric operator on a finite-dimensional inner product space, $V$ is the sum of the eigenspaces of $T$. An element
+$\zeta\ne0$ of an eigenspace of $T$ satisfies $X\zeta=\mu\zeta$ for some $\mu\in\CC$, and $\mu$ is real with $0<\mu\le1$ by
+$\langle1\rangle13$, so $\zeta\in D$. Also $0\in D$. Hence $V\subset D$.
+\step{2}{3} For every $v\in H$, $Xv$ is in the closure of $D$.
+\pf Let $\varepsilon>0$. By \mref{heat-bands.limit_tail} there is $s\in(0,1]$ outside the real spectrum of $X$ with
+$\xtnorm{X(\one-P)}<\varepsilon$ for $P=\band{X}{s}$. By \mref{extended-trace-norm.norm}, $\norm{X(\one-P)}<\varepsilon$. By
+$\langle2\rangle1$, $Xv-PXv=Xv-XPv=X(\one-P)v$, so $\norm{Xv-PXv}\le\varepsilon\norm{v}$, and $PXv\in D$ by $\langle2\rangle2$.
+As $\varepsilon>0$ is arbitrary, the claim follows.
+\step{2}{4} $\ran{X}$ is dense in $H$.
+\pf Let $y\in H$ be orthogonal to $\ran{X}$. Then $\ip{Xy}{x}=\ip{y}{Xx}=0$ for every $x\in H$, so $Xy=0$ and $y=0$ as $X$
+is injective. A subspace with zero orthogonal complement is dense.
+\qedstep{2}
+\pf By $\langle2\rangle3$ the closure of $D$ contains $\ran{X}$. It is closed, so it contains the closure of $\ran{X}$, which is $H$
+by $\langle2\rangle4$.
+
+\step{1}{15} (Output multiplier, first part) Let $\xtnorm{X}<\infty$, $f\in L^1(\RR)$, $E\in\RR$ and $g\in\Cont{[0,1]}$ with
+$g(y)=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$. Then for every $\zeta\in H$ the map
+$t\mapsto f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta$ is integrable and
+$\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt=g(X)\zeta$.
+\step{2}{1} For every $\zeta\in H$ the map $t\mapsto f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta$ is integrable, and
+$L\zeta=\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt$ defines a bounded linear operator $L$ on $H$.
+\pf The map $c(t)=\ee^{-\ii tE}\,\Ug{X}{t}\zeta$ is continuous by \mref{output-words.continuity}, and $\norm{c(t)}=\norm{\zeta}$ by
+$\langle1\rangle1$. By $\langle1\rangle4$ with $M=\norm{\zeta}$ the map is integrable and $\norm{L\zeta}\le\norm{f}_1\norm{\zeta}$. $L$ is
+linear because each $\Ug{X}{t}$ is and the integral is linear on integrable maps.
+\step{2}{2} If $y\in\RR$, $0<y\le1$ and $X\zeta=y\zeta$, then $L\zeta=g(X)\zeta$.
+\pf By $\langle1\rangle12$, $\ee^{-\ii tE}\,\Ug{X}{t}\zeta=\ee^{-\ii tE}\ee^{-\ii t\log y}\zeta=\ee^{-\ii t(E+\log y)}\zeta$. So
+$L\zeta=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\zeta\,dt=g(y)\zeta$, where the constant vector $\zeta$ is taken out of the integral.
+By $\langle1\rangle11$ for the continuous function $\hat g$, $g(X)\zeta=\hat g(y)\zeta=g(y)\zeta$, as $y\in[0,1]$.
+\qedstep{2}
+\pf $L$ and $g(X)$ are bounded linear operators, which agree on the vectors of $\langle2\rangle2$, hence on their span $D$, which is
+dense by $\langle1\rangle14$. So $L=g(X)$. The value $g(0)$ was not used.
+
+\step{1}{16} (Output multiplier, second part) Let $f$, $E$, $g$ be as in $\langle1\rangle15$, $\xtnorm{X}<\infty$, $B\in\BH{H}$ and $\xi\in H$ with
+$X\xi=\ee^{-E}\xi$. Then $\smear{X}{B}{f}\xi=g(X)B\xi$.
+\step{2}{1} For every $t\in\RR$: $\ttr{X}{t}{B}\xi=\ee^{-\ii tE}\,\Ug{X}{t}B\xi$.
+\pf Apply $\langle1\rangle12$ to $\xi$ with $y=\ee^{-E}>0$, $\log y=-E$, at the time $-t$:
+$\Ug{X}{-t}\xi=\ee^{\ii t\log y}\xi=\ee^{-\ii tE}\xi$. Apply the linear operator $\Ug{X}{t}B$ and \dref{time-translate}.
+\qedstep{2}
+\pf By $\langle1\rangle5$ and $\langle2\rangle1$,
+$\smear{X}{B}{f}\xi=\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}B\xi\,dt$, which is $g(X)B\xi$ by $\langle1\rangle15$ for
+$\zeta=B\xi$. If $E<0$ the hypothesis forces $\xi=0$ by $\langle1\rangle13$, and the argument still holds.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle5$ (apply), $\langle1\rangle6$ (adjoint), $\langle1\rangle7$ (lipschitz), $\langle1\rangle8$
+(continuity), $\langle1\rangle10$ (symbol), and $\langle1\rangle15$ with $\langle1\rangle16$ (multiplier), with $g=m_E$. No step uses $H\ne0$,
+$f\ne0$ or $B\ne0$.
+\end{proof}
+\begin{remark}
+(Lean) Mathlib facts used without a database entry, with files under \texttt{Mathlib/}:
+\begin{itemize}
+\raggedright
+\item $\langle1\rangle4$: \texttt{Continuous.aestronglyMeasurable},
+\texttt{MeasureTheory/Function/StronglyMeasurable/AEStronglyMeasurable.lean:240};
+\texttt{Integrable.smul\_bdd}, \texttt{MeasureTheory/Function/L1Space/Integrable.lean:1033};
+\texttt{norm\_integral\_le\_of\_norm\_le}, \texttt{MeasureTheory/Integral/Bochner/Basic.lean:994}.
+\item Linearity of the integral: \texttt{integral\_add}, \texttt{integral\_sub}, \texttt{integral\_smul}, the same file, lines 238,
+260, 274; \texttt{Integrable.sub}, \texttt{L1Space/Integrable.lean:562}.
+\item $\langle1\rangle6$: \texttt{integral\_inner}, \texttt{MeasureTheory/Function/L2Space.lean:89}; \texttt{integral\_conj},
+\texttt{MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean:174};
+\texttt{LinearIsometryEquiv.integrable\_comp\_iff}, \texttt{L1Space/Integrable.lean:1235}.
+\item $\langle1\rangle8$: \texttt{ContinuousLinearMap.integral\_comp\_comm},
+\texttt{Bochner/ContinuousLinearMap.lean:70}; \texttt{integral\_add\_right\_eq\_self} and \texttt{Integrable.comp\_sub\_right}, the
+additive forms of lines 102 and 144 of \texttt{MeasureTheory/Group/Integral.lean}.
+\item $\langle1\rangle9$: \texttt{continuous\_of\_dominated}, \texttt{MeasureTheory/Integral/Bochner/Basic.lean:476}.
+\item $\langle1\rangle14$: \texttt{LinearMap.IsSymmetric.restrict\_invariant},
+\texttt{Analysis/InnerProductSpace/Symmetric.lean:136};
+\texttt{LinearMap.IsSymmetric.orthogonalComplement\_iSup\_eigenspaces\_eq\_bot},
+\texttt{Analysis/InnerProductSpace/Spectrum.lean:137}; \texttt{Submodule.orthogonal\_eq\_bot\_iff},
+\texttt{Analysis/InnerProductSpace/Projection/Submodule.lean:125}. The library has $\langle2\rangle4$ as
+\texttt{IsSelfAdjoint.denseRange\_of\_injective} in
+\texttt{lean/CftAnyons/ForMathlib/ContinuousLinearMapBounds.lean:22}.
+\item $\langle1\rangle15$: \texttt{integral\_smul\_const}, \texttt{Bochner/ContinuousLinearMap.lean:219};
+\texttt{ContinuousLinearMap.eqOn\_closure\_span},
+\texttt{Topology/Algebra/Module/ContinuousLinearMap/Basic.lean:246}.
+\end{itemize}
+(Conventions) $m_E(y)=F(-\log y-E)$ with $F(x)=\int_{\RR}f(t)\,\ee^{\ii tx}\,dt$, the function of the source. The proof of
+$\langle1\rangle11$ needs neither Weierstrass approximation nor the position of the spectrum of $X$.
+\end{remark}
