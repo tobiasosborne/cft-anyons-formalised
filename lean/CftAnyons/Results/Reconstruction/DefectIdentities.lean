@@ -158,11 +158,12 @@ theorem refinement_d2_d1_puncture {K K' : Type*} [NormedAddCommGroup K] [InnerPr
 
 /-- The weighted bound on the generator component of `d₁ d₀`:
 `‖(t E + α₁ E - E α₀) W_p‖ ≤ (|t| + ‖α₁‖ + ‖α₀‖) ‖E W_p‖` when `α₀` commutes with `D`.
+`D` is meant self-adjoint; otherwise `W_p = 0` in Mathlib's calculus and the bound is trivial.
 
 `module: defect-identities.first_bound` -/
 theorem norm_refinement_d1_d0_comp_le {K K' : Type*} [NormedAddCommGroup K]
     [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K']
-    [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (p : ℕ) (E : K →L[ℂ] K')
+    [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (p : ℕ) (E : K →L[ℂ] K')
     (t : ℝ) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀D : Commute α₀ D) :
     ‖(t • E + α₁ ∘L E - E ∘L α₀) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤
       (|t| + ‖α₁‖ + ‖α₀‖) * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ := by
@@ -188,11 +189,12 @@ theorem norm_refinement_d1_d0_comp_le {K K' : Type*} [NormedAddCommGroup K]
 
 /-- The weighted bound on the isometry component of `d₂ d₁`:
 `‖W_p (E† v - v† E) W_p‖ ≤ 2 ‖v‖ ‖E W_p‖`.
+`D` is meant self-adjoint; otherwise `W_p = 0` in Mathlib's calculus and the bound is trivial.
 
 `module: defect-identities.second_bound` -/
 theorem norm_comp_refinement_d2_d1_comp_le {K K' : Type*} [NormedAddCommGroup K]
     [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K']
-    [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D)
+    [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K)
     (p : ℕ) (E v : K →L[ℂ] K') :
     ‖cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D ∘L (E† ∘L v - v† ∘L E) ∘L
         cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤
