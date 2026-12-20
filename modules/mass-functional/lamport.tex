@@ -1,0 +1,156 @@
+\modulehead{mass-functional}{The mass functional of a refinement step}
+\begin{statement}
+Let $K$ and $K'$ be complex inner product spaces. Products of operators denote composition. Whenever $V\colon K\to K'$
+is bounded and linear, and $\xi_s\in K$, $\xi'_s\in K'$ are given for $s=\pm$, let $t_s=\ip{\xi'_s}{V\xi_s}$. For bounded
+linear $Y\colon K\to K'$ let
+\[
+ \Lambda(Y)=\RePart\big(t_-^{-1}\ip{\xi'_-}{Y\xi_-}\big)-\RePart\big(t_+^{-1}\ip{\xi'_+}{Y\xi_+}\big).
+\]
+Use the Lean convention $0^{-1}=0$. When $D\in\BH{K}$ and $D'\in\BH{K'}$ are given, let $E=D'V-VD$.
+For finite-dimensional $K$, self-adjoint $D$ and an integer $p\ge0$, let $W_p$ be the value at $D$ of the function
+$x\mapsto(1+\abs{x})^{-p}$ on $\RR$ in the continuous functional calculus.
+
+\textbf{overlap.} Let $K'$ be finite-dimensional, $D\in\BH{K}$, $D'\in\BH{K'}$ with $D'$ self-adjoint
+(\dref{self-adjoint}) and $V\colon K\to K'$ bounded and linear. Let $b,b'\in\RR$, $\xi\in K$, $\xi'\in K'$
+with $D\xi=b\xi$ and $D'\xi'=b'\xi'$. Then $\ip{\xi'}{E\xi}=(b'-b)\ip{\xi'}{V\xi}$.
+
+\textbf{defect.} Let $K'$, $D$, $D'$ and $V$ be as in \textbf{overlap}. For both signs $s$ let $b_s,b'_s\in\RR$,
+$\xi_s\in K$ and $\xi'_s\in K'$ with $D\xi_s=b_s\xi_s$, $D'\xi'_s=b'_s\xi'_s$ and $t_s\ne0$.
+Then $\Lambda(E)=(b'_--b'_+)-(b_--b_+)$.
+
+\textbf{defect\_mass.} Under the hypotheses of \textbf{defect}, let $\mu,m,n\in\RR$ with $b_--b_+=m\mu$ and
+$b'_--b'_+=n\mu$. Then $\Lambda(E)=(n-m)\mu$.
+
+\textbf{bound.} Let $K$ be finite-dimensional, $D\in\BH{K}$ self-adjoint, $p\ge0$ an integer, and $V,X\colon K\to K'$
+bounded and linear. For each sign $s$ let $\xi_s\in K$, $\xi'_s\in K'$ have norm $1$ and let $b_s\in\RR$ with
+$D\xi_s=b_s\xi_s$. Then
+\[
+ \abs{\Lambda(X)}
+ \le \big(\abs{t_+}^{-1}(1+\abs{b_+})^p+\abs{t_-}^{-1}(1+\abs{b_-})^p\big)\norm{XW_p}.
+\]
+
+\textbf{response.} Let $K$ and $K'$ be finite-dimensional, $D\in\BH{K}$ and $D'\in\BH{K'}$ both self-adjoint,
+$V\colon K\to K'$ linear with $\adj{V}V=\one$ (\dref{isometry}), and $p\ge0$ an integer. For each sign $s$ let
+$\xi_s\in K$ and $\xi'_s\in K'$ satisfy $\norm{\xi'_s}=1$ and $V\xi_s=t_s\xi'_s$ with $\abs{t_s}=1$.
+Let $b_s,b'_s\in\RR$ with $D\xi_s=b_s\xi_s$ and $D'\xi'_s=b'_s\xi'_s$ for both signs.
+Let $A\in\BH{K}$, $A'\in\BH{K'}$ and $v\colon K\to K'$ be linear, and let
+$X=A'V-VA+D'v-vD$, $a_s=\RePart\ip{\xi_s}{A\xi_s}$ and $a'_s=\RePart\ip{\xi'_s}{A'\xi'_s}$. Then
+\[
+ \abs{\Lambda(X)-\big((a'_--a_-)-(a'_+-a_+)\big)}
+ \le \big((1+\abs{b_+})^p+(1+\abs{b_-})^p\big)\norm{v}\norm{EW_p}.
+\]
+
+\textbf{response\_mass.} Under the hypotheses of \textbf{response}, let $d\mu,m,n\in\RR$ with
+$a_--a_+=m\,d\mu$ and $a'_--a'_+=n\,d\mu$. Then
+\[
+ \abs{\Lambda(X)-(n-m)\,d\mu}
+ \le \big((1+\abs{b_+})^p+(1+\abs{b_-})^p\big)\norm{v}\norm{EW_p}.
+\]
+
+\textbf{exact.} Let $K$ and $K'$ be finite-dimensional, $D\in\BH{K}$, $D'\in\BH{K'}$ with $D'$ self-adjoint, and
+$V\colon K\to K'$ linear with $\adj{V}V=\one$ and $D'V=VD$. For each sign $s$ let $\xi_s\in K$, $\xi'_s\in K'$,
+$\norm{\xi'_s}=1$, $V\xi_s=t_s\xi'_s$ with $\abs{t_s}=1$, and $b_s\in\RR$ with $D\xi_s=b_s\xi_s$.
+Let $A\in\BH{K}$, $A'\in\BH{K'}$, $v$, $X$, $a_s$ and $a'_s$ be as in \textbf{response}.
+Then $\Lambda(X)=(a'_--a_-)-(a'_+-a_+)$. In particular $\Lambda(D'v-vD)=0$.
+
+\textbf{prescribed.} Let $K$ and $K'$ be finite-dimensional and $V\colon K\to K'$ linear with $\adj{V}V=\one$.
+Let $\xi_\pm\in K$ and $\xi'_\pm\in K'$ satisfy $\norm{\xi'_-}=1$, $V\xi_-=t\xi'_-$ for $t\in\CC$ with $\abs{t}=1$,
+and $\ip{\xi_-}{\xi_+}=0$. For $r\in\RR$ let $X_r=rtR$ with $R$ the rank-one operator
+$z\mapsto\ip{\xi_-}{z}\xi'_-$ (\dref{rank-one-operator}). Then $\adj{V}X_r-\adj{X_r}V=0$ and $\Lambda(X_r)=r$.
+\end{statement}
+
+\begin{proof}
+Linear maps between the finite-dimensional spaces are bounded. The adjoint satisfies
+$\ip{x}{Ty}=\ip{\adj{T}x}{y}$. Applying this twice gives $\adj{(ST)}=\adj{T}\adj{S}$ by uniqueness of the adjoint.
+
+\step{1}{1} (\textbf{overlap}) Under its hypotheses, $\ip{\xi'}{E\xi}=(b'-b)\ip{\xi'}{V\xi}$.
+\pf By \dref{self-adjoint}, $\ip{\xi'}{D'V\xi}=\ip{D'\xi'}{V\xi}=b'\ip{\xi'}{V\xi}$, using $\conj{b'}=b'$.
+Linearity gives $VD\xi=bV\xi$, so $\ip{\xi'}{VD\xi}=b\ip{\xi'}{V\xi}$. Subtract.
+
+\step{1}{2} (\textbf{defect}) Under its hypotheses, $\Lambda(E)=(b'_--b'_+)-(b_--b_+)$.
+\pf For each sign, $\langle1\rangle1$ gives $\ip{\xi'_s}{E\xi_s}=(b'_s-b_s)t_s$. Since $t_s\ne0$ and $b'_s-b_s$ is real,
+$\RePart(t_s^{-1}\ip{\xi'_s}{E\xi_s})=b'_s-b_s$. Subtract the plus term from the minus term and regroup.
+
+\step{1}{3} (\textbf{defect\_mass}) Under its hypotheses, $\Lambda(E)=(n-m)\mu$.
+\pf Substitute the given splittings in $\langle1\rangle2$ to obtain $n\mu-m\mu=(n-m)\mu$.
+
+\step{1}{4} For vectors $x,y$ in any complex inner product space and $t\in\CC$,
+$\abs{\RePart(t^{-1}\ip{x}{y})}\le\abs{t}^{-1}\norm{x}\norm{y}$.
+\pf For $x\ne0$, expanding $\norm{y-(\ip{x}{y}/\norm{x}^2)x}^2\ge0$ gives
+$\abs{\ip{x}{y}}^2\le\norm{x}^2\norm{y}^2$, which also holds at $x=0$. Use $\abs{\RePart z}\le\abs{z}$ for
+$z=t^{-1}\ip{x}{y}$ and multiplicativity of modulus. At $t=0$ both sides vanish.
+
+\step{1}{5} (\textbf{bound}) Under its hypotheses,
+$\abs{\Lambda(X)}\le\big(\abs{t_+}^{-1}(1+\abs{b_+})^p+\abs{t_-}^{-1}(1+\abs{b_-})^p\big)\norm{XW_p}$.
+\pf For each sign, apply $\langle1\rangle4$ with $x=\xi'_s$, $y=X\xi_s$, $t=t_s$, and use $\norm{\xi'_s}=1$.
+By \mref{mass-separation.weighted}, $\norm{X\xi_s}\le\norm{XW_p}(1+\abs{b_s})^p$, since $D$ is self-adjoint,
+$D\xi_s=b_s\xi_s$ and $\norm{\xi_s}=1$. Apply the triangle inequality to the difference defining $\Lambda$ and factor
+out $\norm{XW_p}$.
+
+\step{1}{6} Let $K,K'$ be finite-dimensional, $V\colon K\to K'$ linear with $\adj{V}V=\one$, and let $\xi\in K$,
+$\xi'\in K'$ and $t\in\CC$ satisfy $V\xi=t\xi'$, $\abs{t}=1$, $\norm{\xi'}=1$. Then
+$\ip{\xi'}{V\xi}=t$, $\norm{\xi}=1$, $\adj{V}\xi'=t^{-1}\xi$ and $\conj{t^{-1}}=t$.
+\pf Linearity in the second slot gives $t\norm{\xi'}^2=t$ for the overlap. By \dref{isometry},
+$\norm{\xi}=\norm{V\xi}=\abs{t}\norm{\xi'}=1$. Applying $\adj{V}$ to $V\xi=t\xi'$ gives $\xi=t\adj{V}\xi'$.
+Since $t\conj{t}=\abs{t}^2=1$, $t^{-1}=\conj{t}$ and the two inverse identities follow.
+
+\step{1}{7} Under the hypotheses of $\langle1\rangle6$, for every $A\in\BH{K}$ and $A'\in\BH{K'}$,
+$t^{-1}\ip{\xi'}{(A'V-VA)\xi}=\ip{\xi'}{A'\xi'}-\ip{\xi}{A\xi}$.
+\pf The $A'$ term before division equals $t\ip{\xi'}{A'\xi'}$ by matching and linearity.
+The $A$ term equals $\ip{\adj{V}\xi'}{A\xi}=\conj{t^{-1}}\ip{\xi}{A\xi}=t\ip{\xi}{A\xi}$ by $\langle1\rangle6$.
+Subtract and use $t^{-1}t=1$.
+
+\step{1}{8} (\textbf{response}) Under its hypotheses,
+$\abs{\Lambda(X)-((a'_--a_-)-(a'_+-a_+))}\le\big((1+\abs{b_+})^p+(1+\abs{b_-})^p\big)\norm{v}\norm{EW_p}$.
+
+\step{2}{1} For each sign $s$, $\abs{b'_s-b_s}=\norm{E\xi_s}\le(1+\abs{b_s})^p\norm{EW_p}$.
+\pf The two eigenvector identities and matching give $D'V\xi_s=t_sb'_s\xi'_s$ and $VD\xi_s=b_st_s\xi'_s$. Subtract
+and take norms using $\abs{t_s}=\norm{\xi'_s}=1$. Apply \mref{mass-separation.weighted} to $E$ at $\xi_s$, using
+self-adjointness of $D$ and $\norm{\xi_s}=1$ from $\langle1\rangle6$.
+
+\step{2}{2} For each sign $s$, $\abs{\RePart(t_s^{-1}\ip{\xi'_s}{X\xi_s})-(a'_s-a_s)}
+\le\abs{b'_s-b_s}\norm{v}$.
+\pf By $\langle1\rangle7$ the $A',A$ terms give $a'_s-a_s$. By $\langle1\rangle1$ with $v$ in place of $V$,
+the remaining real part is $(b'_s-b_s)\RePart(t_s^{-1}\ip{\xi'_s}{v\xi_s})$. Apply $\langle1\rangle4$ and
+$\norm{v\xi_s}\le\norm{v}\norm{\xi_s}$, with $\abs{t_s}=\norm{\xi'_s}=\norm{\xi_s}=1$ by matching and $\langle1\rangle6$.
+
+\qedstep{2}
+\pf The signed difference of the two residuals in $\langle2\rangle2$ equals $\Lambda(X)-((a'_--a_-)-(a'_+-a_+))$.
+Apply the triangle inequality and $\langle2\rangle1$, then factor out $\norm{v}\norm{EW_p}$.
+
+\step{1}{9} (\textbf{response\_mass}) Under its hypotheses,
+$\abs{\Lambda(X)-(n-m)d\mu}\le\big((1+\abs{b_+})^p+(1+\abs{b_-})^p\big)\norm{v}\norm{EW_p}$.
+\pf In $\langle1\rangle8$ the expectation difference is $(a'_--a'_+)-(a_--a_+)=n\,d\mu-m\,d\mu$ by the two splittings.
+
+\step{1}{10} (\textbf{exact}) Under its hypotheses, $\Lambda(X)=(a'_--a_-)-(a'_+-a_+)$, and $\Lambda(D'v-vD)=0$.
+\pf For each sign, $D'\xi'_s=t_s^{-1}D'V\xi_s=t_s^{-1}VD\xi_s=b_s\xi'_s$ by matching, intertwining and
+$D\xi_s=b_s\xi_s$. Thus $\langle1\rangle1$ with $v$ in place of $V$ and $b'=b=b_s$ gives a zero map term.
+Take the real parts in $\langle1\rangle7$ for each sign and subtract. Set $A=A'=0$ for the last assertion.
+
+\step{1}{11} (\textbf{prescribed}) Under its hypotheses, $\adj{V}X_r-\adj{X_r}V=0$ and $\Lambda(X_r)=r$.
+
+\step{2}{1} $\adj{V}X_r=\adj{X_r}V$.
+\pf By \dref{rank-one-operator} and $\langle1\rangle6$, $(\adj{V}X_r)z=rt\ip{\xi_-}{z}\adj{V}\xi'_-
+=r\ip{\xi_-}{z}\xi_-$ for every $z\in K$. For $x,y\in K$, its matrix element $\ip{x}{(\adj{V}X_r)y}$ is
+$r\ip{x}{\xi_-}\ip{\xi_-}{y}=\ip{(\adj{V}X_r)x}{y}$ by conjugate symmetry and $r\in\RR$. It is self-adjoint,
+and its adjoint is $\adj{X_r}V$ by the product rule and involutivity of the adjoint.
+
+\step{2}{2} $\Lambda(X_r)=r$.
+\pf Since $\ip{\xi_-}{\xi_+}=0$, $X_r\xi_+=0$ and the plus term vanishes also when $t_+=0$. At the minus sign
+$\langle1\rangle6$ gives $t_-=t$ and $\norm{\xi_-}=1$, so
+$t_-^{-1}\ip{\xi'_-}{X_r\xi_-}=r\norm{\xi_-}^2\norm{\xi'_-}^2=r$. Its real part is $r$.
+
+\qedstep{2}
+\pf Subtract the equal operators in $\langle2\rangle1$ and use $\langle2\rangle2$.
+
+\qedstep{1}
+\pf The eight outputs are $\langle1\rangle1$--$\langle1\rangle3$, $\langle1\rangle5$ and $\langle1\rangle8$--$\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+In dimension zero, \textbf{overlap} gives $0=0$ and the other hypotheses require a nonzero overlap or a unit vector
+in each space, using $\langle1\rangle6$ for matching. At $p=0$, $W_0=\one$ by the constant polynomial case of
+\tref{mathlib-cfc-calculus}. In \textbf{response} the error bound vanishes if $v=0$ or $E=0$. The construction gives
+$X_0=0$. The signs may index equal coarse vectors wherever the hypotheses allow it. In \textbf{prescribed},
+equality would contradict $\norm{\xi_-}=1$ and $\ip{\xi_-}{\xi_+}=0$. If $\dimn{K}=1$ in \textbf{prescribed},
+then $\xi_-$ is a unit spanning vector, so orthogonality forces $\xi_+=0$ and the same calculation applies.
+\end{remark}
