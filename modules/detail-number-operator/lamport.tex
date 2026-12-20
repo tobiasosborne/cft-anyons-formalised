@@ -1,0 +1,88 @@
+\modulehead{detail-number-operator}{A number operator with bounded multiplicities: its gap and its heat trace}
+\begin{statement}
+Let $N$ be a self-adjoint operator (\dref{self-adjoint}) on a finite-dimensional complex inner product space $F$
+whose eigenvalues are natural numbers, $0$ included.
+
+\textbf{gap.} Suppose that the kernel of $N$ has dimension $1$, and let $\omega$ be a unit vector with
+$N\omega=0$. Then $N\ge0$ (\dref{loewner-order}) and $\RePart\ip{y}{Ny}\ge\norm{y}^2$ for all $y$ with
+$\ip{\omega}{y}=0$.
+
+\textbf{heat.} Let $M\in\NN$ and $C\ge0$ with $\dimn{\ker(N-l\one)}\le\binom{M}{l}C^l$ for every $l\in\NN$. Then
+$\Tr\ee^{-\tau N}\le\big(1+C\ee^{-\tau}\big)^M$ for every $\tau\in\RR$ (\dref{operator-exponential}).
+\end{statement}
+
+\begin{proof}
+Throughout, $N$ is as in the first sentence of the statement and $C^0=1$ also for $C=0$.
+
+\step{1}{1} There are a finite orthonormal basis $(v_i)_{i\in I}$ of $F$ and $l_i\in\NN$ with $Nv_i=l_iv_i$ for
+every $i\in I$.
+\pf \tref{mathlib-selfadjoint-eigenbasis} gives an orthonormal basis $(v_i)$ and real $\lambda_i$ with
+$Nv_i=\lambda_iv_i$. As $\norm{v_i}=1$, $v_i\ne0$ and $\lambda_i$ is an eigenvalue of $N$. By hypothesis
+$\lambda_i$ is some $l_i\in\NN$. For $F=0$ the index set is empty. We fix this choice.
+
+\step{1}{2} $\ip{y}{Ny}=\sum_{i\in I}l_i\abs{\ip{v_i}{y}}^2$ for every $y\in F$.
+\pf By self-adjointness, $\ip{v_i}{Ny}=\ip{Nv_i}{y}=l_i\ip{v_i}{y}$, as $l_i$ is real. So
+\[
+ \ip{y}{Ny}=\sum_{i\in I}\ip{y}{v_i}\ip{v_i}{Ny}=\sum_{i\in I}l_i\ip{y}{v_i}\ip{v_i}{y},
+ \qquad \ip{y}{v_i}=\conj{\ip{v_i}{y}}
+\]
+(Mathlib: \texttt{OrthonormalBasis.\allowbreak sum\_inner\_\allowbreak mul\_inner},
+\texttt{Analysis/\allowbreak InnerProductSpace/\allowbreak PiL2.lean}, line 491).
+
+\step{1}{3} $N\ge0$.
+\pf $N$ is self-adjoint, and $\RePart\ip{y}{Ny}\ge0$ for every $y$ by $\langle1\rangle2$ and $l_i\ge0$. This is
+\dref{loewner-order}.
+
+\step{1}{4} Let $\dimn{\ker N}=1$, $\norm{\omega}=1$, $N\omega=0$ and $\ip{\omega}{y}=0$. Then
+$\ip{v_i}{y}=0$ for every $i\in I$ with $l_i=0$.
+\pf $\omega$ is a nonzero vector of the one-dimensional space $\ker N$, so $\ker N=\CC\omega$. If $l_i=0$ then
+$Nv_i=0$ and $v_i=\alpha\omega$ for some $\alpha\in\CC$. So
+$\ip{v_i}{y}=\conj{\alpha}\,\ip{\omega}{y}=0$.
+
+\step{1}{5} (gap.) Let $\dimn{\ker N}=1$, $\norm{\omega}=1$ and $N\omega=0$. Then $N\ge0$, and
+$\RePart\ip{y}{Ny}\ge\norm{y}^2$ for all $y$ with $\ip{\omega}{y}=0$.
+\pf The first claim is $\langle1\rangle3$. Let $\ip{\omega}{y}=0$. For every $i\in I$,
+$l_i\abs{\ip{v_i}{y}}^2\ge\abs{\ip{v_i}{y}}^2$: if $l_i=0$ both sides are $0$ by $\langle1\rangle4$, and otherwise
+$l_i\ge1$. Sum over $i$. The left side is $\RePart\ip{y}{Ny}$ by $\langle1\rangle2$, and the right side is
+$\norm{y}^2$ (Mathlib: \texttt{OrthonormalBasis.\allowbreak sum\_sq\_\allowbreak norm\_inner\_\allowbreak right}, same file, line 499).
+
+\step{1}{6} $\Tr\ee^{-\tau N}=\sum_{i\in I}\ee^{-\tau l_i}$ for every $\tau\in\RR$. In particular the trace is real.
+\pf $(-\tau N)^kv_i=(-\tau l_i)^kv_i$ for all $k\ge0$, so the series of \dref{operator-exponential} gives
+$\ee^{-\tau N}v_i=\ee^{-\tau l_i}v_i$. In the orthonormal basis $(v_i)$
+the trace is the sum of the numbers $\ip{v_i}{\ee^{-\tau N}v_i}$ (Mathlib:
+\texttt{LinearMap.\allowbreak trace\_eq\_\allowbreak sum\_inner}, \texttt{Analysis/\allowbreak InnerProductSpace/\allowbreak Trace.lean}, line 25), and
+$\norm{v_i}=1$. The real part is \texttt{ContinuousLinearMap.\allowbreak re\_trace\_\allowbreak exp\_neg\_\allowbreak smul\_comp\_\allowbreak eq\_sum} with second
+operator $\one$, in \texttt{lean/\allowbreak CftAnyons/\allowbreak ForMathlib/\allowbreak HeatTrace.lean}.
+
+\step{1}{7} For $l\in\NN$ let $I_l=\{i\in I: l_i=l\}$. Then $\card{I_l}\le\dimn{\ker(N-l\one)}$.
+\pf The $v_i$ with $i\in I_l$ are orthonormal, hence linearly independent, and lie in $\ker(N-l\one)$ by
+$\langle1\rangle1$ (Mathlib: \texttt{LinearIndependent.\allowbreak fintype\_card\_\allowbreak le\_finrank},
+\texttt{LinearAlgebra/\allowbreak Dimension/\allowbreak Finite.lean}, line 162). If $I_l$ is empty the claim is $0\le\dimn{\ker(N-l\one)}$.
+
+\step{1}{8} Let $M\in\NN$ and $C\ge0$ with $\dimn{\ker(N-l\one)}\le\binom{M}{l}C^l$ for every $l\in\NN$. Then
+$l_i\le M$ for every $i\in I$.
+\pf Suppose $l=l_i>M$. Then $\binom{M}{l}=0$, so $\card{I_l}\le0$ by $\langle1\rangle7$ and the hypothesis. But
+$i\in I_l$.
+
+\step{1}{9} (heat.) Let $M$ and $C$ be as in $\langle1\rangle8$ and $\tau\in\RR$. Then
+$\Tr\ee^{-\tau N}\le\big(1+C\ee^{-\tau}\big)^M$.
+\pf
+\[
+ \Tr\ee^{-\tau N}=\sum_{i\in I}\ee^{-\tau l_i}=\sum_{l=0}^{M}\card{I_l}\,\ee^{-\tau l}
+ \le\sum_{l=0}^{M}\binom{M}{l}C^l\ee^{-\tau l}=\sum_{l=0}^{M}\binom{M}{l}\big(C\ee^{-\tau}\big)^l
+ =\big(1+C\ee^{-\tau}\big)^M .
+\]
+The first equality is $\langle1\rangle6$. The second groups the indices by $l_i$, which lies in $\{0,\dots,M\}$ by
+$\langle1\rangle8$. The inequality is $\langle1\rangle7$ with the hypothesis, multiplied by $\ee^{-\tau l}>0$. Then
+$\ee^{-\tau l}=(\ee^{-\tau})^l$, and the last equality is the binomial theorem (Mathlib: \texttt{add\_pow},
+\texttt{Data/\allowbreak Nat/\allowbreak Choose/\allowbreak Sum.lean}, line 76). No sign of $\tau$ is used. For $M=0$ or $C=0$ the right side is $1$;
+for $F=0$ the left side is $0$.
+
+\qedstep{1}
+\pf gap is $\langle1\rangle5$ and heat is $\langle1\rangle9$.
+\end{proof}
+
+\begin{remark}
+In heat the case $l=0$ of the hypothesis says $\dimn{\ker N}\le1$. The source asks for the bound at $l\ge1$ and for
+one zero vector up to scalars, which is the same condition when $\dimn{\ker N}=1$. heat does not use gap.
+\end{remark}

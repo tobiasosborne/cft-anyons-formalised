@@ -1,0 +1,68 @@
+All spaces are finite-dimensional complex inner product spaces.
+
+\paragraph{The heat trace as a sum (trace\_sum).} Let $T$ be self-adjoint on $H$, $n=\dimn{H}$ and $s\in\RR$. By
+\tref{mathlib-selfadjoint-eigenbasis} there are an orthonormal basis $(v_i)_{i\in\upto{n}}$ and real numbers
+$\mu_0\ge\dots\ge\mu_{n-1}$ with $Tv_i=\mu_iv_i$. The powers satisfy $(-sT)^kv_i=(-s\mu_i)^kv_i$, so the series of
+\dref{operator-exponential} gives $\ee^{-sT}v_i=\ee^{-s\mu_i}v_i$. The trace of an operator $S$ is
+$\sum_i\ip{v_i}{Sv_i}$ in any orthonormal basis (Mathlib: \texttt{LinearMap.\allowbreak trace\_eq\_\allowbreak sum\_inner}). Hence
+$\Tr\ee^{-sT}=\sum_{i<n}\ee^{-s\mu_i}$. By \mref{bottom-energies.order}, $\lowe{T}{j}=\mu_{n-1-j}$ for $j<n$.
+Reversing the order of summation,
+\[
+ \Tr\ee^{-sT}=\sum_{j<\dimn{H}}\ee^{-s\lowe{T}{j}} .
+\]
+This is an identity of complex numbers whose right side is a sum of positive reals. So the trace is real and
+nonnegative. For $H=0$ both sides are $0$.
+
+\paragraph{Positive operators (monotone).} Let $T\ge0$. By \mref{eigenvalue-compression.monotone},
+$\lowe{0}{j}\le\lowe{T}{j}$, and $\lowe{0}{j}=0$ by \mref{eigenvalue-compression.affine} with $a=b=0$. So all
+$\lowe{T}{j}$ with $j<\dimn{H}$ are $\ge0$. If $s\le t$, then $\ee^{-t\lowe{T}{j}}\le\ee^{-s\lowe{T}{j}}$ for each
+$j$, whatever the signs of $s$ and $t$, and the sum over $j$ gives $\Tr\ee^{-tT}\le\Tr\ee^{-sT}$. If $s\ge0$, each
+of the $\dimn{H}$ terms $\ee^{-s\lowe{T}{j}}$ is at most $1$, so $\Tr\ee^{-sT}\le\dimn{H}$.
+
+\paragraph{The comparison of traces (step).} Let $D$ on $K$ and $B$ on $H$ be self-adjoint, $U\colon K\to H$ an
+isometry, $\varepsilon\ge0$, $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$, $a=(1+\varepsilon)^{-1}>0$ and $s\ge0$.
+By \mref{eigenvalue-compression.step}, $1+\lowe{B}{j}\le(1+\varepsilon)(1+\lowe{D}{j})$ for $j<\dimn{K}$, that is
+$a+a\lowe{B}{j}\le1+\lowe{D}{j}$. Multiplying by $-s\le0$,
+\[
+ -s\lowe{D}{j}\le s(1-a)-sa\lowe{B}{j},\qquad
+ \ee^{-s\lowe{D}{j}}\le\ee^{s(1-a)}\,\ee^{-sa\lowe{B}{j}} .
+\]
+An isometry is injective, because $\adj{U}U=\one$ (\dref{isometry}), so $\dimn{K}\le\dimn{H}$. Sum over
+$j<\dimn{K}$ and add to the right side the positive terms with $\dimn{K}\le j<\dimn{H}$. With trace\_sum for $D$
+at $s$ and for $B$ at $sa$,
+\[
+ \Tr\ee^{-sD}\le\ee^{s(1-a)}\sum_{j<\dimn{K}}\ee^{-sa\lowe{B}{j}}
+ \le\ee^{s(1-a)}\sum_{j<\dimn{H}}\ee^{-sa\lowe{B}{j}}=\ee^{s(1-a)}\,\Tr\ee^{-saB}.
+\]
+Nothing was assumed about the signs of the eigenvalues. For $K=0$ the left side is $0$. For $s=0$ the claim is
+$\dimn{K}\le\dimn{H}$.
+
+\paragraph{The comparison operator (tensor).} Let $D$ on $E$ and $N$ on $F$ be self-adjoint and $c,\tau\in\RR$. Put
+$X=-\tau D$ and $Y=-\tau cN$. By bilinearity,
+\[
+ -\tau(D\otimes\one+c\,\one\otimes N)=X\otimes\one+\one\otimes Y .
+\]
+The two summands commute, since either product maps $x\otimes y$ to $Xx\otimes Yy$ and these vectors span
+$E\otimes F$. The exponential of a sum of commuting operators is the product of the exponentials (Mathlib:
+\texttt{NormedSpace.\allowbreak exp\_add\_\allowbreak of\_commute}). The map $S\mapsto S\otimes\one$ is linear, continuous and
+multiplicative, so $\ee^{X\otimes\one}=\ee^X\otimes\one$. The map $R\mapsto\one\otimes R$ has the same properties,
+so $\ee^{\one\otimes Y}=\one\otimes\ee^Y$. Therefore
+\[
+ \ee^{-\tau(D\otimes\one+c\,\one\otimes N)}=(\ee^X\otimes\one)(\one\otimes\ee^Y)=\ee^{-\tau D}\otimes\ee^{-\tau cN}.
+\]
+The trace of $S\otimes R$ is $\Tr S\cdot\Tr R$ (Mathlib: \texttt{LinearMap.\allowbreak trace\_tensorProduct'}), which gives
+$\Tr\ee^{-\tau(D\otimes\one+c\,\one\otimes N)}=\Tr\ee^{-\tau D}\cdot\Tr\ee^{-\tau cN}$ as complex numbers. Both
+factors are real by trace\_sum, as $D$ and $N$ are self-adjoint. So the product is real, and its real part is the
+product of the real parts. The signs of $c$ and $\tau$ play no role.
+
+\paragraph{One refinement step (refinement).} Let the data be as in the statement and
+$B=D'\otimes\one+c\,\one\otimes N$ on $E\otimes F$. The inner product of \dref{tensor-product-space} gives
+\[
+ \ip{x\otimes y}{D'x'\otimes y'}=\ip{D'x\otimes y}{x'\otimes y'},\qquad
+ \ip{x\otimes y}{x'\otimes Ny'}=\ip{x\otimes Ny}{x'\otimes y'} ,
+\]
+and $c$ is real, so $B$ is self-adjoint. The hypothesis is $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Now step,
+and then tensor with $D'$ in place of $D$ and $\tau=sa$, give
+\[
+ \Tr\ee^{-sD}\le\ee^{s(1-a)}\,\Tr\ee^{-saB}=\ee^{s(1-a)}\,\Tr\ee^{-saD'}\cdot\Tr\ee^{-sacN}.
+\]

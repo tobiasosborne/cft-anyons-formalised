@@ -1,0 +1,159 @@
+\modulehead{refinement-heat-step}{A refinement inequality at the first power bounds the heat trace by those of the predecessor and of the detail}
+\begin{statement}
+All spaces are finite-dimensional complex inner product spaces and may be $0$. The exponential is that of
+\dref{operator-exponential}, $\lowe{T}{j}$ are the ordered eigenvalues of \dref{bottom-energy}, and tensor
+products carry the inner product of \dref{tensor-product-space}.
+
+\textbf{trace\_sum.} Let $T$ be self-adjoint on $H$ and $s\in\RR$. Then
+$\Tr\ee^{-sT}=\sum_{j<\dimn{H}}\ee^{-s\lowe{T}{j}}$. In particular the trace is real and nonnegative.
+
+\textbf{monotone.} Let $T\ge0$ on $H$ (\dref{loewner-order}). Then $\Tr\ee^{-tT}\le\Tr\ee^{-sT}$ for all real
+$s\le t$, and $\Tr\ee^{-sT}\le\dimn{H}$ for all $s\ge0$.
+
+\textbf{step.} Let $D$ be self-adjoint on $K$, $B$ self-adjoint on $H$, $U\colon K\to H$ an isometry
+(\dref{isometry}) and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Put
+$a=(1+\varepsilon)^{-1}$. Then $\Tr\ee^{-sD}\le\ee^{s(1-a)}\,\Tr\ee^{-saB}$ for every $s\ge0$.
+
+\textbf{tensor.} Let $D$ be self-adjoint on $E$, $N$ self-adjoint on $F$, and $c,\tau\in\RR$. Then on
+$E\otimes F$, $\Tr\ee^{-\tau(D\otimes\one+c\,\one\otimes N)}=\Tr\ee^{-\tau D}\cdot\Tr\ee^{-\tau cN}$.
+
+\textbf{refinement.} Let $D'$ be self-adjoint on $E$, $N$ self-adjoint on $F$, $c\in\RR$, $D$ self-adjoint on
+$K$, $U\colon K\to E\otimes F$ an isometry and $\varepsilon\ge0$ with
+$\adj{U}\big(\one+D'\otimes\one+c\,\one\otimes N\big)U\le(1+\varepsilon)(\one+D)$. Put
+$a=(1+\varepsilon)^{-1}$. Then for every $s\ge0$,
+$\Tr\ee^{-sD}\le\ee^{s(1-a)}\,\Tr\ee^{-saD'}\cdot\Tr\ee^{-sacN}$.
+\end{statement}
+
+\begin{proof}
+A trace is a complex number. An inequality between traces is one between their real parts, and
+$\langle1\rangle2$ shows that the traces in question are real.
+
+\step{1}{1} Let $T$ be an operator on $H$, $(v_i)_{i\in I}$ a finite orthonormal basis of $H$ and $(e_i)_{i\in I}$
+real numbers with $Tv_i=e_iv_i$ for all $i$. Let $s\in\RR$. Then $\Tr\ee^{-sT}=\sum_{i\in I}\ee^{-se_i}$ as
+complex numbers.
+
+\step{2}{1} $\ee^{-sT}v_i=\ee^{-se_i}v_i$ for every $i\in I$.
+\pf $(-sT)^kv_i=(-se_i)^kv_i$ for all $k\ge0$, by induction on $k$. The series of
+\dref{operator-exponential} converges in norm and evaluation at $v_i$ is continuous and linear. So
+\[
+ \ee^{-sT}v_i=\sum_{k\ge0}\frac{(-se_i)^k}{k!}\,v_i=\ee^{-se_i}v_i
+\]
+(library:
+\texttt{ContinuousLinearMap.\allowbreak exp\_neg\_\allowbreak smul\_apply\_\allowbreak of\_apply\_\allowbreak eq\_smul} in
+\texttt{lean/\allowbreak CftAnyons/\allowbreak ForMathlib/\allowbreak HeatTrace.lean}).
+
+\qedstep{2}
+\pf For every operator $S$ on $H$, $\Tr S=\sum_{i\in I}\ip{v_i}{Sv_i}$ (Mathlib:
+\texttt{LinearMap.\allowbreak trace\_eq\_\allowbreak sum\_inner}, \texttt{Analysis/\allowbreak InnerProductSpace/\allowbreak Trace.lean}, line 25). With
+$S=\ee^{-sT}$, $\langle2\rangle1$ and $\norm{v_i}=1$ the term $i$ is $\ee^{-se_i}$. The real part is
+\texttt{ContinuousLinearMap.\allowbreak re\_trace\_\allowbreak exp\_neg\_\allowbreak smul\_comp\_\allowbreak eq\_sum} with $F=\one$, in the same library file.
+
+\step{1}{2} (trace\_sum.) Let $T$ be self-adjoint on $H$ and $s\in\RR$. Then
+$\Tr\ee^{-sT}=\sum_{j<\dimn{H}}\ee^{-s\lowe{T}{j}}$ as complex numbers. So $\Tr\ee^{-sT}$ is real and $\ge0$.
+\pf Let $n=\dimn{H}$. By \tref{mathlib-selfadjoint-eigenbasis} there are an orthonormal basis
+$(v_i)_{i\in\upto{n}}$ of $H$ and real numbers $\mu_0\ge\dots\ge\mu_{n-1}$ with $Tv_i=\mu_iv_i$. By
+$\langle1\rangle1$, $\Tr\ee^{-sT}=\sum_{i<n}\ee^{-s\mu_i}$. The map $j\mapsto n-1-j$ is a bijection of $\upto{n}$,
+and $\mu_{n-1-j}=\lowe{T}{j}$ for $j<n$ by \mref{bottom-energies.order}. So the sum is
+$\sum_{j<n}\ee^{-s\lowe{T}{j}}$, a sum of positive real numbers. For $n=0$ both sides are $0$.
+
+\step{1}{3} Let $T\ge0$ on $H$ and $0\le j<\dimn{H}$. Then $\lowe{T}{j}\ge0$.
+\pf $T$ and $0$ are self-adjoint and $0\le T$ (\dref{loewner-order}), so $\lowe{0}{j}\le\lowe{T}{j}$ by
+\mref{eigenvalue-compression.monotone}. By \mref{eigenvalue-compression.affine} with $a=b=0$,
+$\lowe{0}{j}=\lowe{0\cdot T+0\cdot\one}{j}=0\cdot\lowe{T}{j}+0=0$.
+
+\step{1}{4} (monotone.) Let $T\ge0$ on $H$. Then $\Tr\ee^{-tT}\le\Tr\ee^{-sT}$ for all real $s\le t$, and
+$\Tr\ee^{-sT}\le\dimn{H}$ for all $s\ge0$.
+\pf Let $j<\dimn{H}$ and $\lambda=\lowe{T}{j}$, so $\lambda\ge0$ by $\langle1\rangle3$. If $s\le t$ then
+$-t\lambda\le-s\lambda$ and $\ee^{-t\lambda}\le\ee^{-s\lambda}$, for $s$ and $t$ of any sign. If $s\ge0$ then
+$-s\lambda\le0$ and $\ee^{-s\lambda}\le1$. Sum over $j<\dimn{H}$ and use $\langle1\rangle2$. The second sum has
+$\dimn{H}$ terms.
+
+\step{1}{5} Let $D$, $B$, $U$, $\varepsilon$ and $a$ be as in step, $s\ge0$ and $0\le j<\dimn{K}$. Then
+$\ee^{-s\lowe{D}{j}}\le\ee^{s(1-a)}\,\ee^{-sa\lowe{B}{j}}$.
+\pf By \mref{eigenvalue-compression.step} with $W=U$,
+$1+\lowe{B}{j}\le(1+\varepsilon)\big(1+\lowe{D}{j}\big)$. As $1+\varepsilon>0$, multiplication by $a>0$ gives
+$a+a\lowe{B}{j}\le1+\lowe{D}{j}$. Multiply by $-s\le0$ and add $s$:
+$-s\lowe{D}{j}\le s(1-a)-sa\lowe{B}{j}$. The exponential is increasing, and
+$\ee^{x+y}=\ee^x\ee^y$.
+
+\step{1}{6} Let $U\colon K\to H$ be an isometry. Then $\dimn{K}\le\dimn{H}$.
+\pf If $Ux=0$ then $x=\adj{U}Ux=0$ by \dref{isometry}, so $U$ is linear and injective (Mathlib:
+\texttt{LinearMap.\allowbreak finrank\_le\_\allowbreak finrank\_of\_\allowbreak injective},
+\texttt{LinearAlgebra/\allowbreak Dimension/\allowbreak StrongRankCondition.lean}, line 540).
+
+\step{1}{7} (step.) Let $D$, $B$, $U$, $\varepsilon$ and $a$ be as in step and $s\ge0$. Then
+$\Tr\ee^{-sD}\le\ee^{s(1-a)}\,\Tr\ee^{-saB}$.
+\pf
+\[
+ \Tr\ee^{-sD}=\sum_{j<\dimn{K}}\ee^{-s\lowe{D}{j}}
+ \le\ee^{s(1-a)}\sum_{j<\dimn{K}}\ee^{-sa\lowe{B}{j}}
+ \le\ee^{s(1-a)}\sum_{j<\dimn{H}}\ee^{-sa\lowe{B}{j}}=\ee^{s(1-a)}\,\Tr\ee^{-saB}.
+\]
+The equalities are $\langle1\rangle2$ for $D$ at $s$ and for $B$ at $sa$. The first inequality is
+$\langle1\rangle5$ summed over $j<\dimn{K}$. The second holds because $\dimn{K}\le\dimn{H}$ by
+$\langle1\rangle6$, the terms with $\dimn{K}\le j<\dimn{H}$ are positive, and $\ee^{s(1-a)}>0$. If $K=0$ the left
+side is $0$. For $s=0$ the claim is $\dimn{K}\le\dimn{H}$, and for $\varepsilon=0$ one has $a=1$.
+
+\step{1}{8} Let $X$ be an operator on $E$ and $Y$ an operator on $F$. Then on $E\otimes F$,
+$\ee^{X\otimes\one+\one\otimes Y}=\ee^X\otimes\ee^Y$.
+
+\step{2}{1} $X\otimes\one$ and $\one\otimes Y$ commute, and for all operators $S$ on $E$ and $R$ on $F$,
+$(S\otimes\one)(\one\otimes R)=S\otimes R$.
+\pf On $x\otimes y$ both $(X\otimes\one)(\one\otimes Y)$ and $(\one\otimes Y)(X\otimes\one)$ give
+$Xx\otimes Yy$, and $(S\otimes\one)(\one\otimes R)$ gives $Sx\otimes Ry$. The vectors $x\otimes y$ span
+$E\otimes F$ (\dref{tensor-product-space}). (Mathlib: \texttt{ContinuousLinearMap.\allowbreak rTensor\_comp\_lTensor} and
+\texttt{lTensor\_comp\_rTensor}, \texttt{Analysis/\allowbreak InnerProductSpace/\allowbreak TensorProduct.lean}, lines 703 and 700.)
+
+\step{2}{2} $\ee^{X\otimes\one}=\ee^X\otimes\one$ and $\ee^{\one\otimes Y}=\one\otimes\ee^Y$.
+\pf $S\mapsto S\otimes\one$ is linear between finite-dimensional spaces, hence continuous, and
+$(S\otimes\one)^k=S^k\otimes\one$ for $k\ge0$. Apply it to the series of \dref{operator-exponential} for $\ee^X$.
+The same two facts for $R\mapsto\one\otimes R$ give the second identity (library:
+\texttt{ContinuousLinearMap.\allowbreak rTensor\_exp} and \texttt{lTensor\_exp} in
+\texttt{lean/\allowbreak CftAnyons/\allowbreak ForMathlib/\allowbreak TensorOperator.lean}).
+
+\qedstep{2}
+\pf For commuting operators $P,Q$ one has $\ee^{P+Q}=\ee^P\ee^Q$ (Mathlib:
+\texttt{NormedSpace.\allowbreak exp\_add\_\allowbreak of\_commute}, \texttt{Analysis/\allowbreak Normed/\allowbreak Algebra/\allowbreak Exponential.lean}, line 520). With
+$\langle2\rangle1$ and $\langle2\rangle2$,
+$\ee^{X\otimes\one+\one\otimes Y}=(\ee^X\otimes\one)(\one\otimes\ee^Y)=\ee^X\otimes\ee^Y$.
+
+\step{1}{9} Let $D$ be an operator on $E$, $N$ an operator on $F$ and $c,\tau\in\RR$. Then
+$\Tr\ee^{-\tau(D\otimes\one+c\,\one\otimes N)}=\Tr\ee^{-\tau D}\cdot\Tr\ee^{-\tau cN}$ as complex numbers.
+\pf By bilinearity of the tensor product of operators,
+$-\tau(D\otimes\one+c\,\one\otimes N)=(-\tau D)\otimes\one+\one\otimes(-\tau cN)$. By $\langle1\rangle8$ its
+exponential is $\ee^{-\tau D}\otimes\ee^{-\tau cN}$. The trace of $S\otimes R$ is $\Tr S\cdot\Tr R$
+(Mathlib: \texttt{LinearMap.\allowbreak trace\_tensorProduct'}, \texttt{LinearAlgebra/\allowbreak Trace.lean}, line 258).
+
+\step{1}{10} (tensor.) Let $D$ be self-adjoint on $E$, $N$ self-adjoint on $F$ and $c,\tau\in\RR$. Then
+$\RePart\Tr\ee^{-\tau(D\otimes\one+c\,\one\otimes N)}
+=\RePart\Tr\ee^{-\tau D}\cdot\RePart\Tr\ee^{-\tau cN}$, and the three traces are real.
+\pf By $\langle1\rangle2$ for $D$ at $\tau$ and for $N$ at $\tau c$, the numbers $z=\Tr\ee^{-\tau D}$ and
+$w=\Tr\ee^{-\tau cN}$ are real. So $zw$ is real and $\RePart(zw)=\RePart z\,\RePart w$. The left side is
+$\RePart(zw)$ by $\langle1\rangle9$. No sign of $c$ or $\tau$ is used. For $c=0$ the second factor is $\dimn{F}$,
+and if $E=0$ or $F=0$ both sides are $0$.
+
+\step{1}{11} Let $D'$ be self-adjoint on $E$, $N$ self-adjoint on $F$ and $c\in\RR$. Then
+$B=D'\otimes\one+c\,\one\otimes N$ is self-adjoint on $E\otimes F$.
+\pf By the inner product of \dref{tensor-product-space},
+$\ip{x\otimes y}{(D'\otimes\one)(x'\otimes y')}=\ip{x}{D'x'}\ip{y}{y'}=\ip{D'x}{x'}\ip{y}{y'}
+=\ip{(D'\otimes\one)(x\otimes y)}{x'\otimes y'}$ by \dref{self-adjoint}, and in the same way
+$\ip{x\otimes y}{(\one\otimes N)(x'\otimes y')}=\ip{x}{x'}\ip{y}{Ny'}=\ip{x}{x'}\ip{Ny}{y'}$. The vectors
+$x\otimes y$ span $E\otimes F$, so $D'\otimes\one$ and $\one\otimes N$ are self-adjoint, and $c$ is real.
+
+\step{1}{12} (refinement.) Let $D'$, $N$, $c$, $D$, $U$, $\varepsilon$ and $a$ be as in refinement and $s\ge0$.
+Then $\Tr\ee^{-sD}\le\ee^{s(1-a)}\,\Tr\ee^{-saD'}\cdot\Tr\ee^{-sacN}$.
+\pf Let $B=D'\otimes\one+c\,\one\otimes N$, self-adjoint on $H=E\otimes F$ by $\langle1\rangle11$. The
+hypothesis is $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. By $\langle1\rangle7$,
+$\Tr\ee^{-sD}\le\ee^{s(1-a)}\,\Tr\ee^{-saB}$, and by $\langle1\rangle10$ with $D'$ for $D$ and $\tau=sa$,
+$\Tr\ee^{-saB}=\Tr\ee^{-saD'}\cdot\Tr\ee^{-sacN}$.
+
+\qedstep{1}
+\pf trace\_sum, monotone, step, tensor and refinement are $\langle1\rangle2$, $\langle1\rangle4$,
+$\langle1\rangle7$, $\langle1\rangle10$ and $\langle1\rangle12$.
+\end{proof}
+
+\begin{remark}
+Neither $B$ nor $D$ nor $N$ is assumed positive in step, tensor and refinement, and $c$ may be negative. Only the
+first power $p=1$ of the source inequality (1) is treated. Not proved here: the bound of the last factor by the
+multiplicities of $N$, which is the module detail-number-operator, and the iteration along a chain.
+\end{remark}
