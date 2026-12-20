@@ -1,0 +1,66 @@
+id = "represented-agreement"
+title = "Operators on the comparison space that restrict to the stage operators agree with them on physical vectors"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L57"]
+source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "d5f7a65"
+lean_module = "CftAnyons.Results.Limits.RepresentedAgreement"
+prover = ""
+reviewer = ""
+notes = '''physical-time.md §1: "By intertwining, Ũ_k(t) Q_k = U_k(t), so the two sequences differ on a fixed vector ζ by at most ‖(1 − Q_k)ζ‖, for all t", and §2: (3) "holds for both versions". This is the
+whole difference between the actual operators j_k B_k j_k* and the represented ones σ(B_k) in L57: on a physical vector Jξ they differ by at most M ‖(1 − Q_k) Jξ‖, which tends to 0 in every heat limit
+(heat-functions.identity). So every statement of the L60 modules about the families j_i B_i j_i* on physical inputs holds for operators on G that restrict to the B_i.
+Abstract form. No representation σ and no direct limit: A_i is any bounded operator on G with A_i j_i = j_i B_i, of norm at most M uniformly. Any filter. The union of the ranges of the j_i need not be dense
+and the projections Q_i = j_i j_i* need not increase; only Q_i Jξ → Jξ is used, which holds in a heat limit.
+`agree`: the difference, uniformly in a parameter θ. `dynamics`: (2) of the source for the represented evolution, from heat-functions.unitary; here W_i(t) restricts to U^i_t = stripUnitary (X_i) t on the
+stage. `full_output`: if A_i and its adjoint both restrict (A_i reduces the range of j_i) and the B_i converge in full output to b, then A_i Jξ → J bξ and A_i* Jξ → J b*ξ, uniformly in θ: (3) of the
+source for the represented family. With output-words this gives products and time translates of represented reducing families, since a product of operators that restrict to B and C restricts to BC.
+Not here: a fixed represented observable σ(A) that does not reduce the stages (the source's Q_k A Q_k); that is averaged-probes.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "identity"
+ref = "heat-functions.identity"
+type = "j_i j_i* Jξ → Jξ along l"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "heat-functions.unitary"
+type = "j_i U^i_t j_i* Jξ → J U_t ξ, uniformly for |t| ≤ T"
+
+[[output]]
+name = "agree"
+type = '''(P : HeatLimit l K G 𝓗) {Θ : Type*} (A : Θ → ι → G →L[ℂ] G) (B : Θ → ∀ i, K i →L[ℂ] K i) (M : ℝ) (hM : ∀ θ i, ‖A θ i‖ ≤ M) (hAB : ∀ θ i (ψ : K i), A θ i (P.emb i ψ) = P.emb i (B θ i ψ)) (ξ : 𝓗) : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ, ‖A θ i (P.limitEmb ξ) - P.emb i (B θ i ((P.emb i).toContinuousLinearMap† (P.limitEmb ξ)))‖ < ε'''
+statement = '''Let $X_i$, $X$, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along a filter $l$. Let $A_i(\theta)\in\BH{G}$ and $B_i(\theta)\in\BH{K_i}$ with $A_i(\theta)j_i=j_iB_i(\theta)$ and $\norm{A_i(\theta)}\le M$ for all $i$ and all $\theta$ in a set $\Theta$. Then for every $\xi\in\Hlim$ and $\varepsilon>0$, eventually along $l$, $\norm{A_i(\theta)J\xi-j_iB_i(\theta)\adj{j_i}J\xi}<\varepsilon$ for all $\theta\in\Theta$.'''
+lean = "CftAnyons.HeatLimit.eventually_norm_represented_sub_lt"
+
+[[output]]
+name = "dynamics"
+type = '''(P : HeatLimit l K G 𝓗) (W : ι → ℝ → G →L[ℂ] G) (M : ℝ) (hM : ∀ i t, ‖W i t‖ ≤ M) (hW : ∀ i t (ψ : K i), W i t (P.emb i ψ) = P.emb i (stripUnitary (P.heat i) t ψ)) (T : ℝ) (ξ : 𝓗) : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ t ∈ Set.Icc (-T) T, ‖W i t (P.limitEmb ξ) - P.limitEmb (stripUnitary P.limitHeat t ξ)‖ < ε'''
+statement = '''In a \dref{heat-limit} along $l$, let $W_i(t)\in\BH{G}$ for $t\in\RR$ with $\norm{W_i(t)}\le M$ and $W_i(t)j_i=j_i\Ug{X_i}{t}$ for all $i$ and $t$. Then for every $T\in\RR$, $\xi\in\Hlim$ and $\varepsilon>0$, eventually along $l$, $\norm{W_i(t)J\xi-J\Ug{X}{t}\xi}<\varepsilon$ for all $t\in[-T,T]$.'''
+lean = "CftAnyons.HeatLimit.tendsto_represented_stripUnitary"
+
+[[output]]
+name = "full_output"
+type = '''(P : HeatLimit l K G 𝓗) {Θ : Type*} (A : Θ → ι → G →L[ℂ] G) (B : Θ → ∀ i, K i →L[ℂ] K i) (b : Θ → 𝓗 →L[ℂ] 𝓗) (M : ℝ) (hM : ∀ θ i, ‖A θ i‖ ≤ M) (hAB : ∀ θ i (ψ : K i), A θ i (P.emb i ψ) = P.emb i (B θ i ψ)) (hAB' : ∀ θ i (ψ : K i), (A θ i)† (P.emb i ψ) = P.emb i ((B θ i)† ψ)) (hB : P.FullOutput B b) : (∀ ξ : 𝓗, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ, ‖A θ i (P.limitEmb ξ) - P.limitEmb (b θ ξ)‖ < ε) ∧ ∀ ξ : 𝓗, ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ, ‖(A θ i)† (P.limitEmb ξ) - P.limitEmb ((b θ)† ξ)‖ < ε'''
+statement = '''In the setting of `agree`, let also $\adj{A_i(\theta)}j_i=j_i\adj{B_i(\theta)}$ for all $i$ and $\theta$, and let the families $B_i(\theta)$ converge in full output to $b(\theta)\in\BH{\Hlim}$ (\dref{full-output-convergence}). Then for every $\xi\in\Hlim$ and $\varepsilon>0$, eventually along $l$, $\norm{A_i(\theta)J\xi-Jb(\theta)\xi}<\varepsilon$ and $\norm{\adj{A_i(\theta)}J\xi-J\adj{b(\theta)}\xi}<\varepsilon$ for all $\theta\in\Theta$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.represented"
