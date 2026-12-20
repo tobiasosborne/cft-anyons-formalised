@@ -133,7 +133,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [strip-commutators](modules/strip-commutators/module.toml) | E1 item 3: commutator bounds pass to the limit generators | E1 | strip-generator-calculus, strip-limits, strip-transfer, strip-words | mathlib-cfc-calculus | verified |
 | [strip-combinations](modules/strip-combinations/module.toml) | E1 item 5: real combinations of strip generators are essentially self-adjoint | E1 | commutator-criterion, strip-commutators, strip-generator-calculus, strip-limits | mathlib-cfc-calculus | verified |
 | [support-iteration](modules/support-iteration/module.toml) | Supports of powers of a site with a vacancy grow until they fill a fusion subset | K10 | fpdim-unique, fusion-ring-duality | none | verified |
-| [thermal-probe-criterion](modules/thermal-probe-criterion/module.toml) | Main theorem of L60: four equivalent conditions on a bounded probe | L60 | extended-trace-norm, heat-trace, output-from-bands, output-words, thermal-escape-test, trace-in-bases | none | open |
+| [thermal-probe-criterion](modules/thermal-probe-criterion/module.toml) | Main theorem of L60: four equivalent conditions on a bounded probe | L60 | heat-trace, output-from-bands, output-words, strip-generator-calculus, thermal-escape-test | mathlib-exists-hilbert-basis, mathlib-trace-orthonormal-basis | open |
 | [thermal-sectors](modules/thermal-sectors/module.toml) | Probes between two labels are probes on the direct sum | L60 | extended-trace-norm, strip-generator-calculus | mathlib-cfc-calculus | open |
 | [wedge-pairs](modules/wedge-pairs/module.toml) | Adjacent pairs move through a wedge without a sign | W42 | none | mathlib-exterior-square-zero | verified |
 
@@ -447,12 +447,11 @@ graph BT
   strip-limits --> strip-combinations
   fpdim-unique --> support-iteration
   fusion-ring-duality --> support-iteration
-  extended-trace-norm --> thermal-probe-criterion
   heat-trace --> thermal-probe-criterion
   output-from-bands --> thermal-probe-criterion
   output-words --> thermal-probe-criterion
+  strip-generator-calculus --> thermal-probe-criterion
   thermal-escape-test --> thermal-probe-criterion
-  trace-in-bases --> thermal-probe-criterion
   extended-trace-norm --> thermal-sectors
   strip-generator-calculus --> thermal-sectors
 ```
