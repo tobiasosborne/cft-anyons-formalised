@@ -17,10 +17,10 @@ Rules for all strands.
 - **Two subagents at a time, for the whole project (Tobias, 2026-12-19).** The advisor dispatches the workers
   itself, checks the statements, merges and lands. There are no strand orchestrators for now. This replaces the
   slow running of 2026-12-17 and the single slot of 2026-12-18.
-- **Quota on 2026-12-19 (Tobias).** Codex is to be used up by 18:00 CET, together with cft-anyons, which takes the
-  larger share. When either thread sees Codex at 95% or a short cap, it tells the other: running work finishes and
-  no new Sol task starts. Claude stays at or under pace, with room for a few Opus checks upstream. No Gemini. Muse
-  Wonder Full may be used fully. Run `scripts/pace.py` before every start. This holds for that day only.
+- **Quota on 2026-12-20 (Tobias).** Claude is the main resource: work up to the Claude pace and not beyond it.
+  Codex only very sparingly, and then Sol only. No Gemini. Muse Wonder Full may be used fully. Opus may review
+  Opus, because Lean is the final reviewer. Read `~/.claude/skills/quota/scripts/quota.sh` before a start. The
+  rule of 2026-12-19 (use up Codex by 18:00) held for that day only.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
@@ -34,6 +34,46 @@ does. The full gate takes about eight minutes. A Lean worker may copy `lean/.lak
 into its worktree to skip the first build.
 
 ## Queue
+
+State at 10:05 on 2026-12-20: 125 verified, 0 accepted, 1 draft (thermal-sectors, in review), 3 open
+(eigenvalue-compression in proof, smeared-probe, smeared-products). Nothing is unmerged. All work of the day is by
+Opus 5.5 (high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
+
+Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
+- heat-trace (3cf7d07), thermal-escape-test (1fba7c6), output-from-bands (17774bb), output-words (c89ee2f).
+  output-words got five more outputs before its Lean, found by the advisor and confirmed by its review:
+  `adjoint`, `reindex`, `sub`, `smul` (closure of full output convergence) and `continuity` (strong continuity of
+  t ↦ U_t ξ on any Hilbert space). `band_le_thermalDefect` keeps the hypothesis r ≤ 1 of the reviewed statement,
+  which its proof does not use.
+- thermal-probe-criterion (8bdabd6), the main theorem `HeatLimit.thermal_probe_criterion`: a `TFAE` of the test
+  (2), no escape, full output convergence and the two square limits, for every filter. The proof of (c) ⇒ (a)
+  compares with one index close to the limit and needs no continuity of a limit function.
+- growing-gap-swap (33f3bd1), `exists_growingGapSwap`: the index is k ∈ ℕ, the operators are named by their values
+  on the basis, and the defect tends to 2 for every δ > 0. It is the source's example at β = 1.
+
+Where L60 stands.
+- thermal-sectors: the interface was restated before its proof (46aa9b6). `sum` is an existence statement, because
+  a constructed `HeatLimit.prod` would be a public definition; the operators on a sum are named by their values on
+  pairs; `defect` and `bands` are separate outputs and hold for all real δ, q, r. New definition entry
+  `hilbert-sum-two` (Mathlib's `WithLp 2 (E × F)`). Proof by Opus (b25e64c, 17 steps), review running.
+- smeared-probe and smeared-products are open. They need the definition `smearedProduct` in Lean first. The
+  advisor's plan for it: the bounded operator W with Wξ = ∫ g(t) B¹_{t₁} ⋯ B^m_{t_m} ξ dt for every ξ, chosen
+  classically if it exists and 0 otherwise, as `stripUnitary` is defined; existence for integrable g is then the
+  first lemma, from `continuous_stripUnitary_apply`. A Bochner integral in the operator norm is wrong here: on the
+  limit space t ↦ U_t b U_{-t} is only strongly continuous. In both interfaces `[l.NeBot]` can go, as in the other
+  modules: the bound of `FullOutput` can be taken as the larger of the two bounds. smeared-products is the heavy
+  one (density of sums of product kernels in L¹(ℝ^m), compact sets of kernels in `Lp`).
+
+Next, in this order, with one slot for each of the first two items.
+1. L60: thermal-sectors to Lean; then the definition `smearedProduct`, smeared-probe, smeared-products.
+2. reconstruction, tranche 2 (PR95.1, see that strand): eigenvalue-compression, refinement-gap, refinement-heat.
+3. Then the old list of upstream: L41, L40, L42, L57, L38, L39.
+
+The helpers of the advisor for checking and merging a Lean branch (`showcheck.py`, `premerge.sh`, `regmerge.sh`)
+live in the session scratchpad and are lost with it; their text is in the session transcript. A Claude worktree has
+an untracked `.claude/` folder from a hook, which the helpers ignore.
+
+State of the day before.
 
 State at 13:10 on 2026-12-19, when the work stopped for the day (Tobias): 119 verified, 3 accepted, 1 draft, 5 open.
 Nothing is running and nothing is unmerged. Verified today, all with Lean by Sol: the seven
@@ -147,6 +187,16 @@ bond of PR93 for Haagerup, and they use PR93; no older scope is narrowed and not
 the most relevant new wavelet results. Upstream sees no issue in the weaker hypotheses of V1, V2 and M1 and asks for
 no new worker. On the nets it asks that later statements keep room for further structure, see the strand "nets".
 
+2026-12-20, 09:05, upstream main at 45c263c: no covered row changed. Upstream asks: finish L60, then PR95.1 at
+3f1acb2 (`research/reconstruction/refinement-energy.md` §1) before the broader L57 and L42 work, starting with
+p = 1, the one-step ordered-eigenvalue comparison and its iteration to the joint gap r(1 + g_*) − 1, then the
+log-heat bound at all temperatures with the detail multiplicities; the rank estimate (4) separately. It calls this
+the reusable spectral core of its new repair effort. PR108 and PR109 are not yet targets. The old list resumes
+afterwards. Upstream runs an Opus orchestrator on the same Claude quota and staggers its work with ours.
+
+2026-12-20, 10:00: upstream was told that L60 §2 and the warning of §3 are verified with no gap, that r ≤ 1 is
+unused in the band estimate, and how the chain of PR95.1 will be stated (see the reconstruction strand).
+
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
@@ -233,6 +283,25 @@ star algebra on a Hilbert space nor the bicommutant theorem, so the proof of V1 
 is reviewed in full. V2 is domination-test and M1 is overlap-continuity. Both follow the reviewed upstream proofs
 step by step and are transcribed with `upstream_review`. The test (V) is written as "for every ε there is L with
 δ_N(L) ≤ ε eventually": `Filter.limsup` of an unbounded real sequence is a junk value.
+
+Tranche 2, PR95.1 at 3f1acb2 with p = 1 (upstream, 2026-12-20), three modules, stated without the lattice:
+finite-dimensional spaces, self-adjoint operators, isometries into a tensor product.
+1. eigenvalue-compression (interface dafc104): monotonicity of the ordered eigenvalues in the Loewner order, the
+   lower half of Cauchy interlacing for a compression, affine maps, the step ⟨1⟩1 as
+   1 + λ_j(B) ≤ (1 + ε)(1 + λ_j(D)) with no positivity assumed, and `gap`, the dictionary between "0 is the simple
+   lowest eigenvalue and all others are at least g" and the form bound on the complement of the zero vector
+   (it needs g > 0). Mathlib has no min–max principle; everything is a dimension count from `bottom-energies.order`.
+2. refinement-gap: B = D′ ⊗ 1 + c 1 ⊗ N has form at least min(g′, c) on the complement of Ω′ ⊗ ω, for D′ with zero
+   vector Ω′ and gap g′ and N ≥ 0 with one unit zero vector ω and N ≥ 1 on its complement; one step; the chain of
+   length L with U_k : K_{k+1} → K_k ⊗ F_k, costs c_k ≥ g_*, the inequality (1) at p = 1, "0 is an eigenvalue of
+   D_{k+1}", r below every product of the (1 + ε_k)^{-1} and r(1 + g_*) > 1, giving the gap r(1 + g_*) − 1 at every
+   stage; and formula (2) for r. The gap is stated as a form bound, which avoids the junk value of `bottomEnergy`.
+   The step follows from the operator inequality directly: on the vectors orthogonal to U*(Ω′ ⊗ ω) the form of
+   D_{k+1} is at least a(1 + min(g′, c)) − 1. The image condition on U is not needed here.
+3. refinement-heat: Tr e^{-sT} = Σ_j e^{-sλ_j(T)}; the step ⟨1⟩3, Z_n(s) ≤ e^{s(1−a)} Z_m(as)(1 + C e^{-asc})^M, from
+   the multiplicity bound dim ker(N − l) ≤ (M choose l) C^l; the iteration to
+   log Tr e^{-sD_k} ≤ s + log dim K_0 + C(A + 1)/((1 − β) r γ s).
+The rank estimate (4) is a separate module, later. General odd p (p = 11 in PR95 §2) is later too.
 
 ## nets: Möbius-covariant nets
 
