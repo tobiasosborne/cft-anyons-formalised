@@ -1,0 +1,51 @@
+id = "ground-correlations"
+title = "Ground-state expectations of operators that converge in full output converge to the vacuum expectations"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L57"]
+source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "d5f7a65"
+lean_module = "CftAnyons.Results.Limits.GroundCorrelations"
+prover = ""
+reviewer = ""
+notes = '''physical-time.md §5, last sentences: "Ground-state correlations follow on the simple vacuum from convergence of the ground rays." The first part of §5, the Gibbs correlations
+j_k e^{-βH_k} j_k* X_k → J e^{-βD} X J* in trace norm, locally uniformly in the times, is the verified heat-trace.limit for every family that converges in full output, so it needs no module here.
+Form of the statement. The setting is that of ground-vector-limit.ground: a heat limit whose limit heat has a simple largest eigenvalue ν with unit eigenvector Ω, and unit eigenvectors ω_i of the stage
+heats for their largest eigenvalues μ_i. The operators are a family B_i(θ) on the stages that converges in full output to b(θ), uniformly in a parameter θ (definition full-output-convergence). The
+conclusion is ⟨ω_i, B_i(θ) ω_i⟩ → ⟨Ω, b(θ) Ω⟩, uniformly in θ. The phases of the ground vectors cancel, so no choice of phase enters.
+With output-words.product, output-words.translate and averaged-probes this gives the source's ground-state correlation functions of fixed ordered products of time-translated averaged probes, uniformly on
+bounded times. The source normalises nothing here: both vectors are unit vectors.
+Of full output convergence only the bound and the convergence field at ξ = Ω are used, not the adjoint field or the totally bounded sets.
+The route. Let u_i = θ_i j_i ω_i with the phases of ground-vector-limit.ground, so u_i → JΩ and ‖u_i‖ = 1. As j_i* j_i = 1, ⟨ω_i, B_i(θ) ω_i⟩ = ⟨u_i, A_i(θ) u_i⟩ with A_i(θ) = j_i B_i(θ) j_i*,
+‖A_i(θ)‖ ≤ M for the bound M of the family. Then ⟨u_i, A_i(θ) u_i⟩ − ⟨JΩ, J b(θ) Ω⟩ = ⟨u_i − JΩ, A_i(θ) u_i⟩ + ⟨JΩ, A_i(θ)(u_i − JΩ)⟩ + ⟨JΩ, A_i(θ) JΩ − J b(θ) Ω⟩. The first two terms are at most
+2 M ‖u_i − JΩ‖, the third is at most ‖j_i B_i(θ) j_i* JΩ − J b(θ) Ω‖, which is small uniformly in θ by the convergence field. And ⟨JΩ, J b(θ) Ω⟩ = ⟨Ω, b(θ) Ω⟩.
+No hypothesis on the filter or on the parameter set.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "ground"
+ref = "ground-vector-limit.ground"
+type = "μ_i → ν, |⟨JΩ, j_i ω_i⟩| → 1, and phases θ_i with θ_i j_i ω_i → JΩ"
+
+[[output]]
+name = "expectation"
+type = '''(P : HeatLimit l K G 𝓗) (ν : ℝ) (hν : P.limitHeat ≤ ν • (1 : 𝓗 →L[ℂ] 𝓗)) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) (hX : P.limitHeat Ω = (ν : ℂ) • Ω) (hsimple : ∀ ξ, P.limitHeat ξ = (ν : ℂ) • ξ → ∃ c : ℂ, ξ = c • Ω) (ω : ∀ i, K i) (hω : ∀ i, ‖ω i‖ = 1) (μ : ι → ℝ) (hμ : ∀ i, P.heat i ≤ μ i • (1 : K i →L[ℂ] K i)) (hev : ∀ i, P.heat i (ω i) = (μ i : ℂ) • ω i) {Θ : Type*} (B : Θ → ∀ i, K i →L[ℂ] K i) (b : Θ → 𝓗 →L[ℂ] 𝓗) (hB : P.FullOutput B b) : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ, ‖⟪ω i, B θ i (ω i)⟫_ℂ - ⟪Ω, b θ Ω⟫_ℂ‖ < ε'''
+statement = '''Let $X_i\in\BH{K_i}$, $X\in\BH{\Hlim}$, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along a filter $l$. Let $\nu\in\RR$ with $X\le\nu\one$, and let $\Omega\in\Hlim$ with $\norm{\Omega}=1$ and $X\Omega=\nu\Omega$, such that every $\xi\in\Hlim$ with $X\xi=\nu\xi$ is a multiple of $\Omega$. For every $i$ let $\omega_i\in K_i$ with $\norm{\omega_i}=1$ and $\mu_i\in\RR$ with $X_i\le\mu_i\one$ and $X_i\omega_i=\mu_i\omega_i$. Let the families $B_i(\theta)\in\BH{K_i}$, $\theta\in\Theta$, converge in full output to $b(\theta)\in\BH{\Hlim}$ (\dref{full-output-convergence}). Then for every $\varepsilon>0$, eventually along $l$, $\abs{\ip{\omega_i}{B_i(\theta)\omega_i}-\ip{\Omega}{b(\theta)\Omega}}<\varepsilon$ for all $\theta\in\Theta$.'''
+lean = "CftAnyons.HeatLimit.eventually_norm_ground_inner_sub_lt"
