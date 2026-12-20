@@ -144,8 +144,10 @@ import CftAnyons.ForMathlib.GreedyColoring
 import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
+import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatTrace
+import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
@@ -298,6 +300,7 @@ import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
+import CftAnyons.Results.Limits.OutputFromBands
 import CftAnyons.Results.Limits.ProtectedBand
 import CftAnyons.Results.Limits.ProtectedBand.Band
 import CftAnyons.Results.Limits.ProtectedBand.Common
