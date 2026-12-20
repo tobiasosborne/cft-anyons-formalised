@@ -1,0 +1,59 @@
+id = "trace-gap-stability"
+title = "Three traces within a common bulk factor of free values with a purity margin give a simple ground level, a gap and bounded sector bottoms"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR111"]
+source_files = ["research/reconstruction/ising-quartic.md", "research/reviews/reconstruction/ising-quartic.md"]
+source_commit = "8743be0"
+lean_module = "CftAnyons.Results.Reconstruction.TraceGapStability"
+prover = ""
+reviewer = ""
+notes = '''PR111.4, conditional on (T), as one statement about finite spectra, with every margin supplied. It is the assembly of purity-gap and trace-margins that upstream asked for on 2026-12-20.
+The data. Ep, Em and ER x are the energies, with multiplicity, of the interacting chain in NS₊, NS₋ and in a family of further sectors (for PR111 the two R sectors); any common shift and scale of the
+energies is allowed, so the source's D_n = n(S_n − e_n) and n S_n both qualify. Yp, Ym, YR x are the free partition sums at s and the primed numbers those at 2s; only these twelve kinds of numbers enter,
+no free spectrum.
+Hypotheses taken from PR111.1–3 and from (T), not proved here. (a) The three traces are F_{−,A} = Z₊ + Z₋, F_{−,P} = Z₊ − Z₋ and, for each further sector, its own sum (for PR111, Z_{R±} = F_{+,A}/2 by the
+pairing PR111.1 (ii) and PR111.2 ⟨1⟩6). (b) (T): each lies between e^{uβ′ ∓ c} times its free value at u = s and u = 2s, with β = sβ′. (c) Free margins: r₀ ≤ Yp′/Yp² (the free purity), Ym/Yp ≤ tm and
+YR x/Yp ≤ tR at s, and for the bottoms lower margins τ ≤ YR′ x/Yp′ and τ ≤ Ym′/Yp′ at 2s. The source gets (c) from (4) of PR111.2 and the choice of s₀, which are not formalised.
+Conclusion. With r = e^{−3c} r₀ > 1/2 and a = (1 + √(2r − 1))/2: a simple lowest level i₀ of NS₊; every other level of every sector is at least E_{i₀} − s⁻¹ log m for every
+m ≥ max{(1 − a)/a, e^{c}(tm + e^{c} − 1)/a, e^{2c} tR/a} (if this maximum is below 1 the gap is positive, purity-gap.threshold); and the lowest level of each nonempty further sector is at most
+E_{i₀} + s⁻¹ log(e^{4c} tR/(a τ)), that of a nonempty NS₋ at most E_{i₀} + s⁻¹ log(e^{2c}(tm + e^{c} − 1)/(a(τ − (e^{c} − 1)))).
+The bulk term β and the common shift cancel: no hypothesis mentions them except (T), and the conclusion is free of β.
+Proof route. trace-margins.ratios for each x gives r Z₊(s)² ≤ Z₊(2s), Z₋(s) ≤ e^{c}(tm + e^{c} − 1) Z₊(s), Z_x(s) ≤ e^{2c} tR Z₊(s) and the lower bounds at 2s. purity-gap.gap with the family
+Option α gives i₀ and the gap. purity-gap.ground gives a Z₊(s) ≤ e^{−sE_{i₀}} for the same i₀ (the strict minimiser is unique), and purity-gap.bottom gives the bottoms.
+If α is empty, trace-margins.ratios is applied once with the third trace 0.'''
+
+[[input]]
+kind = "module"
+name = "ground"
+ref = "purity-gap.ground"
+type = "r Z(s)² ≤ Z(2s), r > 1/2 ⇒ a strict minimiser i₀ with a Z(s) ≤ e^{−sE_{i₀}}"
+
+[[input]]
+kind = "module"
+name = "gap"
+ref = "purity-gap.gap"
+type = "all other levels of all sectors are at least E_{i₀} − s⁻¹ log m"
+
+[[input]]
+kind = "module"
+name = "bottom"
+ref = "purity-gap.bottom"
+type = "the lowest level of another sector is at most E_{i₀} + s⁻¹ log(τ₁/(a τ₂))"
+
+[[input]]
+kind = "module"
+name = "ratios"
+ref = "trace-margins.ratios"
+type = "the purity and the sector ratios are within explicit margins of the free ones"
+
+[[output]]
+name = "stability"
+type = '''{ιp ιm : Type*} [Fintype ιp] [Nonempty ιp] [Fintype ιm] (Ep : ιp → ℝ) (Em : ιm → ℝ) {α : Type*} {κ : α → Type*} [∀ x, Fintype (κ x)] (ER : ∀ x, κ x → ℝ) (s : ℝ) (hs : 0 < s) (Yp Ym Yp' Ym' : ℝ) (YR YR' : α → ℝ) (β c : ℝ) (hYm : 0 ≤ Ym) (hYmp : Ym ≤ Yp) (hYp : 0 < Yp) (hYR : ∀ x, 0 ≤ YR x) (hYm' : 0 ≤ Ym') (hYp' : 0 < Yp') (hYR' : ∀ x, 0 ≤ YR' x) (hA : (Yp + Ym) * Real.exp (β - c) ≤ (∑ i, Real.exp (-(s * Ep i))) + ∑ j, Real.exp (-(s * Em j)) ∧ (∑ i, Real.exp (-(s * Ep i))) + ∑ j, Real.exp (-(s * Em j)) ≤ (Yp + Ym) * Real.exp (β + c)) (hP : (Yp - Ym) * Real.exp (β - c) ≤ (∑ i, Real.exp (-(s * Ep i))) - ∑ j, Real.exp (-(s * Em j)) ∧ (∑ i, Real.exp (-(s * Ep i))) - ∑ j, Real.exp (-(s * Em j)) ≤ (Yp - Ym) * Real.exp (β + c)) (hR : ∀ x, YR x * Real.exp (β - c) ≤ ∑ j, Real.exp (-(s * ER x j)) ∧ ∑ j, Real.exp (-(s * ER x j)) ≤ YR x * Real.exp (β + c)) (hA' : (Yp' + Ym') * Real.exp (2 * β - c) ≤ (∑ i, Real.exp (-(2 * s * Ep i))) + ∑ j, Real.exp (-(2 * s * Em j)) ∧ (∑ i, Real.exp (-(2 * s * Ep i))) + ∑ j, Real.exp (-(2 * s * Em j)) ≤ (Yp' + Ym') * Real.exp (2 * β + c)) (hP' : (Yp' - Ym') * Real.exp (2 * β - c) ≤ (∑ i, Real.exp (-(2 * s * Ep i))) - ∑ j, Real.exp (-(2 * s * Em j)) ∧ (∑ i, Real.exp (-(2 * s * Ep i))) - ∑ j, Real.exp (-(2 * s * Em j)) ≤ (Yp' - Ym') * Real.exp (2 * β + c)) (hR' : ∀ x, YR' x * Real.exp (2 * β - c) ≤ ∑ j, Real.exp (-(2 * s * ER x j)) ∧ ∑ j, Real.exp (-(2 * s * ER x j)) ≤ YR' x * Real.exp (2 * β + c)) (r₀ tm tR : ℝ) (hr₀ : r₀ * Yp ^ 2 ≤ Yp') (htm : Ym ≤ tm * Yp) (htR : ∀ x, YR x ≤ tR * Yp) (hr : 1 / 2 < Real.exp (-(3 * c)) * r₀) (a : ℝ) (ha : a = (1 + Real.sqrt (2 * (Real.exp (-(3 * c)) * r₀) - 1)) / 2) (m : ℝ) (hm₁ : (1 - a) / a ≤ m) (hm₂ : Real.exp c * (tm + (Real.exp c - 1)) / a ≤ m) (hm₃ : Real.exp (2 * c) * tR / a ≤ m) : ∃ i₀ : ιp, (∀ i, i ≠ i₀ → Ep i₀ < Ep i) ∧ (∀ i, i ≠ i₀ → Ep i₀ - s⁻¹ * Real.log m ≤ Ep i) ∧ (∀ j, Ep i₀ - s⁻¹ * Real.log m ≤ Em j) ∧ (∀ x j, Ep i₀ - s⁻¹ * Real.log m ≤ ER x j) ∧ (∀ x, Nonempty (κ x) → ∀ τ : ℝ, 0 < τ → τ * Yp' ≤ YR' x → ∃ j, (∀ j', ER x j ≤ ER x j') ∧ ER x j ≤ Ep i₀ + s⁻¹ * Real.log (Real.exp (4 * c) * tR / (a * τ))) ∧ (Nonempty ιm → ∀ τ : ℝ, Real.exp c - 1 < τ → τ * Yp' ≤ Ym' → ∃ j, (∀ j', Em j ≤ Em j') ∧ Em j ≤ Ep i₀ + s⁻¹ * Real.log (Real.exp (2 * c) * (tm + (Real.exp c - 1)) / (a * (τ - (Real.exp c - 1)))))'''
+statement = '''Let $E^+_i$ ($i\in I_+$, a nonempty finite set), $E^-_j$ ($j\in I_-$, a finite set) and $E^x_j$ ($x\in X$, $j\in I_x$, each $I_x$ finite) be real numbers, and for $u\in\RR$ let $Z_+(u)$, $Z_-(u)$, $Z_x(u)$ be the sums of $\ee^{-uE}$ over the three kinds of families. Let $s>0$, $\beta,c\in\RR$, and let $Y_+,Y_-,Y_x$ and $Y'_+,Y'_-,Y'_x$ be real numbers with $0\le Y_-\le Y_+$, $Y_+>0$, $Y_x\ge0$ and $Y'_-\ge0$, $Y'_+>0$, $Y'_x\ge0$. Suppose that each of $Z_+(s)+Z_-(s)$, $Z_+(s)-Z_-(s)$, $Z_x(s)$ lies between $\ee^{\beta-c}$ times and $\ee^{\beta+c}$ times $Y_++Y_-$, $Y_+-Y_-$, $Y_x$ respectively, and each of $Z_+(2s)+Z_-(2s)$, $Z_+(2s)-Z_-(2s)$, $Z_x(2s)$ between $\ee^{2\beta-c}$ times and $\ee^{2\beta+c}$ times $Y'_++Y'_-$, $Y'_+-Y'_-$, $Y'_x$. Let $r_0,t_-,t_R\in\RR$ with $r_0Y_+^2\le Y'_+$, $Y_-\le t_-Y_+$ and $Y_x\le t_RY_+$ for all $x$, and suppose $r=\ee^{-3c}r_0>\tfrac12$. Put $a=(1+\sqrt{2r-1})/2$ and let $m\in\RR$ be at least $(1-a)/a$, $\ee^{c}(t_-+\ee^{c}-1)/a$ and $\ee^{2c}t_R/a$. Then there is $i_0\in I_+$ with $E^+_{i_0}<E^+_i$ for all $i\ne i_0$ such that, with $g=-s^{-1}\log m$:
+(i) $E^+_i\ge E^+_{i_0}+g$ for all $i\ne i_0$, $E^-_j\ge E^+_{i_0}+g$ for all $j$, and $E^x_j\ge E^+_{i_0}+g$ for all $x$ and $j$;
+(ii) for every $x$ with $I_x$ nonempty and every $\tau>0$ with $\tau Y'_+\le Y'_x$, the least of the $E^x_j$ is at most $E^+_{i_0}+s^{-1}\log\big(\ee^{4c}t_R/(a\tau)\big)$;
+(iii) if $I_-$ is nonempty, then for every $\tau>\ee^{c}-1$ with $\tau Y'_+\le Y'_-$ the least of the $E^-_j$ is at most $E^+_{i_0}+s^{-1}\log\big(\ee^{2c}(t_-+\ee^{c}-1)/(a(\tau-(\ee^{c}-1)))\big)$.
+This is PR111.4 with the estimate (T) and the free margins as hypotheses.'''
+lean = "CftAnyons.exists_gap_of_trace_margins"
