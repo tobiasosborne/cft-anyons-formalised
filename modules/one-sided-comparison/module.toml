@@ -1,0 +1,84 @@
+id = "one-sided-comparison"
+title = "The one-sided comparison of sector bottoms across a refinement step, and the bound on the mass from a slope estimate"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR108"]
+source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
+source_commit = "fcf0e13"
+lean_module = "CftAnyons.Results.Reconstruction.OneSidedComparison"
+prover = ""
+reviewer = ""
+notes = '''PR108.4, the one-sided comparison, in abstract form. Upstream asked for it on 2026-12-20 (21:25): the zero-detail projection estimate separate from the conditional slope comparison; the puncture-preserving
+synthesis, the joint coarse nonnegativity, the detail cost ≥ 2, the same selected R puncture at both sizes and the size ratios kept; the dispersion estimate and slope of PR108.2 as explicit inputs, with the
+finite-size remainder.
+Naming as in rank-margin (PR95.1): E is the coarse ring K_m with generator D′ = D_m, F the detail space with number operator N and zero-detail vector ω = 0_F, K the fine ring K_n with generator D = D_n,
+U : K → E ⊗ F the analysis isometry, c = γn the detail cost, and (1) at the first power is the hypothesis h. S′ ⊆ E and S ⊆ K are the same puncture R_s at the two sizes.
+`orthogonal`: the one consequence of "the synthesis V η = U†(η ⊗ ω) preserves each puncture" that is used: V maps S′ᗮ (the other punctures) into Sᗮ, hence ⟨η ⊗ ω, U ξ⟩ = 0 for ξ ∈ S, η ∈ S′ᗮ. The image
+condition of the source (the image of U contains K_m ⊗ 0_F, which makes V an isometry) is not used anywhere in this module and is not assumed.
+`bottom`: rank-margin.step with the excluded subspace P′ = 0: the form of D on S is at least (1+ε)⁻¹(1 + min(w, c)) − 1, where w is a lower bound of the form of D′ on S′. D′ ≥ 0 on all of E (the joint coarse
+nonnegativity) is needed for the details over other punctures, as the source says. `projection`: for an eigenvector of D in S with eigenvalue e and w ≤ c, 1 + w ≤ (1+ε)(1+e); this is the source's
+(1+ε)(1+ℓ_n) ≥ 1+ℓ_m. `projection_numbers`: with c ≥ 2 and w, e ≤ 4/5 (PR108.1: ℓ ≤ 0.8 at large sizes), w − e ≤ (9/5)ε, the source's ⟨1⟩1. No sign of 1 + e is needed.
+`slope`: arithmetic. From w − e ≤ a and the slope bound ς(|x_n| − |x_m|) − R ≤ w − e with |x_n| = n|μ|, |x_m| = m|μ| and 2m ≤ n: n|μ| ≤ (2/ς)(a + R). The slope bound is the source's ⟨1⟩2,
+ℓ_m − ℓ_n ≥ ς_g(|x_n| − |x_m|) − C_k n^{−2}, a hypothesis here (it rests on the dispersion estimate (4), the gap at size m and n ≤ 3m). m, n are any reals with 2m ≤ n.
+`comparison`: the two together, the output of PR108.4 with C_g = 2·max(9/5, C_k)/ς_g. The "in particular" (μ = 0 on an infinite schedule) follows with mass-separation.vanishing once ε_n and n^{−2} are bounded.
+Not here: PR108.1–2, the slope estimate ⟨1⟩2, the constants ς_g, C_k, n_0, and the PR95 schedule.
+Checked by the advisor before the proof: by hand, each output from rank-margin.step; `slope` on 200000 random inputs, no violation.'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "step"
+ref = "rank-margin.step"
+type = "one refinement step moves a form bound off a subspace of dimension at most b from the coarse to the fine ring"
+
+[[output]]
+name = "orthogonal"
+type = '''{E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (U : K →L[ℂ] E ⊗[ℂ] F) (ω : F) (S' : Submodule ℂ E) (S : Submodule ℂ K) (hV : ∀ η ∈ S'ᗮ, (U†) (η ⊗ₜ[ℂ] ω) ∈ Sᗮ) : ∀ ξ ∈ S, ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, U ξ⟫_ℂ = 0'''
+statement = '''Let $E$, $F$, $K$ be finite-dimensional complex inner product spaces, $U\colon K\to E\otimes F$ linear, $\omega\in F$, and $S'\subseteq E$, $S\subseteq K$ linear subspaces with $\adj{U}(\eta\otimes\omega)\in\orth{S}$ for every $\eta\in\orth{S'}$. Then $\ip{\eta\otimes\omega}{U\xi}=0$ for all $\xi\in S$ and $\eta\in\orth{S'}$. In PR108.4 the synthesis $V\eta=\adj{U}(\eta\otimes\omega)$ preserves each puncture, $S'$ and $S$ are the same puncture at the two sizes, and the punctures are mutually orthogonal and span.'''
+lean = "CftAnyons.inner_tmul_eq_zero_of_adjoint_mem_orthogonal"
+
+[[output]]
+name = "bottom"
+type = '''{E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D' : E →L[ℂ] E) (hD' : 0 ≤ D') (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 0 ≤ c) (S' : Submodule ℂ E) (w : ℝ) (hw : ∀ x ∈ S', w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (D : K →L[ℂ] K) (U : K →L[ℂ] E ⊗[ℂ] F) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + (D'.rTensor F + c • N.lTensor E)) ∘L U ≤ (1 + ε) • (1 + D)) (S : Submodule ℂ K) (hUS : ∀ ξ ∈ S, ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, U ξ⟫_ℂ = 0) : ∀ x ∈ S, ((1 + ε)⁻¹ * (1 + min w c) - 1) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ'''
+statement = '''Let $E$, $F$, $K$ be finite-dimensional complex inner product spaces. Let $D'\in\BH{E}$ with $0\le D'$ (\dref{loewner-order}), $N\in\BH{F}$ self-adjoint (\dref{self-adjoint}) and $\omega\in F$ with $\norm{\omega}=1$, $N\omega=0$ and $\norm{y}^2\le\RePart\ip{y}{Ny}$ for every $y\in F$ with $\ip{\omega}{y}=0$. Let $c\in\RR$ and $B=D'\otimes\one+c\,\one\otimes N$ on $E\otimes F$ (\dref{tensor-product-space}). Let $D\in\BH{K}$, $U\colon K\to E\otimes F$ linear with $\adj{U}U=\one$, and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Let $S'\subseteq E$ and $S\subseteq K$ be linear subspaces with $\ip{\eta\otimes\omega}{U\xi}=0$ for all $\xi\in S$ and $\eta\in\orth{S'}$, and $w\in\RR$ with $w\norm{x}^2\le\RePart\ip{x}{D'x}$ for every $x\in S'$. Assume $c\ge0$. Then $\big((1+\varepsilon)^{-1}(1+\min(w,c))-1\big)\norm{x}^2\le\RePart\ip{x}{Dx}$ for every $x\in S$.'''
+lean = "CftAnyons.refinement_bottom_form_ge"
+
+[[output]]
+name = "projection"
+type = '''{E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D' : E →L[ℂ] E) (hD' : 0 ≤ D') (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 0 ≤ c) (S' : Submodule ℂ E) (w : ℝ) (hw : ∀ x ∈ S', w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (D : K →L[ℂ] K) (U : K →L[ℂ] E ⊗[ℂ] F) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + (D'.rTensor F + c • N.lTensor E)) ∘L U ≤ (1 + ε) • (1 + D)) (S : Submodule ℂ K) (hUS : ∀ ξ ∈ S, ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, U ξ⟫_ℂ = 0) (hwc : w ≤ c) (e : ℝ) (ξ : K) (hξS : ξ ∈ S) (hξ0 : ξ ≠ 0) (hξ : D ξ = (e : ℂ) • ξ) : 1 + w ≤ (1 + ε) * (1 + e)'''
+statement = '''Let $E$, $F$, $K$ be finite-dimensional complex inner product spaces. Let $D'\in\BH{E}$ with $0\le D'$ (\dref{loewner-order}), $N\in\BH{F}$ self-adjoint (\dref{self-adjoint}) and $\omega\in F$ with $\norm{\omega}=1$, $N\omega=0$ and $\norm{y}^2\le\RePart\ip{y}{Ny}$ for every $y\in F$ with $\ip{\omega}{y}=0$. Let $c\in\RR$ and $B=D'\otimes\one+c\,\one\otimes N$ on $E\otimes F$ (\dref{tensor-product-space}). Let $D\in\BH{K}$, $U\colon K\to E\otimes F$ linear with $\adj{U}U=\one$, and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Let $S'\subseteq E$ and $S\subseteq K$ be linear subspaces with $\ip{\eta\otimes\omega}{U\xi}=0$ for all $\xi\in S$ and $\eta\in\orth{S'}$, and $w\in\RR$ with $w\norm{x}^2\le\RePart\ip{x}{D'x}$ for every $x\in S'$. Assume $c\ge0$ and $w\le c$. Let $e\in\RR$ and $\xi\in S$, $\xi\ne0$, with $D\xi=e\xi$. Then $1+w\le(1+\varepsilon)(1+e)$. This is step $\langle1\rangle1$ of PR108.4 before the numbers: $w$ is the coarse bottom $\ell_m$ of the puncture, $e$ the fine bottom $\ell_n$, and $c=\gamma n$.'''
+lean = "CftAnyons.one_add_le_of_refinement_eigenvector"
+
+[[output]]
+name = "projection_numbers"
+type = '''{E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D' : E →L[ℂ] E) (hD' : 0 ≤ D') (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 2 ≤ c) (S' : Submodule ℂ E) (w : ℝ) (hw : ∀ x ∈ S', w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (D : K →L[ℂ] K) (U : K →L[ℂ] E ⊗[ℂ] F) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + (D'.rTensor F + c • N.lTensor E)) ∘L U ≤ (1 + ε) • (1 + D)) (S : Submodule ℂ K) (hUS : ∀ ξ ∈ S, ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, U ξ⟫_ℂ = 0) (hw45 : w ≤ 4 / 5) (e : ℝ) (ξ : K) (hξS : ξ ∈ S) (hξ0 : ξ ≠ 0) (hξ : D ξ = (e : ℂ) • ξ) (he : e ≤ 4 / 5) : w - e ≤ 9 / 5 * ε'''
+statement = '''Let $E$, $F$, $K$ be finite-dimensional complex inner product spaces. Let $D'\in\BH{E}$ with $0\le D'$ (\dref{loewner-order}), $N\in\BH{F}$ self-adjoint (\dref{self-adjoint}) and $\omega\in F$ with $\norm{\omega}=1$, $N\omega=0$ and $\norm{y}^2\le\RePart\ip{y}{Ny}$ for every $y\in F$ with $\ip{\omega}{y}=0$. Let $c\in\RR$ and $B=D'\otimes\one+c\,\one\otimes N$ on $E\otimes F$ (\dref{tensor-product-space}). Let $D\in\BH{K}$, $U\colon K\to E\otimes F$ linear with $\adj{U}U=\one$, and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Let $S'\subseteq E$ and $S\subseteq K$ be linear subspaces with $\ip{\eta\otimes\omega}{U\xi}=0$ for all $\xi\in S$ and $\eta\in\orth{S'}$, and $w\in\RR$ with $w\norm{x}^2\le\RePart\ip{x}{D'x}$ for every $x\in S'$. Assume $c\ge2$ and $w\le4/5$. Let $e\le4/5$ and $\xi\in S$, $\xi\ne0$, with $D\xi=e\xi$. Then $w-e\le\tfrac95\varepsilon$. This is step $\langle1\rangle1$ of PR108.4, $\ell_m-\ell_n\le1.8\,\epsilon$, with the detail cost $\gamma n\ge2$ and the bounds $\ell_m,\ell_n\le0.8$ of PR108.1 as hypotheses.'''
+lean = "CftAnyons.sub_le_of_refinement_eigenvector"
+
+[[output]]
+name = "slope"
+type = '''(w e a ς R μ m n : ℝ) (hς : 0 < ς) (hmn : 2 * m ≤ n) (hproj : w - e ≤ a) (hslope : ς * (n * |μ| - m * |μ|) - R ≤ w - e) : n * |μ| ≤ 2 / ς * (a + R)'''
+statement = '''Let $w,e,a,\varsigma,R,\mu,m,n\in\RR$ with $\varsigma>0$, $2m\le n$, $w-e\le a$ and $\varsigma(n\abs{\mu}-m\abs{\mu})-R\le w-e$. Then $n\abs{\mu}\le\frac{2}{\varsigma}(a+R)$. This is the last step of PR108.4: $\abs{x_n}\le2(\abs{x_n}-\abs{x_m})$ for $x_n=n\mu$, $x_m=m\mu$.'''
+lean = "CftAnyons.mul_abs_le_of_slope"
+
+[[output]]
+name = "comparison"
+type = '''{E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D' : E →L[ℂ] E) (hD' : 0 ≤ D') (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 2 ≤ c) (S' : Submodule ℂ E) (w : ℝ) (hw : ∀ x ∈ S', w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (D : K →L[ℂ] K) (U : K →L[ℂ] E ⊗[ℂ] F) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + (D'.rTensor F + c • N.lTensor E)) ∘L U ≤ (1 + ε) • (1 + D)) (S : Submodule ℂ K) (hUS : ∀ ξ ∈ S, ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, U ξ⟫_ℂ = 0) (hw45 : w ≤ 4 / 5) (e : ℝ) (ξ : K) (hξS : ξ ∈ S) (hξ0 : ξ ≠ 0) (hξ : D ξ = (e : ℂ) • ξ) (he : e ≤ 4 / 5) (ς R μ m n : ℝ) (hς : 0 < ς) (hmn : 2 * m ≤ n) (hslope : ς * (n * |μ| - m * |μ|) - R ≤ w - e) : n * |μ| ≤ 2 / ς * (9 / 5 * ε + R)'''
+statement = '''Let $E$, $F$, $K$ be finite-dimensional complex inner product spaces. Let $D'\in\BH{E}$ with $0\le D'$ (\dref{loewner-order}), $N\in\BH{F}$ self-adjoint (\dref{self-adjoint}) and $\omega\in F$ with $\norm{\omega}=1$, $N\omega=0$ and $\norm{y}^2\le\RePart\ip{y}{Ny}$ for every $y\in F$ with $\ip{\omega}{y}=0$. Let $c\in\RR$ and $B=D'\otimes\one+c\,\one\otimes N$ on $E\otimes F$ (\dref{tensor-product-space}). Let $D\in\BH{K}$, $U\colon K\to E\otimes F$ linear with $\adj{U}U=\one$, and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Let $S'\subseteq E$ and $S\subseteq K$ be linear subspaces with $\ip{\eta\otimes\omega}{U\xi}=0$ for all $\xi\in S$ and $\eta\in\orth{S'}$, and $w\in\RR$ with $w\norm{x}^2\le\RePart\ip{x}{D'x}$ for every $x\in S'$. Assume $c\ge2$ and $w\le4/5$. Let $e\le4/5$ and $\xi\in S$, $\xi\ne0$, with $D\xi=e\xi$. Let $\varsigma>0$ and $R,\mu,m,n\in\RR$ with $2m\le n$ and $\varsigma(n\abs{\mu}-m\abs{\mu})-R\le w-e$. Then $n\abs{\mu}\le\frac2\varsigma\big(\tfrac95\varepsilon+R\big)$. This is PR108.4, $\abs{\mu}n\le C_g(\epsilon+n^{-2})$, with step $\langle1\rangle2$ (the slope of the dispersion, with its finite-size remainder $R=C_kn^{-2}$) as a hypothesis.'''
+lean = "CftAnyons.mul_abs_mass_le_of_refinement"
