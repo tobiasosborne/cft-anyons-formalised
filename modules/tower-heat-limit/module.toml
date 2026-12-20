@@ -1,0 +1,50 @@
+id = "tower-heat-limit"
+title = "A stage tower with heats that follow its comparison maps gives a heat limit"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "d5f7a65"
+lean_module = "CftAnyons.Results.Limits.TowerHeatLimit"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §1–§2: hypothesis (1) gives formula (3). This module only joins vector-limit.tower and vector-heat-limit.heat_limit, so that the hypothesis of the L60 modules (a heat limit) is one
+statement away from the hypothesis of L42 (a stage tower, compatible isometries into G, and heats with ‖X_k − Λ_k X Λ_k*‖_tr → 0).
+The limit isometry is not named: the heat limit has an isometry `limitEmb` that is the strong limit of j_k Λ_k, which determines it. The rate of vector-limit.tower is not repeated.
+The stages are finite-dimensional, as a heat limit requires. The heats are positive injective contractions; see the notes of vector-heat-limit for the common shift that brings the source's e^{-tH_k} to this form.
+‖Λ_k‖ ≤ 1 is the field `norm_le_one` of the tower.'''
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "vector-limit.tower"
+type = "for a stage tower with compatible isometries j_k, j_k Λ_k → J strongly for an isometry J"
+
+[[input]]
+kind = "module"
+name = "heat_limit"
+ref = "vector-heat-limit.heat_limit"
+type = "contractions Λ_i with j_i Λ_i → J strongly and ‖X_i − Λ_i X Λ_i*‖_tr → 0 give a heat limit with the given data"
+
+[[output]]
+name = "tower"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (T : StageTower K 𝓗) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (X : ∀ k, K k →L[ℂ] K k) (hX0 : ∀ k, 0 ≤ X k) (hX1 : ∀ k, X k ≤ 1) (hXinj : ∀ k, Function.Injective (X k)) (X₀ : 𝓗 →L[ℂ] 𝓗) (h0 : 0 ≤ X₀) (h1 : X₀ ≤ 1) (hinj : Function.Injective X₀) (hT : extendedTraceNorm X₀ ≠ ⊤) (hX : Tendsto (fun k ↦ extendedTraceNorm (X k - T.Λ k ∘L X₀ ∘L (T.Λ k)†)) atTop (𝓝 0)) : ∃ P : HeatLimit atTop K G 𝓗, P.heat = X ∧ P.limitHeat = X₀ ∧ P.emb = j ∧ ∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (P.limitEmb ξ))'''
+statement = '''Let $\Hst{k}$, $\Cmp{k}$ and $\Step{k}$ for $k\in\NN$ form a \dref{stage-tower} with limit space $\Hlim$ and finite-dimensional stages, let $G$ be a complex Hilbert space and $j_k\colon\Hst{k}\to G$ isometries with $j_{k+1}\Step{k}=j_k$ for all $k$. Let $X_k\in\BH{\Hst{k}}$ and $X\in\BH{\Hlim}$ be injective with $0\le X_k\le\one$ and $0\le X\le\one$, with $\xtnorm{X}<\infty$ and $\xtnorm{X_k-\Cmp{k}X\adj{\Cmp{k}}}\to0$. Then there is an isometry $J\colon\Hlim\to G$ with $j_k\Cmp{k}\xi\to J\xi$ for every $\xi\in\Hlim$ such that $X_k$, $X$, $j_k$ and $J$ form a \dref{heat-limit} along $k\to\infty$.'''
+lean = "CftAnyons.StageTower.exists_heatLimit"
