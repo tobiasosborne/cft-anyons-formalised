@@ -1,0 +1,90 @@
+All spaces are finite-dimensional complex inner product spaces, possibly $0$. Let $H$
+be one of them and $n=\dimn{H}$. Throughout, \emph{order} is the criterion
+\mref{bottom-energies.order}: for a self-adjoint $T$ on $H$ and $j<n$,
+$\lowe{T}{j}\le c$ if and only if $j<\dimn{\specle{T}{c}}$. Taking
+$c=\lowe{T}{j}$ shows $i<\dimn{\specle{T}{c}}$ for every $i\le j$, so order also
+gives $\lowe{T}{i}\le\lowe{T}{j}$ whenever $i\le j<n$.
+
+\paragraph{Diagonal operators.} Let $(w_i)_{i\in I}$ be an orthonormal basis of a
+space $K$ and $S$ an operator with $Sw_i=d_iw_i$, $d_i\in\RR$. Expanding
+$y=\sum_i\ip{w_i}{y}w_i$ gives
+$\ip{x}{Sy}=\sum_id_i\conj{\ip{w_i}{x}}\ip{w_i}{y}$. As the $d_i$ are real this is
+$\ip{Sx}{y}$, so $S$ is self-adjoint, and
+$\RePart\ip{x}{Sx}=\sum_id_i\abs{\ip{w_i}{x}}^2$. If all $d_i\ge0$, then $0\le S$
+in the sense of \dref{loewner-order}.
+
+If $Sx=\mu x$ with $\mu$ real, then
+$\mu\ip{w_i}{x}=\ip{w_i}{Sx}=\ip{Sw_i}{x}=d_i\ip{w_i}{x}$, so $\ip{w_i}{x}=0$
+unless $d_i=\mu$, and $x$ lies in the span of the $w_i$ with $d_i=\mu$. Hence,
+for every real $c$, each eigenspace $\ker(S-\mu\one)$ with $\mu\le c$ lies in the
+span $V_c$ of the $w_i$ with $d_i\le c$, and so does their sum $\specle{S}{c}$
+(\dref{spectral-subspace-le}). Conversely each such $w_i$ is an eigenvector with
+eigenvalue $d_i\le c$. So $\specle{S}{c}=V_c$, and since orthonormal vectors are
+linearly independent, $\dimn{\specle{S}{c}}=\card\{i:d_i\le c\}$.
+
+\paragraph{Uniqueness.} Let $T$ be self-adjoint, $(u_j)_{j\in\upto{n}}$ an
+orthonormal basis and $e_0\le\dots\le e_{n-1}$ real with $Tu_j=e_ju_j$. For real
+$c$ the set $A_c=\{i:e_i\le c\}$ is an initial segment of $\upto{n}$, because $e$
+is nondecreasing. If $e_j\le c$ then $\{0,\dots,j\}\subseteq A_c$; if $e_j>c$ then
+$A_c\subseteq\{0,\dots,j-1\}$. So $j<\card A_c$ if and only if $e_j\le c$. With
+order and the counting above,
+\[
+ \lowe{T}{j}\le c\iff j<\dimn{\specle{T}{c}}=\card A_c\iff e_j\le c
+\]
+for every $c$. Taking $c=e_j$ and $c=\lowe{T}{j}$ gives $\lowe{T}{j}=e_j$. The
+self-adjointness of $T$ is needed only for order, and it follows from the other
+hypotheses by the paragraph on diagonal operators.
+
+\paragraph{The ordered eigenbasis.} By \tref{mathlib-selfadjoint-eigenbasis} there
+are an orthonormal basis $(v_i)_{i\in\upto{n}}$ and real
+$\mu_0\ge\dots\ge\mu_{n-1}$ with $Tv_i=\mu_iv_i$. Put $u_j=v_{n-1-j}$. This is an
+orthonormal basis, $Tu_j=\mu_{n-1-j}u_j$, and $j\mapsto\mu_{n-1-j}$ is
+nondecreasing. By uniqueness $\mu_{n-1-j}=\lowe{T}{j}$, which is also the second
+clause of order. So $Tu_j=\lowe{T}{j}u_j$.
+
+\paragraph{The spectrum and the functional calculus.} Let $(u_j)$ be the ordered
+eigenbasis and $\Lambda=\{\lowe{T}{j}\}$. If $\mu\in\RR\setminus\Lambda$, the
+operator $R$ with $Ru_j=(\mu-\lowe{T}{j})^{-1}u_j$ is a two-sided inverse of
+$\mu\one-T$, as both products fix every $u_j$. So the real spectrum $\sigma(T)$
+lies in the finite set $\Lambda$. Let $f\colon\RR\to\RR$ be any function. On the
+finite set $\sigma(T)$ every point is isolated, so $f$ is continuous there, and
+$f(T)$ is defined by \tref{mathlib-cfc-calculus}. Let $q$ be the real Lagrange
+polynomial with $q=f$ on $\Lambda$. The calculus depends only on the values on
+$\sigma(T)\subseteq\Lambda$, so $f(T)=q(T)$, a real polynomial in $T$. As
+$T^ku_j=\lowe{T}{j}^ku_j$, we get $f(T)u_j=q(\lowe{T}{j})u_j=f(\lowe{T}{j})u_j$.
+
+\paragraph{Nondecreasing functions.} Let $f$ be nondecreasing. Then
+$f(T)u_j=f(\lowe{T}{j})u_j$, so $f(T)$ is self-adjoint as a diagonal operator, and
+$j\mapsto f(\lowe{T}{j})$ is nondecreasing because $j\mapsto\lowe{T}{j}$ is (by
+order) and $f$ is. Uniqueness for $f(T)$ gives $\lowe{f(T)}{j}=f(\lowe{T}{j})$.
+Neither continuity nor strict monotonicity of $f$ is used; a constant $f$ is
+allowed.
+
+\paragraph{Odd powers.} Let $p$ be odd. Then $x\le y$ implies $x^p\le y^p$ for
+all real $x,y$: for $0\le x$ multiply, for $y\le0$ apply this to $-y\le-x$ and use
+$(-t)^p=-t^p$, and for $x<0<y$ the signs decide. By induction on $k$,
+$(\one+T)^ku_j=(1+\lowe{T}{j})^ku_j$, without any functional calculus. So
+$(\one+T)^p$ is a diagonal operator, hence self-adjoint, with nondecreasing
+diagonal $(1+\lowe{T}{j})^p$, and uniqueness gives
+$\lowe{(\one+T)^p}{j}=(1+\lowe{T}{j})^p$. For even $p$ this fails: if $T$ has
+eigenvalues $-3$ and $0$, then $(\one+T)^2$ has eigenvalues $1\le4$, but
+$(1+\lowe{T}{0})^2=4$.
+
+\paragraph{Realignment.} Let $D$ on $K$ and $B$ on $H$ be self-adjoint,
+$m=\dimn{K}\le n$, and $1+\lowe{B}{j}\le c(1+\lowe{D}{j})$ for $j<m$, with $c$ any
+real number. Let $(u_j)_{j<m}$ and $(u'_i)_{i<n}$ be the ordered eigenbases of $D$
+and $B$, and $Wx=\sum_{j<m}\ip{u_j}{x}u'_j$. Then $Wu_j=u'_j$, and since the
+$u'_j$ with $j<m$ are orthonormal,
+$\ip{Wx}{Wy}=\sum_{j<m}\conj{\ip{u_j}{x}}\ip{u_j}{y}=\ip{x}{y}$, so $\adj{W}W=\one$.
+Next $(\one+B)Wu_j=(1+\lowe{B}{j})Wu_j$, hence
+$\adj{W}(\one+B)Wu_j=(1+\lowe{B}{j})u_j$, while
+$c(\one+D)u_j=c(1+\lowe{D}{j})u_j$. Their difference
+$S=c(\one+D)-\adj{W}(\one+B)W$ is diagonal in $(u_j)$ with the entries
+$c(1+\lowe{D}{j})-(1+\lowe{B}{j})\ge0$, so $0\le S$, which is
+$\adj{W}(\one+B)W\le c(\one+D)$. The sign of $c$ plays no role, and $W$ need not
+be surjective. If $m=0$, then $K=0$ and $W=0$ satisfies both claims.
+
+\paragraph{Degenerate cases.} For $n=0$ the basis is empty and the other
+statements about $H$ have no index $j$. Repeated eigenvalues are allowed
+everywhere; the eigenbasis is then not unique, which is why uniqueness is stated
+for every orthonormal eigenbasis with nondecreasing eigenvalues.

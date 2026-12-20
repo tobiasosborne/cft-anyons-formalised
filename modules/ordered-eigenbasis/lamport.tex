@@ -1,0 +1,241 @@
+\modulehead{ordered-eigenbasis}{The ordered eigenvalues have an orthonormal eigenbasis, are determined by one, and commute with nondecreasing functions}
+\begin{statement}
+All spaces are finite-dimensional complex inner product spaces and may be $0$.
+Let $H$ be one of them and $n=\dimn{H}$.
+
+\textbf{basis.} Let $T$ be a self-adjoint operator (\dref{self-adjoint}) on $H$.
+Then there is an orthonormal basis $(u_j)_{j\in\upto{n}}$ of $H$ with
+$Tu_j=\lowe{T}{j}u_j$ for every $j$ (\dref{bottom-energy}).
+
+\textbf{unique.} Let $T$ be self-adjoint on $H$, $(u_j)_{j\in\upto{n}}$ an
+orthonormal basis of $H$ and $e_0\le e_1\le\dots\le e_{n-1}$ real numbers with
+$Tu_j=e_ju_j$ for every $j$. Then $\lowe{T}{j}=e_j$ for every $j\in\upto{n}$.
+
+\textbf{function.} Let $T$ be self-adjoint on $H$, $f\colon\RR\to\RR$
+nondecreasing and $f(T)$ its value at $T$ in the real functional calculus. Then
+$\lowe{f(T)}{j}=f(\lowe{T}{j})$ for every $j<n$.
+
+\textbf{power.} Let $T$ be self-adjoint on $H$ and $p$ an odd natural number.
+Then $\lowe{(\one+T)^p}{j}=(1+\lowe{T}{j})^p$ for every $j<n$.
+
+\textbf{realign.} Let $K$, $H$ be such spaces with $\dimn{K}\le\dimn{H}$,
+$D\in\BH{K}$ and $B\in\BH{H}$ self-adjoint, and $c\in\RR$ with
+$1+\lowe{B}{j}\le c\,(1+\lowe{D}{j})$ for every $j<\dimn{K}$. Then there is a
+linear map $W\colon K\to H$ with $\adj{W}W=\one$ and
+$\adj{W}(\one+B)W\le c\,(\one+D)$ (\dref{loewner-order}).
+\end{statement}
+
+\begin{proof}
+In $\langle1\rangle1$--$\langle1\rangle3$ let $K$ be a space as above, $I$ a
+finite set, $(w_i)_{i\in I}$ an orthonormal basis of $K$, $S$ an operator on $K$
+and $d\colon I\to\RR$ with $Sw_i=d_iw_i$ for every $i$. We use the expansion
+$x=\sum_i\ip{w_i}{x}w_i$ (\tref{mathlib-parseval}). The inner product of $x$ with
+the expansion of $y$ gives the mixed identity
+$\ip{x}{y}=\sum_i\conj{\ip{w_i}{x}}\ip{w_i}{y}$, as
+$\ip{x}{w_i}=\conj{\ip{w_i}{x}}$.
+
+\step{1}{1} (Diagonal operators.) For all $x,y\in K$,
+$\ip{x}{Sy}=\sum_id_i\conj{\ip{w_i}{x}}\ip{w_i}{y}$. Hence $S$ is self-adjoint,
+$\RePart\ip{x}{Sx}=\sum_id_i\abs{\ip{w_i}{x}}^2$, and if $d_i\ge0$ for every $i$
+then $0\le S$.
+\pf Apply $S$ to the expansion of $y$: $Sy=\sum_id_i\ip{w_i}{y}w_i$; take the
+inner product with $x$ and use $\ip{x}{w_i}=\conj{\ip{w_i}{x}}$. As the $d_i$ are
+real, the formula gives $\conj{\ip{y}{Sx}}=\ip{x}{Sy}$, i.e.
+$\ip{Sx}{y}=\ip{x}{Sy}$ for all $x,y$, so $\adj{S}=S$ (\dref{self-adjoint}). Put
+$y=x$ for the form. If all $d_i\ge0$, then $S-0=S$ is self-adjoint with
+nonnegative form, which is $0\le S$ by \dref{loewner-order}. If $I$ is empty,
+$K=0$ and all claims hold trivially.
+
+\step{1}{2} (Eigenvectors of a diagonal operator.) Let $\mu\in\RR$ and $x\in K$
+with $Sx=\mu x$. Then $x\in\Span\{w_i:d_i=\mu\}$.
+\pf For each $i$, $\mu\ip{w_i}{x}=\ip{w_i}{Sx}=\ip{Sw_i}{x}=d_i\ip{w_i}{x}$ by
+$\langle1\rangle1$ and $d_i\in\RR$. So $\ip{w_i}{x}=0$ whenever $d_i\ne\mu$, and
+the expansion of $x$ has only terms with $d_i=\mu$.
+
+\step{1}{3} (Counting.) For every $c\in\RR$,
+$\specle{S}{c}=\Span\{w_i:d_i\le c\}$ and
+$\dimn{\specle{S}{c}}=\card\{i\in I:d_i\le c\}$.
+\pf $S$ is self-adjoint by $\langle1\rangle1$. Let $V=\Span\{w_i:d_i\le c\}$.
+
+\step{2}{1} $V\subseteq\specle{S}{c}$.
+\pf If $d_i\le c$ then $w_i\in\ker(S-d_i\one)\subseteq\specle{S}{c}$ by
+\dref{spectral-subspace-le}, and $\specle{S}{c}$ is a subspace.
+
+\step{2}{2} $\specle{S}{c}\subseteq V$.
+\pf By \dref{spectral-subspace-le} it suffices that $\ker(S-\mu\one)\subseteq V$
+for every real $\mu\le c$. By $\langle1\rangle2$ such a kernel lies in
+$\Span\{w_i:d_i=\mu\}\subseteq V$.
+
+\step{2}{3} $\dimn{V}=\card\{i:d_i\le c\}$.
+\pf The family $(w_i)_{d_i\le c}$ is orthonormal, hence linearly independent:
+the inner product of $w_k$ with a vanishing linear combination is its coefficient
+at $k$. It spans $V$ by the definition of $V$. So it is a basis of $V$, and
+$\dimn{V}$ is the number of its indices. (In Mathlib these are
+\texttt{Orthonormal.linearIndependent} and \texttt{finrank\_span\_eq\_card}.)
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{4} (Initial segments.) Let $N\in\NN$, $e\colon\upto{N}\to\RR$
+nondecreasing, $c\in\RR$ and $j\in\upto{N}$. Then
+$j<\card\{i\in\upto{N}:e_i\le c\}$ if and only if $e_j\le c$.
+\pf Let $A=\{i:e_i\le c\}$. If $e_j\le c$, then $e_i\le e_j\le c$ for every
+$i\le j$, so $\{0,\dots,j\}\subseteq A$ and $\card A\ge j+1$. If $e_j>c$, then
+$e_k\ge e_j>c$ for every $k\ge j$, so $A\subseteq\{0,\dots,j-1\}$ and
+$\card A\le j$.
+
+\step{1}{5} (unique.) Let $T$, $(u_j)$ and $e$ be as in \textbf{unique}. Then
+$\lowe{T}{j}=e_j$ for every $j\in\upto{n}$.
+\pf Fix $j$.
+
+\step{2}{1} For every $c\in\RR$, $\lowe{T}{j}\le c$ if and only if $e_j\le c$.
+\pf By \mref{bottom-energies.order} for the self-adjoint $T$,
+$\lowe{T}{j}\le c$ if and only if $j<\dimn{\specle{T}{c}}$. By $\langle1\rangle3$
+with $K=H$, $w=u$, $S=T$, $d=e$, this dimension is $\card\{i:e_i\le c\}$, and
+$\langle1\rangle4$ with $N=n$ finishes.
+
+\qedstep{2}
+\pf Take $c=e_j$ in $\langle2\rangle1$ for $\lowe{T}{j}\le e_j$, and
+$c=\lowe{T}{j}$ for $e_j\le\lowe{T}{j}$.
+
+\step{1}{6} (basis.) Let $T$ be self-adjoint on $H$. There is an orthonormal basis
+$(u_j)_{j\in\upto{n}}$ of $H$ with $Tu_j=\lowe{T}{j}u_j$ for every $j$.
+\pf By \tref{mathlib-selfadjoint-eigenbasis} there are an orthonormal basis
+$(v_i)_{i\in\upto{n}}$ and real $\mu_0\ge\mu_1\ge\dots\ge\mu_{n-1}$ with
+$Tv_i=\mu_iv_i$. Let $r(j)=n-1-j$, an order-reversing bijection of $\upto{n}$,
+and put $u_j=v_{r(j)}$, $e_j=\mu_{r(j)}$. Then $(u_j)$ is an orthonormal basis
+(a reindexing by a bijection), $Tu_j=e_ju_j$, and $e$ is nondecreasing: $i\le j$
+gives $r(j)\le r(i)$ and $\mu_{r(i)}\le\mu_{r(j)}$. By $\langle1\rangle5$,
+$e_j=\lowe{T}{j}$. (The second clause of \mref{bottom-energies.order} gives
+$\lowe{T}{j}=\mu_{r(j)}$ directly.) For $n=0$ the basis is empty.
+
+\step{1}{7} (Monotone in the index.) Let $T$ be self-adjoint on $H$ and
+$i\le j<n$. Then $\lowe{T}{i}\le\lowe{T}{j}$.
+\pf Let $c=\lowe{T}{j}$. By \mref{bottom-energies.order},
+$i\le j<\dimn{\specle{T}{c}}$, and again by \mref{bottom-energies.order},
+$\lowe{T}{i}\le c$.
+
+\step{1}{8} (Spectrum.) Let $T$ be self-adjoint on $H$ and $(u_j)$ as in
+$\langle1\rangle6$. Every $\mu$ in the real spectrum $\sigma(T)$, the set of
+$\mu\in\RR$ for which $\mu\one-T$ has no inverse in $\BH{H}$, equals
+$\lowe{T}{j}$ for some $j\in\upto{n}$. In particular $\sigma(T)$ is finite.
+\pf Let $\mu\in\RR$ with $\mu\ne\lowe{T}{j}$ for every $j$. Let $R$ be the linear
+map with $Ru_j=(\mu-\lowe{T}{j})^{-1}u_j$; it is bounded since $H$ is
+finite-dimensional. Then $(\mu\one-T)Ru_j=u_j=R(\mu\one-T)u_j$ for every $j$, by
+$\langle1\rangle6$. Linear maps that agree on a basis are equal, so $R$ is an
+inverse of $\mu\one-T$, and $\mu\notin\sigma(T)$.
+
+\step{1}{9} (Calculus on the eigenbasis.) Let $T$ be self-adjoint on $H$,
+$(u_j)$ as in $\langle1\rangle6$ and $f\colon\RR\to\RR$ any function. Then $f$
+is continuous on $\sigma(T)$, and $f(T)u_j=f(\lowe{T}{j})u_j$ for every $j$.
+\pf Let $\Lambda=\{\lowe{T}{j}:j\in\upto{n}\}$, a finite set, so
+$\sigma(T)\subseteq\Lambda$ by $\langle1\rangle8$.
+
+\step{2}{1} $f$ is continuous on $\sigma(T)$.
+\pf $\sigma(T)$ is a finite subset of $\RR$, so each of its points is isolated in
+it, and every function is continuous at an isolated point of its domain. (In
+Mathlib this is \texttt{Set.Finite.continuousOn}.)
+
+\step{2}{2} There is a real polynomial $q=\sum_kc_kx^k$ with $q(\nu)=f(\nu)$ for
+every $\nu\in\Lambda$.
+\pf Put
+$q(x)=\sum_{\nu\in\Lambda}f(\nu)\prod_{\eta\in\Lambda\setminus\{\nu\}}\frac{x-\eta}{\nu-\eta}$.
+At a point $\nu$ of $\Lambda$ every other summand has a factor $0$, and the
+summand of $\nu$ is $f(\nu)$. The sum is $0$ if $\Lambda$ is empty. (In Mathlib
+this is \texttt{Lagrange.eval\_interpolate\_at\_node}.)
+
+\step{2}{3} $f(T)=\sum_kc_kT^k$.
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ and $\sigma(T)\subseteq\Lambda$,
+$f$ and $q$ are continuous on $\sigma(T)$ and agree there. By
+\tref{mathlib-cfc-calculus} the value depends only on the function on $\sigma(T)$,
+so $f(T)=q(T)$, and $q(T)=\sum_kc_kT^k$.
+
+\step{2}{4} $T^ku_j=\lowe{T}{j}^ku_j$ for all $k\in\NN$ and $j$.
+\pf Induction on $k$ with $\langle1\rangle6$.
+
+\qedstep{2}
+\pf By $\langle2\rangle3$ and $\langle2\rangle4$,
+$f(T)u_j=q(\lowe{T}{j})u_j$, and $q(\lowe{T}{j})=f(\lowe{T}{j})$ by
+$\langle2\rangle2$. (In Lean this step is
+\texttt{ContinuousLinearMap.cfc\_real\_apply\_of\_apply\_eq\_smul}.)
+
+\step{1}{10} (function.) Let $T$ be self-adjoint on $H$, $f$ nondecreasing and
+$j<n$. Then $\lowe{f(T)}{j}=f(\lowe{T}{j})$.
+\pf Let $(u_j)$ be as in $\langle1\rangle6$ and $d_j=f(\lowe{T}{j})\in\RR$. By
+$\langle1\rangle9$, $f(T)u_j=d_ju_j$, so $f(T)$ is self-adjoint by
+$\langle1\rangle1$. If $i\le j$ then $\lowe{T}{i}\le\lowe{T}{j}$ by
+$\langle1\rangle7$, and $d_i\le d_j$ as $f$ is nondecreasing. So
+$\langle1\rangle5$ applies to $f(T)$, $(u_j)$ and $d$ on the same space $H$.
+
+\step{1}{11} (Odd powers.) Let $p$ be odd and $x\le y$ real. Then $x^p\le y^p$.
+\pf If $0\le x$, multiply the inequalities. If $y\le0$, then $0\le-y\le-x$, so
+$(-y)^p\le(-x)^p$, i.e.\ $-y^p\le-x^p$ as $p$ is odd. If $x<0<y$, then
+$x^p<0<y^p$ as $p$ is odd. (In Mathlib this is \texttt{Odd.pow\_le\_pow}.)
+
+\step{1}{12} (power.) Let $T$ be self-adjoint on $H$, $p$ odd and $j<n$. Then
+$\lowe{(\one+T)^p}{j}=(1+\lowe{T}{j})^p$.
+\pf Let $(u_j)$ be as in $\langle1\rangle6$.
+
+\step{2}{1} $(\one+T)^ku_j=(1+\lowe{T}{j})^ku_j$ for every $k\in\NN$ and $j$.
+\pf Induction on $k$: $(\one+T)u_j=(1+\lowe{T}{j})u_j$ by $\langle1\rangle6$.
+
+\step{2}{2} $(\one+T)^p$ is self-adjoint, and $j\mapsto(1+\lowe{T}{j})^p$ is
+nondecreasing on $\upto{n}$.
+\pf The first by $\langle2\rangle1$ and $\langle1\rangle1$. The second by
+$\langle1\rangle7$ and $\langle1\rangle11$.
+
+\qedstep{2}
+\pf $\langle1\rangle5$ for $(\one+T)^p$, $(u_j)$ and $e_j=(1+\lowe{T}{j})^p$, by
+$\langle2\rangle1$ with $k=p$ and $\langle2\rangle2$.
+
+\step{1}{13} (realign.) Let $K$, $H$, $D$, $B$ and $c$ be as in
+\textbf{realign}, $m=\dimn{K}\le n=\dimn{H}$. Then there is a linear map
+$W\colon K\to H$ with $\adj{W}W=\one$ and $\adj{W}(\one+B)W\le c\,(\one+D)$.
+\pf Let $(u_j)_{j\in\upto{m}}$ and $(u'_i)_{i\in\upto{n}}$ be orthonormal bases of
+$K$ and $H$ from $\langle1\rangle6$ for $D$ and for $B$. For $j\in\upto{m}$ the
+index $j$ also lies in $\upto{n}$, as $m\le n$.
+
+\step{2}{1} Let $Wx=\sum_{j\in\upto{m}}\ip{u_j}{x}u'_j$ for $x\in K$. Then
+$W\colon K\to H$ is linear and $Wu_j=u'_j$ for every $j\in\upto{m}$.
+\pf Linear as the inner product is linear in the second slot; bounded as $K$ is
+finite-dimensional. $\ip{u_k}{u_j}$ is $1$ for $k=j$ and $0$ otherwise.
+
+\step{2}{2} $\adj{W}W=\one$.
+\pf For $x,y\in K$, as $(u'_j)_{j\in\upto{m}}$ is orthonormal,
+$\ip{x}{\adj{W}Wy}=\ip{Wx}{Wy}=\sum_{j\in\upto{m}}\conj{\ip{u_j}{x}}\ip{u_j}{y}$,
+which is $\ip{x}{y}$ by the mixed identity of the preamble for the basis $(u_j)$
+of $K$. So $\adj{W}Wy-y$ is orthogonal to every $x$,
+hence $0$.
+
+\step{2}{3} For every $j\in\upto{m}$, $\adj{W}(\one+B)Wu_j=(1+\lowe{B}{j})u_j$
+and $c(\one+D)u_j=c(1+\lowe{D}{j})u_j$.
+\pf By $\langle2\rangle1$ and $\langle1\rangle6$ for $B$,
+$(\one+B)Wu_j=(1+\lowe{B}{j})u'_j=(1+\lowe{B}{j})Wu_j$. Apply $\adj{W}$ and use
+$\langle2\rangle2$. The second is $\langle1\rangle6$ for $D$.
+
+\step{2}{4} Let $S=c(\one+D)-\adj{W}(\one+B)W$. Then $Su_j=d_ju_j$ with
+$d_j=c(1+\lowe{D}{j})-(1+\lowe{B}{j})\ge0$ for every $j\in\upto{m}$.
+\pf $\langle2\rangle3$, and the hypothesis of \textbf{realign} at $j<m$.
+
+\qedstep{2}
+\pf By $\langle1\rangle1$ with $w=u$, $S$ is self-adjoint and $0\le S$, which by
+\dref{loewner-order} is $\adj{W}(\one+B)W\le c(\one+D)$. With
+$\langle2\rangle1$ and $\langle2\rangle2$, $W$ is as claimed. No sign of $c$ was
+used, and $\adj{W}W=\one$ does not need $W$ surjective.
+
+\qedstep{1}
+\pf \textbf{basis}, \textbf{unique}, \textbf{function}, \textbf{power} and
+\textbf{realign} are $\langle1\rangle6$, $\langle1\rangle5$, $\langle1\rangle10$,
+$\langle1\rangle12$ and $\langle1\rangle13$. If $n=0$ there is no index $j$, the
+basis is empty, and \textbf{unique}, \textbf{function} and \textbf{power} are
+vacuous. If $m=0$ in \textbf{realign}, then $K=0$, $W=0$ and both claims hold on
+the zero space; the argument above covers it with empty sums. Repeated
+eigenvalues are allowed throughout: nothing assumes the $\lowe{T}{j}$ distinct.
+\end{proof}
+
+\begin{remark}
+In \textbf{unique} the hypothesis that $T$ is self-adjoint is used only to apply
+\mref{bottom-energies.order}; it follows from the others by $\langle1\rangle1$.
+\textbf{power} is false for even $p$: for $T$ with eigenvalues $-3$ and $0$,
+$\lowe{(\one+T)^2}{0}=1$ but $(1+\lowe{T}{0})^2=4$.
+\end{remark}
