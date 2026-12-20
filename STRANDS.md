@@ -36,9 +36,47 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 22:18 on 2026-12-20, work running: 151 verified, 1 draft (parity-sector-gap, proof by Opus, 51 steps, review
-by Sol running), 3 open (refinement-complex and refinement-cohomology, interfaces only, proofs next; smeared-products,
-deferred). The gate reports 492 outputs. Upstream main is at 4cba1e3: no covered row changed.
+State at 22:37 on 2026-12-20, when the work stopped for the day (Tobias): 152 verified, 2 accepted
+(refinement-complex and refinement-cohomology, Lean next), 1 prose (spectral-multiplier), 1 open (smeared-products,
+deferred). The gate reports 497 outputs. Upstream main is at 4cba1e3: no covered row changed. No worker is running.
+
+Late evening of 2026-12-20.
+- parity-sector-gap (PR111 §§1–2 and §4 in operator form) is verified: proof by Opus (51 steps), review by Sol
+  (ACCEPT, three minors, repaired), Lean by Sol (38b6f37, 461 lines, all five statements the binding ones).
+- refinement-complex and refinement-cohomology (PR108 §6 as a complex, PR108.6 (8) and PR108.7 (iii)) are accepted:
+  proofs by Opus (16 and 12 steps), one review of both by Opus with the weight on the eight new definitions against
+  the source (ACCEPT, one minor: the tower entry now says that the source is an instance only for even sizes
+  2k ≤ N₀ < ⋯ < N_L). The review has an explicit instance (L = 2, spaces ℂ², ℂ³, ℂ⁴, dim H² = 8) and the remark that
+  the hypotheses of `rank` with unequal N describe the massless exact tower. The unused input
+  defect-identities.diagonal was dropped before acceptance.
+- spectral-multiplier (PR114.1 §2, the finite spectral part of item 1 and the identity of item 4): notation,
+  definition and an interface with eleven outputs, all elaborated. The prose proof by Sol is complete. The prover
+  was stopped before the Lamport proof.
+- The Lean drafts of the new definitions are in `briefs/lean-drafts.md`.
+
+Next, in this order.
+1. Lean of refinement-complex: the prover writes the three definition files from `briefs/lean-drafts.md` and the
+   five outputs; at the merge the eight entries go to `project`. Then Lean of refinement-cohomology.
+2. spectral-multiplier: the Lamport proof along the prose, one review (new definition), Lean.
+3. Tell upstream: PR111 in operator form is verified; the PR108 §6 complex is accepted; strict isolation enters
+   only through the hypothesis `hd`; the tower takes Ḋ_k(h) = D_k and Ḋ_k(∂b) = 0 as axioms.
+4. PR114.1 items 2 and 4 on the complex (a module spectral-filter on top of spectral-multiplier and the tower),
+   item 3 later; the Fourier formula and the L¹ bounds as hypotheses or a later module.
+5. PR113.5 (4), the determinant estimate, as three modules. This is a plan of the advisor, read against §5 of
+   density-repair.md but not yet checked numerically and without interfaces.
+   - power-sum-coefficients, algebra. For a finite family a let c_n be the coefficient of Xⁿ in ∏(1 − a_i X) and
+     p_j = Σ a_i^j. Newton: n c_n = −Σ_{j=1}^n p_j c_{n−j}. For a ≥ 0: |c_n| ≤ (Σ a_i)ⁿ/n!. For two families there
+     is g with g_0 = 1, n g_n = −Σ_{j=1}^n (p_j − p⁰_j) g_{n−j} and c_n = Σ_k c⁰_{n−k} g_k.
+   - exponential-majorants, real inequalities. If γ_0 = 1 and k γ_k = δ Σ_{j=1}^{min(k,K)} γ_{k−j}, then
+     Σ_{k≤M} γ_k xᵏ ≤ exp(δ Σ_{j≤K} xʲ/j) for x ≥ 0 (compare derivatives). Σ_{j≤K} Rʲ/j ≤ 2 R^K log(K+1) for
+     R ≥ 1, K ≥ 1. Σ_{K<j≤M} xʲ/j! ≤ x^{K+1} eˣ/(K+1)!.
+   - power-sum-determinant: (4) for two families and for two positive operators (determinant and power traces in
+     an eigenbasis), with R ≥ 1 in place of R ≥ 2 and without P ≥ 1. This replaces the formal exponential of the
+     source by recursions, so the modules are reviewed as usual.
+   For (5) and the single roots, an idea that is not checked: both polynomials have only positive real zeros, so a
+   circle centred on the real axis around a whole cluster can replace the boundary of the σ-neighbourhood. Then
+   Cauchy's formula on circles, which Mathlib has, suffices and Rouché's theorem is not needed. Item 1 would then
+   carry the supremum of |φ′| over the closed disc, which is weaker than the source and needs upstream's consent.
 
 Evening of 2026-12-20. ground-correlations (0fb24be, proof by Opus, nine steps, review waived, Lean by Sol) and
 averaged-probes (cd90308, proof, review and Lean by Opus; the review was ACCEPT with one minor on the notes) are

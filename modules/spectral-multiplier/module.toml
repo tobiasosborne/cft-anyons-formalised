@@ -2,12 +2,12 @@ id = "spectral-multiplier"
 title = "Spectral multipliers of a pair of self-adjoint operators: action on levels, calculus, adjoint, and the homotopy identity ds = sd = 1 − R"
 kind = "proposition"
 strand = "reconstruction"
-status = "open"
+status = "prose"
 rows = ["PR114"]
 source_files = ["research/reconstruction/homotopy.md", "research/reviews/reconstruction/homotopy.md"]
 source_commit = "4cba1e3"
 lean_module = "CftAnyons.Results.Reconstruction.SpectralMultiplier"
-prover = ""
+prover = "GPT-6.2 Sol (high)"
 reviewer = ""
 notes = '''PR114.1 §2, the finite spectral part of item 1 and the identity of item 4. Upstream asked for it on 2026-12-20 (22:10): separate the finite spectral multiplier identities from the Fourier and L¹ estimates.
 The source defines s and R by the Fourier integrals (1). Here the spectral multiplier M_φ is defined by its action on levels (database entry spectral-multiplier), for an arbitrary function φ : ℝ → ℂ, and s = M_g, R = M_η for any pair with w g(w) = 1 − η(w). Roles as in PR114: D on the target space K, D′ on the source space K′, X : K′ → K.
@@ -70,13 +70,13 @@ lean = "CftAnyons.spectralMultiplier_spectralMultiplier"
 [[output]]
 name = "commutator"
 type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ : ℝ → ℂ) (X : K' →L[ℂ] K) : D ∘L spectralMultiplier D D' φ X - spectralMultiplier D D' φ X ∘L D' = spectralMultiplier D D' (fun w ↦ (w : ℂ) * φ w) X'''
-statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $D\,\specmult{\varphi}(X)-\specmult{\varphi}(X)\,D'=\specmult{\psi}(X)$ with $\psi(w)=w\varphi(w)$. In PR114, $\mathsf dX=DX-XD'$ multiplies by $\lambda-\lambda'$. No self-adjointness is assumed: both sides are $0$ unless $D$ and $D'$ are self-adjoint.'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $D\,\specmult{\varphi}(X)-\specmult{\varphi}(X)\,D'=\specmult{\psi}(X)$ with $\psi(w)=w\varphi(w)$. In PR114 the commutator map $X\mapsto DX-XD'$ multiplies by $\lambda-\lambda'$. No self-adjointness is assumed: both sides are $0$ unless $D$ and $D'$ are self-adjoint.'''
 lean = "CftAnyons.comp_spectralMultiplier_sub"
 
 [[output]]
 name = "intertwiner"
 type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ : ℝ → ℂ) (X : K' →L[ℂ] K) : spectralMultiplier D D' φ (D ∘L X - X ∘L D') = spectralMultiplier D D' (fun w ↦ (w : ℂ) * φ w) X'''
-statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $\specmult{\varphi}(DX-XD')=\specmult{\psi}(X)$ with $\psi(w)=w\varphi(w)$. With \textbf{commutator}: $\mathsf d$ commutes with every spectral multiplier. No self-adjointness is assumed: both sides are $0$ unless $D$ and $D'$ are self-adjoint.'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $\specmult{\varphi}(DX-XD')=\specmult{\psi}(X)$ with $\psi(w)=w\varphi(w)$. With \textbf{commutator}: the commutator map $X\mapsto DX-XD'$ commutes with every spectral multiplier. No self-adjointness is assumed: both sides are $0$ unless $D$ and $D'$ are self-adjoint.'''
 lean = "CftAnyons.spectralMultiplier_comp_sub"
 
 [[output]]
@@ -100,5 +100,5 @@ lean = "CftAnyons.spectralMultiplier_comp_comp_of_commute"
 [[output]]
 name = "homotopy"
 type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (η g : ℝ → ℂ) (hg : ∀ w : ℝ, (w : ℂ) * g w = 1 - η w) (X : K' →L[ℂ] K) : D ∘L spectralMultiplier D D' g X - spectralMultiplier D D' g X ∘L D' = X - spectralMultiplier D D' η X ∧ spectralMultiplier D D' g (D ∘L X - X ∘L D') = X - spectralMultiplier D D' η X'''
-statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Let $\eta,g\colon\RR\to\CC$ with $w\,g(w)=1-\eta(w)$ for all $w\in\RR$, and put $s=\specmult{g}$, $R=\specmult{\eta}$, $\mathsf dX=DX-XD'$. Then $\mathsf ds(X)=X-R(X)$ and $s(\mathsf dX)=X-R(X)$ for every linear $X\colon K'\to K$. This is $\mathsf ds=s\mathsf d=1-R$ of PR114.1 item 1. For $X=V$ and $E=\mathsf dV$ it is $V-s(E)=R(V)$ of item 4.'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Let $\eta,g\colon\RR\to\CC$ with $w\,g(w)=1-\eta(w)$ for all $w\in\RR$, and put $s=\specmult{g}$ and $R=\specmult{\eta}$. Then $D\,s(X)-s(X)\,D'=X-R(X)$ and $s(DX-XD')=X-R(X)$ for every linear $X\colon K'\to K$. This is the identity ``$ds=sd=1-R$'' of PR114.1 item 1. For $X=V$ and $E=DV-VD'$ it is $V-s(E)=R(V)$ of item 4.'''
 lean = "CftAnyons.spectralMultiplier_homotopy"

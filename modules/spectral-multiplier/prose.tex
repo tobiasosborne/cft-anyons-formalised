@@ -1,0 +1,104 @@
+Let $K,K'$ be finite-dimensional complex inner product spaces, and let
+$D\in\BH{K}$ and $D'\in\BH{K'}$. Let $P_a$ and $P'_b$, for $a,b\in\RR$,
+be the values of the singleton indicators at $D$ and $D'$, respectively,
+as in \dref{spectral-multiplier}. Write products of operators for composition,
+and let $X\colon K'\to K$ be linear. If either operator fails to be
+self-adjoint (\dref{self-adjoint}), the real functional calculus at that
+operator is zero. Every term in the defining sum of every multiplier is then
+zero, including for the pair $(D',D)$. This proves all eight identities that
+allow this case, using that composition with the zero map and adjunction of
+the zero map give zero. If either space is zero, every map between the spaces
+in either direction is zero, so the identities also hold in that case.
+
+Suppose both operators are self-adjoint. Let $A$ and $B$ be the real spectra
+of $D$ and $D'$. The finite-dimensional spectral theorem gives an orthonormal
+eigenbasis with real eigenvalues for each operator. In these bases the shifted
+operators are invertible exactly when all their diagonal entries are nonzero,
+so $A$ and $B$ consist of the distinct eigenvalues. In dimension one the
+spectrum consists of one level, and on the zero space it is empty. Finite
+subsets of $\RR$ are discrete, so every real function is continuous on each
+spectrum. Let $\chi_a$ be the indicator of $\{a\}$. If $a\notin A$, then
+$\chi_a$ agrees with zero on $A$, so $P_a=0$ by
+\tref{mathlib-cfc-calculus}. For $a,u\in\RR$, the product $\chi_a\chi_u$ is
+$\chi_a$ when $a=u$ and zero otherwise. The indicators sum to $1$ on $A$,
+so multiplication and addition in the calculus give $P_a^2=P_a$,
+$P_aP_u=0$ for $a\ne u$, and $\sum_{a\in A}P_a=\one_K$. Here the values
+of the constant functions $0$ and $1$ follow from the polynomial rule.
+Each $P_a$ is self-adjoint by \tref{mathlib-cfc-star-nonneg}. For every real
+function $f$, the pointwise identities $f\chi_a=\chi_a f=f(a)\chi_a$
+and the constant polynomial rule give
+$f(D)P_a=P_af(D)=f(a)P_a$. In particular $DP_a=P_aD=aP_a$. These arguments
+apply to the primed projections with $D'$ and $B$ in place of $D$ and $A$.
+
+For every $u\in\RR$, let $p$ be a real polynomial that agrees with $\chi_u$
+on $A$. Take $p=0$ if $u\notin A$, and otherwise take
+$p(x)=\prod_{v\in A\setminus\{u\}}(x-v)/(u-v)$, with the empty product
+$1$. The congruence and polynomial rules of \tref{mathlib-cfc-calculus}
+give $P_u=p(D)$. If $D\xi=a\xi$ for $a\in\RR$ and $\xi\in K$,
+then $P_u\xi=\chi_u(a)\xi$. Indeed, if $\xi\ne0$ then $a\in A$ and
+induction gives $D^j\xi=a^j\xi$ for each $j\in\NN$, so applying the
+polynomial gives $p(a)\xi$. For $\xi=0$ both sides vanish, and $a=0$ with
+$\xi\ne0$ is included by the same polynomial argument. Replacing
+$D,A,\xi,a$ with $D',B,\xi',b$ gives $P'_u\xi'=\chi_u(b)\xi'$ whenever
+$D'\xi'=b\xi'$.
+
+For every $\varphi\colon\RR\to\CC$, the defining sum of
+\dref{spectral-multiplier} has support contained in $A\times B$, since
+$P_a=0$ outside $A$ and $P'_b=0$ outside $B$. Thus the Lean finite-support
+sum is the finite sum
+\[
+ \specmult{\varphi}(X)=\sum_{a\in A}\sum_{b\in B}\varphi(a-b)P_aXP'_b.
+\]
+For \textbf{eigenvector}, let $D\xi=a\xi$ and $D'\xi'=b\xi'$. The formula
+is zero on both sides when either vector is zero. Otherwise $a\in A$ and
+$b\in B$. By self-adjointness, the contribution of the term at $(u,v)$ to
+the pairing is $\varphi(u-v)\ip{P_u\xi}{XP'_v\xi'}$. Only $(a,b)$ can
+contribute, and it gives $\varphi(a-b)\ip{\xi}{X\xi'}$. In particular the
+factor for the filter $R$ in PR114 is $\eta(a-b)$. Pairings between the
+two orthonormal eigenbases determine the map.
+
+Distributing each term over $cX+Y$ gives \textbf{linear}, and distributing
+each scalar over $c\varphi(a-b)+\psi(a-b)$ gives \textbf{linear\_function},
+for arbitrary $c\in\CC$, $Y\colon K'\to K$ linear, and $\psi\colon\RR\to\CC$.
+For the constant function $1$, the double sum equals
+$(\sum_{a\in A}P_a)X(\sum_{b\in B}P'_b)=X$, proving \textbf{one}.
+For \textbf{product}, sandwich the sum for $\specmult{\psi}(X)$ between
+$P_a$ and $P'_b$. The projection products kill every summand except the
+one indexed by $(a,b)$ and give $\psi(a-b)P_aXP'_b$. Substitution in the
+outer sum gives $\specmult{\varphi\psi}(X)$.
+
+For $a\in A$, $b\in B$, the relations $DP_a=aP_a$ and $P'_bD'=bP'_b$
+give $D(P_aXP'_b)-(P_aXP'_b)D'=(a-b)P_aXP'_b$. Termwise substitution
+proves \textbf{commutator} with the function $w\mapsto w\varphi(w)$.
+Using $P_aD=aP_a$ and $D'P'_b=bP'_b$ gives
+$P_a(DX-XD')P'_b=(a-b)P_aXP'_b$, and substitution proves
+\textbf{intertwiner} with the same function.
+For \textbf{adjoint}, taking adjoints termwise reverses each product and
+conjugates its scalar. The result is the sum of
+$\conj{\varphi(a-b)}P'_b\adj{X}P_a$. Exchange the two finite summations
+and let $\tilde\varphi(w)=\conj{\varphi(-w)}$. Then the result is
+$\specmult{\tilde\varphi}'(\adj{X})$ for the pair $(D',D)$.
+A real odd $\varphi$ has $\tilde\varphi=-\varphi$.
+
+For \textbf{weights}, let $f,f'\colon\RR\to\RR$. The projection relations
+give $P_af(D)Xf'(D')P'_b=f(D)P_aXP'_b f'(D')$ termwise. Summing proves
+the identity. For \textbf{commuting}, let $P\in\BH{K}$ and $P'\in\BH{K'}$
+commute with $D$ and $D'$, respectively. By induction they commute with the
+powers of their respective operators, hence with the projections by their
+polynomial representations. Thus $P_aPXP'P'_b=PP_aXP'_bP'$, and summing
+proves the identity. For finite puncture projection families, let $Q_\tau$
+be the projections on $K$ and $Q'_\tau$ those on $K'$. When they commute
+with the corresponding operators, the identity applies to each
+$Q_\tau XQ'_\tau$. The multiplier is zero on the zero map by its definition,
+so \textbf{linear} passes it through the finite sum and subtraction in
+$\offblock{X}$ (\dref{puncture-off-diagonal}).
+
+For \textbf{homotopy}, let $\eta,g\colon\RR\to\CC$ with
+$wg(w)=1-\eta(w)$ for every $w\in\RR$. Put $s=\specmult{g}$,
+$R=\specmult{\eta}$ and $\Delta(X)=DX-XD'$. By \textbf{commutator}
+and \textbf{intertwiner}, both $\Delta(s(X))$ and $s(\Delta(X))$ equal
+$\specmult{1-\eta}(X)$. By \textbf{linear\_function} with $c=-1$ and
+\textbf{one}, this equals $X-R(X)$. A common level $a\in A\cap B$ gives
+difference zero, so the $\Delta$ factor is zero and $\eta(0)=1$.
+The identities there therefore use no division by the level difference.
+Taking $X=V$ and $E=\Delta(V)$ gives $V-s(E)=R(V)$.
