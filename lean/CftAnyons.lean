@@ -327,6 +327,7 @@ import CftAnyons.Results.Limits.StripLimits
 import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.StripWords
 import CftAnyons.Results.Limits.ThermalEscapeTest
+import CftAnyons.Results.Limits.ThermalProbeCriterion
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
