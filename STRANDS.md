@@ -36,15 +36,24 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 21:30 on 2026-12-20, work running: 145 verified, 2 accepted (rank-margin, Lean written by Opus on
-`t3/formalize-rank-margin-lean` c81918f, statements checked, merge running; ordered-eigenbasis, accepted after one
-review, Lean next), 2 open (odd-power-refinement, interface only, proof next; smeared-products, deferred).
-The gate reports 454 outputs.
+State at 22:05 on 2026-12-20, work running: 149 verified, 2 accepted (mass-functional, Lean by Opus running;
+one-sided-comparison, Lean by Sol running), 2 open (parity-sector-gap, interface only, proof next; smeared-products,
+deferred). The gate reports 478 outputs. Upstream main is at 4cba1e3: no covered row changed, PR112 to PR114 are new
+and not covered.
 
 Evening of 2026-12-20. ground-correlations (0fb24be, proof by Opus, nine steps, review waived, Lean by Sol) and
 averaged-probes (cd90308, proof, review and Lean by Opus; the review was ACCEPT with one minor on the notes) are
 verified. With them the abstract part of L57 is complete except §4, the concrete width, which needs L40 and L41.
 Both Lean statements are the binding ones letter for letter and no Lean proof found a gap.
+
+2026-12-20, 21:42 to 21:50, upstream main at 4cba1e3 (no covered row changed; PR112 to PR114 landed and do not
+change the scopes below): upstream was told that rank-margin and ordered-eigenbasis are verified and how the two
+PR108 §6 modules are cut. Its answer: the split and the deferred graded spaces are right. For the puncture
+component keep the sector preservation of D, D′ and the vanishing off-block part of A′V − VA as commutation
+hypotheses separate from the hypotheses on the projection families. For the rank-one cocycle keep the matched
+bottoms separate from the nonzero overlaps. The realignment of the odd powers is right for the gap and the heat
+transfer only, without identifying the new isometry with the local one. All three hold in the interfaces. The
+queue is unchanged.
 
 2026-12-20, 21:00 to 21:25, upstream main at 261c40b (no covered row changed): upstream was told that the PR111.4
 tranche and the abstract PR108.3 (mass-separation, with the change of the difference of the two parity bottoms as
@@ -176,15 +185,34 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
 - Not written: the criterion between two labels as one statement (thermal-probe-criterion applied to the block
   family through thermal-sectors.transfer).
 
+The tranche after PR95 §1, in upstream's ranking of 21:25 (see "Upstream sync").
+- PR95 §1 is done for the first power and for odd powers: rank-margin (edd483c), ordered-eigenbasis (8114bb3) and
+  odd-power-refinement (cc02e57, proof and Lean by Sol, 16 steps, review by Opus: accept, one minor, the powers in
+  the Lean types needed brackets) are verified. The realigned isometry of the odd powers serves the gap and the
+  heat transfer only, never a statement about the original analysis isometry. The rank assertion at odd p is not
+  written.
+- PR108 §6. defect-identities (398273a, proof and Lean by Opus, 19 steps, review waived) is verified: the
+  identities (8) at one step with arbitrary defect E = D′V − VD, the puncture components and the two weighted
+  bounds. Lean found `IsSelfAdjoint D` unused in the two bounds (`cfc` is 0 for another D); the advisor removed it
+  from the interface and from the branch. mass-functional (453df84, proof by Sol, 18 steps, review waived) is
+  accepted: PR108.7 (i), the bound of (ii), (9), the exact case and the prescribed rank-one cocycle, with nonzero
+  overlaps and matched bottoms as separate hypotheses. Not written: the relative deformation complex as database
+  definitions (graded spaces, d₀, d₁, d₂), q(X_r) = 0 and the lower bound L − 1 of (iii).
+- PR108.4. one-sided-comparison (453df84, proof by Opus, 13 steps, review waived) is accepted: the projection
+  estimate from rank-margin.step with no excluded subspace, w − e ≤ (9/5) ε, and the bound n|μ| ≤ (2/ς)(a + R) from
+  a slope estimate that stays a hypothesis. The image condition of the source is not used in ⟨1⟩1.
+- PR111 §§1–2 and §4 for operators. parity-sector-gap (interface 899e7fd, five outputs): the joint eigenbasis of S
+  and a parity, the trace decomposition, the vanishing parity trace under a parity-flipping symmetry, the pairing
+  of the two R punctures, and the gap from the six traces through trace-gap-stability.stability. All five types
+  elaborate in Lean and `gap` was tested on 83343 random spectra. It needs a proof and one real review.
+
+Every new interface statement is now elaborated in Lean with `sorry` before its proof is dispatched
+(`scratch/chk.lean`, with `open scoped InnerProduct InnerProductSpace TensorProduct`). This caught powers that did
+not parse (`∘L` binds tighter than `^`).
+
 Next, in this order.
-1. PR95 §1: rank-margin (merge); ordered-eigenbasis (Lean) and
-   odd-power-refinement (proof, one review, Lean after ordered-eigenbasis is merged).
-2. Upstream's ranking of 21:25 on 2026-12-20 for what follows PR95 §1 (see "Upstream sync"): PR108 §6 (PR108.6–7),
-   then PR108.4, then PR111 §§1–2 and §4 in operator form. For PR108 §6 two interfaces are drafted and not yet
-   landed: defect-identities (the identities (8) at one step with arbitrary defect, the puncture components and
-   the two weighted bounds) and mass-functional (PR108.7 (i), the bound of (ii) and (9), with nonzero overlaps and
-   matched bottoms as separate hypotheses and the splitting and its derivative as inputs). The complex itself and
-   the lower bound L − 1 of (iii) need database definitions and come after them.
+1. Lean of mass-functional and one-sided-comparison, statement check, merge.
+2. parity-sector-gap: proof, one review, Lean.
 3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
 4. L41, L40, L38, L39 need the lattice or the nets and are not started.
 5. Muse Wonder Full is free again from 01:00 on 2026-12-21: use it for reviews first.
