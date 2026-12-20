@@ -384,6 +384,7 @@ import CftAnyons.Results.Reconstruction.DominationInequality
 import CftAnyons.Results.Reconstruction.DominationTest
 import CftAnyons.Results.Reconstruction.EigenvalueCompression
 import CftAnyons.Results.Reconstruction.MassSeparation
+import CftAnyons.Results.Reconstruction.OrderedEigenbasis
 import CftAnyons.Results.Reconstruction.OverlapContinuity
 import CftAnyons.Results.Reconstruction.OverlapContinuity.Finite
 import CftAnyons.Results.Reconstruction.PurityGap
