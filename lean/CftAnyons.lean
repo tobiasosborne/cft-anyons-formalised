@@ -141,6 +141,7 @@ import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
+import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.FourierInterval
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
@@ -340,6 +341,7 @@ import CftAnyons.Results.Limits.StripWords
 import CftAnyons.Results.Limits.ThermalEscapeTest
 import CftAnyons.Results.Limits.ThermalProbeCriterion
 import CftAnyons.Results.Limits.ThermalSectors
+import CftAnyons.Results.Limits.TimeResolution
 import CftAnyons.Results.Limits.TowerHeatLimit
 import CftAnyons.Results.Limits.VectorHeatLimit
 import CftAnyons.Results.Limits.VectorLimit
