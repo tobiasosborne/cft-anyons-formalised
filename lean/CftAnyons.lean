@@ -148,6 +148,7 @@ import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatTrace
+import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
@@ -368,3 +369,4 @@ import CftAnyons.Results.Reconstruction.EigenvalueCompression
 import CftAnyons.Results.Reconstruction.OverlapContinuity
 import CftAnyons.Results.Reconstruction.OverlapContinuity.Finite
 import CftAnyons.Results.Reconstruction.RefinementGap
+import CftAnyons.Results.Reconstruction.RefinementHeatStep
