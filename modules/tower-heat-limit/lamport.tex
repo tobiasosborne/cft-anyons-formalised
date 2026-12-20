@@ -1,0 +1,31 @@
+\modulehead{tower-heat-limit}{A stage tower with heats that follow its comparison maps gives a heat limit}
+\begin{statement}
+\textbf{tower.} Let $\Hst{k}$, $\Cmp{k}$ and $\Step{k}$ for $k\in\NN$ form a \dref{stage-tower} with limit space $\Hlim$ and
+finite-dimensional stages, let $G$ be a complex Hilbert space and $j_k\colon\Hst{k}\to G$ isometries (\dref{isometry}) with
+$j_{k+1}\Step{k}=j_k$ for all $k$. Let $X_k\in\BH{\Hst{k}}$ and $X\in\BH{\Hlim}$ be injective with $0\le X_k\le\one$ and $0\le X\le\one$,
+with $\xtnorm{X}<\infty$ (\dref{extended-trace-norm}) and $\xtnorm{X_k-\Cmp{k}X\adj{\Cmp{k}}}\to0$. Then there is an isometry
+$J\colon\Hlim\to G$ with $j_k\Cmp{k}\xi\to J\xi$ for every $\xi\in\Hlim$ such that $X_k$, $X$, $j_k$ and $J$ form a \dref{heat-limit} along
+$k\to\infty$.
+\end{statement}
+\begin{proof}
+Limits are along $k\to\infty$, that is along the filter at top on $\NN$. The spaces may be zero.
+
+\step{1}{1} There is an isometry $J\colon\Hlim\to G$ with $j_k\Cmp{k}\xi\to J\xi$ for every $\xi\in\Hlim$.
+\pf The first part of \mref{vector-limit.tower} for the given tower, $G$ and $j_k$. Its hypotheses are $j_{k+1}\Step{k}=j_k$ and that the
+stages are complete, which holds because they are finite-dimensional.
+
+\step{1}{2} For every $k$, $\norm{\Cmp{k}}\le1$.
+\pf A stage tower is a stage comparison (\dref{stage-tower}), and this bound is part of that definition. In Lean it is the field
+\texttt{norm\_le\_one}.
+
+\step{1}{3} For the $J$ of $\langle1\rangle1$, the heats $X_k$, the limit heat $X$ and the isometries $j_k$ and $J$ form a \dref{heat-limit}
+along $k\to\infty$.
+\pf \mref{vector-heat-limit.heat_limit} with index set $\NN$, the filter at top, $K_k=\Hst{k}$ and the maps $\Cmp{k}$. Its hypotheses are
+these. The $\Hst{k}$ are finite-dimensional, $j_k$ is an isometry, and $J$ is one by $\langle1\rangle1$. The $\Cmp{k}$ are bounded
+operators of norm at most $1$ by $\langle1\rangle2$, and $j_k\Cmp{k}\xi\to J\xi$ for every $\xi$ by $\langle1\rangle1$. The conditions on
+$X_k$ and $X$, $\xtnorm{X}<\infty$ and $\xtnorm{X_k-\Cmp{k}X\adj{\Cmp{k}}}\to0$ are hypotheses.
+
+\qedstep{1}
+\pf The isometry of $\langle1\rangle1$ has the stated limit, and $\langle1\rangle3$ is the heat limit. In Lean, the heat limit $P$ of
+$\langle1\rangle3$ has \texttt{P.limitEmb} equal to $J$, and this equation is substituted in the limit of $\langle1\rangle1$.
+\end{proof}

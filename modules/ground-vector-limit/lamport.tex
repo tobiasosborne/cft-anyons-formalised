@@ -1,0 +1,215 @@
+\modulehead{ground-vector-limit}{The ground vectors of a heat limit converge after phases, and the finite ground vectors are eventually unique}
+\begin{statement}
+\textbf{isolated.} Let $H$ be a complex Hilbert space and $X\in\BH{H}$ with $0\le X\le\one$ (\dref{loewner-order}) and
+$\xtnorm{X}<\infty$ (\dref{extended-trace-norm}). Let $\Omega\in H$ with $\norm{\Omega}=1$ and $X\Omega=\Omega$, such that every
+$\xi\in H$ with $X\xi=\xi$ is a multiple of $\Omega$. Then there is $s\in(0,1)$ outside the spectrum of $X$ such that
+$\band{X}{s}\xi=\ip{\Omega}{\xi}\Omega$ for all $\xi\in H$, and $\RePart\ip{\xi}{X\xi}\le s\norm{\xi}^2$ for all $\xi\in H$ with
+$\ip{\Omega}{\xi}=0$.
+
+\textbf{ground.} Let $X_i\in\BH{K_i}$, $X\in\BH{\Hlim}$, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along
+a filter $l$. Let $\Omega\in\Hlim$ with $\norm{\Omega}=1$ and $X\Omega=\Omega$, such that every $\xi\in\Hlim$ with $X\xi=\xi$ is a
+multiple of $\Omega$. For every $i$ let $\omega_i\in K_i$ with $\norm{\omega_i}=1$ and $\mu_i\in\RR$ with $X_i\le\mu_i\one$ and
+$X_i\omega_i=\mu_i\omega_i$. Then $\mu_i\to1$ and $\abs{\ip{J\Omega}{j_i\omega_i}}\to1$ along $l$, and there are $\theta_i\in\CC$
+with $\abs{\theta_i}=1$ for all $i$ and $\theta_ij_i\omega_i\to J\Omega$ along $l$.
+
+\textbf{states.} In the setting of \textbf{ground}, let $M\in\RR$. For every $\varepsilon>0$, eventually along $l$,
+$\abs{\ip{j_i\omega_i}{Aj_i\omega_i}-\ip{J\Omega}{AJ\Omega}}<\varepsilon$ for all $A\in\BH{G}$ with $\norm{A}\le M$.
+
+\textbf{unique.} In the setting of \textbf{ground} there is $s<1$ such that, eventually along $l$,
+$\RePart\ip{\psi}{X_i\psi}\le s\norm{\psi}^2$ for all $\psi\in K_i$ with $\ip{\omega_i}{\psi}=0$, and every $\psi\in K_i$ with
+$X_i\psi=\mu_i\psi$ is a multiple of $\omega_i$.
+\end{statement}
+\begin{proof}
+Operators are bounded. For a self-adjoint operator $Q$ let $\Sigma_Q\subset\RR$ be its real spectrum, and for $f\colon\RR\to\RR$
+continuous on $\Sigma_Q$ let $f(Q)$ be its value in the real continuous functional calculus of \tref{mathlib-cfc-calculus}. For
+$s\in\RR$ let $\chi_s\colon\RR\to\RR$ be $1$ on $[s,\infty)$ and $0$ on $(-\infty,s)$. ``Eventually'' means for all $i$ in some member of
+$l$. Finitely many eventual statements hold eventually together. The filter $l$ is arbitrary. If it is trivial, every statement
+holds eventually and every limit along $l$ holds. On an empty index set every filter is trivial.
+
+Steps $\langle1\rangle1$ to $\langle1\rangle3$ are used for the limit heat and for the finite heats. There $Q\in\BH{H}$ is an operator on
+a complex Hilbert space with $0\le Q\le\one$, $s$ is a real number with $0<s\le1$, and $H$ is finite-dimensional or
+$s\notin\Sigma_Q$. Let $E=\band{Q}{s}$. This is the situation of \dref{energy-band}.
+
+\step{1}{1} (Band calculus) $Q$ is self-adjoint and $\Sigma_Q\subset[0,1]$. The function $\chi_s$ is continuous on $\Sigma_Q$. The
+operator $E=\chi_s(Q)$ is a projection, and $\one-E=(1-\chi_s)(Q)$.
+\step{2}{1} $Q$ is self-adjoint and $\Sigma_Q\subset[0,1]$.
+\pf $0\le Q$ makes $Q$ self-adjoint (\dref{loewner-order}). By \tref{mathlib-cfc-order}, $0\le Q$ gives $x\ge0$ and $Q\le\one$ gives
+$x\le1$ for every $x\in\Sigma_Q$.
+\step{2}{2} $\chi_s$ is continuous on $\Sigma_Q$, $E=\chi_s(Q)$, and $E$ is a projection (\dref{projection}), that is
+$E=\adj{E}=E^2$.
+\pf All three are \dref{energy-band}. The function there is $\chi_s$ on $[0,1]\supset\Sigma_Q$, and the value depends only on the function
+on $\Sigma_Q$. In Lean the band is the value of $\chi_s$ by definition. If $H$ is finite-dimensional then $\Sigma_Q$ is finite and every
+function is continuous on it (Mathlib \texttt{Module.End.finite\_spectrum}, \texttt{LinearAlgebra/\allowbreak Eigenspace/\allowbreak
+Minpoly.lean:141}, and \texttt{Set.Finite.continuousOn}, \texttt{Topology/\allowbreak Separation/\allowbreak Basic.lean:850}).
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$. For the last claim, $1-\chi_s$ is continuous on $\Sigma_Q$ and $(1-\chi_s)+\chi_s$ is the
+constant $1$, whose value is $\one$. So $(1-\chi_s)(Q)+E=\one$ by the sum rule of \tref{mathlib-cfc-calculus}.
+
+\step{1}{2} (Gap below the threshold) For every $\xi\in H$ with $E\xi=0$, $\RePart\ip{\xi}{Q\xi}\le s\norm{\xi}^2$.
+\step{2}{1} $\norm{Q(\one-E)}\le s$.
+\pf By $\langle1\rangle1$ and the product rule of \tref{mathlib-cfc-calculus}, $Q(\one-E)$ is the value at $Q$ of
+$u(x)=x(1-\chi_s(x))$. Let $x\in\Sigma_Q$, so $0\le x\le1$. If $x<s$ then $u(x)=x$, so $\abs{u(x)}\le s$. If $x\ge s$ then
+$u(x)=0$, and $0\le s$. The norm bound of \tref{mathlib-cfc-calculus} with the constant $s\ge0$ gives the claim.
+\qedstep{2}
+\pf Since $E\xi=0$, $Q\xi=Q(\one-E)\xi$. By $\langle2\rangle1$ and Cauchy--Schwarz,
+$\RePart\ip{\xi}{Q\xi}\le\norm{\xi}\,\norm{Q(\one-E)\xi}\le s\norm{\xi}^2$.
+
+\step{1}{3} (Eigenvectors at or above the threshold) Let $y\in\RR$ with $s\le y$ and $\xi\in H$ with $Q\xi=y\xi$. Then $E\xi=\xi$.
+
+Let $g\colon\RR\to\RR$ be $g(x)=1/(y-x)$ for $x<s$ and $g(x)=0$ for $x\ge s$. For $x<s$ one has $y-x\ge s-x>0$.
+\step{2}{1} $g$ is continuous on $\Sigma_Q$.
+\pf Let $x_0\in\Sigma_Q$. If $x_0<s$, then $g(x)=1/(y-x)$ for all $x$ in the neighbourhood $(-\infty,s)$ of $x_0$, and this is
+continuous there because $y-x>0$. If $x_0\ge s$, then $\chi_s(x_0)=1$. By $\langle1\rangle1$, $\chi_s$ is continuous on $\Sigma_Q$, so there
+is a neighbourhood $U$ of $x_0$ with $\chi_s(x)>1/2$ for all $x\in U\cap\Sigma_Q$. For these $x$, $\chi_s(x)=1$, that is $x\ge s$, so
+$g(x)=0$. Hence $g$ is constant on $U\cap\Sigma_Q$.
+\step{2}{2} $g(x)(y-x)=1-\chi_s(x)$ for every $x\in\RR$.
+\pf For $x<s$ both sides are $1$, since $y-x\ne0$. For $x\ge s$ both sides are $0$.
+\step{2}{3} $\one-E=g(Q)(y\one-Q)$.
+\pf The function $x\mapsto y-x$ is a polynomial with value $y\one-Q$. By $\langle2\rangle1$ and $\langle2\rangle2$ the product rule of
+\tref{mathlib-cfc-calculus} applies and gives $g(Q)(y\one-Q)=(1-\chi_s)(Q)$, which is $\one-E$ by $\langle1\rangle1$.
+\qedstep{2}
+\pf By $\langle2\rangle3$, $\xi-E\xi=g(Q)(y\xi-Q\xi)=0$.
+
+\step{1}{4} (A projection onto a line) Let $E$ be a projection on a complex Hilbert space $H$ and $u\in H$ with $\norm{u}=1$ and $Eu=u$,
+such that for every $\xi\in H$ the vector $E\xi$ is a multiple of $u$. Then $E\xi=\ip{u}{\xi}u$ for every $\xi\in H$.
+\pf Let $E\xi=cu$ with $c\in\CC$. Then $c=\ip{u}{cu}=\ip{u}{E\xi}=\ip{Eu}{\xi}=\ip{u}{\xi}$, because $\norm{u}=1$, $\adj{E}=E$ and
+$Eu=u$.
+
+\step{1}{5} (\textbf{isolated}) With the hypotheses of \textbf{isolated} there is $s\in(0,1)$ with $s\notin\Sigma_X$ such that
+$\band{X}{s}\xi=\ip{\Omega}{\xi}\Omega$ for all $\xi\in H$ and $\RePart\ip{\xi}{X\xi}\le s\norm{\xi}^2$ for all $\xi\in H$ with
+$\ip{\Omega}{\xi}=0$.
+\step{2}{1} There is $s\in(1/2,1)$ such that no $x\in\Sigma_X$ satisfies $s\le x<1$.
+\pf By \mref{heat-bands.regular} with $r=1/2$, the set $\Sigma_X\cap[1/2,\infty)$ is finite. So $F=\{x\in\Sigma_X:1/2\le x<1\}$ is finite.
+Let $m$ be the largest element of the finite nonempty set $F\cup\{1/2\}$. Then $1/2\le m<1$. Let $s=(m+1)/2$, so $1/2\le m<s<1$. If
+$x\in\Sigma_X$ and $s\le x<1$, then $x\in F$, so $x\le m<s$, a contradiction.
+\step{2}{2} For the $s$ of $\langle2\rangle1$, $s\notin\Sigma_X$. Steps $\langle1\rangle1$ to $\langle1\rangle3$ apply to $Q=X$ and $s$. Let
+$E=\band{X}{s}$.
+\pf If $s\in\Sigma_X$, then $x=s$ contradicts $\langle2\rangle1$, as $s\le s<1$. Also $0<s\le1$ and $0\le X\le\one$.
+\step{2}{3} $XE=E$.
+\pf Let $x\in\Sigma_X$. Then $x\le1$ by $\langle1\rangle1$, so by $\langle2\rangle1$ either $x<s$ or $x=1$. Hence
+$(1-x)\chi_s(x)=0$. The functions $x\mapsto1-x$ and $\chi_s$ are continuous on $\Sigma_X$ with values $\one-X$ and $E$ by
+$\langle1\rangle1$. By the product rule of \tref{mathlib-cfc-calculus}, $(\one-X)E$ is the value of a function that is $0$ on $\Sigma_X$,
+so it equals the value $0$ of the zero function.
+\step{2}{4} For every $\xi\in H$ the vector $E\xi$ is a multiple of $\Omega$.
+\pf By $\langle2\rangle3$, $X(E\xi)=E\xi$. Use the hypothesis on the fixed vectors of $X$.
+\step{2}{5} $E\Omega=\Omega$.
+\pf $\langle1\rangle3$ with $y=1\ge s$ and $\xi=\Omega$, as $X\Omega=\Omega$.
+\step{2}{6} $E\xi=\ip{\Omega}{\xi}\Omega$ for every $\xi\in H$.
+\pf $\langle1\rangle4$ with $u=\Omega$. Its hypotheses are $\langle1\rangle1$, $\norm{\Omega}=1$, $\langle2\rangle5$ and
+$\langle2\rangle4$.
+\qedstep{2}
+\pf $s\in(0,1)$ and $s\notin\Sigma_X$ by $\langle2\rangle1$ and $\langle2\rangle2$. The band is $\langle2\rangle6$. If
+$\ip{\Omega}{\xi}=0$, then $E\xi=0$ by $\langle2\rangle6$, and $\langle1\rangle2$ gives the bound.
+
+For the remaining steps let the hypotheses of \textbf{ground} hold. The limit heat $X$ satisfies the hypotheses of \textbf{isolated} with
+$H=\Hlim$, because $0\le X\le\one$ and $\xtnorm{X}<\infty$ by \dref{heat-limit}. Fix the $s$ of $\langle1\rangle5$ for $X$. It does not
+depend on $i$. Let $E=\band{X}{s}$ and $E_i=\band{X_i}{s}$. Steps $\langle1\rangle1$ to $\langle1\rangle3$ apply to $Q=X_i$ and $s$ for
+every $i$, because $0\le X_i\le\one$, $0<s\le1$ and $K_i$ is finite-dimensional. Let $p=JE\adj{J}$ and $p_i=j_iE_i\adj{j_i}$, operators on
+$G$, and $e_i=\norm{p_i-p}\ge0$. By \dref{isometry}, $\adj{J}J=\one$, $\adj{j_i}j_i=\one$, and $J$, $j_i$ preserve norms.
+
+\step{1}{6} For every $i$, $0\le\mu_i\le1$.
+\pf As $\norm{\omega_i}=1$ and $X_i\omega_i=\mu_i\omega_i$, $\ip{\omega_i}{X_i\omega_i}=\mu_i$. Now $0\le X_i$ gives $\mu_i\ge0$ and
+$0\le\one-X_i$ gives $1-\mu_i\ge0$ (\dref{loewner-order}).
+
+\step{1}{7} $\mu_i\to1$ along $l$.
+
+Let $S_i=j_iX_i\adj{j_i}$ and $S=JX\adj{J}$, operators on $G$.
+\step{2}{1} $\ip{J\Omega}{SJ\Omega}=1$.
+\pf $SJ\Omega=JX\adj{J}J\Omega=JX\Omega=J\Omega$, and $\norm{J\Omega}=\norm{\Omega}=1$.
+\step{2}{2} For every $i$, $\RePart\ip{J\Omega}{S_iJ\Omega}\le\mu_i$.
+\pf Let $\psi=\adj{j_i}J\Omega\in K_i$. Then $\ip{J\Omega}{S_iJ\Omega}=\ip{\psi}{X_i\psi}$. From $X_i\le\mu_i\one$,
+$\RePart\ip{\psi}{X_i\psi}\le\mu_i\norm{\psi}^2$ (\dref{loewner-order}). As $\norm{\adj{j_i}}=\norm{j_i}\le1$,
+$\norm{\psi}\le\norm{J\Omega}=1$, and $\mu_i\ge0$ by $\langle1\rangle6$. So $\mu_i\norm{\psi}^2\le\mu_i$.
+\step{2}{3} For every $i$, $1-\norm{S_i-S}\le\mu_i\le1$.
+\pf By $\langle2\rangle1$ and $\norm{J\Omega}=1$,
+$1-\RePart\ip{J\Omega}{S_iJ\Omega}=\RePart\ip{J\Omega}{(S-S_i)J\Omega}\le\norm{S_i-S}$. Use $\langle2\rangle2$ and $\langle1\rangle6$.
+\qedstep{2}
+\pf $\norm{S_i-S}\to0$ along $l$ by the first part of \mref{heat-functions.consequences}. Use $\langle2\rangle3$.
+
+\step{1}{8} $e_i\to0$ along $l$, and eventually $\dimn{\ran{E_i}}=1$.
+\pf By $\langle1\rangle5$, $0<s\le1$ and $s\notin\Sigma_X$. So \mref{heat-bands.bands} with $r=s$ gives $e_i\to0$ and eventually
+$\dimn{\ran{E_i}}=\dimn{\ran{E}}$. By $\langle1\rangle5$, $E\xi=\ip{\Omega}{\xi}\Omega$ for all $\xi$, and $E\Omega=\Omega$ since
+$\norm{\Omega}=1$. So $\ran{E}$ is the line spanned by $\Omega\ne0$, and $\dimn{\ran{E}}=1$.
+
+\step{1}{9} (The eventual set) Eventually along $l$, both $\mu_i>s$ and $E_i\psi=\ip{\omega_i}{\psi}\omega_i$ for all $\psi\in K_i$.
+\step{2}{1} Eventually both $\mu_i>s$ and $\dimn{\ran{E_i}}=1$.
+\pf $\langle1\rangle7$ with $s<1$, and $\langle1\rangle8$.
+\step{2}{2} For every $i$ as in $\langle2\rangle1$, $E_i\omega_i=\omega_i$.
+\pf $\langle1\rangle3$ with $Q=X_i$, $y=\mu_i\ge s$ and $\xi=\omega_i$, as $X_i\omega_i=\mu_i\omega_i$.
+\step{2}{3} For every $i$ as in $\langle2\rangle1$ and $\psi\in K_i$, the vector $E_i\psi$ is a multiple of $\omega_i$.
+\pf By $\langle2\rangle2$, $\omega_i\in\ran{E_i}$, and $\omega_i\ne0$ as $\norm{\omega_i}=1$. In a space of dimension one every vector is a
+multiple of a given nonzero vector (Mathlib \texttt{finrank\_eq\_one\_iff\_of\_nonzero'}, \texttt{LinearAlgebra/\allowbreak
+FiniteDimensional/\allowbreak Basic.lean:611}). Also $E_i\psi\in\ran{E_i}$.
+\qedstep{2}
+\pf For $i$ as in $\langle2\rangle1$, $\langle1\rangle4$ with $E=E_i$ and $u=\omega_i$. Its hypotheses are $\langle1\rangle1$ for $X_i$,
+$\norm{\omega_i}=1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+For every $i$ let $c_i=\ip{J\Omega}{j_i\omega_i}\in\CC$.
+
+\step{1}{10} (Comparison of the vectors) Eventually $\norm{j_i\omega_i-c_iJ\Omega}\le e_i$ and $\abs{\abs{c_i}-1}\le e_i$.
+
+Let $i$ be as in $\langle1\rangle9$.
+\step{2}{1} $p(j_i\omega_i)=c_iJ\Omega$.
+\pf By $\langle1\rangle5$, $E\adj{J}j_i\omega_i=\ip{\Omega}{\adj{J}j_i\omega_i}\Omega=\ip{J\Omega}{j_i\omega_i}\Omega=c_i\Omega$. Apply $J$.
+\step{2}{2} $p_i(j_i\omega_i)=j_i\omega_i$.
+\pf $\adj{j_i}j_i\omega_i=\omega_i$, and $E_i\omega_i=\ip{\omega_i}{\omega_i}\omega_i=\omega_i$ by $\langle1\rangle9$. Apply $j_i$.
+\step{2}{3} $\norm{j_i\omega_i-c_iJ\Omega}\le e_i$.
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$ the vector is $(p_i-p)(j_i\omega_i)$, and $\norm{j_i\omega_i}=\norm{\omega_i}=1$.
+\qedstep{2}
+\pf The first claim is $\langle2\rangle3$. As $\norm{c_iJ\Omega}=\abs{c_i}$ and $\norm{j_i\omega_i}=1$, the reverse triangle inequality gives
+$\abs{1-\abs{c_i}}\le\norm{j_i\omega_i-c_iJ\Omega}\le e_i$.
+
+\step{1}{11} (\textbf{ground}) $\mu_i\to1$ and $\abs{c_i}\to1$ along $l$, and there are $\theta_i\in\CC$ with $\abs{\theta_i}=1$ for all $i$
+and $\theta_ij_i\omega_i\to J\Omega$ along $l$.
+
+Let $\theta_i=\conj{c_i}/\abs{c_i}$ if $c_i\ne0$ and $\theta_i=1$ if $c_i=0$.
+\step{2}{1} $\abs{c_i}\to1$ along $l$, and eventually $c_i\ne0$.
+\pf By $\langle1\rangle10$ eventually $\abs{\abs{c_i}-1}\le e_i$, and $e_i\to0$ by $\langle1\rangle8$. So eventually $\abs{c_i}>1/2$.
+\step{2}{2} $\abs{\theta_i}=1$ for every $i$, and $\theta_ic_i=\abs{c_i}$ for every $i$.
+\pf If $c_i\ne0$, then $\abs{\conj{c_i}}=\abs{c_i}$ and $\conj{c_i}c_i=\abs{c_i}^2$. If $c_i=0$, then $\theta_i=1$ and both sides of the
+second equation are $0$.
+\step{2}{3} Eventually $\norm{\theta_ij_i\omega_i-J\Omega}\le2e_i$.
+\pf By $\langle2\rangle2$,
+$\theta_ij_i\omega_i-J\Omega=\theta_i(j_i\omega_i-c_iJ\Omega)+(\abs{c_i}-1)J\Omega$. With $\abs{\theta_i}=1$ and $\norm{J\Omega}=1$ the norm is
+at most $\norm{j_i\omega_i-c_iJ\Omega}+\abs{\abs{c_i}-1}$. Use $\langle1\rangle10$.
+\qedstep{2}
+\pf $\mu_i\to1$ is $\langle1\rangle7$, and $\abs{c_i}\to1$ is $\langle2\rangle1$. The $\theta_i$ have modulus one by $\langle2\rangle2$, and
+$\theta_ij_i\omega_i\to J\Omega$ by $\langle2\rangle3$ and $e_i\to0$ from $\langle1\rangle8$.
+
+\step{1}{12} (\textbf{states}) Let $M\in\RR$ and let $\varepsilon>0$ be real. Eventually along $l$,
+$\abs{\ip{j_i\omega_i}{Aj_i\omega_i}-\ip{J\Omega}{AJ\Omega}}<\varepsilon$ for all $A\in\BH{G}$ with $\norm{A}\le M$.
+
+Let $\theta_i$ be as in $\langle1\rangle11$ and let $u_i=\theta_ij_i\omega_i$ and $w=J\Omega$, unit vectors of $G$.
+\step{2}{1} For every $i$ and $A\in\BH{G}$, $\ip{j_i\omega_i}{Aj_i\omega_i}=\ip{u_i}{Au_i}$.
+\pf $\ip{u_i}{Au_i}=\conj{\theta_i}\theta_i\ip{j_i\omega_i}{Aj_i\omega_i}$ and $\conj{\theta_i}\theta_i=\abs{\theta_i}^2=1$.
+\step{2}{2} For every $i$ and $A\in\BH{G}$, $\abs{\ip{u_i}{Au_i}-\ip{w}{Aw}}\le2\norm{A}\,\norm{u_i-w}$.
+\pf The difference is $\ip{u_i-w}{Au_i}+\ip{w}{A(u_i-w)}$. Use Cauchy--Schwarz with $\norm{u_i}=\norm{w}=1$.
+\step{2}{3} Eventually $\norm{u_i-w}<\varepsilon/(2(\abs{M}+1))$.
+\pf $u_i\to w$ along $l$ by $\langle1\rangle11$, and the bound is positive.
+\qedstep{2}
+\pf Let $i$ be as in $\langle2\rangle3$ and $\norm{A}\le M$. Then $\norm{A}\le\abs{M}+1$, so by $\langle2\rangle1$ and $\langle2\rangle2$ the
+number in question is at most $2(\abs{M}+1)\norm{u_i-w}<\varepsilon$. The set of $\langle2\rangle3$ does not depend on $A$. For $M<0$ there
+is no such $A$.
+
+\step{1}{13} (\textbf{unique}) The number $s<1$ has the property that, eventually along $l$, (a) $\RePart\ip{\psi}{X_i\psi}\le s\norm{\psi}^2$
+for all $\psi\in K_i$ with $\ip{\omega_i}{\psi}=0$, and (b) every $\psi\in K_i$ with $X_i\psi=\mu_i\psi$ is a multiple of $\omega_i$.
+
+Let $i$ be as in $\langle1\rangle9$ and $\psi\in K_i$.
+\step{2}{1} If $\ip{\omega_i}{\psi}=0$, then $\RePart\ip{\psi}{X_i\psi}\le s\norm{\psi}^2$.
+\pf $E_i\psi=0$ by $\langle1\rangle9$. Use $\langle1\rangle2$ with $Q=X_i$.
+\step{2}{2} If $X_i\psi=\mu_i\psi$, then $\psi=\ip{\omega_i}{\psi}\omega_i$.
+\pf $\mu_i\ge s$ by $\langle1\rangle9$, so $E_i\psi=\psi$ by $\langle1\rangle3$ with $Q=X_i$ and $y=\mu_i$. And
+$E_i\psi=\ip{\omega_i}{\psi}\omega_i$ by $\langle1\rangle9$.
+\qedstep{2}
+\pf $s<1$ by $\langle1\rangle5$, also when $l$ is trivial. The statements $\langle2\rangle1$ and $\langle2\rangle2$ hold for all $i$ in the
+eventual set of $\langle1\rangle9$.
+
+\qedstep{1}
+\pf $\langle1\rangle5$, $\langle1\rangle11$, $\langle1\rangle12$ and $\langle1\rangle13$ are the four outputs.
+\end{proof}
+\begin{remark}
+In \textbf{isolated} the heat $X$ need not be injective, and $X=0$ on the complement of $\Omega$ is allowed: then no spectral point lies in
+$(0,1)$ and $s=3/4$. Nothing is claimed at the indices outside the eventual sets. There $\mu_i\le s$, $c_i=0$ or a degenerate eigenvalue
+$\mu_i$ may occur. No relation between the ranges of the $j_i$ and $J$ is used. The injectivity of the heats and the convergence of the traces
+in \mref{heat-functions.consequences} are not used here. The cyclicity of $J\Omega$ and the GNS statement of the source are not proved.
+\end{remark}
