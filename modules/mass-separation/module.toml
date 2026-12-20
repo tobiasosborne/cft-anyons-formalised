@@ -2,13 +2,14 @@ id = "mass-separation"
 title = "A small weighted refinement defect moves each sector bottom by little, and exact splittings then bound the mass"
 kind = "proposition"
 strand = "reconstruction"
-status = "open"
+status = "accepted"
+accepted_sha256 = "81b7c043ae31dd878c97026ba72afbcf9a4439421f6b4d517f4538314c6da8d0"
 rows = ["PR108"]
 source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
 source_commit = "fcf0e13"
 lean_module = "CftAnyons.Results.Reconstruction.MassSeparation"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.5 (high)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''PR108.3, the part that does not use the Majorana band structure: step ⟨1⟩1 (a coarse eigenvalue has a fine eigenvalue in the same puncture within δ(1+|e|)³), step ⟨1⟩5 ⟨2⟩2 and ⟨2⟩QED (the level found
 from a coarse bottom is the fine bottom, because every other fine level of that puncture is high), and ⟨1⟩QED (the exact splittings x_m = mμ and x_n = nμ and n/(n − m) ≤ 2 give n|μ| ≤ 28δ), with the
 remark that an infinite chain has μ = 0. Upstream asked for this on 2026-12-20: the abstract bottom and full-output comparison before any Fourier implementation.
@@ -90,7 +91,7 @@ lean = "CftAnyons.mul_abs_mass_le_of_defect"
 [[output]]
 name = "numbers"
 type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ 3)⁻¹) D‖ ≤ δ) (hδ₀ : δ ≤ 1 / 2) (Sp Sm : Submodule ℂ K') (hSp : ∀ ζ ∈ Sp, D' ζ ∈ Sp) (hSm : ∀ ζ ∈ Sm, D' ζ ∈ Sm) (bp bm bp' bm' : ℝ) (ξp ξm : K) (hξp : ξp ≠ 0) (hξm : ξm ≠ 0) (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hVp : V ξp ∈ Sp) (hVm : V ξm ∈ Sm) (hbp9 : |bp| ≤ 9 / 10) (hbm9 : |bm| ≤ 9 / 10) (hsepp : ∀ e' : ℝ, ∀ ζ ∈ Sp, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bp' ∨ 28 / 5 ≤ e') (hsepm : ∀ e' : ℝ, ∀ ζ ∈ Sm, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bm' ∨ 28 / 5 ≤ e') (μ m n : ℝ) (hm : bm - bp = m * μ) (hn : bm' - bp' = n * μ) (hmn : 2 * m ≤ n) : n * |μ| ≤ 28 * δ'''
-statement = '''Let the data of `separation` be given with $p=3$, $\delta\le\tfrac12$, $\abs{b_s}\le\tfrac9{10}$ for both $s$ and $G=\tfrac{28}5$. Then $n\abs{\mu}\le28\,\delta$. This is (6) of PR108.3 for one step.'''
+statement = '''Let $K$, $K'$, $D$, $D'$, $V$, $S_s$, $b_s$, $\xi_s$, $b'_s$, $\mu$, $m$, $n$ be as in `separation`, with $p=3$ and $\delta\le\tfrac12$. Assume $\abs{b_s}\le\tfrac9{10}$ for both $s$, and that every $e'\in\RR$ with $D'\zeta=e'\zeta$ for some $\zeta\in S_s$, $\zeta\ne0$, satisfies $e'=b'_s$ or $e'\ge\tfrac{28}5$. Then $n\abs{\mu}\le28\,\delta$. (This is `separation` with $B=\tfrac9{10}$ and $G=\tfrac{28}5$; its hypothesis $B+\delta(1+B)^3<G$ follows from $\delta\le\tfrac12$.) It is (6) of PR108.3 for one step.'''
 lean = "CftAnyons.mul_abs_mass_le_twentyEight_mul_defect"
 
 [[output]]

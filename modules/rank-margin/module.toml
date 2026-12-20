@@ -1,0 +1,83 @@
+id = "rank-margin"
+title = "A refinement inequality at the first power propagates a bound on the number of low eigenvalues in a sector"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR95"]
+source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
+source_commit = "3f1acb2"
+lean_module = "CftAnyons.Results.Reconstruction.RankMargin"
+prover = ""
+reviewer = ""
+notes = '''PR95.1, the rank assertion (4) with its proof ⟨1⟩2 ⟨2⟩QED, at the first power p = 1 (which suffices for §1 of the source), stated without the lattice in the conventions of refinement-gap: finite-dimensional
+spaces, an isometry U : K → E ⊗ F into predecessor ⊗ detail, B = D′ ⊗ 1 + c 1 ⊗ N, and the inequality (1) as U†(1 + B)U ≤ (1 + ε)(1 + D). Upstream asked for it on 2026-12-20.
+How "at most b unit eigenvalues are below w" is said. S is the unit puncture, any linear subspace. The statement used along the chain is a form bound: there is a subspace P with dim P ≤ b such that the form
+of D is at least w on the vectors of S orthogonal to P. `count` and `split` are the dictionary. `count`: under that bound every subspace Q ⊆ S on which the form is below v off zero has dim Q ≤ dim P; for a
+self-adjoint D with D S ⊆ S the span of the eigenvectors in S with eigenvalue below v is such a Q, so D has at most dim P eigenvalues below v in S, with multiplicity. `split`: conversely, for self-adjoint D and
+invariant S there is an invariant P ⊆ S with the form below v on P off zero and at least v on the vectors of S orthogonal to P (P is the span of the eigenvectors of D in S with eigenvalue below v); its
+dimension is the number of eigenvalues below v in S, and by `count` no admissible subspace is larger. So the base hypothesis of the source gives the hypothesis `hbase` of `chain`, and the conclusion of
+`chain` gives the conclusion of the source. In `chain` neither P ⊆ S nor invariance of S is needed, and they are not assumed.
+The puncture hypothesis. The source asks that the synthesis V ξ = U*(ξ ⊗ ω) preserve each puncture. Only this consequence is used and assumed: ⟨η ⊗ ω, U ξ⟩ = 0 for ξ in the unit puncture S of the fine ring and
+η orthogonal to the unit puncture S′ of the predecessor (that is, V maps the orthogonal complement of S′ into the orthogonal complement of S). Then the zero-detail part of U ξ lies in S′ ⊗ ω.
+`compress` is the general step: if the form of B is at least v on the vectors U x, x ∈ S, orthogonal to a subspace R, then the form of D is at least (1 + ε)⁻¹(1 + v) − 1 on the vectors of S orthogonal to
+P = U†R, and dim P ≤ dim R. No self-adjointness of D or B is assumed beyond the Loewner inequality. `tensor`: a vector z of E ⊗ F whose zero-detail part z₀ (defined by ⟨η, z₀⟩ = ⟨η ⊗ ω, z⟩) lies in S′ and is
+orthogonal to P′ has ⟨z, Bz⟩ ≥ w‖z₀‖² + c‖z − z₀ ⊗ ω‖² ≥ min(w, c)‖z‖²; the predecessor must be nonnegative (D′ ≥ 0), as the source says, because the positive-detail part carries all of E. `step` is `compress`
+with R = P′ ⊗ ω and `tensor`. `chain`: by induction the bound at stage k is at least (∏_{j<k}(1 + ε_j))⁻¹(1 + w_*) − 1, using min(1 + w_k, 1 + c_k) ≥ (∏_{j<k}(1 + ε_j))⁻¹(1 + w_*) since the product is at least 1
+and 1 + w_* ≥ 0; then r ≤ (∏_{j<k}(1 + ε_j))⁻¹. The source's w′ = r(1 + min(w, γ n_*)) − 1 is the case w_* = min(w, γ n_*), c_k = γ n_k. D_k ≥ 0 for k < L is a hypothesis; it is the conclusion of
+refinement-gap.chain with refinement-gap.simple. Nothing is assumed about D_L beyond the inequality.
+Not here: odd p > 1 (the form argument needs the first power; odd powers need the ordered eigenvalues of the restrictions), and the formula (2) for r (refinement-gap.product).
+Checked by the advisor before the proof: `tensor` on 2355 random instances with random subspaces S′, P′ and w equal to or below the least form value, no violation and the bound attained; the other outputs by
+hand, including P′ = 0, S′ = 0, S′ = E, w < 0 in `tensor` and `step`, L = 0 and ε = 0 in `chain`.'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[output]]
+name = "compress"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (D : K →L[ℂ] K) (B : H →L[ℂ] H) (U : K →L[ℂ] H) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + B) ∘L U ≤ (1 + ε) • (1 + D)) (S : Submodule ℂ K) (R : Submodule ℂ H) (v : ℝ) (hv : ∀ x ∈ S, (∀ y ∈ R, ⟪y, U x⟫_ℂ = 0) → v * ‖x‖ ^ 2 ≤ RCLike.re ⟪U x, B (U x)⟫_ℂ) : ∃ P : Submodule ℂ K, Module.finrank ℂ P ≤ Module.finrank ℂ R ∧ ∀ x ∈ S, (∀ y ∈ P, ⟪y, x⟫_ℂ = 0) → ((1 + ε)⁻¹ * (1 + v) - 1) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ'''
+statement = '''Let $K$, $H$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$, $B\in\BH{H}$, $U\colon K\to H$ linear with $\adj{U}U=\one$, and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$ (\dref{loewner-order}). Let $S\subseteq K$ and $R\subseteq H$ be linear subspaces and $v\in\RR$ such that $v\norm{x}^2\le\RePart\ip{Ux}{BUx}$ for every $x\in S$ with $Ux$ orthogonal to $R$. Then there is a linear subspace $P\subseteq K$ with $\dimn{P}\le\dimn{R}$ such that $\big((1+\varepsilon)^{-1}(1+v)-1\big)\norm{x}^2\le\RePart\ip{x}{Dx}$ for every $x\in S$ orthogonal to $P$.'''
+lean = "CftAnyons.exists_submodule_form_ge_of_compression_le"
+
+[[output]]
+name = "tensor"
+type = '''{E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] (D' : E →L[ℂ] E) (hD' : 0 ≤ D') (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 0 ≤ c) (S' P' : Submodule ℂ E) (w : ℝ) (hw : ∀ x ∈ S', (∀ y ∈ P', ⟪y, x⟫_ℂ = 0) → w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (z : E ⊗[ℂ] F) (hzS : ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, z⟫_ℂ = 0) (hzP : ∀ η ∈ P', ⟪η ⊗ₜ[ℂ] ω, z⟫_ℂ = 0) : min w c * ‖z‖ ^ 2 ≤ RCLike.re ⟪z, (D'.rTensor F + c • N.lTensor E) z⟫_ℂ'''
+statement = '''Let $E$, $F$ be finite-dimensional complex inner product spaces and $E\otimes F$ their tensor product (\dref{tensor-product-space}). Let $D'\in\BH{E}$ with $D'\ge0$, $N\in\BH{F}$ self-adjoint (\dref{self-adjoint}), $\omega\in F$ with $\norm{\omega}=1$, $N\omega=0$ and $\norm{y}^2\le\RePart\ip{y}{Ny}$ for every $y$ orthogonal to $\omega$, and $c\ge0$. Let $S',P'\subseteq E$ be linear subspaces and $w\in\RR$ with $w\norm{x}^2\le\RePart\ip{x}{D'x}$ for every $x\in S'$ orthogonal to $P'$. Let $z\in E\otimes F$ with $\ip{\eta\otimes\omega}{z}=0$ for every $\eta\in\orth{S'}$ and for every $\eta\in P'$. Then $\min(w,c)\norm{z}^2\le\RePart\ip{z}{(D'\otimes\one+c\,\one\otimes N)z}$.'''
+lean = "CftAnyons.tensor_form_ge_of_orthogonal"
+
+[[output]]
+name = "step"
+type = '''{E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D' : E →L[ℂ] E) (hD' : 0 ≤ D') (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) (hN1 : ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ) (c : ℝ) (hc : 0 ≤ c) (S' P' : Submodule ℂ E) (w : ℝ) (hw : ∀ x ∈ S', (∀ y ∈ P', ⟪y, x⟫_ℂ = 0) → w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D' x⟫_ℂ) (D : K →L[ℂ] K) (U : K →L[ℂ] E ⊗[ℂ] F) (hU : U† ∘L U = 1) (ε : ℝ) (hε : 0 ≤ ε) (h : U† ∘L (1 + (D'.rTensor F + c • N.lTensor E)) ∘L U ≤ (1 + ε) • (1 + D)) (S : Submodule ℂ K) (hUS : ∀ ξ ∈ S, ∀ η ∈ S'ᗮ, ⟪η ⊗ₜ[ℂ] ω, U ξ⟫_ℂ = 0) : ∃ P : Submodule ℂ K, Module.finrank ℂ P ≤ Module.finrank ℂ P' ∧ ∀ x ∈ S, (∀ y ∈ P, ⟪y, x⟫_ℂ = 0) → ((1 + ε)⁻¹ * (1 + min w c) - 1) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ'''
+statement = '''Let $E$, $F$, $D'$, $N$, $\omega$, $c$, $S'$, $P'$ and $w$ be as in `tensor`, and $B=D'\otimes\one+c\,\one\otimes N$. Let $K$ be a finite-dimensional complex inner product space, $D\in\BH{K}$, $U\colon K\to E\otimes F$ linear with $\adj{U}U=\one$, and $\varepsilon\ge0$ with $\adj{U}(\one+B)U\le(1+\varepsilon)(\one+D)$. Let $S\subseteq K$ be a linear subspace with $\ip{\eta\otimes\omega}{U\xi}=0$ for all $\xi\in S$ and $\eta\in\orth{S'}$. Then there is a linear subspace $P\subseteq K$ with $\dimn{P}\le\dimn{P'}$ such that $\big((1+\varepsilon)^{-1}(1+\min(w,c))-1\big)\norm{x}^2\le\RePart\ip{x}{Dx}$ for every $x\in S$ orthogonal to $P$.'''
+lean = "CftAnyons.refinement_rank_step"
+
+[[output]]
+name = "chain"
+type = '''(L : ℕ) (K F : ℕ → Type*) [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] [∀ k, NormedAddCommGroup (F k)] [∀ k, InnerProductSpace ℂ (F k)] [∀ k, FiniteDimensional ℂ (F k)] (D : ∀ k, K k →L[ℂ] K k) (N : ∀ k, F k →L[ℂ] F k) (ω : ∀ k, F k) (U : ∀ k, K (k + 1) →L[ℂ] K k ⊗[ℂ] F k) (c ε : ℕ → ℝ) (S : ∀ k, Submodule ℂ (K k)) (P₀ : Submodule ℂ (K 0)) (w wstar r : ℝ) (hD : ∀ k < L, 0 ≤ D k) (hN : ∀ k < L, IsSelfAdjoint (N k)) (hω : ∀ k < L, ‖ω k‖ = 1) (hNω : ∀ k < L, N k (ω k) = 0) (hN1 : ∀ k < L, ∀ y, ⟪ω k, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N k y⟫_ℂ) (hU : ∀ k < L, (U k)† ∘L U k = 1) (hε : ∀ k < L, 0 ≤ ε k) (hstep : ∀ k < L, (U k)† ∘L (1 + ((D k).rTensor (F k) + c k • (N k).lTensor (K k))) ∘L U k ≤ (1 + ε k) • (1 + D (k + 1))) (hUS : ∀ k < L, ∀ ξ ∈ S (k + 1), ∀ η ∈ (S k)ᗮ, ⟪η ⊗ₜ[ℂ] ω k, U k ξ⟫_ℂ = 0) (hbase : ∀ x ∈ S 0, (∀ y ∈ P₀, ⟪y, x⟫_ℂ = 0) → w * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D 0 x⟫_ℂ) (hwstar : 0 ≤ wstar) (hw : wstar ≤ w) (hc : ∀ k < L, wstar ≤ c k) (hr0 : 0 < r) (hr : r * ∏ k ∈ Finset.range L, (1 + ε k) ≤ 1) : ∀ k ≤ L, ∃ P : Submodule ℂ (K k), Module.finrank ℂ P ≤ Module.finrank ℂ P₀ ∧ ∀ x ∈ S k, (∀ y ∈ P, ⟪y, x⟫_ℂ = 0) → (r * (1 + wstar) - 1) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D k x⟫_ℂ'''
+statement = '''Let $L\ge0$. For $0\le k\le L$ let $K_k$ be a finite-dimensional complex inner product space, $D_k\in\BH{K_k}$ and $S_k\subseteq K_k$ a linear subspace. For $0\le k<L$ let $D_k\ge0$, let $F_k$, $N_k$, $\omega_k$ be as $F$, $N$, $\omega$ in `tensor`, $c_k\in\RR$, $\varepsilon_k\ge0$ and $U_k\colon K_{k+1}\to K_k\otimes F_k$ linear with $\adj{U_k}U_k=\one$, $\adj{U_k}(\one+D_k\otimes\one+c_k\,\one\otimes N_k)U_k\le(1+\varepsilon_k)(\one+D_{k+1})$ and $\ip{\eta\otimes\omega_k}{U_k\xi}=0$ for all $\xi\in S_{k+1}$ and $\eta\in\orth{S_k}$. Let $P_0\subseteq K_0$ be a linear subspace and $w\in\RR$ with $w\norm{x}^2\le\RePart\ip{x}{D_0x}$ for every $x\in S_0$ orthogonal to $P_0$. Let $0\le w_*\le w$ with $w_*\le c_k$ for all $k<L$, and $r>0$ with $r\prod_{k<L}(1+\varepsilon_k)\le1$. Then for every $k\le L$ there is a linear subspace $P\subseteq K_k$ with $\dimn{P}\le\dimn{P_0}$ such that $(r(1+w_*)-1)\norm{x}^2\le\RePart\ip{x}{D_kx}$ for every $x\in S_k$ orthogonal to $P$.'''
+lean = "CftAnyons.refinement_rank_chain"
+
+[[output]]
+name = "count"
+type = '''{K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D : K →L[ℂ] K) (S P Q : Submodule ℂ K) (v : ℝ) (hP : ∀ x ∈ S, (∀ y ∈ P, ⟪y, x⟫_ℂ = 0) → v * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ) (hQS : Q ≤ S) (hQ : ∀ x ∈ Q, x ≠ 0 → RCLike.re ⟪x, D x⟫_ℂ < v * ‖x‖ ^ 2) : Module.finrank ℂ Q ≤ Module.finrank ℂ P'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $D\in\BH{K}$, $S,P,Q\subseteq K$ linear subspaces and $v\in\RR$. Assume $v\norm{x}^2\le\RePart\ip{x}{Dx}$ for every $x\in S$ orthogonal to $P$, and $Q\subseteq S$ with $\RePart\ip{x}{Dx}<v\norm{x}^2$ for every $x\in Q$, $x\ne0$. Then $\dimn{Q}\le\dimn{P}$.'''
+lean = "CftAnyons.finrank_le_of_form_lt_of_form_ge"
+
+[[output]]
+name = "split"
+type = '''{K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (S : Submodule ℂ K) (hS : ∀ x ∈ S, D x ∈ S) (v : ℝ) : ∃ P : Submodule ℂ K, P ≤ S ∧ (∀ x ∈ P, D x ∈ P) ∧ (∀ x ∈ P, x ≠ 0 → RCLike.re ⟪x, D x⟫_ℂ < v * ‖x‖ ^ 2) ∧ ∀ x ∈ S, (∀ y ∈ P, ⟪y, x⟫_ℂ = 0) → v * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, D x⟫_ℂ'''
+statement = '''Let $K$ be a finite-dimensional complex inner product space, $D\in\BH{K}$ self-adjoint, $S\subseteq K$ a linear subspace with $DS\subseteq S$ and $v\in\RR$. Then there is a linear subspace $P\subseteq S$ with $DP\subseteq P$ such that $\RePart\ip{x}{Dx}<v\norm{x}^2$ for every $x\in P$, $x\ne0$, and $v\norm{x}^2\le\RePart\ip{x}{Dx}$ for every $x\in S$ orthogonal to $P$.'''
+lean = "CftAnyons.exists_submodule_form_lt_and_form_ge"

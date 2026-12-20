@@ -1,0 +1,83 @@
+Let $f_p(x)=(1+\abs{x})^{-p}$ for $x\in\RR$ and an integer $p\ge0$. This function is continuous and positive, and
+$W_p=f_p(D)$. For $p=0$ it is the constant $1$.
+
+\paragraph{A function of $D$ on an eigenvector.} Let $D$ be self-adjoint on the finite-dimensional space $K$, let
+$f\colon\RR\to\RR$ be continuous and let $D\xi=e\xi$ with $e\in\RR$. Then $f(D)\xi=f(e)\xi$. To see this, let
+$\varepsilon>0$ and choose $\rho>0$ with $\abs{f(x)-f(e)}\le\varepsilon$ for $\abs{x-e}<\rho$. Let
+$d(x)=\max(\abs{x-e},\rho)$,
+\[
+ u(x)=\big(f(x)-f(e)\big)(x-e)\,d(x)^{-2},\qquad
+ r(x)=\big(f(x)-f(e)\big)\big(1-(x-e)^2d(x)^{-2}\big).
+\]
+Both are continuous, since $d$ is continuous and at least $\rho$, and $f(x)=f(e)+u(x)(x-e)+r(x)$. If
+$\abs{x-e}\ge\rho$ then $r(x)=0$. Otherwise the second factor of $r(x)$ is in $[0,1]$ and the first is at most
+$\varepsilon$ in modulus. So $\abs{r}\le\varepsilon$ everywhere. The sum rule, the product rule, the rule for polynomials
+and the norm bound of \tref{mathlib-cfc-calculus} give
+\[
+ f(D)=f(e)\one+u(D)(D-e\one)+r(D),\qquad\norm{r(D)}\le\varepsilon .
+\]
+Since $(D-e\one)\xi=0$, $\norm{f(D)\xi-f(e)\xi}\le\varepsilon\norm{\xi}$ for every $\varepsilon>0$, which is the claim.
+
+\paragraph{Proof of \textbf{weighted}.} With $f=f_p$ this says $W_p\xi=(1+\abs{e})^{-p}\xi$. Hence
+$X\xi=(1+\abs{e})^pXW_p\xi$, and the bound follows from $\norm{XW_p\xi}\le\norm{XW_p}\norm{\xi}$.
+
+\paragraph{Proof of \textbf{near}.} The hypothesis gives $0\le\eta\norm{\zeta}$ with $\norm{\zeta}>0$, so $\eta\ge0$. The
+subspace $S$ with the inner product of $K'$ is a finite-dimensional inner product space. It is invariant under $D'$, and
+the restriction of $D'$ to $S$ is self-adjoint, because $\ip{x}{D'y}=\ip{D'x}{y}$ holds in particular for $x,y\in S$.
+By \tref{mathlib-selfadjoint-eigenbasis} there are an orthonormal basis $(v_i)$ of $S$ and real $\lambda_i$ with
+$D'v_i=\lambda_iv_i$. Write $\zeta=\sum_ic_iv_i$. Then
+\[
+ \norm{\zeta}^2=\sum_i\abs{c_i}^2,\qquad \norm{D'\zeta-e\zeta}^2=\sum_i\abs{\lambda_i-e}^2\abs{c_i}^2 .
+\]
+Suppose $\abs{\lambda_i-e}>\eta$ for every $i$. As $\eta\ge0$, $\abs{\lambda_i-e}^2>\eta^2$ for every $i$. Some $c_i$ is
+not $0$, because $\zeta\ne0$, so the second sum is strictly larger than $\eta^2\norm{\zeta}^2$. This contradicts
+$\norm{D'\zeta-e\zeta}\le\eta\norm{\zeta}$. So some $i$ has $\abs{\lambda_i-e}\le\eta$, and $e'=\lambda_i$, $\zeta'=v_i$
+are as required.
+
+\paragraph{Proof of \textbf{step}.} Let $X=D'V-VD$. Since $D\xi=e\xi$, $X\xi=D'V\xi-eV\xi$. By \textbf{weighted}, the
+hypothesis on $\delta$ and $\norm{V\xi}=\norm{\xi}$ (\dref{isometry}),
+\[
+ \norm{D'V\xi-eV\xi}\le\norm{XW_p}\,(1+\abs{e})^p\,\norm{\xi}\le\delta(1+\abs{e})^p\,\norm{V\xi}.
+\]
+The vector $V\xi$ lies in $S$ and is not $0$, as its norm is $\norm{\xi}>0$. Apply \textbf{near} with $\zeta=V\xi$ and
+$\eta=\delta(1+\abs{e})^p$.
+
+\paragraph{Proof of \textbf{bottom}.} The number $e'$ of \textbf{step} is an eigenvalue of $D'$ with an eigenvector in
+$S$, so $e'=b'$ or $e'\ge G$. Since $e'\le e+\delta(1+\abs{e})^p<G$, it is $b'$, and \textbf{step} bounds its distance
+from $e$.
+
+\paragraph{Proof of \textbf{difference}.} For each sign $s$, \textbf{bottom} with $S_s$, $e=b_s$, $\xi_s$, $b'_s$ and
+$G_s$ gives $\abs{b'_s-b_s}\le\delta(1+\abs{b_s})^p$. As $(b'_--b'_+)-(b_--b_+)=(b'_--b_-)-(b'_+-b_+)$, the triangle
+inequality gives the claim.
+
+\paragraph{Proof of \textbf{arithmetic}.} Subtract the two splittings:
+$(n-m)\mu=(b'_--b_-)-(b'_+-b_+)$, so $\abs{(n-m)\mu}\le2\kappa$. From $2m\le n$ we have $n\le2(n-m)$. Since
+$\abs{\mu}\ge0$,
+\[
+ n\abs{\mu}\le2(n-m)\abs{\mu}\le2\abs{(n-m)\mu}\le4\kappa .
+\]
+No sign of $m$, $n$ or $\mu$ was used.
+
+\paragraph{Proof of \textbf{separation}.} The number $\delta$ bounds a norm, so $\delta\ge0$. For each sign $s$,
+$\abs{b_s}\le B$ gives $\delta(1+\abs{b_s})^p\le\delta(1+B)^p$, and therefore
+\[
+ b_s+\delta(1+\abs{b_s})^p\le B+\delta(1+B)^p<G .
+\]
+So \textbf{bottom} applies to $S_s$, $e=b_s$, $\xi_s$ and $b'_s$, and gives
+$\abs{b'_s-b_s}\le\delta(1+\abs{b_s})^p\le\delta(1+B)^p$. Now \textbf{arithmetic} with $\kappa=\delta(1+B)^p$ is the
+claim.
+
+\paragraph{Proof of \textbf{numbers}.} Here $(1+B)^3=(19/10)^3=6859/1000$. From $\delta\le\tfrac12$,
+\[
+ \tfrac9{10}+\tfrac{6859}{1000}\,\delta\le\tfrac9{10}+\tfrac{6859}{2000}=\tfrac{8659}{2000}<\tfrac{28}5 .
+\]
+So \textbf{separation} applies and gives $n\abs{\mu}\le\tfrac{6859}{250}\,\delta$. This is at most $28\,\delta$, because
+$6859\le28\cdot250$ and $\delta\ge0$.
+
+\paragraph{Proof of \textbf{vanishing}.} If $\mu\ne0$, take $N=C/\abs{\mu}+1$ and $n\ge N$ with $n\abs{\mu}\le C$. Then
+$n\abs{\mu}\ge C+\abs{\mu}>C$, a contradiction.
+
+\paragraph{Degenerate cases.} If $S=0$ there is no nonzero vector in $S$, so \textbf{near} and \textbf{step} have no
+instance. For $p=0$ all the factors $(1+\abs{e})^p$ are $1$ and the proofs are unchanged. For $\delta=0$ the coarse
+eigenvalue is itself a fine eigenvalue in $S$. For $n\le0$, in particular for $m=n=0$, the bound on $n\abs{\mu}$ says
+nothing about $\mu$.
