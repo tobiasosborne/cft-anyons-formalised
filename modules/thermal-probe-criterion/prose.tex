@@ -1,0 +1,100 @@
+Let a heat limit be given (\dref{heat-limit}) and let $(B_i)$ be a bounded family of probes with weak physical limit $b$
+(\dref{probe-family}). ``Eventually'' means for all $i$ in some member of the filter $l$. The filter is arbitrary. If it is trivial,
+every eventual statement is true. If it is nontrivial, every eventual statement is true for at least one $i$. We show that the
+conditions (a) thermal continuity, (b) no escape to high energy, (c) full output convergence to $b$ and (d) weak convergence of the
+two squares are equivalent.
+
+\paragraph{The known implications.}
+The inputs below hold for every filter.
+\begin{itemize}
+\item (a) $\Leftrightarrow$ (b) is \mref{thermal-escape-test.equivalence}. It needs only that $(B_i)$ is bounded.
+\item (b) $\Rightarrow$ (c) is \mref{output-from-bands.escape}. It needs that $(B_i)$ is bounded and has the weak limit $b$.
+\item (c) $\Leftrightarrow$ (d). For a bounded family, \mref{output-from-bands.squares} says that (c) holds if and only if $B_i$ has
+the weak limit $b$ and (d) holds. The first of these is a hypothesis here.
+\end{itemize}
+It remains to prove (c) $\Rightarrow$ (a). This will use neither the weak limit nor a separate bound on $(B_i)$.
+
+\paragraph{The integrand of the thermal defect.}
+Let $K$ be a finite-dimensional complex inner product space, $Q\in\BH{K}$ injective with $0\le Q\le\one$, and $C\in\BH{K}$. For $t\in\RR$ let
+\[
+V(t)=\ttr{Q}{t}{C}-C=\Ug{Q}{t}C\,\Ug{Q}{-t}-C,\qquad h(t)=\Tr\big(Q\,\adj{V(t)}V(t)\big)\in\CC .
+\]
+By \dref{thermal-defect}, $\thd{Q}{\delta}{C}=\frac1{2\delta}\int_{-\delta}^{\delta}\RePart h(t)\,dt$ for $\delta>0$. The trace is
+nonnegative, so the real part only records that the integrand is a real number. We do not use this.
+
+\emph{The function $h$ vanishes at $0$.} By \mref{strip-generator-calculus.basic} the operators $\Ug{Q}{t}$ are unitary and
+$\Ug{Q}{s+t}=\Ug{Q}{s}\Ug{Q}{t}$. So $\Ug{Q}{0}=\Ug{Q}{0}\Ug{Q}{0}$, and $\Ug{Q}{0}=\one$ because $\Ug{Q}{0}$ is invertible. Hence $V(0)=0$ and
+$h(0)=0$.
+
+\emph{The function $h$ is continuous on $\RR$.} First, if $y\colon\RR\to K$ is continuous, then so is $t\mapsto\Ug{Q}{t}y(t)$. Indeed
+$\Ug{Q}{t}$ is isometric, so
+\[
+\norm{\Ug{Q}{t}y(t)-\Ug{Q}{s}y(s)}\le\norm{y(t)-y(s)}+\norm{\Ug{Q}{t}y(s)-\Ug{Q}{s}y(s)},
+\]
+and for fixed $s$ both terms tend to $0$ as $t\to s$, the second one by \mref{output-words.continuity} for the vector $y(s)$. Let $v\in K$. By
+\mref{output-words.continuity}, $t\mapsto\Ug{Q}{-t}v$ is continuous, hence so are $t\mapsto C\,\Ug{Q}{-t}v$ and, by what we just
+proved, $t\mapsto V(t)v$. Now take an orthonormal basis $(e_k)$ of $K$, which is finite, and is empty if $K=0$. By
+\tref{mathlib-trace-orthonormal-basis} and $\adj{Q}=Q$,
+\[
+h(t)=\sum_k\ip{e_k}{Q\,\adj{V(t)}V(t)e_k}=\sum_k\ip{V(t)Qe_k}{V(t)e_k}.
+\]
+This is a finite sum of continuous functions.
+
+\emph{A bound on $h$ bounds the defect.} Let $\delta>0$, $c\ge0$ and $\abs{h(t)}\le c$ for all $t\in(-\delta,\delta]$. Then
+\[
+\abs{\thd{Q}{\delta}{C}}\le\frac1{2\delta}\cdot c\cdot2\delta=c .
+\]
+The integral exists as an ordinary integral since $h$ is continuous. The estimate itself does not depend on this. It holds also with the
+convention that the integral of a function that is not integrable is $0$.
+
+\paragraph{The integrands converge uniformly.}
+Let $C_i\in\BH{K_i}$ be any family that converges in full output to some $c\in\BH{\Hlim}$, with a one-point set of parameters. Let
+$h_i$ be the function $h$ above for $K=K_i$, $Q=X_i$, $C=C_i$. Let $\Theta=[-1,1]$. We claim that there is a function
+$\varphi\colon\Theta\to\CC$ such that for every $\eta>0$, eventually $\abs{h_i(t)-\varphi(t)}<\eta$ for all $t\in\Theta$ at once.
+
+By \mref{output-words.translate} with $T=1$, $\ttr{X_i}{t}{C_i}$ converges to $\ttr{X}{t}{c}$ in full output, uniformly on the product
+of the point with $\Theta$. By \mref{output-words.reindex} along the map $t\mapsto(\ast,t)$ the parameter set may be replaced by $\Theta$. By the
+same output along the constant map $\Theta\to\{\ast\}$, the family $C_i$, regarded as a family over $\Theta$ that does not depend on $t$,
+converges to $c$ in full output, uniformly on $\Theta$. By \mref{output-words.sub},
+\[
+V_i(t)=\ttr{X_i}{t}{C_i}-C_i\quad\text{converges to}\quad v(t)=\ttr{X}{t}{c}-c
+\]
+in full output, uniformly on $\Theta$. By \mref{output-words.adjoint} the same holds for $\adj{V_i(t)}$ and $\adj{v(t)}$. By
+\mref{output-words.product}, $\adj{V_i(s)}V_i(t)$ converges to $\adj{v(s)}v(t)$ in full output, uniformly for
+$(s,t)\in\Theta\times\Theta$. By \mref{output-words.reindex} along the diagonal $t\mapsto(t,t)$, finally, $W_i(t)=\adj{V_i(t)}V_i(t)$
+converges to $w(t)=\adj{v(t)}v(t)$ in full output, uniformly on $\Theta$.
+
+Let $(u_n)$ be an orthonormal basis of $\Hlim$ in the sense of Hilbert spaces (\tref{mathlib-exists-hilbert-basis}). It may be
+uncountable, and it is empty if $\Hlim=0$. By \mref{heat-trace.scalar} the sum $\varphi(t)=\sum_n\ip{u_n}{Xw(t)u_n}$ converges absolutely for
+$t\in\Theta$, and $\Tr(X_iW_i(t))\to\varphi(t)$ along $l$, uniformly on $\Theta$. Since $h_i(t)=\Tr(X_iW_i(t))$, this is the claim.
+
+\paragraph{The defects are small.}
+Let $C_i$, $c$, $h_i$ and $\varphi$ be as before and let $\varepsilon>0$. We claim that there is $\delta_0>0$ such that for every
+$\delta\in(0,\delta_0)$, eventually $\thd{X_i}{\delta}{C_i}\le\varepsilon$.
+
+If $l$ is trivial, take $\delta_0=1$. Let $l$ be nontrivial. Eventually
+\begin{equation*}
+\abs{h_i(t)-\varphi(t)}<\varepsilon/3\quad\text{for all }t\in[-1,1]. \tag{$*$}
+\end{equation*}
+So there is at least one index $i_0$ with $(*)$. We fix it. The function $h_{i_0}$ is continuous with $h_{i_0}(0)=0$, so there is
+$\delta_1>0$ with $\abs{h_{i_0}(t)}<\varepsilon/3$ for $\abs{t}<\delta_1$. Put $\delta_0=\min(1,\delta_1)$. This number depends on
+$\varepsilon$ and $i_0$, but not on any other index. Let $i$ be any index with $(*)$ and $\abs{t}<\delta_0$. Then
+\[
+\abs{h_i(t)}\le\abs{h_i(t)-\varphi(t)}+\abs{\varphi(t)-h_{i_0}(t)}+\abs{h_{i_0}(t)}<\varepsilon .
+\]
+Let $\delta\in(0,\delta_0)$. All $t\in(-\delta,\delta]$ have $\abs{t}<\delta_0$. By the bound on the defect,
+$\thd{X_i}{\delta}{C_i}\le\varepsilon$ for every $i$ with $(*)$, that is, eventually.
+
+The index $i_0$ replaces the continuity of $\varphi$ at $0$. We never need to know anything about $\varphi$, and the filter need not have
+a countable base.
+
+\paragraph{From (c) to (a).}
+Let $(B_i)$ converge to $b$ in full output. By \mref{output-words.adjoint}, $(\adj{B_i})$ converges to $\adj{b}$ in full output. Let
+$\varepsilon>0$. The last paragraph with $\varepsilon/2$ gives a number $\delta_0'$ for $C_i=B_i$ and a number $\delta_0''$ for
+$C_i=\adj{B_i}$. Let $\delta_0=\min(\delta_0',\delta_0'')>0$ and $\delta\in(0,\delta_0)$. Eventually both defects are at most
+$\varepsilon/2$, so
+\[
+\thd{X_i}{\delta}{B_i}+\thd{X_i}{\delta}{\adj{B_i}}\le\varepsilon .
+\]
+This is \dref{thermal-continuity}, with its order of quantifiers: $\delta_0$ was chosen from $\varepsilon$, and the eventual set of indices
+after $\delta$. With the known implications, (a) to (d) are equivalent.
