@@ -389,4 +389,5 @@ import CftAnyons.Results.Reconstruction.PurityGap
 import CftAnyons.Results.Reconstruction.RefinementGap
 import CftAnyons.Results.Reconstruction.RefinementHeat
 import CftAnyons.Results.Reconstruction.RefinementHeatStep
+import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
