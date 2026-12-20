@@ -168,4 +168,61 @@ theorem trace_parity_comp_exp_eq_zero_of_anticommute {H : Type*} [NormedAddCommG
       exact LinearMap.trace_mul_comm ℂ (↑(A * U) : H →ₗ[ℂ] H) (↑(↑U⁻¹ : H →L[ℂ] H))
     _ = _ := by rw [hconj, toLinearMap_neg, map_neg]
 
+/-- A parity flip maps a joint eigenspace into the joint eigenspace of opposite parity. -/
+private theorem mapsTo_joint_eigenspace_of_anticommute {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] {S P T : H →L[ℂ] H} (hTS : Commute T S)
+    (hTP : T * P = -(P * T)) (e z : ℂ)
+    (x : ↥(Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓
+      Module.End.eigenspace (P : H →ₗ[ℂ] H) z)) :
+    T (x : H) ∈ Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓
+      Module.End.eigenspace (P : H →ₗ[ℂ] H) (-z) := by
+  refine ⟨mapsTo_eigenspace_of_commute hTS e _ x.property.1, ?_⟩
+  have hx : P (x : H) = z • (x : H) := Module.End.mem_eigenspace_iff.mp x.property.2
+  have h : T (P (x : H)) = -P (T (x : H)) := DFunLike.congr_fun hTP (x : H)
+  apply Module.End.mem_eigenspace_iff.mpr
+  change P (T (x : H)) = -z • T (x : H)
+  rw [← neg_neg (P (T (x : H))), ← h, hx, map_smul, neg_smul]
+
+/-- An invertible parity flip pairs the joint eigenspaces at every eigenvalue.
+`module: parity-sector-gap.pairing` -/
+theorem finrank_eigenspace_inf_parity_eq_of_anticommute {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (S P T : H →L[ℂ] H) (hT : IsUnit T) (hTS :
+    Commute T S) (hTP : T ∘L P = -(P ∘L T)) (e : ℂ) : Module.finrank ℂ ↥(Module.End.eigenspace (S
+    : H →ₗ[ℂ] H) e ⊓ Module.End.eigenspace (P : H →ₗ[ℂ] H) 1) = Module.finrank ℂ
+    ↥(Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓ Module.End.eigenspace (P : H →ₗ[ℂ] H) (-1)) := by
+  obtain ⟨U, rfl⟩ := hT
+  change (U : H →L[ℂ] H) * P = -(P * U) at hTP
+  have hInv : (↑U⁻¹ : H →L[ℂ] H) * P = -(P * ↑U⁻¹) := by
+    calc
+      (↑U⁻¹ : H →L[ℂ] H) * P = (↑U⁻¹ : H →L[ℂ] H) * ((P * U) * ↑U⁻¹) := by
+        rw [mul_assoc, Units.mul_inv, mul_one]
+      _ = -(P * ↑U⁻¹) := by
+        rw [← neg_eq_iff_eq_neg, ← mul_neg, ← neg_mul, ← hTP, ← mul_assoc, ← mul_assoc,
+          Units.inv_mul, one_mul]
+  let Vp := Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓
+    Module.End.eigenspace (P : H →ₗ[ℂ] H) 1
+  let Vm := Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓
+    Module.End.eigenspace (P : H →ₗ[ℂ] H) (-1)
+  let f : Vp →ₗ[ℂ] Vm := LinearMap.codRestrict Vm
+    ((↑(U : H →L[ℂ] H) : H →ₗ[ℂ] H).domRestrict Vp)
+    (mapsTo_joint_eigenspace_of_anticommute hTS hTP e 1)
+  let g : Vm →ₗ[ℂ] Vp := LinearMap.codRestrict Vp
+    ((↑(↑U⁻¹ : H →L[ℂ] H) : H →ₗ[ℂ] H).domRestrict Vm)
+    (by
+      change ∀ x : Vm, (↑U⁻¹ : H →L[ℂ] H) (x : H) ∈ Vp
+      simpa only [Vp, neg_neg] using
+        mapsTo_joint_eigenspace_of_anticommute hTS.units_inv_left hInv e (-1))
+  have hgf : Function.LeftInverse g f := by
+    intro x
+    apply Subtype.ext
+    change ((↑U⁻¹ : H →L[ℂ] H) * U) (x : H) = x
+    rw [Units.inv_mul, one_apply_eq_self]
+  have hfg : Function.LeftInverse f g := by
+    intro x
+    apply Subtype.ext
+    change ((U : H →L[ℂ] H) * ↑U⁻¹) (x : H) = x
+    rw [Units.mul_inv, one_apply_eq_self]
+  exact le_antisymm (LinearMap.finrank_le_finrank_of_injective hgf.injective)
+    (LinearMap.finrank_le_finrank_of_injective hfg.injective)
+
 end CftAnyons
