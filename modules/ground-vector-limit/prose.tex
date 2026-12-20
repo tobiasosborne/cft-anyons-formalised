@@ -3,8 +3,9 @@ function $f$, continuous on $\Sigma_Q$, in the functional calculus of \tref{math
 $[s,\infty)$ and $0$ on $(-\infty,s)$. ``Eventually'' means for all $i$ in some member of the filter $l$, which is arbitrary. If it is trivial, for
 instance because the index set is empty, every limit along it holds.
 
-The idea is this. A heat of finite trace norm has only finitely many spectral points above $1/2$, so the simple eigenvalue $1$ of the limit
-heat is isolated by some threshold $s<1$. The bands at $s$ converge in norm, and norm convergence of projections onto lines is convergence of
+The idea is this. Let $\nu$ be the largest eigenvalue of the limit heat, and let it be simple. It need not be $1$, because a common shift may
+be needed to bring the finite heats below $\one$. A heat of finite trace norm has only finitely many spectral points above $\nu/2$, so $\nu$ is
+isolated by some threshold $s<\nu$. The bands at $s$ converge in norm, and norm convergence of projections onto lines is convergence of
 the lines.
 
 \paragraph{Bands.}
@@ -26,31 +27,41 @@ We also use the following. If $E$ is any projection, $u$ is a unit vector with $
 $E\xi=\ip{u}{\xi}u$. For if $E\xi=cu$, then $c=\ip{u}{E\xi}=\ip{Eu}{\xi}=\ip{u}{\xi}$.
 
 \paragraph{The vacuum is isolated.}
-Let $X$ and $\Omega$ be as in \textbf{isolated}, so $0\le X\le\one$, $\xtnorm{X}<\infty$ (\dref{extended-trace-norm}), $\norm{\Omega}=1$,
-$X\Omega=\Omega$, and all fixed vectors of $X$ are multiples of $\Omega$. By \mref{heat-bands.regular} at $r=1/2$ there are finitely many
-points of $\Sigma_X$ in $[1/2,1)$. Let $m$ be the largest of these points and of $1/2$, and let $s=(m+1)/2$. Then $1/2<s<1$ and no point of
-$\Sigma_X$ lies in $[s,1)$. In particular $s\notin\Sigma_X$, and every $x\in\Sigma_X$ satisfies $x<s$ or $x=1$.
+Let $X$, $\nu$ and $\Omega$ be as in \textbf{isolated}, so $0\le X\le\one$, $\xtnorm{X}<\infty$ (\dref{extended-trace-norm}), $\nu>0$,
+$X\le\nu\one$, $\norm{\Omega}=1$, $X\Omega=\nu\Omega$, and every $\xi$ with $X\xi=\nu\xi$ is a multiple of $\Omega$. Then
+$\nu=\ip{\Omega}{X\Omega}\le1$. By \mref{heat-bands.regular} at $r=\nu/2$ there are finitely many points of $\Sigma_X$ in $[\nu/2,\nu)$. Let
+$m$ be the largest of these points and of $\nu/2$, and let $s=(m+\nu)/2$. Then $\nu/2<s<\nu\le1$ and no point of $\Sigma_X$ lies in
+$[s,\nu)$. In particular $s\notin\Sigma_X$. By \tref{mathlib-cfc-order}, $X\le\nu\one$ gives $x\le\nu$ for all $x\in\Sigma_X$. So every
+$x\in\Sigma_X$ satisfies $x<s$ or $x=\nu$.
 
-Let $E=\band{X}{s}$. The function $(1-x)\chi_s(x)$ vanishes on $\Sigma_X$, so $(\one-X)E=0$. Thus $X(E\xi)=E\xi$ for every $\xi$, and $E\xi$ is
-a multiple of $\Omega$. The fact on eigenvectors with $y=1$ gives $E\Omega=\Omega$. Therefore $E\xi=\ip{\Omega}{\xi}\Omega$ for every $\xi$. If
+Let $E=\band{X}{s}$. The function $(\nu-x)\chi_s(x)$ vanishes on $\Sigma_X$, so $(\nu\one-X)E=0$. Thus $X(E\xi)=\nu E\xi$ for every $\xi$, and
+$E\xi$ is a multiple of $\Omega$. The fact on eigenvectors with $y=\nu$ gives $E\Omega=\Omega$. Therefore $E\xi=\ip{\Omega}{\xi}\Omega$ for every $\xi$. If
 $\ip{\Omega}{\xi}=0$, then $E\xi=0$, and the gap gives $\RePart\ip{\xi}{X\xi}\le s\norm{\xi}^2$. This proves \textbf{isolated}.
 
 \paragraph{The largest eigenvalues.}
-From now on let a \dref{heat-limit} with $X_i$, $X$, $j_i$, $J$ be given, with $\Omega$, $\omega_i$ and $\mu_i$ as in \textbf{ground}. Fix the
-number $s$ just found for $X$. It does not depend on $i$.
+From now on let a \dref{heat-limit} with $X_i$, $X$, $j_i$, $J$ be given, with $\nu$, $\Omega$, $\omega_i$ and $\mu_i$ as in \textbf{ground}.
+Here $\nu>0$ is not assumed, but it follows. Since $0\le X\le\one$, $\nu=\ip{\Omega}{X\Omega}$ lies in $[0,1]$. If $\nu=0$, then
+$X\Omega=0$, and $\Omega=0$ because $X$ is injective, which contradicts $\norm{\Omega}=1$. So $0<\nu\le1$, and \textbf{isolated} applies to
+$X$ and $\nu$. Fix the number $s$ found there. It does not depend on $i$, and $0<s<\nu\le1$.
 
-Since $\mu_i=\ip{\omega_i}{X_i\omega_i}$ and $0\le X_i\le\one$, we have $0\le\mu_i\le1$. Let $S_i=j_iX_i\adj{j_i}$ and $S=JX\adj{J}$. By
-\mref{heat-functions.consequences}, $\norm{S_i-S}\to0$. As $J$ is an \dref{isometry}, $\adj{J}J=\one$, so $SJ\Omega=JX\Omega=J\Omega$ and
-$\ip{J\Omega}{SJ\Omega}=1$. Let $\psi_i=\adj{j_i}J\Omega$, a vector of norm at most $1$. From $X_i\le\mu_i\one$ and $\mu_i\ge0$,
+Since $\mu_i=\ip{\omega_i}{X_i\omega_i}$ and $0\le X_i$, we have $\mu_i\ge0$. Let $S_i=j_iX_i\adj{j_i}$ and $S=JX\adj{J}$. By
+\mref{heat-functions.consequences}, $\norm{S_i-S}\to0$. As $J$ is an \dref{isometry}, $\adj{J}J=\one$, so $SJ\Omega=JX\Omega=\nu J\Omega$ and
+$\ip{J\Omega}{SJ\Omega}=\nu$. Let $\psi_i=\adj{j_i}J\Omega$, a vector of norm at most $1$. From $X_i\le\mu_i\one$ and $\mu_i\ge0$,
 \[
  \RePart\ip{J\Omega}{S_iJ\Omega}=\RePart\ip{\psi_i}{X_i\psi_i}\le\mu_i\norm{\psi_i}^2\le\mu_i .
 \]
-The left side is at least $1-\norm{S_i-S}$. So $1-\norm{S_i-S}\le\mu_i\le1$, and $\mu_i\to1$.
+The left side is at least $\nu-\norm{S_i-S}$. So $\nu-\norm{S_i-S}\le\mu_i$. For the other direction let $v=j_i\omega_i$, a unit vector with
+$S_iv=j_iX_i\omega_i=\mu_iv$. The vector $\adj{J}v$ has norm at most $1$, so $X\le\nu\one$ and $\nu\ge0$ give
+$\RePart\ip{v}{Sv}=\RePart\ip{\adj{J}v}{X\adj{J}v}\le\nu$. Hence
+\[
+ \mu_i=\ip{v}{S_iv}\le\RePart\ip{v}{Sv}+\norm{S_i-S}\le\nu+\norm{S_i-S} .
+\]
+Together $\abs{\mu_i-\nu}\le\norm{S_i-S}$, and $\mu_i\to\nu$.
 
 \paragraph{The finite bands.}
 Let $E=\band{X}{s}$, $E_i=\band{X_i}{s}$ and $e_i=\norm{j_iE_i\adj{j_i}-JE\adj{J}}$. The range of $E$ is the line through $\Omega$. Since
-$s\notin\Sigma_X$, \mref{heat-bands.bands} gives $e_i\to0$, and eventually $\ran{E_i}$ has dimension one. Also eventually $\mu_i>s$, because
-$s<1$. For such $i$ the fact on eigenvectors, applied to $X_i$ on the finite-dimensional space $K_i$ with $y=\mu_i$, gives
+$0<s\le1$ and $s\notin\Sigma_X$, \mref{heat-bands.bands} gives $e_i\to0$, and eventually $\ran{E_i}$ has dimension one. Also eventually
+$\mu_i>s$, because $\mu_i\to\nu$ and $s<\nu$. For such $i$ the fact on eigenvectors, applied to $X_i$ on the finite-dimensional space $K_i$ with $y=\mu_i$, gives
 $E_i\omega_i=\omega_i$. So $\omega_i$ spans the line $\ran{E_i}$, and
 \begin{equation*}
  \mu_i>s\quad\text{and}\quad E_i\psi=\ip{\omega_i}{\psi}\omega_i\ \text{ for all }\psi\in K_i,\quad\text{eventually.}\tag{$*$}
@@ -82,5 +93,5 @@ $\varepsilon$ for all $A$ with $\norm{A}\le M$ at once. If $M<0$ there is no suc
 \paragraph{Uniqueness of the finite ground vectors.}
 Let $i$ be as in $(*)$ and $\psi\in K_i$. If $\ip{\omega_i}{\psi}=0$, then $E_i\psi=0$, and the gap for $X_i$ gives
 $\RePart\ip{\psi}{X_i\psi}\le s\norm{\psi}^2$. If $X_i\psi=\mu_i\psi$, then the fact on eigenvectors gives $E_i\psi=\psi$, because
-$\mu_i>s$. So $\psi=\ip{\omega_i}{\psi}\omega_i$ is a multiple of $\omega_i$. The threshold $s<1$ is the same for all $i$, and it exists also when
+$\mu_i>s$. So $\psi=\ip{\omega_i}{\psi}\omega_i$ is a multiple of $\omega_i$. The threshold $s\in(0,\nu)$ is the same for all $i$, and it exists also when
 $l$ is trivial. This proves \textbf{unique}.
