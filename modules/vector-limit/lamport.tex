@@ -7,10 +7,17 @@ $\adj{\Lambda_k}\Lambda_k=P_k$ and $P_{k+1}P_k=P_k$ for all $k$, and $P_k\xi\to\
 that $\sum_k\delta_k<\infty$, where $\delta_k=\norm{V_k\Lambda_k-\Lambda_{k+1}P_k}$. Then there is an isometry
 $J\colon\Hlim\to G$ with $j_k\Lambda_k\xi\to J\xi$ for every $\xi\in\Hlim$, and
 $\norm{j_k\Lambda_kP_m-JP_m}\le\sum_{i\ge k}\delta_i$ for all $m\le k$.
+
+\textbf{tower.} Let $\Hst{k}$, $\Cmp{k}$ and $\Step{k}$ for $k\in\NN$ form a \dref{stage-tower} with limit space
+$\Hlim$, let $G$ be a complex Hilbert space and $j_k\colon\Hst{k}\to G$ isometries with $j_{k+1}\Step{k}=j_k$ for all
+$k$. Let $P_k=\adj{\Cmp{k}}\Cmp{k}$ and $\delta_k=\norm{\Step{k}\Cmp{k}-\Cmp{k+1}P_k}$. Then there is an isometry
+$J\colon\Hlim\to G$ with $j_k\Cmp{k}\xi\to J\xi$ for every $\xi\in\Hlim$, and
+$\norm{j_k\Cmp{k}P_m-JP_m}\le\sum_{i\ge k}\delta_i$ for all $m\le k$.
 \end{statement}
 
 \begin{proof}
-The spaces may have any dimension, also $0$. Isometries are linear and need not be surjective. Let
+Steps $\langle1\rangle1$ to $\langle1\rangle9$ are in the setting of \textbf{isometry}, step $\langle1\rangle10$ in
+that of \textbf{tower}. The spaces may have any dimension, also $0$. Isometries are linear and need not be surjective. Let
 $A_k=j_k\Lambda_k\colon\Hlim\to G$, a bounded linear operator, and let $R_k=\sum_{i\in\NN}\delta_{k+i}$, which is the sum
 $\sum_{i\ge k}\delta_i$ of the statement. It converges by $\langle1\rangle4\langle2\rangle1$. The indices $k,l,m,n$ are
 in $\NN$.
@@ -89,7 +96,8 @@ the hypothesis $P_k\xi\to\xi$. The two sequences are equal by $\langle1\rangle2$
 $\norm{A_{k+n}P_m\xi-A_kP_m\xi}\to\norm{JP_m\xi-A_kP_m\xi}$. By $\langle1\rangle4$ every term is at most
 $R_k\norm{\xi}$, which does not depend on $n$, hence so is the limit.
 
-\qedstep{1}
+\step{1}{9} (isometry.) There is an isometry $J\colon\Hlim\to G$ with $j_k\Lambda_k\xi\to J\xi$ for every
+$\xi\in\Hlim$ and $\norm{j_k\Lambda_kP_m-JP_m}\le\sum_{i\ge k}\delta_i$ for all $m\le k$.
 \pf By $\langle1\rangle6$ and $\langle1\rangle7$, $J$ is linear with $\norm{J\xi}=\norm{\xi}$ for all $\xi$, so it is an
 isometry (\dref{isometry}), and $j_k\Lambda_k\xi=A_k\xi\to J\xi$ for every $\xi$. Let $m\le k$. The bounded operator
 $j_k\Lambda_kP_m-JP_m$ satisfies $\norm{(j_k\Lambda_kP_m-JP_m)\xi}\le R_k\norm{\xi}$ for all $\xi\in\Hlim$ by
@@ -97,6 +105,33 @@ $\langle1\rangle8$, and $R_k\ge0$ by $\langle1\rangle4$. So its operator norm is
 $R_k=\sum_{i\ge k}\delta_i$. This includes $\Hlim=0$, where the operator norm is $0\le R_k$. Mathlib:
 \texttt{ContinuousLinearMap.\allowbreak opNorm\_le\_bound}, line 195 of
 \texttt{Analysis/\allowbreak Normed/\allowbreak Operator/\allowbreak Basic.lean}.
+
+\step{1}{10} (tower.) In the setting of \textbf{tower}, the conclusion of \textbf{tower} holds.
+
+\step{2}{1} For every $k$, $P_k=\adj{\Cmp{k}}\Cmp{k}$ is a projection (\dref{projection}).
+\pf $\adj{P_k}=\adj{\Cmp{k}}\Cmp{k}=P_k$. By \dref{stage-tower}, $\Cmp{k}\adj{\Cmp{k}}\Cmp{k}=\Cmp{k}$, so
+$P_kP_k=\adj{\Cmp{k}}(\Cmp{k}\adj{\Cmp{k}}\Cmp{k})=\adj{\Cmp{k}}\Cmp{k}=P_k$.
+
+\step{2}{2} For every $k$, $P_{k+1}P_k=P_k$, and $\sum_k\delta_k<\infty$.
+\pf Both are in \dref{stage-tower}: the first is $P_lP_k=P_k$ at $l=k+1$, the second is the summability of the errors
+with the same operators.
+
+\step{2}{3} For every $\xi\in\Hlim$, $P_k\xi\to\xi$.
+\pf By $\langle2\rangle1$, as in $\langle1\rangle2$,
+$\norm{\Cmp{k}\xi}^2=\ip{\xi}{P_k\xi}=\norm{P_k\xi}^2$, and
+$\norm{\xi-P_k\xi}^2=\norm{\xi}^2-2\RePart\ip{\xi}{P_k\xi}+\norm{P_k\xi}^2=\norm{\xi}^2-\norm{\Cmp{k}\xi}^2$.
+By \dref{stage-comparison}, which a stage tower is, $\norm{\Cmp{k}\xi}\to\norm{\xi}$. So
+$\norm{\xi-P_k\xi}^2\to0$. In Lean this is
+\texttt{StageComparison.\allowbreak tendsto\_norm\_iff\_\allowbreak tendsto\_adjoint\_comp\_self} of
+\texttt{lean/\allowbreak CftAnyons/\allowbreak Defs/\allowbreak StageComparison.lean}.
+
+\qedstep{2}
+\pf $\langle1\rangle9$ with $K_k=\Hst{k}$, $V_k=\Step{k}$, $\Lambda_k=\Cmp{k}$ and $P_k$ as above. Its hypotheses are
+$\langle2\rangle1$, the definition of $P_k$, $\langle2\rangle2$, $\langle2\rangle3$ and the hypothesis
+$j_{k+1}\Step{k}=j_k$. The stages of a stage tower are complete.
+
+\qedstep{1}
+\pf isometry is $\langle1\rangle9$ and tower is $\langle1\rangle10$.
 \end{proof}
 
 \begin{remark}
