@@ -1,0 +1,78 @@
+id = "refinement-cohomology"
+title = "The degree-two cohomology of the relative deformation complex of an exact tower with matched bottoms has dimension at least L − 1"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR108"]
+source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
+source_commit = "fcf0e13"
+lean_module = "CftAnyons.Results.Reconstruction.RefinementCohomology"
+prover = ""
+reviewer = ""
+notes = '''PR108.7 (iii) for a refinement tower, without the lattice. Upstream asked for it on 2026-12-20 (22:10): check q(X_r) = 0 and the bound dim H² ≥ L − 1; keep one shared density direction over the whole tower, exact E = 0, matched bottoms, strict isolation and the splitting and derivative hypotheses explicit; the lower bound is for arbitrary cochains, not for the subset of physical defects.
+The data. ξ⁺_k, ξ⁻_k are the bottom vectors of the two R punctures at level k (the source's ξ_{s,N_k}), matched along the tower by phases t^±_l. Λ_l is the mass functional of mass-functional, written out. The splitting and derivative hypothesis is `hd`: Re⟨ξ⁻_k, Ḋ_k(u) ξ⁻_k⟩ − Re⟨ξ⁺_k, Ḋ_k(u) ξ⁺_k⟩ = N_k dμ(u). In the source it follows from the splitting (5), b⁻ − b⁺ = N μ, by first-order perturbation theory for simple eigenvalues; the strict isolation of the bottoms is what makes that derivative exist, and it enters this module only through `hd`. dμ need not be linear. N_k are any reals (the ring sizes).
+`coboundary`: mass-functional.exact at each step, then `hd` at the two levels. `cocycle`: mass-functional.prescribed gives V†X − X†V = 0 and Λ(X) = r; q(X_l) = 0 because ξ⁻ lies in the same puncture τ at both levels and the puncture projections are self-adjoint and mutually orthogonal; J = Π = 0. It does not need exactness, the eigen-equations or `hd`. `rank`: Λ = (Λ_l) is real-linear on the triples, surjective from the cocycles onto ℝ^L by `cocycle`, and maps the coboundaries into the line spanned by (N_{l+1} − N_l)_l by `coboundary`; so Z²/B² maps onto a space of dimension at least L − 1. The quotient is by the preimage of the range of d₁ in the cocycles; at an exact tower the range lies in the cocycles (refinement-complex.member and exact_second), which the statement does not need. Stated with Module.rank as cardinals, so that no finite-dimensionality over ℝ has to be found by instance search; for L = 0 it is empty.
+Checked by the advisor before the proof: the three types elaborate in Lean; each output by hand from mass-functional.exact and mass-functional.prescribed.
+Not here: the weighted estimate (9) along the tower (it is mass-functional.response at each step), the uniqueness of the L − 1 relations, and the lattice facts behind `hd`.'''
+
+[[input]]
+kind = "definition"
+ref = "refinement-tower"
+
+[[input]]
+kind = "definition"
+ref = "refinement-defect"
+
+[[input]]
+kind = "definition"
+ref = "puncture-off-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "deformation-cochains-2"
+
+[[input]]
+kind = "definition"
+ref = "deformation-d1"
+
+[[input]]
+kind = "definition"
+ref = "deformation-d2"
+
+[[input]]
+kind = "definition"
+ref = "rank-one-operator"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "module"
+name = "exact"
+ref = "mass-functional.exact"
+type = "at an exact step with matched bottoms the mass functional of the generator part of d₁(u, v) is the difference of the responses of the splittings"
+
+[[input]]
+kind = "module"
+name = "prescribed"
+ref = "mass-functional.prescribed"
+type = "the rank-one operator r t₋ |ξ₋′⟩⟨ξ₋| satisfies V†X − X†V = 0 and has mass functional r"
+
+[[output]]
+name = "coboundary"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (hE : ∀ l, T.defect l = 0) (ξp ξm : ∀ k, K k) (bp bm : Fin (L + 1) → ℝ) (hbp : ∀ k, T.gen k (ξp k) = (bp k : ℂ) • ξp k) (hbm : ∀ k, T.gen k (ξm k) = (bm k : ℂ) • ξm k) (hξp : ∀ k, ‖ξp k‖ = 1) (hξm : ∀ k, ‖ξm k‖ = 1) (tp tm : Fin L → ℂ) (htp : ∀ l, ‖tp l‖ = 1) (htm : ∀ l, ‖tm l‖ = 1) (hVp : ∀ l, T.emb l (ξp l.castSucc) = tp l • ξp l.succ) (hVm : ∀ l, T.emb l (ξm l.castSucc) = tm l • ξm l.succ) (N : Fin (L + 1) → ℝ) (dμ : U → ℝ) (hd : ∀ k u, RCLike.re ⟪ξm k, T.response k u (ξm k)⟫_ℂ - RCLike.re ⟪ξp k, T.response k u (ξp k)⟫_ℂ = N k * dμ u) (c : U × (∀ l : Fin L, K l.castSucc →L[ℂ] K l.succ)) (l : Fin L) : RCLike.re ((⟪ξm l.succ, T.emb l (ξm l.castSucc)⟫_ℂ)⁻¹ * ⟪ξm l.succ, (T.d1 c).1 l (ξm l.castSucc)⟫_ℂ) - RCLike.re ((⟪ξp l.succ, T.emb l (ξp l.castSucc)⟫_ℂ)⁻¹ * ⟪ξp l.succ, (T.d1 c).1 l (ξp l.castSucc)⟫_ℂ) = (N l.succ - N l.castSucc) * dμ c.1'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Let $\xi^+_k,\xi^-_k\in K_k$ be unit vectors (the bottom vectors of the two R punctures) and $b^\pm_k\in\RR$ with $D_k\xi^\pm_k=b^\pm_k\xi^\pm_k$, and let $t^\pm_l\in\CC$ with $\abs{t^\pm_l}=1$ and $V_l\xi^\pm_l=t^\pm_l\xi^\pm_{l+1}$ for $0\le l<L$ (matched bottoms). For a linear $X\colon K_l\to K_{l+1}$ put $\Lambda_l(X)=\RePart\big(\ip{\xi^-_{l+1}}{V_l\xi^-_l}^{-1}\ip{\xi^-_{l+1}}{X\xi^-_l}\big)-\RePart\big(\ip{\xi^+_{l+1}}{V_l\xi^+_l}^{-1}\ip{\xi^+_{l+1}}{X\xi^+_l}\big)$, the mass functional of the step. Let $N_k\in\RR$ and $\mathrm d\mu\colon U\to\RR$ with $\RePart\ip{\xi^-_k}{\dot D_k(u)\xi^-_k}-\RePart\ip{\xi^+_k}{\dot D_k(u)\xi^+_k}=N_k\,\mathrm d\mu(u)$ for all $k$ and $u$ (the derivative of the splitting $b^-_k-b^+_k=N_k\mu$ in the direction $u$). Assume the tower is exact (\dref{refinement-defect}). Then for every $(u,v)\in\cochains{1}$ and every $l$, the generator component $X_l$ of $\ddiff{1}(u,v)$ (\dref{deformation-d1}) satisfies $\Lambda_l(X_l)=(N_{l+1}-N_l)\,\mathrm d\mu(u)$. So $\Lambda_l$ kills the map changes, and the numbers $\Lambda_l(X_l)/(N_{l+1}-N_l)$ agree for all $l$ on every coboundary. This is the first half of PR108.7 (iii).'''
+lean = "CftAnyons.RefinementTower.massFunctional_d1"
+
+[[output]]
+name = "cocycle"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (ξp ξm : ∀ k, K k) (hξm : ∀ k, ‖ξm k‖ = 1) (tm : Fin L → ℂ) (htm : ∀ l, ‖tm l‖ = 1) (hVm : ∀ l, T.emb l (ξm l.castSucc) = tm l • ξm l.succ) (hort : ∀ k, ⟪ξm k, ξp k⟫_ℂ = 0) (τ : ι) (hτ : ∀ k, T.proj k τ (ξm k) = ξm k) (r : Fin L → ℝ) : ((fun l ↦ (((r l : ℂ) * tm l) • InnerProductSpace.rankOne ℂ (ξm l.succ) (ξm l.castSucc)), 0, 0) : (∀ l : Fin L, K l.castSucc →L[ℂ] K l.succ) × (∀ l : Fin L, K l.castSucc →L[ℂ] K l.castSucc) × (∀ l : Fin L, K l.castSucc →L[ℂ] K l.succ)) ∈ T.cochains2 ⊓ LinearMap.ker T.d2 ∧ ∀ l, RCLike.re ((⟪ξm l.succ, T.emb l (ξm l.castSucc)⟫_ℂ)⁻¹ * ⟪ξm l.succ, (((r l : ℂ) * tm l) • InnerProductSpace.rankOne ℂ (ξm l.succ) (ξm l.castSucc)) (ξm l.castSucc)⟫_ℂ) - RCLike.re ((⟪ξp l.succ, T.emb l (ξp l.castSucc)⟫_ℂ)⁻¹ * ⟪ξp l.succ, (((r l : ℂ) * tm l) • InnerProductSpace.rankOne ℂ (ξm l.succ) (ξm l.castSucc)) (ξp l.castSucc)⟫_ℂ) = r l'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Let $\xi^+_k,\xi^-_k\in K_k$ with $\norm{\xi^-_k}=1$ and $\ip{\xi^-_k}{\xi^+_k}=0$ for all $k$, let $t^-_l\in\CC$ with $\abs{t^-_l}=1$ and $V_l\xi^-_l=t^-_l\xi^-_{l+1}$, and let $\tau\in\iota$ with $P^k_\tau\xi^-_k=\xi^-_k$ for all $k$ (the same selected puncture at every level). Let $\Lambda_l$ be the mass functional of the step $l$, as in \textbf{coboundary}. Then for every $r\in\RR^L$ the triple $(X,0,0)$ with $X_l=r_lt^-_l\,\xi^-_{l+1}\ip{\xi^-_l}{\cdot}$ (\dref{rank-one-operator}) lies in $\cochains{2}$, satisfies $\ddiff{2}(X,0,0)=0$ (\dref{deformation-cochains-2}, \dref{deformation-d2}), in particular $\offblock{X_l}=0$, and $\Lambda_l(X_l)=r_l$ for all $l$. Exactness of the tower is not used. This is the second half of PR108.7 (iii): cocycles with any prescribed real values of the $\Lambda_l$.'''
+lean = "CftAnyons.RefinementTower.rankOne_mem_ker_d2"
+
+[[output]]
+name = "rank"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (hE : ∀ l, T.defect l = 0) (ξp ξm : ∀ k, K k) (bp bm : Fin (L + 1) → ℝ) (hbp : ∀ k, T.gen k (ξp k) = (bp k : ℂ) • ξp k) (hbm : ∀ k, T.gen k (ξm k) = (bm k : ℂ) • ξm k) (hξp : ∀ k, ‖ξp k‖ = 1) (hξm : ∀ k, ‖ξm k‖ = 1) (tp tm : Fin L → ℂ) (htp : ∀ l, ‖tp l‖ = 1) (htm : ∀ l, ‖tm l‖ = 1) (hVp : ∀ l, T.emb l (ξp l.castSucc) = tp l • ξp l.succ) (hVm : ∀ l, T.emb l (ξm l.castSucc) = tm l • ξm l.succ) (N : Fin (L + 1) → ℝ) (dμ : U → ℝ) (hd : ∀ k u, RCLike.re ⟪ξm k, T.response k u (ξm k)⟫_ℂ - RCLike.re ⟪ξp k, T.response k u (ξp k)⟫_ℂ = N k * dμ u) (hort : ∀ k, ⟪ξm k, ξp k⟫_ℂ = 0) (τ : ι) (hτ : ∀ k, T.proj k τ (ξm k) = ξm k) : (L : Cardinal) ≤ Module.rank ℝ (↥(T.cochains2 ⊓ LinearMap.ker T.d2) ⧸ (LinearMap.range T.d1).comap (T.cochains2 ⊓ LinearMap.ker T.d2).subtype) + 1'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Let $\xi^+_k,\xi^-_k\in K_k$ be unit vectors (the bottom vectors of the two R punctures) and $b^\pm_k\in\RR$ with $D_k\xi^\pm_k=b^\pm_k\xi^\pm_k$, and let $t^\pm_l\in\CC$ with $\abs{t^\pm_l}=1$ and $V_l\xi^\pm_l=t^\pm_l\xi^\pm_{l+1}$ for $0\le l<L$ (matched bottoms). For a linear $X\colon K_l\to K_{l+1}$ put $\Lambda_l(X)=\RePart\big(\ip{\xi^-_{l+1}}{V_l\xi^-_l}^{-1}\ip{\xi^-_{l+1}}{X\xi^-_l}\big)-\RePart\big(\ip{\xi^+_{l+1}}{V_l\xi^+_l}^{-1}\ip{\xi^+_{l+1}}{X\xi^+_l}\big)$, the mass functional of the step. Let $N_k\in\RR$ and $\mathrm d\mu\colon U\to\RR$ with $\RePart\ip{\xi^-_k}{\dot D_k(u)\xi^-_k}-\RePart\ip{\xi^+_k}{\dot D_k(u)\xi^+_k}=N_k\,\mathrm d\mu(u)$ for all $k$ and $u$ (the derivative of the splitting $b^-_k-b^+_k=N_k\mu$ in the direction $u$). Assume the tower is exact, $\ip{\xi^-_k}{\xi^+_k}=0$ for all $k$, and $P^k_\tau\xi^-_k=\xi^-_k$ for one $\tau\in\iota$ and all $k$. Let $Z^2$ be the space of cocycles of degree two, the elements of $\cochains{2}$ in the kernel of $\ddiff{2}$, and $B^2\subseteq Z^2$ the image of $\ddiff{1}$. Then $\dim_\RR(Z^2/B^2)\ge L-1$, in the form $L\le\dim_\RR(Z^2/B^2)+1$ as cardinal numbers. This is PR108.7 (iii): the degree-two cohomology of the relative deformation complex of an exact tower with matched bottoms has dimension at least $L-1$. The bound is for arbitrary cochains, not for the physical defects.'''
+lean = "CftAnyons.RefinementTower.le_rank_cohomology_add_one"

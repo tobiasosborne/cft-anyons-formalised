@@ -36,15 +36,30 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 21:58 on 2026-12-20, work running: 149 verified, 2 accepted (mass-functional, Lean by Opus running;
-one-sided-comparison, Lean by Sol running), 2 open (parity-sector-gap, interface only, proof next; smeared-products,
-deferred). The gate reports 478 outputs. Upstream main is at 4cba1e3: no covered row changed, PR112 to PR114 are new
-and not covered.
+State at 22:18 on 2026-12-20, work running: 151 verified, 1 draft (parity-sector-gap, proof by Opus, 51 steps, review
+by Sol running), 3 open (refinement-complex and refinement-cohomology, interfaces only, proofs next; smeared-products,
+deferred). The gate reports 492 outputs. Upstream main is at 4cba1e3: no covered row changed.
 
 Evening of 2026-12-20. ground-correlations (0fb24be, proof by Opus, nine steps, review waived, Lean by Sol) and
 averaged-probes (cd90308, proof, review and Lean by Opus; the review was ACCEPT with one minor on the notes) are
 verified. With them the abstract part of L57 is complete except §4, the concrete width, which needs L40 and L41.
 Both Lean statements are the binding ones letter for letter and no Lean proof found a gap.
+
+2026-12-20, 22:07 to 22:10, upstream main at 4cba1e3: upstream was told that PR95 §1 at odd powers, PR108 §6 at one
+step and PR108.4 are verified, that PR108.4 ⟨1⟩1 does not use the image condition, and that the two weighted bounds
+of PR108.6 need no self-adjoint D as typed. Its answer: the weaker hypotheses of PR108.4 may stay. After
+parity-sector-gap take, in this order, all stable and without the lattice: (1) PR108 §6 at fcf0e13: the real cochain
+spaces, the differentials and q, q(X_r) = 0, the exact-tower complex and dim H² ≥ L − 1, with one shared density
+direction over the whole tower, exact E = 0, matched bottoms, strict isolation and the splitting and derivative
+hypotheses explicit; the lower bound is for arbitrary cochains. (2) PR114.1 §2 of homotopy.md at 4cba1e3: (1), (2),
+(4), then (3); separate the finite spectral multiplier identities from the Fourier and L¹ estimates; keep Ω > 0,
+self-adjoint block operators, a puncture-preserving isometry, skew a and off-block q(c) = c in degree 3, the
+two-sided Δ weighting of the error and the defect remainder; at nonzero E it is not an exact complex and the filter is
+not a local isometry; distinguish the equal-level projection in (3) from the smooth cutoff. (3) PR113.5 §5 of
+density-repair.md at d82bf3d: the determinant estimate (4), then the cluster estimate (5) and single roots; keep
+positivity, the trace cap P, K and δ, R/σ and the smallness against c_σ explicit, nonzero eigenvalues only and
+multiplicities; cluster sums keep linear accuracy, single levels lose 1/m; the PR112 expansion is not needed.
+PR110.5 and PR95.2–3 wait.
 
 2026-12-20, 21:42 to 21:50, upstream main at 4cba1e3 (no covered row changed; PR112 to PR114 landed and do not
 change the scopes below): upstream was told that rank-margin and ordered-eigenbasis are verified and how the two
@@ -210,9 +225,37 @@ Every new interface statement is now elaborated in Lean with `sorry` before its 
 (`scratch/chk.lean`, with `open scoped InnerProduct InnerProductSpace TensorProduct`). This caught powers that did
 not parse (`∘L` binds tighter than `^`).
 
+mass-functional (644de49, Lean by Opus) and one-sided-comparison (fb355c6, Lean by Sol) are verified, both with the
+binding statements letter for letter and no gap. With them PR108 §6 at one step and PR108.4 are done.
+
+The shared packages. A Lean worker called `lean/scripts/lake.sh --dir lean build` from the repository root at 21:59.
+elan then took the default Lean 4.37.1 instead of the pinned 4.36.0 and rebuilt about 100 modules of the shared
+package cache while other builds read them. The worker restored them; `lake build --no-build Mathlib` under 4.36.0
+reports all 18249 jobs up to date and two gates passed afterwards. `lake.sh` now refuses to run outside `lean/` or
+with `--dir` (dece1ca), and `briefs/lean-prover.md` says so.
+
+Upstream's ranking of 22:10 (see "Upstream sync"), after parity-sector-gap:
+- PR108 §6 as a complex, at fcf0e13. Database entries 9e927b0: the symbols q, E_l, d_i, C^i and the definitions
+  refinement-tower, refinement-defect, puncture-off-diagonal, deformation-cochains-0, deformation-d0, deformation-d1,
+  deformation-cochains-2, deformation-d2, all `todo` in Lean. The tower carries the density space U, the divergence
+  space B with ∂ : B → U and the responses Ḋ_k as data, with Ḋ_k(h) = D_k and Ḋ_k(∂b) = 0 as axioms. The differentials
+  are defined on the full product spaces, C⁰ and C² are real subspaces. Two modules: refinement-complex (d₁ maps into
+  C², the two identities (8) for the whole tower, the complex of an exact tower) and refinement-cohomology (PR108.7
+  (iii): the mass functionals on coboundaries, the rank-one cocycles with q(X) = 0, and L ≤ rank H² + 1 as
+  cardinals). The draft definitions and all eight statements elaborate in Lean. The Lean text of the draft
+  definitions goes into the brief of the Lean prover of refinement-complex, who writes
+  `Defs/PunctureOffDiagonal.lean`, `Defs/RefinementTower.lean` and `Defs/DeformationComplex.lean`; the entries
+  become `project` when that branch is merged.
+- PR114.1 §2, `research/reconstruction/homotopy.md` at 4cba1e3: (1), (2), (4), then (3). The finite spectral
+  multiplier identities separate from the Fourier and L¹ estimates, which may be hypotheses at first.
+- PR113.5 §5, `research/reconstruction/density-repair.md` at d82bf3d: the determinant estimate (4), then the cluster
+  estimate (5) and single roots.
+
 Next, in this order.
-1. Lean of mass-functional and one-sided-comparison, statement check, merge.
-2. parity-sector-gap: proof, one review, Lean.
+1. parity-sector-gap: the review, then Lean.
+2. refinement-complex and refinement-cohomology: proofs (short, waiver if at most 20 steps each), then Lean with the
+   definitions, then the cohomology in Lean.
+2a. Interfaces for PR114.1 §2 and PR113.5 §5.
 3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
 4. L41, L40, L38, L39 need the lattice or the nets and are not started.
 5. Muse Wonder Full is free again from 01:00 on 2026-12-21: use it for reviews first.

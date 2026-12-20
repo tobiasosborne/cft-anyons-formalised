@@ -1,0 +1,117 @@
+id = "refinement-complex"
+title = "The relative deformation complex of a refinement tower: d₁d₀ and d₂d₁ in terms of the defects, and the complex of an exact tower"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR108"]
+source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
+source_commit = "fcf0e13"
+lean_module = "CftAnyons.Results.Reconstruction.RefinementComplex"
+prover = ""
+reviewer = ""
+notes = '''PR108.6 for a whole tower: the relative deformation complex as real vector spaces and real-linear maps, without the lattice. Upstream asked for it on 2026-12-20 (22:10): define the real cochain spaces, the differentials and q, and assemble the exact-tower complex; one shared density direction over the whole tower.
+The definitions are new database entries (refinement-tower, refinement-defect, puncture-off-diagonal, deformation-cochains-0, deformation-d0, deformation-d1, deformation-cochains-2, deformation-d2). The differentials are defined on the full ambient product spaces; the cochains of degree 0 and 2 are real subspaces of them and the cochains of degree 1 and 3 carry no condition. The density space U (the source's P_k), the divergence space B (P_{k−1}) with ∂ : B → U and the responses Ḋ_k : U → B(K_k) are data of the tower, with Ḋ_k(h) = D_k and Ḋ_k(∂b) = 0 as axioms; these are the two facts the source proves on the lattice in ⟨1⟩1 ("Ḋ_l(h) = D_l" and "the translates of a divergence sum to zero"). The step l goes from K_l to K_{l+1}, 0 ≤ l < L.
+The identities at one step are the verified module defect-identities; this module applies them at every step of the tower to the linear maps d₀, d₁, d₂. `member` needs the orthogonality of the puncture projections (q∘q = q). `first` needs c ∈ C⁰ (skew, commuting with D and with the projections); d₁d₀ is not given outside C⁰. No bound is stated here: the two weighted bounds are in defect-identities.
+Checked by the advisor before the proof: the definitions and the five types elaborate in Lean (with the density and divergence spaces named U and B, because 𝒫 is Mathlib's powerset notation); each identity by hand from defect-identities.'''
+
+[[input]]
+kind = "definition"
+ref = "refinement-tower"
+
+[[input]]
+kind = "definition"
+ref = "refinement-defect"
+
+[[input]]
+kind = "definition"
+ref = "puncture-off-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "deformation-cochains-0"
+
+[[input]]
+kind = "definition"
+ref = "deformation-d0"
+
+[[input]]
+kind = "definition"
+ref = "deformation-d1"
+
+[[input]]
+kind = "definition"
+ref = "deformation-cochains-2"
+
+[[input]]
+kind = "definition"
+ref = "deformation-d2"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "module"
+name = "first_generator"
+ref = "defect-identities.first_generator"
+type = "the generator component of d₁d₀ at one step is tE + α₁E − Eα₀"
+
+[[input]]
+kind = "module"
+name = "first_isometry"
+ref = "defect-identities.first_isometry"
+type = "the isometry component of d₁d₀ at one step vanishes"
+
+[[input]]
+kind = "module"
+name = "diagonal"
+ref = "defect-identities.diagonal"
+type = "an intertwiner of the puncture projections has no off-block part"
+
+[[input]]
+kind = "module"
+name = "first_puncture"
+ref = "defect-identities.first_puncture"
+type = "the puncture component of d₁d₀ at one step vanishes"
+
+[[input]]
+kind = "module"
+name = "second_isometry"
+ref = "defect-identities.second_isometry"
+type = "the isometry component of d₂d₁ at one step is E†v − v†E"
+
+[[input]]
+kind = "module"
+name = "second_puncture"
+ref = "defect-identities.second_puncture"
+type = "the puncture component of d₂d₁ at one step vanishes"
+
+[[output]]
+name = "member"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (c : U × (∀ l : Fin L, K l.castSucc →L[ℂ] K l.succ)) : T.d1 c ∈ T.cochains2'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Then $\ddiff{1}(u,v)\in\cochains{2}$ for every $(u,v)\in\cochains{1}$ (\dref{deformation-d1}, \dref{deformation-cochains-2}): $\adj{V_l}v_l+\adj{v_l}V_l$ is self-adjoint and $\offblock{\offblock{v_l}}=\offblock{v_l}$.'''
+lean = "CftAnyons.RefinementTower.d1_mem_cochains2"
+
+[[output]]
+name = "first"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (c : ℝ × B × (∀ k : Fin (L + 1), K k →L[ℂ] K k)) (hc : c ∈ T.cochains0) : T.d1 (T.d0 c) = (fun l ↦ c.1 • T.defect l + c.2.2 l.succ ∘L T.defect l - T.defect l ∘L c.2.2 l.castSucc, 0, 0)'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Then for every $(t,b,\alpha)\in\cochains{0}$ (\dref{deformation-cochains-0}, \dref{deformation-d0}, \dref{deformation-d1}), $\ddiff{1}\ddiff{0}(t,b,\alpha)=\big((t\rdefect{l}+\alpha_{l+1}\rdefect{l}-\rdefect{l}\alpha_l)_l,\,0,\,0\big)$ with the defects $\rdefect{l}$ of \dref{refinement-defect}. This is the first identity of (8) in PR108.6, for the whole tower.'''
+lean = "CftAnyons.RefinementTower.d1_d0"
+
+[[output]]
+name = "second"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (c : U × (∀ l : Fin L, K l.castSucc →L[ℂ] K l.succ)) : T.d2 (T.d1 c) = (fun l ↦ (T.defect l)† ∘L c.2 l - (c.2 l)† ∘L T.defect l, 0)'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Then for every $(u,v)\in\cochains{1}$ (\dref{deformation-d1}, \dref{deformation-d2}), $\ddiff{2}\ddiff{1}(u,v)=\big((\adj{\rdefect{l}}v_l-\adj{v_l}\rdefect{l})_l,\,0\big)$. This is the second identity of (8) in PR108.6, for the whole tower.'''
+lean = "CftAnyons.RefinementTower.d2_d1"
+
+[[output]]
+name = "exact_first"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (hE : ∀ l, T.defect l = 0) (c : ℝ × B × (∀ k : Fin (L + 1), K k →L[ℂ] K k)) (hc : c ∈ T.cochains0) : T.d1 (T.d0 c) = 0'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Assume the tower is exact, $\rdefect{l}=0$ for all $l$ (\dref{refinement-defect}). Then $\ddiff{1}\ddiff{0}(t,b,\alpha)=0$ for every $(t,b,\alpha)\in\cochains{0}$.'''
+lean = "CftAnyons.RefinementTower.d1_d0_eq_zero_of_exact"
+
+[[output]]
+name = "exact_second"
+type = '''{L : ℕ} {K : Fin (L + 1) → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {ι : Type*} [Fintype ι] {U B : Type*} [AddCommGroup U] [Module ℝ U] [AddCommGroup B] [Module ℝ B] (T : RefinementTower L K ι U B) (hE : ∀ l, T.defect l = 0) : T.d2 ∘ₗ T.d1 = 0'''
+statement = '''Let a refinement tower of length $L$ be given (\dref{refinement-tower}), with spaces $K_k$, generators $D_k$, maps $V_l$, puncture projections $P^k_\tau$, responses $\dot D_k$, density $h$ and divergence $\partial$. Assume the tower is exact. Then $\ddiff{2}\ddiff{1}=0$ on $\cochains{1}$. With \textbf{member} and \textbf{exact\_first}, $\cochains{0}\to\cochains{1}\to\cochains{2}\to\cochains{3}$ is a complex of real vector spaces at an exact tower.'''
+lean = "CftAnyons.RefinementTower.d2_comp_d1_eq_zero_of_exact"
