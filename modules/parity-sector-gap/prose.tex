@@ -1,0 +1,92 @@
+All spaces are finite-dimensional complex inner product spaces, possibly $0$.
+For an operator $X$ the exponential $\ee^{X}$ is the sum of $X^k/k!$
+(\dref{operator-exponential}), and $\ee^{-tS}$ is its value at $X=(-t)S$.
+We first record three lemmas about an operator $S$ on a space $H$.
+
+\emph{(L1) The heat on an eigenvector.} If $Sx=Ex$ with $E$ real, then
+$\ee^{-tS}x=\ee^{-tE}x$ for every real $t$. Indeed, with $X=(-t)S$ induction
+gives $X^kx=(-tE)^kx$. The partial sums of the series of $\ee^{X}$ converge in
+operator norm, and evaluation at $x$ is continuous, so $\ee^{X}x$ is the limit of
+$\sum_{k<N}(-tE)^kx/k!$, which is $\ee^{-tE}x$ by the series of the real exponential.
+
+\emph{(L2) The form in an eigenbasis.} Let $(u_k)_{k\in\iota}$ be a finite
+orthonormal basis with $Su_k=E_ku_k$, $E_k$ real, and put $c_k=\ip{u_k}{x}$.
+By \tref{mathlib-parseval}, $x=\sum_kc_ku_k$ and $\norm{x}^2=\sum_k\abs{c_k}^2$.
+Hence $Sx=\sum_kc_kE_ku_k$, and since $\ip{x}{u_k}=\conj{c_k}$,
+$\ip{x}{Sx}=\sum_kE_k\abs{c_k}^2$, a real number.
+
+\emph{(L3) Level bounds give form bounds.} With the same data let $\ell$ be real
+and suppose that for each $k$ either $c_k=0$ or $\ell\le E_k$. By (L2),
+$\RePart\ip{x}{Sx}-\ell\norm{x}^2=\sum_k(E_k-\ell)\abs{c_k}^2$ is a sum of
+nonnegative terms, so $\ell\norm{x}^2\le\RePart\ip{x}{Sx}$; and the inequality is
+strict as soon as one $k$ has $c_k\ne0$ and $\ell<E_k$.
+
+\textbf{eigenbasis.} Let $H_\pm=\{x:Px=\pm x\}$. Since $S$ commutes with $P$, it
+maps each $H_\pm$ into itself. For $x\in H_+$ and $y\in H_-$, self-adjointness of
+$P$ gives $\ip{x}{y}=\ip{Px}{y}=\ip{x}{Py}=-\ip{x}{y}$, so $H_+\perp H_-$. Since
+$P^2=\one$, every $x$ is $(x+Px)/2+(x-Px)/2$ with the summands in $H_+$ and $H_-$.
+The restriction of $S$ to $H_\pm$ is self-adjoint for the restricted inner product,
+because $S$ is. By \tref{mathlib-selfadjoint-eigenbasis}, applied with
+$n_\pm=\dimn{H_\pm}$, each $H_\pm$ has an orthonormal eigenbasis
+$(v^\pm)$ of this restriction with real eigenvalues $E^\pm$. Put the two families
+together. They are orthonormal within each family and orthogonal across, and they
+span $H$ by the splitting of $x$ and the expansion in each $H_\pm$. So they form an
+orthonormal basis of $H$, with $Pu^\pm=\pm u^\pm$ because $u^\pm\in H_\pm$.
+The cases $H=0$, $P=\one$ and $P=-\one$ are the cases of empty families.
+
+\textbf{decomposition.} By (L1), $\ee^{-tS}u^\pm=\ee^{-tE^\pm}u^\pm$, and then
+$P\ee^{-tS}u^\pm=\pm\ee^{-tE^\pm}u^\pm$. By \tref{mathlib-trace-orthonormal-basis}
+the trace of an operator $A$ is $\sum\ip{u}{Au}$ over the basis, and
+$\ip{u}{\lambda u}=\lambda$ for a unit vector. Splitting the sum over the two
+families gives $\Tr\ee^{-tS}=Z_+(t)+Z_-(t)$ and $\Tr(P\ee^{-tS})=Z_+(t)-Z_-(t)$.
+No property of $S$ or $P$ beyond the basis is used.
+
+\textbf{flip.} Let $X=(-t)S$. From $TS=ST$, $T$ commutes with every $X^k$, hence
+with every partial sum of $\ee^{X}$, and in the limit with $\ee^{X}$, since left
+and right composition with $T$ are continuous. Let $A=P\ee^{X}$. Then
+$TA=-PT\ee^{X}=-P\ee^{X}T=-AT$, so $A=-T^{-1}(AT)$. By \tref{mathlib-trace-mul-comm},
+$\Tr(T^{-1}(AT))=\Tr((AT)T^{-1})=\Tr A$. Thus $\Tr A=-\Tr A$, and $\Tr A=0$.
+
+\textbf{pairing.} Let $V_\pm=\{x:Sx=ex,\ Px=\pm x\}$. Composing the relations with
+$T^{-1}$ gives $T^{-1}S=ST^{-1}$ and $PT^{-1}=-T^{-1}P$, and also $PT=-TP$. If
+$x\in V_+$ then $S(Tx)=eTx$ and $P(Tx)=-Tx$, so $T$ maps $V_+$ into $V_-$; in the
+same way $T^{-1}$ maps $V_-$ into $V_+$. Both restrictions are injective, so the
+two dimensions bound each other and are equal.
+
+\textbf{gap.} Apply \textbf{eigenbasis} to both seams: an orthonormal basis $u$ of
+$H_{\mathrm N}$ with levels $E^\pm$ on the two punctures, and $w$ of
+$H_{\mathrm R}$ with levels $F^\pm$. Let $Z_\pm$ and $W_\pm$ be the sums of
+$\ee^{-bE^\pm}$ and $\ee^{-bF^\pm}$. By \textbf{decomposition} at $b=s,2s$ the real
+parts of the N traces are $Z_+\pm Z_-$, so (hA), (hP), (hA$'$), (hP$'$) are the
+corresponding hypotheses of \mref{trace-gap-stability.stability}. On the R seam
+\textbf{decomposition} gives $\Tr\ee^{-bS_{\mathrm R}}=W_++W_-$ and
+$\Tr(P_{\mathrm R}\ee^{-bS_{\mathrm R}})=W_+-W_-$, and the latter vanishes by
+\textbf{flip}. Hence $W_+=W_-$ is half the trace, and (hR), (hR$'$) say that each
+of the two R punctures lies within the factors $\ee^{\beta\pm c}$, resp.
+$\ee^{2\beta\pm c}$, of $Y_R$, resp. $Y'_R$. Adding the lower bounds of (hA) and
+(hP) gives $Z_+(s)\ge Y_+\ee^{\beta-c}>0$, so the unit puncture has a basis
+vector. Now \mref{trace-gap-stability.stability}, with the two R punctures as
+its further sectors and constant free values $Y_R$, $Y'_R$, returns $i_0$. Put
+$e_0=E^+_{i_0}$, $\Omega=u^+_{i_0}$ and $\ell=e_0-s^{-1}\log m$. Then $\Omega$ is a
+unit vector with $P_{\mathrm N}\Omega=\Omega$ and $S_{\mathrm N}\Omega=e_0\Omega$.
+
+For (a) let $P_{\mathrm N}x=x$, $\ip{\Omega}{x}=0$ and $x\ne0$. The coefficients of
+$x$ on the $u^-$ vanish, since $\ip{u^-}{x}=\ip{u^-}{P_{\mathrm N}x}
+=\ip{P_{\mathrm N}u^-}{x}=-\ip{u^-}{x}$. The coefficient at $\Omega$ vanishes, and
+since $x\ne0$ some coefficient at $u^+_i$, $i\ne i_0$, is nonzero, where
+$E^+_i>e_0$. (L3) with $\ell=e_0$ gives the strict bound. For (b) every level but
+the one at $\Omega$ is at least $\ell$ by (i) of the stability result, and the
+coefficient at $\Omega$ vanishes; for (c) every R level is at least $\ell$. Both
+follow from (L3).
+
+For (d) let $\tau>0$ with $\tau Y'_+\le Y'_R$. Then $Y'_R>0$, so by (hR$'$) each
+$W_\pm(2s)\ge Y'_R\ee^{2\beta-c}$ is positive and each R puncture has a basis
+vector. Part (ii) of the stability result gives an index $j$ with $F^\pm_j$ below
+the bound, and $w^\pm_j$ is the required eigenvector with $P_{\mathrm R}w^\pm_j=\pm
+w^\pm_j$. For (e) let $\tau>\ee^c-1$ with $\tau Y'_+\le Y'_-$, and $y=\ee^c$. If the
+puncture $\{P_{\mathrm N}x=-x\}$ were $0$, then $Z_-=0$, and (hA$'$), (hP$'$) would
+give $(Y'_++Y'_-)\le(Y'_+-Y'_-)y^2$, hence $\tau(1+y^2)\le y^2-1\le(y-1)(1+y^2)$,
+the last because the difference is $y(y-1)^2\ge0$. So $\tau\le\ee^c-1$, a
+contradiction. Part (iii) of the stability result then gives the eigenvector
+$u^-_j$. No sign of $c$ is needed, and for $m\le0$ the bounds are those of the
+stability result as typed.

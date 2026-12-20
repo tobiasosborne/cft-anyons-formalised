@@ -23,3 +23,69 @@ statement = 'Let $K$ be a finite-dimensional complex inner product space, $D\sub
 lean = "CftAnyons.dominationDefect"
 lean_status = "project"
 uses = ["effect", "trace", "trace-norm", "inner", "real-part", "domination-defect-symbol"]
+
+# The relative deformation complex of a refinement tower (PR108 §6), without the lattice.
+
+[[definition]]
+id = "puncture-off-diagonal"
+term = "off-block part"
+statement = '''Let $(P_\tau)_{\tau\in\iota}$ and $(P'_\tau)_{\tau\in\iota}$ be families of operators on complex inner product spaces $E$ and $F$, indexed by the same finite set, and let $Y\colon E\to F$ be linear. The off-block part of $Y$ is $\offblock{Y}=Y-\sum_\tau P'_\tau YP_\tau$. For the puncture projections of two levels of a refinement tower it is the part of $Y$ that changes the puncture, and then $\offblock{\offblock{Y}}=\offblock{Y}$.'''
+lean = "CftAnyons.punctureOffDiagonal"
+lean_status = "todo"
+uses = ["off-block-part"]
+
+[[definition]]
+id = "refinement-tower"
+term = "refinement tower"
+statement = '''Let $L\in\NN$, let $\iota$ be a finite set (the punctures) and let $U$ and $B$ be real vector spaces (the densities and the divergences). A refinement tower of length $L$ consists of the following. Finite-dimensional complex inner product spaces $K_0,\dots,K_L$. Self-adjoint generators $D_k\in\BH{K_k}$. Linear maps $V_l\colon K_l\to K_{l+1}$ for $0\le l<L$ with $\adj{V_l}V_l=\one$. For each $k$ a family $(P^k_\tau)_{\tau\in\iota}$ of self-adjoint operators on $K_k$ with $P^k_\tau P^k_\tau=P^k_\tau$, $P^k_\sigma P^k_\tau=0$ for $\sigma\ne\tau$ and $\sum_\tau P^k_\tau=\one$ (the puncture projections), such that $D_kP^k_\tau=P^k_\tau D_k$ and $V_lP^l_\tau=P^{l+1}_\tau V_l$. Real-linear maps $\dot D_k\colon U\to\BH{K_k}$ (the response of the generator to a change of the density) such that every $\dot D_k(u)$ is self-adjoint and commutes with every $P^k_\tau$. An element $h\in U$ (the density) with $\dot D_k(h)=D_k$ for all $k$. A real-linear map $\partial\colon B\to U$ (the divergence) with $\dot D_k(\partial b)=0$ for all $k$ and $b$. In PR108 §6: $K_l=K_{N_l}$, $D_l=D_{N_l}(h)$, $U=\mathcal P_k$, $B=\mathcal P_{k-1}$, $\partial b=b\otimes1-1\otimes b$ and $\dot D_n(u)=n\big(S_n(u)-\ip{\Omega_n}{S_n(u)\Omega_n}\big)$. One density direction $u$ is shared by all levels. The step $l$ here goes from $K_l$ to $K_{l+1}$ with $0\le l<L$; the source numbers the steps $1\le l\le L$.'''
+lean = "CftAnyons.RefinementTower"
+lean_status = "todo"
+uses = ["self-adjoint", "adjoint", "one", "inner"]
+
+[[definition]]
+id = "refinement-defect"
+term = "defect of a refinement step"
+statement = '''For a refinement tower (\dref{refinement-tower}) and $0\le l<L$, the defect of the step $l$ is $\rdefect{l}=D_{l+1}V_l-V_lD_l\colon K_l\to K_{l+1}$. The tower is exact when $\rdefect{l}=0$ for all $l$.'''
+lean = "CftAnyons.RefinementTower.defect"
+lean_status = "todo"
+uses = ["refinement-tower", "refinement-defect-symbol"]
+
+[[definition]]
+id = "deformation-cochains-0"
+term = "cochains of degree zero"
+statement = '''For a refinement tower (\dref{refinement-tower}), $\cochains{0}$ is the real vector space of all triples $(t,b,(\alpha_k)_{0\le k\le L})$ with $t\in\RR$, $b\in B$ and $\alpha_k\in\BH{K_k}$ such that $\adj{\alpha_k}=-\alpha_k$, $\alpha_kD_k=D_k\alpha_k$ and $\alpha_kP^k_\tau=P^k_\tau\alpha_k$ for all $k$ and $\tau$: a change of the time scale, a divergence, and coordinate changes that fix the density. In Lean it is a real subspace of the space of all triples with arbitrary $\alpha_k$. The cochains of degree one are all pairs $(u,(v_l)_{0\le l<L})$ with $u\in U$ and $v_l\colon K_l\to K_{l+1}$ linear, a real vector space $\cochains{1}$ without a condition.'''
+lean = "CftAnyons.RefinementTower.cochains0"
+lean_status = "todo"
+uses = ["refinement-tower", "deformation-cochains", "adjoint"]
+
+[[definition]]
+id = "deformation-d0"
+term = "differential of degree zero"
+statement = '''For a refinement tower (\dref{refinement-tower}), $\ddiff{0}(t,b,\alpha)=\big(th+\partial b,\ (\alpha_{l+1}V_l-V_l\alpha_l)_{0\le l<L}\big)$. It is a real-linear map from all triples $(t,b,\alpha)$, with arbitrary $\alpha_k\in\BH{K_k}$, to $\cochains{1}$ (\dref{deformation-cochains-0}).'''
+lean = "CftAnyons.RefinementTower.d0"
+lean_status = "todo"
+uses = ["refinement-tower", "deformation-cochains-0", "deformation-differential"]
+
+[[definition]]
+id = "deformation-cochains-2"
+term = "cochains of degree two"
+statement = '''For a refinement tower (\dref{refinement-tower}), $\cochains{2}$ is the real vector space of all triples $(X,J,\Pi)$ of families over $0\le l<L$ with $X_l,\Pi_l\colon K_l\to K_{l+1}$ linear and $J_l\in\BH{K_l}$ such that $J_l$ is self-adjoint and $\offblock{\Pi_l}=\Pi_l$ (\dref{puncture-off-diagonal}, with the puncture projections of $K_l$ and $K_{l+1}$): the generator, isometry and puncture defects. In Lean it is a real subspace of the space of all such triples. The cochains of degree three are all pairs $(Y,Z)$ of families with $Y_l\in\BH{K_l}$ and $Z_l\colon K_l\to K_{l+1}$ linear, a real vector space $\cochains{3}$ without a condition.'''
+lean = "CftAnyons.RefinementTower.cochains2"
+lean_status = "todo"
+uses = ["refinement-tower", "puncture-off-diagonal", "deformation-cochains", "self-adjoint"]
+
+[[definition]]
+id = "deformation-d1"
+term = "differential of degree one"
+statement = '''For a refinement tower (\dref{refinement-tower}), $\ddiff{1}(u,v)=(X,J,\Pi)$ with $X_l=\dot D_{l+1}(u)V_l-V_l\dot D_l(u)+D_{l+1}v_l-v_lD_l$, $J_l=\adj{V_l}v_l+\adj{v_l}V_l$ and $\Pi_l=\offblock{v_l}$ (\dref{puncture-off-diagonal}). It is a real-linear map from $\cochains{1}$ to the space of all triples; its values lie in $\cochains{2}$ (\dref{deformation-cochains-2}).'''
+lean = "CftAnyons.RefinementTower.d1"
+lean_status = "todo"
+uses = ["refinement-tower", "puncture-off-diagonal", "deformation-cochains-2", "deformation-differential", "adjoint"]
+
+[[definition]]
+id = "deformation-d2"
+term = "differential of degree two"
+statement = '''For a refinement tower (\dref{refinement-tower}), $\ddiff{2}(X,J,\Pi)=\big((\adj{V_l}X_l-\adj{X_l}V_l-\comm{D_l}{J_l})_l,\ (\offblock{X_l}-D_{l+1}\Pi_l+\Pi_lD_l)_l\big)$ (\dref{puncture-off-diagonal}). It is a real-linear map from all triples $(X,J,\Pi)$ to $\cochains{3}$ (\dref{deformation-cochains-2}). The cocycles of degree two are the elements of $\cochains{2}$ in its kernel.'''
+lean = "CftAnyons.RefinementTower.d2"
+lean_status = "todo"
+uses = ["refinement-tower", "puncture-off-diagonal", "deformation-cochains-2", "deformation-differential", "adjoint", "commutator"]
