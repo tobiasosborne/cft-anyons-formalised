@@ -2,13 +2,15 @@ id = "detail-number-operator"
 title = "A number operator with bounded multiplicities: its gap and its heat trace"
 kind = "proposition"
 strand = "reconstruction"
-status = "open"
+status = "accepted"
+accepted_sha256 = "b10c3159967c6945ca1b1488da30bca6e8268deb071cbbc535ef7ac24f34bf79"
 rows = ["PR95"]
 source_files = ["research/reconstruction/refinement-energy.md", "research/reviews/reconstruction/refinement-energy.md"]
 source_commit = "3f1acb2"
 lean_module = "CftAnyons.Results.Reconstruction.DetailNumberOperator"
-prover = ""
+prover = "Claude Opus 5.5 (high)"
 reviewer = ""
+review_waived = "research/reviews/reconstruction/refinement-energy.md @ 3f1acb2"
 notes = '''The detail of PR95 §1: a finite space F_n with a nonnegative integer number operator N_n, one zero vector up to scalars, and dim ker(N_n − l) ≤ (⌈An⌉ choose l) C^l for l ≥ 1.
 `gap` shows that such an operator satisfies what refinement-gap assumes of N: N ≥ 0, and ⟨y, Ny⟩ ≥ ‖y‖² on the complement of the zero vector. The source uses this as "every remaining level pays γn or more".
 `heat` is the last factor of step ⟨1⟩3: Tr e^{-τN} = Σ_l dim ker(N − l) e^{-τl} ≤ Σ_{l ≤ M} (M choose l) C^l e^{-τl} = (1 + C e^{-τ})^M with M = ⌈An⌉. It holds for every real τ.
@@ -34,7 +36,7 @@ ref = "mathlib-selfadjoint-eigenbasis"
 
 [[output]]
 name = "gap"
-type = '''[FiniteDimensional ℂ F] (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (hspec : ∀ μ : ℂ, Module.End.HasEigenvalue (N : F →ₗ[ℂ] F) μ → ∃ l : ℕ, μ = l) (hker : Module.finrank ℂ (LinearMap.ker N) = 1) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) : 0 ≤ N ∧ ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ'''
+type = '''[FiniteDimensional ℂ F] (N : F →L[ℂ] F) (hN : IsSelfAdjoint N) (hspec : ∀ μ : ℂ, Module.End.HasEigenvalue (N : F →ₗ[ℂ] F) μ → ∃ l : ℕ, μ = l) (hker : Module.finrank ℂ (LinearMap.ker (N : F →ₗ[ℂ] F)) = 1) (ω : F) (hω : ‖ω‖ = 1) (hNω : N ω = 0) : 0 ≤ N ∧ ∀ y, ⟪ω, y⟫_ℂ = 0 → ‖y‖ ^ 2 ≤ RCLike.re ⟪y, N y⟫_ℂ'''
 statement = '''Let $N$ be a self-adjoint operator on a finite-dimensional complex inner product space $F$ whose eigenvalues are natural numbers and whose kernel has dimension $1$, and let $\omega$ be a unit vector with $N\omega=0$. Then $N\ge0$ (\dref{loewner-order}) and $\RePart\ip{y}{Ny}\ge\norm{y}^2$ for all $y$ with $\ip{\omega}{y}=0$.'''
 lean = "CftAnyons.number_operator_gap"
 

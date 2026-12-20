@@ -1,0 +1,39 @@
+Let $N$ be self-adjoint on the finite-dimensional complex inner product space $F$, with natural numbers as
+eigenvalues. By \tref{mathlib-selfadjoint-eigenbasis} there is an orthonormal basis $(v_i)_{i\in I}$ of eigenvectors
+of $N$. Their eigenvalues are natural numbers $l_i$ by hypothesis, so $Nv_i=l_iv_i$ with $l_i\in\NN$. If $F=0$, then
+$I$ is empty.
+
+\paragraph{The gap.} Since $N$ is self-adjoint, $\ip{v_i}{Ny}=l_i\ip{v_i}{y}$ for $y\in F$, and expanding in the
+basis,
+\[
+ \ip{y}{Ny}=\sum_{i\in I}\ip{y}{v_i}\ip{v_i}{Ny}=\sum_{i\in I}l_i\abs{\ip{v_i}{y}}^2 .
+\]
+As $l_i\ge0$, this is $\ge0$, so $N\ge0$ in the sense of \dref{loewner-order}.
+
+Now let $\ker N$ have dimension $1$ and let $\omega$ be a unit vector with $N\omega=0$. Then $\ker N=\CC\omega$. Let
+$\ip{\omega}{y}=0$. If $l_i=0$, then $v_i\in\ker N$ is a multiple of $\omega$, so $\ip{v_i}{y}=0$. If $l_i\ne0$,
+then $l_i\ge1$. In both cases $l_i\abs{\ip{v_i}{y}}^2\ge\abs{\ip{v_i}{y}}^2$, and
+\[
+ \RePart\ip{y}{Ny}=\sum_{i\in I}l_i\abs{\ip{v_i}{y}}^2\ge\sum_{i\in I}\abs{\ip{v_i}{y}}^2=\norm{y}^2 .
+\]
+
+\paragraph{The heat trace.} Let $M\in\NN$ and $C\ge0$ with $\dimn{\ker(N-l\one)}\le\binom{M}{l}C^l$ for every
+$l\in\NN$, and let $\tau\in\RR$. The series of \dref{operator-exponential} gives
+$\ee^{-\tau N}v_i=\ee^{-\tau l_i}v_i$, and the trace in the orthonormal basis $(v_i)$ is
+\[
+ \Tr\ee^{-\tau N}=\sum_{i\in I}\ip{v_i}{\ee^{-\tau N}v_i}=\sum_{i\in I}\ee^{-\tau l_i} .
+\]
+For $l\in\NN$ let $I_l$ be the set of $i\in I$ with $l_i=l$. The vectors $v_i$ with $i\in I_l$ are orthonormal and
+lie in $\ker(N-l\one)$. Hence
+\[
+ \card{I_l}\le\dimn{\ker(N-l\one)}\le\binom{M}{l}C^l .
+\]
+For $l>M$ the binomial coefficient is $0$ and $I_l$ is empty, so every $l_i$ is at most $M$. Grouping the sum by the
+value of $l_i$ and using $\ee^{-\tau l}>0$,
+\[
+ \Tr\ee^{-\tau N}=\sum_{l=0}^{M}\card{I_l}\,\ee^{-\tau l}\le\sum_{l=0}^{M}\binom{M}{l}C^l\ee^{-\tau l}
+ =\sum_{l=0}^{M}\binom{M}{l}\big(C\ee^{-\tau}\big)^l=\big(1+C\ee^{-\tau}\big)^M
+\]
+by the binomial theorem. The sign of $\tau$ plays no role. For $C=0$ the convention $C^0=1$ leaves the single term
+$l=0$, and the bound is $1$. For $M=0$ the hypothesis says that $0$ is the only possible eigenvalue and that it is
+simple, and the bound is again $1$. For $F=0$ the left side is $0$.
