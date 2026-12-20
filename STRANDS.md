@@ -35,10 +35,10 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:45 on 2026-12-20: 136 verified, 1 accepted (represented-agreement, Lean not started), 2 draft
-(ground-vector-limit in its one repair, time-resolution in review), 2 open (averaged-probes, and smeared-products
-deferred). Nothing is unmerged; the gate reports 426 outputs. All work of the day is by Opus 5.5 (high): proofs,
-reviews and Lean, with the statement checks and merges by the advisor.
+State at 10:58 on 2026-12-20, when the work stopped for the day (Tobias): 139 verified, 0 accepted, 1 draft
+(averaged-probes, proved, its one review not started), 2 open (ground-correlations, interface only, and
+smeared-products, deferred). Nothing is unmerged and no worker is running; the gate reports 434 outputs. All work
+of the day is by Opus 5.5 (high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
 
 Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - heat-trace (3cf7d07), thermal-escape-test (1fba7c6), output-from-bands (17774bb), output-words (c89ee2f).
@@ -65,6 +65,10 @@ Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - vector-limit (ccd3526), vector-heat-limit (e308bab) and tower-heat-limit (6b98410): L42 §1–§2 in abstract
   form, see the limits strand. Each of the first two had one review (ACCEPT, no major); tower-heat-limit has four
   steps and its review is waived. No Lean proof found a gap.
+- ground-vector-limit (ce2dcd6), after one review with a major on the statement and one repair, see the limits
+  strand. time-resolution (dd33d2b, one review, ACCEPT) and represented-agreement (7ce8ae8, seven steps, review
+  waived): the abstract part of L57 except the averaged probes. All three Lean statements are the binding ones
+  letter for letter, and no Lean proof found a gap or an unused hypothesis.
 
 Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured by the advisor on 2026-12-20 (b667d89).
 - The definition entry `smeared-probe` is now the single time smearing B(f)ξ = ∫ f(t) B_t ξ dt, as the bounded
@@ -92,12 +96,18 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   family through thermal-sectors.transfer).
 
 Next, in this order.
-1. ground-vector-limit: read the repair against the major finding, accept or reject, then Lean.
-2. The abstract part of L57 (see the limits strand): Lean of represented-agreement; time-resolution after its
-   review; then averaged-probes (proof, one review, Lean).
+1. averaged-probes: its one review (36 steps; the prover followed the advisor's route and found no gap), then Lean.
+   The Lean file imports the verified time-resolution for the output `exists`.
+2. ground-correlations: proof (the route is in the interface notes and should take about ten steps), then Lean. If
+   the proof has at most 20 steps and follows the notes, the review may be waived against
+   `research/reviews/physical-time.md`. With it the abstract part of L57 is complete except §4.
 3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
 4. The rest of the old list of upstream (L41, L40, L38, L39) needs the lattice or the nets and is not started.
    The rank estimate (4) and odd p > 1 of PR95 are separate and not started.
+
+The dashboard (`scripts/dashboard.py`, see README) runs as the transient user unit `cftaf-dashboard` and must be
+started again after a restart of the machine. It no longer counts the untracked hook folder `.claude/` of a checkout
+as uncommitted work, which had listed every merged branch as unmerged (44cda40).
 
 The helpers of the advisor for checking and merging a Lean branch (`showcheck.py`, `premerge.sh`, `regmerge.sh`)
 live in the session scratchpad and are lost with it; their text is in the session transcript. A Claude worktree has
@@ -238,6 +248,13 @@ ratios ρ_k and D_0 ≥ 0 are not needed), that L60 §3 is verified for product 
 L42 §1–§2 is next in the abstract form above, then the ground vectors and the abstract part of L57. Upstream took
 note and saw no reason to change its direction.
 
+2026-12-20, about 10:46, read against d5f7a65: upstream was told that L42 §1–§2 is verified in abstract form with no
+gap, that the vacuum of the shifted heats sits at ν = e^{-tc} and not at 1 (a remark on the wording of
+net-vector-limit §2, not a gap: the first statement of ground-vector-limit was true but not applicable, and was
+restated), and the plan for L57 in three modules. Upstream took note: its result is unaffected and it changes
+nothing. Upstream main moved to 8743be0 afterwards (new row PR111, an interacting Ising chain). No covered row
+changed.
+
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
@@ -312,30 +329,39 @@ hypothesis of the L60 modules from the vector comparisons.
 - tower-heat-limit (verified): `StageTower.exists_heatLimit`. A stage tower with compatible isometries j_k into G and
   heats with ‖X_k − Λ_k X Λ_k*‖_tr → 0 gives a `HeatLimit atTop K G 𝓗` with the same heats and embeddings, whose
   limit embedding is the strong limit of j_k Λ_k. This is the bridge from the L39 to L41 data to every L60 module.
-- ground-vector-limit (draft, in repair): for any heat limit with a simple largest eigenvalue ν of the limit heat,
+- ground-vector-limit (verified): for any heat limit with a simple largest eigenvalue ν of the limit heat,
   `isolated` (a threshold 0 < s < ν with band_s(X) = |Ω⟩⟨Ω|), `ground` (the top eigenvalues μ_i → ν and the finite
   ground vectors converge to JΩ after phases), `states` (their vector states converge uniformly on bounded sets) and
   `unique` (eventually the finite ground vector is unique and the gap is uniform). Its review found no wrong step
   and one major on the statement: the first form had the vacuum at eigenvalue exactly 1, which the common shift
-  destroys (K_k = 𝓗 = G = ℂ, D = 0, H_k = −1/k). The advisor restated it with ν (bc304ef); the prover repairs the
-  proof once.
+  destroys (K_k = 𝓗 = G = ℂ, D = 0, H_k = −1/k). The advisor restated it with ν (bc304ef), the prover repaired the
+  proof once (0 < ν ≤ 1 is derived, not assumed), and the advisor read the repair against the finding and accepted it.
+  In `isolated` the hypothesis X ≤ 1 stays next to X ≤ ν because heat-bands.regular is stated for 0 ≤ X ≤ 1.
 - Not in these: the GNS statement and the cyclicity of JΩ of §2, real times and rotations (see L57 below), and §3
   (local algebras, Haag duality), which waits for the nets.
 
 Tranche L57, the abstract part (2026-12-20, at d5f7a65, interfaces c73b8d5), stated for a heat limit with the
 existing definitions and no new one.
-- represented-agreement (accepted, 7 steps, review waived): operators A on G with A j_i = j_i B and ‖A‖ ≤ M agree
+- represented-agreement (verified, 7 steps, review waived): operators A on G with A j_i = j_i B and ‖A‖ ≤ M agree
   with j_i B j_i* on every physical vector Jξ in the limit, uniformly in a parameter. Outputs `agree`, `dynamics`
   (operators that restrict to the stage evolutions converge to the limit evolution on physical vectors, uniformly
   on bounded times) and `full_output` (with full output convergence of the B, also for adjoints). This is L57 (2)
   and (3) for the represented operators.
-- time-resolution (draft, 20 steps, in review): for a heat limit along ℕ and an integrable f with integral 1 there
+- time-resolution (verified, `HeatLimit.exists_time_resolution`): for a heat limit along ℕ and an integrable f with integral 1 there
   are widths ε⁰_k → 0 such that for every ε_k ≥ ε⁰_k with ε_k → 0 the averages j_k ∫ f_{ε_k}(t) U^k_t j_k* dt
   converge strongly to J J* on all of G. This is formula (4) without separability, and it is false for general
   filters, so it is stated for sequences.
-- averaged-probes (open): probes B_k with a strong limit A on physical vectors, averaged over the width ε_k and
+- averaged-probes (draft, 36 steps, not yet reviewed): probes B_k with a strong limit A on physical vectors, averaged over the width ε_k and
   then evolved, converge in full output uniformly on bounded times (formula (5)). The resolution enters as a
   hypothesis, so the concrete width of L57 §4 can be used instead of the one of time-resolution.
+- ground-correlations (open, interface 066e6e7): §5, the ground-state part. For a family that converges in full
+  output, the expectations in the finite ground vectors converge to the vacuum expectations, uniformly in the
+  parameter. The Gibbs correlations of §5 are the verified heat-trace.limit and need no module.
+- From the review of time-resolution: the adjoint of the average in (4) has the kernel u ↦ conj f(−u), while the
+  adjoint of an averaged probe needs conj f (the hypothesis `hres'` of averaged-probes); the represented form of (5)
+  also needs the dense union of the stages. The new general file `ForMathlib/FourierDilation.lean` has the Fourier
+  integral facts (continuity, the L¹ bound, Riemann–Lebesgue, dilation); SmearedProbe.lean has private versions of
+  some of them.
 - Not in these: the rate (1), which is L41, and the concrete width of §4 under its hypothesis (6).
 
 From the first audit, with the next Lean task: the trivial local mode system as an `example` next to its
