@@ -3,7 +3,7 @@ title = "The identities for d₁d₀ and d₂d₁ of the relative deformation co
 kind = "proposition"
 strand = "reconstruction"
 status = "accepted"
-accepted_sha256 = "b61b778a945088d53fd063b84c691cad0ea4ad6365ebc807b45b4868f52cd476"
+accepted_sha256 = "f3276369edbb2619baf43be8476aeea4d63ecc1affb0263d3c8acc68309c55b0"
 rows = ["PR108"]
 source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
 source_commit = "fcf0e13"
@@ -24,6 +24,7 @@ Each output has only the hypotheses it uses. The three components of d₁d₀: `
 `first_puncture` (0). The two components of d₂d₁: `second_isometry` (E†v − v†E; needs V†V = 1 and A, A′, D, D′ self-adjoint) and `second_puncture` (0, in the form q(X) − D′q(v) + q(v)D = 0). `diagonal` is the
 common reason for the puncture components. `first_bound` and `second_bound` hold for every operator E in place of the defect and every p; the source has p = 3. The weighted norm is written out with the real
 functional calculus, as in mass-separation: |E|_p = ‖E W_p‖. In `first_bound` α₀ commutes with D, hence with W_p; in `second_bound` W_p is self-adjoint with norm at most 1.
+In the Lean types of `first_bound` and `second_bound` D carries no hypothesis of self-adjointness: for a D that is not self-adjoint Mathlib's functional calculus returns W_p = 0 and both bounds read 0 ≤ …, so the hypothesis was unused (found by the Lean prover; removed by the advisor on 2026-12-20). The TeX statements and the Lamport proof treat the self-adjoint D, the only case with content.
 Not here: the graded spaces and the differentials as definitions, the statement "d₁d₀ and d₂d₁ vanish at an exact tower" for a tower (immediate from these at E = 0), and PR108.7 (iii). The mass functional is
 the module mass-functional.
 Checked by the advisor before the proof: every identity by expanding, and all eight outputs on 3000 random instances with block-diagonal data and a block-preserving isometry (identities to 3e-13; the two
@@ -80,12 +81,12 @@ lean = "CftAnyons.refinement_d2_d1_puncture"
 
 [[output]]
 name = "first_bound"
-type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (p : ℕ) (E : K →L[ℂ] K') (t : ℝ) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀D : Commute α₀ D) : ‖(t • E + α₁ ∘L E - E ∘L α₀) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ (|t| + ‖α₁‖ + ‖α₀‖) * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (D : K →L[ℂ] K) (p : ℕ) (E : K →L[ℂ] K') (t : ℝ) (α₀ : K →L[ℂ] K) (α₁ : K' →L[ℂ] K') (hα₀D : Commute α₀ D) : ‖(t • E + α₁ ∘L E - E ∘L α₀) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ (|t| + ‖α₁‖ + ‖α₀‖) * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
 statement = '''Let $K$ be a finite-dimensional complex inner product space, $K'$ a complex inner product space, $D\in\BH{K}$ self-adjoint, $p\ge0$ an integer and $W_p$ the value at $D$ of the function $x\mapsto(1+\abs{x})^{-p}$ on $\RR$ in the continuous functional calculus. Let $E\colon K\to K'$ be bounded and linear, $t\in\RR$, $\alpha_0\in\BH{K}$ with $\comm{\alpha_0}{D}=0$ and $\alpha_1\in\BH{K'}$. Then $\norm{(tE+\alpha_1E-E\alpha_0)W_p}\le(\abs{t}+\norm{\alpha_1}+\norm{\alpha_0})\norm{EW_p}$. The source has $p=3$ and $E$ the defect.'''
 lean = "CftAnyons.norm_refinement_d1_d0_comp_le"
 
 [[output]]
 name = "second_bound"
-type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (p : ℕ) (E v : K →L[ℂ] K') : ‖cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D ∘L (E† ∘L v - v† ∘L E) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ 2 * ‖v‖ * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (p : ℕ) (E v : K →L[ℂ] K') : ‖cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D ∘L (E† ∘L v - v† ∘L E) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ 2 * ‖v‖ * ‖E ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖'''
 statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$ self-adjoint, $p\ge0$ an integer and $W_p$ as in `first_bound`. Let $E,v\colon K\to K'$ be linear. Then $\norm{W_p(\adj{E}v-\adj{v}E)W_p}\le2\norm{v}\norm{EW_p}$.'''
 lean = "CftAnyons.norm_comp_refinement_d2_d1_comp_le"

@@ -1,0 +1,78 @@
+id = "parity-sector-gap"
+title = "Traces of a pair of seams with parity give a simple ground vector in the unit puncture, a joint gap and bounded bottoms, for operators"
+kind = "theorem"
+strand = "reconstruction"
+status = "open"
+rows = ["PR111"]
+source_files = ["research/reconstruction/ising-quartic.md", "research/reviews/reconstruction/ising-quartic.md"]
+source_commit = "8743be0"
+lean_module = "CftAnyons.Results.Reconstruction.ParitySectorGap"
+prover = ""
+reviewer = ""
+notes = '''PR111 §§1–2 and §4 for operators. Upstream asked for it on 2026-12-20 (21:25): lift the verified trace-to-gap result to finite self-adjoint operators with commuting parity involutions and common subtraction;
+separate the trace decomposition from the R-parity equality and require a parity-flipping commuting symmetry only for the latter; keep the CAR implementation and (T) as hypotheses.
+The data. A seam is a finite-dimensional space H with a self-adjoint S and a self-adjoint involution P commuting with S; its two punctures are {Px = x} and {Px = −x}. S stands for the operator in the heat, the
+source's n S_n, so the temperatures are s and 2s. There are two seams, N (the source's NS) and R; the unit puncture is {P_N x = x}. The common subtraction is the scalar e₀ of the conclusion, the same on both
+seams: D = S − e₀ (the source's D_n = n(S_n − e_n)).
+`eigenbasis`: commuting self-adjoint S and P with P² = 1 have a joint orthonormal eigenbasis, split by the sign of P, with real energies; the index type is a sum Fin n₊ ⊕ Fin n₋, so no decidability is needed.
+`decomposition`: for such a basis, Tr e^{−tS} = Z₊ + Z₋ and Tr(P e^{−tS}) = Z₊ − Z₋, as complex numbers; no symmetry. `flip`: if an invertible T commutes with S and anticommutes with P then
+Tr(P e^{−tS}) = 0 (cyclicity of the trace; T commutes with e^{−tS}). T need not be unitary; S and P need no further property. `pairing`: the same T maps {Sx = ex, Px = x} onto {Sx = ex, Px = −x}, so the
+two R punctures have the same levels with multiplicity (PR111.1 (ii)). The existence of T is the CAR implementation of the one-position shift (PR111.1 ⟨1⟩2), a hypothesis here.
+`gap`: PR111.4 ⟨1⟩1–2 for operators. The three traces of (T) are the actual traces Tr e^{−uS_N}, Tr(P_N e^{−uS_N}) and Tr e^{−uS_R} at u = s and 2s; (T) is the six two-sided bounds against the free values
+(Y₊ + Y₋, Y₊ − Y₋ and 2 Y_R at s, primed at 2s) with one bulk term β linear in u and the error c = C_s|λ|. The free margins r₀, t₋, t_R, the numbers a and m and the logarithms are those of
+trace-gap-stability. Proof: `eigenbasis` on both seams, `decomposition` and `flip` (so both R punctures have the sum Tr e^{−uS_R}/2), then trace-gap-stability.stability with the two R punctures as its family of
+further sectors, and back to operators through the bases: a level bound for all basis vectors but one is the form bound on the orthogonal complement.
+Conclusions: Ω is a unit ground vector in the unit puncture with energy e₀; (a) it is the strict minimum of the unit puncture (simple even if m ≥ 1); (b), (c) every other joint level on both seams is at least
+e₀ − s⁻¹ log m, in form language, which for m < 1 is the gap g = −s⁻¹ log m > 0 (trace-gap-stability and purity-gap.threshold say when m < 1); (d), (e) the bottoms of the R punctures and of {P_N x = −x} are
+bounded above. As in trace-gap-stability the statement is true as typed for every real m satisfying the three lower bounds, with Lean's log.
+Checked by the advisor before the proof: the five types elaborate in Lean; `gap` on 83000 random spectra with paired R punctures, random bulk term and errors c up to 0.15, free values drawn within the allowed factors: no violation of (b)–(e), 74000 of them with m < 1.
+Not here: the CAR space and its Majorana generators, the implementer T of the shift, the free values and their bounds (4), and (T) itself (PR111.5).'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[input]]
+kind = "module"
+name = "stability"
+ref = "trace-gap-stability.stability"
+type = "three traces within a common bulk factor of free values with a purity margin give a simple ground level, a gap and bounded sector bottoms, for finite spectra"
+
+[[output]]
+name = "eigenbasis"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (S P : H →L[ℂ] H) (hS : IsSelfAdjoint S) (hP : IsSelfAdjoint P) (hP2 : P ∘L P = 1) (hSP : Commute S P) : ∃ (np nm : ℕ) (u : OrthonormalBasis (Fin np ⊕ Fin nm) ℂ H) (Ep : Fin np → ℝ) (Em : Fin nm → ℝ), (∀ i, S (u (Sum.inl i)) = (Ep i : ℂ) • u (Sum.inl i) ∧ P (u (Sum.inl i)) = u (Sum.inl i)) ∧ ∀ j, S (u (Sum.inr j)) = (Em j : ℂ) • u (Sum.inr j) ∧ P (u (Sum.inr j)) = -u (Sum.inr j)'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space and $S,P\in\BH{H}$. Assume $S$ and $P$ are self-adjoint (\dref{self-adjoint}), $P^2=\one$ and $\comm{S}{P}=0$. Then $H$ has an orthonormal basis consisting of vectors $u^+_i$, $i\in\upto{n_+}$, and $u^-_j$, $j\in\upto{n_-}$, with real numbers $E^+_i$, $E^-_j$ such that $Su^+_i=E^+_iu^+_i$, $Pu^+_i=u^+_i$, $Su^-_j=E^-_ju^-_j$ and $Pu^-_j=-u^-_j$. The $E^\pm$ are the energies, with multiplicity, of $S$ in the two punctures $\{Px=\pm x\}$.'''
+lean = "CftAnyons.exists_orthonormalBasis_sum_of_commute_involution"
+
+[[output]]
+name = "decomposition"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] {ιp ιm : Type*} [Fintype ιp] [Fintype ιm] (S P : H →L[ℂ] H) (u : OrthonormalBasis (ιp ⊕ ιm) ℂ H) (Ep : ιp → ℝ) (Em : ιm → ℝ) (hu : (∀ i, S (u (Sum.inl i)) = (Ep i : ℂ) • u (Sum.inl i) ∧ P (u (Sum.inl i)) = u (Sum.inl i)) ∧ ∀ j, S (u (Sum.inr j)) = (Em j : ℂ) • u (Sum.inr j) ∧ P (u (Sum.inr j)) = -u (Sum.inr j)) (t : ℝ) : LinearMap.trace ℂ H (NormedSpace.exp (-t • S) : H →L[ℂ] H) = (((∑ i, Real.exp (-(t * Ep i))) + ∑ j, Real.exp (-(t * Em j)) : ℝ) : ℂ) ∧ LinearMap.trace ℂ H (P ∘L NormedSpace.exp (-t • S) : H →L[ℂ] H) = (((∑ i, Real.exp (-(t * Ep i))) - ∑ j, Real.exp (-(t * Em j)) : ℝ) : ℂ)'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space and $S,P\in\BH{H}$. Let $(u^+_i)_{i\in I_+}$, $(u^-_j)_{j\in I_-}$ together be an orthonormal basis of $H$, over finite sets, with reals $E^+_i$, $E^-_j$ such that $Su^+_i=E^+_iu^+_i$, $Pu^+_i=u^+_i$, $Su^-_j=E^-_ju^-_j$ and $Pu^-_j=-u^-_j$. For $t\in\RR$ put $Z_\pm(t)=\sum\ee^{-tE^\pm}$. Then $\Tr\ee^{-tS}=Z_+(t)+Z_-(t)$ and $\Tr(P\ee^{-tS})=Z_+(t)-Z_-(t)$ (\dref{operator-exponential}). So the projected traces are $Z_\pm=(\Tr\ee^{-tS}\pm\Tr P\ee^{-tS})/2$, the first half of PR111.2 $\langle1\rangle6$; no symmetry is used.'''
+lean = "CftAnyons.trace_exp_and_parity_eq_sums"
+
+[[output]]
+name = "flip"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (S P T : H →L[ℂ] H) (hT : IsUnit T) (hTS : Commute T S) (hTP : T ∘L P = -(P ∘L T)) (t : ℝ) : LinearMap.trace ℂ H (P ∘L NormedSpace.exp (-t • S) : H →L[ℂ] H) = 0'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space and $S,P\in\BH{H}$. Let $T\in\BH{H}$ be invertible with $TS=ST$ and $TP=-PT$. Then $\Tr(P\ee^{-tS})=0$ for every $t\in\RR$. This is the second half of PR111.2 $\langle1\rangle6$: the parity trace of the R seam vanishes because the implementer of the one-position shift commutes with the generator and flips the parity.'''
+lean = "CftAnyons.trace_parity_comp_exp_eq_zero_of_anticommute"
+
+[[output]]
+name = "pairing"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (S P T : H →L[ℂ] H) (hT : IsUnit T) (hTS : Commute T S) (hTP : T ∘L P = -(P ∘L T)) (e : ℂ) : Module.finrank ℂ ↥(Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓ Module.End.eigenspace (P : H →ₗ[ℂ] H) 1) = Module.finrank ℂ ↥(Module.End.eigenspace (S : H →ₗ[ℂ] H) e ⊓ Module.End.eigenspace (P : H →ₗ[ℂ] H) (-1))'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space and $S,P\in\BH{H}$. Let $T\in\BH{H}$ be invertible with $TS=ST$ and $TP=-PT$. Then for every $e\in\CC$ the spaces $\{x: Sx=ex,\ Px=x\}$ and $\{x: Sx=ex,\ Px=-x\}$ have the same dimension. This is PR111.1 (ii), the spectra in the two R punctures agree with multiplicity, from the existence of such a $T$.'''
+lean = "CftAnyons.finrank_eigenspace_inf_parity_eq_of_anticommute"
+
+[[output]]
+name = "gap"
+type = '''{Hn Hr : Type*} [NormedAddCommGroup Hn] [InnerProductSpace ℂ Hn] [FiniteDimensional ℂ Hn] [NormedAddCommGroup Hr] [InnerProductSpace ℂ Hr] [FiniteDimensional ℂ Hr] (Sn Pn : Hn →L[ℂ] Hn) (hSn : IsSelfAdjoint Sn) (hPn : IsSelfAdjoint Pn) (hPn2 : Pn ∘L Pn = 1) (hSPn : Commute Sn Pn) (Sr Pr T : Hr →L[ℂ] Hr) (hSr : IsSelfAdjoint Sr) (hPr : IsSelfAdjoint Pr) (hPr2 : Pr ∘L Pr = 1) (hSPr : Commute Sr Pr) (hT : IsUnit T) (hTS : Commute T Sr) (hTP : T ∘L Pr = -(Pr ∘L T)) (s : ℝ) (hs : 0 < s) (Yp Ym YR Yp' Ym' YR' β c : ℝ) (hYm : 0 ≤ Ym) (hYmp : Ym ≤ Yp) (hYp : 0 < Yp) (hYR : 0 ≤ YR) (hYm' : 0 ≤ Ym') (hYp' : 0 < Yp') (hYR' : 0 ≤ YR') (hA : (Yp + Ym) * Real.exp (β - c) ≤ (LinearMap.trace ℂ Hn (NormedSpace.exp (-s • Sn) : Hn →L[ℂ] Hn)).re ∧ (LinearMap.trace ℂ Hn (NormedSpace.exp (-s • Sn) : Hn →L[ℂ] Hn)).re ≤ (Yp + Ym) * Real.exp (β + c)) (hP : (Yp - Ym) * Real.exp (β - c) ≤ (LinearMap.trace ℂ Hn (Pn ∘L NormedSpace.exp (-s • Sn) : Hn →L[ℂ] Hn)).re ∧ (LinearMap.trace ℂ Hn (Pn ∘L NormedSpace.exp (-s • Sn) : Hn →L[ℂ] Hn)).re ≤ (Yp - Ym) * Real.exp (β + c)) (hR : (2 * YR) * Real.exp (β - c) ≤ (LinearMap.trace ℂ Hr (NormedSpace.exp (-s • Sr) : Hr →L[ℂ] Hr)).re ∧ (LinearMap.trace ℂ Hr (NormedSpace.exp (-s • Sr) : Hr →L[ℂ] Hr)).re ≤ (2 * YR) * Real.exp (β + c)) (hA' : (Yp' + Ym') * Real.exp (2 * β - c) ≤ (LinearMap.trace ℂ Hn (NormedSpace.exp (-(2 * s) • Sn) : Hn →L[ℂ] Hn)).re ∧ (LinearMap.trace ℂ Hn (NormedSpace.exp (-(2 * s) • Sn) : Hn →L[ℂ] Hn)).re ≤ (Yp' + Ym') * Real.exp (2 * β + c)) (hP' : (Yp' - Ym') * Real.exp (2 * β - c) ≤ (LinearMap.trace ℂ Hn (Pn ∘L NormedSpace.exp (-(2 * s) • Sn) : Hn →L[ℂ] Hn)).re ∧ (LinearMap.trace ℂ Hn (Pn ∘L NormedSpace.exp (-(2 * s) • Sn) : Hn →L[ℂ] Hn)).re ≤ (Yp' - Ym') * Real.exp (2 * β + c)) (hR' : (2 * YR') * Real.exp (2 * β - c) ≤ (LinearMap.trace ℂ Hr (NormedSpace.exp (-(2 * s) • Sr) : Hr →L[ℂ] Hr)).re ∧ (LinearMap.trace ℂ Hr (NormedSpace.exp (-(2 * s) • Sr) : Hr →L[ℂ] Hr)).re ≤ (2 * YR') * Real.exp (2 * β + c)) (r₀ tm tR : ℝ) (hr₀ : r₀ * Yp ^ 2 ≤ Yp') (htm : Ym ≤ tm * Yp) (htR : YR ≤ tR * Yp) (hr : 1 / 2 < Real.exp (-(3 * c)) * r₀) (a : ℝ) (ha : a = (1 + Real.sqrt (2 * (Real.exp (-(3 * c)) * r₀) - 1)) / 2) (m : ℝ) (hm₁ : (1 - a) / a ≤ m) (hm₂ : Real.exp c * (tm + (Real.exp c - 1)) / a ≤ m) (hm₃ : Real.exp (2 * c) * tR / a ≤ m) : ∃ (e₀ : ℝ) (Ω : Hn), ‖Ω‖ = 1 ∧ Pn Ω = Ω ∧ Sn Ω = (e₀ : ℂ) • Ω ∧ (∀ x : Hn, Pn x = x → ⟪Ω, x⟫_ℂ = 0 → x ≠ 0 → e₀ * ‖x‖ ^ 2 < RCLike.re ⟪x, Sn x⟫_ℂ) ∧ (∀ x : Hn, ⟪Ω, x⟫_ℂ = 0 → (e₀ - s⁻¹ * Real.log m) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, Sn x⟫_ℂ) ∧ (∀ x : Hr, (e₀ - s⁻¹ * Real.log m) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, Sr x⟫_ℂ) ∧ (∀ τ : ℝ, 0 < τ → τ * Yp' ≤ YR' → ∀ ς : ℂ, ς = 1 ∨ ς = -1 → ∃ (e : ℝ) (x : Hr), x ≠ 0 ∧ Pr x = ς • x ∧ Sr x = (e : ℂ) • x ∧ e ≤ e₀ + s⁻¹ * Real.log (Real.exp (4 * c) * tR / (a * τ))) ∧ (∀ τ : ℝ, Real.exp c - 1 < τ → τ * Yp' ≤ Ym' → ∃ (e : ℝ) (x : Hn), x ≠ 0 ∧ Pn x = -x ∧ Sn x = (e : ℂ) • x ∧ e ≤ e₀ + s⁻¹ * Real.log (Real.exp (2 * c) * (tm + (Real.exp c - 1)) / (a * (τ - (Real.exp c - 1)))))'''
+statement = '''Let $H_{\mathrm N}$, $H_{\mathrm R}$ be finite-dimensional complex inner product spaces (the two seam spaces). Let $S_{\mathrm N},P_{\mathrm N}\in\BH{H_{\mathrm N}}$ and $S_{\mathrm R},P_{\mathrm R}\in\BH{H_{\mathrm R}}$ be self-adjoint with $P^2=\one$ and $\comm{S}{P}=0$ on each seam, and $T\in\BH{H_{\mathrm R}}$ invertible with $TS_{\mathrm R}=S_{\mathrm R}T$ and $TP_{\mathrm R}=-P_{\mathrm R}T$. Let $s>0$ and let $Y_+,Y_-,Y_R,Y'_+,Y'_-,Y'_R,\beta,c$ be real with $0\le Y_-\le Y_+$, $0<Y_+$, $0\le Y_R$, $0\le Y'_-$, $0<Y'_+$, $0\le Y'_R$. Assume that $\RePart\Tr\ee^{-sS_{\mathrm N}}$, $\RePart\Tr(P_{\mathrm N}\ee^{-sS_{\mathrm N}})$ and $\RePart\Tr\ee^{-sS_{\mathrm R}}$ lie between $\ee^{\beta-c}$ and $\ee^{\beta+c}$ times $Y_++Y_-$, $Y_+-Y_-$ and $2Y_R$, and the same three traces at $2s$ between $\ee^{2\beta-c}$ and $\ee^{2\beta+c}$ times $Y'_++Y'_-$, $Y'_+-Y'_-$ and $2Y'_R$. Let $r_0,t_-,t_R\in\RR$ with $r_0Y_+^2\le Y'_+$, $Y_-\le t_-Y_+$, $Y_R\le t_RY_+$ and $\tfrac12<\ee^{-3c}r_0$; put $a=\big(1+\sqrt{2\ee^{-3c}r_0-1}\big)/2$ and let $m\in\RR$ with $m\ge(1-a)/a$, $m\ge\ee^{c}(t_-+\ee^{c}-1)/a$ and $m\ge\ee^{2c}t_R/a$. Then there are $e_0\in\RR$ and $\Omega\in H_{\mathrm N}$ with $\norm{\Omega}=1$, $P_{\mathrm N}\Omega=\Omega$ and $S_{\mathrm N}\Omega=e_0\Omega$ such that: (a) $e_0\norm{x}^2<\RePart\ip{x}{S_{\mathrm N}x}$ for every $x\ne0$ with $P_{\mathrm N}x=x$ and $\ip{\Omega}{x}=0$; (b) $(e_0-s^{-1}\log m)\norm{x}^2\le\RePart\ip{x}{S_{\mathrm N}x}$ for every $x\in H_{\mathrm N}$ with $\ip{\Omega}{x}=0$; (c) $(e_0-s^{-1}\log m)\norm{x}^2\le\RePart\ip{x}{S_{\mathrm R}x}$ for every $x\in H_{\mathrm R}$; (d) for every $\tau>0$ with $\tau Y'_+\le Y'_R$ and each sign there are $e\le e_0+s^{-1}\log\big(\ee^{4c}t_R/(a\tau)\big)$ and $x\ne0$ in $H_{\mathrm R}$ with $P_{\mathrm R}x=\pm x$ and $S_{\mathrm R}x=ex$; (e) for every $\tau>\ee^{c}-1$ with $\tau Y'_+\le Y'_-$ there are $e\le e_0+s^{-1}\log\big(\ee^{2c}(t_-+\ee^{c}-1)/(a(\tau-(\ee^{c}-1)))\big)$ and $x\ne0$ in $H_{\mathrm N}$ with $P_{\mathrm N}x=-x$ and $S_{\mathrm N}x=ex$. This is PR111.4 for operators: with the common subtraction $D=S-e_0$ on both seams, $D$ has a simple zero in the unit puncture, every other joint level is at least $g=-s^{-1}\log m$, and the bottoms of the three other punctures are bounded above.'''
+lean = "CftAnyons.exists_ground_gap_of_parity_traces"
