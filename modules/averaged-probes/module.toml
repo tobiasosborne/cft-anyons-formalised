@@ -2,13 +2,14 @@ id = "averaged-probes"
 title = "Probes averaged over a vanishing time window converge in full output to the compression of their limit"
 kind = "theorem"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "c303308faf78f7020ac9ba38b7adf29e5c918ff57f514c23cf4562d720229c9e"
 rows = ["L57"]
 source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
 source_commit = "d5f7a65"
 lean_module = "CftAnyons.Results.Limits.AveragedProbes"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''physical-time.md §3, formula (5), for the actual evolution: if A_k → A strongly with adjoints and sup ‖A_k‖ < ∞, then the averages A_k^av(t) = ∫ f(u) W_k(t + ε_k u) A_k W_k(−t − ε_k u) du satisfy
 A_k^av(t) Jξ → J U(t) (J* A J) U(−t) ξ with adjoints, locally uniformly in t. No intermediate heat, and the output A Jξ may leave the physical space J𝓗: the average removes the part that leaves.
 Form of the statement. A_k = j_k B_k j_k* for probes B_k on the stages, as in the L60 modules. The average is timeTranslate (X_k) t (smearedProbe (X_k) (B_k) f_{ε_k}) with the rescaled kernel
@@ -16,8 +17,11 @@ f_ε(s) = ε^{-1} f(s/ε) of time-resolution, and the conclusion is full output 
 Weaker hypothesis than the source, at no cost: A_k → A and A_k* → A* are needed only on physical vectors Jξ. The limit A is an operator on G and need not preserve J𝓗.
 `average` takes the time resolution (4) as a hypothesis, for f and for its conjugate (the adjoint of the average of B is the average of B* with the conjugate kernel, smeared-probe.adjoint). So it applies to
 any width for which (4) is known, for instance the concrete width of the source's §4. `exists` supplies the width from time-resolution: one sequence ε⁰ for all probes, and every slower one.
-Every fixed ordered product of averaged probes then converges by output-words.product, each factor with its own time variable, as in the source. Not here: a single average over a whole product (the source
-says it gives the compression of the product instead), and the represented evolution (see represented-agreement).
+Every fixed ordered product of averaged probes then converges by output-words.product, each factor with its own time variable, as in the source. A single average over a whole product is the case
+B_k = D_k E_k of `average`, when the products converge on physical vectors with adjoints; its limit is the compression of the product, as the source says (review-1, nit 2).
+Not here: uniformity in a further parameter of the probes, the source's version between two towers (probes K_k → K′_k), and the represented evolution (see represented-agreement).
+For a fixed represented observable A and B_k = j_k* A j_k the hypotheses hA and hA′ read Q_k A Jξ → A Jξ and Q_k A* Jξ → A* Jξ with Q_k = j_k j_k*. In a heat limit Q_k → 1 is known on J𝓗 only, so this
+case needs Q_k → 1 at the vectors A Jξ and A* Jξ, for instance from a dense union of the stages, which the source has (review-1, minor 1).
 The route for `average`, first at t = 0 for one probe, with C_k = smearedProbe (X_k) (B_k) f_{ε_k} and ψ_k = j_k* Jξ. (a) ‖j_k C_k ψ_k − j_k R_k B_k ψ_k‖ ≤ M ∫ |f(u)| ‖U^k_{−ε_k u} ψ_k − ψ_k‖ du → 0, where
 R_k φ = ∫ f_{ε_k}(s) U^k_s φ ds: for |u| ≤ R use heat-functions.unitary on [−1, 1], heat-functions.identity and the continuity of s ↦ U_s ξ at 0; the tail |u| > R is small in L¹. (b)
 j_k R_k B_k ψ_k = (j_k R_k j_k*)(j_k B_k j_k* Jξ), the second factor tends to A Jξ, and ‖j_k R_k j_k*‖ ≤ ‖f‖₁. (c) (j_k R_k j_k*)(A Jξ) → J J* A Jξ by the hypothesis (4) at ζ = A Jξ. The adjoints in the
