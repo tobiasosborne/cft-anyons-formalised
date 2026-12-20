@@ -13,6 +13,22 @@ $B_i(\theta)C_i(\theta')$ converges to $b(\theta)c(\theta')$ in full output, uni
 \textbf{translate.} If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, and $T\in\RR$, then
 $\ttr{X_i}{t}{B_i(\theta)}$ converges to $\ttr{X}{t}{b(\theta)}$ in full output, uniformly for
 $(\theta,t)\in\Theta\times[-T,T]$. For $T<0$ the parameter set is empty.
+
+\textbf{adjoint.} If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, then $\adj{B_i(\theta)}$
+converges to $\adj{b(\theta)}$ in full output, uniformly on $\Theta$.
+
+\textbf{reindex.} If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, and
+$f\colon\Theta'\to\Theta$ is any map of sets, then $B_i(f(\mu))$ converges to $b(f(\mu))$ in full output, uniformly for
+$\mu\in\Theta'$.
+
+\textbf{sub.} If $B_i(\theta)$ and $C_i(\theta)$ converge to $b(\theta)$ and $c(\theta)$ in full output, uniformly on the same
+set $\Theta$, then $B_i(\theta)-C_i(\theta)$ converges to $b(\theta)-c(\theta)$ in full output, uniformly on $\Theta$.
+
+\textbf{smul.} If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, and $\alpha\in\CC$, then
+$\alpha B_i(\theta)$ converges to $\alpha b(\theta)$ in full output, uniformly on $\Theta$.
+
+\textbf{continuity.} Let $Q$ be an injective operator with $0\le Q\le\one$ on a complex Hilbert space $H$ and $\xi\in H$. Then
+the map $\RR\to H$, $t\mapsto\Ug{Q}{t}\xi$, is continuous. No heat limit enters this statement.
 \end{statement}
 \begin{proof}
 Operators are bounded. ``Eventually'' means for all $i$ in some member of $l$. Finitely many eventual statements hold
@@ -201,8 +217,65 @@ $-t\in[-T,T]$ for $t\in[-T,T]$. By \dref{time-translate} the families of $\langl
 $\Ug{X_i}{t}B_i(\theta)\Ug{X_i}{-t}=\ttr{X_i}{t}{B_i(\theta)}$ and $\Ug{X}{t}b(\theta)\Ug{X}{-t}=\ttr{X}{t}{b(\theta)}$. Apply
 $\langle1\rangle3$.
 
+\step{1}{16} (Outputs \textbf{adjoint} and \textbf{reindex}) If $A_i(\lambda)$ converges to $a(\lambda)$ in full output, uniformly
+on $\Lambda$, then $\adj{A_i(\lambda)}$ converges to $\adj{a(\lambda)}$ in full output, uniformly on $\Lambda$, and for every map
+$f\colon\Lambda_1\to\Lambda$, $A_i(f(\mu))$ converges to $a(f(\mu))$ in full output, uniformly on $\Lambda_1$.
+\pf The condition of $\langle1\rangle2$ is symmetric in the pairs $(A,a)$ and $(\adj{A},\adj{a})$, and the adjoint of
+$\adj{S}$ is $S$. This is the first claim. The second is the second claim of $\langle1\rangle3$.
+
+\step{1}{17} (Differences, one half) Let $(A,a)$ and $(D,d)$ over the same $\Lambda$ satisfy (i), (ii) and (iii). Then the pair
+$A_i(\lambda)-D_i(\lambda)$, $a(\lambda)-d(\lambda)$ over $\Lambda$ satisfies (i), (ii) and (iii).
+\step{2}{1} It satisfies (i).
+\pf If $M,N\ge0$ are bounds as in (i) for $(A,a)$ and $(D,d)$, then $M+N\ge0$ is one for the differences, by the triangle
+inequality.
+\step{2}{2} It satisfies (ii).
+\pf Let $\xi\in\Hlim$ and $\delta>0$. By (ii) for the two pairs there are finite sets $F,F'\subset\Hlim$ such that every
+$\lambda\in\Lambda$ has some $v\in F$ with $\norm{a(\lambda)\xi-v}<\delta/2$ and some $v'\in F'$ with
+$\norm{d(\lambda)\xi-v'}<\delta/2$. The set $\{v-v':v\in F,\ v'\in F'\}$ is finite, and
+$\norm{(a(\lambda)-d(\lambda))\xi-(v-v')}<\delta$ by the triangle inequality.
+\step{2}{3} It satisfies (iii).
+\pf Let $\xi\in\Hlim$ and $\varepsilon>0$. By (iii) for the two pairs with $\varepsilon/2$, eventually along $l$, for all
+$\lambda\in\Lambda$, $\norm{j_iA_i(\lambda)\adj{j_i}J\xi-Ja(\lambda)\xi}<\varepsilon/2$ and
+$\norm{j_iD_i(\lambda)\adj{j_i}J\xi-Jd(\lambda)\xi}<\varepsilon/2$. The vector
+$j_i(A_i(\lambda)-D_i(\lambda))\adj{j_i}J\xi-J(a(\lambda)-d(\lambda))\xi$ is the difference of the two vectors in these
+estimates, so its norm is less than $\varepsilon$.
+\qedstep{2}
+\pf $\langle2\rangle1$--$\langle2\rangle3$.
+
+\step{1}{18} (Output \textbf{sub}) If $B_i(\theta)$ and $C_i(\theta)$ converge to $b(\theta)$ and $c(\theta)$ in full output,
+uniformly on the same $\Theta$, then $B_i(\theta)-C_i(\theta)$ converges to $b(\theta)-c(\theta)$ in full output, uniformly
+on $\Theta$.
+\pf By $\langle1\rangle2$ the pairs $(B,b)$, $(C,c)$, $(\adj{B},\adj{b})$ and $(\adj{C},\adj{c})$ satisfy (i), (ii) and (iii).
+By $\langle1\rangle17$ so do the pairs of the differences $B-C$, $b-c$ and $\adj{B}-\adj{C}$, $\adj{b}-\adj{c}$. The second is
+the pair of the adjoints of the first, since the adjoint is additive. Apply $\langle1\rangle2$.
+
+\step{1}{19} (Output \textbf{smul}) If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, and
+$\alpha\in\CC$, then $\alpha B_i(\theta)$ converges to $\alpha b(\theta)$ in full output, uniformly on $\Theta$.
+\step{2}{1} Let $(A,a)$ over $\Lambda$ satisfy (i), (ii) and (iii), and let $\gamma\in\CC$. Then the pair
+$\gamma A_i(\lambda)$, $\gamma a(\lambda)$ satisfies (i), (ii) and (iii).
+\pf (i) holds with $\abs{\gamma}M$. For (ii) let $\xi\in\Hlim$ and $\delta>0$, and let $F$ be a finite set such that every
+$\lambda$ has some $v\in F$ with $\norm{a(\lambda)\xi-v}<\delta/(\abs{\gamma}+1)$. Then
+$\norm{\gamma a(\lambda)\xi-\gamma v}<\delta$, and $\{\gamma v:v\in F\}$ is finite. For (iii) use (iii) for $(A,a)$ with
+$\varepsilon/(\abs{\gamma}+1)$: the vector $j_i\gamma A_i(\lambda)\adj{j_i}J\xi-J\gamma a(\lambda)\xi$ is $\gamma$ times
+$j_iA_i(\lambda)\adj{j_i}J\xi-Ja(\lambda)\xi$.
+\qedstep{2}
+\pf By $\langle1\rangle2$ the pairs $(B,b)$ and $(\adj{B},\adj{b})$ satisfy (i), (ii) and (iii). Apply $\langle2\rangle1$ to
+$(B,b)$ with $\gamma=\alpha$ and to $(\adj{B},\adj{b})$ with $\gamma=\conj{\alpha}$. The second result is the pair of the
+adjoints of the first, since $\adj{(\alpha S)}=\conj{\alpha}\adj{S}$. Apply $\langle1\rangle2$.
+
+\step{1}{20} (Output \textbf{continuity}) Let $Q$ be an injective operator with $0\le Q\le\one$ on a complex Hilbert space $H$
+and $\xi\in H$. Then $t\mapsto\Ug{Q}{t}\xi$ is continuous on $\RR$.
+\pf Steps $\langle1\rangle9$ to $\langle1\rangle12$ use of $X$ and $\Hlim$ only that $\Hlim$ is a complex Hilbert space and
+that $X$ is injective with $0\le X\le\one$ on it: these are the hypotheses of \mref{strip-generator-calculus.basic}, of the
+functional calculus in \tref{mathlib-cfc-calculus} and of \tref{mathlib-dense-of-orthogonal-trivial}, and
+\dref{heat-limit} is cited there only to supply them. Step $\langle1\rangle8$ concerns no operator. So
+$\langle1\rangle9$--$\langle1\rangle12$ hold with $Q$ and $H$ in place of $X$ and $\Hlim$, and $\langle1\rangle12$ says
+that $t\mapsto\Ug{Q}{t}\xi$ is uniformly continuous. A uniformly continuous map is continuous.
+
 \qedstep{1}
-\pf \textbf{product} is $\langle1\rangle7$ and \textbf{translate} is $\langle1\rangle15$.
+\pf \textbf{product} is $\langle1\rangle7$, \textbf{translate} is $\langle1\rangle15$, \textbf{adjoint} and
+\textbf{reindex} are $\langle1\rangle16$, \textbf{sub} is $\langle1\rangle18$, \textbf{smul} is $\langle1\rangle19$ and
+\textbf{continuity} is $\langle1\rangle20$.
 \end{proof}
 \begin{remark}
 Edge cases. If a parameter set is empty, in particular for $T<0$, every condition on it is vacuous or concerns the empty

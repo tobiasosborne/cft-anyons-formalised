@@ -184,10 +184,12 @@ import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.ProjectionCoefficients
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
+import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorOperator
+import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
@@ -296,6 +298,7 @@ import CftAnyons.Results.Limits.HeatBands.Convergence
 import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
+import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
@@ -321,6 +324,7 @@ import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
 import CftAnyons.Results.Limits.StripLimits
 import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.StripWords
+import CftAnyons.Results.Limits.ThermalEscapeTest
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion

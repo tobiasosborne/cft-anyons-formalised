@@ -9,10 +9,21 @@ source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.ThermalProbeCriterion"
 prover = ""
 reviewer = ""
-notes = '''thermal-probes.md §2 for one label. Probes between two labels are the module thermal-sectors. The remaining implication (5) ⇒ (2) uses heat-trace for the integrand, uniformly for |t| ≤ 1, and continuity
-of the limit at t = 0.
+notes = '''thermal-probes.md §2 for one label. Probes between two labels are the module thermal-sectors. (a) ⇔ (b) is thermal-escape-test, (b) ⇒ (c) and (c) ⇔ (d) are output-from-bands, both with the weak limit.
+The remaining implication (c) ⇒ (a), which is (5) ⇒ (2) of the source: by output-words the family W_i(t) = (B_t − B)†(B_t − B) converges in full output uniformly for |t| ≤ 1, so by heat-trace the integrand
+Tr X_i W_i(t) converges uniformly on [-1,1]. For each i the integrand is continuous in t (output-words.continuity on K_i) and vanishes at t = 0, so along a nontrivial filter the limit function is continuous
+with value 0 at 0. This replaces "the limit is continuous and zero at time zero" of the source, which would need a spectral decomposition of the limit heat.
+The statement holds for every filter (advisor, 2026-12-20): for the trivial filter all four conditions are true, since the family is bounded. The source assumes a nontrivial filter.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
-the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
+the limit runs along any filter; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
 
 [[input]]
 kind = "definition"
@@ -28,62 +39,94 @@ ref = "full-output-convergence"
 
 [[input]]
 kind = "definition"
-ref = "probe-family"
+ref = "thermal-defect"
 
 [[input]]
 kind = "definition"
-ref = "thermal-defect"
+ref = "time-translate"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
 
 [[input]]
 kind = "module"
 name = "equivalence"
 ref = "thermal-escape-test.equivalence"
-type = "(2) ⇔ (4)"
+type = "(a) ⇔ (b), no weak limit needed"
 
 [[input]]
 kind = "module"
 name = "escape"
 ref = "output-from-bands.escape"
-type = "(3) and (4) ⇒ (5)"
+type = "weak limit and (b) ⇒ (c)"
 
 [[input]]
 kind = "module"
 name = "squares"
 ref = "output-from-bands.squares"
-type = "(5) ⇔ (3) and the squares"
-
-[[input]]
-kind = "module"
-name = "product"
-ref = "output-words.product"
-type = "products"
+type = "(c) ⇔ weak limit and the two squares"
 
 [[input]]
 kind = "module"
 name = "translate"
 ref = "output-words.translate"
-type = "time translates"
+type = "time translates converge in full output, uniformly for |t| ≤ T"
+
+[[input]]
+kind = "module"
+name = "product"
+ref = "output-words.product"
+type = "products converge in full output"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "output-words.adjoint"
+type = "adjoints converge in full output"
+
+[[input]]
+kind = "module"
+name = "reindex"
+ref = "output-words.reindex"
+type = "change of parameters"
+
+[[input]]
+kind = "module"
+name = "sub"
+ref = "output-words.sub"
+type = "differences converge in full output"
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = "t ↦ U_t ξ is continuous"
 
 [[input]]
 kind = "module"
 name = "trace_limit"
 ref = "heat-trace.scalar"
-type = "Tr X_i W_i → Σ ⟨b_n, X w b_n⟩ uniformly"
+type = "Tr X_i W_i(θ) → Σ ⟨b_n, X w(θ) b_n⟩ uniformly in θ"
 
 [[input]]
 kind = "module"
-name = "trace"
-ref = "trace-in-bases.trace"
-type = "|Σ ⟨b_n, T b_n⟩| ≤ ‖T‖_tr, absolutely convergent"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t is a unitary group"
 
 [[input]]
-kind = "module"
-name = "ideal"
-ref = "extended-trace-norm.ideal"
-type = "‖ATB‖_tr ≤ ‖A‖ ‖T‖_tr ‖B‖"
+kind = "truth"
+name = "hilbert_basis"
+ref = "mathlib-exists-hilbert-basis"
+
+[[input]]
+kind = "truth"
+name = "trace_formula"
+ref = "mathlib-trace-orthonormal-basis"
 
 [[output]]
 name = "criterion"
-type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b) (hw : P.HasWeakLimit B b) : [P.ThermallyContinuous B, P.NoEscape B, P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b), P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b) ∧ P.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†)].TFAE'''
-statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along a nontrivial filter, with weak physical limit $b$. The following are equivalent: (a) $(B_i)$ is thermally continuous; (b) $(B_i)$ does not escape to high energy; (c) $(B_i)$ converges to $b$ in full output; (d) $\adj{B_i}B_i$ and $B_i\adj{B_i}$ have the weak physical limits $\adj{b}b$ and $b\adj{b}$.'''
+type = '''(P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M : ℝ, ∀ i, ‖B i‖ ≤ M) (b : 𝓗 →L[ℂ] 𝓗) (hw : P.HasWeakLimit B b) : [P.ThermallyContinuous B, P.NoEscape B, P.FullOutput (Θ := Unit) (fun _ ↦ B) (fun _ ↦ b), P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b) ∧ P.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†)].TFAE'''
+statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit (\dref{heat-limit}) along any filter, with weak physical limit $b$ (\dref{probe-family}). The following are equivalent: (a) $(B_i)$ is thermally continuous (\dref{thermal-continuity}); (b) $(B_i)$ does not escape to high energy (\dref{no-energy-escape}); (c) $(B_i)$ converges to $b$ in full output (\dref{full-output-convergence}); (d) $\adj{B_i}B_i$ and $B_i\adj{B_i}$ have the weak physical limits $\adj{b}b$ and $b\adj{b}$.'''
 lean = "CftAnyons.HeatLimit.thermal_probe_criterion"
