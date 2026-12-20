@@ -133,6 +133,7 @@ import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FiniteOperatorAlgebra
+import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
@@ -146,6 +147,7 @@ import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatTrace
+import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegralTranslateSum
@@ -182,10 +184,12 @@ import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.ProjectionCoefficients
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
+import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorOperator
+import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
@@ -300,6 +304,7 @@ import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
+import CftAnyons.Results.Limits.OutputFromBands
 import CftAnyons.Results.Limits.OutputWords
 import CftAnyons.Results.Limits.ProtectedBand
 import CftAnyons.Results.Limits.ProtectedBand.Band
@@ -321,6 +326,7 @@ import CftAnyons.Results.Limits.StripGeneratorCalculus.Resolvent
 import CftAnyons.Results.Limits.StripLimits
 import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.StripWords
+import CftAnyons.Results.Limits.ThermalEscapeTest
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion

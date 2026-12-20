@@ -1,0 +1,160 @@
+\modulehead{thermal-probe-criterion}{Main theorem of L60: four equivalent conditions on a bounded probe}
+\begin{statement}
+Let a heat limit (\dref{heat-limit}) be given: a filter $l$ on an index set, finite-dimensional $K_i$ with injective
+$0\le X_i\le\one$, complex Hilbert spaces $G$ and $\Hlim$ with an injective $0\le X\le\one$ on $\Hlim$, and isometries
+$j_i\colon K_i\to G$, $J\colon\Hlim\to G$, such that $\xtnorm{X}<\infty$ and
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. The filter is arbitrary and may be trivial.
+
+\textbf{criterion.} Let $B_i\in\BH{K_i}$, let $M\in\RR$ with $\norm{B_i}\le M$ for all $i$, and let $(B_i)$ have the weak physical limit
+$b\in\BH{\Hlim}$ (\dref{probe-family}). The following are equivalent.
+\begin{itemize}
+\item[(a)] $(B_i)$ is thermally continuous (\dref{thermal-continuity}).
+\item[(b)] $(B_i)$ does not escape to high energy (\dref{no-energy-escape}).
+\item[(c)] $(B_i)$ converges to $b$ in full output, with a one-point set of parameters (\dref{full-output-convergence}).
+\item[(d)] $\adj{B_i}B_i$ has the weak physical limit $\adj{b}b$, and $B_i\adj{B_i}$ has the weak physical limit $b\adj{b}$.
+\end{itemize}
+\end{statement}
+\begin{proof}
+Operators are bounded. ``Eventually'' means for all $i$ in some member of $l$. Finitely many eventual statements hold eventually together.
+$\{\ast\}$ is a one-point set and $\Theta=[-1,1]\subset\RR$. These two sets and the products $\{\ast\}\times\Theta$ and
+$\Theta\times\Theta$ are the only parameter sets that occur.
+
+For a finite-dimensional complex inner product space $K$, an injective $Q\in\BH{K}$ with $0\le Q\le\one$, $C\in\BH{K}$ and $t\in\RR$ let
+\[
+V_{Q,C}(t)=\ttr{Q}{t}{C}-C\in\BH{K},\qquad h_{Q,C}(t)=\Tr\big(Q\,\adj{V_{Q,C}(t)}V_{Q,C}(t)\big)\in\CC .
+\]
+By \dref{heat-limit} every $X_i$ on $K_i$ is such a $Q$. Steps $\langle1\rangle1$ to $\langle1\rangle5$ concern one space $K$ and no
+filter.
+
+\step{1}{1} (Time zero) Let $Q\in\BH{K}$ be as above and $C\in\BH{K}$. Then $\Ug{Q}{0}=\one$, $\ttr{Q}{0}{C}=C$ and $h_{Q,C}(0)=0$.
+\pf By \mref{strip-generator-calculus.basic}, $\Ug{Q}{0}=\Ug{Q}{0+0}=\Ug{Q}{0}\Ug{Q}{0}$ and $\Ug{Q}{0}$ is unitary. Multiply by
+$\adj{(\Ug{Q}{0})}$ on the left to get $\one=\Ug{Q}{0}$. By \dref{time-translate} and $-0=0$, $\ttr{Q}{0}{C}=\one C\one=C$. So
+$V_{Q,C}(0)=0$, and $h_{Q,C}(0)=\Tr(0)=0$.
+
+\step{1}{2} (Moving vectors) Let $Q\in\BH{K}$ be as above and let $y\colon\RR\to K$ be continuous. Then $t\mapsto\Ug{Q}{t}y(t)$ is
+continuous from $\RR$ to $K$.
+\step{2}{1} For all $s,t\in\RR$,
+$\norm{\Ug{Q}{t}y(t)-\Ug{Q}{s}y(s)}\le\norm{y(t)-y(s)}+\norm{\Ug{Q}{t}y(s)-\Ug{Q}{s}y(s)}$.
+\pf The difference is $\Ug{Q}{t}(y(t)-y(s))+(\Ug{Q}{t}y(s)-\Ug{Q}{s}y(s))$. $\Ug{Q}{t}$ is unitary by
+\mref{strip-generator-calculus.basic}, so it preserves the norm of the first vector.
+\qedstep{2}
+\pf Fix $s$ and let $t\to s$ in $\langle2\rangle1$. The first term on the right tends to $0$ since $y$ is continuous at $s$, the second one by
+\mref{output-words.continuity} for $Q$ and the vector $\xi=y(s)$.
+
+\step{1}{3} (Strong continuity of the difference) Let $Q$ and $C$ be as above and $v\in K$. Then $t\mapsto V_{Q,C}(t)v$ is continuous from
+$\RR$ to $K$.
+\pf By \mref{output-words.continuity}, $t\mapsto\Ug{Q}{t}v$ is continuous. Composed with $t\mapsto-t$ and then with the bounded operator
+$C$, it gives the continuous map $y(t)=C\,\Ug{Q}{-t}v$. By \dref{time-translate}, $V_{Q,C}(t)v=\Ug{Q}{t}y(t)-Cv$. Apply
+$\langle1\rangle2$ to $y$.
+
+\step{1}{4} (Continuity of the integrand) Let $Q$ and $C$ be as above. Then $h_{Q,C}\colon\RR\to\CC$ is continuous.
+\step{2}{1} $K$ has a finite orthonormal basis $(e_k)_{k<d}$. For $K=0$ it is empty.
+\pf Take the orthonormal basis of \tref{mathlib-exists-hilbert-basis} for $K$. An orthonormal family is linearly independent, so it is finite, and
+the expansion of every vector is a finite sum.
+\step{2}{2} For every $t\in\RR$, $h_{Q,C}(t)=\sum_{k<d}\ip{V_{Q,C}(t)Qe_k}{V_{Q,C}(t)e_k}$.
+\pf By \tref{mathlib-trace-orthonormal-basis}, $h_{Q,C}(t)=\sum_{k<d}\ip{e_k}{Q\,\adj{V_{Q,C}(t)}V_{Q,C}(t)e_k}$. Here $\adj{Q}=Q$ because
+$Q\ge0$. Move $Q$ and then $\adj{V_{Q,C}(t)}$ to the first slot.
+\qedstep{2}
+\pf By $\langle1\rangle3$ for $v=Qe_k$ and for $v=e_k$ and by the joint continuity of the inner product, each summand in $\langle2\rangle2$
+is continuous in $t$. The sum is finite.
+
+\step{1}{5} (The defect is bounded by its integrand) Let $Q$ and $C$ be as above, $\delta>0$ and $m\in\RR$, and suppose
+$\abs{h_{Q,C}(t)}\le m$ for all $t\in(-\delta,\delta]$. Then $\thd{Q}{\delta}{C}\le m$.
+\step{2}{1} $\thd{Q}{\delta}{C}=\frac1{2\delta}\int_{-\delta}^{\delta}\RePart h_{Q,C}(t)\,dt$.
+\pf This is \dref{thermal-defect}. Its integrand $\Tr(Q\,\adj{(\ttr{Q}{t}{C}-C)}(\ttr{Q}{t}{C}-C))$ is $h_{Q,C}(t)$, with the factors in the
+same order. In the Lean form of the definition the real part of the trace is integrated.
+\step{2}{2} $\abs{\int_{-\delta}^{\delta}\RePart h_{Q,C}(t)\,dt}\le2\delta m$.
+\pf $\RePart h_{Q,C}$ is continuous by $\langle1\rangle4$, hence integrable on $[-\delta,\delta]$, and
+$\abs{\RePart h_{Q,C}(t)}\le\abs{h_{Q,C}(t)}\le m$ for $t\in(-\delta,\delta]$. The interval has length $2\delta$. (In Lean this is
+\texttt{intervalIntegral.norm\_integral\_le\_of\_norm\_le\_const}, which has no hypothesis of integrability and asks for the bound on
+$(-\delta,\delta]$ only. So Lean does not need $\langle1\rangle4$ here.)
+\qedstep{2}
+\pf Multiply $\langle2\rangle2$ by $\frac1{2\delta}>0$ and use $\langle2\rangle1$ and $x\le\abs{x}$.
+
+\step{1}{6} (The squares converge) Let $C_i\in\BH{K_i}$ converge to $c\in\BH{\Hlim}$ in full output, uniformly on $\{\ast\}$. For $t\in\Theta$ let
+$v(t)=\ttr{X}{t}{c}-c$. Then $\adj{V_{X_i,C_i}(t)}V_{X_i,C_i}(t)$ converges to $\adj{v(t)}v(t)$ in full output, uniformly for
+$t\in\Theta$.
+\step{2}{1} $\ttr{X_i}{t}{C_i}$ converges to $\ttr{X}{t}{c}$ in full output, uniformly for $t\in\Theta$.
+\pf By \mref{output-words.translate} with parameter set $\{\ast\}$ and $T=1$, this holds uniformly for $(\ast,t)\in\{\ast\}\times[-1,1]$.
+Apply \mref{output-words.reindex} with $f\colon\Theta\to\{\ast\}\times\Theta$, $f(t)=(\ast,t)$.
+\step{2}{2} The family with value $C_i$ for every $t\in\Theta$ converges in full output, uniformly on $\Theta$, to the family with value $c$ for
+every $t\in\Theta$.
+\pf \mref{output-words.reindex} with the constant map $f\colon\Theta\to\{\ast\}$.
+\step{2}{3} $V_{X_i,C_i}(t)$ converges to $v(t)$ in full output, uniformly for $t\in\Theta$.
+\pf \mref{output-words.sub} for $\langle2\rangle1$ and $\langle2\rangle2$, which have the same parameter set $\Theta$.
+\step{2}{4} $\adj{V_{X_i,C_i}(t)}$ converges to $\adj{v(t)}$ in full output, uniformly for $t\in\Theta$.
+\pf \mref{output-words.adjoint} for $\langle2\rangle3$.
+\step{2}{5} $\adj{V_{X_i,C_i}(s)}V_{X_i,C_i}(t)$ converges to $\adj{v(s)}v(t)$ in full output, uniformly for $(s,t)\in\Theta\times\Theta$.
+\pf \mref{output-words.product} for $\langle2\rangle4$ and $\langle2\rangle3$, in this order.
+\qedstep{2}
+\pf \mref{output-words.reindex} for $\langle2\rangle5$ with $f\colon\Theta\to\Theta\times\Theta$, $f(t)=(t,t)$.
+
+\step{1}{7} (The integrands converge uniformly) Let $C_i\in\BH{K_i}$ converge to $c\in\BH{\Hlim}$ in full output, uniformly on $\{\ast\}$. There is
+a function $\varphi\colon\Theta\to\CC$ such that for every $\eta>0$, eventually along $l$, $\abs{h_{X_i,C_i}(t)-\varphi(t)}<\eta$ for all
+$t\in\Theta$ at once.
+\pf Let $v$ be as in $\langle1\rangle6$ and let $(u_n)$ be an orthonormal basis of the Hilbert space $\Hlim$
+(\tref{mathlib-exists-hilbert-basis}). It is empty if $\Hlim=0$. Apply \mref{heat-trace.scalar} to $(u_n)$, the parameter set $\Theta$
+and the families $W_i(t)=\adj{V_{X_i,C_i}(t)}V_{X_i,C_i}(t)$ and $w(t)=\adj{v(t)}v(t)$, which satisfy its hypothesis by
+$\langle1\rangle6$. The sum $\varphi(t)=\sum_n\ip{u_n}{Xw(t)u_n}$ converges absolutely for every $t\in\Theta$, and
+$\Tr(X_iW_i(t))\to\varphi(t)$ along $l$, uniformly on $\Theta$. By definition $\Tr(X_iW_i(t))=h_{X_i,C_i}(t)$.
+
+\step{1}{8} (The defects are small) Let $C_i\in\BH{K_i}$ converge to $c\in\BH{\Hlim}$ in full output, uniformly on $\{\ast\}$. For every
+$\varepsilon>0$ there is $\delta_0>0$ such that for every $\delta\in(0,\delta_0)$, eventually along $l$,
+$\thd{X_i}{\delta}{C_i}\le\varepsilon$.
+\step{2}{1} The claim holds if $l$ is the trivial filter.
+\pf Take $\delta_0=1$. The empty set is a member of $l$, so every eventual statement holds.
+\step{2}{2} Let $l$ be nontrivial and $\varepsilon>0$, and let $\varphi$ be as in $\langle1\rangle7$. There is an index $i_0$ with
+$\abs{h_{X_{i_0},C_{i_0}}(t)-\varphi(t)}<\varepsilon/3$ for all $t\in\Theta$.
+\pf By $\langle1\rangle7$ with $\eta=\varepsilon/3$ this holds for all $i$ in a member of $l$. That member is not empty, because $l$ is
+nontrivial.
+\step{2}{3} Let $l$, $\varepsilon$ and $i_0$ be as in $\langle2\rangle2$. There is $\delta_0$ with $0<\delta_0\le1$ such that
+$\abs{h_{X_{i_0},C_{i_0}}(t)}<\varepsilon/3$ for all $t\in\RR$ with $\abs{t}<\delta_0$.
+\pf $h_{X_{i_0},C_{i_0}}$ is continuous at $0$ by $\langle1\rangle4$ and has the value $0$ there by $\langle1\rangle1$. This gives a
+$\delta_1>0$, and $\delta_0=\min(1,\delta_1)$.
+\step{2}{4} Let $l$, $\varepsilon$, $\varphi$, $i_0$ and $\delta_0$ be as in $\langle2\rangle2$ and $\langle2\rangle3$. Eventually along $l$,
+$\abs{h_{X_i,C_i}(t)}<\varepsilon$ for all $t\in\RR$ with $\abs{t}<\delta_0$.
+\pf Let $i$ be such that $\abs{h_{X_i,C_i}(t)-\varphi(t)}<\varepsilon/3$ for all $t\in\Theta$. Eventually $i$ is such, by
+$\langle1\rangle7$ with $\eta=\varepsilon/3$. If $\abs{t}<\delta_0$, then $t\in\Theta$ as $\delta_0\le1$. So
+\[
+\abs{h_{X_i,C_i}(t)}\le\abs{h_{X_i,C_i}(t)-\varphi(t)}+\abs{\varphi(t)-h_{X_{i_0},C_{i_0}}(t)}+\abs{h_{X_{i_0},C_{i_0}}(t)}
+<\tfrac\varepsilon3+\tfrac\varepsilon3+\tfrac\varepsilon3
+\]
+by the choice of $i$, $\langle2\rangle2$ and $\langle2\rangle3$.
+\qedstep{2}
+\pf If $l$ is trivial, use $\langle2\rangle1$. Otherwise let $\varepsilon>0$, take $\delta_0$ from $\langle2\rangle3$ and let
+$\delta\in(0,\delta_0)$. Every $t\in(-\delta,\delta]$ has $\abs{t}\le\delta<\delta_0$. By $\langle2\rangle4$, eventually
+$\abs{h_{X_i,C_i}(t)}\le\varepsilon$ for all these $t$. For such $i$, $\langle1\rangle5$ with $Q=X_i$, $C=C_i$ and $m=\varepsilon$ gives
+$\thd{X_i}{\delta}{C_i}\le\varepsilon$.
+
+\step{1}{9} (c) implies (a): if $(B_i)$ converges to $b$ in full output, then $(B_i)$ is thermally continuous.
+\step{2}{1} $(\adj{B_i})$ converges to $\adj{b}$ in full output, uniformly on $\{\ast\}$.
+\pf \mref{output-words.adjoint} with parameter set $\{\ast\}$.
+\step{2}{2} Let $\varepsilon>0$. There are $\delta_0',\delta_0''>0$ such that for every $\delta\in(0,\delta_0')$, eventually
+$\thd{X_i}{\delta}{B_i}\le\varepsilon/2$, and for every $\delta\in(0,\delta_0'')$, eventually
+$\thd{X_i}{\delta}{\adj{B_i}}\le\varepsilon/2$.
+\pf $\langle1\rangle8$ with $\varepsilon/2$, for $C_i=B_i$, $c=b$, and by $\langle2\rangle1$ for $C_i=\adj{B_i}$, $c=\adj{b}$.
+\qedstep{2}
+\pf Given $\varepsilon>0$ let $\delta_0=\min(\delta_0',\delta_0'')>0$ with $\langle2\rangle2$. Let $\delta\in(0,\delta_0)$. Both statements of
+$\langle2\rangle2$ hold eventually for this $\delta$, so eventually both hold, and then
+$\thd{X_i}{\delta}{B_i}+\thd{X_i}{\delta}{\adj{B_i}}\le\varepsilon$. This is \dref{thermal-continuity}.
+
+\step{1}{10} (a) holds if and only if (b) holds.
+\pf \mref{thermal-escape-test.equivalence}, for the bounded family $(B_i)$.
+
+\step{1}{11} (b) implies (c).
+\pf \mref{output-from-bands.escape}, for the bounded family $(B_i)$ with weak physical limit $b$.
+
+\step{1}{12} (c) holds if and only if (d) holds.
+\pf By \mref{output-from-bands.squares} for the bounded family $(B_i)$, (c) holds if and only if $(B_i)$ has the weak physical limit $b$ and (d)
+holds. The first of these two conditions is a hypothesis of the statement.
+
+\qedstep{1}
+\pf $\langle1\rangle10$, $\langle1\rangle11$ and $\langle1\rangle9$ give (a) $\Leftrightarrow$ (b) $\Rightarrow$ (c) $\Rightarrow$ (a), and
+$\langle1\rangle12$ gives (c) $\Leftrightarrow$ (d).
+\end{proof}
+\begin{remark}
+The bound on $(B_i)$ is used in $\langle1\rangle10$, $\langle1\rangle11$ and $\langle1\rangle12$, and the weak limit in
+$\langle1\rangle11$ and for (d) $\Rightarrow$ (c) in $\langle1\rangle12$. The implication (c) $\Rightarrow$ (a) uses neither. The case of the
+trivial filter is needed only in $\langle1\rangle8$, since the inputs hold for every filter. The proof does not show that $\varphi$ is
+continuous, and does not need it: the one index $i_0$ takes its place.
+\end{remark}
