@@ -1,0 +1,114 @@
+id = "spectral-multiplier"
+title = "Spectral multipliers of a pair of self-adjoint operators: action on levels, calculus, adjoint, and the homotopy identity ds = sd = 1 − R"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR114"]
+source_files = ["research/reconstruction/homotopy.md", "research/reviews/reconstruction/homotopy.md"]
+source_commit = "4cba1e3"
+lean_module = "CftAnyons.Results.Reconstruction.SpectralMultiplier"
+prover = ""
+reviewer = ""
+notes = '''PR114.1 §2, the finite spectral part of item 1 and the identity of item 4. Upstream asked for it on 2026-12-20 (22:10): separate the finite spectral multiplier identities from the Fourier and L¹ estimates.
+The source defines s and R by the Fourier integrals (1). Here the spectral multiplier M_φ is defined by its action on levels (database entry spectral-multiplier), for an arbitrary function φ : ℝ → ℂ, and s = M_g, R = M_η for any pair with w g(w) = 1 − η(w). Roles as in PR114: D on the target space K, D′ on the source space K′, X : K′ → K.
+Outputs without `IsSelfAdjoint` are true as typed for all operators, because the Lean value of the functional calculus, and so of M_φ, is 0 otherwise; they carry no unused hypothesis. `adjoint` exchanges the roles of D and D′.
+Checked by the advisor before the proof: the definition and the eleven types elaborate in Lean; ten identities on 300 random pairs of self-adjoint matrices with repeated levels, maximal residual 1.6e-13.
+Not here: the Fourier formula M_φ(X) = ∫ φ̂(t) e^{itD} X e^{−itD′} dt and the bound ‖f(D) s(X) f′(D′)‖ ≤ C₀ Ω^{−1} ‖f(D) X f′(D′)‖; the homotopy of the complex (item 2), the correction T and its bound; item 3.'''
+
+[[input]]
+kind = "definition"
+ref = "spectral-multiplier"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "puncture-off-diagonal"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "cfc_star"
+ref = "mathlib-cfc-star-nonneg"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[input]]
+kind = "truth"
+name = "expansion"
+ref = "mathlib-parseval"
+
+[[output]]
+name = "eigenvector"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (φ : ℝ → ℂ) (X : K' →L[ℂ] K) (a b : ℝ) (ξ : K) (ξ' : K') (hξ : D ξ = (a : ℂ) • ξ) (hξ' : D' ξ' = (b : ℂ) • ξ') : ⟪ξ, spectralMultiplier D D' φ X ξ'⟫_ℂ = φ (a - b) * ⟪ξ, X ξ'⟫_ℂ'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Let $\varphi\colon\RR\to\CC$, $X\colon K'\to K$ linear, $a,b\in\RR$, $\xi\in K$ and $\xi'\in K'$ with $D\xi=a\xi$ and $D'\xi'=b\xi'$. Then $\ip{\xi}{\specmult{\varphi}(X)\xi'}=\varphi(a-b)\ip{\xi}{X\xi'}$ (\dref{spectral-multiplier}). As the eigenvectors span, this determines $\specmult{\varphi}(X)$. In PR114.1 item 1: on eigenvectors with levels $\lambda,\lambda'$, $R$ multiplies by $\eta(\lambda-\lambda')$.'''
+lean = "CftAnyons.inner_spectralMultiplier_apply"
+
+[[output]]
+name = "linear"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ : ℝ → ℂ) (c : ℂ) (X Y : K' →L[ℂ] K) : spectralMultiplier D D' φ (c • X + Y) = c • spectralMultiplier D D' φ X + spectralMultiplier D D' φ Y'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $\specmult{\varphi}(cX+Y)=c\,\specmult{\varphi}(X)+\specmult{\varphi}(Y)$ for all $\varphi\colon\RR\to\CC$, $c\in\CC$ and linear $X,Y\colon K'\to K$. No self-adjointness is assumed (both sides are $0$ without it).'''
+lean = "CftAnyons.spectralMultiplier_smul_add"
+
+[[output]]
+name = "linear_function"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ ψ : ℝ → ℂ) (c : ℂ) (X : K' →L[ℂ] K) : spectralMultiplier D D' (fun w ↦ c * φ w + ψ w) X = c • spectralMultiplier D D' φ X + spectralMultiplier D D' ψ X'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $\specmult{c\varphi+\psi}(X)=c\,\specmult{\varphi}(X)+\specmult{\psi}(X)$ for all $\varphi,\psi\colon\RR\to\CC$, $c\in\CC$ and linear $X\colon K'\to K$.'''
+lean = "CftAnyons.spectralMultiplier_fun_smul_add"
+
+[[output]]
+name = "one"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (X : K' →L[ℂ] K) : spectralMultiplier D D' (fun _ ↦ 1) X = X'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Then $\specmult{1}(X)=X$ for every linear $X\colon K'\to K$, where $1$ is the constant function.'''
+lean = "CftAnyons.spectralMultiplier_one"
+
+[[output]]
+name = "product"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (φ ψ : ℝ → ℂ) (X : K' →L[ℂ] K) : spectralMultiplier D D' φ (spectralMultiplier D D' ψ X) = spectralMultiplier D D' (fun w ↦ φ w * ψ w) X'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Then $\specmult{\varphi}(\specmult{\psi}(X))=\specmult{\varphi\psi}(X)$ for all $\varphi,\psi\colon\RR\to\CC$ and linear $X\colon K'\to K$.'''
+lean = "CftAnyons.spectralMultiplier_spectralMultiplier"
+
+[[output]]
+name = "commutator"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (φ : ℝ → ℂ) (X : K' →L[ℂ] K) : D ∘L spectralMultiplier D D' φ X - spectralMultiplier D D' φ X ∘L D' = spectralMultiplier D D' (fun w ↦ (w : ℂ) * φ w) X'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Then $D\,\specmult{\varphi}(X)-\specmult{\varphi}(X)\,D'=\specmult{\psi}(X)$ with $\psi(w)=w\varphi(w)$. In PR114, $\mathsf dX=DX-XD'$ multiplies by $\lambda-\lambda'$.'''
+lean = "CftAnyons.comp_spectralMultiplier_sub"
+
+[[output]]
+name = "intertwiner"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (φ : ℝ → ℂ) (X : K' →L[ℂ] K) : spectralMultiplier D D' φ (D ∘L X - X ∘L D') = spectralMultiplier D D' (fun w ↦ (w : ℂ) * φ w) X'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Then $\specmult{\varphi}(DX-XD')=\specmult{\psi}(X)$ with $\psi(w)=w\varphi(w)$. With \textbf{commutator}: $\mathsf d$ commutes with every spectral multiplier.'''
+lean = "CftAnyons.spectralMultiplier_comp_sub"
+
+[[output]]
+name = "adjoint"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ : ℝ → ℂ) (X : K' →L[ℂ] K) : (spectralMultiplier D D' φ X)† = spectralMultiplier D' D (fun w ↦ conj (φ (-w))) (X†)'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $\adj{\specmult{\varphi}(X)}=\specmult{\tilde\varphi}'(\adj{X})$, where $\tilde\varphi(w)=\conj{\varphi(-w)}$ and $\specmult{\cdot}'$ is the spectral multiplier of the pair $(D',D)$, acting on linear maps $K\to K'$. For a real odd $\varphi$, as $g$ in PR114, $\tilde\varphi=-\varphi$.'''
+lean = "CftAnyons.adjoint_spectralMultiplier"
+
+[[output]]
+name = "weights"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ : ℝ → ℂ) (f f' : ℝ → ℝ) (X : K' →L[ℂ] K) : spectralMultiplier D D' φ (cfc f D ∘L X ∘L cfc f' D') = cfc f D ∘L spectralMultiplier D D' φ X ∘L cfc f' D''''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Then $\specmult{\varphi}\big(f(D)Xf'(D')\big)=f(D)\,\specmult{\varphi}(X)\,f'(D')$ for all real functions $f,f'$ (\tref{mathlib-cfc-calculus}). This is ``the weights commute with the filter'' of PR114.1 item 1.'''
+lean = "CftAnyons.spectralMultiplier_cfc_comp_comp_cfc"
+
+[[output]]
+name = "commuting"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (φ : ℝ → ℂ) (P : K →L[ℂ] K) (P' : K' →L[ℂ] K') (hP : P ∘L D = D ∘L P) (hP' : P' ∘L D' = D' ∘L P') (X : K' →L[ℂ] K) : spectralMultiplier D D' φ (P ∘L X ∘L P') = P ∘L spectralMultiplier D D' φ X ∘L P''''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$. Let $P\in\BH{K}$ and $P'\in\BH{K'}$ with $PD=DP$ and $P'D'=D'P'$. Then $\specmult{\varphi}(PXP')=P\,\specmult{\varphi}(X)\,P'$. For puncture projections this gives that the filter commutes with the off-block part (\textbf{linear} and \dref{puncture-off-diagonal}).'''
+lean = "CftAnyons.spectralMultiplier_comp_comp_of_commute"
+
+[[output]]
+name = "homotopy"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (η g : ℝ → ℂ) (hg : ∀ w : ℝ, (w : ℂ) * g w = 1 - η w) (X : K' →L[ℂ] K) : D ∘L spectralMultiplier D D' g X - spectralMultiplier D D' g X ∘L D' = X - spectralMultiplier D D' η X ∧ spectralMultiplier D D' g (D ∘L X - X ∘L D') = X - spectralMultiplier D D' η X'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces and $D\in\BH{K}$, $D'\in\BH{K'}$ self-adjoint (\dref{self-adjoint}). Let $\eta,g\colon\RR\to\CC$ with $w\,g(w)=1-\eta(w)$ for all $w\in\RR$, and put $s=\specmult{g}$, $R=\specmult{\eta}$, $\mathsf dX=DX-XD'$. Then $\mathsf ds(X)=X-R(X)$ and $s(\mathsf dX)=X-R(X)$ for every linear $X\colon K'\to K$. This is $\mathsf ds=s\mathsf d=1-R$ of PR114.1 item 1. For $X=V$ and $E=\mathsf dV$ it is $V-s(E)=R(V)$ of item 4.'''
+lean = "CftAnyons.spectralMultiplier_homotopy"
