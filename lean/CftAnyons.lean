@@ -361,5 +361,6 @@ import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Reconstruction.DominationInequality
 import CftAnyons.Results.Reconstruction.DominationTest
+import CftAnyons.Results.Reconstruction.EigenvalueCompression
 import CftAnyons.Results.Reconstruction.OverlapContinuity
 import CftAnyons.Results.Reconstruction.OverlapContinuity.Finite
