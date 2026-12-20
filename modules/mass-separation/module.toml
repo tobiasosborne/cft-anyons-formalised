@@ -1,0 +1,93 @@
+id = "mass-separation"
+title = "A small weighted refinement defect moves each sector bottom by little, and exact splittings then bound the mass"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR108"]
+source_files = ["research/reconstruction/refinement-complex.md", "research/reviews/reconstruction/refinement-complex.md"]
+source_commit = "fcf0e13"
+lean_module = "CftAnyons.Results.Reconstruction.MassSeparation"
+prover = ""
+reviewer = ""
+notes = '''PR108.3, the part that does not use the Majorana band structure: step ⟨1⟩1 (a coarse eigenvalue has a fine eigenvalue in the same puncture within δ(1+|e|)³), step ⟨1⟩5 ⟨2⟩2 and ⟨2⟩QED (the level found
+from a coarse bottom is the fine bottom, because every other fine level of that puncture is high), and ⟨1⟩QED (the exact splittings x_m = mμ and x_n = nμ and n/(n − m) ≤ 2 give n|μ| ≤ 28δ), with the
+remark that an infinite chain has μ = 0. Upstream asked for this on 2026-12-20: the abstract bottom and full-output comparison before any Fourier implementation.
+Form. K and K′ are the two rings (finite-dimensional), D and D′ their self-adjoint generators, V an isometry. The weighted norm of the source is |X|_p = ‖X (1+|D|)^{−p}‖ with the operator norm on all of
+K → K′ (the source's "full output norm") and (1+|D|)^{−p} the real continuous functional calculus of x ↦ ((1+|x|)^p)⁻¹; the source has p = 3. A puncture is a D′-invariant subspace S of K′. V need not
+preserve punctures: only V ξ ∈ S for the one coarse eigenvector used is assumed. "An eigenvalue in the puncture" is an e′ with a nonzero eigenvector in S.
+Hypotheses taken from PR108.1, PR108.2 and steps ⟨1⟩2–⟨1⟩4, ⟨1⟩5 ⟨2⟩1 of PR108.3, not proved here: the two coarse bottoms b_± are eigenvalues with |b_±| ≤ 9/10 (the source has −0.01 ≤ b_s(m) ≤ 0.9);
+every level of D′ in the puncture S_s is b′_s or at least 28/5 (the source: every other level is at least 5.6); δ ≤ 1/2; and the splitting (5) in the range |x| < ν, b_− − b_+ = x with x_m = mμ at
+both sizes; 2 ≤ n/m is the schedule. Neither b′_s being an eigenvalue nor either bottom being a lowest level is assumed: the proof finds b′_s.
+`separation` is the same with a general power p, a general bound B on the coarse bottoms and a general threshold G with B + δ(1+B)^p < G; `numbers` is p = 3, B = 9/10, G = 28/5, δ ≤ 1/2, where
+9/10 + (1/2)(19/10)³ = 4.3295 < 28/5 and 4 (19/10)³ = 27.436 ≤ 28. `arithmetic` needs no sign of m, n or μ: for n ≤ 0 the claim is trivial since κ ≥ 0, and for n > 0, n − m ≥ n/2 > 0.
+`near` is the "spectral theorem there" of ⟨1⟩1: restrict D′ to S, expand ζ in an orthonormal eigenbasis of the restriction (truth mathlib-selfadjoint-eigenbasis applied to S), and use
+‖(D′ − e)ζ‖² = Σ |e_i − e|² |c_i|² ≥ min_i |e_i − e|² ‖ζ‖². `weighted` uses that a function of D acts on an eigenvector by the value of the function.
+Not here: PR108.1 and PR108.2 (the band structure, the bottoms and (5)), steps ⟨1⟩2–⟨1⟩4 (the scaled mass is small), the choice of n₀ and δ₀, PR108.4–9.
+Checked by the advisor before the proof: `weighted` and `step` on 4000 random Hermitian pairs with a random isometry and p from 0 to 4, `arithmetic` on 200000 random inputs, no violation; the rest by hand,
+including δ < 0 (impossible, the norm is nonnegative), S = 0 (vacuous), p = 0 and n ≤ 0.'''
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[output]]
+name = "weighted"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (hD : IsSelfAdjoint D) (p : ℕ) (X : K →L[ℂ] K') (e : ℝ) (ξ : K) (hξ : D ξ = (e : ℂ) • ξ) : ‖X ξ‖ ≤ ‖X ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ * (1 + |e|) ^ p * ‖ξ‖'''
+statement = '''Let $K$, $K'$ be finite-dimensional complex inner product spaces, $D\in\BH{K}$ self-adjoint (\dref{self-adjoint}), $p\ge0$ an integer and $W_p$ the value at $D$ of the function $x\mapsto(1+\abs{x})^{-p}$ on $\RR$ in the continuous functional calculus. Let $X\colon K\to K'$ be linear, $e\in\RR$ and $\xi\in K$ with $D\xi=e\xi$. Then $\norm{X\xi}\le\norm{XW_p}\,(1+\abs{e})^p\,\norm{\xi}$.'''
+lean = "CftAnyons.norm_apply_eigenvector_le_weighted"
+
+[[output]]
+name = "near"
+type = '''{K' : Type*} [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D' : K' →L[ℂ] K') (hD' : IsSelfAdjoint D') (S : Submodule ℂ K') (hS : ∀ ζ ∈ S, D' ζ ∈ S) (e η : ℝ) (ζ : K') (hζS : ζ ∈ S) (hζ : ζ ≠ 0) (h : ‖D' ζ - (e : ℂ) • ζ‖ ≤ η * ‖ζ‖) : ∃ e' : ℝ, |e' - e| ≤ η ∧ ∃ ζ' ∈ S, ζ' ≠ 0 ∧ D' ζ' = (e' : ℂ) • ζ''''
+statement = '''Let $K'$ be a finite-dimensional complex inner product space, $D'\in\BH{K'}$ self-adjoint and $S\subseteq K'$ a linear subspace with $D'S\subseteq S$. Let $e,\eta\in\RR$ and $\zeta\in S$, $\zeta\ne0$, with $\norm{D'\zeta-e\zeta}\le\eta\norm{\zeta}$. Then there are $e'\in\RR$ with $\abs{e'-e}\le\eta$ and $\zeta'\in S$, $\zeta'\ne0$, with $D'\zeta'=e'\zeta'$.'''
+lean = "CftAnyons.exists_eigenvalue_abs_sub_le_of_norm_sub_le"
+
+[[output]]
+name = "step"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (p : ℕ) (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ δ) (S : Submodule ℂ K') (hS : ∀ ζ ∈ S, D' ζ ∈ S) (e : ℝ) (ξ : K) (hξ : ξ ≠ 0) (he : D ξ = (e : ℂ) • ξ) (hV : V ξ ∈ S) : ∃ e' : ℝ, |e' - e| ≤ δ * (1 + |e|) ^ p ∧ ∃ ζ' ∈ S, ζ' ≠ 0 ∧ D' ζ' = (e' : ℂ) • ζ''''
+statement = '''Let $K$, $K'$, $D$, $p$, $W_p$ be as in `weighted`, $D'\in\BH{K'}$ self-adjoint, $V\colon K\to K'$ an isometry (\dref{isometry}) and $\delta\in\RR$ with $\norm{(D'V-VD)W_p}\le\delta$. Let $S\subseteq K'$ be a linear subspace with $D'S\subseteq S$, and $e\in\RR$, $\xi\in K$, $\xi\ne0$, with $D\xi=e\xi$ and $V\xi\in S$. Then there are $e'\in\RR$ with $\abs{e'-e}\le\delta(1+\abs{e})^p$ and $\zeta'\in S$, $\zeta'\ne0$, with $D'\zeta'=e'\zeta'$.'''
+lean = "CftAnyons.exists_eigenvalue_abs_sub_le_of_defect"
+
+[[output]]
+name = "bottom"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (p : ℕ) (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ δ) (S : Submodule ℂ K') (hS : ∀ ζ ∈ S, D' ζ ∈ S) (e : ℝ) (ξ : K) (hξ : ξ ≠ 0) (he : D ξ = (e : ℂ) • ξ) (hV : V ξ ∈ S) (b' G : ℝ) (hsep : ∀ e' : ℝ, ∀ ζ ∈ S, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = b' ∨ G ≤ e') (hG : e + δ * (1 + |e|) ^ p < G) : |b' - e| ≤ δ * (1 + |e|) ^ p'''
+statement = '''Let the data of `step` be given, and $b',G\in\RR$ such that every $e'\in\RR$ with $D'\zeta=e'\zeta$ for some $\zeta\in S$, $\zeta\ne0$, satisfies $e'=b'$ or $e'\ge G$. If $e+\delta(1+\abs{e})^p<G$, then $\abs{b'-e}\le\delta(1+\abs{e})^p$.'''
+lean = "CftAnyons.abs_bottom_sub_le_of_defect"
+
+[[output]]
+name = "arithmetic"
+type = '''(bp bm bp' bm' μ m n κ : ℝ) (hm : bm - bp = m * μ) (hn : bm' - bp' = n * μ) (hp : |bp' - bp| ≤ κ) (hm' : |bm' - bm| ≤ κ) (hmn : 2 * m ≤ n) : n * |μ| ≤ 4 * κ'''
+statement = '''Let $b_+,b_-,b'_+,b'_-,\mu,m,n,\kappa\in\RR$ with $b_--b_+=m\mu$, $b'_--b'_+=n\mu$, $\abs{b'_+-b_+}\le\kappa$, $\abs{b'_--b_-}\le\kappa$ and $2m\le n$. Then $n\abs{\mu}\le4\kappa$.'''
+lean = "CftAnyons.mul_abs_le_of_splittings"
+
+[[output]]
+name = "separation"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (p : ℕ) (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ p)⁻¹) D‖ ≤ δ) (Sp Sm : Submodule ℂ K') (hSp : ∀ ζ ∈ Sp, D' ζ ∈ Sp) (hSm : ∀ ζ ∈ Sm, D' ζ ∈ Sm) (bp bm bp' bm' : ℝ) (ξp ξm : K) (hξp : ξp ≠ 0) (hξm : ξm ≠ 0) (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hVp : V ξp ∈ Sp) (hVm : V ξm ∈ Sm) (B G : ℝ) (hbpB : |bp| ≤ B) (hbmB : |bm| ≤ B) (hG : B + δ * (1 + B) ^ p < G) (hsepp : ∀ e' : ℝ, ∀ ζ ∈ Sp, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bp' ∨ G ≤ e') (hsepm : ∀ e' : ℝ, ∀ ζ ∈ Sm, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bm' ∨ G ≤ e') (μ m n : ℝ) (hm : bm - bp = m * μ) (hn : bm' - bp' = n * μ) (hmn : 2 * m ≤ n) : n * |μ| ≤ 4 * (1 + B) ^ p * δ'''
+statement = '''Let $K$, $K'$, $D$, $D'$, $V$, $p$, $W_p$ and $\delta$ be as in `step`. For each sign $s=\pm$ let $S_s\subseteq K'$ be a linear subspace with $D'S_s\subseteq S_s$, let $b_s\in\RR$ and $\xi_s\in K$, $\xi_s\ne0$, with $D\xi_s=b_s\xi_s$ and $V\xi_s\in S_s$, and let $b'_s\in\RR$. Let $B,G\in\RR$ with $\abs{b_s}\le B$ for both $s$ and $B+\delta(1+B)^p<G$, and assume that every $e'\in\RR$ with $D'\zeta=e'\zeta$ for some $\zeta\in S_s$, $\zeta\ne0$, satisfies $e'=b'_s$ or $e'\ge G$. Let $\mu,m,n\in\RR$ with $b_--b_+=m\mu$, $b'_--b'_+=n\mu$ and $2m\le n$. Then $n\abs{\mu}\le4(1+B)^p\delta$.'''
+lean = "CftAnyons.mul_abs_mass_le_of_defect"
+
+[[output]]
+name = "numbers"
+type = '''{K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [FiniteDimensional ℂ K] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [FiniteDimensional ℂ K'] (D : K →L[ℂ] K) (D' : K' →L[ℂ] K') (hD : IsSelfAdjoint D) (hD' : IsSelfAdjoint D') (V : K →ₗᵢ[ℂ] K') (δ : ℝ) (hδ : ‖(D' ∘L V.toContinuousLinearMap - V.toContinuousLinearMap ∘L D) ∘L cfc (fun x : ℝ ↦ ((1 + |x|) ^ 3)⁻¹) D‖ ≤ δ) (hδ₀ : δ ≤ 1 / 2) (Sp Sm : Submodule ℂ K') (hSp : ∀ ζ ∈ Sp, D' ζ ∈ Sp) (hSm : ∀ ζ ∈ Sm, D' ζ ∈ Sm) (bp bm bp' bm' : ℝ) (ξp ξm : K) (hξp : ξp ≠ 0) (hξm : ξm ≠ 0) (hbp : D ξp = (bp : ℂ) • ξp) (hbm : D ξm = (bm : ℂ) • ξm) (hVp : V ξp ∈ Sp) (hVm : V ξm ∈ Sm) (hbp9 : |bp| ≤ 9 / 10) (hbm9 : |bm| ≤ 9 / 10) (hsepp : ∀ e' : ℝ, ∀ ζ ∈ Sp, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bp' ∨ 28 / 5 ≤ e') (hsepm : ∀ e' : ℝ, ∀ ζ ∈ Sm, ζ ≠ 0 → D' ζ = (e' : ℂ) • ζ → e' = bm' ∨ 28 / 5 ≤ e') (μ m n : ℝ) (hm : bm - bp = m * μ) (hn : bm' - bp' = n * μ) (hmn : 2 * m ≤ n) : n * |μ| ≤ 28 * δ'''
+statement = '''Let the data of `separation` be given with $p=3$, $\delta\le\tfrac12$, $\abs{b_s}\le\tfrac9{10}$ for both $s$ and $G=\tfrac{28}5$. Then $n\abs{\mu}\le28\,\delta$. This is (6) of PR108.3 for one step.'''
+lean = "CftAnyons.mul_abs_mass_le_twentyEight_mul_defect"
+
+[[output]]
+name = "vanishing"
+type = '''(μ C : ℝ) (h : ∀ N : ℝ, ∃ n : ℝ, N ≤ n ∧ n * |μ| ≤ C) : μ = 0'''
+statement = '''Let $\mu,C\in\RR$ be such that for every $N\in\RR$ there is $n\ge N$ with $n\abs{\mu}\le C$. Then $\mu=0$.'''
+lean = "CftAnyons.eq_zero_of_unbounded_mul_abs_le"
