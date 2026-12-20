@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 Tobias Osborne. All rights reserved.
+Released under AGPL 3.0 license as described in the file LICENSE.
+Authors: Tobias Osborne
+-/
+module
+
+public import CftAnyons.Defs.FullOutput
+public import CftAnyons.Defs.HeatLimit
+public import CftAnyons.Defs.StripUnitary
+public import CftAnyons.Results.Limits.HeatFunctions
+
+/-! # Operators on the comparison space that restrict to the stage operators
+
+Let `A i` be uniformly bounded operators on the comparison space `G` of a heat limit which
+restrict to operators `B i` on the embedded stages. On a vector of the embedded limit space the
+operators `A i` and `j_i B_i j_i*` agree in the limit, because the stage projections `j_i j_i*`
+converge there to the identity. So the strip unitaries and the families in full output have the
+same limits when they are represented by operators on `G`.
+-/
+
+@[expose] public section
+
+open Filter Topology
+open scoped InnerProduct
+
+namespace CftAnyons
+
+local instance {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] : CompleteSpace H := FiniteDimensional.completeSpace ℂ H
+
+variable {ι : Type*} {l : Filter ι} {K : ι → Type*} [∀ i, NormedAddCommGroup (K i)]
+  [∀ i, InnerProductSpace ℂ (K i)] [∀ i, FiniteDimensional ℂ (K i)]
+  {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+  [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
+
+/-- Uniformly bounded operators `A θ i` on the comparison space that restrict to `B θ i` on the
+embedded stages agree in the limit with `j_i (B θ i) j_i*` on the embedded limit space, uniformly
+in the parameter `θ`. `module: represented-agreement.agree` -/
+theorem HeatLimit.eventually_norm_represented_sub_lt (P : HeatLimit l K G 𝓗) {Θ : Type*}
+    (A : Θ → ι → G →L[ℂ] G) (B : Θ → ∀ i, K i →L[ℂ] K i) (M : ℝ) (hM : ∀ θ i, ‖A θ i‖ ≤ M)
+    (hAB : ∀ θ i (ψ : K i), A θ i (P.emb i ψ) = P.emb i (B θ i ψ)) (ξ : 𝓗) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ θ,
+      ‖A θ i (P.limitEmb ξ) -
+        P.emb i (B θ i (((P.emb i).toContinuousLinearMap†) (P.limitEmb ξ)))‖ < ε := by
+  intro ε hε
+  have hM' : 0 < |M| + 1 := by positivity
+  filter_upwards [Metric.tendsto_nhds.mp (P.tendsto_proj ξ) (ε / (|M| + 1)) (div_pos hε hM')]
+    with i hi θ
+  rw [dist_comm, dist_eq_norm, lt_div_iff₀' hM'] at hi
+  rw [← hAB, ← map_sub]
+  exact ((A θ i).le_of_opNorm_le ((hM θ i).trans (by linarith [le_abs_self M])) _).trans_lt hi
+
+end CftAnyons
