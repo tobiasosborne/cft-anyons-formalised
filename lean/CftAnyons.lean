@@ -107,6 +107,7 @@ import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
+import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.InnerProductRange
@@ -181,6 +182,7 @@ import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
+import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
@@ -329,6 +331,7 @@ import CftAnyons.Results.Limits.StripTransfer
 import CftAnyons.Results.Limits.StripWords
 import CftAnyons.Results.Limits.ThermalEscapeTest
 import CftAnyons.Results.Limits.ThermalProbeCriterion
+import CftAnyons.Results.Limits.ThermalSectors
 import CftAnyons.Results.Limits.VirasoroLimit
 import CftAnyons.Results.Limits.WardCubic
 import CftAnyons.Results.Modes.AnchoredCompletion
