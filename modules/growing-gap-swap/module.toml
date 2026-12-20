@@ -2,17 +2,19 @@ id = "growing-gap-swap"
 title = "A probe whose distributional limit misses its equal-time value"
 kind = "example"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "8b8fb7b3038d3164f988856fb90d19eaa3a02545fa1c4d42ab501106e018f906"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.GrowingGapSwap"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''The warning of thermal-probes.md §3. Basis e_0, e_1 of ℂ²; the index is k ∈ ℕ with k → ∞ (at k = 0 the heat is the identity, which is allowed). With B the swap, ⟨e_0, B_t B_s e_0⟩ = e^{ik(s−t)}.
 The strip unitary of X_k is diag(1, e^{itk}): apply U_t X = g_t(X) to the two eigenvectors. The defect is 2(1 + e^{-k})(1 − sinc(δk)) by thermal-escape-test.formula, and B is self-adjoint, so the sum of the two
 defects tends to 4. The distributional limit is the Riemann–Lebesgue lemma on ℝ² for the functional (t, s) ↦ k(t − s)/2π, which leaves every compact set of the dual.
-Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt.'''
+Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: this is the source's example at β = 1 (for general β the heat is diag(1, e^{-βk}) and the gap in the time βt is βk); the source asks for one β > 0 only.
+The Lean type has no conjunct for the boundedness in (b): a constant family is bounded by ‖B‖. In (d) the type has no integrability hypothesis: for a g that is not integrable the Bochner integral is 0, and the truth riemann_lebesgue has none either.'''
 
 [[input]]
 kind = "definition"
@@ -72,6 +74,6 @@ type = "‖T‖_tr ≤ rank(T) ‖T‖"
 
 [[output]]
 name = "example"
-type = '''K k := EuclideanSpace ℂ (Fin 2) for k : ℕ, G := EuclideanSpace ℂ (Fin 2), 𝓗 := ℂ, X k := diag(1, exp(-k)), B := swap : ∃ P : HeatLimit atTop K G 𝓗, (∀ k, P.heat k = X k) ∧ P.limitHeat = 1 ∧ (∀ k, P.emb k = id) ∧ (∀ z, P.limitEmb z = z • e₀) ∧ P.HasWeakLimit (fun _ ↦ B) 0 ∧ (∀ k s t, ⟪e₀, (timeTranslate (X k) t B ∘L timeTranslate (X k) s B) e₀⟫_ℂ = Complex.exp (Complex.I * k * (s - t))) ∧ (∀ g : ℝ × ℝ → ℂ, Integrable g → Tendsto (fun k : ℕ ↦ ∫ p, g p * Complex.exp (Complex.I * k * (p.2 - p.1))) atTop (𝓝 0)) ∧ (∀ δ > 0, Tendsto (fun k ↦ thermalDefect (X k) δ B) atTop (𝓝 2)) ∧ ¬ P.ThermallyContinuous (fun _ ↦ B)'''
+type = '''K k := EuclideanSpace ℂ (Fin 2) for k : ℕ, G := EuclideanSpace ℂ (Fin 2), 𝓗 := ℂ, X k := diag(1, exp(-k)), B := swap : ∃ P : HeatLimit atTop K G 𝓗, (∀ k, P.heat k = X k) ∧ P.limitHeat = 1 ∧ (∀ k, P.emb k = id) ∧ (∀ z, P.limitEmb z = z • e₀) ∧ P.HasWeakLimit (fun _ ↦ B) 0 ∧ (∀ k s t, ⟪e₀, (timeTranslate (X k) t B ∘L timeTranslate (X k) s B) e₀⟫_ℂ = Complex.exp (Complex.I * k * (s - t))) ∧ (∀ g : ℝ × ℝ → ℂ, Tendsto (fun k : ℕ ↦ ∫ p, g p * Complex.exp (Complex.I * k * (p.2 - p.1))) atTop (𝓝 0)) ∧ (∀ δ > 0, Tendsto (fun k ↦ thermalDefect (X k) δ B) atTop (𝓝 2)) ∧ ¬ P.ThermallyContinuous (fun _ ↦ B)'''
 statement = '''Let $e_0,e_1$ be the standard basis of $K_k=G=\CC^2$, $X_k=\operatorname{diag}(1,\ee^{-k})$ for $k\in\NN$, $j_k=\one$, $\Hlim=\CC$, $X=\one$, $Jz=ze_0$, and let $B$ exchange $e_0$ and $e_1$. This is a heat limit (\dref{heat-limit}) as $k\to\infty$, and the constant family $B$ has weak physical limit $0$ (\dref{probe-family}). For all $k\in\NN$ and $s,t\in\RR$, $\ip{e_0}{\ttr{X_k}{t}{B}\ttr{X_k}{s}{B}e_0}=\ee^{\ii k(s-t)}$, which is $1$ at $s=t$, while $\int_{\RR^2}g(t,s)\ee^{\ii k(s-t)}\,dt\,ds\to0$ as $k\to\infty$ for every $g\in L^1(\RR^2)$. For every $\delta>0$, $\thd{X_k}{\delta}{B}\to2$ as $k\to\infty$, so $B$ is not thermally continuous (\dref{thermal-continuity}).'''
 lean = "CftAnyons.exists_growingGapSwap"
