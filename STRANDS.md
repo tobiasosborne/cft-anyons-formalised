@@ -36,14 +36,30 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 21:15 on 2026-12-20, work running: 145 verified, 4 open (rank-margin, proof written by Sol and in review
-with Opus; ordered-eigenbasis, proof with Opus; odd-power-refinement, interface only; smeared-products, deferred).
+State at 21:30 on 2026-12-20, work running: 145 verified, 2 accepted (rank-margin, Lean written by Opus on
+`t3/formalize-rank-margin-lean` c81918f, statements checked, merge running; ordered-eigenbasis, accepted after one
+review, Lean next), 2 open (odd-power-refinement, interface only, proof next; smeared-products, deferred).
 The gate reports 454 outputs.
 
 Evening of 2026-12-20. ground-correlations (0fb24be, proof by Opus, nine steps, review waived, Lean by Sol) and
 averaged-probes (cd90308, proof, review and Lean by Opus; the review was ACCEPT with one minor on the notes) are
 verified. With them the abstract part of L57 is complete except §4, the concrete width, which needs L40 and L41.
 Both Lean statements are the binding ones letter for letter and no Lean proof found a gap.
+
+2026-12-20, 21:00 to 21:25, upstream main at 261c40b (no covered row changed): upstream was told that the PR111.4
+tranche and the abstract PR108.3 (mass-separation, with the change of the difference of the two parity bottoms as
+its own output, as upstream asked) are verified with no gap. Asked what follows PR95 §1 without the lattice or the
+nets, upstream ranked, all stable: (1) PR108 §6, PR108.6–7 at fcf0e13: the algebraic identities (8) at arbitrary
+defect first, then the mass functional and (9); keep the common density variation across all steps, the puncture
+blocks, the one-body derivative as an input, nonzero overlaps and matched bottoms distinct, and the lower bound
+L − 1 only at the exact matched tower; the abstract signed splitting and its derivative may be inputs. (2) PR108.4
+at the same commit: the zero-detail projection estimate separate from the conditional slope comparison; keep the
+image condition, the puncture-preserving synthesis, joint coarse nonnegativity and gap, detail cost ≥ 2, the same
+selected R puncture at both sizes and the size ratios; the PR108.2 dispersion estimate and slope as explicit
+inputs, with the finite-size remainder. (3) PR111 §§1–2 and §4 at 8743be0: lift the verified trace-to-gap result
+to finite self-adjoint operators with commuting parity involutions and common subtraction; trace decomposition
+separate from R-parity equality, a parity-flipping commuting symmetry only for the latter; the CAR implementation
+and (T) as hypotheses. PR110.5 and PR95.2–3 wait for stronger prerequisites.
 
 Upstream's ranking, given at 20:30 on 2026-12-20 by the owner thread (it now advises an Opus team on the
 interacting Ising chain; its HEAD was 261c40b). The reviewed statements are stable; the open tuned-mass sketch in
@@ -85,12 +101,17 @@ The PR108 tranche, one module (interface 5132a4b, extended c858595 and 76974b7).
   The band facts of PR108.1–2 and ⟨1⟩2–4 and the splitting (5) are hypotheses.
 
 The second PR95 tranche.
-- rank-margin (open, interface 2e56e39): the rank assertion (4) at the first power. "At most b eigenvalues below w
+- rank-margin (accepted c6cfc37, interface 2e56e39; proof by Sol, 26 steps, review by Opus: accept, two minors on
+  the notes): the rank assertion (4) at the first power. "At most b eigenvalues below w
   in the sector S" is a form bound on the vectors of S orthogonal to a subspace of dimension at most b; `count` and
   `split` are the dictionary to eigenvalues. Outputs `compress`, `tensor`, `step`, `chain`, `count`, `split`.
   The predecessors must be nonnegative, and only one consequence of "the synthesis preserves punctures" is assumed.
   The prover found r > 0 unused in `chain` (w_* ≥ 0 suffices); the advisor removed it before the review.
-- Odd powers, two modules with interfaces 2a7206c: ordered-eigenbasis (outputs `basis`, `unique`, `function`,
+  The Lean (Opus, c81918f) has the six binding statements; its `tensor` splits B into four terms with the
+  projection onto ω instead of the cross terms of the Lamport proof.
+- Odd powers, two modules with interfaces 2a7206c: ordered-eigenbasis (accepted; proof by Opus, 33 steps, review
+  by Sol: accept, two minors, both repaired in the proof: the expansion now cites `mathlib-parseval` and the
+  interpolation polynomial is written out; outputs `basis`, `unique`, `function`,
   `power`, `realign`) and odd-power-refinement (outputs `step`, `first_power`, `gap_chain`, `heat_chain`,
   `heat_bound`; its Lean needs the Lean of ordered-eigenbasis on main). Plan: (a) ordered eigenvalues commute with a monotone function of the operator, so
   (1) at an odd power p gives 1 + λ_j(B) ≤ (1 + ε)^{1/p}(1 + λ_j(D)); (b) such an eigenvalue comparison is realised
@@ -156,9 +177,14 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   family through thermal-sectors.transfer).
 
 Next, in this order.
-1. PR95 §1: rank-margin (review, then Lean); ordered-eigenbasis (proof, one review, Lean) and
+1. PR95 §1: rank-margin (merge); ordered-eigenbasis (Lean) and
    odd-power-refinement (proof, one review, Lean after ordered-eigenbasis is merged).
-2. Ask upstream what comes after PR95 §1 that needs neither the lattice nor the nets.
+2. Upstream's ranking of 21:25 on 2026-12-20 for what follows PR95 §1 (see "Upstream sync"): PR108 §6 (PR108.6–7),
+   then PR108.4, then PR111 §§1–2 and §4 in operator form. For PR108 §6 two interfaces are drafted and not yet
+   landed: defect-identities (the identities (8) at one step with arbitrary defect, the puncture components and
+   the two weighted bounds) and mass-functional (PR108.7 (i), the bound of (ii) and (9), with nonzero overlaps and
+   matched bottoms as separate hypotheses and the splitting and its derivative as inputs). The complex itself and
+   the lower bound L − 1 of (iii) need database definitions and come after them.
 3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
 4. L41, L40, L38, L39 need the lattice or the nets and are not started.
 5. Muse Wonder Full is free again from 01:00 on 2026-12-21: use it for reviews first.
