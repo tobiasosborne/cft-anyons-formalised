@@ -36,7 +36,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 21:17 on 2026-12-20, work running: 145 verified, 4 open (rank-margin, proof written by Sol and in review
+State at 21:15 on 2026-12-20, work running: 145 verified, 4 open (rank-margin, proof written by Sol and in review
 with Opus; ordered-eigenbasis, proof with Opus; odd-power-refinement, interface only; smeared-products, deferred).
 The gate reports 454 outputs.
 
