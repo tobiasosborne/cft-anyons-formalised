@@ -1,0 +1,104 @@
+id = "averaged-probes"
+title = "Probes averaged over a vanishing time window converge in full output to the compression of their limit"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L57"]
+source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "d5f7a65"
+lean_module = "CftAnyons.Results.Limits.AveragedProbes"
+prover = ""
+reviewer = ""
+notes = '''physical-time.md §3, formula (5), for the actual evolution: if A_k → A strongly with adjoints and sup ‖A_k‖ < ∞, then the averages A_k^av(t) = ∫ f(u) W_k(t + ε_k u) A_k W_k(−t − ε_k u) du satisfy
+A_k^av(t) Jξ → J U(t) (J* A J) U(−t) ξ with adjoints, locally uniformly in t. No intermediate heat, and the output A Jξ may leave the physical space J𝓗: the average removes the part that leaves.
+Form of the statement. A_k = j_k B_k j_k* for probes B_k on the stages, as in the L60 modules. The average is timeTranslate (X_k) t (smearedProbe (X_k) (B_k) f_{ε_k}) with the rescaled kernel
+f_ε(s) = ε^{-1} f(s/ε) of time-resolution, and the conclusion is full output convergence (definition full-output-convergence) with the parameter t ∈ [−T, T], to the time translates of the compression J* A J.
+Weaker hypothesis than the source, at no cost: A_k → A and A_k* → A* are needed only on physical vectors Jξ. The limit A is an operator on G and need not preserve J𝓗.
+`average` takes the time resolution (4) as a hypothesis, for f and for its conjugate (the adjoint of the average of B is the average of B* with the conjugate kernel, smeared-probe.adjoint). So it applies to
+any width for which (4) is known, for instance the concrete width of the source's §4. `exists` supplies the width from time-resolution: one sequence ε⁰ for all probes, and every slower one.
+Every fixed ordered product of averaged probes then converges by output-words.product, each factor with its own time variable, as in the source. Not here: a single average over a whole product (the source
+says it gives the compression of the product instead), and the represented evolution (see represented-agreement).
+The route for `average`, first at t = 0 for one probe, with C_k = smearedProbe (X_k) (B_k) f_{ε_k} and ψ_k = j_k* Jξ. (a) ‖j_k C_k ψ_k − j_k R_k B_k ψ_k‖ ≤ M ∫ |f(u)| ‖U^k_{−ε_k u} ψ_k − ψ_k‖ du → 0, where
+R_k φ = ∫ f_{ε_k}(s) U^k_s φ ds: for |u| ≤ R use heat-functions.unitary on [−1, 1], heat-functions.identity and the continuity of s ↦ U_s ξ at 0; the tail |u| > R is small in L¹. (b)
+j_k R_k B_k ψ_k = (j_k R_k j_k*)(j_k B_k j_k* Jξ), the second factor tends to A Jξ, and ‖j_k R_k j_k*‖ ≤ ‖f‖₁. (c) (j_k R_k j_k*)(A Jξ) → J J* A Jξ by the hypothesis (4) at ζ = A Jξ. The adjoints in the
+same way. Then output-words.translate and output-words.reindex give the parameter t.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "smeared-probe"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "module"
+name = "resolution"
+ref = "time-resolution.resolution"
+type = "∃ ε⁰_k ↓ 0 such that for every ε_k ≥ ε⁰_k with ε_k → 0: j_k ∫ f_{ε_k}(t) U^k_t j_k* ζ dt → J J* ζ for all ζ ∈ G"
+
+[[input]]
+kind = "module"
+name = "apply"
+ref = "smeared-probe.apply"
+type = "B(f) ξ = ∫ f(t) B_t ξ dt with integrability, and ‖B(f)‖ ≤ ‖f‖₁ ‖B‖"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "smeared-probe.adjoint"
+type = "B(f)* = B*(conj f)"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "heat-functions.unitary"
+type = "j_i U^i_t j_i* Jξ → J U_t ξ, uniformly for |t| ≤ T"
+
+[[input]]
+kind = "module"
+name = "identity"
+ref = "heat-functions.identity"
+type = "j_i j_i* Jξ → Jξ"
+
+[[input]]
+kind = "module"
+name = "translate"
+ref = "output-words.translate"
+type = "full output convergence passes to time translates, uniformly for |t| ≤ T"
+
+[[input]]
+kind = "module"
+name = "reindex"
+ref = "output-words.reindex"
+type = "full output convergence passes to a reindexed parameter"
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = "t ↦ U_t ξ is continuous"
+
+[[output]]
+name = "average"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} (Hilbert spaces) (P : HeatLimit atTop K G 𝓗) (f : ℝ → ℂ) (hf : Integrable f) (ε : ℕ → ℝ) (hε0 : ∀ k, 0 < ε k) (hε : Tendsto ε atTop (𝓝 0)) (hres : ∀ ζ : G, Tendsto (fun k ↦ P.emb k (∫ t, ((ε k : ℂ)⁻¹ * f (t / ε k)) • stripUnitary (P.heat k) t ((P.emb k).toContinuousLinearMap† ζ))) atTop (𝓝 (P.limitEmb (P.limitEmb.toContinuousLinearMap† ζ)))) (hres' : ∀ ζ : G, Tendsto (fun k ↦ P.emb k (∫ t, ((ε k : ℂ)⁻¹ * starRingEnd ℂ (f (t / ε k))) • stripUnitary (P.heat k) t ((P.emb k).toContinuousLinearMap† ζ))) atTop (𝓝 (P.limitEmb (P.limitEmb.toContinuousLinearMap† ζ)))) (B : ∀ k, K k →L[ℂ] K k) (M : ℝ) (hM : ∀ k, ‖B k‖ ≤ M) (A : G →L[ℂ] G) (hA : ∀ ξ : 𝓗, Tendsto (fun k ↦ P.emb k (B k ((P.emb k).toContinuousLinearMap† (P.limitEmb ξ)))) atTop (𝓝 (A (P.limitEmb ξ)))) (hA' : ∀ ξ : 𝓗, Tendsto (fun k ↦ P.emb k ((B k)† ((P.emb k).toContinuousLinearMap† (P.limitEmb ξ)))) atTop (𝓝 (A† (P.limitEmb ξ)))) (T : ℝ) : P.FullOutput (Θ := Set.Icc (-T) T) (fun t k ↦ timeTranslate (P.heat k) t (smearedProbe (P.heat k) (B k) (fun s ↦ (ε k : ℂ)⁻¹ * f (s / ε k)))) (fun t ↦ timeTranslate P.limitHeat t (P.limitEmb.toContinuousLinearMap† ∘L A ∘L P.limitEmb.toContinuousLinearMap))'''
+statement = '''Let $X_k$, $X$, $j_k\colon K_k\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along $k\to\infty$, $k\in\NN$. Let $f\colon\RR\to\CC$ be integrable, $f_\varepsilon(t)=\varepsilon^{-1}f(t/\varepsilon)$, and let $\varepsilon_k>0$ with $\varepsilon_k\to0$ be such that $j_k\int f_{\varepsilon_k}(t)\,\Ug{X_k}{t}\adj{j_k}\zeta\,dt\to J\adj{J}\zeta$ and $j_k\int\conj{f_{\varepsilon_k}(t)}\,\Ug{X_k}{t}\adj{j_k}\zeta\,dt\to J\adj{J}\zeta$ for every $\zeta\in G$. Let $B_k\in\BH{K_k}$ with $\norm{B_k}\le M$ for all $k$ and $A\in\BH{G}$ with $j_kB_k\adj{j_k}J\xi\to AJ\xi$ and $j_k\adj{B_k}\adj{j_k}J\xi\to\adj{A}J\xi$ for every $\xi\in\Hlim$. Then for every $T\in\RR$ the families $\ttr{X_k}{t}{\smear{X_k}{B_k}{f_{\varepsilon_k}}}$, $t\in[-T,T]$, converge in full output (\dref{full-output-convergence}) to $\ttr{X}{t}{\adj{J}AJ}$.'''
+lean = "CftAnyons.HeatLimit.fullOutput_averaged"
+
+[[output]]
+name = "exists"
+type = '''(P : HeatLimit atTop K G 𝓗) (f : ℝ → ℂ) (hf : Integrable f) (hf1 : ∫ u, f u = 1) : ∃ ε₀ : ℕ → ℝ, (∀ k, 0 < ε₀ k) ∧ Tendsto ε₀ atTop (𝓝 0) ∧ ∀ ε : ℕ → ℝ, (∀ k, ε₀ k ≤ ε k) → Tendsto ε atTop (𝓝 0) → ∀ (B : ∀ k, K k →L[ℂ] K k) (M : ℝ) (A : G →L[ℂ] G), (∀ k, ‖B k‖ ≤ M) → (∀ ξ : 𝓗, Tendsto (fun k ↦ P.emb k (B k ((P.emb k).toContinuousLinearMap† (P.limitEmb ξ)))) atTop (𝓝 (A (P.limitEmb ξ)))) → (∀ ξ : 𝓗, Tendsto (fun k ↦ P.emb k ((B k)† ((P.emb k).toContinuousLinearMap† (P.limitEmb ξ)))) atTop (𝓝 (A† (P.limitEmb ξ)))) → ∀ T : ℝ, P.FullOutput (Θ := Set.Icc (-T) T) (fun t k ↦ timeTranslate (P.heat k) t (smearedProbe (P.heat k) (B k) (fun s ↦ (ε k : ℂ)⁻¹ * f (s / ε k)))) (fun t ↦ timeTranslate P.limitHeat t (P.limitEmb.toContinuousLinearMap† ∘L A ∘L P.limitEmb.toContinuousLinearMap))'''
+statement = '''In a \dref{heat-limit} along $k\to\infty$, $k\in\NN$, let $f\colon\RR\to\CC$ be integrable with $\int f(u)\,du=1$. Then there are $\varepsilon^0_k>0$ with $\varepsilon^0_k\to0$ such that for every sequence $\varepsilon_k\ge\varepsilon^0_k$ with $\varepsilon_k\to0$ the conclusion of `average` holds for all $B_k$, $M$, $A$ and $T$ as there.'''
+lean = "CftAnyons.HeatLimit.exists_fullOutput_averaged"
