@@ -78,6 +78,7 @@ import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SemisimpleCategory
+import CftAnyons.Defs.SmearedProbe
 import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
@@ -106,6 +107,7 @@ import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+import CftAnyons.ForMathlib.CfcEigenvector
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.CfcIsometryComp
@@ -316,6 +318,7 @@ import CftAnyons.Results.Limits.ProtectedBand.Commutator
 import CftAnyons.Results.Limits.ProtectedBand.Returns
 import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
+import CftAnyons.Results.Limits.SmearedProbe
 import CftAnyons.Results.Limits.SpreadingPhase
 import CftAnyons.Results.Limits.SpreadingPhase.IntegralBounds
 import CftAnyons.Results.Limits.StaggeredLowerBound
