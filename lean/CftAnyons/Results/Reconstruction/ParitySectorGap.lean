@@ -107,4 +107,37 @@ theorem exists_orthonormalBasis_sum_of_commute_involution {H : Type*} [NormedAdd
     simp only [OrthonormalBasis.coe_mk]
     exact ⟨congrArg Vm.subtype (hm.apply_eigenvectorBasis rfl j), m_mem (bm j)⟩
 
+/-- The ordinary and parity-weighted traces are the sum and difference of the sector sums.
+`module: parity-sector-gap.decomposition` -/
+theorem trace_exp_and_parity_eq_sums {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] {ιp ιm : Type*} [Fintype ιp] [Fintype ιm] (S P : H →L[ℂ] H) (u :
+    OrthonormalBasis (ιp ⊕ ιm) ℂ H) (Ep : ιp → ℝ) (Em : ιm → ℝ) (hu : (∀ i, S (u (Sum.inl i)) =
+    (Ep i : ℂ) • u (Sum.inl i) ∧ P (u (Sum.inl i)) = u (Sum.inl i)) ∧ ∀ j, S (u (Sum.inr j)) = (Em
+    j : ℂ) • u (Sum.inr j) ∧ P (u (Sum.inr j)) = -u (Sum.inr j)) (t : ℝ) : LinearMap.trace ℂ H
+    (NormedSpace.exp (-t • S) : H →L[ℂ] H) = (((∑ i, Real.exp (-(t * Ep i))) + ∑ j, Real.exp (-(t
+    * Em j)) : ℝ) : ℂ) ∧ LinearMap.trace ℂ H (P ∘L NormedSpace.exp (-t • S) : H →L[ℂ] H) = (((∑ i,
+    Real.exp (-(t * Ep i))) - ∑ j, Real.exp (-(t * Em j)) : ℝ) : ℂ) := by
+  have he (k : ιp ⊕ ιm) : S (u k) = ((Sum.elim Ep Em k : ℝ) : ℂ) • u k := by
+    rcases k with i | j
+    · exact (hu.1 i).1
+    · exact (hu.2 j).1
+  constructor
+  · rw [trace_exp_neg_smul_eq_sum S t u _ he, Fintype.sum_sum_type]
+    rfl
+  · rw [LinearMap.trace_eq_sum_inner _ u, Fintype.sum_sum_type]
+    have hplus (i : ιp) :
+        ⟪u (Sum.inl i), P (NormedSpace.exp (-t • S) (u (Sum.inl i)))⟫_ℂ =
+          (Real.exp (-(t * Ep i)) : ℂ) := by
+      rw [exp_neg_smul_apply_of_apply_eq_smul S t _ _ (hu.1 i).1, map_smul, (hu.1 i).2,
+        inner_smul_right, inner_self_eq_norm_sq_to_K, u.norm_eq_one, neg_mul]
+      simp
+    have hminus (j : ιm) :
+        ⟪u (Sum.inr j), P (NormedSpace.exp (-t • S) (u (Sum.inr j)))⟫_ℂ =
+          -(Real.exp (-(t * Em j)) : ℂ) := by
+      rw [exp_neg_smul_apply_of_apply_eq_smul S t _ _ (hu.2 j).1, map_smul, (hu.2 j).2,
+        inner_smul_right, inner_neg_right, inner_self_eq_norm_sq_to_K, u.norm_eq_one, neg_mul]
+      simp
+    rw [Complex.ofReal_sub, Complex.ofReal_sum, Complex.ofReal_sum, sub_eq_add_neg]
+    simp only [coe_coe, comp_apply, hplus, hminus, Finset.sum_neg_distrib]
+
 end CftAnyons
