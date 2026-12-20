@@ -36,7 +36,7 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 22:05 on 2026-12-20, work running: 149 verified, 2 accepted (mass-functional, Lean by Opus running;
+State at 21:58 on 2026-12-20, work running: 149 verified, 2 accepted (mass-functional, Lean by Opus running;
 one-sided-comparison, Lean by Sol running), 2 open (parity-sector-gap, interface only, proof next; smeared-products,
 deferred). The gate reports 478 outputs. Upstream main is at 4cba1e3: no covered row changed, PR112 to PR114 are new
 and not covered.
