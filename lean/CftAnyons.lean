@@ -271,6 +271,7 @@ import CftAnyons.Results.Limits.AlternatingRegister.Construction
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
 import CftAnyons.Results.Limits.BoundedRankProjections

@@ -2,13 +2,15 @@ id = "trace-margins"
 title = "Three traces within a common bulk factor of their free values give a purity and sector ratios close to the free ones"
 kind = "proposition"
 strand = "reconstruction"
-status = "open"
+status = "accepted"
+accepted_sha256 = "6cedb826b0b1d47dccef42f9d9b96c1b15db3caf4f1eaf7abffe4c7fd62421f0"
 rows = ["PR111"]
 source_files = ["research/reconstruction/ising-quartic.md", "research/reviews/reconstruction/ising-quartic.md"]
 source_commit = "8743be0"
 lean_module = "CftAnyons.Results.Reconstruction.TraceMargins"
-prover = ""
+prover = "Claude Opus 5.5 (high)"
 reviewer = ""
+review_waived = "research/reviews/reconstruction/ising-quartic.md @ 8743be0"
 notes = '''PR111.4 ⟨1⟩1 and the trace comparison in ⟨1⟩2, as statements about real numbers, with the estimate (T) supplied as a hypothesis. Upstream asked for this on 2026-12-20, with the common scalar
 cancellation and explicit margins.
 The numbers. At the temperature s: Z₊, Z₋, Z_R are the partition sums of the interacting chain in the sectors NS₊, NS₋ and one R sector, and Y₊, Y₋, Y_R those of the free chain; the primed numbers are the
@@ -23,7 +25,8 @@ that PR111.4 ⟨1⟩2 uses for the bottoms: t_R′ ≥ e^{−2c} t⁰_R′, and 
 Exact form behind (ii) and (v): Z₋ ≤ e^{β}(Y₋ cosh c + Y₊ sinh c) ≤ e^{β}(Y₋ + (e^{c} − 1) Y₊) as Y₋ ≤ Y₊, and Z₋′ ≥ e^{2β}(Y₋′ cosh c − Y₊′ sinh c) ≥ e^{2β}(Y₋′ − (e^{c} − 1) Y₊′) as Y₋′, Y₊′ ≥ 0.
 c ≥ 0 is not assumed: it follows from the hypotheses, since Y₊ e^{β−c} ≤ Z₊ ≤ Y₊ e^{β+c} with Y₊ > 0.
 With purity-gap these give the gap and the bottoms of PR111.4 from (T) and free margins; that assembly is the module trace-gap-stability.
-Checked by the advisor by hand before the proof, also at c = 0 (equalities) and with Y₋ = 0.'''
+Checked by the advisor by hand before the proof, also at c = 0 (equalities) and with Y₋ = 0.
+The first form of `ratios` also assumed Y₋′ ≤ Y₊′. The prover found that no step uses it, and the advisor removed it before acceptance. Y₋ ≥ 0 cannot be dropped (counterexample in the remark of the proof).'''
 
 [[output]]
 name = "of_log"
@@ -33,8 +36,8 @@ lean = "CftAnyons.mul_exp_le_of_abs_log_div_sub_le"
 
 [[output]]
 name = "ratios"
-type = '''(Zp Zm ZR Zp' Zm' ZR' Yp Ym YR Yp' Ym' YR' β c : ℝ) (hYm : 0 ≤ Ym) (hYmp : Ym ≤ Yp) (hYp : 0 < Yp) (hYR : 0 ≤ YR) (hYm' : 0 ≤ Ym') (hYmp' : Ym' ≤ Yp') (hYp' : 0 < Yp') (hYR' : 0 ≤ YR') (hA : (Yp + Ym) * Real.exp (β - c) ≤ Zp + Zm ∧ Zp + Zm ≤ (Yp + Ym) * Real.exp (β + c)) (hP : (Yp - Ym) * Real.exp (β - c) ≤ Zp - Zm ∧ Zp - Zm ≤ (Yp - Ym) * Real.exp (β + c)) (hR : YR * Real.exp (β - c) ≤ ZR ∧ ZR ≤ YR * Real.exp (β + c)) (hA' : (Yp' + Ym') * Real.exp (2 * β - c) ≤ Zp' + Zm' ∧ Zp' + Zm' ≤ (Yp' + Ym') * Real.exp (2 * β + c)) (hP' : (Yp' - Ym') * Real.exp (2 * β - c) ≤ Zp' - Zm' ∧ Zp' - Zm' ≤ (Yp' - Ym') * Real.exp (2 * β + c)) (hR' : YR' * Real.exp (2 * β - c) ≤ ZR' ∧ ZR' ≤ YR' * Real.exp (2 * β + c)) : 0 < Zp ∧ 0 < Zp' ∧ Real.exp (-(3 * c)) * (Yp' / Yp ^ 2) ≤ Zp' / Zp ^ 2 ∧ Zm / Zp ≤ Real.exp c * (Ym / Yp + (Real.exp c - 1)) ∧ ZR / Zp ≤ Real.exp (2 * c) * (YR / Yp) ∧ Real.exp (-(2 * c)) * (YR' / Yp') ≤ ZR' / Zp' ∧ ((Real.exp c - 1) * Yp' ≤ Ym' → Real.exp (-c) * (Ym' / Yp' - (Real.exp c - 1)) ≤ Zm' / Zp')'''
-statement = '''Let $Y_+,Y_-,Y_R$ and $Y'_+,Y'_-,Y'_R$ be real numbers with $0\le Y_-\le Y_+$, $Y_+>0$, $Y_R\ge0$ and $0\le Y'_-\le Y'_+$, $Y'_+>0$, $Y'_R\ge0$. Let $\beta,c\in\RR$, and let $Z_+,Z_-,Z_R$ and $Z'_+,Z'_-,Z'_R$ be real numbers such that each of $Z_++Z_-$, $Z_+-Z_-$, $Z_R$ lies between $\ee^{\beta-c}$ times and $\ee^{\beta+c}$ times the number $Y_++Y_-$, $Y_+-Y_-$, $Y_R$ respectively, and each of $Z'_++Z'_-$, $Z'_+-Z'_-$, $Z'_R$ between $\ee^{2\beta-c}$ times and $\ee^{2\beta+c}$ times the number $Y'_++Y'_-$, $Y'_+-Y'_-$, $Y'_R$ respectively. Then $Z_+>0$, $Z'_+>0$ and
+type = '''(Zp Zm ZR Zp' Zm' ZR' Yp Ym YR Yp' Ym' YR' β c : ℝ) (hYm : 0 ≤ Ym) (hYmp : Ym ≤ Yp) (hYp : 0 < Yp) (hYR : 0 ≤ YR) (hYm' : 0 ≤ Ym') (hYp' : 0 < Yp') (hYR' : 0 ≤ YR') (hA : (Yp + Ym) * Real.exp (β - c) ≤ Zp + Zm ∧ Zp + Zm ≤ (Yp + Ym) * Real.exp (β + c)) (hP : (Yp - Ym) * Real.exp (β - c) ≤ Zp - Zm ∧ Zp - Zm ≤ (Yp - Ym) * Real.exp (β + c)) (hR : YR * Real.exp (β - c) ≤ ZR ∧ ZR ≤ YR * Real.exp (β + c)) (hA' : (Yp' + Ym') * Real.exp (2 * β - c) ≤ Zp' + Zm' ∧ Zp' + Zm' ≤ (Yp' + Ym') * Real.exp (2 * β + c)) (hP' : (Yp' - Ym') * Real.exp (2 * β - c) ≤ Zp' - Zm' ∧ Zp' - Zm' ≤ (Yp' - Ym') * Real.exp (2 * β + c)) (hR' : YR' * Real.exp (2 * β - c) ≤ ZR' ∧ ZR' ≤ YR' * Real.exp (2 * β + c)) : 0 < Zp ∧ 0 < Zp' ∧ Real.exp (-(3 * c)) * (Yp' / Yp ^ 2) ≤ Zp' / Zp ^ 2 ∧ Zm / Zp ≤ Real.exp c * (Ym / Yp + (Real.exp c - 1)) ∧ ZR / Zp ≤ Real.exp (2 * c) * (YR / Yp) ∧ Real.exp (-(2 * c)) * (YR' / Yp') ≤ ZR' / Zp' ∧ ((Real.exp c - 1) * Yp' ≤ Ym' → Real.exp (-c) * (Ym' / Yp' - (Real.exp c - 1)) ≤ Zm' / Zp')'''
+statement = '''Let $Y_+,Y_-,Y_R$ and $Y'_+,Y'_-,Y'_R$ be real numbers with $0\le Y_-\le Y_+$, $Y_+>0$, $Y_R\ge0$ and $Y'_-\ge0$, $Y'_+>0$, $Y'_R\ge0$. Let $\beta,c\in\RR$, and let $Z_+,Z_-,Z_R$ and $Z'_+,Z'_-,Z'_R$ be real numbers such that each of $Z_++Z_-$, $Z_+-Z_-$, $Z_R$ lies between $\ee^{\beta-c}$ times and $\ee^{\beta+c}$ times the number $Y_++Y_-$, $Y_+-Y_-$, $Y_R$ respectively, and each of $Z'_++Z'_-$, $Z'_+-Z'_-$, $Z'_R$ between $\ee^{2\beta-c}$ times and $\ee^{2\beta+c}$ times the number $Y'_++Y'_-$, $Y'_+-Y'_-$, $Y'_R$ respectively. Then $Z_+>0$, $Z'_+>0$ and
 (i) $Z'_+/Z_+^2\ge\ee^{-3c}\,Y'_+/Y_+^2$,
 (ii) $Z_-/Z_+\le\ee^{c}\big(Y_-/Y_++\ee^{c}-1\big)$,
 (iii) $Z_R/Z_+\le\ee^{2c}\,Y_R/Y_+$,
