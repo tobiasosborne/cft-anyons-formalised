@@ -17,10 +17,11 @@ Rules for all strands.
 - **Two subagents at a time, for the whole project (Tobias, 2026-12-19).** The advisor dispatches the workers
   itself, checks the statements, merges and lands. There are no strand orchestrators for now. This replaces the
   slow running of 2026-12-17 and the single slot of 2026-12-18.
-- **Quota on 2026-12-20 (Tobias).** Claude is the main resource: work up to the Claude pace and not beyond it.
-  Codex only very sparingly, and then Sol only. No Gemini. Muse Wonder Full may be used fully. Opus may review
-  Opus, because Lean is the final reviewer. Read `~/.claude/skills/quota/scripts/quota.sh` before a start. The
-  rule of 2026-12-19 (use up Codex by 18:00) held for that day only.
+- **Quota from the evening of 2026-12-20 (Tobias).** Claude is the main resource: work up to the Claude pace and not
+  beyond it. Muse Wonder Full may be used up completely. Codex regularly but not excessively, and then Sol only. No
+  Gemini. Opus may review Opus, because Lean is the final reviewer. Read `~/.claude/skills/quota/scripts/quota.sh`
+  before a start. Upstream runs an Opus team on the same Claude quota since 20:25. Muse was exhausted at 20:32 after
+  half a review and resets at 01:00 on 2026-12-21 (00:00 UTC).
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
@@ -35,10 +36,38 @@ into its worktree to skip the first build.
 
 ## Queue
 
-State at 10:58 on 2026-12-20, when the work stopped for the day (Tobias): 139 verified, 0 accepted, 1 draft
-(averaged-probes, proved, its one review not started), 2 open (ground-correlations, interface only, and
-smeared-products, deferred). Nothing is unmerged and no worker is running; the gate reports 434 outputs. All work
-of the day is by Opus 5.5 (high): proofs, reviews and Lean, with the statement checks and merges by the advisor.
+State at 20:48 on 2026-12-20, work running: 141 verified, 2 accepted (purity-gap and trace-margins, both in Lean
+now), 2 open (trace-gap-stability, interface only, and smeared-products, deferred). The gate reports 437 outputs.
+
+Evening of 2026-12-20. ground-correlations (0fb24be, proof by Opus, nine steps, review waived, Lean by Sol) and
+averaged-probes (cd90308, proof, review and Lean by Opus; the review was ACCEPT with one minor on the notes) are
+verified. With them the abstract part of L57 is complete except §4, the concrete width, which needs L40 and L41.
+Both Lean statements are the binding ones letter for letter and no Lean proof found a gap.
+
+Upstream's ranking, given at 20:30 on 2026-12-20 by the owner thread (it now advises an Opus team on the
+interacting Ising chain; its HEAD was 261c40b). The reviewed statements are stable; the open tuned-mass sketch in
+its PLAN is not to be formalised.
+1. PR111.4, `research/reconstruction/ising-quartic.md` at 8743be0: the finite two-temperature trace-to-gap
+   implication, with (T) and explicit trace margins supplied, the common scalar cancellation and the shifted sector
+   bottoms; PR111.1–3 as hypotheses first; the multiscale expansion PR111.5 deferred.
+2. PR108 at fcf0e13, `research/reconstruction/refinement-complex.md`: the mass-separation estimate n|μ| ≤ 28 δ, the
+   abstract bottom and full-output comparison before any Fourier implementation.
+3. PR95 §1, the rank estimate (4) and the odd powers, at 3f1acb2.
+4. L41 and L40, to support the width of L57 §4; then L38 and L39.
+5. PR109 (5bb58ae) and PR110 (d5f7a65, especially PR110.5) wait for their one-body prerequisites.
+
+The PR111 tranche, all for abstract finite spectra (families of real energies with multiplicity, Z(u) = Σ e^{−uE}),
+so no operator, trace or puncture enters; ForMathlib `trace_exp_neg_smul_eq_sum` links Z to the trace of a heat.
+- purity-gap (accepted, 20 steps by Sol, review waived): PR111.2 (3) and the spectral part of PR111.4 ⟨1⟩2. Outputs
+  `ground`, `sector`, `gap`, `threshold`, `bottom`.
+- trace-margins (accepted, 13 steps by Opus, review waived): PR111.4 ⟨1⟩1 for real numbers, with (T) in
+  multiplicative form. The prover found the hypothesis Y₋′ ≤ Y₊′ unused; the advisor removed it before acceptance.
+- trace-gap-stability (open): the assembly, PR111.4 with (T) and the free margins as hypotheses, one output.
+  Tested by the advisor on 240000 random spectra before the proof.
+Not in the tranche: the free values (4) of PR111.2 ⟨1⟩3 and the choice of s₀ and η, the numbers at s = 4, the
+counterexample ⟨1⟩5, and the operator form.
+
+State of the morning of 2026-12-20.
 
 Verified on 2026-12-20, which completes L60 §2 and the warning of §3:
 - heat-trace (3cf7d07), thermal-escape-test (1fba7c6), output-from-bands (17774bb), output-words (c89ee2f).
@@ -96,14 +125,12 @@ Where L60 stands. §2 and the warning of §3 are verified. §3 was restructured 
   family through thermal-sectors.transfer).
 
 Next, in this order.
-1. averaged-probes: its one review (36 steps; the prover followed the advisor's route and found no gap), then Lean.
-   The Lean file imports the verified time-resolution for the output `exists`.
-2. ground-correlations: proof (the route is in the interface notes and should take about ten steps), then Lean. If
-   the proof has at most 20 steps and follows the notes, the review may be waived against
-   `research/reviews/physical-time.md`. With it the abstract part of L57 is complete except §4.
-3. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
-4. The rest of the old list of upstream (L41, L40, L38, L39) needs the lattice or the nets and is not started.
-   The rank estimate (4) and odd p > 1 of PR95 are separate and not started.
+1. PR111: Lean of purity-gap and trace-margins, then the proof and the Lean of trace-gap-stability.
+2. PR108.3 in abstract form: a small full-output defect moves an eigenvalue by at most δ(1 + |e|)³ inside its
+   sector, a separated bottom is carried to the bottom, and the splitting gives n|μ| ≤ 28 δ.
+3. PR95 §1: the rank estimate (4) and the odd powers.
+4. smeared-products (general kernels), restated first; the two-label facts for smeared probes.
+5. L41, L40, L38, L39 need the lattice or the nets and are not started.
 
 The dashboard (`scripts/dashboard.py`, see README) runs as the transient user unit `cftaf-dashboard` and must be
 started again after a restart of the machine. It no longer counts the untracked hook folder `.claude/` of a checkout
