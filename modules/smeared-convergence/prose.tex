@@ -1,0 +1,104 @@
+Let a heat limit be given (\dref{heat-limit}). ``Eventually'' means for all $i$ in some member of the filter $l$. We use of $l$ only that
+finitely many eventual statements hold eventually together, so $l$ may be trivial. Of the isometries we use that $j_i$ and $J$ preserve norms,
+that $\adj{j_i}j_i=\one$, and that $\adj{j_i}$ and $\adj{J}$ have norm at most $1$. We write $\norm{h}_1=\int_{\RR}\abs{h(t)}\,dt$.
+
+The idea is this. A weak limit fails to be a limit of vectors only because the output may escape to high energy. On an eigenvector of $X$ of
+energy $E$, smearing a probe in time against $h$ multiplies its output by a function $m_E$ of the heat, and by the Riemann--Lebesgue lemma $m_E$
+vanishes at high energy, that is at the point $0$ of the spectrum of the heat. So the smeared output cannot escape.
+
+\paragraph{Reduction to one half.}
+Let $N=\max(M,\norm{b})\ge0$. We call operators $C_i\in\BH{K_i}$ and $c\in\BH{\Hlim}$ \emph{data} if $\norm{C_i}\le N$ for all $i$, $\norm{c}\le N$,
+and $\ip{J\eta}{j_iC_i\adj{j_i}J\xi}\to\ip{\eta}{c\xi}$ for all $\xi,\eta\in\Hlim$. By hypothesis $(B,b)$ are data. So are $(\adj{B},\adj{b})$:
+the bounds are the same, and
+\[
+ \ip{J\eta}{j_i\adj{B_i}\adj{j_i}J\xi}=\conj{\ip{J\xi}{j_iB_i\adj{j_i}J\eta}}\to\conj{\ip{\xi}{b\eta}}=\ip{\eta}{\adj{b}\xi}.
+\]
+By \mref{smeared-probe.adjoint}, $\adj{\smear{X_i}{B_i}{f_\theta}}=\smear{X_i}{\adj{B_i}}{\conj{f_\theta}}$, and likewise for $X$ and $b$. The family
+$(\conj{f_\theta})$ satisfies the hypothesis on $(f_\theta)$ with the same finite sets, because conjugation does not change $L^1$ distances. So it
+is enough to treat data $(C,c)$ and a totally bounded family $(h_\theta)$ in $L^1(\RR)$, and to show that for every $\xi\in\Hlim$ the set
+$\{\smear{X}{c}{h_\theta}\xi\}$ is totally bounded, and that $D_i(h_\theta)\xi\to0$ uniformly in $\theta$, where
+\[
+ D_i(h)=j_i\,\smear{X_i}{C_i}{h}\,\adj{j_i}J-J\,\smear{X}{c}{h}.
+\]
+Applied to $(B,b,f_\theta)$ and to $(\adj{B},\adj{b},\conj{f_\theta})$ this gives the last four conditions of \dref{full-output-convergence}.
+
+The first condition is a common bound. Take finitely many $\sigma\in S$ such that every $f_\theta$ is within $1$ of some $f_\sigma$ in $L^1$, and put
+$L=1+\sum_{\sigma\in S}\norm{f_\sigma}_1$. Then $\norm{f_\theta}_1\le L$ for all $\theta$, and by \mref{smeared-probe.apply} all
+$\norm{\smear{X_i}{B_i}{f_\theta}}$ and $\norm{\smear{X}{b}{f_\theta}}$ are at most $LN$. If $\Theta$ is empty, $S$ is empty and $L=1$. A negative
+$M$, possible only if there is no index, does no harm since $N\ge\norm{b}$.
+
+\paragraph{Behind a function of the heat, weak convergence is norm convergence.}
+Let $g\in\Cont{[0,1]}$ with $g(0)=0$, and let $w_i\in\Hlim$ be bounded with $\ip{\eta}{w_i}\to\ip{\eta}{w}$ for every $\eta\in\Hlim$. We claim
+$g(X)w_i\to g(X)w$ in norm. Here $g(X)$ is the value at $X$, in the complex calculus of \tref{mathlib-cfc-calculus}, of
+$\hat g(z)=g(\max(0,\min(1,\RePart z)))$.
+
+Let $\varepsilon>0$. Since $g(0)=0$ there is $\delta>0$ with $\abs{\hat g(z)}\le\varepsilon$ for $\abs{z}<\delta$. With $d(z)=\max(\abs{z},\delta)$ put
+\[
+ u(z)=\hat g(z)\conj{z}\,d(z)^{-2},\qquad r(z)=\hat g(z)\big(1-\abs{z}^2d(z)^{-2}\big).
+\]
+Both are continuous and $\hat g(z)=u(z)z+r(z)$. Where $\abs{z}\ge\delta$ we have $r(z)=0$, and where $\abs{z}<\delta$ the second factor of $r$ is in
+$[0,1]$. So $\abs{r}\le\varepsilon$ on all of $\CC$. The calculus gives $g(X)=AX+R$ with $A=u(X)$ and $\norm{R}=\norm{r(X)}\le\varepsilon$.
+
+By \mref{heat-bands.limit_tail} there is $s\in(0,1]$ outside the spectrum of $X$ such that $P=\band{X}{s}$ satisfies
+$\xtnorm{X(\one-P)}<\varepsilon/(\norm{A}+1)$. The operator norm is at most the extended trace norm, so $\norm{AX(\one-P)}\le\varepsilon$. The band $P$
+(\dref{energy-band}) is defined with the real calculus, but only this estimate of operators is needed, no comparison of the two calculi. It is a
+projection, and it has finite rank by \mref{heat-bands.regular}. With an orthonormal basis $(e_k)_{k<n}$ of its range,
+$Px=\sum_{k<n}\ip{e_k}{x}e_k$, so $P(w_i-w)\to0$ in norm, coefficient by coefficient. From
+\[
+ g(X)(w_i-w)=AXP(w_i-w)+AX(\one-P)(w_i-w)+R(w_i-w)
+\]
+we see that eventually $\norm{g(X)w_i-g(X)w}\le\varepsilon+2\varepsilon m$, where $m$ is a bound for all $\norm{w_i-w}$. As $\varepsilon$ is arbitrary, this is the claim.
+
+\paragraph{One kernel and one eigenvector.}
+Let $(C,c)$ be data, $h\in L^1(\RR)$, and $X\xi=\ee^{-E}\xi$ with $E\in\RR$. We show $D_i(h)\xi\to0$. Let $u_i=\adj{j_i}J\xi$, so
+$\norm{u_i}\le\norm{\xi}$, and let $m_E\in\Cont{[0,1]}$ be the function of \mref{smeared-probe.symbol}: $m_E(0)=0$ and
+$m_E(y)=\int_{\RR}h(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$.
+
+\emph{Times move onto the eigenvector.} By \mref{smeared-probe.eigenvector} at the time $-t$, $\Ug{X}{-t}\xi=\ee^{-\ii tE}\xi$. Since $j_i$ is an isometry,
+\[
+ \norm{\Ug{X_i}{-t}u_i-\ee^{-\ii tE}u_i}
+ \le\norm{j_i\Ug{X_i}{-t}\adj{j_i}J\xi-J\Ug{X}{-t}\xi}+\norm{J\xi-j_i\adj{j_i}J\xi}.
+\]
+By \mref{heat-functions.unitary} and \mref{heat-functions.identity} the right side is, for given $T$ and $\varepsilon_1>0$, eventually less than
+$\varepsilon_1$ for all $\abs{t}\le T$ at once.
+
+\emph{The smeared probe is a function of the heat times the probe, up to a small error.} By \mref{smeared-probe.apply} and \dref{time-translate},
+$\smear{X_i}{C_i}{h}u_i$ is the integral of $h(t)\,\Ug{X_i}{t}C_i\,\Ug{X_i}{-t}u_i$. The space $K_i$ is finite-dimensional, so $\xtnorm{X_i}<\infty$ by
+\mref{trace-in-bases.finite}, and \mref{smeared-probe.multiplier} says that $m_E(X_i)C_iu_i$ is the integral of $h(t)\,\ee^{-\ii tE}\,\Ug{X_i}{t}C_iu_i$. Both
+integrands are integrable, so
+\[
+ \smear{X_i}{C_i}{h}u_i-m_E(X_i)C_iu_i=\int_{\RR}h(t)\,\Ug{X_i}{t}C_i\big(\Ug{X_i}{-t}u_i-\ee^{-\ii tE}u_i\big)\,dt.
+\]
+The operators $\Ug{X_i}{t}$ are unitary by \mref{strip-generator-calculus.basic}. The bracket has norm less than $\varepsilon_1$ for $\abs{t}\le T$, eventually,
+and at most $2\norm{\xi}$ for all $t$. So eventually the left side has norm at most
+\[
+ N\varepsilon_1\norm{h}_1+2N\norm{\xi}\int_{\abs{t}>T}\abs{h(t)}\,dt .
+\]
+The last integral tends to $0$ as $T\to\infty$ by dominated convergence. Choose first $T$, then $\varepsilon_1$, to see that the left side tends to $0$.
+
+\emph{The limit.} Let $v_i=j_iC_iu_i$ and $w_i=\adj{J}v_i$. Their norms are at most $N\norm{\xi}$. By \mref{heat-functions.functions} for the
+function $m_E$, which vanishes at $0$, $j_i\,m_E(X_i)\adj{j_i}-J\,m_E(X)\adj{J}\to0$ in operator norm. Apply this to $v_i$ and use $\adj{j_i}j_i=\one$:
+\[
+ j_i\,m_E(X_i)C_iu_i-J\,m_E(X)w_i\to0 .
+\]
+For every $\eta$, $\ip{\eta}{w_i}=\ip{J\eta}{j_iC_i\adj{j_i}J\xi}\to\ip{\eta}{c\xi}$ as $(C,c)$ are data. By the preceding paragraph
+$m_E(X)w_i\to m_E(X)c\xi$ in norm. Finally $m_E(X)c\xi=\smear{X}{c}{h}\xi$ by \mref{smeared-probe.multiplier} for $X$, $c$ and $\xi$. Together,
+$j_i\,\smear{X_i}{C_i}{h}u_i\to J\,\smear{X}{c}{h}\xi$, that is $D_i(h)\xi\to0$.
+
+\paragraph{One kernel and every vector.}
+By \mref{smeared-probe.apply}, $\norm{D_i(h)}\le2N\norm{h}_1$ for every $i$. So the vectors $\xi$ with $D_i(h)\xi\to0$ form a closed linear
+subspace of $\Hlim$. It contains every $\xi$ with $X\xi=y\xi$, $0<y\le1$, by the preceding paragraph with $E=-\log y$. These vectors span
+a dense subspace by \mref{smeared-probe.eigenvectors}. So $D_i(h)\xi\to0$ for every $\xi\in\Hlim$.
+
+\paragraph{Uniformity in the kernel.}
+By \mref{smeared-probe.lipschitz}, for $h,h'\in L^1(\RR)$,
+\[
+ \norm{\smear{X}{c}{h}\xi-\smear{X}{c}{h'}\xi}\le N\norm{\xi}\,\norm{h-h'}_1,\qquad
+ \norm{D_i(h)\xi-D_i(h')\xi}\le2N\norm{\xi}\,\norm{h-h'}_1 .
+\]
+Let $(h_\theta)$ be totally bounded, $\xi\in\Hlim$ and $\varepsilon>0$. Choose a finite $S\subset\Theta$ such that every $h_\theta$ has
+$\norm{h_\theta-h_\sigma}_1<\varepsilon/(4(N\norm{\xi}+1))$ for some $\sigma\in S$. By the first bound every $\smear{X}{c}{h_\theta}\xi$ is within
+$\varepsilon$ of one of the finitely many vectors $\smear{X}{c}{h_\sigma}\xi$, so the set of these vectors is totally bounded. By the second bound
+$\norm{D_i(h_\theta)\xi}<\varepsilon/2+\norm{D_i(h_\sigma)\xi}$ for every $i$, with $\sigma\in S$ chosen for $\theta$. Eventually
+$\norm{D_i(h_\sigma)\xi}<\varepsilon/2$ for the finitely many $\sigma\in S$ together. So eventually $\norm{D_i(h_\theta)\xi}<\varepsilon$ for all
+$\theta$ at once. If $\Theta$ is empty, nothing is claimed. This proves \textbf{convergence}.

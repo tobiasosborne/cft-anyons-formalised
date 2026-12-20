@@ -1,0 +1,269 @@
+\modulehead{smeared-convergence}{One time smearing removes the escape to high energy}
+\begin{statement}
+Let a heat limit (\dref{heat-limit}) be given: a filter $l$ on an index set, finite-dimensional $K_i$ with injective
+$0\le X_i\le\one$, complex Hilbert spaces $G$ and $\Hlim$ with an injective $0\le X\le\one$ on $\Hlim$, and isometries
+$j_i\colon K_i\to G$, $J\colon\Hlim\to G$, such that $\xtnorm{X}<\infty$ and
+$\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$. The filter is arbitrary.
+
+\textbf{convergence.} Let $B_i\in\BH{K_i}$ for every $i$, let $M\in\RR$ with $\norm{B_i}\le M$ for all $i$, and let
+$b\in\BH{\Hlim}$ with $\ip{J\eta}{j_iB_i\adj{j_i}J\xi}\to\ip{\eta}{b\xi}$ along $l$ for all $\xi,\eta\in\Hlim$
+(\dref{probe-family}). Let $\Theta$ be a set, possibly empty, and $f_\theta\in L^1(\RR)$ for $\theta\in\Theta$ such that for
+every $\varepsilon>0$ there is a finite $S\subset\Theta$ such that every $\theta\in\Theta$ has some $\sigma\in S$ with
+$\norm{f_\theta-f_\sigma}_1<\varepsilon$. Then $\smear{X_i}{B_i}{f_\theta}$ (\dref{smeared-probe}) converges to
+$\smear{X}{b}{f_\theta}$ in full output, uniformly in $\theta\in\Theta$ (\dref{full-output-convergence}).
+\end{statement}
+\begin{proof}
+Operators are bounded, $\norm{h}_1=\int_{\RR}\abs{h(t)}\,dt$, and $L^1(\RR)$ is the set of integrable functions $\RR\to\CC$.
+Limits are along $l$, and ``eventually'' means for all $i$ in some member of $l$. Finitely many eventual statements hold
+eventually together, also when there are none. No step uses that $l$ is nontrivial or that a limit is unique.
+
+For $g\in\Cont{[0,1]}$ let $\hat g\colon\CC\to\CC$, $\hat g(z)=g(p(z))$ with $p(z)=\max(0,\min(1,\RePart z))$. It is continuous.
+For a self-adjoint $Q$ and a continuous $h\colon\CC\to\CC$, $h(Q)$ is the value of the complex calculus
+(\tref{mathlib-cfc-calculus}, $F=\CC$), and $g(Q)$ means $\hat g(Q)$. This is the form in \mref{smeared-probe.multiplier} and
+\mref{heat-functions.functions}. The operators $X$ and $X_i$ are positive, hence self-adjoint. The bands of $X$ are values of the
+real calculus (\dref{energy-band}); they occur below only as operators, in products with values of the complex calculus, and no
+function of the one calculus is compared with a function of the other.
+
+Throughout, \emph{data} $(C,c,N)$ are operators $C_i\in\BH{K_i}$ for every $i$, $c\in\BH{\Hlim}$ and a real $N\ge0$ with
+$\norm{C_i}\le N$ for all $i$, $\norm{c}\le N$, and $\ip{J\eta}{j_iC_i\adj{j_i}J\xi}\to\ip{\eta}{c\xi}$ for all
+$\xi,\eta\in\Hlim$. For data and $h\in L^1(\RR)$ let
+\[
+ D_i(h)=j_i\,\smear{X_i}{C_i}{h}\,\adj{j_i}J-J\,\smear{X}{c}{h}\colon\Hlim\to G .
+\]
+
+\step{1}{1} (The isometries) For every $i$: $\adj{j_i}j_i=\one$, $\adj{J}J=\one$, $\norm{j_ix}=\norm{x}$ for $x\in K_i$,
+$\norm{Jx}=\norm{x}$ for $x\in\Hlim$, and $\norm{\adj{j_i}y}\le\norm{y}$, $\norm{\adj{J}y}\le\norm{y}$ for $y\in G$. In particular
+$\norm{\adj{j_i}J\xi}\le\norm{\xi}$ for $\xi\in\Hlim$.
+\pf $j_i$ and $J$ are isometries by \dref{heat-limit}, and an operator and its adjoint have the same norm.
+
+\step{1}{2} (Data for the adjoints) If $(C,c,N)$ are data, then $(\adj{C},\adj{c},N)$, with the operators $\adj{C_i}$, are data.
+\pf $\norm{\adj{C_i}}=\norm{C_i}\le N$ and $\norm{\adj{c}}=\norm{c}\le N$. For $\xi,\eta\in\Hlim$,
+$\ip{J\eta}{j_i\adj{C_i}\adj{j_i}J\xi}=\ip{j_iC_i\adj{j_i}J\eta}{J\xi}=\conj{\ip{J\xi}{j_iC_i\adj{j_i}J\eta}}$. By the weak limit
+with the two vectors exchanged and continuity of the conjugation this converges to
+$\conj{\ip{\xi}{c\eta}}=\ip{c\eta}{\xi}=\ip{\eta}{\adj{c}\xi}$.
+
+\step{1}{3} (Splitting a function that vanishes at $0$) Let $g\in\Cont{[0,1]}$ with $g(0)=0$ and $\varepsilon>0$. There are
+$A,R\in\BH{\Hlim}$ with $g(X)=AX+R$ and $\norm{R}\le\varepsilon$.
+\step{2}{1} There is $\delta>0$ with $\abs{\hat g(z)}\le\varepsilon$ for all $z\in\CC$ with $\abs{z}<\delta$.
+\pf By continuity of $g$ at $0$ and $g(0)=0$ there is $\delta>0$ with $\abs{g(y)}\le\varepsilon$ for $y\in[0,1]$, $y<\delta$. For
+$\abs{z}<\delta$, $0\le p(z)\le\abs{z}<\delta$, because $\RePart z\le\abs{z}$ and $0\le\abs{z}$.
+\step{2}{2} With this $\delta$ let $d(z)=\max(\abs{z},\delta)$, $u(z)=\hat g(z)\conj{z}\,d(z)^{-2}$ and
+$r(z)=\hat g(z)\big(1-\abs{z}^2d(z)^{-2}\big)$ for $z\in\CC$. Then $u$ and $r$ are continuous on $\CC$, $\hat g(z)=u(z)z+r(z)$ and
+$\abs{r(z)}\le\varepsilon$ for every $z\in\CC$.
+\pf $d$ is continuous and $d\ge\delta>0$. The identity is $\conj{z}z=\abs{z}^2$. If $\abs{z}\ge\delta$, then $d(z)=\abs{z}$ and
+$r(z)=0$. If $\abs{z}<\delta$, then $0\le1-\abs{z}^2d(z)^{-2}\le1$, and $\langle2\rangle1$ applies.
+\qedstep{2}
+\pf Let $A=u(X)$ and $R=r(X)$. The sum and product rules, the rule for the identity function and the norm bound with the constant
+$\varepsilon\ge0$ in \tref{mathlib-cfc-calculus} for the normal operator $X$, with $\langle2\rangle2$.
+
+\step{1}{4} (A function of the heat turns weak into norm convergence) Let $g\in\Cont{[0,1]}$ with $g(0)=0$, $w_i,w\in\Hlim$ and
+$m\ge0$ with $\norm{w_i}\le m$ for all $i$, and $\ip{\eta}{w_i}\to\ip{\eta}{w}$ for every $\eta\in\Hlim$. Then
+$\norm{g(X)w_i-g(X)w}\to0$.
+
+Let $\varepsilon>0$, $m'=m+\norm{w}$ and $\varepsilon_1=\varepsilon/(3(m'+1))>0$. Then $\norm{w_i-w}\le m'$ for all $i$ and
+$\varepsilon_1m'<\varepsilon/3$.
+\step{2}{1} There are $A,R\in\BH{\Hlim}$ with $g(X)=AX+R$ and $\norm{R}\le\varepsilon_1$.
+\pf $\langle1\rangle3$ for $\varepsilon_1$.
+\step{2}{2} There is $s\in(0,1]$ outside the real spectrum of $X$ with $\norm{AX(\one-P)}\le\varepsilon_1$ for $P=\band{X}{s}$.
+\pf By \mref{heat-bands.limit_tail} for $\varepsilon_1/(\norm{A}+1)>0$, as $\xtnorm{X}<\infty$ by \dref{heat-limit}, there is such an
+$s$ with $\xtnorm{X(\one-P)}<\varepsilon_1/(\norm{A}+1)$. The operator norm is at most the extended trace norm (output \texttt{norm}
+of the module \texttt{extended-trace-norm}), so $\norm{AX(\one-P)}\le\norm{A}\varepsilon_1/(\norm{A}+1)\le\varepsilon_1$.
+\step{2}{3} With this $P$, $\norm{P(w_i-w)}\to0$.
+\pf By \dref{energy-band}, $P$ is a projection, as $s$ is not in the spectrum, and by \mref{heat-bands.regular} with $r=s>0$ its
+range is finite-dimensional. Let $(e_k)_{k<n}$ be an orthonormal basis of $\ran{P}$; $n=0$ is allowed. For $x\in\Hlim$, $Px\in\ran{P}$
+and $\ip{e_k}{Px}=\ip{Pe_k}{x}=\ip{e_k}{x}$, so $Px=\sum_{k<n}\ip{e_k}{x}e_k$. Hence
+$\norm{P(w_i-w)}\le\sum_{k<n}\abs{\ip{e_k}{w_i}-\ip{e_k}{w}}$, a finite sum of terms that tend to $0$.
+\step{2}{4} For every $i$: $\norm{g(X)w_i-g(X)w}\le\norm{AX}\norm{P(w_i-w)}+2\varepsilon_1m'$.
+\pf By $\langle2\rangle1$, $g(X)(w_i-w)=AXP(w_i-w)+AX(\one-P)(w_i-w)+R(w_i-w)$. The last two terms have norm at most
+$\varepsilon_1m'$ each by $\langle2\rangle2$ and $\langle2\rangle1$.
+\qedstep{2}
+\pf By $\langle2\rangle3$ eventually $\norm{P(w_i-w)}<\varepsilon/(3(\norm{AX}+1))$, where $A$ and $P$ do not depend on $i$. For
+such $i$ the right side of $\langle2\rangle4$ is less than $\varepsilon/3+2\varepsilon/3=\varepsilon$.
+
+\step{1}{5} (The tail of a kernel) Let $h\in L^1(\RR)$ and $\varepsilon>0$. There is $T\ge0$ with
+$\int_{\RR}\abs{h(t)}\chi_T(t)\,dt<\varepsilon$, where $\chi_T(t)=1$ for $\abs{t}>T$ and $\chi_T(t)=0$ for $\abs{t}\le T$.
+\pf For $n\in\NN$ the function $\abs{h}\chi_n$ is measurable up to a null set and at most $\abs{h}$, which is integrable. For every $t$
+it is $0$ at $t$ as soon as $n\ge\abs{t}$. By dominated convergence the integrals tend to $0$ as $n\to\infty$. Take $T=n$ large.
+
+\step{1}{6} (Times move onto an eigenvector) Let $E\in\RR$ and $\xi\in\Hlim$ with $X\xi=\ee^{-E}\xi$, and let $T\in\RR$ and
+$\varepsilon>0$. Eventually, for all $t\in[-T,T]$ at once,
+$\norm{\Ug{X_i}{-t}\adj{j_i}J\xi-\ee^{-\ii tE}\adj{j_i}J\xi}<\varepsilon$.
+\step{2}{1} $\Ug{X}{-t}\xi=\ee^{-\ii tE}\xi$ for every $t\in\RR$.
+\pf \mref{smeared-probe.eigenvector} for $y=\ee^{-E}>0$ at the time $-t$: the factor is $\ee^{\ii t\log y}$, and $\log y=-E$.
+\step{2}{2} For all $i$ and $t\in\RR$, the norm in the claim is at most
+$\norm{j_i\Ug{X_i}{-t}\adj{j_i}J\xi-J\Ug{X}{-t}\xi}+\norm{J\xi-j_i\adj{j_i}J\xi}$.
+\pf As $j_i$ is linear and preserves norms ($\langle1\rangle1$), the norm in the claim is
+$\norm{j_i\Ug{X_i}{-t}\adj{j_i}J\xi-\ee^{-\ii tE}j_i\adj{j_i}J\xi}$. Insert $J\Ug{X}{-t}\xi=\ee^{-\ii tE}J\xi$ from $\langle2\rangle1$
+and use $\abs{\ee^{-\ii tE}}=1$.
+\step{2}{3} Eventually the first term in $\langle2\rangle2$ is less than $\varepsilon/2$ for all $t\in[-T,T]$ at once.
+\pf \mref{heat-functions.unitary} for $\xi$, $T$ and $\varepsilon/2$, read at the time $-t\in[-T,T]$.
+\step{2}{4} Eventually the second term in $\langle2\rangle2$ is less than $\varepsilon/2$.
+\pf \mref{heat-functions.identity} for $\xi$.
+\qedstep{2}
+\pf $\langle2\rangle2$, $\langle2\rangle3$ and $\langle2\rangle4$. For $T<0$ there is no $t$.
+
+\step{1}{7} (One kernel, one eigenvector) Let $(C,c,N)$ be data, $h\in L^1(\RR)$, $E\in\RR$ and $\xi\in\Hlim$ with
+$X\xi=\ee^{-E}\xi$. Then $\norm{D_i(h)\xi}\to0$.
+
+Let $u_i=\adj{j_i}J\xi\in K_i$, so $\norm{u_i}\le\norm{\xi}$ by $\langle1\rangle1$. By \mref{smeared-probe.symbol} for $h$ and $E$ there
+is $g\in\Cont{[0,1]}$ with $g(0)=0$ and $g(y)=\int_{\RR}h(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$. Fix it.
+\step{2}{1} For every $i$ the map $t\mapsto h(t)\,\Ug{X_i}{t}C_i\big(\Ug{X_i}{-t}u_i-\ee^{-\ii tE}u_i\big)$ is integrable, and its
+integral is $\smear{X_i}{C_i}{h}u_i-g(X_i)C_iu_i$.
+\pf $X_i$ is injective with $0\le X_i\le\one$ (\dref{heat-limit}). By \mref{smeared-probe.apply} and \dref{time-translate},
+$t\mapsto h(t)\,\Ug{X_i}{t}C_i\Ug{X_i}{-t}u_i$ is integrable with integral $\smear{X_i}{C_i}{h}u_i$. As $K_i$ is finite-dimensional
+and $X_i\ge0$, $\xtnorm{X_i}<\infty$ by \mref{trace-in-bases.finite}. So the first part of \mref{smeared-probe.multiplier} for $X_i$, $h$,
+$E$, $g$ and $\zeta=C_iu_i$ says that $t\mapsto h(t)\,\ee^{-\ii tE}\,\Ug{X_i}{t}C_iu_i$ is integrable with integral $g(X_i)C_iu_i$.
+Subtract; $\Ug{X_i}{t}C_i$ is linear.
+\step{2}{2} Let $T\ge0$, $\varepsilon_1>0$ and let $i$ be such that $\norm{\Ug{X_i}{-t}u_i-\ee^{-\ii tE}u_i}<\varepsilon_1$ for all
+$t\in[-T,T]$. Then, with $\chi_T$ as in $\langle1\rangle5$,
+\[
+ \norm{\smear{X_i}{C_i}{h}u_i-g(X_i)C_iu_i}\le N\varepsilon_1\norm{h}_1+2N\norm{\xi}\int_{\RR}\abs{h(t)}\chi_T(t)\,dt .
+\]
+\pf By \mref{strip-generator-calculus.basic} every $\Ug{X_i}{t}$ is unitary, hence preserves norms. So the integrand in
+$\langle2\rangle1$ has norm at most $\abs{h(t)}N\norm{\Ug{X_i}{-t}u_i-\ee^{-\ii tE}u_i}$. The last norm is less than $\varepsilon_1$ if
+$\abs{t}\le T$, and at most $2\norm{u_i}\le2\norm{\xi}$ always. Hence for every $t$ the integrand has norm at most
+$N\varepsilon_1\abs{h(t)}+2N\norm{\xi}\abs{h(t)}\chi_T(t)$, which is integrable. The norm of an integral is at most the integral of
+an integrable bound of the norm.
+\step{2}{3} $\norm{\smear{X_i}{C_i}{h}u_i-g(X_i)C_iu_i}\to0$.
+\pf Let $\varepsilon>0$. By $\langle1\rangle5$ choose $T\ge0$ with
+$\int_{\RR}\abs{h}\chi_T\,dt<\varepsilon/(4(N\norm{\xi}+1))$. Then let $\varepsilon_1=\varepsilon/(2(N\norm{h}_1+1))$. By $\langle1\rangle6$
+for $T$ and $\varepsilon_1$ the hypothesis of $\langle2\rangle2$ holds eventually. The bound there is at most
+$N\norm{h}_1\varepsilon/(2(N\norm{h}_1+1))+2N\norm{\xi}\varepsilon/(4(N\norm{\xi}+1))$, and each term is less than $\varepsilon/2$.
+\step{2}{4} Let $v_i=j_iC_iu_i\in G$ and $w_i=\adj{J}v_i\in\Hlim$. Then $\norm{v_i}\le N\norm{\xi}$, $\norm{w_i}\le N\norm{\xi}$ for all
+$i$, and $\ip{\eta}{w_i}\to\ip{\eta}{c\xi}$ for every $\eta\in\Hlim$.
+\pf The bounds are $\langle1\rangle1$ and $\norm{C_i}\le N$. Also $\ip{\eta}{w_i}=\ip{J\eta}{j_iC_i\adj{j_i}J\xi}$, and $(C,c,N)$ are data.
+\step{2}{5} $\norm{j_i\,g(X_i)C_iu_i-J\,g(X)w_i}\to0$.
+\pf The set $\{g\}\subset\Cont{[0,1]}$ is compact and $g(0)=0$. By \mref{heat-functions.functions},
+$\norm{j_i\,g(X_i)\adj{j_i}-J\,g(X)\adj{J}}\to0$. Apply these operators to $v_i$, whose norms are bounded by $N\norm{\xi}$
+($\langle2\rangle4$). As $\adj{j_i}j_i=\one$, $j_i\,g(X_i)\adj{j_i}v_i=j_i\,g(X_i)C_iu_i$.
+\step{2}{6} $\norm{J\,g(X)w_i-J\,g(X)c\xi}\to0$.
+\pf $\langle1\rangle4$ for $g$, the vectors $w_i$, $w=c\xi$ and $m=N\norm{\xi}$, with $\langle2\rangle4$. $J$ preserves norms.
+\step{2}{7} $g(X)c\xi=\smear{X}{c}{h}\xi$.
+\pf The second part of \mref{smeared-probe.multiplier} for $X$ on $\Hlim$, $h$, $E$, $g$, $B=c$ and $\xi$. Here $X$ is injective,
+$0\le X\le\one$ and $\xtnorm{X}<\infty$ by \dref{heat-limit}, and $X\xi=\ee^{-E}\xi$.
+\qedstep{2}
+\pf By $\langle2\rangle7$, $D_i(h)\xi$ is the sum of $j_i\big(\smear{X_i}{C_i}{h}u_i-g(X_i)C_iu_i\big)$,
+$j_i\,g(X_i)C_iu_i-J\,g(X)w_i$ and $J\,g(X)w_i-J\,g(X)c\xi$. Their norms tend to $0$ by $\langle2\rangle3$, as $j_i$ preserves norms, and by
+$\langle2\rangle5$ and $\langle2\rangle6$.
+
+\step{1}{8} (One kernel, every vector) Let $(C,c,N)$ be data and $h\in L^1(\RR)$. Then $\norm{D_i(h)\xi}\to0$ for every
+$\xi\in\Hlim$.
+\step{2}{1} $\norm{D_i(h)}\le2N\norm{h}_1$ for every $i$.
+\pf By the bound in \mref{smeared-probe.apply} for $X_i,C_i$ and for $X,c$, $\norm{\smear{X_i}{C_i}{h}}\le\norm{h}_1N$ and
+$\norm{\smear{X}{c}{h}}\le\norm{h}_1N$. Use $\langle1\rangle1$.
+\step{2}{2} The set $V$ of all $\xi\in\Hlim$ with $\norm{D_i(h)\xi}\to0$ is a linear subspace, and it contains every $\xi\in\Hlim$ for which
+there is a real $y$ with $0<y\le1$ and $X\xi=y\xi$.
+\pf $D_i(h)$ is linear, so $V$ is a subspace by the triangle inequality. If $X\xi=y\xi$ with $0<y\le1$, let $E=-\log y$. Then
+$\ee^{-E}=y$, and $\xi\in V$ by $\langle1\rangle7$.
+\qedstep{2}
+\pf By $\langle2\rangle2$ and \mref{smeared-probe.eigenvectors} for $X$, which has $\xtnorm{X}<\infty$, $V$ is dense. Let $\xi\in\Hlim$ and
+$\varepsilon>0$. Choose $\zeta\in V$ with $\norm{\xi-\zeta}<\varepsilon/(2(2N\norm{h}_1+1))$. By $\langle2\rangle1$,
+$\norm{D_i(h)\xi}\le2N\norm{h}_1\norm{\xi-\zeta}+\norm{D_i(h)\zeta}$. The first term is less than $\varepsilon/2$, and the second one
+eventually is.
+
+\step{1}{9} (Change of the kernel) Let $(C,c,N)$ be data, $h,h'\in L^1(\RR)$ and $\xi\in\Hlim$. Then for every $i$
+\[
+ \norm{\smear{X}{c}{h}\xi-\smear{X}{c}{h'}\xi}\le N\norm{\xi}\,\norm{h-h'}_1,\qquad
+ \norm{D_i(h)\xi-D_i(h')\xi}\le2N\norm{\xi}\,\norm{h-h'}_1 .
+\]
+\pf The first bound is \mref{smeared-probe.lipschitz} for $X$ and $c$, with $\norm{c}\le N$. The same output for $X_i$ and $C_i$ with the
+vector $\adj{j_i}J\xi$, of norm at most $\norm{\xi}$, gives
+$\norm{(\smear{X_i}{C_i}{h}-\smear{X_i}{C_i}{h'})\adj{j_i}J\xi}\le N\norm{\xi}\,\norm{h-h'}_1$. The vector $D_i(h)\xi-D_i(h')\xi$ is $j_i$ applied
+to this vector minus $J$ applied to the first one, and $j_i$ and $J$ preserve norms ($\langle1\rangle1$).
+
+From here on, a family $(h_\theta)_{\theta\in\Theta}$ in $L^1(\RR)$ is called \emph{totally bounded} if for every $\delta>0$ there is a
+finite $S\subset\Theta$ such that every $\theta\in\Theta$ has some $\sigma\in S$ with $\norm{h_\theta-h_\sigma}_1<\delta$. If $\Theta=\emptyset$,
+then $S=\emptyset$.
+
+\step{1}{10} (Totally bounded outputs) Let $(C,c,N)$ be data, $(h_\theta)_{\theta\in\Theta}$ totally bounded in $L^1(\RR)$ and
+$\xi\in\Hlim$. Then $\{\smear{X}{c}{h_\theta}\xi:\theta\in\Theta\}$ is totally bounded in $\Hlim$.
+\pf Let $\varepsilon>0$ and let $S$ be as in the definition for $\delta=\varepsilon/(N\norm{\xi}+1)$. Let $\theta\in\Theta$ and choose
+$\sigma\in S$ with $\norm{h_\theta-h_\sigma}_1<\delta$. By $\langle1\rangle9$,
+$\norm{\smear{X}{c}{h_\theta}\xi-\smear{X}{c}{h_\sigma}\xi}\le N\norm{\xi}\,\delta<\varepsilon$. So the balls of radius $\varepsilon$ around the
+finitely many points $\smear{X}{c}{h_\sigma}\xi$, $\sigma\in S$, cover the set.
+
+\step{1}{11} (Uniformity in the kernel) Let $(C,c,N)$ be data, $(h_\theta)_{\theta\in\Theta}$ totally bounded in $L^1(\RR)$,
+$\xi\in\Hlim$ and $\varepsilon>0$. Eventually, for all $\theta\in\Theta$ at once, $\norm{D_i(h_\theta)\xi}<\varepsilon$.
+\step{2}{1} There is a finite $S\subset\Theta$ such that every $\theta\in\Theta$ has some $\sigma\in S$ with
+$\norm{D_i(h_\theta)\xi-D_i(h_\sigma)\xi}<\varepsilon/2$ for every $i$.
+\pf Take $S$ for $\delta=\varepsilon/(4(N\norm{\xi}+1))$. By $\langle1\rangle9$ the norm is at most
+$2N\norm{\xi}\,\delta<\varepsilon/2$. The set $S$ and the choice of $\sigma$ do not depend on $i$.
+\step{2}{2} Eventually, $\norm{D_i(h_\sigma)\xi}<\varepsilon/2$ for all $\sigma\in S$.
+\pf For each $\sigma$ this is $\langle1\rangle8$ for $h_\sigma$. The set $S$ is finite, possibly empty.
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and the triangle inequality.
+
+\step{1}{12} (The two sets of data) Let $B_i$, $M$, $b$ and $(f_\theta)$ be as in the output, and $N=\max(M,\norm{b})$. Then $(B,b,N)$ and
+$(\adj{B},\adj{b},N)$ are data, $(f_\theta)_{\theta\in\Theta}$ and $(\conj{f_\theta})_{\theta\in\Theta}$ are totally bounded families in $L^1(\RR)$,
+and for all $i$ and $\theta$
+\[
+ \adj{\smear{X_i}{B_i}{f_\theta}}=\smear{X_i}{\adj{B_i}}{\conj{f_\theta}},\qquad
+ \adj{\smear{X}{b}{f_\theta}}=\smear{X}{\adj{b}}{\conj{f_\theta}} .
+\]
+\pf $N\ge\norm{b}\ge0$, $\norm{B_i}\le M\le N$, and the weak limit is the hypothesis (\dref{probe-family}). So $(B,b,N)$ are data, and
+$\langle1\rangle2$ gives the second. Conjugation is an isometry of $\CC$, so $\conj{f_\theta}$ is integrable and
+$\norm{\conj{f_\theta}-\conj{f_\sigma}}_1=\norm{f_\theta-f_\sigma}_1$; the same sets $S$ serve. The identities are
+\mref{smeared-probe.adjoint} for $X_i$ and for $X$.
+
+\step{1}{13} (One bound) With $N$ as in $\langle1\rangle12$ there is a real $L\ge0$ with $\norm{\smear{X_i}{B_i}{f_\theta}}\le LN$ and
+$\norm{\smear{X}{b}{f_\theta}}\le LN$ for all $i$ and $\theta$.
+\pf Let $S$ be the finite set for the family $(f_\theta)$ and $\delta=1$, and $L=1+\sum_{\sigma\in S}\norm{f_\sigma}_1$. For
+$\theta\in\Theta$ there is $\sigma\in S$ with $\norm{f_\theta}_1\le\norm{f_\theta-f_\sigma}_1+\norm{f_\sigma}_1\le L$. By
+\mref{smeared-probe.apply}, $\norm{\smear{X_i}{B_i}{f_\theta}}\le\norm{f_\theta}_1\norm{B_i}\le LN$ and
+$\norm{\smear{X}{b}{f_\theta}}\le\norm{f_\theta}_1\norm{b}\le LN$, as $N\ge0$. For $\Theta=\emptyset$, $L=1$ and nothing is claimed.
+
+\step{1}{14} (Output \textbf{convergence}) $\smear{X_i}{B_i}{f_\theta}$ converges to $\smear{X}{b}{f_\theta}$ in full output, uniformly in
+$\theta\in\Theta$.
+\step{2}{1} (Bound) There is a real $M'$ with $\norm{\smear{X_i}{B_i}{f_\theta}}\le M'$ for all $\theta$ and $i$, and
+$\norm{\smear{X}{b}{f_\theta}}\le M'$ for all $\theta$.
+\pf $M'=LN$ by $\langle1\rangle13$.
+\step{2}{2} (Totally bounded) For every $\xi\in\Hlim$ the sets $\{\smear{X}{b}{f_\theta}\xi:\theta\in\Theta\}$ and
+$\{\adj{\smear{X}{b}{f_\theta}}\xi:\theta\in\Theta\}$ are totally bounded.
+\pf $\langle1\rangle10$ for $(B,b,N)$ and $(f_\theta)$, and for $(\adj{B},\adj{b},N)$ and $(\conj{f_\theta})$, with $\langle1\rangle12$.
+\step{2}{3} (Outputs) For every $\xi\in\Hlim$ and $\varepsilon>0$, eventually, for all $\theta\in\Theta$ at once,
+$\norm{j_i\,\smear{X_i}{B_i}{f_\theta}\,\adj{j_i}J\xi-J\,\smear{X}{b}{f_\theta}\xi}<\varepsilon$.
+\pf $\langle1\rangle11$ for $(B,b,N)$ and $(f_\theta)$, with $\langle1\rangle12$.
+\step{2}{4} (Adjoint outputs) For every $\xi\in\Hlim$ and $\varepsilon>0$, eventually, for all $\theta\in\Theta$ at once,
+$\norm{j_i\,\adj{\smear{X_i}{B_i}{f_\theta}}\,\adj{j_i}J\xi-J\,\adj{\smear{X}{b}{f_\theta}}\xi}<\varepsilon$.
+\pf $\langle1\rangle11$ for $(\adj{B},\adj{b},N)$ and $(\conj{f_\theta})$, with the two identities in $\langle1\rangle12$.
+\qedstep{2}
+\pf These are the five conditions of \dref{full-output-convergence}: $\langle2\rangle1$, the two parts of $\langle2\rangle2$,
+$\langle2\rangle3$ and $\langle2\rangle4$.
+
+\qedstep{1}
+\pf $\langle1\rangle14$.
+\end{proof}
+\begin{remark}
+(1) Edge cases. If $\Theta=\emptyset$, every condition in $\langle1\rangle14$ is vacuous or concerns the empty set, and the steps hold as
+written. If $l$ is the trivial filter, every eventual statement holds, and $\langle1\rangle10$, $\langle1\rangle13$ do not use $l$. A bound
+$M<0$ is possible only without indices, and $N\ge\norm{b}\ge0$ replaces it. The cases $\Hlim=0$, $K_i=0$, $f_\theta=0$, $b=0$ and $N=0$
+need no change: no step divides by a norm without adding $1$. In $\langle1\rangle7$, $E<0$ forces $\xi=0$, and the argument still holds.
+
+(2) The undeclared entry used is the output \texttt{norm} of \texttt{extended-trace-norm} in $\langle2\rangle2$ of $\langle1\rangle4$. With
+\mref{heat-bands.limit_tail} it replaces the estimate of $m_E(X)(\one-\band{X}{s})$ by spectral points. The split $\hat g(z)=u(z)z+r(z)$ holds with
+$\abs{r}\le\varepsilon$ on all of $\CC$. So the proof needs neither the position of the spectrum of $X$ nor an identity between the real and the complex
+calculus.
+
+(3) (Lean) Mathlib facts without a database entry, files under \texttt{Mathlib/}:
+\begin{itemize}
+\raggedright
+\item $\langle1\rangle5$: \texttt{tendsto\_integral\_of\_dominated\_convergence},
+\texttt{MeasureTheory/Integral/DominatedConvergence.lean:57}; \texttt{Integrable.indicator},
+\texttt{MeasureTheory/Integral/IntegrableOn.lean:355}.
+\item $\langle1\rangle7$: \texttt{integral\_sub}, \texttt{integral\_add}, \texttt{integral\_const\_mul},
+\texttt{norm\_integral\_le\_of\_norm\_le}, \texttt{MeasureTheory/Integral/Bochner/Basic.lean:260, 238, 287, 994};
+\texttt{norm\_map\_of\_mem\_unitary}, \texttt{Analysis/InnerProductSpace/Adjoint.lean:882}.
+\item $\langle1\rangle4$: \texttt{stdOrthonormalBasis} and \texttt{OrthonormalBasis.sum\_repr'},
+\texttt{Analysis/InnerProductSpace/PiL2.lean:1058, 484}.
+\item $\langle1\rangle8$: \texttt{Submodule.span\_le}, \texttt{LinearAlgebra/Span/Defs.lean:79}; \texttt{Metric.mem\_closure\_iff},
+\texttt{Topology/MetricSpace/Pseudo/Defs.lean:1231}. $\langle1\rangle10$: \texttt{Metric.totallyBounded\_iff},
+\texttt{Topology/MetricSpace/Pseudo/Basic.lean:85}.
+\end{itemize}
+Two steps are already in the library, under \texttt{lean/CftAnyons/}:
+\begin{itemize}
+\raggedright
+\item $\langle2\rangle3$ of $\langle1\rangle4$, for every operator of finite rank:
+\texttt{ContinuousLinearMap.tendsto\_apply\_of\_tendsto\_inner}, \texttt{ForMathlib/FiniteRankWeakLimit.lean:24};
+\item $\langle1\rangle2$, as a private lemma: \texttt{hasWeakLimit\_adjoint}, \texttt{Results/Limits/OutputFromBands.lean:58}.
+\end{itemize}
+\end{remark}
