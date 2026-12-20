@@ -133,6 +133,7 @@ import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FiniteOperatorAlgebra
+import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
@@ -144,7 +145,6 @@ import CftAnyons.ForMathlib.GreedyColoring
 import CftAnyons.ForMathlib.GridExcited
 import CftAnyons.ForMathlib.GridInterval
 import CftAnyons.ForMathlib.GridRouting
-import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.IndicatorCfc
