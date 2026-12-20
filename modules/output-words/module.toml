@@ -2,17 +2,20 @@ id = "output-words"
 title = "Products and time translates of probes converge in full output"
 kind = "proposition"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "f0fe6c273b53bc10929c62438e5b0fa5ae94b0418c18bd615a52610bb9476b58"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.OutputWords"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''thermal-probes.md §2, third paragraph of the proof, and physical-time.md §2. Uniformity in a parameter set is part of full-output-convergence, so fixed words with independent times in
 compact sets follow by applying `product` repeatedly with Θ = [-T,T]. Totally bounded orbits supply the compact sets of intermediate vectors.
 The total boundedness that `translate` must show for the limit needs the strong continuity of t ↦ U_t ξ on the limit space, for every filter, also the trivial one; it follows from U_t X = g_t(X), the norm bound of the functional calculus and the dense range of X (advisor, 2026-12-19, inputs added for it).
 The proof (Opus, 2026-12-19) shows that U^i_t → U_t is itself in full output on [-T,T], so `translate` is `product` applied twice, reparametrised by (θ,t) ↦ ((t,θ),−t).
+After review-1 (minors 1 and 2) the advisor added five outputs that the proof already contained or that follow from the definition in a few lines, because thermal-probe-criterion, smeared-probe and smeared-products need them:
+`adjoint`, `reindex` (step <1>3), `sub`, `smul`, and `continuity` (steps <1>9 to <1>12, which use of the limit heat only that it is injective with 0 ≤ X ≤ 1).
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
@@ -65,3 +68,33 @@ name = "translate"
 type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (T : ℝ) : P.FullOutput (Θ := Θ × Set.Icc (-T) T) (fun p i ↦ timeTranslate (X i) p.2 (B p.1 i)) (fun p ↦ timeTranslate X p.2 (b p.1))'''
 statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output uniformly on $\Theta$ and $T\in\RR$, then $\ttr{X_i}{t}{B_i(\theta)}$ converges to $\ttr{X}{t}{b(\theta)}$ in full output, uniformly on $\Theta\times[-T,T]$. For $T<0$ the parameter set is empty.'''
 lean = "CftAnyons.HeatLimit.FullOutput.timeTranslate"
+
+[[output]]
+name = "adjoint"
+type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) : P.FullOutput (fun θ i ↦ (B θ i)†) (fun θ ↦ (b θ)†)'''
+statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, then $\adj{B_i(\theta)}$ converges to $\adj{b(\theta)}$ in full output, uniformly on $\Theta$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.adjoint"
+
+[[output]]
+name = "reindex"
+type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (f : Θ' → Θ) : P.FullOutput (fun μ ↦ B (f μ)) (fun μ ↦ b (f μ))'''
+statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, and $f\colon\Theta'\to\Theta$ is any map of sets, then $B_i(f(\mu))$ converges to $b(f(\mu))$ in full output, uniformly for $\mu\in\Theta'$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.reindex"
+
+[[output]]
+name = "sub"
+type = '''(P : HeatLimit l K G 𝓗) (hB : P.FullOutput B b) (hC : P.FullOutput C c) : P.FullOutput (fun θ i ↦ B θ i - C θ i) (fun θ ↦ b θ - c θ)'''
+statement = '''If $B_i(\theta)$ and $C_i(\theta)$ converge to $b(\theta)$ and $c(\theta)$ in full output, uniformly on the same set $\Theta$, then $B_i(\theta)-C_i(\theta)$ converges to $b(\theta)-c(\theta)$ in full output, uniformly on $\Theta$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.sub"
+
+[[output]]
+name = "smul"
+type = '''(P : HeatLimit l K G 𝓗) (α : ℂ) (hB : P.FullOutput B b) : P.FullOutput (fun θ i ↦ α • B θ i) (fun θ ↦ α • b θ)'''
+statement = '''If $B_i(\theta)$ converges to $b(\theta)$ in full output, uniformly on $\Theta$, and $\alpha\in\CC$, then $\alpha B_i(\theta)$ converges to $\alpha b(\theta)$ in full output, uniformly on $\Theta$.'''
+lean = "CftAnyons.HeatLimit.FullOutput.smul"
+
+[[output]]
+name = "continuity"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (ξ : H) : Continuous fun t : ℝ ↦ stripUnitary X t ξ'''
+statement = '''Let $Q$ be an injective operator with $0\le Q\le\one$ on a complex Hilbert space $H$ and $\xi\in H$. Then the map $\RR\to H$, $t\mapsto\Ug{Q}{t}\xi$, is continuous.'''
+lean = "CftAnyons.continuous_stripUnitary_apply"
