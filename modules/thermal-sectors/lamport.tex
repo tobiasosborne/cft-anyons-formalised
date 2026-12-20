@@ -12,13 +12,31 @@ For $t\in\RR$ put $C_t=\Ug{X'}{t}B\,\Ug{X}{-t}-B\colon K\to K'$. Then for every 
 \thd{D}{\delta}{\tilde B}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X\adj{C_t}C_t\big)\,dt,\qquad
 \thd{D}{\delta}{\adj{\tilde B}}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X'C_t\adj{C_t}\big)\,dt,
 \]
-with the convention $\frac10=0$ at $\delta=0$.
+with the convention $\frac10=0$ at $\delta=0$ and the oriented integral for $\delta<0$.
 
-\textbf{bands.} In the setting of the output \textbf{defect}, for all real $q$ and $r$,
+\textbf{bands.} In the setting of the output \textbf{defect}, for all real $q$ and $r$, with $\band{Q}{r}$ the value at $Q$ of the indicator
+function of $[r,\infty)$,
 \[
 \norm{(\one-\band{D}{q})\tilde B\,\band{D}{r}}=\norm{(\one-\band{X'}{q})B\,\band{X}{r}},\qquad
 \norm{(\one-\band{D}{q})\adj{\tilde B}\,\band{D}{r}}=\norm{(\one-\band{X}{q})\adj{B}\,\band{X'}{r}}.
 \]
+
+\textbf{transfer.} In the setting of \textbf{sum}, let $Q$ be a heat limit along $l$ with the data
+$(K_i\oplus K_i',X_i\oplus X_i',j_i\oplus j_i',G\oplus G',\Hlim\oplus\Hlim',X\oplus X',J\oplus J')$. Let $B_i\colon K_i\to K_i'$ for every $i$ and
+$b\colon\Hlim\to\Hlim'$ be bounded, $\tilde B_i(x,y)=(0,B_ix)$ on $K_i\oplus K_i'$ and $\tilde b(x,y)=(0,bx)$ on $\Hlim\oplus\Hlim'$. Then:
+\begin{itemize}
+\item[(i)] $\norm{\tilde B_i}=\norm{B_i}$ for every $i$.
+\item[(ii)] The matrix elements of $(\tilde B_i)$ on $Q$ converge to those of $\tilde b$ as in \dref{probe-family}, that is
+$\ip{(J\oplus J')\eta}{(j_i\oplus j_i')\tilde B_i\adj{(j_i\oplus j_i')}(J\oplus J')\xi}\to\ip{\eta}{\tilde b\xi}$ along $l$ for all
+$\xi,\eta\in\Hlim\oplus\Hlim'$, if and only if $\ip{J'\eta}{j_i'B_i\adj{j_i}J\xi}\to\ip{\eta}{b\xi}$ along $l$ for all $\xi\in\Hlim$ and $\eta\in\Hlim'$.
+\item[(iii)] $(\tilde B_i)$ converges to $\tilde b$ in full output on $Q$ (\dref{full-output-convergence}, with a one-point parameter set) if and only if
+there is $M$ with $\norm{B_i}\le M$ for every $i$, $\norm{j_i'B_i\adj{j_i}J\xi-J'b\xi}\to0$ along $l$ for every $\xi\in\Hlim$, and
+$\norm{j_i\adj{B_i}\adj{j_i'}J'\eta-J\adj{b}\eta}\to0$ along $l$ for every $\eta\in\Hlim'$.
+\item[(iv)] The matrix elements of $(\adj{\tilde B_i}\tilde B_i)$ on $Q$ converge to those of $\adj{\tilde b}\tilde b$ if and only if those of
+$(\adj{B_i}B_i)$ on the first heat limit converge to those of $\adj{b}b$, and the matrix elements of $(\tilde B_i\adj{\tilde B_i})$ on $Q$ converge to
+those of $\tilde b\adj{\tilde b}$ if and only if those of $(B_i\adj{B_i})$ on the second heat limit converge to those of $b\adj{b}$.
+\end{itemize}
+In (ii) and (iv) no bound on the family is part of the condition, as in the Lean form of \dref{probe-family}.
 \end{statement}
 \begin{proof}
 Spaces are complex Hilbert spaces and may be $0$. Operators are bounded. Sums $E\oplus F$ are those of \dref{hilbert-sum-two}.
@@ -133,8 +151,8 @@ From here on $K,K',X,X',B,D,\tilde B,C_t$ are as in the output \textbf{defect}. 
 $0\le D\le\one$, so the definitions and inputs for one heat apply to $X$, $X'$ and $D$. Corners are formed with $E=E'=K$ and $F=F'=K'$.
 
 \step{1}{11} (Unitaries of the sum) $\Ug{D}{t}=\Ug{X}{t}\oplus\Ug{X'}{t}$ for every $t\in\RR$.
-\pf Let $g_t\colon\CC\to\CC$, $g_t(z)=z\,\ee^{-\ii t\log\abs{z}}$ with $g_t(0)=0$, the function of \dref{strip-unitary} in its Lean form. It agrees with
-the function in \mref{strip-generator-calculus.basic} on $[0,1]$, which contains the spectra of $X$, $X'$ and $D$. Put
+\pf Let $g_t\colon\CC\to\CC$, $g_t(z)=z\,\ee^{-\ii t\log\abs{z}}$ with $g_t(0)=0$, the function of \dref{strip-unitary} in its Lean form. It is the
+function in \mref{strip-generator-calculus.basic}. Put
 $V=\Ug{X}{t}\oplus\Ug{X'}{t}$. Then
 \[
 VD=\Ug{X}{t}X\oplus\Ug{X'}{t}X'=g_t(X)\oplus g_t(X')=g_t(D),
@@ -189,8 +207,48 @@ $A=(\one-\band{X'}{q})B\,\band{X}{r}$. By $\langle1\rangle2$, $\adj{\tilde B}=\w
 $(\one-\band{D}{q})\adj{\tilde B}\,\band{D}{r}$ is the corner $\hat C$ of $C=(\one-\band{X}{q})\adj{B}\,\band{X'}{r}$. Take
 norms with $\langle1\rangle4$.
 
+\step{1}{18} (Embedded corners) In the setting of \textbf{transfer}, for every $i$ and all $\xi=(\xi_1,\xi_2)\in\Hlim\oplus\Hlim'$:
+\begin{itemize}
+\item[(a)] $(j_i\oplus j_i')\tilde B_i\adj{(j_i\oplus j_i')}(J\oplus J')\xi=(0,\,j_i'B_i\adj{j_i}J\xi_1)$ and $(J\oplus J')\tilde b\,\xi=(0,\,J'b\xi_1)$;
+\item[(b)] $(j_i\oplus j_i')\adj{\tilde B_i}\adj{(j_i\oplus j_i')}(J\oplus J')\xi=(j_i\adj{B_i}\adj{j_i'}J'\xi_2,\,0)$ and
+$(J\oplus J')\adj{\tilde b}\,\xi=(J\adj{b}\xi_2,\,0)$;
+\item[(c)] $(j_i\oplus j_i')\adj{\tilde B_i}\tilde B_i\adj{(j_i\oplus j_i')}(J\oplus J')\xi=(j_i\adj{B_i}B_i\adj{j_i}J\xi_1,\,0)$ and
+$\adj{\tilde b}\tilde b\,\xi=(\adj{b}b\xi_1,\,0)$;
+\item[(d)] $(j_i\oplus j_i')\tilde B_i\adj{\tilde B_i}\adj{(j_i\oplus j_i')}(J\oplus J')\xi=(0,\,j_i'B_i\adj{B_i}\adj{j_i'}J'\xi_2)$ and
+$\tilde b\adj{\tilde b}\,\xi=(0,\,b\adj{b}\xi_2)$.
+\end{itemize}
+\pf By $\langle1\rangle2$, $\adj{(j_i\oplus j_i')}=\adj{j_i}\oplus\adj{j_i'}$, $\adj{\tilde B_i}=\widehat{\adj{B_i}}$ and $\adj{\tilde b}=\widehat{\adj{b}}$.
+By $\langle1\rangle3$(c), $\adj{\tilde B_i}\tilde B_i=\adj{B_i}B_i\oplus0$, $\tilde B_i\adj{\tilde B_i}=0\oplus B_i\adj{B_i}$, and the same for $b$.
+Now evaluate each product on the pair $(\xi_1,\xi_2)$, from the right, with the values on pairs of $J\oplus J'$, $\adj{j_i}\oplus\adj{j_i'}$,
+the corners and $j_i\oplus j_i'$. This is $\langle1\rangle3$(a) and (b) for maps between different sums.
+
+\step{1}{19} (Output \textbf{transfer}) The four claims of \textbf{transfer} hold.
+\step{2}{1} (i) holds.
+\pf $\langle1\rangle4$ with $A=B_i$.
+\step{2}{2} (ii) holds.
+\pf Let $\xi=(\xi_1,\xi_2)$ and $\eta=(\eta_1,\eta_2)$. By $\langle1\rangle18$(a) and \dref{hilbert-sum-two},
+$\ip{(J\oplus J')\eta}{(j_i\oplus j_i')\tilde B_i\adj{(j_i\oplus j_i')}(J\oplus J')\xi}=\ip{(J\eta_1,J'\eta_2)}{(0,j_i'B_i\adj{j_i}J\xi_1)}
+=\ip{J'\eta_2}{j_i'B_i\adj{j_i}J\xi_1}$ and $\ip{\eta}{\tilde b\xi}=\ip{\eta_2}{b\xi_1}$. So the condition on $Q$ for all $\xi,\eta$ is the condition
+between the two labels for all $\xi_1\in\Hlim$ and $\eta_2\in\Hlim'$: for one direction take any $\xi_2,\eta_1$, for the other $\xi_2=0$ and $\eta_1=0$.
+\step{2}{3} (iii) holds.
+\pf \dref{full-output-convergence} for a one-point parameter set has five parts. The bound: one $M'$ with $\norm{\tilde B_i}\le M'$ for every $i$ and
+$\norm{\tilde b}\le M'$. By $\langle1\rangle4$ this gives $\norm{B_i}\le M'$ for every $i$, and from $\norm{B_i}\le M$ for every $i$ one may take
+$M'=\max(M,\norm{b})$. The two sets $\{\tilde b\xi\}$ and $\{\adj{\tilde b}\xi\}$ have one point and are totally bounded. The convergence: for every
+$\xi$ and every $\varepsilon>0$, eventually along $l$,
+$\norm{(j_i\oplus j_i')\tilde B_i\adj{(j_i\oplus j_i')}(J\oplus J')\xi-(J\oplus J')\tilde b\xi}<\varepsilon$. By $\langle1\rangle18$(a) and
+\dref{hilbert-sum-two} this norm is $\norm{j_i'B_i\adj{j_i}J\xi_1-J'b\xi_1}$, and "for every $\varepsilon>0$ eventually less than $\varepsilon$" says that
+these nonnegative numbers tend to $0$ along $l$. It holds for all $\xi$ if and only if it holds for all $\xi_1\in\Hlim$. The same for the adjoints with
+$\langle1\rangle18$(b): the norm is $\norm{j_i\adj{B_i}\adj{j_i'}J'\xi_2-J\adj{b}\xi_2}$.
+\step{2}{4} (iv) holds.
+\pf By $\langle1\rangle18$(c) and \dref{hilbert-sum-two}, the matrix element of $\adj{\tilde B_i}\tilde B_i$ on $Q$ between $\eta$ and $\xi$ is
+$\ip{J\eta_1}{j_i\adj{B_i}B_i\adj{j_i}J\xi_1}$, and $\ip{\eta}{\adj{\tilde b}\tilde b\xi}=\ip{\eta_1}{\adj{b}b\xi_1}$. These are the matrix elements of the
+first heat limit, and the equivalence follows as in $\langle2\rangle2$. With $\langle1\rangle18$(d) the matrix element of $\tilde B_i\adj{\tilde B_i}$ is
+$\ip{J'\eta_2}{j_i'B_i\adj{B_i}\adj{j_i'}J'\xi_2}$ and $\ip{\eta}{\tilde b\adj{\tilde b}\xi}=\ip{\eta_2}{b\adj{b}\xi_2}$, the matrix elements of the second.
+\qedstep{2}
+\pf $\langle2\rangle1$ to $\langle2\rangle4$.
+
 \qedstep{1}
-\pf $\langle1\rangle9$, $\langle1\rangle15$ and $\langle1\rangle17$ are the three outputs.
+\pf $\langle1\rangle9$, $\langle1\rangle15$, $\langle1\rangle17$ and $\langle1\rangle19$ are the four outputs.
 \end{proof}
 \begin{remark}
 (Lean) Mathlib facts used without a database entry, with files under \texttt{Mathlib/}:
@@ -202,8 +260,11 @@ norms with $\langle1\rangle4$.
 \item $\langle1\rangle10$: \texttt{Lagrange.eval\_interpolate\_at\_node}, \texttt{LinearAlgebra/Lagrange.lean:318}.
 \end{itemize}
 In $\langle1\rangle10$ the interpolation runs over the union of the three spectra, so the inclusion of
-the spectrum of $S\oplus T$ in the union of the other two is not needed.
+the spectrum of $S\oplus T$ in the union of the other two is not needed. It also uses that the preimage of a finite set under the injective map $\RR\to\CC$ is finite
+(\texttt{Set.Finite.preimage}).
 
 (Source) The source allows finitely many labels and asserts this reduction. The proof here is for two labels. Finitely many follow by
-repeated use, which is not stated as an output.
+repeated use, which is not stated as an output. The output \textbf{transfer} was added after the review (review-1, finding 1), with
+$\langle1\rangle18$ and $\langle1\rangle19$ by the advisor: together with \textbf{defect} and \textbf{bands} it turns every hypothesis and every condition of
+the criterion for $\tilde B_i$ on the sum into a statement between the two labels.
 \end{remark}

@@ -2,17 +2,19 @@ id = "thermal-sectors"
 title = "Probes between two labels are probes on the direct sum"
 kind = "proposition"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "bcfc4e753b55b6e4e946c6739dc272d50ac6992062b5334adccfb5c3d689f36c"
 rows = ["L60"]
 source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
 source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.ThermalSectors"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''The source allows finitely many labels s with their own spaces and heats, and probes from one label to another. The direct sum of two heat limits along the same filter is a heat limit,
 and a probe B from s to r becomes the block operator with B in one corner. Its defect is the defect of B weighted with the input heat, and that of its adjoint is weighted with the output heat, as in (2).
 Finitely many labels follow by iteration. The operators on a direct sum are named by their values on pairs, so the module needs no new definition: the sum of two heat limits is an existence statement.
 The identities of `defect` and `bands` hold for every real δ, q and r (both sides are the same expression), so no sign or range hypothesis is made.
+The output `transfer` was added after review-1 (finding 1, a minor): with it, with `defect` and with `bands`, every hypothesis and condition of thermal-probe-criterion for the block family on the sum is a statement between the two labels. The criterion between two labels itself is not stated here.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
@@ -43,6 +45,14 @@ ref = "extended-trace-norm"
 [[input]]
 kind = "definition"
 ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
 
 [[input]]
 kind = "truth"
@@ -76,11 +86,22 @@ lean = "CftAnyons.HeatLimit.exists_prod"
 [[output]]
 name = "defect"
 type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ K'] (X : K →L[ℂ] K) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (X' : K' →L[ℂ] K') (h0' : 0 ≤ X') (h1' : X' ≤ 1) (hinj' : Function.Injective X') (B : K →L[ℂ] K') (D Bt : WithLp 2 (K × K') →L[ℂ] WithLp 2 (K × K')) (hD : ∀ x y, D (toLp 2 (x, y)) = toLp 2 (X x, X' y)) (hBt : ∀ x y, Bt (toLp 2 (x, y)) = toLp 2 (0, B x)) (δ : ℝ), with C t := stripUnitary X' t ∘L B ∘L stripUnitary X (-t) - B : thermalDefect D δ Bt = (2 * δ)⁻¹ * ∫ t in (-δ)..δ, (LinearMap.trace ℂ K (X ∘L adjoint (C t) ∘L C t)).re ∧ thermalDefect D δ (adjoint Bt) = (2 * δ)⁻¹ * ∫ t in (-δ)..δ, (LinearMap.trace ℂ K' (X' ∘L C t ∘L adjoint (C t))).re'''
-statement = '''Let $K,K'$ be finite-dimensional complex inner product spaces, $X\in\BH{K}$ and $X'\in\BH{K'}$ injective with $0\le X\le\one$ and $0\le X'\le\one$, $B\colon K\to K'$ linear, and on $K\oplus K'$ (\dref{hilbert-sum-two}) let $D=X\oplus X'$ and $\tilde B(x,y)=(0,Bx)$. For $t\in\RR$ put $C_t=\Ug{X'}{t}B\,\Ug{X}{-t}-B\colon K\to K'$. Then for every real $\delta$, $\thd{D}{\delta}{\tilde B}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X\adj{C_t}C_t\big)\,dt$ and $\thd{D}{\delta}{\adj{\tilde B}}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X'C_t\adj{C_t}\big)\,dt$, with the convention $\frac10=0$ at $\delta=0$. The first is weighted with the heat of the input label and the second with the heat of the output label, as in (2) of the source.'''
+statement = '''Let $K,K'$ be finite-dimensional complex inner product spaces, $X\in\BH{K}$ and $X'\in\BH{K'}$ injective with $0\le X\le\one$ and $0\le X'\le\one$, $B\colon K\to K'$ linear, and on $K\oplus K'$ (\dref{hilbert-sum-two}) let $D=X\oplus X'$ and $\tilde B(x,y)=(0,Bx)$. For $t\in\RR$ put $C_t=\Ug{X'}{t}B\,\Ug{X}{-t}-B\colon K\to K'$. Then for every real $\delta$, $\thd{D}{\delta}{\tilde B}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X\adj{C_t}C_t\big)\,dt$ and $\thd{D}{\delta}{\adj{\tilde B}}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X'C_t\adj{C_t}\big)\,dt$, with the convention $\frac10=0$ at $\delta=0$ and the oriented integral for $\delta<0$. The first is weighted with the heat of the input label and the second with the heat of the output label, as in (2) of the source.'''
 lean = "CftAnyons.thermalDefect_block"
 
 [[output]]
 name = "bands"
 type = '''(X, X', B, D, Bt with the hypotheses of `defect`) (q r : ℝ) : ‖(1 - energyBand D q) ∘L Bt ∘L energyBand D r‖ = ‖(1 - energyBand X' q) ∘L B ∘L energyBand X r‖ ∧ ‖(1 - energyBand D q) ∘L adjoint Bt ∘L energyBand D r‖ = ‖(1 - energyBand X q) ∘L adjoint B ∘L energyBand X' r‖'''
-statement = '''In the setting of the output `defect`, for all real $q$ and $r$, $\norm{(\one-\band{D}{q})\tilde B\,\band{D}{r}}=\norm{(\one-\band{X'}{q})B\,\band{X}{r}}$ and $\norm{(\one-\band{D}{q})\adj{\tilde B}\,\band{D}{r}}=\norm{(\one-\band{X}{q})\adj{B}\,\band{X'}{r}}$.'''
+statement = '''In the setting of the output `defect`, for all real $q$ and $r$, with $\band{Q}{r}$ the value at $Q$ of the indicator function of $[r,\infty)$, $\norm{(\one-\band{D}{q})\tilde B\,\band{D}{r}}=\norm{(\one-\band{X'}{q})B\,\band{X}{r}}$ and $\norm{(\one-\band{D}{q})\adj{\tilde B}\,\band{D}{r}}=\norm{(\one-\band{X}{q})\adj{B}\,\band{X'}{r}}$.'''
 lean = "CftAnyons.norm_energyBand_block"
+
+[[output]]
+name = "transfer"
+type = '''(P : HeatLimit l K G 𝓗) (P' : HeatLimit l K' G' 𝓗') (Q : HeatLimit l (fun i ↦ WithLp 2 (K i × K' i)) (WithLp 2 (G × G')) (WithLp 2 (𝓗 × 𝓗'))) (hemb : ∀ i x y, Q.emb i (toLp 2 (x, y)) = toLp 2 (P.emb i x, P'.emb i y)) (hlimitEmb : ∀ x y, Q.limitEmb (toLp 2 (x, y)) = toLp 2 (P.limitEmb x, P'.limitEmb y)) (B : ∀ i, K i →L[ℂ] K' i) (b : 𝓗 →L[ℂ] 𝓗') (Bt : ∀ i, WithLp 2 (K i × K' i) →L[ℂ] WithLp 2 (K i × K' i)) (hBt : ∀ i x y, Bt i (toLp 2 (x, y)) = toLp 2 (0, B i x)) (bt : WithLp 2 (𝓗 × 𝓗') →L[ℂ] WithLp 2 (𝓗 × 𝓗')) (hbt : ∀ x y, bt (toLp 2 (x, y)) = toLp 2 (0, b x)) :
+  (∀ i, ‖Bt i‖ = ‖B i‖) ∧
+  (Q.HasWeakLimit Bt bt ↔ ∀ (ξ : 𝓗) (η : 𝓗'), Tendsto (fun i ↦ ⟪P'.limitEmb η, P'.emb i (B i ((P.emb i)† (P.limitEmb ξ)))⟫_ℂ) l (𝓝 ⟪η, b ξ⟫_ℂ)) ∧
+  (Q.FullOutput (Θ := Unit) (fun _ ↦ Bt) (fun _ ↦ bt) ↔ (∃ M : ℝ, ∀ i, ‖B i‖ ≤ M) ∧ (∀ ξ : 𝓗, Tendsto (fun i ↦ ‖P'.emb i (B i ((P.emb i)† (P.limitEmb ξ))) - P'.limitEmb (b ξ)‖) l (𝓝 0)) ∧ ∀ η : 𝓗', Tendsto (fun i ↦ ‖P.emb i ((B i)† ((P'.emb i)† (P'.limitEmb η))) - P.limitEmb (b† η)‖) l (𝓝 0)) ∧
+  (Q.HasWeakLimit (fun i ↦ (Bt i)† ∘L Bt i) (bt† ∘L bt) ↔ P.HasWeakLimit (fun i ↦ (B i)† ∘L B i) (b† ∘L b)) ∧
+  (Q.HasWeakLimit (fun i ↦ Bt i ∘L (Bt i)†) (bt ∘L bt†) ↔ P'.HasWeakLimit (fun i ↦ B i ∘L (B i)†) (b ∘L b†))'''
+statement = '''In the setting of `sum`, let $Q$ be a heat limit along $l$ with the data $(K_i\oplus K_i',X_i\oplus X_i',j_i\oplus j_i',G\oplus G',\Hlim\oplus\Hlim',X\oplus X',J\oplus J')$. Let $B_i\colon K_i\to K_i'$ for every $i$ and $b\colon\Hlim\to\Hlim'$ be bounded, $\tilde B_i(x,y)=(0,B_ix)$ and $\tilde b(x,y)=(0,bx)$. Then: (i) $\norm{\tilde B_i}=\norm{B_i}$ for every $i$. (ii) The matrix elements of $(\tilde B_i)$ on $Q$ converge to those of $\tilde b$ as in \dref{probe-family} if and only if $\ip{J'\eta}{j_i'B_i\adj{j_i}J\xi}\to\ip{\eta}{b\xi}$ along $l$ for all $\xi\in\Hlim$ and $\eta\in\Hlim'$. (iii) $(\tilde B_i)$ converges to $\tilde b$ in full output on $Q$ (\dref{full-output-convergence}, one-point parameter set) if and only if there is $M$ with $\norm{B_i}\le M$ for every $i$, $\norm{j_i'B_i\adj{j_i}J\xi-J'b\xi}\to0$ along $l$ for every $\xi\in\Hlim$, and $\norm{j_i\adj{B_i}\adj{j_i'}J'\eta-J\adj{b}\eta}\to0$ along $l$ for every $\eta\in\Hlim'$. (iv) The matrix elements of $(\adj{\tilde B_i}\tilde B_i)$ on $Q$ converge to those of $\adj{\tilde b}\tilde b$ if and only if those of $(\adj{B_i}B_i)$ on the first heat limit converge to those of $\adj{b}b$, and those of $(\tilde B_i\adj{\tilde B_i})$ on $Q$ converge to those of $\tilde b\adj{\tilde b}$ if and only if those of $(B_i\adj{B_i})$ on the second heat limit converge to those of $b\adj{b}$. In (ii) and (iv) no bound on the family is part of the condition.'''
+lean = "CftAnyons.HeatLimit.transfer_block"
