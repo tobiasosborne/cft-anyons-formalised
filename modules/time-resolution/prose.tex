@@ -1,0 +1,85 @@
+Let a heat limit along $k\to\infty$ be given (\dref{heat-limit}), and let $f\colon\RR\to\CC$ be integrable with $\int f(u)\,du=1$. We write
+$\norm{f}_1=\int_{\RR}\abs{f(u)}\,du$ and $f_\varepsilon(t)=\varepsilon^{-1}f(t/\varepsilon)$ for $\varepsilon>0$. For $g\in\Cont{[0,1]}$ and a positive
+contraction $Q$, $g(Q)$ is the value at $Q$, in the complex calculus of \tref{mathlib-cfc-calculus}, of $z\mapsto\tilde g(\RePart z)$, where $\tilde g$
+extends $g$ to $\RR$ by constants.
+
+The idea is this. For a fixed width $\varepsilon$ the average of the evolution against $f_\varepsilon$ is a function of the heat that vanishes at the point $0$,
+that is at infinite energy. Such functions pass to the limit in operator norm. So at a fixed width nothing is left of the part of $G$ outside the
+physical space. As $\varepsilon\to0$ the average of the limit evolution tends to the identity of $\Hlim$. A width that tends to $0$ slowly enough has both
+properties.
+
+\paragraph{The transform of the kernel.}
+Let $F(x)=\int_{\RR}f(u)\,\ee^{-\ii ux}\,du$ for $x\in\RR$. Then $F(0)=1$ and $\abs{F}\le\norm{f}_1$. For real $x,x'$,
+\[
+ \abs{F(x)-F(x')}\le\omega(x-x'),\qquad\omega(h)=\int_{\RR}\abs{f(u)}\,\abs{\ee^{-\ii uh}-1}\,du .
+\]
+The integrand of $\omega(h)$ is at most $2\abs{f(u)}$ and tends to $0$ for every $u$ as $h\to0$. By dominated convergence $\omega(h)\to0$, so $F$ is uniformly
+continuous. Since $F(x)=\int_{\RR}\ee^{-2\pi\ii v(x/2\pi)}f(v)\,dv$, the Riemann--Lebesgue lemma (\tref{mathlib-riemann-lebesgue}) gives $F(x)\to0$ as
+$\abs{x}\to\infty$.
+
+The function $f_\varepsilon$ is integrable, and the substitution $t=\varepsilon u$ gives $\int_{\RR}f_\varepsilon(t)\,\ee^{-\ii ts}\,dt=F(\varepsilon s)$ for
+every real $s$. Let $g_\varepsilon$ be the function of \mref{smeared-probe.symbol} for $f_\varepsilon$ at the energy $0$. It is continuous on $[0,1]$, and
+\[
+ g_\varepsilon(0)=0,\qquad g_\varepsilon(y)=F(\varepsilon\log y)\quad(0<y\le1).
+\]
+In particular $\norm{g_\varepsilon}_\infty\le\norm{f}_1$.
+
+\paragraph{The symbols depend continuously on the width.}
+We show that $\varepsilon\mapsto g_\varepsilon$ is continuous from $(0,\infty)$ to $\Cont{[0,1]}$ with the sup norm. Fix $\varepsilon_1>0$ and $\eta>0$. Choose
+$R>0$ with $\abs{F(x)}<\eta/2$ for $\abs{x}\ge R$, and $\delta>0$ with $\abs{F(x)-F(x')}<\eta$ for $\abs{x-x'}<\delta$. Let
+$\abs{\varepsilon-\varepsilon_1}<\min(\varepsilon_1/2,\delta\varepsilon_1/(2R))$, let $0<y\le1$ and $s=\log y$. If $\abs{s}\ge2R/\varepsilon_1$, then
+$\abs{\varepsilon s}\ge R$ and $\abs{\varepsilon_1s}\ge R$, as $\varepsilon>\varepsilon_1/2$, and both $g_\varepsilon(y)$ and $g_{\varepsilon_1}(y)$ are less than
+$\eta/2$ in absolute value. If $\abs{s}\le2R/\varepsilon_1$, then
+$\abs{\varepsilon s-\varepsilon_1s}\le\abs{\varepsilon-\varepsilon_1}\,2R/\varepsilon_1<\delta$. In both cases
+$\abs{g_\varepsilon(y)-g_{\varepsilon_1}(y)}<\eta$. At $y=0$ both functions vanish. So $\norm{g_\varepsilon-g_{\varepsilon_1}}_\infty\le\eta$.
+
+Hence for $0<a\le1$ the set $S_a=\{g_\varepsilon:a\le\varepsilon\le1\}$ is the continuous image of a compact interval. It is compact, and all its members
+vanish at $0$.
+
+\paragraph{The averages are functions of the heat.}
+Let $Q$ be $X$ or one of the $X_k$. It is injective with $0\le Q\le\one$ and has finite extended trace norm (\dref{extended-trace-norm}): for $X$ this is part of
+\dref{heat-limit}, and for $X_k$ it is \mref{trace-in-bases.finite}, since $K_k$ is finite-dimensional. So \mref{smeared-probe.multiplier} at the energy $0$
+says that for every vector $\psi$ the map $t\mapsto f_\varepsilon(t)\,\Ug{Q}{t}\psi$ (\dref{strip-unitary}) is integrable, and
+\[
+ \int_{\RR}f_\varepsilon(t)\,\Ug{Q}{t}\psi\,dt=g_\varepsilon(Q)\psi .
+\]
+
+\paragraph{The choice of the width.}
+Let $D_k(g)=j_kg(X_k)\adj{j_k}-Jg(X)\adj{J}$. By \mref{heat-functions.functions} for the compact set $S_{1/m}$ there is, for every integer $m\ge1$, an
+$n_m\in\NN$ such that
+\[
+ \norm{D_k(g_\varepsilon)}<\frac1m\qquad\text{for all }k\ge n_m\text{ and all }\varepsilon\in[1/m,1].
+\]
+Let $m(k)$ be the greatest integer $m$ with $1\le m\le k$ and $n_m\le k$, or $0$ if there is none, and let
+\[
+ \varepsilon^0_k=\frac1{\max(m(k),1)}>0 .
+\]
+For every $M\ge1$ and every $k\ge\max(M,n_M)$ the integer $M$ is allowed, so $m(k)\ge M$. Hence $m(k)\to\infty$ and $\varepsilon^0_k\to0$. If $m(k)\ge1$, then
+$k\ge n_{m(k)}$, so $\norm{D_k(g_\varepsilon)}<1/m(k)$ for all $\varepsilon\in[\varepsilon^0_k,1]$. The numbers $\varepsilon^0_k$ depend on the heat limit and on $f$ and
+on nothing else.
+
+\paragraph{The averages of the limit evolution.}
+We show $g_\varepsilon(X)\xi\to\xi$ as $\varepsilon\to0+$, for every $\xi\in\Hlim$. Let first $X\zeta=y\zeta$ with $0<y\le1$. By \mref{smeared-probe.eigenvector},
+$\Ug{X}{t}\zeta=\ee^{-\ii t\log y}\zeta$, so
+\[
+ g_\varepsilon(X)\zeta=\int_{\RR}f_\varepsilon(t)\,\ee^{-\ii t\log y}\,dt\;\zeta=F(\varepsilon\log y)\zeta\longrightarrow F(0)\zeta=\zeta .
+\]
+By linearity the claim holds on the span of these eigenvectors, which is dense by \mref{smeared-probe.eigenvectors}. The norm bound of the calculus gives
+$\norm{g_\varepsilon(X)}\le\norm{f}_1$ for all $\varepsilon$. So for $\xi\in\Hlim$ and $\xi'$ in the span
+\[
+ \norm{g_\varepsilon(X)\xi-\xi}\le(\norm{f}_1+1)\norm{\xi-\xi'}+\norm{g_\varepsilon(X)\xi'-\xi'},
+\]
+where the first term is small for a suitable $\xi'$, and then the second one is small for all small $\varepsilon$.
+
+\paragraph{Conclusion.}
+Let $\varepsilon_k\ge\varepsilon^0_k$ with $\varepsilon_k\to0$, and let $\zeta\in G$. For all large $k$ we have $m(k)\ge1$ and $\varepsilon_k\in[\varepsilon^0_k,1]$. For these
+$k$, since the average at stage $k$ is $g_{\varepsilon_k}(X_k)$ and $J$ is an isometry,
+\[
+ \norm{j_k\int_{\RR}f_{\varepsilon_k}(t)\,\Ug{X_k}{t}\adj{j_k}\zeta\,dt-J\adj{J}\zeta}
+ \le\norm{D_k(g_{\varepsilon_k})}\norm{\zeta}+\norm{g_{\varepsilon_k}(X)\adj{J}\zeta-\adj{J}\zeta}
+ \le\frac{\norm{\zeta}}{m(k)}+\norm{g_{\varepsilon_k}(X)\adj{J}\zeta-\adj{J}\zeta}.
+\]
+The first term tends to $0$ because $m(k)\to\infty$, and the second one because $\varepsilon_k\to0$ with $\varepsilon_k>0$. This is the output \textbf{resolution}.
+
+Nothing was assumed about $\zeta$. If $\zeta$ is orthogonal to the range of $J$, the limit is $0$, and the second term vanishes for every $k$. The kernel $f$ may take
+complex values. The spaces $\Hlim$ and $K_k$ may be zero.

@@ -8,24 +8,28 @@ source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-lim
 source_commit = "d5f7a65"
 lean_module = "CftAnyons.Results.Limits.GroundVectorLimit"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''net-vector-limit.md §2, after (3): "Since the highest eigenvalue of the limiting heat is simple and isolated at one, the actual ground vectors transported by j_k converge after phases to JΩ. All
 vacuum states on fixed earlier observables therefore converge to the vector state of JΩ." The review says how: the top spectral projections converge in norm.
 Stated for any heat limit, so it needs nothing of the tower; with vector-heat-limit.heat_limit it applies to L42. The cyclicity of JΩ and the GNS statement of the source need the observable algebra and are not here.
-Hypotheses. The vacuum: a unit vector Ω with XΩ = Ω such that every fixed vector of X is a multiple of Ω ("simple"). "Isolated" is not a hypothesis: a heat of finite trace norm has finitely many spectral
-points above any positive threshold (heat-bands.regular), which is the output `isolated`. The finite ground vectors: unit vectors ω_i with X_i ω_i = μ_i ω_i and X_i ≤ μ_i, that is, eigenvectors for the largest
-eigenvalue μ_i = ‖X_i‖ of X_i. The μ_i are data, so that no normalisation of the finite heats is assumed: in the source μ_k = e^{-tE_k} with E_k the lowest energy of H_k, after one common shift
-(see the notes of vector-heat-limit). The ω_i are any choice; `unique` shows that eventually there is no choice up to a scalar.
-`isolated`: a threshold s < 1 outside the spectrum with band_s(X) = |Ω⟩⟨Ω| and X ≤ s on the complement of Ω. So −log s is a lower bound for the gap of the limit generator above the vacuum.
-`ground`: μ_i → 1, that is E_k → 0; the overlap tends to 1; phases θ_i with θ_i j_i ω_i → JΩ. `states`: the vector states of j_i ω_i converge to that of JΩ, uniformly on bounded sets of operators on G; the
-source's "vacuum states on fixed earlier observables" is the case A = σ(a). `unique`: eventually X_i ≤ s on the complement of ω_i and the eigenspace of μ_i is spanned by ω_i, with the same s for all i:
-the finite heats have a uniform gap.
-The route. `isolated`: heat-bands.regular at r = 1/2 leaves finitely many spectral points in [1/2, 1); take s above them and below 1. E = band_s(X) is a projection; (1 − X)E = 0 because the function
-(1 − x)·1[x ≥ s] vanishes on the spectrum, so the range of E consists of fixed vectors; 1 − E = g(X)(1 − X) with g(x) = 1[x < s]/(1 − x), continuous on the spectrum, so EΩ = Ω. X(1 − E) is the value of
-x·1[x < s], of norm at most s.
-`ground`: j_i X_i j_i* → J X J* in norm (heat-functions.consequences). Testing X_i ≤ μ_i on j_i* JΩ gives liminf μ_i ≥ 1, and μ_i ≤ 1. heat-bands.bands at s: j_i band_s(X_i) j_i* → J E J* in norm and
-eventually the rank of band_s(X_i) is 1. When μ_i > s, band_s(X_i) ω_i = ω_i (the same factorisation, on a finite spectrum), so band_s(X_i) = |ω_i⟩⟨ω_i|. Apply both projections to j_i ω_i:
-‖j_i ω_i − c_i JΩ‖ ≤ ‖j_i band_s(X_i) j_i* − J E J*‖ with c_i = ⟨JΩ, j_i ω_i⟩. Then |c_i| → 1 and θ_i = conj(c_i)/|c_i|.
+Hypotheses. The vacuum: a unit vector Ω with XΩ = νΩ, where X ≤ ν, such that every ξ with Xξ = νξ is a multiple of Ω. So ν = ‖X‖ is the largest eigenvalue of X and it is simple. ν is not assumed to be one
+(review 1, major): a heat limit needs X_i ≤ 1 for all i, the source's hypothesis gives only H_k ≥ −o(1), and so vector-heat-limit applies to e^{-tc}e^{-tH_k} and e^{-tc}e^{-tD} with one common shift c ≥ 0
+(see its notes). Then ν = e^{-tc}, and ν = 1 is possible only when H_k ≥ 0 for all k. Example: K_k = 𝓗 = G = ℂ, D = 0, H_k = −1/k. In the heat limit 0 < ν ≤ 1 follows, because X is positive, injective and
+at most one. "Isolated" is not a hypothesis: a heat of finite trace norm has finitely many spectral points above any positive threshold (heat-bands.regular), which is the output `isolated`.
+The finite ground vectors: unit vectors ω_i with X_i ω_i = μ_i ω_i and X_i ≤ μ_i, that is, eigenvectors for the largest eigenvalue μ_i = ‖X_i‖ of X_i. The μ_i are data, so that no normalisation of the finite
+heats is assumed: in the source μ_k = e^{-t(E_k + c)} with E_k the lowest energy of H_k. The ω_i are any choice; `unique` shows that eventually there is no choice up to a scalar.
+`isolated`: a threshold 0 < s < ν outside the spectrum with band_s(X) = |Ω⟩⟨Ω| and X ≤ s on the complement of Ω. For X = e^{-tc}e^{-tD} the generator D has no spectrum in (0, (log ν − log s)/t).
+It keeps X ≤ 1 as a hypothesis next to X ≤ ν, because heat-bands.regular is stated for 0 ≤ X ≤ 1; so ν ≤ 1 there too. 0 < ν is a hypothesis of `isolated` only: X is not assumed injective there.
+`ground`: μ_i → ν, that is E_k → 0; the overlap tends to 1; phases θ_i with θ_i j_i ω_i → JΩ. `states`: the vector states of j_i ω_i converge to that of JΩ, uniformly on bounded sets of operators on G; the
+source's "vacuum states on fixed earlier observables" is the case A = σ(a). `unique`: eventually X_i ≤ s on the complement of ω_i and the eigenspace of μ_i is spanned by ω_i, with the same 0 < s < ν for all i:
+the finite heats have a uniform gap, eventually at least (log μ_i − log s)/t, which tends to (log ν − log s)/t > 0.
+The route. `isolated`: heat-bands.regular at r = ν/2 leaves finitely many spectral points in [ν/2, ν); take s above them and below ν. E = band_s(X) is a projection; (ν − X)E = 0 because the function
+(ν − x)·1[x ≥ s] vanishes on the spectrum, which lies in [0, ν]; so the range of E consists of eigenvectors for ν. 1 − E = g(X)(ν − X) with g(x) = 1[x < s]/(ν − x), continuous on the spectrum, so EΩ = Ω.
+X(1 − E) is the value of x·1[x < s], of norm at most s.
+`ground`: with S_i = j_i X_i j_i* and S = J X J*, ‖S_i − S‖ → 0 (heat-functions.consequences). Testing X_i ≤ μ_i on j_i* JΩ gives ν − ‖S_i − S‖ ≤ μ_i, and S ≤ ν tested on j_i ω_i gives μ_i ≤ ν + ‖S_i − S‖.
+heat-bands.bands at s: j_i band_s(X_i) j_i* → J E J* in norm and eventually the rank of band_s(X_i) is 1. When μ_i > s, band_s(X_i) ω_i = ω_i (the same factorisation, on a finite spectrum), so
+band_s(X_i) = |ω_i⟩⟨ω_i|. Apply both projections to j_i ω_i: ‖j_i ω_i − c_i JΩ‖ ≤ ‖j_i band_s(X_i) j_i* − J E J*‖ with c_i = ⟨JΩ, j_i ω_i⟩. Then |c_i| → 1 and θ_i = conj(c_i)/|c_i|.
+Review 1 (Claude Opus 5.5): no wrong step; one major on the statement, repaired by the top eigenvalue ν in place of 1, and 0 < s added to `unique`.
 No hypothesis on the filter.'''
 
 [[input]]
@@ -82,24 +86,24 @@ type = "j_i band_r(X_i) j_i* → J band_r(X) J* in norm at a regular r, and the 
 
 [[output]]
 name = "isolated"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hT : extendedTraceNorm X ≠ ⊤) (Ω : H) (hΩ : ‖Ω‖ = 1) (hX : X Ω = Ω) (hsimple : ∀ ξ, X ξ = ξ → ∃ c : ℂ, ξ = c • Ω) : ∃ s : ℝ, 0 < s ∧ s < 1 ∧ s ∉ spectrum ℝ X ∧ (∀ ξ, energyBand X s ξ = ⟪Ω, ξ⟫_ℂ • Ω) ∧ ∀ ξ, ⟪Ω, ξ⟫_ℂ = 0 → (⟪ξ, X ξ⟫_ℂ).re ≤ s * ‖ξ‖ ^ 2'''
-statement = '''Let $H$ be a complex Hilbert space and $X\in\BH{H}$ with $0\le X\le\one$ and $\xtnorm{X}<\infty$. Let $\Omega\in H$ with $\norm{\Omega}=1$ and $X\Omega=\Omega$, such that every $\xi\in H$ with $X\xi=\xi$ is a multiple of $\Omega$. Then there is $s\in(0,1)$ outside the spectrum of $X$ such that $\band{X}{s}\xi=\ip{\Omega}{\xi}\Omega$ for all $\xi\in H$, and $\RePart\ip{\xi}{X\xi}\le s\norm{\xi}^2$ for all $\xi\in H$ with $\ip{\Omega}{\xi}=0$.'''
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hT : extendedTraceNorm X ≠ ⊤) (ν : ℝ) (hν0 : 0 < ν) (hν : X ≤ ν • (1 : H →L[ℂ] H)) (Ω : H) (hΩ : ‖Ω‖ = 1) (hX : X Ω = (ν : ℂ) • Ω) (hsimple : ∀ ξ, X ξ = (ν : ℂ) • ξ → ∃ c : ℂ, ξ = c • Ω) : ∃ s : ℝ, 0 < s ∧ s < ν ∧ s ∉ spectrum ℝ X ∧ (∀ ξ, energyBand X s ξ = ⟪Ω, ξ⟫_ℂ • Ω) ∧ ∀ ξ, ⟪Ω, ξ⟫_ℂ = 0 → (⟪ξ, X ξ⟫_ℂ).re ≤ s * ‖ξ‖ ^ 2'''
+statement = '''Let $H$ be a complex Hilbert space and $X\in\BH{H}$ with $0\le X\le\one$ and $\xtnorm{X}<\infty$. Let $\nu>0$ with $X\le\nu\one$, and let $\Omega\in H$ with $\norm{\Omega}=1$ and $X\Omega=\nu\Omega$, such that every $\xi\in H$ with $X\xi=\nu\xi$ is a multiple of $\Omega$. Then there is $s\in(0,\nu)$ outside the spectrum of $X$ such that $\band{X}{s}\xi=\ip{\Omega}{\xi}\Omega$ for all $\xi\in H$, and $\RePart\ip{\xi}{X\xi}\le s\norm{\xi}^2$ for all $\xi\in H$ with $\ip{\Omega}{\xi}=0$.'''
 lean = "CftAnyons.exists_energyBand_eq_inner_smul"
 
 [[output]]
 name = "ground"
-type = '''(P : HeatLimit l K G 𝓗) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) (hX : P.limitHeat Ω = Ω) (hsimple : ∀ ξ, P.limitHeat ξ = ξ → ∃ c : ℂ, ξ = c • Ω) (ω : ∀ i, K i) (hω : ∀ i, ‖ω i‖ = 1) (μ : ι → ℝ) (hμ : ∀ i, P.heat i ≤ μ i • (1 : K i →L[ℂ] K i)) (hev : ∀ i, P.heat i (ω i) = (μ i : ℂ) • ω i) : Tendsto μ l (𝓝 1) ∧ Tendsto (fun i ↦ ‖⟪P.limitEmb Ω, P.emb i (ω i)⟫_ℂ‖) l (𝓝 1) ∧ ∃ θ : ι → ℂ, (∀ i, ‖θ i‖ = 1) ∧ Tendsto (fun i ↦ θ i • P.emb i (ω i)) l (𝓝 (P.limitEmb Ω))'''
-statement = '''Let $X_i\in\BH{K_i}$, $X\in\BH{\Hlim}$, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along a filter $l$. Let $\Omega\in\Hlim$ with $\norm{\Omega}=1$ and $X\Omega=\Omega$, such that every $\xi\in\Hlim$ with $X\xi=\xi$ is a multiple of $\Omega$. For every $i$ let $\omega_i\in K_i$ with $\norm{\omega_i}=1$ and $\mu_i\in\RR$ with $X_i\le\mu_i\one$ and $X_i\omega_i=\mu_i\omega_i$. Then $\mu_i\to1$ and $\abs{\ip{J\Omega}{j_i\omega_i}}\to1$ along $l$, and there are $\theta_i\in\CC$ with $\abs{\theta_i}=1$ for all $i$ and $\theta_ij_i\omega_i\to J\Omega$ along $l$.'''
+type = '''(P : HeatLimit l K G 𝓗) (ν : ℝ) (hν : P.limitHeat ≤ ν • (1 : 𝓗 →L[ℂ] 𝓗)) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) (hX : P.limitHeat Ω = (ν : ℂ) • Ω) (hsimple : ∀ ξ, P.limitHeat ξ = (ν : ℂ) • ξ → ∃ c : ℂ, ξ = c • Ω) (ω : ∀ i, K i) (hω : ∀ i, ‖ω i‖ = 1) (μ : ι → ℝ) (hμ : ∀ i, P.heat i ≤ μ i • (1 : K i →L[ℂ] K i)) (hev : ∀ i, P.heat i (ω i) = (μ i : ℂ) • ω i) : Tendsto μ l (𝓝 ν) ∧ Tendsto (fun i ↦ ‖⟪P.limitEmb Ω, P.emb i (ω i)⟫_ℂ‖) l (𝓝 1) ∧ ∃ θ : ι → ℂ, (∀ i, ‖θ i‖ = 1) ∧ Tendsto (fun i ↦ θ i • P.emb i (ω i)) l (𝓝 (P.limitEmb Ω))'''
+statement = '''Let $X_i\in\BH{K_i}$, $X\in\BH{\Hlim}$, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along a filter $l$. Let $\nu\in\RR$ with $X\le\nu\one$, and let $\Omega\in\Hlim$ with $\norm{\Omega}=1$ and $X\Omega=\nu\Omega$, such that every $\xi\in\Hlim$ with $X\xi=\nu\xi$ is a multiple of $\Omega$. For every $i$ let $\omega_i\in K_i$ with $\norm{\omega_i}=1$ and $\mu_i\in\RR$ with $X_i\le\mu_i\one$ and $X_i\omega_i=\mu_i\omega_i$. Then $\mu_i\to\nu$ and $\abs{\ip{J\Omega}{j_i\omega_i}}\to1$ along $l$, and there are $\theta_i\in\CC$ with $\abs{\theta_i}=1$ for all $i$ and $\theta_ij_i\omega_i\to J\Omega$ along $l$.'''
 lean = "CftAnyons.HeatLimit.tendsto_ground"
 
 [[output]]
 name = "states"
-type = '''(P : HeatLimit l K G 𝓗) (Ω, hΩ, hX, hsimple, ω, hω, μ, hμ, hev as in `ground`) (M : ℝ) : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ A : G →L[ℂ] G, ‖A‖ ≤ M → ‖⟪P.emb i (ω i), A (P.emb i (ω i))⟫_ℂ - ⟪P.limitEmb Ω, A (P.limitEmb Ω)⟫_ℂ‖ < ε'''
+type = '''(P : HeatLimit l K G 𝓗) (ν, hν, Ω, hΩ, hX, hsimple, ω, hω, μ, hμ, hev as in `ground`) (M : ℝ) : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ A : G →L[ℂ] G, ‖A‖ ≤ M → ‖⟪P.emb i (ω i), A (P.emb i (ω i))⟫_ℂ - ⟪P.limitEmb Ω, A (P.limitEmb Ω)⟫_ℂ‖ < ε'''
 statement = '''In the setting of `ground`, let $M\in\RR$. For every $\varepsilon>0$, eventually along $l$, $\abs{\ip{j_i\omega_i}{Aj_i\omega_i}-\ip{J\Omega}{AJ\Omega}}<\varepsilon$ for all $A\in\BH{G}$ with $\norm{A}\le M$.'''
 lean = "CftAnyons.HeatLimit.tendsto_ground_expectation"
 
 [[output]]
 name = "unique"
-type = '''(P : HeatLimit l K G 𝓗) (Ω, hΩ, hX, hsimple, ω, hω, μ, hμ, hev as in `ground`) : ∃ s : ℝ, s < 1 ∧ ∀ᶠ i in l, (∀ ψ : K i, ⟪ω i, ψ⟫_ℂ = 0 → (⟪ψ, P.heat i ψ⟫_ℂ).re ≤ s * ‖ψ‖ ^ 2) ∧ ∀ ψ : K i, P.heat i ψ = (μ i : ℂ) • ψ → ∃ c : ℂ, ψ = c • ω i'''
-statement = '''In the setting of `ground` there is $s<1$ such that, eventually along $l$, $\RePart\ip{\psi}{X_i\psi}\le s\norm{\psi}^2$ for all $\psi\in K_i$ with $\ip{\omega_i}{\psi}=0$, and every $\psi\in K_i$ with $X_i\psi=\mu_i\psi$ is a multiple of $\omega_i$.'''
+type = '''(P : HeatLimit l K G 𝓗) (ν, hν, Ω, hΩ, hX, hsimple, ω, hω, μ, hμ, hev as in `ground`) : ∃ s : ℝ, 0 < s ∧ s < ν ∧ ∀ᶠ i in l, (∀ ψ : K i, ⟪ω i, ψ⟫_ℂ = 0 → (⟪ψ, P.heat i ψ⟫_ℂ).re ≤ s * ‖ψ‖ ^ 2) ∧ ∀ ψ : K i, P.heat i ψ = (μ i : ℂ) • ψ → ∃ c : ℂ, ψ = c • ω i'''
+statement = '''In the setting of `ground` there is $s\in(0,\nu)$ such that, eventually along $l$, $\RePart\ip{\psi}{X_i\psi}\le s\norm{\psi}^2$ for all $\psi\in K_i$ with $\ip{\omega_i}{\psi}=0$, and every $\psi\in K_i$ with $X_i\psi=\mu_i\psi$ is a multiple of $\omega_i$.'''
 lean = "CftAnyons.HeatLimit.eventually_ground_unique"
