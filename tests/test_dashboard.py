@@ -127,6 +127,18 @@ class TestData(Case):
                          [("work", 1, ["modules/new/module.toml"])])
         self.assertEqual(b["idle"], 1)
 
+    def test_hook_folder_is_not_work(self):
+        tree = self.root.parent / "tree"
+        self.git("worktree", "add", "-q", "-b", "merged", str(tree))
+        for d in (self.root, tree):
+            (d / ".claude" / "docs").mkdir(parents=True)
+            (d / ".claude" / "docs" / "hook.md").write_text("x")
+        s = self.state()[0]
+        self.assertEqual((s["branches"]["active"], s["branches"]["idle"], s["other_changes"]), ([], 1, 0))
+        (tree / "notes.txt").write_text("x")
+        self.assertEqual([(x["branch"], [f["path"] for f in x["uncommitted"]])
+                          for x in self.state()[0]["branches"]["active"]], [("merged", ["notes.txt"])])
+
     def test_no_repo_writes(self):
         snap = lambda: {p: p.stat().st_mtime_ns for p in self.root.rglob("*")}  # noqa: E731
         before = snap()

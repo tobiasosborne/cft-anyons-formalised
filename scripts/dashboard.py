@@ -41,6 +41,7 @@ MODULE_FILE = re.compile(r"module\.toml|prose\.tex|lamport\.tex|review-\d{1,2}\.
 MODULE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LEAN_MODULE = re.compile(r"CftAnyons(?:\.[A-Za-z0-9_]+)+")
 T3_DB = Path.home() / ".t3" / "userdata" / "statev2.sqlite"
+TOOL_DIRS = (".claude/",)  # written into every checkout by an agent hook: never work of the project
 ACTIVE_RUNS = ("preparing", "starting", "running", "waiting")
 
 
@@ -373,13 +374,15 @@ class Git:
         return self(*args, **kw).decode(errors="replace").splitlines()
 
     def changes(self, cwd=None):
-        """Uncommitted files as [{path, state, mtime}]."""
+        """Uncommitted files as [{path, state, mtime}], without untracked files of TOOL_DIRS."""
         out, parts = [], self("status", "--porcelain=v1", "-z", "-uall", cwd=cwd).decode(
             errors="replace").split("\0")
         i = 0
         while i < len(parts) and parts[i]:
             code, path = parts[i][:2], parts[i][3:]
             i += 2 if "R" in code or "C" in code else 1
+            if code == "??" and path.startswith(TOOL_DIRS):
+                continue
             try:
                 mtime = (Path(cwd or self.root) / path).stat().st_mtime
             except OSError:
