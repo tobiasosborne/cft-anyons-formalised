@@ -76,8 +76,19 @@ uses = ["probe-family"]
 
 [[definition]]
 id = "smeared-probe"
+term = "time smearing of a probe"
+statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$ on a complex Hilbert space, $B\in\BH{H}$ and $f\in L^1(\RR)$. The time smearing $\smear{X}{B}{f}$ is the bounded operator $W$ with $W\xi=\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt$ for every $\xi\in H$, a Bochner integral in $H$. It exists and $\norm{W}\le\norm{f}_1\norm{B}$ (module smeared-probe). It is not a Bochner integral of operators: on an infinite-dimensional space $t\mapsto\ttr{X}{t}{B}$ is continuous in the strong topology only. In Lean the operator is chosen classically among the bounded operators with this property, for all $X$, $B$ and $f\colon\RR\to\CC$, and it is $0$ if there is none.'''
+lean = "CftAnyons.smearedProbe"
+lean_status = "todo"
+uses = ["time-translate", "smeared-probe-symbol"]
+lean_form = '''noncomputable def smearedProbe (X B : H →L[ℂ] H) (f : ℝ → ℂ) : H →L[ℂ] H :=
+  open Classical in
+  if h : ∃ W : H →L[ℂ] H, ∀ ξ, W ξ = ∫ t, f t • timeTranslate X t B ξ then h.choose else 0'''
+
+[[definition]]
+id = "smeared-product"
 term = "time-smeared product of probes"
-statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$ on a Hilbert space, $m\ge1$, $B^1,\dots,B^m\in\BH{H}$ and $g\in L^1(\RR^m)$. The smeared product is the bounded operator $W$ with $W\xi=\int_{\RR^m}g(t)\,\ttr{X}{t_1}{B^1}\cdots\ttr{X}{t_m}{B^m}\xi\,dt$ for $\xi\in H$, so $\norm{W}\le\norm{g}_1\prod_k\norm{B^k}$. For $m=1$ it is the time smearing $B(g)$ of $B=B^1$.'''
+statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$ on a Hilbert space, $m\ge1$, $B^1,\dots,B^m\in\BH{H}$ and $g\in L^1(\RR^m)$. The smeared product is the bounded operator $W$ with $W\xi=\int_{\RR^m}g(t)\,\ttr{X}{t_1}{B^1}\cdots\ttr{X}{t_m}{B^m}\xi\,dt$ for $\xi\in H$, so $\norm{W}\le\norm{g}_1\prod_k\norm{B^k}$. For $m=1$ it is the time smearing of \dref{smeared-probe}, and for a product kernel $g(t)=f_1(t_1)\cdots f_m(t_m)$ it is the product of the time smearings of the $B^k$ against the $f_k$.'''
 lean = "CftAnyons.smearedProduct (X : H →L[ℂ] H) (B : Fin m → H →L[ℂ] H) (g : (Fin m → ℝ) → ℂ) : H →L[ℂ] H"
 lean_status = "todo"
-uses = ["time-translate"]
+uses = ["time-translate", "smeared-probe"]

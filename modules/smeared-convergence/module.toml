@@ -1,0 +1,123 @@
+id = "smeared-convergence"
+title = "One time smearing removes the escape to high energy"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L60"]
+source_files = ["research/thermal-probes.md", "research/reviews/thermal-probes.md", "research/physical-time.md"]
+source_commit = "7ca309f"
+lean_module = "CftAnyons.Results.Limits.SmearedConvergence"
+prover = ""
+reviewer = ""
+notes = '''thermal-probes.md §3, first paragraph: boundedness and the weak limit suffice for full output convergence of the smeared probes, and the convergence is uniform for kernels in a compact set of L¹(ℝ).
+The compact set is written without `Lp`: a family f_θ of integrable functions that is totally bounded in the L¹ distance (for every ε > 0 finitely many f_σ come within ε of every f_θ). A norm-compact subset of
+L¹(ℝ) is such a family. The parameter set may be empty.
+The route. For an eigenvector ξ of the limit heat with energy E: the time convergence heat-functions.unitary and heat-functions.identity move U_{-t} onto ξ, uniformly for |t| ≤ T, and the tail |t| > T is small in
+L¹; smeared-probe.multiplier at the stages gives m_E(X_i) B_i; heat-functions.functions gives j m_E(X_i) j* → J m_E(X) J* in norm, since m_E(0) = 0; the weak limit becomes a norm limit behind m_E(X), which is a
+norm limit of finite-rank operators m_E(X) band_s(X) (heat-bands.regular); and smeared-probe.multiplier on the limit identifies J m_E(X) b ξ with J b(f) ξ. Then density of the span of eigenvectors (as in
+smeared-probe.multiplier), the uniform bound, the adjoints by smeared-probe.adjoint with the weak limit of the adjoints, and an ε-net in θ with smeared-probe.lipschitz.
+No hypothesis on the filter: the bound of full output convergence is the larger of the bounds of the family and of the limit. The source assumes a nontrivial filter.
+Products. With output-words.product this gives full output convergence of every finite product of smeared probes, uniformly in the kernels, that is the second paragraph of §3 for product kernels
+g(t) = f_1(t_1) ⋯ f_m(t_m); with heat-trace it gives the trace norm and the Gibbs functions. General kernels in L¹(ℝ^m) are the module smeared-products.
+Form of the statement against the source: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt.'''
+
+[[input]]
+kind = "definition"
+ref = "smeared-probe"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "probe-family"
+
+[[input]]
+kind = "definition"
+ref = "full-output-convergence"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "truth"
+name = "cfc"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "module"
+name = "apply"
+ref = "smeared-probe.apply"
+type = "B(f) ξ = ∫ f(t) B_t ξ dt and ‖B(f)‖ ≤ ‖f‖₁ ‖B‖"
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "smeared-probe.adjoint"
+type = "B(f)* = B*(f̄)"
+
+[[input]]
+kind = "module"
+name = "lipschitz"
+ref = "smeared-probe.lipschitz"
+type = "‖B(f) − B(f')‖ ≤ ‖f − f'‖₁ ‖B‖"
+
+[[input]]
+kind = "module"
+name = "symbol"
+ref = "smeared-probe.symbol"
+type = "m_E is continuous on [0,1] with m_E(0) = 0"
+
+[[input]]
+kind = "module"
+name = "multiplier"
+ref = "smeared-probe.multiplier"
+type = "∫ f(t) e^{-itE} U_t ζ dt = m_E(X) ζ, and B(f) ξ = m_E(X) B ξ on an eigenvector of energy E"
+
+[[input]]
+kind = "module"
+name = "functions"
+ref = "heat-functions.functions"
+type = "functions of the heat vanishing at 0 converge in norm"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "heat-functions.unitary"
+type = "real times converge on physical vectors, uniformly on compact time intervals"
+
+[[input]]
+kind = "module"
+name = "identity"
+ref = "heat-functions.identity"
+type = "j j* J ξ → J ξ"
+
+[[input]]
+kind = "module"
+name = "regular"
+ref = "heat-bands.regular"
+type = "finitely many spectral points above r, bands of finite rank"
+
+[[input]]
+kind = "module"
+name = "limit_tail"
+ref = "heat-bands.limit_tail"
+type = "‖X(1 − band_s(X))‖_tr < ε for some regular s"
+
+[[input]]
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t is a unitary group"
+
+[[output]]
+name = "convergence"
+type = '''(P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M : ℝ, ∀ i, ‖B i‖ ≤ M) (b : 𝓗 →L[ℂ] 𝓗) (hw : P.HasWeakLimit B b) {Θ : Type*} (f : Θ → ℝ → ℂ) (hf : ∀ θ, Integrable (f θ)) (htb : ∀ ε : ℝ, 0 < ε → ∃ S : Finset Θ, ∀ θ, ∃ σ ∈ S, ∫ t, ‖f θ t - f σ t‖ < ε) : P.FullOutput (fun θ i ↦ smearedProbe (P.heat i) (B i) (f θ)) (fun θ ↦ smearedProbe P.limitHeat b (f θ))'''
+statement = '''Let $(B_i)$ be a family of probes on a heat limit (\dref{heat-limit}) along any filter $l$, with $\norm{B_i}\le M$ for all $i$ and with matrix elements converging to those of $b\in\BH{\Hlim}$ (\dref{probe-family}). Let $(f_\theta)_{\theta\in\Theta}$ be a family in $L^1(\RR)$ that is totally bounded: for every $\varepsilon>0$ there are finitely many $\sigma\in\Theta$ such that every $f_\theta$ has $\norm{f_\theta-f_\sigma}_1<\varepsilon$ for one of them. Then the time smearings $\smear{X_i}{B_i}{f_\theta}$ (\dref{smeared-probe}) converge to $\smear{X}{b}{f_\theta}$ in full output, uniformly in $\theta$ (\dref{full-output-convergence}). In particular this holds for one $f\in L^1(\RR)$.'''
+lean = "CftAnyons.HeatLimit.fullOutput_smearedProbe"

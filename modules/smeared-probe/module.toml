@@ -1,6 +1,6 @@
 id = "smeared-probe"
-title = "One time smearing removes the escape to high energy"
-kind = "theorem"
+title = "The time smearing of a probe: existence, adjoint, continuity in time and its action on eigenvectors"
+kind = "proposition"
 strand = "limits"
 status = "open"
 rows = ["L60"]
@@ -9,10 +9,15 @@ source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.SmearedProbe"
 prover = ""
 reviewer = ""
-notes = '''thermal-probes.md §3, first paragraph: boundedness and the weak limit suffice. Eigenvectors of X span a dense subspace since X is a positive operator of finite trace (heat-bands.regular). The multiplier
-y ↦ F(−log y − E) extends by 0 to y = 0 by the Riemann–Lebesgue lemma, so its stage version converges in norm to an operator that factors through J*.
-Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
-the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
+notes = '''thermal-probes.md §3, first paragraph, the part on one Hilbert space: the smearing A(f) = ∫ f(t) A(t) dt exists as a bounded operator, ‖A(f)(t) − A(f)‖ ≤ ‖A‖ ‖f(· − t) − f‖₁, and on an eigenvector of
+energy E it is F(H − E) A with F(x) = ∫ f(t) e^{itx} dt. The convergence along a heat limit is the module smeared-convergence.
+The definition (database entry smeared-probe) is by the integrals of vectors W ξ = ∫ f(t) B_t ξ dt: t ↦ B_t is continuous in the strong topology only, by output-words.continuity. `apply` proves that this W exists.
+Conventions. U_t acts on an eigenvector of X with eigenvalue y by e^{-it log y} (strip-generator-calculus.basic), so with y = e^{-E} it is e^{itE}, and U_{-t} ξ = e^{-itE} ξ. Hence the multiplier is
+m_E(y) = ∫ f(t) e^{-it(E + log y)} dt for 0 < y ≤ 1, which is the source's F(−log y − E) with F(x) = ∫ f(t) e^{itx} dt, and m_E(0) = 0 by the Riemann–Lebesgue lemma. The inverse temperature is absorbed: X = e^{-βH}, t stands for βt.
+`multiplier` needs the eigenvectors of X to span a dense subspace, which holds when X has finite extended trace norm (the limit heat, and every operator on a finite-dimensional space): the bands of X above a
+regular threshold have finite rank (heat-bands.regular), are invariant, and exhaust every vector (heat-bands.limit_tail with extended-trace-norm.norm). The library has no spectral theorem in infinite dimension.
+The functions of X are written as in heat-functions.functions: for g ∈ C([0,1]) the operator g(X) is the complex functional calculus of z ↦ g̃(Re z), with g̃ the extension of g that is constant outside [0,1].
+In `multiplier` the continuous g is any function with the stated values on (0,1]; its value at 0 is then 0.'''
 
 [[input]]
 kind = "definition"
@@ -20,15 +25,19 @@ ref = "smeared-probe"
 
 [[input]]
 kind = "definition"
-ref = "probe-family"
-
-[[input]]
-kind = "definition"
-ref = "full-output-convergence"
-
-[[input]]
-kind = "definition"
 ref = "time-translate"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
 
 [[input]]
 kind = "truth"
@@ -41,48 +50,67 @@ name = "riemann_lebesgue"
 ref = "mathlib-riemann-lebesgue"
 
 [[input]]
-kind = "truth"
-name = "compact_support"
-ref = "mathlib-l1-compact-support"
+kind = "module"
+name = "basic"
+ref = "strip-generator-calculus.basic"
+type = "U_t X = g_t(X) with uniqueness, U_t unitary, U_{s+t} = U_s U_t"
 
 [[input]]
 kind = "module"
-name = "functions"
-ref = "heat-functions.functions"
-type = "functions of the heat converge in norm"
-
-[[input]]
-kind = "module"
-name = "unitary"
-ref = "heat-functions.unitary"
-type = "real times converge on physical vectors"
-
-[[input]]
-kind = "module"
-name = "bands"
-ref = "heat-bands.bands"
-type = "bands converge in norm, finite rank"
+name = "continuity"
+ref = "output-words.continuity"
+type = "t ↦ U_t ξ is continuous"
 
 [[input]]
 kind = "module"
 name = "regular"
 ref = "heat-bands.regular"
-type = "finitely many spectral points above r"
+type = "finitely many spectral points above r, bands of finite rank"
 
 [[input]]
 kind = "module"
-name = "basic"
-ref = "strip-generator-calculus.basic"
-type = "U_t is a unitary group"
+name = "limit_tail"
+ref = "heat-bands.limit_tail"
+type = "‖X(1 − band_s(X))‖_tr < ε for some regular s"
+
+[[input]]
+kind = "module"
+name = "trace_norm"
+ref = "extended-trace-norm.norm"
+type = "‖T‖ ≤ ‖T‖_tr"
 
 [[output]]
-name = "convergence"
-type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (B : ∀ i, K i →L[ℂ] K i) (hB : ∃ M, ∀ i, ‖B i‖ ≤ M) (b) (hw : P.HasWeakLimit B b) (f : ℝ → ℂ) (hf : Integrable f) : P.FullOutput (Θ := Unit) (fun _ i ↦ B_i(f)) (fun _ ↦ b(f))'''
-statement = '''Let $(B_i)$ be a bounded family of probes on a heat limit along a nontrivial filter, with weak physical limit $b$, and $f\in L^1(\RR)$. Then the time smearings $B_i(f)$ (\dref{smeared-probe}) converge to $b(f)$ in full output.'''
-lean = "CftAnyons.HeatLimit.fullOutput_smeared"
+name = "apply"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (B : H →L[ℂ] H) (f : ℝ → ℂ) (hf : Integrable f) : (∀ ξ, Integrable fun t ↦ f t • timeTranslate X t B ξ) ∧ (∀ ξ, smearedProbe X B f ξ = ∫ t, f t • timeTranslate X t B ξ) ∧ ‖smearedProbe X B f‖ ≤ (∫ t, ‖f t‖) * ‖B‖'''
+statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space $H$, $B\in\BH{H}$ and $f\in L^1(\RR)$. Then for every $\xi\in H$ the map $t\mapsto f(t)\,\ttr{X}{t}{B}\xi$ is Bochner integrable, $\smear{X}{B}{f}\xi=\int_{\RR}f(t)\,\ttr{X}{t}{B}\xi\,dt$ (\dref{smeared-probe}), and $\norm{\smear{X}{B}{f}}\le\norm{f}_1\norm{B}$.'''
+lean = "CftAnyons.smearedProbe_apply"
+
+[[output]]
+name = "adjoint"
+type = '''(X, h0, h1, hinj, B, f, hf as in `apply`) : adjoint (smearedProbe X B f) = smearedProbe X (adjoint B) (fun t ↦ starRingEnd ℂ (f t))'''
+statement = '''In the setting of `apply`, $\adj{\smear{X}{B}{f}}=\smear{X}{\adj{B}}{\conj{f}}$.'''
+lean = "CftAnyons.adjoint_smearedProbe"
+
+[[output]]
+name = "lipschitz"
+type = '''(X, h0, h1, hinj, B as in `apply`) (f f' : ℝ → ℂ) (hf : Integrable f) (hf' : Integrable f') : ‖smearedProbe X B f - smearedProbe X B f'‖ ≤ (∫ t, ‖f t - f' t‖) * ‖B‖'''
+statement = '''In the setting of `apply`, for $f,f'\in L^1(\RR)$: $\norm{\smear{X}{B}{f}-\smear{X}{B}{f'}}\le\norm{f-f'}_1\norm{B}$.'''
+lean = "CftAnyons.norm_smearedProbe_sub_le"
 
 [[output]]
 name = "continuity"
-type = '''(X) (injective, 0 ≤ X ≤ 1) (B : H →L[ℂ] H) (f : ℝ → ℂ) (hf : Integrable f) (t : ℝ) : ‖timeTranslate X t B(f) - B(f)‖ ≤ ‖B‖ * ∫ u, ‖f (u - t) - f u‖'''
-statement = '''Let $X\in\BH{H}$ be injective with $0\le X\le\one$, $B\in\BH{H}$, $f\in L^1(\RR)$ and $t\in\RR$. Then $\norm{\ttr{X}{t}{B(f)}-B(f)}\le\norm{B}\int_{\RR}\abs{f(u-t)-f(u)}\,du$.'''
-lean = "CftAnyons.norm_timeTranslate_smeared_sub_le"
+type = '''(X, h0, h1, hinj, B, f, hf as in `apply`) (t : ℝ) : ‖timeTranslate X t (smearedProbe X B f) - smearedProbe X B f‖ ≤ ‖B‖ * ∫ u, ‖f (u - t) - f u‖'''
+statement = '''In the setting of `apply`, for every $t\in\RR$: $\norm{\ttr{X}{t}{\smear{X}{B}{f}}-\smear{X}{B}{f}}\le\norm{B}\int_{\RR}\abs{f(u-t)-f(u)}\,du$.'''
+lean = "CftAnyons.norm_timeTranslate_smearedProbe_sub_le"
+
+[[output]]
+name = "symbol"
+type = '''(f : ℝ → ℂ) (hf : Integrable f) (E : ℝ) : ∃ g : C(Set.Icc (0:ℝ) 1, ℂ), g ⟨0, by simp⟩ = 0 ∧ ∀ y : Set.Icc (0:ℝ) 1, 0 < (y : ℝ) → g y = ∫ t, f t * Complex.exp (-(t * (E + Real.log y)) * Complex.I)'''
+statement = '''Let $f\in L^1(\RR)$ and $E\in\RR$. The function $m_E$ on $[0,1]$ with $m_E(y)=\int_{\RR}f(t)\,\ee^{-\ii t(E+\log y)}\,dt$ for $0<y\le1$ and $m_E(0)=0$ is continuous.'''
+lean = "CftAnyons.exists_smearing_symbol"
+
+[[output]]
+name = "multiplier"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (hT : extendedTraceNorm X ≠ ⊤) (f : ℝ → ℂ) (hf : Integrable f) (E : ℝ) (g : C(Set.Icc (0:ℝ) 1, ℂ)) (hg : ∀ y : Set.Icc (0:ℝ) 1, 0 < (y : ℝ) → g y = ∫ t, f t * Complex.exp (-(t * (E + Real.log y)) * Complex.I)) : (∀ ζ, ∫ t, (f t * Complex.exp (-(t * E) * Complex.I)) • stripUnitary X t ζ = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X ζ) ∧ ∀ (B : H →L[ℂ] H) (ξ : H), X ξ = (Real.exp (-E) : ℂ) • ξ → smearedProbe X B f ξ = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X (B ξ)'''
+statement = '''Let $X$ be injective with $0\le X\le\one$ on a complex Hilbert space $H$ with $\xtnorm{X}<\infty$, $f\in L^1(\RR)$, $E\in\RR$, and $m_E\in\Cont{[0,1]}$ the function of `symbol`. Then $\int_{\RR}f(t)\,\ee^{-\ii tE}\,\Ug{X}{t}\zeta\,dt=m_E(X)\zeta$ for every $\zeta\in H$. Hence for every $B\in\BH{H}$ and every $\xi$ with $X\xi=\ee^{-E}\xi$: $\smear{X}{B}{f}\xi=m_E(X)B\xi$.'''
+lean = "CftAnyons.smearedProbe_apply_eigenvector"

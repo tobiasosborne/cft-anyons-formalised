@@ -9,14 +9,15 @@ source_commit = "7ca309f"
 lean_module = "CftAnyons.Results.Limits.SmearedProducts"
 prover = ""
 reviewer = ""
-notes = '''thermal-probes.md §3, second paragraph: arbitrary kernels in L¹(ℝ^m), uniformly on compact sets of kernels, and the heat traces. Density: a compactly supported continuous kernel is a uniform limit of finite sums of
+notes = '''Deferred (advisor, 2026-12-20): this is the statement for general kernels in L¹(ℝ^m). For product kernels it already follows from smeared-convergence with output-words.product and heat-trace. What is left is the definition smeared-product in Lean, Fubini for the vector integrals over ℝ^m and the density of sums of product kernels in L¹(ℝ^m). The interface below is the one of 2026-12-19 and has not been restated: before a proof starts, remove the hypothesis on the filter, and write the compact set of kernels as a totally bounded family as in smeared-convergence.
+thermal-probes.md §3, second paragraph: arbitrary kernels in L¹(ℝ^m), uniformly on compact sets of kernels, and the heat traces. Density: a compactly supported continuous kernel is a uniform limit of finite sums of
 indicators of boxes. The kernel may not depend on the stage.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
 [[input]]
 kind = "definition"
-ref = "smeared-probe"
+ref = "smeared-product"
 
 [[input]]
 kind = "definition"
@@ -34,7 +35,7 @@ ref = "mathlib-l1-compact-support"
 [[input]]
 kind = "module"
 name = "convergence"
-ref = "smeared-probe.convergence"
+ref = "smeared-convergence.convergence"
 type = "one smeared probe converges in full output"
 
 [[input]]
@@ -62,7 +63,7 @@ type = "Tr X_i W_i → Σ ⟨b_n, X w b_n⟩ uniformly"
 [[output]]
 name = "convergence"
 type = '''[l.NeBot] (P : HeatLimit l K G 𝓗) (m : ℕ) (hm : 0 < m) (B : Fin m → ∀ i, K i →L[ℂ] K i) (hB : ∀ k, ∃ M, ∀ i, ‖B k i‖ ≤ M) (b : Fin m → 𝓗 →L[ℂ] 𝓗) (hw : ∀ k, P.HasWeakLimit (B k) (b k)) (𝒦 : Set (Lp ℂ 1 volume)) (h𝒦 : IsCompact 𝒦) : P.FullOutput (Θ := 𝒦) (fun g i ↦ smearedProduct (X i) (B · i) g) (fun g ↦ smearedProduct X b g)'''
-statement = '''Let $(B^1_i),\dots,(B^m_i)$, $m\ge1$, be bounded families of probes on a heat limit along a nontrivial filter, with weak physical limits $b^1,\dots,b^m$. For every $g\in L^1(\RR^m)$ the smeared products (\dref{smeared-probe}) of the $B^k_i$ converge in full output to the smeared product of the $b^k$, uniformly for $g$ in a norm-compact subset of $L^1(\RR^m)$.'''
+statement = '''Let $(B^1_i),\dots,(B^m_i)$, $m\ge1$, be bounded families of probes on a heat limit along a nontrivial filter, with weak physical limits $b^1,\dots,b^m$. For every $g\in L^1(\RR^m)$ the smeared products (\dref{smeared-product}) of the $B^k_i$ converge in full output to the smeared product of the $b^k$, uniformly for $g$ in a norm-compact subset of $L^1(\RR^m)$.'''
 lean = "CftAnyons.HeatLimit.fullOutput_smearedProduct"
 
 [[output]]
