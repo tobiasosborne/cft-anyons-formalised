@@ -1,0 +1,43 @@
+id = "trace-margins"
+title = "Three traces within a common bulk factor of their free values give a purity and sector ratios close to the free ones"
+kind = "proposition"
+strand = "reconstruction"
+status = "open"
+rows = ["PR111"]
+source_files = ["research/reconstruction/ising-quartic.md", "research/reviews/reconstruction/ising-quartic.md"]
+source_commit = "8743be0"
+lean_module = "CftAnyons.Results.Reconstruction.TraceMargins"
+prover = ""
+reviewer = ""
+notes = '''PR111.4 ⟨1⟩1 and the trace comparison in ⟨1⟩2, as statements about real numbers, with the estimate (T) supplied as a hypothesis. Upstream asked for this on 2026-12-20, with the common scalar
+cancellation and explicit margins.
+The numbers. At the temperature s: Z₊, Z₋, Z_R are the partition sums of the interacting chain in the sectors NS₊, NS₋ and one R sector, and Y₊, Y₋, Y_R those of the free chain; the primed numbers are the
+same at 2s. By PR111.2 ⟨1⟩6 the three traces of (T) are F_{−,A} = Z₊ + Z₋, F_{−,P} = Z₊ − Z₋ and F_{+,A} = 2 Z_R (the two R sectors have equal sums by PR111.1 (ii); the factor 2 cancels against the free
+one). These identities are not proved here: the statement is about the sums and the difference directly.
+(T) in multiplicative form: each trace at the temperature u ∈ {s, 2s} lies between e^{uβ′ − c} and e^{uβ′ + c} times its free value, with one real bulk term linear in u. Here β = sβ′ is the bulk term at s and
+2β the one at 2s, and c = C_s|λ|. `of_log` turns the source's form |log(F/F⁰) − β| ≤ c, for positive F and F⁰, into this.
+`ratios`. The bulk factor cancels in every ratio because it is common to the three traces and linear in u (e^{2β}/(e^{β})² = 1), and every ratio is invariant under a common shift of all energies, so the
+subtraction e_n does not appear. (i) the purity r = Z₊′/Z₊² ≥ e^{−3c} r⁰. (ii) t₋ = Z₋/Z₊ ≤ e^{c}(t⁰₋ + e^{c} − 1): the difference of two traces has the absolute error (e^{c} − 1)(Y₊ + Y₋ + Y₊ − Y₋)/2
+= (e^{c} − 1) Y₊, which is the source's relative error (e^{c} − 1)(1 + ρ)/(1 − ρ) with ρ = F⁰_{−,P}/F⁰_{−,A}, because (1 + ρ)/(1 − ρ) = Y₊/Y₋. (iii) t_R ≤ e^{2c} t⁰_R. (iv), (v) the lower bounds at 2s
+that PR111.4 ⟨1⟩2 uses for the bottoms: t_R′ ≥ e^{−2c} t⁰_R′, and t₋′ ≥ e^{−c}(t⁰₋′ − (e^{c} − 1)) when the right side is nonnegative.
+Exact form behind (ii) and (v): Z₋ ≤ e^{β}(Y₋ cosh c + Y₊ sinh c) ≤ e^{β}(Y₋ + (e^{c} − 1) Y₊) as Y₋ ≤ Y₊, and Z₋′ ≥ e^{2β}(Y₋′ cosh c − Y₊′ sinh c) ≥ e^{2β}(Y₋′ − (e^{c} − 1) Y₊′) as Y₋′, Y₊′ ≥ 0.
+c ≥ 0 is not assumed: it follows from the hypotheses, since Y₊ e^{β−c} ≤ Z₊ ≤ Y₊ e^{β+c} with Y₊ > 0.
+With purity-gap these give the gap and the bottoms of PR111.4 from (T) and free margins; that assembly is the module trace-gap-stability.
+Checked by the advisor by hand before the proof, also at c = 0 (equalities) and with Y₋ = 0.'''
+
+[[output]]
+name = "of_log"
+type = '''(F F₀ β c : ℝ) (hF : 0 < F) (hF₀ : 0 < F₀) (h : |Real.log (F / F₀) - β| ≤ c) : F₀ * Real.exp (β - c) ≤ F ∧ F ≤ F₀ * Real.exp (β + c)'''
+statement = '''Let $F>0$, $F_0>0$ and $\beta,c\in\RR$ with $\abs{\log(F/F_0)-\beta}\le c$. Then $F_0\,\ee^{\beta-c}\le F\le F_0\,\ee^{\beta+c}$.'''
+lean = "CftAnyons.mul_exp_le_of_abs_log_div_sub_le"
+
+[[output]]
+name = "ratios"
+type = '''(Zp Zm ZR Zp' Zm' ZR' Yp Ym YR Yp' Ym' YR' β c : ℝ) (hYm : 0 ≤ Ym) (hYmp : Ym ≤ Yp) (hYp : 0 < Yp) (hYR : 0 ≤ YR) (hYm' : 0 ≤ Ym') (hYmp' : Ym' ≤ Yp') (hYp' : 0 < Yp') (hYR' : 0 ≤ YR') (hA : (Yp + Ym) * Real.exp (β - c) ≤ Zp + Zm ∧ Zp + Zm ≤ (Yp + Ym) * Real.exp (β + c)) (hP : (Yp - Ym) * Real.exp (β - c) ≤ Zp - Zm ∧ Zp - Zm ≤ (Yp - Ym) * Real.exp (β + c)) (hR : YR * Real.exp (β - c) ≤ ZR ∧ ZR ≤ YR * Real.exp (β + c)) (hA' : (Yp' + Ym') * Real.exp (2 * β - c) ≤ Zp' + Zm' ∧ Zp' + Zm' ≤ (Yp' + Ym') * Real.exp (2 * β + c)) (hP' : (Yp' - Ym') * Real.exp (2 * β - c) ≤ Zp' - Zm' ∧ Zp' - Zm' ≤ (Yp' - Ym') * Real.exp (2 * β + c)) (hR' : YR' * Real.exp (2 * β - c) ≤ ZR' ∧ ZR' ≤ YR' * Real.exp (2 * β + c)) : 0 < Zp ∧ 0 < Zp' ∧ Real.exp (-(3 * c)) * (Yp' / Yp ^ 2) ≤ Zp' / Zp ^ 2 ∧ Zm / Zp ≤ Real.exp c * (Ym / Yp + (Real.exp c - 1)) ∧ ZR / Zp ≤ Real.exp (2 * c) * (YR / Yp) ∧ Real.exp (-(2 * c)) * (YR' / Yp') ≤ ZR' / Zp' ∧ ((Real.exp c - 1) * Yp' ≤ Ym' → Real.exp (-c) * (Ym' / Yp' - (Real.exp c - 1)) ≤ Zm' / Zp')'''
+statement = '''Let $Y_+,Y_-,Y_R$ and $Y'_+,Y'_-,Y'_R$ be real numbers with $0\le Y_-\le Y_+$, $Y_+>0$, $Y_R\ge0$ and $0\le Y'_-\le Y'_+$, $Y'_+>0$, $Y'_R\ge0$. Let $\beta,c\in\RR$, and let $Z_+,Z_-,Z_R$ and $Z'_+,Z'_-,Z'_R$ be real numbers such that each of $Z_++Z_-$, $Z_+-Z_-$, $Z_R$ lies between $\ee^{\beta-c}$ times and $\ee^{\beta+c}$ times the number $Y_++Y_-$, $Y_+-Y_-$, $Y_R$ respectively, and each of $Z'_++Z'_-$, $Z'_+-Z'_-$, $Z'_R$ between $\ee^{2\beta-c}$ times and $\ee^{2\beta+c}$ times the number $Y'_++Y'_-$, $Y'_+-Y'_-$, $Y'_R$ respectively. Then $Z_+>0$, $Z'_+>0$ and
+(i) $Z'_+/Z_+^2\ge\ee^{-3c}\,Y'_+/Y_+^2$,
+(ii) $Z_-/Z_+\le\ee^{c}\big(Y_-/Y_++\ee^{c}-1\big)$,
+(iii) $Z_R/Z_+\le\ee^{2c}\,Y_R/Y_+$,
+(iv) $Z'_R/Z'_+\ge\ee^{-2c}\,Y'_R/Y'_+$,
+(v) if $(\ee^{c}-1)Y'_+\le Y'_-$, then $Z'_-/Z'_+\ge\ee^{-c}\big(Y'_-/Y'_+-(\ee^{c}-1)\big)$.'''
+lean = "CftAnyons.trace_ratio_margins"
