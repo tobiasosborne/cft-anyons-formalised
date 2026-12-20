@@ -1,0 +1,103 @@
+id = "vector-heat-limit"
+title = "Heats that follow the vector comparisons converge in trace norm, and the represented heats converge strongly"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "d5f7a65"
+lean_module = "CftAnyons.Results.Limits.VectorHeatLimit"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §2, formulas (3) and (4), from the second half of hypothesis (1) and the strong limit J of vector-limit. The review spells both out ("Trace-norm convergence (3)", "Strong convergence of
+represented heats (4)"). The statements on the ground vectors, the GNS space, real times and rotations of §2 are not in this module.
+Abstract form. Any index set and filter in `conjugation`, `heat` and `heat_limit`; no tower and no partial isometry: only ‖Λ_i‖ ≤ 1 and the strong limit j_i Λ_i → J are used. X_i and X stand for e^{-tH_k} and e^{-tD}
+at one fixed t. The source's trace norm on the finite space K_k is the extended trace norm there (extended-trace-norm.finite_dim).
+`conjugation` is the step "use (1) and finite-rank approximation of e^{-tD}": W ↦ W X W* is continuous from the strong topology on bounded sets to the trace norm, for a positive contraction X of finite trace
+norm. It is stated for 0 ≤ X ≤ 1 because the finite-rank approximants are the energy bands of heat-bands; the fact holds for every X of finite trace norm, which is not needed here.
+The route for `conjugation`. heat-bands.limit_tail gives a regular s with ‖X (1 − E)‖_tr < ε for E = band_s(X), and heat-bands.regular makes E a projection of finite rank; it commutes with X. Then
+W_i X W_i* − W X W* = (W_i X (1 − E) W_i* − W X (1 − E) W*) + ((W_i E − W E) X (W_i E)* + (W E) X ((W_i E)* − (W E)*)). The first bracket is at most 2C²ε in trace norm and the second at most
+2C ‖X‖_tr ‖(W_i − W) E‖ by extended-trace-norm.ideal, and (W_i − W) E → 0 in norm because E has finite rank.
+`heat` is (3): j_i X_i j_i* − J X J* = j_i (X_i − Λ_i X Λ_i*) j_i* + (W_i X W_i* − J X J*) with W_i = j_i Λ_i, by extended-trace-norm.isometry and `conjugation` with C = 1.
+`heat_limit` records that (3) is the last field of a heat limit, so that L42 supplies hypothesis (1) of L60; the other fields are hypotheses. In the source the finite heats are positive contractions after the
+energies are measured above the actual ground energy.
+`represented` is (4). The represented heats are any operators Y_k on G of uniformly bounded norm that agree with j_k X_k j_k* on the range of j_l for l ≤ k, the source's "on j_l K_l with l ≤ k the left sides of
+(3) and (4) agree exactly". The union of the ranges of the j_l is dense, as in a direct limit. The trace-norm convergence (3) is a hypothesis, so this output does not depend on the comparison maps.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "extended-trace-norm.norm"
+type = "‖T‖ ≤ ‖T‖_tr, triangle inequality, homogeneity, ‖T*‖_tr = ‖T‖_tr"
+
+[[input]]
+kind = "module"
+name = "ideal"
+ref = "extended-trace-norm.ideal"
+type = "‖A T B‖_tr ≤ ‖A‖ ‖T‖_tr ‖B‖"
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "extended-trace-norm.isometry"
+type = "‖V T W*‖_tr = ‖T‖_tr for isometries V, W"
+
+[[input]]
+kind = "module"
+name = "regular"
+ref = "heat-bands.regular"
+type = "for r ∉ spectrum X the band of X at r has finite rank"
+
+[[input]]
+kind = "module"
+name = "limit_tail"
+ref = "heat-bands.limit_tail"
+type = "∃ s ∈ (0,1] regular with ‖X (1 − band_s X)‖_tr < ε"
+
+[[output]]
+name = "conjugation"
+type = '''{ι : Type*} {l : Filter ι} {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (W : ι → 𝓗 →L[ℂ] G) (W₀ : 𝓗 →L[ℂ] G) (C : ℝ) (hC : ∀ i, ‖W i‖ ≤ C) (hW : ∀ ξ, Tendsto (fun i ↦ W i ξ) l (𝓝 (W₀ ξ))) (X : 𝓗 →L[ℂ] 𝓗) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hT : extendedTraceNorm X ≠ ⊤) : Tendsto (fun i ↦ extendedTraceNorm (W i ∘L X ∘L (W i)† - W₀ ∘L X ∘L W₀†)) l (𝓝 0)'''
+statement = '''Let $\Hlim$ and $G$ be complex Hilbert spaces and $X\in\BH{\Hlim}$ with $0\le X\le\one$ and $\xtnorm{X}<\infty$. Let $W_i,W\colon\Hlim\to G$ be bounded operators with $\norm{W_i}\le C$ for all $i$ and $W_i\xi\to W\xi$ along a filter $l$ for every $\xi\in\Hlim$. Then $\xtnorm{W_iX\adj{W_i}-WX\adj{W}}\to0$ along $l$.'''
+lean = "CftAnyons.tendsto_extendedTraceNorm_conj_sub"
+
+[[output]]
+name = "heat"
+type = '''{ι : Type*} {l : Filter ι} {K : ι → Type*} [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ i, K i →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ i, 𝓗 →L[ℂ] K i) (hΛ : ∀ i, ‖Λ i‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun i ↦ j i (Λ i ξ)) l (𝓝 (J ξ))) (X : ∀ i, K i →L[ℂ] K i) (X₀ : 𝓗 →L[ℂ] 𝓗) (h0 : 0 ≤ X₀) (h1 : X₀ ≤ 1) (hT : extendedTraceNorm X₀ ≠ ⊤) (hX : Tendsto (fun i ↦ extendedTraceNorm (X i - Λ i ∘L X₀ ∘L (Λ i)†)) l (𝓝 0)) : Tendsto (fun i ↦ extendedTraceNorm ((j i).toContinuousLinearMap ∘L X i ∘L (j i).toContinuousLinearMap† - J.toContinuousLinearMap ∘L X₀ ∘L J.toContinuousLinearMap†)) l (𝓝 0)'''
+statement = '''Let $\Hlim$, $G$ and $K_i$ be complex Hilbert spaces, $j_i\colon K_i\to G$ and $J\colon\Hlim\to G$ isometries, and $\Lambda_i\colon\Hlim\to K_i$ contractions with $j_i\Lambda_i\xi\to J\xi$ along a filter $l$ for every $\xi\in\Hlim$. Let $X\in\BH{\Hlim}$ with $0\le X\le\one$ and $\xtnorm{X}<\infty$, and let $X_i\in\BH{K_i}$ with $\xtnorm{X_i-\Lambda_iX\adj{\Lambda_i}}\to0$ along $l$. Then $\xtnorm{j_iX_i\adj{j_i}-JX\adj{J}}\to0$ along $l$.'''
+lean = "CftAnyons.tendsto_extendedTraceNorm_heat_of_comparison"
+
+[[output]]
+name = "heat_limit"
+type = '''{ι : Type*} {l : Filter ι} {K : ι → Type*} [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, FiniteDimensional ℂ (K i)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ i, K i →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ i, 𝓗 →L[ℂ] K i) (hΛ : ∀ i, ‖Λ i‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun i ↦ j i (Λ i ξ)) l (𝓝 (J ξ))) (X : ∀ i, K i →L[ℂ] K i) (hX0 : ∀ i, 0 ≤ X i) (hX1 : ∀ i, X i ≤ 1) (hXinj : ∀ i, Function.Injective (X i)) (X₀ : 𝓗 →L[ℂ] 𝓗) (h0 : 0 ≤ X₀) (h1 : X₀ ≤ 1) (hinj : Function.Injective X₀) (hT : extendedTraceNorm X₀ ≠ ⊤) (hX : Tendsto (fun i ↦ extendedTraceNorm (X i - Λ i ∘L X₀ ∘L (Λ i)†)) l (𝓝 0)) : ∃ P : HeatLimit l K G 𝓗, P.heat = X ∧ P.limitHeat = X₀ ∧ P.emb = j ∧ P.limitEmb = J'''
+statement = '''In the setting of `heat`, let the $K_i$ be finite-dimensional, and let $X$ and all $X_i$ be injective with $0\le X_i\le\one$. Then the heats $X_i$, the limit heat $X$ and the isometries $j_i$ and $J$ form a \dref{heat-limit} along $l$.'''
+lean = "CftAnyons.exists_heatLimit_of_comparison"
+
+[[output]]
+name = "represented"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (X : ∀ k, K k →L[ℂ] K k) (X₀ : 𝓗 →L[ℂ] 𝓗) (h3 : Tendsto (fun k ↦ extendedTraceNorm ((j k).toContinuousLinearMap ∘L X k ∘L (j k).toContinuousLinearMap† - J.toContinuousLinearMap ∘L X₀ ∘L J.toContinuousLinearMap†)) atTop (𝓝 0)) (hdense : Dense (⋃ k, Set.range (j k))) (Y : ℕ → G →L[ℂ] G) (C : ℝ) (hY : ∀ k, ‖Y k‖ ≤ C) (hagree : ∀ l k, l ≤ k → ∀ ψ : K l, Y k (j l ψ) = j k (X k ((j k).toContinuousLinearMap† (j l ψ)))) : ∀ ζ : G, Tendsto (fun k ↦ Y k ζ) atTop (𝓝 (J (X₀ (J.toContinuousLinearMap† ζ))))'''
+statement = '''Let $\Hlim$, $G$ and $K_k$ for $k\in\NN$ be complex Hilbert spaces, $j_k\colon K_k\to G$ and $J\colon\Hlim\to G$ isometries such that the union of the ranges of the $j_k$ is dense in $G$, and $X_k\in\BH{K_k}$, $X\in\BH{\Hlim}$ with $\xtnorm{j_kX_k\adj{j_k}-JX\adj{J}}\to0$. Let $Y_k\in\BH{G}$ with $\norm{Y_k}\le C$ for all $k$ and $Y_kj_l\psi=j_kX_k\adj{j_k}j_l\psi$ for all $l\le k$ and $\psi\in K_l$. Then $Y_k\zeta\to JX\adj{J}\zeta$ for every $\zeta\in G$.'''
+lean = "CftAnyons.tendsto_represented_heat"

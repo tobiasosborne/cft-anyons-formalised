@@ -1,0 +1,35 @@
+id = "vector-limit"
+title = "Summable vector comparisons along a tower of isometries have a strong limit, and it is an isometry"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "d5f7a65"
+lean_module = "CftAnyons.Results.Limits.VectorLimit"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §1, the sentence "On any fixed initial subspace P_m H, (1) shows j_k Λ_k is norm Cauchy for k ≥ m. The uniform bound one gives strong convergence on H to an isometry J", with the
+first half of hypothesis (1). The review spells the argument out ("Direct limit and isometry J").
+Abstract form. The source takes G to be the direct limit of the K_k. Only the compatible isometries j_{k+1} V_k = j_k are used, so G is any Hilbert space that carries them; the union of the ranges of the j_k need
+not be dense. The K_k need not be finite-dimensional. Nothing of the net, of the observable algebras or of the heats enters.
+"Partial isometries Λ_k with initial projections P_k ↑ 1" is written out: P_k is a projection, Λ_k* Λ_k = P_k, P_{k+1} P_k = P_k and P_k → 1 strongly. No term "partial isometry" is introduced.
+The second part of the output is the rate that the proof gives and that the review uses later ("‖j_k Λ_k P_m − J P_m‖ → 0"): on the range of P_m the convergence is in norm, with the tail of the series as bound.
+The route. For k ≥ m, P_k P_m = P_m by induction on k. So j_{k+1} Λ_{k+1} P_m − j_k Λ_k P_m = j_{k+1} (Λ_{k+1} P_k − V_k Λ_k) P_m has norm at most δ_k, the k-th term of the series; the sequence j_k Λ_k P_m is Cauchy
+in norm, and telescoping gives the rate. ‖Λ_k ξ‖² = ⟨ξ, P_k ξ⟩ = ‖P_k ξ‖², so ‖j_k Λ_k‖ ≤ 1; with P_m ξ → ξ the sequence j_k Λ_k ξ is Cauchy for every ξ, and its limit J ξ is linear in ξ with
+‖J ξ‖ = lim ‖P_k ξ‖ = ‖ξ‖.
+An example of the hypotheses with J not onto: G = ℓ², K_k = ℂ^k included by the first k coordinates, 𝓗 the closed span of the even coordinates, Λ_k the coordinate projection.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[output]]
+name = "isometry"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (V : ∀ k, K k →ₗᵢ[ℂ] K (k + 1)) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (V k ψ) = j k ψ) (Λ : ∀ k, 𝓗 →L[ℂ] K k) (P : ℕ → 𝓗 →L[ℂ] 𝓗) (hP : ∀ k, IsStarProjection (P k)) (hΛ : ∀ k, (Λ k)† ∘L Λ k = P k) (hmono : ∀ k, P (k + 1) ∘L P k = P k) (hlim : ∀ ξ, Tendsto (fun k ↦ P k ξ) atTop (𝓝 ξ)) (hsum : Summable fun k ↦ ‖(V k).toContinuousLinearMap ∘L Λ k - Λ (k + 1) ∘L P k‖) : ∃ J : 𝓗 →ₗᵢ[ℂ] G, (∀ ξ, Tendsto (fun k ↦ j k (Λ k ξ)) atTop (𝓝 (J ξ))) ∧ ∀ m k, m ≤ k → ‖(j k).toContinuousLinearMap ∘L Λ k ∘L P m - J.toContinuousLinearMap ∘L P m‖ ≤ ∑' i, ‖(V (k + i)).toContinuousLinearMap ∘L Λ (k + i) - Λ (k + i + 1) ∘L P (k + i)‖'''
+statement = '''Let $\Hlim$, $G$ and $K_k$ for $k\in\NN$ be complex Hilbert spaces, and let $V_k\colon K_k\to K_{k+1}$ and $j_k\colon K_k\to G$ be isometries with $j_{k+1}V_k=j_k$ for all $k$. Let $\Lambda_k\colon\Hlim\to K_k$ be bounded operators and $P_k\in\BH{\Hlim}$ projections with $\adj{\Lambda_k}\Lambda_k=P_k$ and $P_{k+1}P_k=P_k$ for all $k$, and $P_k\xi\to\xi$ for every $\xi\in\Hlim$. Suppose that $\sum_k\delta_k<\infty$, where $\delta_k=\norm{V_k\Lambda_k-\Lambda_{k+1}P_k}$. Then there is an isometry $J\colon\Hlim\to G$ with $j_k\Lambda_k\xi\to J\xi$ for every $\xi\in\Hlim$, and $\norm{j_k\Lambda_kP_m-JP_m}\le\sum_{i\ge k}\delta_i$ for all $m\le k$.'''
+lean = "CftAnyons.exists_isometry_tendsto_of_summable_comparison"
