@@ -1,0 +1,102 @@
+All spaces are finite-dimensional complex inner product spaces. For a unit vector $u$ let $P_u$ be the
+operator $P_ux=\ip{u}{x}u$. It is self-adjoint, and $\ip{x}{P_ux}=\abs{\ip{u}{x}}^2$.
+
+\paragraph{A form bound on a complement.} Let $T$ be self-adjoint on $H$ with a unit vector $u$,
+$Tu=0$, and $\RePart\ip{y}{Ty}\ge h\norm{y}^2$ whenever $\ip{u}{y}=0$, where $h$ is real. Write
+$x=\alpha u+y$ with $\alpha=\ip{u}{x}$, so that $\ip{u}{y}=0$ and
+$\norm{y}^2=\norm{x}^2-\abs{\alpha}^2$. Since $Tu=0$ and $T$ is self-adjoint, $Tx=Ty$ and
+$\ip{u}{Ty}=0$, hence $\ip{x}{Tx}=\ip{y}{Ty}$ and
+\[
+ \RePart\ip{x}{Tx}\ge h\big(\norm{x}^2-\abs{\ip{u}{x}}^2\big)\qquad\text{for every }x\in H .
+\]
+In the order of \dref{loewner-order} this says $T\ge h(\one-P_u)$. The case $T=\one-P_u$, $h=0$ gives
+$\one-P_u\ge0$.
+
+Suppose in addition $h>0$. Then $T\ge h(\one-P_u)\ge0$. If $Tx=0$, then $y=x-\ip{u}{x}u$ satisfies
+$Ty=0$ and $0\ge h\norm{y}^2$, so $y=0$: the kernel of $T$ is $\CC u$. If $Tx=\lambda x$ with
+$x\ne0$ and $\lambda\ne0$, then $\lambda$ is real, $\lambda\ip{u}{x}=\ip{Tu}{x}=0$, and
+$\lambda\norm{x}^2=\RePart\ip{x}{Tx}\ge h\norm{x}^2$. So $0$ is a simple eigenvalue and all other
+eigenvalues are at least $h$. This gives the last sentences of step and chain once their form bounds are
+proved, since the constants there are positive.
+
+\paragraph{The comparison operator (tensor).} Let $D,\Omega,g$ on $E$ and $N,\omega$ on $F$ be as in
+the statement, $c\ge0$, $B=D\otimes\one+c\,\one\otimes N$ and $\mu=\min(g,c)\ge0$. By definition,
+$B(\Omega\otimes\omega)=D\Omega\otimes\omega+c\,\Omega\otimes N\omega=0$. Put
+$P=P_\Omega$, $p=P_\omega$ and $q=\Omega\otimes\omega$. By \dref{tensor-product-space}, $q$ is a unit
+vector and $(P\otimes p)(x\otimes y)=\ip{\Omega}{x}\ip{\omega}{y}q=\ip{q}{x\otimes y}q$, so
+$P\otimes p=P_q$. By the previous paragraph $A=D-g(\one-P)$ and $M=N-(\one-p)$ are $\ge0$. From
+\[
+ (\one-P)\otimes\one+\one\otimes(\one-p)-(\one-P)\otimes(\one-p)=\one-P\otimes p
+\]
+we obtain
+\[
+ B-\mu(\one-P_q)=A\otimes\one+c\,\one\otimes M+(g-\mu)(\one-P)\otimes\one
+ +(c-\mu)\,\one\otimes(\one-p)+\mu\,(\one-P)\otimes(\one-p).
+\]
+All coefficients are $\ge0$. The tensor product of two operators $\ge0$ is $\ge0$: if
+$S=\adj{X}X$ and $R=\adj{Y}Y$, then $S\otimes R=\adj{(X\otimes Y)}(X\otimes Y)$. This is
+\texttt{TensorProduct.mapL\_nonneg} in the library file
+\texttt{TensorOperator.lean} of \texttt{CftAnyons/ForMathlib}. So
+every term on the right is $\ge0$, and
+\[
+ \RePart\ip{z}{Bz}\ge\min(g,c)\big(\norm{z}^2-\abs{\ip{\Omega\otimes\omega}{z}}^2\big)
+ \qquad\text{for every }z\in E\otimes F .
+\]
+For $z$ orthogonal to $\Omega\otimes\omega$ this is the claim.
+
+\paragraph{One refinement step (step).} Let the data be as in the statement, with $D'$, $\Omega'$, $g'$
+on $E$. Let $\mu=\min(g',c)$ and $\gamma=(1+\varepsilon)^{-1}(1+\mu)-1$. The hypothesis
+$1+\varepsilon<1+\mu$ says exactly that $\gamma>0$. Let $v=\adj{U}(\Omega'\otimes\omega)\in K$, and
+let $\ip{v}{x}=0$. Then $Ux$ is orthogonal to $\Omega'\otimes\omega$. As $\norm{Ux}=\norm{x}$ by
+\dref{isometry}, the bound for $B$ and the refinement inequality give
+\[
+ (1+\mu)\norm{x}^2\le\norm{Ux}^2+\RePart\ip{Ux}{BUx}=\RePart\ip{x}{\adj{U}(\one+B)Ux}
+ \le(1+\varepsilon)\big(\norm{x}^2+\RePart\ip{x}{Dx}\big),
+\]
+that is, $\RePart\ip{x}{Dx}\ge\gamma\norm{x}^2$. This is the desired bound on the complement of the
+wrong vector: $v$ need not be a zero vector of $D$. But the codimension is right. By
+\mref{eigenvalue-compression.codim_one}, which holds for any vector $v$, $\lowe{D}{j}\ge\gamma$ for
+$1\le j<\dimn{K}$. Now $\Omega$ is a unit vector with $D\Omega=0$ and $\gamma>0$, so
+\mref{eigenvalue-compression.gap}, read from the eigenvalues to the form, gives
+$\RePart\ip{x}{Dx}\ge\gamma\norm{x}^2$ for all $x$ with $\ip{\Omega}{x}=0$. If $\dimn{K}=1$ there is
+nothing to show, since such an $x$ is $0$.
+
+\paragraph{The chain (chain).} For $0\le k\le L$ put
+\[
+ m_k=\prod_{i<k}(1+\varepsilon_i),\qquad \gamma_k=\frac{1+g_*}{m_k}-1 .
+\]
+All factors are at least $1$, so $1\le m_k\le m_L\le1/r$. In particular $1/r\ge1$, and
+$r(1+g_*)>1$ gives $1+g_*>1/r\ge1$, so $g_*>0$. From $r\le1/m_k\le1$ we get
+\[
+ 0<r(1+g_*)-1\le\gamma_k\le g_* .
+\]
+We show by induction on $k\le L$ that $\RePart\ip{x}{D_kx}\ge\gamma_k\norm{x}^2$ for all $x$ with
+$\ip{\Omega_k}{x}=0$. With $\gamma_k\ge r(1+g_*)-1$ this proves the statement.
+
+For $k=0$, $\gamma_0=g_*\le g$, and the claim is weaker than the hypothesis on $D_0$. Let $k<L$ and
+suppose the claim for $k$. We apply the one-step result to $D'=D_k$ with $g'=\gamma_k>0$,
+$N=N_k$, $c=c_k$, $D=D_{k+1}$, $U=U_k$ and $\varepsilon=\varepsilon_k$. Since
+$c_k\ge g_*\ge\gamma_k$, we have $c_k\ge0$ and $\min(\gamma_k,c_k)=\gamma_k$. The detail cost never
+cuts off the gap. The required inequality $1+\varepsilon_k<1+\gamma_k$ is equivalent to
+$m_{k+1}=m_k(1+\varepsilon_k)<1+g_*$, and this holds as $m_{k+1}\le1/r<1+g_*$. The step returns the
+bound for $D_{k+1}$ with the constant
+\[
+ (1+\varepsilon_k)^{-1}(1+\gamma_k)-1=\frac{1+g_*}{m_k(1+\varepsilon_k)}-1=\gamma_{k+1}.
+\]
+For $L=0$ only the base case occurs.
+
+\paragraph{The product bound (product).} Let $\theta=\beta^\delta\in(0,1)$. By induction
+$n_*\le\beta^kn_k$ for every $k$: this is the hypothesis for $k=0$, and
+$\beta^kn_k\le\beta^{k+1}n_{k+1}$ because $n_k\le\beta n_{k+1}$. In particular $n_k>0$. As
+$t\mapsto t^{-\delta}$ is nonincreasing on the positive reals,
+$(\beta^k)^{-\delta}n_k^{-\delta}\le n_*^{-\delta}$, so $n_k^{-\delta}\le\theta^kn_*^{-\delta}$.
+Therefore
+\[
+ \sum_{k<m}\varepsilon_k\le C\sum_{k<m}n_k^{-\delta}
+ \le Cn_*^{-\delta}\sum_{k<m}\theta^k=Cn_*^{-\delta}\,\frac{1-\theta^m}{1-\theta}
+ \le\frac{Cn_*^{-\delta}}{1-\beta^\delta}.
+\]
+Since $0\le1+\varepsilon_k\le\exp(\varepsilon_k)$, the product $\prod_{k<m}(1+\varepsilon_k)$ is at
+most the exponential of the sum, which gives the bound. Multiplying by
+$r=\exp\big(-Cn_*^{-\delta}/(1-\beta^\delta)\big)>0$ gives $r\prod_{k<m}(1+\varepsilon_k)\le1$. The
+cases $m=0$ and $C=0$ are included.
