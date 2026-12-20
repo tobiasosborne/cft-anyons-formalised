@@ -2,13 +2,14 @@ id = "vector-heat-limit"
 title = "Heats that follow the vector comparisons converge in trace norm, and the represented heats converge strongly"
 kind = "theorem"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "a03fc9cf160843fa8456b87cb08338be775132c83adea362baaa9e1361df28e7"
 rows = ["L42"]
 source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
 source_commit = "d5f7a65"
 lean_module = "CftAnyons.Results.Limits.VectorHeatLimit"
 prover = "Claude Opus 5.5 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''net-vector-limit.md §2, formulas (3) and (4), from the second half of hypothesis (1) and the strong limit J of vector-limit. The review spells both out ("Trace-norm convergence (3)", "Strong convergence of
 represented heats (4)"). The statements on the ground vectors, the GNS space, real times and rotations of §2 are not in this module.
 Abstract form. Any index set and filter in `conjugation`, `heat` and `heat_limit`; no tower and no partial isometry: only ‖Λ_i‖ ≤ 1 and the strong limit j_i Λ_i → J are used. X_i and X stand for e^{-tH_k} and e^{-tD}
@@ -19,8 +20,9 @@ The route for `conjugation`. heat-bands.limit_tail gives a regular s with ‖X (
 W_i X W_i* − W X W* = (W_i X (1 − E) W_i* − W X (1 − E) W*) + ((W_i E − W E) X (W_i E)* + (W E) X ((W_i E)* − (W E)*)). The first bracket is at most 2C²ε in trace norm and the second at most
 2C ‖X‖_tr ‖(W_i − W) E‖ by extended-trace-norm.ideal, and (W_i − W) E → 0 in norm because E has finite rank.
 `heat` is (3): j_i X_i j_i* − J X J* = j_i (X_i − Λ_i X Λ_i*) j_i* + (W_i X W_i* − J X J*) with W_i = j_i Λ_i, by extended-trace-norm.isometry and `conjugation` with C = 1.
-`heat_limit` records that (3) is the last field of a heat limit, so that L42 supplies hypothesis (1) of L60; the other fields are hypotheses. In the source the finite heats are positive contractions after the
-energies are measured above the actual ground energy.
+`heat_limit` records that (3) is the last field of a heat limit, so that L42 supplies hypothesis (1) of L60; the other fields are hypotheses. To pass from the source's e^{-tH_k} to these hypotheses (review-1): take one common shift c ≥ 0 with
+H_k ≥ −c for all k; the heats e^{-tc} e^{-tH_k} and e^{-tc} e^{-tD} satisfy all hypotheses, (1) by homogeneity of the extended trace norm. Such a c exists, because (1) bounds ‖e^{-tH_k}‖ for all large k
+and finitely many k remain. A shift by the actual ground energy of each stage depends on k and would need these energies to tend to 0, which nothing here supplies.
 `represented` is (4). The represented heats are any operators Y_k on G of uniformly bounded norm that agree with j_k X_k j_k* on the range of j_l for l ≤ k, the source's "on j_l K_l with l ≤ k the left sides of
 (3) and (4) agree exactly". The union of the ranges of the j_l is dense, as in a direct limit. The trace-norm convergence (3) is a hypothesis, so this output does not depend on the comparison maps.'''
 
@@ -31,6 +33,10 @@ ref = "isometry"
 [[input]]
 kind = "definition"
 ref = "contraction"
+
+[[input]]
+kind = "definition"
+ref = "projection"
 
 [[input]]
 kind = "definition"
@@ -103,6 +109,6 @@ lean = "CftAnyons.exists_heatLimit_of_comparison"
 
 [[output]]
 name = "represented"
-type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (X : ∀ k, K k →L[ℂ] K k) (X₀ : 𝓗 →L[ℂ] 𝓗) (h3 : Tendsto (fun k ↦ extendedTraceNorm ((j k).toContinuousLinearMap ∘L X k ∘L (j k).toContinuousLinearMap† - J.toContinuousLinearMap ∘L X₀ ∘L J.toContinuousLinearMap†)) atTop (𝓝 0)) (hdense : Dense (⋃ k, Set.range (j k))) (Y : ℕ → G →L[ℂ] G) (C : ℝ) (hY : ∀ k, ‖Y k‖ ≤ C) (hagree : ∀ l k, l ≤ k → ∀ ψ : K l, Y k (j l ψ) = j k (X k ((j k).toContinuousLinearMap† (j l ψ)))) : ∀ ζ : G, Tendsto (fun k ↦ Y k ζ) atTop (𝓝 (J (X₀ (J.toContinuousLinearMap† ζ))))'''
-statement = '''Let $\Hlim$, $G$ and $K_k$ for $k\in\NN$ be complex Hilbert spaces, $j_k\colon K_k\to G$ and $J\colon\Hlim\to G$ isometries such that the union of the ranges of the $j_k$ is dense in $G$, and $X_k\in\BH{K_k}$, $X\in\BH{\Hlim}$ with $\xtnorm{j_kX_k\adj{j_k}-JX\adj{J}}\to0$. Let $Y_k\in\BH{G}$ with $\norm{Y_k}\le C$ for all $k$ and $Y_kj_l\psi=j_kX_k\adj{j_k}j_l\psi$ for all $l\le k$ and $\psi\in K_l$. Then $Y_k\zeta\to JX\adj{J}\zeta$ for every $\zeta\in G$.'''
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (X : ∀ k, K k →L[ℂ] K k) (X₀ : 𝓗 →L[ℂ] 𝓗) (h3 : Tendsto (fun k ↦ extendedTraceNorm ((j k).toContinuousLinearMap ∘L X k ∘L (j k).toContinuousLinearMap† - J.toContinuousLinearMap ∘L X₀ ∘L J.toContinuousLinearMap†)) atTop (𝓝 0)) (hdense : Dense (⋃ k, Set.range (j k))) (Y : ℕ → G →L[ℂ] G) (C : ℝ) (hY : ∀ k, ‖Y k‖ ≤ C) (hagree : ∀ m k, m ≤ k → ∀ ψ : K m, Y k (j m ψ) = j k (X k ((j k).toContinuousLinearMap† (j m ψ)))) : ∀ ζ : G, Tendsto (fun k ↦ Y k ζ) atTop (𝓝 (J (X₀ (J.toContinuousLinearMap† ζ))))'''
+statement = '''Let $\Hlim$, $G$ and $K_k$ for $k\in\NN$ be complex Hilbert spaces, $j_k\colon K_k\to G$ and $J\colon\Hlim\to G$ isometries such that the union of the ranges of the $j_k$ is dense in $G$, and $X_k\in\BH{K_k}$, $X\in\BH{\Hlim}$ with $\xtnorm{j_kX_k\adj{j_k}-JX\adj{J}}\to0$. Let $Y_k\in\BH{G}$ with $\norm{Y_k}\le C$ for all $k$ and $Y_kj_m\psi=j_kX_k\adj{j_k}j_m\psi$ for all $m\le k$ and $\psi\in K_m$. Then $Y_k\zeta\to JX\adj{J}\zeta$ for every $\zeta\in G$.'''
 lean = "CftAnyons.tendsto_represented_heat"
