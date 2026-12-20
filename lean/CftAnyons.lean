@@ -111,6 +111,7 @@ import CftAnyons.ForMathlib.CfcEigenvector
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.CfcIsometryComp
+import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
@@ -154,6 +155,7 @@ import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
+import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryConjugation
@@ -319,6 +321,8 @@ import CftAnyons.Results.Limits.ProtectedBand.Commutator
 import CftAnyons.Results.Limits.ProtectedBand.Returns
 import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
+import CftAnyons.Results.Limits.SmearedConvergence
+import CftAnyons.Results.Limits.SmearedConvergence.Multiplier
 import CftAnyons.Results.Limits.SmearedProbe
 import CftAnyons.Results.Limits.SpreadingPhase
 import CftAnyons.Results.Limits.SpreadingPhase.IntegralBounds
