@@ -68,14 +68,12 @@ theorem number_operator_gap (N : F →L[ℂ] F) (hN : IsSelfAdjoint N)
   · simp [h0 i hi]
   · exact le_mul_of_one_le_left (sq_nonneg _) (by exact_mod_cast hi)
 
--- The interface assumes `0 ≤ C`. The proof does not use it.
-set_option linter.unusedVariables false in
 /-- A self-adjoint operator with natural eigenvalues, the eigenvalue `l` of multiplicity at most
 `M.choose l * C ^ l`, has heat trace at most `(1 + C exp (-τ)) ^ M` at every real time `τ`.
 `module: detail-number-operator.heat` -/
 theorem number_operator_heat_trace_le (N : F →L[ℂ] F) (hN : IsSelfAdjoint N)
     (hspec : ∀ μ : ℂ, Module.End.HasEigenvalue (N : F →ₗ[ℂ] F) μ → ∃ l : ℕ, μ = l)
-    (M : ℕ) (C : ℝ) (hC : 0 ≤ C)
+    (M : ℕ) (C : ℝ)
     (hmult : ∀ l : ℕ,
       (Module.finrank ℂ (Module.End.eigenspace (N : F →ₗ[ℂ] F) (l : ℂ)) : ℝ) ≤
         M.choose l * C ^ l) (τ : ℝ) :
