@@ -2,7 +2,8 @@
 
 Read `lean/ARCHITECTURE.md`, then `python3 scripts/db.py show ID`, then `modules/ID/lamport.tex`. You work in
 your own worktree on its branch. Run `lean/scripts/setup-worktree.sh` once, and build only with
-`lean/scripts/lake.sh`.
+`lean/scripts/lake.sh`. Call it from inside `lean/` (`cd lean`, then `scripts/lake.sh build …`), never with
+`--dir`: from another directory elan takes a different Lean, which rebuilds the shared packages.
 
 You own the Lean file the interface names, new files under `lean/CftAnyons/ForMathlib/`, their lines in
 `lean/CftAnyons.lean`, and the definitions your task names under `lean/CftAnyons/Defs/`.
