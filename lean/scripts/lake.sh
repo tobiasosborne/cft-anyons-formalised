@@ -5,7 +5,20 @@
 #
 #   scripts/lake.sh build CftAnyons.Foo.Bar
 #   scripts/lake.sh env lean scratch/try.lean
+#
+# Call it from inside lean/ only, without --dir. elan reads lean-toolchain from the working directory. From
+# anywhere else it takes the default toolchain, and that Lake then rebuilds part of the shared packages with
+# the wrong Lean while other builds read them (2026-12-20).
 set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd -P)"
+[ "$(pwd -P)" = "$HERE" ] || { echo "lake.sh: run it from $HERE (cd lean first)" >&2; exit 2; }
+for a in "$@"; do
+  case "$a" in
+    --dir|--dir=*|-d|-d?*|+*) echo "lake.sh: no --dir, -d or +toolchain" >&2; exit 2 ;;
+    -*) ;;
+    *) break ;;
+  esac
+done
 export PATH="$HOME/.elan/bin:$PATH"
 SLOTS="${CFTAF_SLOTS:-4}"; FIRST=1
 DIR="$HOME/.cache/cftaf-lean/slots"; mkdir -p "$DIR"
