@@ -61,3 +61,11 @@ uses = ["block-operator"]
 lean_form = '''def blockDiag (T : ∀ i, F i →L[ℂ] F i) : PiLp 2 F →L[ℂ] PiLp 2 F :=
   (PiLp.continuousLinearEquiv 2 ℂ F).symm.toContinuousLinearMap ∘L
     ContinuousLinearMap.piMap T ∘L (PiLp.continuousLinearEquiv 2 ℂ F).toContinuousLinearMap'''
+
+[[definition]]
+id = "hilbert-sum-two"
+term = "Hilbert direct sum of two spaces"
+statement = '''For complex inner product spaces $E$ and $F$, the Hilbert direct sum $E\oplus F$ is the space of pairs $(x,y)$ with $\ip{(x,y)}{(x',y')}=\ip{x}{x'}+\ip{y}{y'}$, so $\norm{(x,y)}^2=\norm{x}^2+\norm{y}^2$. For operators $S$ on $E$ and $T$ on $F$, $S\oplus T$ is the operator $(x,y)\mapsto(Sx,Ty)$, and likewise for maps between two such sums. Statements name such an operator by its values on pairs. The finite-family version is the sum of \dref{block-operator}.'''
+lean = "WithLp 2 (E × F), with the instance WithLp.instProdInnerProductSpace"
+lean_status = "mathlib"
+uses = ["norm", "inner"]

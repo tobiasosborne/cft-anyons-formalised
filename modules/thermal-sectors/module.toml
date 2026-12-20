@@ -11,7 +11,8 @@ prover = ""
 reviewer = ""
 notes = '''The source allows finitely many labels s with their own spaces and heats, and probes from one label to another. The direct sum of two heat limits along the same filter is a heat limit,
 and a probe B from s to r becomes the block operator with B in one corner. Its defect is the defect of B weighted with the input heat, and that of its adjoint is weighted with the output heat, as in (2).
-Finitely many labels follow by iteration.
+Finitely many labels follow by iteration. The operators on a direct sum are named by their values on pairs, so the module needs no new definition: the sum of two heat limits is an existence statement.
+The identities of `defect` and `bands` hold for every real δ, q and r (both sides are the same expression), so no sign or range hypothesis is made.
 Form of the statement against the source, which is otherwise hypothesis (1) and the claims of thermal-probes.md: the fixed inverse temperature β is absorbed into the units, so X = e^{-βH} and t stands for βt;
 the limit runs along any filter, nontrivial where a statement says so; finitely many labels are reduced to one label by direct sums (module thermal-sectors).'''
 
@@ -21,7 +22,15 @@ ref = "heat-limit"
 
 [[input]]
 kind = "definition"
+ref = "hilbert-sum-two"
+
+[[input]]
+kind = "definition"
 ref = "thermal-defect"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
 
 [[input]]
 kind = "definition"
@@ -60,12 +69,18 @@ type = "uniqueness and unitarity of U_t"
 
 [[output]]
 name = "sum"
-type = '''(P : HeatLimit l K G 𝓗) (P' : HeatLimit l K' G' 𝓗') : HeatLimit l (fun i ↦ WithLp 2 (K i × K' i)) (WithLp 2 (G × G')) (WithLp 2 (𝓗 × 𝓗')), with blockwise X, j, J'''
-statement = '''For two heat limits along the same filter $l$, with data $(K_i,X_i,j_i,G,\Hlim,X,J)$ and $(K_i',X_i',j_i',G',\Hlim',X',J')$, the Hilbert direct sums $K_i\oplus K_i'$, $G\oplus G'$, $\Hlim\oplus\Hlim'$ with the operators $X_i\oplus X_i'$, $X\oplus X'$, $j_i\oplus j_i'$ and $J\oplus J'$ form a heat limit.'''
-lean = "CftAnyons.HeatLimit.prod"
+type = '''(P : HeatLimit l K G 𝓗) (P' : HeatLimit l K' G' 𝓗') : ∃ Q : HeatLimit l (fun i ↦ WithLp 2 (K i × K' i)) (WithLp 2 (G × G')) (WithLp 2 (𝓗 × 𝓗')), (∀ i x y, Q.heat i (toLp 2 (x, y)) = toLp 2 (P.heat i x, P'.heat i y)) ∧ (∀ x y, Q.limitHeat (toLp 2 (x, y)) = toLp 2 (P.limitHeat x, P'.limitHeat y)) ∧ (∀ i x y, Q.emb i (toLp 2 (x, y)) = toLp 2 (P.emb i x, P'.emb i y)) ∧ ∀ x y, Q.limitEmb (toLp 2 (x, y)) = toLp 2 (P.limitEmb x, P'.limitEmb y)'''
+statement = '''For two heat limits (\dref{heat-limit}) along the same filter $l$, with data $(K_i,X_i,j_i,G,\Hlim,X,J)$ and $(K_i',X_i',j_i',G',\Hlim',X',J')$, there is a heat limit along $l$ on the Hilbert direct sums (\dref{hilbert-sum-two}) $K_i\oplus K_i'$, $G\oplus G'$, $\Hlim\oplus\Hlim'$ with the heats $X_i\oplus X_i'$, the limit heat $X\oplus X'$ and the isometries $j_i\oplus j_i'$ and $J\oplus J'$. No hypothesis is made on the filter.'''
+lean = "CftAnyons.HeatLimit.exists_prod"
 
 [[output]]
-name = "block"
-type = '''(X : K →L[ℂ] K) (X' : K' →L[ℂ] K') (injective, between 0 and 1) (B : K →L[ℂ] K') (B̃ := the block operator (x, y) ↦ (0, B x)) (δ) (hδ : 0 < δ) : thermalDefect (X ⊕ X') δ B̃ = (2δ)⁻¹ ∫_{-δ}^{δ} Tr (X (B_t - B)† (B_t - B)) ∧ thermalDefect (X ⊕ X') δ B̃† = (2δ)⁻¹ ∫_{-δ}^{δ} Tr (X' (B_t - B) (B_t - B)†) with B_t = U'_t B U_{-t} ∧ ‖(1 - energyBand (X ⊕ X') q) B̃ energyBand (X ⊕ X') r‖ = ‖(1 - energyBand X' q) B energyBand X r‖'''
-statement = '''Let $K,K'$ be finite-dimensional, $X\in\BH{K}$, $X'\in\BH{K'}$ injective with $0\le X,X'\le\one$, $B\colon K\to K'$ linear and $\tilde B(x,y)=(0,Bx)$ on $K\oplus K'$. Put $B_t=\Ug{X'}{t}B\,\Ug{X}{-t}$. For $\delta>0$, $\thd{X\oplus X'}{\delta}{\tilde B}=\frac1{2\delta}\int_{-\delta}^\delta\Tr\big(X\adj{(B_t-B)}(B_t-B)\big)\,dt$ and $\thd{X\oplus X'}{\delta}{\adj{\tilde B}}=\frac1{2\delta}\int_{-\delta}^\delta\Tr\big(X'(B_t-B)\adj{(B_t-B)}\big)\,dt$. For $q,r\in(0,1]$, $\norm{(\one-\band{X\oplus X'}{q})\tilde B\band{X\oplus X'}{r}}=\norm{(\one-\band{X'}{q})B\band{X}{r}}$.'''
+name = "defect"
+type = '''[FiniteDimensional ℂ K] [FiniteDimensional ℂ K'] (X : K →L[ℂ] K) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (X' : K' →L[ℂ] K') (h0' : 0 ≤ X') (h1' : X' ≤ 1) (hinj' : Function.Injective X') (B : K →L[ℂ] K') (D Bt : WithLp 2 (K × K') →L[ℂ] WithLp 2 (K × K')) (hD : ∀ x y, D (toLp 2 (x, y)) = toLp 2 (X x, X' y)) (hBt : ∀ x y, Bt (toLp 2 (x, y)) = toLp 2 (0, B x)) (δ : ℝ), with C t := stripUnitary X' t ∘L B ∘L stripUnitary X (-t) - B : thermalDefect D δ Bt = (2 * δ)⁻¹ * ∫ t in (-δ)..δ, (LinearMap.trace ℂ K (X ∘L adjoint (C t) ∘L C t)).re ∧ thermalDefect D δ (adjoint Bt) = (2 * δ)⁻¹ * ∫ t in (-δ)..δ, (LinearMap.trace ℂ K' (X' ∘L C t ∘L adjoint (C t))).re'''
+statement = '''Let $K,K'$ be finite-dimensional complex inner product spaces, $X\in\BH{K}$ and $X'\in\BH{K'}$ injective with $0\le X\le\one$ and $0\le X'\le\one$, $B\colon K\to K'$ linear, and on $K\oplus K'$ (\dref{hilbert-sum-two}) let $D=X\oplus X'$ and $\tilde B(x,y)=(0,Bx)$. For $t\in\RR$ put $C_t=\Ug{X'}{t}B\,\Ug{X}{-t}-B\colon K\to K'$. Then for every real $\delta$, $\thd{D}{\delta}{\tilde B}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X\adj{C_t}C_t\big)\,dt$ and $\thd{D}{\delta}{\adj{\tilde B}}=\frac1{2\delta}\int_{-\delta}^\delta\RePart\Tr\big(X'C_t\adj{C_t}\big)\,dt$, with the convention $\frac10=0$ at $\delta=0$. The first is weighted with the heat of the input label and the second with the heat of the output label, as in (2) of the source.'''
 lean = "CftAnyons.thermalDefect_block"
+
+[[output]]
+name = "bands"
+type = '''(X, X', B, D, Bt with the hypotheses of `defect`) (q r : ℝ) : ‖(1 - energyBand D q) ∘L Bt ∘L energyBand D r‖ = ‖(1 - energyBand X' q) ∘L B ∘L energyBand X r‖ ∧ ‖(1 - energyBand D q) ∘L adjoint Bt ∘L energyBand D r‖ = ‖(1 - energyBand X q) ∘L adjoint B ∘L energyBand X' r‖'''
+statement = '''In the setting of the output `defect`, for all real $q$ and $r$, $\norm{(\one-\band{D}{q})\tilde B\,\band{D}{r}}=\norm{(\one-\band{X'}{q})B\,\band{X}{r}}$ and $\norm{(\one-\band{D}{q})\adj{\tilde B}\,\band{D}{r}}=\norm{(\one-\band{X}{q})\adj{B}\,\band{X'}{r}}$.'''
+lean = "CftAnyons.norm_energyBand_block"
