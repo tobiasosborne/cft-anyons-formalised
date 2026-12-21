@@ -483,6 +483,15 @@ restated), and the plan for L57 in three modules. Upstream took note: its result
 nothing. Upstream main moved to 8743be0 afterwards (new row PR111, an interacting Ising chain). No covered row
 changed.
 
+2026-12-21, 09:13, upstream main at a19ec78: the owner answered on L94. The source pin for L38 to L42, L48, L57,
+L62, L76, L94, W18 and W36 is a19ec78, and no revision of them is pending. No objection to the decomposition into
+three theorems. The registered L94 keeps the site of L48 as its instance; the quantification over every admissible
+site and the route through L76 for both cases are our formulations until each bridge is verified. Covariance of
+actual time is to be stated explicitly, both schedule inequalities kept, and the use of W36 marked as geometric.
+Upstream has no further locators for the ten literature inputs without a reference and no note beyond the reviews
+on L38 §3 and L39 §3; the reach of KLM Corollary 39 is unresolved there, and nobody upstream is working on it. This
+was coordination, not a review and not a change of the register.
+
 ## carrier: finite selectors, clocks and spectral comparison
 
 Goal of the strand: the finite part of the main line, up to L41 with the categorical input as hypotheses.
