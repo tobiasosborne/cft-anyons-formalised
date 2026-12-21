@@ -86,13 +86,13 @@ lean = "OrthonormalBasis.sum_repr', OrthonormalBasis.sum_sq_norm_inner_right"
 
 [[truth]]
 id = "mathlib-selfadjoint-spectrum"
-statement = '''Let $a$ be a bounded self-adjoint operator on a complex Hilbert space. Every $z$ in the complex spectrum of $a$ is real, $z=\RePart z$. For $f\colon\RR\to\RR$ the real functional calculus $f(a)$ equals the complex functional calculus of $z\mapsto f(\RePart z)$ at $a$.'''
+statement = '''Let $a$ be a bounded self-adjoint operator on a complex Hilbert space. Every $z$ in the complex spectrum of $a$ is real, $z=\RePart z$. A real number $x$ lies in the complex spectrum of $a$ if and only if it lies in the real spectrum. For $f\colon\RR\to\RR$ the real functional calculus $f(a)$ equals the complex functional calculus of $z\mapsto f(\RePart z)$ at $a$.'''
 source = "Mathlib v4.36.0"
-locator = "Mathlib/Analysis/CStarAlgebra/Spectrum.lean:178, IsSelfAdjoint.mem_spectrum_eq_re; Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Instances.lean:337, cfc_real_eq_complex"
-quote = "lemma cfc_real_eq_complex {a : A} (f : ℝ → ℝ) (ha : IsSelfAdjoint a) : cfc f a = cfc (fun x ↦ f x.re : ℂ → ℂ) a"
+locator = "Mathlib/Analysis/CStarAlgebra/Spectrum.lean:178, IsSelfAdjoint.mem_spectrum_eq_re; Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean:326, IsSelfAdjoint.coe_mem_spectrum_complex; Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Instances.lean:337, cfc_real_eq_complex"
+quote = "lemma cfc_real_eq_complex {a : A} (f : ℝ → ℝ) (ha : IsSelfAdjoint a) : cfc f a = cfc (fun x ↦ f x.re : ℂ → ℂ) a; lemma IsSelfAdjoint.coe_mem_spectrum_complex {a : A} {x : ℝ} (ha : IsSelfAdjoint a) : (x : ℂ) ∈ spectrum ℂ a ↔ x ∈ spectrum ℝ a"
 status = "blessed"
-checked_by = "Claude Opus 5.5, 2026-12-17"
-lean = "IsSelfAdjoint.mem_spectrum_eq_re, cfc_real_eq_complex"
+checked_by = "Claude Opus 5.5, 2026-12-17; the second declaration Claude Fable 5.2, 2026-12-21"
+lean = "IsSelfAdjoint.mem_spectrum_eq_re, IsSelfAdjoint.coe_mem_spectrum_complex, cfc_real_eq_complex"
 
 [[truth]]
 id = "mathlib-riemann-lebesgue"
