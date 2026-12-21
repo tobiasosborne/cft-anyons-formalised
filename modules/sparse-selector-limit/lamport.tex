@@ -1,0 +1,191 @@
+\modulehead{sparse-selector-limit}{The selector assembly converges at polynomial strength}
+\begin{statement}
+An instance of size $n\ge2$ has a finite candidate set $Q$ and word space $H=\bigoplus_w F_w$ of
+\dref{word-space}. The word spaces $F_w$, row spaces $M_e$, endpoint and comparison spaces
+$F^0_q,M^0_q,G^0_q$, and spin space $S$ are finite-dimensional complex inner product spaces.
+Let $\delta=n^{-2}$ and take row maps $\alpha_e:F_{\mathrm{src}\,e}\to M_e$,
+$\beta_e:F_{\mathrm{tgt}\,e}\to M_e$, and let $C$ be their selector (\dref{clock-selector}).
+Assume the following data and hypotheses.
+\begin{itemize}
+\item For each hop edge $e$ take $h_e:F_{\mathrm{src}\,e}\to F_{\mathrm{tgt}\,e}$ with $\norm{h_e}\le1$.
+For each $q$ take $p_q\in\CC$ with $\abs{p_q}=1$. Let $G$ be the resulting operator of \dref{mark-hopping}.
+\item Take $m\in\NN$ with $m\le n-1$, subspaces $Y_k\subseteq S$ for $k\in\upto{m}$, and for each $q$
+ isometries $i_q^0:F_q^0\to M_q^0$, $j_q^0:G_q^0\to M_q^0$ and a chart $c_q$ of
+\dref{clock-path-chart} for these data. For the prescribed $\sigma>0$ require that for every $q,f,g$
+there are $f',g'$ with $i_q^0f'=j_q^0g'$ and
+$\sigma^2(\norm{f-f'}^2+\norm{g-g'}^2)\le\norm{i_q^0 f-j_q^0g}^2$.
+\item Take $z\in Q$, $f_0\in F_z^0$, and $g_0\in G_z^0$ with $\norm{f_0}=1$ and $j_z^0g_0=i_z^0 f_0$.
+For all $f,g$ with $i_z^0f=j_z^0g$ there is $a\in\CC$ with $f=af_0$.
+For each $q\ne z$ and all $f,g$ with $i_q^0f=j_q^0g$, one has $f=0$.
+\item Take $\theta\in\CC$ with $p_z^n\theta=1$. For every $j\in\upto{n}$ let $w_j$ be the idle word of $z$
+at $j$ and let $j^+$ be its cyclic successor index. If a hop edge $e$ has source $w_j$, then for every $v\in S$
+the component at $w_{j^+}$ of the block operator of $h_e$ on the vector concentrated at $w_j$ with component
+$(c_z.\texttt{idle}_j)^{-1}(f_0\otimes v)$ is
+$(c_z.\texttt{idle}_{j^+})^{-1}(\theta_j(f_0\otimes v))$, where $\theta_j=\theta$ if $j+1=n$ and $\theta_j=1$ otherwise.
+\item Take self-adjoint maps $\kappa_w:F_w\to F_w$ and let $B$ be the block-diagonal operator
+of these maps (\dref{block-diagonal}). Write $X=\bigcap_k Y_k$ and let $J:X\to S$ be inclusion.
+Take $K^{\mathrm{pos}}_j:S\to S$ such that for each $j$ and $v,v'\in X$
+$\ip{\eta_j\otimes v'}{B(\eta_j\otimes v)}=\ip{Jv'}{K^{\mathrm{pos}}_j Jv}$,
+with $\eta_j\otimes v$ the chart vector of \dref{clock-kernel-vector}.
+\end{itemize}
+Let $I:X\to H$ be the coherent idle embedding of \dref{coherent-idle-embedding} for $c_z,f_0,p_z$.
+Take $s\in\RR$ with $n+\log(2+\dimn H)\le s$ and $\norm B\le s^6$. Put
+\[
+\begin{gathered}
+ A_1=s^{54},\qquad A_2=s^{20},\qquad Z=1+(n+m)\delta^2,\qquad b=2(1-Z^{-1}),\\
+ K_{\mathrm{sel}}=A_1C+A_2(G-b\one)+B,\qquad
+ D=I\adj J,\qquad K_0=\frac1n\sum_j J\adj J K^{\mathrm{pos}}_j J\adj J.
+\end{gathered}
+\]
+For each output below the threshold can be chosen with $n_0\ge2$.
+
+\textbf{heat.} For every $\sigma,t,\varepsilon>0$ and $c_0,M\in\RR$ there is $n_0\in\NN$ such that
+for every instance at comparison bound $\sigma$ and size $n\ge n_0$, if
+$-c_0J\adj J\le K_0$ and
+\[
+ \RePart\Tr_S\ee^{-(t/2)K_0}-(\dimn S-\dimn X)\le M,
+\]
+then $\tnorm{\ee^{-tK_{\mathrm{sel}}}-D\ee^{-tK_0}\adj D}\le\varepsilon$.
+The trace hypothesis is the bound on the trace on $X$.
+
+\textbf{evolution.} For every $\sigma,\varepsilon>0$ and $T_0\in\RR$ there is $n_0\in\NN$
+such that for every instance at comparison bound $\sigma$ and size $n\ge n_0$ and every
+$t\in\RR$ with $\abs t\le T_0$, one has $\norm{\ee^{-\ii tK_{\mathrm{sel}}}D-D\ee^{-\ii tK_0}}\le\varepsilon$.
+
+\textbf{band.} For every $\sigma,\varepsilon>0$ there is $n_0\in\NN$ such that for every
+instance at comparison bound $\sigma$ and size $n\ge n_0$ there is an isometry $W:X\to H$ with
+$K_{\mathrm{sel}}$ commuting with $W\adj W$, $\norm{W-DJ}\le\varepsilon$,
+$\norm{\adj WK_{\mathrm{sel}}W-\adj JK_0J}\le\varepsilon$, and
+$\RePart\ip{x}{K_{\mathrm{sel}}x}\ge\frac14s^{18}\norm x^2$ for every $x\in\orth{(\ran W)}$.
+\end{statement}
+
+\begin{proof}
+Fix $\sigma>0$. For every instance use the following local constants of
+\mref{selector-assembly.heat}, \mref{selector-assembly.evolution} and \mref{selector-band.band}:
+\[
+\begin{gathered}
+ \Lambda=\min\!\left(1,\frac{\delta^2\sigma^2}{8(1+\sigma)^2(n+m)^2}\right),\quad
+ \Gamma=A_1\Lambda,\quad \gamma=\frac{16A_2}{Zn^2},\\
+ \beta_1=4A_2+\norm B,\quad \beta_2=\norm B+\frac{8\beta_1^2}{\Gamma},\quad
+ \mu=A_2(n^{-2}-b)-\norm B,\quad
+ \lambda=\min(\min(\Gamma-\beta_1,\gamma-\beta_2),\mu),\\
+ E=\frac{8\beta_1^2}{\Gamma}+\frac{8\beta_2^2}{\gamma},\qquad
+ \eta=\frac{4\beta_1}{\Gamma}+\frac{4\beta_2}{\gamma}+\sqrt{2(1-Z^{-1/2})}.
+\end{gathered}
+\]
+Let $a=\sigma^2/(32(1+\sigma)^2)$, so $0<a<1$, and choose an integer $N\ge8$ with $aN\ge201$.
+Such an $N$ exists by the Archimedean property, and depends only on $\sigma$.
+
+\step{1}{1} For every instance with $n\ge2$, one has $s\ge n$, $\dimn H\le\ee^s$, $0<\delta\le1$,
+$A_1,A_2>0$, $0\le Z-1\le 2n^{-3}$, $1\le Z\le2$, and $0\le b\le4n^{-3}$.
+\pf The logarithm is nonnegative since $2+\dimn H\ge1$. The hypothesis on $s$ thus gives $s\ge n$
+and $s\ge \log(2+\dimn H)$. Exponentiation gives $2+\dimn H\le\ee^s$. The bounds on $\delta$ and positivity
+of the strengths use $s\ge n\ge2$. The inequality $0\le m\le n-1$ gives $Z-1=(n+m)n^{-4}\le 2n^{-3}\le1$.
+Then $b=2(Z-1)/Z$ is nonnegative and at most $2(Z-1)$.
+
+\step{1}{2} For every instance with $n\ge2$, one has $\Lambda\ge a/n^6$, $\Gamma\ge a s^{48}$,
+$\gamma\ge8s^{18}$, and $0\le\beta_1\le5s^{20}$.
+\pf The second entry of the minimum for $\Lambda$ is at least $a/n^6$ since $(n+m)^2\le4n^2$
+and $\delta^2=n^{-4}$. The first entry $1$ is also at least $a/n^6$ since $a<1$ and $n\ge2$.
+Multiply the resulting lower bound by $s^{54}$ and use $n^6\le s^6$ from $\langle1\rangle1$.
+For $\gamma$, use $Zn^2\le2s^2$. For $\beta_1$, use $\norm B\le s^6\le s^{20}$ since $s\ge1$.
+
+\step{1}{3} For every instance with $n\ge2$,
+\[
+ 0\le\frac{\beta_1}{\Gamma}\le\frac{5}{a s^{28}},\qquad
+ 0\le\frac{\beta_1^2}{\Gamma}\le\frac{25}{a s^8}.
+\]
+For every instance with $n\ge N$,
+\[
+ 0\le\beta_2\le2s^6,\qquad
+ 0\le\frac{\beta_2}{\gamma}\le\frac{1}{4s^{12}},\qquad
+ 0\le\frac{\beta_2^2}{\gamma}\le\frac{1}{2s^6}.
+\]
+\pf Divide the bounds for $\beta_1$ and its square in $\langle1\rangle2$ by the positive lower bound
+for $\Gamma$. For $n\ge N$, one has $a s^{14}\ge aN\ge201$ by $\langle1\rangle1$ and $s\ge1$. Thus
+$8\beta_1^2/\Gamma\le200/(a s^8)\le s^6$, and the bound on $\norm B$ gives the bound on $\beta_2$.
+Divide that bound and its square by the positive lower bound for $\gamma$ in $\langle1\rangle2$.
+
+\step{1}{4} For every instance with $n\ge N$, one has $4\beta_1<\Gamma$ and $4\beta_2<\gamma$.
+\pf As $a s^{28}\ge aN\ge201>20$, $\langle1\rangle3$ gives $4\beta_1/\Gamma\le20/(a s^{28})<1$.
+It also gives $4\beta_2/\gamma\le 1/s^{12}<1$ since $s\ge n\ge8$. Both gaps are positive by $\langle1\rangle2$.
+
+\step{1}{5} For every instance with $n\ge N$, each of $\Gamma-\beta_1$, $\gamma-\beta_2$ and $\mu$ is
+at least $s^{18}/4$. In particular $\lambda\ge s^{18}/4$.
+\pf By $\langle1\rangle2$, $\beta_1\le5s^{20}$, and by
+$\langle1\rangle1$ and the choice of $N$, $a s^{28}\ge201$. Thus
+$\Gamma\ge a s^{48}\ge201s^{20}$, and $\Gamma-\beta_1\ge196s^{20}\ge s^{18}/4$.
+Also $\gamma-\beta_2\ge8s^{18}-2s^6\ge6s^{18}$ by $\langle1\rangle2$--$\langle1\rangle3$.
+From $\langle1\rangle1$ and $n\ge8$ one gets $b\le4n^{-3}\le n^{-2}/2$. Therefore
+$\mu\ge s^{20}/(2n^2)-s^6\ge s^{18}/2-s^6\ge s^{18}/4$, using $n\le s$ and $s^{12}\ge4$.
+
+\step{1}{6} For every instance with $n\ge2$, one has $0\le\sqrt{2(1-Z^{-1/2})}\le2/n$.
+\pf Since $Z\ge1$, rationalization gives
+$0\le1-Z^{-1/2}=(Z-1)/(\sqrt Z(1+\sqrt Z))\le(Z-1)/2\le n^{-3}$ by $\langle1\rangle1$.
+Hence the radicand is at most $2n^{-3}\le(2/n)^2$. Take the nonnegative square roots.
+
+\step{1}{7} Let $C_E=200/a+4$ and $C_\eta=20/a+3$. For every instance with $n\ge N$,
+$0\le E\le C_E/n$ and $0\le\eta\le C_\eta/n$.
+\pf Apply $\langle1\rangle3$ and $\langle1\rangle6$ to obtain
+\[
+  E\le\frac{200}{a s^8}+\frac4{s^6},\qquad
+  \eta\le\frac{20}{a s^{28}}+\frac1{s^{12}}+\frac2n .
+\]
+Each positive power of $s$ in these denominators is at least $n$ by $\langle1\rangle1$.
+Nonnegativity follows from the same three bounds on the numerators, gaps, and square root.
+
+\step{1}{8} For every $t>0$ and every instance with $n\ge N$ and $n\ge8/t$,
+\[
+ (\dimn H-\dimn X)\ee^{-t\lambda}\le 1/n .
+\]
+\pf Since $s^{17}\ge s\ge n\ge8/t$, $\langle1\rangle5$ gives $t\lambda\ge ts^{18}/4\ge2s$.
+First replace the dimension difference by $\dimn H$ using positivity of the exponential. Then apply
+$\langle1\rangle1$ to bound the new product by $\ee^{s-t\lambda}\le\ee^{-s}$.
+The real exponential series for $s\ge0$ yields $\ee^s\ge1+s\ge n$.
+
+\step{1}{9} For every instance and $t>0$, the trace correction in \textbf{heat} equals
+$\RePart\Tr_X\ee^{-(t/2)\adj J K_0J}$ and is nonnegative.
+\pf Every summand of $K_0$ has left factor $J$ and right factor $\adj J$, so $K_0$ acts as zero on
+$\orth{(\ran J)}$ and as $J(\adj J K_0J)\adj J$ on $\ran J$. By \mref{selector-assembly.heat}
+the trace correction uses this same $K_0$. In the exponential series, the constant term is
+the identity on $\orth{(\ran J)}$ and the remaining terms vanish there. Summing diagonal entries
+in an orthonormal basis adapted to this decomposition proves the identity.
+The position matrix elements of the statement and self-adjointness of $B$ give self-adjointness of each
+$\adj J K^{\mathrm{pos}}_jJ$, hence of their average $\adj J K_0J$. Its exponential at $-t/2$ is the
+adjoint square of its exponential at $-t/4$, whose trace is a sum of squared norms.
+This also gives trace zero if $X=0$. When $m=0$ the empty intersection is $S$.
+
+\step{1}{10} For every $t,\varepsilon>0$ and $c_0,M\in\RR$, the assertion \textbf{heat} holds.
+\pf Let $C_t$ be the constant
+\[
+ C_t=1+\max(M,0)\bigl(t C_E\ee^{t(c_0/2+1)}+2 C_\eta\ee^{tc_0/2}\bigr).
+\]
+Choose $n_0\in\NN$ at least $N,8/t,C_E,C_t/\varepsilon$. For any instance on this tail,
+apply \mref{selector-assembly.heat} with $\kappa_l=c_0$. Use $\langle1\rangle1$ and $\langle1\rangle4$ for
+its parameter hypotheses and the given lower bound on $K_0$. Its first term is at most $1/n$ by
+$\langle1\rangle8$. By $\langle1\rangle7$, $0\le E\le1$, and its second coefficient satisfies
+\[
+ 0\le t E\ee^{t(c_0/2+E)}+2\eta\ee^{tc_0/2}
+ \le \bigl(t C_E\ee^{t(c_0/2+1)}+2 C_\eta\ee^{tc_0/2}\bigr)/n .
+\]
+The assumed trace bound and $\langle1\rangle9$ bound the trace factor by $\max(M,0)$ and ensure it is nonnegative.
+The total is at most $C_t/n\le\varepsilon$. The threshold was chosen using only $\sigma,c_0,M,t,\varepsilon$.
+
+\step{1}{11} For every $\varepsilon>0$ and $T_0\in\RR$, the assertion \textbf{evolution} holds.
+\pf Choose $n_0\ge N$ with $n_0\ge (2 C_\eta+\max(T_0,0)C_E)/\varepsilon$. For any instance on this tail
+and any $t$ with $\abs t\le T_0$, apply \mref{selector-assembly.evolution} using $\langle1\rangle1$
+and $\langle1\rangle4$. The error is at most $2\eta+\abs t E$, which by $\langle1\rangle7$ is at most
+$(2 C_\eta+\max(T_0,0)C_E)/n\le\varepsilon$. This threshold depends only on $\sigma,T_0,\varepsilon$
+and the argument includes the vacuous time interval when $T_0<0$.
+
+\step{1}{12} For every $\varepsilon>0$, the assertion \textbf{band} holds.
+\pf Choose $n_0\ge N$ with $n_0\ge \max(C_E,C_\eta)/\varepsilon$. For every instance on this tail,
+apply \mref{selector-band.band} using $\langle1\rangle1$ and $\langle1\rangle4$. Its idle embedding
+is $I=DJ$ since $\adj JJ=\one_X$. Its bounds on the distance and compression are $\eta$ and $E$,
+both at most $\varepsilon$ by $\langle1\rangle7$. The form bound off the band has coefficient
+$\lambda\ge s^{18}/4$ by $\langle1\rangle5$ and can be decreased to $s^{18}/4$ because squared norms
+are nonnegative. The threshold depends only on $\sigma,\varepsilon$.
+
+\qedstep{1}
+\pf The three threshold choices are those in $\langle1\rangle10$--$\langle1\rangle12$.
+\end{proof}
