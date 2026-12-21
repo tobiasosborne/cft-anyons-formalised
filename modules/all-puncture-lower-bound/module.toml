@@ -2,21 +2,23 @@ id = "all-puncture-lower-bound"
 title = "A lower bound of the ring energy common to all punctures"
 kind = "theorem"
 strand = "limits"
-status = "draft"
+status = "verified"
+accepted_sha256 = "31e10d32abf76d7a7051c7a5ac27810e244fd52fa63fe9fd520ab339c7374168"
 rows = ["L42"]
 source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md", "research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Limits.AllPunctureBound"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.5, 2026-12-21, 7fd27b3"
 notes = '''Module 9 of briefs/l94-lattice.md §4.2, L42 §2 "Bound for L41": inf over k and over all punctures z of the least spectral value of H_k on K_z is finite, hence sup_k ‖σ(e^{-tH_k})‖ < ∞ (briefs/l94.md, notes for the assembly, 6: a bound on arc operators of fixed size is not enough, it must be uniform in the puncture).
 Form (advisor ruling 2026-12-21: cut accepted; applying the outputs to H_k belongs to neutral-ring-heat). The brief lists neutral-ring-heat (item 8: H_k and the neutral bound, (1) of L42) as an input; it does not exist. The module states the categorical content, uniform in the puncture, with the Hamiltonian as data:
 - code: on the ring Hom(F(z), X^{⊗M}) of any puncture with unitary half-braiding, an operator H that leaves the code space K = ⋂_j ker P_j (P_j = (1 − Π)_[j], unit-code-sector) and its orthogonal complement invariant and acts on code vectors f ≫ v_w by one word matrix t (the same for every z) is bounded below by min(λ, μ), λ a lower bound of t, μ one of H on K^⊥. The hypothesis on t is invariant under u ↦ conj u, so it does not depend on the order convention of the inner product.
-  Where the source shows each hypothesis for H_k (X = Y^{⊗m_N}, the letters the unit copies): (i) invariance of K and K^⊥: the review of L41, §2 item (a): "every term of C, G, and B commutes with every P_unused^(j)", the block-local unused projections, which is our P_j; this implies invariance of K and K^⊥ (K^⊥ is the span of the ranges of the P_j). L42 §2 says the weaker "the subspace with an unused summand is invariant under the transition and hopping terms", which with self-adjointness is again invariance of K^⊥ and K. The hypothesis is invariance, not commutation with each P_j, by the first erratum of briefs/l94-lattice.md (a code-preserving arc operator need not commute with the local unused projections). For the gates of L41 §2–§3 commutation with each P_j is unit-code-sector.gate (ruling A1). (ii) one word matrix: L42 §2 "on [the full legal code] the whole energy acts by the same matrix as in the neutral component tensored with the identity on Hom(Fz,1), by the unit bend", L41 §2 "on the full letter code the matrices and rotations are the ordinary spin ones since every bend there moves only units", and in Lean unit-code-ring.arc for each gate. λ is then the neutral code bound: L42 §2 "since the neutral component does by (1)", (1) of L42 (from L40 (4), L41 (2)–(3)); the bound on the neutral letter code itself is the review of L41 §2 (a), second bullet (gap ≥ cN^{-6} by L15 §2). (iii) μ: review of L41 §2 (a), third bullet: on vectors with an unused block Σ_j P_j ≥ 1, s_N^54 C ≥ s_N^54 dominates ‖s_N^20(G − b) + B‖ = O(s_N^21) + O(N^6); in Lean unused-sector.sector with A₁ − ‖X‖, made uniform in z by arc_norm.
+  Where the source shows each hypothesis for H_k (X = Y^{⊗m_N}, the letters the unit copies): (i) invariance of K and K^⊥: the review of L41, §2 item (a): "every term of C, G, and B commutes with every P_unused^(j)", the block-local unused projections, which is our P_j; this implies invariance of K and K^⊥ (K^⊥ is the span of the ranges of the P_j). L42 §2 says the weaker "the subspace with an unused summand is invariant under the transition and hopping terms", which with self-adjointness is again invariance of K^⊥ and K. The hypothesis is invariance, not commutation with each P_j, by the first erratum of briefs/l94-lattice.md (a code-preserving arc operator need not commute with the local unused projections). For the Hamiltonian terms of L41 §2 of matrix-plus-scalar-complement form, commutation with each P_j is unit-code-sector.gate (ruling A1); the first refinement unitary of L41 §3 serves the refinement map, not H_k, and has no such assertion (review 1). (ii) one word matrix: L42 §2 "on [the full legal code] the whole energy acts by the same matrix as in the neutral component tensored with the identity on Hom(Fz,1), by the unit bend", L41 §2 "on the full letter code the matrices and rotations are the ordinary spin ones since every bend there moves only units", and in Lean unit-code-ring.arc for each gate. λ is then the neutral code bound: L42 §2 "since the neutral component does by (1)", (1) of L42 (from L40 (4), L41 (2)–(3)); the common neutral energy floor comes from the full neutral heat comparison L42 (1) at one fixed positive heat time (review 1). (iii) μ: review of L41 §2 (a), third bullet: on vectors with an unused block Σ_j P_j ≥ 1, s_N^54 C ≥ s_N^54 dominates ‖s_N^20(G − b) + B‖ = O(s_N^21) + O(N^6); in Lean unused-sector.sector with A₁ − ‖X‖, made uniform in z by arc_norm.
 - penalty: the instance required by the advisor: the unused penalty Σ_{j<M} P_j satisfies the hypotheses of code with t = 0, μ = 1 (unused-sector.union; the P_j are M-periodic in j by ring-locality.periodic). A Lean example with non-zero unused part: the unit puncture with X = 𝟙 and no unit copies (the whole ring Hom(1,1) = ℂ is unused); in the lattice the unused part is non-zero whenever Y^{⊗m_N} has a summand outside the letters.
 - arc_norm: an arc operator of B on every ring, whatever the puncture, has norm at most c whenever c²·1 − B†B = g†g in End(X^{⊗k}) (arcOp_comp: arcOp (B ≫ B†) = arcOp(B)† arcOp(B); adjoint from ring-locality.adjoint). This makes ‖X‖ of unused-sector, and every polynomial bound of L14 §3 built from arc operators, independent of the puncture.
 - heat: a self-adjoint natural family whose diagonal blocks are all bounded below by m has ‖exp(−tT)‖ ≤ e^{−tm} for t ≥ 0; with σ a *-homomorphism this gives sup_k ‖σ(e^{−tH_k})‖ < ∞.
-The reviewer checks that each hypothesis of code is one that L41's H_k is known to satisfy (advisor, 2026-12-21).
+Review 1 (GPT-6.2 Sol, accept with minors) traced each hypothesis to the source; the Mathlib facts of its steps ⟨1⟩7–⟨1⟩8 (listed in review-1.md) are to be registered as truths before the Lean merge. The reviewer checked that each hypothesis of code is one that L41's H_k is known to satisfy (advisor, 2026-12-21).
 Lean waits for the Lean of unit-word, unit-code-ring and unit-code-sector (tranche unit-code); the statements elaborate with the lean_form of unit-word (scratch/limit/AllPuncture.lean). Helper module, one review.'''
 
 [[input]]
@@ -54,6 +56,10 @@ ref = "unit-word"
 [[input]]
 kind = "definition"
 ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
 
 [[input]]
 kind = "definition"

@@ -1,0 +1,24 @@
+# Review 1 of normal-extension
+
+Reviewer: GPT-6.2 Sol (high). Prover: GPT-6.2 Sol (high). Date 2026-12-21.
+
+Verdict: ACCEPT
+
+## Findings
+
+1. **Minor**, interface notes. Describe the maps as preserving addition, complex scalar multiplication, multiplication and adjoints on $M$, with a common value at $1$. For example, the common value can be the projection onto the first summand for $x\mapsto x\oplus 0$. Describe $D$ as the whole equalizer and its closedness as a consequence of bounded strong continuity.
+2. **Minor**, ⟨1⟩2 and its QED. Register and cite the Mathlib results for the product norm bound, uniqueness of limits and the criterion for closedness by sequences with `\tref`.
+3. **Nit**, statement and ⟨1⟩3–4. Use the registered `\cmt` macro for the nested commutants, for example `\cmt{(\cmt{S})}`. Apply the same convention in the prose.
+
+## Proposed database entries
+
+- `norm_mul_le`, the product norm bound in a seminormed ring. [Mathlib source](/home/tobiasosborne/Projects/cft-anyons-formalised/lean/.lake/packages/mathlib/Mathlib/Analysis/Normed/Ring/Basic.lean:221)
+- `tendsto_nhds_unique`, uniqueness of a limit along a nontrivial filter in a Hausdorff space, and `IsSeqClosed.isClosed`, closedness of a sequentially closed set in a sequential space. [Uniqueness](/home/tobiasosborne/Projects/cft-anyons-formalised/lean/.lake/packages/mathlib/Mathlib/Topology/Separation/Hausdorff.lean:179), [sequential closedness](/home/tobiasosborne/Projects/cft-anyons-formalised/lean/.lake/packages/mathlib/Mathlib/Topology/Defs/Sequences.lean:98)
+
+## Checked
+
+- The statement matches the Lean interface. $H$ and $K$ are complex Hilbert spaces, $M$ is a von Neumann algebra on $H$, and both maps have type $B(H)\to B(K)$. Each map is normal on $M$ and obeys the four algebraic laws there. The hypotheses give equality at $1$, inclusion $S\subseteq M$, equality $S''=M$ and agreement on $S$. The conclusion is agreement on $M$. The private lemma in `SingleCellTransport.lean` has the same hypotheses and conclusion. This is the extension used in the reviewed L62 single-cell identity and L76 circle extension, with generation and the requisite continuity explicit.
+- In ⟨1⟩1–3, membership in $M$ supports all uses of the algebraic laws. In particular $0$ follows by scaling $1$ by zero, and equality at $1$ gives unitality of $D$. A norm limit of elements of $D$ commutes with every member of $M'$ by the product norm estimate, hence is in $M$. Norm convergence gives pointwise convergence and eventual membership in the ball of radius $\lVert b\rVert+1$, which also contains $b$. `IsNormalOn.tendsto_apply` takes precisely this eventual hypothesis and gives norm convergence on every vector of $K$. Uniqueness of each vector limit gives equality of the operators. Twice reversing inclusion in $S\subseteq D\subseteq M$ gives $S''\subseteq D''\subseteq M''$, so $D''=M$.
+- In ⟨1⟩4, `isNormalOn_iff_finite_tests` uses strong operator topologies on both sides. At a given input contraction it gives a finite set of source vectors for one output vector and a positive tolerance. The union is finite and can be enumerated as `Fin n → H`, including `n = 0`. Kaplansky applies to the norm-closed unital star subalgebra $D$ and to the self-adjoint contraction in $D''$. Its output lies in the same unit ball in $M$, and the reversed difference has the same norm. The minimum of the two test tolerances works for both maps. The common output on the approximant bounds the output difference by the sum of two errors strictly less than $\varepsilon/2$ each.
+- In ⟨1⟩5, the positive real scaling preserves self-adjointness, gives norm $\lVert b\rVert/(\lVert b\rVert+1)\le 1$, and cancels using the scalar laws on $M$. In the final step the adjoint conjugates $1/(2i)$ and negates $b-b^*$, so the imaginary part is self-adjoint. Both parts and the scalar multiple used in their sum belong to $M$.
+- If $H=0$, its sole operator is the source unit and equality there suffices. If $K=0$, every output is the sole zero operator. For $S=\varnothing$, $S'=B(H)$ and $S''=\mathbb C1$. Indeed, commuting with each rank-one orthogonal projection preserves every line, and linearity gives a common scalar on independent lines by considering their sum. The zero space gives the same scalar-algebra equality directly. On $M=\mathbb C1$, values on $M$ are fixed by the common value at $1$, even with arbitrary values elsewhere. For $M=B(H)$ the same inclusions give $D''=B(H)$ and the approximation argument works for every self-adjoint contraction. In dimension two, take $S=\{e_{11},e_{12}\}$. Commutation with $e_{11}$ forces a diagonal operator, and commutation with $e_{12}$ forces equal diagonal entries, giving $S''=B(H)$. The laws supply agreement at $e_{21}=e_{12}^*$ and $e_{22}=e_{21}e_{12}$, so agreement extends to all matrices.

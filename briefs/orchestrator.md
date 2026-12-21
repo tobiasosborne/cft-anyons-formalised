@@ -9,6 +9,9 @@ where most of the value and most of the risk sits.
 ## The loop
 
 1. `python3 scripts/pace.py`, `python3 scripts/db.py ready`, `python3 scripts/upstream.py`.
+   `pace.py` reads a cache that T3 refreshes every few minutes while threads run, and prints its age. The live tool
+   `~/.claude/skills/quota/scripts/quota.sh` is rate-limited when several agents call it, so use it only when the
+   cache is over an hour old. The figures are whole percents, so a gap under half a point says nothing.
 2. **Interface.** For each source row, read the note and its review in `~/Projects/cft-anyons/research`
    (never write there). Split it into modules, one result each. Write `modules/<id>/module.toml` with
    named, typed inputs and outputs, and add the database entries it needs. Choose the statement for
