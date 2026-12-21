@@ -5,8 +5,8 @@
 [[definition]]
 id = "circle-net"
 term = "net on the circle"
-statement = '''On a complex Hilbert space $H$, a net on the circle consists of an inclusion-monotone assignment $I\mapsto A(I)$ from the proper arcs $\NetIntervals$ to von Neumann algebras on $H$ (isotony), such that $A(I)$ and $A(J)$ commute elementwise whenever $I$ and $J$ are disjoint (locality), together with a vector $\Omega\in H$ of norm one, the vacuum. No covariance, no positivity and no further property of $\Omega$ is part of the notion. Every local Möbius-covariant net \dref{local-mobius-net} is a net on the circle by forgetting its representation.'''
-notes = '''Upstream L38 §1 and L76 §1 speak of "a net on R/Z with unit vacuum" and then add hypotheses one by one; this entry is that bare object, and each hypothesis is a separate predicate in this file. The circle is the real projective line of proper-circle-arc; a point at t turns is circle-turn-point. The time-zero net of a full theory (L76) is a net on the circle with rotations (circle-net-rotations), not a local Möbius-covariant net, because its rotation generator has no sign.'''
+statement = '''On a complex Hilbert space $H$, a net on the circle consists of an inclusion-monotone assignment $I\mapsto A(I)$ from the proper arcs $\NetIntervals$ to von Neumann algebras on $H$ (isotony), such that $A(I)$ and $A(J)$ commute elementwise whenever $I$ and $J$ are disjoint (locality), together with a vector $\Omega\in H$ of norm one, the vacuum. No covariance, no positivity and no further property of $\Omega$ is part of the notion. Every local Möbius-covariant net \dref{local-mobius-net} is a net on the circle by forgetting its representation (local-mobius-net-to-circle-net).'''
+notes = '''Upstream L38 §1 and L76 §1 speak of "a net on R/Z with unit vacuum" and then add hypotheses one by one; this entry is that bare object, and each hypothesis is a separate predicate in this file. The circle is the real projective line of proper-circle-arc; a point at t turns is circle-turn-point. The time-zero net of a full theory (L76) is a net on the circle with rotations (circle-net-rotations), not a local Möbius-covariant net: L38 §1 and L76 allow a rotation generator of either sign.'''
 lean = "CftAnyons.CircleNet"
 lean_status = "todo"
 uses = ["proper-circle-arc", "local-mobius-net"]
@@ -16,13 +16,26 @@ lean_form = '''structure CircleNet (H : Type*) [NormedAddCommGroup H] [InnerProd
     ∀ a ∈ algebras I, ∀ b ∈ algebras J, Commute a b
   vacuum : H
   vacuum_norm : ‖vacuum‖ = 1
-def LocalMobiusNet.toCircleNet (A : LocalMobiusNet H) : CircleNet H'''
+'''
+
+[[definition]]
+id = "local-mobius-net-to-circle-net"
+term = "the net on the circle underlying a local Möbius-covariant net"
+statement = '''A local Möbius-covariant net \dref{local-mobius-net} gives a net on the circle \dref{circle-net} with the same local algebras and the same vacuum, forgetting the representation, its continuity, covariance, positive energy and the cyclicity of the vacuum.'''
+lean = "CftAnyons.LocalMobiusNet.toCircleNet"
+lean_status = "todo"
+uses = ["circle-net", "local-mobius-net"]
+lean_form = '''def LocalMobiusNet.toCircleNet (A : LocalMobiusNet H) : CircleNet H where
+  algebras := A.algebras
+  locality := A.locality
+  vacuum := A.vacuum
+  vacuum_norm := A.vacuum_norm'''
 
 [[definition]]
 id = "circle-net-irreducible"
 term = "irreducible net on the circle"
 statement = '''A net on the circle $A$ on $H$ is irreducible if every bounded operator on $H$ that commutes with $A(I)$ for every proper arc $I$ is a complex multiple of $\one$, that is $\cmt{\bigl(\bigcup_I A(I)\bigr)}=\CC\one$.'''
-notes = '''L38 §1 says "irreducible" without definition; its review uses $(\bigvee_JA(J))'=\CC1$, which is this, since the commutant of a set equals the commutant of the von Neumann algebra it generates. For a local Möbius-covariant net with unique vacuum this is equivalent to net-vacuum-uniqueness (Kawahigashi–Longo, p. 6); that equivalence is not used.'''
+notes = '''L38 §1 says "irreducible" without definition; its review uses $(\bigvee_JA(J))'=\CC1$, which is this, since the commutant of a set equals the commutant of the von Neumann algebra it generates. For a local Möbius-covariant net, under its axioms, irreducibility of the forgotten net is equivalent to net-vacuum-uniqueness (Guido–Longo, arXiv:hep-th/9505059v1, Prop. 1.2, p. 5); that equivalence is not used.'''
 lean = "CftAnyons.CircleNet.IsIrreducible"
 lean_status = "todo"
 uses = ["circle-net", "commutant"]
@@ -55,14 +68,14 @@ lean_form = '''def IsHaagDual (A : CircleNet H) : Prop :=
 [[definition]]
 id = "circle-net-inner-continuous"
 term = "inner continuity of a net on the circle"
-statement = '''A net on the circle $A$ is inner continuous if for every proper arc $I$ the algebra $A(I)$ is the bicommutant of the union of the $A(J)$ over the proper arcs $J$ whose closure in the circle lies in $I$, that is $A(I)=\bigvee_{\overline J\subseteq I}A(J)$.'''
+statement = '''A net on the circle $A$ is inner continuous if for every proper arc $I$ the algebra $A(I)$ is the bicommutant of the union of the $A(J)$ over the proper arcs $J$ compactly inside $I$ \dref{compactly-inside}, that is $A(I)=\bigvee_{J\Subset I}A(J)$.'''
 notes = '''L38 §1 H4, used as $A(I)=\bigvee_{J\Subset I}A(J)$. The join of von Neumann algebras is written as the bicommutant of the union of their underlying sets, which is the von Neumann algebra they generate because each is closed under adjoints.'''
 lean = "CftAnyons.CircleNet.IsInnerContinuous"
 lean_status = "todo"
-uses = ["circle-net", "commutant"]
+uses = ["circle-net", "commutant", "compactly-inside"]
 lean_form = '''def IsInnerContinuous (A : CircleNet H) : Prop :=
   ∀ I : ProperArc, (A.algebras I : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
-    (⋃ (J : ProperArc) (_ : closure (J : Set (OnePoint ℝ)) ⊆ I), (A.algebras J : Set (H →L[ℂ] H))))'''
+    (⋃ (J : ProperArc) (_ : J.CompactlyInside I), (A.algebras J : Set (H →L[ℂ] H))))'''
 
 [[definition]]
 id = "circle-net-strongly-additive"
@@ -99,29 +112,51 @@ lean_form = '''structure IsRotationCovariant (A : CircleNet H) (R : ℝ → unit
 [[definition]]
 id = "trivial-circle-net"
 term = "trivial net on the circle"
-statement = '''The trivial local Möbius-covariant net on $\CC$ \dref{trivial-mobius-net}, viewed as a net on the circle. It is irreducible, Haag dual, inner continuous and strongly additive, its vacuum is cyclic and separating for every arc, and the constant family $R(x)=\one$ is a rotation group of it.'''
+statement = '''The trivial local Möbius-covariant net on $\CC$ \dref{trivial-mobius-net}, viewed as a net on the circle \dref{local-mobius-net-to-circle-net}. It is irreducible, Haag dual, inner continuous and strongly additive, its vacuum is cyclic and separating for every arc, and the constant family $R(x)=\one$ is a rotation group of it.'''
 lean = "CftAnyons.trivialCircleNet"
 lean_status = "todo"
-uses = ["circle-net", "trivial-mobius-net", "circle-net-irreducible", "circle-net-cyclic-separating", "circle-net-haag-dual", "circle-net-inner-continuous", "circle-net-strongly-additive", "circle-net-rotations"]
+uses = ["circle-net", "trivial-mobius-net", "local-mobius-net-to-circle-net", "circle-net-irreducible", "circle-net-cyclic-separating", "circle-net-haag-dual", "circle-net-inner-continuous", "circle-net-strongly-additive", "circle-net-rotations"]
 lean_form = '''noncomputable def trivialCircleNet : CircleNet ℂ := trivialMobiusNet.toCircleNet'''
 
 [[definition]]
 id = "circle-turn-point"
 term = "point of the circle at a number of turns"
-statement = '''For real $t$, $\TurnPt{t}$ is the point of the compactified real line whose Cayley image is $\ee^{2\pi\ii t}$. So $\TurnPt{0}=0$, $\TurnPt{1/2}=\infty$, $\TurnPt{t}=\tan(\pi t)$ for $\abs{t}<1/2$, $\TurnPt{t+1}=\TurnPt{t}$, and $\NetRot{2\pi s}$ sends $\TurnPt{t}$ to $\TurnPt{t+s}$.'''
+statement = '''For real $t$, $\TurnPt{t}$ is the point of the compactified real line whose Cayley image is $\ee^{2\pi\ii t}$. So $\TurnPt{0}=0$, $\TurnPt{1/2}=\infty$, $\TurnPt{t}$ is the finite chart point $\tan(\pi t)$ for $\abs{t}<1/2$, $\TurnPt{t+1}=\TurnPt{t}$, and $\NetRot{2\pi s}$ sends $\TurnPt{t}$ to $\TurnPt{t+s}$.'''
 lean = "CftAnyons.circleTurnPoint"
 lean_status = "todo"
 uses = ["net-cayley", "net-mobius-rotation", "turn-point-symbol", "euler", "imaginary-unit"]
 lean_form = '''noncomputable def circleTurnPoint (t : ℝ) : OnePoint ℝ := netCayley.symm (Circle.exp (2 * Real.pi * t))'''
 
 [[definition]]
+id = "cell-bin"
+term = "half-open bin of a cell on the circle"
+statement = '''Divide the circle into $M\ge1$ equal cells. The bin of cell $i\in\Zmod{M}$ is the half-open set $\{\TurnPt{t}: i/M\le t<(i+1)/M\}$, with $i$ read as its representative in $\{0,\dots,M-1\}$. The $M$ bins partition the circle, and $\NetRot{2\pi/M}$ sends the bin of $i$ to the bin of $i+1$.'''
+notes = '''Review B3 of audits/2026-12-21-circle-net.md: half-open bins for the membership of cuts (L39 §1), closures of cell arcs for compact support tests (L42 §3).'''
+lean = "CftAnyons.cellBin"
+lean_status = "todo"
+uses = ["circle-turn-point", "ring-sites", "net-mobius-rotation"]
+lean_form = '''noncomputable def cellBin (M : ℕ) [NeZero M] (i : ZMod M) : Set (OnePoint ℝ) :=
+  circleTurnPoint '' Set.Ico ((i.val : ℝ) / M) (((i.val + 1 : ℕ) : ℝ) / M)'''
+
+[[definition]]
+id = "compactly-inside"
+term = "arc compactly inside an arc"
+statement = '''A proper arc $J$ is compactly inside a proper arc $I$, written $J\Subset I$, if the closure of $J$ in the circle is contained in $I$. Between $J\Subset I$ there is a proper arc $K$ with $J\Subset K\Subset I$.'''
+notes = '''D5 of the lattice reading; shared with the tranche limit (supports in L42 §3) and the tranche finite-spins (L39 (5)).'''
+lean = "CftAnyons.ProperArc.CompactlyInside"
+lean_status = "todo"
+uses = ["proper-circle-arc"]
+lean_form = '''def ProperArc.CompactlyInside (J I : ProperArc) : Prop :=
+  closure (J : Set (OnePoint ℝ)) ⊆ (I : Set (OnePoint ℝ))'''
+
+[[definition]]
 id = "cell-arc"
 term = "arc of a run of cells on the circle"
-statement = '''Divide the circle into $M\ge2$ equal cells, cell $i\in\Zmod{M}$ occupying the turns $[i/M,(i+1)/M)$. For $j\in\Zmod{M}$ and $0<k<M$ the arc $\CellArc{M}{k}{j}$ of the $k$ consecutive cells $j,j+1,\dots,j+k-1$ is the proper arc $\{\TurnPt{t}: j/M<t<(j+k)/M\}$, where $j$ is read as its representative in $\{0,\dots,M-1\}$. It is open: it omits the endpoints of the run. Its cells are \dref{cyclic-arc} of $M$, $k$, $j$, and $\NetRot{2\pi/M}$ sends $\CellArc{M}{k}{j}$ to $\CellArc{M}{k}{j+1}$.'''
+statement = '''Divide the circle into $M\ge2$ equal cells, cell $i\in\Zmod{M}$ occupying the turns $[i/M,(i+1)/M)$. For $j\in\Zmod{M}$ and $0<k<M$ the arc $\CellArc{M}{k}{j}$ of the $k$ consecutive cells $j,j+1,\dots,j+k-1$ is the proper arc $\{\TurnPt{t}: j/M<t<(j+k)/M\}$, where $j$ is read as its representative in $\{0,\dots,M-1\}$. It is open: it omits the endpoints of the run. Its cells are \dref{cyclic-arc} of $M$, $k$, $j$: the arc is the interior of the union of their half-open bins \dref{cell-bin}, and its closure is $\{\TurnPt{t}: j/M\le t\le(j+k)/M\}$. $\NetRot{2\pi/M}$ sends $\CellArc{M}{k}{j}$ to $\CellArc{M}{k}{j+1}$, also across the seam $j=M-1$.'''
 notes = '''Doubt 13 of the lattice reading and D5: the source places cells at "a fraction of the circumference" and gives no other definition. The condition $k<M$ keeps the complement of nonempty interior; a run of all $M$ cells would be the circle minus a point, which is not a proper arc. Cell 0 starts at the origin of the real chart and the orientation is counterclockwise, as for the rotations of circle-net-rotations.'''
 lean = "CftAnyons.cellArc"
 lean_status = "todo"
-uses = ["proper-circle-arc", "circle-turn-point", "cyclic-arc", "cell-arc-symbol", "net-mobius-rotation"]
+uses = ["proper-circle-arc", "circle-turn-point", "cyclic-arc", "cell-bin", "cell-arc-symbol", "net-mobius-rotation"]
 lean_form = '''noncomputable def cellArc (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) : ProperArc :=
   ⟨circleTurnPoint '' Set.Ioo ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M), _⟩'''
 
