@@ -69,6 +69,7 @@ import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
+import CftAnyons.Defs.NetDynamics
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.PeriodicBank
 import CftAnyons.Defs.PlaneWave
@@ -411,6 +412,7 @@ import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
