@@ -21,7 +21,7 @@ The boxes of fine_boxes contain the moved cells and may overlap; they are used f
 and a join), not as a tiling (audits/2026-12-21-cylinder-geometry.md). deck_map, closure_lift and subdivision are the
 advisor's D7 ruling (B findings): deck commutation is stated pointwise, the closure of a lifted box is the lift of the
 closed box (locally finite deck translates), and an inner lifted arc is cut into N equal closed cells of mesh below ε
-(the cut points are handled by repeated strong additivity in the assembly). Reviewed (more than 20 steps).'''
+(the cut points are handled by repeated strong additivity in the assembly). Reviewed (more than 20 steps). Hypotheses that the outputs do not use were dropped (prover's report, 2026-12-21): the sizes in subset_deck and causal_complement (a side ≥ 2π makes both sides of causal_complement empty), continuity in causal_complement_image (strictly increasing surjections are homeomorphisms), α₁ ≤ β₁ in fine_boxes and subdivision.'''
 
 [[input]]
 kind = "definition"
@@ -49,28 +49,26 @@ lean = "CftAnyons.cylinderDeck_disjoint"
 
 [[output]]
 name = "subset_deck"
-type = '''{pR qR pL qL pR' qR' pL' qL' : ℝ} (hR : pR < qR) (hL : pL < qL) (hL' : qL' - pL' ≤ 2 * Real.pi)
+type = '''{pR qR pL qL pR' qR' pL' qL' : ℝ} (hL' : qL' - pL' ≤ 2 * Real.pi)
     (h : Set.Ioo pR qR ×ˢ Set.Ioo pL qL ⊆ cylinderLift (Set.Ioo pR' qR' ×ˢ Set.Ioo pL' qL')) :
     ∃ k : ℤ, Set.Ioo pR qR ×ˢ Set.Ioo pL qL ⊆ cylinderDeck k '' (Set.Ioo pR' qR' ×ˢ Set.Ioo pL' qL')'''
-statement = '''Let $P=(p_R,q_R)\times(p_L,q_L)$ be a nonempty box and $P'=(p_R',q_R')\times(p_L',q_L')$ a box with $q_L'-p_L'\le2\pi$. If $P\subset\bigcup_k\delta^kP'$ \dref{cylinder-double-cone}, then $P\subset\delta^kP'$ for some integer $k$.'''
+statement = '''Let $P=(p_R,q_R)\times(p_L,q_L)$ be a box and $P'=(p_R',q_R')\times(p_L',q_L')$ a box with $q_L'-p_L'\le2\pi$. If $P\subset\bigcup_k\delta^kP'$ \dref{cylinder-double-cone}, then $P\subset\delta^kP'$ for some integer $k$.'''
 lean = "CftAnyons.exists_subset_cylinderDeck_of_subset_cylinderLift"
 
 [[output]]
 name = "causal_complement"
-type = '''{pR qR pL qL : ℝ} (hR : pR < qR) (hR' : qR - pR < 2 * Real.pi) (hL : pL < qL)
-    (hL' : qL - pL < 2 * Real.pi) :
+type = '''{pR qR pL qL : ℝ} (hR : pR < qR) (hL : pL < qL) :
     cylinderCausalCompl (cylinderLift (Set.Ioo pR qR ×ˢ Set.Ioo pL qL)) =
       cylinderLift (Set.Ioo (qR - 2 * Real.pi) pR ×ˢ Set.Ioo qL (pL + 2 * Real.pi))'''
-statement = '''For a box $P=(p_R,q_R)\times(p_L,q_L)$ with both lengths in $(0,2\pi)$, the causal complement \dref{cylinder-causal-complement} of $\bigcup_k\delta^kP$ is $\bigcup_k\delta^k\big((q_R-2\pi,p_R)\times(q_L,p_L+2\pi)\big)$.'''
+statement = '''For a nonempty box $P=(p_R,q_R)\times(p_L,q_L)$, the causal complement \dref{cylinder-causal-complement} of $\bigcup_k\delta^kP$ is $\bigcup_k\delta^k\big((q_R-2\pi,p_R)\times(q_L,p_L+2\pi)\big)$.'''
 lean = "CftAnyons.cylinderCausalCompl_cylinderLift"
 
 [[output]]
 name = "causal_complement_image"
-type = '''{φR φL : ℝ → ℝ} (hR : StrictMono φR) (hL : StrictMono φL) (hcR : Continuous φR)
-    (hcL : Continuous φL) (hsR : Function.Surjective φR) (hsL : Function.Surjective φL)
+type = '''{φR φL : ℝ → ℝ} (hR : StrictMono φR) (hL : StrictMono φL) (hsR : Function.Surjective φR) (hsL : Function.Surjective φL)
     (S : Set (ℝ × ℝ)) :
     cylinderCausalCompl (Prod.map φR φL '' S) = Prod.map φR φL '' cylinderCausalCompl S'''
-statement = '''Let $\varphi_R,\varphi_L$ be continuous strictly increasing surjections of $\mathbb R$ and $g=\varphi_R\times\varphi_L$. For every $S\subset\mathbb R^2$ the causal complement \dref{cylinder-causal-complement} of $gS$ is $g$ of the causal complement of $S$.'''
+statement = '''Let $\varphi_R,\varphi_L$ be strictly increasing surjections of $\mathbb R$ and $g=\varphi_R\times\varphi_L$. For every $S\subset\mathbb R^2$ the causal complement \dref{cylinder-causal-complement} of $gS$ is $g$ of the causal complement of $S$.'''
 lean = "CftAnyons.cylinderCausalCompl_image"
 
 [[output]]
@@ -93,12 +91,12 @@ lean = "CftAnyons.equal_box_eq_translate_timeZeroDiamond"
 [[output]]
 name = "fine_boxes"
 type = '''{φR φL : ℝ → ℝ} (hR : StrictMono φR) (hL : StrictMono φL) (hcR : Continuous φR)
-    (hcL : Continuous φL) {α α₁ β₁ β : ℝ} (h₁ : α < α₁) (h₂ : α₁ ≤ β₁) (h₃ : β₁ < β) :
+    (hcL : Continuous φL) {α α₁ β₁ β : ℝ} (h₁ : α < α₁) (h₃ : β₁ < β) :
     ∃ ε > 0, ∀ c d, α₁ ≤ c → c < d → d ≤ β₁ → d - c < ε →
       ∃ α' β' s : ℝ, α' < β' ∧
         closure ((· + (s, s)) '' timeZeroDiamond α' β') ⊆ Prod.map φR φL '' timeZeroDiamond α β ∧
         Prod.map φR φL '' closure (timeZeroDiamond c d) ⊆ (· + (s, s)) '' timeZeroDiamond α' β''''
-statement = '''Let $\varphi_R,\varphi_L$ be continuous and strictly increasing, $g=\varphi_R\times\varphi_L$, and $\alpha<\alpha_1\le\beta_1<\beta$. There is $\varepsilon>0$ such that for all $\alpha_1\le c<d\le\beta_1$ with $d-c<\varepsilon$ there are $\alpha'<\beta'$ and $s$ such that the time translate by $s$ of the lifted time-zero diamond \dref{time-zero-diamond} of $(\alpha',\beta')$ has closure inside $g\tilde O_{(\alpha,\beta)}$ and contains $g$ of the closure of $\tilde O_{(c,d)}$.'''
+statement = '''Let $\varphi_R,\varphi_L$ be continuous and strictly increasing, $g=\varphi_R\times\varphi_L$, and $\alpha<\alpha_1$, $\beta_1<\beta$. There is $\varepsilon>0$ such that for all $\alpha_1\le c<d\le\beta_1$ with $d-c<\varepsilon$ there are $\alpha'<\beta'$ and $s$ such that the time translate by $s$ of the lifted time-zero diamond \dref{time-zero-diamond} of $(\alpha',\beta')$ has closure inside $g\tilde O_{(\alpha,\beta)}$ and contains $g$ of the closure of $\tilde O_{(c,d)}$.'''
 lean = "CftAnyons.exists_fine_equal_boxes"
 
 [[output]]
@@ -119,9 +117,9 @@ lean = "CftAnyons.closure_cylinderLift"
 
 [[output]]
 name = "subdivision"
-type = '''{α₁ β₁ ε : ℝ} (h : α₁ < β₁) (hε : 0 < ε) :
+type = '''{α₁ β₁ ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, 0 < N ∧ (β₁ - α₁) / N < ε ∧
       Set.Icc α₁ β₁ = ⋃ i ∈ Finset.range N,
         Set.Icc (α₁ + i * ((β₁ - α₁) / N)) (α₁ + (i + 1) * ((β₁ - α₁) / N))'''
-statement = '''For real $\alpha_1<\beta_1$ and $\varepsilon>0$ there is $N\ge1$ with $(\beta_1-\alpha_1)/N<\varepsilon$, and $[\alpha_1,\beta_1]$ is the union of the $N$ closed cells $[\alpha_1+ih,\alpha_1+(i+1)h]$, $h=(\beta_1-\alpha_1)/N$, $0\le i<N$.'''
+statement = '''For real $\alpha_1,\beta_1$ and $\varepsilon>0$ there is $N\ge1$ with $(\beta_1-\alpha_1)/N<\varepsilon$, and $[\alpha_1,\beta_1]$ is the union of the $N$ closed cells $[\alpha_1+ih,\alpha_1+(i+1)h]$, $h=(\beta_1-\alpha_1)/N$, $0\le i<N$.'''
 lean = "CftAnyons.exists_fine_subdivision"

@@ -2,15 +2,29 @@ id = "wot-compact-ball"
 title = "The closed balls of the bounded operators are compact in the weak operator topology"
 kind = "lemma"
 strand = "limits"
-status = "open"
+status = "verified"
+accepted_sha256 = "c3b6e022c36b45b2804cbb446a2b5d8b9fc372295d4ae9c02a28b33fcf69a89c"
 rows = ["L42"]
 source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.ForMathlib.WotCompactBall"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.5, 2026-12-21, 2b81c77"
 notes = '''The review of L42 §3 takes "every weak operator cluster point in the bounded ball"; doubt 8 of briefs/l94-lattice.md. Mathlib v4.36.0 has the weak operator topology (ContinuousLinearMapWOT, Mathlib/Analysis/LocallyConvex/WeakOperatorTopology.lean and Mathlib/Analysis/InnerProductSpace/WeakOperatorTopology.lean) but not this compactness (checked 2026-12-21: no IsCompact statement in either file).
 Proof route: an ultrafilter on the ball has a limit ⟨y, X x⟩ → B(x, y) in each closed disc of radius r‖x‖‖y‖; B is sesquilinear and bounded by r, so B(x, y) = ⟨y, X x⟩ for an operator X of norm at most r (continuousLinearMapOfBilin, Mathlib/Analysis/InnerProductSpace/Dual.lean); the ultrafilter converges to X in the WOT (ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto). Or Tychonoff on the product of discs and closedness of the image. A general fact for ForMathlib.'''
+
+[[input]]
+kind = "truth"
+ref = "mathlib-ultrafilter-lemma"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-inner-product-inequalities"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-wot-coefficients"
 
 [[output]]
 name = "main"

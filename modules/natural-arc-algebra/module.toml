@@ -1,0 +1,113 @@
+id = "natural-arc-algebra"
+title = "Arc subalgebras of natural families: isotony, commutation and one gate"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["W18"]
+source_files = ["research/periodic-bank.md", "research/annulus-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.NaturalArcAlgebra"
+notes = '''The arc algebras $\ArcAlg{M}{I}$ of A2 (1) transferred to the algebra of natural families
+(\dref{arc-subalgebra}), and the one-gate step of the proof of W18 item 7 in periodic-bank.md: for a gate $W$ in the arc
+algebra of an arc $J'$ and $A$ in that of $J$, $WAW^*=A$ if the arcs are disjoint, and otherwise $WAW^*$ lies in the algebra of
+$J\cup J'$ when that arc is proper. Here it is stated as one enlargement: a unitary gate of any width $g\ge1$ maps the algebra of
+the arc of $m$ cells from $i$ into that of the arc of $m+2(g-1)$ cells from $i-(g-1)$, when that arc is proper. Arcs are given by
+a start in $\ZZ/M$ (zero-based, \dref{cyclic-arc}) and a length, so arcs across the seam are included in all three outputs.
+Isotony needs the larger arc proper: on the full ring a rotated postcomposition is not a postcomposition. The layer count of
+item 7 is an induction on these outputs and belongs to the user (angular collars). Hypotheses on arcs are on the cell sets
+cyclicArc, not on cellArc; the two agree for proper arcs (cell-arc).'''
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "ring-locality.shift"
+type = '''∀ (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + 1) T ∘ₗ (ringRotation z Y Y' M).toLinearMap =
+    (ringRotation z Y Y' M).toLinearMap ∘ₗ arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "ring-locality.commute"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {m n m' n' M : ℕ} [NeZero M] (h : m + n = M) (h' : m' + n' = M) (i j : ℤ) (S : tensorPow Y m ⟶ tensorPow Y m)
+  (T : tensorPow Y m' ⟶ tensorPow Y m'), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
+  Commute (arcOp z Y Y' h i S) (arcOp z Y Y' h' j T)'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[output]]
+name = "mono"
+type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+  (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M), m' < M →
+  cyclicArc M m i ⊆ cyclicArc M m' j → arcSubalgebra Y Y' h i ≤ arcSubalgebra Y Y' h' j'''
+statement = '''Isotony. If the arc of $m$ cells from $i$ lies in a proper arc of $m'<M$ cells from $j$, then the arc subalgebra
+of the first is contained in that of the second, also when either arc crosses the seam.'''
+lean = "CategoryTheory.Center.arcSubalgebra_mono"
+
+[[output]]
+name = "commute"
+type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+  (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
+  ∀ S ∈ arcSubalgebra Y Y' h i, ∀ T ∈ arcSubalgebra Y Y' h' j, Commute S T'''
+statement = '''Natural families in the arc subalgebras of two disjoint arcs commute.'''
+lean = "CategoryTheory.Center.commute_of_mem_arcSubalgebra"
+
+[[output]]
+name = "gate"
+type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {g ng m nm m' n' M : ℕ} [NeZero M]
+  (hg : g + ng = M) (hm : m + nm = M) (h' : m' + n' = M) (j i : ZMod M), 1 ≤ g →
+  m' = m + 2 * (g - 1) → m' < M →
+  ∀ W ∈ arcSubalgebra Y Y' hg j, W ∈ unitary (naturalFamilyAlgebra C Y M) →
+  ∀ A ∈ arcSubalgebra Y Y' hm i, W * A * star W ∈ arcSubalgebra Y Y' h' (i - ((g - 1 : ℕ) : ZMod M))'''
+statement = '''One gate. Let $W$ be a unitary in the arc subalgebra of an arc of $g\ge1$ cells and $A$ in that of the arc of $m$
+cells from $i$. If $m+2(g-1)<M$, then $WAW^*$ lies in the arc subalgebra of the arc of $m+2(g-1)$ cells from $i-(g-1)$.'''
+lean = "CategoryTheory.Center.unitary_conj_mem_arcSubalgebra"

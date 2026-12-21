@@ -1,0 +1,127 @@
+id = "bank-gathering"
+title = "The gathering map of a slot word: unitarity, slide lemma, vacuum slice and padding"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "e103048f6c788e7e72e5ec6f7eff47614fb49ba026ebe9d6a8c84eb98ce6b5c0"
+rows = ["W10"]
+source_files = ["research/anyon-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.BankGathering"
+prover = "GPT-6.2 Sol"
+reviewer = "GPT-6.2 Sol"
+statements_checked = "Claude Opus 5.5, 2026-12-21, b0633ac"
+notes = '''W10 items (3), (4) and (5) of anyon-bank.md, restricted to the gathering map $\gath{w}$ and the detail insertion
+$\dins{w}$: the unitarity of $\gath{w}$ in (3), the slide lemma of the proof of (3), the identity $\gath{w}\dins{w}=\one\otimes
+i^{\otimes K}$ of the proof of (4) and the padding formula of (5). The ordered maps $V_S$, $V_U$ of items (1)-(2), the fusion
+decomposition of (3), the detail projections of (4) and the map $\alpha$ of (5) are not part of this module: bank-embedding
+uses only the gathering map. Conventions. A slot word is a `List Bool`, `true` a coarse slot ($c$) and `false` a detail slot
+($d$). The site is an object $D=(Y,e)$ of the unitary centre, so the half-braiding is unitary by the type, and the detail block
+is the tensor power $D^{\otimes K}$ in the centre, whose half-braiding is the source's $e^{(K)}$. Lean's gathering map recurses on
+the first letter, the source's on the last; the two agree by the slide lemma, which is stated for every split. The vacancy
+$i\colon\funit\to D$ is any morphism of the centre; this is the source's centrality $e_W(i\otimes\one_W)=\one_W\otimes i$. The
+vacuum slice does not need $i$ isometric, so `IsCentralVacancy` is not assumed. Padding is stated for every split $w=uvx$, with
+no assumption on the first or last letters. Mathlib's categories are not strict: associators are written with ⊗≫, and the
+identifications $Y^{\otimes a}\otimes Y^{\otimes b}\cong Y^{\otimes(a+b)}$ with tensorPowIso. In slide the identity
+morphism in front of (tensorPowIso D hK).hom.hom.f only fixes the syntactic form of its source for ⊗≫.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "gathering-map-raw"
+
+[[input]]
+kind = "definition"
+ref = "gathering-map"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion-raw"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "vacancy-power"
+
+[[output]]
+name = "unitary"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (u : List Bool) {M N K : ℕ} (hM : u.length = M)
+  (hN : u.count true = N) (hK : u.count false = K),
+  gather D u hM hN hK ≫ (gather D u hM hN hK)† = 𝟙 _ ∧ (gather D u hM hN hK)† ≫ gather D u hM hN hK = 𝟙 _'''
+statement = '''For an object $D=(Y,e)$ of the unitary centre and a slot word $w$ with $M$ letters, $N$ coarse and $K$ detail,
+the gathering map $\gath{w}\colon Y^{\otimes M}\to Y^{\otimes N}\otimes Y^{\otimes K}$ is unitary.'''
+lean = "CategoryTheory.Center.gather_unitary"
+
+[[output]]
+name = "slide"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (u v : List Bool) {M N K : ℕ} (hM : u.length + v.length = M)
+  (hN : u.count true + v.count true = N) (hK : u.count false + v.count false = K),
+  gather D (u ++ v) (by rw [List.length_append, hM]) (by rw [List.count_append, hN]) (by rw [List.count_append, hK]) =
+    (tensorPowIso D.obj.1 hM).inv ≫ (gather D u rfl rfl rfl ⊗ₘ gather D v rfl rfl rfl) ⊗≫
+      tensorPow D.obj.1 (u.count true) ◁
+        ((tensorPow D (u.count false)).obj.2.β (tensorPow D.obj.1 (v.count true))).hom ▷
+          (tensorPow D (v.count false)).obj.1 ⊗≫
+      ((tensorPowIso D.obj.1 hN).hom ⊗ₘ
+        (𝟙 ((tensorPow D (u.count false)).obj.1 ⊗ (tensorPow D (v.count false)).obj.1) ≫ (tensorPowIso D hK).hom.hom.f))'''
+statement = '''Slide lemma. For slot words $u,v$,
+$\gath{uv}=(\one_{Y^{\otimes N_u}}\otimes e^{(K_u)}_{Y^{\otimes N_v}}\otimes\one_{Y^{\otimes K_v}})(\gath{u}\otimes\gath{v})$, where $N_u,K_u$
+count the coarse and detail letters of $u$ and $e^{(k)}$ is the half-braiding of $D^{\otimes k}$.'''
+lean = "CategoryTheory.Center.gather_append"
+
+[[output]]
+name = "vacuum_slice"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (i : 𝟙_ (Center C) ⟶ D.obj) (u : List Bool) {M N K : ℕ}
+  (hM : u.length = M) (hN : u.count true = N) (hK : u.count false = K),
+  detailInsertion D.obj.1 i.f u hM hN ≫ gather D u hM hN hK = (ρ_ _).inv ≫ tensorPow D.obj.1 N ◁ (vacancyPow D i K).f'''
+statement = '''For a morphism $i\colon\funit\to D$ of the centre, $\gath{w}\dins{w}=\one_{Y^{\otimes N}}\otimes i^{\otimes K}$.'''
+lean = "CategoryTheory.Center.detailInsertion_gather"
+
+[[output]]
+name = "padding"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (u v x : List Bool) {M N K Mv Nv Kv : ℕ}
+  (hM : u.length + v.length + x.length = M) (hN : u.count true + v.count true + x.count true = N)
+  (hK : u.count false + v.count false + x.count false = K)
+  (hMv : v.length = Mv) (hNv : v.count true = Nv) (hKv : v.count false = Kv)
+  (T : tensorPow D.obj.1 Nv ⟶ tensorPow D.obj.1 Nv),
+  gather D (u ++ v ++ x) (by simp only [List.length_append, hM]) (by simp only [List.count_append, hN])
+      (by simp only [List.count_append, hK]) ≫
+    ((whiskerLeftIso (tensorPow D.obj.1 (u.count true)) (tensorPowIso D.obj.1 (rfl : Nv + x.count true = _)) ≪≫
+          tensorPowIso D.obj.1 (by omega : u.count true + (Nv + x.count true) = N)).inv ≫
+        tensorPow D.obj.1 (u.count true) ◁ T ▷ tensorPow D.obj.1 (x.count true) ≫
+        (whiskerLeftIso (tensorPow D.obj.1 (u.count true)) (tensorPowIso D.obj.1 (rfl : Nv + x.count true = _)) ≪≫
+          tensorPowIso D.obj.1 (by omega : u.count true + (Nv + x.count true) = N)).hom) ▷ (tensorPow D K).obj.1 ≫
+    (gather D (u ++ v ++ x) (by simp only [List.length_append, hM]) (by simp only [List.count_append, hN])
+      (by simp only [List.count_append, hK]))† =
+  (whiskerLeftIso (tensorPow D.obj.1 u.length) (tensorPowIso D.obj.1 (rfl : Mv + x.length = _)) ≪≫
+      tensorPowIso D.obj.1 (by omega : u.length + (Mv + x.length) = M)).inv ≫
+    tensorPow D.obj.1 u.length ◁
+      (gather D v hMv hNv hKv ≫ T ▷ (tensorPow D Kv).obj.1 ≫ (gather D v hMv hNv hKv)†) ▷ tensorPow D.obj.1 x.length ≫
+    (whiskerLeftIso (tensorPow D.obj.1 u.length) (tensorPowIso D.obj.1 (rfl : Mv + x.length = _)) ≪≫
+      tensorPowIso D.obj.1 (by omega : u.length + (Mv + x.length) = M)).hom'''
+statement = '''Padding. Write $w=uvx$ and let $T_v\in\End(Y^{\otimes N_v})$. Then
+$\adj{\gath{w}}\big((\one_{Y^{\otimes N_u}}\otimes T_v\otimes\one_{Y^{\otimes N_x}})\otimes\one_{Y^{\otimes K}}\big)\gath{w}
+=\one_{Y^{\otimes|u|}}\otimes\adj{\gath{v}}(T_v\otimes\one_{Y^{\otimes K_v}})\gath{v}\otimes\one_{Y^{\otimes|x|}}$, for every split,
+including words that begin or end with detail slots.'''
+lean = "CategoryTheory.Center.gather_conj_padding"

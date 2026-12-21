@@ -1,0 +1,151 @@
+\modulehead{unit-isotypic-unitary}{Unit copies extend to a unitary that fixes the rest}
+\begin{statement}
+\texttt{extend}. Let \(\cat\) be a unitary fusion category
+(\dref{unitary-fusion-category}), \(X\) an object, \(k\in\NN\), and
+\(v_b,w_b\colon\funit\to X\), \(b\in\upto k\), two families of
+orthonormal copies of the unit (\dref{unit-copies}). There is a unitary
+automorphism \(U\) of \(X\) with \(v_b\gg U.\mathrm{hom}=w_b\) for every
+\(b\), and \(g\gg U.\mathrm{hom}=g\) for every morphism \(g\colon s\to X\)
+from a simple object \(s\) not isomorphic to \(\funit\).
+\end{statement}
+\begin{proof}
+Write \(f\gg g\) for first \(f\), then \(g\).
+
+\step{1}{1} Every nonzero map between simple objects is an isomorphism.
+\pf Kernels exist by \dref{unitary-fusion-category}. The kernel inclusion
+of a nonzero map between simples is monic into its simple source. If
+the inclusion were nonzero, simplicity would make it invertible,
+forcing the map to be zero. Thus the kernel inclusion is zero. The
+difference of any two maps equalised by the original map factors
+through this zero inclusion, so the original map is monic. It is
+nonzero and its target is simple, which gives invertibility. In Lean
+this argument is \texttt{CategoryTheory.isIso\_of\_hom\_simple}.
+
+\step{1}{2} Every \(a\in\End{\funit}\) has a unique expression
+\(a=z\one_{\funit}\) with \(z\in\CC\).
+\pf By \dref{unitary-fusion-category} the unit is simple and
+\(\End{\funit}\) is finite-dimensional. Its identity is nonzero
+by simplicity, so the linear map \(g\mapsto g\gg a\) on this space
+has an eigenvalue \(z\) with nonzero eigenvector \(g\)
+(\texttt{Module.End.exists\_eigenvalue}).
+Then \(g\gg(a-z\one_{\funit})=0\). Cancel \(g\) by
+\(\langle1\rangle1\). Nonvanishing of the identity gives uniqueness.
+
+Let \(H=\Hom{\funit}{X}\) and let \(\ip fg\) be the unique scalar from
+\(\langle1\rangle2\) for \(g\gg\adj f\).
+
+\step{1}{3} The scalar form makes \(H\) a finite-dimensional complex
+inner product space, and \(v,w\) are orthonormal families in it.
+\step{2}{1} The form is conjugate linear in its first slot, linear in
+its second slot, and Hermitian.
+\pf Use bilinearity of composition, conjugate linearity and additivity
+of the dagger from \dref{unitary-fusion-category}, reversal of composition
+and involutivity from \dref{dagger-category}, and uniqueness from
+\(\langle1\rangle2\).
+\step{2}{2} For each \(f\in H\), \(\ip ff\) is real and nonnegative,
+and \(\ip ff=0\) implies \(f=0\).
+\pf The positive dagger in \dref{unitary-fusion-category} writes
+\(f\gg\adj f=a\gg\adj a\) for an endomorphism \(a\) of \(\funit\).
+Write \(a=z\one_{\funit}\) by \(\langle1\rangle2\). Conjugate
+linearity, the dagger of the identity and bilinearity give
+\(\ip ff=z\conj z\). If this is zero, then \(f\gg\adj f=0\),
+so the positive dagger gives \(f=0\).
+\qedstep{2}
+\pf The two substeps give a local \texttt{InnerProductSpace.Core}.
+Use its \texttt{toNormedAddCommGroup} for the normed group and pass
+its \texttt{toCore} to \texttt{InnerProductSpace.ofCore}.
+Finite dimensionality is supplied by
+\dref{unitary-fusion-category}. By the definition of the form and
+\dref{unit-copies}, the inner products of the input vectors are one on
+the diagonal and zero off it.
+
+\step{1}{4} Let \(d=\dimn H\). There are orthonormal bases
+\((e_i)_{i\in\upto d}\) and \((h_i)_{i\in\upto d}\) such that,
+on the first \(k\) indices, \(e_b=v_b\) and \(h_b=w_b\).
+\pf By \(\langle1\rangle3\), either family is linearly independent,
+so \(k\le d\). Regard each family as indexed by the subset of
+\(\upto d\) consisting of the first \(k\) indices. Apply
+\texttt{Orthonormal.exists\_orthonormalBasis\_extension\_of\_card\_eq}
+to each family on that subset, extending the family by zero outside it
+to supply the family on all of \(\upto d\). For \(k=0\) the subset is
+empty, and for \(d=0\) the resulting bases are empty.
+
+\step{1}{5} Take simple summands \(S_j\) and maps \(u_j\colon S_j\to X\)
+with
+\[
+ u_j\gg\adj{u_j}=\one_{S_j},\qquad
+ u_j\gg\adj{u_l}=0\ (j\ne l),\qquad
+ \sum_j\adj{u_j}\gg u_j=\one_X .
+\]
+If two endomorphisms of \(X\) agree after precomposition by every
+\(u_j\), they are equal.
+\pf Take the summands and equations from
+\mref{orthogonal-decomposition.decomposition}. For the test, precompose
+the \(j\)-th equality by \(\adj{u_j}\), sum, and apply the last equation
+using additivity of composition.
+
+Let \(J\) consist of the indices \(j\) for which \(S_j\) is not
+isomorphic to \(\funit\), and let \(Q=\sum_{j\in J}\adj{u_j}\gg u_j\).
+
+\step{1}{6} One has \(\adj Q=Q\), \(Q\gg Q=Q\), and
+\(u_j\gg Q=u_j\) if \(j\in J\), zero otherwise. For all \(f\in H\),
+\(f\gg Q=0\) and \(Q\gg\adj f=0\).
+\pf The dagger laws from \dref{dagger-category} and its additivity
+from \dref{unitary-fusion-category} give \(\adj Q=Q\).
+Distribute composition over the sum and use the diagonal and
+off-diagonal equations of \(\langle1\rangle5\) for \(u_j\gg Q\).
+This gives \(Q\gg Q=Q\) term by term. For \(j\in J\) the map
+\(f\gg\adj{u_j}\) from \(\funit\) to \(S_j\) is zero by
+\(\langle1\rangle1\), so every summand of \(f\gg Q\) is zero.
+Dagger this equality to give \(Q\gg\adj f=0\).
+
+\step{1}{7} For every orthonormal basis \(p\) of \(H\), let
+\(P_p=\sum_i\adj{p_i}\gg p_i\). Then \(P_p+Q=\one_X\).
+\step{2}{1} For all \(f\in H\), \(f\gg P_p=f\).
+\pf Expand the sum using the form defined in \(\langle1\rangle3\)
+and bilinearity of composition. This gives
+\(\sum_i\ip{p_i}{f}p_i\). In the expansion of \(f\) in the basis \(p\),
+orthonormality gives \(\ip{p_i}{f}\) as the \(i\)-th coefficient,
+so the sum is \(f\) (\texttt{OrthonormalBasis.sum\_repr'}).
+\step{2}{2} For \(j\notin J\), \(u_j\gg P_p=u_j\), and for \(j\in J\),
+\(u_j\gg P_p=0\).
+\pf If \(j\notin J\), choose an isomorphism \(\funit\cong S_j\).
+Apply \(\langle2\rangle1\) to its forward map followed by \(u_j\)
+and cancel the isomorphism on the left. If \(j\in J\), all the factors
+\(u_j\gg\adj{p_i}\) vanish by \(\langle1\rangle1\).
+\qedstep{2}
+\pf By \(\langle2\rangle2\) and \(\langle1\rangle6\),
+\(u_j\gg(P_p+Q)=u_j\) for every \(j\). Use the equality test
+of \(\langle1\rangle5\).
+
+Let \(T=\sum_{i\in\upto d}\adj{e_i}\gg h_i+Q\).
+
+\step{1}{8} The inverse of \(T\) is \(\adj T\).
+\pf Daggering the sum with \(\langle1\rangle6\) gives
+\(\adj T=\sum_i\adj{h_i}\gg e_i+Q\). In \(T\gg\adj T\) and
+\(\adj T\gg T\), the cross terms with \(Q\) vanish by
+\(\langle1\rangle6\) and the repeated \(Q\) contributes \(Q\).
+For \(T\gg\adj T\), orthonormality of \(h\) from \(\langle1\rangle4\)
+makes \(h_i\gg\adj{h_j}\) the identity on the diagonal and zero off it,
+so the double sum is \(P_e\). For \(\adj T\gg T\), orthonormality of \(e\)
+gives the same diagonal reduction with \(e_i\gg\adj{e_j}\), leaving
+\(P_h\). Both composites are therefore \(\one_X\) by
+\(\langle1\rangle7\).
+
+\step{1}{9} For every \(b\in\upto k\), \(v_b\gg T=w_b\).
+\pf Replace \(v_b\) by \(e_b\) by \(\langle1\rangle4\). The
+\(Q\) term vanishes by \(\langle1\rangle6\), and orthonormality
+of \(e\) makes the sum equal to \(h_b=w_b\).
+
+\step{1}{10} For every simple \(s\) not isomorphic to \(\funit\) and
+every \(g\colon s\to X\), \(g\gg T=g\).
+\pf Each \(g\gg\adj{e_i}\) is zero by \(\langle1\rangle1\), so
+\(g\gg T=g\gg Q\) and \(g\gg P_e=0\). By \(\langle1\rangle7\),
+\(g\gg Q=g\).
+
+\qedstep{1}
+\pf Use \(T\) and its inverse from \(\langle1\rangle8\) as the two
+maps of \(U\). The inverse is the dagger, which gives
+\texttt{Iso.IsUnitary}. Apply \(\langle1\rangle9\) and
+\(\langle1\rangle10\).
+\end{proof}
