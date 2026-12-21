@@ -1,0 +1,84 @@
+id = "single-cell-transport"
+title = "A transporter acting on one cell conjugates the pasted representation by a localised endomorphism"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L62", "L76"]
+source_files = ["research/chiral-cells.md", "research/rational-time-zero.md", "research/reviews/chiral-cells.md", "research/reviews/rational-time-zero.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.SingleCellTransport"
+prover = ""
+reviewer = ""
+notes = '''L62 §1 identity (1), used again in L76 §3 (continuum module 3 of briefs/l94-continuum.md), on abstract data,
+for the line restriction. The pasted representation λ = π_P of L38 §§2–3 on a finite tensor power K of H is replaced by
+what the proof uses of it: λ is a locally normal representation of the line restriction on K, and ι : B(H) → B(K) is
+the unital *-homomorphism that places an operator on copy x. With real points x₁ < x₂ < x₃ < x₄, the source's
+K = (x−r_x, y+r_y) is (x₁,x₄), the core C = (x+r_x, y−r_y) is (x₂,x₃), and the middles are (x₁,x₂), (x₃,x₄). The three
+hypotheses on λ: (core) λ = ι on A(C): "on A(C) the representation acts on the copy indexed by x alone"; (middles)
+λ(A(m)) commutes with ι(A(m)′): this is L38's "Ad W(A(J)) ⊂ A(J) ⊗̄ A(J)" on the two copies of the middle m, and
+for L76 an extension net B it is "u commutes with the full B(m)" (the abstraction point named in the continuum
+reading); (outside) λ(A(L)) commutes with ι(B(H)) for bounded L disjoint from (x₁,x₄): the charts that touch copy x use
+only A(K). ρ is localised in C (in the source compactly in C; localised in C suffices) and u transports it off K:
+uρ(a)u* = a on A(K). The conclusion is (1) with T = ι(u*), on every bounded interval. The extension from the pieces
+(core, middles, outside) to every bounded interval uses strong additivity at x₁, …, x₄ and local normality of both
+sides with Kaplansky density (kaplansky-density). The extension across the cut at ∞ to the circle is not part of
+this module. Not waived: the abstraction is new.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "module"
+name = "kaplansky_selfadjoint"
+ref = "kaplansky-density.selfadjoint"
+type = "closed unital *-subalgebra A, T = T* in A″ with ‖T‖ ≤ 1, vectors ξ_i, ε > 0 ⇒ ∃ a = a* in A, ‖a‖ ≤ 1, ‖Tξ_i − aξ_i‖ < ε"
+
+[[output]]
+name = "transport"
+type = '''(A : CircleNet H) (hSA : A.IsStronglyAdditive)
+    (ι : (H →L[ℂ] H) →⋆ₐ[ℂ] (K →L[ℂ] K)) (lam : (H →L[ℂ] H) → (K →L[ℂ] K))
+    (hlam : A.IsLocallyNormalRep {J | J.IsBounded} lam)
+    (x₁ x₂ x₃ x₄ : ℝ) (h₁₂ : x₁ < x₂) (h₂₃ : x₂ < x₃) (h₃₄ : x₃ < x₄)
+    (hcore : ∀ a ∈ A.algebras (ProperArc.ofIoo x₂ x₃ h₂₃), lam a = ι a)
+    (hmid₁ : ∀ a ∈ A.algebras (ProperArc.ofIoo x₁ x₂ h₁₂),
+      ∀ v ∈ (A.algebras (ProperArc.ofIoo x₁ x₂ h₁₂)).commutant, Commute (lam a) (ι v))
+    (hmid₂ : ∀ a ∈ A.algebras (ProperArc.ofIoo x₃ x₄ h₃₄),
+      ∀ v ∈ (A.algebras (ProperArc.ofIoo x₃ x₄ h₃₄)).commutant, Commute (lam a) (ι v))
+    (hout : ∀ (c d : ℝ) (hcd : c < d), Disjoint (Set.Ioo c d) (Set.Ioo x₁ x₄) →
+      ∀ a ∈ A.algebras (ProperArc.ofIoo c d hcd), ∀ v : H →L[ℂ] H, Commute (lam a) (ι v))
+    (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (hρ : A.IsLocalisedIn ρ (ProperArc.ofIoo x₂ x₃ h₂₃))
+    (u : H →L[ℂ] H) (hu : u ∈ unitary (H →L[ℂ] H))
+    (huK : ∀ a ∈ A.algebras (ProperArc.ofIoo x₁ (x₄) (h₁₂.trans (h₂₃.trans h₃₄))), u * ρ a * star u = a)
+    (c d : ℝ) (hcd : c < d) (a : H →L[ℂ] H) (ha : a ∈ A.algebras (ProperArc.ofIoo c d hcd)) :
+    ι (star u) * lam a * star (ι (star u)) = lam (ρ a)'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net} on $H$, $K$ a complex Hilbert space, $\iota\colon\BH{H}\to\BH{K}$ a unital $*$-homomorphism and $\lambda$ a locally normal representation of $A$ on the bounded arcs on $K$ \dref{locally-normal-representation}. Let $x_1<x_2<x_3<x_4$ be real, $C=(x_2,x_3)$, $m_1=(x_1,x_2)$, $m_2=(x_3,x_4)$, $\hat K=(x_1,x_4)$. Assume $\lambda(a)=\iota(a)$ for $a\in A(C)$; $\lambda(a)$ commutes with $\iota(v)$ for $a\in A(m_i)$ and $v\in\cmt{A(m_i)}$, $i=1,2$; and $\lambda(a)$ commutes with $\iota(v)$ for every $v\in\BH{H}$ and $a\in A((c,d))$ with $(c,d)$ disjoint from $\hat K$. Let $\rho$ be an endomorphism of the line restriction localised in $C$ \dref{localised-endomorphism} and $u$ a unitary on $H$ with $u\rho(a)u^*=a$ for $a\in A(\hat K)$. Then $T=\iota(u^*)$ satisfies $T\lambda(a)T^*=\lambda(\rho(a))$ for every $a\in A((c,d))$ and all real $c<d$.'''
+lean = "CftAnyons.CircleNet.singleCell_transport"
