@@ -1,0 +1,135 @@
+id = "neutral-chart-bridge"
+title = "The word fibres embed in the ring as its unit code"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L14"]
+source_files = ["research/net-vector-lattice.md", "research/mobile-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.NeutralChartBridge"
+prover = ""
+reviewer = ""
+notes = '''Lattice item 4 of briefs/l94-lattice.md §4.2, ring half (the word-space half is unit-chart). Letters a ∈ Λ with payload
+types A a; unit copies b indexed by Σ a, A a in the block object B; Hom(F(z), 1) spanned by one unit vector f (for the neutral
+ring z is the unit of the centre). Output bridge: an isometry J from the sum over words of the fibres onto the joint kernel of
+the unused projections P_j (unit-code-sector), with J(basis w) = v_w ∘ f, the block rotation acting as the word rotation, and
+every code-preserving arc gate (matrix t on the arc words, scalar c on their complement) commuting with every P_j and acting
+under J by t on the arc. Applied with B = Y^{⊗m_N} and M = N by neutral-ring-heat. Helper module, reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "unit-code-ring.orthonormal"
+type = '''code vectors of different words are orthonormal'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "unit-code-ring.rotation"
+type = '''the rotation shifts words of unit copies'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "unit-code-ring.arc"
+type = '''arc operators act on code vectors by the matching matrix'''
+
+[[input]]
+kind = "module"
+name = "sector"
+ref = "unit-code-sector.sector"
+type = '''the unused projections commute and cut out the code'''
+
+[[input]]
+kind = "module"
+name = "gate"
+ref = "unit-code-sector.gate"
+type = '''code-preserving gates commute with the unused projections'''
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "bridge"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B']
+    (f : z.1 ⟶ 𝟙_ C) (hf : traceForm a' f f = 1)
+    (hline : ∀ g : z.1 ⟶ 𝟙_ C, ∃ c : ℂ, g = c • f)
+    {Λ : Type*} [Fintype Λ] (A : Λ → Type*) [∀ a, Fintype (A a)]
+    (b : (Σ a, A a) → (𝟙_ C ⟶ B)) (hb : IsUnitCopies b)
+    {m M : ℕ} (h₁ : 1 + m = M) :
+    let H := RingSpace z a' B M
+    let F (w : Fin M → Λ) := EuclideanSpace ℂ (∀ i, A (w i))
+    let P : ℤ → H →L[ℂ] H :=
+      fun j ↦ ringOp a' (arcOp z B B' h₁ j (𝟙 _ - (∑ l, (b l)† ≫ b l) ▷ 𝟙_ C))
+    let basis (w : Fin M → Σ a, A a) : PiLp 2 F :=
+      PiLp.single 2 (fun i ↦ (w i).1) (EuclideanSpace.single (fun i ↦ (w i).2) (1 : ℂ))
+    ∃ J : PiLp 2 F →ₗᵢ[ℂ] H,
+      J.toLinearMap.range = ⨅ j, LinearMap.ker (P j : H →ₗ[ℂ] H) ∧
+      (∀ j, IsStarProjection (P j)) ∧ (∀ i j, Commute (P i) (P j)) ∧
+      (∀ w, J (basis w) = f ≫ unitWord b M w) ∧
+      (∀ w, ringOp a' (ringRotation z B B' M).toLinearMap (J (basis w)) =
+        J (basis (w ∘ (finRotate M).symm))) ∧
+      ∀ {k r : ℕ} (h : k + r = M)
+        (t : (Fin k → Σ a, A a) → (Fin k → Σ a, A a) → ℂ) (c : ℂ) (j : ℤ),
+        let T : tensorPow B k ⟶ tensorPow B k :=
+          (∑ p, ∑ q, t p q • ((unitWord b k p)† ≫ unitWord b k q)) +
+            c • (𝟙 (tensorPow B k) - ∑ p, (unitWord b k p)† ≫ unitWord b k p)
+        let G : H →L[ℂ] H := ringOp a' (arcOp z B B' h j T)
+        let w (p : Fin k → Σ a, A a) (q : Fin r → Σ a, A a) :=
+          Fin.append p q ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j))
+        (∀ l, Commute G (P l)) ∧
+        ∀ p q, G (J (basis (w p q))) = ∑ p', t p p' • J (basis (w p' q))'''
+statement = '''Let $z$ have a unitary half-braiding, $a$ and $B$ standard solutions, $f\colon a\to\funit$ a unit vector spanning $\Hom{a}{\funit}$, and $b$ orthonormal copies of the unit in $B$ indexed by the payloads of a finite alphabet. On the ring of $M\ge1$ cells there is an isometry $J$ from the sum of word fibres onto $\bigcap_j\ker P_j$ with $J(\text{basis }w)=v_wf$; the unused projections $P_j$ commute; the rotation acts on $J$-images as the word rotation; and for every arc matrix $t$ and scalar $c$ the arc operator of $\sum t_{pq}v_q\adj{v_p}+c(1-\sum_pv_p\adj{v_p})$ commutes with every $P_j$ and acts under $J$ by $t$ on the arc letters.'''
+lean = "CategoryTheory.Center.neutral_chart_bridge"

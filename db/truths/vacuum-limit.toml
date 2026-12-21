@@ -1,5 +1,5 @@
-# Ground truth of the tranche limit (L42 §§1–3, L57 §4). None yet: WOT compactness of the closed ball and the
-# norm-preserving lift through a *-homomorphism are proved in lean/CftAnyons/ForMathlib, not cited.
+# Ground truth of the tranche limit (L42 §§1–3, L57 §4). WOT compactness of the closed ball and the norm-preserving
+# lift through a *-homomorphism are proved (ForMathlib), not cited; the Mathlib facts their proofs use are here.
 
 [[truth]]
 id = "mathlib-cstar-hom-calculus"
@@ -10,3 +10,43 @@ quote = "lemma StarAlgHom.map_cfc (φ : A →⋆ₐ[S] B) (f : R → R) (a : A) 
 status = "blessed"
 checked_by = "Claude Opus 5.5, 2026-12-21"
 lean = "StarAlgHom.map_cfc, IsSelfAdjoint.spectralRadius_eq_nnNorm, norm_cfc_le, cfc_id, cfc_map_spectrum, cfc_congr, cfc_one, cfc_mul, cfc_star"
+
+[[truth]]
+id = "mathlib-selfadjoint-real-spectrum-norm"
+statement = '''Let $A$ be a unital C*-algebra over $\CC$ and $a\in A$ self-adjoint. Every point $t$ of the real spectrum of $a$ satisfies $\abs t\le\norm a$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean:171, IsometricContinuousFunctionalCalculus.norm_spectrum_le (instance for ℝ and IsSelfAdjoint)"
+quote = "lemma norm_spectrum_le (a : A) ⦃x : 𝕜⦄ (hx : x ∈ σ 𝕜 a) (ha : p a := by cfc_tac) : ‖x‖ ≤ ‖a‖"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-21"
+lean = "IsometricContinuousFunctionalCalculus.norm_spectrum_le"
+
+[[truth]]
+id = "mathlib-ultrafilter-lemma"
+statement = '''Every proper filter on a set is contained in an ultrafilter on that set.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Order/Filter/Ultrafilter/Defs.lean:293, Ultrafilter.exists_le"
+quote = "theorem exists_le (f : Filter α) [h : NeBot f] : ∃ u : Ultrafilter α, ↑u ≤ f"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-21"
+lean = "Ultrafilter.exists_le"
+
+[[truth]]
+id = "mathlib-wot-coefficients"
+statement = '''Let $E$ and $F$ be inner product spaces over $\CC$, $F$ complete. In the weak operator topology on the bounded operators $E\to F$, a family $f$ tends to $A$ along a filter if and only if $\ip{y}{f(\cdot)x}\to\ip{y}{Ax}$ for all $x\in E$, $y\in F$; and a map from a topological space into this topology is continuous if and only if all its coefficients $\ip{y}{f(\cdot)x}$ are continuous.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/InnerProductSpace/WeakOperatorTopology.lean:47, ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto; :71, ContinuousLinearMapWOT.continuous_iff"
+quote = "lemma tendsto_iff_forall_inner_apply_tendsto {α : Type*} {l : Filter α} {f : α → E →WOT[𝕜] F} {A : E →WOT[𝕜] F} : Tendsto f l (𝓝 A) ↔ ∀ x y, Tendsto (fun a => ⟪y, (f a) x⟫_𝕜) l (𝓝 ⟪y, A x⟫_𝕜)"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-21"
+lean = "ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto, ContinuousLinearMapWOT.continuous_iff"
+
+[[truth]]
+id = "mathlib-inner-product-inequalities"
+statement = '''In an inner product space over $\CC$: $\abs{\ip xy}\le\norm x\norm y$ (Cauchy–Schwarz) and $\norm{x+y}^2+\norm{x-y}^2=2(\norm x^2+\norm y^2)$ (parallelogram law), for all $x,y$.'''
+source = "Mathlib v4.36.0"
+locator = "Mathlib/Analysis/InnerProductSpace/Basic.lean:454, norm_inner_le_norm; :499, parallelogram_law_with_norm"
+quote = "theorem norm_inner_le_norm (x y : E) : ‖⟪x, y⟫‖ ≤ ‖x‖ * ‖y‖"
+status = "blessed"
+checked_by = "Claude Opus 5.5, 2026-12-21"
+lean = "norm_inner_le_norm, parallelogram_law_with_norm"

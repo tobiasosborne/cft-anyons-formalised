@@ -1,0 +1,201 @@
+\modulehead{mobius-lift}{Lifts of M\"obius transformations to the line}
+\begin{statement}
+Let $C$ be the Cayley homeomorphism \dref{net-cayley}, let $E(\theta)=\ee^{\ii\theta}$
+denote \texttt{Circle.exp}, and let $T=2\pi$. A lift means a lifted M\"obius map
+in the sense of \dref{lifted-mobius-map}.
+
+\textbf{monotone.} If $\varphi:\RR\to\RR$ is a lift, then it is strictly
+increasing and surjective, and $\varphi(\theta+T)=\varphi(\theta)+T$
+for all $\theta\in\RR$.
+
+\textbf{interval.} Let $\alpha,\beta,p,q\in\RR$ satisfy $\alpha<\beta$,
+$\beta-\alpha<T$, $p<q$ and $q-p<T$. There is a lift $\varphi$ with
+$\varphi((\alpha,\beta))=(p,q)$.
+
+\textbf{pair.} Let $\alpha,\beta,p_R,q_R,p_L,q_L\in\RR$ satisfy
+$\alpha<\beta$, $\beta-\alpha<T$, $p_R<q_R$, $q_R-p_R<T$, $p_L<q_L$ and
+$q_L-p_L<T$. There are lifts $\varphi_R,\varphi_L$ such that the image of
+$\tilde O_{(\alpha,\beta)}$ \dref{time-zero-diamond} under
+$(a_R,a_L)\mapsto(\varphi_R(a_R),\varphi_L(a_L))$ is
+$(p_R,q_R)\times(p_L,q_L)$.
+
+\textbf{id.} The identity map on $\RR$ is a lift.
+
+\textbf{translate.} For every $t\in\RR$, the map $\theta\mapsto\theta+t$ is
+a lift and, for all $\theta\in\RR$,
+\[
+E(\theta+t)=C(\NetRot{t}\cdot C^{-1}(E(\theta))) .
+\]
+Here $\NetRot{t}$ is the rotation of \dref{net-mobius-rotation}.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The circle map $E$ is continuous and surjective, and for all
+$s,t\in\RR$, $E(s)=E(t)$ if and only if $s-t\in T\ZZ$. For every
+$g\in\NetMobius$ \dref{net-mobius-group}, let $F_g$ be the circle map
+$z\mapsto C(g\cdot C^{-1}(z))$. Each $F_g$ is a homeomorphism.
+\pf The assertions about $E$ are the Mathlib facts \texttt{Circle.exp.continuous},
+\texttt{Circle.exp\_arg} and \texttt{Circle.exp\_eq\_exp}, respectively.
+For $F_g$, use the homeomorphism $C$ \dref{net-cayley} and the continuous
+action of $g$ and $g^{-1}$ \dref{net-mobius-action}
+(\texttt{continuous\_mobius\_smul}). The group action law gives
+$F_g\circ F_{g^{-1}}=F_{g^{-1}}\circ F_g=F_1$, the identity.
+
+\step{1}{2} (\textbf{monotone}) Every lift $\varphi$ satisfies
+the three conclusions of \textbf{monotone}.
+For this proof let $g$ be its witness. By \dref{lifted-mobius-map},
+$\varphi$ is continuous and $E(\varphi(\theta))=F_g(E(\theta))$ for every $\theta$.
+
+\step{2}{1} For each $\theta_0\in\RR$, let
+$\psi(u)=\varphi(\theta_0+u)-\varphi(\theta_0)$ and
+$h=\NetRot{-\varphi(\theta_0)}g\NetRot{\theta_0}$.
+Then $E(\psi(u))=F_h(E(u))$ for every $u\in\RR$, and $h$ fixes the finite
+projective coordinate $0$.
+\pf By \texttt{netCayley\_rot\_smul} \dref{net-mobius-rotation} and
+\texttt{Circle.exp\_add}, $F_{\NetRot{r}}(E(v))=E(r+v)$ for all $r,v\in\RR$.
+Compose the right rotation, $F_g$, and the left rotation using the group
+action law and the lift equation of $\langle1\rangle2$. At $u=0$ we have
+$\psi(0)=0$ and $E(0)=1=C(0)$ by \dref{net-cayley}, so the rotated action
+fixes $0$. The rotations were chosen from real angles of the input and output,
+and therefore apply also when one of the original projective coordinates is
+infinity.
+
+\step{2}{2} For each $\theta_0\in\RR$, $\varphi$ is strictly increasing on
+some open interval containing $\theta_0$.
+\pf Use $\psi,h$ of $\langle2\rangle1$ and let a determinant-one representative
+of $h$ have rows $(a,b),(c,d)$. Its action fixes $0$, so $d\ne 0$
+by the pole formula \dref{net-mobius-action}. For $|v|<\pi$,
+the real coordinate of $C^{-1}(E(v))$ is $\tan(v/2)$. Substituting
+in the Cayley formula \dref{net-cayley} and multiplying numerator and
+denominator by $\cos(v/2)$ gives this formula, and $\tan$ is strictly
+increasing on $(-\pi/2,\pi/2)$.
+\par By continuity of $\psi$ at $0$ and $\psi(0)=0$, choose a small interval
+about $0$ on which both $|u|<\pi$ and $|\psi(u)|<\pi$. Shrink it so
+$c\tan(u/2)+d$ has the sign of $d$, by continuity at $0$.
+For $x=\tan(u/2)$ on this interval, $\langle2\rangle1$ and
+\dref{net-mobius-action} give $\tan(\psi(u)/2)=(ax+b)/(cx+d)$.
+The region of $x$ where $cx+d$ has the sign of $d$ is an interval. There
+the fractional linear function has derivative $(ad-bc)/(cx+d)^2=
+1/(cx+d)^2>0$. By the mean value theorem it increases strictly. Strict
+increase of the coordinate $\tan(v/2)$ on $(-\pi,\pi)$ now gives strict
+increase of $\psi$ on the chosen interval. Undo the two real angle shifts
+to obtain the claim.
+
+\step{2}{3} The lift $\varphi$ is strictly increasing on $\RR$.
+\pf For $s<t$, suppose $\varphi(t)\le\varphi(s)$. By $\langle2\rangle2$,
+some point in $(s,t)$ sufficiently close to $s$ has value greater than
+$\varphi(s)$. The continuous function $\varphi$ attains a maximum on
+$[s,t]$, now necessarily in $(s,t)$. A point immediately to its right
+in $(s,t)$ has larger value by $\langle2\rangle2$, a contradiction.
+
+\step{2}{4} There is a single integer $m\ge 1$ with
+$\varphi(\theta+T)-\varphi(\theta)=mT$ for every $\theta\in\RR$.
+\pf By $\langle1\rangle1$, $E(\theta+T)=E(\theta)$. Apply $F_g$ and the
+lift equation of $\langle1\rangle2$. The fibre description in $\langle1\rangle1$
+then gives that $\varphi(\theta+T)-\varphi(\theta)$ is in $T\ZZ$ for each
+$\theta$. This difference is continuous on $\RR$. If it took two distinct
+values, it would take a value between two consecutive multiples of $T$ by
+the intermediate value theorem. Thus it is constant, and strict increase
+in $\langle2\rangle3$ forces $mT>0$.
+
+\step{2}{5} The integer $m$ in $\langle2\rangle4$ is $1$.
+\pf If $m>1$, then $\varphi(0)<\varphi(0)+T<\varphi(T)$, so continuity
+gives $u\in(0,T)$ with $\varphi(u)=\varphi(0)+T$.
+By $\langle1\rangle1$ and the lift equation,
+$F_g(E(u))=E(\varphi(0)+T)=E(\varphi(0))=F_g(E(0))$.
+Injectivity of $F_g$ from $\langle1\rangle1$ gives $E(u)=E(0)$, so
+$u\in T\ZZ$, which is impossible for $0<u<T$.
+
+\step{2}{6} The lift $\varphi$ is surjective.
+\pf Iterate $\langle2\rangle4$ with $m=1$ from $\langle2\rangle5$, using
+the equation backwards for negative shifts, to get
+$\varphi(nT)=\varphi(0)+nT$ for every $n\in\ZZ$. Since $T>0$ these values
+bracket any real number, and continuity on the interval between the
+corresponding inputs gives a preimage by the intermediate value theorem.
+
+\qedstep{2}
+\pf Combine $\langle2\rangle3$, $\langle2\rangle6$ and
+$\langle2\rangle4$ with $\langle2\rangle5$.
+
+\step{1}{3} (\textbf{interval}) For the endpoints and bounds of
+\textbf{interval}, a lift maps $(\alpha,\beta)$ onto $(p,q)$.
+
+\step{2}{1} Under these bounds some $g\in\NetMobius$ satisfies
+$F_g(E(\alpha))=E(p)$ and $F_g(E(\beta))=E(q)$.
+\pf In each pair the endpoints differ by a positive amount less than $T$,
+so their images under $E$ are distinct by $\langle1\rangle1$. Via $C^{-1}$,
+each ordered pair is a pair of distinct projective lines by
+\dref{net-cayley} and \dref{net-mobius-action}. Choose one nonzero column
+in each line. In either pair the columns are linearly independent. Divide
+the second column by the determinant of its ordered pair to get
+determinant one and preserve its projective line. Let $A$ be the resulting
+matrix for the source and $B$ for the target. Then $BA^{-1}$ has determinant
+one and sends the source columns to the corresponding target columns.
+Take its class using \dref{net-mobius-group} and apply
+\dref{net-mobius-action}.
+
+\step{2}{2} For every $g\in\NetMobius$ there exists a continuous
+$\varphi:\RR\to\RR$ with $E\circ\varphi=F_g\circ E$.
+\pf The composite $F_g\circ E$ is continuous by $\langle1\rangle1$.
+Use $0$ as base point and choose a preimage of $F_g(E(0))$ by surjectivity of
+$E$. Mathlib's \texttt{Circle.isCoveringMap\_exp} identifies the covering.
+The theorem \texttt{IsCoveringMap.\allowbreak existsUnique\_\allowbreak continuousMap\_lifts}
+supplies the
+lift with that base value because $\RR$ is simply connected and locally
+path connected.
+
+\step{2}{3} For $g$ from $\langle2\rangle1$ and a lift $\varphi$ from
+$\langle2\rangle2$, there is $k\in\ZZ$ with
+$\varphi(\alpha)=p+kT$ and $\varphi(\beta)=q+kT$.
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$ the endpoint images
+project to $E(p),E(q)$ in order. The first equation follows from the
+fibre description in $\langle1\rangle1$. By \dref{lifted-mobius-map},
+$\varphi$ satisfies the hypothesis of $\langle1\rangle2$. Since
+$\alpha<\beta<\alpha+T$, that step gives
+$\varphi(\alpha)<\varphi(\beta)<\varphi(\alpha)+T$.
+Since $p<q<p+T$, both $\varphi(\beta)$ and $q+kT$ lie in
+$(p+kT,p+(k+1)T)$ and project to $E(q)$. The difference belongs to $T\ZZ$
+and has absolute value less than $T$, so it is zero.
+
+\step{2}{4} The map $\theta\mapsto\varphi(\theta)-kT$ for this $k$ is a lift
+with image $(p,q)$ on $(\alpha,\beta)$.
+\pf The adjusted map is continuous, and $\langle1\rangle1$ gives it the
+same composite with $E$ as $\varphi$, so the same $g$ witnesses the lift
+by \dref{lifted-mobius-map}. Its endpoint values are $p,q$ by $\langle2\rangle3$.
+Strict increase from $\langle1\rangle2$ is preserved by subtracting a
+constant and places every interior value in $(p,q)$. For every value
+strictly between $p$ and $q$, continuity on $[\alpha,\beta]$ gives a
+preimage by the intermediate value theorem and the endpoint values
+force the preimage into $(\alpha,\beta)$.
+
+\qedstep{2}
+\pf Use the adjusted map of $\langle2\rangle4$ as the witness.
+
+\step{1}{4} (\textbf{pair}) For the endpoints and bounds of \textbf{pair},
+the stated lifts and image equality exist.
+\pf We have $-\beta<-\alpha$ and $(-\alpha)-(-\beta)=\beta-\alpha<T$.
+Use $\langle1\rangle3$ from $(-\beta,-\alpha)$ to $(p_R,q_R)$ and from
+$(\alpha,\beta)$ to $(p_L,q_L)$, using both target bounds in each case.
+This yields lifts $\varphi_R,\varphi_L$. By \dref{time-zero-diamond},
+any pair in the source diamond belongs to the product of those source
+intervals, so both image coordinates belong to the corresponding target
+intervals. Conversely, for any pair in the target box, choose a preimage in
+each source interval by the respective image equality. The pair of preimages
+lies in the source diamond and maps to the given pair.
+
+\step{1}{5} (\textbf{id}) The identity map on $\RR$ is a lift.
+\pf It is continuous, and the identity action and the inverse law for $C$
+give $F_1(E(\theta))=E(\theta)$ for every $\theta$. Thus $1$ is a witness
+in \dref{lifted-mobius-map}.
+
+\step{1}{6} (\textbf{translate}) For every $t\in\RR$ the translation of
+\textbf{translate} satisfies its asserted equation and is a lift.
+\pf By \texttt{netCayley\_rot\_smul} \dref{net-mobius-rotation},
+$F_{\NetRot{t}}(E(\theta))=E(t)E(\theta)=E(\theta+t)$,
+where the last equality is \texttt{Circle.exp\_add} and addition
+commutativity. Translation is continuous, so this equation supplies the
+witness $\NetRot{t}$ in \dref{lifted-mobius-map}.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle2$ through $\langle1\rangle6$.
+\end{proof}

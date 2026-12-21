@@ -49,3 +49,101 @@ lean = "CategoryTheory.Center.UnitSite.unitaryObj"
 lean_status = "project"
 lean_form = '''def UnitSite.unitaryObj (s : UnitSite C) : (Center.isUnitary C).FullSubcategory := ⟨s.obj, s.isUnitary⟩'''
 uses = ["unit-site", "unitary-centre"]
+
+[[definition]]
+id = "unit-word"
+term = "word of unit copies"
+statement = '''Let $\cat C$ be a monoidal category, $X$ an object, $v_b\colon\funit\to X$, $b\in I$, a family of morphisms and $w\colon\{0,\dots,M-1\}\to I$ a word. The word of unit copies $v_w\colon\funit\to X^{\otimes M}$ is $\one_{\funit}$ for $M=0$ and $v_w=(v_{w_0}\otimes v_{w'})\circ\lambda_{\funit}^{-1}$ for $M\ge1$, where $w'$ is the word $w$ without its first letter.'''
+notes = '''L41 §1 and L14 §3: the code vector of a word, a tensor product of unit copies, one per cell; in the ring Hom(F(z), X^{⊗M}) the code vectors are v_w ∘ f (Lean: f ≫ unitWord v M w) with f : F(z) → 1. In the application the cell object X is the block Y^{⊗m} of one letter. Lean writes composition in diagrammatic order. Ambient assumptions in Lean: [Category C] [MonoidalCategory C]. Added 2026-12-21 by the orchestrator of the unit-code tranche, for unit-code-ring and unit-code-sector.'''
+lean = "CategoryTheory.unitWord"
+lean_status = "todo"
+lean_form = '''def unitWord {X : C} {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) : (M : ℕ) → (Fin M → ι) → (𝟙_ C ⟶ tensorPow X M)
+  | 0, _ => 𝟙 _
+  | M + 1, w => (λ_ (𝟙_ C)).inv ≫ (v (w 0) ⊗ₘ unitWord v M (Fin.tail w))'''
+uses = ["tensor-power"]
+
+[[definition]]
+id = "sparse-clock-payload-length"
+term = "payload length of a sparse clock letter"
+statement = '''For a clock letter $a$ of the one-candidate clock on $N$ sites, the number of data registers it stores: none for the letters $P$ and $D_i$, $i+1$ for the collecting head $G_i$, and one for every other letter.'''
+notes = '''L15 §1–§2 and L41 §2: every letter object is a sum of units; the data registers carried by a letter. Used by sparse-clock-payload. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
+lean = "CftAnyons.UnitChart.payloadLength"
+lean_status = "todo"
+lean_form = '''def payloadLength {N : ℕ} : ClockLetter Unit N → ℕ
+  | .P _ | .D .. => 0
+  | .G _ i .. => i + 1
+  | _ => 1'''
+uses = ["clock-letter"]
+
+[[definition]]
+id = "sparse-clock-payload"
+term = "payloads of a sparse clock letter"
+statement = '''For a clock letter $a$ on $N=nR$ sites and a finite spin basis $V$, the payloads of $a$ are the assignments of an element of $V\cup\{\mathrm{blank}\}$ to each of its registers; for a collecting head $G_i$ only the assignments that are the first $i+1$ letters of a sparse word are allowed.'''
+notes = '''L15 §2 (prefix spaces of the collecting heads), L41 §2. The basis of the letter multiplicity space; in the ring each payload is one unit copy. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
+lean = "CftAnyons.UnitChart.Payload"
+lean_status = "todo"
+lean_form = '''def Payload (n R : ℕ) (V : Type*) (a : ClockLetter Unit (n * R)) :=
+  {x : Fin (payloadLength a) → Option V //
+    match a, x with
+    | .G _ _ _ h, x => ∃ (s : Fin R) (u : Fin n → V),
+        ∀ t, x t = sparseWord s u (Fin.castLE h t)
+    | _, _ => True}'''
+uses = ["sparse-clock-payload-length", "sparse-word", "clock-letter"]
+
+[[definition]]
+id = "sparse-clock-word-fibre"
+term = "word fibre of the sparse unit clock"
+statement = '''For a clock word $w$ on $N=nR$ sites, the Euclidean space with orthonormal basis the families of payloads of the letters of $w$.'''
+notes = '''Instance of word-space: the letter part of the code of the ring over one clock word, ⊗_i ℂ^{payloads of w_i}. Defined for every word, legal or not. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
+lean = "CftAnyons.UnitChart.Fibre"
+lean_status = "todo"
+lean_form = '''abbrev Fibre (n R : ℕ) (V : Type*) [Fintype V] (w : Fin (n * R) → ClockLetter Unit (n * R)) :=
+  EuclideanSpace ℂ (∀ i, Payload n R V (w i))'''
+uses = ["sparse-clock-payload", "word-space"]
+
+[[definition]]
+id = "sparse-clock-pair-map"
+term = "pair map of the sparse unit clock"
+statement = '''For clock words $u,w$ and a site $j$, the operator from the fibre of $u$ to that of $w$ that sends a basis vector $x$ to the sum of the basis vectors $y$ that agree with $x$ outside the pair $(j,j+1)$ and whose concatenated pair data equal those of $x$.'''
+notes = '''L14 §3, L15 §2: the move and hop maps preserve the ordered data of the pair they act on and fix the exterior. Used as β of the clock form (target-to-source inclusion) and as the hop maps. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
+lean = "CftAnyons.UnitChart.pairMap"
+lean_status = "todo"
+lean_form = '''def pairMap {n R : ℕ} {V : Type*} [Fintype V]
+    {u w : Fin (n * R) → ClockLetter Unit (n * R)} (j : Fin (n * R)) :
+    Fibre n R V u →L[ℂ] Fibre n R V w :=
+  let k := finRotate (n * R) j
+  ((EuclideanSpace.basisFun _ _).toBasis.constr ℂ fun x ↦
+    ∑ y, if (∀ i, i ≠ j → i ≠ k → List.ofFn (x i).1 = List.ofFn (y i).1) ∧
+        List.ofFn (x j).1 ++ List.ofFn (x k).1 = List.ofFn (y j).1 ++ List.ofFn (y k).1
+      then EuclideanSpace.single y (1 : ℂ) else 0).toContinuousLinearMap'''
+uses = ["sparse-clock-word-fibre"]
+
+[[definition]]
+id = "sparse-clock-program"
+term = "program of the sparse unit clock"
+statement = '''For $\delta>0$, an operator $K$ on the data space and a clock word $w$, the operator on the fibre of $w$ that is $(Z/\delta^2)$ times the sum over the final collecting heads at sites $t$ of the matrix $\ip{S_N^{j}y}{K S_N^{j}x}$, $j=t+1$, between the stored data $x,y$ of the head, with the other payloads fixed; $Z=1+(2N-1)\delta^2$.'''
+notes = '''L41 (1): the head at t carries S_N^{-j} K' S_N^j for the mark j = t+1, read in stored order. K enters as the zero extension of K' on the final code. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
+lean = "CftAnyons.UnitChart.program"
+lean_status = "todo"
+lean_form = '''def program {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (δ : ℝ) (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V))
+    (w : Fin (n * R) → ClockLetter Unit (n * R)) : Fibre n R V w →L[ℂ] Fibre n R V w :=
+  let N := n * R
+  let Z := 1 + ((N : ℝ) + (N - 1 : ℕ)) * δ ^ 2
+  ((Z / δ ^ 2 : ℝ) : ℂ) • ∑ t : Fin N, match a : w t with
+    | .G _ i _ _ =>
+      if h : i + 1 = N then
+        let read (x : ∀ l, Payload n R V (w l)) : Fin N → Option V :=
+          fun l ↦ (x t).1 (Fin.cast (by simp [a, payloadLength, h]) l)
+        let j := finRotate N t
+        let S := wordShift N (Option V)
+        ((EuclideanSpace.basisFun _ _).toBasis.constr ℂ fun x ↦
+          ∑ y, if ∀ l, l ≠ t → x l = y l then
+            ⟪(S ^ (j : ℕ)) (EuclideanSpace.single (read y) 1),
+              K ((S ^ (j : ℕ)) (EuclideanSpace.single (read x) 1))⟫_ℂ •
+                EuclideanSpace.single y (1 : ℂ)
+          else 0).toContinuousLinearMap
+      else 0
+    | _ => 0'''
+uses = ["sparse-clock-word-fibre", "word-shift"]

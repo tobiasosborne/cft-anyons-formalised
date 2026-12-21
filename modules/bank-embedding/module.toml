@@ -1,0 +1,207 @@
+id = "bank-embedding"
+title = "The unital embedding of natural families of a periodic bank"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["W18"]
+source_files = ["research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.BankEmbedding"
+notes = '''Theorem W18 of periodic-bank.md, item 2, with item 3's conclusion that the embedding does not depend on the cut,
+and the surjectivity of the neutral projection, which the lattice tower needs (\dref{neutral-projection}). Setting as in
+bank-cut-independence: $D$ in the unitary centre, $D'$ with a standard central solution, a slot word $w$ with $M$ letters,
+$N$ retained and $K$ details. The source defines $\iota(T)_z=\Psi^{(0)*}_zT\Psi^{(0)}_z$ on simple $z$ for
+$\mathfrak A_n=\bigoplus_wB(K_{w,n})$; here $\NatFam{n}$ is the C*-algebra of natural families over all standard punctures
+(\dref{natural-family-algebra}), so no semisimplicity of the centre is used, and $\iota$ is characterised as the unique star
+homomorphism with $\Btr{0}{z}\circ\iota(T)_p=T_{p\otimes\bar E}\circ\Btr{0}{z}$ at every puncture $p$ with underlying $z$; the
+coarse puncture $p\otimes\bar E$ (\dref{puncture-tensor}) carries the nested solution of $p$'s solution and the adjoint pairing of
+$\bar E$ with $E$, whose standardness is an argument $hp$ of the equation (it holds by spherical-trace, but the statement
+quantifies over it so that no particular proof term is fixed). Since $\Btr{0}{z}$ is unitary (bank-cut-independence), the
+equation determines $\iota(T)_p$. The cut: by bank-cut-independence.cut the same equation holds with $\Btr{p}{z}$ for every cut
+$p$, output cut. Injectivity: the source says it needs only $K\ge0$; it needs $N\ge1$ (for $Y=0$, $N=0<M$ the algebra
+$\NatFam{0}$ is nonzero and $\NatFam{M}=0$), as the definitions review found, so $1\le N$ is assumed. The proof sketched in that
+review uses $\one_w\otimes\bar R_E$: for a puncture $p$ with $T_p\ne0$, the fine puncture $p\otimes E$ sees $T_p$ through the
+channel of $\bar R_E$. The resolution into coarse sectors with multiplicities $N_w$ (item 1) is not stated: it needs simple
+objects of the centre, and nothing downstream uses it.'''
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "puncture-tensor"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "natural-family"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "bank-transport-cut"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "dual-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre-adjoint"
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "bank-cut-independence.isometry"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (p : ℕ) (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ f g, traceForm ((tensorPow D K).obj.1 ⊗ a') (bankTransportAt D D' w hM hN hK p z f)
+    (bankTransportAt D D' w hM hN hK p z g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "bijective"
+ref = "bank-cut-independence.bijective"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] (w : List Bool) {M N K : ℕ}
+  (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K) (p : ℕ) (z : Center C),
+  Function.Bijective (bankTransportAt D D' w hM hN hK p z)'''
+
+[[input]]
+kind = "module"
+name = "natural"
+ref = "bank-cut-independence.natural"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1]
+  (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K) (p : ℕ)
+  (z₁ z₂ : Center C), z₁.2.IsUnitary → z₂.2.IsUnitary → ∀ (h : z₁ ⟶ z₂) (f : z₂.1 ⟶ tensorPow D.obj.1 M),
+  bankTransportAt D D' w hM hN hK p z₁ (h.f ≫ f) = h.f ▷ (dualPow D' K).obj.1 ≫ bankTransportAt D D' w hM hN hK p z₂ f'''
+
+[[input]]
+kind = "module"
+name = "transport_cut"
+ref = "bank-cut-independence.cut"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (p : ℕ) (z : Center C), z.2.IsUnitary →
+  ∃ χ : z ⊗ (dualPow D' K).obj ⟶ z ⊗ (dualPow D' K).obj, χ.f ≫ χ.f† = 𝟙 _ ∧ χ.f† ≫ χ.f = 𝟙 _ ∧
+    ∀ f, bankTransportAt D D' w hM hN hK p z f = χ.f ≫ bankTransportAt D D' w hM hN hK 0 z f'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[output]]
+name = "exists_unique"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∃! ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+    ∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)'''
+statement = '''There is exactly one star homomorphism $\iota\colon\NatFam{N}\to\NatFam{M}$ (unital, as every morphism of unital star
+algebras here) with $\Btr{0}{z}\big(\iota(T)_pf\big)=T_{p\otimes\bar E}\big(\Btr{0}{z}f\big)$ for every natural family $T$, every
+puncture $p$ with underlying object $z$ and every $f\in\Kz{z}{M}$.'''
+lean = "CategoryTheory.Center.existsUnique_bankEmbedding"
+
+[[output]]
+name = "cut"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+    (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+    ∀ (c : ℕ) (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK c p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK c p.obj.obj f)'''
+statement = '''The embedding does not depend on the cut: the defining equation of $\iota$ holds with $\Btr{c}{z}$ for every cut $c$.'''
+lean = "CategoryTheory.Center.bankTransportAt_block_bankEmbedding"
+
+[[output]]
+name = "injective"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K), 1 ≤ N →
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+    (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+    Function.Injective ι'''
+statement = '''If $N\ge1$, the embedding $\iota$ is injective.'''
+lean = "CategoryTheory.Center.bankEmbedding_injective"
+
+[[output]]
+name = "neutral_surjective"
+type = '''∀ (Y : C) (n : ℕ), Function.Surjective (neutralProjection (C := C) Y n)'''
+statement = '''For every object $Y$ and every $n$, the projection $\nproj{n}$ of $\NatFam{n}$ onto the operators on the neutral ring
+space $\Kz{\funit}{n}$ is surjective: every operator on $\Kz{\funit}{n}$ is the neutral block of a natural family.'''
+lean = "CategoryTheory.Center.neutralProjection_surjective"

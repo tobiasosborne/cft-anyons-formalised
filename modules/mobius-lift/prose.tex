@@ -1,0 +1,111 @@
+Let $C$ be the Cayley homeomorphism \dref{net-cayley}, let $T=2\pi$, and
+let $E(\theta)=\ee^{\ii\theta}$ denote \texttt{Circle.exp}. For
+$g\in\NetMobius$ \dref{net-mobius-group}, let $F_g(z)=C(g\cdot C^{-1}(z))$.
+The action \dref{net-mobius-action} is continuous for fixed $g$
+(\texttt{continuous\_mobius\_smul}), and its inverse is the action of
+$g^{-1}$. Thus $F_g$ is a homeomorphism. The circle map $E$ is continuous
+and surjective, and $E(s)=E(t)$ exactly when $s-t\in T\ZZ$
+(\texttt{Circle.exp.continuous}, \texttt{Circle.exp\_arg},
+\texttt{Circle.exp\_eq\_exp}). In particular, if two continuous functions on a
+real interval have the same composite with $E$, their difference is a
+constant in $T\ZZ$. Otherwise the intermediate value theorem would give a
+value strictly between two consecutive multiples of $T$.
+
+\textbf{monotone.}
+Let $\varphi$ be a lifted M\"obius map \dref{lifted-mobius-map} with witness
+$g$. Fix $\theta_0\in\RR$, let
+$\psi(u)=\varphi(\theta_0+u)-\varphi(\theta_0)$, and let
+$h=\NetRot{-\varphi(\theta_0)}g\NetRot{\theta_0}$.
+The rotation formula \dref{net-mobius-rotation}
+(\texttt{netCayley\_rot\_smul}) and \texttt{Circle.exp\_add} give
+$E(\psi(u))=F_h(E(u))$. The rightmost rotation sends $E(u)$ to
+$E(\theta_0+u)$, and the leftmost subtracts $\varphi(\theta_0)$ from the
+resulting angle. Both adjusted angles are zero at $u=0$. Thus $h$ fixes
+the finite coordinate $0=C^{-1}(E(0))$, regardless of whether the original
+input or output was the point at infinity.
+
+Let a determinant-one representative of $h$ have rows $(a,b)$ and
+$(c,d)$. Since $h$ fixes $0$, $d\ne 0$. For $|v|<\pi$, the real
+coordinate of $C^{-1}(E(v))$ is $\tan(v/2)$. Indeed the Cayley formula at
+$\tan(v/2)$ is the ratio
+$(\cos(v/2)+\ii\sin(v/2))/(\cos(v/2)-\ii\sin(v/2))=E(v)$.
+That real coordinate increases strictly with $v$ on this interval.
+On a sufficiently small open interval about $u=0$, both $u$ and $\psi(u)$
+lie in $(-\pi,\pi)$ by continuity, and $c\tan(u/2)+d$ has the sign of $d$.
+The action then takes the coordinate $x=\tan(u/2)$ to
+$(ax+b)/(cx+d)=\tan(\psi(u)/2)$. On the interval of $x$ on which the
+denominator has that sign, the derivative is
+$(ad-bc)/(cx+d)^2=1/(cx+d)^2>0$. The mean value theorem gives strict increase
+in $x$, hence $\psi$ is strictly increasing on the chosen neighbourhood.
+Undoing the angle shifts gives strict increase of $\varphi$ near each
+$\theta_0$. For any $s<t$, if $\varphi(t)\le\varphi(s)$, a point just
+to the right of $s$ in $(s,t)$ has value above both endpoint values.
+A maximum on $[s,t]$ must then occur in its interior, contradicting
+strict increase in a neighbourhood of that maximum. This gives strict
+increase on $\RR$.
+
+Periodicity of $E$ and the lift equation give
+$E(\varphi(\theta+T))=E(\varphi(\theta))$. By the constant-difference
+argument there is an integer $m$ with
+$\varphi(\theta+T)-\varphi(\theta)=mT$ for all $\theta$.
+Strict increase gives $m\ge 1$. If $m>1$, the intermediate value theorem
+gives $0<u<T$ with $\varphi(u)=\varphi(0)+T$.
+Then $F_g(E(u))=F_g(E(0))$, so injectivity of $F_g$ implies $E(u)=E(0)$.
+The fibre description excludes a multiple of $T$ in $(0,T)$, so $m=1$.
+Iterating the identity at positive and negative integer shifts yields
+$\varphi(nT)=\varphi(0)+nT$ for all $n\in\ZZ$. These values are unbounded
+in both directions, and continuity gives surjectivity by the intermediate
+value theorem.
+
+\textbf{interval.}
+Let $\alpha<\beta$ and $p<q$, with $\beta-\alpha<T$ and $q-p<T$.
+The fibre description makes $E(\alpha),E(\beta)$ distinct and likewise
+$E(p),E(q)$. Each ordered pair corresponds by $C^{-1}$ to two distinct
+projective lines. For each pair, choose a nonzero column in each line.
+The determinant of the ordered columns is nonzero, and dividing the second
+column by this determinant gives a matrix of determinant one with the same
+ordered lines. Let $A$ and $B$ be the resulting matrices for the source
+and target pairs, respectively. The class $g$ of $BA^{-1}$ therefore
+satisfies $F_g(E(\alpha))=E(p)$ and $F_g(E(\beta))=E(q)$.
+
+The continuous map $\theta\mapsto F_g(E(\theta))$ admits a continuous lift
+$\varphi$ through $E$. The map $E$ is a covering by the Mathlib theorem
+\texttt{Circle.isCoveringMap\_exp}. Apply
+\texttt{IsCoveringMap.\allowbreak existsUnique\_\allowbreak continuousMap\_lifts}, since
+$\RR$ is simply connected and locally path connected. Take base point $0$
+and choose any preimage of $F_g(E(0))$ under $E$.
+This makes $\varphi$ a lifted M\"obius map. By \textbf{monotone},
+$\varphi(\alpha)<\varphi(\beta)<\varphi(\alpha)+T$, using
+$\alpha<\beta<\alpha+T$. The endpoints project to $E(p)$ and $E(q)$.
+Choose $k\in\ZZ$ with $\varphi(\alpha)=p+kT$.
+Both $\varphi(\beta)$ and $q+kT$ are in $(p+kT,p+(k+1)T)$ and project to
+$E(q)$. Their difference is a multiple of $T$ of absolute value less
+than $T$, hence $\varphi(\beta)=q+kT$.
+Strict increase gives inclusion of the open interval image in
+$(p+kT,q+kT)$, and the intermediate value theorem gives the reverse
+inclusion, since each intermediate value is attained away from the endpoints.
+The map $\theta\mapsto\varphi(\theta)-kT$ is continuous and has the same
+composite with $E$, so it is a lift of the same $g$ and maps
+$(\alpha,\beta)$ onto $(p,q)$.
+
+\textbf{pair.}
+For real $\alpha,\beta,p_R,q_R,p_L,q_L$, assume
+$0<\beta-\alpha<T$, $0<q_R-p_R<T$, and $0<q_L-p_L<T$.
+The reflected interval $(-\beta,-\alpha)$ has length $\beta-\alpha$.
+Apply \textbf{interval} to it with target $(p_R,q_R)$ and to
+$(\alpha,\beta)$ with target $(p_L,q_L)$, giving lifts
+$\varphi_R,\varphi_L$, respectively. By \dref{time-zero-diamond} the source
+diamond is the product of those two source intervals. The image under the
+factorwise map is the product of the two images, since each component
+preimage can be chosen independently. This gives the required box.
+
+\textbf{id.}
+The identity is continuous, and $F_1(E(\theta))=E(\theta)$ by the identity
+action and the inverse law for $C$, so $g=1$ witnesses that it is a lift.
+
+\textbf{translate.}
+For $t\in\RR$, the map $\theta\mapsto\theta+t$ is continuous. By
+\texttt{netCayley\_rot\_smul},
+$F_{\NetRot{t}}(E(\theta))=E(t)E(\theta)=E(\theta+t)$, the last equality
+by \texttt{Circle.exp\_add} and addition commutativity. This gives the
+lift equation and the witness $\NetRot{t}$.

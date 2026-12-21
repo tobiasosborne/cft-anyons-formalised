@@ -1,0 +1,160 @@
+\modulehead{eventual-support-algebra}{The compressions of the algebras of eventual inner supports are the local algebras of the net}
+\begin{statement}
+Let the stage spaces $\Hst{k}$, limit space $\Hlim$ and ambient space $G$
+be complex Hilbert spaces, with $k\in\NN$. Let $\Step{k},\Cmp{k}$ be a
+\dref{stage-tower}. Let $D_k,\alpha_k,\pi_k,L_k$ be a
+\dref{local-observable-tower} over it, with stage algebras $D_k$ and
+arc subalgebras $L_k(I)$. Let $\sigma_k\colon D_k\to\BH{G}$ be unital
+$*$-homomorphisms satisfying $\sigma_l\circ\alpha_{l,k}=\sigma_k$
+for $k\le l$ (\dref{observable-carry}). Let $M(I)$ be the
+\dref{eventual-support-algebra} for this tower and these homomorphisms.
+
+\textbf{locality.} If the proper arcs $I_1,I_2$ are disjoint, every
+element of $M(I_1)$ commutes with every element of $M(I_2)$.
+
+For the following two outputs, let $A$ be a \dref{circle-net} on
+$\Hlim$ that is Haag dual (\dref{circle-net-haag-dual}) and inner
+continuous (\dref{circle-net-inner-continuous}), and suppose the tower
+represents $A$ (\dref{local-representatives}). Let
+$\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ be isometries with
+$\Emb{k}\Cmp{k}\xi\to J\xi$ for every $\xi\in\Hlim$, and assume
+$\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ for every $k$ and $a\in D_k$.
+Let $P=J\adj{J}$.
+
+\textbf{compress.} For every proper arc $I$,
+$\{\adj{J}XJ:X\in M(I)\}=A(I)$.
+
+\textbf{reducing.} For every proper arc $I$,
+$\{\adj{J}XJ:X\in M(I),\ XP=PX\}=A(I)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} For each proper arc $I$, let $S(I)$ be the set of stage
+images with eventual support in some proper arc compactly inside $I$.
+Then $S(I)$ is adjoint-closed and $M(I)=\cmt{(\cmt{S(I)})}$.
+For the compression outputs write $C(X)=\adj{J}XJ$.
+\pf The carrier identity is \dref{eventual-support-algebra}. If $x$ at
+stage $k$ is eventually carried into $L_l(U)$ for $U\Subset I$, then so
+is $\adj{x}$, because the subalgebras $L_l(U)$ are adjoint-closed and the
+carried maps preserve adjoints. The $\sigma_k$ also preserve adjoints.
+
+\step{1}{2} For disjoint proper arcs $I_1,I_2$, every element of
+$S(I_1)$ commutes with every element of $S(I_2)$.
+\pf For two generators $\sigma_k(x)$ and $\sigma_m(y)$, choose support
+arcs $U\Subset I_1$ and $V\Subset I_2$. Choose $l$ at least $k,m$ and
+past both eventual membership thresholds. At that stage
+$\alpha_{l,k}(x)\in L_l(U)$ and $\alpha_{l,m}(y)\in L_l(V)$ commute by
+\dref{local-observable-tower} since $U,V$ are disjoint. The map $\sigma_l$
+preserves their commutation and takes them to the two given generators
+by the compatibility hypothesis for the carried maps, including the
+identity carry when an index equals $l$.
+
+\step{1}{3} For disjoint proper arcs $I_1,I_2$,
+$M(I_1)\subseteq\cmt{M(I_2)}$.
+\pf Taking commutants reverses inclusion by the defining commutation
+equations. By $\langle1\rangle2$, $S(I_1)\subseteq\cmt{S(I_2)}$, hence
+$M(I_2)\subseteq\cmt{S(I_1)}$ and
+$M(I_1)\subseteq\cmt{M(I_2)}$ by $\langle1\rangle1$. This gives
+\textbf{locality} using only the hypotheses of that output.
+
+\step{1}{4} For proper arcs $I_0\Subset I$ there are proper arcs
+$I_+,U$ with $I_0\Subset I_+\Subset U\Subset I$.
+\pf Interpolate $U$ between $I_0$ and $I$, then interpolate $I_+$ between
+$I_0$ and $U$, using the interpolation clause of \dref{compactly-inside}
+(\texttt{ProperArc.exists\_compactlyInside\_between}).
+
+\step{1}{5} Given such $I_0,I$ and $a\in A(I_0)$, choose representatives
+$x_k$ for $I_0\Subset I_+$. For all sufficiently large $k$, the operators
+$X_k=\sigma_k(x_k)$ are in $S(I)$ and have a common norm bound $C_0$.
+\pf By \dref{local-representatives} there is $C_0\ge0$ with
+$\norm{x_k}\le C_0$, and $x_k\in L_k(I_+)$ for all sufficiently large
+$k$. By $\langle1\rangle4$ and eventual angular locality in
+\dref{local-observable-tower}, beyond a further threshold
+$\alpha_{l,k}(x_k)\in L_l(U)$ for all $l\ge k$, giving
+$X_k\in S(I)$ by $\langle1\rangle1$. For the norm bound, if
+$s>\norm{x_k}$, let $z=\adj{x_k}x_k/s^2$. The binomial series
+$c=\sum_{n\ge0}\binom{1/2}{n}(-z)^n$ converges absolutely by
+$\norm{z}<1$ and its real coefficients are bounded in absolute value
+by one. Indeed they start at one and satisfy the recurrence
+$a_{n+1}=(n-1/2)a_n/(n+1)$. For the corresponding scalar formal
+series $f(t)$ this recurrence is $(1-t)f'=-f/2$, so its square $g$
+satisfies $(1-t)g'=-g$ and $g(0)=1$. Coefficient comparison gives
+$g=1-t$. Thus $c$ is self-adjoint and its Cauchy square is $\one-z$.
+Applying $\sigma_k$ to that algebraic
+identity gives $\one-\adj{X_k}X_k/s^2=\adj{\sigma_k(c)}\sigma_k(c)$.
+Testing on vectors yields $\norm{X_k}\le s$ for every $s>\norm{x_k}$,
+hence $\norm{X_k}\le C_0$.
+
+\step{1}{6} For every $\xi\in\Hlim$, $X_kJ\xi\to Ja\xi$ and
+$\adj{X_k}J\xi\to J\adj{a}\xi$ in norm.
+\pf By the intertwining hypothesis on $\sigma_k$ and the isometry of
+$\Emb{k}$,
+\begin{align*}
+ \norm{X_kJ\xi-Ja\xi}
+ &\le C_0\norm{J\xi-\Emb{k}\Cmp{k}\xi}
+   +\norm{\pi_k(x_k)\Cmp{k}\xi-\Cmp{k}a\xi}\\
+ &\qquad+\norm{\Emb{k}\Cmp{k}a\xi-Ja\xi}.
+\end{align*}
+The first and last terms tend to zero by the hypothesis on
+$\Emb{k}\Cmp{k}$ and the middle term by \dref{local-representatives}.
+Use the same inequality with $x_k,a$ replaced by $\adj{x_k},\adj{a}$:
+the norm bound is the same, $\sigma_k(\adj{x_k})=\adj{X_k}$, and the
+adjoint convergence is also part of \dref{local-representatives}.
+
+\step{1}{7} There is a weak operator cluster point $X\in M(I)$ of
+$(X_k)$ along its tails.
+\pf Weak operator convergence and continuity are those of all coefficients (\tref{mathlib-wot-coefficients}). The eventual tail lies in $M(I)$ because every set is contained in
+its bicommutant. The commutant of any set is weak operator closed, since
+commuting with a fixed $F$ is equivalent to the coefficient equalities
+$\ip{u}{XFv}=\ip{\adj{F}u}{Xv}$ for all $u,v$. Apply this to the outer
+commutant in $\langle1\rangle1$. The closures of all sufficiently late
+tails inside the closed ball of radius $C_0$ are nonempty closed sets
+with the finite intersection property. That ball is compact by
+\mref{wot-compact-ball.main}, so a point in the intersection lies in
+$M(I)$ and is a cluster point.
+
+\step{1}{8} The point $X$ of $\langle1\rangle7$ satisfies
+$XP=PX$ and $C(X)=a$.
+\pf Weak operator convergence and continuity are those of all coefficients (\tref{mathlib-wot-coefficients}). For each $\xi\in\Hlim$ and $u\in G$, both coefficients
+$\ip{u}{XJ\xi}$ and $\ip{u}{\adj{X}J\xi}=\ip{Xu}{J\xi}$ depend
+weak operator continuously on $X$. Their values at a cluster point
+are their scalar limits from $\langle1\rangle6$. Thus $XJ=Ja$ and
+$\adj{X}J=J\adj{a}$. The first identity gives $XP=Ja\adj{J}$ and
+the adjoint of the second gives $PX=Ja\adj{J}$. Compressing the first
+and using $\adj{J}J=\one$ gives $C(X)=a$.
+
+\step{1}{9} The set $T=\cmt{S(I)}\cup\{P\}$ is adjoint-closed,
+contains $P$, and $\cmt{T}=M(I)\cap\cmt{\{P\}}$.
+\pf By $\langle1\rangle1$, taking adjoints of commutation equations
+with the adjoints of all generators proves that $\cmt{S(I)}$ is
+adjoint-closed. Also $P=\adj{P}$. Commuting with the union amounts to
+commuting with each of its two parts, giving the stated equality.
+
+\step{1}{10} For every proper arc $I$, $A(I)\subseteq C(M(I)\cap\cmt{\{P\}})$.
+\pf Apply \mref{compression-closed.main} with $T$ of $\langle1\rangle9$.
+The resulting image equals its bicommutant. It contains every $A(I_0)$
+for $I_0\Subset I$ by $\langle1\rangle4$--$\langle1\rangle8$.
+Taking bicommutants preserves inclusions by the reversal argument of
+$\langle1\rangle3$. The bicommutant of the union of the $A(I_0)$ is
+$A(I)$ by \dref{circle-net-inner-continuous}.
+
+\step{1}{11} For $X\in M(I)$, $C(X)$ commutes with $A(\NetArcCompl{I})$.
+\pf The complementary arc is \dref{complementary-circle-arc}, disjoint from the arc and with the arc as its complement. The complementary arc is the interior of the complement and is
+disjoint from $I$. For $b\in A(\NetArcCompl{I})$ use $\langle1\rangle10$
+to choose $Y\in M(\NetArcCompl{I})$ with $YP=PY$ and $C(Y)=b$.
+Then $YJ=Jb$ and $\adj{J}Y=b\adj{J}$, since $PJ=J$ and $\adj{J}P=\adj{J}$.
+By $\langle1\rangle3$, $XY=YX$, so
+$C(X)b=\adj{J}XYJ=\adj{J}YXJ=bC(X)$.
+
+\step{1}{12} For every proper arc $I$,
+$A(I)\subseteq C(M(I)\cap\cmt{\{P\}})\subseteq C(M(I))\subseteq A(I)$.
+\pf The complementary arc is \dref{complementary-circle-arc}, disjoint from the arc and with the arc as its complement. The first inclusion is $\langle1\rangle10$ and the second is image
+monotonicity. By $\langle1\rangle11$ the last image is contained in
+$\cmt{A(\NetArcCompl{I})}$. Haag duality at $\NetArcCompl{I}$
+(\dref{circle-net-haag-dual}) identifies this commutant with $A(I)$
+by involutivity of the complementary arc (\texttt{compl\_compl}).
+
+\qedstep{1}
+\pf The equalities in \textbf{compress} and \textbf{reducing} are the
+conclusion of $\langle1\rangle12$, and \textbf{locality} is
+$\langle1\rangle3$.
+\end{proof}

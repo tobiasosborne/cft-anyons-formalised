@@ -1,0 +1,89 @@
+Let \(X\) be an object of a unitary fusion category \(\cat\), and let
+\(v_b,w_b\colon\funit\to X\), \(b\in\upto{k}\), be the two families of
+\dref{unit-copies}. Write \(f\gg g\) for composition that applies \(f\)
+first.
+
+A nonzero map between simple objects is invertible. Indeed, kernels
+exist by \dref{unitary-fusion-category}. The kernel inclusion of such a
+map is monic into its simple source. A nonzero kernel inclusion would
+be invertible, forcing the original map to vanish. A zero kernel
+inclusion makes the map monic, since the difference of any two maps it
+equalises factors through that inclusion. Simplicity of the target now
+makes the nonzero map invertible.
+
+The unit is simple and its endomorphism space is finite-dimensional by
+\dref{unitary-fusion-category}. Its identity is nonzero by simplicity.
+For any \(a\in\End{\funit}\), the linear map \(g\mapsto g\gg a\) on this
+nonzero complex vector space has an eigenvalue \(z\) with a nonzero
+eigenvector \(g\). Then \(g\gg(a-z\one_{\funit})=0\). Since \(g\) is
+invertible, \(a=z\one_{\funit}\), and \(z\) is unique because the
+identity is nonzero.
+
+Let \(H=\Hom{\funit}{X}\), and let \(\ip fg\) be the unique scalar with
+\(g\gg\adj f=\ip fg\one_{\funit}\). Bilinearity of composition and
+conjugate linearity of the dagger make this form linear in the second
+slot and conjugate linear in the first. Reversing composition and
+applying the involution of \dref{dagger-category} give Hermitian
+symmetry. By the positive dagger in \dref{unitary-fusion-category},
+for any \(f\in H\) there is an endomorphism \(a\) of \(\funit\) with
+\(f\gg\adj f=a\gg\adj a\). Write \(a=z\one_{\funit}\). Then
+\(\ip ff=z\conj z\) is nonnegative, and if it is zero the other
+positive dagger axiom gives \(f=0\). This defines an inner product on
+the finite-dimensional \(H\).
+
+The two families are orthonormal for this inner product by
+\dref{unit-copies}. Let \(d=\dimn H\). Orthonormal families are linearly
+independent, so \(k\le d\). Extend the families to orthonormal bases
+\((e_i)_{i\in\upto d}\) and \((h_i)_{i\in\upto d}\) with
+\(e_b=v_b\) and \(h_b=w_b\) on the first \(k\) indices. One can choose
+orthonormal bases of the two orthogonal complements and use the same
+remaining \(d-k\) indices. In Lean, use a local
+\texttt{InnerProductSpace.Core} and its \texttt{toNormedAddCommGroup}.
+Pass the core's \texttt{toCore} to \texttt{InnerProductSpace.ofCore}.
+
+\texttt{Orthonormal.exists\_orthonormalBasis\_extension\_of\_card\_eq}
+extends a family on the subset of \(\upto d\) consisting of its first
+\(k\) indices. Extend each input family by zero outside that subset
+to supply the family on all of \(\upto d\) to this theorem.
+
+Take simple objects \(S_j\) and inclusions \(u_j\colon S_j\to X\) from
+\mref{orthogonal-decomposition.decomposition}. Let \(J\) be the set
+of indices for which \(S_j\) is not isomorphic to \(\funit\), and let
+\(Q=\sum_{j\in J}\adj{u_j}\gg u_j\). The decomposition gives
+\(\adj Q=Q\), \(Q\gg Q=Q\), and \(u_j\gg Q=u_j\) for \(j\in J\),
+with \(u_j\gg Q=0\) otherwise. Precomposition by all the \(u_j\)
+tests equality of endomorphisms of \(X\), since the decomposition
+resolves \(\one_X\) as \(\sum_j\adj{u_j}\gg u_j\).
+
+For any orthonormal basis \(p\) of \(H\), let
+\(P_p=\sum_i\adj{p_i}\gg p_i\). For every \(f\in H\),
+\(f\gg P_p=\sum_i\ip{p_i}{f}p_i=f\). Indeed, taking the inner product
+with \(p_i\) in the first slot extracts the \(i\)-th coefficient in the
+basis expansion (\texttt{OrthonormalBasis.sum\_repr'} in Lean).
+If \(j\notin J\),
+choose an isomorphism \(\funit\cong S_j\) and apply this equation to its
+forward map followed by \(u_j\). Cancelling the isomorphism gives
+\(u_j\gg P_p=u_j\). If \(j\in J\), every
+\(u_j\gg\adj{p_i}\) vanishes by the result on maps between simples,
+so \(u_j\gg P_p=0\). The equality test then gives \(P_p+Q=\one_X\).
+Also \(p_i\gg Q=0\) because \(p_i\gg\adj{u_j}=0\) for \(j\in J\)
+by the same result on simples. Taking daggers gives
+\(Q\gg\adj{p_i}=0\).
+
+Let \(T=\sum_{i\in\upto d}\adj{e_i}\gg h_i+Q\).
+Its dagger is \(\sum_{i\in\upto d}\adj{h_i}\gg e_i+Q\).
+In \(T\gg\adj T\) all cross terms with \(Q\) vanish, and the factors
+\(h_i\gg\adj{h_j}\) leave only the diagonal sum \(P_e\).
+Thus \(T\gg\adj T=P_e+Q=\one_X\). In \(\adj T\gg T\), the cross
+terms with \(Q\) vanish as well, and the factors \(e_i\gg\adj{e_j}\)
+leave \(P_h\), giving \(\adj T\gg T=P_h+Q=\one_X\).
+Let \(U\) be the resulting unitary automorphism with forward map \(T\).
+
+For \(b\in\upto k\), orthonormality of \(e\) and \(e_b\gg Q=0\)
+give \(v_b\gg T=h_b=w_b\). For any simple object \(s\) not
+isomorphic to \(\funit\) and any \(g\colon s\to X\), every
+\(g\gg\adj{e_i}\) vanishes by the result on maps between simples.
+Hence \(g\gg P_e=0\), so \(P_e+Q=\one_X\) gives \(g\gg Q=g\).
+The formula for \(T\) then gives \(g\gg T=g\). If \(k=0\) there
+are no prescribed vectors in the basis extension. If \(H=0\), both
+bases are empty, and their resolution gives \(Q=\one_X\).
