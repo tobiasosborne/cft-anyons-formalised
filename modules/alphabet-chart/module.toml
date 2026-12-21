@@ -1,0 +1,62 @@
+id = "alphabet-chart"
+title = "The chart of a finite sub-alphabet: spin words as words of the bins"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "412f63e18558e18ddb080a7e36bf0ea3fd81177aee5ffcb48ea7ecf05f5a3727"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.AlphabetChart"
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''L40 §1: S_k^{⊗n} with the same finite-dimensional S_k ⊆ D_k at each bin, read as the spin space of n spins with d = dim S_k levels. In the word model S_k is spanned by a finite sub-alphabet, enumerated by an injective σ : Fin d → β; the chart e sends the spin word v to the word σ ∘ v.
+`chart`: e exists, is an isometry, and its range projection is the alphabet projection of the range of σ. `shift`: the spin space has a bin shift. `shift_comp`: a chart intertwines the two shifts. `compress`: e* O e is supported on A in the spin basis when O is supported on A in the word basis (the correct form of the compression rule: Q O Q itself is not supported on A, since it acts as q on every other bin).'''
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "alphabet-projection"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "chart"
+type = '''{β E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {n d : ℕ} [NeZero n] (b : HilbertBasis (ZMod n → β) ℂ E) (σ : Fin d ↪ β) : ∃ e : SpinWords n d →L[ℂ] E, e† ∘L e = 1 ∧ e ∘L e† = alphabetProjection b (Set.range σ) ∧ ∀ v, e (spinWordBasis n d v) = b (σ ∘ v)'''
+statement = '''Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$, $n\ge1$ \dref{bin-support}, and $\sigma\colon\upto{d}\to\beta$ injective. There is an isometry $e$ from the spin word space of $n$ spins with $d$ levels into $E$ with $e\sv{v}=e_{\sigma\circ v}$ for every word $v$, and $e\adj{e}$ is the alphabet projection of $\sigma(\upto{d})$ \dref{alphabet-projection}.'''
+lean = "CftAnyons.alphabet_chart"
+
+[[output]]
+name = "shift"
+type = '''(n d : ℕ) [NeZero n] : ∃ S : SpinWords n d →L[ℂ] SpinWords n d, IsBinShift (spinWordBasis n d) S'''
+statement = '''For $n\ge1$ and $d\in\NN$, the spin word space has a shift of its bins \dref{bin-shift}.'''
+lean = "CftAnyons.exists_spin_shift"
+
+[[output]]
+name = "shift_comp"
+type = '''{β E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {n d : ℕ} [NeZero n] (b : HilbertBasis (ZMod n → β) ℂ E) (σ : Fin d ↪ β) (e : SpinWords n d →L[ℂ] E) (he : ∀ v, e (spinWordBasis n d v) = b (σ ∘ v)) (S : E →L[ℂ] E) (hS : IsBinShift b S) (S' : SpinWords n d →L[ℂ] SpinWords n d) (hS' : IsBinShift (spinWordBasis n d) S') : S ∘L e = e ∘L S''''
+statement = '''Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$, $n\ge1$ \dref{bin-support}, let $\sigma\colon\upto{d}\to\beta$ be injective, and let $e\colon\mathcal S\to E$ be bounded on the spin word space $\mathcal S$ of $n$ spins with $d$ levels \dref{spin-word-space} with $e\sv{v}=e_{\sigma\circ v}$ for every spin word $v$ \dref{spin-word-basis}. If $S$ and $S'$ are the shifts of the bins of $E$ and of the spin word space, then $Se=eS'$.'''
+lean = "CftAnyons.shift_comp_chart"
+
+[[output]]
+name = "compress"
+type = '''{β E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {n d : ℕ} [NeZero n] (b : HilbertBasis (ZMod n → β) ℂ E) (σ : Fin d ↪ β) (e : SpinWords n d →L[ℂ] E) (he : ∀ v, e (spinWordBasis n d v) = b (σ ∘ v)) (A : Set (ZMod n)) (O : E →L[ℂ] E) (hO : IsBinSupportedOn b A O) : IsBinSupportedOn (spinWordBasis n d) A (e† ∘L O ∘L e)'''
+statement = '''Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$, $n\ge1$ \dref{bin-support}, let $\sigma\colon\upto{d}\to\beta$ be injective, and let $e\colon\mathcal S\to E$ be bounded on the spin word space $\mathcal S$ of $n$ spins with $d$ levels \dref{spin-word-space} with $e\sv{v}=e_{\sigma\circ v}$ for every spin word $v$ \dref{spin-word-basis}. If $O\in\BH{E}$ is supported on $A\subseteq\Zmod{n}$, then $\adj{e}Oe$ is supported on $A$ in the spin word basis.'''
+lean = "CftAnyons.isBinSupportedOn_chart_compression"

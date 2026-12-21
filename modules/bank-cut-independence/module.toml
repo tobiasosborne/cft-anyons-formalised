@@ -3,7 +3,7 @@ title = "The transport of a periodic bank: unitarity, naturality and independenc
 kind = "lemma"
 strand = "fusion"
 status = "accepted"
-accepted_sha256 = "3ea0f4fa0b51dad667422822ada0be0254702aef896f8df7df0d2f8e3b28d74a"
+accepted_sha256 = "6bd1758c4c4e903363769f9064c5eed4bfed614baa5d292c832bbb93339967a8"
 rows = ["W18"]
 source_files = ["research/periodic-bank.md"]
 source_commit = "a19ec78"
@@ -22,7 +22,7 @@ every $p\in\ZZ/M$ is covered. The fine puncture is any object $z$ of the centre 
 solution $a'$ for $Fz$; the coarse puncture $z\otimes\bar E$ carries the nested solution of $a'$ and the adjoint pairing
 (\dref{adjoint-pairing}) of $\bar E$ with $E$. Unitarity is split into isometry for the trace forms and bijectivity.
 Naturality is for every centre morphism $h\colon z_1\to z_2$, not only endomorphisms; this is what the natural-family
-embedding needs. The source's $N\ge1$ is not assumed: the prover should check whether any output needs it and report.'''
+embedding needs. The source's $N\ge1$ is not assumed: the prover should check whether any output needs it and report. Two inputs are used only by the Lean proof: \mref{ring-locality.adjoint} through the rules file of the natural-family definitions, and \mref{standard-duals-exist.exists} for a standard solution of the fine puncture in the proof of cut. Advisor ruling 2026-12-21: inputs added, statement and steps unchanged.'''
 
 [[input]]
 kind = "definition"
@@ -135,6 +135,20 @@ kind = "module"
 name = "positive"
 ref = "spherical-trace.positive"
 type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[input]]
+kind = "module"
+name = "arc_adjoint"
+ref = "ring-locality.adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "module"
+name = "standard_duals"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
 
 [[output]]
 name = "isometry"

@@ -1,0 +1,44 @@
+id = "pair-step-approximation"
+title = "The parent isometries restricted to a finite sub-alphabet are approximated by finite ones"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "9c66531da1802c40fd780e84420529bc5410305fdfcc0e96d2c0a7e0cf36d829"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.PairStepApproximation"
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''L40 §2: "approximate the one-parent isometry on S_k by projection to F_j^{⊗2} and polar correction".
+For each parent p the columns a ∈ σ(Fin d) of the matrix V.pair p are orthonormal vectors of ℓ²(β' × β'). Truncate them to G_j × G_j and orthonormalise (Gram–Schmidt or the polar correction of the d columns); the new columns converge to the old ones in ℓ² as j → ∞.
+The product isometry W on the spin words has the product matrix. Each of the finitely many columns e' W e_v (v a spin word of n spins) is the product family ∏_p c_p(v_p) of the new columns, and V.pairOp e e_v is ∏_p of the old ones (inner_pairOp and the basis expansion); a product of finitely many convergent ℓ² families converges. Finitely many columns converge, so the operator norm converges.
+The output is eventual in j, so that the assembly can choose one j for this and the cutoff of the next stage.'''
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "alphabet-chart.chart"
+type = '''isometric chart of a finite sub-alphabet'''
+
+[[output]]
+name = "pair"
+type = '''{β β' E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] [NormedAddCommGroup E'] [InnerProductSpace ℂ E'] [CompleteSpace E'] [Countable β'] {n m : ℕ} [NeZero n] [NeZero m] {hm : m = 2 * n} {depth width : ℕ} {b : HilbertBasis (ZMod n → β) ℂ E} {b' : HilbertBasis (ZMod m → β') ℂ E'} (V : BinCircuit n m hm b b' depth width) {d : ℕ} (σ : Fin d ↪ β) (e : SpinWords n d →L[ℂ] E) (he : ∀ v, e (spinWordBasis n d v) = b (σ ∘ v)) (he1 : e† ∘L e = 1) (G : ℕ → Finset β') (hG : Monotone G) (hGβ : ∀ x, ∃ j, x ∈ G j) (d' : ℕ → ℕ) (σ' : ∀ j, Fin (d' j) ↪ β') (hσ' : ∀ j, Set.range (σ' j) = G j) (e' : ∀ j, SpinWords m (d' j) →L[ℂ] E') (he' : ∀ j v, e' j (spinWordBasis m (d' j) v) = b' (σ' j ∘ v)) (he'1 : ∀ j, (e' j)† ∘L e' j = 1) (ε : ℝ) (hε : 0 < ε) : ∀ᶠ j in atTop, ∃ (c : ZMod n → Fin d → Fin (d' j) × Fin (d' j) → ℂ) (W : SpinWords n d →L[ℂ] SpinWords m (d' j)), (∀ p a a', HasSum (fun x ↦ conj (c p a x) * c p a' x) (if a = a' then 1 else 0)) ∧ (∀ (w : ZMod n → Fin d) (w' : ZMod m → Fin (d' j)), ⟪spinWordBasis m (d' j) w', W (spinWordBasis n d w)⟫_ℂ = ∏ p, c p (w p) (w' (2 * (p.val : ZMod m)), w' (2 * (p.val : ZMod m) + 1))) ∧ ‖e' j ∘L W - V.pairOp ∘L e‖ ≤ ε'''
+statement = '''Let $V$ be a local refinement circuit from the words $\Zmod{n}\to\beta$ (basis $(e_w)$ of $E$) to the words $\Zmod{m}\to\beta'$, $m=2n$ (basis $(e'_w)$ of $E'$) \dref{bin-circuit}, $\sigma\colon\upto{d}\to\beta$ injective and $e$ an isometric chart with $e\sv{v}=e_{\sigma\circ v}$. Let $(G_j)$ be an increasing sequence of finite subsets of the countable alphabet $\beta'$ with union $\beta'$, $\sigma_j\colon\upto{d_j}\to\beta'$ injective with image $G_j$, and $e_j$ isometric charts with $e_j\sv{v}=e'_{\sigma_j\circ v}$ (alphabet-chart.chart), and $\varepsilon>0$. Then for all large $j$ there are matrices $c_p$ with orthonormal columns, indexed by $\upto{d}$ and $\upto{d_j}^2$, and the operator $W$ with their product matrix on the spin words, such that $\norm{e_jW-W_Ve}\le\varepsilon$, where $W_V$ is the product of the parent isometries of $V$.'''
+lean = "CftAnyons.exists_spin_pair_step"

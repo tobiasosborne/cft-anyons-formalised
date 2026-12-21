@@ -1,0 +1,85 @@
+Write $W_V$ for the parent operator of $V$ (\dref{bin-circuit}). If $d=0$,
+the old ring has bin $0$, so there are no old spin words and the spin space
+is zero (\dref{spin-word-space}, \dref{spin-word-basis}). The empty
+columns and the zero operator work at every $j$.
+
+Otherwise let $X=\beta'\times\beta'$ and $D=\ell^2(X)$. For each parent
+$p$ and level $a\in\upto{d}$ let $h_{p,a}$ be the column of $V$ at
+$\sigma(a)$ as an $X$-indexed family. The diagonal sum gives norm one and
+the off-diagonal sums give orthogonality by injectivity of $\sigma$.
+These are the sums in \dref{bin-circuit} (Lean
+\texttt{BinCircuit.hasSum\_pair}), with the inner products well-defined by
+Cauchy--Schwarz. Identify the two-bin words on $\Zmod{2}$ with $X$ by
+evaluation at bins $0$ and $1$. Use \mref{alphabet-chart.chart} with
+$\sigma'_j$ on the reindexed indicator basis of $D$ to obtain the
+orthogonal projection $F_j$ onto the families supported on $G_j\times G_j$.
+It is the zero projection when $G_j$ is empty. The projections eventually
+fix each finite combination $\eta$ of indicators, by monotonicity and
+exhaustion. For any $h\in D$, at those $j$,
+$\norm{F_j h-h}\le 2\norm{h-\eta}$ by contraction. Finite combinations
+are dense, so $F_j h\to h$.
+
+For each parent and cutoff, in increasing order of $a$, subtract from
+$F_jh_{p,a}$ the finite sum
+$\sum_{b<a}y_{p,b,j}\ip{y_{p,b,j}}{F_jh_{p,a}}$, where the $y_{p,b,j}$
+are the earlier corrected columns. Normalize the resulting residual when
+nonzero and use zero when it is zero, obtaining $y_{p,a,j}$. All these
+vectors remain in $\ran{F_j}$. Induct in $a$ to show
+$y_{p,a,j}\to h_{p,a}$. By convergence of the earlier columns and of
+$F_jh_{p,a}$, each scalar in the correction tends to the inner product
+of distinct old columns, which is zero. Each earlier vector has norm
+at most one, so the finite correction tends to zero, including the
+empty correction at the first column. The residual converges to the
+unit vector $h_{p,a}$, and its norm tends to $1$, so eventual
+normalization preserves this limit. There are finitely many parents and
+levels, hence for all large $j$ every residual is nonzero. At such $j$,
+inducting through the list shows that the normalized vectors are
+orthonormal because subtracting the earlier projection coefficients
+removes each earlier inner product. Define $c_p(a,(b,b'))$ by evaluating
+$y_{p,a,j}$ at $(\sigma'_j(b),\sigma'_j(b'))$. The sums of the new column
+products are the inner products in $D$, since the pair enumeration is a
+bijection onto $G_j\times G_j$ and the new columns vanish outside it.
+
+Child words are assignments of pairs to parents, by
+\dref{bin-circuit} (Lean \texttt{binChildren\_bijective}).
+For any family of vectors $t_p\in D$, the product family with value
+$\prod_p t_p(x_p)$ at the assignment $x$ has $\ell^2$ norm
+$\prod_p\norm{t_p}$. Indeed, on the box of assignments using values
+in one finite $B\subset X$, the sum of squared moduli factors into the
+product of the finite sums at each parent. Every finite set of
+assignments lies in such a box. As $B$ exhausts the countable $X$, the
+box sums approach the product of squared norms and, by nonnegativity
+and the box containment, their supremum is the sum over all assignments.
+For a fixed old spin word $v$, telescope the difference between the
+products of $y_{p,v_p,j}$ and $h_{p,v_p}$ by replacing one parent at a
+time. The product norm formula and the bound of one for all unchanged
+factor norms bound the difference by
+$\sum_p\norm{y_{p,v_p,j}-h_{p,v_p}}$, tending to zero.
+
+Let $B_j$ be the map from the range of $e$ to $E'$ with the new product
+columns at the vectors $e\sv{v}$. These vectors form an orthonormal basis
+of that finite-dimensional range by the isometry assumption
+(\dref{isometry}). The square-summable coefficients define the columns
+by Hilbert basis expansion, and finite linear extension gives a bounded
+operator. The old products are the coefficients of $W_V e\sv{v}$ by
+\dref{bin-circuit} (Lean \texttt{BinCircuit.inner\_pairOp}) and the given
+basis values of $e$. Thus Parseval and the preceding product estimate
+give $B_j e\sv{v}\to W_V e\sv{v}$. The new columns lie in $\ran{e'_j}$:
+their coefficients vanish outside words over $G_j$, and every word over
+$G_j$ has a spin preimage under $\sigma'_j$. This range is closed because
+the child spin space is finite dimensional.
+
+Put $W_j=\adj{{e'_j}}B_j e$, viewing $e$ as taking values in its range.
+The isometry of $e'_j$ gives $e'_j W_j=B_j e$. Taking the coefficient
+at $\sv{w'}$ in $W_j\sv{v}$ by moving $\adj{{e'_j}}$ to the first slot gives
+the coefficient at $e'_{\sigma'_j\circ w'}$ in the new product column.
+That coefficient is exactly the product of the specified $c_p$ evaluated
+on the child pairs of $w'$. By Cauchy--Schwarz on the orthonormal range
+basis and $\norm{e\psi}=\norm{\psi}$,
+\[
+\norm{e'_j W_j-W_V e}
+\le \Big(\sum_v\norm{B_j e\sv{v}-W_V e\sv{v}}^2\Big)^{1/2}\to0 .
+\]
+This is a finite sum. For every sufficiently large $j$, the corrected
+columns are orthonormal and this bound is at most the given positive
+$\varepsilon$, as required.

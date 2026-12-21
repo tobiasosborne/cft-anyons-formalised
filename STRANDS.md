@@ -144,6 +144,42 @@ main since the last entry: the bank definitions (ac885cb), the local observable 
 (8943069), and `site-existence`, `line-interval-duality`, the five K4 modules, nine modules of finite-spins and
 seven of limit verified. Modules: 179 verified, 10 accepted, 0 draft, 11 open.
 
+10:36: every interface definition of the line is in Lean on main except the Hilbert tensor powers: the bins, circuits,
+`NetDynamics`, `CyclicVectorCode` and `FiniteSpinTower` (14a6588, examples without `sorry`), local rigidity
+(37e07b9), the local observable tower (8943069), the bank (ac885cb), the cylinder (b9ff960), the unit site. Lean
+corrected two things on the way: the compression rule for supported operators holds through the chart of the
+sub-alphabet, not for `Q O Q` on the full space (finite-spins), and `tensor-place` needs a complete space (nets).
+`finite-spin-tower-exists` has its interface with four helpers; it also concludes that the cutoffs commute with
+every rotation and with the heat and that `n k ^ 2 ≤ c k`. `single-cell-transport` and `mobius-lift` are verified.
+Still owed by finite-spins, not blocking: the two-level plane-wave tower as a Lean example. Modules:
+186 verified, 5 accepted, 0 draft, 15 open.
+
+10:38: **wind-down for quota (advisor).** Claude weekly went from 79% at 09:26 to 83% and is 1.1 points ahead of
+pace; five Opus orchestrators burn about five times the pace (the line rises 0.56 points an hour until the reset on
+2026-12-22 at 17:00). Codex is at 12%, 3.5 points behind its pace. Bank, unit-code, limit and nets dispatch nothing
+new, finish what is in flight through the merge or the landing, send five lines and stop. Finite-spins continues
+alone on `finite-spin-tower-exists` and its four helpers, which completes the second of the three theorems. The
+tranches resume in the order bank, unit-code, limit, nets as the pace allows, at the latest after the reset. Asked
+of Tobias: whether Sol may orchestrate while Claude is at pace.
+
+10:59: the four tranches have stopped; 189 verified, 12 accepted, 3 draft, 2 open. Claude 83%, 0.9 points ahead of
+pace. Where each resumes:
+- *finite-spins* (running): `alphabet-chart`, `local-gate-approximation`, `pair-step-approximation`,
+  `finite-circuit-approximation` and `finite-spin-tower-exists` are accepted; their Lean is next. Owed later: the
+  plane-wave tower as a Lean example.
+- *bank*: `bank-cut-independence` is being merged (two verified inputs added to its interface by ruling, statement
+  unchanged); `bank-embedding` accepted, Lean not started; `natural-arc-algebra` draft, no review; `bank-locality`
+  has an interface only.
+- *unit-code*: `unit-chart`, `neutral-chart-bridge`, `unit-spin-lift` accepted, Lean not started (the five
+  sparse-clock definitions go first); then `neutral-ring-heat`, `refinement-step`, `lattice-vector-tower`.
+- *limit*: all nine modules of L42 §§1–3 and L57 §4 verified; `all-puncture-lower-bound` is a draft and needs its
+  review (hypotheses against the lattice Hamiltonian), then Lean.
+- *nets*: `arc-lifts` and `cylinder-geometry` accepted, Lean not started; `normal-extension` draft, no review, then
+  `single-cell-transport` takes it as input. Layer B step 1 is done: the Hilbert tensor product and its powers are
+  on main (9bceb8d, 05890af). Steps 2 to 4 wait for the advisor.
+For the weekly audit: `BankGathering.lean` sets `backward.isDefEq.respectTransparency.types false` for the whole
+file, with a comment; the gate allows it.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final

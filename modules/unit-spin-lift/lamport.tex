@@ -1,0 +1,180 @@
+\modulehead{unit-spin-lift}{Spin matrices lift to code-preserving ring gates of the same norm}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category, let \(I\) be finite, and
+let \(v_i\colon\funit\to X\), \(i\in I\), be a family of morphisms.
+Let \(v_p\) be its word morphism for a word \(p\) of length \(k\),
+and let \(W\) be the set of all such words. For a complex matrix
+\(t\) on \(W\), let \(\hat t=\sum_{p,q\in W}t_{pq}v_q\adj{v_p}\)
+on \(X^{\otimes k}\). Read the norm of \(t\) as the operator norm
+of the matrix acting by column multiplication on \(\ell^2(W)\),
+as in \texttt{Matrix.toEuclideanLin}.
+
+\par\texttt{norm}. Suppose the \(v_i\) are orthonormal copies of the
+unit, \(z=(a,e)\) has unitary half-braiding, and \(a\) and \(X\)
+have standard solutions with duals \(a'\) and \(X'\). For all
+\(k,n,M\geq0\) with \(k+n=M\), all \(t\) as above and all
+\(j\in\ZZ\), the arc operator \(\Place j{\hat t}\) on the ring
+Hilbert space \(\Kz zM\) has norm at most \(\norm t\).
+
+\par\texttt{adjoint}. For every family \(v_i\) as in the first
+paragraph, every \(k\geq0\) and every \(t\), one has
+\(\adj{\hat t}=\widehat{\adj t}\), where \(\adj t\) is the
+conjugate transpose.
+\end{statement}
+\begin{proof}
+Write \(gf\) for first \(f\), then \(g\), and write
+\(\delta_{pq}\) for \(1\) if \(p=q\) and \(0\) otherwise.
+
+\step{1}{1} The output \texttt{adjoint} holds for an arbitrary
+family \(v_i\).
+\pf Conjugate linearity of the dagger in a unitary fusion category
+and the reversal and involution laws of \dref{dagger-category}
+send the summand \(t_{pq}v_q\adj{v_p}\) to
+\(\conj{t_{pq}}v_p\adj{v_q}\). Interchange the two finite summation
+indices and use \((\adj t)_{pq}=\conj{t_{qp}}\).
+
+For the remaining steps assume the hypotheses of \texttt{norm}.
+
+\step{1}{2} For all words \(p,q\) of any common length,
+\(\adj{v_p}v_q=\delta_{pq}\one_{\funit}\).
+\pf By \dref{unit-word}, at length zero both words are empty and both
+morphisms are the identity. At a successor let \(p',q'\) be the tails
+and let \(u=\lambda_{\funit}^{-1}\) be the inverse left unitor of
+the unit. Expand the two word morphisms by \dref{unit-word}.
+Dagger of a tensor and interchange give
+\[
+ \adj{v_p}v_q=\adj u\bigl((\adj{v_{p_0}}v_{q_0})\otimes
+                                      (\adj{v_{p'}}v_{q'})\bigr)u .
+\]
+By \dref{unit-copies} and induction the factors are both identities
+when the heads and tails agree. The unitor is unitary, so the
+composite is the identity in this case. If either factor is zero,
+the composite is zero by tensor bilinearity.
+
+Let \(Y=X^{\otimes n}\), and let \(S\colon X^{\otimes k}\otimes Y
+\to X^{\otimes M}\) be the regrouping in \dref{arc-operator}.
+Let \(D=\Hom a{\funit\otimes Y}\) and
+\(L=\Hom a{X^{\otimes k}\otimes Y}\), both with the trace form
+for the given solution of \(a\). Let \(V_p=v_p\otimes\one_Y\),
+and define the linear maps \(E_p\colon D\to L\) by
+\(E_p g=V_p g\) and \(C_p\colon L\to D\) by \(C_p x=\adj{V_p}x\).
+Let \(H=\Kz zM\).
+
+\step{1}{3} Postcomposition by \(S\) is a surjective linear
+isometry \(L\to H\).
+\pf The regrouping is unitary since its recursion uses a left
+unitor at the base and an associator followed by a whiskered
+regrouping at a successor. Each is unitary by the dagger monoidal
+laws, as is the transport along \(k+n=M\). In the trace inner
+product of \dref{ring-hilbert-space}, the traced endomorphism for
+\(Sx,Sy\) is \(\adj x\adj S Sy=\adj x y\). The inverse is
+postcomposition by \(S^{-1}\).
+
+\step{1}{4} In the trace form, for all \(g,h\in D\) and all
+\(p,q\in W\), \(\ip{E_p g}{E_q h}=\delta_{pq}\ip gh\).
+In particular, each \(E_p\) is isometric and its range is
+orthogonal to the range of every \(E_q\) for \(q\ne p\).
+\pf By the dagger tensor law, interchange and \(\langle1\rangle2\),
+\[
+ \adj{V_p}V_q=(\adj{v_p}v_q)\otimes\one_Y
+              =\delta_{pq}\one_{\funit\otimes Y}.
+\]
+In the trace form the endomorphism on \(a\) for the left side
+of the claim is \(\adj g\adj{V_p}V_q h=\delta_{pq}\adj g h\).
+The trace defining the scalar inner product is linear from its
+defining composite. Taking equal inputs gives norm preservation,
+and taking unequal indices gives orthogonality.
+
+\step{1}{5} For every \(x\in L\),
+\(\sum_p\norm{C_p x}^2\leq\norm x^2\).
+\pf Apply the following substeps to the start-zero arc.
+
+\step{2}{1} Let \(Q=\sum_p v_p\adj{v_p}\).
+Then \(Q=\adj Q=Q^2\).
+\pf Dagger reverses each composite, fixing the summand. In the
+square distribute the sums and substitute
+\(\adj{v_p}v_q=\delta_{pq}\one_{\funit}\) by \(\langle1\rangle2\).
+The diagonal sum is \(Q\).
+
+\step{2}{2} Postcomposition by \(Q\otimes\one_Y\) on \(L\) is a
+self-adjoint idempotent.
+\pf By \dref{arc-operator}, postcomposition by \(S\) intertwines
+this map with \(\Place 0Q\) on \(H\). By \(\langle2\rangle1\)
+and tensor interchange, the postcomposition map is idempotent.
+The trace adjoint of \(\Place 0Q\) is itself by
+\mref{ring-locality.adjoint} and \(\langle2\rangle1\).
+The surjective isometry of \(\langle1\rangle3\) transports this
+property to \(L\).
+
+\qedstep{2} \pf Let \(P\) be the operator of \(\langle2\rangle2\).
+By bilinearity and interchange \(P x=\sum_p E_p C_p x\).
+By \(\langle1\rangle4\), \(\norm{P x}^2=\sum_p\norm{C_p x}^2\).
+The vectors \(P x\) and \(x-Px\) are orthogonal since
+\(\ip{Px}{x-Px}=\ip x{P(x-Px)}=0\) by \(\langle2\rangle2\).
+Expanding \(\norm x^2\) proves the bound.
+
+\step{1}{6} Let \(R\colon L\to L\) be postcomposition with
+\(\hat t\otimes\one_Y\). For all \(x\in L\),
+\[
+ Rx=\sum_{q\in W}E_q\left(\sum_{p\in W} t_{pq}C_p x\right),
+ \qquad
+ \norm{Rx}^2=\sum_{q\in W}\norm{\sum_{p\in W}t_{pq}C_p x}^2 .
+\]
+\pf Expand the defining sum of \(\hat t\). In each term the
+dagger tensor law and interchange identify
+\((v_q\adj{v_p})\otimes\one_Y\) with \(V_q\adj{V_p}\).
+Linearity gives the first identity. Step \(\langle1\rangle4\)
+gives the second by expansion of the inner product.
+
+\step{1}{7} Let \(t^{\mathrm T}\) be the ordinary transpose of
+\(t\). For all \(u\in\ell^2(W)\),
+\(\norm{t^{\mathrm T}u}\leq\norm t\norm u\).
+\pf For any \(y\in\ell^2(W)\), expand the coordinates to get
+\(\ip y{t^{\mathrm T}u}=\ip{\conj u}{t\conj y}\), where
+the bars conjugate coordinates. Both sides sum
+\(\conj{y_q}t_{pq}u_p\) over \(p,q\). Cauchy--Schwarz,
+the norm bound for \(t\), and invariance of the Euclidean norm
+under coordinate conjugation bound the magnitude by
+\(\norm u\norm t\norm y\). Take \(y=t^{\mathrm T}u\) and
+divide by its norm if positive. If zero the inequality holds.
+
+\step{1}{8} For every family \((g_p)_{p\in W}\) in \(D\),
+\[
+ \sum_q\norm{\sum_p t_{pq}g_p}^2
+     \leq \norm t^2\sum_p\norm{g_p}^2 .
+\]
+\pf Choose an orthonormal basis of \(D\), which is finite-dimensional
+with positive trace form. Indeed postcomposition by the unitary
+left unitor identifies it with the ring Hilbert space of length
+\(n\) by the same trace-form computation as \(\langle1\rangle3\).
+For each basis coordinate, the vector of output coefficients is
+the transpose of \(t\) applied to the vector of input coefficients.
+Apply \(\langle1\rangle7\) to that coordinate, square, and sum over
+the basis, using the norm-squared expansion in an orthonormal basis.
+The formula also holds with an empty basis or word set.
+
+\step{1}{9} The arc operator at start zero has norm at most
+\(\norm t\).
+\pf In \(\langle1\rangle8\) take \(g_p=C_p x\) and use
+\(\langle1\rangle6\) and \(\langle1\rangle5\) to get
+\(\norm{Rx}^2\leq\norm t^2\norm x^2\). Nonnegativity of the
+norms gives the pointwise norm bound. By \dref{arc-operator},
+the start-zero operator is \(R\) transported by the surjective
+isometry of \(\langle1\rangle3\), with the same pointwise action
+under \dref{ring-operator}. The pointwise bound gives the asserted
+operator norm bound.
+
+\step{1}{10} For every \(j\in\ZZ\),
+\(\norm{\Place j{\hat t}}\leq\norm t\).
+\pf If \(M=0\), the ring rotation is the identity by
+\dref{ring-rotation}. Otherwise \mref{lattice-annulus.setting}
+applied with the zero endomorphism of \(X^{\otimes k}\), which is
+self-adjoint, gives unitarity of the ring rotation \(U\). Thus in
+either case \(U^j\) and \(U^{-j}\) preserve norms for all integers
+\(j\). By \dref{arc-operator}, \(\Place j{\hat t}=
+U^j\Place 0{\hat t}U^{-j}\). Use the pointwise bound of
+\(\langle1\rangle9\) on \(U^{-j}x\) for each \(x\in H\).
+
+\qedstep{1} \pf Step \(\langle1\rangle1\) is \texttt{adjoint},
+and \(\langle1\rangle10\) is \texttt{norm}.
+\end{proof}

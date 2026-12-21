@@ -1,0 +1,129 @@
+\modulehead{arc-lifts}{Every proper arc is a turn arc, with nested lifts for compactly nested arcs}
+\begin{statement}
+Let $C$ be the Cayley homeomorphism \dref{net-cayley}, and let
+$\ee^{\ii x}$ denote \texttt{Circle.exp} at the real angle $x$.
+
+\textbf{radians.} For every $x\in\RR$,
+$C^{-1}(\ee^{\ii x})=\TurnPt{x/(2\pi)}$ \dref{circle-turn-point}.
+
+\textbf{exists\_turn\_arc.} For every proper arc $I$
+\dref{proper-circle-arc} there are real $a<b<a+1$ such that
+$I=\TurnArc{a}{b}$ \dref{turn-arc}.
+
+\textbf{nested.} If $I,J$ are proper arcs with $J\Subset I$
+\dref{compactly-inside}, there are real $a<a'<b'<b<a+1$ such that
+$I=\TurnArc{a}{b}$ and $J=\TurnArc{a'}{b'}$ \dref{turn-arc}.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For every real $x$, $C^{-1}(\ee^{\ii x})=\TurnPt{x/(2\pi)}$.
+\pf This is \texttt{CftAnyons.netCayley\_symm\_exp} in
+\texttt{Defs/CellArc.lean}. Unfold \dref{circle-turn-point} and cancel
+the factor $2\pi$, which is nonzero.
+
+\step{1}{2} For each real $c$, let $F_c$ be the map $t\mapsto\TurnPt{t}$
+restricted to $(c,c+1)$. It is a homeomorphism onto the circle minus
+$\TurnPt{c}$. Every point of the circle is a turn point.
+
+\step{2}{1} For each real $c$, the map $F_c$ is a homeomorphism onto the
+circle minus $\TurnPt{c}$.
+\pf For $t\in(c,c+1)$ let $u=t-c-1/2$. By \dref{circle-turn-point},
+$C(\TurnPt{u})=C(\tan(\pi u))$ on $-1/2<u<1/2$. The exponential
+addition law gives
+\[
+  C(\TurnPt{t})=-\ee^{2\pi\ii c} C(\tan(\pi u)).
+\]
+The translation to $u$ is a homeomorphism. The tangent in this formula
+is continuous, has positive derivative, and tends to $-\infty$ and
+$+\infty$ at the respective endpoints, so it is a homeomorphism onto
+the real line. The finite chart has the real-line topology by
+\dref{proper-circle-arc}. By \dref{net-cayley}, $C$ takes the finite
+chart homeomorphically to the unit circle minus $-1$. Multiplication by
+$-\ee^{2\pi\ii c}$ carries this punctured circle homeomorphically
+onto the unit circle minus $\ee^{2\pi\ii c}$. Composing with $C^{-1}$
+gives $F_c$ and the claimed range.
+
+\step{2}{2} Every circle point is a turn point.
+\pf By $\langle2\rangle1$, the range of $F_0$ contains every point
+except $\TurnPt{0}$, and the turn-point map takes $0$ to that point.
+
+\qedstep{2}
+\pf Combine $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{3} For every bounded, open, connected, nonempty set $U\subseteq\RR$,
+let $a=\inf U$ and $b=\sup U$. Then $U=(a,b)$ and $a<b$.
+\pf Every member of $U$ is between $a$ and $b$, and openness excludes
+either endpoint because any open neighbourhood of it extends past the
+corresponding bound. For $a<t<b$, the definitions of the infimum and
+supremum supply members of $U$ on both sides of $t$. If $t\notin U$,
+the two open half-lines at $t$ separate $U$, contrary to connectedness.
+Thus $U=(a,b)$, and nonemptiness gives $a<b$.
+
+\step{1}{4} For every proper arc $I$, there exist real $c<a<b<c+1$
+such that $F_c$ takes $(a,b)$ homeomorphically onto $I$ and
+$I=\TurnArc{a}{b}$ with $b<a+1$.
+
+\step{2}{1} There is a real $c$ with $\TurnPt{c}$ in the complementary
+interior of $I$. For this $c$, let $U=F_c^{-1}(I)$. Then $U$ is a
+bounded, open, connected, nonempty subset of the real line.
+\pf The complementary interior is nonempty by \dref{proper-circle-arc},
+and $\langle1\rangle2$ gives $c$. Since $I$ lies in the range of $F_c$,
+its inverse image inherits openness, connectedness and nonemptiness
+from $I$ by $\langle1\rangle2$ and \dref{proper-circle-arc}.
+Relative openness in $(c,c+1)$ gives openness in the real line, and
+containment in this interval gives boundedness.
+
+\step{2}{2} For $c,U$ of $\langle2\rangle1$, there exist real
+$c<a<b<c+1$ with $U=(a,b)$.
+\pf Apply $\langle1\rangle3$ to obtain $a=\inf U<b=\sup U$.
+By \dref{circle-turn-point}, the turn-point map takes both $c$ and
+$c+1$ to the same point in the complementary interior. The defining
+exponential and the inverse Cayley map are continuous, so for some
+$0<\varepsilon<1/2$ the portions $(c,c+\varepsilon)$ and
+$(c+1-\varepsilon,c+1)$ both map into the complement of $I$. Then
+$c+\varepsilon\le a<b\le c+1-\varepsilon$, as required.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$, $(a,b)=F_c^{-1}(I)$,
+so $\langle1\rangle2$ gives the required homeomorphism by restriction.
+Since $b<c+1<a+1$, its image is also the carrier of $\TurnArc{a}{b}$
+by \dref{turn-arc}. Equality of carriers gives equality of proper arcs.
+
+\step{1}{5} For any proper arcs $J\Subset I$, there are real
+$a<a'<b'<b<a+1$ with $I=\TurnArc{a}{b}$ and $J=\TurnArc{a'}{b'}$.
+For this proof let $F$ be the homeomorphism from $(a,b)$ onto $I$
+obtained in $\langle1\rangle4$.
+
+\step{2}{1} Let $K=F^{-1}(\clo{J})$. It is compact, hence closed as a
+subset of the real line, and is contained in $(a,b)$.
+\pf The whole circle is compact by \dref{net-cayley}, since the complex
+unit circle is closed and bounded in the plane. The closure of $J$ is
+therefore compact in the circle and lies in $I$ by \dref{compactly-inside}.
+The subspace topology gives compactness in $I$. The continuous inverse
+of $F$ and the continuous inclusion of $(a,b)$ into the real line take
+this compact set to the compact real set $K$.
+
+\step{2}{2} There exist $a'<b'$ with $F^{-1}(J)=(a',b')$ and
+$K=[a',b']$.
+\pf The homeomorphism and \dref{proper-circle-arc} give that
+$F^{-1}(J)$ is nonempty, connected, and relatively open in $(a,b)$,
+hence open and bounded in the real line. Apply $\langle1\rangle3$ for
+the open interval and strict endpoint inequality. Since $\clo{J}\subseteq I$,
+the closure of $J$ relative to $I$ equals $\clo{J}$. Thus $K$ is the
+relative closure of $(a',b')$ in $(a,b)$. This puts $K$ inside its
+real closure $[a',b']$. Conversely, $K$ is real-closed by
+$\langle2\rangle1$ and contains $(a',b')$, so it includes that interval
+and both of its endpoints, which are limits of points from the interval.
+
+\qedstep{2}
+\pf Both endpoints are in $K\subseteq(a,b)$ by $\langle2\rangle1$ and
+$\langle2\rangle2$, so $a<a'<b'<b$. By $\langle1\rangle4$,
+$I=\TurnArc{a}{b}$ and $b<a+1$. In particular $b'<b<a+1<a'+1$.
+By \dref{turn-arc}, $\TurnArc{a'}{b'}$ has carrier the image of
+$(a',b')$ under the turn-point map, which is $J$ by $\langle2\rangle2$
+and the choice of $F$.
+
+\qedstep{1}
+\pf The three outputs are $\langle1\rangle1$, $\langle1\rangle4$ and
+$\langle1\rangle5$, respectively.
+\end{proof}

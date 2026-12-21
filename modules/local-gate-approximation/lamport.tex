@@ -1,0 +1,136 @@
+\modulehead{local-gate-approximation}{A gate on a run of bins is the strong limit of gates on finite sub-alphabets}
+\begin{statement}
+\textup{(gates)} Let $m\ge1$ and let $E'$ be a complex Hilbert space with
+orthonormal basis $(e'_w)$ indexed by words $w\colon\Zmod{m}\to\beta'$
+over a countable alphabet $\beta'$. Let $g$ be a gate of width bound
+$\ell$ (\dref{bin-gate}). Let $(G_j)$ be an increasing sequence of finite
+subsets of $\beta'$ with union $\beta'$, and for each $j$ let
+$\sigma_j\colon\upto{d_j}\to\beta'$ be injective with image $G_j$.
+For each $j$, let $S_j$ be the spin word space on $m$ bins with $d_j$
+levels, and let $e_j\colon S_j\to E'$ be bounded with
+$\adj{e_j}e_j=\one$ and $e_j\sv{v}=e'_{\sigma_j\circ v}$ for every spin
+word $v$. Then there are gates $L_j$ of width bound $\ell$ on the spin
+word bases, with the same start and size as $g$, such that for every
+$\psi\in E'$,
+\[
+\bigl(e_j L_j\adj{e_j}+(\one-e_j\adj{e_j})\bigr)\psi\longrightarrow g\psi
+\quad\text{as } j\to\infty,
+\]
+where $L_j$ and $g$ in the limit denote their operators.
+\end{statement}
+\begin{proof}
+Let $I=\Zmod{m}$ and let $A$ be the cyclic run of the start and size of $g$
+(\dref{cyclic-arc}). Write a word uniquely as $(u,v)$ by restricting it to
+$A$ and $I\setminus A$ and gluing the restrictions.
+
+\step{1}{1} If $\beta'$ is empty, the required sequence of gates exists.
+\pf Bin $0$ exists, so $E'$ has an empty basis and is zero. The injections
+force $d_j=0$, so the spin spaces are zero
+(\dref{spin-word-space}, \dref{spin-word-basis}). Choose identity operators
+with the start and size of $g$. They are unitary and supported on $A$ by
+\dref{bin-support} (Lean \texttt{IsBinSupportedOn.one}) and the limit
+holds on the only vector. Below let $\beta'$ be nonempty.
+
+\step{1}{2} Let $D=\ell^2(A\to\beta')$ with indicator basis $(\delta_u)$.
+For every outside word $v$, the assignment $J_v\delta_u=e'_{(u,v)}$ extends
+to an isometry onto the closed span of those vectors.
+\pf The index set is countable since $A$ is finite and $\beta'$ countable.
+If $A$ is empty there is one local word. Orthonormality gives norm
+preservation on finite families. Square summability gives density of finite
+families, and completeness gives the extension and the closed range.
+
+\step{1}{3} For every $u,v$, and for a support witness $f$ for $g$,
+\[
+g e'_{(u,v)}=\sum_{u'} f(u',u)e'_{(u',v)}.
+\]
+Each $\ran{J_v}$ is invariant under both $g$ and $\adj{g}$.
+\pf The matrix formula of \dref{bin-support} gives these coefficients and
+zero on all other outside words. Parseval gives square summability and
+norm convergence of the expansion. The adjoint coefficients are conjugates
+of the reversed coefficients and hence vanish across outside words too.
+Use linearity and continuity on the indicated closed span.
+
+\step{1}{4} There is a unitary $o$ on $D$ such that $gJ_v=J_vo$ for every $v$.
+\pf Choose a constant outside word using a letter of $\beta'$. Transport
+the restriction to its span along $J_v$. By $\langle1\rangle3$, $g$ and its
+inverse $\adj{g}$ preserve the span, giving the unitary $o$ by
+\dref{bin-gate} and \dref{unitary}. Its matrix is $f$. The expansion in
+$\langle1\rangle3$ gives the equality on each basis vector for every other
+$v$, and continuity gives it on $D$.
+
+\step{1}{5} For each $j$ there is an orthogonal projection $F_j$ on $D$
+onto the span of $\delta_u$ for words over $G_j$, with finite-dimensional range.
+\pf For nonempty $A$, let $r$ be its cardinality. Identify $A$ with
+$\Zmod{r}$ and apply \mref{alphabet-chart.chart} to the reindexed indicator
+basis and $\sigma_j$. The range projection of the chart has the asserted
+range by its basis values and the image condition. This span is finite
+dimensional since $A$ and $G_j$ are finite. For empty $A$ take the identity
+of the one-dimensional space of its unique word.
+
+\step{1}{6} $F_{j+1}F_j=F_j$ for every $j$ and $F_j\xi\to\xi$ for every
+$\xi\in D$.
+\pf The spans of $\langle1\rangle5$ are nested by monotonicity of $G_j$.
+For any local word choose inclusion indices for all its letters by
+exhaustion. The maximum, with $0$ for the empty word, puts it in every
+later span. Hence every finite combination $\eta$ is eventually fixed.
+Orthogonal decomposition makes $F_j$ contractive, so for those $j$,
+$\norm{F_j\xi-\xi}\le 2\norm{\xi-\eta}$. Use density from
+$\langle1\rangle2$.
+
+\step{1}{7} There are unitaries $v_j$ commuting with $F_j$, equal to the
+identity on the orthogonal complement of $\ran{F_j}$, with $v_j\xi\to o\xi$ for every $\xi$.
+\pf Apply \mref{strong-gate-approximation.approx} with
+$\langle1\rangle4$--$\langle1\rangle6$.
+
+\step{1}{8} Let $D_j$ be the finite space of spin words on $A$ with alphabet
+$\upto{d_j}$ and indicator basis. The map $k_j\delta_a=\delta_{\sigma_j\circ a}$
+is an isometry onto $\ran{F_j}$, and $M_j=\adj{k_j}v_jk_j$ is unitary.
+\pf The injections and image condition give a bijection of local words
+by taking preimages letter by letter. Orthonormality and $\langle1\rangle5$
+give the isometry. Commutation in $\langle1\rangle7$ gives invariance under
+$v_j$ and its adjoint, so transport their inverse identities. If $A$ is
+empty each local word set is a singleton, even for $d_j=0$. If $A$ is
+nonempty and $d_j=0$, both the local finite space and the range are zero.
+
+\step{1}{9} For every $j$, the operator $L_j$ defined on the spin word basis by
+\[
+L_j\sv{(a,b)}=\sum_{a'}\ip{\delta_{a'}}{M_j\delta_a}\sv{(a',b)}
+\]
+is the operator of a gate with the start and size of $g$.
+\pf Extend by the finite basis expansion
+(\dref{spin-word-space}, \dref{spin-word-basis}). The outside blocks are
+orthogonal and on each block the inverse is given by $\adj{M_j}$ by
+$\langle1\rangle8$. This gives unitarity, also on the zero space with its
+empty basis. The coefficients across distinct outside words vanish, and
+the other coefficients depend only on $a',a$, giving \dref{bin-support}.
+Retain the size bound of $g$ for \dref{bin-gate}.
+
+\step{1}{10} For every $j$, let $P_j=e_j\adj{e_j}$ and
+$U_j=e_j L_j\adj{e_j}+(\one-P_j)$. Then $U_j$ is unitary and
+$\norm{U_j}\le 1$.
+\pf By the given isometry identity (\dref{isometry}), $P_j$ is the
+orthogonal projection onto $\ran{e_j}$. On it $U_j$ acts by transport of
+$L_j$ along $e_j$, and on its orthogonal complement $U_j$ acts by the
+identity because $\adj{e_j}$ vanishes there. Use $\langle1\rangle9$.
+
+\step{1}{11} For any ambient word $(u,v)$ over $G_j$,
+$U_je'_{(u,v)}=J_vv_j\delta_u$.
+\pf Take the unique spin preimage $(a,b)$ letter by letter. Its basis
+vector maps to $e'_{(u,v)}$ by the given values of $e_j$. By
+$\langle1\rangle10$, $U_je_j=e_jL_j$. The expansion in $\langle1\rangle9$
+then gives $J_vk_jM_j\delta_a$. Since $v_j$ preserves $\ran{F_j}$,
+$k_jM_j\delta_a=v_jk_j\delta_a=v_j\delta_u$ by $\langle1\rangle8$.
+
+\step{1}{12} For every $\psi\in E'$, $U_j\psi\to g\psi$.
+\pf Each word uses finitely many letters and therefore belongs to $G_j$
+eventually at every bin. The difference on that basis word has norm
+$\norm{v_j\delta_u-o\delta_u}$ by $\langle1\rangle4$ and $\langle1\rangle11$,
+tending to zero by $\langle1\rangle7$. Linearity gives convergence on
+finite combinations $\eta$ of words. By unitarity,
+$\norm{(U_j-g)\psi}\le 2\norm{\psi-\eta}+\norm{(U_j-g)\eta}$.
+Use density of the finite combinations.
+
+\qedstep{1} \pf Step $\langle1\rangle1$ handles the empty alphabet.
+Steps $\langle1\rangle9$ and $\langle1\rangle12$ give the gates, run
+equalities and limit in the other case.
+\end{proof}

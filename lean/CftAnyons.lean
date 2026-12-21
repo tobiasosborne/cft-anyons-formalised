@@ -58,6 +58,7 @@ import CftAnyons.Defs.HardcoreMove
 import CftAnyons.Defs.HasWeakLimit
 import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.HilbertTensor
+import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
@@ -122,6 +123,7 @@ import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
 import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.UnitSite
+import CftAnyons.Defs.UnitWord
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
@@ -140,11 +142,13 @@ import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.InnerProductRange
+import CftAnyons.ForMathlib.InnerProductFamily
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
+import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
@@ -258,6 +262,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
@@ -282,6 +287,9 @@ import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Carrier.TwoStageHeat
 import CftAnyons.Results.Carrier.UnitClockCode
+import CftAnyons.Results.Carrier.UnitCodeRing
+import CftAnyons.Results.Carrier.UnitCodeSector
+import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
@@ -327,6 +335,7 @@ import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
 import CftAnyons.Results.Limits.ConcreteTimeResolution
+import CftAnyons.Results.Limits.EventualSupportAlgebra
 import CftAnyons.Results.Limits.FilterCurrent
 import CftAnyons.Results.Limits.FilterOrderBound
 import CftAnyons.Results.Limits.FilterFolding

@@ -1,0 +1,63 @@
+id = "local-gate-approximation"
+title = "A gate on a run of bins is the strong limit of gates on finite sub-alphabets"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "fb4a4bcc016a6f06917738c6e4e8f9a4f7de9386ac1d3290d3246e58ac724bb6"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.LocalGateApproximation"
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''L40 §2, the gates: "for a unitary gate u on r children, its finite approximants on F_j^{⊗r}, extended by identity outside that space, can be chosen to converge strongly with adjoints to u".
+Word model. A gate g of width ℓ is a unitary supported on a run A = cyclicArc m s j; by bin-support its matrix is f(u, u') δ(v, v') for words u, u' on A and v, v' off A, and o = (f(u, u')) is a unitary on ℓ²(A → β'), A finite, β' countable (when the words off A exist; if β' is empty and A is not the whole ring, E' = 0 and every statement is trivial).
+Apply strong-gate-approximation.approx on ℓ²(A → β') with F_j the projection onto the words over G_j: unitaries v_j commuting with F_j, identity on its complement, v_j → o strongly. The spin gate L_j is v_j on the G_j-words of the run (transported by σ_j), supported on the same run.
+The output compares on the ambient space: G_j = e_j L_j e_j* + (1 − e_j e_j*) → g strongly. On a word all of whose letters lie in G_j, G_j acts as v_j ⊗ 1; every word has this property for large j; the G_j are unitary, so strong convergence on the basis extends to every vector.
+The adjoints converge too (strong-gate-approximation.adjoint), but the consumer does not need it.'''
+
+[[input]]
+kind = "definition"
+ref = "bin-gate"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "approx"
+ref = "strong-gate-approximation.approx"
+type = '''a unitary u on a Hilbert space is the strong limit of unitaries v_j commuting with an increasing exhausting sequence of finite-rank projections F_j and equal to 1 on their complements'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "alphabet-chart.chart"
+type = '''isometric chart of a finite sub-alphabet'''
+
+[[output]]
+name = "gates"
+type = '''{β E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] [Countable β] {m width : ℕ} [NeZero m] (b : HilbertBasis (ZMod m → β) ℂ E) (g : BinGate b width) (G : ℕ → Finset β) (hG : Monotone G) (hGβ : ∀ x, ∃ j, x ∈ G j) (d : ℕ → ℕ) (σ : ∀ j, Fin (d j) ↪ β) (hσ : ∀ j, Set.range (σ j) = G j) (e : ∀ j, SpinWords m (d j) →L[ℂ] E) (he : ∀ j v, e j (spinWordBasis m (d j) v) = b (σ j ∘ v)) (he1 : ∀ j, (e j)† ∘L e j = 1) : ∃ L : ∀ j, BinGate (spinWordBasis m (d j)) width, (∀ j, (L j).start = g.start ∧ (L j).size = g.size) ∧ ∀ ψ, Tendsto (fun j ↦ (e j ∘L (L j).op ∘L (e j)† + (1 - e j ∘L (e j)†)) ψ) atTop (𝓝 (g.op ψ))'''
+statement = '''Let $E'$ be a Hilbert space with an orthonormal basis $(e'_w)$ indexed by the words $\Zmod{m}\to\beta'$, $m\ge1$, and $g$ a gate of width $\ell$ \dref{bin-gate}. Let $(G_j)$ be an increasing sequence of finite subsets of the countable alphabet $\beta'$ with union $\beta'$, $\sigma_j\colon\upto{d_j}\to\beta'$ injective with image $G_j$, and $e_j$ isometric charts with $e_j\sv{v}=e'_{\sigma_j\circ v}$ (alphabet-chart.chart). Then there are gates $L_j$ of width $\ell$ on the spin word spaces with the run of $g$ such that $e_jL_j\adj{e_j}+(\one-e_j\adj{e_j})\to g$ strongly.'''
+lean = "CftAnyons.exists_spin_gates_tendsto"
