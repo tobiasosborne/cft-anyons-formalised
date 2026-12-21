@@ -1,0 +1,111 @@
+\modulehead{normal-extension}{Normal *-homomorphisms that agree on a generating set agree on the generated von Neumann algebra}
+\begin{statement}
+\textbf{agree.} Let $H,K$ be complex Hilbert spaces, $M$ a von Neumann
+algebra on $H$ \dref{von-neumann-algebra}, and
+$\pi_1,\pi_2\colon\BH{H}\to\BH{K}$ maps that are normal on $M$
+\dref{normal-map}, additive, complex-linear, multiplicative and
+adjoint-preserving on $M$, with $\pi_1(\one)=\pi_2(\one)$. If
+$S\subseteq M$, $S''=M$ \dref{commutant}, and $\pi_1=\pi_2$ on $S$,
+then $\pi_1=\pi_2$ on $M$.
+\end{statement}
+
+\begin{proof}
+Let $D=\{b\in M:\pi_1(b)=\pi_2(b)\}$.
+
+\step{1}{1} The set $D$ is a unital $*$-subalgebra of $\BH{H}$.
+\pf The unit is in $M$ by \dref{von-neumann-algebra} and in $D$ by
+the equality at $\one$. For $j=1,2$, complex-linearity at $\one$ with
+scalar $0$ gives $\pi_j(0)=0$, so $0\in D$. For $a,b\in D$ and
+$\lambda\in\CC$, the elements $a+b$, $\lambda a$, $ab$ and $\adj{a}$
+are in $M$. The corresponding images for $j=1,2$ are
+$\pi_j(a)+\pi_j(b)$, $\lambda\pi_j(a)$, $\pi_j(a)\pi_j(b)$ and
+$\adj{\pi_j(a)}$. These expressions agree for the two maps by
+membership of $a,b$ in $D$.
+
+\step{1}{2} The set $D$ is norm-closed.
+
+\step{2}{1} If a sequence $b_n\in D$ converges in norm to $b$, then
+$b\in M$, eventually $\norm{b_n}\le\norm{b}+1$, and $b_n\xi\to b\xi$
+for every $\xi\in H$.
+\pf For $F\in\cmt{M}$, the identity $Fb_n=b_nF$ passes to the norm
+limit since each of $\norm{F(b_n-b)}$ and $\norm{(b_n-b)F}$ is at most
+$\norm{F}\norm{b_n-b}$. Thus $b\in\cmt{(\cmt{M})}=M$ by
+\dref{commutant} and \dref{von-neumann-algebra}. Eventually
+$\norm{b_n-b}<1$, so the triangle inequality gives the norm bound.
+Pointwise convergence follows from
+$\norm{b_n\xi-b\xi}\le\norm{b_n-b}\norm{\xi}$.
+
+\step{2}{2} For each sequence and limit as in $\langle2\rangle1$, and
+each $\eta\in K$, the two sequences $\pi_j(b_n)\eta$ converge in norm
+to $\pi_j(b)\eta$, for $j=1,2$.
+\pf With radius $\norm{b}+1$, the hypotheses in $\langle2\rangle1$
+put the tail and its limit in one norm ball in $M$. Use the pointwise
+limit rule of \dref{normal-map} (\texttt{IsNormalOn.tendsto\_apply}),
+which follows from strong-to-strong continuity on this ball.
+
+\qedstep{2}
+\pf For every $\eta\in K$, the two sequences in $\langle2\rangle2$
+are equal term by term since $b_n\in D$. Uniqueness of norm limits
+gives equality on each $\eta$, hence $\pi_1(b)=\pi_2(b)$. Together with
+$b\in M$ from $\langle2\rangle1$ this gives $b\in D$. In the operator
+norm metric, closure under limits of sequences gives closedness.
+
+\step{1}{3} One has $S\subseteq D\subseteq M$ and $D''=M$.
+\pf The hypotheses put $S$ in $D$, and $D$ is a subset of $M$ by
+its defining condition. The commutant reverses inclusion, since an
+operator commuting with all elements of a set commutes with all
+elements of each subset \dref{commutant}. Two applications give
+$M=S''\subseteq D''\subseteq M''=M$ using \dref{von-neumann-algebra}.
+If $S=\varnothing$ then $\cmt{S}=\BH{H}$ by vacuous commutation and
+$M=\cmt{(\BH{H})}$ by the generation hypothesis. The same inclusions
+give $D''=M$ in this case.
+
+\step{1}{4} For every $b=\adj{b}\in M$ with $\norm{b}\le 1$,
+one has $\pi_1(b)=\pi_2(b)$.
+Fix such a $b$, a vector $\eta\in K$ and $\varepsilon>0$.
+
+\step{2}{1} For each $j=1,2$, there are a finite set $s_j\subseteq H$
+and $\delta_j>0$ such that for every $y\in M$ with $\norm{y}\le 1$,
+tests $\norm{y\xi-b\xi}<\delta_j$ for every $\xi\in s_j$ imply
+$\norm{\pi_j(y)\eta-\pi_j(b)\eta}<\varepsilon/2$.
+\pf Apply the forward implication of \texttt{isNormalOn\_iff\_finite\_tests},
+the finite-test form of \dref{normal-map}, at $b$ with radius $1$,
+vector $\eta$ and tolerance $\varepsilon/2>0$.
+
+\step{2}{2} With $\delta=\min(\delta_1,\delta_2)$, there exists
+$z=\adj{z}\in D$ with $\norm{z}\le 1$ and $\norm{z\xi-b\xi}<\delta$
+for every $\xi\in s_1\cup s_2$.
+\pf The union is finite by $\langle2\rangle1$, so enumerate it as a
+finite family, of length zero for an empty union. The tolerance $\delta$
+is positive. By $\langle1\rangle1$--$\langle1\rangle3$, $D$ is a
+norm-closed unital $*$-subalgebra and $b\in D''$. The fixed $b$ is
+self-adjoint and has norm at most $1$. Apply
+\mref{kaplansky-density.selfadjoint} to $D$, $b$, this family and
+$\delta$. Its bound on $\norm{b\xi-z\xi}$ also bounds
+$\norm{z\xi-b\xi}$ by symmetry of the norm of a difference.
+
+\qedstep{2}
+\pf The $z$ of $\langle2\rangle2$ belongs to $M$ and passes the tests
+of $\langle2\rangle1$ for both maps since $\delta\le\delta_j$. Insert
+the common value $\pi_1(z)\eta=\pi_2(z)\eta$ into the triangle
+inequality to obtain $\norm{\pi_1(b)\eta-\pi_2(b)\eta}<\varepsilon$.
+As $\varepsilon>0$ was arbitrary, this norm is zero. Equality for every
+$\eta\in K$ gives operator equality.
+
+\step{1}{5} For every $b=\adj{b}\in M$, one has $\pi_1(b)=\pi_2(b)$.
+\pf Let $r=\norm{b}+1>0$. The element $r^{-1}b$ lies in $M$ by complex
+scalar closure, is self-adjoint because $r$ is real, and has norm
+$\norm{b}/r\le 1$. By $\langle1\rangle4$ its images agree. Multiply
+the equality by $r$ using complex-linearity on $M$.
+
+\qedstep{1}
+\pf Let $b\in M$, $a=(b+\adj{b})/2$, and $d=(b-\adj{b})/(2\ii)$.
+The two parts lie in $M$ by \dref{von-neumann-algebra}. Taking adjoints
+fixes $a$ and fixes $d$ because it changes the sign of both its numerator
+and the scalar $1/(2\ii)$. From $b=a+\ii d$ and $\langle1\rangle5$,
+additivity and complex-linearity give equality at $b$. If $H=\{0\}$,
+agreement at the sole element follows already from $\langle1\rangle1$.
+If $K=\{0\}$, both images of each $b$ are zero. If $M=\CC\one$,
+agreement at every element follows directly by complex-linearity from
+agreement at $\one$.
+\end{proof}

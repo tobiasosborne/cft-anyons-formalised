@@ -1,0 +1,235 @@
+id = "finite-spin-tower-exists"
+title = "A cyclic vector code of a net with trace-class heat gives a finite spin tower"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.FiniteSpinTowerExists"
+prover = ""
+reviewer = ""
+notes = '''L40 §§1–4 as a construction, with ruling 7 (energy bands of the heat instead of joint spectral cutoffs; the momentum sentence dropped) and the ruling on the interfaces of 2026-12-21.
+Construction. P_k = energyBand X r_k with thresholds r_k ↓ 0 off the spectrum (cutoff-bands.thresholds, finite, vacuum, mono, exhaust, commute). ε_k = 2^{−k−8}. For each k fix an increasing exhaustion of the countable alphabet β_k by finite sets, and choose an index j_k inductively: at k = 0 for the cutoff ‖(1 − Q)𝒯_0P_0‖ ≤ ε_0 (alphabet projections converge strongly to 1, uniform-subspace-cutoff); at k + 1 large enough for the same cutoff and for finite-circuit-approximation of V_k from the finite alphabet of stage k with error ε_k. The alphabet of stage k is nonempty because 𝒟_k contains the image of the unit vacuum.
+d_k is its size, e_k its chart (alphabet-chart.chart), the spin shift from alphabet-chart.shift. T_k = e_k* T̃_k with T̃_k from covariant-polar-code.polar (Q the alphabet projection, S the bin shift of 𝒟_k, R = R(1/n_k)). K_k = T_k A_k T_k* + c_k(1 − T_kT_k*) with A_k from cutoff-bands.generator and c_k = (2 + n_k d_k − log r_k)²; spin-energy gives the heat, real time, bounds, shift commutation and the complement. The circuit errors are summable by finite-code-comparison.bound and the code's summability. Lifts: e_k* b_k e_k (full-output-lifts, alphabet-chart.compress).
+The extra outputs are facts about the constructed tower that the fields do not imply and that consumers need (ruling of 2026-12-21, item 4): P_k commutes with every rotation and with the heat, and the penalty is at least n_k². The tower keeps the code's n, depth and width.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-vector-code"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "energy-band"
+
+[[input]]
+kind = "definition"
+ref = "alphabet-projection"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "module"
+name = "thresholds"
+ref = "cutoff-bands.thresholds"
+type = '''strictly decreasing thresholds r_k → 0 off the spectrum'''
+
+[[input]]
+kind = "module"
+name = "finite"
+ref = "cutoff-bands.finite"
+type = '''a band of a trace-class positive X at a threshold off the spectrum is a finite-rank projection'''
+
+[[input]]
+kind = "module"
+name = "band_commute"
+ref = "cutoff-bands.commute"
+type = '''an operator commuting with X commutes with its bands'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "cutoff-bands.vacuum"
+type = '''a fixed vector of X lies in the band at r ≤ 1 off the spectrum'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "cutoff-bands.mono"
+type = '''bands at decreasing thresholds increase'''
+
+[[input]]
+kind = "module"
+name = "exhaust"
+ref = "cutoff-bands.exhaust"
+type = '''bands at thresholds → 0 converge strongly to 1 when X is injective'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "cutoff-bands.generator"
+type = '''the band generator A: bounds, commutation, heat and real time on the band'''
+
+[[input]]
+kind = "module"
+name = "cutoff"
+ref = "uniform-subspace-cutoff.cutoff"
+type = '''a strongly convergent sequence is eventually ε-close to 1 on a finite-rank input'''
+
+[[input]]
+kind = "module"
+name = "polar"
+ref = "covariant-polar-code.polar"
+type = '''covariant partial isometry close to a truncated code'''
+
+[[input]]
+kind = "module"
+name = "circuit"
+ref = "finite-circuit-approximation.approx"
+type = '''finite circuit of the same shape close to a circuit on a finite sub-alphabet'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "alphabet-chart.chart"
+type = '''isometric chart of a finite sub-alphabet'''
+
+[[input]]
+kind = "module"
+name = "spin_shift"
+ref = "alphabet-chart.shift"
+type = '''the spin word space has a shift'''
+
+[[input]]
+kind = "module"
+name = "shift_comp"
+ref = "alphabet-chart.shift_comp"
+type = '''charts intertwine the shifts'''
+
+[[input]]
+kind = "module"
+name = "compress"
+ref = "alphabet-chart.compress"
+type = '''compression by a chart keeps supports'''
+
+[[input]]
+kind = "module"
+name = "comparison"
+ref = "finite-code-comparison.bound"
+type = '''the four-term comparison'''
+
+[[input]]
+kind = "module"
+name = "lift_compression"
+ref = "full-output-lifts.compression"
+type = '''compression by an isometry: adjoint and norm'''
+
+[[input]]
+kind = "module"
+name = "lift_tendsto"
+ref = "full-output-lifts.tendsto"
+type = '''compressed lifts converge on the finite codes'''
+
+[[input]]
+kind = "module"
+name = "energy_exp"
+ref = "spin-energy.exp"
+type = '''heat and real time of the spin energy'''
+
+[[input]]
+kind = "module"
+name = "energy_exp_comp"
+ref = "spin-energy.exp_comp"
+type = '''real time of the spin energy on the code'''
+
+[[input]]
+kind = "module"
+name = "energy_bounds"
+ref = "spin-energy.bounds"
+type = '''0 ≤ K ≤ c'''
+
+[[input]]
+kind = "module"
+name = "energy_commute"
+ref = "spin-energy.commute"
+type = '''the spin energy commutes with the shift'''
+
+[[input]]
+kind = "module"
+name = "energy_complement"
+ref = "spin-energy.complement"
+type = '''the complementary heat trace vanishes'''
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) (hX : NetDynamics A.vacuum R X) (C : CyclicVectorCode A R) : ∃ F : FiniteSpinTower A R X, F.n = C.n ∧ F.depth = C.depth ∧ F.width = C.width ∧ (∀ k x, (R x : H →L[ℂ] H) ∘L F.P k = F.P k ∘L (R x : H →L[ℂ] H)) ∧ (∀ k, X ∘L F.P k = F.P k ∘L X) ∧ ∀ k, ((F.n k : ℝ)) ^ 2 ≤ F.c k'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $R(x)$ unitaries and $X$ a heat for the vacuum of $A$ and $R$ \dref{net-dynamics}, and let a cyclic vector code of $A$ and $R$ be given \dref{cyclic-vector-code}. Then there is a finite spin tower of $A$, $R$ and $X$ \dref{finite-spin-tower} with the same numbers of bins, depth and width as the code, whose projections $P_k$ commute with every $R(x)$ and with $X$, and whose penalties satisfy $n_k^2\le c_k$.'''
+lean = "CftAnyons.exists_finiteSpinTower"
+
+[[output]]
+name = "nonempty"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) (hX : NetDynamics A.vacuum R X) (C : CyclicVectorCode A R) : Nonempty (FiniteSpinTower A R X)'''
+statement = '''Under the same hypotheses a finite spin tower of $A$, $R$ and $X$ exists.'''
+lean = "CftAnyons.nonempty_finiteSpinTower"
