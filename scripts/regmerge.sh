@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# usage: CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH CHECKED_SHA "LEAN BY" MODULE...
+# After the statement check (briefs/orchestrator.md) and scripts/premerge.sh: mark the modules verified on the
+# branch with `statements_checked = "CHECKER, date, CHECKED_SHA"`, merge the branch through the Lean gate
+# (scripts/merge-lean.sh, about eight minutes) and land the derived files. Redirect the output to a log and
+# look for "CHECK PASSED". CHECKER is whoever compared the statements.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
+: "${CHECKER:?set CHECKER to the model that checked the statements}"
+branch="$1"; sha="$2"; by="$3"; shift 3
+W=$(git -C "$ROOT" worktree list | awk -v b="[$branch]" '$3==b {print $1}')
+[ -n "$W" ] || { echo "no worktree for $branch"; exit 1; }
+cd "$W"
+[ -z "$(git status --porcelain | grep -v "^?? .claude/")" ] || { echo "worktree dirty:"; git status --short; exit 1; }
+git merge --no-edit main >/dev/null 2>&1 || { echo "CONFLICT merging main into $branch:"; git status --short | grep -v '^[AM] ' ; exit 1; }
+for m in "$@"; do
+python3 - "$m" "$sha" "$CHECKER" <<'PY'
+import re, sys
+from pathlib import Path
+import datetime
+mid, sha, checker = sys.argv[1:4]
+today = datetime.date.today().isoformat()
+p = Path(f"modules/{mid}/module.toml"); t = p.read_text()
+assert t.count('status = "accepted"') == 1, f"{mid}: not accepted"
+t = t.replace('status = "accepted"', 'status = "verified"')
+line = f'statements_checked = "{checker}, {today}, {sha}"'
+if re.search(r"^statements_checked = .*$", t, flags=re.M):
+    t = re.sub(r"^statements_checked = .*$", line, t, count=1, flags=re.M)
+else:
+    t = re.sub(r"^(reviewer = .*)$", r"\1\n" + line, t, count=1, flags=re.M)
+assert line in t, f"{mid}: could not place statements_checked"
+p.write_text(t)
+PY
+done
+python3 -B scripts/db.py build >/dev/null
+out=$(python3 -B scripts/db.py check || true); echo "$out" | tail -4
+echo "$out" | grep -q ': ok$' || { echo "db check failed on the branch"; git checkout -q -- .; exit 1; }
+git checkout -q -- dag.md tex/macros.tex tex/all.tex
+git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.5 <noreply@anthropic.com>}"
+cd "$ROOT"
+scripts/merge-lean.sh "$branch"
+paths=""; for m in "$@"; do paths="$paths modules/$m"; done
+scripts/land.sh "$* verified (Lean by $by)" $paths 2>&1 | tail -1

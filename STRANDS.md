@@ -14,14 +14,15 @@ branches with fewer or no external inputs.
 
 Rules for all strands.
 
-- **Two subagents at a time, for the whole project (Tobias, 2026-12-19).** The advisor dispatches the workers
-  itself, checks the statements, merges and lands. There are no strand orchestrators for now. This replaces the
-  slow running of 2026-12-17 and the single slot of 2026-12-18.
-- **Quota from the evening of 2026-12-20 (Tobias).** Claude is the main resource: work up to the Claude pace and not
-  beyond it. Muse Wonder Full may be used up completely. Codex regularly but not excessively, and then Sol only. No
-  Gemini. Opus may review Opus, because Lean is the final reviewer. Read `~/.claude/skills/quota/scripts/quota.sh`
-  before a start. Upstream runs an Opus team on the same Claude quota since 20:25. Muse was exhausted at 20:32 after
-  half a review and resets at 01:00 on 2026-12-21 (00:00 UTC).
+- **North star (Tobias, 2026-12-21).** The uniform inverse theorem, L94. `roadmap.toml` lists what it needs. Work on
+  that list comes first; the other lines continue only where a module is already in flight.
+- **Waves of orchestrators (Tobias, 2026-12-21).** The advisor starts Opus orchestrators in waves. Each has one
+  tranche and a number of worker slots, both named in its task, and it checks statements, merges and lands itself.
+  This replaces the rule of two subagents for the whole project (2026-12-19) and the running without orchestrators.
+- **Quota.** Workers are GPT-6.2 Sol while Codex is behind its pace, and Claude Opus 5.5 while Claude is behind its
+  pace; read `python3 scripts/pace.py` before every dispatch and do not go beyond pace. No Gemini (Tobias,
+  2026-12-20). Muse Wonder Full is one shared seat: ask the advisor. No Fable workers, and Astra only with the
+  advisor's agreement. Opus may review Opus, because Lean is the final reviewer. Upstream draws on the same quota.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
@@ -35,6 +36,17 @@ does. The full gate takes about eight minutes. A Lean worker may copy `lean/.lak
 into its worktree to skip the first build.
 
 ## Queue
+
+State at 08:50 on 2026-12-21: 152 verified, 2 accepted, 1 prose, 1 open, as at the stop last night. Tobias set the
+north star L94 this morning. The upstream owner was asked for the minimal chain of L94, the standing hypotheses on
+the supplied net, the literature inputs with locators, the definitions that need one fixed form, the stable commits
+and an order. Two readers take the chain apart (`scratch/l94/continuum.md`, `scratch/l94/lattice.md`). The closure
+of L94 under the register's dependencies has 93 rows, 18 of them with a module; the spine read from the text is
+L38 → L39 → L40 → L41 → L42 → L57 with L48, L62 §§1–2, L76 and two statements of W36. `roadmap.toml` is a first
+draft of that list. Upstream is at a19ec78 (PR115 and PR116 proposed, no covered row changed).
+
+Wave 1 (started 2026-12-21): one orchestrator finishes the three reconstruction modules in flight; the dashboard
+gets the roadmap and the register. The orchestrators for the L94 line start when the chain is fixed.
 
 State at 22:37 on 2026-12-20, when the work stopped for the day (Tobias): 152 verified, 2 accepted
 (refinement-complex and refinement-cohomology, Lean next), 1 prose (spectral-multiplier), 1 open (smeared-products,

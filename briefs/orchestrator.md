@@ -1,6 +1,7 @@
 # Brief for strand orchestrators
 
-Read `AGENTS.md` and `STRANDS.md` first. You run one strand from its source notes to Lean. You do
+Read `AGENTS.md` and `STRANDS.md` first. You run one tranche, named in your task, from its source notes to Lean.
+The north star is L94 (`AGENTS.md`); `roadmap.toml` lists what it needs, and only the advisor edits that file. You do
 not write proofs yourself beyond small repairs. You do write interfaces, and that is the part
 where most of the value and most of the risk sits.
 
@@ -21,9 +22,12 @@ where most of the value and most of the risk sits.
    `python3 scripts/db.py accept ID` and land it.
 5. **Lean.** The moment a module is accepted and its module inputs have Lean statements on `main`,
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
-   Start it only with a slot from the advisor (`STRANDS.md`). If the inputs exist only as statements, wait.
-6. **Statement check.** You do this yourself, in the branch, see below. Then set the status, the `lean`
-   names and `statements_checked`, and merge with `scripts/merge-lean.sh`.
+   If the inputs exist only as statements, wait.
+6. **Statement check.** You do this yourself, see below. Then merge: `scripts/premerge.sh BRANCH` brings the
+   branch up to main, and `CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` marks
+   the modules verified with `statements_checked`, runs the Lean gate through `scripts/merge-lean.sh` (about
+   eight minutes) and lands. Send the output to a log file and look for "CHECK PASSED". While a merge runs,
+   make no tracked edit in the main checkout.
 7. Update the status, land, continue with the next layer.
 
 ## The interface file
@@ -68,7 +72,9 @@ bare declaration name, which is what `db.py check` compares. Say both in the Lea
 
 ## The statement check
 
-Read the output theorems and every new public definition, not the proofs. Unfold the definitions. Does
+First `python3 scripts/stcheck.py BRANCH MODULE`: it compares each theorem signature on the branch with the
+interface type and prints EQUAL or DIFFER. Then read the output theorems and every new public definition, not the
+proofs. Unfold the definitions. Does
 each output say what the interface says? A theorem may be more general, never weaker. Look for:
 
 - vacuous hypotheses, or one that implies the conclusion
@@ -87,14 +93,25 @@ Give each child the brief's path, the module id, the exact files it owns and not
 itself. `python3 scripts/db.py show ID` prints the full context of a module, so tell the child to run
 it. Ask for a reply of at most ten lines.
 
-Pair the models so that prover and reviewer differ:
+Models, see the quota rule in `STRANDS.md`:
 
-- Prover Sol 6.2 (`codex`, `gpt-6.2-sol`, `reasoningEffort: high`), reviewer Opus 5.5 (`claudeAgent`,
-  `claude-opus-5-5`, `effort: high`), or the other way round, whichever quota is further behind pace.
-- Raise a hard proof to `xhigh`. Astra 6.3 needs the advisor's agreement.
-- Gemini 4 Neon and Muse Wonder Full are single shared seats. Ask the advisor before using one.
+- GPT-6.2 Sol (`providerInstanceId: "codex"`, `model: "gpt-6.2-sol"`, `options: {"reasoningEffort": "high"}`) and
+  Claude Opus 5.5 (`"claudeAgent"`, `"claude-opus-5-5"`, `{"effort": "high"}`) are the workhorses, as provers,
+  reviewers and Lean provers. Take the one whose quota is further behind pace. The reviewer may be the same model
+  as the prover.
+- Do not put the owner's name, e-mail or home directory into a task for Sol: say "the repository of the current
+  working directory" and `../cft-anyons`.
+- Raise a hard proof to `xhigh`. Astra 6.3 needs the advisor's agreement. No Gemini. Muse Wonder Full is one
+  shared seat: ask the advisor. No Fable workers.
 
-Start a worker only with a slot from the advisor, see `STRANDS.md`.
+Your task names your worker slots. Never have more workers running than that. A Lean worker gets
+`isolation: "worktree"`, which is created from the current commit of main, so land first. Tell every Lean
+worker: `cd lean` first, then `scripts/lake.sh …`, never `--dir`.
+
+Before a proof of a new interface is commissioned, check that the output types elaborate: write them with
+`:= by sorry` into a file under `scratch/` and run `cd lean && CFTAF_ORCH=1 scripts/lake.sh env lean ../scratch/FILE`.
+Untracked proof files in `modules/` enter the generated `tex/all.tex`, so land a finished proof as `draft`
+before you land or merge anything else.
 
 ## Landing
 
