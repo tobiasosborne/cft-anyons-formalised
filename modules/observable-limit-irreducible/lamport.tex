@@ -1,0 +1,217 @@
+\modulehead{observable-limit-irreducible}{The stage algebras act on the limit space, reduced by every later stage, and irreducibly when the stage representations are onto}
+\begin{statement}
+Let $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ be the isometries of a
+\dref{stage-tower}, and let $A_k,\alpha_k,\pi_k$ be an
+\dref{observable-tower} over it. Let $G$ be a complex Hilbert space
+and $\Emb{k}\colon\Hst{k}\to G$ isometries (\dref{isometry}) with
+$\Emb{k+1}\Step{k}=\Emb{k}$ for every $k\in\NN$.
+
+\textbf{exists.} Suppose $\bigcup_k\ran{\Emb{k}}$ is dense in $G$.
+There are unital $*$-homomorphisms $\sigma_k\colon A_k\to\BH{G}$
+such that for all $k\in\NN$ and $a\in A_k$,
+$\sigma_k(a)\Emb{k}\psi=\Emb{k}\pi_k(a)\psi$ for every $\psi\in\Hst{k}$,
+and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$.
+
+\textbf{unique.} Under the density hypothesis of \textbf{exists},
+any two families of unital $*$-homomorphisms satisfying its two
+identities are equal.
+
+\textbf{reduce.} Let $\sigma_k\colon A_k\to\BH{G}$ be unital
+$*$-homomorphisms satisfying the two identities of \textbf{exists}.
+For all $k\le l$ and $a\in A_k$, $\sigma_k(a)$ commutes with
+$\Emb{l}\adj{\Emb{l}}$.
+
+\textbf{irreducible.} Let $\sigma_k$ be as in \textbf{reduce}.
+Suppose $\bigcup_k\ran{\Emb{k}}$ is dense in $G$ and every $\pi_k$
+is surjective. Every $T\in\BH{G}$ commuting with $\sigma_k(a)$
+for all $k$ and $a\in A_k$ equals $c\one$ for some $c\in\CC$.
+
+\textbf{cyclic.} Under the hypotheses of \textbf{irreducible},
+for every $\zeta\in G$ with $\zeta\ne0$, the set
+$\{\sigma_k(a)\zeta : k\in\NN,\ a\in A_k\}$ is dense in $G$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Every unital $*$-homomorphism $\phi$ of unital
+C*-algebras satisfies $\norm{\phi(a)}\le\norm{a}$ for all $a$ in
+its domain.
+\pf The inequality is immediate in a zero target algebra. Otherwise,
+unitality sends an inverse of $\lambda\one-\adj a a$ to an inverse
+of $\lambda\one-\phi(\adj a a)$, giving inclusion of the spectrum
+of $\adj{\phi(a)}\phi(a)$ in that of $\adj a a$. For positive elements
+the norm equals the spectral radius (\tref{mathlib-cstar-hom-calculus}). The C*-identity therefore gives
+$\norm{\phi(a)}^2\le\norm{a}^2$.
+
+\step{1}{2} If $\phi$ as in $\langle1\rangle1$ is surjective, then
+for each $b$ in its target there is $x$ with $\phi(x)=b$ and
+$\norm x\le\norm b$.
+\pf For $b=0$ take $x=0$. Otherwise let $r=\norm b>0$ and choose $y$
+with $\phi(y)=b$. Let $h(t)=1$ on $[0,r^2]$ and $h(t)=r/\sqrt t$
+for $t>r^2$. Both formulas give $1$ at the join and $h$ is real and
+continuous on $[0,\infty)$. For every $t\ge0$, $0\le t h(t)^2\le r^2$.
+Let $x=yh(\adj y y)$, with the function evaluated by the continuous
+functional calculus (\tref{mathlib-cstar-hom-calculus}). The spectra of $\adj y y$ and $\adj b b$ are
+nonnegative by positivity. Functoriality of the calculus for the
+unital $*$-homomorphism $\phi$ gives
+$\phi(h(\adj y y))=h(\phi(\adj y y))=h(\adj b b)$. The spectrum
+of $\adj b b$ is contained in $[0,r^2]$ by the C*-identity, so
+$h(\adj b b)=\one$ and $\phi(x)=b$. The adjoint and
+product laws for the calculus give
+\[
+  \adj x x=h(\adj y y)(\adj y y)h(\adj y y)
+  =(t\mapsto t h(t)^2)(\adj y y).
+\]
+Its norm is at most $r^2$ by the pointwise bound on $t h(t)^2$.
+The C*-identity yields $\norm x\le r$.
+
+\step{1}{3} Let $D_l=\ran{\Emb{l}}$ and $D=\bigcup_lD_l$.
+Then $D_l$ are increasing closed linear subspaces and
+$\bigcup_{l\ge k} D_l=D$ for every $k\in\NN$.
+\pf If $v=\Emb{l}\psi$ then $v=\Emb{l+1}\Step{l}\psi$.
+The ranges are linear and closed by completeness of the stages and
+the \dref{isometry} property. Each omitted earlier range is contained
+in $D_k$ by iteration of the inclusion. In particular $D$ is linear,
+since any two of its vectors lie in a common stage.
+
+\step{1}{4} For each $k$ and $a\in A_k$, let $a_k=a$ and
+$a_{l+1}=\alpha_l(a_l)$ for $l\ge k$. The formulas
+\[
+ \Emb{l}\psi\longmapsto\Emb{l}\pi_l(a_l)\psi,\qquad l\ge k,
+\]
+define a linear map on $D$ with norm bound $\norm a$.
+\pf Each formula on $D_l$ is linear and well-defined by injectivity
+of $\Emb{l}$. On an input $\Emb{l}\psi=\Emb{l+1}\Step{l}\psi$ the
+next formula gives
+\[
+ \Emb{l+1}\pi_{l+1}(\alpha_l(a_l))\Step{l}\psi
+ =\Emb{l+1}\Step{l}\pi_l(a_l)\psi
+ =\Emb{l}\pi_l(a_l)\psi
+\]
+by \dref{observable-tower} and the embedding identity.
+Any two stages used for the same vector can be compared by
+iteration in the larger stage. Linearity on the union follows by
+putting all inputs in one range, and the union of the later ranges is
+$D$ by $\langle1\rangle3$. The norm bound follows from
+$\norm{\pi_l(a_l)}\le\norm{a_l}\le\norm a$ by $\langle1\rangle1$,
+including $l=k$, and the isometry of $\Emb{l}$.
+
+\step{1}{5} Under density of $D$, the prescriptions of
+$\langle1\rangle4$ extend to a family satisfying \textbf{exists}.
+\pf Extend each bounded linear map from $D$ to $G$ by completeness:
+images of a sequence in $D$ converging to a vector of $G$ are
+Cauchy by the norm bound, and the bound on differences makes the
+limit independent of the approximating sequence. The resulting
+linear operator is bounded by the same norm bound.
+For linearity in $a$, multiplication and the identity, restrict
+to $D_l$ for $l\ge k$. The carrying maps and $\pi_l$ preserve those
+operations by \dref{observable-tower}, and each prescribed operator
+preserves $D_l$, so products there agree with products of prescribed
+actions. For the adjoint, take any two vectors of $D$ in a common
+$D_l$ with $l\ge k$. Their inner products with the two operators
+in the adjoint identity agree by inner product preservation of
+$\Emb{l}$ and preservation of the involution by the carrying maps
+and $\pi_l$. Density and continuity extend all these laws to $G$.
+At $l=k$ the prescription gives the stage identity. Starting the
+recursion at $k+1$ with $\alpha_k(a)$ gives the same elements $a_l$
+for $l\ge k+1$, so both operators in the compatibility identity
+agree on the dense tail by $\langle1\rangle3$ and hence on $G$.
+
+\step{1}{6} For any $\sigma$ as in \textbf{reduce}, every $k\le l$
+and $a\in A_k$ satisfy
+$\sigma_k(a)\Emb{l}=\Emb{l}\pi_l(a_l)$, with $a_l$ as in
+$\langle1\rangle4$.
+\pf Starting with $\sigma_k(a)=\sigma_k(a_k)$, compatibility gives
+$\sigma_l(a_l)=\sigma_{l+1}(a_{l+1})$ at each later stage. Induction
+and the stage identity at $l$ give the formula.
+
+\step{1}{7} Under density of $D$, \textbf{unique} holds.
+\pf By $\langle1\rangle6$ both families have the same values on
+$D_l$ for every $l\ge k$ when applied to any given $a\in A_k$.
+The tail union is $D$ by $\langle1\rangle3$, and bounded operators
+agreeing on a dense set agree on $G$ by continuity.
+
+\step{1}{8} Let $Q_l=\Emb{l}\adj{\Emb{l}}$. It is the orthogonal
+projection onto $D_l$, and $\sigma_k(a)Q_l=Q_l\sigma_k(a)$ for
+$\sigma$ as in \textbf{reduce}, $k\le l$ and $a\in A_k$.
+\pf By \dref{isometry}, $\adj{\Emb{l}}\Emb{l}=\one$. Thus $Q_l$
+is self-adjoint and idempotent and fixes exactly the vectors in $D_l$.
+By $\langle1\rangle6$,
+$\sigma_k(a)Q_l=\Emb{l}\pi_l(a_l)\adj{\Emb{l}}$. Apply
+$\langle1\rangle6$ to $\adj a$ and take adjoints. As all the
+algebra maps preserve involution, this gives
+$\adj{\Emb{l}}\sigma_k(a)=\pi_l(a_l)\adj{\Emb{l}}$.
+Multiplication on the left by $\Emb{l}$ gives the other product.
+
+\step{1}{9} Under density of $D$, for every $v\in G$,
+$\norm{(\one-Q_l)v}\to0$.
+\pf For $\varepsilon>0$ choose $w\in D_m$ with $\norm{v-w}<\varepsilon$.
+By $\langle1\rangle3$ and $\langle1\rangle8$, $Q_lw=w$ for all
+$l\ge m$. The decomposition into the range and its orthogonal
+complement gives $\norm{(\one-Q_l)(v-w)}\le\norm{v-w}$.
+
+\step{1}{10} Under the hypotheses of \textbf{irreducible}, for every
+$T\in\BH{G}$ in the \dref{commutant} of the represented operators and
+each unit vector $\zeta\in D_m$, $T\zeta=\ip{\zeta}{T\zeta}\zeta$.
+\pf For every $l\ge m$ let $u_l=\adj{\Emb{l}}\zeta$. By
+$\langle1\rangle3$ and $\langle1\rangle8$, $\Emb{l}u_l=\zeta$, so
+$u_l$ has norm one. The map $v\mapsto\ip{u_l}{v}u_l$ on $\Hst{l}$
+has norm one by Cauchy--Schwarz and its value at $u_l$.
+By surjectivity of $\pi_l$ and $\langle1\rangle2$ lift it to
+$x_l\in A_l$ of norm at most one. On $D_l$ the operator
+$\sigma_l(x_l)$ acts by $v\mapsto\ip{\zeta}{v}\zeta$ by the stage
+identity and preservation of inner products. Since it fixes $\zeta$
+and commutes with $T$, $T\zeta=\sigma_l(x_l)T\zeta$. Also
+$\sigma_l(x_l)Q_lT\zeta=\ip{\zeta}{T\zeta}\zeta$, because $Q_l$
+is self-adjoint and fixes $\zeta$. Subtracting gives
+\[
+ \norm{T\zeta-\ip{\zeta}{T\zeta}\zeta}
+ \le \norm{(\one-Q_l)T\zeta}
+\]
+by $\langle1\rangle1$. Let $l$ tend to infinity and apply
+$\langle1\rangle9$.
+
+\step{1}{11} Under the hypotheses of \textbf{irreducible}, every
+$T$ as in $\langle1\rangle10$ is a scalar on $G$.
+\pf If $D=\{0\}$, density gives $G=\{0\}$ and $T=0\one$.
+Otherwise, by scaling to unit norm and applying $\langle1\rangle10$,
+every nonzero $v\in D$ has an eigenvalue. Nonzero linearly dependent
+vectors have the same eigenvalue by linearity. If $v,w\in D$ are
+linearly independent, then $v+w$ is nonzero and belongs to $D$ by
+$\langle1\rangle3$. Let $c_v,c_w,c_{v+w}$ be their eigenvalues.
+Linearity gives
+$(c_v-c_{v+w})v+(c_w-c_{v+w})w=0$, so both coefficients vanish.
+Thus the eigenvalue of any fixed nonzero vector of $D$ gives $T$
+on all of $D$, hence on $G$ by continuity.
+
+\step{1}{12} Under the hypotheses of \textbf{cyclic}, every unit vector
+$\eta\in D_m$ lies in the closure of the orbit of each $\zeta\ne0$.
+\pf By $\langle1\rangle9$, $\norm{Q_l\zeta}\to\norm\zeta>0$. For
+all sufficiently large $l\ge m$ let
+$u_l=\adj{\Emb{l}}Q_l\zeta/\norm{Q_l\zeta}$ and
+$v_l=\adj{\Emb{l}}\eta$. These are unit vectors since both $Q_l\zeta$
+and $\eta$ belong to $D_l$ and $\Emb{l}$ is isometric.
+The operator $w\mapsto\ip{u_l}{w}v_l$ has norm one by Cauchy--Schwarz
+and its action on $u_l$. Lift it through $\pi_l$ to $x_l\in A_l$
+of norm at most one by $\langle1\rangle2$. By the stage identity
+$\sigma_l(x_l)Q_l\zeta=\norm{Q_l\zeta}\eta$, and
+$\norm{\sigma_l(x_l)}\le1$ by $\langle1\rangle1$. Linearity gives
+\[
+  \norm{\sigma_l(x_l/\norm{Q_l\zeta})\zeta-\eta}
+  \le \frac{\norm{(\one-Q_l)\zeta}}{\norm{Q_l\zeta}}.
+\]
+The right side tends to zero by $\langle1\rangle9$ and the positive
+limit of the denominator.
+
+\step{1}{13} Under the hypotheses of \textbf{cyclic}, for every
+nonzero $\zeta\in G$ the orbit in the statement is dense.
+\pf Its closure contains all unit vectors of $D$ by
+$\langle1\rangle12$. The orbit contains zero and is closed under
+scalar multiplication because each $\sigma_l$ is linear.
+Continuity of scalar multiplication puts every multiple of a unit
+vector in the closure. This covers $D$, and density gives $G$.
+If $G=\{0\}$ there is no nonzero $\zeta$.
+
+\qedstep{1}
+\pf The five outputs follow from $\langle1\rangle5$,
+$\langle1\rangle7$, $\langle1\rangle8$, $\langle1\rangle11$ and
+$\langle1\rangle13$, respectively.
+\end{proof}

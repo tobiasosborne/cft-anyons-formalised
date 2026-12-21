@@ -70,6 +70,9 @@ Complex.isAlgClosed : IsAlgClosed ℂ
 ## IsSelfAdjoint.mem_spectrum_eq_re
 @IsSelfAdjoint.mem_spectrum_eq_re : ∀ {A : Type u_1} [inst : CStarAlgebra A] {a : A},
   IsSelfAdjoint a → ∀ {z : ℂ}, z ∈ spectrum ℂ a → z = ↑z.re
+## IsSelfAdjoint.spectralRadius_eq_nnNorm
+@IsSelfAdjoint.spectralRadius_eq_nnNorm : ∀ {A : Type u_1} [inst : CStarAlgebra A] {a : A},
+  IsSelfAdjoint a → spectralRadius ℂ a = ↑‖a‖₊
 ## LinearMap.IsSymmetric.apply_eigenvectorBasis
 @LinearMap.IsSymmetric.apply_eigenvectorBasis : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {E : Type u_2}
   [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E]
@@ -133,6 +136,18 @@ Real.fourierChar_apply : ∀ (x : ℝ), ↑(Real.fourierChar x) = Complex.exp (�
 ## Real.tendsto_integral_exp_smul_cocompact
 @Real.tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
   (f : ℝ → E), Filter.Tendsto (fun w => ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v) (Filter.cocompact ℝ) (nhds 0)
+## StarAlgHom.map_cfc
+@StarAlgHom.map_cfc : ∀ {R : Type u_1} {S : Type u_2} {A : Type u_3} {B : Type u_4} {p : A → Prop} {q : B → Prop}
+  [inst : CommSemiring R] [inst_1 : StarRing R] [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R]
+  [inst_4 : ContinuousStar R] [inst_5 : Ring A] [inst_6 : StarRing A] [inst_7 : TopologicalSpace A]
+  [inst_8 : Algebra R A] [inst_9 : Ring B] [inst_10 : StarRing B] [inst_11 : TopologicalSpace B] [inst_12 : Algebra R B]
+  [inst_13 : CommSemiring S] [inst_14 : Algebra R S] [inst_15 : Algebra S A] [inst_16 : Algebra S B]
+  [IsScalarTower R S A] [IsScalarTower R S B] [inst_19 : ContinuousFunctionalCalculus R A p]
+  [inst_20 : ContinuousFunctionalCalculus R B q] [ContinuousMap.UniqueHom R B] (φ : A →⋆ₐ[S] B) (f : R → R) (a : A),
+  autoParam (ContinuousOn f (spectrum R a)) StarAlgHom.map_cfc._auto_1 →
+    autoParam (Continuous ⇑φ) StarAlgHom.map_cfc._auto_3 →
+      autoParam (p a) StarAlgHom.map_cfc._auto_5 →
+        autoParam (q (φ a)) StarAlgHom.map_cfc._auto_7 → φ (cfc f a) = cfc f (φ a)
 ## Submodule.HasOrthogonalProjection.exists_orthogonal
 @Submodule.HasOrthogonalProjection.exists_orthogonal : ∀ {𝕜 : Type u_1} {E : Type u_2} {inst : RCLike 𝕜}
   {inst_1 : NormedAddCommGroup E} {inst_2 : InnerProductSpace 𝕜 E} {K : Submodule 𝕜 E}
