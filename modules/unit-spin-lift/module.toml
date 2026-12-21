@@ -1,0 +1,111 @@
+id = "unit-spin-lift"
+title = "Spin matrices lift to code-preserving ring gates of the same norm"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L15"]
+source_files = ["research/net-vector-lattice.md", "research/sparse-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.UnitSpinLift"
+prover = ""
+reviewer = ""
+notes = '''Lattice item 10 of briefs/l94-lattice.md §4.2 (L41 §2 last paragraph, L15 §4 with mark registers): a spin matrix on
+consecutive groups has a lift of the same norm that acts on the fixed active registers and is zero off the local code. Here the
+lift of a matrix t on the words of k cells is the morphism Â = Σ_(p,q) t_pq v_q v_p† of X^(⊗k) (diagrammatic: (v_p)† ≫ v_q).
+Output norm: every arc operator of Â on the ring has norm at most the operator norm of t on ℓ²(words), for every j ∈ ℤ, so
+also through the seam. Output adjoint: the dagger of the lift of t is the lift of t^*. The action of Â on code vectors by t
+(Â_[j] C = C t) is neutral-chart-bridge.bridge with c = 0 (and unit-code-ring.arc). Scope: the choice of t from a spin matrix
+A on m groups (acting on the active registers, leaving the mark registers alone) and the intertwining Â_[j] C_k = C_k A_[j]
+need the comparison map C_k, which neutral-ring-heat (lattice item 8) defines; they belong there. Proof idea for norm: the
+arc operator is U^j R U^(-j) with U unitary (lattice-annulus.setting); R is postcomposition with Â ⊗ 1, and
+g ↦ g ∘ (v_q ⊗ 1) are isometries with orthogonal ranges for different words (as unit-code-ring.orthonormal), so
+‖R f‖² = Σ_q ‖Σ_p t_pq g_p‖² ≤ ‖t‖² Σ_p ‖g_p‖² ≤ ‖t‖² ‖f‖². Helper module, reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "setting"
+ref = "lattice-annulus.setting"
+type = '''the rotation is unitary on the ring; arc operators of self-adjoint bonds are self-adjoint'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''the adjoint of T_[j] is (T†)_[j] in the trace form'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "unit-code-ring.orthonormal"
+type = '''code vectors of different words are orthonormal'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''trace (f ≫ g) = trace (g ≫ f)'''
+
+[[input]]
+kind = "module"
+name = "partial_left"
+ref = "spherical-trace.partial_left"
+type = '''the trace on X ⊗ Y is the trace on Y of the partial trace over X'''
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "dagger-category"
+
+
+[[output]]
+name = "norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v)
+    {k n M : ℕ} (h : k + n = M) (t : Matrix (Fin k → ι) (Fin k → ι) ℂ) (j : ℤ) :
+    ‖(ringOp a' (arcOp z X X' h j (∑ p, ∑ q, t p q • ((unitWord v k p)† ≫ unitWord v k q))) :
+        RingSpace z a' X M →L[ℂ] RingSpace z a' X M)‖ ≤ ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin t)‖'''
+statement = '''Let $z$ have a unitary half-braiding, $a$ and $X$ standard solutions, $v_b\colon\funit\to X$ finitely many orthonormal copies of the unit, $k+n=M$ and $t$ a complex matrix indexed by the words of length $k$. Every arc operator of $\hat t=\sum_{p,q}t_{pq}v_q\adj{v_p}$ on $\Hom{a}{X^{\otimes M}}$ has norm at most the operator norm of $t$ on $\ell^2$ of the words.'''
+lean = "CategoryTheory.Center.norm_ringOp_arcOp_wordLift_le"
+
+[[output]]
+name = "adjoint"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C}
+    {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) (k : ℕ) (t : Matrix (Fin k → ι) (Fin k → ι) ℂ) :
+    (∑ p, ∑ q, t p q • ((unitWord v k p)† ≫ unitWord v k q))† =
+      ∑ p, ∑ q, t.conjTranspose p q • ((unitWord v k p)† ≫ unitWord v k q)'''
+statement = '''For morphisms $v_b\colon\funit\to X$ and a complex matrix $t$ indexed by the words of length $k$, the adjoint of $\hat t=\sum_{p,q}t_{pq}v_q\adj{v_p}$ is $\widehat{\adj t}$.'''
+lean = "CategoryTheory.dagger_wordLift"

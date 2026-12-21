@@ -1,0 +1,93 @@
+\modulehead{ring-dimension-bound}{The dimension of the ring grows at most exponentially}
+\begin{statement}
+\texttt{bound}. Let \(\cat\) be a unitary fusion category
+(\dref{unitary-fusion-category}) and let \(X,Y\) be objects. There is a
+natural number \(c\) with
+\(\dimn{\Hom X{Y^{\otimes M}}}\le c^{M+1}\) for every \(M\in\NN\),
+where the tensor power is \dref{tensor-power}.
+\end{statement}
+\begin{proof}
+Write \(f\gg g\) for first \(f\), then \(g\).
+Let \(I\) be a finite index set and let \((S_i)_{i\in I}\) be simple
+representatives covering all simple objects up to isomorphism, using
+\dref{unitary-fusion-category}.
+
+\step{1}{1} For each \(i\in I\), there are \(n_i\in\NN\), labels
+\(\ell(i,j)\in I\) for \(j\in\upto{n_i}\), and maps
+\[
+ a_{ij}\colon S_{\ell(i,j)}\to Y\otimes S_i,\qquad
+ b_{ij}\colon Y\otimes S_i\to S_{\ell(i,j)}
+\]
+with \(\sum_{j\in\upto{n_i}}b_{ij}\gg a_{ij}=\one_{Y\otimes S_i}\).
+\pf Apply \mref{orthogonal-decomposition.decomposition} to \(Y\otimes S_i\).
+For each simple summand choose an isomorphism from its representative
+among the \(S_i\). For \(a_{ij}\), follow that isomorphism by the
+summand inclusion. For \(b_{ij}\), follow the adjoint of the inclusion
+by the inverse isomorphism. The inverse followed by the forward
+isomorphism cancels in \(b_{ij}\gg a_{ij}\), leaving the corresponding
+term in the decomposition's resolution of the identity.
+
+Let \(d_i=\dimn{\Hom X{S_i}}\) and let \(c=1+\sum_{i\in I}(n_i+d_i)\).
+
+\step{1}{2} For this \(c\), \(1\le c\), and \(n_i\le c\) and \(d_i\le c\)
+for all \(i\).
+\pf Each \(n_i\) of \(\langle1\rangle1\) is a natural number, and every
+Hom space has finite dimension by \dref{unitary-fusion-category}.
+Each summand in the definition of \(c\) is nonnegative, so
+\(n_i,d_i\le n_i+d_i\le \sum_{l\in I}(n_l+d_l)\le c\).
+
+\step{1}{3} For every \(M\in\NN\) there is a finite index set \(A\) with
+\(\card A\le c^M\), a label \(r(t)\in I\) for each \(t\in A\), and maps
+\(u_t\colon S_{r(t)}\to Y^{\otimes M}\) and
+\(p_t\colon Y^{\otimes M}\to S_{r(t)}\) satisfying
+\(\sum_{t\in A}p_t\gg u_t=\one_{Y^{\otimes M}}\).
+\step{2}{1} The claim holds at \(M=0\).
+\pf The tensor power is \(\funit\) by \dref{tensor-power}. The unit is
+simple by \dref{unitary-fusion-category}, so choose an isomorphism
+from one representative to \(\funit\). Take a singleton \(A\) and use
+this isomorphism and its inverse as \(u_t\) and \(p_t\). The resolution
+is the inverse followed by the isomorphism, and \(\card A=1=c^0\).
+\step{2}{2} Given the data in \(\langle1\rangle3\) at \(M\), the maps
+indexed by pairs \((t,j)\) with \(t\in A\) and \(j\in\upto{n_{r(t)}}\),
+with label \(\ell(r(t),j)\), inclusion
+\(a_{r(t)j}\gg(\one_Y\otimes u_t)\) and projection
+\((\one_Y\otimes p_t)\gg b_{r(t)j}\), resolve the identity at \(M+1\).
+\pf By \dref{tensor-power} the target of each inclusion is
+\(Y^{\otimes(M+1)}=Y\otimes Y^{\otimes M}\). For each fixed \(t\),
+sum the projection-inclusion composite over \(j\). Additivity and the
+resolution in \(\langle1\rangle1\) reduce the inner sum to
+\((\one_Y\otimes p_t)\gg(\one_Y\otimes u_t)\). Functoriality and
+additivity of tensoring on the left by \(Y\) from
+\dref{unitary-fusion-category} make the sum over \(t\) equal to
+\(\one_Y\otimes(\sum_t p_t\gg u_t)=\one_{Y\otimes Y^{\otimes M}}\),
+by the resolution at \(M\).
+\step{2}{3} The set of pairs of \(\langle2\rangle2\) has at most
+\(c^{M+1}\) elements.
+\pf Its cardinality is \(\sum_{t\in A}n_{r(t)}\)
+(\texttt{Fintype.card\_sigma}). By \(\langle1\rangle2\), the sum is at
+most \((\card A)c\), which is at most \(c^M c=c^{M+1}\) by the
+cardinality bound at \(M\).
+\qedstep{2}
+\pf Induct on \(M\), using \(\langle2\rangle1\) for the base and
+\(\langle2\rangle2\) and \(\langle2\rangle3\) for the successor.
+In Lean one can use an index type \texttt{Fin} of the chosen size at
+each step, reindexing the successor data along
+\texttt{Fintype.equivFin} for the finite type of pairs.
+
+\step{1}{4} For each \(M\), with data as in \(\langle1\rangle3\),
+\(\dimn{\Hom X{Y^{\otimes M}}}\le\sum_{t\in A} d_{r(t)}\).
+\pf The map \(f\mapsto(f\gg p_t)_{t\in A}\) to the product of the
+\(\Hom X{S_{r(t)}}\) is linear by bilinearity of composition.
+It is injective because summing its components postcomposed with
+the \(u_t\) gives \(f\) by \(\langle1\rangle3\). Use
+\texttt{LinearMap.finrank\_le\_finrank\_of\_injective} and
+\texttt{Module.finrank\_pi\_fintype} to bound the source dimension by
+the sum of the product's component dimensions. When \(A\) is empty,
+the resolution forces every \(f\) to be zero by the same calculation.
+
+\qedstep{1}
+\pf For every \(M\), \(\langle1\rangle4\) bounds the dimension
+by \(\sum_{t\in A}d_{r(t)}\). This is at most \((\card A)c\)
+by \(\langle1\rangle2\), and at most \(c^{M+1}\) by
+\(\langle1\rangle3\). Use the chosen \(c\) for \texttt{bound}.
+\end{proof}
