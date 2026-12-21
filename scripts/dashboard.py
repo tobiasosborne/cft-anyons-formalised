@@ -5,8 +5,8 @@
     python3 scripts/dashboard.py --port 9000 --host 127.0.0.1
     python3 scripts/dashboard.py --json                # print the data once and exit
 
-The page is scripts/dashboard/. `/api/state` is recomputed from disk. Each source (modules, databases,
-git, history, quota, threads) fails on its own: the page then says so and shows no value for it.
+The page is scripts/dashboard/. `/api/state` is recomputed from disk. Each source fails on its own:
+the page then says so and shows no value for it.
 Module counts come from the working tree, the history from commits on main.
 """
 import argparse
@@ -32,6 +32,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import db  # noqa: E402
 import pace  # noqa: E402
+import upstream  # noqa: E402
 
 PORT = 8377
 MAX_AGE = 3  # seconds for which several open tabs share one computation
@@ -251,7 +252,7 @@ class Tex:
                 if v == "$$":
                     out.append('<span class="dm">' if math else "</span>")
             elif kind == "chr":
-                if v in "^_" and math:
+                if v in "^_" and (math or (i < len(toks) and toks[i] == ("chr", "{"))):
                     a, i = self.arg(toks, i)
                     tag = "sup" if v == "^" else "sub"
                     out.append(f"<{tag}>{self.run(a, True, depth + 1)}</{tag}>")
@@ -354,6 +355,72 @@ class Tex:
         if v in "{}_#&%$":
             return html.escape(v), i, math
         return f"<code>\\{html.escape(v)}</code>", i, math
+
+
+# roadmap and upstream register ---------------------------------------------
+def roadmap_data(raw, stars, mods, by_row, entries, tex):
+    if mods is None:
+        raise ValueError("module statuses are unavailable")
+    items = []
+    for item in tables(raw.get("item", []), "item"):
+        if not text(item.get("id")):
+            raise ValueError("a roadmap item has no id")
+        for field in ("rows", "modules", "definitions", "truths", "needs", "planned"):
+            if field in item and texts(item[field]) != item[field]:
+                raise ValueError(f"roadmap item {item['id']}: {field} must be an array of ids")
+        ids = dict.fromkeys(item.get("modules", []))
+        for row in item.get("rows", []):
+            ids.update(dict.fromkeys(by_row.get(row, [])))
+        # A planned module that exists counts for the item, and only the others are still planned.
+        planned = item.get("planned", [])
+        ids.update(dict.fromkeys(p for p in planned if p in mods))
+        modules = [{"id": mid, "status": mods[mid].get("status", "unreadable")} for mid in ids]
+        definitions = [{"id": did, "lean_status": entries["definition"][did]["lean_status"]}
+                       for did in item.get("definitions", [])]
+        truths = [{"id": tid, "status": entries["truth"][tid]["status"]} for tid in item.get("truths", [])]
+        coverage = item["coverage"]
+        if not modules and (coverage == "none" or not (definitions or truths)):
+            state = "missing"
+        elif (coverage == "all" and all(m["status"] == "verified" for m in modules)
+              and all(d["lean_status"] in ("project", "mathlib") for d in definitions)
+              and all(t["status"] == "blessed" for t in truths)):
+            state = "done"
+        else:
+            state = "part"
+        items.append(item | {"planned": [p for p in planned if p not in mods],
+                             "resolved_modules": modules, "resolved_definitions": definitions,
+                             "resolved_truths": truths, "state": state,
+                             "title_html": tex.html(item["title"]), "note_html": tex.html(item.get("note", ""))})
+    return {"stars": [s | {"statement_html": tex.html(s["statement"])} for s in stars], "items": items}
+
+
+def register_data(star_ids, by_row):
+    head = upstream.git("rev-parse", "--short", "HEAD").strip()
+    register = upstream.rows(upstream.git("show", f"{head}:research/README.md"))
+    if not register:
+        raise ValueError("no rows in the upstream register")
+    grouped = {}
+    for label in register:
+        prefix = re.match(r"[A-Z]+", label)
+        if prefix:
+            grouped.setdefault(prefix[0], []).append(label)
+
+    depths = {sid: upstream.closure(register, sid) if sid in register else None for sid in star_ids}
+
+    def counts(labels):
+        reviewed = [r for r in labels if register[r][4] == "reviewed"]
+        per_star = {}
+        for sid, graph in depths.items():
+            closure = [r for r in labels if r in graph] if graph is not None else None
+            per_star[sid] = ({"rows": len(closure), "with_module": sum(r in by_row for r in closure)}
+                             if closure is not None else None)
+        return {"reviewed": len(reviewed), "with_module": sum(r in by_row for r in reviewed), "closures": per_star}
+
+    return {"head": head, "series": [{"series": s} | counts(ls) for s, ls in grouped.items()],
+            "total": counts(register),
+            "closures": {sid: [{"label": r, "status": register[r][4], "claim": register[r][1][:160],
+                                "depth": depth, "modules": by_row.get(r, [])} for r, depth in graph.items()]
+                         if graph is not None else None for sid, graph in depths.items()}}
 
 
 # git ------------------------------------------------------------------------
@@ -579,6 +646,25 @@ class State:
         entries, bad = dbs or ({"notation": {}, "definition": {}, "truth": {}}, [])
         if bad:
             sources[1]["error"] = "; ".join(bad)
+        tex = Tex(entries["notation"])
+        by_row = upstream.modules_by_row((mods or {}).values())
+        star_ids = []
+
+        def roadmap():
+            raw = db.load(self.root / "roadmap.toml")
+            stars = tables(raw.get("star", []), "star")
+            if not all(text(s.get("id")) for s in stars):
+                raise ValueError("a roadmap star has no id")
+            star_ids.extend(s["id"] for s in stars)
+            return roadmap_data(raw, stars, mods, by_row, entries, tex)
+
+        def register():
+            if mods is None:
+                raise ValueError("module rows are unavailable")
+            return register_data(star_ids, by_row)
+
+        road = source("roadmap", roadmap)
+        upstream_register = source("upstream register", register)
         series, head = hist or (None, {})
         if mods is not None:
             self.finish(mods, entries, head, hist is not None, changes or [])
@@ -588,8 +674,8 @@ class State:
                "changes": None if changes is None else [c for c in changes if c["path"].startswith("modules/")],
                "other_changes": None if changes is None else sum(
                    not c["path"].startswith("modules/") for c in changes),
-               "branches": branches, "quota": quotas, "threads": runs}
-        tex = Tex(entries["notation"])
+               "branches": branches, "quota": quotas, "threads": runs,
+               "roadmap": road, "upstream_register": upstream_register}
         used = {(i["kind"], i["ref"]) for m in (mods or {}).values() for i in m.get("inputs", [])}
         out["definitions"] = {k: {"title": text(e.get("term")), "html": tex.html(text(e.get("statement"))),
                                   "source": text(e.get("statement")), "lean": text(e.get("lean")),

@@ -19,6 +19,9 @@ modules marked `accepted` have a reviewed proof, and only modules marked `verifi
 Start it with `systemd-run --user --unit=cftaf-dashboard --working-directory="$PWD" python3 -B scripts/dashboard.py`, then open <http://127.0.0.1:8377>.
 Stop it with `systemctl --user stop cftaf-dashboard`. It only reads, and `--host` and `--port` change the address.
 
+North star shows what each theorem needs and which requirements are done, partly covered or missing.
+Upstream register shows module coverage by series and lists the dependencies of each north star that still need a module.
+
 ## Check
 
 ```

@@ -9,8 +9,10 @@ const MEANS = {verified: "proved in Lean and reviewed", lean: "proved in Lean, r
   accepted: "proof on paper accepted, not yet in Lean", draft: "structured proof written, not accepted",
   prose: "prose proof written", open: "no proof yet", rejected: "rejected", unreadable: "file cannot be read now"};
 const PROVIDERS = {claudeAgent: "Claude", codex: "Codex", antigravity: "Gemini", muse: "Muse"};
+const ROAD_STATES = {done: ["verified", "done"], part: ["draft", "in part"], missing: ["open", "missing"]};
 
 let D = null, byId = {}, skew = 0, lastOk = 0, failure = "", raw = false, inflight = false, tries = 0;
+let itemsById = new Map(), itemsByModule = new Map();
 const F = {strand: "", status: "", blocked: false, text: ""};
 const opened = new Set();        // keys of open <details> and expanded lists
 
@@ -25,6 +27,9 @@ const when = t => t == null ? "" : `<time data-t="${t}" title="${esc(day(t) + " 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const nodata = what => `<p class="nodata">No data: ${esc(what)} could not be read.</p>`;
 const link = (id, label) => byId[id] ? `<a href="#m=${esc(id)}">${esc(label || id)}</a>` : esc(label || id);
+const itemHash = id => "#i=" + encodeURIComponent(id);
+const itemLink = id => itemsById.has(id) ? `<a href="${esc(itemHash(id))}">${esc(id)}</a>` : esc(id);
+const moduleItems = id => (itemsByModule.get(id) || []).map(itemLink).join(", ");
 
 /* circles: proofs on paper; squares: proofs in Lean */
 function shape(s) {
@@ -65,6 +70,60 @@ function list(key, items, n = 7) {
 
 // sections ------------------------------------------------------------------
 const total = key => D.strands.reduce((n, s) => n + s.counts[key], 0);
+
+function roadmap() {
+  if (!D.roadmap) return put("roadmap", nodata("roadmap.toml"));
+  const {stars, items} = D.roadmap;
+  const h = stars.map(s => {
+    const groups = new Map(), counts = {done: 0, part: 0, missing: 0};
+    for (const i of items) {
+      if (i.star !== s.id) continue;
+      if (!groups.has(i.group)) groups.set(i.group, []);
+      groups.get(i.group).push(i);
+      counts[i.state]++;
+    }
+    const bar = Object.entries(ROAD_STATES).filter(([state]) => counts[state]).map(([state, [shape]]) =>
+      `<i class="s-${shape}" style="flex:${counts[state]}"></i>`).join("");
+    const legend = Object.entries(ROAD_STATES).map(([state, [shape, label]]) =>
+      `<span>${glyph(shape)} ${counts[state]} ${label}</span>`).join("");
+    const blocks = [...groups].map(([group, list]) => `<div class="road-group"><h4>${esc(group)}</h4><div class="road-grid">${list.map(i => {
+      const [shape, label] = ROAD_STATES[i.state], ms = i.resolved_modules;
+      const meta = [label, i.kind !== "result" && i.kind, (i.rows || []).join(", "),
+        ms.length && `${ms.filter(m => m.status === "verified").length} of ${ms.length} modules verified`];
+      return `<a class="road-card" href="${esc(itemHash(i.id))}"${selectedItem() === i.id ? ' aria-current="true"' : ""}>
+        ${glyph(shape)} <span><span class="road-title">${i.title_html}</span>
+        <span class="note">${meta.filter(Boolean).map(esc).join(" · ")}</span></span></a>`;
+    }).join("")}</div></div>`).join("");
+    return `<article class="road-star"><h3>${esc(s.title)} <span class="dim">(${esc(s.id)})</span></h3>
+      <p class="tex">${s.statement_html}</p><p class="note">Set by ${esc(s.set)} · ${esc(s.source)}</p>
+      <div class="road-progress"><div class="legend">${legend}</div><div class="bar" aria-hidden="true">${bar}</div></div>
+      ${blocks}</article>`;
+  }).join("");
+  put("roadmap", h || '<p class="dim">No north stars recorded.</p>');
+}
+
+function register() {
+  const reg = D.upstream_register;
+  if (!reg) return put("register", nodata("the upstream register"));
+  const stars = Object.keys(reg.closures);
+  const cells = r => `<td>${r.reviewed}</td><td>${r.with_module}</td>` + stars.map(id => {
+    const c = r.closures[id];
+    return `<td>${c?.rows ?? "—"}</td><td>${c?.with_module ?? "—"}</td>`;
+  }).join("");
+  const table = `<div class="register-scroll" tabindex="0" role="region" aria-label="Register counts by series">
+    <table><thead><tr><th scope="col">Series</th><th scope="col">Reviewed</th><th scope="col">Reviewed with module</th>${
+      stars.map(id => `<th scope="col">${esc(id)} closure</th><th scope="col">${esc(id)} closure with module</th>`).join("")}</tr></thead>
+    <tbody>${reg.series.map(r => `<tr><th scope="row">${esc(r.series)}</th>${cells(r)}</tr>`).join("")}</tbody>
+    <tfoot><tr><th scope="row">Total</th>${cells(reg.total)}</tr></tfoot></table></div>`;
+  const lists = stars.map(id => {
+    if (!reg.closures[id]) return `<p class="note">No closure data for ${esc(id)}. The register has no such row.</p>`;
+    const missing = reg.closures[id].filter(r => !r.modules.length);
+    return details(`register/${id}`, `${esc(id)} closure · ${plural(missing.length, "row")} without a module`,
+      missing.length ? `<ul class="plain register-rows">${missing.map(r => `<li><b>${esc(r.label)}</b>
+        <span>${esc(r.claim)}</span> <span class="note">Depth ${r.depth}</span></li>`).join("")}</ul>` : "<p>All rows have a module.</p>");
+  }).join("");
+  put("register", `<p class="note">Upstream HEAD <code>${esc(reg.head)}</code></p>${table}${lists}`);
+}
 
 function strands() {
   if (!D.modules) return put("strands", nodata("modules/"));
@@ -392,12 +451,13 @@ function modules() {
     h += `<div class="mt">
       <div class="m head"><div>Status</div><div>Module</div><div>Upstream</div><div>Prover</div><div>Reviewer</div><div>Waiting for</div></div>`;
     h += ms.map(m => {
-      if (m.unreadable) return `<div class="m" data-id="${esc(m.id)}"><div>${glyph("unreadable")} unreadable</div><div><a class="id" href="#m=${esc(m.id)}">${esc(m.id)}</a><span class="sub">${esc(m.unreadable)}${m.head_status ? `. On main: ${m.head_status}` : ""}</span></div><div class="none"></div><div class="none"></div><div class="none"></div><div class="none"></div></div>`;
+      const links = moduleItems(m.id), road = links ? `<span class="sub">Roadmap ${links}</span>` : "";
+      if (m.unreadable) return `<div class="m" data-id="${esc(m.id)}"><div>${glyph("unreadable")} unreadable</div><div><a class="id" href="#m=${esc(m.id)}">${esc(m.id)}</a><span class="sub">${esc(m.unreadable)}${m.head_status ? `. On main: ${m.head_status}` : ""}</span>${road}</div><div class="none"></div><div class="none"></div><div class="none"></div><div class="none"></div></div>`;
       const wait = m.blocked_by.length ? m.blocked_by.map(b => `${link(b.id)} <span class="dim">(${b.status})</span>`).join(", ")
         : m.lean_waits.length ? `<span class="dim">Lean proof of</span> ${m.lean_waits.map(b => link(b.id)).join(", ")}` : "";
       return `<div class="m${cur() === m.id ? " on" : ""}" data-id="${esc(m.id)}"><div>${glyph(m.status)} ${statusText(m)}</div>
         <div><a class="id" href="#m=${esc(m.id)}">${esc(m.id)}</a><span class="ti">${m.title_html}</span>${
-          m.uncommitted.length ? `<span class="sub">uncommitted: ${esc(m.uncommitted.join(", "))}</span>` : ""}</div>
+          m.uncommitted.length ? `<span class="sub">uncommitted: ${esc(m.uncommitted.join(", "))}</span>` : ""}${road}</div>
         <div class="${m.rows.length ? "" : "none"}"><span class="lab">Upstream </span>${esc(m.rows.join(", "))}</div>
         <div class="${m.prover ? "" : "none"}"><span class="lab">Prover </span>${esc(m.prover)}</div>
         <div class="${m.reviewer ? "" : "none"}"><span class="lab">Reviewer </span>${esc(m.reviewer)}</div>
@@ -407,21 +467,46 @@ function modules() {
   put("modules", h || `<p class="dim">No module matches.</p>`);
 }
 
-// module panel ---------------------------------------------------------------------------
+// detail panel ---------------------------------------------------------------------------
 const cur = () => decodeURIComponent((location.hash.match(/^#m=([\w-]+)$/) || [])[1] || "");
+function selectedItem() {
+  if (!location.hash.startsWith("#i=")) return "";
+  try { return decodeURIComponent(location.hash.slice(3)); } catch { return ""; }
+}
 const tex = x => raw ? `<pre>${esc(x.source ?? x.statement)}</pre>` : `<div class="tex">${x.html}</div>`;
+const fields = rows => `<dl>${rows.filter(r => r[1]).map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join("")}</dl>`;
+
+function itemPanel(id, close) {
+  if (!D.roadmap) return `<div class="top"><span></span>${close}</div>${nodata("roadmap.toml")}`;
+  const i = itemsById.get(id);
+  if (!i) return `<div class="top"><h2>${esc(id)}</h2>${close}</div><p>There is no roadmap item with this id.</p>`;
+  const [shape, label] = ROAD_STATES[i.state];
+  const withStatus = (entries, status, showId) => entries.map(e => `${showId(e.id)} <span class="dim">(${esc(e[status])})</span>`).join(", ");
+  const neededBy = D.roadmap.items.filter(x => x.needs?.includes(i.id)).map(x => itemLink(x.id)).join(", ");
+  return `<div class="top"><span>${glyph(shape)} ${label}</span>${close}</div><h2>${esc(id)}</h2>
+    <p class="ti">${i.title_html}</p>${i.note_html ? `<p class="tex">${i.note_html}</p>` : ""}` + fields([
+    ["Kind", esc(i.kind)], ["Coverage", esc(i.coverage)], ["Needs", (i.needs || []).map(itemLink).join(", ")],
+    ["Needed by", neededBy], ["Upstream rows", esc((i.rows || []).join(", "))],
+    ["Modules", withStatus(i.resolved_modules, "status", link)], ["Planned modules", esc((i.planned || []).join(", "))],
+    ["Definitions", withStatus(i.resolved_definitions, "lean_status", esc)], ["Truths", withStatus(i.resolved_truths, "status", esc)],
+  ]);
+}
+
 function panel() {
-  const id = cur(), p = $("panel"), open = !!id;
+  const id = cur(), item = selectedItem(), p = $("panel"), open = !!(id || item);
   if (p.hidden === open) { p.hidden = !open; document.body.classList.toggle("open", open); }
   if (!open || !D) return;
+  p.setAttribute("aria-label", item ? "Roadmap item" : "Module");
   const close = `<button class="text" data-k="close" data-close>Close</button>`, m = byId[id];
+  if (item) return put("panel", itemPanel(item, close));
   if (!D.modules) return put("panel", `<div class="top"><span></span>${close}</div>${nodata("modules/")}`);
   if (!m) return put("panel", `<div class="top"><h2>${esc(id)}</h2>${close}</div><p>There is no module with this id.</p>`);
   const file = f => `<li><a href="/file/${esc(id)}/${esc(f.name)}" target="_blank" rel="noopener">${esc(f.path || f.name)}</a>${
     m.uncommitted.includes(f.name) ? ` <span class="dim">uncommitted,</span>` : ""} ${when(f.mtime)}</li>`;
   let h = `<div class="top"><span>${glyph(st(m))} ${st(m)}${m.status ? ": " + MEANS[m.status] : ""}</span>${close}</div><h2>${esc(id)}</h2>`;
   if (m.unreadable) {
-    h += `<p class="warn">module.toml cannot be read at the moment. ${esc(m.unreadable)}</p>${m.head_status ? `<p>Status on main: ${m.head_status}.</p>` : ""}
+    h += `<p class="warn">module.toml cannot be read at the moment. ${esc(m.unreadable)}</p>${m.head_status ? `<p>Status on main: ${m.head_status}.</p>` : ""}${
+      fields([["Roadmap", moduleItems(id)]])}
       <h3>Files</h3><ul class="plain">${m.files.map(file).join("")}</ul>`;
     return put("panel", h);
   }
@@ -432,8 +517,9 @@ function panel() {
   const rows = [["Strand", esc(m.strand)], ["Kind", esc(m.kind)], ["Upstream", esc(m.rows.join(", "))], ["Prover", esc(m.prover)],
     ["Reviewer", esc(m.reviewer)], ["Review waived", m.review_waived && `on the strength of ${esc(m.review_waived)}`],
     ["Upstream review", esc(m.upstream_review)], ["Source", esc(m.source_files.join(", ")) + (m.source_commit ? ` at ${esc(m.source_commit)}` : "")],
-    ["Inputs not in Lean", m.lean_waits.map(b => link(b.id)).join(", ")], ["Used by", m.used_by.map(u => link(u)).join(", ")]];
-  h += `<dl>${rows.filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`;
+    ["Roadmap", moduleItems(id)], ["Inputs not in Lean", m.lean_waits.map(b => link(b.id)).join(", ")],
+    ["Used by", m.used_by.map(u => link(u)).join(", ")]];
+  h += fields(rows);
   h += `<h3>Files</h3><ul class="plain">${m.files.map(file).join("")}</ul>${m.lean_module && !m.files.some(f => f.name === "lean") ? `<p class="note">${esc(m.lean_module)} is not on main yet.</p>` : ""}`;
   h += `<h3>${m.outputs.length === 1 ? "Statement" : "Statements"}</h3><p class="note">${raw ? "LaTeX source." : "Converted from LaTeX by simple substitution. The source decides."}
     <button class="text" data-k="raw" data-raw>${raw ? "Show converted" : "Show LaTeX source"}</button></p>`;
@@ -458,21 +544,22 @@ function panel() {
 let panelFor = "";
 function navigate() {
   hideTip();
-  const id = cur();
+  const id = cur(), target = (id || selectedItem()) ? location.hash : "";
   if (!D) return;
-  panel(); strands(); graph(); modules();
-  if (id && id !== panelFor) { $("panel").scrollTop = 0; $("panel").focus({preventScroll: true}); }
-  if (id && id !== panelFor) {        // bring its box into the part of the graph that the panel leaves free
+  panel(); roadmap(); strands(); graph(); modules();
+  if (target && target !== panelFor) { $("panel").scrollTop = 0; $("panel").focus({preventScroll: true}); }
+  if (id && target !== panelFor) {        // bring its box into the part of the graph that the panel leaves free
     const at = G?.at[id], g = $("graph"), free = g.clientWidth - (innerWidth < 2100 && innerWidth > 640 ? 490 : 0);
     if (at && (at.x < g.scrollLeft || at.x + at.w > g.scrollLeft + free)) g.scrollLeft = at.x + at.w / 2 - free / 2;
   }
-  panelFor = id;
+  panelFor = target;
 }
 function closePanel() {
-  const was = cur();
+  const id = cur(), item = selectedItem();
   history.pushState(null, "", location.pathname + location.search);
   navigate();
-  document.querySelector(`#modules a.id[href="#m=${was}"]`)?.focus({preventScroll: true});
+  const origin = item ? `#roadmap a[href="${CSS.escape(itemHash(item))}"]` : `#modules a.id[href="#m=${id}"]`;
+  document.querySelector(origin)?.focus({preventScroll: true});
 }
 
 // tooltip ---------------------------------------------------------------------------------
@@ -502,7 +589,7 @@ document.addEventListener("click", e => {
 $("f-status").addEventListener("change", e => { F.status = e.target.value; refilter(); });
 $("f-blocked").addEventListener("change", e => { F.blocked = e.target.checked; refilter(); });
 $("f-text").addEventListener("input", e => { F.text = e.target.value.trim().toLowerCase(); refilter(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && cur()) closePanel(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && (cur() || selectedItem())) closePanel(); });
 addEventListener("hashchange", navigate);
 addEventListener("popstate", navigate);
 let width = 0;
@@ -537,9 +624,16 @@ async function refresh() {
     const d = await r.json();
     D = d; skew = Date.now() / 1000 - d.generated_at; lastOk = Date.now(); failure = ""; tries = 0;
     byId = Object.fromEntries((d.modules || []).map(m => [m.id, m]));
+    const items = d.roadmap?.items || [];
+    itemsById = new Map(items.map(i => [i.id, i]));
+    itemsByModule = new Map();
+    for (const i of items) for (const m of i.resolved_modules) {
+      if (!itemsByModule.has(m.id)) itemsByModule.set(m.id, []);
+      itemsByModule.get(m.id).push(i.id);
+    }
     if (F.strand && !d.strands.some(s => s.id === F.strand)) F.strand = "";
-    for (const f of [strands, progress, filters, history_, quota, graph, modules, panel]) f();
-    if (!panelFor && cur()) navigate();
+    for (const f of [roadmap, strands, progress, filters, history_, quota, graph, modules, register, panel]) f();
+    if (!panelFor && (cur() || selectedItem())) navigate();
   } catch (e) {
     tries++;
     failure = e.name === "AbortError" ? "no answer within 25 s" : e.message;

@@ -1,7 +1,8 @@
 # Brief for strand orchestrators
 
 Read `AGENTS.md` and `STRANDS.md` first. You run one tranche, named in your task, from its source notes to Lean.
-The north star is L94 (`AGENTS.md`); `roadmap.toml` lists what it needs, and only the advisor edits that file. You do
+The north star is L94 (`AGENTS.md`). `briefs/l94.md` is the plan of that line with the advisor's rulings, and
+`roadmap.toml` lists what it needs; only the advisor edits those two. You do
 not write proofs yourself beyond small repairs. You do write interfaces, and that is the part
 where most of the value and most of the risk sits.
 
@@ -23,11 +24,14 @@ where most of the value and most of the risk sits.
 5. **Lean.** The moment a module is accepted and its module inputs have Lean statements on `main`,
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
    If the inputs exist only as statements, wait.
-6. **Statement check.** You do this yourself, see below. Then merge: `scripts/premerge.sh BRANCH` brings the
-   branch up to main, and `CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` marks
-   the modules verified with `statements_checked`, runs the Lean gate through `scripts/merge-lean.sh` (about
-   eight minutes) and lands. Send the output to a log file and look for "CHECK PASSED". While a merge runs,
-   make no tracked edit in the main checkout.
+6. **Statement check.** You do this yourself, see below. Then merge:
+   `CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` brings the branch up to main
+   (`scripts/premerge.sh`), marks the modules verified with `statements_checked`, runs the Lean gate through
+   `scripts/merge-lean.sh` (about eight minutes) and lands, all under the landing lock. Other orchestrators
+   merge too, so yours may wait: run it in the background with a timeout of thirty minutes, send the output to
+   a log file and look for "CHECK PASSED". Land your own database and module files before you merge: a merge
+   does not apply over an unlanded edit to a file the branch also changes. Put several small modules of one
+   Lean worker on one branch, so that one gate covers them.
 7. Update the status, land, continue with the next layer.
 
 ## The interface file
@@ -116,7 +120,14 @@ before you land or merge anything else.
 ## Landing
 
 `scripts/land.sh "message" PATHS`, with exactly the paths you own. Other strands share the checkout, so
-never use `git add -A`, `git stash`, `git checkout` or `git reset` there.
+never use `git add -A`, `git stash`, `git checkout` or `git reset` there. The command waits while a merge of
+another orchestrator holds the lock, so give it a timeout of ten minutes.
+
+Several orchestrators write database entries at the same time. Your task names your own files under
+`db/definitions/`, `db/notation/` and `db/truths/`; put new entries only there, because a landing commits a
+whole file. `db/truths/mathlib-signatures.txt` is generated and shared: land it together with your truths file.
+`python3 scripts/db.py check` reads the whole working tree, so an error in a file of another tranche is theirs
+to fix; `land.sh` checks only what it commits.
 
 ## Talking to the advisor
 
