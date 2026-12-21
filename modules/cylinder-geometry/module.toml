@@ -17,8 +17,11 @@ the inclusion of a box in a lifted box; (gO)' = g(O') is stated for any pair of 
 S (the sign of (b − x)_R (b − x)_L is invariant under factorwise increasing maps), and the compatibility of the lift
 with g uses only g(a + 2π) = g(a) + 2π; ⟨2⟩2 is stated for continuous strictly increasing φ_R, φ_L, which covers the
 lifted Möbius maps by mobius-lift.monotone. Time translation by s is x ↦ x + (s, s).
-Review waiver candidate: each output follows the reviewed argument (review of dimer-conformal.md, Lemma 6 and
-Proposition 8 accepted; review of uniform-inverse.md, ⟨2⟩2), provided the proof stays within 20 steps.'''
+The boxes of fine_boxes contain the moved cells and may overlap; they are used for the generation of algebras (isotony
+and a join), not as a tiling (audits/2026-12-21-cylinder-geometry.md). deck_map, closure_lift and subdivision are the
+advisor's D7 ruling (B findings): deck commutation is stated pointwise, the closure of a lifted box is the lift of the
+closed box (locally finite deck translates), and an inner lifted arc is cut into N equal closed cells of mesh below ε
+(the cut points are handled by repeated strong additivity in the assembly). Reviewed (more than 20 steps).'''
 
 [[input]]
 kind = "definition"
@@ -97,3 +100,28 @@ type = '''{φR φL : ℝ → ℝ} (hR : StrictMono φR) (hL : StrictMono φL) (h
         Prod.map φR φL '' closure (timeZeroDiamond c d) ⊆ (· + (s, s)) '' timeZeroDiamond α' β''''
 statement = '''Let $\varphi_R,\varphi_L$ be continuous and strictly increasing, $g=\varphi_R\times\varphi_L$, and $\alpha<\alpha_1\le\beta_1<\beta$. There is $\varepsilon>0$ such that for all $\alpha_1\le c<d\le\beta_1$ with $d-c<\varepsilon$ there are $\alpha'<\beta'$ and $s$ such that the time translate by $s$ of the lifted time-zero diamond \dref{time-zero-diamond} of $(\alpha',\beta')$ has closure inside $g\tilde O_{(\alpha,\beta)}$ and contains $g$ of the closure of $\tilde O_{(c,d)}$.'''
 lean = "CftAnyons.exists_fine_equal_boxes"
+
+[[output]]
+name = "deck_map"
+type = '''{φR φL : ℝ → ℝ} (hR : ∀ a, φR (a + 2 * Real.pi) = φR a + 2 * Real.pi)
+    (hL : ∀ a, φL (a + 2 * Real.pi) = φL a + 2 * Real.pi) (k : ℤ) (x : ℝ × ℝ) :
+    cylinderDeck k (Prod.map φR φL x) = Prod.map φR φL (cylinderDeck k x)'''
+statement = '''If $\varphi_R(a+2\pi)=\varphi_R(a)+2\pi$ and $\varphi_L(a+2\pi)=\varphi_L(a)+2\pi$ for all real $a$, then $g=\varphi_R\times\varphi_L$ commutes with every deck transformation \dref{cylinder-deck}: $\delta^k(gx)=g(\delta^kx)$ for all $k\in\mathbb Z$ and $x\in\mathbb R^2$.'''
+lean = "CftAnyons.cylinderDeck_map"
+
+[[output]]
+name = "closure_lift"
+type = '''{pR qR pL qL : ℝ} :
+    closure (cylinderLift (Set.Ioo pR qR ×ˢ Set.Ioo pL qL)) =
+      cylinderLift (closure (Set.Ioo pR qR ×ˢ Set.Ioo pL qL))'''
+statement = '''For every box $P=(p_R,q_R)\times(p_L,q_L)$ the closure of $\bigcup_k\delta^kP$ \dref{cylinder-double-cone} is $\bigcup_k\delta^k\bar P$.'''
+lean = "CftAnyons.closure_cylinderLift"
+
+[[output]]
+name = "subdivision"
+type = '''{α₁ β₁ ε : ℝ} (h : α₁ < β₁) (hε : 0 < ε) :
+    ∃ N : ℕ, 0 < N ∧ (β₁ - α₁) / N < ε ∧
+      Set.Icc α₁ β₁ = ⋃ i ∈ Finset.range N,
+        Set.Icc (α₁ + i * ((β₁ - α₁) / N)) (α₁ + (i + 1) * ((β₁ - α₁) / N))'''
+statement = '''For real $\alpha_1<\beta_1$ and $\varepsilon>0$ there is $N\ge1$ with $(\beta_1-\alpha_1)/N<\varepsilon$, and $[\alpha_1,\beta_1]$ is the union of the $N$ closed cells $[\alpha_1+ih,\alpha_1+(i+1)h]$, $h=(\beta_1-\alpha_1)/N$, $0\le i<N$.'''
+lean = "CftAnyons.exists_fine_subdivision"
