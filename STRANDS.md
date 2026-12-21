@@ -190,6 +190,12 @@ weekly audit, from the report of finite-spins: unused hypotheses kept in accepte
 hypotheses of the pair step), and two helper files import `Defs/HilbertTensor` without listing its entries as
 inputs.
 
+12:35: the bank tranche runs again, as the only orchestrator. Claude weekly is at 83.0% and on pace (0.1 points
+behind at 12:33). Its order: Lean of `bank-embedding`; the review and Lean of `natural-arc-algebra`; the paper proof,
+review and Lean of `bank-locality`; then `angular-collars`. All its workers are GPT-6.2 Sol, it acts only on
+completions, and it stops dispatching when Claude is more than 0.5 points ahead of pace. The other tranches follow
+one at a time in the order unit-code, limit, nets.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
