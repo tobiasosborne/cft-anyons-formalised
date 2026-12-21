@@ -252,6 +252,7 @@ import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.CyclicHamiltonian
+import CftAnyons.Results.Fusion.DualHalfBraiding
 import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
