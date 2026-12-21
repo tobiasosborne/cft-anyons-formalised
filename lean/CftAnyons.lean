@@ -110,6 +110,7 @@ import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
 import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.UnitSite
+import CftAnyons.Defs.UnitWord
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
@@ -265,6 +266,8 @@ import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Carrier.TwoStageHeat
 import CftAnyons.Results.Carrier.UnitClockCode
+import CftAnyons.Results.Carrier.UnitCodeRing
+import CftAnyons.Results.Carrier.UnitCodeSector
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BendFullTurn
