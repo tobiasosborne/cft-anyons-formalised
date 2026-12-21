@@ -11,6 +11,7 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.CellArc
+import CftAnyons.Defs.CellArcCompact
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
