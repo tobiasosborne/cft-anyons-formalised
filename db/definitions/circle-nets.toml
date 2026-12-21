@@ -181,9 +181,10 @@ id = "bounded-arc"
 term = "bounded arc of the real chart"
 statement = '''A proper arc $I$ is bounded if the point at infinity of the real chart is not in its closure. Equivalently $I$ is the image of a bounded open interval $(a,b)$, $a<b$ (\dref{net-affine-interval}). The bounded arcs are the regions of the line restriction of a net on the circle.'''
 lean = "CftAnyons.ProperArc.IsBounded"
-lean_status = "todo"
+lean_status = "project"
 uses = ["proper-circle-arc", "net-affine-interval"]
-lean_form = '''def ProperArc.IsBounded (I : ProperArc) : Prop := (∞ : OnePoint ℝ) ∉ closure (I : Set (OnePoint ℝ))'''
+lean_form = '''def ProperArc.IsBounded (I : ProperArc) : Prop :=
+  (∞ : OnePoint ℝ) ∉ closure (I : Set (OnePoint ℝ))'''
 
 [[definition]]
 id = "normal-map"
@@ -191,12 +192,13 @@ term = "map normal on a set of operators"
 statement = '''A map $\pi\colon\BH{H}\to\BH{K}$ is normal on a set $M\subseteq\BH{H}$ (in use a von Neumann algebra) if for every $r$ its restriction to $\{X\in M:\norm{X}\le r\}$ is continuous from the strong operator topology to the strong operator topology, that is, for the topologies of pointwise convergence on $\BH{H}$ and on $\BH{K}$.'''
 notes = '''Topologies of pointwise convergence: Mathlib's `PointwiseConvergenceCLM` (`H →Lₚₜ[ℂ] H`). For a unital *-homomorphism of a von Neumann algebra this is equivalent to normality (bounded strong and ultrastrong topologies agree; e.g. the survey "On von Neumann algebras inside uniform Roe algebras", §2.2, Prop. 2.1); the equivalence is not used and no truth is recorded. Non-example: a character of the diagonal ℓ∞(ℕ) on ℓ²(ℕ) given by a free ultrafilter is norm continuous but not normal. Advisor's ruling on audits/2026-12-21-local-rigidity.md (A1); shared with the Hilbert tensor products (`place i` is normal on all of B(E)).'''
 lean = "CftAnyons.IsNormalOn"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bounded-operators"]
 lean_form = '''def IsNormalOn (M : Set (H →L[ℂ] H)) (π : (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop :=
-  ∀ r : ℝ, ContinuousOn
-    (fun X : H →Lₚₜ[ℂ] H ↦ (show K →Lₚₜ[ℂ] K from π (show H →L[ℂ] H from X)))
-    {X : H →Lₚₜ[ℂ] H | (show H →L[ℂ] H from X) ∈ M ∧ ‖(show H →L[ℂ] H from X)‖ ≤ r}'''
+  ∀ r : ℝ,
+    ContinuousOn
+      (fun X : H →Lₚₜ[ℂ] H ↦ (show K →Lₚₜ[ℂ] K from π (show H →L[ℂ] H from X)))
+      {X : H →Lₚₜ[ℂ] H | (show H →L[ℂ] H from X) ∈ M ∧ ‖(show H →L[ℂ] H from X)‖ ≤ r}'''
 
 [[definition]]
 id = "locally-normal-representation"
@@ -204,9 +206,10 @@ term = "locally normal representation of a net on a family of arcs"
 statement = '''Let $A$ be a net on the circle on $H$, $\mathcal S$ a set of proper arcs and $K$ a complex Hilbert space. A map $\pi\colon\BH{H}\to\BH{K}$ is a locally normal representation of $A$ on $\mathcal S$ if $\pi(\one)=\one$ and, for every $I\in\mathcal S$, its restriction to $A(I)$ is additive, complex-linear, multiplicative and preserves adjoints, and is normal on $A(I)$ \dref{normal-map}. Values of $\pi$ off $\bigcup_{I\in\mathcal S}A(I)$ carry no meaning. For $\mathcal S$ the bounded arcs \dref{bounded-arc} this is a locally normal representation of the line restriction.'''
 notes = '''L38 §1 "normal representations ... understood throughout", L62 §§1–2, L76 §3 and KLM Appendix B. Strong continuity on bounded sets is the form the proofs use (agreement on a generating set extends to the generated von Neumann algebra, with Kaplansky density). For a unital *-homomorphism of a von Neumann algebra it is equivalent to normality; that equivalence is not used and no truth is recorded for it. One map on all operators, instead of a compatible family of maps on the algebras, makes compatibility on overlaps automatic. That is sound only for a directed family such as the bounded arcs and their subfamilies, where any two algebras lie in a common one. Do not instantiate $\mathcal S$ with all proper arcs: for two arcs $I,J$ covering the circle, $A(I)\cap A(J)$ is the commutant of the two-interval algebra of the complements and is larger than what isotony generates, and a non-trivial sector takes different values there through $I$ and through $J$ (advisor, ruling on audits/2026-12-21-local-rigidity.md). The pasted representation of L38 §3 on circle arcs needs a family-indexed notion, which comes to the advisor with that module. Rules: `locallyNormal_tendsto_apply` (bounded strong convergence in one algebra is carried to strong convergence) and the ε-δ form of normality are proved forms for consumers.'''
 lean = "CftAnyons.CircleNet.IsLocallyNormalRep"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle-net", "bounded-operators", "normal-map"]
-lean_form = '''structure IsLocallyNormalRep (A : CircleNet H) (S : Set ProperArc) (π : (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop where
+lean_form = '''structure IsLocallyNormalRep (A : CircleNet H) (S : Set ProperArc)
+    (π : (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop where
   map_one : π 1 = 1
   map_add : ∀ I ∈ S, ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras I, π (a + b) = π a + π b
   map_smul : ∀ I ∈ S, ∀ (z : ℂ), ∀ a ∈ A.algebras I, π (z • a) = z • π a
@@ -220,12 +223,14 @@ term = "endomorphism of the line restriction localised in a bounded arc"
 statement = '''A map $\rho\colon\BH{H}\to\BH{H}$ is an endomorphism of the line restriction of the net on the circle $A$ localised in the bounded arc $I$ if it is a locally normal representation of $A$ on the bounded arcs, on $H$ itself \dref{locally-normal-representation}, with $\rho(a)=a$ for $a\in A(J)$ whenever $J$ is a bounded arc disjoint from $I$, and $\rho(A(J))\subseteq A(J)$ whenever $J$ is a bounded arc containing $I$.'''
 notes = '''KLM §3, p. 10, and Appendix B: localised endomorphisms of the quasilocal algebra of the line. The inclusion $\rho(A(J))\subseteq A(J)$ for $J\supseteq I$ follows from Haag duality on the line in KLM; here it is part of the notion, so that no duality is needed to use it.'''
 lean = "CftAnyons.CircleNet.IsLocalisedIn"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle-net", "bounded-arc", "locally-normal-representation"]
-lean_form = '''structure IsLocalisedIn (A : CircleNet H) (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I : ProperArc) : Prop where
+lean_form = '''structure IsLocalisedIn (A : CircleNet H) (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I : ProperArc) :
+    Prop where
   bounded : I.IsBounded
   rep : A.IsLocallyNormalRep {J | J.IsBounded} ρ
-  localised : ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I → ∀ a ∈ A.algebras J, ρ a = a
+  localised : ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I →
+    ∀ a ∈ A.algebras J, ρ a = a
   endo : ∀ J : ProperArc, J.IsBounded → I ≤ J → ∀ a ∈ A.algebras J, ρ a ∈ A.algebras J'''
 
 [[definition]]
@@ -234,7 +239,7 @@ term = "transportable endomorphism of the line restriction"
 statement = '''A map $\rho\colon\BH{H}\to\BH{H}$ is transportable for the net on the circle $A$ if for every bounded arc $L$ there are an endomorphism $\rho'$ localised in $L$ \dref{localised-endomorphism} and a unitary $u$ on $H$ with $u\rho(a)=\rho'(a)u$ for every $a\in A(J)$ and every bounded arc $J$.'''
 notes = '''KLM §3, p. 10 ("localizable in each bounded interval"); the transporter is what L62 §1 and L76 §3 use to move a conjugate off the enlarged cell.'''
 lean = "CftAnyons.CircleNet.IsTransportable"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle-net", "bounded-arc", "localised-endomorphism", "unitary"]
 lean_form = '''def IsTransportable (A : CircleNet H) (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) : Prop :=
   ∀ L : ProperArc, L.IsBounded → ∃ (ρ' : (H →L[ℂ] H) → (H →L[ℂ] H)) (u : H →L[ℂ] H),
@@ -247,7 +252,7 @@ term = "local rigidity of the line restriction"
 statement = '''A net on the circle $A$ on $H$ has local rigidity if the following holds for every locally normal representation $\pi$ of $A$ on the bounded arcs on $H$ \dref{locally-normal-representation} such that for every bounded arc $I$ there is a unitary $V$ on $H$ with $\pi(a)=VaV^{*}$ for all $a\in A(J)$ and all bounded arcs $J$ disjoint from $I$ (the DHR criterion). There are a bounded arc $I_0$, a transportable \dref{transportable-endomorphism} endomorphism $\rho$ localised in $I_0$ \dref{localised-endomorphism} and an isometry $S$ on $H$ with $\pi(a)S=S\rho(a)$ on every bounded $A(J)$; and for every bounded arc $C$ there are a transportable endomorphism $\eta$ localised in $C$ and an isometry $R$ on $H$ with $\rho(\eta(a))R=Ra$ on every bounded $A(J)$. A representation on another Hilbert space $K$ with the criterion reduces to this case by conjugating with one criterion unitary $H\to K$ (derived rule).'''
 notes = '''Advisor's rulings 2 and 2(b) (2026-12-21; audits/2026-12-21-local-rigidity.md). The one hypothesis on the supplied net that replaces complete rationality; it is a hypothesis in conclusion form, not a quoted theorem. What it packages from KLM: Proposition 50 and Corollary 51 (a DHR representation of the line restriction is a localised transportable endomorphism; truths klm-dhr-line-restriction, klm-dhr-charge-transportability), Corollary 39 with Corollary 59 and Lemma 13/Corollary 14 and Theorem 33/Proposition 36 (a finite-statistics irreducible summand; klm-sector-decomposition), conjugates (klm-pct-sector-conjugates), for a completely rational net with modular PCT (klm-complete-rationality, klm-modular-pct) and the hypotheses of KLM Appendix B. Steps of that derivation that no blessed truth states: the extension of the compatible contractive maps to the norm closure of the directed union of bounded algebras; normality against bounded strong continuity; the local range and restriction arguments (localised_mapsTo, endomorphism property in a common bounded hull); the conversion of unitary equivalence and summand inclusion into the isometry equations. Separability: the literature covers separable H (KLM Proposition 15 in their setting); in the star H is separable because the heat is injective and trace class. The predicate quantifies over maps on H itself, so it has no universe or separability clause; the derived rule `HasLocalRigidity.exists_of_criterion` gives the conclusion for a representation on any K with the criterion (one criterion unitary H ≃ K, composed with the summand isometry). Transportability of η is part of the hypothesis (ruling 2(a)). Example: the trivial net (S a criterion unitary, ρ = η = id, R = 1). Non-example (audit): a diagonal net on ℓ²(finite subsets of rational points) represented on square cardinalities satisfies the criterion but has no localised summand.'''
 lean = "CftAnyons.CircleNet.HasLocalRigidity"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle-net", "bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "isometry", "unitary"]
 lean_form = '''def HasLocalRigidity (A : CircleNet H) : Prop :=
   ∀ π : (H →L[ℂ] H) → (H →L[ℂ] H),
@@ -321,7 +326,7 @@ term = "Hilbert tensor product"
 statement = '''For complex inner product spaces $E$ and $F$, the Hilbert tensor product $\HTensor{E}{F}$ is the completion of the algebraic tensor product $E\otimes F$ with the inner product $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ \dref{tensor-product-space}. It is a Hilbert space; $x\otimes y$ denotes the image of the elementary tensor, and the span of these is dense.'''
 notes = '''Advisor's ruling on scratch/nets/tensor-design.md (2026-12-21): the completion of Mathlib's TensorProduct.instInnerProductSpace (Analysis/InnerProductSpace/TensorProduct.lean). Basic API in Defs/HilbertTensor.lean: tmul as a continuous bilinear map, inner_tmul, norm_tmul, density of the span, extensionality on elementary tensors, the structural unitaries assoc, comm, lid, rid (≃ₗᵢ, extended from Mathlib's isometries), HilbertBasis.tensor indexed by ι × κ, and the sanity lemma ℂ ⊗̂ E ≃ E. A def with its instances given once, not an abbrev that inherits instances (ARCHITECTURE decision 7).'''
 lean = "CftAnyons.HilbertTensor"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-product-space", "inner", "complex"]
 lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] : Type _ :=
   UniformSpace.Completion (E ⊗[ℂ] F)
@@ -329,14 +334,69 @@ lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProd
 -- HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
 
 [[definition]]
+id = "hilbert-tensor-tmul"
+term = "elementary Hilbert tensor"
+statement = '''For $x\in E$ and $y\in F$, $x\otimes y\in\HTensor{E}{F}$ \dref{hilbert-tensor} is the image of the elementary tensor; $(x,y)\mapsto x\otimes y$ is a continuous bilinear map with $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ and $\norm{x\otimes y}=\norm{x}\norm{y}$.'''
+lean = "CftAnyons.HilbertTensor.tmul"
+lean_status = "project"
+uses = ["hilbert-tensor"]
+lean_form = '''def HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
+
+[[definition]]
+id = "hilbert-tensor-assoc"
+term = "associator of Hilbert tensor products"
+statement = '''The unitary $\HTensor{(\HTensor{E}{F})}{G}\to\HTensor{E}{(\HTensor{F}{G})}$ \dref{hilbert-tensor} with $(x\otimes y)\otimes z\mapsto x\otimes(y\otimes z)$, natural for tensor products of operators \dref{operator-tensor}.'''
+lean = "CftAnyons.HilbertTensor.assoc"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul", "operator-tensor"]
+lean_form = '''def HilbertTensor.assoc : (E ⊗̂ F) ⊗̂ G ≃ₗᵢ[ℂ] E ⊗̂ (F ⊗̂ G)'''
+
+[[definition]]
+id = "hilbert-tensor-comm"
+term = "flip of a Hilbert tensor product"
+statement = '''The unitary $\HTensor{E}{F}\to\HTensor{F}{E}$ \dref{hilbert-tensor} with $x\otimes y\mapsto y\otimes x$, natural for tensor products of operators \dref{operator-tensor}.'''
+lean = "CftAnyons.HilbertTensor.comm"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul", "operator-tensor"]
+lean_form = '''def HilbertTensor.comm : E ⊗̂ F ≃ₗᵢ[ℂ] F ⊗̂ E'''
+
+[[definition]]
+id = "hilbert-tensor-lid"
+term = "left unitor of the Hilbert tensor product"
+statement = '''For a Hilbert space $E$, the unitary $\HTensor{\CC}{E}\to E$ \dref{hilbert-tensor} with $z\otimes x\mapsto zx$.'''
+lean = "CftAnyons.HilbertTensor.lid"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensor.lid [CompleteSpace E] : ℂ ⊗̂ E ≃ₗᵢ[ℂ] E'''
+
+[[definition]]
+id = "hilbert-tensor-rid"
+term = "right unitor of the Hilbert tensor product"
+statement = '''For a Hilbert space $E$, the unitary $\HTensor{E}{\CC}\to E$ \dref{hilbert-tensor} with $x\otimes z\mapsto zx$.'''
+lean = "CftAnyons.HilbertTensor.rid"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensor.rid [CompleteSpace E] : E ⊗̂ ℂ ≃ₗᵢ[ℂ] E'''
+
+[[definition]]
+id = "hilbert-tensor-basis"
+term = "product Hilbert basis"
+statement = '''For Hilbert bases $(b_i)_{i\in\iota}$ of $E$ and $(c_j)_{j\in\kappa}$ of $F$, the vectors $b_i\otimes c_j$, $(i,j)\in\iota\times\kappa$, form a Hilbert basis of $\HTensor{E}{F}$ \dref{hilbert-tensor}.'''
+lean = "HilbertBasis.tensor"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertBasis.tensor (b : HilbertBasis ι ℂ E) (c : HilbertBasis κ ℂ F) : HilbertBasis (ι × κ) ℂ (E ⊗̂ F)'''
+
+[[definition]]
 id = "operator-tensor"
 term = "tensor product of bounded operators"
 statement = '''For bounded operators $a\colon E\to F$ and $b\colon G\to K$ between complex inner product spaces, $a\otimes b\colon\HTensor{E}{G}\to\HTensor{F}{K}$ \dref{hilbert-tensor} is the bounded operator with $(a\otimes b)(x\otimes y)=ax\otimes by$. Its norm is at most $\norm{a}\norm{b}$.'''
 notes = '''Extension of Mathlib's TensorProduct.mapL (norm_mapL_le) to the completions. API: map_tmul, map_comp, map_one, norm_map_le, adjoint_map ((a ⊗ b)† = a† ⊗ b†), preservation of isometries and unitaries, and naturality of assoc and comm.'''
 lean = "CftAnyons.HilbertTensor.map"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor", "bounded-operators"]
-lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : HilbertTensor E G →L[ℂ] HilbertTensor F K
+lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : E ⊗̂ G →L[ℂ] F ⊗̂ K :=
+  (TensorProduct.mapL a b).completion
 -- with map a b (tmul x y) = tmul (a x) (b y)'''
 
 [[definition]]
@@ -349,3 +409,64 @@ lean_status = "todo"
 uses = ["proper-circle-arc", "circle-turn-point", "net-cayley"]
 lean_form = '''def ProperArc.ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) : ProperArc
 -- (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Set.Ioo a b'''
+
+[[definition]]
+id = "hilbert-tensor-power"
+term = "finite Hilbert tensor power"
+statement = '''For a complex inner product space $E$ and $n\in\NN$, the Hilbert tensor power $\HTensorPow{E}{n}$ is $\CC$ for $n=0$ and $\HTensor{\HTensorPow{E}{n-1}}{E}$ \dref{hilbert-tensor} for $n\ge1$. For $x\colon\{0,\dots,n-1\}\to E$ the product vector $x_0\otimes\dots\otimes x_{n-1}\in\HTensorPow{E}{n}$ is defined by the same recursion; the span of the product vectors is dense, and $\ip{x_0\otimes\dots}{y_0\otimes\dots}=\prod_i\ip{x_i}{y_i}$.'''
+notes = '''Advisor's ruling on the tensor design: the recursion on types is hidden; instances are declared once and users see only the product vectors `ptmul`, `place`, `permUnitary`, `pad` and one extensionality principle on product vectors. Sanity lemma: E^⊗1 ≃ E. The product vector is part of this entry's API (`HilbertTensorPow.ptmul`, registered as hilbert-tensor-product-vector).'''
+lean = "CftAnyons.HilbertTensorPow"
+lean_status = "todo"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensorPow (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E] : ℕ → Type _
+-- 0 ↦ ℂ, n + 1 ↦ HilbertTensorPow E n ⊗̂ E; instances NormedAddCommGroup, InnerProductSpace ℂ, CompleteSpace for every n'''
+
+[[definition]]
+id = "hilbert-tensor-product-vector"
+term = "product vector in a Hilbert tensor power"
+statement = '''For $x\colon\{0,\dots,n-1\}\to E$, the product vector $x_0\otimes\dots\otimes x_{n-1}\in\HTensorPow{E}{n}$ \dref{hilbert-tensor-power}; it is multilinear in $x$, and two bounded operators out of $\HTensorPow{E}{n}$ that agree on all product vectors are equal.'''
+notes = '''Extensionality on product vectors is the one principle users need.'''
+lean = "CftAnyons.HilbertTensorPow.ptmul"
+lean_status = "todo"
+uses = ["hilbert-tensor-power"]
+lean_form = '''def HilbertTensorPow.ptmul (x : Fin n → E) : HilbertTensorPow E n'''
+
+[[definition]]
+id = "tensor-place"
+term = "operator placed on one tensor factor"
+statement = '''For $i\in\{0,\dots,n-1\}$ and a bounded operator $a$ on $E$, $\Place{i}{a}$ is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $\Place{i}{a}(x_0\otimes\dots\otimes x_{n-1})=x_0\otimes\dots\otimes ax_i\otimes\dots\otimes x_{n-1}$. The map $a\mapsto\Place{i}{a}$ is an injective unital $*$-homomorphism, normal on all bounded operators \dref{normal-map}, and operators placed on different factors commute.'''
+notes = '''This is the placement ι of single-cell-transport (L38 §2: the operator on copy x). For E = 0 injectivity fails trivially; the injectivity rule assumes E nontrivial.'''
+lean = "CftAnyons.HilbertTensorPow.place"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "normal-map"]
+lean_form = '''def HilbertTensorPow.place (i : Fin n) : (E →L[ℂ] E) →⋆ₐ[ℂ] (HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n)'''
+
+[[definition]]
+id = "tensor-permutation"
+term = "permutation unitary of a Hilbert tensor power"
+statement = '''For a permutation $\sigma$ of $\{0,\dots,n-1\}$, $U_\sigma$ is the unitary on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $U_\sigma(x_0\otimes\dots\otimes x_{n-1})=x_{\sigma^{-1}(0)}\otimes\dots\otimes x_{\sigma^{-1}(n-1)}$, so that the vector in slot $i$ moves to slot $\sigma(i)$. Then $\sigma\mapsto U_\sigma$ is a group homomorphism and $U_\sigma\Place{i}{a}U_\sigma^*=\Place{\sigma(i)}{a}$ \dref{tensor-place}.'''
+notes = '''Bridge to the bins (advisor): the shift S e_w = e_{w(· − 1)} of bin-shift is U_σ for σ(i) = i + 1, stated once with the direction explicit when L39 builds 𝒟_k = (ℓ²β)^⊗n (Fin n ≃ ZMod n for NeZero n).'''
+lean = "CftAnyons.HilbertTensorPow.permUnitary"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place", "unitary"]
+lean_form = '''def HilbertTensorPow.permUnitary (σ : Equiv.Perm (Fin n)) : HilbertTensorPow E n ≃ₗᵢ[ℂ] HilbertTensorPow E n'''
+
+[[definition]]
+id = "tensor-pad"
+term = "padding of a Hilbert tensor power by a unit vector"
+statement = '''For a unit vector $\omega\in E$ and $i\in\{0,\dots,n\}$, the isometry $\HTensorPow{E}{n}\to\HTensorPow{E}{n+1}$ \dref{hilbert-tensor-power} that inserts $\omega$ in slot $i$: $x_0\otimes\dots\otimes x_{n-1}\mapsto x_0\otimes\dots\otimes x_{i-1}\otimes\omega\otimes x_i\otimes\dots\otimes x_{n-1}$. It intertwines $\Place{j}{a}$ with $\Place{j'}{a}$, $j'$ the slot of $j$ after insertion \dref{tensor-place}.'''
+notes = '''L38 §3: padding by the vacuum on the copies of a partition that are not used.'''
+lean = "CftAnyons.HilbertTensorPow.pad"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place", "isometry"]
+lean_form = '''def HilbertTensorPow.pad (ω : E) (hω : ‖ω‖ = 1) (i : Fin (n + 1)) : HilbertTensorPow E n →ₗᵢ[ℂ] HilbertTensorPow E (n + 1)'''
+
+[[definition]]
+id = "hilbert-tensor-power-basis"
+term = "word basis of a Hilbert tensor power"
+statement = '''For a Hilbert basis $(b_j)_{j\in\iota}$ of $E$, the product vectors $b_{w_0}\otimes\dots\otimes b_{w_{n-1}}$, $w\colon\{0,\dots,n-1\}\to\iota$, form a Hilbert basis of $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} indexed by words.'''
+notes = '''The bridge to the word bases of cyclic-vector-code (reindex along Fin n ≃ ZMod n).'''
+lean = "HilbertBasis.tensorPow"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "hilbert-tensor-basis"]
+lean_form = '''def HilbertBasis.tensorPow (b : HilbertBasis ι ℂ E) (n : ℕ) : HilbertBasis (Fin n → ι) ℂ (HilbertTensorPow E n)'''

@@ -134,6 +134,16 @@ landing lock with eight threads (`lean/scripts/lake.sh`, `check.sh`), and the sl
 (`lean/infra/cftaf-lean.slice`; the machine has 64 cores and 62 GB, and was at load 5). The queued calls were let
 through by hand. Worktrees older than this entry keep the old scripts until they take the two files from main.
 
+10:25: the assembly modules go to the orchestrators that hold their sources, one at a time, instead of a sixth
+orchestrator (advisor; Claude is on pace, Codex far behind it). So far: `bank-locality` (W18 4, 5) and an
+arc-algebra module (W18 7) to *bank*; `all-puncture-lower-bound` (L42 §2) to *limit*. Planned: `neutral-ring-heat`,
+`refinement-step` and `lattice-vector-tower` to *unit-code* after its chart modules; `angular-collars` after the
+arc-algebra module; `lattice-time-width` after `neutral-ring-heat`. A fresh orchestrator takes
+`lattice-vacuum-limit`, `cylinder-generation` and the star when these are verified and a tranche has ended. On
+main since the last entry: the bank definitions (ac885cb), the local observable tower with a non-scalar example
+(8943069), and `site-existence`, `line-interval-duality`, the five K4 modules, nine modules of finite-spins and
+seven of limit verified. Modules: 179 verified, 10 accepted, 0 draft, 11 open.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
