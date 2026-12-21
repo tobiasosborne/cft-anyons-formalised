@@ -273,7 +273,7 @@ term = "deck transformation of the cylinder cover"
 statement = '''In light-cone coordinates $(a_R,a_L)=(t-x,t+x)$ on the cover $\mathbb R^2$ of the cylinder $E=\mathbb R\times(\mathbb R/2\pi\mathbb Z)$, the deck transformation $\delta^k$, $k\in\mathbb Z$, is $\delta^k(a_R,a_L)=(a_R-2\pi k,\,a_L+2\pi k)$. A subset of $E$ is represented by its preimage in $\mathbb R^2$.'''
 notes = '''W36 §1 (research/dimer-conformal.md @ a19ec78): δ(a_R,a_L) = (a_R − 2π, a_L + 2π), the rotation by 2π.'''
 lean = "CftAnyons.cylinderDeck"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''def cylinderDeck (k : ℤ) (x : ℝ × ℝ) : ℝ × ℝ := (x.1 - 2 * Real.pi * k, x.2 + 2 * Real.pi * k)'''
 
@@ -283,7 +283,7 @@ term = "lifted double cone on the cylinder"
 statement = '''For $P\subset\mathbb R^2$ the set $\bigcup_{k\in\mathbb Z}\delta^kP$ \dref{cylinder-deck} is the preimage in the cover of the image of $P$ in $E$. A double cone of $E$ is the image of an open box $P=(p_R,q_R)\times(p_L,q_L)$ with both lengths in $(0,2\pi)$; it is represented by $\bigcup_k\delta^kP$.'''
 notes = '''W36 Lemma 6. The Lean form is the union of deck translates; "double cone" is the case of a box with both sides in (0, 2π), stated as hypotheses where used.'''
 lean = "CftAnyons.cylinderLift"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cylinder-deck"]
 lean_form = '''def cylinderLift (P : Set (ℝ × ℝ)) : Set (ℝ × ℝ) := ⋃ k : ℤ, cylinderDeck k '' P'''
 
@@ -293,7 +293,7 @@ term = "lifted time-zero diamond"
 statement = '''For a lifted arc $(\alpha,\beta)\subset\mathbb R$ the lifted time-zero diamond is $\tilde O_{(\alpha,\beta)}=(-\beta,-\alpha)\times(\alpha,\beta)$ in the coordinates $(a_R,a_L)$ \dref{cylinder-deck}.'''
 notes = '''W36 §1: Õ_Ĩ = (−Ĩ) × Ĩ. It is the causal completion of the arc at t = 0. A time translation by s adds (s, s).'''
 lean = "CftAnyons.timeZeroDiamond"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cylinder-deck"]
 lean_form = '''def timeZeroDiamond (α β : ℝ) : Set (ℝ × ℝ) := Set.Ioo (-β) (-α) ×ˢ Set.Ioo α β'''
 
@@ -303,7 +303,7 @@ term = "causal complement on the cylinder cover"
 statement = '''For $S\subset\mathbb R^2$ the causal complement is the interior of the set of points $b$ with $(b_R-x_R)(b_L-x_L)<0$ for every $x\in S$. For $S=\bigcup_k\delta^kP$ \dref{cylinder-double-cone} this is the preimage of the causal complement $O'$ of W36 Lemma 6.'''
 notes = '''W36 Lemma 6 calls points of E causally related if some lifts satisfy Δa_R Δa_L ≥ 0, and O' the interior of the set of points related to no point of O. For a deck-invariant preimage it suffices to fix one lift of b, which gives this form on the cover.'''
 lean = "CftAnyons.cylinderCausalCompl"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cylinder-double-cone"]
 lean_form = '''def cylinderCausalCompl (S : Set (ℝ × ℝ)) : Set (ℝ × ℝ) :=
   interior {b | ∀ x ∈ S, (b.1 - x.1) * (b.2 - x.2) < 0}'''
@@ -314,7 +314,7 @@ term = "lift of a Möbius transformation of the circle"
 statement = '''A map $\varphi\colon\mathbb R\to\mathbb R$ is a lifted Möbius map if it is continuous and there is $g\in\NetMobius$ with $e^{\ii\varphi(\theta)}=C(g\cdot C^{-1}(e^{\ii\theta}))$ for all $\theta$, where $C$ is the Cayley homeomorphism \dref{net-cayley}. A pair $(\varphi_R,\varphi_L)$ of them acts on $\mathbb R^2$ factorwise; these pairs form the product of the Möbius covers in W36 Lemma 6(2).'''
 notes = '''W36 Lemma 6(2) uses the product of the universal covers of the Möbius group inside D_R × D_L. Every element of the cover acts on ℝ as such a lift, and every such lift comes from the cover; the module states only what the geometry needs (a lift is a strictly increasing surjection commuting with +2π, and lifts are transitive on intervals of length in (0, 2π)). The angle convention θ ↦ C⁻¹(e^{iθ}) is the one of circle-turn-point and of netCayley_rot_smul (C⁻¹(e^{iθ}) = circleTurnPoint (θ/2π)). For the full net (advisor's D7 ruling, audits/2026-12-21-cylinder-geometry.md): covariance hypotheses speak about the lifted pair itself, not its projective class. Time translation by s is the pair (· + s, · + s), spatial rotation by s is (· − s, · + s); at s = 2π the time pair translates cylinder time by 2π while the spatial pair is the deck transformation δ. The assembly tranche states the full-net hypothesis with the pair.'''
 lean = "CftAnyons.IsLiftedMobius"
-lean_status = "todo"
+lean_status = "project"
 uses = ["net-mobius-group", "net-mobius-action", "net-cayley", "imaginary-unit"]
 lean_form = '''def IsLiftedMobius (φ : ℝ → ℝ) : Prop :=
   Continuous φ ∧ ∃ g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ,
@@ -405,7 +405,7 @@ term = "arc between two turn coordinates"
 statement = '''For real $a<b<a+1$ the arc $\TurnArc{a}{b}$ is the proper arc \dref{proper-circle-arc} whose points are $\TurnPt{t}$ \dref{circle-turn-point} for $a<t<b$. Its closure consists of the points $\TurnPt{t}$ with $a\le t\le b$. In radians, $C^{-1}(e^{\ii x})=\TurnPt{x/2\pi}$ for the Cayley map $C$ \dref{net-cayley}, so the image of a lifted arc $(\alpha,\beta)$ with $0<\beta-\alpha<2\pi$ is $\TurnArc{\alpha/2\pi}{\beta/2\pi}$.'''
 notes = '''Advisor's D7 ruling (B, bridge to arcs): the private properness and closure lemmas of Defs/CellArc.lean become public and general; cell-arc is the case of grid endpoints. Basic API in Defs: properness (open, connected, complement with interior), coe, closure, the radians relation, mobiusRot_smul. That every proper arc is a turn arc and that compactly nested arcs have nested lifts are outputs of the module arc-lifts.'''
 lean = "CftAnyons.ProperArc.ofTurnIoo"
-lean_status = "todo"
+lean_status = "project"
 uses = ["proper-circle-arc", "circle-turn-point", "net-cayley"]
 lean_form = '''def ProperArc.ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) : ProperArc
 -- (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Set.Ioo a b'''
