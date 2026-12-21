@@ -2,17 +2,20 @@ id = "spectral-multiplier"
 title = "Spectral multipliers of a pair of self-adjoint operators: action on levels, calculus, adjoint, and the homotopy identity ds = sd = 1 − R"
 kind = "proposition"
 strand = "reconstruction"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "8e5f3ef391c81fd039c801fb69f8cd6406987912dea819b425ed769b870cacf8"
 rows = ["PR114"]
 source_files = ["research/reconstruction/homotopy.md", "research/reviews/reconstruction/homotopy.md"]
 source_commit = "4cba1e3"
 lean_module = "CftAnyons.Results.Reconstruction.SpectralMultiplier"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.5 (high)"
 notes = '''PR114.1 §2, the finite spectral part of item 1 and the identity of item 4. Upstream asked for it on 2026-12-20 (22:10): separate the finite spectral multiplier identities from the Fourier and L¹ estimates.
 The source defines s and R by the Fourier integrals (1). Here the spectral multiplier M_φ is defined by its action on levels (database entry spectral-multiplier), for an arbitrary function φ : ℝ → ℂ, and s = M_g, R = M_η for any pair with w g(w) = 1 − η(w). Roles as in PR114: D on the target space K, D′ on the source space K′, X : K′ → K.
 Only `eigenvector`, `one` and `homotopy` assume `IsSelfAdjoint`. The other eight outputs are true as typed for all operators, because the Lean value of the functional calculus, and so of M_φ, is 0 unless both operators are self-adjoint; they carry no unused hypothesis. `adjoint` exchanges the roles of D and D′.
 Checked by the advisor before the proof: the definition and the eleven types elaborate in Lean; ten identities on 300 random pairs of self-adjoint matrices with repeated levels, maximal residual 1.6e-13.
+In `commuting` P acts on the target K and P′ on the source K′, the other way round from the primes of puncture-off-diagonal (there P acts on the source, P′ on the target); the off-block consequence applies it with Q_τ on K in the role of the definition's P′_τ. In `homotopy` the hypothesis w g(w) = 1 − η(w) leaves g(0) free (the source's g is the smooth extension with g(0) = 0) and forces η(0) = 1; the statement holds for every g(0), so s = M_g does not fix g(0).
+Review: review-1.md by Claude Opus 5.5, ACCEPT, one minor (the junk value of cfc at an operator that is not self-adjoint now enters through the truth mathlib-cfc-not-predicate) and three nits (repaired: this note on the primes and on g(0), one empty clause in the prose).
 Not here: the Fourier formula M_φ(X) = ∫ φ̂(t) e^{itD} X e^{−itD′} dt and the bound ‖f(D) s(X) f′(D′)‖ ≤ C₀ Ω^{−1} ‖f(D) X f′(D′)‖; the homotopy of the complex (item 2), the correction T and its bound; item 3.'''
 
 [[input]]
@@ -41,6 +44,11 @@ ref = "mathlib-cfc-star-nonneg"
 kind = "truth"
 name = "eigenbasis"
 ref = "mathlib-selfadjoint-eigenbasis"
+
+[[input]]
+kind = "truth"
+name = "cfc_zero"
+ref = "mathlib-cfc-not-predicate"
 
 [[output]]
 name = "eigenvector"
