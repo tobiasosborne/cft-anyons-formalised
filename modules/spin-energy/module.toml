@@ -1,0 +1,87 @@
+id = "spin-energy"
+title = "The spin energy of a cyclic code: heat, real time and the complementary trace"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.SpinEnergy"
+prover = ""
+reviewer = ""
+notes = '''L40 §4 and the review's §4, in operator form (continuum reading, module 21). The source takes K_k = T_k D P_k T_k* + c_k(1 − T_k T_k*) with c_k = (2 + n dim S_k + ‖D P_k‖)², a global matrix on the spins.
+Abstract form. A stands for D P_k: any bounded operator on H that lives on the range of the projection P (AP = PA = A). The library has no unbounded generators; cutoff-bands supplies A from the heat X
+with e^{−tA}P = X^t P and e^{itA}P = e^{itD}P. T is any bounded map with T*T = P (so a partial isometry with initial projection P); 𝒦 is any Hilbert space except in `trace`.
+`exp` is the exponential of the operator (operator-exponential) for every complex z, so heat (z = −t) and real time (z = it) are one statement. The trace estimate is the review's "complementary heat
+trace ≤ (dim S_k)^n e^{−tc_k}": the difference of the two heats is e^{−tc}(1 − TT*), a projection of rank at most dim 𝒦 times e^{−tc}. `complement` is the arithmetic that makes it vanish: for n_k → ∞,
+d_k ≥ 1, a_k ≥ 0 and t > 0, d_k^{n_k} e^{−t(2 + n_k d_k + a_k)²} → 0 (the review: n log d / c ≤ 1/n). `bounds`: 0 ≤ K ≤ c when 0 ≤ A ≤ c and c ≥ 0, which gives ‖K_k‖ ≤ c_k for the schedule of L41
+and L57. `commute`: the cyclic shift S on the spins and the rotation R(1/n) on H with ST = TR and RA = AR; only unitarity of S and R is used, not T*T = P.
+Dropped: the momentum sentence of L40 §4 (ruling 7) and the simple ground vector (consumed in L42 from the heat identity).'''
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "module"
+name = "trace_norm"
+ref = "trace-norm.norm"
+type = '''traceNorm is a norm on operators of a finite-dimensional space, with ‖X‖ ≤ ‖X‖₁'''
+
+[[input]]
+kind = "module"
+name = "trace_pos"
+ref = "trace-norm.pos"
+type = '''for X ≥ 0 on a finite-dimensional space, ‖X‖₁ = Tr X'''
+
+[[output]]
+name = "exp"
+type = '''{H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] (T : H →L[ℂ] 𝒦) (P : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) (A : H →L[ℂ] H) (hAP : A ∘L P = A) (hPA : P ∘L A = A) (c : ℝ) (z : ℂ) : exp (z • (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†))) = T ∘L exp (z • A) ∘L T† + Complex.exp (z * c) • (1 - T ∘L T†)'''
+statement = '''Let $H$ and $\mathcal K$ be complex Hilbert spaces, $P$ a projection on $H$ (\dref{projection}), $T\colon H\to\mathcal K$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ with $AP=PA=A$, and $c\in\RR$. Put $K=TA\adj{T}+c(\one-T\adj{T})$. Then for every $z\in\CC$, $\ee^{zK}=T\ee^{zA}\adj{T}+\ee^{zc}(\one-T\adj{T})$ (\dref{operator-exponential}).'''
+lean = "CftAnyons.spinEnergy_exp"
+
+[[output]]
+name = "exp_comp"
+type = '''{H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] (T : H →L[ℂ] 𝒦) (P : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) (A : H →L[ℂ] H) (hAP : A ∘L P = A) (hPA : P ∘L A = A) (c : ℝ) (z : ℂ) : exp (z • (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†))) ∘L T = T ∘L exp (z • A)'''
+statement = '''Let $H$ and $\mathcal K$ be complex Hilbert spaces, $P$ a projection on $H$ (\dref{projection}), $T\colon H\to\mathcal K$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ with $AP=PA=A$, and $c\in\RR$. Put $K=TA\adj{T}+c(\one-T\adj{T})$. Then $\ee^{zK}T=T\ee^{zA}$ for every $z\in\CC$; for $z=\ii t$ this is $\ee^{\ii tK}T=T\ee^{\ii tA}$.'''
+lean = "CftAnyons.spinEnergy_exp_comp"
+
+[[output]]
+name = "trace"
+type = '''{H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] [FiniteDimensional ℂ 𝒦] (T : H →L[ℂ] 𝒦) (P : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) (A : H →L[ℂ] H) (hAP : A ∘L P = A) (hPA : P ∘L A = A) (c : ℝ) (t : ℝ) : traceNorm (exp (-(t : ℂ) • (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†))) - T ∘L exp (-(t : ℂ) • A) ∘L T†) ≤ Module.finrank ℂ 𝒦 * Real.exp (-(t * c))'''
+statement = '''Let $H$ and $\mathcal K$ be complex Hilbert spaces, $P$ a projection on $H$ (\dref{projection}), $T\colon H\to\mathcal K$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ with $AP=PA=A$, and $c\in\RR$. Put $K=TA\adj{T}+c(\one-T\adj{T})$. If $\mathcal K$ is finite-dimensional, then $\tnorm{\ee^{-tK}-T\ee^{-tA}\adj{T}}\le\dimn{\mathcal K}\,\ee^{-tc}$ for every $t\in\RR$ (\dref{trace-norm}).'''
+lean = "CftAnyons.traceNorm_spinEnergy_exp_sub_le"
+
+[[output]]
+name = "bounds"
+type = '''{H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] (T : H →L[ℂ] 𝒦) (P : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) (A : H →L[ℂ] H) (c : ℝ) (hA0 : 0 ≤ A) (hAc : A ≤ (c : ℂ) • 1) (hc : 0 ≤ c) : 0 ≤ (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†)) ∧ (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†)) ≤ (c : ℂ) • 1'''
+statement = '''Let $H$, $\mathcal K$ be complex Hilbert spaces, $P$ a projection on $H$, $T\colon H\to\mathcal K$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ and $c\ge0$ with $0\le A\le c$ (\dref{loewner-order}). Then $K=TA\adj{T}+c(\one-T\adj{T})$ satisfies $0\le K\le c$.'''
+lean = "CftAnyons.spinEnergy_nonneg_and_le"
+
+[[output]]
+name = "commute"
+type = '''{H 𝒦 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] (T : H →L[ℂ] 𝒦) (A : H →L[ℂ] H) (c : ℝ) (R : H →L[ℂ] H) (S : 𝒦 →L[ℂ] 𝒦) (hR : R ∈ unitary (H →L[ℂ] H)) (hS : S ∈ unitary (𝒦 →L[ℂ] 𝒦)) (hST : S ∘L T = T ∘L R) (hRA : R ∘L A = A ∘L R) : S ∘L (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†)) = (T ∘L A ∘L T† + (c : ℂ) • (1 - T ∘L T†)) ∘L S'''
+statement = '''Let $H$, $\mathcal K$ be complex Hilbert spaces, $T\colon H\to\mathcal K$ and $A\in\BH{H}$ bounded, $c\in\RR$, and $R$, $S$ unitaries on $H$ and $\mathcal K$ (\dref{unitary}) with $ST=TR$ and $RA=AR$. Then $K=TA\adj{T}+c(\one-T\adj{T})$ commutes with $S$.'''
+lean = "CftAnyons.spinEnergy_commute"
+
+[[output]]
+name = "complement"
+type = '''(n d : ℕ → ℕ) (hn : Tendsto n atTop atTop) (hd : ∀ k, 1 ≤ d k) (a : ℕ → ℝ) (ha : ∀ k, 0 ≤ a k) (t : ℝ) (ht : 0 < t) : Tendsto (fun k ↦ (d k : ℝ) ^ n k * Real.exp (-(t * (2 + n k * d k + a k) ^ 2))) atTop (𝓝 0)'''
+statement = '''Let $n_k\to\infty$ and $d_k\ge1$ be natural numbers, $a_k\ge0$ real and $t>0$. Then $d_k^{\,n_k}\exp\big(-t(2+n_kd_k+a_k)^2\big)\to0$ as $k\to\infty$.'''
+lean = "CftAnyons.tendsto_pow_mul_exp_neg_spinEnergy"

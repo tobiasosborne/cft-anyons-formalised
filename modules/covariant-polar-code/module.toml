@@ -1,0 +1,49 @@
+id = "covariant-polar-code"
+title = "The polar correction of a truncated code is a covariant partial isometry close to the code"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.CovariantPolarCode"
+prover = ""
+reviewer = ""
+notes = '''L40 (2) with the review's constant (continuum reading, module 16): T_k is the polar isometry of Q_k 𝒯_k P_k, zero off P_k, with T_k*T_k = P_k, S_n T_k = T_k R(1/n) and ‖T_k − 𝒯_k P_k‖ ≤ ε_k + ε_k².
+Abstract form. 𝒯 : H → 𝒟 is an isometry (𝒯*𝒯 = 1) between Hilbert spaces of any dimension, P and Q are projections with ‖(1 − Q)𝒯P‖ ≤ ε < 1, and R, S are unitaries with S𝒯 = 𝒯R, RP = PR, SQ = QS.
+No finite rank is needed: X = P𝒯*Q𝒯P satisfies (1 − ε²)P ≤ X ≤ P, so X + (1 − P) is invertible and T = Q𝒯P (X + 1 − P)^{−1/2} is defined by the functional calculus; it commutes with R because every
+ingredient does (the review: no eigenbasis choice in degenerate rotation eigenspaces). The output is existential: T is the specific operator above, but the consumers use only the four properties.
+The library's polar-isometry (finite dimensions, no symmetry) is the special case P = 1, R = S = 1; it is not an input because its dimension hypotheses do not hold here.
+The bound: ‖T − Q𝒯P‖ = ‖P − X^{1/2}‖ ≤ 1 − √(1 − ε²) ≤ ε² and ‖Q𝒯P − 𝒯P‖ ≤ ε. The source states 2ε_k; ε + ε² ≤ 2ε for ε ≤ 1.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "truth"
+name = "calculus"
+ref = "mathlib-cfc-calculus"
+
+[[input]]
+kind = "truth"
+name = "order"
+ref = "mathlib-cfc-order"
+
+[[output]]
+name = "polar"
+type = '''{H 𝒟 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (𝒯 : H →L[ℂ] 𝒟) (h𝒯 : 𝒯† ∘L 𝒯 = 1) (P : H →L[ℂ] H) (hP : IsStarProjection P) (Q : 𝒟 →L[ℂ] 𝒟) (hQ : IsStarProjection Q) (ε : ℝ) (hε : 0 ≤ ε) (hε1 : ε < 1) (hQ𝒯 : ‖(1 - Q) ∘L 𝒯 ∘L P‖ ≤ ε) (R : H →L[ℂ] H) (S : 𝒟 →L[ℂ] 𝒟) (hR : R ∈ unitary (H →L[ℂ] H)) (hS : S ∈ unitary (𝒟 →L[ℂ] 𝒟)) (hS𝒯 : S ∘L 𝒯 = 𝒯 ∘L R) (hRP : R ∘L P = P ∘L R) (hSQ : S ∘L Q = Q ∘L S) : ∃ T : H →L[ℂ] 𝒟, T† ∘L T = P ∧ Q ∘L T = T ∧ S ∘L T = T ∘L R ∧ ‖T - 𝒯 ∘L P‖ ≤ ε + ε ^ 2'''
+statement = '''Let $H$, $\mathcal D$ be complex Hilbert spaces, $\mathcal T\colon H\to\mathcal D$ an isometry (\dref{isometry}), $P$ and $Q$ projections on $H$ and $\mathcal D$, and $0\le\varepsilon<1$ with $\norm{(\one-Q)\mathcal TP}\le\varepsilon$. Let $R$, $S$ be unitaries on $H$ and $\mathcal D$ with $S\mathcal T=\mathcal TR$, $RP=PR$ and $SQ=QS$. Then there is a bounded $T\colon H\to\mathcal D$ with $\adj{T}T=P$, $QT=T$, $ST=TR$ and $\norm{T-\mathcal TP}\le\varepsilon+\varepsilon^2$.'''
+lean = "CftAnyons.exists_covariant_polar_code"

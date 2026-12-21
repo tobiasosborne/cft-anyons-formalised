@@ -1,0 +1,34 @@
+id = "finite-code-comparison"
+title = "The four-term comparison of the finite circuit with the next finite code"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.FiniteCodeComparison"
+prover = ""
+reviewer = ""
+notes = '''L40 (4) with the review's identity (continuum reading, module 19): L_kT_k − T_{k+1}P_k = (L_k − V_k)T_k + V_k(T_k − 𝒯_kP_k) + (V_k𝒯_k − 𝒯_{k+1})P_k + (𝒯_{k+1}P_{k+1} − T_{k+1})P_k, read inside the bin
+spaces through the inclusions of the spin spaces.
+Abstract form. e : 𝒦 → 𝒟 and e' : 𝒦' → 𝒟' are the inclusions of the spin spaces S_k^{⊗n}, S_{k+1}^{⊗2n} into the bin spaces (only e' must be an isometry), T, T' the finite codes, 𝒯, 𝒯' the codes of
+L39, V the circuit of L39 (a contraction), L the finite circuit; P is a projection with T*T = P and P'P = P. The output is the bound by the four norms; with ‖e'L − Ve‖ ≤ ε_k (strong-gate-approximation),
+‖eT − 𝒯P‖ ≤ 2ε_k, ‖V𝒯 − 𝒯'‖ ≤ 2√p_k and ‖𝒯'P' − e'T'‖ ≤ 2ε_{k+1} it is δ_k. That δ_k is summable is poisson-tail.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[output]]
+name = "bound"
+type = '''{H 𝒦 𝒦' 𝒟 𝒟' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] [NormedAddCommGroup 𝒦'] [InnerProductSpace ℂ 𝒦'] [CompleteSpace 𝒦'] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟'] (e : 𝒦 →L[ℂ] 𝒟) (e' : 𝒦' →L[ℂ] 𝒟') (he' : e'† ∘L e' = 1) (T : H →L[ℂ] 𝒦) (T' : H →L[ℂ] 𝒦') (𝒯 : H →L[ℂ] 𝒟) (𝒯' : H →L[ℂ] 𝒟') (P P' : H →L[ℂ] H) (hP : IsStarProjection P) (hT : T† ∘L T = P) (hPP' : P' ∘L P = P) (L : 𝒦 →L[ℂ] 𝒦') (V : 𝒟 →L[ℂ] 𝒟') (hV : ‖V‖ ≤ 1) : ‖L ∘L T - T' ∘L P‖ ≤ ‖e' ∘L L - V ∘L e‖ + ‖e ∘L T - 𝒯 ∘L P‖ + ‖V ∘L 𝒯 - 𝒯'‖ + ‖𝒯' ∘L P' - e' ∘L T'‖'''
+statement = '''Let $H,\mathcal K,\mathcal K',\mathcal D,\mathcal D'$ be complex Hilbert spaces, $e\colon\mathcal K\to\mathcal D$ bounded and $e'\colon\mathcal K'\to\mathcal D'$ an isometry, $T\colon H\to\mathcal K$, $T'\colon H\to\mathcal K'$, $\mathcal T\colon H\to\mathcal D$, $\mathcal T'\colon H\to\mathcal D'$, $L\colon\mathcal K\to\mathcal K'$ bounded, $V\colon\mathcal D\to\mathcal D'$ a contraction (\dref{contraction}), $P$ a projection with $\adj{T}T=P$ and $P'\in\BH{H}$ with $P'P=P$. Then $\norm{LT-T'P}\le\norm{e'L-Ve}+\norm{eT-\mathcal TP}+\norm{V\mathcal T-\mathcal T'}+\norm{\mathcal T'P'-e'T'}$.'''
+lean = "CftAnyons.norm_comp_sub_comp_le_four"

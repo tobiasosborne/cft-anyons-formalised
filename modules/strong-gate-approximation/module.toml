@@ -1,0 +1,49 @@
+id = "strong-gate-approximation"
+title = "Finite unitaries on an exhaustion approximate a unitary strongly"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.StrongGateApproximation"
+prover = ""
+reviewer = ""
+notes = '''L40 §2 and the review's §2 (continuum reading, module 18): "for a unitary gate u on r children, its finite approximants on F_j^{⊗r}, extended by identity outside that space, can be chosen to converge strongly
+with adjoints to u", and "tensoring with identities and composing the finitely many gates ... gives strong convergence".
+Abstract form. F_j are increasing finite-rank projections with F_j → 1 strongly (the source's F_j^{⊗r}; that these increase to 1 is a property of the bin spaces). `approx`: unitaries v_j that commute with F_j,
+are the identity on its kernel and tend to u strongly. The route of the review: for m(j) → ∞ slowly, polar-correct F_j u F_{m(j)} to an isometry from ran F_{m(j)} into ran F_j, extend it to a unitary of
+ran F_j (equal codimensions), and by 1 off ran F_j; uniform boundedness and a dense union give strong convergence. `adjoint`: unitaries that converge strongly to a unitary converge with adjoints.
+`comp`: a product of a uniformly bounded strongly convergent sequence and a strongly convergent sequence converges strongly (induction gives finite products).
+Norm convergence on the finite-dimensional input S_k^{⊗n} is uniform-subspace-cutoff.uniform; the pair isometry is approximated by covariant-polar-code with P = 1, R = S = 1. Neither is an input here.'''
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "truth"
+name = "calculus"
+ref = "mathlib-cfc-calculus"
+
+[[output]]
+name = "approx"
+type = '''{𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (u : 𝒟 →L[ℂ] 𝒟) (hu : u ∈ unitary (𝒟 →L[ℂ] 𝒟)) (F : ℕ → 𝒟 →L[ℂ] 𝒟) (hF : ∀ j, IsStarProjection (F j)) (hFd : ∀ j, FiniteDimensional ℂ (LinearMap.range (F j).toLinearMap)) (hmono : ∀ j, F (j + 1) ∘L F j = F j) (hlim : ∀ ψ, Tendsto (fun j ↦ F j ψ) atTop (𝓝 ψ)) : ∃ v : ℕ → 𝒟 →L[ℂ] 𝒟, (∀ j, v j ∈ unitary (𝒟 →L[ℂ] 𝒟)) ∧ (∀ j, v j ∘L F j = F j ∘L v j) ∧ (∀ j, v j ∘L (1 - F j) = 1 - F j) ∧ ∀ ψ, Tendsto (fun j ↦ v j ψ) atTop (𝓝 (u ψ))'''
+statement = '''Let $\mathcal D$ be a complex Hilbert space, $u$ a unitary on $\mathcal D$ and $F_j$ projections with finite-dimensional ranges, $F_{j+1}F_j=F_j$ and $F_j\psi\to\psi$ for every $\psi$. There are unitaries $v_j$ with $v_jF_j=F_jv_j$, $v_j(\one-F_j)=\one-F_j$ and $v_j\psi\to u\psi$ for every $\psi$.'''
+lean = "CftAnyons.exists_unitary_tendsto_of_finiteRank"
+
+[[output]]
+name = "adjoint"
+type = '''{𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {ι : Type*} {l : Filter ι} (v : ι → 𝒟 →L[ℂ] 𝒟) (hv : ∀ i, v i ∈ unitary (𝒟 →L[ℂ] 𝒟)) (u : 𝒟 →L[ℂ] 𝒟) (hu : u ∈ unitary (𝒟 →L[ℂ] 𝒟)) (h : ∀ ψ, Tendsto (fun i ↦ v i ψ) l (𝓝 (u ψ))) (ψ : 𝒟) : Tendsto (fun i ↦ ((v i)†) ψ) l (𝓝 ((u†) ψ))'''
+statement = '''Let $v_i$ and $u$ be unitaries on $\mathcal D$ with $v_i\psi\to u\psi$ along a filter for every $\psi$. Then $\adj{v_i}\psi\to\adj{u}\psi$ for every $\psi$.'''
+lean = "CftAnyons.tendsto_adjoint_apply_of_unitary"
+
+[[output]]
+name = "comp"
+type = '''{H 𝒟 𝒟' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] {ι : Type*} {l : Filter ι} (A : ι → 𝒟 →L[ℂ] 𝒟') (A₀ : 𝒟 →L[ℂ] 𝒟') (B : ι → H →L[ℂ] 𝒟) (B₀ : H →L[ℂ] 𝒟) (C : ℝ) (hA : ∀ i, ‖A i‖ ≤ C) (hAt : ∀ ψ, Tendsto (fun i ↦ A i ψ) l (𝓝 (A₀ ψ))) (hBt : ∀ ξ, Tendsto (fun i ↦ B i ξ) l (𝓝 (B₀ ξ))) (ξ : H) : Tendsto (fun i ↦ (A i ∘L B i) ξ) l (𝓝 ((A₀ ∘L B₀) ξ))'''
+statement = '''Let $A_i,A_0\colon\mathcal D\to\mathcal D'$ and $B_i,B_0\colon H\to\mathcal D$ be bounded, $\norm{A_i}\le C$, $A_i\to A_0$ and $B_i\to B_0$ strongly along a filter. Then $A_iB_i\to A_0B_0$ strongly.'''
+lean = "CftAnyons.tendsto_comp_apply_of_bounded"

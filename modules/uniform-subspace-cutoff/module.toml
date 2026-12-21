@@ -1,0 +1,28 @@
+id = "uniform-subspace-cutoff"
+title = "Strong convergence is uniform on a finite-rank input"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.UniformSubspaceCutoff"
+prover = ""
+reviewer = ""
+notes = '''L40 (1) and the strong-to-norm step of L40 §2 (continuum reading, modules 15 and 18). The review: "Since P_k has finite rank, ‖(1 − q_m^{⊗n})𝒯_k P_k‖ → 0 in operator norm", and "because S_k^{⊗n} is finite-dimensional,
+[strong convergence] implies operator-norm convergence".
+Abstract form, one lemma for both uses: if B_i → B₀ strongly along any filter and F has finite-dimensional range, then ‖(B_i − B₀)F‖ → 0. No bound on the B_i and no completeness is needed (expand Fx in a
+basis of the range of F; the coefficient functionals are bounded). `cutoff` is L40 (1): for projections Q_m → 1 strongly some m has ‖(1 − Q_m)F‖ ≤ ε. That the product cutoffs q_m^{⊗n} increase to 1 is a property of
+the bin spaces and belongs to the definitions of the interface cyclic-vector-code.'''
+
+[[output]]
+name = "uniform"
+type = '''{H 𝒟 𝒟' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] {ι : Type*} {l : Filter ι} (B : ι → 𝒟 →L[ℂ] 𝒟') (B₀ : 𝒟 →L[ℂ] 𝒟') (hB : ∀ ψ, Tendsto (fun i ↦ B i ψ) l (𝓝 (B₀ ψ))) (F : H →L[ℂ] 𝒟) [FiniteDimensional ℂ (LinearMap.range F.toLinearMap)] : Tendsto (fun i ↦ ‖(B i - B₀) ∘L F‖) l (𝓝 0)'''
+statement = '''Let $H$, $\mathcal D$, $\mathcal D'$ be complex inner product spaces, $B_i,B_0\colon\mathcal D\to\mathcal D'$ bounded with $B_i\psi\to B_0\psi$ along a filter for every $\psi$, and $F\colon H\to\mathcal D$ bounded with finite-dimensional range. Then $\norm{(B_i-B_0)F}\to0$ along the filter.'''
+lean = "CftAnyons.tendsto_norm_sub_comp_of_finiteDimensional_range"
+
+[[output]]
+name = "cutoff"
+type = '''{H 𝒟 𝒟' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] (Q : ℕ → 𝒟 →L[ℂ] 𝒟) (hQ : ∀ ψ, Tendsto (fun m ↦ Q m ψ) atTop (𝓝 ψ)) (F : H →L[ℂ] 𝒟) [FiniteDimensional ℂ (LinearMap.range F.toLinearMap)] (ε : ℝ) (hε : 0 < ε) : ∃ m, ‖(1 - Q m) ∘L F‖ ≤ ε'''
+statement = '''Let $Q_m$ be bounded operators on $\mathcal D$ with $Q_m\psi\to\psi$ for every $\psi$, and $F\colon H\to\mathcal D$ bounded with finite-dimensional range. For every $\varepsilon>0$ there is $m$ with $\norm{(\one-Q_m)F}\le\varepsilon$.'''
+lean = "CftAnyons.exists_norm_one_sub_comp_le"
