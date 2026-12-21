@@ -1,0 +1,68 @@
+\modulehead{alphabet-chart}{The chart of a finite sub-alphabet: spin words as words of the bins}
+\begin{statement}
+\textup{(chart)} Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$, $n\ge1$ \dref{bin-support}, and $\sigma\colon\upto{d}\to\beta$ injective. There is an isometry $e$ from the spin word space of $n$ spins with $d$ levels into $E$ with $e\sv{v}=e_{\sigma\circ v}$ for every word $v$, and $e\adj{e}$ is the alphabet projection of $\sigma(\upto{d})$ \dref{alphabet-projection}.
+
+\textup{(shift)} For $n\ge1$ and $d\in\NN$, the spin word space has a shift of its bins \dref{bin-shift}.
+
+\textup{(shift\_comp)} Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$, $n\ge1$ \dref{bin-support}, let $\sigma\colon\upto{d}\to\beta$ be injective, and let $e\colon S_0\to E$ be bounded on the spin word space $S_0$ of $n$ spins with $d$ levels \dref{spin-word-space} with $e\sv{v}=e_{\sigma\circ v}$ for every spin word $v$ \dref{spin-word-basis}. If $S$ and $S'$ are the shifts of the bins of $E$ and of the spin word space, then $Se=eS'$.
+
+\textup{(compress)} Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$, $n\ge1$ \dref{bin-support}, let $\sigma\colon\upto{d}\to\beta$ be injective, and let $e\colon S_0\to E$ be bounded on the spin word space $S_0$ of $n$ spins with $d$ levels \dref{spin-word-space} with $e\sv{v}=e_{\sigma\circ v}$ for every spin word $v$ \dref{spin-word-basis}. If $O\in\BH{E}$ is supported on $A\subseteq\Zmod{n}$, then $\adj{e}Oe$ is supported on $A$ in the spin word basis.
+\end{statement}
+\begin{proof}
+\step{1}{1} Under the hypotheses of \textup{(chart)}, there is a bounded
+$e$ with $e\sv{v}=e_{\sigma\circ v}$ for every spin word $v$ and
+$\adj{e}e=\one$.
+\pf For each vector, use its finite expansion in the basis
+\dref{spin-word-basis} of \dref{spin-word-space}, replacing each
+$\sv{v}$ by $e_{\sigma\circ v}$. If two image words coincide, injectivity
+at each bin gives equality of the two spin words. Thus the replacement
+vectors are orthonormal. Parseval gives norm preservation, and the adjoint
+identity follows by \dref{isometry}. If $d=0$, bin $0$ prevents any spin
+word from existing, so the empty expansion gives the map from the zero space.
+
+\step{1}{2} For this $e$, $e\adj{e}$ is the alphabet projection of
+$\sigma(\upto{d})$.
+\pf A word has all letters in $\sigma(\upto{d})$ exactly when it is
+$\sigma\circ v$ for a spin word $v$, taking the unique preimage at each bin.
+By $\langle1\rangle1$, their span is the range of $e$ and is finite
+dimensional. Since $\adj{e}e=\one$, $e\adj{e}$ is the identity on that range
+and vanishes on its orthogonal complement by the adjoint identity. Apply
+\dref{alphabet-projection}, also when the span is zero.
+
+\step{1}{3} Under the hypotheses of \textup{(shift)}, there is a spin shift.
+\pf For each spin word $v$, let $v^+_i=v_{i-1}$. This permutation of words
+has inverse with value $v_{i+1}$ at bin $i$. Extend
+$\sv{v}\mapsto\sv{v^+}$ linearly by the finite basis expansion
+(\dref{spin-word-basis}). It preserves the norm by orthonormality and has
+the required values in \dref{bin-shift}. The empty permutation gives the
+map on the zero space when $d=0$.
+
+\step{1}{4} Under the hypotheses of \textup{(shift\_comp)},
+$Se=eS'$.
+\pf For each spin word $v$, let $v^+_i=v_{i-1}$ as in $\langle1\rangle3$.
+The two compositions on $\sv{v}$ give, respectively,
+$e_{(\sigma\circ v)^+}$ and $e_{\sigma\circ v^+}$ by the assumed basis
+values and \dref{bin-shift}. The two words have value $\sigma(v_{i-1})$
+at each bin $i$. Extend equality by the finite expansion, including the
+empty expansion when $d=0$.
+
+\step{1}{5} Under the hypotheses of \textup{(compress)}, for every pair
+of spin words $v,t$,
+\[
+\ip{\sv{v}}{\adj{e}Oe\sv{t}}=
+\begin{cases}
+ f(\sigma\circ(v|_A),\sigma\circ(t|_A)) & \text{if $v,t$ agree off $A$},\\
+ 0 & \text{otherwise},
+\end{cases}
+\]
+where $f$ is a witness for support of $O$ from \dref{bin-support}.
+\pf Move $\adj{e}$ to the first slot and use the assumed basis values
+on both words. Agreement of the ambient words off $A$ is equivalent to
+agreement of the spin words off $A$, using injectivity at each bin.
+Now apply the support formula to the ambient words.
+
+\qedstep{1} \pf Steps $\langle1\rangle1$--$\langle1\rangle4$ give the
+first three outputs. In $\langle1\rangle5$ the displayed function of the two
+restricted words witnesses \dref{bin-support}, including $A=\varnothing$
+or $A=\Zmod{n}$ and the vacuous word condition when $d=0$.
+\end{proof}

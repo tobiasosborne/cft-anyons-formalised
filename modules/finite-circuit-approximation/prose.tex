@@ -1,0 +1,47 @@
+Let $W_V$ be the parent operator and $T$ the ordered product of the gates
+of $V$, so its circuit operator is $T W_V$ (\dref{bin-circuit},
+\dref{bin-circuit-operator}). Multiply the gates in the list order of
+each layer product, and multiply the layer products in reverse layer
+list order, as in the circuit operator definition. For each of the
+finitely many gate occurrences $g$, choose spin gates $L_{g,j}$ from
+\mref{local-gate-approximation.gates}. Their starts and sizes are
+preserved, so replacing gates occurrence by occurrence leaves the same
+layer lengths and pairwise disjoint runs, and the same depth and width
+bounds (\dref{bin-gate}). Empty lists are retained.
+
+Let $P_j=e'_j\adj{{e'_j}}$, and for an operator $B$ on the child spin space
+put $F_j(B)=e'_jB\adj{{e'_j}}+(\one-P_j)$. The isometry identity of $e'_j$
+(\dref{isometry}) makes $P_j$ the range projection. In the product of two
+such extensions the cross terms vanish, the transported terms multiply
+by $\adj{{e'_j}}e'_j=\one$, and $(\one-P_j)^2=\one-P_j$. Thus
+$F_j(B)F_j(C)=F_j(BC)$, $F_j(\one)=\one$, and $F_j(B)e'_j=e'_jB$.
+For unitary $B$, the extension is unitary (\dref{unitary}), since it
+transports $B$ on the range and acts by the identity on the orthogonal
+complement. These formulas apply when the child spin space is zero,
+in which case the extension acts as the identity on the ambient space.
+
+Let $T_j$ be the replacement product in the circuit order and let $A_j$
+be the product in the same order of the ambient extensions
+$F_j(L_{g,j})$. Then $A_j$ is unitary and $A_j e'_j=e'_j T_j$.
+Each extended gate converges strongly to the original gate by the
+local approximation input. Induct on the ordered product, using
+\mref{strong-gate-approximation.comp} at each multiplication with
+uniform bound one for the left factor. The empty product is the
+identity. This gives strong convergence $A_j\to T$.
+The range of $W_V e$ is finite dimensional because the input spin space
+has a finite basis (\dref{spin-word-space}, \dref{spin-word-basis}).
+By \mref{uniform-subspace-cutoff.uniform},
+$\norm{(A_j-T)W_V e}\to0$ and hence this norm is at most
+$\varepsilon/2$ for all sufficiently large $j$.
+
+By \mref{pair-step-approximation.pair}, for every sufficiently large $j$
+one can choose parent columns and their product operator $W_j$ with
+$\norm{e'_jW_j-W_V e}\le\varepsilon/2$. Choose $j$ past both thresholds.
+Assemble the circuit $L$ using these parent data and the chosen lists,
+so its operator is $T_jW_j$. We obtain
+\[
+e'_j L-Ve=A_j(e'_jW_j-W_V e)+(A_j-T)W_V e .
+\]
+By contraction of $A_j$ and the two bounds, the error is at most
+$\varepsilon$. For zero input space all compared maps have norm zero
+and the estimate still applies.

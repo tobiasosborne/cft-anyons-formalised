@@ -1,0 +1,64 @@
+Let $A$ be the run of $g$ in $I=\Zmod{m}$ (\dref{bin-gate},
+\dref{cyclic-arc}). Write a word as $(u,v)$ by restricting to $A$ and its
+complement. If $\beta'$ is empty, $I$ is nonempty, so the ambient basis is
+empty and the space is zero. Injectivity forces $d_j=0$ for every $j$.
+The identity on each zero spin space with the start and size of $g$ is
+the desired gate by \dref{bin-support} (Lean
+\texttt{IsBinSupportedOn.one}), and convergence holds on the only vector.
+
+Otherwise let $D=\ell^2(A\to\beta')$ with indicator vectors $\delta_u$.
+Its index set is countable since the run is finite and the alphabet
+countable. For each outside word $v$, orthonormality and completeness
+extend $J_v\delta_u=e'_{(u,v)}$ to an isometry onto the closed span of
+those words. If $f$ is a support witness, \dref{bin-support} and Parseval give
+\[
+g e'_{(u,v)}=\sum_{u'} f(u',u)e'_{(u',v)}.
+\]
+The series is the norm-convergent basis expansion with all other
+coefficients zero. The adjoint coefficients are conjugates of reversed
+coefficients and also vanish across distinct outside words. Thus every
+fixed-outside span is preserved by $g$ and by its inverse $\adj{g}$.
+Choose a constant outside word and transport the restriction there by
+$J_v$ to a unitary $o$ on $D$ (\dref{unitary}). The displayed expansion
+gives $gJ_v=J_vo$ for every $v$, first on indicators and then by density.
+
+For each $j$, project onto the span of the local indicators over $G_j$.
+For nonempty $A$, identify it with $\Zmod{r}$ for its cardinality $r$ and
+take the range projection of the chart for $\sigma_j$ on the reindexed
+basis, by \mref{alphabet-chart.chart}. For empty $A$ take the identity
+on the one-dimensional space of its unique word. Let $F_j$ be these
+projections. Their ranges are nested and finite dimensional. Every local
+word uses finitely many letters and therefore belongs to every sufficiently
+large $G_j$ at each bin. It follows that $F_j$ eventually fixes each finite
+combination $\eta$. For arbitrary $\xi\in D$ and those $j$,
+$\norm{F_j\xi-\xi}\le 2\norm{\xi-\eta}$ by contraction. This proves strong
+exhaustion. Apply \mref{strong-gate-approximation.approx} to obtain
+unitaries $v_j$ commuting with $F_j$, equal to the identity on the
+orthogonal complement of its range, and converging strongly to $o$.
+
+Let $k_j$ take the local spin word indicator $\delta_a$ to
+$\delta_{\sigma_j\circ a}$. This is an isometry onto $\ran{F_j}$ by the
+bijection of the indicated words. The restriction of $v_j$ to this range
+has inverse the restriction of $\adj{v_j}$, so $M_j=\adj{k_j}v_jk_j$ is
+unitary. The local word space for an empty run has dimension one even for
+$d_j=0$, whereas for a nonempty run and $d_j=0$ the two spaces here are
+zero. On the full spin basis (\dref{spin-word-space}, \dref{spin-word-basis}),
+send $\sv{(a,b)}$ to
+$\sum_{a'}\ip{\delta_{a'}}{M_j\delta_a}\sv{(a',b)}$. This gives a unitary
+$L_j$ with inverse obtained by using $\adj{M_j}$ in every orthogonal
+outside block. The coefficient formula witnesses support on $A$. Copy the
+start, size and width bound of $g$ to obtain the gate, including when
+the full spin space is zero.
+
+Put $P_j=e_j\adj{e_j}$ and $U_j=e_jL_j\adj{e_j}+(\one-P_j)$. The supplied
+isometry identity (\dref{isometry}) makes $U_j$ the transported unitary
+on $\ran{e_j}$ and the identity on its orthogonal complement. For a word
+$(u,v)$ over $G_j$, take its unique spin preimage $(a,b)$. By the basis
+values of $e_j$ and the definition of $L_j$,
+$U_je'_{(u,v)}=e_j L_j\sv{(a,b)}=J_vk_jM_j\delta_a=J_vv_j\delta_u$,
+using invariance of $\ran{F_j}$ in the last equality. The word is over
+$G_j$ for all large $j$. Strong convergence on $D$ thus gives convergence
+to $ge'_{(u,v)}$ on every basis vector. Extend first by linearity to finite
+combinations $\eta$, then to arbitrary $\psi$ using
+$\norm{(U_j-g)\psi}\le 2\norm{\psi-\eta}+\norm{(U_j-g)\eta}$
+and density, since both operators have norm at most one.

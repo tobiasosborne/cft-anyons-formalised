@@ -1,0 +1,194 @@
+\modulehead{pair-step-approximation}{The parent isometries restricted to a finite sub-alphabet are approximated by finite ones}
+\begin{statement}
+\textup{(pair)} Let $n,m\ge1$ with $m=2n$. Let $E,E'$ be complex
+Hilbert spaces with orthonormal bases $(e_w)$ and $(e'_{w'})$ indexed by
+words over $\beta$ on $\Zmod{n}$ and over $\beta'$ on $\Zmod{m}$,
+respectively. Let $V$ be a local refinement circuit between these bases
+of depth bound $q$ and width bound $\ell$ (\dref{bin-circuit}).
+Let $S$ be the spin word space on $n$ bins with $d$ levels, let
+$\sigma\colon\upto{d}\to\beta$ be injective, and let $e\colon S\to E$ be
+bounded with $\adj{e}e=\one$ and $e\sv{v}=e_{\sigma\circ v}$ for every
+spin word $v$. Let $(G_j)$ be an increasing sequence of finite subsets
+of the countable alphabet $\beta'$ with union $\beta'$. For every $j$,
+let $\sigma'_j\colon\upto{d'_j}\to\beta'$ be injective with image $G_j$,
+let $S'_j$ be the spin word space on $m$ bins with $d'_j$ levels, and let
+$e'_j\colon S'_j\to E'$ be bounded with $\adj{{e'_j}}e'_j=\one$ and
+$e'_j\sv{w'}=e'_{\sigma'_j\circ w'}$ for every child spin word $w'$.
+
+Let $\varepsilon>0$ and let $W_V$ be the parent operator of $V$.
+For all sufficiently large $j$, there are matrices
+$c_p\colon\upto{d}\times(\upto{d'_j}\times\upto{d'_j})\to\CC$ for
+$p\in\Zmod{n}$ and a bounded $W\colon S\to S'_j$ such that
+\[
+\begin{gathered}
+\sum_{x\in\upto{d'_j}\times\upto{d'_j}}\conj{c_p(a,x)}c_p(a',x)
+   =\begin{cases}1 & a=a',\\0 & a\ne a',\end{cases}
+\qquad (p\in\Zmod{n},\ a,a'\in\upto{d}),\\
+\ip{\sv{w'}}{W\sv{v}}=
+ \prod_{p\in\Zmod{n}}c_p\bigl(v_p,(w'_{2p},w'_{2p+1})\bigr)
+\qquad (v\colon\Zmod{n}\to\upto{d},\ w'\colon\Zmod{m}\to\upto{d'_j}),\\
+\norm{e'_j W-W_V e}\le\varepsilon.
+\end{gathered}
+\]
+Here the child indices use the representative of $p$ in $\upto{n}$,
+then reduction in $\Zmod{m}$.
+\end{statement}
+\begin{proof}
+\step{1}{1} If $d=0$, the conclusion holds for every $j$.
+\pf Bin $0$ exists, so $S=0$ by its empty basis
+(\dref{spin-word-space}, \dref{spin-word-basis}). Choose $W=0$ and the
+empty family of columns at every parent. The two matrix conditions are
+vacuous and the norm is $0\le\varepsilon$. Below let $d>0$.
+
+\step{1}{2} Let $X=\beta'\times\beta'$, let $D=\ell^2(X)$ with indicator
+basis, and for every parent $p$ and level $a$ let $h_{p,a}$ have
+coefficients given by the column of $V$ at $\sigma(a)$.
+For fixed $p$ the $h_{p,a}$ form an orthonormal family in $D$.
+\pf The diagonal column sum of \dref{bin-circuit} (Lean
+\texttt{BinCircuit.hasSum\_pair}) is $1$, so each column is square
+summable on the countable $X$. The off-diagonal sums of products agree
+with the $\ell^2$ inner product by Cauchy--Schwarz and the definition of
+that inner product. They are zero for distinct $a$ by injectivity of
+$\sigma$.
+
+\step{1}{3} For each $j$ there is an orthogonal projection $F_j$ on $D$
+with range the families supported on $G_j\times G_j$, and for every $h\in D$,
+$F_jh\to h$.
+\pf Index the indicator vectors by the two-bin words on $\Zmod{2}$, by
+taking values at $0,1$. Use the range projection of \mref{alphabet-chart.chart}
+with $\sigma'_j$. Its basis images span exactly the indicated space,
+including the zero span for $G_j=\varnothing$. The projections eventually
+fix each finite combination $\eta$ of indicators by exhaustion and
+monotonicity. For those $j$, $\norm{F_jh-h}\le 2\norm{h-\eta}$ by
+orthogonal decomposition. Finite families are dense by square summability.
+
+\step{1}{4} There are families $y_{p,a,j}\in\ran{F_j}$, converging to
+$h_{p,a}$ in norm for every $p,a$, such that for all large $j$ they are
+orthonormal in $a$ at every $p$.
+\pf Step $\langle2\rangle1$ constructs the vectors in the indicated ranges.
+Induction using $\langle2\rangle2$ gives the limits, and
+$\langle2\rangle3$ gives eventual orthonormality.
+\step{2}{1} For each $p,j$, define the columns in increasing order of $a$ by
+\[
+z_{p,a,j}=F_jh_{p,a}-\sum_{b<a}y_{p,b,j}\ip{y_{p,b,j}}{F_jh_{p,a}},
+\qquad
+y_{p,a,j}=
+\begin{cases}
+z_{p,a,j}/\norm{z_{p,a,j}} & z_{p,a,j}\ne0,\\
+0 & z_{p,a,j}=0.
+\end{cases}
+\]
+All these vectors belong to $\ran{F_j}$.
+\pf The initial term and every previous column lie in the range by
+definition and induction. The range is a linear subspace.
+
+\step{2}{2} For each fixed $p,a$, assuming convergence of the earlier
+columns, $z_{p,a,j}\to h_{p,a}$ and $y_{p,a,j}\to h_{p,a}$.
+\pf By $\langle1\rangle3$, the first term converges to $h_{p,a}$.
+For $b<a$ the scalar product tends to
+$\ip{h_{p,b}}{h_{p,a}}=0$ by $\langle1\rangle2$ and continuity of the
+inner product. The earlier vectors have norm at most one by
+$\langle2\rangle1$, so the finite correction tends to zero. Consequently
+$\norm{z_{p,a,j}}\to1$, and eventually the vector is nonzero.
+Normalization preserves the limit, since eventually
+$\norm{y_{p,a,j}-z_{p,a,j}}=\abs{1-\norm{z_{p,a,j}}}$.
+For the first column the correction sum is empty.
+
+\step{2}{3} For all sufficiently large $j$, all the columns at every
+parent are orthonormal.
+\pf Induct in $a$ with $\langle2\rangle2$. By finiteness of both the
+parents and levels, all the residuals are eventually nonzero at once.
+For these $j$, each new residual is orthogonal to the preceding columns,
+since their orthonormality makes its inner product with an earlier
+column equal to the corresponding coefficient minus itself.
+Normalization gives unit norm and retains orthogonality. Induct from
+the empty list of preceding columns.
+
+\step{1}{5} Child words over any alphabet correspond bijectively to
+assignments of pairs of letters to all parents, by
+$w'\mapsto ((w'_{2p},w'_{2p+1}))_p$.
+\pf The child indices form a bijection from parents times $\upto{2}$,
+by \dref{bin-circuit} (Lean \texttt{binChildren\_bijective}, using $m=2n$).
+Reindex functions along that bijection and group the two values.
+
+\step{1}{6} Let $(t_p)_p$ be any family in $D$ indexed by the parents.
+The product family $x\mapsto\prod_p t_p(x_p)$ on assignments
+$x\colon\Zmod{n}\to X$ is square summable, with norm $\prod_p\norm{t_p}$.
+\pf For every finite $B\subset X$, the sum of the squared moduli over
+$B^{\Zmod{n}}$ is $\prod_p\sum_{z\in B}\abs{t_p(z)}^2$ by finite
+distributivity. Every finite set of assignments lies in a box of this
+form, by taking the union of its finitely many values. Along increasing
+finite subsets exhausting the countable $X$, the box sums tend to the
+product of the squared norms. The square sum on all assignments is their
+supremum by nonnegativity and the box containment. The empty parent product,
+if considered, has one assignment and value $1$.
+
+\step{1}{7} For each old spin word $v$, the product of the
+$y_{p,v_p,j}$ converges in $\ell^2$ of the assignments to the product
+of the $h_{p,v_p}$.
+\pf Order the parents by their representatives. Replace factors one at a
+time to telescope the difference. Each summand is a product with the
+difference $y_{p,v_p,j}-h_{p,v_p}$ at the replaced position $p$ and
+unchanged factors at the other positions. By $\langle1\rangle6$ its norm
+is at most $\norm{y_{p,v_p,j}-h_{p,v_p}}$, since all other factors have
+norm at most one by $\langle1\rangle2$ and $\langle2\rangle1$.
+Sum the finitely many bounds and use $\langle1\rangle4$.
+
+\step{1}{8} Let $R=\ran{e}$. For each $j$ there is a bounded
+$B_j\colon R\to E'$ whose column at $e\sv{v}$ has the product coefficients
+of the $y_{p,v_p,j}$. For every $v$,
+$B_j e\sv{v}\to W_V e\sv{v}$, and $\ran{B_j}\subseteq\ran{e'_j}$.
+\pf The given isometry and the finite spin basis give an orthonormal
+basis $(e\sv{v})_v$ of $R$ (\dref{isometry}, \dref{spin-word-basis}).
+Use $\langle1\rangle5$ and $\langle1\rangle6$ to specify each ambient
+column by Hilbert basis expansion and extend linearly on the finite basis,
+which is bounded by the triangle inequality and Cauchy--Schwarz.
+By the basis values of $e$ and \dref{bin-circuit} (Lean
+\texttt{BinCircuit.inner\_pairOp}), the old product coefficients give
+$W_V e\sv{v}$. Parseval and $\langle1\rangle7$ give convergence. The new
+coefficients vanish unless both letters at every parent lie in $G_j$,
+by $\langle1\rangle3$ and $\langle2\rangle1$. By $\langle1\rangle5$ this
+says every letter of the whole child word belongs to $G_j$, so it has a
+spin preimage under $\sigma'_j$ and its vector is in $\ran{e'_j}$ by the
+given basis values. This range is finite dimensional and closed, giving
+the asserted inclusion.
+
+\step{1}{9} For every $j$, let $W_j=\adj{{e'_j}}B_j e$, viewing $e$ as
+taking values in $R$. Then $e'_jW_j=B_j e$ and
+$\norm{e'_jW_j-W_V e}\to0$.
+\pf By the given isometry identity, $e'_j\adj{{e'_j}}$ is the projection onto
+$\ran{e'_j}$ and fixes $B_j$ by $\langle1\rangle8$. For any $x\in R$, its
+orthonormal expansion and Cauchy--Schwarz give
+\[
+\norm{B_jx-W_Vx}
+ \le \norm{x}\Big(\sum_v\norm{B_j e\sv{v}-W_V e\sv{v}}^2\Big)^{1/2}.
+\]
+For $x=e\psi$ use $\norm{x}=\norm{\psi}$. The finite sum tends to zero
+by $\langle1\rangle8$, yielding the operator norm limit.
+
+\step{1}{10} For every sufficiently large $j$, the coefficients
+$c_p(a,(b,b'))=y_{p,a,j}(\sigma'_j(b),\sigma'_j(b'))$ and $W=W_j$
+satisfy both matrix conditions.
+\pf The pair enumeration bijects the finite pairs with $G_j\times G_j$.
+Use support in that set and orthonormality from $\langle1\rangle4$ to get
+the first sum, which is also the required finite \texttt{HasSum}.
+For the second, move $\adj{{e'_j}}$ in $W_j$ to the first slot and use
+$e'_j\sv{w'}=e'_{\sigma'_j\circ w'}$. Then use the column coefficients of
+$B_j$ from $\langle1\rangle8$ at the pairs from $\langle1\rangle5$.
+
+\qedstep{1} \pf The zero input case is $\langle1\rangle1$. Otherwise
+combine the eventual conditions from $\langle1\rangle10$ and
+$\langle1\rangle9$, using $\varepsilon>0$ to obtain the norm bound.
+\end{proof}
+\begin{remark}
+The positivity of $\varepsilon$ is needed for general data. Take one
+parent with one level, two children, $\beta'=\NN$, and no gates.
+Map the unique old word to the normalization of the family with
+coefficient $2^{-k}$ at $(k,k)$ for each $k\in\NN$ and zero elsewhere.
+The family is nonzero and square summable, so its normalization defines
+a valid parent column and operator. At every finite cutoff $G_j$ the
+ambient image of any finite spin operator is supported in
+$G_j\times G_j$, whereas the old image has a nonzero coefficient at
+$(k,k)$ for any $k$ outside $G_j$. Thus the error is strictly positive
+at every finite cutoff, also for the assembled circuit with no gates.
+\end{remark}
