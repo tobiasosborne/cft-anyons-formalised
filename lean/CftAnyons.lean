@@ -59,6 +59,7 @@ import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
+import CftAnyons.Defs.LocalTower
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MinimalProjection
