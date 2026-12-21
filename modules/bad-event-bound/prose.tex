@@ -1,0 +1,17 @@
+Let $H$ and $K$ be complex Hilbert spaces, let $A,B\colon H\to K$ be
+bounded linear maps, and let $E$ be a bounded linear operator on $K$.
+Products of operators denote composition. Let $c\in\RR$ and suppose
+$(\one-E)A=(\one-E)B$, $\norm{EA}\le c$, and $\norm{EB}\le c$.
+
+Distributing composition over subtraction and using the identity on $K$
+gives $A-EA=B-EB$. Adding $EA-B$ to both sides gives $A-B=EA-EB$,
+which equals $E(A-B)$ by linearity. In Lean the expansions use
+\texttt{ContinuousLinearMap.sub\_comp}, \texttt{ContinuousLinearMap.one\_def},
+\texttt{ContinuousLinearMap.id\_comp}, and \texttt{ContinuousLinearMap.comp\_sub}.
+The triangle inequality \texttt{norm\_sub\_le} gives
+\[
+  \norm{A-B}=\norm{EA-EB}\le \norm{EA}+\norm{EB}\le 2c.
+\]
+The premise $\norm{EA}\le c$ and \texttt{norm\_nonneg} imply $c\ge0$.
+If either space is zero, all maps from $H$ to $K$ are zero and the same
+inequality reads $0\le 2c$.

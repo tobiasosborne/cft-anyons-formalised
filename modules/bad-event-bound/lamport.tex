@@ -1,0 +1,32 @@
+\modulehead{bad-event-bound}{Operators that agree off a projection differ by at most twice their size on it}
+\begin{statement}
+\textbf{bound.}
+Let $H$ and $K$ be complex Hilbert spaces, let $A,B\colon H\to K$ be
+bounded linear maps, and let $E$ be a bounded linear operator on $K$.
+Let $c\in\RR$ and assume $(\one-E)A=(\one-E)B$,
+$\norm{EA}\le c$, and $\norm{EB}\le c$. Then $\norm{A-B}\le 2c$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For every bounded linear map $T\colon H\to K$,
+$(\one-E)T=T-ET$.
+\pf Distribute composition with $T$ over the difference on $K$
+(\texttt{ContinuousLinearMap.sub\_comp}). The identity on $K$ composed
+with $T$ is $T$ (\texttt{ContinuousLinearMap.one\_def} and
+\texttt{ContinuousLinearMap.id\_comp}).
+
+\step{1}{2} $A-B=E(A-B)=EA-EB$.
+\pf Apply $\langle1\rangle1$ to $A$ and $B$ in the assumed equality
+$(\one-E)A=(\one-E)B$ to obtain $A-EA=B-EB$. Add $EA-B$ to both sides
+and cancel in the additive group of bounded linear maps to get $A-B=EA-EB$.
+Left composition with $E$ distributes over subtraction
+(\texttt{ContinuousLinearMap.comp\_sub}), so $E(A-B)=EA-EB$.
+
+\qedstep{1}
+\pf By $\langle1\rangle2$ and \texttt{norm\_sub\_le},
+$\norm{A-B}\le\norm{EA}+\norm{EB}$. Add the two assumed bounds
+(\texttt{add\_le\_add}) and use $c+c=2c$.
+Nonnegativity of $\norm{EA}$ implies $0\le c$ by the bound on $EA$,
+so the premises exclude $c<0$. If either Hilbert space is zero,
+the same estimate has left side zero.
+\end{proof}

@@ -82,8 +82,8 @@ theorem traceNorm_heat_sub_le {n : ℕ} (hn : 2 ≤ n) (S : Type*) [NormedAddCom
     hn hδ hδ' (fun _ ↦ LinearIsometry.id) (fun _ ↦ LinearIsometry.id) (n - 1) le_rfl
     (fun _ ↦ ⊤) (fun _ ↦ c) (Real.sqrt 2) (by positivity) (fun _ ↦ hi) () 1 1 (by simp) rfl
     hz (fun q hq ↦ (hq rfl).elim) (fun _ ↦ 1) (fun _ ↦ by simp)
-    (fun _ ↦ ContinuousLinearMap.id ℂ S) hh 1 (by simp) hK4 κ hκsa (fun _ ↦ K) hK5 A₁ A₂ hA₁
-    hA₂ c₀ t ht
+    (fun _ ↦ ContinuousLinearMap.id ℂ S) hh 1 (by simp) (fun e j he v ↦ hK4 e j he v)
+    κ hκsa (fun _ ↦ K) hK5 A₁ A₂ hA₁ hA₂ c₀ t ht
   have hnm : ((n : ℝ) + ((n - 1 : ℕ) : ℝ)) = 2 * n - 1 := by
     rw [Nat.cast_sub (by omega)]; push_cast; ring
   rw [hnm] at hasm

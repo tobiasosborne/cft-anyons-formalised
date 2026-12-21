@@ -1,6 +1,6 @@
 # Natural families over the unitary centre, arc subalgebras and the periodic bank of W18 (with W10 (3)-(5)).
-# Tranche "bank", strand "fusion". Ruling 3 of briefs/l94.md: no semisimplicity of the centre. The Lean drafts
-# (lean_status "todo") elaborate; the binding draft is scratch/bank/Defs2.lean of the main checkout (ruled 2026-12-21 after the review
+# Tranche "bank", strand "fusion". Ruling 3 of briefs/l94.md: no semisimplicity of the centre.
+# The Lean definitions follow scratch/bank/Defs2.lean (ruled 2026-12-21 after the review
 # audits/2026-12-21-bank-definitions.md). Characterisations that need verified modules are in the rules file.
 
 [[definition]]
@@ -9,7 +9,7 @@ term = "puncture"
 statement = '''A puncture is an object $z$ of the unitary centre \dref{unitary-centre} together with an object $a'$ and a standard solution \dref{standard-solution} of the conjugate equations for the underlying object $F(z)$ and $a'$. Two punctures with the same object and different solutions are different punctures.'''
 notes = '''The solution fixes the trace form of the ring spaces \dref{ring-hilbert-space}. All standard solutions are admitted, so no choice is made; naturality under the identity of the centre forces a natural family to act in the same way for two solutions of one object.'''
 lean = "CategoryTheory.Center.Puncture"
-lean_status = "todo"
+lean_status = "project"
 uses = ["unitary-centre", "standard-solution"]
 
 [[definition]]
@@ -17,7 +17,7 @@ id = "unit-puncture"
 term = "unit puncture"
 statement = '''The puncture \dref{standard-puncture} given by the unit object of the unitary centre with the solution $R_1=\bar R_1=\one_1$.'''
 lean = "CategoryTheory.Center.Puncture.unit"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-puncture", "one"]
 
 [[definition]]
@@ -26,7 +26,7 @@ term = "tensor product of a puncture with an object of the unitary centre"
 statement = '''For a puncture $(z,a')$, an object $w$ of the unitary centre, a solution for $F(w)$ and $w'$, and a proof that the nested solution for $F(z)\otimes F(w)$ and $w'\otimes a'$ is standard, the puncture $(z\otimes w,\ w'\otimes a')$ with the nested solution.'''
 notes = '''The standardness is an explicit argument, so that a caller names the solution it refers to. It holds when both solutions are standard (spherical-trace.nested).'''
 lean = "CategoryTheory.Center.Puncture.tensor"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-puncture", "standard-solution"]
 
 [[definition]]
@@ -34,7 +34,7 @@ id = "puncture-sum"
 term = "Hilbert sum of the ring spaces"
 statement = '''For an object $Y$ and $n\in\NN$, the Hilbert space direct sum ($\ell^2$) over all punctures $(z,a')$ of the ring spaces $\Kz{z}{n}$ with the trace form of the solution of the puncture \dref{ring-hilbert-space}.'''
 lean = "CategoryTheory.Center.PunctureSum"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-puncture", "ring-hilbert-space", "ring-space"]
 
 [[definition]]
@@ -42,7 +42,7 @@ id = "puncture-block"
 term = "block of an operator on the Hilbert sum"
 statement = '''For a bounded operator $T$ on the Hilbert sum \dref{puncture-sum} and punctures $p,q$, the bounded operator $\Kz{q}{n}\to\Kz{p}{n}$, $f\mapsto(T\,\iota_qf)_p$, where $\iota_q$ is the inclusion of the summand $q$ and $(\cdot)_p$ the evaluation at $p$.'''
 lean = "CategoryTheory.Center.block"
-lean_status = "todo"
+lean_status = "project"
 uses = ["puncture-sum"]
 
 [[definition]]
@@ -50,7 +50,7 @@ id = "natural-family"
 term = "natural family"
 statement = '''A bounded operator $T$ on the Hilbert sum \dref{puncture-sum} is a natural family if its blocks \dref{puncture-block} $T_{pq}$ vanish for $p\ne q$ and its diagonal blocks $T_p=T_{pp}$ are natural: $T_p(f\circ F(\varphi))=T_q(f)\circ F(\varphi)$ for all punctures $p,q$, every morphism $\varphi\colon p\to q$ of the unitary centre and every $f\in\Kz{q}{n}$.'''
 lean = "CategoryTheory.Center.IsNaturalFamily"
-lean_status = "todo"
+lean_status = "project"
 uses = ["puncture-sum", "puncture-block", "unitary-centre", "ring-space"]
 
 [[definition]]
@@ -59,7 +59,7 @@ term = "algebra of natural families"
 statement = '''$\NatFam{n}$ is the set of bounded operators $T$ on the Hilbert sum \dref{puncture-sum} such that $T$ and $\adj T$ are natural families \dref{natural-family}. It is a closed unital $*$-subalgebra of the bounded operators, hence a unital C*-algebra. Rule: $T\in\NatFam{n}$ if and only if $T$ is a natural family. Equivalently, a uniformly bounded family $(T_p)$ of operators on the ring spaces of all punctures, natural under precomposition with morphisms of the centre, with the norm $\sup_p\norm{T_p}$.'''
 notes = '''W18 §1 defines $\mathfrak A_n=\bigoplus_wB(K_{w,n})$ over the simple objects $w$ of the centre, which needs the centre to be semisimple. Ruling 3 of briefs/l94.md replaces it by all natural bounded families over all objects of the unitary centre, which needs no semisimplicity. The Hilbert sum is used instead of the $\ell^\infty$ product of the operator algebras because Mathlib's unital structure on $\ell^\infty$ needs $\|1\|=1$ in every factor, which fails for a zero ring space. The condition on $\adj T$ makes the closure proofs independent of Results/. That it follows from the condition on $T$ (cyclicity of the trace for standard solutions, spherical-trace.cyclic, and adjoints of morphisms of the unitary centre) is the rule, proved in the rules file together with the norm as the supremum of the block norms.'''
 lean = "CategoryTheory.Center.naturalFamilyAlgebra"
-lean_status = "todo"
+lean_status = "project"
 rules = "CftAnyons.Results.Fusion.NaturalFamilyRules"
 uses = ["natural-family", "puncture-sum", "adjoint"]
 
@@ -68,7 +68,7 @@ id = "neutral-projection"
 term = "projection to the neutral component"
 statement = '''The unital $*$-homomorphism $\nproj{n}\colon\NatFam{n}\to\BH(\Kz{1}{n})$ that takes the block at the unit puncture \dref{unit-puncture}.'''
 lean = "CategoryTheory.Center.neutralProjection"
-lean_status = "todo"
+lean_status = "project"
 uses = ["natural-family-algebra", "unit-puncture", "bounded-operators"]
 
 [[definition]]
@@ -77,7 +77,7 @@ term = "arc subalgebra"
 statement = '''For a standard solution for $Y$ and $Y'$, $m+n=M$ with $M\ge1$ and $j\in\ZZ/M$, $\ArcAlg{M}{I}$ for the arc $I$ of the $m$ cells $j,\dots,j+m-1$ (mod $M$, zero-based) is the $*$-subalgebra of $\NatFam{M}$ generated by the $T\in\NatFam{M}$ for which some $B\in\End{Y^{\otimes m}}$ satisfies $T_p=B_{[j]}$ \dref{arc-operator} on the ring space of every puncture $p$. Rule: it consists exactly of those $T$.'''
 notes = '''W18 §1 and A2 (1): $\mathcal A_n(I)=U^{j-1}(\End{Y^{\otimes m}}\otimes1)U^{1-j}\subset\mathfrak A_n$ with the one-based start $j$ of W18; here the start is zero-based, so W18's $j$ is $j-1$ here, and $I$ is the arc cellArc M m j of the tranche nets for $0<m<M$. The arc families are closed under the adjoint because the adjoint of $B_{[j]}$ is $(\adj B)_{[j]}$ (ring-locality.adjoint); the definition takes the generated star subalgebra so that it needs nothing from Results/, and the rule is proved in the rules file. That every arc family is bounded, so that $B\mapsto B_{[j]}$ maps all of $\End{Y^{\otimes m}}$ into $\NatFam{M}$ with closed range, is a lemma for a later module (arc-family).'''
 lean = "CategoryTheory.Center.arcSubalgebra"
-lean_status = "todo"
+lean_status = "project"
 rules = "CftAnyons.Results.Fusion.NaturalFamilyRules"
 uses = ["natural-family-algebra", "arc-operator", "standard-solution", "ring-operator"]
 
@@ -87,7 +87,7 @@ term = "detail bend"
 statement = '''For objects $a,X$ and a solution for $E$ and $E'$, the linear map $\dbend{E}\colon\Hom{a}{X\otimes E}\to\Hom{a\otimes E'}{X}$, $\dbend{E}(k)=(\one_X\otimes\adj{\bar R_E})(k\otimes\one_{E'})$.'''
 notes = '''W18 §1, $b_E(k)=(1\otimes\bar R_E^*)(k\otimes1_{\bar E})$, with $E'$ for $\bar E$.'''
 lean = "CategoryTheory.Center.detailBend"
-lean_status = "todo"
+lean_status = "project"
 uses = ["adjoint", "one", "hom-space"]
 
 [[definition]]
@@ -95,7 +95,7 @@ id = "dual-power"
 term = "dual power in the unitary centre"
 statement = '''For an object $D'$ of the unitary centre, $D'^{(0)}=1$ and $D'^{(k+1)}=D'^{(k)}\otimes D'$, nested to the left, so that it is the dual of $D^{\otimes k}=D\otimes D^{\otimes(k-1)}$ for the nested solution.'''
 lean = "CategoryTheory.Center.dualPow"
-lean_status = "todo"
+lean_status = "project"
 uses = ["unitary-centre", "tensor-power"]
 
 [[definition]]
@@ -103,7 +103,7 @@ id = "dual-power-pairing"
 term = "nested solution for a tensor power"
 statement = '''For a solution for $F(D)$ and $F(D')$, the solution for $F(D^{\otimes k})$ and $F(D'^{(k)})$ \dref{dual-power} obtained by nesting: the unit solution for $k=0$, and the nested solution for $F(D)\otimes F(D^{\otimes k})$ and $F(D'^{(k)})\otimes F(D')$ at $k+1$.'''
 lean = "CategoryTheory.Center.tensorPowPairing"
-lean_status = "todo"
+lean_status = "project"
 uses = ["dual-power", "standard-solution"]
 
 [[definition]]
@@ -111,7 +111,7 @@ id = "gathering-map-raw"
 term = "gathering map of a slot word, raw form"
 statement = '''For an object $D$ of the unitary centre with $Y=F(D)$ and a linear word $u$ in the letters $c$ (retained, Lean `true`) and $d$ (detail, Lean `false`): $\gath{\varnothing}$ is the unitor $1\to1\otimes1$, $\gath{cu}=\one_Y\otimes\gath{u}$ and $\gath{du}=(e^D_{Y^{\otimes N_u}}\otimes\one)(\one_Y\otimes\gath{u})$, regrouped, with targets indexed by the counts of the letters.'''
 lean = "CategoryTheory.Center.gatherAux"
-lean_status = "todo"
+lean_status = "project"
 uses = ["unitary-centre", "tensor-power"]
 
 [[definition]]
@@ -120,7 +120,7 @@ term = "gathering map of a slot word"
 statement = '''For an object $D$ of the unitary centre with $Y=F(D)$ and a linear word $u$ of length $M$ with $N$ letters $c$ and $K$ letters $d$, the morphism $\gath{u}\colon Y^{\otimes M}\to Y^{\otimes N}\otimes F(D^{\otimes K})$ of \dref{gathering-map-raw}, with the indices transported along the equations. The details pass to the right over the retained cells by the half-braiding of $D$ and never cross one another.'''
 notes = '''W10 (3) defines $\beta$ by recursion on the last letter, $\beta_{ud}=\beta_u\otimes1$, $\beta_{uc}=(1\otimes e^{(K_u)}_Y)(\beta_u\otimes1)$. Lean's tensor powers are nested to the right, so the definition recurses on the first letter: $\beta_{cu}=1\otimes\beta_u$, $\beta_{du}=(e^D_{Y^{N_u}}\otimes1)(1\otimes\beta_u)$, the two instances of the slide lemma that W18 item 3 uses. That the two recursions agree is the output slide of bank-gathering.'''
 lean = "CategoryTheory.Center.gather"
-lean_status = "todo"
+lean_status = "project"
 uses = ["gathering-map-raw"]
 
 [[definition]]
@@ -128,16 +128,16 @@ id = "bank-transport"
 term = "transport of a bank at the reference cut"
 statement = '''For objects $D,D'$ of the unitary centre with a solution for $F(D)$ and $F(D')$, a linear word $u$ with $M$ letters, $N$ of them $c$ and $K$ of them $d$, and $z$ in the centre: $\Psi^u_z=\dbend{E}\circ(\gath{u}\circ-)\colon\Hom{F(z)}{Y^{\otimes M}}\to\Hom{F(z)\otimes F(D'^{(K)})}{Y^{\otimes N}}$, with $E=F(D^{\otimes K})$ and the solution \dref{dual-power-pairing}.'''
 lean = "CategoryTheory.Center.bankTransport"
-lean_status = "todo"
+lean_status = "project"
 uses = ["detail-bend", "gathering-map", "dual-power-pairing"]
 
 [[definition]]
 id = "bank-transport-cut"
 term = "transport of a bank at a cut"
-statement = '''For a cyclic slot word given by the linear word $w$ of length $M$ read from the reference cut, with $N$ letters $c$ and $K$ letters $d$, and a lifted cut $p\in\NN$: $\Btr{p}{z}=(L_Y)^{-k(p)}\,\Psi^{w^{(p)}}_z\,(L^z_Y)^p$, where $w^{(p)}$ is $w$ rotated to start at slot $p$ mod $M$, $k(p)=\lfloor p/M\rfloor N$ plus the number of letters $c$ among the first $p$ mod $M$ letters of $w$, and $(L^z_Y)^{-1}$, $(L_Y)^{-1}$ are the ring rotations \dref{ring-rotation} for the punctures $z$ and $z\otimes D'^{(K)}$, both for the bank's own solution for $F(D)$ and $F(D')$.'''
-notes = '''W18 §1, with the cut lifted to $\NN$ so that $p=M$ (the full turn, used for the monodromy) and further turns are included; for $p\le M$, $k(p)$ is the source's count. Lean's ring rotation is $U=L_Y^{-1}$, so the Lean form is $U^{k(p)}\Psi^{w^{(p)}}U^{-p}$. Both rotations use the bank's standard solution: with a rescaled solution the rotation is not unitary and W18 items 1 and 3 fail (review audits/2026-12-21-bank-definitions.md).'''
+statement = '''For a cyclic slot word given by the linear word $w$ of length $M$ read from the reference cut, with $N$ letters $c$ and $K$ letters $d$, and a lifted cut $p\in\NN$: $\Btr{p}{z}=(L_Y)^{-k(p)}\,\Psi^{w^{(p)}}_z\,(L^z_Y)^p$, where $w^{(p)}$ is $w$ rotated to start at slot $p$ mod $M$, $k(p)=\lfloor p/M\rfloor N$ plus the number of letters $c$ among the first $p$ mod $M$ letters of $w$, and $(L^z_Y)^{-1}$, $(L_Y)^{-1}$ are the ring rotations \dref{ring-rotation} for the punctures $z$ and $z\otimes D'^{(K)}$, both for the bank's own solution for $F(D)$ and $F(D')$; theorems about $\Btr{p}{z}$ assume that solution standard.'''
+notes = '''W18 §1, with the cut lifted to $\NN$ so that $p=M$ (the full turn, used for the monodromy) and further turns are included; for $p\le M$, $k(p)$ is the source's count. Lean's ring rotation is $U=L_Y^{-1}$, so the Lean form is $U^{k(p)}\Psi^{w^{(p)}}U^{-p}$. Both rotations use the bank's own solution, which the theorems assume standard: with a rescaled solution the rotation is not unitary and W18 items 1 and 3 fail (review audits/2026-12-21-bank-definitions.md).'''
 lean = "CategoryTheory.Center.bankTransportAt"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bank-transport", "ring-rotation"]
 
 [[definition]]
@@ -146,7 +146,7 @@ term = "central solution of the conjugate equations"
 statement = '''A solution for $F(D)$ and $F(D')$, for objects $D,D'$ of the unitary centre, is central if $\bar R_{F(D)}\colon1\to D\otimes D'$ and $\adj{R_{F(D)}}\colon D'\otimes D\to1$ are morphisms of the centre.'''
 notes = '''Lemma 0 of W18 (module dual-half-braiding) gives for every $D$ with a standard solution a unitary half-braiding on $D'$ that makes it central.'''
 lean = "CategoryTheory.Center.IsCentralPairing"
-lean_status = "todo"
+lean_status = "project"
 uses = ["unitary-centre", "standard-solution", "adjoint"]
 
 [[definition]]
@@ -154,7 +154,7 @@ id = "detail-insertion-raw"
 term = "insertion of the vacancy at the detail slots, raw form"
 statement = '''For $i\colon1\to Y$ and a linear word $u$: $v_\varnothing=\one_1$, $v_{cu}=\one_Y\otimes v_u$, $v_{du}=(i\otimes v_u)$ after the unitor, with source indexed by the count of letters $c$.'''
 lean = "CategoryTheory.Center.insertAux"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-power", "one"]
 
 [[definition]]
@@ -163,5 +163,13 @@ term = "insertion of the vacancy at the detail slots"
 statement = '''For $i\colon1\to Y$ and a linear word $u$ of length $M$ with $N$ letters $c$, the morphism $\dins{u}\colon Y^{\otimes N}\to Y^{\otimes M}$ of \dref{detail-insertion-raw} that places $i$ at the detail slots and the retained cells in order, with the indices transported along the equations.'''
 notes = '''W10 (4) and W18 item 4, $v=v_w$.'''
 lean = "CategoryTheory.Center.detailInsertion"
-lean_status = "todo"
+lean_status = "project"
 uses = ["detail-insertion-raw"]
+
+[[definition]]
+id = "vacancy-power"
+term = "power of the vacancy"
+statement = '''For an object $D$ of the unitary centre and a morphism $i\colon 1_Z\to D$ of the centre, $i^{\otimes 0}=1$ and $i^{\otimes(k+1)}=(i\otimes i^{\otimes k})\lambda^{-1}$, a morphism $1_Z\to D^{\otimes k}$ of the centre.'''
+lean = "CategoryTheory.Center.vacancyPow"
+lean_status = "project"
+uses = ["unitary-centre", "tensor-power", "one"]

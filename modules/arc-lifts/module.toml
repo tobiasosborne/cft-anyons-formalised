@@ -1,0 +1,59 @@
+id = "arc-lifts"
+title = "Every proper arc is a turn arc, with nested lifts for compactly nested arcs"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["W36", "L94"]
+source_files = ["research/dimer-conformal.md", "research/reviews/dimer-conformal.md", "research/uniform-inverse.md", "research/reviews/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ArcLifts"
+prover = ""
+reviewer = ""
+notes = '''Advisor's D7 ruling (B, bridge to arcs; audits/2026-12-21-cylinder-geometry.md). W36 §1 and L94 ⟨2⟩1 lift an arc
+of the circle to an interval of length below one turn, Ĩ ⊂ ℝ, and an inner arc to an inner interval. `radians` is the
+relation between the angle chart of lifted-mobius-map and the turn chart of circle-turn-point. `exists_turn_arc`: every
+proper arc, including arcs through the point at infinity of the real chart, is a turn arc. `nested`: if J is compactly
+inside I, the lifts can be chosen nested with the closed inner interval inside the open outer one. The closure of a turn
+arc is the image of the closed interval (basic API of turn-arc, in Defs). No literature truth.'''
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "net-cayley"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[output]]
+name = "radians"
+type = '''(x : ℝ) : netCayley.symm (Circle.exp x) = circleTurnPoint (x / (2 * Real.pi))'''
+statement = '''For real $x$, $C^{-1}(e^{\ii x})=\TurnPt{x/2\pi}$, where $C$ is the Cayley map \dref{net-cayley} and $\TurnPt{t}$ the turn point \dref{circle-turn-point}.'''
+lean = "CftAnyons.netCayley_symm_exp"
+
+[[output]]
+name = "exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+statement = '''Every proper arc \dref{proper-circle-arc} is $\TurnArc{a}{b}$ \dref{turn-arc} for some real $a<b<a+1$.'''
+lean = "CftAnyons.ProperArc.exists_eq_ofTurnIoo"
+
+[[output]]
+name = "nested"
+type = '''{I J : ProperArc} (hJI : J.CompactlyInside I) :
+    ∃ (a a' b' b : ℝ) (h₁ : a < a') (h₂ : a' < b') (h₃ : b' < b) (hb : b < a + 1),
+      I = ProperArc.ofTurnIoo a b (h₁.trans (h₂.trans h₃)) hb ∧
+        J = ProperArc.ofTurnIoo a' b' h₂ (h₃.trans (by linarith))'''
+statement = '''If the proper arc $J$ is compactly inside $I$ \dref{compactly-inside}, there are real $a<a'<b'<b<a+1$ with $I=\TurnArc{a}{b}$ and $J=\TurnArc{a'}{b'}$ \dref{turn-arc}.'''
+lean = "CftAnyons.ProperArc.exists_nested_ofTurnIoo"

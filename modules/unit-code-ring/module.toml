@@ -1,0 +1,143 @@
+id = "unit-code-ring"
+title = "Words of unit copies on the ring"
+kind = "lemma"
+strand = "carrier"
+status = "draft"
+rows = ["L41", "L14"]
+source_files = ["research/net-vector-lattice.md", "research/mobile-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.UnitCodeRing"
+prover = "GPT-6.2 Sol (high)"
+reviewer = ""
+notes = '''Lattice item 2 of briefs/l94-lattice.md §4.2, first half (the second half is unit-code-sector). The ring is
+Hom(F(z), X^{⊗M}) with cell object X; in the application X = Y^{⊗m} is the block of one letter, so that one cell here is m
+cells of the Y-ring and the rotation here is U^m there (lattice item 2: "U^m is the cyclic word shift"). The code vectors are
+f ∘ v_w with f : F(z) → 1 and v_w the word of unit copies (definition unit-word). Outputs: orthonormal (the map
+Hom(F(z), 1) ⊗ ℂ^{words} → ring is isometric, with orthogonal ranges for different words; only the unit-copy equations and
+the dagger enter), rotation (U acts on code vectors as the cyclic word shift w ↦ w ∘ finRotate⁻¹ with trivial phase: the
+rotation moves the last cell to the front, ringRotation is the inverse of bend; the unit-copy leg slides through the
+half-braiding by naturality, with the half-braiding at 1 the unitors, and through the cap by the standard solution of X),
+arc (an arc operator of T that maps words of length k to combinations of words acts on code vectors as the matching matrix
+on the letters of the arc, in the rotated coordinates of arc-operator). Instances: the trace form needs only ExactPairing z.1 a'; rotation and arc assume a unitary half-braiding of z and a standard solution of X, as bend-unitary does.
+Helper module, reviewed once. Ruling A1 (gates commute with the unused projections) is in unit-code-sector.'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "bend-unitary.covariance"
+type = '''bend (f ≫ (S ⊗ T)) = bend f ≫ (T ⊗ S)'''
+
+[[input]]
+kind = "module"
+name = "source"
+ref = "bend-unitary.source"
+type = '''bend (h.f ≫ f) = h.f ≫ bend f'''
+
+[[input]]
+kind = "module"
+name = "rot_source"
+ref = "ring-rotation-power.source"
+type = '''ringRotation (h.f ≫ f) = h.f ≫ ringRotation f'''
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "ring-locality.shift"
+type = '''arcOp h (j+1) T ∘ U = U ∘ arcOp h j T'''
+
+[[input]]
+kind = "module"
+name = "transpose"
+ref = "spherical-trace.transpose"
+type = '''transpose identities of a standard solution'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''trace (f ≫ g) = trace (g ≫ f)'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''the adjoint pairing of X' with X is standard'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''for l ≥ 0, T_[l] is postcomposition with 1 ⊗ T ⊗ 1'''
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "bend-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[output]]
+name = "orthonormal"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C) [ExactPairing z.1 a']
+    {X : C} {ι : Type*} [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ)
+    (f g : z.1 ⟶ 𝟙_ C) (w w' : Fin M → ι) :
+    traceForm a' (f ≫ unitWord v M w) (g ≫ unitWord v M w') =
+      if w = w' then traceForm a' f g else 0'''
+statement = '''Let $v_b\colon\funit\to X$ be orthonormal copies of the unit, $f,g\colon a\to\funit$ and $w,w'$ words of length $M$. Then $\ip{v_wf}{v_{w'}g}$ is $\ip fg$ for $w=w'$ and $0$ otherwise, in the trace forms of $\Hom{a}{X^{\otimes M}}$ and $\Hom{a}{\funit}$.'''
+lean = "CategoryTheory.Center.traceForm_comp_unitWord"
+
+[[output]]
+name = "rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) (M : ℕ) (f : z.1 ⟶ 𝟙_ C) (w : Fin M → ι) :
+    ringRotation z X X' M (f ≫ unitWord v M w) = f ≫ unitWord v M (w ∘ (finRotate M).symm)'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, $X$ a standard solution and $v_b\colon\funit\to X$ any morphisms. For $f\colon a\to\funit$ and a word $w$ of length $M$, the rotation of the ring maps $v_wf$ to $v_{w'}f$ with $w'_i=w_{i-1}$, indices modulo $M$.'''
+lean = "CategoryTheory.Center.ringRotation_comp_unitWord"
+
+[[output]]
+name = "arc"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M)
+    (T : tensorPow X k ⟶ tensorPow X k) (t : (Fin k → ι) → (Fin k → ι) → ℂ)
+    (hT : ∀ u, unitWord v k u ≫ T = ∑ u', t u u' • unitWord v k u') (j : ℤ)
+    (f : z.1 ⟶ 𝟙_ C) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h j T (f ≫ unitWord v M (Fin.append u r ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j)))) =
+      ∑ u', t u u' • (f ≫ unitWord v M (Fin.append u' r ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j))))'''
+statement = '''Let $z$ have a unitary half-braiding, $X$ a standard solution, $v_b\colon\funit\to X$ any morphisms and $k+n=M$. Let $T\in\End{X^{\otimes k}}$ map every word $v_u$ of length $k$ to $\sum_{u'}t_{uu'}v_{u'}$. Then the arc operator $T_{[j]}$ maps $v_wf$, for the word $w$ that reads $u$ on the arc of $T_{[j]}$ and $r$ on the rest, to $\sum_{u'}t_{uu'}v_{w(u')}f$, where $w(u')$ reads $u'$ on the arc and $r$ on the rest.'''
+lean = "CategoryTheory.Center.arcOp_comp_unitWord"

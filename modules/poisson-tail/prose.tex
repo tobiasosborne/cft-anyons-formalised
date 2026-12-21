@@ -1,0 +1,41 @@
+For each $k\in\NN$, let $x$ be the image of $k$ in $\RR$ and set
+\[
+ p_k=2\cdot32\cdot 2^k\ee^{-2(x+1)^2},\qquad
+ \varepsilon_k=(2^{-1})^{k+8},\qquad
+ \delta_k=3\varepsilon_k+2\varepsilon_{k+1}+2\sqrt{p_k}.
+\]
+The bases of the powers in $p_k$ and $\varepsilon_k$ are real.
+Let $r=\sqrt{2}/\ee$. We have $\sqrt{2}<2$ by \texttt{Real.sqrt\_lt'}
+and $2\le\ee$ by \texttt{Real.add\_one\_le\_exp} at $1$.
+Nonnegativity of $\sqrt{2}$ and positivity of $\ee$ give $0\le r<1$.
+
+For each $k\in\NN$, the real number
+$8(\sqrt{2})^k\ee^{-(x+1)^2}$ is nonnegative and its square is $p_k$.
+Indeed $\sqrt{2}\sqrt{2}=2$ by \texttt{Real.mul\_self\_sqrt},
+powers of products factor by \texttt{mul\_pow}, and
+the product of the two exponential factors combines by \texttt{Real.exp\_add}.
+Taking the square root by \texttt{Real.sqrt\_mul\_self} yields
+\[
+ \sqrt{p_k}=8(\sqrt{2})^k\ee^{-(x+1)^2}.
+\]
+Since $x\ge0$, also $x(x+1)\ge0$, hence $(x+1)^2\ge x+1$.
+Monotonicity of the exponential (\texttt{Real.exp\_le\_exp}) gives
+$\ee^{-(x+1)^2}\le\ee^{-(x+1)}$.
+Using \texttt{Real.exp\_add}, \texttt{Real.exp\_nat\_mul} at $-1$,
+and \texttt{Real.exp\_neg} gives
+$\ee^{-(x+1)}=\ee^{-1}(\ee^{-1})^k$. Thus
+\[
+ 0\le\sqrt{p_k}\le 8\ee^{-1}r^k .
+\]
+At $k=0$ the comparison is an equality, with $\sqrt{p_0}=8\ee^{-1}$.
+Apply \texttt{summable\_geometric\_of\_lt\_one} to $(r^k)_{k\in\NN}$
+and scale by $8\ee^{-1}$ using \texttt{Summable.mul\_left}. The comparison theorem
+\texttt{Summable.of\_nonneg\_of\_le} yields output \textbf{sqrt}.
+
+Let $s=2^{-1}\in\RR$, so $0\le s<1$. For every $k\in\NN$,
+\texttt{pow\_add} gives $\varepsilon_k=s^8s^k$ and
+$\varepsilon_{k+1}=s^9s^k$. Both sequences are summable by
+\texttt{summable\_geometric\_of\_lt\_one} and \texttt{Summable.mul\_left}.
+Multiplying the two by $3$ and $2$ respectively and adding them to
+$2\sqrt{p_k}$ gives output \textbf{delta} by \texttt{Summable.mul\_left}
+and \texttt{Summable.add}.

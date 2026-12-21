@@ -1,0 +1,178 @@
+id = "bank-cut-independence"
+title = "The transport of a periodic bank: unitarity, naturality and independence of the cut"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["W18"]
+source_files = ["research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.BankCutIndependence"
+notes = '''Theorem W18 of periodic-bank.md, item 1 without the multiplicity formula and the resolution into coarse sectors
+(those go to bank-embedding), and item 3 (a), (b) and its conclusion without the monodromy formula, which is deferred.
+Setting in Lean. $D=(Y,e^D)$ is an object of the unitary centre; $D'$ is an object of the unitary centre with a solution of the
+conjugate equations for $FD$ and $FD'$ that is standard and central (\dref{central-solution}: its coevaluation and evaluation are
+morphisms of the centre). dual-half-braiding.dual supplies such a $D'$ for every standard solution, so this is the source's
+$\bar D$ with the half-braiding of Lemma 0, but the module does not depend on how $D'$ was obtained. $E=D^{\otimes K}$ and
+$\bar E$ is the dual power \dref{dual-power} with the nested solution \dref{dual-power-pairing}. The transport $\Btr{p}{z}$ at a cut
+$p$ is \dref{bank-transport-cut}; cuts are natural numbers, lifted (beyond $M$ the rotation exponent counts full turns), so
+every $p\in\ZZ/M$ is covered. The fine puncture is any object $z$ of the centre with unitary half-braiding, with any standard
+solution $a'$ for $Fz$; the coarse puncture $z\otimes\bar E$ carries the nested solution of $a'$ and the adjoint pairing
+(\dref{adjoint-pairing}) of $\bar E$ with $E$. Unitarity is split into isometry for the trace forms and bijectivity.
+Naturality is for every centre morphism $h\colon z_1\to z_2$, not only endomorphisms; this is what the natural-family
+embedding needs. The source's $N\ge1$ is not assumed: the prover should check whether any output needs it and report.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "detail-bend"
+
+[[input]]
+kind = "definition"
+ref = "dual-power"
+
+[[input]]
+kind = "definition"
+ref = "dual-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "gathering-map"
+
+[[input]]
+kind = "definition"
+ref = "bank-transport"
+
+[[input]]
+kind = "definition"
+ref = "bank-transport-cut"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "module"
+name = "gather_unitary"
+ref = "bank-gathering.unitary"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (u : List Bool) {M N K : ℕ} (hM : u.length = M)
+  (hN : u.count true = N) (hK : u.count false = K),
+  gather D u hM hN hK ≫ (gather D u hM hN hK)† = 𝟙 _ ∧ (gather D u hM hN hK)† ≫ gather D u hM hN hK = 𝟙 _'''
+
+[[input]]
+kind = "module"
+name = "slide"
+ref = "bank-gathering.slide"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (u v : List Bool) {M N K : ℕ} (hM : u.length + v.length = M)
+  (hN : u.count true + v.count true = N) (hK : u.count false + v.count false = K),
+  gather D (u ++ v) (by rw [List.length_append, hM]) (by rw [List.count_append, hN]) (by rw [List.count_append, hK]) =
+    (tensorPowIso D.obj.1 hM).inv ≫ (gather D u rfl rfl rfl ⊗ₘ gather D v rfl rfl rfl) ⊗≫
+      tensorPow D.obj.1 (u.count true) ◁
+        ((tensorPow D (u.count false)).obj.2.β (tensorPow D.obj.1 (v.count true))).hom ▷
+          (tensorPow D (v.count false)).obj.1 ⊗≫
+      ((tensorPowIso D.obj.1 hN).hom ⊗ₘ
+        (𝟙 ((tensorPow D (u.count false)).obj.1 ⊗ (tensorPow D (v.count false)).obj.1) ≫ (tensorPowIso D hK).hom.hom.f))'''
+
+[[input]]
+kind = "module"
+name = "rotation_isometry"
+ref = "ring-rotation-power.isometry"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
+  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "rotation_source"
+ref = "ring-rotation-power.source"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (h : z ⟶ z) (f),
+  ringRotation z Y Y' M (h.f ≫ f) = h.f ≫ ringRotation z Y Y' M f'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[output]]
+name = "isometry"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (p : ℕ) (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ f g, traceForm ((tensorPow D K).obj.1 ⊗ a') (bankTransportAt D D' w hM hN hK p z f)
+    (bankTransportAt D D' w hM hN hK p z g) = traceForm a' f g'''
+statement = '''For a standard central solution for $D$ and $D'$, every cut $p$ and every fine puncture $z$ with unitary
+half-braiding and standard solution, $\Btr{p}{z}\colon\Kz{z}{M}\to\Kz{z\otimes\bar E}{N}$ preserves the trace forms, the
+target carrying the nested solution of $a'$ and the adjoint pairing of $\bar E$.'''
+lean = "CategoryTheory.Center.traceForm_bankTransportAt"
+
+[[output]]
+name = "bijective"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] (w : List Bool) {M N K : ℕ}
+  (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K) (p : ℕ) (z : Center C),
+  Function.Bijective (bankTransportAt D D' w hM hN hK p z)'''
+statement = '''For every solution for $D$ and $D'$, every cut and every object $z$ of the centre, $\Btr{p}{z}$ is bijective.'''
+lean = "CategoryTheory.Center.bankTransportAt_bijective"
+
+[[output]]
+name = "natural"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1]
+  (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K) (p : ℕ)
+  (z₁ z₂ : Center C), z₁.2.IsUnitary → z₂.2.IsUnitary → ∀ (h : z₁ ⟶ z₂) (f : z₂.1 ⟶ tensorPow D.obj.1 M),
+  bankTransportAt D D' w hM hN hK p z₁ (h.f ≫ f) = h.f ▷ (dualPow D' K).obj.1 ≫ bankTransportAt D D' w hM hN hK p z₂ f'''
+statement = '''$\Btr{p}{z}$ is natural in $z$: for every morphism $h\colon z_1\to z_2$ of the centre between objects with unitary
+half-braidings, $\Btr{p}{z_1}(f\,h)=\Btr{p}{z_2}(f)\,(h\otimes\one_{\bar E})$.'''
+lean = "CategoryTheory.Center.bankTransportAt_comp"
+
+[[output]]
+name = "cut"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (p : ℕ) (z : Center C), z.2.IsUnitary →
+  ∃ χ : z ⊗ (dualPow D' K).obj ⟶ z ⊗ (dualPow D' K).obj, χ.f ≫ χ.f† = 𝟙 _ ∧ χ.f† ≫ χ.f = 𝟙 _ ∧
+    ∀ f, bankTransportAt D D' w hM hN hK p z f = χ.f ≫ bankTransportAt D D' w hM hN hK 0 z f'''
+statement = '''Cut independence. For every cut $p$ there is a unitary automorphism $\chi_p$ of $z\otimes\bar E$ in the centre with
+$\Btr{p}{z}(f)=\Btr{0}{z}(f)\circ F(\chi_p)$ for all $f\in\Kz{z}{M}$. Moving a retained cell across the cut leaves $\chi$
+unchanged (W18 (3a)); moving a detail multiplies it by a unitary automorphism of the centre (W18 (3b), by Yoneda).'''
+lean = "CategoryTheory.Center.exists_bankTransportAt_eq_comp"

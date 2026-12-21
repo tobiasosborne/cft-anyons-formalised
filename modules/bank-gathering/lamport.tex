@@ -1,0 +1,282 @@
+\modulehead{bank-gathering}{The gathering map of a slot word}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category, \(D=(Y,e)\) an object of
+its unitary centre, and \(F\) the operation of taking the underlying
+object or morphism in \(\cat\). Let \(I\) denote the tensor unit in
+the indicated category. For every word \(s\) in the letters \(c,d\)
+(Lean \texttt{true}, \texttt{false}), let \(M_s=\abs{s}\) and
+let \(N_s,K_s\) be the counts of \(c,d\). Let
+\(L_s=Y^{\otimes M_s}\), \(A_s=Y^{\otimes N_s}\),
+\(B_s=F(D^{\otimes K_s})\), and let \(e_U^{(k)}\) be the half-braiding
+of \(D^{\otimes k}\) at \(U\). All the powers are right-nested.
+Write \(r^X_{a,b}\) for \dref{tensor-power-iso} from
+\(X^{\otimes a}\otimes X^{\otimes b}\) to \(X^{\otimes(a+b)}\).
+Write \(R^X_{a,b,j}\) for
+\(r^X_{a,b+j}(\one\otimes r^X_{b,j})\) on the right-associated
+triple of powers. The target exponents may be given by equalities
+to the indicated counts or count sums. Write products of morphisms
+with the first map applied on the right.
+
+\par\texttt{unitary}. For every \(w\), with counts \(M,N,K\)
+as above, \(\gath{w}\colon Y^{\otimes M}\to
+Y^{\otimes N}\otimes F(D^{\otimes K})\) satisfies
+\(\adj{\gath{w}}\gath{w}=\one_{Y^{\otimes M}}\) and
+\(\gath{w}\adj{\gath{w}}=\one_{Y^{\otimes N}\otimes F(D^{\otimes K})}\).
+
+\par\texttt{slide}. For every \(u,v\) and
+\(M=M_u+M_v,\ N=N_u+N_v,\ K=K_u+K_v\), the gathering of \(uv\) is
+\[
+ (r^Y_{N_u,N_v}\otimes F(r^D_{K_u,K_v}))
+ (\one_{A_u}\otimes e_{A_v}^{(K_u)}\otimes\one_{B_v})
+ (\gath{u}\otimes\gath{v})(r^Y_{M_u,M_v})^{-1}.
+\]
+Associators bracket the middle map on its adjacent factors
+\(B_u,A_v\), and then group \(A_u,A_v\) and \(B_u,B_v\)
+for the final tensor of regroupings.
+
+\par\texttt{vacuum\_slice}. For every \(w\) with counts \(M,N,K\)
+and every centre morphism \(i\colon I\to D\), let
+\(p_k\colon I\to D^{\otimes k}\) be \dref{vacancy-power}.
+With \(\dins{w}\colon A_w\to L_w\) taken for \(F(i)\), the identity is
+\[
+ \gath{w}\dins{w}=(\one_{A_w}\otimes F(p_K))\rho_{A_w}^{-1}.
+\]
+
+\par\texttt{padding}. For every split \(w=uvx\), take
+\(M=M_u+M_v+M_x,\ N=N_u+N_v+N_x,\ K=K_u+K_v+K_x\)
+and \(T_v\in\End{A_v}\), with \(M_v,N_v,K_v\) the specified
+length and counts of \(v\). Let \(P=R^Y_{N_u,N_v,N_x}\) and
+\(Q=R^Y_{M_u,M_v,M_x}\), transported to exponents \(N,M\).
+Then
+\[
+\begin{aligned}
+ &\adj{\gath{w}}
+   \bigl([P(\one_{A_u}\otimes(T_v\otimes\one_{A_x}))P^{-1}]
+     \otimes\one_{B_w}\bigr)\gath{w} \\
+ &\qquad=
+ Q\bigl(\one_{L_u}\otimes
+   ([\adj{\gath{v}}(T_v\otimes\one_{B_v})\gath{v}]
+      \otimes\one_{L_x})\bigr)Q^{-1}.
+\end{aligned}
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} All four claims reduce to the actual word counts. The
+regroupings with a zero block are unitors. Regrouping three powers
+by their left pair gives the same map as \(R^X_{a,b,j}\) after
+the associator, both for \(X=Y\) and for \(X=D\) before applying \(F\).
+\pf Substitute the length and count equalities in
+\dref{gathering-map} and \dref{detail-insertion}. Refl transports
+are identities and the concatenation counts are additive.
+Expand \dref{tensor-power-iso} as associators and unitors on the
+powers of \dref{tensor-power}. The zero-block and three-block
+identities follow by monoidal coherence. The successor expansion
+is \(r^X_{a+1,b}=(\one_X\otimes r^X_{a,b})\alpha\).
+The centre tensor product, associators and unitors have the
+indicated underlying maps by \dref{unitary-centre}.
+
+\step{1}{2} For any centre object with half-braiding \(b\), the
+component \(b_I\) is the identity in unit coordinates. For the
+centre unit at any \(U\), its half-braiding is
+\(\rho_U^{-1}\lambda_U\).
+\pf For the first assertion use the multiplicativity of \(b\)
+at \(I,I\) and its naturality along \(\lambda_I\) in
+\dref{unitary-half-braiding}. By coherence the resulting equation
+in unit coordinates is \(b_I=b_I^2\), so cancel the invertible
+component. The second assertion is the unit in \dref{unitary-centre}.
+
+\step{1}{3} The output \texttt{slide} holds for every \(u,v\).
+\pf Induct on \(u\) with \(v\) arbitrary, using the following
+base and successor steps.
+
+\step{2}{1} The slide holds if either word is empty.
+\pf The empty gather is \(\lambda_I^{-1}\) by
+\dref{gathering-map-raw}. The regroupings with its blocks are
+unitors by \(\langle1\rangle1\). For \(u\) empty the crossing
+is that of the centre unit, and for \(v\) empty it is at the
+unit. Use \(\langle1\rangle2\) and unitor naturality to cancel
+the inserted units and recover the gathering of the other word.
+
+\step{2}{2} If the slide holds at \(t,v\), it holds at \(ct,v\).
+\pf The input split for \(ct,v\) expands by the successor law of
+\(\langle1\rangle1\) into the input split for \(t,v\) with a
+leading \(Y\). By \dref{gathering-map-raw} the leading map is the
+identity on \(Y\) on both sides. By interchange the crossing on
+\(B_t,A_v\) leaves that factor fixed. The output coarse regrouping
+expands by the same successor law, and the detail regrouping has
+unchanged exponents. Coherence then identifies the two composites
+using the slide at \(t,v\).
+
+\step{2}{3} If the slide holds at \(t,v\), it holds at \(dt,v\).
+\pf Expand the input split by \(\langle1\rangle1\) as in
+\(\langle2\rangle2\). The tail gathers give the ordered factors
+\(Y,A_t,B_t,A_v,B_v\). By \dref{gathering-map-raw} and the slide
+at \(t,v\), the left side crosses \(B_t\) past \(A_v\), then
+crosses \(Y\) past the merged coarse block. Move the
+\(r^Y_{N_t,N_v}\) across this latter crossing by naturality in
+the passed object. By multiplicativity in
+\dref{unitary-half-braiding} the latter crossing now consists of
+crossing \(Y\) past \(A_t\), then past \(A_v\).
+On the right side, the recursion on \(dt\) crosses \(Y\) past
+\(A_t\) first. The tensor-product half-braiding on
+\(D\otimes D^{\otimes K_t}\) in \dref{unitary-centre} crosses
+\(B_t\) past \(A_v\) and then \(Y\) past \(A_v\). In the
+left-side expansion the tail detail regrouping commutes with the
+crossings of \(Y\) by interchange. Its composite with the final
+structural maps is the right-side detail regrouping
+\(F(r^D_{K_t+1,K_v})\) by the successor law in \(\langle1\rangle1\).
+Both coarse regroupings are \(r^Y_{N_t,N_v}\), moved to the end.
+The first two crossings on the expanded lists are in opposite
+orders on the disjoint pairs \(Y,A_t\) and \(B_t,A_v\).
+Tensor interchange equates them and both lists end with the
+same crossing of \(Y\) past \(A_v\). Coherence accounts for the
+associators between these maps.
+
+\qedstep{2}
+\pf Use \(\langle2\rangle1\) for the base and
+\(\langle2\rangle2\)--\(\langle2\rangle3\) for the two letters.
+
+\step{1}{4} The output \texttt{unitary} holds for every word.
+\pf By \dref{gathering-map-raw} the empty gather is an inverse
+unitor and the two singleton maps use only unitors, associators
+and, for \(d\), the half-braiding at \(I\). All these are unitary
+by \dref{unitary-fusion-category} and \dref{unitary-half-braiding}.
+Induct on the word and use \(\langle1\rangle3\) at the split into
+its initial singleton and tail. The crossing is unitary by
+\dref{unitary-centre} and the regroupings are unitary by
+\dref{tensor-power-iso}, also on the underlying detail powers.
+The dagger reverses composites and tensors factorwise by
+\dref{unitary-fusion-category}, so the inverse identities of
+the factors give both inverse identities of the composite.
+
+\step{1}{5} The output \texttt{vacuum\_slice} holds for every word.
+\pf Use induction over the initial letter with the following
+centre equation and insertion computations.
+
+\step{2}{1} For every \(k\) and \(U\),
+\[
+ e_U^{(k)}(F(p_k)\otimes\one_U)\lambda_U^{-1}
+  =(\one_U\otimes F(p_k))\rho_U^{-1}.
+\]
+\pf Each \(p_k\) is a centre morphism by the recursion of
+\dref{vacancy-power}, since the unitor and the tensor of the
+morphisms in that recursion are taken in the centre. Apply its
+centre morphism equation at \(U\) and use the centre unit
+half-braiding of \(\langle1\rangle2\).
+
+\step{2}{2} For the empty word and either singleton the vacuum
+identity holds. For \(s=c\) or \(s=d\) and any \(t\),
+\[
+ \dins{st}=r^Y_{M_s,M_t}(\dins{s}\otimes\dins{t})
+                  (r^Y_{N_s,N_t})^{-1}.
+\]
+\pf For the empty word use \(\dins{\varnothing}=\one_I\),
+\(p_0=\one_I\) and \(\lambda_I^{-1}=\rho_I^{-1}\). For the
+singleton \(c\), in unit coordinates the gather and insertion
+are identities on its coarse factor. For \(d\), insertion is
+\(F(i)\) after identifying its length power via \(\rho_Y\).
+The gather carries it past the unit by \(\langle1\rangle2\).
+Here \(p_1=(i\otimes\one_I)\lambda_I^{-1}\) in the centre.
+These are the recursions of \dref{gathering-map-raw},
+\dref{detail-insertion-raw} and \dref{vacancy-power} with the
+unitors restored by \(\langle1\rangle1\).
+For the displayed equality at \(s=c\), expand the input and
+output regroupings at exponent one. Naturality of the unitors
+and coherence leave \(\one_Y\otimes\dins{t}\).
+For \(s=d\), the coarse inverse regrouping is \(\lambda^{-1}\).
+At the target the exponent-one expansion cancels the singleton's
+trailing length unit, leaving \((F(i)\otimes\dins{t})\lambda^{-1}\).
+These two expressions are the clauses of \dref{detail-insertion-raw}.
+
+\step{2}{3} If the vacuum identity holds at \(t\), it holds
+at \(st\) for either singleton \(s\).
+\pf Compose the insertion formula of \(\langle2\rangle2\)
+with the slide of \(\langle1\rangle3\) at \(s,t\). The length
+regroupings cancel. Apply interchange, the singleton case
+\(\langle2\rangle2\) and the tail hypothesis. Just before the
+crossing, the detail maps in the four factors are \(F(p_{K_s})\)
+and \(F(p_{K_t})\). Apply \(\langle2\rangle1\) with \(k=K_s\),
+\(U=A_t\) to move the first vacancy power past \(A_t\).
+The coarse factors regroup by \(r^Y_{N_s,N_t}\), cancelling
+the initial coarse split and leaving the right unitor inverse
+at the source by naturality and coherence. For the detail factors
+the map in the centre is
+\[
+ r^D_{K_s,K_t}(p_{K_s}\otimes p_{K_t})\lambda_I^{-1}
+      =p_{K_s+K_t}.
+\]
+For \(K_s=0\) this is left-unitor naturality and \(p_0=\one_I\).
+For \(K_s=1\) expand \(r^D_{1,K_t}\) by \(\langle1\rangle1\).
+The associator followed by the inner left unitor cancels the
+trailing unit of \(p_1\), by the triangle identity, leaving
+\((i\otimes p_{K_t})\lambda_I^{-1}\) by \dref{vacancy-power}.
+This gives the required map also when any of the coarse powers is \(I\).
+
+\qedstep{2}
+\pf Use the empty case of \(\langle2\rangle2\) and the
+successor step \(\langle2\rangle3\).
+
+\step{1}{6} The output \texttt{padding} holds for every split.
+\pf Use the following factorization and conjugations.
+
+\step{2}{1} After the input split \(Q^{-1}\), gathering \(w\)
+is the tensor of the three individual gathers, followed in order by
+the crossing of \(B_u\) past \(A_v\), the crossing of the combined
+details of \(uv\) past \(A_x\), and the final coarse and detail
+regroupings.
+\pf Apply \(\langle1\rangle3\) to \((uv),x\) and to \(u,v\).
+By \(\langle1\rangle1\), the two input splits give \(Q^{-1}\)
+after reassociation. The merge of \(A_u,A_v\) is on factors
+disjoint from the second crossing. Move it after that crossing
+by interchange and use \(\langle1\rangle1\) to get the final
+coarse regrouping \(P\). The map \(F(r^D_{K_u,K_v})\) merges the
+first two detail factors for the second crossing. The last detail
+regrouping is \(F(r^D_{K_u+K_v,K_x})\). Associators put the factors
+in the order displayed in each slide application.
+
+\step{2}{2} Conjugating the padded endomorphism through the final
+regroupings and the second crossing leaves \(T_v\) on \(A_v\)
+and identities on all other factors of
+\(A_u,A_v,B_u,B_v,A_x,B_x\).
+\pf The final coarse regrouping is \(P\) by \(\langle2\rangle1\).
+Cancel it against \(P^{-1}\) in the padded operator. The detail
+regroupings are unitary by \dref{tensor-power-iso}. The second
+crossing and the preceding merger of the first two detail
+factors act away from \(A_v\). Interchange moves \(T_v\) past
+them and they cancel against their daggers by
+\dref{unitary-half-braiding}, \dref{unitary-centre} and
+\dref{tensor-power-iso}.
+
+\step{2}{3} Conjugating further through the first crossing and
+the individual gathers gives the right-hand side of
+\texttt{padding}.
+\pf Apply naturality in \dref{unitary-half-braiding} at
+\(T_v\colon A_v\to A_v\), which says
+\[
+ (T_v\otimes\one_{B_u})e_{A_v}^{(K_u)}
+    =e_{A_v}^{(K_u)}(\one_{B_u}\otimes T_v).
+\]
+Cancel the crossing with its dagger using
+\dref{unitary-centre} and \dref{unitary-half-braiding}.
+By \(\langle2\rangle2\) and interchange, the resulting operator
+between the three individual gathers and their daggers is
+\(\one_{A_u\otimes B_u}\otimes(T_v\otimes\one_{B_v})
+\otimes\one_{A_x\otimes B_x}\). Use \(\langle1\rangle4\) to cancel
+the outer two gathers and \(\langle2\rangle1\) to restore \(Q\)
+and its inverse, equal to its dagger by \dref{tensor-power-iso}.
+This includes \(x=\varnothing\), since the second crossing is then
+at \(I\) and the length and coarse splits with the final unit
+are the right unitors by \(\langle1\rangle1\)--\(\langle1\rangle2\).
+The same factorization includes empty \(u\), empty \(v\), and
+all-detail words, since the maps and naturality equation are
+defined for unit factors.
+
+\qedstep{2}
+\pf Combine \(\langle2\rangle1\)--\(\langle2\rangle3\).
+
+\qedstep{1}
+\pf The four outputs are \(\langle1\rangle4\), \(\langle1\rangle3\),
+\(\langle1\rangle5\) and \(\langle1\rangle6\), with the
+transport to the stated exponents from \(\langle1\rangle1\).
+\end{proof}

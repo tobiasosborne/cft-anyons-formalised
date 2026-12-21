@@ -1,0 +1,63 @@
+Let \(X,Y\) be objects of a unitary fusion category \(\cat\), and write
+\(f\gg g\) for composition that applies \(f\) first. By
+\dref{unitary-fusion-category}, choose a finite family \(S_i\) of simple
+objects, indexed by a finite set \(I\), such that every simple object is
+isomorphic to some \(S_i\). For each \(i\), apply
+\mref{orthogonal-decomposition.decomposition} to \(Y\otimes S_i\).
+Let \(n_i\) be the number of summands. Replace each summand by an
+isomorphic \(S_{\ell(i,j)}\), where \(j\in\upto{n_i}\), by composing its
+inclusion with the chosen isomorphism from the representative and its
+projection with the inverse. Let \(a_{ij}\colon S_{\ell(i,j)}\to
+Y\otimes S_i\) and \(b_{ij}\colon Y\otimes S_i\to S_{\ell(i,j)}\)
+be the resulting maps. The isomorphism and its inverse cancel in
+\(b_{ij}\gg a_{ij}\), so
+\[
+ \sum_{j\in\upto{n_i}} b_{ij}\gg a_{ij}=\one_{Y\otimes S_i}.
+\]
+Let \(d_i=\dimn{\Hom X{S_i}}\), finite by
+\dref{unitary-fusion-category}, and let \(c=1+\sum_{i\in I}(n_i+d_i)\).
+Then \(c\ge1\) and \(n_i,d_i\le c\) for every \(i\).
+
+For each \(M\), construct a finite index set \(A\) of cardinality at
+most \(c^M\), a label \(r(t)\in I\) for every \(t\in A\), and maps
+\(u_t\colon S_{r(t)}\to Y^{\otimes M}\) and
+\(p_t\colon Y^{\otimes M}\to S_{r(t)}\) with
+\(\sum_{t\in A}p_t\gg u_t=\one_{Y^{\otimes M}}\).
+For \(M=0\) the object is \(\funit\) by \dref{tensor-power}, and its
+simplicity gives a representative isomorphic to it. Use a single index
+and take \(u_t\) to be the chosen isomorphism to \(\funit\) and \(p_t\)
+its inverse.
+
+For the successor, \(Y^{\otimes(M+1)}=Y\otimes Y^{\otimes M}\) by
+\dref{tensor-power}. Index the maps by pairs \((t,j)\) with \(t\in A\)
+and \(j\in\upto{n_{r(t)}}\). Use label \(\ell(r(t),j)\), inclusion
+\(a_{r(t)j}\gg(\one_Y\otimes u_t)\) and projection
+\((\one_Y\otimes p_t)\gg b_{r(t)j}\). For each \(t\), summing the
+projection followed by the inclusion over \(j\) gives
+\((\one_Y\otimes p_t)\gg(\one_Y\otimes u_t)\), by the resolution for
+\(Y\otimes S_{r(t)}\). Summing over \(t\) gives \(\one_{Y^{\otimes(M+1)}}\)
+because tensoring on the left by \(Y\) preserves composition, identities
+and sums by \dref{unitary-fusion-category}. The number of pairs is
+\(\sum_{t\in A}n_{r(t)}\le (\card A)c\le c^{M+1}\). This induction
+also covers empty index sets or zero summand counts, since the sums
+then have the corresponding empty terms.
+
+For this resolution of \(Y^{\otimes M}\), the map sending \(f\) to
+\((f\gg p_t)_{t\in A}\) is linear from \(\Hom X{Y^{\otimes M}}\) to
+the product of the spaces \(\Hom X{S_{r(t)}}\). It is injective because
+the sum of its components postcomposed with \(u_t\) recovers \(f\).
+The dimension of the product is the sum of the component dimensions,
+so
+\[
+ \dimn{\Hom X{Y^{\otimes M}}}
+ \le \sum_{t\in A}d_{r(t)}
+ \le (\card A)c
+ \le c^{M+1}.
+\]
+In Lean the finite index sets in the induction can be carried as
+\texttt{Fin} types, reindexing the successor family by an equivalence
+with the finite type of pairs.
+
+\texttt{LinearMap.finrank\_le\_finrank\_of\_injective} bounds the source
+dimension by the target dimension, which is the sum of the component
+dimensions by \texttt{Module.finrank\_pi\_fintype}.
