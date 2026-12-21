@@ -66,6 +66,18 @@ Sol, statements checked by the orchestrator, gate at 516 outputs), so 155 module
 `CircleNet` with its predicates and `cell-arc` (271c6fe), are with an independent reviewer
 (`audits/2026-12-21-circle-net.md`).
 
+09:29: rulings so far. (1) `CircleNet`, its predicates, `cell-arc` and `compactly-inside`: accepted with the changes
+of the review; one Lean worker writes them with an example for every predicate. (2) `unit-copies`,
+`central-vacancy`, `unit-site`: accepted (`audits/2026-12-21-unit-site.md`); the review found three errors of our
+lattice reading, none of the source, and they are listed at the top of `briefs/l94-lattice.md`. (3) Complete
+rationality enters as one hypothesis on the supplied net, local rigidity of the line restriction (the conclusion
+of KLM Corollary 39 with Proposition 50, Corollary 51 and conjugates, with transportability of the conjugate);
+`half-line-reflection` is verified as the Lean half of the bridge to modular PCT and is not an input of the core
+star. (4) The truths of the tranche nets: 16 blessed, 1 candidate; every one of the ten inputs without a reference
+upstream now has a source. (5) Layer B: the design note `briefs/l94-layer-b.md` is in; only its first step, the
+Hilbert tensor product and normal maps as general theory, is authorised. Pending: the bank tranche's algebra of
+natural families (`audits/2026-12-21-bank-definitions.md`, review running).
+
 State at 08:50 on 2026-12-21: 152 verified, 2 accepted, 1 prose, 1 open, as at the stop last night. Tobias set the
 north star L94 this morning. The upstream owner was asked for the minimal chain of L94, the standing hypotheses on
 the supplied net, the literature inputs with locators, the definitions that need one fixed form, the stable commits
@@ -497,6 +509,13 @@ actual time is to be stated explicitly, both schedule inequalities kept, and the
 Upstream has no further locators for the ten literature inputs without a reference and no note beyond the reviews
 on L38 §3 and L39 §3; the reach of KLM Corollary 39 is unresolved there, and nobody upstream is working on it. This
 was coordination, not a review and not a change of the register.
+
+2026-12-21, 09:29: upstream was told what the literature says (KLM Corollary 39 covers a reducible representation of
+countably infinite multiplicity by its statement, with a compressed proof of that case; modular PCT (4) is a separate
+assumption of KLM; Definition 8 uses split in the type I form) and which references we found for the inputs
+without one. On a deterministic schedule of cuts in place of the Poisson code of L39, upstream has no record: the
+variant is unexamined there, and no failure is attributed to phases or multiplicity. It stays a question, not a
+plan.
 
 ## carrier: finite selectors, clocks and spectral comparison
 
