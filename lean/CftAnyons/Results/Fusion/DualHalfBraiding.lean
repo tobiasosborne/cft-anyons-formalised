@@ -21,6 +21,21 @@ Module `dual-half-braiding`. A standard pairing lifts to an exact pairing in the
 
 universe v u
 
+namespace CategoryTheory.ExactPairing
+
+open scoped DaggerCategory
+
+/-- For standard pairings the transpose commutes with the adjoint, `(fᵛ)† = (f†)ᵛ`
+(Penneys, Prop. 3.9 (1)). It is the step `dagger_transpose` of `spherical-trace`.
+`module: dual-half-braiding.transpose_dagger` -/
+theorem transpose_dagger {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X Y X' Y' : C}
+    [ExactPairing X X'] [ExactPairing Y Y'] [IsStandard X X'] [IsStandard Y Y'] (f : X ⟶ Y) :
+    (transpose X' Y' f)† = transpose Y' X' f† :=
+  dagger_transpose f
+
+end CategoryTheory.ExactPairing
+
 namespace CategoryTheory.HalfBraiding
 
 open MonoidalCategory ExactPairing
