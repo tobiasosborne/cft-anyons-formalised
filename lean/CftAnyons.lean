@@ -58,6 +58,7 @@ import CftAnyons.Defs.HardcoreMove
 import CftAnyons.Defs.HasWeakLimit
 import CftAnyons.Defs.HeatLimit
 import CftAnyons.Defs.HilbertTensor
+import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
@@ -141,11 +142,13 @@ import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.InnerProductRange
+import CftAnyons.ForMathlib.InnerProductFamily
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
+import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
