@@ -2,18 +2,24 @@ id = "sparse-selector-limit"
 title = "The selector assembly converges at polynomial strength"
 kind = "theorem"
 strand = "carrier"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "aa806dfc04c4f4510fb7b6ba104677da5735f0f285d8613fd8052b59db38bc69"
 rows = ["L15", "L14", "L41"]
 source_files = ["research/sparse-sweep.md", "research/mobile-sweep.md", "research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Carrier.SparseSelectorLimit"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''The limit of L14 §3 (2) in the form L15 §2 and L41 §2 use it, for general word spaces with K1 to K5 as hypotheses, the
 prefix spaces Y_k of L15 (any m ≤ n − 1), δ = n⁻², A₁ = s^54 and A₂ = s^20. The strength s is a free parameter with
-n + log(2 + dim) ≤ s and ‖B‖ ≤ s^6; so s_N = N² of L15 and L41 is allowed (for N large: log dim = O(N log N), and the
-program (Z/δ²)K' on the final head has norm ≤ 2N^4‖K'‖ ≤ 2N^5 ≤ N^12 when ‖K'‖ ≤ N), and so is s_n = n + log(2 + dim) + ‖K_n‖
-of L14 (2), where ‖B‖ ≤ 2n^4‖K_n‖ ≤ s^6. The source's s_N ≥ N + log(2 + dim) + ‖K'‖ is replaced by these two conditions;
+n + log(2 + dim) ≤ s and ‖B‖ ≤ s^6; so s_N = N² of L15 and L41 is allowed (for N large: log dim = O(N log N), and B sums the
+program (Z/δ²)K' over final heads, so ‖B‖ ≤ 2N⁵‖K'‖ ≤ 2N⁶ ≤ s_N⁶ when ‖K'‖ ≤ N), and so is s_n = n + log(2 + dim) + ‖K_n‖
+of L14 (2), where ‖B‖ ≤ 2n⁵k ≤ (n + k)⁶ ≤ s_n⁶ with k = max_q ‖K_{q,n}‖ (review 1, minor 3).
+The binder m ≤ n − 1 is an index bound; the field length of the chart restricts the effective domain to m = 0 or m = n − 1
+(review 1, minor 2). All estimates hold for 0 ≤ m ≤ n − 1.
+The chart for the L15/L41 sparse ring (module unit-chart): mark-relative charts postcomposed at mark j with S_N^j on
+X = ⋂_k Y_k and the identity on its complement; this preserves every Y_k ⊇ X, gives physical coordinates on X, and so
+K4 on X (review 1, repair of the major). The source's s_N ≥ N + log(2 + dim) + ‖K'‖ is replaced by these two conditions;
 ‖K'‖ itself is not needed once ‖B‖ is bounded.
 The outputs are uniform: for given σ, lower bound c₀, trace bound at t/2 and target ε there is n₀ such that every instance of
 size n ≥ n₀ is within ε. This is the sequence statement for every sequence of instances with n → ∞, without a type of
@@ -22,7 +28,8 @@ sequences of word spaces. heat: trace-norm heat convergence (selector-assembly.h
 which is the form (6) of L57 §4 takes from L41 (gap c s_N^18 off the program band). The program K₀ and the embedding D are those
 of selector-assembly; for L41, K₀ = J K' J† with K' of single-offset-program (K5 with equal blocks). The asymptotics follow
 selector-unit-limit (Γ ≥ c s^48, β₁ ≤ 5 s^20, γ ≥ 8 s^18, μ ≥ s^18/2 − s^6, dim ≤ e^s, η → 0 as n → ∞). The hypotheses can hold
-together: unit-clock-code gives an instance for every n. No categorical input enters. Reviewed once.'''
+together: unit-clock-code gives an instance for every n. No categorical input enters. Reviewed once.
+Generalised 2026-12-21: the hop identity is required only on the final code; review 1 of sparse-selector-limit.'''
 
 [[input]]
 kind = "module"
@@ -198,11 +205,11 @@ type = '''{σ : ℝ} (hσ : 0 < σ) {c₀ Mtr t ε : ℝ} (ht : 0 < t) (hε : 0 
       (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
       (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
       (hh : ∀ e, ‖h e‖ ≤ 1) (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
         (blockOp e.src e.tgt (h e)
-          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
             (clockPathWord z (finRotate n j) .idle) =
-          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
       (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
       (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
         ⟪(v' : S), Kpos j v⟫_ℂ)
@@ -246,11 +253,11 @@ type = '''{σ : ℝ} (hσ : 0 < σ) {T₀ ε : ℝ} (hε : 0 < ε) :
       (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
       (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
       (hh : ∀ e, ‖h e‖ ≤ 1) (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
         (blockOp e.src e.tgt (h e)
-          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
             (clockPathWord z (finRotate n j) .idle) =
-          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
       (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
       (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
         ⟪(v' : S), Kpos j v⟫_ℂ)
@@ -292,11 +299,11 @@ type = '''{σ : ℝ} (hσ : 0 < σ) {ε : ℝ} (hε : 0 < ε) :
       (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
       (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
       (hh : ∀ e, ‖h e‖ ≤ 1) (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
         (blockOp e.src e.tgt (h e)
-          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
             (clockPathWord z (finRotate n j) .idle) =
-          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
       (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
       (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
         ⟪(v' : S), Kpos j v⟫_ℂ)

@@ -2,17 +2,17 @@ id = "hopping-compression"
 title = "The hopping compressed to the one-mark kernel"
 kind = "lemma"
 strand = "carrier"
-status = "verified"
-accepted_sha256 = "e8e63c8f1e6d3aa7773d96637742225d57c082c7d00a10a6ca9540c75e042bf2"
+status = "accepted"
+accepted_sha256 = "4f147969ef2d2c8b218ffbc997cb7e5c8f0105177fb10e68ff34e0916bbf53f8"
 rows = ["L10", "L14"]
 source_files = ["research/mobile-selector.md", "research/mobile-sweep.md"]
 source_commit = "f83bc9a"
 lean_module = "CftAnyons.Results.Carrier.HoppingCompression"
 prover = "GPT-6.2 Sol"
 reviewer = ""
-statements_checked = "Claude Opus 5.5, 2026-12-18, 3a9a8b3"
 review_waived = "research/reviews/mobile-selector.md, research/reviews/mobile-sweep.md @ f83bc9a"
-notes = '''L10 §2 after (2), and L14 §3 for the second path: on the clock kernel the compression of G is 2 − Z⁻¹(p_z T_θ + h.c.) ⊗ 1, T_θ the twisted shift. Only the idle components hop, and K4 says how: from the idle word at j to the idle word at j + 1 the hop map acts on f₀ ⊗ v as the identity, and as θ across the seam (j = n − 1). The chart rows are not used; the hop maps, the chart unitaries of the idle words and the clock kernel vectors are.'''
+notes = '''L10 §2 after (2), and L14 §3 for the second path: on the clock kernel the compression of G is 2 − Z⁻¹(p_z T_θ + h.c.) ⊗ 1, T_θ the twisted shift. Only the idle components hop, and K4 says how: from the idle word at j to the idle word at j + 1 the hop map acts on f₀ ⊗ v as the identity, and as θ across the seam (j = n − 1). The chart rows are not used; the hop maps, the chart unitaries of the idle words and the clock kernel vectors are.
+Generalised 2026-12-21: the hop identity is required only on the final code; review 1 of sparse-selector-limit.'''
 
 [[input]]
 kind = "definition"
@@ -148,12 +148,12 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
     (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
     (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
     (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (θ : ℂ) (hθ : ‖θ‖ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
         ((c z).idle (finRotate n j)).symm
-          ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v))) :
+          ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S)))) :
     haveI : NeZero n := ⟨by omega⟩
     ∀ j j' v v', ⟪(c z).kernelVec f₀ g₀ j' v', markHopping p h ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ((if j = j' then 2 else 0 : ℂ) - (((1 + ((n : ℝ) + m) * δ ^ 2)⁻¹ : ℝ) : ℂ) *
