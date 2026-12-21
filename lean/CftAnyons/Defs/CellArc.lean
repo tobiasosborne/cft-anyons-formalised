@@ -1,0 +1,225 @@
+/-
+Copyright (c) 2026 Tobias Osborne. All rights reserved.
+Released under AGPL 3.0 license as described in the file LICENSE.
+Authors: Tobias Osborne
+-/
+module
+
+public import CftAnyons.Defs.MobiusAction
+public import CftAnyons.Defs.CyclicArc
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Algebra.Order.Interval.Set.Monoid
+import Mathlib.Order.Interval.Set.Union
+
+/-! # Equal-cell bins and arcs on the circle -/
+
+@[expose] public section
+
+open Set OnePoint
+
+namespace CftAnyons
+
+/-- The point of the circle at `t` turns counterclockwise from the point `0` of the real chart;
+`t = 1/2` is `∞`; for `|t| < 1/2` it is the finite chart point `tan (π t)`.
+`db: circle-turn-point` -/
+noncomputable def circleTurnPoint (t : ℝ) : OnePoint ℝ :=
+  netCayley.symm (Circle.exp (2 * Real.pi * t))
+
+/-- A point at `t` turns is rotated to `t + s` turns. `db: circle-turn-point` -/
+theorem mobiusRot_smul_circleTurnPoint (s t : ℝ) :
+    mobiusRot (2 * Real.pi * s) • circleTurnPoint t = circleTurnPoint (t + s) := by
+  apply netCayley.injective
+  simp only [netCayley_rot_smul, circleTurnPoint, Homeomorph.apply_symm_apply, mul_add,
+    Circle.exp_add]
+  exact mul_comm _ _
+
+private theorem continuous_turnPoint : Continuous circleTurnPoint :=
+  netCayley.symm.continuous.comp (Circle.exp.continuous.comp (continuous_const.mul continuous_id))
+
+private theorem isOpenMap_turnPoint : IsOpenMap circleTurnPoint := by
+  have he : IsOpenMap Circle.exp := Circle.isCoveringMap_exp.isOpenMap
+  have hπ : 2 * Real.pi ≠ 0 := by positivity
+  exact netCayley.symm.isOpenMap.comp (he.comp (Homeomorph.mulLeft₀ _ hπ).isOpenMap)
+
+private theorem turnPoint_add_nat (t : ℝ) (n : ℕ) :
+    circleTurnPoint (t + n) = circleTurnPoint t := by
+  simp only [circleTurnPoint, mul_add, Circle.exp_add]
+  rw [← Int.cast_natCast, Circle.exp_two_pi_mul_int, mul_one]
+
+private theorem turnPoint_injOn (a : ℝ) : InjOn circleTurnPoint (Ico a (a + 1)) := by
+  intro x hx y hy he
+  have hπ : 0 < 2 * Real.pi := by positivity
+  have hs : InjOn Circle.exp (Ico (2 * Real.pi * a) (2 * Real.pi * (a + 1))) := by
+    apply Circle.exp_injOn_of_forall_sub_mem_Ioo
+    intro u hu v hv
+    exact ⟨by linarith [hu.1, hv.2], by linarith [hu.2, hv.1]⟩
+  apply mul_left_cancel₀ hπ.ne'
+  exact hs ⟨mul_le_mul_of_nonneg_left hx.1 hπ.le, mul_lt_mul_of_pos_left hx.2 hπ⟩
+    ⟨mul_le_mul_of_nonneg_left hy.1 hπ.le, mul_lt_mul_of_pos_left hy.2 hπ⟩
+    (netCayley.symm.injective he)
+
+private theorem turnPoint_image_disjoint {a b : ℝ} (hb : b < a + 1) :
+    Disjoint (circleTurnPoint '' Ico a b) (circleTurnPoint '' Ioo b (a + 1)) := by
+  refine disjoint_left.mpr ?_
+  rintro p ⟨x, hx, rfl⟩ ⟨y, hy, he⟩
+  have hyx := turnPoint_injOn a ⟨(hx.1.trans hx.2.le).trans hy.1.le, hy.2⟩
+    ⟨hx.1, hx.2.trans hb⟩ he
+  exact (hx.2.trans hy.1).ne hyx.symm
+
+private theorem turnPoint_image_Ioo_proper {a b : ℝ} (hab : a < b) (hb : b < a + 1) :
+    IsOpen (circleTurnPoint '' Ioo a b) ∧ IsConnected (circleTurnPoint '' Ioo a b) ∧
+      (interior (circleTurnPoint '' Ioo a b)ᶜ).Nonempty := by
+  refine ⟨isOpenMap_turnPoint _ isOpen_Ioo,
+    (isConnected_Ioo hab).image _ continuous_turnPoint.continuousOn, ?_⟩
+  apply ((nonempty_Ioo.mpr hb).image circleTurnPoint).mono
+  apply interior_maximal _ (isOpenMap_turnPoint _ isOpen_Ioo)
+  exact ((turnPoint_image_disjoint hb).mono_left (image_mono Ioo_subset_Ico_self)).subset_compl_left
+
+private theorem closure_turnPoint_image_Ioo {a b : ℝ} (hab : a < b) :
+    closure (circleTurnPoint '' Ioo a b) = circleTurnPoint '' Icc a b := by
+  apply subset_antisymm
+  · exact (isCompact_Icc.image continuous_turnPoint).isClosed.closure_subset_iff.mpr
+      (image_mono Ioo_subset_Icc_self)
+  · rw [← closure_Ioo hab.ne]
+    exact image_closure_subset_closure_image continuous_turnPoint
+
+private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
+    interior (circleTurnPoint '' Ico a b) = circleTurnPoint '' Ioo a b := by
+  apply subset_antisymm _ (interior_maximal (image_mono Ioo_subset_Ico_self)
+    (isOpenMap_turnPoint _ isOpen_Ioo))
+  intro p hp
+  obtain ⟨x, hx, rfl⟩ := interior_subset hp
+  refine ⟨x, ⟨lt_of_le_of_ne hx.1 ?_, hx.2⟩, rfl⟩
+  intro he
+  subst x
+  have hsub : circleTurnPoint '' Ioo b (a + 1) ⊆ (interior (circleTurnPoint '' Ico a b))ᶜ :=
+    ((turnPoint_image_disjoint hb).mono_left interior_subset).subset_compl_left
+  have hclosure := closure_minimal hsub isOpen_interior.isClosed_compl
+  rw [closure_turnPoint_image_Ioo hb] at hclosure
+  have hmem := hclosure (mem_image_of_mem circleTurnPoint (right_mem_Icc.mpr hb.le))
+  have hperiod : circleTurnPoint (a + 1) = circleTurnPoint a := by
+    simpa only [Nat.cast_one] using turnPoint_add_nat a 1
+  rw [hperiod] at hmem
+  exact hmem hp
+
+private theorem turn_bounds {M k : ℕ} [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
+    (j.val : ℝ) / M < ((j.val + k : ℕ) : ℝ) / M ∧
+      ((j.val + k : ℕ) : ℝ) / M < (j.val : ℝ) / M + 1 := by
+  have hM : 0 < (M : ℝ) := by exact_mod_cast NeZero.pos M
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have hkM' : (k : ℝ) < M := by exact_mod_cast hkM
+  push_cast
+  constructor
+  · exact div_lt_div_of_pos_right (lt_add_of_pos_right _ hk') hM
+  · rw [add_div, add_lt_add_iff_left, div_lt_one hM]
+    exact hkM'
+
+/-- The half-open bin of cell `i` on a ring of `M` cells: the points at turns in
+`[i/M, (i+1)/M)`. `db: cell-bin` -/
+noncomputable def cellBin (M : ℕ) [NeZero M] (i : ZMod M) : Set (OnePoint ℝ) :=
+  circleTurnPoint '' Ico ((i.val : ℝ) / M) (((i.val + 1 : ℕ) : ℝ) / M)
+
+/-- The open arc of `k` consecutive cells `j, …, j + k - 1` on a ring of `M` equal cells, cell `i`
+occupying the turns `[i/M, (i+1)/M)`: the points at turns in `(j/M, (j+k)/M)`.
+`db: cell-arc` -/
+noncomputable def cellArc (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
+    ProperArc :=
+  ⟨circleTurnPoint '' Ioo ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M),
+    by
+      exact turnPoint_image_Ioo_proper (turn_bounds j hk hkM).1 (turn_bounds j hk hkM).2⟩
+
+-- Reducing a cell index modulo M subtracts an integer number of turns from both endpoints.
+private theorem div_index_mod (M n k : ℕ) [NeZero M] :
+    ((n + k : ℕ) : ℝ) / M = ((n % M + k : ℕ) : ℝ) / M + (n / M : ℕ) := by
+  have hM : (M : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne M
+  have hn : (n : ℝ) = (n % M : ℕ) + (M : ℝ) * (n / M : ℕ) := by
+    exact_mod_cast (Nat.mod_add_div n M).symm
+  push_cast
+  rw [hn]
+  field_simp
+  ring
+
+private theorem div_index_mod_start (M n : ℕ) [NeZero M] :
+    (n : ℝ) / M = (n % M : ℕ) / (M : ℝ) + (n / M : ℕ) := by
+  simpa only [Nat.add_zero] using div_index_mod M n 0
+
+private theorem image_turnPoint_shift_nat (s : Set ℝ) (q : ℕ) :
+    circleTurnPoint '' ((fun t : ℝ ↦ t + (q : ℝ)) '' s) = circleTurnPoint '' s := by
+  simp only [image_image, turnPoint_add_nat]
+
+private theorem cellBin_natCast (M n : ℕ) [NeZero M] :
+    circleTurnPoint '' Ico ((n : ℝ) / M) (((n + 1 : ℕ) : ℝ) / M) = cellBin M (n : ZMod M) := by
+  rw [cellBin, ZMod.val_natCast, div_index_mod_start M n, div_index_mod M n 1,
+    ← image_add_const_Ico, image_turnPoint_shift_nat]
+
+private theorem turnPoint_Ioo_natCast (M n k : ℕ) [NeZero M] :
+    circleTurnPoint '' Ioo ((n : ℝ) / M) (((n + k : ℕ) : ℝ) / M) =
+      circleTurnPoint '' Ioo (((n : ZMod M).val : ℝ) / M)
+        ((((n : ZMod M).val + k : ℕ) : ℝ) / M) := by
+  rw [ZMod.val_natCast, div_index_mod_start M n, div_index_mod M n k,
+    ← image_add_const_Ioo, image_turnPoint_shift_nat]
+
+private theorem union_cellBins (M k : ℕ) [NeZero M] (j : ZMod M) :
+    (⋃ i ∈ cyclicArc M k j, cellBin M i) =
+      circleTurnPoint '' Ico ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M) := by
+  let a (r : ℕ) : ℝ := ((j.val + r : ℕ) : ℝ) / M
+  have ha : Monotone a := by
+    intro r s hrs
+    dsimp [a]
+    gcongr
+  have hunion : (⋃ r ∈ Finset.range k, Ico (a r) (a (r + 1))) = Ico (a 0) (a k) := by
+    apply subset_antisymm _ (Ico_subset_biUnion_Ico k a)
+    exact iUnion₂_subset fun r hr ↦ Ico_subset_Ico (ha (Nat.zero_le r))
+      (ha (Finset.mem_range.mp hr))
+  change _ = circleTurnPoint '' Ico (a 0) (a k)
+  rw [← hunion]
+  simp only [image_iUnion]
+  have hbin (r : ℕ) : circleTurnPoint '' Ico (a r) (a (r + 1)) = cellBin M (j + (r : ZMod M)) := by
+    simpa only [a, Nat.add_assoc, Nat.cast_add (R := ZMod M), ZMod.natCast_zmod_val] using
+      cellBin_natCast M (j.val + r)
+  simp only [hbin]
+  ext p
+  simp only [mem_iUnion, mem_cyclicArc, Finset.mem_range]
+  exact ⟨fun ⟨i, ⟨r, hr, hir⟩, hp⟩ ↦ ⟨r, hr, hir ▸ hp⟩,
+    fun ⟨r, hr, hp⟩ ↦ ⟨j + (r : ZMod M), ⟨r, hr, rfl⟩, hp⟩⟩
+
+private theorem rotate_turnPoint_image (s : ℝ) (S : Set ℝ) :
+    (mobiusRot (2 * Real.pi * s) • ·) '' (circleTurnPoint '' S) =
+      circleTurnPoint '' ((fun t : ℝ ↦ t + s) '' S) := by
+  simp only [image_image, mobiusRot_smul_circleTurnPoint]
+
+private theorem div_index_succ (M n : ℕ) :
+    (n : ℝ) / M + 1 / M = ((n + 1 : ℕ) : ℝ) / M := by
+  rw [Nat.cast_add, Nat.cast_one, add_div]
+
+/-- The arc of a run is the interior of the union of its half-open bins. `db: cell-arc` -/
+theorem coe_cellArc_eq_interior (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
+    (cellArc M k j hk hkM : Set (OnePoint ℝ)) = interior (⋃ i ∈ cyclicArc M k j, cellBin M i) := by
+  rw [union_cellBins, interior_turnPoint_image_Ico (turn_bounds j hk hkM).2]
+  rfl
+
+/-- The closure of the arc of a run is the image of the closed turn interval. `db: cell-arc` -/
+theorem closure_cellArc (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
+    closure (cellArc M k j hk hkM : Set (OnePoint ℝ)) =
+      circleTurnPoint '' Icc ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M) :=
+  closure_turnPoint_image_Ioo (turn_bounds j hk hkM).1
+
+/-- Rotation by one cell moves each bin to the next one, also across the seam. `db: cell-bin` -/
+theorem mobiusRot_smul_cellBin (M : ℕ) [NeZero M] (i : ZMod M) :
+    (mobiusRot (2 * Real.pi * (1 / M)) • ·) '' cellBin M i = cellBin M (i + 1) := by
+  rw [cellBin, rotate_turnPoint_image, image_add_const_Ico, div_index_succ, div_index_succ,
+    cellBin_natCast, Nat.cast_add, Nat.cast_one, ZMod.natCast_zmod_val]
+
+/-- Rotation by one cell moves the arc by one cell, also across the seam. `db: cell-arc` -/
+theorem mobiusRot_smul_cellArc (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
+    mobiusRot (2 * Real.pi * (1 / M)) • cellArc M k j hk hkM = cellArc M k (j + 1) hk hkM := by
+  apply ProperArc.ext
+  rw [coe_mobius_smul_arc]
+  change (mobiusRot (2 * Real.pi * (1 / M)) • ·) ''
+      (circleTurnPoint '' Ioo ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M)) =
+    circleTurnPoint '' Ioo (((j + 1).val : ℝ) / M) ((((j + 1).val + k : ℕ) : ℝ) / M)
+  rw [rotate_turnPoint_image, image_add_const_Ioo, div_index_succ, div_index_succ,
+    show j.val + k + 1 = j.val + 1 + k by omega, turnPoint_Ioo_natCast,
+    Nat.cast_add, Nat.cast_one, ZMod.natCast_zmod_val]
+
+end CftAnyons

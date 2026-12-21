@@ -2,8 +2,8 @@ id = "half-line-reflection"
 title = "Two half-sided translation groups reflected by one antiunitary reflect the half-line algebras"
 kind = "lemma"
 strand = "nets"
-status = "accepted"
-accepted_sha256 = "ab387bfe911090d2f072bc4f11f8efe935c7ee20a6226cfc33aae1202c62510f"
+status = "verified"
+accepted_sha256 = "ef1a0ccf3edbabdc3bb1cdcb9e7d88321848b52468c34ead9efa465ae5ef0dcc"
 rows = ["L76"]
 source_files = ["research/rational-time-zero.md", "research/reviews/rational-time-zero.md"]
 source_commit = "a19ec78"
@@ -11,6 +11,7 @@ review_waived = "research/reviews/rational-time-zero.md @ a19ec78"
 lean_module = "CftAnyons.Results.Nets.HalfLineReflection"
 prover = "GPT-6.2 Sol (high)"
 reviewer = ""
+statements_checked = "Claude Opus 5.5, 2026-12-21, 3484548"
 notes = '''L76 §2 (continuum module 1 of briefs/l94-continuum.md), on abstract data. The source applies Borchers'
 theorem (Longo, Lectures II, Thm 6.3.1) to the two half-sided inclusions to get JU_±(s)J = U_±(−s), and Tomita's
 theorem with single-interval duality to get JMJ = M′ = B((−∞,0)). Here these conclusions are hypotheses (`hUp`,
@@ -23,7 +24,9 @@ the group property of T would. `interval` is the step "J implements x ↦ −x o
 intersection form B((a,b)) = B((a,∞)) ∩ B((−∞,b)), which line-interval-duality supplies. `reflection_at` is
 "translating J gives the same assertion about each endpoint": conjugation by T(c)JT(−c), written as
 X ↦ T(c)·J(T(−c)XT(c))J⁻¹·T(−c), sends Bp a to Bm (2c−a); that this is the modular conjugation of B((c,∞)) is not
-claimed here. The argument is L76 §2 unchanged, at most 20 steps, no literature truth: review waived.'''
+claimed here. `reflection_at_interval` (added at the advisor's request, 2026-12-21) is the form that becomes KLM (4)
+for the line net when instantiated; it needs T(s)T(−s) = 1 (hypothesis `hT`), because the image of an intersection
+under X ↦ T(s)XT(−s) is the intersection of the images only when that map is injective. The argument is L76 §2 unchanged, at most 20 steps, no literature truth: review waived.'''
 
 [[input]]
 kind = "definition"
@@ -115,3 +118,23 @@ type = '''(J : H ≃ₗᵢ⋆[ℂ] H) (Up Um : ℝ → H →L[ℂ] H)
           (J.symm : H →SL[starRingEnd ℂ] H) * (Up (-c) * Um c)) '' Bp a = Bm (2 * c - a)'''
 statement = '''In the setting of right, for all real $c$ and $a$ the map $X\mapsto T(c)\,J\,T(-c)XT(c)\,J^{-1}\,T(-c)$ sends $B_+(a)$ onto $B_-(2c-a)$. When $T$ is a unitary group this is conjugation by the antiunitary $T(c)JT(-c)$, which thus implements $x\mapsto2c-x$ on half-lines; in particular it sends $B_+(c)$ onto $B_-(c)$.'''
 lean = "CftAnyons.halfLine_reflection_at"
+
+[[output]]
+name = "reflection_at_interval"
+type = '''(J : H ≃ₗᵢ⋆[ℂ] H) (Up Um : ℝ → H →L[ℂ] H)
+    (hUp : ∀ s, ((J : H →SL[starRingEnd ℂ] H).comp (Up s)).comp (J.symm : H →SL[starRingEnd ℂ] H) = Up (-s))
+    (hUm : ∀ s, ((J : H →SL[starRingEnd ℂ] H).comp (Um s)).comp (J.symm : H →SL[starRingEnd ℂ] H) = Um (-s))
+    (hT : ∀ s, Up s * Um (-s) * (Up (-s) * Um s) = 1)
+    (M : VonNeumannAlgebra H)
+    (hTomita : (fun X ↦ ((J : H →SL[starRingEnd ℂ] H).comp X).comp (J.symm : H →SL[starRingEnd ℂ] H)) ''
+      (M : Set (H →L[ℂ] H)) = (M.commutant : Set (H →L[ℂ] H)))
+    (Bp Bm : ℝ → Set (H →L[ℂ] H)) (hBp : Bp 0 = M) (hHaag : Bm 0 = M.commutant)
+    (hp : ∀ s a, (fun X ↦ Up s * Um (-s) * X * (Up (-s) * Um s)) '' Bp a = Bp (a + s))
+    (hm : ∀ s b, (fun X ↦ Up s * Um (-s) * X * (Up (-s) * Um s)) '' Bm b = Bm (b + s))
+    (c a b : ℝ) :
+    (fun X ↦ Up c * Um (-c) *
+        ((J : H →SL[starRingEnd ℂ] H).comp (Up (-c) * Um c * X * (Up c * Um (-c)))).comp
+          (J.symm : H →SL[starRingEnd ℂ] H) * (Up (-c) * Um c)) '' (Bp a ∩ Bm b) =
+      Bp (2 * c - b) ∩ Bm (2 * c - a)'''
+statement = '''In the setting of right, assume moreover $T(s)T(-s)=\one$ for every real $s$. Then for all real $c,a,b$ the map $X\mapsto T(c)\,J\,T(-c)XT(c)\,J^{-1}\,T(-c)$ sends $B_+(a)\cap B_-(b)$ onto $B_+(2c-b)\cap B_-(2c-a)$. With $B((a,b))=B_+(a)\cap B_-(b)$ and $T(c)JT(-c)$ the modular conjugation of $B((c,\infty))$ (Tomita's theorem with covariance, the truth tomita-modular-commutant-covariance, applied where the hypotheses are discharged), this is KLM's modular PCT (4) for the line net, the truth klm-modular-pct: reflection about $c$ carries $B((a,b))$ to $B((2c-b,2c-a))$.'''
+lean = "CftAnyons.halfLine_reflection_at_interval"
