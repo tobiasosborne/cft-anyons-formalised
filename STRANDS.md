@@ -115,6 +115,25 @@ Lean declarations always were, so no module is reopened; the truth `mathlib-self
 (`net-dynamics`, `cyclic-vector-code`, `finite-spin-tower` with the bin definitions, 8eb7832), review running
 (`audits/2026-12-21-finite-spin-interfaces.md`). The assembly tranche starts when it is ruled on.
 
+10:00: every interface of the L94 line is ruled on. (12) Bins, circuits, `net-dynamics`, `cyclic-vector-code` and
+`finite-spin-tower`: accepted with the changes of `audits/2026-12-21-finite-spin-interfaces.md`. The review compared
+every field with L39 and L40 and with what L41, L42 and L57 consume, and checked the signs on a two-level plane-wave
+tower (right shift `e^{+2πi/n}`, real time `+itK`). Changes: the prose of `net-dynamics` loses the Casimir shift
+(the generator has vacuum energy zero); `depth` and `width` become fields instead of 16 and 14; the bin rules and
+the isometry of every circuit are proved with the definitions; the plane-wave tower becomes a Lean example. No new
+fields: commutation of the cutoffs with all rotations and with the heat are outputs of `finite-spin-tower-exists`,
+and the schedule with the repadding for L57 §4 belongs to the assembly. `briefs/l94.md` has the table of rulings
+and nine notes for the assembly, collected from the seven reports. The assembly tranche is not started: Claude is
+on pace, and its first modules need the definitions of the other tranches in Lean on main.
+
+10:15: the build queue was the bottleneck (advisor). A merge held the landing lock for a quarter of an hour, and
+every landing timed out behind it, because the merge gate, every worker's `check.sh` and every statement check
+queued for one reserved slot while the four general slots were idle; the caps dated from the rule of two
+subagents. Now: six worker slots, three for the short elaborations of orchestrators, one for the holder of the
+landing lock with eight threads (`lean/scripts/lake.sh`, `check.sh`), and the slice at 24 cores and 34 GB
+(`lean/infra/cftaf-lean.slice`; the machine has 64 cores and 62 GB, and was at load 5). The queued calls were let
+through by hand. Worktrees older than this entry keep the old scripts until they take the two files from main.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
