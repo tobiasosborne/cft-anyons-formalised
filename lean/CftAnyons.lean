@@ -103,6 +103,7 @@ import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.SmearedProbe
 import CftAnyons.Defs.SmoothDomain
+import CftAnyons.Defs.SparseClock
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralMultiplier
@@ -288,6 +289,12 @@ import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Carrier.TwoStageHeat
+import CftAnyons.Results.Carrier.UnitChart
+import CftAnyons.Results.Carrier.UnitChart.Edges
+import CftAnyons.Results.Carrier.UnitChart.PairMap
+import CftAnyons.Results.Carrier.UnitChart.Payloads
+import CftAnyons.Results.Carrier.UnitChart.Program
+import CftAnyons.Results.Carrier.UnitChart.Rotation
 import CftAnyons.Results.Carrier.UnitClockCode
 import CftAnyons.Results.Carrier.UnitCodeRing
 import CftAnyons.Results.Carrier.UnitCodeSector
