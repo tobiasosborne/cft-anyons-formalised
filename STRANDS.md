@@ -78,6 +78,20 @@ upstream now has a source. (5) Layer B: the design note `briefs/l94-layer-b.md` 
 Hilbert tensor product and normal maps as general theory, is authorised. Pending: the bank tranche's algebra of
 natural families (`audits/2026-12-21-bank-definitions.md`, review running).
 
+09:40: rulings, continued. (6) The bank definitions (punctures with a standard pairing, the ℓ² sum over punctures,
+the star algebra of natural families, arc subalgebras, gathering and the transports, the site as a hypothesis):
+accepted with all changes of `audits/2026-12-21-bank-definitions.md`. Three were errors of the draft: both rotations
+must use the bank's standard pairing (an arbitrary pairing rescales the norm), the cut needs p ≤ M or the lifted
+count, and `Defs/` may not import `Results/`, so the definition imposes its equations on T and T† and the simpler
+characterisations go to a rules file. One Lean worker writes the definitions, then the three bank modules follow.
+Pending, each with an independent review running: the five definitions of local rigidity
+(`audits/2026-12-21-local-rigidity.md`; the advisor's reading found that the drafted normality field is
+norm-to-strong continuity, which is empty, and the entry's strong-to-strong form is the intended one) and the local
+observable tower of the tranche limit (`audits/2026-12-21-local-tower.md`; eventual angular locality as the field
+instead of summable collars is the advisor's provisional view). Merged since 09:29: `CircleNet` with `cell-arc`
+(5f02d11), `half-line-reflection` and `vacuum-from-conjugate` (dbdd7e7), `single-offset-program` (4ced133),
+`dual-half-braiding` (fd58307). Modules: 157 verified, 14 accepted, 4 draft, 0 prose, 9 open.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
