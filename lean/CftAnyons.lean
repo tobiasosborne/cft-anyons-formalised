@@ -259,6 +259,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
@@ -285,6 +286,7 @@ import CftAnyons.Results.Carrier.TwoStageHeat
 import CftAnyons.Results.Carrier.UnitClockCode
 import CftAnyons.Results.Carrier.UnitCodeRing
 import CftAnyons.Results.Carrier.UnitCodeSector
+import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
