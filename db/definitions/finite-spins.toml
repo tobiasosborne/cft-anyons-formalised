@@ -197,3 +197,14 @@ lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary 
   adjoint_lift : ∀ I J h a k, (lift I J h a k)† = lift I J h (star a) k
   tendsto_lift : ∀ I J h a ξ,
     Tendsto (fun k ↦ ‖lift I J h a k (T k ξ) - T k ((a : H →L[ℂ] H) ξ)‖) atTop (𝓝 0)'''
+
+[[definition]]
+id = "alphabet-projection"
+term = "projection onto the words of a sub-alphabet"
+statement = '''Let $E$ have an orthonormal basis $(e_w)$ indexed by the words $w\colon\iota\to\beta$, and $S\subseteq\beta$. The alphabet projection $Q_S$ is the orthogonal projection \dref{projection} onto the closed span of the $e_w$ with every letter $w_i$ in $S$. For finite $\iota$ it is $q_S^{\otimes\iota}$ with $q_S$ the projection of one bin onto the span of the letters in $S$.'''
+notes = '''L40 §1: the projection Q_k onto S_k^{⊗n} with the same subspace S_k at every bin; in the word model the subspace is spanned by a sub-alphabet. It commutes with the shift and compresses supported operators to supported operators (rules in bin-support's file).'''
+lean = "CftAnyons.alphabetProjection"
+lean_status = "todo"
+uses = ["projection", "bin-support"]
+lean_form = '''noncomputable def alphabetProjection (b : HilbertBasis (ι → β) ℂ E) (S : Set β) : E →L[ℂ] E :=
+  (Submodule.span ℂ (b '' {w | ∀ i, w i ∈ S})).topologicalClosure.starProjection'''
