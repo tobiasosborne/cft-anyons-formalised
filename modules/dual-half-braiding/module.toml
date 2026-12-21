@@ -1,0 +1,90 @@
+id = "dual-half-braiding"
+title = "The dual of an object of the unitary centre"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["W18"]
+source_files = ["research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.DualHalfBraiding"
+prover = ""
+reviewer = ""
+notes = '''Lemma 0 of W18 (periodic-bank.md, Section 2 and its proof in Section 3), with its input Penneys, Prop. 3.9 (1).
+The dagger property of the transpose (output transpose_dagger) is proved from spherical-trace.transpose, not taken from the
+literature, so the module has no truth input. Differences from the source. (1) The half-braiding on $E'$ is given by the
+formula of the proof, $e'_X=(\adj{R_E}\otimes\one_{XE'})(\one_{E'}\otimes e_X^{-1}\otimes\one_{E'})(\one_{E'X}\otimes\bar R_E)$, which
+needs no dual of $X$. That it equals the transpose of $e_{X'}$ for a standard dual $X'$ of $X$ is a step of the proof, not an
+output. (2) Only the pairing of $E$ with $E'$ is assumed standard. (3) "It is the dual in $Z(\mathcal C)$" is stated as an exact
+pairing in the unitary centre whose evaluation and coevaluation have the given underlying morphisms $\adj{R_E}$ and $\bar R_E$; so
+$R_E$ and $\bar R_E$ are morphisms of the centre, and so are their adjoints. In Lean $R_E=$ (ε_ E E')† and $\bar R_E=$ η_ E E'.
+Mathlib's categories are not strict; associators and unitors are suppressed in the prose and written with ⊗≫ in Lean.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "transpose"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "module"
+name = "transpose"
+ref = "spherical-trace.transpose"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ f : X ⟶ Y, Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
+  (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+
+[[input]]
+kind = "module"
+name = "standard_duals"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
+
+[[output]]
+name = "transpose_dagger"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → ∀ f : X ⟶ Y, (transpose X' Y' f)† = transpose Y' X' f†'''
+statement = '''For standard solutions of $X$ and $Y$ and $f\colon X\to Y$, $\adj{(\transpose{f})}=\transpose{(\adj f)}$
+(Penneys, Prop. 3.9 (1)).'''
+lean = "CategoryTheory.ExactPairing.dagger_transpose"
+
+[[output]]
+name = "dual"
+type = '''∀ {E E' : C} (e : HalfBraiding E) (he : e.IsUnitary) [ExactPairing E E'] [IsStandard E E'],
+  ∃ (e' : HalfBraiding E') (he' : e'.IsUnitary),
+    (∀ X : C, (e'.β X).hom = 𝟙 _ ⊗≫ (E' ⊗ X) ◁ η_ E E' ⊗≫ E' ◁ (e.β X).inv ▷ E' ⊗≫
+      ε_ E E' ▷ (X ⊗ E') ⊗≫ 𝟙 _) ∧
+    ∃ P : ExactPairing (⟨⟨E, e⟩, he⟩ : (Center.isUnitary C).FullSubcategory) ⟨⟨E', e'⟩, he'⟩,
+      P.coevaluation.hom.f = η_ E E' ∧ P.evaluation.hom.f = ε_ E E''''
+statement = '''Let $(E,e)$ have a unitary half-braiding and let the solution $(R_E,\bar R_E)$ for $E$ and $E'$ be standard. Then
+$e'_X=(\adj{R_E}\otimes\one_{XE'})(\one_{E'}\otimes e_X^{-1}\otimes\one_{E'})(\one_{E'X}\otimes\bar R_E)$, for all objects $X$, is a
+unitary half-braiding on $E'$, and $\bar R_E\colon1\to E\otimes E'$ and $\adj{R_E}\colon E'\otimes E\to1$ are morphisms of the
+unitary centre that solve the conjugate equations there. So $(E',e')$ is a dual of $(E,e)$ in the unitary centre.'''
+lean = "CategoryTheory.HalfBraiding.exists_dual"
