@@ -53,7 +53,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [banded-factorisation](modules/banded-factorisation/module.toml) | A banded unitary on a finite line is two layers of local unitary blocks | W9 | anchored-completion | none | verified (Lamport review waived) |
 | [bank-gathering](modules/bank-gathering/module.toml) | The gathering map of a slot word: unitarity, slide lemma, vacuum slice and padding | W10 | none | none | verified |
 | [bank-cut-independence](modules/bank-cut-independence/module.toml) | The transport of a periodic bank: unitarity, naturality and independence of the cut | W18 | bank-gathering, ring-locality, ring-rotation-power, spherical-trace, standard-duals-exist | none | verified |
-| [bank-embedding](modules/bank-embedding/module.toml) | The unital embedding of natural families of a periodic bank | W18 | bank-cut-independence, spherical-trace | none | accepted |
+| [bank-embedding](modules/bank-embedding/module.toml) | The unital embedding of natural families of a periodic bank | W18 | bank-cut-independence, ring-locality, spherical-trace | none | accepted |
 | [bank-layout](modules/bank-layout/module.toml) | The merged cell layout is a bijection with bounded offsets and adjacent filled pairs | W42, W43 | none | none | verified (Lamport review waived) |
 | [bank-locality](modules/bank-locality/module.toml) | The bank embedding on the vacancy slice and on arcs | W18 | bank-cut-independence, bank-embedding, bank-gathering, ring-locality | none | open |
 | [bare-rotation-limit](modules/bare-rotation-limit/module.toml) | Powers of the stage rotations converge to the rotation of the limit on physical vectors | L42 | none | none | verified (Lamport review waived) |
@@ -497,6 +497,7 @@ graph BT
   spherical-trace --> bank-cut-independence
   standard-duals-exist --> bank-cut-independence
   bank-cut-independence --> bank-embedding
+  ring-locality --> bank-embedding
   spherical-trace --> bank-embedding
   bank-cut-independence --> bank-locality
   bank-embedding --> bank-locality
