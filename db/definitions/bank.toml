@@ -1,6 +1,7 @@
 # Natural families over the unitary centre, arc subalgebras and the periodic bank of W18 (with W10 (3)-(5)).
 # Tranche "bank", strand "fusion". Ruling 3 of briefs/l94.md: no semisimplicity of the centre. The Lean drafts
-# (lean_status "todo") elaborate; they are in scratch/bank/Defs.lean of the main checkout until the advisor rules.
+# (lean_status "todo") elaborate; the binding draft is scratch/bank/Defs2.lean of the main checkout (ruled 2026-12-21 after the review
+# audits/2026-12-21-bank-definitions.md). Characterisations that need verified modules are in the rules file.
 
 [[definition]]
 id = "standard-puncture"
@@ -22,7 +23,8 @@ uses = ["standard-puncture", "one"]
 [[definition]]
 id = "puncture-tensor"
 term = "tensor product of a puncture with an object of the unitary centre"
-statement = '''For a puncture $(z,a')$, an object $w$ of the unitary centre and a solution for $F(w)$ and $w'$ such that the nested solution for $F(z)\otimes F(w)$ and $w'\otimes a'$ is standard, the puncture $(z\otimes w,\ w'\otimes a')$ with the nested solution.'''
+statement = '''For a puncture $(z,a')$, an object $w$ of the unitary centre, a solution for $F(w)$ and $w'$, and a proof that the nested solution for $F(z)\otimes F(w)$ and $w'\otimes a'$ is standard, the puncture $(z\otimes w,\ w'\otimes a')$ with the nested solution.'''
+notes = '''The standardness is an explicit argument, so that a caller names the solution it refers to. It holds when both solutions are standard (spherical-trace.nested).'''
 lean = "CategoryTheory.Center.Puncture.tensor"
 lean_status = "todo"
 uses = ["standard-puncture", "standard-solution"]
@@ -38,19 +40,28 @@ uses = ["standard-puncture", "ring-hilbert-space", "ring-space"]
 [[definition]]
 id = "puncture-block"
 term = "block of an operator on the Hilbert sum"
-statement = '''For a bounded operator $T$ on the Hilbert sum \dref{puncture-sum} and punctures $p,q$, the linear map $\Kz{q}{n}\to\Kz{p}{n}$, $f\mapsto(T\,\iota_qf)_p$, where $\iota_q$ is the inclusion of the summand $q$.'''
+statement = '''For a bounded operator $T$ on the Hilbert sum \dref{puncture-sum} and punctures $p,q$, the bounded operator $\Kz{q}{n}\to\Kz{p}{n}$, $f\mapsto(T\,\iota_qf)_p$, where $\iota_q$ is the inclusion of the summand $q$ and $(\cdot)_p$ the evaluation at $p$.'''
 lean = "CategoryTheory.Center.block"
 lean_status = "todo"
 uses = ["puncture-sum"]
 
 [[definition]]
-id = "natural-family-algebra"
-term = "algebra of natural families"
-statement = '''$\NatFam{n}$ is the set of bounded operators $T$ on the Hilbert sum \dref{puncture-sum} whose blocks \dref{puncture-block} $T_{pq}$ vanish for $p\ne q$ and whose diagonal blocks $T_p=T_{pp}$ are natural: $T_p(f\circ F(\varphi))=T_q(f)\circ F(\varphi)$ for all punctures $p,q$, every morphism $\varphi\colon p\to q$ of the unitary centre and every $f\in\Kz{q}{n}$. It is a closed unital $*$-subalgebra of the bounded operators, hence a unital C*-algebra. Equivalently, a uniformly bounded family $(T_p)$ of operators on the ring spaces of all punctures, natural under precomposition with morphisms of the centre, with the supremum norm.'''
-notes = '''W18 §1 defines $\mathfrak A_n=\bigoplus_wB(K_{w,n})$ over the simple objects $w$ of the centre, which needs the centre to be semisimple. Ruling 3 of briefs/l94.md replaces it by all natural bounded families over all objects of the unitary centre, which needs no semisimplicity. The Hilbert sum is used instead of the $\ell^\infty$ product of the operator algebras because Mathlib's unital structure on $\ell^\infty$ needs $\|1\|=1$ in every factor, which fails for a zero ring space. Closedness under the adjoint uses cyclicity of the trace for standard solutions (spherical-trace.cyclic) and that adjoints of morphisms of the unitary centre are morphisms of the centre.'''
-lean = "CategoryTheory.Center.naturalFamilyAlgebra"
+id = "natural-family"
+term = "natural family"
+statement = '''A bounded operator $T$ on the Hilbert sum \dref{puncture-sum} is a natural family if its blocks \dref{puncture-block} $T_{pq}$ vanish for $p\ne q$ and its diagonal blocks $T_p=T_{pp}$ are natural: $T_p(f\circ F(\varphi))=T_q(f)\circ F(\varphi)$ for all punctures $p,q$, every morphism $\varphi\colon p\to q$ of the unitary centre and every $f\in\Kz{q}{n}$.'''
+lean = "CategoryTheory.Center.IsNaturalFamily"
 lean_status = "todo"
 uses = ["puncture-sum", "puncture-block", "unitary-centre", "ring-space"]
+
+[[definition]]
+id = "natural-family-algebra"
+term = "algebra of natural families"
+statement = '''$\NatFam{n}$ is the set of bounded operators $T$ on the Hilbert sum \dref{puncture-sum} such that $T$ and $\adj T$ are natural families \dref{natural-family}. It is a closed unital $*$-subalgebra of the bounded operators, hence a unital C*-algebra. Rule: $T\in\NatFam{n}$ if and only if $T$ is a natural family. Equivalently, a uniformly bounded family $(T_p)$ of operators on the ring spaces of all punctures, natural under precomposition with morphisms of the centre, with the norm $\sup_p\norm{T_p}$.'''
+notes = '''W18 §1 defines $\mathfrak A_n=\bigoplus_wB(K_{w,n})$ over the simple objects $w$ of the centre, which needs the centre to be semisimple. Ruling 3 of briefs/l94.md replaces it by all natural bounded families over all objects of the unitary centre, which needs no semisimplicity. The Hilbert sum is used instead of the $\ell^\infty$ product of the operator algebras because Mathlib's unital structure on $\ell^\infty$ needs $\|1\|=1$ in every factor, which fails for a zero ring space. The condition on $\adj T$ makes the closure proofs independent of Results/. That it follows from the condition on $T$ (cyclicity of the trace for standard solutions, spherical-trace.cyclic, and adjoints of morphisms of the unitary centre) is the rule, proved in the rules file together with the norm as the supremum of the block norms.'''
+lean = "CategoryTheory.Center.naturalFamilyAlgebra"
+lean_status = "todo"
+rules = "CftAnyons.Results.Fusion.NaturalFamilyRules"
+uses = ["natural-family", "puncture-sum", "adjoint"]
 
 [[definition]]
 id = "neutral-projection"
@@ -63,11 +74,12 @@ uses = ["natural-family-algebra", "unit-puncture", "bounded-operators"]
 [[definition]]
 id = "arc-subalgebra"
 term = "arc subalgebra"
-statement = '''For a standard solution for $Y$ and $Y'$, $m+n=M$ and $j\in\ZZ$, $\ArcAlg{M}{I}$ for the arc $I$ of the $m$ cells $j,\dots,j+m-1$ (mod $M$) is the set of $T\in\NatFam{M}$ for which some $B\in\End{Y^{\otimes m}}$ satisfies $T_p=B_{[j]}$ \dref{arc-operator} on the ring space of every puncture $p$. It is a $*$-subalgebra of $\NatFam{M}$.'''
-notes = '''W18 §1 and A2 (1): $\mathcal A_n(I)=U^{j-1}(\End{Y^{\otimes m}}\otimes1)U^{1-j}\subset\mathfrak A_n$. Here the arc starts at cell $j$ in the numbering of arc-operator. Membership in $\NatFam{M}$ is part of the definition; that every arc family is bounded, so that $B\mapsto B_{[j]}$ maps all of $\End{Y^{\otimes m}}$ into $\NatFam{M}$, is a lemma for a later module.'''
+statement = '''For a standard solution for $Y$ and $Y'$, $m+n=M$ with $M\ge1$ and $j\in\ZZ/M$, $\ArcAlg{M}{I}$ for the arc $I$ of the $m$ cells $j,\dots,j+m-1$ (mod $M$, zero-based) is the $*$-subalgebra of $\NatFam{M}$ generated by the $T\in\NatFam{M}$ for which some $B\in\End{Y^{\otimes m}}$ satisfies $T_p=B_{[j]}$ \dref{arc-operator} on the ring space of every puncture $p$. Rule: it consists exactly of those $T$.'''
+notes = '''W18 §1 and A2 (1): $\mathcal A_n(I)=U^{j-1}(\End{Y^{\otimes m}}\otimes1)U^{1-j}\subset\mathfrak A_n$ with the one-based start $j$ of W18; here the start is zero-based, so W18's $j$ is $j-1$ here, and $I$ is the arc cellArc M m j of the tranche nets for $0<m<M$. The arc families are closed under the adjoint because the adjoint of $B_{[j]}$ is $(\adj B)_{[j]}$ (ring-locality.adjoint); the definition takes the generated star subalgebra so that it needs nothing from Results/, and the rule is proved in the rules file. That every arc family is bounded, so that $B\mapsto B_{[j]}$ maps all of $\End{Y^{\otimes m}}$ into $\NatFam{M}$ with closed range, is a lemma for a later module (arc-family).'''
 lean = "CategoryTheory.Center.arcSubalgebra"
 lean_status = "todo"
-uses = ["natural-family-algebra", "arc-operator", "standard-solution"]
+rules = "CftAnyons.Results.Fusion.NaturalFamilyRules"
+uses = ["natural-family-algebra", "arc-operator", "standard-solution", "ring-operator"]
 
 [[definition]]
 id = "detail-bend"
@@ -122,8 +134,8 @@ uses = ["detail-bend", "gathering-map", "dual-power-pairing"]
 [[definition]]
 id = "bank-transport-cut"
 term = "transport of a bank at a cut"
-statement = '''For a cyclic slot word given by the linear word $w$ read from the reference cut, a solution for $Y$ and $Y'$, and a cut $p\in\NN$: $\Btr{p}{z}=(L_Y)^{-k(p)}\,\Psi^{w^{(p)}}_z\,(L^z_Y)^p$, where $w^{(p)}$ is $w$ rotated to start at slot $p$, $k(p)$ is the number of letters $c$ among the first $p$ letters of $w$, $(L^z_Y)^{-1}$ is the ring rotation \dref{ring-rotation} for the puncture $z$ and $(L_Y)^{-1}$ that for $z\otimes D'^{(K)}$.'''
-notes = '''W18 §1. Lean's ring rotation is $U=L_Y^{-1}$, so $(L_Y)^{-k}=U^{k}$ and $(L^z_Y)^p=U^{-p}$, as in the Lean draft.'''
+statement = '''For a cyclic slot word given by the linear word $w$ of length $M$ read from the reference cut, with $N$ letters $c$ and $K$ letters $d$, and a lifted cut $p\in\NN$: $\Btr{p}{z}=(L_Y)^{-k(p)}\,\Psi^{w^{(p)}}_z\,(L^z_Y)^p$, where $w^{(p)}$ is $w$ rotated to start at slot $p$ mod $M$, $k(p)=\lfloor p/M\rfloor N$ plus the number of letters $c$ among the first $p$ mod $M$ letters of $w$, and $(L^z_Y)^{-1}$, $(L_Y)^{-1}$ are the ring rotations \dref{ring-rotation} for the punctures $z$ and $z\otimes D'^{(K)}$, both for the bank's own solution for $F(D)$ and $F(D')$.'''
+notes = '''W18 §1, with the cut lifted to $\NN$ so that $p=M$ (the full turn, used for the monodromy) and further turns are included; for $p\le M$, $k(p)$ is the source's count. Lean's ring rotation is $U=L_Y^{-1}$, so the Lean form is $U^{k(p)}\Psi^{w^{(p)}}U^{-p}$. Both rotations use the bank's standard solution: with a rescaled solution the rotation is not unitary and W18 items 1 and 3 fail (review audits/2026-12-21-bank-definitions.md).'''
 lean = "CategoryTheory.Center.bankTransportAt"
 lean_status = "todo"
 uses = ["bank-transport", "ring-rotation"]

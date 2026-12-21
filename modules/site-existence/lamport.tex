@@ -1,0 +1,211 @@
+\modulehead{site-existence}{Every unitary fusion category has a unit site}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category (\dref{unitary-fusion-category}).
+\par\texttt{exists}. There is a unit site (\dref{unit-site}) whose power is \(a=1\).
+\end{statement}
+\begin{proof}
+Let \(\funit\) be the tensor unit of \(\cat\). Write \(f\gg g\) for first \(f\),
+then \(g\). Let \(\lambda_U,\rho_U\) be the left and right unitors of an
+object \(U\) and \(\alpha_{X,U,V}\colon (X\otimes U)\otimes V\to
+X\otimes(U\otimes V)\) the associator for objects \(X,U,V\).
+
+\step{1}{1} There are an object \(B\) and maps \(u_b\colon\funit\to B\),
+indexed by \(b\in\{0,1\}\), with
+\[
+ u_b\gg\adj{u_b}=\one_{\funit},\qquad
+ u_b\gg\adj{u_c}=0\quad(b\ne c),\qquad
+ \sum_b(\adj{u_b}\gg u_b)=\one_B .
+\]
+\pf Apply \mref{orthogonal-decomposition.biproduct} to two copies of \(\funit\).
+
+For every object \(U\), let \(p_{b,U}=u_b\otimes\one_U\),
+\(q_{b,U}=\one_U\otimes u_b\), \(h_U=\lambda_U\gg\rho_U^{-1}\) and
+\(e_U=\sum_b(\adj{p_{b,U}}\gg h_U\gg q_{b,U})\).
+
+\step{1}{2} For every object \(U\), the maps \(p_{b,U}\) and \(q_{b,U}\)
+satisfy the whiskered equations of \(\langle1\rangle1\), and \(e_U\)
+is the forward map of a unitary isomorphism \(B\otimes U\to U\otimes B\).
+\step{2}{1} Each of the families \(p_{b,U}\) and \(q_{b,U}\) satisfies the
+diagonal, off-diagonal and resolution equations of \(\langle1\rangle1\)
+on its whiskered source and target.
+\pf By \dref{dagger-monoidal}, the adjoints of the whiskered maps
+are the whiskered adjoints. For composition in the equations of
+\(\langle1\rangle1\), use \texttt{comp\_whiskerRight} and
+\texttt{whiskerLeft\_comp}.
+Use \texttt{id\_whiskerRight} and \texttt{whiskerLeft\_id} for identities.
+For zeros, use the \texttt{MonoidalPreadditive} fields
+\texttt{zero\_whiskerRight} and \texttt{whiskerLeft\_zero}.
+For sums, use \texttt{sum\_whiskerRight} and \texttt{whiskerLeft\_sum}.
+Additive whiskering comes from \dref{unitary-fusion-category}.
+\step{2}{2} For every object \(U\), the adjoint of \(e_U\) is
+\(\sum_b(\adj{q_{b,U}}\gg h_U^{-1}\gg p_{b,U})\).
+\pf Expand the dagger of the sum and reverse each composite by
+\dref{additive-dagger} and \dref{unitary-fusion-category}.
+By \dref{dagger-monoidal}, the adjoints of \(\lambda_U\) and \(\rho_U^{-1}\)
+are \(\lambda_U^{-1}\) and \(\rho_U\).
+Thus \(\adj{h_U}=\rho_U\gg\lambda_U^{-1}=h_U^{-1}\).
+\qedstep{2}
+\pf Expand \(e_U\gg\adj{e_U}\) and \(\adj{e_U}\gg e_U\)
+using \texttt{Preadditive.comp\_sum} and \texttt{Preadditive.sum\_comp}.
+In the first composite the middle factor \(q_{b,U}\gg\adj{q_{c,U}}\)
+kills every term with \(b\ne c\) by \(\langle2\rangle1\).
+For \(b=c\), replace it by the identity and cancel \(h_U\gg h_U^{-1}\),
+leaving \(\adj{p_{b,U}}\gg p_{b,U}\). Summing gives \(\one_{B\otimes U}\).
+In the second composite the middle factor \(p_{b,U}\gg\adj{p_{c,U}}\)
+kills the terms with \(b\ne c\). For \(b=c\), cancel
+\(h_U^{-1}\gg h_U\), leaving \(\adj{q_{b,U}}\gg q_{b,U}\).
+Summing gives \(\one_{U\otimes B}\). The inverse is the adjoint, as
+required by \dref{unitary-isomorphism}.
+
+\step{1}{3} For every \(b\in\{0,1\}\) and object \(U\),
+\(p_{b,U}\gg e_U=h_U\gg q_{b,U}\). For every object \(T\) and maps
+\(f,g\colon B\otimes U\to T\), if \(p_{b,U}\gg f=p_{b,U}\gg g\) for both
+\(b\), then \(f=g\).
+\pf For the first equation expand the defining sum of \(e_U\)
+and use the diagonal and off-diagonal equations of \(\langle1\rangle2\).
+For the second, compose each test equation on the left with
+\(\adj{p_{b,U}}\), sum over \(b\), and use the resolution equation
+of \(\langle1\rangle2\) and \texttt{Preadditive.sum\_comp}.
+
+\step{1}{4} The isomorphisms of \(\langle1\rangle2\) form a half-braiding
+on \(B\).
+\step{2}{1} For all objects \(U,V\) and maps \(f\colon U\to V\),
+\[
+ (\one_B\otimes f)\gg e_V=e_U\gg(f\otimes\one_B).
+\]
+\pf Precompose with \(p_{b,U}\) and use \texttt{whisker\_exchange} to
+write the left composite as \((\one_{\funit}\otimes f)\gg p_{b,V}\gg e_V\).
+By \(\langle1\rangle3\), this is
+\((\one_{\funit}\otimes f)\gg h_V\gg q_{b,V}\).
+The precomposed right side is \(h_U\gg q_{b,U}\gg(f\otimes\one_B)\)
+by \(\langle1\rangle3\). Use \texttt{whisker\_exchange} to rewrite it as
+\(h_U\gg(f\otimes\one_{\funit})\gg q_{b,V}\).
+These agree by \texttt{HalfBraiding.naturality} for the centre unit,
+whose forward components are \(h_U\) by \texttt{Center.tensorUnit\_}\(\beta\).
+Apply the equality test of \(\langle1\rangle3\).
+\step{2}{2} For all objects \(U,V\),
+\[
+ e_{U\otimes V}=\alpha_{B,U,V}^{-1}\gg
+ (e_U\otimes\one_V)\gg\alpha_{U,B,V}\gg(\one_U\otimes e_V)
+ \gg\alpha_{U,V,B}^{-1}.
+\]
+\pf Precompose both sides with \(p_{b,U\otimes V}\).
+The left becomes \(h_{U\otimes V}\gg q_{b,U\otimes V}\)
+by \(\langle1\rangle3\). On the right,
+\texttt{associator\_inv\_naturality\_left} moves \(u_b\) through
+the first associator. Use \texttt{comp\_whiskerRight} and
+\(\langle1\rangle3\) for \(U\) to obtain
+\[
+ \alpha_{\funit,U,V}^{-1}\gg(h_U\otimes\one_V)\gg
+ (q_{b,U}\otimes\one_V)\gg\alpha_{U,B,V}\gg(\one_U\otimes e_V)
+ \gg\alpha_{U,V,B}^{-1}.
+\]
+Apply \texttt{associator\_naturality\_middle} and
+\texttt{whiskerLeft\_comp} to obtain
+\[
+ \alpha_{\funit,U,V}^{-1}\gg(h_U\otimes\one_V)\gg
+ \alpha_{U,\funit,V}\gg(\one_U\otimes(p_{b,V}\gg e_V))
+ \gg\alpha_{U,V,B}^{-1}.
+\]
+Use \(\langle1\rangle3\) for \(V\), split the whiskered composite,
+and apply \texttt{associator\_inv\_naturality\_right} to get
+\[
+ \alpha_{\funit,U,V}^{-1}\gg(h_U\otimes\one_V)\gg
+ \alpha_{U,\funit,V}\gg(\one_U\otimes h_V)
+ \gg\alpha_{U,V,\funit}^{-1}\gg q_{b,U\otimes V}.
+\]
+By \texttt{HalfBraiding.monoidal} for the centre unit, this is
+\(h_{U\otimes V}\gg q_{b,U\otimes V}\).
+Apply the equality test of \(\langle1\rangle3\) at \(U\otimes V\).
+\qedstep{2}
+\pf The isomorphisms of \(\langle1\rangle2\) and the equations
+of \(\langle2\rangle1\) and \(\langle2\rangle2\) fill the fields of
+\texttt{HalfBraiding}.
+
+\step{1}{5} Let \(D\) be \(B\) with the half-braiding of \(\langle1\rangle4\).
+It has a unitary half-braiding, and each \(u_b\) defines a morphism
+from the centre unit to \(D\). The morphism with underlying \(u_0\)
+is a central vacancy.
+\pf Unitarity follows componentwise from \(\langle1\rangle2\) by
+\dref{unitary-half-braiding}. For each \(b\) the commutation condition
+\texttt{Center.Hom.comm} is
+\((u_b\otimes\one_U)\gg e_U=(\lambda_U\gg\rho_U^{-1})\gg(\one_U\otimes u_b)\)
+by \texttt{Center.tensorUnit\_}\(\beta\). This is \(\langle1\rangle3\).
+For \(b=0\) the vacancy equation of \dref{central-vacancy} is the
+diagonal equation of \(\langle1\rangle1\).
+
+\step{1}{6} Let \(v_b=u_b\gg\rho_B^{-1}\). The maps \(v_b\) are
+orthonormal copies of the unit in \(B^{\otimes 1}\).
+\pf By \dref{tensor-power}, \(B^{\otimes 1}=B\otimes\funit\).
+By \dref{dagger-monoidal}, \(\adj{v_c}=\rho_B\gg\adj{u_c}\).
+Thus \(v_b\gg\adj{v_c}=u_b\gg\rho_B^{-1}\gg\rho_B\gg\adj{u_c}
+=u_b\gg\adj{u_c}\). For \(b=c\) this is \(\one_{\funit}\), and for
+\(b\ne c\) it is zero by \(\langle1\rangle1\). Apply \dref{unit-copies}.
+
+\qedstep{1}
+\pf For \texttt{exists}, assemble \(D\) and its unitarity and vacancy
+from \(\langle1\rangle5\), with power \(1\) and copies from
+\(\langle1\rangle6\), using \dref{unit-site}. Its power is \(1\) by
+the chosen field value.
+\end{proof}
+
+\subsection*{Auxiliary lemma \texttt{UnitSite.power\_pos}}
+Let \(\cat\) be a unitary fusion category and \(s\) any unit site in it.
+Then \(0<s.\mathrm{power}\).
+\begin{proof}
+Use the same composition convention and let \(\funit\) again be the tensor unit.
+
+\step{1}{1} The identity \(\one_{\funit}\) is nonzero, and every nonzero
+endomorphism of \(\funit\) is invertible.
+\pf The unit is simple and kernels exist by \dref{unitary-fusion-category}.
+The identity is an invertible monomorphism, so it is nonzero by
+\texttt{Simple.mono\_isIso\_iff\_nonzero}. Let \(f\ne0\) be an
+endomorphism and \(k\) its kernel inclusion. The kernel property makes
+\(k\) monic. If \(k\ne0\), simplicity makes \(k\) invertible, so
+\(k\gg f=0\) would give \(f=0\). Thus \(k=0\).
+If \(x\gg f=y\gg f\), then \((x-y)\gg f=0\) by additivity,
+so \(x-y\) factors through \(k=0\) and \(x=y\). Hence \(f\) is a
+nonzero monomorphism into a simple object and is invertible.
+
+\step{1}{2} Every \(f\in\End{\funit}\) is a scalar multiple of \(\one_{\funit}\).
+\step{2}{1} The map \(g\mapsto g\gg f\) on \(\End{\funit}\) has a monic
+characteristic polynomial \(P\) of positive degree.
+\pf Composition is complex-linear in \(g\), and the endomorphism space
+is finite-dimensional by \dref{unitary-fusion-category}. Its dimension
+is positive by \(\langle1\rangle1\). In a basis, let \(A\) be the
+matrix of the map and \(I\) the identity matrix. In the determinant
+of \(zI-A\) the leading term comes from the product of the diagonal
+\(z\)'s.
+\step{2}{2} The polynomial \(P\) has a root \(c\in\CC\).
+\pf Since the leading monomial dominates at infinity, \(\abs P\)
+has a global minimum on a closed disk whose exterior has
+\(\abs{P(z)}>\abs{P(0)}\). Let \(c\) be a minimizing point.
+If \(P(c)\ne0\), let \(d_kw^k\) be the lowest nonconstant term of
+\(P(c+w)/P(c)\), with \(d_k\ne0\). For \(0<t<1\), choose \(w\)
+in polar coordinates so that \(d_kw^k=-t\). Then
+\(\abs w=(t/\abs{d_k})^{1/k}\), and the sum of all higher terms
+has modulus less than \(t/2\) for sufficiently small \(t\), since
+each has degree at least \(k+1\). This gives
+\(\abs{P(c+w)/P(c)}\le 1-t/2<1\), contradicting minimality.
+\qedstep{2}
+\pf At the root \(c\) of \(\langle2\rangle2\) the matrix \(cI-A\)
+from \(\langle2\rangle1\) has determinant zero. A nonzero vector
+in its kernel gives \(g\ne0\) with \(g\gg(f-c\one_{\funit})=0\).
+Cancel the invertible \(g\) by \(\langle1\rangle1\).
+
+\step{1}{3} The power of \(s\) is nonzero.
+\pf Suppose the power is zero. By \dref{unit-site} and \dref{tensor-power},
+let \(w_0,w_1\) be its copy maps viewed as endomorphisms of \(\funit\).
+By \(\langle1\rangle2\), for each \(b\in\{0,1\}\) choose
+\(c_b\in\CC\) with \(w_b=c_b\one_{\funit}\). If \(c_b=0\), the diagonal
+equation \(w_b\gg\adj{w_b}=\one_{\funit}\) of \dref{unit-copies} would
+give \(\one_{\funit}=0\), contrary to \(\langle1\rangle1\).
+Conjugate linearity of the dagger from \dref{unitary-fusion-category}
+and bilinearity give \(w_0\gg\adj{w_1}=c_0\conj{c_1}\one_{\funit}\).
+The scalar \(c_0\conj{c_1}\) is nonzero, so its multiple of the
+nonzero identity is nonzero by scalar cancellation. This contradicts
+the off-diagonal equation for \(0\ne1\) in \dref{unit-copies}.
+
+\qedstep{1}
+\pf A nonzero natural number is positive by \(\langle1\rangle3\).
+\end{proof}

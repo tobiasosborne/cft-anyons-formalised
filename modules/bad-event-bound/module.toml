@@ -2,23 +2,20 @@ id = "bad-event-bound"
 title = "Operators that agree off a projection differ by at most twice their size on it"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "cd2437202941a14a619c9e33c381a71334082ce780b4c7a1bea3e6b18e3d14a4"
 rows = ["L39"]
 source_files = ["research/net-random-cuts.md", "research/reviews/net-random-cuts.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.BadEventBound"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (high)"
+review_waived = "research/reviews/net-random-cuts.md @ a19ec78"
 notes = '''L39 §3 and §4, the last step of (4) and (5), and the review's "Proof of (4) on superpositions" (continuum reading, module 10): on the bad event both restricted norms are at most √p_k‖ξ‖, the two vectors agree
 on the good event, so ‖V_k𝒯_k − 𝒯_{k+1}‖ ≤ 2√p_k. Abstract form: E the projection on the bad event (multiplication by its indicator), A, B the two maps, (1 − E)A = (1 − E)B, ‖EA‖, ‖EB‖ ≤ c. Then
-A − B = E(A − B). Used by the future modules of L39; L40 takes the bound from the interface cyclic-vector-code.'''
-
-[[input]]
-kind = "definition"
-ref = "projection"
+A − B = E(A − B). That E is a projection is not needed and not assumed. Used by the future modules of L39; L40 takes the bound from the interface cyclic-vector-code.'''
 
 [[output]]
 name = "bound"
-type = '''{H 𝒟 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (A B : H →L[ℂ] 𝒟) (E : 𝒟 →L[ℂ] 𝒟) (hE : IsStarProjection E) (hAB : (1 - E) ∘L A = (1 - E) ∘L B) (c : ℝ) (hA : ‖E ∘L A‖ ≤ c) (hB : ‖E ∘L B‖ ≤ c) : ‖A - B‖ ≤ 2 * c'''
-statement = '''Let $A,B\colon H\to\mathcal D$ be bounded, $E$ a projection on $\mathcal D$ with $(\one-E)A=(\one-E)B$, and $c\in\RR$ with $\norm{EA}\le c$ and $\norm{EB}\le c$. Then $\norm{A-B}\le2c$.'''
+type = '''{H 𝒟 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (A B : H →L[ℂ] 𝒟) (E : 𝒟 →L[ℂ] 𝒟) (hAB : (1 - E) ∘L A = (1 - E) ∘L B) (c : ℝ) (hA : ‖E ∘L A‖ ≤ c) (hB : ‖E ∘L B‖ ≤ c) : ‖A - B‖ ≤ 2 * c'''
+statement = '''Let $A,B\colon H\to\mathcal D$ be bounded, $E$ a bounded operator on $\mathcal D$ (in use, a projection) with $(\one-E)A=(\one-E)B$, and $c\in\RR$ with $\norm{EA}\le c$ and $\norm{EB}\le c$. Then $\norm{A-B}\le2c$.'''
 lean = "CftAnyons.norm_sub_le_two_mul_of_projection"
