@@ -273,7 +273,7 @@ term = "deck transformation of the cylinder cover"
 statement = '''In light-cone coordinates $(a_R,a_L)=(t-x,t+x)$ on the cover $\mathbb R^2$ of the cylinder $E=\mathbb R\times(\mathbb R/2\pi\mathbb Z)$, the deck transformation $\delta^k$, $k\in\mathbb Z$, is $\delta^k(a_R,a_L)=(a_R-2\pi k,\,a_L+2\pi k)$. A subset of $E$ is represented by its preimage in $\mathbb R^2$.'''
 notes = '''W36 §1 (research/dimer-conformal.md @ a19ec78): δ(a_R,a_L) = (a_R − 2π, a_L + 2π), the rotation by 2π.'''
 lean = "CftAnyons.cylinderDeck"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''def cylinderDeck (k : ℤ) (x : ℝ × ℝ) : ℝ × ℝ := (x.1 - 2 * Real.pi * k, x.2 + 2 * Real.pi * k)'''
 
@@ -283,7 +283,7 @@ term = "lifted double cone on the cylinder"
 statement = '''For $P\subset\mathbb R^2$ the set $\bigcup_{k\in\mathbb Z}\delta^kP$ \dref{cylinder-deck} is the preimage in the cover of the image of $P$ in $E$. A double cone of $E$ is the image of an open box $P=(p_R,q_R)\times(p_L,q_L)$ with both lengths in $(0,2\pi)$; it is represented by $\bigcup_k\delta^kP$.'''
 notes = '''W36 Lemma 6. The Lean form is the union of deck translates; "double cone" is the case of a box with both sides in (0, 2π), stated as hypotheses where used.'''
 lean = "CftAnyons.cylinderLift"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cylinder-deck"]
 lean_form = '''def cylinderLift (P : Set (ℝ × ℝ)) : Set (ℝ × ℝ) := ⋃ k : ℤ, cylinderDeck k '' P'''
 
@@ -293,7 +293,7 @@ term = "lifted time-zero diamond"
 statement = '''For a lifted arc $(\alpha,\beta)\subset\mathbb R$ the lifted time-zero diamond is $\tilde O_{(\alpha,\beta)}=(-\beta,-\alpha)\times(\alpha,\beta)$ in the coordinates $(a_R,a_L)$ \dref{cylinder-deck}.'''
 notes = '''W36 §1: Õ_Ĩ = (−Ĩ) × Ĩ. It is the causal completion of the arc at t = 0. A time translation by s adds (s, s).'''
 lean = "CftAnyons.timeZeroDiamond"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cylinder-deck"]
 lean_form = '''def timeZeroDiamond (α β : ℝ) : Set (ℝ × ℝ) := Set.Ioo (-β) (-α) ×ˢ Set.Ioo α β'''
 
@@ -303,7 +303,7 @@ term = "causal complement on the cylinder cover"
 statement = '''For $S\subset\mathbb R^2$ the causal complement is the interior of the set of points $b$ with $(b_R-x_R)(b_L-x_L)<0$ for every $x\in S$. For $S=\bigcup_k\delta^kP$ \dref{cylinder-double-cone} this is the preimage of the causal complement $O'$ of W36 Lemma 6.'''
 notes = '''W36 Lemma 6 calls points of E causally related if some lifts satisfy Δa_R Δa_L ≥ 0, and O' the interior of the set of points related to no point of O. For a deck-invariant preimage it suffices to fix one lift of b, which gives this form on the cover.'''
 lean = "CftAnyons.cylinderCausalCompl"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cylinder-double-cone"]
 lean_form = '''def cylinderCausalCompl (S : Set (ℝ × ℝ)) : Set (ℝ × ℝ) :=
   interior {b | ∀ x ∈ S, (b.1 - x.1) * (b.2 - x.2) < 0}'''
@@ -314,7 +314,7 @@ term = "lift of a Möbius transformation of the circle"
 statement = '''A map $\varphi\colon\mathbb R\to\mathbb R$ is a lifted Möbius map if it is continuous and there is $g\in\NetMobius$ with $e^{\ii\varphi(\theta)}=C(g\cdot C^{-1}(e^{\ii\theta}))$ for all $\theta$, where $C$ is the Cayley homeomorphism \dref{net-cayley}. A pair $(\varphi_R,\varphi_L)$ of them acts on $\mathbb R^2$ factorwise; these pairs form the product of the Möbius covers in W36 Lemma 6(2).'''
 notes = '''W36 Lemma 6(2) uses the product of the universal covers of the Möbius group inside D_R × D_L. Every element of the cover acts on ℝ as such a lift, and every such lift comes from the cover; the module states only what the geometry needs (a lift is a strictly increasing surjection commuting with +2π, and lifts are transitive on intervals of length in (0, 2π)). The angle convention θ ↦ C⁻¹(e^{iθ}) is the one of circle-turn-point and of netCayley_rot_smul (C⁻¹(e^{iθ}) = circleTurnPoint (θ/2π)). For the full net (advisor's D7 ruling, audits/2026-12-21-cylinder-geometry.md): covariance hypotheses speak about the lifted pair itself, not its projective class. Time translation by s is the pair (· + s, · + s), spatial rotation by s is (· − s, · + s); at s = 2π the time pair translates cylinder time by 2π while the spatial pair is the deck transformation δ. The assembly tranche states the full-net hypothesis with the pair.'''
 lean = "CftAnyons.IsLiftedMobius"
-lean_status = "todo"
+lean_status = "project"
 uses = ["net-mobius-group", "net-mobius-action", "net-cayley", "imaginary-unit"]
 lean_form = '''def IsLiftedMobius (φ : ℝ → ℝ) : Prop :=
   Continuous φ ∧ ∃ g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ,
@@ -326,7 +326,7 @@ term = "Hilbert tensor product"
 statement = '''For complex inner product spaces $E$ and $F$, the Hilbert tensor product $\HTensor{E}{F}$ is the completion of the algebraic tensor product $E\otimes F$ with the inner product $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ \dref{tensor-product-space}. It is a Hilbert space; $x\otimes y$ denotes the image of the elementary tensor, and the span of these is dense.'''
 notes = '''Advisor's ruling on scratch/nets/tensor-design.md (2026-12-21): the completion of Mathlib's TensorProduct.instInnerProductSpace (Analysis/InnerProductSpace/TensorProduct.lean). Basic API in Defs/HilbertTensor.lean: tmul as a continuous bilinear map, inner_tmul, norm_tmul, density of the span, extensionality on elementary tensors, the structural unitaries assoc, comm, lid, rid (≃ₗᵢ, extended from Mathlib's isometries), HilbertBasis.tensor indexed by ι × κ, and the sanity lemma ℂ ⊗̂ E ≃ E. A def with its instances given once, not an abbrev that inherits instances (ARCHITECTURE decision 7).'''
 lean = "CftAnyons.HilbertTensor"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-product-space", "inner", "complex"]
 lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] : Type _ :=
   UniformSpace.Completion (E ⊗[ℂ] F)
@@ -334,14 +334,69 @@ lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProd
 -- HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
 
 [[definition]]
+id = "hilbert-tensor-tmul"
+term = "elementary Hilbert tensor"
+statement = '''For $x\in E$ and $y\in F$, $x\otimes y\in\HTensor{E}{F}$ \dref{hilbert-tensor} is the image of the elementary tensor; $(x,y)\mapsto x\otimes y$ is a continuous bilinear map with $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ and $\norm{x\otimes y}=\norm{x}\norm{y}$.'''
+lean = "CftAnyons.HilbertTensor.tmul"
+lean_status = "project"
+uses = ["hilbert-tensor"]
+lean_form = '''def HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
+
+[[definition]]
+id = "hilbert-tensor-assoc"
+term = "associator of Hilbert tensor products"
+statement = '''The unitary $\HTensor{(\HTensor{E}{F})}{G}\to\HTensor{E}{(\HTensor{F}{G})}$ \dref{hilbert-tensor} with $(x\otimes y)\otimes z\mapsto x\otimes(y\otimes z)$, natural for tensor products of operators \dref{operator-tensor}.'''
+lean = "CftAnyons.HilbertTensor.assoc"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul", "operator-tensor"]
+lean_form = '''def HilbertTensor.assoc : (E ⊗̂ F) ⊗̂ G ≃ₗᵢ[ℂ] E ⊗̂ (F ⊗̂ G)'''
+
+[[definition]]
+id = "hilbert-tensor-comm"
+term = "flip of a Hilbert tensor product"
+statement = '''The unitary $\HTensor{E}{F}\to\HTensor{F}{E}$ \dref{hilbert-tensor} with $x\otimes y\mapsto y\otimes x$, natural for tensor products of operators \dref{operator-tensor}.'''
+lean = "CftAnyons.HilbertTensor.comm"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul", "operator-tensor"]
+lean_form = '''def HilbertTensor.comm : E ⊗̂ F ≃ₗᵢ[ℂ] F ⊗̂ E'''
+
+[[definition]]
+id = "hilbert-tensor-lid"
+term = "left unitor of the Hilbert tensor product"
+statement = '''For a Hilbert space $E$, the unitary $\HTensor{\CC}{E}\to E$ \dref{hilbert-tensor} with $z\otimes x\mapsto zx$.'''
+lean = "CftAnyons.HilbertTensor.lid"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensor.lid [CompleteSpace E] : ℂ ⊗̂ E ≃ₗᵢ[ℂ] E'''
+
+[[definition]]
+id = "hilbert-tensor-rid"
+term = "right unitor of the Hilbert tensor product"
+statement = '''For a Hilbert space $E$, the unitary $\HTensor{E}{\CC}\to E$ \dref{hilbert-tensor} with $x\otimes z\mapsto zx$.'''
+lean = "CftAnyons.HilbertTensor.rid"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensor.rid [CompleteSpace E] : E ⊗̂ ℂ ≃ₗᵢ[ℂ] E'''
+
+[[definition]]
+id = "hilbert-tensor-basis"
+term = "product Hilbert basis"
+statement = '''For Hilbert bases $(b_i)_{i\in\iota}$ of $E$ and $(c_j)_{j\in\kappa}$ of $F$, the vectors $b_i\otimes c_j$, $(i,j)\in\iota\times\kappa$, form a Hilbert basis of $\HTensor{E}{F}$ \dref{hilbert-tensor}.'''
+lean = "HilbertBasis.tensor"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertBasis.tensor (b : HilbertBasis ι ℂ E) (c : HilbertBasis κ ℂ F) : HilbertBasis (ι × κ) ℂ (E ⊗̂ F)'''
+
+[[definition]]
 id = "operator-tensor"
 term = "tensor product of bounded operators"
 statement = '''For bounded operators $a\colon E\to F$ and $b\colon G\to K$ between complex inner product spaces, $a\otimes b\colon\HTensor{E}{G}\to\HTensor{F}{K}$ \dref{hilbert-tensor} is the bounded operator with $(a\otimes b)(x\otimes y)=ax\otimes by$. Its norm is at most $\norm{a}\norm{b}$.'''
 notes = '''Extension of Mathlib's TensorProduct.mapL (norm_mapL_le) to the completions. API: map_tmul, map_comp, map_one, norm_map_le, adjoint_map ((a ⊗ b)† = a† ⊗ b†), preservation of isometries and unitaries, and naturality of assoc and comm.'''
 lean = "CftAnyons.HilbertTensor.map"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor", "bounded-operators"]
-lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : HilbertTensor E G →L[ℂ] HilbertTensor F K
+lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : E ⊗̂ G →L[ℂ] F ⊗̂ K :=
+  (TensorProduct.mapL a b).completion
 -- with map a b (tmul x y) = tmul (a x) (b y)'''
 
 [[definition]]
@@ -350,7 +405,68 @@ term = "arc between two turn coordinates"
 statement = '''For real $a<b<a+1$ the arc $\TurnArc{a}{b}$ is the proper arc \dref{proper-circle-arc} whose points are $\TurnPt{t}$ \dref{circle-turn-point} for $a<t<b$. Its closure consists of the points $\TurnPt{t}$ with $a\le t\le b$. In radians, $C^{-1}(e^{\ii x})=\TurnPt{x/2\pi}$ for the Cayley map $C$ \dref{net-cayley}, so the image of a lifted arc $(\alpha,\beta)$ with $0<\beta-\alpha<2\pi$ is $\TurnArc{\alpha/2\pi}{\beta/2\pi}$.'''
 notes = '''Advisor's D7 ruling (B, bridge to arcs): the private properness and closure lemmas of Defs/CellArc.lean become public and general; cell-arc is the case of grid endpoints. Basic API in Defs: properness (open, connected, complement with interior), coe, closure, the radians relation, mobiusRot_smul. That every proper arc is a turn arc and that compactly nested arcs have nested lifts are outputs of the module arc-lifts.'''
 lean = "CftAnyons.ProperArc.ofTurnIoo"
-lean_status = "todo"
+lean_status = "project"
 uses = ["proper-circle-arc", "circle-turn-point", "net-cayley"]
 lean_form = '''def ProperArc.ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) : ProperArc
 -- (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Set.Ioo a b'''
+
+[[definition]]
+id = "hilbert-tensor-power"
+term = "finite Hilbert tensor power"
+statement = '''For a complex inner product space $E$ and $n\in\NN$, the Hilbert tensor power $\HTensorPow{E}{n}$ is $\CC$ for $n=0$ and $\HTensor{\HTensorPow{E}{n-1}}{E}$ \dref{hilbert-tensor} for $n\ge1$. For $x\colon\{0,\dots,n-1\}\to E$ the product vector $x_0\otimes\dots\otimes x_{n-1}\in\HTensorPow{E}{n}$ is defined by the same recursion; the span of the product vectors is dense, and $\ip{x_0\otimes\dots}{y_0\otimes\dots}=\prod_i\ip{x_i}{y_i}$.'''
+notes = '''Advisor's ruling on the tensor design: the recursion on types is hidden; instances are declared once and users see only the product vectors `ptmul`, `place`, `permUnitary`, `pad` and one extensionality principle on product vectors. Sanity lemma: E^⊗1 ≃ E. The product vector is part of this entry's API (`HilbertTensorPow.ptmul`, registered as hilbert-tensor-product-vector).'''
+lean = "CftAnyons.HilbertTensorPow"
+lean_status = "todo"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensorPow (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E] : ℕ → Type _
+-- 0 ↦ ℂ, n + 1 ↦ HilbertTensorPow E n ⊗̂ E; instances NormedAddCommGroup, InnerProductSpace ℂ, CompleteSpace for every n'''
+
+[[definition]]
+id = "hilbert-tensor-product-vector"
+term = "product vector in a Hilbert tensor power"
+statement = '''For $x\colon\{0,\dots,n-1\}\to E$, the product vector $x_0\otimes\dots\otimes x_{n-1}\in\HTensorPow{E}{n}$ \dref{hilbert-tensor-power}; it is multilinear in $x$, and two bounded operators out of $\HTensorPow{E}{n}$ that agree on all product vectors are equal.'''
+notes = '''Extensionality on product vectors is the one principle users need.'''
+lean = "CftAnyons.HilbertTensorPow.ptmul"
+lean_status = "todo"
+uses = ["hilbert-tensor-power"]
+lean_form = '''def HilbertTensorPow.ptmul (x : Fin n → E) : HilbertTensorPow E n'''
+
+[[definition]]
+id = "tensor-place"
+term = "operator placed on one tensor factor"
+statement = '''For a Hilbert space $E$, $i\in\{0,\dots,n-1\}$ and a bounded operator $a$ on $E$, $\Place{i}{a}$ is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $\Place{i}{a}(x_0\otimes\dots\otimes x_{n-1})=x_0\otimes\dots\otimes ax_i\otimes\dots\otimes x_{n-1}$. The map $a\mapsto\Place{i}{a}$ is an injective unital $*$-homomorphism, normal on all bounded operators \dref{normal-map}, and operators placed on different factors commute.'''
+notes = '''This is the placement ι of single-cell-transport (L38 §2: the operator on copy x). E must be complete: the adjoint, hence the star structure of B(E), needs it (on c₀₀ ⊂ ℓ² the operator x ↦ ⟨v,x⟩e₀ with v ∉ c₀₀ has no adjoint; Lean worker, 2026-12-21). Placement is injective for every E (for E = 0 the source is a single point).'''
+lean = "CftAnyons.HilbertTensorPow.place"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "normal-map"]
+lean_form = '''def HilbertTensorPow.place [CompleteSpace E] (i : Fin n) : (E →L[ℂ] E) →⋆ₐ[ℂ] (HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n)'''
+
+[[definition]]
+id = "tensor-permutation"
+term = "permutation unitary of a Hilbert tensor power"
+statement = '''For a permutation $\sigma$ of $\{0,\dots,n-1\}$, $U_\sigma$ is the unitary on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $U_\sigma(x_0\otimes\dots\otimes x_{n-1})=x_{\sigma^{-1}(0)}\otimes\dots\otimes x_{\sigma^{-1}(n-1)}$, so that the vector in slot $i$ moves to slot $\sigma(i)$. Then $\sigma\mapsto U_\sigma$ is a group homomorphism and $U_\sigma\Place{i}{a}U_\sigma^*=\Place{\sigma(i)}{a}$ \dref{tensor-place}.'''
+notes = '''Bridge to the bins (advisor): the shift S e_w = e_{w(· − 1)} of bin-shift is U_σ for σ(i) = i + 1, stated once with the direction explicit when L39 builds 𝒟_k = (ℓ²β)^⊗n (Fin n ≃ ZMod n for NeZero n).'''
+lean = "CftAnyons.HilbertTensorPow.permUnitary"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place", "unitary"]
+lean_form = '''def HilbertTensorPow.permUnitary (σ : Equiv.Perm (Fin n)) : HilbertTensorPow E n ≃ₗᵢ[ℂ] HilbertTensorPow E n'''
+
+[[definition]]
+id = "tensor-pad"
+term = "padding of a Hilbert tensor power by a unit vector"
+statement = '''For a unit vector $\omega\in E$ and $i\in\{0,\dots,n\}$, the isometry $\HTensorPow{E}{n}\to\HTensorPow{E}{n+1}$ \dref{hilbert-tensor-power} that inserts $\omega$ in slot $i$: $x_0\otimes\dots\otimes x_{n-1}\mapsto x_0\otimes\dots\otimes x_{i-1}\otimes\omega\otimes x_i\otimes\dots\otimes x_{n-1}$. It intertwines $\Place{j}{a}$ with $\Place{j'}{a}$, $j'$ the slot of $j$ after insertion \dref{tensor-place}.'''
+notes = '''L38 §3: padding by the vacuum on the copies of a partition that are not used.'''
+lean = "CftAnyons.HilbertTensorPow.pad"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place", "isometry"]
+lean_form = '''def HilbertTensorPow.pad (ω : E) (hω : ‖ω‖ = 1) (i : Fin (n + 1)) : HilbertTensorPow E n →ₗᵢ[ℂ] HilbertTensorPow E (n + 1)'''
+
+[[definition]]
+id = "hilbert-tensor-power-basis"
+term = "word basis of a Hilbert tensor power"
+statement = '''For a Hilbert basis $(b_j)_{j\in\iota}$ of $E$, the product vectors $b_{w_0}\otimes\dots\otimes b_{w_{n-1}}$, $w\colon\{0,\dots,n-1\}\to\iota$, form a Hilbert basis of $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} indexed by words.'''
+notes = '''The bridge to the word bases of cyclic-vector-code (reindex along Fin n ≃ ZMod n).'''
+lean = "HilbertBasis.tensorPow"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "hilbert-tensor-basis"]
+lean_form = '''def HilbertBasis.tensorPow (b : HilbertBasis ι ℂ E) (n : ℕ) : HilbertBasis (Fin n → ι) ℂ (HilbertTensorPow E n)'''

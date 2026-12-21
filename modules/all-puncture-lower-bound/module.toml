@@ -1,0 +1,158 @@
+id = "all-puncture-lower-bound"
+title = "A lower bound of the ring energy common to all punctures"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md", "research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.AllPunctureBound"
+prover = ""
+reviewer = ""
+notes = '''Module 9 of briefs/l94-lattice.md §4.2, L42 §2 "Bound for L41": inf over k and over all punctures z of the least spectral value of H_k on K_z is finite, hence sup_k ‖σ(e^{-tH_k})‖ < ∞ (briefs/l94.md, notes for the assembly, 6: a bound on arc operators of fixed size is not enough, it must be uniform in the puncture).
+Form (advisor ruling 2026-12-21: cut accepted; applying the outputs to H_k belongs to neutral-ring-heat). The brief lists neutral-ring-heat (item 8: H_k and the neutral bound (1) of L41) as an input; it does not exist. The module states the categorical content, uniform in the puncture, with the Hamiltonian as data:
+- code: on the ring Hom(F(z), X^{⊗M}) of any puncture with unitary half-braiding, an operator H that leaves the code space K = ⋂_j ker P_j (P_j = (1 − Π)_[j], unit-code-sector) and its orthogonal complement invariant and acts on code vectors f ≫ v_w by one word matrix t (the same for every z) is bounded below by min(λ, μ), λ a lower bound of t, μ one of H on K^⊥. The hypothesis on t is invariant under u ↦ conj u, so it does not depend on the order convention of the inner product.
+  Where the source shows each hypothesis for H_k (X = Y^{⊗m_N}, the letters the unit copies): (i) invariance of K and K^⊥: the review of L41, §2 item (a): "every term of C, G, and B commutes with every P_unused^(j)", the block-local unused projections, which is our P_j; this implies invariance of K and K^⊥ (K^⊥ is the span of the ranges of the P_j). L42 §2 says the weaker "the subspace with an unused summand is invariant under the transition and hopping terms", which with self-adjointness is again invariance of K^⊥ and K. The hypothesis is invariance, not commutation with each P_j, by the first erratum of briefs/l94-lattice.md (a code-preserving arc operator need not commute with the local unused projections). For the gates of L41 §2–§3 commutation with each P_j is unit-code-sector.gate (ruling A1). (ii) one word matrix: L42 §2 "on [the full legal code] the whole energy acts by the same matrix as in the neutral component tensored with the identity on Hom(Fz,1), by the unit bend", L41 §2 "on the full letter code the matrices and rotations are the ordinary spin ones since every bend there moves only units", and in Lean unit-code-ring.arc for each gate. λ is then the neutral code bound, (1) of L41 (gap ≥ cN^{-6} by L15 §2, review of L41 §2 (a), second bullet). (iii) μ: review of L41 §2 (a), third bullet: on vectors with an unused block Σ_j P_j ≥ 1, s_N^54 C ≥ s_N^54 dominates ‖s_N^20(G − b) + B‖ = O(s_N^21) + O(N^6); in Lean unused-sector.sector with A₁ − ‖X‖, made uniform in z by arc_norm.
+- penalty: the instance required by the advisor: the unused penalty Σ_{j<M} P_j satisfies the hypotheses of code with t = 0, μ = 1 (unused-sector.union; the P_j are M-periodic in j, which the proof must show, e.g. by the full turn of the rotation). A Lean example with non-zero unused part: the unit puncture with X = 𝟙 and no unit copies (the whole ring Hom(1,1) = ℂ is unused); in the lattice the unused part is non-zero whenever Y^{⊗m_N} has a summand outside the letters.
+- arc_norm: an arc operator of B on every ring, whatever the puncture, has norm at most c whenever c²·1 − B†B = g†g in End(X^{⊗k}) (arcOp_comp: arcOp (B ≫ B†) = arcOp(B)† arcOp(B); adjoint from ring-locality.adjoint). This makes ‖X‖ of unused-sector, and every polynomial bound of L14 §3 built from arc operators, independent of the puncture.
+- heat: a self-adjoint natural family whose diagonal blocks are all bounded below by m has ‖exp(−tT)‖ ≤ e^{−tm} for t ≥ 0; with σ a *-homomorphism this gives sup_k ‖σ(e^{−tH_k})‖ < ∞.
+The reviewer checks that each hypothesis of code is one that L41's H_k is known to satisfy (advisor, 2026-12-21).
+Lean waits for the Lean of unit-word, unit-code-ring and unit-code-sector (tranche unit-code); the statements elaborate with the lean_form of unit-word (scratch/limit/AllPuncture.lean). Helper module, one review.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "unit-code-ring.orthonormal"
+type = '''traceForm a' (f ≫ unitWord v M w) (g ≫ unitWord v M w') = if w = w' then traceForm a' f g else 0'''
+
+[[input]]
+kind = "module"
+name = "sector"
+ref = "unit-code-sector.sector"
+type = '''P j = (1 − Π)_[j] are commuting star projections and ⨅ j, ker P j = span {f ≫ unitWord v M w}'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "module"
+name = "union"
+ref = "unused-sector.union"
+type = '''commuting projections P_i on finite-dimensional H: ‖x‖² ≤ Re⟨x, Σ P_i x⟩ for x ⊥ ⋂ ker P_i'''
+
+[[output]]
+name = "code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) {n M : ℕ}
+    (h₁ : 1 + n = M) (H : RingSpace z a' X M →L[ℂ] RingSpace z a' X M)
+    (t : (Fin M → ι) → (Fin M → ι) → ℂ) (lam μ : ℝ) :
+    let P : ℤ → RingSpace z a' X M →L[ℂ] RingSpace z a' X M :=
+      fun j ↦ ringOp a' (arcOp z X X' h₁ j (𝟙 _ - (∑ b, (v b)† ≫ v b) ▷ 𝟙_ C))
+    let K : Submodule ℂ (RingSpace z a' X M) :=
+      ⨅ j, LinearMap.ker (P j : RingSpace z a' X M →ₗ[ℂ] RingSpace z a' X M)
+    (∀ x ∈ K, H x ∈ K) → (∀ x ∈ Kᗮ, H x ∈ Kᗮ) →
+    (∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin M → ι),
+      H (f ≫ unitWord v M w) = ∑ w', t w w' • (f ≫ unitWord v M w')) →
+    (∀ u : (Fin M → ι) → ℂ,
+      lam * ∑ w, ‖u w‖ ^ 2 ≤ (∑ w, ∑ w', t w w' * (starRingEnd ℂ (u w') * u w)).re) →
+    (∀ x ∈ Kᗮ, μ * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re) →
+    ∀ x, min lam μ * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+statement = '''Let $z$ be an object of the unitary centre with unitary half-braiding, $X$ a standard solution, $v_b\colon\funit\to X$, $b\in I$ finite, orthonormal copies of the unit (\dref{unit-copies}), $M\ge1$ and $P_j=(1-\sum_bv_b\adj{v_b})_{[j]}$ the arc operators (\dref{arc-operator}) on the ring $\Hom{z}{X^{\otimes M}}$ (\dref{ring-hilbert-space}). Let $K=\bigcap_j\ker P_j$ and let $H$ be an operator on the ring with $HK\subseteq K$ and $HK^\perp\subseteq K^\perp$ that satisfies $H(v_wf)=\sum_{w'}t_{ww'}v_{w'}f$ for all $f\colon z\to\funit$ and words $w$ (\dref{unit-word}), with a complex matrix $t$ on the words of length $M$. Let $\lambda,\mu\in\RR$ with $\lambda\sum_w\abs{u_w}^2\le\RePart\sum_{w,w'}t_{ww'}\conj{u_{w'}}u_w$ for every $u$, and $\mu\norm x^2\le\RePart\ip x{Hx}$ for every $x\in K^\perp$. Then $\min(\lambda,\mu)\norm x^2\le\RePart\ip x{Hx}$ for every $x$.'''
+lean = "CategoryTheory.Center.min_mul_norm_sq_le_re_inner"
+
+[[output]]
+name = "arc_norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {k n M : ℕ} (h : k + n = M) (j : ℤ) (B g : tensorPow X k ⟶ tensorPow X k) (c : ℝ) (hc : 0 ≤ c)
+    (hg : (c ^ 2 : ℂ) • 𝟙 _ - B ≫ B† = g ≫ g†) :
+    ‖(ringOp a' (arcOp z X X' h j B) : RingSpace z a' X M →L[ℂ] RingSpace z a' X M)‖ ≤ c'''
+statement = '''Let $z$ have a unitary half-braiding, $X$ a standard solution, $k+n=M$, $j\in\ZZ$ and $B,g\in\End{X^{\otimes k}}$, $c\ge0$ with $c^2\one-\adj B\circ B=\adj g\circ g$ (in Lean, composition is diagrammatic: $B\gg\adj B$). Then the arc operator $B_{[j]}$ (\dref{arc-operator}) on the ring $\Hom{z}{X^{\otimes M}}$ has norm at most $c$.'''
+lean = "CategoryTheory.Center.norm_ringOp_arcOp_le"
+
+[[output]]
+name = "heat"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {Y : C} {n : ℕ}
+    (T : naturalFamilyAlgebra C Y n) (hT : IsSelfAdjoint T) (m : ℝ)
+    (hm : ∀ (p : Puncture C) (x : RingSpace p.obj.obj p.dual Y n),
+      m * ‖x‖ ^ 2 ≤ (⟪x, block (T : PunctureSum C Y n →L[ℂ] PunctureSum C Y n) p p x⟫_ℂ).re)
+    (t : ℝ) (ht : 0 ≤ t) : ‖NormedSpace.exp ((-t : ℂ) • T)‖ ≤ Real.exp (-(t * m))'''
+statement = '''Let $T$ be a self-adjoint element of the \dref{natural-family-algebra} and $m\in\RR$ with $m\norm x^2\le\RePart\ip x{T_{pp}x}$ for every puncture $p$ and every $x$ in its ring, $T_{pp}$ the diagonal block (\dref{puncture-block}). Then $\norm{\exp(-tT)}\le\ee^{-tm}$ for every $t\ge0$ (\dref{operator-exponential}).'''
+lean = "CategoryTheory.Center.norm_exp_neg_smul_le"
+
+[[output]]
+name = "penalty"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) {n M : ℕ}
+    (h₁ : 1 + n = M) :
+    let P : ℤ → RingSpace z a' X M →L[ℂ] RingSpace z a' X M :=
+      fun j ↦ ringOp a' (arcOp z X X' h₁ j (𝟙 _ - (∑ b, (v b)† ≫ v b) ▷ 𝟙_ C))
+    let K : Submodule ℂ (RingSpace z a' X M) :=
+      ⨅ j, LinearMap.ker (P j : RingSpace z a' X M →ₗ[ℂ] RingSpace z a' X M)
+    let H := ∑ j ∈ Finset.range M, P j
+    (∀ x ∈ K, H x ∈ K) ∧ (∀ x ∈ Kᗮ, H x ∈ Kᗮ) ∧
+      (∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin M → ι), H (f ≫ unitWord v M w) = 0) ∧
+      ∀ x ∈ Kᗮ, ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+statement = '''In the setting of \textbf{code}, the penalty $H=\sum_{j=0}^{M-1}P_j$ satisfies its hypotheses with $t=0$ and $\mu=1$: $HK\subseteq K$, $HK^\perp\subseteq K^\perp$, $H(v_wf)=0$, and $\norm x^2\le\RePart\ip x{Hx}$ for every $x\in K^\perp$.'''
+lean = "CategoryTheory.Center.unusedPenalty_hyps"

@@ -66,7 +66,8 @@ private theorem turnPoint_image_disjoint {a b : ℝ} (hb : b < a + 1) :
     ⟨hx.1, hx.2.trans hb⟩ he
   exact (hx.2.trans hy.1).ne hyx.symm
 
-private theorem turnPoint_image_Ioo_proper {a b : ℝ} (hab : a < b) (hb : b < a + 1) :
+/-- The image of an open turn interval shorter than one turn is a proper arc. `db: turn-arc` -/
+theorem turnPoint_image_Ioo_proper {a b : ℝ} (hab : a < b) (hb : b < a + 1) :
     IsOpen (circleTurnPoint '' Ioo a b) ∧ IsConnected (circleTurnPoint '' Ioo a b) ∧
       (interior (circleTurnPoint '' Ioo a b)ᶜ).Nonempty := by
   refine ⟨isOpenMap_turnPoint _ isOpen_Ioo,
@@ -75,13 +76,33 @@ private theorem turnPoint_image_Ioo_proper {a b : ℝ} (hab : a < b) (hb : b < a
   apply interior_maximal _ (isOpenMap_turnPoint _ isOpen_Ioo)
   exact ((turnPoint_image_disjoint hb).mono_left (image_mono Ioo_subset_Ico_self)).subset_compl_left
 
-private theorem closure_turnPoint_image_Ioo {a b : ℝ} (hab : a < b) :
+/-- Closing an open turn interval image includes both endpoints. `db: turn-arc` -/
+theorem closure_turnPoint_image_Ioo {a b : ℝ} (hab : a < b) :
     closure (circleTurnPoint '' Ioo a b) = circleTurnPoint '' Icc a b := by
   apply subset_antisymm
   · exact (isCompact_Icc.image continuous_turnPoint).isClosed.closure_subset_iff.mpr
       (image_mono Ioo_subset_Icc_self)
   · rw [← closure_Ioo hab.ne]
     exact image_closure_subset_closure_image continuous_turnPoint
+
+/-- The proper arc from turn `a` to turn `b`, with length less than one turn. `db: turn-arc` -/
+noncomputable def ProperArc.ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) : ProperArc :=
+  ⟨circleTurnPoint '' Ioo a b, turnPoint_image_Ioo_proper hab hb⟩
+
+/-- The carrier of a turn arc is the image of the open turn interval. `db: turn-arc` -/
+@[simp] theorem ProperArc.coe_ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a b :=
+  rfl
+
+/-- The closure of a turn arc is the image of the closed turn interval. `db: turn-arc` -/
+theorem ProperArc.closure_ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) :
+    closure (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Icc a b :=
+  closure_turnPoint_image_Ioo hab
+
+/-- Convert an angle in radians to the turn coordinate. `db: turn-arc` -/
+theorem netCayley_symm_exp (x : ℝ) :
+    netCayley.symm (Circle.exp x) = circleTurnPoint (x / (2 * Real.pi)) := by
+  rw [circleTurnPoint, mul_div_cancel₀ _ (by positivity : 2 * Real.pi ≠ 0)]
 
 private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
     interior (circleTurnPoint '' Ico a b) = circleTurnPoint '' Ioo a b := by
@@ -124,9 +145,9 @@ occupying the turns `[i/M, (i+1)/M)`: the points at turns in `(j/M, (j+k)/M)`.
 `db: cell-arc` -/
 noncomputable def cellArc (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
     ProperArc :=
-  ⟨circleTurnPoint '' Ioo ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M),
-    by
-      exact turnPoint_image_Ioo_proper (turn_bounds j hk hkM).1 (turn_bounds j hk hkM).2⟩
+  ProperArc.ofTurnIoo ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M)
+    (by exact (turn_bounds j hk hkM).1)
+    (by exact (turn_bounds j hk hkM).2)
 
 -- Reducing a cell index modulo M subtracts an integer number of turns from both endpoints.
 private theorem div_index_mod (M n k : ℕ) [NeZero M] :
@@ -187,6 +208,14 @@ private theorem rotate_turnPoint_image (s : ℝ) (S : Set ℝ) :
     (mobiusRot (2 * Real.pi * s) • ·) '' (circleTurnPoint '' S) =
       circleTurnPoint '' ((fun t : ℝ ↦ t + s) '' S) := by
   simp only [image_image, mobiusRot_smul_circleTurnPoint]
+
+/-- Rotation by `s` turns adds `s` to both ends of a turn arc. `db: turn-arc` -/
+theorem ProperArc.mobiusRot_smul_ofTurnIoo (s a b : ℝ) (hab : a < b) (hb : b < a + 1) :
+    mobiusRot (2 * Real.pi * s) • ProperArc.ofTurnIoo a b hab hb =
+      ProperArc.ofTurnIoo (a + s) (b + s) (by linarith) (by linarith) := by
+  apply ProperArc.ext
+  rw [coe_mobius_smul_arc, ProperArc.coe_ofTurnIoo, ProperArc.coe_ofTurnIoo,
+    rotate_turnPoint_image, image_add_const_Ioo]
 
 private theorem div_index_succ (M n : ℕ) :
     (n : ℝ) / M + 1 / M = ((n + 1 : ℕ) : ℝ) / M := by
