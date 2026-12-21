@@ -46,6 +46,18 @@ Complex.isAlgClosed : IsAlgClosed ℂ
   0 < R →
     DiffContOnCl ℂ f (Metric.ball c R) →
       (∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ C) → ‖iteratedDeriv n f c‖ ≤ ↑n.factorial * C / R ^ n
+## ContinuousLinearMapWOT.continuous_iff
+@ContinuousLinearMapWOT.continuous_iff : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [inst : RCLike 𝕜]
+  [inst_1 : AddCommGroup E] [inst_2 : TopologicalSpace E] [inst_3 : Module 𝕜 E] [inst_4 : NormedAddCommGroup F]
+  [inst_5 : InnerProductSpace 𝕜 F] [CompleteSpace F] {α : Type u_4} [inst_7 : TopologicalSpace α] {f : α → E →WOT[𝕜] F},
+  Continuous f ↔ ∀ (x : E) (y : F), Continuous fun x_1 => inner 𝕜 y ((f x_1) x)
+## ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto
+@ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : RCLike 𝕜] [inst_1 : AddCommGroup E] [inst_2 : TopologicalSpace E] [inst_3 : Module 𝕜 E]
+  [inst_4 : NormedAddCommGroup F] [inst_5 : InnerProductSpace 𝕜 F] [CompleteSpace F] {α : Type u_4} {l : Filter α}
+  {f : α → E →WOT[𝕜] F} {A : E →WOT[𝕜] F},
+  Filter.Tendsto f l (nhds A) ↔
+    ∀ (x : E) (y : F), Filter.Tendsto (fun a => inner 𝕜 y ((f a) x)) l (nhds (inner 𝕜 y (A x)))
 ## ExteriorAlgebra.ι_sq_zero
 @ExteriorAlgebra.ι_sq_zero : ∀ {R : Type u_1} [inst : CommRing R] {M : Type u_2} [inst_1 : AddCommGroup M]
   [inst_2 : Module R M] (m : M), (ExteriorAlgebra.ι R) m * (ExteriorAlgebra.ι R) m = 0
@@ -77,6 +89,11 @@ Complex.isAlgClosed : IsAlgClosed ℂ
 ## IsSelfAdjoint.spectralRadius_eq_nnNorm
 @IsSelfAdjoint.spectralRadius_eq_nnNorm : ∀ {A : Type u_1} [inst : CStarAlgebra A] {a : A},
   IsSelfAdjoint a → spectralRadius ℂ a = ↑‖a‖₊
+## IsometricContinuousFunctionalCalculus.norm_spectrum_le
+@IsometricContinuousFunctionalCalculus.norm_spectrum_le : ∀ {𝕜 : Type u_1} {A : Type u_2} {p : outParam (A → Prop)}
+  [inst : RCLike 𝕜] [inst_1 : NormedRing A] [inst_2 : StarRing A] [inst_3 : NormedAlgebra 𝕜 A]
+  [IsometricContinuousFunctionalCalculus 𝕜 A p] (a : A) ⦃x : 𝕜⦄,
+  x ∈ spectrum 𝕜 a → autoParam (p a) IsometricContinuousFunctionalCalculus.norm_spectrum_le._auto_1 → ‖x‖ ≤ ‖a‖
 ## LinearMap.IsSymmetric.apply_eigenvectorBasis
 @LinearMap.IsSymmetric.apply_eigenvectorBasis : ∀ {𝕜 : Type u_1} [inst : RCLike 𝕜] {E : Type u_2}
   [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [inst_3 : FiniteDimensional 𝕜 E]
@@ -169,6 +186,8 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
   [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [inst_3 : NormedAddCommGroup F]
   [inst_4 : InnerProductSpace 𝕜 F] (x x' : E) (y y' : F),
   inner 𝕜 (x ⊗ₜ[𝕜] y) (x' ⊗ₜ[𝕜] y') = inner 𝕜 x x' * inner 𝕜 y y'
+## Ultrafilter.exists_le
+@Ultrafilter.exists_le : ∀ {α : Type u_1} (f : Filter α) [h : f.NeBot], ∃ u, ↑u ≤ f
 ## algebraMap_le_iff_le_spectrum
 @algebraMap_le_iff_le_spectrum : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommRing R]
   [inst_1 : PartialOrder R] [inst_2 : StarRing R] [inst_3 : MetricSpace R] [inst_4 : IsTopologicalRing R]
@@ -330,6 +349,12 @@ exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), 
 @norm_cfc_le : ∀ {𝕜 : Type u_1} {A : Type u_2} {p : outParam (A → Prop)} [inst : RCLike 𝕜] [inst_1 : NormedRing A]
   [inst_2 : StarRing A] [inst_3 : NormedAlgebra 𝕜 A] [inst_4 : IsometricContinuousFunctionalCalculus 𝕜 A p] {f : 𝕜 → 𝕜}
   {a : A} {c : ℝ}, 0 ≤ c → (∀ x ∈ spectrum 𝕜 a, ‖f x‖ ≤ c) → ‖cfc f a‖ ≤ c
+## norm_inner_le_norm
+@norm_inner_le_norm : ∀ {𝕜 : Type u_1} {E : Type u_2} [inst : RCLike 𝕜] [inst_1 : SeminormedAddCommGroup E]
+  [inst_2 : InnerProductSpace 𝕜 E] (x y : E), ‖inner 𝕜 x y‖ ≤ ‖x‖ * ‖y‖
+## parallelogram_law_with_norm
+parallelogram_law_with_norm : ∀ (𝕜 : Type u_1) {E : Type u_2} [inst : RCLike 𝕜] [inst_1 : SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (x y : E), ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)
 ## shift_eq_sum_fwdDiff_iter
 @shift_eq_sum_fwdDiff_iter : ∀ {M : Type u_1} {G : Type u_2} [inst : AddCommMonoid M] [inst_1 : AddCommGroup G] (h : M)
   (f : M → G) (n : ℕ) (y : M), f (y + n • h) = ∑ k ∈ Finset.range (n + 1), n.choose k • (fwdDiff h)^[k] f y

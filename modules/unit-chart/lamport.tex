@@ -1,0 +1,464 @@
+\modulehead{unit-chart}{The sparse unit clock satisfies the hypotheses of the selector chain}
+\begin{statement}
+\textbf{chart.}
+Let \(n,R\ge2\), \(N=nR\), \(V\) a nonempty finite spin basis, and
+\(\delta>0\). Let \(S\) be the Euclidean data space on words
+\(\upto{N}\to V\sqcup\{\mathrm{blank}\}\), and let \(T_l\subseteq S\)
+be the sparse prefix space of length \(l\) from \dref{sparse-prefix-space}.
+Set \(X=T_N\), \(m=N-1\), \(Y_k=T_{k+2}\) for \(k\in\upto{m}\), and
+\(Z=1+(N+m)\delta^2\). Let \(L:X\to X\) satisfy
+\(\ip{v}{Lw}=\ip{Lv}{w}\) for all \(v,w\in X\), and let \(K:S\to S\)
+be its zero extension. Write \(S_N\) for the right data shift
+of \dref{word-shift} and \(j^+\) for the cyclic successor of \(j\).
+
+Take all words of the single-candidate clock of \dref{clock-letter},
+with fibres \(F_w\) from \dref{sparse-clock-word-fibre}. Let
+\(w_j(s)\) be the path word of \dref{clock-path-word} at \(j\) and step
+\(s\). For a move \(e\) let \(M_e=F_{\mathrm{src}(e)}\),
+\(\alpha_e=\one_{M_e}\) and let \(\beta_e\) be the pair map from
+target to source at the edge's pair. For a hop \(e\) let \(h_e\)
+be the pair map from source to target. Let \(\kappa_w\) be
+\dref{sparse-clock-program} for \(\delta,K\) on \(F_w\) and let
+\(B\) be its block diagonal operator.
+
+Every \(h_e\) has norm at most one, every \(\kappa_w\) is
+self-adjoint, and \(\norm{B}\le N(Z/\delta^2)\norm{L}\).
+There is a chart \(c\) of \dref{clock-path-chart} for these moves
+with \(F^0=M^0=G^0=\CC\), \(i^0=j^0=\one_\CC\) and branch
+spaces \(Y_k\) of length \(m\), with the following properties.
+\begin{itemize}
+\item For every hop \(e\) with source \(w_j(\mathrm{idle})\) and every
+\(v\in\bigcap_kY_k\), apply the block operator for \(h_e\) to the
+vector with sole component \(c.\texttt{idle}_j^{-1}(1\otimes v)\)
+at its source. Its component at \(w_{j^+}(\mathrm{idle})\)
+is \(c.\texttt{idle}_{j^+}^{-1}(1\otimes v)\) (K4 with factor one).
+\item For every \(j\) and data word \(d\) with \(\sv{d}\in X\),
+if \(x\) is an idle payload family with list \([d(i)]\) at every
+site \(i\), then \(c.\texttt{idle}_j(\sv{x})=1\otimes\sv{d}\).
+\item For every \(j\) and \(v,v'\in\bigcap_kY_k\), let
+\(\eta_j(v)=c.\texttt{kernelVec}(1,1,j,v)\) from
+\dref{clock-kernel-vector}. Then
+\(\ip{\eta_j(v')}{B\eta_j(v)}=\ip{v'}{Kv}\) (K5).
+\item There are surjective linear isometries \(U\) on \(\bigoplus_w F_w\)
+and \(Sh\) on \(S\). On every basis vector supported at a clock word
+with a given payload family, \(U\) moves each letter and its payload
+from site \(i\) to \(i^+\). For \(v\in X\), \(Sh\,v=S_Nv\), and
+for \(v\in\orth{X}\), \(Sh\,v=v\). For every \(j\) and \(v\in S\),
+\(U\) sends the vector with sole component
+\(c.\texttt{idle}_j^{-1}(1\otimes v)\) at \(w_j(\mathrm{idle})\)
+to the vector with sole component
+\(c.\texttt{idle}_{j^+}^{-1}(1\otimes Sh\,v)\) at
+\(w_{j^+}(\mathrm{idle})\) (K6).
+\end{itemize}
+\end{statement}
+
+\begin{proof}
+\subsection*{Payloads and fibre maps}
+
+\step{1}{1} Let \(B_{j,s}\) send a payload basis vector to the data
+basis vector obtained by concatenation from the mark. Its linear
+extension is a surjective isometry from \(F_{w_j(s)}\) to \(S\) on the idle, sweep and
+finished paths, and to \(Y_k\) for \(s=\mathrm{branch}(k)\).
+\pf Use \(\langle2\rangle1\)--\(\langle2\rangle3\).
+
+\step{2}{1} For each mark the idle, sweep, finished and branch
+words are distinct, and the words at distinct marks are distinct.
+\pf By \dref{clock-path-step} and \dref{clock-path-word} the
+unique mark is at \(j\), and has letter \(B^0,A,B^1,P\) respectively
+(with the unit candidate suppressed). In either family with a
+head its relative site is the index plus one. These are the
+legal one-mark words by \mref{clock-words.classify} applied in
+cyclic coordinates from the mark.
+
+\step{2}{2} For any idle, sweep or finished word, reading the
+single data letter at each site in the order \(j,j+1,\ldots,j+N-1\)
+gives a bijection from payload families to all data words of length \(N\).
+\pf All additions of sites here are cyclic. Every letter of these
+words has one register and an unrestricted payload by
+\dref{sparse-clock-payload-length} and \dref{sparse-clock-payload}.
+The inverse places each data letter at its site in the displayed order.
+
+\step{2}{3} For the branch of index \(k\), the same concatenation
+gives a bijection onto the data words whose first \(k+2\) letters
+form a sparse prefix.
+\pf Relative sites \(0,\ldots,k\) are \(P,D_1,\ldots,D_k\)
+with empty payload lists. The head at offset \(k+1\) is
+\(G_{k+1}\) and has a sparse prefix of length \(k+2\) as its
+payload. The \(N-k-2\) letters after it are \(R\) with
+unrestricted single payloads. Given a word with the stated prefix,
+put that prefix in the head and the tail into those \(R\) sites in
+order. This is inverse to concatenation, including the empty tail
+at \(k=N-2\). Each allowed word indexes an orthonormal basis vector
+of \(Y_k\) by \dref{sparse-prefix-space}, so extending the
+bijection linearly is a surjective isometry by
+\dref{sparse-clock-word-fibre}. The same basis argument applies
+to \(\langle2\rangle2\).
+
+\step{1}{2} On an edge between the endpoints of any row field at
+mark \(j\), the map \(\beta_e\) in the \(B_{j,s}\) coordinates is
+the inclusion of the target data space into the source data space.
+\pf The one-mark move keeps the mark position and legality by
+\mref{clock-words.moves}. The ensuing pair tests and their
+effects are \(\langle2\rangle4\)--\(\langle2\rangle6\).
+For each target basis family, the tests exhibit an allowed source
+basis family. Its payloads are unique: outside the pair the lists
+are prescribed, and on the pair the concatenated list is split at
+the fixed length of the first source letter. Equality of lists
+gives equality of the underlying register functions and therefore
+of the payloads. Thus \dref{sparse-clock-pair-map} sends this
+basis vector to that one source vector, with coefficient one.
+
+\step{2}{4} For the first sweep row, the consecutive sweep rows
+and the finish row, pair matching keeps all data letters at their sites.
+\pf The pair replacements from \dref{clock-move-edge} are
+\(B^0 R\to AH\) at \(j\),
+\(HR\to LH\) at the current sweep head, and
+\(LB^1\to HA\) at \(j-1\) for the finish row.
+For each of those source words the indicated pair is the only one
+whose allowed replacement gives the specified target. Each pair
+has payload lengths \((1,1)\) on both sides. Matching the two
+lists in pair order therefore fixes the payload at each site.
+This also fixes each payload for the finish pair ordered as
+\((j-1,j)\), which joins the last and first sites of the mark-relative
+readout.
+
+\step{2}{5} For the first branch row, pair matching unpacks the
+target's two-letter head at \(j^+\) into the source registers at
+\(j,j^+\) in that order.
+\pf The specified source and target force the replacement
+\(B^0 R\to P G_1\) at \(j\) by \dref{clock-move-edge}.
+The lengths change from \((1,1)\) to \((0,2)\).
+Reading from \(j\) gives identical concatenations, and the
+source permits both individual payloads by \(\langle2\rangle2\).
+
+\step{2}{6} For a row from branch \(k\) to branch \(k+1\),
+pair matching preserves the data word and restricts the old head
+to the first \(k+2\) letters of the new head.
+\pf The required replacement is
+\(G_{k+1}R\to D_{k+1}G_{k+2}\), anchored at relative site
+\(k+1\) by \dref{clock-move-edge}. It converts pair lengths
+\((k+2,1)\) to \((0,k+3)\). The first \(k+2\) letters
+of an allowed prefix of length \(k+3\) are allowed with the same
+sparse word as witness in \dref{sparse-clock-payload}. The last
+letter goes into the unrestricted source register. Concatenation
+from the mark thus agrees on both sides.
+
+\subsection*{K1 and program bounds}
+
+\step{1}{3} Every hop is a contraction, including on words with
+illegal adjacent pairs or other marks elsewhere.
+\pf A hop replaces \(B^0 R\) by \(R B^0\) at its pair by
+\dref{hop-edge}. These two adjacent sites are distinct since
+\(N\ge4\), and at them both source and target have one
+unrestricted register each. Keeping the two data letters at their
+sites and keeping the exterior gives a bijection of payload
+families, by \dref{sparse-clock-pair-map}. Its linear extension
+preserves the norm by \dref{sparse-clock-word-fibre}.
+
+\step{1}{4} All \(\kappa_w\) are self-adjoint and
+\(\norm{B}\le N(Z/\delta^2)\norm{L}\).
+\pf Use \(\langle2\rangle7\)--\(\langle2\rangle9\).
+
+\step{2}{7} The operator \(K\) is self-adjoint with norm at most
+\(\norm L\). For every \(j\in\upto N\),
+\(S_N^{-j}KS_N^j\) preserves \(X\) and its restriction to
+\(X\) is self-adjoint with norm at most \(\norm L\).
+\pf In \(S=X\oplus\orth{X}\) the extension is \(L\oplus0\),
+giving the adjoint and norm claims by the orthogonal sum inner
+product and the hypothesis on \(L\). The power \(S_N^j\) is
+a surjective isometry on \(S\) by the basis permutation of
+\dref{word-shift} and restricts to one on \(X\) by
+\mref{sparse-code.embedding}. Thus conjugation carries the
+restriction to a unitarily conjugate operator on \(X\).
+
+\step{2}{8} For a fixed word \(w\), the unscaled term at any site
+\(t\) in its program is self-adjoint and has norm at most \(\norm L\).
+\pf It is zero unless the letter is \(G_{N-1}\), by
+\dref{sparse-clock-program}. For such a head, fix the exterior
+payloads. The head basis is indexed by the full sparse words
+by \dref{sparse-clock-payload}, hence identifies the subspace
+with that exterior isometrically with \(X\), by
+\dref{sparse-prefix-space} and \dref{sparse-clock-word-fibre}.
+The matrix entries of the unscaled term in that basis are
+\(\ip{S_N^j\sv{b}}{K S_N^j\sv{a}}\) from stored input \(a\)
+to stored output \(b\), with \(j=t^+\). These are the entries
+of \(S_N^{-j}KS_N^j\) on \(X\). The term fixes the
+exterior, so it is the orthogonal direct sum of these restrictions.
+The squared norm of its value on any vector is at most
+\(\norm{L}^2\) times the sum of squared exterior-component norms
+by \(\langle2\rangle7\). The same decomposition gives
+self-adjointness, also on an empty sum.
+
+\step{2}{9} The bound and self-adjointness hold on all word blocks,
+and the bound holds on their diagonal sum.
+\pf The program sums \(N\) terms bounded as in \(\langle2\rangle8\)
+and multiplies them by the positive real \(Z/\delta^2\).
+The triangle inequality gives \(\norm{\kappa_w}\le
+N(Z/\delta^2)\norm{L}\) independently of the word and the
+number of final heads. By \dref{block-diagonal} and
+\dref{word-space}, \(\norm{Bx}^2=\sum_w\norm{\kappa_wx_w}^2\).
+Inserting the uniform bound and using \(\sum_w\norm{x_w}^2=\norm{x}^2\)
+gives the claimed operator norm.
+
+\subsection*{Chart coordinates and rows}
+
+\step{1}{5} The chart can be taken to be the mark-relative
+coordinates postcomposed by
+\(A_j=(S_N^j|_X)\oplus\one_{\orth{X}}\) on the spin factor.
+\pf Let \(A_j\) be this operator on \(S\), using the representative
+\(0\le j<N\) in the power. Use \(\langle2\rangle10\)--\(\langle2\rangle17\)
+for the space fields and \(\langle2\rangle18\)--\(\langle2\rangle24\)
+for the row fields.
+
+\step{2}{10} Each \(A_j\) is a surjective isometry of \(S\) and
+of each \(Y_k\).
+\pf The first claim follows from the isometry of the power
+on \(X\) in \(\langle2\rangle7\). By \mref{sparse-code.spaces},
+\(X=\bigcap_kY_k\). For any \(y\in Y_k\), its orthogonal
+projection onto \(X\) belongs to \(Y_k\) because \(X\subseteq Y_k\).
+The residual therefore belongs to \(Y_k\cap\orth{X}\),
+and conversely the sum of these two subspaces lies in \(Y_k\).
+The power acts surjectively on the first summand and the identity on the second.
+
+\step{2}{11} The \texttt{length} field holds.
+\pf The length is \(m=N-1\), the second alternative of
+\dref{clock-path-chart}. The index cast from \(\upto m\)
+to \(\upto{N-1}\) has the same value at every index.
+
+\step{2}{12} The \texttt{antitone} field holds.
+\pf If \(k\le k'\) then \(k+2\le k'+2\) and
+\mref{sparse-code.spaces} gives \(Y_{k'}\subseteq Y_k\).
+
+\step{2}{13} The \texttt{idle} field is the coordinate
+\(x\mapsto1\otimes A_j B_{j,\mathrm{idle}}x\) at every \(j\).
+\pf Let \(T:S\to\CC\otimes S\) be \(v\mapsto1\otimes v\).
+It is an isometry because \(\ip{1}{1}=1\) in
+\dref{tensor-product-space}. It is surjective, since the simple
+tensors span and \(a\otimes v=1\otimes av\). Its composition
+with \(A_j\) and \(B_{j,\mathrm{idle}}\) is a surjective
+isometry by \(\langle1\rangle1\) and \(\langle2\rangle10\).
+The two endpoint maps tensored with \(\one_S\) act as the identity,
+since they fix every simple tensor.
+
+\step{2}{14} The \texttt{sweep} field at every \(j,y\) is
+\(TB_{j,\mathrm{sweep}(y)}\) postcomposed on its spin factor
+with \(A_j\), equivalently \(TA_jB_{j,\mathrm{sweep}(y)}\).
+\pf Its domain identifies with \(S\) by \(\langle1\rangle1\).
+Both \(A_j\) and \(T\) are surjective isometries there by
+\(\langle2\rangle10\) and \(\langle2\rangle13\).
+
+\step{2}{15} The \texttt{done} field at every \(j\) is
+\(TA_jB_{j,\mathrm{done}}\).
+\pf The finished-word map is onto \(S\) and isometric by
+\(\langle1\rangle1\), and the other two maps have these properties
+by \(\langle2\rangle10\) and \(\langle2\rangle13\).
+
+\step{2}{16} The \texttt{branch} field at every \(j,k\) is
+\(TA_jB_{j,\mathrm{branch}(k)}\) valued in the range of
+\(\CC\otimes Y_k\to\CC\otimes S\).
+\pf This range is exactly \(T(Y_k)\): simple tensors map to
+\(1\otimes ay\) for \(a\in\CC\) and \(y\in Y_k\),
+and every \(1\otimes y\) lifts. The norm on the range is the
+ambient norm. Now \(\langle1\rangle1\) identifies the fibre
+isometrically with \(Y_k\), and \(\langle2\rangle10\) preserves
+that subspace surjectively, so \(\langle2\rangle13\) gives
+the required isometry onto the range.
+
+\step{2}{17} The \texttt{absent} field holds.
+\pf The field assumes \(m=0\), while \(m=N-1\ge3\).
+
+\step{2}{18} For every edge whose endpoints occur in a row field
+at \(j\), the row norm is the norm of the target chart vector
+minus the edge weight times the source chart vector, both valued
+in \(\CC\otimes S\).
+\pf Let \(s,t\) be the source and target steps and write
+\(x_{w_j(s)},x_{w_j(t)}\) for their components of an arbitrary
+vector \(x\). By \dref{move-row} the row is
+\(\beta_e x_{w_j(t)}-\lambda_e x_{w_j(s)}\), with \(\lambda_e\)
+the edge weight, since \(\alpha_e\) is the identity.
+Apply \(TA_j B_{j,s}\) isometrically, taking ambient values
+for branch coordinates. By \(\langle1\rangle2\) the first
+term becomes \(TA_j B_{j,t}x_{w_j(t)}\), even for a proper
+branch inclusion. This gives the asserted difference for every
+such edge. By the weight of a move in \dref{move-row}, it
+is \(\delta\) for a pair starting with \(B^0\) and one otherwise.
+
+\step{2}{19} The \texttt{row\_start} identity holds.
+\pf The source pair is \(B^0R\) by \(\langle2\rangle4\).
+By \(\langle2\rangle18\) the difference is the first sweep
+coordinate minus \(\delta\) times the idle coordinate.
+The endpoint tensor map acts as the identity by \(\langle2\rangle13\).
+
+\step{2}{20} The \texttt{row\_sweep} identity holds.
+\pf The source pair is \(HR\) by \(\langle2\rangle4\), so
+\(\langle2\rangle18\) gives the next sweep coordinate minus
+the current one with coefficient one.
+
+\step{2}{21} The \texttt{row\_done} identity holds.
+\pf The source pair is \(LB^1\) by \(\langle2\rangle4\).
+By \(\langle2\rangle18\) the difference is the last sweep
+coordinate minus the finished coordinate with coefficient one.
+The finished endpoint tensor map acts as the identity by
+\(\langle2\rangle13\).
+
+\step{2}{22} The \texttt{row\_branch} identity holds.
+\pf The source pair is \(B^0R\) by \(\langle2\rangle5\).
+By \(\langle2\rangle18\) the difference is the first branch
+coordinate in the ambient tensor space minus \(\delta\)
+times the idle coordinate. In particular it measures the component
+of the weighted idle vector orthogonal to the first branch space.
+
+\step{2}{23} The \texttt{row\_extend} identity holds.
+\pf The source pair is
+\(G_{k+1}R\) by \(\langle2\rangle6\).
+By \(\langle2\rangle18\) its norm is the norm of the
+target branch coordinate minus the source branch coordinate
+in the ambient tensor space, with coefficient one.
+
+\step{2}{24} The \texttt{row\_absent} identity holds.
+\pf The hypothesis \(m=0\) is impossible by \(\langle2\rangle17\).
+
+\subsection*{Physical order, first-block marks, and K4}
+
+\step{1}{6} The idle chart reads every code basis word in physical
+order. The group mark register is compatible with this chart,
+including marks at the first block of a group (doubt 14(b)).
+\pf Use \(\langle2\rangle25\)--\(\langle2\rangle26\).
+
+\step{2}{25} For every idle payload family with physical data
+word \(d\) and \(\sv{d}\in X\), its chart vector is \(1\otimes\sv{d}\).
+\pf By \(\langle2\rangle2\) the relative readout is the word
+\(r\mapsto d(j+r)\), whose basis vector is \(S_N^{-j}\sv{d}\)
+by \dref{word-shift}. This belongs to \(X\) by
+\mref{sparse-code.embedding}, so \(A_j\) acts there as \(S_N^j\).
+The formula follows from \(\langle2\rangle13\).
+
+\step{2}{26} The group embedding with data on its first block and
+mark register allowing no mark or a mark at any block agrees with the
+idle chart on its offset-zero one-mark words. At a first-block mark,
+the first branch row accepts the two data letters in physical pair order.
+\pf Let \(L_R\) have orthonormal basis labelled by the empty
+mark state and the \(R\) possible marks. In a group, encode a
+basis spin \(a\in V\) and basis mark state by putting \(a\) at
+the first site and blank at every other site, with clock letter
+\(B^0\) at the chosen mark if present and \(R\) elsewhere.
+Both clock letters admit the same full single-register basis by
+\dref{sparse-clock-payload}, so even at the first block this
+gives a basis vector. Changing the mark state changes the clock word,
+and changing \(a\) changes a payload. Orthogonality in
+\dref{sparse-clock-word-fibre} and \dref{word-space} therefore
+gives a group isometry, with orthonormal product images across
+groups. In its one-mark sector the physical word \(d\) is the
+sparse word at offset zero by \dref{sparse-word}, hence \(\sv{d}\in X\).
+At any mark the chart reads it by \(\langle2\rangle25\).
+When the mark is at the group's first block, the first two
+relative letters are \((a,\mathrm{blank})\) since \(R\ge2\).
+They are the first two letters of the rotated offset-zero sparse
+word, with the group spins starting at this group. Thus they
+form an allowed prefix of length two, and \(\langle2\rangle5\)
+puts them in the head in order. With the new head coordinate
+scaled by \(\delta\) the row vanishes by \(\langle2\rangle22\).
+All these identities extend linearly on the corresponding group
+basis spans.
+
+\step{1}{7} K4 holds on \(\bigcap_kY_k\) with factor one at
+every hop, including the wrap.
+\pf A hop whose source is \(w_j(\mathrm{idle})\) is anchored
+at the only \(B^0\), hence its target is \(w_{j^+}(\mathrm{idle})\)
+by \dref{hop-edge}. The basis bijection of \(\langle1\rangle3\)
+fixes physical data. The code \(X=\bigcap_kY_k\) is spanned by the
+full sparse word basis vectors by \dref{sparse-prefix-space} and
+\mref{sparse-code.spaces}. For each of them \(\langle2\rangle25\)
+identifies its inverse chart vectors at both marks with the idle
+basis families with that same physical data. Thus the hop carries
+one inverse chart vector to the other, and linearity gives the
+identity on \(X\). The block operator of \dref{block-operator}
+takes that source component to its target component with the same
+coefficient, also when \(j^+=0\).
+
+\subsection*{K5 and the position-dependent head}
+
+\step{1}{8} K5 holds with the same block \(K\) at every mark, and
+there are zero program matrix elements between different mark
+positions in these kernel coordinates (doubt 14(a)).
+\pf Use \(\langle2\rangle27\)--\(\langle2\rangle29\).
+
+\step{2}{27} At mark \(j\), only the final branch word can
+contribute to the program matrix element of the kernel vector.
+Its component has stored head vector
+\(\delta Z^{-1/2}S_N^{-j}v\) for \(v\in\bigcap_kY_k=X\).
+\pf In \dref{clock-kernel-vector} the listed words carry
+pairwise distinct components by \(\langle2\rangle1\).
+In that support only branch \(k=N-2\) has a final head
+\(G_{N-1}\), located at \(j-1\) by \dref{clock-path-word}.
+All other components are killed by \dref{sparse-clock-program}.
+In the final branch the entire relative word is precisely the
+head payload by \(\langle2\rangle3\). The branch inverse
+in \(\langle2\rangle16\) acts on the spin input by \(A_j^{-1}\),
+which on \(X\) is \(S_N^{-j}\). The branch amplitude is
+\(\delta(1+(N+m)\delta^2)^{-1/2}\) by
+\dref{clock-kernel-vector}.
+
+\step{2}{28} The unscaled matrix of the head at \(j-1\) in
+stored order is \(S_N^{-j} L S_N^j\) on \(X\), and its matrix
+in the repaired chart is \(L\) for each \(j\).
+\pf By \(\langle2\rangle8\), the head's successor site
+labels the conjugation, and here the successor is \(j\) even
+at the wrap. Restricting \(K\) to \(X\) gives \(L\).
+The conversion back to the chart multiplies on the left by
+\(S_N^j\) and on the right by \(S_N^{-j}\), by
+\(\langle2\rangle27\). Hence the two powers cancel on each side.
+
+\step{2}{29} For every \(j\) and \(v,v'\in X\) the kernel
+matrix element equals \(\ip{v'}{Kv}\).
+\pf By \(\langle2\rangle27\) the final head is the sole
+contributor. Its unscaled matrix element between
+\(S_N^{-j}v'\) and \(S_N^{-j}v\) equals \(\ip{v'}{Lv}\)
+by \(\langle2\rangle28\) and the isometry of \(S_N^j\).
+The squared amplitude \(\delta^2/Z\) cancels the real program
+factor \(Z/\delta^2\). This gives \(\ip{v'}{Kv}\) in \(S\).
+For different marks the supports are disjoint by \(\langle2\rangle1\)
+and \(B\) is diagonal by \dref{block-diagonal}, which gives zero.
+The calculation uses the shift invariance of the code and permits
+any of the stated self-adjoint \(L\).
+
+\subsection*{K6 and decorated rotation}
+
+\step{1}{9} K6 holds with the decorated word rotation and
+\(Sh=(S_N|_X)\oplus\one_{\orth{X}}\).
+\pf Let \(Sh\) be the stated direct sum. Use
+\(\langle2\rangle30\)--\(\langle2\rangle31\).
+
+\step{2}{30} Moving every clock letter and its payload to
+the cyclic successor defines a surjective linear isometry \(U\)
+on the entire word sum, with the stated action on every basis vector.
+\pf Each moved payload is still admissible, since
+\dref{sparse-clock-payload} depends on the letter at its new site,
+with the same internal register order. Thus the assignment of the
+rotated clock word and the rotated dependent payload family has
+inverse given by moving both to the predecessor. It permutes the
+orthonormal basis from \dref{sparse-clock-word-fibre} and
+\dref{word-space}, so its linear extension is a surjective isometry.
+
+\step{2}{31} For all \(j\) and \(v\in S\), the rotated inverse
+idle chart vector is the inverse idle chart vector at \(j^+\)
+with spin \(Sh\,v\).
+\pf The rotation moves the unique idle mark from \(j\) to \(j^+\)
+and fixes the mark-relative payload list since it moves each site
+with that mark. It therefore preserves the relative spin
+coordinate \(B_{j,\mathrm{idle}}\) by \(\langle2\rangle2\)
+and linearity. On chart spin coordinates its action is
+\(A_{j^+}A_j^{-1}\) by \(\langle2\rangle13\). On \(X\) this
+is \(S_N\) since the exponents differ by one modulo \(N\)
+and \(S_N^N=\one_S\) by \dref{word-shift}. On \(\orth{X}\)
+it is the identity. Both restrictions are surjective isometries
+by \(\langle2\rangle10\) and \mref{sparse-code.embedding};
+these are precisely the promised restrictions of \(Sh\).
+The support assertion follows from \(\langle2\rangle30\).
+
+\qedstep{1} \pf The norm and adjoint claims follow from
+\(\langle1\rangle3\)--\(\langle1\rangle4\).
+Use the chart of \(\langle1\rangle5\) for all four conclusions.
+Its basis readout is \(\langle1\rangle6\), and the hop, program
+and rotation assertions are \(\langle1\rangle7\)--\(\langle1\rangle9\).
+\end{proof}

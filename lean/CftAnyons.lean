@@ -8,6 +8,7 @@ import CftAnyons.Defs.BellPairVector
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
+import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
@@ -51,6 +52,7 @@ import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
 import CftAnyons.Defs.HasWeakLimit
 import CftAnyons.Defs.HeatLimit
+import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
@@ -59,6 +61,9 @@ import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
+import CftAnyons.Defs.LocalRigidity
+import CftAnyons.Defs.LocalTower
+import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MinimalProjection
@@ -67,6 +72,7 @@ import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NoEscape
+import CftAnyons.Defs.NormalMap
 import CftAnyons.Defs.PeriodicBank
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
@@ -123,6 +129,7 @@ import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
@@ -208,9 +215,11 @@ import CftAnyons.ForMathlib.SpectralMultiplierBounds
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.SincBounds
+import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
+import CftAnyons.ForMathlib.TensorProductDensity
 import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
@@ -340,6 +349,7 @@ import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
+import CftAnyons.Results.Limits.ObservableLimit
 import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.OutputFromBands
 import CftAnyons.Results.Limits.OutputWords
@@ -373,6 +383,7 @@ import CftAnyons.Results.Limits.ThermalProbeCriterion
 import CftAnyons.Results.Limits.ThermalSectors
 import CftAnyons.Results.Limits.TimeResolution
 import CftAnyons.Results.Limits.TowerHeatLimit
+import CftAnyons.Results.Limits.VacuumGns
 import CftAnyons.Results.Limits.VectorHeatLimit
 import CftAnyons.Results.Limits.VectorLimit
 import CftAnyons.Results.Limits.VirasoroLimit

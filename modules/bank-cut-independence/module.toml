@@ -2,11 +2,14 @@ id = "bank-cut-independence"
 title = "The transport of a periodic bank: unitarity, naturality and independence of the cut"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "3ea0f4fa0b51dad667422822ada0be0254702aef896f8df7df0d2f8e3b28d74a"
 rows = ["W18"]
 source_files = ["research/periodic-bank.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.BankCutIndependence"
+prover = "GPT-6.2 Sol"
+reviewer = "GPT-6.2 Sol"
 notes = '''Theorem W18 of periodic-bank.md, item 1 without the multiplicity formula and the resolution into coarse sectors
 (those go to bank-embedding), and item 3 (a), (b) and its conclusion without the monodromy formula, which is deferred.
 Setting in Lean. $D=(Y,e^D)$ is an object of the unitary centre; $D'$ is an object of the unitary centre with a solution of the
@@ -161,7 +164,7 @@ type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.
   (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K) (p : ℕ)
   (z₁ z₂ : Center C), z₁.2.IsUnitary → z₂.2.IsUnitary → ∀ (h : z₁ ⟶ z₂) (f : z₂.1 ⟶ tensorPow D.obj.1 M),
   bankTransportAt D D' w hM hN hK p z₁ (h.f ≫ f) = h.f ▷ (dualPow D' K).obj.1 ≫ bankTransportAt D D' w hM hN hK p z₂ f'''
-statement = '''$\Btr{p}{z}$ is natural in $z$: for every morphism $h\colon z_1\to z_2$ of the centre between objects with unitary
+statement = '''For a standard solution for $D$ and $D'$, $\Btr{p}{z}$ is natural in $z$: for every morphism $h\colon z_1\to z_2$ of the centre between objects with unitary
 half-braidings, $\Btr{p}{z_1}(f\,h)=\Btr{p}{z_2}(f)\,(h\otimes\one_{\bar E})$.'''
 lean = "CategoryTheory.Center.bankTransportAt_comp"
 
@@ -173,6 +176,7 @@ type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.
   ∃ χ : z ⊗ (dualPow D' K).obj ⟶ z ⊗ (dualPow D' K).obj, χ.f ≫ χ.f† = 𝟙 _ ∧ χ.f† ≫ χ.f = 𝟙 _ ∧
     ∀ f, bankTransportAt D D' w hM hN hK p z f = χ.f ≫ bankTransportAt D D' w hM hN hK 0 z f'''
 statement = '''Cut independence. For every cut $p$ there is a unitary automorphism $\chi_p$ of $z\otimes\bar E$ in the centre with
-$\Btr{p}{z}(f)=\Btr{0}{z}(f)\circ F(\chi_p)$ for all $f\in\Kz{z}{M}$. Moving a retained cell across the cut leaves $\chi$
-unchanged (W18 (3a)); moving a detail multiplies it by a unitary automorphism of the centre (W18 (3b), by Yoneda).'''
+$\Btr{p}{z}(f)=\Btr{0}{z}(f)\circ F(\chi_p)$ for all $f\in\Kz{z}{M}$. (The proof moves one cell at a time: a retained cell
+leaves $\chi$ unchanged, W18 (3a), and a detail multiplies it by a unitary automorphism of the centre, W18 (3b); these relations
+between successive cuts are steps of the proof, not outputs.)'''
 lean = "CategoryTheory.Center.exists_bankTransportAt_eq_comp"

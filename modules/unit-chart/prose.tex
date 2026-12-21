@@ -1,0 +1,191 @@
+Use the data space, clock words and fibre maps of the statement. In particular,
+each payload assignment labels one orthonormal basis vector of its word
+fibre by \dref{sparse-clock-word-fibre}, and distinct clock words have
+orthogonal fibres by \dref{word-space}. We suppress the single candidate
+from the letter labels. Relative to a mark at \(j\), read the registers
+in the order of sites \(j,j+1,\ldots,j+N-1\), with site indices taken
+cyclically and each payload read in its stored order. Let \(B_{j,s}\)
+be the map taking the basis vector of a payload assignment at path
+step \(s\) to the basis vector of its concatenated data word in that order.
+
+For an idle, sweep or finished word all sites carry one freely chosen
+data letter by \dref{sparse-clock-payload-length} and
+\dref{sparse-clock-payload}. These assignments are in bijection with
+all data words in the relative order, so \(B_{j,s}\) is a surjective
+isometry onto \(S\). In branch \(k\), the sites at relative offsets
+\(0,\ldots,k\) have letters \(P,D_1,\ldots,D_k\) and empty
+payloads. The head at offset \(k+1\) is \(G_{k+1}\), which stores
+exactly \(k+2\) letters forming a sparse prefix. The remaining
+\(N-k-2\) sites carry unrestricted single payloads. Given a word
+whose first \(k+2\) letters form a sparse prefix, its unique inverse
+assignment puts that prefix into the head and the rest into the
+remaining sites in order. At \(k=N-2\) the tail is empty. Thus the
+map is a surjective isometry onto \(Y_k\) by
+\dref{sparse-prefix-space}. The path words in this construction are
+the legal one-mark words by \mref{clock-words.classify} in
+mark-relative coordinates. They are distinct because each word
+specifies the mark site and mark letter, and in each head family the
+head position specifies the step, by \dref{clock-path-word}.
+
+For each hop, the pair \(B^0R\) becomes \(RB^0\) by
+\dref{hop-edge}. Both letters admit the full one-register basis.
+The matching map fixes the exterior payloads and both data letters
+at their sites. This describes a bijection of payload bases even
+when the exterior contains arbitrary clock letters. Its linear
+extension is isometric, proving K1.
+
+Let \(K=L\oplus0\) in the orthogonal decomposition
+\(S=X\oplus\orth{X}\). It is self-adjoint with norm at most
+\(\norm{L}\). The shift \(S_N\) restricts to a surjective
+isometry on \(X\) by \mref{sparse-code.embedding}. To bound the
+program on any word, fix a site \(t\) whose letter is
+\(G_{N-1}\), and separate its fibre into the orthogonal sum with
+one summand for each fixed exterior payload assignment. In each
+summand, reading the head gives an isometric identification with
+\(X\): the permitted head payloads are precisely the full sparse
+words. For \(j=t^+\) the unscaled site term has entries
+\(\ip{S_N^j\sv{b}}{K S_N^j\sv{a}}\) from head payload \(a\)
+to head payload \(b\) by \dref{sparse-clock-program}.
+It is the restriction of \(S_N^{-j}KS_N^j\) to \(X\) in each
+summand. These restrictions are self-adjoint and have norm at
+most \(\norm L\) by surjective isometry of the shifts. The
+squared norm of the output is bounded by \(\norm L^2\) times
+the sum of the squared norms of the inputs in the summands.
+Sites without a final head contribute zero. Summing the at most
+\(N\) terms with the real factor \(Z/\delta^2\) gives
+self-adjoint \(\kappa_w\) with uniform bound
+\(N(Z/\delta^2)\norm L\), also when several final heads occur.
+For the diagonal operator \(B\), the squared norm of an output
+is the sum of the squared norms of \(\kappa_w\) applied to
+its input components by \dref{block-diagonal}. The same
+bound therefore holds for \(B\).
+
+The length \(m=N-1\) is permitted by \dref{clock-path-chart}
+and is positive since \(N\ge4\). This makes both hypotheses
+of an absent branch, in the space and row fields, impossible.
+The family \(Y_k\) is decreasing and has intersection \(X\)
+by \mref{sparse-code.spaces}. At mark \(j\) let
+\[
+ A_j=(S_N^j|_X)\oplus\one_{\orth X}.
+\]
+Each \(Y_k\) decomposes as \(X\oplus(Y_k\cap\orth X)\):
+the projection of any vector in \(Y_k\) onto \(X\) lies
+in \(Y_k\), so its residual also lies there. Thus \(A_j\)
+is a surjective isometry of \(S\) and of every \(Y_k\).
+Let \(T(v)=1\otimes v\) in \(\CC\otimes S\). This is
+a surjective isometry by \dref{tensor-product-space}, since the
+norm of \(1\) is one and every simple tensor is \(1\otimes av\)
+for some scalar \(a\) and vector \(v\). The idle, sweep and
+finished coordinates are \(TA_j B_{j,s}\). For a branch the
+same formula has range \(T(Y_k)\), exactly the range of
+\(\CC\otimes Y_k\to\CC\otimes S\), since simple tensors
+over \(Y_k\) give precisely the span of \(1\otimes y\) with
+\(y\in Y_k\). Give this range the ambient norm. The resulting
+branch map is therefore an isometry onto the required range.
+The two endpoint maps tensored with the identity fix simple tensors.
+
+For each of the five row fields, the specified source and target
+determine the following local replacement by \dref{clock-move-edge},
+with legality and mark position preserved as in \mref{clock-words.moves}.
+The start of the sweep replaces \(B^0R\) by \(AH\) at the mark.
+Consecutive sweeps replace \(HR\) by \(LH\) at the lower sweep
+head. From the finished word to the last sweep the pair is
+\(LB^1\to HA\), at the site before the mark. All three
+replacements leave the two register lengths equal to one, so equality
+of the ordered pair data keeps both payloads fixed, including for
+the finish pair ordered from relative site \(N-1\) to relative site
+zero. At the start of the branch the replacement is
+\(B^0R\to P G_1\), with lengths \((1,1)\) and \((0,2)\).
+In the target-to-source direction the head splits into two single
+letters in order. From branch \(k\) to branch \(k+1\) the
+replacement is \(G_{k+1}R\to D_{k+1}G_{k+2}\), with
+lengths \((k+2,1)\) and \((0,k+3)\). In the target-to-source
+direction the old head gets the first \(k+2\) letters of the
+new prefix, which are allowed by the same sparse word witness.
+The final letter goes into the unrestricted register.
+For all five replacements the pair map fixes the exterior.
+On a target basis vector there is exactly one matching source:
+the source lengths determine the split of the pair list and the
+exterior is fixed. These checks show that \(\beta_e\) is the
+inclusion of the target data space into the source data space
+in mark-relative coordinates by \dref{sparse-clock-pair-map}.
+
+The move row is the target image minus the weighted source
+component by \dref{move-row}, because the source map is the identity.
+Applying the source chart isometrically turns the first term
+into the target chart vector in the ambient tensor space. Indeed
+both endpoint coordinates use the same \(A_j\) after their
+relative readout. The weight is \(\delta\) on each row out of
+\(B^0R\) and one on the other three rows. Thus the five row
+norms are those of the first sweep coordinate minus \(\delta\)
+times the idle coordinate, the next sweep coordinate minus the
+current one, the last sweep coordinate minus the finished one,
+the first branch coordinate minus \(\delta\) times the idle
+one, and the next branch coordinate minus the current one.
+The branch differences use ambient inclusions and so the initial
+branch norm tests the part of the idle coordinate outside \(Y_0\)
+as well. This gives all the row identities of \dref{clock-path-chart}.
+
+For an idle payload with physical word \(d\), the relative readout
+at \(j\) is the word \(r\mapsto d(j+r)\), hence its vector is
+\(S_N^{-j}\sv{d}\) by \dref{word-shift}. If \(\sv{d}\in X\),
+this shifted vector lies in \(X\) and \(A_j\) restores
+\(\sv{d}\), giving the required idle chart value \(1\otimes\sv{d}\).
+To check the group mark register (doubt 14(b)), let \(L_R\)
+have the orthonormal basis of an empty mark state and one state
+for each mark site within the group. Encode a group basis spin
+at its first site and blanks at the other sites. Use \(B^0\)
+at the chosen mark if present and \(R\) at every other site.
+Distinct spins or mark states give distinct decorated basis words,
+so this defines an isometric group inclusion, with orthonormal
+product images. A product basis word with exactly one mark has
+physical data a sparse word of offset zero by \dref{sparse-word}.
+Its chart value is consequently its physical data as just computed.
+If the mark is at the group's first site, the first pair reads
+the spin followed by blank, since \(R\ge2\). It is an allowed
+two-letter prefix of the sparse word read from that group and
+the first branch move stores it in just that order. Its matching
+branch entry scaled by \(\delta\) gives a zero first branch
+row. This verifies compatibility also when the mark and the spin
+occupy the same site.
+
+For K4, the hop from an idle word at \(j\) is anchored at the
+unique mark, and its target is the idle word at \(j^+\). The
+hop bijection leaves each physical data word unchanged. On the
+sparse word basis of \(X=\bigcap_kY_k\) both inverse idle charts
+put that same data word at their respective marks. The resulting
+identity of fibre maps on \(X\) follows by linearity, and the block
+operator of \dref{block-operator} gives the required component
+with coefficient one, also across the wrap.
+
+For K5 and doubt 14(a), consider the kernel vector with spin
+\(v\in X\) and endpoint scalars one. Among its support words the
+only final head is that in branch \(N-2\), at site \(j-1\).
+The inverse branch chart there gives stored-order spin
+\(S_N^{-j}v\), since all the data are in that head and
+\(A_j^{-1}\) acts on \(X\) as \(S_N^{-j}\). Its amplitude
+is \(\delta Z^{-1/2}\) by \dref{clock-kernel-vector}.
+The head at \(j-1\) has label \(t^+=j\) in the program,
+so its unscaled stored-order matrix on \(X\) is
+\(S_N^{-j}LS_N^j\). Undoing the readout conjugates that
+matrix by \(S_N^j\), giving \(L\) at every mark, with the
+same calculation at the wrap. The amplitude squared
+\(\delta^2/Z\) cancels the scale \(Z/\delta^2\), leaving
+\(\ip{v'}{Kv}\) in the ambient space for the program matrix
+element. The kernel supports at distinct marks are disjoint and
+the program is diagonal in the words, so the off-diagonal
+position blocks vanish.
+
+For K6, let \(U\) move each letter and its payload to the
+successor site, on all decorated basis words. Payload admissibility
+depends on the moved letter and its internal list, which stay
+together. Moving each decorated letter to the predecessor inverts
+this permutation. It extends to a surjective isometry on the
+word sum. It takes the idle word at \(j\) to that at \(j^+\)
+with the relative readout unchanged because the data and the mark
+both rotate. Thus on chart coordinates the spin action is
+\(A_{j^+}A_j^{-1}\). This acts as \(S_N\) on \(X\), using
+\(S_N^N=\one_S\) at the wrap, and fixes \(\orth{X}\).
+Hence the action on all of \(S\) is the surjective isometry
+\(Sh=(S_N|_X)\oplus\one_{\orth X}\) and the rotated idle
+component is exactly the claimed inverse chart value.

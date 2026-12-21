@@ -12,8 +12,8 @@ Verdict **ACCEPT WITH MINORS**.
 
 ## Proposed database entries
 
-- Every proper filter has a finer ultrafilter. Checked `Ultrafilter.exists_le` in `Mathlib/Order/Filter/Ultrafilter/Defs.lean:294`.
-- On Hilbert spaces, WOT convergence is convergence of every matrix coefficient, and a map into WOT is continuous exactly when all its coefficients are continuous. Checked `ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto` and `ContinuousLinearMapWOT.continuous_iff` in `Mathlib/Analysis/InnerProductSpace/WeakOperatorTopology.lean:47,74`. The convergence characterization gives the finite-coefficient neighborhood basis by comparison with the topology induced by the coefficient map into the product.
+- Every proper filter has a finer ultrafilter. Checked `Ultrafilter.exists_le` in `Mathlib/Order/Filter/Ultrafilter/Defs.lean:293`.
+- On Hilbert spaces, WOT convergence is convergence of every matrix coefficient, and a map into WOT is continuous exactly when all its coefficients are continuous. Checked `ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto` and `ContinuousLinearMapWOT.continuous_iff` in `Mathlib/Analysis/InnerProductSpace/WeakOperatorTopology.lean:47,71`. The convergence characterization gives the finite-coefficient neighborhood basis by comparison with the topology induced by the coefficient map into the product.
 - Checked `norm_inner_le_norm` and `parallelogram_law_with_norm` in `Mathlib/Analysis/InnerProductSpace/Basic.lean:454,499`.
 
 ## Checked

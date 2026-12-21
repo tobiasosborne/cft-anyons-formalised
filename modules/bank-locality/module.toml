@@ -1,0 +1,191 @@
+id = "bank-locality"
+title = "The bank embedding on the vacancy slice and on arcs"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["W18"]
+source_files = ["research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.BankLocality"
+notes = '''Theorem W18 of periodic-bank.md, items 4 and 5, for the embedding $\iota$ of bank-embedding, which is quantified
+here by its defining block equation. Item 4: the source states it for a central vacancy; the proof uses only that $i$ is a
+morphism of the centre ($\varepsilon=\bar R_E^*(i^{\otimes K}\otimes\one_{\bar E})$ is then a centre morphism
+$z\otimes\bar E\to z$ and natural families commute with it), not that it is isometric, so the output assumes only that; it
+applies to the vacancy of a UnitSite directly. The vacancy channel isometry of item 4 is not stated. Item 5: a coarse arc is given
+through a cut $c$ and a split $w^{(c)}=uv$ of the rotated word whose part $v$ contains exactly the $m$ retained cells of the
+arc; its coarse start is $k(c)+N_u$ in $\ZZ/N$, with $k(c)=\lfloor c/M\rfloor N+\#\{\text{retained in the first }c\bmod M\}$,
+and the fine arc is the whole of $v$, from $c+|u|$ in $\ZZ/M$, details at its ends included (the source's $\tilde I$ is the
+case where $v$ begins and ends with a retained cell). Every coarse arc with $m<N$ arises so, including arcs through the coarse seam
+and the reference cut. The proof is the source's: cut independence at $c$ (bank-embedding.cut), the rotation of the coarse arc to
+plain form (ring-locality), the bend commuting with postcomposition, and the padding formula (bank-gathering.padding).'''
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "bank-transport-cut"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "vacancy-power"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "module"
+name = "vacuum_slice"
+ref = "bank-gathering.vacuum_slice"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (i : 𝟙_ (Center C) ⟶ D.obj) (u : List Bool) {M N K : ℕ}
+  (hM : u.length = M) (hN : u.count true = N) (hK : u.count false = K),
+  detailInsertion D.obj.1 i.f u hM hN ≫ gather D u hM hN hK = (ρ_ _).inv ≫ tensorPow D.obj.1 N ◁ (vacancyPow D i K).f'''
+
+[[input]]
+kind = "module"
+name = "padding"
+ref = "bank-gathering.padding"
+type = '''∀ (D : (Center.isUnitary C).FullSubcategory) (u v x : List Bool) {M N K Mv Nv Kv : ℕ}
+  (hM : u.length + v.length + x.length = M) (hN : u.count true + v.count true + x.count true = N)
+  (hK : u.count false + v.count false + x.count false = K)
+  (hMv : v.length = Mv) (hNv : v.count true = Nv) (hKv : v.count false = Kv)
+  (T : tensorPow D.obj.1 Nv ⟶ tensorPow D.obj.1 Nv),
+  gather D (u ++ v ++ x) (by simp only [List.length_append, hM]) (by simp only [List.count_append, hN])
+      (by simp only [List.count_append, hK]) ≫
+    ((whiskerLeftIso (tensorPow D.obj.1 (u.count true)) (tensorPowIso D.obj.1 (rfl : Nv + x.count true = _)) ≪≫
+          tensorPowIso D.obj.1 (by omega : u.count true + (Nv + x.count true) = N)).inv ≫
+        tensorPow D.obj.1 (u.count true) ◁ T ▷ tensorPow D.obj.1 (x.count true) ≫
+        (whiskerLeftIso (tensorPow D.obj.1 (u.count true)) (tensorPowIso D.obj.1 (rfl : Nv + x.count true = _)) ≪≫
+          tensorPowIso D.obj.1 (by omega : u.count true + (Nv + x.count true) = N)).hom) ▷ (tensorPow D K).obj.1 ≫
+    (gather D (u ++ v ++ x) (by simp only [List.length_append, hM]) (by simp only [List.count_append, hN])
+      (by simp only [List.count_append, hK]))† =
+  (whiskerLeftIso (tensorPow D.obj.1 u.length) (tensorPowIso D.obj.1 (rfl : Mv + x.length = _)) ≪≫
+      tensorPowIso D.obj.1 (by omega : u.length + (Mv + x.length) = M)).inv ≫
+    tensorPow D.obj.1 u.length ◁
+      (gather D v hMv hNv hKv ≫ T ▷ (tensorPow D Kv).obj.1 ≫ (gather D v hMv hNv hKv)†) ▷ tensorPow D.obj.1 x.length ≫
+    (whiskerLeftIso (tensorPow D.obj.1 u.length) (tensorPowIso D.obj.1 (rfl : Mv + x.length = _)) ≪≫
+      tensorPowIso D.obj.1 (by omega : u.length + (Mv + x.length) = M)).hom'''
+
+[[input]]
+kind = "module"
+name = "embedding_cut"
+ref = "bank-embedding.cut"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+    (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+    ∀ (c : ℕ) (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK c p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK c p.obj.obj f)'''
+
+[[input]]
+kind = "module"
+name = "transport_bijective"
+ref = "bank-cut-independence.bijective"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] (w : List Bool) {M N K : ℕ}
+  (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K) (p : ℕ) (z : Center C),
+  Function.Bijective (bankTransportAt D D' w hM hN hK p z)'''
+
+[[input]]
+kind = "module"
+name = "transport_isometry"
+ref = "bank-cut-independence.isometry"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (p : ℕ) (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'],
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ f g, traceForm ((tensorPow D K).obj.1 ⊗ a') (bankTransportAt D D' w hM hN hK p z f)
+    (bankTransportAt D D' w hM hN hK p z g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "ring-locality.shift"
+type = '''∀ (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + 1) T ∘ₗ (ringRotation z Y Y' M).toLinearMap =
+    (ringRotation z Y Y' M).toLinearMap ∘ₗ arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[output]]
+name = "vacancy"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (i : 𝟙_ (Center C) ⟶ D.obj),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+  (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+    (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+    (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+    bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+      block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+        (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+  ∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C) (g : p.obj.obj.1 ⟶ tensorPow D.obj.1 N),
+    block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p (g ≫ detailInsertion D.obj.1 i.f w hM hN) =
+      ((block (T : PunctureSum C D.obj.1 N →L[ℂ] _) p p g : p.obj.obj.1 ⟶ tensorPow D.obj.1 N) ≫
+        detailInsertion D.obj.1 i.f w hM hN : RingSpace p.obj.obj p.dual D.obj.1 M)'''
+statement = '''Empty detail. For a morphism $i\colon\funit\to D$ of the centre and $v=\dins{w}$ the insertion of $i$ at the detail
+slots, $\iota(T)_p(v\circ g)=v\circ T_p(g)$ for every natural family $T$, every puncture $p$ and every $g\in\Kz{z}{N}$.'''
+lean = "CategoryTheory.Center.block_bankEmbedding_detailInsertion"
+
+[[output]]
+name = "locality"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} [NeZero M] [NeZero N] (hM : w.length = M)
+  (hN : w.count true = N) (hK : w.count false = K),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+  (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+    (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+    (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+    bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+      block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+        (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+  ∀ (c : ℕ) (u v : List Bool), w.rotate c = u ++ v → ∀ {m n m' n' : ℕ} (h : m + n = N) (h' : m' + n' = M),
+    v.length = m' → v.count true = m → m < N →
+    ∀ T ∈ arcSubalgebra D.obj.1 D'.obj.1 h
+        (((c / M) * N + (w.take (c % M)).count true + u.count true : ℕ) : ZMod N),
+      ι T ∈ arcSubalgebra D.obj.1 D'.obj.1 h' ((c + u.length : ℕ) : ZMod M)'''
+statement = '''Locality. Let $c$ be a cut and $w^{(c)}=uv$ with $v$ of length $m'$ containing $m<N$ retained cells. The embedding maps
+the coarse arc subalgebra of the $m$ cells from $k(c)+N_u$ into the fine arc subalgebra of the $m'$ cells from $c+|u|$.'''
+lean = "CategoryTheory.Center.bankEmbedding_mem_arcSubalgebra"
