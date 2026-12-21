@@ -10,6 +10,8 @@ import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
+import CftAnyons.ForMathlib.HilbertBasisEmbedding
+import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
@@ -448,6 +450,10 @@ import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
+import CftAnyons.Results.Nets.AlphabetChart
+import CftAnyons.Results.Nets.LocalGateApproximation
+import CftAnyons.Results.Nets.PairStepApproximation
+import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
