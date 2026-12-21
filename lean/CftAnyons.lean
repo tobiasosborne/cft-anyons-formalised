@@ -389,6 +389,7 @@ import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.BadEventBound
+import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.SpinEnergy
