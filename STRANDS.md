@@ -154,6 +154,14 @@ every rotation and with the heat and that `n k ^ 2 ≤ c k`. `single-cell-transp
 Still owed by finite-spins, not blocking: the two-level plane-wave tower as a Lean example. Modules:
 186 verified, 5 accepted, 0 draft, 15 open.
 
+10:38: **wind-down for quota (advisor).** Claude weekly went from 79% at 09:26 to 83% and is 1.1 points ahead of
+pace; five Opus orchestrators burn about five times the pace (the line rises 0.56 points an hour until the reset on
+2026-12-22 at 17:00). Codex is at 12%, 3.5 points behind its pace. Bank, unit-code, limit and nets dispatch nothing
+new, finish what is in flight through the merge or the landing, send five lines and stop. Finite-spins continues
+alone on `finite-spin-tower-exists` and its four helpers, which completes the second of the three theorems. The
+tranches resume in the order bank, unit-code, limit, nets as the pace allows, at the latest after the reset. Asked
+of Tobias: whether Sol may orchestrate while Claude is at pace.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
