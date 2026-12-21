@@ -52,7 +52,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [band-transfer](modules/band-transfer/module.toml) | An isometry that matches gapped bands of equal rank carries the filled band to the filled band | W11 | exterior-inner, fock-functor, fock-minors | mathlib-selfadjoint-eigenbasis | verified (Lamport review waived) |
 | [banded-factorisation](modules/banded-factorisation/module.toml) | A banded unitary on a finite line is two layers of local unitary blocks | W9 | anchored-completion | none | verified (Lamport review waived) |
 | [bank-gathering](modules/bank-gathering/module.toml) | The gathering map of a slot word: unitarity, slide lemma, vacuum slice and padding | W10 | none | none | verified |
-| [bank-cut-independence](modules/bank-cut-independence/module.toml) | The transport of a periodic bank: unitarity, naturality and independence of the cut | W18 | bank-gathering, ring-rotation-power, spherical-trace | none | accepted |
+| [bank-cut-independence](modules/bank-cut-independence/module.toml) | The transport of a periodic bank: unitarity, naturality and independence of the cut | W18 | bank-gathering, ring-locality, ring-rotation-power, spherical-trace, standard-duals-exist | none | accepted |
 | [bank-embedding](modules/bank-embedding/module.toml) | The unital embedding of natural families of a periodic bank | W18 | bank-cut-independence, spherical-trace | none | accepted |
 | [bank-layout](modules/bank-layout/module.toml) | The merged cell layout is a bijection with bounded offsets and adjacent filled pairs | W42, W43 | none | none | verified (Lamport review waived) |
 | [bank-locality](modules/bank-locality/module.toml) | The bank embedding on the vacancy slice and on arcs | W18 | bank-cut-independence, bank-embedding, bank-gathering, ring-locality | none | open |
@@ -492,8 +492,10 @@ graph BT
   fock-minors --> band-transfer
   anchored-completion --> banded-factorisation
   bank-gathering --> bank-cut-independence
+  ring-locality --> bank-cut-independence
   ring-rotation-power --> bank-cut-independence
   spherical-trace --> bank-cut-independence
+  standard-duals-exist --> bank-cut-independence
   bank-cut-independence --> bank-embedding
   spherical-trace --> bank-embedding
   bank-cut-independence --> bank-locality
