@@ -389,6 +389,7 @@ import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
+import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
