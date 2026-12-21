@@ -99,11 +99,6 @@ theorem ProperArc.closure_ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) :
     closure (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Icc a b :=
   closure_turnPoint_image_Ioo hab
 
-/-- Convert an angle in radians to the turn coordinate. `db: turn-arc` -/
-theorem netCayley_symm_exp (x : ℝ) :
-    netCayley.symm (Circle.exp x) = circleTurnPoint (x / (2 * Real.pi)) := by
-  rw [circleTurnPoint, mul_div_cancel₀ _ (by positivity : 2 * Real.pi ≠ 0)]
-
 private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
     interior (circleTurnPoint '' Ico a b) = circleTurnPoint '' Ioo a b := by
   apply subset_antisymm _ (interior_maximal (image_mono Ioo_subset_Ico_self)
