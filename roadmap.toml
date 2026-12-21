@@ -37,9 +37,9 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Plain net on the circle under the Möbius net: isotony, locality, a unit vacuum, rotations of period one turn"
-definitions = ["proper-circle-arc", "complementary-circle-arc"]
-coverage = "none"
-note = "Not defined. The time-zero net of a full theory has rotations without positive energy, so it is not a Möbius net of the library. Tranche nets writes it first, and every predicate on nets is stated for it."
+definitions = ["circle-net", "circle-net-rotations", "trivial-circle-net", "cell-arc", "compactly-inside"]
+coverage = "part"
+note = "Designed, reviewed (audits/2026-12-21-circle-net.md) and accepted by the advisor; the Lean file is being written. The time-zero net of a full theory has rotations without positive energy, so it is not a Möbius net of the library."
 
 [[item]]
 id = "interval-properties"
@@ -47,9 +47,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Interval algebras: irreducible, cyclic and separating vacuum, Haag duality, inner continuity, strong additivity; type III factors and the split property"
+definitions = ["circle-net-irreducible", "circle-net-cyclic-separating", "circle-net-haag-dual", "circle-net-inner-continuous", "circle-net-strongly-additive"]
 needs = ["circle-net"]
-coverage = "none"
-note = "No such property is defined. The first five can be stated with Mathlib's von Neumann algebras and commutants. Type III factors and the split property need notions Mathlib does not have (no types, no tensor products of von Neumann algebras); the source never defines split."
+coverage = "part"
+note = "The first five are designed, reviewed and accepted; the Lean file is being written. Type III factors and the split property are never defined: they enter through the conclusions of the theorems that use them (spatial split, equivalence of normal representations), as hypotheses on the supplied net."
 
 [[item]]
 id = "two-interval-index"
@@ -130,8 +131,8 @@ group = "Category and carrier"
 kind = "definition"
 title = "Admissible site: a lift with unitary half-braiding, a central vacancy, and a power with two orthonormal copies of the unit"
 needs = ["unitary-fusion-category"]
-coverage = "none"
-note = "Not defined. The theorem quantifies over such sites. Tranche unit-code writes the definitions."
+coverage = "part"
+note = "Designed, reviewed (audits/2026-12-21-unit-site.md) and accepted by the advisor. The theorem quantifies over such sites; the registered L94 takes the site of L48."
 
 [[item]]
 id = "natural-families"
@@ -413,8 +414,9 @@ star = "L94"
 group = "The theorem"
 kind = "literature"
 title = "Borchers' theorem on half-sided translations (Longo, Lectures on Conformal Nets II, Theorem 6.3.1)"
-coverage = "none"
-note = "No truth entry yet. Used in L76 §2."
+truths = ["borchers-half-sided-translations"]
+coverage = "all"
+note = "Read in the source and blessed. Used in L76 §2. It enters the bridge to modular PCT, not the core statement."
 
 [[item]]
 id = "lit-tomita"
@@ -422,8 +424,9 @@ star = "L94"
 group = "The theorem"
 kind = "literature"
 title = "Tomita's theorem and the commutation theorem for tensor products"
-coverage = "none"
-note = "No truth entry yet. The source gives no reference. Used in L76 §2 and L38 §2."
+truths = ["tomita-modular-commutant-covariance", "tomita-commutation-tensor"]
+coverage = "all"
+note = "Read in Blackadar's book and blessed; the upstream notes gave no reference. Used in L76 §2 and L38 §2."
 
 [[item]]
 id = "lit-klm"
@@ -431,8 +434,9 @@ star = "L94"
 group = "The theorem"
 kind = "literature"
 title = "Kawahigashi, Longo, Müger: Definition 8, equation (4), Corollary 39, Proposition 50 and Corollary 51"
-coverage = "none"
-note = "No truth entry yet. Whether Corollary 39 covers a reducible representation of infinite multiplicity is asserted by two upstream reviews and must be read in the paper."
+truths = ["klm-complete-rationality", "klm-modular-pct", "klm-sector-decomposition", "klm-dhr-line-restriction"]
+coverage = "all"
+note = "Read in the paper and blessed. The statement of Corollary 39 covers a reducible representation of countably infinite multiplicity; its proof treats that case in one sentence. Modular PCT (4) is a separate assumption there. In Lean, complete rationality is replaced by the conclusion for the supplied net (local rigidity of the line restriction)."
 
 [[item]]
 id = "lit-dhr"
@@ -440,8 +444,9 @@ star = "L94"
 group = "The theorem"
 kind = "literature"
 title = "Conjugates and transportability of localised endomorphisms"
-coverage = "none"
-note = "No truth entry yet. The source gives no reference."
+truths = ["klm-pct-sector-conjugates", "klm-dhr-charge-transportability"]
+coverage = "all"
+note = "Found in Kawahigashi, Longo, Müger (pp. 10, 11, 25, 38), read and blessed; the upstream notes gave no reference."
 
 [[item]]
 id = "lit-standard-form"
@@ -449,8 +454,9 @@ star = "L94"
 group = "The theorem"
 kind = "literature"
 title = "Standard form and type III: uniqueness of the standard form, split gives the tensor product, normal representations of a type III factor, slice maps, isometries with orthogonal ranges"
-coverage = "none"
-note = "No truth entry yet. The source gives no reference for any of the five. Used in L38."
+truths = ["haagerup-standard-form-spatiality", "split-tensor-product", "type-iii-normal-representation-equivalence", "tensor-normal-slice-maps", "type-iii-countable-isometries"]
+coverage = "all"
+note = "All five read and blessed (Haagerup 1975; Longo, Lectures II; Longo and Xu; Fang, Smith, White; Blackadar); the upstream notes gave no reference. Used in L38."
 
 [[item]]
 id = "lit-measure"
@@ -458,8 +464,9 @@ star = "L94"
 group = "The theorem"
 kind = "literature"
 title = "Poisson point processes, direct integrals of Hilbert spaces, Borel sections of the projective unitary group"
-coverage = "none"
-note = "No truth entry yet. The source gives no reference. Used in L39 and L38."
+truths = ["poisson-point-process-law", "projective-unitary-local-sections", "direct-integral-product-unitaries"]
+coverage = "part"
+note = "Two read and blessed (Last and Penrose; Neeb). The identification of sections over a product law with a tensor product, with measurable fields of unitaries, has no exact locator yet and stays a candidate. Used in L39 and L38."
 
 [[item]]
 id = "lit-density"
