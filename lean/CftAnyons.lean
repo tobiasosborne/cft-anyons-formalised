@@ -403,6 +403,7 @@ import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
