@@ -1,0 +1,249 @@
+\modulehead{dual-half-braiding}{The dual of an object of the unitary centre}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category (\dref{unitary-fusion-category}).
+\par\texttt{transpose\_dagger}. For standard solutions for \(X\) with \(X'\)
+and \(Y\) with \(Y'\), and every \(f\colon X\to Y\),
+\(\adj{(\transpose f)}=\transpose{(\adj f)}\).
+\par\texttt{dual}. Let \((E,e)\) have a unitary half-braiding and let
+\((R_E,p_E)\) be a standard solution for \(E\) with \(E'\), with
+coevaluation \(p_E\) and evaluation \(\adj{R_E}\).
+There is a unitary half-braiding \(e'\) for \(E'\) whose components have
+underlying maps
+\[
+ e'_X=(\adj{R_E}\otimes\one_{XE'})
+       (\one_{E'}\otimes e_X^{-1}\otimes\one_{E'})
+       (\one_{E'X}\otimes p_E)
+ \qquad (X\in\cat).
+\]
+There is an exact pairing in the unitary centre of \((E,e)\) with
+\((E',e')\) whose coevaluation and evaluation have underlying maps
+\(p_E\colon 1\to E\otimes E'\) and
+\(\adj{R_E}\colon E'\otimes E\to 1\), respectively.
+\end{statement}
+\begin{proof}
+Write \(ba\) for first \(a\), then \(b\), and \(XY\) for \(X\otimes Y\).
+Suppress the associators and unitors by monoidal coherence. They are
+unitary by \dref{unitary-fusion-category}. For each indicated pairing of
+\(A\) with \(A'\), let \(p_A\) and \(q_A=\adj{R_A}\) be the
+coevaluation and evaluation of \dref{standard-solution}.
+
+\step{1}{1} For each pairing of \(A\) with \(A'\),
+\[
+ (\one_A\otimes q_A)(p_A\otimes\one_A)=\one_A,\qquad
+ (q_A\otimes\one_{A'})(\one_{A'}\otimes p_A)=\one_{A'}.
+\]
+For every \(Z\), the map \(k\mapsto q_A(k\otimes\one_A)\) on
+\(k\colon Z\to A'\) is injective.
+\pf The equalities are the two triangles of \dref{standard-solution}.
+For \(m=q_A(k\otimes\one_A)\), the composite
+\((m\otimes\one_{A'})(\one_Z\otimes p_A)\) is
+\((q_A\otimes\one_{A'})(\one_{A'}\otimes p_A)k\) by tensor
+functoriality. The second triangle reduces it to \(k\).
+This is \texttt{whiskerRight\_comp\_evaluation\_injective}.
+
+\step{1}{2} For standard pairings of \(X\) and \(Y\) and each \(f\colon X\to Y\),
+\(\adj{(\transpose f)}=\transpose{(\adj f)}\).
+\pf The second identity of \mref{spherical-trace.transpose} for \(f\) is
+\((\transpose f\otimes\one_Y)R_Y=(\one_{X'}\otimes f)R_X\).
+Taking its adjoint yields
+\[
+ q_Y(\adj{(\transpose f)}\otimes\one_Y)=q_X(\one_{X'}\otimes\adj f)
+   =q_Y(\transpose{(\adj f)}\otimes\one_Y),
+\]
+where the second equality is the first identity of
+\mref{spherical-trace.transpose} for \(\adj f\colon Y\to X\).
+Use \(\langle1\rangle1\) for the pairing of \(Y\) with \(Y'\), since both
+maps go from \(X'\) to \(Y'\).
+
+\step{1}{3} For objects \(A,B,D\) with given standard pairings, the
+transpose of \(\one_A\) is \(\one_{A'}\), and for all \(u\colon A\to B\),
+\(v\colon B\to D\), \(\transpose{(vu)}=\transpose u\,\transpose v\).
+\pf For the identity, the first identity of \mref{spherical-trace.transpose}
+gives \(q_A\) as its transpose followed by evaluation, and
+\(\langle1\rangle1\) identifies the transpose with \(\one_{A'}\).
+For composition, the same input and interchange give
+\begin{align*}
+ q_A((\transpose u\,\transpose v)\otimes\one_A)
+ &=q_B(\one_{B'}\otimes u)(\transpose v\otimes\one_A)\\
+ &=q_B(\transpose v\otimes\one_B)(\one_{D'}\otimes u)\\
+ &=q_D(\one_{D'}\otimes vu).
+\end{align*}
+This also evaluates \(\transpose{(vu)}\) by the first identity, so
+\(\langle1\rangle1\) gives the result.
+
+For the remaining steps take \((E,e)\) and the standard pairing of
+\(E\) with \(E'\) from \texttt{dual}. Let \(p=p_E\), \(q=q_E\), and
+\(b_X=e_X^{-1}\). For every object \(X\), let
+\[
+ t_X=(q\otimes\one_{XE'})(\one_{E'}\otimes b_X\otimes\one_{E'})
+                        (\one_{E'X}\otimes p)\colon E'X\to XE'.
+\]
+
+\step{1}{4} For each \(X,Z\) and \(h\colon E'X\to Z\), the composite
+\(s=(\one_E\otimes h)(p\otimes\one_X)\) determines \(h\).
+For every \(X\),
+\[
+ (\one_E\otimes t_X)(p\otimes\one_X)
+       =(b_X\otimes\one_{E'})(\one_X\otimes p).
+\]
+\pf The recovery map is \((q\otimes\one_Z)(\one_{E'}\otimes s)\).
+By interchange this is \(h\) after the triangle on \(E'\) in
+\(\langle1\rangle1\), tensored with \(\one_X\).
+In the expansion for \(t_X\), interchange gives
+\[
+ (\one_{EE'}\otimes b_X\otimes\one_{E'})(p\otimes\one_X\otimes p)
+   =(p\otimes\one_{EXE'})(b_X\otimes\one_{E'})(\one_X\otimes p).
+\]
+The remaining \(\one_E\otimes q\otimes\one_{XE'}\) contracts the
+initial \(p\) by the triangle on \(E\) in \(\langle1\rangle1\).
+
+\step{1}{5} For every \(g\colon X\to Y\),
+\(t_Y(\one_{E'}\otimes g)=(g\otimes\one_{E'})t_X\).
+\pf Naturality of \(e\) from \dref{unitary-half-braiding}, composed with
+\(b_Y\) on the left and \(b_X\) on the right, gives
+\(b_Y(g\otimes\one_E)=(\one_E\otimes g)b_X\).
+In the formula for \(t_Y(\one_{E'}\otimes g)\), interchange moves \(g\)
+past the insertion of \(p\). Use this identity for \(b_Y\), then move
+\(g\) past the application of \(q\) by interchange. This gives
+\((g\otimes\one_{E'})t_X\).
+
+\step{1}{6} For all \(X,Y\),
+\(t_{XY}=(\one_X\otimes t_Y)(t_X\otimes\one_Y)\), and \(t_1=\one_{E'}\)
+with unitors suppressed.
+\pf Let \(h=(\one_X\otimes t_Y)(t_X\otimes\one_Y)\). Apply
+\(\langle1\rangle4\) for \(X\), then interchange, then
+\(\langle1\rangle4\) for \(Y\):
+\begin{align*}
+ (\one_E\otimes h)(p\otimes\one_{XY})
+ &=(\one_{EX}\otimes t_Y)(b_X\otimes\one_{E'Y})
+                          (\one_X\otimes p\otimes\one_Y)\\
+ &=(b_X\otimes\one_{YE'})(\one_X\otimes
+                  [(\one_E\otimes t_Y)(p\otimes\one_Y)])\\
+ &=(b_X\otimes\one_{YE'})(\one_X\otimes b_Y\otimes\one_{E'})
+                           (\one_{XY}\otimes p).
+\end{align*}
+The inverse tensor law for \(e\) gives
+\(b_{XY}=(b_X\otimes\one_Y)(\one_X\otimes b_Y)\), so the last
+expression is the determining composite of \(t_{XY}\) from
+\(\langle1\rangle4\). Injectivity there gives \(h=t_{XY}\).
+At the unit, naturality at the unitor \(1\otimes 1\to 1\) and the
+tensor law give \(e_1=e_1e_1\) with unitors suppressed. Invertibility
+gives \(b_1=\one_E\), so \(t_1=\one_{E'}\) by the triangle on \(E'\)
+in \(\langle1\rangle1\).
+
+\step{1}{7} For each \(X\), for any standard pairing of \(X\) with \(X'\),
+give \(X'\) its adjoint pairing. With the nested pairings of \(EX'\) with
+\(XE'\) and \(X'E\) with \(E'X\), one has \(t_X=\transpose{(e_{X'})}\).
+\step{2}{1} Both nested pairings are standard. The coevaluation for
+\(EX'\) and the evaluation for \(X'E\) are
+\[
+ p_{EX'}=(\one_E\otimes R_X\otimes\one_{E'})p,\qquad
+ q_{X'E}=q(\one_{E'}\otimes\adj{p_X}\otimes\one_E).
+\]
+\pf The adjoint pairing has coevaluation \(R_X\) and evaluation
+\(\adj{p_X}\) by \dref{adjoint-pairing}. It is standard by
+\mref{spherical-trace.swap}, so the nested pairings are standard by
+\mref{spherical-trace.nested}. In the nested pairing of \(A B\) with
+\(B'A'\), the coevaluation inserts \(p_B\) between \(A,A'\) after
+\(p_A\), and the evaluation contracts \(q_A\) between \(B',B\) before
+\(q_B\), by the tensor pairing of \dref{standard-solution}. This gives
+the displayed formulas with \((A,B)=(E,X')\) and \((X',E)\), respectively.
+
+\step{2}{2} The inverse component \(b_X\) satisfies
+\[
+ b_X=(\adj{p_X}\otimes\one_{EX})(\one_X\otimes e_{X'}\otimes\one_X)
+                                    (\one_{XE}\otimes R_X).
+\]
+\pf Naturality at \(R_X\colon 1\to X'X\), the tensor law and
+\(e_1=\one_E\) from \(\langle1\rangle6\)
+give \(e_{X'X}(\one_E\otimes R_X)=R_X\otimes\one_E\) and
+\(e_{X'X}=(\one_{X'}\otimes e_X)(e_{X'}\otimes\one_X)\).
+Composing on the left by \(\one_{X'}\otimes b_X\) gives
+\[
+ (e_{X'}\otimes\one_X)(\one_E\otimes R_X)
+   =(\one_{X'}\otimes b_X)(R_X\otimes\one_E).
+\]
+Tensor on the left by \(\one_X\) and postcompose by
+\(\adj{p_X}\otimes\one_{EX}\). On the right, interchange leaves
+\(b_X\) after \([(\adj{p_X}\otimes\one_X)(\one_X\otimes R_X)]
+\otimes\one_E\). The bracket is the triangle on \(X\) for the adjoint
+pairing of \(X'\) with \(X\) from \(\langle2\rangle1\).
+
+\qedstep{2}
+\pf The transpose of \(e_{X'}\colon EX'\to X'E\) goes from \(E'X\)
+to \(XE'\). By \dref{transpose} and \(\langle2\rangle1\), it is
+\[
+ (q\otimes\one_{XE'})
+ (\one_{E'}\otimes\adj{p_X}\otimes\one_{EXE'})
+ (\one_{E'X}\otimes e_{X'}\otimes\one_{XE'})
+ (\one_{E'XE}\otimes R_X\otimes\one_{E'})
+ (\one_{E'X}\otimes p).
+\]
+The middle three maps compose to \(\one_{E'}\otimes b_X\otimes\one_{E'}\)
+by \(\langle2\rangle2\) and tensor functoriality. The result is \(t_X\).
+
+\step{1}{8} The homs \(t_X\) and inverses \(\adj{t_X}\) define a unitary
+half-braiding \(e'\) on \(E'\).
+\pf For each \(X\), use \mref{standard-duals-exist.exists} to choose a
+standard \(X'\). By \(\langle1\rangle7\) and \(\langle1\rangle2\),
+\(\adj{t_X}=\transpose{(\adj{e_{X'}})}\), where
+\(\adj{e_{X'}}=e_{X'}^{-1}\) by unitarity of \(e\).
+By \(\langle1\rangle3\), \(\adj{t_X}t_X\) is the transpose of the
+identity on \(X'E\), and \(t_X\adj{t_X}\) the transpose of the identity on
+\(EX'\). They are the identities on \(E'X\) and \(XE'\), respectively.
+The defining laws of \dref{unitary-half-braiding} now follow from
+\(\langle1\rangle5\) and \(\langle1\rangle6\).
+
+\step{1}{9} The map \(p\) is the underlying map of a morphism
+\(1\to(E,e)\otimes(E',e')\) of the unitary centre.
+\pf Compose the determining identity for \(t_X\) from \(\langle1\rangle4\)
+on the left by \(e_X\otimes\one_{E'}\). The right side becomes
+\(\one_X\otimes p\). The left side is
+\((e_X\otimes\one_{E'})(\one_E\otimes t_X)(p\otimes\one_X)\),
+the other side of the centre morphism equation for \(p\) by
+\dref{unitary-centre}.
+
+\step{1}{10} The map \(q\) is the underlying map of a morphism
+\((E',e')\otimes(E,e)\to 1\) of the unitary centre.
+\step{2}{1} For all \(X\),
+\[
+ (\adj{t_X}\otimes\one_E)(\one_X\otimes R_E)
+       =(\one_{E'}\otimes e_X)(R_E\otimes\one_X).
+\]
+\pf Taking the adjoint of the formula for \(t_X\) using
+\(\adj{b_X}=e_X\) gives
+\(\adj{t_X}=(\one_{E'X}\otimes\adj p)
+(\one_{E'}\otimes e_X\otimes\one_{E'})(R_E\otimes\one_{XE'})\).
+Substitute and use interchange to write the left side as
+\[
+ (\one_{E'X}\otimes[(\adj p\otimes\one_E)(\one_E\otimes R_E)])
+                  (\one_{E'}\otimes e_X)(R_E\otimes\one_X).
+\]
+The bracket is the adjoint of the triangle on \(E\) in
+\(\langle1\rangle1\).
+
+\qedstep{2}
+\pf Let \(c_X=(t_X\otimes\one_E)(\one_{E'}\otimes e_X)\), the component
+for \((E',e')\otimes(E,e)\) by \dref{unitary-centre}.
+Postcomposing \(\langle2\rangle1\) with \(t_X\otimes\one_E\) and using
+\(\langle1\rangle8\) gives \(c_X(R_E\otimes\one_X)=\one_X\otimes R_E\).
+Taking adjoints gives \((q\otimes\one_X)\adj{c_X}=\one_X\otimes q\).
+Both factors of \(c_X\) are unitary by the hypotheses and
+\(\langle1\rangle8\). Composing on the right with \(c_X\) gives
+\(q\otimes\one_X=(\one_X\otimes q)c_X\), the required morphism equation.
+
+\step{1}{11} The lifts of \(p\) and \(q\) form an exact pairing
+of \((E,e)\) with \((E',e')\) in the unitary centre.
+\pf By \dref{unitary-centre} the underlying operations of the centre
+are tensor and composition in \(\cat\), and equality of centre maps
+is equality of underlying maps. The underlying triangle equations for
+the lifts in \(\langle1\rangle9\) and \(\langle1\rangle10\) are those
+of \(\langle1\rangle1\), with the corresponding associator and unitors.
+Hence both triangle equations hold in the unitary centre.
+
+\qedstep{1}
+\pf Step \(\langle1\rangle2\) gives \texttt{transpose\_dagger}.
+Step \(\langle1\rangle8\) gives \(e'\) with the required formula for its
+homs, and \(\langle1\rangle11\) gives the pairing with the specified
+underlying coevaluation and evaluation for \texttt{dual}.
+\end{proof}

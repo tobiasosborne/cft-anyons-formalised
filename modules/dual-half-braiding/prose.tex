@@ -1,0 +1,102 @@
+Work in a unitary fusion category \(\cat\) (\dref{unitary-fusion-category}).
+Write \(ba\) for first \(a\), then \(b\), and \(XY\) for \(X\otimes Y\).
+Suppress the associators and unitors by monoidal coherence. They are unitary
+when taking adjoints.
+
+For a standard pairing of \(X\) with \(X'\), let \(q_X=\adj{R_X}\) be its
+evaluation and \(p_X\) its coevaluation (\dref{standard-solution}).
+For any \(k\colon Z\to X'\), the map \(m=q_X(k\otimes\one_X)\) determines \(k\).
+Indeed, \((m\otimes\one_{X'})(\one_Z\otimes p_X)=k\) by interchange and the
+triangle on \(X'\). For \(f\colon X\to Y\) with both pairings standard, the
+adjoint of the second identity of \mref{spherical-trace.transpose} is
+\[
+ q_Y(\adj{(\transpose f)}\otimes\one_Y)=q_X(\one_{X'}\otimes\adj f).
+\]
+The first identity for \(\adj f\colon Y\to X\) gives the same right side for
+\(q_Y(\transpose{(\adj f)}\otimes\one_Y)\). Injectivity at \(Y\) proves
+\texttt{transpose\_dagger}.
+The first identity also proves that the transpose preserves identities and
+reverses composition. For \(u\colon A\to B\) and \(v\colon B\to D\) with
+standard pairings, evaluating \(\transpose u\,\transpose v\) at \(A\)
+moves \(\transpose u\) across \(q_A\) to \(u\) by the first identity.
+Interchange then puts \(\transpose v\) next to \(q_B\), so the first
+identity gives \(q_D(\one_{D'}\otimes vu)\). This is the evaluation of
+\(\transpose{(vu)}\). For the identity on \(A\), the evaluation of its
+transpose is \(q_A\), the evaluation of \(\one_{A'}\).
+
+For \texttt{dual}, take a unitary half-braiding \(e\) on \(E\)
+(\dref{unitary-half-braiding}) and a standard pairing of \(E\) with \(E'\).
+Let \(p=p_E\), \(q=q_E\), and \(b_X=e_X^{-1}\). For each \(X\) let
+\[
+ t_X=(q\otimes\one_{XE'})(\one_{E'}\otimes b_X\otimes\one_{E'})
+                      (\one_{E'X}\otimes p).
+\]
+A map \(h\colon E'X\to Z\) is determined by
+\(s=(\one_E\otimes h)(p\otimes\one_X)\), since
+\((q\otimes\one_Z)(\one_{E'}\otimes s)=h\) by the triangle on \(E'\).
+For \(t_X\), this determining composite is
+\[
+ (\one_E\otimes t_X)(p\otimes\one_X)=(b_X\otimes\one_{E'})(\one_X\otimes p).
+\]
+To see this, expand \(t_X\), move the initial \(p\) past \(b_X\) by
+interchange, and contract it against \(q\) using the triangle on \(E\).
+
+Inverting the two components in the naturality square for \(e\) gives
+naturality of \(b\). Move a morphism \(X\to Y\) past \(p\) and \(q\) by
+interchange to obtain naturality of \(t\). For \(h=(\one_X\otimes t_Y)
+(t_X\otimes\one_Y)\), compute \((\one_E\otimes h)(p\otimes\one_{XY})\)
+by applying the determining identity first to \(t_X\), commuting \(b_X\)
+past \(t_Y\) by interchange, and applying the identity to \(t_Y\), giving
+\[
+ (b_X\otimes\one_{YE'})(\one_X\otimes b_Y\otimes\one_{E'})
+                    (\one_{XY}\otimes p)
+   =(b_{XY}\otimes\one_{E'})(\one_{XY}\otimes p),
+\]
+by the inverse tensor law, so \(h=t_{XY}\). Naturality at the unitor
+\(1\otimes 1\to 1\) and the tensor law give \(e_1=e_1e_1\) with unitors
+suppressed, so \(b_1=\one_E\) and the formula for \(t_1\) is the triangle on \(E'\).
+
+Fix \(X\) and choose a standard dual \(X'\) by
+\mref{standard-duals-exist.exists}. Give \(X'\) the adjoint pairing with
+\(X\) (\dref{adjoint-pairing}), standard by \mref{spherical-trace.swap}.
+Naturality of \(e\) at \(R_X\colon 1\to X'X\) and the tensor and unit laws give
+\[
+ (e_{X'}\otimes\one_X)(\one_E\otimes R_X)
+     =(\one_{X'}\otimes b_X)(R_X\otimes\one_E).
+\]
+Tensor on the left by \(\one_X\) and apply \(\adj{p_X}\) to the leading
+\(XX'\). The triangle \((\adj{p_X}\otimes\one_X)(\one_X\otimes R_X)=
+\one_X\) gives
+\[
+ b_X=(\adj{p_X}\otimes\one_{EX})(\one_X\otimes e_{X'}\otimes\one_X)
+                                    (\one_{XE}\otimes R_X).
+\]
+The nested pairings of \(EX'\) with \(XE'\) and of \(X'E\) with \(E'X\)
+are standard by \mref{spherical-trace.nested}. Their respective
+coevaluation and evaluation used in transposing \(e_{X'}\) are
+\((\one_E\otimes R_X\otimes\one_{E'})p\) and
+\(q(\one_{E'}\otimes\adj{p_X}\otimes\one_E)\).
+Inserting these in \dref{transpose} yields the formula for \(t_X\) with
+the displayed expression for \(b_X\). Hence \(t_X=\transpose{(e_{X'})}\).
+Its adjoint is the transpose of \(e_{X'}^{-1}\) by
+\texttt{transpose\_dagger} and unitarity of \(e\). Identity and composition
+of transposes give both inverse equations. The components with hom \(t_X\)
+and inverse \(\adj{t_X}\) therefore give the unitary half-braiding \(e'\).
+
+In the unitary centre (\dref{unitary-centre}), the determining identity for
+\(t_X\), followed by \(e_X\otimes\one_{E'}\), is the morphism equation for \(p\).
+Also
+\[
+ \adj{t_X}=(\one_{E'X}\otimes\adj p)
+            (\one_{E'}\otimes e_X\otimes\one_{E'})(R_E\otimes\one_{XE'}).
+\]
+In \((\adj{t_X}\otimes\one_E)(\one_X\otimes R_E)\), interchange puts
+\((\adj p\otimes\one_E)(\one_E\otimes R_E)\) after \(e_X\) on the last
+\(E\) leg. This triangle reduces the composite to
+\((\one_{E'}\otimes e_X)(R_E\otimes\one_X)\).
+Applying \(t_X\otimes\one_E\) proves centrality of \(R_E\).
+Taking the adjoint and using the unitarity of the tensor half-braiding
+gives the morphism equation for \(q\). These lifts of \(p,q\) satisfy
+both triangles because tensor and composition have the underlying
+operations of \(\cat\), and centre morphisms are determined by their
+underlying maps. They give the claimed exact pairing.
