@@ -1,0 +1,116 @@
+id = "unit-code-sector"
+title = "The unused projections of the unit code on the ring"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L14"]
+source_files = ["research/net-vector-lattice.md", "research/mobile-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.UnitCodeSector"
+prover = ""
+reviewer = ""
+notes = '''Lattice item 2 of briefs/l94-lattice.md §4.2, second half, with ruling A1 of the advisor. On the ring with cell object X,
+P_j is the arc operator at cell j of 1 − Π, Π = Σ_b v_b v_b† the projection of X onto its unit copies. Output sector: the P_j
+are pairwise commuting orthogonal projections and the joint kernel ⋂_j ker P_j is the span of the code vectors f ∘ v_w
+(unit-code-ring); this is the hypothesis of unused-sector, whose unused subspace is the orthogonal complement, the range of
+1 − ∏(1 − P_j). Output gate (ruling A1): an arc operator of a gate that acts by a matrix on the words of its arc and by a
+scalar on their orthogonal complement in X^{⊗k} commutes with every P_j; these are the gates of L41 §2–§3 (hopping, pair
+gates and spin lifts are of this form). Proof idea: Π at a cell commutes with the gate inside the arc (the words lie in its
+range), and arcs that do not meet commute (ring-locality.commute). Helper module, reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "unit-code-ring.arc"
+type = '''arc operators act on code vectors by the matching matrix'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "unit-code-ring.orthonormal"
+type = '''code vectors of different words are orthogonal'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "ring-locality.commute"
+type = '''arc operators on disjoint arcs commute'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''arcOp h (j + M) T = arcOp h j T'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''traceForm (arcOp T f) g = traceForm f (arcOp T† g)'''
+
+[[input]]
+kind = "module"
+name = "setting"
+ref = "lattice-annulus.setting"
+type = '''self-adjoint bonds give self-adjoint ring operators'''
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[output]]
+name = "sector"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] {ι : Type*} [Fintype ι]
+    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) {n M : ℕ} (h₁ : 1 + n = M) :
+    let P : ℤ → RingSpace z a' X M →L[ℂ] RingSpace z a' X M :=
+      fun j ↦ ringOp a' (arcOp z X X' h₁ j (𝟙 _ - (∑ b, (v b)† ≫ v b) ▷ 𝟙_ C))
+    (∀ j, IsStarProjection (P j)) ∧ (∀ i j, Commute (P i) (P j)) ∧
+      (⨅ j, LinearMap.ker (P j : RingSpace z a' X M →ₗ[ℂ] RingSpace z a' X M)) =
+        Submodule.span ℂ {x | ∃ (f : z.1 ⟶ 𝟙_ C) (w : Fin M → ι), x = f ≫ unitWord v M w}'''
+statement = '''Let $z$ have a unitary half-braiding, $a$ and $X$ standard solutions, $v_b\colon\funit\to X$ finitely many orthonormal copies of the unit and $\Pi=\sum_bv_b\adj{v_b}$. On $\Hom{a}{X^{\otimes M}}$, $M\ge1$, the arc operators $P_j=(1-\Pi)_{[j]}$ are pairwise commuting orthogonal projections, and $\bigcap_j\ker P_j$ is spanned by the vectors $v_wf$, $f\colon a\to\funit$, $w$ a word of length $M$.'''
+lean = "CategoryTheory.Center.unitCode_sector"
+
+[[output]]
+name = "gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] {ι : Type*} [Fintype ι]
+    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) {k m n M : ℕ} (h : k + m = M) (h₁ : 1 + n = M)
+    (t : (Fin k → ι) → (Fin k → ι) → ℂ) (c : ℂ) (i j : ℤ) :
+    Commute
+      (ringOp a' (arcOp z X X' h i
+        (∑ u, ∑ u', t u u' • ((unitWord v k u)† ≫ unitWord v k u') +
+          c • (𝟙 _ - ∑ u, (unitWord v k u)† ≫ unitWord v k u))) : RingSpace z a' X M →L[ℂ] RingSpace z a' X M)
+      (ringOp a' (arcOp z X X' h₁ j (𝟙 _ - (∑ b, (v b)† ≫ v b) ▷ 𝟙_ C)))'''
+statement = '''In the setting of the output sector, let $k+m=M$, $t$ a complex matrix indexed by the words of length $k$, $c\in\CC$ and $G=\sum_{u,u'}t_{uu'}v_{u'}\adj{v_u}+c\,(1-\sum_uv_u\adj{v_u})$ on $X^{\otimes k}$. Then every arc operator $G_{[i]}$ commutes with every $P_j$.'''
+lean = "CategoryTheory.Center.unitCode_gate"

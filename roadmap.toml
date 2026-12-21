@@ -38,8 +38,8 @@ group = "The supplied net"
 kind = "definition"
 title = "Plain net on the circle under the Möbius net: isotony, locality, a unit vacuum, rotations of period one turn"
 definitions = ["circle-net", "circle-net-rotations", "trivial-circle-net", "cell-arc", "compactly-inside"]
-coverage = "part"
-note = "Designed, reviewed (audits/2026-12-21-circle-net.md) and accepted by the advisor; the Lean file is being written. The time-zero net of a full theory has rotations without positive energy, so it is not a Möbius net of the library."
+coverage = "all"
+note = "Defined in Lean (merge 5f02d11) after an independent review (audits/2026-12-21-circle-net.md), with the trivial net as example. The time-zero net of a full theory has rotations without positive energy, so it is not a Möbius net of the library."
 
 [[item]]
 id = "interval-properties"
@@ -50,7 +50,7 @@ title = "Interval algebras: irreducible, cyclic and separating vacuum, Haag dual
 definitions = ["circle-net-irreducible", "circle-net-cyclic-separating", "circle-net-haag-dual", "circle-net-inner-continuous", "circle-net-strongly-additive"]
 needs = ["circle-net"]
 coverage = "part"
-note = "The first five are designed, reviewed and accepted; the Lean file is being written. Type III factors and the split property are never defined: they enter through the conclusions of the theorems that use them (spatial split, equivalence of normal representations), as hypotheses on the supplied net."
+note = "The first five are defined in Lean, each with the trivial net as example. Type III factors and the split property are never defined: they enter through the conclusions of the theorems that use them (spatial split, equivalence of normal representations), as hypotheses on the supplied net."
 
 [[item]]
 id = "two-interval-index"
@@ -58,9 +58,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Complete rationality: finite two-interval index"
+definitions = ["bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "circle-net-local-rigidity"]
 needs = ["interval-properties"]
-coverage = "none"
-note = "Not defined, and the plan is never to define the index: its only use is through theorems of Kawahigashi, Longo and Müger, whose conclusions for the supplied net become hypotheses (item lit-klm)."
+coverage = "part"
+note = "The index is never defined: its only use is through theorems of Kawahigashi, Longo and Müger (item lit-klm). Their conclusion for the supplied net is one hypothesis, local rigidity of the line restriction: every DHR representation of the line restriction contains a transportable localised endomorphism with a conjugate. Its definitions are reviewed (audits/2026-12-21-local-rigidity.md) and accepted with changes; the Lean file is being written. The derivation of the hypothesis from the literature is on paper only and uses steps that no blessed truth states; they are listed in the entry."
 
 [[item]]
 id = "diffeomorphism-implementers"
@@ -78,10 +79,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "The dynamics: D ≥ 0 commuting with the rotations, ker D = ℂΩ, Tr e^{-tD} < ∞ for every t > 0"
-definitions = ["trace-norm", "extended-trace-norm", "operator-exponential", "heat-limit", "energy-band"]
+definitions = ["trace-norm", "extended-trace-norm", "operator-exponential", "heat-limit", "energy-band", "net-dynamics"]
 needs = ["circle-net"]
 coverage = "part"
-note = "The trace norm, heat operators and heat limits exist for towers. As in the library the generator enters through its heat. The hypothesis on a supplied net (L40 §1) is not stated yet; tranche finite-spins writes it."
+note = "The trace norm, heat operators and heat limits exist for towers. As in the library the generator enters through its heat. The hypothesis on a supplied net (L40 §1) is written (net-dynamics) and under review."
 
 [[item]]
 id = "full-net"
@@ -89,9 +90,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Full net on the cylinder: time-zero diamond algebras, the two lifted Möbius groups, two commuting positive light translations with half-sided wedge inclusions"
+definitions = ["cylinder-deck", "cylinder-double-cone", "time-zero-diamond", "cylinder-causal-complement", "lifted-mobius-map"]
 needs = ["interval-properties"]
-coverage = "none"
-note = "Not defined (L76 §1). That cylinder time is implemented by the given dynamics becomes an explicit hypothesis."
+coverage = "part"
+note = "The geometry of the cylinder is defined, reviewed (audits/2026-12-21-cylinder-geometry.md) and accepted: deck transformations, double cones, time-zero diamonds, the causal complement, lifted Möbius maps; not in Lean yet. The net on the cylinder is not defined (L76 §1). That cylinder time is implemented by the given dynamics becomes an explicit hypothesis about the lifted pair of translations."
 
 [[item]]
 id = "sectors-centre"
@@ -111,7 +113,7 @@ kind = "definition"
 title = "Unitary fusion categories, standard duals and the unitary centre"
 definitions = ["unitary-fusion-category", "standard-solution", "standard-duals", "unitary-half-braiding", "unitary-centre"]
 coverage = "part"
-note = "Defined in the library. Missing: duals in the centre (the dual half-braiding) and, only for the site of L48, the adjoint of the forgetful functor."
+note = "Defined in the library. Duals in the centre are verified (dual-half-braiding). Missing, only for the site of L48: the adjoint of the forgetful functor."
 
 [[item]]
 id = "ring-space"
@@ -130,6 +132,7 @@ star = "L94"
 group = "Category and carrier"
 kind = "definition"
 title = "Admissible site: a lift with unitary half-braiding, a central vacancy, and a power with two orthonormal copies of the unit"
+definitions = ["unit-copies", "central-vacancy", "unit-site", "unit-site-object"]
 needs = ["unitary-fusion-category"]
 coverage = "part"
 note = "Designed, reviewed (audits/2026-12-21-unit-site.md) and accepted by the advisor. The theorem quantifies over such sites; the registered L94 takes the site of L48."
@@ -140,9 +143,10 @@ star = "L94"
 group = "Category and carrier"
 kind = "definition"
 title = "The stage algebra of natural bounded families over all punctures, its arc subalgebras and the projection to the neutral component"
+definitions = ["standard-puncture", "puncture-sum", "natural-family-algebra", "neutral-projection", "arc-subalgebra", "gathering-map", "bank-transport", "detail-insertion"]
 needs = ["ring-space"]
-coverage = "none"
-note = "Not defined. Stated over all objects of the unitary centre, so that the centre need not be semisimple (W18 sums over its simple objects). Tranche bank writes it."
+coverage = "part"
+note = "Designed, reviewed (audits/2026-12-21-bank-definitions.md) and accepted by the advisor with the changes of the review; the Lean file is being written. Stated over all objects of the unitary centre with a standard dual, so that the centre need not be semisimple (W18 sums over its simple objects)."
 
 [[item]]
 id = "L48"
@@ -164,8 +168,8 @@ kind = "result"
 title = "A central puncture gives a unitary cyclic motion with the prescribed full twist"
 rows = ["A1"]
 needs = ["ring-space"]
-coverage = "part"
-note = "Verified for the actual category, per puncture. Missing: that the transpose commutes with the adjoint, which the dual half-braiding needs."
+coverage = "all"
+note = "Verified for the actual category, per puncture. That the transpose commutes with the adjoint is an output of dual-half-braiding."
 
 [[item]]
 id = "A2"
@@ -199,8 +203,8 @@ title = "Cyclic slot words on a ring with a central puncture: the unital local e
 rows = ["W18"]
 planned = ["dual-half-braiding", "bank-cut-independence", "bank-embedding"]
 needs = ["A1", "A2", "W10", "natural-families"]
-coverage = "none"
-note = "No module. L41 uses Lemma 0 and items 2, 4, 5 and 7."
+coverage = "part"
+note = "Lemma 0, the dual half-braiding, is verified. Items 2, 4, 5 and 7, which L41 uses, wait for the Lean definitions of the natural families."
 
 [[item]]
 id = "L7"
@@ -292,8 +296,8 @@ title = "The vacuum choice at finite two-interval index (L76 §§2 and 3, with t
 rows = ["L76", "L62"]
 planned = ["half-line-reflection", "line-interval-duality", "single-cell-transport", "vacuum-from-conjugate", "reference-vacuum-copy"]
 needs = ["L38", "two-interval-index", "full-net", "lit-borchers", "lit-tomita", "lit-klm", "lit-dhr"]
-coverage = "none"
-note = "No module. Both cases take the vacuum from here, the chiral one with trivial second ray, so that Borchers' theorem is the only input from modular theory."
+coverage = "part"
+note = "half-line-reflection and vacuum-from-conjugate are verified. Missing: line duality, the single-cell transport and the vacuum copy. Both cases take the vacuum from here, the chiral one with trivial second ray, so that Borchers' theorem is the only input from modular theory."
 
 [[item]]
 id = "vector-code"
@@ -314,9 +318,10 @@ kind = "result"
 title = "Finite spins retain the exactly cyclic code, the summable vector comparisons and bounded local lifts"
 rows = ["L40"]
 planned = ["spin-energy", "covariant-polar-code", "uniform-subspace-cutoff", "cutoff-bands", "strong-gate-approximation", "finite-code-comparison", "full-output-lifts", "finite-spin-tower-exists"]
+definitions = ["bin-support", "bin-shift", "bin-gate", "bin-circuit", "cyclic-vector-code", "finite-spin-tower"]
 needs = ["trace-class-heat"]
-coverage = "none"
-note = "No module. Plain operator theory once the code of L39 is an interface: the first tranche of the line."
+coverage = "part"
+note = "Seven of the nine modules of the first step are accepted and in Lean. The two interfaces, the cyclic vector code (what L39 delivers) and the finite spin tower (what the lattice half consumes), are written and under review (audits/2026-12-21-finite-spin-interfaces.md)."
 
 [[item]]
 id = "unit-code"
@@ -347,9 +352,9 @@ star = "L94"
 group = "The limit"
 kind = "definition"
 title = "The limit objects: the Hilbert limit with its inclusions, the representation of the observable limit, the algebras of eventual inner supports"
-definitions = ["stage-tower", "observable-tower", "stage-embedding", "heat-limit"]
+definitions = ["stage-tower", "observable-tower", "stage-embedding", "heat-limit", "observable-carry", "local-observable-tower", "local-representatives", "eventual-support-algebra"]
 coverage = "part"
-note = "Towers of stages and observables with their embeddings and heat limits exist. The represented operators on the limit and the algebras ℳ(I) of L42 §3 are missing."
+note = "Towers of stages and observables with their embeddings and heat limits exist. The local observable tower and the algebras ℳ(I) of L42 §3 are reviewed (audits/2026-12-21-local-tower.md) and accepted with changes; the Lean file is being written. The represented operators on the limit are missing."
 
 [[item]]
 id = "L42"
@@ -393,9 +398,9 @@ group = "The full case"
 kind = "result"
 title = "Geometry of double cones on the cylinder (W36 Lemma 6 and the box formula of Proposition 8)"
 rows = ["W36"]
-planned = ["cylinder-geometry"]
+planned = ["cylinder-geometry", "mobius-lift"]
 coverage = "none"
-note = "No module. L94 ⟨1⟩5 uses only this geometry, not the net of W36."
+note = "The definitions are accepted (item full-net); the two modules have interfaces. L94 ⟨1⟩5 uses only this geometry, not the net of W36."
 
 [[item]]
 id = "double-cones"

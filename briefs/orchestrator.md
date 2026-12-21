@@ -112,6 +112,13 @@ Your task names your worker slots. Never have more workers running than that. A 
 `isolation: "worktree"`, which is created from the current commit of main, so land first. Tell every Lean
 worker: `cd lean` first, then `scripts/lake.sh …`, never `--dir`.
 
+Lean calls run in three pools (`lean/scripts/lake.sh`): workers share six slots, your own short elaborations with
+`CFTAF_ORCH=1` share three, and the merge gate has a slot of its own under the landing lock. Use `CFTAF_ORCH=1`
+only for single files, never for a build. A worktree created before 2026-12-21 10:20 still has the old scripts, in
+which every `check.sh` queues for one slot: in such a worktree run
+`git checkout main -- lean/scripts/lake.sh lean/scripts/check.sh` before the gate, or merge main. A cold full build
+in a fresh worktree takes half an hour at two threads; copy `lean/.lake/build` of the main checkout first.
+
 Before a proof of a new interface is commissioned, check that the output types elaborate: write them with
 `:= by sorry` into a file under `scratch/` and run `cd lean && CFTAF_ORCH=1 scripts/lake.sh env lean ../scratch/FILE`.
 Untracked proof files in `modules/` enter the generated `tex/all.tex`, so land a finished proof as `draft`

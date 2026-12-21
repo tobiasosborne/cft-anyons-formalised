@@ -1,0 +1,81 @@
+id = "mobius-lift"
+title = "Lifts of Möbius transformations to the line: monotone, periodic and transitive on short intervals"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["W36"]
+source_files = ["research/dimer-conformal.md", "research/reviews/dimer-conformal.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.MobiusLift"
+prover = ""
+reviewer = ""
+notes = '''W36 Lemma 6(2): "Möbius transformations act transitively on arcs. A lift maps Ĩ to a translate of the target by
+2πℤ, which a central rotation corrects, factor by factor." Made precise on the cover ℝ of the circle ℝ/2πℤ with the
+angle θ ↦ C⁻¹(e^{iθ}) of circle-turn-point. `monotone`: a lifted Möbius map is a strictly increasing surjection with
+φ(θ + 2π) = φ(θ) + 2π (degree one, orientation preserving; PSL(2,ℝ) preserves the orientation of the circle, and the
+Cayley map is increasing by net-cayley). `interval`: for intervals of length in (0, 2π) there is a lift mapping one
+onto the other (PSL(2,ℝ) is transitive on ordered pairs of distinct points of the circle; a continuous lift exists by
+Circle.isCoveringMap_exp and IsCoveringMap.existsUnique_continuousMap_lifts; φ − 2πk is again a lift). `pair` is the
+statement of Lemma 6(2) on the cover. `id` and `translate` are the examples of the definition. The proof is new in its
+detail (covering theory, degree), so the module is reviewed.'''
+
+[[input]]
+kind = "definition"
+ref = "lifted-mobius-map"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-diamond"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-cayley"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[output]]
+name = "monotone"
+type = '''{φ : ℝ → ℝ} (hφ : IsLiftedMobius φ) :
+    StrictMono φ ∧ Function.Surjective φ ∧ ∀ θ, φ (θ + 2 * Real.pi) = φ θ + 2 * Real.pi'''
+statement = '''A lifted Möbius map \dref{lifted-mobius-map} $\varphi$ is a strictly increasing surjection of $\mathbb R$ with $\varphi(\theta+2\pi)=\varphi(\theta)+2\pi$ for all $\theta$.'''
+lean = "CftAnyons.IsLiftedMobius.strictMono_and_periodic"
+
+[[output]]
+name = "interval"
+type = '''{α β p q : ℝ} (h : α < β) (h' : β - α < 2 * Real.pi) (hpq : p < q) (hpq' : q - p < 2 * Real.pi) :
+    ∃ φ, IsLiftedMobius φ ∧ φ '' Set.Ioo α β = Set.Ioo p q'''
+statement = '''For real intervals $(\alpha,\beta)$ and $(p,q)$ with lengths in $(0,2\pi)$ there is a lifted Möbius map \dref{lifted-mobius-map} $\varphi$ with $\varphi((\alpha,\beta))=(p,q)$.'''
+lean = "CftAnyons.exists_isLiftedMobius_image_Ioo"
+
+[[output]]
+name = "pair"
+type = '''{α β pR qR pL qL : ℝ} (h : α < β) (h' : β - α < 2 * Real.pi) (hR : pR < qR)
+    (hR' : qR - pR < 2 * Real.pi) (hL : pL < qL) (hL' : qL - pL < 2 * Real.pi) :
+    ∃ φR φL, IsLiftedMobius φR ∧ IsLiftedMobius φL ∧
+      Prod.map φR φL '' timeZeroDiamond α β = Set.Ioo pR qR ×ˢ Set.Ioo pL qL'''
+statement = '''For a lifted arc $(\alpha,\beta)$ of length in $(0,2\pi)$ and a box $(p_R,q_R)\times(p_L,q_L)$ with both lengths in $(0,2\pi)$ there are lifted Möbius maps \dref{lifted-mobius-map} $\varphi_R,\varphi_L$ with $(\varphi_R\times\varphi_L)\tilde O_{(\alpha,\beta)}=(p_R,q_R)\times(p_L,q_L)$ \dref{time-zero-diamond}.'''
+lean = "CftAnyons.exists_liftedMobius_pair_image_timeZeroDiamond"
+
+[[output]]
+name = "id"
+type = '''IsLiftedMobius id'''
+statement = '''The identity of $\mathbb R$ is a lifted Möbius map \dref{lifted-mobius-map}.'''
+lean = "CftAnyons.isLiftedMobius_id"
+
+[[output]]
+name = "translate"
+type = '''(t : ℝ) :
+    IsLiftedMobius (· + t) ∧
+      ∀ θ, Circle.exp (θ + t) = netCayley (mobiusRot t • netCayley.symm (Circle.exp θ))'''
+statement = '''Every translation $\theta\mapsto\theta+t$ of $\mathbb R$ is a lifted Möbius map \dref{lifted-mobius-map}, and it lifts the rotation by $t$ \dref{net-mobius-rotation}: $e^{\ii(\theta+t)}=C(\NetRot{t}\cdot C^{-1}(e^{\ii\theta}))$.'''
+lean = "CftAnyons.isLiftedMobius_add"
