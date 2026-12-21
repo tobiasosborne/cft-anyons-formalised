@@ -186,22 +186,33 @@ uses = ["proper-circle-arc", "net-affine-interval"]
 lean_form = '''def ProperArc.IsBounded (I : ProperArc) : Prop := (∞ : OnePoint ℝ) ∉ closure (I : Set (OnePoint ℝ))'''
 
 [[definition]]
+id = "normal-map"
+term = "map normal on a set of operators"
+statement = '''A map $\pi\colon\BH{H}\to\BH{K}$ is normal on a set $M\subseteq\BH{H}$ (in use a von Neumann algebra) if for every $r$ its restriction to $\{X\in M:\norm{X}\le r\}$ is continuous from the strong operator topology to the strong operator topology, that is, for the topologies of pointwise convergence on $\BH{H}$ and on $\BH{K}$.'''
+notes = '''Topologies of pointwise convergence: Mathlib's `PointwiseConvergenceCLM` (`H →Lₚₜ[ℂ] H`). For a unital *-homomorphism of a von Neumann algebra this is equivalent to normality (bounded strong and ultrastrong topologies agree; e.g. the survey "On von Neumann algebras inside uniform Roe algebras", §2.2, Prop. 2.1); the equivalence is not used and no truth is recorded. Non-example: a character of the diagonal ℓ∞(ℕ) on ℓ²(ℕ) given by a free ultrafilter is norm continuous but not normal. Advisor's ruling on audits/2026-12-21-local-rigidity.md (A1); shared with the Hilbert tensor products (`place i` is normal on all of B(E)).'''
+lean = "CftAnyons.IsNormalOn"
+lean_status = "todo"
+uses = ["bounded-operators"]
+lean_form = '''def IsNormalOn (M : Set (H →L[ℂ] H)) (π : (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop :=
+  ∀ r : ℝ, ContinuousOn
+    (fun X : H →Lₚₜ[ℂ] H ↦ (show K →Lₚₜ[ℂ] K from π (show H →L[ℂ] H from X)))
+    {X : H →Lₚₜ[ℂ] H | (show H →L[ℂ] H from X) ∈ M ∧ ‖(show H →L[ℂ] H from X)‖ ≤ r}'''
+
+[[definition]]
 id = "locally-normal-representation"
 term = "locally normal representation of a net on a family of arcs"
-statement = '''Let $A$ be a net on the circle on $H$, $\mathcal S$ a set of proper arcs and $K$ a complex Hilbert space. A map $\pi\colon\BH{H}\to\BH{K}$ is a locally normal representation of $A$ on $\mathcal S$ if $\pi(\one)=\one$ and, for every $I\in\mathcal S$, its restriction to $A(I)$ is additive, complex-linear, multiplicative and preserves adjoints, and is continuous from the strong operator topology to the strong operator topology on every norm-bounded subset of $A(I)$. Values of $\pi$ off $\bigcup_{I\in\mathcal S}A(I)$ carry no meaning. For $\mathcal S$ the bounded arcs \dref{bounded-arc} this is a locally normal representation of the line restriction.'''
-notes = '''L38 §1 "normal representations ... understood throughout", L62 §§1–2, L76 §3 and KLM Appendix B. Strong continuity on bounded sets is the form the proofs use (agreement on a generating set extends to the generated von Neumann algebra, with Kaplansky density). For a unital *-homomorphism of a von Neumann algebra it is equivalent to normality; that equivalence is not used and no truth is recorded for it. One map on all operators, instead of a compatible family of maps on the algebras, makes compatibility on overlaps automatic.'''
+statement = '''Let $A$ be a net on the circle on $H$, $\mathcal S$ a set of proper arcs and $K$ a complex Hilbert space. A map $\pi\colon\BH{H}\to\BH{K}$ is a locally normal representation of $A$ on $\mathcal S$ if $\pi(\one)=\one$ and, for every $I\in\mathcal S$, its restriction to $A(I)$ is additive, complex-linear, multiplicative and preserves adjoints, and is normal on $A(I)$ \dref{normal-map}. Values of $\pi$ off $\bigcup_{I\in\mathcal S}A(I)$ carry no meaning. For $\mathcal S$ the bounded arcs \dref{bounded-arc} this is a locally normal representation of the line restriction.'''
+notes = '''L38 §1 "normal representations ... understood throughout", L62 §§1–2, L76 §3 and KLM Appendix B. Strong continuity on bounded sets is the form the proofs use (agreement on a generating set extends to the generated von Neumann algebra, with Kaplansky density). For a unital *-homomorphism of a von Neumann algebra it is equivalent to normality; that equivalence is not used and no truth is recorded for it. One map on all operators, instead of a compatible family of maps on the algebras, makes compatibility on overlaps automatic. That is sound only for a directed family such as the bounded arcs and their subfamilies, where any two algebras lie in a common one. Do not instantiate $\mathcal S$ with all proper arcs: for two arcs $I,J$ covering the circle, $A(I)\cap A(J)$ is the commutant of the two-interval algebra of the complements and is larger than what isotony generates, and a non-trivial sector takes different values there through $I$ and through $J$ (advisor, ruling on audits/2026-12-21-local-rigidity.md). The pasted representation of L38 §3 on circle arcs needs a family-indexed notion, which comes to the advisor with that module. Rules: `locallyNormal_tendsto_apply` (bounded strong convergence in one algebra is carried to strong convergence) and the ε-δ form of normality are proved forms for consumers.'''
 lean = "CftAnyons.CircleNet.IsLocallyNormalRep"
 lean_status = "todo"
-uses = ["circle-net", "bounded-operators"]
+uses = ["circle-net", "bounded-operators", "normal-map"]
 lean_form = '''structure IsLocallyNormalRep (A : CircleNet H) (S : Set ProperArc) (π : (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop where
   map_one : π 1 = 1
   map_add : ∀ I ∈ S, ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras I, π (a + b) = π a + π b
   map_smul : ∀ I ∈ S, ∀ (z : ℂ), ∀ a ∈ A.algebras I, π (z • a) = z • π a
   map_mul : ∀ I ∈ S, ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras I, π (a * b) = π a * π b
   map_star : ∀ I ∈ S, ∀ a ∈ A.algebras I, π (star a) = star (π a)
-  normal : ∀ I ∈ S, ∀ r : ℝ, ContinuousOn
-    (fun X : H →L[ℂ] H ↦ ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) K K (π X))
-    ({X | X ∈ A.algebras I ∧ ‖X‖ ≤ r} : Set (H →L[ℂ] H))'''
+  normal : ∀ I ∈ S, IsNormalOn (A.algebras I : Set (H →L[ℂ] H)) π'''
 
 [[definition]]
 id = "localised-endomorphism"
@@ -233,23 +244,22 @@ lean_form = '''def IsTransportable (A : CircleNet H) (ρ : (H →L[ℂ] H) → (
 [[definition]]
 id = "circle-net-local-rigidity"
 term = "local rigidity of the line restriction"
-statement = '''A net on the circle $A$ on $H$ has local rigidity if the following holds for every separable complex Hilbert space $K$ (in the universe of $H$) and every locally normal representation $\pi$ of $A$ on the bounded arcs on $K$ \dref{locally-normal-representation} such that for every bounded arc $I$ there is a unitary $V\colon H\to K$ with $\pi(a)=VaV^{*}$ for all $a\in A(J)$ and all bounded arcs $J$ disjoint from $I$ (the DHR criterion). There are a bounded arc $I_0$, a transportable \dref{transportable-endomorphism} endomorphism $\rho$ localised in $I_0$ \dref{localised-endomorphism} and an isometry $S\colon H\to K$ with $\pi(a)S=S\rho(a)$ on every bounded $A(J)$; and for every bounded arc $C$ there are a transportable endomorphism $\eta$ localised in $C$ and an isometry $R$ on $H$ with $\rho(\eta(a))R=Ra$ on every bounded $A(J)$.'''
-notes = '''Advisor's ruling 2 (2026-12-21) on briefs/l94-layer-b.md §5: the one hypothesis on the supplied net that replaces complete rationality. It is what L76 §3 and L62 §2 take from KLM: Proposition 50 and Corollary 51 (a DHR representation is a localised transportable endomorphism, truths klm-dhr-line-restriction and klm-dhr-charge-transportability), Corollary 39 (a finite-statistics summand, klm-sector-decomposition) and conjugates (klm-pct-sector-conjugates), for a completely rational net with modular PCT (klm-complete-rationality, klm-modular-pct). Transportability of η is part of the hypothesis (ruling 2(a)): single-cell-transport moves η off the closure of the enlarged cell. Whether Corollary 39 covers a reducible representation of infinite multiplicity is visible here: the hypothesis asks it of every DHR representation on a separable space.'''
+statement = '''A net on the circle $A$ on $H$ has local rigidity if the following holds for every locally normal representation $\pi$ of $A$ on the bounded arcs on $H$ \dref{locally-normal-representation} such that for every bounded arc $I$ there is a unitary $V$ on $H$ with $\pi(a)=VaV^{*}$ for all $a\in A(J)$ and all bounded arcs $J$ disjoint from $I$ (the DHR criterion). There are a bounded arc $I_0$, a transportable \dref{transportable-endomorphism} endomorphism $\rho$ localised in $I_0$ \dref{localised-endomorphism} and an isometry $S$ on $H$ with $\pi(a)S=S\rho(a)$ on every bounded $A(J)$; and for every bounded arc $C$ there are a transportable endomorphism $\eta$ localised in $C$ and an isometry $R$ on $H$ with $\rho(\eta(a))R=Ra$ on every bounded $A(J)$. A representation on another Hilbert space $K$ with the criterion reduces to this case by conjugating with one criterion unitary $H\to K$ (derived rule).'''
+notes = '''Advisor's rulings 2 and 2(b) (2026-12-21; audits/2026-12-21-local-rigidity.md). The one hypothesis on the supplied net that replaces complete rationality; it is a hypothesis in conclusion form, not a quoted theorem. What it packages from KLM: Proposition 50 and Corollary 51 (a DHR representation of the line restriction is a localised transportable endomorphism; truths klm-dhr-line-restriction, klm-dhr-charge-transportability), Corollary 39 with Corollary 59 and Lemma 13/Corollary 14 and Theorem 33/Proposition 36 (a finite-statistics irreducible summand; klm-sector-decomposition), conjugates (klm-pct-sector-conjugates), for a completely rational net with modular PCT (klm-complete-rationality, klm-modular-pct) and the hypotheses of KLM Appendix B. Steps of that derivation that no blessed truth states: the extension of the compatible contractive maps to the norm closure of the directed union of bounded algebras; normality against bounded strong continuity; the local range and restriction arguments (localised_mapsTo, endomorphism property in a common bounded hull); the conversion of unitary equivalence and summand inclusion into the isometry equations. Separability: the literature covers separable H (KLM Proposition 15 in their setting); in the star H is separable because the heat is injective and trace class. The predicate quantifies over maps on H itself, so it has no universe or separability clause; the derived rule `HasLocalRigidity.exists_of_criterion` gives the conclusion for a representation on any K with the criterion (one criterion unitary H ≃ K, composed with the summand isometry). Transportability of η is part of the hypothesis (ruling 2(a)). Example: the trivial net (S a criterion unitary, ρ = η = id, R = 1). Non-example (audit): a diagonal net on ℓ²(finite subsets of rational points) represented on square cardinalities satisfies the criterion but has no localised summand.'''
 lean = "CftAnyons.CircleNet.HasLocalRigidity"
 lean_status = "todo"
 uses = ["circle-net", "bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "isometry", "unitary"]
-lean_form = '''def HasLocalRigidity (A : CircleNet H) : Prop :=   -- H : Type u
-  ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    [TopologicalSpace.SeparableSpace K] (π : (H →L[ℂ] H) → (K →L[ℂ] K)),
+lean_form = '''def HasLocalRigidity (A : CircleNet H) : Prop :=
+  ∀ π : (H →L[ℂ] H) → (H →L[ℂ] H),
     A.IsLocallyNormalRep {J | J.IsBounded} π →
-    (∀ I : ProperArc, I.IsBounded → ∃ V : H ≃ₗᵢ[ℂ] K, ∀ J : ProperArc, J.IsBounded →
-      Disjoint (J : Set (OnePoint ℝ)) I → ∀ a ∈ A.algebras J,
-        π a = (V : H →L[ℂ] K) ∘L a ∘L (V.symm : K →L[ℂ] H)) →
-    ∃ (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I₀ : ProperArc) (S : H →L[ℂ] K),
-      A.IsLocalisedIn ρ I₀ ∧ A.IsTransportable ρ ∧ S.adjoint ∘L S = 1 ∧
-      (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, π a ∘L S = S ∘L ρ a) ∧
+    (∀ I : ProperArc, I.IsBounded → ∃ V : H →L[ℂ] H, V ∈ unitary (H →L[ℂ] H) ∧
+      ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I →
+        ∀ a ∈ A.algebras J, π a = V * a * star V) →
+    ∃ (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I₀ : ProperArc) (S : H →L[ℂ] H),
+      A.IsLocalisedIn ρ I₀ ∧ A.IsTransportable ρ ∧ star S * S = 1 ∧
+      (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, π a * S = S * ρ a) ∧
       ∀ C : ProperArc, C.IsBounded → ∃ (η : (H →L[ℂ] H) → (H →L[ℂ] H)) (R : H →L[ℂ] H),
-        A.IsLocalisedIn η C ∧ A.IsTransportable η ∧ R.adjoint ∘L R = 1 ∧
+        A.IsLocalisedIn η C ∧ A.IsTransportable η ∧ star R * R = 1 ∧
           ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ρ (η a) * R = R * a'''
 
 [[definition]]
@@ -297,10 +307,45 @@ lean_form = '''def cylinderCausalCompl (S : Set (ℝ × ℝ)) : Set (ℝ × ℝ)
 id = "lifted-mobius-map"
 term = "lift of a Möbius transformation of the circle"
 statement = '''A map $\varphi\colon\mathbb R\to\mathbb R$ is a lifted Möbius map if it is continuous and there is $g\in\NetMobius$ with $e^{\ii\varphi(\theta)}=C(g\cdot C^{-1}(e^{\ii\theta}))$ for all $\theta$, where $C$ is the Cayley homeomorphism \dref{net-cayley}. A pair $(\varphi_R,\varphi_L)$ of them acts on $\mathbb R^2$ factorwise; these pairs form the product of the Möbius covers in W36 Lemma 6(2).'''
-notes = '''W36 Lemma 6(2) uses the product of the universal covers of the Möbius group inside D_R × D_L. Every element of the cover acts on ℝ as such a lift, and every such lift comes from the cover; the module states only what the geometry needs (a lift is a strictly increasing surjection commuting with +2π, and lifts are transitive on intervals of length in (0, 2π)). The angle convention θ ↦ C⁻¹(e^{iθ}) is the one of circle-turn-point and of netCayley_rot_smul.'''
+notes = '''W36 Lemma 6(2) uses the product of the universal covers of the Möbius group inside D_R × D_L. Every element of the cover acts on ℝ as such a lift, and every such lift comes from the cover; the module states only what the geometry needs (a lift is a strictly increasing surjection commuting with +2π, and lifts are transitive on intervals of length in (0, 2π)). The angle convention θ ↦ C⁻¹(e^{iθ}) is the one of circle-turn-point and of netCayley_rot_smul (C⁻¹(e^{iθ}) = circleTurnPoint (θ/2π)). For the full net (advisor's D7 ruling, audits/2026-12-21-cylinder-geometry.md): covariance hypotheses speak about the lifted pair itself, not its projective class. Time translation by s is the pair (· + s, · + s), spatial rotation by s is (· − s, · + s); at s = 2π the time pair translates cylinder time by 2π while the spatial pair is the deck transformation δ. The assembly tranche states the full-net hypothesis with the pair.'''
 lean = "CftAnyons.IsLiftedMobius"
 lean_status = "todo"
 uses = ["net-mobius-group", "net-mobius-action", "net-cayley", "imaginary-unit"]
 lean_form = '''def IsLiftedMobius (φ : ℝ → ℝ) : Prop :=
   Continuous φ ∧ ∃ g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ,
     ∀ θ, Circle.exp (φ θ) = netCayley (g • netCayley.symm (Circle.exp θ))'''
+
+[[definition]]
+id = "hilbert-tensor"
+term = "Hilbert tensor product"
+statement = '''For complex inner product spaces $E$ and $F$, the Hilbert tensor product $\HTensor{E}{F}$ is the completion of the algebraic tensor product $E\otimes F$ with the inner product $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ \dref{tensor-product-space}. It is a Hilbert space; $x\otimes y$ denotes the image of the elementary tensor, and the span of these is dense.'''
+notes = '''Advisor's ruling on scratch/nets/tensor-design.md (2026-12-21): the completion of Mathlib's TensorProduct.instInnerProductSpace (Analysis/InnerProductSpace/TensorProduct.lean). Basic API in Defs/HilbertTensor.lean: tmul as a continuous bilinear map, inner_tmul, norm_tmul, density of the span, extensionality on elementary tensors, the structural unitaries assoc, comm, lid, rid (≃ₗᵢ, extended from Mathlib's isometries), HilbertBasis.tensor indexed by ι × κ, and the sanity lemma ℂ ⊗̂ E ≃ E. A def with its instances given once, not an abbrev that inherits instances (ARCHITECTURE decision 7).'''
+lean = "CftAnyons.HilbertTensor"
+lean_status = "todo"
+uses = ["tensor-product-space", "inner", "complex"]
+lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] : Type _ :=
+  UniformSpace.Completion (E ⊗[ℂ] F)
+-- instances NormedAddCommGroup, InnerProductSpace ℂ, CompleteSpace; scoped notation E ⊗̂ F;
+-- HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
+
+[[definition]]
+id = "operator-tensor"
+term = "tensor product of bounded operators"
+statement = '''For bounded operators $a\colon E\to F$ and $b\colon G\to K$ between complex inner product spaces, $a\otimes b\colon\HTensor{E}{G}\to\HTensor{F}{K}$ \dref{hilbert-tensor} is the bounded operator with $(a\otimes b)(x\otimes y)=ax\otimes by$. Its norm is at most $\norm{a}\norm{b}$.'''
+notes = '''Extension of Mathlib's TensorProduct.mapL (norm_mapL_le) to the completions. API: map_tmul, map_comp, map_one, norm_map_le, adjoint_map ((a ⊗ b)† = a† ⊗ b†), preservation of isometries and unitaries, and naturality of assoc and comm.'''
+lean = "CftAnyons.HilbertTensor.map"
+lean_status = "todo"
+uses = ["hilbert-tensor", "bounded-operators"]
+lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : HilbertTensor E G →L[ℂ] HilbertTensor F K
+-- with map a b (tmul x y) = tmul (a x) (b y)'''
+
+[[definition]]
+id = "turn-arc"
+term = "arc between two turn coordinates"
+statement = '''For real $a<b<a+1$ the arc $\TurnArc{a}{b}$ is the proper arc \dref{proper-circle-arc} whose points are $\TurnPt{t}$ \dref{circle-turn-point} for $a<t<b$. Its closure consists of the points $\TurnPt{t}$ with $a\le t\le b$. In radians, $C^{-1}(e^{\ii x})=\TurnPt{x/2\pi}$ for the Cayley map $C$ \dref{net-cayley}, so the image of a lifted arc $(\alpha,\beta)$ with $0<\beta-\alpha<2\pi$ is $\TurnArc{\alpha/2\pi}{\beta/2\pi}$.'''
+notes = '''Advisor's D7 ruling (B, bridge to arcs): the private properness and closure lemmas of Defs/CellArc.lean become public and general; cell-arc is the case of grid endpoints. Basic API in Defs: properness (open, connected, complement with interior), coe, closure, the radians relation, mobiusRot_smul. That every proper arc is a turn arc and that compactly nested arcs have nested lifts are outputs of the module arc-lifts.'''
+lean = "CftAnyons.ProperArc.ofTurnIoo"
+lean_status = "todo"
+uses = ["proper-circle-arc", "circle-turn-point", "net-cayley"]
+lean_form = '''def ProperArc.ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) : ProperArc
+-- (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Set.Ioo a b'''

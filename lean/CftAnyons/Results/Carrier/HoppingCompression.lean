@@ -115,11 +115,12 @@ omit [Fintype Q] in
 with the seam factor. -/
 private theorem blockOp_idleHop_kernelVec (hn : 2 ≤ n)
     (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
-    (θ : ℂ) (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord q j .idle → ∀ v : S,
+    (θ : ℂ)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord q j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord q j .idle) ((c.idle j).symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord q j .idle) ((c.idle j).symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord q (finRotate n j) .idle) =
-        (c.idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        (c.idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (j : Fin n) (v : ↥(⨅ k, Y k)) :
     blockOp (idleHop hn q j).src (idleHop hn q j).tgt (h (idleHop hn q j))
         (c.kernelVec f₀ g₀ j v) =
@@ -138,18 +139,19 @@ private theorem blockOp_idleHop_kernelVec (hn : 2 ≤ n)
   rw [eq_single_of_forall_ne (y := blockOp (idleHop hn q j).src (idleHop hn q j).tgt
     (h (idleHop hn q j)) (PiLp.single 2 (clockPathWord q j .idle) ((c.idle j).symm
       (f₀ ⊗ₜ (v : S))))) (a := clockPathWord q (finRotate n j) .idle) (fun i hi ↦ ?_),
-    hhop _ j rfl]
+    hhop _ j rfl v]
   rw [blockOp_apply]
   exact PiLp.single_eq_of_ne _ (htgt ▸ hi) _
 
 /-- The hopping terms between kernel vectors form the twisted shift. -/
 private theorem inner_kernelVec_hop [NeZero n] (hn : 2 ≤ n) (hf₀ : ‖f₀‖ = 1) (p : Q → ℂ)
     (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
-    (θ : ℂ) (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord q j .idle → ∀ v : S,
+    (θ : ℂ)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord q j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord q j .idle) ((c.idle j).symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord q j .idle) ((c.idle j).symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord q (finRotate n j) .idle) =
-        (c.idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        (c.idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (j j' : Fin n) (v v' : ↥(⨅ k, Y k)) :
     ∑ e : HopEdge Q n, ⟪c.kernelVec f₀ g₀ j' v',
         (p e.1.2.2 • blockOp e.src e.tgt (h e)) (c.kernelVec f₀ g₀ j v)⟫_ℂ =
@@ -195,13 +197,13 @@ theorem inner_kernelVec_markHopping
     (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
     (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
     (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
-    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (θ : ℂ) (_hθ : ‖θ‖ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (θ : ℂ) (hθ : ‖θ‖ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
         ((c z).idle (finRotate n j)).symm
-          ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v))) :
+          ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S)))) :
     haveI : NeZero n := ⟨by omega⟩
     ∀ j j' v v', ⟪(c z).kernelVec f₀ g₀ j' v', markHopping p h ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ((if j = j' then 2 else 0 : ℂ) - (((1 + ((n : ℝ) + m) * δ ^ 2)⁻¹ : ℝ) : ℂ) *
