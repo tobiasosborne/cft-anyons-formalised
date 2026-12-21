@@ -54,11 +54,17 @@ Wave 2 (started 09:11), four Opus orchestrators with two worker slots each, work
 | unit-code | `unit-code.toml` | `single-offset-program`, `unused-sector`, `sparse-selector-limit`; the admissible site; the unit code on the ring |
 | bank | `bank.toml` | `dual-half-braiding`; the algebra of natural families; W18 items 2, 4, 5, 7 |
 | nets | `circle-nets.toml`, truths `nets.toml` | `CircleNet` and its predicates; `half-line-reflection`, `vacuum-from-conjugate`; the truths; `cylinder-geometry` |
+| limit | `vacuum-limit.toml` | `observable-limit-irreducible`, `vacuum-gns`, `bare-rotation-limit`, `concrete-time-resolution`; a local observable tower and `eventual-support-algebra` |
 
 Each shared definition comes to the advisor before a module rests on it, is read once independently, and is ruled
-on. Next waves: *limit* (the remaining abstract steps of L42 and L57 §4) when the wave-1 orchestrator has finished;
-*assembly* (L41, the lattice half, the star) when the interfaces are ruled on; Layer B (L38, L39) after the design
-note of the tranche nets.
+on. Next waves: *assembly* (L41, the lattice half, the star) when the interfaces are ruled on; Layer B (L38, L39)
+after the design note of the tranche nets.
+
+09:15: wave 1 is finished. refinement-complex, refinement-cohomology and spectral-multiplier are verified (Lean by
+Sol, statements checked by the orchestrator, gate at 516 outputs), so 155 modules are verified and
+`briefs/lean-drafts.md` holds no draft. The tranche *limit* started in its place. The first shared definitions,
+`CircleNet` with its predicates and `cell-arc` (271c6fe), are with an independent reviewer
+(`audits/2026-12-21-circle-net.md`).
 
 State at 08:50 on 2026-12-21: 152 verified, 2 accepted, 1 prose, 1 open, as at the stop last night. Tobias set the
 north star L94 this morning. The upstream owner was asked for the minimal chain of L94, the standing hypotheses on
