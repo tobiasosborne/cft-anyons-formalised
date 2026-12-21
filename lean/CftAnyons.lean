@@ -239,6 +239,7 @@ import CftAnyons.Results.Carrier.SelectorAssembly.Lift
 import CftAnyons.Results.Carrier.SelectorAssembly.SecondStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Sector
 import CftAnyons.Results.Carrier.SelectorAssembly.Stages
+import CftAnyons.Results.Carrier.SelectorBand
 import CftAnyons.Results.Carrier.SelectorHopping
 import CftAnyons.Results.Carrier.SelectorPath
 import CftAnyons.Results.Carrier.SelectorSectors
@@ -249,11 +250,13 @@ import CftAnyons.Results.Carrier.SelectorUnitLimit.Instance
 import CftAnyons.Results.Carrier.SingleOffsetProgram
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
+import CftAnyons.Results.Carrier.SparseSelectorLimit
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Carrier.TwoStageHeat
 import CftAnyons.Results.Carrier.UnitClockCode
+import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary

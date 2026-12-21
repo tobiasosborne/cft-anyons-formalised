@@ -60,11 +60,11 @@ include hf₀ hg₀ hU₁ in
 /-- The matrix elements of the hopping compressed to the kernel isometry. -/
 theorem inner_single_compression_markHopping (hn : 2 ≤ n) (ph : Q → ℂ)
     (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (θ : ℂ) (hθ : ‖θ‖ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
-        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (A₂ b : ℝ) (j j' : Fin n) (v v' : ↥(⨅ k, Y k)) :
     haveI : NeZero n := ⟨by omega⟩
     ⟪PiLp.single 2 j' v', (U₁.toContinuousLinearMap† ∘L
@@ -188,11 +188,11 @@ theorem exists_oneMark_stages
     (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
     (hh : ∀ e, ‖h e‖ ≤ 1)
     (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
-        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
     (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ⟪(v' : S), Kpos j v⟫_ℂ)
