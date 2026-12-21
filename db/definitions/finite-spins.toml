@@ -1,6 +1,6 @@
 # Bins, local refinement circuits, the dynamics of a net, and the interfaces L39 → L40 → L41/L42/L57
-# (tranche finite-spins, L94). Lean draft that elaborates: scratch/finite-spins/Defs.lean (planned file
-# lean/CftAnyons/Defs/FiniteSpins.lean). All entries await the advisor's ruling (lean_status = "todo").
+# (tranche finite-spins, L94). Ruled with changes 2026-12-21 (audits/2026-12-21-finite-spin-interfaces.md). Draft: scratch/finite-spins/Defs.lean (planned files
+# lean/CftAnyons/Defs/BinWords.lean, BinCircuit.lean, NetDynamics.lean, FiniteSpinTower.lean). lean_status todo until merged.
 # Model of bins: a bin space is a Hilbert space with a Hilbert basis indexed by words ZMod n → β, one
 # letter per bin; up to unitary equivalence this is the tensor power of ℓ²(β), so nothing is lost.
 
@@ -46,7 +46,7 @@ lean_form = '''structure BinGate {m : ℕ} [NeZero m] (b : HilbertBasis (ZMod m 
 id = "bin-circuit"
 term = "local refinement circuit"
 statement = '''From a ring of $n$ bins with word basis over $\beta$ to a ring of $m=2n$ bins with word basis over $\beta'$, parent $p$ having the children $2p$ and $2p+1$. A local refinement circuit of depth $q$ and width $\ell$ consists of: for each parent $p$ a matrix $(c_p(a,x))_{a\in\beta,\,x\in\beta'^2}$ with orthonormal columns (an isometry $\ell^2(\beta)\to\ell^2(\beta')^{\otimes2}$); the operator $W$ with $\ip{e'_{w'}}{We_w}=\prod_pc_p(w_p,(w'_{2p},w'_{2p+1}))$, the product of these isometries; and a list of at most $q$ layers, each a list of gates of width $\ell$ \dref{bin-gate} on pairwise disjoint runs.'''
-notes = '''L39 §5 and L40 §3: one isometry per parent, then at most 16 layers of gates on at most 14 child bins. The circuit is data with its matrices, so that locality is visible; its operator is bin-circuit-operator.'''
+notes = '''L39 §3 and L40 §2: one isometry per parent, then at most 16 layers of gates on at most 14 child bins. The circuit is data with its matrices, so that locality is visible; its operator is bin-circuit-operator. The generic circuit keeps depth and width as parameters; the two interfaces carry them as fields (ruling of 2026-12-21), and only the existence theorem of the code names 16 and 14.'''
 lean = "CftAnyons.BinCircuit"
 lean_status = "todo"
 uses = ["bin-gate", "cyclic-arc", "isometry"]
@@ -75,10 +75,29 @@ lean_form = '''noncomputable def BinCircuit.op (C : BinCircuit n m hm bIn bOut d
   (C.layers.map fun L ↦ (L.map BinGate.op).prod).reverse.prod ∘L C.pairOp'''
 
 [[definition]]
+id = "spin-word-space"
+term = "spin word space"
+statement = '''For $n,d\in\NN$, the space of complex functions on the words $w\colon\Zmod{n}\to\upto{d}$ with the standard inner product: a ring of $n$ spins with $d$ levels each.'''
+lean = "CftAnyons.SpinWords"
+lean_status = "todo"
+uses = []
+lean_form = '''abbrev SpinWords (n d : ℕ) := EuclideanSpace ℂ (ZMod n → Fin d)'''
+
+[[definition]]
+id = "spin-word-basis"
+term = "word basis of the spin word space"
+statement = '''The orthonormal basis of the spin word space \dref{spin-word-space} by the indicator functions of the words.'''
+lean = "CftAnyons.spinWordBasis"
+lean_status = "todo"
+uses = ["spin-word-space"]
+lean_form = '''noncomputable abbrev spinWordBasis (n d : ℕ) : HilbertBasis (ZMod n → Fin d) ℂ (SpinWords n d) :=
+  (EuclideanSpace.basisFun (ZMod n → Fin d) ℂ).toHilbertBasis'''
+
+[[definition]]
 id = "net-dynamics"
 term = "heat of a net with rotations"
-statement = '''For a complex Hilbert space $H$, a unit vector $\Omega$, a family of unitaries $R(x)$, $x\in\RR$, and $X\in\BH{H}$: $X$ is a heat for $(\Omega,R)$ if $0\le X\le\one$ \dref{loewner-order}, $X$ is injective, $X\Omega=\Omega$ and every $\xi$ with $X\xi=\xi$ is a multiple of $\Omega$, $\xtnorm{X^t}<\infty$ for every $t>0$ \dref{extended-trace-norm}, and $R(x)X=XR(x)$ for every $x$. In the source $X=\ee^{-D}$ for the generator $D=L_0+\bar L_0-c/12\ge0$ (ruling 7); then $X^t=\ee^{-tD}$ and $D=-\log X$ (strip-generator).'''
-notes = '''Does not need a net: the group laws, period one turn, continuity and covariance of R are circle-net-rotations, assumed separately by a consumer. Positivity of the rotation generator is not assumed (L38, L76 allow either sign). Finite trace at every t > 0 is "trace-class heat"; uniqueness of the fixed direction is the uniqueness of the vacuum as lowest-energy state.'''
+statement = '''For a complex Hilbert space $H$, a unit vector $\Omega$, a family of unitaries $R(x)$, $x\in\RR$, and $X\in\BH{H}$: $X$ is a heat for $(\Omega,R)$ if $0\le X\le\one$ \dref{loewner-order}, $X$ is injective, $X\Omega=\Omega$ and every $\xi$ with $X\xi=\xi$ is a multiple of $\Omega$, $\xtnorm{X^t}<\infty$ for every $t>0$ \dref{extended-trace-norm}, and $R(x)X=XR(x)$ for every $x$. In the source $X=\ee^{-D}$ for a nonnegative generator $D$ with $D\Omega=0$ (ruling 7); then $X^t=\ee^{-tD}$ for $t>0$ and $D=-\log X$ (strip-generator).'''
+notes = '''Does not need a net: the group laws, period one turn, continuity and covariance of R are circle-net-rotations, assumed separately by a consumer. Positivity of the rotation generator is not assumed (L38, L76 allow either sign). Finite trace at every t > 0 is "trace-class heat"; uniqueness of the fixed direction is the uniqueness of the vacuum as lowest-energy state. No normalisation of D by a central charge is part of the notion: that the heat implements cylinder time is a separate hypothesis of the full case (ruling of 2026-12-21, finding A of audits/2026-12-21-finite-spin-interfaces.md).'''
 lean = "CftAnyons.NetDynamics"
 lean_status = "todo"
 uses = ["loewner-order", "extended-trace-norm", "unitary", "strip-generator", "circle-net-rotations"]
@@ -95,11 +114,11 @@ lean_form = '''structure NetDynamics (Ω : H) (R : ℝ → unitary (H →L[ℂ] 
 [[definition]]
 id = "cyclic-vector-code"
 term = "cyclic vector code of a net"
-statement = '''For a net on the circle $A$ on $H$ \dref{circle-net} and unitaries $R(x)$: for every stage $k$, a ring of $n_k\ge1$ bins with $n_{k+1}=2n_k$, a countable alphabet $\beta_k$, a Hilbert space $\mathcal D_k$ with orthonormal basis indexed by the words $\Zmod{n_k}\to\beta_k$, its shift $S_k$ \dref{bin-shift}, an isometry \dref{isometry} $\mathcal T_k\colon H\to\mathcal D_k$ with $S_k\mathcal T_k=\mathcal T_kR(1/n_k)$, a local refinement circuit $V_k$ from stage $k$ to $k+1$ of depth 16 and width 14 \dref{bin-circuit} with $\sum_k\norm{V_k\mathcal T_k-\mathcal T_{k+1}}<\infty$ \dref{bin-circuit-operator}; and for proper arcs $I$ compactly inside $J$ \dref{compactly-inside} and $a\in A(I)$, operators $b_k(a)\in\BH{\mathcal D_k}$ with $\norm{b_k(a)}\le\norm{a}$, $\adj{b_k(a)}=b_k(\adj a)$, $\norm{b_k(a)\mathcal T_k-\mathcal T_ka}\to0$, and eventually in $k$ supported \dref{bin-support} on a run of cells whose arc \dref{cell-arc} lies compactly inside $J$.'''
-notes = '''Exactly what L40 takes from L39 (§§3–5 there): the code, its covariance, the circuit with summable comparison errors, and the local lifts with full-output convergence. The probability space of random cuts and the Poisson bound stay inside L39 (bad-event-bound, poisson-tail). The lifts are indexed by the pair I ⋐ J; L39 builds them on the cells inside J. Rotations: R(1/n) shifts by one bin, the convention of cell-arc.'''
+statement = '''For a net on the circle $A$ on $H$ \dref{circle-net} and unitaries $R(x)$: for every stage $k$, a ring of $n_k\ge1$ bins with $n_{k+1}=2n_k$, a countable alphabet $\beta_k$, a Hilbert space $\mathcal D_k$ with orthonormal basis indexed by the words $\Zmod{n_k}\to\beta_k$, its shift $S_k$ \dref{bin-shift}, an isometry \dref{isometry} $\mathcal T_k\colon H\to\mathcal D_k$ with $S_k\mathcal T_k=\mathcal T_kR(1/n_k)$, numbers $q$ and $\ell$ and a local refinement circuit $V_k$ from stage $k$ to $k+1$ of depth $q$ and width $\ell$ \dref{bin-circuit} with $\sum_k\norm{V_k\mathcal T_k-\mathcal T_{k+1}}<\infty$ \dref{bin-circuit-operator}; and for proper arcs $I$ compactly inside $J$ \dref{compactly-inside} and $a\in A(I)$, operators $b_k(a)\in\BH{\mathcal D_k}$ with $\norm{b_k(a)}\le\norm{a}$, $\adj{b_k(a)}=b_k(\adj a)$, $\norm{b_k(a)\mathcal T_k-\mathcal T_ka}\to0$, and eventually in $k$ supported \dref{bin-support} on a run of cells whose arc \dref{cell-arc} lies compactly inside $J$.'''
+notes = '''Exactly what L40 takes from L39 (§§1–4 there): the code, its covariance, the circuit with summable comparison errors, and the local lifts with full-output convergence. The probability space of random cuts and the Poisson bound stay inside L39 (bad-event-bound, poisson-tail). The lifts are indexed by the pair I ⋐ J; L39 builds them on the cells inside J. Rotations: R(1/n) shifts by one bin, the convention of cell-arc.'''
 lean = "CftAnyons.CyclicVectorCode"
 lean_status = "todo"
-uses = ["circle-net", "bin-shift", "isometry", "bin-circuit", "bin-circuit-operator", "compactly-inside", "bin-support", "cell-arc", "cyclic-arc"]
+uses = ["circle-net", "unitary", "bin-shift", "isometry", "bin-circuit", "bin-circuit-operator", "compactly-inside", "bin-support", "cell-arc", "cyclic-arc"]
 lean_form = '''structure CyclicVectorCode (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) where
   n : ℕ → ℕ
   [neZero : ∀ k, NeZero (n k)]
@@ -116,7 +135,9 @@ lean_form = '''structure CyclicVectorCode (A : CircleNet H) (R : ℝ → unitary
   code : ∀ k, H →L[ℂ] 𝒟 k
   adjoint_comp_code : ∀ k, (code k)† ∘L code k = 1
   shift_comp_code : ∀ k, shift k ∘L code k = code k ∘L (R (1 / n k) : H →L[ℂ] H)
-  circuit : ∀ k, BinCircuit (n k) (n (k + 1)) (n_succ k) (basis k) (basis (k + 1)) 16 14
+  depth : ℕ
+  width : ℕ
+  circuit : ∀ k, BinCircuit (n k) (n (k + 1)) (n_succ k) (basis k) (basis (k + 1)) depth width
   summable : Summable fun k ↦ ‖(circuit k).op ∘L code k - code (k + 1)‖
   lift : ∀ I J : ProperArc, I.CompactlyInside J → A.algebras I → ∀ k, 𝒟 k →L[ℂ] 𝒟 k
   eventually_isBinSupportedOn : ∀ I J h a, ∀ᶠ k in atTop, ∃ (j : ZMod (n k)) (r : ℕ) (hr : 0 < r)
@@ -130,11 +151,11 @@ lean_form = '''structure CyclicVectorCode (A : CircleNet H) (R : ℝ → unitary
 [[definition]]
 id = "finite-spin-tower"
 term = "finite spin tower of a net"
-statement = '''For a net on the circle $A$ on $H$ \dref{circle-net}, unitaries $R(x)$ and a heat $X$ \dref{net-dynamics}: for every stage $k$, a ring of $n_k\ge1$ bins with $n_{k+1}=2n_k$ and $d_k\ge1$ letters per bin, the spin space $\mathcal S_k$ of complex functions on the words $\Zmod{n_k}\to\upto{d_k}$ with its shift $S_k$ \dref{bin-shift}; projections \dref{projection} $P_k$ of $H$ with $P_{k+1}P_k=P_k$, $P_k\to\one$ strongly and $P_k\Omega=\Omega$; operators $T_k\colon H\to\mathcal S_k$ with $\adj{T_k}T_k=P_k$ and $S_kT_k=T_kR(1/n_k)$; spin energies $0\le K_k\le c_k\one$ commuting with $S_k$, with $\ee^{-tK_k}=T_kX^t\adj{T_k}+\ee^{-tc_k}(\one-T_k\adj{T_k})$ for $t\ge0$ \dref{operator-exponential}, $\ee^{\ii tK_k}T_k=T_kU_t$ for real $t$ with $U_t$ the strip unitary of $X$ \dref{strip-unitary}, and $d_k^{n_k}\ee^{-tc_k}\to0$ for $t>0$; a local refinement circuit $V_k$ of depth 16 and width 14 \dref{bin-circuit} with $\sum_k\norm{V_kT_k-T_{k+1}P_k}<\infty$; and lifts $b_k(a)$ of $a\in A(I)$, $I$ compactly inside $J$, as in cyclic-vector-code, with $\norm{b_k(a)T_k\xi-T_ka\xi}\to0$ for every $\xi$.'''
-notes = '''What L41, L42 and L57 take from L40 (§§2–6 there), with ruling 7: the cutoffs are energy bands of X (cutoff-bands), and the momentum sentence of §4 is dropped. The spin space is concrete (EuclideanSpace on words), so a lattice consumer needs no transport. Strong rather than norm convergence of the lifts on the finite codes, as in L40 (5). The constants (16 layers, 14 bins, ε_k, p_k, δ_k, c_k) are recorded in the modules, not here.'''
+statement = '''For a net on the circle $A$ on $H$ \dref{circle-net}, unitaries $R(x)$ and a heat $X$ \dref{net-dynamics}: for every stage $k$, a ring of $n_k\ge1$ bins with $n_{k+1}=2n_k$ and $d_k\ge1$ letters per bin, the spin space $\mathcal S_k$ \dref{spin-word-space} with its word basis \dref{spin-word-basis} and shift $S_k$ \dref{bin-shift}; projections \dref{projection} $P_k$ of $H$ with $P_{k+1}P_k=P_k$, $P_k\to\one$ strongly and $P_k\Omega=\Omega$; operators $T_k\colon H\to\mathcal S_k$ with $\adj{T_k}T_k=P_k$ and $S_kT_k=T_kR(1/n_k)$; spin energies $0\le K_k\le c_k\one$ commuting with $S_k$, with $\ee^{-tK_k}=T_kX^t\adj{T_k}+\ee^{-tc_k}(\one-T_k\adj{T_k})$ for $t\ge0$ \dref{operator-exponential}, $\ee^{\ii tK_k}T_k=T_kU_t$ for real $t$ with $U_t$ the strip unitary of $X$ \dref{strip-unitary}, and $d_k^{n_k}\ee^{-tc_k}\to0$ for $t>0$; numbers $q$, $\ell$ and a local refinement circuit $V_k$ of depth $q$ and width $\ell$ \dref{bin-circuit} with $\sum_k\norm{V_kT_k-T_{k+1}P_k}<\infty$; and lifts $b_k(a)$ of $a\in A(I)$, $I$ compactly inside $J$, as in cyclic-vector-code, with $\norm{b_k(a)T_k\xi-T_ka\xi}\to0$ for every $\xi$.'''
+notes = '''What L41, L42 and L57 take from L40 (§§1–4 there), with ruling 7: the cutoffs are energy bands of X (cutoff-bands), and the momentum sentence of §4 is dropped. The spin space is concrete (EuclideanSpace on words), so a lattice consumer needs no transport. Strong rather than norm convergence of the lifts on the finite codes, as in L40 (5). The constants (16 layers, 14 bins, ε_k, p_k, δ_k, c_k) are recorded in the modules, not here.'''
 lean = "CftAnyons.FiniteSpinTower"
 lean_status = "todo"
-uses = ["circle-net", "net-dynamics", "bin-shift", "projection", "loewner-order", "operator-exponential", "strip-unitary", "bin-circuit", "bin-circuit-operator", "compactly-inside", "bin-support", "cell-arc", "cyclic-arc", "cyclic-vector-code"]
+uses = ["spin-word-space", "spin-word-basis", "circle-net", "net-dynamics", "unitary", "bin-shift", "projection", "loewner-order", "operator-exponential", "strip-unitary", "bin-circuit", "bin-circuit-operator", "compactly-inside", "bin-support", "cell-arc", "cyclic-arc", "cyclic-vector-code"]
 lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) where
   n : ℕ → ℕ
   [neZero : ∀ k, NeZero (n k)]
@@ -146,12 +167,12 @@ lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary 
   P_succ_comp : ∀ k, P (k + 1) ∘L P k = P k
   tendsto_P : ∀ ξ, Tendsto (fun k ↦ P k ξ) atTop (𝓝 ξ)
   P_vacuum : ∀ k, P k A.vacuum = A.vacuum
-  T : ∀ k, H →L[ℂ] EuclideanSpace ℂ (ZMod (n k) → Fin (d k))
+  T : ∀ k, H →L[ℂ] SpinWords (n k) (d k)
   adjoint_comp_T : ∀ k, (T k)† ∘L T k = P k
-  shift : ∀ k, EuclideanSpace ℂ (ZMod (n k) → Fin (d k)) →L[ℂ] EuclideanSpace ℂ (ZMod (n k) → Fin (d k))
-  isBinShift : ∀ k, IsBinShift (EuclideanSpace.basisFun (ZMod (n k) → Fin (d k)) ℂ).toHilbertBasis (shift k)
+  shift : ∀ k, SpinWords (n k) (d k) →L[ℂ] SpinWords (n k) (d k)
+  isBinShift : ∀ k, IsBinShift (spinWordBasis (n k) (d k)) (shift k)
   shift_comp_T : ∀ k, shift k ∘L T k = T k ∘L (R (1 / n k) : H →L[ℂ] H)
-  K : ∀ k, EuclideanSpace ℂ (ZMod (n k) → Fin (d k)) →L[ℂ] EuclideanSpace ℂ (ZMod (n k) → Fin (d k))
+  K : ∀ k, SpinWords (n k) (d k) →L[ℂ] SpinWords (n k) (d k)
   c : ℕ → ℝ
   K_nonneg : ∀ k, 0 ≤ K k
   K_le : ∀ k, K k ≤ (c k : ℂ) • 1
@@ -161,16 +182,17 @@ lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary 
   exp_K_comp_T : ∀ k (t : ℝ), exp (((t : ℂ) * Complex.I) • K k) ∘L T k = T k ∘L stripUnitary X t
   tendsto_complement : ∀ t : ℝ, 0 < t →
     Tendsto (fun k ↦ (d k : ℝ) ^ n k * Real.exp (-(t * c k))) atTop (𝓝 0)
-  circuit : ∀ k, BinCircuit (n k) (n (k + 1)) (n_succ k)
-    (EuclideanSpace.basisFun (ZMod (n k) → Fin (d k)) ℂ).toHilbertBasis
-    (EuclideanSpace.basisFun (ZMod (n (k + 1)) → Fin (d (k + 1))) ℂ).toHilbertBasis 16 14
+  depth : ℕ
+  width : ℕ
+  circuit : ∀ k, BinCircuit (n k) (n (k + 1)) (n_succ k) (spinWordBasis (n k) (d k))
+    (spinWordBasis (n (k + 1)) (d (k + 1))) depth width
   summable : Summable fun k ↦ ‖(circuit k).op ∘L T k - T (k + 1) ∘L P k‖
   lift : ∀ I J : ProperArc, I.CompactlyInside J → A.algebras I → ∀ k,
-    EuclideanSpace ℂ (ZMod (n k) → Fin (d k)) →L[ℂ] EuclideanSpace ℂ (ZMod (n k) → Fin (d k))
+    SpinWords (n k) (d k) →L[ℂ] SpinWords (n k) (d k)
   eventually_isBinSupportedOn : ∀ I J h a, ∀ᶠ k in atTop, ∃ (j : ZMod (n k)) (r : ℕ) (hr : 0 < r)
     (hrn : r < n k), (cellArc (n k) r j hr hrn).CompactlyInside J ∧
-      IsBinSupportedOn (EuclideanSpace.basisFun (ZMod (n k) → Fin (d k)) ℂ).toHilbertBasis
-        (cyclicArc (n k) r j : Set (ZMod (n k))) (lift I J h a k)
+      IsBinSupportedOn (spinWordBasis (n k) (d k)) (cyclicArc (n k) r j : Set (ZMod (n k)))
+        (lift I J h a k)
   norm_lift_le : ∀ I J h a k, ‖lift I J h a k‖ ≤ ‖(a : H →L[ℂ] H)‖
   adjoint_lift : ∀ I J h a k, (lift I J h a k)† = lift I J h (star a) k
   tendsto_lift : ∀ I J h a ξ,
