@@ -2,13 +2,14 @@ id = "uniform-subspace-cutoff"
 title = "Strong convergence is uniform on a finite-rank input"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "92184c10efbb4fec69210516ff02067e822b455809f32c451db490e8adbb7532"
 rows = ["L40"]
 source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.UniformSubspaceCutoff"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (high)"
+review_waived = "research/reviews/net-finite-bins.md @ a19ec78"
 notes = '''L40 (1) and the strong-to-norm step of L40 §2 (continuum reading, modules 15 and 18). The review: "Since P_k has finite rank, ‖(1 − q_m^{⊗n})𝒯_k P_k‖ → 0 in operator norm", and "because S_k^{⊗n} is finite-dimensional,
 [strong convergence] implies operator-norm convergence".
 Abstract form, one lemma for both uses: if B_i → B₀ strongly along any filter and F has finite-dimensional range, then ‖(B_i − B₀)F‖ → 0. No bound on the B_i and no completeness is needed (expand Fx in a
@@ -23,6 +24,6 @@ lean = "CftAnyons.tendsto_norm_sub_comp_of_finiteDimensional_range"
 
 [[output]]
 name = "cutoff"
-type = '''{H 𝒟 𝒟' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] (Q : ℕ → 𝒟 →L[ℂ] 𝒟) (hQ : ∀ ψ, Tendsto (fun m ↦ Q m ψ) atTop (𝓝 ψ)) (F : H →L[ℂ] 𝒟) [FiniteDimensional ℂ (LinearMap.range F.toLinearMap)] (ε : ℝ) (hε : 0 < ε) : ∃ m, ‖(1 - Q m) ∘L F‖ ≤ ε'''
+type = '''{H 𝒟 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] (Q : ℕ → 𝒟 →L[ℂ] 𝒟) (hQ : ∀ ψ, Tendsto (fun m ↦ Q m ψ) atTop (𝓝 ψ)) (F : H →L[ℂ] 𝒟) [FiniteDimensional ℂ (LinearMap.range F.toLinearMap)] (ε : ℝ) (hε : 0 < ε) : ∃ m, ‖(1 - Q m) ∘L F‖ ≤ ε'''
 statement = '''Let $Q_m$ be bounded operators on $\mathcal D$ with $Q_m\psi\to\psi$ for every $\psi$, and $F\colon H\to\mathcal D$ bounded with finite-dimensional range. For every $\varepsilon>0$ there is $m$ with $\norm{(\one-Q_m)F}\le\varepsilon$.'''
 lean = "CftAnyons.exists_norm_one_sub_comp_le"

@@ -1,0 +1,67 @@
+\modulehead{full-output-lifts}{Compressed lifts converge on the finite codes in the full output norm}
+\begin{statement}
+\textbf{compression.} Let $e\colon K\to D$ be an isometry of complex Hilbert spaces and $b\in\BH{D}$. Then $\adj{(\adj{e}be)}=\adj{e}\adj{b}e$ and $\norm{\adj{e}be}\le\norm{b}$.
+
+\textbf{tendsto.} Let $H$ and, for each $k\in\NN$, $K_k,D_k$ be complex Hilbert spaces.
+Let $C\in\RR$ and for each $k$ let $e_k\colon K_k\to D_k$ be isometries, $U_k\colon H\to D_k$ contractions, $P_k\in\BH{H}$ with $P_k\xi\to\xi$ for every $\xi$, $T_k\colon H\to K_k$ bounded with $\norm{e_kT_k-U_kP_k}\to0$, $a\in\BH{H}$ and $b_k\in\BH{D_k}$ with $\norm{b_k}\le C$ and $\norm{b_kU_k-U_ka}\to0$. Then $\norm{\adj{e_k}b_ke_kT_k\xi-T_ka\xi}\to0$ for every $\xi\in H$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Under \textbf{compression}, $\adj{(\adj{e}be)}=\adj{e}\adj{b}e$
+and $\norm{\adj{e}be}\le\norm{b}$.
+\pf Reverse the product and use $\adj{(\adj{e})}=e$. By \dref{isometry},
+$\norm{ex}=\norm{x}$ for every $x$, so $\norm{e}\le1$ even on the zero
+space. The operator norm of $\adj{e}$ equals $\norm{e}$, by expressing
+the norm through absolute inner products with unit-ball vectors and
+moving $e$ across the inner product. The bound follows by
+submultiplicativity.
+
+\step{1}{2} Under \textbf{tendsto}, for each $k$ let $Q_k=e_k\adj{e_k}$,
+$E_k=e_kT_k-U_kP_k$ and $F_k=b_kU_k-U_ka$. Then $Q_k$ is a projection
+with $\norm{Q_k}\le1$ and $Q_ke_k=e_k$.
+\pf Use $\adj{e_k}e_k=\one$ by \dref{isometry} in the product $Q_k^2$
+and in $Q_ke_k$. The adjoint of a product gives $\adj{Q_k}=Q_k$.
+This is \dref{projection}, and the orthogonal decomposition by $Q_k$
+and $\one-Q_k$ gives its norm bound.
+
+\step{1}{3} For every $k$ and $\xi\in H$, we have
+\[
+\begin{aligned}
+ e_k(\adj{e_k}b_ke_kT_k\xi-T_ka\xi)
+ =Q_k\big(&b_k E_k\xi+ F_k P_k\xi\\
+ &+U_k a(P_k\xi-\xi)+U_k(a\xi-P_k a\xi)-E_k a\xi\big).
+\end{aligned}
+\]
+\pf Inside $Q_k$, expand $E_k$ and $F_k$ from $\langle1\rangle2$.
+The first two terms inside $Q_k$ add to $b_ke_kT_k\xi-U_kaP_k\xi$.
+The last three add to $U_kaP_k\xi-e_kT_k a\xi$ by linearity and
+cancellation. Thus the sum inside $Q_k$ is
+$b_ke_kT_k\xi-e_kT_k a\xi$. Use
+$Q_ke_k=e_k$ on the last term.
+
+\step{1}{4} For every $k$ and $\xi\in H$, the norm in \textbf{tendsto}
+is bounded by
+\[
+\begin{aligned}
+ &C\norm{E_k}\norm{\xi}+\norm{F_k}\norm{P_k\xi}
+ +\norm{a}\norm{P_k\xi-\xi}\\
+ &\hspace{2em}+\norm{P_k a\xi-a\xi}+\norm{E_k}\norm{a\xi}.
+\end{aligned}
+\]
+\pf The isometry $e_k$ preserves the output norm. Apply the triangle
+inequality and the bound on $Q_k$ from $\langle1\rangle2$ to
+$\langle1\rangle3$. Bound each operator application by its operator
+norm times the input norm, with $\norm{b_k}\le C$ and
+$\norm{U_k}\le1$ by \dref{contraction}.
+
+\step{1}{5} For every fixed $\xi\in H$, the norm in \textbf{tendsto}
+converges to zero.
+\pf By hypothesis, $\norm{E_k}\to0$ and $\norm{F_k}\to0$. Strong
+convergence of $P_k$ at $\xi$ and $a\xi$ makes the third and fourth
+terms tend to zero. Also $\norm{P_k\xi}\to\norm{\xi}$ by continuity
+of the norm, so its product with $\norm{F_k}$ tends to zero.
+The first and last terms are fixed scalar multiples of $\norm{E_k}$.
+Squeeze the nonnegative output norm by the bound in $\langle1\rangle4$.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle1$ and $\langle1\rangle5$ give the outputs.
+\end{proof}

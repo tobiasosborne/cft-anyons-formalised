@@ -1,0 +1,103 @@
+\modulehead{spin-energy}{The spin energy of a cyclic code: heat, real time and the complementary trace}
+\begin{statement}
+\textbf{exp.} Let $H$ and $G$ be complex Hilbert spaces, $P$ a projection on $H$ (\dref{projection}), $T\colon H\to G$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ with $AP=PA=A$, and $c\in\RR$. Put $K=TA\adj{T}+c(\one-T\adj{T})$. Then for every $z\in\CC$, $\ee^{zK}=T\ee^{zA}\adj{T}+\ee^{zc}(\one-T\adj{T})$ (\dref{operator-exponential}).
+
+\textbf{exp\_comp.} Let $H$ and $G$ be complex Hilbert spaces, $P$ a projection on $H$ (\dref{projection}), $T\colon H\to G$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ with $AP=PA=A$, and $c\in\RR$. Put $K=TA\adj{T}+c(\one-T\adj{T})$. Then $\ee^{zK}T=T\ee^{zA}$ for every $z\in\CC$; for $z=\ii t$ this is $\ee^{\ii tK}T=T\ee^{\ii tA}$.
+
+\textbf{trace.} Let $H$ and $G$ be complex Hilbert spaces, $P$ a projection on $H$ (\dref{projection}), $T\colon H\to G$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ with $AP=PA=A$, and $c\in\RR$. Put $K=TA\adj{T}+c(\one-T\adj{T})$. If $G$ is finite-dimensional, then $\tnorm{\ee^{-tK}-T\ee^{-tA}\adj{T}}\le\dimn{G}\,\ee^{-tc}$ for every $t\in\RR$ (\dref{trace-norm}).
+
+\textbf{bounds.} Let $H$, $G$ be complex Hilbert spaces, $P$ a projection on $H$, $T\colon H\to G$ bounded with $\adj{T}T=P$, $A\in\BH{H}$ and $c\ge0$ with $0\le A\le c$ (\dref{loewner-order}). Then $K=TA\adj{T}+c(\one-T\adj{T})$ satisfies $0\le K\le c$.
+
+\textbf{commute.} Let $H$, $G$ be complex Hilbert spaces, $T\colon H\to G$ and $A\in\BH{H}$ bounded, $c\in\RR$, and $R$, $S$ unitaries on $H$ and $G$ (\dref{unitary}) with $ST=TR$ and $RA=AR$. Then $K=TA\adj{T}+c(\one-T\adj{T})$ commutes with $S$.
+
+\textbf{complement.} Let $n_k\to\infty$ and $d_k\ge1$ be natural numbers, $a_k\ge0$ real and $t>0$. Then, as $k\to\infty$,
+\[ d_k^{\,n_k}\ee^{-t(2+n_kd_k+a_k)^2}\longrightarrow0. \]
+\end{statement}
+\begin{proof}
+\step{1}{1} Under the hypotheses on $P,T$ in \textbf{exp}, let $E=T\adj{T}$ and $J=\one-E$. Then
+$TP=T$, $ET=T$, and $E,J$ are projections with $EJ=JE=0$.
+\pf For every $x\in H$,
+$\norm{T(\one-P)x}^2=\ip{(\one-P)x}{P(\one-P)x}=0$ by \dref{projection}.
+Thus $TP=T$. Now $ET=T(\adj{T}T)=TP=T$, so $E^2=E$. Self-adjointness follows
+by taking the adjoint of the product. Expanding $\one-E$ gives its projection
+identities and its products with $E$.
+
+\step{1}{2} Under \textbf{exp}, let $B=TA\adj{T}$. Then $BE=EB=B$, $BJ=JB=0$,
+and $B^m=TA^m\adj{T}$ for every integer $m\ge1$.
+\pf In $BE$ replace $\adj{T}T$ by $P$ and use $AP=A$. In $EB$ use $PA=A$.
+Subtract both equalities from multiplication by the identity. For powers, the case
+$m=1$ defines $B$. The induction step inserts $P=\adj{T}T$ between $A^m$ and
+$A$ and uses $PA=A$.
+
+\step{1}{3} Under \textbf{exp}, for all $m\ge0$ and $z\in\CC$,
+\[
+ (zK)^m=T(zA)^m\adj{T}+(zc)^mJ.
+\]
+\pf For $m=0$ the right side is $E+J=\one$, also when $G=0$. For $m\ge1$ expand
+$(zB+(zc)J)^m$ using the two vanishing cross products in $\langle1\rangle2$,
+or multiply inductively. Use $J^m=J$ and the formula for $B^m$.
+
+\step{1}{4} Under \textbf{exp}, $\ee^{zK}=T\ee^{zA}\adj{T}+\ee^{zc}J$.
+\pf Divide $\langle1\rangle3$ by $m!$ and sum over $m\ge0$ using the norm
+series of \dref{operator-exponential}. This is where the exponential
+series on possibly infinite-dimensional Hilbert spaces is used: the scalar
+exponential series bounds the term norms, and the operator spaces are complete. The sums pass through $U\mapsto TU\adj{T}$ and
+$\lambda\mapsto\lambda J$ by linearity and continuity, bounded by
+$\norm{T}\norm{\adj{T}}$ and $\norm{J}$ respectively.
+The scalar complex exponential has the same factorial coefficients.
+Mathlib expresses these series with \texttt{NormedSpace.exp\_eq\_tsum}
+and \texttt{Complex.exp\_eq\_exp\_}$\CC$.
+
+\step{1}{5} Under \textbf{exp\_comp}, $\ee^{zK}T=T\ee^{zA}$ for all $z\in\CC$.
+\pf By $ET=T$ in $\langle1\rangle1$, $JT=0$. Since $AP=PA$, $P$ commutes
+with every power of $zA$ and with the norm sum, by continuity of multiplication.
+Multiply $\langle1\rangle4$ on the right by $T$ and use
+$T\ee^{zA}\adj{T}T=T\ee^{zA}P=TP\ee^{zA}=T\ee^{zA}$.
+The real-time identity is the substitution $z=\ii t$.
+
+\step{1}{6} Under \textbf{trace}, $\tnorm{\ee^{-tK}-T\ee^{-tA}\adj{T}}
+=\ee^{-tc}\dimn{\ran{J}}$ for every $t\in\RR$.
+\pf Use $\langle1\rangle4$ with $z=-t$. On real arguments the complex
+exponential is the real exponential, by real coefficients in its series.
+By homogeneity in \mref{trace-norm.norm} and positivity of $\ee^{-tc}$,
+the trace norm is $\ee^{-tc}\tnorm{J}$. Since $\ip{v}{Jv}=\norm{Jv}^2$,
+$J\ge0$ by \dref{loewner-order}, so $\tnorm{J}=\Tr J$ by
+\mref{trace-norm.pos}. Use an orthonormal basis of $\ran{J}$ followed by one of the kernel of $J$.
+Indeed $v=Jv+(\one-J)v$ decomposes every vector, and the two spaces are
+orthogonal since $J$ is self-adjoint. The diagonal entries are $1$ on the
+range and $0$ on the kernel. By \tref{mathlib-trace-orthonormal-basis}, summing the diagonal gives
+$\Tr J=\dimn{\ran{J}}$,
+with the empty sum valid on the zero space. Since $\ran{J}\subseteq G$,
+this gives the stated bound.
+
+\step{1}{7} Under \textbf{bounds}, $0\le K\le c$.
+\pf Conjugation by $T$ preserves \dref{loewner-order}: for each positive $U$,
+$TU\adj{T}$ is self-adjoint and its quadratic form at $v$ is that of $U$
+at $\adj{T}v$. Thus $0\le TA\adj{T}\le cE$. Add $cJ\ge0$ where
+$J$ is the projection from $\langle1\rangle1$, and use $E+J=\one$.
+
+\step{1}{8} Under \textbf{commute}, $SK=KS$.
+\pf Taking adjoints of $ST=TR$ gives $\adj{T}\adj{S}=\adj{R}\adj{T}$.
+Multiply on the left by $R$ and on the right by $S$ and use \dref{unitary}
+to get $R\adj{T}=\adj{T}S$. Hence $ST\adj{T}=TR\adj{T}=T\adj{T}S$
+and $STA\adj{T}=TRA\adj{T}=TAR\adj{T}=TA\adj{T}S$. This gives the claim
+by linearity.
+
+\step{1}{9} Under \textbf{complement}, let $x_k=n_kd_k$ and
+$b_k=n_k\log d_k-t(2+x_k+a_k)^2$. Then $x_k\ge n_k$ and
+$b_k\le x_k(1-tx_k)$ for every $k$.
+\pf For $u\ge0$, the nonnegative series terms give $\ee^u\ge1+u$.
+Use $u=d_k-1$ and monotonicity of the logarithm to get
+$\log d_k\le d_k-1\le d_k$. Also $2+x_k+a_k\ge x_k\ge0$ so its
+square is at least $x_k^2$. The scalar exponential addition law gives
+$d_k^{n_k}\ee^{-t(2+x_k+a_k)^2}=\ee^{b_k}$, including $n_k=0$.
+
+\step{1}{10} Under \textbf{complement}, $\ee^{b_k}\to0$.
+\pf Eventually $n_k\ge 2/t$ and then $\langle1\rangle9$ gives
+$b_k\le-x_k\le-n_k$. The real exponential is increasing, and
+$0\le\ee^{-n_k}=1/\ee^{n_k}\le1/(1+n_k)$ by the nonnegative
+series terms for $n_k\ge0$. This last bound tends to zero as $n_k\to\infty$.
+
+\qedstep{1}
+\pf The named outputs follow from $\langle1\rangle4$--$\langle1\rangle10$.
+\end{proof}
