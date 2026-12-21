@@ -449,6 +449,7 @@ import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.AlphabetChart
+import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
