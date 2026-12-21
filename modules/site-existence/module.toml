@@ -1,0 +1,73 @@
+id = "site-existence"
+title = "Every unitary fusion category has a unit site"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L48"]
+source_files = ["research/universal-site.md", "research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.SiteExistence"
+prover = ""
+reviewer = ""
+notes = '''The example of the structure unit-site (ruling 2 of briefs/l94.md, item 5 of its target): D = 1 ⊕ 1 in the centre, the site
+of L48 §1 for the trivial category (X = 1^{⊕2}) and the site that makes the neutral L94 statement hold in every unitary fusion
+category. Construction (review audits/2026-12-21-unit-site.md, item 4, and ruling B2): take B with orthogonal inclusions
+u₀, u₁ : 1 → B from orthogonal-decomposition.biproduct (the inclusions of a chosen biproduct of C need not be isometries).
+Half-braiding e_W = Σ_b (1_W ⊗ u_b) ∘ (unit half-braiding: λ_W^{-1}ρ_W) ∘ (u_b† ⊗ 1_W) : B ⊗ W → W ⊗ B. It is unitary with
+dagger inverse by orthogonality and Σ_b u_b u_b† = 1; naturality and multiplicativity are checked after precomposing with
+u_b ⊗ 1, which jointly resolve the identity. Each u_b is a morphism of the centre from its unit. Vacancy u₀; copies
+u_b ≫ ρ_B⁻¹ : 1 → B ⊗ 1 = tensorPow B 1, so power = 1. The Lean branch of this module also writes the definitions file
+lean/CftAnyons/Defs/UnitSite.lean from the lean_form fields of db/definitions/unit-code.toml (unit-copies, central-vacancy,
+unit-site, unit-site-object) with the lemma UnitSite.power_pos (0 < power under IsUnitaryFusionCategory: at power 0 both
+copies are endomorphisms of the simple unit, hence scalars, nonzero by the diagonal equation, contradicting the off-diagonal one).
+Helper module, reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = "∀ n (A : Fin n → C), ∃ B (v : ∀ i, A i ⟶ B), v i ≫ (v i)† = 𝟙, v i ≫ (v j)† = 0 for i ≠ j, ∑ (v i)† ≫ v i = 𝟙 B"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "additive-dagger"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : UnitSite C, s.power = 1'''
+statement = '''Let $\cat C$ be a unitary fusion category. There is a unit site (\dref{unit-site}) whose power is $a=1$. (The proof takes $Y=\funit\oplus\funit$, an orthogonal sum, with the vacancy and the copies its two inclusions; the statement does not record this.)'''
+lean = "CategoryTheory.Center.UnitSite.exists_power_eq_one"

@@ -1,0 +1,51 @@
+# Unit copies, central vacancies and unit sites: the categorical data of the site of L41 and L94 (rulings 2 and 9 of
+# briefs/l94.md). Tranche "unit-code", strand "carrier". Lean declarations planned in lean/CftAnyons/Defs/UnitSite.lean.
+
+[[definition]]
+id = "unit-copies"
+term = "orthonormal copies of the unit"
+statement = '''Let $\cat C$ be a dagger category with a monoidal unit $\funit$, $X$ an object and $I$ an index set. A family $v_b\colon\funit\to X$, $b\in I$, is a family of orthonormal copies of the unit in $X$ if $\adj{v_b}v_b=\one_{\funit}$ for every $b$ and $\adj{v_c}v_b=0$ for $b\ne c$.'''
+notes = '''L41 §1 ("unit copies") and L14 §3 ("tensor with blocks each containing two unit copies"). In a unitary fusion category Hom(1, X) is a Hilbert space and these are the orthonormal families of it up to the normalisation of the trace form; the definition is stated by morphism equations, so it does not depend on that normalisation. Lean writes composition in diagrammatic order: v b ≫ (v c)† is (v c)† ∘ v b. Ambient assumptions in Lean: [Category C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]. Ruled by the advisor 2026-12-21 after the review audits/2026-12-21-unit-site.md.'''
+lean = "CategoryTheory.IsUnitCopies"
+lean_status = "todo"
+lean_form = '''def IsUnitCopies {X : C} {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) : Prop :=
+  (∀ b, v b ≫ (v b)† = 𝟙 (𝟙_ C)) ∧ ∀ b c, b ≠ c → v b ≫ (v c)† = 0'''
+uses = ["dagger-category"]
+
+[[definition]]
+id = "central-vacancy"
+term = "central vacancy"
+statement = '''Let $\cat C$ be a dagger monoidal category and $D=(Y,e)$ an object of its Drinfeld centre. A central vacancy of $D$ is a morphism $i\colon\funit\to D$ of the centre, from its unit, whose underlying morphism $i\colon\funit\to Y$ is an isometry, $\adj ii=\one_{\funit}$. Being a morphism of the centre is the condition $e_W(i\otimes\one_W)=\one_W\otimes i$ for every object $W$, up to the unitors.'''
+notes = '''W18 §1 and L41 §1 (H2 of the reading briefs/l94-lattice.md §1.1). The half-braiding of D is not required to be unitary here; the unit site requires it. Ambient assumptions in Lean: [Category C] [MonoidalCategory C] [DaggerCategory C] only; the dagger is not assumed monoidal for the definition. The equation of W18 holds up to the unitors (Mathlib's Center is not strict). Ruled 2026-12-21.'''
+lean = "CategoryTheory.Center.IsCentralVacancy"
+lean_status = "todo"
+lean_form = '''def IsCentralVacancy {D : Center C} (i : 𝟙_ (Center C) ⟶ D) : Prop :=
+  i.f ≫ i.f† = 𝟙 (𝟙_ C)'''
+uses = ["dagger-category"]
+
+[[definition]]
+id = "unit-site"
+term = "unit site"
+statement = '''Let $\cat C$ be a unitary fusion category. A unit site consists of an object $D=(Y,e)$ of the Drinfeld centre with unitary half-braiding (\dref{unitary-half-braiding}), a central vacancy $i\colon\funit\to D$ (\dref{central-vacancy}), a number $a\in\NN$ and two orthonormal copies of the unit (\dref{unit-copies}) in the tensor power $Y^{\otimes a}$ (\dref{tensor-power}). The site object is $Y=FD$.'''
+notes = '''Ruling 2 of briefs/l94.md: the site is a hypothesis of the L94 line, H1 to H3 of L41 §1. Two unit copies in one power give 2^j copies in the power aj; the vacancy pads to any larger power. Every unitary fusion category has one, with D = 1 ⊕ 1 in the centre (module site-existence); the site Y = F I(⊕ s) of L48 is another (module induced-site). The neutral statement of L94 does not force a nontrivial site: with D = 1 ⊕ 1 the rings are qubit chains. The name admissible-site is taken by the notion on fusion rings (fusion-ring.toml). For the L48 site with X = ⊕_s s the rank must be at least two; in rank one take X = 1^{⊕2}, as L48 §1 does (review A3). Ambient assumptions in Lean: [Category C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]; consumers of L41 keep [Linear ℂ C] [IsUnitaryFusionCategory C] explicit, and use the lemma UnitSite.power_pos (0 < power under IsUnitaryFusionCategory) where the exponent enters a block size. The power 0 is not excluded by the structure. Ruled 2026-12-21.'''
+lean = "CategoryTheory.Center.UnitSite"
+lean_status = "todo"
+lean_form = '''structure UnitSite where
+  obj : Center C
+  isUnitary : obj.2.IsUnitary
+  vacancy : 𝟙_ (Center C) ⟶ obj
+  isCentralVacancy : IsCentralVacancy vacancy
+  power : ℕ
+  copies : Fin 2 → (𝟙_ C ⟶ tensorPow obj.1 power)
+  isUnitCopies : IsUnitCopies copies'''
+uses = ["unitary-fusion-category", "unitary-half-braiding", "central-vacancy", "unit-copies", "tensor-power"]
+
+[[definition]]
+id = "unit-site-object"
+term = "lift of a unit site in the unitary centre"
+statement = '''The lift $D$ of a unit site (\dref{unit-site}), with its unitary half-braiding, as an object of the unitary centre (\dref{unitary-centre}).'''
+notes = '''The bridge to the form the bank tranche uses, (Center.isUnitary C).FullSubcategory; its morphisms are the morphisms of the centre. Asked for by the advisor's ruling of 2026-12-21.'''
+lean = "CategoryTheory.Center.UnitSite.unitaryObj"
+lean_status = "todo"
+lean_form = '''def UnitSite.unitaryObj (s : UnitSite C) : (Center.isUnitary C).FullSubcategory := ⟨s.obj, s.isUnitary⟩'''
+uses = ["unit-site", "unitary-centre"]
