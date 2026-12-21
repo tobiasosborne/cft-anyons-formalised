@@ -37,6 +37,29 @@ into its worktree to skip the first build.
 
 ## Queue
 
+State at 09:11 on 2026-12-21: the L94 line is planned and wave 2 runs. `briefs/l94.md` is the plan: the target in
+three theorems that compose (a net has a cyclic vector code; a code gives a finite spin tower; a tower and an
+admissible site give the rings and the limits), eleven rulings, the interface definitions with their owners, and
+the tranches. `roadmap.toml` has 44 items with 51 planned modules; the dashboard shows it with the upstream
+register (6 items done, 10 in part, 28 missing). The merge scripts hold one lock from the last merge of main into a
+branch to the landing, so several orchestrators can merge. The upstream owner has not answered the questions of the
+morning; it now has our findings (the trivial site satisfies the neutral statement, ten literature inputs without a
+reference, the open reading of KLM Corollary 39, the hypothesis on cylinder time in L94 ⟨1⟩5) and four questions.
+
+Wave 2 (started 09:11), four Opus orchestrators with two worker slots each, workers GPT-6.2 Sol:
+
+| Tranche | Database files | First modules |
+|---|---|---|
+| finite-spins | `finite-spins.toml` | `spin-energy`, `covariant-polar-code`, the L40 layer; the definitions `cyclic-vector-code` and `finite-spin-tower` |
+| unit-code | `unit-code.toml` | `single-offset-program`, `unused-sector`, `sparse-selector-limit`; the admissible site; the unit code on the ring |
+| bank | `bank.toml` | `dual-half-braiding`; the algebra of natural families; W18 items 2, 4, 5, 7 |
+| nets | `circle-nets.toml`, truths `nets.toml` | `CircleNet` and its predicates; `half-line-reflection`, `vacuum-from-conjugate`; the truths; `cylinder-geometry` |
+
+Each shared definition comes to the advisor before a module rests on it, is read once independently, and is ruled
+on. Next waves: *limit* (the remaining abstract steps of L42 and L57 §4) when the wave-1 orchestrator has finished;
+*assembly* (L41, the lattice half, the star) when the interfaces are ruled on; Layer B (L38, L39) after the design
+note of the tranche nets.
+
 State at 08:50 on 2026-12-21: 152 verified, 2 accepted, 1 prose, 1 open, as at the stop last night. Tobias set the
 north star L94 this morning. The upstream owner was asked for the minimal chain of L94, the standing hypotheses on
 the supplied net, the literature inputs with locators, the definitions that need one fixed form, the stable commits
