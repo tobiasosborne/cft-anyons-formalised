@@ -1,0 +1,45 @@
+id = "compression-closed"
+title = "The compression of a commutant by an isometry whose range projection lies in the set is a von Neumann algebra"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.ForMathlib.CompressionClosed"
+prover = ""
+reviewer = ""
+notes = '''The review of L42 §3: "Because X ↦ J*XJ is a normal unital *-homomorphism on the von Neumann algebra M(I) ∩ {P}′, its range is weakly closed". Stated for N = T′ with T closed under adjoints and P = JJ* ∈ T, so P commutes with N; in eventual-support-algebra T = M(I)′ ∪ {P} and N = M(I) ∩ {P}′. Doubt 8 of briefs/l94-lattice.md: Mathlib has no normal maps and no double commutant theorem.
+Proof route, no normality: Φ(X) = J*XJ is a unital *-homomorphism on the C*-algebra N (P ∈ N′); its range Φ(N) is a unital *-algebra, norm closed by star-hom-lift. Let b in the bicommutant of Φ(N), self-adjoint of norm at most one (the general case by real and imaginary parts and scaling). kaplansky-density.selfadjoint gives, for each finite set of vectors and ε, a self-adjoint a ∈ Φ(N) of norm at most one approximating b there; star-hom-lift lifts a to X ∈ N with ‖X‖ ≤ 1; wot-compact-ball gives a weak operator cluster point X₀ of these X along the directed set of (finite set, ε); X₀ ∈ N because a commutant is closed in the WOT; Φ is WOT continuous, so Φ(X₀) is the weak limit of the a, which is b. The inclusion Φ(N) ⊆ Φ(N)″ is general.'''
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "compact"
+ref = "wot-compact-ball.main"
+type = '''closed balls of B(H) are WOT compact'''
+
+[[input]]
+kind = "module"
+name = "lift"
+ref = "star-hom-lift.main"
+type = '''φ unital *-hom of C*-algebras ⇒ ∀ a, ∃ x, φ x = φ a ∧ ‖x‖ ≤ ‖φ a‖'''
+
+[[input]]
+kind = "module"
+name = "kaplansky"
+ref = "kaplansky-density.selfadjoint"
+type = '''A closed *-subalgebra, T = T* ∈ A″, ‖T‖ ≤ 1, ξ_1..ξ_n, ε ⇒ ∃ a = a* ∈ A, ‖a‖ ≤ 1, ‖Tξ_i − aξ_i‖ < ε'''
+
+[[output]]
+name = "main"
+type = '''{H 𝓗 : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (T : Set (H →L[ℂ] H)) (hT : ∀ x ∈ T, star x ∈ T) (J : 𝓗 →ₗᵢ[ℂ] H) (hP : J.toContinuousLinearMap ∘L J.toContinuousLinearMap† ∈ T) : Set.centralizer (Set.centralizer ((fun X ↦ J.toContinuousLinearMap† ∘L X ∘L J.toContinuousLinearMap) '' Set.centralizer T)) = (fun X ↦ J.toContinuousLinearMap† ∘L X ∘L J.toContinuousLinearMap) '' Set.centralizer T'''
+statement = '''Let $H$, $\Hlim$ be complex Hilbert spaces, $J\colon\Hlim\to H$ an isometry and $T\subseteq\BH{H}$ a set closed under adjoints that contains $J\adj J$. Then the set $\{\adj JXJ: X\in\cmt T\}$ equals its bicommutant.'''
+lean = "CftAnyons.centralizer_centralizer_image_compression"

@@ -1,0 +1,19 @@
+id = "wot-compact-ball"
+title = "The closed balls of the bounded operators are compact in the weak operator topology"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.ForMathlib.WotCompactBall"
+prover = ""
+reviewer = ""
+notes = '''The review of L42 §3 takes "every weak operator cluster point in the bounded ball"; doubt 8 of briefs/l94-lattice.md. Mathlib v4.36.0 has the weak operator topology (ContinuousLinearMapWOT, Mathlib/Analysis/LocallyConvex/WeakOperatorTopology.lean and Mathlib/Analysis/InnerProductSpace/WeakOperatorTopology.lean) but not this compactness (checked 2026-12-21: no IsCompact statement in either file).
+Proof route: an ultrafilter on the ball has a limit ⟨y, X x⟩ → B(x, y) in each closed disc of radius r‖x‖‖y‖; B is sesquilinear and bounded by r, so B(x, y) = ⟨y, X x⟩ for an operator X of norm at most r (continuousLinearMapOfBilin, Mathlib/Analysis/InnerProductSpace/Dual.lean); the ultrafilter converges to X in the WOT (ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto). Or Tychonoff on the product of discs and closedness of the image. A general fact for ForMathlib.'''
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (r : ℝ) : IsCompact (ContinuousLinearMapWOT.equiv.symm '' Metric.closedBall (0 : H →L[ℂ] H) r : Set (H →WOT[ℂ] H))'''
+statement = '''Let $H$ be a complex Hilbert space and $r\in\RR$. The closed ball $\{X\in\BH{H}:\norm{X}\le r\}$ is compact in the weak operator topology.'''
+lean = "CftAnyons.ContinuousLinearMapWOT.isCompact_equiv_symm_closedBall"

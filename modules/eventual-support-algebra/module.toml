@@ -1,0 +1,81 @@
+id = "eventual-support-algebra"
+title = "The compressions of the algebras of eventual inner supports are the local algebras of the net"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.EventualSupportAlgebra"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §3, formula (5), J* M(I) J = J*(M(I) ∩ {P}′) J = A(I), with the review's proof: lower inclusion by weak operator cluster points of σ_k(x_k) for the local representatives x_k of a ∈ A(I₀), I₀ ⋐ I (they lie in M(I) by eventual angular locality and the interpolation I₀ ⋐ I₊ ⋐ J ⋐ I of compactly-inside), then inner continuity through compression-closed; upper inclusion by locality of M and Haag duality at the complementary arc, without multiplicativity of the compression on M(I).
+Abstract form: any local observable tower that represents the net, any G with isometries j_k and J with j_k Λ_k → J strongly (vector-limit), any σ with the two properties of observable-limit-irreducible. No density of the stages, no nesting of the j_k, no heat. `locality` is the source's "disjoint such algebras commute".
+Doubt 8 of briefs/l94-lattice.md: the two missing general facts are proved, not assumed: wot-compact-ball and star-hom-lift, and through them compression-closed, all in ForMathlib.
+The definitions local-observable-tower, local-representatives, eventual-support-algebra and observable-carry go to the advisor first (2026-12-21); CircleNet and its predicates are ruled (tranche nets). No Lean before those entries are project.'''
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "eventual-support-algebra"
+
+[[input]]
+kind = "definition"
+ref = "observable-carry"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "module"
+name = "compact"
+ref = "wot-compact-ball.main"
+type = '''closed balls of B(H) are WOT compact'''
+
+[[input]]
+kind = "module"
+name = "closed"
+ref = "compression-closed.main"
+type = '''T = T*, JJ* ∈ T ⇒ (J* T′ J)″ = J* T′ J'''
+
+[[output]]
+name = "compress"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} {O : T.Observables} (L : O.Local) (A : CircleNet 𝓗) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (I : ProperArc) : (fun X ↦ J.toContinuousLinearMap† ∘L X ∘L J.toContinuousLinearMap) '' L.eventualSupport σ I = A.algebras I'''
+statement = '''Let $\Step{k},\Cmp{k}$ be a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k,\mathcal A_k$ a \dref{local-observable-tower} over it that represents (\dref{local-representatives}) a \dref{circle-net} $A$ on $\Hlim$ which is Haag dual (\dref{circle-net-haag-dual}) and inner continuous (\dref{circle-net-inner-continuous}). Let $\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ be isometries with $\Emb{k}\Cmp{k}\xi\to J\xi$ for every $\xi$, and $\sigma_k\colon\mathfrak A_k\to\BH{G}$ unital $*$-homomorphisms with $\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ and $\sigma_{k+1}\circ\alpha_k=\sigma_k$. Let $\mathcal M(I)$ be the \dref{eventual-support-algebra} and $P=J\adj J$. Then $\{\adj JXJ:X\in\mathcal M(I)\}=A(I)$ for every proper arc $I$.'''
+lean = "CftAnyons.StageTower.Observables.Local.compress_eventualSupport"
+
+[[output]]
+name = "reducing"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} {O : T.Observables} (L : O.Local) (A : CircleNet 𝓗) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (I : ProperArc) : (fun X ↦ J.toContinuousLinearMap† ∘L X ∘L J.toContinuousLinearMap) '' (L.eventualSupport σ I ∩ Set.centralizer {J.toContinuousLinearMap ∘L J.toContinuousLinearMap†}) = A.algebras I'''
+statement = '''Let $\Step{k},\Cmp{k}$ be a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k,\mathcal A_k$ a \dref{local-observable-tower} over it that represents (\dref{local-representatives}) a \dref{circle-net} $A$ on $\Hlim$ which is Haag dual (\dref{circle-net-haag-dual}) and inner continuous (\dref{circle-net-inner-continuous}). Let $\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ be isometries with $\Emb{k}\Cmp{k}\xi\to J\xi$ for every $\xi$, and $\sigma_k\colon\mathfrak A_k\to\BH{G}$ unital $*$-homomorphisms with $\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ and $\sigma_{k+1}\circ\alpha_k=\sigma_k$. Let $\mathcal M(I)$ be the \dref{eventual-support-algebra} and $P=J\adj J$. Then $\{\adj JXJ:X\in\mathcal M(I),\ XP=PX\}=A(I)$ for every proper arc $I$.'''
+lean = "CftAnyons.StageTower.Observables.Local.compress_eventualSupport_inter_centralizer"
+
+[[output]]
+name = "locality"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} {O : T.Observables} (L : O.Local) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) {I₁ I₂ : ProperArc} (h : Disjoint (I₁ : Set (OnePoint ℝ)) (I₂ : Set (OnePoint ℝ))) : ∀ X ∈ L.eventualSupport σ I₁, ∀ Y ∈ L.eventualSupport σ I₂, Commute X Y'''
+statement = '''Let $\mathfrak A_k,\alpha_k,\pi_k,\mathcal A_k$ be a \dref{local-observable-tower} and $\sigma_k\colon\mathfrak A_k\to\BH{G}$ unital $*$-homomorphisms with $\sigma_{k+1}\circ\alpha_k=\sigma_k$. If the proper arcs $I_1$ and $I_2$ are disjoint, every element of $\mathcal M(I_1)$ commutes with every element of $\mathcal M(I_2)$ (\dref{eventual-support-algebra}).'''
+lean = "CftAnyons.StageTower.Observables.Local.commute_eventualSupport"
