@@ -1,0 +1,90 @@
+Let $A$ be a net on the circle on a complex Hilbert space $H$ \dref{circle-net}.
+Regard each arc as a subset of the one-point compactification of $\RR$, and let $j$
+be the inclusion of the real chart. For real $a<b$, let $I_{a,b}$ be the arc
+\texttt{ProperArc.ofIoo} with endpoints $a,b$ \dref{net-affine-interval}. Let $P$ be
+the positive half-line \dref{net-positive-half-line}. For real $t$, let $g_t$ be
+\texttt{mobiusTranslate} $t$ \dref{net-mobius-translation}, let $R_t=g_t\cdot P$,
+and let $L_t=\NetArcCompl{R_t}$, where $\NetArcCompl{K}$ is the interior of the set
+complement of $K$ \dref{complementary-circle-arc}. The chart gives the set identities
+\begin{align*}
+ R_t &= g_t\cdot P=j((t,\infty)),&
+ L_t &= \NetArcCompl{(g_t\cdot P)}=j((-\infty,t)),\\
+ I_{a,b} &= j((a,b)),&
+ \NetArcCompl{I_{a,b}} &= j((-\infty,a))\cup\{\infty\}\cup j((b,\infty)),\\
+ \NetArcCompl{I_{a,b}}\setminus\{\infty\}
+   &= j((-\infty,a))\cup j((b,\infty)) = L_a\cup R_b .
+\end{align*}
+The identity for $R_t$ is \texttt{coe\_mobiusTranslate\_smul\_positiveHalfLine}.
+\par The identity for $L_t$ is \texttt{coe\_compl\_mobiusTranslate\_smul\_positiveHalfLine}.
+\par The bounded interval identity is \texttt{ProperArc.coe\_ofIoo}. The last identity is
+\texttt{coe\_compl\_ofIoo\_diff\_infty} with the half-lines identified as above.
+Adjoin $\infty$ using \texttt{infty\_mem\_compl\_ofIoo} to obtain the full
+complementary arc.
+
+Write $S'$ for the commutant $\cmt{S}$ of a set of bounded operators
+\dref{commutant}, and $S''$ for its commutant. The commutant reverses inclusion,
+and $(S\cup T)'=S'\cap T'$ because commuting with the union requires commuting
+with each set. Symmetry of commutation gives $S\subseteq S''$ and takes
+$S\subseteq T'$ to $T\subseteq S'$, which in turn gives $S''\subseteq T'$.
+Applying these two facts to $S'$ yields $(S'')'=S'$, and taking one more
+commutant gives $(S'')''=S''$. Every local algebra satisfies $A(K)''=A(K)$
+by the bicommutant property of the von Neumann algebras in \dref{circle-net}.
+
+For \textbf{interval}, assume Haag duality and strong additivity
+\dref{circle-net-haag-dual} \dref{circle-net-strongly-additive}. Let $a<b$.
+The chart inclusions $I_{a,b}\subseteq R_a$ and $I_{a,b}\subseteq L_b$ give
+$A(I_{a,b})\subseteq A(R_a)\cap A(L_b)$ by isotony. Haag duality at $R_a$ and
+$R_b$ gives $A(L_a)=A(R_a)'$ and $A(L_b)=A(R_b)'$, so
+\[
+ A(R_a)\cap A(L_b)=A(L_a)'\cap A(R_b)'=(A(L_a)\cup A(R_b))'.
+\]
+Strong additivity at $\infty$ gives
+$A(\NetArcCompl{I_{a,b}})=(A(L_a)\cup A(R_b))''$ by the cut above.
+The last commutant in the display is therefore $A(\NetArcCompl{I_{a,b}})'$,
+which by Haag duality at $I_{a,b}$ is $A(I_{a,b})''=A(I_{a,b})$.
+This yields the reverse inclusion.
+
+For the remaining outputs suppose $A$ is inner continuous
+\dref{circle-net-inner-continuous}. If $\infty\notin K$ and $J\Subset K$,
+the closure of $J$ lies in $K$ \dref{compactly-inside}. Hence $\infty$
+belongs to the interior of the set complement of $J$. The lemma
+\texttt{ProperArc.eq\_ofIoo\_of\_infty\_mem\_interior\_compl} gives $J=I_{c,d}$
+for some real $c<d$. The real preimage of $J$ is open, connected and nonempty,
+and is bounded because the circle closure of $J$ is compact and contained in
+the finite chart. Such a set is the open interval between its infimum and
+supremum. In particular, if $S$ is a set of operators containing the algebra
+of each bounded subarc of $K$, then $A(K)\subseteq S''$. Indeed the union of
+$A(J)$ over $J\Subset K$ lies in $S$, and its bicommutant is $A(K)$ by inner
+continuity.
+
+For \textbf{line\_dual}, also assume Haag duality and strong additivity.
+Fix real $a<b$ and let $S$ be the union of $A(I_{c,d})$ over all real $c<d$ with
+$(c,d)\cap(a,b)=\varnothing$. Each bounded subarc of $L_a$ or of $R_b$ has real
+coordinates disjoint from $(a,b)$, so its algebra lies in $S$. Since the two
+half-lines omit $\infty$, inner continuity as above gives
+$A(L_a)\cup A(R_b)\subseteq S''$. Taking bicommutants and applying strong
+additivity at the cut gives $A(\NetArcCompl{I_{a,b}})\subseteq S''$.
+Haag duality identifies this algebra with $A(I_{a,b})'$. Conversely, if
+$(c,d)$ is disjoint from $(a,b)$, its image is an open subset of the set complement
+of $I_{a,b}$ and hence lies in $\NetArcCompl{I_{a,b}}$. This holds also when
+$d=a$ or $c=b$, since both intervals are open. Locality gives
+$A(I_{c,d})\subseteq A(I_{a,b})'$. Thus $S\subseteq A(I_{a,b})'$ and the
+commutation inclusion gives $S''\subseteq A(I_{a,b})'$. This proves equality.
+
+For \textbf{line\_irreducible}, assume irreducibility and strong additivity in
+addition to inner continuity. Let $S$ now be the union of $A(I_{c,d})$ over all
+real $c<d$. For every arc $K$ omitting $\infty$, inner continuity as above gives
+$A(K)\subseteq S''$. If $\infty\in K$, the set complement of $K$ is compact
+and lies in the finite chart. Its real preimage has a minimum $u$ and a maximum
+$v$ with $u<v$ because the complement has nonempty interior. The arc $K$
+contains the two outer half-lines $L_u$ and $R_v$. If $K$ contained a point
+of $j((u,v))$, then its intersections with $j((u,v))$ and with the complement
+of $j([u,v])$ would separate $K$. These sets are relatively open because
+$j((u,v))$ is open and $j([u,v])$ is compact, and the second contains
+$\infty$. They cover $K$ since the endpoints belong to its set complement.
+Connectedness therefore gives $K\setminus\{\infty\}=L_u\cup R_v$.
+Both half-line algebras lie in $S''$ by the case of arcs omitting $\infty$,
+so strong additivity gives $A(K)=(A(L_u)\cup A(R_v))''\subseteq S''$.
+Consequently $S'=(S'')'$ lies in the commutant of the union over all circle
+arcs. Irreducibility \dref{circle-net-irreducible} puts that commutant in
+$\{z\one:z\in\CC\}$.

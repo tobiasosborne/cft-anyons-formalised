@@ -144,6 +144,7 @@ import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
 import CftAnyons.ForMathlib.FiniteOperatorAlgebra
+import CftAnyons.ForMathlib.FiniteRankStrongConvergence
 import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
@@ -182,6 +183,7 @@ import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
+import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
@@ -259,6 +261,7 @@ import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.CyclicHamiltonian
+import CftAnyons.Results.Fusion.DualHalfBraiding
 import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
@@ -390,7 +393,12 @@ import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
+import CftAnyons.Results.Nets.CovariantPolarCode
+import CftAnyons.Results.Nets.FiniteCodeComparison
+import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.StrongGateApproximation
+import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator

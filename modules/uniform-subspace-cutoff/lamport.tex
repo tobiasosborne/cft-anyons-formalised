@@ -1,0 +1,47 @@
+\modulehead{uniform-subspace-cutoff}{Strong convergence is uniform on a finite-rank input}
+\begin{statement}
+\textbf{uniform.} Let $H$, $D$, $D'$ be complex inner product spaces, $B_i,B_0\colon D\to D'$ bounded with $B_i\psi\to B_0\psi$ along a filter for every $\psi$, and $F\colon H\to D$ bounded with finite-dimensional range. Then $\norm{(B_i-B_0)F}\to0$ along the filter.
+
+\textbf{cutoff.} Let $Q_m$ be bounded operators on $D$ with $Q_m\psi\to\psi$ for every $\psi$, and $F\colon H\to D$ bounded with finite-dimensional range. For every $\varepsilon>0$ there is $m$ with $\norm{(\one-Q_m)F}\le\varepsilon$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Under \textbf{uniform}, let $M=\ran{F}$ and let $(f_j)_{j\in J}$
+be a finite orthonormal basis of $M$. For every $x\in H$,
+\[
+ Fx=\sum_{j\in J}\ip{f_j}{Fx}f_j,\qquad
+ \abs{\ip{f_j}{Fx}}\le\norm{F}\norm{x}\quad(j\in J).
+\]
+\pf Orthogonalize any finite basis of $M$ by subtracting each vector's
+components in the preceding normalized vectors, then normalize the residual.
+Independence gives a nonzero residual at each step. The resulting vectors
+span $M$ and taking their inner products with $Fx$ gives the coefficients.
+The bound is Cauchy--Schwarz and $\norm{f_j}=1$. For $M=0$ the sum is empty
+and $Fx=0$.
+
+\step{1}{2} Under \textbf{uniform}, for every index $i$,
+\[
+ 0\le \norm{(B_i-B_0)F}
+ \le \norm{F}\sum_{j\in J}\norm{(B_i-B_0)f_j}.
+\]
+\pf Apply $B_i-B_0$ to the sum in $\langle1\rangle1$ and use the triangle
+inequality, homogeneity and the coefficient bound. For every $x$ the result
+is bounded by the displayed right side times $\norm{x}$. Pass to the
+operator norm by its defining inequality.
+
+\step{1}{3} Under \textbf{uniform}, $\norm{(B_i-B_0)F}\to0$.
+\pf For every $j$, the assumed convergence at $f_j$ and continuity of
+subtraction and the norm give $\norm{(B_i-B_0)f_j}\to0$ along the given
+filter. The finite sum in $\langle1\rangle2$ therefore tends to zero
+by continuity of addition and scalar multiplication, including the
+empty sum. Squeeze by $\langle1\rangle2$.
+
+\step{1}{4} Under \textbf{cutoff}, some $m$ satisfies
+$\norm{(\one-Q_m)F}\le\varepsilon$.
+\pf Apply $\langle1\rangle3$ to $B_m=Q_m$, $B_0=\one$ with the filter
+of eventual membership as $m\to\infty$. Since $(\one-Q_m)F=-(Q_m-\one)F$,
+the norm tends to zero. For $\varepsilon>0$ the bound holds for every
+sufficiently large $m$, hence for some $m$.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle3$ and $\langle1\rangle4$ give the two outputs.
+\end{proof}

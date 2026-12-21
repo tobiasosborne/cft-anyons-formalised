@@ -1,0 +1,110 @@
+Write $\sigma(X)$ for the real spectrum and let $b_r(x)$ equal $1$ for $x\ge r$
+and $0$ for $x<r$, so that $\band{X}{r}=b_r(X)$ by \dref{energy-band}.
+If $r\notin\sigma(X)$, every spectral point has a neighbourhood on which
+$b_r$ is constant. For self-adjoint $X$, the real calculus then gives
+$b_r(X)^2=b_r(X)$ because $b_r^2=b_r$ (\tref{mathlib-cfc-calculus}), and
+$b_r(X)$ is self-adjoint (\tref{mathlib-cfc-commute-real}). Hence it is an
+orthogonal projection (\dref{projection}).
+
+For (thresholds), given $\rho>0$, the spectrum of the positive trace-class
+contraction $X$ has finitely many points in $[\rho/2,\infty)$ by
+\mref{heat-bands.regular}. Thus there is a point in $(\rho/2,\rho)$ outside
+the spectrum. Choose $r_0$ this way with $\rho=\min(s_0,1)$, and choose
+$r_{k+1}$ with $\rho=\min(s_{k+1},r_k/2,1/(k+2))$. Each target is positive,
+so the recursion gives strictly decreasing positive $r_k\le s_k$ outside the
+spectrum, and $r_k<1/(k+1)$ gives convergence to zero.
+
+For (finite), the projection property was proved above, since $X\ge0$ is
+self-adjoint. Let $c=1/(1+\norm{X})>0$ and $Y=cX$. For each $x\in H$,
+$0\le\RePart\ip{x}{Yx}\le c\norm{X}\norm{x}^2\le\norm{x}^2$ by positivity
+and Cauchy--Schwarz, so $0\le Y\le\one$ (\dref{loewner-order}).
+It has finite extended trace norm by homogeneity
+(\mref{extended-trace-norm.norm}). For real $x$, invertibility of $cx\one-Y$
+is equivalent to invertibility of $x\one-X$, since the former is the latter
+times $c\ne0$. Thus $\sigma(Y)=c\sigma(X)$ and $cr>0$ is outside
+$\sigma(Y)$. Applying the polynomial and composition rules of
+\tref{mathlib-cfc-calculus} to $Y=(x\mapsto cx)(X)$ gives
+$b_{cr}(Y)=b_r(X)$ because $b_{cr}(cx)=b_r(x)$. The range of $b_{cr}(Y)$ is
+finite-dimensional by \mref{heat-bands.regular}.
+
+For (commute), \texttt{Commute.cfc\_real} in \tref{mathlib-cfc-commute-real}
+applies to the symbol $b_r$ and any $X,R$ with $RX=XR$. If $X$ is not
+self-adjoint or the indicator is not continuous on the spectrum, the
+real calculus gives $b_r(X)=0$, which also commutes with $R$.
+
+For (vacuum), let $h(x)=0$ for $x\ge r$ and $h(x)=1/(1-x)$ for $x<r$.
+Since $r\le1$, the denominator is nonzero for $x<r$. The two branches are
+continuous on their sides of $r$, hence $h$ is continuous on $\sigma(X)$.
+The identity $b_r(x)-1=h(x)(x-1)$ gives $b_r(X)-\one=h(X)(X-\one)$ by
+\tref{mathlib-cfc-calculus}. Since $X\Omega=\Omega$, the right side vanishes
+on $\Omega$.
+
+For (mono), if $X$ is not self-adjoint then both band operators are zero
+by the real calculus rule in \tref{mathlib-cfc-commute-real}. Otherwise
+both symbols are continuous on $\sigma(X)$, and $r'\le r$ gives
+$b_{r'}b_r=b_r$, even when the thresholds are equal. Multiplicativity in
+\tref{mathlib-cfc-calculus} gives $\band{X}{r'}\band{X}{r}=\band{X}{r}$.
+
+For (exhaust), let $P_k=\band{X}{r_k}$. The real spectrum is nonnegative
+by \tref{mathlib-cfc-order}. On that spectrum the symbol $x(1-b_{r_k}(x))$
+lies in $[0,r_k]$, since it is zero for $x\ge r_k$. The calculus identifies
+its value at $X$ with $(\one-P_k)X$ and bounds that operator's norm by $r_k$
+(\tref{mathlib-cfc-calculus}). The range of $X$ is dense because a vector
+orthogonal to it is killed by $\adj{X}=X$ and injectivity forces that vector
+to be zero (\tref{mathlib-dense-of-orthogonal-trivial}). For any $\xi$ and $\varepsilon>0$ choose $\eta$ with
+$\norm{\xi-X\eta}<\varepsilon/2$. Since $\one-P_k$ is an orthogonal
+projection of norm at most one, the triangle inequality gives
+\[
+\norm{(\one-P_k)\xi}
+\le\norm{\xi-X\eta}+r_k\norm{\eta}<\varepsilon
+\]
+for sufficiently large $k$. This gives the claimed strong convergence,
+including on the zero space.
+
+For (generator), let $a(x)=-\log x$ for $x\ge r$ and $a(x)=0$ for $x<r$.
+Let $A=a(X)$ and $d=-\log r$. Since $r>0$ is outside the spectrum, $a$ is
+continuous there by its two branches. By \tref{mathlib-cfc-order}, the real
+spectrum is contained in $[0,1]$, where $0\le a(x)\le d$ because $r\le1$.
+Applying real calculus to the nonnegative square roots of $a$ and $d-a$
+on the spectrum gives two self-adjoint operators whose squares are $A$ and
+$d\one-A$ (\tref{mathlib-cfc-commute-real}, \tref{mathlib-cfc-calculus}).
+As these squares have nonnegative quadratic forms, $0\le A\le d\one$.
+Since $ab_r=b_ra=a$, we have $AP=PA=A$ by multiplicativity. Since $A$ is a
+real calculus value at $X$, $RA=AR$ for every $R$ with $RX=XR$ by
+\tref{mathlib-cfc-commute-real}.
+
+For $t>0$, $X^t$ is given by \texttt{CFC.rpow\_eq\_cfc\_real} in \tref{mathlib-rpow-real-calculus}, using the
+continuous real power on the nonnegative spectrum. By
+\tref{mathlib-cfc-exp} at $-tA$ and composition and multiplication in
+\tref{mathlib-cfc-calculus}, $\ee^{-tA}P$ is the calculus of
+$x\mapsto\ee^{-ta(x)}b_r(x)$. This equals $x^t b_r(x)$ on the spectrum.
+Indeed, above the threshold $a(x)=-\log x$ and below it both products
+are zero. Thus $\ee^{-tA}P=X^tP$. At $t=0$ both sides are $P$ by the
+exponential series and \texttt{CFC.rpow\_zero} in \tref{mathlib-rpow-real-calculus} for $X\ge0$.
+
+For real time let $v(x)=1/x$ for $x\ge r$ and $v(x)=0$ for $x<r$. Then $v$
+is continuous on the spectrum, and $V=v(X)$ satisfies $XV=P$ since
+$xv(x)=b_r(x)$. Let $g_t(z)=z\ee^{-\ii t\log\norm{z}}$ for $z\ne0$ and
+$g_t(0)=0$. This symbol is continuous at zero by $\abs{g_t(z)}=\abs{z}$,
+and continuous away from zero by its formula. The defining equation of
+\dref{strip-unitary}, whose Lean implementation supplies a bounded solution
+for every $X$, gives
+\[
+\Ug{X}{t}P=\Ug{X}{t}XV=g_t(X)V .
+\]
+By \tref{mathlib-selfadjoint-spectrum}, the complex spectrum here is
+the real spectrum embedded in $\CC$. By \texttt{cfc\_real\_eq\_complex} in \tref{mathlib-selfadjoint-spectrum}, the
+real and complex calculi agree at $X$ when a real symbol is extended by
+taking the real part of its argument.
+Thus $g_t(X)V$ is the complex calculus of $z\mapsto g_t(z)v(\RePart z)$.
+By the polynomial rule and multiplication in \tref{mathlib-cfc-calculus},
+the operator partial sums of $\ee^{\ii tA}$ are the complex calculus of the
+scalar partial sums of $\ee^{\ii t a(\RePart z)}$. These converge uniformly
+on the spectrum by the scalar majorant $\sum_{n\ge0}(\abs{t}d)^n/n!$.
+The calculus norm bound passes the uniform scalar limit to the operator
+norm limit, so $\ee^{\ii tA}P$ has scalar symbol
+$z\mapsto\ee^{\ii t a(\RePart z)}b_r(\RePart z)$. For spectral $z=x<r$,
+both product symbols vanish. For $z=x\ge r$, they both equal
+$\ee^{-\ii t\log x}$. This proves $\ee^{\ii tA}P=\Ug{X}{t}P$. The right
+inverse identity $XV=P$ holds also for noninjective $X$ and when the
+band is zero.

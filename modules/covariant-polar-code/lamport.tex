@@ -1,0 +1,86 @@
+\modulehead{covariant-polar-code}{The polar correction of a truncated code is a covariant partial isometry close to the code}
+\begin{statement}
+\textbf{polar.} Let $H$, $H'$ be complex Hilbert spaces, $V\colon H\to H'$ an isometry (\dref{isometry}), $P$ and $Q$ projections on $H$ and $H'$, and $0\le\varepsilon<1$ with $\norm{(\one-Q)VP}\le\varepsilon$. Let $R$, $S$ be unitaries on $H$ and $H'$ with $SV=VR$, $RP=PR$ and $SQ=QS$. Then there is a bounded $T\colon H\to H'$ with $\adj{T}T=P$, $QT=T$, $ST=TR$ and $\norm{T-VP}\le\varepsilon+\varepsilon^2$.
+\end{statement}
+\begin{proof}
+\step{1}{1} If $P=0$, the choice $T=0$ satisfies \textbf{polar}.
+\pf Both sides of the three operator identities vanish and the norm is zero.
+This also covers the zero source space. A zero target with $V$ an
+isometry (\dref{isometry}) forces the source to be zero.
+
+\step{1}{2} Let $M=QVP$, $W=(\one-Q)VP$,
+$X=\adj{M}M$ and $\delta=1-\varepsilon^2$. Then
+$XP=PX=X$, $X+\adj{W}W=P$, and $\delta P\le X\le P$.
+\pf By \dref{projection}, $MP=M$, so also $P\adj{M}=\adj{M}$.
+The two identities $Q^2=Q=\adj Q$ and
+$(\one-Q)^2=\one-Q=\adj{(\one-Q)}$ give
+$X+\adj{W}W=P\adj{V}VP=P$ using \dref{isometry}.
+For every $v\in H$, $Wv=WPv$ and
+$0\le\norm{Wv}^2\le\varepsilon^2\norm{Pv}^2=\varepsilon^2\ip{v}{Pv}$.
+These are the two quadratic form inequalities in \dref{loewner-order}.
+
+\step{1}{3} Let $Y=X+\one-P$. Then $Y$ is self-adjoint,
+$\delta\one\le Y\le\one$, $PY=YP=X$, and its real spectrum
+$\sigma(Y)$ lies in $[\delta,1]$.
+\pf Add $\one-P$ to the bounds in $\langle1\rangle2$ and use
+$(1-\delta)(\one-P)\ge0$. This last inequality holds because $\one-P$
+is a projection and $1-\delta=\varepsilon^2\ge0$. The projection identity
+$P(\one-P)=(\one-P)P=0$ gives the products with $Y$.
+Apply \tref{mathlib-cfc-order} to both bounds.
+
+\step{1}{4} Let $D$ and $C$ be the values at $Y$ of the real functions
+$x\mapsto\sqrt{x}$ and $x\mapsto1/\sqrt{x}$, respectively, on $\sigma(Y)$.
+Then $D^2=Y$, $CD=DC=\one$ and $\norm{\one-D}\le1-\sqrt{\delta}<1$.
+\pf The functions are continuous there since $\delta>0$.
+By \tref{mathlib-cfc-calculus}, multiply functions pointwise and evaluate
+the identity function and the constant polynomial $1$. For the norm apply
+the same input to $x\mapsto 1-\sqrt{x}$, which lies
+between $0$ and $1-\sqrt{\delta}$ on the spectrum.
+
+\step{1}{5} The operators $D,C$ are self-adjoint. For every bounded
+operator $U$ on $H$ with $UY=YU$, $U$ commutes with $D,C$.
+\pf For self-adjointness, let $L=D-\adj D$. Since $Y$ is self-adjoint,
+$DL+L\adj D=D^2-(\adj D)^2=0$. Hence
+$2L=(\one-D)L+L(\one-\adj D)$. The norm of an adjoint equals the
+original norm, by the inner product characterization of the operator norm.
+Submultiplicativity and $\langle1\rangle4$ give
+$2\norm{L}\le2(1-\sqrt{\delta})\norm{L}$, so $L=0$.
+The adjoint of the two inverse identities then shows $\adj C=C$:
+both are two-sided inverses of $D$.
+For commutation let $L=DU-UD$. Now $DL+LD=YU-UY=0$ gives
+$2L=(\one-D)L+L(\one-D)$. The same norm inequality gives $L=0$.
+Multiply $DU=UD$ on both sides by $C$ to obtain $UC=CU$.
+
+\step{1}{6} With $T=MC$, we have $\adj TT=P$ and $QT=T$.
+\pf Since $P$ commutes with $Y$ by $\langle1\rangle3$, it commutes with
+$C$ by $\langle1\rangle5$. Therefore
+$\adj TT=CXC=CPYC=PCD^2C=P$ by $\langle1\rangle3$--$\langle1\rangle5$.
+Since $QM=M$, also $QT=T$.
+
+\step{1}{7} We have $SM=MR$ and $RY=YR$.
+\pf In $SQVP$ commute $S$ with $Q$, use
+$SV=VR$, and commute $R$ with $P$ to obtain $MR$.
+Take the adjoint of $SM=MR$, then multiply on the left by $R$
+and on the right by $S$. Unitarity (\dref{unitary}) gives
+$R\adj M=\adj MS$. Thus $RX=R\adj MM=\adj MSM=\adj MMR=XR$,
+and $RP=PR$ gives $RY=YR$.
+
+\step{1}{8} The choice $T$ in $\langle1\rangle6$ satisfies $ST=TR$.
+\pf By $\langle1\rangle5$ and $\langle1\rangle7$, $RC=CR$ and $SM=MR$,
+so $ST=SMC=MRC=MCR=TR$.
+
+\step{1}{9} The same $T$ satisfies $\norm{T-VP}\le\varepsilon+\varepsilon^2$.
+\pf By $\langle1\rangle6$, $\norm{Tv}^2=\ip{v}{Pv}=\norm{Pv}^2\le\norm{v}^2$
+for every $v$, where the inequality is orthogonality of $Pv$ and
+$(\one-P)v$. Also $TD=M$ by $\langle1\rangle4$, so
+\[
+ \norm{T-M}\le\norm{T}\norm{\one-D}\le 1-\sqrt{\delta}
+   =\frac{\varepsilon^2}{1+\sqrt{\delta}}\le\varepsilon^2.
+\]
+Use $M-VP=-W$, the assumed bound on $\norm{W}$ and the
+triangle inequality. At $\varepsilon=0$ the bound forces $T=VP$.
+
+\qedstep{1}
+\pf Use $\langle1\rangle1$ for $P=0$ and otherwise the witness
+of $\langle1\rangle6$ with $\langle1\rangle8$ and $\langle1\rangle9$.
+\end{proof}

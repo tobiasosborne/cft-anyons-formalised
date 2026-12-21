@@ -1,0 +1,170 @@
+\modulehead{cutoff-bands}{Energy bands of a trace-class heat are finite-rank cutoffs with a bounded generator}
+\begin{statement}
+Let $H$ be a complex Hilbert space, and take all operators below on $H$. Write
+$\sigma(X)$ for the real spectrum of $X$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(thresholds)} Let $0\le X\le\one$ with $\xtnorm{X}<\infty$
+(\dref{extended-trace-norm}) and let $s_k>0$ for $k\in\NN$. There are strictly
+decreasing $r_k\to0$ with $0<r_k\le s_k$ and $r_k\notin\sigma(X)$.
+\item \textup{(finite)} Let $X\ge0$ with $\xtnorm{X}<\infty$ and let $r>0$
+be outside $\sigma(X)$. Then $\band{X}{r}$ (\dref{energy-band}) is a projection
+with finite-dimensional range.
+\item \textup{(commute)} Let $X,R\in\BH{H}$ with $RX=XR$ and let $r\in\RR$.
+Then $R\band{X}{r}=\band{X}{r}R$.
+\item \textup{(vacuum)} Let $X\ge0$, $r\le1$ with $r\notin\sigma(X)$,
+and $\Omega\in H$ with $X\Omega=\Omega$. Then $\band{X}{r}\Omega=\Omega$.
+\item \textup{(mono)} Let $X\in\BH{H}$ and $r'\le r$, both outside $\sigma(X)$.
+Then $\band{X}{r'}\band{X}{r}=\band{X}{r}$.
+\item \textup{(exhaust)} Let $X\ge0$ be injective and let $r_k>0$ outside
+$\sigma(X)$ with $r_k\to0$. Then $\band{X}{r_k}\xi\to\xi$ for every $\xi\in H$.
+\item \textup{(generator)} Let $0\le X\le\one$ and $0<r\le1$ outside $\sigma(X)$.
+Let $P=\band{X}{r}$. There is $A\in\BH{H}$ with $0\le A\le(-\log r)\one$,
+$AP=PA=A$, $RA=AR$ for every $R$ with $RX=XR$, $\ee^{-tA}P=X^tP$ for every
+real $t\ge0$ and $\ee^{\ii tA}P=\Ug{X}{t}P$ for every $t\in\RR$
+(\dref{strip-unitary}).
+\end{enumerate}
+\end{statement}
+\begin{proof}
+For each $r\in\RR$ let $b_r(x)$ equal $1$ for $x\ge r$ and $0$ for $x<r$.
+Write $f(X)$ for application of the continuous functional calculus, so that
+$\band{X}{r}=b_r(X)$ (\dref{energy-band}). Every positive operator is self-adjoint
+(\dref{loewner-order}).
+
+\step{1}{1} If $r\notin\sigma(X)$, then $b_r$ is continuous on $\sigma(X)$.
+If also $X$ is self-adjoint, then $\band{X}{r}$ is an orthogonal projection.
+\pf For each $x\in\sigma(X)$, either $x<r$ or $r<x$, and $b_r$ is constant on an
+open interval containing $x$ on the same side of $r$. Since $b_r^2=b_r$,
+multiplicativity gives $b_r(X)^2=b_r(X)$ (\tref{mathlib-cfc-calculus}).
+Self-adjointness follows from \tref{mathlib-cfc-commute-real}, hence this is an
+orthogonal projection (\dref{projection}).
+
+\step{1}{2} Under (thresholds), for every $\rho>0$ there is $q\in(0,\rho)$ outside
+$\sigma(X)$.
+\pf Apply \mref{heat-bands.regular} at $\rho/2>0$. The spectrum in
+$[\rho/2,\infty)$ is finite and cannot contain the interval $(\rho/2,\rho)$.
+
+\step{1}{3} (thresholds) There is a sequence with the claimed properties.
+\pf Use $\langle1\rangle2$ to choose $r_0$ below $\min(s_0,1)$, and recursively
+choose $r_{k+1}$ below $\min(s_{k+1},r_k/2,1/(k+2))$, in each case positive and
+outside $\sigma(X)$. The upper targets are positive by hypothesis and the preceding
+choice. Each adjacent inequality is strict, so transitivity gives strict decrease.
+Also $0<r_k<1/(k+1)$ for every $k$, which gives $r_k\to0$ by squeezing.
+
+\step{1}{4} (finite) Under its hypotheses, let $c=1/(1+\norm{X})$ and $Y=cX$.
+Then $\band{X}{r}=\band{Y}{cr}$ has finite-dimensional range.
+\pf $c>0$ and $0\le Y\le\one$, since
+$0\le\RePart\ip{x}{Yx}\le c\norm{X}\norm{x}^2\le\norm{x}^2$
+by positivity and Cauchy--Schwarz (\dref{loewner-order}).
+By \mref{extended-trace-norm.norm}, $\xtnorm{Y}=c\xtnorm{X}<\infty$.
+For any real $x$, $cx\one-Y=c(x\one-X)$ is invertible exactly when
+$x\one-X$ is, so $cr\notin\sigma(Y)$. The calculus of $x\mapsto cx$ at $X$
+equals $Y$ by the polynomial rule. By $\langle1\rangle1$, $b_{cr}$ is
+continuous on $\sigma(Y)=c\sigma(X)$, and $b_{cr}(cx)=b_r(x)$. The composition
+rule in \tref{mathlib-cfc-calculus} gives $\band{Y}{cr}=\band{X}{r}$.
+Now $cr>0$, so \mref{heat-bands.regular} gives finite-dimensional range for
+$\band{Y}{cr}$.
+
+\step{1}{5} (commute) Under its hypotheses, $R\band{X}{r}=\band{X}{r}R$.
+\pf Apply \texttt{Commute.cfc\_real} in \tref{mathlib-cfc-commute-real} with
+$b_r$. This includes the cases where $X$ is not self-adjoint or $b_r$ is not
+continuous on its real spectrum, in which $b_r(X)=0$.
+
+\step{1}{6} (vacuum) Under its hypotheses, $\band{X}{r}\Omega=\Omega$.
+\pf Let $h(x)=0$ for $x\ge r$ and $h(x)=1/(1-x)$ for $x<r$. The inequality
+$r\le1$ keeps the denominator nonzero on the second branch. Both branches
+are continuous on their respective sides of $r$, so $h$ is continuous on
+$\sigma(X)$ by the local argument of $\langle1\rangle1$. For all $x\in\RR$,
+$b_r(x)-1=h(x)(x-1)$. By additivity, the constant and identity polynomial
+rules, and multiplicativity (\tref{mathlib-cfc-calculus}),
+$b_r(X)-\one=h(X)(X-\one)$. Apply this identity to $\Omega$ and use
+$X\Omega=\Omega$.
+
+\step{1}{7} (mono) Under its hypotheses, $\band{X}{r'}\band{X}{r}=\band{X}{r}$.
+\pf If $X$ is not self-adjoint, both bands are zero by the real calculus rule
+in \tref{mathlib-cfc-commute-real}. Otherwise $b_r$ and $b_{r'}$ are continuous
+on $\sigma(X)$ by $\langle1\rangle1$. Since $r'\le r$, the scalar product
+$b_{r'}b_r$ equals $b_r$ everywhere, so apply multiplicativity in
+\tref{mathlib-cfc-calculus}.
+
+\step{1}{8} (exhaust) Under its hypotheses, $\band{X}{r_k}\xi\to\xi$ for every $\xi$.
+\step{2}{1} Let $P_k=\band{X}{r_k}$. For every $k$,
+$\norm{(\one-P_k)X}\le r_k$ and $\norm{\one-P_k}\le1$.
+\pf The real spectrum of $X$ is nonnegative by \tref{mathlib-cfc-order}.
+For each spectral $x$, the scalar $x(1-b_{r_k}(x))$ is zero for $x\ge r_k$
+and belongs to $[0,r_k)$ for $x<r_k$. By $\langle1\rangle1$ the symbol is
+continuous on the spectrum. The identity, constant, additivity and product
+rules identify its value at $X$ with $(\one-P_k)X$, and the calculus norm
+bound gives the first inequality (\tref{mathlib-cfc-calculus}).
+The second follows from orthogonal decomposition for the projection $P_k$
+in $\langle1\rangle1$.
+\step{2}{2} The range of $X$ is dense.
+\pf A vector orthogonal to the range has $\adj{X}\xi=0$ by the adjoint
+identity. Since $X$ is self-adjoint and injective, $\xi=0$.
+By \tref{mathlib-dense-of-orthogonal-trivial} the closure of the range is
+all of $H$.
+\qedstep{2}
+\pf For each $\xi$ and each $\varepsilon>0$, choose $\eta$ with
+$\norm{\xi-X\eta}<\varepsilon/2$ by $\langle2\rangle2$. By $\langle2\rangle1$,
+\[
+\norm{(\one-P_k)\xi}
+\le\norm{\xi-X\eta}+r_k\norm{\eta}<\varepsilon
+\]
+eventually because $r_k\to0$. The argument includes $H=0$.
+
+\step{1}{9} (generator) Under its hypotheses, let $a(x)=-\log x$ for $x\ge r$
+and $a(x)=0$ for $x<r$, and take $A=a(X)$.
+\step{2}{1} This choice satisfies $0\le A\le(-\log r)\one$, $AP=PA=A$,
+and $RA=AR$ whenever $RX=XR$.
+\pf Since $r>0$ and is outside the spectrum, $a$ is continuous on the spectrum
+by its two branches. By \tref{mathlib-cfc-order}, $\sigma(X)\subseteq[0,1]$.
+For each spectral $x$, $0\le a(x)\le -\log r$, where the upper bound also
+holds below $r$ because $r\le1$. Let $d=-\log r$. The continuous symbols
+$\sqrt{a}$ and $\sqrt{d-a}$ on the spectrum give self-adjoint operators by
+\tref{mathlib-cfc-commute-real}. Their squares are $A$ and $d\one-A$ by
+\tref{mathlib-cfc-calculus}. A self-adjoint square is positive since its
+quadratic form is a squared norm (\dref{loewner-order}). The two support
+equalities follow from $ab_r=b_ra=a$ and multiplicativity. Apply
+\tref{mathlib-cfc-commute-real} to $a$ for commutation with $R$.
+
+\step{2}{2} For every $t\ge0$, $\ee^{-tA}P=X^tP$.
+\pf At $t=0$ both sides equal $P$ by the exponential series at zero and
+\texttt{CFC.rpow\_zero} in \tref{mathlib-rpow-real-calculus} for $X\ge0$.
+For $t>0$, the real power of $X$ is the calculus of $x\mapsto x^t$ on the
+nonnegative spectrum (\texttt{CFC.rpow\_eq\_cfc\_real} in \tref{mathlib-rpow-real-calculus}), where that function
+is continuous including at zero. By \tref{mathlib-cfc-exp} for the
+self-adjoint $-tA$, and the polynomial, composition and product rules in
+\tref{mathlib-cfc-calculus}, $\ee^{-tA}P$ is the calculus of
+$x\mapsto\ee^{-ta(x)}b_r(x)$. This symbol equals $x^t b_r(x)$ on the
+spectrum, since the symbols both vanish for $x<r$ and $a(x)=-\log x$
+for $x\ge r$. This proves the claimed equality.
+
+\step{2}{3} For every $t\in\RR$, $\ee^{\ii tA}P=\Ug{X}{t}P$.
+\pf Let $v(x)=1/x$ for $x\ge r$ and $v(x)=0$ for $x<r$. It is continuous
+on $\sigma(X)$ by the same two branches. Let $V=v(X)$. The scalar identity
+$xv(x)=b_r(x)$ gives $XV=P$ by \tref{mathlib-cfc-calculus}.
+For the complex calculus, the complex spectrum of a self-adjoint operator
+consists of the embedded real spectrum, and real symbols agree with their
+complex extensions through real part (\tref{mathlib-selfadjoint-spectrum},
+\texttt{cfc\_real\_eq\_complex} in \tref{mathlib-selfadjoint-spectrum}). Write $g_t(z)=z\ee^{-\ii t\log\norm{z}}$
+with $g_t(0)=0$. This is continuous, since it is continuous away from zero
+and $\abs{g_t(z)}=\abs{z}$ at every $z$. The defining equation of
+\dref{strip-unitary} gives $\Ug{X}{t}P=\Ug{X}{t}XV=g_t(X)V$, using the
+existence of the bounded solution in the implementation of that definition.
+The product $g_t(X)V$ is the complex calculus of $g_t(z)v(\RePart z)$.
+By \tref{mathlib-cfc-calculus}, $\ee^{\ii tA}$ is the complex calculus at
+$X$ of $z\mapsto \ee^{\ii t a(\RePart z)}$. Indeed, multiplicativity and the
+polynomial rule give this identification for every exponential partial sum.
+The scalar partial sums converge uniformly on the complex spectrum by the
+majorant $\sum_{n\ge0} (\abs{t}d)^n/n!$ with $d=-\log r$, and the calculus
+norm bound passes this convergence to the operator norm. Thus
+$\ee^{\ii tA}P$ has scalar symbol $\ee^{\ii t a(\RePart z)}b_r(\RePart z)$.
+At spectral $z=x\in\RR$ with $x<r$ both product symbols vanish. At $x\ge r$
+both equal $\ee^{-\ii t\log x}$. The symbols agree on the spectrum, giving the
+claim, even when $P=0$ or $X$ has a kernel.
+\qedstep{2}
+\pf Combine $\langle2\rangle1$--$\langle2\rangle3$ for the chosen $A$.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle3$, $\langle1\rangle1$ and $\langle1\rangle4$
+together, and $\langle1\rangle5$--$\langle1\rangle9$.
+\end{proof}

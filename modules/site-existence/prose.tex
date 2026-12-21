@@ -1,0 +1,130 @@
+Let \(\cat\) be a unitary fusion category with tensor unit \(\funit\).
+Write \(f\gg g\) for first \(f\), then \(g\). Let \(\lambda_U,\rho_U\)
+be the unitors of an object \(U\), and let \(\alpha_{X,U,V}\) be the
+associator from \((X\otimes U)\otimes V\) to \(X\otimes(U\otimes V)\).
+Take \(B\) and \(u_b\colon\funit\to B\), indexed by \(b\in\{0,1\}\),
+from \mref{orthogonal-decomposition.biproduct} applied to two units. They obey
+\[
+ u_b\gg\adj{u_b}=\one_{\funit},\qquad u_b\gg\adj{u_c}=0\quad(b\ne c),
+ \qquad \sum_b(\adj{u_b}\gg u_b)=\one_B.
+\]
+
+For each object \(U\), let \(p_{b,U}=u_b\otimes\one_U\),
+\(q_{b,U}=\one_U\otimes u_b\), and \(h_U=\lambda_U\gg\rho_U^{-1}\).
+The map \(h_U\) is the forward component of the centre unit's
+half-braiding. Additive whiskering preserves the three equations
+for the \(u_b\) in each of the two whiskered families, since the
+dagger commutes with whiskering (\dref{unitary-fusion-category}
+and \dref{dagger-monoidal}). Define
+\[
+ e_U=\sum_b(\adj{p_{b,U}}\gg h_U\gg q_{b,U})
+ \colon B\otimes U\longrightarrow U\otimes B.
+\]
+The two unitors are unitary, so \(\adj{h_U}=\rho_U\gg\lambda_U^{-1}\).
+By \dref{additive-dagger} and reversal of composition,
+\(\adj{e_U}=\sum_b(\adj{q_{b,U}}\gg h_U^{-1}\gg p_{b,U})\).
+In the expansion of \(e_U\gg\adj{e_U}\), the factors
+\(q_{b,U}\gg\adj{q_{c,U}}\) kill the terms with \(b\ne c\).
+Each diagonal term reduces to \(\adj{p_{b,U}}\gg p_{b,U}\) by
+\(h_U\gg h_U^{-1}=\one_{\funit\otimes U}\), so their sum is
+\(\one_{B\otimes U}\).
+In \(\adj{e_U}\gg e_U\), it is \(p_{b,U}\gg\adj{p_{c,U}}\)
+that kills the terms with \(b\ne c\). Each diagonal term reduces to
+\(\adj{q_{b,U}}\gg q_{b,U}\) by \(h_U^{-1}\gg h_U=\one_{U\otimes\funit}\),
+so their sum is \(\one_{U\otimes B}\). This defines a unitary
+isomorphism by \dref{unitary-isomorphism}.
+
+Orthogonality in the defining sum also gives
+\[
+ p_{b,U}\gg e_U=h_U\gg q_{b,U}.
+\]
+It suffices to test equality of two maps out of \(B\otimes U\) after
+precomposing by each \(p_{b,U}\). Indeed, precompose the resulting
+equations by each \(\adj{p_{b,U}}\) and sum to recover the original maps.
+For a map \(f\colon U\to V\), apply this test to
+\((\one_B\otimes f)\gg e_V\) and \(e_U\gg(f\otimes\one_B)\).
+Interchange of whiskerings (\texttt{whisker\_exchange}) and the inclusion
+equation above give, respectively,
+\[
+ (\one_{\funit}\otimes f)\gg h_V\gg q_{b,V},\qquad
+ h_U\gg(f\otimes\one_{\funit})\gg q_{b,V}.
+\]
+They agree by \texttt{HalfBraiding.naturality} for the centre unit.
+
+For multiplicativity, let \(U,V\) be objects. Precompose the required
+five-factor composite with \(p_{b,U\otimes V}\). Naturality of the inverse
+associator in the first variable (\texttt{associator\_inv\_naturality\_left})
+and the inclusion equation for \(e_U\) give
+\[
+\begin{aligned}
+ &p_{b,U\otimes V}\gg\alpha_{B,U,V}^{-1}\gg(e_U\otimes\one_V)
+       \gg\alpha_{U,B,V}\gg(\one_U\otimes e_V)\gg\alpha_{U,V,B}^{-1}\\
+ &\quad=\alpha_{\funit,U,V}^{-1}\gg(h_U\otimes\one_V)
+       \gg(q_{b,U}\otimes\one_V)\gg\alpha_{U,B,V}
+       \gg(\one_U\otimes e_V)\gg\alpha_{U,V,B}^{-1}\\
+ &\quad=\alpha_{\funit,U,V}^{-1}\gg(h_U\otimes\one_V)\gg\alpha_{U,\funit,V}
+       \gg(\one_U\otimes(p_{b,V}\gg e_V))\gg\alpha_{U,V,B}^{-1}\\
+ &\quad=\alpha_{\funit,U,V}^{-1}\gg(h_U\otimes\one_V)\gg\alpha_{U,\funit,V}
+       \gg(\one_U\otimes h_V)\gg\alpha_{U,V,\funit}^{-1}
+       \gg q_{b,U\otimes V}.
+\end{aligned}
+\]
+The second equality uses \texttt{associator\_naturality\_middle} and
+functoriality of left whiskering. The third uses the inclusion equation
+for \(e_V\), followed by functoriality of left whiskering and
+\texttt{associator\_inv\_naturality\_right}. By
+\texttt{HalfBraiding.monoidal} for the centre unit the last line is
+\(h_{U\otimes V}\gg q_{b,U\otimes V}=p_{b,U\otimes V}\gg e_{U\otimes V}\).
+The same equality test at \(U\otimes V\) proves multiplicativity.
+
+Let \(D\) be the object of the centre with underlying \(B\) and this
+half-braiding. Its components are unitary by construction
+(\dref{unitary-half-braiding}). The inclusion equation is exactly the
+centre morphism condition for each \(u_b\), since the unit's component
+is \(\lambda_U\gg\rho_U^{-1}\). The centre morphism given by \(u_0\)
+is a vacancy by its diagonal equation (\dref{central-vacancy}).
+Take power \(1\), so \(B^{\otimes 1}=B\otimes\funit\) by \dref{tensor-power}.
+Let \(v_b=u_b\gg\rho_B^{-1}\). For every \(b,c\), unitarity of the right
+unitor gives
+\[
+ v_b\gg\adj{v_c}=u_b\gg\rho_B^{-1}\gg\rho_B\gg\adj{u_c}
+               =u_b\gg\adj{u_c}.
+\]
+This gives both equations of \dref{unit-copies}. The object, vacancy,
+power and copies give the unit site required for \texttt{exists}
+by \dref{unit-site}.
+
+\paragraph{Auxiliary lemma \texttt{UnitSite.power\_pos}.}
+Let \(s\) be any unit site in \(\cat\). The identity of the simple
+unit is nonzero, since it is an invertible monomorphism into a simple
+object. A nonzero endomorphism \(f\) of \(\funit\) has zero kernel
+inclusion: a nonzero kernel inclusion would be a monomorphism into
+the simple unit, hence invertible, forcing \(f=0\). The zero kernel
+inclusion makes \(f\) monic, since \(x\gg f=y\gg f\) makes \(x-y\)
+factor through it, and simplicity now makes \(f\) invertible.
+
+To see the scalar conclusion of Schur's lemma in this setting, take the
+characteristic polynomial \(P\) of the linear map \(g\mapsto g\gg f\)
+for any endomorphism \(f\). The space \(\End{\funit}\) is finite-dimensional
+by \dref{unitary-fusion-category} and has positive dimension by its
+nonzero identity, so \(P\) is monic of positive degree. The modulus of
+\(P\) attains its global minimum at some \(c\in\CC\), because the leading
+term makes the modulus grow without bound at infinity. If \(P(c)\ne0\),
+let \(d_kw^k\) be the lowest nonconstant term of \(P(c+w)/P(c)\).
+Choose \(w\) in polar coordinates with \(d_kw^k=-t\) for small positive
+\(t<1\). Each higher term is bounded in modulus by a constant times
+\(t^{1+1/k}\), since \(\abs w=(t/\abs{d_k})^{1/k}\).
+For sufficiently small \(t\), the modulus of the ratio is then at
+most \(1-t/2\), contradicting minimality. Thus \(P(c)=0\), so the
+linear map \(g\mapsto g\gg(f-c\one_{\funit})\) has a nonzero kernel
+vector \(g\). Its invertibility gives \(f=c\one_{\funit}\).
+
+If the power of \(s\) were zero, its two copy maps \(w_0,w_1\) would
+be endomorphisms of \(\funit\) by \dref{tensor-power}. Write
+\(w_b=c_b\one_{\funit}\) by the scalar conclusion. Neither coefficient
+can vanish, since \(w_b\gg\adj{w_b}=\one_{\funit}\ne0\) by
+\dref{unit-copies}. Conjugate linearity of the dagger and bilinearity
+of composition give \(w_0\gg\adj{w_1}=c_0\conj{c_1}\one_{\funit}\).
+A nonzero complex scalar times the nonzero unit identity is nonzero.
+The off-diagonal equation of \dref{unit-copies} requires this composite
+to vanish, a contradiction. Hence the power is positive.

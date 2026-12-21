@@ -1,0 +1,18 @@
+id = "star-hom-lift"
+title = "A star homomorphism of C*-algebras has preimages of the same norm"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.ForMathlib.StarHomLift"
+prover = ""
+reviewer = ""
+notes = '''The review of L42 §1 ("by the C*-quotient norm theorem for any surjective homomorphism onto B(K_l)") and the lower inclusion of §3. For a *-homomorphism φ of unital C*-algebras every element φ(a) of the range has a preimage x with ‖x‖ ≤ ‖φ(a)‖. Proof: with b = φ(a) and the continuous function h(t) = 1 for t ≤ ‖b‖², h(t) = ‖b‖/√t for t ≥ ‖b‖², put x = a h(a*a). Then φ(x) = b h(b*b) = b since the spectrum of b*b lies in [0, ‖b‖²] (functional calculus commutes with φ), and ‖x‖² = ‖h(a*a) a*a h(a*a)‖ = sup over the spectrum of t h(t)² ≤ ‖b‖². Consequences used downstream: the range of φ is norm closed; a surjective φ lifts the unit ball onto the unit ball. A general fact for ForMathlib.'''
+
+[[output]]
+name = "main"
+type = '''{A B : Type*} [CStarAlgebra A] [CStarAlgebra B] (φ : A →⋆ₐ[ℂ] B) (a : A) : ∃ x : A, φ x = φ a ∧ ‖x‖ ≤ ‖φ a‖'''
+statement = '''Let $\varphi\colon A\to B$ be a unital $*$-homomorphism of unital C*-algebras and $a\in A$. There is $x\in A$ with $\varphi(x)=\varphi(a)$ and $\norm{x}\le\norm{\varphi(a)}$.'''
+lean = "CftAnyons.StarAlgHom.exists_apply_eq_norm_le"
