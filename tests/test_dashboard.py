@@ -8,6 +8,7 @@ import unittest
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import dashboard  # noqa: E402
@@ -153,11 +154,143 @@ class TestTex(unittest.TestCase):
         self.assertEqual(t.html(r"$\norm{a_1}\le b$"), "‖<i>a</i><sub>1</sub>‖ ≤ <i>b</i>")
         self.assertEqual(t.html(r"$\frac{c}{12}n$"),
                          '<span class="fr"><span><i>c</i></span><span>12</span></span><i>n</i>')
+        self.assertEqual(t.html(r"Tr e^{-tD}"), "Tr e<sup>−<i>t</i><i>D</i></sup>")
         self.assertNotIn("<script", t.html(r"<script> $<script>$ \mathrm{<script>} \dref{<script>}"))
         self.assertIn("<code>\\unknown</code>", t.html(r"$\unknown x$"))
         self.assertEqual(t.html(r"\loop<"), r"\loop&lt;")
         for half in (r"$\norm{a", r"\frac{", "$x^", "}{"):
             t.html(half)
+
+
+class TestRoadmap(Case):
+    def setUp(self):
+        super().setUp()
+        self.road = self.root / "roadmap.toml"
+        self.road.write_text(r"""
+[[star]]
+id = "A1"
+statement = '$\RR$'
+[[item]]
+id = "foundations"
+star = "A1"
+group = "Inputs"
+kind = "definition"
+title = '$\RR$'
+note = 'Works over $\RR$ & <script>'
+coverage = "all"
+definitions = ["project", "mathlib"]
+truths = ["blessed"]
+[[item]]
+id = "lemma"
+star = "A1"
+group = "Results"
+kind = "result"
+title = "Mixed module statuses"
+coverage = "all"
+rows = ["L1"]
+modules = ["done"]
+needs = ["foundations"]
+[[item]]
+id = "planned"
+star = "A1"
+group = "Results"
+kind = "result"
+title = "Planned"
+coverage = "all"
+planned = ["future"]
+[[item]]
+id = "uncovered"
+star = "A1"
+group = "Results"
+kind = "result"
+title = "No coverage"
+coverage = "none"
+definitions = ["project"]
+[[item]]
+id = "started"
+star = "A1"
+group = "Results"
+kind = "result"
+title = "Coverage none, one planned module exists"
+coverage = "none"
+planned = ["done", "future"]
+[[item]]
+id = "explicit-part"
+star = "A1"
+group = "Results"
+kind = "result"
+title = "Some coverage"
+coverage = "part"
+modules = ["done"]
+[[item]]
+id = "pending"
+star = "A1"
+group = "Inputs"
+kind = "literature"
+title = "Pending inputs"
+coverage = "all"
+definitions = ["mathlib", "todo"]
+truths = ["candidate"]
+""")
+        for folder, table, column, values in (
+            ("definitions", "definition", "lean_status", ("project", "mathlib", "todo")),
+            ("truths", "truth", "status", ("blessed", "candidate")),
+        ):
+            (self.root / "db" / folder / "a.toml").write_text("".join(
+                f'[[{table}]]\nid = "{v}"\n{column} = "{v}"\n' for v in values))
+
+    def test_roadmap_resolution(self):
+        s, _, _ = self.state()
+        self.assertIn("ℝ", s["roadmap"]["stars"][0]["statement_html"])
+        items = s["roadmap"]["items"]
+        self.assertEqual([(i["id"], i["state"]) for i in items],
+                         [("foundations", "done"), ("lemma", "part"), ("planned", "missing"),
+                          ("uncovered", "missing"), ("started", "part"), ("explicit-part", "part"),
+                          ("pending", "part")])
+        started = next(i for i in items if i["id"] == "started")
+        self.assertEqual(([m["id"] for m in started["resolved_modules"]], started["planned"]), (["done"], ["future"]))
+        self.assertEqual(items[0]["title_html"], "ℝ")
+        self.assertIn("ℝ &amp; &lt;script&gt;", items[0]["note_html"])
+        self.assertEqual(items[0]["resolved_definitions"],
+                         [{"id": "project", "lean_status": "project"}, {"id": "mathlib", "lean_status": "mathlib"}])
+        self.assertEqual(items[0]["resolved_truths"], [{"id": "blessed", "status": "blessed"}])
+        self.assertEqual(items[1]["modules"], ["done"])
+        self.assertEqual([m["id"] for m in items[1]["resolved_modules"]],
+                         ["done", "bad", "base", "early", "late", "next"])
+        self.assertEqual(items[1]["resolved_modules"][0]["status"], "verified")
+
+    def test_register_counts_and_isolation(self):
+        claim = "x" * 170
+        register = (f"| A1 | {claim} | — | L1; L2 | reviewed | — |\n"
+                    "| L1 | Has modules | — | W4 | reviewed | — |\n"
+                    "| L2 | Unreviewed | — | — | source | — |\n"
+                    "| L3 | Outside the closure | — | — | reviewed | — |\n"
+                    "| W4 | Another series | — | — | reviewed | — |\n")
+        with patch.object(dashboard.upstream, "git", side_effect=["abc123\n", register]) as git:
+            s, _, _ = self.state()
+        git.assert_called_with("show", "abc123:research/README.md")
+        r = s["upstream_register"]
+        self.assertEqual(r["head"], "abc123")
+        self.assertEqual(r["series"][1], {"series": "L", "reviewed": 2, "with_module": 1,
+                                          "closures": {"A1": {"rows": 2, "with_module": 1}}})
+        self.assertEqual(r["total"], {"reviewed": 4, "with_module": 1,
+                                      "closures": {"A1": {"rows": 4, "with_module": 1}}})
+        self.assertEqual(r["closures"]["A1"][0],
+                         {"label": "A1", "status": "reviewed", "claim": "x" * 160, "depth": 0, "modules": []})
+        self.assertEqual(r["closures"]["A1"][-1]["depth"], 2)
+
+        with patch.object(dashboard.upstream, "git", side_effect=FileNotFoundError("upstream")):
+            s, _, _ = self.state()
+        self.assertIsNone(s["upstream_register"])
+        self.assertIsNotNone(s["roadmap"])
+        self.assertTrue(next(x for x in s["sources"] if x["name"] == "upstream register")["error"])
+
+        self.road.write_text("[[star]\n")
+        with patch.object(dashboard.upstream, "git", side_effect=["abc123\n", register]):
+            s, _, _ = self.state()
+        self.assertIsNone(s["roadmap"])
+        self.assertEqual(s["upstream_register"]["total"]["reviewed"], 4)
+        self.assertTrue(next(x for x in s["sources"] if x["name"] == "roadmap")["error"])
 
 
 class TestServer(Case):

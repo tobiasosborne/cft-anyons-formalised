@@ -78,6 +78,51 @@ class Check(unittest.TestCase):
     def test_good(self):
         self.assertEqual(self.errors(), "")
 
+    def test_roadmap(self):
+        roadmap = """
+[[star]]
+id = "L94"
+[[item]]
+id = "prerequisite"
+star = "L94"
+kind = "definition"
+coverage = "all"
+definitions = ["bank"]
+[[item]]
+id = "result"
+star = "L94"
+kind = "result"
+coverage = "part"
+needs = ["prerequisite"]
+rows = ["UnknownUpstreamRow"]
+modules = ["b"]
+planned = ["future"]
+truths = ["t"]
+"""
+        self.write("roadmap.toml", roadmap)
+        self.assertEqual(self.errors(), "")
+        for field, value, want in (
+            ('star = "L94"', 'star = "other"', "unknown star"),
+            ('kind = "result"', 'kind = "lemma"', "kind must be"),
+            ('coverage = "part"', 'coverage = "some"', "coverage must be"),
+            ('needs = ["prerequisite"]', 'needs = ["other"]', "unknown item other"),
+            ('modules = ["b"]', 'modules = ["other"]', "unknown module other"),
+            ('definitions = ["bank"]', 'definitions = ["other"]', "unknown definition other"),
+            ('truths = ["t"]', 'truths = ["other"]', "unknown truth other"),
+        ):
+            with self.subTest(field=field):
+                self.write("roadmap.toml", roadmap.replace(field, value))
+                errors = self.errors()
+                self.assertIn("roadmap.toml: item ", errors)
+                self.assertIn(want, errors)
+        self.write("roadmap.toml", roadmap.replace('planned = ["future"]', 'planned = ["a"]'))
+        self.assertEqual(self.errors(), "")
+        self.write("roadmap.toml", roadmap + roadmap)
+        self.assertIn("duplicate star id L94", self.errors())
+        self.assertIn("duplicate item id result", self.errors())
+        self.write("roadmap.toml", "[[star]\n")
+        self.assertIn("roadmap.toml:", self.errors())
+
     def test_text(self):
         for text, want in ((r"\mref{c.main}", "not a declared input"), (r"\dref{isometry}", "not a declared input"),
                            (r"\mathbb{R}", "raw"), (r"\lVert x", "banned spelling"),

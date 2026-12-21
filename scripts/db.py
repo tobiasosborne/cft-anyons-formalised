@@ -167,6 +167,54 @@ class DB:
                     if n not in self.signatures:
                         self.err(f"truth {t['id']}: no signature for {n}, run scripts/signatures.py")
 
+    def check_roadmap(self):
+        try:
+            roadmap = load(self.root / "roadmap.toml")
+        except FileNotFoundError:
+            return
+        except (OSError, ValueError) as e:
+            self.err(f"roadmap.toml: {e}")
+            return
+
+        def index(kind):
+            entries = roadmap.get(kind, [])
+            if not isinstance(entries, list):
+                self.err(f"roadmap.toml: {kind} must be an array of tables")
+                return {}
+            out = {}
+            for entry in entries:
+                rid = entry.get("id") if isinstance(entry, dict) else None
+                if not isinstance(rid, str) or not rid:
+                    self.err(f"roadmap.toml: {kind} needs an id")
+                    continue
+                if rid in out:
+                    self.err(f"roadmap.toml: duplicate {kind} id {rid}")
+                out[rid] = entry
+            return out
+
+        stars, items = index("star"), index("item")
+        references = (("needs", "item", items), ("modules", "module", self.modules),
+                      ("definitions", "definition", self.definitions), ("truths", "truth", self.truths),
+                      ("planned", "module", self.modules))
+        for rid, item in items.items():
+            at = f"roadmap.toml: item {rid}"
+            star = item.get("star")
+            if not isinstance(star, str) or star not in stars:
+                self.err(f"{at}: unknown star {star!r}")
+            for key, choices in (("kind", ("result", "definition", "literature")),
+                                 ("coverage", ("none", "part", "all"))):
+                if item.get(key) not in choices:
+                    self.err(f"{at}: {key} must be {', '.join(choices[:-1])} or {choices[-1]}")
+            for key, kind, entries in references:
+                refs = item.get(key, [])
+                if not isinstance(refs, list) or not all(isinstance(r, str) for r in refs):
+                    self.err(f"{at}: {key} must be an array of ids")
+                    continue
+                for ref in refs:
+                    # A planned id may exist already. It then counts as a module of the item.
+                    if key != "planned" and ref not in entries:
+                        self.err(f"{at}: unknown {kind} {ref}")
+
     def check_module(self, mid):
         m = self.modules[mid]
         st = m.get("status")
@@ -327,6 +375,7 @@ class DB:
 
     def check(self, derived=True):
         self.check_entries()
+        self.check_roadmap()
         for mid in self.modules:
             self.check_module(mid)
         order = self.order()
