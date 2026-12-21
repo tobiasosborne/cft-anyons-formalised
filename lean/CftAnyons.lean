@@ -33,6 +33,7 @@ import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
+import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FilteredDensity
 import CftAnyons.Defs.FilteredMode
