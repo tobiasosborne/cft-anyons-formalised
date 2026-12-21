@@ -1,6 +1,6 @@
 # Strands
 
-The advisor owns this file. Each strand has one orchestrator (Opus 5.5) per tranche. `dag.md` has the
+The advisor owns this file. Opus orchestrators run tranches in waves, see the rules below. `dag.md` has the
 status of every module. Upstream labels refer to the register `research/README.md` of cft-anyons.
 
 The upstream owner's guide `~/Projects/cft-anyons/notes/formalisation.md` (upstream commit d907147)
@@ -314,8 +314,8 @@ The dashboard (`scripts/dashboard.py`, see README) runs as the transient user un
 started again after a restart of the machine. It no longer counts the untracked hook folder `.claude/` of a checkout
 as uncommitted work, which had listed every merged branch as unmerged (44cda40).
 
-The helpers of the advisor for checking and merging a Lean branch (`showcheck.py`, `premerge.sh`, `regmerge.sh`)
-live in the session scratchpad and are lost with it; their text is in the session transcript. A Claude worktree has
+The helpers for checking and merging a Lean branch are tracked since 2026-12-21: `scripts/stcheck.py`,
+`scripts/premerge.sh` and `scripts/regmerge.sh` (`briefs/orchestrator.md`). A Claude worktree has
 an untracked `.claude/` folder from a hook, which the helpers ignore.
 
 State of the day before.
@@ -556,10 +556,10 @@ existing definitions and no new one.
   are widths ε⁰_k → 0 such that for every ε_k ≥ ε⁰_k with ε_k → 0 the averages j_k ∫ f_{ε_k}(t) U^k_t j_k* dt
   converge strongly to J J* on all of G. This is formula (4) without separability, and it is false for general
   filters, so it is stated for sequences.
-- averaged-probes (draft, 36 steps, not yet reviewed): probes B_k with a strong limit A on physical vectors, averaged over the width ε_k and
+- averaged-probes (verified, cd90308): probes B_k with a strong limit A on physical vectors, averaged over the width ε_k and
   then evolved, converge in full output uniformly on bounded times (formula (5)). The resolution enters as a
   hypothesis, so the concrete width of L57 §4 can be used instead of the one of time-resolution.
-- ground-correlations (open, interface 066e6e7): §5, the ground-state part. For a family that converges in full
+- ground-correlations (verified, 0fb24be): §5, the ground-state part. For a family that converges in full
   output, the expectations in the finite ground vectors converge to the vacuum expectations, uniformly in the
   parameter. The Gibbs correlations of §5 are the verified heat-trace.limit and need no module.
 - From the review of time-resolution: the adjoint of the average in (4) has the kernel u ↦ conj f(−u), while the
