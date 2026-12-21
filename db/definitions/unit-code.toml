@@ -68,7 +68,7 @@ term = "payload length of a sparse clock letter"
 statement = '''For a clock letter $a$ of the one-candidate clock on $N$ sites, the number of data registers it stores: none for the letters $P$ and $D_i$, $i+1$ for the collecting head $G_i$, and one for every other letter.'''
 notes = '''L15 §1–§2 and L41 §2: every letter object is a sum of units; the data registers carried by a letter. Used by sparse-clock-payload. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
 lean = "CftAnyons.UnitChart.payloadLength"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def payloadLength {N : ℕ} : ClockLetter Unit N → ℕ
   | .P _ | .D .. => 0
   | .G _ i .. => i + 1
@@ -81,7 +81,7 @@ term = "payloads of a sparse clock letter"
 statement = '''For a clock letter $a$ on $N=nR$ sites and a finite spin basis $V$, the payloads of $a$ are the assignments of an element of $V\cup\{\mathrm{blank}\}$ to each of its registers; for a collecting head $G_i$ only the assignments that are the first $i+1$ letters of a sparse word are allowed.'''
 notes = '''L15 §2 (prefix spaces of the collecting heads), L41 §2. The basis of the letter multiplicity space; in the ring each payload is one unit copy. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
 lean = "CftAnyons.UnitChart.Payload"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def Payload (n R : ℕ) (V : Type*) (a : ClockLetter Unit (n * R)) :=
   {x : Fin (payloadLength a) → Option V //
     match a, x with
@@ -96,7 +96,7 @@ term = "word fibre of the sparse unit clock"
 statement = '''For a clock word $w$ on $N=nR$ sites, the Euclidean space with orthonormal basis the families of payloads of the letters of $w$.'''
 notes = '''Instance of word-space: the letter part of the code of the ring over one clock word, ⊗_i ℂ^{payloads of w_i}. Defined for every word, legal or not. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
 lean = "CftAnyons.UnitChart.Fibre"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''abbrev Fibre (n R : ℕ) (V : Type*) [Fintype V] (w : Fin (n * R) → ClockLetter Unit (n * R)) :=
   EuclideanSpace ℂ (∀ i, Payload n R V (w i))'''
 uses = ["sparse-clock-payload", "word-space"]
@@ -107,7 +107,7 @@ term = "pair map of the sparse unit clock"
 statement = '''For clock words $u,w$ and a site $j$, the operator from the fibre of $u$ to that of $w$ that sends a basis vector $x$ to the sum of the basis vectors $y$ that agree with $x$ outside the pair $(j,j+1)$ and whose concatenated pair data equal those of $x$.'''
 notes = '''L14 §3, L15 §2: the move and hop maps preserve the ordered data of the pair they act on and fix the exterior. Used as β of the clock form (target-to-source inclusion) and as the hop maps. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
 lean = "CftAnyons.UnitChart.pairMap"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def pairMap {n R : ℕ} {V : Type*} [Fintype V]
     {u w : Fin (n * R) → ClockLetter Unit (n * R)} (j : Fin (n * R)) :
     Fibre n R V u →L[ℂ] Fibre n R V w :=
@@ -124,7 +124,7 @@ term = "program of the sparse unit clock"
 statement = '''For $\delta>0$, an operator $K$ on the data space and a clock word $w$, the operator on the fibre of $w$ that is $(Z/\delta^2)$ times the sum over the final collecting heads at sites $t$ of the matrix $\ip{S_N^{j}y}{K S_N^{j}x}$, $j=t+1$, between the stored data $x,y$ of the head, with the other payloads fixed; $Z=1+(2N-1)\delta^2$.'''
 notes = '''L41 (1): the head at t carries S_N^{-j} K' S_N^j for the mark j = t+1, read in stored order. K enters as the zero extension of K' on the final code. Lean draft scratch/unit-code/UnitChart.lean (unit-chart design 2026-12-21). Added by the orchestrator of the unit-code tranche.'''
 lean = "CftAnyons.UnitChart.program"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def program {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (δ : ℝ) (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V))
