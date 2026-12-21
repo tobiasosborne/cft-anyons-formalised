@@ -1,0 +1,131 @@
+\modulehead{neutral-chart-bridge}{The word fibres embed in the ring as its unit code}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category and let \(z=(a,e)\) be in its
+centre with unitary half-braiding. Give \(a\) and \(B\) standard
+solutions with duals \(a'\) and \(B'\). Let \(f\colon a\to\funit\)
+satisfy \(\ip ff=1\) in the trace form for \(a'\), and suppose each
+\(g\colon a\to\funit\) is a complex multiple of \(f\). Let \(\Lambda\)
+be a finite alphabet, let \(A(\lambda)\) be a finite payload set for
+each \(\lambda\in\Lambda\), and let \(I=\sum_{\lambda\in\Lambda}A(\lambda)\)
+be the set of pairs of a letter and its payload. Let
+\(b_i\colon\funit\to B\), \(i\in I\), be orthonormal copies of the unit.
+For \(M=1+m\), let \(H=\Kz{z}{M}\) be the ring Hilbert space with cell
+\(B\), and let \(P_j\) be the arc operator starting at \(j\in\ZZ\) of
+\((\one_B-\sum_i b_i\adj{b_i})\otimes\one_{\funit}\). For a letter
+word \(s\colon\upto M\to\Lambda\), let
+\(F_s=\ell^2(\prod_{i\in\upto M} A(s_i))\). For a pair word
+\(w\colon\upto M\to I\), let \(e_w\) be the coordinate vector of
+its payload assignment in the summand of its letter word, zero in
+every other summand. Let \(v_w\) be the word morphism for \(b\)
+of the length of \(w\), and let \(\sigma\) be \texttt{finRotate M}.
+
+\par\texttt{bridge}. There is a complex linear isometry
+\(J\colon\bigoplus_s F_s\to H\) with range \(\bigcap_j\ker P_j\).
+The \(P_j\) are pairwise commuting orthogonal projections.
+For every pair word \(w\) of length \(M\), \(Je_w=v_wf\) and
+\(UJe_w=Je_{w\circ\sigma^{-1}}\), where \(U\) is the ring rotation.
+For any \(h:k+r=M\), complex matrix \(t\) on pair words of length
+\(k\), and \(c\in\CC\), let
+\[
+ T=\sum_{p,q}t_{pq}v_q\adj{v_p}
+       +c\left(\one_{B^{\otimes k}}-\sum_p v_p\adj{v_p}\right).
+\]
+For each \(j\in\ZZ\) let \(G=\Place jT\), and let \(w(p,q)\) be
+the concatenation of the length-\(k\) word \(p\) and the length-\(r\)
+word \(q\), transported along \(h\) and precomposed with
+\(\sigma^{-j}\). Then \(G\) commutes with every \(P_l\) and
+\(GJe_{w(p,q)}=\sum_{p'}t_{pp'}Je_{w(p',q)}\) for all \(p,q\).
+\end{statement}
+\begin{proof}
+Write \(gf\) for first \(f\), then \(g\), and write
+\(\delta_{pq}\) for \(1\) if \(p=q\) and \(0\) otherwise.
+
+\step{1}{1} The vectors \(e_w\) are an orthonormal basis of
+\(\bigoplus_s F_s\).
+\pf Splitting each pair into its two entries identifies a pair word
+with a letter word and one payload in each letter's payload set.
+Pairing the entries back at each position is the inverse. In the
+orthogonal sum of \dref{word-space}, within each summand the vectors
+have distinct single nonzero coordinates of value one. They give
+all coordinates, so every vector is their finite linear combination.
+A summand with no payload assignments is zero.
+
+\step{1}{2} There is a complex linear isometry \(J\) with
+\(Je_w=v_wf\) for every \(w\).
+\pf Use the finite linear extension on the basis from
+\(\langle1\rangle1\). By \mref{unit-code-ring.orthonormal} with
+both input morphisms equal to \(f\), the inner product of two
+images is \(\delta_{ww'}\ip ff=\delta_{ww'}\), using the trace
+inner product of \dref{ring-hilbert-space}. Expanding the norm
+of a finite linear combination proves norm preservation, as in
+\dref{isometry}. The same formula defines the map from the zero
+space when the basis is empty.
+
+\step{1}{3} The \(P_j\) are pairwise commuting orthogonal projections
+and \(\ran J=\bigcap_j\ker P_j\).
+\pf Apply \mref{unit-code-sector.sector} to \(b\) and \(1+m=M\).
+It gives the projection and commutation assertions and identifies the
+joint kernel as the span of all \(v_wg\) with \(g\colon a\to\funit\).
+Each such morphism is a scalar multiple of \(v_wf\), by the
+hypothesis on \(f\) and linearity of composition, and the latter
+vectors are among the spanning vectors by taking \(g=f\).
+Their span is the range of the basis extension in \(\langle1\rangle2\).
+
+\step{1}{4} For every \(w\) of length \(M\),
+\(UJe_w=Je_{w\circ\sigma^{-1}}\).
+\pf Use \(\langle1\rangle2\) on both sides and apply
+\mref{unit-code-ring.rotation}. The bounded operator has the same
+action by \dref{ring-operator}.
+
+\step{1}{5} For arbitrary \(k+r=M\), \(t\) and \(c\) as in the
+statement, \(Tv_p=\sum_q t_{pq}v_q\) for every word \(p\) of length
+\(k\).
+\pf Use the following two substeps.
+
+\step{2}{1} For each length \(d\geq0\) and words \(p,q\) of
+length \(d\), \(\adj{v_q}v_p=\delta_{pq}\one_{\funit}\).
+\pf At zero both words are empty and both word morphisms are the
+identity by \dref{unit-word}. At a successor let \(p',q'\) denote
+the tails and let \(u=\lambda_{\funit}^{-1}\) be the inverse
+left unitor of the tensor unit. The recursion and dagger tensor
+law give
+\[
+ \adj{v_q}v_p=
+ \adj u\bigl((\adj{b_{q_0}}b_{p_0})\otimes
+              (\adj{v_{q'}}v_{p'})\bigr)u .
+\]
+The first factor is the identity for equal heads and zero otherwise
+by \dref{unit-copies}. The induction hypothesis does the same for
+the tails. Both factors are identities if the words agree, giving
+\(\adj u u=\one_{\funit}\) by unitarity of the unitor. If either
+factor vanishes, tensor bilinearity gives zero.
+
+\step{2}{2} For each length-\(k\) word \(p\),
+\((\sum_q v_q\adj{v_q})v_p=v_p\) and
+\((\sum_{s,q}t_{sq}v_q\adj{v_s})v_p=\sum_q t_{pq}v_q\).
+\pf Distribute composition over both sums. Step \(\langle2\rangle1\)
+leaves only the term with \(q=p\) in the first sum and only the
+terms with \(s=p\) in the second sum.
+
+\qedstep{2} \pf By \(\langle2\rangle2\) the complement term of
+\(T\) annihilates \(v_p\), leaving the second sum.
+
+\step{1}{6} With \(T\) as in \(\langle1\rangle5\), for every
+\(j,l\in\ZZ\), \(G P_l=P_l G\).
+\pf Apply \mref{unit-code-sector.gate} to \(b\), the same
+\(k+r=M\), \(t,c\), and starts \(j,l\).
+
+\step{1}{7} For each such \(T\) and \(j\), and every \(p,q\) of
+the indicated lengths, \(GJe_{w(p,q)}=\sum_{p'}t_{pp'}Je_{w(p',q)}\).
+\pf Step \(\langle1\rangle5\) supplies the matrix-action
+hypothesis of \mref{unit-code-ring.arc}. Apply it to \(p,q,j\)
+with \(f\) fixed. Its word is exactly the concatenation
+\texttt{Fin.append p q} precomposed with \texttt{Fin.cast h.symm}
+and then evaluated on the index shifted by \(\sigma^{-j}\).
+Replace the code vectors by the images from \(\langle1\rangle2\)
+and use \dref{ring-operator} to read the arc action as that of \(G\).
+
+\qedstep{1} \pf Steps \(\langle1\rangle2\)--\(\langle1\rangle4\),
+\(\langle1\rangle6\) and \(\langle1\rangle7\) give every
+assertion for the same \(J\).
+\end{proof}
