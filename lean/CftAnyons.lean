@@ -85,6 +85,7 @@ import CftAnyons.Defs.SmearedProbe
 import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
+import CftAnyons.Defs.SpectralMultiplier
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.StripGenerator
@@ -401,5 +402,6 @@ import CftAnyons.Results.Reconstruction.RefinementComplex
 import CftAnyons.Results.Reconstruction.RefinementGap
 import CftAnyons.Results.Reconstruction.RefinementHeat
 import CftAnyons.Results.Reconstruction.RefinementHeatStep
+import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
