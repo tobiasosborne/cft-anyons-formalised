@@ -19,7 +19,12 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [unit-code-ring](modules/unit-code-ring/module.toml) | Words of unit copies on the ring | L41, L14 | bend-unitary, ring-locality, ring-rotation-power, spherical-trace | none | accepted |
 | [lattice-annulus](modules/lattice-annulus/module.toml) | The punctured ring satisfies the hypotheses of the cyclic Hamiltonian and its factorisation | A2 | ring-locality, ring-rotation-power | none | verified |
 | [unit-code-sector](modules/unit-code-sector/module.toml) | The unused projections of the unit code on the ring | L41, L14 | lattice-annulus, ring-locality, unit-code-ring | none | accepted |
-| [all-puncture-lower-bound](modules/all-puncture-lower-bound/module.toml) | A lower bound of the ring energy common to all punctures | L42 | ring-locality, unit-code-ring, unit-code-sector | none | open |
+| [trace-norm](modules/trace-norm/module.toml) | The trace norm in finite dimension: duality, ideal property and positive operators | L8 | none | mathlib-selfadjoint-eigenbasis | verified |
+| [exp-perturbation](modules/exp-perturbation/module.toml) | Heat and unitary groups of two nearby self-adjoint operators, in trace norm and operator norm | L8 | trace-norm | mathlib-selfadjoint-eigenbasis | verified |
+| [effective-heat](modules/effective-heat/module.toml) | Heat and time evolution of an operator with a reducing effective band | L8 | exp-perturbation, trace-norm | mathlib-selfadjoint-eigenbasis | verified |
+| [reducing-sector](modules/reducing-sector/module.toml) | A reducing sector with high energy outside carries the heat | L10, L14 | effective-heat, trace-norm | none | verified (Lamport review waived) |
+| [unused-sector](modules/unused-sector/module.toml) | Unused summands cost the selector prefactor | L41, L14 | reducing-sector | none | verified |
+| [all-puncture-lower-bound](modules/all-puncture-lower-bound/module.toml) | A lower bound of the ring energy common to all punctures | L42 | ring-locality, unit-code-ring, unit-code-sector, unused-sector | none | open |
 | [alternating-register](modules/alternating-register/module.toml) | The alternating register suppresses returns in words of two Hamiltonians | L65 | none | none | verified (Lamport review waived) |
 | [anchored-completion](modules/anchored-completion/module.toml) | A banded isometry with ordered windows completes to a banded unitary after moving its slots | W9 | none | none | verified (Lamport review waived) |
 | [annulus-propagation](modules/annulus-propagation/module.toml) | A small one-step residual propagates to all positive times, derivatives and energy windows | A3 | none | mathlib-cfc-calculus, mathlib-selfadjoint-spectrum, mathlib-cfc-order, mathlib-cfc-exp, mathlib-weierstrass, mathlib-selfadjoint-eigenbasis, mathlib-parseval | verified |
@@ -31,7 +36,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [annulus-three-widths](modules/annulus-three-widths/module.toml) | Three annular widths converge to the prescribed values exactly when the states are asymptotically intertwined | A3 | none | none | verified |
 | [arc-lifts](modules/arc-lifts/module.toml) | Every proper arc is a turn arc, with nested lifts for compactly nested arcs | W36, L94 | none | none | open |
 | [strip-generator-calculus](modules/strip-generator-calculus/module.toml) | The generator of a strip through bounded functions | E1 | none | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-selfadjoint-spectrum, mathlib-weierstrass | verified |
-| [trace-norm](modules/trace-norm/module.toml) | The trace norm in finite dimension: duality, ideal property and positive operators | L8 | none | mathlib-selfadjoint-eigenbasis | verified |
 | [extended-trace-norm](modules/extended-trace-norm/module.toml) | The trace norm between Hilbert spaces of any dimension | L60 | trace-norm | mathlib-selfadjoint-eigenbasis, mathlib-trace-orthonormal-basis | verified |
 | [trace-in-bases](modules/trace-in-bases/module.toml) | Traces of positive and of trace class operators in orthonormal bases | L60 | extended-trace-norm, trace-norm | mathlib-trace-orthonormal-basis | verified |
 | [heat-functions](modules/heat-functions/module.toml) | Functions and real times of a heat limit | L60 | extended-trace-norm, strip-generator-calculus, trace-in-bases | mathlib-cfc-calculus, mathlib-weierstrass | verified |
@@ -80,7 +84,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [wot-compact-ball](modules/wot-compact-ball/module.toml) | The closed balls of the bounded operators are compact in the weak operator topology | L42 | none | mathlib-ultrafilter-lemma, mathlib-inner-product-inequalities, mathlib-wot-coefficients | verified |
 | [star-hom-lift](modules/star-hom-lift/module.toml) | A star homomorphism of C*-algebras has preimages of the same norm | L42 | none | mathlib-cstar-hom-calculus, mathlib-selfadjoint-real-spectrum-norm | verified |
 | [compression-closed](modules/compression-closed/module.toml) | The compression of a commutant by an isometry whose range projection lies in the set is a von Neumann algebra | L42 | kaplansky-density, star-hom-lift, wot-compact-ball | mathlib-inner-product-inequalities, mathlib-wot-coefficients | verified |
-| [exp-perturbation](modules/exp-perturbation/module.toml) | Heat and unitary groups of two nearby self-adjoint operators, in trace norm and operator norm | L8 | trace-norm | mathlib-selfadjoint-eigenbasis | verified |
 | [concrete-time-resolution](modules/concrete-time-resolution/module.toml) | A low band with a large gap gives the time resolution of width the inverse number of cells | L57 | exp-perturbation | mathlib-riemann-lebesgue, mathlib-selfadjoint-eigenbasis, mathlib-cfc-calculus, mathlib-rpow-real-calculus, mathlib-selfadjoint-spectrum | verified |
 | [covariant-polar-code](modules/covariant-polar-code/module.toml) | The polar correction of a truncated code is a covariant partial isometry close to the code | L40 | none | mathlib-cfc-calculus, mathlib-cfc-order | verified (Lamport review waived) |
 | [cutoff-bands](modules/cutoff-bands/module.toml) | Energy bands of a trace-class heat are finite-rank cutoffs with a bounded generator | L40 | extended-trace-norm, heat-bands | mathlib-cfc-calculus, mathlib-cfc-order, mathlib-cfc-exp, mathlib-cfc-commute-real, mathlib-rpow-real-calculus, mathlib-selfadjoint-spectrum, mathlib-dense-of-orthogonal-trivial | verified |
@@ -90,7 +93,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [domination-inequality](modules/domination-inequality/module.toml) | V1: the domination defect and the cost of preparing a positive operator from one vector bound each other | PR2 | none | mathlib-cfc-calculus, mathlib-cfc-order | verified |
 | [domination-test](modules/domination-test/module.toml) | V2: vanishing domination defect, preparation from one vector and separation by effects | PR2 | domination-inequality | mathlib-cfc-calculus, mathlib-cfc-exp | verified |
 | [dual-half-braiding](modules/dual-half-braiding/module.toml) | The dual of an object of the unitary centre | W18 | spherical-trace, standard-duals-exist | none | verified |
-| [effective-heat](modules/effective-heat/module.toml) | Heat and time evolution of an operator with a reducing effective band | L8 | exp-perturbation, trace-norm | mathlib-selfadjoint-eigenbasis | verified |
 | [eigenvalue-compression](modules/eigenvalue-compression/module.toml) | Ordered eigenvalues under the Loewner order and under compression, and the refinement step at the first power | PR95 | bottom-energies, spectral-gap | none | verified |
 | [eventual-support-algebra](modules/eventual-support-algebra/module.toml) | The compressions of the algebras of eventual inner supports are the local algebras of the net | L42 | compression-closed, wot-compact-ball | mathlib-wot-coefficients | accepted |
 | [filter-current](modules/filter-current/module.toml) | R17′: the time derivative of a filtered mode is a local current mode, exactly | R17 | none | none | verified |
@@ -145,7 +147,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [refinement-heat](modules/refinement-heat/module.toml) | The heat trace along a refinement chain: a bound uniform in the depth | PR95 | refinement-heat-step | none | verified |
 | [odd-power-refinement](modules/odd-power-refinement/module.toml) | A refinement inequality at an odd power gives the eigenvalue comparison, the gap and the heat bound of the first power | PR95 | eigenvalue-compression, ordered-eigenbasis, refinement-gap, refinement-heat | none | verified |
 | [principal-root](modules/principal-root/module.toml) | The principal root of a unitary | L15 | none | mathlib-cfc-calculus | verified (Lamport review waived) |
-| [reducing-sector](modules/reducing-sector/module.toml) | A reducing sector with high energy outside carries the heat | L10, L14 | effective-heat, trace-norm | none | verified (Lamport review waived) |
 | [offset-code](modules/offset-code/module.toml) | Removing the multiplicity of the offsets | L15 | principal-root, reducing-sector, trace-norm | none | verified (Lamport review waived) |
 | [rank-margin](modules/rank-margin/module.toml) | A refinement inequality at the first power propagates a bound on the number of low eigenvalues in a sector | PR95 | none | mathlib-selfadjoint-eigenbasis | verified |
 | [one-sided-comparison](modules/one-sided-comparison/module.toml) | The one-sided comparison of sector bottoms across a refinement step, and the bound on the mass from a slope estimate | PR108 | rank-margin | none | verified (Lamport review waived) |
@@ -205,7 +206,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [unit-chart](modules/unit-chart/module.toml) | The sparse unit clock satisfies the hypotheses of the selector chain | L41, L15, L14 | clock-words, sparse-code, unit-clock-code | none | accepted |
 | [unit-isotypic-unitary](modules/unit-isotypic-unitary/module.toml) | Unit copies extend to a unitary that fixes the rest | L41 | orthogonal-decomposition | none | accepted |
 | [unit-spin-lift](modules/unit-spin-lift/module.toml) | Spin matrices lift to code-preserving ring gates of the same norm | L41, L15 | lattice-annulus, ring-locality, spherical-trace, unit-code-ring | none | open |
-| [unused-sector](modules/unused-sector/module.toml) | Unused summands cost the selector prefactor | L41, L14 | reducing-sector | none | verified |
 | [vacuum-from-conjugate](modules/vacuum-from-conjugate/module.toml) | A sector, its conjugate and a single-cell transporter give a vacuum isometry | L76, L62 | none | none | verified (Lamport review waived) |
 | [vacuum-gns](modules/vacuum-gns/module.toml) | The vacuum states of the stages converge to the state of the limit vacuum, which is cyclic | L42 | ground-vector-limit, observable-limit-irreducible | none | verified (Lamport review waived) |
 | [wedge-pairs](modules/wedge-pairs/module.toml) | Adjacent pairs move through a wedge without a sign | W42 | none | mathlib-exterior-square-zero | verified |
@@ -223,6 +223,11 @@ graph BT
   unit-code-ring["unit-code-ring<br/>accepted"]
   lattice-annulus["lattice-annulus<br/>verified"]
   unit-code-sector["unit-code-sector<br/>accepted"]
+  trace-norm["trace-norm<br/>verified"]
+  exp-perturbation["exp-perturbation<br/>verified"]
+  effective-heat["effective-heat<br/>verified"]
+  reducing-sector["reducing-sector<br/>verified"]
+  unused-sector["unused-sector<br/>verified"]
   all-puncture-lower-bound["all-puncture-lower-bound<br/>open"]
   alternating-register["alternating-register<br/>verified"]
   anchored-completion["anchored-completion<br/>verified"]
@@ -235,7 +240,6 @@ graph BT
   annulus-three-widths["annulus-three-widths<br/>verified"]
   arc-lifts["arc-lifts<br/>open"]
   strip-generator-calculus["strip-generator-calculus<br/>verified"]
-  trace-norm["trace-norm<br/>verified"]
   extended-trace-norm["extended-trace-norm<br/>verified"]
   trace-in-bases["trace-in-bases<br/>verified"]
   heat-functions["heat-functions<br/>verified"]
@@ -284,7 +288,6 @@ graph BT
   wot-compact-ball["wot-compact-ball<br/>verified"]
   star-hom-lift["star-hom-lift<br/>verified"]
   compression-closed["compression-closed<br/>verified"]
-  exp-perturbation["exp-perturbation<br/>verified"]
   concrete-time-resolution["concrete-time-resolution<br/>verified"]
   covariant-polar-code["covariant-polar-code<br/>verified"]
   cutoff-bands["cutoff-bands<br/>verified"]
@@ -294,7 +297,6 @@ graph BT
   domination-inequality["domination-inequality<br/>verified"]
   domination-test["domination-test<br/>verified"]
   dual-half-braiding["dual-half-braiding<br/>verified"]
-  effective-heat["effective-heat<br/>verified"]
   eigenvalue-compression["eigenvalue-compression<br/>verified"]
   eventual-support-algebra["eventual-support-algebra<br/>accepted"]
   filter-current["filter-current<br/>verified"]
@@ -349,7 +351,6 @@ graph BT
   refinement-heat["refinement-heat<br/>verified"]
   odd-power-refinement["odd-power-refinement<br/>verified"]
   principal-root["principal-root<br/>verified"]
-  reducing-sector["reducing-sector<br/>verified"]
   offset-code["offset-code<br/>verified"]
   rank-margin["rank-margin<br/>verified"]
   one-sided-comparison["one-sided-comparison<br/>verified"]
@@ -409,7 +410,6 @@ graph BT
   unit-chart["unit-chart<br/>accepted"]
   unit-isotypic-unitary["unit-isotypic-unitary<br/>accepted"]
   unit-spin-lift["unit-spin-lift<br/>open"]
-  unused-sector["unused-sector<br/>verified"]
   vacuum-from-conjugate["vacuum-from-conjugate<br/>verified"]
   vacuum-gns["vacuum-gns<br/>verified"]
   wedge-pairs["wedge-pairs<br/>verified"]
@@ -435,9 +435,16 @@ graph BT
   lattice-annulus --> unit-code-sector
   ring-locality --> unit-code-sector
   unit-code-ring --> unit-code-sector
+  trace-norm --> exp-perturbation
+  exp-perturbation --> effective-heat
+  trace-norm --> effective-heat
+  effective-heat --> reducing-sector
+  trace-norm --> reducing-sector
+  reducing-sector --> unused-sector
   ring-locality --> all-puncture-lower-bound
   unit-code-ring --> all-puncture-lower-bound
   unit-code-sector --> all-puncture-lower-bound
+  unused-sector --> all-puncture-lower-bound
   annulus-propagation --> annulus-counterexamples
   lie-product --> layered-heat
   cyclic-hamiltonian --> annulus-heat
@@ -510,15 +517,12 @@ graph BT
   kaplansky-density --> compression-closed
   star-hom-lift --> compression-closed
   wot-compact-ball --> compression-closed
-  trace-norm --> exp-perturbation
   exp-perturbation --> concrete-time-resolution
   extended-trace-norm --> cutoff-bands
   heat-bands --> cutoff-bands
   domination-inequality --> domination-test
   spherical-trace --> dual-half-braiding
   standard-duals-exist --> dual-half-braiding
-  exp-perturbation --> effective-heat
-  trace-norm --> effective-heat
   bottom-energies --> eigenvalue-compression
   spectral-gap --> eigenvalue-compression
   compression-closed --> eventual-support-algebra
@@ -585,8 +589,6 @@ graph BT
   ordered-eigenbasis --> odd-power-refinement
   refinement-gap --> odd-power-refinement
   refinement-heat --> odd-power-refinement
-  effective-heat --> reducing-sector
-  trace-norm --> reducing-sector
   principal-root --> offset-code
   reducing-sector --> offset-code
   trace-norm --> offset-code
@@ -704,7 +706,6 @@ graph BT
   ring-locality --> unit-spin-lift
   spherical-trace --> unit-spin-lift
   unit-code-ring --> unit-spin-lift
-  reducing-sector --> unused-sector
   ground-vector-limit --> vacuum-gns
   observable-limit-irreducible --> vacuum-gns
 ```
