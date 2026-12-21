@@ -53,6 +53,7 @@ import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
 import CftAnyons.Defs.HasWeakLimit
 import CftAnyons.Defs.HeatLimit
+import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
@@ -131,6 +132,8 @@ import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CompletionOperator
+import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
@@ -220,12 +223,14 @@ import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
+import CftAnyons.ForMathlib.TensorProductDensity
 import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
+import CftAnyons.ForMathlib.WotCompactBall
 import CftAnyons.ForMathlib.ZModAddChar
 import CftAnyons.ForMathlib.ZModCircleAsymptotics
 import CftAnyons.ForMathlib.ZModCyclicDistance
@@ -274,6 +279,7 @@ import CftAnyons.Results.Carrier.TwoStageHeat
 import CftAnyons.Results.Carrier.UnitClockCode
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
+import CftAnyons.Results.Fusion.BankGathering
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.CyclicHamiltonian
