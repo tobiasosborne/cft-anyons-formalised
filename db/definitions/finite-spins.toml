@@ -32,7 +32,7 @@ id = "bin-gate"
 term = "gate on a run of bins"
 statement = '''On a ring of $m\ge1$ bins with word basis $(e_w)$, a gate of width $\ell$ consists of a run $\{j,\dots,j+s-1\}$ \dref{cyclic-arc} with $s\le\ell$ and a unitary \dref{unitary} supported on it \dref{bin-support}.'''
 lean = "CftAnyons.BinGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cyclic-arc", "unitary", "bin-support"]
 lean_form = '''structure BinGate {m : ℕ} [NeZero m] (b : HilbertBasis (ZMod m → β) ℂ E) (width : ℕ) where
   start : ZMod m
@@ -48,7 +48,7 @@ term = "local refinement circuit"
 statement = '''From a ring of $n$ bins with word basis over $\beta$ to a ring of $m=2n$ bins with word basis over $\beta'$, parent $p$ having the children $2p$ and $2p+1$. A local refinement circuit of depth $q$ and width $\ell$ consists of: for each parent $p$ a matrix $(c_p(a,x))_{a\in\beta,\,x\in\beta'^2}$ with orthonormal columns (an isometry $\ell^2(\beta)\to\ell^2(\beta')^{\otimes2}$); the operator $W$ with $\ip{e'_{w'}}{We_w}=\prod_pc_p(w_p,(w'_{2p},w'_{2p+1}))$, the product of these isometries; and a list of at most $q$ layers, each a list of gates of width $\ell$ \dref{bin-gate} on pairwise disjoint runs.'''
 notes = '''L39 §3 and L40 §2: one isometry per parent, then at most 16 layers of gates on at most 14 child bins. The circuit is data with its matrices, so that locality is visible; its operator is bin-circuit-operator. The generic circuit keeps depth and width as parameters; the two interfaces carry them as fields (ruling of 2026-12-21), and only the existence theorem of the code names 16 and 14.'''
 lean = "CftAnyons.BinCircuit"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bin-gate", "cyclic-arc", "isometry"]
 lean_form = '''structure BinCircuit (n m : ℕ) [NeZero n] [NeZero m] (hm : m = 2 * n)
     (bIn : HilbertBasis (ZMod n → β) ℂ E) (bOut : HilbertBasis (ZMod m → β') ℂ E')
@@ -69,7 +69,7 @@ id = "bin-circuit-operator"
 term = "operator of a local refinement circuit"
 statement = '''For a local refinement circuit \dref{bin-circuit}, the operator $G_q\cdots G_1W$, where $W$ is the product of the parent isometries and $G_i$ is the product of the gates of layer $i$ (they commute, their runs being disjoint).'''
 lean = "CftAnyons.BinCircuit.op"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bin-circuit"]
 lean_form = '''noncomputable def BinCircuit.op (C : BinCircuit n m hm bIn bOut depth width) : E →L[ℂ] E' :=
   (C.layers.map fun L ↦ (L.map BinGate.op).prod).reverse.prod ∘L C.pairOp'''
