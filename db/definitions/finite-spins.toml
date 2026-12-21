@@ -10,7 +10,7 @@ term = "operator supported on a set of bins"
 statement = '''Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\iota\to\beta$, and $A\subseteq\iota$. An operator $O\in\BH{E}$ is supported on $A$ if there is a function $f$ of two words on $A$ such that $\ip{e_w}{Oe_{w'}}=f(w|_A,w'|_A)$ when $w$ and $w'$ agree off $A$, and $\ip{e_w}{Oe_{w'}}=0$ otherwise. Under $E\cong\ell^2(\beta^A)\otimes\ell^2(\beta^{\iota\setminus A})$ (for finite $\iota$) this says $O=o\otimes\one$.'''
 notes = '''Matrix elements avoid a tensor product of infinitely many Hilbert spaces and fit any countable alphabet. The basis is part of the data: support is not invariant under a change of basis.'''
 lean = "CftAnyons.IsBinSupportedOn"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''def IsBinSupportedOn (b : HilbertBasis (ι → β) ℂ E) (A : Set ι) (O : E →L[ℂ] E) : Prop :=
   ∃ f : (A → β) → (A → β) → ℂ, ∀ w w' : ι → β,
@@ -22,7 +22,7 @@ term = "shift of a ring of bins"
 statement = '''Let $E$ have an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$. An operator $S\in\BH{E}$ is the shift of the bins if $Se_w=e_{w'}$ with $w'_i=w_{i-1}$ for every word $w$: the letter of bin $i$ moves to bin $i+1$. Such $S$ is unique and unitary.'''
 notes = '''Same direction as word-shift (whose words are indexed by Fin n, not ZMod n) and as cell-arc, where the rotation by 1/M moves cell j to cell j+1.'''
 lean = "CftAnyons.IsBinShift"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-shift", "cell-arc"]
 lean_form = '''def IsBinShift {n : ℕ} (b : HilbertBasis (ZMod n → β) ℂ E) (S : E →L[ℂ] E) : Prop :=
   ∀ w : ZMod n → β, S (b w) = b fun i ↦ w (i - 1)'''
@@ -32,7 +32,7 @@ id = "bin-gate"
 term = "gate on a run of bins"
 statement = '''On a ring of $m\ge1$ bins with word basis $(e_w)$, a gate of width $\ell$ consists of a run $\{j,\dots,j+s-1\}$ \dref{cyclic-arc} with $s\le\ell$ and a unitary \dref{unitary} supported on it \dref{bin-support}.'''
 lean = "CftAnyons.BinGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cyclic-arc", "unitary", "bin-support"]
 lean_form = '''structure BinGate {m : ℕ} [NeZero m] (b : HilbertBasis (ZMod m → β) ℂ E) (width : ℕ) where
   start : ZMod m
@@ -48,7 +48,7 @@ term = "local refinement circuit"
 statement = '''From a ring of $n$ bins with word basis over $\beta$ to a ring of $m=2n$ bins with word basis over $\beta'$, parent $p$ having the children $2p$ and $2p+1$. A local refinement circuit of depth $q$ and width $\ell$ consists of: for each parent $p$ a matrix $(c_p(a,x))_{a\in\beta,\,x\in\beta'^2}$ with orthonormal columns (an isometry $\ell^2(\beta)\to\ell^2(\beta')^{\otimes2}$); the operator $W$ with $\ip{e'_{w'}}{We_w}=\prod_pc_p(w_p,(w'_{2p},w'_{2p+1}))$, the product of these isometries; and a list of at most $q$ layers, each a list of gates of width $\ell$ \dref{bin-gate} on pairwise disjoint runs.'''
 notes = '''L39 §3 and L40 §2: one isometry per parent, then at most 16 layers of gates on at most 14 child bins. The circuit is data with its matrices, so that locality is visible; its operator is bin-circuit-operator. The generic circuit keeps depth and width as parameters; the two interfaces carry them as fields (ruling of 2026-12-21), and only the existence theorem of the code names 16 and 14.'''
 lean = "CftAnyons.BinCircuit"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bin-gate", "cyclic-arc", "isometry"]
 lean_form = '''structure BinCircuit (n m : ℕ) [NeZero n] [NeZero m] (hm : m = 2 * n)
     (bIn : HilbertBasis (ZMod n → β) ℂ E) (bOut : HilbertBasis (ZMod m → β') ℂ E')
@@ -69,7 +69,7 @@ id = "bin-circuit-operator"
 term = "operator of a local refinement circuit"
 statement = '''For a local refinement circuit \dref{bin-circuit}, the operator $G_q\cdots G_1W$, where $W$ is the product of the parent isometries and $G_i$ is the product of the gates of layer $i$ (they commute, their runs being disjoint).'''
 lean = "CftAnyons.BinCircuit.op"
-lean_status = "todo"
+lean_status = "project"
 uses = ["bin-circuit"]
 lean_form = '''noncomputable def BinCircuit.op (C : BinCircuit n m hm bIn bOut depth width) : E →L[ℂ] E' :=
   (C.layers.map fun L ↦ (L.map BinGate.op).prod).reverse.prod ∘L C.pairOp'''
@@ -79,7 +79,7 @@ id = "spin-word-space"
 term = "spin word space"
 statement = '''For $n,d\in\NN$, the space of complex functions on the words $w\colon\Zmod{n}\to\upto{d}$ with the standard inner product: a ring of $n$ spins with $d$ levels each.'''
 lean = "CftAnyons.SpinWords"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''abbrev SpinWords (n d : ℕ) := EuclideanSpace ℂ (ZMod n → Fin d)'''
 
@@ -88,7 +88,7 @@ id = "spin-word-basis"
 term = "word basis of the spin word space"
 statement = '''The orthonormal basis of the spin word space \dref{spin-word-space} by the indicator functions of the words.'''
 lean = "CftAnyons.spinWordBasis"
-lean_status = "todo"
+lean_status = "project"
 uses = ["spin-word-space"]
 lean_form = '''noncomputable abbrev spinWordBasis (n d : ℕ) [NeZero n] : HilbertBasis (ZMod n → Fin d) ℂ (SpinWords n d) :=
   (EuclideanSpace.basisFun (ZMod n → Fin d) ℂ).toHilbertBasis'''
@@ -99,7 +99,8 @@ term = "heat of a net with rotations"
 statement = '''For a complex Hilbert space $H$, a unit vector $\Omega$, a family of unitaries $R(x)$, $x\in\RR$, and $X\in\BH{H}$: $X$ is a heat for $(\Omega,R)$ if $0\le X\le\one$ \dref{loewner-order}, $X$ is injective, $X\Omega=\Omega$ and every $\xi$ with $X\xi=\xi$ is a multiple of $\Omega$, $\xtnorm{X^t}<\infty$ for every $t>0$ \dref{extended-trace-norm}, and $R(x)X=XR(x)$ for every $x$. In the source $X=\ee^{-D}$ for a nonnegative generator $D$ with $D\Omega=0$ (ruling 7); then $X^t=\ee^{-tD}$ for $t>0$ and $D=-\log X$ (strip-generator).'''
 notes = '''Does not need a net: the group laws, period one turn, continuity and covariance of R are circle-net-rotations, assumed separately by a consumer. Positivity of the rotation generator is not assumed (L38, L76 allow either sign). Finite trace at every t > 0 is "trace-class heat"; uniqueness of the fixed direction is the uniqueness of the vacuum as lowest-energy state. No normalisation of D by a central charge is part of the notion: that the heat implements cylinder time is a separate hypothesis of the full case (ruling of 2026-12-21, finding A of audits/2026-12-21-finite-spin-interfaces.md).'''
 lean = "CftAnyons.NetDynamics"
-lean_status = "todo"
+lean_status = "project"
+rules = "CftAnyons.Results.Nets.FiniteSpinsRules"
 uses = ["loewner-order", "extended-trace-norm", "unitary", "strip-generator", "circle-net-rotations"]
 lean_form = '''structure NetDynamics (Ω : H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop where
   norm_vacuum : ‖Ω‖ = 1
@@ -117,7 +118,7 @@ term = "cyclic vector code of a net"
 statement = '''For a net on the circle $A$ on $H$ \dref{circle-net} and unitaries $R(x)$: for every stage $k$, a ring of $n_k\ge1$ bins with $n_{k+1}=2n_k$, a countable alphabet $\beta_k$, a Hilbert space $\mathcal D_k$ with orthonormal basis indexed by the words $\Zmod{n_k}\to\beta_k$, its shift $S_k$ \dref{bin-shift}, an isometry \dref{isometry} $\mathcal T_k\colon H\to\mathcal D_k$ with $S_k\mathcal T_k=\mathcal T_kR(1/n_k)$, numbers $q$ and $\ell$ and a local refinement circuit $V_k$ from stage $k$ to $k+1$ of depth $q$ and width $\ell$ \dref{bin-circuit} with $\sum_k\norm{V_k\mathcal T_k-\mathcal T_{k+1}}<\infty$ \dref{bin-circuit-operator}; and for proper arcs $I$ compactly inside $J$ \dref{compactly-inside} and $a\in A(I)$, operators $b_k(a)\in\BH{\mathcal D_k}$ with $\norm{b_k(a)}\le\norm{a}$, $\adj{b_k(a)}=b_k(\adj a)$, $\norm{b_k(a)\mathcal T_k-\mathcal T_ka}\to0$, and eventually in $k$ supported \dref{bin-support} on a run of cells whose arc \dref{cell-arc} lies compactly inside $J$.'''
 notes = '''Exactly what L40 takes from L39 (§§1–4 there): the code, its covariance, the circuit with summable comparison errors, and the local lifts with full-output convergence. The probability space of random cuts and the Poisson bound stay inside L39 (bad-event-bound, poisson-tail). The lifts are indexed by the pair I ⋐ J; L39 builds them on the cells inside J. Rotations: R(1/n) shifts by one bin, the convention of cell-arc.'''
 lean = "CftAnyons.CyclicVectorCode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle-net", "unitary", "bin-shift", "isometry", "bin-circuit", "bin-circuit-operator", "compactly-inside", "bin-support", "cell-arc", "cyclic-arc"]
 lean_form = '''structure CyclicVectorCode (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) where
   n : ℕ → ℕ
@@ -154,7 +155,7 @@ term = "finite spin tower of a net"
 statement = '''For a net on the circle $A$ on $H$ \dref{circle-net}, unitaries $R(x)$ and a heat $X$ \dref{net-dynamics}: for every stage $k$, a ring of $n_k\ge1$ bins with $n_{k+1}=2n_k$ and $d_k\ge1$ letters per bin, the spin space $\mathcal S_k$ \dref{spin-word-space} with its word basis \dref{spin-word-basis} and shift $S_k$ \dref{bin-shift}; projections \dref{projection} $P_k$ of $H$ with $P_{k+1}P_k=P_k$, $P_k\to\one$ strongly and $P_k\Omega=\Omega$; operators $T_k\colon H\to\mathcal S_k$ with $\adj{T_k}T_k=P_k$ and $S_kT_k=T_kR(1/n_k)$; spin energies $0\le K_k\le c_k\one$ commuting with $S_k$, with $\ee^{-tK_k}=T_kX^t\adj{T_k}+\ee^{-tc_k}(\one-T_k\adj{T_k})$ for $t\ge0$ \dref{operator-exponential}, $\ee^{\ii tK_k}T_k=T_kU_t$ for real $t$ with $U_t$ the strip unitary of $X$ \dref{strip-unitary}, and $d_k^{n_k}\ee^{-tc_k}\to0$ for $t>0$; numbers $q$, $\ell$ and a local refinement circuit $V_k$ of depth $q$ and width $\ell$ \dref{bin-circuit} with $\sum_k\norm{V_kT_k-T_{k+1}P_k}<\infty$; and lifts $b_k(a)$ of $a\in A(I)$, $I$ compactly inside $J$, as in cyclic-vector-code, with $\norm{b_k(a)T_k\xi-T_ka\xi}\to0$ for every $\xi$.'''
 notes = '''What L41, L42 and L57 take from L40 (§§1–4 there), with ruling 7: the cutoffs are energy bands of X (cutoff-bands), and the momentum sentence of §4 is dropped. The spin space is concrete (EuclideanSpace on words), so a lattice consumer needs no transport. Strong rather than norm convergence of the lifts on the finite codes, as in L40 (5). The constants (16 layers, 14 bins, ε_k, p_k, δ_k, c_k) are recorded in the modules, not here.'''
 lean = "CftAnyons.FiniteSpinTower"
-lean_status = "todo"
+lean_status = "project"
 uses = ["spin-word-space", "spin-word-basis", "circle-net", "net-dynamics", "unitary", "bin-shift", "projection", "loewner-order", "operator-exponential", "strip-unitary", "bin-circuit", "bin-circuit-operator", "compactly-inside", "bin-support", "cell-arc", "cyclic-arc", "cyclic-vector-code"]
 lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) where
   n : ℕ → ℕ
@@ -202,9 +203,9 @@ lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary 
 id = "alphabet-projection"
 term = "projection onto the words of a sub-alphabet"
 statement = '''Let $E$ have an orthonormal basis $(e_w)$ indexed by the words $w\colon\iota\to\beta$, and $S\subseteq\beta$. The alphabet projection $Q_S$ is the orthogonal projection \dref{projection} onto the closed span of the $e_w$ with every letter $w_i$ in $S$. For finite $\iota$ it is $q_S^{\otimes\iota}$ with $q_S$ the projection of one bin onto the span of the letters in $S$.'''
-notes = '''L40 §1: the projection Q_k onto S_k^{⊗n} with the same subspace S_k at every bin; in the word model the subspace is spanned by a sub-alphabet. It commutes with the shift and compresses supported operators to supported operators (rules in bin-support's file).'''
+notes = '''L40 §1: the projection Q_k onto S_k^{⊗n} with the same subspace S_k at every bin; in the word model the subspace is spanned by a sub-alphabet. It commutes with the bin shift (rules in bin-support's file). Q_S O Q_S is not supported on A when O is (it acts as q_S on every other bin); compression keeps supports only through the chart of the sub-alphabet (alphabet-chart.compress).'''
 lean = "CftAnyons.alphabetProjection"
-lean_status = "todo"
+lean_status = "project"
 uses = ["projection", "bin-support"]
 lean_form = '''noncomputable def alphabetProjection (b : HilbertBasis (ι → β) ℂ E) (S : Set β) : E →L[ℂ] E :=
   (Submodule.span ℂ (b '' {w | ∀ i, w i ∈ S})).topologicalClosure.starProjection'''
