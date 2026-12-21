@@ -311,6 +311,7 @@ import CftAnyons.Results.Fusion.InverseTwistScalar
 import CftAnyons.Results.Fusion.LatticeAnnulus
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
+import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
