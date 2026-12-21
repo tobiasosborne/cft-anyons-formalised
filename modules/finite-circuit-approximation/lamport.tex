@@ -1,0 +1,105 @@
+\modulehead{finite-circuit-approximation}{A local refinement circuit restricted to a finite sub-alphabet is approximated by a finite circuit of the same shape}
+\begin{statement}
+\textup{(approx)} Let $n,m\ge1$ with $m=2n$. Let $E,E'$ be complex
+Hilbert spaces with orthonormal bases $(e_w)$ and $(e'_{w'})$ indexed by
+words over $\beta$ on $\Zmod{n}$ and over $\beta'$ on $\Zmod{m}$,
+respectively. Let $V$ be a local refinement circuit between these bases
+of depth bound $q$ and width bound $\ell$ (\dref{bin-circuit}).
+Let $S$ be the spin word space on $n$ bins with $d$ levels, let
+$\sigma\colon\upto{d}\to\beta$ be injective, and let $e\colon S\to E$ be
+bounded with $\adj{e}e=\one$ and $e\sv{v}=e_{\sigma\circ v}$ for every
+spin word $v$. Let $(G_j)$ be an increasing sequence of finite subsets
+of the countable alphabet $\beta'$ with union $\beta'$. For every $j$,
+let $\sigma'_j\colon\upto{d'_j}\to\beta'$ be injective with image $G_j$,
+let $S'_j$ be the spin word space on $m$ bins with $d'_j$ levels, and let
+$e'_j\colon S'_j\to E'$ be bounded with $\adj{{e'_j}}e'_j=\one$ and
+$e'_j\sv{w'}=e'_{\sigma'_j\circ w'}$ for every child spin word $w'$.
+Let $\varepsilon>0$. For all sufficiently large $j$ there is a local
+refinement circuit $L$ between the spin word bases of $S$ and $S'_j$ with
+depth bound $q$ and width bound $\ell$ and with $\norm{e'_jL-Ve}\le
+\varepsilon$, where $L$ and $V$ in the norm denote their circuit operators
+(\dref{bin-circuit-operator}).
+\end{statement}
+\begin{proof}
+Let $W_V$ be the parent operator of $V$. Keep the order of the gate list
+within each layer and reverse the list of layer products for multiplication,
+as in \dref{bin-circuit-operator}. Let $T$ be the resulting product of all
+gate operators on $E'$, so $V=T W_V$ as operators.
+
+\step{1}{1} For each gate occurrence $g$ of $V$, there is a sequence of
+spin gates $L_{g,j}$ of width bound $\ell$ with the same start and size
+as $g$. If $P_j=e'_j\adj{{e'_j}}$ and
+$U_{g,j}=e'_j L_{g,j}\adj{{e'_j}}+(\one-P_j)$, then
+$U_{g,j}\psi\to g\psi$ for every $\psi\in E'$.
+\pf Apply \mref{local-gate-approximation.gates} to $g$ with the given
+child basis, countability, exhaustion, enumerations and charts. Choose
+these sequences for each occurrence in the finite lists of
+\dref{bin-circuit}. In the operator formula use the operators of the
+gates.
+
+\step{1}{2} For every $j$, the lists obtained by replacing $g$ by
+$L_{g,j}$ satisfy the depth, width and disjointness conditions of
+\dref{bin-circuit}.
+\pf Replacement in order preserves the length of the layer list.
+The width is from $\langle1\rangle1$ and \dref{bin-gate}.
+Each run depends only on the start and size, so for each pair in one
+layer its disjointness is exactly the original disjointness by
+$\langle1\rangle1$. Empty layers and the empty list of layers stay empty.
+
+\step{1}{3} For every $j$, let $T_j$ be the product of the $L_{g,j}$
+operators and let $A_j$ be the product of the $U_{g,j}$, in the order
+used for $T$. Then $A_j$ is unitary,
+$A_j=e'_j T_j\adj{{e'_j}}+(\one-P_j)$, and $A_j e'_j=e'_j T_j$.
+\pf For fixed $j$ write $F(B)=e'_j B\adj{{e'_j}}+(\one-P_j)$ for an operator
+$B$ on $S'_j$. By the given isometry identity (\dref{isometry}),
+$P_j$ is the orthogonal projection onto $\ran{e'_j}$. Hence
+$(\one-P_j)e'_j=0$, $\adj{{e'_j}}(\one-P_j)=0$ and $(\one-P_j)^2=\one-P_j$.
+Expanding products gives $F(B)F(C)=F(BC)$ and $F(\one)=\one$.
+Also $F(B)e'_j=e'_j B$. On $\ran{e'_j}$, $F(B)$ transports $B$ along the
+isometry, and on the complementary subspace it is the identity.
+It is therefore unitary if $B$ is unitary (\dref{unitary}).
+Apply these identities to the finite ordered product of spin gates,
+including the identity for an empty product.
+
+\step{1}{4} For every $\psi\in E'$, $A_j\psi\to T\psi$.
+\pf For the empty product this is the constant sequence of identities.
+Add one factor on the left at a time. Each new ambient extended factor
+is unitary by the argument for $\langle1\rangle3$, with operator norm
+at most one even on a zero space. It converges strongly by
+$\langle1\rangle1$, and the product already joined converges strongly by
+induction. Apply \mref{strong-gate-approximation.comp} with bound $1$.
+This gives the claim in the order specified by \dref{bin-circuit-operator}.
+
+\step{1}{5} For all sufficiently large $j$,
+$\norm{(A_j-T) W_V e}\le\varepsilon/2$.
+\pf The range of $W_V e$ is finite dimensional because the spin word
+space $S$ has a finite basis (\dref{spin-word-space}, \dref{spin-word-basis}).
+By $\langle1\rangle4$ and \mref{uniform-subspace-cutoff.uniform}, the norm
+tends to zero. Use the positive radius $\varepsilon/2$.
+
+\step{1}{6} For all sufficiently large $j$, there are parent columns and
+an operator $W_j$ satisfying the parent fields for a spin circuit and
+$\norm{e'_j W_j-W_V e}\le\varepsilon/2$.
+\pf Apply \mref{pair-step-approximation.pair} with the given circuit,
+input and output charts, alphabet exhaustion, and $\varepsilon/2>0$.
+Its column sums and matrix formula are the parent fields in \dref{bin-circuit}.
+
+\step{1}{7} At any $j$ satisfying $\langle1\rangle5$ and $\langle1\rangle6$,
+the spin circuit $L$ with those parent data and the lists from
+$\langle1\rangle2$ satisfies the requested estimate.
+\pf The data form a circuit by \dref{bin-circuit}. Its operator is
+$T_j W_j$ by \dref{bin-circuit-operator}, so $\langle1\rangle3$ gives
+\[
+e'_j L - V e
+ = A_j(e'_j W_j-W_V e)+(A_j-T) W_V e .
+\]
+The norm of the first term is at most $\norm{e'_j W_j-W_V e}$
+since $\norm{A_j}\le1$. Use the triangle inequality and the two
+$\varepsilon/2$ bounds. When the old spin space is zero, the finite-range
+argument and estimate also apply with zero maps. At any stage with zero
+child spin space the extension acts as the identity on the ambient
+space, by $\langle1\rangle3$.
+
+\qedstep{1} \pf Both eventual conditions hold past the maximum of
+their thresholds, so $\langle1\rangle7$ applies for every such $j$.
+\end{proof}
