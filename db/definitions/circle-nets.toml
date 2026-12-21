@@ -124,3 +124,19 @@ lean_status = "todo"
 uses = ["proper-circle-arc", "circle-turn-point", "cyclic-arc", "cell-arc-symbol", "net-mobius-rotation"]
 lean_form = '''noncomputable def cellArc (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) : ProperArc :=
   ⟨circleTurnPoint '' Set.Ioo ((j.val : ℝ) / M) (((j.val + k : ℕ) : ℝ) / M), _⟩'''
+
+[[definition]]
+id = "von-neumann-algebra"
+term = "von Neumann algebra"
+statement = '''A von Neumann algebra on a complex Hilbert space $H$ is a unital subalgebra $M$ of $\BH{H}$ closed under adjoints with $\cmt{(\cmt{M})}=M$. Its commutant $\cmt{M}$ is again a von Neumann algebra, and $\cmt{(\cmt{M})}=M$.'''
+lean = "VonNeumannAlgebra"
+lean_status = "mathlib"
+uses = ["commutant", "bounded-operators"]
+
+[[definition]]
+id = "antiunitary"
+term = "antiunitary"
+statement = '''An antiunitary on a complex Hilbert space $H$ is a bijection $J\colon H\to H$ that is additive, conjugate-linear ($J(z\xi)=\bar z J\xi$) and isometric. For $X\in\BH{H}$ the operator $JXJ^{-1}$ is complex-linear and bounded, and $X\mapsto JXJ^{-1}$ is a bijective multiplicative map of $\BH{H}$ onto itself.'''
+lean = "LinearIsometryEquiv (starRingEnd ℂ), written H ≃ₗᵢ⋆[ℂ] H; JXJ⁻¹ is ((J : H →SL[starRingEnd ℂ] H).comp X).comp (J.symm : H →SL[starRingEnd ℂ] H)"
+lean_status = "mathlib"
+uses = ["bounded-operators", "conj"]

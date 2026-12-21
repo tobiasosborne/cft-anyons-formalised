@@ -1,0 +1,48 @@
+id = "vacuum-from-conjugate"
+title = "A sector, its conjugate and a single-cell transporter give a vacuum isometry"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L76", "L62"]
+source_files = ["research/rational-time-zero.md", "research/chiral-cells.md", "research/reviews/rational-time-zero.md", "research/reviews/chiral-cells.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.VacuumFromConjugate"
+prover = ""
+reviewer = ""
+notes = '''The last step of L76 §3 and of L62 §2 (continuum module 4 of briefs/l94-continuum.md), on abstract data.
+𝒜 stands for the quasilocal operators of the line net on the vacuum space H; λ for the pasted representation on K;
+ρ for a localised endomorphism equivalent to a summand of λ (S ∈ (ρ, λ)); η for a conjugate with R ∈ (id, ρη); T for
+the single-cell unitary u* of single-cell-transport with Tλ(a)T* = λ(η(a)). The maps λ, ρ, η are arbitrary functions
+on operators: no linearity, multiplicativity or normality is used. The only condition linking them is that η maps 𝒜
+into 𝒜, so that the intertwining relation of S applies to η(a). The source's order of composition is W = T*SR, as in
+the L62 review ("SR ∈ (id, λη)", then undo T); the review notes either order of X, X̄ works. The extension of the
+identity from the line to the circle (normality, inner continuity, strong additivity at infinity) is not part of this
+module. The argument is the source's three lines, at most 20 steps, no literature truth: review waived.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "isometry"
+type = '''(T : K →L[ℂ] K) (hT : T ∈ unitary (K →L[ℂ] K))
+    (S : H →L[ℂ] K) (hS : S.adjoint ∘L S = 1) (R : H →L[ℂ] H) (hR : R.adjoint ∘L R = 1) :
+    (star T ∘L S ∘L R).adjoint ∘L (star T ∘L S ∘L R) = 1'''
+statement = '''Let $H,K$ be complex Hilbert spaces, $T$ a unitary on $K$, $S\colon H\to K$ and $R\colon H\to H$ isometries. Then $W=T^*SR$ is an isometry $H\to K$.'''
+lean = "CftAnyons.vacuumFromConjugate_isometry"
+
+[[output]]
+name = "intertwiner"
+type = '''(𝒜 : Set (H →L[ℂ] H)) (lam : (H →L[ℂ] H) → (K →L[ℂ] K))
+    (ρ η : (H →L[ℂ] H) → (H →L[ℂ] H)) (hη : Set.MapsTo η 𝒜 𝒜)
+    (T : K →L[ℂ] K) (hT : T ∈ unitary (K →L[ℂ] K))
+    (hTlam : ∀ a ∈ 𝒜, T * lam a * star T = lam (η a))
+    (S : H →L[ℂ] K) (hSlam : ∀ a ∈ 𝒜, lam a ∘L S = S ∘L ρ a)
+    (R : H →L[ℂ] H) (hRρ : ∀ a ∈ 𝒜, ρ (η a) * R = R * a) :
+    ∀ a ∈ 𝒜, lam a ∘L (star T ∘L S ∘L R) = (star T ∘L S ∘L R) ∘L a'''
+statement = '''Let $H,K$ be complex Hilbert spaces, $\mathcal A\subseteq\BH{H}$ a set, $\lambda\colon\BH{H}\to\BH{K}$ and $\rho,\eta\colon\BH{H}\to\BH{H}$ maps with $\eta(\mathcal A)\subseteq\mathcal A$. Let $T$ be a unitary on $K$ with $T\lambda(a)T^*=\lambda(\eta(a))$, $S\colon H\to K$ bounded with $\lambda(a)S=S\rho(a)$, and $R\in\BH{H}$ with $\rho(\eta(a))R=Ra$, each for all $a\in\mathcal A$. Then $W=T^*SR$ satisfies $\lambda(a)W=Wa$ for every $a\in\mathcal A$.'''
+lean = "CftAnyons.vacuumFromConjugate_intertwiner"
