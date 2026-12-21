@@ -260,6 +260,7 @@ import CftAnyons.Results.Carrier.HoppingCompression
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
+import CftAnyons.Results.Carrier.NeutralChartBridge
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
@@ -293,10 +294,13 @@ import CftAnyons.Results.Carrier.UnitClockCode
 import CftAnyons.Results.Carrier.UnitCodeRing
 import CftAnyons.Results.Carrier.UnitCodeSector
 import CftAnyons.Results.Carrier.UnitIsotypicUnitary
+import CftAnyons.Results.Carrier.UnitSpinLift
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
 import CftAnyons.Results.Fusion.BankCutIndependence
+import CftAnyons.Results.Fusion.BankEmbedding
+import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.CyclicHamiltonian
@@ -312,6 +316,7 @@ import CftAnyons.Results.Fusion.InverseTwistScalar
 import CftAnyons.Results.Fusion.LatticeAnnulus
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
+import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
