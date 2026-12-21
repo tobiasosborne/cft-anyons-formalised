@@ -1,0 +1,154 @@
+\modulehead{unit-code-ring}{Words of unit copies on the ring}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category, let \(z=(a,e)\) be in its
+centre, and let \(v_b\colon\funit\to X\), \(b\in I\), be a family of
+morphisms. Let \(v_w\) be the morphism of \dref{unit-word} for a word
+\(w\colon\{0,\ldots,M-1\}\to I\).
+\par\texttt{orthonormal}. If \(v_b\) are orthonormal copies of the unit
+and \(a\) is paired with \(a'\), then for every \(M\geq 0\), every
+\(f,g\colon a\to\funit\) and all words \(w,w'\) of length \(M\),
+\(\ip{v_wf}{v_{w'}g}\) is \(\ip fg\) if \(w=w'\) and zero otherwise,
+using the trace forms of the two targets.
+\par\texttt{rotation}. If \(e\) is unitary and \(X\) has a standard
+solution with dual \(X'\), then for all \(M\geq 0\), all
+\(f\colon a\to\funit\) and all words \(w\) of length \(M\), the
+rotation \(U\) sends \(v_wf\) to \(v_{w'}f\), where
+\(w'=w\circ\sigma^{-1}\) and \(\sigma\) is \texttt{finRotate M}.
+\par\texttt{arc}. Under the hypotheses of \texttt{rotation}, let \(I\)
+be finite, \(k+n=M\), \(T\in\End{X^{\otimes k}}\), and
+\(Tv_u=\sum_{u'}t_{uu'}v_{u'}\) for all words \(u\) of length \(k\).
+Let \(w(u')\) be the word formed by concatenating \(u'\) with a fixed
+word \(r\) of length \(n\), transporting its indices to length \(M\),
+and precomposing with \(\sigma^{-j}\). In Lean the word is
+\texttt{Fin.append u' r} precomposed with \texttt{Fin.cast h.symm}
+and then evaluated on the index shifted by \(\sigma^{-j}\), where
+\(h\) is the equation \(k+n=M\). Then for all \(j\in\ZZ\) and
+\(f\colon a\to\funit\),
+\(T_{[j]}v_{w(u)}f=\sum_{u'}t_{uu'}v_{w(u')}f\).
+\end{statement}
+\begin{proof}
+Write \(gf\) for first \(f\), then \(g\). Let \(A_m=X^{\otimes m}\),
+let \(d=\lambda_{\funit}^{-1}\), and let \(r_{k,n}\) denote the
+regrouping of \dref{tensor-power-iso}. Let \(\mathrm{append}(u,r)\) denote
+\texttt{Fin.append} transported along \(k+n=M\).
+
+\step{1}{1} If \(v_b\) are orthonormal copies, then for every \(M\) and
+words \(w,w'\) of length \(M\), \(\adj{v_{w'}}v_w\) is
+\(\one_{\funit}\) if \(w=w'\) and zero otherwise.
+\pf Induct on \(M\). At zero both words are empty and both morphisms
+are identities by \dref{unit-word}. At a successor the dagger tensor
+law and interchange turn the composite into
+\(\adj d(\adj{v_{w'_0}}v_{w_0}\otimes
+\adj{v_{\mathrm{tail}(w')}}v_{\mathrm{tail}(w)})d\).
+Use \dref{unit-copies} for the first factor and the induction
+hypothesis for the second. If both pairs agree, \(\adj d d\) is the
+identity by unitarity of the unitor. Otherwise bilinearity gives zero.
+
+\step{1}{2} The output \texttt{orthonormal} holds.
+\pf In \dref{trace-form} the endomorphism traced on \(a\) is
+\(\adj f(\adj{v_w}v_{w'})g\). Step \(\langle1\rangle1\) makes it
+\(\adj f g\) or zero. The trace is linear from its defining composite.
+
+\step{1}{3} For arbitrary \(v_b\), \(k+n=M\), and words \(u,r\) of
+the indicated lengths, \(v_{\mathrm{append}(u,r)}=r_{k,n}(v_u\otimes v_r)d\).
+\pf Induct on \(k\), transporting along \(k+n=M\) so the target has
+length \(k+n\). The base is naturality of the left unitor, since
+\(v_u=\one_{\funit}\) by \dref{unit-word} and \(r_{0,n}\) is that
+unitor by \dref{tensor-power-iso}. At a successor, expand \(v_u\) as
+\((v_{u_0}\otimes v_{\mathrm{tail}(u)})d\). The associator in the
+recursion for \(r_{k,n}\) moves past the three word morphisms by
+naturality. Its action on the source of the three morphisms uses
+\(\alpha_{\funit,\funit,\funit}(d\otimes\one)d=(\one\otimes d)d\)
+by the unitor triangle. The induction hypothesis then gives the
+morphism for the concatenation of the tail and \(r\). The recursion
+of \dref{unit-word} restores the first letter.
+
+\step{1}{4} Under the hypotheses of \texttt{rotation}, for any object
+\(V\) and morphisms \(f\colon a\to\funit\), \(v\colon\funit\to X\),
+\(s\colon\funit\to V\), one has
+\(L_X((v\otimes s)df)=(s\otimes v)df\).
+\pf Use the following three substeps.
+
+\step{2}{1} The canonical unit pairing is standard, and with
+\(p=\transpose v\colon X'\to\funit\) and \(E_X=\adj{R_X}\) one has
+\(E_X(\one_{X'}\otimes v)=p\rho_{X'}\) and
+\(\lambda_X(p\otimes\one_X)R_X=v\).
+\pf The unit evaluation is \(\rho_{\funit}=\lambda_{\funit}\), its
+coevaluation is \(d\), and the pairing triangles follow from the
+unitor triangle. In \dref{standard-solution} the two unit trace
+composites reduce to the given endomorphism by naturality and
+unitarity of the unitors. Apply \mref{spherical-trace.transpose}
+with domain the standard unit and codomain \(X\). The evaluation
+identity gives the first equality by right unitor naturality. The
+cup identity gives \((p\otimes\one_X)R_X=(\one_{\funit}\otimes v)d\).
+Postcompose by \(\lambda_X\) and use left unitor naturality.
+In particular,
+\[
+ \lambda_X\bigl((E_X(\one_{X'}\otimes v)\rho_{X'}^{-1})\otimes\one_X\bigr)R_X=v.
+\]
+
+\step{2}{2} The transposed leg crosses the puncture via
+\((p\otimes\one_a)e_{X'}=e_{\funit}(\one_a\otimes p)\), with
+\(e_{\funit}=\lambda_a^{-1}\rho_a\).
+\pf The first equality is half-braiding naturality of
+\dref{unitary-half-braiding}. For the second, multiplicativity at two
+unit objects identifies the unit crossing with its square after
+conjugating by unitors. Invertibility makes that endomorphism the
+identity, yielding the specified unitors.
+
+\step{2}{3} The bend of \((v\otimes s)df\) reduces to \((s\otimes v)df\).
+\pf Suppress the canonical unitors and associators. In the definition
+of the bend in \dref{bend-equivalence}, interchange gathers the
+evaluation on the first input leg into \(E_X(\one_{X'}\otimes v)\).
+Use \(\langle2\rangle1\) to replace this by \(p\), and
+\(\langle2\rangle2\) to move \(p\) before the crossing. Thus the
+composite is
+\((s\otimes\one_X)(f\otimes p\otimes\one_X)(\one_a\otimes R_X)\).
+By interchange and the cup identity of \(\langle2\rangle1\), this is
+\((s\otimes v)f\) in the suppressed notation. The insertion of the
+two outgoing unit legs is \(d\) with the unitors restored.
+
+\qedstep{2} \pf Steps \(\langle2\rangle1\) and \(\langle2\rangle2\)
+give the two simplifications in \(\langle2\rangle3\).
+
+\step{1}{5} The output \texttt{rotation} holds.
+\pf At zero the rotation of \dref{ring-rotation} and the permutation
+of the empty index set are identities. For \(M=N+1\), apply
+\(\langle1\rangle4\) to the head and tail of \(w\) from \dref{unit-word}.
+The inverse rotation is this bend followed by \(\rho_X^{-1}\) on the
+last factor and then \(r_{N,1}\). For a singleton letter \(b\), its
+word morphism is \((v_b\otimes\one_{\funit})d=\rho_X^{-1}v_b\), by
+unitor naturality. Step \(\langle1\rangle3\) therefore identifies the
+result as the tail followed by the head. This word is
+\(w\circ\sigma\), since \(\sigma\) sends each nonlast index to its
+successor and the last index to zero, including the case \(M=1\).
+Apply \(U\) to the inverse-rotation identity for
+\(w\circ\sigma^{-1}\).
+
+\step{1}{6} For every integer \(j\), \(U^j(v_wf)=v_{w\circ\sigma^{-j}}f\).
+\pf For nonnegative exponents iterate \(\langle1\rangle5\), starting
+with the identity at zero. For negative exponents iterate the
+inverse-rotation formula from its proof.
+
+\step{1}{7} Under the hypotheses of \texttt{arc}, at start zero
+\(T_{[0]}v_{\mathrm{append}(u,r)}f=\sum_{u'}t_{uu'}v_{\mathrm{append}(u',r)}f\).
+\pf Use \mref{ring-locality.plain} with prefix length zero. The left
+unitor cancels by naturality, so this is postcomposition with
+\(r_{k,n}(T\otimes\one)r_{k,n}^{-1}\). Step \(\langle1\rangle3\)
+identifies the resulting morphism as \(r_{k,n}(Tv_u\otimes v_r)df\).
+Push the finite sum and scalars through the tensor and composition by
+linearity, and use \(\langle1\rangle3\) on each term. This argument
+also applies when \(k=0\), \(n=0\), or \(M=0\).
+
+\step{1}{8} The output \texttt{arc} holds for every \(j\in\ZZ\).
+\pf Iterate \mref{ring-locality.shift} in both directions, composing
+with the inverse rotation where needed, to get
+\(T_{[j]}=U^jT_{[0]}U^{-j}\) as in \dref{arc-operator}.
+By \(\langle1\rangle6\) the rightmost power sends \(v_{w(u)}f\) to
+\(v_{\mathrm{append}(u,r)}f\), since \(\sigma^{-j}\sigma^j\) is the identity.
+Use \(\langle1\rangle7\) and then use \(\langle1\rangle6\) on each
+summand, since \(U^j\) is linear.
+
+\qedstep{1} \pf Steps \(\langle1\rangle2\), \(\langle1\rangle5\), and
+\(\langle1\rangle8\) give the outputs.
+\end{proof}

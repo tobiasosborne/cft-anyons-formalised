@@ -1,0 +1,183 @@
+id = "unit-chart"
+title = "The sparse unit clock satisfies the hypotheses of the selector chain"
+kind = "lemma"
+strand = "carrier"
+status = "draft"
+rows = ["L41", "L15", "L14"]
+source_files = ["research/net-vector-lattice.md", "research/sparse-sweep.md", "research/mobile-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.UnitChart"
+prover = "GPT-6.2 Sol (high)"
+reviewer = ""
+notes = '''Lattice item 4 of briefs/l94-lattice.md §4.2, word-space half; the ring half is neutral-chart-bridge (split recorded
+here: the design proposal is modules/unit-chart/proposal.md, by GPT-6.2 Sol, 2026-12-21). The one-candidate clock of L14/L15
+on N = nR sites with unit letters: every letter carries data payloads (sparse-clock-payload), the word fibres are
+sparse-clock-word-fibre, moves and hops are the pair map, the program is sparse-clock-program with K the zero extension of a
+self-adjoint L on the final code X = T_N (L41 (1): the head of the mark at j carries S_N^{-j} K' S_N^j). Output chart: K1
+(hops are contractions), K5 with equal blocks K at every mark (doubt 14 (a) of the lattice reading: holds, proposal §Doubt 14),
+a clock-path-chart with F⁰ = M⁰ = G⁰ = ℂ, branch spaces the sparse prefix spaces Y_k = T_{k+2}, in physical data order on
+the code basis words (the chart repair of review 1 of sparse-selector-limit: mark-relative charts postcomposed with
+S_N^j ⊕ 1 on X ⊕ Xᗮ), K4 on ⋂_k Y_k with θ = p = 1, and K6 for the cyclic rotation U of decorated words with
+Sh = S_N on X and the identity on Xᗮ. K6 with the ambient shift on all of S is false (S_N need not preserve Y_0; proposal,
+obstruction for R = 2); L41 uses S_N only on the final code, so this is a correction of the lattice reading, not a gap
+upstream. K3 with σ = √2 is unit-clock-code.scalar. Doubt 14 (b) (mark register on a group's first block) holds: proposal.
+Large module: the prover may split it (chart and K4/K6; K1 and K5) and must say so. Reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "spaces"
+ref = "sparse-code.spaces"
+type = '''prefix nesting, final intersection X = T_N'''
+
+[[input]]
+kind = "module"
+name = "embedding"
+ref = "sparse-code.embedding"
+type = '''E₀ isometry onto X, T^R E₀ = E₀ S_n'''
+
+[[input]]
+kind = "module"
+name = "classify"
+ref = "clock-words.classify"
+type = '''the legal one-mark clock words are the path words'''
+
+[[input]]
+kind = "module"
+name = "moves"
+ref = "clock-words.moves"
+type = '''the clock moves between legal words'''
+
+[[input]]
+kind = "module"
+name = "scalar"
+ref = "unit-clock-code.scalar"
+type = '''K3 for the scalar endpoint, σ = √2'''
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload-length"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-pair-map"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-program"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[output]]
+name = "chart"
+type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V]
+    (hn : 2 ≤ n) (hR : 2 ≤ R) [Nonempty V] (δ : ℝ) (hδ : 0 < δ)
+    (L : sparsePrefixSpace n R V (n * R) →L[ℂ] sparsePrefixSpace n R V (n * R))
+    (hL : ∀ v w : sparsePrefixSpace n R V (n * R), ⟪v, L w⟫_ℂ = ⟪L v, w⟫_ℂ) :
+    let N := n * R
+    let W := Fin N → ClockLetter Unit N
+    let F := Fibre n R V
+    let S := EuclideanSpace ℂ (Fin N → Option V)
+    let X := sparsePrefixSpace n R V N
+    let Y : Fin (N - 1) → Submodule ℂ S := fun k ↦ sparsePrefixSpace n R V (k + 2)
+    let K := X.subtypeL ∘L L ∘L X.orthogonalProjectionOnto
+    let h : ∀ e : HopEdge Unit N, F e.src →L[ℂ] F e.tgt := fun e ↦ pairMap e.1.2.1
+    let κ : ∀ w : W, F w →L[ℂ] F w := program δ K
+    (∀ e, ‖h e‖ ≤ 1) ∧ (∀ w, IsSelfAdjoint (κ w)) ∧
+    ‖blockDiag κ‖ ≤ N * ((1 + ((N : ℝ) + (N - 1 : ℕ)) * δ ^ 2) / δ ^ 2) * ‖L‖ ∧
+    ∃ c : ClockPathChart (F := F) (M := fun e : MoveEdge Unit N ↦ F e.src) δ
+        (fun _ ↦ ContinuousLinearMap.id ℂ _) (fun e ↦ pairMap e.1.2.1) ()
+        ℂ ℂ ℂ S LinearIsometry.id LinearIsometry.id (N - 1) le_rfl Y,
+      (∀ (e : HopEdge Unit N) (j : Fin N), e.src = clockPathWord () j .idle →
+        ∀ v : ↥(⨅ k, Y k),
+        (blockOp e.src e.tgt (h e)
+          (PiLp.single 2 (clockPathWord () j .idle) ((c.idle j).symm ((1 : ℂ) ⊗ₜ (v : S)))))
+            (clockPathWord () (finRotate N j) .idle) =
+          (c.idle (finRotate N j)).symm ((1 : ℂ) ⊗ₜ (v : S))) ∧
+      (∀ (j : Fin N) (d : Fin N → Option V)
+        (x : ∀ i, Payload n R V (clockPathWord () j .idle i)),
+        EuclideanSpace.single d (1 : ℂ) ∈ X → (∀ i, List.ofFn (x i).1 = [d i]) →
+          c.idle j (EuclideanSpace.single x 1) = (1 : ℂ) ⊗ₜ EuclideanSpace.single d 1) ∧
+      (∀ j v v', ⟪c.kernelVec 1 1 j v', blockDiag κ (c.kernelVec 1 1 j v)⟫_ℂ = ⟪(v' : S), K v⟫_ℂ) ∧
+      ∃ (U : PiLp 2 F ≃ₗᵢ[ℂ] PiLp 2 F) (Sh : S ≃ₗᵢ[ℂ] S),
+        (∀ (w : W) (x : ∀ i, Payload n R V (w i)),
+          U (PiLp.single 2 w (EuclideanSpace.single x 1)) =
+            PiLp.single 2 (w ∘ (finRotate N).symm)
+              (EuclideanSpace.single (fun i ↦ x ((finRotate N).symm i)) (1 : ℂ))) ∧
+        (∀ v : X, Sh v = wordShift N (Option V) v) ∧
+        (∀ v : Xᗮ, Sh v = (v : S)) ∧
+        (∀ (j : Fin N) (v : S),
+          U (PiLp.single 2 (clockPathWord () j .idle) ((c.idle j).symm ((1 : ℂ) ⊗ₜ v))) =
+            PiLp.single 2 (clockPathWord () (finRotate N j) .idle)
+              ((c.idle (finRotate N j)).symm ((1 : ℂ) ⊗ₜ Sh v)))'''
+statement = '''Let $n,R\ge2$, $N=nR$, $V$ a nonempty finite spin basis, $S$ the data space on $N$ registers, $X=T_N$ the final sparse code, $Y_k=T_{k+2}$, $\delta>0$ and $L$ self-adjoint on $X$ with zero extension $K$. For the sparse unit clock with the pair maps as hops and the program of $K$: every hop is a contraction, every program block is self-adjoint, $\norm{\mathrm{blockDiag}\,\kappa}\le N(Z/\delta^2)\norm L$, and there is a clock path chart with branch spaces $Y_k$ which reads code basis words in physical order, satisfies K4 on $\bigcap_kY_k$ with $\theta=1$, K5 with $K_{\mathrm{pos},j}=K$ at every $j$, and K6 for the cyclic rotation of decorated words with the shift $S_N$ on $X$ and the identity on $X^\perp$.'''
+lean = "CftAnyons.UnitChart.sparse_chart"

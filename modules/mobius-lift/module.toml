@@ -2,13 +2,14 @@ id = "mobius-lift"
 title = "Lifts of Möbius transformations to the line: monotone, periodic and transitive on short intervals"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "d33936c12b83e20f052e2d910dc45d1ff9063e4c2d2c78ab0e602eb441798c7a"
 rows = ["W36"]
 source_files = ["research/dimer-conformal.md", "research/reviews/dimer-conformal.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.MobiusLift"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''W36 Lemma 6(2): "Möbius transformations act transitively on arcs. A lift maps Ĩ to a translate of the target by
 2πℤ, which a central rotation corrects, factor by factor." Made precise on the cover ℝ of the circle ℝ/2πℤ with the
 angle θ ↦ C⁻¹(e^{iθ}) of circle-turn-point. `monotone`: a lifted Möbius map is a strictly increasing surjection with
@@ -38,6 +39,10 @@ ref = "net-mobius-action"
 [[input]]
 kind = "definition"
 ref = "net-cayley"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
 
 [[output]]
 name = "monotone"
@@ -70,6 +75,8 @@ lean = "CftAnyons.isLiftedMobius_id"
 
 [[output]]
 name = "translate"
-type = '''(t : ℝ) : IsLiftedMobius (· + t)'''
-statement = '''Every translation $\theta\mapsto\theta+t$ of $\mathbb R$ is a lifted Möbius map \dref{lifted-mobius-map}; it lifts the rotation by $t$.'''
+type = '''(t : ℝ) :
+    IsLiftedMobius (· + t) ∧
+      ∀ θ, Circle.exp (θ + t) = netCayley (mobiusRot t • netCayley.symm (Circle.exp θ))'''
+statement = '''Every translation $\theta\mapsto\theta+t$ of $\mathbb R$ is a lifted Möbius map \dref{lifted-mobius-map}, and it lifts the rotation by $t$ \dref{net-mobius-rotation}: $e^{\ii(\theta+t)}=C(\NetRot{t}\cdot C^{-1}(e^{\ii\theta}))$.'''
 lean = "CftAnyons.isLiftedMobius_add"

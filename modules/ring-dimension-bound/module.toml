@@ -1,0 +1,39 @@
+id = "ring-dimension-bound"
+title = "The dimension of the ring grows at most exponentially"
+kind = "lemma"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "961a7700518e60689be89b2bd84253d4308dd3800c2b791552b642cfc01dfea5"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.RingDimensionBound"
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''Lattice item 3 of briefs/l94-lattice.md §4.2: dim Hom(F(z), Y^{⊗M}) ≤ c^M, used through unused-sector and
+sparse-selector-limit (the term log(2 + dim) in s_N). Ruling A2 of the advisor: the bound is stated as c^(M+1), so that M = 0
+needs no separate case (dim Hom(X, 1) may exceed 1). Proof idea: decompose Y orthogonally into simple summands
+(orthogonal-decomposition) and bound by induction on M with the finite fusion data; any c with dim Hom(X, Y^{⊗M}) ≤ c^(M+1)
+for every M suffices. Helper module, reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = '''X ≅ ⨁ simple summands with isometric inclusions resolving the identity'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "bound"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (X Y : C) :
+    ∃ c : ℕ, ∀ M : ℕ, Module.finrank ℂ (X ⟶ tensorPow Y M) ≤ c ^ (M + 1)'''
+statement = '''Let $\cat C$ be a unitary fusion category and $X,Y$ objects. There is a natural number $c$ with $\dimn{\Hom{X}{Y^{\otimes M}}}\le c^{M+1}$ for every $M$.'''
+lean = "CategoryTheory.exists_finrank_hom_tensorPow_le"

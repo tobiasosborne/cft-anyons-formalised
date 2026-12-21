@@ -19,6 +19,11 @@ the source.**
   with a prefactor.
 - §4.2 module 26 and §1.2: with $X=\bigoplus_ss$ the site of L48 needs rank at least two; in rank one
   $X=1^{\oplus2}$, as L48 §1 says.
+- Unit chart, "K6 with Sh $=S_N$" (found by the tranche unit-code, `modules/unit-chart/proposal.md`): on the whole
+  spin space this is false, because $S_N$ need not preserve the first sparse prefix space (with $R=2$ and data
+  active at $0$ and $N-1$, the prefix active–blank is allowed and its shift active–active is not). L41 uses $S_N$
+  only on the final code. K6 is stated with Sh $=S_N$ on the intersection of the prefix spaces and the identity on
+  its orthogonal complement.
 
 ---------------------------------------------------------------------------------------------------------------
 
