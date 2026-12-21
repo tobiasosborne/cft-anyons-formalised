@@ -67,6 +67,10 @@ Complex.isAlgClosed : IsAlgClosed ℂ
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
   [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A]
   [inst_9 : ContinuousFunctionalCalculus R A IsSelfAdjoint] {f : R → R} {a : A}, IsSelfAdjoint (cfc f a)
+## IsSelfAdjoint.coe_mem_spectrum_complex
+@IsSelfAdjoint.coe_mem_spectrum_complex : ∀ {A : Type u_1} [inst : TopologicalSpace A] [inst_1 : Ring A]
+  [inst_2 : StarRing A] [inst_3 : Algebra ℂ A] [ContinuousFunctionalCalculus ℂ A IsStarNormal] {a : A} {x : ℝ},
+  autoParam (IsSelfAdjoint a) IsSelfAdjoint.coe_mem_spectrum_complex._auto_1 → (↑x ∈ spectrum ℂ a ↔ x ∈ spectrum ℝ a)
 ## IsSelfAdjoint.mem_spectrum_eq_re
 @IsSelfAdjoint.mem_spectrum_eq_re : ∀ {A : Type u_1} [inst : CStarAlgebra A] {a : A},
   IsSelfAdjoint a → ∀ {z : ℂ}, z ∈ spectrum ℂ a → z = ↑z.re
@@ -212,6 +216,13 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
   [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p] (a : A),
   autoParam (p a) cfc_id._auto_1 → cfc id a = a
+## cfc_map_spectrum
+@cfc_map_spectrum : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
+  (f : R → R) (a : A),
+  autoParam (p a) cfc_map_spectrum._auto_1 →
+    autoParam (ContinuousOn f (spectrum R a)) cfc_map_spectrum._auto_3 → spectrum R (cfc f a) = f '' spectrum R a
 ## cfc_mul
 @cfc_mul : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
@@ -225,6 +236,11 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
   [ContinuousSqrt R] [StarOrderedRing R] [inst_8 : TopologicalSpace A] [inst_9 : Ring A] [inst_10 : StarRing A]
   [inst_11 : PartialOrder A] [StarOrderedRing A] [inst_13 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p]
   {f : R → R} {a : A}, (∀ x ∈ spectrum R a, 0 ≤ f x) → 0 ≤ cfc f a
+## cfc_one
+@cfc_one : ∀ (R : Type u_1) {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
+  [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
+  [inst_6 : Ring A] [inst_7 : StarRing A] [inst_8 : Algebra R A] [instCFC : ContinuousFunctionalCalculus R A p] (a : A),
+  autoParam (p a) _auto_256✝ → cfc 1 a = 1
 ## cfc_polynomial
 @cfc_polynomial : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]

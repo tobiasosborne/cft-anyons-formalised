@@ -1,0 +1,72 @@
+\modulehead{poisson-tail}{The Poisson failure probabilities and the comparison errors are summable}
+\begin{statement}
+For each $k\in\NN$, let $x$ be its image in $\RR$ and let
+$p_k=2\cdot32\cdot 2^k\ee^{-2(x+1)^2}$, with real base $2$.
+
+\textbf{sqrt.} $\displaystyle\sum_{k\in\NN}\sqrt{p_k}<\infty$.
+
+\textbf{delta.} Let $\varepsilon_k=(2^{-1})^{k+8}$ with real base
+$2^{-1}$ and let $\delta_k=3\varepsilon_k+2\varepsilon_{k+1}+2\sqrt{p_k}$,
+for each $k\in\NN$. Then $(\delta_k)_{k\in\NN}$ is summable.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} For each $k\in\NN$, with $x$ its image in $\RR$,
+$\sqrt{p_k}=8(\sqrt{2})^k\ee^{-(x+1)^2}$.
+\pf Let $y=8(\sqrt{2})^k\ee^{-(x+1)^2}\in\RR$.
+All factors are nonnegative by \texttt{Real.sqrt\_nonneg},
+\texttt{pow\_nonneg} and \texttt{Real.exp\_pos}. In $y\cdot y$,
+combine the two natural powers by \texttt{mul\_pow},
+then use $\sqrt{2}\sqrt{2}=2$ (\texttt{Real.mul\_self\_sqrt}).
+Combine the two exponential factors by \texttt{Real.exp\_add},
+using $-(x+1)^2-(x+1)^2=-2(x+1)^2$.
+The remaining factor $8\cdot8=2\cdot32$ gives $y\cdot y=p_k$.
+Apply \texttt{Real.sqrt\_mul\_self} to $y\ge0$.
+
+Let $r=\sqrt{2}/\ee\in\RR$.
+\step{1}{2} $0\le r<1$.
+\pf By \texttt{Real.sqrt\_lt'} at the positive real $2$,
+$\sqrt{2}<2$ follows from $2<2^2$.
+By \texttt{Real.add\_one\_le\_exp} at the real $1$, $2\le\ee$.
+Since $\ee>0$ (\texttt{Real.exp\_pos}), apply \texttt{div\_lt\_one}
+to $\sqrt{2}<\ee$ and \texttt{div\_nonneg} to $\sqrt{2}\ge0$
+(\texttt{Real.sqrt\_nonneg}) and $\ee\ge0$.
+
+\step{1}{3} For every $k\in\NN$, $0\le\sqrt{p_k}\le 8\ee^{-1}r^k$.
+\pf Let $x$ be the image of $k$ in $\RR$. Since $0\le x$
+(\texttt{Nat.cast\_nonneg}), $0\le x(x+1)=(x+1)^2-(x+1)$.
+Negate the resulting inequality and apply \texttt{Real.exp\_le\_exp}
+to get $\ee^{-(x+1)^2}\le\ee^{-(x+1)}$. Multiply by the nonnegative
+$8(\sqrt{2})^k$ in $\langle1\rangle1$ (\texttt{mul\_le\_mul\_of\_nonneg\_left}).
+By \texttt{Real.exp\_add} and \texttt{Real.exp\_nat\_mul} at $-1$,
+$\ee^{-(x+1)}=\ee^{-1}(\ee^{-1})^k$. Then \texttt{Real.exp\_neg}
+and \texttt{mul\_pow} give
+$8(\sqrt{2})^k\ee^{-(x+1)}=8\ee^{-1}r^k$.
+The lower bound is \texttt{Real.sqrt\_nonneg}. At $k=0$, $x=0$
+and both the term and the majorant equal $8\ee^{-1}$.
+
+\step{1}{4} $(\sqrt{p_k})_{k\in\NN}$ is summable.
+\pf By $\langle1\rangle2$, \texttt{summable\_geometric\_of\_lt\_one}
+applies to $r$. Multiply the resulting series by $8\ee^{-1}$
+using \texttt{Summable.mul\_left} and compare using
+$\langle1\rangle3$ and \texttt{Summable.of\_nonneg\_of\_le}.
+
+\step{1}{5} Both $(\varepsilon_k)_{k\in\NN}$ and
+$(\varepsilon_{k+1})_{k\in\NN}$ are summable.
+\pf Let $s=2^{-1}\in\RR$. Real arithmetic gives $0\le s<1$.
+Apply \texttt{summable\_geometric\_of\_lt\_one} to sum $(s^k)_{k\in\NN}$.
+For every $k\in\NN$, \texttt{pow\_add} gives
+$\varepsilon_k=s^8s^k$ and $\varepsilon_{k+1}=s^9s^k$, since
+$(k+1)+8=k+9$ in $\NN$. Apply \texttt{Summable.mul\_left}
+with coefficients $s^8$ and $s^9$.
+
+\step{1}{6} $(\delta_k)_{k\in\NN}$ is summable.
+\pf Multiply the summable series of $\langle1\rangle5$ by $3$
+and $2$, respectively, and the series of $\langle1\rangle4$ by $2$
+using \texttt{Summable.mul\_left}. Add twice using \texttt{Summable.add}
+to obtain the series with terms $\delta_k$.
+
+\qedstep{1}
+\pf Step $\langle1\rangle4$ gives \textbf{sqrt}, and step
+$\langle1\rangle6$ gives \textbf{delta}.
+\end{proof}

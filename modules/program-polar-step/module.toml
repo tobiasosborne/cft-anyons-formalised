@@ -2,13 +2,14 @@ id = "program-polar-step"
 title = "The last polar step: a low band of a perturbed program is close to the exact label inclusion"
 kind = "lemma"
 strand = "limits"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "a450b718f44f278eaefa6d6bb791551fd895fdb42f439bfe97c5c5efc755841a"
 rows = ["L57"]
 source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Limits.ProgramPolarStep"
 prover = "GPT-6.2 Sol (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''physical-time.md §4, "the last polar step explicitly", with the review's three-stage audit, items 2 and 3. In program coordinates A = A_0 + R with ‖R‖ ≤ η, A_0 L = L D_0 for the exact label inclusion L (an isometry), A_0 ≥ c on the complement of ran L, and the cutoff energies ‖D_0‖ ≤ s (the source's √c_k). Q is the spectral projection of A for eigenvalues at most c/2 and V the polar isometry of Q L.
 Positivity of c is needed: with c = s = η = 0 the projection Q is the identity and cannot have the rank of L (prover's counterexample).
 Constants. The source writes (c − √c − η)‖X‖ ≤ η, ‖V − L‖ = O(η/c) and a compression error (2√c + η)‖V − L‖ + η = O(η). Here, with 8(s + η) ≤ c: the Sylvester bound ‖(1 − Q)L‖ ≤ η/(c/2 − s) ≤ 8η/(3c) ≤ 1/3, polar-isometry.close gives ‖V − L‖ ≤ 6η/c, and V*AV − D_0 = (V − L)* A V + L* R V + D_0 L*(V − L) with ‖AQ‖ ≤ c/2 gives at most 5η. The bound ‖AQ‖ ≤ c/2 replaces the source's ‖AQ‖ ≤ √c + η, which needs the min-max principle; the cost is a constant. The rank of Q equals dim 𝒱: a vector of ran Q orthogonal to ran L would have energy at least c − η > c/2.
@@ -35,22 +36,26 @@ kind = "definition"
 ref = "self-adjoint"
 
 [[input]]
+kind = "truth"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[input]]
 kind = "module"
 name = "close"
 ref = "polar-isometry.close"
-type = '''‖(1 − Q)U‖ ≤ ε ≤ 1/2 ⇒ ‖polarIsometry U Q − U‖ ≤ 2ε'''
+type = '''U isometry, Q orthogonal projection, 0 ≤ ε ≤ 1/2, ‖(1 − Q)U‖ ≤ ε ⇒ ‖polarIsometry U Q − U‖ ≤ ε + ε²/(1 − ε²) ≤ 2ε'''
 
 [[input]]
 kind = "module"
 name = "isometry"
 ref = "polar-isometry.isometry"
-type = '''(polarIsometry U Q)* (polarIsometry U Q) = 1'''
+type = '''same setting as close ⇒ (polarIsometry U Q)* (polarIsometry U Q) = 1'''
 
 [[input]]
 kind = "module"
 name = "onto"
 ref = "polar-isometry.onto"
-type = '''finrank (range Q) = finrank K ⇒ polarIsometry U Q (polarIsometry U Q)* = Q'''
+type = '''same setting as close and finrank (range Q) = finrank K ⇒ polarIsometry U Q (polarIsometry U Q)* = Q'''
 
 [[output]]
 name = "main"
