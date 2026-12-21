@@ -10,6 +10,16 @@ Files read: `research/uniform-inverse.md` (L94) and review, `notes/inverse.md`, 
 `mobile-sweep.md` §3 (L14), `sparse-sweep.md` §§2–4 (L15) for the inputs. Not read in full: L7, L8, L10 (their
 coverage is taken from the module notes), L38, L39, L76, L62 (net side).
 
+**Errata (advisor, 2026-12-21), found by the review `audits/2026-12-21-unit-site.md`. They concern this reading, not
+the source.**
+- §4.2 module 2: an arc operator that preserves the all-code space need not commute with the local unused
+  projections (a swap of two identical blocks does not). The module requires commutation with the code projection
+  of each block.
+- §4.2 module 3: the bound $c^M$ fails at $M=0$ for a puncture with two unit copies. It is stated for $0<M$ or
+  with a prefactor.
+- §4.2 module 26 and §1.2: with $X=\bigoplus_ss$ the site of L48 needs rank at least two; in rank one
+  $X=1^{\oplus2}$, as L48 §1 says.
+
 ---------------------------------------------------------------------------------------------------------------
 
 ## 1. The rows
