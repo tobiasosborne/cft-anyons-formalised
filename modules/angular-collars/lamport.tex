@@ -1,0 +1,131 @@
+\modulehead{angular-collars}{Angular collars for bank refinement circuits}
+\begin{statement}
+\texttt{support}. Work in a unitary fusion category with a standard
+central pair \dref{central-solution}. Let the old ring consist of
+\(n\) parents of \(t>0\) microscopic sites and the new ring of
+\(2n\) children of \(s\) microscopic sites, with \(t\le 2s\).
+Put \(N=nt\) and \(M=2ns\). Let \(\iota\colon\NatFam{N}\to\NatFam{M}\)
+be the map defined by the cut-zero transport equation of
+\mref{bank-embedding.exists_unique} for the mask which retains
+the first \(t\) sites of each pair. The initial pair product
+consists of unitary elements of the whole child-pair algebras.
+It is followed by at most \(\mathrm{depth}\) layers, each a
+product of unitaries in the algebras of pairwise disjoint nonempty
+runs of at most \(\mathrm{width}\) children, aligned on the child
+grid. Let \(G\) be the total product, with earlier layers on the
+right and the pair product rightmost. Put
+\(d=\mathrm{depth}\,(\mathrm{width}-1)\), with natural subtraction.
+
+For a run of \(k>0\) parents beginning at the lift \(j\in\ZZ\),
+assume \(s(2k+2d)<M\). Let \(I\) be the old run of \(tk\) sites
+from \(tj\), and let \(J\) be the fine run of \(s(2k+2d)\) sites from
+\(s(2j-d)\), with starts taken modulo the respective ring sizes
+\dref{cyclic-arc}. For each \(A\in\ArcAlg{N}{I}\),
+\(G\iota(A)\adj G\in\ArcAlg{M}{J}\).
+The open cell arc of \(J\) is
+\(\TurnArc{j/n-d/(2n)}{(j+k)/n+d/(2n)}\).
+
+\par\texttt{rounding}. For \(n>0\) and \(a<b\) in \(\RR\), let
+\(l=\lfloor na\rfloor\), \(r=\lceil nb\rceil\), and
+\(c=1+d/2\), with \(d\) as above. Then \(l<r\),
+\(l/n\le a<b\le r/n\), and
+\[
+ a-c/n\le l/n-d/(2n),\qquad r/n+d/(2n)\le b+c/n .
+\]
+
+\par\texttt{tail}. If \(n_k>0\) and \(n_{k+1}=2n_k\) for all
+\(k\in\NN\), then for every \(c\ge0\) and \(k\) the series with terms
+\(c/n_{k+j}\) for \(j\ge0\) has sum \(2c/n_k\), which also bounds
+each of its initial partial sums.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The bank sends the old run algebra into that of the
+fine run of \(2sk\) sites from \(2sj\).
+\pf From \(0<t\le 2s\) and \(s(2k+2d)<2ns\) we have \(0<k<n\).
+Take \(b=(j+k)\bmod n\) with \(0\le b<n\) and cut the mask at
+\(2sb\). In its rotated word the final \(k\) pairs have length
+\(2sk\) and retained count \(tk\). The prefix has length \(2s(n-k)\)
+and retained count \(t(n-k)\). There are \(tb\) retained cells
+before the cut in the original mask. Thus
+\mref{bank-locality.locality} gives fine start \(2s(b+n-k)\)
+and old start \(t(b+n-k)\), with old length \(tk<N\).
+Since \(b+n-k\equiv j\) modulo \(n\), these are the required starts.
+
+\step{1}{2} Each pair gate preserves the fine window algebra of
+step 1, and so does their product.
+\pf The window comprises whole pairs, so a pair is contained in it or
+disjoint. For containment, \mref{natural-arc-algebra.mono} puts the
+gate in the window star algebra \dref{arc-subalgebra}, and products with
+the gate and its adjoint stay there. For disjointness,
+\mref{natural-arc-algebra.commute} and the unitary identities fix
+each operator in that algebra. Compose the conjugations.
+
+\step{1}{3} For any current window of children from \(p\) up to
+\(q\), excluding \(q\), a gate on \(g\) children meeting that window
+has its entire run inside the window extended by \(g-1\) children
+per end.
+\pf At a common microscopic site, choose representatives in the
+two lifted runs. They differ by a multiple of \(M\)
+\dref{cyclic-arc}. Shifting the gate by the corresponding multiple
+of \(2n\) child indices makes the representatives equal. Since both
+microscopic runs have endpoints on the child grid, the site then
+lies in one child \(h\) belonging to both runs. The gate starts at
+or after \(h-(g-1)\) and ends at or before \(h+g\). Since
+\(p\le h\le q-1\), its run is contained in the extended run after
+reducing indices modulo the ring.
+
+\step{1}{4} One later layer conjugates the current window
+algebra into the window extended by \(e=\mathrm{width}-1\) children
+per end, if that extended window is proper.
+\pf By pairwise disjointness and \mref{natural-arc-algebra.commute},
+move all gates disjoint from the current window to the right in the
+product. Their conjugation fixes the original element, using
+\mref{natural-arc-algebra.commute} and \dref{unitary}. Step 3
+places each remaining gate in the extended run because \(g-1\le e\).
+By \mref{natural-arc-algebra.mono}, the extended star algebra
+contains these gates as well as the original element. Closure under
+product and adjoint gives the claim, as in the one-gate argument
+\mref{natural-arc-algebra.gate}. If the width is zero there are no
+positive-width gates, and an empty layer has identity product.
+
+\step{1}{5} After \(r\) later layers the operator belongs to the
+window with child endpoints \(2j-re\) and \(2(j+k)+re\), and the
+final operator belongs to \(\ArcAlg{M}{J}\).
+\pf The case \(r=0\) is steps 1 and 2. At every induction step the
+next run has length at most \(s(2k+2d)\) sites, so it is proper and
+step 4 applies. For the last layer \(re\le d\); apply
+\mref{natural-arc-algebra.mono} to the inclusion in \(J\).
+The product order implements these successive conjugations because
+adjoint reverses multiplication.
+
+\step{1}{6} The cell arc of \(J\) has the claimed turn endpoints.
+\pf The two microscopic endpoints of the lifted run are
+\(s(2j-d)\) and \(s(2(j+k)+d)\). Divide by \(M=2ns\).
+The representative used by \dref{cell-arc} differs by a common
+integer turn at both ends, which does not change the image
+under \dref{circle-turn-point}.
+
+\step{1}{7} The rounded endpoints obey the inequalities of
+\texttt{rounding}.
+\pf The floor and ceiling inequalities give \(l\le na<nb\le r\),
+\(na-1\le l\), and \(r\le nb+1\). Divide by positive \(n\)
+and enlarge by \(d/(2n)\) per end. The combined allowance is
+\((1+d/2)/n\).
+
+\step{1}{8} The sum of the first \(m\) future allowances equals
+\(2c(1-2^{-m})/n_k\), and their series has sum \(2c/n_k\).
+\pf Induction in \(j\) gives \(n_{k+j}=2^j n_k\). Subtract half
+the sum of the first \(m\) terms of the resulting geometric
+progression from the sum itself, leaving
+\(c(1-2^{-m})/n_k\), also zero for \(m=0\). The formula bounds
+the partial sums by \(2c/n_k\) because \(c\ge0\). As \(m\) increases,
+\(2^{-m}\) tends to zero. Each finite subset of indices lies in an
+initial segment, so nonnegativity shows that the supremum of finite
+subset sums is the limit of the initial partial sums. Equivalently,
+once an initial segment has sum within a given tolerance, every
+finite superset has sum within that tolerance.
+
+\qedstep{1} \pf Steps 5 and 6 give \texttt{support}, step 7 gives
+\texttt{rounding}, and step 8 gives \texttt{tail}.
+\end{proof}
