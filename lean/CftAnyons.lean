@@ -24,6 +24,7 @@ import CftAnyons.Defs.Dagger.Linear
 import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
+import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
@@ -69,9 +70,11 @@ import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
 import CftAnyons.Defs.ProperArc
 import CftAnyons.Defs.ProtectedBandHamiltonian
+import CftAnyons.Defs.PunctureOffDiagonal
 import CftAnyons.Defs.QubitPrefixMatrix
 import CftAnyons.Defs.RankBoundedProjection
 import CftAnyons.Defs.RatioBank
+import CftAnyons.Defs.RefinementTower
 import CftAnyons.Defs.ReturnRegister
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
@@ -394,6 +397,7 @@ import CftAnyons.Results.Reconstruction.OverlapContinuity.Finite
 import CftAnyons.Results.Reconstruction.ParitySectorGap
 import CftAnyons.Results.Reconstruction.PurityGap
 import CftAnyons.Results.Reconstruction.RankMargin
+import CftAnyons.Results.Reconstruction.RefinementComplex
 import CftAnyons.Results.Reconstruction.RefinementGap
 import CftAnyons.Results.Reconstruction.RefinementHeat
 import CftAnyons.Results.Reconstruction.RefinementHeatStep
