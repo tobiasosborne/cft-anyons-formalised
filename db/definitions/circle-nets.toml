@@ -329,6 +329,60 @@ lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProd
 -- HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
 
 [[definition]]
+id = "hilbert-tensor-tmul"
+term = "elementary Hilbert tensor"
+statement = '''For $x\in E$ and $y\in F$, $x\otimes y\in\HTensor{E}{F}$ \dref{hilbert-tensor} is the image of the elementary tensor; $(x,y)\mapsto x\otimes y$ is a continuous bilinear map with $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ and $\norm{x\otimes y}=\norm{x}\norm{y}$.'''
+lean = "CftAnyons.HilbertTensor.tmul"
+lean_status = "project"
+uses = ["hilbert-tensor"]
+lean_form = '''def HilbertTensor.tmul : E →L[ℂ] F →L[ℂ] E ⊗̂ F'''
+
+[[definition]]
+id = "hilbert-tensor-assoc"
+term = "associator of Hilbert tensor products"
+statement = '''The unitary $\HTensor{(\HTensor{E}{F})}{G}\to\HTensor{E}{(\HTensor{F}{G})}$ \dref{hilbert-tensor} with $(x\otimes y)\otimes z\mapsto x\otimes(y\otimes z)$, natural for tensor products of operators \dref{operator-tensor}.'''
+lean = "CftAnyons.HilbertTensor.assoc"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul", "operator-tensor"]
+lean_form = '''def HilbertTensor.assoc : (E ⊗̂ F) ⊗̂ G ≃ₗᵢ[ℂ] E ⊗̂ (F ⊗̂ G)'''
+
+[[definition]]
+id = "hilbert-tensor-comm"
+term = "flip of a Hilbert tensor product"
+statement = '''The unitary $\HTensor{E}{F}\to\HTensor{F}{E}$ \dref{hilbert-tensor} with $x\otimes y\mapsto y\otimes x$, natural for tensor products of operators \dref{operator-tensor}.'''
+lean = "CftAnyons.HilbertTensor.comm"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul", "operator-tensor"]
+lean_form = '''def HilbertTensor.comm : E ⊗̂ F ≃ₗᵢ[ℂ] F ⊗̂ E'''
+
+[[definition]]
+id = "hilbert-tensor-lid"
+term = "left unitor of the Hilbert tensor product"
+statement = '''For a Hilbert space $E$, the unitary $\HTensor{\CC}{E}\to E$ \dref{hilbert-tensor} with $z\otimes x\mapsto zx$.'''
+lean = "CftAnyons.HilbertTensor.lid"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensor.lid [CompleteSpace E] : ℂ ⊗̂ E ≃ₗᵢ[ℂ] E'''
+
+[[definition]]
+id = "hilbert-tensor-rid"
+term = "right unitor of the Hilbert tensor product"
+statement = '''For a Hilbert space $E$, the unitary $\HTensor{E}{\CC}\to E$ \dref{hilbert-tensor} with $x\otimes z\mapsto zx$.'''
+lean = "CftAnyons.HilbertTensor.rid"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertTensor.rid [CompleteSpace E] : E ⊗̂ ℂ ≃ₗᵢ[ℂ] E'''
+
+[[definition]]
+id = "hilbert-tensor-basis"
+term = "product Hilbert basis"
+statement = '''For Hilbert bases $(b_i)_{i\in\iota}$ of $E$ and $(c_j)_{j\in\kappa}$ of $F$, the vectors $b_i\otimes c_j$, $(i,j)\in\iota\times\kappa$, form a Hilbert basis of $\HTensor{E}{F}$ \dref{hilbert-tensor}.'''
+lean = "HilbertBasis.tensor"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-tmul"]
+lean_form = '''def HilbertBasis.tensor (b : HilbertBasis ι ℂ E) (c : HilbertBasis κ ℂ F) : HilbertBasis (ι × κ) ℂ (E ⊗̂ F)'''
+
+[[definition]]
 id = "operator-tensor"
 term = "tensor product of bounded operators"
 statement = '''For bounded operators $a\colon E\to F$ and $b\colon G\to K$ between complex inner product spaces, $a\otimes b\colon\HTensor{E}{G}\to\HTensor{F}{K}$ \dref{hilbert-tensor} is the bounded operator with $(a\otimes b)(x\otimes y)=ax\otimes by$. Its norm is at most $\norm{a}\norm{b}$.'''
