@@ -321,7 +321,7 @@ term = "Hilbert tensor product"
 statement = '''For complex inner product spaces $E$ and $F$, the Hilbert tensor product $\HTensor{E}{F}$ is the completion of the algebraic tensor product $E\otimes F$ with the inner product $\ip{x\otimes y}{x'\otimes y'}=\ip{x}{x'}\ip{y}{y'}$ \dref{tensor-product-space}. It is a Hilbert space; $x\otimes y$ denotes the image of the elementary tensor, and the span of these is dense.'''
 notes = '''Advisor's ruling on scratch/nets/tensor-design.md (2026-12-21): the completion of Mathlib's TensorProduct.instInnerProductSpace (Analysis/InnerProductSpace/TensorProduct.lean). Basic API in Defs/HilbertTensor.lean: tmul as a continuous bilinear map, inner_tmul, norm_tmul, density of the span, extensionality on elementary tensors, the structural unitaries assoc, comm, lid, rid (≃ₗᵢ, extended from Mathlib's isometries), HilbertBasis.tensor indexed by ι × κ, and the sanity lemma ℂ ⊗̂ E ≃ E. A def with its instances given once, not an abbrev that inherits instances (ARCHITECTURE decision 7).'''
 lean = "CftAnyons.HilbertTensor"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-product-space", "inner", "complex"]
 lean_form = '''def HilbertTensor (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] : Type _ :=
   UniformSpace.Completion (E ⊗[ℂ] F)
@@ -334,7 +334,8 @@ term = "tensor product of bounded operators"
 statement = '''For bounded operators $a\colon E\to F$ and $b\colon G\to K$ between complex inner product spaces, $a\otimes b\colon\HTensor{E}{G}\to\HTensor{F}{K}$ \dref{hilbert-tensor} is the bounded operator with $(a\otimes b)(x\otimes y)=ax\otimes by$. Its norm is at most $\norm{a}\norm{b}$.'''
 notes = '''Extension of Mathlib's TensorProduct.mapL (norm_mapL_le) to the completions. API: map_tmul, map_comp, map_one, norm_map_le, adjoint_map ((a ⊗ b)† = a† ⊗ b†), preservation of isometries and unitaries, and naturality of assoc and comm.'''
 lean = "CftAnyons.HilbertTensor.map"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor", "bounded-operators"]
-lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : HilbertTensor E G →L[ℂ] HilbertTensor F K
+lean_form = '''def HilbertTensor.map (a : E →L[ℂ] F) (b : G →L[ℂ] K) : E ⊗̂ G →L[ℂ] F ⊗̂ K :=
+  (TensorProduct.mapL a b).completion
 -- with map a b (tmul x y) = tmul (a x) (b y)'''
