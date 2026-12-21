@@ -23,11 +23,11 @@ for l in t.splitlines():
 norm = lambda s: re.sub(r"\s+", " ", s).strip().replace("Module.finrank", "finrank")
 for o in m["output"]:
     leaf = o["lean"].split(".")[-1]
-    mm = re.search(r"^theorem %s\b" % re.escape(leaf), t, flags=re.M)
+    mm = re.search(r"^(?:private |protected )?theorem (?:[A-Za-z0-9_.]+\.)?%s(?![A-Za-z0-9_.'])" % re.escape(leaf), t, flags=re.M)
     if not mm: print("NOT FOUND", leaf); continue
     i = mm.start(); j = t.rfind("/--", 0, i)
     ks = [x for x in (t.find(":= by", i), t.find(":=\n", i)) if x > 0]
-    sig = norm(t[i + len("theorem " + leaf):min(ks)]); it = norm(o["type"])
+    sig = norm(t[mm.end():min(ks)]); it = norm(o["type"])
     tag = f"module: {mid}.{o['name']}" in t[j:i]
     if sig == it: print(f"EQUAL   {o['name']} tag={tag}")
     else:
