@@ -144,7 +144,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [mass-separation](modules/mass-separation/module.toml) | A small weighted refinement defect moves each sector bottom by little, and exact splittings then bound the mass | PR108 | none | mathlib-cfc-calculus, mathlib-selfadjoint-eigenbasis | verified |
 | [mass-functional](modules/mass-functional/module.toml) | The mass functional of a refinement step: its value on the defect, its weighted bound, its response to a deformation and its rank-one cocycles | PR108 | mass-separation | mathlib-cfc-calculus | verified (Lamport review waived) |
 | [mobius-lift](modules/mobius-lift/module.toml) | Lifts of Möbius transformations to the line: monotone, periodic and transitive on short intervals | W36 | none | none | verified |
-| [natural-arc-algebra](modules/natural-arc-algebra/module.toml) | Arc subalgebras of natural families: isotony, commutation and one gate | W18 | ring-locality | none | accepted |
+| [natural-arc-algebra](modules/natural-arc-algebra/module.toml) | Arc subalgebras of natural families: isotony, commutation and one gate | W18 | ring-locality, spherical-trace | none | accepted |
 | [neutral-chart-bridge](modules/neutral-chart-bridge/module.toml) | The word fibres embed in the ring as its unit code | L41, L14 | unit-code-ring, unit-code-sector | none | accepted |
 | [nonintegral-no-tower](modules/nonintegral-no-tower/module.toml) | A non-integral fusion ring has no infinite tower of full-support powers | K3 | fpdim-conjugate, fpdim-unique | mathlib-bounded-algebraic-integers-finite, mathlib-complex-algebraically-closed | verified |
 | [normal-extension](modules/normal-extension/module.toml) | Normal *-homomorphisms that agree on a generating set agree on the generated von Neumann algebra | L62, L76 | kaplansky-density | none | draft |
@@ -603,6 +603,7 @@ graph BT
   spectral-gap --> low-band-heat
   mass-separation --> mass-functional
   ring-locality --> natural-arc-algebra
+  spherical-trace --> natural-arc-algebra
   unit-code-ring --> neutral-chart-bridge
   unit-code-sector --> neutral-chart-bridge
   fpdim-conjugate --> nonintegral-no-tower

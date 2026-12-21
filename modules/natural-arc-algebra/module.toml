@@ -3,7 +3,7 @@ title = "Arc subalgebras of natural families: isotony, commutation and one gate"
 kind = "lemma"
 strand = "fusion"
 status = "accepted"
-accepted_sha256 = "e0761b25b552f6b8440d631c72cd8f1c491de437920ba389222092b9839566d6"
+accepted_sha256 = "77652ea54ad1cf7fd1bfc4afceb9c3d0a84f23abc05a2e72b12dd4bb19d792f2"
 rows = ["W18"]
 source_files = ["research/periodic-bank.md", "research/annulus-lattice.md"]
 source_commit = "a19ec78"
@@ -18,7 +18,7 @@ the arc of $m$ cells from $i$ into that of the arc of $m+2(g-1)$ cells from $i-(
 a start in $\ZZ/M$ (zero-based, \dref{cyclic-arc}) and a length, so arcs across the seam are included in all three outputs.
 Isotony needs the larger arc proper: on the full ring a rotated postcomposition is not a postcomposition. The layer count of
 item 7 is an induction on these outputs and belongs to the user (angular collars). Hypotheses on arcs are on the cell sets
-cyclicArc, not on cellArc; for nonempty proper runs, 0 < k < M, cyclicArc is the cell set of cellArc (cell-arc), and the length-zero cases use cyclicArc alone.'''
+cyclicArc, not on cellArc; for nonempty proper runs, 0 < k < M, cyclicArc is the cell set of cellArc (cell-arc), and the length-zero cases use cyclicArc alone. The input \mref{spherical-trace.cyclic} is used only by the Lean proof, through the rules file of the natural-family definitions; advisor ruling 2026-12-21: input added, statement and steps unchanged.'''
 
 [[input]]
 kind = "definition"
@@ -86,6 +86,12 @@ ref = "ring-locality.adjoint"
 type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
   (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
   traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
 
 [[output]]
 name = "mono"
