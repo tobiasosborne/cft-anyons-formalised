@@ -180,6 +180,16 @@ pace. Where each resumes:
 For the weekly audit: `BankGathering.lean` sets `backward.isDefEq.respectTransparency.types false` for the whole
 file, with a comment; the gate allows it.
 
+11:17: **the second theorem of the line is verified.** `finite-spin-tower-exists` (a945f21): a cyclic vector code of
+a net with the dynamics `NetDynamics` gives a `FiniteSpinTower` with the code's `n`, depth and width, whose cutoffs
+commute with every rotation and with the heat and whose penalties satisfy `n k ^ 2 ≤ c k`. All fourteen modules of
+finite-spins are verified; its orchestrator has ended. No orchestrator is running. Claude 83%, 0.7 points ahead of
+pace; the bank tranche resumes when the line has caught up. `bank-cut-independence` is verified (3786371). For the
+weekly audit, from the report of finite-spins: unused hypotheses kept in accepted interfaces (two fields of
+`NetDynamics`; completeness in `shift_comp_chart`; countability in the gate and pair steps; two isometry
+hypotheses of the pair step), and two helper files import `Defs/HilbertTensor` without listing its entries as
+inputs.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
