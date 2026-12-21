@@ -434,12 +434,12 @@ lean_form = '''def HilbertTensorPow.ptmul (x : Fin n → E) : HilbertTensorPow E
 [[definition]]
 id = "tensor-place"
 term = "operator placed on one tensor factor"
-statement = '''For $i\in\{0,\dots,n-1\}$ and a bounded operator $a$ on $E$, $\Place{i}{a}$ is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $\Place{i}{a}(x_0\otimes\dots\otimes x_{n-1})=x_0\otimes\dots\otimes ax_i\otimes\dots\otimes x_{n-1}$. The map $a\mapsto\Place{i}{a}$ is an injective unital $*$-homomorphism, normal on all bounded operators \dref{normal-map}, and operators placed on different factors commute.'''
-notes = '''This is the placement ι of single-cell-transport (L38 §2: the operator on copy x). For E = 0 injectivity fails trivially; the injectivity rule assumes E nontrivial.'''
+statement = '''For a Hilbert space $E$, $i\in\{0,\dots,n-1\}$ and a bounded operator $a$ on $E$, $\Place{i}{a}$ is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $\Place{i}{a}(x_0\otimes\dots\otimes x_{n-1})=x_0\otimes\dots\otimes ax_i\otimes\dots\otimes x_{n-1}$. The map $a\mapsto\Place{i}{a}$ is an injective unital $*$-homomorphism, normal on all bounded operators \dref{normal-map}, and operators placed on different factors commute.'''
+notes = '''This is the placement ι of single-cell-transport (L38 §2: the operator on copy x). E must be complete: the adjoint, hence the star structure of B(E), needs it (on c₀₀ ⊂ ℓ² the operator x ↦ ⟨v,x⟩e₀ with v ∉ c₀₀ has no adjoint; Lean worker, 2026-12-21). Placement is injective for every E (for E = 0 the source is a single point).'''
 lean = "CftAnyons.HilbertTensorPow.place"
 lean_status = "todo"
 uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "normal-map"]
-lean_form = '''def HilbertTensorPow.place (i : Fin n) : (E →L[ℂ] E) →⋆ₐ[ℂ] (HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n)'''
+lean_form = '''def HilbertTensorPow.place [CompleteSpace E] (i : Fin n) : (E →L[ℂ] E) →⋆ₐ[ℂ] (HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n)'''
 
 [[definition]]
 id = "tensor-permutation"
