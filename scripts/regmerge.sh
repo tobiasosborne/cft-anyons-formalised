@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 # usage: CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH CHECKED_SHA "LEAN BY" MODULE...
-# After the statement check (briefs/orchestrator.md) and scripts/premerge.sh: mark the modules verified on the
-# branch with `statements_checked = "CHECKER, date, CHECKED_SHA"`, merge the branch through the Lean gate
-# (scripts/merge-lean.sh, about eight minutes) and land the derived files. Redirect the output to a log and
-# look for "CHECK PASSED". CHECKER is whoever compared the statements.
+# After the statement check (briefs/orchestrator.md): bring the branch up to main (scripts/premerge.sh), mark
+# the modules verified on the branch with `statements_checked = "CHECKER, date, CHECKED_SHA"`, merge the branch
+# through the Lean gate (scripts/merge-lean.sh, about eight minutes) and land the derived files, all under the
+# landing lock. Redirect the output to a log and look for "CHECK PASSED". CHECKER is whoever compared the
+# statements. Allow twenty minutes: other merges may be ahead of yours.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 : "${CHECKER:?set CHECKER to the model that checked the statements}"
 branch="$1"; sha="$2"; by="$3"; shift 3
 W=$(git -C "$ROOT" worktree list | awk -v b="[$branch]" '$3==b {print $1}')
 [ -n "$W" ] || { echo "no worktree for $branch"; exit 1; }
+# One lock from here to the landing, so main cannot move between the last merge of main into the branch and
+# the merge of the branch. Several orchestrators share the checkout.
+exec {fd}>"$ROOT/.git/land.lock"
+flock -n "$fd" || { echo "regmerge.sh: waiting for the lock"; flock "$fd"; }
+export CFTAF_LOCKED=1
+"$ROOT/scripts/premerge.sh" "$branch" || { echo "premerge failed, nothing merged"; exit 1; }
 cd "$W"
-[ -z "$(git status --porcelain | grep -v "^?? .claude/")" ] || { echo "worktree dirty:"; git status --short; exit 1; }
-git merge --no-edit main >/dev/null 2>&1 || { echo "CONFLICT merging main into $branch:"; git status --short | grep -v '^[AM] ' ; exit 1; }
 for m in "$@"; do
 python3 - "$m" "$sha" "$CHECKER" <<'PY'
 import re, sys

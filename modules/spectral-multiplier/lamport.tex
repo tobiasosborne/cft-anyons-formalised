@@ -1,0 +1,306 @@
+\modulehead{spectral-multiplier}{Spectral multipliers of a pair of self-adjoint operators}
+\begin{statement}
+Let $K,K'$ be finite-dimensional complex inner product spaces, with the
+inner product conjugate linear in the first slot. Let $D\in\BH{K}$ and
+$D'\in\BH{K'}$, let $X,Y\colon K'\to K$ be linear, let
+$\varphi,\psi\colon\RR\to\CC$, and let $c\in\CC$. Write products of
+operators for composition and real scalars as complex scalars when
+acting on vectors or maps. Let $\specmult{\cdot}$ be the multiplier
+of $(D,D')$ (\dref{spectral-multiplier}).
+
+\textbf{eigenvector.} If $D,D'$ are self-adjoint (\dref{self-adjoint}),
+then for every $a,b\in\RR$, $\xi\in K$, $\xi'\in K'$ with
+$D\xi=a\xi$ and $D'\xi'=b\xi'$,
+$\ip{\xi}{\specmult{\varphi}(X)\xi'}=\varphi(a-b)\ip{\xi}{X\xi'}$.
+These pairings determine $\specmult{\varphi}(X)$ because the eigenvectors
+span. For $R$ in PR114.1 item 1 the factor is $\eta(a-b)$.
+
+\textbf{linear.} $\specmult{\varphi}(cX+Y)=c\,\specmult{\varphi}(X)+\specmult{\varphi}(Y)$.
+
+\textbf{linear\_function.} $\specmult{c\varphi+\psi}(X)=c\,\specmult{\varphi}(X)+\specmult{\psi}(X)$,
+with pointwise operations on functions.
+
+\textbf{one.} If $D,D'$ are self-adjoint, then $\specmult{1}(X)=X$,
+where $1$ is the constant function.
+
+\textbf{product.} $\specmult{\varphi}(\specmult{\psi}(X))=\specmult{\varphi\psi}(X)$.
+
+\textbf{commutator.} $D\specmult{\varphi}(X)-\specmult{\varphi}(X)D'=
+\specmult{\theta}(X)$, where $\theta(w)=w\varphi(w)$ for every $w\in\RR$.
+
+\textbf{intertwiner.} $\specmult{\varphi}(DX-XD')=\specmult{\theta}(X)$
+for the same $\theta$. Together with \textbf{commutator} this gives
+commutation with the map $X\mapsto DX-XD'$.
+
+\textbf{adjoint.} $\adj{(\specmult{\varphi}(X))}=\specmult{\tilde\varphi}'(\adj{X})$,
+where $\tilde\varphi(w)=\conj{\varphi(-w)}$ and $\specmult{\cdot}'$ is the
+multiplier of $(D',D)$. A real odd $\varphi$, as $g$ in PR114, gives
+$\tilde\varphi=-\varphi$.
+
+\textbf{weights.} For every $f,f'\colon\RR\to\RR$,
+$\specmult{\varphi}(f(D)Xf'(D'))=f(D)\specmult{\varphi}(X)f'(D')$,
+with values of the real continuous functional calculus
+(\tref{mathlib-cfc-calculus}).
+
+\textbf{commuting.} For every $P\in\BH{K}$, $P'\in\BH{K'}$ with
+$PD=DP$ and $P'D'=D'P'$,
+$\specmult{\varphi}(PXP')=P\specmult{\varphi}(X)P'$.
+For puncture projections commuting with the respective operators this
+gives commutation with the off-block part (\dref{puncture-off-diagonal}).
+
+\textbf{homotopy.} Suppose $D,D'$ are self-adjoint and let $\eta,g\colon\RR\to\CC$
+satisfy $wg(w)=1-\eta(w)$ for every $w\in\RR$. Let $s=\specmult{g}$ and
+$R=\specmult{\eta}$. Then $Ds(X)-s(X)D'=X-R(X)$ and
+$s(DX-XD')=X-R(X)$. For a linear $V\colon K'\to K$ and $E=DV-VD'$
+this gives $V-s(E)=R(V)$.
+\end{statement}
+
+\begin{proof}
+For each $u\in\RR$, let $\chi_u$ be the indicator of $\{u\}$,
+and let $P_u=\chi_u(D)$ and $P'_u=\chi_u(D')$ as in
+\dref{spectral-multiplier}. The defining sum in Lean is an outer
+finite-support sum (finsum) over the left level of an inner finsum over
+the right level.
+
+\step{1}{1} If $D$ or $D'$ fails to be self-adjoint, all eight outputs
+without self-adjointness hypotheses hold.
+\pf Assume the stated failure throughout the substeps.
+
+\step{2}{1} For every multiplier function and every input map,
+both the multiplier for $(D,D')$ and the multiplier for $(D',D)$ give zero.
+\pf The calculus at an operator failing its predicate is zero
+(\tref{mathlib-cfc-not-predicate}, also the zero convention
+in \dref{spectral-multiplier}). Thus if $D$ fails, $P_a=0$ for every $a$,
+and if $D'$ fails, $P'_b=0$ for every $b$. Every summand for either order
+has the corresponding zero factor. Each inner finsum and then the outer
+finsum has empty support and equals zero.
+
+\step{2}{2} \textbf{linear} holds for every $c,\varphi,X,Y$.
+\pf By $\langle2\rangle1$ the left side is zero and the right side is $c0+0=0$.
+
+\step{2}{3} \textbf{linear\_function} holds for every $c,\varphi,\psi,X$.
+\pf By $\langle2\rangle1$ the multiplier for $c\varphi+\psi$ is zero and
+the right side is $c0+0=0$.
+
+\step{2}{4} \textbf{product} holds for every $\varphi,\psi,X$.
+\pf By $\langle2\rangle1$ the outer multiplier on the left gives zero
+and the multiplier for $\varphi\psi$ on the right gives zero.
+
+\step{2}{5} \textbf{commutator} holds for every $\varphi,X$.
+\pf By $\langle2\rangle1$ the left side is $D0-0D'=0$ and the multiplier
+on the right gives zero.
+
+\step{2}{6} \textbf{intertwiner} holds for every $\varphi,X$.
+\pf Both the multiplier on $DX-XD'$ and the multiplier on $X$ on the
+right give zero by $\langle2\rangle1$. Together with $\langle2\rangle5$
+this gives the stated commutation.
+
+\step{2}{7} \textbf{adjoint} holds for every $\varphi,X$.
+\pf By $\langle2\rangle1$ the left side is the adjoint of zero and the
+multiplier for $(D',D)$ on the right gives zero. If $\varphi$ is real and
+odd then $\conj{\varphi(-w)}=\varphi(-w)=-\varphi(w)$ for every $w$.
+
+\step{2}{8} \textbf{weights} holds for every $\varphi,f,f',X$.
+\pf By $\langle2\rangle1$ the left side is zero and the right side is
+$f(D)0f'(D')=0$.
+
+\step{2}{9} \textbf{commuting} holds for every $\varphi,P,P',X$ as stated.
+\pf By $\langle2\rangle1$ the left side is zero and the right side is
+$P0P'=0$. The off-block identity also has zero on both sides, since the
+multiplier gives zero on $\offblock{X}$ and $\offblock{0}=0$ by
+\dref{puncture-off-diagonal}.
+
+\qedstep{2}
+\pf Steps $\langle2\rangle2$--$\langle2\rangle9$.
+
+For the remaining steps assume $D,D'$ are self-adjoint. Let $A$ and $B$
+be their real spectra. The zero space needs no separate case. Its
+spectrum is empty since its unique endomorphism is the identity and
+is invertible. Every map between that space and the other space, in
+either direction, is zero.
+
+\step{1}{2} (L1) For every self-adjoint $T$ on a finite-dimensional
+complex inner product space, let $S$ be its real spectrum and let
+$Q_u=\chi_u(T)$ for each $u\in\RR$. Then $S$ is finite and consists
+of the distinct eigenvalues, and, for all $u,v\in\RR$ and $f\colon\RR\to\RR$,
+\[
+ Q_u=0\ \text{if }u\notin S,\qquad
+ Q_uQ_v=\chi_v(u)Q_u,\qquad
+ \sum_{u\in S}Q_u=\one,\qquad
+ \adj{Q_u}=Q_u,\qquad
+ f(T)Q_u=Q_uf(T)=f(u)Q_u.
+\]
+\pf Fix such a $T$ and use the following substeps.
+
+\step{2}{1} $S$ is the finite set of real levels of an orthonormal eigenbasis
+of $T$, and every real function is continuous on $S$.
+\pf By the finite-dimensional spectral theorem, \tref{mathlib-selfadjoint-eigenbasis}, take an orthonormal basis with
+real levels. For each real $x$, the shift $T-x\one$ is diagonal in this
+basis. A zero entry gives a basis vector in its kernel, and if all
+entries are nonzero their reciprocals give a diagonal inverse. Thus the
+spectrum is exactly the set of levels, empty for an empty basis and a
+singleton for a one-vector basis. A finite real set is discrete.
+
+\step{2}{2} For all $u,v\in\RR$, $Q_u=0$ when $u\notin S$,
+$Q_uQ_v=\chi_v(u)Q_u$, and $\sum_{u\in S}Q_u=\one$.
+\pf By $\langle2\rangle1$ all functions used here are continuous on $S$.
+When $u\notin S$, $\chi_u=0$ on $S$, so calculus congruence and the constant
+polynomial rule give $Q_u=0$. The pointwise product
+$\chi_u\chi_v=\chi_v(u)\chi_u$ gives the projection product by the
+multiplicative and constant polynomial rules. For every $x\in S$, only
+the indicator with $u=x$ contributes to $\sum_{u\in S}\chi_u(x)$, giving
+$1$. The additive rule iterated over $S$ (with the zero constant for the
+empty sum), congruence on $S$ and the constant $1$ rule give the identity
+sum. These are all rules of \tref{mathlib-cfc-calculus}.
+
+\step{2}{3} For every $u\in\RR$, $Q_u$ is self-adjoint and
+$f(T)Q_u=Q_uf(T)=f(u)Q_u$ for every $f\colon\RR\to\RR$.
+\pf The real-valued calculus is self-adjoint by \tref{mathlib-cfc-star-nonneg}.
+By $\langle2\rangle1$ the functions in $f\chi_u=\chi_uf=f(u)\chi_u$
+are continuous on $S$. Use the multiplicative and constant polynomial
+rules of \tref{mathlib-cfc-calculus}. For $f(x)=x$, the identity rule
+in that truth yields $TQ_u=Q_uT=uQ_u$.
+
+\qedstep{2}
+\pf Steps $\langle2\rangle1$--$\langle2\rangle3$, applicable in particular
+to $T=D$ and $T=D'$.
+
+\step{1}{3} (L2) For any self-adjoint pair $D,D'$ as above, every
+$\varphi\colon\RR\to\CC$ and every linear $X\colon K'\to K$,
+\[
+ \specmult{\varphi}(X)=\sum_{a\in A}\sum_{b\in B}\varphi(a-b)P_aXP'_b.
+\]
+\pf For each $a\in\RR$, the inner finsum of \dref{spectral-multiplier}
+has support in $B$ by $\langle1\rangle2$ for $D'$, so it equals the sum
+over $B$. For $a\notin A$ every inner term is zero by $\langle1\rangle2$
+for $D$. The outer finsum therefore has support in $A$ and equals the
+sum over $A$. In both cases enlarging the finite support adds zero terms.
+
+\step{1}{4} For every self-adjoint $T$ as in $\langle1\rangle2$ and every
+$u\in\RR$, there is a real polynomial $p$ with $p|_S=\chi_u|_S$ and $Q_u=p(T)$.
+\pf If $u\notin S$ use $p=0$. Otherwise take
+$p(x)=\prod_{v\in S\setminus\{u\}}\frac{x-v}{u-v}$, with nonzero
+denominators. The product at $x=u$ is $1$, including for the empty product.
+For $x\in S\setminus\{u\}$ the factor $v=x$ is zero. Thus $p$ agrees
+with $\chi_u$ on $S$, and congruence and the polynomial rule of
+\tref{mathlib-cfc-calculus} give $Q_u=p(T)$.
+
+\step{1}{5} (L3) For every self-adjoint $T$ as in $\langle1\rangle2$,
+every $u,a\in\RR$ and every vector $\xi$ in its space, if $T\xi=a\xi$,
+then $Q_u\xi=\chi_u(a)\xi$. If also $\xi\ne0$, then $a\in S$.
+\pf If $\xi=0$ then both sides are zero. Otherwise the shift $T-a\one$
+has $\xi$ in its kernel and hence is not invertible, giving $a\in S$.
+For each nonnegative integer $j$, $T^j\xi=a^j\xi$ by induction: the
+identity gives the base, and applying $T$ to $a^j\xi$ gives
+$a^jT\xi=a^{j+1}\xi$. Applying the polynomial of $\langle1\rangle4$ to
+$\xi$ thus gives $p(a)\xi=\chi_u(a)\xi$.
+
+\step{1}{6} (L4) For every self-adjoint $T$ as in $\langle1\rangle2$,
+every operator $U$ on its space with $UT=TU$, and every $u\in\RR$,
+one has $UQ_u=Q_uU$.
+\pf The identity commutes with $U$. If $UT^j=T^jU$ then
+$UT^{j+1}=T^jUT=T^{j+1}U$. Thus $U$ commutes with every power of $T$,
+and by distributivity and complex linearity with their real polynomial
+combination $Q_u=p(T)$ from $\langle1\rangle4$.
+
+\step{1}{7} \textbf{eigenvector} holds for every $\varphi,X,a,b,\xi,\xi'$
+as stated.
+\pf If either vector is zero both pairings vanish. Otherwise
+$a\in A$ and $b\in B$ by $\langle1\rangle5$. In the sum of
+$\langle1\rangle3$, the term at $(u,v)$ in the pairing is
+$\varphi(u-v)\ip{P_u\xi}{XP'_v\xi'}$, by linearity in the second slot
+and self-adjointness in $\langle1\rangle2$. By $\langle1\rangle5$ it
+vanishes unless $u=a$ and $v=b$, in which case it is
+$\varphi(a-b)\ip{\xi}{X\xi'}$. Pairings between the two orthonormal
+eigenbases from $\langle1\rangle2$ determine the operator, since they
+give every coefficient of its value on each source basis vector.
+Taking $\varphi=\eta$ gives the stated factor for $R$.
+
+\step{1}{8} \textbf{linear} holds for every $c,\varphi,X,Y$.
+\pf In $\langle1\rangle3$, complex linearity of the projections and
+distributivity of composition give
+$P_a(cX+Y)P'_b=cP_aXP'_b+P_aYP'_b$ termwise. Scalar multiplication
+and addition pass through the finite sums, yielding the right side.
+
+\step{1}{9} \textbf{linear\_function} holds for every $c,\varphi,\psi,X$.
+\pf In $\langle1\rangle3$ the scalar at $(a,b)$ on the left is
+$c\varphi(a-b)+\psi(a-b)$. Distribute it over $P_aXP'_b$ and pass
+addition and the constant $c$ through the finite sums.
+
+\step{1}{10} \textbf{one} holds for every $X$.
+\pf For the constant function $1$, the sum of $\langle1\rangle3$ is
+$(\sum_{a\in A}P_a)X(\sum_{b\in B}P'_b)$ by distributivity. The two
+sums are the corresponding identities by $\langle1\rangle2$.
+
+\step{1}{11} \textbf{product} holds for every $\varphi,\psi,X$.
+\pf For any $a\in A$ and $b\in B$, sandwich the sum
+of $\langle1\rangle3$ for $\specmult{\psi}(X)$:
+\[
+ P_a\specmult{\psi}(X)P'_b
+ =\sum_{u\in A}\sum_{v\in B}\psi(u-v)P_aP_uXP'_vP'_b
+ =\psi(a-b)P_aXP'_b.
+\]
+The projection products from $\langle1\rangle2$ kill every term except
+$(u,v)=(a,b)$ and give $P_a$ and $P'_b$ there. Substitution in
+$\langle1\rangle3$ for the outer multiplier multiplies the coefficient
+at $(a,b)$ by $\varphi(a-b)$, giving the product function.
+
+\step{1}{12} \textbf{commutator} holds for every $\varphi,X$.
+\pf For all $a\in A$, $b\in B$, the relations $DP_a=aP_a$ and
+$P'_bD'=bP'_b$ from $\langle1\rangle2$ give
+$D(P_aXP'_b)-(P_aXP'_b)D'=(a-b)P_aXP'_b$. Distribute the compositions
+and subtraction through $\langle1\rangle3$ to obtain the sum with
+coefficient $(a-b)\varphi(a-b)$.
+
+\step{1}{13} \textbf{intertwiner} holds for every $\varphi,X$.
+\pf For all $a\in A$, $b\in B$, use $P_aD=aP_a$ and $D'P'_b=bP'_b$
+from $\langle1\rangle2$ to get $P_a(DX-XD')P'_b=(a-b)P_aXP'_b$.
+In $\langle1\rangle3$ the resulting coefficient is
+$(a-b)\varphi(a-b)$, as in $\langle1\rangle12$.
+
+\step{1}{14} \textbf{adjoint} holds for every $\varphi,X$.
+\pf Take adjoints termwise in $\langle1\rangle3$, conjugating the scalar
+and reversing the composition. By $\langle1\rangle2$ the term becomes
+$\conj{\varphi(a-b)}P'_b\adj{X}P_a$. Exchange the finite summations and
+use $\tilde\varphi(b-a)=\conj{\varphi(a-b)}$ to apply $\langle1\rangle3$
+for the swapped pair. If $\varphi$ is real and odd then
+$\tilde\varphi(w)=\varphi(-w)=-\varphi(w)$.
+
+\step{1}{15} \textbf{weights} holds for every $\varphi,f,f',X$.
+\pf For all $a\in A$, $b\in B$, the two weight identities of
+$\langle1\rangle2$ give $P_af(D)Xf'(D')P'_b=f(D)P_aXP'_bf'(D')$.
+Sum using $\langle1\rangle3$ and distribute the outer compositions
+with the weights through both finite sums.
+
+\step{1}{16} \textbf{commuting} holds for every $\varphi,P,P',X$ as stated.
+\pf Apply $\langle1\rangle6$ to $PD=DP$ to give $P_aP=PP_a$ for all
+$a\in A$. Apply $\langle1\rangle6$ to $P'D'=D'P'$ to give
+$P'P'_b=P'_bP'$ for all $b\in B$. Thus $P_aPXP'P'_b=PP_aXP'_bP'$.
+Sum by $\langle1\rangle3$ and distribute the outer compositions
+through both finite sums. For finite families let $Q_\tau$ be the
+puncture projections on $K$ and $Q'_\tau$ those on $K'$. Apply the
+just-proved identity at every $\tau$ with $P=Q_\tau$ and $P'=Q'_\tau$.
+The multiplier gives zero on the zero map by $\langle1\rangle3$.
+Thus $\langle1\rangle8$ gives additivity, preserves negatives, and by
+finite induction passes the multiplier through the finite sum and
+subtraction in \dref{puncture-off-diagonal}. This gives
+$\specmult{\varphi}(\offblock{X})=\offblock{\specmult{\varphi}(X)}$.
+
+\step{1}{17} \textbf{homotopy} holds for every $\eta,g,X$ as stated.
+\pf Let $\Delta(X)=DX-XD'$ and let $s,R$ be as in the statement.
+By \textbf{commutator} and \textbf{intertwiner}
+($\langle1\rangle12$ and $\langle1\rangle13$), both $\Delta(s(X))$
+and $s(\Delta(X))$ equal the multiplier for $w\mapsto wg(w)$ on $X$.
+The hypothesis identifies that function pointwise with $1-\eta$.
+By \textbf{linear\_function} ($\langle1\rangle9$ with $c=-1$,
+$\varphi=\eta$ and $\psi=1$) and \textbf{one} ($\langle1\rangle10$),
+the value is $X-R(X)$. This calculation uses no division by a
+level difference. For equal levels the difference is zero, and the
+hypothesis at $w=0$ gives $\eta(0)=1$. Taking $X=V$ and $E=\Delta(V)$
+in $s(\Delta(X))=X-R(X)$ yields $V-s(E)=R(V)$.
+
+\qedstep{1}
+\pf Step $\langle1\rangle1$ covers all eight unrestricted identities
+if self-adjointness fails. Steps $\langle1\rangle7$--$\langle1\rangle17$
+give the eleven outputs when both operators are self-adjoint.
+\end{proof}

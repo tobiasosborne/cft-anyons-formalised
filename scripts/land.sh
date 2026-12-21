@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The only way to commit to main. Serialised by a lock, so several orchestrators can share
-# the checkout.
+# the checkout. A Lean merge holds the lock for about eight minutes, so allow this command ten minutes.
 #
 #   scripts/land.sh "message" PATH...      commit exactly these paths (plus derived files), push
 #
@@ -11,7 +11,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 msg="$1"; shift
 [ $# -gt 0 ] || { echo "land.sh: name the paths you own" >&2; exit 2; }
-exec {fd}>".git/land.lock"; flock "$fd"
+if [ "${CFTAF_LOCKED:-0}" != 1 ]; then
+  exec {fd}>".git/land.lock"
+  flock -n "$fd" || { echo "land.sh: waiting for the lock, a merge or another landing is running" >&2; flock "$fd"; }
+fi
 [ "$(git branch --show-current)" = main ] || { echo "land.sh: not on main" >&2; exit 2; }
 derived="dag.md tex/macros.tex tex/all.tex"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
