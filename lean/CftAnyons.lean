@@ -123,6 +123,7 @@ import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
@@ -218,6 +219,7 @@ import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.WedgeRouting
+import CftAnyons.ForMathlib.WotCompactBall
 import CftAnyons.ForMathlib.ZModAddChar
 import CftAnyons.ForMathlib.ZModCircleAsymptotics
 import CftAnyons.ForMathlib.ZModCyclicDistance
