@@ -93,7 +93,7 @@ title = "Full net on the cylinder: time-zero diamond algebras, the two lifted M�
 definitions = ["cylinder-deck", "cylinder-double-cone", "time-zero-diamond", "cylinder-causal-complement", "lifted-mobius-map"]
 needs = ["interval-properties"]
 coverage = "part"
-note = "The geometry of the cylinder is defined, reviewed (audits/2026-12-21-cylinder-geometry.md) and accepted: deck transformations, double cones, time-zero diamonds, the causal complement, lifted Möbius maps; not in Lean yet. The net on the cylinder is not defined (L76 §1). That cylinder time is implemented by the given dynamics becomes an explicit hypothesis about the lifted pair of translations."
+note = "The geometry of the cylinder is defined, reviewed (audits/2026-12-21-cylinder-geometry.md) and accepted: deck transformations, double cones, time-zero diamonds, the causal complement, lifted Möbius maps; in Lean since b9ff960. The net on the cylinder is not defined (L76 §1). That cylinder time is implemented by the given dynamics becomes an explicit hypothesis about the lifted pair of translations."
 
 [[item]]
 id = "sectors-centre"
@@ -192,7 +192,7 @@ rows = ["W10"]
 planned = ["bank-gathering"]
 needs = ["site"]
 coverage = "part"
-note = "The part without categories is verified (the Fock functor). Items 3 to 5 have no module."
+note = "The part without categories is verified (the Fock functor). bank-gathering is verified (a049382); whether it covers all of items 3 to 5 is not yet judged."
 
 [[item]]
 id = "W18"
@@ -201,10 +201,10 @@ group = "Category and carrier"
 kind = "result"
 title = "Cyclic slot words on a ring with a central puncture: the unital local embedding between sizes"
 rows = ["W18"]
-planned = ["dual-half-braiding", "bank-cut-independence", "bank-embedding"]
+planned = ["dual-half-braiding", "bank-cut-independence", "bank-embedding", "bank-locality", "natural-arc-algebra"]
 needs = ["A1", "A2", "W10", "natural-families"]
-coverage = "part"
-note = "Lemma 0, the dual half-braiding, is verified. Items 2, 4, 5 and 7, which L41 uses, wait for the Lean definitions of the natural families."
+coverage = "all"
+note = "Verified: Lemma 0 (dual-half-braiding), item 2 with the independence of the cut of item 3 (bank-embedding, bank-cut-independence), items 4 and 5 (bank-locality) and item 7 (natural-arc-algebra). That is what L41 uses. Item 1, the resolution into coarse sectors, is not stated; nothing downstream uses it."
 
 [[item]]
 id = "L7"
@@ -294,10 +294,10 @@ group = "From the net to finite spins"
 kind = "result"
 title = "The vacuum choice at finite two-interval index (L76 §§2 and 3, with the transport step of L62 §1)"
 rows = ["L76", "L62"]
-planned = ["half-line-reflection", "line-interval-duality", "single-cell-transport", "vacuum-from-conjugate", "reference-vacuum-copy"]
+planned = ["half-line-reflection", "line-interval-duality", "single-cell-transport", "vacuum-from-conjugate", "reference-vacuum-copy", "normal-extension"]
 needs = ["L38", "two-interval-index", "full-net", "lit-borchers", "lit-tomita", "lit-klm", "lit-dhr"]
 coverage = "part"
-note = "half-line-reflection, vacuum-from-conjugate, line-interval-duality and single-cell-transport are verified. Missing: the vacuum copy, which needs the pasted representation of L38. Both cases take the vacuum from here, the chiral one with trivial second ray, so that Borchers' theorem is the only input from modular theory."
+note = "half-line-reflection, vacuum-from-conjugate, line-interval-duality, single-cell-transport and its helper normal-extension are verified. Missing: the vacuum copy, which needs the pasted representation of L38. Both cases take the vacuum from here, the chiral one with trivial second ray, so that Borchers' theorem is the only input from modular theory."
 
 [[item]]
 id = "vector-code"
@@ -329,10 +329,10 @@ star = "L94"
 group = "On the fusion ring"
 kind = "result"
 title = "The neutral ring with unit letters is a clock code: the hypotheses of the abstract selector hold on Hom(1, Y^{⊗M})"
-planned = ["unit-isotypic-unitary", "ring-dimension-bound", "unit-code-ring", "unit-chart", "unit-spin-lift"]
+planned = ["unit-isotypic-unitary", "ring-dimension-bound", "unit-code-ring", "unit-chart", "unit-spin-lift", "unit-clock-code", "unit-code-sector", "neutral-chart-bridge"]
 needs = ["site", "A1", "A2", "L7", "L8", "L10"]
-coverage = "none"
-note = "No module. This is the bridge from the verified abstract clock to the actual ring."
+coverage = "part"
+note = "The bridge from the verified abstract clock to the actual ring. Every planned module is verified: unit-clock-code, unit-code-ring, unit-code-sector, unit-isotypic-unitary, ring-dimension-bound, unit-chart with the five sparse-clock definitions, neutral-chart-bridge, unit-spin-lift. Whether they discharge every hypothesis of the abstract selector on the ring is not yet judged: the proposal for neutral-ring-heat names the equality of the local ring operators with the word-space selector as open."
 
 [[item]]
 id = "L41"
@@ -344,7 +344,7 @@ rows = ["L41"]
 planned = ["neutral-ring-heat", "refinement-step", "angular-collars", "lattice-vector-tower"]
 needs = ["unit-code", "W18", "L14", "L15", "L40"]
 coverage = "none"
-note = "No module. This is where the carrier and the net side meet."
+note = "This is where the carrier and the net side meet. No module is accepted. The proposal for neutral-ring-heat (modules/neutral-ring-heat/proposal.md: the clock gates, the ring Hamiltonian, the idle comparison, the group spin lift, 14 statements in four groups) waits for one independent review and the ruling of the advisor. angular-collars is open, with an interface and a paper proof that nobody has checked. refinement-step and lattice-vector-tower are not started."
 
 [[item]]
 id = "scaling-limit"
@@ -365,8 +365,8 @@ title = "The vector limit is the vacuum GNS space; actual and represented heats 
 rows = ["L42"]
 planned = ["observable-limit-irreducible", "vacuum-gns", "bare-rotation-limit", "eventual-support-algebra", "all-puncture-lower-bound"]
 needs = ["L41", "scaling-limit", "interval-properties"]
-coverage = "part"
-note = "§§1 and 2 are verified in abstract form. Missing: the represented operators and their irreducibility, the GNS statement, the lower bound over all punctures, bare rotations, and §3."
+coverage = "all"
+note = "§§1 to 3 are verified in abstract form: the represented operators and their irreducibility (observable-limit-irreducible), the GNS statement (vacuum-gns), bare rotations (bare-rotation-limit), the algebras of eventual supports (eventual-support-algebra) and the lower bound over all punctures for a Hamiltonian given as data (all-puncture-lower-bound). Applying them to the lattice Hamiltonian belongs to L41 and to the lattice half."
 
 [[item]]
 id = "L57"
@@ -378,7 +378,7 @@ rows = ["L57"]
 planned = ["concrete-time-resolution", "lattice-time-width"]
 needs = ["L15", "L40", "L41", "L42"]
 coverage = "part"
-note = "§§1 to 3 and 5 are verified in abstract form. §4, the concrete width 1/n, is missing; the star does not need it."
+note = "§§1 to 3 and 5 are verified in abstract form, and concrete-time-resolution is verified. §4, the concrete width 1/n (lattice-time-width), waits for neutral-ring-heat; the star does not need it."
 
 [[item]]
 id = "lattice-half"
@@ -399,8 +399,8 @@ kind = "result"
 title = "Geometry of double cones on the cylinder (W36 Lemma 6 and the box formula of Proposition 8)"
 rows = ["W36"]
 planned = ["cylinder-geometry", "mobius-lift", "arc-lifts"]
-coverage = "none"
-note = "The definitions are in Lean (merge b9ff960) and mobius-lift is verified; cylinder-geometry and arc-lifts are with provers. L94 ⟨1⟩5 uses only this geometry, not the net of W36."
+coverage = "all"
+note = "The definitions are in Lean (merge b9ff960); mobius-lift, arc-lifts and cylinder-geometry are verified (1ab9605). L94 ⟨1⟩5 uses only this geometry, not the net of W36."
 
 [[item]]
 id = "double-cones"

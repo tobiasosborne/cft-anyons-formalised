@@ -223,6 +223,32 @@ afterwards; used so far for `bank-embedding` (`ring-locality.adjoint`) and `natu
 `t3/natural-arc-algebra` (3dff869) and `t3/formalize-neutral-spin-lift` (c07358b, `neutral-chart-bridge` and
 `unit-spin-lift`). The times 12:45 in my messages to the orchestrators were 12:36.
 
+13:08: **wound up at the request of Tobias.** Everything in flight is landed and pushed; no orchestrator and no
+worker runs. 205 modules are verified and 2 are open (`angular-collars`, `smeared-products`). Verified since 12:36,
+all with Lean by GPT-6.2 Sol and the statement check of the orchestrator: `neutral-chart-bridge` and `unit-spin-lift`
+(ad2b726), `unit-chart` with the five sparse-clock definitions (5075769), `natural-arc-algebra` (8ff527d),
+`bank-embedding` and `bank-locality` (75186d2), `all-puncture-lower-bound` (fff7238), `normal-extension` (eca2275),
+`arc-lifts` and `cylinder-geometry` (1ab9605). Every module that the four tranches had opened is verified. Claude
+84%, 0.6 points ahead of pace on the whole-percent meter; Codex 14%, 3.0 behind.
+
+Where each line resumes:
+
+| Tranche | Next |
+|---|---|
+| unit-code (critical path of theorem 1) | The proposal `modules/neutral-ring-heat/proposal.md` (40b4b94; Lean draft `scratch/unit-code/NeutralRingHeat.lean`): the clock gates, H_k, C_k, the group spin lift, 14 statements in four groups. It needs one independent review and the ruling of the advisor before any interface rests on it; the review started at 12:58 was cancelled at the wind-up and starts again (its task is in the advisor thread). The proposal names the equality of the local ring operators with the word-space selector as open. Then the interfaces, provers and Lean; then `refinement-step` and `lattice-vector-tower`. |
+| bank | `angular-collars` is landed open (8cad780) with an interface and an 8-step paper proof by a Sol design worker, neither checked nor reviewed. The orchestrator checks the interface, the advisor rules on the proposed entry `ArcUnitaryLayers`, then review, acceptance and Lean. |
+| limit | `lattice-time-width`, after `neutral-ring-heat`. The truths `mathlib-exp-series-calculus` and `mathlib-real-derivative-rules` (340145d) are registered and not yet inputs of `all-puncture-lower-bound`: add them and accept again, statement unchanged. |
+| nets | The design of Layer B step 2 was cancelled half-way: four Lean drafts and four notes under `scratch/nets/layer-b-step2/`, unreviewed, compilation unconfirmed. Finish or check them, one independent read, ruling; then the interface of `two-copy-transition` and `reference-vacuum-copy`. Steps 3 and 4 stay closed. |
+| finite-spins | The two-level plane-wave tower as a Lean example. |
+
+Then a fresh orchestrator for `lattice-vacuum-limit`, `cylinder-generation` and the star. For the weekly audit:
+`BankGathering`, `BankEmbedding` and `BankLocality` set `backward.isDefEq.respectTransparency.types false` for the
+whole file; `unit-chart` disables two linters for its theorem; `netCayley_symm_exp` moved from `Defs/CellArc` into the
+file of `arc-lifts`. Working pattern of the last half hour, to keep: interfaces drafted by a Sol design worker and
+checked by the orchestrator, Lean by Sol, the orchestrator only judges, checks statements and merges. Lean proofs of
+modules this size came back within ten minutes, so the Claude pace line, not the provers, set the speed. Open
+question to Tobias: whether GPT-6.2 Sol may orchestrate tranches while Claude is at pace.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
