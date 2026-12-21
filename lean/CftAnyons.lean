@@ -8,6 +8,7 @@ import CftAnyons.Defs.BellPairVector
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
+import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges

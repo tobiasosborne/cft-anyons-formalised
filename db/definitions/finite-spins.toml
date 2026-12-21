@@ -10,7 +10,7 @@ term = "operator supported on a set of bins"
 statement = '''Let $E$ be a Hilbert space with an orthonormal basis $(e_w)$ indexed by the words $w\colon\iota\to\beta$, and $A\subseteq\iota$. An operator $O\in\BH{E}$ is supported on $A$ if there is a function $f$ of two words on $A$ such that $\ip{e_w}{Oe_{w'}}=f(w|_A,w'|_A)$ when $w$ and $w'$ agree off $A$, and $\ip{e_w}{Oe_{w'}}=0$ otherwise. Under $E\cong\ell^2(\beta^A)\otimes\ell^2(\beta^{\iota\setminus A})$ (for finite $\iota$) this says $O=o\otimes\one$.'''
 notes = '''Matrix elements avoid a tensor product of infinitely many Hilbert spaces and fit any countable alphabet. The basis is part of the data: support is not invariant under a change of basis.'''
 lean = "CftAnyons.IsBinSupportedOn"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''def IsBinSupportedOn (b : HilbertBasis (ι → β) ℂ E) (A : Set ι) (O : E →L[ℂ] E) : Prop :=
   ∃ f : (A → β) → (A → β) → ℂ, ∀ w w' : ι → β,
@@ -22,7 +22,7 @@ term = "shift of a ring of bins"
 statement = '''Let $E$ have an orthonormal basis $(e_w)$ indexed by the words $w\colon\Zmod{n}\to\beta$. An operator $S\in\BH{E}$ is the shift of the bins if $Se_w=e_{w'}$ with $w'_i=w_{i-1}$ for every word $w$: the letter of bin $i$ moves to bin $i+1$. Such $S$ is unique and unitary.'''
 notes = '''Same direction as word-shift (whose words are indexed by Fin n, not ZMod n) and as cell-arc, where the rotation by 1/M moves cell j to cell j+1.'''
 lean = "CftAnyons.IsBinShift"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-shift", "cell-arc"]
 lean_form = '''def IsBinShift {n : ℕ} (b : HilbertBasis (ZMod n → β) ℂ E) (S : E →L[ℂ] E) : Prop :=
   ∀ w : ZMod n → β, S (b w) = b fun i ↦ w (i - 1)'''
@@ -79,7 +79,7 @@ id = "spin-word-space"
 term = "spin word space"
 statement = '''For $n,d\in\NN$, the space of complex functions on the words $w\colon\Zmod{n}\to\upto{d}$ with the standard inner product: a ring of $n$ spins with $d$ levels each.'''
 lean = "CftAnyons.SpinWords"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''abbrev SpinWords (n d : ℕ) := EuclideanSpace ℂ (ZMod n → Fin d)'''
 
@@ -88,9 +88,9 @@ id = "spin-word-basis"
 term = "word basis of the spin word space"
 statement = '''The orthonormal basis of the spin word space \dref{spin-word-space} by the indicator functions of the words.'''
 lean = "CftAnyons.spinWordBasis"
-lean_status = "todo"
+lean_status = "project"
 uses = ["spin-word-space"]
-lean_form = '''noncomputable abbrev spinWordBasis (n d : ℕ) : HilbertBasis (ZMod n → Fin d) ℂ (SpinWords n d) :=
+lean_form = '''noncomputable abbrev spinWordBasis (n d : ℕ) [NeZero n] : HilbertBasis (ZMod n → Fin d) ℂ (SpinWords n d) :=
   (EuclideanSpace.basisFun (ZMod n → Fin d) ℂ).toHilbertBasis'''
 
 [[definition]]
@@ -197,3 +197,14 @@ lean_form = '''structure FiniteSpinTower (A : CircleNet H) (R : ℝ → unitary 
   adjoint_lift : ∀ I J h a k, (lift I J h a k)† = lift I J h (star a) k
   tendsto_lift : ∀ I J h a ξ,
     Tendsto (fun k ↦ ‖lift I J h a k (T k ξ) - T k ((a : H →L[ℂ] H) ξ)‖) atTop (𝓝 0)'''
+
+[[definition]]
+id = "alphabet-projection"
+term = "projection onto the words of a sub-alphabet"
+statement = '''Let $E$ have an orthonormal basis $(e_w)$ indexed by the words $w\colon\iota\to\beta$, and $S\subseteq\beta$. The alphabet projection $Q_S$ is the orthogonal projection \dref{projection} onto the closed span of the $e_w$ with every letter $w_i$ in $S$. For finite $\iota$ it is $q_S^{\otimes\iota}$ with $q_S$ the projection of one bin onto the span of the letters in $S$.'''
+notes = '''L40 §1: the projection Q_k onto S_k^{⊗n} with the same subspace S_k at every bin; in the word model the subspace is spanned by a sub-alphabet. It commutes with the shift and compresses supported operators to supported operators (rules in bin-support's file).'''
+lean = "CftAnyons.alphabetProjection"
+lean_status = "project"
+uses = ["projection", "bin-support"]
+lean_form = '''noncomputable def alphabetProjection (b : HilbertBasis (ι → β) ℂ E) (S : Set β) : E →L[ℂ] E :=
+  (Submodule.span ℂ (b '' {w | ∀ i, w i ∈ S})).topologicalClosure.starProjection'''
