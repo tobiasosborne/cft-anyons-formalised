@@ -241,6 +241,7 @@ import CftAnyons.Results.Carrier.SelectorUnitLimit
 import CftAnyons.Results.Carrier.SelectorUnitLimit.Asymptotics
 import CftAnyons.Results.Carrier.SelectorUnitLimit.Chart
 import CftAnyons.Results.Carrier.SelectorUnitLimit.Instance
+import CftAnyons.Results.Carrier.SingleOffsetProgram
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SpectralGap
