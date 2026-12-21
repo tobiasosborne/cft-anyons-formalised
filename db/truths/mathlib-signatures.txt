@@ -61,6 +61,13 @@ Complex.isAlgClosed : IsAlgClosed ℂ
 ## ExteriorAlgebra.ι_sq_zero
 @ExteriorAlgebra.ι_sq_zero : ∀ {R : Type u_1} [inst : CommRing R] {M : Type u_2} [inst_1 : AddCommGroup M]
   [inst_2 : Module R M] (m : M), (ExteriorAlgebra.ι R) m * (ExteriorAlgebra.ι R) m = 0
+## HasDerivAt.mul
+@HasDerivAt.mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_2} [inst_1 : NormedRing 𝔸]
+  [inst_2 : NormedAlgebra 𝕜 𝔸] {c d : 𝕜 → 𝔸} {c' d' : 𝔸},
+  HasDerivAt c c' x → HasDerivAt d d' x → HasDerivAt (c * d) (c' * d x + c x * d') x
+## HasDerivAt.norm_sq
+@HasDerivAt.norm_sq : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : InnerProductSpace ℝ F] {f : ℝ → F}
+  {f' : F} {x : ℝ}, HasDerivAt f f' x → HasDerivAt (fun x => ‖f x‖ ^ 2) (2 * inner ℝ (f x) f') x
 ## HasDerivAt.real_of_complex
 @HasDerivAt.real_of_complex : ∀ {e : ℂ → ℂ} {e' : ℂ} {z : ℝ},
   HasDerivAt e e' ↑z → HasDerivAt (fun x => (e ↑x).re) e'.re z
@@ -117,6 +124,10 @@ LinearMap.trace_mul_comm : ∀ (R : Type u_1) [inst : CommSemiring R] {M : Type 
   MeasureTheory.Integrable f μ →
     ∀ {ε : ℝ},
       0 < ε → ∃ g, HasCompactSupport g ∧ ∫ (x : α), ‖f x - g x‖ ∂μ ≤ ε ∧ Continuous g ∧ MeasureTheory.Integrable g μ
+## NormedSpace.norm_expSeries_summable'
+@NormedSpace.norm_expSeries_summable' : ∀ {𝕂 : Type u_1} {𝔸 : Type u_2} [inst : NontriviallyNormedField 𝕂]
+  [inst_1 : CharZero 𝕂] [ContinuousSMul ℚ 𝕂] [inst_3 : NormedRing 𝔸] [inst_4 : NormedAlgebra 𝕂 𝔸] (x : 𝔸),
+  Summable fun n => ‖(↑n.factorial)⁻¹ • x ^ n‖
 ## NumberField.Embeddings.finite_of_norm_le
 NumberField.Embeddings.finite_of_norm_le : ∀ (K : Type u_1) [inst : Field K] [NumberField K] (A : Type u_2)
   [inst_2 : NormedField A] [IsAlgClosed A] [NormedAlgebra ℚ A] (B : ℝ),
@@ -154,6 +165,8 @@ Real.fourierChar_apply : ∀ (x : ℝ), ↑(Real.fourierChar x) = Complex.exp (�
 ## Real.fourier_real_eq
 @Real.fourier_real_eq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (f : ℝ → E) (w : ℝ),
   FourierTransform.fourier f w = ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v
+## Real.hasDerivAt_exp
+Real.hasDerivAt_exp : ∀ (x : ℝ), HasDerivAt Real.exp (Real.exp x) x
 ## Real.tendsto_integral_exp_smul_cocompact
 @Real.tendsto_integral_exp_smul_cocompact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
   (f : ℝ → E), Filter.Tendsto (fun w => ∫ (v : ℝ), Real.fourierChar (-(v * w)) • f v) (Filter.cocompact ℝ) (nhds 0)
@@ -195,6 +208,8 @@ TensorProduct.inner_tmul : ∀ (𝕜 : Type u_1) {E : Type u_2} {F : Type u_3} [
   [inst_10 : StarRing A] [inst_11 : PartialOrder A] [StarOrderedRing A] [inst_13 : Algebra R A]
   [instCFC : ContinuousFunctionalCalculus R A p] [NonnegSpectrumClass R A] {r : R} {a : A},
   autoParam (p a) algebraMap_le_iff_le_spectrum._auto_1 → ((algebraMap R A) r ≤ a ↔ ∀ x ∈ spectrum R a, r ≤ x)
+## antitone_of_hasDerivAt_nonpos
+@antitone_of_hasDerivAt_nonpos : ∀ {f f' : ℝ → ℝ}, (∀ (x : ℝ), HasDerivAt f (f' x) x) → f' ≤ 0 → Antitone f
 ## cfc_add
 @cfc_add : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R] [inst_1 : StarRing R]
   [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R] [inst_5 : TopologicalSpace A]
@@ -355,6 +370,9 @@ exists_polynomial_near_continuousMap : ∀ (a b : ℝ) (f : C(↑(Set.Icc a b), 
 ## parallelogram_law_with_norm
 parallelogram_law_with_norm : ∀ (𝕜 : Type u_1) {E : Type u_2} [inst : RCLike 𝕜] [inst_1 : SeminormedAddCommGroup E]
   [InnerProductSpace 𝕜 E] (x y : E), ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2)
+## real_inner_eq_re_inner
+real_inner_eq_re_inner : ∀ (𝕜 : Type u_1) {E : Type u_2} [inst : RCLike 𝕜] [inst_1 : SeminormedAddCommGroup E]
+  [inst_2 : InnerProductSpace 𝕜 E] (x y : E), inner ℝ x y = RCLike.re (inner 𝕜 x y)
 ## shift_eq_sum_fwdDiff_iter
 @shift_eq_sum_fwdDiff_iter : ∀ {M : Type u_1} {G : Type u_2} [inst : AddCommMonoid M] [inst_1 : AddCommGroup G] (h : M)
   (f : M → G) (n : ℕ) (y : M), f (y + n • h) = ∑ k ∈ Finset.range (n + 1), n.choose k • (fwdDiff h)^[k] f y
@@ -367,3 +385,9 @@ parallelogram_law_with_norm : ∀ (𝕜 : Type u_1) {E : Type u_2} [inst : RCLik
   [IsTopologicalAddGroup V] [T2Space V] [inst_6 : MeasurableSpace V] [BorelSpace V] [inst_8 : Module ℝ V]
   [ContinuousSMul ℝ V] [FiniteDimensional ℝ V] (μ : MeasureTheory.Measure V) [μ.IsAddHaarMeasure],
   Filter.Tendsto (fun w => ∫ (v : V), Real.fourierChar (-w v) • f v ∂μ) (Filter.cocompact (StrongDual ℝ V)) (nhds 0)
+## tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm
+@tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm : ∀ {R : Type u_1} [inst : NormedRing R] [CompleteSpace R]
+  {f g : ℕ → R},
+  (Summable fun x => ‖f x‖) →
+    (Summable fun x => ‖g x‖) →
+      (∑' (n : ℕ), f n) * ∑' (n : ℕ), g n = ∑' (n : ℕ), ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n, f kl.1 * g kl.2
