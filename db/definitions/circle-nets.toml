@@ -175,3 +175,79 @@ statement = '''An antiunitary on a complex Hilbert space $H$ is a bijection $J\c
 lean = "LinearIsometryEquiv (starRingEnd ℂ), written H ≃ₗᵢ⋆[ℂ] H; JXJ⁻¹ is ((J : H →SL[starRingEnd ℂ] H).comp X).comp (J.symm : H →SL[starRingEnd ℂ] H)"
 lean_status = "mathlib"
 uses = ["bounded-operators", "conj"]
+
+[[definition]]
+id = "bounded-arc"
+term = "bounded arc of the real chart"
+statement = '''A proper arc $I$ is bounded if the point at infinity of the real chart is not in its closure. Equivalently $I$ is the image of a bounded open interval $(a,b)$, $a<b$ (\dref{net-affine-interval}). The bounded arcs are the regions of the line restriction of a net on the circle.'''
+lean = "CftAnyons.ProperArc.IsBounded"
+lean_status = "todo"
+uses = ["proper-circle-arc", "net-affine-interval"]
+lean_form = '''def ProperArc.IsBounded (I : ProperArc) : Prop := (∞ : OnePoint ℝ) ∉ closure (I : Set (OnePoint ℝ))'''
+
+[[definition]]
+id = "locally-normal-representation"
+term = "locally normal representation of a net on a family of arcs"
+statement = '''Let $A$ be a net on the circle on $H$, $\mathcal S$ a set of proper arcs and $K$ a complex Hilbert space. A map $\pi\colon\BH{H}\to\BH{K}$ is a locally normal representation of $A$ on $\mathcal S$ if $\pi(\one)=\one$ and, for every $I\in\mathcal S$, its restriction to $A(I)$ is additive, complex-linear, multiplicative and preserves adjoints, and is continuous from the strong operator topology to the strong operator topology on every norm-bounded subset of $A(I)$. Values of $\pi$ off $\bigcup_{I\in\mathcal S}A(I)$ carry no meaning. For $\mathcal S$ the bounded arcs \dref{bounded-arc} this is a locally normal representation of the line restriction.'''
+notes = '''L38 §1 "normal representations ... understood throughout", L62 §§1–2, L76 §3 and KLM Appendix B. Strong continuity on bounded sets is the form the proofs use (agreement on a generating set extends to the generated von Neumann algebra, with Kaplansky density). For a unital *-homomorphism of a von Neumann algebra it is equivalent to normality; that equivalence is not used and no truth is recorded for it. One map on all operators, instead of a compatible family of maps on the algebras, makes compatibility on overlaps automatic.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalRep"
+lean_status = "todo"
+uses = ["circle-net", "bounded-operators"]
+lean_form = '''structure IsLocallyNormalRep (A : CircleNet H) (S : Set ProperArc) (π : (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop where
+  map_one : π 1 = 1
+  map_add : ∀ I ∈ S, ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras I, π (a + b) = π a + π b
+  map_smul : ∀ I ∈ S, ∀ (z : ℂ), ∀ a ∈ A.algebras I, π (z • a) = z • π a
+  map_mul : ∀ I ∈ S, ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras I, π (a * b) = π a * π b
+  map_star : ∀ I ∈ S, ∀ a ∈ A.algebras I, π (star a) = star (π a)
+  normal : ∀ I ∈ S, ∀ r : ℝ, ContinuousOn
+    (fun X : H →L[ℂ] H ↦ ContinuousLinearMap.toPointwiseConvergenceCLM ℂ (RingHom.id ℂ) K K (π X))
+    ({X | X ∈ A.algebras I ∧ ‖X‖ ≤ r} : Set (H →L[ℂ] H))'''
+
+[[definition]]
+id = "localised-endomorphism"
+term = "endomorphism of the line restriction localised in a bounded arc"
+statement = '''A map $\rho\colon\BH{H}\to\BH{H}$ is an endomorphism of the line restriction of the net on the circle $A$ localised in the bounded arc $I$ if it is a locally normal representation of $A$ on the bounded arcs, on $H$ itself \dref{locally-normal-representation}, with $\rho(a)=a$ for $a\in A(J)$ whenever $J$ is a bounded arc disjoint from $I$, and $\rho(A(J))\subseteq A(J)$ whenever $J$ is a bounded arc containing $I$.'''
+notes = '''KLM §3, p. 10, and Appendix B: localised endomorphisms of the quasilocal algebra of the line. The inclusion $\rho(A(J))\subseteq A(J)$ for $J\supseteq I$ follows from Haag duality on the line in KLM; here it is part of the notion, so that no duality is needed to use it.'''
+lean = "CftAnyons.CircleNet.IsLocalisedIn"
+lean_status = "todo"
+uses = ["circle-net", "bounded-arc", "locally-normal-representation"]
+lean_form = '''structure IsLocalisedIn (A : CircleNet H) (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I : ProperArc) : Prop where
+  bounded : I.IsBounded
+  rep : A.IsLocallyNormalRep {J | J.IsBounded} ρ
+  localised : ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I → ∀ a ∈ A.algebras J, ρ a = a
+  endo : ∀ J : ProperArc, J.IsBounded → I ≤ J → ∀ a ∈ A.algebras J, ρ a ∈ A.algebras J'''
+
+[[definition]]
+id = "transportable-endomorphism"
+term = "transportable endomorphism of the line restriction"
+statement = '''A map $\rho\colon\BH{H}\to\BH{H}$ is transportable for the net on the circle $A$ if for every bounded arc $L$ there are an endomorphism $\rho'$ localised in $L$ \dref{localised-endomorphism} and a unitary $u$ on $H$ with $u\rho(a)=\rho'(a)u$ for every $a\in A(J)$ and every bounded arc $J$.'''
+notes = '''KLM §3, p. 10 ("localizable in each bounded interval"); the transporter is what L62 §1 and L76 §3 use to move a conjugate off the enlarged cell.'''
+lean = "CftAnyons.CircleNet.IsTransportable"
+lean_status = "todo"
+uses = ["circle-net", "bounded-arc", "localised-endomorphism", "unitary"]
+lean_form = '''def IsTransportable (A : CircleNet H) (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) : Prop :=
+  ∀ L : ProperArc, L.IsBounded → ∃ (ρ' : (H →L[ℂ] H) → (H →L[ℂ] H)) (u : H →L[ℂ] H),
+    A.IsLocalisedIn ρ' L ∧ u ∈ unitary (H →L[ℂ] H) ∧
+      ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, u * ρ a = ρ' a * u'''
+
+[[definition]]
+id = "circle-net-local-rigidity"
+term = "local rigidity of the line restriction"
+statement = '''A net on the circle $A$ on $H$ has local rigidity if the following holds for every separable complex Hilbert space $K$ (in the universe of $H$) and every locally normal representation $\pi$ of $A$ on the bounded arcs on $K$ \dref{locally-normal-representation} such that for every bounded arc $I$ there is a unitary $V\colon H\to K$ with $\pi(a)=VaV^{*}$ for all $a\in A(J)$ and all bounded arcs $J$ disjoint from $I$ (the DHR criterion). There are a bounded arc $I_0$, a transportable \dref{transportable-endomorphism} endomorphism $\rho$ localised in $I_0$ \dref{localised-endomorphism} and an isometry $S\colon H\to K$ with $\pi(a)S=S\rho(a)$ on every bounded $A(J)$; and for every bounded arc $C$ there are a transportable endomorphism $\eta$ localised in $C$ and an isometry $R$ on $H$ with $\rho(\eta(a))R=Ra$ on every bounded $A(J)$.'''
+notes = '''Advisor's ruling 2 (2026-12-21) on briefs/l94-layer-b.md §5: the one hypothesis on the supplied net that replaces complete rationality. It is what L76 §3 and L62 §2 take from KLM: Proposition 50 and Corollary 51 (a DHR representation is a localised transportable endomorphism, truths klm-dhr-line-restriction and klm-dhr-charge-transportability), Corollary 39 (a finite-statistics summand, klm-sector-decomposition) and conjugates (klm-pct-sector-conjugates), for a completely rational net with modular PCT (klm-complete-rationality, klm-modular-pct). Transportability of η is part of the hypothesis (ruling 2(a)): single-cell-transport moves η off the closure of the enlarged cell. Whether Corollary 39 covers a reducible representation of infinite multiplicity is visible here: the hypothesis asks it of every DHR representation on a separable space.'''
+lean = "CftAnyons.CircleNet.HasLocalRigidity"
+lean_status = "todo"
+uses = ["circle-net", "bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "isometry", "unitary"]
+lean_form = '''def HasLocalRigidity (A : CircleNet H) : Prop :=   -- H : Type u
+  ∀ (K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [TopologicalSpace.SeparableSpace K] (π : (H →L[ℂ] H) → (K →L[ℂ] K)),
+    A.IsLocallyNormalRep {J | J.IsBounded} π →
+    (∀ I : ProperArc, I.IsBounded → ∃ V : H ≃ₗᵢ[ℂ] K, ∀ J : ProperArc, J.IsBounded →
+      Disjoint (J : Set (OnePoint ℝ)) I → ∀ a ∈ A.algebras J,
+        π a = (V : H →L[ℂ] K) ∘L a ∘L (V.symm : K →L[ℂ] H)) →
+    ∃ (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I₀ : ProperArc) (S : H →L[ℂ] K),
+      A.IsLocalisedIn ρ I₀ ∧ A.IsTransportable ρ ∧ S.adjoint ∘L S = 1 ∧
+      (∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, π a ∘L S = S ∘L ρ a) ∧
+      ∀ C : ProperArc, C.IsBounded → ∃ (η : (H →L[ℂ] H) → (H →L[ℂ] H)) (R : H →L[ℂ] H),
+        A.IsLocalisedIn η C ∧ A.IsTransportable η ∧ R.adjoint ∘L R = 1 ∧
+          ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ρ (η a) * R = R * a'''
