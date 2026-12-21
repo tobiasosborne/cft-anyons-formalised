@@ -265,6 +265,7 @@ import CftAnyons.Results.Carrier.TwoStageHeat
 import CftAnyons.Results.Carrier.UnitClockCode
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fusion.AnnulusHeat
+import CftAnyons.Results.Fusion.BankGathering
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.CyclicHamiltonian
