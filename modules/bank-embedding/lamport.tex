@@ -1,0 +1,275 @@
+\modulehead{bank-embedding}{The unital embedding of natural families of a periodic bank}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category with tensor unit \(I\)
+and forgetful functor \(F\) from the centre. For the first three
+outputs, let \(D,D'\) lie in the unitary centre, with a standard
+central solution for \(Y=F(D)\) and \(F(D')\) \dref{central-solution}.
+Let \(M,N,K\in\NN\) and let \(w\) be a word of length \(M\) with
+\(N\) retained letters and \(K\) detail letters. Use the nested
+pairing \dref{dual-power-pairing} between \(P=F(E)\) and
+\(Q=F(E')\), where \(E=D^{\otimes K}\) and \(E'\) is the
+\(K\)-th dual power of \(D'\). Give \(Q,P\) the adjoint
+pairing \dref{adjoint-pairing}. For a puncture \(p\) with
+centre object \(z_p\) and dual \(a'\), let \(p\otimes E'\)
+be the puncture with object \(z_p\otimes E'\), dual \(P\otimes a'\)
+and nested solution, formed with a proof \(hp\) of its standardness
+\dref{puncture-tensor}. Let \(\Btr{c}{z_p}\) be the transport
+\dref{bank-transport-cut} for this bank.
+
+\par\texttt{exists\_unique}. There is exactly one unital complex star
+homomorphism \(\iota\colon\NatFam{N}\to\NatFam{M}\) such that,
+for every \(T\in\NatFam{N}\), puncture \(p\), proof \(hp\)
+as above and \(f\in\Kz{z_p}{M}\) with \(p\)'s pairing,
+\begin{equation}
+ \Btr{0}{z_p}\bigl(\iota(T)_p f\bigr)
+   = T_{p\otimes E'}\bigl(\Btr{0}{z_p} f\bigr).
+ \tag{1}
+\end{equation}
+
+\par\texttt{cut}. Every unital complex star homomorphism
+\(\iota\colon\NatFam{N}\to\NatFam{M}\) satisfying (1) also
+satisfies, for every \(c\in\NN\) and every \(T,p,hp,f\) as in (1),
+\[
+ \Btr{c}{z_p}\bigl(\iota(T)_p f\bigr)
+   =T_{p\otimes E'}\bigl(\Btr{c}{z_p} f\bigr).
+\]
+
+\par\texttt{injective}. If \(1\le N\), every unital complex star
+homomorphism \(\iota\colon\NatFam{N}\to\NatFam{M}\) satisfying
+(1) is injective.
+
+\par\texttt{neutral\_surjective}. For every object \(Y\) of \(\cat\)
+and every \(n\in\NN\), \(\nproj{n}\colon\NatFam{n}\to
+\BH{\Kz{I}{n}}\) is surjective, with the unit puncture pairing
+on \(\Kz{I}{n}\).
+\end{statement}
+
+\begin{proof}
+Products of maps apply the rightmost map first. At a puncture
+\(p\) the norm and inner product on \(\Kz{z_p}{n}\) use its
+bundled pairing. The subscript on an operator at a puncture denotes
+the diagonal block \dref{puncture-block}. Let \(\Psi_p=\Btr{0}{z_p}\).
+
+\step{1}{1} The output \texttt{exists\_unique} holds.
+\pf Construct the blocks and the homomorphism, then recover the
+blocks from (1).
+
+\step{2}{1} For each puncture \(p\), the puncture \(p\otimes E'\)
+exists with the specified pairing and is independent of \(hp\).
+The map \(\Psi_p\) is unitary onto its coarse ring space.
+\pf The power pairing is standard by the rule for
+\dref{dual-power-pairing}, iterating \mref{spherical-trace.nested}
+from the unit pairing. Apply \mref{spherical-trace.swap} for
+\(Q,P\), then \mref{spherical-trace.nested} for the solution
+of \(p\otimes E'\). By \dref{puncture-tensor} the only field
+that uses \(hp\) is the proof of a proposition, so proof
+irrelevance gives equality of the punctures. The paired source
+and target in \mref{bank-cut-independence.isometry} are exactly
+these summands. This result gives preservation of their inner
+products, and \mref{bank-cut-independence.bijective} gives
+bijectivity of the linear transport \dref{bank-transport-cut}.
+
+\step{2}{2} For every \(T\in\NatFam{N}\) there is a bounded
+diagonal operator \(S\) on the fine sum with blocks
+\(S_p=\Psi_p^{-1}T_{p\otimes E'}\Psi_p\).
+\pf By \(\langle2\rangle1\), conjugation preserves the block
+norm. The norm rule of \dref{natural-family-algebra} bounds each
+coarse block by \(\norm{T}\). The coordinate action
+\((Sf)_p=S_p f_p\) has squared summand norms dominated by
+\(\norm{T}^2\norm{f_p}^2\). Summing gives membership in the
+fine Hilbert sum \dref{puncture-sum} and operator norm at most
+\(\norm{T}\). Evaluating on a single summand gives the stated
+blocks and zero off-diagonal blocks by \dref{puncture-block}.
+The same construction applies to any uniformly bounded
+family of blocks.
+
+\step{2}{3} For every \(T\in\NatFam{N}\), the operator \(S\) of
+\(\langle2\rangle2\) belongs to \(\NatFam{M}\).
+\pf Let \(h\colon z_p\to z_q\) be a centre morphism and let
+\(f\in\Kz{z_q}{M}\). Put \(u=F(h)\) and
+\(v=F(h\otimes\one_{E'})=u\otimes\one_Q\).
+By the block formula and \mref{bank-cut-independence.natural},
+\[
+ \Psi_p S_p(fu)
+   = T_{p\otimes E'}\bigl((\Psi_q f)v\bigr).
+\]
+Naturality of \(T\) for \(h\otimes\one_{E'}\) gives
+\((T_{q\otimes E'}\Psi_q f)v\). By \(\langle2\rangle2\)
+and transport naturality this is \(\Psi_p((S_q f)u)\).
+Cancel \(\Psi_p\) using \(\langle2\rangle1\) to get naturality
+of \(S\) \dref{natural-family}. Its diagonal form from
+\(\langle2\rangle2\) and the membership rule in
+\dref{natural-family-algebra} give the claim.
+
+\step{2}{4} The map \(\iota\colon T\mapsto S\) from
+\(\langle2\rangle3\) is a unital complex star homomorphism
+satisfying (1).
+\pf By \dref{puncture-block}, addition, scalar multiplication,
+composition and the identity act coordinatewise for diagonal
+operators. The adjoint blocks are the adjoints of the diagonal
+blocks, as seen by pairing single-summand vectors in the Hilbert
+sum. A diagonal operator is determined by its blocks because it
+is determined on the finite sums of such vectors, which are
+dense. Thus it suffices to check these operations on the blocks
+of \(\iota\). The conjugations in \(\langle2\rangle2\) preserve
+them, with \(\Psi_p^{-1}=\adj{\Psi_p}\) by \(\langle2\rangle1\)
+for star. Multiplying the block formula by \(\Psi_p\) gives (1)
+for every \(hp\) by \(\langle2\rangle1\).
+
+\qedstep{2}
+\pf Existence is \(\langle2\rangle4\). Any homomorphism satisfying
+(1) has the blocks of \(\langle2\rangle2\) by invertibility
+in \(\langle2\rangle1\). By block determination in
+\(\langle2\rangle4\) its value at every \(T\) is \(\iota(T)\).
+
+\step{1}{2} The output \texttt{cut} holds.
+\pf Fix a homomorphism satisfying (1) and arbitrary \(c,T,p,hp,f\)
+as in the statement. By \mref{bank-cut-independence.cut} there
+is a centre morphism \(\chi\) on \(z_p\otimes E'\) such that
+\(\Btr{c}{z_p}(g)=(\Psi_p g)F(\chi)\) for every fine state
+\(g\). Thus
+\[
+\begin{aligned}
+ \Btr{c}{z_p}\bigl(\iota(T)_p f\bigr)
+  &=\bigl(\Psi_p(\iota(T)_p f)\bigr)F(\chi) \\
+  &=\bigl(T_{p\otimes E'}\Psi_p f\bigr)F(\chi) \\
+  &= T_{p\otimes E'}\bigl((\Psi_p f)F(\chi)\bigr)
+   = T_{p\otimes E'}\bigl(\Btr{c}{z_p} f\bigr).
+\end{aligned}
+\]
+The second equality uses (1) and the third uses
+\dref{natural-family} at \(\chi\) between the coarse puncture
+and itself.
+
+\step{1}{3} The output \texttt{injective} holds.
+\pf Assume \(1\le N\), let \(\iota\) satisfy (1) and fix
+\(T\in\NatFam{N}\) with \(T\ne0\). The following steps show
+\(\iota(T)\ne0\).
+
+\step{2}{1} There is a puncture \(q\) and a coarse state \(f\)
+with \(T_q f\ne0\), and \(\one_Y\ne0\).
+\pf Block determination in \(\langle1\rangle1\) provides
+\(q,f\) since \(T\ne0\). If \(\one_Y=0\), bilinearity of
+tensoring and \(1\le N\) give \(\one_{Y^{\otimes N}}=0\) by
+the recursion for tensor powers. Every coarse state is then zero
+by postcomposing with that identity, contrary to \(T_q f\ne0\).
+This uses the lower bound on \(N\).
+
+\step{2}{2} The power coevaluation \(b_K\colon I\to P\otimes Q\)
+lifts to the centre and satisfies
+\(\adj{b_K}b_K=\lambda^K\one_I\) for a real \(\lambda>0\).
+\pf Let \(b\) be the coevaluation for \(Y,F(D')\).
+It is central by \dref{central-solution} and nonzero by the
+conjugate equation for \(\one_Y\) and \(\langle2\rangle1\).
+Write \(\adj b b=\lambda\one_I\). In the unit pairing
+\dref{unit-puncture} the scalar is the trace form on \(b,b\),
+so \(\lambda>0\) by \mref{spherical-trace.positive}.
+The coevaluation \(b_0\) in \dref{dual-power-pairing} is
+the inverse unit unitor. For each \(j\), the nested cup is
+\(b_{j+1}=(\one_Y\otimes b_j\otimes\one_{F(D')})b\), with
+canonical reassociation. These composites lift to the centre
+using the centre's unitors, associators and tensor product.
+From unitarity of the coherence maps and tensor compatibility
+of the adjoint the unit case gives \(\adj{b_0}b_0=\one_I\).
+In the successor case insertion of
+\(\adj{b_j}b_j=\lambda^j\one_I\) between the outer factors
+gives \(\adj{b_{j+1}}b_{j+1}=\lambda^j\adj b b\) by bilinearity.
+This proves the formula by induction.
+
+\step{2}{3} For \(q,f\) from \(\langle2\rangle1\), there is a
+fine puncture \(p\) and a coarse state \(g\) at \(p\otimes E'\)
+with \(T_{p\otimes E'}g\ne0\).
+\pf Form \(p=q\otimes E\) by the power and nested standardness
+rules of \(\langle1\rangle1\), and then \(p\otimes E'\) by the
+same step. Let \(j\colon z_q\to(z_q\otimes E)\otimes E'\)
+be \(\one_{z_q}\otimes b_K\) in the centre, with the inverse
+right unitor at the source and reassociation at the target.
+Then \(\adj{F(j)}F(j)=\lambda^K\one_{F(z_q)}\) by
+\(\langle2\rangle2\). Let \(r=(\lambda^K)^{-1}\adj j\),
+a centre morphism by \dref{unitary-centre-adjoint} and linearity.
+It satisfies \(rj=\one_{z_q}\) by faithfulness of \(F\).
+Put \(g=fF(r)\), so \(gF(j)=f\). By \dref{natural-family},
+\((T_{p\otimes E'}g)F(j)=T_q f\ne0\).
+
+\qedstep{2}
+\pf By \(\langle1\rangle1\), \(\Psi_p\) is onto, so let an
+input state have image \(g\) from \(\langle2\rangle3\).
+By (1) the image under \(\iota(T)_p\) of that state has
+transport \(T_{p\otimes E'}g\ne0\). Thus \(\iota(T)\ne0\).
+Applying this to the difference of two inputs with equal images
+proves injectivity.
+
+\step{1}{4} The output \texttt{neutral\_surjective} holds.
+\pf Fix \(Y,n\) as in the statement and \(A\in\BH{\Kz{I}{n}}\).
+Use the following steps to construct a natural diagonal operator
+with neutral block \(A\).
+
+\step{2}{1} For every puncture \(q\), there is a finite
+orthonormal basis \((v_\alpha)_\alpha\) of the centre morphisms
+\(I\to z_q\) such that
+\(\adj{F(v_\alpha)}F(v_\beta)=\delta_{\alpha\beta}\one_I\).
+At the unit puncture the basis can be \((\one_I)\).
+\pf The centre morphisms form a linear subspace of
+\(\Hom{I}{F(z_q)}\) via the faithful forgetful functor.
+The ambient space is finite-dimensional, with a positive definite
+trace form by \mref{spherical-trace.positive}. The unit pairing
+\dref{unit-puncture} makes this form the scalar of the product
+\(\adj{F(v)}F(w)\). Orthonormalize any basis of the subspace by
+successively subtracting its components along the preceding
+orthonormal vectors and dividing by the remaining norm. Take
+the empty basis for the zero subspace. At the unit every
+underlying endomorphism is a scalar multiple of the identity,
+and all these multiples are central. The identity has norm one
+by the unit pairing, so it is an orthonormal basis there.
+
+\step{2}{2} For every puncture \(q\), the block
+\(T_q f=\sum_\alpha A(fv_\alpha)\adj{v_\alpha}\), where centre
+morphisms in state formulas denote their underlying maps, has
+norm at most \(\norm A\).
+\pf Let \(J_q f=(f v_\alpha)_\alpha\) and
+\(L_q(g_\alpha)_\alpha=\sum_\alpha g_\alpha\adj{v_\alpha}\)
+between the ring space and the finite Hilbert sum of neutral
+spaces. For each \(\alpha\), \mref{spherical-trace.cyclic}
+moves \(\adj{v_\alpha}\) from the left of \(\adj f g_\alpha\)
+under the unit trace to its right under the trace for \(q\).
+Thus \(\ip{fv_\alpha}{g_\alpha}
+=\ip{f}{g_\alpha\adj{v_\alpha}}\) and \(L_q=\adj{J_q}\).
+Orthonormality in \(\langle2\rangle1\) yields
+\((J_q L_q g)_\beta=\sum_\alpha
+g_\alpha\adj{v_\alpha}v_\beta=g_\beta\).
+Consequently \(L_q\) is isometric and both maps have norm at
+most one, also for the empty sum. The map on tuples that applies
+\(A\) at every coordinate has norm at most \(\norm A\) by
+summing the squared norm bounds. Its composite with \(J_q\) on
+the right and \(L_q\) on the left is \(T_q\), giving the bound.
+
+\step{2}{3} For every centre morphism \(h\colon z_p\to z_q\)
+and every state \(f\) at \(q\), \(T_p(fh)=(T_qf)h\).
+\pf Let \((v_\alpha)_\alpha\) and \((w_\beta)_\beta\) be the
+bases for \(p,q\) in \(\langle2\rangle1\). Expand
+\(h v_\alpha=\sum_\beta c_{\beta\alpha}w_\beta\).
+By \dref{unitary-centre-adjoint}, \(\adj h w_\beta\) expands
+in the source basis with coefficient \(\conj{c_{\beta\alpha}}\)
+at \(v_\alpha\), by taking the adjoint of
+\(\adj{w_\beta}h v_\alpha=c_{\beta\alpha}\one_I\).
+Taking adjoints of that expansion gives
+\(\adj{w_\beta}h=\sum_\alpha c_{\beta\alpha}\adj{v_\alpha}\).
+By linearity and the formula of \(\langle2\rangle2\),
+\[
+ T_p(fh)
+ =\sum_{\alpha,\beta} c_{\beta\alpha}A(fw_\beta)\adj{v_\alpha}
+ =\sum_\beta A(fw_\beta)\adj{w_\beta}h=(T_q f)h.
+\]
+
+\qedstep{2}
+\pf The bound of \(\langle2\rangle2\) gives a bounded diagonal
+operator \(T\) by the Hilbert sum construction of
+\(\langle1\rangle1\). Naturality from \(\langle2\rangle3\)
+and the membership rule of \dref{natural-family-algebra}
+give \(T\in\NatFam{n}\). By \(\langle2\rangle1\), the block
+formula in \(\langle2\rangle2\) at the unit gives \(A\).
+This is \(\nproj{n}(T)\) by \dref{neutral-projection}.
+
+\qedstep{1}
+\pf The four top-level steps establish the four outputs.
+\end{proof}

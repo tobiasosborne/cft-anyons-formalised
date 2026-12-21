@@ -1,0 +1,194 @@
+\modulehead{all-puncture-lower-bound}{A lower bound of the ring energy common to all punctures}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category.
+
+\par\texttt{code}. Let \(z=(a,e)\) have unitary half-braiding, and give
+\(a\) and \(X\) standard solutions with duals \(a'\) and \(X'\).
+Let \(v_b\colon\funit\to X\), \(b\in I\), be a finite family of
+orthonormal copies of the unit and let \(M=1+n\) with \(n\in\NN\).
+Let \(P_j\), \(j\in\ZZ\), be the arc operator on \(\Kz{z}{M}\)
+of \((\one_X-\sum_b v_b\adj{v_b})\otimes\one_{\funit}\) on the
+one-cell power. Let \(K=\bigcap_{j\in\ZZ}\ker P_j\). Suppose the
+operator \(H\) on this ring satisfies \(HK\subseteq K\) and
+\(H(\orth K)\subseteq\orth K\), and that a complex matrix \(t\) on the
+words \(w\colon\upto M\to I\) satisfies
+\[
+  H(v_wf)=\sum_{w'}t_{ww'}v_{w'}f
+  \qquad(f\colon a\to\funit,\ w\colon\upto M\to I).
+\]
+Let \(\lambda,\mu\in\RR\) satisfy
+\[
+  \lambda\sum_w\abs{u_w}^2\le
+    \RePart\sum_{w,w'}t_{ww'}\conj{u_{w'}}u_w
+  \quad\text{for every complex word vector }u,
+  \qquad
+  \mu\norm{x}^2\le\RePart\ip{x}{Hx}\quad(x\in\orth K).
+\]
+Then \(\min(\lambda,\mu)\norm{x}^2\le\RePart\ip{x}{Hx}\) for every
+\(x\in\Kz{z}{M}\).
+
+\par\texttt{arc\_norm}. Let \(z=(a,e)\) have unitary half-braiding and
+give \(a\) and \(X\) standard solutions with duals \(a'\) and \(X'\).
+Let \(k,n,M\in\NN\) with \(k+n=M\), \(j\in\ZZ\),
+\(B,g\in\End{X^{\otimes k}}\), and \(c\in\RR\) with \(c\ge0\).
+If \(c^2\one-\adj B\circ B=\adj g\circ g\), then the arc operator
+on \(\Kz{z}{M}\) satisfies \(\norm{B_{[j]}}\le c\).
+
+\par\texttt{heat}. Fix an object \(Y\) and \(n\in\NN\). Let \(T\) be
+self-adjoint in \(\NatFam{n}\), the algebra of natural families on the
+rings of \(n\) cells of \(Y\), and let \(m\in\RR\). Suppose that for
+every puncture \(p\) and every vector \(x\) in its ring,
+\(m\norm x^2\le\RePart\ip{x}{T_{pp}x}\). Then
+\(\norm{\ee^{-tT}}\le\ee^{-tm}\) for every real \(t\ge0\).
+
+\par\texttt{penalty}. With the category, ring, and projections of
+\texttt{code}, let \(H=\sum_{j\in\upto M}P_j\). Then
+\(HK\subseteq K\), \(H(\orth K)\subseteq\orth K\), and \(H(v_wf)=0\)
+for every \(f\colon a\to\funit\) and word \(w\). For every
+\(x\in\orth K\) we have \(\norm{x}^2\le\RePart\ip{x}{Hx}\).
+These are the invariance, matrix action and unused-sector hypotheses
+of \texttt{code} with the zero word matrix and \(\mu=1\).
+\end{statement}
+
+\begin{proof}
+In morphism products \(gf\) means first \(f\), then \(g\). We use
+\dref{ring-operator} to read arc maps on the trace Hilbert spaces
+of \dref{ring-hilbert-space} as bounded operators.
+
+\step{1}{1} In \texttt{code}, let \((e_i)_i\) be an orthonormal basis
+of \(\Hom{a}{\funit}\) in the trace form of the chosen pairing for
+\(a\). Then \((v_w e_i)_{i,w}\) is an orthonormal basis of \(K\).
+\pf The Hom space is finite-dimensional by
+\dref{unitary-fusion-category}. In a finite basis, successively
+subtract the projections onto the preceding orthonormal vectors
+and normalise. The remainder is nonzero at each step by independence.
+By \mref{unit-code-ring.orthonormal}, the resulting vectors
+\(v_w e_i\) have inner product one for identical index pairs and
+zero for distinct pairs. By \mref{unit-code-sector.sector}, \(K\)
+is spanned by \(v_w f\) for \(f\colon a\to\funit\). Expanding \(f\)
+in the \(e_i\) and composing linearly shows that the \(v_w e_i\)
+span \(K\). The empty family spans the zero space if there are no
+words or if the Hom space is zero.
+
+\step{1}{2} In \texttt{code}, for every \(k\in K\),
+\(\lambda\norm{k}^2\le\RePart\ip{k}{Hk}\).
+\pf Write \(k=\sum_{i,w}u_{i,w}v_w e_i\) by \(\langle1\rangle1\).
+Orthonormality gives \(\norm k^2=\sum_{i,w}\abs{u_{i,w}}^2\).
+The assumed action on \(v_w e_i\) and linearity give
+\(Hk=\sum_{i,w,w'}t_{ww'}u_{i,w}v_{w'}e_i\).
+Pairing with \(k\) retains only equal basis pairs and conjugates
+the first slot coefficient, giving
+\(\ip{k}{Hk}=\sum_{i,w,w'}t_{ww'}\conj{u_{i,w'}}u_{i,w}\).
+Apply the word inequality to \((u_{i,w})_w\) for each \(i\) and sum.
+
+\step{1}{3} The output \texttt{code} holds.
+\pf For any \(x\), let \(k\) be the sum of its components along the
+basis of \(\langle1\rangle1\). Subtraction gives \(y=x-k\) with
+zero inner products against that basis, so \(y\in\orth K\). By the
+assumed invariances, \(Hk\in K\) and \(Hy\in\orth K\). Both mixed
+terms of \(\ip{x}{Hx}\) vanish. The estimate of \(\langle1\rangle2\)
+and the hypothesis on \(\orth K\) give
+\(\RePart\ip{x}{Hx}\ge\lambda\norm k^2+\mu\norm y^2\).
+Bound both coefficients below by \(\min(\lambda,\mu)\) and use
+\(\norm x^2=\norm k^2+\norm y^2\) by orthogonality.
+
+\step{1}{4} For the arc of \texttt{arc\_norm}, the identity
+\(c^2\one-\adj{(B_{[j]})}B_{[j]}=\adj{(g_{[j]})}g_{[j]}\) holds.
+\pf In \dref{arc-operator}, tensoring with the complement identity
+is linear, unital and preserves products by monoidal bilinearity and
+interchange. Regrouping and rotation conjugation preserve these
+properties because they are transports by invertible maps.
+Postcomposition sends \(D\circ A\) to the composite that applies
+the operator of \(A\) first and the operator of \(D\) second.
+In particular, \(\adj B\circ B\) acts through \(B_{[j]}\)
+followed by \((\adj B)_{[j]}\), the arc of the Lean morphism
+\(B\gg\adj B\). Apply the arc assignment to the assumed
+factorisation and use \mref{ring-locality.adjoint} to identify the
+arcs of \(\adj B\) and \(\adj g\).
+
+\step{1}{5} The output \texttt{arc\_norm} holds.
+\pf Apply \(\langle1\rangle4\) to \(x\) and pair with \(x\). The
+adjoint law gives \(\norm{B_{[j]}x}^2+\norm{g_{[j]}x}^2=c^2\norm x^2\).
+Since \(c\ge0\), the inequality between squares gives
+\(\norm{B_{[j]}x}\le c\norm x\) for every \(x\). The operator norm
+is the least nonnegative bound in this inequality. This includes
+the zero space and the composition in \(\langle1\rangle4\) includes
+\(k=0\) or \(n=0\).
+
+\step{1}{6} In \texttt{heat}, \(m\norm x^2\le\RePart\ip{x}{Tx}\)
+for every \(x\) in the Hilbert sum.
+\pf For \(x\) supported at finitely many punctures, the block
+diagonality of \dref{natural-family-algebra} and the definition
+\dref{puncture-block} give \((Tx)_p=T_{pp}x_p\) by expanding
+\(x\) as the sum of its component inclusions. The inner product
+in \dref{puncture-sum} gives
+\(\RePart\ip{x}{Tx}=\sum_p\RePart\ip{x_p}{T_{pp}x_p}
+\ge m\sum_p\norm{x_p}^2=m\norm x^2\).
+Every vector has finite-support approximations, since the tails
+of its sum of squared component norms can be made arbitrarily
+small. Continuity of the form by boundedness of \(T\) gives the
+same inequality on the Hilbert sum.
+
+\step{1}{7} For each \(x\) in the Hilbert sum, the function
+\(y(s)=\ee^{-sT}x\) for real \(s\) has derivative \(-Ty(s)\).
+\pf By \dref{operator-exponential}, the exponential series
+converges absolutely in operator norm. The product of the series
+for \(-hT\) and \(-sT\) can be grouped by degree. Since the powers
+all commute, the binomial theorem gives \(y(s+h)=\ee^{-hT}y(s)\).
+For \(\abs h\le1\), the sum of the terms of degree at least two
+in the series for \(-hT\) has norm at most
+\(\abs h^2\sum_{r\ge2}\norm T^r/r!\). Thus the difference quotient
+of \(y\) converges to \(-Ty(s)\).
+
+\step{1}{8} The output \texttt{heat} holds.
+\pf For any \(x\), product differentiation with \(\langle1\rangle7\)
+and conjugate symmetry of the inner product gives
+\[
+  \frac{d}{ds}\bigl(\ee^{2ms}\norm{y(s)}^2\bigr)
+  =2\ee^{2ms}\bigl(m\norm{y(s)}^2-\RePart\ip{y(s)}{Ty(s)}\bigr)
+  \le0
+\]
+by \(\langle1\rangle6\). The value at zero is \(\norm x^2\),
+so for \(t\ge0\) monotonicity and the nonnegative square root give
+\(\norm{\ee^{-tT}x}\le\ee^{-tm}\norm x\). The exponential in the
+closed unital subalgebra \dref{natural-family-algebra} has the
+same operator value and norm, since its series has the same
+partial sums and the norm is inherited. Take the operator norm.
+
+\step{1}{9} In \texttt{penalty}, \(K=\bigcap_{j\in\upto M}\ker P_j\),
+and \(\norm{x}^2\le\RePart\ip{x}{Hx}\) for every \(x\in\orth K\).
+\pf By \mref{ring-locality.periodic} and the pointwise action of
+\dref{ring-operator}, \(P_{j+M}=P_j\) for every integer \(j\).
+For any \(j\), division by the positive \(M\) gives a residue in
+\(\upto M\). Iterating the identity forwards or backwards identifies
+\(P_j\) with the operator at that residue. This gives the equality
+of joint kernels. The finite family is pairwise commuting and
+consists of orthogonal projections by \mref{unit-code-sector.sector}.
+Apply \mref{unused-sector.union} to this family on the finite-dimensional
+ring, using the equality of kernels and the stated sum for \(H\).
+
+\step{1}{10} In \texttt{penalty}, \(H\) preserves \(K\) and
+\(\orth K\), and every \(v_w f\) is killed by \(H\).
+\pf Each \(P_j\) kills \(K\) by its definition, so \(Hk=0\)
+for every \(k\in K\). The generator \(v_wf\) lies in \(K\) by
+\mref{unit-code-sector.sector}. Each projection is self-adjoint by
+the same input, so \(H\) is self-adjoint. For \(y\in\orth K\),
+\(\ip{k}{Hy}=\ip{Hk}{y}=0\) for all \(k\in K\), proving
+\(Hy\in\orth K\). The zero word matrix has lower bound \(\lambda=0\),
+and \(\langle1\rangle9\) supplies \(\mu=1\).
+
+\qedstep{1} \pf Steps \(\langle1\rangle3\), \(\langle1\rangle5\)
+and \(\langle1\rangle8\) give \texttt{code}, \texttt{arc\_norm},
+and \texttt{heat}. Steps \(\langle1\rangle9\) and
+\(\langle1\rangle10\) give \texttt{penalty}.
+\end{proof}
+
+\begin{remark}
+Take the unit puncture with its unit standard solution, \(X=\funit\)
+with the unit standard solution and the empty family of unit copies.
+For \(M\ge1\), all \(P_j\) are the identity, since their defining arc
+endomorphism is the identity by the empty sum. Thus \(K=0\) and the
+entire ring is unused. It is nonzero, since unitors identify
+\(\Hom{\funit}{\funit^{\otimes M}}\) with \(\Hom{\funit}{\funit}\),
+which contains the nonzero unit identity. Here \(H=M\one\).
+\end{remark}
