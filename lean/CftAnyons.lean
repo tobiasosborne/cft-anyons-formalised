@@ -208,6 +208,7 @@ import CftAnyons.ForMathlib.SpectralMultiplierBounds
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.SincBounds
+import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
 import CftAnyons.ForMathlib.TendstoPowExp
@@ -339,6 +340,7 @@ import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
+import CftAnyons.Results.Limits.ObservableLimit
 import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.OutputFromBands
 import CftAnyons.Results.Limits.OutputWords
@@ -372,6 +374,7 @@ import CftAnyons.Results.Limits.ThermalProbeCriterion
 import CftAnyons.Results.Limits.ThermalSectors
 import CftAnyons.Results.Limits.TimeResolution
 import CftAnyons.Results.Limits.TowerHeatLimit
+import CftAnyons.Results.Limits.VacuumGns
 import CftAnyons.Results.Limits.VectorHeatLimit
 import CftAnyons.Results.Limits.VectorLimit
 import CftAnyons.Results.Limits.VirasoroLimit
