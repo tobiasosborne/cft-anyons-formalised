@@ -1,0 +1,121 @@
+id = "single-offset-program"
+title = "The program on the sparse code with a single offset"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L15"]
+source_files = ["research/net-vector-lattice.md", "research/sparse-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.SingleOffsetProgram"
+prover = ""
+reviewer = ""
+review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
+notes = '''L41 §2, the matrix K' = E₀ K E₀* + N(1 − E₀E₀*) on the sparse data space, with λ in place of N. L41 replaces the
+coherent offset E of L15 §3 (module offset-code) by the single offset E₀ = E_0 of sparse-code.embedding, at the price of
+the period R instead of one cell. Outputs: energy (self-adjoint, commutes with S_N^R, the readout S_N^{-j} K' S_N^j depends
+on j mod R only, the norm bound ‖K'‖ ≤ max(‖K‖, λ) and lower bounds), heat (review of L41, item (c): the trace identity and
+the trace-norm identity, as offset-code.heat, for any isometry), bottom (the eigenvalues below λ are those of K; this is
+bottom-energies.band with W = E₀ and ε = 0, hypothesis ‖K‖ < λ, which L41 has as N > ‖K_k‖), sparse (the sparse code meets
+the hypothesis T^R E₀ = E₀ S_n, so the outputs apply with T = S_N; it is the example of the hypotheses).
+In the statements S is the shift of the n spins, T that of the N = nR registers restricted to the sparse code D, and
+powers of T are taken in the group of unitaries of D. With D the sparse code, dim D − dim H = (R − 1)(dim S_k)^n.
+The proof follows offset-code with E₀ in place of the coherent E. No categorical input enters.'''
+
+[[input]]
+kind = "module"
+name = "intertwine"
+ref = "reducing-sector.intertwine"
+type = "J† J = 1, Commute T (J J†) → e^{zT} J = J e^{z J†TJ}"
+
+[[input]]
+kind = "module"
+name = "tnorm_pos"
+ref = "trace-norm.pos"
+type = "0 ≤ X → traceNorm X = Tr X"
+
+[[input]]
+kind = "module"
+name = "band"
+ref = "bottom-energies.band"
+type = "eigenvalues of T on a reducing band W with gap lam above agree with those of K₀ up to ε"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "bottom-energy"
+
+[[output]]
+name = "energy"
+type = '''{H D : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] [NormedAddCommGroup D] [InnerProductSpace ℂ D] [FiniteDimensional ℂ D]
+    (S : H ≃ₗᵢ[ℂ] H) (T : D ≃ₗᵢ[ℂ] D) (R : ℕ) (E₀ : H →ₗᵢ[ℂ] D)
+    (hE : ∀ x, (T ^ R) (E₀ x) = E₀ (S x)) (K : H →L[ℂ] H) (hK : IsSelfAdjoint K)
+    (hKS : ∀ x, K (S x) = S (K x)) (lam : ℝ) :
+    let V := E₀.toContinuousLinearMap
+    let L := V ∘L K ∘L V† + lam • (1 - V ∘L V†)
+    IsSelfAdjoint L ∧ (∀ v, (T ^ R) (L v) = L ((T ^ R) v)) ∧
+      (∀ (j : ℕ) v, (T ^ j)⁻¹ (L ((T ^ j) v)) = (T ^ (j % R))⁻¹ (L ((T ^ (j % R)) v))) ∧
+      ‖L‖ ≤ max ‖K‖ |lam| ∧ ∀ κ : ℝ, -κ • 1 ≤ K → -κ ≤ lam → -κ • 1 ≤ L'''
+statement = '''Let $H,D$ be finite-dimensional complex inner product spaces, $S$ a unitary on $H$, $T$ a unitary on $D$, $R\in\NN$ and $E_0\colon H\to D$ an isometry with $T^RE_0=E_0S$. Let $K$ be self-adjoint on $H$ with $KS=SK$, $\lambda\in\RR$ and $K'=E_0K\adj{E_0}+\lambda(\one_D-E_0\adj{E_0})$. Then $K'$ is self-adjoint, $T^RK'=K'T^R$, $T^{-j}K'T^j=T^{-r}K'T^r$ for every $j\in\NN$ with $r$ the remainder of $j$ modulo $R$, $\norm{K'}\le\max(\norm K,\abs\lambda)$, and $K'\ge-\kappa\one$ for every $\kappa\in\RR$ with $K\ge-\kappa\one$ and $\lambda\ge-\kappa$.'''
+lean = "CftAnyons.singleOffset_energy"
+
+[[output]]
+name = "heat"
+type = '''{H D : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] [NormedAddCommGroup D] [InnerProductSpace ℂ D] [FiniteDimensional ℂ D]
+    (E₀ : H →ₗᵢ[ℂ] D) (K : H →L[ℂ] H) (hK : IsSelfAdjoint K) (lam t : ℝ) :
+    let V := E₀.toContinuousLinearMap
+    let L := V ∘L K ∘L V† + lam • (1 - V ∘L V†)
+    traceNorm (exp (-t • L) - V ∘L exp (-t • K) ∘L V†) =
+        ((finrank ℂ D : ℝ) - finrank ℂ H) * Real.exp (-t * lam) ∧
+      (LinearMap.trace ℂ D (exp (-t • L) : D →L[ℂ] D)).re =
+        (LinearMap.trace ℂ H (exp (-t • K) : H →L[ℂ] H)).re +
+          ((finrank ℂ D : ℝ) - finrank ℂ H) * Real.exp (-t * lam)'''
+statement = '''Let $H,D$ be finite-dimensional complex inner product spaces, $E_0\colon H\to D$ an isometry, $K$ self-adjoint on $H$, $\lambda,t\in\RR$ and $K'=E_0K\adj{E_0}+\lambda(\one_D-E_0\adj{E_0})$. Then
+$$\tnorm{\ee^{-tK'}-E_0\ee^{-tK}\adj{E_0}}=(\dimn{D}-\dimn{H})\,\ee^{-t\lambda},\qquad\Tr\ee^{-tK'}=\Tr\ee^{-tK}+(\dimn{D}-\dimn{H})\,\ee^{-t\lambda}.$$'''
+lean = "CftAnyons.singleOffset_heat"
+
+[[output]]
+name = "bottom"
+type = '''{H D : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] [NormedAddCommGroup D] [InnerProductSpace ℂ D] [FiniteDimensional ℂ D]
+    (E₀ : H →ₗᵢ[ℂ] D) (K : H →L[ℂ] H) (hK : IsSelfAdjoint K) (lam : ℝ) (hlam : ‖K‖ < lam) :
+    let V := E₀.toContinuousLinearMap
+    let L := V ∘L K ∘L V† + lam • (1 - V ∘L V†)
+    ∀ j < finrank ℂ H, bottomEnergy L j = bottomEnergy K j'''
+statement = '''Let $H,D$, $E_0$, $K$ and $K'$ be as in heat, with $\norm K<\lambda$. Then $\lowe{K'}{j}=\lowe{K}{j}$ for every $j<\dimn H$.'''
+lean = "CftAnyons.singleOffset_bottomEnergy"
+
+[[output]]
+name = "sparse"
+type = '''{H D : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [NormedAddCommGroup D] [InnerProductSpace ℂ D]
+    {R : ℕ} (hR : 1 ≤ R) (S : H ≃ₗᵢ[ℂ] H) (E : Fin R → H →ₗᵢ[ℂ] D) (T : D ≃ₗᵢ[ℂ] D)
+    (hT : ∀ (s : Fin R) (x), T (E s x) =
+      if h : (s : ℕ) + 1 < R then E ⟨s + 1, h⟩ x else E ⟨0, s.pos⟩ (S x)) :
+    ∀ x, (T ^ R) (E ⟨0, hR⟩ x) = E ⟨0, hR⟩ (S x)'''
+statement = '''Let $R\ge1$, $S$ a unitary on $H$, $E_0,\dots,E_{R-1}\colon H\to D$ isometries and $T$ a unitary on $D$ with $TE_s=E_{s+1}$ for $s<R-1$ and $TE_{R-1}=E_0S$. Then $T^RE_0=E_0S$.'''
+lean = "CftAnyons.sparseOffset_pow"

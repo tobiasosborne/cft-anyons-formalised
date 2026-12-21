@@ -1,0 +1,79 @@
+id = "unused-sector"
+title = "Unused summands cost the selector prefactor"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L14"]
+source_files = ["research/net-vector-lattice.md", "research/mobile-sweep.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.UnusedSector"
+prover = ""
+reviewer = ""
+notes = '''The step "unused summands are handled as in L14" of L14 §3 and L15 §2, written out in the review of L41 (§2, item (a)):
+split each block Y^{⊗m} into the code (letters, sums of unit copies) and the unused rest, with local projections P_j onto the
+unused part. They commute with each other and with every term of the Hamiltonian, and the selector contains the penalty
+∑_j P_j. On the vectors with at least one unused block, ∑_j P_j ≥ 1 (output union), so A₁C + X ≥ A₁ − ‖X‖ there, and the
+heat outside the code costs at most dim·e^{-t(A₁ − ‖X‖)} (output sector, from reducing-sector.heat).
+In the application A₁ = s^54, C is the selector with the unused penalty, X = s^20(G − b) + B, ‖X‖ = O(s^21), and J is the
+inclusion of the all-code subspace ⋂_j ker P_j, identified with the word space. The dimension of the ring enters through
+ring-dimension-bound. Helper module, reviewed once. No categorical input enters.'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "reducing-sector.heat"
+type = "traceNorm (e^{-tT} − J X J†) ≤ traceNorm (e^{-t J†TJ} − X) + (dim H − dim H₁) e^{-tμ}"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "self-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[output]]
+name = "union"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] {ι : Type*} [Fintype ι] (P : ι → H →L[ℂ] H)
+    (hP : ∀ i, IsStarProjection (P i)) (hc : ∀ i j, Commute (P i) (P j)) :
+    ∀ x ∈ (⨅ i, LinearMap.ker (P i : H →ₗ[ℂ] H))ᗮ, ‖x‖ ^ 2 ≤ RCLike.re ⟪x, (∑ i, P i) x⟫_ℂ'''
+statement = '''Let $H$ be a finite-dimensional complex inner product space and $P_i$, $i$ in a finite set, pairwise commuting orthogonal projections on $H$. Then $\norm{x}^2\le\RePart\ip{x}{\sum_iP_ix}$ for every $x$ orthogonal to $\bigcap_i\ker P_i$.'''
+lean = "CftAnyons.le_re_inner_sum_of_commute"
+
+[[output]]
+name = "sector"
+type = '''{H H₁ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [FiniteDimensional ℂ H₁]
+    {ι : Type*} [Fintype ι] (P : ι → H →L[ℂ] H)
+    (hP : ∀ i, IsStarProjection (P i)) (hc : ∀ i j, Commute (P i) (P j))
+    (C X : H →L[ℂ] H) (hC : IsSelfAdjoint C) (hX : IsSelfAdjoint X)
+    (hCP : ∀ i, Commute C (P i)) (hXP : ∀ i, Commute X (P i)) (hle : ∑ i, P i ≤ C)
+    (A₁ : ℝ) (hA₁ : 0 ≤ A₁) (J : H₁ →L[ℂ] H) (hJ : J† ∘L J = 1)
+    (hran : J.range = ⨅ i, LinearMap.ker (P i : H →ₗ[ℂ] H)) :
+    let T := A₁ • C + X
+    Commute T (J ∘L J†) ∧
+      (∀ x ∈ J.rangeᗮ, (A₁ - ‖X‖) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, T x⟫_ℂ) ∧
+      ∀ (Y : H₁ →L[ℂ] H₁) (t : ℝ), 0 ≤ t →
+        traceNorm (exp (-t • T) - J ∘L Y ∘L J†) ≤
+          traceNorm (exp (-t • (J† ∘L T ∘L J)) - Y) +
+            ((finrank ℂ H : ℝ) - finrank ℂ H₁) * Real.exp (-t * (A₁ - ‖X‖))'''
+statement = '''Let $H,H_1$ be finite-dimensional complex inner product spaces, $P_i$ pairwise commuting orthogonal projections on $H$, $C,X$ self-adjoint operators on $H$ that commute with every $P_i$, with $\sum_iP_i\le C$, $A_1\ge0$, $T=A_1C+X$, and $J\colon H_1\to H$ an isometry with range $\bigcap_i\ker P_i$. Then $T$ commutes with $J\adj J$, $\RePart\ip{x}{Tx}\ge(A_1-\norm X)\norm x^2$ for every $x$ orthogonal to $\ran J$, and for every operator $Y$ on $H_1$ and $t\ge0$
+$$\tnorm{\ee^{-tT}-JY\adj J}\le\tnorm{\ee^{-t\adj JTJ}-Y}+(\dimn H-\dimn{H_1})\,\ee^{-t(A_1-\norm X)}.$$'''
+lean = "CftAnyons.unusedSector"

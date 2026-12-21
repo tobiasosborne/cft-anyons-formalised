@@ -1,0 +1,316 @@
+id = "sparse-selector-limit"
+title = "The selector assembly converges at polynomial strength"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L15", "L14", "L41"]
+source_files = ["research/sparse-sweep.md", "research/mobile-sweep.md", "research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.SparseSelectorLimit"
+prover = ""
+reviewer = ""
+notes = '''The limit of L14 §3 (2) in the form L15 §2 and L41 §2 use it, for general word spaces with K1 to K5 as hypotheses, the
+prefix spaces Y_k of L15 (any m ≤ n − 1), δ = n⁻², A₁ = s^54 and A₂ = s^20. The strength s is a free parameter with
+n + log(2 + dim) ≤ s and ‖B‖ ≤ s^6; so s_N = N² of L15 and L41 is allowed (for N large: log dim = O(N log N), and the
+program (Z/δ²)K' on the final head has norm ≤ 2N^4‖K'‖ ≤ 2N^5 ≤ N^12 when ‖K'‖ ≤ N), and so is s_n = n + log(2 + dim) + ‖K_n‖
+of L14 (2), where ‖B‖ ≤ 2n^4‖K_n‖ ≤ s^6. The source's s_N ≥ N + log(2 + dim) + ‖K'‖ is replaced by these two conditions;
+‖K'‖ itself is not needed once ‖B‖ is bounded.
+The outputs are uniform: for given σ, lower bound c₀, trace bound at t/2 and target ε there is n₀ such that every instance of
+size n ≥ n₀ is within ε. This is the sequence statement for every sequence of instances with n → ∞, without a type of
+sequences of word spaces. heat: trace-norm heat convergence (selector-assembly.heat); evolution: real time uniformly on
+|t| ≤ T₀ (selector-assembly.evolution); band: the low band of selector-band with errors ≤ ε and the gap s^18/4 off the band,
+which is the form (6) of L57 §4 takes from L41 (gap c s_N^18 off the program band). The program K₀ and the embedding D are those
+of selector-assembly; for L41, K₀ = J K' J† with K' of single-offset-program (K5 with equal blocks). The asymptotics follow
+selector-unit-limit (Γ ≥ c s^48, β₁ ≤ 5 s^20, γ ≥ 8 s^18, μ ≥ s^18/2 − s^6, dim ≤ e^s, η → 0 as n → ∞). The hypotheses can hold
+together: unit-clock-code gives an instance for every n. No categorical input enters. Reviewed once.'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "selector-assembly.heat"
+type = "heat bound of the selector assembly at finite n"
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "selector-assembly.evolution"
+type = "time evolution bound of the selector assembly at finite n"
+
+[[input]]
+kind = "module"
+name = "band"
+ref = "selector-band.band"
+type = "the low band of the selector assembly at finite n"
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "coherent-idle-embedding"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "twisted-shift"
+
+[[input]]
+kind = "definition"
+ref = "low-band-setting"
+
+[[output]]
+name = "heat"
+type = '''{σ : ℝ} (hσ : 0 < σ) {c₀ Mtr t ε : ℝ} (ht : 0 < t) (hε : 0 < ε) :
+    ∃ n₀ : ℕ, ∀ {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+      [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+      [∀ w, CompleteSpace (F w)]
+      {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+      [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+      (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+      {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+      [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+      [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+      [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+      [FiniteDimensional ℂ S]
+      (hn : n₀ ≤ n) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+      (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+      (c : ∀ q, ClockPathChart ((n : ℝ) ^ 2)⁻¹ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+      (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+        σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+      (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+      (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+      (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+      (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+      (hh : ∀ e, ‖h e‖ ≤ 1) (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+        (blockOp e.src e.tgt (h e)
+          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+            (clockPathWord z (finRotate n j) .idle) =
+          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+      (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+      (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+        ⟪(v' : S), Kpos j v⟫_ℂ)
+      (s : ℝ),
+      let δ : ℝ := ((n : ℝ) ^ 2)⁻¹
+      let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+      let B := blockDiag κ
+      let Ksel := s ^ 54 • clockSelector δ α β + s ^ 20 • (markHopping p h - (2 * (1 - Z⁻¹)) • 1) + B
+      let J := (⨅ k, Y k).subtypeL
+      let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+      let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L ContinuousLinearMap.adjoint J
+      (n : ℝ) + Real.log (2 + finrank ℂ (PiLp 2 F)) ≤ s → ‖B‖ ≤ s ^ 6 →
+      -c₀ • (J ∘L ContinuousLinearMap.adjoint J) ≤ K₀ →
+      (LinearMap.trace ℂ S (NormedSpace.exp (-(t / 2) • K₀) : S →L[ℂ] S)).re -
+        ((finrank ℂ S : ℝ) - finrank ℂ ↥(⨅ k, Y k)) ≤ Mtr →
+      traceNorm ((NormedSpace.exp (-t • Ksel) : PiLp 2 F →L[ℂ] PiLp 2 F) - D ∘L NormedSpace.exp (-t • K₀) ∘L ContinuousLinearMap.adjoint D) ≤ ε'''
+statement = '''Let $\sigma,t,\varepsilon>0$ and $c_0,M\in\RR$. There is $n_0$ such that the following holds for every instance of the hypotheses K1 to K5 of selector-assembly with $n\ge n_0$ sites, comparison bound $\sigma$, $\delta=n^{-2}$, $A_1=s^{54}$ and $A_2=s^{20}$, where $n+\log(2+\dimn{H})\le s$ for the word space $H$ and $\norm B\le s^6$: if $K_0\ge-c_0$ on $\bigcap_kY_k$ and the trace of $\ee^{-tK_0/2}$ on $\bigcap_kY_k$ is at most $M$, then $\tnorm{\ee^{-t\mathsf K}-D\ee^{-tK_0}\adj D}\le\varepsilon$, with $D$ and $K_0$ of selector-assembly.'''
+lean = "CftAnyons.Selector.tendsto_selector_heat"
+
+[[output]]
+name = "evolution"
+type = '''{σ : ℝ} (hσ : 0 < σ) {T₀ ε : ℝ} (hε : 0 < ε) :
+    ∃ n₀ : ℕ, ∀ {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+      [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+      [∀ w, CompleteSpace (F w)]
+      {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+      [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+      (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+      {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+      [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+      [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+      [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+      [FiniteDimensional ℂ S]
+      (hn : n₀ ≤ n) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+      (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+      (c : ∀ q, ClockPathChart ((n : ℝ) ^ 2)⁻¹ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+      (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+        σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+      (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+      (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+      (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+      (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+      (hh : ∀ e, ‖h e‖ ≤ 1) (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+        (blockOp e.src e.tgt (h e)
+          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+            (clockPathWord z (finRotate n j) .idle) =
+          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+      (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+      (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+        ⟪(v' : S), Kpos j v⟫_ℂ)
+      (s : ℝ),
+      let δ : ℝ := ((n : ℝ) ^ 2)⁻¹
+      let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+      let B := blockDiag κ
+      let Ksel := s ^ 54 • clockSelector δ α β + s ^ 20 • (markHopping p h - (2 * (1 - Z⁻¹)) • 1) + B
+      let J := (⨅ k, Y k).subtypeL
+      let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+      let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L ContinuousLinearMap.adjoint J
+      (n : ℝ) + Real.log (2 + finrank ℂ (PiLp 2 F)) ≤ s → ‖B‖ ≤ s ^ 6 →
+      ∀ t : ℝ, |t| ≤ T₀ →
+      ‖NormedSpace.exp ((-(t : ℂ) * Complex.I) • Ksel) ∘L D - D ∘L NormedSpace.exp ((-(t : ℂ) * Complex.I) • K₀)‖ ≤ ε'''
+statement = '''Let $\sigma,\varepsilon>0$ and $T_0\in\RR$. There is $n_0$ such that for every instance as in heat with $n\ge n_0$ (without the hypotheses on the lower bound and the trace) and every $t$ with $\abs t\le T_0$, $\norm{\ee^{-\ii t\mathsf K}D-D\ee^{-\ii tK_0}}\le\varepsilon$.'''
+lean = "CftAnyons.Selector.tendsto_selector_evolution"
+
+[[output]]
+name = "band"
+type = '''{σ : ℝ} (hσ : 0 < σ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ n₀ : ℕ, ∀ {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+      [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+      [∀ w, CompleteSpace (F w)]
+      {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+      [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+      (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+      {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+      [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+      [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+      [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+      [FiniteDimensional ℂ S]
+      (hn : n₀ ≤ n) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+      (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+      (c : ∀ q, ClockPathChart ((n : ℝ) ^ 2)⁻¹ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+      (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+        σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+      (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+      (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+      (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+      (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+      (hh : ∀ e, ‖h e‖ ≤ 1) (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+      (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+        (blockOp e.src e.tgt (h e)
+          (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+            (clockPathWord z (finRotate n j) .idle) =
+          ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+      (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+      (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+        ⟪(v' : S), Kpos j v⟫_ℂ)
+      (s : ℝ),
+      let δ : ℝ := ((n : ℝ) ^ 2)⁻¹
+      let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+      let B := blockDiag κ
+      let Ksel := s ^ 54 • clockSelector δ α β + s ^ 20 • (markHopping p h - (2 * (1 - Z⁻¹)) • 1) + B
+      let J := (⨅ k, Y k).subtypeL
+      let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+      let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L ContinuousLinearMap.adjoint J
+      (n : ℝ) + Real.log (2 + finrank ℂ (PiLp 2 F)) ≤ s → ‖B‖ ≤ s ^ 6 →
+      ∃ W : ↥(⨅ k, Y k) →L[ℂ] PiLp 2 F, ContinuousLinearMap.adjoint W ∘L W = 1 ∧ Commute Ksel (W ∘L ContinuousLinearMap.adjoint W) ∧ ‖W - D ∘L J‖ ≤ ε ∧
+        ‖ContinuousLinearMap.adjoint W ∘L Ksel ∘L W - ContinuousLinearMap.adjoint J ∘L K₀ ∘L J‖ ≤ ε ∧
+        ∀ x ∈ W.rangeᗮ, s ^ 18 / 4 * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, Ksel x⟫_ℂ'''
+statement = '''Let $\sigma,\varepsilon>0$. There is $n_0$ such that for every instance as in evolution with $n\ge n_0$ there is an isometry $W$ from $\bigcap_kY_k$ to the word space with $\mathsf K$ commuting with $W\adj W$, $\norm{W-DJ}\le\varepsilon$, $\norm{\adj W\mathsf KW-\adj JK_0J}\le\varepsilon$, and $\RePart\ip{x}{\mathsf Kx}\ge\frac14s^{18}\norm x^2$ for every $x$ orthogonal to $\ran W$.'''
+lean = "CftAnyons.Selector.exists_selector_band"
