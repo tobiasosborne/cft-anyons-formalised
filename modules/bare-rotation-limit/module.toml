@@ -1,0 +1,34 @@
+id = "bare-rotation-limit"
+title = "Powers of the stage rotations converge to the rotation of the limit on physical vectors"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.BareRotationLimit"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §2, last paragraph, and its review: (U^R)^{q_k} C_k T_k ξ = Λ_k R(q_k/n_k) ξ and strong continuity of R give j_k (U^R)^{q_k} j_k* Jξ → J R(u) ξ when q_k/n_k → u, and the same for the represented families, which agree with the stage unitaries on the range of j_k.
+Abstract form. The exact intertwining W_k Λ_k = Λ_k R(s_k) is the hypothesis; in the application W_k = U^R on the designated component, Λ_k = C_k T_k, s_k = 1/n_k, and the identity follows from U^R C_k = C_k S_n (L41) and S_n T_k = T_k R(1/n) (L40 (2)). R is any strongly continuous one-parameter group of bounded operators; no unitarity of R and no period are used. q_k may be negative, since W_k is unitary. Only j_k Λ_k → J strongly is used, not a stage tower.
+`represented`: Y_k ∈ B(G) of norm at most M with Y_k j_k = j_k W_k^{q_k}, for instance σ_k((U^R)^{q_k}); the difference to `actual` on Jξ is at most M ‖(1 − j_k j_k*) Jξ‖ ≤ M ‖Jξ − j_k Λ_k ξ‖. No density of the stages is needed.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "actual"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ k, 𝓗 →L[ℂ] K k) (hΛ : ∀ k, ‖Λ k‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (Λ k ξ)) atTop (𝓝 (J ξ))) (R : ℝ → 𝓗 →L[ℂ] 𝓗) (hR0 : R 0 = 1) (hRadd : ∀ s t, R (s + t) = R s ∘L R t) (hRcont : ∀ ξ, Continuous fun t ↦ R t ξ) (W : ∀ k, unitary (K k →L[ℂ] K k)) (s : ℕ → ℝ) (hW : ∀ k, (W k : K k →L[ℂ] K k) ∘L Λ k = Λ k ∘L R (s k)) (q : ℕ → ℤ) (u : ℝ) (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (ξ : 𝓗) : Tendsto (fun k ↦ j k (((W k ^ q k : unitary (K k →L[ℂ] K k)) : K k →L[ℂ] K k) (((j k).toContinuousLinearMap†) (J ξ)))) atTop (𝓝 (J (R u ξ)))'''
+statement = '''Let $\Hst{k}$, $G$, $\Hlim$ be complex Hilbert spaces, $\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ isometries and $\Cmp{k}\colon\Hlim\to\Hst{k}$ contractions with $\Emb{k}\Cmp{k}\xi\to J\xi$ for every $\xi$. Let $R(t)\in\BH{\Hlim}$, $t\in\RR$, with $R(0)=\one$, $R(s+t)=R(s)R(t)$ and $t\mapsto R(t)\xi$ continuous, unitaries $W_k$ on $\Hst{k}$ and reals $s_k$ with $W_k\Cmp{k}=\Cmp{k}R(s_k)$, and integers $q_k$ with $q_ks_k\to u$. Then $\Emb{k}W_k^{q_k}\adj{\Emb{k}}J\xi\to JR(u)\xi$ for every $\xi\in\Hlim$.'''
+lean = "CftAnyons.tendsto_emb_zpow_comp_adjoint"
+
+[[output]]
+name = "represented"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ k, 𝓗 →L[ℂ] K k) (hΛ : ∀ k, ‖Λ k‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (Λ k ξ)) atTop (𝓝 (J ξ))) (R : ℝ → 𝓗 →L[ℂ] 𝓗) (hR0 : R 0 = 1) (hRadd : ∀ s t, R (s + t) = R s ∘L R t) (hRcont : ∀ ξ, Continuous fun t ↦ R t ξ) (W : ∀ k, unitary (K k →L[ℂ] K k)) (s : ℕ → ℝ) (hW : ∀ k, (W k : K k →L[ℂ] K k) ∘L Λ k = Λ k ∘L R (s k)) (q : ℕ → ℤ) (u : ℝ) (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (Y : ℕ → G →L[ℂ] G) (M : ℝ) (hY : ∀ k, ‖Y k‖ ≤ M) (hYW : ∀ k (ψ : K k), Y k (j k ψ) = j k (((W k ^ q k : unitary (K k →L[ℂ] K k)) : K k →L[ℂ] K k) ψ)) (ξ : 𝓗) : Tendsto (fun k ↦ Y k (J ξ)) atTop (𝓝 (J (R u ξ)))'''
+statement = '''Let $\Hst{k}$, $G$, $\Hlim$ be complex Hilbert spaces, $\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ isometries and $\Cmp{k}\colon\Hlim\to\Hst{k}$ contractions with $\Emb{k}\Cmp{k}\xi\to J\xi$ for every $\xi$. Let $R(t)\in\BH{\Hlim}$, $t\in\RR$, with $R(0)=\one$, $R(s+t)=R(s)R(t)$ and $t\mapsto R(t)\xi$ continuous, unitaries $W_k$ on $\Hst{k}$ and reals $s_k$ with $W_k\Cmp{k}=\Cmp{k}R(s_k)$, and integers $q_k$ with $q_ks_k\to u$. Let $Y_k\in\BH{G}$ with $\norm{Y_k}\le M$ and $Y_k\Emb{k}\psi=\Emb{k}W_k^{q_k}\psi$ for $\psi\in\Hst{k}$. Then $Y_kJ\xi\to JR(u)\xi$ for every $\xi\in\Hlim$.'''
+lean = "CftAnyons.tendsto_represented_zpow"

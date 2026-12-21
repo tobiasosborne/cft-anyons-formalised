@@ -1,0 +1,51 @@
+id = "vacuum-gns"
+title = "The vacuum states of the stages converge to the state of the limit vacuum, which is cyclic"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.VacuumGns"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §2: "All vacuum states on fixed earlier observables therefore converge to the vector state of JΩ, and cyclicity proves the GNS claim."
+`state`: a stage element x_m ∈ 𝔄_m carried to x_k = α_{k-1} ⋯ α_m x_m is a sequence with x_{k+1} = α_k x_k for k ≥ m; its vacuum expectation in the finite ground vector ω_k converges to the expectation of σ_m(x_m) in JΩ. Proof: for k ≥ m, ⟨ω_k, π_k(x_k) ω_k⟩ = ⟨j_k ω_k, σ_m(x_m) j_k ω_k⟩, and ground-vector-limit.states (uniform on bounded operators, the phases cancel). No density and no surjectivity.
+`cyclic`: JΩ is cyclic for the union of the σ_k(𝔄_k), from observable-limit-irreducible.cyclic, since ‖JΩ‖ = 1. Together: (G, σ, JΩ) is a cyclic representation whose vector state is the limit of the vacuum states, which is the GNS claim. The uniqueness of the GNS representation up to unitary equivalence is not restated.
+The ground data are those of ground-vector-limit, with the top eigenvalue ν (the common shift of the source).'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "module"
+name = "states"
+ref = "ground-vector-limit.states"
+type = '''∀ ε > 0, eventually, ∀ A with ‖A‖ ≤ M, |⟨j_i ω_i, A j_i ω_i⟩ − ⟨JΩ, A JΩ⟩| < ε'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "observable-limit-irreducible.cyclic"
+type = '''every nonzero ζ ∈ G is cyclic for ⋃_k σ_k(𝔄_k), when ⋃ ran j_k is dense and every π_k is onto'''
+
+[[output]]
+name = "state"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (P : HeatLimit atTop K G 𝓗) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (P.emb k ψ) = P.emb k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (ν : ℝ) (hν : P.limitHeat ≤ ν • (1 : 𝓗 →L[ℂ] 𝓗)) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) (hX : P.limitHeat Ω = (ν : ℂ) • Ω) (hsimple : ∀ ξ, P.limitHeat ξ = (ν : ℂ) • ξ → ∃ c : ℂ, ξ = c • Ω) (ω : ∀ k, K k) (hω : ∀ k, ‖ω k‖ = 1) (μ : ℕ → ℝ) (hμ : ∀ k, P.heat k ≤ μ k • (1 : K k →L[ℂ] K k)) (hev : ∀ k, P.heat k (ω k) = (μ k : ℂ) • ω k) (m : ℕ) (x : ∀ k, O.𝔄 k) (hx : ∀ k, m ≤ k → x (k + 1) = O.α k (x k)) : Tendsto (fun k ↦ ⟪ω k, O.π k (x k) (ω k)⟫_ℂ) atTop (𝓝 ⟪P.limitEmb Ω, σ m (x m) (P.limitEmb Ω)⟫_ℂ)'''
+statement = '''Let $X_k$, $X$, $\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along $\NN$, where the $\Emb{k}$ satisfy $\Emb{k+1}\Step{k}=\Emb{k}$ for the isometries $\Step{k}$ of a \dref{stage-tower}, and let $\mathfrak A_k,\alpha_k,\pi_k$ be an \dref{observable-tower} over it. Let $\sigma_k$ be unital $*$-homomorphisms $\mathfrak A_k\to\BH{G}$ with $\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ and $\sigma_{k+1}\circ\alpha_k=\sigma_k$. Let $\nu\in\RR$ with $X\le\nu\one$, $\Omega\in\Hlim$ a unit vector with $X\Omega=\nu\Omega$ such that every solution of $X\xi=\nu\xi$ is a multiple of $\Omega$, and let $\omega_k\in\Hst{k}$ be unit vectors and $\mu_k\in\RR$ with $X_k\le\mu_k\one$ and $X_k\omega_k=\mu_k\omega_k$. Let $m\in\NN$ and $x_k\in\mathfrak A_k$ with $x_{k+1}=\alpha_k(x_k)$ for $k\ge m$. Then $\ip{\omega_k}{\pi_k(x_k)\omega_k}\to\ip{J\Omega}{\sigma_m(x_m)J\Omega}$.'''
+lean = "CftAnyons.HeatLimit.tendsto_vacuum_state"
+
+[[output]]
+name = "cyclic"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (P : HeatLimit atTop K G 𝓗) (hj : ∀ k (ψ : K k), P.emb (k + 1) (T.V k ψ) = P.emb k ψ) (hdense : Dense (⋃ k, Set.range (P.emb k))) (hsurj : ∀ k, Function.Surjective (O.π k)) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (P.emb k ψ) = P.emb k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) : Dense (⋃ k, Set.range fun a : O.𝔄 k ↦ σ k a (P.limitEmb Ω))'''
+statement = '''Let $X_k$, $X$, $\Emb{k}\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ be a \dref{heat-limit} along $\NN$, where the $\Emb{k}$ satisfy $\Emb{k+1}\Step{k}=\Emb{k}$ for the isometries $\Step{k}$ of a \dref{stage-tower}, and let $\mathfrak A_k,\alpha_k,\pi_k$ be an \dref{observable-tower} over it. Suppose the union of the ranges of the $\Emb{k}$ is dense in $G$ and every $\pi_k$ is surjective, and let $\sigma_k$ be as in `state`. Then for every unit vector $\Omega\in\Hlim$ the set $\{\sigma_k(a)J\Omega : k\in\NN,\ a\in\mathfrak A_k\}$ is dense in $G$.'''
+lean = "CftAnyons.HeatLimit.dense_vacuum_orbit"

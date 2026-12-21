@@ -1,0 +1,61 @@
+id = "observable-limit-irreducible"
+title = "The stage algebras act on the limit space, reduced by every later stage, and irreducibly when the stage representations are onto"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.ObservableLimit"
+prover = ""
+reviewer = ""
+notes = '''net-vector-limit.md §1, the representation σ and its irreducibility, with the review's proof (rank-one partial isometry of norm one in the designated summand, by the C*-quotient norm).
+Form. G is any Hilbert space with isometries j_k, j_{k+1} V_k = j_k and dense union of ranges (the source's G is the Hilbert direct limit, an instance). No inductive-limit C*-algebra: the represented operators are a family σ_k of unital *-homomorphisms on G, characterised by agreement with π_k on the range of j_k and compatibility σ_{k+1} ∘ α_k = σ_k (`exists`, `unique`; uniqueness needs the nesting j_{k+1} V_k = j_k, without it a counterexample on ℓ² with shifted j_k exists, found by the first prover). Downstream modules take any such σ as a hypothesis; then σ_k(a) j_l = j_l π_l(α_{l-1} ⋯ α_k a) for l ≥ k follows by induction. `reduce` (the source's "each such subspace reduces the element"): σ_k(a) commutes with Q_l = j_l j_l* for every l ≥ k; it needs no density.
+Irreducibility: surjectivity of every π_k is a hypothesis of `irreducible` and `cyclic`, not part of observable-tower (task of the tranche). `irreducible` is the commutant form, as in circle-net-irreducible: every operator commuting with all σ_k(a) is a scalar. `cyclic` is the source's form: every nonzero vector is cyclic for the union of the σ_k(𝔄_k). Proof hint for both: for a unit vector ζ ∈ ran j_m and l ≥ m, a preimage x ∈ 𝔄_l of norm at most one of a rank-one partial isometry or projection in B(K_l). The norm bound uses that a surjective *-homomorphism of C*-algebras has preimages of the same norm (functional calculus on y*y for any preimage y); this is a general lemma for ForMathlib. Then σ_l(x) agrees with the rank-one operator on ran j_l and has norm at most one, and ‖(1 − Q_l) ζ'‖ → 0 for every ζ'.
+Not here: faithfulness (not claimed by the source).'''
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "exists"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (hdense : Dense (⋃ k, Set.range (j k))) : ∃ σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G), (∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) ∧ ∀ k a, σ (k + 1) (O.α k a) = σ k a'''
+statement = '''Let $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ be the isometries of a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k$ an \dref{observable-tower} over it. Let $G$ be a complex Hilbert space and $\Emb{k}\colon\Hst{k}\to G$ isometries with $\Emb{k+1}\Step{k}=\Emb{k}$. Suppose the union of the ranges of the $\Emb{k}$ is dense in $G$. Then there are unital $*$-homomorphisms $\sigma_k\colon\mathfrak A_k\to\BH{G}$ with $\sigma_k(a)\Emb{k}\psi=\Emb{k}\pi_k(a)\psi$ for $\psi\in\Hst{k}$ and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$, for all $k$ and $a\in\mathfrak A_k$.'''
+lean = "CftAnyons.StageTower.Observables.exists_limitRep"
+
+[[output]]
+name = "unique"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (hdense : Dense (⋃ k, Set.range (j k))) (σ σ' : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (hσ' : ∀ k a (ψ : K k), σ' k a (j k ψ) = j k (O.π k a ψ)) (hσα' : ∀ k a, σ' (k + 1) (O.α k a) = σ' k a) : σ = σ''''
+statement = '''Let $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ be the isometries of a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k$ an \dref{observable-tower} over it. Let $G$ be a complex Hilbert space and $\Emb{k}\colon\Hst{k}\to G$ isometries with $\Emb{k+1}\Step{k}=\Emb{k}$. Suppose the union of the ranges of the $\Emb{k}$ is dense in $G$. Two families $\sigma,\sigma'$ with the two properties of `exists` are equal.'''
+lean = "CftAnyons.StageTower.Observables.limitRep_unique"
+
+[[output]]
+name = "reduce"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) {k l : ℕ} (hkl : k ≤ l) (a : O.𝔄 k) : Commute (σ k a) ((j l).toContinuousLinearMap ∘L (j l).toContinuousLinearMap†)'''
+statement = '''Let $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ be the isometries of a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k$ an \dref{observable-tower} over it. Let $G$ be a complex Hilbert space and $\Emb{k}\colon\Hst{k}\to G$ isometries with $\Emb{k+1}\Step{k}=\Emb{k}$. Let $\sigma_k\colon\mathfrak A_k\to\BH{G}$ be unital $*$-homomorphisms with $\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$ for all $k$ and $a\in\mathfrak A_k$. Then for $k\le l$ and $a\in\mathfrak A_k$ the operator $\sigma_k(a)$ commutes with the projection $\Emb{l}\adj{\Emb{l}}$.'''
+lean = "CftAnyons.StageTower.Observables.limitRep_commute_proj"
+
+[[output]]
+name = "irreducible"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (hdense : Dense (⋃ k, Set.range (j k))) (hsurj : ∀ k, Function.Surjective (O.π k)) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) : Set.centralizer (⋃ k, Set.range (σ k)) ⊆ Set.range fun z : ℂ ↦ z • (1 : G →L[ℂ] G)'''
+statement = '''Let $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ be the isometries of a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k$ an \dref{observable-tower} over it. Let $G$ be a complex Hilbert space and $\Emb{k}\colon\Hst{k}\to G$ isometries with $\Emb{k+1}\Step{k}=\Emb{k}$. Let $\sigma_k\colon\mathfrak A_k\to\BH{G}$ be unital $*$-homomorphisms with $\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$ for all $k$ and $a\in\mathfrak A_k$. Suppose the union of the ranges of the $\Emb{k}$ is dense in $G$ and every $\pi_k$ is surjective. Then every bounded operator on $G$ that commutes with $\sigma_k(a)$ for all $k$ and $a\in\mathfrak A_k$ is a complex multiple of $\one$.'''
+lean = "CftAnyons.StageTower.Observables.limitRep_centralizer"
+
+[[output]]
+name = "cyclic"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (hdense : Dense (⋃ k, Set.range (j k))) (hsurj : ∀ k, Function.Surjective (O.π k)) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (ζ : G) (hζ : ζ ≠ 0) : Dense (⋃ k, Set.range fun a : O.𝔄 k ↦ σ k a ζ)'''
+statement = '''Let $\Step{k}\colon\Hst{k}\to\Hst{k+1}$ be the isometries of a \dref{stage-tower} and $\mathfrak A_k,\alpha_k,\pi_k$ an \dref{observable-tower} over it. Let $G$ be a complex Hilbert space and $\Emb{k}\colon\Hst{k}\to G$ isometries with $\Emb{k+1}\Step{k}=\Emb{k}$. Let $\sigma_k\colon\mathfrak A_k\to\BH{G}$ be unital $*$-homomorphisms with $\sigma_k(a)\Emb{k}=\Emb{k}\pi_k(a)$ and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$ for all $k$ and $a\in\mathfrak A_k$. Suppose the union of the ranges of the $\Emb{k}$ is dense in $G$ and every $\pi_k$ is surjective. Then for every nonzero $\zeta\in G$ the set $\{\sigma_k(a)\zeta : k\in\NN,\ a\in\mathfrak A_k\}$ is dense in $G$.'''
+lean = "CftAnyons.StageTower.Observables.dense_limitRep_orbit"

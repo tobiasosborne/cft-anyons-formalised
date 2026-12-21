@@ -2,24 +2,24 @@ id = "selector-assembly"
 title = "The heat and time evolution of the selector assembly"
 kind = "theorem"
 strand = "carrier"
-status = "verified"
-accepted_sha256 = "c2203f1dfa3427de6d95b1f44ea854164b882760731094ee249b99c5362ab116"
+status = "accepted"
+accepted_sha256 = "69710f9f29a87da38952e898e34f21150d7f2ce766ecd85deb222a52dade1fb8"
 rows = ["L10", "L14", "L15"]
 source_files = ["research/mobile-selector.md", "research/mobile-sweep.md", "research/sparse-sweep.md"]
 source_commit = "f83bc9a"
 lean_module = "CftAnyons.Results.Carrier.SelectorAssembly"
 prover = "GPT-6.2 Sol"
 reviewer = "Claude Opus 5.5"
-statements_checked = "Claude Opus 5.5, 2026-12-18, 19eaab9"
 notes = '''L10 §3 (4), L14 §3 (2) and L15 §2 at finite n, with general prefactors A₁ (s^54, n^{4p+46}) and A₂ (s^20, n^{2p+16}): 𝖪 = A₁ C + A₂ (G − b) + B, b = 2(1 − Z⁻¹). Mark counts other than one cost μ = A₂(n⁻² − b) − ‖B‖ (selector-sectors, selector-hopping, reducing-sector). On one mark the first gap is Γ = A₁Λ (selector-path) with perturbation β₁ = 4A₂ + ‖B‖ (selector-hopping.one_mark); the second gap is γ = 16A₂/(Zn²) from hopping-compression and coherent-mark-gap, with (p_z T_θ)^n = 1; the program compresses to K₀ = (1/n) Σ Kpos_j (program-compression.coherent); D is within √(2(1 − Z^{−1/2})) of the coherent kernel state (coherent-idle). two-stage-heat then gives heat and evolution. The outputs are stated on S with J K₀ J†, J the inclusion of ⋂Y_k, as in offset-code. The unit-only limit is the separate module selector-unit-limit.
 
 The categorical input of the chain, for the fusion strand to prove for the actual ring space, together with a unitary from the letter part of the ring space onto the sum over words (word-space):
 K1. Every hop map is a contraction: ∀ e, ‖h e‖ ≤ 1.
 K2. For every candidate q a path chart (clock-path-chart): unitaries of the one-mark words of q at every site onto F⁰_q ⊗ S, M⁰_q ⊗ S, G⁰_q ⊗ S and F⁰_q ⊗ Y_k, under which the rows along the path are the edges of the clock form of (i⁰_q ⊗ 1, j⁰_q ⊗ 1, δ).
 K3. A bound σ > 0 for the comparison of (i⁰_q, j⁰_q) for every q, and L7 (3) for a simple puncture z: i⁰_q f = j⁰_q g forces f = 0 for q ≠ z, and f ∈ ℂ f₀ for q = z, with ‖f₀‖ = 1 and j⁰_z g₀ = i⁰_z f₀.
-K4. The hop from the idle word of z at j to that at j + 1 acts on f₀ ⊗ v as the identity, and as θ across the seam, with p_z^n θ = 1.
+K4. The hop from the idle word of z at j to that at j + 1 acts on f₀ ⊗ v, for v in ⋂_k Y_k, as the identity, and as θ across the seam, with p_z^n θ = 1.
 K5. The program is block-diagonal, B = blockDiag κ with κ_w self-adjoint, and its compression to the clock kernel at j is Kpos_j.
-K6. The A1 rotation U takes the idle word of z at j with f₀ ⊗ v to that at j + 1 with f₀ ⊗ Sh v, times θ across the seam.'''
+K6. The A1 rotation U takes the idle word of z at j with f₀ ⊗ v to that at j + 1 with f₀ ⊗ Sh v, times θ across the seam.
+Generalised 2026-12-21: the hop identity is required only on the final code; review 1 of sparse-selector-limit.'''
 
 [[input]]
 kind = "module"
@@ -273,11 +273,11 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
     (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
     (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
     (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
-        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
     (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ⟪(v' : S), Kpos j v⟫_ℂ)
@@ -331,11 +331,11 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
     (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
     (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
     (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
-        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
     (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ⟪(v' : S), Kpos j v⟫_ℂ)

@@ -17,7 +17,9 @@ Data: the heat X = e^{−D} of the net, 0 ≤ X ≤ 1, injective, trace class. T
 decreases, and tend strongly to 1 when X is injective.
 `generator`: the bounded generator on the band, A = (−log)·1_{≥r} applied to X, the source's D P_k: 0 ≤ A ≤ −log r, AP = PA = A, A commutes with what commutes with X, e^{−tA}P = X^t P for t ≥ 0 and
 e^{itA}P = e^{itD}P with the library's unitary group of the strip (strip-unitary). Existential: A is the stated function of X. The real-time clause needs only the defining equation of strip-unitary, which has a
-solution for every X, not injectivity.'''
+solution for every X, not injectivity.
+Repaired before the proof (prover's report, 2026-12-21): `vacuum` needs r outside the spectrum (for X with eigenvalue 1 and eigenvalues 1 − 1/(n+1) the band at r = 1 is 0), and `generator` needs
+r ≤ 1 (for X = 1 and r = 2 no A has 0 ≤ A ≤ −log 2). `commute` holds for every r, because the calculus of a function that is not continuous on the spectrum is 0.'''
 
 [[input]]
 kind = "definition"
@@ -59,6 +61,17 @@ name = "exp"
 ref = "mathlib-cfc-exp"
 
 [[input]]
+kind = "truth"
+name = "commute"
+ref = "mathlib-cfc-commute-real"
+
+[[input]]
+kind = "module"
+name = "trace_norm"
+ref = "extended-trace-norm.norm"
+type = '''the extended trace norm is a norm: ‖T‖ ≤ ‖T‖₁, triangle inequality, ‖cT‖₁ = |c| ‖T‖₁, ‖T*‖₁ = ‖T‖₁, ‖T‖₁ = 0 iff T = 0'''
+
+[[input]]
 kind = "module"
 name = "regular"
 ref = "heat-bands.regular"
@@ -84,8 +97,8 @@ lean = "CftAnyons.comp_energyBand_comm"
 
 [[output]]
 name = "vacuum"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (X : H →L[ℂ] H) (h0 : 0 ≤ X) (r : ℝ) (hr1 : r ≤ 1) (Ω : H) (hΩ : X Ω = Ω) : energyBand X r Ω = Ω'''
-statement = '''Let $X\ge0$, $r\le1$ and $X\Omega=\Omega$. Then $\band{X}{r}\Omega=\Omega$.'''
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (X : H →L[ℂ] H) (h0 : 0 ≤ X) (r : ℝ) (hr1 : r ≤ 1) (hrX : r ∉ spectrum ℝ X) (Ω : H) (hΩ : X Ω = Ω) : energyBand X r Ω = Ω'''
+statement = '''Let $X\ge0$, $r\le1$ not in the spectrum of $X$, and $X\Omega=\Omega$. Then $\band{X}{r}\Omega=\Omega$.'''
 lean = "CftAnyons.energyBand_apply_of_fixed"
 
 [[output]]
@@ -102,6 +115,6 @@ lean = "CftAnyons.tendsto_energyBand_apply"
 
 [[output]]
 name = "generator"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (r : ℝ) (hr : 0 < r) (hrX : r ∉ spectrum ℝ X) : ∃ A : H →L[ℂ] H, 0 ≤ A ∧ A ≤ ((-Real.log r : ℝ) : ℂ) • 1 ∧ A ∘L energyBand X r = A ∧ energyBand X r ∘L A = A ∧ (∀ R : H →L[ℂ] H, R ∘L X = X ∘L R → R ∘L A = A ∘L R) ∧ (∀ t : ℝ, 0 ≤ t → exp (-(t : ℂ) • A) ∘L energyBand X r = (X ^ t) ∘L energyBand X r) ∧ ∀ t : ℝ, exp (((t : ℂ) * Complex.I) • A) ∘L energyBand X r = stripUnitary X t ∘L energyBand X r'''
-statement = '''Let $0\le X\le\one$ and $0<r$ outside the spectrum of $X$; put $P=\band{X}{r}$. There is $A\in\BH{H}$ with $0\le A\le-\log r$, $AP=PA=A$, $RA=AR$ for every $R$ with $RX=XR$, $\ee^{-tA}P=X^tP$ for $t\ge0$ and $\ee^{\ii tA}P=\Ug{X}{t}P$ for $t\in\RR$ (\dref{strip-unitary}).'''
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (r : ℝ) (hr : 0 < r) (hr1 : r ≤ 1) (hrX : r ∉ spectrum ℝ X) : ∃ A : H →L[ℂ] H, 0 ≤ A ∧ A ≤ ((-Real.log r : ℝ) : ℂ) • 1 ∧ A ∘L energyBand X r = A ∧ energyBand X r ∘L A = A ∧ (∀ R : H →L[ℂ] H, R ∘L X = X ∘L R → R ∘L A = A ∘L R) ∧ (∀ t : ℝ, 0 ≤ t → exp (-(t : ℂ) • A) ∘L energyBand X r = (X ^ t) ∘L energyBand X r) ∧ ∀ t : ℝ, exp (((t : ℂ) * Complex.I) • A) ∘L energyBand X r = stripUnitary X t ∘L energyBand X r'''
+statement = '''Let $0\le X\le\one$ and $0<r\le1$ outside the spectrum of $X$; put $P=\band{X}{r}$. There is $A\in\BH{H}$ with $0\le A\le-\log r$, $AP=PA=A$, $RA=AR$ for every $R$ with $RX=XR$, $\ee^{-tA}P=X^tP$ for $t\ge0$ and $\ee^{\ii tA}P=\Ug{X}{t}P$ for $t\in\RR$ (\dref{strip-unitary}).'''
 lean = "CftAnyons.exists_band_generator"

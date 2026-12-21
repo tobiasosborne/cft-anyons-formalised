@@ -1,0 +1,118 @@
+\modulehead{strong-gate-approximation}{Finite unitaries on an exhaustion approximate a unitary strongly}
+\begin{statement}
+Let $D$ be a complex Hilbert space.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(approx)} Let $u$ be a unitary on $D$ and $F_j$ projections with
+finite-dimensional ranges, $F_{j+1}F_j=F_j$ and $F_j\psi\to\psi$ for every $\psi$ as
+$j\in\NN$ tends to infinity. There are unitaries $v_j$ with $v_jF_j=F_jv_j$,
+$v_j(\one-F_j)=\one-F_j$ and $v_j\psi\to u\psi$ for every $\psi$.
+\item \textup{(adjoint)} Let $v_i$ and $u$ be unitaries on $D$ with
+$v_i\psi\to u\psi$ along a filter for every $\psi$. Then
+$\adj{v_i}\psi\to\adj{u}\psi$ for every $\psi$ along that filter.
+\item \textup{(comp)} Let $H,D,D'$ be complex inner product spaces.
+Let $A_i,A_0\colon D\to D'$ and $B_i,B_0\colon H\to D$
+be bounded, $\norm{A_i}\le C$ for a real constant $C$, and $A_i\to A_0$ and
+$B_i\to B_0$ strongly along a filter. Then $A_iB_i\to A_0B_0$ strongly along that filter.
+\end{enumerate}
+\end{statement}
+\begin{proof}
+Work first under the hypotheses of (approx). For each $m\in\NN$, let $E_m=\ran{F_m}$.
+
+\step{1}{1} If $m\le j$, then $F_jF_m=F_m$ and $E_m\subseteq E_j$.
+The union of the $E_m$ is dense in $D$.
+\pf For $j=m$ use idempotence (\dref{projection}). For the successor, substitute
+$F_jF_m=F_m$ into $F_{j+1}F_jF_m=F_jF_m$. Thus $F_j$ fixes each vector in $E_m$.
+Each $\psi$ is a limit of $F_m\psi\in E_m$ by the strong convergence hypothesis.
+
+\step{1}{2} For each $m$, $\norm{(\one-F_j)uF_m}\to0$.
+\pf Let $(e_a)$ be an orthonormal basis of the finite-dimensional $E_m$. Expanding
+$F_m\psi$ in that basis and using Cauchy--Schwarz gives
+\[
+\norm{(\one-F_j)uF_m\psi}
+\le \norm{\psi}\Bigl(\sum_a\norm{(\one-F_j)u e_a}^2\Bigr)^{1/2},
+\]
+since $F_m$ is an orthogonal projection (\dref{projection}) and hence a contraction.
+Each summand tends to zero by the hypothesis at $ue_a$. For $E_m=0$ the sum is empty
+and $F_m=0$.
+
+\step{1}{3} For each $j$, let $m(j)$ be the largest $m\le j$ satisfying
+$\norm{(\one-F_j)uF_m}\le 1/(4(m+1))$ when such an $m$ exists.
+For every $m$, eventually $m(j)$ exists and $m(j)\ge m$.
+\pf The set of eligible indices is finite, and by $\langle1\rangle2$ each fixed $m$
+is eligible for all sufficiently large $j$. Index $0$ has the same eligibility condition.
+
+\step{1}{4} Whenever $m(j)$ exists, there is a linear isometry
+$W_j\colon E_{m(j)}\to E_j$ with $\norm{W_j-u|_{E_{m(j)}}}\le 2/(4(m(j)+1))$,
+where both maps are viewed as taking values in $D$.
+\pf Fix such a $j$ and let $E=E_{m(j)}$, $\delta=1/(4(m(j)+1))$,
+$U=u|_E$ and $T=F_jU$ with codomain $E_j$. For $E=0$ use the zero map.
+The following steps handle $E\ne0$.
+\step{2}{1} Let $G=\adj{T}T$ on $E$. The real spectrum of $G$ is contained in $[1-\delta^2,1]$.
+\pf Since $F_j$ is orthogonal and $U$ is isometric (\dref{projection},
+\dref{unitary}), $\ip{x}{Gx}=\norm{Tx}^2=\norm{x}^2-\norm{(\one-F_j)Ux}^2$.
+The last norm is at most $\delta\norm{x}$ by $\langle1\rangle3$ and $F_{m(j)}x=x$.
+If a real $\lambda$ lies in the spectrum of $G$, then $\lambda\one_E-G$ has a nonzero
+kernel vector $x$. Indeed, an injective endomorphism of the finite-dimensional $E$
+is bijective and its linear inverse is bounded. Using $Gx=\lambda x$ gives
+$1-\delta^2\le\lambda\le1$ from the displayed quadratic form.
+\step{2}{2} Let $S$ be the value at $G$ in the real continuous functional calculus
+of $x\mapsto 1/\sqrt{x}$ on the positive reals, extended by zero elsewhere.
+Then $\adj{S}GS=\one_E$ and $\norm{S-\one_E}\le\delta$.
+\pf The function is continuous on the spectrum by $\langle2\rangle1$, and $G$ is
+self-adjoint by the adjoint product rule. The real calculus takes values in
+self-adjoint operators. Its product, identity and constant rules
+(\tref{mathlib-cfc-calculus}, with the constant polynomial $1$) give $SGS=\one_E$,
+since the scalar product is $1$ on the spectrum. On this spectrum
+\[
+0\le \frac{1}{\sqrt{x}}-1\le \frac{1}{1-\delta^2}-1
+=\frac{\delta^2}{1-\delta^2}\le\delta .
+\]
+Here $\delta+\delta^2\le1$ since $0\le\delta\le1/4$. The norm bound follows by the
+additivity and norm bound of \tref{mathlib-cfc-calculus} applied to the symbol
+$x\mapsto 1/\sqrt{x}-1$ on the spectrum.
+\qedstep{2}
+\pf Take $W_j=TS$. By $\langle2\rangle2$, $\adj{W_j}W_j=\adj{S}GS=\one_E$.
+The projection bound $\norm{T}\le1$ gives $\norm{W_j-T}\le\norm{S-\one_E}\le\delta$.
+Also $\norm{T-U}\le\delta$ by eligibility. The triangle inequality gives the claim.
+
+\step{1}{5} For each $j$ there is a unitary $v_j$ commuting with $F_j$ and satisfying
+$v_j(\one-F_j)=\one-F_j$. If $m(j)$ exists, $v_j|_{E_{m(j)}}=W_j$.
+\pf If there is no eligible index, take $v_j=\one$. Otherwise, by $\langle1\rangle1$
+and $\langle1\rangle4$, both $E_{m(j)}$ and $W_j(E_{m(j)})$ are subspaces of $E_j$
+of dimension $\dimn{E_{m(j)}}$. Their orthogonal complements in $E_j$ have the same
+finite dimension by orthogonal direct sum. Pair their orthonormal bases to define
+a surjective linear isometry between the complements, using the zero map for empty
+bases. Its orthogonal direct sum with $W_j$ is a surjective linear isometry on $E_j$,
+since the two image subspaces are orthogonal and span $E_j$. Extend by the identity
+on $\ker F_j=\orth{E_j}$. On this decomposition $F_j$ acts by identity and zero on the
+two summands, which gives the two operator equalities. The surjective linear
+isometry is unitary (\dref{unitary}), as its adjoint is its inverse.
+
+\step{1}{6} With these choices, $v_j\psi\to u\psi$ for every $\psi\in D$.
+\pf For each fixed $m$ and $x\in E_m$, by $\langle1\rangle3$ eventually $m(j)$ exists
+and $x\in E_{m(j)}$ by $\langle1\rangle1$. The bound in $\langle1\rangle4$ and the
+restriction in $\langle1\rangle5$ give
+$\norm{(v_j-u)x}\le 2\norm{x}/(4(m(j)+1))\to0$.
+For any $\psi$ and $\eta>0$, choose $x$ in the dense union from $\langle1\rangle1$
+with $\norm{\psi-x}<\eta/4$. Both unitaries are contractions, so
+$\norm{(v_j-u)\psi}\le2\norm{\psi-x}+\norm{(v_j-u)x}<\eta$ eventually.
+
+\step{1}{7} Under the hypotheses of (adjoint), $\adj{v_i}\psi\to\adj{u}\psi$ for every $\psi$.
+\pf Applying the isometry $v_i$ and using $v_i\adj{v_i}=\one$ gives
+$\norm{\adj{v_i}\psi-\adj{u}\psi}=\norm{\psi-v_i\adj{u}\psi}$.
+By strong convergence evaluated at the fixed vector $\adj{u}\psi$, the last norm
+tends to zero, since $u\adj{u}=\one$ (\dref{unitary}).
+
+\step{1}{8} Under the hypotheses of (comp), $A_iB_i\xi\to A_0B_0\xi$ for every $\xi\in H$.
+\pf Add and subtract $A_iB_0\xi$ and apply the triangle and operator norm bounds:
+\[
+\norm{A_iB_i\xi-A_0B_0\xi}
+\le \max(C,0)\norm{B_i\xi-B_0\xi}+\norm{(A_i-A_0)B_0\xi}.
+\]
+The terms tend to zero along the filter by strong convergence at $\xi$ and at
+the fixed vector $B_0\xi$, respectively.
+
+\qedstep{1}
+\pf For (approx), choose the $v_j$ of $\langle1\rangle5$ and use $\langle1\rangle6$.
+The outputs (adjoint) and (comp) are $\langle1\rangle7$ and $\langle1\rangle8$.
+\end{proof}

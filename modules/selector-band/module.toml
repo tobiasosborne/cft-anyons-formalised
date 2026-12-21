@@ -3,7 +3,7 @@ title = "The low band of the selector assembly"
 kind = "lemma"
 strand = "carrier"
 status = "accepted"
-accepted_sha256 = "4305692c00bab50fe7431a9a103efc89b3b84c4baee0f307ee93133d79869c2c"
+accepted_sha256 = "375db5923560a1bf646f1ce93f00b68dcdc2f0eccf75deb0df903240964a7a2e"
 rows = ["L14", "L15"]
 source_files = ["research/mobile-sweep.md", "research/sparse-sweep.md", "research/physical-time.md"]
 source_commit = "a19ec78"
@@ -17,7 +17,8 @@ properties that L57 §4 (6) asks of it: ‖W − D‖ ≤ η, ‖W† 𝖪 W −
 with the constants of selector-assembly. The proof is that of selector-assembly up to its stages (steps 1.1 to 1.10 of its
 Lamport proof), then two-stage-band on the one-mark sector instead of two-stage-heat, and reducing-sector.off for the other
 mark counts. In Lean the stage lemma CftAnyons.Selector.exists_oneMark_stages of the module selector-assembly may be reused,
-which is why selector-assembly is an input. D is the coherent idle embedding itself, defined on ⋂_k Y_k.'''
+which is why selector-assembly is an input. D is the coherent idle embedding itself, defined on ⋂_k Y_k.
+Generalised 2026-12-21: the hop identity is required only on the final code; review 1 of sparse-selector-limit.'''
 
 [[input]]
 kind = "module"
@@ -259,11 +260,11 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
     (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
     (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
     (θ : ℂ) (hpθ : p z ^ n * θ = 1)
-    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : S,
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
       (blockOp e.src e.tgt (h e)
-        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ v))))
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
           (clockPathWord z (finRotate n j) .idle) =
-        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ v)))
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
     (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
     (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
       ⟪(v' : S), Kpos j v⟫_ℂ)
