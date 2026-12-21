@@ -391,6 +391,7 @@ import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
