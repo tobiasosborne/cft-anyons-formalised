@@ -2,15 +2,16 @@ id = "finite-spin-tower-exists"
 title = "A cyclic vector code of a net with trace-class heat gives a finite spin tower"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "draft"
+accepted_sha256 = "7286896e2aa4193dd2ee9b8421d5d8a78ea7fb95fc1d806b2802ab0b0ca45734"
 rows = ["L40"]
 source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.FiniteSpinTowerExists"
-prover = ""
-reviewer = ""
+prover = "GPT-6.2 Sol (high)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''L40 §§1–4 as a construction, with ruling 7 (energy bands of the heat instead of joint spectral cutoffs; the momentum sentence dropped) and the ruling on the interfaces of 2026-12-21.
-Construction. P_k = energyBand X r_k with thresholds r_k ↓ 0 off the spectrum (cutoff-bands.thresholds, finite, vacuum, mono, exhaust, commute). ε_k = 2^{−k−8}. For each k fix an increasing exhaustion of the countable alphabet β_k by finite sets, and choose an index j_k inductively: at k = 0 for the cutoff ‖(1 − Q)𝒯_0P_0‖ ≤ ε_0 (alphabet projections converge strongly to 1, uniform-subspace-cutoff); at k + 1 large enough for the same cutoff and for finite-circuit-approximation of V_k from the finite alphabet of stage k with error ε_k. The alphabet of stage k is nonempty because 𝒟_k contains the image of the unit vacuum.
+Construction. P_k = energyBand X r_k with thresholds r_k ↓ 0 off the spectrum (cutoff-bands.thresholds, finite, vacuum, mono, exhaust, commute). ε_k = 2^{−k−8}. For each k fix an increasing exhaustion of the countable alphabet β_k by finite sets, and choose an index j_k inductively: at k = 0 for the cutoff ‖(1 − Q)𝒯_0P_0‖ ≤ ε_0 (alphabet projections converge strongly to 1, uniform-subspace-cutoff); at k + 1 large enough for the same cutoff and for finite-circuit-approximation of V_k from the finite alphabet of stage k with error ε_k. The alphabet of stage k is nonempty: with P_kΩ = Ω and ‖(1 − Q_k)𝒯_kP_k‖ < 1, the unit vector 𝒯_kΩ is not killed by Q_k, so Q_k ≠ 0 (at an empty sub-alphabet Q = 0).
 d_k is its size, e_k its chart (alphabet-chart.chart), the spin shift from alphabet-chart.shift. T_k = e_k* T̃_k with T̃_k from covariant-polar-code.polar (Q the alphabet projection, S the bin shift of 𝒟_k, R = R(1/n_k)). K_k = T_k A_k T_k* + c_k(1 − T_kT_k*) with A_k from cutoff-bands.generator and c_k = (2 + n_k d_k − log r_k)²; spin-energy gives the heat, real time, bounds, shift commutation and the complement. The circuit errors are summable by finite-code-comparison.bound and the code's summability. Lifts: e_k* b_k e_k (full-output-lifts, alphabet-chart.compress).
 The extra outputs are facts about the constructed tower that the fields do not imply and that consumers need (ruling of 2026-12-21, item 4): P_k commutes with every rotation and with the heat, and the penalty is at least n_k². The tower keeps the code's n, depth and width.'''
 
@@ -100,7 +101,7 @@ type = '''strictly decreasing thresholds r_k → 0 off the spectrum'''
 kind = "module"
 name = "finite"
 ref = "cutoff-bands.finite"
-type = '''a band of a trace-class positive X at a threshold off the spectrum is a finite-rank projection'''
+type = '''a band of a trace-class positive X at a threshold r > 0 off the spectrum is a finite-rank projection'''
 
 [[input]]
 kind = "module"
@@ -136,7 +137,7 @@ type = '''the band generator A: bounds, commutation, heat and real time on the b
 kind = "module"
 name = "cutoff"
 ref = "uniform-subspace-cutoff.cutoff"
-type = '''a strongly convergent sequence is eventually ε-close to 1 on a finite-rank input'''
+type = '''for Q_m → 1 strongly and a finite-rank input F, each ε > 0 has an index m with ‖(1 − Q_m)F‖ ≤ ε (with nested Q_m, every later index too)'''
 
 [[input]]
 kind = "module"

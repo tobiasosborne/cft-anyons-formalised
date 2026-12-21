@@ -1,0 +1,162 @@
+Let $\Omega$ be the vacuum of the given circle net $A$ \dref{circle-net},
+and let $C$ be the given cyclic vector code \dref{cyclic-vector-code}.
+Write its stage data as $n_k$, $\beta_k$, $D_k$, word basis
+$(u_{k,w})$, bin shift $S_k$, encoding $M_k$, and refinement circuit
+$V_k$, with common depth $q$ and width $\ell$. The bin counts are positive
+and double, so $n_k=2^k n_0\ge 2^k$ and $n_k\to\infty$.
+
+The heat $X$ \dref{net-dynamics} has finite extended trace norm
+\dref{extended-trace-norm} by taking $t=1$ and using $X^1=X$.
+Using $0\le X\le\one$, take strictly decreasing thresholds $r_k\to0$
+with $0<r_k\le1$ outside the real spectrum of $X$ by
+\mref{cutoff-bands.thresholds}. Let $P_k=\band{X}{r_k}$ \dref{energy-band}.
+These are projections \dref{projection} with finite-dimensional range by \mref{cutoff-bands.finite},
+and $P_{k+1}P_k=P_k$ by \mref{cutoff-bands.mono}. The heat fixes
+$\Omega$, so $P_k\Omega=\Omega$ by \mref{cutoff-bands.vacuum}.
+By injectivity of $X$, \mref{cutoff-bands.exhaust} gives $P_k\xi\to\xi$ for
+every $\xi\in H$. As $X$ commutes with every $R(x)$ and with itself,
+\mref{cutoff-bands.commute} gives $R(x)P_k=P_kR(x)$ and $XP_k=P_kX$.
+
+For each $k$ choose an injection of the countable alphabet $\beta_k$ into
+$\NN$. Take $G_{k,j}$ to be the inverse image of $\upto{j}$, so these
+finite sets are increasing and cover $\beta_k$. Let $d_{k,j}$ be their
+cardinalities and choose injections $\sigma_{k,j}$ from $\upto{d_{k,j}}$
+onto $G_{k,j}$ inside $\beta_k$. Use \mref{alphabet-chart.chart} to choose
+isometries $e_{k,j}$ from the spin word spaces $E_{k,j}$ of $n_k$ bins and
+$d_{k,j}$ letters \dref{spin-word-space} into $D_k$. These send the spin
+word basis element \dref{spin-word-basis} for $v$ to $u_{k,\sigma_{k,j}\circ v}$.
+Their range projections $Q_{k,j}=e_{k,j}\adj{e_{k,j}}$ are the alphabet
+projections for $G_{k,j}$ \dref{alphabet-projection}.
+
+Let $\varepsilon_k=(1/2)^{k+8}$. At a fixed stage $k$,
+\texttt{tendsto\_alphabetProjection} for \dref{alphabet-projection} gives
+$Q_{k,j}\psi\to\psi$ for each $\psi\in D_k$ as $j$ increases, since the bin set is finite.
+The range of $M_kP_k$ is the image under $M_k$ of the finite-dimensional
+range of $P_k$. By \mref{uniform-subspace-cutoff.cutoff} some $m_k$ satisfies
+$\norm{(\one-Q_{k,m_k})M_kP_k}\le\varepsilon_k$. For $j\ge m_k$,
+\texttt{alphabetProjection\_comp\_of\_subset} for \dref{alphabet-projection},
+followed by taking adjoints, gives $Q_{k,j}Q_{k,m_k}=Q_{k,m_k}$. Thus
+$(\one-Q_{k,j})(\one-Q_{k,m_k})=\one-Q_{k,j}$, and the same bound holds
+with $j$ in place of $m_k$ because $\one-Q_{k,j}$ is a projection of norm
+at most one.
+
+For every $k$ and index $i$, apply \mref{finite-circuit-approximation.approx}
+to $V_k$, the input chart $e_{k,i}$ with its injection $\sigma_{k,i}$,
+and the entire output exhaustion with its charts and injections at stage
+$k+1$. For every sufficiently large $j$ there is a circuit $L$ from $E_{k,i}$
+to $E_{k+1,j}$ of the same depth $q$ and width $\ell$ and with
+$\norm{e_{k+1,j}L^{\rm op}-V_k^{\rm op}e_{k,i}}\le\varepsilon_k$
+\dref{bin-circuit} \dref{bin-circuit-operator}. Taking the maximum of
+an eventual threshold and $m_{k+1}$ gives a choice $f(k,i)$ of such a $j$.
+Define $j_0=m_0$ and $j_{k+1}=f(k,j_k)$ by recursion. The bound $j_k\ge m_k$
+holds at zero by equality and at each successor by the choice of $f$. Choose
+the corresponding circuit $L_k$ for every pair $(j_k,j_{k+1})$.
+
+Write $d_k,E_k,e_k,Q_k,\sigma_k$ for the selected sizes, spaces, charts,
+alphabet projections and injections. Each $d_k$ is positive. If the selected
+alphabet were empty, every word would fail its membership test at bin $0$.
+By \texttt{alphabetProjection\_apply\_basis} for \dref{alphabet-projection}
+this would give $Q_k=0$ on the basis and hence on $D_k$. The cutoff bound
+$\norm{(\one-Q_k)M_kP_k}\le\varepsilon_k$ on $\Omega$ would then imply
+$1\le\varepsilon_k$, since $P_k\Omega=\Omega$ and $M_k$ is isometric.
+
+Let $R_k=R(1/n_k)$. The two adjoint identities for $S_k$
+\dref{bin-shift} make it unitary \dref{unitary}.
+They are \texttt{IsBinShift.adjoint\_comp} and \texttt{IsBinShift.comp\_adjoint}.
+The shift commutes with $Q_k$ by
+\texttt{IsBinShift.commute\_alphabetProjection} for \dref{alphabet-projection}.
+The latter is an orthogonal projection by \texttt{isStarProjection\_alphabetProjection}.
+Also $M_k$ intertwines the unitary $R_k$ and $S_k$ by the code, and
+$R_k$ commutes with $P_k$. Apply \mref{covariant-polar-code.polar}
+with the cutoff bound and $0<\varepsilon_k<1$ to choose
+$\widetilde T_k\colon H\to D_k$ with
+$\adj{\widetilde T_k}\widetilde T_k=P_k$,
+$Q_k\widetilde T_k=\widetilde T_k$,
+$S_k\widetilde T_k=\widetilde T_k R_k$, and
+$\norm{\widetilde T_k-M_kP_k}\le\varepsilon_k+\varepsilon_k^2\le2\varepsilon_k$.
+Put $T_k=\adj{e_k}\widetilde T_k$. Then
+$e_kT_k=Q_k\widetilde T_k=\widetilde T_k$ and the chart isometry gives
+$\adj{T_k}T_k=P_k$. In particular $T_k$ kills the range of $\one-P_k$,
+since for any $\eta$ in that range
+$\norm{T_k\eta}^2=\ip{\eta}{P_k\eta}=0$. Hence $T_kP_k=T_k$ and
+$P_k\adj{T_k}=\adj{T_k}$ by taking adjoints.
+
+Choose a spin shift $S'_k$ on $E_k$ by \mref{alphabet-chart.shift}.
+The basis identity of the chart and \mref{alphabet-chart.shift_comp} give
+$S_ke_k=e_kS'_k$. Hence $e_kS'_kT_k=S_k\widetilde T_k=e_kT_k R_k$.
+Cancel the chart by left multiplication by $\adj{e_k}$ to obtain
+$S'_kT_k=T_kR_k$.
+
+By \texttt{BinCircuit.adjoint\_comp\_op} for \dref{bin-circuit-operator},
+$V_k^{\rm op}$ is isometric and has norm at most one. Since
+$\adj{T_k}T_k=P_k$ and $P_{k+1}P_k=P_k$, the selected circuit bound
+and the two chart error bounds give, by \mref{finite-code-comparison.bound},
+\[
+ \norm{L_k^{\rm op}T_k-T_{k+1}P_k}
+ \le 3\varepsilon_k+2\varepsilon_{k+1}+\norm{V_k^{\rm op}M_k-M_{k+1}} .
+\]
+The right side is summable by geometric summation and the code's
+summability. The chart errors $\norm{e_kT_k-M_kP_k}$ tend to zero by
+their bound $2\varepsilon_k$.
+
+Let $a_k=-\log r_k\ge0$. By \mref{cutoff-bands.generator}, choose the
+bounded band generator $A_k$ with $0\le A_k\le a_k\one$,
+$A_kP_k=P_kA_k=A_k$, $R(x)A_k=A_kR(x)$ for every $x$, and
+\[
+ \ee^{-tA_k}P_k=X^tP_k\quad(t\ge0),\qquad
+ \ee^{\ii tA_k}P_k=\Ug{X}{t}P_k\quad(t\in\RR).
+\]
+Set $c_k=(2+n_kd_k+a_k)^2$ in $\RR$ and
+$K_k=T_kA_k\adj{T_k}+c_k(\one-T_k\adj{T_k})$.
+The number $\sqrt{c_k}=2+n_kd_k+a_k$ is at least $1$, $a_k$ and $n_k$.
+Thus $A_k\le a_k\one\le\sqrt{c_k}\one\le c_k\one$ in the order
+\dref{loewner-order}, and $c_k\ge n_k^2$. By \mref{spin-energy.bounds},
+$0\le K_k\le c_k\one$. By \mref{spin-energy.commute},
+$S'_kK_k=K_kS'_k$ since $R_k$ commutes with $A_k$ and is intertwined
+with the unitary spin shift $S'_k$ by $T_k$.
+
+At real $t\ge0$, \mref{spin-energy.exp} with complex parameter $-t$
+gives $\ee^{-tK_k}=T_k\ee^{-tA_k}\adj{T_k}+\ee^{-tc_k}(\one-T_k\adj{T_k})$,
+where the scalar exponential on the real axis agrees with the real
+exponential by its series. Use $P_k\adj{T_k}=\adj{T_k}$ and the band
+heat identity to replace the first term by $T_kX^t\adj{T_k}$. At
+$t=0$, $X^0=\one$ by the constant-one symbol of the real power, and
+the sum reduces to the identity, the exponential of zero
+\dref{operator-exponential}. For every $t>0$, $d_k^{n_k}\ee^{-tc_k}\to0$
+by \mref{spin-energy.complement} since $n_k\to\infty$, $d_k\ge1$
+and $a_k\ge0$.
+
+For real time, let $U=\Ug{X}{t}$ \dref{strip-unitary}. Its defining
+equation is $UX=g_t(X)$. The right side commutes with $X$ by
+multiplicativity of the functional calculus, so $(UX-XU)X=0$.
+The range of $X$ is dense since its orthogonal complement is the
+kernel of its adjoint, which is $X$ by positivity and has zero kernel.
+Continuity gives $UX=XU$, and \mref{cutoff-bands.commute} gives $UP_k=P_kU$.
+The projection $P_k$ also commutes with $\ee^{\ii tA_k}$, since it
+commutes with $A_k$ and hence with each term of the norm-convergent
+exponential series. Now \mref{spin-energy.exp_comp} at $z=\ii t$, followed
+by $T_kP_k=T_k$, the band real-time identity, and $P_kU=UP_k$, gives
+\[
+ \ee^{\ii tK_k}T_k
+ =T_k\ee^{\ii tA_k}P_k=T_kUP_k=T_kU .
+\]
+
+For each proper arc $I$ compactly inside $J$ and each $a\in A(I)$,
+write $b_k(a)$ for the code lift with that collar and put
+$B_k(a)=\adj{e_k}b_k(a)e_k$. On the eventual set where the code supplies a
+run of cells of arc compactly inside $J$, \mref{alphabet-chart.compress}
+preserves support on the same run in the spin word basis
+\dref{bin-support}. The chart isometric identity and the code's norm
+and adjoint conditions give $\norm{B_k(a)}\le\norm{a}$ and
+$\adj{B_k(a)}=B_k(\adj{a})$ by \mref{full-output-lifts.compression}.
+The code gives $\norm{b_k(a)M_k-M_ka}\to0$ and $\norm{M_k}\le1$
+by \dref{isometry}. Together with the chart error limit, the strong
+limit of $P_k$, and the code's uniform lift bound $\norm{a}$, these give
+$\norm{B_k(a)T_k\xi-T_ka\xi}\to0$ for every $\xi\in H$ by
+\mref{full-output-lifts.tendsto}.
+
+With bin counts, depth and width inherited directly from $C$, these
+data give a finite spin tower \dref{finite-spin-tower}. Its band
+projections commute with every $R(x)$ and with $X$, and the penalty
+satisfies $n_k^2\le c_k$ at every stage. This proves \textbf{exists} and the
+same tower supplies the inhabitant in \textbf{nonempty}.
