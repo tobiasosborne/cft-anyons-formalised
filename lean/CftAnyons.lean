@@ -404,11 +404,15 @@ import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
+import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CovariantPolarCode
+import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.LineIntervalDuality
+import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
