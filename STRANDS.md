@@ -78,6 +78,13 @@ upstream now has a source. (5) Layer B: the design note `briefs/l94-layer-b.md` 
 Hilbert tensor product and normal maps as general theory, is authorised. Pending: the bank tranche's algebra of
 natural families (`audits/2026-12-21-bank-definitions.md`, review running).
 
+09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
+K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
+sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
+code. K4 now ranges over the intersection of the prefix spaces. Every statement becomes more general, the unit-only
+limit is unaffected, and this is a correction of our abstraction, not a gap upstream. The modules that quote K4 are
+`accepted` again until one Lean branch with the mechanical change is merged.
+
 State at 08:50 on 2026-12-21: 152 verified, 2 accepted, 1 prose, 1 open, as at the stop last night. Tobias set the
 north star L94 this morning. The upstream owner was asked for the minimal chain of L94, the standing hypotheses on
 the supplied net, the literature inputs with locators, the definitions that need one fixed form, the stable commits
