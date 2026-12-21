@@ -1,0 +1,53 @@
+id = "concrete-time-resolution"
+title = "A low band with a large gap gives the time resolution of width the inverse number of cells"
+kind = "proposition"
+strand = "limits"
+status = "open"
+rows = ["L57"]
+source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.ConcreteTimeResolution"
+prover = ""
+reviewer = ""
+notes = '''physical-time.md §4, from (6) to (4) with ε_k = 1/n_k, and the heats at inverse temperature 1/n_k; the review's first item of §4 gives the proof: on ran(B_k)^⊥, which reduces H_k, sup_{x ≥ g_k/n_k} |F(x)| → 0 (Riemann–Lebesgue for F(x) = ∫ f(u) e^{iux} du); on the band, B_k* e^{iuH_k/n} B_k = e^{iu B_k* H_k B_k / n} P_k and the unitary Duhamel bound |u| ‖B_k* H_k B_k − D_k‖ / n under the integral (dominated convergence); then j_k B_k is replaced by J P_k in operator norm, e^{iuD_k/n} P_k = U(u/n) P_k with U the strip unitary group of X, and ∫ f(u) U(u/n) du → F(0) = 1 strongly.
+Form of (6). The band isometry B_k : P_k𝓗 → K_k is a partial isometry with initial projection P_k; D_k is D restricted to P_k𝓗 (P_k a spectral cutoff of D), given through X P_k = e^{−D_k} P_k since D is unbounded; H_k is the stage Hamiltonian, X_k = e^{−H_k} (the shift of the source absorbed, as in heat-limit). Differences from the source, all at no cost: the energy error need only be o(n_k) instead of o(1), the gap is any g_k with g_k/n_k → ∞ instead of c n_k², f is any integrable function with integral one (no sign, no support condition). The first condition of (6), ‖B_k − Λ_k|_{P_k𝓗}‖ → 0, enters through its consequence ‖j_k B_k − J P_k‖ → 0, which with vector-limit.isometry (‖j_k Λ_k P_k − J P_k‖ ≤ Σ_{i≥k} δ_i) is how the source uses it; this operator-norm convergence is needed, strong convergence of j_k B_k is not enough.
+The width ε_k = 1/n_k is written (n_k)^{-1} inside the kernel ε^{-1} f(t/ε) of time-resolution, so `resolution` is the hypothesis `hres` of averaged-probes.average verbatim; `hres'` is the same output for the conjugate kernel.
+Not here: the represented operators σ(·) (they differ on a fixed vector by its 1 − Q_k part, as in represented-agreement), and (6) itself, which is lattice-time-width with program-polar-step.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "exp-perturbation.unitary"
+type = '''‖exp(−itX) − exp(−itY)‖ ≤ |t| ‖X − Y‖ for self-adjoint X, Y on a finite-dimensional space'''
+
+[[output]]
+name = "resolution"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (P : HeatLimit atTop K G 𝓗) (H : ∀ k, K k →L[ℂ] K k) (hH : ∀ k, IsSelfAdjoint (H k)) (hXH : ∀ k, P.heat k = exp (-(H k))) (Pk : ℕ → 𝓗 →L[ℂ] 𝓗) (hPk : ∀ k, IsStarProjection (Pk k)) (hPX : ∀ k, Commute (Pk k) P.limitHeat) (D : ℕ → 𝓗 →L[ℂ] 𝓗) (hD : ∀ k, IsSelfAdjoint (D k)) (hDP : ∀ k, D k ∘L Pk k = D k) (hXD : ∀ k, P.limitHeat ∘L Pk k = exp (-(D k)) ∘L Pk k) (B : ∀ k, 𝓗 →L[ℂ] K k) (hB : ∀ k, (B k)† ∘L B k = Pk k) (hPlim : ∀ ξ, Tendsto (fun k ↦ Pk k ξ) atTop (𝓝 ξ)) (hBJ : Tendsto (fun k ↦ ‖(P.emb k).toContinuousLinearMap ∘L B k - P.limitEmb.toContinuousLinearMap ∘L Pk k‖) atTop (𝓝 0)) (hred : ∀ k, Commute (H k) (B k ∘L (B k)†)) (n g : ℕ → ℝ) (hn : ∀ k, 0 < n k) (hninf : Tendsto n atTop atTop) (hBH : Tendsto (fun k ↦ ‖(B k)† ∘L H k ∘L B k - D k‖ / n k) atTop (𝓝 0)) (hgap : ∀ k, g k • (1 - B k ∘L (B k)†) ≤ (1 - B k ∘L (B k)†) ∘L H k ∘L (1 - B k ∘L (B k)†)) (hg : Tendsto (fun k ↦ g k / n k) atTop atTop) (f : ℝ → ℂ) (hf : MeasureTheory.Integrable f) (hf1 : ∫ u, f u = 1) (ζ : G) : Tendsto (fun k ↦ P.emb k (∫ t, ((((n k)⁻¹ : ℝ) : ℂ)⁻¹ * f (t / (n k)⁻¹)) • stripUnitary (P.heat k) t (((P.emb k).toContinuousLinearMap†) ζ))) atTop (𝓝 (P.limitEmb ((P.limitEmb.toContinuousLinearMap†) ζ)))'''
+statement = '''Let $X_k$, $X$, $\Emb{k}$, $J$ be a \dref{heat-limit} along $\NN$. Let $H_k$ be self-adjoint on $\Hst{k}$ with $X_k=\ee^{-H_k}$. Let $P_k$ be projections on $\Hlim$ commuting with $X$ with $P_k\xi\to\xi$ for every $\xi$, and $D_k$ self-adjoint with $D_kP_k=D_k$ and $XP_k=\ee^{-D_k}P_k$. Let $B_k\colon\Hlim\to\Hst{k}$ with $\adj{B_k}B_k=P_k$, such that $H_k$ commutes with $B_k\adj{B_k}$ and $\norm{\Emb{k}B_k-JP_k}\to0$. Let $n_k>0$ with $n_k\to\infty$ and $g_k$ with $g_k/n_k\to\infty$, such that $\norm{\adj{B_k}H_kB_k-D_k}/n_k\to0$ and $(\one-B_k\adj{B_k})H_k(\one-B_k\adj{B_k})\ge g_k(\one-B_k\adj{B_k})$. Let $f\in L^1(\RR)$ with $\int f=1$. Then for every $\zeta\in G$, with $\epsilon_k=1/n_k$, $\Emb{k}\int\epsilon_k^{-1}f(t/\epsilon_k)\,\Ug{X_k}{t}\adj{\Emb{k}}\zeta\,dt\to J\adj{J}\zeta$.'''
+lean = "CftAnyons.HeatLimit.tendsto_band_time_resolution"
+
+[[output]]
+name = "heat"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (P : HeatLimit atTop K G 𝓗) (H : ∀ k, K k →L[ℂ] K k) (hH : ∀ k, IsSelfAdjoint (H k)) (hXH : ∀ k, P.heat k = exp (-(H k))) (Pk : ℕ → 𝓗 →L[ℂ] 𝓗) (hPk : ∀ k, IsStarProjection (Pk k)) (hPX : ∀ k, Commute (Pk k) P.limitHeat) (D : ℕ → 𝓗 →L[ℂ] 𝓗) (hD : ∀ k, IsSelfAdjoint (D k)) (hDP : ∀ k, D k ∘L Pk k = D k) (hXD : ∀ k, P.limitHeat ∘L Pk k = exp (-(D k)) ∘L Pk k) (B : ∀ k, 𝓗 →L[ℂ] K k) (hB : ∀ k, (B k)† ∘L B k = Pk k) (hPlim : ∀ ξ, Tendsto (fun k ↦ Pk k ξ) atTop (𝓝 ξ)) (hBJ : Tendsto (fun k ↦ ‖(P.emb k).toContinuousLinearMap ∘L B k - P.limitEmb.toContinuousLinearMap ∘L Pk k‖) atTop (𝓝 0)) (hred : ∀ k, Commute (H k) (B k ∘L (B k)†)) (n g : ℕ → ℝ) (hn : ∀ k, 0 < n k) (hninf : Tendsto n atTop atTop) (hBH : Tendsto (fun k ↦ ‖(B k)† ∘L H k ∘L B k - D k‖ / n k) atTop (𝓝 0)) (hgap : ∀ k, g k • (1 - B k ∘L (B k)†) ≤ (1 - B k ∘L (B k)†) ∘L H k ∘L (1 - B k ∘L (B k)†)) (hg : Tendsto (fun k ↦ g k / n k) atTop atTop) (ζ : G) : Tendsto (fun k ↦ P.emb k ((P.heat k ^ (n k)⁻¹) (((P.emb k).toContinuousLinearMap†) ζ))) atTop (𝓝 (P.limitEmb ((P.limitEmb.toContinuousLinearMap†) ζ)))'''
+statement = '''Let $X_k$, $X$, $\Emb{k}$, $J$ be a \dref{heat-limit} along $\NN$. Let $H_k$ be self-adjoint on $\Hst{k}$ with $X_k=\ee^{-H_k}$. Let $P_k$ be projections on $\Hlim$ commuting with $X$ with $P_k\xi\to\xi$ for every $\xi$, and $D_k$ self-adjoint with $D_kP_k=D_k$ and $XP_k=\ee^{-D_k}P_k$. Let $B_k\colon\Hlim\to\Hst{k}$ with $\adj{B_k}B_k=P_k$, such that $H_k$ commutes with $B_k\adj{B_k}$ and $\norm{\Emb{k}B_k-JP_k}\to0$. Let $n_k>0$ with $n_k\to\infty$ and $g_k$ with $g_k/n_k\to\infty$, such that $\norm{\adj{B_k}H_kB_k-D_k}/n_k\to0$ and $(\one-B_k\adj{B_k})H_k(\one-B_k\adj{B_k})\ge g_k(\one-B_k\adj{B_k})$. Then $\Emb{k}X_k^{1/n_k}\adj{\Emb{k}}\zeta\to J\adj{J}\zeta$ for every $\zeta\in G$.'''
+lean = "CftAnyons.HeatLimit.tendsto_band_heat"

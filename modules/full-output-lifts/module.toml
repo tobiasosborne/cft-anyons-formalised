@@ -1,0 +1,40 @@
+id = "full-output-lifts"
+title = "Compressed lifts converge on the finite codes in the full output norm"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L40"]
+source_files = ["research/net-finite-bins.md", "research/reviews/net-finite-bins.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.FullOutputLifts"
+prover = ""
+reviewer = ""
+notes = '''L40 (5) and the review's §3 (continuum reading, module 20): â_k, the compression of the lift a_k of L39 (5) to S_k^{⊗n}, satisfies ‖â_kT_kξ − T_kaξ‖ → 0 for every ξ, in the norm of the whole output.
+Abstract form, along k ∈ ℕ. e_k : 𝒦_k → 𝒟_k are the isometric inclusions of the spin spaces, 𝒯_k contractions, P_k → 1 strongly, ‖e_kT_k − 𝒯_kP_k‖ → 0 (from covariant-polar-code), b_k the lifts of L39 with
+‖b_k‖ ≤ C and ‖b_k𝒯_k − 𝒯_ka‖ → 0. The compression is e_k* b_k e_k. The argument of the review: replace T_kξ by 𝒯_kP_kξ, move b_k through 𝒯_k, replace aP_kξ by aξ and P_kaξ by aξ, and use Qe_k = e_k for
+Q = e_ke_k*. Neither T_k*T_k = P_k nor monotonicity of P_k is needed. The adjoint statement is `tendsto` for a* and b_k*, with `compression` (the compression of b* is the adjoint of the compression).
+The statement on supports (the compression of an operator supported in a set of bins is supported there) belongs to the bin spaces of cyclic-vector-code.'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "contraction"
+
+[[output]]
+name = "compression"
+type = '''{𝒦 𝒟 : Type*} [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (e : 𝒦 →L[ℂ] 𝒟) (he : e† ∘L e = 1) (b : 𝒟 →L[ℂ] 𝒟) : (e† ∘L b ∘L e)† = e† ∘L b† ∘L e ∧ ‖e† ∘L b ∘L e‖ ≤ ‖b‖'''
+statement = '''Let $e\colon\mathcal K\to\mathcal D$ be an isometry of complex Hilbert spaces and $b\in\BH{\mathcal D}$. Then $\adj{(\adj{e}be)}=\adj{e}\adj{b}e$ and $\norm{\adj{e}be}\le\norm{b}$.'''
+lean = "CftAnyons.adjoint_compression_and_norm_le"
+
+[[output]]
+name = "tendsto"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {𝒦 𝒟 : ℕ → Type*} [∀ k, NormedAddCommGroup (𝒦 k)] [∀ k, InnerProductSpace ℂ (𝒦 k)] [∀ k, CompleteSpace (𝒦 k)] [∀ k, NormedAddCommGroup (𝒟 k)] [∀ k, InnerProductSpace ℂ (𝒟 k)] [∀ k, CompleteSpace (𝒟 k)] (e : ∀ k, 𝒦 k →L[ℂ] 𝒟 k) (he : ∀ k, (e k)† ∘L e k = 1) (𝒯 : ∀ k, H →L[ℂ] 𝒟 k) (h𝒯 : ∀ k, ‖𝒯 k‖ ≤ 1) (P : ℕ → H →L[ℂ] H) (hPlim : ∀ ξ, Tendsto (fun k ↦ P k ξ) atTop (𝓝 ξ)) (T : ∀ k, H →L[ℂ] 𝒦 k) (hT𝒯 : Tendsto (fun k ↦ ‖e k ∘L T k - 𝒯 k ∘L P k‖) atTop (𝓝 0)) (a : H →L[ℂ] H) (b : ∀ k, 𝒟 k →L[ℂ] 𝒟 k) (C : ℝ) (hb : ∀ k, ‖b k‖ ≤ C) (hb𝒯 : Tendsto (fun k ↦ ‖b k ∘L 𝒯 k - 𝒯 k ∘L a‖) atTop (𝓝 0)) (ξ : H) : Tendsto (fun k ↦ ‖((e k)† ∘L b k ∘L e k) (T k ξ) - T k (a ξ)‖) atTop (𝓝 0)'''
+statement = '''For $k\in\NN$ let $e_k\colon\mathcal K_k\to\mathcal D_k$ be isometries, $\mathcal T_k\colon H\to\mathcal D_k$ contractions, $P_k\in\BH{H}$ with $P_k\xi\to\xi$ for every $\xi$, $T_k\colon H\to\mathcal K_k$ with $\norm{e_kT_k-\mathcal T_kP_k}\to0$, $a\in\BH{H}$ and $b_k\in\BH{\mathcal D_k}$ with $\norm{b_k}\le C$ and $\norm{b_k\mathcal T_k-\mathcal T_ka}\to0$. Then $\norm{\adj{e_k}b_ke_kT_k\xi-T_ka\xi}\to0$ for every $\xi\in H$.'''
+lean = "CftAnyons.tendsto_norm_compression_comp_sub"

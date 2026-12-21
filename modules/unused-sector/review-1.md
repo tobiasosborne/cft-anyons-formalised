@@ -1,0 +1,15 @@
+# Review 1 of unused-sector
+
+Reviewer: GPT-6.2 Sol. Prover: GPT-6.2 Sol (high). 21 December 2026.
+Verdict: ACCEPT
+
+## Findings
+
+None.
+
+## Checked
+
+- **Statements.** Both output types elaborate against the existing Lean build. Independently, the products formed by choosing either \(P_i\) or \(1-P_i\) at each index are mutually orthogonal projections that sum to the identity. The all-complement product projects onto the common kernel. On every other product range, \(\sum_i P_i\) acts by the positive integer counting the chosen \(P_i\) factors. Both \(C\) and \(X\) preserve these ranges. On their sum outside the common kernel, \(C\) has form at least one, so \(A_1 C+X\) has form at least \(A_1-\|X\|\). In the reducing decomposition the heat difference has one block unitarily identified with the compressed heat difference and one positive heat block whose trace is bounded by the stated dimension factor times the exponential. This works for arbitrary \(Y\).
+- **Endpoints.** With an empty index set, the common kernel is all of \(H\), the off-range form test only sees zero, and \(J\) is unitary with zero dimension difference. When \(H_1=0\), the identity on \(H_1\) is the zero map and the estimate bounds the whole heat trace. At \(A_1=0\) the form bound reduces to the usual lower bound \(-\|X\|\) for \(X\). At \(t=0\) the heat estimate is an equality by the trace norm of the block sum of \(1_{H_1}-Y\) and the complementary identity.
+- **Application.** In L41's review §2 and the L14 construction, unused projections act at distinct blocks. In the block-summand decomposition they project by the unused label at their own site. Violation penalties read the labels, and the difference squares, hopping terms and final-head matrices preserve each site's unused status. Translated seam terms retain this property under rotation, which translates the unused projections as well. The selector is the sum of the unused penalties and positive terms, which gives the global Loewner bound. The common kernel is the full all-code word space. These hypotheses are available on the actual ring. The explicit `hC` is redundant because \(C\) is the sum of the self-adjoint \(\sum_i P_i\) and the positive \(C-\sum_i P_i\). Preservation of the common kernel by \(T\) would suffice for reduction, and the stated individual commutations are supplied by the local rules. The proof of `union` itself works in any inner product space.
+- **Steps.** Steps `<1>1` and `<1>2` establish the common-kernel projection and its complementary projection bound. The increment is exactly \(P_k-Q_FP_k\), with \(Q_FP_k\) positive since it is an orthogonal projection. Step `<1>3` evaluates the bound on the complementary range. Step `<1>4` identifies the kernel projection with \(JJ^*\) and checks commutation and self-adjointness. Step `<1>5` applies Loewner order and Cauchy–Schwarz with the correct sign and coefficient. Step `<1>6` supplies all hypotheses of `reducing-sector.heat`, including the identical real-cast dimension difference and the condition \(t\ge 0\). The prose and Lamport proof agree with the database meanings.

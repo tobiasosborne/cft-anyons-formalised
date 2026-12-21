@@ -1,0 +1,155 @@
+\modulehead{single-offset-program}{The program on the sparse code with a single offset}
+\begin{statement}
+For energy, heat and bottom, let $H,D$ be finite-dimensional complex inner product
+spaces, $E_0\colon H\to D$ an isometry, $K$ self-adjoint on $H$, and $\lambda\in\RR$.
+Let $K'=E_0K\adj{E_0}+\lambda(\one_D-E_0\adj{E_0})$.
+
+\textbf{energy.} Let $R\in\NN$, $S$ a unitary on $H$, and $T$ a unitary on $D$,
+with $T^RE_0=E_0S$ and $KS=SK$. Then $K'$ is self-adjoint and $T^RK'=K'T^R$.
+For every $j\in\NN$, let $r$ be the remainder of $j$ modulo $R$, with $r=j$ at
+$R=0$. Then $T^{-j}K'T^j=T^{-r}K'T^r$. Also
+$\norm{K'}\le\max(\norm{K},\abs{\lambda})$, and for every $\kappa\in\RR$ with
+$K\ge-\kappa\one_H$ and $\lambda\ge-\kappa$, one has $K'\ge-\kappa\one_D$.
+
+\textbf{heat.} For every $t\in\RR$,
+\[
+ \tnorm{\ee^{-tK'}-E_0\ee^{-tK}\adj{E_0}}
+    =(\dimn{D}-\dimn{H})\ee^{-t\lambda},\qquad
+ \Tr\ee^{-tK'}=\Tr\ee^{-tK}+(\dimn{D}-\dimn{H})\ee^{-t\lambda}.
+\]
+In particular the trace identity holds for real parts.
+
+\textbf{bottom.} If $\norm{K}<\lambda$, then $\lowe{K'}{j}=\lowe{K}{j}$
+for every $j\in\NN$ with $j<\dimn{H}$.
+
+\textbf{sparse.} Let $H,D$ be complex inner product spaces, $R\in\NN$ with $R\ge1$,
+$S$ a unitary on $H$, $T$ a unitary on $D$, and
+$E_s\colon H\to D$ an isometry for each $s\in\NN$ with $s<R$.
+Assume $TE_s=E_{s+1}$ when $s+1<R$ and $TE_s=E_0S$ when $s+1=R$.
+Then $T^RE_0=E_0S$. All powers of a unitary are taken in its group of
+linear isometric equivalences.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} In the common setting of energy, heat and bottom, let $P=E_0\adj{E_0}$
+and $Q=\one_D-P$. Then $P,Q$ are complementary orthogonal projections
+with $\ran{P}=\ran{E_0}$ and $\ran{Q}=\orth{(\ran{E_0})}$.
+For every $v\in D$, let $u=\adj{E_0}v$ and $w=Qv$. Then $v=E_0u+w$ and
+$\norm{v}^2=\norm{u}^2+\norm{w}^2$.
+\pf By \dref{isometry}, $\adj{E_0}E_0=\one_H$. Thus $P$ is self-adjoint
+and idempotent and fixes every vector in $\ran{E_0}$, so its range is $\ran{E_0}$.
+Then $Q$ is self-adjoint and idempotent, $PQ=QP=0$, and $P+Q=\one_D$.
+The ranges are orthogonal since $\ip{Pa}{Qb}=\ip{a}{PQb}=0$ for every $a,b\in D$.
+As they sum to $D$, the range of $Q$ is the orthogonal complement of the range
+of $P$. The norm identity follows by orthogonality and the isometry of $E_0$.
+
+\step{1}{2} In this common setting $K'$ is self-adjoint and
+\[
+ K'P=PK'=E_0K\adj{E_0},\quad
+ \adj{E_0}K'E_0=K,\quad K'Q=QK'=\lambda Q.
+\]
+For every decomposition from $\langle1\rangle1$, $K'v=E_0Ku+\lambda w$.
+\pf Multiply the formula for $K'$ using $\adj{E_0}E_0=\one_H$ and
+$Q E_0=0$, $\adj{E_0}Q=0$ from $\langle1\rangle1$.
+Taking adjoints gives self-adjointness by \dref{self-adjoint} since $K$ is
+self-adjoint and $\lambda$ is real.
+
+\step{1}{3} Under the energy hypotheses, $\adj{E_0}T^R=S\adj{E_0}$
+and $T^RK'=K'T^R$.
+\pf Multiply $T^RE_0=E_0S$ on the left by $(T^R)^{-1}$ and on the right by
+$S^{-1}$ and take adjoints. Both inverses are adjoints by \dref{unitary}.
+It follows that $T^RP=E_0S\adj{E_0}=PT^R$, hence $T^RQ=QT^R$. Also
+$T^RE_0K\adj{E_0}=E_0SK\adj{E_0}=E_0KS\adj{E_0}=E_0K\adj{E_0}T^R$,
+using $KS=SK$. These commutations give the claim for $K'$.
+
+\step{1}{4} Under the energy hypotheses the readout equality holds for all $j\in\NN$.
+\pf At $R=0$ both sides use the same exponent $j$. For $R>0$ let $q$ and $r$
+be the quotient and remainder of $j$ on division by $R$, so $j=qR+r$.
+The group power law gives $T^j=(T^R)^qT^r$. By $\langle1\rangle3$, $K'$ commutes
+with every nonnegative power of $T^R$ by induction on the power.
+Thus $T^{-j}K'T^j=T^{-r}(T^R)^{-q}K'(T^R)^qT^r=T^{-r}K'T^r$.
+
+\step{1}{5} Under the energy hypotheses, $\norm{K'}\le\max(\norm{K},\abs{\lambda})$.
+\pf Let $M=\max(\norm{K},\abs{\lambda})\ge0$. Since $E_0Ku$ and $\lambda w$
+in $\langle1\rangle2$ are orthogonal by $\langle1\rangle1$,
+\[
+ \norm{K'v}^2=\norm{Ku}^2+\abs{\lambda}^2\norm{w}^2
+       \le M^2(\norm{u}^2+\norm{w}^2)=M^2\norm{v}^2
+\]
+for every $v\in D$. Taking square roots gives the bound on each vector,
+hence the operator norm bound, including on the zero space.
+
+\step{1}{6} Under the energy hypotheses, $K'\ge-\kappa\one_D$ for every
+$\kappa\in\RR$ with $K\ge-\kappa\one_H$ and $\lambda\ge-\kappa$.
+\pf For every $v\in D$, use $\langle1\rangle1$ and $\langle1\rangle2$ to write
+\[
+ \RePart\ip{v}{(K'+\kappa\one_D)v}
+ =\RePart\ip{u}{(K+\kappa\one_H)u}+(\lambda+\kappa)\norm{w}^2.
+\]
+The assumed order bound and \dref{loewner-order} make the first term
+nonnegative, and the assumed scalar bound gives the same for the second.
+The operator $K'+\kappa\one_D$ is self-adjoint by $\langle1\rangle2$, so
+\dref{loewner-order} gives the claim.
+
+\step{1}{7} Under the heat hypotheses, for every $t\in\RR$,
+$\ee^{-tK'}P=E_0\ee^{-tK}\adj{E_0}$ and $\ee^{-tK'}Q=\ee^{-t\lambda}Q$.
+\pf Use \mref{reducing-sector.intertwine} with the isometry $E_0$,
+the operator $K'$ commuting with $P$ by $\langle1\rangle2$, and the
+complex scalar $-t$. The compression is $K$ by $\langle1\rangle2$.
+Right-compose the result with $\adj{E_0}$ to obtain the first identity.
+For the second, $(-tK')^m Q=(-t\lambda)^m Q$ for all $m\in\NN$, starting
+with $m=0$ and multiplying by $-tK'$ on the left at each step using
+$K'Q=\lambda Q$. Divide by $m!$ and sum using \dref{operator-exponential}.
+Right multiplication by $Q$ is continuous in operator norm by the bound
+on norms of compositions, so the identities pass to the series limit.
+
+\step{1}{8} Under the heat hypotheses, for every $t\in\RR$,
+$\ee^{-tK'}-E_0\ee^{-tK}\adj{E_0}=\ee^{-t\lambda}Q\ge0$.
+\pf Add the formulas in $\langle1\rangle7$ using $P+Q=\one_D$. Since
+$Q$ is self-adjoint and idempotent by $\langle1\rangle1$,
+$\ip{v}{Qv}=\norm{Qv}^2$ for every $v\in D$. The real exponential
+is positive and \dref{loewner-order} gives the order bound.
+
+\step{1}{9} Under the heat hypotheses both stated identities hold for every $t\in\RR$,
+with real traces.
+\pf Choose an orthonormal eigenbasis of the self-adjoint $K$ by finite-dimensional
+self-adjoint diagonalization. Its images under $E_0$ form an orthonormal basis of
+$\ran{E_0}$, and adjoining an orthonormal basis of $\ran{Q}$ gives a basis of $D$
+by $\langle1\rangle1$. The entries of $Q$ on this diagonal are $0$ on the first
+basis and $1$ on the second, so $\Tr Q=\dimn{D}-\dimn{H}$.
+For an eigenvector in the first basis with real eigenvalue $a$ on $H$, the
+exponential series gives the corresponding diagonal entry $\ee^{-ta}$ of
+$E_0\ee^{-tK}\adj{E_0}$. Its other diagonal entries are zero since $\adj{E_0}Q=0$.
+Thus its trace equals $\Tr\ee^{-tK}$ and is real. Taking the trace of
+$\langle1\rangle8$ gives the trace identity, and applying
+\mref{trace-norm.pos} to its positive difference gives the trace-norm identity.
+Taking real parts also gives the Lean trace equality. The same sums apply when
+either basis is empty.
+
+\step{1}{10} Under the bottom hypotheses, $\lowe{K'}{j}=\lowe{K}{j}$ for
+every $j\in\NN$ with $j<\dimn{H}$.
+\pf Fix such $j$. By \dref{bottom-energy}, $\lowe{K}{j}$ is a real eigenvalue
+of $K$. For any eigenvalue $a$ and corresponding unit eigenvector $u$,
+$\abs a=\norm{Ku}\le\norm{K}$. Thus $\lowe{K}{j}<\lambda$.
+By $\langle1\rangle2$, $K'$ is self-adjoint and commutes with $P=E_0\adj{E_0}$,
+its compression is $K$, and $K'w=\lambda w$ for every
+$w\in\orth{(\ran{E_0})}=\ran{Q}$. The latter gives the required form lower
+bound at $\lambda$ with equality. Apply \mref{bottom-energies.band} with band
+isometry $E_0$, comparison operator $K$ and error $0$. The resulting
+absolute difference is at most $0$. If $H=0$ there is no such $j$.
+
+\step{1}{11} Under the sparse hypotheses, $T^sE_0=E_s$ for every $s\in\NN$ with $s<R$.
+\pf At $s=0$, the group power is the identity and $0<R$. If the claim
+holds at $s$ and $s+1<R$, then $T^{s+1}E_0=T(T^sE_0)=TE_s=E_{s+1}$.
+These are the only successors required for the induction.
+
+\step{1}{12} Under the sparse hypotheses, $T^RE_0=E_0S$.
+\pf Let $s=R-1$. Because $R\ge1$, $s<R$ and $s+1=R$. Thus
+$T^RE_0=T(T^sE_0)=TE_s=E_0S$ by $\langle1\rangle11$ and the wrapping
+shift hypothesis. At $R=1$ the induction uses only the base case.
+
+\qedstep{1}
+\pf Steps $\langle1\rangle2$--$\langle1\rangle6$ give energy,
+$\langle1\rangle9$ gives heat, $\langle1\rangle10$ gives bottom, and
+$\langle1\rangle12$ gives sparse.
+\end{proof}

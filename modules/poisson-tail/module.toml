@@ -1,0 +1,26 @@
+id = "poisson-tail"
+title = "The Poisson failure probabilities and the comparison errors are summable"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L39"]
+source_files = ["research/net-random-cuts.md", "research/reviews/net-random-cuts.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.PoissonTail"
+prover = ""
+reviewer = ""
+notes = '''L39 (3)–(4) and L40 (4), the arithmetic only (continuum reading, module 11). p_k = 2n_k e^{−2(k+1)²} with n_k = 32·2^k is the union bound of L39 (3) for k ≥ 1 (p_0 = 0 in the source; the value at k = 0 does
+not matter for summability, so the formula is used for every k). `sqrt`: Σ √p_k < ∞ (L39 (4)). `delta`: δ_k = 3ε_k + 2ε_{k+1} + 2√p_k with ε_k = 2^{−k−8} is summable (L40 (4)). The probability bound (3)
+itself needs Poisson point processes and is not here. The review's numerical bound Σδ_k < 0.54 is not used and not stated.'''
+
+[[output]]
+name = "sqrt"
+type = '''Summable fun k : ℕ ↦ Real.sqrt (2 * (32 * 2 ^ k) * Real.exp (-(2 * ((k : ℝ) + 1) ^ 2)))'''
+statement = '''$\sum_{k\in\NN}\sqrt{p_k}<\infty$ for $p_k=2\cdot32\cdot2^k\,\ee^{-2(k+1)^2}$.'''
+lean = "CftAnyons.summable_sqrt_poisson_tail"
+
+[[output]]
+name = "delta"
+type = '''Summable fun k : ℕ ↦ 3 * (2 : ℝ)⁻¹ ^ (k + 8) + 2 * (2 : ℝ)⁻¹ ^ (k + 9) + 2 * Real.sqrt (2 * (32 * 2 ^ k) * Real.exp (-(2 * ((k : ℝ) + 1) ^ 2)))'''
+statement = '''With $\varepsilon_k=2^{-k-8}$ and $p_k$ as in sqrt, $\delta_k=3\varepsilon_k+2\varepsilon_{k+1}+2\sqrt{p_k}$ is summable.'''
+lean = "CftAnyons.summable_finite_code_errors"

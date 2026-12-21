@@ -1,0 +1,91 @@
+\modulehead{unused-sector}{Unused summands cost the selector prefactor}
+\begin{statement}
+\textbf{union.} Let $H$ be a finite-dimensional complex inner product space, $I$ a
+finite set, and $P_i$ for $i\in I$ pairwise commuting orthogonal projections on $H$.
+Then every $x$ orthogonal to $\bigcap_{i\in I}\ker P_i$ satisfies
+$\norm{x}^2\le\RePart\ip{x}{(\sum_{i\in I}P_i)x}$.
+
+\textbf{sector.} In the setting of union, let $H_1$ be a finite-dimensional complex
+inner product space and let $C,X$ be self-adjoint on $H$, each commuting with every
+$P_i$. Assume $\sum_{i\in I}P_i\le C$. Let $A_1\in\RR$ satisfy $A_1\ge0$,
+let $T=A_1C+X$, and let $J\colon H_1\to H$ be an isometry with range
+$\bigcap_{i\in I}\ker P_i$. Then $T$ commutes with $J\adj{J}$ and
+$\RePart\ip{x}{Tx}\ge(A_1-\norm{X})\norm{x}^2$ for every $x$ orthogonal to $\ran{J}$.
+For every operator $Y$ on $H_1$ and $t\in\RR$ with $t\ge0$,
+\[
+ \tnorm{\ee^{-tT}-JY\adj{J}}\le
+ \tnorm{\ee^{-t\adj{J}TJ}-Y}+(\dimn{H}-\dimn{H_1})\ee^{-t(A_1-\norm{X})}.
+\]
+\end{statement}
+
+\begin{proof}
+\step{1}{1} In the setting of union, for each subset $F\subseteq I$ let
+\[
+ B_F=\prod_{i\in F}(\one_H-P_i),\qquad Q_F=\one_H-B_F.
+\]
+Then $B_F$ is the orthogonal projection onto $\bigcap_{i\in F}\ker P_i$,
+and $Q_F$ is the orthogonal projection onto its orthogonal complement.
+\pf Each factor $\one_H-P_i$ is self-adjoint and idempotent by \dref{projection}
+and fixes precisely the vectors in $\ker P_i$. The factors commute by the assumed
+pairwise commutation. The product is then self-adjoint by reversing the factor
+order and idempotent by regrouping equal factors. For each $i\in F$,
+$(\one_H-P_i)B_F=B_F$, so its range is contained in the intersection of kernels.
+Every vector of the intersection is fixed by all the factors and by their product,
+so lies in the range. The complementary self-adjoint idempotent $Q_F$ has
+$Q_FB_F=B_FQ_F=0$ and $Q_F+B_F=\one_H$, so the ranges are orthogonal and sum to $H$.
+At $F=\varnothing$, $B_F=\one_H$, the intersection is $H$, and $Q_F=0$.
+
+\step{1}{2} In the setting of union, for every $F\subseteq I$,
+$Q_F\le\sum_{i\in F}P_i$.
+\pf Induct by adjoining one index at a time. At $F=\varnothing$ both sides
+are zero. Given $k\in I$ with $k\notin F$, $P_k$ commutes with the factors
+of $B_F$ and hence with $Q_F$. Expanding the product in $\langle1\rangle1$ gives
+\[
+ Q_{F\cup\{k\}}=Q_F+P_k-Q_FP_k .
+\]
+The product $Q_FP_k$ is self-adjoint and idempotent by commutation and
+idempotence, so its quadratic form at any $x\in H$ equals
+$\norm{Q_FP_kx}^2$. By \dref{loewner-order}, $Q_{F\cup\{k\}}\le Q_F+P_k$.
+The induction bound remains valid after adding $P_k$ to each side because
+the difference of the two operators is unchanged. This gives the bound
+for $F\cup\{k\}$.
+
+\step{1}{3} (union) For every $x\in\orth{(\bigcap_{i\in I}\ker P_i)}$,
+$\norm{x}^2\le\RePart\ip{x}{(\sum_{i\in I}P_i)x}$.
+\pf By $\langle1\rangle1$, $Q_Ix=x$. Take the quadratic form on $x$ of the
+order bound for $F=I$ in $\langle1\rangle2$, using \dref{loewner-order}.
+
+\step{1}{4} Under the sector hypotheses, $T$ is self-adjoint, $J\adj{J}=B_I$,
+and $T$ commutes with $J\adj{J}$.
+\pf By \dref{isometry}, $\adj{J}J=\one_{H_1}$, so $J\adj{J}$ is a self-adjoint
+idempotent with range $\ran{J}$, since it fixes each $Ju$ for $u\in H_1$.
+By the range hypothesis and $\langle1\rangle1$, $J\adj{J}$ and $B_I$
+are both the orthogonal projection on the same subspace. Such a projection is
+unique since it is the identity on the subspace and zero on its orthogonal
+complement. Both $C$ and $X$ commute with each factor $\one_H-P_i$ by their
+commutation hypotheses, so each commutes with the product $B_I$.
+Taking the real linear combination $A_1C+X$ gives commutation and preserves
+self-adjointness by \dref{self-adjoint}.
+
+\step{1}{5} Under the sector hypotheses, for every $x\in\orth{(\ran{J})}$,
+$\RePart\ip{x}{Tx}\ge (A_1-\norm{X})\norm{x}^2$.
+\pf The range hypothesis puts $x$ in the orthogonal complement in
+$\langle1\rangle3$. By $\langle1\rangle3$, the assumed order bound and
+\dref{loewner-order}, $\norm{x}^2\le\RePart\ip{x}{Cx}$. Multiplication by
+$A_1\ge0$ preserves this inequality. Cauchy--Schwarz and the operator norm
+bound give $\RePart\ip{x}{Xx}\ge-\norm{x}\norm{Xx}\ge-\norm{X}\norm{x}^2$.
+Add the bounds and use linearity in the second slot and reality of $A_1$.
+
+\step{1}{6} Under the sector hypotheses the stated trace-norm bound holds for every
+operator $Y$ on $H_1$ and $t\ge0$.
+\pf Apply \mref{reducing-sector.heat} to the finite-dimensional spaces $H_1,H$,
+the given isometry $J$, and $T=A_1C+X$, with $\mu=A_1-\norm{X}$ and comparison
+operator $Y$. Step $\langle1\rangle4$ supplies self-adjointness and commutation,
+and $\langle1\rangle5$ supplies the off-range form bound at $\mu$.
+This application also holds when one space is zero. When the range of $J$
+is all of $H$, the dimension difference vanishes by isometry.
+
+\qedstep{1}
+\pf Step $\langle1\rangle3$ gives union, and $\langle1\rangle4$--$\langle1\rangle6$
+give sector.
+\end{proof}
