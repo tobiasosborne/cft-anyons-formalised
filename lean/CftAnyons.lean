@@ -130,6 +130,7 @@ import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
+import CftAnyons.ForMathlib.DiagonalBounds
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
 import CftAnyons.ForMathlib.EffectCompression
 import CftAnyons.ForMathlib.EuclideanCoordinates
@@ -203,6 +204,7 @@ import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
+import CftAnyons.ForMathlib.SpectralMultiplierBounds
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.SincBounds
@@ -291,6 +293,7 @@ import CftAnyons.Results.Limits.AlternatingRegister.Construction
 import CftAnyons.Results.Limits.AnnulusPropagation
 import CftAnyons.Results.Limits.AnnulusCounterexamples
 import CftAnyons.Results.Limits.AnnulusThreeWidths
+import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
@@ -302,6 +305,7 @@ import CftAnyons.Results.Limits.BoundedRankProjections.WeakLimit
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
+import CftAnyons.Results.Limits.ConcreteTimeResolution
 import CftAnyons.Results.Limits.FilterCurrent
 import CftAnyons.Results.Limits.FilterOrderBound
 import CftAnyons.Results.Limits.FilterFolding
@@ -338,6 +342,7 @@ import CftAnyons.Results.Limits.LocalCommutatorBound
 import CftAnyons.Results.Limits.OddMomentLocality
 import CftAnyons.Results.Limits.OutputFromBands
 import CftAnyons.Results.Limits.OutputWords
+import CftAnyons.Results.Limits.ProgramPolarStep
 import CftAnyons.Results.Limits.ProtectedBand
 import CftAnyons.Results.Limits.ProtectedBand.Band
 import CftAnyons.Results.Limits.ProtectedBand.Common
