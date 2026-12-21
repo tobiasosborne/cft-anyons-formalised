@@ -196,6 +196,20 @@ review and Lean of `bank-locality`; then `angular-collars`. All its workers are 
 completions, and it stops dispatching when Claude is more than 0.5 points ahead of pace. The other tranches follow
 one at a time in the order unit-code, limit, nets.
 
+12:45: correction to 12:35, and a changed rule (advisor). The meter shows whole percents: Claude went to 84% a
+minute after the reading "on pace", which is 0.9 points ahead, and the bank orchestrator rightly dispatched nothing.
+A Sol worker costs no Claude while it runs and Codex is 3.7 points behind pace. So the four orchestrators with open
+work each took one turn only to dispatch Sol workers, and they handle a completion only when the live Claude line is
+at most 0.5 points ahead (nets: not ahead at all); otherwise they send one line "waiting" and the advisor gives the
+go. Priority for Claude: unit-code (the critical path of the first theorem), bank, limit, nets. In flight:
+
+| Tranche | Sol workers dispatched at 12:45 |
+|---|---|
+| unit-code | Lean of the five sparse-clock definitions with `unit-chart`; Lean of `neutral-chart-bridge` and `unit-spin-lift`; paper proof of `neutral-ring-heat` if its interface is written |
+| bank | Lean of `bank-embedding`; review of `natural-arc-algebra`; paper proof of `bank-locality` |
+| limit | review of `all-puncture-lower-bound` with the two conditions of its cut |
+| nets | Lean of `arc-lifts` and `cylinder-geometry`; review of `normal-extension` |
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
