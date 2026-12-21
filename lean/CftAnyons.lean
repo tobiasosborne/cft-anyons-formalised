@@ -8,6 +8,7 @@ import CftAnyons.Defs.BellPairVector
 import CftAnyons.Defs.BendMap
 import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.BottomEnergy
+import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
@@ -59,6 +60,8 @@ import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
+import CftAnyons.Defs.LocalisedEndomorphism
+import CftAnyons.Defs.LocalRigidity
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MinimalProjection
@@ -66,6 +69,7 @@ import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NoEscape
+import CftAnyons.Defs.NormalMap
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.PowerDomain
