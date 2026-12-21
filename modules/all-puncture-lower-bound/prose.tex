@@ -1,0 +1,104 @@
+\paragraph{\texttt{code}.}
+Fix the data for \texttt{code}, and let \(K=\bigcap_{j\in\ZZ}\ker P_j\).
+By \mref{unit-code-sector.sector}, the vectors \(v_w f\) span \(K\).
+
+Let \((e_i)_i\) be an orthonormal basis for \(\Hom{a}{\funit}\) in the
+trace inner product from the chosen pairing for \(a\). Such a basis is
+obtained from any finite basis by successively subtracting its components
+along the previous orthonormal vectors and normalising. By
+\mref{unit-code-ring.orthonormal}, the vectors \(v_w e_i\) are
+orthonormal in the ring. They span \(K\), since any \(f\) in a generator
+\(v_w f\) expands in the \(e_i\). If \(k\in K\), let \(u_{i,w}\) be its
+coordinates in this basis. The norm and the matrix action give
+\[
+  \norm{k}^2=\sum_{i,w}\abs{u_{i,w}}^2,
+  \qquad
+  \ip{k}{Hk}=\sum_{i,w,w'} t_{ww'}\conj{u_{i,w'}}u_{i,w}.
+\]
+Indeed, \(H\) sends the input vector \(v_w e_i\) to
+\(\sum_{w'}t_{ww'}v_{w'}e_i\), and the first slot of the inner product
+conjugates the coefficient of the output basis vector. The word bound
+applied for each \(i\) gives \(\lambda\norm{k}^2\le\RePart\ip{k}{Hk}\).
+
+Given \(x\), let \(k\) be the sum of its components along the basis of
+\(K\), and let \(y=x-k\). Then \(y\in\orth K\). This construction also
+gives \(k=0\) if there are no words or \(\Hom{a}{\funit}=0\).
+The assumed invariance of both orthogonal subspaces makes the cross terms in
+\(\ip{x}{Hx}\) vanish and \(\norm x^2=\norm k^2+\norm y^2\). The bounds
+on \(k\) and \(y\) give
+\[
+  \RePart\ip{x}{Hx}\ge\lambda\norm k^2+\mu\norm y^2
+  \ge\min(\lambda,\mu)\norm x^2.
+\]
+
+\paragraph{\texttt{arc\_norm}.}
+For the fixed arc, the assignment \(B\mapsto B_{[j]}\) is linear, unital
+and multiplicative in ordinary composition order. Indeed, in
+\dref{arc-operator} tensoring by the complement identity and regrouping
+preserve these identities. Postcomposition applies the first morphism
+and then the second in their order of application, and the conjugation
+by \(U^j\) cancels the middle powers in a product.
+The realisation as a bounded operator in \dref{ring-operator} preserves
+these identities pointwise. By \mref{ring-locality.adjoint}, the arc
+operator of \(\adj B\) is the adjoint of \(B_{[j]}\), and the same law
+holds for \(g\). Thus the factorisation gives
+\[
+  c^2\one-\adj{(B_{[j]})}B_{[j]}=\adj{(g_{[j]})}g_{[j]}.
+\]
+The product \(\adj B\circ B\) means first \(B\), then \(\adj B\), so
+the corresponding Lean composite is \(B\gg\adj B\).
+Pairing this equality with \(x\) gives
+\(\norm{B_{[j]}x}^2+\norm{g_{[j]}x}^2=c^2\norm x^2\).
+Since \(c\ge0\), taking square roots gives \(\norm{B_{[j]}x}\le c\norm x\).
+This bounds the operator norm, including on the zero space. The argument
+works for zero-length arcs and depends only on the supplied \(c\).
+
+\paragraph{\texttt{heat}.}
+View \(T\) in the bounded operators on the Hilbert sum
+(\dref{natural-family-algebra}, \dref{puncture-sum}). If \(x\) is
+supported at finitely many punctures, the vanishing off-diagonal blocks
+and the definition of the diagonal blocks (\dref{puncture-block}) give
+\[
+  \RePart\ip{x}{Tx} = \sum_p \RePart\ip{x_p}{T_{pp}x_p}
+  \ge m\sum_p\norm{x_p}^2=m\norm x^2,
+\]
+with the sums over that finite support. For any \(x\), truncations to
+finite sets converge to \(x\), since the tails of the convergent sum of
+the squared component norms can be made arbitrarily small. Boundedness
+of \(T\) and continuity of the inner product extend the inequality to
+all \(x\).
+
+For a fixed \(x\), let \(y(s)=\ee^{-sT}x\) for real \(s\). By
+multiplying the absolutely convergent exponential series and collecting
+terms of the same degree using the binomial theorem, we get
+\(y(s+h)=\ee^{-hT}y(s)\). For \(\abs h\le1\), the series for
+\(\ee^{-hT}-\one+hT\) has norm at most
+\(\abs h^2\sum_{r\ge2}\norm T^r/r!\). Dividing the increment of \(y\)
+by \(h\) and letting \(h\) go to zero gives \(y'(s)=-Ty(s)\).
+Differentiating \(\ee^{2ms}\norm{y(s)}^2\) gives
+\[
+  2\ee^{2ms}\bigl(m\norm{y(s)}^2-\RePart\ip{y(s)}{Ty(s)}\bigr)\le0.
+\]
+At \(s=0\) the expression being differentiated is \(\norm x^2\).
+It follows for every \(t\ge0\) that
+\(\norm{\ee^{-tT}x}\le\ee^{-tm}\norm x\), by monotonicity and the
+nonnegative square root. In the closed unital subalgebra the same
+series converges to the same operator and has the inherited norm.
+Taking the operator norm gives \(\norm{\ee^{-tT}}\le\ee^{-tm}\).
+
+\paragraph{\texttt{penalty}.}
+By \mref{ring-locality.periodic}, \(P_{j+M}=P_j\) for each \(j\in\ZZ\).
+Since \(M\ge1\), each integer has a representative in \(\upto M\)
+modulo \(M\). Iterating the identity in either direction therefore gives
+\(K=\bigcap_{j\in\upto M}\ker P_j\). By \mref{unit-code-sector.sector},
+these finitely many operators are commuting orthogonal projections, so
+\mref{unused-sector.union} gives
+\(\norm{x}^2\le\RePart\ip{x}{Hx}\) for \(x\in\orth K\), where
+\(H=\sum_{j\in\upto M}P_j\).
+
+Each summand kills \(K\), so \(HK=\{0\}\) and in particular
+\(H(v_wf)=0\) by \mref{unit-code-sector.sector}. Since the sum is
+self-adjoint, \(\ip{k}{Hy}=\ip{Hk}{y}=0\) for \(k\in K\) and
+\(y\in\orth K\). This gives \(H(\orth K)\subseteq\orth K\). Thus
+\texttt{code} applies with the zero word matrix, \(\lambda=0\), and
+\(\mu=1\).

@@ -1,0 +1,65 @@
+Let $C$ be the Cayley homeomorphism \dref{net-cayley}, and write
+$\ee^{\ii x}$ for \texttt{Circle.exp} at the real angle $x$. By the
+definition of a turn point \dref{circle-turn-point},
+\[
+  \TurnPt{x/(2\pi)}
+    = C^{-1}\bigl(\ee^{\ii(2\pi)(x/(2\pi))}\bigr)
+    = C^{-1}(\ee^{\ii x}).
+\]
+This is \textbf{radians}, the existing lemma
+\texttt{CftAnyons.netCayley\_symm\_exp} in \texttt{Defs/CellArc.lean}.
+
+For any real $c$, let $F_c$ be the turn-point map restricted to $(c,c+1)$.
+This is a homeomorphism onto the circle with $\TurnPt{c}$ removed. To see
+this, let $u=t-c-1/2$ for $t\in(c,c+1)$. By \dref{circle-turn-point},
+the Cayley image of $\TurnPt{t}$ is
+\[
+  \ee^{2\pi\ii t}
+    = -\ee^{2\pi\ii c}\,C(\tan(\pi u)).
+\]
+Here $\tan(\pi u)$ is in the finite real chart. As $u$ runs from $-1/2$
+to $1/2$, the tangent is continuous and strictly increasing from
+$-\infty$ to $+\infty$, so it is a homeomorphism onto the real line.
+The finite chart of the compactified line has the real-line topology.
+The Cayley map takes it homeomorphically to the unit circle minus $-1$.
+Multiplication by $-\ee^{2\pi\ii c}$ is a homeomorphism taking the
+omitted point $-1$ to $\ee^{2\pi\ii c}$. Applying $C^{-1}$ gives the
+claimed homeomorphism. In particular, $F_0$ reaches all but $\TurnPt{0}$,
+so every circle point is a turn point.
+
+An open, connected, nonempty bounded real set is the open interval between
+its infimum and supremum. Openness excludes both endpoints. For every
+point strictly between the endpoints there are set points on both sides.
+If the point were absent, the open half-lines it determines would separate
+the set, contrary to connectedness.
+
+For \textbf{exists\_turn\_arc}, let $I$ be a proper arc
+\dref{proper-circle-arc}. Choose $p$ in the interior of its complement
+and choose $c$ with $p=\TurnPt{c}$. Then $F_c^{-1}(I)$ is open in the
+real line since it is relatively open in the open interval $(c,c+1)$.
+It is connected and nonempty by the homeomorphism and properness of $I$.
+It is bounded, so the preceding argument gives $F_c^{-1}(I)=(a,b)$ with
+$a<b$. The turn-point map is continuous on the real line and takes
+both $c$ and $c+1$ to $p$, by \dref{circle-turn-point} and
+\dref{net-cayley}. The complementary interior therefore gives a real
+$0<\varepsilon<1/2$ such that $F_c^{-1}(I)$ misses both
+$(c,c+\varepsilon)$ and $(c+1-\varepsilon,c+1)$. Taking the infimum
+and supremum gives $c<a<b<c+1$, hence $b<a+1$. The carrier of
+$\TurnArc{a}{b}$ is precisely the image of $(a,b)$ under $F_c$
+\dref{turn-arc}. Equality of carriers gives equality of proper arcs.
+
+For \textbf{nested}, let $J\Subset I$ and take $a,b$ and the chart just
+constructed for $I$. Let $F$ be $F_c$ restricted to $(a,b)$, so $F$ is
+a homeomorphism onto $I$. By \dref{compactly-inside}, $\clo{J}\subseteq I$.
+The circle is compact via $C$, since the complex unit circle is closed
+and bounded in the plane. Thus $\clo{J}$ is compact, also as a subset
+of $I$. Its inverse image under $F$ is a compact subset of $(a,b)$
+and therefore closed in the real line. The lift $F^{-1}(J)$ is open,
+connected and nonempty by \dref{proper-circle-arc} and the homeomorphism.
+It is bounded by $a,b$, so it is $(a',b')$ with $a'<b'$. By the
+homeomorphism, $F^{-1}(\clo{J})$ is the closure of this interval relative
+to $(a,b)$. Since this relative closure is also closed in the real line,
+it equals the real closure $[a',b']$. Both endpoints therefore lie
+strictly between $a$ and $b$. Now $b'<b<a+1<a'+1$, so by \dref{turn-arc}
+the proper arc $\TurnArc{a'}{b'}$ exists and has carrier $J$. This gives
+the two required arc equalities with $a<a'<b'<b<a+1$.
