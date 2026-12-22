@@ -1,0 +1,478 @@
+id = "sector-clock-chart"
+title = "The path chart of a charged mark at any puncture"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorClockChart"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''K1 to K5 of selector-assembly for the clock whose mark b_q, swept mark A_q and probe c_q carry charge, at any puncture z. unit-chart is the case of units. The comparison maps of the chart are i_q = K⁺_q· and j_q = L(K⁻_q·): the probe leaves on the right of the mark, is carried round the ring by the sweep, crosses the seam where the half-braiding of z enters, and is taken back on the left. L7 (annular-selector) §2 and L68 §2.
+Proof idea. The state of a path word (q, j, u) has one or two charged letters: f with the mark at j (idle, finished, branch: Hom(a, b_q)), or u with the swept mark at j and the head at j + 1 + y (sweep: Hom(a, A_q ⊗ c_q)), and data. Coordinates: turn the ring back by j cells, U^{-j}; then the mark is in the cell 0 and the word is a mark word or a pair word (object-words.one_mark, two_marks), and the coordinate is the coefficient f or u, for the finished word f, tensor the data. The data parts and the branch spaces Y_k are those of unit-chart, whose chart is tensored with the coefficient space. By one-mark-rotation.position the idle coordinates are the mark words at j without a twist, for 0 ≤ j < N. Rows, after turning back by j: emit at the bond (0, 1) gives i_q (probe-seam.emit), carry at the bond (y + 1, y + 2) keeps u (probe-seam.step), absorb at the bond (N − 1, 0) compares u with L(K⁻_q g) = j_q g (probe-seam.wrap), collect and extend keep f. All norms are invariant under U^j, and T_[l+N] = T_[l]. i_q and j_q are isometries by probe-seam.isometric. Hop: from j to j + 1 the mark word goes to the mark word; at j = N − 1 one-mark-rotation.seam gives U(mark at N − 1) = τ⁻¹(mark at 0). Program: it is zero unless a letter is the final collecting head, which among the path words occurs in the branch k = N − 2 only; there its matrix is (Z/δ²)K_q in the physical order of the data, by unit-chart.'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "probe-seam.inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {A A₁ c c₁ X : C} {ι : Type*} [DecidableEq ι] (β : A ⟶ X) (β₁ : A₁ ⟶ X) (γ : c ⟶ X) (γ₁ : c₁ ⟶ X)
+    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (hγ : ∀ i, γ ≫ (v i)† = 0) (hγ₁ : ∀ i, v i ≫ γ₁† = 0)
+    (M : ℕ) (y y₁ : Fin M) (w w₁ : Fin M → ι) :
+    pairWord β γ v M y w ≫ (pairWord β₁ γ₁ v M y₁ w₁)† =
+      if y = y₁ ∧ ∀ i, i ≠ y → w i = w₁ i then (β ≫ β₁†) ⊗ₘ (γ ≫ γ₁†) else 0'''
+
+[[input]]
+kind = "module"
+name = "emit"
+ref = "probe-seam.emit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (X X' : C) [ExactPairing X X'] {A b c : C} {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (β₀ : b ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (r : ι) (K : b ⟶ A ⊗ c)
+    (hT : (ρ_ b).inv ≫ letterPair β₀ (v r) ≫ T = K ≫ letterPair β γ) (h : 2 + M = M + 2)
+    (g : z.1 ⟶ b) (w : Fin (M + 2) → ι) (hw : w 1 = r) :
+    arcOp z X X' h 0 T (g ≫ markWord β₀ v (M + 2) 0 w) =
+      (g ≫ K) ≫ pairWord β γ v (M + 1) 0 (Fin.tail w)'''
+
+[[input]]
+kind = "module"
+name = "step"
+ref = "probe-seam.step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (X X' : C) [ExactPairing X X'] {A c : C} {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (r l : ι)
+    (hT : (ρ_ c).inv ≫ letterPair γ (v r) ≫ T = (λ_ c).inv ≫ letterPair (v l) γ) (h : 2 + M = M + 2)
+    (u : z.1 ⟶ A ⊗ c) (y : Fin M) (w : Fin (M + 1) → ι) (hw : w y.succ = r) :
+    arcOp z X X' h (y + 1 : ℕ) T (u ≫ pairWord β γ v (M + 1) y.castSucc w) =
+      u ≫ pairWord β γ v (M + 1) y.succ (Function.update w y.castSucc l)'''
+
+[[input]]
+kind = "module"
+name = "wrap"
+ref = "probe-seam.wrap"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing X X'] [IsStandard X X']
+    {A b c c' : C} [ExactPairing c c'] [IsStandard c c'] {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (β₀ : b ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (l : ι) (K : b ⟶ c ⊗ A)
+    (hT : (λ_ b).inv ≫ letterPair (v l) β₀ ≫ T = K ≫ letterPair γ β) (h : 2 + M = M + 2)
+    (g : z.1 ⟶ b) (w : Fin (M + 2) → ι) (hw : w (Fin.last _) = l) :
+    arcOp z X X' h (M + 1 : ℕ) T (g ≫ markWord β₀ v (M + 2) 0 w) =
+      bend ℂ z c c' A (g ≫ K) ≫ pairWord β γ v (M + 1) (Fin.last M) (Fin.tail w)'''
+
+[[input]]
+kind = "module"
+name = "isometric"
+ref = "probe-seam.isometric"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] {A b c c' : C}
+    [ExactPairing c c'] [IsStandard c c'] (f g : z.1 ⟶ b) :
+    (∀ K : b ⟶ A ⊗ c, K ≫ K† = 𝟙 b → traceForm a' (f ≫ K) (g ≫ K) = traceForm a' f g) ∧
+    ∀ K : b ⟶ c ⊗ A, K ≫ K† = 𝟙 b →
+      traceForm a' (bend ℂ z c c' A (f ≫ K)) (bend ℂ z c c' A (g ≫ K)) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "mark_inner"
+ref = "one-mark-rotation.inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {b b₁ X : C}
+    {ι : Type*} [DecidableEq ι] (c : b ⟶ X) (c₁ : b₁ ⟶ X) {v : ι → (𝟙_ C ⟶ X)}
+    (hv : IsUnitCopies v) (hc : ∀ i, c ≫ (v i)† = 0) (hc₁ : ∀ i, v i ≫ c₁† = 0) (M : ℕ)
+    (j j₁ : Fin M) (w w₁ : Fin M → ι) :
+    markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
+      if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0'''
+
+[[input]]
+kind = "module"
+name = "position"
+ref = "one-mark-rotation.position"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X'] {b : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (f : z.1 ⟶ b) (j : Fin (M + 1))
+    (w : Fin (M + 1) → ι) :
+    (ringRotation z X X' (M + 1) ^ (j : ℕ)) (f ≫ markWord c v (M + 1) 0 w) =
+      f ≫ markWord c v (M + 1) j (w ∘ ⇑((finRotate (M + 1))⁻¹ ^ (j : ℕ)))'''
+
+[[input]]
+kind = "module"
+name = "mark_step"
+ref = "one-mark-rotation.step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X'] {b : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (f : z.1 ⟶ b) (j : Fin M)
+    (w : Fin (M + 1) → ι) :
+    ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) j.castSucc w) =
+      f ≫ markWord c v (M + 1) j.succ (w ∘ (finRotate (M + 1)).symm)'''
+
+[[input]]
+kind = "module"
+name = "seam"
+ref = "one-mark-rotation.seam"
+type = '''{C : Type u} [Category.{v} C]
+    [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    (b b' : C) [ExactPairing b b'] [IsStandard b b'] {ι : Type*} (c : b ⟶ X)
+    (v : ι → (𝟙_ C ⟶ X)) (M : ℕ) (f : z.1 ⟶ b) (w : Fin (M + 1) → ι) :
+    inverseTwist z a' ≫
+        ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) (Fin.last M) w) =
+      f ≫ markWord c v (M + 1) 0 (w ∘ (finRotate (M + 1)).symm)'''
+
+[[input]]
+kind = "module"
+name = "one_mark"
+ref = "object-words.one_mark"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {M : ℕ} (A : Fin M → C) (j : Fin M) (hA : ∀ i, i ≠ j → A i = 𝟙_ C) :
+    ∃ E : wordObj M A ≅ A j, E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
+      objectWord M v =
+        E.hom ≫ markWord (v j) (fun i ↦ if h : i = j then 0 else eqToHom (hA i h).symm ≫ v i) M j id'''
+
+[[input]]
+kind = "module"
+name = "two_marks"
+ref = "object-words.two_marks"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {M : ℕ} (A : Fin (M + 1) → C) (y : Fin M) (hA : ∀ i, i ≠ y → A i.succ = 𝟙_ C) :
+    ∃ E : wordObj (M + 1) A ≅ A 0 ⊗ A y.succ, E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
+      objectWord (M + 1) v = E.hom ≫ (v 0 ⊗ₘ
+        markWord (v y.succ) (fun i ↦ if h : i = y then 0 else eqToHom (hA i h).symm ≫ v i.succ) M y id)'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "object-words.arc"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (X X' : C)
+    [ExactPairing X X'] {ι : Type*} [Fintype ι] {k n M : ℕ} (h : k + n = M)
+    {A : Fin k → C} (v : ∀ i, A i ⟶ X) {A' : ι → Fin k → C} (v' : ∀ s i, A' s i ⟶ X)
+    {B : Fin n → C} (r : ∀ i, B i ⟶ X) (T : tensorPow X k ⟶ tensorPow X k)
+    (t : ∀ s, wordObj k A ⟶ wordObj k (A' s))
+    (hT : objectWord k v ≫ T = ∑ s, t s ≫ objectWord k (v' s)) (l : ℤ)
+    (f : z.1 ⟶ wordObj k A ⊗ wordObj n B) :
+    Center.arcOp z X X' h l T ((Center.ringRotation z X X' M ^ l)
+        (f ≫ (objectWord k v ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)) =
+      ∑ s, (Center.ringRotation z X X' M ^ l)
+        (f ≫ t s ▷ wordObj n B ≫ (objectWord k (v' s) ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "unit-chart.chart"
+type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V]
+    (hn : 2 ≤ n) (hR : 2 ≤ R) [Nonempty V] (δ : ℝ) (hδ : 0 < δ)
+    (L : sparsePrefixSpace n R V (n * R) →L[ℂ] sparsePrefixSpace n R V (n * R))
+    (hL : ∀ v w : sparsePrefixSpace n R V (n * R), ⟪v, L w⟫_ℂ = ⟪L v, w⟫_ℂ) :
+    let N := n * R
+    let W := Fin N → ClockLetter Unit N
+    let F := Fibre n R V
+    let S := EuclideanSpace ℂ (Fin N → Option V)
+    let X := sparsePrefixSpace n R V N
+    let Y : Fin (N - 1) → Submodule ℂ S := fun k ↦ sparsePrefixSpace n R V (k + 2)
+    let K := X.subtypeL ∘L L ∘L X.orthogonalProjectionOnto
+    let h : ∀ e : HopEdge Unit N, F e.src →L[ℂ] F e.tgt := fun e ↦ pairMap e.1.2.1
+    let κ : ∀ w : W, F w →L[ℂ] F w := program δ K
+    (∀ e, ‖h e‖ ≤ 1) ∧ (∀ w, IsSelfAdjoint (κ w)) ∧
+    ‖blockDiag κ‖ ≤ N * ((1 + ((N : ℝ) + (N - 1 : ℕ)) * δ ^ 2) / δ ^ 2) * ‖L‖ ∧
+    ∃ c : ClockPathChart (F := F) (M := fun e : MoveEdge Unit N ↦ F e.src) δ
+        (fun _ ↦ ContinuousLinearMap.id ℂ _) (fun e ↦ pairMap e.1.2.1) ()
+        ℂ ℂ ℂ S LinearIsometry.id LinearIsometry.id (N - 1) le_rfl Y,
+      (∀ (e : HopEdge Unit N) (j : Fin N), e.src = clockPathWord () j .idle →
+        ∀ v : ↥(⨅ k, Y k),
+        (blockOp e.src e.tgt (h e)
+          (PiLp.single 2 (clockPathWord () j .idle) ((c.idle j).symm ((1 : ℂ) ⊗ₜ (v : S)))))
+            (clockPathWord () (finRotate N j) .idle) =
+          (c.idle (finRotate N j)).symm ((1 : ℂ) ⊗ₜ (v : S))) ∧
+      (∀ (j : Fin N) (d : Fin N → Option V)
+        (x : ∀ i, Payload n R V (clockPathWord () j .idle i)),
+        EuclideanSpace.single d (1 : ℂ) ∈ X → (∀ i, List.ofFn (x i).1 = [d i]) →
+          c.idle j (EuclideanSpace.single x 1) = (1 : ℂ) ⊗ₜ EuclideanSpace.single d 1) ∧
+      (∀ j v v', ⟪c.kernelVec 1 1 j v', blockDiag κ (c.kernelVec 1 1 j v)⟫_ℂ = ⟪(v' : S), K v⟫_ℂ) ∧
+      ∃ (U : PiLp 2 F ≃ₗᵢ[ℂ] PiLp 2 F) (Sh : S ≃ₗᵢ[ℂ] S),
+        (∀ (w : W) (x : ∀ i, Payload n R V (w i)),
+          U (PiLp.single 2 w (EuclideanSpace.single x 1)) =
+            PiLp.single 2 (w ∘ (finRotate N).symm)
+              (EuclideanSpace.single (fun i ↦ x ((finRotate N).symm i)) (1 : ℂ))) ∧
+        (∀ v : X, Sh v = wordShift N (Option V) v) ∧
+        (∀ v : Xᗮ, Sh v = (v : S)) ∧
+        (∀ (j : Fin N) (v : S),
+          U (PiLp.single 2 (clockPathWord () j .idle) ((c.idle j).symm ((1 : ℂ) ⊗ₜ v))) =
+            PiLp.single 2 (clockPathWord () (finRotate N j) .idle)
+              ((c.idle (finRotate N j)).symm ((1 : ℂ) ⊗ₜ Sh v)))'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "ring-rotation-power.isometry"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
+  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "power"
+ref = "ring-rotation-power.power"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ), 0 < M →
+  ∀ f, inverseTwist z a' ≫ (ringRotation z Y Y' M ^ M) f = f'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "spaces"
+ref = "sparse-code.spaces"
+type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
+    Antitone (sparsePrefixSpace n R V) ∧
+    (2 ≤ R → 1 ≤ Fintype.card V → sparsePrefixSpace n R V 1 = ⊤) ∧
+    (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
+      sparsePrefixSpace n R V (n * R)) ∧
+    finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "sector-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "word-sector"
+
+[[input]]
+kind = "definition"
+ref = "word-sector-map"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-kind"
+
+[[input]]
+kind = "definition"
+ref = "read-pair"
+
+[[input]]
+kind = "definition"
+ref = "row-space"
+
+[[input]]
+kind = "definition"
+ref = "row-source"
+
+[[input]]
+kind = "definition"
+ref = "row-target"
+
+[[input]]
+kind = "definition"
+ref = "sector-hop"
+
+[[input]]
+kind = "definition"
+ref = "sector-program"
+
+[[input]]
+kind = "definition"
+ref = "sector-unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "object-word"
+
+[[input]]
+kind = "definition"
+ref = "word-object"
+
+[[input]]
+kind = "definition"
+ref = "hom-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "trial-start"
+
+[[input]]
+kind = "definition"
+ref = "trial-back"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "pair-word"
+
+[[input]]
+kind = "definition"
+ref = "letter-pair"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-gate"
+
+[[input]]
+kind = "definition"
+ref = "sector-program-gate"
+
+[[input]]
+kind = "definition"
+ref = "program-site"
+
+[[input]]
+kind = "definition"
+ref = "clock-norm"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[output]]
+name = "chart"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] [DecidableEq Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] (c' : Q → C)
+    [∀ q, ExactPairing (T.probe q) (c' q)] [∀ q, IsStandard (T.probe q) (c' q)]
+    (hn : 2 ≤ n) (hR : 2 ≤ R) [Nonempty V] (h : 2 ≤ n * R)
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v)
+    (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V))
+    (hK : ∀ q, ∀ x ∈ sparsePrefixSpace n R V (n * R), K q x ∈ sparsePrefixSpace n R V (n * R)) :
+    let N := n * R
+    let S := EuclideanSpace ℂ (Fin N → Option V)
+    let δ : ℝ := ((N : ℝ) ^ 2)⁻¹
+    let Y : Fin (N - 1) → Submodule ℂ S := fun k ↦ sparsePrefixSpace n R V (k + 2)
+    ∃ (i₀ : ∀ q, HomSpace z.1 a' (T.mark q) →ₗᵢ[ℂ] HomSpace z.1 a' (T.swept q ⊗ T.probe q))
+      (j₀ : ∀ q, HomSpace z.1 a' (T.mark q) →ₗᵢ[ℂ] HomSpace z.1 a' (T.swept q ⊗ T.probe q))
+      (c : ∀ q, ClockPathChart (F := fun w ↦ wordSector z a' X v w) δ (rowSource z a' X X' v h) (rowTarget z a' X X' v h) q
+        (HomSpace z.1 a' (T.mark q)) (HomSpace z.1 a' (T.swept q ⊗ T.probe q))
+        (HomSpace z.1 a' (T.mark q)) S (i₀ q) (j₀ q) (N - 1) le_rfl Y),
+      -- the two comparison maps
+      (∀ q f, i₀ q f = T.start z q f) ∧ (∀ q g, j₀ q g = T.back z c' q g) ∧
+      -- the idle coordinates of the sparse words
+      (∀ q (j : Fin N) (f : z.1 ⟶ T.mark q) (d : Fin N → Option V),
+        EuclideanSpace.single d (1 : ℂ) ∈ sparsePrefixSpace n R V N →
+        (((c q).idle j).symm ((f : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] EuclideanSpace.single d (1 : ℂ)) :
+          RingSpace z a' X N) = f ≫ markWord (v ⟨.B0 q, ⟨fun _ ↦ d j, trivial⟩⟩)
+            (fun i ↦ v ⟨.R, ⟨fun _ ↦ d i, trivial⟩⟩) N j id) ∧
+      -- the idle hop, across the seam with the inverse of the inverse twist
+      (∀ q (e : HopEdge Q N) (j : Fin N), e.src = clockPathWord q j .idle →
+        ∀ (f : z.1 ⟶ T.mark q) (τ : ℂ), τ ≠ 0 → inverseTwist z a' ≫ f = τ • f →
+        ∀ x : ↥(⨅ k, Y k),
+        (blockOp (F := fun w ↦ wordSector z a' X v w) e.src e.tgt (sectorHop z a' X X' v h e)
+          (PiLp.single 2 (clockPathWord q j .idle)
+            (((c q).idle j).symm ((f : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] (x : S)))) :
+            PiLp 2 fun w ↦ wordSector z a' X v w)
+            (clockPathWord q (finRotate N j) .idle) =
+          ((c q).idle (finRotate N j)).symm ((if (j : ℕ) + 1 = N then τ⁻¹ else 1 : ℂ) •
+            ((f : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] (x : S)))) ∧
+      -- the program: at the final head it is `K q`, on all other path words it is zero
+      (∀ q (j : Fin N) (k : Fin (N - 1)), (k : ℕ) + 2 = N →
+        ∀ x : wordSector z a' X v (clockPathWord q j (.branch (Fin.castLE le_rfl k))),
+        (((c q).branch j k (sectorProgram z a' X X' v h K _ x)) : HomSpace z.1 a' (T.mark q) ⊗[ℂ] S) =
+          ((clockNorm N / δ ^ 2 : ℝ) : ℂ) • (K q).toLinearMap.lTensor (HomSpace z.1 a' (T.mark q))
+            ((c q).branch j k x : HomSpace z.1 a' (T.mark q) ⊗[ℂ] S)) ∧
+      ∀ q (j : Fin N) (u : ClockStep N), (∀ k : Fin (N - 1), (k : ℕ) + 2 = N → u ≠ .branch k) →
+        sectorProgram z a' X X' v h K (clockPathWord q j u) = 0'''
+statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let the probes $c_q$ have standard solutions, $n,R\ge2$, $V\ne\varnothing$, and let every $K_q$ map the sparse code $\mathcal D_N$ (\dref{sparse-prefix-space}) into itself. Put $\delta=N^{-2}$, $S$ the data space and $Y_k=\mathcal D_{k+2}$, $0\le k<N-1$. For every $q$ the start map $i_q$ and the return map $j_q$ (\dref{trial-start}, \dref{trial-back}) are isometries for the trace forms, and there is a clock path chart (\dref{clock-path-chart}) of the rows (\dref{row-source}, \dref{row-target}) with the spaces $\Hom a{b_q}$, $\Hom a{A_q\otimes c_q}$, $\Hom a{b_q}$ (\dref{hom-hilbert-space}), $S$, the maps $i_q$, $j_q$ and the branch spaces $Y_k$, such that:
+(i) for a basis word $d\in\mathcal D_N$ the idle state at $j$ with coordinate $f\otimes d$ is $\markword{B^0_q}{j}{d}f$, the word (\dref{mark-word}) with the letter $B^0_q$ in the cell $j$, letters $R$ in the other cells and the data $d$ in physical order;
+(ii) if $f\,\itw z=\tau f$ with $\tau\ne0$ (\dref{inverse-twist}) and $x\in\bigcap_kY_k$, the hop (\dref{sector-hop}) from the idle word at $j$ to that at $j+1$ sends $f\otimes x$ to $f\otimes x$ for $j<N-1$ and to $\tau^{-1}f\otimes x$ for $j=N-1$;
+(iii) the program (\dref{sector-program}) is $(Z_N/\delta^2)\,\one\otimes K_q$ in the coordinates of the last branch word, and zero on every other path word.'''
+lean = "CategoryTheory.Center.exists_sectorPathChart"
