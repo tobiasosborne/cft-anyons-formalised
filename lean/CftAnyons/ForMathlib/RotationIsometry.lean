@@ -12,8 +12,8 @@ public import Mathlib.Analysis.InnerProductSpace.Symmetric
 
 @[expose] public section
 
-/-- Two commuting symmetric operators `C` and `S` with `C² + S² = 1` are the cosine and the sine of a
-rotation `(u, v) ↦ (C u - S v, S u + C v)` of the Hilbert sum of two copies of the space. -/
+/-- Two commuting symmetric operators `C` and `S` with `C² + S² = 1` are the cosine and the sine of
+a rotation `(u, v) ↦ (C u - S v, S u + C v)` of the Hilbert sum of two copies of the space. -/
 theorem LinearMap.IsSymmetric.exists_rotation {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {C S : E →ₗ[𝕜] E} (hC : C.IsSymmetric) (hS : S.IsSymmetric)
     (hCS : ∀ x, C (S x) = S (C x)) (h1 : ∀ x, C (C x) + S (S x) = x) :

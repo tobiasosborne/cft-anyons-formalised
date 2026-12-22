@@ -63,8 +63,8 @@ private theorem exists_mem_standardSubspace_ne_zero {H : Type*} [NormedAddCommGr
   obtain ⟨x, hx⟩ := exists_ne (0 : H)
   exact hx (ClosedSubmodule.mem_bot.mp (htop (ClosedSubmodule.mem_top (x := x))))
 
-/-- For every proper arc `K` there are vectors `g` and `g'` localised in `K` that are orthonormal for
-the real inner product and for which `I • g` is as close to `g'` as we like.
+/-- For every proper arc `K` there are vectors `g` and `g'` localised in `K` that are orthonormal
+for the real inner product and for which `I • g` is as close to `g'` as we like.
 `module: split-rotation.pairs` -/
 theorem exists_almost_complex_pair (K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
     ∃ g ∈ majoranaSpace (K : Set (OnePoint ℝ)), ∃ g' ∈ majoranaSpace (K : Set (OnePoint ℝ)),
@@ -105,7 +105,8 @@ theorem exists_almost_complex_pair (K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
     V.toSubmodule.exists_norm_eq_one_inner_eq_zero_norm_sub_le hgV huV
       (y := Complex.I • ‖M (c N) x‖⁻¹ • M (c N) x) (η := η) (by rw [norm_smul, hg]; simp)
       (by
-        rw [ClosedSubmodule.inner_real_eq_re_inner, inner_smul_right, inner_self_eq_norm_sq_to_K, hg]
+        rw [ClosedSubmodule.inner_real_eq_re_inner, inner_smul_right, inner_self_eq_norm_sq_to_K,
+          hg]
         simp) (by
         rw [smul_comm, ← smul_sub, norm_smul, norm_inv, norm_norm, inv_mul_le_iff₀ hp₀]
         nlinarith) (by linarith)
