@@ -50,13 +50,6 @@ variable [CompleteSpace F] [CompleteSpace F₂]
   {H H₂ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
   [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
 
-omit [CompleteSpace F] in
-/-- The vacuum lies in the range of an even part. `db: fock-even-part` -/
-theorem _root_.CftAnyons.IsEvenPart.vacuum_mem_range {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
-    Ω ∈ Set.range j := by
-  rw [hj]
-  exact subset_closure ⟨1, one_mem _, rfl⟩
-
 variable [CompleteSpace H] [CompleteSpace H₂]
 
 omit [CompleteSpace F₂] [CompleteSpace H] [CompleteSpace H₂] in
