@@ -1,0 +1,185 @@
+id = "induced-half-braiding"
+title = "The forgetful functor from the centre has a left adjoint with unitary values: I(X) is the sum of S X S* over simple S"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L48"]
+source_files = ["research/universal-site.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.InducedHalfBraiding"
+prover = ""
+reviewer = ""
+notes = '''L48 §1, equation (1). The source cites Etingof, Nikshych and Ostrik, Proposition 5.4, for the underlying object of the adjoint and
+says "use a unitary identification". Here both are proved: the half-braiding is written down, so no literature truth enters and the unitary
+form is explicit. This argument is not in the source, so the module is reviewed.
+Differences: the universal property is stated for every object z of the full Drinfeld centre, not only for unitary half-braidings; D itself has a
+unitary half-braiding. The statement is an existence statement about a decomposition u and a unit η, so no new shared definition is needed.
+That F has a left adjoint (outputs adjoint and unitary_adjoint) is the form of Mathlib.
+Route (strict notation, composition right to left). For simple S_i, S_j and an object W choose α : S_i → W ⊗ S_j running over an orthonormal basis
+(α'^†α = δ). Its rotation is α^♯ : S_j' → S_i' ⊗ W, the coevaluation of S_i' ⊗ S_i, then α, then the evaluation of S_j ⊗ S_j'. For standard
+solutions d_j ⟨α^♯, β^♯⟩ = d_i ⟨α, β⟩. Put h_W : W ⊗ Y → Y ⊗ W with the (j → i) block Σ_α (d_j/d_i)^{1/2} α^† ⊗ 1_X ⊗ α^♯; it does not depend on the
+bases, both unitarity relations are the completeness of one basis together with the orthogonality of the other, naturality and multiplicativity are
+changes of basis, and the half-braiding of D is e_W = h_W^†. The unit η is u at the simple object isomorphic to the unit, up to the unitors. For
+f : X → Fz the extension g has the blocks d_i^{1/2} (S_i ⊗ X ⊗ S_i' → S_i ⊗ z ⊗ S_i' → z ⊗ S_i ⊗ S_i' → z).'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = "∀ X, ∃ n (S : Fin n → C) (u : ∀ i, S i ⟶ X), S i simple, u orthonormal, ∑ (u i)† ≫ u i = 𝟙 X"
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = "∀ n (A : Fin n → C), ∃ B (v : ∀ i, A i ⟶ B), v orthonormal, ∑ (v i)† ≫ v i = 𝟙 B"
+
+[[input]]
+kind = "module"
+name = "unitary_iso"
+ref = "orthogonal-decomposition.unitary_iso"
+type = "Simple X → Simple Y → Nonempty (X ≅ Y) → ∃ i : X ≅ Y, i.IsUnitary"
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
+
+[[input]]
+kind = "module"
+name = "transpose_dagger"
+ref = "dual-half-braiding.transpose_dagger"
+type = "(transpose X' Y' f)† = transpose Y' X' f† for standard solutions"
+
+[[input]]
+kind = "module"
+name = "transpose_identities"
+ref = "spherical-trace.transpose"
+type = "the two mate identities of a transpose for standard solutions"
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = "trace Y Y' (g ≫ f) = trace X X' (f ≫ g) for standard solutions"
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = "0 ≤ traceForm X' f f, with equality only for f = 0"
+
+[[input]]
+kind = "module"
+name = "partial_left"
+ref = "spherical-trace.partial_left"
+type = "the trace on X ⊗ Y is the trace on Y of the partial trace"
+
+[[input]]
+kind = "module"
+name = "partial_right"
+ref = "spherical-trace.partial_right"
+type = "the trace on W ⊗ X' is the trace on W of the partial trace"
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = "IsStandard (X ⊗ Y) (Y' ⊗ X')"
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = "IsStandard X' X for the adjoint pairing"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "transpose"
+
+[[input]]
+kind = "definition"
+ref = "categorical-trace"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "additive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[output]]
+name = "representatives"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ (n : ℕ) (S S' : Fin n → C) (p : ∀ i, ExactPairing (S i) (S' i)),
+      (∀ i, Simple (S i)) ∧ (∀ i, @IsStandard C _ _ _ (S i) (S' i) (p i)) ∧
+      (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧ ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)'''
+statement = '''A unitary fusion category has a number $n$ and pairwise non-isomorphic simple objects $S_1,\dots,S_n$ with standard solutions of the conjugate equations such that every simple object is isomorphic to one of them.'''
+lean = "CategoryTheory.exists_standard_representatives"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)]
+    [∀ i, IsStandard (S i) (S' i)] (hS : ∀ i, Simple (S i))
+    (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
+    (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)) (X : C) :
+    ∃ (D : (Center.isUnitary C).FullSubcategory) (u : ∀ i, S i ⊗ (X ⊗ S' i) ⟶ D.obj.1)
+      (η : X ⟶ D.obj.1),
+      (∀ i, u i ≫ (u i)† = 𝟙 _) ∧ (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧
+      ∑ i, (u i)† ≫ u i = 𝟙 D.obj.1 ∧ η ≫ η† = 𝟙 X ∧
+      ∀ (z : Center C) (f : X ⟶ z.1), ∃! g : D.obj ⟶ z, η ≫ g.f = f'''
+statement = '''Let $\cat C$ be a unitary fusion category and let $S_1,\dots,S_n$ be pairwise non-isomorphic simple objects such that every simple object is isomorphic to one of them, with standard solutions of the conjugate equations for $S_i$ and $S_i'$ (\dref{standard-solution}). For every object $X$ there are an object $D$ of the unitary centre (\dref{unitary-centre}), morphisms $u_i\colon S_i\otimes(X\otimes S_i')\to FD$ with $\adj{u_i}u_i=\one$, $\adj{u_j}u_i=0$ for $i\ne j$ and $\sum_iu_i\adj{u_i}=\one$, and an isometry $\eta\colon X\to FD$ with the universal property: for every object $z$ of the Drinfeld centre and every $f\colon X\to Fz$ there is exactly one morphism $g\colon D\to z$ of the centre with $g\circ\eta=f$.'''
+lean = "CategoryTheory.Center.exists_induced"
+
+[[output]]
+name = "adjoint"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    (Center.forget C).IsRightAdjoint'''
+statement = '''The forgetful functor from the Drinfeld centre of a unitary fusion category $\cat C$ to $\cat C$ has a left adjoint.'''
+lean = "CategoryTheory.Center.isRightAdjoint_forget"
+
+[[output]]
+name = "unitary_adjoint"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ((Center.isUnitary C).ι ⋙ Center.forget C).IsRightAdjoint'''
+statement = '''The forgetful functor from the unitary centre of a unitary fusion category $\cat C$ to $\cat C$ has a left adjoint.'''
+lean = "CategoryTheory.Center.isRightAdjoint_ι_comp_forget"

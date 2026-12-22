@@ -1,0 +1,99 @@
+id = "induced-site"
+title = "The induced object of an object that contains the unit is a unit site"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L48"]
+source_files = ["research/universal-site.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.InducedSite"
+prover = ""
+reviewer = ""
+notes = '''The site of L48 §1: Y = F I(X) = ⊕ S X S* with X containing the unit. The vacancy comes from the adjunction as in the source: the morphism
+I(X) → 1 of the centre that corresponds to v^† : X → 1 is not zero, so its adjoint is a multiple of an isometry from the unit (positivity and End(1) = ℂ).
+The two unit copies are found in Y itself, so the power is 1; the source counts central units in D² instead, which it needs for growth of the central
+multiplicities. With n ≥ 2 the copies are 1 → S_i S_i' → S_i X S_i' for two different i, normalised; with n = 1 the hypothesis asks for two unit
+copies in X, as the source does with X = 1 ⊕ 1. The hypothesis hn holds for every X that contains the unit if n ≥ 2.
+Off the critical path of the neutral statement of L94 (ruling 2 of briefs/l94.md): the registered L94 names this site, the theorem holds for every
+unit site. Not covered here: exponential growth of all central multiplicities (L48 §1, second half) and the optimal grading support (L48 §2).'''
+
+[[input]]
+kind = "module"
+name = "induced"
+ref = "induced-half-braiding.exists"
+type = "∀ X, ∃ D u η, u orthonormal and complete, η isometry, universal property of η"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre-adjoint"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "additive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[output]]
+name = "vacancy"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {X : C} {D : (Center.isUnitary C).FullSubcategory} (η : X ⟶ D.obj.1)
+    (hη : ∀ f : X ⟶ 𝟙_ C, ∃ g : D.obj ⟶ 𝟙_ (Center C), η ≫ g.f = f)
+    (hX : ∃ f : X ⟶ 𝟙_ C, f ≠ 0) :
+    ∃ i : 𝟙_ (Center C) ⟶ D.obj, Center.IsCentralVacancy i'''
+statement = '''Let $\cat C$ be a unitary fusion category, $D$ an object of its unitary centre and $\eta\colon X\to FD$ a morphism such that every morphism $f\colon X\to\funit$ is $g\circ\eta$ for a morphism $g\colon D\to\funit$ of the centre. If there is a morphism $X\to\funit$ that is not zero, then $D$ has a central vacancy (\dref{central-vacancy}).'''
+lean = "CategoryTheory.Center.exists_isCentralVacancy_of_universal"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)]
+    [∀ i, IsStandard (S i) (S' i)] (hS : ∀ i, Simple (S i))
+    (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
+    (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)) (X : C) (v : 𝟙_ C ⟶ X)
+    (hv : v ≫ v† = 𝟙 _) (hn : 2 ≤ n ∨ ∃ w : Fin 2 → (𝟙_ C ⟶ X), IsUnitCopies w) :
+    ∃ (s : UnitSite C) (u : ∀ i, S i ⊗ (X ⊗ S' i) ⟶ s.obj.1) (η : X ⟶ s.obj.1), s.power = 1 ∧
+      (∀ i, u i ≫ (u i)† = 𝟙 _) ∧ (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧
+      ∑ i, (u i)† ≫ u i = 𝟙 s.obj.1 ∧ η ≫ η† = 𝟙 X ∧
+      ∀ (z : Center C) (f : X ⟶ z.1), ∃! g : s.obj ⟶ z, η ≫ g.f = f'''
+statement = '''Let $\cat C$ be a unitary fusion category and let $S_1,\dots,S_n$ be pairwise non-isomorphic simple objects such that every simple object is isomorphic to one of them, with standard solutions of the conjugate equations for $S_i$ and $S_i'$ (\dref{standard-solution}). Let $v\colon\funit\to X$ be an isometry, and suppose that $n\ge2$ or that $X$ has two orthonormal copies of the unit (\dref{unit-copies}). Then there is a unit site (\dref{unit-site}) with power $a=1$ whose lift $D$ is induced from $X$: there are morphisms $u_i\colon S_i\otimes(X\otimes S_i')\to FD$ with $\adj{u_i}u_i=\one$, $\adj{u_j}u_i=0$ for $i\ne j$ and $\sum_iu_i\adj{u_i}=\one$, and an isometry $\eta\colon X\to FD$ such that for every object $z$ of the Drinfeld centre and every $f\colon X\to Fz$ there is exactly one morphism $g\colon D\to z$ of the centre with $g\circ\eta=f$.'''
+lean = "CategoryTheory.Center.UnitSite.exists_induced"

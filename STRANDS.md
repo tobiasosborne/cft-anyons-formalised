@@ -403,6 +403,20 @@ Eight Opus orchestrators with two slots each, plan in `briefs/wave-christmas.md`
 hypotheses, examples, site. Lean runs in ten worker slots instead of six and up to 32 cores; the memory cap is unchanged (peak today 6.5 of
 38 GB). `cut-codes.toml` is split so that no file has two owners. Git now syncs loose objects to disk, because the crash left empty ones.
 
+Threads of this wave, for `t3_thread_send`:
+
+| Tranche | Thread id |
+|---|---|
+| words (was nets) | `thread:delegated-task:command%3Amcp%3Aec7f43ba-daac-4092-8e7b-85ad0c95d040%3Adelegate-task%3Aad41e8af-cb5f-463b-af72-cff48d8d3812` |
+| star (was clock) | `thread:delegated-task:command%3Amcp%3Aec7f43ba-daac-4092-8e7b-85ad0c95d040%3Adelegate-task%3A150ce9fd-fda0-4c8b-9b1b-eaca294bfb0f` |
+| law | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3Aac42fc2e-2d0b-4da8-8aad-4624b7754f3c` |
+| vacuum | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A00974b39-9032-4e16-a198-3cd9136df2dc` |
+| circuit | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A1b8323e4-a0db-4b89-9b30-eb70fa9ecbc3` |
+| hypotheses | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A326f346b-b2a9-4dac-812b-de8302675452` |
+| examples | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A822488ef-12be-4ab0-a81b-744f2fa4dd01` |
+| site | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A734e3441-719a-4f63-ba82-fef1effdde83` |
+| advisor | `12bb77be-a4a5-4b34-a58a-3529dd76d020` |
+
 12:10: work stopped (Tobias), everything in flight landed.
 - **Crash at 11:45.** The machine went down during a merge. Two automatic commits were lost and made again; no proof was lost.
 - **Verified since 11:32:** `scaling-limit-products`, `scaling-limit-vacuum`, `short-time-band` (d0f4904), `cut-change`,
