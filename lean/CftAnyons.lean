@@ -628,6 +628,7 @@ import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
+import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
 import CftAnyons.Results.Reconstruction.DominationInequality
