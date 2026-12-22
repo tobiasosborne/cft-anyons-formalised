@@ -264,21 +264,12 @@ theorem commute_placePair_placePair {i j k l : Fin n} (h : i ≠ j) (h' : k ≠ 
     (fun a ↦ (commute_place_placePair h hik.symm hjk.symm a S).symm)
     (fun a ↦ (commute_place_placePair h hil.symm hjl.symm a S).symm) T
 
-/-- A permutation of the slots moves placements. -/
-private theorem permUnitary_conj_place (σ : Equiv.Perm (Fin n)) (k : Fin n) (a : H →L[ℂ] H) :
-    (permUnitary (E := H) σ).conjStarAlgEquiv (place k a) = place (σ k) a := by
-  ext z
-  rw [LinearIsometryEquiv.conjStarAlgEquiv_apply_apply]
-  have := congrArg (fun S : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n ↦
-    S ((permUnitary (E := H) σ).symm z)) (permUnitary_place σ k a)
-  simpa using this
-
 /-- A permutation of the slots moves pair placements. `module: tensor-slot-extension.permute` -/
 theorem permUnitary_placePair (σ : Equiv.Perm (Fin n)) {i j : Fin n} (h : i ≠ j)
     (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
     (permUnitary (E := H) σ).conjStarAlgEquiv (placePair i j h T) =
       placePair (σ i) (σ j) (σ.injective.ne h) T := by
-  have hp := permUnitary_conj_place (H := H) σ
+  have hp := permUnitary_conj_place (E := H) σ
   have := eq_placePair (σ i) (σ j) (σ.injective.ne h)
     (φ := (StarAlgHom.ofClass ((permUnitary (E := H) σ).conjStarAlgEquiv)).comp (placePair i j h))
     fun a b ↦ by

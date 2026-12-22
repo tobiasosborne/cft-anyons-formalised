@@ -23,8 +23,6 @@ namespace CftAnyons
 
 local notation "T" => (2 * Real.pi)
 
-private theorem period_pos : 0 < T := by positivity
-
 /-- A double cone of the cylinder, as its preimage in the cover: the deck translates of an open box
 with both side lengths in `(0, 2π)`. `db: double-cone` -/
 def DoubleCone :=
@@ -72,7 +70,7 @@ end DoubleCone
 
 private theorem symm_exp (θ : ℝ) :
     netCayley.symm (Circle.exp θ) = circleTurnPoint (θ / T) := by
-  rw [circleTurnPoint, mul_div_cancel₀ _ period_pos.ne']
+  rw [circleTurnPoint, mul_div_cancel₀ _ Real.two_pi_pos.ne']
 
 private theorem exp_add_period (θ : ℝ) (k : ℤ) : Circle.exp (θ + T * k) = Circle.exp θ := by
   rw [Circle.exp_add, Circle.exp_two_pi_mul_int, mul_one]
@@ -85,22 +83,22 @@ private theorem symm_exp_mem_ofTurnIoo {a b θ : ℝ} (hab : a < b) (hb : b < a 
   constructor
   · rintro ⟨t, ht, he⟩
     obtain ⟨m, hm⟩ := Circle.exp_eq_exp.mp (netCayley.symm.injective he)
-    have h₁ := mul_lt_mul_of_pos_left ht.1 period_pos
-    have h₂ := mul_lt_mul_of_pos_left ht.2 period_pos
+    have h₁ := mul_lt_mul_of_pos_left ht.1 Real.two_pi_pos
+    have h₂ := mul_lt_mul_of_pos_left ht.2 Real.two_pi_pos
     refine ⟨-m, ?_, ?_⟩ <;> push_cast <;> linarith
   · rintro ⟨k, h₁, h₂⟩
     refine ⟨(θ + T * (-k : ℤ)) / T, ⟨?_, ?_⟩, by rw [← symm_exp, exp_add_period]⟩
-    · rw [lt_div_iff₀ period_pos]
+    · rw [lt_div_iff₀ Real.two_pi_pos]
       push_cast
       linarith
-    · rw [div_lt_iff₀ period_pos]
+    · rw [div_lt_iff₀ Real.two_pi_pos]
       push_cast
       linarith
 
 private theorem not_period_between {k m : ℤ} (h₁ : T * m < T * k) (h₂ : T * k < T * m + T) :
     False := by
-  have h₃ : (m : ℝ) < k := lt_of_mul_lt_mul_left h₁ period_pos.le
-  have h₄ : (k : ℝ) < m + 1 := lt_of_mul_lt_mul_left (by linarith) period_pos.le
+  have h₃ : (m : ℝ) < k := lt_of_mul_lt_mul_left h₁ Real.two_pi_pos.le
+  have h₄ : (k : ℝ) < m + 1 := lt_of_mul_lt_mul_left (by linarith) Real.two_pi_pos.le
   have h₅ : m < k := by exact_mod_cast h₃
   have h₆ : k < m + 1 := by exact_mod_cast h₄
   omega
@@ -109,7 +107,7 @@ private theorem setOf_uIcc_eq_cylinderLift (a b : ℝ) (hab : a < b) (hb : b < a
     {x : ℝ × ℝ | ∀ θ ∈ uIcc (-x.1) x.2,
       netCayley.symm (Circle.exp θ) ∈ ProperArc.ofTurnIoo a b hab hb} =
       cylinderLift (timeZeroDiamond (T * a) (T * b)) := by
-  have hlen : T * b < T * a + T := by linarith [mul_lt_mul_of_pos_left hb period_pos]
+  have hlen : T * b < T * a + T := by linarith [mul_lt_mul_of_pos_left hb Real.two_pi_pos]
   ext x
   simp only [mem_ofPred_eq, symm_exp_mem_ofTurnIoo]
   constructor
@@ -148,8 +146,8 @@ private theorem exists_box (I : ProperArc) :
   obtain ⟨a, b, ha, hab, hb, hI⟩ := I.turnArc_of_cut hp
   have hb' : b < a + 1 := by linarith
   obtain rfl : I = ProperArc.ofTurnIoo a b hab hb' := ProperArc.ext hI
-  have h₁ := mul_lt_mul_of_pos_left hab period_pos
-  have h₂ := mul_lt_mul_of_pos_left hb' period_pos
+  have h₁ := mul_lt_mul_of_pos_left hab Real.two_pi_pos
+  have h₂ := mul_lt_mul_of_pos_left hb' Real.two_pi_pos
   exact ⟨_, _, _, _, by linarith, by linarith, h₁, by linarith,
     setOf_uIcc_eq_cylinderLift a b hab hb'⟩
 
@@ -226,8 +224,8 @@ end ProperArc
 private theorem symm_exp_image_Ioo (p q : ℝ) :
     (fun θ : ℝ ↦ netCayley.symm (Circle.exp θ)) '' Ioo p q =
       circleTurnPoint '' Ioo (p / T) (q / T) := by
-  have h := image_mul_left_Ioo period_pos (p / T) (q / T)
-  rw [mul_div_cancel₀ _ period_pos.ne', mul_div_cancel₀ _ period_pos.ne'] at h
+  have h := image_mul_left_Ioo Real.two_pi_pos (p / T) (q / T)
+  rw [mul_div_cancel₀ _ Real.two_pi_pos.ne', mul_div_cancel₀ _ Real.two_pi_pos.ne'] at h
   rw [← h, image_image]
   rfl
 
@@ -246,9 +244,9 @@ noncomputable def leftArc (O : DoubleCone) : ProperArc :=
   ⟨(fun x : ℝ × ℝ ↦ netCayley.symm (Circle.exp x.2)) '' (O : Set (ℝ × ℝ)), by
     obtain ⟨pR, qR, pL, qL, hR, -, hL, hL', hO⟩ := O.exists_eq_cylinderLift
     rw [hO, image_snd_cylinderLift hR]
-    refine turnPoint_image_Ioo_proper (div_lt_div_of_pos_right hL period_pos) ?_
-    rw [div_add_one period_pos.ne']
-    exact div_lt_div_of_pos_right (by linarith) period_pos⟩
+    refine turnPoint_image_Ioo_proper (div_lt_div_of_pos_right hL Real.two_pi_pos) ?_
+    rw [div_add_one Real.two_pi_pos.ne']
+    exact div_lt_div_of_pos_right (by linarith) Real.two_pi_pos⟩
 
 /-- The underlying set of the left arc. `db: double-cone-left-arc` -/
 theorem coe_leftArc (O : DoubleCone) : (O.leftArc : Set (OnePoint ℝ)) =

@@ -11,6 +11,8 @@ public import CftAnyons.Defs.VacuumIntertwiner
 public import Mathlib.Topology.Instances.AddCircle.Real
 import CftAnyons.Defs.ShortArc
 import CftAnyons.Defs.TensorPlaceAll
+import CftAnyons.ForMathlib.AddCircleLift
+import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.Results.Nets.ArcGeneration
 import Mathlib.Algebra.Star.UnitaryStarAlgAut
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
@@ -36,35 +38,6 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-! ### Real lifts of cuts on the circle -/
 
-private theorem add_one_eq_zero {i : Fin n} (h : ¬i.val + 1 < n) : i + 1 = 0 := by
-  apply Fin.ext
-  rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-    show i.val + 1 = n by omega, Nat.mod_self]
-
-/-- The difference of the next cuts is the difference of the cuts `i + 1`. -/
-private theorem nextCut_sub_nextCut (x x' : Fin n → ℝ) (i : Fin n) :
-    nextCut x' i - nextCut x i = x' (i + 1) - x (i + 1) := by
-  unfold nextCut
-  split_ifs with h
-  · rfl
-  · rw [add_one_eq_zero h]; ring
-
-/-- Circle cuts are in cyclic order. -/
-private theorem lt_nextCut {x r : Fin n → ℝ} (hx : IsCircleCuts x r) (i : Fin n) :
-    x i < nextCut x i := by
-  linarith [hx.gap i, hx.pos i, hx.pos (i + 1)]
-
-/-- The gaps of cuts in cyclic order add up to one turn. -/
-private theorem sum_nextCut_sub (x : Fin n → ℝ) : ∑ i, (nextCut x i - x i) = 1 := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
-  have h₁ (j : Fin m) : nextCut x j.castSucc = x j.succ := by
-    rw [nextCut, ite_eq_left (by simp)]
-    exact congrArg x (Fin.ext (Fin.val_add_one_of_lt' (by simp)))
-  have h₂ : nextCut x (Fin.last m) = x 0 + 1 := by rw [nextCut, ite_eq_right (by simp)]
-  rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc (fun i ↦ nextCut x i), Fin.sum_univ_succ x, h₂]
-  simp only [h₁]
-  ring
-
 /-- With at least two cuts every gap is shorter than one turn. -/
 private theorem nextCut_sub_lt_one (hn : 2 ≤ n) {x : Fin n → ℝ} (hx : ∀ i, x i < nextCut x i)
     (i : Fin n) : nextCut x i - x i < 1 := by
@@ -74,16 +47,11 @@ private theorem nextCut_sub_lt_one (hn : 2 ≤ n) {x : Fin n → ℝ} (hx : ∀ 
   exact Finset.single_lt_sum hj (Finset.mem_univ i) (Finset.mem_univ j) (sub_pos.2 (hx j))
     fun k _ _ ↦ (sub_pos.2 (hx k)).le
 
-private theorem exists_int_of_coe_eq {s t : ℝ} (h : (s : UnitAddCircle) = t) :
-    ∃ c : ℤ, s = t + c := by
-  obtain ⟨c, hc⟩ := AddSubgroup.mem_zmultiples_iff.1 (QuotientAddGroup.eq.1 h.symm)
-  exact ⟨c, by rw [zsmul_eq_mul, mul_one] at hc; linarith⟩
-
 /-- Integer shifts of two neighbouring cuts are equal. -/
 private theorem shift_eq (hn : 2 ≤ n) {x x' : Fin n → ℝ} (hx : ∀ i, x i < nextCut x i)
     (hx' : ∀ i, x' i < nextCut x' i) {i : Fin n} {c d : ℤ} (hc : x' i = x i + c)
     (hd : x' (i + 1) = x (i + 1) + d) : d = c := by
-  have h := nextCut_sub_nextCut x x' i
+  have h := nextCut_eq_add x x' i
   have h₁ := nextCut_sub_lt_one hn hx i
   have h₂ := nextCut_sub_lt_one hn hx' i
   have h₃ : (d : ℝ) - c < 1 := by linarith [hx i]
@@ -97,7 +65,7 @@ private theorem shift_eq (hn : 2 ≤ n) {x x' : Fin n → ℝ} (hx : ∀ i, x i 
 theorem exists_int_shift {x x' : Fin n → ℝ} (hx : ∀ i, x i < nextCut x i)
     (hx' : ∀ i, x' i < nextCut x' i) (h : ∀ i, (x' i : UnitAddCircle) = x i) :
     ∃ c : ℤ, ∀ i, x' i = x i + c := by
-  choose c hc using fun i ↦ exists_int_of_coe_eq (h i)
+  choose c hc using fun i ↦ UnitAddCircle.exists_int_of_coe_eq (h i)
   have key (k : ℕ) (hk : k < n) : c ⟨k, hk⟩ = c 0 := by
     induction k with
     | zero => rfl
@@ -111,7 +79,7 @@ theorem exists_int_shift {x x' : Fin n → ℝ} (hx : ∀ i, x i < nextCut x i)
 private theorem image_Ioo_add_int {a b a' b' : ℝ} (c : ℤ) (ha : a' = a + c) (hb : b' = b + c) :
     circleTurnPoint '' Ioo a' b' = circleTurnPoint '' Ioo a b := by
   rw [ha, hb, ← image_add_const_Ioo, image_image]
-  exact image_congr fun t _ ↦ by simpa using circleTurnPoint_periodic.int_mul c t
+  exact image_congr fun t _ ↦ circleTurnPoint_add_int t c
 
 namespace CircleNet.IsPasted
 
@@ -126,39 +94,13 @@ theorem of_lift {x x' r : Fin n → ℝ} {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂
   refine ⟨hπ.family, fun i I hI ↦ hπ.core i I (hI.trans (image_Ioo_add_int c ?_ ?_).subset),
     fun i hi I hI ↦ hπ.middle i hi I (hI.trans (image_Ioo_add_int c ?_ ?_).subset)⟩
   · rw [hc]; ring
-  · linarith [nextCut_sub_nextCut x x' i, hc (i + 1)]
+  · linarith [nextCut_eq_add x x' i, hc (i + 1)]
   · rw [hc]; ring
   · rw [hc]; ring
 
 end CircleNet.IsPasted
 
 /-! ### Rotations -/
-
-omit [NeZero n] in
-/-- The tensor power of a unitary conjugates an operator on two copies by the tensor square. -/
-private theorem map_mul_placePair_mul_star {R : H →L[ℂ] H} (hR : R ∈ unitary (H →L[ℂ] H))
-    {i j : Fin n} (h : i ≠ j) (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
-    map n R * placePair i j h T * star (map n R) =
-      placePair i j h (HilbertTensor.map R R * T * star (HilbertTensor.map R R)) := by
-  let U : unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) := ⟨map n R, map_mem_unitary hR⟩
-  let Q : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) :=
-    ⟨HilbertTensor.map R R, HilbertTensor.map_mem_unitary hR hR⟩
-  let cU := Unitary.conjStarAlgAut ℂ (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) U
-  let cQ := Unitary.conjStarAlgAut ℂ (H ⊗̂ H →L[ℂ] H ⊗̂ H) Q
-  have hpl (k : Fin n) (a : H →L[ℂ] H) : cU (place k a) = place k (R * a * star R) :=
-    placeAll_mul_place_mul_star (fun _ : Fin n ↦ hR) k a
-  have hQ (a b : H →L[ℂ] H) :
-      cQ (HilbertTensor.map a b) = HilbertTensor.map (R * a * star R) (R * b * star R) := by
-    change HilbertTensor.map R R * _ * star (HilbertTensor.map R R) = _
-    rw [HilbertTensor.star_map]
-    exact HilbertTensor.ext_tmul fun x y ↦ by simp [mul_apply_eq_comp]
-  -- Conjugation back on the target of the right side has the values of the placement.
-  have key := eq_placePair i j h
-    (φ := (cU.symm.toStarAlgHom.comp (placePair i j h)).comp cQ.toStarAlgHom) fun a b ↦ by
-      change cU.symm (placePair i j h (cQ (HilbertTensor.map a b))) = _
-      rw [hQ, placePair_map, ← hpl, ← hpl, ← _root_.map_mul cU, StarAlgEquiv.symm_apply_apply]
-  have hT : cU.symm (placePair i j h (cQ T)) = placePair i j h T := DFunLike.congr_fun key T
-  exact (StarAlgEquiv.symm_apply_eq cU).1 hT |>.symm
 
 /-- A locally normal representation after a normal star homomorphism that takes one local algebra
 into another. -/
@@ -226,7 +168,7 @@ theorem rotate {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant
       φ a ∈ A.algebras (mobiusRot (2 * Real.pi * -u) • I) :=
     (hR.covariant (-u) I).subset ⟨a, ha, by rw [hinv]; rfl⟩
   have hnext (i : Fin n) : nextCut (fun i ↦ x i + u) i = nextCut x i + u := by
-    linarith [nextCut_sub_nextCut x (fun i ↦ x i + u) i]
+    linarith [nextCut_eq_add x (fun i ↦ x i + u) i]
   have hfam : A.IsLocallyNormalFamily univ
       fun I a ↦ π (mobiusRot (2 * Real.pi * -u) • I) (φ a) := by
     refine ⟨fun I _ ↦ isLocallyNormalRep_comp (h.family.rep _ (mem_univ _)) φ ?_ (hmem I),
@@ -242,7 +184,7 @@ theorem rotate {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant
     exact (placeAll_mul_place_mul_star (fun _ : Fin n ↦ (R u).2) i (φ a)).trans
       (congrArg _ (hback a))
   · rw [h.middle i hi _ (rot_smul_subset (by ring) (by ring) hI) _ (hmem I a ha)]
-    refine (map_mul_placePair_mul_star (R u).2 hi _).trans (congrArg _ ?_)
+    refine (placeAll_mul_placePair_mul_star (fun _ : Fin n ↦ (R u).2) hi _).trans (congrArg _ ?_)
     -- Both sides agree on the vectors `W' i (R u ξ)`.
     ext z
     obtain ⟨η, rfl⟩ := (W' i).surjective z
@@ -271,46 +213,6 @@ end CircleNet.IsPasted
 
 /-! ### Locality in the cuts -/
 
-/-- An arc that misses the ends of all middles lies in a core or in a middle. -/
-private theorem exists_core_or_middle (hn : 2 ≤ n) {x r : Fin n → ℝ} (hx : IsCircleCuts x r)
-    {I : ProperArc} (hm : ∀ i, circleTurnPoint (x i - r i) ∉ I)
-    (hp : ∀ i, circleTurnPoint (x i + r i) ∉ I) :
-    ∃ i, (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1)) ∨
-      (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i - r i) (x i + r i) := by
-  have hend (i : Fin n) : circleTurnPoint (nextCut x i - r (i + 1)) ∉ I := by
-    have h := nextCut_sub_one x (i + 1)
-    rw [add_sub_cancel_right] at h
-    rcases h with h | h <;> rw [h]
-    · exact hm (i + 1)
-    · rw [add_sub_right_comm, circleTurnPoint_periodic]
-      exact hm (i + 1)
-  obtain ⟨p, hpI⟩ := I.isConnected.nonempty
-  obtain ⟨t₀, rfl⟩ := circleTurnPoint_surjective p
-  obtain ⟨t, ht, he⟩ := circleTurnPoint_periodic.exists_mem_Ico zero_lt_one t₀ (x 0 - r 0)
-  rw [he] at hpI
-  -- The last middle that begins before `t`.
-  obtain ⟨i, hi, hmax⟩ := Finset.exists_max_image (Finset.univ.filter fun i ↦ x i - r i ≤ t)
-    (fun i : Fin n ↦ i.val) ⟨0, by simpa using ht.1⟩
-  have hi : x i - r i ≤ t := by simpa using hi
-  have hlt : t < nextCut x i - r (i + 1) := by
-    by_cases h : i.val + 1 < n
-    · rw [nextCut, ite_eq_left h]
-      by_contra hge
-      have := hmax (i + 1) (by simpa using not_lt.mp hge)
-      rw [Fin.val_add_one_of_lt' h] at this
-      omega
-    · rw [nextCut, ite_eq_right h, add_one_eq_zero h]
-      linarith [ht.2]
-  have hr := hx.pos i
-  refine ⟨i, ?_⟩
-  rcases lt_trichotomy t (x i + r i) with h | rfl | h
-  · exact Or.inr (ProperArc.le_ofTurnIoo_of_mem (by linarith) (by linarith [hx.small i]) (hm i)
-      (hp i) ⟨lt_of_le_of_ne hi (by rintro rfl; exact hm i hpI), h⟩ hpI)
-  · exact absurd hpI (hp i)
-  · have hlen := nextCut_sub_lt_one hn (lt_nextCut hx) i
-    exact Or.inl (ProperArc.le_ofTurnIoo_of_mem (hx.gap i)
-      (by linarith [hx.pos (i + 1)]) (hp i) (hend i) ⟨h, hlt⟩ hpI)
-
 namespace CircleNet.IsPasted
 
 /-- Two pasted representations of a strongly additive net agree on an arc if their data agree at the
@@ -327,10 +229,6 @@ theorem eqOn_of_near (hA : A.IsStronglyAdditive) (hn : 2 ≤ n)
         (x' (i + 1) : UnitAddCircle) = x (i + 1) ∧ r' (i + 1) = r (i + 1) ∧
           W' (i + 1) = W (i + 1)) :
     EqOn (π' I) (π I) (A.algebras I) := by
-  have hne (i : Fin n) : i - 1 ≠ i := fun hi ↦ by
-    have h₁ := congrArg Fin.val (sub_eq_self.1 hi)
-    rw [Fin.coe_ofNat_eq_mod, Fin.val_zero, Nat.mod_eq_of_lt hn] at h₁
-    exact one_ne_zero h₁
   -- The arc meets cell `i` with its two middles if a subarc lies in a part of it.
   have hnear {I₀ : ProperArc} (hI₀ : I₀ ≤ I) {i : Fin n} {a b : ℝ} (ha : x i - r i ≤ a)
       (hb : b ≤ nextCut x i + r (i + 1))
@@ -345,21 +243,22 @@ theorem eqOn_of_near (hA : A.IsStronglyAdditive) (hn : 2 ≤ n)
   rw [disjoint_union_right] at hF
   rw [← h'.family.compatible I₀ (mem_univ _) I (mem_univ _) hI₀ a ha,
     ← h.family.compatible I₀ (mem_univ _) I (mem_univ _) hI₀ a ha]
-  obtain ⟨i, hc | hm⟩ := exists_core_or_middle hn hx (I := I₀)
+  obtain ⟨i, hc | hm⟩ := hx.exists_core_or_middle (I := I₀)
     (fun i hi ↦ disjoint_left.1 hF.1 hi ⟨i, rfl⟩) (fun i hi ↦ disjoint_left.1 hF.2 hi ⟨i, rfl⟩)
   · obtain ⟨⟨hxi, hri, -⟩, hxi', hri', -⟩ := hI i (hnear hI₀
       (by linarith [hx.pos i]) (by linarith [hx.pos (i + 1)]) hc)
-    obtain ⟨c, hc₁⟩ := exists_int_of_coe_eq hxi
-    obtain ⟨d, hd⟩ := exists_int_of_coe_eq hxi'
-    obtain rfl := shift_eq hn (lt_nextCut hx) (lt_nextCut hx') hc₁ hd
+    obtain ⟨c, hc₁⟩ := UnitAddCircle.exists_int_of_coe_eq hxi
+    obtain ⟨d, hd⟩ := UnitAddCircle.exists_int_of_coe_eq hxi'
+    obtain rfl := shift_eq hn hx.lt_nextCut hx'.lt_nextCut hc₁ hd
     rw [h.core i I₀ hc a ha, h'.core i I₀ (hc.trans (image_Ioo_add_int d ?_ ?_).superset) a ha]
     · rw [hc₁, hri]; ring
-    · rw [hri']; linarith [nextCut_sub_nextCut x x' i]
+    · rw [hri']; linarith [nextCut_eq_add x x' i]
   · obtain ⟨⟨hxi, hri, hWi⟩, -⟩ := hI i (hnear hI₀ le_rfl
       (by linarith [hx.gap i, hx.pos (i + 1)]) hm)
-    obtain ⟨c, hc⟩ := exists_int_of_coe_eq hxi
-    rw [h.middle i (hne i) I₀ hm a ha,
-      h'.middle i (hne i) I₀ (hm.trans (image_Ioo_add_int c ?_ ?_).superset) a ha, hWi]
+    obtain ⟨c, hc⟩ := UnitAddCircle.exists_int_of_coe_eq hxi
+    have hi := Fin.sub_one_ne_self hn i
+    rw [h.middle i hi I₀ hm a ha,
+      h'.middle i hi I₀ (hm.trans (image_Ioo_add_int c ?_ ?_).superset) a ha, hWi]
     · rw [hc, hri]; ring
     · rw [hc, hri]; ring
 

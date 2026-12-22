@@ -9,6 +9,7 @@ public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.LocalRigidity
 public import CftAnyons.Defs.PastedRepresentation
 public import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.ShortArcExtension
@@ -56,10 +57,8 @@ private theorem exists_cell_off_infty {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
       intro hm
       have h := ih (by omega)
       constructor <;> linarith [gap m hm, hx.pos ⟨m, by omega⟩, hx.pos ⟨m + 1, hm⟩]
-  have hl : (⟨n - 1, by omega⟩ + 1 : Fin n) = 0 := by
-    apply Fin.ext
-    rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-      show n - 1 + 1 = n by omega, Nat.mod_self]
+  have hl : (⟨n - 1, by omega⟩ + 1 : Fin n) = 0 :=
+    Fin.add_one_eq_zero_of_not_lt (by simp only; omega)
   have hnl : nextCut x ⟨n - 1, by omega⟩ = x 0 + 1 := by
     rw [nextCut, ite_eq_right (by simp only; omega)]
   have glast := hx.gap ⟨n - 1, by omega⟩

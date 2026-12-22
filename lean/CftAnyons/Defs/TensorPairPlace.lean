@@ -306,6 +306,11 @@ theorem isNormalOn_placePair (i j : Fin n) (h : i ≠ j) :
     placePair i j h (HilbertTensor.map a b) = place i a * place j b :=
   (exists_placePair h).choose_spec.2.1 a b
 
+/-- The placement depends only on the two slots. `db: tensor-pair-place` -/
+theorem placePair_congr {i i' j j' : Fin n} (hi : i = i') (hj : j = j') (h : i ≠ j) (h' : i' ≠ j')
+    (T : E ⊗̂ E →L[ℂ] E ⊗̂ E) : placePair i j h T = placePair i' j' h' T := by
+  subst hi hj; rfl
+
 /-- An operator that commutes with `M` in slot `i` and with `N` in slot `j` commutes with the
 placement of every member of the von Neumann tensor product of `M` and `N`.
 `db: tensor-pair-place` -/

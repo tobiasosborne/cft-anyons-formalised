@@ -5,7 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.Defs.CircleCuts
+public import CftAnyons.Defs.PastedRepresentation
 public import CftAnyons.Defs.ShortArc
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Data.Fintype.Lattice
@@ -24,63 +24,7 @@ namespace CftAnyons
 
 variable {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
 
-/-- The next cut is the cut `i + 1` up to a full turn. `db: next-cut` -/
-theorem nextCut_eq_or (x : Fin n → ℝ) (i : Fin n) :
-    nextCut x i = x (i + 1) ∨ nextCut x i = x (i + 1) + 1 := by
-  simpa using nextCut_sub_one x (i + 1)
-
-/-- Two turns with the same point of the circle differ by an integer. `db: circle-turn-point` -/
-theorem exists_int_of_circleTurnPoint_eq {s t : ℝ} (h : circleTurnPoint s = circleTurnPoint t) :
-    ∃ k : ℤ, s = t + k := by
-  refine ⟨-⌊t - s⌋, ?_⟩
-  have hper := circleTurnPoint_periodic.int_mul (-⌊t - s⌋) t
-  have h₀ := Int.floor_le (t - s)
-  have h₁ := Int.lt_floor_add_one (t - s)
-  have := circleTurnPoint_injOn_Ico s ⟨le_rfl, by linarith⟩
-    (x₂ := t + (-⌊t - s⌋ : ℤ) * 1) ⟨by push_cast; linarith, by push_cast; linarith⟩
-    (by rw [hper, h])
-  simpa using this
-
 namespace IsCircleCuts
-
-/-! ### The order of the ends -/
-
-/-- A core ends before every later middle begins. `db: circle-cuts` -/
-theorem core_le (hx : IsCircleCuts x r) {i j : Fin n} (hij : i < j) :
-    nextCut x i - r (i + 1) ≤ x j - r j := by
-  obtain ⟨j, hj⟩ := j
-  induction j with
-  | zero => exact absurd hij (Nat.not_lt_zero _)
-  | succ k ih =>
-    let k' : Fin n := ⟨k, by omega⟩
-    have hk : k' + 1 = ⟨k + 1, hj⟩ := Fin.ext (Fin.val_add_one_of_lt' hj)
-    have hc : nextCut x k' - r (k' + 1) = x ⟨k + 1, hj⟩ - r ⟨k + 1, hj⟩ := by
-      rw [nextCut, ite_eq_left (by exact hj), hk]
-    rcases (Nat.lt_succ_iff_lt_or_eq.1 hij : i.val < k ∨ i.val = k) with h | h
-    · linarith [ih (by omega) h, hx.gap k', hx.pos k']
-    · rw [show i = k' from Fin.ext h, hc]
-
-/-- Every middle begins after the middle of the cut `0` begins. `db: circle-cuts` -/
-theorem zero_le (hx : IsCircleCuts x r) (i : Fin n) : x 0 - r 0 ≤ x i - r i := by
-  rcases eq_or_ne i 0 with rfl | h
-  · rfl
-  · linarith [hx.core_le (Fin.pos_iff_ne_zero.2 h), hx.gap 0, hx.pos 0]
-
-/-- Every core ends before the middle of the cut `0` begins again. `db: circle-cuts` -/
-theorem core_le_turn (hx : IsCircleCuts x r) (i : Fin n) :
-    nextCut x i - r (i + 1) ≤ x 0 - r 0 + 1 := by
-  have hn := NeZero.pos n
-  let l : Fin n := ⟨n - 1, by omega⟩
-  have hl : l + 1 = 0 := by
-    apply Fin.ext
-    rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-      show l.val + 1 = n from Nat.sub_add_cancel hn, Nat.mod_self]
-  have hc : nextCut x l - r (l + 1) = x 0 - r 0 + 1 := by
-    rw [nextCut, ite_eq_right (by change ¬n - 1 + 1 < n; omega), hl]
-    ring
-  rcases (show i.val < n - 1 ∨ i.val = n - 1 by omega) with h | h
-  · linarith [hx.core_le (show i < l from h), hx.gap l, hx.pos l]
-  · rw [show i = l from Fin.ext h, hc]
 
 /-! ### Cores and middles are disjoint -/
 
@@ -129,47 +73,6 @@ theorem disjoint_core_middle (hx : IsCircleCuts x r) (i j : Fin n) :
   · linarith [hx.core_le h, hx.gap j, hj.2, hi.1, hx.pos i]
 
 /-! ### Arcs that miss the ends of the middles -/
-
-/-- An arc that misses the ends of all middles lies in a core or in a middle.
-`module: pasted-representation.unique` -/
-theorem exists_core_or_middle (hx : IsCircleCuts x r) {I : ProperArc}
-    (hm : ∀ i, circleTurnPoint (x i - r i) ∉ I) (hp : ∀ i, circleTurnPoint (x i + r i) ∉ I) :
-    ∃ i, (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1)) ∨
-      (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i - r i) (x i + r i) := by
-  have hend (i : Fin n) : circleTurnPoint (nextCut x i - r (i + 1)) ∉ I := by
-    rcases nextCut_eq_or x i with h | h <;> rw [h]
-    · exact hm (i + 1)
-    · rw [add_sub_right_comm, circleTurnPoint_periodic]
-      exact hm (i + 1)
-  obtain ⟨p, hpI⟩ := I.isConnected.nonempty
-  obtain ⟨t₀, rfl⟩ := circleTurnPoint_surjective p
-  obtain ⟨t, ht, he⟩ := circleTurnPoint_periodic.exists_mem_Ico zero_lt_one t₀ (x 0 - r 0)
-  rw [he] at hpI
-  -- The last middle that begins before `t`.
-  obtain ⟨i, hi, hmax⟩ := Finset.exists_max_image (Finset.univ.filter fun i ↦ x i - r i ≤ t)
-    (fun i : Fin n ↦ i.val) ⟨0, by simpa using ht.1⟩
-  have hi : x i - r i ≤ t := by simpa using hi
-  have hlt : t < nextCut x i - r (i + 1) := by
-    by_cases h : i.val + 1 < n
-    · rw [nextCut, ite_eq_left h]
-      by_contra hge
-      have := hmax (i + 1) (by simpa using not_lt.mp hge)
-      rw [Fin.val_add_one_of_lt' h] at this
-      omega
-    · have h₀ : i + 1 = 0 := by
-        apply Fin.ext
-        rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-          show i.val + 1 = n by omega, Nat.mod_self]
-      rw [nextCut, ite_eq_right h, h₀]
-      linarith [ht.2]
-  have hr := hx.pos i
-  refine ⟨i, ?_⟩
-  rcases lt_trichotomy t (x i + r i) with h | rfl | h
-  · exact Or.inr (ProperArc.le_ofTurnIoo_of_mem (by linarith) (by linarith [hx.small i]) (hm i)
-      (hp i) ⟨lt_of_le_of_ne hi (by rintro rfl; exact hm i hpI), h⟩ hpI)
-  · exact absurd hpI (hp i)
-  · exact Or.inl (ProperArc.le_ofTurnIoo_of_mem (hx.gap i)
-      (by linarith [hx.core_le_turn i, hx.zero_le i]) (hp i) (hend i) ⟨h, hlt⟩ hpI)
 
 /-- An arc around the cut `i` that misses the ends of its middle lies in the middle or in a
 shoulder, and the shoulders lie in the two cores next to the cut.

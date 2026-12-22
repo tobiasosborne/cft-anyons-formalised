@@ -40,10 +40,6 @@ theorem cellBin_halves (n : ℕ) [NeZero n] [NeZero (2 * n)] (p : ZMod n) :
   congr 2 <;> (push_cast; field_simp)
   ring
 
-private theorem turnPoint_periodic : Function.Periodic circleTurnPoint 1 := by
-  intro t
-  simp [circleTurnPoint, mul_add, Circle.exp_add]
-
 /-- Every proper arc contains the closure of a cell for all sufficiently fine rings.
 `db: cell-arc` -/
 theorem exists_cellArc_compactlyInside (J : ProperArc) {n : ℕ → ℕ} [∀ k, NeZero (n k)]
@@ -58,7 +54,7 @@ theorem exists_cellArc_compactlyInside (J : ProperArc) {n : ℕ → ℕ} [∀ k,
     exact netCayley.symm_apply_apply p
   let t := Int.fract s
   have ht : circleTurnPoint t ∈ J := by
-    have he := turnPoint_periodic.sub_int_mul_eq (x := s) ⌊s⌋
+    have he := circleTurnPoint_periodic.sub_int_mul_eq (x := s) ⌊s⌋
     have ht' : circleTurnPoint t = p := by
       simpa only [t, Int.fract, mul_one, hs] using he
     rwa [ht']

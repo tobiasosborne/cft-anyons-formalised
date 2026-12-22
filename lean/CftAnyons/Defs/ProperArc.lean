@@ -127,7 +127,9 @@ theorem eq_ofIoo_of_infty_mem_interior_compl (I : ProperArc)
   obtain ⟨a, b, hab, h⟩ := eq_boundedInterval_of_infty I hinfty
   exact ⟨a, b, hab, ProperArc.ext (h.trans (coe_ofIoo a b hab).symm)⟩
 
-private theorem closure_affineInterval {a b : ℝ} (hab : a < b) :
+/-- The closure of a bounded real interval in the circle is the closed interval.
+`db: net-affine-interval` -/
+theorem closure_image_coe_Ioo {a b : ℝ} (hab : a < b) :
     closure (((↑) : ℝ → OnePoint ℝ) '' Ioo a b) = ((↑) : ℝ → OnePoint ℝ) '' Icc a b := by
   rw [← closure_Ioo hab.ne]
   apply subset_antisymm _
@@ -138,7 +140,7 @@ private theorem closure_affineInterval {a b : ℝ} (hab : a < b) :
 
 private theorem affineInterval_regular {a b : ℝ} (hab : a < b) :
     interior (closure (((↑) : ℝ → OnePoint ℝ) '' Ioo a b)) = ((↑) : ℝ → OnePoint ℝ) '' Ioo a b := by
-  rw [closure_affineInterval hab, ← interior_Icc]
+  rw [closure_image_coe_Ioo hab, ← interior_Icc]
   apply subset_antisymm _ (OnePoint.isOpenMap_coe.image_interior_subset _)
   intro x hx
   obtain ⟨y, hy, rfl⟩ := interior_subset hx
@@ -164,7 +166,7 @@ private theorem affineInterval_compl_connected {a b : ℝ} (hab : a < b) :
     (hs.image f OnePoint.continuous_coe.continuousOn).subset_closure
       (subset_insert _ _) (insert_subset hinfty subset_closure)
   have he : (closure (f '' Ioo a b))ᶜ = insert ∞ (f '' Iio a) ∪ insert ∞ (f '' Ioi b) := by
-    rw [closure_affineInterval hab]
+    rw [closure_image_coe_Ioo hab]
     ext p
     induction p using OnePoint.rec with
     | infty => simp [f]

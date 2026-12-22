@@ -9,6 +9,7 @@ public import CftAnyons.Defs.CircleCuts
 public import CftAnyons.Defs.CutLaw
 public import CftAnyons.Defs.CutLetters
 import CftAnyons.ForMathlib.AddCircleGridProduct
+import CftAnyons.ForMathlib.AddCircleLift
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Tactic.FieldSimp
@@ -33,36 +34,16 @@ namespace CftAnyons
 /-- A point of the circle at distance less than `ε` to zero has a lift in `(-ε, ε)`. -/
 private theorem exists_lift_abs_lt {u : UnitAddCircle} {ε : ℝ} (h : ‖u‖ < ε) :
     ∃ δ : ℝ, (δ : UnitAddCircle) = u ∧ |δ| < ε := by
-  obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective u
-  refine ⟨a - round a, ?_, (UnitAddCircle.norm_eq (x := a)) ▸ h⟩
-  have h₀ : ((round a : ℝ) : UnitAddCircle) = 0 :=
-    (AddCircle.coe_eq_zero_iff (1 : ℝ)).2 ⟨round a, by simp⟩
-  rw [AddCircle.coe_sub, h₀, sub_zero]
+  obtain ⟨δ, hδ, hδ'⟩ := UnitAddCircle.exists_lift_abs_eq u
+  exact ⟨δ, hδ, hδ'.trans_lt h⟩
 
 private theorem coe_nextCut_sub {n : ℕ} [NeZero n] {x : Fin n → UnitAddCircle} {y : Fin n → ℝ}
     (hy : ∀ i, (y i : UnitAddCircle) = x i) (i : Fin n) :
     ((nextCut y i - y i : ℝ) : UnitAddCircle) = x (i + 1) - x i := by
-  rw [AddCircle.coe_sub, hy, nextCut]
-  split_ifs with h
-  · rw [hy]
-  · have h₀ : i + 1 = 0 := by
-      apply Fin.ext
-      rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-        show i.val + 1 = n by omega, Nat.mod_self]
-    rw [AddCircle.coe_add_period, hy, h₀]
+  rw [AddCircle.coe_sub, coe_nextCut, hy, hy]
 
 private theorem evenLabel_zero {n : ℕ} [NeZero n] : evenLabel (0 : Fin n) = 0 :=
   Fin.ext (by rw [val_evenLabel, Fin.val_zero, Fin.val_zero])
-
-private theorem nextCut_interleave_evenLabel {n : ℕ} [NeZero n] (x y : Fin n → ℝ) (i : Fin n) :
-    nextCut (interleave x y) (evenLabel i) = y i := by
-  rw [nextCut, ite_eq_left (by rw [val_evenLabel]; omega), evenLabel_add_one, interleave_oddLabel]
-
-private theorem nextCut_interleave_oddLabel {n : ℕ} [NeZero n] (x y : Fin n → ℝ) (i : Fin n) :
-    nextCut (interleave x y) (oddLabel i) = nextCut x i := by
-  rw [nextCut, nextCut, oddLabel_add_one, interleave_evenLabel, ← evenLabel_zero,
-    interleave_evenLabel, val_oddLabel]
-  exact if_congr (by omega) rfl rfl
 
 section gaps
 
@@ -132,7 +113,7 @@ private theorem gaps_step {N : ℕ} [NeZero N] {z : Fin (2 * N) → UnitAddCircl
     · rw [interleave_evenLabel, hY]
     · rw [interleave_oddLabel, hδ]
   · rw [← evenLabel_zero, interleave_evenLabel]
-  · rw [nextCut_interleave_evenLabel, nextCut_interleave_oddLabel, interleave_evenLabel,
+  · rw [CircleNet.nextCut_evenLabel, CircleNet.nextCut_oddLabel, interleave_evenLabel,
       interleave_oddLabel]
     have h := abs_lt.1 (hδ' i)
     exact ⟨abs_lt.2 ⟨by linarith, by linarith⟩, abs_lt.2 ⟨by linarith, by linarith⟩⟩

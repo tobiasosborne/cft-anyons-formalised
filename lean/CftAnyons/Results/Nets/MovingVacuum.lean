@@ -6,10 +6,11 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.MovingVacuum
+import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.GridCutLaw
+import CftAnyons.Results.Nets.MovingVacuum.Moves
 import CftAnyons.Results.Nets.PastedLocality
-import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.TensorSlotExtension
 import CftAnyons.Results.Nets.TransitionGateRules
@@ -42,50 +43,12 @@ open HilbertTensorPow
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
 
-/-! ### Cuts and their lifts -/
-
-section lifts
-
-variable {n : ℕ} [NeZero n]
-
-/-- Every point of the circle has a lift with the same distance to zero. -/
-private theorem exists_lift_abs_eq (u : UnitAddCircle) :
-    ∃ δ : ℝ, (δ : UnitAddCircle) = u ∧ |δ| = ‖u‖ := by
-  obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective u
-  refine ⟨a - round a, ?_, (UnitAddCircle.norm_eq (x := a)).symm⟩
-  have h₀ : ((round a : ℝ) : UnitAddCircle) = 0 :=
-    (AddCircle.coe_eq_zero_iff (1 : ℝ)).2 ⟨round a, by simp⟩
-  rw [AddCircle.coe_sub, h₀, sub_zero]
-
-private theorem sub_one_ne (hn : 2 ≤ n) (i : Fin n) : i - 1 ≠ i := fun h ↦ by
-  have h₁ := congrArg Fin.val (sub_eq_self.1 h)
-  rw [Fin.coe_ofNat_eq_mod, Fin.val_zero, Nat.mod_eq_of_lt hn] at h₁
-  exact one_ne_zero h₁
-
-/-- Displaced cuts have displaced next cuts, also at the seam. -/
-private theorem nextCut_eq_add (x x' : Fin n → ℝ) (i : Fin n) :
-    nextCut x' i = nextCut x i + (x' (i + 1) - x (i + 1)) := by
-  unfold nextCut
-  split_ifs with h
-  · ring
-  · have h₀ : i + 1 = 0 := Fin.ext (by
-      rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-        show i.val + 1 = n by omega, Nat.mod_self])
-    rw [h₀]; ring
-
-private theorem IsCircleCuts.lt_nextCut {x r : Fin n → ℝ} (h : IsCircleCuts x r) (i : Fin n) :
-    x i < nextCut x i := by
-  linarith [h.gap i, h.pos i, h.pos (i + 1)]
-
-omit [NeZero n] in
-private theorem interleave_even_odd {α : Type*} (f : Fin (2 * n) → α) :
+private theorem interleave_even_odd {n : ℕ} {α : Type*} (f : Fin (2 * n) → α) :
     interleave (fun i ↦ f (evenLabel i)) (fun i ↦ f (oddLabel i)) = f := by
   funext l
   obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ := eq_evenLabel_or_oddLabel l
   · rw [interleave_evenLabel]
   · rw [interleave_oddLabel]
-
-end lifts
 
 namespace MovingVacuumData
 
@@ -141,7 +104,7 @@ theorem exists_lift (k : ℕ) {x x' : Fin (cutCount D.m k) → UnitAddCircle}
         2 ^ k * (nextCut y i - y i) < 5 / 64 := by
   obtain ⟨y, hy, hy₀, hgap⟩ :=
     exists_lift_of_cutLaw_ne_zero D.ξ_zero D.q_pos D.le_gap D.gap_lt k hx s hs
-  choose δ hδ hδ' using fun i ↦ exists_lift_abs_eq (x' i - x i)
+  choose δ hδ hδ' using fun i ↦ UnitAddCircle.exists_lift_abs_eq (x' i - x i)
   have hδ₁ (i) : |δ i| ≤ cutRadius D.q (k + 1) := (hδ' i).trans_le (hxx' i)
   have hq := D.q_real_pos
   have e₁ : 3 / (4 * (D.q : ℝ)) = 3 / 4 * (1 / D.q) := by field_simp
@@ -174,47 +137,6 @@ theorem exists_lift (k : ℕ) {x x' : Fin (cutCount D.m k) → UnitAddCircle}
     beta_reduce at h'
     linarith [lt_of_mul_lt_mul_left h hP.le, abs_le.1 (hδ₁ i), abs_le.1 (hδ₁ (i + 1))]
 
-/-! ### Change of the lifts -/
-
-/-- An intertwiner for one pasted representation at some lifts of the cuts is one for every pasted
-representation at all lifts, and there is one at all lifts. -/
-private theorem intertwiner_of_lift (hA : A.IsStronglyAdditive) {n : ℕ} [NeZero n] (hn : 2 ≤ n)
-    {y w r : Fin n → ℝ} (hy : IsCircleCuts y r) (hw : IsCircleCuts w r)
-    (h : ∀ i, (w i : UnitAddCircle) = y i) {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
-    {J : H →L[ℂ] HilbertTensorPow H n}
-    (hJ : ∃ π, A.IsPasted y r W π ∧ A.IsVacuumIntertwiner π J) :
-    (∃ π, A.IsPasted w r W π) ∧ ∀ π, A.IsPasted w r W π → A.IsVacuumIntertwiner π J := by
-  obtain ⟨π₀, h₀, hJ⟩ := hJ
-  have h₁ := h₀.of_lift hy.lt_nextCut hw.lt_nextCut h
-  refine ⟨⟨π₀, h₁⟩, fun π hπ I a ha ↦ ?_⟩
-  rw [hπ.eqOn hA hn hw h₁ I ha]
-  exact hJ I a ha
-
-/-- One pass of moves carries an intertwiner at the old cuts to one at the new cuts. -/
-private theorem intertwiner_moveGates (hA : A.IsStronglyAdditive) {n : ℕ} [NeZero n] (hn : 2 ≤ n)
-    {x r x' : Fin n → ℝ} {ρ : ℝ} (hx : IsCircleCuts x r) {V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
-    (hV : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (V i))
-    (h₀ : 0 < ρ) (h₁ : ρ < 1 / 8) (hV' : ∀ i, A.IsTwoCopyTransition (x' i) ρ h₀ h₁ (V' i))
-    (hn' : ∀ i, |x' i - x i| + ρ ≤ r i)
-    (hs : ∀ i j l, nextCut x i - x i + r j + |x' l - x l| ≤ 1 / 8)
-    {J : H →L[ℂ] HilbertTensorPow H n}
-    (hJ : ∃ π, A.IsPasted x r V π ∧ A.IsVacuumIntertwiner π J) :
-    ∃ π, A.IsPasted x' (fun _ ↦ ρ) V' π ∧ A.IsVacuumIntertwiner π ((moveGates V V').val ∘L J) := by
-  obtain ⟨π, hπ, hJ⟩ := hJ
-  have hs' (i j) : nextCut x i - x i + r j ≤ 1 / 8 :=
-    (le_add_of_nonneg_right (abs_nonneg _)).trans (hs i j i)
-  obtain ⟨-, hG, hπ'⟩ := hπ.change_all hA hx hV (fun _ ↦ h₀) (fun _ ↦ h₁)
-    (fun i ↦ by linarith [hn' i, neg_abs_le (x' i - x i)])
-    (fun i ↦ by linarith [hn' i, le_abs_self (x' i - x i)])
-    (fun i ↦ by linarith [hs' i i])
-    (fun i ↦ by
-      rw [nextCut_eq_add x]
-      linarith [hs i i (i + 1), le_abs_self (x' (i + 1) - x (i + 1))])
-    (fun i ↦ by linarith [hs' i (i + 1)])
-    (fun i ↦ by linarith [hs i (i + 1) i, neg_abs_le (x' i - x i)])
-    hV' (sub_one_ne hn) (moveGates_val V V' (sub_one_ne hn))
-  exact ⟨_, hπ', CircleNet.intertwiner_conj hG hJ⟩
-
 /-! ### Stage zero -/
 
 /-- At stage `0` the moving vacuum is an intertwiner at lifts next to the reference cuts. -/
@@ -234,7 +156,7 @@ private theorem exists_intertwiner_zero (hA : A.IsStronglyAdditive) {x : Fin D.m
   have hyx (i) : ((y i - s : ℝ) : UnitAddCircle) = x i - x 0 := by
     rw [AddCircle.coe_sub, hy]; exact congrArg _ hs
   have hd (i) : |y i - s - D.ξ i| < cutJitter D.q 0 := by rw [sub_sub]; exact hyξ i
-  obtain ⟨π, hπ, hJ⟩ := intertwiner_moveGates hA D.two_le_m D.isCircleCuts
+  obtain ⟨π, hπ, hJ⟩ := CircleNet.intertwiner_moveGates hA D.two_le_m D.isCircleCuts
     D.isTransition_V (cutRadius_pos D.q_pos 0) (cutRadius_lt D.q_pos 0)
     (D.isTransition (k := 0) hyx)
     (fun i ↦ by linarith [hd i, D.jitter_add_radius_le i])
@@ -284,11 +206,12 @@ private theorem moved_of_exists (hA : A.IsStronglyAdditive) (k : ℕ)
   obtain ⟨w, hw, hcw, hJ⟩ := h
   obtain ⟨s, hs⟩ := QuotientAddGroup.mk_surjective (x 0)
   obtain ⟨y, y₁, hy₀, hy₁, -, hδ, hc₀, hc₁, hgap⟩ := D.exists_lift k hx hxx' s hs
-  obtain ⟨⟨π, hπ⟩, hπJ⟩ := intertwiner_of_lift hA (D.two_le_cutCount k) hcw hc₀
+  obtain ⟨⟨π, hπ⟩, hπJ⟩ := CircleNet.intertwiner_of_lift hA (D.two_le_cutCount k) hcw hc₀
     (fun i ↦ (hy₀ i).trans (hw i).symm) hJ
   have hρ := cutRadius_eq_two_mul D.q k
-  refine intertwiner_of_lift hA (D.two_le_cutCount k) hc₁ hc (fun i ↦ (hy i).trans (hy₁ i).symm)
-    (intertwiner_moveGates hA (D.two_le_cutCount k) hc₀ (D.isTransition hy₀)
+  refine CircleNet.intertwiner_of_lift hA (D.two_le_cutCount k) hc₁ hc
+    (fun i ↦ (hy i).trans (hy₁ i).symm)
+    (CircleNet.intertwiner_moveGates hA (D.two_le_cutCount k) hc₀ (D.isTransition hy₀)
       (cutRadius_pos D.q_pos _) (cutRadius_lt D.q_pos _) (D.isTransition hy₁)
       (fun i ↦ by linarith [hδ i]) (fun i j l ↦ ?_) ⟨π, hπ, hπJ π hπ⟩)
   have h₁ := le_mul_of_one_le_left (sub_nonneg.2 (hc₀.lt_nextCut i).le)
@@ -378,7 +301,8 @@ theorem isVacuumIntertwiner (hA : A.IsStronglyAdditive) (k : ℕ)
       ∀ π, A.IsPasted y (fun _ ↦ cutRadius D.q k) (fun i ↦ D.W k (x i)) π →
         A.IsVacuumIntertwiner π (D.movingVacuum k x).toContinuousLinearMap := by
   obtain ⟨w, hw, hcw, hJ⟩ := D.exists_intertwiner hA k hx
-  exact intertwiner_of_lift hA (D.two_le_cutCount k) hcw hc (fun i ↦ (hy i).trans (hw i).symm) hJ
+  exact CircleNet.intertwiner_of_lift hA (D.two_le_cutCount k) hcw hc
+    (fun i ↦ (hy i).trans (hw i).symm) hJ
 
 /-- Where the amplitude does not vanish, the moving vacuum still intertwines after one pass of moves
 to cuts at distance at most the next radius, which becomes the radius of the new cuts.
@@ -433,41 +357,6 @@ theorem movingVacuum_covariant (u : ℝ) (η : H) (k : ℕ) (x : Fin (cutCount D
 
 /-! ### Continuity -/
 
-/-- A strongly continuous family of unitaries, applied to a continuous family of vectors. -/
-private theorem continuous_unitary_apply {X K : Type*} [TopologicalSpace X] [NormedAddCommGroup K]
-    [InnerProductSpace ℂ K] [CompleteSpace K] {U : X → unitary (K →L[ℂ] K)}
-    (hU : ∀ η, Continuous fun x ↦ (U x : K →L[ℂ] K) η) {v : X → K} (hv : Continuous v) :
-    Continuous fun x ↦ (U x : K →L[ℂ] K) (v x) :=
-  continuous_iff_continuousAt.2 fun x₀ ↦ ((hU (v x₀)).tendsto x₀).congr_dist <| by
-    have h (x) : dist ((U x : K →L[ℂ] K) (v x₀)) ((U x : K →L[ℂ] K) (v x)) = dist (v x₀) (v x) :=
-      (Unitary.linearIsometryEquiv (U x)).dist_map _ _
-    simp only [h]
-    simpa using (tendsto_const_nhds (x := v x₀)).dist (hv.tendsto x₀)
-
-/-- The gate between covariant families on the circle is strongly continuous in both points. -/
-private theorem continuous_gate (hR : A.IsRotationCovariant R)
-    {T T' : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
-    (hT : ∀ x (u : ℝ) η, T (x + u) ((R u : H →L[ℂ] H) η) =
-      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (T x η))
-    (hT' : ∀ x (u : ℝ) η, T' (x + u) ((R u : H →L[ℂ] H) η) =
-      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (T' x η)) (z : H ⊗̂ H) :
-    Continuous fun p : UnitAddCircle × UnitAddCircle ↦ (transitionGate (T p.1) (T' p.2)).val z := by
-  have hq : IsOpenQuotientMap ((↑) : ℝ → UnitAddCircle) := QuotientAddGroup.isOpenQuotientMap_mk
-  refine (hq.prodMap hq).isQuotientMap.continuous_iff.2 ?_
-  exact continuous_transitionGate hR (S := fun x ↦ T x) (S' := fun x ↦ T' x)
-    (fun u x η ↦ by rw [AddCircle.coe_add]; exact hT x u η)
-    (fun u x η ↦ by rw [AddCircle.coe_add]; exact hT' x u η) z
-
-private theorem continuous_moveGates {n : ℕ} [NeZero n] (hn : 2 ≤ n) {X : Type*}
-    [TopologicalSpace X] {V V' : X → Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
-    (hc : ∀ i z, Continuous fun s ↦ (transitionGate (V s i) (V' s i)).val z)
-    (z : HilbertTensorPow H n) : Continuous fun s ↦ (moveGates (V s) (V' s)).val z := by
-  have hi := sub_one_ne hn
-  have h (l : List (Fin n)) := continuous_prod_gates (p := fun i ↦ i - 1) (q := id) hi hc l
-  simp only [moveGates_val _ _ hi, mul_apply_eq_comp]
-  exact continuous_unitary_apply (U := fun s ↦ ⟨_, prod_gates_mem_unitary (p := fun i ↦ i - 1)
-    (q := id) hi (V s) (V' s) _⟩) (h _) (h _ z)
-
 private theorem continuous_movingVacuum_zero (η : H) :
     Continuous fun x : Fin D.m → UnitAddCircle ↦ D.movingVacuum 0 x η := by
   have h₀ (i : Fin D.m) : Continuous fun x : Fin D.m → UnitAddCircle ↦ x i := continuous_apply i
@@ -475,7 +364,7 @@ private theorem continuous_movingVacuum_zero (η : H) :
       (transitionGate (D.V i) (D.W 0 (x i - x 0))).val z := by
     have hφ : Continuous fun x : Fin D.m → UnitAddCircle ↦ ((0 : UnitAddCircle), x i - x 0) :=
       continuous_const.prodMk ((h₀ i).sub (h₀ 0))
-    have h := (continuous_gate D.rotation (D.covariant_W 0) (D.covariant_W 0)
+    have h := (CircleNet.continuous_gate D.rotation (D.covariant_W 0) (D.covariant_W 0)
       (D.W 0 0 ((D.V i).symm z))).comp hφ
     simpa only [Function.comp_def, transitionGate_apply, LinearIsometryEquiv.symm_apply_apply]
       using h
@@ -501,13 +390,13 @@ private theorem continuous_movingVacuum_succ (k : ℕ) (η : H)
       (moveGates (fun i ↦ D.W k (z (evenLabel i))) fun i ↦ D.W (k + 1) (z (evenLabel i))).val
         (D.movingVacuum k (z ∘ evenLabel) η) :=
     continuous_unitary_apply (continuous_moveGates (D.two_le_cutCount k) fun i w ↦
-      (continuous_gate D.rotation (D.covariant_W k) (D.covariant_W (k + 1)) w).comp
+      (CircleNet.continuous_gate D.rotation (D.covariant_W k) (D.covariant_W (k + 1)) w).comp
         (hl evenLabel i)) h₀
   have h₂ (w) : Continuous fun z : Fin (2 * cutCount D.m k) → UnitAddCircle ↦
       (insertGates (fun i ↦ D.S (z (oddLabel i))) fun i ↦ D.W (k + 1) (z (oddLabel i))).val w := by
     simp only [insertGates_val]
     exact continuous_prod_gates (fun i ↦ evenLabel_ne_oddLabel i i) (fun i w ↦
-      (continuous_gate D.rotation D.covariant_S (D.covariant_W (k + 1)) w).comp
+      (CircleNet.continuous_gate D.rotation D.covariant_S (D.covariant_W (k + 1)) w).comp
         (hl oddLabel i)) _ w
   exact continuous_unitary_apply h₂
     ((fillSlots evenLabel A.vacuum A.vacuum_norm).continuous.comp h₁)

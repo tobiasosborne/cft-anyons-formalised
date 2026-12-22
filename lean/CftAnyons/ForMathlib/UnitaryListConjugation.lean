@@ -20,6 +20,12 @@ theorem Commute.star_right_of_mem_unitary {U X : B} (h : Commute X U) (hU : U �
     Commute X (star U) :=
   Commute.units_inv_right (u := Unitary.toUnits ⟨U, hU⟩) h
 
+/-- If a unitary `U` intertwines `X` with `Y`, conjugation by `U` takes `X` to `Y`.
+Auxiliary to `module: cut-change.change_all`. -/
+theorem Unitary.conj_eq_of_mul_eq {B : Type*} [Monoid B] [StarMul B] {U : B} (hU : U ∈ unitary B)
+    {X Y : B} (h : U * X = Y * U) : U * X * star U = Y := by
+  rw [h, mul_assoc, Unitary.mul_star_self_of_mem hU, mul_one]
+
 /-- A product of unitaries, each of which lies in `S` or commutes with `S`, preserves `S`. -/
 theorem StarSubalgebra.list_prod_conj_mem (S : StarSubalgebra R B) {l : List B}
     (hU : ∀ U ∈ l, U ∈ unitary B) (h : ∀ U ∈ l, U ∈ S ∨ ∀ X ∈ S, Commute U X) {A : B}

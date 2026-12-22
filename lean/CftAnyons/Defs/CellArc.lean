@@ -47,15 +47,14 @@ theorem circleTurnPoint_surjective : Function.Surjective circleTurnPoint :=
 theorem circleTurnPoint_periodic : Function.Periodic circleTurnPoint 1 := fun t ↦ by
   simp only [circleTurnPoint, mul_add, mul_one, Circle.exp_add_two_pi]
 
+/-- An integer number of turns returns to the same point. `db: circle-turn-point` -/
+theorem circleTurnPoint_add_int (t : ℝ) (q : ℤ) : circleTurnPoint (t + q) = circleTurnPoint t := by
+  simpa using circleTurnPoint_periodic.int_mul q t
+
 private theorem isOpenMap_turnPoint : IsOpenMap circleTurnPoint := by
   have he : IsOpenMap Circle.exp := Circle.isCoveringMap_exp.isOpenMap
   have hπ : 2 * Real.pi ≠ 0 := by positivity
   exact netCayley.symm.isOpenMap.comp (he.comp (Homeomorph.mulLeft₀ _ hπ).isOpenMap)
-
-private theorem turnPoint_add_nat (t : ℝ) (n : ℕ) :
-    circleTurnPoint (t + n) = circleTurnPoint t := by
-  simp only [circleTurnPoint, mul_add, Circle.exp_add]
-  rw [← Int.cast_natCast, Circle.exp_two_pi_mul_int, mul_one]
 
 /-- Different turns in a half-open interval of one turn give different points.
 `db: circle-turn-point` -/
@@ -70,6 +69,18 @@ theorem circleTurnPoint_injOn_Ico (a : ℝ) : InjOn circleTurnPoint (Ico a (a + 
   exact hs ⟨mul_le_mul_of_nonneg_left hx.1 hπ.le, mul_lt_mul_of_pos_left hx.2 hπ⟩
     ⟨mul_le_mul_of_nonneg_left hy.1 hπ.le, mul_lt_mul_of_pos_left hy.2 hπ⟩
     (netCayley.symm.injective he)
+
+/-- Two turns with the same point of the circle differ by an integer. `db: circle-turn-point` -/
+theorem exists_int_of_circleTurnPoint_eq {s t : ℝ} (h : circleTurnPoint s = circleTurnPoint t) :
+    ∃ k : ℤ, s = t + k := by
+  refine ⟨-⌊t - s⌋, ?_⟩
+  have hper := circleTurnPoint_periodic.int_mul (-⌊t - s⌋) t
+  have h₀ := Int.floor_le (t - s)
+  have h₁ := Int.lt_floor_add_one (t - s)
+  have := circleTurnPoint_injOn_Ico s ⟨le_rfl, by linarith⟩
+    (x₂ := t + (-⌊t - s⌋ : ℤ) * 1) ⟨by push_cast; linarith, by push_cast; linarith⟩
+    (by rw [hper, h])
+  simpa using this
 
 /-- The chart point of a turn `t` with `|t - k| < 1 / 2` for the integer `k`.
 `db: circle-turn-point` -/
@@ -173,6 +184,12 @@ theorem exists_int_of_infty_notMem {s t : ℝ} (hst : s ≤ t)
     ring
   · by_contra! ht
     exact h ⟨_, ⟨by linarith, ht⟩, circleTurnPoint_half ⌊s + 1 / 2⌋⟩
+
+/-- Turn intervals one turn apart have the same points. `db: circle-turn-point` -/
+theorem image_circleTurnPoint_Ioo_add_one (a b : ℝ) :
+    circleTurnPoint '' Ioo (a + 1) (b + 1) = circleTurnPoint '' Ioo a b := by
+  rw [← image_add_const_Ioo, image_image]
+  exact image_congr fun t _ ↦ circleTurnPoint_periodic t
 
 private theorem turnPoint_image_disjoint {a b : ℝ} (hb : b < a + 1) :
     Disjoint (circleTurnPoint '' Ico a b) (circleTurnPoint '' Ioo b (a + 1)) := by
@@ -307,6 +324,30 @@ private theorem turn_bounds {M k : ℕ} [NeZero M] (j : ZMod M) (hk : 0 < k) (hk
 noncomputable def cellBin (M : ℕ) [NeZero M] (i : ZMod M) : Set (OnePoint ℝ) :=
   circleTurnPoint '' Ico ((i.val : ℝ) / M) (((i.val + 1 : ℕ) : ℝ) / M)
 
+/-- Two bins of the same ring with a common point agree. `db: cell-bin` -/
+theorem cellBin_eq_of_mem {M : ℕ} [NeZero M] {i j : ZMod M} {p : OnePoint ℝ}
+    (hi : p ∈ cellBin M i) (hj : p ∈ cellBin M j) : i = j := by
+  have hM : (0 : ℝ) < M := by exact_mod_cast NeZero.pos M
+  obtain ⟨x, hx, rfl⟩ := hi
+  obtain ⟨y, hy, he⟩ := hj
+  have key (k : ZMod M) (z : ℝ) (hz : z ∈ Ico ((k.val : ℝ) / M) (((k.val + 1 : ℕ) : ℝ) / M)) :
+      z ∈ Ico (0 : ℝ) (0 + 1) ∧ (k.val : ℝ) ≤ z * M ∧ z * M < k.val + 1 := by
+    have h1 := (div_le_iff₀ hM).1 hz.1
+    have h2 := (lt_div_iff₀ hM).1 hz.2
+    have h3 : ((k.val : ℝ)) + 1 ≤ M := by exact_mod_cast k.val_lt
+    push_cast at h2
+    refine ⟨⟨(by positivity : (0 : ℝ) ≤ k.val / M).trans hz.1, ?_⟩, h1, h2⟩
+    nlinarith
+  obtain ⟨hx0, hx1, hx2⟩ := key i x hx
+  obtain ⟨hy0, hy1, hy2⟩ := key j y hy
+  obtain rfl := circleTurnPoint_injOn_Ico 0 hy0 hx0 he
+  apply ZMod.val_injective
+  have h1 : (i.val : ℝ) < j.val + 1 := hx1.trans_lt hy2
+  have h2 : (j.val : ℝ) < i.val + 1 := hy1.trans_lt hx2
+  have h1' : i.val < j.val + 1 := by exact_mod_cast h1
+  have h2' : j.val < i.val + 1 := by exact_mod_cast h2
+  omega
+
 /-- The open arc of `k` consecutive cells `j, …, j + k - 1` on a ring of `M` equal cells, cell `i`
 occupying the turns `[i/M, (i+1)/M)`: the points at turns in `(j/M, (j+k)/M)`.
 `db: cell-arc` -/
@@ -333,7 +374,8 @@ private theorem div_index_mod_start (M n : ℕ) [NeZero M] :
 
 private theorem image_turnPoint_shift_nat (s : Set ℝ) (q : ℕ) :
     circleTurnPoint '' ((fun t : ℝ ↦ t + (q : ℝ)) '' s) = circleTurnPoint '' s := by
-  simp only [image_image, turnPoint_add_nat]
+  simpa only [image_image, Int.cast_natCast] using
+    image_congr fun t (_ : t ∈ s) ↦ circleTurnPoint_add_int t q
 
 private theorem cellBin_natCast (M n : ℕ) [NeZero M] :
     circleTurnPoint '' Ico ((n : ℝ) / M) (((n + 1 : ℕ) : ℝ) / M) = cellBin M (n : ZMod M) := by
@@ -392,6 +434,24 @@ private theorem div_index_succ (M n : ℕ) :
 theorem coe_cellArc_eq_interior (M k : ℕ) [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :
     (cellArc M k j hk hkM : Set (OnePoint ℝ)) = interior (⋃ i ∈ cyclicArc M k j, cellBin M i) := by
   rw [union_cellBins, interior_turnPoint_image_Ico (turn_bounds j hk hkM).2]
+  rfl
+
+/-- The arc of a run whose start is given by any integer. `db: cell-arc` -/
+theorem coe_cellArc_intCast' (M L : ℕ) [NeZero M] (i : ℤ) (hpos : 0 < L) (hL : L < M) :
+    (cellArc M L (i : ZMod M) hpos hL : Set (OnePoint ℝ)) =
+      circleTurnPoint '' Ioo ((i : ℝ) / M) (((i : ℝ) + L) / M) := by
+  have hM : (M : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne M
+  have hv : (((i : ZMod M).val : ℕ) : ℝ) = (i : ℝ) - M * ((i / M : ℤ) : ℝ) := by
+    have h : (((i : ZMod M).val : ℕ) : ℤ) = i - M * (i / M) := by
+      rw [ZMod.val_intCast, Int.emod_def]
+    exact_mod_cast congrArg (Int.cast : ℤ → ℝ) h
+  have h₁ : (i : ℝ) / M = ((i : ZMod M).val : ℝ) / M + ((i / M : ℤ) : ℝ) := by
+    rw [hv]; field_simp; ring
+  have h₂ : ((i : ℝ) + L) / M =
+      (((i : ZMod M).val + L : ℕ) : ℝ) / M + ((i / M : ℤ) : ℝ) := by
+    rw [Nat.cast_add, hv]; field_simp; ring
+  rw [h₁, h₂, ← image_add_const_Ioo, image_image]
+  simp only [circleTurnPoint_add_int]
   rfl
 
 /-- The closure of the arc of a run is the image of the closed turn interval. `db: cell-arc` -/

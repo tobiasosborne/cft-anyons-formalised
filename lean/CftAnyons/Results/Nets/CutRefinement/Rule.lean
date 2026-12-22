@@ -10,6 +10,7 @@ public import CftAnyons.Defs.CutLaw
 public import CftAnyons.Defs.CutLetters
 public import CftAnyons.Defs.LabelSpread
 public import CftAnyons.Defs.PairWindow
+import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.SpreadIsometry
 import Mathlib.Tactic.FieldSimp
@@ -37,13 +38,6 @@ private theorem gridPoint_eq_coe {m g : ℕ} [NeZero m] (p : ZMod m × Fin g) :
   have hg : (g : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.ne_zero_of_lt p.2.isLt)
   rw [gridPoint, ZMod.toAddCircle_apply, ← AddCircle.coe_add, add_div, mul_div_mul_right _ _ hg]
 
-/-- Two numbers with the same point of the circle differ by an integer. -/
-private theorem exists_int_of_coe_eq {a b : ℝ} (h : (a : UnitAddCircle) = b) :
-    ∃ β : ℤ, a = b + β := by
-  rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff] at h
-  obtain ⟨β, hβ⟩ := h
-  exact ⟨β, by rw [zsmul_one] at hβ; linarith⟩
-
 /-- A place at most two bins further than `p` lies in the pair window of the bin of `p`. -/
 private theorem inPairWindow_of_gridPoint_eq_add {m n g : ℕ} [NeZero m] [NeZero n] (hm : m = 2 * n)
     {p y : ZMod m × Fin g} {u : ℝ} (hu₀ : 0 ≤ u) (hu : u ≤ 1 / n)
@@ -52,7 +46,7 @@ private theorem inPairWindow_of_gridPoint_eq_add {m n g : ℕ} [NeZero m] [NeZer
   have hn : (0 : ℝ) < n := Nat.cast_pos.2 (NeZero.pos n)
   have hmR : (m : ℝ) = 2 * n := mod_cast hm
   rw [gridPoint_eq_coe, gridPoint_eq_coe, ← AddCircle.coe_add] at h
-  obtain ⟨β, hβ⟩ := exists_int_of_coe_eq h
+  obtain ⟨β, hβ⟩ := UnitAddCircle.exists_int_of_coe_eq h
   have hT : u * (m * g) = y.1.val * g + y.2.val - (p.1.val * g + p.2.val) - β * (m * g) := by
     rw [hmR] at hβ ⊢
     field_simp at hβ

@@ -31,8 +31,6 @@ namespace CftAnyons
 
 local notation "τ" => (2 * Real.pi)
 
-private theorem period_pos : 0 < τ := by positivity
-
 /-- The image of a double cone under a pair of lifted Möbius maps is a double cone.
 `module: cylinder-generation.image` -/
 theorem DoubleCone.exists_image (O : DoubleCone) {φR φL : ℝ → ℝ} (hR : IsLiftedMobius φR)
@@ -84,7 +82,7 @@ private theorem exists_fine_arcs (O : DoubleCone) :
           closure ((· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ))) ⊆ O ∧
           Prod.map φR φL '' ((ProperArc.ofTurnIoo a b hab hb).timeZeroCone : Set (ℝ × ℝ)) ⊆
             (· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ)) := by
-  have hτ := period_pos
+  have hτ := Real.two_pi_pos
   obtain ⟨pR, qR, pL, qL, h₁, h₂, h₃, h₄, hO⟩ := O.exists_eq_cylinderLift
   obtain ⟨φR, φL, hφR, hφL, hg, hcells⟩ := exists_fine_cells_cylinderLift h₁ h₂ h₃ h₄
     (show τ * 0 < τ * (1 / 2) by linarith) (show τ * (1 / 2) - τ * 0 < τ by linarith)

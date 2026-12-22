@@ -25,59 +25,7 @@ open Filter Set
 
 namespace CftAnyons
 
-/-! ### Turns -/
-
-private theorem circleTurnPoint_add_int (t : ℝ) (q : ℤ) :
-    circleTurnPoint (t + q) = circleTurnPoint t := by
-  simpa using circleTurnPoint_periodic.int_mul q t
-
-/-- Two turns over the same point differ by an integer. -/
-private theorem exists_eq_add_int {s t : ℝ} (h : circleTurnPoint s = circleTurnPoint t) :
-    ∃ m : ℤ, t = s + m := by
-  obtain ⟨m, hm, -⟩ := existsUnique_add_zsmul_mem_Ico (one_pos : (0 : ℝ) < 1) t s
-  rw [zsmul_eq_mul, mul_one] at hm
-  have := circleTurnPoint_injOn_Ico s hm ⟨le_rfl, by linarith⟩
-    ((circleTurnPoint_add_int t m).trans h.symm)
-  exact ⟨-m, by push_cast; linarith⟩
-
-/-- The arc of a run whose first bin is given by any integer. -/
-private theorem coe_cellArc_intCast (n r : ℕ) [NeZero n] (i : ℤ) (hr : 0 < r) (hrn : r < n) :
-    (cellArc n r (i : ZMod n) hr hrn : Set (OnePoint ℝ)) =
-      circleTurnPoint '' Ioo ((i : ℝ) / n) (((i : ℝ) + r) / n) := by
-  have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
-  have hv : (((i : ZMod n).val : ℕ) : ℝ) = (i : ℝ) - n * ((i / n : ℤ) : ℝ) := by
-    have h : (((i : ZMod n).val : ℕ) : ℤ) = i - n * (i / n) := by
-      rw [ZMod.val_intCast, Int.emod_def]
-    exact_mod_cast congrArg (Int.cast : ℤ → ℝ) h
-  have h₁ : (i : ℝ) / n = ((i : ZMod n).val : ℝ) / n + ((i / n : ℤ) : ℝ) := by
-    rw [hv]; field_simp; ring
-  have h₂ : ((i : ℝ) + r) / n = (((i : ZMod n).val + r : ℕ) : ℝ) / n + ((i / n : ℤ) : ℝ) := by
-    rw [Nat.cast_add, hv]; field_simp; ring
-  rw [h₁, h₂, ← image_add_const_Ioo, image_image]
-  simp only [circleTurnPoint_add_int]
-  rfl
-
 /-! ### Two nested arcs in one coordinate -/
-
-/-- Nested arcs have turn coordinates in one common turn. -/
-private theorem exists_turns {I J : ProperArc} (h : I.CompactlyInside J) :
-    ∃ a' a b b' : ℝ, a' < a ∧ a < b ∧ b < b' ∧ b' < a' + 1 ∧
-      (I : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a b ∧
-        (J : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a' b' := by
-  obtain ⟨p, hp⟩ := J.property.2.2
-  obtain ⟨c, rfl⟩ := circleTurnPoint_surjective p
-  have hcJ : circleTurnPoint c ∉ closure (J : Set (OnePoint ℝ)) := by
-    rwa [interior_compl] at hp
-  obtain ⟨a', b', hca', -, hbc', hJ⟩ := J.turnArc_of_cut hcJ
-  obtain ⟨a, b, hca, hab, hbc, hI⟩ := I.turnArc_of_cut (c := c) fun hc ↦ hcJ (subset_closure (h hc))
-  have hsub : circleTurnPoint '' Icc a b ⊆ circleTurnPoint '' Ioo a' b' := by
-    rw [← closure_turnPoint_image_Ioo hab, ← hI, ← hJ]
-    exact h
-  have hin {t : ℝ} (ht : t ∈ Icc a b) : t ∈ Ioo a' b' := by
-    obtain ⟨s, hs, he⟩ := hsub (mem_image_of_mem _ ht)
-    rwa [← circleTurnPoint_injOn_Ico c ⟨by linarith [hs.1], by linarith [hs.2]⟩
-      ⟨by linarith [ht.1], by linarith [ht.2]⟩ he]
-  exact ⟨a', a, b, b', (hin ⟨le_rfl, hab.le⟩).1, hab, (hin ⟨hab.le, le_rfl⟩).2, by linarith, hI, hJ⟩
 
 /-- On a fine grid there are two grid points between nested intervals, with a margin of two steps to
 the inner one. -/
@@ -112,13 +60,13 @@ private theorem disjoint_image_of_notMem {l a b u δ t : ℝ} (hl : l + δ ≤ a
     Disjoint (circleTurnPoint '' Ioo a b) (circleTurnPoint '' Ioo (t - δ) (t + δ)) := by
   -- move `t` to the turn that ends with the outer arc
   obtain ⟨t', ht', he⟩ := circleTurnPoint_periodic.exists_mem_Ico one_pos t (u - 1)
-  obtain ⟨m, rfl⟩ := exists_eq_add_int he.symm
+  obtain ⟨m, rfl⟩ := exists_int_of_circleTurnPoint_eq he
   have htl : t' ≤ l := by
     by_contra! hlt
     exact ht (he ▸ mem_image_of_mem _ ⟨hlt, by linarith [ht'.2]⟩)
   rw [disjoint_left]
   rintro _ ⟨s, hs, rfl⟩ ⟨s', hs', hss⟩
-  obtain ⟨m', rfl⟩ := exists_eq_add_int hss.symm
+  obtain ⟨m', rfl⟩ := exists_int_of_circleTurnPoint_eq hss
   have h₁ : m' < m + 1 := by
     exact_mod_cast (by linarith [hs'.1, hs'.2, hs.1, hs.2, ht'.1, ht'.2] : (m' : ℝ) < m + 1)
   have h₂ : m - 1 < m' := by
@@ -137,7 +85,7 @@ theorem ProperArc.CompactlyInside.eventually_exists_cellArc {I J : ProperArc}
       (cellArc n r j hr hrn).CompactlyInside J ∧
         ∀ t : ℝ, circleTurnPoint t ∉ cellArc n r j hr hrn →
           Disjoint (I : Set (OnePoint ℝ)) (circleTurnPoint '' Ioo (t - 2 / n) (t + 2 / n)) := by
-  obtain ⟨a', a, b, b', ha, hab, hb, hb', hI, hJ⟩ := exists_turns h
+  obtain ⟨a', a, b, b', ha, hab, hb, hb', hI, hJ⟩ := h.exists_turns
   filter_upwards [eventually_exists_grid ha hb] with n ⟨hn, l, u, hl, hla, hub, hu⟩ _
   have hn₀ : (0 : ℝ) < n := by exact_mod_cast hn
   have h₂ : 0 < 2 / (n : ℝ) := by positivity
@@ -151,7 +99,7 @@ theorem ProperArc.CompactlyInside.eventually_exists_cellArc {I J : ProperArc}
     have h₁ : ((u : ℝ) - l) / n < 1 := by rw [sub_div]; linarith
     rw [div_lt_one hn₀] at h₁
     exact_mod_cast (by linarith : (r : ℝ) < n)
-  have hrun := coe_cellArc_intCast n r l (by omega) hrn
+  have hrun := coe_cellArc_intCast' n r l (by omega) hrn
   rw [hr'] at hrun
   refine ⟨(l : ZMod n), r, by omega, hrn, ?_, fun t ht ↦ ?_⟩
   · rw [ProperArc.CompactlyInside, hrun, closure_turnPoint_image_Ioo hlu, hJ]
