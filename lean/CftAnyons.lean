@@ -384,6 +384,7 @@ import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
+import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
 import CftAnyons.ForMathlib.StrongDensity
@@ -434,6 +435,8 @@ import CftAnyons.Results.Carrier.InducedHalfBraiding
 import CftAnyons.Results.Carrier.InducedHalfBraiding.Braiding
 import CftAnyons.Results.Carrier.InducedHalfBraiding.Frames
 import CftAnyons.Results.Carrier.InducedSite
+import CftAnyons.Results.Carrier.KernelMultiplicityBound
+import CftAnyons.Results.Carrier.KernelMultiplicityBound.Kernel
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
@@ -471,6 +474,7 @@ import CftAnyons.Results.Carrier.SelectorBand
 import CftAnyons.Results.Carrier.SelectorHopping
 import CftAnyons.Results.Carrier.SelectorPath
 import CftAnyons.Results.Carrier.SelectorSectors
+import CftAnyons.Results.Carrier.SelectorSectors.PathForm
 import CftAnyons.Results.Carrier.SelectorUnitLimit
 import CftAnyons.Results.Carrier.SelectorUnitLimit.Asymptotics
 import CftAnyons.Results.Carrier.SelectorUnitLimit.Chart
@@ -507,6 +511,8 @@ import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaSplit
+import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat

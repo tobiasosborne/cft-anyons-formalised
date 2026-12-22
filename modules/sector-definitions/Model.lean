@@ -180,17 +180,16 @@ end SectorSchedule
 /-- `S` is the Hamiltonian with charged letters on the ring of `M = n R m` sites: at every puncture its
 block is `sectorHamiltonian` on the ring of `n R` blocks of `m` sites, after the regrouping. The
 analogue of `site-hamiltonian`; the form is that of the database entry `sector-site-hamiltonian`. -/
-def IsSectorSiteHamiltonian {Q : Type*} [Fintype Q] {T : TrialObjects C Q} (Y Y' : C)
-    [ExactPairing Y Y'] [IsStandard Y Y'] {n R m d M : ℕ} [NeZero n] (hR : 0 < R) (h : 2 ≤ n * R)
-    (e : n * R * m = M) (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (p : Q → ℂ)
+def IsSectorSiteHamiltonian (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {Q : Type*} [Fintype Q]
+    {T : TrialObjects C Q} {n R m d M : ℕ} [NeZero n] (hR : 0 < R) (h : 2 ≤ n * R) (e : n * R * m = M)
+    (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (p : Q → ℂ)
     (K : Q → SpinWords n d →L[ℂ] SpinWords n d) (S : StageAlgebra C Y M) : Prop :=
   letI := tensorPowExactPairing Y Y' m
   ∀ P : Puncture C,
-    block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) P P ∘L
-      siteRegroup P.obj.obj P.dual Y m (n * R) e =
-    siteRegroup P.obj.obj P.dual Y m (n * R) e ∘L
-      sectorHamiltonian P.obj.obj P.dual (tensorPow Y m) (dualPow Y' m) v h p
-        (fun q ↦ programOnData hR (K q))
+    stagePunctureProjection P Y M S ∘L siteRegroup P.obj.obj P.dual Y m (n * R) e =
+      siteRegroup P.obj.obj P.dual Y m (n * R) e ∘L
+        sectorHamiltonian P.obj.obj P.dual (tensorPow Y m) (dualPow Y' m) v h p
+          (fun q ↦ programOnData hR (K q))
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]

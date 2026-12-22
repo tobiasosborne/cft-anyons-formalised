@@ -1,0 +1,591 @@
+id = "sector-word-limit"
+title = "Heat, time and low band of the ring Hamiltonian at a listed puncture"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorWordLimit"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''L68 §2 (3) and L7 §3 for one ring: at a puncture where one trial alone is selected, the heat and the unitary evolution of the one Hamiltonian are those of the energy K_{q₀} on the spin words, up to an error that depends on N only through N ≥ N₀. The analogue of sparse-word-limit with the ring in place of the word space, for a mark with charge and a wave with momentum. The hypothesis log dim ≤ N² of heat is a condition on the site and on the length of the blocks; for blocks of length O(log N) it holds for large N.
+Proof idea. On ran J of sector-clock-form.form apply selector-assembly.heat, evolution and selector-band.band with n = N, m = N − 1, δ = N⁻², A₁ = N¹⁰⁸, A₂ = N⁴⁰, the chart of sector-clock-chart, θ = τ⁻¹ = p_{q₀}^{-N} and K_pos,j = K', the program operator of K_{q₀}, for every j. K4 is (ii) of the chart; K5 follows from (iii) and the last branch component δ f₀ ⊗ v of the kernel vector, normalised by Z^{-1/2}. The average of K' over j is K' on D_N. sparse-selector-limit does not fit, since it asks N + log(2 + dim) ≤ s. Constants: Λ ≥ c_σN⁻⁶, Γ = N¹⁰⁸Λ, β₁ ≤ 4N⁴⁰ + 2N⁶, γ ≥ 8N³⁸, β₂ ≤ 2N⁶ + 8β₁²/Γ, so ε and η tend to 0 and the floor min(Γ − β₁, γ − β₂, μ) is at least N³⁶/4 for N ≥ N₀(σ). On the complement of ran J H ≥ N¹⁰⁸/2 (sector-clock-local.unused). heat: the first term is at most dim·exp(−tN³⁶/4), and log dim ≤ N². The lower bound κ_l is c₀. e^{-tK'} on D_N against E₀e^{-tK}E₀†: sparse-program.heat, error (R − 1)dⁿe^{-tN}. D of this module is J ∘ (coherent idle embedding) ∘ E₀ by (i) of the chart, with E₀ the insertion at offset 0. evolution: K'E₀ = E₀K. band: W = J ∘ W of selector-band.'''
+
+[[input]]
+kind = "module"
+name = "unused"
+ref = "sector-clock-local.unused"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    {p : Q → ℂ} (hp : ∀ q, ‖p q‖ = 1)
+    {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) :
+    let H := sectorHamiltonian z a' X X' v h p K
+    let P := unusedSectorAt z a' X X' v (show 1 ≤ n * R by omega)
+    IsSelfAdjoint H ∧ (∀ j, IsStarProjection (P j) ∧ Commute H (P j)) ∧ (∀ i j, Commute (P i) (P j)) ∧
+      ((∀ q, ‖K q‖ ≤ (n * R : ℕ)) → ∀ x ∈ (⨅ j, LinearMap.ker (P j).toLinearMap)ᗮ,
+        (((n * R : ℕ) : ℝ) ^ 2) ^ 54 / 2 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re)'''
+
+[[input]]
+kind = "module"
+name = "form"
+ref = "sector-clock-form.form"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] [DecidableEq Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (p : Q → ℂ) (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)) :
+    let J := wordSectorMap z a' X v
+    let s : ℝ := ((n * R : ℕ) : ℝ) ^ 2
+    adjoint J ∘L J = 1 ∧
+      LinearMap.range J.toLinearMap =
+        ⨅ j, LinearMap.ker (unusedSectorAt z a' X X' v (show 1 ≤ n * R by omega) j).toLinearMap ∧
+      sectorHamiltonian z a' X X' v h p K ∘L J = J ∘L
+        (s ^ 54 • clockSelector s⁻¹ (rowSource z a' X X' v h) (rowTarget z a' X X' v h) +
+          s ^ 20 • (markHopping p (sectorHop z a' X X' v h) - (2 * (1 - (clockNorm (n * R))⁻¹)) • 1) +
+          blockDiag (sectorProgram z a' X X' v h K))'''
+
+[[input]]
+kind = "module"
+name = "bounds"
+ref = "sector-clock-form.bounds"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) :
+    (∀ e, ‖sectorHop z a' X X' v h e‖ ≤ 1) ∧ (∀ w, IsSelfAdjoint (sectorProgram z a' X X' v h K w)) ∧
+      ((∀ q, ‖K q‖ ≤ (n * R : ℕ)) →
+        ‖blockDiag (sectorProgram z a' X X' v h K)‖ ≤ 2 * ((n * R : ℕ) : ℝ) ^ 6)'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "sector-clock-chart.chart"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] [DecidableEq Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] (c' : Q → C)
+    [∀ q, ExactPairing (T.probe q) (c' q)] [∀ q, IsStandard (T.probe q) (c' q)]
+    (hn : 2 ≤ n) (hR : 2 ≤ R) [Nonempty V] (h : 2 ≤ n * R)
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v)
+    (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V))
+    (hK : ∀ q, ∀ x ∈ sparsePrefixSpace n R V (n * R), K q x ∈ sparsePrefixSpace n R V (n * R)) :
+    let N := n * R
+    let S := EuclideanSpace ℂ (Fin N → Option V)
+    let δ : ℝ := ((N : ℝ) ^ 2)⁻¹
+    let Y : Fin (N - 1) → Submodule ℂ S := fun k ↦ sparsePrefixSpace n R V (k + 2)
+    ∃ (i₀ : ∀ q, HomSpace z.1 a' (T.mark q) →ₗᵢ[ℂ] HomSpace z.1 a' (T.swept q ⊗ T.probe q))
+      (j₀ : ∀ q, HomSpace z.1 a' (T.mark q) →ₗᵢ[ℂ] HomSpace z.1 a' (T.swept q ⊗ T.probe q))
+      (c : ∀ q, ClockPathChart (F := fun w ↦ wordSector z a' X v w) δ (rowSource z a' X X' v h) (rowTarget z a' X X' v h) q
+        (HomSpace z.1 a' (T.mark q)) (HomSpace z.1 a' (T.swept q ⊗ T.probe q))
+        (HomSpace z.1 a' (T.mark q)) S (i₀ q) (j₀ q) (N - 1) le_rfl Y),
+      -- the two comparison maps
+      (∀ q f, i₀ q f = T.start z q f) ∧ (∀ q g, j₀ q g = T.back z c' q g) ∧
+      -- the idle coordinates of the sparse words
+      (∀ q (j : Fin N) (f : z.1 ⟶ T.mark q) (d : Fin N → Option V),
+        EuclideanSpace.single d (1 : ℂ) ∈ sparsePrefixSpace n R V N →
+        (((c q).idle j).symm ((f : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] EuclideanSpace.single d (1 : ℂ)) :
+          RingSpace z a' X N) = f ≫ markWord (v ⟨.B0 q, ⟨fun _ ↦ d j, trivial⟩⟩)
+            (fun i ↦ v ⟨.R, ⟨fun _ ↦ d i, trivial⟩⟩) N j id) ∧
+      -- the idle hop, across the seam with the inverse of the inverse twist
+      (∀ q (e : HopEdge Q N) (j : Fin N), e.src = clockPathWord q j .idle →
+        ∀ (f : z.1 ⟶ T.mark q) (τ : ℂ), τ ≠ 0 → inverseTwist z a' ≫ f = τ • f →
+        ∀ x : ↥(⨅ k, Y k),
+        (blockOp (F := fun w ↦ wordSector z a' X v w) e.src e.tgt (sectorHop z a' X X' v h e)
+          (PiLp.single 2 (clockPathWord q j .idle)
+            (((c q).idle j).symm ((f : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] (x : S)))) :
+            PiLp 2 fun w ↦ wordSector z a' X v w)
+            (clockPathWord q (finRotate N j) .idle) =
+          ((c q).idle (finRotate N j)).symm ((if (j : ℕ) + 1 = N then τ⁻¹ else 1 : ℂ) •
+            ((f : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] (x : S)))) ∧
+      -- the program: at the final head it is `K q`, on all other path words it is zero
+      (∀ q (j : Fin N) (k : Fin (N - 1)), (k : ℕ) + 2 = N →
+        ∀ x : wordSector z a' X v (clockPathWord q j (.branch (Fin.castLE le_rfl k))),
+        (((c q).branch j k (sectorProgram z a' X X' v h K _ x)) : HomSpace z.1 a' (T.mark q) ⊗[ℂ] S) =
+          ((clockNorm N / δ ^ 2 : ℝ) : ℂ) • (K q).toLinearMap.lTensor (HomSpace z.1 a' (T.mark q))
+            ((c q).branch j k x : HomSpace z.1 a' (T.mark q) ⊗[ℂ] S)) ∧
+      ∀ q (j : Fin N) (u : ClockStep N), (∀ k : Fin (N - 1), (k : ℕ) + 2 = N → u ≠ .branch k) →
+        sectorProgram z a' X X' v h K (clockPathWord q j u) = 0'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "selector-assembly.heat"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+    (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
+      (blockOp e.src e.tgt (h e)
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
+          (clockPathWord z (finRotate n j) .idle) =
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
+    (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ)
+    (A₁ A₂ : ℝ) (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) (κl : ℝ) (t : ℝ) (ht : 0 ≤ t) :
+    let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+    let b := 2 * (1 - Z⁻¹)
+    let Λ := min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    let B := blockDiag κ
+    let Ksel := A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + B
+    let J := (⨅ k, Y k).subtypeL
+    let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+    let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L
+      ContinuousLinearMap.adjoint J
+    let β₁ := 4 * A₂ + ‖B‖
+    let Γ := A₁ * Λ
+    let γ := 16 * A₂ / (Z * n ^ 2)
+    let β₂ := ‖B‖ + 8 * β₁ ^ 2 / Γ
+    let μ := A₂ * (((n : ℝ) ^ 2)⁻¹ - b) - ‖B‖
+    let ε := 8 * β₁ ^ 2 / Γ + 8 * β₂ ^ 2 / γ
+    let η := 4 * β₁ / Γ + 4 * β₂ / γ + Real.sqrt (2 * (1 - Z ^ (-(1 / 2 : ℝ))))
+    4 * β₁ < Γ → 4 * β₂ < γ → -κl • (J ∘L ContinuousLinearMap.adjoint J) ≤ K₀ →
+    traceNorm (NormedSpace.exp (-t • Ksel) - D ∘L NormedSpace.exp (-t • K₀) ∘L ContinuousLinearMap.adjoint D) ≤
+      ((finrank ℂ (PiLp 2 F) : ℝ) - finrank ℂ ↥(⨅ k, Y k)) * Real.exp (-t * min (min (Γ - β₁) (γ - β₂)) μ) +
+      (t * ε * Real.exp (t * (κl / 2 + ε)) + 2 * η * Real.exp (t * κl / 2)) *
+        ((LinearMap.trace ℂ S (NormedSpace.exp (-(t / 2) • K₀) : S →L[ℂ] S)).re -
+          ((finrank ℂ S : ℝ) - finrank ℂ ↥(⨅ k, Y k)))'''
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "selector-assembly.evolution"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+    (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
+      (blockOp e.src e.tgt (h e)
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
+          (clockPathWord z (finRotate n j) .idle) =
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
+    (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ)
+    (A₁ A₂ : ℝ) (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) (t : ℝ) :
+    let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+    let b := 2 * (1 - Z⁻¹)
+    let Λ := min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    let B := blockDiag κ
+    let Ksel := A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + B
+    let J := (⨅ k, Y k).subtypeL
+    let D := (c z).idleEmbedding f₀ (p z) ∘L ContinuousLinearMap.adjoint J
+    let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L
+      ContinuousLinearMap.adjoint J
+    let β₁ := 4 * A₂ + ‖B‖
+    let Γ := A₁ * Λ
+    let γ := 16 * A₂ / (Z * n ^ 2)
+    let β₂ := ‖B‖ + 8 * β₁ ^ 2 / Γ
+    let ε := 8 * β₁ ^ 2 / Γ + 8 * β₂ ^ 2 / γ
+    let η := 4 * β₁ / Γ + 4 * β₂ / γ + Real.sqrt (2 * (1 - Z ^ (-(1 / 2 : ℝ))))
+    4 * β₁ < Γ → 4 * β₂ < γ →
+    ‖NormedSpace.exp ((-(t : ℂ) * Complex.I) • Ksel) ∘L D -
+        D ∘L NormedSpace.exp ((-(t : ℂ) * Complex.I) • K₀)‖ ≤ 2 * η + |t| * ε'''
+
+[[input]]
+kind = "module"
+name = "band"
+ref = "selector-band.band"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (z : Q) (f₀ : F₀ z) (g₀ : G₀ z) (hf₀ : ‖f₀‖ = 1) (hg₀ : j₀ z g₀ = i₀ z f₀)
+    (hz : ∀ f g, i₀ z f = j₀ z g → ∃ a : ℂ, f = a • f₀)
+    (hq : ∀ q, q ≠ z → ∀ f g, i₀ q f = j₀ q g → f = 0)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (θ : ℂ) (hpθ : p z ^ n * θ = 1)
+    (hhop : ∀ (e : HopEdge Q n) (j : Fin n), e.src = clockPathWord z j .idle → ∀ v : ↥(⨅ k, Y k),
+      (blockOp e.src e.tgt (h e)
+        (PiLp.single 2 (clockPathWord z j .idle) ((c z).idle j |>.symm (f₀ ⊗ₜ (v : S)))))
+          (clockPathWord z (finRotate n j) .idle) =
+        ((c z).idle (finRotate n j)).symm ((if (j : ℕ) + 1 = n then θ else 1) • (f₀ ⊗ₜ (v : S))))
+    (κ : ∀ w, F w →L[ℂ] F w) (hκsa : ∀ w, IsSelfAdjoint (κ w)) (Kpos : Fin n → S →L[ℂ] S)
+    (hκ : ∀ j v v', ⟪(c z).kernelVec f₀ g₀ j v', blockDiag κ ((c z).kernelVec f₀ g₀ j v)⟫_ℂ =
+      ⟪(v' : S), Kpos j v⟫_ℂ)
+    (A₁ A₂ : ℝ) (hA₁ : 0 < A₁) (hA₂ : 0 < A₂) :
+    let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+    let b := 2 * (1 - Z⁻¹)
+    let Λ := min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    let B := blockDiag κ
+    let Ksel := A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + B
+    let J := (⨅ k, Y k).subtypeL
+    let K₀ : S →L[ℂ] S := (n : ℂ)⁻¹ • ∑ j, J ∘L ContinuousLinearMap.adjoint J ∘L Kpos j ∘L J ∘L
+      ContinuousLinearMap.adjoint J
+    let β₁ := 4 * A₂ + ‖B‖
+    let Γ := A₁ * Λ
+    let γ := 16 * A₂ / (Z * n ^ 2)
+    let β₂ := ‖B‖ + 8 * β₁ ^ 2 / Γ
+    let μ := A₂ * (((n : ℝ) ^ 2)⁻¹ - b) - ‖B‖
+    4 * β₁ < Γ → 4 * β₂ < γ →
+    ∃ W : ↥(⨅ k, Y k) →L[ℂ] PiLp 2 F, ContinuousLinearMap.adjoint W ∘L W = 1 ∧
+      Commute Ksel (W ∘L ContinuousLinearMap.adjoint W) ∧
+      ‖W - (c z).idleEmbedding f₀ (p z)‖ ≤
+        4 * β₁ / Γ + 4 * β₂ / γ + Real.sqrt (2 * (1 - Z ^ (-(1 / 2 : ℝ)))) ∧
+      ‖ContinuousLinearMap.adjoint W ∘L Ksel ∘L W - ContinuousLinearMap.adjoint J ∘L K₀ ∘L J‖ ≤
+        8 * β₁ ^ 2 / Γ + 8 * β₂ ^ 2 / γ ∧
+      ∀ x ∈ W.rangeᗮ, min (min (Γ - β₁) (γ - β₂)) μ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, Ksel x⟫_ℂ'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "sparse-program.isometry"
+type = '''{n R d : ℕ} [NeZero n] (s : Fin R) :
+    adjoint (sparseInsert n R d s) ∘L sparseInsert n R d s = 1 ∧
+      ∀ x, sparseInsert n R d s x ∈ sparsePrefixSpace n R (Fin d) (n * R)'''
+
+[[input]]
+kind = "module"
+name = "energy"
+ref = "sparse-program.energy"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] SpinWords n d}
+    (hK : IsSelfAdjoint K) :
+    let X := sparsePrefixSpace n R (Fin d) (n * R)
+    haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+    let P := X.subtypeL ∘L X.orthogonalProjectionOnto
+    let Q := programOnData hR K
+    let E := sparseInsert n R d ⟨0, hR⟩
+    IsSelfAdjoint Q ∧ P ∘L Q = Q ∧ Q ∘L P = Q ∧ Q ∘L E = E ∘L K ∧ (‖K‖ ≤ (n * R : ℕ) → ‖Q‖ ≤ (n * R : ℕ)) ∧
+      ∀ c : ℝ, 0 ≤ c → -c • 1 ≤ K → -c • 1 ≤ Q'''
+
+[[input]]
+kind = "module"
+name = "program_heat"
+ref = "sparse-program.heat"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] SpinWords n d}
+    (hK : IsSelfAdjoint K) (t : ℝ) :
+    let X := sparsePrefixSpace n R (Fin d) (n * R)
+    haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+    let P := X.subtypeL ∘L X.orthogonalProjectionOnto
+    let Q := programOnData hR K
+    let E := sparseInsert n R d ⟨0, hR⟩
+    traceNorm (P ∘L NormedSpace.exp (-t • Q) - E ∘L NormedSpace.exp (-t • K) ∘L adjoint E) =
+        ((R : ℝ) - 1) * d ^ n * Real.exp (-t * (n * R : ℕ)) ∧
+      (LinearMap.trace ℂ (EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)))
+          (P ∘L NormedSpace.exp (-t • Q) : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)))).re =
+        (LinearMap.trace ℂ (SpinWords n d) (NormedSpace.exp (-t • K) : SpinWords n d →L[ℂ] SpinWords n d)).re +
+          ((R : ℝ) - 1) * d ^ n * Real.exp (-t * (n * R : ℕ))'''
+
+[[input]]
+kind = "module"
+name = "spaces"
+ref = "sparse-code.spaces"
+type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
+    Antitone (sparsePrefixSpace n R V) ∧
+    (2 ≤ R → 1 ≤ Fintype.card V → sparsePrefixSpace n R V 1 = ⊤) ∧
+    (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
+      sparsePrefixSpace n R V (n * R)) ∧
+    finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "trace-norm.norm"
+type = '''[FiniteDimensional ℂ H] : traceNorm 0 = 0, traceNorm (X + Y) ≤ traceNorm X + traceNorm Y,
+  traceNorm (c • X) = ‖c‖ * traceNorm X, traceNorm (star X) = traceNorm X, ‖X‖ ≤ traceNorm X, 0 ≤ traceNorm X, traceNorm X = 0 ↔ X = 0'''
+
+[[input]]
+kind = "module"
+name = "ideal"
+ref = "trace-norm.ideal"
+type = '''[FiniteDimensional ℂ H] [FiniteDimensional ℂ K] (A : K →L[ℂ] H) (X : K →L[ℂ] K) (B : H →L[ℂ] K) :
+  traceNorm (A ∘L X ∘L B) ≤ ‖A‖ * traceNorm X * ‖B‖'''
+
+[[input]]
+kind = "module"
+name = "pos"
+ref = "trace-norm.pos"
+type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : (traceNorm X : ℂ) = LinearMap.trace ℂ H X'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "sector-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "trial-gap"
+
+[[input]]
+kind = "definition"
+ref = "trial-selects"
+
+[[input]]
+kind = "definition"
+ref = "trial-start"
+
+[[input]]
+kind = "definition"
+ref = "trial-back"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "sector-idle-comparison"
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-insertion"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "sparse-program"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "coherent-idle-embedding"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "clock-norm"
+
+[[input]]
+kind = "definition"
+ref = "word-sector"
+
+[[input]]
+kind = "definition"
+ref = "word-sector-map"
+
+[[input]]
+kind = "definition"
+ref = "sector-unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "sector-hop"
+
+[[input]]
+kind = "definition"
+ref = "sector-program"
+
+[[output]]
+name = "heat"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {σ t c₀ Mtr ε : ℝ} (hσ : 0 < σ) (ht : 0 < t) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {Q : Type*} [Fintype Q] (T : TrialObjects C Q) (c' : Q → C)
+      [∀ q, ExactPairing (T.probe q) (c' q)] [∀ q, IsStandard (T.probe q) (c' q)]
+      (X X' : C) [ExactPairing X X'] [IsStandard X X'] {n R d : ℕ} [NeZero n] [NeZero d]
+      (_ : 2 ≤ n) (hR : 2 ≤ R) (h : 2 ≤ n * R) (_ : N₀ ≤ n * R) (_ : d ^ n ≤ n * R)
+      (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ X) (_ : IsObjectCopies v)
+      (p : Q → ℂ) (_ : ∀ q, ‖p q‖ = 1) (K : Q → SpinWords n d →L[ℂ] SpinWords n d)
+      (_ : ∀ q, IsSelfAdjoint (K q)) (_ : ∀ q, ‖K q‖ < (n * R : ℕ))
+      (z : Center C) (_ : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+      (_ : T.HasGap z a' c' σ) (q₀ : Q) (f₀ : z.1 ⟶ T.mark q₀) (_ : T.Selects z a' c' q₀ f₀)
+      (_ : p q₀ ^ (n * R) • 𝟙 z.1 = inverseTwist z a')
+      (_ : Real.log (Module.finrank ℂ (RingSpace z a' X (n * R))) ≤ ((n * R : ℕ) : ℝ) ^ 2)
+      (_ : -c₀ • 1 ≤ K q₀)
+      (_ : (LinearMap.trace ℂ (SpinWords n d)
+        (NormedSpace.exp (-(t / 2) • K q₀) : SpinWords n d →L[ℂ] SpinWords n d)).re ≤ Mtr),
+      let H := sectorHamiltonian z a' X X' v h p (fun q ↦ programOnData (by omega) (K q))
+      let D := sectorComparison z a' X v (by omega) p q₀ f₀
+      traceNorm (NormedSpace.exp (-t • H) - D ∘L NormedSpace.exp (-t • K q₀) ∘L adjoint D) ≤ ε'''
+statement = '''For all $\sigma,t,\varepsilon>0$ and $c_0,M_{\mathrm{tr}}\in\RR$ there is $N_0$ such that the following holds. Let $\mathcal Q$ be a finite list of trials (\dref{trial-objects}) whose probes have standard solutions, $X$ an object with a standard solution, $n,R\ge2$, $d\ge1$, $N=nR\ge N_0$, $d^n\le N$, $v_l$ letters in $X$ with the objects of the trials (\dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $\abs{p_q}=1$, and $K_q$ self-adjoint on the spin words of $n$ letters in $\upto d$ with $\norm{K_q}<N$. Let $z=(a,e)$ be in the centre with unitary half-braiding and a standard solution, such that the trials test $z$ with the constant $\sigma$ (\dref{trial-gap}) and $q_0$ alone is selected at $z$ with the vector $f_0$ (\dref{trial-selects}), and let $p_{q_0}^N\one_a$ be the inverse twist of $z$ (\dref{inverse-twist}). Let $H_z$ be the ring Hamiltonian (\dref{sector-hamiltonian}) with the programs of the $K_q$ (\dref{sparse-program}) and $D$ the idle comparison (\dref{sector-idle-comparison}) of $q_0$ and $f_0$. Let $\log\dimn{\Hom a{X^{\otimes N}}}\le N^2$, $K_{q_0}\ge-c_0$ and $\Tr\ee^{-tK_{q_0}/2}\le M_{\mathrm{tr}}$. Then $\tnorm{\ee^{-tH_z}-D\ee^{-tK_{q_0}}\adj D}\le\varepsilon$ (\dref{trace-norm}).'''
+lean = "CategoryTheory.Center.exists_traceNorm_exp_sectorHamiltonian_sub_le"
+
+[[output]]
+name = "evolution"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {σ T₀ ε : ℝ} (hσ : 0 < σ) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {Q : Type*} [Fintype Q] (T : TrialObjects C Q) (c' : Q → C)
+      [∀ q, ExactPairing (T.probe q) (c' q)] [∀ q, IsStandard (T.probe q) (c' q)]
+      (X X' : C) [ExactPairing X X'] [IsStandard X X'] {n R d : ℕ} [NeZero n] [NeZero d]
+      (_ : 2 ≤ n) (hR : 2 ≤ R) (h : 2 ≤ n * R) (_ : N₀ ≤ n * R) (_ : d ^ n ≤ n * R)
+      (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ X) (_ : IsObjectCopies v)
+      (p : Q → ℂ) (_ : ∀ q, ‖p q‖ = 1) (K : Q → SpinWords n d →L[ℂ] SpinWords n d)
+      (_ : ∀ q, IsSelfAdjoint (K q)) (_ : ∀ q, ‖K q‖ < (n * R : ℕ))
+      (z : Center C) (_ : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+      (_ : T.HasGap z a' c' σ) (q₀ : Q) (f₀ : z.1 ⟶ T.mark q₀) (_ : T.Selects z a' c' q₀ f₀)
+      (_ : p q₀ ^ (n * R) • 𝟙 z.1 = inverseTwist z a') (t : ℝ) (_ : |t| ≤ T₀),
+      let H := sectorHamiltonian z a' X X' v h p (fun q ↦ programOnData (by omega) (K q))
+      let D := sectorComparison z a' X v (by omega) p q₀ f₀
+      ‖NormedSpace.exp (((t : ℂ) * Complex.I) • H) ∘L D -
+        D ∘L NormedSpace.exp (((t : ℂ) * Complex.I) • K q₀)‖ ≤ ε'''
+statement = '''For all $\sigma,\varepsilon>0$ and $T_0\in\RR$ there is $N_0$ such that the following holds. Let $\mathcal Q$ be a finite list of trials (\dref{trial-objects}) whose probes have standard solutions, $X$ an object with a standard solution, $n,R\ge2$, $d\ge1$, $N=nR\ge N_0$, $d^n\le N$, $v_l$ letters in $X$ with the objects of the trials (\dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $\abs{p_q}=1$, and $K_q$ self-adjoint on the spin words of $n$ letters in $\upto d$ with $\norm{K_q}<N$. Let $z=(a,e)$ be in the centre with unitary half-braiding and a standard solution, such that the trials test $z$ with the constant $\sigma$ (\dref{trial-gap}) and $q_0$ alone is selected at $z$ with the vector $f_0$ (\dref{trial-selects}), and let $p_{q_0}^N\one_a$ be the inverse twist of $z$ (\dref{inverse-twist}). Let $H_z$ be the ring Hamiltonian (\dref{sector-hamiltonian}) with the programs of the $K_q$ (\dref{sparse-program}) and $D$ the idle comparison (\dref{sector-idle-comparison}) of $q_0$ and $f_0$. Then $\norm{\ee^{\ii tH_z}D-D\ee^{\ii tK_{q_0}}}\le\varepsilon$ for all $\abs t\le T_0$.'''
+lean = "CategoryTheory.Center.exists_norm_exp_sectorHamiltonian_comp_sub_le"
+
+[[output]]
+name = "band"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {σ ε : ℝ} (hσ : 0 < σ) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {Q : Type*} [Fintype Q] (T : TrialObjects C Q) (c' : Q → C)
+      [∀ q, ExactPairing (T.probe q) (c' q)] [∀ q, IsStandard (T.probe q) (c' q)]
+      (X X' : C) [ExactPairing X X'] [IsStandard X X'] {n R d : ℕ} [NeZero n] [NeZero d]
+      (_ : 2 ≤ n) (hR : 2 ≤ R) (h : 2 ≤ n * R) (_ : N₀ ≤ n * R) (_ : d ^ n ≤ n * R)
+      (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ X) (_ : IsObjectCopies v)
+      (p : Q → ℂ) (_ : ∀ q, ‖p q‖ = 1) (K : Q → SpinWords n d →L[ℂ] SpinWords n d)
+      (_ : ∀ q, IsSelfAdjoint (K q)) (_ : ∀ q, ‖K q‖ < (n * R : ℕ))
+      (z : Center C) (_ : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+      (_ : T.HasGap z a' c' σ) (q₀ : Q) (f₀ : z.1 ⟶ T.mark q₀) (_ : T.Selects z a' c' q₀ f₀)
+      (_ : p q₀ ^ (n * R) • 𝟙 z.1 = inverseTwist z a'),
+      let B := programOnData (show 0 < R by omega) (K q₀)
+      let H := sectorHamiltonian z a' X X' v h p (fun q ↦ programOnData (by omega) (K q))
+      let E := sparsePrefixSpace n R (Fin d) (n * R)
+      haveI : CompleteSpace E := FiniteDimensional.completeSpace ℂ _
+      ∃ W : E →ₗᵢ[ℂ] RingSpace z a' X (n * R),
+        (∀ x, H (W x) ∈ LinearMap.range W.toLinearMap) ∧
+        ‖W.toContinuousLinearMap ∘L E.orthogonalProjectionOnto ∘L sparseInsert n R d ⟨0, by omega⟩ -
+          sectorComparison z a' X v (by omega) p q₀ f₀‖ ≤ ε ∧
+        (∀ x y : E, ‖⟪W x, H (W y)⟫_ℂ -
+          ⟪(x : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d))), B y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖) ∧
+        ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ,
+          ((n * R : ℕ) : ℝ) ^ 36 / 4 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+statement = '''For all $\sigma,\varepsilon>0$ there is $N_0$ such that the following holds. Let $\mathcal Q$ be a finite list of trials (\dref{trial-objects}) whose probes have standard solutions, $X$ an object with a standard solution, $n,R\ge2$, $d\ge1$, $N=nR\ge N_0$, $d^n\le N$, $v_l$ letters in $X$ with the objects of the trials (\dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $\abs{p_q}=1$, and $K_q$ self-adjoint on the spin words of $n$ letters in $\upto d$ with $\norm{K_q}<N$. Let $z=(a,e)$ be in the centre with unitary half-braiding and a standard solution, such that the trials test $z$ with the constant $\sigma$ (\dref{trial-gap}) and $q_0$ alone is selected at $z$ with the vector $f_0$ (\dref{trial-selects}), and let $p_{q_0}^N\one_a$ be the inverse twist of $z$ (\dref{inverse-twist}). Let $H_z$ be the ring Hamiltonian (\dref{sector-hamiltonian}) with the programs of the $K_q$ (\dref{sparse-program}) and $D$ the idle comparison (\dref{sector-idle-comparison}) of $q_0$ and $f_0$. Let $K'$ be the program operator of $K_{q_0}$ and $E$ the sparse code $\mathcal D_N$ (\dref{sparse-prefix-space}). There is an isometry $W$ from $E$ to the ring such that $H_z$ maps $\ran W$ into itself, $\norm{WP_EE_0-D}\le\varepsilon$ with $E_0$ the insertion at offset $0$ (\dref{sparse-insertion}), $\abs{\ip{Wx}{H_zWy}-\ip x{K'y}}\le\varepsilon\norm x\norm y$ for $x,y\in E$, and $\RePart\ip x{H_zx}\ge\tfrac14N^{36}\norm x^2$ for $x$ orthogonal to $\ran W$.'''
+lean = "CategoryTheory.Center.exists_sectorHamiltonian_band"
