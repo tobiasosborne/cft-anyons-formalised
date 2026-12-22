@@ -60,6 +60,7 @@ import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
 import CftAnyons.Defs.EnergyBand
+import CftAnyons.Defs.EvenAlgebra
 import CftAnyons.Defs.ExponentialMap
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FiniteIndex
@@ -71,6 +72,7 @@ import CftAnyons.Defs.FineChain
 import CftAnyons.Defs.FineChainExcitation
 import CftAnyons.Defs.FineChainFourier
 import CftAnyons.Defs.FineChainMoment
+import CftAnyons.Defs.FockRepresentation
 import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FullOutput
 import CftAnyons.Defs.FusionCategory
@@ -326,6 +328,7 @@ import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
+import CftAnyons.ForMathlib.PositiveContractionPowers
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
 import CftAnyons.ForMathlib.PowerSeriesNormProd
@@ -441,6 +444,7 @@ import CftAnyons.Results.Carrier.UnitCodeSector
 import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnitSpinLift
 import CftAnyons.Results.Carrier.UnusedSector
+import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
