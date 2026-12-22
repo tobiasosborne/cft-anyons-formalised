@@ -224,6 +224,7 @@ import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute

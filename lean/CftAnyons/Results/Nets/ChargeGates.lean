@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.MovingSector
 import CftAnyons.Defs.TensorPlaceAll
+import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.Results.Nets.CutChange
@@ -122,46 +123,6 @@ private theorem conj_map_mem_slotAlgebra {u : H →L[ℂ] H} (hu : u ∈ unitary
 
 /-! ### Conjugation by a layer of commuting gates -/
 
-private theorem mul_conj {B : Type*} [Semigroup B] [StarMul B] (a b T : B) :
-    a * b * T * star (a * b) = a * (b * T * star b) * star a := by
-  simp only [star_mul, mul_assoc]
-
-/-- Two products of commuting unitaries conjugate `A` to the same element if they differ only in
-factors that commute with `A`. -/
-private theorem list_prod_conj_congr {B ι : Type*} [Monoid B] [StarMul B] {G G' : ι → B}
-    (hU : ∀ i, G i ∈ unitary B) (hU' : ∀ i, G' i ∈ unitary B) {A : B} {l : List ι}
-    (hl : l.Pairwise fun i j ↦ Commute (G i) (G j))
-    (hl' : l.Pairwise fun i j ↦ Commute (G' i) (G' j))
-    (h : ∀ i ∈ l, G i = G' i ∨ Commute (G i) A ∧ Commute (G' i) A) :
-    (l.map G).prod * A * star (l.map G).prod = (l.map G').prod * A * star (l.map G').prod := by
-  have cancel {F : ι → B} (hF : ∀ i, F i ∈ unitary B) {i : ι} {l : List ι}
-      (hi : ∀ j ∈ l, Commute (F i) (F j)) (hA : Commute (F i) A) :
-      F i * ((l.map F).prod * A * star (l.map F).prod) * star (F i) =
-        (l.map F).prod * A * star (l.map F).prod := by
-    have hP : Commute (F i) (l.map F).prod := Commute.list_prod_right _ _ fun b hb ↦ by
-      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hb
-      exact hi j hj
-    have hPu : (l.map F).prod ∈ unitary B := Submonoid.list_prod_mem _ fun b hb ↦ by
-      obtain ⟨j, -, rfl⟩ := List.mem_map.1 hb
-      exact hF j
-    have hP' : Commute (F i) (star (l.map F).prod) :=
-      Commute.units_inv_right (u := Unitary.toUnits ⟨_, hPu⟩) hP
-    exact Unitary.conj_eq_of_mul_eq (hF i) ((hP.mul_right hA).mul_right hP')
-  have split (F : ι → B) (i : ι) (l : List ι) :
-      ((i :: l).map F).prod * A * star ((i :: l).map F).prod =
-        F i * ((l.map F).prod * A * star (l.map F).prod) * star (F i) := by
-    simp only [List.map_cons, List.prod_cons, star_mul, mul_assoc]
-  induction l with
-  | nil => rfl
-  | cons i l ih =>
-    simp only [List.forall_mem_cons] at h
-    rw [List.pairwise_cons] at hl hl'
-    have ih := ih hl.2 hl'.2 h.2
-    rw [split, split]
-    rcases h.1 with h | h
-    · rw [ih, h]
-    · rw [cancel hU hl.1 h.1, cancel hU' hl'.1 h.2, ih]
-
 section layer
 
 variable {ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p i ≠ q i) {l : List ι}
@@ -196,7 +157,8 @@ private theorem layer_conj_congr
         star (l.map fun i ↦ placePair (p i) (q i) (hpq i) (G i).val).prod =
       (l.map fun i ↦ placePair (p i) (q i) (hpq i) (G' i).val).prod * T *
         star (l.map fun i ↦ placePair (p i) (q i) (hpq i) (G' i).val).prod :=
-  list_prod_conj_congr (fun i ↦ Unitary.map_mem _ (G i).2) (fun i ↦ Unitary.map_mem _ (G' i).2)
+  Unitary.list_prod_conj_congr (fun i ↦ Unitary.map_mem _ (G i).2) (fun i ↦ Unitary.map_mem _
+      (G' i).2)
     (hl.imp fun h ↦ h _ _) (hl.imp fun h ↦ h _ _) fun i hi ↦
       (hS i hi).imp (fun h ↦ by rw [hG i h.2]) fun h ↦
         ⟨commute_placePair_of_mem hT _ h.1 h.2 _, commute_placePair_of_mem hT _ h.1 h.2 _⟩
@@ -237,7 +199,7 @@ private theorem moveGates_conj_mem
     (V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     (moveGates V V').val * T * star (moveGates V V').val ∈ slotAlgebra H S₂ := by
   have hi := Fin.sub_one_ne_self (two_le_of_even hn)
-  rw [moveGates_val V V' hi, mul_conj]
+  rw [moveGates_val V V' hi, Unitary.mul_conj]
   have h := layer_conj_mem hi (pairwise_commute_round hn hi 0)
     (fun i h ↦ hS i (by simpa using h)) h₁ hT fun i ↦ transitionGate (V i) (V' i)
   exact layer_conj_mem hi (pairwise_commute_round hn hi 1)
@@ -259,7 +221,7 @@ private theorem moveGates_conj_congr
     (fun i h ↦ hS i (by simpa using h)) hT fun i hi ↦ hG i (h₂ hi)
   have e' := layer_conj_congr hi (pairwise_commute_round hn hi 1)
     (fun i h ↦ hS₁ i (by simpa using h)) hm hG
-  rw [moveGates_val V V' hi, moveGates_val U U' hi, mul_conj, mul_conj, e', e]
+  rw [moveGates_val V V' hi, moveGates_val U U' hi, Unitary.mul_conj, Unitary.mul_conj, e', e]
 
 end moves
 
