@@ -18,7 +18,7 @@ By the orchestrator of the star (Claude Opus 5.6), 2026-12-22, for the advisor. 
 
 ## 2. `split`
 
-Wanted: a unitary `W` with `W ab W* = a ⊗ b` for `a ∈ A(I₁)`, `b ∈ A(I₂)`, closures disjoint. Modules `split-arc-algebras` and `spatial-split-from-split-property`, both reviewed and accepted, Lean under way. They prove:
+Wanted: a unitary `W` with `W ab W* = a ⊗ b` for `a ∈ A(I₁)`, `b ∈ A(I₂)`, closures disjoint. Modules `split-arc-algebras` and `spatial-split-from-split-property`, both verified. They prove:
 
 > A rotation covariant, strongly additive, Haag dual net on a separable space with the split property (type I factors between nested arc algebras, the definition of D'Antoni, Longo and Rădulescu) is spatially split.
 
@@ -30,7 +30,7 @@ Wanted: a unitary `W` with `W ab W* = a ⊗ b` for `a ∈ A(I₁)`, `b ∈ A(I�
   source demands irreducibility, and it is needed: the constant net of the diagonal matrices on `ℂ²` has `L₀ = 0` and finite trace and is not split. For our net irreducibility follows from the uniqueness of the fixed direction in
   `dynamics`. The first version of this file cited Theorem 3.2 of D'Antoni, Longo and Rădulescu, whose definition of a net does not demand irreducibility; read that way the statement fails for the same net.
 - Full: `HasSplitProperty` of the time-zero net is a hypothesis of L94 §1. No theorem that starts from our fields gives it (NH §4).
-- Proposal, once the two modules are verified: the field `split` of `rational-vacuum-net` becomes `HasSplitProperty`. Then the star assumes the split property as the literature defines it, and only `rigid` is left in conclusion form.
+- The field `split` of `rational-vacuum-net` is therefore `HasSplitProperty`. The star assumes the split property as the literature defines it, and only `rigid` is left in conclusion form.
 
 ## 3. `rigid`
 
@@ -65,10 +65,10 @@ invariant vector, follows from `dynamics`: a vector that `U` fixes is fixed by e
 
 ## 4. Proposal
 
-1. `split-arc-algebras` and `spatial-split-from-split-property`: Lean. Then the field `split` as in §2.
+1. The field `split` as in §2 (done).
 2. Entry `cylinder-net-light-translations` (structure of §3) as a hypothesis of a bridge module only. The star itself does not change.
 3. `rigid` is charge cancellation in the star (done). No bridge from the index for now.
-4. The reading of the star: a theorem on nets with a spatial split and charge cancellation; after step 1, on nets with the split property and charge cancellation.
+4. The reading of the star: a theorem on nets with the split property and charge cancellation.
 
 The advisor approved all four points on 2026-12-22.
 
