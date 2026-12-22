@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Results.Fusion.BankLocality
 public import CftAnyons.Results.Fusion.NaturalArcAlgebra
+import CftAnyons.ForMathlib.UnitaryListConjugation
 
 /-! # Angular collars for bank refinement circuits
 
@@ -99,67 +100,6 @@ private theorem cyclicArc_blocks_subset {M s a c : ℕ} [NeZero M] {g p : ℤ} (
   push_cast at hy₂
   exact mem_cyclicArc_intCast.mpr ⟨y, rfl, by linarith, by push_cast; linarith⟩
 
-/-! ### Conjugation by products of unitaries -/
-
-section Conjugation
-
-variable {R B : Type*} [CommSemiring R] [StarRing R] [Semiring B] [StarRing B] [Algebra R B]
-  [StarModule R B]
-
-private theorem conj_eq_of_commute {U X : B} (hU : U ∈ unitary B) (h : Commute U X) :
-    U * X * star U = X := by
-  rw [h.eq, mul_assoc, Unitary.mul_star_self_of_mem hU, mul_one]
-
-private theorem commute_star_of_mem_unitary {U X : B} (hU : U ∈ unitary B) (h : Commute X U) :
-    Commute X (star U) := by
-  change X * star U = star U * X
-  calc X * star U = star U * U * X * star U := by
-        rw [Unitary.star_mul_self_of_mem hU, one_mul]
-    _ = star U * X := by
-        rw [mul_assoc (star U), ← h.eq, mul_assoc, mul_assoc, Unitary.mul_star_self_of_mem hU,
-          mul_one]
-
-/-- A product of unitaries, each of which lies in `S` or commutes with `S`, preserves `S`. -/
-private theorem prod_conj_mem (S : StarSubalgebra R B) {l : List B}
-    (hU : ∀ U ∈ l, U ∈ unitary B) (h : ∀ U ∈ l, U ∈ S ∨ ∀ X ∈ S, Commute U X) {A : B}
-    (hA : A ∈ S) : l.prod * A * star l.prod ∈ S := by
-  induction l with
-  | nil => simpa using hA
-  | cons U l ih =>
-    simp only [List.forall_mem_cons] at hU h
-    have hX := ih hU.2 h.2
-    have he : (U :: l).prod * A * star (U :: l).prod =
-        U * (l.prod * A * star l.prod) * star U := by
-      simp only [List.prod_cons, star_mul, mul_assoc]
-    rw [he]
-    rcases h.1 with hS | hS
-    · exact mul_mem (mul_mem hS hX) (star_mem hS)
-    · rwa [conj_eq_of_commute hU.1 (hS _ hX)]
-
-/-- A product of commuting unitaries, each of which lies in `S` or commutes with `A ∈ S`,
-conjugates `A` into `S`. -/
-private theorem prod_conj_mem_of_pairwise (S : StarSubalgebra R B) {l : List B}
-    (hU : ∀ U ∈ l, U ∈ unitary B) (hl : l.Pairwise Commute) {A : B}
-    (h : ∀ U ∈ l, U ∈ S ∨ Commute U A) (hA : A ∈ S) : l.prod * A * star l.prod ∈ S := by
-  induction l with
-  | nil => simpa using hA
-  | cons U l ih =>
-    simp only [List.forall_mem_cons] at hU h
-    rw [List.pairwise_cons] at hl
-    have hX := ih hU.2 hl.2 h.2
-    have he : (U :: l).prod * A * star (U :: l).prod =
-        U * (l.prod * A * star l.prod) * star U := by
-      simp only [List.prod_cons, star_mul, mul_assoc]
-    rw [he]
-    rcases h.1 with hS | hS
-    · exact mul_mem (mul_mem hS hX) (star_mem hS)
-    · have hP : Commute U l.prod := Commute.list_prod_right _ _ hl.1
-      have hPu : l.prod ∈ unitary B := Submonoid.list_prod_mem _ hU.2
-      rwa [conj_eq_of_commute hU.1
-        ((hP.mul_right hS).mul_right (commute_star_of_mem_unitary hPu hP))]
-
-end Conjugation
-
 /-! ### The periodic mask -/
 
 section Mask
@@ -217,7 +157,7 @@ private theorem layer_conj_mem (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
       arcSubalgebra Y Y' (Nat.add_sub_of_le hproper.le) ((s * (p - e) : ℤ) : ZMod M) := by
   have hstart (g : ZMod m) : ((s * g.val : ℕ) : ZMod M) = ((s * (g.val : ℤ) : ℤ) : ZMod M) := by
     push_cast; rfl
-  apply prod_conj_mem_of_pairwise
+  apply StarSubalgebra.list_prod_conj_mem_of_pairwise
   · intro U hU
     obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hU
     exact (hE g hg).2.1
@@ -401,7 +341,7 @@ theorem bankCircuit_angularCollar
   have h₂ : (pairs.map (fun p ↦ p.2)).prod * ι A * star (pairs.map (fun p ↦ p.2)).prod ∈
       arcSubalgebra D.obj.1 D'.obj.1 (Nat.add_sub_of_le hwin.le)
         ((s * (2 * j) : ℤ) : ZMod M) := by
-    apply prod_conj_mem _ _ _ h₁
+    apply StarSubalgebra.list_prod_conj_mem _ _ _ h₁
     · intro U hU
       obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hU
       exact (hpairsG p hp).1
