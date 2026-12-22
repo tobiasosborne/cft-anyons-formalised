@@ -39,29 +39,4 @@ theorem exists_markTransfer {C : Type u} [Category.{v} C] [Preadditive C] [Linea
       adjoint (chargedSiteCode ζ spin (R := R) e s) ∘L D ∘L chargedSiteCode ζ spin (R := R) e o = O := by
   sorry
 
-/-- Placeholder of an accepted module that is not on `main` yet. -/
-theorem exists_sectorRepresentatives {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-    [DaggerCategory C] [IsUnitaryFusionCategory C]
-    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
-    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
-    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (F : FiniteSpinTower A Rot X₀)
-    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
-    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
-    {ζ : ι → Puncture C} (hζ : IsTwistMatching ζ spin)
-    {R m : ℕ → ℕ} [∀ k, NeZero (R k)] [∀ k, NeZero (m k)]
-    {e : ∀ k, ∀ x : Option (Fin (F.d k)) × Option ι,
-      markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y (m k)}
-    (he : ∀ k, IsObjectCopies (e k)) {I₀ I : ProperArc} (hI : I₀.CompactlyInside I)
-    {a : H →L[ℂ] H} (ha : a ∈ A.algebras I₀) :
-    ∃ x : ∀ k, StageAlgebra C Y (F.n k * (R k * m k)),
-      (∀ᶠ k in atTop, x k ∈ latticeArc Y Y' (F.n k * (R k * m k)) I) ∧ (∀ k, ‖x k‖ ≤ ‖a‖) ∧
-      ∀ s (ξ : K s), let Λ k := chargedSiteCode ζ spin (R := R k) (e k) s ∘L (T s).T k
-        Tendsto (fun k ↦ ‖stagePunctureProjection (ζ s) Y _ (x k) (Λ k ξ) - Λ k (π s I₀ a ξ)‖) atTop
-          (𝓝 0) ∧
-        Tendsto (fun k ↦ ‖stagePunctureProjection (ζ s) Y _ (star (x k)) (Λ k ξ) -
-          Λ k (π s I₀ (adjoint a) ξ)‖) atTop (𝓝 0) := by
-  sorry
-
 end CategoryTheory.Center

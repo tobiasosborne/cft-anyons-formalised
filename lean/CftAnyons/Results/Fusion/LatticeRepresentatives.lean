@@ -17,6 +17,7 @@ public import CftAnyons.Defs.StageAlgebra
 public import CftAnyons.Defs.StageComparison
 public import CftAnyons.Defs.StageObservables
 public import CftAnyons.Defs.UnitSite
+import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.LatticeArcs
 import CftAnyons.Results.Fusion.RingOfBlocks
@@ -103,16 +104,13 @@ theorem represents_latticeArc (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
     have : x k = hk.choose := dite_eq_left hk
     rw [this]
     exact hk.choose_spec
-  have hnc (k) (ψ) : ‖siteCode (b k) ψ‖ = ‖ψ‖ :=
-    (ContinuousLinearMap.norm_map_iff_adjoint_comp_self (siteCode (b k))).2
-    (siteCode_isometry (hR0 k) (hb k)) ψ
   have key (k : ℕ)
       (y : NeutralRing C Y (T.n k * (R k * m k)) →L[ℂ] NeutralRing C Y (T.n k * (R k * m k)))
       (O : SpinWords (T.n k) (T.d k) →L[ℂ] SpinWords (T.n k) (T.d k)) (c : H →L[ℂ] H) (ξ : H)
       (h : y ∘L siteCode (b k) = siteCode (b k) ∘L O) :
       ‖y (S.Λ k ξ) - S.Λ k (c ξ)‖ = ‖O (T.T k ξ) - T.T k (c ξ)‖ := by
-    rw [hΛ, ← hnc k, map_sub]
-    exact congrArg (fun v ↦ ‖v - siteCode (b k) (T.T k (c ξ))‖) (DFunLike.congr_fun h (T.T k ξ))
+    rw [hΛ]
+    exact norm_sub_eq_of_intertwine (siteCode_isometry (hR0 k) (hb k)) h c ξ
   refine ⟨x, ‖a‖, ?_, fun k ↦ ?_, fun ξ ↦ ?_, fun ξ ↦ ?_⟩
   · filter_upwards [hx] with k hk
     rw [hL]
