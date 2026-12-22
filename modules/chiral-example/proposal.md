@@ -1,9 +1,10 @@
 # A non-trivial chiral conformal net in Lean: design note
 
-Design only. No module is opened, no database entry is written, no library file is changed. Nothing here is reviewed.
+Design note, approved by the advisor on 2026-12-22 (`briefs/chiral-example.md`). It was written before any module was opened.
+**Independent review:** `review-1.md`, no blocker, every point complete after the repairs that it writes out. §§3.2 and 3.3 are corrected after it; where the review says more, the review counts.
 Author: Claude Opus 5.6 (design worker), 2026-12-22.
 
-Marks: **[paper]** proved in this note, not reviewed. **[lean]** proved in Lean in a scratch file, without `sorry`. **[num]** computed in a finite model. **[lit]** read at the source, with the
+Marks: **[paper]** proved in this note, read by the reviewer. **[lean]** proved in Lean in a scratch file, without `sorry`. **[num]** computed in a finite model. **[lit]** read at the source, with the
 locator of §7. **[ref]** cited in a source that was read, not opened itself. **[guess]** an estimate.
 
 Drafts, in `scratch/chiral-example/` (ignored by git):
@@ -73,7 +74,8 @@ The field is a real-linear `c` with `c(f)* = c(f)`, `c(f)² = ‖f‖²`, and `c
 2. For real orthogonal `v₁, …, v_{2n} ∈ V` the operator `iⁿ c(v₁)⋯c(v_{2n})` is self-adjoint. On `Ω` it gives `iⁿ v₁∧…∧v_{2n}` plus terms of lower degree. All `⟨v_j,v_k⟩` are imaginary, so these are real
    multiples of the same vectors in degree `2n-2`. By induction all `iⁿ v₁∧…∧v_{2n}` lie in the real span of the `aΩ`. The same for `V^⊥ = -iK'`, where `K = V` and `K'` is the symplectic complement.
 3. So it is enough that `K^{∧m} + iK'^{∧m}` is dense in `Λ^m h`. Let `ζ ∈ Λ^m h` be orthogonal to it, and let `⟨T u, x⟩ = ⟨ζ, x ∧ u⟩`. Then `T : Λ^{m-1}h → h` is antilinear. With `K₁` the closed real span of
-   `K^{∧(m-1)}`, the orthogonality says `T K₁ ⊥ K`. By induction the symplectic complement of `K₁` is the closed real span of `K'^{∧(m-1)}`, so `T K₁' ⊂ K'' = K`. `K₁` is standard because `K` and `K'` are.
+   the wedges of `m-1` vectors of `K`, the orthogonality says `T K₁ ⊥ K`. By induction `K₁'` is the closed real span of the wedges of `m-1` vectors of `K'`, so `T K₁' ⊂ K'' = K`. `K₁` is standard: the complex spans of both families are
+   dense, and `K₁ ∩ iK₁` is complex orthogonal to the second one.
 4. **Key lemma [lean]** (`antilinear_eq_zero`): if `K₁` is a standard subspace, `K₂` a closed real subspace, `T` bounded and antilinear, `T K₁ ⊥ K₂` and `T K₁' ⊂ K₂`, then `T = 0`.
    Proof: let `p, q` be the real projections onto `K₁, iK₁`. The hypotheses give `‖Tx‖ ≤ ‖Tqx‖` on `K₁` and `‖Tx‖ ≤ ‖Tpx‖` on `iK₁`. So `‖Tpx‖ ≤ ‖Tp(pqp)ⁿx‖ → 0`, since `K₁ ∩ iK₁ = 0`.
 
@@ -89,8 +91,9 @@ Move them by Möbius dilations that shrink to `p`. Then `c(h₁)c(h₂) → λ` 
 
 **`implementers`** [paper]. *Shale–Stinespring*: a real isometry `R` of `h` onto `h₂` with `Σ_n ‖R₋e_n‖² < ∞`, `R₋f = (Rf + iR(if))/2`, is implemented by a unitary. Proof without the spectral theorem: let `n_i` be the commuting number
 operators of the new basis. Then `‖(1 - ∏_{k<i≤m}(1-n_i))Ω‖² ≤ Σ_{i>k}‖R₋e_i‖²`. So for large `k` a non-zero vector is killed by all new `a_i`, `i > k`. The other `k` operators `a_i` are applied one after the other where they do not
-vanish. This gives the new vacuum. The same estimate gives the overlap bound `1 - |⟨Ω,UΩ⟩|² ≤ Σ‖R₋e_n‖²` ([num]: ratio at most 0.50 in 200 cases). It implies projective continuity, and that implementers near the
-identity are even. A path to the identity then shows that every diffeomorphism implementer is even. Wassermann §3, pp. 9–11 [lit], uses the spectral theorem.
+vanish. This gives the new vacuum. The same estimate gives the overlap bound `1 - |⟨Ω,UΩ⟩|² ≤ Σ‖R₋e_n‖²` ([num]: ratio at most 0.50 in 200 cases; the review shows that the constant 1 is
+best in general and 1/2 for an even implementer). Applied to the relative maps `R_{s₀}⁻¹R_s` it implies projective continuity. Every implementer is even or odd, and near the identity it is even. A path to the identity then shows that every
+diffeomorphism implementer is even. Wassermann §3, pp. 9–11 [lit], uses the spectral theorem.
 *Hilbert–Schmidt bound*: the antilinear part has the entries `∫ a(t) e^{2πi(sφ(t) - rt)} dt` with half-integers `r > 0 > s`, `a` smooth, `φ' > 0`. The phase has derivative at most `-c(r+|s|)`. **Two** integrations by parts
 give `C/(r+|s|)²`, which is square summable; one is not enough. `C` is locally uniform in smooth families. The same lemma with `φ = id` covers multiplication by smooth functions; for those Wassermann p. 11 has `‖[P,m(f)]‖₂ ≤ ‖f'‖₂` [lit].
 *Locality*: a diffeomorphism localised in `I` acts on `V_{I'}` as `±1`. So `U_g` commutes with `A(I')`, and Haag duality puts it into `A(I)`. *Multiplicativity*: `c` is irreducible.
@@ -99,7 +102,8 @@ give `C/(r+|s|)²`, which is square summable; one is not enough. `C` is locally 
 - *Absorption* `T`: in the gap `I ∖ J` take wave packets `g_n = φ_n cos(2πN_n t)`, `g'_n = φ_n sin(2πN_n t)` with disjoint supports and `Σ‖ig_n - g'_n‖² < ∞` ([num]: 1.5e-2, 1.5e-4, 2.9e-8 at `N = 50, 200, 800`). A Hilbert hotel on their
   span `W` gives `W ≅ W ⊕ h`. `T` is `x ↦ (x,0)` on `W^⊥`. Its antilinear part is Hilbert–Schmidt because `W` is complex up to a Hilbert–Schmidt error.
 - *Rotation*: `(a,b) ↦ (cos α·a - sin α·b, sin α·a + cos α·b)` with a smooth `α(t)`, `π/2` on `J` and `0` on `I'`.
-The implementer `U_R : 𝓕 → 𝓕 ⊗ 𝓕` takes `𝓔(V_{I'})` to the first factor and `𝓔(V_J)` to the second. On the even part `(ev⊗ev) ⊕ (odd⊗odd) ≅ 𝓕 ⊗ H`, by `1 ⊕ (1⊗c(g))` with a unit `g ∈ V_{J'}`. The operators `1 ⊗ T` there form a type I factor in the
+The implementer `U_R : 𝓕 → 𝓕 ⊗ 𝓕` takes `𝓔(V_{I'})` to the first factor and `𝓔(V_J)` to the second. `U_R H` is the even or the odd part of the
+product, for `U_R` may be odd. In both cases it is `𝓕 ⊗ H`, for instance `(ev⊗ev) ⊕ (odd⊗odd) ≅ 𝓕 ⊗ H` by `1 ⊕ (1⊗c(g))` with a unit `g ∈ V_{J'}`. The operators `1 ⊗ T` there form a type I factor in the
 spatial form of `IsTypeIFactor`. It contains `A(J)` and commutes with `A(I')`, so it lies in `A(I)`. The idea of a local flip is that of D'Antoni and Longo (1983) [ref].
 
 **`index`** [paper]. Let `I₁, I₂` be the arcs and `I₃, I₄` the gaps. `M = twoArcDual = (𝓔(V₃) ∨ 𝓔(V₄))'`, `N = twoArcAlgebra = 𝓔(V₁) ∨ 𝓔(V₂)`.
@@ -171,6 +175,7 @@ Lines are guesses. "Lib" are modules of the library that are verified.
 | M15 | `majorana-split` | Fock space of `h ⊕ h`, type I factor | M3, M12, M14 | 400 |
 | M16 | `majorana-two-interval` | `E₁`, `E₂`, composition of expectations | M3, M12, M14 | 350 |
 | M17 | `majorana-completely-rational` | assembly, `exists_chiral_example` | M10 to M16 | 150 |
+| later | `majorana-odd-sector` | the odd part of `𝓕` as a charged sector of the even net, energies `n+1/2` summed over odd sets (goal L68, `briefs/l68.md` §9) | M10, M11 | – |
 
 M1, M2a, M2b, M5, M6 are independent and can start together. The longest chain is M5 → M7 → M9 → M10 → M12 → M13, M15, M16 → M17.
 
@@ -207,7 +212,7 @@ twisted duality, CMP 86 (1982), [doi](https://doi.org/10.1007/BF01205664); C. D'
 
 ## 8. Open points
 
-1. Nothing marked [paper] has been read by a second person. A review of §3.2 (steps 2 and 3) and of the absorption `T` should come before interfaces are written.
+1. Settled: the independent review is `review-1.md`.
 2. **Definitions for the database**: Fock representation, even part, even algebra, Majorana vector, arc subspace. Drafts elaborate. The general notions (M1, M2, M3, M5, M6) can go to `ForMathlib`.
 3. `HasFiniteIndex` has only `refl`. M16 needs a composition lemma for `IsNormalExpectation`, or a direct proof for `E₂E₁`. The direct proof is shorter.
 4. The descent of a strongly continuous representation from `SL(2,ℝ)` to the library's `PSL` and the match of its action with the `SU(1,1)` form are routine, but I did not test them in Lean.
