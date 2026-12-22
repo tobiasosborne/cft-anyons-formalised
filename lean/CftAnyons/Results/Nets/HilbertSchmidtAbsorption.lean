@@ -12,7 +12,23 @@ public import CftAnyons.ForMathlib.HilbertSchmidtSum
 # Real isometries with a Hilbert–Schmidt antilinear part, and the absorption of a second copy
 
 For a bounded real-linear map `R` between complex Hilbert spaces, `R x + I • R (I • x)` is twice the
-antilinear part of `R` at `x`.
+antilinear part of `R` at `x`. The sum of the squares of its norms over a Hilbert basis is, up to a
+constant, the squared Hilbert–Schmidt norm of the antilinear part.
+
+## Main results
+
+* `CftAnyons.tsum_enorm_antilinear_eq`: the sum does not depend on the basis.
+* `CftAnyons.tsum_enorm_antilinear_symm`: it is the same for the inverse of a real orthogonal map.
+* `CftAnyons.summable_antilinear_comp`: maps with a finite sum are closed under composition.
+* `CftAnyons.exists_absorption`: a sequence of nearly complex pairs absorbs a second copy of the
+  space.
+
+## Implementation notes
+
+The proofs use the real inner product of `ClosedSubmodule` and real Hilbert bases. In
+`exists_absorption` the isometry is a Hilbert hotel on the pairs. On the complement of the pairs its
+antilinear part factors through one corner of the multiplication by `I`. The Hilbert–Schmidt sum of
+that corner is the sum of its adjoint, the other corner, which the pairs control.
 -/
 
 @[expose] public section
@@ -92,7 +108,7 @@ private theorem antiPart_comp_apply (R : h →L[ℝ] h₂) (S : h₂ →L[ℝ] h
   simp [antiPart_apply, smul_smul, sub_eq_add_neg]
   abel
 
-/-- A nearly complex pair `v`, `v'` has a small antilinear part on `v'`, if it does on `v`. -/
+/-- A bound for the antilinear part of `R` at `x'` by the one at `x`, if `I • x` is near `x'`. -/
 private theorem eNorm_antiPart_sq_le (R : h →L[ℝ] h₂) (x x' : h) :
     ‖antiPart R x'‖ₑ ^ 2 ≤ 2 * (‖antiPart R x‖ₑ ^ 2 +
       ‖antiPart R‖ₑ ^ 2 * ‖Complex.I • x - x'‖ₑ ^ 2) := by
@@ -104,7 +120,7 @@ private theorem eNorm_antiPart_sq_le (R : h →L[ℝ] h₂) (x x' : h) :
   gcongr
   exact (antiPart R).le_opENorm _
 
-/-- The antilinear part on `v` for a nearly complex pair `v`, `v'`. -/
+/-- A bound for the antilinear part of `R` at `x`, if `I • x` is near `x'`. -/
 private theorem eNorm_antiPart_sq_le' (R : h →L[ℝ] h₂) (x x' : h) :
     ‖antiPart R x‖ₑ ^ 2 ≤ 2 * (‖R x + Complex.I • R x'‖ₑ ^ 2 +
       ‖R‖ₑ ^ 2 * ‖Complex.I • x - x'‖ₑ ^ 2) := by
@@ -294,7 +310,6 @@ private theorem orthonormal_sumElim {g g' : ℕ → h}
     (hg : ∀ m n, (inner ℂ (g m) (g n)).re = if m = n then 1 else 0)
     (hg' : ∀ m n, (inner ℂ (g' m) (g' n)).re = if m = n then 1 else 0)
     (hgg' : ∀ m n, (inner ℂ (g m) (g' n)).re = 0) : Orthonormal ℝ (Sum.elim g g') := by
-  classical
   rw [orthonormal_iff_ite]
   rintro (m | m) (n | n)
   · simpa [ClosedSubmodule.inner_real_eq_re_inner] using hg m n
@@ -305,14 +320,10 @@ private theorem orthonormal_sumElim {g g' : ℕ → h}
 
 end Antilinear
 
-section Outputs
-
-variable {ι κ h h₂ h₃ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-  [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [NormedAddCommGroup h₃] [InnerProductSpace ℂ h₃]
-
 /-- The Hilbert–Schmidt sum of the antilinear part of a bounded real-linear map does not depend on
 the Hilbert basis. `module: hilbert-schmidt-absorption.basis` -/
-theorem tsum_enorm_antilinear_eq [CompleteSpace h₂]
+theorem tsum_enorm_antilinear_eq {ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
     (e : HilbertBasis ι ℂ h) (e' : HilbertBasis κ ℂ h) (R : h →L[ℝ] h₂) :
     ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
       ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2 := by
@@ -322,7 +333,8 @@ theorem tsum_enorm_antilinear_eq [CompleteSpace h₂]
 
 /-- The Hilbert–Schmidt sums of the antilinear parts of a real orthogonal map and of its inverse
 agree. `module: hilbert-schmidt-absorption.symm` -/
-theorem tsum_enorm_antilinear_symm
+theorem tsum_enorm_antilinear_symm {ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
     (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂) (R : h ≃ₗᵢ[ℝ] h₂) :
     ∑' k, ‖R.symm (e₂ k) + Complex.I • R.symm (Complex.I • e₂ k)‖ₑ ^ 2 =
       ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 := by
@@ -336,23 +348,26 @@ theorem tsum_enorm_antilinear_symm
 
 /-- The bounded real-linear maps with a Hilbert–Schmidt antilinear part are closed under
 composition. `module: hilbert-schmidt-absorption.comp` -/
-theorem summable_antilinear_comp [CompleteSpace h₃]
+theorem summable_antilinear_comp {ι κ h h₂ h₃ : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup h₃] [InnerProductSpace ℂ h₃] [CompleteSpace h₃]
     (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂) (R : h →L[ℝ] h₂) (S : h₂ →L[ℝ] h₃)
     (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
     (hS : Summable fun k ↦ ‖S (e₂ k) + Complex.I • S (Complex.I • e₂ k)‖ ^ 2) :
     Summable fun i ↦ ‖S (R (e i)) + Complex.I • S (R (Complex.I • e i))‖ ^ 2 := by
-  have := e.completeSpace
   have := e₂.completeSpace
   obtain ⟨b, -, -⟩ := e.exists_real
   obtain ⟨c, -, -⟩ := e₂.exists_real
   exact (summable_antiPart_iff e b (S ∘L R)).mpr <| tsum_antiPart_comp_ne_top b c
     ((summable_antiPart_iff e b R).mp hR) ((summable_antiPart_iff e₂ c S).mp hS)
 
-/-- A second copy of a complex Hilbert space `h` is absorbed by a sequence of nearly complex pairs
-`g n`, `g' n` of vectors that are orthonormal for the real inner product: a real orthogonal map of
-`h` onto `h ⊕ h` that is the inclusion on the complement of the pairs has a Hilbert–Schmidt
+/-- Let `g n`, `g' n` be pairs that are together orthonormal for the real inner product and nearly
+complex, `I • g n ≈ g' n` with square summable errors. Then there is a real orthogonal map of `h`
+onto `h ⊕ h` that is `x ↦ (x, 0)` on the complement of all pairs and has a Hilbert–Schmidt
 antilinear part. `module: hilbert-schmidt-absorption.absorption` -/
-theorem exists_absorption (e : HilbertBasis ℕ ℂ h) (g g' : ℕ → h)
+theorem exists_absorption {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (e : HilbertBasis ℕ ℂ h) (g g' : ℕ → h)
     (hg : ∀ m n, (inner ℂ (g m) (g n)).re = if m = n then 1 else 0)
     (hg' : ∀ m n, (inner ℂ (g' m) (g' n)).re = if m = n then 1 else 0)
     (hgg' : ∀ m n, (inner ℂ (g m) (g' n)).re = 0)
@@ -363,7 +378,5 @@ theorem exists_absorption (e : HilbertBasis ℕ ℂ h) (g g' : ℕ → h)
       Summable fun n ↦ ‖T (e n) + Complex.I • T (Complex.I • e n)‖ ^ 2 :=
   exists_absorption_real e (orthonormal_sumElim hg hg' hgg')
     (summable_norm_sq_iff_tsum_eNorm_sq_ne_top.mp hJ)
-
-end Outputs
 
 end CftAnyons
