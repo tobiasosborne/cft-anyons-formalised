@@ -1,0 +1,195 @@
+id = "even-expectations"
+title = "Two averages with constant one half, and a finite index bound for two pairs of subspaces"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.EvenExpectations"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. The part of M16 of the proposal that does not see arcs. For two arcs with the gaps, V₁, V₂ are the spaces of the arcs and V₃, V₄ those of the gaps. gap is E₁(x) = (x + wxw*)/2 with w = c(f₀)c(g₀) on H; it needs no duality.
+sum is E₂(x) = (x + vxv*)/2 with v = U⁻¹(1 ⊗ P)U restricted to H, U the implementer of R and P the parity of the second factor. v is even for either parity of U, because 1 ⊗ P commutes with P ⊗ P. So the case distinction of the proposal and a vector in a
+gap are not needed, and neither is the square summability of the defect of R⁻¹(1 ⊕ -1)R. finite_index composes the two by even-duality: the commutant of 𝓔(V₃ ∪ V₄) is 𝓔(V₁ ⊔ V₂). The bound is 1/4; no value of an index is claimed
+(briefs/chiral-example.md, ruling 7). N and M are given by their sets, so that the two-arc algebras of the library fit.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "module"
+name = "exists_tensor"
+ref = "graded-tensor-fock.tensor"
+type = '''c(f) ⊗ 1 + P ⊗ c₂(g) is a Fock representation of h ⊕ h₂'''
+
+[[input]]
+kind = "module"
+name = "exists_implementer"
+ref = "shale-stinespring.exists"
+type = '''∃ U, U c(f) = c₂(R f) U, if the defect of R is square summable'''
+
+[[input]]
+kind = "module"
+name = "eq_smul_one"
+ref = "fock-representation-rules.irreducible"
+type = '''T commutes with every c(f) → T = z 1'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''∃ P, P† = P ∧ P² = 1 ∧ P Ω = Ω ∧ P c(f) = −c(f) P'''
+
+[[input]]
+kind = "module"
+name = "mem_range_iff"
+ref = "fock-representation-rules.parity"
+type = '''x ∈ range j ↔ P x = x; x ⟂ range j ↔ P x = −x'''
+
+[[input]]
+kind = "module"
+name = "anticomm"
+ref = "fock-representation-rules.anticommutator"
+type = '''c(f)c(g) + c(g)c(f) = 2 Re⟪f,g⟫ 1'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''j j† c(f)c(g) j x = c(f)c(g) j x'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''c(f)c(g) maps range j into itself'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''T ∈ 𝓔(V)′ ↔ T commutes with j†c(f)c(g)j for f, g ∈ V'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "even-algebra-rules.mono"
+type = '''V ⊆ closure of span_ℝ W → 𝓔(V) ≤ 𝓔(W)'''
+
+[[input]]
+kind = "module"
+name = "join"
+ref = "even-algebra-rules.join"
+type = '''T ∈ 𝓔(V)′ ∩ 𝓔(W)′ commutes with c(f₀)c(g₀) → T ∈ 𝓔(V ∪ W)′'''
+
+[[input]]
+kind = "module"
+name = "duality"
+ref = "even-duality.duality"
+type = '''𝓔(V)′ = 𝓔(V^⊥) for a standard V'''
+
+[[output]]
+name = "gap"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {V W : Set h}
+    (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) {f₀ g₀ : h} (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W)
+    (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {M : VonNeumannAlgebra H}
+    (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer
+      (evenAlgebra c j V ∪ evenAlgebra c j W : Set (H →L[ℂ] H))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (evenAlgebra c j (V ∪ W)).commutant M E ∧
+        ∀ x ∈ M, 0 ≤ x → (2⁻¹ : ℝ) • x ≤ E x'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $V,W\subseteq h$ with $\RePart\ip{f}{g}=0$ for $f\in V$, $g\in W$, and let $f_0\in V$, $g_0\in W$ be unit vectors. Let $M$ be the commutant of $\EvenAlg{c}{V}\cup\EvenAlg{c}{W}$ \dref{even-algebra} \dref{commutant}. There is a normal conditional expectation $E$ of $M$ onto the commutant of $\EvenAlg{c}{V\cup W}$ \dref{normal-expectation} with $\frac12x\le E(x)$ for every $x\in M$ with $x\ge0$.'''
+lean = "CftAnyons.exists_isNormalExpectation_gap"
+
+[[output]]
+name = "sum"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) {V W : Set h}
+    (hV : ∀ f ∈ V, R f = WithLp.toLp 2 (0, f)) (hW : ∀ f ∈ W, R f = WithLp.toLp 2 (f, 0))
+    {f₀ g₀ : h} (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1)
+    {N : VonNeumannAlgebra H} (hN : (N : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (evenAlgebra c j V ∪ evenAlgebra c j W : Set (H →L[ℂ] H)))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H), IsNormalExpectation N (evenAlgebra c j (V ∪ W)) E ∧
+      ∀ x ∈ evenAlgebra c j (V ∪ W), 0 ≤ x → (2⁻¹ : ℝ) • x ≤ E x'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $R$ be a real-linear isometry of $h$ onto the Hilbert sum $h\oplus h$, and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$. Let $V,W\subseteq h$ with $Rf=(0,f)$ for $f\in V$ and $Rf=(f,0)$ for $f\in W$. Let $f_0\in V$ and $g_0\in W$ be unit vectors, and let $N$ be the bicommutant of $\EvenAlg{c}{V}\cup\EvenAlg{c}{W}$ \dref{even-algebra} \dref{commutant}. There is a normal conditional expectation $E$ of $\EvenAlg{c}{V\cup W}$ onto $N$ \dref{normal-expectation} with $\frac12x\le E(x)$ for every $x\in\EvenAlg{c}{V\cup W}$ with $x\ge0$.'''
+lean = "CftAnyons.exists_isNormalExpectation_sum"
+
+[[output]]
+name = "compose"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N P M : VonNeumannAlgebra H} {E₁ E₂ : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (h₁ : IsNormalExpectation P M E₁) (h₂ : IsNormalExpectation N P E₂) {a b : ℝ} (hb : 0 ≤ b)
+    (hE₁ : ∀ x ∈ M, 0 ≤ x → a • x ≤ E₁ x) (hE₂ : ∀ x ∈ P, 0 ≤ x → b • x ≤ E₂ x) :
+    IsNormalExpectation N M (E₂ ∘ E₁) ∧ ∀ x ∈ M, 0 ≤ x → (a * b) • x ≤ E₂ (E₁ x)'''
+statement = '''Let $N\subseteq P\subseteq M$ be von Neumann algebras on a complex Hilbert space, $E_1$ a normal conditional expectation of $M$ onto $P$ and $E_2$ one of $P$ onto $N$ \dref{normal-expectation}. Let $a$ and $b\ge0$ be real numbers with $ax\le E_1(x)$ for $x\in M$, $x\ge0$, and $bx\le E_2(x)$ for $x\in P$, $x\ge0$. Then $E_2\circ E_1$ is a normal conditional expectation of $M$ onto $N$, and $ab\,x\le E_2(E_1(x))$ for $x\in M$, $x\ge0$.'''
+lean = "CftAnyons.IsNormalExpectation.comp"
+
+[[output]]
+name = "finite_index"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (V₁ V₂ V₃ V₄ : ClosedSubmodule ℝ h) (S : StandardSubspace h)
+    (hS : S.toClosedSubmodule = V₃ ⊔ V₄) (hS' : (S.toClosedSubmoduleᗮ : ClosedSubmodule ℝ h) = V₁ ⊔ V₂)
+    (h₃₄ : ∀ f ∈ V₃, ∀ g ∈ V₄, (inner ℂ f g).re = 0)
+    (h₁ : V₁ ≠ ⊥) (h₂ : V₂ ≠ ⊥) (h₃ : V₃ ≠ ⊥) (h₄ : V₄ ≠ ⊥)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
+    (hR₁ : ∀ f ∈ V₁, R f = WithLp.toLp 2 (0, f)) (hR₂ : ∀ f ∈ V₂, R f = WithLp.toLp 2 (f, 0))
+    {N M : VonNeumannAlgebra H} (hN : (N : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (evenAlgebra c j V₁ ∪ evenAlgebra c j V₂ : Set (H →L[ℂ] H))))
+    (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer
+      (evenAlgebra c j V₃ ∪ evenAlgebra c j V₄ : Set (H →L[ℂ] H))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H), IsNormalExpectation N M E ∧
+      ∀ x ∈ M, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of the complex Hilbert space $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $V_1,V_2,V_3,V_4$ be non-zero closed real subspaces of $h$ such that the closure $S$ of $V_3+V_4$ is a standard subspace \dref{standard-subspace}, $\rperp{S}$ is the closure of $V_1+V_2$ \dref{real-orthocomplement}, and $\RePart\ip{f}{g}=0$ for $f\in V_3$, $g\in V_4$. Let $R$ be a real-linear isometry of $h$ onto $h\oplus h$ and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$, $Rf=(0,f)$ for $f\in V_1$ and $Rf=(f,0)$ for $f\in V_2$. Let $N$ be the bicommutant of $\EvenAlg{c}{V_1}\cup\EvenAlg{c}{V_2}$ and $M$ the commutant of $\EvenAlg{c}{V_3}\cup\EvenAlg{c}{V_4}$ \dref{even-algebra} \dref{commutant}. There is a normal conditional expectation $E$ of $M$ onto $N$ \dref{normal-expectation} with $\frac14x\le E(x)$ for every $x\in M$ with $x\ge0$. So $N\subseteq M$ has finite index \dref{finite-index}.'''
+lean = "CftAnyons.exists_isNormalExpectation_evenAlgebra"
