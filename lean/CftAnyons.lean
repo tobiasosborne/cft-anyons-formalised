@@ -91,6 +91,7 @@ import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NetDynamics
+import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
 import CftAnyons.Defs.PeriodicBank
@@ -120,6 +121,7 @@ import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralMultiplier
 import CftAnyons.Defs.SpectralSubspace
+import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
@@ -362,6 +364,7 @@ import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
+import CftAnyons.Results.Fusion.InsertionIsometry
 import CftAnyons.Results.Fusion.IntegralScheme
 import CftAnyons.Results.Fusion.InverseTwistScalar
 import CftAnyons.Results.Fusion.LatticeAnnulus
@@ -372,10 +375,12 @@ import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
+import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
+import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Limits.AllPunctureBound
