@@ -303,6 +303,7 @@ import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
 import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorCLM
+import CftAnyons.ForMathlib.LpIndicatorLimit
 import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpIndicatorRules
 import CftAnyons.ForMathlib.LpPointwiseIsometry
@@ -667,6 +668,7 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
+import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.PairGateLayers

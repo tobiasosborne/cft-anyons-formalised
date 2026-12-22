@@ -89,6 +89,18 @@ theorem exists_linearIsometry_isMajoranaVector_iff :
   · rw [show Int.negSucc n = (-n - 1 : ℤ) by rw [Int.negSucc_eq]; ring]
     exact (h n).2.symm
 
+/-- Every function `f` of the turn for which `exp (π i t) * f t` is real has a one-particle vector.
+`db: majorana-vector` -/
+theorem exists_isMajoranaVector {f : TurnL2}
+    (h : ∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) : ∃ x, IsMajoranaVector f x := by
+  obtain ⟨b, hb⟩ := AddCircle.exists_hilbertBasis_repr_eq_fourierCoeff
+  have hsum := (lp.memℓp (b.repr f)).summable (by simp)
+  have hmem : Memℓp (fun n : ℕ ↦ (√2 * conj (fourierCoeff f (n : ℤ)) : ℂ)) 2 := by
+    have h₁ : Memℓp (fun n : ℕ ↦ conj (fourierCoeff f (n : ℤ))) 2 := memℓp_gen <| by
+      simpa [Function.comp_def, hb] using hsum.comp_injective (Nat.cast_injective (R := ℤ))
+    exact h₁.const_mul _
+  exact ⟨⟨_, hmem⟩, h, fun _ ↦ rfl⟩
+
 /-- The one-particle vectors of the functions of the turn that vanish almost everywhere off the set
 `S` of points of the circle. `db: majorana-space` -/
 noncomputable def majoranaSpace (S : Set (OnePoint ℝ)) :
@@ -125,5 +137,34 @@ theorem mem_majoranaSpace {S : Set (OnePoint ℝ)} {x : lp (fun _ : ℕ ↦ ℂ)
     x ∈ majoranaSpace S ↔ ∃ f : TurnL2,
       (∀ᵐ t, circleTurnPoint_periodic.lift t ∉ S → f t = 0) ∧ IsMajoranaVector f x :=
   Iff.rfl
+
+/-- Membership in the space of the localised one-particle vectors, in terms of the function of a
+vector. `db: majorana-space` -/
+theorem mem_majoranaSpace_iff_ae {ι : lp (fun _ : ℕ ↦ ℂ) 2 → TurnL2}
+    (hι : ∀ f x, IsMajoranaVector f x ↔ ι x = f) {S : Set (OnePoint ℝ)}
+    {x : lp (fun _ : ℕ ↦ ℂ) 2} :
+    x ∈ majoranaSpace S ↔ ∀ᵐ t, circleTurnPoint_periodic.lift t ∉ S → ι x t = 0 := by
+  simp only [mem_majoranaSpace, hι, exists_eq_right']
+
+/-- The point of the circle at a turn in `ℝ/ℤ` depends continuously on the turn.
+`db: circle-turn-point` -/
+theorem continuous_circleTurnPoint_lift :
+    Continuous (circleTurnPoint_periodic.lift : AddCircle (1 : ℝ) → OnePoint ℝ) :=
+  continuous_circleTurnPoint.quotient_lift _
+
+/-- Different turns in `ℝ/ℤ` have different points of the circle. `db: circle-turn-point` -/
+theorem circleTurnPoint_lift_injective :
+    Function.Injective (circleTurnPoint_periodic.lift : AddCircle (1 : ℝ) → OnePoint ℝ) := by
+  have : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
+  intro s t h
+  obtain ⟨a, ha, rfl⟩ := AddCircle.coe_image_Ico_eq (1 : ℝ) 0 ▸ Set.mem_univ s
+  obtain ⟨b, hb, rfl⟩ := AddCircle.coe_image_Ico_eq (1 : ℝ) 0 ▸ Set.mem_univ t
+  exact congrArg _ (circleTurnPoint_injOn_Ico 0 ha hb h)
+
+/-- Almost no turn has its point in a given finite set. `db: circle-turn-point` -/
+theorem ae_circleTurnPoint_lift_notMem {S : Set (OnePoint ℝ)} (hS : S.Finite) :
+    ∀ᵐ t : AddCircle (1 : ℝ), circleTurnPoint_periodic.lift t ∉ S :=
+  measure_eq_zero_iff_ae_notMem.mp
+    ((hS.preimage circleTurnPoint_lift_injective.injOn).measure_zero volume)
 
 end CftAnyons
