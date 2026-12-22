@@ -473,6 +473,7 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
+import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
