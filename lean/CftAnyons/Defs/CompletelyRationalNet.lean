@@ -27,7 +27,9 @@ place of charge cancellation, and no field is the conclusion of a theorem on net
 `A` is the time-zero net, and the index is that of the time-zero net.
 
 Nontriviality is not asked: the trivial net satisfies all fields,
-`trivialCircleNet_isCompletelyRationalVacuumNet`. `db: completely-rational-vacuum-net` -/
+`trivialCircleNet_isCompletelyRationalVacuumNet`. The module ultralocal-two-interval has an example
+with non-commutative arc algebras, which is not a conformal field theory.
+`db: completely-rational-vacuum-net` -/
 structure IsCompletelyRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H))
     (X : H →L[ℂ] H) : Prop where
   /-- `X` is a heat for the vacuum that commutes with the rotations and has finite trace at positive

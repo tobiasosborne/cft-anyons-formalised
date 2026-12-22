@@ -31,8 +31,10 @@ algebras of the double cones.
 
 The hypotheses on the net are the fields of `IsRationalVacuumNet`. They include the split property
 and charge cancellation, the fields `split` and `rigid`. That the nets of L94 have charge
-cancellation is not proved in this file. The trivial net on `ℂ` is the only net known in Lean to
-satisfy all fields.
+cancellation is not proved in this file. In Lean the trivial net on `ℂ` and the ultralocal net of
+`exists_isRationalVacuumNet_code` satisfy all fields. The second lives on an infinite-dimensional
+space and has non-commutative arc algebras. It is not a conformal field theory and is no evidence
+for the theorem.
 
 Each term of the Hamiltonian of a ring of `M` sites acts on two neighbouring blocks of `O(log M)`
 sites. The coefficients are computed from the supplied energy `-log X`: one term contains the whole

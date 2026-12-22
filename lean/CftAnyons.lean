@@ -493,6 +493,7 @@ import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StageRotation
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.SupportIteration
+import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
 import CftAnyons.Results.Fusion.UniformInverseOfCode
 import CftAnyons.Results.Limits.AllPunctureBound
@@ -708,6 +709,7 @@ import CftAnyons.Results.Nets.UltralocalCode.Words
 import CftAnyons.Results.Nets.UltralocalExample
 import CftAnyons.Results.Nets.UltralocalImplementers
 import CftAnyons.Results.Nets.UltralocalNetExists
+import CftAnyons.Results.Nets.UltralocalTwoInterval
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Nets.VacuumMoveDefect
