@@ -137,7 +137,8 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [two-copy-family](modules/two-copy-family/module.toml) | Measurable, rotation-covariant families of two-copy transitions | L38 | circle-dilations | none | verified (Lamport review waived) |
 | [single-cell-transport](modules/single-cell-transport/module.toml) | A transporter acting on one cell conjugates the pasted representation by a localised endomorphism | L62, L76 | kaplansky-density, normal-extension | none | verified |
 | [vacuum-from-conjugate](modules/vacuum-from-conjugate/module.toml) | A sector, its conjugate and a single-cell transporter give a vacuum isometry | L76, L62 | none | none | verified (Lamport review waived) |
-| [reference-vacuum-copy](modules/reference-vacuum-copy/module.toml) | The pasted representation contains the vacuum representation | L76, L62 | pasted-representation, short-arc-extension, single-cell-transport, vacuum-from-conjugate | none | verified |
+| [pasted-criterion](modules/pasted-criterion/module.toml) | A pasted representation satisfies the criterion for sectors | L76, L62 | arc-lifts, circle-dilations, short-arc-extension | none | accepted |
+| [reference-vacuum-copy](modules/reference-vacuum-copy/module.toml) | The pasted representation contains the vacuum representation | L76, L62 | pasted-criterion, pasted-representation, short-arc-extension, single-cell-transport, vacuum-from-conjugate | none | accepted |
 | [moving-vacuum-data-exists](modules/moving-vacuum-data-exists/module.toml) | A net with the standing hypotheses has the data of a moving vacuum |  | pasted-representation, reference-vacuum-copy, transition-gate-rules, two-copy-base, two-copy-family | none | accepted |
 | [cyclic-vector-code-exists](modules/cyclic-vector-code-exists/module.toml) | A net with the standing hypotheses has a cyclic vector code |  | cut-code, cut-code-error, cut-code-lifts, cut-refinement, moving-vacuum-data-exists | none | draft |
 | [fine-arc-generation](modules/fine-arc-generation/module.toml) | Strong additivity and inner continuity generate an arc algebra from arbitrarily small inner arcs | L94 | arc-lifts | none | verified (Lamport review waived) |
@@ -203,7 +204,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [hilbert-direct-limit](modules/hilbert-direct-limit/module.toml) | Isometries between Hilbert spaces have a Hilbert direct limit | L42 | observable-limit-irreducible | none | verified (Lamport review waived) |
 | [hopping-compression](modules/hopping-compression/module.toml) | The hopping compressed to the one-mark kernel | L10, L14 | none | none | verified (Lamport review waived) |
 | [indicator-cylinder-net](modules/indicator-cylinder-net/module.toml) | A net on the cylinder that is not constant, with non-trivial time, satisfying every hypothesis of cylinder-generation | L94 | none | mathlib-change-of-variables-real-line | verified |
-| [induced-half-braiding](modules/induced-half-braiding/module.toml) | The forgetful functor from the centre has a left adjoint with unitary values: I(X) is the sum of S X S* over simple S | L48 | orthogonal-decomposition, spherical-trace, standard-duals-exist | mathlib-complex-algebraically-closed | accepted |
+| [induced-half-braiding](modules/induced-half-braiding/module.toml) | The forgetful functor from the centre has a left adjoint with unitary values: I(X) is the sum of S X S* over simple S | L48 | orthogonal-decomposition, spherical-trace, standard-duals-exist | mathlib-complex-algebraically-closed | verified |
 | [induced-site](modules/induced-site/module.toml) | The induced object of an object that contains the unit is a unit site | L48 | induced-half-braiding | mathlib-complex-algebraically-closed | accepted |
 | [integral-scheme-dichotomy](modules/integral-scheme-dichotomy/module.toml) | A full-support typed scheme of a fusion ring exists exactly when the ring is integral | K2 | fpdim-conjugate, fpdim-unique, fusion-ring-duality | none | verified |
 | [stage-algebra](modules/stage-algebra/module.toml) | The stage algebra of a lattice tower | L41 | bank-embedding, natural-arc-algebra | none | verified (Lamport review waived) |
@@ -279,7 +280,6 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [trace-margins](modules/trace-margins/module.toml) | Three traces within a common bulk factor of their free values give a purity and sector ratios close to the free ones | PR111 | none | none | verified (Lamport review waived) |
 | [trace-gap-stability](modules/trace-gap-stability/module.toml) | Three traces within a common bulk factor of free values with a purity margin give a simple ground level, a gap and bounded sector bottoms | PR111 | purity-gap, trace-margins | none | verified (Lamport review waived) |
 | [parity-sector-gap](modules/parity-sector-gap/module.toml) | Traces of a pair of seams with parity give a simple ground vector in the unit puncture, a joint gap and bounded bottoms, for operators | PR111 | trace-gap-stability | mathlib-selfadjoint-eigenbasis, mathlib-trace-orthonormal-basis, mathlib-trace-mul-comm, mathlib-parseval | verified |
-| [pasted-criterion](modules/pasted-criterion/module.toml) | A pasted representation satisfies the criterion for sectors | L76, L62 | arc-lifts, circle-dilations, short-arc-extension | none | accepted |
 | [poisson-tail](modules/poisson-tail/module.toml) | The Poisson failure probabilities and the comparison errors are summable | L39 | none | none | verified (Lamport review waived) |
 | [program-polar-step](modules/program-polar-step/module.toml) | The last polar step: a low band of a perturbed program is close to the exact label inclusion | L57 | polar-isometry | mathlib-selfadjoint-eigenbasis | verified |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
@@ -443,7 +443,8 @@ graph BT
   two-copy-family["two-copy-family<br/>verified"]
   single-cell-transport["single-cell-transport<br/>verified"]
   vacuum-from-conjugate["vacuum-from-conjugate<br/>verified"]
-  reference-vacuum-copy["reference-vacuum-copy<br/>verified"]
+  pasted-criterion["pasted-criterion<br/>accepted"]
+  reference-vacuum-copy["reference-vacuum-copy<br/>accepted"]
   moving-vacuum-data-exists["moving-vacuum-data-exists<br/>accepted"]
   cyclic-vector-code-exists["cyclic-vector-code-exists<br/>draft"]
   fine-arc-generation["fine-arc-generation<br/>verified"]
@@ -509,7 +510,7 @@ graph BT
   hilbert-direct-limit["hilbert-direct-limit<br/>verified"]
   hopping-compression["hopping-compression<br/>verified"]
   indicator-cylinder-net["indicator-cylinder-net<br/>verified"]
-  induced-half-braiding["induced-half-braiding<br/>accepted"]
+  induced-half-braiding["induced-half-braiding<br/>verified"]
   induced-site["induced-site<br/>accepted"]
   integral-scheme-dichotomy["integral-scheme-dichotomy<br/>verified"]
   stage-algebra["stage-algebra<br/>verified"]
@@ -585,7 +586,6 @@ graph BT
   trace-margins["trace-margins<br/>verified"]
   trace-gap-stability["trace-gap-stability<br/>verified"]
   parity-sector-gap["parity-sector-gap<br/>verified"]
-  pasted-criterion["pasted-criterion<br/>accepted"]
   poisson-tail["poisson-tail<br/>verified"]
   program-polar-step["program-polar-step<br/>verified"]
   range-central-charge["range-central-charge<br/>verified"]
@@ -814,6 +814,10 @@ graph BT
   circle-dilations --> two-copy-family
   kaplansky-density --> single-cell-transport
   normal-extension --> single-cell-transport
+  arc-lifts --> pasted-criterion
+  circle-dilations --> pasted-criterion
+  short-arc-extension --> pasted-criterion
+  pasted-criterion --> reference-vacuum-copy
   pasted-representation --> reference-vacuum-copy
   short-arc-extension --> reference-vacuum-copy
   single-cell-transport --> reference-vacuum-copy
@@ -1142,9 +1146,6 @@ graph BT
   purity-gap --> trace-gap-stability
   trace-margins --> trace-gap-stability
   trace-gap-stability --> parity-sector-gap
-  arc-lifts --> pasted-criterion
-  circle-dilations --> pasted-criterion
-  short-arc-extension --> pasted-criterion
   polar-isometry --> program-polar-step
   plane-waves --> ratio-bank-unitary
   bank-layout --> ratio-bank-kernel
