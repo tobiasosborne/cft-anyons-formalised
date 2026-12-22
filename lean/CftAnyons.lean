@@ -112,6 +112,7 @@ import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
@@ -261,6 +262,7 @@ import CftAnyons.ForMathlib.FourierAffine
 import CftAnyons.ForMathlib.FourierCorrelation
 import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.FourierInterval
+import CftAnyons.ForMathlib.FourierRealForm
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
@@ -299,6 +301,7 @@ import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
 import CftAnyons.ForMathlib.LpAdjoint
+import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
 import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorCLM
