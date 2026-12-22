@@ -446,6 +446,11 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   No conformal field theory, no evidence for the star. It now corrects the texts that called the trivial net the only example, applies the
   star to this net (`ultralocal-lattice-realised`), and later proves index one for it with the definitions of site.
 
+- (20:05) **The headline theorem is verified**: `uniform-inverse-completely-rational` (aeeb3b1b), for completely rational nets with
+  trace-class heat, chiral and full, no literature hypothesis; statement, definitions and axioms read on main by the advisor. The five
+  literature items that it does not need have left the roadmap; their truths stay in the database. Not covered: the sectors.
+  All tranches of the wave are complete; site still corrects the texts that call the second bridge open.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
