@@ -32,7 +32,7 @@ term = "projection to the component at a puncture"
 statement = '''Let $p$ be a puncture (\dref{standard-puncture}). The unital star homomorphism $\pproj{p}{n}\colon\NatFam{n}\to\BH(\Kz{p}{n})$ takes the block (\dref{puncture-block}) of a natural family at the pair $(p,p)$.'''
 notes = '''D9 of briefs/l68.md. For the unit puncture this is neutral-projection, by definition. Surjective at a simple puncture (module puncture-projection), in general not.'''
 lean = "CategoryTheory.Center.punctureProjection"
-lean_status = "todo"
+lean_status = "project"
 uses = ["natural-family-algebra", "standard-puncture", "puncture-block", "ring-hilbert-space", "bounded-operators"]
 lean_form = '''def punctureProjection {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -61,7 +61,7 @@ term = "stage projection at a puncture"
 statement = '''The star homomorphism from $\StAlg{M}$ to the bounded operators on the ring space at the puncture $p$: the isomorphism of \dref{stage-algebra-equivalence} followed by $\pproj{p}{M}$ (\dref{puncture-projection}).'''
 notes = '''The map $\pi_k$ of the observable tower at the puncture p. The stage algebra does not depend on p. Irreducible in Lean, as stage-projection.'''
 lean = "CategoryTheory.Center.stagePunctureProjection"
-lean_status = "todo"
+lean_status = "project"
 uses = ["stage-algebra-equivalence", "puncture-projection", "ring-hilbert-space"]
 lean_form = '''@[irreducible] def stagePunctureProjection {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -75,7 +75,7 @@ term = "object of a letter with a mark"
 statement = '''Let $(b_s)_{s\in I}$ be objects of a monoidal category. The object of a letter without a mark is the unit $\funit$, and the object of a letter with the mark $s$ is $b_s$.'''
 notes = '''The marks of a trial carry the forgetful image of its puncture, L68 §2. Lean: a letter has a component in Option ι, and none is no mark.'''
 lean = "CategoryTheory.markObj"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-power"]
 lean_form = '''def markObj {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} (b : ι → C) : Option ι → C
   | none => 𝟙_ C
@@ -87,7 +87,7 @@ term = "group letters with one charged mark"
 statement = '''Let $(b_s)_{s\in I}$ be objects, $B$ an object, and for every $o\in\{\varnothing,0,\dots,d-1\}$ let $e_{o}\colon\funit\to B$ and $e_{o,s}\colon b_s\to B$, $s\in I$, be morphisms, the idle block letters. For $x\in\{0,\dots,d-1\}$ the group letter $g_x\colon\funit\to B^{\otimes R}$ is the word (\dref{unit-word}) with $e_x$ at the block $0$ and $e_\varnothing$ at the others. For $s\in I$ and $0\le i<R$ the group letter $g_{x,s,i}\colon b_s\to B^{\otimes R}$ is the word with one charged letter (\dref{mark-word}) with the letter at the block $i$ replaced by the charged one with the same first index, so $e_{x,s}$ for $i=0$ and $e_{\varnothing,s}$ for $i>0$.'''
 notes = '''L68 §1 and §2, L41 §3: one group carries one spin letter, at the offset zero, and possibly the mark of one trial at one of its R blocks. The analogue of group-copies with charged marks. The unit letters are the case without a mark. Only the idle letters of the clock occur, the letters of a mark that is waiting or of an empty block.'''
 lean = "CategoryTheory.chargedCopies"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mark-object", "unit-word", "mark-word"]
 lean_form = '''def chargedCopies {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} {b : ι → C} {B : C} {d R : ℕ}
     (e : ∀ x : Option (Fin d) × Option ι, markObj b x.2 ⟶ B) :
@@ -104,7 +104,7 @@ $$\frac1{\sqrt{nR}}\sum_{a=0}^{n-1}\sum_{i=0}^{R-1}p^{\,aR+i}\;\markword{g_{w_a,
 the words with the charged letter $g_{w_a,s,i}$ at the group $a$ and the letters $g_{w_l}$ at the groups $l\ne a$ (\dref{mark-word}), regrouped to $nt$ sites (\dref{block-power-iso}).'''
 notes = '''L68 §1: the comparison C_{z,k} with the wave of the mark of L10 (3), in the group form of L41 §3. The vacuum analogue is group-code-map with group-mark-wave. The position of the mark is aR + i in blocks. For R = 0 the map is 0. The basis word is read through ZMod.finEquiv.'''
 lean = "CategoryTheory.Center.chargedCode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mark-object", "mark-word", "block-power-iso", "spin-word-space", "spin-word-basis", "ring-hilbert-space"]
 lean_form = '''def chargedCode {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -125,7 +125,7 @@ term = "phase of a step of the mark"
 statement = '''For a spin $s\in\RR$ and $N\in\NN$ the phase is $\mphase{s}{N}=\ee^{-2\pi\ii s/N}$.'''
 notes = '''L68 §1, p_{z,N}. With a puncture whose twist is e^{2πis} the N-th power is the inverse twist, so the wave of the mark has no jump at the seam. For N = 0 Lean gives 1.'''
 lean = "CategoryTheory.Center.markPhase"
-lean_status = "todo"
+lean_status = "project"
 uses = []
 lean_form = '''def markPhase (spin : ℝ) (N : ℕ) : ℂ := Complex.exp (-(2 * Real.pi * (spin / N)) * Complex.I)'''
 
@@ -135,7 +135,7 @@ term = "normalised identity of a puncture"
 statement = '''For a puncture $p=(a,e)$ (\dref{standard-puncture}) the morphism $\norm{\one_a}^{-1}\one_a\colon a\to a$, with the norm of the trace form (\dref{trace-form}).'''
 notes = '''L68 §1: 1_{Fz}/√d_z. It is 0 for a = 0.'''
 lean = "CategoryTheory.Center.Puncture.unitVector"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-puncture", "trace-form"]
 lean_form = '''def Puncture.unitVector {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] (p : Puncture C) : p.obj.obj.1 ⟶ p.obj.obj.1 :=
@@ -147,7 +147,7 @@ term = "site code with a charged mark"
 statement = '''Let $(\zeta_s)_{s\in I}$ be punctures (\dref{standard-puncture}) with underlying objects $b_s$, $t_s\in\RR$ spins, and $e$ idle block letters with values in $Y^{\otimes m}$ for these objects as in \dref{charged-group-letters}. The site code $\ChSite{s}$ on the ring of $n(Rm)$ sites at $\zeta_s$ is the charged group code (\dref{charged-group-code}) of the group letters of $e$ (\dref{charged-group-letters}), regrouped to $Rm$ sites (\dref{block-power-iso}), with the normalised identity of $\zeta_s$ (\dref{puncture-unit-vector}) and the phase $\mphase{t_s}{nR}$ (\dref{mark-phase}).'''
 notes = '''L68 §1: C_{z,k} on the sites. The comparison of the sector s is this map after T_{s,k}. The letters e are the same for all s.'''
 lean = "CategoryTheory.Center.chargedSiteCode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["charged-group-code", "charged-group-letters", "puncture-unit-vector", "mark-phase", "block-power-iso", "standard-puncture", "spin-word-space", "ring-hilbert-space"]
 lean_form = '''def chargedSiteCode {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
