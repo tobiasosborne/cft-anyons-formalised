@@ -28,11 +28,11 @@ namespace CftAnyons
 intertwined with the identity representation by an isometry `E → K`.
 `module: normal-representation-isometry.isometry` -/
 theorem IsNormalOn.exists_isometry {E K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [Nontrivial K]
+    [CompleteSpace E] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [Nontrivial K]
     (π : (E →L[ℂ] E) →⋆ₐ[ℂ] (K →L[ℂ] K)) (hπ : IsNormalOn Set.univ π) :
     ∃ s : E →L[ℂ] K, s† ∘L s = 1 ∧ ∀ a, π a ∘L s = s ∘L a := by
-  have hmul (x y z w : E) :
-      rankOne ℂ x y * rankOne ℂ z w = inner ℂ y z • rankOne ℂ x w := by
+  have hmul (x y z w : E) : rankOne ℂ x y * rankOne ℂ z w = inner ℂ y z • rankOne ℂ x w := by
     ext v
     simp [rankOne_apply, smul_smul, mul_comm]
   have hstar (x y : E) : star (rankOne ℂ x y) = rankOne ℂ y x := by
