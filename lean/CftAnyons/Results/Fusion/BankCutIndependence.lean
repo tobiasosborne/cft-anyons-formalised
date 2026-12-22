@@ -581,40 +581,13 @@ private theorem cutExponent_succ (w : List Bool) (hw : 0 < w.length) (p : ℕ)
     rw [he, Nat.div_self (by omega), Nat.mod_self, List.take_zero, List.count_nil, Nat.add_zero,
       Nat.add_mul, Nat.one_mul, Nat.add_assoc, ← ht, he, List.take_length]
 
--- Morphism types in the unitary centre reduce to their underlying centre objects.
-set_option backward.isDefEq.respectTransparency.types false
-
-private theorem gather_eq_aux (D : (isUnitary C).FullSubcategory) (u : List Bool) :
-    gather D u rfl rfl rfl = gatherAux D u := by
-  simp [gather]
-
-private theorem gather_cons_retained (D : (isUnitary C).FullSubcategory) (u : List Bool)
-    {M N K : ℕ} (hM : u.length = M) (hN : u.count true = N) (hK : u.count false = K) :
-    gather D (true :: u) (M := M + 1) (N := N + 1) (K := K)
-      (by simp [hM]) (by simp [hN]) (by simp [hK]) =
-      D.obj.1 ◁ gather D u hM hN hK ≫ (α_ _ _ _).inv := by
-  subst M N K
-  simp only [gather, gatherAux, eqToHom_refl, Category.id_comp, Category.comp_id]
-  simp only [Category.assoc, eqToHom_trans]
-  erw [eqToHom_refl, Category.comp_id]
-  rfl
-
-private theorem gather_cons_detail (D : (isUnitary C).FullSubcategory) (u : List Bool)
-    {M N K : ℕ} (hM : u.length = M) (hN : u.count true = N) (hK : u.count false = K) :
-    gather D (false :: u) (M := M + 1) (N := N) (K := K + 1)
-      (by simp [hM]) (by simp [hN]) (by simp [hK]) =
-      D.obj.1 ◁ gather D u hM hN hK ≫ (α_ _ _ _).inv ≫ (D.obj.2.β _).hom ▷ _ ≫
-        (α_ _ _ _).hom := by
-  subst M N K
-  simp only [gather, gatherAux, eqToHom_refl, Category.id_comp, Category.comp_id]
-  simp only [Category.assoc, eqToHom_trans]
-  erw [eqToHom_refl, Category.comp_id]
-  rfl
-
 private theorem gather_nil (D : (isUnitary C).FullSubcategory) :
     gather D [] rfl rfl rfl = (λ_ (𝟙_ C)).inv :=
   (gather_eq_aux D []).trans rfl
 
+-- `simp` rewrites inside composites whose objects are first components of objects of `Center C`,
+-- which is a definition over a sigma type and does not unfold at the default setting.
+set_option backward.isDefEq.respectTransparency.types false in
 private theorem gather_snoc_retained (D : (isUnitary C).FullSubcategory) (u : List Bool) :
     (snocIso D.obj.1 u.length).hom ≫
       gather D (u ++ [true]) (M := u.length + 1) (N := u.count true + 1) (K := u.count false)
@@ -634,7 +607,7 @@ private theorem gather_snoc_retained (D : (isUnitary C).FullSubcategory) (u : Li
   erw [hd, Category.id_comp]
   have hg : gather D [true] rfl rfl rfl =
       (D.obj.1 ◁ (λ_ (𝟙_ C)).inv) ≫ (α_ D.obj.1 (𝟙_ C) (𝟙_ C)).inv := by
-    erw [gather_cons_retained D [] rfl rfl rfl, gather_nil]
+    erw [gather_cons_true D [] rfl rfl rfl, gather_nil]
     rfl
   rw [hg]
   let X := tensorPow D.obj.1 (u.count true)
@@ -656,6 +629,8 @@ private theorem gather_snoc_retained (D : (isUnitary C).FullSubcategory) (u : Li
       dsimp only [g, Y, X, E, r]
       monoidal
 
+-- As for `gather_snoc_retained`.
+set_option backward.isDefEq.respectTransparency.types false in
 private theorem gather_snoc_detail (D : (isUnitary C).FullSubcategory) (u : List Bool) :
     (snocIso D.obj.1 u.length).hom ≫
       gather D (u ++ [false]) (M := u.length + 1) (N := u.count true) (K := u.count false + 1)
@@ -669,7 +644,7 @@ private theorem gather_snoc_detail (D : (isUnitary C).FullSubcategory) (u : List
         (tensorPowIso D.obj.1 (n := 1) rfl).hom := rfl
   erw [hl, Category.assoc, Iso.hom_inv_id_assoc, tensorPowIso_zero_right, Category.id_comp]
   have hg : gather D [false] rfl rfl rfl = (λ_ (D.obj.1 ⊗ 𝟙_ C)).inv := by
-    have hg := gather_cons_detail D [] rfl rfl rfl
+    have hg := gather_cons_false D [] rfl rfl rfl
     rw [gather_nil] at hg
     change gather D [false] rfl rfl rfl =
       D.obj.1 ◁ (λ_ (𝟙_ C)).inv ≫ (α_ _ _ _).inv ≫ (D.obj.2.β (𝟙_ C)).hom ▷ (𝟙_ C) ≫
@@ -735,7 +710,7 @@ private theorem bankTransport_retained (D D' : (isUnitary C).FullSubcategory)
     monoidal
   have h₂ : f ≫ gather D (true :: u) (M := u.length + 1) (N := u.count true + 1) (K := k)
       rfl (by simp) (by simp [k]) = F ≫ (α_ Y X E.1).inv := by
-    erw [gather_cons_retained D u rfl rfl rfl, Category.assoc]
+    erw [gather_cons_true D u rfl rfl rfl, Category.assoc]
     rfl
   erw [bankTransport_apply D D' (u ++ [true]), bankTransport_apply D D' (true :: u),
     h₁, h₂, detailBend_output,
@@ -770,10 +745,10 @@ private theorem bankTransport_detail (D D' : (isUnitary C).FullSubcategory)
   let p : ExactPairing (Y ⊗ E.1) Q.1 := tensorPowPairing D D' (k + 1)
   have he : f ≫ gather D (false :: u) (M := u.length + 1) (N := u.count true) (K := k + 1)
       rfl (by simp) (by simp [k]) = F ≫ i.inv := by
-    erw [gather_cons_detail D u rfl rfl rfl]
+    erw [gather_cons_false D u rfl rfl rfl]
     dsimp only [F, i, Y, E, X, k, g]
     simp only [Iso.trans_inv, Iso.symm_inv, whiskerRightIso_inv, Category.assoc]
-    rfl
+    exact (Category.assoc _ _ _).symm
   have hg :
       (ringRotation z Y B (u.length + 1)).symm f ≫
         gather D (u ++ [false]) (M := u.length + 1) (N := u.count true) (K := k + 1)
@@ -905,16 +880,15 @@ private theorem bankTransport_move (D D' : (isUnitary C).FullSubcategory)
     obtain rfl : u.count false + 1 = K := by simpa using hK
     obtain ⟨χ, hχ, hχ', h⟩ := unitary_detailMove D D' hc (u.count false) z hz
     refine ⟨χ, hχ, hχ', fun f ↦ ?_⟩
-    change (ringRotation _ D.obj.1 D'.obj.1 _ ^ (0 : ℤ)) _ = _
-    rw [zpow_zero, one_apply_eq_self]
+    refine (LinearEquiv.congr_fun (zpow_zero (ringRotation _ D.obj.1 D'.obj.1 _)) _).trans ?_
     exact (bankTransport_detail D D' u z f).trans (h _ _)
   · obtain rfl : u.length + 1 = M := hM
     obtain rfl : u.count true + 1 = N := by simpa using hN
     obtain rfl : u.count false = K := by simpa using hK
     refine ⟨𝟙 _, by simp, by simp, fun f ↦ ?_⟩
-    change (ringRotation _ D.obj.1 D'.obj.1 _ ^ (1 : ℤ)) _ = _
-    rw [zpow_one, bankTransport_retained D D' hc, LinearEquiv.apply_symm_apply]
-    exact (Category.id_comp _).symm
+    refine (LinearEquiv.congr_fun (zpow_one (ringRotation _ D.obj.1 D'.obj.1 _)) _).trans ?_
+    rw [bankTransport_retained D D' hc]
+    exact (LinearEquiv.apply_symm_apply _ _).trans (Category.id_comp _).symm
 
 private theorem bankTransportAt_zero (D D' : (isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] (w : List Bool) {M N K : ℕ}
@@ -962,7 +936,7 @@ private theorem bankTransportAt_succ (D D' : (isUnitary C).FullSubcategory)
   let δ := (([b].count true : ℕ) : ℤ)
   have he : (-(↑(p + 1) : ℤ)) = -1 + -(p : ℤ) := by omega
   rw [bankTransportAt_apply, bankTransportAt_apply, hex, Nat.cast_add, he, zpow_add, zpow_add,
-    mul_apply_eq_comp, mul_apply_eq_comp, zpow_neg_one]
+    zpow_neg_one]
   have hbank (v v' : List Bool) (h : v = v') (hm : v.length = M) (hn : v.count true = N)
       (hk : v.count false = K) :
       bankTransport D D' v hm hn hk z =
@@ -1002,13 +976,15 @@ theorem exists_bankTransportAt_eq_comp (D D' : (isUnitary C).FullSubcategory)
           hψ]
       · simp only [comp_f, DaggerCategory.dagger_comp, Category.assoc, reassoc_of% hψ',
           hχ']
-      · rw [hstep, h, comp_f, Category.assoc]
+      · rw [hstep, h]
+        exact (Category.assoc _ _ _).symm
   · have hnil : w = [] := List.length_eq_zero_iff.mp (by omega)
     subst w M N K
     refine ⟨𝟙 _, by simp, by simp, fun f ↦ ?_⟩
     rw [bankTransportAt_apply, bankTransportAt_zero]
-    simp only [List.length_nil, List.count_nil, List.rotate_nil, id_f, Category.id_comp]
+    simp only [List.length_nil, List.count_nil, List.rotate_nil, id_f]
     erw [ringRotation_zpow_zero_apply, ringRotation_zpow_zero_apply]
+    exact (Category.id_comp _).symm
 
 end Cut
 
