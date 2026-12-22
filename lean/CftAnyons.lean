@@ -371,6 +371,7 @@ import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
 import CftAnyons.Results.Fusion.GroupCode
+import CftAnyons.Results.Fusion.GroupPairStep
 import CftAnyons.Results.Fusion.GroupWords
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
