@@ -15,7 +15,7 @@ import Mathlib.Order.Interval.Set.Union
 
 @[expose] public section
 
-open Set OnePoint
+open Set OnePoint Topology
 
 namespace CftAnyons
 
@@ -99,6 +99,67 @@ theorem ProperArc.closure_ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) :
     closure (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Icc a b :=
   closure_turnPoint_image_Ioo hab
 
+private theorem turnPoint_periodic : Function.Periodic circleTurnPoint 1 := fun t ↦ by
+  simpa only [Nat.cast_one] using turnPoint_add_nat t 1
+
+/-- Cutting the circle at a point off the closure of a proper arc gives turn coordinates for the
+arc within one turn from the cut. `db: turn-arc` -/
+theorem ProperArc.turnArc_of_cut (I : ProperArc) {c : ℝ}
+    (hc : circleTurnPoint c ∉ closure (I : Set (OnePoint ℝ))) :
+    ∃ a b : ℝ, c < a ∧ a < b ∧ b < c + 1 ∧
+      (I : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a b := by
+  let U := Ioo c (c + 1)
+  let f : U → OnePoint ℝ := circleTurnPoint ∘ Subtype.val
+  have he : IsOpenEmbedding f := .of_continuous_injective_isOpenMap
+    (continuous_turnPoint.comp continuous_subtype_val)
+    (fun x y h ↦ Subtype.ext (turnPoint_injOn c (Ioo_subset_Ico_self x.property)
+      (Ioo_subset_Ico_self y.property) h))
+    (isOpenMap_turnPoint.comp isOpen_Ioo.isOpenMap_subtype_val)
+  have hcover : (I : Set (OnePoint ℝ)) ⊆ range f := by
+    intro p hp
+    obtain ⟨x, hx⟩ := Circle.exp_surjective (netCayley p)
+    have hp' : p ∈ range circleTurnPoint := ⟨x / (2 * Real.pi), by
+      rw [circleTurnPoint, mul_div_cancel₀ _ (by positivity : 2 * Real.pi ≠ 0), hx,
+        netCayley.symm_apply_apply]⟩
+    obtain ⟨t, ht, htp⟩ := (turnPoint_periodic.image_Ioc zero_lt_one c).symm ▸ hp'
+    refine ⟨⟨t, ht.1, lt_of_le_of_ne ht.2 ?_⟩, htp⟩
+    rintro rfl
+    rw [turnPoint_periodic c] at htp
+    exact hc (subset_closure (htp.symm ▸ hp))
+  have himage : f '' (f ⁻¹' (I : Set (OnePoint ℝ))) = (I : Set (OnePoint ℝ)) := by
+    rw [image_preimage_eq_inter_range, inter_eq_left.mpr hcover]
+  let V := Subtype.val '' (f ⁻¹' (I : Set (OnePoint ℝ)))
+  have hVopen : IsOpen V :=
+    isOpen_Ioo.isOpenMap_subtype_val _ (I.isOpen.preimage he.continuous)
+  have hVconn : IsConnected V := by
+    apply IsConnected.image _ _ continuous_subtype_val.continuousOn
+    exact ⟨image_nonempty.mp (himage.symm ▸ I.isConnected.nonempty),
+      he.isEmbedding.isInducing.isPreconnected_image.mp (by
+        rw [himage]
+        exact I.isConnected.isPreconnected)⟩
+  have hVU : V ⊆ U := by rintro _ ⟨x, -, rfl⟩; exact x.property
+  have hlo : BddBelow V := ⟨c, fun _ hx ↦ (hVU hx).1.le⟩
+  have hhi : BddAbove V := ⟨c + 1, fun _ hx ↦ (hVU hx).2.le⟩
+  have hV : V = Ioo (sInf V) (sSup V) := by
+    refine le_antisymm ?_ (hVconn.Ioo_csInf_csSup_subset hlo hhi)
+    simpa only [interior_Icc] using interior_maximal (subset_Icc_csInf_csSup hlo hhi) hVopen
+  have hab : sInf V < sSup V := nonempty_Ioo.mp (hV ▸ hVconn.nonempty)
+  have hIV : (I : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo (sInf V) (sSup V) := by
+    rw [← hV, show V = _ from rfl, image_image]
+    exact himage.symm
+  have hclosed : closure (I : Set (OnePoint ℝ)) = circleTurnPoint '' Icc (sInf V) (sSup V) := by
+    rw [hIV, closure_turnPoint_image_Ioo hab]
+  refine ⟨sInf V, sSup V, lt_of_le_of_ne (le_csInf hVconn.nonempty (fun _ hx ↦ (hVU hx).1.le)) ?_,
+    hab, lt_of_le_of_ne (csSup_le hVconn.nonempty (fun _ hx ↦ (hVU hx).2.le)) ?_, hIV⟩
+  · intro h
+    apply hc
+    rw [hclosed, h]
+    exact mem_image_of_mem _ (left_mem_Icc.mpr hab.le)
+  · intro h
+    apply hc
+    rw [hclosed, ← turnPoint_periodic c, ← h]
+    exact mem_image_of_mem _ (right_mem_Icc.mpr hab.le)
+
 private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
     interior (circleTurnPoint '' Ico a b) = circleTurnPoint '' Ioo a b := by
   apply subset_antisymm _ (interior_maximal (image_mono Ioo_subset_Ico_self)
@@ -113,9 +174,7 @@ private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
   have hclosure := closure_minimal hsub isOpen_interior.isClosed_compl
   rw [closure_turnPoint_image_Ioo hb] at hclosure
   have hmem := hclosure (mem_image_of_mem circleTurnPoint (right_mem_Icc.mpr hb.le))
-  have hperiod : circleTurnPoint (a + 1) = circleTurnPoint a := by
-    simpa only [Nat.cast_one] using turnPoint_add_nat a 1
-  rw [hperiod] at hmem
+  rw [turnPoint_periodic a] at hmem
   exact hmem hp
 
 private theorem turn_bounds {M k : ℕ} [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :

@@ -16,6 +16,7 @@ import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
+import CftAnyons.Defs.ChiralCylinderNet
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
@@ -27,6 +28,7 @@ import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.Cylinder
+import CftAnyons.Defs.CylinderNet
 import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.Dagger.Basic
 import CftAnyons.Defs.Dagger.Dual
@@ -36,6 +38,7 @@ import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DominationDefect
+import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FiniteSpinTower
@@ -463,6 +466,7 @@ import CftAnyons.Results.Nets.ArcLifts
 import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CutoffBands
+import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.CylinderGeometry
 import CftAnyons.Results.Nets.FineArcGeneration
 import CftAnyons.Results.Nets.FineConeCells
