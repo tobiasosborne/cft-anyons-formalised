@@ -1,0 +1,91 @@
+\modulehead{pair-gate-layers}{Two layers of gates for a list of disjoint pairs of labels}
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+\begin{statement}
+\textbf{exists.} Let $4\mid m$, $m\ge1$, let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $B$ a Hilbert basis of $D$ indexed by the words over $\Zmod{m}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $K$ be a set, $s_i\ne t_i$ in $\upto{N}$ for $i\in K$, and $U_{i,p,p'}$ a unitary on
+$\HTensor{H}{H}$ \dref{hilbert-tensor} for $i\in K$ and any two places $p,p'\in\Zmod{m}\times\upto{g}$. Let $l$ be a finite list in $K$ such that $\{s_i,t_i\}\cap\{s_j,t_j\}=\emptyset$ for the entries $i,j$ at any two different positions. Then there are two finite lists $\ell_0,\ell_1$ of gates of width $4$
+\dref{bin-gate}, each with pairwise disjoint runs \dref{cyclic-arc}, such that
+\[\Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)\iota_x\zeta=\iota_x\Bigl(\prod_{i\in l}G_i\Bigr)\zeta\]
+for all $x\colon\upto{N}\to\Zmod{m}\times\upto{g}$ and $\zeta\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}, with the encoding $\iota_x$ \dref{word-fibre}. Here $G_i=\PairPlace{s_i}{t_i}{(U_{i,x_{s_i},x_{t_i}})}$ \dref{tensor-pair-place} if the bin of $x_{t_i}$ lies in the pair window of the bin of $x_{s_i}$
+\dref{pair-window}, and $G_i=\one$ otherwise.
+\end{statement}
+
+\begin{proof}
+An element of $\Zmod{m}$ that occurs in a number is read in $\{0,\dots,m-1\}$. A place is an element of $\Zmod{m}\times\upto{g}$, and its first component is its bin. Products over a list are in the order of the list from left to right, and the empty product is $\one$. Let $m=4\mu$, so $\mu\ge1$. For $a\in\Zmod{m}$ let
+$A_a=\{a,a+1,a+2,a+3\}\subseteq\Zmod{m}$, the cyclic arc of four bins from $a$ \dref{cyclic-arc}. A bin is even if its representative is. For $r\in\{0,1\}$ and $p<\mu$ let $a_{r,p}\in\Zmod{m}$ be the class of $4p+2r$.
+
+\step{1}{1} If $J$ is empty, the claim holds with $\ell_0$ and $\ell_1$ empty.
+\pf Both products of gates are $\one$, and the empty list has pairwise disjoint runs. As $H$ has the empty Hilbert basis, $H=0$. If $N\ge1$, every product vector in $\HTensorPow{H}{N}$ has a factor $0$ and hence the norm $0$, and these vectors have dense span \dref{hilbert-tensor-power}. So $\zeta=0$, and both sides
+are $0$. If $N=0$, there are no $s_i\ne t_i$ in $\upto{N}$, so $K$ and $l$ are empty, $\prod_{i\in l}G_i=\one$, and both sides are $\iota_x\zeta$.
+
+\step{1}{2} For $r\in\{0,1\}$ the runs $A_{a_{r,p}}$, $p<\mu$, are pairwise disjoint. Every even bin is $a_{r,p}$ for exactly one pair $(r,p)\in\{0,1\}\times\upto{\mu}$. For every bin $j$ there is exactly one even bin $a$ with $j\in\{a,a+1\}$, and it is $a=2\lfloor j/2\rfloor$.
+
+\step{2}{1} $(r,p)\mapsto a_{r,p}$ is a bijection from $\{0,1\}\times\upto{\mu}$ onto the set of the even bins, and the representative of $a_{r,p}$ is $4p+2r$.
+\pf $4p+2r\le4(\mu-1)+2<m$ gives the second claim. An even number in $\{0,\dots,4\mu-1\}$ is $2h$ with $h<2\mu$, and $h=2p+r$ with unique $p<\mu$ and $r\in\{0,1\}$.
+
+\step{2}{2} Let $r\in\{0,1\}$ and $p\ne p'$ in $\upto{\mu}$. Then $A_{a_{r,p}}$ and $A_{a_{r,p'}}$ are disjoint.
+\pf Let $j\in A_{a_{r,p}}$. Then $j-2r$ is the class of $4p+h$ for some $h\in\{0,1,2,3\}$, and $4p+h<4\mu=m$. So the representative of $j-2r$ is $4p+h$, and $p$ is the integral part of a quarter of it. Hence $p$ is determined by $j$ and $r$.
+
+\step{2}{3} Let $a$ be an even bin and $j\in\Zmod{m}$. Then $j\in\{a,a+1\}$ if and only if $a=2\lfloor j/2\rfloor$.
+\pf As $m$ and the representative of $a$ are even, this representative is at most $m-2$. So the representatives of $a$ and $a+1$ are $a$ and $a+1$. Hence $j\in\{a,a+1\}$ holds for the bins if and only if it holds for the representatives, that is, if and only if $\lfloor j/2\rfloor=a/2$.
+
+\qedstep{2}
+\pf These are the three claims. In particular, among the $2\mu$ runs of both layers there is exactly one that has $j$ in its first two bins. For $m=4$ we have $\mu=1$ and the two pairs $(0,0)$ and $(1,0)$. Then $A_0=A_2=\Zmod{4}$, but $\{0,1\}$ and $\{2,3\}$ are disjoint, and the claims hold as they stand.
+
+\step{1}{3} Let $a$ be an even bin and $c$ a mask on $A_a$ with labels in $\upto{N}$ \dref{label-mask}. We say that $c$ shows the label $k$ only at $q=(j,o)\in A_a\times\upto{g}$ if $c$ gives for $k$ the offset $o$ in the bin $j$ and nothing in all other bins of $A_a$. There is at most one such $q$. For $i\in K$ let
+$V^a_{i,c}=\PairPlace{s_i}{t_i}{(U_{i,q,q'})}$ if there are $q,q'\in A_a\times\upto{g}$ such that $c$ shows $s_i$ only at $q$ and $t_i$ only at $q'$, and the bin of $q$ is $a$ or $a+1$. Otherwise let $V^a_{i,c}=\one$. Let $T^a_c=\prod_{i\in l}V^a_{i,c}$. Then $T^a_c$ is unitary and slot local for $c$ \dref{slot-local}.
+
+\step{2}{1} $T^a_c$ is unitary.
+\pf $T\mapsto\PairPlace{s_i}{t_i}{T}$ is a unital $*$-homomorphism \dref{tensor-pair-place}, so it maps unitaries to unitaries. Products of unitaries are unitary.
+
+\step{2}{2} Let $k\in\upto{N}$ be a label that $c$ shows in no bin, and let $f$ be a bounded operator on $H$. Then $\Place{k}{f}$ \dref{tensor-place} commutes with $V^a_{i,c}$ for every $i\in K$.
+\pf Every operator commutes with $\one$. If $V^a_{i,c}\ne\one$, then $c$ shows $s_i$ and $t_i$, so $k\notin\{s_i,t_i\}$. Use \mref{tensor-slot-extension.commute_place}.
+
+\qedstep{2}
+\pf $\langle2\rangle1$. By $\langle2\rangle2$ $\Place{k}{f}$ commutes with all factors of $T^a_c$, hence with $T^a_c$. This is \dref{slot-local}.
+
+\step{1}{4} Let $j_0\in J$; such a letter exists if $J$ is not empty. For an even bin $a$ let $O_a$ be the window operator of $(T^a_c)_c$ and $z=1$ with the letter $j_0$ on the set $A_a$ \dref{window-operator}. Then $O_a$ with the run of four bins from $a$ is a gate of width $4$ \dref{bin-gate}.
+\pf $O_a$ is unitary by \mref{word-fibres.unitary}, whose hypotheses are $\langle1\rangle3$ and $\abs{1}=1$. It is supported on $A_a$ \dref{bin-support} by \mref{word-fibres.support}.
+
+\step{1}{5} For $r\in\{0,1\}$ let $\ell_r$ be the list $O_{a_{r,0}},\dots,O_{a_{r,\mu-1}}$ of gates. Its runs are pairwise disjoint. The lists do not depend on places $x$ or vectors $\zeta$.
+\pf $\langle1\rangle4$ and $\langle1\rangle2$. The definition of $T^a_c$ contains neither $x$ nor $\zeta$.
+
+\step{1}{6} Let $x\colon\upto{N}\to\Zmod{m}\times\upto{g}$ and let $a$ be an even bin. For $i\in K$ let $G^a_i=\PairPlace{s_i}{t_i}{(U_{i,x_{s_i},x_{t_i}})}$ if the bin of $x_{s_i}$ is $a$ or $a+1$ and the bin of $x_{t_i}$ lies in $A_a$, and $G^a_i=\one$ otherwise. Let $R_a=\prod_{i\in l}G^a_i$. Then $O_a\iota_x=\iota_xR_a$.
+
+\step{2}{1} Let $c$ be the mask of $x$ on $A_a$ \dref{placement-mask}, $k\in\upto{N}$ and $q\in A_a\times\upto{g}$. Then $c$ shows $k$ only at $q$ if and only if $x_k=q$.
+\pf In the bin $j\in A_a$ the mask $c$ gives for $k$ the offset of $x_k$ if $x_k$ lies in $j$, and nothing otherwise. So if $x_k=q$, then $c$ shows $k$ only at $q$. Conversely, if $c$ shows $k$ in the bin of $q$, then $x_k$ lies in this bin and has the offset of $q$.
+
+\step{2}{2} For the mask $c$ of $\langle2\rangle1$, $V^a_{i,c}=G^a_i$ for all $i\in K$, and $T^a_c=R_a$.
+\pf By $\langle2\rangle1$ the condition in $\langle1\rangle3$ holds for some $q,q'$ if and only if $x_{s_i}$ and $x_{t_i}$ lie in bins of $A_a$ and the bin of $x_{s_i}$ is $a$ or $a+1$, and then $q=x_{s_i}$ and $q'=x_{t_i}$. As $a,a+1\in A_a$, this is the condition for $G^a_i$.
+
+\qedstep{2}
+\pf $T^a_c$ is slot local for $c$ by $\langle1\rangle3$, so \mref{word-fibres.action} gives $O_a\iota_x=\iota_xT^a_c=\iota_xR_a$.
+
+\step{1}{7} Let $a_1,\dots,a_{2\mu}$ be the list $a_{1,0},\dots,a_{1,\mu-1},a_{0,0},\dots,a_{0,\mu-1}$. Then for all $x$
+\[ \Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)\iota_x=\iota_x\,R_{a_1}R_{a_2}\cdots R_{a_{2\mu}}. \]
+\pf The left side is $O_{a_1}\cdots O_{a_{2\mu}}\iota_x$. We show $O_{a_h}\cdots O_{a_{2\mu}}\iota_x=\iota_xR_{a_h}\cdots R_{a_{2\mu}}$ by induction for $h=2\mu+1,2\mu,\dots,1$. For $h=2\mu+1$ both sides are $\iota_x$. If the equation holds for $h+1$, then by $\langle1\rangle6$
+$O_{a_h}\iota_xR_{a_{h+1}}\cdots R_{a_{2\mu}}=\iota_xR_{a_h}R_{a_{h+1}}\cdots R_{a_{2\mu}}$. The order of the factors is kept. No two of the operators $O_a$ are exchanged. For $a$ in different layers they need not commute, because the basis of $D$ contains words that show a label twice.
+
+\step{1}{8} Let $i_1,\dots,i_h$ be the entries of $l$. Then $\prod_{u=1}^{2\mu}\prod_{v=1}^hG^{a_u}_{i_v}=\prod_{v=1}^h\prod_{u=1}^{2\mu}G^{a_u}_{i_v}$.
+
+\step{2}{1} For $v\ne v'$ and all $u,u'$, $G^{a_u}_{i_v}$ commutes with $G^{a_{u'}}_{i_{v'}}$.
+\pf If one of them is $\one$, this holds. Otherwise they are operators placed in the slots $s_{i_v},t_{i_v}$ and $s_{i_{v'}},t_{i_{v'}}$, and these two sets are disjoint by the hypothesis on $l$. Use \mref{tensor-slot-extension.commute_pairs}.
+
+\step{2}{2} Let $Y_1,\dots,Y_h$ and $Z_1,\dots,Z_h$ be bounded operators such that $Y_v$ commutes with $Z_{v'}$ for $v\ne v'$. Then $(Y_1\cdots Y_h)(Z_1\cdots Z_h)=(Y_1Z_1)\cdots(Y_hZ_h)$.
+\pf Induction on $h$. For $h=0$ both sides are $\one$. For $h\ge1$, $Z_1$ commutes with $Y_2\cdots Y_h$, so the left side is $Y_1Z_1(Y_2\cdots Y_h)(Z_2\cdots Z_h)$. Use the induction hypothesis.
+
+\qedstep{2}
+\pf We show $\prod_{u=k}^{2\mu}\prod_vG^{a_u}_{i_v}=\prod_v\prod_{u=k}^{2\mu}G^{a_u}_{i_v}$ by induction for $k=2\mu+1,\dots,1$. For $k=2\mu+1$ both sides are $\one$. In the step from $k+1$ to $k$ let $Y_v=G^{a_k}_{i_v}$ and $Z_v=\prod_{u=k+1}^{2\mu}G^{a_u}_{i_v}$. By $\langle2\rangle1$ $Y_v$ commutes with $Z_{v'}$ for $v\ne v'$, and $\langle2\rangle2$
+applies.
+
+\step{1}{9} For $i\in K$ and all $x$, $\prod_{u=1}^{2\mu}G^{a_u}_i=G_i$.
+\pf Let $j$ be the bin of $x_{s_i}$ and $a=2\lfloor j/2\rfloor$. By $\langle1\rangle2$ $a$ occurs exactly once in the list $a_1,\dots,a_{2\mu}$, and $j\notin\{a_u,a_u+1\}$ for all $a_u\ne a$. So $G^{a_u}_i=\one$ for $a_u\ne a$, and the product is $G^a_i$. As $j\in\{a,a+1\}$, $G^a_i=\PairPlace{s_i}{t_i}{(U_{i,x_{s_i},x_{t_i}})}$ if the bin of $x_{t_i}$ lies in $A_a$, and
+$\one$ otherwise. By \dref{pair-window} $A_a$ is the pair window of $j$. So $G^a_i=G_i$.
+
+\qedstep{1}
+\pf If $J$ is empty, use $\langle1\rangle1$. Otherwise take the lists of $\langle1\rangle5$. For all $x$ and $\zeta$, by $\langle1\rangle7$, $\langle1\rangle8$ and $\langle1\rangle9$, the left side of the claim is $\iota_x\prod_u\prod_vG^{a_u}_{i_v}\zeta=\iota_x\prod_v\prod_uG^{a_u}_{i_v}\zeta=\iota_x\bigl(\prod_{i\in l}G_i\bigr)\zeta$. If $l$ is
+empty, all $T^a_c$ are $\one$ and all $R_a$ are $\one$. If $g=0$ and $N\ge1$, there are no places $x$.
+\end{proof}
+\begin{remark}
+The equation is claimed on the ranges of the encodings only. On the whole space the gates of the two layers need not commute, and the product is not described.
+\end{remark}

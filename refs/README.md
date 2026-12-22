@@ -47,3 +47,4 @@ citation, link, form. Check `~/Projects/cft-anyons` and its notes for links befo
 | `full-cft/` | Kawahigashi, Longo, Classification of two-dimensional local conformal nets with c < 1 and 2-cohomology vanishing for tensor categories, arXiv:math-ph/0304022v1 | PDF |
 | `controls/` | Bischoff, Models in boundary quantum field theory associated with lattices and loop group models, arXiv:1108.4889 | PDF |
 | `controls/` | Buchholz, Schulz-Mirbach, Haag duality in conformal quantum field theory, Rev. Math. Phys. 2 (1990), preprint DESY 90-040, https://inspirehep.net/files/1137e461351aba62fbcbd0177855b360 | PDF scan, no text layer |
+| `nuclearity/` | Jäkel, Nuclearity and split for thermal quantum field theories, arXiv:hep-th/9811227v1; Buchholz, D'Antoni, Phase space properties of charged fields in theories of local observables, arXiv:hep-th/9410185v2 | PDF |

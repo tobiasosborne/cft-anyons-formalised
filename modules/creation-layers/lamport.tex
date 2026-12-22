@@ -1,0 +1,86 @@
+\modulehead{creation-layers}{Two layers of gates that create a label between any two neighbours}
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+\begin{statement}
+\textbf{exists.} Let $4\mid m$, $m,N\ge1$, let $B$ be a Hilbert basis of $D$ indexed by the words over $\Zmod{m}$ in the letters of $\upto{2N}$, $g$, $J$ \dref{cut-letter}, and $j_0\in J$. Let a relation $\sim$ on the places $\Zmod{m}\times\upto{g}$ and amplitudes $\alpha_{p,p'}(y)\in\CC$ be a creation rule \dref{creation-rule}. Then there are
+two finite lists $\ell_0,\ell_1$ of gates of width $4$ \dref{bin-gate}, each with pairwise disjoint runs \dref{cyclic-arc}, such that for all $q\colon\upto{N}\to\Zmod{m}\times\upto{g}$ with $q_i\sim q_{i+1}$ for every $i$ ($i+1$ modulo $N$) and all $e\colon\upto{N}\to J$
+\[\Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)B_{w}=\sum_{y\colon\upto{N}\to\Zmod{m}\times\upto{g}}\ \prod_{i<N}\alpha_{q_i,q_{i+1}}(y_i)\,B_{w^y}.\]
+Here $w$ is the word with the label $2i$ at $q_i$ with the letter $e_i$ and no label $2i+1$ \dref{partial-placement-word}, and $w^y$ is the placed word \dref{placed-word} with the label $2i$ at $q_i$ with the letter $e_i$ and the label $2i+1$ at $y_i$ with the letter $j_0$, for all $i<N$ \dref{interleave}.
+\end{statement}
+
+\begin{proof}
+An element of $\Zmod{m}$ that occurs in a number is read in $\{0,\dots,m-1\}$. Let $P=\Zmod{m}\times\upto{g}$ be the finite set of places; the first component of a place is its bin. For $i\in\upto{N}$ the index $i+1$ is taken modulo $N$, so that $2i$, $2i+1$ and $2(i+1)$ are labels in $\upto{2N}$ \dref{even-label}, \dref{odd-label}. Products over a list are
+in the order of the list from left to right. Let $m=4\mu$, so $\mu\ge1$. For $a\in\Zmod{m}$ let $A_a=\{a,a+1,a+2,a+3\}\subseteq\Zmod{m}$, the cyclic arc of four bins from $a$ \dref{cyclic-arc}. A bin is even if its representative is. For $r\in\{0,1\}$ and $p<\mu$ let $a_{r,p}\in\Zmod{m}$ be the class of $4p+2r$.
+
+\step{1}{1} For $r\in\{0,1\}$ the runs $A_{a_{r,p}}$, $p<\mu$, are pairwise disjoint. Every even bin is $a_{r,p}$ for exactly one pair $(r,p)\in\{0,1\}\times\upto{\mu}$. For every bin $j$ there is exactly one even bin $a$ with $j\in\{a,a+1\}$, and it is $a=2\lfloor j/2\rfloor$. For this $a$, $A_a$ is the pair window of $j$.
+
+\step{2}{1} $(r,p)\mapsto a_{r,p}$ is a bijection from $\{0,1\}\times\upto{\mu}$ onto the set of the even bins, and the representative of $a_{r,p}$ is $4p+2r$.
+\pf $4p+2r\le4(\mu-1)+2<m$ gives the second claim. An even number in $\{0,\dots,4\mu-1\}$ is $2h$ with $h<2\mu$, and $h=2p+r$ with unique $p<\mu$ and $r\in\{0,1\}$.
+
+\step{2}{2} Let $r\in\{0,1\}$ and $p\ne p'$ in $\upto{\mu}$. Then $A_{a_{r,p}}$ and $A_{a_{r,p'}}$ are disjoint.
+\pf Let $j\in A_{a_{r,p}}$. Then $j-2r$ is the class of $4p+h$ for some $h\in\{0,1,2,3\}$, and $4p+h<4\mu=m$. So the representative of $j-2r$ is $4p+h$, and $p$ is the integral part of a quarter of it. Hence $p$ is determined by $j$ and $r$.
+
+\step{2}{3} Let $a$ be an even bin and $j\in\Zmod{m}$. Then $j\in\{a,a+1\}$ if and only if $a=2\lfloor j/2\rfloor$.
+\pf As $m$ and the representative of $a$ are even, this representative is at most $m-2$. So the representatives of $a$ and $a+1$ are $a$ and $a+1$. Hence $j\in\{a,a+1\}$ holds for the bins if and only if it holds for the representatives, that is, if and only if $\lfloor j/2\rfloor=a/2$.
+
+\qedstep{2}
+\pf These are the first three claims, and the last one is \dref{pair-window}. For $m=4$ we have $\mu=1$, one run in each layer, and $A_0=A_2=\Zmod{4}$. The claims hold as they stand: $\{0,1\}$ and $\{2,3\}$ are disjoint, so exactly one of the two runs has $j$ in its first two bins.
+
+\step{1}{2} Let $a$ be an even bin and $i\in\upto{N}$. For $p,p'\in A_a\times\upto{g}$ let $C_a(p,p')$ be the relation that the bin of $p$ is $a$ or $a+1$ and $p\sim p'$. Let $K_{a,i}$ be the creation operator \dref{label-creation} of the label $2i+1$ in $A_a$ with the letter $j_0$ for the amplitudes \dref{pair-amplitude} of the labels
+$s=2i$ and $s'=2(i+1)$, the relation $C_a$ and the numbers $\alpha_{p,p'}(y)$, $p,p',y\in A_a\times\upto{g}$. Then $K_{a,i}$ is unitary and supported on $A_a$ \dref{bin-support}.
+\pf \mref{label-creation.unitary} and \mref{label-creation.support}. Nothing is required of the amplitudes.
+
+\step{1}{3} Let $O$ and $O'$ be bounded operators on $D$ that are supported on $A\subseteq\Zmod{m}$. Then $OO'$ is supported on $A$.
+\pf Let $f$ and $f'$ be functions as in \dref{bin-support} for $O$ and $O'$. For words $v,w$ over $\Zmod{m}$ we have $\ip{B_v}{OO'B_w}=\sum_u\ip{B_v}{OB_u}\ip{B_u}{O'B_w}$, an absolutely convergent sum over all words $u$, because the $B_u$ are a Hilbert basis. A term is $0$ unless $u$ agrees with $v$ and with $w$ off $A$. If
+$v$ and $w$ do not agree off $A$, there is no such $u$, and the sum is $0$. If they do, the words $u$ that agree with both off $A$ correspond to the words $t$ on $A$ by $t=u|_A$, and the sum is $\sum_tf(v|_A,t)f'(t,w|_A)$, which depends only on $v|_A$ and $w|_A$. Every pair of words on $A$ is of the form $(v|_A,w|_A)$ with $v$ and $w$ equal off
+$A$. So this is a function as in \dref{bin-support}.
+
+\step{1}{4} For an even bin $a$ let $O_a=K_{a,0}K_{a,1}\cdots K_{a,N-1}$. Then $O_a$ with the run of four bins from $a$ is a gate of width $4$ \dref{bin-gate}. For $r\in\{0,1\}$ let $\ell_r$ be the list $O_{a_{r,0}},\dots,O_{a_{r,\mu-1}}$. Its runs are pairwise disjoint. The lists do not depend on $q$ and $e$.
+\pf $O_a$ is unitary as a product of unitaries, by $\langle1\rangle2$, and it is supported on $A_a$ by $\langle1\rangle2$ and $\langle1\rangle3$, as $N\ge1$. The runs are disjoint by $\langle1\rangle1$. The definitions contain neither $q$ nor $e$.
+
+\step{1}{5} From here on let $q\colon\upto{N}\to P$ with $q_i\sim q_{i+1}$ for all $i$, and $e\colon\upto{N}\to J$. For $i\in\upto{N}$ let $a_i=2\lfloor j/2\rfloor$, where $j$ is the bin of $q_i$. Let $\hat e\colon\upto{2N}\to J$ with $\hat e_{2i}=e_i$ and $\hat e_{2i+1}=j_0$. For $S\subseteq\upto{N}$ and $y\colon S\to P$ let $x^{S,y}$ give the place $q_i$ for the
+label $2i$, the place $y_i$ for $2i+1$ if $i\in S$, and nothing for $2i+1$ if $i\notin S$. Let $B^{S,y}$ be the basis vector of the word of $x^{S,y}$ and $\hat e$ \dref{partial-placement-word}, and
+\[ \Psi_S=\sum_{y\colon S\to P}\ \prod_{i\in S}\alpha_{q_i,q_{i+1}}(y_i)\,B^{S,y}. \]
+Then $\Psi_\emptyset=B_w$, and $\Psi_{\upto{N}}$ is the right side of the claim.
+\pf Every label in $\upto{2N}$ is $2i$ or $2i+1$ for exactly one $i\in\upto{N}$, so $x^{S,y}$ and $\hat e$ are well defined. For $S=\emptyset$ there is one $y$, the product is $1$, and $x^{\emptyset,y}$ and $\hat e$ describe the word $w$. For $S=\upto{N}$, $x^{S,y}$ gives a place for every label, and then the word of
+\dref{partial-placement-word} is the placed word of these places and $\hat e$ \dref{placed-word}, which is $w^y$. All sums are finite, because $P$ is finite.
+
+\step{1}{6} Let $a$ be an even bin, $i\in\upto{N}$, $a\ne a_i$ and $S\subseteq\upto{N}$. Then $K_{a,i}\Psi_S=\Psi_S$.
+\pf Let $y\colon S\to P$. We show $K_{a,i}B^{S,y}=B^{S,y}$ with \mref{label-creation.no-action} for $t=2i+1$, $s=2i$ and $s'=2(i+1)$. We have $s,s'\ne t$, because $s$ and $s'$ are even and $t$ is odd. Suppose that there are $p,p'\in A_a\times\upto{g}$ with $x^{S,y}_s=p$, $x^{S,y}_{s'}=p'$ and $C_a(p,p')$. Then $p=q_i$, and its bin is $a$ or $a+1$. By
+$\langle1\rangle1$ $a=a_i$, which is excluded. So \mref{label-creation.no-action} applies. It does not ask whether $t$ is present, so $i\in S$ and $i\notin S$ are both allowed.
+
+\step{1}{7} Let $i\in\upto{N}$, $S\subseteq\upto{N}$ and $i\notin S$. Then $K_{a_i,i}\Psi_S=\Psi_{S\cup\{i\}}$.
+
+\step{2}{1} The bin of $q_i$ is $a_i$ or $a_i+1$, the bin of $q_{i+1}$ lies in $A_{a_i}$, and $C_{a_i}(q_i,q_{i+1})$ holds.
+\pf The first claim is $\langle1\rangle1$. As $q_i\sim q_{i+1}$, the bin of $q_{i+1}$ lies in the pair window of the bin of $q_i$ \dref{creation-rule}, which is $A_{a_i}$ by $\langle1\rangle1$. The third claim follows from the first and the hypothesis $q_i\sim q_{i+1}$.
+
+\step{2}{2} $\alpha_{q_i,q_{i+1}}(v)=0$ for every $v\in P$ whose bin is not in $A_{a_i}$, and $\sum_{v\in A_{a_i}\times\upto{g}}\abs{\alpha_{q_i,q_{i+1}}(v)}^2=1$.
+\pf Since $q_i\sim q_{i+1}$, the first claim is the last condition in \dref{creation-rule}, because the pair window of the bin of $q_i$ is $A_{a_i}$. By the second condition the sum of the squares over all $v\in P$ is $1$, and the terms outside $A_{a_i}\times\upto{g}$ are $0$.
+
+\step{2}{3} Let $y\colon S\to P$, and for $v\in P$ let $y^v\colon S\cup\{i\}\to P$ be $y$ on $S$ and $v$ at $i$. Then $K_{a_i,i}B^{S,y}=\sum_{v\in P}\alpha_{q_i,q_{i+1}}(v)B^{S\cup\{i\},y^v}$.
+\pf Use \mref{label-creation.action} for $x^{S,y}$, $\hat e$, $t=2i+1$, $s=2i$, $s'=2(i+1)$, $p=q_i$ and $p'=q_{i+1}$. The hypotheses: $x^{S,y}_t$ is nothing, because $i\notin S$. So $t$ is absent in all bins, not only in $A_{a_i}$. $x^{S,y}$ gives $q_i$ for $s$ and $q_{i+1}$ for $s'$, and these are places in bins of $A_{a_i}$ with
+$C_{a_i}(q_i,q_{i+1})$ by $\langle2\rangle1$. The squares have total $1$ over $A_{a_i}\times\upto{g}$ by $\langle2\rangle2$. The result is the sum over $v\in A_{a_i}\times\upto{g}$ of $\alpha_{q_i,q_{i+1}}(v)$ times the basis vector of the word of $x^{S,y}$ with $t$ at $v$ and of $\hat e$ with the letter $j_0$ at $t$. The former is
+$x^{S\cup\{i\},y^v}$, and the latter is $\hat e$. By $\langle2\rangle2$ the terms with $v\in P$ outside $A_{a_i}\times\upto{g}$ are $0$ and may be added.
+
+\qedstep{2}
+\pf By $\langle2\rangle3$ $K_{a_i,i}\Psi_S=\sum_{y\colon S\to P}\sum_{v\in P}\alpha_{q_i,q_{i+1}}(v)\prod_{h\in S}\alpha_{q_h,q_{h+1}}(y_h)B^{S\cup\{i\},y^v}$. As $i\notin S$, $(y,v)\mapsto y^v$ is a bijection onto the maps $S\cup\{i\}\to P$, and the coefficient is $\prod_{h\in S\cup\{i\}}\alpha_{q_h,q_{h+1}}(y^v_h)$. This is $\Psi_{S\cup\{i\}}$.
+
+\step{1}{8} $\bigl(\prod_{G\in\ell_1}G\bigr)\bigl(\prod_{G\in\ell_0}G\bigr)B_w=\Psi_{\upto{N}}$.
+
+\step{2}{1} The operator on the left is a product $K_{a^{(R)},i^{(R)}}\cdots K_{a^{(1)},i^{(1)}}$ with $R=2\mu N$, in which every pair $(a,i)$ of an even bin $a$ and $i\in\upto{N}$ occurs exactly once as $(a^{(h)},i^{(h)})$.
+\pf Insert $\langle1\rangle4$. By $\langle1\rangle1$ every even bin occurs exactly once among the $a_{r,p}$, and in $O_a$ every $i$ occurs exactly once.
+
+\step{2}{2} For $0\le h\le R$ let $S_h$ be the set of the $i\in\upto{N}$ for which there is an $h'\le h$ with $(a^{(h')},i^{(h')})=(a_i,i)$. Then $K_{a^{(h)},i^{(h)}}\cdots K_{a^{(1)},i^{(1)}}B_w=\Psi_{S_h}$.
+\pf Induction on $h$. For $h=0$, $S_0=\emptyset$, and $\Psi_\emptyset=B_w$ by $\langle1\rangle5$. Let the claim hold for $h-1$, and let $(a,i)=(a^{(h)},i^{(h)})$. If $a\ne a_i$, then $S_h=S_{h-1}$, and $\langle1\rangle6$ applies. If $a=a_i$, then by $\langle2\rangle1$ the pair $(a_i,i)$ did not occur before, so $i\notin S_{h-1}$ and $S_h=S_{h-1}\cup\{i\}$, and
+$\langle1\rangle7$ applies.
+
+\qedstep{2}
+\pf Each $a_i$ is an even bin, so by $\langle2\rangle1$ every pair $(a_i,i)$ occurs, and $S_R=\upto{N}$. Use $\langle2\rangle2$ for $h=R$. The operators $K_{a,i}$ of different runs were not exchanged. For a given $i$ all $K_{a,i}$ with $a\ne a_i$, in the same or the other layer, before or after $K_{a_i,i}$, act trivially by $\langle1\rangle6$, and $2i+1$ is
+present in the words of $\Psi_{S_h}$ exactly from the step of $K_{a_i,i}$ on.
+
+\qedstep{1}
+\pf Take the lists of $\langle1\rangle4$. The equation is $\langle1\rangle8$ with $\langle1\rangle5$. The case $N=1$ is included. Then $i=i+1=0$, $s=s'=0$, $t=1$, the hypothesis is $q_0\sim q_0$, and neither $\langle1\rangle6$ nor $\langle1\rangle7$ uses $s\ne s'$. If $g=0$, then $P$ is empty and there is no $q$, because $N\ge1$.
+\end{proof}
+\begin{remark}
+If $q_i\sim q_{i+1}$ fails for some $i$, or if a new label is already present, nothing is claimed about the vector.
+\end{remark}

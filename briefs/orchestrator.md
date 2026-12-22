@@ -29,8 +29,9 @@ where most of the value and most of the risk sits.
    If the inputs exist only as statements, wait.
 6. **Statement check.** You do this yourself, see below. Then merge:
    `CHECKER="Claude Opus 5.6" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` brings the branch up to main
-   (`scripts/premerge.sh`), marks the modules verified with `statements_checked`, runs the Lean gate through
-   `scripts/merge-lean.sh` (about eight minutes) and lands, all under the landing lock. Other orchestrators
+   (`scripts/premerge.sh`) and builds it in its worktree before it asks for the landing lock. Under the lock it takes what landed
+   meanwhile, marks the modules verified with `statements_checked`, runs the full Lean gate in the worktree (`scripts/merge-lean.sh`),
+   merges only if the gate passed on exactly the merged tree, and lands. Nobody may work in the worktree while this runs. Other orchestrators
    merge too, so yours may wait: run it in the background with a timeout of thirty minutes, send the output to
    a log file and look for "CHECK PASSED". Land your own database and module files before you merge: a merge
    does not apply over an unlanded edit to a file the branch also changes. Put several small modules of one
