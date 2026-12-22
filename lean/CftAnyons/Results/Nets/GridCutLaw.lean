@@ -7,6 +7,9 @@ module
 
 public import CftAnyons.Defs.CircleCuts
 public import CftAnyons.Defs.CutLaw
+public import CftAnyons.Defs.CutLetters
+import CftAnyons.ForMathlib.AddCircleGridProduct
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -210,5 +213,102 @@ theorem exists_lift_of_cutLaw_ne_zero (h₀ : ξ 0 = 0) (hq : 0 < q)
   rw [cutJitter, pow_zero, mul_one, mul_one_div]
 
 end gaps
+
+/-! ### Normalisation -/
+
+section grid
+
+variable {n g : ℕ} [NeZero n] {q : ℕ}
+
+/-- The sum over all places for one label. `module: grid-cut-law.one_label` -/
+theorem sum_hatAmplitude_gridPoint_sq (hq : 0 < q) (hg : 0 < g) (j : ℕ)
+    (hL : 64 * q * 4 ^ j ∣ n * g) (t : UnitAddCircle) :
+    ∑ p : ZMod n × Fin g, hatAmplitude (cutJitter q j) (gridPoint p + t) ^ 2 =
+      ((n * g : ℕ) : ℝ) := by
+  have hng : 0 < n * g := Nat.mul_pos (NeZero.pos n) hg
+  have : NeZero (n * g) := ⟨hng.ne'⟩
+  obtain ⟨s, hs⟩ := hL
+  have hs₀ : 0 < s := Nat.pos_of_ne_zero fun h ↦ hng.ne' (by rw [hs, h, mul_zero])
+  have hc : 2 ≤ 64 * q * 4 ^ j := by
+    have := Nat.mul_pos hq (Nat.pow_pos (n := j) four_pos)
+    rw [mul_assoc]; omega
+  have hε : cutJitter q j = s / (n * g : ℕ) := by
+    have : (q : ℝ) ≠ 0 := by exact_mod_cast hq.ne'
+    have : (s : ℝ) ≠ 0 := by exact_mod_cast hs₀.ne'
+    rw [hs, cutJitter]; push_cast; field_simp
+  rw [hε]
+  exact (ZMod.sum_toAddCircle_add_fin fun u ↦ hatAmplitude (s / (n * g : ℕ)) (u + t) ^ 2).trans
+    (sum_hatAmplitude_sq hs₀ ((Nat.mul_le_mul_right s hc).trans_eq hs.symm) t)
+
+/-- A sum over the lists of length `2 N` is a double sum over the entries at even and odd labels. -/
+private theorem sum_interleave {X : Type*} [Fintype X] {N : ℕ} (f : (Fin (2 * N) → X) → ℝ) :
+    ∑ z, f z = ∑ u : Fin N → X, ∑ w : Fin N → X, f (interleave u w) := by
+  rw [← Fintype.sum_prod_type']
+  refine (Fintype.sum_bijective (fun p : (Fin N → X) × (Fin N → X) ↦ interleave p.1 p.2)
+    ⟨fun p p' h ↦ Prod.ext (funext fun i ↦ ?_) (funext fun i ↦ ?_), fun z ↦
+      ⟨(z ∘ evenLabel, z ∘ oddLabel), funext fun l ↦ ?_⟩⟩ _ _ fun _ ↦ rfl).symm
+  · simpa using congrFun h (evenLabel i)
+  · simpa using congrFun h (oddLabel i)
+  · obtain ⟨i, rfl⟩ | ⟨i, rfl⟩ := eq_evenLabel_or_oddLabel l <;> simp
+
+/-- Labels that are summed independently, each with the sum `c`. -/
+private theorem sum_prod_eq_pow {X : Type*} [Fintype X] {N : ℕ} {f : Fin N → X → ℝ} {c : ℝ}
+    (h : ∀ i, ∑ p, f i p = c) : ∑ w : Fin N → X, ∏ i, f i (w i) = c ^ N := by
+  classical
+  rw [← Fintype.piFinset_univ, ← Finset.prod_univ_sum]
+  simp [h]
+
+private theorem sum_cutLaw_zero_sq {m : ℕ} [NeZero m] (ξ : Fin m → ℝ) (hq : 0 < q) (hg : 0 < g)
+    (hL : 64 * q * 4 ^ 0 ∣ n * g) :
+    ∑ x : Fin m → ZMod n × Fin g, cutLaw ξ (cutJitter q) 0 (fun i ↦ gridPoint (x i)) ^ 2 =
+      ((n * g : ℕ) : ℝ) ^ m := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne m)
+  have h (x₀ : ZMod n × Fin g) (x : Fin m → ZMod n × Fin g) :
+      cutLaw ξ (cutJitter q) 0
+          (fun i ↦ gridPoint (Fin.cons (α := fun _ ↦ ZMod n × Fin g) x₀ x i)) ^ 2 =
+        ∏ i, hatAmplitude (cutJitter q 0)
+          (gridPoint (x i) + (-gridPoint x₀ - (ξ i.succ : UnitAddCircle))) ^ 2 := by
+    rw [Finset.prod_pow]
+    refine congrArg (· ^ 2) ?_
+    change ∏ i ∈ (Finset.univ : Finset (Fin (m + 1))).erase 0, _ = _
+    rw [Fin.univ_succ, Finset.erase_cons, Finset.prod_map]
+    refine Finset.prod_congr rfl fun i _ ↦ congrArg _ ?_
+    change gridPoint (x i) - gridPoint x₀ - (ξ i.succ : UnitAddCircle) = _
+    abel
+  rw [← (Fin.consEquiv fun _ ↦ ZMod n × Fin g).sum_comp, Fintype.sum_prod_type]
+  simp only [Fin.consEquiv_apply, h]
+  rw [Finset.sum_congr rfl fun x₀ _ ↦ sum_prod_eq_pow fun i ↦
+    sum_hatAmplitude_gridPoint_sq hq hg 0 hL (-gridPoint x₀ - (ξ i.succ : UnitAddCircle))]
+  simp [ZMod.card, pow_succ']
+
+/-- The squares of the amplitudes over all configurations on a grid that resolves the hats add up to
+the number of configurations. `module: grid-cut-law.normalised` -/
+theorem sum_cutLaw_sq {m : ℕ} [NeZero m] (ξ : Fin m → ℝ) (hq : 0 < q) (hg : 0 < g) (k : ℕ)
+    (hL : 64 * q * 4 ^ k ∣ n * g) :
+    ∑ x : Fin (cutCount m k) → ZMod n × Fin g,
+      cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ^ 2 =
+      ((n * g : ℕ) : ℝ) ^ cutCount m k := by
+  induction k with
+  | zero => exact sum_cutLaw_zero_sq ξ hq hg hL
+  | succ k ih =>
+    have h (u w : Fin (cutCount m k) → ZMod n × Fin g) :
+        cutLaw ξ (cutJitter q) (k + 1) (fun i ↦ gridPoint (interleave u w i)) ^ 2 =
+          cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (u i)) ^ 2 *
+            ∏ i, hatAmplitude (cutJitter q (k + 1)) (gridPoint (w i) + (-gridPoint (u i) -
+              ((‖gridPoint (u (i + 1)) - gridPoint (u i)‖ / 2 : ℝ) : UnitAddCircle))) ^ 2 := by
+      have h₁ : (fun i ↦ gridPoint (interleave u w i)) ∘ evenLabel = fun i ↦ gridPoint (u i) :=
+        funext fun i ↦ by rw [Function.comp_apply, interleave_evenLabel]
+      rw [Finset.prod_pow, ← mul_pow]
+      refine congrArg (· ^ 2)
+        (congrArg₂ (· * ·) (congrArg _ h₁) (Finset.prod_congr rfl fun i _ ↦ ?_))
+      simp only [interleave_evenLabel, interleave_oddLabel, sub_eq_add_neg, add_assoc]
+    refine (sum_interleave _).trans ?_
+    simp only [h, ← Finset.mul_sum]
+    rw [Finset.sum_congr rfl fun u _ ↦ congrArg _ (sum_prod_eq_pow fun i ↦
+      sum_hatAmplitude_gridPoint_sq hq hg (k + 1) hL _), ← Finset.sum_mul,
+      ih ((mul_dvd_mul_left _ (pow_dvd_pow 4 k.le_succ)).trans hL), ← pow_add, ← two_mul]
+    rfl
+
+end grid
 
 end CftAnyons
