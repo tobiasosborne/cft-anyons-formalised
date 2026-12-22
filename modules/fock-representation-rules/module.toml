@@ -1,0 +1,137 @@
+id = "fock-representation-rules"
+title = "Rules of a Fock representation: relations, second quantisation, parity, occupation basis"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.FockRepresentationRules"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M2b of the proposal. h is a complex inner product space, complete only where a unitary group of h or a basis is used.
+functor with u = 1 is the uniqueness of the Fock representation up to a unitary; with u = -1 it gives the parity. unitary is second quantisation as a homomorphism, with strong
+continuity, for the Möbius group and the rotations. basis is for the heat: for a unitary u that is diagonal in e, the operator Γ(u) is diagonal in the occupation basis. It is stated for any bounded U
+that fixes Ω and satisfies U c(f) = c(uf) U. The basis vectors are the ordered products of creation operators on Ω for some linear order on ι; the order and the signs are not in the statement.
+parity is stated for every P with the two properties; exists_parity gives one. irreducible: any bounded operator, no positivity.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Then $c(f)c(g)+c(g)c(f)=2\RePart\ip{f}{g}\,\one$ for all $f,g\in h$.'''
+lean = "CftAnyons.IsFockRep.anticomm"
+
+[[output]]
+name = "norm"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
+    ‖c f‖ = ‖f‖'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Then $\norm{c(f)}=\norm{f}$ for every $f\in h$.'''
+lean = "CftAnyons.IsFockRep.norm_apply"
+
+[[output]]
+name = "inner"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    inner ℂ (c f Ω) (c g Ω) = inner ℂ f g'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Then $\ip{c(f)\Omega}{c(g)\Omega}=\ip{f}{g}$ for all $f,g\in h$.'''
+lean = "CftAnyons.IsFockRep.inner_apply"
+
+[[output]]
+name = "irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. If $T\in\BH{F}$ commutes with every $c(f)$, $f\in h$, then $T=z\one$ for some $z\in\CC$.'''
+lean = "CftAnyons.IsFockRep.eq_smul_one"
+
+[[output]]
+name = "functor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h ≃ₗᵢ[ℂ] h₂) : ∃! U : F ≃ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $u\colon h\to h_2$ be a complex-linear isometry onto $h_2$. There is exactly one complex-linear isometry $U$ of $F$ onto $F_2$ with $U\Omega=\Omega_2$ and $Uc(f)=c_2(uf)U$ for every $f\in h$.'''
+lean = "CftAnyons.IsFockRep.existsUnique_equiv"
+
+[[output]]
+name = "unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of the complex Hilbert space $h$ on $F$ \dref{fock-representation}. There is a homomorphism $\Gamma$ from the unitary group of $h$ to the unitary group of $F$ \dref{unitary} with $\Gamma(u)\Omega=\Omega$ and $\Gamma(u)c(f)=c(uf)\Gamma(u)$ for every unitary $u$ and $f\in h$. If $X$ is a topological space and $u(x)$, $x\in X$, are unitaries on $h$ such that $x\mapsto u(x)f$ is continuous for every $f\in h$, then $x\mapsto\Gamma(u(x))\xi$ is continuous for every $\xi\in F$.'''
+lean = "CftAnyons.IsFockRep.exists_unitary"
+
+[[output]]
+name = "even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. It has an even part \dref{fock-even-part}.'''
+lean = "CftAnyons.IsFockRep.exists_isEvenPart"
+
+[[output]]
+name = "exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. There is $P\in\BH{F}$ with $\adj{P}=P$, $P^2=\one$, $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f\in h$.'''
+lean = "CftAnyons.IsFockRep.exists_parity"
+
+[[output]]
+name = "parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $P\in\BH{F}$ with $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f\in h$. Then a vector $x\in F$ lies in the range of $j$ if and only if $Px=x$, and it is orthogonal to the range of $j$ if and only if $Px=-x$.'''
+lean = "CftAnyons.IsFockRep.mem_range_iff"
+
+[[output]]
+name = "basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $(e_i)_{i\in\iota}$ be a Hilbert basis of $h$. There is a Hilbert basis $(b_S)$ of $F$, indexed by the finite subsets $S$ of $\iota$, with $b_\emptyset=\Omega$ and the following two properties. For every even part $j$ of $(c,\Omega)$ \dref{fock-even-part}, $b_S$ lies in the range of $j$ if $\card{S}$ is even and is orthogonal to it if $\card{S}$ is odd. If $u\colon h\to h$ is complex linear with $ue_i=z_ie_i$, $z_i\in\CC$, for all $i$, and $U\in\BH{F}$ satisfies $U\Omega=\Omega$ and $Uc(f)=c(uf)U$ for all $f\in h$, then $Ub_S=\bigl(\prod_{i\in S}z_i\bigr)b_S$ for all $S$.'''
+lean = "CftAnyons.IsFockRep.exists_occupation_basis"

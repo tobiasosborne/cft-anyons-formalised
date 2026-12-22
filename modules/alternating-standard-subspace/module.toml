@@ -1,0 +1,46 @@
+id = "alternating-standard-subspace"
+title = "Alternating projections and antilinear maps between real subspaces"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.AlternatingStandardSubspace"
+prover = ""
+reviewer = ""
+review_waived = "briefs/chiral-example.md ruling 2"
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M1 of the proposal. alternating is von Neumann's theorem on alternating projections, not in Mathlib v4.36.0 as far as a search shows. antilinear is the core of even-duality
+without modular theory (proposal §3.2, step 4). It is stated without cyclicity: T vanishes on K + iK and on its closure. For a standard subspace this is the whole space.
+A Lean proof of the case U ∩ V = 0 and of antilinear for a standard subspace existed in scratch before the interface.'''
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "symplectic-complement"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[output]]
+name = "alternating"
+type = '''{𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    [CompleteSpace E] (U V : Submodule 𝕜 E) [U.HasOrthogonalProjection] [V.HasOrthogonalProjection]
+    [(U ⊓ V).HasOrthogonalProjection] (x : E) :
+    Tendsto (fun n ↦ ((U.starProjection * V.starProjection) ^ n) x) atTop
+      (𝓝 ((U ⊓ V).starProjection x))'''
+statement = '''Let $E$ be a real or complex Hilbert space and $U,V\subseteq E$ closed subspaces with the orthogonal projections $p,q$ \dref{projection-onto-subspace}. For every $x\in E$ the vectors $(pq)^nx$ converge in norm, as $n\to\infty$, to the orthogonal projection of $x$ onto $U\cap V$.'''
+lean = "CftAnyons.tendsto_starProjection_mul_pow"
+
+[[output]]
+name = "antilinear"
+type = '''{h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂] (K : ClosedSubmodule ℝ h)
+    (hK : K ⊓ K.mulI = ⊥) (L : ClosedSubmodule ℝ h₂) (T : h →L⋆[ℂ] h₂) (hT : ∀ x ∈ K, T x ∈ Lᗮ)
+    (hT' : ∀ x ∈ K.symplComp, T x ∈ L) : ∀ x ∈ K ⊔ K.mulI, T x = 0'''
+statement = '''Let $h$ and $h_2$ be complex Hilbert spaces, $K\subseteq h$ and $L\subseteq h_2$ closed real subspaces with $K\cap\ii K=\{0\}$, and $T\colon h\to h_2$ a bounded antilinear map. If $Tx\in\rperp{L}$ for every $x\in K$ \dref{real-orthocomplement} and $Tx\in L$ for every $x\in\symp{K}$ \dref{symplectic-complement}, then $Tx=0$ for every $x$ in the closure of $K+\ii K$.'''
+lean = "CftAnyons.antilinear_eq_zero_of_orthogonal"

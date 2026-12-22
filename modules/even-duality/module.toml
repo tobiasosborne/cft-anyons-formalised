@@ -1,0 +1,106 @@
+id = "even-duality"
+title = "Duality of the even algebras of a standard subspace"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.EvenDuality"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M4 of the proposal, §3.2. No modular theory: Rieffel's criterion (real-commutant-criterion.iff), an induction on the degree, and alternating-standard-subspace.antilinear. Haag duality of the net is the case of one
+arc, the dual algebra of two arcs the case of two. The literature proves the twisted duality of the full field algebra with Tomita's theorem: Wassermann, arXiv:math/9806031, §13, pp. 19–20; Baumgärtel, Jurke, Lledó, arXiv:math-ph/0204029,
+Theorem 7.1, p. 27. The statement holds for every closed real V; we prove it for a standard one, which is all that is used.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "symplectic-complement"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "module"
+name = "antilinear"
+ref = "alternating-standard-subspace.antilinear"
+type = '''K ∩ iK = 0, T K ⊆ L^⊥, T K′ ⊆ L → T = 0 on K + iK'''
+
+[[input]]
+kind = "module"
+name = "criterion"
+ref = "real-commutant-criterion.iff"
+type = '''N = M′ ↔ only 0 is real orthogonal to M_sa ω and to i N_sa ω'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "even-algebra-rules.commute"
+type = '''Re⟪V,W⟫ = 0 → 𝓔(V) and 𝓔(W) commute'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "even-algebra-rules.cyclic"
+type = '''span_ℂ V dense → 𝓔(V) ω dense'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''c(f)c(g) maps range j into itself'''
+
+[[input]]
+kind = "module"
+name = "anticomm"
+ref = "fock-representation-rules.anticommutator"
+type = '''c(f)c(g) + c(g)c(f) = 2 Re⟪f,g⟫ 1'''
+
+[[input]]
+kind = "module"
+name = "inner_apply"
+ref = "fock-representation-rules.inner"
+type = '''⟪c(f)Ω, c(g)Ω⟫ = ⟪f,g⟫'''
+
+[[input]]
+kind = "module"
+name = "norm_apply"
+ref = "fock-representation-rules.norm"
+type = '''‖c f‖ = ‖f‖'''
+
+[[output]]
+name = "duality"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (V : StandardSubspace h) : (evenAlgebra c j V.toClosedSubmodule).commutant =
+      evenAlgebra c j (V.toClosedSubmoduleᗮ : ClosedSubmodule ℝ h)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of the complex Hilbert space $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $V\subseteq h$ be a standard subspace \dref{standard-subspace}. Then the commutant of $\EvenAlg{c}{V}$ is $\EvenAlg{c}{\rperp{V}}$ \dref{even-algebra} \dref{real-orthocomplement}.'''
+lean = "CftAnyons.evenAlgebra_commutant"
