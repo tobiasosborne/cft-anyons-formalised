@@ -2,15 +2,16 @@ id = "uniform-inverse"
 title = "The common vacuum theorem for rational vacuum nets"
 kind = "theorem"
 strand = "fusion"
-status = "accepted"
-accepted_sha256 = "4c9d0abacf2bcf70b9d9c327d31ea1468ca23db425614bdc4b0fb8235a2e0c41"
+status = "verified"
+accepted_sha256 = "9e6982640e0c9ddf8860051a96e3d73586087a1525e05e96efbc3a2aa7535031"
 rows = ["L94"]
 source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.UniformInverse"
 prover = "Claude Opus 5.6"
 reviewer = "GPT-6.2 Sol (high)"
-notes = '''A theorem about nets with the properties split and rigid of rational-vacuum-net. That the nets of L94 §1 have them rests on theorems of the literature and on arguments on paper that are not in Lean, so the roadmap item L94 stays part until the bridges are modules (rulings of 2026-12-22). rigid is charge cancellation, equivalent to local rigidity under the other fields. The field split becomes the split property of the literature once spatial-split-from-split-property is verified (ruling of 2026-12-22); this interface then changes only in its wording and in one step of the proof. Design proposal.md, review audits/2026-12-22-uniform-inverse-design.md. Rests on cyclic-vector-code-exists; until that is verified nothing here is proved.
+statements_checked = "Claude Opus 5.6, 2026-12-22, 64fc668bd683ba6e1918e52c53aab0cc8ac15ffb"
+notes = '''A theorem about nets with the split property and charge cancellation, the fields split and rigid of rational-vacuum-net. The split property is a hypothesis of L94 §1, charge cancellation is not. That the nets of L94 §1 have it rests on theorems of the literature and on arguments on paper that are not in Lean, so the roadmap item L94 stays part until that bridge is a module (rulings of 2026-12-22). rigid is charge cancellation, equivalent to local rigidity under the other fields. The field split was the spatial split at the time of review-1.md; the change to the weaker split property, through spatial-split-from-split-property, needs no second review (ruling of 2026-12-22). Design proposal.md, review audits/2026-12-22-uniform-inverse-design.md.
 main allows every heat that commutes with the rotations and does not ask that it is the heat of the net's own Hamiltonian, which is the intended choice. On paper every rotation group on a separable space that fixes the vacuum has such a heat (modules/free-field-net/proposal.md §3.2), so on a separable space the field dynamics alone excludes no net. It has content where it is tied to the net: in the chiral case to the rotation group, in the full case to the time translations. The docstring of the Lean theorem has to say this. The clauses of L94 §1 for a lattice realised net are lattice-realisation-clauses.
 One output for the chiral and the full case, because the site and its dual are then the same for both. The identification of the sectors with Z(𝒞) is not part of the statement. On the site 1 ⊕ 1 the rings are tensor powers of a two-dimensional space and do not see the category. Not claimed: heats at inverse temperature 1/n_k (L57 §4), Gibbs correlations, sectors at punctures. The trivial net on ℂ is the only net in Lean known to satisfy the hypotheses.'''
 
@@ -51,6 +52,15 @@ ref = "heat-separability.of_dynamics"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
     {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
     TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
 
 [[input]]
 kind = "module"
@@ -125,6 +135,10 @@ ref = "circle-net-inner-continuous"
 
 [[input]]
 kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
 ref = "circle-net-spatial-split"
 
 [[input]]
@@ -192,7 +206,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H},
         IsRationalVacuumNet A Rot X →
         IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
-statement = '''This is a theorem about nets with a spatial split and charge cancellation, which are part of \dref{rational-vacuum-net}. That the nets of L94 have them rests on theorems of the literature and on arguments on paper, and is not claimed here. The identification of the sectors with $Z(\cat)$ is not part of the statement, and on the site $1\oplus1$ the rings do not see the category. The heat $X$ is any heat for the vacuum that commutes with the $R(x)$ (\dref{net-dynamics}); it need not belong to the net's own Hamiltonian, and only the extra hypotheses on the dynamics in the output chiral\_and\_full tie it to the net. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the circle (\dref{circle-net}) with $R(x)$ and $X$ that is a rational vacuum net (\dref{rational-vacuum-net}), $A$ is lattice realised on $Y$ (\dref{lattice-realisation}).'''
+statement = '''This is a theorem about nets with the split property and charge cancellation, which are part of \dref{rational-vacuum-net}. The first is a hypothesis of L94, the second is not. That the nets of L94 have it rests on theorems of the literature and on arguments on paper, and is not claimed here. The identification of the sectors with $Z(\cat)$ is not part of the statement, and on the site $1\oplus1$ the rings do not see the category. The heat $X$ is any heat for the vacuum that commutes with the $R(x)$ (\dref{net-dynamics}); it need not belong to the net's own Hamiltonian, and only the extra hypotheses on the dynamics in the output chiral\_and\_full tie it to the net. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the circle (\dref{circle-net}) with $R(x)$ and $X$ that is a rational vacuum net (\dref{rational-vacuum-net}), $A$ is lattice realised on $Y$ (\dref{lattice-realisation}).'''
 lean = "CategoryTheory.Center.uniformInverse"
 
 [[output]]
@@ -216,7 +230,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
             (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
             (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
               (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
-statement = '''This is a theorem about nets with a spatial split and charge cancellation, as in main. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
+statement = '''This is a theorem about nets with the split property and charge cancellation, as in main. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
 (chiral) for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, whose underlying net (\dref{local-mobius-net-to-circle-net}) with $R(x)$ and $X$ is a rational vacuum net (\dref{rational-vacuum-net}) and whose dynamics is the rotation group, that is $\Ug{X}{t}$ is the rotation by the angle $t$ for every real $t$, the underlying net is lattice realised on $Y$ (\dref{lattice-realisation});
 (full) for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}), whose time translations are implemented by $\Ug{X}{t}$ (\dref{cylinder-net-time}) and whose time-zero net $A_0$ (\dref{time-zero-net}) with $R(x)$ and $X$ is a rational vacuum net, $A_0$ is lattice realised on $Y$, and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$.'''
 lean = "CategoryTheory.Center.uniformInverse_chiral_and_full"
