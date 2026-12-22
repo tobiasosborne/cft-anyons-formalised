@@ -381,6 +381,7 @@ import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
+import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
 import CftAnyons.ForMathlib.StrongDensity
@@ -507,6 +508,8 @@ import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaSplit
+import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
