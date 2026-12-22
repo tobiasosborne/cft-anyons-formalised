@@ -2,12 +2,12 @@ id = "probe-seam"
 title = "A pair of charged letters on the ring, and its emission across the seam"
 kind = "proposition"
 strand = "carrier"
-status = "open"
+status = "draft"
 rows = ["L7", "L68"]
 source_files = ["research/annular-selector.md", "research/chiral-vector.md"]
 source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.ProbeSeam"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
 reviewer = ""
 notes = '''The two places where the probe of centre-averaging enters the chart of the charged selector: L7 (1), (2) and "The final transition maps ... in the wrapped pair order" of §2, for goal L68 (briefs/l68.md). Written for arbitrary rows K, so that the probe (A = b ⊗ c', K = probe-cup-after, probe-cup-before) and the simple form (A = b, c = 1, K a unitor) are both instances. The rows K are the parameters of the ring Hamiltonian.
 The mark sits in the cell 0. A mark in the cell j is the image under the j-th power of the rotation, and arc operators at j + l are conjugates of those at l by that power (arc-operator), so no word for other mark positions is needed. The twist of the source does not appear here. It appears only when the idle mark hops across the seam, one-mark-rotation.seam.
@@ -25,6 +25,16 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     (j j₁ : Fin M) (w w₁ : Fin M → ι) :
     markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
       if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0'''
+
+[[input]]
+kind = "module"
+name = "append"
+ref = "one-mark-rotation.append_unit"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : Fin n)
+    (u : Fin k → ι) (r : Fin n → ι) :
+    (λ_ b).inv ≫ (unitWord v k u ⊗ₘ markWord c v n j r) ≫ (tensorPowIso X h).hom =
+      markWord c v M (Fin.cast h (Fin.natAdd k j)) (Fin.append u r ∘ Fin.cast h.symm)'''
 
 [[input]]
 kind = "module"
