@@ -22,6 +22,7 @@ Rules for all strands.
 - **Quota (Tobias, 2026-12-22, evening).** Claude has double quota and a reset in hand, to be used before Christmas. The weekly
   pace is no limit. Read `python3 scripts/pace.py` before a dispatch and look at the used share only. Up to 90 per cent of the
   week: go on. From 90: finish what runs, start only short work. From 97: no new worker, land and push what is complete, stop.
+  `pace.py` reads a cache that can be hours old: mind its "checked … ago". The advisor reads the live number and writes to all orchestrators at 90 and at 97.
   The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh; Sol may review.
 - **Crashes.** The machine went down on 2026-12-22. Every worker commits on its branch at least every half hour, also unfinished
   work with a message that says so, and the orchestrator pushes the branch when a worker reports.
@@ -479,7 +480,8 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   - (21:55) **Chiral example:** `majorana-duality` verified for every net with the even algebras. The first milestone still needs the net, `majorana-even-net` (Lean).
     Open besides it: `majorana-implementers`, `majorana-split`, `majorana-two-interval` (Lean), then `majorana-completely-rational`.
   - (22:15) **Chiral example complete:** `majorana-completely-rational` verified (landing c2a708bd). All modules M1 to M17 are verified, no literature, standard axioms only.
-    An independent audit of the final statement runs (report audits/2026-12-22-fermion-example.md). *fock* goes on with the odd part as a charged sector.
+    An independent audit of the final statement found no blocker and no major finding (audits/2026-12-22-fermion-example.md, §7 has the sentence that may be used outside).
+    It is a Möbius-covariant net with implementers of all diffeomorphisms; "conformal net" needs that these extend the Möbius representation, planned as `majorana-diffeo-covariance`. *fock* goes on with the odd part as a charged sector.
   - (22:15) **L68:** tranche N complete (14 modules), L1 complete, D10 and D12 in Lean. The theorem adds the vacuum to the list itself (list Option ι); statement approved in
     modules/sector-definitions/Assembly.lean. No separate full case. J (*law*) accepted on paper. Paper side waits only for the review of `sector-clock-chart` (*site*); then
     lower bound and word limit (Lean: *arcs*), ring heat and lattice limit (*star*), assembly (*sectors*).
