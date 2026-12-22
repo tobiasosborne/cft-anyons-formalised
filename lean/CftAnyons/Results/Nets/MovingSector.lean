@@ -15,8 +15,8 @@ configurations of the cuts. The result is covariant for the rotations of period 
 continuous. Where the amplitude does not vanish it intertwines the representation with every pasted
 representation at the cuts, also after one pass of moves. For the vacuum it is the moving vacuum.
 
-The gates have these properties without any source, which is proved in the parts of the module on the
-moving vacuum. -/
+The gates have these properties without any source. This is proved in the parts of the module on
+the moving vacuum. -/
 
 @[expose] public section
 
