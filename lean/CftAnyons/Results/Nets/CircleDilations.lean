@@ -7,9 +7,7 @@ module
 
 public import CftAnyons.Defs.CellArc
 public import CftAnyons.Defs.CircleDiffeo
-import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.PeriodicDilation
-import CftAnyons.ForMathlib.PeriodicHomeomorph
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.Order.IntermediateValue
 
@@ -74,21 +72,15 @@ private theorem exists_circleDiffeo_of_lift {f : ℝ → ℝ} (hf : ContDiff ℝ
     (hid : ∀ t ∈ Icc b' (a' + 1), f t = t) :
     ∃ h : circleDiffeoGroup, (∀ t, h.val (circleTurnPoint t) = circleTurnPoint (f t)) ∧
       closure {p | h.val p ≠ p} ⊆ circleTurnPoint '' Icc a' b' := by
-  obtain ⟨e, rfl, hm, hsymm, -⟩ := exists_homeomorph_of_deriv_pos_of_add_one hf hadd hpos
-  obtain ⟨g, hg⟩ := Circle.exists_homeomorph_of_add_one e hadd
-  let G : OnePoint ℝ ≃ₜ OnePoint ℝ := (netCayley.trans g).trans netCayley.symm
-  have hG (t : ℝ) : G (circleTurnPoint t) = circleTurnPoint (e t) := by
-    change netCayley.symm (g (netCayley (netCayley.symm _))) = netCayley.symm _
-    rw [netCayley.apply_symm_apply, hg]
-  refine ⟨⟨G, e, hm, hf, hsymm, hadd, hG⟩, hG, ?_⟩
-  have hset : {p | G p ≠ p} = netCayley ⁻¹' {z | g z ≠ z} := by
-    ext p
-    exact not_congr netCayley.symm_apply_eq
-  change closure {p | G p ≠ p} ⊆ _
-  rw [hset, ← netCayley.preimage_closure]
-  intro p hp
-  obtain ⟨t, ht, htp⟩ := Circle.closure_ne_subset_image_Icc hg hid hp
-  exact ⟨t, ht, netCayley.symm_apply_eq.2 htp⟩
+  obtain ⟨h, hh⟩ := exists_circleDiffeo_of_deriv_pos hf hadd hpos
+  refine ⟨h, hh, closure_minimal (fun p hp ↦ ?_)
+    (isCompact_Icc.image continuous_circleTurnPoint).isClosed⟩
+  obtain ⟨s, rfl⟩ := circleTurnPoint_surjective p
+  obtain ⟨t, ht, hst⟩ := circleTurnPoint_periodic.exists_mem_Ico one_pos s a'
+  rw [hst] at hp ⊢
+  refine ⟨t, ⟨ht.1, ?_⟩, rfl⟩
+  by_contra! hlt
+  exact hp (by rw [hh, hid t ⟨hlt.le, ht.2.le⟩])
 
 /-- **Dilations of an arc.** For `a < u ≤ c ≤ v < b ≤ a + 1` there is a smooth family of circle
 diffeomorphisms whose lifts multiply the distance from `c` by `s` on `[u, v]` and which move only
