@@ -5,7 +5,6 @@ Authors: Tobias Osborne
 -/
 module
 
-public import Mathlib.Algebra.Group.End
 public import Mathlib.Logic.Equiv.Fin.Rotate
 
 /-! # The value of `finRotate` as a remainder -/
@@ -28,12 +27,3 @@ theorem finRotate_ne_self {n : ℕ} (hn : 2 ≤ n) (i : Fin n) : finRotate n i �
     omega
   · rw [show (i : ℕ) + 1 = n by omega, Nat.mod_self] at h'
     omega
-
-/-- The power `a` of the rotation adds `a` modulo `n`. -/
-theorem val_finRotate_pow {n : ℕ} (a : ℕ) (j : Fin n) :
-    ((finRotate n ^ a : Equiv.Perm (Fin n)) j : ℕ) = (j.val + a) % n := by
-  induction a with
-  | zero => simp [Nat.mod_eq_of_lt j.isLt]
-  | succ a ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod]
-    rfl

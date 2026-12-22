@@ -303,9 +303,9 @@ import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.RingClockForm
-import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
+import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage

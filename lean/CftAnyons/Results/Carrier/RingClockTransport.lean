@@ -35,6 +35,14 @@ open MonoidalCategory ExactPairing ContinuousLinearMap
 
 section Window
 
+private theorem val_finRotate_pow {N : ℕ} (a : ℕ) (j : Fin N) :
+    ((finRotate N ^ a : Equiv.Perm (Fin N)) j : ℕ) = (j.val + a) % N := by
+  induction a with
+  | zero => simp [Nat.mod_eq_of_lt j.isLt]
+  | succ a ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod]
+    rfl
+
 variable {N k r : ℕ} (hk : k + r = N) (j : Fin N)
 
 /-- The site number `a` of the window of length `k` that starts at `j`. -/

@@ -72,6 +72,14 @@ private theorem idleWord_eq_iff {x y : Fin n → Fin d} {j k : Fin (n * R)} :
     simpa [sparseWord_finProdFinEquiv] using this
   · exact ((idleLetter_inj (congrFun h j)).1.1 rfl)
 
+private theorem val_finRotate_pow {N : ℕ} (a : ℕ) (j : Fin N) :
+    ((finRotate N ^ a : Equiv.Perm (Fin N)) j : ℕ) = (j.val + a) % N := by
+  induction a with
+  | zero => simp [Nat.mod_eq_of_lt j.isLt]
+  | succ a ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod]
+    rfl
+
 include hR in
 /-- The shift by `R` sites moves every bin to the next one and keeps the offset. -/
 private theorem finRotate_pow_finProdFinEquiv (g : Fin n) (r : Fin R) :
