@@ -17,6 +17,8 @@ public import Mathlib.Analysis.InnerProductSpace.StandardSubspace
 * `Orthonormal.exists_hilbertBasis`: a total orthonormal family is a Hilbert basis.
 * `Orthonormal.exists_hilbertBasis_sum`: an orthonormal family extends to a Hilbert basis.
 * `HilbertBasis.exists_prod`: the Hilbert basis of a Hilbert direct sum.
+* `Orthonormal.exists_isometryEquiv_prod`: the Hilbert hotel on an orthonormal family, an isometry
+  of `E` onto `E ⊕ F`.
 * `HilbertBasis.exists_real`: if `e` is a Hilbert basis of a complex Hilbert space, then the vectors
   `e i` and `I • e i` together are a Hilbert basis for the real inner product of
   `ClosedSubmodule`.
@@ -85,6 +87,39 @@ theorem HilbertBasis.exists_prod (b : HilbertBasis ι 𝕜 E) (c : HilbertBasis 
     have h₂ : x.snd = 0 := c.eq_zero_of_inner_eq_zero fun j ↦ by simpa [v] using hx (.inr j)
     exact WithLp.ofLp_injective 2 (Prod.ext h₁ h₂)
   exact ⟨d, fun i ↦ by simp [hd, v], fun j ↦ by simp [hd, v]⟩
+
+/-- The Hilbert hotel. An orthonormal family `v` in `E` and a Hilbert basis `f` of `F` with a
+bijection `σ` of the indices of `v` with those of `v` and `f` together give an isometry of `E` onto
+`E ⊕ F` that moves only the span of `v`. -/
+theorem Orthonormal.exists_isometryEquiv_prod [CompleteSpace E] {v : ι → E} (hv : Orthonormal 𝕜 v)
+    (f : HilbertBasis κ 𝕜 F) (σ : ι ≃ ι ⊕ κ) :
+    ∃ T : E ≃ₗᵢ[𝕜] WithLp 2 (E × F),
+      (∀ i, T (v i) = Sum.elim (fun j ↦ .toLp 2 (v j, 0)) (fun k ↦ .toLp 2 (0, f k)) (σ i)) ∧
+      ∀ x, (∀ i, inner 𝕜 (v i) x = 0) → T x = .toLp 2 (x, 0) := by
+  have := f.completeSpace
+  obtain ⟨w, b, hb⟩ := hv.exists_hilbertBasis_sum
+  obtain ⟨d, hd, hd'⟩ := b.exists_prod f
+  let τ : ι ⊕ w ≃ (ι ⊕ w) ⊕ κ := (σ.sumCongr (.refl w)).trans <|
+    (Equiv.sumAssoc ι κ w).trans <| ((Equiv.refl ι).sumCongr (.sumComm κ w)).trans
+      (Equiv.sumAssoc ι w κ).symm
+  obtain ⟨c, hc⟩ := (d.orthonormal.comp τ τ.injective).exists_hilbertBasis fun x hx ↦
+    d.eq_zero_of_inner_eq_zero (τ.surjective.forall.mpr hx)
+  let T := b.repr.trans c.repr.symm
+  have hT (k) : T (b k) = d (τ k) := by
+    classical
+    simp only [T, LinearIsometryEquiv.trans_apply, b.repr_self, c.repr_symm_single, hc,
+      Function.comp_apply]
+  have hTv (i) : T (v i) =
+      Sum.elim (fun j ↦ .toLp 2 (v j, 0)) (fun k ↦ .toLp 2 (0, f k)) (σ i) := by
+    rw [← hb, hT]
+    rcases h : σ i with j | k <;> simp [τ, h, hd, hd', hb]
+  refine ⟨T, hTv, fun x hx ↦ c.ext_inner fun k ↦ ?_⟩
+  have hc' : c k = T (b k) := by rw [hT, hc, Function.comp_apply]
+  rw [hc', T.inner_map_map]
+  rcases k with i | j
+  · rw [hb, hx, hTv]
+    rcases σ i with j | k <;> simp [hx]
+  · simp [hT, τ, hd]
 
 end RCLike
 
