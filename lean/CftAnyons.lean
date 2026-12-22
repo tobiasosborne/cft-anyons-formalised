@@ -62,6 +62,7 @@ import CftAnyons.Defs.GevreyBump
 import CftAnyons.Defs.GevreyCutoff
 import CftAnyons.Defs.GevreyFourierBound
 import CftAnyons.Defs.GevreyNorm
+import CftAnyons.Defs.GroupCode
 import CftAnyons.Defs.HalfE8
 import CftAnyons.Defs.HardcoreMove
 import CftAnyons.Defs.HasWeakLimit
@@ -359,6 +360,7 @@ import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
+import CftAnyons.Results.Fusion.GroupCode
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
 import CftAnyons.Results.Fusion.IntegralScheme
