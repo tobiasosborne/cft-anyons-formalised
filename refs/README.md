@@ -18,3 +18,4 @@ citation, link, form. Check `~/Projects/cft-anyons` and its notes for links befo
 | `rieffel/` | Rieffel, commutation theorem, Bull. SMF 104 (1976), https://www.numdam.org/item/BSMF_1976__104__205_0.pdf | PDF |
 | `schottenloher/` | Schottenloher, arXiv:1309.5891v1 | PDF |
 | `sinclair/` | Sinclair, Type III notes (2024 course), https://www.math.purdue.edu/~tsincla/Type_III_Notes.pdf | PDF |
+| `rieffel-van-daele/` | Rieffel, Van Daele, A bounded operator approach to Tomita-Takesaki theory, Pacific J. Math. 69 (1977) 187-221, https://msp.org/pjm/1977/69-1/pjm-v69-n1-p17-p.pdf | PDF |
