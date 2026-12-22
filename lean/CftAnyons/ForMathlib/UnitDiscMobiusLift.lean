@@ -92,9 +92,9 @@ theorem Complex.exists_hasDerivAt_lift_mobius {α β : ℂ} (h : ‖α‖ ^ 2 - 
       simp
       ring
     have hα₂ : (‖α‖ ^ 2)⁻¹ = 1 - ‖γ‖ ^ 2 := inv_eq_of_mul_eq_one_right hγn
-    rw [hm, norm_mul, RCLike.norm_conj, mul_pow, mul_inv, hα₂, ← normSq_eq_norm_sq (1 + _), him, mul_I_im,
-      re_ofReal_mul, sub_re, inv_re, add_re, one_re, mul_right_comm, mul_div_cancel_right₀ _ pi_ne_zero,
-      ← div_eq_mul_inv]
+    rw [hm, norm_mul, RCLike.norm_conj, mul_pow, mul_inv, hα₂, ← normSq_eq_norm_sq (1 + _), him,
+      mul_I_im, re_ofReal_mul, sub_re, inv_re, add_re, one_re, mul_right_comm,
+      mul_div_cancel_right₀ _ pi_ne_zero, ← div_eq_mul_inv]
     field_simp
     rw [hN]
     ring
