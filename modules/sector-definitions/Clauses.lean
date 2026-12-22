@@ -1,9 +1,10 @@
 import Model
+import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.ShortArc
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
-/-! Draft of D7, D8 and D12 of `briefs/l68.md`: what the lattice theorem says of a finite list of
+/-! Draft of D7 and D12 of `briefs/l68.md`: what the lattice theorem says of a finite list of
 sectors at their punctures. Not library code; it elaborates against `Hamiltonian.lean` and `Model.lean`
 in this folder (`modules/sector-definitions/elaborate.sh`). -/
 
@@ -52,30 +53,6 @@ def sumRep {𝔄 : Type*} [Ring 𝔄] [StarRing 𝔄] [Algebra ℂ 𝔄] (σ : �
   map_star' a := (congrArg diagonalOp (funext fun s ↦ map_star (σ s) a)).trans (map_star diagonalOp _)
 end diagonal
 
-/-! ### The scaling limit of one sector: copy of `sector-scaling-limit` -/
-
-variable {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
-  [∀ k, CompleteSpace (K k)]
-  {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
-  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-/-- The scaling limit of one sector: `IsVacuumScalingLimit` without the net, with irreducibility. -/
-structure IsSectorScalingLimit {S : StageTower K H} {O : S.Observables}
-    (h : ∀ k, O.𝔄 k) (X : H →L[ℂ] H) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
-    (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) : Prop where
-  emb_step : ∀ k ψ, j (k + 1) (S.V k ψ) = j k ψ
-  dense_emb : Dense (⋃ k, Set.range (j k))
-  tendsto_emb : ∀ ξ, Tendsto (fun k ↦ j k (S.Λ k ξ)) atTop (𝓝 (J ξ))
-  rep_emb : ∀ k a ψ, σ k a (j k ψ) = j k (O.π k a ψ)
-  rep_step : ∀ k a, σ (k + 1) (O.α k a) = σ k a
-  irreducible : ∀ T : G →L[ℂ] G, (∀ k a, Commute T (σ k a)) → ∃ c : ℂ, T = c • 1
-  tendsto_heat : ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
-    ((j k).toContinuousLinearMap ∘L exp ((-t : ℂ) • O.π k (h k)) ∘L
-        adjoint (j k).toContinuousLinearMap -
-      J.toContinuousLinearMap ∘L (X ^ t) ∘L adjoint J.toContinuousLinearMap)) atTop (𝓝 0)
-  tendsto_rep_heat : ∀ t : ℝ, 0 < t → ∀ ζ, Tendsto (fun k ↦ σ k (exp ((-t : ℂ) • h k)) ζ) atTop
-    (𝓝 (J ((X ^ t) (adjoint J.toContinuousLinearMap ζ))))
-
 end CftAnyons
 
 namespace CategoryTheory.Center
@@ -115,6 +92,8 @@ probe, one schedule and one lattice model such that
 
 * for every `s` the rings at `ζ s` have an irreducible scaling limit with heat `X s` (vectors, heats
   in trace norm on the rings and strongly in the representation, irreducibility);
+* at every puncture `p`, in the list or not, the Hamiltonian is bounded below by `-ε` from some stage on,
+  which does not depend on `p`; this is all that is said of the punctures outside the list;
 * for every `s` the represented real time evolutions of the one Hamiltonian converge strongly to
   that of `X s`, uniformly for bounded times;
 * the powers of one sequence of stage rotations by whole groups converge in every representation to
@@ -123,15 +102,26 @@ probe, one schedule and one lattice model such that
   that reduce the image of the net, contains `⊕ π s I a` for every `a ∈ A(I)`, and for every arc
   shorter than `ℓ` turns it consists of these.
 
-The last clause for all sectors at once is the joint statement (5) of L68. It is about reducing
-elements only: without the reduction it is false for two sectors or more (L68 §4). The hypothesis
-`0 < ℓ < 1` belongs to the theorem, and the model may depend on `ℓ`.
+The limit spaces `G s` and the isometries `J s` belong to the punctures separately; only the interval
+algebra is joint.
 
-**Not contained**: the versions of time and rotation on the rings themselves (they follow, module
-`sector-scaling-limit`), products of observables at different times, time averages and the time width,
-ground states of the vacuum, fusion or braiding of the sectors, and whether the punctures realise the
-sectors as a braided category. That a list with prescribed spins has punctures is a hypothesis of the
-theorem (`IsTwistMatching`), not a conclusion. -/
+The last clause for all sectors at once is the joint statement (5) of L68, in the version with a bound on the
+length: for every arc shorter than `ℓ` turns, in a model that may depend on `ℓ`. It is about reducing
+elements only. For two or more nonzero sectors at matched punctures, with faithful local
+representations, it is false for all compressions of the interval algebra (L68 §4).
+
+**Supplied by the theorem, not here**: that the list contains the vacuum at the unit, that the `π s` are
+covariant with rotations `U s` and heats `X s`, that the punctures have the prescribed spins
+(`IsTwistMatching`), and `0 < ℓ < 1`.
+
+**Consequences of these clauses, not stated here**: real time and rotation on the rings themselves,
+finite products of evolved and rotated reducing observables with their adjoints, uniformly for
+bounded times, and for the vacuum, whose heat has a simple largest eigenvalue, the convergence of
+the ground ray with a gap.
+
+**Not contained and not a consequence**: time averages with a time width, which need an estimate; equality for
+all arcs in one model; and any fusion or braiding of the sectors, so nothing says that the punctures
+realise the sectors as a braided category. -/
 def HasSectorClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (ζ : ι → Puncture C)
     (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H)
     (π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)) (U : ∀ s, ℝ → unitary (K s →L[ℂ] K s))
@@ -145,6 +135,9 @@ def HasSectorClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (ζ : ι �
     2 ≤ F.n 0 ∧ (∀ k, (F.n k : ℝ) ^ 2 ≤ F.c k) ∧
     -- vectors, heats and irreducibility
     (∀ s, IsSectorScalingLimit (O := 𝓛.obs s) 𝓛.h (X s) (j s) (J s) (σ s)) ∧
+    -- the lower bound at every puncture, listed or not
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ p : Puncture C,
+      -ε • (1 : RingSpace p.obj.obj p.dual Y (W.size k) →L[ℂ] _) ≤ stagePunctureProjection p Y _ (𝓛.h k)) ∧
     -- represented real time
     (∀ s (t₀ : ℝ) (ξ : K s) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ t₀ →
       ‖σ s k (exp (((t : ℂ) * Complex.I) • 𝓛.h k)) (J s ξ) - J s (stripUnitary (X s) t ξ)‖ < ε) ∧
