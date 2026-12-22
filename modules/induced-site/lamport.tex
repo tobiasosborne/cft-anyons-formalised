@@ -1,0 +1,102 @@
+\modulehead{induced-site}{The induced object of an object that contains the unit is a unit site}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category (\dref{unitary-fusion-category}) with unit object \(\funit\).
+\par\texttt{vacancy}. Let \(D\) be an object of the unitary centre (\dref{unitary-centre}) and
+\(\eta\colon X\to FD\) a morphism such that for every \(f\colon X\to\funit\) there is a morphism
+\(g\colon D\to\funit\) of the centre with \(g\eta=f\). If some morphism \(X\to\funit\) is not zero, then there is a
+central vacancy \(i\colon\funit\to D\) (\dref{central-vacancy}).
+\par\texttt{exists}. Let \(S_1,\dots,S_n\) be simple objects with \(S_i\not\simeq S_j\) for \(i\ne j\) such that
+every simple object is isomorphic to some \(S_i\), with standard solutions of the conjugate equations for \(S_i\) and
+\(S_i'\) (\dref{standard-solution}). Let \(v\colon\funit\to X\) with \(\adj vv=\one_{\funit}\). Suppose that \(n\ge2\)
+or that there are two orthonormal copies \(w_0,w_1\colon\funit\to X\) of the unit in \(X\) (\dref{unit-copies}). Then
+there are a unit site (\dref{unit-site}) with power \(a=1\) and lift \(D\), morphisms
+\(u_i\colon S_i\otimes(X\otimes S_i')\to FD\) for \(1\le i\le n\) with \(\adj{u_i}u_i=\one\), \(\adj{u_j}u_i=0\) for
+\(i\ne j\) and \(\sum_iu_i\adj{u_i}=\one_{FD}\), and \(\eta\colon X\to FD\) with \(\adj\eta\eta=\one_X\), such that for
+every object \(z\) of the Drinfeld centre and every \(f\colon X\to Fz\) there is exactly one morphism
+\(g\colon D\to z\) of the centre with \(g\eta=f\).
+\end{statement}
+\begin{proof}
+Write \(ba\) for first \(a\), then \(b\). The unit of the centre has the underlying object \(\funit\). Associators and
+unitors are unitary by \dref{dagger-monoidal}. They are suppressed by coherence, except in \(\langle1\rangle5\) and \(\langle1\rangle6\).
+
+\step{1}{1} For every simple object \(S\), \(\one_S\ne0\). For every object \(A\) and every nonzero
+\(k\colon\funit\to A\) there is a real \(c>0\) with \(\adj kk=c\one_{\funit}\).
+\step{2}{1} For simple \(S\), \(\one_S\ne0\) and every nonzero \(a\in\End S\) is an isomorphism.
+\pf A monomorphism into a simple object is an isomorphism exactly if it is not zero, so \(\one_S\ne0\). The kernel
+\(k\) of \(a\) exists by \dref{unitary-fusion-category}. If \(k\ne0\), it is an isomorphism and \(ak=0\) gives
+\(a=0\). So \(k=0\) and \(a\) is a nonzero monomorphism. (Mathlib: \texttt{id\_ne\_zero},
+\texttt{isIso\_of\_hom\_simple}.)
+\step{2}{2} Every \(a\in\End{\funit}\) is \(s\one_{\funit}\) for some \(s\in\CC\).
+\pf The unit is simple and \(\End{\funit}\) is finite dimensional by \dref{unitary-fusion-category}. So the powers of
+\(a\) are linearly dependent, and \(P(a)=0\) for a complex polynomial \(P\) of positive degree, as
+\(\one_{\funit}\ne0\). Over \(\CC\) it is a product of linear factors. The factors \(a-s\one_{\funit}\) are not all
+invertible, so one of them is zero by \(\langle2\rangle1\). (Mathlib: \texttt{endomorphism\_simple\_eq\_smul\_id}.
+The splitting is proved from scratch in \(\langle2\rangle2\) of \(\langle1\rangle2\) of
+\texttt{induced-half-braiding}, for the same purpose.)
+\qedstep{2}
+\pf By \dref{positive-dagger}(ii), \(\adj kk=\adj hh\) for some \(h\in\End{\funit}\), and \(h=s\one_{\funit}\) by
+\(\langle2\rangle2\). The adjoint is conjugate linear, so \(\adj kk=\abs s^2\one_{\funit}\). By
+\dref{positive-dagger}(i) this is not zero, so \(c=\abs s^2>0\).
+
+\step{1}{2} The output \texttt{vacancy} holds.
+\step{2}{1} There is a morphism \(g\colon D\to\funit\) of the centre whose underlying morphism is not zero.
+\pf Let \(f\colon X\to\funit\) be nonzero and take \(g\) with \(g\eta=f\) from the hypothesis on \(\eta\). If
+\(g=0\), then \(f=0\).
+\step{2}{2} \(\adj g\) is the underlying morphism of a morphism \(\funit\to D\) of the centre, and
+\(\adj g\ne0\).
+\pf \(D\) has a unitary half-braiding, and so has the unit of the centre, whose half-braiding consists of the
+unitors and their inverses (\dref{dagger-monoidal}, \dref{unitary-half-braiding}). Apply
+\dref{unitary-centre-adjoint}. If \(\adj g=0\), then \(g=\adj{(\adj g)}=0\).
+\qedstep{2}
+\pf By \(\langle1\rangle1\) for \(k=\adj g\) there is \(c>0\) with \(g\adj g=c\one_{\funit}\). Let
+\(i=c^{-1/2}\adj g\). A multiple of a morphism of the centre is one, since the condition
+\(e_W(i\otimes\one_W)=\one_W\otimes i\) is linear in \(i\). As \(c^{-1/2}\) is real,
+\(\adj ii=c^{-1}g\adj g=\one_{\funit}\). So \(i\) is a central vacancy by \dref{central-vacancy}.
+
+For the remaining steps let \(S_i\), \(S_i'\), \(X\) and \(v\) be as in \texttt{exists}. Let
+\(p_i\colon\funit\to S_i\otimes S_i'\) and \(q_i\colon S_i'\otimes S_i\to\funit\) be the coevaluation and evaluation of
+\dref{standard-solution}. Take \(D\), \(u_i\) and \(\eta\) from \mref{induced-half-braiding.exists} for \(X\), and
+let \(Y=FD\).
+
+\step{1}{3} \(D\) has a central vacancy \(i\colon\funit\to D\).
+\pf Apply \(\langle1\rangle2\) to \(D\) and \(\eta\). The existence part of the universal property of \(\eta\), for
+the unit \(z\) of the centre, is the hypothesis on \(\eta\). The morphism \(\adj v\colon X\to\funit\) is not zero,
+since \(\adj vv=\one_{\funit}\ne0\) by \(\langle1\rangle1\).
+
+\step{1}{4} If there are two orthonormal copies \(w_0,w_1\) of the unit in \(X\), then \(\eta w_0,\eta w_1\) are
+orthonormal copies of the unit in \(Y\).
+\pf \(\adj{(\eta w_c)}\eta w_b=\adj{w_c}\adj\eta\eta w_b=\adj{w_c}w_b\) for \(b,c\in\{0,1\}\). Use
+\dref{unit-copies}.
+
+\step{1}{5} If \(n\ge2\), then there are two orthonormal copies of the unit in \(Y\).
+\step{2}{1} For every \(i\) let
+\(t_i=(\one_{S_i}\otimes(v\otimes\one_{S_i'}))(\one_{S_i}\otimes\lambda_{S_i'}^{-1})p_i\colon
+\funit\to S_i\otimes(X\otimes S_i')\) with the left unitor \(\lambda_{S_i'}\). Then \(\adj{t_i}t_i=\adj{p_i}p_i\).
+\pf The unitor is unitary, and \(\adj{(\one_{S_i}\otimes(v\otimes\one))}(\one_{S_i}\otimes(v\otimes\one))
+=\one_{S_i}\otimes(\adj vv\otimes\one)\) is an identity, by \dref{dagger-monoidal}.
+\step{2}{2} For every \(i\) there is a real \(c_i>0\) with \(\adj{t_i}t_i=c_i\one_{\funit}\).
+\pf If \(p_i=0\), then the triangle \((\one_{S_i}\otimes q_i)(p_i\otimes\one_{S_i})=\one_{S_i}\) gives
+\(\one_{S_i}=0\), contrary to \(\langle1\rangle1\). So \(p_i\ne0\). Use \(\langle1\rangle1\) for \(k=p_i\) and
+\(\langle2\rangle1\).
+\qedstep{2}
+\pf The morphisms \(c_i^{-1/2}u_it_i\colon\funit\to Y\) for \(i=1,2\) are orthonormal: for \(i\ne j\),
+\(\adj{t_j}\adj{u_j}u_it_i=0\), and \(c_i^{-1}\adj{t_i}\adj{u_i}u_it_i=c_i^{-1}\adj{t_i}t_i=\one_{\funit}\).
+Use \dref{unit-copies}.
+
+\step{1}{6} There are two orthonormal copies of the unit in \(Y^{\otimes1}\).
+\pf By hypothesis \(\langle1\rangle4\) or \(\langle1\rangle5\) applies and gives copies \(m_0,m_1\) in \(Y\). By
+\dref{tensor-power} \(Y^{\otimes1}=Y\otimes\funit\). The right unitor \(\rho_Y\colon Y\otimes\funit\to Y\) is unitary by
+\dref{dagger-monoidal}, so \(\adj{(\rho_Y^{-1}m_c)}\rho_Y^{-1}m_b=\adj{m_c}m_b\).
+
+\qedstep{1}
+\pf \(\langle1\rangle2\) is \texttt{vacancy}. For \texttt{exists} take the unit site that consists of \(D\), which has
+a unitary half-braiding by \dref{unitary-centre}, the vacancy of \(\langle1\rangle3\), the power \(a=1\) and the copies of
+\(\langle1\rangle6\) (\dref{unit-site}). Its lift is \(D\), so the \(u_i\) and \(\eta\) of
+\mref{induced-half-braiding.exists} have all required properties.
+\end{proof}
+\begin{remark}
+The second alternative of the hypothesis is needed for \(n=1\): there every simple object is isomorphic to \(\funit\), and
+for \(X=\funit\) the site object is isomorphic to \(\funit\), so no power of it contains two orthonormal copies of
+the unit. Not proved here: the growth of the central multiplicities in the powers of \(D\), and the minimal support in
+the universal grading.
+\end{remark}

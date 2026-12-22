@@ -1,0 +1,104 @@
+\modulehead{run-operators}{Operators on the words of a set of bins}
+\begin{statement}
+Let $D$ be a Hilbert space with a Hilbert basis $(B_w)$ indexed by the words $w\colon\nu\to\beta$, let $A\subseteq\nu$, and let $O_o$ be the run operator
+\dref{run-operator} of a bounded operator $o$ on $\ell^2(\beta^A)$.
+
+\textbf{action.} For every word $w$ there is an isometry $f_w\colon\ell^2(\beta^A)\to D$ that sends the basis vector $\delta_u$ to $B_{w'}$, where $w'$ is
+$u$ on $A$ and $w$ off $A$, and $O_of_w=f_wo$ for all $o$.
+
+\textbf{support.} $O_o$ is supported on $A$ \dref{bin-support}.
+
+\textbf{unitary.} If $o$ is unitary, then so is $O_o$.
+
+\textbf{norm.} $\norm{O_o}\le\norm{o}$.
+
+\textbf{adjoint.} $O_{\adj{o}}=\adj{O_o}$.
+\end{statement}
+
+\begin{proof}
+$\nu$ and $\beta$ are arbitrary sets, and $A$ is any subset. Let $A'=\nu\setminus A$. We write $w|_A$ and $w|_{A'}$ for the restrictions of a word $w\colon\nu\to\beta$, and
+$u\vee w$ for the word that is $u$ on $A$ and $w$ off $A$, for a word $u$ on $A$. For a set $I$ let $(\delta_i)_{i\in I}$ be the standard basis of
+$\ell^2(I)$. Let $L=\ell^2(\beta^A)$ and $L'=\ell^2(\beta^{A'})$. If $\beta$ is empty and $\nu$ is not, there is no word and $D=0$; the arguments below include this case.
+
+\step{1}{1} Let $K,K'$ be Hilbert spaces, $I$ a set and $(e_i)_{i\in I}$ a Hilbert basis of $K$.
+
+\step{2}{1} Bounded operators $S,T\colon K\to K'$ with $Se_i=Te_i$ for all $i$ are equal.
+\pf They agree on the span of the $e_i$ by linearity and on its closure $K$ by continuity.
+
+\step{2}{2} Let $K'$ have a Hilbert basis $(e'_j)$. Bounded operators $S,T\colon K\to K'$ with $\ip{e'_j}{Se_i}=\ip{e'_j}{Te_i}$ for all $i,j$ are equal.
+\pf For fixed $i$ the vector $Se_i-Te_i$ is orthogonal to all $e'_j$, so it is $0$. Use $\langle2\rangle1$.
+
+\step{2}{3} Let $(v_i)_{i\in I}$ be an orthonormal family in $K'$. There is an isometry $f\colon K\to K'$ with $fe_i=v_i$ for all $i$. If $(v_i)$ has dense span, $f$ is
+unitary.
+\pf On finite linear combinations define $f\sum_ic_ie_i=\sum_ic_iv_i$. Both sides have the norm $(\sum_i\abs{c_i}^2)^{1/2}$. So $f$ is well defined and isometric on the span of the $e_i$, which is dense,
+and it extends to $K$ by continuity, as $K'$ is complete. The range of an isometry on $K$ is closed. If it contains a family with dense span, it is $K'$.
+
+\qedstep{2}
+\pf These are the facts on bases that we use. They hold for every set $I$, countable or not, because only finite sums and closures occur.
+
+\step{1}{2} There is a unitary $U\colon D\to\HTensor{L}{L'}$ \dref{hilbert-tensor} with $UB_w=\delta_{w|_A}\otimes\delta_{w|_{A'}}$ for every word $w$.
+
+\step{2}{1} The vectors $\delta_u\otimes\delta_v$ for $u\in\beta^A$, $v\in\beta^{A'}$ are orthonormal in $\HTensor{L}{L'}$.
+\pf $\ip{\delta_u\otimes\delta_v}{\delta_{u_1}\otimes\delta_{v_1}}=\ip{\delta_u}{\delta_{u_1}}\ip{\delta_v}{\delta_{v_1}}$ by \dref{hilbert-tensor}.
+
+\step{2}{2} Their span is dense.
+\pf Let $M$ be the closure of the span. The map $(\xi,\eta)\mapsto\xi\otimes\eta$ is bilinear with $\norm{\xi\otimes\eta}=\norm{\xi}\norm{\eta}$, so it is continuous. For fixed $u$ the set of
+the $\eta$ with $\delta_u\otimes\eta\in M$ is a closed subspace that contains all $\delta_v$, so it is $L'$. For fixed $\eta\in L'$ the set of the $\xi$ with $\xi\otimes\eta\in M$ is a
+closed subspace that contains all $\delta_u$, so it is $L$. The $\xi\otimes\eta$ have dense span by \dref{hilbert-tensor}, so $M$ is everything.
+
+\step{2}{3} $w\mapsto(w|_A,w|_{A'})$ is a bijection from $\beta^\nu$ onto $\beta^A\times\beta^{A'}$.
+\pf $\nu$ is the disjoint union of $A$ and $A'$.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$ to $\langle2\rangle3$ the family $\delta_{w|_A}\otimes\delta_{w|_{A'}}$, indexed by the words $w$, is orthonormal with dense span. Use $\langle1\rangle1$ (third claim)
+for the basis $(B_w)$. There are two tensor factors whatever $\nu$ is, so for infinite $\nu$ no infinite tensor product is used.
+
+\step{1}{3} For every bounded $o$ on $L$, $\adj{U}(o\otimes\one)U$ is the run operator $O_o$ \dref{operator-tensor}. It is the only bounded operator on $D$ with the matrix elements of
+\dref{run-operator}.
+\pf Let $v,w$ be words on $\nu$. By $\langle1\rangle2$ and \dref{operator-tensor}
+\[
+  \ip{B_v}{\adj{U}(o\otimes\one)UB_w}=\ip{\delta_{v|_A}\otimes\delta_{v|_{A'}}}{o\,\delta_{w|_A}\otimes\delta_{w|_{A'}}}
+  =\ip{\delta_{v|_A}}{o\,\delta_{w|_A}}\,\ip{\delta_{v|_{A'}}}{\delta_{w|_{A'}}}.
+\]
+The last factor is $1$ if $v$ and $w$ agree off $A$, and $0$ otherwise. So $\adj{U}(o\otimes\one)U$, which is bounded, has the matrix elements of \dref{run-operator}. By
+$\langle1\rangle1$ (second claim) with $K=K'=D$ no other bounded operator has them. So the entry defines an operator, and it is this one.
+
+\step{1}{4} $O_{\one}=\one$, $O_{oo_1}=O_oO_{o_1}$, $O_{\adj{o}}=\adj{O_o}$ and $\norm{O_o}\le\norm{o}$ for all bounded $o,o_1$ on $L$.
+
+\step{2}{1} $\one\otimes\one=\one$, $(oo_1)\otimes\one=(o\otimes\one)(o_1\otimes\one)$ and $\adj{o}\otimes\one=\adj{(o\otimes\one)}$ on $\HTensor{L}{L'}$.
+\pf The operators are bounded and the $\xi\otimes\eta$ have dense span \dref{hilbert-tensor}, so it is enough to compare values, and for the third claim inner products, on these vectors. By
+\dref{operator-tensor} both sides of the second claim send $\xi\otimes\eta$ to $oo_1\xi\otimes\eta$. For the third,
+$\ip{(o\otimes\one)(\xi\otimes\eta)}{\xi_1\otimes\eta_1}=\ip{o\xi}{\xi_1}\ip{\eta}{\eta_1}=\ip{\xi}{\adj{o}\xi_1}\ip{\eta}{\eta_1}=\ip{\xi\otimes\eta}{(\adj{o}\otimes\one)(\xi_1\otimes\eta_1)}$.
+
+\step{2}{2} $\norm{o\otimes\one}\le\norm{o}$.
+\pf By \dref{operator-tensor} the norm is at most $\norm{o}\norm{\one}$, and $\norm{\one}\le1$.
+
+\qedstep{2}
+\pf By $\langle1\rangle3$ $O_o=\adj{U}(o\otimes\one)U$ with $U$ unitary. So $\adj{U}\one U=\one$, $\adj{U}SU\,\adj{U}TU=\adj{U}STU$, $\adj{(\adj{U}SU)}=\adj{U}\adj{S}U$ and
+$\norm{\adj{U}SU}=\norm{S}$. Use $\langle2\rangle1$ and $\langle2\rangle2$.
+
+\step{1}{5} \textbf{action} holds.
+
+\step{2}{1} Let $w$ be a word on $\nu$. There is an isometry $f_w\colon L\to D$ with $f_w\delta_u=B_{u\vee w}$ for every word $u$ on $A$.
+\pf $u\vee w$ has the restriction $u$ to $A$, so $u\mapsto u\vee w$ is injective, and $(B_{u\vee w})_u$ is an orthonormal family indexed by $\beta^A$. Use $\langle1\rangle1$ (third claim) for the
+standard basis of $L$.
+
+\step{2}{2} $Uf_w\xi=\xi\otimes\delta_{w|_{A'}}$ for every $\xi\in L$.
+\pf Both sides are bounded and linear in $\xi$. For $\xi=\delta_u$ the left side is $UB_{u\vee w}=\delta_u\otimes\delta_{w|_{A'}}$ by $\langle1\rangle2$, since $u\vee w$ restricts to $u$ on $A$ and
+to $w|_{A'}$ on $A'$. Use $\langle1\rangle1$ (first claim).
+
+\qedstep{2}
+\pf $f_w$ is $\langle2\rangle1$; it does not depend on $o$. For $\xi\in L$, by $\langle1\rangle3$, $\langle2\rangle2$ and \dref{operator-tensor},
+$UO_of_w\xi=(o\otimes\one)(\xi\otimes\delta_{w|_{A'}})=o\xi\otimes\delta_{w|_{A'}}=Uf_w(o\xi)$. As $U$ is injective, $O_of_w\xi=f_wo\xi$.
+
+\step{1}{6} \textbf{support} holds.
+\pf Let $F(u,u_1)=\ip{\delta_u}{o\,\delta_{u_1}}$ for words $u,u_1$ on $A$. By \dref{run-operator} $\ip{B_v}{O_oB_w}$ is $F(v|_A,w|_A)$ if $v$ and $w$ agree off $A$, and $0$ otherwise. This is
+\dref{bin-support} with the function $F$.
+
+\step{1}{7} \textbf{unitary} holds.
+\pf Let $\adj{o}o=o\adj{o}=\one$. By $\langle1\rangle4$, $\adj{O_o}O_o=O_{\adj{o}o}=O_{\one}=\one$ and $O_o\adj{O_o}=O_{o\adj{o}}=\one$.
+
+\qedstep{1}
+\pf \textbf{action}, \textbf{support} and \textbf{unitary} are $\langle1\rangle5$, $\langle1\rangle6$ and $\langle1\rangle7$. \textbf{norm} and \textbf{adjoint} are in $\langle1\rangle4$.
+This is not the argument of L39.
+\end{proof}

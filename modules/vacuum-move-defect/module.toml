@@ -1,0 +1,140 @@
+id = "vacuum-move-defect"
+title = "Moving the cuts of the vacuum by a small amount costs little in norm"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+lean_module = "CftAnyons.Results.Nets.VacuumMoveDefect"
+prover = ""
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3 and definitions.md (c), (d), check audits/2026-12-22-cyclic-vector-code-design.md.
+`norm` turns strong estimates on the vacuum into norm estimates. `defect` is the operator part of the error estimate for V_k T_k - T_(k+1): h depends on k, the net and the data, not on x, x' or any grid, and it
+has no formula. By compactness of the torus. F_k and J_k are fixed before h, so there is no circle in the choice of the grids. The tranche law consumes it.'''
+
+[[input]]
+kind = "module"
+name = "continuous"
+ref = "moving-vacuum.continuous"
+type = '''MovingVacuumData.continuous_movingVacuum'''
+
+[[input]]
+kind = "module"
+name = "lifts"
+ref = "moving-vacuum.lifts"
+type = '''MovingVacuumData.exists_lift'''
+
+[[input]]
+kind = "module"
+name = "moved"
+ref = "moving-vacuum.moved"
+type = '''MovingVacuumData.isVacuumIntertwiner_moveGates'''
+
+[[input]]
+kind = "module"
+name = "change_family"
+ref = "cut-change.family"
+type = '''CircleNet.change_all_family'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-radius"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "norm"
+type = '''{A : CircleNet H} (hA : A.IsIrreducible)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hstar : ∀ I, ∀ a ∈ A.algebras I, star (π I a) = π I (star a))
+    {S : H →L[ℂ] K} (hS : A.IsVacuumIntertwiner π S) : ‖S‖ = ‖S A.vacuum‖'''
+statement = '''Let $A$ be an irreducible net on the circle \dref{circle-net-irreducible} with vacuum $\Omega$ on $H$, $K$ a Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ maps with $\adj{\pi_I(a)}=\pi_I(\adj{a})$ for every proper arc $I$ and $a\in A(I)$. If $S\colon H\to K$ is a vacuum intertwiner of $\pi$ \dref{vacuum-intertwiner}, then $\norm{S}=\norm{S\Omega}$.'''
+lean = "CftAnyons.CircleNet.IsVacuumIntertwiner.norm_eq"
+
+[[output]]
+name = "defect"
+type = '''(hA : A.IsStronglyAdditive) (hirr : A.IsIrreducible) (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ h > 0, ∀ x x' : Fin (cutCount D.m k) → UnitAddCircle, (∀ i, ‖x' i - x i‖ ≤ h) → ∀ η,
+      ‖(cutLaw D.ξ (cutJitter D.q) k x : ℂ) • (moveGates (fun i ↦ D.W k (x i)) fun i ↦ D.W (k + 1) (x' i)).val
+          (D.movingVacuum k x η) -
+        (cutLaw D.ξ (cutJitter D.q) k x' : ℂ) • (moveGates (fun i ↦ D.W k (x' i)) fun i ↦ D.W (k + 1) (x' i)).val
+          (D.movingVacuum k x' η)‖ ≤ δ * ‖η‖'''
+statement = '''Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive} and irreducible \dref{circle-net-irreducible}, and let $k\in\NN$ and $\delta>0$. For configurations $x,x'$ of stage $k$ let $G(x',x)=\CutMoves{V}{V'}$ with $V_i=W_{k,x_i}$ and $V'_i=W_{k+1,x'_i}$ \dref{cut-moves}. Then there is $h>0$ such that $\norm{F_k(x)G(x',x)\MovVac{k}{x}\eta-F_k(x')G(x',x')\MovVac{k}{x'}\eta}\le\delta\norm{\eta}$ for all $\eta\in H$ and all $x,x'$ with $\norm{x'_i-x_i}\le h$ for every $i$.'''
+lean = "CftAnyons.MovingVacuumData.exists_move_defect_le"

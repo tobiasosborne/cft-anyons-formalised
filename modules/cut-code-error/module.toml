@@ -1,0 +1,173 @@
+id = "cut-code-error"
+title = "The comparison error of the code of the cuts"
+kind = "lemma"
+strand = "nets"
+status = "draft"
+rows = []
+lean_module = "CftAnyons.Results.Nets.CutCodeError"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3.3, check audits/2026-12-22-cyclic-vector-code-design.md, point 2.
+V is any bounded operator that refines the fibres where the law does not vanish; the circuit has this property. L₀ comes after k and δ and before every grid, basis and V, also before the finer grid.
+There is no factor in the number of cuts. The bound has no rate: L₀ depends on the net. The part about the net is vacuum-move-defect.'''
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "cut-code"
+
+[[input]]
+kind = "definition"
+ref = "cut-refinement-action"
+
+[[input]]
+kind = "definition"
+ref = "cut-step"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "child-place"
+
+[[input]]
+kind = "definition"
+ref = "interleave"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "cut-inserts"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "module"
+name = "defect"
+ref = "vacuum-move-defect.defect"
+type = '''(hA : A.IsStronglyAdditive) (hirr : A.IsIrreducible) (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+    ∃ h > 0, ∀ x x' : Fin (cutCount D.m k) → UnitAddCircle, (∀ i, ‖x' i - x i‖ ≤ h) → ∀ η,
+      ‖(cutLaw D.ξ (cutJitter D.q) k x : ℂ) • (moveGates (fun i ↦ D.W k (x i)) fun i ↦ D.W (k + 1) (x' i)).val
+          (D.movingVacuum k x η) -
+        (cutLaw D.ξ (cutJitter D.q) k x' : ℂ) • (moveGates (fun i ↦ D.W k (x' i)) fun i ↦ D.W (k + 1) (x' i)).val
+          (D.movingVacuum k x' η)‖ ≤ δ * ‖η‖'''
+
+[[input]]
+kind = "module"
+name = "one_label"
+ref = "grid-cut-law.one_label"
+type = '''{q : ℕ} (hq : 0 < q) {n g : ℕ} [NeZero n] (hg : 0 < g) (j : ℕ) (hL : 64 * q * 4 ^ j ∣ n * g) (t : UnitAddCircle) :
+    ∑ p : ZMod n × Fin g, hatAmplitude (cutJitter q j) (gridPoint p + t) ^ 2 = ((n * g : ℕ) : ℝ)'''
+
+[[input]]
+kind = "module"
+name = "orthogonal"
+ref = "word-fibres.orthogonal"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {x y : Fin N → ZMod n × Fin g} (h : x ≠ y) (ξ η : HilbertTensorPow H N) : ⟪wordFibre b B x ξ, wordFibre b B y η⟫_ℂ = 0'''
+
+[[input]]
+kind = "module"
+name = "children"
+ref = "spread-isometry.children"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) [NeZero M] :
+    Function.Bijective fun q : (ZMod n × Fin g) × Fin M ↦ childPlace m hg q.1 q.2'''
+
+[[input]]
+kind = "module"
+name = "child_point"
+ref = "spread-isometry.point"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) :
+    gridPoint (childPlace m hg p c) = gridPoint p + ((c.val / (m * g') : ℝ) : UnitAddCircle)'''
+
+[[output]]
+name = "error"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R) (hA : A.IsStronglyAdditive) (hirr : A.IsIrreducible) (k : ℕ)
+    {δ : ℝ} (hδ : 0 < δ) : ∃ L₀ : ℕ, ∀ {n n' g g' M : ℕ} [NeZero n] [NeZero n'], n' = 2 * n →
+      0 < g' → ∀ hg : 2 * g' = M * g, L₀ ≤ n * g → 64 * D.q * 4 ^ (k + 1) ∣ n' * g' →
+      ∀ {J 𝒟 𝒟' : Type} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+        [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟']
+        (b : HilbertBasis J ℂ H)
+        (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟)
+        (B' : HilbertBasis (ZMod n' → CutLetter (Fin (cutCount D.m (k + 1))) g' J) ℂ 𝒟')
+        (V : 𝒟 →L[ℂ] 𝒟'), (∀ x : Fin (cutCount D.m k) → ZMod n × Fin g,
+      cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) ≠ 0 → IsCutRefinement (D.W k)
+        (D.W (k + 1)) D.S A.vacuum A.vacuum_norm D.rotation.onCircle (cutJitter D.q (k + 1)) b hg B B' x V) →
+          ‖V ∘L D.cutCode k b B - D.cutCode (k + 1) b B'‖ ≤ δ'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with the numbers $m,q$, transitions $W_{k,x}$, absorbing unitaries $S_x$, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $A$ be strongly additive \dref{circle-net-strongly-additive} and irreducible \dref{circle-net-irreducible}, $k\in\NN$ and $\delta>0$. Then there is $L_0\in\NN$ such that the following holds for all $n\ge1$, $n'=2n$, $g'\ge1$, $2g'=Mg$ with $L_0\le ng$ and $64\,q\,4^{k+1}\mid n'g'$, all Hilbert bases $(b_j)_{j\in J}$ of $H$ and $B$, $B'$ of $\mathcal D$, $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ and over $\Zmod{n'}$ in those of $\upto{N_{k+1}}$, $g'$, $J$ \dref{cut-letter}. Let $T$ and $T'$ be the codes at the stages $k$ and $k+1$ \dref{cut-code}. If a bounded $V\colon\mathcal D\to\mathcal D'$ refines the fibre at every $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$ \dref{cut-refinement-action}, for $W_{k,\cdot}$, $W_{k+1,\cdot}$, $S$, the vacuum vector, the rotations \dref{circle-rotation} and the width $\varepsilon_{k+1}$, then $\norm{VT-T'}\le\delta$.'''
+lean = "CftAnyons.MovingVacuumData.exists_refinement_error_le"

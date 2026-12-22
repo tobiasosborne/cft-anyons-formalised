@@ -3,7 +3,7 @@ title = "Turn arithmetic of the angular collars"
 kind = "lemma"
 strand = "fusion"
 status = "verified"
-accepted_sha256 = "01007d699a051fbd313054afd1d48e416300137d73260c91a11f55fe84cb5e3f"
+accepted_sha256 = "b1f38b1389f21ce1cd7fb985ff609fb3f86b98b428a25056fd9a66aa5bb72de7"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md"]
 source_commit = "a19ec78"
@@ -11,8 +11,8 @@ review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
 lean_module = "CftAnyons.Results.Fusion.CollarArithmetic"
 prover = "GPT-6.2 Sol"
 reviewer = ""
-statements_checked = "Claude Opus 5.6, 2026-12-22, 7c9efe1"
-notes = '''The elementary half of L41 §4: the turn endpoints of a run enlarged by d child groups at each end, the outward rounding of an interval to the parent grid, and the sum of the allowances over the later stages. Split from angular-collars so that these outputs do not wait for the support statement. Turns are measured from the same origin at both stages, increasing with the cell index. In rounding, d = depth · (width − 1) with natural subtraction and the allowance per end is c/n with c = 1 + d/2, including the rounding; the source constants 16 and 14 give 105/n, within its 120/n. The source bounds the total future collar by 240/n_k for its 120; tail gives 2c/n_k for every c ≥ 0. After the first rounding the nested child grid makes further rounding unnecessary, and the sum also covers rounding at every stage.'''
+statements_checked = "Claude Opus 5.6, 2026-12-22, ee78c14"
+notes = '''The elementary half of L41 §4: the turn endpoints of a run enlarged by d child groups at each end, the outward rounding of an interval to the parent grid, and the sum of the allowances over the later stages. Split from angular-collars so that these outputs do not wait for the support statement. Turns are measured from the same origin at both stages, increasing with the cell index. In rounding, d = depth · (width − 1) with natural subtraction and the allowance per end is c/n with c = 1 + d/2, including the rounding; the source constants 16 and 14 give 105/n, within its 120/n. The source bounds the total future collar by 240/n_k for its 120; tail gives 2c/n_k for every c ≥ 0. After the first rounding the nested child grid makes further rounding unnecessary, and the sum also covers rounding at every stage. 2026-12-22, ruling of the advisor: arc no longer assumes k > 0, which neither the proof nor Lean uses; for k = 0 it is the arc of the 2d children around the parent boundary j, not empty since s(2k+2d) > 0. The Lean theorem of tail does not assume n_k > 0 either. The interface keeps it, because the statement divides by n_k: in the extra case all n_k are zero and Lean's c/0 = 0 makes the claim 0 = 0.'''
 
 [[input]]
 kind = "definition"
@@ -28,7 +28,7 @@ ref = "circle-turn-point"
 
 [[output]]
 name = "arc"
-type = '''∀ (n s M k d : ℕ) [NeZero M] (j : ℤ), M = 2 * n * s → 0 < k →
+type = '''∀ (n s M k d : ℕ) [NeZero M] (j : ℤ), M = 2 * n * s →
   ∀ (hpos : 0 < s * (2 * k + 2 * d)) (hL : s * (2 * k + 2 * d) < M),
     (cellArc M (s * (2 * k + 2 * d)) (((s : ℤ) * (2 * j - (d : ℤ)) : ℤ) : ZMod M) hpos hL : Set (OnePoint ℝ)) =
       circleTurnPoint '' Set.Ioo ((j : ℝ) / n - (d : ℝ) / (2 * n)) (((j : ℝ) + k) / n + (d : ℝ) / (2 * n))'''

@@ -1,0 +1,134 @@
+id = "cut-code"
+title = "The code of the cuts is an isometry and covariant under the shift of one bin"
+kind = "lemma"
+strand = "nets"
+status = "draft"
+rows = []
+lean_module = "CftAnyons.Results.Nets.CutCode"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3.3, check audits/2026-12-22-cyclic-vector-code-design.md.
+The fields adjoint_comp_code and shift_comp_code of the cyclic vector code, for every Hilbert basis over words and every alphabet. `shift` needs no condition on the grid:
+one bin is 1/n of a turn, and the law and the moving vacuum are covariant under all rotations. The seam is harmless because R(1) = 1.'''
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "cut-code"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "normalised"
+ref = "grid-cut-law.normalised"
+type = '''{m : ℕ} [NeZero m] (ξ : Fin m → ℝ) {q : ℕ} (hq : 0 < q) {n g : ℕ} [NeZero n] (hg : 0 < g) (k : ℕ)
+    (hL : 64 * q * 4 ^ k ∣ n * g) :
+    ∑ x : Fin (cutCount m k) → ZMod n × Fin g, cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ^ 2 =
+      ((n * g : ℕ) : ℝ) ^ cutCount m k'''
+
+[[input]]
+kind = "module"
+name = "orthogonal"
+ref = "word-fibres.orthogonal"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {x y : Fin N → ZMod n × Fin g} (h : x ≠ y) (ξ η : HilbertTensorPow H N) : ⟪wordFibre b B x ξ, wordFibre b B y η⟫_ℂ = 0'''
+
+[[input]]
+kind = "module"
+name = "fibre_shift"
+ref = "word-fibres.shift"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {S : 𝒟 →L[ℂ] 𝒟} (hS : IsBinShift B S) (x : Fin N → ZMod n × Fin g) (ξ : HilbertTensorPow H N) :
+    S (wordFibre b B x ξ) = wordFibre b B (fun l ↦ ((x l).1 + 1, (x l).2)) ξ'''
+
+[[input]]
+kind = "module"
+name = "covariant"
+ref = "moving-vacuum.covariant"
+type = '''(u : ℝ) (η : H) (k : ℕ) (x : Fin (cutCount D.m k) → UnitAddCircle) :
+    D.movingVacuum k (fun i ↦ x i + u) ((R u : H →L[ℂ] H) η) =
+      HilbertTensorPow.map _ (R u : H →L[ℂ] H) (D.movingVacuum k x η)'''
+
+[[output]]
+name = "isometry"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R) 
+    {𝒟 J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ} [NeZero n] (k : ℕ) (hg : 0 < g) (hL : 64 * D.q * 4 ^ k ∣ n * g)
+    (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟) :
+    (D.cutCode k b B)† ∘L D.cutCode k b B = 1'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with the numbers $m,q$, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $k\in\NN$, $n\ge1$, $(b_j)_{j\in J}$ a Hilbert basis of $H$, $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}, and $T$ the code \dref{cut-code}. If $g\ge1$ and $64\,q\,4^k$ divides $ng$, then $\adj{T}T=\one$ \dref{isometry}.'''
+lean = "CftAnyons.MovingVacuumData.adjoint_comp_cutCode"
+
+[[output]]
+name = "shift"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R) 
+    {𝒟 J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ} [NeZero n] (k : ℕ) (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟)
+    {S : 𝒟 →L[ℂ] 𝒟} (hS : IsBinShift B S) :
+    S ∘L D.cutCode k b B = D.cutCode k b B ∘L (R (1 / n) : H →L[ℂ] H)'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with the numbers $m,q$, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $k\in\NN$, $n\ge1$, $(b_j)_{j\in J}$ a Hilbert basis of $H$, $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}, and $T$ the code \dref{cut-code}. If $S$ is the shift of the bins \dref{bin-shift}, then $ST=TR(1/n)$.'''
+lean = "CftAnyons.MovingVacuumData.shift_comp_cutCode"

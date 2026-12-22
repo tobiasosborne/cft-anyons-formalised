@@ -1,0 +1,287 @@
+id = "moving-vacuum"
+title = "The moving vacuum intertwines the vacuum with the pasted representation at the cuts"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = []
+lean_module = "CftAnyons.Results.Nets.MovingVacuum"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3 and definitions.md (c), (d), check audits/2026-12-22-cyclic-vector-code-design.md.
+`intertwines` is the point on which the construction of the cyclic vector code rests. It holds where the amplitude F_k does not vanish; elsewhere J_k(x) is an isometry and nothing more is claimed.
+`moved` is the same after one pass of moves from x to nearby cuts x' with the next radius; it is what the error estimate compares, and x' = x is a step of the recursion. Both are stated for every
+choice of real lifts and every pasted representation, so that a consumer never compares choices. `lifts` gives the lifts, from grid-cut-law.gaps; stage 0 of `intertwines` needs grid-cut-law.anchor, which bounds every cut and not only neighbours. That the data have an even number of cuts is not used here.
+Strong additivity of A is the only hypothesis on the net beyond the data. No non-trivial net has the data in the library.'''
+
+[[input]]
+kind = "module"
+name = "gaps"
+ref = "grid-cut-law.gaps"
+type = '''exists_lift_of_cutLaw_ne_zero'''
+
+[[input]]
+kind = "module"
+name = "anchor"
+ref = "grid-cut-law.anchor"
+type = '''exists_lift_near_of_cutLaw_zero_ne_zero'''
+
+[[input]]
+kind = "module"
+name = "change_all"
+ref = "cut-change.change_all"
+type = '''CircleNet.IsPasted.change_all'''
+
+[[input]]
+kind = "module"
+name = "conj"
+ref = "cut-change.intertwiner"
+type = '''CircleNet.intertwiner_conj'''
+
+[[input]]
+kind = "module"
+name = "insert_all"
+ref = "refinement-gates.insert_all"
+type = '''CircleNet.IsPasted.insert_all'''
+
+[[input]]
+kind = "module"
+name = "fill"
+ref = "refinement-gates.intertwiner"
+type = '''CircleNet.intertwiner_fillSlots'''
+
+[[input]]
+kind = "module"
+name = "fill_power"
+ref = "tensor-slot-extension.fill_power"
+type = '''HilbertTensorPow.map_fillSlots'''
+
+[[input]]
+kind = "module"
+name = "gate_continuous"
+ref = "transition-gate-rules.continuous"
+type = '''continuous_transitionGate'''
+
+[[input]]
+kind = "module"
+name = "products_continuous"
+ref = "transition-gate-rules.products_continuous"
+type = '''continuous_prod_gates'''
+
+[[input]]
+kind = "module"
+name = "products_covariant"
+ref = "transition-gate-rules.products_covariant"
+type = '''prod_gates_covariant'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "pasted-representation.unique"
+type = '''CircleNet.IsPasted.eqOn'''
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "pasted-locality.shift"
+type = '''exists_int_shift'''
+
+[[input]]
+kind = "module"
+name = "lift"
+ref = "pasted-locality.lift"
+type = '''CircleNet.IsPasted.of_lift'''
+
+[[input]]
+kind = "module"
+name = "rotate"
+ref = "pasted-locality.rotate"
+type = '''CircleNet.IsPasted.rotate'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-radius"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "interleave"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "cut-inserts"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-extension"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "covariant"
+type = '''(u : ℝ) (η : H) (k : ℕ) (x : Fin (cutCount D.m k) → UnitAddCircle) :
+    D.movingVacuum k (fun i ↦ x i + u) ((R u : H →L[ℂ] H) η) =
+      HilbertTensorPow.map _ (R u : H →L[ℂ] H) (D.movingVacuum k x η)'''
+statement = '''Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Then $\MovVac{k}{x+u}R(u)=\OpPow{R(u)}{N_k}\MovVac{k}{x}$ \dref{operator-tensor-power} for all $k$, all configurations $x$ and all real $u$, where $u$ is added to every $x_i$.'''
+lean = "CftAnyons.MovingVacuumData.movingVacuum_covariant"
+
+[[output]]
+name = "continuous"
+type = '''(k : ℕ) (η : H) : Continuous fun x ↦ D.movingVacuum k x η'''
+statement = '''Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Then $x\mapsto\MovVac{k}{x}\eta$ is continuous on the configurations $x\colon\{0,\dots,N_k-1\}\to\Circ$, for every $k$ and every $\eta\in H$.'''
+lean = "CftAnyons.MovingVacuumData.continuous_movingVacuum"
+
+[[output]]
+name = "lifts"
+type = '''(k : ℕ) {x x' : Fin (cutCount D.m k) → UnitAddCircle}
+    (hx : cutLaw D.ξ (cutJitter D.q) k x ≠ 0) (hxx' : ∀ i, ‖x' i - x i‖ ≤ cutRadius D.q (k + 1))
+    (s : ℝ) (hs : (s : UnitAddCircle) = x 0) :
+    ∃ y y' : Fin (cutCount D.m k) → ℝ, (∀ i, (y i : UnitAddCircle) = x i) ∧
+      (∀ i, (y' i : UnitAddCircle) = x' i) ∧ y 0 = s ∧
+      (∀ i, |y' i - y i| ≤ cutRadius D.q (k + 1)) ∧
+      IsCircleCuts y (fun _ ↦ cutRadius D.q k) ∧ IsCircleCuts y' (fun _ ↦ cutRadius D.q (k + 1)) ∧
+      ∀ i, 3 / (4 * D.q) < 2 ^ k * (nextCut y i - y i) ∧ 2 ^ k * (nextCut y i - y i) < 5 / 64'''
+statement = '''Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Let $x,x'$ be configurations of stage $k$ with $F_k(x)\ne0$ and $\norm{x'_i-x_i}\le\rho_{k+1}$ in $\Circ$ for all $i$, and let $s$ be a real lift of $x_0$. Then there are real lifts $y$ of $x$ and $y'$ of $x'$ with $y_0=s$ and $\abs{y'_i-y_i}\le\rho_{k+1}$ for all $i$, such that $y$ with the constant radius $\rho_k$ and $y'$ with the constant radius $\rho_{k+1}$ are circle cuts \dref{circle-cuts}, and $3/(4q)<2^k(\NextCut{y}{i}-y_i)<5/64$ for all $i$.'''
+lean = "CftAnyons.MovingVacuumData.exists_lift"
+
+[[output]]
+name = "intertwines"
+type = '''(hA : A.IsStronglyAdditive) (k : ℕ)
+    {x : Fin (cutCount D.m k) → UnitAddCircle}
+    (hx : cutLaw D.ξ (cutJitter D.q) k x ≠ 0) {y : Fin (cutCount D.m k) → ℝ}
+    (hy : ∀ i, (y i : UnitAddCircle) = x i) (hc : IsCircleCuts y fun _ ↦ cutRadius D.q k) :
+    (∃ π, A.IsPasted y (fun _ ↦ cutRadius D.q k) (fun i ↦ D.W k (x i)) π) ∧
+      ∀ π, A.IsPasted y (fun _ ↦ cutRadius D.q k) (fun i ↦ D.W k (x i)) π →
+        A.IsVacuumIntertwiner π (D.movingVacuum k x).toContinuousLinearMap'''
+statement = '''Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}. Let $x$ be a configuration of stage $k$ with $F_k(x)\ne0$ and $y$ real lifts of the $x_i$ that are circle cuts with the constant radius $\rho_k$ \dref{circle-cuts}. Then there is a pasted representation for $y$, $\rho_k$ and the transitions $W_{k,x_i}$ \dref{pasted-representation}, and $\MovVac{k}{x}$ is a vacuum intertwiner \dref{vacuum-intertwiner} of every such representation.'''
+lean = "CftAnyons.MovingVacuumData.isVacuumIntertwiner"
+
+[[output]]
+name = "moved"
+type = '''(hA : A.IsStronglyAdditive) (k : ℕ)
+    {x x' : Fin (cutCount D.m k) → UnitAddCircle}
+    (hx : cutLaw D.ξ (cutJitter D.q) k x ≠ 0) (hxx' : ∀ i, ‖x' i - x i‖ ≤ cutRadius D.q (k + 1))
+    {y' : Fin (cutCount D.m k) → ℝ}
+    (hy : ∀ i, (y' i : UnitAddCircle) = x' i) (hc : IsCircleCuts y' fun _ ↦ cutRadius D.q (k + 1)) :
+    (∃ π, A.IsPasted y' (fun _ ↦ cutRadius D.q (k + 1)) (fun i ↦ D.W (k + 1) (x' i)) π) ∧
+      ∀ π, A.IsPasted y' (fun _ ↦ cutRadius D.q (k + 1)) (fun i ↦ D.W (k + 1) (x' i)) π →
+        A.IsVacuumIntertwiner π ((moveGates (fun i ↦ D.W k (x i)) fun i ↦ D.W (k + 1) (x' i)).val ∘L
+          (D.movingVacuum k x).toContinuousLinearMap)'''
+statement = '''Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}. Let $x,x'$ be configurations of stage $k$ with $F_k(x)\ne0$ and $\norm{x'_i-x_i}\le\rho_{k+1}$ for all $i$, and let $y'$ be real lifts of the $x'_i$ that are circle cuts with the constant radius $\rho_{k+1}$ \dref{circle-cuts}. Then there is a pasted representation for $y'$, $\rho_{k+1}$ and the transitions $W_{k+1,x'_i}$ \dref{pasted-representation}, and $\CutMoves{V}{V'}\MovVac{k}{x}$ with $V_i=W_{k,x_i}$ and $V'_i=W_{k+1,x'_i}$ \dref{cut-moves} is a vacuum intertwiner \dref{vacuum-intertwiner} of every such representation.'''
+lean = "CftAnyons.MovingVacuumData.isVacuumIntertwiner_moveGates"

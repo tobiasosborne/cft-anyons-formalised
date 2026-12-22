@@ -8,7 +8,8 @@
 #   definitions  database definitions; truths: database truths
 #   needs        items this one rests on
 #   coverage     how much of the item the modules and entries cover, in the advisor's judgement:
-#                "none", "part" or "all". An item is done only with "all" and every module verified.
+#                "none", "part" or "all". "all" means everything the north star needs of it, not the whole upstream
+#                row; the note names what of the row is left out. An item is done only with "all" and every module verified.
 #   note         what is covered and what is missing
 #
 # Second draft of 2026-12-21, after two readings of the chain at upstream a19ec78 (briefs/l94-continuum.md,
@@ -180,20 +181,20 @@ kind = "result"
 title = "Translates of one local density give a commuting radial heat semigroup and discrete rotations"
 rows = ["A2"]
 needs = ["A1"]
-coverage = "part"
-note = "Verified per puncture. Missing: arc algebras as subalgebras of the stage algebra, and conjugation of an arc algebra by a unitary of an overlapping arc."
+coverage = "all"
+note = "All five items are verified per puncture (ring-locality, annulus-heat with lattice-annulus, cyclic-hamiltonian, layered-heat). Arc algebras as subalgebras of the stage algebra, their isotony and commutation, and conjugation by a unitary of an overlapping arc are natural-arc-algebra."
 
 [[item]]
 id = "W10"
 star = "L94"
 group = "Category and carrier"
 kind = "result"
-title = "The bank: slide lemma, vacuum slice and padding formula (W10 items 3 to 5)"
+title = "The bank: slide lemma, vacuum slice and padding formula (the parts of W10 items 3 to 5 that W18 uses)"
 rows = ["W10"]
 planned = ["bank-gathering"]
 needs = ["site"]
-coverage = "part"
-note = "The part without categories is verified (the Fock functor). bank-gathering is verified (a049382); whether it covers all of items 3 to 5 is not yet judged."
+coverage = "all"
+note = "W18 and L41 insert idle vacancies, which is the case U = 1 of the bank. For it bank-gathering has the unitarity, the slide lemma, the vacuum slice and the padding formula, and bank-embedding with bank-locality has the embedding and its intertwining. Not covered, and not used for L94: the ordered map V_S as a morphism of the category (items 1 and 2; fock-minors and fock-functor have it without categories), hence items 3 to 5 for a general unitary U, the decomposition into fusion channels, the detail projections, and the anchors of item 6."
 
 [[item]]
 id = "W18"
@@ -249,8 +250,8 @@ title = "A head collecting the spins realises a cyclic energy matrix by nearest-
 rows = ["L14"]
 planned = ["unused-sector"]
 needs = ["L7", "L8", "L10"]
-coverage = "part"
-note = "Verified for an abstract clock code at finite size, and the sector of unused summands in unused-sector. Whether this covers everything L41 uses is judged with neutral-ring-heat."
+coverage = "all"
+note = "What L94 uses is verified: the second path with its gap (clock-gap, selector-path), the heat and evolution of §3 (sparse-selector-limit), the unused summands (unused-sector, neutral-ring-unused) and the two high bands (sparse-word-limit.band, neutral-ring-heat.band). Not covered, and not used for L94: the theorem on a ring with several candidates and a nontrivial simple puncture. The abstract selector allows it, but its hypotheses are discharged on the ring only at the unit."
 
 [[item]]
 id = "L15"
@@ -261,8 +262,8 @@ title = "Regularly spaced registers reduce the sweep to logarithmic range"
 rows = ["L15"]
 planned = ["single-offset-program", "sparse-selector-limit"]
 needs = ["L7", "L8", "L10", "L14"]
-coverage = "part"
-note = "The sparse code, the program with one offset and the limit with prefix spaces and s_N = N² are verified (single-offset-program, sparse-selector-limit). Whether this covers everything L41 and L57 §4 use is judged with neutral-ring-heat."
+coverage = "all"
+note = "What L94 uses is verified: the sparse code and its prefix spaces (sparse-code, sparse-word-limit), blocks of logarithmic size (neutral-ring-schedule), one offset in place of the coherent sum (single-offset-program) and lifts of local spin operators (neutral-ring-spin-action). §3, the coherent sum of offsets, is verified abstractly (offset-code, principal-root) and L41 does not use it. Not covered, and not used for L94: the converse in §4, on local operators between idle words, and the heat at nontrivial punctures."
 
 [[item]]
 id = "L38"
@@ -332,8 +333,8 @@ kind = "result"
 title = "The neutral ring with unit letters is a clock code: the hypotheses of the abstract selector hold on Hom(1, Y^{⊗M})"
 planned = ["unit-isotypic-unitary", "ring-dimension-bound", "unit-code-ring", "unit-chart", "unit-spin-lift", "unit-clock-code", "unit-code-sector", "neutral-chart-bridge"]
 needs = ["site", "A1", "A2", "L7", "L8", "L10"]
-coverage = "part"
-note = "The bridge from the verified abstract clock to the actual ring. Every planned module is verified: unit-clock-code, unit-code-ring, unit-code-sector, unit-isotypic-unitary, ring-dimension-bound, unit-chart with the five sparse-clock definitions, neutral-chart-bridge, unit-spin-lift. Whether they discharge every hypothesis of the abstract selector on the ring is not yet judged: the proposal for neutral-ring-heat names the equality of the local ring operators with the word-space selector as open."
+coverage = "all"
+note = "The bridge from the verified abstract clock to the actual ring, complete. The hypotheses of the abstract selector are discharged on words (unit-chart, sparse-word-limit), the ring Hamiltonian is the word Hamiltonian on the unit code (ring-clock-transport, from neutral-chart-bridge and clock-word-matrix), and the rest of the ring has high energy (ring-clock-local, neutral-ring-unused). neutral-ring-heat states the result with unit copies and a standard solution as the only data of the ring. Only the unit source is treated, as in L41 §2."
 
 [[item]]
 id = "L41"
@@ -493,7 +494,40 @@ group = "The theorem"
 kind = "literature"
 title = "Penneys, Proposition 3.9 (1), for the dual half-braiding; Etingof, Nikshych, Ostrik, Proposition 5.4, for the site of L48"
 coverage = "none"
-note = "No truth entry yet. The first may be proved instead of cited."
+note = "Penneys, Proposition 3.9 (1), is proved (dual-half-braiding.transpose_dagger), so it is no input. Proposition 5.4 of Etingof, Nikshych and Ostrik is not needed either once induced-half-braiding is verified; until then this item stays open."
+
+[[item]]
+id = "bridge-split"
+star = "L94"
+group = "The theorem"
+kind = "result"
+title = "The nets of L94 are spatially split"
+truths = ["split-tensor-product", "haagerup-standard-form-spatiality"]
+needs = ["interval-properties"]
+coverage = "none"
+note = "The star takes the spatial split of separated arcs as a property of the net. The step from the split property and a cyclic separating vacuum is on paper only."
+
+[[item]]
+id = "bridge-spatial"
+star = "L94"
+group = "The theorem"
+kind = "result"
+title = "The nets of L94 have spatial arc representations"
+truths = ["type-iii-normal-representation-equivalence"]
+needs = ["interval-properties"]
+coverage = "none"
+note = "The star takes it as a property of the net. The step from type III interval factors on a separable space is on paper only; type III is not defined in the library."
+
+[[item]]
+id = "bridge-rigid"
+star = "L94"
+group = "The theorem"
+kind = "result"
+title = "The nets of L94 have local rigidity"
+truths = ["klm-complete-rationality", "klm-modular-pct", "klm-sector-decomposition", "klm-dhr-line-restriction", "klm-pct-sector-conjugates", "klm-dhr-charge-transportability", "borchers-half-sided-translations"]
+needs = ["interval-properties"]
+coverage = "none"
+note = "The star takes it as a property of the net. The step from finite two-interval index is on paper only. It uses positive energy and, in the full case, the two light translations, which our cylinder net does not carry; some steps are stated by no blessed truth."
 
 [[item]]
 id = "L94"
@@ -503,6 +537,6 @@ kind = "result"
 title = "The common vacuum theorem: heat in trace norm, represented heat strongly, J*ℳ(I)J = B(I), real time and products, for chiral and full nets"
 rows = ["L94"]
 planned = ["uniform-inverse-of-code", "uniform-inverse"]
-needs = ["vector-code", "L40", "lattice-half", "L48", "double-cones"]
+needs = ["bridge-split", "bridge-spatial", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "none"
 note = "No module. The composition of the vector code, the finite spins and the lattice half, with the full case and a site."
