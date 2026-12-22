@@ -32,6 +32,8 @@ natural family in the arc subalgebra.
 * `CategoryTheory.Center.ringRotation_comp_blockPowerIso`: the rotation.
 * `CategoryTheory.Center.arcOp_comp_blockPowerIso`: the operators on arcs.
 * `CategoryTheory.Center.exists_mem_arcSubalgebra_blockArc`: the natural family of a gate.
+* `CategoryTheory.Center.exists_unitary_blockArc`: it is unitary if the gate is.
+* `CategoryTheory.Center.exists_unitary_cellArc`: the case of a gate on one block.
 * `CftAnyons.cellArc_mul`, `CftAnyons.mem_cyclicArc_mul_iff`: the geometry of the two rings.
 -/
 
@@ -357,6 +359,120 @@ theorem exists_mem_arcSubalgebra_blockArc (Y Y' : C)
     rw [Int.cast_natCast, ZMod.natCast_zmod_val]
   · refine (congrArg (fun A ↦ A (f ≫ (blockPowerIso Y m N).hom)) (hS p)).trans ?_
     exact (arcOp_comp_blockPowerIso p.obj.obj p.obj.property Y Y' m h h' j T f).symm
+
+/-- The diagonal blocks determine a natural family. -/
+private theorem naturalFamily_ext {Y : C} {n : ℕ} {S T : naturalFamilyAlgebra C Y n}
+    (h : ∀ p, block (S : PunctureSum C Y n →L[ℂ] _) p p =
+      block (T : PunctureSum C Y n →L[ℂ] _) p p) : S = T := by
+  refine Subtype.ext (lp.ext_operatorBlock fun p q ↦ ?_)
+  by_cases hpq : p = q
+  · subst q
+    exact h p
+  · exact (S.2.1.1 p q hpq).trans (T.2.1.1 p q hpq).symm
+
+/-- A bounded operator that is unitarily equivalent to a surjective isometry is unitary. -/
+private theorem adjoint_mul_self_of_conj {H K : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (E : H ≃ₗᵢ[ℂ] K) (A : H → H) (hA : ∀ x y, ⟪A x, A y⟫_ℂ = ⟪x, y⟫_ℂ)
+    (hs : Function.Surjective A) (B : K →L[ℂ] K) (hB : ∀ x, B (E x) = E (A x)) :
+    B.adjoint ∘L B = 1 ∧ B ∘L B.adjoint = 1 := by
+  have h : B.adjoint ∘L B = 1 := by
+    refine ContinuousLinearMap.ext fun k ↦ ext_inner_left ℂ fun l ↦ ?_
+    obtain ⟨x, rfl⟩ := E.surjective k
+    obtain ⟨y, rfl⟩ := E.surjective l
+    rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right, hB, hB,
+      E.inner_map_map, hA, one_apply_eq_self, E.inner_map_map]
+  refine ⟨h, ContinuousLinearMap.ext fun k ↦ ?_⟩
+  obtain ⟨x, rfl⟩ := E.surjective k
+  obtain ⟨y, rfl⟩ := hs x
+  rw [← hB]
+  exact congrArg B (DFunLike.congr_fun h (E y))
+
+/-- The arc operator of a unitary is an isometry of the ring space onto itself. -/
+private theorem arcOp_unitary (p : Puncture C) (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    {a b m : ℕ} (h : a + b = m) (j : ℤ) (T : tensorPow X a ⟶ tensorPow X a)
+    (h₁ : T ≫ T† = 𝟙 _) (h₂ : T† ≫ T = 𝟙 _) :
+    (∀ f g, traceForm p.dual (arcOp p.obj.obj X X' h j T f) (arcOp p.obj.obj X X' h j T g) =
+      traceForm p.dual f g) ∧ Function.Surjective (arcOp p.obj.obj X X' h j T) := by
+  have hc (S S' : tensorPow X a ⟶ tensorPow X a) (hS : S ≫ S' = 𝟙 _)
+      (f : p.obj.obj.1 ⟶ tensorPow X m) :
+      arcOp p.obj.obj X X' h j S' (arcOp p.obj.obj X X' h j S f) = f := by
+    rw [← LinearMap.comp_apply, ← arcOp_comp, hS, arcOp_id, LinearMap.id_apply]
+  exact ⟨fun f g ↦ by rw [traceForm_arcOp p.obj.obj p.obj.property, hc T T† h₁],
+    fun f ↦ ⟨_, hc T† T h₂ f⟩⟩
+
+/-- A gate `T` on the `a` blocks from block `j` acts at all punctures as one natural family in the
+arc subalgebra of the `a * m` sites from site `j * m`, which is unitary if `T` is. Complements
+`module: ring-of-blocks.gate`. -/
+theorem exists_unitary_blockArc (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m a b N : ℕ}
+    [NeZero (N * m)] (h : a + b = N) (h' : a * m + b * m = N * m) (j : ℤ)
+    (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ W ∈ arcSubalgebra Y Y' h' ((j * m : ℤ) : ZMod (N * m)),
+      (T ≫ T† = 𝟙 _ → T† ≫ T = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y (N * m))) ∧
+      ∀ (p : Puncture C) (f : p.obj.obj.1 ⟶ tensorPow (tensorPow Y m) N),
+        block (W : PunctureSum C Y (N * m) →L[ℂ] _) p p (f ≫ (blockPowerIso Y m N).hom) =
+          (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T f ≫ (blockPowerIso Y m N).hom :
+            RingSpace p.obj.obj p.dual Y (N * m)) := by
+  let := tensorPowExactPairing Y Y' m
+  have := isStandard_tensorPowExactPairing Y Y' m
+  obtain ⟨W, hW, hb⟩ := exists_mem_arcSubalgebra_blockArc Y Y' h h' j T
+  refine ⟨W, hW, fun h₁ h₂ ↦ ?_, hb⟩
+  have hu (p : Puncture C) : (block (W : PunctureSum C Y (N * m) →L[ℂ] _) p p).adjoint ∘L
+      block (W : PunctureSum C Y (N * m) →L[ℂ] _) p p = 1 ∧
+      block (W : PunctureSum C Y (N * m) →L[ℂ] _) p p ∘L
+      (block (W : PunctureSum C Y (N * m) →L[ℂ] _) p p).adjoint = 1 := by
+    obtain ⟨E, hE⟩ := exists_blockPower_linearIsometryEquiv p.obj.obj p.dual Y m N
+    obtain ⟨hi, hs⟩ := arcOp_unitary p (tensorPow Y m) (dualPow Y' m) h j T h₁ h₂
+    refine adjoint_mul_self_of_conj E (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T)
+      hi hs _ fun f ↦ ?_
+    exact (congrArg (block (W : PunctureSum C Y (N * m) →L[ℂ] _) p p) (hE f)).trans
+      ((hb p f).trans (hE _).symm)
+  rw [Unitary.mem_iff]
+  refine ⟨naturalFamily_ext fun p ↦ ?_, naturalFamily_ext fun p ↦ ?_⟩
+  · refine (block_mul (star W.1) W.1 p p W.2.1.1).trans ?_
+    rw [block_star]
+    exact (hu p).1.trans (block_one p).symm
+  · refine (block_mul W.1 (star W.1) p p W.2.2.1).trans ?_
+    rw [block_star]
+    exact (hu p).2.trans (block_one p).symm
+
+/-- An endomorphism `U` of the block `p` acts at all punctures as one natural family in the arc
+subalgebra of the `s` sites of the block, which is unitary if `U` is. Complements
+`module: ring-of-blocks.gate`. -/
+theorem exists_unitary_cellArc (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {s c b m M : ℕ}
+    [NeZero M] (hM : m * s = M) (h' : s + c = M) (hb : 1 + b = m)
+    (U : tensorPow Y s ⟶ tensorPow Y s) (p : Fin m) :
+    letI := tensorPowExactPairing Y Y' s
+    ∃ W ∈ arcSubalgebra Y Y' h' ((p.val * s : ℕ) : ZMod M),
+      (U ≫ U† = 𝟙 _ → U† ≫ U = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y M)) ∧
+      ∀ (q : Puncture C) (f : q.obj.obj.1 ⟶ tensorPow (tensorPow Y s) m),
+        block (W : PunctureSum C Y M →L[ℂ] _) q q
+            ((f ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
+          ((arcOp q.obj.obj (tensorPow Y s) (dualPow Y' s) hb p.val
+            (U ▷ 𝟙_ C : tensorPow (tensorPow Y s) 1 ⟶ tensorPow (tensorPow Y s) 1) f ≫
+              (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM]) :
+                RingSpace q.obj.obj q.dual Y M) := by
+  subst hM
+  let := tensorPowExactPairing Y Y' s
+  have := isStandard_tensorPowExactPairing Y Y' s
+  have h₁ : 1 * s + b * s = m * s := by rw [← add_mul, hb]
+  obtain ⟨W, hW, hu, ha⟩ := exists_unitary_blockArc Y Y' hb h₁ p.val (U ▷ 𝟙_ C)
+  refine ⟨W, ?_, fun h₂ h₃ ↦ hu ?_ ?_, fun q f ↦ ?_⟩
+  · have key {k l : ℕ} (hk : k = s) (hl : l = c) (e : k + l = m * s) {i i' : ZMod (m * s)}
+        (hi : i = i') (hW : W ∈ arcSubalgebra Y Y' e i) : W ∈ arcSubalgebra Y Y' h' i' := by
+      subst hk hl hi
+      exact hW
+    exact key (one_mul s) (by lia) h₁ (by push_cast; rfl) hW
+  · refine (congrArg (U ▷ 𝟙_ C ≫ ·) (DaggerMonoidal.dagger_whiskerRight _ _)).trans ?_
+    rw [← comp_whiskerRight, h₂, id_whiskerRight]
+    rfl
+  · refine (congrArg (· ≫ U ▷ 𝟙_ C) (DaggerMonoidal.dagger_whiskerRight _ _)).trans ?_
+    rw [← comp_whiskerRight, h₃, id_whiskerRight]
+    rfl
+  · have key (g : q.obj.obj.1 ⟶ tensorPow Y (m * s)) : g ≫ eqToHom rfl = g := Category.comp_id g
+    exact (congrArg (block (W : PunctureSum C Y (m * s) →L[ℂ] _) q q) (key _)).trans
+      ((ha q f).trans (key _).symm)
 
 /-! ### An example: a cup-cap on one of three blocks -/
 
