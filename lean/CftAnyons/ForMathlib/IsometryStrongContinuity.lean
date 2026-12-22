@@ -28,6 +28,13 @@ theorem LinearIsometry.continuous_apply_of_dense {U : S → E →ₗᵢ[𝕜] F}
   obtain ⟨y, hy, hxy⟩ := hD.exists_dist_lt x hε
   exact ⟨_, h y hy, fun s ↦ hV (by rwa [(U s).dist_map])⟩
 
+/-- A family of isometric equivalences that is continuous on each vector of a dense set is
+continuous on every vector. -/
+theorem LinearIsometryEquiv.continuous_apply_of_dense {U : S → E ≃ₗᵢ[𝕜] F} {D : Set E}
+    (hD : Dense D) (h : ∀ x ∈ D, Continuous fun s ↦ U s x) (x : E) :
+    Continuous fun s ↦ U s x :=
+  LinearIsometry.continuous_apply_of_dense (U := fun s ↦ (U s).toLinearIsometry) hD h x
+
 /-- A family of isometric equivalences is strongly continuous if the inverses are. -/
 theorem LinearIsometryEquiv.continuous_apply_of_symm {U : S → E ≃ₗᵢ[𝕜] F}
     (h : ∀ y, Continuous fun s ↦ (U s).symm y) (x : E) : Continuous fun s ↦ U s x := by
