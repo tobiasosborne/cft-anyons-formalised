@@ -1,0 +1,95 @@
+id = "nested-block-bend"
+title = "A power of the inverse rotation bends a block with the nested solution"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["A1"]
+source_files = ["research/annulus-lattice.md", "research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.NestedBlockBend"
+prover = ""
+reviewer = ""
+notes = '''Finding B1 and C5 of audits/2026-12-22.md. The step ⟨1⟩5 of ring-rotation-power (D^k = B_k: the k-th power of the inverse rotation bends
+the first k cells), as a statement of its own with k = 0 allowed, so that ring-of-blocks can quote it. In Lean it is the private
+`ringRotation_symm_pow` of Results/Fusion/RingRotation.lean. It moves to the file of this module, and ring-rotation-power takes it from here,
+so that it is proved once. The solution of the block is the nested one, never an arbitrary standard one (ruling of the advisor,
+2026-12-22). Split from ring-of-blocks because ring-locality and the natural families import ring-rotation-power, which would close a cycle.'''
+
+[[input]]
+kind = "module"
+name = "compose"
+ref = "bend-unitary.compose"
+type = '''bending X and then Y is bending X ⊗ Y with the nested solution'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "dual-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[output]]
+name = "standard"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (k : ℕ) :
+    letI := tensorPowExactPairing Y Y' k
+    IsStandard (tensorPow Y k) (dualPow Y' k)'''
+statement = '''If $Y$ has a standard solution (\dref{standard-solution}) with dual $Y'$, then the nested solution of $Y^{\otimes k}$ with dual $Y'^{(k)}$ (\dref{tensor-power-pairing}) is standard for every $k\in\NN$.'''
+lean = "CategoryTheory.isStandard_tensorPowExactPairing"
+
+[[output]]
+name = "power"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (h' : n + m = M)
+    (f : z.1 ⟶ tensorPow Y M) :
+    letI := tensorPowExactPairing Y Y' m
+    ((ringRotation z Y Y' M).symm ^ m) f =
+      bend ℂ z (tensorPow Y m) (dualPow Y' m) (tensorPow Y n) (f ≫ (tensorPowIso Y h).inv) ≫
+        (tensorPowIso Y h').hom'''
+statement = '''Let $z$ be an object of the centre with unitary half-braiding (\dref{unitary-half-braiding}), $Y$ an object with a standard solution, $m+n=M$ and $U$ the rotation of the ring of $M$ cells (\dref{ring-rotation}). For every $f\in\Kz{z}{M}$, $U^{-m}f=r_{n,m}\,L\,(r_{m,n}^{-1}f)$, where $L$ is the bend (\dref{bend-map}) of $Y^{\otimes m}$ with remainder $Y^{\otimes n}$ for the nested solution of $Y^{\otimes m}$ (\dref{tensor-power-pairing}) and $r$ is the regrouping of \dref{tensor-power-iso}. The cases $m=0$ and $n=0$ are included.'''
+lean = "CategoryTheory.Center.ringRotation_symm_pow_apply"
