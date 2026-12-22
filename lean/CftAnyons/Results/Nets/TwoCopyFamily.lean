@@ -247,8 +247,6 @@ private theorem exists_dilation_implementers [SeparableSpace H] {A : CircleNet H
     convert hite using 2 with r
     split_ifs <;> rfl
 
--- The binder `hr` belongs to the declared interface type, although it is not referred to.
-set_option linter.unusedVariables false in
 /-- **Families of two-copy transitions.** One transition at the centre `0` and radius `1 / 128`
 gives transitions at all centres and all smaller radii, by dilating and rotating. They are strongly
 measurable in centre and radius together and covariant under rotations.
@@ -265,7 +263,7 @@ theorem exists_twoCopyTransition_family [TopologicalSpace.SeparableSpace H] (A :
         (ProperArc.ofTurnIoo (-(1 / 8)) (1 / 8) (by norm_num) (by norm_num) : Set (OnePoint ℝ))) ∧
       (∀ r, ∀ t ∈ Icc (-(1 / 128) : ℝ) (1 / 128),
         (h r).val (circleTurnPoint t) = circleTurnPoint (128 * r * t)) ∧
-      (∀ r (hr : r.val = 1 / 128), h r = 1 ∧ W 0 r = W₀) ∧
+      (∀ r, r.val = 1 / 128 → h r = 1 ∧ W 0 r = W₀) ∧
       (∀ x (r : Ioc (0 : ℝ) (1 / 128)),
         A.IsTwoCopyTransition x r r.2.1 (r.2.2.trans_lt (by norm_num)) (W x r)) ∧
       (∀ r, ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ ξ, W 0 r ((U (h r) : H →L[ℂ] H) ξ) =
