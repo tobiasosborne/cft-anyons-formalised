@@ -191,9 +191,13 @@ import CftAnyons.ForMathlib.AddCircleGridProduct
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
+import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
+import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
+import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingOfSplit
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+import CftAnyons.ForMathlib.CategoryTheory.Rotation
 import CftAnyons.ForMathlib.CentralizerImage
 import CftAnyons.ForMathlib.CfcEigenvector
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
@@ -271,6 +275,7 @@ import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.LaurentPolynomialEval
 import CftAnyons.ForMathlib.LinearFractional
 import CftAnyons.ForMathlib.LoewnerForm
+import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
@@ -291,6 +296,7 @@ import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
+import CftAnyons.ForMathlib.OrthonormalColumns
 import CftAnyons.ForMathlib.OrthonormalDiagonal
 import CftAnyons.ForMathlib.OrthonormalDiagonalAlgebra
 import CftAnyons.ForMathlib.PeriodicDilation
@@ -344,6 +350,9 @@ import CftAnyons.Results.Carrier.ExpPerturbation
 import CftAnyons.Results.Carrier.HardcoreHopping
 import CftAnyons.Results.Carrier.HardcoreRingBound
 import CftAnyons.Results.Carrier.HoppingCompression
+import CftAnyons.Results.Carrier.InducedHalfBraiding
+import CftAnyons.Results.Carrier.InducedHalfBraiding.Braiding
+import CftAnyons.Results.Carrier.InducedHalfBraiding.Frames
 import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
@@ -598,6 +607,7 @@ import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
+import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CylinderGeometry
@@ -614,7 +624,7 @@ import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
-import CftAnyons.Results.Nets.PastedCriterion
+import CftAnyons.Results.Nets.PairGateLayers
 import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
@@ -622,13 +632,13 @@ import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
-import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RunOperators
 import CftAnyons.Results.Nets.ShortArcExtension
 import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 import CftAnyons.Results.Nets.ShortArcExtension.Line
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
+import CftAnyons.Results.Nets.SpreadIsometry
 import CftAnyons.Results.Nets.AlphabetChart
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
@@ -636,6 +646,9 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
+import CftAnyons.Results.Nets.NormalRepresentation
+import CftAnyons.Results.Nets.PastedCriterion
+import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
 import CftAnyons.Results.Nets.TensorSlotExtension
