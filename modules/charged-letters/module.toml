@@ -1,0 +1,152 @@
+id = "charged-letters"
+title = "Orthonormal letters with prescribed objects in short powers of a site"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L7", "L41", "L68"]
+source_files = ["research/annular-selector.md", "research/net-vector-lattice.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.ChargedLetters"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''The letters of the ring Hamiltonian of tranche L2 (briefs/l68.md) for marks, swept marks and probes with charge: b_q, b_q ⊗ c', c. In L68 and L7 the letters are taken in a block that is long enough; the number of letters is of the order N³ and the length of the order log N, as for the unit letters (neutral-ring-schedule.schedule). The set J of objects is fixed for the whole tower, the unit among them; only the number of copies grows. q bounds the number of letters per N³, for instance 4(|Q| + 1) for |Q| trials.
+Proof idea. copies: pad each isometry Z_j → Y^{m_j} by vacancies to a common power m₀; give every i its own binary word of length t in the two unit copies in Y^a and tensor. Different i have different words, so the copies are orthogonal whatever their objects are. of_simple: decompose Z into simple summands and use copies for them. exists_site: induced-site for X = the orthogonal sum of the unit and one simple object of every class; X contains two unit copies, and X embeds in the site. schedule: as in neutral-ring-schedule.schedule with m_k = a t_k + m₀ and 2^{t_k} ≥ q N_k³.'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "induced-site.exists"
+type = '''{n : ℕ} (S S' : Fin n → C) … (X : C) (v : 𝟙_ C ⟶ X), v ≫ v† = 𝟙 _ → (2 ≤ n ∨ X has two orthonormal copies of the unit) →
+  ∃ (s : UnitSite C) …, s.power = 1 ∧ … ∃ η : X ⟶ s.obj.1, η ≫ η† = 𝟙 X ∧ …'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = '''∀ X : C, ∃ (n : ℕ) (S : Fin n → C) (u : ∀ i, S i ⟶ X), (∀ i, Simple (S i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (S i)) ∧
+  (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 X'''
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = '''∀ (n : ℕ) (A : Fin n → C), ∃ (B : C) (v : ∀ i, A i ⟶ B), (∀ i, v i ≫ (v i)† = 𝟙 (A i)) ∧
+  (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧ ∑ i, (v i)† ≫ v i = 𝟙 B'''
+
+[[input]]
+kind = "module"
+name = "unitary_iso"
+ref = "orthogonal-decomposition.unitary_iso"
+type = '''Simple X → Simple Y → Nonempty (X ≅ Y) → ∃ i : X ≅ Y, i.IsUnitary'''
+
+[[input]]
+kind = "module"
+name = "duals"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''IsUnitCopies b → ∀ M, IsUnitCopies (unitWord b M)'''
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "semisimple-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[output]]
+name = "of_simple"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : Center.UnitSite C)
+    (h : ∀ S : C, Simple S → ∃ (m : ℕ) (v : S ⟶ tensorPow s.obj.1 m), v ≫ v† = 𝟙 S) :
+    IsGeneratingSite s.obj.1'''
+statement = '''Let $\cat C$ be a unitary fusion category and $Y$ the object of a unit site (\dref{unit-site}). If for every simple object $S$ there are $m\in\NN$ and an isometry $S\to Y^{\otimes m}$ (\dref{tensor-power}), then $Y$ is a generating site (\dref{generating-site}).'''
+lean = "CategoryTheory.IsGeneratingSite.of_simple"
+
+[[output]]
+name = "exists_site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : Center.UnitSite C, s.power = 1 ∧ IsGeneratingSite s.obj.1'''
+statement = '''Every unitary fusion category has a unit site with power $a=1$ whose object is a generating site (\dref{generating-site}).'''
+lean = "CategoryTheory.exists_generating_unitSite"
+
+[[output]]
+name = "copies"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : Center.UnitSite C)
+    {J : Type*} [Finite J] (Z : J → C)
+    (hZ : ∀ j, ∃ (m : ℕ) (v : Z j ⟶ tensorPow s.obj.1 m), v ≫ v† = 𝟙 (Z j)) :
+    ∃ m₀ : ℕ, ∀ (t : ℕ) {I : Type w} [Fintype I] (_ : Fintype.card I ≤ 2 ^ t) (o : I → J),
+      ∃ v : ∀ i, Z (o i) ⟶ tensorPow s.obj.1 (s.power * t + m₀), IsObjectCopies v'''
+statement = '''Let $Y$ be the object of a unit site with power $a$ (\dref{unit-site}) and $(Z_j)_{j\in J}$ a finite family of objects, each with an isometry into some power of $Y$. There is $m_0\in\NN$ such that for all $t\in\NN$, every finite set $I$ with at most $2^t$ elements and every map $o\colon I\to J$ there are orthonormal copies (\dref{object-copies}) $v_i\colon Z_{o(i)}\to Y^{\otimes(at+m_0)}$, $i\in I$. The number $m_0$ depends on $Y$ and the $Z_j$ only.'''
+lean = "CategoryTheory.Center.UnitSite.exists_isObjectCopies"
+
+[[output]]
+name = "schedule"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : Center.UnitSite C)
+    {J : Type*} [Finite J] (Z : J → C)
+    (hZ : ∀ j, ∃ (m : ℕ) (v : Z j ⟶ tensorPow s.obj.1 m), v ≫ v† = 𝟙 (Z j)) (q : ℕ)
+    (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    ∃ (R m : ℕ → ℕ) (L : ℝ), 0 < L ∧
+      (∀ k, 2 ≤ R k ∧ d k ^ n k ≤ n k * R k ∧ c k < (n k * R k : ℕ) ∧
+        0 < m k ∧ (m k : ℝ) ≤ L * (1 + Real.log (n k * R k : ℕ)) ∧
+        R k ∣ R (k + 1) ∧ m k * R k < 2 * m (k + 1) * R (k + 1)) ∧
+      ∀ (k : ℕ) {I : Type w} [Fintype I] (_ : Fintype.card I ≤ q * (n k * R k) ^ 3) (o : I → J),
+        ∃ v : ∀ i, Z (o i) ⟶ tensorPow s.obj.1 (m k), IsObjectCopies v'''
+statement = '''Let $Y$ and $(Z_j)_{j\in J}$ be as in \texttt{copies}, $q\in\NN$, and let $n_k\ge2$ and $d_k$ be natural and $c_k$ real numbers, $k\in\NN$. There are natural numbers $R_k,m_k$ and a real $L>0$ such that for every $k$, with $N_k=n_kR_k$: $R_k\ge2$, $d_k^{n_k}\le N_k$, $c_k<N_k$, $0<m_k\le L(1+\log N_k)$, $R_k$ divides $R_{k+1}$, $m_kR_k<2m_{k+1}R_{k+1}$, and for every finite set $I$ with at most $qN_k^3$ elements and every map $o\colon I\to J$ there are orthonormal copies (\dref{object-copies}) $v_i\colon Z_{o(i)}\to Y^{\otimes m_k}$, $i\in I$.'''
+lean = "CategoryTheory.Center.UnitSite.exists_charged_schedule"
