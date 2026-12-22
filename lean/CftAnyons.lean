@@ -343,6 +343,7 @@ import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
+import CftAnyons.ForMathlib.UnitaryConjugation
 import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
@@ -675,6 +676,8 @@ import CftAnyons.Results.Nets.ArcProjectionRules
 import CftAnyons.Results.Nets.BinSupportOfCommuting
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
+import CftAnyons.Results.Nets.DecoupledRepresentation
+import CftAnyons.Results.Nets.DecoupledRepresentation.Gluing
 import CftAnyons.Results.Nets.DiffeoUnitaries
 import CftAnyons.Results.Nets.ExpectationBasis
 import CftAnyons.Results.Nets.ExponentialAlgebraRules
