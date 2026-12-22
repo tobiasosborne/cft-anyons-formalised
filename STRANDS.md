@@ -453,7 +453,9 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
 
 - (20:15) **After the headline theorem (Tobias: yes to all three).** Three studies run, no Lean in the library before a ruling:
   - *literature*: is "finite two-interval index gives conjugates, without covariance" known? Report to
-    `audits/2026-12-22-conjugates-from-index-literature.md`. Until then nobody calls the argument new. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3Ab6ef5761-ea19-4c90-8c1d-29b2ccd45c80`.
+    `audits/2026-12-22-conjugates-from-index-literature.md`. Answer (20:50): not found stated without PCT, but the proofs of KLM give it with
+    a page of additions (`audits/2026-12-22-klm-without-pct.md`). Say "adapts KLM, without PCT and without covariance", never "new method".
+    By-product on paper: an index bound for ONE pair of arcs implies it for all; make it a module when an example needs it. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3Ab6ef5761-ea19-4c90-8c1d-29b2ccd45c80`.
   - *sectors*: plan for the chiral theorem with all sectors at punctures, L49 §1 or L68 at upstream 9e443a7, to `briefs/l68.md`, with an
     independent reader. The upstream owner confirms both rows are current, with no known gap. A second star enters `roadmap.toml` after
     the ruling. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A58091425-9147-49ca-90cd-58f9eb27efdc`.
