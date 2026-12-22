@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Elaborates the drafts Hamiltonian.lean, Model.lean, Clauses.lean of this folder in this order, or only
+# Elaborates the drafts Hamiltonian.lean, Model.lean, Clauses.lean, Assembly.lean of this folder in this order, or only
 # the ones named. The compiled files go to scratch/sector-definitions/, nothing enters the library.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 out="$PWD/scratch/sector-definitions"; src="$PWD/modules/sector-definitions"; mkdir -p "$out"
-[ $# -gt 0 ] || set -- Hamiltonian Model Clauses
+[ $# -gt 0 ] || set -- Hamiltonian Model Clauses Assembly
 cd lean
 for f in "$@"; do
   echo "== $f"
