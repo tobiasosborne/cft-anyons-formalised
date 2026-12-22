@@ -1,0 +1,135 @@
+id = "lattice-representatives"
+title = "Lattice representatives of the local observables"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.LatticeRepresentatives"
+prover = ""
+reviewer = ""
+notes = '''L42 (2): the representatives of an observable in the arc I_0 lie in any arc I that contains I_0 compactly, for the operator and its adjoint, with the bound of the norm. Needs the definition stage-observables, not the tower theorem.'''
+
+[[input]]
+kind = "module"
+name = "run"
+ref = "lattice-arcs.run"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {r l M : ℕ} [NeZero M]
+    (h : r + l = M) (j : ZMod M) (hr : 0 < r) (hrM : r < M) {I : ProperArc}
+    (hI : cellArc M r j hr hrM ≤ I) : stageArc Y Y' h j ≤ latticeArc Y Y' M I'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "clock-group-code.isometry"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {n R m d : ℕ} [NeZero n] (hR : 0 < R)
+    {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b) :
+    adjoint (siteCode b) ∘L siteCode b = 1'''
+
+[[input]]
+kind = "module"
+name = "lift"
+ref = "site-spin-lift.lift"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n R m d r l : ℕ} [NeZero n]
+    [NeZero (n * (R * m))] (hR : 0 < R) {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)}
+    (hb : IsUnitCopies b) (hr : r < n) (h : R * m * r + l = n * (R * m)) (j : ℤ)
+    (O : SpinWords n d →L[ℂ] SpinWords n d)
+    (hO : IsBinSupportedOn (spinWordBasis n d) (cyclicArc n r (j : ZMod n) : Set (ZMod n)) O) :
+    ∃ x ∈ stageArc Y Y' h ((((R * m : ℕ) : ℤ) * j : ℤ) : ZMod (n * (R * m))), ‖x‖ ≤ ‖O‖ ∧
+      stageProjection Y _ x ∘L siteCode b = siteCode b ∘L O ∧
+      stageProjection Y _ (star x) ∘L siteCode b = siteCode b ∘L adjoint O'''
+
+[[input]]
+kind = "module"
+name = "arcs"
+ref = "ring-of-blocks.arcs"
+type = '''{N a m : ℕ} [NeZero N] [NeZero (N * m)] (j : ℤ) (ha : 0 < a) (haN : a < N)
+    (ham : 0 < a * m) (haNm : a * m < N * m) :
+    cellArc (N * m) (a * m) ((j * m : ℤ) : ZMod (N * m)) ham haNm = cellArc N a (j : ZMod N) ha haN'''
+
+[[input]]
+kind = "definition"
+ref = "stage-observables"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "lattice-arc"
+
+[[input]]
+kind = "definition"
+ref = "site-code"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[output]]
+name = "represents"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    {R m : ℕ → ℕ} [∀ k, NeZero (R k)] [∀ k, NeZero (m k)]
+    {b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y (m k))} (hb : ∀ k, IsUnitCopies (b k))
+    (S : StageTower (fun k ↦ NeutralRing C Y (T.n k * (R k * m k))) H)
+    (α : ∀ k, StageAlgebra C Y (T.n k * (R k * m k)) →⋆ₐ[ℂ]
+      StageAlgebra C Y (T.n (k + 1) * (R (k + 1) * m (k + 1))))
+    (hα : ∀ k, Function.Injective (α k))
+    (hV : ∀ k a, stageProjection Y _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+      (S.V k).toContinuousLinearMap ∘L stageProjection Y _ a)
+    (hΛ : ∀ k, S.Λ k = siteCode (b k) ∘L T.T k) (L : (stageObservables S α hα hV).Local)
+    (hL : ∀ k I, L.arc k I = latticeArc Y Y' (T.n k * (R k * m k)) I) : L.Represents A'''
+statement = '''Let $T$ be a finite spin tower for the net $A$, with numbers $R_k,m_k>0$ and orthonormal copies $b_k$ of the unit in $Y^{\otimes m_k}$. Every stage tower with comparison maps $\SCode{b_k}T_k$ and an observable tower as in \dref{stage-observables}, with a local structure whose algebras are $\LatArc{n_kR_km_k}{I}$, has local representatives of $A$ (\dref{local-representatives}).'''
+lean = "CategoryTheory.Center.represents_latticeArc"
