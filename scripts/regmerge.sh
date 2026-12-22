@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# usage: CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH CHECKED_SHA "LEAN BY" MODULE...
+# usage: CHECKER="Claude Opus 5.6" scripts/regmerge.sh BRANCH CHECKED_SHA "LEAN BY" MODULE...
 # After the statement check (briefs/orchestrator.md): bring the branch up to main (scripts/premerge.sh), mark
 # the modules verified on the branch with `statements_checked = "CHECKER, date, CHECKED_SHA"`, merge the branch
 # through the Lean gate (scripts/merge-lean.sh, about eight minutes) and land the derived files, all under the
@@ -41,7 +41,7 @@ python3 -B scripts/db.py build >/dev/null
 out=$(python3 -B scripts/db.py check || true); echo "$out" | tail -4
 echo "$out" | grep -q ': ok$' || { echo "db check failed on the branch"; git checkout -q -- .; exit 1; }
 git checkout -q -- dag.md tex/macros.tex tex/all.tex
-git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.5 <noreply@anthropic.com>}"
+git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}"
 cd "$ROOT"
 scripts/merge-lean.sh "$branch"
 paths=""; for m in "$@"; do paths="$paths modules/$m"; done

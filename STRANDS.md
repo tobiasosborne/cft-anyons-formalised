@@ -19,7 +19,7 @@ Rules for all strands.
 - **Waves of orchestrators (Tobias, 2026-12-21).** The advisor starts Opus orchestrators in waves. Each has one
   tranche and a number of worker slots, both named in its task, and it checks statements, merges and lands itself.
   This replaces the rule of two subagents for the whole project (2026-12-19) and the running without orchestrators.
-- **Quota.** Workers are GPT-6.2 Sol while Codex is behind its pace, and Claude Opus 5.5 while Claude is behind its
+- **Quota.** Workers are GPT-6.2 Sol while Codex is behind its pace, and Claude Opus 5.6 while Claude is behind its
   pace; read `python3 scripts/pace.py` before every dispatch and do not go beyond pace. No Gemini (Tobias,
   2026-12-20). Muse Wonder Full is one shared seat: ask the advisor. No Fable workers, and Astra only with the
   advisor's agreement. Opus may review Opus, because Lean is the final reviewer. Upstream draws on the same quota.
@@ -248,6 +248,26 @@ file of `arc-lifts`. Working pattern of the last half hour, to keep: interfaces 
 checked by the orchestrator, Lean by Sol, the orchestrator only judges, checks statements and merges. Lean proofs of
 modules this size came back within ten minutes, so the Claude pace line, not the provers, set the speed. Open
 question to Tobias: whether GPT-6.2 Sol may orchestrate tranches while Claude is at pace.
+
+**2026-12-22, 08:30: wave 3 (Tobias: only Claude Opus 5.6 workers, until Claude is at pace, then stop).** Every
+orchestrator, prover, reviewer and Lean worker is Claude Opus 5.6; no Sol, Muse, Gemini or Astra today. Claude weekly
+was at 85% used and 94.8% elapsed at the start. The window resets at 17:00, so nothing runs past that.
+
+Pace rule for today, on the Claude weekly gap of `scripts/pace.py`. More than 3 points under pace: work freely within
+your slots. Between 3 and 1.5 under: start only what finishes a module already in Lean or in review. Less than 1.5
+under: dispatch nothing, land what is finished, leave the rest `open`, `draft` or `accepted`, report and stop.
+
+| Tranche | Slots | Database files | Work, in order |
+|---|---|---|---|
+| clock | 2 | `unit-code.toml` | `neutral-ring-schedule` and `neutral-spin-heat-bound` at once; the other groups of the `neutral-ring-heat` proposal after its review and ruling |
+| bank | 2 | `bank.toml` | `angular-collars`, then the interface of `refinement-step` |
+| nets | 2 | `circle-nets.toml`, truths `nets.toml` | Layer B step 2: the five definitions (review, ruling), `two-copy-transition`, the diffeomorphisms of `d4.md`. Steps 3 and 4 stay closed |
+| cylinder | 2 | `cylinder.toml` (new) | the net on the cylinder with its hypotheses (review, ruling), `cylinder-generation` |
+| audit | 0 | none | the weekly audit, `audits/2026-12-22.md` |
+
+A definition that another tranche will use, or that states a hypothesis on the supplied net, still gets one independent
+review and the ruling of the advisor before a module rests on it. The orchestrator starts that review itself and sends
+the advisor the report with its recommendation. The two standing approvals of 2026-12-21 hold.
 
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the

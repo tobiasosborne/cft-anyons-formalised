@@ -41,6 +41,6 @@ fi
 python3 -B scripts/db.py build >/dev/null
 out=$(python3 -B scripts/db.py check || true); echo "$out" | tail -3
 echo "$out" | grep -q ': ok$' || { echo "db check failed on the branch"; exit 1; }
-if [ -n "$(git status --porcelain | grep -v "^?? .claude/")" ]; then git add -A dag.md tex/macros.tex tex/all.tex; git commit -q -m "Rebuild generated files after merging main" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.5 <noreply@anthropic.com>}"; fi
+if [ -n "$(git status --porcelain | grep -v "^?? .claude/")" ]; then git add -A dag.md tex/macros.tex tex/all.tex; git commit -q -m "Rebuild generated files after merging main" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}"; fi
 git status --short | head -5
 git log --oneline -3

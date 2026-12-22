@@ -28,7 +28,7 @@ git --work-tree="$tmp/tree" add -- $derived
 tree=$(git write-tree); old=$(git rev-parse HEAD)
 [ "$tree" != "$(git rev-parse 'HEAD^{tree}')" ] || { echo "land.sh: nothing to commit"; exit 0; }
 new=$(git commit-tree "$tree" -p "$old" -m "$msg" \
-  -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.5 <noreply@anthropic.com>}")
+  -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}")
 unset GIT_INDEX_FILE
 git update-ref -m "land: $msg" refs/heads/main "$new" "$old"
 git reset -q                      # the index follows HEAD, working files stay as they are

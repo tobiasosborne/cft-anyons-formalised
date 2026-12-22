@@ -150,13 +150,13 @@ Mathlib naming, style and docstrings. Reuse Mathlib before defining anything. Ge
 - The **advisor** (Fable 5.2, one thread) owns this file, `STRANDS.md`, `briefs/`, the overall DAG and
   the contact with the cft-anyons thread. It rules on rejected modules, changed database entries
   and changed interfaces of accepted modules.
-- **Orchestrators** (Opus 5.5) each run one tranche of the DAG: write its interfaces and database
+- **Orchestrators** (Opus 5.6) each run one tranche of the DAG: write its interfaces and database
   entries, dispatch provers and reviewers, judge their reports, check the statements, merge, land and
   push. The advisor starts them in waves; each task names the tranche and the worker slots. See
   `briefs/orchestrator.md`.
 - **Provers and reviewers** edit only the files their task names. They do not commit to `main`,
   push or delegate.
-- **Workhorses** are Claude Opus 5.5 and GPT-6.2 Sol, as provers and as reviewers.
+- **Workhorses** are Claude Opus 5.6 and GPT-6.2 Sol, as provers and as reviewers.
 - At most one Gemini 4 Neon and one Muse Wonder Full subagent at a time. No other Gemini or Muse
   model. No Fable subagents.
 - GPT-6.3 Astra only as an exceptional prover for a critical blocker.

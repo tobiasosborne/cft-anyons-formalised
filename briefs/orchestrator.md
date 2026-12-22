@@ -28,7 +28,7 @@ where most of the value and most of the risk sits.
    dispatch a Lean prover in its own worktree (`briefs/lean-prover.md`, `isolation: "worktree"`).
    If the inputs exist only as statements, wait.
 6. **Statement check.** You do this yourself, see below. Then merge:
-   `CHECKER="Claude Opus 5.5" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` brings the branch up to main
+   `CHECKER="Claude Opus 5.6" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` brings the branch up to main
    (`scripts/premerge.sh`), marks the modules verified with `statements_checked`, runs the Lean gate through
    `scripts/merge-lean.sh` (about eight minutes) and lands, all under the landing lock. Other orchestrators
    merge too, so yours may wait: run it in the background with a timeout of thirty minutes, send the output to
@@ -91,7 +91,7 @@ each output say what the interface says? A theorem may be more general, never we
 - new instances that compete with existing ones
 - an interface clause that is proved only under a name the interface does not give
 
-Then write one line in `module.toml`: `statements_checked = "Claude Opus 5.5, 2026-12-17, 72f3843"`.
+Then write one line in `module.toml`: `statements_checked = "Claude Opus 5.6, 2026-12-22, 72f3843"`.
 
 ## Dispatching
 
@@ -103,7 +103,7 @@ it. Ask for a reply of at most ten lines.
 Models, see the quota rule in `STRANDS.md`:
 
 - GPT-6.2 Sol (`providerInstanceId: "codex"`, `model: "gpt-6.2-sol"`, `options: {"reasoningEffort": "high"}`) and
-  Claude Opus 5.5 (`"claudeAgent"`, `"claude-opus-5-5"`, `{"effort": "high"}`) are the workhorses, as provers,
+  Claude Opus 5.6 (`"claudeAgent"`, `"claude-opus-5-6"`, `{"effort": "high"}`) are the workhorses, as provers,
   reviewers and Lean provers. Take the one whose quota is further behind pace. The reviewer may be the same model
   as the prover.
 - Do not put the owner's name, e-mail or home directory into a task for Sol: say "the repository of the current
