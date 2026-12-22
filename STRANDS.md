@@ -424,6 +424,10 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   rigidity-from-charge-cancellation is verified. No bridge from the index and no light translations module for now
   (modules/uniform-inverse/bridges.md §4). Possible later, not started: split-from-one-pair, two-interval-rigidity.
 
+- (18:58) Truth `trace-class-implies-split` was false as stated: the constant diagonal net on ℂ² has finite trace and no split. It
+  gets uniqueness of the vacuum and a new source (Corollary 6.4 of math-ph/0603083). No Lean type is affected. hypotheses has every
+  truth about nets tested against that net and the trivial net.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
