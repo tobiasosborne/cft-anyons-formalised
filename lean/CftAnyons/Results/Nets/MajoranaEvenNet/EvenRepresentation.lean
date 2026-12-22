@@ -54,8 +54,10 @@ private theorem exists_even_basis {ι : Type*} (b : HilbertBasis (Finset ι) ℂ
 /-- A strongly continuous unitary representation `u` of a group on the one-particle space in which a
 central element `z` acts by `-1` gives a strongly continuous unitary representation `W` on the even
 part. It is trivial on `z`, fixes the vacuum, maps the even algebra of a set `V` onto the even
-algebra of `u g '' V`, and is diagonal in the occupation basis if `u` is diagonal. This is the
-operator part of `module: majorana-even-net.net`. -/
+algebra of `u g '' V`, and is diagonal in the occupation basis if `u` is diagonal. `W g` is the
+restriction of every operator `T` on `F` that fixes the vacuum and intertwines the field with `u g`.
+The second quantisation of `u g` is such an operator, and the only one. This is the operator part of
+`module: majorana-even-net.net`. -/
 theorem IsEvenPart.exists_representation (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {G ι : Type*} [Group G] [TopologicalSpace G] (e : HilbertBasis ι ℂ h)
     (u : G →* unitary (h →L[ℂ] h)) (hu : ∀ f, Continuous fun g ↦ (u g : h →L[ℂ] h) f)
@@ -66,8 +68,10 @@ theorem IsEvenPart.exists_representation (hc : IsFockRep c Ω) (hj : IsEvenPart 
       (∀ (g : G) (V : Set h),
         (fun T : H →L[ℂ] H ↦ (W g : H →L[ℂ] H) * T * (W g⁻¹ : H →L[ℂ] H)) ''
           (evenAlgebra c j V : Set (H →L[ℂ] H)) = evenAlgebra c j ((u g : h →L[ℂ] h) '' V)) ∧
-      ∀ (g : G) (w : ι → ℂ), (∀ i, (u g : h →L[ℂ] h) (e i) = w i • e i) →
-        ∀ S, (W g : H →L[ℂ] H) (b S) = (∏ i ∈ S.1, w i) • b S := by
+      (∀ (g : G) (w : ι → ℂ), (∀ i, (u g : h →L[ℂ] h) (e i) = w i • e i) →
+        ∀ S, (W g : H →L[ℂ] H) (b S) = (∏ i ∈ S.1, w i) • b S) ∧
+      ∀ (g : G) (T : F →L[ℂ] F), T Ω = Ω → (∀ f, T * c f = c ((u g : h →L[ℂ] h) f) * T) →
+        ∀ x, j ((W g : H →L[ℂ] H) x) = T (j x) := by
   obtain ⟨Γ, hΓ, hΓc⟩ := hc.exists_unitary
   obtain ⟨B, hB, hBj, hBu⟩ := hc.exists_occupation_basis e
   obtain ⟨b, hb⟩ := exists_even_basis B (hBj j hj)
@@ -90,7 +94,7 @@ theorem IsEvenPart.exists_representation (hc : IsFockRep c Ω) (hj : IsEvenPart 
   have hW (g : G) (x : H) : j ((W g : H →L[ℂ] H) x) = (Γ (u g) : F →L[ℂ] F) (j x) := hR g x
   have hbΩ : j (b ⟨∅, by simp⟩) = Ω := (hb _).trans hB
   refine ⟨W, b, ?_, fun ξ ↦ ?_, hbΩ, fun g ↦ j.injective ?_, fun g V ↦ ?_,
-    fun g w hw S ↦ j.injective ?_⟩
+    fun g w hw S ↦ j.injective ?_, fun g T hT hTc x ↦ ?_⟩
   · refine Subtype.ext (ContinuousLinearMap.ext fun x ↦ j.injective ?_)
     exact (hW z x).trans ((hP (j x)).mp ⟨x, rfl⟩)
   · rw [j.isometry.isEmbedding.continuous_iff]
@@ -105,5 +109,7 @@ theorem IsEvenPart.exists_representation (hc : IsFockRep c Ω) (hj : IsEvenPart 
     rfl
   · rw [hW, hb, map_smul, hb]
     exact hBu (u g : h →L[ℂ] h).toLinearMap w _ hw (hΓ (u g)).1 (hΓ (u g)).2 S
+  · rw [hW, hc.ext_of_intertwine ((hΓ (u g)).1.trans hT.symm) (fun f ↦ c ((u g : h →L[ℂ] h) f))
+      (fun f ↦ DFunLike.congr_fun ((hΓ (u g)).2 f)) fun f ↦ DFunLike.congr_fun (hTc f)]
 
 end CftAnyons

@@ -1,0 +1,132 @@
+id = "odd-part-rules"
+title = "The odd part of a Fock representation as a representation of the even algebra"
+kind = "proposition"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.OddPartRules"
+notes = '''No upstream row. Part of the example of briefs/l68.md, §9 ruling 5, the part without arcs. For a unit vector g the field c(g) is a self-adjoint unitary that exchanges the even and the odd part.
+Suggested proof of commutant: for a unit vector f put Z = c(f)Sc(f). From c(f)c(g)S = Sc(f)c(g), multiplied by c(f) from the left and by c(g) from the right, Z does not depend on f. So S + Z commutes with every c(f) and is a scalar by irreducibility,
+and P(S − Z) commutes with every c(f) and is a scalar too. If h = 0, then every operator commutes with all c(f) = 0.
+Suggested proof of transport: c(g) anticommutes with c(f) for f in W, so it commutes with c(f)c(f'). With g and g' the operator VV'^{-1} is the restriction of c(g)c(g') to the even part, an element of the even algebra of {g, g'}, which commutes with that of W by even-algebra-rules.commute.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "odd_part"
+ref = "even-algebra-rules.odd_part"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {H₁ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁] {j₁ : H₁ →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) (f g : h) (x : H₁) :
+    c f (c g (j₁ x)) ∈ Set.range j₁ ∧ c f (j₁ x) ∈ Set.range j ∧ ∀ y, c f (j y) ∈ Set.range j₁'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "even-algebra-rules.commute"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h}
+    (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) :
+    ∀ a ∈ evenAlgebra c j V, ∀ b ∈ evenAlgebra c j W, Commute a b'''
+
+[[output]]
+name = "commutant"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
+    (hS : ∀ f g, Commute S (c f * c g)) : ∃ z w : ℂ, S = z • 1 + w • P'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $P\in\BH{F}$ with $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f\in h$. If $S\in\BH{F}$ commutes with $c(f)c(g)$ for all $f,g\in h$, then $S=z\one+wP$ for some $z,w\in\CC$.'''
+lean = "CftAnyons.IsFockRep.exists_eq_smul_add_smul_parity"
+
+[[output]]
+name = "charge"
+type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {g : h} (hg : ‖g‖ = 1) :
+    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ x, j (V x) = c g (j₁ x)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part} and $j_1\colon K\to F$ a linear isometry of a complex Hilbert space $K$ onto the orthogonal complement of $j(H)$. Let $g\in h$ be a unit vector. There is a complex-linear isometry $V$ of $K$ onto $H$ with $jVx=c(g)j_1x$ for all $x\in K$.'''
+lean = "CftAnyons.IsEvenPart.exists_oddEquiv"
+
+[[output]]
+name = "transport"
+type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F} {W : Set h} {g : h}
+    (hg : ∀ f ∈ W, (inner ℂ f g).re = 0) {V : K ≃ₗᵢ[ℂ] H} (hV : ∀ x, j (V x) = c g (j₁ x)) :
+    (∀ f ∈ W, ∀ f' ∈ W, ∀ x,
+      j₁ (V.symm (adjoint j.toContinuousLinearMap (c f (c f' (j (V x)))))) = c f (c f' (j₁ x))) ∧
+    ∀ g' : h, (∀ f ∈ W, (inner ℂ f g').re = 0) → ∀ V' : K ≃ₗᵢ[ℂ] H, (∀ x, j (V' x) = c g' (j₁ x)) →
+      ∀ a ∈ evenAlgebra c j W, ∀ x, V.symm (a (V x)) = V'.symm (a (V' x))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part}, $j_1\colon K\to F$ a linear isometry of complex Hilbert spaces, $W\subseteq h$ and $g\in h$ with $\RePart\ip{f}{g}=0$ for all $f\in W$. Let $V$ be a complex-linear isometry of $K$ onto $H$ with $jV=c(g)j_1$.
+
+(a) $j_1V^{-1}\adj{j}c(f)c(f')jV=c(f)c(f')j_1$ for all $f,f'\in W$.
+
+(b) Let also $g'\in h$ with $\RePart\ip{f}{g'}=0$ for all $f\in W$, and let $V'$ be a complex-linear isometry of $K$ onto $H$ with $jV'=c(g')j_1$. Then $V^{-1}aV=V'^{-1}aV'$ for every $a\in\EvenAlg{c}{W}$ \dref{even-algebra}.'''
+lean = "CftAnyons.IsEvenPart.oddEquiv_symm_apply"

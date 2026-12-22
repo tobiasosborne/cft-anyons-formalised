@@ -1,0 +1,227 @@
+id = "sector-clock-moves"
+title = "The rows of the ring selector as isometries between word sectors"
+kind = "proposition"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "7159a41af7498c11eeadbe7814dfd2d1a598fae7660e3b9703b74e49caf405f3"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/annular-selector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorClockMoves"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''Second part of the chart of the ring Hamiltonian (sector-clock-chart). A row reads the pair of cells of a move with the letters of its source and of its target. For the three moves of the probe the data of the source pair and of the target pair correspond one to one, and k_mu is an isometry of objects, so the source is carried isometrically into the target. For the two collecting moves k_mu is an identity and the target pair allows fewer data (sparse prefixes, sparse-clock-payload), so the target is carried isometrically into the source. The gate is applied by the arc operator at the cell j, so probe-seam.emit, step and wrap apply to it directly. All words, legal or not.
+Proof idea. By object-word-window.window a word vector is U^j of its pair of letters at the cell j tensor the other letters. Abstract core without letters: two finite families of orthonormal copies, a partial matching of payloads and a morphism k. The squared norm is the sum of the squared norms of the readings; compare components. The number of registers is fixed by the letter, so equal data determine the payloads. For collect and extend the prefix of a sparse prefix is a sparse prefix, so every target payload has a source payload; a source payload without a target payload contributes the norm of t g_x on both sides.'''
+
+[[input]]
+kind = "module"
+name = "window"
+ref = "object-word-window.window"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) {k n M : ℕ} [NeZero M] (h : k + n = M) (j : ℤ) (A : Fin M → C) :
+    let l : Fin k → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.castAdd n i))
+    let r : Fin n → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.natAdd k i))
+    ∃ Ψ : (z.1 ⟶ wordObj M A) ≃ₗ[ℂ]
+        (z.1 ⟶ wordObj k (fun i ↦ A (l i)) ⊗ wordObj n fun i ↦ A (r i)),
+      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g),
+        traceForm a' (Ψ f) (Ψ g) = traceForm a' f g) ∧
+      ∀ (X X' : C) [ExactPairing X X'] [IsStandard X X'] (v : ∀ i, A i ⟶ X) (f),
+        f ≫ objectWord M v = (ringRotation z X X' M ^ j)
+          (Ψ f ≫ (objectWord k (fun i ↦ v (l i)) ⊗ₘ objectWord n fun i ↦ v (r i)) ≫
+            (tensorPowIso X h).hom)'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "ring-rotation-power.isometry"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
+  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "hom-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "object-word"
+
+[[input]]
+kind = "definition"
+ref = "word-object"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "letter-pair"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter-forget"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "pair-data"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-kind"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-target"
+
+[[input]]
+kind = "definition"
+ref = "move-isometry"
+
+[[input]]
+kind = "definition"
+ref = "move-gate"
+
+[[input]]
+kind = "definition"
+ref = "word-sector"
+
+[[input]]
+kind = "definition"
+ref = "read-pair"
+
+[[input]]
+kind = "definition"
+ref = "row-space"
+
+[[input]]
+kind = "definition"
+ref = "row-source"
+
+[[input]]
+kind = "definition"
+ref = "row-target"
+
+[[output]]
+name = "rows_probe"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (e : MoveEdge Q (n * R)) (q : Q)
+    (he : e.kind = .emit q ∨ e.kind = .carry q ∨ e.kind = .absorb q) :
+    ∃ G : wordSector z a' X v e.src →ₗᵢ[ℂ] wordSector z a' X v e.tgt,
+      (∀ ψ, (G ψ : RingSpace z a' X (n * R)) =
+        arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (moveGate v e.kind)
+          (ψ : RingSpace z a' X (n * R))) ∧
+      ∀ ψ φ (t : ℂ), ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ = ‖φ - t • G ψ‖'''
+statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $V$ a finite set of data and $v_l$ letters in $X$ with the objects of a set $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}). Let $\epsilon\colon w\to w'$ be a move edge (\dref{clock-move-edge}) at the cell $j$ of the kind $\mu$ (\dref{clock-move-edge-kind}), between words that need not be legal, and $\mu$ emit$_q$, carry$_q$ or absorb$_q$ for some $q$. Let $\alpha$ and $\beta$ be the source part and the target part of its row (\dref{row-source}, \dref{row-target}), on the sectors (\dref{word-sector}) of $w$ and $w'$, and $T_\mu$ the gate of the move (\dref{move-gate}). The arc operator $(T_\mu)_{[j]}$ (\dref{arc-operator}) restricts to an isometry $G\colon\mathcal K_w\to\mathcal K_{w'}$, and $\norm{\beta\varphi-t\,\alpha\psi}=\norm{\varphi-t\,G\psi}$ for all $\psi\in\mathcal K_w$, $\varphi\in\mathcal K_{w'}$ and $t\in\CC$.'''
+lean = "CategoryTheory.Center.rowTarget_sub_rowSource_probe"
+
+[[output]]
+name = "rows_collect"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (e : MoveEdge Q (n * R)) (q : Q)
+    (he : (∃ hn, e.kind = .collect q hn) ∨ ∃ i hi hn, e.kind = .extend q i hi hn) :
+    ∃ G : wordSector z a' X v e.tgt →ₗᵢ[ℂ] wordSector z a' X v e.src,
+      (∀ φ, (G φ : RingSpace z a' X (n * R)) =
+        arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (moveGate v e.kind)†
+          (φ : RingSpace z a' X (n * R))) ∧
+      ∀ ψ φ (t : ℂ), ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ = ‖G φ - t • ψ‖'''
+statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $V$ a finite set of data and $v_l$ letters in $X$ with the objects of a set $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}). Let $\epsilon\colon w\to w'$ be a move edge (\dref{clock-move-edge}) at the cell $j$ of the kind $\mu$ (\dref{clock-move-edge-kind}), between words that need not be legal, and $\mu$ collect$_q$ or extend$_{q,i}$ for some $q$ and $i$. Let $\alpha$ and $\beta$ be the source part and the target part of its row (\dref{row-source}, \dref{row-target}), on the sectors (\dref{word-sector}) of $w$ and $w'$, and $T_\mu$ the gate of the move (\dref{move-gate}). The arc operator $(\adj{T_\mu})_{[j]}$ (\dref{arc-operator}) restricts to an isometry $G\colon\mathcal K_{w'}\to\mathcal K_w$, and $\norm{\beta\varphi-t\,\alpha\psi}=\norm{G\varphi-t\,\psi}$ for all $\psi\in\mathcal K_w$, $\varphi\in\mathcal K_{w'}$ and $t\in\CC$.'''
+lean = "CategoryTheory.Center.rowTarget_sub_rowSource_collect"
