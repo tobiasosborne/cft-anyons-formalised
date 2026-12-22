@@ -15,9 +15,9 @@ public import CftAnyons.Defs.TwoCopyTransition
 # Rational vacuum nets
 
 The hypotheses of the uniform inverse theorem on the supplied vacuum net, chiral or at time zero,
-collected in one structure. One of the fields is the conclusion of a theorem of the literature on
-the nets of the theorem. The docstring of the structure says which. The trivial net on `ℂ` satisfies
-all fields together.
+collected in one structure. One of the fields, `rigid`, is not a hypothesis of L94. Nets with finite
+two-interval index in its place are `IsCompletelyRationalVacuumNet`, and they are rational vacuum
+nets. The trivial net on `ℂ` satisfies all fields together.
 -/
 
 @[expose] public section
@@ -36,9 +36,12 @@ The field `split` is the split property as the literature and L94 state it. The 
 the spatial split, which follows from it and the other fields
 (`CircleNet.HasSplitProperty.hasSpatialSplit`).
 
-The field `rigid` is not a hypothesis of L94. It is the conclusion of a theorem on the nets of L94,
-which derives it from complete rationality. That derivation uses the positive-energy structure of
-the source and is on paper only. Under the other fields `rigid` is equivalent to
+The field `rigid` is not a hypothesis of L94, which assumes finite two-interval index. Under the
+other fields the index implies `rigid`: `IsCompletelyRationalVacuumNet.isRationalVacuumNet`, by
+`CircleNet.HasFiniteTwoIntervalIndex.hasChargeCancellation`. The proof uses no positive energy and
+no theorem of the literature. The converse is not claimed.
+
+Under the other fields `rigid` is equivalent to
 `CircleNet.HasLocalRigidity`, the longer property that the constructions use
 (`CircleNet.hasLocalRigidity_iff_hasChargeCancellation`), so the short form assumes neither more nor
 less.
@@ -68,7 +71,7 @@ structure IsRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[�
   /-- The net has the split property: between the algebras of nested arcs lies a type I factor. -/
   split : A.HasSplitProperty
   /-- The net has charge cancellation: every transportable localised endomorphism has a one-sided
-  conjugate. For the nets of L94 this is the conclusion of a theorem, from complete rationality. -/
+  conjugate. Under the other fields it follows from finite two-interval index. -/
   rigid : A.HasChargeCancellation
 
 private theorem extendedTraceNorm_one_le_one : extendedTraceNorm (1 : ℂ →L[ℂ] ℂ) ≤ 1 := by
