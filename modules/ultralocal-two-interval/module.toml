@@ -1,0 +1,276 @@
+id = "ultralocal-two-interval"
+title = "The ultralocal net is completely rational with two-interval index one"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.UltralocalTwoInterval"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''Helper without an upstream row, by order of the advisor (2026-12-22). A consistency check: the conditions of completely-rational-vacuum-net, with finite two-interval index, hold together outside dimension one, with non-commutative arc algebras.
+Completely rational is meant in the sense of the database, without Möbius covariance with positive energy. The net is not a conformal field theory: type I arc algebras, a vacuum that is not cyclic for them. It is no evidence for the star, and its heat has nothing to do with a Hamiltonian.
+The two algebras of two arcs agree, so the example does not test the growth of the index or a nontrivial expectation in rigidity-from-finite-index. The step from the outside of the spanned interval is line-interval-duality and holds for every net with its hypotheses; the exponential algebras enter for the gap only.'''
+
+[[input]]
+kind = "module"
+name = "exponential_vectors_exists"
+ref = "exponential-vectors.exists"
+type = '''(K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] : ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H) (e : K → H), IsExponential e'''
+
+[[input]]
+kind = "module"
+name = "exponential_vectors_separable"
+ref = "exponential-vectors.separable"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    (he : IsExponential e) [TopologicalSpace.SeparableSpace K] :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "exponential_algebra_rules_commutant"
+ref = "exponential-algebra-rules.commutant"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) : (expAlgebra e P).commutant = expAlgebra e (1 - P)'''
+
+[[input]]
+kind = "module"
+name = "exponential_algebra_rules_add"
+ref = "exponential-algebra-rules.add"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P Q : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (hPQ : P * Q = 0) :
+    (expAlgebra e (P + Q) : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      ((expAlgebra e P : Set (H →L[ℂ] H)) ∪ expAlgebra e Q))'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_projection"
+ref = "arc-projection-rules.projection"
+type = '''(I : ProperArc) : IsStarProjection (arcProjection I)'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_mono"
+ref = "arc-projection-rules.mono"
+type = '''{I J : ProperArc} (h : I ≤ J) :
+    arcProjection J * arcProjection I = arcProjection I'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_disjoint"
+ref = "arc-projection-rules.disjoint"
+type = '''{I J : ProperArc}
+    (h : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ))) :
+    arcProjection I * arcProjection J = 0'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_diff_singleton"
+ref = "arc-projection-rules.diff_singleton"
+type = '''{I I₁ I₂ : ProperArc} {p : OnePoint ℝ}
+    (h : (I : Set (OnePoint ℝ)) \ {p} = (I₁ : Set (OnePoint ℝ)) ∪ I₂) :
+    arcProjection I = arcProjection I₁ + arcProjection I₂ - arcProjection I₁ * arcProjection I₂'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_translations"
+ref = "arc-projection-rules.translations"
+type = ''': ∃ u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2), IsTurnTranslation u ∧
+    u 0 = 1 ∧ (∀ x y, u (x + y) = u x * u y) ∧ u 1 = 1 ∧
+    (∀ f, Continuous fun x ↦ (u x : TurnL2 →L[ℂ] TurnL2) f) ∧
+    ∀ (x : ℝ) (I : ProperArc),
+      (u x : TurnL2 →L[ℂ] TurnL2) * arcProjection I * star (u x : TurnL2 →L[ℂ] TurnL2) =
+        arcProjection (mobiusRot (2 * Real.pi * x) • I)'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_net_exists_exists"
+ref = "ultralocal-net-exists.exists"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {e : TurnL2 → H} (he : IsExponential e) :
+    ∃ A : CircleNet H, IsUltralocalNet e A'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_net_exists_haag"
+ref = "ultralocal-net-exists.haag"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_net_exists_additive"
+ref = "ultralocal-net-exists.additive"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.IsStronglyAdditive'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_net_exists_rotations"
+ref = "ultralocal-net-exists.rotations"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A)
+    {u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2)} (hu : IsTurnTranslation u) :
+    ∃ R : ℝ → unitary (H →L[ℂ] H), A.IsRotationCovariant R ∧
+      ∀ x f, (R x : H →L[ℂ] H) (e f) = e ((u x : TurnL2 →L[ℂ] TurnL2) f)'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_net_exists_noncommutative"
+ref = "ultralocal-net-exists.noncommutative"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) (I : ProperArc) :
+    ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "circle_net_consequences_inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "line_interval_duality_line_dual"
+ref = "line-interval-duality.line_dual"
+type = '''(A : CircleNet H) (hHaag : A.IsHaagDual) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous)
+    (a b : ℝ) (hab : a < b) :
+    Set.centralizer (A.algebras (ProperArc.ofIoo a b hab) : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer
+        (⋃ (c : ℝ) (d : ℝ) (hcd : c < d) (_ : Disjoint (Set.Ioo c d) (Set.Ioo a b)),
+          (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "split_arc_algebras_isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "rotation_heat_exists"
+ref = "rotation-heat.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) :
+    ∃ X : H →L[ℂ] H, NetDynamics A.vacuum R X'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_implementers_exists"
+ref = "ultralocal-implementers.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U'''
+
+[[input]]
+kind = "module"
+name = "ultralocal_example_split"
+ref = "ultralocal-example.split"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.HasSplitProperty'''
+
+[[input]]
+kind = "definition"
+ref = "ultralocal-net"
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "exponential-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-translation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[output]]
+name = "duality"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) {I J : ProperArc} (hI : I.IsBounded)
+    (hJ : J.IsBounded)
+    (hIJ : Disjoint (closure (I : Set (OnePoint ℝ))) (closure (J : Set (OnePoint ℝ)))) :
+    A.twoArcDual I J = A.twoArcAlgebra I J'''
+statement = '''Let $A$ be the ultralocal net of an exponential map \dref{ultralocal-net} and let $I,J$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then $\TwoArcDual{A}{I}{J}=\TwoArcAlg{A}{I}{J}$ (\dref{two-arc-dual}, \dref{two-arc-algebra}).'''
+lean = "CftAnyons.IsUltralocalNet.twoArcDual_eq"
+
+[[output]]
+name = "index"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.HasFiniteTwoIntervalIndex'''
+statement = '''The ultralocal net of an exponential map \dref{ultralocal-net} has finite two-interval index \dref{circle-net-finite-two-interval-index}.'''
+lean = "CftAnyons.IsUltralocalNet.hasFiniteTwoIntervalIndex"
+
+[[output]]
+name = "main"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+      ¬ FiniteDimensional ℂ H ∧ IsCompletelyRationalVacuumNet A R X ∧
+        ∀ I, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+statement = '''There are a complex Hilbert space $H$ that is not finite-dimensional, a net on the circle $A$ on $H$ \dref{circle-net}, unitaries $R(x)$, $x\in\RR$, and $X\in\BH{H}$ such that $(A,R,X)$ is a completely rational vacuum net \dref{completely-rational-vacuum-net} and for every proper arc $I$ there are $a,b\in A(I)$ with $ab\ne ba$. The net is not a conformal field theory.'''
+lean = "CftAnyons.exists_isCompletelyRationalVacuumNet_not_commute"
