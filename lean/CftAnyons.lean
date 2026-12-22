@@ -41,6 +41,7 @@ import CftAnyons.Defs.ClockPathChart
 import CftAnyons.Defs.ClockSelector
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
+import CftAnyons.Defs.CutCode
 import CftAnyons.Defs.CutLaw
 import CftAnyons.Defs.CutMoves
 import CftAnyons.Defs.CyclicArc
