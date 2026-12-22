@@ -1,0 +1,249 @@
+id = "sector-interval-algebras"
+title = "The joint interval algebras of the lattice models of a list of sectors"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "2d7722243207d6c13a279c55f07e2d722a4f844d06f4521e458ca73dbd59cd60"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Fusion.SectorIntervalAlgebras"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''J4 of tranche J (briefs/l68.md): the last clause of HasSectorClauses for every lattice model, L68 (5). The docstring in Lean says: the upper inclusion uses Haag duality of the vacuum and the vacuum entry o of the list; the lower inclusion holds for every arc. The three hypotheses on j, J, σ are the fields tendsto_emb, rep_emb and rep_step of sector-scaling-limit; heats and irreducibility are not used. In the main theorem the list is Option ι with K_none = H, π_none = id, the encodings F.T and V = 1 (ruling of the advisor of 2026-12-22). Dependence on ℓ only through the exterior comparison. Lean needs the definition files of D10 and D12.'''
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "diagonal-operators"
+
+[[input]]
+kind = "definition"
+ref = "eventual-support-algebra"
+
+[[input]]
+kind = "definition"
+ref = "exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "exterior-limit"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "idle-letters"
+
+[[input]]
+kind = "definition"
+ref = "joint-compression"
+
+[[input]]
+kind = "definition"
+ref = "lattice-arc"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "observable-carry"
+
+[[input]]
+kind = "definition"
+ref = "sector-model"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "short-arc"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "sum-representation"
+
+[[input]]
+kind = "definition"
+ref = "tower-exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "module"
+name = "eventual_support_algebra_locality"
+ref = "eventual-support-algebra.locality"
+type = '''StageTower.Observables.Local.commute_eventualSupport'''
+
+[[input]]
+kind = "module"
+name = "exterior_run_exists"
+ref = "exterior-run.exists"
+type = '''ProperArc.exists_exterior_run'''
+
+[[input]]
+kind = "module"
+name = "joint_compression_rules_contains"
+ref = "joint-compression-rules.contains"
+type = '''StageTower.Observables.Local.exists_eventualSupport_of_representatives'''
+
+[[input]]
+kind = "module"
+name = "joint_compression_rules_intertwines"
+ref = "joint-compression-rules.intertwines"
+type = '''StageTower.Observables.Local.exists_commute_eventualSupport_of_bounded'''
+
+[[input]]
+kind = "module"
+name = "lattice_arcs_le_run"
+ref = "lattice-arcs.le_run"
+type = '''CategoryTheory.Center.latticeArc_le_stageArc'''
+
+[[input]]
+kind = "module"
+name = "lattice_arcs_mono"
+ref = "lattice-arcs.mono"
+type = '''CategoryTheory.Center.latticeArc_mono'''
+
+[[input]]
+kind = "module"
+name = "mark_transfer_exists"
+ref = "mark-transfer.exists"
+type = '''CategoryTheory.Center.exists_markTransfer'''
+
+[[input]]
+kind = "module"
+name = "ring_of_blocks_arcs"
+ref = "ring-of-blocks.arcs"
+type = '''cellArc_mul'''
+
+[[input]]
+kind = "module"
+name = "sector_stage_tower_representatives"
+ref = "sector-stage-tower.representatives"
+type = '''CategoryTheory.Center.exists_sectorRepresentatives'''
+
+[[output]]
+name = "contains"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+    [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+    (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
+    {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : (fun s ↦ π s I a) ∈ 𝓛.jointCompression s₀ J σ I'''
+statement = '''Let $\cat C$ be a unitary fusion category (\dref{unitary-fusion-category}) and $Y$ an object with a standard solution (\dref{standard-solution}). Let $A$ be a net on the circle (\dref{circle-net}) on $H$ that is inner continuous (\dref{circle-net-inner-continuous}), $F$ a finite spin tower of $A$ (\dref{finite-spin-tower}) with $n_k$ bins and encodings $T_k$, and $S\ne\emptyset$ a finite set. For $s\in S$ let $\pi_{s,I}\colon\BH H\to\BH{K_s}$ be a locally normal family for $A$ on all proper arcs (\dref{locally-normal-family}), $T_{s,k}$ the encodings of finite spins of $\pi_s$ on $F$ with the spin $t_s$ (\dref{sector-spins}), and $\zeta_s$ punctures that match the spins (\dref{twist-matching}). Let a schedule (\dref{sector-schedule}) and a lattice model (\dref{sector-model}) for these data be given, with $\alpha_k$ on $\StAlg{M_k}$, comparisons $\Lambda_{s,k}=\ChSite{s,k}T_{s,k}$ and stage projections $\pi_{\zeta_s}$ (\dref{stage-puncture-projection}). For $s\in S$ let $G_s$ be a complex Hilbert space, $j_{s,k}$ isometries from the ring space of $M_k$ sites at $\zeta_s$ to $G_s$, $J_s\colon K_s\to G_s$ an isometry and $\sigma_{s,k}\colon\StAlg{M_k}\to\BH{G_s}$ unital star homomorphisms with $j_{s,k}\Lambda_{s,k}\xi\to J_s\xi$ for $\xi\in K_s$, $\sigma_{s,k}(x)j_{s,k}=j_{s,k}\pi_{\zeta_s}(x)$ and $\sigma_{s,k+1}\circ\alpha_k=\sigma_{s,k}$. For every proper arc $I$ and $a\in A(I)$ the family $(\pi_{s,I}(a))_{s\in S}$ is in the joint compression at $I$ (\dref{joint-compression}).'''
+lean = "CategoryTheory.Center.SectorModel.mem_jointCompression"
+
+[[output]]
+name = "equal"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+    [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+    (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
+    (hHD : A.IsHaagDual) {o : ι} (ho : Nonempty ((ζ o).obj.obj.1 ≅ 𝟙_ C)) (V : K o ≃ₗᵢ[ℂ] H)
+    (hV : ∀ I, ∀ a ∈ A.algebras I, ∀ ξ, V (π o I a ξ) = a (V ξ)) (hT : ∀ k ξ, (T o).T k ξ = F.T k (V ξ))
+    {ℓ : ℝ} (hℓ : ∀ s, s ≠ o → F.HasExteriorComparison (π s) (T s).T ℓ) (hI : I.IsShorterThan ℓ)
+    {B : ∀ s, K s →L[ℂ] K s} (hB : B ∈ 𝓛.jointCompression s₀ J σ I) :
+    ∃ a ∈ A.algebras I, B = fun s ↦ π s I a'''
+statement = '''Let $\cat C$ be a unitary fusion category (\dref{unitary-fusion-category}) and $Y$ an object with a standard solution (\dref{standard-solution}). Let $A$ be a net on the circle (\dref{circle-net}) on $H$ that is inner continuous (\dref{circle-net-inner-continuous}), $F$ a finite spin tower of $A$ (\dref{finite-spin-tower}) with $n_k$ bins and encodings $T_k$, and $S\ne\emptyset$ a finite set. For $s\in S$ let $\pi_{s,I}\colon\BH H\to\BH{K_s}$ be a locally normal family for $A$ on all proper arcs (\dref{locally-normal-family}), $T_{s,k}$ the encodings of finite spins of $\pi_s$ on $F$ with the spin $t_s$ (\dref{sector-spins}), and $\zeta_s$ punctures that match the spins (\dref{twist-matching}). Let a schedule (\dref{sector-schedule}) and a lattice model (\dref{sector-model}) for these data be given, with $\alpha_k$ on $\StAlg{M_k}$, comparisons $\Lambda_{s,k}=\ChSite{s,k}T_{s,k}$ and stage projections $\pi_{\zeta_s}$ (\dref{stage-puncture-projection}). For $s\in S$ let $G_s$ be a complex Hilbert space, $j_{s,k}$ isometries from the ring space of $M_k$ sites at $\zeta_s$ to $G_s$, $J_s\colon K_s\to G_s$ an isometry and $\sigma_{s,k}\colon\StAlg{M_k}\to\BH{G_s}$ unital star homomorphisms with $j_{s,k}\Lambda_{s,k}\xi\to J_s\xi$ for $\xi\in K_s$, $\sigma_{s,k}(x)j_{s,k}=j_{s,k}\pi_{\zeta_s}(x)$ and $\sigma_{s,k+1}\circ\alpha_k=\sigma_{s,k}$. Suppose moreover that $A$ is Haag dual (\dref{circle-net-haag-dual}), and that there are $o\in S$ with $F(\zeta_o)\cong\funit$ and a unitary $V\colon K_o\to H$ with $V\pi_{o,I}(a)=aV$ for all $I$ and $a\in A(I)$ and $T_{o,k}=T_kV$ for all $k$. Let $\ell\in\RR$, and for every $s\ne o$ let $(T_{s,k})$ have the exterior comparison on $F$ up to $\ell$ (\dref{tower-exterior-comparison}). If the proper arc $I$ is shorter than $\ell$ (\dref{short-arc}), then every family in the joint compression at $I$ is $(\pi_{s,I}(a))_{s\in S}$ for one $a\in A(I)$.'''
+lean = "CategoryTheory.Center.SectorModel.exists_of_mem_jointCompression"

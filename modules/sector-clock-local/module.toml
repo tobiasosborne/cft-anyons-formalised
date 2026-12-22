@@ -2,13 +2,14 @@ id = "sector-clock-local"
 title = "The ring Hamiltonian with charged letters: self-adjoint terms, unused cells and the period"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "d1c703642778bad80fbdbbda8f97967b03e1d2cc1a6e878448ca7f11e086c4b1"
 rows = ["L68"]
 source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.SectorClockLocal"
 prover = "Claude Opus 5.6"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''The analogue of ring-clock-local for letters with objects. Tranche L2 of briefs/l68.md; the definition and the statements were read by an independent reader (modules/sector-definitions/review-3.md). The constants are those of ring-clock-local.
 Proof idea. terms: each gate is a sum of terms T + T†, T T†, or a hermitian matrix in the letters; the matrix of program-site is hermitian for self-adjoint K. No hypothesis on the letters. unused: arc operators are linear, multiplicative and compatible with adjoints, and P_j is the arc operator of 1 − P. Every gate g on two cells is (P ⊗ P) g (P ⊗ P), and the cell term is a combination of 1, letter projections and a matrix in the letters, so all commute with the P_j. On the complement of ∩ ker P_j one has Σ_j P_j ≥ 1 (unused-sector.union). The selector gates are ≥ 0. The rest is at least −2s²⁰ − 2N s²⁰ − 2N⁶: Σ_q p_q h_q is a contraction, since different q have orthogonal sources and orthogonal targets, and the program gate has norm at most (Z/δ²) max‖K_q‖ ≤ 2N⁵, since different q use orthogonal letters (norms of arc operators: all-puncture-lower-bound.arc_norm). For N ≥ 2 and s = N² the sum is at least s⁵⁴/2. period: U^R T_[j] U^{-R} = T_[j+R] and T_[j+N] = T_[j]. The only gate that depends on the cell is the program, and the matrix for K at t + R is that for S^{-R}KS^R at t.'''
 
@@ -39,6 +40,24 @@ type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing 
 
 [[input]]
 kind = "module"
+name = "commute"
+ref = "ring-locality.commute"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {m n m' n' M : ℕ} [NeZero M] (h : m + n = M) (h' : m' + n' = M) (i j : ℤ) (S : tensorPow Y m ⟶ tensorPow Y m)
+  (T : tensorPow Y m' ⟶ tensorPow Y m'), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
+  Commute (arcOp z Y Y' h i S) (arcOp z Y Y' h' j T)'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+
+[[input]]
+kind = "module"
 name = "union"
 ref = "unused-sector.union"
 type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -56,13 +75,6 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     {k n M : ℕ} (h : k + n = M) (j : ℤ) (B g : tensorPow X k ⟶ tensorPow X k) (c : ℝ) (hc : 0 ≤ c)
     (hg : (c ^ 2 : ℂ) • 𝟙 _ - B ≫ B† = g ≫ g†) :
     ‖(ringOp a' (arcOp z X X' h j B) : RingSpace z a' X M →L[ℂ] RingSpace z a' X M)‖ ≤ c'''
-
-[[input]]
-kind = "module"
-name = "isometry"
-ref = "ring-rotation-power.isometry"
-type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
-  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
 
 [[input]]
 kind = "definition"
@@ -171,6 +183,10 @@ ref = "ring-rotation"
 [[input]]
 kind = "definition"
 ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "letter-pair"
 
 [[output]]
 name = "terms"

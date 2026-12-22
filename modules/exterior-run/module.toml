@@ -1,0 +1,54 @@
+id = "exterior-run"
+title = "The run of all bins outside an arc"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "f0fccf3a1d4c8566077560e27c7aabf255b9efb5b4c0943fae5aac9ca399db6a"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.ExteriorRun"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''J2 of tranche J (briefs/l68.md). Elementary geometry of cell arcs. (a) keeps a fixed part of the mark wave in the run, (b) puts the supports of the exterior operators into it, (c) puts the algebra of the arc into the complementary run.'''
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "module"
+name = "arc_lifts_exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''ProperArc.exists_eq_ofTurnIoo'''
+
+[[output]]
+name = "exists"
+type = '''(I : ProperArc) :
+    ∃ (c : ℝ) (N : ℕ), 0 < c ∧ ∀ (n : ℕ) [NeZero n], N ≤ n →
+      ∃ (j : ℤ) (r : ℕ) (_ : 0 < r) (hrn : r < n), c * n ≤ r ∧
+        (∀ (r' : ℕ) (j' : ZMod n) (hr' : 0 < r') (hrn' : r' < n), cellArc n r' j' hr' hrn' ≤ I.compl →
+          cyclicArc n r' j' ⊆ cyclicArc n r (j : ZMod n)) ∧
+        ∃ (h : 0 < n - r) (h' : n - r < n), I ≤ cellArc n (n - r) ((j + r : ℤ) : ZMod n) h h''''
+statement = '''Let $I$ be a proper arc (\dref{proper-circle-arc}). There are $c>0$ and $N\in\NN$ such that for every $n\ge N$, $n\ge1$, there are $j\in\ZZ$ and an integer $0<r<n$ with (a) $cn\le r$; (b) if $0<r'<n$, $j'\in\Zmod n$ and the cell arc $\CellArc{n}{r'}{j'}$ (\dref{cell-arc}) lies in the complementary arc $\NetArcCompl I$ (\dref{complementary-circle-arc}), then the run of the $r'$ bins from $j'$ is contained in the run of the $r$ bins from $j$ (\dref{cyclic-arc}); (c) $I\subseteq\CellArc{n}{n-r}{j+r}$.'''
+lean = "CftAnyons.ProperArc.exists_exterior_run"

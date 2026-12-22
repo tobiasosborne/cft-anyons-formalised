@@ -48,19 +48,6 @@ private theorem exists_circle_family {A : CircleNet H} {R : ℝ → unitary (H �
   induction x using QuotientAddGroup.induction_on with | H x =>
   exact hT u x η
 
-/-- The gaps of equidistant cuts. -/
-private theorem nextCut_equidistant {m : ℕ} [NeZero m] (i : Fin m) :
-    nextCut (fun i : Fin m ↦ (i.val : ℝ) / m) i - (i.val : ℝ) / m = 1 / m := by
-  have hm : (m : ℝ) ≠ 0 := NeZero.ne _
-  simp only [nextCut]
-  split_ifs with h
-  · rw [Fin.val_add_one_of_lt' h]
-    push_cast
-    ring
-  · have hi : (i.val : ℝ) + 1 = m := by exact_mod_cast (show i.val + 1 = m by omega)
-    rw [sub_eq_iff_eq_add, ← add_div, add_comm (1 : ℝ), hi, div_self hm]
-    simp
-
 /-- A net with the standing hypotheses has data of a moving vacuum with an even number `m ≥ 18` of
 equidistant reference cuts of one radius `r` and the parameter `q = m`. The lower bound on `r`
 leaves room for the first moves. General part of `module: moving-vacuum-data-exists.exists`. -/

@@ -2,13 +2,13 @@ id = "sector-lower-bound"
 title = "A lower bound of the ring Hamiltonian with charged letters at every puncture"
 kind = "theorem"
 strand = "carrier"
-status = "open"
+status = "draft"
 rows = ["L68"]
 source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.SectorLowerBound"
 prover = "Claude Opus 5.6"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''L68 §2: at every puncture of the ring, listed or not, the Hamiltonian is bounded below, with constants that depend on the gap σ of the trials and on the lower bound of the energies only. The kernel of the test may have any dimension, so nothing is assumed about multiplicities; at a puncture that no trial accepts the bound holds as well. stage is the version for the element of the stage algebra; with the probe the gap is 1 at every puncture (probe-trials.gap).
 Proof idea. lower: split x along ran J of sector-clock-form.form. On the complement H ≥ N¹⁰⁸/2 ≥ 0 (sector-clock-local.unused). On ran J use kernel-multiplicity-bound.uniform with s = N² (n = N, m = N − 1, Z = Z_N, ‖B‖ ≤ 2N⁶ ≤ s⁶) and the chart of sector-clock-chart. Its hypothesis on the energy: for y with one mark and Cy = 0 kernel-multiplicity-bound.kernel gives y in coordinates, t = Σ idle part in ker ⊗ D_N, last branch part δt, so ⟨y, By⟩ = Σ_{q,j}(Z/δ²)δ²⟨t, (1 ⊗ K'_q)t⟩ ≥ −c₀ZΣ‖t‖² = −c₀‖y‖², K'_q the program operator, which is ≥ −c₀ and maps D_N into itself (sparse-program.energy). DecidableEq is classical. H commutes with the P_j, so the cross terms vanish. stage: at each puncture the block of S is unitarily equivalent to the ring Hamiltonian, so every block of S is ≥ −(c₀ + ε); all-puncture-lower-bound.heat with stage-algebra.norm.'''
 
@@ -197,17 +197,6 @@ type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] Spi
 
 [[input]]
 kind = "module"
-name = "spaces"
-ref = "sparse-code.spaces"
-type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
-    Antitone (sparsePrefixSpace n R V) ∧
-    (2 ≤ R → 1 ≤ Fintype.card V → sparsePrefixSpace n R V 1 = ⊤) ∧
-    (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
-      sparsePrefixSpace n R V (n * R)) ∧
-    finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
-
-[[input]]
-kind = "module"
 name = "standard"
 ref = "nested-block-bend.standard"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
@@ -244,6 +233,14 @@ ref = "stage-algebra.norm"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     (Y : C) (M : ℕ) (a : StageAlgebra C Y M) : ‖stageEquiv Y M a‖ = ‖a‖'''
+
+[[input]]
+kind = "truth"
+ref = "mathlib-tensor-orthonormal-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-exp-series-calculus"
 
 [[input]]
 kind = "definition"
@@ -284,14 +281,6 @@ ref = "sector-hamiltonian"
 [[input]]
 kind = "definition"
 ref = "ring-hilbert-space"
-
-[[input]]
-kind = "definition"
-ref = "ring-operator"
-
-[[input]]
-kind = "definition"
-ref = "arc-operator"
 
 [[input]]
 kind = "definition"
@@ -344,6 +333,10 @@ ref = "site-regrouping"
 [[input]]
 kind = "definition"
 ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
 
 [[input]]
 kind = "definition"
@@ -401,7 +394,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
       (_ : T.HasGap z a' c' σ) (x : RingSpace z a' X (n * R)),
       -(c₀ + ε) * ‖x‖ ^ 2 ≤
         (⟪x, sectorHamiltonian z a' X X' v h p (fun q ↦ programOnData (by omega) (K q)) x⟫_ℂ).re'''
-statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $N_0$ such that the following holds. Let $\mathcal Q$ be a finite list of trials (\dref{trial-objects}) whose probes have standard solutions, $X$ an object with a standard solution, $n,R\ge2$, $d\ge1$, $N=nR\ge N_0$, $v_l$ letters in $X$ with the objects of the trials (\dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $\abs{p_q}=1$, and $K_q$ self-adjoint on the spin words of $n$ letters in $\upto d$ with $\norm{K_q}<N$ and $K_q\ge-c_0$. Let $z$ be in the centre with unitary half-braiding and a standard solution, such that the trials test $z$ with the constant $\sigma$ (\dref{trial-gap}). Then the ring Hamiltonian $H_z$ (\dref{sector-hamiltonian}) with the programs of the $K_q$ (\dref{sparse-program}) satisfies $\RePart\ip x{H_zx}\ge-(c_0+\varepsilon)\norm x^2$ for all $x$.'''
+statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $N_0$ such that the following holds. Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $\mathcal Q$ a finite list of trials (\dref{trial-objects}) whose probes have standard solutions, $X$ an object with a standard solution, $n,R\ge2$, $d\ge1$, $N=nR\ge N_0$, $v_l$ letters in $X$ with the objects of the trials (\dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $\abs{p_q}=1$, and $K_q$ self-adjoint on the spin words of $n$ letters in $\upto d$ with $\norm{K_q}<N$ and $K_q\ge-c_0$. Let $z$ be in the centre with unitary half-braiding and a standard solution, such that the trials test $z$ with the constant $\sigma$ (\dref{trial-gap}). Then the ring Hamiltonian $H_z$ (\dref{sector-hamiltonian}) with the programs of the $K_q$ (\dref{sparse-program}) satisfies $\RePart\ip x{H_zx}\ge-(c_0+\varepsilon)\norm x^2$ for all $x$.'''
 lean = "CategoryTheory.Center.exists_le_sectorHamiltonian"
 
 [[output]]
@@ -419,5 +412,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
       (_ : ∀ P : Puncture C, T.HasGap P.obj.obj P.dual c' σ)
       (S : StageAlgebra C Y M) (_ : IsSelfAdjoint S) (_ : IsSectorSiteHamiltonian Y Y' hR h e v p K S)
       (t : ℝ) (_ : 0 ≤ t), ‖NormedSpace.exp ((-t : ℂ) • S)‖ ≤ Real.exp (t * (c₀ + ε))'''
-statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $N_0$ such that the following holds. In the situation of \textbf{lower} let $X=Y^{\otimes m}$, $M=nRm$, let the trials test every puncture (\dref{standard-puncture}) with the constant $\sigma$, and let $S\in\StAlg M$ be a self-adjoint site Hamiltonian of the data (\dref{sector-site-hamiltonian}). Then $\norm{\exp(-tS)}\le\ee^{t(c_0+\varepsilon)}$ for all $t\ge0$ (\dref{operator-exponential}).'''
+statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $N_0$ such that the following holds. In the situation of \textbf{lower}, without a fixed $z$, let $X=Y^{\otimes m}$ with the nested solution (\dref{tensor-power-pairing}) of a standard solution of $Y$, $M=nRm$, let the trials test every puncture (\dref{standard-puncture}) with the same constant $\sigma$, and let $S\in\StAlg M$ be a self-adjoint site Hamiltonian of the data (\dref{sector-site-hamiltonian}). Then $\norm{\exp(-tS)}\le\ee^{t(c_0+\varepsilon)}$ for all $t\ge0$ (\dref{operator-exponential}).'''
 lean = "CategoryTheory.Center.exists_norm_exp_sectorSiteHamiltonian_le"
