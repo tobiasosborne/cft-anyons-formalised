@@ -313,6 +313,7 @@ import CftAnyons.Results.Carrier.SingleOffsetProgram
 import CftAnyons.Results.Carrier.SiteExistence
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
+import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Carrier.SparseSelectorLimit
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
