@@ -1,4 +1,4 @@
-/- STATUS: parts 0-5 (runs, blocks, fibres, window operator, its action) proved. OPEN: creation gate.
+/- STATUS: everything stated here is proved, no `sorry`, standard axioms only. Not reviewed. Nothing open.
 Draft for `word-fibres` (stage 2 of step 4). Not library code. Explained in `proposal.md`.
 The section LOCAL COPY repeats part (a) of `modules/cyclic-vector-code-exists/Definitions.lean`. -/
 import CftAnyons.Defs.BinWords
@@ -703,6 +703,244 @@ theorem windowOp_wordFibre (x : Fin N → ZMod n × Fin g) (hT : IsSlotLocal (pl
 end window
 
 end fibre
+
+/-! ## 6. Creation of a label -/
+
+section create
+open Classical
+variable {𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+  {ι I : Type*} {n g : ℕ} (B : HilbertBasis (ZMod n → CutLetter ι g I) ℂ 𝒟)
+  {A : Set (ZMod n)} [Fintype A] (t : ι) (i₀ : I)
+
+/-- Write the label `t` with the letter `i₀` at the place `y`, and nowhere else. -/
+def putLabel {J : Type*} (y : J × Fin g) (u : J → CutLetter ι g I) : J → CutLetter ι g I :=
+  fun j l ↦ if l = t then (if j = y.1 then some (y.2, i₀) else none) else u j l
+
+omit [Fintype A] in
+theorem putLabel_eq {J : Type*} {y y' : J × Fin g} {u u' : J → CutLetter ι g I}
+    (hu : ∀ j, u j t = none) (hu' : ∀ j, u' j t = none)
+    (h : putLabel t i₀ y u = putLabel t i₀ y' u') : u = u' ∧ y = y' := by
+  constructor
+  · funext j l
+    by_cases hl : l = t
+    · rw [hl, hu, hu']
+    · simpa [putLabel, hl] using congrFun (congrFun h j) l
+  · have := congrFun (congrFun h y.1) t
+    simp only [putLabel, ite_true] at this
+    split_ifs at this with h₁
+    simp only [Option.some.injEq, Prod.mk.injEq, and_true] at this
+    exact Prod.ext h₁ this
+
+/-- The words on the run in which `t` is absent and the amplitudes have total square one. -/
+abbrev CreationDomain (a : (A → CutLetter ι g I) → A × Fin g → ℂ) :=
+  {u : A → CutLetter ι g I // (∀ j, u j t = none) ∧ ∑ y, ‖a u y‖ ^ 2 = 1}
+
+/-- The superposition of the words with `t` written at the places `y`. -/
+def createdVector (a : (A → CutLetter ι g I) → A × Fin g → ℂ) (u : A → CutLetter ι g I) :
+    RunSpace A (CutLetter ι g I) := ∑ y, a u y • ell2Basis _ (putLabel t i₀ y u)
+
+theorem exists_creation (a : (A → CutLetter ι g I) → A × Fin g → ℂ) :
+    ∃ G ∈ unitary (RunSpace A (CutLetter ι g I) →L[ℂ] RunSpace A (CutLetter ι g I)), star G = G ∧
+      (∀ u : CreationDomain t a, G (ell2Basis _ u.1) = createdVector t i₀ a u.1) ∧
+      ∀ u, (∀ j, u j t = none) → ∑ y, ‖a u y‖ ^ 2 ≠ 1 → G (ell2Basis _ u) = ell2Basis _ u := by
+  let e := ell2Basis (A → CutLetter ι g I)
+  have he : ∀ u v, ⟪e u, e v⟫_ℂ = if u = v then 1 else 0 := orthonormal_iff_ite.1 e.orthonormal
+  have habs {u v : A → CutLetter ι g I} (hv : ∀ j, v j t = none) (y : A × Fin g) :
+      putLabel t i₀ y u ≠ v := fun h ↦ by
+    have := congrFun (congrFun h y.1) t
+    simp [putLabel, hv] at this
+  have hvw (u v : A → CutLetter ι g I) (hv : ∀ j, v j t = none) :
+      ⟪createdVector t i₀ a u, e v⟫_ℂ = 0 := by
+    rw [createdVector, sum_inner]
+    refine Finset.sum_eq_zero fun y _ ↦ ?_
+    rw [inner_smul_left]
+    exact mul_eq_zero_of_right _ ((he _ _).trans (ite_eq_right (habs hv y)))
+  have hw : Orthonormal ℂ fun u : CreationDomain t a ↦ createdVector t i₀ a u.1 := by
+    rw [orthonormal_iff_ite]
+    intro u v
+    simp only [createdVector, sum_inner, inner_sum, inner_smul_left, inner_smul_right]
+    have hE (y y') : ⟪e (putLabel t i₀ y u.1), e (putLabel t i₀ y' v.1)⟫_ℂ =
+        if u = v ∧ y = y' then 1 else 0 := by
+      rw [he]
+      congr 1
+      refine propext ⟨fun h ↦ ?_, fun h ↦ by rw [h.1, h.2]⟩
+      have := putLabel_eq t i₀ u.2.1 v.2.1 h
+      exact ⟨Subtype.ext this.1, this.2⟩
+    change ∑ y' : A × Fin g, a v.1 y' * ∑ y : A × Fin g, starRingEnd ℂ (a u.1 y) *
+      ⟪e (putLabel t i₀ y u.1), e (putLabel t i₀ y' v.1)⟫_ℂ = _
+    simp only [hE]
+    by_cases huv : u = v
+    · subst huv
+      have := congrArg (fun r : ℝ ↦ (r : ℂ)) u.2.2
+      simp only [true_and, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+      push_cast at this
+      rw [← this]
+      exact Finset.sum_congr rfl fun y _ ↦ Complex.mul_conj' _
+    · simp [huv]
+  obtain ⟨G, hG, hs, h₁, -, h₃⟩ := exists_exchange (v := fun u : CreationDomain t a ↦ e u.1)
+    (e.orthonormal.comp _ Subtype.val_injective) hw
+    fun u v ↦ inner_eq_zero_symm.1 (hvw v.1 u.1 u.2.1)
+  refine ⟨G, hG, hs, h₁, fun u hu hne ↦ h₃ _ fun v ↦ ?_⟩
+  rw [inner_sub_left, hvw _ _ hu, he, ite_eq_right fun h ↦ hne (by rw [← h]; exact v.2.2), sub_zero]
+
+/-- **Creation of the label `t`.** On words in which `t` is absent from the run and the amplitudes
+`a u` have total square one, `u` is exchanged with the superposition of the words with `t` written at
+`y` with the letter `i₀`. It is the identity on all other words without `t` in the run. -/
+def createOp (a : (A → CutLetter ι g I) → A × Fin g → ℂ) : 𝒟 →L[ℂ] 𝒟 :=
+  onRun B A (exists_creation t i₀ a).choose
+
+theorem createOp_mem_unitary (a : (A → CutLetter ι g I) → A × Fin g → ℂ) :
+    createOp B t i₀ a ∈ unitary (𝒟 →L[ℂ] 𝒟) :=
+  onRun_mem_unitary _ _ (exists_creation t i₀ a).choose_spec.1
+
+theorem isBinSupportedOn_createOp (a : (A → CutLetter ι g I) → A × Fin g → ℂ) :
+    IsBinSupportedOn B A (createOp B t i₀ a) := isBinSupportedOn_onRun _ _ _
+
+theorem createOp_basis (a : (A → CutLetter ι g I) → A × Fin g → ℂ) (w : ZMod n → CutLetter ι g I)
+    (hw : ∀ j, w j t = none) (ha : ∑ y, ‖a (fun j : A ↦ w j) y‖ ^ 2 = 1) :
+    createOp B t i₀ a (B w) =
+      ∑ y : A × Fin g, a (fun j : A ↦ w j) y • B (putLabel t i₀ (y.1.1, y.2) w) := by
+  rw [createOp, onRun_basis,
+    (exists_creation t i₀ a).choose_spec.2.2.1 ⟨fun j : A ↦ w j, fun j ↦ hw j, ha⟩,
+    createdVector, map_sum]
+  refine Finset.sum_congr rfl fun y _ ↦ ?_
+  rw [map_smul, glue_basis]
+  congr 2
+  funext j l
+  by_cases hj : j ∈ A
+  · simp [glueWord, hj, putLabel, Subtype.ext_iff]
+  · have : j ≠ y.1.1 := fun h ↦ hj (h ▸ y.1.2)
+    by_cases hl : l = t
+    · simp [glueWord, hj, putLabel, hl, this, hw]
+    · simp [glueWord, hj, putLabel, hl]
+
+theorem createOp_basis_of_ne (a : (A → CutLetter ι g I) → A × Fin g → ℂ)
+    (w : ZMod n → CutLetter ι g I) (hw : ∀ j ∈ A, w j t = none)
+    (ha : ∑ y, ‖a (fun j : A ↦ w j) y‖ ^ 2 ≠ 1) : createOp B t i₀ a (B w) = B w := by
+  rw [createOp, onRun_basis, (exists_creation t i₀ a).choose_spec.2.2.2 _ (fun j ↦ hw j j.2) ha,
+    glue_basis, glueWord_self]
+
+/-! ### The gate between two labels, with the conditions R1 and R2 -/
+
+/-- The label `l` occurs in the run exactly once, at the place `p`. -/
+def OccursOnlyAt {J : Type*} (u : J → CutLetter ι g I) (l : ι) (p : J × Fin g) : Prop :=
+  ∀ j, (u j l).map Prod.fst = if j = p.1 then some p.2 else none
+
+omit [Fintype A] in
+theorem OccursOnlyAt.eq {J : Type*} {u : J → CutLetter ι g I} {l : ι} {p q : J × Fin g}
+    (hp : OccursOnlyAt u l p) (hq : OccursOnlyAt u l q) : p = q := by
+  have h := (hp p.1).symm.trans (hq p.1)
+  rw [ite_eq_left rfl] at h
+  split_ifs at h with h₁
+  exact Prod.ext h₁ (Option.some.inj h)
+
+/-- The amplitudes `a p p'` if the labels `s, s'` occur exactly once in the run, at places `p, p'` with
+`cond p p'`, and zero otherwise. -/
+def pairAmplitude (s s' : ι) (cond : A × Fin g → A × Fin g → Prop)
+    (a : A × Fin g → A × Fin g → A × Fin g → ℂ) (u : A → CutLetter ι g I) (y : A × Fin g) : ℂ :=
+  if h : ∃ q : (A × Fin g) × (A × Fin g), OccursOnlyAt u s q.1 ∧ OccursOnlyAt u s' q.2 ∧ cond q.1 q.2
+  then a h.choose.1 h.choose.2 y else 0
+
+theorem pairAmplitude_eq {s s' : ι} {cond : A × Fin g → A × Fin g → Prop}
+    {a : A × Fin g → A × Fin g → A × Fin g → ℂ} {u : A → CutLetter ι g I} {p p' : A × Fin g}
+    (h : OccursOnlyAt u s p) (h' : OccursOnlyAt u s' p') :
+    pairAmplitude s s' cond a u = if cond p p' then a p p' else 0 := by
+  funext y
+  by_cases hc : cond p p'
+  · have hx : ∃ q : (A × Fin g) × (A × Fin g),
+        OccursOnlyAt u s q.1 ∧ OccursOnlyAt u s' q.2 ∧ cond q.1 q.2 := ⟨(p, p'), h, h', hc⟩
+    rw [pairAmplitude, dite_eq_left hx, ite_eq_left hc, hx.choose_spec.1.eq h,
+      hx.choose_spec.2.1.eq h']
+  · rw [pairAmplitude, dite_eq_right, ite_eq_right hc]
+    · rfl
+    · rintro ⟨q, h₁, h₂, h₃⟩
+      exact hc (h₁.eq h ▸ h₂.eq h' ▸ h₃)
+
+/-- R1 and R2 for a run that starts at the bin `j₀`: the left label lies in the first two bins (the
+first parent), and the distance from the left to the right label, in steps of the grid inside the
+run, is between `lo` and `hi`. -/
+def CreationCond (j₀ : ZMod n) (lo hi : ℤ) (p p' : A × Fin g) : Prop :=
+  (p.1.1 - j₀).val < 2 ∧
+    lo ≤ (((p'.1.1 - j₀).val * g + p'.2.val : ℕ) : ℤ) - ((p.1.1 - j₀).val * g + p.2.val : ℕ) ∧
+    (((p'.1.1 - j₀).val * g + p'.2.val : ℕ) : ℤ) - ((p.1.1 - j₀).val * g + p.2.val : ℕ) ≤ hi
+
+/-- The word of a placement in which labels may be absent. -/
+def partialWord (x : ι → Option (ZMod n × Fin g)) (e : ι → I) : ZMod n → CutLetter ι g I :=
+  fun j l ↦ (x l).bind fun p ↦ if p.1 = j then some (p.2, e l) else none
+
+omit [Fintype A] in
+theorem partialWord_some (x : ι → ZMod n × Fin g) (e : ι → I) :
+    partialWord (fun l ↦ some (x l)) e = placedWord x e := rfl
+
+omit [Fintype A] in
+theorem occursOnlyAt_partialWord {x : ι → Option (ZMod n × Fin g)} {e : ι → I} {l : ι}
+    {p : ZMod n × Fin g} (h : x l = some p) (hp : p.1 ∈ A) :
+    OccursOnlyAt (fun j : A ↦ partialWord x e j) l (⟨p.1, hp⟩, p.2) := fun j ↦ by
+  by_cases hj : p.1 = j
+  · have : j = (⟨p.1, hp⟩ : A) := Subtype.ext hj.symm
+    simp [partialWord, h, this]
+  · have : j ≠ (⟨p.1, hp⟩ : A) := fun h ↦ hj (congrArg Subtype.val h).symm
+    simp [partialWord, h, hj, this]
+
+/-- **Action of the creation gate** on the word of a placement without `t`: `t` is created between the
+labels `s` and `s'` with the amplitudes `a`. -/
+theorem createOp_partialWord {s s' : ι} {cond : A × Fin g → A × Fin g → Prop}
+    {a : A × Fin g → A × Fin g → A × Fin g → ℂ} {x : ι → Option (ZMod n × Fin g)} (e : ι → I)
+    {p p' : ZMod n × Fin g} (ht : x t = none) (h : x s = some p) (h' : x s' = some p')
+    (hp : p.1 ∈ A) (hp' : p'.1 ∈ A) (hc : cond (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2))
+    (ha : ∑ y, ‖a (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2) y‖ ^ 2 = 1) :
+    createOp B t i₀ (pairAmplitude s s' cond a) (B (partialWord x e)) =
+      ∑ y : A × Fin g, a (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2) y •
+        B (partialWord (update x t (some (y.1.1, y.2))) (update e t i₀)) := by
+  have hpa := pairAmplitude_eq (cond := cond) (a := a) (occursOnlyAt_partialWord (e := e) h hp)
+    (occursOnlyAt_partialWord (e := e) h' hp')
+  rw [ite_eq_left hc] at hpa
+  rw [createOp_basis B t i₀ _ _ (fun j ↦ by simp [partialWord, ht]) (by rw [hpa]; exact ha), hpa]
+  refine Finset.sum_congr rfl fun y _ ↦ ?_
+  congr 2
+  funext j l
+  by_cases hl : l = t
+  · subst hl; simp [partialWord, putLabel, eq_comm]
+  · simp [partialWord, putLabel, hl]
+
+/-- The window that must not run the gate leaves the word alone. -/
+theorem createOp_partialWord_of_not {s s' : ι} {cond : A × Fin g → A × Fin g → Prop}
+    {a : A × Fin g → A × Fin g → A × Fin g → ℂ} {x : ι → Option (ZMod n × Fin g)} (e : ι → I)
+    (ht : ∀ p, x t = some p → p.1 ∉ A)
+    (hc : ∀ q q', x s = some (q.1.1, q.2) → x s' = some (q'.1.1, q'.2) → ¬ cond q q') :
+    createOp B t i₀ (pairAmplitude s s' cond a) (B (partialWord x e)) = B (partialWord x e) := by
+  have hocc {l : ι} {q : A × Fin g} (h : OccursOnlyAt (fun j : A ↦ partialWord x e j) l q) :
+      x l = some (q.1.1, q.2) := by
+    have := h q.1
+    rw [ite_eq_left rfl] at this
+    cases hx : x l with
+    | none => simp [partialWord, hx] at this
+    | some r =>
+      by_cases hr : r.1 = q.1.1
+      · simp only [partialWord, hx, Option.bind_some, hr, ite_true, Option.map_some,
+          Option.some.injEq] at this
+        rw [Option.some.injEq]
+        exact Prod.ext hr this
+      · simp [partialWord, hx, hr] at this
+  have h0 : pairAmplitude s s' cond a (fun j : A ↦ partialWord x e j) = 0 := by
+    funext y
+    rw [pairAmplitude, dite_eq_right]
+    · rfl
+    · rintro ⟨q, h₁, h₂, h₃⟩
+      exact hc _ _ (hocc h₁) (hocc h₂) h₃
+  refine createOp_basis_of_ne B t i₀ _ _ (fun j hj ↦ ?_) (by rw [h0]; simp)
+  cases hx : x t with
+  | none => simp [partialWord, hx]
+  | some p =>
+    have : p.1 ≠ j := fun h ↦ ht p hx (h ▸ hj)
+    simp [partialWord, hx, this]
+
+end create
+
+#print axioms windowOp_wordFibre
+#print axioms windowOp_mem_unitary
+#print axioms createOp_partialWord
+#print axioms createOp_partialWord_of_not
 
 end
 end CftAnyons
