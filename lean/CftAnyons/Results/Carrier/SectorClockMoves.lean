@@ -56,6 +56,12 @@ private theorem exists_pairData_probe {μ : ClockMove Q (n * R)} {q : Q}
     exact ⟨fun x ↦ ⟨(⟨x.1.1, trivial⟩, ⟨x.2.1, trivial⟩), rfl⟩,
       fun y ↦ ⟨(⟨y.1.1, trivial⟩, ⟨y.2.1, trivial⟩), rfl⟩⟩
 
+private theorem ofFn_append_ofFn {α : Type*} {m : ℕ} (f : Fin 0 → α) (g : Fin (m + 1) → α) :
+    List.ofFn f ++ List.ofFn g =
+      List.ofFn (fun t : Fin m ↦ g t.castSucc) ++ List.ofFn fun _ : Fin 1 ↦ g (Fin.last m) := by
+  rw [List.ofFn_succ' g]
+  simp
+
 /-- For the collecting moves all data of the target are data of the source, since a prefix of a
 sparse prefix is a sparse prefix. -/
 private theorem exists_pairData_collect {μ : ClockMove Q (n * R)} {q : Q}
@@ -65,18 +71,12 @@ private theorem exists_pairData_collect {μ : ClockMove Q (n * R)} {q : Q}
       pairData y = pairData x := by
   rcases hμ with ⟨hn, rfl⟩ | ⟨i, hi, hn, rfl⟩
   · let g : Fin 2 → Option V := y.2.1
-    refine ⟨(⟨fun _ ↦ g 0, trivial⟩, ⟨fun _ ↦ g 1, trivial⟩), ?_⟩
-    change List.ofFn (n := 0) y.1.1 ++ List.ofFn g =
-      List.ofFn (n := 1) (fun _ ↦ g 0) ++ List.ofFn (n := 1) (fun _ ↦ g 1)
-    simp [List.ofFn_succ]
+    exact ⟨(⟨fun t : Fin 1 ↦ g t.castSucc, trivial⟩, ⟨fun _ ↦ g (Fin.last 1), trivial⟩),
+      ofFn_append_ofFn y.1.1 g⟩
   · let g : Fin (i + 1 + 1) → Option V := y.2.1
     obtain ⟨s, u, hg⟩ := y.2.2
-    refine ⟨(⟨fun t : Fin (i + 1) ↦ g t.castSucc, s, u, fun t ↦ hg t.castSucc⟩,
-      ⟨fun _ ↦ g (Fin.last _), trivial⟩), ?_⟩
-    change List.ofFn (n := 0) y.1.1 ++ List.ofFn g =
-      List.ofFn (fun t : Fin (i + 1) ↦ g t.castSucc) ++ List.ofFn (n := 1) (fun _ ↦ g (Fin.last _))
-    rw [List.ofFn_succ' g]
-    simp
+    exact ⟨(⟨fun t : Fin (i + 1) ↦ g t.castSucc, s, u, fun t ↦ hg t.castSucc⟩,
+      ⟨fun _ ↦ g (Fin.last _), trivial⟩), ofFn_append_ofFn y.1.1 g⟩
 
 end Data
 
@@ -135,13 +135,46 @@ private theorem letterPair_eq_objectWord {A : Fin 2 → C} (v : ∀ i, A i ⟶ X
   change v 0 ⊗ₘ (v 1 ≫ (ρ_ X).inv) = A 0 ◁ (ρ_ (A 1)).inv ≫ (v 0 ⊗ₘ (v 1 ⊗ₘ 𝟙 (𝟙_ C)))
   rw [whiskerLeft_comp_tensorHom, tensorHom_id, rightUnitor_inv_naturality]
 
-variable [Preadditive C] [DaggerCategory C] [DaggerMonoidal C]
+variable [DaggerCategory C]
+
+/-- The morphism of a collecting move is unitary. -/
+private theorem TrialObjects.dagger_comp_move {Q : Type*} (T : TrialObjects C Q) {n : ℕ}
+    {μ : ClockMove Q n} {q : Q}
+    (hμ : (∃ hn, μ = .collect q hn) ∨ ∃ i hi hn, μ = .extend q i hi hn) :
+    (T.move μ)† ≫ T.move μ = 𝟙 _ := by
+  rcases hμ with ⟨hn, rfl⟩ | ⟨i, hi, hn, rfl⟩ <;>
+    exact (congrArg (· ≫ 𝟙 _) (DaggerCategory.dagger_id _)).trans (Category.id_comp _)
+
+variable [DaggerMonoidal C]
+
+/-- The morphism of a clock move is an isometry. -/
+private theorem TrialObjects.move_comp_dagger {Q : Type*} (T : TrialObjects C Q) {n : ℕ}
+    (μ : ClockMove Q n) : T.move μ ≫ (T.move μ)† = 𝟙 _ := by
+  cases μ with
+  | emit q =>
+    change ((ρ_ (T.mark q)).hom ≫ T.after q) ≫ ((ρ_ (T.mark q)).hom ≫ T.after q)† =
+      𝟙 (T.mark q ⊗ 𝟙_ C)
+    simp [reassoc_of% T.after_isometry q]
+  | carry q =>
+    change ((ρ_ (T.probe q)).hom ≫ (λ_ (T.probe q)).inv) ≫
+      ((ρ_ (T.probe q)).hom ≫ (λ_ (T.probe q)).inv)† = 𝟙 (T.probe q ⊗ 𝟙_ C)
+    simp
+  | absorb q =>
+    change ((λ_ (T.mark q)).hom ≫ T.before q) ≫ ((λ_ (T.mark q)).hom ≫ T.before q)† =
+      𝟙 (𝟙_ C ⊗ T.mark q)
+    simp [reassoc_of% T.before_isometry q]
+  | collect q hn =>
+    exact (congrArg (𝟙 _ ≫ ·) (DaggerCategory.dagger_id _)).trans (Category.id_comp _)
+  | extend q i hi hn =>
+    exact (congrArg (𝟙 _ ≫ ·) (DaggerCategory.dagger_id _)).trans (Category.id_comp _)
 
 private theorem letterPair_comp_dagger {A B A' B' : C} (x : A ⟶ X) (y : B ⟶ X) (x' : A' ⟶ X)
     (y' : B' ⟶ X) : letterPair x y ≫ (letterPair x' y')† = (x ≫ x'†) ⊗ₘ (y ≫ y'†) := by
-  simp [letterPair]
+  change (x ⊗ₘ y ≫ (ρ_ X).inv : A ⊗ B ⟶ X ⊗ X ⊗ 𝟙_ C) ≫
+    (x' ⊗ₘ y' ≫ (ρ_ X).inv : A' ⊗ B' ⟶ X ⊗ X ⊗ 𝟙_ C)† = _
+  simp
 
-variable [MonoidalPreadditive C]
+variable [Preadditive C] [MonoidalPreadditive C]
 
 /-- The pairs of letters with given clock letters are orthonormal copies. -/
 private theorem isObjectCopies_letterPair {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*}
@@ -159,26 +192,11 @@ private theorem isObjectCopies_letterPair {Q : Type*} {T : TrialObjects C Q} {n 
     · rw [hv.2 _ _ fun e ↦ h (eq_of_heq (Sigma.mk.inj e).2)]
       simp [tensorHom_def]
 
-/-- The morphism of a clock move is an isometry. -/
-private theorem TrialObjects.move_comp_dagger {Q : Type*} (T : TrialObjects C Q) {n : ℕ}
-    (μ : ClockMove Q n) : T.move μ ≫ (T.move μ)† = 𝟙 _ := by
-  cases μ with
-  | emit q => simp [TrialObjects.move, reassoc_of% T.after_isometry q]; rfl
-  | carry q => simp [TrialObjects.move]; rfl
-  | absorb q => simp [TrialObjects.move, reassoc_of% T.before_isometry q]; rfl
-  | collect q hn => simp [TrialObjects.move]; rfl
-  | extend q i hi hn => simp [TrialObjects.move]; rfl
-
-/-- The morphism of a collecting move is unitary. -/
-private theorem TrialObjects.dagger_comp_move {Q : Type*} (T : TrialObjects C Q) {n : ℕ}
-    {μ : ClockMove Q n} {q : Q}
-    (hμ : (∃ hn, μ = .collect q hn) ∨ ∃ i hi hn, μ = .extend q i hi hn) :
-    (T.move μ)† ≫ T.move μ = 𝟙 _ := by
-  rcases hμ with ⟨hn, rfl⟩ | ⟨i, hi, hn, rfl⟩ <;> simp [TrialObjects.move] <;> rfl
-
 end Pairs
 
 namespace Center
+
+section Sector
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -216,6 +234,7 @@ variable (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
   [ExactPairing X X'] [IsStandard X X'] {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*}
   [Fintype V] (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X)
 
+omit [Fintype V] in
 include hz in
 /-- The sector of a word is spanned by the states with a pair of letters at the cells `j`, `j + 1`
 beside a word of the other cells. -/
@@ -241,15 +260,108 @@ private theorem wordSector_eq_span (h : 2 + (n * R - 2) = n * R) [NeZero (n * R)
     obtain ⟨f, hf⟩ := (exists_eq_comp_objectWord_iff z hz X X' h j (fun i ↦ v ⟨w i, x i⟩) ψ).1 hx
     exact ⟨(x _, x _), fun i ↦ x _, f, hf⟩
   · rintro ⟨⟨x₀, x₁⟩, c, f, hf⟩
-    obtain ⟨y, hy⟩ : ∃ y : ∀ i, Payload n R V (w i).forget, ∀ i, y (e i) =
-        Sum.rec (motive := fun i ↦ Payload n R V (w (e i)).forget)
-          (Fin.cases x₀ (Fin.cases x₁ Fin.elim0)) c i :=
-      ⟨Equiv.piCongrLeft (fun i ↦ Payload n R V (w i).forget) e _,
-        Equiv.piCongrLeft_apply_apply _ _ _⟩
+    let g : ∀ i, Payload n R V (w (e i)).forget :=
+      Sum.rec (Fin.cases x₀ (Fin.cases x₁ fun i ↦ i.elim0)) c
+    obtain ⟨y, hy⟩ : ∃ y : ∀ i, Payload n R V (w i).forget, ∀ i, y (e i) = g i :=
+      ⟨Equiv.piCongrLeft (fun i ↦ Payload n R V (w i).forget) e g,
+        Equiv.piCongrLeft_apply_apply (fun i ↦ Payload n R V (w i).forget) e g⟩
     obtain rfl : y _ = x₀ := hy (.inl 0)
     obtain rfl : y _ = x₁ := hy (.inl 1)
     obtain rfl : (fun i ↦ y _) = c := funext fun i ↦ hy (.inr i)
     exact ⟨y, (exists_eq_comp_objectWord_iff z hz X X' h j (fun i ↦ v ⟨w i, y i⟩) ψ).2 ⟨f, hf⟩⟩
+
+omit [IsStandard X X'] in
+/-- The square of the norm of a row is the sum over the data of the source. -/
+private theorem norm_sq_rowTarget_sub_rowSource (h : 2 ≤ n * R) (e : MoveEdge Q (n * R))
+    (ψ : wordSector z a' X v e.src) (φ : wordSector z a' X v e.tgt) (t : ℂ) :
+    ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ ^ 2 =
+      ∑ x, ‖(rowTarget z a' X X' v h e φ) x - t • (rowSource z a' X X' v h e ψ) x‖ ^ 2 :=
+  PiLp.norm_sq_eq_of_L2 _ _
+
+omit [Fintype V] in
+include hz in
+/-- The sectors of the source and of the target of a move edge, by the pair of letters of the
+move. -/
+private theorem wordSector_edge (h : 2 ≤ n * R) (e : MoveEdge Q (n * R)) :
+    let r (i : Fin (n * R - 2)) : Fin (n * R) := (finRotate (n * R) ^ ((e.1.2.1 : ℕ) : ℤ))
+      (Fin.cast (show 2 + (n * R - 2) = n * R by omega) (Fin.natAdd 2 i))
+    let S (μ : ClockLetter Q (n * R) × ClockLetter Q (n * R)) :
+        Submodule ℂ (RingSpace z a' X (n * R)) := Submodule.span ℂ {ψ |
+      ∃ (x : Payload n R V μ.1.forget × Payload n R V μ.2.forget)
+        (c : ∀ i, Payload n R V (e.src (r i)).forget)
+        (f : z.1 ⟶ (T.obj μ.1 ⊗ T.obj μ.2) ⊗ wordObj (n * R - 2) fun i ↦ T.obj (e.src (r i))),
+        ψ = (ringRotation z X X' (n * R) ^ ((e.1.2.1 : ℕ) : ℤ))
+          ((f ≫ (letterPair (v ⟨μ.1, x.1⟩) (v ⟨μ.2, x.2⟩) ⊗ₘ
+            objectWord (n * R - 2) fun i ↦ v ⟨e.src (r i), c i⟩)) ≫
+              (tensorPowIso X (show 2 + (n * R - 2) = n * R by omega)).hom)}
+    wordSector z a' X v e.src = S e.kind.src ∧ wordSector z a' X v e.tgt = S e.kind.tgt := by
+  intro r S
+  have : NeZero (n * R) := ⟨by omega⟩
+  have hN : 2 + (n * R - 2) = n * R := by omega
+  constructor
+  · refine wordSector_eq_span z hz a' X X' v hN _ ?_ ?_ fun i ↦ rfl
+    · rw [finRotate_zpow_zero, e.kind_src]
+    · rw [finRotate_zpow_one, e.kind_src]
+  · refine wordSector_eq_span z hz a' X X' v hN _ ?_ ?_ (e.tgt_outside hN)
+    · rw [finRotate_zpow_zero, e.kind_tgt, ← e.tgt_pair]
+    · rw [finRotate_zpow_one, e.kind_tgt, ← e.tgt_pair]
+
+end Sector
+
+/-- The rows of the three moves of the probe. The gate of the move, applied at the cell of the edge,
+is an isometry `G` from the sector of the source word to the sector of the target word, and the row
+of a pair of states has the norm of `φ - t G ψ`. `module: sector-clock-moves.rows_probe` -/
+theorem rowTarget_sub_rowSource_probe {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (e : MoveEdge Q (n * R)) (q : Q)
+    (he : e.kind = .emit q ∨ e.kind = .carry q ∨ e.kind = .absorb q) :
+    ∃ G : wordSector z a' X v e.src →ₗᵢ[ℂ] wordSector z a' X v e.tgt,
+      (∀ ψ, (G ψ : RingSpace z a' X (n * R)) =
+        arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (moveGate v e.kind)
+          (ψ : RingSpace z a' X (n * R))) ∧
+      ∀ ψ φ (t : ℂ), ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ =
+        ‖φ - t • G ψ‖ := by
+  obtain ⟨hK, hK'⟩ := wordSector_edge z hz a' X X' v h e
+  obtain ⟨hdd', hd'd⟩ := exists_pairData_probe (V := V) he
+  classical
+  refine (exists_isometry_of_matching z a' X X' h _ _ _ hz hK hK'
+    (isObjectCopies_letterPair hv _ _) (isObjectCopies_letterPair hv _ _)
+    (T.move_comp_dagger e.kind) pairData_injective pairData_injective hdd'
+    hd'd).imp fun G hG ↦ ⟨hG.1, fun ψ φ t ↦ (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_⟩
+  rw [norm_sq_rowTarget_sub_rowSource]
+  exact hG.2 ψ φ t
+
+/-- The rows of the two collecting moves. The adjoint of the gate of the move, applied at the cell
+of the edge, is an isometry `G` from the sector of the target word to the sector of the source word,
+and the row of a pair of states has the norm of `G φ - t ψ`.
+`module: sector-clock-moves.rows_collect` -/
+theorem rowTarget_sub_rowSource_collect {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (e : MoveEdge Q (n * R)) (q : Q)
+    (he : (∃ hn, e.kind = .collect q hn) ∨ ∃ i hi hn, e.kind = .extend q i hi hn) :
+    ∃ G : wordSector z a' X v e.tgt →ₗᵢ[ℂ] wordSector z a' X v e.src,
+      (∀ φ, (G φ : RingSpace z a' X (n * R)) =
+        arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (moveGate v e.kind)†
+          (φ : RingSpace z a' X (n * R))) ∧
+      ∀ ψ φ (t : ℂ), ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ =
+        ‖G φ - t • ψ‖ := by
+  obtain ⟨hK, hK'⟩ := wordSector_edge z hz a' X X' v h e
+  classical
+  refine (exists_isometry_of_matching_dagger z a' X X' h _ _ _ hz hK hK'
+    (isObjectCopies_letterPair hv _ _) (isObjectCopies_letterPair hv _ _)
+    (T.move_comp_dagger e.kind) pairData_injective pairData_injective (T.dagger_comp_move he)
+    (exists_pairData_collect he)).imp fun G hG ↦
+      ⟨hG.1, fun ψ φ t ↦ (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_⟩
+  rw [norm_sq_rowTarget_sub_rowSource]
+  exact hG.2 ψ φ t
 
 end Center
 
