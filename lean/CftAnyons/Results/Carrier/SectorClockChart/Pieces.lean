@@ -5,18 +5,19 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Results.Carrier.SectorClockChart.ProgramEdges
 public import CftAnyons.Results.Carrier.SectorClockMoves
 public import CftAnyons.Results.Carrier.UnitChart
 public import CftAnyons.Results.Fusion.RingLocality
 
 /-!
-# Gates, arcs and edges for the path chart of a charged mark
+# Gates on pairs, arcs and data for the path chart of a charged mark
 
-Module `sector-clock-chart`, the self-contained steps. The gates of the clock moves, the hop gate
-and the program gate act on letters by one term or by the matrix of the program. An operator on an
-arc replaces the letters of the arc. A word on the ring and an operator on an arc are turned by the
-rotation of the ring. The cyclic shift of the sparse code is extended to all data. The edges between
-the path words are of the five kinds, at the cell of the moving letter.
+Module `sector-clock-chart`, the self-contained steps. The gates of the clock moves and the hop gate
+act on a pair of letters by one term. An operator on an arc replaces the letters of the arc. A word
+on the ring and an operator on an arc are turned by the rotation of the ring. The cyclic shift of
+the sparse code is extended to all data. The program gate and the edges between the path words are
+in `ProgramEdges`.
 -/
 
 @[expose] public section
@@ -26,7 +27,7 @@ universe v u
 namespace CategoryTheory
 
 open MonoidalCategory ExactPairing CftAnyons CftAnyons.UnitChart
-open scoped DaggerCategory InnerProductSpace
+open scoped DaggerCategory
 
 section Match
 
@@ -166,34 +167,6 @@ theorem letterPair_comp_hopGate (hv : IsObjectCopies v) (q : Q) (d d' : Option V
   rw [e]
   exact copy_comp_matchGate_of_eq (p := p) (p' := p')
     (isObjectCopies_letterPair hv (.B0 q) .R) pairData_injective (x := x) (y := y) rfl
-
-/-- The program gate on a final head, whose index is `n * R - 1`: the matrix of the operator of the
-trial between the stored data, turned to their order on the ring.
-`module: sector-clock-chart.chart` -/
-theorem letter_comp_sectorProgramGate [Fintype Q] [DecidableEq V] (hv : IsObjectCopies v)
-    (h : 2 ≤ n * R)
-    (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
-      EuclideanSpace ℂ (Fin (n * R) → Option V)) (t : Fin (n * R)) (q : Q) (i : ℕ) (hi : 1 ≤ i)
-    (hi' : i + 1 ≤ n * R) (hN : i + 1 = n * R) (x : Payload n R V (.G () i hi hi')) :
-    (v ⟨.G q i hi hi', x⟩ : 𝟙_ C ⟶ X) ≫ (ρ_ X).inv ≫ sectorProgramGate v h K t =
-      ∑ y : Payload n R V (.G () i hi hi'),
-        (((clockNorm (n * R) / ((((n * R : ℕ) : ℝ) ^ 2)⁻¹) ^ 2 : ℝ) : ℂ) *
-          ⟪(wordShift (n * R) (Option V) ^ (finRotate (n * R) t : ℕ))
-              (EuclideanSpace.single (fun a ↦ y.1 (Fin.cast hN.symm a)) 1),
-            K q ((wordShift (n * R) (Option V) ^ (finRotate (n * R) t : ℕ))
-              (EuclideanSpace.single (fun a ↦ x.1 (Fin.cast hN.symm a)) 1))⟫_ℂ) •
-          ((v ⟨.G q i hi hi', y⟩ : 𝟙_ C ⟶ X) ≫ (ρ_ X).inv) := by
-  sorry
-
-/-- The program gate vanishes on every letter that is not a final head.
-`module: sector-clock-chart.chart` -/
-theorem letter_comp_sectorProgramGate_eq_zero [Fintype Q] [DecidableEq V] (hv : IsObjectCopies v)
-    (h : 2 ≤ n * R)
-    (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
-      EuclideanSpace ℂ (Fin (n * R) → Option V)) (t : Fin (n * R)) (l : SectorLetter Q n R V)
-    (hl : ∀ q i hi hi', i + 1 = n * R → l.1 ≠ .G q i hi hi') :
-    v l ≫ (ρ_ X).inv ≫ sectorProgramGate v h K t = 0 := by
-  sorry
 
 end Gates
 
@@ -529,88 +502,5 @@ theorem exists_dataRotation [Nonempty V] (hn : 2 ≤ n) (hR : 2 ≤ R) :
   exact e ▸ ⟨hxX, hx⟩
 
 end Code
-
-namespace MoveEdge
-
-variable {Q : Type*} {n R : ℕ} (hN : 3 ≤ n * R) (δ : ℝ) (e : MoveEdge Q (n * R)) (q : Q)
-  (j : Fin (n * R))
-
-/-- The letters of the source and of the target word at the edge are those of the kind. -/
-private theorem kind_letters : e.src e.1.2.1 = e.kind.src.1 ∧
-    e.src (finRotate (n * R) e.1.2.1) = e.kind.src.2 ∧ e.tgt e.1.2.1 = e.kind.tgt.1 ∧
-      e.tgt (finRotate (n * R) e.1.2.1) = e.kind.tgt.2 := by
-  have h := e.tgt_pair
-  rw [← e.kind_tgt] at h
-  exact ⟨congrArg Prod.fst e.kind_src.symm, congrArg Prod.snd e.kind_src.symm, congrArg Prod.fst h,
-    congrArg Prod.snd h⟩
-
-/-- The weight of an edge is that of its kind. -/
-private theorem weight_eq : e.weight δ = e.kind.weight δ := by
-  have h : e.1.1 e.1.2.1 = e.kind.src.1 := e.kind_letters.1
-  rw [weight, h]
-  cases e.kind <;> rfl
-
-include hN
-
-/-- The edge from the idle word to the first sweep word. `module: sector-clock-chart.chart` -/
-theorem kind_of_idle_sweep {y : Fin (n * R - 1)} (hy : y.val = 0)
-    (hs : e.src = clockPathWord q j .idle) (ht : e.tgt = clockPathWord q j (.sweep y)) :
-    e.kind = .emit q ∧ ((e.1.2.1 - j : Fin (n * R)) : ℕ) = 0 ∧ e.weight δ = δ := by
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := e.kind_letters
-  rw [weight_eq]
-  rw [hs] at h₁ h₂
-  rw [ht] at h₃ h₄
-  generalize e.kind = μ at *
-  cases μ <;> simp only [clockPathWord, ClockMove.src, ClockMove.tgt] at h₁ h₂ h₃ h₄ <;>
-    split_ifs at h₁ h₃
-  simp_all [ClockMove.weight]
-
-/-- An edge between two sweep words. `module: sector-clock-chart.chart` -/
-theorem kind_of_sweep_sweep {y y' : Fin (n * R - 1)} (hy : y'.val = y.val + 1)
-    (hs : e.src = clockPathWord q j (.sweep y)) (ht : e.tgt = clockPathWord q j (.sweep y')) :
-    e.kind = .carry q ∧ ((e.1.2.1 - j : Fin (n * R)) : ℕ) = y.val + 1 ∧ e.weight δ = 1 := by
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := e.kind_letters
-  rw [weight_eq]
-  rw [hs] at h₁ h₂
-  rw [ht] at h₃ h₄
-  generalize e.kind = μ at *
-  cases μ <;> simp only [clockPathWord, ClockMove.src, ClockMove.tgt] at h₁ h₂ h₃ h₄ <;>
-    split_ifs at h₁ h₃
-  all_goals simp_all [ClockMove.weight]
-
-/-- The edge from the finished word to the last sweep word. `module: sector-clock-chart.chart` -/
-theorem kind_of_done_sweep {y : Fin (n * R - 1)} (hy : y.val + 2 = n * R)
-    (hs : e.src = clockPathWord q j .done) (ht : e.tgt = clockPathWord q j (.sweep y)) :
-    e.kind = .absorb q ∧ ((e.1.2.1 - j : Fin (n * R)) : ℕ) = n * R - 1 ∧ e.weight δ = 1 := by
-  sorry
-
-/-- The edge from the idle word to the first branch word. `module: sector-clock-chart.chart` -/
-theorem kind_of_idle_branch {k : Fin (n * R - 1)} (hk : k.val = 0)
-    (hs : e.src = clockPathWord q j .idle) (ht : e.tgt = clockPathWord q j (.branch k)) :
-    e.kind = .collect q (by omega) ∧ ((e.1.2.1 - j : Fin (n * R)) : ℕ) = 0 ∧ e.weight δ = δ := by
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := e.kind_letters
-  rw [weight_eq]
-  rw [hs] at h₁ h₂
-  rw [ht] at h₃ h₄
-  generalize e.kind = μ at *
-  cases μ <;> simp only [clockPathWord, ClockMove.src, ClockMove.tgt] at h₁ h₂ h₃ h₄ <;>
-    split_ifs at h₁ h₃
-  simp_all [ClockMove.weight]
-
-/-- An edge between two branch words. `module: sector-clock-chart.chart` -/
-theorem kind_of_branch_branch {k k' : Fin (n * R - 1)} (hk : k'.val = k.val + 1)
-    (hs : e.src = clockPathWord q j (.branch k)) (ht : e.tgt = clockPathWord q j (.branch k')) :
-    e.kind = .extend q (k.val + 1) (by omega) (by omega) ∧
-      ((e.1.2.1 - j : Fin (n * R)) : ℕ) = k.val + 1 ∧ e.weight δ = 1 := by
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := e.kind_letters
-  rw [weight_eq]
-  rw [hs] at h₁ h₂
-  rw [ht] at h₃ h₄
-  generalize e.kind = μ at *
-  cases μ <;> simp only [clockPathWord, ClockMove.src, ClockMove.tgt] at h₁ h₂ h₃ h₄ <;>
-    split_ifs at h₁ h₃
-  simp_all [ClockMove.weight]
-
-end MoveEdge
 
 end CftAnyons

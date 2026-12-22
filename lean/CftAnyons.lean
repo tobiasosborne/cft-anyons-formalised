@@ -490,6 +490,7 @@ import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SectorClockChart.Pieces
+import CftAnyons.Results.Carrier.SectorClockChart.ProgramEdges
 import CftAnyons.Results.Carrier.SectorClockLocal
 import CftAnyons.Results.Carrier.SectorClockLocal.Arcs
 import CftAnyons.Results.Carrier.SectorClockLocal.Certificates
