@@ -120,7 +120,8 @@ Lean calls run in three pools (`lean/scripts/lake.sh`): workers share ten slots,
 only for single files, never for a build. A worktree created before 2026-12-21 10:20 still has the old scripts, in
 which every `check.sh` queues for one slot: in such a worktree run
 `git checkout main -- lean/scripts/lake.sh lean/scripts/check.sh` before the gate, or merge main. A cold full build
-in a fresh worktree takes half an hour at two threads; copy `lean/.lake/build` of the main checkout first.
+in a fresh worktree takes half an hour at two threads. `lean/scripts/setup-worktree.sh` copies the compiled files of
+the main checkout, so run it first in every new worktree; after it the first build takes seconds.
 
 Before a proof of a new interface is commissioned, check that the output types elaborate: write them with
 `:= by sorry` into a file under `scratch/` and run `cd lean && CFTAF_ORCH=1 scripts/lake.sh env lean ../scratch/FILE`.
