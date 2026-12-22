@@ -21,6 +21,7 @@ import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
+import CftAnyons.Defs.ClockGate
 import CftAnyons.Defs.ClockKernelVector
 import CftAnyons.Defs.ClockPath
 import CftAnyons.Defs.ClockPathChart
@@ -40,6 +41,7 @@ import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
+import CftAnyons.Defs.DualPower
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FiniteSpinTower
@@ -103,6 +105,7 @@ import CftAnyons.Defs.RankBoundedProjection
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RefinementTower
 import CftAnyons.Defs.ReturnRegister
+import CftAnyons.Defs.RingClock
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
@@ -139,6 +142,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
@@ -292,6 +296,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.RingClockForm
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
@@ -311,6 +316,7 @@ import CftAnyons.Results.Carrier.SingleOffsetProgram
 import CftAnyons.Results.Carrier.SiteExistence
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
+import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Carrier.SparseSelectorLimit
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
@@ -352,9 +358,11 @@ import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
 import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
+import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.RingLocality
+import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
@@ -506,6 +514,7 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
+import CftAnyons.Results.Nets.TwoCopyFamily
 import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.UniformSubspaceCutoff

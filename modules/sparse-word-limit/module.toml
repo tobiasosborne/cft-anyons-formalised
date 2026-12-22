@@ -1,0 +1,232 @@
+id = "sparse-word-limit"
+title = "The word Hamiltonian converges to the spin Hamiltonian"
+kind = "theorem"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "b2bfdd5f6e147752d950479bc947cfd28e3de355f2bb4cab667719d10e145b95"
+rows = ["L41", "L57"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.SparseWordLimit"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
+reviewer = ""
+notes = '''L41 (2) and L57 on words, module 6 of the split of audits/2026-12-22-neutral-ring-heat.md: sparse-selector-limit applied to the sparse unit clock of unit-chart, with s = N², and single-offset-program to pass from the data space to the spin space. No category. The thresholds depend only on t, c₀, Mtr, ε (heat), T₀, ε (evolution) and ε (band), not on n, R, d separately. The hypotheses are those of L41 §1: dⁿ ≤ N and ‖K‖ < N; the trace bound at t/2 is the one of neutral-spin-heat-bound. The threshold N + log(2 + dim) ≤ N² uses the letter count 4N³ of neutral-ring-schedule: dim ≤ (4N³)^N. The program satisfies ‖B‖ ≤ 2N⁶ ≤ s⁶. band is finding B4 on words; the reference operator is K' on X, its bottom is that of K because ‖K‖ < N. In the band X is the sparse code D_N, which is ⋂_k D_{k+2} by sparse-code.spaces. Longest module of the group: if it is too long for one sitting, split off the thresholds.'''
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "clock-kernel-vector"
+
+[[input]]
+kind = "definition"
+ref = "coherent-idle-embedding"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-pair-map"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-program"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "clock-norm"
+
+[[input]]
+kind = "definition"
+ref = "sparse-insertion"
+
+[[input]]
+kind = "definition"
+ref = "sparse-program"
+
+[[input]]
+kind = "definition"
+ref = "idle-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "word-comparison"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "module"
+name = "selector_heat"
+ref = "sparse-selector-limit.heat"
+type = '''trace-norm limit of the heat of s⁵⁴C + s²⁰(G − b₀) + B'''
+
+[[input]]
+kind = "module"
+name = "selector_evolution"
+ref = "sparse-selector-limit.evolution"
+type = '''norm limit of the evolution on the code, uniform for |t| ≤ T₀'''
+
+[[input]]
+kind = "module"
+name = "selector_band"
+ref = "sparse-selector-limit.band"
+type = '''band isometry W, compression and gap s¹⁸/4'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "unit-chart.chart"
+type = '''the path chart, hops and program of the sparse unit clock'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "neutral-ring-schedule.letters"
+type = '''at most 4N³ decorated letters'''
+
+[[input]]
+kind = "module"
+name = "spaces"
+ref = "sparse-code.spaces"
+type = '''⋂_k D_{k+2} = D_N and finrank D_N = R · |V|^n'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "sparse-program.isometry"
+type = '''E_0 is an isometry into X'''
+
+[[input]]
+kind = "module"
+name = "energy"
+ref = "sparse-program.energy"
+type = '''K' is self-adjoint, P_X K' = K' = K' P_X, K' E₀ = E₀ K, ‖K'‖ ≤ N, lower bounds'''
+
+[[input]]
+kind = "module"
+name = "program_heat"
+ref = "sparse-program.heat"
+type = '''P_X e^{-tK'} against E₀e^{-tK}E₀^*, trace norm and trace'''
+
+[[input]]
+kind = "module"
+name = "trace_triangle"
+ref = "trace-norm.norm"
+type = '''the trace norm is a norm'''
+
+[[input]]
+kind = "module"
+name = "trace_ideal"
+ref = "trace-norm.ideal"
+type = '''‖A X B‖₁ ≤ ‖A‖ ‖X‖₁ ‖B‖'''
+
+[[output]]
+name = "heat"
+type = '''{t c₀ Mtr ε : ℝ} (ht : 0 < t) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {n R d : ℕ} [NeZero n] [NeZero d] (_ : 2 ≤ n) (hR : 2 ≤ R) (_ : N₀ ≤ n * R)
+      (_ : d ^ n ≤ n * R) (K : SpinWords n d →L[ℂ] SpinWords n d) (_ : IsSelfAdjoint K)
+      (_ : ‖K‖ < (n * R : ℕ)) (_ : -c₀ • 1 ≤ K)
+      (_ : (LinearMap.trace ℂ (SpinWords n d)
+        (NormedSpace.exp (-(t / 2) • K) : SpinWords n d →L[ℂ] SpinWords n d)).re ≤ Mtr),
+      let H := wordHamiltonian (programOnData (by omega) K)
+      let D := wordComparison (d := d) (n := n) (show 0 < R by omega)
+      traceNorm (NormedSpace.exp (-t • H) - D ∘L NormedSpace.exp (-t • K) ∘L adjoint D) ≤ ε'''
+statement = '''Let $t>0$, $c_0,M\in\RR$ and $\varepsilon>0$. There is $N_0$ such that for $n,R\ge2$, $d\ge1$ and $N=nR\ge N_0$ with $d^n\le N$, and every self-adjoint $K$ on the spin word space with $\norm K<N$, $K\ge-c_0$ and $\tr\ee^{-tK/2}\le M$: with the clock Hamiltonian on words $H$ (\dref{clock-word-hamiltonian}) of the program operator of $K$ (\dref{sparse-program}) and the comparison map $D$ on words (\dref{word-comparison}), $\tnorm{\ee^{-tH}-D\ee^{-tK}\adj D}\le\varepsilon$ (\dref{trace-norm}).'''
+lean = "CftAnyons.UnitChart.exists_traceNorm_exp_wordHamiltonian_sub_le"
+
+[[output]]
+name = "evolution"
+type = '''{T₀ ε : ℝ} (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {n R d : ℕ} [NeZero n] [NeZero d] (_ : 2 ≤ n) (hR : 2 ≤ R) (_ : N₀ ≤ n * R)
+      (_ : d ^ n ≤ n * R) (K : SpinWords n d →L[ℂ] SpinWords n d) (_ : IsSelfAdjoint K)
+      (_ : ‖K‖ < (n * R : ℕ)) (t : ℝ) (_ : |t| ≤ T₀),
+      let H := wordHamiltonian (programOnData (by omega) K)
+      let D := wordComparison (d := d) (n := n) (show 0 < R by omega)
+      ‖NormedSpace.exp (((t : ℂ) * Complex.I) • H) ∘L D -
+        D ∘L NormedSpace.exp (((t : ℂ) * Complex.I) • K)‖ ≤ ε'''
+statement = '''Let $T_0\in\RR$ and $\varepsilon>0$. There is $N_0$ such that for $n,R\ge2$, $d\ge1$ and $N=nR\ge N_0$ with $d^n\le N$, every self-adjoint $K$ on the spin word space with $\norm K<N$ and every $t$ with $\abs t\le T_0$, in the notation of \textbf{heat}, $\norm{\ee^{\ii tH}D-D\ee^{\ii tK}}\le\varepsilon$.'''
+lean = "CftAnyons.UnitChart.exists_norm_exp_wordHamiltonian_comp_sub_le"
+
+[[output]]
+name = "band"
+type = '''{ε : ℝ} (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {n R d : ℕ} [NeZero n] [NeZero d] (_ : 2 ≤ n) (hR : 2 ≤ R) (_ : N₀ ≤ n * R)
+      (_ : d ^ n ≤ n * R) (K : SpinWords n d →L[ℂ] SpinWords n d) (_ : IsSelfAdjoint K)
+      (_ : ‖K‖ < (n * R : ℕ)),
+      let Q := programOnData (show 0 < R by omega) K
+      let H := wordHamiltonian Q
+      let X := sparsePrefixSpace n R (Fin d) (n * R)
+      haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+      ∃ W : X →ₗᵢ[ℂ] Words n R (Fin d),
+        (∀ x, H (W x) ∈ LinearMap.range W.toLinearMap) ∧
+        ‖W.toContinuousLinearMap ∘L X.orthogonalProjectionOnto ∘L sparseInsert n R d ⟨0, by omega⟩ -
+          wordComparison (by omega)‖ ≤ ε ∧
+        (∀ x y : X, ‖⟪W x, H (W y)⟫_ℂ -
+          ⟪(x : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d))), Q y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖) ∧
+        ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ,
+          ((n * R : ℕ) : ℝ) ^ 36 / 4 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+statement = '''Let $\varepsilon>0$. There is $N_0$ such that for $n,R\ge2$, $d\ge1$ and $N=nR\ge N_0$ with $d^n\le N$ and every self-adjoint $K$ on the spin word space with $\norm K<N$ there is an isometry $W$ from the sparse code $X=\mathcal D_N$ (\dref{sparse-prefix-space}) to the space of decorated words with the following properties, in the notation of \textbf{heat}, with the program operator $K'$ of $K$ and the insertion $E_0$ (\dref{sparse-insertion}): the range of $W$ is invariant under $H$; $\norm{WP_XE_0-D}\le\varepsilon$; $\abs{\ip{Wx}{HWy}-\ip x{K'y}}\le\varepsilon\norm x\norm y$ for $x,y\in X$; and $\ip x{Hx}\ge\tfrac14N^{36}\norm x^2$ for $x$ orthogonal to the range of $W$.'''
+lean = "CftAnyons.UnitChart.exists_wordHamiltonian_band"

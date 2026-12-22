@@ -1,0 +1,135 @@
+id = "sparse-program"
+title = "The single-offset program on the data space"
+kind = "lemma"
+strand = "carrier"
+status = "verified"
+accepted_sha256 = "82d9f2acdbed44dbd9065826ed5293ef4afa2b248d15fa3df4a7fb0ec254a5e3"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.SparseProgram"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 72500b9"
+notes = '''L41 (1) and the review of its §1: the facts on K' = E₀KE₀^* + N(P_X − E₀E₀^*) that the clock modules use, in the form of the database entry sparse-program. They follow from single-offset-program (with λ = N) and sparse-code. heat is stated for P_X e^{-tK'}, the heat on X: off X the operator K' is zero and its heat is the identity. dim X = R dⁿ. The last clause of energy needs c ≥ 0 because K' vanishes off X.'''
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
+[[input]]
+kind = "definition"
+ref = "sparse-insertion"
+
+[[input]]
+kind = "definition"
+ref = "sparse-program"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "module"
+name = "offset_energy"
+ref = "single-offset-program.energy"
+type = '''L = E₀KE₀^* + λ(1 − E₀E₀^*) is self-adjoint, commutes with T^R, ‖L‖ ≤ max(‖K‖, |λ|), lower bounds pass over'''
+
+[[input]]
+kind = "module"
+name = "offset_heat"
+ref = "single-offset-program.heat"
+type = '''trace norm and trace of e^{-tL} against E₀e^{-tK}E₀^*'''
+
+[[input]]
+kind = "module"
+name = "offset_shift"
+ref = "single-offset-program.sparse"
+type = '''T^R E₀ = E₀ S'''
+
+[[input]]
+kind = "module"
+name = "spaces"
+ref = "sparse-code.spaces"
+type = '''the sparse prefix spaces decrease and finrank D_N = R · |V|^n'''
+
+[[input]]
+kind = "module"
+name = "embedding"
+ref = "sparse-code.embedding"
+type = '''isometries E_s with orthogonal ranges that span D_N, and the shift T on D_N'''
+
+[[output]]
+name = "isometry"
+type = '''{n R d : ℕ} [NeZero n] (s : Fin R) :
+    adjoint (sparseInsert n R d s) ∘L sparseInsert n R d s = 1 ∧
+      ∀ x, sparseInsert n R d s x ∈ sparsePrefixSpace n R (Fin d) (n * R)'''
+statement = '''Let $n\ge1$, $0\le s<R$ and $N=nR$. The insertion $E_s$ (\dref{sparse-insertion}) is an isometry with range in the sparse code $X=\mathcal D_N$ (\dref{sparse-prefix-space}).'''
+lean = "CftAnyons.UnitChart.sparseInsert_isometry"
+
+[[output]]
+name = "energy"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] SpinWords n d}
+    (hK : IsSelfAdjoint K) :
+    let X := sparsePrefixSpace n R (Fin d) (n * R)
+    haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+    let P := X.subtypeL ∘L X.orthogonalProjectionOnto
+    let Q := programOnData hR K
+    let E := sparseInsert n R d ⟨0, hR⟩
+    IsSelfAdjoint Q ∧ P ∘L Q = Q ∧ Q ∘L P = Q ∧ Q ∘L E = E ∘L K ∧ (‖K‖ ≤ (n * R : ℕ) → ‖Q‖ ≤ (n * R : ℕ)) ∧
+      ∀ c : ℝ, 0 ≤ c → -c • 1 ≤ K → -c • 1 ≤ Q'''
+statement = '''Let $n,R\ge1$, $N=nR$, $K$ a self-adjoint operator on the spin word space, $K'$ its program operator (\dref{sparse-program}) and $P_X$ the projection onto the sparse code. Then $K'$ is self-adjoint, $P_XK'=K'=K'P_X$, $K'E_0=E_0K$, $\norm{K'}\le N$ if $\norm K\le N$, and $K'\ge-c$ for every $c\ge0$ with $K\ge-c$.'''
+lean = "CftAnyons.UnitChart.programOnData_energy"
+
+[[output]]
+name = "shift"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K S : SpinWords n d →L[ℂ] SpinWords n d}
+    (hS : IsBinShift (spinWordBasis n d) S) (hKS : Commute K S) :
+    let T := wordShift (n * R) (Option (Fin d))
+    let E := sparseInsert n R d ⟨0, hR⟩
+    (∀ x, (T ^ R) (E x) = E (S x)) ∧ ∀ v, (T ^ R) (programOnData hR K v) = programOnData hR K ((T ^ R) v)'''
+statement = '''Let $n,R\ge1$, $S$ the cyclic shift of the bins (\dref{bin-shift}) and $S_N$ the word shift (\dref{word-shift}). Then $S_N^RE_0=E_0S$, and if $K$ commutes with $S$, then $S_N^R$ commutes with the program operator $K'$.'''
+lean = "CftAnyons.UnitChart.wordShift_pow_programOnData"
+
+[[output]]
+name = "heat"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] SpinWords n d}
+    (hK : IsSelfAdjoint K) (t : ℝ) :
+    let X := sparsePrefixSpace n R (Fin d) (n * R)
+    haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+    let P := X.subtypeL ∘L X.orthogonalProjectionOnto
+    let Q := programOnData hR K
+    let E := sparseInsert n R d ⟨0, hR⟩
+    traceNorm (P ∘L NormedSpace.exp (-t • Q) - E ∘L NormedSpace.exp (-t • K) ∘L adjoint E) =
+        ((R : ℝ) - 1) * d ^ n * Real.exp (-t * (n * R : ℕ)) ∧
+      (LinearMap.trace ℂ (EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)))
+          (P ∘L NormedSpace.exp (-t • Q) : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)))).re =
+        (LinearMap.trace ℂ (SpinWords n d) (NormedSpace.exp (-t • K) : SpinWords n d →L[ℂ] SpinWords n d)).re +
+          ((R : ℝ) - 1) * d ^ n * Real.exp (-t * (n * R : ℕ))'''
+statement = '''In the setting of \textbf{energy} let $t\in\RR$. Then $\tnorm{P_X\ee^{-tK'}-E_0\ee^{-tK}\adj{E_0}}=(R-1)d^n\ee^{-tN}$ (\dref{trace-norm}), and $\tr P_X\ee^{-tK'}=\tr\ee^{-tK}+(R-1)d^n\ee^{-tN}$ (\dref{operator-exponential}).'''
+lean = "CftAnyons.UnitChart.traceNorm_exp_programOnData_sub"
