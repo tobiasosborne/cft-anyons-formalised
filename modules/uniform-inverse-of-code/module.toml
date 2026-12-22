@@ -1,0 +1,246 @@
+id = "uniform-inverse-of-code"
+title = "The common vacuum theorem for nets with a cyclic vector code"
+kind = "theorem"
+strand = "fusion"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.UniformInverseOfCode"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''Design modules/uniform-inverse/proposal.md, review audits/2026-12-22-uniform-inverse-design.md. Conditional: the cyclic vector code (cyclic-vector-code) is a hypothesis, supplied by nothing in the library for a net of L94. The item L94 stays open. Main form: every unit site, the dual chosen before the net. Unit sites exist by site-existence; on the site 1 ⊕ 1 constructed there the rings are tensor powers of a two-dimensional space and do not see the category. mobius: any dynamics commuting with the rotations is allowed. It is not the chiral case of L94, which takes the rotations for the dynamics, stripUnitary X t = U(rot t); only the version with this hypothesis may be called that (ruling of 2026-12-22). full: inner continuity follows from strong additivity (circle-net-consequences.inner). Example in Lean: the trivial net on ℂ. On paper the constant diagonal net on ℂ² with constant words as code satisfies the hypotheses too (review, §3), so the word conformal is not earned by the hypotheses.'''
+
+[[input]]
+kind = "module"
+name = "site"
+ref = "lattice-vacuum-limit.site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), letI := P; IsCentralPairing u.unitaryObj D''''
+
+[[input]]
+kind = "module"
+name = "ready"
+ref = "lattice-vacuum-limit.ready"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (u : UnitSite C) {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (hT : Nonempty (FiniteSpinTower A Rot X)) :
+    ∃ T : FiniteSpinTower A Rot X, 2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧
+      Nonempty (LatticeSchedule u.unitaryObj.obj.1 T.n T.d T.c)'''
+
+[[input]]
+kind = "module"
+name = "limit"
+ref = "lattice-vacuum-limit.limit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X)
+    (hRot : A.IsRotationCovariant Rot) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous)
+    (T : FiniteSpinTower A Rot X) (hn : 2 ≤ T.n 0) (W : LatticeSchedule D.obj.1 T.n T.d T.c) :
+    ∃ (𝓛 : LatticeVacuumModel D.obj.1 D'.obj.1 T W)
+      (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, NeutralRing C D.obj.1 (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+      (σ : ∀ k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      𝓛.loc.Represents A ∧ (∀ k, Function.Surjective (𝓛.obs.π k)) ∧
+      IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ ∧
+      ∃ ρ : ∀ k, unitary (StageAlgebra C D.obj.1 (W.size k)),
+        (∀ k, IsStageRotation D.obj.1 D'.obj.1 (W.size k) (ρ k)) ∧
+        ∀ (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / T.n k)) atTop (𝓝 u) → ∀ ξ,
+          let r := fun k ↦ (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C D.obj.1 (W.size k))) :
+            StageAlgebra C D.obj.1 (W.size k))
+          Tendsto (fun k ↦ j k (stageProjection D.obj.1 _ (r k) (adjoint (j k).toContinuousLinearMap (J ξ))))
+            atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+          Tendsto (fun k ↦ σ k (r k) (J ξ)) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
+
+[[input]]
+kind = "module"
+name = "nonempty"
+ref = "finite-spin-tower-exists.nonempty"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) (hX : NetDynamics A.vacuum R X) (C : CyclicVectorCode A R) : Nonempty (FiniteSpinTower A R X)'''
+
+[[input]]
+kind = "module"
+name = "closed"
+ref = "cylinder-generation.closed"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CylinderNet H) (hcov : A.IsMobiusCovariant)
+    (hin : A.timeZeroNet.IsInnerContinuous) (hsa : A.timeZeroNet.IsStronglyAdditive)
+    {V : ℝ → H →L[ℂ] H} (hV : A.IsTimeCovariant V) (O : DoubleCone) :
+    (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ (s : ℝ) (J : ProperArc) (_ : closure ((· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+        (fun T : H →L[ℂ] H ↦ V s * T * star (V s)) ''
+          (A.timeZeroNet.algebras J : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "definition"
+ref = "cyclic-vector-code"
+
+[[input]]
+kind = "definition"
+ref = "lattice-realisation"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule"
+
+[[input]]
+kind = "definition"
+ref = "lattice-vacuum-model"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "stage-rotation"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-covariant"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-time"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-cone"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}, NetDynamics A.vacuum Rot X →
+        A.IsRotationCovariant Rot → A.IsHaagDual → A.IsInnerContinuous → Nonempty (CyclicVectorCode A Rot) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
+statement = '''Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the circle (\dref{circle-net}) that is rotation covariant (\dref{circle-net-rotations}), Haag dual and inner continuous (\dref{circle-net-haag-dual}, \dref{circle-net-inner-continuous}) with $X$ a heat for the vacuum and the $R(x)$ (\dref{net-dynamics}), \textbf{and that has a cyclic vector code} (\dref{cyclic-vector-code}), the net is lattice realised on $Y$ (\dref{lattice-realisation}).'''
+lean = "CategoryTheory.Center.uniformInverse_of_code"
+
+[[output]]
+name = "mobius"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        NetDynamics A.vacuum Rot X → A.toCircleNet.IsHaagDual → A.toCircleNet.IsInnerContinuous →
+        Nonempty (CyclicVectorCode A.toCircleNet Rot) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X'''
+statement = '''Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every M\"obius covariant net on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, Haag dual and inner continuous, with $X$ a heat for the vacuum and the $R(x)$ (\dref{net-dynamics}), \textbf{and that has a cyclic vector code} (\dref{cyclic-vector-code}), the underlying net on the circle (\dref{local-mobius-net-to-circle-net}) is lattice realised on $Y$ (\dref{lattice-realisation}).'''
+lean = "CategoryTheory.Center.uniformInverse_mobius_of_code"
+
+[[output]]
+name = "full"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+        NetDynamics A.vacuum Rot X → A.timeZeroNet.IsRotationCovariant Rot → A.timeZeroNet.IsHaagDual →
+        A.timeZeroNet.IsStronglyAdditive → A.IsMobiusCovariant →
+        A.IsTimeCovariant (stripUnitary X) → Nonempty (CyclicVectorCode A.timeZeroNet Rot) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A.timeZeroNet Rot X ∧
+        ∀ O : DoubleCone, (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+          (⋃ (s : ℝ) (I : ProperArc) (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+            (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
+              (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
+statement = '''Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}) and whose time-zero net $A_0$ (\dref{time-zero-net}) is rotation covariant, Haag dual and strongly additive (\dref{circle-net-strongly-additive}) with $X$ a heat for the vacuum and the $R(x)$ (\dref{net-dynamics}), such that $\Ug{X}{t}$ implements the time translations (\dref{cylinder-net-time}) \textbf{and $A_0$ has a cyclic vector code} (\dref{cyclic-vector-code}): $A_0$ is lattice realised on $Y$ (\dref{lattice-realisation}), and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$.'''
+lean = "CategoryTheory.Center.uniformInverse_full_of_code"

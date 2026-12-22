@@ -1,0 +1,16 @@
+# Review 1 of pasted-locality
+
+Reviewer: GPT-6.2 Sol, independent. Prover: Claude Opus 5.6 (xhigh). 2026-12-22.
+Verdict: ACCEPT
+
+## Findings
+
+None.
+
+## Checked
+
+- **One-sided hypothesis in `agree`.** Remove just the finitely many endpoints of the first family's middles. Their complement consists of the first family's open middles and cores, in cyclic order. Each nonempty connected subarc of `I` avoiding those endpoints lies in one piece. A subarc in middle `i` hits the enlarged cell `i` of the first family, so equality of the centre class, radius and transition at `i` makes the second middle and its chart identical. A subarc in core `i` also hits that enlarged cell, giving endpoint agreement at `i` and `i+1`. The two endpoint lift shifts are integers. Their difference is the difference of the two forward gaps, each in `(0,1)` since the positive gaps sum to one and `n≥2`. Thus the shifts are equal, and the second core is the same subset of the circle with the same slot. This checks both families on every subarc used in `arc-generation.off_finite`. Compatibility gives agreement of the two maps at `I` on those subarc algebras. Both maps are normal representations on `{I}`, so strong additivity extends the equality to all of `A(I)`.
+- **Small and large arcs.** For `n=2` a hit on either enlarged cell fixes both labels, with the placements at cuts 0 and 1 still ordered as `(1,0)` and `(0,1)`, respectively. At the seam the gap comparison uses `x₀+1` and `x'₀+1`, so the added turns cancel. For an arc spanning almost one turn the same finite decomposition of `I` applies. It uses agreement inside a single proper arc and works when an endpoint of `I` belongs to the removed set. Checked with rational examples including a 0.99-turn arc, a seam crossing, and a three-cut case in which the two ends of the only relevant cell agree modulo one while the remaining cut moves.
+- **`shift` and `lift`.** Equality of all labelled classes gives integer differences. The forward-gap comparison equates consecutive differences, hence all of them. For one cut a common shift exists immediately. Translating all centres and endpoints by the common integer preserves all core and middle images, so the pasted conditions transfer even with arbitrary radii as in the stated `lift`.
+- **`rotate`.** Conjugation by the inverse rotation takes `A(I)` to `A(Rot(−2πu)I)` and respects inclusions. Unitary conjugation preserves the local normality and compatibility required of the transported family. On product vectors the tensor-power rotation conjugates each single placement as claimed. Normality and the elementary tensor rule give the pair placement identity in either slot order. The middle chart then transports by `W'ᵢ R(u)=(R(u)⊗R(u))Wᵢ`, and substituting the original intertwiner identity gives `R(u)^⊗n J R(u)*` as the transported intertwiner.
+- **Interfaces.** Compared all four typed outputs with their statements. `agree` tests intersections against the first data and asserts equality on `A(I)`. `shift` and `lift` require strict cyclic order, with no transition assumption. `rotate` gives the displayed family on all arguments and transports every vacuum intertwiner, in the stated direction.

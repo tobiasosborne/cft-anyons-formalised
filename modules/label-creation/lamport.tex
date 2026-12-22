@@ -1,0 +1,94 @@
+\modulehead{label-creation}{Creation of a label between two labels in one window}
+\begin{statement}
+Let $(B_w)$ be a Hilbert basis of $D$ indexed by the words over $\Zmod{n}$ (for $n=0$ the bins are the integers) in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$.
+
+\textbf{unitary.} For every family of amplitudes $a_u\colon A\times\upto{g}\to\CC$, $u$ a word on $A$, the creation operator of $t$ \dref{label-creation} is unitary.
+
+\textbf{support.} For every such family it is supported on $A$ \dref{bin-support}.
+
+In the other outputs let $s,s'\in\iota$, $C$ a relation on $A\times\upto{g}$, $a_{p,p'}\colon A\times\upto{g}\to\CC$ amplitudes, and $G$ the creation operator of $t$ with the letter $j_0$ for the amplitudes of $s,s',C,a$ \dref{pair-amplitude}. Let $x$ give for each label a place or nothing, let
+$e\colon\iota\to J$, and let $w(x,e)$ be the word of \dref{partial-placement-word}.
+
+\textbf{action.} Suppose that $x_t$ is nothing, that $x_s=p$ and $x_{s'}=p'$ are places in bins of $A$ with $C(p,p')$, and that $\sum_y\abs{a_{p,p'}(y)}^2=1$. Then
+$GB_{w(x,e)}=\sum_ya_{p,p'}(y)B_{w(x^y,e')}$, where $y$ runs over $A\times\upto{g}$, $x^y$ is $x$ with $t$ at the place $y$, and $e'$ is $e$ with $e'_t=j_0$.
+
+\textbf{no-action.} Suppose that $s,s'\ne t$, and that there are no places $q,q'\in A\times\upto{g}$ with $x_s=q$, $x_{s'}=q'$ and $C(q,q')$. Then $GB_{w(x,e)}=B_{w(x,e)}$, whether or not $t$ is present.
+\end{statement}
+
+\begin{proof}
+A word shows the label $l$ in the bin $j$ if its letter in $j$ gives for $l$ a pair of an offset and an element of $J$, and then it shows $l$ at the place of this bin and this offset. A label is absent if it is shown in no bin. Let $Y=A\times\upto{g}$, a finite set. Let $L$ be
+$\ell^2$ of the words on $A$, with the standard basis $(\delta_u)$. The sets $\iota$ and $J$ are arbitrary, so there may be infinitely many words on $A$.
+
+For a family of amplitudes $(a_u)$ let $U$ be the set of the words $u$ on $A$ in which $t$ is absent and $\sum_{y\in Y}\abs{a_u(y)}^2=1$. For a word $u$ on $A$ in which $t$ is absent and $y\in Y$ let $u^y$ be $u$ with $t$ written at the place $y$ with the letter $j_0$: it shows $t$ at $y$, with $j_0$, and
+nowhere else, and it is $u$ at the other labels. For $u\in U$ let $\psi_u=\sum_{y\in Y}a_u(y)\delta_{u^y}$. This is the notation of \dref{label-creation}, with $\delta_{u,y}=\delta_{u^y}$.
+
+\step{1}{1} Let $u,v$ be words on $A$ in which $t$ is absent, and $y,y_1\in Y$. If $u^y=v^{y_1}$, then $u=v$ and $y=y_1$. Moreover $u^y\ne v$.
+\pf $u^y$ shows $t$ at $y$ only, so $y=y_1$. At the labels other than $t$, $u=u^y=v^{y_1}=v$, and at $t$ both $u$ and $v$ give nothing. So $u=v$. The word $v$ does not show $t$, but $u^y$ does.
+
+\step{1}{2} For $u,v\in U$: $\ip{\delta_u}{\delta_v}=\ip{\psi_u}{\psi_v}$, which is $1$ if $u=v$ and $0$ otherwise, and $\ip{\delta_u}{\psi_v}=0$.
+\pf The vectors $\delta_u$ are part of the standard basis. By $\langle1\rangle1$ $\ip{\delta_{u^y}}{\delta_{v^{y_1}}}$ is $1$ if $u=v$ and $y=y_1$, and $0$ otherwise. The sums over $Y$ are finite, so $\ip{\psi_u}{\psi_v}=0$ for $u\ne v$, and
+$\ip{\psi_u}{\psi_u}=\sum_y\abs{a_u(y)}^2=1$ because $u\in U$. By $\langle1\rangle1$ $\delta_u$ is orthogonal to every $\delta_{v^y}$, hence to $\psi_v$.
+
+\step{1}{3} There is exactly one bounded operator $G_0$ on $L$ with $G_0\delta_u=\psi_u$ and $G_0\psi_u=\delta_u$ for all $u\in U$ and $G_0\xi=\xi$ for every $\xi$ that is orthogonal to all $\delta_u$ and $\psi_u$, $u\in U$. It is unitary.
+
+\step{2}{1} Let $F$ be the orthogonal projection onto the closure $K$ of the span of the vectors $\delta_u-\psi_u$, $u\in U$, and $G_0=\one-2F$. Then $G_0$ is unitary.
+\pf By $\langle1\rangle2$ the vectors $d_u=(\delta_u-\psi_u)/\sqrt2$, $u\in U$, are orthonormal. The linear map with $\delta_u\mapsto d_u$ on the finite sums in $\ell^2(U)$ preserves norms, so it extends to an isometry $V\colon\ell^2(U)\to L$, whatever the size of $U$. Its range is closed and
+contains the $d_u$ as images of a basis, so it is $K$. Let $F=V\adj V$. It is self-adjoint, $F^2=V(\adj VV)\adj V=F$, $FV=V$, and $F\xi=0$ if $\xi$ is orthogonal to all $d_u$. So $F$ is the orthogonal projection onto $K$. $G_0$ is self-adjoint, and $G_0^2=\one-4F+4F^2=\one$.
+
+\step{2}{2} For $u\in U$, $G_0(\delta_u-\psi_u)=-(\delta_u-\psi_u)$ and $G_0(\delta_u+\psi_u)=\delta_u+\psi_u$.
+\pf $\delta_u-\psi_u\in K$, which gives the first equation. By $\langle1\rangle2$, for all $v\in U$,
+$\ip{\delta_v-\psi_v}{\delta_u+\psi_u}=\ip{\delta_v}{\delta_u}-\ip{\psi_v}{\psi_u}+\ip{\delta_v}{\psi_u}-\ip{\psi_v}{\delta_u}=0$. So $\delta_u+\psi_u$ is orthogonal to $K$, and $F(\delta_u+\psi_u)=0$.
+
+\step{2}{3} $G_0$ has the three properties of the claim.
+\pf Half the sum and half the difference of the equations in $\langle2\rangle2$ are $G_0\delta_u=\psi_u$ and $G_0\psi_u=\delta_u$. A vector $\xi$ that is orthogonal to all $\delta_u$ and $\psi_u$ is orthogonal to $K$, so $F\xi=0$.
+
+\step{2}{4} A bounded operator with the three properties is $G_0$.
+\pf Let $K_1$ be the closure of the span of all $\delta_u$ and $\psi_u$, $u\in U$. The properties fix the operator on a set with dense span in $K_1$, hence on $K_1$, and on the orthogonal complement of $K_1$. By $\langle1\rangle2$ all $\delta_u$ and $\psi_u$ together are orthonormal, so as in $\langle2\rangle1$ there is an isometry $W$ with range $K_1$, and every vector $\xi$ is the sum of $W\adj W\xi\in K_1$ and $\xi-W\adj W\xi$, which is orthogonal to $K_1$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle3$ and $\langle2\rangle4$. For infinite $U$ no operator sum over $U$ occurs, only the isometries $V$ and $W$.
+
+\step{1}{4} Let $G$ be the creation operator for $(a_u)$. It is the run operator \dref{run-operator} of $G_0$. For a word $w$ over $\Zmod{n}$ let $f_w\colon L\to D$ be the isometry of \mref{run-operators.action}: $f_w\delta_u=B_{w'}$ with $w'$ equal to $u$ on $A$ and to $w$ off $A$. Then
+$GB_w=f_wG_0\delta_{w|_A}$.
+\pf By $\langle1\rangle3$ $G_0$ is the unitary of \dref{label-creation}. For $u=w|_A$ we have $w'=w$, so $B_w=f_w\delta_{w|_A}$, and $Gf_w=f_wG_0$ by \mref{run-operators.action}.
+
+\step{1}{5} \textbf{unitary} and \textbf{support} hold.
+\pf By $\langle1\rangle3$ $G_0$ is unitary, so \mref{run-operators.unitary} and $\langle1\rangle4$ give the first claim. The second is \mref{run-operators.support}. Nothing was assumed about the amplitudes: words whose amplitudes do not have total square $1$ are not in $U$. If $Y$ is empty, the
+sum in the definition of $U$ is $0$, so $U$ is empty and $G=\one$.
+
+\step{1}{6} From here on let $(a_u)$ be the amplitudes of $s,s',C,a$. Let $u$ be a word on $A$. If $s$ and $s'$ each occur exactly once in $u$, at $q$ and $q'$, and $C(q,q')$ holds, then $a_u=a_{q,q'}$. Otherwise $a_u=0$, and $u\notin U$.
+\pf This is \dref{pair-amplitude}. The places $q,q'$ are determined by $u$. If $a_u=0$, then $\sum_y\abs{a_u(y)}^2=0\ne1$.
+
+\step{1}{7} Let $w=w(x,e)$. For a label $l$ and a place $q\in Y$, $w$ shows $l$ at $q$ if and only if $x_l=q$, and then with the letter $e_l$. If $x_l$ is a place in a bin of $A$, then $w|_A$ shows $l$ exactly once. If $x_l$ is nothing or lies in a bin outside $A$, then $l$ is absent in $w|_A$.
+\pf By \dref{partial-placement-word} the letter of $w$ in the bin $j$ gives for $l$ the pair of the offset of $x_l$ and $e_l$ if $x_l$ is a place in $j$, and nothing otherwise. So $l$ is shown at $x_l$ and nowhere else, or nowhere if $x_l$ is nothing.
+
+\step{1}{8} \textbf{action} holds.
+
+\step{2}{1} Let $w=w(x,e)$ and $u=w|_A$. Then $u\in U$ and $a_u=a_{p,p'}$.
+\pf As $x_t$ is nothing, $t$ is absent in $u$ by $\langle1\rangle7$. As $p$ and $p'$ lie in bins of $A$, $s$ and $s'$ each occur exactly once in $u$, at $p$ and $p'$, again by $\langle1\rangle7$. Since $C(p,p')$, $\langle1\rangle6$ gives $a_u=a_{p,p'}$, and the squares have total $1$ by hypothesis.
+
+\step{2}{2} For $y\in Y$ the word that is $u^y$ on $A$ and $w$ off $A$ is $w(x^y,e')$.
+\pf Let $l\ne t$. Then $x^y_l=x_l$ and $e'_l=e_l$. So $w(x^y,e')$ gives for $l$ in every bin what $w$ gives, and $u^y$ gives for $l$ what $u=w|_A$ gives. Let $l=t$. On $A$ both words show $t$ at $y$ with the letter $j_0=e'_t$, and nowhere else. Off $A$ the word $w(x^y,e')$ does not show $t$, because
+$y$ lies in a bin of $A$, and $w$ does not show $t$, because $x_t$ is nothing. Here the hypothesis is used in all bins. If $t$ were absent in $A$ only, $w$ would show $t$ off $A$, and the word would show $t$ twice.
+
+\qedstep{2}
+\pf By $\langle1\rangle4$, $\langle2\rangle1$ and $\langle1\rangle3$, $GB_w=f_wG_0\delta_u=f_w\psi_u=\sum_ya_{p,p'}(y)f_w\delta_{u^y}$, a finite sum. By $\langle2\rangle2$ $f_w\delta_{u^y}=B_{w(x^y,e')}$.
+
+The cases. If $s=s'$, then $p=p'$, the hypothesis is $C(p,p)$, and $\langle2\rangle1$ holds as it stands. $s=t$ and $s'=t$ do not occur, because $x_t$ is nothing and $x_s,x_{s'}$ are places.
+
+\step{1}{9} \textbf{no-action} holds.
+
+\step{2}{1} Let $w=w(x,e)$, $u=w|_A$ and $v\in U$. Then $u\ne v$, and $u\ne v^y$ for all $y\in Y$.
+\pf By $\langle1\rangle6$, as $v\in U$, $s$ and $s'$ each occur exactly once in $v$, at places $q,q'\in Y$ with $C(q,q')$. The word $v^y$ is $v$ at all labels other than $t$, and $s,s'\ne t$. So $v^y$ shows $s$ at $q$ and $s'$ at $q'$ too. If $u$ were $v$ or some $v^y$, then $w$ would show $s$ at
+$q$ and $s'$ at $q'$, and by $\langle1\rangle7$ $x_s=q$ and $x_{s'}=q'$ with $C(q,q')$. This is excluded by hypothesis.
+
+\step{2}{2} $G_0\delta_u=\delta_u$.
+\pf By $\langle2\rangle1$ $\delta_u$ is orthogonal to $\delta_v$ and to all $\delta_{v^y}$, hence to $\psi_v$, for all $v\in U$. Use the third property in $\langle1\rangle3$.
+
+\qedstep{2}
+\pf By $\langle1\rangle4$ $GB_w=f_wG_0\delta_u=f_w\delta_u=B_w$. The place $x_t$ was not used. If $t$ is absent in $u$, the comparison with $v\in U$ matters, and if $t$ is present in the window, that with the $v^y$; $\langle2\rangle1$ contains both. The case $s=s'$ is included. The hypothesis covers in
+particular the case that $x_s$ or $x_{s'}$ is nothing or lies outside $A$.
+
+\qedstep{1}
+\pf \textbf{unitary} and \textbf{support} are $\langle1\rangle5$, \textbf{action} is $\langle1\rangle8$, \textbf{no-action} is $\langle1\rangle9$. No property of the relation $C$ was used. This is not the argument of L39.
+\end{proof}
