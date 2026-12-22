@@ -243,6 +243,7 @@ import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
+import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.WedgeRouting
 import CftAnyons.ForMathlib.WotCompactBall
@@ -307,6 +308,7 @@ import CftAnyons.Results.Carrier.UnitCodeSector
 import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnitSpinLift
 import CftAnyons.Results.Carrier.UnusedSector
+import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
 import CftAnyons.Results.Fusion.BankCutIndependence
@@ -314,6 +316,7 @@ import CftAnyons.Results.Fusion.BankEmbedding
 import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
+import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.CyclicHamiltonian
 import CftAnyons.Results.Fusion.DualHalfBraiding
 import CftAnyons.Results.Fusion.Duality
