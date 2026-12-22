@@ -261,7 +261,9 @@ variable {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} 
 
 /-- The ring Hamiltonian with charged letters at the puncture `z`: the sum over the cells `j` of the
 term on the cell `j` and the term on the cells `j, j + 1`. The last bond is the seam. The terms do
-not depend on `z`. -/
+not depend on `z`; the half-braidings of the listed punctures enter them only through the isometries
+`before q`. The final head carries the whole matrix of `K q`, so the energies are put in and not
+derived from the category. -/
 def sectorHamiltonian [DecidableEq V] (z : Center C) (a' X X' : C) [ExactPairing z.1 a']
     [ExactPairing X X'] (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R) (p : Q → ℂ)
     (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
