@@ -1,0 +1,122 @@
+id = "spinor-diffeos"
+title = "The diffeomorphisms of the circle act on the one-particle space of the real fermion up to a sign"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SpinorDiffeos"
+prover = ""
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M8. The paper argument was read independently in modules/chiral-example/review-1.md, §4.
+The map. For a lift φ of g in turns, F(t) = exp(πit) f(t) goes to the function F' with F'(φ(t)) √φ'(t) = F(t). Another lift changes the sign, so R is multiplicative up to signs. One lift is chosen for
+each g. In periodic form the inverse of R_g is f ↦ w · (f ∘ φ) with the weight w(t) = √φ'(t) exp(πi(φ(t) - t)).
+Not an input: diffeo-unitaries. Its outputs give a unitary representation by its properties and no formula, and multiplication by a phase cocycle has the same properties. So they do not determine the
+matrix entries that the Hilbert–Schmidt bound needs (open point 5 of the proposal). The weighted pullback is built again, in ForMathlib, for this module and for spinor-mobius.
+Form. The families are those of circle-net-projective-continuity. defect and family are the hypotheses of shale-stinespring.exists and implementer-continuity.continuous.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-l2-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-haar-volume"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-change-of-variables-real-line"
+
+[[input]]
+kind = "module"
+name = "function"
+ref = "majorana-one-particle.function"
+type = '''∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "oscillatory-fourier.bound"
+type = '''{c : ℝ} (hc : 0 < c) (A B : ℝ) : ∃ C : ℝ, ∀ (a : ℝ → ℂ) (φ : ℝ → ℝ),
+    ContDiff ℝ 2 a → ContDiff ℝ 3 φ → (∀ t, a (t + 1) = a t) → (∀ t, φ (t + 1) = φ t + 1) →
+    (∀ t, ‖a t‖ ≤ A ∧ ‖deriv a t‖ ≤ A ∧ ‖deriv (deriv a) t‖ ≤ A) →
+    (∀ t, c ≤ deriv φ t ∧ |deriv (deriv φ) t| ≤ B ∧ |deriv (deriv (deriv φ)) t| ≤ B) →
+    ∀ (r q : ℝ) (N : ℕ), 0 ≤ r → 0 ≤ q → 0 < N → r + q = N →
+      ‖∫ t in (0 : ℝ)..1, a t * Complex.exp (2 * Real.pi * Complex.I * (r * t + q * φ t))‖ ≤
+        C / N ^ 2'''
+
+[[input]]
+kind = "module"
+name = "summable"
+ref = "oscillatory-fourier.summable"
+type = '''Summable fun p : ℕ × ℕ ↦ 1 / ((p.1 + p.2 + 1 : ℕ) : ℝ) ^ 4'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "hilbert-schmidt-absorption.basis"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    (e : HilbertBasis ι ℂ h) (e' : HilbertBasis κ ℂ h) (R : h →L[ℝ] h₂) :
+    ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
+      ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2'''
+
+[[output]]
+name = "exists"
+type = ''': ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      R g x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
+    (∀ g h : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R h x) = σ • R (g * h) x) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+      ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
+    (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+      Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
+    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
+        Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
+          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)'''
+statement = '''For every $g\in\CircDiff$ \dref{circle-diffeo-group} there is a real-linear isometry $R_g$ of $\ell^2(\NN)$ onto itself such that the following holds.
+
+(a) For every set $S$ of points of the circle and every $x$, $R_gx\in\MajSp{gS}$ if and only if $x\in\MajSp{S}$ \dref{majorana-space}.
+
+(b) For all $g,h\in\CircDiff$ there is a sign $\sigma$ with $R_gR_h=\sigma R_{gh}$.
+
+(c) If the closure of $\{p : gp\ne p\}$ lies in a proper arc $I$, then there is a sign $\sigma$ with $R_gx=\sigma x$ for all $x\in\MajSp{\NetArcCompl{I}}$ \dref{complementary-circle-arc}.
+
+(d) $\sum_i\norm{R_ge_i+\ii R_g(\ii e_i)}^2<\infty$ for every $g$ and every Hilbert basis $(e_i)$ of $\ell^2(\NN)$.
+
+(e) Let $S\subseteq\RR^n$, let $F\colon\RR^n\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $h_s\in\CircDiff$, $s\in S$, satisfy $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then there are signs $\sigma_s$, $s\in S$, such that $s\mapsto\sigma_sR_{h_s}x$ is continuous on $S$ for every $x$, and for every Hilbert basis $(e_i)$ of $\ell^2(\NN)$ and every $s_0\in S$, $\sum_i\norm{R_{h_{s_0}}^{-1}R_{h_s}e_i+\ii R_{h_{s_0}}^{-1}R_{h_s}(\ii e_i)}^2\to0$ as $s\to s_0$ in $S$.'''
+lean = "CftAnyons.exists_spinor_circleDiffeo"
