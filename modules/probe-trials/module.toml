@@ -2,15 +2,16 @@ id = "probe-trials"
 title = "The probe trials of a twist matching select the listed punctures"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "c362dab28574f80056e2997ea2327388137df98aa8106057bda8b2348148e617"
 rows = ["L68"]
 source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.ProbeTrials"
 prover = "Claude Opus 5.6"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''The hypotheses HasGap, Selects and the condition on the phase of sector-lower-bound and sector-word-limit hold for the trials made from a list of punctures and one dimension-weighted probe. These are the second and third clause of tranche G in the language of L2; the isometry hypothesis h is centre-averaging.cup_isometry at each puncture.
-Proof idea. start and back of probe-trials are probe-start and probe-return by definition. gap: centre-averaging.test gives h with f' = g' = h. selects: probe-kernel.line at ζ_s for the vector and the line; for r ≠ s probe-kernel.empty, whose hypothesis Hom(ζ_s, ζ_r) = 0 is a field of twist-matching. phase: markPhase^N = e^{−2πi spin}, and the twist field of twist-matching.'''
+Proof idea. start and back of probe-trials are probe-start and probe-return by definition. gap: centre-averaging.test gives h with f' = g' = h. selects: probe-kernel.line at ζ_s for the vector and the line; the normalised identity is t • 𝟙 with t > 0, since 𝟙 ≠ 0, so it differs from the vector of probe-kernel by a phase at most, under which the conditions do not change (stated for this fixed vector at the request of *star*, whose site code uses it); for r ≠ s probe-kernel.empty, whose hypothesis Hom(ζ_s, ζ_r) = 0 is a field of twist-matching. phase: markPhase^N = e^{−2πi spin}, and the twist field of twist-matching. The condition on the phase is stated with the inverse twist (\dref{inverse-twist}); the docstring says that its identification with the inverse of the ribbon twist is not proved in the library (ruling of the advisor).'''
 
 [[input]]
 kind = "module"
@@ -125,6 +126,10 @@ ref = "mark-phase"
 
 [[input]]
 kind = "definition"
+ref = "puncture-unit-vector"
+
+[[input]]
+kind = "definition"
 ref = "trace-form"
 
 [[output]]
@@ -138,7 +143,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (z : Center C) (hz : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] :
     letI (s : ι) : ExactPairing ((probeTrials ζ c c' κ h).probe s) c' := inferInstanceAs (ExactPairing c c')
     (probeTrials ζ c c' κ h).HasGap z a' (fun _ ↦ c') 1'''
-statement = '''Let $\zeta_s$, $s\in I$, be punctures (\dref{standard-puncture}), $c$ an object with a standard solution, $\kappa\in\End c$ a dimension-weighted probe (\dref{dimension-weighted-probe}) and $\mathcal T$ the trials of the list (\dref{probe-trials}). Then $\mathcal T$ tests every $z$ in the centre with unitary half-braiding and a standard solution with the constant $\sigma=1$ (\dref{trial-gap}).'''
+statement = '''Let $\zeta_s$, $s\in I$, be punctures (\dref{standard-puncture}), $c$ an object with a standard solution, $\kappa\in\End c$ a dimension-weighted probe (\dref{dimension-weighted-probe}) such that the probe cups of every $\zeta_s$ after and before the mark (\dref{probe-cup-after}, \dref{probe-cup-before}) are isometries, and $\mathcal T$ the trials of the list (\dref{probe-trials}). Then $\mathcal T$ tests every $z$ in the centre with unitary half-braiding and a standard solution with the constant $\sigma=1$ (\dref{trial-gap}).'''
 lean = "CategoryTheory.Center.probeTrials_hasGap"
 
 [[output]]
@@ -151,9 +156,8 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
       probeBefore (ζ s).obj.obj c c' κ ≫ (probeBefore (ζ s).obj.obj c c' κ)† = 𝟙 _)
     {spin : ι → ℝ} (hζ : IsTwistMatching ζ spin) (s : ι) :
     letI (s : ι) : ExactPairing ((probeTrials ζ c c' κ h).probe s) c' := inferInstanceAs (ExactPairing c c')
-    ∃ f₀ : (ζ s).obj.obj.1 ⟶ (ζ s).obj.obj.1, (∃ t : ℂ, f₀ = t • 𝟙 (ζ s).obj.obj.1) ∧
-      (probeTrials ζ c c' κ h).Selects (ζ s).obj.obj (ζ s).dual (fun _ ↦ c') s f₀'''
-statement = '''In the situation of \textbf{gap} let the $\zeta_s$ be matched to spins (\dref{twist-matching}). For every $s$ there is a multiple $f_0$ of $\one$ such that the trial $s$ alone is selected at $\zeta_s$ with the vector $f_0$ (\dref{trial-selects}).'''
+    (probeTrials ζ c c' κ h).Selects (ζ s).obj.obj (ζ s).dual (fun _ ↦ c') s (ζ s).unitVector'''
+statement = '''In the situation of \textbf{gap} let the $\zeta_s$ be matched to spins (\dref{twist-matching}). For every $s$ the trial $s$ alone is selected at $\zeta_s$ with the normalised identity of $\zeta_s$ (\dref{trial-selects}, \dref{puncture-unit-vector}).'''
 lean = "CategoryTheory.Center.probeTrials_selects"
 
 [[output]]
