@@ -20,6 +20,7 @@ public import CftAnyons.Defs.StageAlgebra
 public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.Defs.TraceNorm
 public import CftAnyons.Defs.UnitSite
+import CftAnyons.Defs.TraceNormTransport
 import CftAnyons.ForMathlib.ExponentialShift
 import CftAnyons.Results.Carrier.NeutralRingHeat
 import CftAnyons.Results.Carrier.NeutralRingIdle
@@ -156,48 +157,6 @@ private theorem FiniteSpinTower.tendsto_heat {A : CircleNet H} {Rot : ℝ → un
   rw [extendedTraceNorm_eq_traceNorm]
   exact ENNReal.ofReal_le_ofReal (hle k)
 
-/-- Transport of the heat estimate along a unitary. -/
-private theorem traceNorm_transport {E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-    [FiniteDimensional ℂ F] [CompleteSpace F] [NormedAddCommGroup K]
-    [InnerProductSpace ℂ K] [CompleteSpace K] {W : E →L[ℂ] F}
-    (h1 : adjoint W ∘L W = 1) (h2 : W ∘L adjoint W = 1) {A : E →L[ℂ] E} {B : F →L[ℂ] F}
-    (h : B ∘L W = W ∘L A) (D : K →L[ℂ] E) (Z : K →L[ℂ] K) (t : ℝ) :
-    traceNorm (NormedSpace.exp (-t • B) - (W ∘L D) ∘L Z ∘L adjoint (W ∘L D)) ≤
-      traceNorm (NormedSpace.exp (-t • A) - D ∘L Z ∘L adjoint D) := by
-  have hWn : ‖W‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ by
-    rw [(ContinuousLinearMap.norm_map_iff_adjoint_comp_self W).2 h1 x, one_mul]
-  have he : NormedSpace.exp (-t • B) ∘L W = W ∘L NormedSpace.exp (-t • A) := by
-    apply exp_comp_eq_comp_exp
-    ext1 x
-    have := DFunLike.congr_fun h x
-    change -t • B (W x) = W (-t • A x)
-    rw [map_smul_of_tower]
-    exact congrArg (-t • ·) this
-  have hkey : NormedSpace.exp (-t • B) - (W ∘L D) ∘L Z ∘L adjoint (W ∘L D) =
-      W ∘L (NormedSpace.exp (-t • A) - D ∘L Z ∘L adjoint D) ∘L adjoint W := by
-    have h3 : NormedSpace.exp (-t • B) = W ∘L NormedSpace.exp (-t • A) ∘L adjoint W := by
-      calc _ = NormedSpace.exp (-t • B) ∘L (W ∘L adjoint W) := by rw [h2]; rfl
-        _ = (NormedSpace.exp (-t • B) ∘L W) ∘L adjoint W := rfl
-        _ = _ := by rw [he]; rfl
-    rw [h3, ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_sub,
-      ContinuousLinearMap.adjoint_comp]
-    rfl
-  rw [hkey]
-  refine (traceNorm_comp_comp_le _ _ _).trans ?_
-  have h3 : ‖adjoint W‖ ≤ 1 := (ContinuousLinearMap.adjoint.norm_map W).trans_le hWn
-  have h0 := traceNorm_nonneg (NormedSpace.exp (-t • A) - D ∘L Z ∘L adjoint D)
-  calc ‖W‖ * traceNorm (NormedSpace.exp (-t • A) - D ∘L Z ∘L adjoint D) * ‖adjoint W‖ ≤
-        1 * traceNorm (NormedSpace.exp (-t • A) - D ∘L Z ∘L adjoint D) * 1 := by gcongr
-    _ = _ := by ring
-
-/-- The encodings of a finite spin tower are contractions. -/
-private theorem FiniteSpinTower.norm_T_le {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : ‖T.T k‖ ≤ 1 := by
-  have h := ContinuousLinearMap.norm_adjoint_comp_self (T.T k)
-  rw [T.adjoint_comp_T] at h
-  nlinarith [norm_nonneg (T.T k), (T.isStarProjection k).norm_le]
-
 end CftAnyons
 
 namespace CategoryTheory.Center
@@ -286,7 +245,7 @@ theorem tendsto_siteHeat (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
     have := traceNorm_transport hW.1 hW.2 (hS k).neutral
       (idleComparison (tensorPow Y (m k)) (hR0 k) (b k)) (NormedSpace.exp (-t • T.K k)) t
     rw [siteRegroup_comp_idleComparison Y (hR0 k) (hb k)] at this
-    exact this
+    exact this.le
   have hc : Tendsto (fun k ↦ Real.exp (-t * δ k)) atTop (𝓝 1) := by
     have := (Real.continuous_exp.tendsto _).comp (hδ.const_mul (-t))
     simpa [Function.comp_def] using this
@@ -328,7 +287,9 @@ theorem tendsto_siteEvolution (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
     ((T.norm_K_le k).trans_lt (henergy k)) t ht
   have hW := siteRegroup_unitary (𝟙_ (Center C)) (𝟙_ C) Y (m k) (T.n k * R k) (Nat.mul_assoc _ _ _)
   have h2 := norm_evolution_transport hW.1 (hS k).neutral
-    (idleComparison (tensorPow Y (m k)) (hR0 k) (b k)) (T.norm_T_le k) (T.exp_K_comp_T k t)
+    (idleComparison (tensorPow Y (m k)) (hR0 k) (b k))
+    (norm_le_one_of_adjoint_comp_eq_projection (T.isStarProjection k) (T.adjoint_comp_T k))
+    (T.exp_K_comp_T k t)
   rw [siteRegroup_comp_idleComparison Y (hR0 k) (hb k)] at h2
   exact h2.trans h
 
