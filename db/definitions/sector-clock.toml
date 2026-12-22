@@ -180,6 +180,22 @@ lean_form = '''def moveRowGate (δ : ℝ) (μ : ClockMove Q (n * R))
     (μ.weight δ : ℂ) • ((letterPair (v ⟨μ.src.1, x.1⟩) (v ⟨μ.src.2, x.2⟩))† ≫ T.move μ)'''
 
 [[definition]]
+id = "move-gate"
+term = "gate of a clock move"
+statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For a kind of move $\mu$ (\dref{clock-move-kind}) the endomorphism $\sum v_{y}\,k_\mu\adj{v_{x}}$ of $X^{\otimes2}$, over the payloads $x$ of the source pair and $y$ of the target pair of $\mu$ with the same data (\dref{pair-data}), where $v_x$, $v_y$ are the pairs of letters (\dref{letter-pair}) and $k_\mu$ is the isometry of the move (\dref{move-isometry}).'''
+notes = '''An aid for the chart (modules sector-clock-moves, sector-clock-chart), proposed by the author of that module; it is not a term of the Hamiltonian. The row gate at the data x is v_y† minus w_μ k_μ v_x†, so the rows compare a state on the target pair with the image of a state on the source pair under this gate. File Defs/SectorWord.'''
+lean = "CategoryTheory.moveGate"
+lean_status = "project"
+uses = ["sector-letter", "letter-object", "unitary-fusion-category", "clock-move-kind", "move-isometry", "pair-data", "letter-pair"]
+lean_form = '''def moveGate (μ : ClockMove Q (n * R)) : tensorPow X 2 ⟶ tensorPow X 2 :=
+  ∑ x : Payload n R V μ.src.1.forget × Payload n R V μ.src.2.forget,
+    ∑ y : Payload n R V μ.tgt.1.forget × Payload n R V μ.tgt.2.forget,
+      if pairData y = pairData x then
+        (letterPair (v ⟨μ.src.1, x.1⟩) (v ⟨μ.src.2, x.2⟩))† ≫ T.move μ ≫
+          letterPair (v ⟨μ.tgt.1, y.1⟩) (v ⟨μ.tgt.2, y.2⟩)
+      else 0'''
+
+[[definition]]
 id = "selector-gate"
 term = "selector gate"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For $\delta\in\RR$ the endomorphism of $X^{\otimes2}$ that is the violation gate (\dref{violation-gate}) plus $\sum_\mu\sum_x\adj{r_{\mu,x}}r_{\mu,x}$, over all kinds of moves $\mu$ and all payloads $x$ of the source pair of $\mu$ (\dref{move-row-gate}).'''
@@ -285,7 +301,7 @@ term = "ring Hamiltonian with charged letters"
 statement = '''Let $z=(a,e)$ be an object of the centre with a pairing of $a$, and let $X$ have a pairing. Let $N=nR\ge2$, let $v_l$ be letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$. The operator on the ring space of $N$ cells $X$ around $z$ (\dref{ring-hilbert-space})
 \[H_z=\sum_{j=0}^{N-1}\bigl(T^{(j)}_{[j]}+B_{[j]}\bigr),\]
 with $T^{(j)}$ the one-cell term (\dref{sector-cell-term}) at the cell $j$, $B$ the two-cell term (\dref{sector-bond-term}) and $T_{[j]}$ the arc operator (\dref{arc-operator}) from the cell $j$. The terms do not depend on $z$.'''
-notes = '''L68 §2 with the weights of L94. One sum of local terms, the same at every puncture (ruling A of the advisor of 2026-12-22); z enters only through the arc operators. Bond N − 1 is the seam. Reader GPT-6.2 Sol: modules/sector-definitions/review-3.md, ACCEPT. Reader's guide: modules/sector-definitions/Hamiltonian.md. File Defs/SectorHamiltonian.'''
+notes = '''L68 §2 with the weights of L94. One sum of local terms, the same at every puncture (ruling A of the advisor of 2026-12-22); z enters only through the arc operators. Bond N − 1 is the seam. What is put in: the final head carries the whole matrix of the truncated energy K_q (program gate), so the energies are put in and not derived from the category; and the half-braidings of the listed punctures are in the terms through the isometries K⁻_q (for the trials of module probe-trials), while the puncture z of the ring is not. Reader GPT-6.2 Sol: modules/sector-definitions/review-3.md, ACCEPT; approved by the advisor on 2026-12-22. Reader's guide: modules/sector-definitions/Hamiltonian.md. File Defs/SectorHamiltonian.'''
 lean = "CategoryTheory.Center.sectorHamiltonian"
 lean_status = "project"
 uses = ["sector-cell-term", "sector-bond-term", "arc-operator", "ring-hilbert-space", "ring-operator"]
@@ -442,7 +458,7 @@ lean_form = '''def unusedSectorAt (h : 1 ≤ n * R) (j : ℤ) : RingSpace z a' X
 [[definition]]
 id = "word-sector"
 term = "sector of a clock word"
-statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a word $w$ of $N$ clock letters with candidates in $\mathcal Q$, legal or not, the span in the ring space (\dref{ring-hilbert-space}) of the vectors $v_\otimes f$, where $x_i$ is a payload of $w_i$ for every cell $i$, $v_\otimes$ the word (\dref{object-word}) of the letters $v_{(w_i,x_i)}$ and $f$ a morphism from $a$ to its object (\dref{word-object}).'''
+statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a word $w$ of $N$ clock letters with candidates in $\mathcal Q$, legal or not, the span in the ring space (\dref{ring-hilbert-space}) of the vectors $v_\otimes f$, where $x_i$ is a payload of $w_i$ for every cell $i$, $v_\otimes$ the word (\dref{object-word}) of the letters $v_{(w_i,x_i)}$ and $f$ a morphism from $a$ to its object (\dref{word-object}).'''
 notes = '''The states in which the cell i carries the clock letter w_i, with any data. A subspace of the ring space and not an abstract space Hom(a, A_⊗) ⊗ data, so that no word has to be cut open and regrouped at the seam. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.wordSector"
 lean_status = "project"
@@ -456,7 +472,7 @@ lean_form = '''def wordSector (w : Fin (n * R) → ClockLetter Q (n * R)) :
 [[definition]]
 id = "word-sector-map"
 term = "sum of the word sectors"
-statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). The operator from the Hilbert sum $\bigoplus_w\mathcal K_w$ of the word sectors (\dref{word-sector}) over all words $w$ to the ring space, $(\psi_w)_w\mapsto\sum_w\psi_w$.'''
+statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). The operator from the Hilbert sum $\bigoplus_w\mathcal K_w$ of the word sectors (\dref{word-sector}) over all words $w$ to the ring space, $(\psi_w)_w\mapsto\sum_w\psi_w$.'''
 notes = '''An isometry for orthonormal letters, with range the states without unused cells (sector-clock-form.form). File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.wordSectorMap"
 lean_status = "project"
