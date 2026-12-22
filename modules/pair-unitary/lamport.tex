@@ -1,0 +1,84 @@
+\modulehead{pair-unitary}{The unitary of a child pair}
+\begin{statement}
+\textbf{exists.} Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $Y$ an object,
+$i\colon\funit\to Y$ with $\adj ii=\one$ and $s,t,d,d'\in\NN$. Let $D,D'$ be sets with $d,d'$
+elements and $\Lambda,\Lambda'$ finite sets. Let $g_{(x,\lambda)}\colon\funit\to Y^{\otimes t}$,
+$(x,\lambda)\in D\times\Lambda$, and $g'_{(y,\kappa)}\colon\funit\to Y^{\otimes s}$,
+$(y,\kappa)\in D'\times\Lambda'$, be orthonormal copies of the unit (\dref{unit-copies}). Let
+$P_{(y,y'),x}$ and $\mu_{(\kappa,\kappa'),\lambda}$ be complex numbers, for $y,y'\in D'$, $x\in D$,
+$\kappa,\kappa'\in\Lambda'$ and $\lambda\in\Lambda$, with
+\[
+  \sum_{y,y'}\conj{P_{(y,y'),x}}\,P_{(y,y'),\tilde x}=\kron{x}{\tilde x},\qquad
+  \sum_{\kappa,\kappa'}\conj{\mu_{(\kappa,\kappa'),\lambda}}\,\mu_{(\kappa,\kappa'),\tilde\lambda}
+  =\kron{\lambda}{\tilde\lambda}.
+\]
+Let $u$ be a slot word with $2s$ letters, $t$ of them coarse. For $p=(y,\kappa)$ and
+$p'=(y',\kappa')$ in $D'\times\Lambda'$ let $e_{p,p'}\colon\funit\to Y^{\otimes2s}$ be the word
+$g'_pg'_{p'}$ of two letters (\dref{unit-word}), regrouped to $2s$ sites by \dref{block-power-iso}.
+There is $U\in\End{Y^{\otimes2s}}$ with $\adj UU=\one$, $U\adj U=\one$ and, for all
+$(x,\lambda)\in D\times\Lambda$,
+\[
+  U\,\dins{u}\,g_{(x,\lambda)}=\sum_{y,y'\in D'}\ \sum_{\kappa,\kappa'\in\Lambda'}
+  P_{(y,y'),x}\,\mu_{(\kappa,\kappa'),\lambda}\,e_{(y,\kappa),(y',\kappa')} .
+\]
+\end{statement}
+\begin{proof}
+Products of morphisms apply the rightmost morphism first. By \dref{unitary-fusion-category}
+composition is bilinear and the adjoint is conjugate linear with $\adj{(gf)}=\adj f\adj g$. Put
+$I=D\times\Lambda$, a finite set. For $b=(x,\lambda)\in I$ let
+$v_b=\dins{u}\,g_b\colon\funit\to Y^{\otimes2s}$ (\dref{detail-insertion}), and let $w_b$ be the
+right side of the claimed equation.
+
+\step{1}{1} The family $(v_b)_{b\in I}$ consists of orthonormal copies of the unit in
+$Y^{\otimes2s}$.
+\pf By \mref{insertion-isometry.insertion} for the word $u$, with $M=2s$ and $N=t$,
+$\adj{\dins{u}}\dins{u}=\one$. So $\adj{v_b}v_c=\adj{g_b}\adj{\dins{u}}\dins{u}g_c=\adj{g_b}g_c$ for
+$b,c\in I$. This is $\one$ for $b=c$ and $0$ for $b\ne c$ by \dref{unit-copies}.
+
+\step{1}{2} The family $(e_{p,p'})$, indexed by the pairs $(p,p')$ of elements of
+$D'\times\Lambda'$, consists of orthonormal copies of the unit in $Y^{\otimes2s}$.
+\pf By \mref{neutral-ring-schedule.words} for the family $g'$ in $X=Y^{\otimes s}$ and $M=2$, the
+words $g'_pg'_{p'}$ are orthonormal copies of the unit in $X^{\otimes2}$. Different pairs are
+different words. The regrouping $X^{\otimes2}\to Y^{\otimes2s}$ is unitary by
+\mref{neutral-ring-schedule.reassociate}, so composition with it changes no product
+$\adj{(\cdot)}(\cdot)$ of two words.
+
+\step{1}{3} For $b=(x,\lambda)$ and $c=(\tilde x,\tilde\lambda)$ in $I$ we have
+$\adj{w_b}w_c=\kron{x}{\tilde x}\,\kron{\lambda}{\tilde\lambda}\,\one$.
+\pf Expand both sums. The product is the sum over $y,y',\kappa,\kappa'$ and
+$z,z',\rho,\rho'$ of
+\[
+  \conj{P_{(y,y'),x}\,\mu_{(\kappa,\kappa'),\lambda}}\;
+  P_{(z,z'),\tilde x}\,\mu_{(\rho,\rho'),\tilde\lambda}\;
+  \adj{e_{(y,\kappa),(y',\kappa')}}\,e_{(z,\rho),(z',\rho')} .
+\]
+By $\langle1\rangle2$ the last product is $\one$ if $(y,y',\kappa,\kappa')=(z,z',\rho,\rho')$ and
+$0$ otherwise. So $\adj{w_b}w_c$ is
+\[
+  \Bigl(\sum_{y,y'}\conj{P_{(y,y'),x}}P_{(y,y'),\tilde x}\Bigr)
+  \Bigl(\sum_{\kappa,\kappa'}\conj{\mu_{(\kappa,\kappa'),\lambda}}
+    \mu_{(\kappa,\kappa'),\tilde\lambda}\Bigr)\one ,
+\]
+and the hypotheses on $P$ and $\mu$ give the claim.
+
+\step{1}{4} The family $(w_b)_{b\in I}$ consists of orthonormal copies of the unit in
+$Y^{\otimes2s}$.
+\pf For $b=c$ the right side of $\langle1\rangle3$ is $\one$. For $b\ne c$ the letters or the
+registers differ, one of the two factors is $0$, and so is the product.
+
+\step{1}{5} There is a unitary automorphism $U$ of $Y^{\otimes2s}$ with $Uv_b=w_b$ for all
+$b\in I$.
+\pf Let $k$ be the number of elements of $I$ and number them by a bijection from
+$\{0,\dots,k-1\}$ to $I$. The renumbered families $v$ and $w$ are orthonormal copies of the unit by
+$\langle1\rangle1$ and $\langle1\rangle4$, because the bijection is injective. Apply
+\mref{unit-isotypic-unitary.extend} to them. As the bijection is surjective, $Uv_b=w_b$ holds for
+every $b\in I$. If $I$ is empty, then $k=0$ and the equation is void.
+
+\qedstep{1} \pf The automorphism $U$ of $\langle1\rangle5$ has $U^{-1}=\adj U$, so $\adj UU=\one$ and
+$U\adj U=\one$. The equation $Uv_b=w_b$ is the claimed one, by the choice of $v_b$ and $w_b$.
+\end{proof}
+\begin{remark}
+No condition relates $d$ to $d'$ or $\Lambda$ to $\Lambda'$. If $D'$ or $\Lambda'$ is empty, the
+hypotheses on $P$ and $\mu$ force $D$ or $\Lambda$ to be empty, and the claim is only that a unitary
+exists.
+\end{remark}

@@ -2,12 +2,14 @@ id = "pair-unitary"
 title = "The unitary of a child pair"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "1ce79c6a674b7032db3812b926e43c718d6d92bf02cc734877b7546ea41339a1"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.PairUnitary"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
 reviewer = ""
 notes = '''L41 §3: "Extend their identification to a unitary morphism of the whole child pair by matching complements." The two unit subobjects have the same finite index set, so the extension exists by unit-isotypic-unitary. The spin matrix P and the register matrix μ are arbitrary matrices with orthonormal columns.'''
 
@@ -20,25 +22,6 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (Y : C) (i : 𝟙_ C ⟶ Y) (hi : i ≫ i† = 𝟙 _) (u : List Bool) {M N : ℕ}
     (hM : u.length = M) (hN : u.count true = N) :
     detailInsertion Y i u hM hN ≫ (detailInsertion Y i u hM hN)† = 𝟙 _'''
-
-[[input]]
-kind = "module"
-name = "letters"
-ref = "group-words.letters"
-type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
-    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
-    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
-
-[[input]]
-kind = "module"
-name = "append"
-ref = "group-words.append"
-type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
-    {Y : C} {t k n K : ℕ} (e : k + n = K) (e' : k * t + n * t = K * t)
-    (u : Fin k → (𝟙_ C ⟶ tensorPow Y t)) (r : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
-    (λ_ (𝟙_ C)).inv ≫ ((unitWord id k u ≫ (blockPowerIso Y t k).hom) ⊗ₘ
-        (unitWord id n r ≫ (blockPowerIso Y t n).hom)) ≫ (tensorPowIso Y e').hom =
-      unitWord id K (Fin.append u r ∘ Fin.cast e.symm) ≫ (blockPowerIso Y t K).hom'''
 
 [[input]]
 kind = "module"
