@@ -161,9 +161,13 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
+import CftAnyons.Defs.SectorGate
+import CftAnyons.Defs.SectorHamiltonian
+import CftAnyons.Defs.SectorLetter
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
 import CftAnyons.Defs.SectorVectorCode
+import CftAnyons.Defs.SectorWord
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.ShortArc
 import CftAnyons.Defs.SiteCode
@@ -197,6 +201,7 @@ import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
+import CftAnyons.Defs.TrialTest
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwistMatching
 import CftAnyons.Defs.TwoCopyTransition
