@@ -317,6 +317,7 @@ import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.OrthonormalColumns
 import CftAnyons.ForMathlib.OrthonormalDiagonal
 import CftAnyons.ForMathlib.OrthonormalDiagonalAlgebra
+import CftAnyons.ForMathlib.OscillatoryIntegral
 import CftAnyons.ForMathlib.PeriodicDilation
 import CftAnyons.ForMathlib.PeriodicHomeomorph
 import CftAnyons.ForMathlib.PeriodicSteps
@@ -692,6 +693,7 @@ import CftAnyons.Results.Nets.ExponentialAlgebraRules.TensorCommutant
 import CftAnyons.Results.Nets.ExponentialCells
 import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.LocalGateApproximation
+import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
