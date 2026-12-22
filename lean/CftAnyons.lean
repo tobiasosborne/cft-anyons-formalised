@@ -115,6 +115,7 @@ import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
+import CftAnyons.Defs.MarkWord
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
@@ -403,6 +404,7 @@ import CftAnyons.Results.Carrier.NeutralRingSpinAction
 import CftAnyons.Results.Carrier.NeutralRingUnused
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
+import CftAnyons.Results.Carrier.OneMarkRotation
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
