@@ -19,6 +19,7 @@ import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
 import CftAnyons.Defs.ChiralCylinderNet
+import CftAnyons.Defs.CircleCuts
 import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
@@ -125,6 +126,7 @@ import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.SymmetricTransition
+import CftAnyons.Defs.TensorPairPlace
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.ThermalDefect
 import CftAnyons.Defs.ThermallyContinuous

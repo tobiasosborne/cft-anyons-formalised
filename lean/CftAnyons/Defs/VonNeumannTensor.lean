@@ -133,6 +133,35 @@ theorem conj_mem_vonNeumannTensor {M M' : VonNeumannAlgebra H} {N N' : VonNeuman
     rw [hφ (HilbertTensor.map 1 b), map_mul_map_one_left_mul_star]
     exact hCN _ (hN b hb)
 
+/-- If `M` and `N` contain all operators, so does their von Neumann tensor product.
+`db: von-neumann-tensor-product` -/
+theorem mem_vonNeumannTensor_of_forall_mem {M : VonNeumannAlgebra H} {N : VonNeumannAlgebra K}
+    (hM : ∀ a, a ∈ M) (hN : ∀ b, b ∈ N) (T : H ⊗̂ K →L[ℂ] H ⊗̂ K) :
+    T ∈ vonNeumannTensor M N := by
+  refine mem_vonNeumannTensor_iff.mpr fun C hC hC' ↦ ?_
+  have hmap (a : H →L[ℂ] H) (b : K →L[ℂ] K) : Commute (HilbertTensor.map a b) C := by
+    have h : HilbertTensor.map a b = HilbertTensor.map a 1 * HilbertTensor.map 1 b :=
+      HilbertTensor.ext_tmul fun x y ↦ by simp
+    exact h ▸ (hC a (hM a)).mul_left (hC' b (hN b))
+  -- `C` is a scalar, because it commutes with the operators of rank one
+  obtain ⟨z, rfl⟩ : ∃ z : ℂ, C = z • 1 := by
+    rcases subsingleton_or_nontrivial H with h | h
+    · exact ⟨0, HilbertTensor.ext_tmul fun x y ↦ by simp [Subsingleton.elim x 0]⟩
+    rcases subsingleton_or_nontrivial K with h | h
+    · exact ⟨0, HilbertTensor.ext_tmul fun x y ↦ by simp [Subsingleton.elim y 0]⟩
+    obtain ⟨u, hu⟩ := exists_norm_eq H zero_le_one
+    obtain ⟨v, hv⟩ := exists_norm_eq K zero_le_one
+    refine ⟨inner ℂ (HilbertTensor.tmul u v) (C (HilbertTensor.tmul u v)),
+      HilbertTensor.ext_tmul fun x y ↦ ?_⟩
+    have hR : HilbertTensor.map (InnerProductSpace.rankOne ℂ x u)
+        (InnerProductSpace.rankOne ℂ y v) = InnerProductSpace.rankOne ℂ
+          (HilbertTensor.tmul x y) (HilbertTensor.tmul u v) :=
+      HilbertTensor.ext_tmul fun x' y' ↦ by simp [smul_smul, mul_comm]
+    have h := congrArg (fun S : H ⊗̂ K →L[ℂ] H ⊗̂ K ↦ S (HilbertTensor.tmul u v))
+      (hR ▸ hmap (InnerProductSpace.rankOne ℂ x u) (InnerProductSpace.rankOne ℂ y v)).eq
+    simpa [inner_self_eq_norm_sq_to_K, hu, hv] using h.symm
+  exact (Commute.one_left T).smul_left z
+
 /-- Every von Neumann algebra on `ℂ ⊗̂ ℂ` contains all operators, because the space is
 one-dimensional. `db: von-neumann-tensor-product` -/
 theorem mem_vonNeumannAlgebra_complex_tensor (M : VonNeumannAlgebra (ℂ ⊗̂ ℂ))
