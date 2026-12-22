@@ -1,0 +1,151 @@
+id = "transition-gate-rules"
+title = "Gates between two-copy transitions: composition, covariance and continuity"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.TransitionGateRules"
+prover = ""
+reviewer = ""
+notes = '''Helper without an upstream row, reviewed as usual. W'W* replaces gate (4) of L38 §4, not the argument of the source. `compose` is
+about gates at one cut. It is not a rule for passes over all cuts: an odd gate of the first pass stands before an even gate of the second, and
+neighbouring gates need not commute. `absorb_family` is T_x of L38 §4 after Repair 1 of its review; the spatial split with b = 1 replaces the type III argument.
+`covariant` is exact, with no phase. Continuity comes from the continuity of R only, with no measurable choice.'''
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "pair_power"
+ref = "tensor-slot-extension.pair_power"
+type = '''HilbertTensorPow.placePair_mul_map'''
+
+[[output]]
+name = "compose"
+type = '''(W W' W'' : H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+    transitionGate W' W'' * transitionGate W W' = transitionGate W W'''''
+statement = '''For unitaries $V,V',V''\colon H\to\HTensor{H}{H}$ \dref{hilbert-tensor}, $\TransGate{V'}{V''}\TransGate{V}{V'}=\TransGate{V}{V''}$ \dref{transition-gate}.'''
+lean = "CftAnyons.transitionGate_mul"
+
+[[output]]
+name = "chart"
+type = '''(W W' : H ≃ₗᵢ[ℂ] H ⊗̂ H) (a : H →L[ℂ] H) :
+    (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H) * W.conjStarAlgEquiv a =
+      W'.conjStarAlgEquiv a * (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H)'''
+statement = '''For unitaries $V,V'\colon H\to\HTensor{H}{H}$ and every bounded $a$ on $H$, $\TransGate{V}{V'}\,Va\adj{V}=V'a\adj{V'}\,\TransGate{V}{V'}$ \dref{transition-gate}.'''
+lean = "CftAnyons.transitionGate_mul_conj"
+
+[[output]]
+name = "covariant"
+type = '''(u : unitary (H →L[ℂ] H)) {W W' Wu Wu' : H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (h : ∀ ξ, Wu ((u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (u : H →L[ℂ] H) (u : H →L[ℂ] H) (W ξ))
+    (h' : ∀ ξ, Wu' ((u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (u : H →L[ℂ] H) (u : H →L[ℂ] H) (W' ξ)) :
+    (transitionGate Wu Wu' : H ⊗̂ H →L[ℂ] H ⊗̂ H) * HilbertTensor.map (u : H →L[ℂ] H) u =
+      HilbertTensor.map (u : H →L[ℂ] H) u * (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H)'''
+statement = '''Let $u$ be a unitary on $H$ and $V,V',V_u,V'_u\colon H\to\HTensor{H}{H}$ unitaries with $V_uu=(u\otimes u)V$ and $V'_uu=(u\otimes u)V'$ \dref{operator-tensor}. Then $\TransGate{V_u}{V'_u}(u\otimes u)=(u\otimes u)\TransGate{V}{V'}$ \dref{transition-gate}.'''
+lean = "CftAnyons.transitionGate_covariant"
+
+[[output]]
+name = "absorb_family"
+type = '''{A : CircleNet H} (hS : A.HasSpatialSplit)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) :
+    ∃ S : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H),
+      (∀ x, ∀ a ∈ A.algebras (.ofTurnIoo (x - 1 / 8) (x + 1 / 8) (by linarith) (by linarith)),
+        (S x).conjStarAlgEquiv a = HilbertTensor.map a 1) ∧
+      ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+        HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ)'''
+statement = '''Let $A$ be a spatially split net on the circle \dref{circle-net-spatial-split} with a rotation group $R$ \dref{circle-net-rotations}. There are unitaries $S_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, such that $S_xa\adj{S_x}=a\otimes\one$ for $a\in A(\TurnArc{x-1/8}{x+1/8})$ \dref{turn-arc}, and $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ for all real $u,x$ \dref{operator-tensor}.'''
+lean = "CftAnyons.CircleNet.HasSpatialSplit.exists_absorb_family"
+
+[[output]]
+name = "continuous"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    (hR : A.IsRotationCovariant R) {S : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS : ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
+    {S' : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ)) (z : H ⊗̂ H) :
+    Continuous fun p : ℝ × ℝ ↦ (transitionGate (S p.1) (S' p.2)).val z'''
+statement = '''Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations} and let $S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, be unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$. Then $(x,x')\mapsto\TransGate{S_x}{S'_{x'}}z$ \dref{transition-gate} is continuous on $\RR^2$ for every $z\in\HTensor{H}{H}$.'''
+lean = "CftAnyons.continuous_transitionGate"
+
+[[output]]
+name = "products_unitary"
+type = '''{ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p i ≠ q i)
+    (V V' : ι → H ≃ₗᵢ[ℂ] H ⊗̂ H) (l : List ι) :
+    (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V i) (V' i)).val).prod ∈
+      unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)'''
+statement = '''Let $p_i\ne q_i$ in $\upto{n}$ and $V_i,V'_i\colon H\to\HTensor{H}{H}$ unitaries for $i\in\iota$. For every finite list in $\iota$ the product, in the order of the list, of the operators $\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate} is unitary.'''
+lean = "CftAnyons.prod_gates_mem_unitary"
+
+[[output]]
+name = "products_covariant"
+type = '''{ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p i ≠ q i)
+    (u : unitary (H →L[ℂ] H)) {V V' Vu Vu' : ι → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (h : ∀ i ξ, Vu i ((u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (u : H →L[ℂ] H) (u : H →L[ℂ] H) (V i ξ))
+    (h' : ∀ i ξ, Vu' i ((u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (u : H →L[ℂ] H) (u : H →L[ℂ] H) (V' i ξ)) (l : List ι) :
+    (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (Vu i) (Vu' i)).val).prod *
+        HilbertTensorPow.map n (u : H →L[ℂ] H) =
+      HilbertTensorPow.map n (u : H →L[ℂ] H) *
+        (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V i) (V' i)).val).prod'''
+statement = '''Let $p_i\ne q_i$ in $\upto{n}$ for $i\in\iota$, $u$ a unitary on $H$ and $V_i,V'_i,V_{u,i},V'_{u,i}\colon H\to\HTensor{H}{H}$ unitaries with $V_{u,i}u=(u\otimes u)V_i$ and $V'_{u,i}u=(u\otimes u)V'_i$. For a finite list in $\iota$ let $G$ and $G_u$ be the products, in the order of the list, of $\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ and of $\PairPlace{p_i}{q_i}{\TransGate{V_{u,i}}{V'_{u,i}}}$ \dref{tensor-pair-place}, \dref{transition-gate}. Then $G_u\OpPow{u}{n}=\OpPow{u}{n}G$ \dref{operator-tensor-power}.'''
+lean = "CftAnyons.prod_gates_covariant"
+
+[[output]]
+name = "products_continuous"
+type = '''{ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p i ≠ q i)
+    {X : Type*} [TopologicalSpace X] {V V' : X → ι → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hc : ∀ i z, Continuous fun s ↦ (transitionGate (V s i) (V' s i)).val z) (l : List ι)
+    (z : HilbertTensorPow H n) : Continuous fun s ↦
+      (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V s i) (V' s i)).val).prod z'''
+statement = '''Let $p_i\ne q_i$ in $\upto{n}$ for $i\in\iota$, $X$ a topological space and $V_{s,i},V'_{s,i}\colon H\to\HTensor{H}{H}$ unitaries for $s\in X$ such that $s\mapsto\TransGate{V_{s,i}}{V'_{s,i}}z$ \dref{transition-gate} is continuous for all $i$ and $z$. For every finite list in $\iota$ the product, in the order of the list, of the operators $\PairPlace{p_i}{q_i}{\TransGate{V_{s,i}}{V'_{s,i}}}$ \dref{tensor-pair-place} applied to a vector of $\HTensorPow{H}{n}$ is continuous in $s$.'''
+lean = "CftAnyons.continuous_prod_gates"
