@@ -1,0 +1,116 @@
+id = "sector-site-code"
+title = "The site code is the idle comparison of the ring Hamiltonian"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.SectorSiteCode"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''Joins the two descriptions of the comparison C_{z,k} of L68 §1: the charged group code of tranche L3, on groups, and the idle comparison of L2, on blocks. The vacuum version is clock-group-code.comparison. Both sides are, on a basis word w, (nR)^{-1/2} times the sum over the positions j = aR + i of the mark; charged-group-code.site_apply gives the left side as this sum of words of idle letters in the blocks, and the word of the comparison is the same: B⁰_s with the datum of the block at j, R with the datum at the others. sparseWord ⟨0,_⟩ puts w_a at the block aR and nothing elsewhere.'''
+
+[[input]]
+kind = "module"
+name = "site_apply"
+ref = "charged-group-code.site_apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {Y : C} {n m d R : ℕ} [NeZero n]
+    (ζ : ι → Puncture C) (spin : ι → ℝ)
+    (e : ∀ x : Option (Fin d) × Option ι, markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y m)
+    (hR : 0 < R) (r : ι) (w : ZMod n → Fin d) :
+    let x (l : Fin (n * R)) : Option (Fin d) :=
+      if l.modNat.val = 0 then some (w (ZMod.finEquiv n l.divNat)) else none
+    chargedSiteCode ζ spin (R := R) e r (spinWordBasis n d w) =
+      ((((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) : ℂ) • ∑ l : Fin (n * R), markPhase (spin r) (n * R) ^ l.val •
+        ((ζ r).unitVector ≫ markWord (e (x l, some r)) (fun o ↦ e (o, none)) (n * R) l x ≫
+          (blockPowerIso Y m (n * R)).hom ≫ eqToHom (by rw [Nat.mul_assoc])) :
+            (ζ r).obj.obj.1 ⟶ tensorPow Y (n * (R * m)))'''
+
+[[input]]
+kind = "definition"
+ref = "charged-site-code"
+
+[[input]]
+kind = "definition"
+ref = "charged-group-letters"
+
+[[input]]
+kind = "definition"
+ref = "idle-letters"
+
+[[input]]
+kind = "definition"
+ref = "sector-idle-comparison"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe-trials"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "mark-phase"
+
+[[input]]
+kind = "definition"
+ref = "puncture-unit-vector"
+
+[[input]]
+kind = "definition"
+ref = "site-regrouping"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "comparison"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} (P : SectorProbe ζ) (spin : ι → ℝ) {Y : C} {n R m d : ℕ} [NeZero n]
+    (hR : 0 < R) (v : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ tensorPow Y m) (s : ι) :
+    chargedSiteCode ζ spin (R := R) (idleLetters P v) s =
+      siteRegroup (ζ s).obj.obj (ζ s).dual Y m (n * R) (Nat.mul_assoc _ _ _) ∘L
+        sectorComparison (T := P.trials) (ζ s).obj.obj (ζ s).dual (tensorPow Y m) v hR
+          (fun r ↦ markPhase (spin r) (n * R)) s (ζ s).unitVector'''
+statement = '''Let $\zeta_s$, $s\in I$, be punctures with a probe (\dref{sector-probe}), $t_s\in\RR$, $n,R\ge1$, $N=nR$, and $v$ letters in $Y^{\otimes m}$ with the objects of the trials of the probe (\dref{sector-probe-trials}, \dref{letter-object}). The site code at $\zeta_s$ (\dref{charged-site-code}) of the idle letters of $v$ (\dref{idle-letters}) is the regrouping of blocks to sites (\dref{site-regrouping}) after the idle comparison (\dref{sector-idle-comparison}) of $v$, the phases $\mphase{t_r}{N}$ (\dref{mark-phase}), the trial $s$ and the normalised identity of $\zeta_s$ (\dref{puncture-unit-vector}).'''
+lean = "CategoryTheory.Center.chargedSiteCode_idleLetters"

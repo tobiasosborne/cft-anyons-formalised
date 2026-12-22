@@ -1,0 +1,112 @@
+id = "sector-schedule"
+title = "The numbers and charged letters of the lattice tower"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L68", "L41"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.SectorSchedule"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''The version of lattice-schedule with the letters of the clock for a finite list of punctures. card: the payload of a letter depends on its kind only, so for Q ≠ ∅ the relabelling Q × SectorLetter Unit n R V → SectorLetter Q n R V is onto and neutral-ring-schedule.letters gives 4|Q|(nR)³; for Q = ∅ only the letters without a candidate remain, which embed in those for one candidate. exists: charged-letters.schedule with q = 4(|I| + 1) and the finite family of the objects 1, b_s, b_s ⊗ c', c; every object has an isometry into a power of a generating site. The letters sit in a type of the universe of I.'''
+
+[[input]]
+kind = "module"
+name = "schedule"
+ref = "charged-letters.schedule"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : Center.UnitSite C)
+    {J : Type*} [Finite J] (Z : J → C)
+    (hZ : ∀ j, ∃ (m : ℕ) (v : Z j ⟶ tensorPow s.obj.1 m), v ≫ v† = 𝟙 (Z j)) (q : ℕ)
+    (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    ∃ (R m : ℕ → ℕ) (L : ℝ), 0 < L ∧
+      (∀ k, 2 ≤ R k ∧ d k ^ n k ≤ n k * R k ∧ c k < (n k * R k : ℕ) ∧
+        0 < m k ∧ (m k : ℝ) ≤ L * (1 + Real.log (n k * R k : ℕ)) ∧
+        R k ∣ R (k + 1) ∧ m k * R k < 2 * m (k + 1) * R (k + 1)) ∧
+      ∀ (k : ℕ) {I : Type w} [Fintype I] (_ : Fintype.card I ≤ q * (n k * R k) ^ 3) (o : I → J),
+        ∃ v : ∀ i, Z (o i) ⟶ tensorPow s.obj.1 (m k), IsObjectCopies v'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "neutral-ring-schedule.letters"
+type = '''{n R : ℕ} {V : Type*} [Fintype V] (hn : 2 ≤ n) (hR : 2 ≤ R)
+    (hV : Fintype.card V ^ n ≤ n * R) :
+    Fintype.card (Σ a : ClockLetter Unit (n * R), UnitChart.Payload n R V a) ≤
+      4 * (n * R) ^ 3'''
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe-trials"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "card"
+type = '''{Q : Type*} [Fintype Q] {n R : ℕ} {V : Type*} [Fintype V] (hn : 2 ≤ n)
+    (hR : 2 ≤ R) (hV : Fintype.card V ^ n ≤ n * R) :
+    Nat.card (SectorLetter Q n R V) ≤ 4 * (Fintype.card Q + 1) * (n * R) ^ 3'''
+statement = '''Let $Q$ be a finite set, $n,R\ge2$ and $V$ a finite set with $\abs V^n\le nR$. There are at most $4(\abs Q+1)(nR)^3$ letters of the clock with the candidates $Q$ on $nR$ cells and data in $V$ (\dref{sector-letter}).'''
+lean = "CftAnyons.card_sectorLetter_le"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.obj.1) {ι : Type*} [Finite ι] {ζ : ι → Puncture C}
+    (P : SectorProbe ζ) (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    Nonempty (SectorSchedule u.obj.1 P n d c)'''
+statement = '''Let $Y$ be the object of a unit site (\dref{unit-site}) and a generating site (\dref{generating-site}). For a finite list of punctures with a probe (\dref{sector-probe}) and all sequences $n_k\ge2$, $d_k$ and $c_k$ there is a schedule with charged letters in the powers of $Y$ (\dref{sector-schedule}).'''
+lean = "CategoryTheory.Center.UnitSite.nonempty_sectorSchedule"
