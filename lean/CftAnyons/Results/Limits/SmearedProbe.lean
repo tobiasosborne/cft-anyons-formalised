@@ -50,10 +50,6 @@ private theorem stripUnitary_add (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 
     stripUnitary X (s + t) = stripUnitary X s * stripUnitary X t :=
   (stripGenerator_isSelfAdjoint X h0 h1 hinj).2.2.2.2.2.2.2.2 s t
 
-private theorem norm_stripUnitary_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
-    (hinj : Function.Injective X) (t : ℝ) (v : H) : ‖stripUnitary X t v‖ = ‖v‖ :=
-  ContinuousLinearMap.norm_map_of_mem_unitary (stripUnitary_mem_unitary X h0 h1 hinj t) v
-
 /-- The adjoint of the strip unitary at time `t` is the one at time `-t`. -/
 private theorem adjoint_stripUnitary (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
     (hinj : Function.Injective X) (t : ℝ) :

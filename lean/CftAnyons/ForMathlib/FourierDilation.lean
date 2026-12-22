@@ -57,6 +57,45 @@ theorem tendsto_integral_mul_exp_cocompact (f : ℝ → ℂ) :
   push_cast
   field_simp
 
+/-- The dilated kernel `ε⁻¹ f (t / ε)` of an integrable function is integrable. -/
+theorem Integrable.inv_mul_comp_div {f : ℝ → ℂ} (hf : Integrable f) (ε : ℝ) :
+    Integrable fun t : ℝ ↦ (ε : ℂ)⁻¹ * f (t / ε) := by
+  rcases eq_or_ne ε 0 with rfl | hε
+  · simp
+  · exact (hf.comp_div hε).const_mul _
+
+/-- The substitution `s = ε u` in an integral against the norm of a dilated kernel. -/
+theorem integral_norm_inv_mul_comp_div_mul (h : ℝ → ℂ) (p : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∫ s, ‖(ε : ℂ)⁻¹ * h (s / ε)‖ * p s = ∫ u, ‖h u‖ * p (ε * u) := by
+  have hs := Measure.integral_comp_div (fun u ↦ ε⁻¹ * (‖h u‖ * p (ε * u))) ε
+  rw [integral_const_mul ε⁻¹ fun u ↦ ‖h u‖ * p (ε * u), smul_eq_mul, abs_of_pos hε,
+    mul_inv_cancel_left₀ hε.ne'] at hs
+  rw [← hs]
+  refine integral_congr_ae (.of_forall fun s ↦ ?_)
+  simp only [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hε.le,
+    mul_div_cancel₀ s hε.ne', mul_assoc]
+
+/-- The dilated kernel `ε⁻¹ h (t / ε)` has the `L¹` norm of `h`. -/
+theorem integral_norm_inv_mul_comp_div (h : ℝ → ℂ) {ε : ℝ} (hε : 0 < ε) :
+    ∫ s, ‖(ε : ℂ)⁻¹ * h (s / ε)‖ = ∫ u, ‖h u‖ := by
+  simpa using integral_norm_inv_mul_comp_div_mul h (fun _ ↦ 1) hε
+
+/-- A bounded continuous function in a normed space against a dilated kernel is integrable. -/
+theorem Integrable.dilation_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    {g : ℝ → ℂ} (hg : Integrable g) (ε : ℝ) {c : ℝ → F} (hc : Continuous c) {C : ℝ}
+    (hC : ∀ t, ‖c t‖ ≤ C) : Integrable fun t : ℝ ↦ ((ε : ℂ)⁻¹ * g (t / ε)) • c t :=
+  (hg.inv_mul_comp_div ε).smul_bdd C hc.aestronglyMeasurable (.of_forall hC)
+
+/-- An average with the dilated kernel is bounded by the `L¹` norm of the kernel. -/
+theorem norm_integral_dilation_smul_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    {g : ℝ → ℂ} (hg : Integrable g) {ε : ℝ} (hε : 0 < ε) {c : ℝ → F} {C : ℝ}
+    (hC : ∀ t, ‖c t‖ ≤ C) : ‖∫ t : ℝ, ((ε : ℂ)⁻¹ * g (t / ε)) • c t‖ ≤ (∫ t, ‖g t‖) * C := by
+  rw [← integral_norm_inv_mul_comp_div g hε]
+  refine (norm_integral_le_of_norm_le ((hg.inv_mul_comp_div ε).norm.mul_const C)
+    (.of_forall fun t ↦ ?_)).trans_eq (integral_mul_const _ _)
+  rw [norm_smul]
+  exact mul_le_mul_of_nonneg_left (hC t) (norm_nonneg _)
+
 /-- The Fourier integral of the dilated kernel `ε⁻¹ f (t / ε)` at `s` is that of `f` at `ε s`. -/
 theorem integral_inv_mul_comp_div_mul_exp (f : ℝ → ℂ) {ε : ℝ} (hε : 0 < ε) (s : ℝ) :
     ∫ t : ℝ, (ε : ℂ)⁻¹ * f (t / ε) * Complex.exp (-(t * s) * Complex.I) =

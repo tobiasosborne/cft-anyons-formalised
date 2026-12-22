@@ -10,6 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.StarOrder
 import CftAnyons.ForMathlib.CfcFiniteSpectrum
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.OperatorExponential
+import CftAnyons.ForMathlib.UnitaryExponential
 
 /-!
 # Strip unitaries of finite-dimensional heats
@@ -54,5 +55,15 @@ theorem stripUnitary_exp_neg [CompleteSpace E] (H : E →L[ℂ] E) (hH : IsSelfA
     push_cast
     ring
   simpa only [hphase'] using hu
+
+/-- The strip unitary at time `t` of the shifted heat `exp (-(H + δ))` is `exp (i t H)` up to the
+phase `exp (i t δ)`. `db: strip-unitary` -/
+theorem stripUnitary_exp_neg_add [CompleteSpace E] (H : E →L[ℂ] E) (hH : IsSelfAdjoint H) (δ : ℝ)
+    (hX : 0 ≤ exp (-(H + (δ : ℂ) • (1 : E →L[ℂ] E)))) (t : ℝ) :
+    stripUnitary (exp (-(H + (δ : ℂ) • 1))) t =
+      Complex.exp (Complex.I * (t * δ : ℝ)) • exp (((t : ℂ) * Complex.I) • H) := by
+  have hs : IsSelfAdjoint (H + (δ : ℂ) • (1 : E →L[ℂ] E)) :=
+    hH.add (IsSelfAdjoint.smul (R := ℂ) (Complex.conj_ofReal δ) (IsSelfAdjoint.one _))
+  rw [stripUnitary_exp_neg _ hs hX, exp_I_smul_add_smul_one]
 
 end CftAnyons
