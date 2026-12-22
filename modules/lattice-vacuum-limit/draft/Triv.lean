@@ -167,18 +167,13 @@ theorem trivDyn : NetDynamics trivialCircleNet.vacuum (fun _ ↦ 1) (1 : ℂ →
 end CftAnyons
 open CategoryTheory CategoryTheory.Center MonoidalCategory ExactPairing CftAnyons
 universe v u
-/-- All hypotheses of `uniform` hold together: `IsVacuumScalingLimit` and `LatticeVacuumModel` are inhabited. -/
-theorem nonvacuous (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
-    ∃ (D D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing D.obj.1 D'.obj.1)
-      (_ : @IsStandard C _ _ _ _ _ P) (T : FiniteSpinTower trivialCircleNet (fun _ ↦ 1) (1 : ℂ →L[ℂ] ℂ))
-      (W : LatticeSchedule D.obj.1 T.n T.d T.c) (𝓛 : LatticeVacuumModel D.obj.1 D'.obj.1 T W)
-      (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
-      (j : ∀ k, NeutralRing C D.obj.1 (W.size k) →ₗᵢ[ℂ] G) (J : ℂ →ₗᵢ[ℂ] G)
-      (σ : ∀ k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
-      IsVacuumScalingLimit 𝓛.loc 𝓛.h trivialCircleNet 1 j J σ := by
-  obtain ⟨D, D', P, hP, h⟩ := exists_site_forall_vacuumLimit C
-  obtain ⟨T, W, 𝓛, G, i1, i2, i3, j, J, σ, -, -, -, -, Q⟩ := h trivDyn trivialCircleNet_isRotationCovariant
-    trivialCircleNet_isHaagDual trivialCircleNet_isInnerContinuous ⟨trivTower⟩
-  exact ⟨D, D', P, hP, T, W, 𝓛, G, i1, i2, i3, j, J, σ, Q⟩
+/-- All hypotheses of `uniform` hold together: the trivial net is lattice realised on every unit site. -/
+theorem nonvacuous {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P),
+      IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 trivialCircleNet (fun _ ↦ 1) 1 := by
+  obtain ⟨D', P, hP, h⟩ := u.exists_dual_forall_isLatticeRealised
+  exact ⟨D', P, hP, h trivDyn trivialCircleNet_isRotationCovariant
+    trivialCircleNet_isHaagDual trivialCircleNet_isInnerContinuous ⟨trivTower⟩⟩
 #print axioms nonvacuous
