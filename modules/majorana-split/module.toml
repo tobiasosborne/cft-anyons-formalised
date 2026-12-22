@@ -1,0 +1,102 @@
+id = "majorana-split"
+title = "The even part of the real free fermion has the split property"
+kind = "theorem"
+strand = "fermion"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.MajoranaSplit"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M15 of the proposal, the part with arcs. For J compactly inside I apply even-split.split to V = V_J and W = V_(I.compl) with the rotation of split-rotation. The second inclusion is N ≤ 𝓔(W)′ = 𝓔(W^⊥) = A(I) by even-duality for the standard W.
+A unit vector g₀ in V_(J.compl) is real orthogonal to V_J. A is any net with the even algebras, not only the one of majorana-even-net. F and H are in one universe because of the definition of a type I factor. No trace class is used, and no literature theorem.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "even-split.split"
+type = '''∃ N type I factor, 𝓔(V) ≤ N ≤ 𝓔(W)′, if R f = (0, f) on V, R f = (f, 0) on W, and g₀ ⟂ V'''
+
+[[input]]
+kind = "module"
+name = "duality"
+ref = "even-duality.duality"
+type = '''𝓔(V)′ = 𝓔(V^⊥) for a standard V'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "split-rotation.exists"
+type = '''J ⋐ I → ∃ R, R x = (x, 0) on V_(I.compl), R x = (0, x) on V_J, with square summable defect'''
+
+[[input]]
+kind = "module"
+name = "arc_compl"
+ref = "majorana-one-particle.arc_compl"
+type = '''V_I^⊥ = V_(I.compl)'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''V_S is standard, if S and its complement have interior points'''
+
+[[output]]
+name = "split"
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasSplitProperty'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Then $A$ has the split property \dref{split-property}.'''
+lean = "CftAnyons.hasSplitProperty_of_evenAlgebra_majoranaSpace"

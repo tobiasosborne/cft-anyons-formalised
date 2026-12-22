@@ -2,15 +2,18 @@ id = "sector-cut-code"
 title = "The code of a sector on a grid is a covariant isometry with a small refinement error"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "297ebdfe6491459cbd803b45302f7fb5c555eb2a024bf9cfce2f391958eba9da"
 rows = ["L62", "L68"]
 source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
 source_commit = "9e443a7797"
 lean_module = "CftAnyons.Results.Nets.SectorCutCode"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, 57ed7eea"
 notes = '''cut-code and cut-code-error for a second representation on the same words, grids and circuits (briefs/l68.md §2.2). The refining operator is that of the vacuum: it is a statement on all vectors of the fibres and does not see the source, so one circuit serves all sectors.
-`shift` holds for the periodic rotations U' of the data; the phase of the true rotations appears when the data are made from a covariant sector. L_0 depends on π. For a finite list one takes the largest one. In Lean the common parts are parts of cut-code and cut-code-error, whose statements do not change.'''
+`shift` holds for the periodic rotations U' of the data; the phase of the true rotations appears when the data are made from a covariant sector. L_0 depends on π. For a finite list one takes the largest one. In Lean the common parts are parts of cut-code and cut-code-error, whose statements do not change.
+The verified vacuum module is an input for Lean only: its file carries the common general part. The proof on paper does not cite it.'''
 
 [[input]]
 kind = "definition"
@@ -191,6 +194,18 @@ kind = "module"
 name = "child_point"
 ref = "spread-isometry.point"
 type = '''gridPoint_childPlace'''
+
+[[input]]
+kind = "module"
+name = "vacuum_isometry"
+ref = "cut-code.isometry"
+type = '''MovingVacuumData.adjoint_comp_cutCode'''
+
+[[input]]
+kind = "module"
+name = "vacuum_error"
+ref = "cut-code-error.error"
+type = '''MovingVacuumData.exists_refinement_error_le'''
 
 [[output]]
 name = "isometry"

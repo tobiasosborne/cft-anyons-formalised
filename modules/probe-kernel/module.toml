@@ -1,0 +1,86 @@
+id = "probe-kernel"
+title = "The kernel of the probe at a listed puncture is a line, and zero at the others"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L7", "L68"]
+source_files = ["research/annular-selector.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.ProbeKernel"
+prover = ""
+reviewer = ""
+notes = '''Hypotheses hz and hq of selector-assembly.heat for the maps of centre-averaging; hypothesis hi with σ = 1 is centre-averaging.test itself. The hypotheses on z and q are the fields simple, ne_zero and disjoint of twist-matching, in the same form. In the source, L7 §3, "Only q = z remains for simple z" is Schur's lemma in the centre. It is not needed, since the matching contains the statement.'''
+
+[[input]]
+kind = "module"
+name = "test"
+ref = "centre-averaging.test"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (f g : z.1 ⟶ q.1) :
+    (probeStart z q c c' κ f = probeReturn z q c c' κ g ↔ f = g ∧ ∃ h : z ⟶ q, h.f = f) ∧
+    ∃ h : z ⟶ q, probeStart z q c c' κ h.f = probeReturn z q c c' κ h.f ∧
+      (traceForm a' (f - h.f) (f - h.f)).re + (traceForm a' (g - h.f) (g - h.f)).re ≤
+        (traceForm a' (probeStart z q c c' κ f - probeReturn z q c c' κ g)
+          (probeStart z q c c' κ f - probeReturn z q c c' κ g)).re'''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "dimension-weighted-probe"
+
+[[input]]
+kind = "definition"
+ref = "probe-start"
+
+[[input]]
+kind = "definition"
+ref = "probe-return"
+
+[[output]]
+name = "line"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (hs : ∀ h : z ⟶ z, ∃ t : ℂ, h.f = t • 𝟙 z.1) (h₀ : 𝟙 z.1 ≠ 0) :
+    ∃ f₀ : z.1 ⟶ z.1, (∃ t : ℂ, f₀ = t • 𝟙 z.1) ∧ traceForm a' f₀ f₀ = 1 ∧
+      probeStart z z c c' κ f₀ = probeReturn z z c c' κ f₀ ∧
+      ∀ f g, probeStart z z c c' κ f = probeReturn z z c c' κ g → f = g ∧ ∃ t : ℂ, f = t • f₀'''
+statement = '''Let $z=(a,e)$ be in the unitary centre (\dref{unitary-centre}) of a unitary fusion category, let every endomorphism of $z$ be a multiple of $\one_a$ and $\one_a\ne0$, let $a$ and $c$ have standard solutions and let $\kappa$ be a dimension-weighted probe (\dref{dimension-weighted-probe}). For $q=z$ let $i$ and $j$ be the start and return maps (\dref{probe-start}, \dref{probe-return}). There is a multiple $f_0$ of $\one_a$ with $\ip{f_0}{f_0}=1$ and $i(f_0)=j(f_0)$, and $i(f)=j(g)$ implies $f=g\in\CC f_0$.'''
+lean = "CategoryTheory.Center.exists_probe_kernel_line"
+
+[[output]]
+name = "empty"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (hzq : ∀ h : z ⟶ q, h.f = 0) (f g : z.1 ⟶ q.1)
+    (hfg : probeStart z q c c' κ f = probeReturn z q c c' κ g) : f = 0 ∧ g = 0'''
+statement = '''Let $z=(a,e)$ and $q=(b,e')$ be in the unitary centre with no nonzero morphism $z\to q$ of the centre, let $a$ and $c$ have standard solutions and let $\kappa$ be a dimension-weighted probe. Then $i(f)=j(g)$ implies $f=g=0$.'''
+lean = "CategoryTheory.Center.probe_kernel_eq_zero"
+

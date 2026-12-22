@@ -1,0 +1,159 @@
+# Sectors on one lattice (briefs/l68.md, tranche L1 and the shared definitions D1, D4, D5, D6). Orchestrator: sectors.
+# D2 and the definitions of the net side are in moving-sector.toml, those of the probe in probe.toml.
+
+[[definition]]
+id = "mark-word"
+term = "word with one charged letter"
+statement = '''Let $\cat C$ be a monoidal category, $X$ an object, $c\colon b\to X$ and $v_i\colon\funit\to X$, $i\in I$, morphisms, $M\ge1$, $0\le j<M$ and $w\colon\{0,\dots,M-1\}\to I$. The word with the charged letter $c$ in the cell $j$ and the unit letters $v_{w_i}$ in the cells $i\ne j$ is the morphism $\markword{c}{j}{w}\colon b\to X^{\otimes M}$ defined by recursion. With $w'$ the word $w$ without its first letter, $\markword{c}{0}{w}=(c\otimes v_{w'})\rho_b^{-1}$ with $v_{w'}$ of \dref{unit-word}, and $\markword{c}{j+1}{w}=(v_{w_0}\otimes\markword{c}{j}{w'})\lambda_b^{-1}$. The value $w_j$ is not used.'''
+notes = '''L68 §2 (research/chiral-vector.md): the idle words of a trial, with one nonunit object b, the forgetful image of the puncture, and copies of the unit elsewhere. The state of the ring at z = (a, e) for f : a → b is the word after f (Lean: f ≫ markWord c v M j w). The cell object X is the block Y^{⊗m} of one letter. The family v is the same as in unit-word, so for b = 1 and c = v_i this is the unit word with w_j = i. A word with several charged letters is not of this form; those are the words of the module object-words. Lean writes composition in diagrammatic order. File Defs/MarkWord. Ambient assumptions in Lean: [Category C] [MonoidalCategory C].'''
+lean = "CategoryTheory.markWord"
+lean_status = "project"
+uses = ["tensor-power", "unit-word"]
+lean_form = '''def markWord {C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C} {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) :
+    (M : ℕ) → Fin M → (Fin M → ι) → (b ⟶ tensorPow X M)
+  | 0, j, _ => j.elim0
+  | M + 1, j, w => Fin.cases ((ρ_ b).inv ≫ (c ⊗ₘ unitWord v M (Fin.tail w)))
+      (fun i ↦ (λ_ b).inv ≫ (v (w 0) ⊗ₘ markWord c v M i (Fin.tail w))) j'''
+
+[[definition]]
+id = "covariant-sector"
+term = "irreducible covariant sector of a net"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} with unitaries $R(x)$, $x\in\RR$, let $K$ be a Hilbert space, $\pi_I\colon\BH{H}\to\BH{K}$ maps for every proper arc $I$, $U(x)$, $x\in\RR$, unitaries on $K$, $X\in\BH{K}$ and $s\in\RR$. $(\pi,U,X)$ is an irreducible covariant sector of spin $s$ if $K\ne0$; $\pi$ is a locally normal family on all proper arcs \dref{locally-normal-family}; for every proper arc $J$ there is a unitary $V\colon K\to H$ with $V\pi_J(a)=aV$ for all $a\in A(J)$; every $T\in\BH{K}$ that commutes with all $\pi_I(a)$, $a\in A(I)$, is a scalar; $U(x+y)=U(x)U(y)$, $U$ is strongly continuous and $U(1)=\ee^{2\pi\ii s}\one$; $U(x)\pi_I(a)\adj{U(x)}=\pi_{I+x}(R(x)a\adj{R(x)})$ for $a\in A(I)$; and $0\le X\le\one$ \dref{loewner-order}, $X$ is injective, $\xtnorm{X^t}<\infty$ for every $t>0$ \dref{extended-trace-norm} and $U(x)X=XU(x)$.'''
+notes = '''D1 of briefs/l68.md. File Defs/CovariantSector. The third condition is the DHR criterion, on every proper arc. The spin counts modulo one here. That R is a rotation representation of A is a hypothesis of the ambient theorem (circle-net-rotations), and so is the relation U(x) = stripUnitary X (2πx) of a chiral theory: X = 1 with U(x) = e^{2πix/3} on the trivial net satisfies this definition. No uniqueness of the lowest-energy vector, unlike net-dynamics. Two sectors of a list may be equivalent. Examples: the vacuum with spin 0, and every sector with energies shifted by c ≥ 0 (module sector-examples); the odd part of the real free fermion with spin 1/2 on paper (review-1). No inequivalent example is in Lean yet. Read by GPT-6.2 Sol, modules/sector-definitions/review-1.md.'''
+lean = "CftAnyons.CircleNet.IsCovariantSector"
+lean_status = "project"
+uses = ["circle-net", "proper-circle-arc", "locally-normal-family", "unitary", "bounded-operators", "loewner-order", "extended-trace-norm", "net-dynamics"]
+lean_form = '''structure CircleNet.IsCovariantSector (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H))
+    (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (U : ℝ → unitary (K →L[ℂ] K))
+    (X : K →L[ℂ] K) (spin : ℝ) : Prop where
+  nontrivial : Nontrivial K
+  family : A.IsLocallyNormalFamily univ π
+  localisable : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)
+  irreducible : ∀ T : K →L[ℂ] K, (∀ I, ∀ a ∈ A.algebras I, Commute T (π I a)) → ∃ c : ℂ, T = c • 1
+  map_add : ∀ x y, U (x + y) = U x * U y
+  continuous : ∀ ξ : K, Continuous fun x ↦ (U x : K →L[ℂ] K) ξ
+  turn : (U 1 : K →L[ℂ] K) = Complex.exp (2 * Real.pi * spin * Complex.I) • 1
+  covariant : ∀ (x : ℝ) (I : ProperArc), ∀ a ∈ A.algebras I,
+    (U x : K →L[ℂ] K) * π I a * star (U x : K →L[ℂ] K) =
+      π (mobiusRot (2 * Real.pi * x) • I) ((R x : H →L[ℂ] H) * a * star (R x : H →L[ℂ] H))
+  nonneg : 0 ≤ X
+  le_one : X ≤ 1
+  injective : Function.Injective X
+  extendedTraceNorm_rpow_ne_top : ∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤
+  rotation_comp : ∀ x, (U x : K →L[ℂ] K) ∘L X = X ∘L (U x : K →L[ℂ] K)'''
+
+[[definition]]
+id = "sector-vector-code"
+term = "vector code of a representation on the circuits of a net"
+statement = '''Let $C$ be a cyclic vector code \dref{cyclic-vector-code} of the net $A$ with bins $n_k$, spaces $\mathcal D_k$, shifts $S_k$, circuits $V_k$ and lifts $b_k(a)$, let $\pi_I\colon\BH{H}\to\BH{K}$ be maps for every proper arc $I$, $U(x)$ unitaries on $K$ and $s\in\RR$. A vector code of $(\pi,U)$ of spin $s$ on $C$ consists of isometries \dref{isometry} $T_k\colon K\to\mathcal D_k$ with $S_kT_k=\ee^{-2\pi\ii s/n_k}T_kU(1/n_k)$, $\sum_k\norm{V_kT_k-T_{k+1}}<\infty$, and $\norm{b_k(a)T_k-T_k\pi_I(a)}\to0$ for all $I$ compactly inside $J$ \dref{compactly-inside} and $a\in A(I)$.'''
+notes = '''D4 of briefs/l68.md. File Defs/SectorVectorCode. Only the encoding is new; bins, alphabet, circuits and lifts are those of C, so C is chosen after the list of the representations. The spin is a real number here, not a class modulo one: the phase depends on it. It makes n_k steps of the left side the identity when U(1) = e^{2πis}. NOT contained: any upper bound on common local operators. Counterexample (finding 1 of the review): the trivial net on ℂ, two copies of its representation with heats e^{-h_0}, e^{-h_1} and rotations e^{2πi h_s x}, n_k = 2^k bins, two letters, the sector s encoded in the constant word s⋯s, and circuits that copy each letter. All conditions hold, and the projection onto the letter 1 in one bin is a local operator that acts as (0, 1) on the two sectors. So the joint interval algebra (clause g of briefs/l68.md) must never be derived from this definition alone. It needs the exterior comparison of the particular codes, which the net side delivers in the same existence theorem. Example: C itself with π = id, U = R, s = 0 (module sector-examples). Read by GPT-6.2 Sol, modules/sector-definitions/review-1.md.'''
+lean = "CftAnyons.SectorVectorCode"
+lean_status = "project"
+uses = ["cyclic-vector-code", "circle-net", "proper-circle-arc", "isometry", "unitary", "bin-shift", "bin-circuit-operator", "compactly-inside"]
+lean_form = '''structure SectorVectorCode {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    (C : CyclicVectorCode A R) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    (U : ℝ → unitary (K →L[ℂ] K)) (spin : ℝ) where
+  code : ∀ k, K →L[ℂ] C.𝒟 k
+  adjoint_comp_code : ∀ k, (code k)† ∘L code k = 1
+  shift_comp_code : ∀ k, C.shift k ∘L code k =
+    Complex.exp (-(2 * Real.pi * (spin / C.n k)) * Complex.I) •
+      (code k ∘L (U (1 / C.n k) : K →L[ℂ] K))
+  summable : Summable fun k ↦ ‖(C.circuit k).op ∘L code k - code (k + 1)‖
+  tendsto_lift : ∀ I J h (a : A.algebras I),
+    Tendsto (fun k ↦ ‖C.lift I J h a k ∘L code k - code k ∘L π I (a : H →L[ℂ] H)‖) atTop (𝓝 0)'''
+
+[[definition]]
+id = "sector-spins"
+term = "finite spins of a representation on the circuits of a net"
+statement = '''Let $F$ be a finite spin tower \dref{finite-spin-tower} of the net $A$ with bins $n_k$, letters $d_k$, shifts $S_k$, padding $c_k$, circuits $V_k$ and lifts $b_k(a)$, let $\pi_I\colon\BH{H}\to\BH{K}$ be maps for every proper arc $I$, $U(x)$ unitaries on $K$, $X\in\BH{K}$ (not the heat $X_0$ of $F$) and $s\in\RR$. Finite spins of $(\pi,U,X)$ of spin $s$ on $F$ consist of projections \dref{projection} $P_k$ of $K$ with $P_{k+1}P_k=P_k$ and $P_k\to\one$ strongly; operators $T_k$ from $K$ to the spin space of $F$ \dref{spin-word-space} with $\adj{T_k}T_k=P_k$ and $S_kT_k=\ee^{-2\pi\ii s/n_k}T_kU(1/n_k)$; energies $0\le E_k\le c_k\one$ on the spin space commuting with $S_k$, with $\ee^{-tE_k}=T_kX^t\adj{T_k}+\ee^{-tc_k}(\one-T_k\adj{T_k})$ for $t\ge0$ \dref{operator-exponential} and $\ee^{\ii tE_k}T_k=T_kU_t$ for real $t$ with $U_t$ the strip unitary of $X$ \dref{strip-unitary}; $\sum_k\norm{V_kT_k-T_{k+1}P_k}<\infty$; and $\norm{b_k(a)T_k\xi-T_k\pi_I(a)\xi}\to0$ for all $\xi\in K$, $I$ compactly inside $J$ \dref{compactly-inside} and $a\in A(I)$.'''
+notes = '''D5 of briefs/l68.md. File Defs/SectorSpins. The complementary heat d_k^{n_k} e^{-tc_k} → 0 is a field of F and serves every representation, so F.c has to lie above the retained energies of all of them: F is chosen after the list. The bound of a retained energy by √c_k in L68 §1 is not contained and not needed, since the verified time argument is short-time-band, which uses n_k² ≤ c_k only. The counterexample of sector-vector-code applies here as well (with E_k = h_s Q + (n_k² + 1)(1 − Q), Q the projection onto the coded line): clause g of briefs/l68.md must never be derived from this definition alone, and the exterior comparison comes in the same existence theorem for the same F. The structure is stated for every bounded X, with the total real powers and strip unitary of Lean; the heat law at t = 0, 1, 2 forces 0 ≤ X ≤ 1 and injectivity (review 1 of sector-examples). Example: F itself with π = id, U = R, s = 0 (module sector-examples). Read by GPT-6.2 Sol, modules/sector-definitions/review-1.md.'''
+lean = "CftAnyons.SectorSpins"
+lean_status = "project"
+uses = ["finite-spin-tower", "circle-net", "proper-circle-arc", "unitary", "projection", "spin-word-space", "bin-shift", "loewner-order", "operator-exponential", "strip-unitary", "bin-circuit-operator", "compactly-inside", "sector-vector-code"]
+lean_form = '''structure SectorSpins {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
+    (F : FiniteSpinTower A R X₀) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K) (spin : ℝ) where
+  P : ℕ → K →L[ℂ] K
+  isStarProjection : ∀ k, IsStarProjection (P k)
+  P_succ_comp : ∀ k, P (k + 1) ∘L P k = P k
+  tendsto_P : ∀ ξ, Tendsto (fun k ↦ P k ξ) atTop (𝓝 ξ)
+  T : ∀ k, K →L[ℂ] SpinWords (F.n k) (F.d k)
+  adjoint_comp_T : ∀ k, (T k)† ∘L T k = P k
+  shift_comp_T : ∀ k, F.shift k ∘L T k =
+    Complex.exp (-(2 * Real.pi * (spin / F.n k)) * Complex.I) •
+      (T k ∘L (U (1 / F.n k) : K →L[ℂ] K))
+  E : ∀ k, SpinWords (F.n k) (F.d k) →L[ℂ] SpinWords (F.n k) (F.d k)
+  E_nonneg : ∀ k, 0 ≤ E k
+  E_le : ∀ k, E k ≤ (F.c k : ℂ) • 1
+  shift_comp_E : ∀ k, F.shift k ∘L E k = E k ∘L F.shift k
+  exp_neg_E : ∀ k (t : ℝ), 0 ≤ t → exp (-(t : ℂ) • E k) =
+    T k ∘L (X ^ t) ∘L (T k)† + (Real.exp (-(t * F.c k)) : ℂ) • (1 - T k ∘L (T k)†)
+  exp_E_comp_T : ∀ k (t : ℝ), exp (((t : ℂ) * Complex.I) • E k) ∘L T k = T k ∘L stripUnitary X t
+  summable : Summable fun k ↦ ‖(F.circuit k).op ∘L T k - T (k + 1) ∘L P k‖
+  tendsto_lift : ∀ I J h (a : A.algebras I) ξ,
+    Tendsto (fun k ↦ ‖F.lift I J h a k (T k ξ) - T k (π I (a : H →L[ℂ] H) ξ)‖) atTop (𝓝 0)'''
+
+[[definition]]
+id = "twist-matching"
+term = "family of punctures with given spins"
+statement = '''Let $\cat$ be a complex linear monoidal dagger category, $z_i=(a_i,e_i)$, $i\in I$, a family of punctures \dref{standard-puncture} and $s_i\in\RR$. The family matches the spins $s$ if every endomorphism of $z_i$ in the centre is a scalar, $\one_{a_i}\ne0$, every morphism $z_i\to z_j$ of the centre with $i\ne j$ is $0$, and $\ee^{2\pi\ii s_i}\,\itw{z_i}=\one_{a_i}$ with the inverse twist \dref{inverse-twist}.'''
+notes = '''D6 of briefs/l68.md. File Defs/TwistMatching. The net does not occur, and nothing about fusion or braiding is asked: this is weaker than an equivalence of the sectors with a subcategory of the centre, and by exists_vacuum_matching (module sector-examples) the vacuum with shifted energies matches every such family. The full turn of the ring at z_i is then e^{2πi s_i} (ring-rotation-power.power). That the inverse twist is the inverse of the ribbon twist is not proved in the library. The empty family is allowed. Standardness of the pairing and unitarity of the half-braiding are part of the puncture. Used for unitary fusion categories. Read by GPT-6.2 Sol, modules/sector-definitions/review-1.md.'''
+lean = "CategoryTheory.Center.IsTwistMatching"
+lean_status = "project"
+uses = ["standard-puncture", "unitary-centre", "inverse-twist"]
+lean_form = '''structure IsTwistMatching {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] {ι : Type*} (ζ : ι → Puncture C) (spin : ι → ℝ) :
+    Prop where
+  simple : ∀ s, ∀ h : (ζ s).obj.obj ⟶ (ζ s).obj.obj, ∃ c : ℂ, h.f = c • 𝟙 (ζ s).obj.obj.1
+  ne_zero : ∀ s, 𝟙 (ζ s).obj.obj.1 ≠ 0
+  disjoint : ∀ s t, s ≠ t → ∀ h : (ζ s).obj.obj ⟶ (ζ t).obj.obj, h.f = 0
+  twist : ∀ s, Complex.exp (2 * Real.pi * spin s * Complex.I) •
+    inverseTwist (ζ s).obj.obj (ζ s).dual = 𝟙 (ζ s).obj.obj.1'''
+
+[[definition]]
+id = "exterior-limit"
+term = "limit of exterior operators between two codes"
+statement = '''Let $E_k$, $k\in\NN$, be Hilbert spaces with orthonormal bases indexed by the words of length $n_k\ge1$, one letter per bin of $\Zmod{n_k}$, let $T^0_k\colon H\to E_k$ and $T_k\colon K\to E_k$ be bounded operators, and $I$ a proper arc. A bounded operator $W\colon H\to K$ is a limit of exterior operators between $(T^0_k)$ and $(T_k)$ for $I$ if there are operators $O_k\in\BH{E_k}$ with $\norm{O_k}\le1$ such that, for all large $k$, $O_k$ is supported \dref{bin-support} on the bins of a cyclic arc \dref{cyclic-arc} of $r$ bins, $0<r<n_k$, whose cell arc \dref{cell-arc} lies compactly inside \dref{compactly-inside} the complementary arc of $I$ \dref{complementary-circle-arc}, and $\ip{T_k\eta}{O_kT^0_k\xi}\to\ip{\eta}{W\xi}$ for all $\xi\in H$, $\eta\in K$.'''
+notes = '''Brief §2.3. File Defs/ExteriorComparison. The convergence is weak: O_k T⁰_k ≈ T_k W is not claimed, and it is false for the codes of the net side, where O_k reads the position of the charge. The arc of bins may vary with k and may shrink; the mark window of the ring argument is chosen separately, with a fixed positive length (review 2, finding 2). There is no common stage from which the support holds for all W. Letterwise truncation to finite alphabets keeps the same W (review 2, §5). Read by GPT-6.2 Sol, modules/sector-definitions/review-2.md: accept.'''
+lean = "CftAnyons.IsExteriorLimit"
+lean_status = "todo"
+uses = ["bin-support", "cyclic-arc", "cell-arc", "compactly-inside", "complementary-circle-arc", "proper-circle-arc", "bounded-operators"]
+lean_form = '''def IsExteriorLimit {n : ℕ → ℕ} [∀ k, NeZero (n k)] {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T₀ : ∀ k, H →L[ℂ] E k)
+    (T : ∀ k, K →L[ℂ] E k) (I : ProperArc) (W : H →L[ℂ] K) : Prop :=
+  ∃ O : ∀ k, E k →L[ℂ] E k, (∀ k, ‖O k‖ ≤ 1) ∧
+    (∀ᶠ k in atTop, ∃ (j : ZMod (n k)) (r : ℕ) (hr : 0 < r) (hrn : r < n k),
+      (cellArc (n k) r j hr hrn).CompactlyInside I.compl ∧
+        IsBinSupportedOn (b k) (cyclicArc (n k) r j : Set (ZMod (n k))) (O k)) ∧
+    ∀ ξ η, Tendsto (fun k ↦ ⟪T k η, O k (T₀ k ξ)⟫_ℂ) atTop (𝓝 ⟪η, W ξ⟫_ℂ)'''
+
+[[definition]]
+id = "exterior-comparison"
+term = "exterior comparison of a code with the code of the vacuum"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $\pi_I\colon\BH{H}\to\BH{K}$ maps for every proper arc $I$, $E_k$ word spaces with bases, $T^0_k\colon H\to E_k$ and $T_k\colon K\to E_k$ as in \dref{exterior-limit}, and $\ell\in\RR$. The code $(T_k)$ has the exterior comparison with $(T^0_k)$ up to $\ell$ if for every proper arc $I$ shorter than $\ell$ \dref{short-arc} the vectors $W\xi$, where $\xi\in H$ and $W$ is a limit of exterior operators between $(T^0_k)$ and $(T_k)$ for $I$ \dref{exterior-limit} with $\pi_I(a)W=Wa$ for all $a\in A(I)$, span a dense subspace of $K$.'''
+notes = '''Brief §2.3 and condition 1 of the advisor (2026-12-22). File Defs/ExteriorComparison. This is the upper bound on common local operators that sector-vector-code and sector-spins do not contain: an operator on the bins of I that acts as z_0 on the vacuum and as z_s on K satisfies z_s W = W z_0, hence z_s = π_I(z_0) if z_0 ∈ A(I). It excludes the tagged code of sector-vector-code for every arc it covers (review 2, §2). It is a condition on the particular codes, so an existence theorem has to give it for the same code or the same spins in which it gives the sectors. For ℓ ≤ 0 it is empty; the construction of the net side reaches every ℓ < 1, with a code that depends on ℓ. Example: the vacuum code compared with itself, by O_k = 1 and W = 1 (module exterior-example). Read by GPT-6.2 Sol, modules/sector-definitions/review-2.md: accept.'''
+lean = "CftAnyons.CircleNet.HasExteriorComparison"
+lean_status = "todo"
+uses = ["exterior-limit", "circle-net", "proper-circle-arc", "short-arc"]
+lean_form = '''def CircleNet.HasExteriorComparison (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    {n : ℕ → ℕ} [∀ k, NeZero (n k)] {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T₀ : ∀ k, H →L[ℂ] E k)
+    (T : ∀ k, K →L[ℂ] E k) (ℓ : ℝ) : Prop :=
+  ∀ I : ProperArc, I.IsShorterThan ℓ →
+    Dense (Submodule.span ℂ {ζ : K | ∃ (W : H →L[ℂ] K) (ξ : H), IsExteriorLimit b T₀ T I W ∧
+      (∀ a ∈ A.algebras I, π I a ∘L W = W ∘L a) ∧ W ξ = ζ} : Set K)'''
+
+[[definition]]
+id = "tower-exterior-comparison"
+term = "exterior comparison on a finite spin tower"
+statement = '''Let $F$ be a finite spin tower \dref{finite-spin-tower} of the net $A$ with bins $n_k$, letters $d_k$ and encodings $T^0_k$ of the vacuum, $\pi_I\colon\BH{H}\to\BH{K}$ maps for every proper arc $I$, and $T_k$ operators from $K$ to the spin space \dref{spin-word-space} with $n_k$ bins and $d_k$ letters. Then $(T_k)$ has the exterior comparison on $F$ up to $\ell$ if it has the exterior comparison with $(T^0_k)$ up to $\ell$ \dref{exterior-comparison} for the bases of words \dref{spin-word-basis}.'''
+notes = '''The form in which the net side delivers the exterior comparison and the lattice side uses it: one tower F for the whole list, and the encodings T s of the finite spins (sector-spins) on that F. File Defs/ExteriorComparison. Read by GPT-6.2 Sol, modules/sector-definitions/review-2.md: accept.'''
+lean = "CftAnyons.FiniteSpinTower.HasExteriorComparison"
+lean_status = "todo"
+uses = ["exterior-comparison", "finite-spin-tower", "spin-word-space", "spin-word-basis", "sector-spins"]
+lean_form = '''def FiniteSpinTower.HasExteriorComparison {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (F : FiniteSpinTower A R X) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    (T : ∀ k, K →L[ℂ] SpinWords (F.n k) (F.d k)) (ℓ : ℝ) : Prop :=
+  A.HasExteriorComparison π (fun k ↦ spinWordBasis (F.n k) (F.d k)) F.T T ℓ'''
