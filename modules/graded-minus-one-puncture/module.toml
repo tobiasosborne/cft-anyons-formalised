@@ -1,0 +1,96 @@
+id = "graded-minus-one-puncture"
+title = "A puncture of twist minus one over the graded Hilbert spaces of the group of two elements"
+kind = "proposition"
+strand = "lattice"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.GradedMinusOnePuncture"
+notes = '''No upstream row. Approved by the advisor on 2026-12-22: only this one object, no classification of the centre. The group of two elements is the unit group of ℤ, so the degree of a basis vector is itself the sign.
+Suggested proof of puncture: a is the line of degree −1. The half-braiding a ⊗ X → X ⊗ a exchanges the factors and multiplies the basis vector x of X by its degree ±1. It is natural because morphisms preserve degrees, a hexagon because the degree is multiplicative, and unitary. a ⊗ a is the unit up to the obvious unitary, which gives
+a standard solution with a' = a. The inverse twist takes the half-braiding at a' = a, where the sign is −1.
+data gives the hypotheses on the categorical side of the theorem for a list of sectors (briefs/l68.md, §1.1) with one listed sector, for the odd part of the real free fermion (majorana-odd-sector.two_sectors). The site is the one of charged-letters.exists_site.'''
+
+[[input]]
+kind = "definition"
+ref = "graded-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "graded-point"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "module"
+name = "matching"
+ref = "minus-one-matching.matching"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {z : Puncture C} (hz : ∀ f : z.obj.obj ⟶ z.obj.obj, ∃ a : ℂ, f.f = a • 𝟙 z.obj.obj.1)
+    (h0 : 𝟙 z.obj.obj.1 ≠ 0) (ht : inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1) :
+    IsTwistMatching (fun s : Option Unit ↦ s.elim Puncture.unit fun _ ↦ z)
+      (fun s ↦ s.elim 0 fun _ ↦ 1 / 2)'''
+
+[[input]]
+kind = "module"
+name = "exists_site"
+ref = "charged-letters.exists_site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : Center.UnitSite C, s.power = 1 ∧ IsGeneratingSite s.obj.1'''
+
+[[output]]
+name = "puncture"
+type = ''': ∃ z : Puncture (GradedHilb ℤˣ), z.obj.obj.1 = GradedHilb.point (-1) ∧
+      (∀ f : z.obj.obj ⟶ z.obj.obj, ∃ a : ℂ, f.f = a • 𝟙 z.obj.obj.1) ∧ 𝟙 z.obj.obj.1 ≠ 0 ∧
+      inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1'''
+statement = '''Let $\cat$ be the category of finite-dimensional Hilbert spaces graded by the group $\{1,-1\}$ \dref{graded-hilbert-space}. There is a puncture $z=(a,e)$ of $\cat$ \dref{standard-puncture} whose underlying object $a$ is the line of degree $-1$, such that every endomorphism of $z$ in the centre is a scalar, $\one_a\ne0$ and $\itw{z}=-\one_a$ \dref{inverse-twist}.'''
+lean = "CategoryTheory.Center.exists_puncture_inverseTwist_eq_neg"
+
+[[output]]
+name = "data"
+type = ''': ∃ (Y : UnitSite (GradedHilb ℤˣ)) (ζ : Option Unit → Puncture (GradedHilb ℤˣ)),
+      IsGeneratingSite Y.obj.1 ∧ ζ none = Puncture.unit ∧
+      IsTwistMatching ζ (fun s ↦ s.elim 0 fun _ ↦ 1 / 2)'''
+statement = '''Let $\cat$ be the category of finite-dimensional Hilbert spaces graded by the group $\{1,-1\}$ \dref{graded-hilbert-space}. There are a unit site of $\cat$ \dref{unit-site} whose object is a generating site \dref{generating-site} and a puncture $z$ of $\cat$ \dref{standard-puncture} such that the family of the unit puncture \dref{unit-puncture} and $z$ matches the spins $0$ and $\frac12$ \dref{twist-matching}.'''
+lean = "CategoryTheory.Center.exists_site_matching_gradedHilb"

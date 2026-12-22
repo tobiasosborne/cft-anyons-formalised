@@ -134,92 +134,123 @@ private theorem exists_latticeLocal {C : Type u} [Category.{v} C] [Preadditive C
     (T := fun l ↦ latticeArc Y Y' (n l * s l) J) (h k hk) (fun _ hl ↦ O.carry hl a)
     (by rw [O.carry_refl]; exact ha) (fun _ hl ↦ DFunLike.congr_fun (O.carry_succ hl) a) l hkl
 
-/-- The towers from one step for every stage, with the data of the step common to the sectors. -/
-private theorem exists_sectorStageTower_of_steps {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+private theorem norm_markPhase (spin : ℝ) (N : ℕ) : ‖markPhase spin N‖ = 1 := by
+  rw [markPhase, ← Complex.norm_exp_ofReal_mul_I (-(2 * Real.pi * (spin / N)))]
+  push_cast
+  rfl
+
+/-- The phase of a step on a ring of `δ * N` blocks is a root of that on `N` blocks. -/
+private theorem markPhase_mul_pow (spin : ℝ) {δ : ℕ} (hδ : δ ≠ 0) (N : ℕ) :
+    markPhase spin (δ * N) ^ δ = markPhase spin N := by
+  rw [markPhase, markPhase, ← Complex.exp_nat_mul]
+  congr 1
+  obtain rfl | hN := eq_or_ne N 0
+  · simp
+  · push_cast
+    field_simp
+
+/-- The stage towers of a finite list of sectors, with common algebras, connecting maps and
+unitaries, and with the lattice arc algebras as local observables.
+`module: sector-stage-tower.tower` -/
+theorem exists_sectorStageTower {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
-    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
     [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
-    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (F : FiniteSpinTower A Rot X₀)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
+    (F : FiniteSpinTower A Rot X₀)
     {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
     {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
     {ζ : ι → Puncture C} (hζ : IsTwistMatching ζ spin)
-    (R m : ℕ → ℕ) [∀ k, NeZero (R k)] [∀ k, NeZero (m k)]
+    (R m : ℕ → ℕ) [∀ k, NeZero (R k)] [∀ k, NeZero (m k)] (hR : ∀ k, R k ∣ R (k + 1))
+    (hm : ∀ k, m k * R k < 2 * m (k + 1) * R (k + 1))
     (e : ∀ k, ∀ x : Option (Fin (F.d k)) × Option ι,
-      markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y (m k))
-    (he : ∀ k, IsObjectCopies (e k))
-    (hstep : ∀ k, ∃ (E : tensorPow Y (F.n k * (R k * m k)) ⟶
-          tensorPow Y (F.n (k + 1) * (R (k + 1) * m (k + 1))))
-        (G : unitary (StageAlgebra C Y (F.n (k + 1) * (R (k + 1) * m (k + 1)))))
-        (α : StageAlgebra C Y (F.n k * (R k * m k)) →⋆ₐ[ℂ]
-          StageAlgebra C Y (F.n (k + 1) * (R (k + 1) * m (k + 1)))),
-      Function.Injective α ∧
-      (∀ s, ∃ V : RingSpace (ζ s).obj.obj (ζ s).dual Y (F.n k * (R k * m k)) →ₗᵢ[ℂ]
-          RingSpace (ζ s).obj.obj (ζ s).dual Y (F.n (k + 1) * (R (k + 1) * m (k + 1))),
-        V.toContinuousLinearMap = stagePunctureProjection (ζ s) Y _
-            (G : StageAlgebra C Y (F.n (k + 1) * (R (k + 1) * m (k + 1)))) ∘L
-          ringPostcomp (ζ s).obj.obj (ζ s).dual E ∧
-        (∀ a, stagePunctureProjection (ζ s) Y _ (α a) ∘L V.toContinuousLinearMap =
-          V.toContinuousLinearMap ∘L stagePunctureProjection (ζ s) Y _ a) ∧
-        V.toContinuousLinearMap ∘L chargedSiteCode ζ spin (R := R k) (e k) s =
-          chargedSiteCode ζ spin (R := R (k + 1)) (e (k + 1)) s ∘L (F.circuit k).op) ∧
-      ∀ (l : ℕ) (j : ℤ), 0 < l →
-        ∀ (hL : R (k + 1) * m (k + 1) * (2 * l + 2 * (F.depth * (F.width - 1))) <
-            F.n (k + 1) * (R (k + 1) * m (k + 1)))
-          (hold : R k * m k * l + (F.n k * (R k * m k) - R k * m k * l) = F.n k * (R k * m k)),
-        ∀ a ∈ stageArc Y Y' hold (((R k * m k : ℕ) : ℤ) * j : ℤ),
-          α a ∈ stageArc Y Y' (Nat.add_sub_of_le hL.le)
-            (((R (k + 1) * m (k + 1) : ℕ) : ℤ) *
-              (2 * j - ((F.depth * (F.width - 1) : ℕ) : ℤ)) : ℤ)) :
+      markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow D.obj.1 (m k))
+    (he : ∀ k, IsObjectCopies (e k)) :
     ∃ (S : ∀ s, StageTower (fun k ↦
-        RingSpace (ζ s).obj.obj (ζ s).dual Y (F.n k * (R k * m k))) (K s))
-      (α : ∀ k, StageAlgebra C Y (F.n k * (R k * m k)) →⋆ₐ[ℂ]
-        StageAlgebra C Y (F.n (k + 1) * (R (k + 1) * m (k + 1))))
+        RingSpace (ζ s).obj.obj (ζ s).dual D.obj.1 (F.n k * (R k * m k))) (K s))
+      (α : ∀ k, StageAlgebra C D.obj.1 (F.n k * (R k * m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1))))
       (hα : ∀ k, Function.Injective (α k))
-      (hV : ∀ s k a, stagePunctureProjection (ζ s) Y _ (α k a) ∘L
+      (hV : ∀ s k a, stagePunctureProjection (ζ s) D.obj.1 _ (α k a) ∘L
           ((S s).V k).toContinuousLinearMap =
-        ((S s).V k).toContinuousLinearMap ∘L stagePunctureProjection (ζ s) Y _ a),
+        ((S s).V k).toContinuousLinearMap ∘L stagePunctureProjection (ζ s) D.obj.1 _ a),
       (∀ s k, (S s).Λ k = chargedSiteCode ζ spin (R := R k) (e k) s ∘L (T s).T k) ∧
       (∀ s k, ((S s).V k).toContinuousLinearMap ∘L chargedSiteCode ζ spin (R := R k) (e k) s =
         chargedSiteCode ζ spin (R := R (k + 1)) (e (k + 1)) s ∘L (F.circuit k).op) ∧
-      (∀ k, ∃ (E : tensorPow Y (F.n k * (R k * m k)) ⟶
-            tensorPow Y (F.n (k + 1) * (R (k + 1) * m (k + 1))))
-          (G : unitary (StageAlgebra C Y (F.n (k + 1) * (R (k + 1) * m (k + 1))))), ∀ s,
-        ((S s).V k).toContinuousLinearMap = stagePunctureProjection (ζ s) Y _
-            (G : StageAlgebra C Y (F.n (k + 1) * (R (k + 1) * m (k + 1)))) ∘L
+      (∀ k, ∃ (E : tensorPow D.obj.1 (F.n k * (R k * m k)) ⟶
+            tensorPow D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1))))
+          (G : unitary (StageAlgebra C D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1))))), ∀ s,
+        ((S s).V k).toContinuousLinearMap = stagePunctureProjection (ζ s) D.obj.1 _
+            (G : StageAlgebra C D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1)))) ∘L
           ringPostcomp (ζ s).obj.obj (ζ s).dual E) ∧
       ∃ L : ∀ s, StageTower.Observables.Local (T := S s)
-          { 𝔄 := fun k ↦ StageAlgebra C Y (F.n k * (R k * m k)), α := α, injective_α := hα,
-            π := fun _ ↦ stagePunctureProjection (ζ s) Y _, π_α_comp_V := hV s },
-        ∀ s k I, (L s).arc k I = latticeArc Y Y' (F.n k * (R k * m k)) I := by
-  choose E G α hinj hV hcollar using hstep
-  choose V hVG hVa hVc using hV
+          { 𝔄 := fun k ↦ StageAlgebra C D.obj.1 (F.n k * (R k * m k)), α := α, injective_α := hα,
+            π := fun _ ↦ stagePunctureProjection (ζ s) D.obj.1 _, π_α_comp_V := hV s },
+        ∀ s k I, (L s).arc k I = latticeArc D.obj.1 D'.obj.1 (F.n k * (R k * m k)) I := by
+  have hR0 (k) : 0 < R k := NeZero.pos (R k)
+  have hrs (k) : R k * m k ≤ 2 * (R (k + 1) * m (k + 1)) := by
+    linarith [hm k, mul_comm (R k) (m k), mul_comm (R (k + 1)) (m (k + 1))]
+  -- the slot word of the stage `k`
+  let w (k : ℕ) := (List.replicate (F.n k) (List.replicate (R k * m k) true ++
+    List.replicate (2 * (R (k + 1) * m (k + 1)) - R k * m k) false)).flatten
+  have hM (k) : (w k).length = F.n (k + 1) * (R (k + 1) * m (k + 1)) := by
+    simp only [w, List.length_flatten, List.map_replicate, List.sum_replicate, List.length_append,
+      List.length_replicate, smul_eq_mul, Nat.add_sub_cancel' (hrs k), F.n_succ]
+    ring
+  have hN (k) : (w k).count true = F.n k * (R k * m k) := by
+    simp [w, List.count_flatten, List.count_replicate]
+  have hq (s k) : markPhase (spin s) (F.n (k + 1) * R (k + 1)) ^ (2 * R (k + 1) / R k) =
+      markPhase (spin s) (F.n k * R k) := by
+    obtain ⟨c, hc⟩ := hR k
+    have h2 : 2 * R (k + 1) / R k = 2 * c := by
+      rw [hc, mul_left_comm, Nat.mul_div_cancel_left _ (hR0 k)]
+    have h0 : 2 * c ≠ 0 := by
+      rintro h
+      exact (hR0 (k + 1)).ne' (by rw [hc, (by omega : c = 0), mul_zero])
+    have h1 : F.n (k + 1) * R (k + 1) = 2 * c * (F.n k * R k) := by rw [F.n_succ, hc]; ring
+    rw [h2, h1, markPhase_mul_pow _ h0]
+  have step (k : ℕ) := exists_chargedStep D D' hD i hi (F.n_succ k) (hrs k) (hR0 k) (hR0 (k + 1))
+    ((hR k).mul_left 2) (isObjectCopies_chargedCopies (hR0 k) (he k))
+    (isObjectCopies_chargedCopies (hR0 (k + 1)) (he (k + 1))) (F.circuit k)
+    (fun s ↦ norm_markPhase (spin s) (F.n (k + 1) * R (k + 1))) (w k) rfl (hM k) (hN k)
+  choose G α hinj hV hcollar using step
+  choose V hVG hVa hVc using fun k s ↦ hV k (ζ s)
+  have hc (s k) : (V k s).toContinuousLinearMap ∘L chargedSiteCode ζ spin (R := R k) (e k) s =
+      chargedSiteCode ζ spin (R := R (k + 1)) (e (k + 1)) s ∘L (F.circuit k).op := by
+    have h := hVc k s s (ζ s).unitVector
+    rw [hq] at h
+    exact h
   have hS (s) := (T s).exists_stageTower (fun k ↦ chargedSiteCode ζ spin (R := R k) (e k) s)
-    (fun k ↦ chargedSiteCode_isometry hζ (he k) (NeZero.pos (R k)) s) (fun k ↦ V k s)
-    fun k ↦ hVc k s
+    (fun k ↦ chargedSiteCode_isometry hζ (he k) (hR0 k) s) (fun k ↦ V k s) (hc s)
   choose S hΛ hSV using hS
   have hSV' (s k) : (S s).V k = V k s := congrFun (hSV s) k
-  have hSa (s k a) : stagePunctureProjection (ζ s) Y _ (α k a) ∘L
+  have hSa (s k a) : stagePunctureProjection (ζ s) D.obj.1 _ (α k a) ∘L
         ((S s).V k).toContinuousLinearMap =
-      ((S s).V k).toContinuousLinearMap ∘L stagePunctureProjection (ζ s) Y _ a := by
+      ((S s).V k).toContinuousLinearMap ∘L stagePunctureProjection (ζ s) D.obj.1 _ a := by
     rw [hSV']; exact hVa k s a
-  have hL (s) := exists_latticeLocal Y Y' (n := F.n) (s := fun k ↦ R k * m k) F.n_succ F.depth
-    F.width (S s) α hinj (fun _ ↦ stagePunctureProjection (ζ s) Y _) (hSa s) hcollar
+  have hL (s) := exists_latticeLocal D.obj.1 D'.obj.1 (n := F.n) (s := fun k ↦ R k * m k) F.n_succ
+    F.depth F.width (S s) α hinj (fun _ ↦ stagePunctureProjection (ζ s) D.obj.1 _) (hSa s) hcollar
   choose L hL using hL
-  exact ⟨S, α, hinj, hSa, hΛ, fun s k ↦ by rw [hSV']; exact hVc k s,
-    fun k ↦ ⟨E k, G k, fun s ↦ by rw [hSV']; exact hVG k s⟩, L, hL⟩
+  exact ⟨S, α, hinj, hSa, hΛ, fun s k ↦ by rw [hSV']; exact hc s k,
+    fun k ↦ ⟨_, G k, fun s ↦ by rw [hSV']; exact hVG k s⟩, L, hL⟩
 
 /-- One sequence of lattice elements represents a local observable of the net in all the sectors of
 the list, for the operator and its adjoint, with the bound `‖a‖`.
 `module: sector-stage-tower.representatives` -/
-theorem exists_sectorRepresentatives {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+theorem exists_sectorRepresentatives {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
     [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
-    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (F : FiniteSpinTower A Rot X₀)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
+    (F : FiniteSpinTower A Rot X₀)
     {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
     {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
     {ζ : ι → Puncture C} (hζ : IsTwistMatching ζ spin)

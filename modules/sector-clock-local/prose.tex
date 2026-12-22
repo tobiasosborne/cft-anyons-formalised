@@ -1,0 +1,37 @@
+Write $gf$ for first $f$, then $g$. Let $s=N^2$, $\delta=s^{-1}$, $Z=Z_N$ (\dref{clock-norm}) and $c=2(1-Z^{-1})-s^{-1}$. Let $\Pi=\sum_lv_l\adj{v_l}$ be the sum over all letters, $E=\one-\Pi$, and $M$ the same sum over the marks (\dref{letter-projection}). Let $v_{ll'}=v_l\otimes v_{l'}$ be the pair of two letters, $C$ the selector gate at $\delta$ (\dref{selector-gate}), $h=\sum_qp_qh_q$ with the hop gates $h_q$ (\dref{hop-gate}), and $G=-(h+\adj h)$ the hopping gate (\dref{sector-hopping-gate}). Let $F$ be the set of payloads of the final collecting head, words of $N$ registers with a condition, and $u_{q,x}$ the letter $G_{q,N-1}$ with the payload $x$. The program gate (\dref{sector-program-gate}, \dref{program-site}) is
+\[Q_t=\sum_q\sum_{x,y\in F}(D_t^q)_{yx}\,u_{q,y}\adj{u_{q,x}},\qquad (D_t^q)_{yx}=\frac Z{\delta^2}\ip{S_N^{t+1}\sv y}{K_qS_N^{t+1}\sv x},\]
+with the input $x$ as column and the output $y$ as row. The one-cell term (\dref{sector-cell-term}) and the two-cell term (\dref{sector-bond-term}) are
+\[T_t=s^{54}E+s^{20}\bigl((2-s^{-1})M-\tfrac cN\bigr)+Q_t,\qquad B=s^{54}C+s^{20}G,\]
+the unused projections (\dref{sector-unused-projection}) are $P_j=E_{[j]}$, and the ring Hamiltonian (\dref{sector-hamiltonian}) is $H=\sum_{j<N}\bigl((T_j)_{[j]}+B_{[j]}\bigr)$.
+
+\paragraph{The terms are self-adjoint.}
+$E$ and $M$ are real combinations of $\one$ and $v_l\adj{v_l}$. The gate $C$ is a sum of terms $v_{ll'}\adj{v_{ll'}}$ and $\adj rr$, $r$ the rows of the moves (\dref{violation-gate}, \dref{move-row-gate}). $G$ is self-adjoint by its form. If $K_q$ is self-adjoint, $\conj{(D_t^q)_{yx}}=(D_t^q)_{xy}$, so $\adj{Q_t}=Q_t$. All coefficients are real. This is \textbf{terms}. No property of the $v_l$ is used.
+
+\paragraph{Arc operators.}
+The map $T\mapsto T_{[j]}$ (\dref{arc-operator}) is linear, unital and multiplicative. By \mref{ring-locality.adjoint}, \mref{ring-locality.shift} and \mref{ring-locality.periodic} it respects adjoints, $U^iT_{[j]}U^{-i}=T_{[i+j]}$ and $T_{[j+N]}=T_{[j]}$.
+
+For $A\in\End X$ and $0\le i\le N-1$ the operator $A_{[i]}$ is composition with $A^{(i)}=\one_{X^{\otimes i}}\otimes A\otimes\one_{X^{\otimes(N-1-i)}}$. For $i=0$ this is the definition. The inverse of $U$ is the bend map $L$ of the first cell (\dref{ring-rotation}). It moves the first strand round the puncture and leaves the other $N-1$ strands alone, so $L((\one_X\otimes w)f)=(w\otimes\one_X)Lf$ for every endomorphism $w$ of $X^{\otimes(N-1)}$: in the formula for $Lf$ the morphism $f$ enters only through its left bend, and $w$ comes out of that bend by composition. Hence $U((w\otimes\one_X)k)=(\one_X\otimes w)Uk$. With $w=\one_{X^{\otimes i}}\otimes A\otimes\one_{X^{\otimes(N-2-i)}}$ this carries the claim from $i$ to $i+1$ as long as $i+1\le N-1$.
+
+\paragraph{The unused projections.}
+Let the $v_l$ be orthonormal copies (\dref{object-copies}). Then $Ev_l=0$, $\adj{v_l}E=0$ and $E=\adj E=E^2$, so every $P_j$ is an orthogonal projection. Two of them, $P_i$ and $P_j$, are conjugate under $U^{-i}$ to $P_0$ and $P_k$ with $0\le k<N$ and $k\equiv j-i$ modulo $N$. For $k=0$ they agree, and for $k\ge1$ they are compositions with endomorphisms of different tensor factors. So they commute.
+
+The operator $H$ commutes with $P_j$. Again it is enough to compare $(T_i)_{[0]}$ and $B_{[0]}$ with $P_k$, $0\le k<N$. If the cell $k$ is not one of the cells of the gate, the two act on different factors. If it is, we use the gate itself. $E$ commutes with $E$ and $\one$, and $EM=ME=0$, $EQ_t=Q_tE=0$, because all letters are killed by $E$. In $B$ every summand applies some $\adj{v_{ll'}}$ first, and $\adj{v_{ll'}}(E\otimes\one)=0=\adj{v_{ll'}}(\one\otimes E)$. So $B$ is killed from the right by $E\otimes\one$ and $\one\otimes E$, and from the left as well, since it is self-adjoint. For self-adjoint $K_q$ the operator $H$ is self-adjoint by \textbf{terms}.
+
+\paragraph{Sizes.}
+Let $\abs{p_q}=1$ and $\norm{K_q}\le N$.
+\begin{itemize}
+\item By the positivity of the dagger $\adj ff=\adj gg$ with an endomorphism $g$, so $(\adj ff)_{[j]}=\adj{(g_{[j]})}g_{[j]}\ge0$. Hence $C_{[j]}\ge0$ and $M_{[j]}\ge0$.
+\item The letters $B^0_q$ and $R$ carry one register each without a condition. So for given data the hop has exactly one input and one output pair, and $h=\sum p_q\,y_{q\alpha\beta}k_q\adj{x_{q\alpha\beta}}$ with orthonormal pairs $x_{q\alpha\beta}=v_{(B^0_q,\alpha)(R,\beta)}$, orthonormal pairs $y_{q\alpha\beta}=v_{(R,\alpha)(B^0_q,\beta)}$, and unitaries $k_q$. Pairs for different $q$ are orthogonal, in the source and in the target. So $\adj hh=\sum x_{q\alpha\beta}\adj{x_{q\alpha\beta}}$ is a projection $\Pi'$, and $\one-\adj hh=\adj{(\one-\Pi')}(\one-\Pi')$. By \mref{all-puncture-lower-bound.arc_norm} $\norm{h_{[j]}}\le1$, hence $\norm{G_{[j]}}\le2$.
+\item $Z-1=(2N-1)N^{-4}\in[0,\tfrac12]$. So $c\le2(Z-1)\le1$ and $Z/\delta^2=N^4Z\le2N^4$.
+\item $D_t^q=(Z/\delta^2)\adj WK_qW$ with an isometry $W$, the inclusion of the words in $F$ followed by $S_N^{t+1}$. So $\norm{D_t^q}\le\kappa:=2N^5$, and $\kappa^2\one-\adj{(D_t^q)}D_t^q=\adj{(\Lambda^q)}\Lambda^q$ with a matrix $\Lambda^q$. The letters $u_{q,x}$ are orthonormal for all pairs $(q,x)$. Let $\Theta$ be the sum of the $u_{q,x}\adj{u_{q,x}}$. Then $g=\kappa(\one-\Theta)+\sum \Lambda^q_{yx}u_{q,y}\adj{u_{q,x}}$ satisfies $\adj gg=\kappa^2\one-\adj{Q_t}Q_t$, and \mref{all-puncture-lower-bound.arc_norm} gives $\norm{(Q_t)_{[j]}}\le2N^5$.
+\end{itemize}
+
+\paragraph{The lower bound.}
+By periodicity $\bigcap_{j\in\ZZ}\ker P_j$ is the common kernel of $P_0,\dots,P_{N-1}$. For $x$ orthogonal to it, $\ip x{\sum_{j<N}P_jx}\ge\norm x^2$ by \mref{unused-sector.union}. The gates $C$ and $M$ contribute nonnegative terms. The scalars $c/N$ add up to $c\le1$. So
+\[\RePart\ip x{Hx}\ge\bigl(N^{108}-N^{40}-2N^{41}-2N^6\bigr)\norm x^2\ge\tfrac12N^{108}\norm x^2,\]
+since for $N\ge2$ the terms with a minus sign add up to at most $4N^{41}\le N^{43}\le\tfrac12N^{108}$. This completes \textbf{unused}.
+
+\paragraph{The period.}
+Let every $K_q$ commute with $S_N^R$. Conjugation by $U^R$ moves the gate at the cell $t$ to the cell $t+R$, which by periodicity is the cell $t'\in\{0,\dots,N-1\}$ with $t'\equiv t+R$ modulo $N$. Nothing is said about $U^N$, which is a twist. The only gate that depends on the cell is $Q_t$. Since $S_N^N=\one$, $S_N^{t'+1}=S_N^RS_N^{t+1}$ also if $t+R\ge N$. As $S_N^R$ is unitary and commutes with $K_q$,
+\[\ip{S_N^{t'+1}\sv y}{K_qS_N^{t'+1}\sv x}=\ip{S_N^{t+1}\sv y}{K_qS_N^{t+1}\sv x}.\]
+So $Q_{t'}=Q_t$, and conjugation by $U^R$ permutes the summands of $H$. This is \textbf{period}. No property of the $v_l$ and the $p_q$ is used.

@@ -32,6 +32,8 @@ natural family in the arc subalgebra.
 * `CategoryTheory.Center.ringRotation_comp_blockPowerIso`: the rotation.
 * `CategoryTheory.Center.arcOp_comp_blockPowerIso`: the operators on arcs.
 * `CategoryTheory.Center.exists_mem_arcSubalgebra_blockArc`: the natural family of a gate.
+* `CategoryTheory.Center.exists_unitary_blockArc`: it is unitary if the gate is.
+* `CategoryTheory.Center.exists_unitary_cellArc`: the case of a gate on one block.
 * `CftAnyons.cellArc_mul`, `CftAnyons.mem_cyclicArc_mul_iff`: the geometry of the two rings.
 -/
 
@@ -434,6 +436,43 @@ theorem exists_unitary_blockArc (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
   · refine (block_mul W.1 (star W.1) p p W.2.2.1).trans ?_
     rw [block_star]
     exact (hu p).2.trans (block_one p).symm
+
+/-- An endomorphism `U` of the block `p` acts at all punctures as one natural family in the arc
+subalgebra of the `s` sites of the block, which is unitary if `U` is. Complements
+`module: ring-of-blocks.gate`. -/
+theorem exists_unitary_cellArc (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {s c b m M : ℕ}
+    [NeZero M] (hM : m * s = M) (h' : s + c = M) (hb : 1 + b = m)
+    (U : tensorPow Y s ⟶ tensorPow Y s) (p : Fin m) :
+    letI := tensorPowExactPairing Y Y' s
+    ∃ W ∈ arcSubalgebra Y Y' h' ((p.val * s : ℕ) : ZMod M),
+      (U ≫ U† = 𝟙 _ → U† ≫ U = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y M)) ∧
+      ∀ (q : Puncture C) (f : q.obj.obj.1 ⟶ tensorPow (tensorPow Y s) m),
+        block (W : PunctureSum C Y M →L[ℂ] _) q q
+            ((f ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
+          ((arcOp q.obj.obj (tensorPow Y s) (dualPow Y' s) hb p.val
+            (U ▷ 𝟙_ C : tensorPow (tensorPow Y s) 1 ⟶ tensorPow (tensorPow Y s) 1) f ≫
+              (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM]) :
+                RingSpace q.obj.obj q.dual Y M) := by
+  subst hM
+  let := tensorPowExactPairing Y Y' s
+  have := isStandard_tensorPowExactPairing Y Y' s
+  have h₁ : 1 * s + b * s = m * s := by rw [← add_mul, hb]
+  obtain ⟨W, hW, hu, ha⟩ := exists_unitary_blockArc Y Y' hb h₁ p.val (U ▷ 𝟙_ C)
+  refine ⟨W, ?_, fun h₂ h₃ ↦ hu ?_ ?_, fun q f ↦ ?_⟩
+  · have key {k l : ℕ} (hk : k = s) (hl : l = c) (e : k + l = m * s) {i i' : ZMod (m * s)}
+        (hi : i = i') (hW : W ∈ arcSubalgebra Y Y' e i) : W ∈ arcSubalgebra Y Y' h' i' := by
+      subst hk hl hi
+      exact hW
+    exact key (one_mul s) (by lia) h₁ (by push_cast; rfl) hW
+  · refine (congrArg (U ▷ 𝟙_ C ≫ ·) (DaggerMonoidal.dagger_whiskerRight _ _)).trans ?_
+    rw [← comp_whiskerRight, h₂, id_whiskerRight]
+    rfl
+  · refine (congrArg (· ≫ U ▷ 𝟙_ C) (DaggerMonoidal.dagger_whiskerRight _ _)).trans ?_
+    rw [← comp_whiskerRight, h₃, id_whiskerRight]
+    rfl
+  · have key (g : q.obj.obj.1 ⟶ tensorPow Y (m * s)) : g ≫ eqToHom rfl = g := Category.comp_id g
+    exact (congrArg (block (W : PunctureSum C Y (m * s) →L[ℂ] _) q q) (key _)).trans
+      ((ha q f).trans (key _).symm)
 
 /-! ### An example: a cup-cap on one of three blocks -/
 

@@ -217,9 +217,12 @@ import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WindowOperator
+import CftAnyons.Defs.WindowPlacement
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.Defs.WordSum
 import CftAnyons.ForMathlib.AddCircleGridProduct
+import CftAnyons.ForMathlib.AddCircleInvariantAverage
 import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
@@ -256,6 +259,7 @@ import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
+import CftAnyons.ForMathlib.RealOrthonormalDenseSpan
 import CftAnyons.ForMathlib.RotationIsometry
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
@@ -395,6 +399,7 @@ import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
+import CftAnyons.ForMathlib.StrongOperatorIntegral
 import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.StronglyMeasurableOperator
 import CftAnyons.ForMathlib.TendstoPowExp
@@ -532,6 +537,8 @@ import CftAnyons.Results.Fusion.BlockGate
 import CftAnyons.Results.Fusion.ChargedGateLift
 import CftAnyons.Results.Fusion.ChargedGateLift.Words
 import CftAnyons.Results.Fusion.ChargedGroupCode
+import CftAnyons.Results.Fusion.ChargedPairStep
+import CftAnyons.Results.Fusion.ChargedPairStep.Words
 import CftAnyons.Results.Fusion.ChargedRefinementStep
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
@@ -757,7 +764,10 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
+import CftAnyons.Results.Nets.MajoranaEvenNet
+import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaHeat
+import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
@@ -824,7 +834,13 @@ import CftAnyons.Results.Nets.SectorCellCopy
 import CftAnyons.Results.Nets.SectorCodesExist
 import CftAnyons.Results.Nets.SectorDataExist
 import CftAnyons.Results.Nets.SectorExamples
+import CftAnyons.Results.Nets.SectorExteriorComparison
+import CftAnyons.Results.Nets.SectorExteriorComparison.Marginal
+import CftAnyons.Results.Nets.SectorExteriorComparison.Operator
+import CftAnyons.Results.Nets.SectorExteriorComparison.Readable
+import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
+import CftAnyons.Results.Nets.SectorTowerExists
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity

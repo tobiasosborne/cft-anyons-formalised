@@ -1,0 +1,115 @@
+id = "sector-spin-heat"
+title = "Heat of the spins of a sector"
+kind = "lemma"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "e0e15118c171bad2c7114c4fab774de71ade38666946ed5cd18d434948c67877"
+rows = ["L68", "L41"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorSpinHeat"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''The part of the heat estimate that knows only the spins. The vacuum versions are neutral-spin-heat-bound and private lemmas of lattice-ring-heat, where the heat of the net and a shift are given; here X is any operator with codes of spins. contraction: nothing is assumed about X in sector-spins, and this says that nothing is missing. Proof idea. At t = 0 the formula for e^{−tE} gives T X⁰T* = TT*, and X⁰ = 0 if X is not ≥ 0; so all T_k vanish, and K = 0. At t = 1, PXP = T*e^{−E}T ≤ P, and P_k → 1. At t = 1 and 2, PX²P = PXPXP, so (1 − P)XP = 0 and X commutes with every P_k. If Xξ = 0 then e^{−E}Tξ = TXPξ = 0, so P_kξ = 0 for all k. trace: the trace of the formula, with d^n e^{−tc} → 0 (finite-spin-tower), as in neutral-spin-heat-bound. heat: the difference of the two operators is D(e^{−tc}(1 − TT*))D*, of trace norm at most d^n e^{−tc}.'''
+
+[[input]]
+kind = "module"
+name = "dual"
+ref = "trace-norm.dual"
+type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) :
+  (∀ Y : H →L[ℂ] H, ‖Y‖ ≤ 1 → ‖LinearMap.trace ℂ H (Y ∘L X)‖ ≤ traceNorm X) ∧
+  ∃ Y : H →L[ℂ] H, ‖Y‖ ≤ 1 ∧ LinearMap.trace ℂ H (Y ∘L X) = traceNorm X'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "trace-norm.norm"
+type = '''[FiniteDimensional ℂ H] : traceNorm 0 = 0, traceNorm (X + Y) ≤ traceNorm X + traceNorm Y,
+  traceNorm (c • X) = ‖c‖ * traceNorm X, traceNorm (star X) = traceNorm X, ‖X‖ ≤ traceNorm X, 0 ≤ traceNorm X, traceNorm X = 0 ↔ X = 0'''
+
+[[input]]
+kind = "module"
+name = "trace_norm_ideal"
+ref = "trace-norm.ideal"
+type = '''[FiniteDimensional ℂ H] [FiniteDimensional ℂ K] (A : K →L[ℂ] H) (X : K →L[ℂ] K) (B : H →L[ℂ] K) :
+  traceNorm (A ∘L X ∘L B) ≤ ‖A‖ * traceNorm X * ‖B‖'''
+
+[[input]]
+kind = "module"
+name = "pos"
+ref = "trace-norm.pos"
+type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : (traceNorm X : ℂ) = LinearMap.trace ℂ H X'''
+
+[[input]]
+kind = "module"
+name = "extended_trace_norm_ideal"
+ref = "extended-trace-norm.ideal"
+type = '''{H H' K K' : Type*} (Hilbert spaces) (A : K →L[ℂ] K') (T : H →L[ℂ] K) (B : H' →L[ℂ] H) : extendedTraceNorm (A ∘L T ∘L B) ≤ ‖A‖ₑ * extendedTraceNorm T * ‖B‖ₑ'''
+
+[[input]]
+kind = "module"
+name = "finite_dim"
+ref = "extended-trace-norm.finite_dim"
+type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) : extendedTraceNorm X = ENNReal.ofReal (traceNorm X)'''
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "contraction"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)} {X : K →L[ℂ] K} {spin : ℝ}
+    (T : SectorSpins F π U X spin) : 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X'''
+statement = '''Let $T_k$, $P_k$, $E_k$ be codes, projections and energies of spins on a finite spin tower $F$ (\dref{sector-spins}, \dref{finite-spin-tower}) of a representation on $K$ with heat $X$. Then $0\le X\le1$, and $X$ is injective.'''
+lean = "CftAnyons.SectorSpins.heat_facts"
+
+[[output]]
+name = "trace"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)} {X : K →L[ℂ] K} {spin : ℝ}
+    (T : SectorSpins F π U X spin) {t : ℝ} (ht : 0 < t) (hX : extendedTraceNorm (X ^ t) ≠ ⊤) :
+    ∃ M : ℝ, ∀ k, (LinearMap.trace ℂ (SpinWords (F.n k) (F.d k))
+      (exp (-t • T.E k) : SpinWords (F.n k) (F.d k) →L[ℂ] SpinWords (F.n k) (F.d k))).re ≤ M'''
+statement = '''Let $T_k$, $P_k$, $E_k$ be codes, projections and energies of spins on a finite spin tower $F$ (\dref{sector-spins}, \dref{finite-spin-tower}) of a representation on $K$ with heat $X$. If $t>0$ and $\xtnorm{X^t}<\infty$ (\dref{extended-trace-norm}), then $\Tr\ee^{-tE_k}$ is bounded in $k$.'''
+lean = "CftAnyons.SectorSpins.exists_trace_exp_le"
+
+[[output]]
+name = "heat"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)} {X : K →L[ℂ] K} {spin : ℝ}
+    (T : SectorSpins F π U X spin) {E : ℕ → Type*} [∀ k, NormedAddCommGroup (E k)]
+    [∀ k, InnerProductSpace ℂ (E k)] [∀ k, FiniteDimensional ℂ (E k)] [∀ k, CompleteSpace (E k)]
+    (D : ∀ k, SpinWords (F.n k) (F.d k) →L[ℂ] E k) (hD : ∀ k, adjoint (D k) ∘L D k = 1)
+    (B : ∀ k, E k →L[ℂ] E k) {t : ℝ} (ht : 0 < t)
+    (hB : Tendsto (fun k ↦ traceNorm (B k - D k ∘L exp (-t • T.E k) ∘L adjoint (D k))) atTop (𝓝 0)) :
+    Tendsto (fun k ↦ extendedTraceNorm (B k - (D k ∘L T.T k) ∘L (X ^ t) ∘L adjoint (D k ∘L T.T k))) atTop (𝓝 0)'''
+statement = '''Let $T_k$, $P_k$, $E_k$ be codes, projections and energies of spins on a finite spin tower $F$ (\dref{sector-spins}, \dref{finite-spin-tower}) of a representation on $K$ with heat $X$. Let $D_k$ be isometries of the spin words (\dref{spin-word-space}) into finite-dimensional Hilbert spaces, $B_k$ operators there and $t>0$. If $\tnorm{B_k-D_k\ee^{-tE_k}\adj{D_k}}\to0$ (\dref{trace-norm}), then $\xtnorm{B_k-D_kT_kX^t\adj{(D_kT_k)}}\to0$ (\dref{extended-trace-norm}).'''
+lean = "CftAnyons.SectorSpins.tendsto_heat"

@@ -16,6 +16,7 @@ public import CftAnyons.Results.Fusion.AngularCollars
 public import CftAnyons.Results.Fusion.BankEmbedding
 public import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.ChargedGateLift
+import CftAnyons.Results.Fusion.ChargedPairStep
 import CftAnyons.Results.Fusion.InsertionIsometry
 import CftAnyons.Results.Fusion.PunctureProjection
 import CftAnyons.Results.Fusion.StageAlgebra
@@ -197,31 +198,29 @@ private theorem exists_bankStep (D D' : (Center.isUnitary C).FullSubcategory)
     hM hN rfl ι hι depth width k j hk hL hold hpairs pairs layers hP hLay.1 hLay.2.1 hLay.2.2 _
     (mem_stageArc.1 ha)
 
-/-- The step from its pair unitaries. -/
-private theorem exists_chargedStep_of_pairs
+/-- One step of the lattice tower at every puncture. One unitary `G` and one injective map `α` of
+the stage algebras serve all punctures. At each puncture the vacancy insertion followed by `G` is an
+isometry that intertwines `α` and carries the codes with one charged mark, for every trial with its
+phase, to those of the refined ring after the circuit. `module: charged-refinement-step.step` -/
+theorem exists_chargedStep {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
     (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1]
     [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
     (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i) {ι : Type*} [Finite ι] {b : ι → C}
     {n m t s R R' d d' depth width : ℕ} [NeZero n] [NeZero m] [NeZero (n * t)] [NeZero (m * s)]
-    (hm : m = 2 * n) (hts : t ≤ 2 * s)
+    (hm : m = 2 * n) (hts : t ≤ 2 * s) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R')
     {g : ∀ x : Fin d × Option (ι × Fin R),
       markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow D.obj.1 t}
+    (hg : IsObjectCopies g)
     {g' : ∀ x : Fin d' × Option (ι × Fin R'),
-      markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow D.obj.1 s} (hg' : IsObjectCopies g')
+      markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow D.obj.1 s}
+    (hg' : IsObjectCopies g')
     (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width)
-    {q : ι → ℂ} (w : List Bool)
+    {q : ι → ℂ} (hq : ∀ c, ‖q c‖ = 1) (w : List Bool)
     (hw : w =
       (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
-    (hM : w.length = m * s) (hN : w.count true = n * t)
-    (hpair : ∃ (hpairs : 2 * s + (m * s - 2 * s) = m * s)
-      (pairs : List (ℕ × naturalFamilyAlgebra C D.obj.1 (m * s))),
-      (∀ x ∈ pairs, x.2 ∈ unitary (naturalFamilyAlgebra C D.obj.1 (m * s)) ∧
-        x.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 hpairs ((2 * s * x.1 : ℕ) : ZMod (m * s))) ∧
-      ∀ (p : Puncture C) (c : ι) (f : p.obj.obj.1 ⟶ b c),
-        punctureProjection p D.obj.1 (m * s) (pairs.map (fun x ↦ x.2)).prod ∘L
-            ringPostcomp p.obj.obj p.dual (detailInsertion D.obj.1 i.f w hM hN) ∘L
-              chargedCode p.obj.obj p.dual g c f (q c ^ (2 * R' / R)) =
-          chargedCode p.obj.obj p.dual g' c f (q c) ∘L L.pairOp) :
+    (hM : w.length = m * s) (hN : w.count true = n * t) :
     ∃ (G : unitary (StageAlgebra C D.obj.1 (m * s)))
       (α : StageAlgebra C D.obj.1 (n * t) →⋆ₐ[ℂ] StageAlgebra C D.obj.1 (m * s)),
       Function.Injective α ∧
@@ -241,7 +240,8 @@ private theorem exists_chargedStep_of_pairs
         ∀ a ∈ stageArc D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod (n * t)),
           α a ∈ stageArc D.obj.1 D'.obj.1 (Nat.add_sub_of_le hL.le)
             (((s : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) : ZMod (m * s)) := by
-  obtain ⟨hpairs, pairs, hP, hPc⟩ := hpair
+  obtain ⟨hpairs, pairs, hP, hPc⟩ :=
+    exists_chargedPairLift D.obj.1 D'.obj.1 (i := i.f) hi hm hts hR hR' hRR hg hg' L hq w hw hM hN
   obtain ⟨layers, hLay, hLc⟩ :=
     exists_chargedLayerLift D.obj.1 D'.obj.1 hg' L.layers L.length_layers_le L.pairwise_disjoint
   obtain ⟨G, α, hG, hinj, hV, hcollar⟩ :=
