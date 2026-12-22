@@ -40,3 +40,21 @@ theorem IsSelfAdjoint.im_inner_apply_apply_eq_zero {a c : H →L[ℂ] H} (ha : I
     ← ContinuousLinearMap.adjoint_inner_right a, ← ContinuousLinearMap.star_eq_adjoint,
     ← ContinuousLinearMap.star_eq_adjoint, ha.star_eq, hc.star_eq]
   exact congrArg (inner ℂ u) (congr($h.eq u)).symm
+
+/-- If `⟪a ω, b ω⟫` is real for all self-adjoint `a` in `M` and `b` in `N`, then `a b` and `b a`
+have the same expectation at `ω` for all `a` in `M` and `b` in `N`. -/
+theorem VonNeumannAlgebra.inner_apply_apply_comm {M N : VonNeumannAlgebra H} {ω : H}
+    (h : ∀ a ∈ M, IsSelfAdjoint a → ∀ b ∈ N, IsSelfAdjoint b → (inner ℂ (a ω) (b ω)).im = 0)
+    {a b : H →L[ℂ] H} (ha : a ∈ M) (hb : b ∈ N) :
+    inner ℂ ω (a (b ω)) = inner ℂ ω (b (a ω)) := by
+  have hsa : ∀ a ∈ M, IsSelfAdjoint a → ∀ b ∈ N, IsSelfAdjoint b →
+      inner ℂ ω (a (b ω)) = inner ℂ ω (b (a ω)) := by
+    intro a ha hsa b hb hsb
+    have h₁ : inner ℂ (a ω) (b ω) = inner ℂ ω (a (b ω)) := hsa.isSymmetric ω (b ω)
+    have h₂ : inner ℂ (b ω) (a ω) = inner ℂ ω (b (a ω)) := hsb.isSymmetric ω (a ω)
+    rw [← h₁, ← h₂, ← inner_conj_symm (b ω), conj_eq_iff_im.mpr (h a ha hsa b hb hsb)]
+  obtain ⟨a₁, ha₁, a₂, ha₂, hs₁, hs₂, rfl⟩ := exists_eq_add_I_smul ha
+  obtain ⟨b₁, hb₁, b₂, hb₂, ht₁, ht₂, rfl⟩ := exists_eq_add_I_smul hb
+  simp only [add_apply, smul_apply, map_add, map_smul, inner_add_right, inner_smul_right]
+  linear_combination hsa a₁ ha₁ hs₁ b₁ hb₁ ht₁ + I * hsa a₁ ha₁ hs₁ b₂ hb₂ ht₂ +
+    I * hsa a₂ ha₂ hs₂ b₁ hb₁ ht₁ + I * I * hsa a₂ ha₂ hs₂ b₂ hb₂ ht₂

@@ -251,6 +251,7 @@ import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
+import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryConjugation
@@ -294,6 +295,7 @@ import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
+import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
@@ -301,6 +303,7 @@ import CftAnyons.ForMathlib.SpectralMultiplierBounds
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.ScalarOfCommute
+import CftAnyons.ForMathlib.SelfAdjointParts
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StrongDensity
@@ -603,6 +606,7 @@ import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.ShortArcExtension
@@ -616,6 +620,7 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
+import CftAnyons.Results.Nets.TensorCommutation
 import CftAnyons.Results.Nets.TensorSlotExtension
 import CftAnyons.Results.Nets.TransitionGateRules
 import CftAnyons.Results.Nets.TwoCopyFamily

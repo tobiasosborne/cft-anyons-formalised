@@ -33,7 +33,8 @@ the range, with `η` real orthogonal to `X` and `θ` to `i Y`, are real orthogon
 theorem re_inner_eq_zero_of_forall_eq_zero
     {P : H →L[ℂ] H} (hP : IsStarProjection P) {X Y : Set H} (hX : ∀ v ∈ X, P v = v)
     (hYX : ∀ v ∈ X, ∀ w ∈ Y, (inner ℂ w v).im = 0)
-    (h₀ : ∀ ζ : H, P ζ = ζ → (∀ v ∈ X, (inner ℂ ζ v).re = 0) → (∀ w ∈ Y, (inner ℂ ζ w).im = 0) → ζ = 0)
+    (h₀ : ∀ ζ : H, P ζ = ζ → (∀ v ∈ X, (inner ℂ ζ v).re = 0) →
+      (∀ w ∈ Y, (inner ℂ ζ w).im = 0) → ζ = 0)
     {η θ : H} (hη : P η = η) (hθ : P θ = θ) (hηX : ∀ v ∈ X, (inner ℂ η v).re = 0)
     (hθY : ∀ w ∈ Y, (inner ℂ θ w).im = 0) : (inner ℂ η θ).re = 0 := by
   let _ : InnerProductSpace ℝ H := InnerProductSpace.rclikeToReal ℂ H
@@ -72,31 +73,13 @@ theorem re_inner_eq_zero_of_forall_eq_zero
       exact (hW u).mp (W.starProjection_apply_mem η) w hw
   simpa [hu₀] using hu θ ((hW θ).mpr fun w hw ↦ by rw [hθ]; exact him _ _ (hθY w hw))
 
-/-- A vector `ξ` in the closure of `M ω` is zero if it is real orthogonal to `a ω` and to `i c ω` for
-all self-adjoint `a` in `M` and `c` in its commutant. `module: real-commutant-criterion.local` -/
-theorem eq_zero_of_mem_closure_of_forall_inner_eq_zero
-    (M : VonNeumannAlgebra H) {ω ξ : H}
+/-- The complex form of the local criterion. The projection onto the closed orbit of `(ω, ξ)` in two
+copies of `H` has a corner in the commutant, and the second identity at that corner says that the
+projection fixes `(ω, 0)` and annihilates `(ξ, 0)`. -/
+private theorem eq_zero_of_mem_closure_of_forall_inner (M : VonNeumannAlgebra H) {ω ξ : H}
     (hξ : ξ ∈ closure ((fun a : H →L[ℂ] H ↦ a ω) '' (M : Set (H →L[ℂ] H))))
-    (hM : ∀ a ∈ M, IsSelfAdjoint a → (inner ℂ ξ (a ω)).re = 0)
-    (hM' : ∀ c ∈ M.commutant, IsSelfAdjoint c → (inner ℂ ξ (c ω)).im = 0) : ξ = 0 := by
-  have h₁ : ∀ a ∈ M, inner ℂ ξ (a ω) + inner ℂ ω (a ξ) = 0 := by
-    have hsa : ∀ a ∈ M, IsSelfAdjoint a → inner ℂ ξ (a ω) + inner ℂ ω (a ξ) = 0 := by
-      intro a ha hs
-      have hsym : inner ℂ (a ω) ξ = inner ℂ ω (a ξ) := hs.isSymmetric ω ξ
-      rw [← hsym, ← inner_conj_symm (a ω), add_conj, hM a ha hs, mul_zero, ofReal_zero]
-    intro a ha
-    obtain ⟨b, hb, c, hc, hb', hc', rfl⟩ := VonNeumannAlgebra.exists_eq_add_I_smul ha
-    simp only [add_apply, smul_apply, inner_add_right, inner_smul_right]
-    linear_combination hsa b hb hb' + I * hsa c hc hc'
-  have h₂ : ∀ c ∈ M.commutant, inner ℂ ξ (c ω) = inner ℂ ω (c ξ) := by
-    have hsa : ∀ c ∈ M.commutant, IsSelfAdjoint c → inner ℂ ξ (c ω) = inner ℂ ω (c ξ) := by
-      intro c hc hs
-      have hsym : inner ℂ (c ω) ξ = inner ℂ ω (c ξ) := hs.isSymmetric ω ξ
-      rw [← hsym, ← inner_conj_symm (c ω), conj_eq_iff_im.mpr (hM' c hc hs)]
-    intro a ha
-    obtain ⟨b, hb, c, hc, hb', hc', rfl⟩ := VonNeumannAlgebra.exists_eq_add_I_smul ha
-    simp only [add_apply, smul_apply, inner_add_right, inner_smul_right]
-    linear_combination hsa b hb hb' + I * hsa c hc hc'
+    (h₁ : ∀ a ∈ M, inner ℂ ξ (a ω) + inner ℂ ω (a ξ) = 0)
+    (h₂ : ∀ c ∈ M.commutant, inner ℂ ξ (c ω) = inner ℂ ω (c ξ)) : ξ = 0 := by
   -- the diagonal action `δ` of `M` on two copies of `H`, and the projection `E` onto the closed
   -- orbit of `(ω, ξ)`
   choose δ hδ using fun a : H →L[ℂ] H ↦ exists_diag (𝕜 := ℂ) a a
@@ -151,8 +134,9 @@ theorem eq_zero_of_mem_closure_of_forall_inner_eq_zero
       (toLp 2 (ω, 0)) (toLp 2 (ω, 0))
     rw [← ofReal_inj]
     push_cast
-    rw [← coe_algebraMap, ← inner_self_eq_norm_sq_to_K (𝕜 := ℂ), ← inner_self_eq_norm_sq_to_K (𝕜 := ℂ),
-      inner_sub_left, inner_sub_right, inner_sub_right, hEs, hEs, h₃, h₄, h₅, h₂ e heM]
+    rw [← coe_algebraMap, ← inner_self_eq_norm_sq_to_K (𝕜 := ℂ),
+      ← inner_self_eq_norm_sq_to_K (𝕜 := ℂ), inner_sub_left, inner_sub_right, inner_sub_right,
+      hEs, hEs, h₃, h₄, h₅, h₂ e heM]
     ring
   obtain ⟨h₆, h₇⟩ := (add_eq_zero_iff_of_nonneg (sq_nonneg _) (sq_nonneg _)).mp hsum
   rw [sq_eq_zero_iff, norm_eq_zero] at h₆ h₇
@@ -165,6 +149,34 @@ theorem eq_zero_of_mem_closure_of_forall_inner_eq_zero
     have h := hE a ha ω 0
     rwa [← sub_eq_zero.mp h₇, hδ, map_zero] at h
   exact congrArg WithLp.fst (hfix.symm.trans h₆)
+
+/-- A vector `ξ` in the closure of `M ω` is zero if it is real orthogonal to `a ω` and to `i c ω`
+for all self-adjoint `a` in `M` and `c` in its commutant.
+`module: real-commutant-criterion.local` -/
+theorem eq_zero_of_mem_closure_of_forall_inner_eq_zero
+    (M : VonNeumannAlgebra H) {ω ξ : H}
+    (hξ : ξ ∈ closure ((fun a : H →L[ℂ] H ↦ a ω) '' (M : Set (H →L[ℂ] H))))
+    (hM : ∀ a ∈ M, IsSelfAdjoint a → (inner ℂ ξ (a ω)).re = 0)
+    (hM' : ∀ c ∈ M.commutant, IsSelfAdjoint c → (inner ℂ ξ (c ω)).im = 0) : ξ = 0 := by
+  refine eq_zero_of_mem_closure_of_forall_inner M hξ ?_ ?_
+  · -- the real parts vanish, so the inner products are antisymmetric
+    have hsa : ∀ a ∈ M, IsSelfAdjoint a → inner ℂ ξ (a ω) + inner ℂ ω (a ξ) = 0 := by
+      intro a ha hs
+      have hsym : inner ℂ (a ω) ξ = inner ℂ ω (a ξ) := hs.isSymmetric ω ξ
+      rw [← hsym, ← inner_conj_symm (a ω), add_conj, hM a ha hs, mul_zero, ofReal_zero]
+    intro a ha
+    obtain ⟨b, hb, c, hc, hb', hc', rfl⟩ := VonNeumannAlgebra.exists_eq_add_I_smul ha
+    simp only [add_apply, smul_apply, inner_add_right, inner_smul_right]
+    linear_combination hsa b hb hb' + I * hsa c hc hc'
+  · -- the imaginary parts vanish, so the inner products are symmetric
+    have hsa : ∀ c ∈ M.commutant, IsSelfAdjoint c → inner ℂ ξ (c ω) = inner ℂ ω (c ξ) := by
+      intro c hc hs
+      have hsym : inner ℂ (c ω) ξ = inner ℂ ω (c ξ) := hs.isSymmetric ω ξ
+      rw [← hsym, ← inner_conj_symm (c ω), conj_eq_iff_im.mpr (hM' c hc hs)]
+    intro a ha
+    obtain ⟨b, hb, c, hc, hb', hc', rfl⟩ := VonNeumannAlgebra.exists_eq_add_I_smul ha
+    simp only [add_apply, smul_apply, inner_add_right, inner_smul_right]
+    linear_combination hsa b hb hb' + I * hsa c hc hc'
 
 /-- Let `ω` be cyclic for `M`, and let `N` commute with `M`. Then `N` is the commutant of `M` if and
 only if no nonzero vector is real orthogonal to `a ω` and to `i b ω` for all self-adjoint `a` in `M`
@@ -181,15 +193,37 @@ theorem eq_commutant_iff_forall_inner_eq_zero
     VonNeumannAlgebra.mem_commutant_iff.mp hb a ha
   have hMN {a : H →L[ℂ] H} (ha : a ∈ M) : a ∈ N.commutant :=
     VonNeumannAlgebra.mem_commutant_iff.mpr fun b hb ↦ (hcomm ha (hN b hb)).symm.eq
-  -- the vacuum expectation of a commutator vanishes, first for self-adjoint operators
+  -- the pairing with `P = 1`, for `i x ω` and `s ω`
   have h₁ : ∀ x ∈ M.commutant, IsSelfAdjoint x → ∀ s ∈ N.commutant, IsSelfAdjoint s →
-      inner ℂ ω ((x * s - s * x) ω) = 0 := by
+      (inner ℂ (x ω) (s ω)).im = 0 := by
     intro x hx hx' s hs hs'
     have h := re_inner_eq_zero_of_forall_eq_zero (.one _)
-      (X := {v | ∃ a ∈ M, IsSelfAdjoint a ∧ a ω = v}) (Y := {w | ∃ b ∈ N, IsSelfAdjoint b ∧ b ω = w})
+      (X := {v | ∃ a ∈ M, IsSelfAdjoint a ∧ a ω = v})
+      (Y := {w | ∃ b ∈ N, IsSelfAdjoint b ∧ b ω = w})
       (η := I • x ω) (θ := s ω) (fun _ _ ↦ rfl) ?_ ?_ rfl rfl ?_ ?_
-    · sorry
-    all_goals sorry
-  sorry
+    · simpa [inner_smul_left] using h
+    · rintro _ ⟨a, ha, ha', rfl⟩ _ ⟨b, hb, hb', rfl⟩
+      exact hb'.im_inner_apply_apply_eq_zero ha' (hcomm ha (hN b hb)).symm ω
+    · exact fun ζ _ hX hY ↦ h₀ ζ (fun a ha ha' ↦ hX _ ⟨a, ha, ha', rfl⟩)
+        fun b hb hb' ↦ hY _ ⟨b, hb, hb', rfl⟩
+    · rintro _ ⟨a, ha, ha', rfl⟩
+      simpa [inner_smul_left] using hx'.im_inner_apply_apply_eq_zero ha' (hcomm ha hx).symm ω
+    · rintro _ ⟨b, hb, hb', rfl⟩
+      exact hs'.im_inner_apply_apply_eq_zero hb'
+        (VonNeumannAlgebra.mem_commutant_iff.mp hs b hb).symm ω
+  refine SetLike.ext fun x ↦ ⟨hN x, fun hx ↦ ?_⟩
+  rw [← N.commutant_commutant, VonNeumannAlgebra.mem_commutant_iff]
+  intro s hs
+  -- compare matrix coefficients between vectors `a ω` and `b ω`
+  refine DFunLike.coe_injective (Continuous.ext_on hω (s * x).continuous (x * s).continuous ?_)
+  rintro _ ⟨b, hb, rfl⟩
+  refine hω.eq_of_inner_right ℂ ?_
+  rintro _ ⟨a, ha, rfl⟩
+  have h := VonNeumannAlgebra.inner_apply_apply_comm h₁ hx
+    (mul_mem (mul_mem (hMN (star_mem ha)) hs) (hMN hb))
+  have hxa (v : H) : x (star a v) = star a (x v) := congr($((hcomm (star_mem ha) hx).eq) v).symm
+  have hxb : x (b ω) = b (x ω) := congr($((hcomm hb hx).eq) ω).symm
+  simp only [mul_apply_eq_comp, hxa] at h
+  simpa only [star_eq_adjoint, adjoint_inner_right, mul_apply_eq_comp, hxb] using h.symm
 
 end CftAnyons
