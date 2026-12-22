@@ -5,7 +5,7 @@ It waits for the ruling. No interface written.
 Source: cft-anyons `a19ec78`, `research/physical-time.md` (L57) §4 and its review; `neutral-ring-heat.band`.
 Draft: `scratch/clock/lv/TW.lean`, over the draft of `lattice-vacuum-limit`, also on branch `t3/lattice-vacuum-limit-draft`.
 
-**State.** The statements elaborate. `inverse_cells` is proved from `width`, and `represented` (`scratch/clock/lv/Rep.lean`) is proved, with the
+**State.** The statements elaborate. `inverse_cells` is proved from `width`, and `represented` (`scratch/clock/lv/LimA.lean`) is proved, with the
 standard axioms. `width` and `band` are `sorry`; the review has a paper proof of both. It also checked in Lean that late stages satisfy the
 hypotheses of `neutral-ring-heat.band`, with the bound `c_k` (`scratch/clock/review-tw/`).
 
