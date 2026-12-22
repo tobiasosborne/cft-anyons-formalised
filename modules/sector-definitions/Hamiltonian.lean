@@ -261,7 +261,9 @@ variable {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} 
 
 /-- The ring Hamiltonian with charged letters at the puncture `z`: the sum over the cells `j` of the
 term on the cell `j` and the term on the cells `j, j + 1`. The last bond is the seam. The terms do
-not depend on `z`. -/
+not depend on `z`; the half-braidings of the listed punctures enter them only through the isometries
+`before q`. The final head carries the whole matrix of `K q`, so the energies are put in and not
+derived from the category. -/
 def sectorHamiltonian [DecidableEq V] (z : Center C) (a' X X' : C) [ExactPairing z.1 a']
     [ExactPairing X X'] (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R) (p : Q → ℂ)
     (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
@@ -472,21 +474,6 @@ theorem sectorHamiltonian_band {σ ε : ℝ} (hσ : 0 < σ) (hε : 0 < ε) :
           ⟪(x : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d))), B y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖) ∧
         ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ,
           ((n * R : ℕ) : ℝ) ^ 36 / 4 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re := sorry
-
-/-- `S` is the Hamiltonian with charged letters on the ring of `M = n R m` sites: at every puncture its
-block is `sectorHamiltonian` on the ring of `n R` blocks of `m` sites, after the regrouping. The
-analogue of `site-hamiltonian`. -/
-def IsSectorSiteHamiltonian {Q : Type*} [Fintype Q] {T : TrialObjects C Q} (Y Y' : C)
-    [ExactPairing Y Y'] [IsStandard Y Y'] {n R m d M : ℕ} [NeZero n] (hR : 0 < R) (h : 2 ≤ n * R)
-    (e : n * R * m = M) (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (p : Q → ℂ)
-    (K : Q → SpinWords n d →L[ℂ] SpinWords n d) (S : StageAlgebra C Y M) : Prop :=
-  letI := tensorPowExactPairing Y Y' m
-  ∀ P : Puncture C,
-    block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) P P ∘L
-      siteRegroup P.obj.obj P.dual Y m (n * R) e =
-    siteRegroup P.obj.obj P.dual Y m (n * R) e ∘L
-      sectorHamiltonian P.obj.obj P.dual (tensorPow Y m) (dualPow Y' m) v h p
-        (fun q ↦ programOnData hR (K q))
 
 /-! ### The trials of a list of punctures
 

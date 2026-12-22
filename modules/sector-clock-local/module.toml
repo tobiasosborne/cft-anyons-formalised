@@ -1,0 +1,229 @@
+id = "sector-clock-local"
+title = "The ring Hamiltonian with charged letters: self-adjoint terms, unused cells and the period"
+kind = "lemma"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "cdda6e59d2abe603e9597afdcf64671ae7a59e0b9edd49caefff4abab89ba9ce"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorClockLocal"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''The analogue of ring-clock-local for letters with objects. Tranche L2 of briefs/l68.md; the definition and the statements were read by an independent reader (modules/sector-definitions/review-3.md). The constants are those of ring-clock-local.
+Proof idea. terms: each gate is a sum of terms T + T†, T T†, or a hermitian matrix in the letters; the matrix of program-site is hermitian for self-adjoint K. No hypothesis on the letters. unused: arc operators are linear, multiplicative and compatible with adjoints, and P_j is the arc operator of 1 − P. Every gate g on two cells is (P ⊗ P) g (P ⊗ P), and the cell term is a combination of 1, letter projections and a matrix in the letters, so all commute with the P_j. On the complement of ∩ ker P_j one has Σ_j P_j ≥ 1 (unused-sector.union). The selector gates are ≥ 0. The rest is at least −2s²⁰ − 2N s²⁰ − 2N⁶: Σ_q p_q h_q is a contraction, since different q have orthogonal sources and orthogonal targets, and the program gate has norm at most (Z/δ²) max‖K_q‖ ≤ 2N⁵, since different q use orthogonal letters (norms of arc operators: all-puncture-lower-bound.arc_norm). For N ≥ 2 and s = N² the sum is at least s⁵⁴/2. period: U^R T_[j] U^{-R} = T_[j+R] and T_[j+N] = T_[j]. The only gate that depends on the cell is the program, and the matrix for K at t + R is that for S^{-R}KS^R at t.'''
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "ring-locality.shift"
+type = '''∀ (z : Center C) (Y Y' : C) [ExactPairing Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + 1) T ∘ₗ (ringRotation z Y Y' M).toLinearMap =
+    (ringRotation z Y Y' M).toLinearMap ∘ₗ arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "ring-locality.commute"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {m n m' n' M : ℕ} [NeZero M] (h : m + n = M) (h' : m' + n' = M) (i j : ℤ) (S : tensorPow Y m ⟶ tensorPow Y m)
+  (T : tensorPow Y m' ⟶ tensorPow Y m'), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
+  Commute (arcOp z Y Y' h i S) (arcOp z Y Y' h' j T)'''
+
+[[input]]
+kind = "module"
+name = "union"
+ref = "unused-sector.union"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] {ι : Type*} [Fintype ι] (P : ι → H →L[ℂ] H)
+    (hP : ∀ i, IsStarProjection (P i)) (hc : ∀ i j, Commute (P i) (P j)) :
+    ∀ x ∈ (⨅ i, LinearMap.ker (P i : H →ₗ[ℂ] H))ᗮ, ‖x‖ ^ 2 ≤ RCLike.re ⟪x, (∑ i, P i) x⟫_ℂ'''
+
+[[input]]
+kind = "module"
+name = "arc_norm"
+ref = "all-puncture-lower-bound.arc_norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {k n M : ℕ} (h : k + n = M) (j : ℤ) (B g : tensorPow X k ⟶ tensorPow X k) (c : ℝ) (hc : 0 ≤ c)
+    (hg : (c ^ 2 : ℂ) • 𝟙 _ - B ≫ B† = g ≫ g†) :
+    ‖(ringOp a' (arcOp z X X' h j B) : RingSpace z a' X M →L[ℂ] RingSpace z a' X M)‖ ≤ c'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "sector-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "sector-cell-term"
+
+[[input]]
+kind = "definition"
+ref = "sector-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "violation-gate"
+
+[[input]]
+kind = "definition"
+ref = "move-row-gate"
+
+[[input]]
+kind = "definition"
+ref = "selector-gate"
+
+[[input]]
+kind = "definition"
+ref = "hop-gate"
+
+[[input]]
+kind = "definition"
+ref = "sector-hopping-gate"
+
+[[input]]
+kind = "definition"
+ref = "letter-projection"
+
+[[input]]
+kind = "definition"
+ref = "sector-program-gate"
+
+[[input]]
+kind = "definition"
+ref = "program-site"
+
+[[input]]
+kind = "definition"
+ref = "clock-norm"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
+[[input]]
+kind = "definition"
+ref = "sector-unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "letter-pair"
+
+[[output]]
+name = "terms"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {X : C} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R)
+    (p : Q → ℂ) {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) (t : Fin (n * R)) :
+    (sectorCellTerm v h K t)† = sectorCellTerm v h K t ∧
+      (sectorBondTerm v p)† = sectorBondTerm v p'''
+statement = '''In a unitary fusion category let $X$ be an object, $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}), $p_q$ numbers and $K_q$ self-adjoint operators on the data space. Then the one-cell term at every cell (\dref{sector-cell-term}) and the two-cell term (\dref{sector-bond-term}) are self-adjoint.'''
+lean = "CategoryTheory.Center.sectorTerms_selfAdjoint"
+
+[[output]]
+name = "unused"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    {p : Q → ℂ} (hp : ∀ q, ‖p q‖ = 1)
+    {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) :
+    let H := sectorHamiltonian z a' X X' v h p K
+    let P := unusedSectorAt z a' X X' v (show 1 ≤ n * R by omega)
+    IsSelfAdjoint H ∧ (∀ j, IsStarProjection (P j) ∧ Commute H (P j)) ∧ (∀ i j, Commute (P i) (P j)) ∧
+      ((∀ q, ‖K q‖ ≤ (n * R : ℕ)) → ∀ x ∈ (⨅ j, LinearMap.ker (P j).toLinearMap)ᗮ,
+        (((n * R : ℕ) : ℝ) ^ 2) ^ 54 / 2 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re)'''
+statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let $\abs{p_q}=1$, let the $K_q$ be self-adjoint, and let $P_j$, $j\in\ZZ$, be the unused projections (\dref{sector-unused-projection}). Then $H_z$ is self-adjoint, every $P_j$ is an orthogonal projection that commutes with $H_z$, and the $P_j$ commute with each other. If moreover $\norm{K_q}\le N$ for all $q$, then $\RePart\ip x{H_zx}\ge\tfrac12N^{108}\norm x^2$ for every $x$ orthogonal to $\bigcap_j\ker P_j$.'''
+lean = "CategoryTheory.Center.sectorHamiltonian_unused"
+
+[[output]]
+name = "period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {X : C} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R) (p : Q → ℂ)
+    {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)}
+    (hS : ∀ q x, (wordShift (n * R) (Option V) ^ R) (K q x) =
+      K q ((wordShift (n * R) (Option V) ^ R) x)) :
+    Commute (ringOp a' (ringRotation z X X' (n * R)).toLinearMap ^ R)
+      (sectorHamiltonian z a' X X' v h p K)'''
+statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding, $a$ and $X$ with standard solutions, $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list of trials, $p_q$ numbers and $K_q$ operators on the data space that commute with $S_N^R$, $S_N$ the word shift (\dref{word-shift}). Then the ring Hamiltonian (\dref{sector-hamiltonian}) commutes with $U^R$, $U$ the rotation of the ring by one cell (\dref{ring-rotation}).'''
+lean = "CategoryTheory.Center.sectorHamiltonian_period"

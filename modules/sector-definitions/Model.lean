@@ -31,8 +31,8 @@ def markObj {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} (b :
   | none => 𝟙_ C
   | some s => b s
 
-/-- The idle letters of a group of `R` blocks. The spin letter `a` sits at block `0`; the other blocks
-are blank; the mark `s` at block `i`, if there is one. -/
+/-- The idle letters of a group of `R` blocks. The spin letter `a` sits at block `0`; the other
+unmarked blocks are blank; the mark `s` at block `i`, if there is one. -/
 def chargedCopies {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} {b : ι → C} {B : C} {d R : ℕ}
     (e : ∀ x : Option (Fin d) × Option ι, markObj b x.2 ⟶ B) :
     ∀ x : Fin d × Option (ι × Fin R), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow B R
@@ -89,7 +89,7 @@ def chargedCode {ι : Type*} {b : ι → C} (z : Center C) (a' : C) [ExactPairin
 /-- The phase of one step of the mark on a ring of `N` blocks. -/
 def markPhase (spin : ℝ) (N : ℕ) : ℂ := Complex.exp (-(2 * Real.pi * (spin / N)) * Complex.I)
 
-/-- The normalised identity of the object of a puncture. -/
+/-- The normalised identity of the object of a nonzero puncture. It is zero at the zero puncture. -/
 def Puncture.unitVector (p : Puncture C) : p.obj.obj.1 ⟶ p.obj.obj.1 :=
   (((Real.sqrt (traceForm p.dual (𝟙 p.obj.obj.1) (𝟙 p.obj.obj.1)).re)⁻¹ : ℝ) : ℂ) • 𝟙 _
 
@@ -177,20 +177,19 @@ abbrev code (W : SectorSchedule Y P n d c) (spin : ι → ℝ) (k : ℕ) [NeZero
 
 end SectorSchedule
 
-/-- `S` is the Hamiltonian with charged letters on the ring of `M = n R m` sites: **at every puncture**
-`p` it is `sectorHamiltonian` on the ring of `n R` blocks of `m` sites, after the regrouping, with the
-same letters `v`, the same phases `p_s = e^{-2πi spin s / (nR)}` and the same programs, one energy
-`E s` on the spin words for every trial `s`. Analogue of `IsSiteHamiltonian`. -/
-def IsSectorSiteHamiltonian (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ι : Type*} [Fintype ι]
-    {T : TrialObjects C ι} {n R m d M : ℕ} [NeZero n] (hR : 0 < R) (h : 2 ≤ n * R) (e : n * R * m = M)
-    (v : ∀ a : SectorLetter ι n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (spin : ι → ℝ)
-    (E : ι → SpinWords n d →L[ℂ] SpinWords n d) (S : StageAlgebra C Y M) : Prop :=
+/-- `S` is the Hamiltonian with charged letters on the ring of `M = n R m` sites: at every puncture its
+block is `sectorHamiltonian` on the ring of `n R` blocks of `m` sites, after the regrouping. The
+analogue of `site-hamiltonian`; the form is that of the database entry `sector-site-hamiltonian`. -/
+def IsSectorSiteHamiltonian (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {Q : Type*} [Fintype Q]
+    {T : TrialObjects C Q} {n R m d M : ℕ} [NeZero n] (hR : 0 < R) (h : 2 ≤ n * R) (e : n * R * m = M)
+    (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (p : Q → ℂ)
+    (K : Q → SpinWords n d →L[ℂ] SpinWords n d) (S : StageAlgebra C Y M) : Prop :=
   letI := tensorPowExactPairing Y Y' m
-  ∀ p : Puncture C,
-    stagePunctureProjection p Y M S ∘L siteRegroup p.obj.obj p.dual Y m (n * R) e =
-    siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
-      sectorHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) v h
-        (fun s ↦ markPhase (spin s) (n * R)) fun s ↦ programOnData hR (E s)
+  ∀ P : Puncture C,
+    stagePunctureProjection P Y M S ∘L siteRegroup P.obj.obj P.dual Y m (n * R) e =
+      siteRegroup P.obj.obj P.dual Y m (n * R) e ∘L
+        sectorHamiltonian P.obj.obj P.dual (tensorPow Y m) (dualPow Y' m) v h p
+          (fun q ↦ programOnData hR (K q))
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
@@ -214,8 +213,10 @@ structure SectorModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι 
   intertwine : ∀ s k a, stagePunctureProjection (ζ s) Y _ (α k a) ∘L
       ((tower s).V k).toContinuousLinearMap =
     ((tower s).V k).toContinuousLinearMap ∘L stagePunctureProjection (ζ s) Y _ a
-  /-- One rule for the stage isometries at all punctures: the same morphism of the sites, then the
-  same unitary of the stage algebra. -/
+  /-- One rule for the stage isometries at all listed punctures: the same morphism of the sites, then
+  the same unitary of the stage algebra. That `D` is the insertion of the vacancy, that `G` is a product
+  of local gates and that `α` is conjugation by `G` after the bank embedding is how the model is built, and
+  not part of this statement. -/
   V_eq : ∀ k, ∃ (D : tensorPow Y (W.size k) ⟶ tensorPow Y (W.size (k + 1)))
     (G : unitary (StageAlgebra C Y (W.size (k + 1)))), ∀ s,
       ((tower s).V k).toContinuousLinearMap =
@@ -239,7 +240,8 @@ structure SectorModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι 
   /-- They are the ring Hamiltonians with charged letters, at every puncture at once, with the energies
   of all sectors as programs. -/
   isSiteHamiltonian : ∀ k, IsSectorSiteHamiltonian Y Y' (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
-    (Nat.mul_assoc _ _ _) (W.letters k) spin (fun s ↦ (T s).E k) (h k)
+    (Nat.mul_assoc _ _ _) (W.letters k) (fun s ↦ markPhase (spin s) (F.n k * W.R k))
+    (fun s ↦ (T s).E k) (h k)
   /-- Locality: one self-adjoint term on every two neighbouring blocks. -/
   terms : ∀ k, haveI : NeZero (W.size k) := ⟨(W.size_pos k).ne'⟩
     ∃ (h2 : 2 * W.m k + (W.size k - 2 * W.m k) = W.size k)
@@ -260,7 +262,7 @@ abbrev SectorModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι
   𝔄 k := StageAlgebra C Y (W.size k)
   α := 𝓛.α
   injective_α := 𝓛.injective_α
-  π k := stagePunctureProjection (ζ s) Y _
+  π _ := stagePunctureProjection (ζ s) Y _
   π_α_comp_V := 𝓛.intertwine s
 
 end CategoryTheory.Center

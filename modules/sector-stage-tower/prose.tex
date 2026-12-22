@@ -1,0 +1,52 @@
+We use the notation of the statement. For $k\in\NN$ let $r_k=R_km_k$ be the number of sites of a group, so $M_k=n_kr_k$, and let $N_k=n_kR_k$ be the number of blocks. All circuits of $F$ have one depth and one width, and
+$\ell=\mathrm{depth}\cdot(\mathrm{width}-1)$. In equations $L_k$ is the operator of the circuit $L_k$ (\dref{bin-circuit-operator}). Let $C_{s,k}=\ChSite{s,k}$ be the site code of $e_k$ at $\zeta_s$, and $\pi_s$ the stage projection at $\zeta_s$
+(\dref{stage-puncture-projection}). The representation of the net on $K_s$ is written $\sigma_s$ here, to keep it apart from $\pi_s$. Let $P_{s,k}=\adj{T_{s,k}}T_{s,k}$.
+
+\paragraph{The phases of consecutive stages.}
+The site code $C_{s,k}$ is the group code with one mark whose letters are the group letters of $e_k$, whose morphism is the normalised identity $u_s$ of $\zeta_s$ and whose phase is $\mphase{t_s}{N_k}=\ee^{-2\pi\ii t_s/N_k}$
+(\dref{charged-site-code}, \dref{mark-phase}). Since $n_{k+1}=2n_k$ and $R_k\mid R_{k+1}$, the number $\delta_k=2R_{k+1}/R_k$ is an integer and $N_{k+1}=\delta_kN_k$. So
+\[
+  \mphase{t_s}{N_{k+1}}^{\,\delta_k}=\ee^{-2\pi\ii t_s\delta_k/N_{k+1}}=\mphase{t_s}{N_k}.
+\]
+This is the relation between the new phase and the old one in \mref{charged-refinement-step.step}.
+
+\paragraph{One step for all sectors.}
+We apply \mref{charged-refinement-step.step} once at every $k$, with the trials $s\in\Sigma$, the objects of the $\zeta_s$, the phases $q_s=\mphase{t_s}{N_{k+1}}$, and the group letters of $e_k$ and $e_{k+1}$. These are orthonormal copies of their objects by
+\mref{charged-group-code.letters}. The step gives one unitary $G_k\in\StAlg{M_{k+1}}$ and one injective star homomorphism $\alpha_k$, before a puncture is chosen. With the detail insertion $E_k$, which does not depend on a puncture either, we get at the
+puncture $\zeta_s$ the isometry $V_{s,k}=\pi_s(G_k)(E_k\,\cdot\,)$. The step for the trial $s$ and the morphism $u_s$ says
+\[
+  \pi_s(\alpha_k(a))V_{s,k}=V_{s,k}\pi_s(a),\qquad V_{s,k}C_{s,k}=C_{s,k+1}L_k .
+\]
+The circuit $L_k$ is that of the net, the same for all $s$.
+
+\paragraph{The stage tower of a sector.}
+Fix $s$ and let $\Lambda_{s,k}=C_{s,k}T_{s,k}$. The site code is an isometry by \mref{charged-group-code.site_isometry}, since the punctures match the spins. So $\adj{\Lambda_{s,k}}\Lambda_{s,k}=P_{s,k}$. The properties of $P_{s,k}$ and $T_{s,k}$ are
+clauses of \dref{sector-spins}: $P_{s,k}$ is a projection, $P_{s,k+1}P_{s,k}=P_{s,k}$, $P_{s,k}\to\one$ strongly, and $\sum_k\norm{L_kT_{s,k}-T_{s,k+1}P_{s,k}}<\infty$. No vector of $K_s$ is fixed by anything, and none is needed. So
+$\norm{\Lambda_{s,k}\xi}=\norm{P_{s,k}\xi}$, which is at most $\norm\xi$ and tends to $\norm\xi$. For $\eta=\xi-P_{s,k}\xi$ we have $\norm{T_{s,k}\eta}^2=\ip\eta{P_{s,k}\eta}=0$, so $T_{s,k}P_{s,k}=T_{s,k}$ and $\Lambda_{s,k}$ is a partial isometry. The initial projections
+increase, by induction from one stage to the next. Finally
+\[
+  V_{s,k}\Lambda_{s,k}-\Lambda_{s,k+1}P_{s,k}=C_{s,k+1}\bigl(L_kT_{s,k}-T_{s,k+1}P_{s,k}\bigr),
+\]
+and $C_{s,k+1}$ is an isometry, so the norms are summable. This is a stage tower (\dref{stage-tower}), and with the $\StAlg{M_k}$, $\alpha_k$ and $\pi_s$ an observable tower (\dref{observable-tower}).
+
+\paragraph{The local structure.}
+The algebras $\LatArc{M_k}J$ and the maps $\alpha_k$ do not depend on $s$. Isotony and locality are \mref{lattice-arcs.mono} and \mref{lattice-arcs.commute}. The last claim of \mref{charged-refinement-step.step} says that $\alpha_k$ carries the algebra of $\kappa$ groups from group $j$ into that
+of the $2\kappa+2\ell$ groups from $2j-\ell$. That is the hypothesis of \mref{lattice-collars.eventually}, which gives the eventual angular locality. The carried maps (\dref{observable-carry}) are composites of the $\alpha_k$, so they do not depend on $s$ either.
+This proves \textbf{tower}.
+
+\paragraph{Representatives.}
+Let $I_0$ be compactly inside $J$ and $a\in A(I_0)$. The tower $F$ of the net contains spin operators $\varphi_k$, the lifts of $a$ for the pair $I_0$, $J$, with $\norm{\varphi_k}\le\norm a$. For large $k$ they are supported on a run of $r<n_k$ bins from some $j$ whose arc lies in $J$. The
+lift of $\adj a$ is $\adj{\varphi_k}$. By \dref{sector-spins} the same operators approximate the representation in every sector:
+\[
+  \norm{\varphi_kT_{s,k}\xi-T_{s,k}\sigma_s(a)\xi}\to0,\qquad\norm{\adj{\varphi_k}T_{s,k}\xi-T_{s,k}\sigma_s(\adj a)\xi}\to0\qquad(\xi\in K_s).
+\]
+By \mref{charged-gate-lift.site} there is for each large $k$ one $x_k\in\StAlg{M_k}$ with $\norm{x_k}\le\norm{\varphi_k}\le\norm a$ and
+\[
+  \pi_s(x_k)C_{s,k}=C_{s,k}\varphi_k,\qquad\pi_s(\adj{x_k})C_{s,k}=C_{s,k}\adj{\varphi_k}\qquad\text{for all $s\in\Sigma$.}
+\]
+It lies in the arc subalgebra of the $r_kr$ sites from $r_kj$. The arc of these sites on the ring of $M_k$ sites is the arc of the $r$ bins from $j$ on the ring of $n_k$ bins (\mref{ring-of-blocks.arcs}), so it lies in $J$ and $x_k\in\LatArc{M_k}J$ by \mref{lattice-arcs.run}.
+At the finitely many other stages let $x_k=0$. For large $k$
+\[
+  \norm{\pi_s(x_k)\Lambda_{s,k}\xi-\Lambda_{s,k}\sigma_s(a)\xi}=\norm{C_{s,k}\bigl(\varphi_kT_{s,k}\xi-T_{s,k}\sigma_s(a)\xi\bigr)}=\norm{\varphi_kT_{s,k}\xi-T_{s,k}\sigma_s(a)\xi}\to0,
+\]
+and in the same way for the adjoints. This proves \textbf{representatives}. It uses no refinement step, no divisibility of the $R_k$ and no central structure on $Y$.

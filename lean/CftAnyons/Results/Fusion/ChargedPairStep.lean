@@ -560,7 +560,8 @@ theorem exists_chargedPairLift {C : Type u} [Category.{v} C] [Preadditive C] [Li
       have h₀ := finProdFinEquiv.symm_apply_apply (a, (splitEquiv hδ.symm (j, w)).1)
       exact congrArg (fun l : Fin n × Fin 2 ↦ ringMark rfl f
         (g' (z l.1 l.2, some (c, (splitEquiv hδ.symm (j, w)).2)))
-        (finProdFinEquiv (a, (splitEquiv hδ.symm (j, w)).1)) fun j ↦ g' (z j.divNat j.modNat, none)) h₀.symm
+        (finProdFinEquiv (a, (splitEquiv hδ.symm (j, w)).1)) fun j ↦
+          g' (z j.divNat j.modNat, none)) h₀.symm
   have lhs := congrArg Φ (chargedCode_ringMark p.obj.obj p.dual g c f (q c ^ δ) x)
   simp only [map_smul, map_sum, key] at lhs
   rw [smul_sum_comm] at lhs
