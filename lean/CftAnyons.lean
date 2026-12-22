@@ -12,6 +12,7 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.CircleDiffeoLift
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
@@ -19,11 +20,16 @@ import CftAnyons.Defs.LabelSpread
 import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
+import CftAnyons.ForMathlib.ContDiffAtPartialDeriv
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.FamilyBlock
+import CftAnyons.ForMathlib.FourierHilbertBasisVolume
+import CftAnyons.ForMathlib.HalfDensityUnitary
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.ForMathlib.HilbertSchmidtSum
+import CftAnyons.ForMathlib.IsometryRestrictHom
+import CftAnyons.ForMathlib.LpWeightedCompContinuity
 import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
@@ -233,6 +239,7 @@ import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
+import CftAnyons.ForMathlib.SqrtDerivBound
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
@@ -360,6 +367,8 @@ import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
+import CftAnyons.ForMathlib.UnitAddCircleDiffeoLift
+import CftAnyons.ForMathlib.UnitAddCircleDiffeoLiftBounds
 import CftAnyons.ForMathlib.UnitaryConjugation
 import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
@@ -693,6 +702,8 @@ import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 import CftAnyons.Results.Nets.ShortArcExtension.Line
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
+import CftAnyons.Results.Nets.SpinorDiffeos
+import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
 import CftAnyons.Results.Nets.SpreadIsometry
 import CftAnyons.Results.Nets.AlphabetChart
 import CftAnyons.Results.Nets.ArcProjectionRules
