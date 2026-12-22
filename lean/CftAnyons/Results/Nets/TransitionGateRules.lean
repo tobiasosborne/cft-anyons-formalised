@@ -33,7 +33,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-! ### Two copies -/
 
-/-- Gates compose: the gates at one cut from `W` to `W'` and from `W'` to `W''` give that from `W` to `W''`.
+omit [CompleteSpace H] in
+/-- Gates at one cut compose: from `W` to `W'` and on to `W''` is from `W` to `W''`.
 `module: transition-gate-rules.compose` -/
 theorem transitionGate_mul (W W' W'' : H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     transitionGate W' W'' * transitionGate W W' = transitionGate W W'' := by
@@ -147,7 +148,8 @@ theorem CircleNet.HasSpatialSplit.exists_absorb_family {A : CircleNet H} (hS : A
 
 /-! ### Strong continuity in the cut -/
 
-private theorem continuous_apply_of_norm_le_one {X E F : Type*} [TopologicalSpace X] [NormedAddCommGroup E]
+private theorem continuous_apply_of_norm_le_one {X E F : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E]
     [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] {T : X → E →L[ℂ] F}
     (hT : ∀ x, ‖T x‖ ≤ 1) (hc : ∀ z, Continuous fun x ↦ T x z) {v : X → E} (hv : Continuous v) :
     Continuous fun x ↦ T x (v x) := by
@@ -172,13 +174,15 @@ variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotat
     HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
 include hR
 
+omit hR in
 private theorem norm_R_le (x : ℝ) : ‖(R x : H →L[ℂ] H)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
     rw [one_mul]; exact ((Unitary.linearIsometryEquiv (R x)).norm_map ξ).le
 
+omit hR in
 private theorem norm_RR_le (x : ℝ) : ‖HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H)‖ ≤ 1 :=
   (HilbertTensor.norm_map_le _ _).trans (by
-    simpa using mul_le_mul (norm_R_le hR x) (norm_R_le hR x) (norm_nonneg _) zero_le_one)
+    simpa using mul_le_mul (norm_R_le x) (norm_R_le x) (norm_nonneg _) zero_le_one)
 
 private theorem R_mul (x : ℝ) (ξ : H) : (R x : H →L[ℂ] H) ((R (-x) : H →L[ℂ] H) ξ) = ξ := by
   have h : R x * R (-x) = 1 := by rw [← hR.map_add, add_neg_cancel, hR.map_zero]
@@ -190,7 +194,7 @@ private theorem continuous_RR (z : H ⊗̂ H) :
     ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span HilbertTensor.dense_span_tmul
       zero_le_two (Filter.Eventually.of_forall fun x ↦ ?_) ?_ z
   · linarith [norm_sub_le (HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H))
-      (HilbertTensor.map (R x₀ : H →L[ℂ] H) (R x₀ : H →L[ℂ] H)), norm_RR_le hR x, norm_RR_le hR x₀]
+      (HilbertTensor.map (R x₀ : H →L[ℂ] H) (R x₀ : H →L[ℂ] H)), norm_RR_le x, norm_RR_le x₀]
   · rintro _ ⟨a, b, rfl⟩
     simp only [HilbertTensor.map_tmul]
     exact (((HilbertTensor.tmul (E := H) (F := H)).continuous.comp (hR.continuous a)).clm_apply
@@ -213,7 +217,7 @@ theorem covariant_periodic (x : ℝ) : S (x + 1) = S x := by
 /-- A covariant family is strongly continuous. No measurable choice is involved. -/
 private theorem continuous_covariant (ξ : H) : Continuous fun x ↦ S x ξ := by
   simp only [covariant_apply hR hS _ ξ]
-  exact continuous_apply_of_norm_le_one (norm_RR_le hR) (continuous_RR hR)
+  exact continuous_apply_of_norm_le_one (norm_RR_le) (continuous_RR hR)
     ((S 0).continuous.comp ((hR.continuous ξ).comp continuous_neg))
 
 /-- The inverses of a covariant family are strongly continuous. -/
@@ -230,7 +234,7 @@ private theorem continuous_covariant_symm (z : H ⊗̂ H) : Continuous fun x ↦
       HilbertTensor.ext_tmul fun a b ↦ by simp [R_mul hR]
     exact (congrArg (fun T : H ⊗̂ H →L[ℂ] H ⊗̂ H ↦ T z) h₂).symm
   simp only [h]
-  exact continuous_apply_of_norm_le_one (norm_R_le hR) (fun ξ ↦ hR.continuous ξ)
+  exact continuous_apply_of_norm_le_one (norm_R_le) (fun ξ ↦ hR.continuous ξ)
     ((S 0).symm.continuous.comp ((continuous_RR hR z).comp continuous_neg))
 
 end covariant
@@ -296,7 +300,8 @@ theorem continuous_prod_gates {ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p 
     {X : Type*} [TopologicalSpace X] {V V' : X → ι → H ≃ₗᵢ[ℂ] H ⊗̂ H}
     (hc : ∀ i z, Continuous fun s ↦ (transitionGate (V s i) (V' s i)).val z) (l : List ι)
     (z : HilbertTensorPow H n) : Continuous fun s ↦
-      (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V s i) (V' s i)).val).prod z := by
+      (l.map fun i ↦ placePair (p i) (q i) (hpq i)
+        (transitionGate (V s i) (V' s i)).val).prod z := by
   induction l with
   | nil => simpa using continuous_const
   | cons i l ih =>

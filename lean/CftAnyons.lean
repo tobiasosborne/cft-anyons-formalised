@@ -12,6 +12,7 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
@@ -142,11 +143,13 @@ import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPairPlace
 import CftAnyons.Defs.TensorPower
+import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.ThermalDefect
 import CftAnyons.Defs.ThermallyContinuous
 import CftAnyons.Defs.TimeTranslate
 import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
+import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwoCopyTransition
@@ -158,6 +161,7 @@ import CftAnyons.Defs.UnitaryFusion.UnitBlock
 import CftAnyons.Defs.UnitaryFusion.UnitTrace
 import CftAnyons.Defs.UnitSite
 import CftAnyons.Defs.UnitWord
+import CftAnyons.Defs.VacuumIntertwiner
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
@@ -582,6 +586,8 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
+import CftAnyons.Results.Nets.TensorSlotExtension
+import CftAnyons.Results.Nets.TransitionGateRules
 import CftAnyons.Results.Nets.TwoCopyFamily
 import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition

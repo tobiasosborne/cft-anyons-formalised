@@ -9,7 +9,6 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Logic.Embedding.Basic
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
 
 /-! # Labels after one insertion in every cell
 
@@ -90,8 +89,6 @@ theorem oddLabel_add_one [NeZero n] (i : Fin n) : oddLabel i + 1 = evenLabel (i 
   split_ifs <;> omega
 
 /-- Example: two lists of length two. -/
-example : interleave ![0, 2] ![1, 3] = ![0, 1, 2, 3] := by
-  funext i
-  fin_cases i <;> rfl
+example : ∀ i : Fin 4, interleave ![0, 2] ![1, 3] i = ![0, 1, 2, 3] i := by decide
 
 end CftAnyons
