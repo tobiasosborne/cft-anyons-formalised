@@ -355,6 +355,14 @@ orchestrators work on while Claude is at most 3 points over its pace; finished w
 only: bank, the eleven modules of `lattice-vector-tower` (3 workers); clock, `lattice-vacuum-limit`, `lattice-time-width` and a
 design note on the star (2 workers); nets, `refinement-gates`, `reference-vacuum-copy` and a design note for L39 (3 workers).
 
+10:54: ruling (advisor), `reference-vacuum-copy` (`audits/2026-12-22-reference-vacuum-copy.md`): accepted with the review's
+changes. One new predicate, `HasSpatialArcRepresentations`: every locally normal representation of one A(I) on H is a unitary
+conjugation. It is a hypothesis on the supplied net and stands for the type III property of L38 §1. One module, one Lamport review.
+Three cuts or more suffice; with two, a cell away from ∞ is needed. No non-trivial net has been checked. Step 4 (L39): the design note
+`modules/cyclic-vector-code-exists/proposal.md` replaces the Poisson partitions by a fixed number of labelled cuts on finite grids. This
+changes the argument of the source. An independent check runs, and the ruling waits for it. The interface of `lattice-vector-tower` with
+its ten helpers is on `main` (0da6a32).
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
