@@ -1,0 +1,258 @@
+id = "charged-pair-step"
+title = "The pair step at every puncture"
+kind = "proposition"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "6c11e6cdc4f1bf1c30c7deed8427c4bea938d128cf47798148723fa2b60be933"
+rows = ["L68", "L41"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.ChargedPairStep"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''L68 §2, (3): the empty group goes to two empty groups and the mark at the block r of a group to the normalised wave d^{-1/2} Σ_u q^u |dr + u⟩ in the two children, d = 2R'/R, for every trial c with its own phase q_c. The old phase is q_c^d. So the coherent wave goes to the coherent wave, as (n R) · d = m R'. The pair unitary is one endomorphism of Y^{⊗2s} for all trials, by object-copies-unitary, and the product over the parents acts at every puncture. The vacuum versions are pair-unitary, group-pair-step and mark-wave. No twist and no spin occur here: q_c is any phase. R | 2R' is enough.'''
+
+[[input]]
+kind = "module"
+name = "nested_standard"
+ref = "nested-block-bend.standard"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (k : ℕ) :
+    letI := tensorPowExactPairing Y Y' k
+    IsStandard (tensorPow Y k) (dualPow Y' k)'''
+
+[[input]]
+kind = "module"
+name = "arc_plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "one-mark-rotation.inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {b b₁ X : C}
+    {ι : Type*} [DecidableEq ι] (c : b ⟶ X) (c₁ : b₁ ⟶ X) {v : ι → (𝟙_ C ⟶ X)}
+    (hv : IsUnitCopies v) (hc : ∀ i, c ≫ (v i)† = 0) (hc₁ : ∀ i, v i ≫ c₁† = 0) (M : ℕ)
+    (j j₁ : Fin M) (w w₁ : Fin M → ι) :
+    markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
+      if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0'''
+
+[[input]]
+kind = "module"
+name = "gate"
+ref = "ring-of-blocks.gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] {m a b N : ℕ} [NeZero (N * m)] (h : a + b = N)
+    (h' : a * m + b * m = N * m) (j : ℤ)
+    (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ S ∈ arcSubalgebra Y Y' h' ((j * m : ℤ) : ZMod (N * m)), ∀ (p : Puncture C)
+      (f : p.obj.obj.1 ⟶ tensorPow (tensorPow Y m) N),
+      block (S : PunctureSum C Y (N * m) →L[ℂ] _) p p (f ≫ (blockPowerIso Y m N).hom) =
+        (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T f ≫ (blockPowerIso Y m N).hom :
+          RingSpace p.obj.obj p.dual Y (N * m))'''
+
+[[input]]
+kind = "module"
+name = "ring_of_blocks_unitary"
+ref = "ring-of-blocks.unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C) (m N : ℕ) :
+    ∃ W : RingSpace z a' (tensorPow Y m) N ≃ₗᵢ[ℂ] RingSpace z a' Y (N * m),
+      ∀ f : z.1 ⟶ tensorPow (tensorPow Y m) N, W f = f ≫ (blockPowerIso Y m N).hom'''
+
+[[input]]
+kind = "module"
+name = "object_copies_unitary_unitary"
+ref = "object-copies-unitary.unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {ι : Type*} [Finite ι]
+    {A : ι → C} {X : C} (v w : ∀ i, A i ⟶ X) (hv : IsObjectCopies v) (hw : IsObjectCopies w) :
+    ∃ U : X ≅ X, U.IsUnitary ∧ ∀ i, v i ≫ U.hom = w i'''
+
+[[input]]
+kind = "module"
+name = "apply"
+ref = "charged-group-code.apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {b : ι → C} {Y : C} {t n d R : ℕ} [NeZero n]
+    (z : Center C) (a' : C) [ExactPairing z.1 a']
+    (g : ∀ x : Fin d × Option (ι × Fin R), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow Y t)
+    (r : ι) (f : z.1 ⟶ b r) (q : ℂ) (w : ZMod n → Fin d) :
+    chargedCode z a' g r f q (spinWordBasis n d w) =
+      ((((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) : ℂ) • ∑ a : Fin n, ∑ i : Fin R, q ^ (a.val * R + i.val) •
+        (f ≫ markWord (g (w (ZMod.finEquiv n a), some (r, i))) (fun x ↦ g (x, none)) n a
+          (w ∘ ZMod.finEquiv n) ≫ (blockPowerIso Y t n).hom) : z.1 ⟶ tensorPow Y (n * t))'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "group-words.letters"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
+    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
+
+[[input]]
+kind = "module"
+name = "regroup"
+ref = "group-words.regroup"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (s a n : ℕ) (h : Fin n → Fin a → (𝟙_ C ⟶ tensorPow Y s)) :
+    unitWord id n (fun p ↦ unitWord id a (h p) ≫ (blockPowerIso Y s a).hom) ≫
+        (blockPowerIso Y (a * s) n).hom =
+      (unitWord id (n * a) (fun i ↦ h i.divNat i.modNat) ≫ (blockPowerIso Y s (n * a)).hom) ≫
+        eqToHom (by rw [Nat.mul_assoc])'''
+
+[[input]]
+kind = "module"
+name = "group_words_insertion"
+ref = "group-words.insertion"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) {t c n N M : ℕ} (u : List Bool) (hc : u.length = c)
+    (ht : u.count true = t) (hM : (List.replicate n u).flatten.length = M)
+    (hN : (List.replicate n u).flatten.count true = N) (eN : n * t = N) (eM : n * c = M)
+    (h : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
+    (unitWord id n h ≫ (blockPowerIso Y t n).hom) ≫ eqToHom (by rw [eN]) ≫
+        detailInsertion Y i (List.replicate n u).flatten hM hN =
+      (unitWord id n (fun p ↦ h p ≫ detailInsertion Y i u hc ht) ≫ (blockPowerIso Y c n).hom) ≫
+        eqToHom (by rw [eM])'''
+
+[[input]]
+kind = "module"
+name = "insertion_isometry_insertion"
+ref = "insertion-isometry.insertion"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) (hi : i ≫ i† = 𝟙 _) (u : List Bool) {M N : ℕ}
+    (hM : u.length = M) (hN : u.count true = N) :
+    detailInsertion Y i u hM hN ≫ (detailInsertion Y i u hM hN)† = 𝟙 _'''
+
+[[input]]
+kind = "definition"
+ref = "charged-group-code"
+
+[[input]]
+kind = "definition"
+ref = "mark-object"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "ring-postcomposition"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {i : 𝟙_ C ⟶ Y}
+    (hi : i ≫ i† = 𝟙 _) {ι : Type*} [Finite ι] {b : ι → C}
+    {n m t s d d' R R' depth width : ℕ} [NeZero n] [NeZero m] [NeZero (m * s)]
+    (hm : m = 2 * n) (hts : t ≤ 2 * s) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R')
+    {g : ∀ x : Fin d × Option (ι × Fin R), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow Y t}
+    (hg : IsObjectCopies g)
+    {g' : ∀ x : Fin d' × Option (ι × Fin R'), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow Y s}
+    (hg' : IsObjectCopies g')
+    (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width)
+    {q : ι → ℂ} (hq : ∀ c, ‖q c‖ = 1) (w : List Bool)
+    (hw : w = (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
+    (hM : w.length = m * s) (hN : w.count true = n * t) :
+    ∃ (hpairs : 2 * s + (m * s - 2 * s) = m * s)
+      (pairs : List (ℕ × naturalFamilyAlgebra C Y (m * s))),
+      (∀ x ∈ pairs, x.2 ∈ unitary (naturalFamilyAlgebra C Y (m * s)) ∧
+        x.2 ∈ arcSubalgebra Y Y' hpairs ((2 * s * x.1 : ℕ) : ZMod (m * s))) ∧
+      ∀ (p : Puncture C) (c : ι) (f : p.obj.obj.1 ⟶ b c),
+        punctureProjection p Y (m * s) (pairs.map (fun x ↦ x.2)).prod ∘L
+            ringPostcomp p.obj.obj p.dual (detailInsertion Y i w hM hN) ∘L
+              chargedCode p.obj.obj p.dual g c f (q c ^ (2 * R' / R)) =
+          chargedCode p.obj.obj p.dual g' c f (q c) ∘L L.pairOp'''
+statement = '''Let $m=2n$, $t\le2s$, $R,R'\ge1$ with $R\mid2R'$, $i\colon\funit\to Y$ with $\adj ii=\one$, and let $L$ be a refinement circuit (\dref{bin-circuit}) with product $P$ of its parent isometries. Let $g$ in $Y^{\otimes t}$ and $g'$ in $Y^{\otimes s}$ be charged group letters (\dref{charged-group-code}) with $R$ and $R'$ blocks for one finite list $I$ of trials with objects $b_c$, both orthonormal copies of their objects (\dref{object-copies}), and $q_c\in\CC$ with $\abs{q_c}=1$. For the slot word $w$ that retains the first $t$ sites of each of the $n$ pairs of $2s$ sites there are unitary natural families in the arc subalgebras of whole child pairs whose product $G$ satisfies for every puncture $p$, every $c\in I$ and every $f\colon F(p)\to b_c$: $$\pproj{p}{ms}(G)\,\dins{w}\,\ChCode{g}{f}{q_c^{2R'/R}}=\ChCode{g'}{f}{q_c}P.$$'''
+lean = "CategoryTheory.Center.exists_chargedPairLift"

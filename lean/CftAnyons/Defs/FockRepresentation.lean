@@ -53,4 +53,9 @@ def IsEvenPart (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F) (j : H →ₗᵢ[ℂ
   range j = closure ((fun T : F →L[ℂ] F ↦ T Ω) ''
     (Algebra.adjoin ℂ {T | ∃ f g, T = c f * c g} : Set (F →L[ℂ] F)))
 
+/-- The vacuum lies in the even part. `db: fock-even-part` -/
+theorem IsEvenPart.vacuum_mem_range {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hj : IsEvenPart c Ω j) : Ω ∈ range j :=
+  hj ▸ subset_closure ⟨1, one_mem _, rfl⟩
+
 end CftAnyons
