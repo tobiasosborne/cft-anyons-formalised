@@ -1,0 +1,283 @@
+id = "majorana-completely-rational"
+title = "The even part of the real free fermion is a completely rational vacuum net"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaCompletelyRational"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M17: the assembly of M10 to M16.
+It shows that the hypotheses which uniform-inverse-completely-rational.clauses makes on a chiral net hold together for a local Möbius-covariant net whose arc algebras do not commute. No theorem of the literature is used.
+example is the target exists_chiral_example of the brief. It says less than net: the net and the heat of net have the properties of example.
+The net is called the even part of the real free fermion. That it is the Virasoro net with central charge 1/2 is a statement of the literature, neither proved nor used here. The two-interval index is bounded by majorana-two-interval, its value is
+not computed. The identification of the sectors of the net with a centre Z(𝒞) is not claimed; it is no hypothesis of the Lean theorem either.
+realised is the chiral case of uniform-inverse-completely-rational.clauses for this net (asked for by the advisor on 2026-12-22). What is said there on the Hamiltonians holds here too: their coefficients are computed from the supplied energy -log X, the theorem selects no
+interaction from 𝒞, and 𝒞 has no relation to the net. In particular nothing says that the lattice models of a category with the centre of the Ising category realise its anyons in the sectors of the net.
+F and H lie in one universe, because the split property is stated with a type I factor on spaces of the universe of H and majorana-split needs F there.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "lattice-clauses"
+
+[[input]]
+kind = "module"
+name = "fock_exists"
+ref = "fock-representation-exists.exists"
+type = '''(h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] : ∃ (F : Type u) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F)
+      (_ : CompleteSpace F) (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω'''
+
+[[input]]
+kind = "module"
+name = "even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "majorana-even-net.net"
+type = '''{F H : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
+      ∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
+        Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S'''
+
+[[input]]
+kind = "module"
+name = "noncommutative"
+ref = "majorana-even-net.noncommutative"
+type = '''{F H : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      ∃ b ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))), ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "diagonal"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "majorana-duality.haag"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "additive"
+ref = "majorana-duality.additive"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsStronglyAdditive'''
+
+[[input]]
+kind = "module"
+name = "implementers"
+ref = "majorana-implementers.exists"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "majorana-split.split"
+type = '''{F H : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasSplitProperty'''
+
+[[input]]
+kind = "module"
+name = "index"
+ref = "majorana-two-interval.finite"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasFiniteTwoIntervalIndex'''
+
+[[input]]
+kind = "module"
+name = "star"
+ref = "uniform-inverse-completely-rational.clauses"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      (∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+        IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X →
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) →
+        HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+          (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X) ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+        IsCompletelyRationalVacuumNet A.timeZeroNet Rot X → A.IsMobiusCovariant →
+        A.IsTimeCovariant (stripUnitary X) →
+        HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.timeZeroNet Rot X ∧
+        ∀ O : DoubleCone, (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+          (⋃ (s : ℝ) (I : ProperArc)
+            (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+            (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
+              (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
+
+[[output]]
+name = "net"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, and $X\in\BH{H}$ such that $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}, $j\omega=\Omega$, the net $A$ with the rotations $x\mapsto U(\NetRot{2\pi x})$ \dref{net-mobius-rotation} and the heat $X$ is a completely rational vacuum net \dref{completely-rational-vacuum-net}, and $U(\NetRot{t})=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}.'''
+lean = "CftAnyons.exists_isCompletelyRationalVacuumNet_majorana"
+
+[[output]]
+name = "example"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+        ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+statement = '''There are a complex Hilbert space $H$, a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net} with representation $U$, and $X\in\BH{H}$ such that $A$ with the rotations $x\mapsto U(\NetRot{2\pi x})$ \dref{net-mobius-rotation} and the heat $X$ is a completely rational vacuum net \dref{completely-rational-vacuum-net}, $U(\NetRot{t})=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}, and for every proper arc $I$ \dref{proper-circle-arc} there are two elements of $A(I)$ that do not commute.'''
+lean = "CftAnyons.exists_chiral_example"
+
+[[output]]
+name = "realised"
+type = '''{F H : Type w} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+      ∀ {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+        [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C),
+        ∃ (D' : (Center.isUnitary C).FullSubcategory)
+          (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard C _ _ _ _ _ P),
+          IsCentralPairing u.unitaryObj D' ∧
+            HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+              (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, and $X\in\BH{H}$ such that $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}, $j\omega=\Omega$, the net $A$ with the rotations $x\mapsto U(\NetRot{2\pi x})$ \dref{net-mobius-rotation} and the heat $X$ is a completely rational vacuum net \dref{completely-rational-vacuum-net}, $U(\NetRot{t})=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}, and the following holds for every unitary fusion category $\cat$ \dref{unitary-fusion-category} and every unit site of $\cat$ with object $Y$ \dref{unit-site} \dref{unit-site-object}. There are an object $D'$ of the unitary centre and a standard solution \dref{standard-solution} of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre \dref{central-solution}, such that the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} with the rotations $x\mapsto U(\NetRot{2\pi x})$ and the heat $X$ has the lattice clauses on $Y$ \dref{lattice-clauses}. The net and its heat do not depend on $\cat$ and the site.'''
+lean = "CategoryTheory.Center.exists_hasLatticeClauses_majorana"
