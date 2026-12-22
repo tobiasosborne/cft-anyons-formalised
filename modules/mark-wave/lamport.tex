@@ -1,0 +1,99 @@
+\modulehead{mark-wave}{The uniform mark refines to the uniform mark}
+\begin{statement}
+\textbf{split.} Let $n\ge1$, $m=2n$, $R,R'>0$ and $R\mid2R'$. There is a complex matrix
+$\mu=(\mu_{y,a})$ with columns $a\in\{\varnothing,0,\dots,R-1\}$ and rows
+$y\in\{\varnothing,0,\dots,R'-1\}^2$ such that
+$\sum_y\conj{\mu_{y,a}}\,\mu_{y,a'}=\kron{a}{a'}$ for all $a,a'$, and such that for every configuration
+$l'\colon\Zmod m\to\{\varnothing,0,\dots,R'-1\}$
+\[
+  \sum_l\MWave{n}{R}(l)\prod_{p\in\Zmod n}\mu_{(l'_{2p},l'_{2p+1}),\,l_p}=\MWave{m}{R'}(l'),
+\]
+summed over all $l\colon\Zmod n\to\{\varnothing,0,\dots,R-1\}$. Here $\MWave{n}{R}$ is the uniform mark
+wave (\dref{group-mark-wave}), and $2p,2p+1$ are formed with the representative $0\le p<n$, the children of
+the parent $p$ as in \dref{bin-circuit}.
+
+\textbf{norm.} For $n\ge1$ and $R>0$, $\sum_l\abs{\MWave{n}{R}(l)}^2=1$.
+\end{statement}
+\begin{proof}
+A register value is called a mark if it is not $\varnothing$. In steps 1 to 11 let $n,m,R,R'$ be as in
+\textbf{split}, let $q=2R'/R$, and for $x\in\upto{2R'}$ let $c(x)=(x,\varnothing)$ if $x<R'$ and
+$c(x)=(\varnothing,x-R')$ if $x\ge R'$. Let $\mu$ be the matrix with
+\begin{itemize}
+\item $\mu_{y,\varnothing}=1$ if $y=(\varnothing,\varnothing)$, and $\mu_{y,\varnothing}=0$ otherwise;
+\item $\mu_{y,r}=q^{-1/2}$ if $y=c(x)$ for an $x$ with $\lfloor x/q\rfloor=r$, and $\mu_{y,r}=0$ otherwise,
+for $r\in\upto R$.
+\end{itemize}
+
+\step{1}{1} $q$ is a positive integer and $qR=2R'$.
+\pf $R\mid2R'$ and $2R'>0$.
+
+\step{1}{2} $c$ is a bijection of $\upto{2R'}$ onto the pairs with exactly one mark. In particular $\mu$ is
+well defined, $\mu_{c(x),r}=q^{-1/2}\kron{\lfloor x/q\rfloor}{r}$, and $\mu_{y,r}=0$ if $y$ has no mark or two.
+\pf A pair with exactly one mark is $(i,\varnothing)$ or $(\varnothing,i)$ with $i\in\upto{R'}$, not both. The
+first is $c(x)$ for $x=i$ only, the second for $x=R'+i$ only.
+
+\step{1}{3} $\sum_y\conj{\mu_{y,\varnothing}}\mu_{y,\varnothing}=1$, and
+$\sum_y\conj{\mu_{y,\varnothing}}\mu_{y,r}=0=\sum_y\conj{\mu_{y,r}}\mu_{y,\varnothing}$ for $r\in\upto R$.
+\pf The column $\varnothing$ has the one nonzero entry $1$, at $(\varnothing,\varnothing)$, and
+$\mu_{(\varnothing,\varnothing),r}=0$ by $\langle1\rangle2$.
+
+\step{1}{4} $\sum_y\conj{\mu_{y,r}}\mu_{y,r'}=\kron r{r'}$ for $r,r'\in\upto R$.
+\pf By $\langle1\rangle2$ the sum is
+$\sum_{x\in\upto{2R'}}q^{-1}\kron{\lfloor x/q\rfloor}{r}\kron{\lfloor x/q\rfloor}{r'}$. For $r\ne r'$ every term
+is $0$. For $r=r'$ it is $q^{-1}$ times the number of $x\in\upto{2R'}$ with $qr\le x<qr+q$. Since $r+1\le R$,
+$qr+q\le qR=2R'$ by $\langle1\rangle1$, so there are $q$ such $x$, and the sum is $1$.
+
+\step{1}{5} $(p,\epsilon)\mapsto2p+\epsilon$ is a bijection of $\upto n\times\{0,1\}$ onto $\Zmod m$.
+\pf Division by $2$ with remainder is a bijection of $\upto{2n}$ onto $\upto n\times\{0,1\}$ with this inverse,
+and $m=2n$, so no value is reduced modulo $m$. For $n=1$ the values are $0$ and $1$ in $\Zmod2$.
+
+For the steps 6 to 10 let $l'$ be a configuration of the children, $y_p=(l'_{2p},l'_{2p+1})$ for $p\in\Zmod n$, and
+$S=\sum_l\MWave{n}{R}(l)\prod_p\mu_{y_p,l_p}$. By \dref{group-mark-wave} it is enough to sum over the $l$ with
+exactly one mark. By $\langle1\rangle5$ every child is in exactly one pair $y_p$, at one place.
+
+\step{1}{6} If $l'$ has no mark, then $S=0$.
+\pf Let $l$ have exactly one mark, $l_p=r$. Then $y_p=(\varnothing,\varnothing)$ and $\mu_{y_p,r}=0$ by
+$\langle1\rangle2$, so the product is $0$.
+
+\step{1}{7} If some pair $y_p$ has two marks, then $S=0$.
+\pf $\mu_{y_p,r}=0$ for every $r$ by $\langle1\rangle2$, and $\mu_{y_p,\varnothing}=0$ because
+$y_p\ne(\varnothing,\varnothing)$. So for every $l$ the product has the factor $\mu_{y_p,l_p}=0$.
+
+\step{1}{8} If two different pairs $y_p$, $y_{p'}$ have a mark, then $S=0$.
+\pf Let $l$ have exactly one mark. Then $l_p=\varnothing$ or $l_{p'}=\varnothing$. The corresponding factor is
+$\mu_{y_p,\varnothing}=0$ or $\mu_{y_{p'},\varnothing}=0$, because the pair is not $(\varnothing,\varnothing)$.
+
+\step{1}{9} If $l'$ has exactly one mark, then $S=(mR')^{-1/2}$.
+\pf By $\langle1\rangle5$ and $\langle1\rangle2$ there are unique $p_0$ and $x\in\upto{2R'}$ with $y_{p_0}=c(x)$,
+and $y_p=(\varnothing,\varnothing)$ for $p\ne p_0$. Let $r_0=\lfloor x/q\rfloor$. Since $x<2R'=qR$, $r_0\in\upto R$. If
+a product $\prod_p\mu_{y_p,l_p}$ is not $0$, then $l_p=\varnothing$ for $p\ne p_0$, as
+$\mu_{(\varnothing,\varnothing),r}=0$. Also $l_{p_0}=r_0$, as $\mu_{c(x),\varnothing}=0$ and $\mu_{c(x),r}=0$ for
+$r\ne r_0$ ($\langle1\rangle2$). This $l$ has exactly one mark, and its product is $q^{-1/2}\cdot1$. So
+$S=(nR)^{-1/2}q^{-1/2}=(nRq)^{-1/2}$, and $nRq=n\cdot2R'=mR'$ by $\langle1\rangle1$.
+
+\step{1}{10} $S=\MWave{m}{R'}(l')$.
+\pf If $l'$ has exactly one mark, this is $\langle1\rangle9$ and \dref{group-mark-wave}. Otherwise
+$\MWave{m}{R'}(l')=0$, and $l'$ has no mark or at least two. Two marks at different children lie in one pair or in
+two different pairs. So $S=0$ by $\langle1\rangle6$, $\langle1\rangle7$ or $\langle1\rangle8$.
+
+\step{1}{11} \textbf{split} holds with the matrix $\mu$.
+\pf The columns are orthonormal by $\langle1\rangle3$ and $\langle1\rangle4$, and $\mu$ does not depend on $l'$. The
+second property is $\langle1\rangle10$.
+
+\step{1}{12} Let $n\ge1$ and $R>0$. For $a\in\Zmod n$ and $i\in\upto R$ let $l^{a,i}$ be the configuration with
+$l^{a,i}_a=i$ and $l^{a,i}_p=\varnothing$ for $p\ne a$. Then $(a,i)\mapsto l^{a,i}$ is a bijection of
+$\Zmod n\times\upto R$ onto the configurations with exactly one mark.
+\pf $l^{a,i}$ has one mark, at $a$, with the value $i$, so it determines $a$ and $i$. A configuration $l$ with
+its only mark at $a$ is $l^{a,l_a}$.
+
+\step{1}{13} \textbf{norm} holds.
+\pf By \dref{group-mark-wave} and $\langle1\rangle12$ the sum has $nR$ nonzero terms $((nR)^{-1/2})^2=(nR)^{-1}$,
+and $nR>0$.
+
+\qedstep{1} \pf $\langle1\rangle11$ and $\langle1\rangle13$.
+\end{proof}
+\begin{remark}
+The extreme cases need no separate argument. For $n=1$ there is one pair and $\langle1\rangle8$ is empty. For $R=1$ the
+matrix sends the only mark to all $2R'$ positions. For $R'=1$ either $R=1$ and $q=2$, or $R=2$, $q=1$ and
+$\mu_{y,r}=\kron{y}{c(r)}$. The source assumes $R\mid R'$; only $R\mid2R'$ is used, in $\langle1\rangle1$.
+\end{remark}
