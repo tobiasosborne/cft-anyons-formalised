@@ -137,7 +137,8 @@ up to an error that tends to zero, uniformly on bounded sets of the stage algebr
 `module: sector-scaling-limit.agreement` -/
 theorem IsSectorScalingLimit.eventually_norm_represented_sub_lt {K : ℕ → Type*}
     [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
-    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     [∀ k, FiniteDimensional ℂ (K k)] {S : StageTower K H} {O : S.Observables} {h : ∀ k, O.𝔄 k}
     {X : H →L[ℂ] H} {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G}
     {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)} (Q : IsSectorScalingLimit h X j J σ)
