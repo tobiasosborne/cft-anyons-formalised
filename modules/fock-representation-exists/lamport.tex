@@ -1,0 +1,96 @@
+\modulehead{fock-representation-exists}{Every Hilbert space has a Fock representation}
+\begin{statement}
+\textbf{exists.} Every complex Hilbert space $h$ has a Fock representation $(c,\Omega)$ on some complex Hilbert space $F$ \dref{fock-representation}. In Lean $F$ lies in the universe of $h$.
+\end{statement}
+
+\begin{proof}
+Let $(e_i)_{i\in\iota}$ be a Hilbert basis of $h$, indexed by a subset $\iota$ of $h$ \tref{mathlib-exists-hilbert-basis}. No countability is assumed, and $\iota$ is empty if $h=0$. Choose a linear order on $\iota$, which
+exists by \tref{mathlib-well-ordering}. Let $F=\ell^2(\Sigma)$, where $\Sigma$ is the set of finite subsets of $\iota$. Write $x(S)$ for the coordinates of $x\in F$, and let
+$v_S\in F$ be the vector with $v_S(R)=\kron{S}{R}$. Let $\Omega=v_\emptyset$.
+
+For $S\in\Sigma$ and $i\in\iota$ let $S\triangle i$ be the symmetric difference of $S$ and $\{i\}$. Let $s_i(S)=(-1)^{\card{\{j\in S\,:\,j<i\}}}$, and let $\varepsilon_i(S)=1$ if $i\in S$ and
+$\varepsilon_i(S)=-1$ if $i\notin S$. So $(S\triangle i)\triangle i=S$ and $(S\triangle i)\triangle j=(S\triangle j)\triangle i$.
+
+\step{1}{1} For all $i\in\iota$ and $S\in\Sigma$: $s_i(S)^2=\varepsilon_i(S)^2=1$, $s_i(S\triangle i)=s_i(S)$ and $\varepsilon_i(S\triangle i)=-\varepsilon_i(S)$. For $j\in\iota$ with $j\ne i$:
+$\varepsilon_i(S\triangle j)=\varepsilon_i(S)$, $s_i(S\triangle j)=-s_i(S)$ if $j<i$, and $s_i(S\triangle j)=s_i(S)$ if $i<j$.
+\pf Passing from $S$ to $S\triangle j$ changes the membership of $j$ and of no other element. So it changes the number of elements of $S$ below $i$ by $\pm1$ if $j<i$, and not at all if $i\le j$.
+
+\step{1}{2} Let $i\in\iota$ and $\varphi\colon\Sigma\to\CC$ with $\abs{\varphi(S)}=1$ for all $S$. Then $(M_{i,\varphi}x)(S)=\varphi(S)\,x(S\triangle i)$ defines a bounded complex-linear
+operator $M_{i,\varphi}$ on $F$. If $\varphi(S\triangle i)=\conj{\varphi(S)}$ for all $S$, it is self-adjoint.
+\pf The map $S\mapsto S\triangle i$ is a bijection of $\Sigma$. So $\sum_S\abs{\varphi(S)x(S\triangle i)}^2=\sum_S\abs{x(S)}^2$, and $M_{i,\varphi}$ is well defined, linear and isometric. For
+$x,y\in F$ the substitution $S\mapsto S\triangle i$ gives
+$\ip{M_{i,\varphi}x}{y}=\sum_S\conj{\varphi(S)x(S\triangle i)}\,y(S)=\sum_S\conj{x(S)}\,\conj{\varphi(S\triangle i)}\,y(S\triangle i)$. Under the second hypothesis this is $\ip{x}{M_{i,\varphi}y}$.
+
+Let $p_i=M_{i,\varphi}$ with $\varphi=s_i$, and $q_i=M_{i,\varphi}$ with $\varphi=\ii\,\varepsilon_is_i$.
+
+\step{1}{3} $p_i$ and $q_i$ are bounded and self-adjoint for every $i\in\iota$.
+\pf Use $\langle1\rangle2$. Both functions have modulus one. By $\langle1\rangle1$, $s_i(S\triangle i)=s_i(S)$ is real, and, also by $\langle1\rangle1$,
+$\ii\,\varepsilon_i(S\triangle i)s_i(S\triangle i)=-\ii\,\varepsilon_i(S)s_i(S)=\conj{\ii\,\varepsilon_i(S)s_i(S)}$.
+
+\step{1}{4} $p_i^2=q_i^2=\one$ and $p_iq_i+q_ip_i=0$ for every $i\in\iota$.
+\pf By $\langle1\rangle1$ and $s_i(S)^2=\varepsilon_i(S)^2=1$, for $x\in F$ and $S\in\Sigma$:
+\begin{align*}
+(p_i^2x)(S)&=s_i(S)s_i(S\triangle i)\,x(S)=x(S),\\
+(q_i^2x)(S)&=\ii\,\varepsilon_i(S)s_i(S)\,\ii\,\varepsilon_i(S\triangle i)s_i(S\triangle i)\,x(S)=x(S),\\
+(p_iq_ix)(S)&=s_i(S)\,\ii\,\varepsilon_i(S\triangle i)s_i(S\triangle i)\,x(S)=-\ii\,\varepsilon_i(S)\,x(S),\\
+(q_ip_ix)(S)&=\ii\,\varepsilon_i(S)s_i(S)s_i(S\triangle i)\,x(S)=\ii\,\varepsilon_i(S)\,x(S).
+\end{align*}
+
+\step{1}{5} If $i\ne j$, $V\in\{p_i,q_i\}$ and $W\in\{p_j,q_j\}$, then $VW+WV=0$.
+\pf We may assume $j<i$, since the claim is symmetric. Let $V=M_{i,\varphi}$ and $W=M_{j,\psi}$. By $\langle1\rangle1$, $\varphi(S\triangle j)=-\varphi(S)$ and $\psi(S\triangle i)=\psi(S)$. So
+$(VWx)(S)=\varphi(S)\psi(S\triangle i)\,x((S\triangle i)\triangle j)=\varphi(S)\psi(S)\,x((S\triangle i)\triangle j)$ and
+$(WVx)(S)=\psi(S)\varphi(S\triangle j)\,x((S\triangle j)\triangle i)=-\varphi(S)\psi(S)\,x((S\triangle i)\triangle j)$.
+
+Let $D$ be the complex vector space of the functions $z\colon\iota\to\CC$ with finite support. Let $\theta\colon D\to h$, $\theta z=\sum_iz_ie_i$, and
+$c_0\colon D\to\BH{F}$, $c_0(z)=\sum_i\bigl((\RePart z_i)\,p_i+(\ImPart z_i)\,q_i\bigr)$. The map $\theta$ is complex linear and $c_0$ is real linear. The field is first defined here, on finite
+combinations of the $e_i$, with values in the bounded operators on all of $F$.
+
+\step{1}{6} $\theta$ has dense range, and $\ip{\theta z}{\theta w}=\sum_i\conj{z_i}w_i$ for all $z,w\in D$.
+\pf $(e_i)$ is a Hilbert basis of $h$: it is orthonormal with dense span.
+
+\step{1}{7} $c_0(z)c_0(w)+c_0(w)c_0(z)=2\RePart\ip{\theta z}{\theta w}\,\one$ for all $z,w\in D$.
+\pf Both sides are real bilinear in $(z,w)$. The real vector space $D$ is spanned by the functions $\delta^i$ and $\ii\delta^i$, where $\delta^i$ is $1$ at $i$ and $0$ elsewhere, and $c_0(\delta^i)=p_i$,
+$c_0(\ii\delta^i)=q_i$. On pairs of these functions the right side is, by $\langle1\rangle6$, equal to $2\one$ for the pairs $(\delta^i,\delta^i)$ and $(\ii\delta^i,\ii\delta^i)$, and $0$ for all other pairs,
+since $\RePart\ii=0$. The left side is the same by $\langle1\rangle4$ and $\langle1\rangle5$.
+
+\step{1}{8} $c_0(z)$ is self-adjoint and $\norm{c_0(z)}\le\norm{\theta z}$ for every $z\in D$.
+\pf The first claim is $\langle1\rangle3$, since the coefficients are real. By $\langle1\rangle7$ with $w=z$, $c_0(z)^2=\norm{\theta z}^2\one$. So
+$\norm{c_0(z)x}^2=\ip{x}{c_0(z)^2x}=\norm{\theta z}^2\norm{x}^2$ for $x\in F$.
+
+\step{1}{9} There is a real-linear map $c\colon h\to\BH{F}$ with $c(\theta z)=c_0(z)$ for all $z\in D$ and $\norm{c(f)}\le\norm{f}$ for all $f\in h$.
+\pf By $\langle1\rangle8$, $c_0(z)=c_0(w)$ if $\theta z=\theta w$. So $c_0$ factors through a real-linear map of norm at most $1$ on the range of $\theta$. This range is a dense real subspace of $h$ by
+$\langle1\rangle6$, and $\BH{F}$ is complete. So the map extends by continuity, with the same bound. In Lean this is \texttt{LinearMap.extendOfNorm} over $\RR$.
+
+\step{1}{10} $\adj{c(f)}=c(f)$ and $c(f)^2=\norm{f}^2\one$ for all $f\in h$.
+\pf Both sides of both equations are norm-continuous in $f$ by $\langle1\rangle9$, so the set of $f$ where they hold is closed. It contains $\theta(D)$ by $\langle1\rangle7$ and $\langle1\rangle8$. This set is
+dense by $\langle1\rangle6$.
+
+\step{1}{11} For $i\in\iota$ and $S\in\Sigma$: $p_iv_S=s_i(S)\,v_{S\triangle i}$ and $q_iv_\emptyset=\ii\,v_{\{i\}}$.
+\pf $v_S(R\triangle i)$ is $1$ if $R=S\triangle i$ and $0$ otherwise. So $p_iv_S=s_i(S\triangle i)v_{S\triangle i}$ and $q_iv_\emptyset=\ii\,\varepsilon_i(\{i\})s_i(\{i\})v_{\{i\}}$. Here $s_i(S\triangle i)=s_i(S)$ by
+$\langle1\rangle1$, $\varepsilon_i(\{i\})=1$ and $s_i(\{i\})=1$.
+
+\step{1}{12} $c(f)\Omega+\ii\,c(\ii f)\Omega=0$ for all $f\in h$.
+\pf
+\step{2}{1} $(p_i+\ii q_i)\Omega=0$ for every $i\in\iota$.
+\pf By $\langle1\rangle11$ and $s_i(\emptyset)=1$, $p_i\Omega=v_{\{i\}}$ and $\ii q_i\Omega=\ii^2v_{\{i\}}=-v_{\{i\}}$.
+\step{2}{2} $c_0(z)+\ii\,c_0(\ii z)=\sum_i\conj{z_i}\,(p_i+\ii q_i)$ for every $z\in D$.
+\pf Let $z_i=a+\ii b$ with $a,b\in\RR$, so $\ii z_i=-b+\ii a$. The term of $i$ on the left is $ap_i+bq_i+\ii(-bp_i+aq_i)=(a-\ii b)p_i+(\ii a+b)q_i=(a-\ii b)(p_i+\ii q_i)$.
+\qedstep{2} \pf For $f=\theta z$ one has $\ii f=\theta(\ii z)$, so the claim is $\langle1\rangle9$ with $\langle2\rangle1$ and $\langle2\rangle2$. The left side of the claim is continuous in $f$ by
+$\langle1\rangle9$, and $\theta(D)$ is dense by $\langle1\rangle6$.
+
+Let $A$ be the unital complex subalgebra of $\BH{F}$ generated by all $c(f)$, $f\in h$, and $K=\{T\Omega:T\in A\}$. This is a linear subspace of $F$, and $TK\subseteq K$ for $T\in A$.
+
+\step{1}{13} $v_S\in K$ for every $S\in\Sigma$.
+\pf By induction on the finite set $S$. $v_\emptyset=\one\Omega\in K$. Let $v_S\in K$ and $i\notin S$. By $\langle1\rangle11$, $p_iv_S=s_i(S)v_{S\cup\{i\}}$, so $v_{S\cup\{i\}}=s_i(S)\,p_iv_S$ by
+$\langle1\rangle1$. This lies in $K$, since $p_i=c_0(\delta^i)=c(e_i)\in A$ by $\langle1\rangle9$.
+
+\step{1}{14} $K$ is dense in $F$, and $\norm{\Omega}=1$.
+\pf For $x\in F$ and finite $T\subseteq\Sigma$, $\norm{x-\sum_{S\in T}x(S)v_S}^2=\sum_{S\notin T}\abs{x(S)}^2$, which tends to $0$ as $T$ grows. So the linear span of the $v_S$ is dense in $F$. It lies in $K$ by $\langle1\rangle13$. The second claim holds because $\Omega=v_\emptyset$ is a unit vector.
+
+\qedstep{1} \pf $c$ is real linear by $\langle1\rangle9$. The conditions of \dref{fock-representation} are $\langle1\rangle10$, $\langle1\rangle12$ and $\langle1\rangle14$. The index set $\iota$ is a subset of $h$, so
+$\Sigma$ and $F$ lie in the universe of $h$.
+\end{proof}
+
+\begin{remark}
+If $h=0$, then $\iota=\emptyset$, $F$ is spanned by $\Omega$ and $c=0$. In Lean the density in $\langle1\rangle14$ is \texttt{lp.hasSum\_single}.
+\end{remark}

@@ -13,7 +13,7 @@ arc algebras that do not commute, every hypothesis proved in Lean and no literat
 2. **No upstream row.** These modules have none; `notes` names this brief and the proposal. The usual review of the Lamport proof applies. A module of at most 20 steps
    that is general mathematics of ForMathlib kind (M1, M5, M6, `exists_absorption`) may go to Lean directly after its interface: Lean is the review, the Lamport proof can be short, and
    the interface says `review_waived = "briefs/chiral-example.md ruling 2"`, without `rows`.
-   Review waived: `alternating-standard-subspace`, `arc-uniqueness`, `oscillatory-fourier`, `hilbert-schmidt-absorption`.
+   Review waived: `alternating-standard-subspace`, `arc-uniqueness`, `oscillatory-fourier`, `hilbert-schmidt-absorption`, `majorana-heat`.
    The statement check stays.
 3. **Definitions.** `IsFockRep`, `IsEvenPart`, `evenAlgebra` as drafted in `Statements.lean` are approved in substance (tranche *fock*). `majoranaSpace` becomes a `ClosedSubmodule ℝ`, or
    comes with the lemma that identifies it with one, so that `StandardSubspace` applies; `IsMajoranaVector` stays (tranche *arcs*). Each gets its example with it: the Fock representation exists (M2a).
@@ -30,8 +30,7 @@ arc algebras that do not commute, every hypothesis proved in Lean and no literat
 | Tranche | Modules | Then |
 |---|---|---|
 | **fock** | M1 `alternating-standard-subspace`, M2a `fock-representation-exists`, M2b `fock-representation-rules`, M3 `shale-stinespring`, M4 `even-duality` | M15 `majorana-split`, M16 `majorana-two-interval` |
-| **arcs** | M5 `arc-uniqueness`, M6 `oscillatory-fourier`, M14a `hilbert-schmidt-absorption`, M7 `majorana-one-particle`, M8 `spinor-diffeos`, M9 `spinor-mobius` | M14 `split-rotation`, M11 `majorana-heat` |
-| later | M10 `majorana-even-net`, M12 `majorana-duality`, M13 `majorana-implementers`, M17 `majorana-completely-rational` | given to whichever tranche is free |
+| **arcs** | M5 `arc-uniqueness`, M6 `oscillatory-fourier`, M14a `hilbert-schmidt-absorption`, M7 `majorana-one-particle`, M8 `spinor-diffeos`, M9 `spinor-mobius` | M14 `split-rotation`, M11 `majorana-heat`, M10 `majorana-even-net`, M12 `majorana-duality`, M13 `majorana-implementers`, M17 `majorana-completely-rational` |
 
 Database files: `db/definitions/fermion.toml` and `db/notation/fermion.toml` for both, entries of *fock* first; land them early and in one commit each. Three worker slots per tranche, at most
 two worktrees each. The two orchestrators agree on interfaces directly.

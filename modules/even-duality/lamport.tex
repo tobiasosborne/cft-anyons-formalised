@@ -1,0 +1,146 @@
+\modulehead{even-duality}{Duality of the even algebras of a standard subspace}
+\begin{statement}
+\textbf{duality.} Let $(c,\Omega)$ be a Fock representation of the complex Hilbert space $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $V\subseteq h$ be a
+standard subspace \dref{standard-subspace}. Then the commutant \dref{commutant} of $\EvenAlg{c}{V}$ is $\EvenAlg{c}{\rperp{V}}$ \dref{even-algebra} \dref{real-orthocomplement}.
+\end{statement}
+
+\begin{proof}
+\textbf{Conventions.} Inner products are conjugate linear in the first slot. So $\ip{\ii u}{v}=-\ii\ip{u}{v}$, $\RePart\ip{\ii u}{v}=\ImPart\ip{u}{v}$ and $\ImPart\ip{\ii u}{v}=-\RePart\ip{u}{v}$. For a set $X$ in a complex vector space,
+$\Span_{\RR}X$ and $\Span_{\CC}X$ are its real and its complex linear span, both containing $0$.
+
+For $f\in h$ let $\adj{a}(f)=\frac12\bigl(c(f)-\ii\,c(\ii f)\bigr)$ and $a(f)=\frac12\bigl(c(f)+\ii\,c(\ii f)\bigr)$. For $S\subseteq h$ and $m\ge0$ let $E_m(S)\subseteq F$ be the set of all vectors
+$\adj{a}(s_1)\cdots\adj{a}(s_m)\Omega$ with $s_1,\dots,s_m\in S$. So $E_0(S)=\{\Omega\}$, $E_{m+1}(S)=\{\adj{a}(s)u:s\in S,\ u\in E_m(S)\}$, and $E_m(S)\subseteq E_m(h)$.
+
+\step{1}{1} For all $f,g\in h$:
+(a) $\adj{a}(f)+a(f)=c(f)$, $\adj{(\adj{a}(f))}=a(f)$ and $a(f)\Omega=0$;
+(b) $f\mapsto\adj{a}(f)$ is complex linear and $\norm{\adj{a}(f)}\le\norm{f}$;
+(c) $a(f)\adj{a}(g)+\adj{a}(g)a(f)=\ip{f}{g}\one$.
+\pf (a) The first claim is the sum of the definitions, the second holds since $c(f)$ and $c(\ii f)$ are self-adjoint, and the third is the vacuum condition of \dref{fock-representation}. (b) $\adj{a}$ is real linear since $c$ is, and
+$\adj{a}(\ii f)=\frac12\bigl(c(\ii f)+\ii\,c(f)\bigr)=\ii\,\adj{a}(f)$ since $c(\ii\ii f)=-c(f)$. The bound is $\norm{c(f)}=\norm{f}$ and $\norm{c(\ii f)}=\norm{f}$ \mref{fock-representation-rules.norm}. (c) Let $\ip{f}{g}=r+\ii s$ with real
+$r,s$. Then $\RePart\ip{\ii f}{\ii g}=r$, $\RePart\ip{f}{\ii g}=-s$ and $\RePart\ip{\ii f}{g}=s$. Expand the left side and use \mref{fock-representation-rules.anticommutator} four times. The result is
+$\frac14(2r+2\ii s+2\ii s+2r)\one$.
+
+\step{1}{2} Let $\Bbbk$ be $\RR$ or $\CC$, $S\subseteq h$ and $f\in h$ with $\ip{f}{s}\in\Bbbk$ for all $s\in S$. Then $a(f)u\in\Span_{\Bbbk}E_m(S)$ for all $m\ge0$ and $u\in\Span_{\Bbbk}E_{m+1}(S)$.
+\pf Induction on $m$. As $a(f)$ is linear, let $u=\adj{a}(s)u'$ with $s\in S$ and $u'\in E_m(S)$. By $\langle1\rangle1$(c), $a(f)u=\ip{f}{s}u'-\adj{a}(s)a(f)u'$. The first term is in $\Span_{\Bbbk}E_m(S)$. If $m=0$, then $u'=\Omega$ and the second
+term is $0$ by $\langle1\rangle1$(a). If $m\ge1$, then $a(f)u'\in\Span_{\Bbbk}E_{m-1}(S)$ by the induction hypothesis, and $\adj{a}(s)$ maps this span into $\Span_{\Bbbk}E_m(S)$.
+
+\step{1}{3} Let $S,S'\subseteq h$ with $\ip{s}{s'}\in\RR$ for all $s\in S$ and $s'\in S'$. Then $\ip{u}{v}\in\RR$ for all $m\ge0$, $u\in E_m(S)$ and $v\in\Span_{\RR}E_m(S')$.
+\pf Induction on $m$, for all $v$. If $m=0$, then $u=\Omega$, $v=r\Omega$ with $r\in\RR$, and $\ip{u}{v}=r\norm{\Omega}^2$. Let $u=\adj{a}(s)u'$ with $s\in S$, $u'\in E_m(S)$, and $v\in\Span_{\RR}E_{m+1}(S')$. By
+$\langle1\rangle1$(a), $\ip{u}{v}=\ip{u'}{a(s)v}$, and $a(s)v\in\Span_{\RR}E_m(S')$ by $\langle1\rangle2$ for $\Bbbk=\RR$, $S'$ and $f=s$. Use the induction hypothesis.
+
+\step{1}{4} Let $S\subseteq h$ with $\Span_{\CC}S$ dense in $h$. For $m\ge0$ let $C_m$ be the closure of $\Span_{\CC}E_m(S)$. Then $E_m(h)\subseteq C_m$ for every $m\ge0$.
+\pf Induction on $m$. $E_0(h)=\{\Omega\}=E_0(S)$. Let $x\in h$ and $u\in E_m(h)$, so $u\in C_m$ by the induction hypothesis. The set $X=\{y\in h:\adj{a}(y)u\in C_{m+1}\}$ is a closed complex subspace of $h$, since $y\mapsto\adj{a}(y)u$ is
+complex linear and continuous by $\langle1\rangle1$(b). For $s\in S$ the operator $\adj{a}(s)$ maps $E_m(S)$ into $E_{m+1}(S)$, so it maps $C_m$ into $C_{m+1}$. Hence $S\subseteq X$, so $X=h$, and $\adj{a}(x)u\in C_{m+1}$.
+
+\step{1}{5} (Degree induction.) Let $K\subseteq h$ be a standard subspace \dref{standard-subspace} and $\symp{K}$ its symplectic complement \dref{symplectic-complement}. Let $m\ge0$ and $\zeta\in F$ with
+\[
+\RePart\ip{\zeta}{u}=0\ \text{ for all }u\in E_m(K),\qquad \ImPart\ip{\zeta}{u}=0\ \text{ for all }u\in E_m(\symp{K}).
+\]
+Then $\ip{\zeta}{u}=0$ for all $u\in E_m(h)$.
+\pf Induction on $m$, for all $\zeta\in F$. $K$ and $\symp{K}$ are standard \dref{standard-subspace}, so $\langle1\rangle4$ applies to $S=K$ and to $S=\symp{K}$. For $k\in K$ and $l\in\symp{K}$, $\ip{k}{l}\in\RR$
+\dref{symplectic-complement}, so $\langle1\rangle3$ applies to $S=K$ and $S'=\symp{K}$.
+\step{2}{1} The claim holds for $m=0$.
+\pf $E_0(K)=E_0(\symp{K})=E_0(h)=\{\Omega\}$, so the hypotheses are $\RePart\ip{\zeta}{\Omega}=0$ and $\ImPart\ip{\zeta}{\Omega}=0$.
+
+Now let $m\ge0$, let the claim hold for $m$, and let $\zeta\in F$ satisfy the hypotheses for $m+1$. Let $A$ and $B$ be the closures of $\Span_{\RR}E_m(K)$ and $\Span_{\RR}E_m(\symp{K})$, let $D$ be the closure of $\Span_{\CC}E_m(h)$, and
+let $Q\in\BH{F}$ be the orthogonal projection of $F$ onto $D$ \dref{projection-onto-subspace}.
+\step{2}{2} There is a bounded antilinear map $T\colon F\to h$ with $\ip{Tu}{x}=\ip{\zeta}{\adj{a}(x)Qu}$ for all $u\in F$ and $x\in h$.
+\pf The right side is complex linear in $x$ and in $u$ by $\langle1\rangle1$(b), and its absolute value is at most $\norm{\zeta}\norm{x}\norm{u}$. For fixed $u$ \tref{mathlib-riesz-representation} in the Hilbert space $h$ gives a unique $Tu$, and
+$\norm{Tu}\le\norm{\zeta}\norm{u}$. The inner product is conjugate linear in the first slot, so uniqueness makes $T$ antilinear.
+\step{2}{3} $A\subseteq D$ and $B\subseteq D$. For $u\in D$ and $x\in h$, $\ip{Tu}{x}=\ip{\zeta}{\adj{a}(x)u}$. If $u\in F$ is orthogonal to $E_m(h)$, then $Tu=0$.
+\pf $E_m(K)$ and $E_m(\symp{K})$ are contained in $E_m(h)$, and $D$ is a closed real subspace. $Qu=u$ for $u\in D$. In the last case $u$ is orthogonal to $D$, so $Qu=0$ and $\ip{Tu}{x}=0$ for all $x\in h$ by $\langle2\rangle2$.
+\step{2}{4} $\ip{y}{z}\in\RR$ for all $y\in A$ and $z\in B$.
+\pf It holds for $y\in E_m(K)$ and $z\in\Span_{\RR}E_m(\symp{K})$ by $\langle1\rangle3$. The map $(y,z)\mapsto\ImPart\ip{y}{z}$ is real linear and continuous in each variable, so it vanishes first for $z\in B$ and then for $y\in A$.
+\step{2}{5} $A\cap\ii A=\{0\}$.
+\pf Let $y\in A$ and $y=\ii y'$ with $y'\in A$. For $z\in E_m(\symp{K})$, $\ip{y}{z}$ is real and $\ip{y}{z}=-\ii\ip{y'}{z}$ is in $\ii\RR$, by $\langle2\rangle4$. So $\ip{y}{z}=0$. By $\langle1\rangle4$ for $S=\symp{K}$, $y$ is
+orthogonal to $E_m(h)$, hence to $D$. As $y\in A\subseteq D$ by $\langle2\rangle3$, $y=0$.
+\step{2}{6} $Tu\in\rperp{K}$ for every $u\in A$ \dref{real-orthocomplement}.
+\pf Let $u\in E_m(K)$ and $x\in K$. Then $\adj{a}(x)u\in E_{m+1}(K)$, so $\RePart\ip{Tu}{x}=\RePart\ip{\zeta}{\adj{a}(x)u}=0$ by $\langle2\rangle3$ and the hypothesis on $\zeta$. So $Tu\in\rperp{K}$. The set $\{u\in F:Tu\in\rperp{K}\}$ is a closed
+real subspace, since $T$ is real linear and continuous. It contains $E_m(K)$, hence $A$.
+\step{2}{7} $Tu\in K$ for every $u\in B$.
+\pf Let $u\in E_m(\symp{K})$ and $x\in\symp{K}$. Then $\adj{a}(x)u\in E_{m+1}(\symp{K})$, so $\ImPart\ip{Tu}{x}=\ImPart\ip{\zeta}{\adj{a}(x)u}=0$ by $\langle2\rangle3$ and the hypothesis on $\zeta$, and $\ImPart\ip{x}{Tu}=0$. So
+$Tu\in\symp{(\symp{K})}=K$ \dref{symplectic-complement}. The set $\{u\in F:Tu\in K\}$ is a closed real subspace and contains $E_m(\symp{K})$, hence $B$.
+\step{2}{8} $Tu\in K$ for every $u\in\symp{A}$, the symplectic complement of $A$ in $F$.
+\pf Let $b\in B$ be the orthogonal projection of $u$ onto the closed real subspace $B$ for the real inner product $\RePart\ip{\cdot}{\cdot}$ of $F$ \dref{projection-onto-subspace}, and $z=u-b$. For $y\in E_m(K)$, $\ImPart\ip{y}{z}=\ImPart\ip{y}{u}-\ImPart\ip{y}{b}=0$, by
+$u\in\symp{A}$ and $\langle2\rangle4$. So $\RePart\ip{\ii z}{y}=\ImPart\ip{z}{y}=0$. For $y\in E_m(\symp{K})$, $\ImPart\ip{\ii z}{y}=-\RePart\ip{z}{y}=0$, since $z\in\rperp{B}$. So $\ii z$ satisfies the hypotheses for $m$. By the
+induction hypothesis $\ii z$, and with it $z$, is orthogonal to $E_m(h)$, so $Tz=0$ by $\langle2\rangle3$. Hence $Tu=Tb\in K$ by $\langle2\rangle7$.
+\step{2}{9} $Tu=0$ for every $u\in E_m(h)$.
+\pf \mref{alternating-standard-subspace.antilinear} for the Hilbert spaces $F$ and $h$, the closed real subspaces $A\subseteq F$ and $K\subseteq h$, and $T$. Its hypotheses are $\langle2\rangle5$, $\langle2\rangle6$ and $\langle2\rangle8$. So
+$T$ vanishes on $A$, hence on $E_m(K)$. The zero set of $T$ is a closed complex subspace of $F$, since $T$ is antilinear and continuous. By $\langle1\rangle4$ for $S=K$ it contains $E_m(h)$.
+\qedstep{2}
+\pf An element of $E_{m+1}(h)$ is $\adj{a}(x)u$ with $x\in h$ and $u\in E_m(h)$, and $\ip{\zeta}{\adj{a}(x)u}=\ip{Tu}{x}=0$ by $\langle2\rangle3$ and $\langle2\rangle9$. With $\langle2\rangle1$ the induction is complete.
+
+For $V\subseteq h$ and $k\ge0$ let $L_k(V)\subseteq\BH{F}$ be the complex span of all products $c(v_1)\cdots c(v_r)$ with $r\ge0$, $r\equiv k$ modulo $2$ and $v_1,\dots,v_r\in V$. The empty product is $\one\in L_0(V)$. So $L_{k+2}(V)=L_k(V)$.
+
+\step{1}{6} Let $V\subseteq h$, $k\ge0$ and $w\in L_k(V)$. Then $c(v)w\in L_{k+1}(V)$ and $w\,c(v)\in L_{k+1}(V)$ for $v\in V$, and $c(g)w-(-1)^kw\,c(g)\in L_{k+1}(V)$ for every $g\in h$.
+\pf All three expressions are linear in $w$, so let $w=c(v_1)\cdots c(v_r)$ with $r\equiv k$. The first two claims hold by definition. The third is shown by induction on $r$. For $r=0$ the expression is $c(g)-c(g)=0$. Let $r\ge1$ and
+$w=c(v)w'$ with $v=v_1$ and $w'$ a product of $r-1$ factors. By \mref{fock-representation-rules.anticommutator},
+\[
+c(g)w-(-1)^rw\,c(g)=2\RePart\ip{g}{v}\,w'-c(v)\bigl(c(g)w'-(-1)^{r-1}w'c(g)\bigr).
+\]
+The first term is in $L_{r-1}(V)=L_{k+1}(V)$. The bracket is in $L_r(V)$ by the induction hypothesis, so the second term is in $L_{r+1}(V)=L_{k+1}(V)$ by the first claim.
+
+For $k\ge0$ let $\varepsilon_k=(-1)^{k(k-1)/2}$. So $\varepsilon_0=1$, $\varepsilon_{k+1}=(-1)^k\varepsilon_k$ and $\varepsilon_{2n}=(-1)^{n(2n-1)}=(-1)^n$.
+
+\step{1}{7} Let $V\subseteq h$, $k\ge0$ and $u\in E_k(V)$. There is $w\in L_k(V)$ with $\adj{w}=\varepsilon_kw$ and $w\Omega=u$.
+\pf Induction on $k$. For $k=0$ take $w=\one$. Let $u=\adj{a}(v)u'$ with $v\in V$ and $u'\in E_k(V)$, let $w$ be as claimed for $u'$, and let
+\[
+w'=\tfrac12\bigl(c(v)w+(-1)^kw\,c(v)\bigr)-\tfrac{\ii}2\bigl(c(\ii v)w-(-1)^kw\,c(\ii v)\bigr).
+\]
+\step{2}{1} $w'\in L_{k+1}(V)$.
+\pf $\langle1\rangle6$, with $g=\ii v$ for the second bracket.
+\step{2}{2} $\adj{(w')}=\varepsilon_{k+1}w'$.
+\pf $c(v)$ and $c(\ii v)$ are self-adjoint \dref{fock-representation} and $\adj{w}=\varepsilon_kw$. So
+$\adj{(w')}=\varepsilon_k\bigl(\frac12(w\,c(v)+(-1)^kc(v)w)+\frac{\ii}2(w\,c(\ii v)-(-1)^kc(\ii v)w)\bigr)=\varepsilon_k(-1)^kw'$.
+\step{2}{3} $w'\Omega=u$.
+\pf Collecting the terms, $w'=\adj{a}(v)w+(-1)^kw\,a(v)$. Now $a(v)\Omega=0$ by $\langle1\rangle1$(a), and $\adj{a}(v)w\Omega=\adj{a}(v)u'=u$.
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+From now on let $j\colon H\to F$ be an even part of $(c,\Omega)$ \dref{fock-even-part} and $j(H)$ its range. As $\one\Omega=\Omega$, $\Omega\in j(H)$. Let $\omega\in H$ with $j\omega=\Omega$.
+
+\step{1}{8} Let $V\subseteq h$ and $w\in L_0(V)$. Then $w\,j(H)\subseteq j(H)$ and $\adj{j}wj\in\EvenAlg{c}{V}$ \dref{even-algebra}.
+\pf Let $R$ be the set of all $w\in\BH{F}$ with these two properties. As $\EvenAlg{c}{V}$ is a unital algebra \dref{von-neumann-algebra} and $\adj{j}j=\one$, $R$ is a complex subspace and contains $\one$. As $\adj{j}$ is the inverse of $j$ on
+$j(H)$, $j\adj{j}y=y$ for $y\in j(H)$. So for $w_1,w_2\in R$, $w_1w_2j(H)\subseteq j(H)$ and $\adj{j}w_1w_2j=(\adj{j}w_1j)(\adj{j}w_2j)$, and $w_1w_2\in R$. For $v,v'\in V$, $c(v)c(v')\in R$ by \mref{even-algebra-rules.invariant} and
+\dref{even-algebra}. A product $c(v_1)\cdots c(v_r)$ with $r$ even is a product of $r/2$ such pairs, so it is in $R$, and $L_0(V)\subseteq R$.
+
+\step{1}{9} Let $V\subseteq h$, $n\ge0$ and $u\in E_{2n}(V)$. There is a self-adjoint $b\in\EvenAlg{c}{V}$ with $jb\omega=\ii^nu$.
+\pf Let $w\in L_{2n}(V)=L_0(V)$ be as in $\langle1\rangle7$ for $k=2n$, so $\adj{w}=(-1)^nw$ and $w\Omega=u$. Let $b=\ii^n\,\adj{j}wj$, which is in $\EvenAlg{c}{V}$ by $\langle1\rangle8$. Then
+$\adj{b}=(-\ii)^n\adj{j}\adj{w}j=(-\ii)^n(-1)^n\adj{j}wj=b$. By $\langle1\rangle8$, $wj\omega\in j(H)$, so $jb\omega=\ii^nj\adj{j}wj\omega=\ii^nw\Omega=\ii^nu$.
+
+\step{1}{10} If $y\in j(H)$ is orthogonal to $E_{2n}(h)$ for every $n\ge0$, then $y=0$.
+\pf Let $G$ and $G'$ be the complex spans of $\bigcup_nE_{2n}(h)$ and of $\bigcup_nE_{2n+1}(h)$.
+\step{2}{1} $c(f)G\subseteq G'$ and $c(f)G'\subseteq G$ for every $f\in h$.
+\pf $c(f)=\adj{a}(f)+a(f)$ by $\langle1\rangle1$(a). $\adj{a}(f)$ maps $E_m(h)$ into $E_{m+1}(h)$. $a(f)$ maps $E_0(h)$ to $0$ by $\langle1\rangle1$(a), and $E_{m+1}(h)$ into $\Span_{\CC}E_m(h)$ by $\langle1\rangle2$ for $\Bbbk=\CC$ and $S=h$.
+\step{2}{2} $T\Omega\in G$ for every $T$ in the unital complex subalgebra of $\BH{F}$ generated by all $c(f)c(g)$, $f,g\in h$.
+\pf $\{T\in\BH{F}:TG\subseteq G\}$ is a unital complex subalgebra and contains all $c(f)c(g)$ by $\langle2\rangle1$. And $\Omega\in G$.
+\qedstep{2}
+\pf By $\langle2\rangle2$ and \dref{fock-even-part}, $j(H)$ is contained in the closure of $G$. So $y$ is in the closure of $G$ and orthogonal to it, and $\ip{y}{y}=0$.
+
+From now on let $V\subseteq h$ be a standard subspace, $M=\EvenAlg{c}{V}$ and $N=\EvenAlg{c}{\rperp{V}}$.
+
+\step{1}{11} $N\subseteq\cmt{M}$, and $\{x\omega:x\in M\}$ is dense in $H$.
+\pf $\RePart\ip{f}{g}=0$ for $f\in V$ and $g\in\rperp{V}$ \dref{real-orthocomplement}. By \mref{even-algebra-rules.invariant}, \mref{even-algebra-rules.commute} applies to $V$ and $\rperp{V}$ and gives the first claim. $\Span_{\CC}V\supseteq V+\ii V$ is dense in
+$h$ \dref{standard-subspace}, so \mref{even-algebra-rules.cyclic} gives the second.
+
+\step{1}{12} Let $\xi\in H$ with $\RePart\ip{\xi}{x\omega}=0$ for every self-adjoint $x\in M$ and $\ImPart\ip{\xi}{b\omega}=0$ for every self-adjoint $b\in N$. Then $\xi=0$.
+\pf Fix $n\ge0$ and let $\zeta=(-\ii)^nj\xi$. Then $\ip{\zeta}{u}=\ii^n\ip{j\xi}{u}=\ip{j\xi}{\ii^nu}$ for every $u\in F$.
+\step{2}{1} $\RePart\ip{\zeta}{u}=0$ for every $u\in E_{2n}(V)$.
+\pf Let $x\in M$ be self-adjoint with $jx\omega=\ii^nu$ by $\langle1\rangle9$. Then $\ip{\zeta}{u}=\ip{j\xi}{jx\omega}=\ip{\xi}{x\omega}$, since $j$ is isometric.
+\step{2}{2} $\ImPart\ip{\zeta}{u}=0$ for every $u\in E_{2n}(\symp{V})$.
+\pf Let $u=\adj{a}(l_1)\cdots\adj{a}(l_{2n})\Omega$ with $l_i\in\symp{V}$. As $\symp{V}=\ii\,\rperp{V}$ \dref{symplectic-complement}, $\ii l_i\in\rperp{V}$. By $\langle1\rangle1$(b),
+$u'=\adj{a}(\ii l_1)\cdots\adj{a}(\ii l_{2n})\Omega=\ii^{2n}u=(-1)^nu$, and $u'\in E_{2n}(\rperp{V})$. Let $b\in N$ be self-adjoint with $jb\omega=\ii^nu'$ by $\langle1\rangle9$ for $\rperp{V}$. Then
+$\ip{\zeta}{u}=(-1)^n\ip{\zeta}{u'}=(-1)^n\ip{j\xi}{jb\omega}=(-1)^n\ip{\xi}{b\omega}$, which is real.
+\qedstep{2}
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ and $\langle1\rangle5$ for $K=V$ and $m=2n$, $\zeta$, and with it $j\xi$, is orthogonal to $E_{2n}(h)$. Here $n\ge0$ is arbitrary, so $j\xi=0$ by $\langle1\rangle10$, and $\xi=0$.
+
+\qedstep{1}
+\pf $M$ and $N$ are von Neumann algebras on $H$ \dref{even-algebra} \dref{von-neumann-algebra}. By $\langle1\rangle11$ and $\langle1\rangle12$, \mref{real-commutant-criterion.iff} gives $N=\cmt{M}$.
+\end{proof}
+
+\begin{remark}
+$\langle1\rangle1$ to $\langle1\rangle5$ use neither $H$ nor the even algebras. $\langle1\rangle5$ can be formalised first, from \texttt{anticommutator}, \texttt{norm} and \texttt{antilinear}. The relation
+$\adj{a}(f)\adj{a}(g)+\adj{a}(g)\adj{a}(f)=0$, the output \texttt{fock-representation-rules.inner}, real orthogonal vectors and expansions in contractions are not used. The projection $Q$ in $\langle2\rangle2$ of $\langle1\rangle5$ makes $T$
+vanish on the orthogonal complement of $D$, so no property of $\zeta$ in other degrees is needed. A standard $V$ is used twice: $V\cap\ii V=\{0\}$ makes $\symp{V}$ cyclic, and $V+\ii V$ is dense. The duality for a closed real subspace that is
+not standard is not proved here.
+\end{remark}
