@@ -1,0 +1,26 @@
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+
+Bins are read in $\{0,\dots,m-1\}$ when they occur in numbers, $i+1$ is taken modulo $N$ for $i\in\upto{N}$, and $P=\Zmod{m}\times\upto{g}$ is the set of places.
+
+\textbf{The runs.} Let $m=4\mu$, and for an even bin $a$ let $A_a=\{a,a+1,a+2,a+3\}$. The even bins are the numbers $4p+2r$ with $p<\mu$, $r\in\{0,1\}$, each once. For fixed $r$ the runs $A_{4p+2r}$, $p<\mu$, are pairwise disjoint: $j\in A_{4p+2r}$ says that $j-2r\in\{4p,\dots,4p+3\}$, which determines $p$. A bin $j$ lies in
+$\{a,a+1\}$, $a$ even, if and only if $a=2\lfloor j/2\rfloor$, and then $A_a$ is the pair window of $j$ \dref{pair-window}. So for every bin $j$ exactly one run of the two layers has $j$ in its first two bins. For $m=4$ both runs consist of all four bins, and still $j$ is in the first two bins of only one of them.
+
+\textbf{The gates.} For an even bin $a$ and $i\in\upto{N}$ let $K_{a,i}$ be the operator that creates the label $2i+1$ in $A_a$ with the letter $j_0$ \dref{label-creation}, with the amplitudes \dref{pair-amplitude} of the labels $2i$ and $2(i+1)$, the relation
+\[ C_a(p,p'):\quad\text{the bin of $p$ is $a$ or $a+1$, and $p\sim p'$,} \]
+and the $\alpha_{p,p'}(y)$, restricted to places in $A_a$. By \mref{label-creation.unitary} and \mref{label-creation.support} it is unitary and supported on $A_a$. So is the product $O_a=K_{a,0}\cdots K_{a,N-1}$, because in the product $OO'$ of two operators supported on $A_a$ the matrix element between $B_v$ and $B_w$ is a sum over
+words that agree with $v$ and with $w$ off $A_a$. The layer $\ell_r$ consists of the gates $O_a$ with $a=4p+2r$, $p<\mu$.
+
+\textbf{The states.} Let $q_i\sim q_{i+1}$ for all $i$. We apply the operators $K_{a,i}$ one after the other, first those in the gates of $\ell_0$ and then those in the gates of $\ell_1$. Every pair $(a,i)$ occurs exactly once. Let $a_i=2\lfloor j/2\rfloor$ for the bin $j$ of $q_i$. For $S\subseteq\upto{N}$ and $y\colon S\to P$ let $B^y$ be
+the basis vector of the word with all labels $2i$ at $q_i$ with the letter $e_i$, the labels $2i+1$ with $i\in S$ at $y_i$ with the letter $j_0$, and no other label \dref{partial-placement-word}. Let
+\[ \Psi_S=\sum_{y\colon S\to P}\ \prod_{i\in S}\alpha_{q_i,q_{i+1}}(y_i)\,B^y. \]
+We claim that after any number of steps the vector is $\Psi_S$, where $S$ is the set of the $i$ for which $K_{a_i,i}$ has been applied. At the beginning $S$ is empty and $\Psi_\emptyset=B_w$. At the end $S=\upto{N}$, and $\Psi_S$ is the right side of the claim \dref{placed-word}.
+
+\emph{A step with $a\ne a_i$.} The bin of $q_i$ is not $a$ or $a+1$. So in no word of $\Psi_S$ is there a pair of places $p,p'$ of $2i$ and $2(i+1)$ with $C_a(p,p')$. As $2i$ and $2(i+1)$ are not the label $2i+1$, \mref{label-creation.no-action} says that $K_{a,i}$ fixes every $B^y$. It does not matter whether $2i+1$ is present, so this holds
+before and after the step of $K_{a_i,i}$. So $\Psi_S$ is fixed, and $S$ does not change.
+
+\emph{The step with $a=a_i$.} It occurs once, so $i\notin S$ before it, and $2i+1$ is absent in all bins in every word of $\Psi_S$. The label $2i$ is at $q_i$ in the first two bins of $A_a$. As $q_i\sim q_{i+1}$, the bin of $q_{i+1}$ lies in the pair window of that of $q_i$ \dref{creation-rule}, which is $A_a$, and $C_a(q_i,q_{i+1})$ holds. Also
+$\alpha_{q_i,q_{i+1}}(v)=0$ for all places $v$ outside $A_a$, so the sum of $\abs{\alpha_{q_i,q_{i+1}}(v)}^2$ over the places in $A_a$ is the sum over all places, which is $1$. So \mref{label-creation.action} gives $K_{a,i}B^y=\sum_v\alpha_{q_i,q_{i+1}}(v)B^{y,v}$, where $B^{y,v}$ has in addition the label $2i+1$ at $v$. Here $v$ runs over
+the places in $A_a$, and we may sum over all $v\in P$, since the other terms are $0$. Hence $K_{a,i}\Psi_S=\Psi_{S\cup\{i\}}$.
+
+\textbf{The case $N=1$.} Then $i=0$ and $i+1=0$, the labels $2i$ and $2(i+1)$ are both the label $0$, the new label is $1$, and the hypothesis is $q_0\sim q_0$. Nothing above used that the two old labels are different.

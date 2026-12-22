@@ -1,0 +1,133 @@
+id = "pair-gate-layers"
+title = "Two layers of gates for a list of disjoint pairs of labels"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "92d84aa4bbb5a290b28514c8b4c4011590d9b51cfc6bf0372254a2c2dc9c6cd8"
+rows = []
+lean_module = "CftAnyons.Results.Nets.PairGateLayers"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, a331112"
+notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+No net and no law of cuts: arbitrary unitaries, which may depend on the places of both labels. The gate of the run from an even bin a runs the pair i only if s_i lies in the bins a, a+1 (R1),
+so each pair is run once. The statement is about the ranges of the encodings only. Gates of the two layers overlap and need not commute on words that show a label twice.
+Disjoint runs are spelled out, not a definition. Statement tested numerically and proved from the outputs of `word-fibres` in modules/cut-circuit/Draft.lean.'''
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "label-mask"
+
+[[input]]
+kind = "definition"
+ref = "placement-mask"
+
+[[input]]
+kind = "definition"
+ref = "slot-local"
+
+[[input]]
+kind = "definition"
+ref = "window-operator"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "pair-window"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "bin-gate"
+
+[[input]]
+kind = "module"
+name = "window_action"
+ref = "word-fibres.action"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} (x : Fin N → ZMod n × Fin g)
+    (hT : IsSlotLocal (placeMask A x) (T (placeMask A x))) (ξ : HilbertTensorPow H N) :
+    windowOp b B j₀ T z (wordFibre b B x ξ) = wordFibre b B x (T (placeMask A x) ξ)'''
+
+[[input]]
+kind = "module"
+name = "window_support"
+ref = "word-fibres.support"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} : IsBinSupportedOn B A (windowOp b B j₀ T z)'''
+
+[[input]]
+kind = "module"
+name = "window_unitary"
+ref = "word-fibres.unitary"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} (hT : ∀ c, T c ∈ unitary _)
+    (hl : ∀ c, IsSlotLocal c (T c)) (hz : ‖z‖ = 1) : windowOp b B j₀ T z ∈ unitary (𝒟 →L[ℂ] 𝒟)'''
+
+[[input]]
+kind = "module"
+name = "commute_pairs"
+ref = "tensor-slot-extension.commute_pairs"
+type = '''{i j k l : Fin n} (h : i ≠ j) (h' : k ≠ l) (hik : i ≠ k)
+    (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l) (S T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+    Commute (placePair i j h S) (placePair k l h' T)'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "tensor-slot-extension.commute_place"
+type = '''{i j k : Fin n} (h : i ≠ j) (hi : k ≠ i) (hj : k ≠ j)
+    (a : H →L[ℂ] H) (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) : Commute (place k a) (placePair i j h T)'''
+
+[[output]]
+name = "exists"
+type = '''{H 𝒟 J κ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {N m g : ℕ} [NeZero m] (hm : 4 ∣ m)
+    (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod m → CutLetter (Fin N) g J) ℂ 𝒟)
+    {s t : κ → Fin N} (hst : ∀ i, s i ≠ t i)
+    (U : κ → ZMod m × Fin g → ZMod m × Fin g → unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H)) {l : List κ}
+    (hl : l.Pairwise fun i j ↦ s i ≠ s j ∧ s i ≠ t j ∧ t i ≠ s j ∧ t i ≠ t j) :
+    ∃ ℓ₀ ℓ₁ : List (BinGate B 4),
+      (ℓ₀.Pairwise fun G G' ↦ Disjoint (cyclicArc m G.size G.start) (cyclicArc m G'.size G'.start)) ∧
+      (ℓ₁.Pairwise fun G G' ↦ Disjoint (cyclicArc m G.size G.start) (cyclicArc m G'.size G'.start)) ∧
+      ∀ (x : Fin N → ZMod m × Fin g) (ζ : HilbertTensorPow H N),
+        (ℓ₁.map BinGate.op).prod ((ℓ₀.map BinGate.op).prod (wordFibre b B x ζ)) =
+          wordFibre b B x ((l.map fun i ↦ if InPairWindow (x (s i)).1 (x (t i)).1 then
+            placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1).prod ζ)'''
+statement = '''Let $4\mid m$, $m\ge1$, let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{m}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $K$ be a set, $s_i\ne t_i$ in $\upto{N}$ for $i\in K$, and $U_{i,p,p'}$ a unitary on $\HTensor{H}{H}$ \dref{hilbert-tensor} for $i\in K$ and any two places $p,p'\in\Zmod{m}\times\upto{g}$. Let $l$ be a finite list in $K$ such that $\{s_i,t_i\}\cap\{s_j,t_j\}=\emptyset$ for the entries $i,j$ at any two different positions. Then there are two finite lists $\ell_0,\ell_1$ of gates of width $4$ \dref{bin-gate}, each with pairwise disjoint runs \dref{cyclic-arc}, such that
+\[\Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)\iota_x\zeta=\iota_x\Bigl(\prod_{i\in l}G_i\Bigr)\zeta\]
+for all $x\colon\upto{N}\to\Zmod{m}\times\upto{g}$ and $\zeta\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}, with the encoding $\iota_x$ \dref{word-fibre}. Here $G_i=\PairPlace{s_i}{t_i}{(U_{i,x_{s_i},x_{t_i}})}$ \dref{tensor-pair-place} if the bin of $x_{t_i}$ lies in the pair window of the bin of $x_{s_i}$ \dref{pair-window}, and $G_i=\one$ otherwise.'''
+lean = "CftAnyons.exists_pairGateLayers"

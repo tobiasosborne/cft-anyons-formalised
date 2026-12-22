@@ -26,9 +26,6 @@ open scoped DaggerCategory
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
--- The ring-space type synonym and the underlying morphism space occur in the same equations.
-set_option backward.isDefEq.respectTransparency.types false
-
 private theorem cap_pow_central (D D' : (isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] (hc : IsCentralPairing D D') (k : ℕ) :
     letI := tensorPowPairing D D' k
@@ -63,9 +60,8 @@ private theorem bankTransportAt_reference
     (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
     (hK : w.count false = K) (z : Center C) (f : z.1 ⟶ tensorPow D.obj.1 M) :
     bankTransportAt D D' w hM hN hK 0 z f = bankTransport D D' w hM hN hK z f := by
-  simp only [bankTransportAt, LinearMap.comp_apply, LinearEquiv.coe_coe, Nat.zero_div,
-    Nat.zero_mul, Nat.zero_mod, List.take_zero, List.count_nil, Nat.zero_add, Int.natCast_zero,
-    zpow_zero, neg_zero, one_apply_eq_self]
+  simp only [bankTransportAt, Nat.zero_div, Nat.zero_mul, Nat.zero_mod, List.take_zero,
+    List.count_nil, Nat.zero_add, Int.natCast_zero, zpow_zero, neg_zero]
   change bankTransport D D' (w.rotate 0) _ _ _ z f = _
   have ge (v : List Bool) (hv : v = w) (hm : v.length = M) (hn : v.count true = N)
       (hk : v.count false = K) :
@@ -102,10 +98,11 @@ private theorem bankTransportAt_vacancy (D D' : (isUnitary C).FullSubcategory)
   rw [bankTransportAt_reference]
   change detailBend z.1 (tensorPow D.obj.1 N) (tensorPow D K).obj.1 (dualPow D' K).obj.1
     ((g ≫ detailInsertion D.obj.1 i.f w hM hN) ≫ gather D w hM hN hK) = _
-  rw [Category.assoc, detailInsertion_gather D i w hM hN hK, detailBend_vacancy]
+  rw [Category.assoc, detailInsertion_gather D i w hM hN hK]
+  refine (detailBend_vacancy (vacancyPow D i K).f g).trans ?_
   simp only [comp_f, whiskerLeft_f, rightUnitor_hom_f, e, leftUnitor_inv_f, whiskerRight_f, hcap,
     Category.assoc]
-  rfl
+  exact (Category.assoc _ _ _).symm
 
 private theorem isStandard_detailTensor (D D' : (isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (K : ℕ) (p : Puncture C) :

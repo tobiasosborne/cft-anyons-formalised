@@ -1,0 +1,89 @@
+\modulehead{cut-circuit}{A local circuit that spreads, creates, moves and inserts}
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+\begin{statement}
+\textbf{exists.} Let $n,N\ge2$ be even, $m=2n$, $M\ge1$ and $2g'=Mg$. Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$, $j_0\in J$, and $B$, $B'$ Hilbert bases of $D$, $D'$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ and over $\Zmod{m}$ in those of $\upto{2N}$, $g'$, $J$ \dref{cut-letter}. Let a relation
+$\sim$ on the places $\Zmod{m}\times\upto{g'}$ and amplitudes $\alpha_{p,p'}(y)$ be a creation rule \dref{creation-rule}. Thus a label is created only between places $p\sim p'$ (R2),
+and the bins of $p'$ and of the new place then lie in the run of four bins whose first two, the children of one parent bin, contain the bin of $p$ \dref{pair-window} (R1).
+Let $G_{i,p,p'}$ and $K_{i,p,p'}$ be unitaries on $\HTensor{H}{H}$ \dref{hilbert-tensor} for $i<N$ and places $p,p'$. Then there is a local refinement circuit $C$ from $B$ to $B'$ of depth $8$ and width $4$
+\dref{bin-circuit} whose operator \dref{bin-circuit-operator} has the following property. Let $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ be such that for all $c\colon\upto{N}\to\upto{M}$ the child places $x'_i$ of $x_i$ and $c_i$ \dref{child-place} satisfy $x'_i\sim x'_{i+1}$ for every $i$ ($i\pm1$ modulo $N$). Then for all
+$\zeta\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}
+\[C\iota_x\zeta=\sum_{c\colon\upto{N}\to\upto{M}}\ \sum_{y\colon\upto{N}\to\Zmod{m}\times\upto{g'}}M^{-N/2}\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)\ \iota'_{z}\,E_{x',y}\,\SlotFill{e}{b_{j_0}}\,M_{x'}\,\zeta.\]
+Here $\iota_x$, $\iota'_z$ are the encodings for $B$, $B'$ \dref{word-fibre}, $z_{2i}=x'_i$ and $z_{2i+1}=y_i$ \dref{interleave}, $e(i)=2i$ \dref{even-label}, $\SlotFill{e}{b_{j_0}}$ is \dref{tensor-slot-filling},
+\[ E_{x',y}=\prod_{i<N}\PairPlace{2i}{2i+1}{(K_{i,x'_i,y_i})},\qquad M_{x'}=\prod_{i\text{ odd}}\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})}\prod_{i\text{ even}}\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})} \]
+\dref{tensor-pair-place}, with the factors of each product in increasing order of $i$ from left to right.
+\end{statement}
+
+\begin{proof}
+For $i\in\upto{N}$ the indices $i\pm1$ are taken modulo $N$. Let $P'=\Zmod{m}\times\upto{g'}$ be the finite set of the fine places; the first component of a place is its bin. Products over a list are in the order of the list from left to right, and products over a set of labels in increasing order of the labels from left to right. For a list $\ell$ of gates let $\Pi(\ell)$ be the product of its operators.
+Let $F=\SlotFill{e}{b_{j_0}}\colon\HTensorPow{H}{N}\to\HTensorPow{H}{2N}$; $b_{j_0}$ is a unit vector. For $f\colon\upto{N}\to J$ let $b_f=b_{f_0}\otimes\dots\otimes b_{f_{N-1}}$, and likewise for $\upto{2N}$. For $f\colon\upto{N}\to J$ let $\hat f\colon\upto{2N}\to J$ with $\hat f_{2i}=f_i$ and $\hat f_{2i+1}=j_0$
+\dref{odd-label}. $M^{-N/2}$ is $(\sqrt M)^{-N}$.
+
+\step{1}{1} $4\mid m$. For $i\in\upto{N}$, $i-1\ne i$. If $i,h\in\upto{N}$ are both even or both odd and $i\ne h$, then $\{i-1,i\}\cap\{h-1,h\}=\emptyset$.
+\pf $m=2n$ and $n$ is even. If $i-1=i$ modulo $N$, then $N$ divides $1$, but $N\ge2$. The number $N$ is even, so $i-1$ modulo $N$ has the other parity than $i$; for $i=0$ it is $N-1$. So $i\ne h-1$ and $i-1\ne h$. As $i\ne h$, also $i-1\ne h-1$.
+
+\step{1}{2} Let $V\colon D\to D'$ be the spread isometry for $e$ \dref{spread-operator}. With the spread matrix \dref{spread-matrix} for every parent it is a product of parent isometries as \dref{bin-circuit} asks: the columns of the matrix are orthonormal, and $\ip{B'_{w'}}{VB_w}$ is the product over the parents $p$ of the entries for
+$w_p$ and $(w'_{2p},w'_{2p+1})$.
+\pf $e\colon\upto{N}\to\upto{2N}$ is injective, and $\upto{2N}$ is finite. This is \mref{spread-isometry.columns} and \mref{spread-isometry.matrix}.
+
+\step{1}{3} There are lists $\ell^1_0,\ell^1_1$ of gates of width $4$ on the ring of $m$ bins with the basis $B'$, each with pairwise disjoint runs, such that for all $q\colon\upto{N}\to P'$ with $q_i\sim q_{i+1}$ for all $i$ and all $f\colon\upto{N}\to J$
+\[ \Pi(\ell^1_1)\Pi(\ell^1_0)B'_w=\sum_{y\colon\upto{N}\to P'}\prod_{i<N}\alpha_{q_i,q_{i+1}}(y_i)B'_{w^y}, \]
+where $w$ has the label $2i$ at $q_i$ with the letter $f_i$ and no label $2i+1$ \dref{partial-placement-word}, and $w^y$ is the placed word \dref{placed-word} of the interleaving of $q$ and $y$ and of $\hat f$.
+\pf \mref{creation-layers.exists} with $g'$ for $g$ and the basis $B'$, by $\langle1\rangle1$ and $N\ge1$.
+In these layers the label $2i+1$ is created by the one run of four bins whose first two bins contain the bin of $q_i$ (R1), and only if $q_i\sim q_{i+1}$ (R2).
+
+\step{1}{4} There are lists $\ell^2_0,\ell^2_1$, $\ell^3_0,\ell^3_1$ and $\ell^4_0,\ell^4_1$ of gates as in $\langle1\rangle3$, each with pairwise disjoint runs, such that for all $z\colon\upto{2N}\to P'$
+\[ \Pi(\ell^2_1)\Pi(\ell^2_0)\iota'_z=\iota'_z\prod_{i\text{ even}}G'_i,\qquad \Pi(\ell^3_1)\Pi(\ell^3_0)\iota'_z=\iota'_z\prod_{i\text{ odd}}G'_i,\qquad \Pi(\ell^4_1)\Pi(\ell^4_0)\iota'_z=\iota'_z\prod_{i<N}K'_i. \]
+Here $G'_i=\PairPlace{2(i-1)}{2i}{(G_{i,z_{2(i-1)},z_{2i}})}$ if the bin of $z_{2i}$ lies in the pair window of the bin of $z_{2(i-1)}$ \dref{pair-window}, and $G'_i=\one$ otherwise. $K'_i=\PairPlace{2i}{2i+1}{(K_{i,z_{2i},z_{2i+1}})}$ if the bin of $z_{2i+1}$ lies in the pair window of the bin of $z_{2i}$, and $K'_i=\one$ otherwise.
+Each of these gates is run by the one run whose first two bins contain the bin of its first label, $2(i-1)$ for $G'_i$ and $2i$ for $K'_i$ (R1).
+\pf Use \mref{pair-gate-layers.exists} three times, with $2N$ labels, $g'$ for $g$, the basis $B'$, and $4\mid m$ by $\langle1\rangle1$. First, the set $\upto{N}$, the pairs $(2(i-1),2i)$, whose entries are different by $\langle1\rangle1$ and because $e$ is injective, the unitaries $G_{i,p,p'}$, and the list of the even $i$ in increasing order. By
+$\langle1\rangle1$ and because $e$ is injective, the pairs of two different entries are disjoint, and no $i$ occurs twice. Second, the same with the list of the odd $i$. Third, the set $\upto{N}$, the pairs $(2i,2i+1)$, the unitaries $K_{i,p,p'}$, and the list of all $i$ in increasing order. Here $2i\ne2i+1$, and
+$\{2i,2i+1\}\cap\{2h,2h+1\}=\emptyset$ for $i\ne h$, because $i$ is the integral part of half of either element.
+
+For $N=2$ the first list has the entry $i=0$ only, with the pair of labels $(2,0)$, and the second list the entry $i=1$ only, with the pair $(0,2)$. The two pairs have the same labels, but they are in different lists, and the hypothesis of \mref{pair-gate-layers.exists} concerns one list at a time.
+
+\step{1}{5} Let $C$ consist of $V$ with the spread matrix for every parent, and of the eight layers $\ell^1_0,\ell^1_1,\ell^2_0,\ell^2_1,\ell^3_0,\ell^3_1,\ell^4_0,\ell^4_1$ in this order. This is a local refinement circuit from $B$ to $B'$ of depth $8$ and width $4$, and its operator is
+\[ C=\Pi(\ell^4_1)\Pi(\ell^4_0)\,\Pi(\ell^3_1)\Pi(\ell^3_0)\,\Pi(\ell^2_1)\Pi(\ell^2_0)\,\Pi(\ell^1_1)\Pi(\ell^1_0)\,V. \]
+It does not depend on $x$ and $\zeta$.
+\pf $\langle1\rangle2$, $\langle1\rangle3$ and $\langle1\rangle4$ give what \dref{bin-circuit} asks. The formula is \dref{bin-circuit-operator}: the first layer acts first.
+
+\step{1}{6} From here on let $x$ satisfy the hypothesis of the claim. For $c\colon\upto{N}\to\upto{M}$ let $x'_i$ be the child place of $x_i$ and $c_i$, for $y\colon\upto{N}\to P'$ let $z$ be the interleaving of $x'$ and $y$, and let $\lambda_{c,y}=M^{-N/2}\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)$. Then for all $\zeta\in\HTensorPow{H}{N}$
+\[ \Pi(\ell^1_1)\Pi(\ell^1_0)V\iota_x\zeta=\sum_{c,y}\lambda_{c,y}\,\iota'_zF\zeta. \]
+
+\step{2}{1} Let $f\colon\upto{N}\to J$. Then $V\iota_xb_f=M^{-N/2}\sum_cB'_{w^c}$, where $w^c$ has the label $2i$ at $x'_i$ with the letter $f_i$ and no label $2i+1$.
+\pf $\iota_xb_f$ is the basis vector of the placed word of $x$ and $f$ \dref{word-fibre}. Use \mref{spread-isometry.action} for the injection $e$ and the letters $\hat f$, for which $\hat f_{e(i)}=f_i$. The word there has the label $e(i)=2i$ at $x'_i$ and no other label, and the other labels of $\upto{2N}$ are the $2i+1$.
+
+\step{2}{2} Let $f\colon\upto{N}\to J$ and $c\colon\upto{N}\to\upto{M}$. Then $\Pi(\ell^1_1)\Pi(\ell^1_0)B'_{w^c}=\sum_y\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)\,B'_{w^{c,y}}$, where $w^{c,y}$ is the placed word of $z$ and $\hat f$.
+\pf By hypothesis $x'_i\sim x'_{i+1}$ for all $i$. So $\langle1\rangle3$ applies to $q=x'$ and $f$.
+
+\step{2}{3} $B'_{w^{c,y}}=\iota'_zFb_f$.
+\pf By \dref{tensor-slot-filling} $Fb_f$ is the product vector with $b_{f_i}$ in the slot $2i$ and $b_{j_0}$ in every slot outside the image of $e$, that is, in the slots $2i+1$. This is $b_{\hat f}$. By \dref{word-fibre} $\iota'_zb_{\hat f}$ is the basis vector of the placed word of $z$ and $\hat f$.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$ the claim holds for $\zeta=b_f$, $f\colon\upto{N}\to J$. These vectors are a Hilbert basis of $\HTensorPow{H}{N}$ \dref{hilbert-tensor-power-basis}, both sides are bounded and linear in $\zeta$, and the sums are finite, because $\upto{M}$ and $P'$ are finite.
+
+\step{1}{7} For all $c$, $y$ and $\zeta$, $\Pi(\ell^3_1)\Pi(\ell^3_0)\Pi(\ell^2_1)\Pi(\ell^2_0)\iota'_zF\zeta=\iota'_zFM_{x'}\zeta$.
+
+\step{2}{1} For $z$ as in $\langle1\rangle6$ and every $i\in\upto{N}$ the operator $G'_i$ of $\langle1\rangle4$ is $\PairPlace{2(i-1)}{2i}{(G_{i,x'_{i-1},x'_i})}$.
+\pf $z_{2(i-1)}=x'_{i-1}$ and $z_{2i}=x'_i$ \dref{interleave}. The hypothesis for $i-1$ in place of $i$ is $x'_{i-1}\sim x'_i$. By \dref{creation-rule} the bin of $x'_i$ lies in the pair window of the bin of $x'_{i-1}$. For $N=2$ this uses $x'_1\sim x'_0$ for $i=0$ and $x'_0\sim x'_1$ for $i=1$, and both are in the hypothesis.
+
+\step{2}{2} $\prod_{i\text{ odd}}G'_i\prod_{i\text{ even}}G'_i=\SlotExt{e}{M_{x'}}$ \dref{tensor-slot-extension}.
+\pf By \mref{tensor-slot-extension.pair} $\PairPlace{2(i-1)}{2i}{(G_{i,x'_{i-1},x'_i})}$ is the image of $\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})}$ under $T\mapsto\SlotExt{e}{T}$. This map is multiplicative and unital. The order of the factors is the one in $M_{x'}$.
+
+\qedstep{2}
+\pf Apply $\langle1\rangle4$ first to the vector $F\zeta$ and then to $\prod_{i\text{ even}}G'_iF\zeta$. The left side is
+\[ \iota'_z\prod_{i\text{ odd}}G'_i\prod_{i\text{ even}}G'_iF\zeta. \]
+By $\langle2\rangle2$ this is $\iota'_z\SlotExt{e}{M_{x'}}F\zeta$, and $\SlotExt{e}{M_{x'}}F=FM_{x'}$ by \mref{tensor-slot-extension.fill}.
+
+\step{1}{8} For all $c$, $y$ and $\eta\in\HTensorPow{H}{2N}$, $\lambda_{c,y}\Pi(\ell^4_1)\Pi(\ell^4_0)\iota'_z\eta=\lambda_{c,y}\iota'_zE_{x',y}\eta$.
+\pf If $\lambda_{c,y}=0$, both sides are $0$. Otherwise $\alpha_{x'_i,x'_{i+1}}(y_i)\ne0$ for every $i<N$. As $x'_i\sim x'_{i+1}$, the last condition of \dref{creation-rule} says that the bin of $y_i$ lies in the pair window of the bin of $x'_i$. As $z_{2i}=x'_i$ and $z_{2i+1}=y_i$, $K'_i=\PairPlace{2i}{2i+1}{(K_{i,x'_i,y_i})}$ for every $i$, and
+$\prod_iK'_i=E_{x',y}$. Use $\langle1\rangle4$.
+
+\qedstep{1}
+\pf Let $x$ be as in the claim and $\zeta\in\HTensorPow{H}{N}$. All operators are linear and the sums are finite. By $\langle1\rangle5$, $\langle1\rangle6$, $\langle1\rangle7$, and $\langle1\rangle8$ with $\eta=FM_{x'}\zeta$,
+\[ C\iota_x\zeta=\sum_{c,y}\lambda_{c,y}\Pi(\ell^4_1)\Pi(\ell^4_0)\iota'_zFM_{x'}\zeta=\sum_{c,y}\lambda_{c,y}\,\iota'_zE_{x',y}FM_{x'}\zeta. \]
+The operators of different layers were not exchanged. If $g=0$, there are no places $x$, because $N\ge1$, and the property holds for the circuit of $\langle1\rangle5$.
+\end{proof}
+\begin{remark}
+Nothing is claimed for places $x$ with a choice $c$ for which $x'_i\sim x'_{i+1}$ fails for some $i$.
+\end{remark}

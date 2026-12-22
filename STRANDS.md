@@ -408,6 +408,22 @@ hypotheses, examples, site. Lean runs in ten worker slots instead of six and up 
 about nets with the properties `split`, `spatial` and `rigid`; that the nets of L94 have them is on paper only. So L94 stays "part" in the roadmap when the star is
 verified, until the three bridges (items bridge-split, bridge-spatial, bridge-rigid) are modules. `child-place` and the three spread definitions: accepted.
 
+18:32: ruling (advisor), `spatial` is weakened. `HasSpatialArcFamilies` replaces `HasSpatialArcRepresentations` in `reference-vacuum-copy`,
+`moving-vacuum-data-exists`, `cyclic-vector-code-exists` and `rational-vacuum-net`. It follows on paper from Haag duality, split and separability, without type III
+(`modules/free-field-net/proposal.md` §4, found by the tranche examples); a module proves it, then the field goes. The ultralocal Bose net may be built as a non-trivial
+example once its independent check is positive. It is an example for the hypotheses, not a conformal field theory.
+
+18:36: rulings and the merge gate (advisor). (1) `spatial` leaves the star altogether: for a pasted family the split and the local implementers do its work
+(tranche hypotheses, module `pasted-criterion`). This replaces the ruling on `HasSpatialArcFamilies`. `tomita` goes when `tensor-commutation` is on main. Then the
+star assumes `split` and `rigid` in conclusion form and nothing else beyond L94. (2) On paper the Virasoro nets with c < 1 satisfy every field
+(`audits/2026-12-22-hypotheses-on-a-known-net.md`, reviewed by Sol); `rigid` rests there on one literature proof, KLM Proposition 56. (3) The Lean gate
+runs in the worktree of the branch, on exactly the tree that is merged, and most of the building happens before the lock. No check is dropped.
+
+- (18:52) `split`: becomes `HasSplitProperty` once split-arc-algebras and spatial-split-from-split-property are verified. hypotheses does
+  their review, Lean and statement check, star keeps the wording. `rigid`: becomes `HasChargeCancellation` once
+  rigidity-from-charge-cancellation is verified. No bridge from the index and no light translations module for now
+  (modules/uniform-inverse/bridges.md §4). Possible later, not started: split-from-one-pair, two-interval-rigidity.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |

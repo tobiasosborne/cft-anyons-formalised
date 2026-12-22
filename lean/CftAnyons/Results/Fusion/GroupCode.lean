@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.GroupCode
 public import CftAnyons.Defs.MarkWave
 public import CftAnyons.Defs.UnitSite
+import CftAnyons.Defs.UnitaryFusion.UnitTrace
 public import CftAnyons.Results.Carrier.NeutralRingSchedule
 
 /-!
@@ -45,16 +46,6 @@ section Isometry
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
-
-/-- The trace for the unit puncture is the identity, since its solution of the conjugate equations
-is normalised. A copy of the private lemma of the same name in `Results/Fusion/BankEmbedding.lean`,
-which this module does not import. -/
-private theorem trace_unitPairing (f : 𝟙_ C ⟶ 𝟙_ C) :
-    @trace C _ _ _ (𝟙_ C) (𝟙_ C) exactPairingUnit f = f := by
-  change (ρ_ (𝟙_ C)).hom† ≫ (𝟙_ C) ◁ f ≫ (ρ_ (𝟙_ C)).hom = f
-  have h : (ρ_ (𝟙_ C)).hom = (λ_ (𝟙_ C)).hom := by monoidal
-  rw [h, DaggerCategory.dagger_leftUnitor_hom, leftUnitor_naturality]
-  simp
 
 /-- Orthonormal copies of the unit are orthonormal vectors of the neutral ring space. -/
 private theorem inner_unitCopies {Y : C} {M : ℕ} {ι : Type*} [DecidableEq ι]

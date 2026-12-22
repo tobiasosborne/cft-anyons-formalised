@@ -8,6 +8,7 @@ module
 public import CftAnyons.Results.Fusion.BankCutIndependence
 public import CftAnyons.Results.Fusion.NaturalFamilyRules
 public import CftAnyons.Results.Fusion.SphericalTrace
+import CftAnyons.Defs.UnitaryFusion.UnitTrace
 
 /-! # Embedding of natural families across a periodic bank -/
 
@@ -19,9 +20,6 @@ namespace CategoryTheory.Center
 
 open MonoidalCategory ExactPairing Preadditive MonoidalPreadditive Limits
 open scoped DaggerCategory InnerProductSpace
-
--- Rewrites pass between the ring-space type synonym and the underlying morphism space.
-set_option backward.isDefEq.respectTransparency.types false
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -272,9 +270,8 @@ private theorem split_sitePair (D D' : (isUnitary C).FullSubcategory)
     intro hz
     apply hj
     apply DaggerCategory.comp_dagger_eq_zero_iff.mp
-    calc
-      j.hom.f ≫ j.hom.f† = c • 𝟙 (𝟙_ C) := (unitScalar_smul_id _).symm
-      _ = 0 := by rw [hz, zero_smul]
+    have h0 : c • 𝟙 (𝟙_ C) = 0 := by rw [hz, zero_smul]
+    exact (unitScalar_smul_id _).symm.trans h0
   refine ⟨j, c⁻¹ • j†, ?_⟩
   ext
   change j.hom.f ≫ (c⁻¹ • j.hom.f†) = 𝟙 _
@@ -357,13 +354,6 @@ theorem bankEmbedding_injective
 
 section Neutral
 
-private theorem trace_unitPairing (f : 𝟙_ C ⟶ 𝟙_ C) :
-    @trace C _ _ _ (𝟙_ C) (𝟙_ C) exactPairingUnit f = f := by
-  change (ρ_ (𝟙_ C)).hom† ≫ (𝟙_ C) ◁ f ≫ (ρ_ (𝟙_ C)).hom = f
-  have h : (ρ_ (𝟙_ C)).hom = (λ_ (𝟙_ C)).hom := by monoidal
-  rw [h, DaggerCategory.dagger_leftUnitor_hom, leftUnitor_naturality]
-  simp
-
 local notation "unitP" => (Puncture.unit (C := C))
 
 private theorem exists_neutralBasis (p : Puncture C) :
@@ -411,8 +401,9 @@ private theorem inner_neutralPrecomp {Y : C} {n : ℕ} (p : Puncture C)
   erw [ringSpace_inner, ringSpace_inner]
   apply congrArg unitScalar
   calc
-    _ = trace (unitP).obj.obj.1 (unitP).dual ((g ≫ f†) ≫ v.hom.f†) := by
-      rw [DaggerCategory.dagger_comp, Category.assoc]
+    _ = trace (unitP).obj.obj.1 (unitP).dual ((g ≫ f†) ≫ v.hom.f†) :=
+      congrArg (trace (unitP).obj.obj.1 (unitP).dual)
+        ((congrArg (g ≫ ·) (DaggerCategory.dagger_comp _ _)).trans (Category.assoc _ _ _).symm)
     _ = trace p.obj.obj.1 p.dual (v.hom.f† ≫ (g ≫ f†)) :=
       trace_comp_comm v.hom.f† (g ≫ f†)
     _ = _ := congrArg (trace p.obj.obj.1 p.dual) (Category.assoc _ _ _).symm
@@ -476,8 +467,8 @@ private theorem exists_neutralBlock {Y : C} {n : ℕ} (p : Puncture C)
     erw [L.adjoint_inner_right, PiLp.inner_apply, hL, sum_inner]
     exact Finset.sum_congr rfl fun i _ ↦ by
       rw [hJ]
-      simpa only [RCLike.star_def, inner_conj_symm] using
-        (congrArg star (inner_neutralPrecomp p (v i) f (g i))).symm
+      exact (inner_conj_symm _ _).symm.trans
+        ((congrArg star (inner_neutralPrecomp p (v i) f (g i))).symm.trans (inner_conj_symm _ _))
   have hLn (g : PiLp 2 (fun _ : Fin d ↦ H)) : ‖L g‖ = ‖g‖ :=
     (L.norm_map_iff_adjoint_comp_self).mpr (by rw [hadj]; exact hJL) g
   have hJb : ‖J‖ ≤ 1 := by
@@ -533,7 +524,8 @@ theorem neutralProjection_surjective (Y : C) (n : ℕ) :
       have he := (neutralBasis_expand (v q) (hspan q) (v p i ≫ h)).symm
       change (v p i).hom.f ≫ h.hom.f = ∑ j, unitScalar
         (((v p i).hom.f ≫ h.hom.f) ≫ ((v q j).hom.f)†) • (v q j).hom.f at he
-      simpa only [c, Category.assoc] using he
+      exact he.trans (Finset.sum_congr rfl fun j _ ↦
+        congrArg (fun x ↦ unitScalar x • (v q j).hom.f) (Category.assoc _ _ _))
     have hback (j) :
         h.hom.f ≫ ((v q j).hom.f)† = ∑ i, c i j • ((v p i).hom.f)† := by
       have hh := congrArg DaggerCategory.dagger
@@ -541,8 +533,13 @@ theorem neutralProjection_surjective (Y : C) (n : ℕ) :
       change (∑ i, unitScalar (((v q j).hom.f ≫ h.hom.f†) ≫ ((v p i).hom.f)†) •
         (v p i).hom.f)† = ((v q j).hom.f ≫ h.hom.f†)† at hh
       simp only [DaggerCategory.dagger_sum, DaggerLinear.dagger_smul, ← unitScalar_dagger] at hh
-      simpa only [DaggerCategory.dagger_comp, DaggerCategory.dagger_dagger, Category.assoc, c]
-        using hh.symm
+      have e : ((v q j).hom.f ≫ h.hom.f†)† = h.hom.f ≫ ((v q j).hom.f)† :=
+        (DaggerCategory.dagger_comp _ _).trans
+          (congrArg (· ≫ ((v q j).hom.f)†) (DaggerCategory.dagger_dagger _))
+      exact (e.symm.trans hh.symm).trans (Finset.sum_congr rfl fun i _ ↦
+        congrArg (fun x ↦ unitScalar x • ((v p i).hom.f)†)
+          ((DaggerCategory.dagger_comp _ _).trans
+            (congrArg₂ (· ≫ ·) (DaggerCategory.dagger_dagger _) e)))
     erw [happ p (h.hom.f ≫ f), happ q f]
     change (∑ i, ((v p i).hom.f)† ≫ A ((v p i).hom.f ≫ h.hom.f ≫ f)) =
       h.hom.f ≫ ∑ j, ((v q j).hom.f)† ≫ A ((v q j).hom.f ≫ f)

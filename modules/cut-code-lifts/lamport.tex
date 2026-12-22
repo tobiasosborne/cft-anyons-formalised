@@ -1,0 +1,148 @@
+\modulehead{cut-code-lifts}{Exact local lifts of the local observables to the cut code}
+\begin{statement}
+\textbf{exists.} Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with isometries $\MovVac{k}{x}$
+\dref{moving-vacuum}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths
+$\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $A$ be strongly additive \dref{circle-net-strongly-additive}, and $I$ a proper arc \dref{proper-circle-arc}
+compactly inside the proper arc $K$ \dref{compactly-inside}. Then there is $k_0$ such that for all $k\ge k_0$ and $n=8\cdot2^k$ there is a run of $r$ bins from $j$,
+$j\in\Zmod{n}$, $0<r<n$, whose cell arc \dref{cell-arc} is compactly inside $K$, with the following property. Let $g\in\NN$, $(b_h)_{h\in J}$ a Hilbert basis of $H$, and
+$B$ a Hilbert basis of $D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}. Then there is $\Lambda\colon A(I)\to\BH{D}$
+such that for all $a\in A(I)$: $\Lambda(a)$ is supported on the bins of the run \dref{bin-support}, \dref{cyclic-arc}, $\norm{\Lambda(a)}\le\norm{a}$,
+$\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
+\[\Lambda(a)\,\kappa_x\MovVac{k}{x}=\kappa_x\MovVac{k}{x}\,a\]
+for all $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$, where $\kappa_x$ is the moving fibre for the rotations \dref{moving-fibre},
+\dref{circle-rotation} and places are read as points of $\Circ$ \dref{grid-point}.
+\end{statement}
+
+\begin{proof}
+Let $H$ be the Hilbert space of $A$, $\Omega$ its vacuum, and let $m,q,W,\dots$ be the entries of the data \dref{moving-vacuum-data}. Let $\rho_k=1/(16\,q\,2^k)$ be the
+cut radius \dref{cut-radius}. For a fixed $k$ labels in $\upto{N_k}$ are added modulo $N_k$. A configuration of stage $k$ is a map $p\colon\upto{N_k}\to\Circ$. For
+$y\in\RR^{N_k}$ and a label $i$ let $E_i(y)$ be the set of the points $\TurnPt{s}$ with $y_i-\rho_k<s<\NextCut{y}{i}+\rho_k$ \dref{next-cut}, \dref{circle-turn-point};
+call it the enlarged cell of $i$.
+
+\step{1}{1} The index set of every Hilbert basis of $H$ is nonempty, and $N_k\ge2$ for every $k$.
+\pf $\Omega\in H$ has norm one \dref{circle-net}, so $H\ne0$. The closed span of an empty family is $0$, so it is not a Hilbert basis of $H$. The number $m\ge1$ is even
+\dref{moving-vacuum-data}, so $m\ge2$, and $N_k=2^km\ge m$ \dref{cut-count}.
+
+\step{1}{2} Let $N\in\NN$, let $u_l,u'_l$, $l\in\upto{N}$, be unitaries of $H$, let $U=\PlaceAll{(u_l)_l}$ and $U'=\PlaceAll{(u'_l)_l}$ \dref{tensor-place-all}, and let
+$T$ be a bounded operator on $\HTensorPow{H}{N}$. Then (a) $U$ is unitary. (b) $U\Place{l}{v}\adj{U}=\Place{l}{(u_lv\adj{u_l})}$ for every $l$ and every bounded $v$ on
+$H$. (c) If $T$ commutes with $\Place{l}{v}$ for one label $l$ and all bounded $v$, then $UT\adj{U}$ commutes with $\Place{l}{v}$ for the same $l$ and all bounded $v$.
+(d) If for every $l$ with $u_l\ne u'_l$ the operator $T$ commutes with $\Place{l}{v}$ for all bounded $v$, then $UT\adj{U}=U'T\adj{{U'}}$.
+
+\step{2}{1} (a) and (b) hold.
+\pf $v\mapsto\Place{l}{v}$ is a unital $*$-homomorphism \dref{tensor-place}, so every $\Place{l}{{u_l}}$ is unitary, and $U$ is the product of these
+\dref{tensor-place-all}. $U\Place{l}{v}$ and $\Place{l}{(u_lv\adj{u_l})}U$ both take $h_0\otimes\dots\otimes h_{N-1}$ to the product vector with $u_ih_i$ in the slots
+$i\ne l$ and $u_lvh_l$ in the slot $l$. The span of the product vectors is dense \dref{hilbert-tensor-power}, so the two operators are equal. Multiply by $\adj{U}$ from
+the right.
+
+\step{2}{2} (c) holds.
+\pf Let $v'=\adj{u_l}vu_l$. By (b) $\Place{l}{v}=U\Place{l}{v'}\adj{U}$. $T$ commutes with $\Place{l}{v'}$. Conjugation with $U$ is multiplicative, so $UT\adj{U}$
+commutes with $U\Place{l}{v'}\adj{U}$.
+
+\step{2}{3} (d) holds.
+\pf Let $z_l=\adj{{u'_l}}u_l$ and $Z=\PlaceAll{(z_l)_l}$. As $u'_lz_l=u_l$, the operators $U$ and $U'Z$ agree on product vectors \dref{tensor-place-all}, so $U=U'Z$. $T$
+commutes with every $\Place{l}{{z_l}}$: if $u_l\ne u'_l$ by assumption, and if $u_l=u'_l$ because $z_l=\one$ and $\Place{l}{\one}=\one$. So $T$ commutes with their
+product $Z$. $Z$ is unitary by (a). Hence $UT\adj{U}=U'ZT\adj{Z}\adj{{U'}}=U'TZ\adj{Z}\adj{{U'}}=U'T\adj{{U'}}$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{3} Let $k\in\NN$ and let $p$ be a configuration of stage $k$ with $F_k(p)\ne0$. Then there are $y\in\RR^{N_k}$ and a family $\pi$ of maps
+$\pi_G\colon\BH{H}\to\BH{\HTensorPow{H}{N_k}}$, $G$ a proper arc, such that (a) $y_i$ has the class $p_i$ in $\Circ$ for all $i$; (b) $y$ with the constant radius
+$\rho_k$ are circle cuts \dref{circle-cuts}; (c) $\NextCut{y}{i}-y_i<\tfrac5{64}2^{-k}$ for all $i$; (d) $\pi$ is a pasted representation for $y$, the constant radius
+$\rho_k$ and the unitaries $W_{k,p_i}$ \dref{pasted-representation}; (e) $\MovVac{k}{p}$ is a vacuum intertwiner of $\pi$ \dref{vacuum-intertwiner}.
+\pf Let $s$ be a real number with class $p_0$. By \mref{moving-vacuum.lifts} for the configurations $p$ and $p$, which is possible since $\norm{p_i-p_i}=0\le\rho_{k+1}$,
+there is $y$ with (a), (b) and (c). By (a), (b) and \mref{moving-vacuum.intertwines}, for which $A$ is strongly additive, there is $\pi$ with (d), and (e) holds for it.
+
+\step{1}{4} Let $y\in\RR^{N_k}$ satisfy (b) and (c) of $\langle1\rangle3$, let $n=8\cdot2^k$, $i$ a label, $t\in\{y_i,\NextCut{y}{i}\}$ and
+$y_i-\rho_k<s<\NextCut{y}{i}+\rho_k$. Then $\abs{s-t}<2/n$.
+\pf Let $d=\NextCut{y}{i}-y_i$. By (b) $y_i+\rho_k<\NextCut{y}{i}-\rho_k$, so $d>0$. Both $t$ and $s$ lie in the interval from $y_i-\rho_k$ to $\NextCut{y}{i}+\rho_k$,
+and $t$ has distance at most $d+\rho_k$ from either end. So $\abs{s-t}<d+\rho_k$. As $q\ge1$, $\rho_k\le\tfrac1{16}2^{-k}=\tfrac4{64}2^{-k}$. By (c)
+$d+\rho_k<\tfrac9{64}2^{-k}<\tfrac{16}{64}2^{-k}=2/n$.
+
+\step{1}{5} Let $y\in\RR^{N_k}$ satisfy (a) of $\langle1\rangle3$ for $p$. Then $\NextCut{y}{i}$ has the class $p_{i+1}$ in $\Circ$ for every label $i$.
+\pf If $i+1<N_k$, then $\NextCut{y}{i}=y_{i+1}$ \dref{next-cut}. For the last label $i=N_k-1$ the next label is $i+1=0$ modulo $N_k$, and $\NextCut{y}{i}=y_0+1$ is the
+lift of the cut $0$ one turn further. It has the class of $y_0$, which is $p_0$.
+
+\step{1}{6} Let $n\ge1$, $j\in\Zmod{n}$, $0<r<n$, $C=\CellArc{n}{r}{j}$ \dref{cell-arc}, and let $S\subseteq\Zmod{n}$ be the set of the $r$ bins of the run from $j$
+\dref{cyclic-arc}. Let $(i,o)\in\Zmod{n}\times\upto{g}$ be a place and $t$ a real number whose class is the point of this place \dref{grid-point}. If $\TurnPt{t}\in C$,
+then $i\in S$.
+\pf There is an integer $z$ with $t=i_0/n+o/(ng)+z$, where $i_0\in\{0,\dots,n-1\}$ is the representative of $i$. Here $g\ge1$, since $o\in\upto{g}$, and $0\le o\le g-1$,
+so $0\le o/(ng)<1/n$. As $\TurnPt{t}=\TurnPt{t-z}$ \dref{circle-turn-point} and $i_0/n\le t-z<(i_0+1)/n$, the point $\TurnPt{t}$ lies in the bin of $i$ \dref{cell-bin}.
+$C$ is the interior of the union of the bins of the cells in $S$ \dref{cell-arc}, so $\TurnPt{t}$ lies in the bin of a cell $i'\in S$. The bins partition the circle
+\dref{cell-bin}, so $i=i'\in S$.
+
+\step{1}{7} There is $k_0\in\NN$ such that for all $k\ge k_0$ and $n=8\cdot2^k$ there are $j\in\Zmod{n}$ and $0<r<n$ such that $C=\CellArc{n}{r}{j}$ is compactly inside
+$K$, and $\TurnPt{t}\in C$ for all reals $s,t$ with $\abs{s-t}<2/n$ and $\TurnPt{s}\in I$.
+\pf By \mref{run-collar.exists} for $I$ and $K$ there is $n_0$ such that for all $n\ge n_0$, $n\ge1$, there are such $j$ and $r$; the last claim is the contraposition of
+the last claim there. Let $k_0=n_0$. If $k\ge k_0$, then $8\cdot2^k\ge k\ge n_0$.
+
+From now on fix $k_0$ as in $\langle1\rangle7$, $k\ge k_0$, $n=8\cdot2^k$, and $j$, $r$, $C$ as in $\langle1\rangle7$. Let $S$ be the set of the bins of this run
+\dref{cyclic-arc} and $N=N_k$. For every configuration $p$ of stage $k$ with $F_k(p)\ne0$ fix one $y$ and one $\pi$ as in $\langle1\rangle3$, written $y^p$ and $\pi^p$.
+All this is chosen before $g$, the bases and $D$.
+
+\step{1}{8} Let $p$ be a configuration with $F_k(p)\ne0$, let $i$ be a label such that $I$ meets $E_i(y^p)$, and let $t\in\{y^p_i,\NextCut{{(y^p)}}{i}\}$. Then
+$\TurnPt{t}\in C$.
+\pf There is a point $\TurnPt{s}\in I$ with $y^p_i-\rho_k<s<\NextCut{{(y^p)}}{i}+\rho_k$. By $\langle1\rangle4$ $\abs{s-t}<2/n$. Apply $\langle1\rangle7$.
+
+\step{1}{9} Let $g\in\NN$, $(b_h)_{h\in J}$ a Hilbert basis of $H$ and $B$ a Hilbert basis of $D$ as in the statement. Then there is $\Lambda\colon A(I)\to\BH{D}$ with
+the claimed properties for the run $j$, $r$.
+
+For a placement $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ let $p(x)$ be the configuration of the points of the places $x_l$ \dref{grid-point}, and let $Q$ be the set of
+the placements $x$ with $F_k(p(x))\ne0$. For every placement $x$ let $U_x=\PlaceAll{(R(-p(x)_l))_l}$ \dref{circle-rotation}. The operators $R(-p(x)_l)$ are unitary, and
+$\kappa_x=\iota_xU_x$ with the encoding $\iota_x$ \dref{moving-fibre}, \dref{word-fibre}. For $x\in Q$ and $a\in A(I)$ let $P_x(a)=U_x\,\pi^{p(x)}_I(a)\,\adj{U_x}$.
+
+\step{2}{1} $\norm{P_x(a)}\le\norm{a}$ and $\adj{P_x(a)}=P_x(\adj{a})$ for $x\in Q$ and $a\in A(I)$.
+\pf Let $\pi=\pi^{p(x)}$. By \dref{pasted-representation} $\pi$ is a locally normal family for $A$ on all proper arcs. So $\pi_I(\one)=\one$, and $\pi_I$ is additive,
+complex-linear, multiplicative and adjoint-preserving on the von Neumann algebra $A(I)$. This gives the second claim. For the first let $\beta=\norm{a}$. The operator
+$\beta^2\one-\adj{a}a\in A(I)$ is positive. Its positive square root $w$ is a norm limit of polynomials in it, so $w\in A(I)$. Hence
+$\beta^2\one-\adj{\pi_I(a)}\pi_I(a)=\pi_I(\adj{w}w)=\adj{\pi_I(w)}\pi_I(w)\ge0$, so $\norm{\pi_I(a)\zeta}^2\le\beta^2\norm{\zeta}^2$ for every
+$\zeta\in\HTensorPow{H}{N}$. So $\norm{\pi_I(a)}\le\norm{a}$. $U_x$ is unitary by $\langle1\rangle2$(a), so $\norm{P_x(a)}=\norm{\pi_I(a)}$.
+
+\step{2}{2} Let $x\in Q$ and let $i$ be a label such that $I$ meets $E_i(y^{p(x)})$. Then the places $x_i$ and $x_{i+1}$ both lie in bins of $S$.
+\pf Let $p=p(x)$ and $y=y^p$. By $\langle1\rangle8$ $\TurnPt{y_i}\in C$ and $\TurnPt{\NextCut{y}{i}}\in C$. The class of $y_i$ is $p_i$, the point of the place $x_i$, by
+$\langle1\rangle3$(a). The class of $\NextCut{y}{i}$ is $p_{i+1}$, the point of the place $x_{i+1}$, by $\langle1\rangle5$, also for the last label $i=N-1$, where
+$i+1=0$. So the bins of $x_i$ and $x_{i+1}$ are in $S$ by $\langle1\rangle6$.
+
+\step{2}{3} Let $x\in Q$, $a\in A(I)$, and let $l$ be a label such that the place $x_l$ is not in a bin of $S$. Then $\pi^{p(x)}_I(a)$ and $P_x(a)$ commute with
+$\Place{l}{v}$ for every bounded $v$ on $H$.
+\pf By $\langle2\rangle2$ with $i=l$ the arc $I$ is disjoint from $E_l(y^{p(x)})$. $A$ is strongly additive and $y^{p(x)}$ with the radius $\rho_k$ are circle cuts by
+$\langle1\rangle3$(b). So $\pi^{p(x)}_I(a)$ commutes with $\Place{l}{v}$ for all $v$ by \mref{pasted-representation.commute_place}. By $\langle1\rangle2$(c) with
+$T=\pi^{p(x)}_I(a)$ and $U=U_x$, conjugation with $U_x$ keeps this, so $P_x(a)$ commutes with $\Place{l}{v}$ for all $v$.
+
+\step{2}{4} Let $x,x'$ be placements with the same mask on $S$ \dref{placement-mask}, and let $l$ be a label such that $x_l$ lies in a bin of $S$. Then $x'_l=x_l$.
+\pf Let $i\in S$ be the bin of $x_l$. The mask of $x$ gives in the bin $i$ for the label $l$ the offset of $x_l$. So the mask of $x'$ gives the same offset there. By
+\dref{placement-mask} this means that $x'_l$ lies in the bin $i$ and has this offset.
+
+\step{2}{5} Let $x,x'\in Q$ have the same mask on $S$. Then $\pi^{p(x')}_I(a)=\pi^{p(x)}_I(a)$ for all $a\in A(I)$.
+\pf We use \mref{pasted-locality.agree} for the $N$ cuts $y^{p(x)}$ and $y^{p(x')}$, both with the constant radius $\rho_k$, and the unitaries $W_{k,p(x)_i}$ and
+$W_{k,p(x')_i}$. $A$ is strongly additive, $N\ge2$ by $\langle1\rangle1$, and both are circle cuts with their pasted representations by $\langle1\rangle3$. Let $i$ be a
+label such that $I$ meets $E_i(y^{p(x)})$. By $\langle2\rangle2$ $x_i$ and $x_{i+1}$ lie in bins of $S$, so $x'_i=x_i$ and $x'_{i+1}=x_{i+1}$ by $\langle2\rangle4$.
+Hence for $l=i$ and $l=i+1$ we have $p(x')_l=p(x)_l$. So $y^{p(x')}_l$ and $y^{p(x)}_l$ have the same class by $\langle1\rangle3$(a), the radii are both $\rho_k$, and
+the unitaries $W_{k,p(x')_l}$ and $W_{k,p(x)_l}$ are equal. These are the assumptions on the label $i$.
+
+\step{2}{6} Let $x,x'\in Q$ have the same mask on $S$. Then $P_{x'}(a)=P_x(a)$ for all $a\in A(I)$.
+\pf Let $T=\pi^{p(x)}_I(a)$. By $\langle2\rangle5$ $P_{x'}(a)=U_{x'}T\adj{U_{x'}}$. We use $\langle1\rangle2$(d) for $T$ and the unitaries $u_l=R(-p(x)_l)$ and
+$u'_l=R(-p(x')_l)$. Let $l$ be a label with $u_l\ne u'_l$. Then $x_l\ne x'_l$, so $x_l$ is not in a bin of $S$ by $\langle2\rangle4$, and $T$ commutes with
+$\Place{l}{v}$ for all $v$ by $\langle2\rangle3$. So $U_xT\adj{U_x}=U_{x'}T\adj{U_{x'}}$.
+
+\step{2}{7} There is $\Lambda\colon A(I)\to\BH{D}$ such that for all $a\in A(I)$: $\Lambda(a)$ is supported on $S$ \dref{bin-support}, $\norm{\Lambda(a)}\le\norm{a}$,
+$\adj{\Lambda(a)}=\Lambda(\adj{a})$, and $\Lambda(a)\iota_x=\iota_xP_x(a)$ for all $x\in Q$.
+\pf This is \mref{window-lifts.exists} for the set $S$ of bins, $X=A(I)$ with the adjoint, which maps $A(I)$ to itself, $\nu(a)=\norm{a}\ge0$, the set $Q$ and the
+operators $P_x(a)$. We have $n\ge1$, and $J\ne\emptyset$ by $\langle1\rangle1$. The assumptions on $P$ are $\langle2\rangle1$, $\langle2\rangle3$ and $\langle2\rangle6$.
+
+\step{2}{8} $\Lambda(a)\,\kappa_x\MovVac{k}{p(x)}=\kappa_x\MovVac{k}{p(x)}\,a$ for all $x\in Q$ and $a\in A(I)$.
+\pf Let $V=\MovVac{k}{p(x)}$ and $\pi=\pi^{p(x)}$. As $\adj{U_x}U_x=\one$ by $\langle1\rangle2$(a), $P_x(a)U_x=U_x\pi_I(a)\adj{U_x}U_x=U_x\pi_I(a)$. By
+$\langle1\rangle3$(e) $\pi_I(a)V=Va$ \dref{vacuum-intertwiner}. So by $\langle2\rangle7$
+\[\Lambda(a)\kappa_xV=\Lambda(a)\iota_xU_xV=\iota_xP_x(a)U_xV=\iota_xU_x\pi_I(a)V=\iota_xU_xVa=\kappa_xVa.\]
+
+\qedstep{2}
+\pf $S$ is the set of the bins of the run, so $\langle2\rangle7$ gives the claims on support, norm and adjoint. $Q$ is the set of all placements $x$ with $F_k(x)\ne0$ in
+the notation of the statement, so $\langle2\rangle8$ is the last claim.
+
+\qedstep{1}
+\pf $k_0$, $j$ and $r$ are those of $\langle1\rangle7$, and $C$ is compactly inside $K$. They do not depend on $g$, $(b_h)$, $D$ and $B$. The rest is $\langle1\rangle9$.
+\end{proof}
+\begin{remark}
+Of \mref{moving-vacuum.lifts} only the existence of circle cuts $y$ over one configuration $p$ and the upper bound $5/64$ on the scaled gaps are used. If no placement
+has $F_k(x)\ne0$, for instance if $g=0$, the last claim is empty. That data of a moving vacuum exist for a given net is not claimed here.
+\end{remark}

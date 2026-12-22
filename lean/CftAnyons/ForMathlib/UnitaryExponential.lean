@@ -29,6 +29,17 @@ theorem CStarRing.norm_coe_unitary_le_one {𝔄 : Type*} [CStarAlgebra 𝔄] (u 
   · rw [Subsingleton.elim (u : 𝔄) 0, norm_zero]; exact zero_le_one
   · exact (CStarRing.norm_coe_unitary u).le
 
+/-- A product of `m` elements of norm at most `M` is bounded in terms of `m` and `M`. -/
+theorem CStarRing.norm_prod_ofFn_le {𝔄 : Type*} [CStarAlgebra 𝔄] {M : ℝ} {m : ℕ}
+    (f : Fin m → 𝔄) (hf : ∀ i, ‖f i‖ ≤ M) :
+    ‖(List.ofFn f).prod‖ ≤ max 1 M ^ m := by
+  induction m with
+  | zero => simpa using CStarRing.norm_coe_unitary_le_one (1 : unitary 𝔄)
+  | succ m ih =>
+    rw [List.ofFn_succ, List.prod_cons, pow_succ']
+    exact (norm_mul_le _ _).trans (mul_le_mul ((hf 0).trans (le_max_right _ _))
+      (ih _ fun i ↦ hf _) (norm_nonneg _) (zero_le_one.trans (le_max_left _ _)))
+
 /-- A representation of a C⋆-algebra on a Hilbert space is continuous. -/
 theorem StarAlgHom.continuous_of_cstarAlgebra {𝔄 E : Type*} [CStarAlgebra 𝔄]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] (φ : 𝔄 →⋆ₐ[ℂ] (E →L[ℂ] E)) :
@@ -63,6 +74,15 @@ theorem norm_exp_I_smul_le_one {𝔄 : Type*} [CStarAlgebra 𝔄] {a : 𝔄} (ha
     · rw [Subsingleton.elim (1 : 𝔄) 0, norm_zero]; exact zero_le_one
     · exact CStarRing.norm_one.le
   nlinarith [norm_nonneg (exp (((t : ℂ) * Complex.I) • a))]
+
+/-- Conjugation with `exp (i t h)` does not increase the norm. -/
+theorem norm_conj_exp_le {𝔄 : Type*} [CStarAlgebra 𝔄] {h : 𝔄} (hh : IsSelfAdjoint h) {x : 𝔄}
+    {M : ℝ} (hx : ‖x‖ ≤ M) (t : ℝ) :
+    ‖exp (((t : ℂ) * Complex.I) • h) * x * exp ((((-t : ℝ) : ℂ) * Complex.I) • h)‖ ≤ M :=
+  calc _ ≤ 1 * ‖x‖ * 1 := (norm_mul_le _ _).trans (mul_le_mul ((norm_mul_le _ _).trans
+        (mul_le_mul_of_nonneg_right (norm_exp_I_smul_le_one hh t) (norm_nonneg _)))
+        (norm_exp_I_smul_le_one hh (-t)) (norm_nonneg _) (by positivity))
+    _ ≤ M := by rwa [one_mul, mul_one]
 
 /-- The elements `exp (i t a)` are continuous in `t`. -/
 theorem continuous_exp_I_smul {𝔄 : Type*} [CStarAlgebra 𝔄] (a : 𝔄) :

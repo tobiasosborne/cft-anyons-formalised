@@ -2,7 +2,7 @@
 # usage: CHECKER="Claude Opus 5.6" scripts/regmerge.sh BRANCH CHECKED_SHA "LEAN BY" MODULE...
 # After the statement check (briefs/orchestrator.md): bring the branch up to main (scripts/premerge.sh), mark
 # the modules verified on the branch with `statements_checked = "CHECKER, date, CHECKED_SHA"`, merge the branch
-# through the Lean gate (scripts/merge-lean.sh, about eight minutes) and land the derived files, all under the
+# through the Lean gate (scripts/merge-lean.sh, in the worktree) and land the derived files, all under the
 # landing lock. Redirect the output to a log and look for "CHECK PASSED". CHECKER is whoever compared the
 # statements. Allow twenty minutes: other merges may be ahead of yours.
 set -euo pipefail
@@ -11,6 +11,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 branch="$1"; sha="$2"; by="$3"; shift 3
 W=$(git -C "$ROOT" worktree list | awk -v b="[$branch]" '$3==b {print $1}')
 [ -n "$W" ] || { echo "no worktree for $branch"; exit 1; }
+# Before the lock: bring the branch up to the last pushed main and build it in its worktree, among the workers' builds.
+# So a branch that does not build blocks nobody, and under the lock only what landed meanwhile is compiled.
+PREMERGE_REF=origin/main "$ROOT/scripts/premerge.sh" "$branch" || { echo "premerge failed, nothing merged"; exit 1; }
+(cd "$W/lean" && scripts/lake.sh build > "$W/lean/scratch/prebuild.log" 2>&1) \
+  || { echo "the branch does not build, see $W/lean/scratch/prebuild.log"; exit 1; }
 # One lock from here to the landing, so main cannot move between the last merge of main into the branch and
 # the merge of the branch. Several orchestrators share the checkout.
 exec {fd}>"$ROOT/.git/land.lock"
@@ -41,8 +46,9 @@ python3 -B scripts/db.py build >/dev/null
 out=$(python3 -B scripts/db.py check || true); echo "$out" | tail -4
 echo "$out" | grep -q ': ok$' || { echo "db check failed on the branch"; git checkout -q -- .; exit 1; }
 git checkout -q -- dag.md tex/macros.tex tex/all.tex
-git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}"
+[ $# = 0 ] || { git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}"; }
 cd "$ROOT"
-scripts/merge-lean.sh "$branch"
+CFTAF_GATE_DIR="$W" scripts/merge-lean.sh "$branch"
+[ $# = 0 ] && exit 0
 paths=""; for m in "$@"; do paths="$paths modules/$m"; done
 scripts/land.sh "$* verified (Lean by $by)" $paths 2>&1 | tail -1

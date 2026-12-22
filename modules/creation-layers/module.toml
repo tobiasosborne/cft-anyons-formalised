@@ -1,0 +1,128 @@
+id = "creation-layers"
+title = "Two layers of gates that create a label between any two neighbours"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "54b2f04ebb6d148b048df292aa4da75a11b4468b3bcace2b5645b3cde93fee9f"
+rows = []
+lean_module = "CftAnyons.Results.Nets.CreationLayers"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, a331112"
+notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+The label 2i+1 is written between 2i and 2(i+1), cyclically, for every i at once. The relation is R2; R1 is in the gates, as in `pair-gate-layers`. The equation is claimed only on words that show the old labels once, at near places, and no new label.
+N = 1 is allowed. Disjoint runs are spelled out, not a definition. Statement tested numerically for N ≤ 4 (modules/cut-circuit/test_circuit.py), without R1 it fails.'''
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "label-creation"
+
+[[input]]
+kind = "definition"
+ref = "pair-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "partial-placement-word"
+
+[[input]]
+kind = "definition"
+ref = "placed-word"
+
+[[input]]
+kind = "definition"
+ref = "interleave"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "pair-window"
+
+[[input]]
+kind = "definition"
+ref = "creation-rule"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "bin-gate"
+
+[[input]]
+kind = "module"
+name = "create_unitary"
+ref = "label-creation.unitary"
+type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ}
+    (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)
+    (a : (A → CutLetter ι g J) → A × Fin g → ℂ) : createOp B t j₀ a ∈ unitary (𝒟 →L[ℂ] 𝒟)'''
+
+[[input]]
+kind = "module"
+name = "create_support"
+ref = "label-creation.support"
+type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ}
+    (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)
+    (a : (A → CutLetter ι g J) → A × Fin g → ℂ) : IsBinSupportedOn B A (createOp B t j₀ a)'''
+
+[[input]]
+kind = "module"
+name = "create_action"
+ref = "label-creation.action"
+type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ}
+    (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)
+    {s s' : ι} {cond : A × Fin g → A × Fin g → Prop}
+    {a : A × Fin g → A × Fin g → A × Fin g → ℂ} {x : ι → Option (ZMod n × Fin g)} (e : ι → J) {p p' : ZMod n × Fin g}
+    (ht : x t = none) (h : x s = some p) (h' : x s' = some p') (hp : p.1 ∈ A) (hp' : p'.1 ∈ A)
+    (hc : cond (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2))
+    (ha : ∑ y, ‖a (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2) y‖ ^ 2 = 1) :
+    createOp B t j₀ (pairAmplitude s s' cond a) (B (partialWord x e)) =
+      ∑ y : A × Fin g, a (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2) y •
+        B (partialWord (Function.update x t (some (y.1.1, y.2))) (Function.update e t j₀))'''
+
+[[input]]
+kind = "module"
+name = "create_no_action"
+ref = "label-creation.no-action"
+type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ}
+    (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)
+    {s s' : ι} {cond : A × Fin g → A × Fin g → Prop}
+    {a : A × Fin g → A × Fin g → A × Fin g → ℂ} {x : ι → Option (ZMod n × Fin g)} (e : ι → J) (hs : s ≠ t) (hs' : s' ≠ t)
+    (hc : ∀ q q' : A × Fin g, x s = some (q.1.1, q.2) → x s' = some (q'.1.1, q'.2) → ¬ cond q q') :
+    createOp B t j₀ (pairAmplitude s s' cond a) (B (partialWord x e)) = B (partialWord x e)'''
+
+[[output]]
+name = "exists"
+type = '''{𝒟 J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+    {N m g : ℕ} [NeZero m] [NeZero N] (hm : 4 ∣ m)
+    (B : HilbertBasis (ZMod m → CutLetter (Fin (2 * N)) g J) ℂ 𝒟) (j₀ : J)
+    {near : ZMod m × Fin g → ZMod m × Fin g → Prop}
+    {α : ZMod m × Fin g → ZMod m × Fin g → ZMod m × Fin g → ℂ} (h : IsCreationRule near α) :
+    ∃ ℓ₀ ℓ₁ : List (BinGate B 4),
+      (ℓ₀.Pairwise fun G G' ↦ Disjoint (cyclicArc m G.size G.start) (cyclicArc m G'.size G'.start)) ∧
+      (ℓ₁.Pairwise fun G G' ↦ Disjoint (cyclicArc m G.size G.start) (cyclicArc m G'.size G'.start)) ∧
+      ∀ q : Fin N → ZMod m × Fin g, (∀ i, near (q i) (q (i + 1))) → ∀ e : Fin N → J,
+        (ℓ₁.map BinGate.op).prod ((ℓ₀.map BinGate.op).prod
+          (B (partialWord (interleave (fun i ↦ some (q i)) fun _ ↦ none) (interleave e fun _ ↦ j₀)))) =
+        ∑ y : Fin N → ZMod m × Fin g, (∏ i, α (q i) (q (i + 1)) (y i)) •
+          B (placedWord (interleave q y) (interleave e fun _ ↦ j₀))'''
+statement = '''Let $4\mid m$, $m,N\ge1$, let $B$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{m}$ in the letters of $\upto{2N}$, $g$, $J$ \dref{cut-letter}, and $j_0\in J$. Let a relation $\sim$ on the places $\Zmod{m}\times\upto{g}$ and amplitudes $\alpha_{p,p'}(y)\in\CC$ be a creation rule \dref{creation-rule}. Then there are two finite lists $\ell_0,\ell_1$ of gates of width $4$ \dref{bin-gate}, each with pairwise disjoint runs \dref{cyclic-arc}, such that for all $q\colon\upto{N}\to\Zmod{m}\times\upto{g}$ with $q_i\sim q_{i+1}$ for every $i$ ($i+1$ modulo $N$) and all $e\colon\upto{N}\to J$
+\[\Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)B_{w}=\sum_{y\colon\upto{N}\to\Zmod{m}\times\upto{g}}\ \prod_{i<N}\alpha_{q_i,q_{i+1}}(y_i)\,B_{w^y}.\]
+Here $w$ is the word with the label $2i$ at $q_i$ with the letter $e_i$ and no label $2i+1$ \dref{partial-placement-word}, and $w^y$ is the placed word \dref{placed-word} with the label $2i$ at $q_i$ with the letter $e_i$ and the label $2i+1$ at $y_i$ with the letter $j_0$, for all $i<N$ \dref{interleave}.'''
+lean = "CftAnyons.exists_creationLayers"

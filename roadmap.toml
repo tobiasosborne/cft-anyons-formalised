@@ -84,7 +84,7 @@ planned = ["heat-separability"]
 definitions = ["trace-norm", "extended-trace-norm", "operator-exponential", "heat-limit", "energy-band", "net-dynamics"]
 needs = ["circle-net"]
 coverage = "part"
-note = "The trace norm, heat operators and heat limits exist for towers. As in the library the generator enters through its heat. The hypothesis on a supplied net (L40 §1), net-dynamics, is reviewed, accepted and in Lean (merge 14a6588); its generator has vacuum energy zero."
+note = "The trace norm, heat operators and heat limits exist for towers. As in the library the generator enters through its heat. The hypothesis on a supplied net (L40 §1), net-dynamics, is reviewed, accepted and in Lean (merge 14a6588); its generator has vacuum energy zero. Separability of the Hilbert space follows (heat-separability, verified)."
 
 [[item]]
 id = "full-net"
@@ -284,7 +284,7 @@ group = "From the net to finite spins"
 kind = "result"
 title = "An exactly cyclic vector code with summably accurate local isometries"
 rows = ["L39"]
-planned = ["run-operators", "word-fibres", "label-creation", "grid-cut-law", "spread-isometry", "pasted-locality", "moving-vacuum", "cut-circuit", "cut-code-lifts", "cyclic-vector-code-exists"]
+planned = ["run-operators", "word-fibres", "label-creation", "grid-cut-law", "spread-isometry", "pasted-locality", "moving-vacuum", "cut-circuit", "cut-code-lifts", "cyclic-vector-code-exists", "pair-gate-layers", "creation-layers", "cut-refinement", "window-lifts", "run-collar", "cut-code", "cut-code-error", "vacuum-move-defect", "moving-vacuum-data-exists"]
 needs = ["L38", "L76"]
 coverage = "part"
 note = "The formalisation does not follow the Poisson argument of L39. A fixed number of labelled cuts on finite grids gives the same statement for L94 with finite sums only. This is a paper proof with one independent check (audits/2026-12-22-cyclic-vector-code-design.md), nothing of it is in Lean but one lemma. The two verified steps of the Poisson argument (bad-event-bound, poisson-tail) are no longer on the path."
@@ -296,7 +296,7 @@ group = "From the net to finite spins"
 kind = "result"
 title = "The vacuum choice at finite two-interval index (L76 §§2 and 3, with the transport step of L62 §1)"
 rows = ["L76", "L62"]
-planned = ["half-line-reflection", "line-interval-duality", "single-cell-transport", "vacuum-from-conjugate", "reference-vacuum-copy", "normal-extension"]
+planned = ["half-line-reflection", "line-interval-duality", "single-cell-transport", "vacuum-from-conjugate", "reference-vacuum-copy", "normal-extension", "pasted-criterion", "two-copy-base"]
 needs = ["L38", "two-interval-index", "full-net", "lit-borchers", "lit-tomita", "lit-klm", "lit-dhr"]
 coverage = "part"
 note = "half-line-reflection, vacuum-from-conjugate, line-interval-duality, single-cell-transport and its helper normal-extension are verified. The vacuum copy is verified for three or more cuts (reference-vacuum-copy), under hypotheses on the net that stand for the type III property and local rigidity. Both cases take the vacuum from here, the chiral one with trivial second ray, so that Borchers' theorem is the only input from modular theory."
@@ -356,8 +356,8 @@ kind = "definition"
 title = "The limit objects: the Hilbert limit with its inclusions, the representation of the observable limit, the algebras of eventual inner supports"
 planned = ["hilbert-direct-limit"]
 definitions = ["stage-tower", "observable-tower", "stage-embedding", "heat-limit", "observable-carry", "local-observable-tower", "local-representatives", "eventual-support-algebra"]
-coverage = "part"
-note = "Towers of stages and observables with their embeddings and heat limits exist. The local observable tower and the algebras ℳ(I) of L42 §3 are reviewed (audits/2026-12-21-local-tower.md), accepted and in Lean (merge 8943069), with a scalar and a non-scalar example. The represented operators are verified (observable-limit-irreducible). Missing: the Hilbert limit space with its isometries, which every limit module takes as a hypothesis (hilbert-direct-limit; audits/2026-12-22.md, B2)."
+coverage = "all"
+note = "Towers of stages and observables with their embeddings and heat limits exist. The local observable tower and the algebras ℳ(I) of L42 §3 are reviewed (audits/2026-12-21-local-tower.md), accepted and in Lean (merge 8943069), with a scalar and a non-scalar example. The represented operators are verified (observable-limit-irreducible). The Hilbert limit with its isometries exists and is unique (hilbert-direct-limit, verified)."
 
 [[item]]
 id = "L42"
@@ -381,7 +381,7 @@ rows = ["L57"]
 planned = ["concrete-time-resolution", "lattice-time-width"]
 needs = ["L15", "L40", "L41", "L42"]
 coverage = "part"
-note = "§§1 to 3 and 5 are verified in abstract form, and concrete-time-resolution is verified. §4, the concrete width 1/n (lattice-time-width with short-time-band), is designed and reviewed by a shorter argument than the source; short-time-band is verified, lattice-time-width has no proof yet; its statement on heats is not covered. The star does not need it."
+note = "§§1 to 3 and 5 are verified in abstract form, and concrete-time-resolution is verified. §4, the concrete width 1/n (lattice-time-width with short-time-band), is verified by a shorter argument than the source (lattice-time-width); its statement on heats is not covered. The star does not need it."
 
 [[item]]
 id = "lattice-half"
@@ -502,21 +502,11 @@ star = "L94"
 group = "The theorem"
 kind = "result"
 title = "The nets of L94 are spatially split"
-truths = ["split-tensor-product", "haagerup-standard-form-spatiality"]
+planned = ["split-arc-algebras", "spatial-split-from-split-property"]
+truths = ["trace-class-implies-split"]
 needs = ["interval-properties"]
 coverage = "none"
-note = "The star takes the spatial split of separated arcs as a property of the net. The step from the split property and a cyclic separating vacuum is on paper only."
-
-[[item]]
-id = "bridge-spatial"
-star = "L94"
-group = "The theorem"
-kind = "result"
-title = "The nets of L94 have spatial arc representations"
-truths = ["type-iii-normal-representation-equivalence"]
-needs = ["interval-properties"]
-coverage = "none"
-note = "The star takes it as a property of the net. The step from type III interval factors on a separable space is on paper only; type III is not defined in the library."
+note = "The star takes the spatial split of separated arcs as a property of the net. The step from the split property is on paper (split-arc-algebras, spatial-split-from-split-property), by an elementary argument that uses no modular theory and is not yet reviewed. For the chiral net the split property follows from trace-class heat by a blessed truth."
 
 [[item]]
 id = "bridge-rigid"
@@ -524,10 +514,11 @@ star = "L94"
 group = "The theorem"
 kind = "result"
 title = "The nets of L94 have local rigidity"
+planned = ["rigidity-from-charge-cancellation"]
 truths = ["klm-complete-rationality", "klm-modular-pct", "klm-sector-decomposition", "klm-dhr-line-restriction", "klm-pct-sector-conjugates", "klm-dhr-charge-transportability", "borchers-half-sided-translations"]
 needs = ["interval-properties"]
 coverage = "none"
-note = "The star takes it as a property of the net. The step from finite two-interval index is on paper only. It uses positive energy and, in the full case, the two light translations, which our cylinder net does not carry; some steps are stated by no blessed truth."
+note = "The star takes it as a property of the net. It is equivalent to charge cancellation under the other fields (rigidity-from-charge-cancellation). The step from finite two-interval index is on paper only. It uses positive energy and, in the full case, the two light translations, which our cylinder net does not carry; some steps are stated by no blessed truth."
 
 [[item]]
 id = "L94"
@@ -536,7 +527,7 @@ group = "The theorem"
 kind = "result"
 title = "The common vacuum theorem: heat in trace norm, represented heat strongly, J*ℳ(I)J = B(I), real time and products, for chiral and full nets"
 rows = ["L94"]
-planned = ["uniform-inverse-of-code", "uniform-inverse"]
-needs = ["bridge-split", "bridge-spatial", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
+planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses"]
+needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "none"
-note = "No module. The composition of the vector code, the finite spins and the lattice half, with the full case and a site."
+note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The final statement (uniform-inverse) has an interface and a proof on paper, both drafts, and waits for the vector code. Its nets have the split property and charge cancellation as hypotheses."

@@ -1,0 +1,37 @@
+id = "normal-representation-isometry"
+title = "A normal representation of all bounded operators contains the identity representation"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "ed32d04a0fc4c37589abce76a778a1864b8508eeefe108a252058313e2da979e"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.NormalRepresentation"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, c2750f3"
+notes = '''A helper without an upstream row, by the advisor's ruling of 2026-12-22 on modules/free-field-net/proposal.md. Standard; stated here
+for our notion of normality (normal-map: strong-to-strong continuity on bounded parts). No separability is used. It is the core of the proof of
+local rigidity for nets with a type I arc algebra (same proposal, §2.4).'''
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "rank-one-operator"
+
+[[output]]
+name = "isometry"
+type = '''{E K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [Nontrivial K]
+    (π : (E →L[ℂ] E) →⋆ₐ[ℂ] (K →L[ℂ] K)) (hπ : IsNormalOn Set.univ π) :
+    ∃ s : E →L[ℂ] K, s† ∘L s = 1 ∧ ∀ a, π a ∘L s = s ∘L a'''
+statement = '''Let $E$ and $K$ be complex Hilbert spaces, $K\ne0$, and $\pi\colon\BH{E}\to\BH{K}$ a unital $*$-homomorphism that is normal on $\BH{E}$ \dref{normal-map}. Then there is an isometry $s\colon E\to K$ \dref{isometry} with $\pi(a)s=sa$ for every $a\in\BH{E}$.'''
+lean = "CftAnyons.IsNormalOn.exists_isometry"
