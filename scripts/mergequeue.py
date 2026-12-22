@@ -8,7 +8,7 @@ import os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KEEP = {"t3/add-roadmap-dashboard-sections"}  # not ours, kept on purpose
+KEEP = set()  # not ours, kept on purpose
 UNPUSHED, HELD, QUIET, STALE, IDLE = 10, 25, 60, 60, 45  # minutes
 DISK_FREE, TREES_GB, TREES = 110, 40, 22
 

@@ -451,6 +451,16 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   literature items that it does not need have left the roadmap; their truths stay in the database. Not covered: the sectors.
   All tranches of the wave are complete; site still corrects the texts that call the second bridge open.
 
+- (20:15) **After the headline theorem (Tobias: yes to all three).** Three studies run, no Lean in the library before a ruling:
+  - *literature*: is "finite two-interval index gives conjugates, without covariance" known? Report to
+    `audits/2026-12-22-conjugates-from-index-literature.md`. Until then nobody calls the argument new. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3Ab6ef5761-ea19-4c90-8c1d-29b2ccd45c80`.
+  - *sectors*: plan for the chiral theorem with all sectors at punctures, L49 §1 or L68 at upstream 9e443a7, to `briefs/l68.md`, with an
+    independent reader. The upstream owner confirms both rows are current, with no known gap. A second star enters `roadmap.toml` after
+    the ruling. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A58091425-9147-49ca-90cd-58f9eb27efdc`.
+  - *chiral example*: which genuine chiral net can satisfy every hypothesis in Lean, to `modules/chiral-example/proposal.md`. Thread
+    `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A65a18b55-d8b1-49d1-9b50-b5888e67b881`.
+  - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
