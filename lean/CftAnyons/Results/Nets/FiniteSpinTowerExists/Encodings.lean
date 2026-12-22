@@ -57,10 +57,9 @@ section OneStage
 variable {𝒦 𝒟 : Type*} [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦]
   [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
 
-/-- An operator with initial projection `P` does not see the complement of `P`.
-Auxiliary to `module: finite-spin-tower-exists.exists`. -/
-theorem comp_eq_self_of_adjoint_comp_eq {T : K →L[ℂ] 𝒦} {P : K →L[ℂ] K} (hP : IsStarProjection P)
-    (hT : T† ∘L T = P) : T ∘L P = T := by
+/-- An operator with initial projection `P` does not see the complement of `P`. -/
+private theorem comp_eq_self_of_adjoint_comp_eq {T : K →L[ℂ] 𝒦} {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hT : T† ∘L T = P) : T ∘L P = T := by
   apply ContinuousLinearMap.ext
   intro x
   change T (P x) = T x
@@ -141,8 +140,7 @@ theorem exists_encoded_energy {X : K →L[ℂ] K} (h0 : 0 ≤ X) (h1 : X ≤ 1)
       _ = T ∘L U := by rw [hPU, ← comp_assoc, hTP]
 
 /-- An encoding `M` of `K` in `𝒟` whose band `P` lies up to `ε` in the range of the isometry `e` is
-close to an encoding `T` in `𝒦` with the initial projection `P` and the same covariance.
-Auxiliary to `module: finite-spin-tower-exists.exists`. -/
+close to an encoding `T` in `𝒦` with the initial projection `P` and the same covariance. -/
 private theorem exists_cut_encoding {e : 𝒦 →L[ℂ] 𝒟} (he : e† ∘L e = 1)
     {Y : 𝒟 →L[ℂ] 𝒟} (hY : Y ∈ unitary (𝒟 →L[ℂ] 𝒟))
     {S : 𝒦 →L[ℂ] 𝒦} (hS : S ∈ unitary (𝒦 →L[ℂ] 𝒦)) (hYe : Y ∘L e = e ∘L S)
