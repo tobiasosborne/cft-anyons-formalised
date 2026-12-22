@@ -375,6 +375,7 @@ import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
+import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Limits.AllPunctureBound
