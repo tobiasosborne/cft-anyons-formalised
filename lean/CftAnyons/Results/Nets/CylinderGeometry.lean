@@ -25,8 +25,6 @@ namespace CftAnyons
 
 local notation "T" => (2 * Real.pi)
 
-private theorem period_pos : 0 < T := by positivity
-
 private noncomputable def deckHomeomorph (k : ℤ) : (ℝ × ℝ) ≃ₜ (ℝ × ℝ) :=
   Homeomorph.addRight (-(T * k), T * k)
 
@@ -61,14 +59,15 @@ private theorem deck_locallyFinite {P : Set (ℝ × ℝ)} {a b : ℝ}
     rintro k ⟨_, ⟨y, hy, rfl⟩, hk⟩
     change x.2 - 1 < y.2 + T * k ∧ y.2 + T * k < x.2 + 1 at hk
     have hy' := hP y hy
-    refine ⟨Int.floor_le_floor ((div_le_iff₀ period_pos).mpr ?_) |>.trans (Int.floor_intCast k).le,
-      Int.le_floor.mpr ((le_div_iff₀ period_pos).mpr ?_)⟩
+    refine ⟨Int.floor_le_floor ((div_le_iff₀ Real.two_pi_pos).mpr ?_) |>.trans
+        (Int.floor_intCast k).le,
+      Int.le_floor.mpr ((le_div_iff₀ Real.two_pi_pos).mpr ?_)⟩
     · linarith [hk.1, hy'.2]
     · linarith [hk.2, hy'.1]
 
 private theorem deck_gap {k l : ℤ} (h : k < l) : T * k + T ≤ T * l := by
   have hk : (k : ℝ) + 1 ≤ (l : ℝ) := by exact_mod_cast (show k + 1 ≤ l by omega)
-  nlinarith [mul_le_mul_of_nonneg_left hk period_pos.le]
+  nlinarith [mul_le_mul_of_nonneg_left hk Real.two_pi_pos.le]
 
 /-- Distinct deck translates of a box of left width at most one period are disjoint.
 `module: cylinder-geometry.deck_disjoint` -/
@@ -167,7 +166,7 @@ private theorem spacelike_lift {pR qR pL qL : ℝ} (hR : pR < qR) (hL : pL < qL)
   · intro h
     let m : ℤ := min ⌊(pR - b.1) / T⌋ ⌊(b.2 - qL) / T⌋
     have first (k : ℤ) : (b.1 ≤ pR - T * ↑k ∧ qL + T * ↑k ≤ b.2) ↔ k ≤ m := by
-      simp only [m, le_min_iff, Int.le_floor, le_div_iff₀ period_pos]
+      simp only [m, le_min_iff, Int.le_floor, le_div_iff₀ Real.two_pi_pos]
       constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
     have hm := (first m).mpr le_rfl
     have hn := (h (m + 1)).resolve_left (fun hn ↦ by have := (first (m + 1)).mp hn; omega)
@@ -176,7 +175,7 @@ private theorem spacelike_lift {pR qR pL qL : ℝ} (hR : pR < qR) (hL : pL < qL)
   · rintro ⟨m, ⟨hr₁, hr₂⟩, ⟨hl₁, hl₂⟩⟩ k
     rcases le_or_gt k m with h | h
     · have hkm : (k : ℝ) ≤ m := by exact_mod_cast h
-      have hp := mul_le_mul_of_nonneg_left hkm period_pos.le
+      have hp := mul_le_mul_of_nonneg_left hkm Real.two_pi_pos.le
       exact Or.inl ⟨by linarith, by linarith⟩
     · have hp := deck_gap h
       exact Or.inr ⟨by linarith, by linarith⟩

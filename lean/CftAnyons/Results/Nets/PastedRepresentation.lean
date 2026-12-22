@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.PastedRepresentation
 public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.ShortArcExtension
@@ -57,12 +58,6 @@ private theorem chart_inl (hn : ∀ i : Fin n, i - 1 ≠ i) (i : Fin n) (a : H �
 
 private theorem chart_inr (hn : ∀ i : Fin n, i - 1 ≠ i) (i : Fin n) (a : H →L[ℂ] H) :
     chart hn W (.inr i) a = placePair (i - 1) i (hn i) ((W i).conjStarAlgEquiv a) := rfl
-
-private theorem sub_one_ne (hn : 2 ≤ n) (i : Fin n) : i - 1 ≠ i := fun he ↦ by
-  have h₁ : (1 : Fin n) = 0 := by simpa using sub_eq_self.1 he
-  have := congrArg Fin.val h₁
-  rw [Fin.val_zero, Fin.coe_ofNat_eq_mod, Nat.mod_eq_of_lt (by omega)] at this
-  omega
 
 private theorem isLocallyNormalRep_chart (hn : ∀ i : Fin n, i - 1 ≠ i) (p : Fin n ⊕ Fin n)
     (S : Set ProperArc) : A.IsLocallyNormalRep S (chart hn W p) := by
@@ -143,7 +138,7 @@ theorem IsPasted.eqOn (hA : A.IsStronglyAdditive) (hn : 2 ≤ n) (hx : IsCircleC
   obtain ⟨p, hp⟩ := exists_piece hx hF
   rw [← h₁.family.compatible I' (mem_univ _) I (mem_univ _) hI' a ha,
     ← h₂.family.compatible I' (mem_univ _) I (mem_univ _) hI' a ha,
-    h₁.eq_chart (sub_one_ne hn) hp ha, h₂.eq_chart (sub_one_ne hn) hp ha]
+    h₁.eq_chart (Fin.sub_one_ne_self hn) hp ha, h₂.eq_chart (Fin.sub_one_ne_self hn) hp ha]
 
 /-- Around a cut the map of the middle agrees on every piece with the map of the piece. -/
 private theorem exists_piece_eqOn (hn : ∀ i : Fin n, i - 1 ≠ i) (hx : IsCircleCuts x r)
@@ -219,8 +214,8 @@ theorem IsPasted.commute_place_middle (hn : 2 ≤ n) (hx : IsCircleCuts x r)
   intro a ha v hv
   have hv' (d : H →L[ℂ] H) (hd : d ∈ A.algebras M) : Commute v d :=
     ((VonNeumannAlgebra.mem_commutant_iff.1 hv) d hd).symm
-  rw [h.eq_chart (sub_one_ne hn) (p := .inr i) hM.subset ha]
-  exact (commute_chart_inr (sub_one_ne hn) hx hW i hM (fun d hd ↦
+  rw [h.eq_chart (Fin.sub_one_ne_self hn) (p := .inr i) hM.subset ha]
+  exact (commute_chart_inr (Fin.sub_one_ne_self hn) hx hW i hM (fun d hd ↦
     ⟨commute_place_place _ _ (hv' d hd), commute_place_place _ _ (hv' d hd)⟩) a ha).symm
 
 /-- The algebra of all bounded operators. -/
@@ -262,7 +257,7 @@ theorem IsPasted.commute_place (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x 
     rintro rfl
     exact disjoint_left.1 hJ (hJ' ht) (hq (hp ht))
   rw [← h.family.compatible J' (mem_univ _) J (mem_univ _) hJ' b hb,
-    h.eq_chart (sub_one_ne hn) hp hb]
+    h.eq_chart (Fin.sub_one_ne_self hn) hp hb]
   rcases p with j | j
   · refine place_commute (fun hj : j = i ↦ hne (q := .inl i) ?_ (hj ▸ rfl)) b v
     exact image_mono (Ioo_subset_Ioo (by linarith) (by linarith))
@@ -274,7 +269,7 @@ theorem IsPasted.commute_place (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x 
       rcases nextCut_eq_or x i with e | e <;> rw [e] at hg ⊢
       · exact ⟨s, ⟨by linarith, hs₂⟩, rfl⟩
       · exact ⟨s + 1, ⟨by linarith, by linarith⟩, circleTurnPoint_periodic s⟩
-    exact (commute_placePair (j - 1) j (sub_one_ne hn j) (allOperators H) (allOperators H)
+    exact (commute_placePair (j - 1) j (Fin.sub_one_ne_self hn j) (allOperators H) (allOperators H)
       (fun d _ ↦ place_commute h₂ v d) (fun d _ ↦ place_commute h₁ v d) _
       (mem_vonNeumannTensor_of_forall_mem (fun _ ↦ StarSubalgebra.mem_top)
         (fun _ ↦ StarSubalgebra.mem_top) _)).symm
@@ -372,7 +367,7 @@ theorem exists_isPasted (hA : A.IsStronglyAdditive)
     ∃ π : ProperArc → (H →L[ℂ] H) →
       (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n), A.IsPasted x r W π := by
   classical
-  have hn' := sub_one_ne hn
+  have hn' := Fin.sub_one_ne_self hn
   obtain ⟨δ, hδ₀, hδ⟩ := hx.exists_margin
   have hdom (I : ProperArc) (hI : I.IsShorterThan δ) :
       ∃ p, (I : Set (OnePoint ℝ)) ⊆ domain x r δ p := by

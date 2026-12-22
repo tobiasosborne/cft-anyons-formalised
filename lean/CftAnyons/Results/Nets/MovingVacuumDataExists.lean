@@ -48,13 +48,9 @@ private theorem exists_circle_family {A : CircleNet H} {R : ℝ → unitary (H �
   induction x using QuotientAddGroup.induction_on with | H x =>
   exact hT u x η
 
-private theorem nextCut_sub_eighteen (i : Fin 18) :
-    nextCut (fun i : Fin 18 ↦ (i.val : ℝ) / 18) i - (i.val : ℝ) / 18 = 1 / 18 := by
-  fin_cases i <;> norm_num [nextCut, Fin.val_add]
-
 private theorem isCircleCuts_eighteen :
     IsCircleCuts (fun i : Fin 18 ↦ (i.val : ℝ) / 18) (fun _ ↦ 1 / 128) :=
-  ⟨fun _ ↦ by norm_num, fun _ ↦ by norm_num, fun i ↦ by linarith [nextCut_sub_eighteen i]⟩
+  ⟨fun _ ↦ by norm_num, fun _ ↦ by norm_num, fun i ↦ by linarith [nextCut_eighteen i]⟩
 
 private theorem cutRadius_eighteen_le (k : ℕ) : cutRadius 18 k ≤ 1 / 128 := by
   have : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ one_le_two
@@ -95,8 +91,8 @@ theorem CircleNet.exists_movingVacuumData
     isCircleCuts := isCircleCuts_eighteen
     q := 18
     q_pos := by norm_num
-    le_gap := fun i ↦ by rw [nextCut_sub_eighteen i]; norm_num
-    gap_lt := fun i ↦ by rw [nextCut_sub_eighteen i]; norm_num
+    le_gap := fun i ↦ by rw [nextCut_eighteen i]; norm_num
+    gap_lt := fun i ↦ by rw [nextCut_eighteen i]; norm_num
     r_le := fun _ ↦ by norm_num
     jitter_add_radius_le := fun _ ↦ by norm_num [cutJitter, cutRadius]
     V := V

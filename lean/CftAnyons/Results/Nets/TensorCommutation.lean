@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.VonNeumannTensor
+import CftAnyons.Defs.TypeIFactor
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.SelfAdjointParts
@@ -27,7 +28,7 @@ open Complex ContinuousLinearMap
 namespace CftAnyons
 
 open scoped HilbertTensor
-open HilbertTensor (tmul)
+open HilbertTensor (map_mul_map tmul)
 
 variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
@@ -226,11 +227,6 @@ private theorem eq_zero_of_forall_inner_tmul {M : VonNeumannAlgebra H} {N : VonN
   rw [inner_zero_right, ← inner_conj_symm, ← hG, hG₀, inner_zero_left, map_zero]
 
 /-! ### The commutation theorem -/
-
-omit [CompleteSpace H] [CompleteSpace K] in
-private theorem map_mul_map (a a' : H →L[ℂ] H) (b b' : K →L[ℂ] K) :
-    HilbertTensor.map a b * HilbertTensor.map a' b' = HilbertTensor.map (a * a') (b * b') :=
-  HilbertTensor.ext_tmul fun x y ↦ by simp
 
 private theorem map_mem_vonNeumannTensor {M : VonNeumannAlgebra H} {N : VonNeumannAlgebra K}
     {a : H →L[ℂ] H} {b : K →L[ℂ] K} (ha : a ∈ M) (hb : b ∈ N) :

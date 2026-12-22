@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.CellArc
 public import CftAnyons.Defs.TrivialMobiusNet
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Order.DenselyOrdered
@@ -22,13 +23,31 @@ namespace CftAnyons
 def ProperArc.CompactlyInside (J I : ProperArc) : Prop :=
   closure (J : Set (OnePoint ℝ)) ⊆ (I : Set (OnePoint ℝ))
 
-private theorem closure_coe_Ioo {a b : ℝ} (hab : a < b) :
-    closure (((↑) : ℝ → OnePoint ℝ) '' Ioo a b) = ((↑) : ℝ → OnePoint ℝ) '' Icc a b := by
-  apply subset_antisymm
-  · exact (isCompact_Icc.image OnePoint.continuous_coe).isClosed.closure_subset_iff.mpr
-      (image_mono Ioo_subset_Icc_self)
-  · rw [← closure_Ioo hab.ne]
-    exact image_closure_subset_closure_image OnePoint.continuous_coe
+/-- `I ⋐ J` in turns from one cut: with a common chart the ends of `I` lie strictly between those
+of `J`. `db: compactly-inside` -/
+theorem ProperArc.CompactlyInside.exists_turns {I J : ProperArc} (h : I.CompactlyInside J) :
+    ∃ a a' b' b : ℝ, a < a' ∧ a' < b' ∧ b' < b ∧ b < a + 1 ∧
+      (I : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a' b' ∧
+      (J : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a b := by
+  obtain ⟨p, hp⟩ := J.2.2.2
+  rw [interior_compl] at hp
+  obtain ⟨c, rfl⟩ := circleTurnPoint_surjective p
+  have hcI : circleTurnPoint c ∉ closure (I : Set (OnePoint ℝ)) :=
+    fun hc ↦ hp (subset_closure (h hc))
+  obtain ⟨a, b, hca, hab, hbc, hJ⟩ := J.turnArc_of_cut hp
+  obtain ⟨a', b', hca', hab', hbc', hI⟩ := I.turnArc_of_cut hcI
+  have hcl : closure (I : Set (OnePoint ℝ)) = circleTurnPoint '' Icc a' b' := by
+    rw [hI, closure_turnPoint_image_Ioo hab']
+  have key : ∀ x ∈ Icc a' b', x ∈ Ioo a b := by
+    intro x hx
+    have hxJ : circleTurnPoint x ∈ (J : Set (OnePoint ℝ)) :=
+      h (by rw [hcl]; exact mem_image_of_mem _ hx)
+    rw [hJ] at hxJ
+    obtain ⟨y, hy, he⟩ := hxJ
+    rwa [← circleTurnPoint_injOn_Ico c ⟨(hca.trans hy.1).le, hy.2.trans hbc⟩
+      ⟨hca'.le.trans hx.1, hx.2.trans_lt hbc'⟩ he]
+  exact ⟨a, a', b', b, (key a' (left_mem_Icc.2 hab'.le)).1, hab',
+    (key b' (right_mem_Icc.2 hab'.le)).2, by linarith, hI, hJ⟩
 
 /-- Interpolation: between two compactly nested arcs lies a third. `db: compactly-inside` -/
 theorem ProperArc.exists_compactlyInside_between {J I : ProperArc} (h : J.CompactlyInside I) :
@@ -49,7 +68,7 @@ theorem ProperArc.exists_compactlyInside_between {J I : ProperArc} (h : J.Compac
   obtain ⟨a, b, hab, hI'⟩ := (I.map e).eq_ofIoo_of_infty_mem_interior_compl hI
   obtain ⟨c, d, hcd, hJ'⟩ := (J.map e).eq_ofIoo_of_infty_mem_interior_compl hJ
   rw [hI', hJ', ProperArc.CompactlyInside, ProperArc.coe_ofIoo, ProperArc.coe_ofIoo,
-    closure_coe_Ioo hcd] at hmap
+    ProperArc.closure_image_coe_Ioo hcd] at hmap
   have hsub : Icc c d ⊆ Ioo a b := by
     intro x hx
     exact OnePoint.coe_injective.mem_set_image.mp (hmap (mem_image_of_mem _ hx))
@@ -62,13 +81,13 @@ theorem ProperArc.exists_compactlyInside_between {J I : ProperArc} (h : J.Compac
     simpa only [ProperArc.CompactlyInside, ProperArc.coe_map, ← e.symm.image_closure] using
       image_mono (f := e.symm) hh
   have hleft : (J.map e).CompactlyInside L := by
-    rw [hJ', ProperArc.CompactlyInside, ProperArc.coe_ofIoo, closure_coe_Ioo hcd]
+    rw [hJ', ProperArc.CompactlyInside, ProperArc.coe_ofIoo, ProperArc.closure_image_coe_Ioo hcd]
     rw [show (L : Set (OnePoint ℝ)) = _ from coe_ofIoo u v huv]
     exact image_mono (show Icc c d ⊆ Ioo u v from
       fun _ hx ↦ ⟨huc.trans_le hx.1, hx.2.trans_lt hdv⟩)
   have hright : L.CompactlyInside (I.map e) := by
     rw [hI', ProperArc.CompactlyInside, ProperArc.coe_ofIoo]
-    rw [closure_coe_Ioo huv, coe_ofIoo]
+    rw [ProperArc.closure_image_coe_Ioo huv, coe_ofIoo]
     exact image_mono (show Icc u v ⊆ Ioo a b from
       fun _ hx ↦ ⟨hau.trans_le hx.1, hx.2.trans_lt hvb⟩)
   have unmap (X : ProperArc) : (X.map e).map e.symm = X := by
@@ -110,7 +129,7 @@ theorem coe_compl_mobiusTranslate_smul_positiveHalfLine (a : ℝ) :
 theorem coe_compl_ofIoo_diff_infty (a b : ℝ) (h : a < b) :
     ((ProperArc.ofIoo a b h).compl : Set (OnePoint ℝ)) \ {∞} =
       ((↑) : ℝ → OnePoint ℝ) '' Iio a ∪ ((↑) : ℝ → OnePoint ℝ) '' Ioi b := by
-  rw [ProperArc.coe_compl, ProperArc.coe_ofIoo, interior_compl, closure_coe_Ioo h]
+  rw [ProperArc.coe_compl, ProperArc.coe_ofIoo, interior_compl, ProperArc.closure_image_coe_Ioo h]
   ext p
   induction p using OnePoint.rec with
   | infty => simp
@@ -122,7 +141,7 @@ theorem coe_compl_ofIoo_diff_infty (a b : ℝ) (h : a < b) :
 /-- `∞` lies in the complement of a bounded interval. `db: net-affine-interval` -/
 theorem infty_mem_compl_ofIoo (a b : ℝ) (h : a < b) :
     (∞ : OnePoint ℝ) ∈ ((ProperArc.ofIoo a b h).compl : Set (OnePoint ℝ)) := by
-  rw [ProperArc.coe_compl, ProperArc.coe_ofIoo, interior_compl, closure_coe_Ioo h]
+  rw [ProperArc.coe_compl, ProperArc.coe_ofIoo, interior_compl, ProperArc.closure_image_coe_Ioo h]
   simp
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

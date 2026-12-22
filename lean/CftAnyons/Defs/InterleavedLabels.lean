@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Logic.Embedding.Basic
+import CftAnyons.ForMathlib.FinCyclic
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Data.Fin.VecNotation
 
@@ -70,22 +71,16 @@ theorem evenLabel_ne_oddLabel (i j : Fin n) : evenLabel i ≠ oddLabel j := fun 
   rw [val_evenLabel, val_oddLabel] at this
   omega
 
-private theorem val_add_one {m : ℕ} [NeZero m] (a : Fin m) :
-    (a + 1).val = if a.val + 1 < m then a.val + 1 else 0 := by
-  rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod]
-  split_ifs with h
-  · exact Nat.mod_eq_of_lt h
-  · rw [show a.val + 1 = m by omega, Nat.mod_self]
-
 /-- The new cut of cell `i` follows the old cut `i`. `db: odd-label` -/
 theorem evenLabel_add_one [NeZero n] (i : Fin n) : evenLabel i + 1 = oddLabel i := by
   apply Fin.ext
-  rw [val_add_one, val_evenLabel, val_oddLabel, ite_eq_left (by omega)]
+  rw [Fin.val_add_one_eq_ite, val_evenLabel, val_oddLabel, ite_eq_left (by omega)]
 
 /-- The old cut `i + 1` follows the new cut of cell `i`, also in the last cell. `db: even-label` -/
 theorem oddLabel_add_one [NeZero n] (i : Fin n) : oddLabel i + 1 = evenLabel (i + 1) := by
   apply Fin.ext
-  rw [val_add_one, val_oddLabel, val_evenLabel, val_add_one]
+  rw [Fin.val_add_one_eq_ite, val_oddLabel, val_evenLabel,
+    Fin.val_add_one_eq_ite]
   split_ifs <;> omega
 
 /-- Example: two lists of length two. -/

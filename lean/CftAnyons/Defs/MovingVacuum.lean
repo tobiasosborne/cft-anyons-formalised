@@ -182,7 +182,8 @@ private theorem conjStarAlgEquiv_eq_map (W : ℂ ≃ₗᵢ[ℂ] ℂ ⊗̂ ℂ) (
     rw [← smul_eq_mul, map_smul, smul_apply]
   simp [Algebra.algebraMap_eq_smul_one, this]
 
-private theorem nextCut_eighteen (i : Fin 18) :
+/-- The gaps of 18 equidistant cuts. `db: next-cut` -/
+theorem nextCut_eighteen (i : Fin 18) :
     nextCut (fun i : Fin 18 ↦ (i.val : ℝ) / 18) i - (i.val : ℝ) / 18 = 1 / 18 := by
   fin_cases i <;> norm_num [nextCut, Fin.val_add]
 

@@ -9,6 +9,7 @@ public import CftAnyons.Defs.TensorPairPlace
 public import CftAnyons.Defs.TensorSlots
 public import CftAnyons.Defs.TransitionGate
 public import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.Results.Nets.TensorSlotExtension
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
@@ -148,25 +149,6 @@ theorem CircleNet.HasSpatialSplit.exists_absorb_family {A : CircleNet H} (hS : A
 
 /-! ### Strong continuity in the cut -/
 
-private theorem continuous_apply_of_norm_le_one {X E F : Type*} [TopologicalSpace X]
-    [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] {T : X → E →L[ℂ] F}
-    (hT : ∀ x, ‖T x‖ ≤ 1) (hc : ∀ z, Continuous fun x ↦ T x z) {v : X → E} (hv : Continuous v) :
-    Continuous fun x ↦ T x (v x) := by
-  refine continuous_iff_continuousAt.2 fun x₀ ↦ tendsto_iff_norm_sub_tendsto_zero.2 ?_
-  have h₁ : Filter.Tendsto (fun x ↦ ‖v x - v x₀‖ + ‖T x (v x₀) - T x₀ (v x₀)‖) (nhds x₀)
-      (nhds 0) := by
-    have a := tendsto_iff_norm_sub_tendsto_zero.1 (hv.tendsto x₀)
-    have b := tendsto_iff_norm_sub_tendsto_zero.1 ((hc (v x₀)).tendsto x₀)
-    simpa using a.add b
-  refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun x ↦ ?_) h₁
-  calc ‖T x (v x) - T x₀ (v x₀)‖ = ‖T x (v x - v x₀) + (T x (v x₀) - T x₀ (v x₀))‖ := by
-        rw [map_sub]; abel_nf
-    _ ≤ ‖T x (v x - v x₀)‖ + ‖T x (v x₀) - T x₀ (v x₀)‖ := norm_add_le _ _
-    _ ≤ _ := by
-      gcongr
-      exact ((T x).le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) (hT x))
-
 section covariant
 variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
   {S : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
@@ -175,14 +157,9 @@ variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotat
 include hR
 
 omit hR in
-private theorem norm_R_le (x : ℝ) : ‖(R x : H →L[ℂ] H)‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
-    rw [one_mul]; exact ((Unitary.linearIsometryEquiv (R x)).norm_map ξ).le
-
-omit hR in
 private theorem norm_RR_le (x : ℝ) : ‖HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H)‖ ≤ 1 :=
-  (HilbertTensor.norm_map_le _ _).trans (by
-    simpa using mul_le_mul (norm_R_le x) (norm_R_le x) (norm_nonneg _) zero_le_one)
+  ContinuousLinearMap.norm_le_one_of_mem_unitary
+    (HilbertTensor.map_mem_unitary (R x).2 (R x).2)
 
 private theorem R_mul (x : ℝ) (ξ : H) : (R x : H →L[ℂ] H) ((R (-x) : H →L[ℂ] H) ξ) = ξ := by
   have h : R x * R (-x) = 1 := by rw [← hR.map_add, add_neg_cancel, hR.map_zero]
@@ -218,7 +195,7 @@ theorem covariant_periodic (x : ℝ) : S (x + 1) = S x := by
 /-- A covariant family is strongly continuous. No measurable choice is involved. -/
 private theorem continuous_covariant (ξ : H) : Continuous fun x ↦ S x ξ := by
   simp only [covariant_apply hR hS _ ξ]
-  exact continuous_apply_of_norm_le_one (norm_RR_le) (continuous_RR hR)
+  exact ContinuousLinearMap.continuous_apply_of_norm_le_one norm_RR_le (continuous_RR hR)
     ((S 0).continuous.comp ((hR.continuous ξ).comp continuous_neg))
 
 /-- The inverses of a covariant family are strongly continuous. -/
@@ -235,7 +212,8 @@ private theorem continuous_covariant_symm (z : H ⊗̂ H) : Continuous fun x ↦
       HilbertTensor.ext_tmul fun a b ↦ by simp [R_mul hR]
     exact (congrArg (fun T : H ⊗̂ H →L[ℂ] H ⊗̂ H ↦ T z) h₂).symm
   simp only [h]
-  exact continuous_apply_of_norm_le_one (norm_R_le) (fun ξ ↦ hR.continuous ξ)
+  exact ContinuousLinearMap.continuous_apply_of_norm_le_one
+    (fun x ↦ ContinuousLinearMap.norm_le_one_of_mem_unitary (R x).2) hR.continuous
     ((S 0).symm.continuous.comp ((continuous_RR hR z).comp continuous_neg))
 
 end covariant
@@ -249,7 +227,7 @@ theorem continuous_transitionGate {A : CircleNet H} {R : ℝ → unitary (H →L
     (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
       HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ)) (z : H ⊗̂ H) :
     Continuous fun p : ℝ × ℝ ↦ (transitionGate (S p.1) (S' p.2)).val z :=
-  continuous_apply_of_norm_le_one (T := fun p : ℝ × ℝ ↦
+  ContinuousLinearMap.continuous_apply_of_norm_le_one (T := fun p : ℝ × ℝ ↦
       ((S' p.2).toContinuousLinearEquiv : H →L[ℂ] H ⊗̂ H))
     (fun p ↦ (S' p.2).toLinearIsometry.norm_toContinuousLinearMap_le)
     (fun ξ ↦ (continuous_covariant hR hS' ξ).comp continuous_snd)
@@ -261,11 +239,6 @@ private theorem placeGate_mem {i j : Fin n} (h : i ≠ j) (V V' : H ≃ₗᵢ[�
     placePair i j h (transitionGate V V').val ∈
       unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
   Unitary.map_mem _ (transitionGate V V').2
-
-private theorem norm_le_one {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
-    [CompleteSpace K] {a : K →L[ℂ] K} (ha : a ∈ unitary (K →L[ℂ] K)) : ‖a‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
-    rw [one_mul]; exact ((Unitary.linearIsometryEquiv ⟨a, ha⟩).norm_map ξ).le
 
 /-- A product of placed gates is unitary. `module: transition-gate-rules.products_unitary` -/
 theorem prod_gates_mem_unitary {ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p i ≠ q i)
@@ -308,13 +281,16 @@ theorem continuous_prod_gates {ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p 
   | cons i l ih =>
     simp only [List.map_cons, List.prod_cons, mul_apply_eq_comp]
     have hm (s : X) := placeGate_mem (n := n) (hpq i) (V s i) (V' s i)
-    refine continuous_apply_of_norm_le_one (T := fun s ↦ placePair (p i) (q i) (hpq i)
-      (transitionGate (V s i) (V' s i)).val) (fun s ↦ norm_le_one (hm s)) (fun w ↦ ?_) ih
+    refine ContinuousLinearMap.continuous_apply_of_norm_le_one
+      (T := fun s ↦ placePair (p i) (q i) (hpq i) (transitionGate (V s i) (V' s i)).val)
+      (fun s ↦ ContinuousLinearMap.norm_le_one_of_mem_unitary (hm s)) (fun w ↦ ?_) ih
     refine continuous_iff_continuousAt.2 fun s₀ ↦ ?_
     exact (isNormalOn_placePair (E := H) _ _ (hpq i)).tendsto_apply (r := 1)
       (a := fun s ↦ (transitionGate (V s i) (V' s i)).val)
       (b := (transitionGate (V s₀ i) (V' s₀ i)).val)
-      (Filter.Eventually.of_forall fun s ↦ ⟨mem_univ _, norm_le_one (transitionGate _ _).2⟩)
-      ⟨mem_univ _, norm_le_one (transitionGate _ _).2⟩ (fun ξ ↦ (hc i ξ).tendsto s₀) w
+      (Filter.Eventually.of_forall fun s ↦
+        ⟨mem_univ _, ContinuousLinearMap.norm_le_one_of_mem_unitary (transitionGate _ _).2⟩)
+      ⟨mem_univ _, ContinuousLinearMap.norm_le_one_of_mem_unitary (transitionGate _ _).2⟩
+      (fun ξ ↦ (hc i ξ).tendsto s₀) w
 
 end CftAnyons

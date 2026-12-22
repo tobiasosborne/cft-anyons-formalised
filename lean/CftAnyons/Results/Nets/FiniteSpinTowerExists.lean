@@ -14,6 +14,7 @@ public import CftAnyons.Results.Nets.FiniteCodeComparison
 public import CftAnyons.Results.Nets.FullOutputLifts
 public import CftAnyons.Results.Nets.SpinEnergy
 public import CftAnyons.Results.Nets.UniformSubspaceCutoff
+import CftAnyons.ForMathlib.IsometryCompression
 
 /-! # Finite spin towers from cyclic vector codes -/
 
@@ -132,13 +133,6 @@ private theorem exists_alphabet_refinements (C : CyclicVectorCode A R) (P : ℕ 
     | succ k => exact (hnext k (j k)).1
   choose L hL using fun k ↦ (hnext k (j k)).2
   exact ⟨fun k ↦ G k (j k), L, hj, hL⟩
-
-private theorem norm_le_one_of_isometry {E F : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    (M : E →L[ℂ] F) (hM : M† ∘L M = 1) : ‖M‖ ≤ 1 :=
-  M.opNorm_le_bound zero_le_one fun x ↦ by
-    rw [M.norm_map_iff_adjoint_comp_self.mpr hM x, one_mul]
 
 private theorem alphabet_card_pos (C : CyclicVectorCode A R) (k : ℕ)
     (P : H →L[ℂ] H) (hP : P A.vacuum = A.vacuum) (hΩ : ‖A.vacuum‖ = 1)
@@ -299,7 +293,7 @@ theorem exists_finiteSpinTower {H : Type*} [NormedAddCommGroup H] [InnerProductS
     have h := congrArg adjoint (hTP k)
     rw [adjoint_comp, ← star_eq_adjoint (P k), (hproj k).isSelfAdjoint.star_eq] at h
     exact h
-  have hM k := norm_le_one_of_isometry (C.code k) (C.adjoint_comp_code k)
+  have hM k := norm_le_one_of_adjoint_comp_self (C.adjoint_comp_code k)
   have herr : Tendsto (fun k ↦ ‖(χ k).e ∘L T k - C.code k ∘L P k‖) atTop (𝓝 0) := by
     refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun k ↦ (E k).error_le) ?_
     simpa only [mul_zero] using summable_tolerance.tendsto_atTop_zero.const_mul 2
@@ -310,7 +304,7 @@ theorem exists_finiteSpinTower {H : Type*} [NormedAddCommGroup H] [InnerProductS
       (((summable_tolerance.mul_left 3).add
         (((summable_nat_add_iff 1).2 summable_tolerance).mul_left 2)).add C.summable)
     intro k
-    have hv := norm_le_one_of_isometry (C.circuit k).op (C.circuit k).adjoint_comp_op
+    have hv := norm_le_one_of_adjoint_comp_self (C.circuit k).adjoint_comp_op
     have hb := norm_comp_sub_comp_le_four (χ k).e (χ (k + 1)).e (χ (k + 1)).adjoint_comp
       (T k) (T (k + 1)) (C.code k) (C.code (k + 1)) (P k) (P (k + 1))
       (hproj k) (hT k) (hnest k) (L k).op (C.circuit k).op hv

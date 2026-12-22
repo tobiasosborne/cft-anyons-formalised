@@ -36,43 +36,8 @@ private theorem placePair_mul_map_of_unitary (u : unitary (H →L[ℂ] H)) {i j 
     {T T' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
     (hT : T * HilbertTensor.map (u : H →L[ℂ] H) u = HilbertTensor.map (u : H →L[ℂ] H) u * T') :
     placePair i j h T * map n (u : H →L[ℂ] H) = map n (u : H →L[ℂ] H) * placePair i j h T' := by
-  let P : unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
-    ⟨map n (u : H →L[ℂ] H), map_mem_unitary u.2⟩
-  let Q : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) :=
-    ⟨HilbertTensor.map (u : H →L[ℂ] H) u, HilbertTensor.map_mem_unitary u.2 u.2⟩
-  have hP : star P.val * P.val = 1 := Unitary.star_mul_self_of_mem P.2
-  have hP' : P.val * star P.val = 1 := Unitary.mul_star_self_of_mem P.2
-  have hu : star u.val * u.val = 1 := Unitary.star_mul_self_of_mem u.2
-  let φ : (H ⊗̂ H →L[ℂ] H ⊗̂ H) →⋆ₐ[ℂ] (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
-    ((Unitary.conjStarAlgAut ℂ _ P).toStarAlgHom.comp (placePair i j h)).comp
-      (Unitary.conjStarAlgAut ℂ _ (star Q)).toStarAlgHom
-  have hφ (S : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
-      φ S = P.val * placePair i j h (star Q.val * S * Q.val) * star P.val := by
-    change P.val * placePair i j h ((star Q).val * S * star (star Q).val) * star P.val = _
-    simp
-  have hpl (k : Fin n) (a : H →L[ℂ] H) :
-      P.val * place k (star u.val * a * u.val) * star P.val = place k a := by
-    have := placeAll_mul_place_mul_star (fun _ : Fin n ↦ u.2) k (star u.val * a * u.val)
-    rw [placeAll_const] at this
-    refine this.trans (congrArg _ ?_)
-    have hu' : u.val * star u.val = 1 := Unitary.mul_star_self_of_mem u.2
-    rw [← mul_assoc, ← mul_assoc, hu', one_mul, mul_assoc, hu', mul_one]
-  have key : φ = placePair i j h := eq_placePair i j h fun a b ↦ by
-    have hm : star Q.val * HilbertTensor.map a b * Q.val =
-        HilbertTensor.map (star u.val * a * u.val) (star u.val * b * u.val) := by
-      change star (HilbertTensor.map u.val u.val) * _ * HilbertTensor.map u.val u.val = _
-      rw [HilbertTensor.star_map]
-      exact HilbertTensor.ext_tmul fun x y ↦ by simp [mul_apply_eq_comp]
-    rw [hφ, hm, placePair_map, ← hpl i a, ← hpl j b]
-    simp only [mul_assoc]
-    rw [← mul_assoc (star P.val) P.val, hP, one_mul]
-  have hT' : star Q.val * T * Q.val = T' := by
-    rw [mul_assoc, show T * Q.val = Q.val * T' from hT, ← mul_assoc,
-      Unitary.star_mul_self_of_mem Q.2, one_mul]
-  have := hφ T
-  rw [key, hT'] at this
-  change placePair i j h T * P.val = P.val * _
-  rw [this, mul_assoc, hP, mul_one]
+  simpa only [placeAll_const] using
+    placePair_mul_placeAll (fun _ : Fin n ↦ u.2) h (fun _ _ _ ↦ rfl) hT
 
 /-- The gate between covariant unitaries, placed in two slots, is covariant. -/
 private theorem placeGate_mul_map (u : unitary (H →L[ℂ] H)) {i j : Fin n} (hij : i ≠ j)

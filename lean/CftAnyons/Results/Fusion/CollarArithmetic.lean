@@ -19,28 +19,6 @@ open Set
 
 namespace CftAnyons
 
-private theorem circleTurnPoint_add_int (t : ℝ) (q : ℤ) :
-    circleTurnPoint (t + q) = circleTurnPoint t := by
-  simp only [circleTurnPoint, mul_add, Circle.exp_add, Circle.exp_two_pi_mul_int, mul_one]
-
-/-- The arc of a run of cells, with its start given by any integer lift. -/
-private theorem coe_cellArc_intCast (M L : ℕ) [NeZero M] (i : ℤ) (hpos : 0 < L) (hL : L < M) :
-    (cellArc M L (i : ZMod M) hpos hL : Set (OnePoint ℝ)) =
-      circleTurnPoint '' Ioo ((i : ℝ) / M) (((i : ℝ) + L) / M) := by
-  have hM : (M : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne M
-  have hv : (((i : ZMod M).val : ℕ) : ℝ) = (i : ℝ) - M * ((i / M : ℤ) : ℝ) := by
-    have h : (((i : ZMod M).val : ℕ) : ℤ) = i - M * (i / M) := by
-      rw [ZMod.val_intCast, Int.emod_def]
-    exact_mod_cast congrArg (Int.cast : ℤ → ℝ) h
-  have h₁ : (i : ℝ) / M = ((i : ZMod M).val : ℝ) / M + ((i / M : ℤ) : ℝ) := by
-    rw [hv]; field_simp; ring
-  have h₂ : ((i : ℝ) + L) / M =
-      (((i : ZMod M).val + L : ℕ) : ℝ) / M + ((i / M : ℤ) : ℝ) := by
-    rw [Nat.cast_add, hv]; field_simp; ring
-  rw [h₁, h₂, ← image_add_const_Ioo, image_image]
-  simp only [circleTurnPoint_add_int]
-  rfl
-
 /-- The open cell arc of the children of the parents `j, …, j + k - 1`, enlarged by `d` children
 at each end, in turns. For `k = 0` it is the arc of the `2 * d` children around the parent
 boundary `j`. `module: collar-arithmetic.arc` -/
@@ -53,7 +31,7 @@ theorem cellArc_collar (n s M k d : ℕ) [NeZero M] (j : ℤ) (hM : M = 2 * n * 
   have hM0 := NeZero.ne M
   have hn : (n : ℝ) ≠ 0 := by rintro h; simp_all
   have hs : (s : ℝ) ≠ 0 := by rintro h; simp_all
-  rw [coe_cellArc_intCast]
+  rw [coe_cellArc_intCast']
   congr 2
   · rw [hM]; push_cast; field_simp
   · rw [hM]; push_cast; field_simp; ring

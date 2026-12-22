@@ -31,4 +31,12 @@ theorem image_centralizer {M N : Type*} [Mul M] [Mul N] (e : M ≃* N) (S : Set 
     apply e.injective
     simpa only [map_mul] using hx (e a) (mem_image_of_mem e ha)
 
+/-- A set inside the bicommutant of `T` has its bicommutant there.
+Auxiliary to `module: exponential-algebra-rules.mono`. -/
+theorem centralizer_centralizer_subset {M : Type*} [Mul M] {S T : Set M}
+    (h : S ⊆ centralizer (centralizer T)) :
+    centralizer (centralizer S) ⊆ centralizer (centralizer T) := by
+  simpa only [centralizer_centralizer_centralizer] using
+    centralizer_subset (centralizer_subset h)
+
 end Set
