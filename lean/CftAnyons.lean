@@ -602,6 +602,7 @@ import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.CutCircuit
+import CftAnyons.Results.Nets.CutRefinement
 import CftAnyons.Results.Nets.CutRefinement.Frames
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CylinderGeometry
