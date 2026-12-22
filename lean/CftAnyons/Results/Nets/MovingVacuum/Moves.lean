@@ -6,9 +6,10 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.CutMoves
+public import CftAnyons.Defs.NetIntertwiner
 public import CftAnyons.Defs.PastedRepresentation
+public import CftAnyons.Defs.TensorSlots
 public import CftAnyons.Defs.TwoCopyTransition
-public import CftAnyons.Defs.VacuumIntertwiner
 public import Mathlib.Topology.Instances.AddCircle.Real
 import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.ForMathlib.IsometryCompression
@@ -16,13 +17,14 @@ import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
+import CftAnyons.Results.Nets.TensorSlotExtension
 import CftAnyons.Results.Nets.TransitionGateRules
 
 /-! # One pass of moves: intertwiners and strong continuity
 
-An intertwiner from the vacuum to a pasted representation does not depend on the real lifts of the
-cuts, and one pass of moves carries it to the new cuts. For covariant families of transitions on the
-circle the gates and the pass of moves are strongly continuous in the cuts. -/
+An intertwiner from any family of maps of the net to a pasted representation does not depend on the
+real lifts of the cuts, and one pass of moves carries it to the new cuts. For covariant families of
+transitions on the circle the gates and the pass of moves are strongly continuous in the cuts. -/
 
 @[expose] public section
 
@@ -37,7 +39,22 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 namespace CircleNet
 
-variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} {K : Type*} [NormedAddCommGroup K]
+  [InnerProductSpace ℂ K] {ρ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+
+/-- A unitary intertwines a family of maps with the conjugated family.
+Auxiliary to `module: moving-vacuum.intertwines`. -/
+theorem isNetIntertwiner_conj [CompleteSpace K] {G : K →L[ℂ] K} (hG : G ∈ unitary (K →L[ℂ] K)) :
+    A.IsNetIntertwiner ρ (fun I a ↦ G * ρ I a * star G) G := fun I a _ ↦ by
+  change G * ρ I a * star G * G = G * ρ I a
+  rw [mul_assoc, Unitary.star_mul_self_of_mem hG, mul_one]
+
+/-- Filling with a unit vector intertwines a family of maps with its extension to all slots.
+Auxiliary to `module: moving-vacuum.intertwines`. -/
+theorem isNetIntertwiner_fillSlots {n m : ℕ} (f : Fin n ↪ Fin m) (ω : H) (hω : ‖ω‖ = 1)
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)} :
+    A.IsNetIntertwiner π (fun I a ↦ extendSlots f (π I a))
+      (fillSlots f ω hω).toContinuousLinearMap := fun _ _ _ ↦ extendSlots_fillSlots _ _ _ _
 
 /-- An intertwiner for one pasted representation at some lifts of the cuts is one for every pasted
 representation at all lifts, and there is one at all lifts.
@@ -45,9 +62,9 @@ Auxiliary to `module: moving-vacuum.intertwines`. -/
 theorem intertwiner_of_lift (hA : A.IsStronglyAdditive) {n : ℕ} [NeZero n] (hn : 2 ≤ n)
     {y w r : Fin n → ℝ} (hy : IsCircleCuts y r) (hw : IsCircleCuts w r)
     (h : ∀ i, (w i : UnitAddCircle) = y i) {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
-    {J : H →L[ℂ] HilbertTensorPow H n}
-    (hJ : ∃ π, A.IsPasted y r W π ∧ A.IsVacuumIntertwiner π J) :
-    (∃ π, A.IsPasted w r W π) ∧ ∀ π, A.IsPasted w r W π → A.IsVacuumIntertwiner π J := by
+    {J : K →L[ℂ] HilbertTensorPow H n}
+    (hJ : ∃ π, A.IsPasted y r W π ∧ A.IsNetIntertwiner ρ π J) :
+    (∃ π, A.IsPasted w r W π) ∧ ∀ π, A.IsPasted w r W π → A.IsNetIntertwiner ρ π J := by
   obtain ⟨π₀, h₀, hJ⟩ := hJ
   have h₁ := h₀.of_lift hy.lt_nextCut hw.lt_nextCut h
   refine ⟨⟨π₀, h₁⟩, fun π hπ I a ha ↦ ?_⟩
@@ -57,14 +74,14 @@ theorem intertwiner_of_lift (hA : A.IsStronglyAdditive) {n : ℕ} [NeZero n] (hn
 /-- One pass of moves carries an intertwiner at the old cuts to one at the new cuts.
 Auxiliary to `module: moving-vacuum.moved`. -/
 theorem intertwiner_moveGates (hA : A.IsStronglyAdditive) {n : ℕ} [NeZero n] (hn : 2 ≤ n)
-    {x r x' : Fin n → ℝ} {ρ : ℝ} (hx : IsCircleCuts x r) {V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {x r x' : Fin n → ℝ} {r₁ : ℝ} (hx : IsCircleCuts x r) {V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
     (hV : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (V i))
-    (h₀ : 0 < ρ) (h₁ : ρ < 1 / 8) (hV' : ∀ i, A.IsTwoCopyTransition (x' i) ρ h₀ h₁ (V' i))
-    (hn' : ∀ i, |x' i - x i| + ρ ≤ r i)
+    (h₀ : 0 < r₁) (h₁ : r₁ < 1 / 8) (hV' : ∀ i, A.IsTwoCopyTransition (x' i) r₁ h₀ h₁ (V' i))
+    (hn' : ∀ i, |x' i - x i| + r₁ ≤ r i)
     (hs : ∀ i j l, nextCut x i - x i + r j + |x' l - x l| ≤ 1 / 8)
-    {J : H →L[ℂ] HilbertTensorPow H n}
-    (hJ : ∃ π, A.IsPasted x r V π ∧ A.IsVacuumIntertwiner π J) :
-    ∃ π, A.IsPasted x' (fun _ ↦ ρ) V' π ∧ A.IsVacuumIntertwiner π ((moveGates V V').val ∘L J) := by
+    {J : K →L[ℂ] HilbertTensorPow H n}
+    (hJ : ∃ π, A.IsPasted x r V π ∧ A.IsNetIntertwiner ρ π J) :
+    ∃ π, A.IsPasted x' (fun _ ↦ r₁) V' π ∧ A.IsNetIntertwiner ρ π ((moveGates V V').val ∘L J) := by
   obtain ⟨π, hπ, hJ⟩ := hJ
   have hs' (i j) : nextCut x i - x i + r j ≤ 1 / 8 :=
     (le_add_of_nonneg_right (abs_nonneg _)).trans (hs i j i)
@@ -78,7 +95,7 @@ theorem intertwiner_moveGates (hA : A.IsStronglyAdditive) {n : ℕ} [NeZero n] (
     (fun i ↦ by linarith [hs' i (i + 1)])
     (fun i ↦ by linarith [hs i (i + 1) i, neg_abs_le (x' i - x i)])
     hV' (Fin.sub_one_ne_self hn) (moveGates_val V V' (Fin.sub_one_ne_self hn))
-  exact ⟨_, hπ', CircleNet.intertwiner_conj hG hJ⟩
+  exact ⟨_, hπ', (isNetIntertwiner_conj hG).comp hJ⟩
 
 /-! ### Strong continuity -/
 

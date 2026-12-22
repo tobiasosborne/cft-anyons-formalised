@@ -1,0 +1,18 @@
+# Review 1 of even-algebra-rules
+
+Reviewer GPT-6.2 Sol (high). Prover Claude Opus 5.6 (xhigh). 2026-12-22.
+
+Verdict: ACCEPT
+
+## Findings
+
+1. **Minor**, database entry even-algebra, as used in ⟨1⟩1 and covariance. State the bicommutant of the generators together with their adjoints in the main definition. The Lamport step and Lean already use that set. For the discrepancy, take \(h=\mathbb C\), \(F=H=\mathbb C^2\), \(j=1\), \(V=\{1\}\), and \(c(z)=\operatorname{Re}(z)(1+E_{12})\). The single generator is \(1+2E_{12}\). Its ordinary bicommutant is \(\operatorname{span}_{\mathbb C}\{1,E_{12}\}\), which is missing \(E_{21}\), whereas adjoining the adjoint gives bicommutant \(M_2(\mathbb C)\). The generator set is already closed under adjoints in the Fock cases.
+
+## Checked
+
+- Compared all eight Lean output types with the statements and both proofs, using the definitions of the Fock representation, even part, and even algebra. The invariant and odd_part cases use both accepted parity inputs with the Fock representation and even part, and the witness has the required vacuum and anticommutation properties. Each field takes one parity eigenspace into the other, so field pairs preserve both, including a zero odd part.
+- In generator and commutant, \(j^\dagger j=1\) and pair invariance give \(j(j^\dagger c(f)c(g)j)=c(f)c(g)j\). Injectivity gives the lifted commutation criterion, with reversal of \(f,g\) supplying adjoint closure of the Fock generators. In mono, the Fock norm equality gives separate real norm continuity and the two closed preimage arguments extend to the real closed span in both slots. Locality uses four CAR swaps and the same compression identity for both pairs, then tests against the generators of each algebra.
+- For cyclic, the vacuum condition gives \(c(if)\Omega=i c(f)\Omega\). The norm equality and dense complex span give the one-field step. In the induction the scalar CAR term deletes one field of a word of length \(s\), so has parity \(s-1\equiv s+1\pmod 2\). The other term uses the induction hypothesis and one field from \(V\), giving the same target parity. All field pairs then preserve \(X_0\), so \(j(H)\subseteq X_0\). Conversely, the even words of \(V\) act on \(j\omega\) through compressed generators. The empty word gives the vacuum, and completeness of \(H\) makes the isometric image of the closed orbit span closed.
+- Covariance uses the two onto isometries to conjugate the pair generators and their adjoints onto the target generators and their adjoints. The two target arguments independently lift through the image \(R(W)\). This works for arbitrary real-linear fields, an arbitrary map \(R\) satisfying the intertwining identity, and isometries \(j,j_2\) satisfying the stated compatibility, including ones whose ranges fail pair invariance.
+- For join, the invariant operators whose compressions commute with \(T\) form a unital algebra by multiplicativity of compression on that range. The two within-set pairs and the single mixed pair multiply to \(c(f)c(g)\) by the unit squares. The CAR give the reverse ordering by a scalar term minus that product. This covers all pairs in \(V\cup W\). If \(V=\varnothing\) or \(W=\varnothing\), the respective required unit witness cannot exist, and the union algebra itself is the algebra of the other set.
+- At \(h=0\) the field vanishes, \(F=\mathbb C\Omega\) by Fock cyclicity, and the even part is all of \(F\). Scalar algebras give cyclicity for every \(V\), including the empty set, and the odd part is zero. For general \(j\), the hypotheses of generator, commutant, commute and join require only the stated pair invariance. Mono and covariance allow arbitrary isometries subject to their own hypotheses.

@@ -1,16 +1,17 @@
 id = "sector-data-exist"
-title = "A covariant sector of a net gives data of a moving sector"
+title = "A covariant sector of a net gives data of a moving sector with the charge in slot 0"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "22a4723135d70474c64b9dbd8c8c202a47dd43e8b9cc3c75158db210597f9ad2"
 rows = ["L62", "L68"]
 source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
 source_commit = "9e443a7797"
 lean_module = "CftAnyons.Results.Nets.SectorDataExist"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
-notes = '''briefs/l68.md §2.1, §2.2. The reference isometry is reference-sector-copy at the reference cuts of the data. The periodic rotations are U'(t) = e^{-2πiht}U(t), h the spin: U'(1) = 1, so they pass to the circle, and the phase cancels in the covariance.
-The data of the moving vacuum are given, so one choice serves all sectors. The heat X, its trace and the irreducibility are not used. Every spin h with e^{2πih} equal to the full turn is allowed.'''
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''briefs/l68.md §2.1, §2.2. The reference isometry is that of sector-cell-copy for the vacuum isometry J_* of the data and the cell 0, which is always off infinity. The periodic rotations are U'(t) = e^{-2πiht}U(t), h the spin: U'(1) = 1, so they pass to the circle, and the phase cancels in the covariance.
+The explicit form J = Place_0(u) J_* V, with V trivial off the cell 0, is what the exterior comparison of the codes rests on. The data of the moving vacuum are given, so one choice serves all sectors. The heat X, its trace and the irreducibility are not used. Every spin h with e^{2πih} equal to the full turn is allowed.'''
 
 [[input]]
 kind = "definition"
@@ -30,11 +31,19 @@ ref = "net-intertwiner"
 
 [[input]]
 kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
 ref = "pasted-representation"
 
 [[input]]
 kind = "definition"
 ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
 
 [[input]]
 kind = "definition"
@@ -58,22 +67,6 @@ ref = "circle-net-haag-dual"
 
 [[input]]
 kind = "definition"
-ref = "circle-net-local-rigidity"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-spatial-split"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-local-implementers"
-
-[[input]]
-kind = "definition"
-ref = "circle-diffeo-group"
-
-[[input]]
-kind = "definition"
 ref = "circle-net-two-copy-transition"
 
 [[input]]
@@ -86,6 +79,14 @@ ref = "next-cut"
 
 [[input]]
 kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
 ref = "isometry"
 
 [[input]]
@@ -95,18 +96,20 @@ ref = "unitary"
 [[input]]
 kind = "module"
 name = "copy"
-ref = "reference-sector-copy.exists"
-type = '''CircleNet.IsPasted.exists_sector_isometry'''
+ref = "sector-cell-copy.exists"
+type = '''CircleNet.IsPasted.exists_cell_sector_isometry'''
 
 [[output]]
 name = "exists"
 type = '''(hadd : A.IsStronglyAdditive)
-    (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual) (hrigid : A.HasLocalRigidity)
-    (hS : A.HasSpatialSplit) {V : circleDiffeoGroup → unitary (H →L[ℂ] H)}
-    (hV : LocalImplementers A circleDiffeoGroup V) (D : MovingVacuumData A R)
+    (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual) (D : MovingVacuumData A R)
     {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)}
     {X : K →L[ℂ] K} {spin : ℝ} (h : A.IsCovariantSector R π U X spin) :
-    ∃ E : MovingSectorData D π, ∀ t : ℝ, (U t : K →L[ℂ] K) =
-      Complex.exp (2 * Real.pi * (spin * t) * Complex.I) • (E.rot t : K →L[ℂ] K)'''
-statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} that is strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous}, Haag dual \dref{circle-net-haag-dual}, locally rigid on the line \dref{circle-net-local-rigidity} and spatially split \dref{circle-net-spatial-split} and has projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}. Fix data of a moving vacuum for $A$ and unitaries $R$ \dref{moving-vacuum-data}, and let $(\pi,U,X)$ on $K$ with the spin $h\in\RR$ be a covariant sector of $A$ and $R$ \dref{covariant-sector}. Then there are data of a moving sector for $\pi$ \dref{moving-sector-data} whose rotations $U'$ satisfy $U(t)=\ee^{2\pi\ii ht}U'(t)$ for all real $t$.'''
+    ∃ (E : MovingSectorData D π) (u : unitary (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H),
+      (∀ t : ℝ, (U t : K →L[ℂ] K) =
+        Complex.exp (2 * Real.pi * (spin * t) * Complex.I) • (E.rot t : K →L[ℂ] K)) ∧
+      (∀ ξ, E.J ξ = HilbertTensorPow.place 0 (u : H →L[ℂ] H) (D.J (V ξ))) ∧
+      ∀ I : ProperArc, (∀ t, 0 < t → t < nextCut D.ξ 0 → circleTurnPoint t ∉ I) →
+        ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ)'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} that is strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous} and Haag dual \dref{circle-net-haag-dual}. Fix data of a moving vacuum for $A$ and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$ and the vacuum isometry $J_*$, and let $(\pi,U,X)$ on $K$ with the spin $h\in\RR$ be a covariant sector of $A$ and $R$ \dref{covariant-sector}. Then there are data of a moving sector for $\pi$ \dref{moving-sector-data} with rotations $U'$ and isometry $J_\pi$, a unitary $u$ on $H$ and a unitary $V\colon K\to H$ such that $U(t)=\ee^{2\pi\ii ht}U'(t)$ for all real $t$, $J_\pi=\Place{0}{u}\,J_*\,V$ \dref{tensor-place}, and $V\pi_I(a)=aV$ for every proper arc $I$ that contains no $\TurnPt{t}$ with $0<t<\NextCut{\xi}{0}$ \dref{circle-turn-point}, \dref{next-cut} and every $a\in A(I)$.'''
 lean = "CftAnyons.CircleNet.IsCovariantSector.exists_movingSectorData"

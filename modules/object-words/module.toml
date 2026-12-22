@@ -1,0 +1,191 @@
+id = "object-words"
+title = "Words of letters that carry objects, on the line and on the ring"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L15", "L68"]
+source_files = ["research/sparse-sweep.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.ObjectWords"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''The coherence behind the sum over words ⊕ Hom(a, A_⊗) of a ring whose letters carry objects (L68 §2). The ring Hamiltonian of tranche L2 has letters 1, b_q, A_q, c_q, and its clock words are all words, legal or not, so words with any number of charged letters occur. The legal ones have one or two charged letters: one_mark and two_marks identify them with mark-word and with the pair word of the probe. All unitaries E and R are given by an existence statement with one E for all letters v. If the letters are isometries, v_⊗ is a monomorphism and E, R are determined by the formula. The objects are indexed by cells, not by letters of an alphabet, so that an alphabet with payloads (letter = tag and datum, object depending on the tag only) needs no transport of types.
+Proof idea. inner, split, relabel: induction on the length, dagger-monoidal gives unitary structure maps. one_mark: induction on the length as in one-mark-rotation.append_unit; first the word of units, then the mark. two_marks: one_mark on the last M cells. rotate: split with k = M, n = 1 at the last letter, bend A_M (standard-duals-exist, bend-unitary.unitary) and one-mark-rotation.covariance for S = v_M, T = v'_⊗. ring-rotation is the inverse of the bend. arc: definition of the arc operator and the interchange law. An even longer regrouping of words of words is left to tranche L3.'''
+
+[[input]]
+kind = "module"
+name = "bend_unitary"
+ref = "bend-unitary.unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'],
+  Function.Bijective (bend ℂ z X X' V) ∧
+  ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "bend_covariance"
+ref = "one-mark-rotation.covariance"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) (A A' X X' V W : C) [ExactPairing A A'] [IsStandard A A']
+    [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ A ⊗ V) (S : A ⟶ X) (T : V ⟶ W) :
+    bend ℂ z X X' W (f ≫ (S ⊗ₘ T)) = bend ℂ z A A' V f ≫ (T ⊗ₘ S)'''
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "word-object"
+
+[[input]]
+kind = "definition"
+ref = "object-word"
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "adjoint-pairing"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[output]]
+name = "inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
+    [DaggerCategory C] [DaggerMonoidal C] {ι : Type*} {A : ι → C} {X : C} (v : ∀ i, A i ⟶ X)
+    (hv : IsObjectCopies v) (M : ℕ) :
+    IsObjectCopies (fun w : Fin M → ι ↦ objectWord M fun i ↦ v (w i))'''
+statement = '''Let $\cat C$ be a preadditive monoidal category with a monoidal dagger (\dref{dagger-monoidal}) and biadditive tensor product, and $v_l\colon B_l\to X$, $l\in I$, orthonormal copies (\dref{object-copies}). For every $M$ the words $(v_{w_0},\dots,v_{w_{M-1}})_\otimes$ (\dref{object-word}), $w\in I^M$, are orthonormal copies of the objects $(B_{w_0},\dots,B_{w_{M-1}})_\otimes$ (\dref{word-object}).'''
+lean = "CategoryTheory.IsObjectCopies.objectWord"
+
+[[output]]
+name = "split"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {k n M : ℕ} (h : k + n = M) (A : Fin M → C) :
+    ∃ E : wordObj k (fun i ↦ A (Fin.cast h (Fin.castAdd n i))) ⊗
+        wordObj n (fun i ↦ A (Fin.cast h (Fin.natAdd k i))) ≅ wordObj M A,
+      E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
+        (objectWord k (fun i ↦ v (Fin.cast h (Fin.castAdd n i))) ⊗ₘ
+            objectWord n (fun i ↦ v (Fin.cast h (Fin.natAdd k i)))) ≫ (tensorPowIso X h).hom =
+          E.hom ≫ objectWord M v'''
+statement = '''Let $\cat C$ be a monoidal category with a monoidal dagger, $k+n=M$, $A=(A_0,\dots,A_{M-1})$ objects, $A'=(A_0,\dots,A_{k-1})$ and $A''=(A_k,\dots,A_{M-1})$. There is a unitary $E\colon A'_\otimes\otimes A''_\otimes\to A_\otimes$ (\dref{word-object}) such that for all $X$ and all $v_i\colon A_i\to X$, with $v'=(v_0,\dots,v_{k-1})$ and $v''=(v_k,\dots,v_{M-1})$, the morphism $v'_\otimes\otimes v''_\otimes$, followed by $X^{\otimes k}\otimes X^{\otimes n}\cong X^{\otimes M}$ (\dref{tensor-power-iso}), is $v_\otimes E$. The unitary $E$ does not depend on $X$ and $v$.'''
+lean = "CategoryTheory.exists_objectWord_split"
+
+[[output]]
+name = "relabel"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {M : ℕ} {A B : Fin M → C} (e : ∀ i, A i ⟶ B i) :
+    ∃ E : wordObj M A ⟶ wordObj M B,
+      ((∀ i, e i ≫ (e i)† = 𝟙 _) → E ≫ E† = 𝟙 _) ∧ ((∀ i, (e i)† ≫ e i = 𝟙 _) → E† ≫ E = 𝟙 _) ∧
+      ∀ {X : C} (v : ∀ i, B i ⟶ X), objectWord M (fun i ↦ e i ≫ v i) = E ≫ objectWord M v'''
+statement = '''Let $\cat C$ be as in \texttt{split}, $A_i,B_i$, $0\le i<M$, objects and $e_i\colon A_i\to B_i$ morphisms. There is $E\colon A_\otimes\to B_\otimes$ with $(v_0e_0,\dots,v_{M-1}e_{M-1})_\otimes=v_\otimes E$ for all $X$ and all $v_i\colon B_i\to X$. If all $e_i$ are isometries, so is $E$, and if all $\adj{e_i}$ are isometries, so is $\adj E$.'''
+lean = "CategoryTheory.exists_objectWord_relabel"
+
+[[output]]
+name = "one_mark"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {M : ℕ} (A : Fin M → C) (j : Fin M) (hA : ∀ i, i ≠ j → A i = 𝟙_ C) :
+    ∃ E : wordObj M A ≅ A j, E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
+      objectWord M v =
+        E.hom ≫ markWord (v j) (fun i ↦ if h : i = j then 0 else eqToHom (hA i h).symm ≫ v i) M j id'''
+statement = '''Let $\cat C$ be as in \texttt{split}, $A_0,\dots,A_{M-1}$ objects and $0\le j<M$ with $A_i=\funit$ for $i\ne j$. There is a unitary $E\colon A_\otimes\to A_j$ such that for all $X$ and all $v_i\colon A_i\to X$ the word $v_\otimes$ is $\markword{v_j}{j}{\mathrm{id}}E$, the word with the charged letter $v_j$ in the cell $j$ and the unit letters $v_i$ in the cells $i\ne j$ (\dref{mark-word}).'''
+lean = "CategoryTheory.exists_objectWord_eq_markWord"
+
+[[output]]
+name = "two_marks"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {M : ℕ} (A : Fin (M + 1) → C) (y : Fin M) (hA : ∀ i, i ≠ y → A i.succ = 𝟙_ C) :
+    ∃ E : wordObj (M + 1) A ≅ A 0 ⊗ A y.succ, E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
+      objectWord (M + 1) v = E.hom ≫ (v 0 ⊗ₘ
+        markWord (v y.succ) (fun i ↦ if h : i = y then 0 else eqToHom (hA i h).symm ≫ v i.succ) M y id)'''
+statement = '''Let $\cat C$ be as in \texttt{split}, $A_0,\dots,A_M$ objects and $0\le y<M$ with $A_{i+1}=\funit$ for $0\le i<M$, $i\ne y$. There is a unitary $E\colon A_\otimes\to A_0\otimes A_{y+1}$ such that for all $X$ and all $v_i\colon A_i\to X$ the word $v_\otimes$ is $(v_0\otimes\markword{v_{y+1}}{y}{\mathrm{id}})E$ with the unit letters $v_{i+1}$, $i\ne y$ (\dref{mark-word}).'''
+lean = "CategoryTheory.exists_objectWord_eq_mark_tensor_markWord"
+
+[[output]]
+name = "rotate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    {M : ℕ} (A : Fin (M + 1) → C) :
+    ∃ R : (z.1 ⟶ wordObj (M + 1) A) ≃ₗ[ℂ] (z.1 ⟶ wordObj (M + 1) fun i ↦ A ((finRotate (M + 1)).symm i)),
+      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g), traceForm a' (R f) (R g) = traceForm a' f g) ∧
+      ∀ (X X' : C) [ExactPairing X X'] [IsStandard X X'] (v : ∀ i, A i ⟶ X) (f),
+        Center.ringRotation z X X' (M + 1) (f ≫ objectWord (M + 1) v) =
+          R f ≫ objectWord (M + 1) fun i ↦ v ((finRotate (M + 1)).symm i)'''
+statement = '''Let $\cat C$ be a unitary fusion category, $z=(a,e)$ an object of the unitary centre (\dref{unitary-centre}), $A_0,\dots,A_M$ objects and $A^+=(A_M,A_0,\dots,A_{M-1})$. There is a linear bijection $R\colon\Hom a{A_\otimes}\to\Hom a{A^+_\otimes}$ that preserves the trace form (\dref{trace-form}) for every standard solution of $a$, such that for all $X$ with a standard solution, all $v_i\colon A_i\to X$ and all $f$ the rotation of the ring (\dref{ring-rotation}) sends $v_\otimes f$ to $v^+_\otimes R(f)$ with $v^+=(v_M,v_0,\dots,v_{M-1})$. The map $R$ does not depend on $X$ and $v$.'''
+lean = "CategoryTheory.Center.exists_ringRotation_comp_objectWord"
+
+[[output]]
+name = "arc"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (X X' : C)
+    [ExactPairing X X'] {ι : Type*} [Fintype ι] {k n M : ℕ} (h : k + n = M)
+    {A : Fin k → C} (v : ∀ i, A i ⟶ X) {A' : ι → Fin k → C} (v' : ∀ s i, A' s i ⟶ X)
+    {B : Fin n → C} (r : ∀ i, B i ⟶ X) (T : tensorPow X k ⟶ tensorPow X k)
+    (t : ∀ s, wordObj k A ⟶ wordObj k (A' s))
+    (hT : objectWord k v ≫ T = ∑ s, t s ≫ objectWord k (v' s)) (l : ℤ)
+    (f : z.1 ⟶ wordObj k A ⊗ wordObj n B) :
+    Center.arcOp z X X' h l T ((Center.ringRotation z X X' M ^ l)
+        (f ≫ (objectWord k v ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)) =
+      ∑ s, (Center.ringRotation z X X' M ^ l)
+        (f ≫ t s ▷ wordObj n B ≫ (objectWord k (v' s) ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)'''
+statement = '''Let $\cat C$ be a unitary fusion category, $z=(a,e)$ an object of its centre, $X$ an object with a dual, $k+n=M$, $v_i\colon A_i\to X$, $0\le i<k$, and $r_i\colon B_i\to X$, $0\le i<n$, morphisms, and $T$ an endomorphism of $X^{\otimes k}$ with $Tv_\otimes=\sum_{s\in I}v^s_\otimes t_s$ for a finite set $I$, letters $v^s_i\colon A^s_i\to X$ and morphisms $t_s\colon A_\otimes\to A^s_\otimes$. Let $U$ be the rotation of the ring, $l\in\ZZ$ and $f\colon a\to A_\otimes\otimes B_\otimes$. Then the arc operator $T_{[l]}$ (\dref{arc-operator}) sends $U^l((v_\otimes\otimes r_\otimes)f)$ to $\sum_sU^l((v^s_\otimes\otimes r_\otimes)(t_s\otimes\one)f)$, where $X^{\otimes k}\otimes X^{\otimes n}$ is identified with $X^{\otimes M}$ (\dref{tensor-power-iso}). For $l=0$ this is composition with $T\otimes\one$.'''
+lean = "CategoryTheory.Center.arcOp_comp_objectWord"
