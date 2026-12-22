@@ -27,7 +27,6 @@ Hamiltonian of the net, and the result is no evidence for the final theorem of t
 
 @[expose] public section
 
-open TopologicalSpace
 open scoped ENNReal InnerProductSpace
 
 namespace CftAnyons
@@ -58,15 +57,15 @@ private theorem exists_weights {ι : Type*} [Countable ι] (o : ι) :
     · subst h; simp
     · simp [h]
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
 /-- Every net on the circle with a rotation group, on a separable Hilbert space, has a heat for its
 vacuum and its rotations. So the mere existence of a heat restricts no rotation covariant net on a
 separable space. The heat constructed here has nothing to do with a Hamiltonian of the net: it uses
 the rotations and the vacuum only, not the local algebras, and its weights are arbitrary. The result
 is no evidence for the final theorem of the project. `module: rotation-heat.exists` -/
-theorem exists_netDynamics [SeparableSpace H] {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
-    (hR : A.IsRotationCovariant R) : ∃ X : H →L[ℂ] H, NetDynamics A.vacuum R X := by
+theorem exists_netDynamics {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) :
+    ∃ X : H →L[ℂ] H, NetDynamics A.vacuum R X := by
   obtain ⟨ι, b, o, m, ho, hm⟩ := exists_hilbertBasis_of_periodic_unitary hR.map_add hR.map_one
     hR.continuous A.vacuum_norm hR.vacuum
   have := b.orthonormal.countable
