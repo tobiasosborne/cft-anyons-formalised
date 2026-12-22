@@ -48,3 +48,15 @@ citation, link, form. Check `~/Projects/cft-anyons` and its notes for links befo
 | `controls/` | Bischoff, Models in boundary quantum field theory associated with lattices and loop group models, arXiv:1108.4889 | PDF |
 | `controls/` | Buchholz, Schulz-Mirbach, Haag duality in conformal quantum field theory, Rev. Math. Phys. 2 (1990), preprint DESY 90-040, https://inspirehep.net/files/1137e461351aba62fbcbd0177855b360 | PDF scan, no text layer |
 | `nuclearity/` | Jäkel, Nuclearity and split for thermal quantum field theories, arXiv:hep-th/9811227v1; Buchholz, D'Antoni, Phase space properties of charged fields in theories of local observables, arXiv:hep-th/9410185v2 | PDF |
+| `index/` | Pimsner, Popa, Entropy and index for subfactors, Ann. Sci. ENS 19 (1986), https://doi.org/10.24033/asens.1504 | PDF |
+| `index/` | Choda, Hiai, Entropy for canonical shifts II, Publ. RIMS 27 (1991) 461-489, https://ems.press/content/serial-article-files/40398 | PDF |
+| `index/` | Hiai, Minimizing indices of conditional expectations onto a subfactor, Publ. RIMS 24 (1988) 673-678, https://ems.press/content/serial-article-files/42449 | PDF |
+| `index/` | Izumi, Application of fusion rules to classification of subfactors, Publ. RIMS 27 (1991) 953-994, https://ems.press/content/serial-article-files/40423 | PDF |
+| `index/` | Izumi, Inclusions of simple C*-algebras, arXiv:math/0106117v1 | PDF |
+| `index/` | Izumi, Longo, Popa, A Galois correspondence for compact groups of automorphisms of von Neumann algebras, arXiv:funct-an/9604004v2 | PDF |
+| `index/` | Frank, Kirchberg, On conditional expectations of finite index, arXiv:math/9804074v3 | PDF |
+| `index/` | Frank, Normal conditional expectations of finite index and sets of modular generators, arXiv:math/9809152v2 | PDF |
+| `index/` | Longo, Rehren, Nets of subfactors, arXiv:hep-th/9411077 | PDF |
+| `index/` | Longo, Roberts, A theory of dimension, arXiv:funct-an/9604008v1 | PDF |
+| `index/` | Bartels, Douglas, Henriques, Dualizability and index of subfactors, arXiv:1110.5671v2 | PDF |
+| `index/` | Bischoff, Kawahigashi, Longo, Rehren, Tensor categories and endomorphisms of von Neumann algebras, arXiv:1407.4793v3 | PDF |
