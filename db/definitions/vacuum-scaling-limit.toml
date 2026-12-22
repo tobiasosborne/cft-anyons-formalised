@@ -181,7 +181,7 @@ term = "type I factor"
 statement = '''A von Neumann algebra $F$ on a complex Hilbert space $H$ \dref{von-neumann-algebra} is a type I factor if there are complex Hilbert spaces $K_1,K_2$ and a unitary $W\colon H\to\HTensor{K_1}{K_2}$ \dref{hilbert-tensor} such that an operator $T\in\BH{H}$ lies in $F$ if and only if $WT\adj{W}=c\otimes\one$ \dref{operator-tensor} for some $c\in\BH{K_1}$.'''
 notes = '''The spatial form. The usual definition (a factor with a nonzero abelian, that is minimal, projection) gives it by \tref{type-i-factor-spatial-form}; conversely B(K₁) ⊗ 1 is a factor and has the minimal projections of B(K₁), if H ≠ 0. For H = 0 the zero algebra counts here and not in the usual definition; every net has a unit vector, so this does not matter for split-property. K₁ and K₂ are taken in the universe of H, which loses nothing: both embed isometrically in H. Examples: B(H) (K₂ = ℂ) and the scalars (K₁ = ℂ). Non-example: the diagonal matrices on ℂ².'''
 lean = "CftAnyons.IsTypeIFactor"
-lean_status = "todo"
+lean_status = "project"
 uses = ["von-neumann-algebra", "hilbert-tensor", "operator-tensor", "unitary", "one"]
 lean_form = '''def IsTypeIFactor {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (F : VonNeumannAlgebra H) : Prop :=
   ∃ (K₁ K₂ : Type u) (_ : NormedAddCommGroup K₁) (_ : InnerProductSpace ℂ K₁) (_ : CompleteSpace K₁)
@@ -194,7 +194,7 @@ term = "split property of a net on the circle"
 statement = '''A net on the circle $A$ \dref{circle-net} has the split property if for any two proper arcs $J,I$ with $J$ compactly inside $I$ \dref{compactly-inside} there is a type I factor $F$ \dref{type-i-factor} with $A(J)\subseteq F\subseteq A(I)$.'''
 notes = '''D'Antoni, Longo and Rădulescu, arXiv:math/9810003v1, §3, p. 10: "a net A is said to satisfy the split property if there exists an intermediate type I factor A(I₁) ⊂ F ⊂ A(I₂) whenever the closure of the interval I₁ is contained in the interior of the interval I₂." This is the hypothesis of L94 §1 and L76. circle-net-spatial-split is the form that the constructions use; module spatial-split-from-split-property derives it. Examples: the trivial net; on paper the Virasoro nets with c < 1. Non-example: the constant net of the diagonal matrices on ℂ², where F would be the diagonal algebra.'''
 lean = "CftAnyons.CircleNet.HasSplitProperty"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle-net", "compactly-inside", "type-i-factor"]
 lean_form = '''def CircleNet.HasSplitProperty (A : CircleNet H) : Prop :=
   ∀ J I : ProperArc, J.CompactlyInside I → ∃ F : VonNeumannAlgebra H, IsTypeIFactor F ∧ A.algebras J ≤ F ∧ F ≤ A.algebras I'''
