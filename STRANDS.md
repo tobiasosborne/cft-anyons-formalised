@@ -382,6 +382,14 @@ the dual chosen before the net, and for the unshifted Hamiltonians. The time wid
 hypothesis, as `uniform-inverse-of-code`, after one review of its design. It is a conditional result and does not close L94. On the site
 1 ⊕ 1 the rings do not see the category, so the main form is the one for every unit site.
 
+11:09: ruling (advisor), shared definitions of step 4 (`modules/cyclic-vector-code-exists/definitions.md`): accepted, with one
+new condition on the reference radii (R9). They are internal to the construction, so Lean judges them and they get no separate
+review. On paper only so far: the bounds on the gaps and that J_k(x) intertwines the vacuum where the weight is not zero.
+
+11:09: tranche bank is complete: `lattice-vector-tower` and its ten helpers are verified (8bfcd0d, 789 outputs in the gate). L41 is covered
+along the whole tower. That a given net has a finite spin tower is an input there. Claude is at 97 per cent of the week, so no new tranche
+starts; clock and nets go on until 99 per cent.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
