@@ -9,6 +9,7 @@ public import CftAnyons.Defs.NetDynamics
 public import CftAnyons.Defs.TimeResolutionFamily
 public import CftAnyons.Defs.TimeTranslate
 public import CftAnyons.Defs.VacuumScalingLimit
+import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.OutputWords
@@ -249,7 +250,7 @@ theorem IsVacuumScalingLimit.tendsto_represented_average {K : ℕ → Type*}
     · exact hf
     · exact integrable_conj hf
   have hle (k) (t : ℝ) := NormedSpace.norm_exp_I_smul_le_one (hh k) t
-  have hint (k) := integrable_dilation_smul hgi (η k) (NormedSpace.continuous_exp_I_smul (h k))
+  have hint (k) := hgi.dilation_smul (η k) (NormedSpace.continuous_exp_I_smul (h k))
     (hle k)
   set a : ∀ k, O.𝔄 k := fun k ↦
     ∫ t : ℝ, ((η k : ℂ)⁻¹ * g (t / η k)) • exp (((t : ℂ) * Complex.I) • h k)
@@ -306,7 +307,7 @@ theorem IsVacuumScalingLimit.tendsto_averaged_words {K : ℕ → Type*}
   have hcn (i k t) : ‖c i k t‖ ≤ M := norm_conj_exp_le (hh k) (hM i k) t
   let z (i) (t : ℝ) (k) : O.𝔄 k := ∫ s : ℝ, ((η k : ℂ)⁻¹ * f (s / η k)) • c i k (t + s)
   have hci (i k) (t : ℝ) : Integrable fun s : ℝ ↦ ((η k : ℂ)⁻¹ * f (s / η k)) • c i k (t + s) :=
-    integrable_dilation_smul hf (η k) ((hcc i k).comp (continuous_const.add continuous_id))
+    hf.dilation_smul (η k) ((hcc i k).comp (continuous_const.add continuous_id))
       fun s ↦ hcn i k _
   have hz (i) (t : ℝ) (k) : timeTranslate (P.heat k) t (smearedProbe (P.heat k) (O.π k (x i k))
       (fun s ↦ (η k : ℂ)⁻¹ * f (s / η k))) = O.π k (z i t k) := by

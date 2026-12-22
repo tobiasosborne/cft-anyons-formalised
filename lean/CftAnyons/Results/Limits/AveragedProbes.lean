@@ -50,11 +50,6 @@ section Heat
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-private theorem norm_stripUnitary_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
-    (hinj : Function.Injective X) (t : ℝ) (v : H) : ‖stripUnitary X t v‖ = ‖v‖ :=
-  ContinuousLinearMap.norm_map_of_mem_unitary
-    ((stripGenerator_isSelfAdjoint X h0 h1 hinj).2.2.2.2.2.2.2.1 t).2.2 v
-
 private theorem stripUnitary_zero_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
     (hinj : Function.Injective X) (v : H) : stripUnitary X 0 v = v := by
   have hadd := (stripGenerator_isSelfAdjoint X h0 h1 hinj).2.2.2.2.2.2.2.2 0 0

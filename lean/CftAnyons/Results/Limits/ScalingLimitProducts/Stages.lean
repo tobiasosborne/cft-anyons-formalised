@@ -107,22 +107,6 @@ theorem norm_prod_ofFn_le {M : ℝ} {m : ℕ} (f : Fin m → 𝔄) (hf : ∀ i, 
     exact (norm_mul_le _ _).trans (mul_le_mul ((hf 0).trans (le_max_right _ _))
       (ih _ fun i ↦ hf _) (norm_nonneg _) (zero_le_one.trans (le_max_left _ _)))
 
-/-- Step <1>2 for the weights `ε⁻¹ g (t / ε)` in a Banach space. -/
-theorem integrable_dilation_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    {g : ℝ → ℂ} (hg : Integrable g) (ε : ℝ) {c : ℝ → F} (hc : Continuous c) {C : ℝ}
-    (hC : ∀ t, ‖c t‖ ≤ C) : Integrable fun t : ℝ ↦ ((ε : ℂ)⁻¹ * g (t / ε)) • c t :=
-  (hg.inv_mul_comp_div ε).smul_bdd C hc.aestronglyMeasurable (.of_forall hC)
-
-/-- Step <1>2: the norm of an average with the weight `ε⁻¹ g (t / ε)`. -/
-theorem norm_integral_dilation_smul_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    {g : ℝ → ℂ} (hg : Integrable g) {ε : ℝ} (hε : 0 < ε) {c : ℝ → F} {C : ℝ}
-    (hC : ∀ t, ‖c t‖ ≤ C) : ‖∫ t : ℝ, ((ε : ℂ)⁻¹ * g (t / ε)) • c t‖ ≤ (∫ t, ‖g t‖) * C := by
-  rw [← integral_norm_inv_mul_comp_div g hε]
-  refine (norm_integral_le_of_norm_le ((hg.inv_mul_comp_div ε).norm.mul_const C)
-    (.of_forall fun t ↦ ?_)).trans_eq (integral_mul_const _ _)
-  rw [norm_smul]
-  exact mul_le_mul_of_nonneg_left (hC t) (norm_nonneg _)
-
 /-- A representation goes under the integral. -/
 theorem map_integral_apply [CompleteSpace E] (φ : 𝔄 →⋆ₐ[ℂ] (E →L[ℂ] E)) {w : ℝ → ℂ}
     {c : ℝ → 𝔄} (hc : Integrable fun t ↦ w t • c t) (v : E) :
@@ -263,12 +247,12 @@ theorem tendsto_average_sub (P : HeatLimit atTop K G H) (hh : ∀ k, IsSelfAdjoi
   have hUc : Continuous fun t : ℝ ↦ exp (((t : ℂ) * Complex.I) • O.π k (h k)) v :=
     (ContinuousLinearMap.apply ℂ (K k) v).continuous.comp (NormedSpace.continuous_exp_I_smul _)
   rw [← map_sub, (P.emb k).norm_map, ← integral_sub
-    (integrable_dilation_smul hg (η k) (C := ‖ζ‖)
+    (hg.dilation_smul (η k) (C := ‖ζ‖)
       (by simp only [hU, smul_apply]; fun_prop)
       (fun t ↦ by
         rw [hU, smul_apply, norm_smul, mul_comm Complex.I, Complex.norm_exp_ofReal_mul_I, one_mul]
         exact hUv t))
-    (integrable_dilation_smul hg (η k) hUc hUv),
+    (hg.dilation_smul (η k) hUc hUv),
     ← integral_norm_inv_mul_comp_div_mul g (p k) (hη k), ← integral_mul_const]
   refine norm_integral_le_of_norm_le (((hg.inv_mul_comp_div (η k)).norm.mul_bdd (c := 2)
     (hpc k).aestronglyMeasurable (.of_forall fun t ↦ ?_)).mul_const _) (.of_forall fun t ↦ ?_)
