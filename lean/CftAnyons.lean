@@ -705,6 +705,7 @@ import CftAnyons.Results.Nets.UltralocalCode.Words
 import CftAnyons.Results.Nets.UltralocalExample
 import CftAnyons.Results.Nets.UltralocalImplementers
 import CftAnyons.Results.Nets.UltralocalNetExists
+import CftAnyons.Results.Nets.UltralocalTwoInterval
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Nets.VacuumMoveDefect
