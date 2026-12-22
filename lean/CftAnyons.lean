@@ -535,6 +535,9 @@ import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.ShortArcExtension
+import CftAnyons.Results.Nets.ShortArcExtension.Covariance
+import CftAnyons.Results.Nets.ShortArcExtension.Line
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.AlphabetChart
