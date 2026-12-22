@@ -2,12 +2,13 @@ id = "pair-gate-layers"
 title = "Two layers of gates for a list of disjoint pairs of labels"
 kind = "lemma"
 strand = "nets"
-status = "accepted"
-accepted_sha256 = "b4673a911c9e18f9ab35db801d667075122170136f87bc761d91b32f96118fa6"
+status = "verified"
+accepted_sha256 = "92d84aa4bbb5a290b28514c8b4c4011590d9b51cfc6bf0372254a2c2dc9c6cd8"
 rows = []
 lean_module = "CftAnyons.Results.Nets.PairGateLayers"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, a331112"
 notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
 No net and no law of cuts: arbitrary unitaries, which may depend on the places of both labels. The gate of the run from an even bin a runs the pair i only if s_i lies in the bins a, a+1 (R1),
 so each pair is run once. The statement is about the ranges of the encodings only. Gates of the two layers overlap and need not commute on words that show a label twice.
@@ -128,5 +129,5 @@ type = '''{H 𝒟 J κ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
             placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1).prod ζ)'''
 statement = '''Let $4\mid m$, $m\ge1$, let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{m}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $K$ be a set, $s_i\ne t_i$ in $\upto{N}$ for $i\in K$, and $U_{i,p,p'}$ a unitary on $\HTensor{H}{H}$ \dref{hilbert-tensor} for $i\in K$ and any two places $p,p'\in\Zmod{m}\times\upto{g}$. Let $l$ be a finite list in $K$ such that $\{s_i,t_i\}\cap\{s_j,t_j\}=\emptyset$ for the entries $i,j$ at any two different positions. Then there are two finite lists $\ell_0,\ell_1$ of gates of width $4$ \dref{bin-gate}, each with pairwise disjoint runs \dref{cyclic-arc}, such that
 \[\Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)\iota_x\zeta=\iota_x\Bigl(\prod_{i\in l}G_i\Bigr)\zeta\]
-for all $x\colon\upto{N}\to\Zmod{m}\times\upto{g}$ and $\zeta\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}, with the encoding $\iota_x$ \dref{word-fibre}. Here $G_i=\PairPlace{s_i}{t_i}{U_{i,x_{s_i},x_{t_i}}}$ \dref{tensor-pair-place} if the bin of $x_{t_i}$ lies in the pair window of the bin of $x_{s_i}$ \dref{pair-window}, and $G_i=\one$ otherwise.'''
+for all $x\colon\upto{N}\to\Zmod{m}\times\upto{g}$ and $\zeta\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}, with the encoding $\iota_x$ \dref{word-fibre}. Here $G_i=\PairPlace{s_i}{t_i}{(U_{i,x_{s_i},x_{t_i}})}$ \dref{tensor-pair-place} if the bin of $x_{t_i}$ lies in the pair window of the bin of $x_{s_i}$ \dref{pair-window}, and $G_i=\one$ otherwise.'''
 lean = "CftAnyons.exists_pairGateLayers"

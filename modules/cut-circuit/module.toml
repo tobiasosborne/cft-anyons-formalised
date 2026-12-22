@@ -2,11 +2,12 @@ id = "cut-circuit"
 title = "A local circuit that spreads, creates, moves and inserts"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "bcdb37ddcb5d7f70f5f6ba779c64776a04ad3e899d588d02e07a86b23b2eb460"
 rows = []
 lean_module = "CftAnyons.Results.Nets.CutCircuit"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
 No net, no transition and no law of cuts: arbitrary unitaries and any creation rule. Layers: creation 2, moves of the even labels 2, moves of the odd labels 2, insertions 2. The even moves act first (R4), as in cut-moves.
 The circuit is one for all x; the equation holds for the x whose children are all near. hN and N ≥ 1 give hi, which is a hypothesis only because the statement needs it as a term, as in moveGates_val.
@@ -212,5 +213,5 @@ type = '''{H 𝒟 𝒟' J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ
                       placePair (i - 1) i (hi i) (G i (x' (i - 1)) (x' i)).val).prod ζ))))'''
 statement = '''Let $n,N\ge2$ be even, $m=2n$, $M\ge1$ and $2g'=Mg$. Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$, $j_0\in J$, and $B$, $B'$ Hilbert bases of $\mathcal D$, $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ and over $\Zmod{m}$ in those of $\upto{2N}$, $g'$, $J$ \dref{cut-letter}. Let a relation $\sim$ on the places $\Zmod{m}\times\upto{g'}$ and amplitudes $\alpha_{p,p'}(y)$ be a creation rule \dref{creation-rule}. Thus a label is created only between places $p\sim p'$ (R2), and the bins of $p'$ and of the new place then lie in the run of four bins whose first two, the children of one parent bin, contain the bin of $p$ \dref{pair-window} (R1). Let $G_{i,p,p'}$ and $K_{i,p,p'}$ be unitaries on $\HTensor{H}{H}$ \dref{hilbert-tensor} for $i<N$ and places $p,p'$. Then there is a local refinement circuit $C$ from $B$ to $B'$ of depth $8$ and width $4$ \dref{bin-circuit} whose operator \dref{bin-circuit-operator} has the following property. Let $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ be such that for all $c\colon\upto{N}\to\upto{M}$ the child places $x'_i$ of $x_i$ and $c_i$ \dref{child-place} satisfy $x'_i\sim x'_{i+1}$ for every $i$ ($i\pm1$ modulo $N$). Then for all $\zeta\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}
 \[C\iota_x\zeta=\sum_{c\colon\upto{N}\to\upto{M}}\ \sum_{y\colon\upto{N}\to\Zmod{m}\times\upto{g'}}M^{-N/2}\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)\ \iota'_{z}\,E_{x',y}\,\SlotFill{e}{b_{j_0}}\,M_{x'}\,\zeta.\]
-Here $\iota_x$, $\iota'_z$ are the encodings for $B$, $B'$ \dref{word-fibre}, $z_{2i}=x'_i$ and $z_{2i+1}=y_i$ \dref{interleave}, $e(i)=2i$ \dref{even-label}, $\SlotFill{e}{b_{j_0}}$ is \dref{tensor-slot-filling}, $E_{x',y}=\prod_{i<N}\PairPlace{2i}{2i+1}{K_{i,x'_i,y_i}}$ and $M_{x'}=\prod_{i\text{ odd}}\PairPlace{i-1}{i}{G_{i,x'_{i-1},x'_i}}\prod_{i\text{ even}}\PairPlace{i-1}{i}{G_{i,x'_{i-1},x'_i}}$ \dref{tensor-pair-place}, with the factors of each product in increasing order of $i$ from left to right.'''
+Here $\iota_x$, $\iota'_z$ are the encodings for $B$, $B'$ \dref{word-fibre}, $z_{2i}=x'_i$ and $z_{2i+1}=y_i$ \dref{interleave}, $e(i)=2i$ \dref{even-label}, $\SlotFill{e}{b_{j_0}}$ is \dref{tensor-slot-filling}, $E_{x',y}=\prod_{i<N}\PairPlace{2i}{2i+1}{(K_{i,x'_i,y_i})}$ and $M_{x'}=\prod_{i\text{ odd}}\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})}\prod_{i\text{ even}}\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})}$ \dref{tensor-pair-place}, with the factors of each product in increasing order of $i$ from left to right.'''
 lean = "CftAnyons.exists_binCircuit_of_creationRule"
