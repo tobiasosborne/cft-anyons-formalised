@@ -286,6 +286,7 @@ import CftAnyons.ForMathlib.LpBlochTransform
 import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorCLM
 import CftAnyons.ForMathlib.LpIndicatorProjection
+import CftAnyons.ForMathlib.LpIndicatorRules
 import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.LpWeightedComp
@@ -607,6 +608,7 @@ import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.ArcLifts
+import CftAnyons.Results.Nets.ArcProjectionRules
 import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation

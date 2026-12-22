@@ -17,9 +17,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 The ultralocal net is an example for the hypotheses on nets on an infinite-dimensional space. Its
 space is the symmetric Fock space of `L²(ℝ/ℤ)`, given by an exponential map, and the algebra of an
-arc consists of all operators on the Fock space of the functions supported in the arc. The local
-degrees of freedom are not coupled. It is not a conformal field theory: the arc algebras are of type
-I, and the generator of the rotations has both signs.
+arc consists of all operators on the Fock space of the functions supported in the arc, acting on the
+first factor of the space. The local degrees of freedom are not coupled. It is not a conformal field
+theory: the arc algebras are of type I, and the generator of the rotations has both signs.
 -/
 
 @[expose] public section
