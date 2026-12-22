@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.ForMathlib.FinRotatePow
-public import CftAnyons.Results.Carrier.SectorClockMovesCore
+public import CftAnyons.Results.Carrier.SectorClockMoves.Core
 public import CftAnyons.Results.Fusion.ObjectWordWindow
 
 /-!
