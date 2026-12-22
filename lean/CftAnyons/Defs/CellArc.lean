@@ -9,6 +9,7 @@ public import CftAnyons.Defs.MobiusAction
 public import CftAnyons.Defs.CyclicArc
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Algebra.Order.Interval.Set.Monoid
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Order.Interval.Set.Union
 
 /-! # Equal-cell bins and arcs on the circle -/
@@ -69,6 +70,109 @@ theorem circleTurnPoint_injOn_Ico (a : ℝ) : InjOn circleTurnPoint (Ico a (a + 
   exact hs ⟨mul_le_mul_of_nonneg_left hx.1 hπ.le, mul_lt_mul_of_pos_left hx.2 hπ⟩
     ⟨mul_le_mul_of_nonneg_left hy.1 hπ.le, mul_lt_mul_of_pos_left hy.2 hπ⟩
     (netCayley.symm.injective he)
+
+/-- The chart point of a turn `t` with `|t - k| < 1 / 2` for the integer `k`.
+`db: circle-turn-point` -/
+theorem circleTurnPoint_eq_tan {k : ℤ} {t : ℝ} (h₁ : k - 1 / 2 < t) (h₂ : t < k + 1 / 2) :
+    circleTurnPoint t = ((Real.tan (Real.pi * (t - k)) : ℝ) : OnePoint ℝ) := by
+  have hper : circleTurnPoint t = circleTurnPoint (t - k) := by
+    simpa using circleTurnPoint_periodic.int_mul k (t - k)
+  rw [hper]
+  apply netCayley.injective
+  apply Subtype.ext
+  set s := t - k with hs
+  have hc : 0 < Real.cos (Real.pi * s) := by
+    apply Real.cos_pos_of_mem_Ioo
+    constructor <;> nlinarith [Real.pi_pos]
+  rw [netCayley_coe, circleTurnPoint, Homeomorph.apply_symm_apply, Circle.coe_exp]
+  have hexp : Complex.exp ((2 * Real.pi * s : ℝ) * Complex.I) =
+      (Real.cos (Real.pi * s) + Real.sin (Real.pi * s) * Complex.I) ^ 2 := by
+    rw [show ((2 * Real.pi * s : ℝ) * Complex.I : ℂ) =
+      (Real.pi * s : ℝ) * Complex.I + (Real.pi * s : ℝ) * Complex.I by push_cast; ring,
+      Complex.exp_add, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin, sq]
+  rw [hexp, Real.tan_eq_sin_div_cos]
+  have hsq := Real.sin_sq_add_cos_sq (Real.pi * s)
+  generalize Real.cos (Real.pi * s) = c at *
+  generalize Real.sin (Real.pi * s) = d at *
+  have hc' : (c : ℂ) ≠ 0 := by exact_mod_cast hc.ne'
+  have hsq' : (d : ℂ) ^ 2 + (c : ℂ) ^ 2 = 1 := by exact_mod_cast hsq
+  have hnum : (1 : ℂ) - (d / c : ℝ) * Complex.I ≠ 0 := by
+    intro h
+    have := congrArg Complex.re h
+    rw [Complex.sub_re, Complex.re_ofReal_mul] at this
+    simp at this
+  rw [eq_div_iff hnum]
+  push_cast
+  field_simp
+  linear_combination (c + d * Complex.I) * (hsq' - (d : ℂ) ^ 2 * Complex.I_sq)
+
+/-- The chart point grows with the turn around the integer `k`. `db: circle-turn-point` -/
+theorem tan_turn_lt {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hst : s < t)
+    (ht : t < k + 1 / 2) : Real.tan (Real.pi * (s - k)) < Real.tan (Real.pi * (t - k)) := by
+  apply Real.strictMonoOn_tan
+  · constructor <;> nlinarith [Real.pi_pos]
+  · constructor <;> nlinarith [Real.pi_pos]
+  · nlinarith [Real.pi_pos]
+
+/-- An interval of turns that stays away from infinity is an interval of the chart.
+`db: circle-turn-point` -/
+theorem image_circleTurnPoint_Ioo {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hst : s < t)
+    (ht : t < k + 1 / 2) :
+    circleTurnPoint '' Ioo s t = ((↑) : ℝ → OnePoint ℝ) ''
+      Ioo (Real.tan (Real.pi * (s - k))) (Real.tan (Real.pi * (t - k))) := by
+  have hπ := Real.pi_pos
+  apply Subset.antisymm
+  · rintro _ ⟨u, hu, rfl⟩
+    rw [circleTurnPoint_eq_tan (hs.trans hu.1) (hu.2.trans ht)]
+    exact mem_image_of_mem _ ⟨tan_turn_lt hs hu.1 (hu.2.trans ht),
+      tan_turn_lt (hs.trans hu.1) hu.2 ht⟩
+  · rintro _ ⟨y, hy, rfl⟩
+    let v := k + Real.arctan y / Real.pi
+    have hv₁ : k - 1 / 2 < v := by
+      have := (lt_div_iff₀ hπ).2 (by linarith [Real.neg_pi_div_two_lt_arctan y] :
+        (-(1 / 2)) * Real.pi < Real.arctan y)
+      simp only [v]; linarith
+    have hv₂ : v < k + 1 / 2 := by
+      have := (div_lt_iff₀ hπ).2 (by linarith [Real.arctan_lt_pi_div_two y] :
+        Real.arctan y < (1 / 2) * Real.pi)
+      simp only [v]; linarith
+    have hv : Real.tan (Real.pi * (v - k)) = y := by
+      rw [show Real.pi * (v - k) = Real.arctan y by simp only [v]; field_simp; ring,
+        Real.tan_arctan]
+    refine ⟨v, ⟨?_, ?_⟩, by rw [circleTurnPoint_eq_tan hv₁ hv₂]; exact congrArg _ hv⟩
+    · by_contra! h
+      rcases h.eq_or_lt with h | h
+      · exact hy.1.ne (by rw [← hv, h])
+      · linarith [hy.1, tan_turn_lt hv₁ h (hst.trans ht)]
+    · by_contra! h
+      rcases h.eq_or_lt with h | h
+      · exact hy.2.ne (by rw [← hv, h])
+      · linarith [hy.2, tan_turn_lt (hs.trans hst) h hv₂]
+
+/-- The turns that give infinity are the half-integers. `db: circle-turn-point` -/
+theorem circleTurnPoint_half (k : ℤ) : circleTurnPoint (k + 1 / 2) = ∞ := by
+  have hper : circleTurnPoint (k + 1 / 2) = circleTurnPoint (1 / 2) := by
+    simpa [add_comm] using circleTurnPoint_periodic.int_mul k (1 / 2)
+  rw [hper]
+  apply netCayley.injective
+  rw [circleTurnPoint, Homeomorph.apply_symm_apply, netCayley_infty]
+  rw [show 2 * Real.pi * (1 / 2) = Real.pi by ring]
+  exact Subtype.ext (by simp)
+
+/-- A closed interval of turns that misses infinity lies strictly between two consecutive
+half-integers. `db: circle-turn-point` -/
+theorem exists_int_of_infty_notMem {s t : ℝ} (hst : s ≤ t)
+    (h : ∞ ∉ circleTurnPoint '' Icc s t) : ∃ k : ℤ, k - 1 / 2 < s ∧ t < k + 1 / 2 := by
+  have h₀ := Int.floor_le (s + 1 / 2)
+  have h₁ := Int.lt_floor_add_one (s + 1 / 2)
+  refine ⟨⌊s + 1 / 2⌋, lt_of_le_of_ne (by linarith) fun he ↦ h ?_, ?_⟩
+  · refine ⟨s, ⟨le_rfl, hst⟩, ?_⟩
+    rw [← he, ← circleTurnPoint_half (⌊s + 1 / 2⌋ - 1)]
+    congr 1
+    push_cast
+    ring
+  · by_contra! ht
+    exact h ⟨_, ⟨by linarith, ht⟩, circleTurnPoint_half ⌊s + 1 / 2⌋⟩
 
 private theorem turnPoint_image_disjoint {a b : ℝ} (hb : b < a + 1) :
     Disjoint (circleTurnPoint '' Ico a b) (circleTurnPoint '' Ioo b (a + 1)) := by

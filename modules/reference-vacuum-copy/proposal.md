@@ -1,10 +1,10 @@
 # Proposal for `reference-vacuum-copy`
 
 Sources at a19ec78: `rational-time-zero.md` (L76) §§1–3, `chiral-cells.md` (L62) §§1–2, `net-junction.md` (L38) §1,
-`net-random-cuts.md` (L39) §2, and their reviews. Lean: `Draft.lean` in this folder.
+`net-random-cuts.md` (L39) §2, and their reviews. Lean: `CftAnyons.Results.Nets.ReferenceVacuumCopy`.
 
-**State.** The target is proved in `Draft.lean`: no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`.
-Reviewed as a design: `audits/2026-12-22-reference-vacuum-copy.md`, ACCEPT WITH CHANGES; the changes are applied here. Not in the library.
+**State.** The draft of this proposal is now in the library: the definition in `Defs/SpatialArcRepresentations.lean`, the results in
+`Results/Nets/ReferenceVacuumCopy.lean`, the auxiliary lemmas in the files named in section 4. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## 1. Definition (one new entry)
 
@@ -65,8 +65,8 @@ gives $H^{\otimes(n+1)}\cong H$ (`HilbertTensorPow.exists_equiv_of_square`, prov
 ## 4. Module split
 
 One module `reference-vacuum-copy`, rows L76 and L62, outputs `criterion`, `vacuum`, `vacuum_three`. Rules of existing entries go to
-their files first: chart lemmas to `Defs/CellArc.lean` (`circle-turn-point`, `turn-arc`), `cell` to
-`PastedRepresentation/Cuts.lean` (`circle-cuts`), `exists_equiv_of_square` to `Defs/HilbertTensorPow.lean`
+their files first: chart lemmas to `Defs/CellArc.lean` (`circle-turn-point`, `turn-arc`), `cell` stays
+private in the results file (`Cuts.lean` is a part of another module and must not be imported), `exists_equiv_of_square` to `Defs/HilbertTensorPow.lean`
 (`hilbert-tensor-power`), `transporter` to `Defs/LocalisedEndomorphism.lean` (`transportable-endomorphism`), so it is no output. The chart is
 written out as `Real.tan (Real.pi * (t - k))`; it cannot be a private `def`, since public statements use it.
 
