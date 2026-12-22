@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.ArcOperator
+public import CftAnyons.Defs.DualPower
 public import CftAnyons.Defs.FusionCategory
 public import CftAnyons.Defs.UnitaryCentre
 
@@ -28,12 +29,6 @@ noncomputable def detailBend (a X E E' : C) [ExactPairing E E'] :
   toFun k := k ▷ E' ≫ (α_ X E E').hom ≫ X ◁ (η_ E E')† ≫ (ρ_ X).hom
   map_add' _ _ := by simp
   map_smul' _ _ := by simp
-
-/-- Left-nested powers in the unitary centre, `D'^(0) = 1`, `D'^(k+1) = D'^(k) ⊗ D'`.
-`db: dual-power` -/
-noncomputable def dualPow (D' : (isUnitary C).FullSubcategory) : ℕ → (isUnitary C).FullSubcategory
-  | 0 => 𝟙_ _
-  | k + 1 => dualPow D' k ⊗ D'
 
 /-- The nested solution for `D^k` and `D'^(k)`. `db: dual-power-pairing` -/
 @[instance_reducible]

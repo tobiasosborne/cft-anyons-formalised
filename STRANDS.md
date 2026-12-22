@@ -299,6 +299,14 @@ computed (N = 2, 3, 4) and is not proved. The tranche clock has four slots now.
 with a locally normal representation as a compatible family over arcs (one review, then a ruling), and
 `circle-fragmentation` as general geometry. Step 4 stays closed. 217 modules are verified.
 
+08:52: ruling (advisor), refinement-step (`audits/2026-12-22-refinement-step.md`): accepted with all changes, nine entries, ten
+modules. The towers use an irreducible stage algebra with a star isomorphism to the natural families, so no verified
+module changes (audit B3). The abstract interface "isometry, rotation, spin action" to the clock does not suffice: the
+word without a mark has all three and the pair step carries it off the range of the next comparison. Needed is the
+equation C_k = groupCode g_k (markWave n_k R_k) after regrouping blocks to sites; `lattice-vector-tower` owns it, and the
+tranche bank owns that module. Thirteen helper statements of the design are not proved yet. `angular-collars` and
+`collar-arithmetic` are verified (2484f3b).
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final

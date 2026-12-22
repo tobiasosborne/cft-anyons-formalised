@@ -1,0 +1,251 @@
+id = "neutral-ring-heat"
+title = "The clock Hamiltonian of the neutral ring converges to the spin Hamiltonian"
+kind = "theorem"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L57"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.NeutralRingHeat"
+prover = ""
+reviewer = ""
+notes = '''L41 (1)–(2), module 7 of the split of audits/2026-12-22-neutral-ring-heat.md. heat is stated for a finite spin tower with the block numbers and unit copies that neutral-ring-schedule.schedule supplies, applied with c_k replaced by max(‖K_k‖, c_k); the only thermal hypothesis is that the trace norm of X^{t/2} is finite, by neutral-spin-heat-bound at t/2. evolution and band are uniform in all data with N ≥ N₀ and need no tower. band is finding B4, used by lattice-time-width. On the unused part the energy is at least N¹⁰⁸/2 ≥ N³⁶/4. The block B = Y^{⊗m} may carry any standard solution; ring-of-blocks uses the nested one.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "generator-power"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "sparse-insertion"
+
+[[input]]
+kind = "definition"
+ref = "sparse-program"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-word-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "word-comparison"
+
+[[input]]
+kind = "definition"
+ref = "idle-comparison"
+
+[[input]]
+kind = "definition"
+ref = "word-ring-map"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "module"
+name = "word_heat"
+ref = "sparse-word-limit.heat"
+type = '''‖e^{-tH_w} − D_w e^{-tK} D_w^*‖₁ ≤ ε for N ≥ N₀'''
+
+[[input]]
+kind = "module"
+name = "word_evolution"
+ref = "sparse-word-limit.evolution"
+type = '''‖e^{itH_w}D_w − D_w e^{itK}‖ ≤ ε for N ≥ N₀, |t| ≤ T₀'''
+
+[[input]]
+kind = "module"
+name = "word_band"
+ref = "sparse-word-limit.band"
+type = '''band isometry on words with gap N³⁶/4'''
+
+[[input]]
+kind = "module"
+name = "transport"
+ref = "ring-clock-transport.transport"
+type = '''J isometry onto ⋂ ker P_j and HJ = JH_w'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-idle.words"
+type = '''D = J D_w'''
+
+[[input]]
+kind = "module"
+name = "unused_heat"
+ref = "neutral-ring-unused.heat"
+type = '''the heat inequality with the unused part'''
+
+[[input]]
+kind = "module"
+name = "unused_tail"
+ref = "neutral-ring-unused.tail"
+type = '''dim · e^{-tN¹⁰⁸/2} → 0'''
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "ring-clock-local.bound"
+type = '''H ≥ s⁵⁴/2 off the letter code'''
+
+[[input]]
+kind = "module"
+name = "remainder"
+ref = "ring-clock-local.remainder"
+type = '''X is self-adjoint'''
+
+[[input]]
+kind = "module"
+name = "selector"
+ref = "ring-clock-local.selector"
+type = '''C is self-adjoint'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "ring-clock-form.split"
+type = '''H = s⁵⁴C + X'''
+
+[[input]]
+kind = "module"
+name = "spin_trace"
+ref = "neutral-spin-heat-bound.spin_trace"
+type = '''sup_k tr e^{-tK_k} < ∞'''
+
+[[input]]
+kind = "module"
+name = "energy"
+ref = "sparse-program.energy"
+type = '''K' is self-adjoint with ‖K'‖ ≤ N'''
+
+[[output]]
+name = "heat"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+  (hn : 2 ≤ T.n 0) {R : ℕ → ℕ} (hR : ∀ k, 2 ≤ R k) (hN : ∀ k, 2 ≤ T.n k * R k)
+  (hsize : ∀ k, T.d k ^ T.n k ≤ T.n k * R k) (henergy : ∀ k, ‖T.K k‖ < (T.n k * R k : ℕ))
+  [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)] (Y : C) {m : ℕ → ℕ} (L : ℝ) (hlog : ∀ k, (m k : ℝ) ≤ L * (1 + Real.log (T.n k * R k : ℕ)))
+    (B' : ℕ → C) [∀ k, ExactPairing (tensorPow Y (m k)) (B' k)]
+    [∀ k, IsStandard (tensorPow Y (m k)) (B' k)]
+    (b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y (m k)))
+    (hb : ∀ k, IsUnitCopies (b k)) {t : ℝ} (ht : 0 < t) (hX : extendedTraceNorm (X ^ (t / 2)) ≠ ⊤) :
+    let D k := idleComparison (tensorPow Y (m k)) (show 0 < R k by have := hR k; omega) (b k)
+    let Hk k := clockHamiltonian (𝟙_ (Center C)) (𝟙_ C) (tensorPow Y (m k)) (B' k) (b k) (hN k)
+      (programOnData (show 0 < R k by have := hR k; omega) (T.K k))
+    Tendsto (fun k ↦ traceNorm (NormedSpace.exp (-t • Hk k) -
+      D k ∘L NormedSpace.exp (-t • T.K k) ∘L adjoint (D k))) atTop (𝓝 0)'''
+statement = '''Let $(n_k,d_k,K_k,\dots)$ be a finite spin tower (\dref{finite-spin-tower}) with $n_0\ge2$ for the heat $X$, $R_k\ge2$ and $N_k=n_kR_k$ with $d_k^{n_k}\le N_k$ and $\norm{K_k}<N_k$. Let $Y$ be an object and $m_k\in\NN$ with $m_k\le L(1+\log N_k)$ for all $k$, such that $B_k=Y^{\otimes m_k}$ has a standard solution and unit copies $b_k$ indexed by the decorated letters. Let $t>0$ be such that $X^{t/2}$ has finite trace norm (\dref{extended-trace-norm}). With the clock Hamiltonian $H_k$ of the neutral ring of $N_k$ blocks $B_k$ (\dref{ring-clock-hamiltonian}) for the program operator of $K_k$ (\dref{sparse-program}) and the comparison map $D_k$ (\dref{idle-comparison}), $\tnorm{\ee^{-tH_k}-D_k\ee^{-tK_k}\adj{D_k}}\to0$.'''
+lean = "CategoryTheory.Center.tendsto_traceNorm_exp_clockHamiltonian"
+
+[[output]]
+name = "evolution"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {T₀ ε : ℝ} (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ (B B' : C) [ExactPairing B B'] [IsStandard B B']
+      [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)]
+      {n R d : ℕ} [NeZero n] [NeZero d] (_ : 2 ≤ n) (hR : 2 ≤ R) (hN : 2 ≤ n * R) (_ : N₀ ≤ n * R)
+      (_ : d ^ n ≤ n * R) (b : Letter n R (Fin d) → (𝟙_ C ⟶ B)) (_ : IsUnitCopies b)
+      (K : SpinWords n d →L[ℂ] SpinWords n d) (_ : IsSelfAdjoint K)
+      (_ : ‖K‖ < (n * R : ℕ)) (t : ℝ) (_ : |t| ≤ T₀),
+      let H := clockHamiltonian (𝟙_ (Center C)) (𝟙_ C) B B' b hN (programOnData (by omega) K)
+      let D := idleComparison B (show 0 < R by omega) b
+      ‖NormedSpace.exp (((t : ℂ) * Complex.I) • H) ∘L D -
+        D ∘L NormedSpace.exp (((t : ℂ) * Complex.I) • K)‖ ≤ ε'''
+statement = '''Let $T_0\in\RR$ and $\varepsilon>0$. There is $N_0$ such that for every standard solution $B$, $n,R\ge2$, $d\ge1$ and $N=nR\ge N_0$ with $d^n\le N$, unit copies in $B$ indexed by the decorated letters, every self-adjoint $K$ on the spin word space with $\norm K<N$ and $\abs t\le T_0$: $\norm{\ee^{\ii tH}D-D\ee^{\ii tK}}\le\varepsilon$, with the clock Hamiltonian $H$ of the neutral ring (\dref{ring-clock-hamiltonian}) for the program operator of $K$ and the comparison map $D$ (\dref{idle-comparison}).'''
+lean = "CategoryTheory.Center.exists_norm_exp_clockHamiltonian_comp_sub_le"
+
+[[output]]
+name = "band"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {ε : ℝ} (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ (B B' : C) [ExactPairing B B'] [IsStandard B B']
+      [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)]
+      {n R d : ℕ} [NeZero n] [NeZero d] (_ : 2 ≤ n) (hR : 2 ≤ R) (hN : 2 ≤ n * R) (_ : N₀ ≤ n * R)
+      (_ : d ^ n ≤ n * R) (b : Letter n R (Fin d) → (𝟙_ C ⟶ B)) (_ : IsUnitCopies b)
+      (K : SpinWords n d →L[ℂ] SpinWords n d) (_ : IsSelfAdjoint K) (_ : ‖K‖ < (n * R : ℕ)),
+      let Q := programOnData (show 0 < R by omega) K
+      let H := clockHamiltonian (𝟙_ (Center C)) (𝟙_ C) B B' b hN Q
+      let X := sparsePrefixSpace n R (Fin d) (n * R)
+      haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+      ∃ W : X →ₗᵢ[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R),
+        (∀ x, H (W x) ∈ LinearMap.range W.toLinearMap) ∧
+        ‖W.toContinuousLinearMap ∘L X.orthogonalProjectionOnto ∘L sparseInsert n R d ⟨0, by omega⟩ -
+          idleComparison B (by omega) b‖ ≤ ε ∧
+        (∀ x y : X, ‖⟪W x, H (W y)⟫_ℂ -
+          ⟪(x : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d))), Q y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖) ∧
+        ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ,
+          ((n * R : ℕ) : ℝ) ^ 36 / 4 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+statement = '''Let $\varepsilon>0$. There is $N_0$ such that in the setting of \textbf{evolution} there is an isometry $W$ from the sparse code $X=\mathcal D_N$ (\dref{sparse-prefix-space}) to the neutral ring with the following properties, $K'$ the program operator of $K$ (\dref{sparse-program}) and $E_0$ the insertion (\dref{sparse-insertion}): the range of $W$ is invariant under $H$; $\norm{WP_XE_0-D}\le\varepsilon$; $\abs{\ip{Wx}{HWy}-\ip x{K'y}}\le\varepsilon\norm x\norm y$ for $x,y\in X$; and $\ip x{Hx}\ge\tfrac14N^{36}\norm x^2$ for $x$ orthogonal to the range of $W$.'''
+lean = "CategoryTheory.Center.exists_clockHamiltonian_band"
