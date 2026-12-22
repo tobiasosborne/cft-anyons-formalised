@@ -2,14 +2,17 @@ id = "site-spin-lift"
 title = "Lifts of spin operators to the ring of sites"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "verified"
+accepted_sha256 = "254697319bb6d9637e75043982e65f1b8d5d157fb42118e26344a02bbd0d4fd5"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.SiteSpinLift"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
 reviewer = ""
-notes = '''L41 §4, the representatives of local observables, at one stage. The norm bound is over all punctures. The norm of a natural family as the supremum of its block norms is a rule of natural-family-algebra.'''
+statements_checked = "Claude Opus 5.6, 2026-12-22, 99b321b"
+notes = '''L41 §4, the representatives of local observables, at one stage. The norm bound is over all punctures. The norm of a natural family as the supremum of its block norms is a rule of natural-family-algebra. The rules file rests on spherical-trace.cyclic, hence that input.'''
 
 [[input]]
 kind = "module"
@@ -130,6 +133,12 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (Y : C) (M : ℕ) (a : StageAlgebra C Y M) : ‖stageEquiv Y M a‖ = ‖a‖'''
 
 [[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
 kind = "definition"
 ref = "site-regrouping"
 
@@ -213,6 +222,10 @@ ref = "spin-word-space"
 kind = "definition"
 ref = "spin-word-basis"
 
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
 [[output]]
 name = "gate"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -226,7 +239,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
           siteRegroup p.obj.obj p.dual Y m N hM =
         siteRegroup p.obj.obj p.dual Y m N hM ∘L
           ringOp p.dual (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T)'''
-statement = '''Let $Nm=M\ge1$, $a+l=N$, $j\in\ZZ$ and $T\in\End{(Y^{\otimes m})^{\otimes a}}$. There is an element of the arc subalgebra of $\StAlg{M}$ for the $am$ sites from site $jm$ whose block at every puncture composed with the regrouping $\SReg{N}{m}$ is $\SReg{N}{m}$ composed with the arc operator $T_{[j]}$ of the ring of blocks.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Let $Nm=M\ge1$, $a+l=N$, $j\in\ZZ$ and $T\in\End{(Y^{\otimes m})^{\otimes a}}$. There is an element of the arc subalgebra of $\StAlg{M}$ for the $am$ sites from site $jm$ whose block at every puncture composed with the regrouping $\SReg{N}{m}$ is $\SReg{N}{m}$ composed with the arc operator $T_{[j]}$ of the ring of blocks.'''
 lean = "CategoryTheory.Center.exists_siteGate"
 
 [[output]]
@@ -241,5 +254,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     ∃ x ∈ stageArc Y Y' h ((((R * m : ℕ) : ℤ) * j : ℤ) : ZMod (n * (R * m))), ‖x‖ ≤ ‖O‖ ∧
       stageProjection Y _ x ∘L siteCode b = siteCode b ∘L O ∧
       stageProjection Y _ (star x) ∘L siteCode b = siteCode b ∘L adjoint O'''
-statement = '''Let $b$ be orthonormal copies of the unit in $Y^{\otimes m}$ (\dref{unit-copies}), indexed by the letters of the clock on $n$ groups of $R>0$ blocks, and $M=nRm$. Let $r<n$ and let $O$ be an operator on the spin words of $n$ letters supported on the $r$ bins from $j$ (\dref{bin-support}). There is $x$ in the arc subalgebra of the $Rmr$ sites from site $Rmj$ with $\norm x\le\norm O$, $\pi(x)\SCode{b}=\SCode{b}O$ and $\pi(\adj x)\SCode{b}=\SCode{b}\adj O$, where $\pi$ is the stage projection.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Let $b$ be orthonormal copies of the unit in $Y^{\otimes m}$ (\dref{unit-copies}), indexed by the letters of the clock on $n$ groups of $R>0$ blocks, and $M=nRm$. Let $r<n$ and let $O$ be an operator on the spin words of $n$ letters supported on the $r$ bins from $j$ (\dref{bin-support}). There is $x$ in the arc subalgebra of the $Rmr$ sites from site $Rmj$ with $\norm x\le\norm O$, $\pi(x)\SCode{b}=\SCode{b}O$ and $\pi(\adj x)\SCode{b}=\SCode{b}\adj O$, where $\pi$ is the stage projection.'''
 lean = "CategoryTheory.Center.exists_siteLift"

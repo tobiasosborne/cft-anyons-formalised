@@ -2,13 +2,16 @@ id = "site-clock-hamiltonian"
 title = "The clock Hamiltonian on the ring of sites"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "verified"
+accepted_sha256 = "ba290958dfb7f6f6703a4b0ca1e7f5cefa6fc90437e38c497b5bf3f74e96e0f5"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.SiteClockHamiltonian"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
 reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 99b321b"
 notes = '''L41 §3, one Hamiltonian for all punctures with terms on pairs of neighbouring blocks, and its lower bound. Changes m2 and m3 of audits/2026-12-22-lattice-vector-tower.md: the period of one group and self-adjoint terms. The term j is on the 2m sites from site jm, with cyclic indices.'''
 
 [[input]]
@@ -224,6 +227,10 @@ ref = "spin-word-basis"
 kind = "definition"
 ref = "tensor-power-pairing"
 
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
 [[output]]
 name = "unique"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -232,7 +239,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     {hR : 0 < R} {h : 2 ≤ n * R} {e : n * R * m = M} {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)}
     {K : SpinWords n d →L[ℂ] SpinWords n d} {S S' : StageAlgebra C Y M}
     (hS : IsSiteHamiltonian Y Y' hR h e b K S) (hS' : IsSiteHamiltonian Y Y' hR h e b K S') : S = S''''
-statement = '''At most one element of $\StAlg{M}$ is the site Hamiltonian (\dref{site-hamiltonian}) of given data.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). At most one element of $\StAlg{M}$ is the site Hamiltonian (\dref{site-hamiltonian}) of given data.'''
 lean = "CategoryTheory.Center.IsSiteHamiltonian.unique"
 
 [[output]]
@@ -246,7 +253,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     ∃ S, IsSiteHamiltonian Y Y' hR h e b K S ∧ IsSelfAdjoint S ∧
       ∃ x : Fin (n * R) → StageAlgebra C Y M, S = ∑ j, x j ∧
         ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc Y Y' h2 ((j.val * m : ℕ) : ZMod M)'''
-statement = '''Let $b$ be orthonormal copies of the unit in $Y^{\otimes m}$ (\dref{unit-copies}), indexed by the letters of the clock on $n$ groups of $R>0$ blocks, and $M=nRm$. Let $m>0$, $nR\ge3$ and $K$ self-adjoint. The site Hamiltonian of $K$ exists in $\StAlg{M}$ and is self-adjoint. It is a sum $\sum_{j<nR}x_j$ of self-adjoint elements, $x_j$ in the arc subalgebra of the $2m$ sites from site $jm$.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Let $b$ be orthonormal copies of the unit in $Y^{\otimes m}$ (\dref{unit-copies}), indexed by the letters of the clock on $n$ groups of $R>0$ blocks, and $M=nRm$. Let $m>0$, $nR\ge3$ and $K$ self-adjoint. The site Hamiltonian of $K$ exists in $\StAlg{M}$ and is self-adjoint. It is a sum $\sum_{j<nR}x_j$ of self-adjoint elements, $x_j$ in the arc subalgebra of the $2m$ sites from site $jm$.'''
 lean = "CategoryTheory.Center.exists_isSiteHamiltonian"
 
 [[output]]
@@ -260,7 +267,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
       (K : SpinWords n d →L[ℂ] SpinWords n d) (_ : 0 ≤ K) (_ : ‖K‖ < (n * R : ℕ))
       (S : StageAlgebra C Y M) (_ : IsSelfAdjoint S) (_ : IsSiteHamiltonian Y Y' hR h e b K S) (t : ℝ) (_ : 0 ≤ t),
       ‖NormedSpace.exp ((-t : ℂ) • S)‖ ≤ Real.exp (t * ε)'''
-statement = '''For every $\varepsilon>0$ there is $N_0$ such that, for every object $Y$ with a standard solution, all $n,R\ge2$ with $nR\ge N_0$ and $d^n\le nR$, orthonormal copies $b$ of the unit in $Y^{\otimes m}$ and $K\ge0$ with $\norm K<nR$, a self-adjoint site Hamiltonian $S$ of $K$ satisfies $\norm{e^{-tS}}\le e^{t\varepsilon}$ for all $t\ge0$, in the norm over all punctures.'''
+statement = '''For every $\varepsilon>0$ there is $N_0$ such that, for every object $Y$ with a standard solution, all $d\ge1$ and $n,R\ge2$ with $nR\ge N_0$ and $d^n\le nR$, orthonormal copies $b$ of the unit in $Y^{\otimes m}$ and $K\ge0$ with $\norm K<nR$, a self-adjoint site Hamiltonian $S$ of $K$ satisfies $\norm{e^{-tS}}\le e^{t\varepsilon}$ for all $t\ge0$, in the norm over all punctures.'''
 lean = "CategoryTheory.Center.exists_norm_exp_siteHamiltonian_le"
 
 [[output]]
@@ -274,5 +281,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (hSh : IsBinShift (spinWordBasis n d) Sh) (hK : Sh ∘L K = K ∘L Sh) (p : Puncture C) :
     Commute (ringOp p.dual (ringRotation p.obj.obj Y Y' M).toLinearMap ^ (R * m))
       (block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p)'''
-statement = '''If $K$ commutes with the cyclic shift of the $n$ letters (\dref{bin-shift}), then at every puncture the block of the site Hamiltonian of $K$ commutes with the $Rm$-th power of the rotation of the ring of $M$ sites, that is, with the rotation by one group.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). If $K$ commutes with the cyclic shift of the $n$ letters (\dref{bin-shift}), then at every puncture the block of the site Hamiltonian of $K$ commutes with the $Rm$-th power of the rotation of the ring of $M$ sites, that is, with the rotation by one group.'''
 lean = "CategoryTheory.Center.IsSiteHamiltonian.period"
