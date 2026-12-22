@@ -377,7 +377,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [sector-site-form](modules/sector-site-form/module.toml) | One Hamiltonian on the sites of the ring for all punctures | L68 | nested-block-bend, ring-locality, ring-of-blocks, sector-clock-local, site-spin-lift, sparse-program, stage-algebra | none | accepted |
 | [sector-site-code](modules/sector-site-code/module.toml) | The site code is the idle comparison of the ring Hamiltonian | L68 | charged-group-code | none | accepted (Lamport review waived) |
 | [sector-spin-heat](modules/sector-spin-heat/module.toml) | Heat of the spins of a sector | L68, L41 | extended-trace-norm, trace-norm | none | accepted (Lamport review waived) |
-| [sector-lower-bound](modules/sector-lower-bound/module.toml) | A lower bound of the ring Hamiltonian with charged letters at every puncture | L68 | all-puncture-lower-bound, kernel-multiplicity-bound, nested-block-bend, ring-of-blocks, sector-clock-chart, sector-clock-form, sector-clock-local, sparse-code, sparse-program, stage-algebra | none | open |
+| [sector-lower-bound](modules/sector-lower-bound/module.toml) | A lower bound of the ring Hamiltonian with charged letters at every puncture | L68 | all-puncture-lower-bound, kernel-multiplicity-bound, nested-block-bend, ring-of-blocks, sector-clock-chart, sector-clock-form, sector-clock-local, sparse-program, stage-algebra | none | open |
 | [sector-word-limit](modules/sector-word-limit/module.toml) | Heat, time and low band of the ring Hamiltonian at a listed puncture | L68 | sector-clock-chart, sector-clock-form, sector-clock-local, selector-assembly, selector-band, sparse-code, sparse-program, trace-norm | none | open |
 | [sector-ring-heat](modules/sector-ring-heat/module.toml) | Heat, real times and rotation on the comparison maps of the sectors | L68, L41, L38 | charged-group-code, nested-block-bend, probe-trials, ring-dimension-bound, ring-of-blocks, sector-lower-bound, sector-site-code, sector-spin-heat, sector-word-limit | none | draft (Lamport review waived) |
 | [sector-scaling-limit](modules/sector-scaling-limit/module.toml) | The scaling limit of one sector | L68, L42, L57 | bare-rotation-limit, extended-trace-norm, heat-functions, hilbert-direct-limit, observable-limit-irreducible, vector-heat-limit, vector-limit | none | verified (Lamport review waived) |
@@ -1666,7 +1666,6 @@ graph BT
   sector-clock-chart --> sector-lower-bound
   sector-clock-form --> sector-lower-bound
   sector-clock-local --> sector-lower-bound
-  sparse-code --> sector-lower-bound
   sparse-program --> sector-lower-bound
   stage-algebra --> sector-lower-bound
   sector-clock-chart --> sector-word-limit
