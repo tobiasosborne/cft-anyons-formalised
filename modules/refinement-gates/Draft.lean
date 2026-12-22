@@ -7,7 +7,7 @@ import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.InnerProductFamily
 
 /-! Draft for `refinement-gates` (L38 §4). Not library code. No `sorry`; the lemmas that only the
-source's route needs are in `SourceRoute.lean`. The headings name the module of each part. -/
+source's route needs are not in the repository. The headings name the module of each part. -/
 
 set_option linter.unusedSectionVars false
 

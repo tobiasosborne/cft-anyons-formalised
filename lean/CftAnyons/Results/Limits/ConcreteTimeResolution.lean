@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.HeatLimit
 public import CftAnyons.Defs.StripUnitary
+public import CftAnyons.Defs.StripUnitaryExponential
 public import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 public import CftAnyons.Results.Carrier.ExpPerturbation
 public import CftAnyons.ForMathlib.FourierDilation
@@ -203,34 +204,6 @@ private theorem HeatLimit.tendsto_band_cfc
       simpa only [one_mul] using ((j k)†).le_of_opNorm_le hnorm ζ
   · simpa only [mul_zero, zero_mul, add_zero] using
       ((tendsto_iff_norm_sub_tendsto_zero.1 hadj).const_mul M).add (hhigh.mul_const ‖ζ‖)
-
-private theorem exp_neg_apply_eigenvector (H : E →L[ℂ] E) {e : ℝ} {x : E}
-    (hx : H x = (e : ℂ) • x) : exp (-H) x = (Real.exp (-e) : ℂ) • x := by
-  simpa only [neg_smul, one_smul, neg_mul, one_mul] using
-    exp_neg_smul_apply_of_apply_eq_smul H 1 x e hx
-
-private theorem stripUnitary_exp_neg (H : E →L[ℂ] E) (hH : IsSelfAdjoint H)
-    (hX : 0 ≤ exp (-H)) (t : ℝ) :
-    stripUnitary (exp (-H)) t = exp (((t : ℂ) * Complex.I) • H) := by
-  let b := hH.isSymmetric.eigenvectorBasis (n := finrank ℂ E) rfl
-  apply ContinuousLinearMap.coe_injective
-  apply b.toBasis.ext
-  intro i
-  let e := hH.isSymmetric.eigenvalues rfl i
-  have hb : H (b i) = (e : ℂ) • b i := hH.isSymmetric.apply_eigenvectorBasis rfl i
-  have hXb := exp_neg_apply_eigenvector H hb
-  have hu := DFunLike.congr_fun (stripUnitary_comp (exp (-H)) t (exists_stripUnitary _ _)) (b i)
-  change stripUnitary (exp (-H)) t (exp (-H) (b i)) = _ at hu
-  rw [hXb, map_smul, cfc_apply_of_apply_eq_smul _ _ hXb hX.isSelfAdjoint.isStarNormal, mul_smul,
-    Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, Real.log_exp] at hu
-  change stripUnitary (exp (-H)) t (b i) = exp (((t : ℂ) * Complex.I) • H) (b i)
-  rw [exp_apply_of_apply_eq_smul _ _ (((t : ℂ) * Complex.I) * e)
-    (by rw [smul_apply, hb, smul_smul]), ← Complex.exp_eq_exp_ℂ]
-  apply smul_right_injective E (Complex.ofReal_ne_zero.mpr (Real.exp_ne_zero (-e)))
-  have hphase' : -((t : ℂ) * ((-e : ℝ) : ℂ)) * Complex.I = (t : ℂ) * Complex.I * e := by
-    push_cast
-    ring
-  simpa only [hphase'] using hu
 
 private theorem integral_stripUnitary_eq_cfc (H : E →L[ℂ] E) (hH : IsSelfAdjoint H)
     (hX : 0 ≤ exp (-H)) {f : ℝ → ℂ} (hf : Integrable f) {a : ℝ} (ha : 0 < a) (x : E) :

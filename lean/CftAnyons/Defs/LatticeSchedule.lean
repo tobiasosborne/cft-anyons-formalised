@@ -61,4 +61,10 @@ instance LatticeSchedule.neZero_R {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} 
 instance LatticeSchedule.neZero_m {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c)
     (k : ℕ) : NeZero (W.m k) := ⟨(W.m_pos k).ne'⟩
 
+omit [Linear ℂ C] [IsUnitaryFusionCategory C] in
+/-- A stage has at least two blocks. -/
+theorem LatticeSchedule.two_le {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c)
+    (k : ℕ) [NeZero (n k)] : 2 ≤ n k * W.R k :=
+  (W.two_le_R k).trans (Nat.le_mul_of_pos_left _ (NeZero.pos (n k)))
+
 end CategoryTheory.Center
