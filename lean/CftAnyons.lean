@@ -33,6 +33,7 @@ import CftAnyons.Defs.ClockPathChart
 import CftAnyons.Defs.ClockSelector
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
+import CftAnyons.Defs.CutLaw
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.Cylinder
 import CftAnyons.Defs.CylinderNet
@@ -171,6 +172,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
