@@ -15,6 +15,7 @@ import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
+import CftAnyons.Defs.LabelSpread
 import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
