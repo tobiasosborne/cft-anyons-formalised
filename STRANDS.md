@@ -419,6 +419,11 @@ star assumes `split` and `rigid` in conclusion form and nothing else beyond L94.
 (`audits/2026-12-22-hypotheses-on-a-known-net.md`, reviewed by Sol); `rigid` rests there on one literature proof, KLM Proposition 56. (3) The Lean gate
 runs in the worktree of the branch, on exactly the tree that is merged, and most of the building happens before the lock. No check is dropped.
 
+- (18:52) `split`: becomes `HasSplitProperty` once split-arc-algebras and spatial-split-from-split-property are verified. hypotheses does
+  their review, Lean and statement check, star keeps the wording. `rigid`: becomes `HasChargeCancellation` once
+  rigidity-from-charge-cancellation is verified. No bridge from the index and no light translations module for now
+  (modules/uniform-inverse/bridges.md §4). Possible later, not started: split-from-one-pair, two-interval-rigidity.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
