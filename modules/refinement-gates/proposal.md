@@ -1,8 +1,8 @@
 # `refinement-gates` (L38 §4): proposal
 
 2026-12-22. Reviewed: accepted with changes (`audits/2026-12-22-refinement-gates.md`); this version has the changes. Source: L38 §4 and §2, its
-review, and L39 §§2–4, all at a19ec78. "Lean" means proved in `Draft.lean`, which has no `sorry` and the standard axioms only. "Paper"
-means that I give the argument here and `SourceRoute.lean` has a `sorry`. Entries: `entries.toml.txt`. Interfaces: `modules/<id>/module.toml`.
+review, and L39 §§2–4, all at a19ec78. "Lean" means proved. The proofs were in `Draft.lean`, which is now ported to the Lean files of the four modules and removed. "Paper"
+means that I give the argument here and `SourceRoute.lean` has a `sorry`. That file is not in the repository; a copy is in `scratch/nets/gates-source/` of the main checkout. The entries are in `db/`. Interfaces: `modules/<id>/module.toml`.
 
 **Result.** Both gates of §4 have one form. For unitaries V, V′ : H → H⊗H let g(V, V′) = V′V*. It takes the chart Ad V to the chart
 Ad V′ on *all* operators, so only the commutation with the other charts needs a proof. No diffeomorphism, implementer, phase, type III
@@ -29,7 +29,7 @@ needed. By `cut_chart` the gate (4) is pair(W^f W*), a special case of Fact A. T
 needs `middle_agrees` (inner continuity) and `unique`. With g(W_{x,r}, W_{x′,r′}) there is nothing to pass: the target is prescribed.
 Gates at one cut compose, g(V′,V″)g(V,V′) = g(V,V″), and g(V,V) = 1, both Lean. The target representation depends on the final cuts only.
 
-**Absorption.** Your reading holds, `exists_absorb`, Lean: `HasSpatialSplit` with b = 1 gives S with SdS* = d⊗1 for d ∈ A(I₁), and T = S*. The
+**Absorption.** Your reading holds, `exists_absorb`, Lean: `HasSpatialSplit` with c = 1 gives S with SdS* = d⊗1 for d ∈ A(I₁), and T = S*. The
 insertion gate is W_yS_y* = g(S_y, W_y). Type III does not enter §4. The spatial split stays a hypothesis on the net.
 
 **All cuts.** `change_all`, Lean: the final data x′, r′, W′ replace all old ones, and the product is (odd round)·(even round), so the even labels act
