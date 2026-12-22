@@ -114,11 +114,88 @@ def IsStageRotation (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (
       PunctureSum C Y M →L[ℂ] PunctureSum C Y M) p p =
     ringOp p.dual (ringRotation p.obj.obj Y Y' M).toLinearMap
 
-/-- `rotation_element`. The rotation of the ring by one site is an element of the stage algebra: at every puncture
+private theorem bend_source' {z₁ z₂ : Center C} (h : z₁ ⟶ z₂) (Y Y' V : C)
+    [ExactPairing Y Y'] (f : z₂.1 ⟶ Y ⊗ V) :
+    bend ℂ z₁ Y Y' V (h.f ≫ f) = h.f ≫ bend ℂ z₂ Y Y' V f := by
+  calc
+    _ = 𝟙 z₁.1 ⊗≫ z₁.1 ◁ (ε_ Y Y')† ⊗≫
+        ((z₁.2.β Y').hom ≫ Y' ◁ h.f ≫ bendLeft Y' f) ▷ Y := by
+      rw [← bendLeft_comp]
+      rfl
+    _ = 𝟙 z₁.1 ⊗≫ (z₁.1 ◁ (ε_ Y Y')† ≫ h.f ▷ (Y' ⊗ Y)) ⊗≫
+        ((z₂.2.β Y').hom ≫ bendLeft Y' f) ▷ Y := by
+      rw [← h.comm_assoc]
+      monoidal
+    _ = _ := by
+      rw [whisker_exchange]
+      change _ = h.f ≫ (𝟙 z₂.1 ⊗≫ z₂.1 ◁ (ε_ Y Y')† ⊗≫
+        ((z₂.2.β Y').hom ≫ bendLeft Y' f) ▷ Y)
+      monoidal
+
+private theorem ringRotation_symm_source' {z₁ z₂ : Center C} (h : z₁ ⟶ z₂) (Y Y' : C)
+    [ExactPairing Y Y'] (M : ℕ) (f : z₂.1 ⟶ tensorPow Y M) :
+    (ringRotation z₁ Y Y' M).symm (h.f ≫ f) = h.f ≫ (ringRotation z₂ Y Y' M).symm f := by
+  cases M with
+  | zero => rfl
+  | succ m =>
+    rw [ringRotation_succ_symm_apply, ringRotation_succ_symm_apply]
+    exact (congrArg (· ≫ _) (bend_source' h Y Y' (tensorPow Y m) f)).trans (Category.assoc ..)
+
+private theorem ringRotation_source' {z₁ z₂ : Center C} (h : z₁ ⟶ z₂) (Y Y' : C)
+    [ExactPairing Y Y'] (M : ℕ) (f : z₂.1 ⟶ tensorPow Y M) :
+    ringRotation z₁ Y Y' M (h.f ≫ f) = h.f ≫ ringRotation z₂ Y Y' M f := by
+  apply (ringRotation z₁ Y Y' M).symm.injective
+  rw [LinearEquiv.symm_apply_apply, ringRotation_symm_source', LinearEquiv.symm_apply_apply]
+
+private theorem stage_ext {Y : C} {M : ℕ} {S S' : StageAlgebra C Y M}
+    (h : ∀ p : Puncture C, block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p =
+      block ((stageEquiv Y M S' : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p) : S = S' := by
+  rw [← sub_eq_zero, ← norm_le_zero_iff]
+  refine norm_le_of_blocks _ fun p ↦ (norm_le_zero_iff.2 ?_)
+  rw [map_sub]
+  change block ((stageEquiv Y M S : PunctureSum C Y M →L[ℂ] _) - (stageEquiv Y M S' : PunctureSum C Y M →L[ℂ] _)) p p = 0
+  refine Eq.trans ?_ (sub_eq_zero.2 (h p))
+  rfl
+
+/-- `exists` (module `stage-rotation`). The rotation of the ring by one site is an element of the stage algebra: at every puncture
 it is the ring rotation. -/
 theorem exists_stageRotation (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) :
     ∃! ρ : unitary (StageAlgebra C Y M), IsStageRotation Y Y' M ρ := by
-  sorry
+  let B (p : Puncture C) : RingSpace p.obj.obj p.dual Y M →L[ℂ] RingSpace p.obj.obj p.dual Y M :=
+    ringOp p.dual (ringRotation p.obj.obj Y Y' M).toLinearMap
+  have hB (p) : B p ∈ unitary _ := ringOp_ringRotation_mem_unitary p.obj.obj p.obj.property p.dual Y Y' M
+  have hB1 (p) : ‖B p‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ ?_
+    rw [(ContinuousLinearMap.norm_map_iff_adjoint_comp_self (B p)).2 (hB p).1 x, one_mul]
+  let A : PunctureSum C Y M →L[ℂ] PunctureSum C Y M := lp.diagonal B zero_le_one hB1
+  have hs (p) : block A p p = B p := lp.operatorBlock_diagonal_same B zero_le_one hB1 p
+  have hne (p q) (h : p ≠ q) : block A p q = 0 := lp.operatorBlock_diagonal_ne B zero_le_one hB1 h
+  have hA : A ∈ naturalFamilyAlgebra C Y M := mem_naturalFamilyAlgebra_iff.2 ⟨hne, fun p q φ f ↦ by
+    rw [hs, hs]
+    exact ringRotation_source' φ.hom Y Y' M f⟩
+  let S : StageAlgebra C Y M := (stageEquiv Y M).symm ⟨A, hA⟩
+  have hS : stageEquiv Y M S = ⟨A, hA⟩ := (stageEquiv Y M).apply_symm_apply _
+  have hstar (p q) (h : p ≠ q) : block (star A) p q = 0 := by
+    rw [block_star, hne q p h.symm]; exact map_zero _
+  have hSu : S ∈ unitary (StageAlgebra C Y M) := by
+    rw [Unitary.mem_iff]
+    constructor
+    · refine stage_ext fun p ↦ ?_
+      rw [map_mul, map_star, map_one, hS]
+      change block (star A * A) p p = block 1 p p
+      rw [block_mul _ _ _ _ hne, block_star, hs, block_one]
+      exact (hB p).1
+    · refine stage_ext fun p ↦ ?_
+      rw [map_mul, map_star, map_one, hS]
+      change block (A * star A) p p = block 1 p p
+      rw [block_mul _ _ _ _ hstar, block_star, hs, block_one]
+      exact (hB p).2
+  refine ⟨⟨S, hSu⟩, fun p ↦ ?_, fun ρ hρ ↦ Subtype.ext (stage_ext fun p ↦ ?_)⟩
+  · change block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p = _
+    rw [hS]; exact hs p
+  · rw [hρ p]
+    change _ = block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p
+    rw [hS]; exact (hs p).symm
 
 /-- `limit`. The lattice half of the common vacuum theorem L94 §1. For a net with its rotations and heat, a finite
 spin tower with at least two bins, a site in the unitary centre with a standard dual and a central vacancy, and a
@@ -136,8 +213,8 @@ theorem exists_latticeVacuumLimit (D D' : (Center.isUnitary C).FullSubcategory)
       (σ : ∀ k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
       𝓛.loc.Represents A ∧ (∀ k, Function.Surjective (𝓛.obs.π k)) ∧
       IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ ∧
-      ∀ ρ : ∀ k, unitary (StageAlgebra C D.obj.1 (W.size k)),
-        (∀ k, IsStageRotation D.obj.1 D'.obj.1 (W.size k) (ρ k)) →
+      ∃ ρ : ∀ k, unitary (StageAlgebra C D.obj.1 (W.size k)),
+        (∀ k, IsStageRotation D.obj.1 D'.obj.1 (W.size k) (ρ k)) ∧
         ∀ (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / T.n k)) atTop (𝓝 u) → ∀ ξ,
           let r := fun k ↦ (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C D.obj.1 (W.size k))) :
             StageAlgebra C D.obj.1 (W.size k))
@@ -153,7 +230,9 @@ theorem exists_latticeVacuumLimit (D D' : (Center.isUnitary C).FullSubcategory)
       obtain ⟨c, hc⟩ := hδ.bddAbove_range
       exact ⟨Real.exp (t * c), fun k ↦ (hδ1 k t ht.le).trans
         (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left (hc ⟨k, rfl⟩) ht.le))⟩)
-  refine ⟨𝓛, G, _, _, _, j, J, σ, hrep, hsurj, Q, fun ρ hρ q u hq ξ ↦ ?_⟩
+  have hex (k) := (exists_stageRotation D.obj.1 D'.obj.1 (W.size k)).exists
+  choose ρ hρ using hex
+  refine ⟨𝓛, G, _, _, _, j, J, σ, hrep, hsurj, Q, ρ, hρ, fun q u hq ξ ↦ ?_⟩
   refine Q.tendsto_rotation hRot (fun k ↦ ρ k ^ (W.R k * W.m k)) (fun k ↦ 1 / T.n k) (fun k ↦ ?_) q u hq ξ
   have h2 : stageProjection D.obj.1 (W.size k) (ρ k : StageAlgebra C D.obj.1 (W.size k)) =
       ringOp Puncture.unit.dual
@@ -188,31 +267,44 @@ theorem UnitSite.exists_schedule_tower (u : UnitSite C) {A : CircleNet H} {Rot :
     | succ k ih => rw [T.n_succ]; omega
   exact ⟨T, hn, hc, u.nonempty_latticeSchedule T.n T.d hn' T.c⟩
 
-/-- `uniform`. The lattice half with its order of choices: in every unitary fusion category one site, chosen before
-any net, serves every net with rotations, a heat, Haag duality, inner continuity and a finite spin tower. -/
-theorem exists_site_forall_vacuumLimit (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
-    ∃ (D D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing D.obj.1 D'.obj.1)
+/-- The lattice half of L94 §1 for one net `A` and one site `Y` with dual `Y'`: a finite spin tower with `n² ≤ c`, a
+schedule and a lattice vacuum model that represents the net, whose vacuum scaling limit is the net, and whose
+rotations by whole groups converge to those of the net, on the rings and in the representation.
+`db: lattice-realisation` (proposed) -/
+def IsLatticeRealised (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
+    (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=
+  ∃ (T : FiniteSpinTower A Rot X) (W : LatticeSchedule Y T.n T.d T.c) (𝓛 : LatticeVacuumModel Y Y' T W)
+    (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+    (j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+    (σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+    2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ 𝓛.loc.Represents A ∧
+    (∀ k, Function.Surjective (𝓛.obs.π k)) ∧ IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ ∧
+    ∃ ρ : ∀ k, unitary (StageAlgebra C Y (W.size k)), (∀ k, IsStageRotation Y Y' (W.size k) (ρ k)) ∧
+      ∀ (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / T.n k)) atTop (𝓝 u) → ∀ ξ,
+        let r := fun k ↦ (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C Y (W.size k))) :
+          StageAlgebra C Y (W.size k))
+        Tendsto (fun k ↦ j k (stageProjection Y _ (r k) (adjoint (j k).toContinuousLinearMap (J ξ))))
+          atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+        Tendsto (fun k ↦ σ k (r k) (J ξ)) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))
+
+/-- `uniform`. The lattice half with its order of choices: every unit site has a dual, chosen before any net, such
+that every net with rotations, a heat, Haag duality, inner continuity and a finite spin tower is realised on that
+site. Unit sites exist in every unitary fusion category (`UnitSite.exists_power_eq_one`). -/
+theorem UnitSite.exists_dual_forall_isLatticeRealised (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P),
       ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
         {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}, NetDynamics A.vacuum Rot X →
         A.IsRotationCovariant Rot → A.IsHaagDual → A.IsInnerContinuous → Nonempty (FiniteSpinTower A Rot X) →
-        ∃ (T : FiniteSpinTower A Rot X) (W : LatticeSchedule D.obj.1 T.n T.d T.c)
-          (𝓛 : LatticeVacuumModel D.obj.1 D'.obj.1 T W)
-          (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
-          (j : ∀ k, NeutralRing C D.obj.1 (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
-          (σ : ∀ k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
-          2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ 𝓛.loc.Represents A ∧
-          (∀ k, Function.Surjective (𝓛.obs.π k)) ∧ IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ := by
-  obtain ⟨u, -⟩ := UnitSite.exists_power_eq_one (C := C)
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X := by
   obtain ⟨D', P, hP, hD⟩ := u.exists_standardDual
-  refine ⟨u.unitaryObj, D', P, hP, fun hdyn hRot hHaag hinner hT ↦ ?_⟩
+  refine ⟨D', P, hP, fun hdyn hRot hHaag hinner hT ↦ ?_⟩
   obtain ⟨T, hn, hc, ⟨W⟩⟩ := u.exists_schedule_tower hT
-  obtain ⟨𝓛, G, i1, i2, i3, j, J, σ, h1, h2, h, -⟩ := exists_latticeVacuumLimit u.unitaryObj D' hD
+  obtain ⟨𝓛, G, i1, i2, i3, j, J, σ, h1, h2, h, hr⟩ := exists_latticeVacuumLimit u.unitaryObj D' hD
     u.vacancy u.isCentralVacancy hdyn hRot hHaag hinner T hn W
-  exact ⟨T, W, 𝓛, G, i1, i2, i3, j, J, σ, hn, hc, h1, h2, h⟩
+  exact ⟨T, W, 𝓛, G, i1, i2, i3, j, J, σ, hn, hc, h1, h2, h, hr⟩
 
 end CategoryTheory.Center
 
-#print axioms CategoryTheory.Center.exists_site_forall_vacuumLimit
+#print axioms CategoryTheory.Center.UnitSite.exists_dual_forall_isLatticeRealised
 #print axioms CftAnyons.exists_isVacuumScalingLimit
