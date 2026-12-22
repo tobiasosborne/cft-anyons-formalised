@@ -2,18 +2,19 @@ id = "cut-change"
 title = "Moving the cuts of a pasted representation"
 kind = "lemma"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "7945f6f20d6017db36a780c40dcf0b740159e13808b492284b7db59ae52030ba"
 rows = ["L38"]
 source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.CutChange"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''L38 §4, change of radius. W'W* replaces gate (4) of L38 §4, not the argument of the source: no diffeomorphism, implementer or phase enters, and
-the cut may move. This is a new argument, so the review is not waived. In `change_all` the even labels act first, and the new data x', r', W'
+the cut may move inside its old middle (|x' − x| ≤ r − r', no middle grows). This is a new argument, so the review is not waived. In `change_all` the even labels act first, and the new data x', r', W'
 are prescribed. **Passes over all cuts do not compose**: the product of two passes is in general not the pass from the first to the last data,
-because an odd gate of the first pass stands before an even gate of the second. The last representation depends on the last cuts only, but an
-intertwiner carried along depends on the history. Only gates at one cut compose (transition-gate-rules.compose). Neighbouring gates need not commute.
+because an odd gate of the first pass stands before an even gate of the second. For a strongly additive net the last representation is determined on every A(I)
+by the last data x', r', W' (pasted-representation.unique), but an intertwiner carried along depends on the history. Only gates at one cut compose (transition-gate-rules.compose). Neighbouring gates need not commute.
 `change_all` holds for every n; that the gates of one round act on disjoint pairs needs n even (`round`), for odd n a third round is needed.
 Adding up the gaps gives n ≥ 9 in `change_all`. `change` alone gives n ≥ 3, which the proof uses. No non-trivial net is checked against all
 hypotheses; the example with 16 cuts of the trivial net is next to refinement-gates.insert_all.'''
@@ -190,7 +191,7 @@ type = '''(hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
           placePair (i - 1) i (hi i) (transitionGate (W i) (W' i)).val).prod) :
     9 ≤ n ∧ G ∈ unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) ∧
       A.IsPasted x' r' W' (fun I a ↦ G * π I a * star G)'''
-statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $x,r$ circle cuts \dref{circle-cuts} with $n$ cuts, $i-1\ne i$ for all $i$, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}, $\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}, and $W'_i$ two-copy transitions at centre $x'_i$ and radius $r'_i$, $0<r'_i<1/8$. Suppose for all $i$ that $x_i-r_i\le x'_i-r'_i$, $x'_i+r'_i\le x_i+r_i$, $\NextCut{x}{i}+r_i\le x_i+1/8$, $\NextCut{{x'}}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$ \dref{next-cut}. Let $g_i=\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate} and $G=G_1G_0$, where $G_1$ is the product of the $g_i$ with $i$ odd and $G_0$ that with $i$ even, each in increasing order; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a pasted representation for the final data $x',r',W'$.'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $x,r$ circle cuts \dref{circle-cuts} with $n$ cuts, $i-1\ne i$ for all $i$, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}, $\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}, and $W'_i$ two-copy transitions at centre $x'_i$ and radius $r'_i$, $0<r'_i<1/8$. Suppose for all $i$ that $x_i-r_i\le x'_i-r'_i$, $x'_i+r'_i\le x_i+r_i$, $\NextCut{x}{i}+r_i\le x_i+1/8$, $\NextCut{{x'}}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$ \dref{next-cut}. Let $g_i=\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate} and $G=G_1G_0$, where $G_1$ is the product of the $g_i$ with $i$ odd and $G_0$ that with $i$ even, each in increasing order from left to right; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a pasted representation for the final data $x',r',W'$.'''
 lean = "CftAnyons.CircleNet.IsPasted.change_all"
 
 [[output]]
@@ -218,7 +219,7 @@ type = '''{R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
     (∀ u x x', G (fun i ↦ x i + u) (fun i ↦ x' i + u) * HilbertTensorPow.map n (R u : H →L[ℂ] H) =
         HilbertTensorPow.map n (R u : H →L[ℂ] H) * G x x') ∧
       ∀ z, Continuous fun p : (Fin n → ℝ) × (Fin n → ℝ) ↦ G p.1 p.2 z'''
-statement = '''Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations} and $S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$ \dref{operator-tensor}. Let $i-1\ne i$ for all $i\in\upto{n}$. For $x,x'\in\RR^n$ let $G(x,x')=G_1G_0$, where $G_1$ is the product of the $\PairPlace{i-1}{i}{\TransGate{S_{x_i}}{S'_{x'_i}}}$ \dref{tensor-pair-place}, \dref{transition-gate} with $i$ odd and $G_0$ that with $i$ even, each in increasing order. Then $G(x+u,x'+u)\OpPow{R(u)}{n}=\OpPow{R(u)}{n}G(x,x')$ \dref{operator-tensor-power} for all real $u$, added to every cut, and $(x,x')\mapsto G(x,x')z$ is continuous for every $z\in\HTensorPow{H}{n}$.'''
+statement = '''Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations} and $S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$ \dref{operator-tensor}. Let $i-1\ne i$ for all $i\in\upto{n}$. For $x,x'\in\RR^n$ let $G(x,x')=G_1G_0$, where $G_1$ is the product of the $\PairPlace{i-1}{i}{\TransGate{S_{x_i}}{S'_{x'_i}}}$ \dref{tensor-pair-place}, \dref{transition-gate} with $i$ odd and $G_0$ that with $i$ even, each in increasing order from left to right. Then $G(x+u,x'+u)\OpPow{R(u)}{n}=\OpPow{R(u)}{n}G(x,x')$ \dref{operator-tensor-power} for all real $u$, added to every cut, and $(x,x')\mapsto G(x,x')z$ is continuous for every $z\in\HTensorPow{H}{n}$.'''
 lean = "CftAnyons.CircleNet.change_all_family"
 
 [[output]]

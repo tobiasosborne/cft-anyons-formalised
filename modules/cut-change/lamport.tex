@@ -18,7 +18,7 @@ Suppose for all $i$ that $x_i-r_i\le x'_i-r'_i$, $x'_i+r'_i\le x_i+r_i$, $\NextC
 $\NextCut{{x'}}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$
 \dref{next-cut}. Let $g_i=\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate}
 and $G=G_1G_0$, where $G_1$ is the product of the $g_i$ with $i$ odd and $G_0$ that with $i$ even, each in increasing
-order; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a
+order from left to right; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a
 pasted representation for the final data $x',r',W'$.
 
 \textbf{round.} Let $n$ be even and $i\ne j$ in $\upto{n}$ of the same parity, with $i-1\ne i$ and $j-1\ne j$, taken
@@ -29,7 +29,7 @@ modulo $n$. Then $\PairPlace{i-1}{i}{S}$ and $\PairPlace{j-1}{j}{T}$ commute for
 H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$
 \dref{operator-tensor}. Let $i-1\ne i$ for all $i\in\upto{n}$. For $x,x'\in\RR^n$ let $G(x,x')=G_1G_0$, where $G_1$ is
 the product of the $\PairPlace{i-1}{i}{\TransGate{S_{x_i}}{S'_{x'_i}}}$ \dref{tensor-pair-place},
-\dref{transition-gate} with $i$ odd and $G_0$ that with $i$ even, each in increasing order. Then
+\dref{transition-gate} with $i$ odd and $G_0$ that with $i$ even, each in increasing order from left to right. Then
 $G(x+u,x'+u)\OpPow{R(u)}{n}=\OpPow{R(u)}{n}G(x,x')$ \dref{operator-tensor-power} for all real $u$, added to every cut,
 and $(x,x')\mapsto G(x,x')z$ is continuous for every $z\in\HTensorPow{H}{n}$.
 
@@ -106,14 +106,14 @@ slot $i+1=i-2$. It is neither $i-1$ nor $i$, so it is covered by $\langle2\rangl
 
 \step{3}{2} The new core of cell $i$ is $\TurnArc{x'+r'}{y_{i+1}+s_i}$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i}{a}$ for $a\in A(I)$.
 \pf The cut $i+1\ne i$ is not changed, which gives the core. We have $x'+r'\le z_i<y_{i+1}+s_i$ by (N) and \dref{circle-cuts}, and $y_{i+1}+s_i<x'+1/8$ by (R). Let $p=\TurnPt{z_i}$ and let $I'\subseteq I$ be a proper arc with
-$p\notin I'$. By $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_i}{y_{i+1}+s_i}$, or $x'+r'<z_i$ and $I'\subseteq \TurnArc{x'+r'}{z_i}$. Let $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i$, so $\pi_{I'}(b)=\Place{i}{b}$, and $G$ commutes with it
+$p\notin I'$. If $x'+r'=z_i$, the new core is the old one and only the first case below occurs. Otherwise by $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_i}{y_{i+1}+s_i}$, or $x'+r'<z_i$ and $I'\subseteq \TurnArc{x'+r'}{z_i}$. Let $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i$, so $\pi_{I'}(b)=\Place{i}{b}$, and $G$ commutes with it
 by $\langle2\rangle5$. In the second case $y_i\le x'-r'<x'+r'$, so $\langle2\rangle6$ gives $\pi'_{I'}(b)=\PairPlace{i-1}{i}{(W'b\adj{W'})}$. As $z_i<x'+1/8$, $I'$ lies in the right shoulder of $W'$, and this is
 $\PairPlace{i-1}{i}{(\one\otimes b)}=\Place{i}{b}$. So $\pi'_I(b)=\pi'_{I'}(b)=\Place{i}{b}$ in both cases, by $\langle2\rangle7$. The maps $\pi'_I$ and $a\mapsto\Place{i}{a}$ are locally normal representations of $A$ on $\{I\}$, by $\langle2\rangle7$ and
 \dref{tensor-place}. As $A$ is strongly additive, \mref{arc-generation.off_finite} with the finite set $\{p\}$ shows that they agree on $A(I)$.
 
 \step{3}{3} The new core of cell $i-1$ is $\TurnArc{z_{i-1}}{x'-r'+s_{i-1}}$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i-1}{a}$ for $a\in A(I)$.
 \pf The cut $i-1\ne i$ is not changed and the cut $i$ becomes $x'$ with radius $r'$, which gives the core. We have $z_{i-1}<y_i+s_{i-1}\le x'-r'+s_{i-1}$ by \dref{circle-cuts} and (N), and $x'+s_{i-1}-1/8\le y_{i-1}<z_{i-1}$ by (L). Let
-$p=\TurnPt{y_i}=\TurnPt{y_i+s_{i-1}}$ and let $I'\subseteq I$ be a proper arc with $p\notin I'$. By $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_{i-1}}{y_i+s_{i-1}}$, or $y_i<x'-r'$ and $I'\subseteq \TurnArc{y_i+s_{i-1}}{x'-r'+s_{i-1}}=\TurnArc{y_i}{x'-r'}$. Let
+$p=\TurnPt{y_i}=\TurnPt{y_i+s_{i-1}}$ and let $I'\subseteq I$ be a proper arc with $p\notin I'$. If $y_i=x'-r'$, only the first case below occurs. Otherwise by $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_{i-1}}{y_i+s_{i-1}}$, or $y_i<x'-r'$ and $I'\subseteq \TurnArc{y_i+s_{i-1}}{x'-r'+s_{i-1}}=\TurnArc{y_i}{x'-r'}$. Let
 $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i-1$, so $\pi_{I'}(b)=\Place{i-1}{b}$, and $G$ commutes with it by $\langle2\rangle4$. In the second case $x'-r'<x'+r'\le z_i$, so $\langle2\rangle6$ gives
 $\pi'_{I'}(b)=\PairPlace{i-1}{i}{(W'b\adj{W'})}$. As $y_i>z_{i-1}-s_{i-1}>x'-1/8$, $I'$ lies in the left shoulder of $W'$, and this is $\PairPlace{i-1}{i}{(b\otimes\one)}=\Place{i-1}{b}$. As in $\langle3\rangle2$, compatibility and
 \mref{arc-generation.off_finite} with $\{p\}$ give the claim. Here strong additivity is used for the second and last time.
@@ -154,7 +154,7 @@ reads $\hat z_{i+1}+s_i\le x_i+1/8$ and $\hat z_{i+1}+s_i\le x'_i+1/8$, which fo
 $i-1\ne j-1$. So the pairs $\{i-1,i\}$ and $\{j-1,j\}$ are disjoint. Use \mref{tensor-slot-extension.commute_pairs}.
 
 \step{1}{6} \textbf{family} holds.
-\pf Consider the list of the odd labels followed by the even ones, each in increasing order, and $p_i=i-1$, $q_i=i$. Then $G(x,x')$ is the product of the $\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ over the list with $V_i=S_{x_i}$ and $V'_i=S'_{x'_i}$, and
+\pf Consider the list of the odd labels followed by the even ones, each in increasing order from left to right, and $p_i=i-1$, $q_i=i$. Then $G(x,x')$ is the product of the $\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ over the list with $V_i=S_{x_i}$ and $V'_i=S'_{x'_i}$, and
 $G(x+u,x'+u)$ is that with $V_{u,i}=S_{x_i+u}$ and $V'_{u,i}=S'_{x'_i+u}$. By hypothesis $V_{u,i}R(u)=(R(u)\otimes R(u))V_i$ and the same for $V'$. So \mref{transition-gate-rules.products_covariant} gives the first claim. By
 \mref{transition-gate-rules.continuous} $(x,x')\mapsto\TransGate{S_{x_i}}{S'_{x'_i}}z$ is continuous on $\RR^n\times\RR^n$, since it depends continuously on $(x_i,x'_i)$. So \mref{transition-gate-rules.products_continuous} gives the second.
 
@@ -165,6 +165,7 @@ $G(x+u,x'+u)$ is that with $V_{u,i}=S_{x_i+u}$ and $V'_{u,i}=S'_{x'_i+u}$. By hy
 \pf The five outputs are $\langle1\rangle3$ to $\langle1\rangle7$.
 \end{proof}
 \begin{remark}
+The gate $W'\adj{W}$ is not the argument of the source, which changes the radius with a diffeomorphism. No non-trivial net has been checked against all hypotheses.
 Only \textbf{change} and through it \textbf{change\_all} use strong additivity, in the two cores next to the changed cut. The product of two passes over all cuts is not claimed to be a pass. For odd $n$ the labels $0$ and $n-1$ are both even and
 their gates share the slot $n-1$; \textbf{change\_all} holds nevertheless, because it treats the cuts one after the other.
 \end{remark}
