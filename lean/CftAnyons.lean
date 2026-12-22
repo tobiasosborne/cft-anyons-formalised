@@ -748,6 +748,7 @@ import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaHeat
+import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
