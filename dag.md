@@ -97,9 +97,9 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [charge-gates](modules/charge-gates/module.toml) | An operator in slot 0 of the reference copies stays near cut 0 under all gates | L62, L68 | cut-change, tensor-slot-extension | none | verified |
 | [one-mark-rotation](modules/one-mark-rotation/module.toml) | Words with one charged letter on the ring, and the seam | L68 | bend-full-turn, inverse-twist-scalar, ring-rotation-power, spherical-trace | none | verified (Lamport review waived) |
 | [object-copies-unitary](modules/object-copies-unitary/module.toml) | Orthonormal copies of objects have a complement and extend to a unitary | L41, L68 | orthogonal-decomposition | mathlib-complex-algebraically-closed | accepted |
-| [charged-group-code](modules/charged-group-code/module.toml) | The group code with one charged mark | L68, L41 | neutral-ring-schedule, one-mark-rotation, ring-rotation-power | none | open (Lamport review waived) |
+| [charged-group-code](modules/charged-group-code/module.toml) | The group code with one charged mark | L68, L41 | inverse-twist-scalar, neutral-ring-schedule, one-mark-rotation, ring-of-blocks, ring-rotation-power, spherical-trace | none | open (Lamport review waived) |
 | [stage-algebra](modules/stage-algebra/module.toml) | The stage algebra of a lattice tower | L41 | bank-embedding, natural-arc-algebra | none | verified (Lamport review waived) |
-| [puncture-projection](modules/puncture-projection/module.toml) | The natural families at a simple puncture | L68, L41 | stage-algebra | none | open (Lamport review waived) |
+| [puncture-projection](modules/puncture-projection/module.toml) | The natural families at a simple puncture | L68, L41 | spherical-trace, stage-algebra | none | open (Lamport review waived) |
 | [charged-gate-lift](modules/charged-gate-lift/module.toml) | Lifts of spin operators to the rings with one charged mark | L68, L41 | charged-group-code, object-copies-unitary, one-mark-rotation, puncture-projection, ring-of-blocks, stage-algebra | none | open (Lamport review waived) |
 | [group-words](modules/group-words/module.toml) | Words of groups: regrouping and insertion of vacancies | L41 | none | none | verified (Lamport review waived) |
 | [insertion-isometry](modules/insertion-isometry/module.toml) | Insertion of an isometric vacancy is an isometry of ring spaces | L41 | none | none | verified (Lamport review waived) |
@@ -903,11 +903,15 @@ graph BT
   ring-rotation-power --> one-mark-rotation
   spherical-trace --> one-mark-rotation
   orthogonal-decomposition --> object-copies-unitary
+  inverse-twist-scalar --> charged-group-code
   neutral-ring-schedule --> charged-group-code
   one-mark-rotation --> charged-group-code
+  ring-of-blocks --> charged-group-code
   ring-rotation-power --> charged-group-code
+  spherical-trace --> charged-group-code
   bank-embedding --> stage-algebra
   natural-arc-algebra --> stage-algebra
+  spherical-trace --> puncture-projection
   stage-algebra --> puncture-projection
   charged-group-code --> charged-gate-lift
   object-copies-unitary --> charged-gate-lift
