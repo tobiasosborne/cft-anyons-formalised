@@ -48,10 +48,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Interval algebras: irreducible, cyclic and separating vacuum, Haag duality, inner continuity, strong additivity; type III factors and the split property"
-definitions = ["circle-net-irreducible", "circle-net-cyclic-separating", "circle-net-haag-dual", "circle-net-inner-continuous", "circle-net-strongly-additive"]
+definitions = ["circle-net-irreducible", "circle-net-cyclic-separating", "circle-net-haag-dual", "circle-net-inner-continuous", "circle-net-strongly-additive", "type-i-factor", "split-property"]
 needs = ["circle-net"]
-coverage = "part"
-note = "The first five are defined in Lean, each with the trivial net as example. Type III factors and the split property are never defined: they enter through the conclusions of the theorems that use them (spatial split, equivalence of normal representations), as hypotheses on the supplied net."
+coverage = "all"
+note = "The first five are defined in Lean, each with the trivial net as example. The split property is defined with intermediate type I factors, as in the literature. Type III factors are not defined, and the final theorem does not need them."
 
 [[item]]
 id = "two-interval-index"
@@ -70,9 +70,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Local spatial diffeomorphism implementers"
+definitions = ["circle-diffeo-group", "circle-net-local-implementers", "circle-net-projective-continuity"]
 needs = ["circle-net"]
-coverage = "none"
-note = "Not defined. Used only in the construction of the cells (L38)."
+coverage = "all"
+note = "Defined in Lean, with the trivial net as example. A hypothesis on the supplied net, used in the construction of the cells (L38)."
 
 [[item]]
 id = "trace-class-heat"
@@ -520,5 +521,5 @@ title = "The common vacuum theorem: heat in trace norm, represented heat strongl
 rows = ["L94"]
 planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses"]
 needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
-coverage = "none"
-note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The vector code is verified, so the final statement (uniform-inverse, accepted) waits only for its own Lean proof and for an independent audit of what it says. Its nets have the split property and charge cancellation as hypotheses."
+coverage = "part"
+note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The final statement (uniform-inverse) is verified too, for nets with the split property and charge cancellation. It becomes the theorem for all nets of L94 only with the bridge from complete rationality to charge cancellation (bridge-rigid), which is open. An independent audit (audits/2026-12-22-star-statement.md) found that it renders L94 §1 faithfully, with charge cancellation in place of finite index. How to read the headline: each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The only example in Lean is the trivial net."

@@ -355,8 +355,8 @@ theorem CircleNet.HasSplitProperty.hasSpatialSplit [SeparableSpace H]
   · rw [LinearIsometryEquiv.symm_apply_eq, h₂, R₂.apply_symm_apply]
 
 /-- A strongly additive and Haag dual local Möbius-covariant net whose rotations come from a
-trace-class heat is spatially split. The hypothesis `hDLR` is the theorem of D'Antoni, Longo and
-Rădulescu that the trace class condition implies the split property, for the nets on `H` with such a
+trace-class heat is spatially split. The hypothesis `hDLR` is the theorem of Buchholz, D'Antoni
+and Longo that the trace class condition implies the split property, for the nets on `H` with such a
 heat. `module: spatial-split-from-split-property.chiral` -/
 theorem LocalMobiusNet.hasSpatialSplit_of_dynamics
     (hDLR : ∀ (B : LocalMobiusNet H) (Y : H →L[ℂ] H),

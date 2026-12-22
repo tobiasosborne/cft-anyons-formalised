@@ -19,8 +19,8 @@ import CftAnyons.Results.Nets.FiniteSpinTowerExists
 
 A net on the circle, or the time-zero net of a net on the cylinder, that has a cyclic vector code is
 realised by local lattice models on the rings of every unit site of every unitary fusion category.
-The code is a hypothesis of every theorem in this file. Nothing in the library supplies it for a net
-of L94, so the uniform inverse theorem stays open.
+The code is a hypothesis of every theorem in this file. For a rational vacuum net it exists,
+`CircleNet.exists_cyclicVectorCode`, and `uniformInverse` draws the conclusion.
 -/
 
 @[expose] public section
@@ -41,8 +41,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 /-- The lattice realisation of a net with a supplied cyclic vector code, on every unit site. The
 dual of the site is a dual in the centre and a standard dual of the underlying objects, and is
 chosen before the net. This does not prove L94: the code is assumed. The trivial net is the only net
-in Lean that is known to have a code. On the site `1 ⊕ 1` the rings are tensor powers of a
-two-dimensional space and do not see the category. `module: uniform-inverse-of-code.code` -/
+in Lean that is known to have a code. On every site the Hamiltonians are built from copies of the
+unit and identities only, so the theorem selects no interaction from `𝒞`.
+`module: uniform-inverse-of-code.code` -/
 theorem uniformInverse_of_code :
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧

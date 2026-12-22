@@ -4,9 +4,9 @@ Status: design, reviewed by Sol (`audits/2026-12-22-uniform-inverse-design.md`, 
 Source: cft-anyons `a19ec78`, `research/uniform-inverse.md` §1. Rulings: `briefs/l94.md`, `STRANDS.md`, `briefs/wave-christmas.md`.
 Lean of the design: `Star.lean` and `Clauses.lean` in this folder at `cad6696`, replaced by the verified modules and by the branch `t3/lean-uniform-inverse`.
 
-**State (2026-12-22, night).** `uniform-inverse-of-code`, `circle-net-consequences`, `lattice-realisation-clauses`, `reducing-products` and `lattice-time-width` are verified. `uniform-inverse` is a draft, and its Lean is proved from
-its inputs; the one input that is not verified is `cyclic-vector-code-exists` (accepted). The fields `spatial` and `tomita` are gone: `split` and `implementers` do the work of the first in `reference-vacuum-copy`, the second is
-`tensor-commutation`. `rigid` is charge cancellation. `split` becomes the split property of the literature once `spatial-split-from-split-property` is verified.
+**State (2026-12-22, night).** `uniform-inverse-of-code`, `circle-net-consequences`, `lattice-realisation-clauses`, `reducing-products` and `lattice-time-width` are verified. `cyclic-vector-code-exists` is verified too, and `uniform-inverse` is proved from
+its inputs. The fields `spatial` and `tomita` are gone: `split` and `implementers` do the work of the first in `reference-vacuum-copy`, the second is
+`tensor-commutation`. `rigid` is charge cancellation. `split` is the split property of the literature; the spatial split follows (`spatial-split-from-split-property`, verified).
 
 **L94 is not closed by anything here** until the code exists for the nets in question.
 
@@ -23,7 +23,7 @@ its inputs; the one input that is not verified is `cyclic-vector-code-exists` (a
 | `circle-net-consequences` | `inner`, `irreducible` | Strong additivity and rotations give inner continuity. Haag duality and the spatial split give irreducibility. |
 | `uniform-inverse` | `main`, `chiral_and_full` | `code` and `full` with the code replaced by `IsRationalVacuumNet`. One output for the two cases, so that they have the same dual of the site; in the chiral case the dynamics is the rotation group. |
 
-All statements quantify over **every** unit site. L48 (`induced-site`) and the site `1 ⊕ 1` are instances. On `1 ⊕ 1` the rings do not see the category, so for that site the
+All statements quantify over **every** unit site. L48 (`induced-site`) and the site `1 ⊕ 1` are instances. On every site the Hamiltonians use only copies of the unit and identities. On `1 ⊕ 1` the rings do not see the category either, so for that site the
 statement is not about `𝒞`; the docstrings say so.
 
 ## 2. The interface for the cyclic vector code
@@ -45,10 +45,10 @@ theorem IsRationalVacuumNet.nonempty_cyclicVectorCode {H : Type*} [NormedAddComm
 | `haag` | Haag duality | direct | `eventual-support-algebra` |
 | `additive` | strong additivity | direct | pasted representation, double cones |
 | `implementers` | local spatial diffeomorphism implementers | direct, with projective continuity | transitions of small radius |
-| `split` | split property | `circle-net-spatial-split`: `ab ↦ a ⊗ b` is spatial for arcs with disjoint closures; soon `split-property` | two-copy transitions, vacuum copy |
+| `split` | split property | `split-property`: a type I factor between the algebras of nested arcs. The spatial split follows | two-copy transitions, vacuum copy |
 | `rigid` | finite two-interval index | `circle-net-charge-cancellation`, equivalent to local rigidity (`rigidity-from-charge-cancellation`) | vacuum copy |
 
-- `split` and `rigid` are **conclusions of theorems, not hypotheses of L94**. For `split` the derivation from the split property is `spatial-split-from-split-property` (accepted, Lean under way). For `rigid` it is on paper only, by
+- `rigid` is a **conclusion of a theorem, not a hypothesis of L94**. The derivation is on paper only, by
   Kawahigashi, Longo and Müger. See `bridges.md`.
 - Separability of `H` follows from `dynamics` (`heat-separability`). It is not a field.
 - Irreducibility and inner continuity are not fields: they follow (`circle-net-consequences`).
@@ -85,9 +85,9 @@ Unital local embeddings, locality of the Hamiltonians and the period are fields 
 
 ## 5. What separates `uniform-inverse` from L94
 
-1. The cyclic vector code (`cyclic-vector-code-exists`), accepted, not verified.
-2. **From the hypotheses of L94 to `split` and `rigid`.** `split` is nearly done, see `bridges.md` §2. `rigid` rests on theorems of the literature and on paper only. It uses the modular reflection, which L94 gets from positive energy
-   (chiral) or from the two light translations with half-sided inclusions (full); our `CylinderNet` with `IsMobiusCovariant` does not carry that structure. Ruling of 2026-12-22: the theorem takes both as properties of the net and says so
-   in its first lines; L94 stays "part" until the bridges are modules with the literature theorems as explicit inputs.
+1. The cyclic vector code: done (`cyclic-vector-code-exists`).
+2. **From the hypotheses of L94 to `rigid`.** It rests on theorems of the literature and on paper only. It uses the modular reflection, which L94 gets from positive energy
+   (chiral) or from the two light translations with half-sided inclusions (full); our `CylinderNet` with `IsMobiusCovariant` does not carry that structure. Ruling of 2026-12-22: the theorem takes it as a property of the net and says so
+   in its first lines; L94 stays "part" until the bridge is a module with the literature theorems as explicit inputs.
 3. The site of L48 (`induced-site`), an instance of the general statement.
 4. The identification of the sectors with `Z(𝒞)` is not a hypothesis and not in the conclusion.
