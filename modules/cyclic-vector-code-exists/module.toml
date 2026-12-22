@@ -11,22 +11,7 @@ notes = '''The place of L39, but not its argument and not its statement: finite 
 advisor's ruling of 2026-12-22). Every field of cyclic-vector-code holds; the explicit error of L39 and one-bin spaces that depend on H alone are lost. A paper construction until every input is verified.
 Order of the choices: data of the moving vacuum, then for every k the number L₀(k) of cut-code-error for δ = 2^-k, then the grids g_k with 64q4^k and all the L₀(k) taken into account and g_k ∣ 2g_(k+1), then the bases.
 The hypotheses of `net` are those of the star (uniform-inverse, proposal §2) without the dynamics, which gives separability. No non-trivial net is checked against them.
-Two inputs of the tranche circuit are still to be declared; their modules have no interface yet. The forms agreed on 2026-12-22, in the notation of the draft modules/cyclic-vector-code-exists/Contract.lean:
-cut-circuit: theorem exists_cutCircuit {m : ℕ} [NeZero m] (hm : Even m) {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ}
-    (hq : 0 < q) (hge : ∀ i, 1 / q ≤ nextCut ξ i - ξ i) (hlt : ∀ i, nextCut ξ i - ξ i < 1 / 16)
-    (k : ℕ) {n n' g g' M : ℕ} [NeZero n] [NeZero n'] (hn : Even n) (hnk : n ≤ 8 * 2 ^ k)
-    (hn' : n' = 2 * n) (hg' : 0 < g') (hg : 2 * g' = M * g) (hL : 64 * q * 4 ^ k ∣ n * g)
-    (hL' : 64 * q * 4 ^ (k + 1) ∣ n' * g') (W W' S : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H))
-    {ω : H} (hω : ‖ω‖ = 1) (r : UnitAddCircle → unitary (H →L[ℂ] H))
-    (hr : ∀ s t, r (s + t) = r s * r t) (hrω : ∀ t, (r t).val ω = ω)
-    {J 𝒟 𝒟' : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
-    [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟']
-    (b : HilbertBasis J ℂ H) {j₀ : J} (hb : b j₀ = ω)
-    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount m k)) g J) ℂ 𝒟)
-    (B' : HilbertBasis (ZMod n' → CutLetter (Fin (cutCount m (k + 1))) g' J) ℂ 𝒟') :
-    ∃ C : BinCircuit n n' hn' B B' 8 4, ∀ x : Fin (cutCount m k) → ZMod n × Fin g,
-      cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
-        IsCutRefinement W W' S ω hω r (cutJitter q (k + 1)) b hg B B' x C.op
+One input of the tranche circuit is still to be declared; its module has no interface yet. The form agreed on 2026-12-22, in the notation of the draft modules/cyclic-vector-code-exists/Contract.lean:
 cut-code-lifts: theorem exists_cutCode_lifts (hA : A.IsStronglyAdditive) {I K : ProperArc}
     (h : I.CompactlyInside K) :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n g : ℕ} [NeZero n], n = 8 * 2 ^ k → 64 * D.q * 4 ^ k ∣ n * g →
@@ -221,6 +206,25 @@ type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
     (hUc : IsProjectivelyContinuous U)
     (R : ℝ → unitary (H →L[ℂ] H)) (hR : A.IsRotationCovariant R) :
     ∃ D : MovingVacuumData A R, D.m = 18 ∧ D.q = 18'''
+
+[[input]]
+kind = "module"
+name = "circuit"
+ref = "cut-refinement.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {m : ℕ} [NeZero m] (hm : Even m) {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ}
+    (hq : 0 < q) (hge : ∀ i, 1 / q ≤ nextCut ξ i - ξ i) (hlt : ∀ i, nextCut ξ i - ξ i < 1 / 16)
+    (k : ℕ) {n n' g g' M : ℕ} [NeZero n] [NeZero n'] (hn : Even n) (hnk : n ≤ 8 * 2 ^ k)
+    (hn' : n' = 2 * n) (hg' : 0 < g') (hg : 2 * g' = M * g) (hL : 64 * q * 4 ^ k ∣ n * g)
+    (hL' : 64 * q * 4 ^ (k + 1) ∣ n' * g') (W W' S : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H))
+    {ω : H} (hω : ‖ω‖ = 1) (r : UnitAddCircle → unitary (H →L[ℂ] H)) (hrω : ∀ t, (r t).val ω = ω)
+    {J 𝒟 𝒟' : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+    [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟']
+    (b : HilbertBasis J ℂ H) {j₀ : J} (hb : b j₀ = ω)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount m k)) g J) ℂ 𝒟)
+    (B' : HilbertBasis (ZMod n' → CutLetter (Fin (cutCount m (k + 1))) g' J) ℂ 𝒟') :
+    ∃ C : BinCircuit n n' hn' B B' 8 4, ∀ x : Fin (cutCount m k) → ZMod n × Fin g,
+      cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
+        IsCutRefinement W W' S ω hω r (cutJitter q (k + 1)) b hg B B' x C.op'''
 
 [[output]]
 name = "of_data"

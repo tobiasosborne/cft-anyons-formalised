@@ -408,6 +408,11 @@ hypotheses, examples, site. Lean runs in ten worker slots instead of six and up 
 about nets with the properties `split`, `spatial` and `rigid`; that the nets of L94 have them is on paper only. So L94 stays "part" in the roadmap when the star is
 verified, until the three bridges (items bridge-split, bridge-spatial, bridge-rigid) are modules. `child-place` and the three spread definitions: accepted.
 
+18:32: ruling (advisor), `spatial` is weakened. `HasSpatialArcFamilies` replaces `HasSpatialArcRepresentations` in `reference-vacuum-copy`,
+`moving-vacuum-data-exists`, `cyclic-vector-code-exists` and `rational-vacuum-net`. It follows on paper from Haag duality, split and separability, without type III
+(`modules/free-field-net/proposal.md` §4, found by the tranche examples); a module proves it, then the field goes. The ultralocal Bose net may be built as a non-trivial
+example once its independent check is positive. It is an example for the hypotheses, not a conformal field theory.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
