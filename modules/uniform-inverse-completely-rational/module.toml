@@ -2,13 +2,14 @@ id = "uniform-inverse-completely-rational"
 title = "The common vacuum theorem for completely rational nets"
 kind = "theorem"
 strand = "fusion"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "49f5d875042532a960256125770c71855167ecd2462d1b8f7c8d4e6f87faa4d8"
 rows = ["L94"]
 source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.UniformInverseCompletelyRational"
 prover = "Claude Opus 5.6 (xhigh)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (xhigh)"
 notes = '''The headline theorem of the first north star (ruling of 2026-12-22): L94 §1 for chiral and full nets with finite two-interval index in place of charge cancellation. It composes uniform-inverse.clauses with rigidity-from-finite-index. The star keeps charge cancellation, the weaker assumption. In the full case the index is that of the time-zero net, as in L94 §1, paragraph "In both cases". In the chiral case the split property follows from the trace-class heat by the literature truth trace-class-implies-split; it is kept as a field, so no literature truth is used here. All limits of the statement of uniform-inverse stay. The trivial net is the only net in Lean known to satisfy all hypotheses of clauses. The non-commutative net of ultralocal-two-interval is a completely rational vacuum net, so it falls under rational, but the further hypotheses of clauses on covariance and dynamics are not claimed for it. On paper the Virasoro nets with c < 1 satisfy all of them (audits/2026-12-22-hypotheses-on-a-known-net.md).'''
 
 [[input]]
@@ -99,23 +100,11 @@ ref = "circle-net-strongly-additive"
 
 [[input]]
 kind = "definition"
-ref = "circle-net-inner-continuous"
-
-[[input]]
-kind = "definition"
 ref = "split-property"
 
 [[input]]
 kind = "definition"
-ref = "circle-net-spatial-split"
-
-[[input]]
-kind = "definition"
 ref = "circle-net-charge-cancellation"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-local-rigidity"
 
 [[input]]
 kind = "definition"
@@ -128,14 +117,6 @@ ref = "circle-diffeo-group"
 [[input]]
 kind = "definition"
 ref = "circle-net-projective-continuity"
-
-[[input]]
-kind = "definition"
-ref = "cyclic-vector-code"
-
-[[input]]
-kind = "definition"
-ref = "lattice-realisation"
 
 [[input]]
 kind = "definition"
@@ -208,7 +189,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
             (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
             (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
               (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
-statement = '''The common vacuum theorem of L94 \S1 for completely rational nets, chiral and full, with trace-class heat (\dref{completely-rational-vacuum-net}). No hypothesis is the conclusion of a theorem on nets. The identification of the sectors with $Z(\cat)$ is not part of the statement. What is said in \mref{uniform-inverse.clauses} on the Hamiltonians, their coefficients, the order of the choices and the category holds here too: the coefficients are computed from the supplied energy $-\log X$, and every such net is realised on every unit site of every category. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
+statement = '''The common vacuum theorem of L94 \S1 for completely rational nets, chiral and full, with trace-class heat (\dref{completely-rational-vacuum-net}). Every hypothesis on the supplied net is a hypothesis of L94 \S1. They are not independent: in the chiral case Haag duality and the split property follow from the others by theorems of the literature, which are not used here. The identification of the sectors with $Z(\cat)$ is not part of the statement. What is said in \mref{uniform-inverse.clauses} on the Hamiltonians, their coefficients, the order of the choices and the category holds here too: the coefficients are computed from the supplied energy $-\log X$, and every such net is realised on every unit site of every category. The theorem selects no interaction from $\cat$ and says nothing on the locality of the dynamics. Only the site and its dual are chosen before the net. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
 (chiral) for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, whose underlying net (\dref{local-mobius-net-to-circle-net}) with $R(x)$ and $X$ is a completely rational vacuum net and whose dynamics is the rotation group, that is $\Ug{X}{t}$ is the rotation by the angle $t$ for every real $t$, the underlying net has the lattice clauses on $Y$ (\dref{lattice-clauses});
 (full) for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}), whose time translations are implemented by $\Ug{X}{t}$ (\dref{cylinder-net-time}) and whose time-zero net $A_0$ (\dref{time-zero-net}) with $R(x)$ and $X$ is a completely rational vacuum net, $A_0$ has the lattice clauses on $Y$, and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$. This last formula is a statement on the supplied net alone. That the $R(x)$ are the space translations of the cylinder net is not asked; on paper it follows, because they commute with $X$ and the time translates generate.'''
 lean = "CategoryTheory.Center.uniformInverse_completelyRational"
