@@ -1,0 +1,61 @@
+id = "majorana-heat"
+title = "The heat of a rotation group with a diagonal basis, and the finite trace of the fermion energies"
+kind = "proposition"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaHeat"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M11.
+diagonal is stated for any Hilbert basis and any energies, so the net is no input and the module does not wait for majorana-even-net. With the basis of majorana-even-net.net and the energies of sum
+it gives the dynamics of the net and the clause that the rotations are the strip unitaries of X. n fermions and the odd part use it again.
+The sign: R(t) = exp(itD) and X = exp(-D), and the strip unitary of X at time t is exp(-it log X) = exp(itD).'''
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "eigenvector"
+ref = "smeared-probe.eigenvector"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (y : ℝ) (hy : 0 < y) (ζ : H) (hζ : X ζ = (y : ℂ) • ζ) (t : ℝ) : stripUnitary X t ζ = Complex.exp (-(t * Real.log y) * Complex.I) • ζ'''
+
+[[output]]
+name = "diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+statement = '''Let $(b_i)$ be a Hilbert basis of a complex Hilbert space $H$ and $o$ an index. Let $E_i\ge0$ be real numbers with $E_i=0$ if and only if $i=o$, and $\sum_i\ee^{-tE_i}<\infty$ for every $t>0$. Let $R(t)$, $t\in\RR$, be unitaries \dref{unitary} with $R(t)b_i=\ee^{\ii tE_i}b_i$ for all $t$ and $i$. Then there is $X\in\BH{H}$ with $Xb_i=\ee^{-E_i}b_i$ for all $i$ which is a heat for $b_o$ and the unitaries $x\mapsto R(2\pi x)$ \dref{net-dynamics}, and $R(t)=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}.'''
+lean = "CftAnyons.exists_heat_of_hilbertBasis"
+
+[[output]]
+name = "sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+statement = '''For every real $t>0$ the sum of $\ee^{-t\sum_{n\in S}(n+\frac12)}$ over all finite subsets $S$ of $\NN$ is finite.'''
+lean = "CftAnyons.summable_exp_neg_sum_half_integer"

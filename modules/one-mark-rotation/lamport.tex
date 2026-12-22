@@ -1,0 +1,106 @@
+\modulehead{one-mark-rotation}{Words with one charged letter on the ring, and the seam}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category, \(b,X\) objects, \(c\colon b\to X\) and \(v_i\colon\funit\to X\), \(i\in I\), morphisms, and
+\(\markword{c}{j}{w}\) the words of \dref{mark-word}. Write \(gf\) for first \(f\), then \(g\), and \(ur\) for the concatenation
+of words. \(r_{k,n}\) is the regrouping of \dref{tensor-power-iso} for \(k+n=M\).
+\par\texttt{append\_unit}. \(r_{k,n}(v_u\otimes\markword{c}{j}{r})\lambda_b^{-1}=\markword{c}{k+j}{ur}\) for \(j<n\) and words \(u,r\) of
+lengths \(k,n\).
+\par\texttt{append\_mark}. \(r_{k,n}(\markword{c}{j}{u}\otimes v_r)\rho_b^{-1}=\markword{c}{j}{ur}\) for \(j<k\) and words \(u,r\) of
+lengths \(k,n\).
+\par\texttt{inner}. Let \(v\) be orthonormal copies of the unit \dref{unit-copies}, \(c_1\colon b_1\to X\), and
+\(\adj{v_i}c=0\), \(\adj{c_1}v_i=0\) for all \(i\). Then \(\adj{(\markword{c_1}{j_1}{w_1})}\markword{c}{j}{w}\) is
+\(\adj{c_1}c\) if \(j=j_1\) and \(w,w_1\) agree off \(j\), and \(0\) otherwise.
+\par For the remaining outputs let \(z=(a,e)\) be in the centre with unitary half-braiding and \(f\colon a\to b\), and let
+\(X\) have a standard solution.
+\par\texttt{covariance}. If \(A\) has a standard solution, then \(L_X((S\otimes T)g)=(T\otimes S)L_A(g)\) for
+\(g\colon a\to A\otimes V\), \(S\colon A\to X\), \(T\colon V\to W\).
+\par Let \(U\) be the rotation of the ring with \(M+1\) cells and \(\sigma\) the permutation \(i\mapsto i+1\) modulo \(M+1\).
+\par\texttt{step}. \(U(\markword{c}{j}{w}f)=\markword{c}{j+1}{w\sigma^{-1}}f\) for \(0\le j<M\).
+\par\texttt{seam}. If \(a\) and \(b\) have standard solutions, \(U(\markword{c}{M}{w}f)\,\itw{z}=\markword{c}{0}{w\sigma^{-1}}f\).
+\par\texttt{position}. \(U^j(\markword{c}{0}{w}f)=\markword{c}{j}{w\sigma^{-j}}f\) for \(0\le j\le M\).
+\par Let \(k+n=M\), now with \(U\) the rotation of the ring with \(M\) cells, \(I\) finite, \(T\in\End{X^{\otimes k}}\), \(l\in\ZZ\), and
+\(u,r\) words of lengths \(k,n\).
+\par\texttt{arc\_mark}. If \(T\markword{c}{j}{u}=\sum_{j',u'}t_{(j,u),(j',u')}\markword{c}{j'}{u'}\) for all \(j,u\), then
+\(T_{[l]}U^l(\markword{c}{j}{ur}f)=\sum_{j',u'}t_{(j,u),(j',u')}U^l(\markword{c}{j'}{u'r}f)\) for \(j<k\).
+\par\texttt{arc\_unit}. If \(Tv_u=\sum_{u'}t_{uu'}v_{u'}\) for all \(u\), then
+\(T_{[l]}U^l(\markword{c}{k+j}{ur}f)=\sum_{u'}t_{uu'}U^l(\markword{c}{k+j}{u'r}f)\) for \(j<n\).
+\end{statement}
+\begin{proof}
+For a nonempty word \(w\) let \(w'\) be \(w\) without its first letter.
+
+\step{1}{1} \texttt{append\_unit} holds.
+\pf Induct on \(k\). For \(k=0\), \(v_u=\one_{\funit}\) by \dref{unit-word} and \(r_{0,n}\) is the left unitor, so the left side is
+\(\lambda(\one_{\funit}\otimes\markword{c}{j}{r})\lambda_b^{-1}=\markword{c}{j}{r}\) by naturality. For \(k+1\), insert
+\(v_u=(v_{u_0}\otimes v_{u'})\lambda_{\funit}^{-1}\). By \dref{tensor-power-iso}, \(r_{k+1,n}\) is the associator followed by
+\(\one_X\otimes r_{k,n}\). Naturality of the associator and the triangle identity
+\(\alpha(\lambda_{\funit}^{-1}\otimes\one_b)\lambda_b^{-1}=(\one\otimes\lambda_b^{-1})\lambda_b^{-1}\) turn the left side into
+\((v_{u_0}\otimes r_{k,n}(v_{u'}\otimes\markword{c}{j}{r})\lambda_b^{-1})\lambda_b^{-1}\). Use the induction hypothesis and the
+recursion of \dref{mark-word}, since the charged letter is not in the cell \(0\).
+
+\step{1}{2} \texttt{append\_mark} holds.
+\pf Induct on \(k\ge1\), all \(j<k\) at once. If \(j=0\), then \(\markword{c}{0}{u}=(c\otimes v_{u'})\rho_b^{-1}\). Naturality of the associator and
+\(\alpha(\rho_b^{-1}\otimes\one)\rho_b^{-1}=(\one_b\otimes\lambda_{\funit}^{-1})\rho_b^{-1}\) turn the left side into
+\((c\otimes r_{k-1,n}(v_{u'}\otimes v_r)\lambda_{\funit}^{-1})\rho_b^{-1}\). The second factor is \(v_{u'r}\) by the same induction as
+in \(\langle1\rangle1\) with \(\funit\) and \(v_r\) in place of \(b\) and \(\markword{c}{j}{r}\) (in Lean \texttt{unitWord\_append}), and this is
+\(\markword{c}{0}{ur}\). If \(j=i+1\), then \(k\ge2\) and \(\markword{c}{j}{u}=(v_{u_0}\otimes\markword{c}{i}{u'})\lambda_b^{-1}\). The associator and
+\(\alpha(\lambda_b^{-1}\otimes\one)\rho_b^{-1}=(\one\otimes\rho_b^{-1})\lambda_b^{-1}\) give
+\((v_{u_0}\otimes r_{k-1,n}(\markword{c}{i}{u'}\otimes v_r)\rho_b^{-1})\lambda_b^{-1}\), which is \(\markword{c}{j}{ur}\) by the induction hypothesis.
+
+\step{1}{3} \texttt{inner} holds.
+\pf For orthonormal copies \(\adj{v_{w_1}}v_w\) is \(\one_{\funit}\) if \(w=w_1\) and \(0\) otherwise, by induction on the length,
+interchange and unitarity of \(\lambda_{\funit}\). Now induct on \(M\ge1\) and expand both words by \dref{mark-word}. The unitors are unitary
+and natural. For \(j=j_1=0\) the product is \(\rho_{b_1}(\adj{c_1}c\otimes\adj{v_{w_1'}}v_{w'})\rho_b^{-1}\), which is \(\adj{c_1}c\) if
+\(w'=w_1'\) and \(0\) otherwise. If exactly one of \(j,j_1\) is \(0\), the factor of the cell \(0\) is \(\adj{v_i}c=0\) or \(\adj{c_1}v_i=0\). If both
+are positive, the product is \(\lambda_{b_1}(\adj{v_{i_1}}v_i\otimes\adj{(\markword{c_1}{j_1-1}{w_1'})}\markword{c}{j-1}{w'})\lambda_b^{-1}\) with
+\(i=w_0\), \(i_1=(w_1)_0\). It is \(0\) if \(i\ne i_1\), and otherwise the induction hypothesis applies.
+
+\step{1}{4} Let \(p=\transpose{S}\colon X'\to A'\) for \(S\colon A\to X\). Then \(\adj{R_X}(\one_{X'}\otimes S)=\adj{R_A}(p\otimes\one_A)\) and
+\((p\otimes\one_X)R_X=(\one_{A'}\otimes S)R_A\).
+\pf \mref{spherical-trace.transpose} for \(S\) with the standard solutions of \(A\) and \(X\).
+
+\step{1}{5} \texttt{covariance} holds.
+\pf The bend is \(L_X(g)=\bigl((\adj{R_X}\otimes\one)(\one_{X'}\otimes g)e_{X'}\otimes\one_X\bigr)(\one_a\otimes R_X)\) by
+\dref{bend-equivalence} and \dref{left-bend}. For \((S\otimes T)g\), interchange takes \(T\) out as \(T\otimes\one_X\). By the first identity of
+\(\langle1\rangle4\) the rest is \(\bigl((\adj{R_A}\otimes\one)(p\otimes g)e_{X'}\otimes\one_X\bigr)(\one_a\otimes R_X)\). By naturality of the
+half-braiding \dref{unitary-half-braiding}, \((p\otimes\one_a)e_{X'}=e_{A'}(\one_a\otimes p)\). Now \(p\) meets the cup, and the second identity
+of \(\langle1\rangle4\) gives \((\one\otimes S)L_A(g)\).
+
+\step{1}{6} For \(f\colon a\to b\), \(L_{\funit}(\lambda_b^{-1}f)=\rho_b^{-1}f\), with the pairing of \(\funit\) with itself by unitors.
+\pf This pairing is a standard solution, because both partial traces of an endomorphism of \(\funit\) are the endomorphism itself.
+The half-braiding at \(\funit\) is \(\lambda_a^{-1}\rho_a\). So every factor of the bend except \(f\) is a composite of associators and unitors,
+and the claim holds by naturality and coherence.
+
+\step{1}{7} For \(j<M\) and a word \(w\) of length \(M+1\), \(U^{-1}(\markword{c}{j+1}{w}f)=\markword{c}{j}{w\sigma}f\).
+\pf By \dref{mark-word}, \(\markword{c}{j+1}{w}f=(v_{w_0}\otimes\markword{c}{j}{w'})\lambda_b^{-1}f\). By \(\langle1\rangle5\) with \(A=\funit\) and
+\(\langle1\rangle6\), its bend is \((\markword{c}{j}{w'}\otimes v_{w_0})\rho_b^{-1}f\). By \dref{ring-rotation}, \(U^{-1}\) is the bend followed by
+\(\one\otimes\rho_X^{-1}\) and \(r_{M,1}\), and \(\rho_X^{-1}v_{w_0}\) is the word \(v_{(w_0)}\) of length one. So \(\langle1\rangle2\) gives
+\(\markword{c}{j}{w'w_0}f\), and \(w'w_0=w\sigma\).
+
+\step{1}{8} \texttt{step} holds.
+\pf Apply \(U\) to \(\langle1\rangle7\) for the word \(w\sigma^{-1}\).
+
+\step{1}{9} If \(a\) and \(b\) have standard solutions, then \(U^{-1}(\markword{c}{0}{w}f)=\markword{c}{M}{w\sigma}f\,\itw{z}\).
+\pf \(\markword{c}{0}{w}f=(c\otimes v_{w'})\rho_b^{-1}f\). By \(\langle1\rangle5\) with \(A=b\), its bend is \((v_{w'}\otimes c)L_b(\rho_b^{-1}f)\), and
+\(L_b(\rho_b^{-1}f)=\lambda_b^{-1}f\,\itw{z}\) by \mref{bend-full-turn.full_turn}. Follow this by \(\one\otimes\rho_X^{-1}\) and \(r_{M,1}\). Since
+\(\rho_X^{-1}c=(c\otimes\one_{\funit})\rho_b^{-1}\) is the word of length one with the charged letter, \(\langle1\rangle1\) with \(k=M\), \(n=1\)
+gives \(\markword{c}{M}{w'w_0}f\,\itw{z}\). This covers \(M=0\).
+
+\step{1}{10} \texttt{seam} holds.
+\pf By \mref{inverse-twist-scalar.central}, \(\itw{z}\) is a morphism of the centre, so \(U(g\,\itw{z})=U(g)\,\itw{z}\) by
+\mref{ring-rotation-power.source}. Apply \(U\) to \(\langle1\rangle9\) for the word \(w\sigma^{-1}\).
+
+\step{1}{11} \texttt{position} holds.
+\pf Induct on \(j\). For \(j=0\) both sides agree. For \(j+1\le M\) use \(U^{j+1}=U\,U^j\), the induction hypothesis and \(\langle1\rangle8\) for \(j<M\).
+
+\step{1}{12} \texttt{arc\_mark} and \texttt{arc\_unit} hold.
+\pf By \dref{arc-operator}, \(T_{[l]}U^lg=U^l(r_{k,n}(T\otimes\one)r_{k,n}^{-1}g)\) for every state \(g\). For \(g=\markword{c}{j}{ur}f\) with \(j<k\) insert
+\(\langle1\rangle2\). The argument of \(U^l\) becomes \(r_{k,n}(T\markword{c}{j}{u}\otimes v_r)\rho_b^{-1}f\). Expand \(T\markword{c}{j}{u}\), use linearity
+of the tensor product, of composition and of \(U^l\), and \(\langle1\rangle2\) for every term. For \(g=\markword{c}{k+j}{ur}f\) do the same with
+\(\langle1\rangle1\) and \(Tv_u\).
+
+\qedstep{1} \pf \(\langle1\rangle1\), \(\langle1\rangle2\), \(\langle1\rangle3\), \(\langle1\rangle5\), \(\langle1\rangle8\), \(\langle1\rangle10\),
+\(\langle1\rangle11\) and \(\langle1\rangle12\) are the outputs.
+\end{proof}
+\begin{remark}
+It is not proved here that \(\itw{z}\) is the inverse of the ribbon twist. Words with several charged letters are in the module object-words.
+\end{remark}

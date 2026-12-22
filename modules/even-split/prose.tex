@@ -1,0 +1,32 @@
+Tensor products of bounded operators multiply factorwise, satisfy $\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$ and are linear in each factor. All this is checked on elementary tensors, which have dense span \dref{hilbert-tensor}
+\dref{operator-tensor}.
+
+\emph{The implementer.} Let $P$ be a parity of $(c,\Omega)$: $\adj{P}=P$, $P^2=\one$, $P\Omega=\Omega$, $Pc(f)=-c(f)P$ \mref{fock-representation-rules.exists_parity}. By \mref{graded-tensor-fock.tensor} there is a Fock representation
+$c'(f,g)=c(f)\otimes\one+P\otimes c(g)$ of $h\oplus h$ on $\HTensor{F}{F}$. By \mref{shale-stinespring.exists} there is a unitary $U\colon F\to\HTensor{F}{F}$ with $Uc(f)=c'(Rf)U$ for all $f\in h$. So
+$$Uc(f)=(P\otimes c(f))U\quad(f\in V),\qquad Uc(f)=(c(f)\otimes\one)U\quad(f\in W).\eqno(1)$$
+
+\emph{The sign.} Let $\Gamma=P\otimes P$. It anticommutes with every $c'(f,g)$, so $\adj{U}\Gamma U$ anticommutes with every $c(f)$, and $\adj{U}\Gamma UP$ commutes with every $c(f)$. By \mref{fock-representation-rules.irreducible} it is a
+scalar $\sigma$. So $\adj{U}\Gamma U=\sigma P$, and squaring gives $\sigma^2=1$. Hence $\sigma=\pm1$ and $UP\adj{U}=\sigma\Gamma$. Both signs occur, and the sign is all that remains of the parity of $U$. The range of $j$ is the
+$1$-eigenspace of $P$ and its orthogonal complement is the $(-1)$-eigenspace \mref{fock-representation-rules.parity}, so $j\adj{j}=\frac12(\one+P)$.
+
+\emph{The identification.} Let $Q_\pm=\frac12(\one\pm\sigma P)$. These are two projections with sum $\one$ and product $0$. Define
+$$\Phi=Q_+\otimes j+Q_-\otimes c(g_0)j\colon\HTensor{F}{H}\to\HTensor{F}{F} .$$
+As $c(g_0)^2=\one$ and $\adj{j}j=\one$, $\adj{\Phi}\Phi=Q_+\otimes\one+Q_-\otimes\one=\one$. As $c(g_0)j\adj{j}c(g_0)=\frac12(\one-P)$,
+$$\Phi\adj{\Phi}=\tfrac14\bigl((\one+\sigma P)\otimes(\one+P)+(\one-\sigma P)\otimes(\one-P)\bigr)=\tfrac12(\one+\sigma\Gamma)=Uj\adj{j}\adj{U}.\eqno(2)$$
+So $\Phi$ and $Uj$ are isometries with the same range. Let $X=\adj{\Phi}Uj\colon H\to\HTensor{F}{H}$. By (2), $X$ is unitary and $\Phi X=Uj$.
+
+\emph{The factor.} Let $N$ be the set of all $T\in\BH{H}$ such that $XT\adj{X}=\one\otimes S$ for some $S\in\BH{H}$. An operator on $\HTensor{F}{H}$ has the form $\one\otimes S$ if and only if it commutes with all $a\otimes\one$,
+$a\in\BH{F}$. Indeed, let $T_0$ commute with these and let $\kappa\colon H\to\HTensor{F}{H}$, $\kappa y=\Omega\otimes y$. For $x\in F$ let $\theta_x z=\ip{\Omega}{z}x$. Then
+$T_0(x\otimes y)=T_0(\theta_x\otimes\one)\kappa y=(\theta_x\otimes\one)T_0\kappa y=x\otimes\adj{\kappa}T_0\kappa y$, where the last equality holds because $(\theta_x\otimes\one)\zeta=x\otimes\adj{\kappa}\zeta$ for all $\zeta$. So $N$ is the
+commutant of the set of all $\adj{X}(a\otimes\one)X$, which is closed under adjoints. Hence $N$ is a von Neumann algebra. Composing $X$ with the exchange of the factors gives a unitary $H\to\HTensor{H}{F}$ that takes $N$ onto the
+operators $S\otimes\one$. So $N$ is a type I factor with $K_1=H$ and $K_2=F$ \dref{type-i-factor}.
+
+\emph{The two inclusions.} For $f,g\in h$ let $B=c(f)c(g)$ and $B'=\adj{j}Bj$. By \mref{even-algebra-rules.invariant}, $Bj=jB'$.
+
+Let $f,g\in V$. By (1), $UB=(P^2\otimes B)U=(\one\otimes B)U$. Since $f$ and $g$ are real orthogonal to $g_0$, $c(g_0)$ anticommutes with $c(f)$ and $c(g)$, and $B$ commutes with $c(g_0)$. So
+$(\one\otimes B)\Phi=\Phi(\one\otimes B')$, and
+$$\Phi XB'=UjB'=UBj=(\one\otimes B)Uj=(\one\otimes B)\Phi X=\Phi(\one\otimes B')X .$$
+$\Phi$ is injective, so $XB'\adj{X}=\one\otimes B'$ and $B'\in N$. As $N$ is a von Neumann algebra, $\EvenAlg{c}{V}\subseteq N$ \dref{even-algebra}.
+
+Let $f,g\in W$. By (1), $UB=(B\otimes\one)U$. Since $B$ commutes with $P$, $(B\otimes\one)\Phi=\Phi(B\otimes\one)$. As before, $\Phi XB'=(B\otimes\one)\Phi X=\Phi(B\otimes\one)X$, so $XB'\adj{X}=B\otimes\one$. This commutes with every
+$\one\otimes S$, so $B'$ commutes with every $T\in N$. By \mref{even-algebra-rules.commutant}, $N\subseteq\cmt{\EvenAlg{c}{W}}$ \dref{commutant}.

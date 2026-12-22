@@ -1,0 +1,28 @@
+Let $N=N_k\ge1$, so $N_{k+1}=2N$ \dref{cut-count}. Places are also read as points of $\Circ$ \dref{grid-point}. For places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ let $\kappa_x=\iota_xA_x$ be the moving fibre for the rotations, with the encoding $\iota_x$ and the tensor product $A_x$ of the unitaries $R(-x_l)$ \dref{moving-fibre}. Every
+$\kappa_x$ is an isometry, and by \mref{word-fibres.orthogonal} $\kappa_x$ and $\kappa_y$ have orthogonal ranges for $x\ne y$. Neither depends on the source $K$. The code is $T=\sum_xc_x\kappa_x\MovSec{k}{x}$ with the real numbers $c_x=(ng)^{-N/2}F_k(x)$ \dref{sector-cut-code}.
+
+\textbf{isometry.} Since the ranges of the fibres are orthogonal and $\kappa_x\MovSec{k}{x}$ is an isometry, $\ip{T\eta}{T\eta'}=\sum_xc_x^2\ip{\eta}{\eta'}$. If $g>0$ and $64q4^k$ divides $ng$, then $\sum_xF_k(x)^2=(ng)^N$ by \mref{grid-cut-law.normalised}, so the sum of the $c_x^2$ is $1$.
+
+\textbf{shift.} Let $x^+$ be $x$ with every label moved by one bin at the same offset. As points, $x^+_l=x_l+[1/n]$, also at the seam, since $[n/n]=0$. The map $x\mapsto x^+$ is a bijection. $F_k$ depends only on differences of the entries \dref{cut-law}, so $c_{x^+}=c_x$. By \mref{moving-sector.covariant}
+$\MovSec{k}{x^+}U'(1/n)=\OpPow{R(1/n)}{N}\MovSec{k}{x}$. On product vectors one sees $A_{x^+}\OpPow{R(1/n)}{N}=A_x$, because $R(-x_l-[1/n])R(1/n)=R(-x_l)$. And $\iota_{x^+}=Y\iota_x$ by \mref{word-fibres.shift}. Together $\kappa_{x^+}\MovSec{k}{x^+}U'(1/n)=Y\kappa_x\MovSec{k}{x}$. Multiply by $c_{x^+}=c_x$ and sum over $x$. This gives
+$TU'(1/n)=Y T$. For $g=0$ both sides are $0$.
+
+\textbf{error.} For $x,x'\in\Circ^N$ let $M(x',x)=\CutMoves{V}{V'}$ with $V_i=W_{k,x_i}$, $V'_i=W_{k+1,x'_i}$, and
+\[\Delta(x',x)=F_k(x)M(x',x)\MovSec{k}{x}-F_k(x')M(x',x')\MovSec{k}{x'}.\]
+By \mref{sector-move-defect.defect}, whose hypotheses are those of \textbf{error}, there is $L_0\ge1$ such that $\norm{\Delta(x',x)}\le\delta$ whenever $\norm{x'_i-x_i}\le1/L_0$ for all $i$. It is chosen before the grids, the bases and $\Theta$, and it depends on $\pi$.
+
+Let now the grids, the bases and $\Theta$ be as in the statement, $L=ng\ge L_0$ and $L'=n'g'$. From $n'=2n$ and $2g'=Mg\ge2$ we get $M\ge1$ and $L'=ML$. Every map $x'\colon\upto{N}\to\Zmod{n'}\times\upto{g'}$ is $x^c$ for exactly one pair of places $x$ on the coarse grid and $c\colon\upto{N}\to\upto{M}$, where $x^c_i$ is the child place of $x_i$ and
+$c_i$, by \mref{spread-isometry.children}. By \mref{spread-isometry.point} $\norm{x^c_i-x_i}\le c_i/L'<1/L\le1/L_0$. Write $x=\varpi(x')$. For $x',y$ on the fine grid let $z(x',y)$ be the interleaving \dref{interleave}, $w(x',y)=\prod_ig_{\varepsilon_{k+1}}(y_i-x'_i-\frac12\norm{x'_{i+1}-x'_i})$, and $K_y$ the filling of the odd slots with the vacuum
+$\Omega$ followed by the insertion gates at the cuts $y_i$, an isometry.
+
+\emph{The new code.} Every configuration of $2N$ places is $z(x',y)$ for one pair. The amplitude is $F_{k+1}(z)=F_k(x')w(x',y)$ \dref{cut-law}. The recursion of the gates is $\CutGates{k+1}{z}=K_yM(x',x')\CutGates{k}{x'}$ \dref{cut-gates}, and $z_0=x'_0$. So $\MovSec{k+1}{z}=K_yM(x',x')\MovSec{k}{x'}$, and
+\[T_{k+1}=L'^{-N}\sum_{x',y}w(x',y)\,\kappa'_{z(x',y)}K_y\,F_k(x')M(x',x')\MovSec{k}{x'}.\]
+
+\emph{The refined old code.} If $F_k(x)\ne0$, then $\Theta$ refines the fibre at $x$. The formula of \dref{cut-refinement-action} holds for all vectors $\zeta$ of the tensor power, in particular for $\zeta=\MovSec{k}{x}\eta$, whatever the source is. The step from $x$ to $z(x^c,y)$ \dref{cut-step} is $K_yM(x^c,x)$. So
+\[L^{-N/2}F_k(x)\,\Theta\kappa_x\MovSec{k}{x}=L^{-N/2}(ML')^{-N/2}\sum_{c,y}w(x^c,y)\,\kappa'_{z(x^c,y)}K_y\,F_k(x)M(x^c,x)\MovSec{k}{x}.\]
+This also holds if $F_k(x)=0$, since both sides vanish. As $L\cdot ML'=L'^2$, the factor is $L'^{-N}$.
+
+\emph{Comparison.} Sum over $x$, replace the sum over $(x,c)$ by the sum over $x'$, and subtract:
+\[(\Theta T_k-T_{k+1})\eta=L'^{-N}\sum_{x',y}w(x',y)\,\kappa'_{z(x',y)}K_y\,\Delta(x',\varpi(x'))\eta.\]
+The isometries $\kappa'_{z(x',y)}K_y$ have orthogonal ranges for different pairs. So the square of the norm is $L'^{-2N}\sum_{x'}\bigl(\sum_yw(x',y)^2\bigr)\norm{\Delta(x',\varpi(x'))\eta}^2$. The sum over $y$ is a product of $N$ sums over one label, and each is $L'$ by \mref{grid-cut-law.one_label}, since $64q4^{k+1}$ divides $L'$. So it is $L'^N$.
+Every $\Delta(x',\varpi(x'))\eta$ has norm at most $\delta\norm{\eta}$, and there are $L'^N$ configurations $x'$. So the square of the norm is at most $\delta^2\norm{\eta}^2$.
