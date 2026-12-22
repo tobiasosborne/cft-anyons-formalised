@@ -1,0 +1,354 @@
+\modulehead{centre-averaging}{The dimension-weighted probe projects onto the morphisms of the centre, with gap constant one}
+\begin{statement}
+Let \(\cat\) be a unitary fusion category (\dref{unitary-fusion-category}), \(z=(a,\sigma^z)\) and \(q=(b,\sigma^q)\)
+objects of the unitary centre (\dref{unitary-centre}), not necessarily simple, \(c\) and \(c'\) objects with a
+standard solution (\dref{standard-solution}) and \(\kappa\in\End c\) a dimension-weighted probe
+(\dref{dimension-weighted-probe}). Let \(i\) be the start map (\dref{probe-start}), \(j\) the return map
+(\dref{probe-return}) and \(P\) the centre average (\dref{centre-average}). Inner products are trace forms
+(\dref{trace-form}) for a standard solution of \(a\) with an object \(a'\), and \(\norm f^2=\ip ff\).
+\par\texttt{projection}. For every \(g\in\Hom ab\), \(P(g)\) is a morphism \(z\to q\) of the centre. For every
+morphism \(h\colon z\to q\) of the centre, \(P(h)=h\). For every standard solution of \(a\) and all
+\(f,g\in\Hom ab\), \(\ip{P(f)}g=\ip f{P(g)}\).
+\par\texttt{cup\_isometry}. The probe cups after and before the mark of \(q\) (\dref{probe-cup-after},
+\dref{probe-cup-before}) are isometries: each of them, followed by its adjoint, is \(\one_b\).
+\par\texttt{isometric}. For all \(f,g\in\Hom ab\), \(\ip{i(f)}{i(g)}=\ip fg\), \(\ip{j(f)}{j(g)}=\ip fg\) and
+\(\ip{i(f)}{j(g)}=\ip f{P(g)}\).
+\par\texttt{defect}. For all \(f,g\in\Hom ab\),
+\(\norm{i(f)-j(g)}^2=\norm{f-P(f)}^2+\norm{g-P(g)}^2+\norm{P(f)-P(g)}^2\).
+\par\texttt{test}. Let \(f,g\in\Hom ab\). Then \(i(f)=j(g)\) if and only if \(f=g\) and \(f\) is a morphism
+\(z\to q\) of the centre. There is a morphism \(h\colon z\to q\) of the centre with \(i(h)=j(h)\) and
+\(\norm{f-h}^2+\norm{g-h}^2\le\norm{i(f)-j(g)}^2\).
+\par\texttt{exists}. Every unitary fusion category has objects \(c,c'\) with a standard solution and a
+dimension-weighted probe \(\kappa\in\End c\).
+\end{statement}
+\begin{proof}
+Write \(gf\) for first \(f\), then \(g\), and \(XY\) for \(X\otimes Y\). Let \(\funit\) be the unit object. For a
+solution for \(X\) and \(X'\) let \(\varepsilon_X=\adj{R_X}\colon X'X\to\funit\) be the evaluation and
+\(\eta_X=\conj{R_X}\colon\funit\to XX'\) the coevaluation. The triangles are
+\[
+ (\one_X\otimes\varepsilon_X)(\eta_X\otimes\one_X)=\one_X,\qquad
+ (\varepsilon_X\otimes\one_{X'})(\one_{X'}\otimes\eta_X)=\one_{X'}.
+\]
+Associators and unitors are unitary (\dref{dagger-monoidal}) and suppressed: by coherence there is one structural
+isomorphism to insert at each place. ``Interchange'' is
+\((f\otimes\one)(\one\otimes g)=f\otimes g=(\one\otimes g)(f\otimes\one)\). Composition and \(\otimes\) are
+bilinear, and the adjoint is conjugate linear with \(\adj{(f\otimes g)}=\adj f\otimes\adj g\)
+(\dref{unitary-fusion-category}, \dref{additive-dagger}, \dref{dagger-monoidal}). Until \(\langle1\rangle21\) let
+\(z,q,c,c',\kappa\) be as in the statement.
+
+By \dref{dimension-weighted-probe} there are \(n\in\NN\), pairwise non-isomorphic simple objects
+\(S_1,\dots,S_n\) such that every simple object is isomorphic to one of them, and \(v_i\colon S_i\to c\) with
+\(\adj{v_j}v_i=\kron ij\one\), \(\sum_iv_i\adj{v_i}=\one_c\) and
+\(\kappa=\sum_i(\ip{v_i\adj{v_i}}{v_i\adj{v_i}}/\sum_j\ip{v_j\adj{v_j}}{v_j\adj{v_j}}^2)^{1/2}\,v_i\adj{v_i}\) with the
+trace form of the given solution for \(c\). By \mref{standard-duals-exist.exists} choose standard solutions for
+\(S_i\) with objects \(S_i'\), and write \(\varepsilon_i,\eta_i\) for \(\varepsilon_{S_i},\eta_{S_i}\).
+
+\step{1}{1} \(\one_{S_i}\ne0\), every element of \(\End{S_i}\) is a multiple of \(\one_{S_i}\), and every morphism
+\(S_i\to S_j\) with \(i\ne j\) is zero.
+\pf A monomorphism into a simple object is an isomorphism exactly if it is not zero, so \(\one_{S_i}\ne0\). A nonzero
+morphism \(f\) between simple objects has a kernel (\dref{unitary-fusion-category}), and the kernel is zero, since
+otherwise it would be an isomorphism and \(f=0\). So \(f\) is a nonzero monomorphism, hence an isomorphism. This gives
+the last claim. Let \(f\in\End{S_i}\). As \(\End{S_i}\) is finite dimensional and not zero, \(Q(f)=0\) for a complex
+polynomial \(Q\) of positive degree. It is a nonzero constant times a product of factors \(x-s\), \(s\in\CC\). Not all
+\(f-s\one\) are invertible, and one that is not is zero. The polynomial splits by
+\tref{mathlib-complex-algebraically-closed}. In Mathlib this is \texttt{endomorphism\_simple\_eq\_smul\_id}.
+
+\step{1}{2} For every \(i\) there is a real \(d_i>0\) with \(\varepsilon_i\adj{\varepsilon_i}=d_i\one_{\funit}\),
+\(\adj{\eta_i}\eta_i=d_i\one_{\funit}\) and
+\(\varepsilon_c(\one_{c'}\otimes v_i\adj{v_i})\adj{\varepsilon_c}=d_i\one_{\funit}\). With
+\(\Delta=\sum_jd_j^2\) and \(w_i=(d_i/\Delta)^{1/2}\) one has \(\Delta>0\), \(\kappa=\sum_iw_iv_i\adj{v_i}=\adj\kappa\),
+\(\kappa\kappa=\sum_iw_i^2v_i\adj{v_i}\) and \(\sum_iw_i^2d_i=1\).
+\pf Let \(d_i\) be the trace form of \(\one_{S_i}\) with itself (\dref{trace-form}), so
+\(\varepsilon_i\adj{\varepsilon_i}=d_i\one_{\funit}\). It is real and positive by \mref{spherical-trace.positive} and
+\(\langle1\rangle1\). The solution is standard, so \(\adj{\eta_i}\eta_i=\varepsilon_i\adj{\varepsilon_i}\)
+(\dref{standard-solution}). The trace (\dref{categorical-trace}) of \(v_i\adj{v_i}\) on \(c\) is that of
+\(\adj{v_i}v_i=\one_{S_i}\) on \(S_i\) by \mref{spherical-trace.cyclic}, which is the third equation. Since
+\(\adj{(v_i\adj{v_i})}v_i\adj{v_i}=v_i\adj{v_i}\), also \(\ip{v_i\adj{v_i}}{v_i\adj{v_i}}=d_i\), and
+\(\kappa=\sum_iw_iv_i\adj{v_i}\). The unit is simple (\dref{unitary-fusion-category}), so \(n\ge1\) and \(\Delta>0\).
+The \(w_i\) are real with \(w_i^2=d_i/\Delta\). The rest follows from \(\adj{v_j}v_i=\kron ij\one\).
+
+\step{1}{3} \(\varepsilon_c(\one_{c'}\otimes\kappa\kappa)\adj{\varepsilon_c}=\one_{\funit}\) and
+\(\adj{\eta_c}(\kappa\kappa\otimes\one_{c'})\eta_c=\one_{\funit}\).
+\pf The first is \(\sum_iw_i^2d_i=1\) with the third equation of \(\langle1\rangle2\). The second follows, since the
+solution for \(c\) is standard (\dref{standard-solution}).
+
+Let \(A=\one_b\otimes(\one_{c'}\otimes\kappa)\adj{\varepsilon_c}\colon b\to bc'c\) and
+\(B=(\sigma^q_c\otimes\one_{c'})(\one_b\otimes(\kappa\otimes\one_{c'})\eta_c)\colon b\to cbc'\) be the probe cups after and
+before the mark (\dref{probe-cup-after}, \dref{probe-cup-before}).
+
+\step{1}{4} The output \texttt{cup\_isometry} holds: \(\adj AA=\one_b\) and \(\adj BB=\one_b\).
+\pf By \(\adj\kappa=\kappa\) and \(\langle1\rangle3\),
+\(\adj AA=\one_b\otimes\varepsilon_c(\one_{c'}\otimes\kappa\kappa)\adj{\varepsilon_c}=\one_b\). Since \(\sigma^q_c\) is unitary
+(\dref{unitary-half-braiding}),
+\(\adj BB=\one_b\otimes\adj{\eta_c}(\kappa\kappa\otimes\one_{c'})\eta_c=\one_b\).
+
+\step{1}{5} For every solution for \(X\) and \(X'\) and every object \(Y\) the map
+\(v\mapsto\varepsilon_X(v\otimes\one_X)\) is injective on \(\Hom Y{X'}\). For \(j\ne l\) every morphism
+\(S_j'\to S_l'\) is zero, and every element of \(\End{S_j'}\) is a multiple of \(\one_{S_j'}\).
+\pf By interchange and the second triangle
+\(v=(\varepsilon_X(v\otimes\one_X)\otimes\one_{X'})(\one_Y\otimes\eta_X)\). For \(m\colon S_j'\to S_l'\) let
+\(t=(\one_{S_j}\otimes\varepsilon_l(m\otimes\one_{S_l}))(\eta_j\otimes\one_{S_l})\colon S_l\to S_j\). The second triangle
+gives \(\varepsilon_j(\one_{S_j'}\otimes t)=\varepsilon_l(m\otimes\one_{S_l})\). If \(j\ne l\), then \(t=0\) by
+\(\langle1\rangle1\) and \(m=0\) by injectivity. If \(j=l\), then \(t=s\one_{S_j}\) with \(s\in\CC\), so
+\(\varepsilon_j(m\otimes\one_{S_j})=\varepsilon_j(s\one_{S_j'}\otimes\one_{S_j})\) and \(m=s\one_{S_j'}\).
+
+\step{1}{6} Let \(X\) and \(X'\) have a standard solution, let \(M\) be a finite set and let
+\(u_m\colon S_{i(m)}\to X\), \(m\in M\), satisfy \(\adj{u_l}u_m=\kron lm\one\) and \(\sum_mu_m\adj{u_m}=\one_X\). There
+are \(t_m\colon S_{i(m)}'\to X'\) with \(\adj{t_l}t_m=\kron lm\one\), \(\sum_mt_m\adj{t_m}=\one_{X'}\) and
+\[
+ \varepsilon_X(\one_{X'}\otimes u_m)=\varepsilon_{i(m)}(\adj{t_m}\otimes\one_{S_{i(m)}}),\qquad
+ \varepsilon_X(t_m\otimes\one_X)=\varepsilon_{i(m)}(\one_{S_{i(m)}'}\otimes\adj{u_m}).
+\]
+\pf Let \(t_m\) be the adjoint of the transpose (\dref{transpose}) \(\transpose{u_m}\colon X'\to S_{i(m)}'\). The two displayed equations
+are the first identity of \mref{spherical-trace.transpose} and the adjoint of the second. They and interchange give
+\[
+ \varepsilon_{i(l)}(\adj{t_l}t_m\otimes\one)=\varepsilon_X(\one\otimes u_l)(t_m\otimes\one)
+ =\varepsilon_X(t_m\otimes\one)(\one\otimes u_l)=\varepsilon_{i(m)}(\one\otimes\adj{u_m}u_l).
+\]
+For \(l=m\) this is \(\varepsilon_{i(m)}\) and for \(l\ne m\) it is zero, so \(\adj{t_l}t_m=\kron lm\one\) by
+\(\langle1\rangle5\). In the same way
+\[
+ \sum_m\varepsilon_X(t_m\adj{t_m}\otimes\one_X)
+ =\sum_m\varepsilon_{i(m)}(\adj{t_m}\otimes\one)(\one_{X'}\otimes\adj{u_m})
+ =\sum_m\varepsilon_X(\one_{X'}\otimes u_m\adj{u_m})=\varepsilon_X ,
+\]
+and \(\langle1\rangle5\) gives \(\sum_mt_m\adj{t_m}=\one_{X'}\).
+
+\step{1}{7} For every object \(Y\) there are finite families \(\alpha^i_k\colon S_i\to Y\), \(k\in K_i\), and
+\(\beta^i_k\colon S_i'\to Y\), \(k\in L_i\), for \(1\le i\le n\), with
+\(\sum_i\sum_{k\in K_i}\alpha^i_k\adj{(\alpha^i_k)}=\one_Y\) and
+\(\sum_i\sum_{k\in L_i}\beta^i_k\adj{(\beta^i_k)}=\one_Y\). The index sets may be empty.
+\step{2}{1} For every object \(X\) there is a family \(u_m\) as in \(\langle1\rangle6\).
+\pf By \mref{orthogonal-decomposition.decomposition} there are simple \(T_m\) and \(x_m\colon T_m\to X\) with
+\(\adj{x_l}x_m=\kron lm\one\) and \(\sum_mx_m\adj{x_m}=\one_X\). Choose \(i(m)\) with \(T_m\simeq S_{i(m)}\) and by
+\mref{orthogonal-decomposition.unitary_iso} a unitary isomorphism \(y_m\colon S_{i(m)}\to T_m\)
+(\dref{unitary-isomorphism}). Put \(u_m=x_my_m\).
+\qedstep{2}
+\pf For the \(\alpha^i_k\) take \(X=Y\) in \(\langle2\rangle1\) and let \(K_i\) be the set of \(m\) with \(i(m)=i\). For
+the \(\beta^i_k\) take a standard solution for \(Y\) and an object \(Y_1\) (\mref{standard-duals-exist.exists}). The
+solution for \(Y_1\) and \(Y\) with evaluation \(\adj{\eta_Y}\) and coevaluation \(\adj{\varepsilon_Y}\) is standard by
+\mref{spherical-trace.swap}. Apply \(\langle2\rangle1\) and \(\langle1\rangle6\) to \(X=Y_1\) and \(X'=Y\), and sort the
+\(t_m\) by \(i(m)\).
+
+For objects \(x=(X,\sigma^x)\) and \(y=(Y,\sigma^y)\) of the unitary centre, \(f\colon X\to Y\) and an object \(U\) let
+\[
+ \Xi_U(f)=(\sigma^y_U)^{-1}(\one_U\otimes f)\sigma^x_U\colon XU\to YU .
+\]
+It depends on \(x\) and \(y\), which are \(z\) and \(q\) unless said otherwise.
+
+\step{1}{8} \(\Xi_U\) is linear, and for all \(f\colon X\to Y\), \(U\), \(V\) and \(k\colon U\to V\):
+\par (a) \((\one_Y\otimes k)\Xi_U(f)=\Xi_V(f)(\one_X\otimes k)\).
+\par (b) \(\Xi_{UV}(f)=((\sigma^y_U)^{-1}\otimes\one_V)(\one_U\otimes\Xi_V(f))(\sigma^x_U\otimes\one_V)\).
+\par (c) \(f\) is a morphism \(x\to y\) of the centre if and only if \(\Xi_U(f)=f\otimes\one_U\) for all \(U\).
+\par (d) If \(h\colon x\to y\) is a morphism of the centre, then so is \(\adj h\colon y\to x\), and
+\((\adj h\otimes\one_U)\Xi_U(f)=(\sigma^x_U)^{-1}(\one_U\otimes\adj hf)\sigma^x_U\).
+\pf (a) Naturality is \(\sigma^x_V(\one_X\otimes k)=(k\otimes\one_X)\sigma^x_U\), and the same for \(y\)
+(\dref{unitary-half-braiding}). So
+\((\one_Y\otimes k)(\sigma^y_U)^{-1}(\one_U\otimes f)\sigma^x_U=(\sigma^y_V)^{-1}(k\otimes f)\sigma^x_U
+=(\sigma^y_V)^{-1}(\one_V\otimes f)\sigma^x_V(\one_X\otimes k)\). (b) Insert \(\sigma^x_{UV}=(\one_U\otimes \sigma^x_V)(\sigma^x_U\otimes\one_V)\)
+and the inverse of the same formula for \(y\). (c) The condition for a morphism of the centre is
+\(\sigma^y_U(f\otimes\one_U)=(\one_U\otimes f)\sigma^x_U\) (\dref{unitary-centre}). (d) The adjoint of this condition for \(h\) is
+\((\adj h\otimes\one_U)(\sigma^y_U)^{-1}=(\sigma^x_U)^{-1}(\one_U\otimes\adj h)\), as \(\sigma^x_U\) and \(\sigma^y_U\) are unitary. This is the
+condition for \(\adj h\), and composing with \((\one_U\otimes f)\sigma^x_U\) gives the formula.
+
+\step{1}{9} For every \(g\in\Hom ab\), \(j(g)=(\Xi_{c'}(g)\otimes\kappa)(\one_a\otimes\adj{\varepsilon_c})\).
+\step{2}{1} \(\sigma^q_{\funit}=\one_b\), up to unitors.
+\pf Naturality of \(\sigma^q\) for the unitor \(\funit\funit\to\funit\) and multiplicativity for \(U=V=\funit\) give
+\(m=mm\) for the endomorphism \(m\) of \(b\) that \(\sigma^q_{\funit}\) defines. It is invertible.
+\step{2}{2} Let \(B_1=(\sigma^q_c\otimes\one_{c'})(\one_b\otimes\eta_c)\). Then
+\((\varepsilon_c\otimes\one_{bc'})(\one_{c'}\otimes B_1)=(\sigma^q_{c'})^{-1}\).
+\pf Compose with \(\sigma^q_{c'}\) on the right. By interchange, multiplicativity of \(\sigma^q\), naturality for
+\(\varepsilon_c\colon c'c\to\funit\) with \(\langle2\rangle1\), and the second triangle, the result is
+\begin{align*}
+ &(\varepsilon_c\otimes\one_{bc'})\bigl((\one_{c'}\otimes \sigma^q_c)(\sigma^q_{c'}\otimes\one_c)\otimes\one_{c'}\bigr)
+   (\one_{bc'}\otimes\eta_c)
+  =\bigl((\varepsilon_c\otimes\one_b)\sigma^q_{c'c}\otimes\one_{c'}\bigr)(\one_{bc'}\otimes\eta_c)\\
+ &\quad=(\one_b\otimes\varepsilon_c\otimes\one_{c'})(\one_{bc'}\otimes\eta_c)=\one_{bc'} .
+\end{align*}
+\qedstep{2}
+\pf By naturality of \(\sigma^q\) for \(\kappa\), \(B=(\kappa\otimes\one_{bc'})B_1\). By \dref{probe-return},
+\(j(g)=L_c(Bg)\) with the bend map \(L_c\) of \(z\), and \mref{bend-unitary.covariance} gives
+\(j(g)=(\one_{bc'}\otimes\kappa)L_c(B_1g)\). By \dref{bend-map} and \dref{left-bend}, then \(\langle2\rangle2\),
+\[
+ L_c(B_1g)=\bigl((\varepsilon_c\otimes\one_{bc'})(\one_{c'}\otimes B_1g)\sigma^z_{c'}\otimes\one_c\bigr)
+ (\one_a\otimes\adj{\varepsilon_c})
+ =\bigl((\sigma^q_{c'})^{-1}(\one_{c'}\otimes g)\sigma^z_{c'}\otimes\one_c\bigr)(\one_a\otimes\adj{\varepsilon_c}).
+\]
+
+For \(1\le i\le n\) and \(g\in\Hom ab\) let
+\[
+ T_i(g)=(\one_b\otimes\varepsilon_i)(\Xi_{S_i'}(g)\otimes\one_{S_i})(\one_a\otimes\adj{\varepsilon_i})\in\Hom ab .
+\]
+
+\step{1}{10} \(P(g)=\sum_iw_i^2T_i(g)\) for every \(g\in\Hom ab\).
+\pf By \dref{centre-average}, \(P(g)=\adj Aj(g)\), and \(\adj A=\one_b\otimes\varepsilon_c(\one_{c'}\otimes\kappa)\). By
+\(\langle1\rangle9\) and \(\langle1\rangle2\)
+\[
+ P(g)=\sum_iw_i^2(\one_b\otimes\varepsilon_c)(\Xi_{c'}(g)\otimes v_i\adj{v_i})(\one_a\otimes\adj{\varepsilon_c}).
+\]
+Apply \(\langle1\rangle6\) to \(X=c\) and the family \(v_i\), and let \(t_i\colon S_i'\to c'\) be the result. The equation
+\(\varepsilon_c(\one\otimes v_i)=\varepsilon_i(\adj{t_i}\otimes\one)\) and its adjoint turn the summand into
+\((\one_b\otimes\varepsilon_i)\bigl((\one_b\otimes\adj{t_i})\Xi_{c'}(g)(\one_a\otimes t_i)\otimes\one_{S_i}\bigr)
+(\one_a\otimes\adj{\varepsilon_i})\). By \(\langle1\rangle8\)(a) for \(k=\adj{t_i}\) and \(\adj{t_i}t_i=\one\) the middle is
+\(\Xi_{S_i'}(g)\).
+
+For steps \(\langle1\rangle11\) to \(\langle1\rangle14\) let \(W\) be an object. For indices \(i,j\) and
+\(x\colon S_j'\to WS_i'\) let
+\[
+ x^\sharp=(\one_{S_jW}\otimes\varepsilon_i)(\one_{S_j}\otimes x\otimes\one_{S_i})(\eta_j\otimes\one_{S_i})
+ \colon S_i\to S_jW .
+\]
+
+\step{1}{11} The map \(x\mapsto x^\sharp\) is linear and for all \(i,j\) and \(x,y\colon S_j'\to WS_i'\):
+\par (a) \((\varepsilon_j\otimes\one_W)(\one_{S_j'}\otimes x^\sharp)=(\one_W\otimes\varepsilon_i)(x\otimes\one_{S_i})\).
+\par (b) \((x^\sharp\otimes\one_{S_i'})\eta_i=(\one_{S_j}\otimes x)\eta_j\).
+\par (c) Every morphism \(S_i\to S_jW\) is \(x^\sharp\) for some \(x\).
+\par (d) If \(\adj yx=s\one_{S_j'}\) with \(s\in\CC\), then \(\adj{(y^\sharp)}x^\sharp=s\,d_jd_i^{-1}\one_{S_i}\).
+\pf (a) By interchange the left side is \((\one_W\otimes\varepsilon_i)(x\otimes\one_{S_i})\) after
+\((\varepsilon_j\otimes\one_{S_j'})(\one_{S_j'}\otimes\eta_j)\otimes\one_{S_i}\), which is the identity. (b) By
+interchange the left side is \(\one_{S_jW}\otimes(\varepsilon_i\otimes\one_{S_i'})(\one_{S_i'}\otimes\eta_i)\), which is
+the identity, after \((\one_{S_j}\otimes x)\eta_j\). (c) For \(r\colon S_i\to S_jW\) let
+\(x=(\varepsilon_j\otimes\one_{WS_i'})(\one_{S_j'}\otimes(r\otimes\one_{S_i'})\eta_i)\). By interchange and the first
+triangle for \(i\), then for \(j\),
+\[
+ x^\sharp=(\one_{S_j}\otimes\varepsilon_j\otimes\one_W)
+ \bigl(\eta_j\otimes r(\one_{S_i}\otimes\varepsilon_i)(\eta_i\otimes\one_{S_i})\bigr)
+ =\bigl((\one_{S_j}\otimes\varepsilon_j)(\eta_j\otimes\one_{S_j})\otimes\one_W\bigr)r=r .
+\]
+(d) By \(\langle1\rangle1\) \(\adj{(y^\sharp)}x^\sharp=s_1\one_{S_i}\) with \(s_1\in\CC\). By (b) for \(x\) and the adjoint
+of (b) for \(y\), and \(\langle1\rangle2\),
+\(s_1d_i\one_{\funit}=\adj{\eta_i}(\adj{(y^\sharp)}x^\sharp\otimes\one_{S_i'})\eta_i
+=\adj{\eta_j}(\one_{S_j}\otimes\adj yx)\eta_j=s\,d_j\one_{\funit}\). Here \(\one_{\funit}\ne0\), as \(\funit\) is simple.
+
+By \(\langle1\rangle7\) choose for every \(i\) a family \(\beta^{ij}_l\colon S_j'\to WS_i'\), \(1\le j\le n\),
+\(l\in L_{ij}\), with \(\sum_{j,l}\beta^{ij}_l\adj{(\beta^{ij}_l)}=\one_{WS_i'}\).
+
+\step{1}{12} For every \(j\),
+\(\sum_i\sum_{l\in L_{ij}}d_i\,(\beta^{ij}_l)^\sharp\adj{((\beta^{ij}_l)^\sharp)}=d_j\one_{S_jW}\).
+\step{2}{1} Let \(\alpha^i_k\colon S_i\to S_jW\), \(k\in K_i\), be a family for \(Y=S_jW\) as in \(\langle1\rangle7\). Fix
+\(i\) and write \(\alpha_k=\alpha^i_k\), \(\beta_l=\beta^{ij}_l\), \(b_l=\beta_l^\sharp\). There are numbers
+\(s_{lk}\in\CC\) with \(\alpha_k=\sum_{l\in L_{ij}}s_{lk}b_l\) for all \(k\in K_i\) and
+\(d_i\,\adj{b_l}=d_j\sum_{k\in K_i}s_{lk}\,\adj{\alpha_k}\) for all \(l\in L_{ij}\).
+\pf By \(\langle1\rangle11\)(c) let \(a_k\colon S_j'\to WS_i'\) be such that \(a_k^\sharp=\alpha_k\). By
+\(\langle1\rangle5\), \(\adj{\beta_l}a_k=s_{lk}\one_{S_j'}\) with \(s_{lk}\in\CC\), and \(\adj{(\beta^{im}_l)}a_k=0\) for
+\(m\ne j\). Inserting \(\one_{WS_i'}\) gives \(a_k=\sum_ls_{lk}\beta_l\), and the first equation follows by linearity of
+\(\sharp\). By \(\langle1\rangle11\)(d) with \(y=\beta_l\) and \(x=a_k\), \(\adj{b_l}\alpha_k=s_{lk}d_jd_i^{-1}\one_{S_i}\).
+For \(m\ne i\), \(\adj{b_l}\alpha^m_k\colon S_m\to S_i\) is zero by \(\langle1\rangle1\). Inserting \(\one_{S_jW}\) gives
+\(\adj{b_l}=\sum_{m,k}\adj{b_l}\alpha^m_k\adj{(\alpha^m_k)}=\sum_ks_{lk}d_jd_i^{-1}\adj{\alpha_k}\).
+\qedstep{2}
+\pf By \(\langle2\rangle1\),
+\(\sum_ld_ib_l\adj{b_l}=d_j\sum_{l,k}s_{lk}b_l\adj{\alpha_k}=d_j\sum_k\alpha_k\adj{\alpha_k}\) for every \(i\). Sum over
+\(i\) and use \(\sum_{i,k}\alpha^i_k\adj{(\alpha^i_k)}=\one_{S_jW}\).
+
+\step{1}{13} For every \(i\) and \(g\in\Hom ab\),
+\[
+ \Xi_W(T_i(g))=\sum_j\sum_{l\in L_{ij}}(\one_b\otimes\varepsilon_j\otimes\one_W)
+ \bigl(\Xi_{S_j'}(g)\otimes(\beta^{ij}_l)^\sharp\adj{((\beta^{ij}_l)^\sharp)}\bigr)
+ (\one_a\otimes\adj{\varepsilon_j}\otimes\one_W).
+\]
+\step{2}{1} \(\Xi_W(T_i(g))=(\one_{bW}\otimes\varepsilon_i)(\Xi_{WS_i'}(g)\otimes\one_{S_i})
+(\one_{aW}\otimes\adj{\varepsilon_i})\).
+\pf In \((\sigma^q_W)^{-1}(\one_W\otimes T_i(g))\sigma^z_W\) move \((\sigma^q_W)^{-1}\) before \(\one_{Wb}\otimes\varepsilon_i\) and
+\(\sigma^z_W\) after \(\one_{Wa}\otimes\adj{\varepsilon_i}\) by interchange. The part between
+\(\one_{bW}\otimes\varepsilon_i\) and \(\one_{aW}\otimes\adj{\varepsilon_i}\) is then
+\(((\sigma^q_W)^{-1}\otimes\one_{S_i'})(\one_W\otimes\Xi_{S_i'}(g))(\sigma^z_W\otimes\one_{S_i'})\) tensored with \(\one_{S_i}\). Use
+\(\langle1\rangle8\)(b).
+\qedstep{2}
+\pf Write \(\beta\) for \(\beta^{ij}_l\). By \(\sum_{j,l}\beta\adj\beta=\one_{WS_i'}\) and \(\langle1\rangle8\)(a),
+\(\Xi_{WS_i'}(g)=\sum_{j,l}(\one_b\otimes\beta)\Xi_{S_j'}(g)(\one_a\otimes\adj\beta)\). Insert this in
+\(\langle2\rangle1\). By \(\langle1\rangle11\)(a),
+\((\one_W\otimes\varepsilon_i)(\beta\otimes\one_{S_i})=(\varepsilon_j\otimes\one_W)(\one_{S_j'}\otimes\beta^\sharp)\). This
+and its adjoint, with interchange, give the claim.
+
+\step{1}{14} For every \(g\in\Hom ab\), \(\Xi_W(P(g))=P(g)\otimes\one_W\).
+\pf By \(\langle1\rangle10\) and \(w_i^2=d_i/\Delta\), \(\Xi_W(P(g))=\Delta^{-1}\sum_id_i\Xi_W(T_i(g))\). Insert
+\(\langle1\rangle13\), exchange the finite sums over \(i\) and \(j\), and use \(\langle1\rangle12\) for every \(j\). The
+result is
+\[
+ \Delta^{-1}\sum_jd_j(\one_b\otimes\varepsilon_j\otimes\one_W)(\Xi_{S_j'}(g)\otimes\one_{S_jW})
+ (\one_a\otimes\adj{\varepsilon_j}\otimes\one_W)=\Delta^{-1}\sum_jd_jT_j(g)\otimes\one_W=P(g)\otimes\one_W .
+\]
+
+\step{1}{15} For every \(g\in\Hom ab\), \(P(g)\) is a morphism \(z\to q\) of the centre. If \(h\colon z\to q\) is a
+morphism of the centre, then \(P(h)=h\).
+\pf The first claim is \(\langle1\rangle14\) for all \(W\) and \(\langle1\rangle8\)(c). By \(\langle1\rangle8\)(c) and
+\(\langle1\rangle2\), \(T_i(h)=h\otimes\varepsilon_i\adj{\varepsilon_i}=d_ih\), so \(P(h)=\sum_iw_i^2d_ih=h\) by
+\(\langle1\rangle10\) and \(\langle1\rangle2\).
+
+From now on let \(a\) and \(a'\) have a standard solution, and let \(\ip\cdot\cdot\) be its trace form.
+
+\step{1}{16} For every morphism \(h\colon z\to q\) of the centre and every \(g\in\Hom ab\), \(\ip h{P(g)}=\ip hg\).
+\step{2}{1} \(\ip h{T_i(g)}=d_i\ip hg\) for every \(i\).
+\pf Let \(k=\adj hg\in\End a\) and \(\sigma=\sigma^z_{S_i'}\). By interchange and \(\langle1\rangle8\)(d),
+\[
+ \adj hT_i(g)=(\one_a\otimes\varepsilon_i)\bigl(\sigma^{-1}(\one_{S_i'}\otimes k)\sigma\otimes\one_{S_i}\bigr)
+ (\one_a\otimes\adj{\varepsilon_i}).
+\]
+Give \(S_i'\) and \(S_i\) the solution with evaluation \(\adj{\eta_i}\) and coevaluation \(\adj{\varepsilon_i}\), which is
+standard by \mref{spherical-trace.swap}. By \mref{spherical-trace.partial_right} the trace of \(\adj hT_i(g)\) on \(a\) is
+the trace of \(\sigma^{-1}(\one_{S_i'}\otimes k)\sigma\) on \(aS_i'\) for the nested solution. The nested solutions for \(aS_i'\) and
+\(S_i'a\) are standard by \mref{spherical-trace.nested}. So by \mref{spherical-trace.cyclic} it is the trace of
+\((\one_{S_i'}\otimes k)\sigma\sigma^{-1}=\one_{S_i'}\otimes k\) on \(S_i'a\). The evaluation of the nested solution for \(S_i'a\) is
+\(\varepsilon_a(\one_{a'}\otimes\adj{\eta_i}\otimes\one_a)\) (\dref{standard-solution}). By interchange this trace is
+\(\varepsilon_a(\one_{a'}\otimes\adj{\eta_i}\eta_i\otimes k)\adj{\varepsilon_a}\), which is \(d_i\) times the trace of
+\(k\) on \(a\) by \(\langle1\rangle2\). Use \dref{trace-form}.
+\qedstep{2}
+\pf By \(\langle1\rangle10\), \(\langle2\rangle1\) and \(\langle1\rangle2\),
+\(\ip h{P(g)}=\sum_iw_i^2d_i\ip hg=\ip hg\).
+
+\step{1}{17} The output \texttt{projection} holds, and \(P(P(g))=P(g)\) for all \(g\in\Hom ab\).
+\pf The first two claims are \(\langle1\rangle15\), and they give \(PP=P\). The trace form is Hermitian, since
+\(\adj{(\adj fg)}=\adj gf\) and the adjoint on \(\End\funit\) is complex conjugation (\dref{trace-form}). By
+\(\langle1\rangle15\) and \(\langle1\rangle16\) for \(h=P(f)\), \(\ip{P(f)}g=\ip{P(f)}{P(g)}\). Exchange \(f\) and \(g\)
+and conjugate: \(\ip f{P(g)}=\ip{P(f)}{P(g)}\). The solution for \(a\) was any standard one.
+
+\step{1}{18} The output \texttt{isometric} holds.
+\pf By \dref{probe-start}, \(i(f)=Af\), and \(\ip{Af}{Ag}\) is the trace of \(\adj f\adj AAg\) (\dref{trace-form}), so it is
+\(\ip fg\) by \(\langle1\rangle4\). By \dref{probe-return}, \(j(f)=L_c(Bf)\). So \(\ip{j(f)}{j(g)}=\ip{Bf}{Bg}\) by
+\mref{bend-unitary.unitary} for \(X=c\) and \(V=bc'\), and this is \(\ip fg\) by \(\langle1\rangle4\). Since
+\(P(g)=\adj Aj(g)\) (\dref{centre-average}), \(\ip{Af}{j(g)}=\ip f{\adj Aj(g)}=\ip f{P(g)}\).
+
+\step{1}{19} The output \texttt{defect} holds.
+\pf Let \(f,g\in\Hom ab\). By \(\langle1\rangle18\) the left side is \(\norm f^2+\norm g^2-2\RePart\ip f{P(g)}\). By
+\(\langle1\rangle17\), \(\ip f{P(f)}=\ip{P(f)}f=\norm{P(f)}^2\), so \(\norm{f-P(f)}^2=\norm f^2-\norm{P(f)}^2\), and the
+same holds for \(g\). Also \(\ip{P(f)}{P(g)}=\ip f{P(g)}\), so
+\(\norm{P(f)-P(g)}^2=\norm{P(f)}^2+\norm{P(g)}^2-2\RePart\ip f{P(g)}\). The three terms on the right add up to the left
+side.
+
+\step{1}{20} The output \texttt{test} holds.
+\step{2}{1} \(i(f)=j(g)\) if and only if \(f=g\) and \(f\) is a morphism \(z\to q\) of the centre.
+\pf By \mref{spherical-trace.positive} a morphism \(m\) with source \(a\) is zero if and only if \(\norm m^2=0\), and
+always \(\norm m^2\ge0\). If \(i(f)=j(g)\), the three terms on the right of \(\langle1\rangle19\) vanish. So \(f=P(f)=P(g)=g\),
+and \(f=P(f)\) is a morphism of the centre by \(\langle1\rangle15\). Conversely let \(f=g\) be a morphism of the centre.
+Then \(P(f)=f\) by \(\langle1\rangle15\), the right side of \(\langle1\rangle19\) is zero, and \(i(f)=j(f)\).
+\step{2}{2} Let \(f,g\in\Hom ab\) and \(h=P(\tfrac12(f+g))\). Then \(h\) is a morphism \(z\to q\) of the centre,
+\(i(h)=j(h)\) and \(\norm{f-h}^2+\norm{g-h}^2\le\norm{i(f)-j(g)}^2\).
+\pf The first claim is \(\langle1\rangle15\), the second \(\langle2\rangle1\). For all \(m\in\Hom ab\),
+\(\ip{f-P(f)}{P(m)}=\ip{P(f)-P(P(f))}m=0\) by \(\langle1\rangle17\). Since \(P\) is linear,
+\(P(f)-h=\tfrac12P(f-g)\), and
+\(\norm{f-h}^2=\norm{f-P(f)}^2+\tfrac14\norm{P(f)-P(g)}^2\). The same holds for \(g\). So the left side is
+\(\norm{f-P(f)}^2+\norm{g-P(g)}^2+\tfrac12\norm{P(f)-P(g)}^2\), which is at most the right side of \(\langle1\rangle19\).
+\qedstep{2}
+\pf \(\langle2\rangle1\) and \(\langle2\rangle2\).
+
+\step{1}{21} The output \texttt{exists} holds.
+\pf Let \(S_1,\dots,S_n\) be the simple objects of \mref{induced-half-braiding.representatives}. By
+\mref{orthogonal-decomposition.biproduct} there are \(c\) and \(v_i\colon S_i\to c\) with \(\adj{v_j}v_i=\kron ij\one\) and
+\(\sum_iv_i\adj{v_i}=\one_c\). By \mref{standard-duals-exist.exists} there are \(c'\) and a standard solution for \(c\). Let
+\(\kappa\) be the sum in \dref{dimension-weighted-probe} for these data. It is a dimension-weighted probe by definition.
+
+\qedstep{1}
+\pf \(\langle1\rangle4\) and \(\langle1\rangle17\) to \(\langle1\rangle21\). Nothing excludes \(a=0\), \(b=0\) or
+\(W=0\): the families of \(\langle1\rangle7\) may be empty, and the only numbers that are divided by are \(d_i\) and
+\(\Delta\).
+\end{proof}
+\begin{remark}
+The weights are used in \(\langle1\rangle12\), which needs \(w_i^2\) proportional to \(d_i\), and in
+\(\langle1\rangle3\). Standardness of the solution for \(a\) is used in \(\langle1\rangle16\) and \(\langle1\rangle18\), not
+in \(\langle1\rangle15\). Unitarity of \(\sigma^z\) and \(\sigma^q\) enters \(\langle1\rangle15\) only through the
+hypothesis of \mref{bend-unitary.covariance}. For Lean:
+\(x\mapsto\adj{(x^\sharp)}\) is \texttt{ExactPairing.rotate} of \(\adj x\) for the pairings of \(S_j'\) with \(S_j\) and of
+\(S_i'\) with \(S_i\) (\texttt{daggerSwap}), so (a), (b) and (d) of \(\langle1\rangle11\) are
+\texttt{coevaluation\_comp\_rotate}, \texttt{rotate\_comp\_evaluation} and \texttt{dagger\_rotate\_comp\_rotate}, up to
+adjoints.
+\end{remark}

@@ -2,13 +2,14 @@ id = "implementer-continuity"
 title = "Implementers are even or odd, and depend continuously on the map up to phases"
 kind = "proposition"
 strand = "fermion"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "dd3f3d0aa86b66cfa001623787a4eccb1c546a7f8f8062894533072f68c07e10"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.ImplementerContinuity"
 prover = "Claude Opus 5.6 (xhigh)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. Part of M3 of the proposal, split off. All statements follow from shale-stinespring.overlap and the parity. even_or_odd: an implementer maps the even part onto the even part, or into its orthogonal
 complement. In the first case it restricts to a unitary V of the even parts. small: it is even if the square sum of the defect is below 4, for then the vacua overlap. continuous is what
 circle-net-projective-continuity asks. In connected the defect of R_{s₀}^{-1}R_s has to tend to zero at every s₀, and one implementer has to be even by small; X is any preconnected space, for the application an interval that joins
@@ -106,7 +107,7 @@ type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ 
     (hd : Tendsto (fun s ↦ ∑' i, ‖(R s₀).symm (R s (e i)) +
       Complex.I • (R s₀).symm (R s (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
     (ξ : F) (η : F₂) : ContinuousAt (fun s ↦ ‖inner ℂ η (U s ξ)‖) s₀'''
-statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $X$ be a topological space, and for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$ and $U_s$ a complex-linear isometry of $F$ onto $F_2$ with $U_sc(f)=c_2(R_sf)U_s$ for every $f\in h$. Let $s_0\in X$, let $s\mapsto R_sf$ be continuous at $s_0$ for every $f\in h$, and let $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ as $s\to s_0$, where $S=R_{s_0}^{-1}R_s$ and $(e_i)_{i\in\iota}$ is a Hilbert basis of $h$. Then $s\mapsto\abs{\ip{\eta}{U_s\xi}}$ is continuous at $s_0$ for all $\xi\in F$, $\eta\in F_2$.'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $X$ be a topological space, and for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$ and $U_s$ a complex-linear isometry of $F$ onto $F_2$ with $U_sc(f)=c_2(R_sf)U_s$ for every $f\in h$. Let $s_0\in X$, let $s\mapsto R_sf$ be continuous at $s_0$ for every $f\in h$, and let $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ in $[0,\infty]$ as $s\to s_0$, where $S=R_{s_0}^{-1}R_s$ and $(e_i)_{i\in\iota}$ is a Hilbert basis of $h$. Then $s\mapsto\abs{\ip{\eta}{U_s\xi}}$ is continuous at $s_0$ for all $\xi\in F$, $\eta\in F_2$.'''
 lean = "CftAnyons.IsFockRep.continuousAt_norm_inner"
 
 [[output]]
@@ -127,5 +128,5 @@ type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpa
     {s₁ : X} (h₁ : ∑' i, ‖R s₁ (e i) + Complex.I • R s₁ (Complex.I • e i)‖ₑ ^ 2 < 4)
     (s : X) (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R s f) (U x)) :
     ∃ V : H ≃ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
-statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $j\colon H\to F$ and $j_2\colon H_2\to F_2$ be even parts of them \dref{fock-even-part}. Let $X$ be a preconnected topological space, for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$, and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$. Suppose that for every $s_0\in X$, with $S=R_{s_0}^{-1}R_s$, $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ as $s\to s_0$, and that $\sum_i\norm{R_{s_1}e_i+\ii R_{s_1}(\ii e_i)}^2<4$ for one $s_1\in X$. If $s\in X$ and $U$ is a complex-linear isometry of $F$ onto $F_2$ with $Uc(f)=c_2(R_sf)U$ for every $f\in h$, then there is a complex-linear isometry $V$ of $H$ onto $H_2$ with $j_2V=Uj$.'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $j\colon H\to F$ and $j_2\colon H_2\to F_2$ be even parts of them \dref{fock-even-part}. Let $X$ be a preconnected topological space, for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$, and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$. Suppose that for every $s_0\in X$, with $S=R_{s_0}^{-1}R_s$, $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ in $[0,\infty]$ as $s\to s_0$, and that $\sum_i\norm{R_{s_1}e_i+\ii R_{s_1}(\ii e_i)}^2<4$ for one $s_1\in X$. If $s\in X$ and $U$ is a complex-linear isometry of $F$ onto $F_2$ with $Uc(f)=c_2(R_sf)U$ for every $f\in h$, then there is a complex-linear isometry $V$ of $H$ onto $H_2$ with $j_2V=Uj$.'''
 lean = "CftAnyons.IsFockRep.even_of_preconnected"

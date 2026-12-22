@@ -1,0 +1,206 @@
+id = "one-mark-rotation"
+title = "Words with one charged letter on the ring, and the seam"
+kind = "proposition"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "21951320cdb90ba82e6af4e5c77168dc77ef081b43f1ac51aa819f257acca2ef"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.OneMarkRotation"
+prover = "Claude Opus 5.6"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''L68 §2, and "Rotation and embedding" of its review: "the wrapped idle shift on source z has coefficient θ_z", and "on an idle
+word a recut permutes copies of the unit and transports at most one nonunit object; its action on that mark has only the wrap scalar". Here
+the statement is made for every morphism c : b → X as the charged letter and for every source z, simple or not, so θ_z is not a scalar: it
+appears as its inverse, the inverse twist of the library, precomposed. For End(z) = ℂ it is a phase (inverse-twist-scalar.scalar). The proof
+is that of A1 item 4 for one cell (bend-full-turn) and naturality of the bend. No multiplicity condition and no hypothesis that b is simple.
+Sign: with θ = e^{2πi s} and p = e^{-2πi s/M} the wave Σ_j p^j m_{c,j,w} has U-eigenvalue p^{-1}, as in the source.
+In the arc outputs the state is written as U^l of a word whose arc starts at the cell 0. All seam factors are in U^l and are read off from step,
+seam and position. Generality kept for tranche G: b and c are parameters.'''
+
+[[input]]
+kind = "module"
+name = "transpose"
+ref = "spherical-trace.transpose"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ f : X ⟶ Y, Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
+  (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f'''
+
+[[input]]
+kind = "module"
+name = "full_turn"
+ref = "bend-full-turn.full_turn"
+type = '''bend ℂ z X X' (𝟙_ C) (f ≫ (ρ_ X).inv) ≫ (λ_ X).hom = inverseTwist z a' ≫ f'''
+
+[[input]]
+kind = "module"
+name = "central"
+ref = "inverse-twist-scalar.central"
+type = '''∃ h : z ⟶ z, h.f = inverseTwist z a''''
+
+[[input]]
+kind = "module"
+name = "rot_source"
+ref = "ring-rotation-power.source"
+type = '''ringRotation z Y Y' M (h.f ≫ f) = h.f ≫ ringRotation z Y Y' M f'''
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "left-bend"
+
+[[input]]
+kind = "definition"
+ref = "bend-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[output]]
+name = "append_unit"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : Fin n)
+    (u : Fin k → ι) (r : Fin n → ι) :
+    (λ_ b).inv ≫ (unitWord v k u ⊗ₘ markWord c v n j r) ≫ (tensorPowIso X h).hom =
+      markWord c v M (Fin.cast h (Fin.natAdd k j)) (Fin.append u r ∘ Fin.cast h.symm)'''
+statement = '''Let $k+n=M$, $0\le j<n$, $u$ a word of length $k$ and $r$ one of length $n$, and let $ur$ be their concatenation. Then $r_{k,n}(v_u\otimes\markword{c}{j}{r})\lambda_b^{-1}=\markword{c}{k+j}{ur}$ with the regrouping $r_{k,n}$ of \dref{tensor-power-iso}.'''
+lean = "CategoryTheory.markWord_append_unit"
+
+[[output]]
+name = "append_mark"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : Fin k)
+    (u : Fin k → ι) (r : Fin n → ι) :
+    (ρ_ b).inv ≫ (markWord c v k j u ⊗ₘ unitWord v n r) ≫ (tensorPowIso X h).hom =
+      markWord c v M (Fin.cast h (Fin.castAdd n j)) (Fin.append u r ∘ Fin.cast h.symm)'''
+statement = '''Let $k+n=M$, $0\le j<k$, $u$ a word of length $k$ and $r$ one of length $n$. Then $r_{k,n}(\markword{c}{j}{u}\otimes v_r)\rho_b^{-1}=\markword{c}{j}{ur}$.'''
+lean = "CategoryTheory.markWord_append_mark"
+
+[[output]]
+name = "inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {b b₁ X : C}
+    {ι : Type*} [DecidableEq ι] (c : b ⟶ X) (c₁ : b₁ ⟶ X) {v : ι → (𝟙_ C ⟶ X)}
+    (hv : IsUnitCopies v) (hc : ∀ i, c ≫ (v i)† = 0) (hc₁ : ∀ i, v i ≫ c₁† = 0) (M : ℕ)
+    (j j₁ : Fin M) (w w₁ : Fin M → ι) :
+    markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
+      if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0'''
+statement = '''Let $v$ be orthonormal copies of the unit, $c\colon b\to X$ and $c_1\colon b_1\to X$ with $\adj{v_i}c=0$ and $\adj{c_1}v_i=0$ for every $i$. Then $\adj{(\markword{c_1}{j_1}{w_1})}\markword{c}{j}{w}$ is $\adj{c_1}c$ if $j=j_1$ and $w,w_1$ agree off the cell $j$, and $0$ otherwise.'''
+lean = "CategoryTheory.Center.markWord_comp_dagger"
+
+[[output]]
+name = "covariance"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) (A A' X X' V W : C) [ExactPairing A A'] [IsStandard A A']
+    [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ A ⊗ V) (S : A ⟶ X) (T : V ⟶ W) :
+    bend ℂ z X X' W (f ≫ (S ⊗ₘ T)) = bend ℂ z A A' V f ≫ (T ⊗ₘ S)'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding and let $A$ and $X$ have standard solutions. For $f\colon a\to A\otimes V$, $S\colon A\to X$ and $T\colon V\to W$, $L_X((S\otimes T)f)=(T\otimes S)L_A(f)$.'''
+lean = "CategoryTheory.Center.bend_comp_tensorHom_of"
+
+[[output]]
+name = "step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X'] {b : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (f : z.1 ⟶ b) (j : Fin M)
+    (w : Fin (M + 1) → ι) :
+    ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) j.castSucc w) =
+      f ≫ markWord c v (M + 1) j.succ (w ∘ (finRotate (M + 1)).symm)'''
+statement = '''Let $z=(a,e)$ have a unitary half-braiding, $X$ a standard solution, $f\colon a\to b$ and $\sigma$ the permutation $i\mapsto i+1$ of the cells modulo $M+1$. For $0\le j<M$ the rotation of the ring with $M+1$ cells satisfies $U(\markword{c}{j}{w}f)=\markword{c}{j+1}{w\circ\sigma^{-1}}f$.'''
+lean = "CategoryTheory.Center.ringRotation_comp_markWord_castSucc"
+
+[[output]]
+name = "seam"
+type = '''{C : Type u} [Category.{v} C]
+    [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    (b b' : C) [ExactPairing b b'] [IsStandard b b'] {ι : Type*} (c : b ⟶ X)
+    (v : ι → (𝟙_ C ⟶ X)) (M : ℕ) (f : z.1 ⟶ b) (w : Fin (M + 1) → ι) :
+    inverseTwist z a' ≫
+        ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) (Fin.last M) w) =
+      f ≫ markWord c v (M + 1) 0 (w ∘ (finRotate (M + 1)).symm)'''
+statement = '''If moreover $a$ and $b$ have standard solutions, then $U(\markword{c}{M}{w}f)\,\itw{z}=\markword{c}{0}{w\circ\sigma^{-1}}f$, that is, the charged letter crosses the seam with the twist of $z$.'''
+lean = "CategoryTheory.Center.inverseTwist_comp_ringRotation_comp_markWord_last"
+
+[[output]]
+name = "position"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X'] {b : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (f : z.1 ⟶ b) (j : Fin (M + 1))
+    (w : Fin (M + 1) → ι) :
+    (ringRotation z X X' (M + 1) ^ (j : ℕ)) (f ≫ markWord c v (M + 1) 0 w) =
+      f ≫ markWord c v (M + 1) j (w ∘ ⇑((finRotate (M + 1))⁻¹ ^ (j : ℕ)))'''
+statement = '''For $0\le j\le M$, $U^j(\markword{c}{0}{w}f)=\markword{c}{j}{w\circ\sigma^{-j}}f$ on the ring with $M+1$ cells.'''
+lean = "CategoryTheory.Center.ringRotation_pow_comp_markWord_zero"
+
+[[output]]
+name = "arc_mark"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (X X' : C) [ExactPairing X X'] {b : C} {ι : Type*} [Fintype ι] (c : b ⟶ X)
+    (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (T : tensorPow X k ⟶ tensorPow X k)
+    (t : (Fin k × (Fin k → ι)) → (Fin k × (Fin k → ι)) → ℂ)
+    (hT : ∀ j u, markWord c v k j u ≫ T = ∑ p, t (j, u) p • markWord c v k p.1 p.2) (l : ℤ)
+    (f : z.1 ⟶ b) (j : Fin k) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h l T ((ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.castAdd n j)) (Fin.append u r ∘ Fin.cast h.symm))) =
+      ∑ p, t (j, u) p • (ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.castAdd n p.1)) (Fin.append p.2 r ∘ Fin.cast h.symm))'''
+statement = '''Let $k+n=M$, $I$ finite and $T\in\End{X^{\otimes k}}$ with $T\markword{c}{j}{u}=\sum_{j',u'}t_{(j,u),(j',u')}\markword{c}{j'}{u'}$ for all $j,u$. Then for every $l\in\ZZ$, $j<k$, $f\colon a\to b$ and words $u,r$ of lengths $k,n$, $T_{[l]}U^l(\markword{c}{j}{ur}f)=\sum_{j',u'}t_{(j,u),(j',u')}U^l(\markword{c}{j'}{u'r}f)$.'''
+lean = "CategoryTheory.Center.arcOp_comp_markWord"
+
+[[output]]
+name = "arc_unit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (X X' : C) [ExactPairing X X'] {b : C} {ι : Type*} [Fintype ι] (c : b ⟶ X)
+    (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (T : tensorPow X k ⟶ tensorPow X k)
+    (t : (Fin k → ι) → (Fin k → ι) → ℂ)
+    (hT : ∀ u, unitWord v k u ≫ T = ∑ u', t u u' • unitWord v k u') (l : ℤ)
+    (f : z.1 ⟶ b) (j : Fin n) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h l T ((ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.natAdd k j)) (Fin.append u r ∘ Fin.cast h.symm))) =
+      ∑ u', t u u' • (ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.natAdd k j)) (Fin.append u' r ∘ Fin.cast h.symm))'''
+statement = '''Let $k+n=M$, $I$ finite and $T\in\End{X^{\otimes k}}$ with $Tv_u=\sum_{u'}t_{uu'}v_{u'}$ for all $u$. Then for every $l\in\ZZ$, $j<n$, $f\colon a\to b$ and words $u,r$ of lengths $k,n$, $T_{[l]}U^l(\markword{c}{k+j}{ur}f)=\sum_{u'}t_{uu'}U^l(\markword{c}{k+j}{u'r}f)$.'''
+lean = "CategoryTheory.Center.arcOp_comp_markWord_of_unit"
