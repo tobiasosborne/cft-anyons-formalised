@@ -42,7 +42,7 @@ form of these two would be `onRun` again, so I did not look for one.
   (`Orthonormal.exists_hilbertBasis_extension`). `windowOp` uses $i_0$ only as an auxiliary letter; its action does not depend on it.
 - **R1 and R2 are in the gate.** `pairAmplitude s s' cond a` is zero unless $s$ and $s'$ each occur exactly once in the run, at places with `cond`. `CreationCond j₀ lo hi` is R1 (left
   label in the first two bins of the run, the first parent) and R2 (distance between `lo` and `hi`). On words without $t$ in the run the gate acts only
-  if the amplitudes have total square one; words with $t$ at one place are the other half of the exchange, and words with $t$ twice are fixed.
+  if the amplitudes have total square one; words with $t$ at one place are the other half of the exchange, and words with $t$ twice are fixed (paper, not a lemma).
   Since the normalisation is tested inside the gate, unitarity does not depend on `lo`, `hi`. R1 is still needed so that only one window acts.
 - For moves and insertion R1 is a condition on the mask, so it belongs in $T_c$, in `cut-circuit`.
 
