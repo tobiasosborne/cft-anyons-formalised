@@ -10,6 +10,7 @@ public import CftAnyons.ForMathlib.CfcEigenvector
 public import CftAnyons.ForMathlib.CfcFiniteSpectrum
 public import CftAnyons.ForMathlib.CfcIsometryComp
 public import CftAnyons.ForMathlib.ContinuousLinearMapBounds
+import CftAnyons.ForMathlib.StrongOperatorIntegral
 public import CftAnyons.Results.Limits.ExtendedTraceNorm
 public import CftAnyons.Results.Limits.HeatBands
 public import CftAnyons.Results.Limits.OutputWords
@@ -112,33 +113,6 @@ private theorem integrable_smul_of_norm_le {f : ℝ → ℂ} (hf : Integrable f)
     (hc : Continuous c) {M : ℝ} (hM : ∀ t, ‖c t‖ ≤ M) : Integrable fun t ↦ f t • c t :=
   hf.smul_bdd M hc.aestronglyMeasurable (.of_forall hM)
 
-omit [CompleteSpace H] in
-private theorem norm_integral_smul_le {f : ℝ → ℂ} (hf : Integrable f) {c : ℝ → H}
-    {M : ℝ} (hM : ∀ t, ‖c t‖ ≤ M) : ‖∫ t, f t • c t‖ ≤ (∫ t, ‖f t‖) * M := by
-  refine (norm_integral_le_of_norm_le (hf.norm.mul_const M) (.of_forall fun t ↦ ?_)).trans_eq
-    (integral_mul_const _ _)
-  rw [norm_smul]
-  exact mul_le_mul_of_nonneg_left (hM t) (norm_nonneg _)
-
-omit [CompleteSpace H] in
-/-- The integral of an integrable function against a bounded strongly continuous family of
-operators is a bounded operator. -/
-private theorem exists_integral_smul {f : ℝ → ℂ} (hf : Integrable f) {c : ℝ → H →L[ℂ] H}
-    (hc : ∀ ξ, Continuous fun t ↦ c t ξ) {M : ℝ} (hM : ∀ t ξ, ‖c t ξ‖ ≤ M * ‖ξ‖) :
-    ∃ W : H →L[ℂ] H, ∀ ξ, W ξ = ∫ t, f t • c t ξ := by
-  have hi ξ := integrable_smul_of_norm_le hf (hc ξ) fun t ↦ hM t ξ
-  refine ⟨LinearMap.mkContinuous
-    { toFun := fun ξ ↦ ∫ t, f t • c t ξ
-      map_add' := fun ξ η ↦ by
-        simp only [map_add, smul_add]
-        exact integral_add (hi ξ) (hi η)
-      map_smul' := fun a ξ ↦ by
-        simp only [map_smul, smul_comm (f _) a, RingHom.id_apply]
-        exact integral_smul a _ }
-    ((∫ t, ‖f t‖) * M) fun ξ ↦ ?_, fun ξ ↦ rfl⟩
-  rw [mul_assoc]
-  exact norm_integral_smul_le hf fun t ↦ hM t ξ
-
 end Integral
 
 /-- The time smearing of a bounded operator against an integrable function exists: the vectors are
@@ -151,7 +125,8 @@ theorem smearedProbe_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hi
       ‖smearedProbe X B f‖ ≤ (∫ t, ‖f t‖) * ‖B‖ := by
   have hc := continuous_timeTranslate_apply X h0 h1 hinj B
   have hM := norm_timeTranslate_apply_le X h0 h1 hinj B
-  have hW := exists_integral_smul hf hc hM
+  have hW := ContinuousLinearMap.exists_integral_smul hf
+    (fun ξ ↦ (hc ξ).aestronglyMeasurable) hM
   have happ (ξ : H) : smearedProbe X B f ξ = ∫ t, f t • timeTranslate X t B ξ := by
     rw [smearedProbe, dite_eq_left hW]
     exact hW.choose_spec ξ
@@ -373,7 +348,8 @@ theorem smearedProbe_apply_eigenvector (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : 
     rw [one_mul, norm_stripUnitary_apply X h0 h1 hinj]
   have hgc : Continuous fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re :=
     g.continuous.Icc_extend'.comp Complex.continuous_re
-  obtain ⟨L, hL⟩ := exists_integral_smul hfE hU hn
+  obtain ⟨L, hL⟩ := ContinuousLinearMap.exists_integral_smul hfE
+    (fun ζ ↦ (hU ζ).aestronglyMeasurable) hn
   have hLg : L = cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one g z.re) X := by
     refine ContinuousLinearMap.ext_on
       (dense_span_eigenvectors_of_extendedTraceNorm X h0 h1 hinj hT) ?_

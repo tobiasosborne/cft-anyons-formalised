@@ -1,0 +1,116 @@
+\modulehead{sector-clock-form}{The ring Hamiltonian with charged letters on clock words}
+Let $s=N^2$, $\delta=s^{-1}$, and let $\sigma$ be the shift $i\mapsto i+1$ modulo $N$ of the sites. We compose from right to left and
+write $U$ for the rotation of the ring (\dref{ring-rotation}) and $\gamma_k\colon X^{\otimes k}\otimes X^{\otimes(N-k)}\to X^{\otimes N}$ for the
+unitary regrouping. A decorated word $u$ of length $m$ is a list of $m$ decorated letters (\dref{sector-letter}), $\abs u$ the word
+of its clock letters, $v_u\colon A_u\to X^{\otimes m}$ its word (\dref{object-word}, \dref{word-object}). The object $A_u$ depends on
+$\abs u$ only. For $m\le2$ let $\hat v_u\colon\hat A_u\to X^{\otimes m}$ be the form used by the gates: $v_l\otimes\one_{\funit}$ for one letter
+(\dref{letter-projection}) and the pair of letters $v_l\otimes(\rho_X^{-1}v_{l'})$ on $A_l\otimes A_{l'}$, $\rho_X\colon X\otimes\funit\to X$ the unitor, for two (\dref{letter-pair}). It differs from $v_u$ by a
+unitor on the source, which is unitary. By \mref{object-words.inner} the $v_u$ of one length are orthonormal copies of the $A_u$, and so are the
+$\hat v_u$. The sector $F_w$ (\dref{word-sector}) is the span of the $v_uf$ with $\abs u=w$, $f\colon a\to A_u$.
+
+\emph{Turning a word back.} Let $x_i\colon A_i\to X$, $i\in\upto N$, be arbitrary letters, $j\in\ZZ$ and $k\in\{1,2\}$. By
+\mref{object-word-window.window}, turning the ring back by $j$ cells and cutting after $k\le N$ cells gives
+\begin{equation*}
+ x_\otimes f=U^j\gamma_k(\hat x'\otimes x''_\otimes)\Psi f ,\tag{1}
+\end{equation*}
+where $x'$ consists of the letters at $\sigma^j0,\dots,\sigma^j(k-1)$, $x''$ of the letters at the remaining sites
+$\sigma^jk,\dots,\sigma^j(N-1)$, and $\Psi\colon\Hom a{A_\otimes}\to\Hom a{\hat A'\otimes A''_\otimes}$ is a linear bijection that does not depend on the
+letters. For $j=N$ the window is that of $j=0$ and the two bijections differ by a full turn, which need not be the identity. This does no harm, since a
+sector contains all $f$. For $N=k=2$ the family $x''$ is empty and its word is $\one_{\funit}$.
+
+Call $[p,o,h]=U^j\gamma_k(\hat v_p\otimes v_o)h$, with decorated words $p,o$ of the lengths $k$ and $N-k$ and
+$h\colon a\to\hat A_p\otimes A_o$, a window vector at $(j,k)$. Because $\Psi$ is onto, (1) says that for every $j\in\upto N$ the sector $F_w$ is the span of
+the window vectors for which $\abs p$ and $\abs o$ are the letters of $w$ inside and outside the window, and that every window vector lies in the sector of
+the word so described. The window is $j$ for $k=1$ and $(j,\sigma j)$ for $k=2$.
+
+On window vectors the operators are explicit. By \dref{arc-operator} and \dref{read-pair}, for morphisms $m,m'$ into $X^{\otimes k}$ and $X^{\otimes(N-k)}$,
+\begin{equation*}
+ T_{[j]}\,U^j\gamma_k(m\otimes m')h=U^j\gamma_k(Tm\otimes m')h,\qquad R_j(g)\,U^j\gamma_2(m\otimes m')h=(gm\otimes m')h,\tag{2}
+\end{equation*}
+where $R_j(g)$ is the reading at $j$ of $g\colon X^{\otimes2}\to Z$. Moreover $\adj{(T_{[j]})}=(\adj T)_{[j]}$ by
+\mref{ring-locality.adjoint}, and $(\adj gg)_{[j]}=\adj{R_j(g)}R_j(g)$, because $U$ preserves the inner product
+(\mref{ring-rotation-power.isometry}) and $\gamma_2$ is unitary. We call $T\in\End{X^{\otimes k}}$ a letter gate if it is a sum of terms
+$\hat v_{p'}t\adj{\hat v_p}$. By (2) such a $T_{[j]}$ takes $[p,o,h]$ to a sum of vectors $[p',o,h']$.
+
+\emph{Isometry and range.} For $u\ne u'$ we have $\ip{v_uf}{v_{u'}f'}=\ip f{\adj{v_u}v_{u'}f'}=0$. So different sectors are orthogonal, and
+$J$ (\dref{word-sector-map}) is an isometry with range $\sum_wF_w$. In particular $J\adj J$ is the projection onto $\ran J$, and
+\begin{equation*}
+ AJ=J\adj JAJ\quad\text{for every operator $A$ that maps $\ran J$ into itself,}\tag{3}
+\end{equation*}
+for example for $A=T_{[j]}$ with a letter gate $T$.
+
+To find the range, add to the letters one more, $v_\infty=\one-\sum_lv_l\adj{v_l}\colon X\to X$. It is a projection with $v_\infty v_l=0$ for all
+letters $l$, and $\sum_lv_l\adj{v_l}=\one$ if the sum includes $l=\infty$. The tensor product is biadditive, so
+$\one=\sum_uv_u\adj{v_u}$ on $X^{\otimes N}$, summed over all words $u$ in the enlarged list of letters. The projection $P_j$ (\dref{sector-unused-projection}) is the
+arc operator of $v_\infty\otimes\one_{\funit}$. Formula (1) holds for arbitrary letters. So by (2) $P_j(v_uf)$ is $v_uf$ if $u$ has the letter $\infty$ at the site
+$j$ modulo $N$, and $0$ otherwise. Hence every $P_j$, $j\in\ZZ$, vanishes on $\ran J$. Conversely, let $P_j\psi=0$ for $j\in\upto N$. Then
+$\psi=\prod_j(\one-P_j)\psi=\sum_u\prod_j(\one-P_j)v_u(\adj{v_u}\psi)$, and the product kills the words with a letter $\infty$ and fixes the others. So
+$\psi\in\ran J$.
+
+\emph{Diagonal gates.} The violation gate is the sum of $\hat v_p\adj{\hat v_p}$ over the pairs that are not allowed. By (2) its arc operator at $j$ is
+on $F_w$ the number $1$ or $0$ according to whether $(w_j,w_{\sigma j})$ is not allowed or allowed. The sum over $j$ is the violation count of $w$. In the same
+way the projection $M$ onto the marks gives $\sum_jM_{[j]}=m(w)$ on $F_w$, the mark count (\dref{mark-count}). For $N=2$ the pairs
+$(w_0,w_1)$ and $(w_1,w_0)$ are both counted, on both sides.
+
+\emph{The moves.} Fix a site $j$ and a kind of move $\mu$ with the weight $\lambda_\mu$ and the isometry $k_\mu$. Let $E_{j,\mu}$ be the set of the move edges
+(\dref{clock-move-edge}) at $j$ of the kind $\mu$ (\dref{clock-move-edge-kind}). A kind is determined by its two pairs of letters; emit and collect have the same
+source pair but different target pairs. So every edge lies in exactly one $E_{j,\mu}$. Source and target word of an edge agree outside the
+two cells, and, since $j\ne\sigma j$, each of them determines the edge within $E_{j,\mu}$. All words with the source pair of $\mu$ at $(j,\sigma j)$ occur
+as sources and all words with the target pair as targets.
+
+Let $x$ be payloads of the source pair and $r_{\mu,x}=b_x-\lambda_\mu k_\mu\adj{\hat v_x}$ the row gate (\dref{move-row-gate}), with
+$b_x=\sum_y\adj{\hat v_y}$ over the payloads $y$ of the target pair with the same data. For $\psi=(\psi_w)_w$ and an edge $e$ let
+$\xi_e=\beta_e\psi_{\mathrm{tgt}\,e}-\lambda_e\alpha_e\psi_{\mathrm{src}\,e}$. By \dref{row-source} and \dref{row-target} the component of $\xi_e$ at $x$ is
+$\xi_{e,x}=R_j(b_x)\psi_{\mathrm{tgt}\,e}-\lambda_\mu R_j(k_\mu\adj{\hat v_x})\psi_{\mathrm{src}\,e}$. By (2) $R_j(g\,\adj{\hat v_p})$ vanishes on $F_w$ unless
+$\abs p=(w_j,w_{\sigma j})$. In $R_j(r_{\mu,x})J\psi=\sum_wR_j(r_{\mu,x})\psi_w$ the first part of $r_{\mu,x}$ therefore sees only the target words of the
+edges in $E_{j,\mu}$, and the second only their source words, each once. This gives
+\begin{equation*}
+ R_j(r_{\mu,x})J\psi=\sum_{e\in E_{j,\mu}}\xi_{e,x}.\tag{4}
+\end{equation*}
+The terms of this sum are orthogonal. For $\xi_{e,x}$ is a sum of vectors $(m\otimes v_o)h$ in which $\abs o$ consists of the letters of the
+edge $e$ outside the window, two different edges in $E_{j,\mu}$ have different letters there, and $\adj{v_o}v_{o'}=0$ for $o\ne o'$. For $N=2$ nothing lies
+outside the window, and $E_{j,\mu}$ has at most one element. The bonds $0$ and $1$ have the windows $(0,1)$ and $(1,0)$ and are treated one after the
+other, with different edges. Summing the squares over $x$, $\mu$ and $j$ we obtain, with $Y=\sum_{j,\mu,x}(\adj{r_{\mu,x}}r_{\mu,x})_{[j]}$,
+\[
+ \ip{J\psi}{YJ\psi}=\sum_{j,\mu,x}\norm{R_j(r_{\mu,x})J\psi}^2=\sum_e\norm{\xi_e}^2 ,
+\]
+the sum over all move edges. By \dref{clock-selector} the right side is $\ip\psi{(C-D)\psi}$, where $D$ is multiplication by the violation count. An operator on
+a complex Hilbert space is determined by its quadratic form, so $\adj JYJ=C-D$. The gates $\adj{r_{\mu,x}}r_{\mu,x}$ are letter gates, so (3) gives
+$YJ=J(C-D)$. With the violation gate, the selector gate $C_2$ (\dref{selector-gate}) satisfies $\sum_j(C_2)_{[j]}J=JC$.
+
+\emph{The hops.} The hop gate (\dref{hop-gate}) is $g_q=\sum\hat v_yk\,\adj{\hat v_x}$ over the payloads $x$ of $B^0_qR$ and $y$ of $RB^0_q$ with the same
+data, $k$ the unitary $b_q\otimes\funit\to\funit\otimes b_q$. By (2) $(g_q)_{[j]}$ vanishes on $F_w$ unless $w_j=B^0_q$ and $w_{\sigma j}=R$, that is,
+unless $e=(w,j,q)$ is a hop edge (\dref{hop-edge}). In this case it maps $F_w$ into the sector of the target word. The projection in
+\dref{sector-hop} then does nothing, and $h_e$ is the restriction of $(g_q)_{[j]}$ to $F_w$. Let $A=\sum_{j,q}p_q(g_q)_{[j]}$ and let $L=\sum_ep_{q_e}X_e$ be the sum of the
+block operators (\dref{block-operator}) of the $h_e$. Then $AJ=JL$. Hence $\adj J\adj AJ=\adj L$, and as the $\adj{g_q}$ are letter gates too, (3) gives
+$\adj AJ=J\adj L$. The hopping gate (\dref{sector-hopping-gate}) thus contributes $-(A+\adj A)J=-J(L+\adj L)$. For $N=2$ hops at the two bonds may join the
+same two words. They are different edges and occur separately on both sides.
+
+\emph{The program.} The program gate $Q_t$ (\dref{sector-program-gate}) maps letters $G_{q,N-1}$ to letters $G_{q,N-1}$ with other data and kills all other letters. So
+$B=\sum_t(Q_t)_{[t]}$ maps every $F_w$ into itself, $\kappa_w$ (\dref{sector-program}) is its restriction, and $BJ=J\bigoplus_w\kappa_w$.
+
+\emph{The Hamiltonian.} Let $c=2(1-Z_N^{-1})-s^{-1}$ (\dref{clock-norm}). Taking the arc operator is linear and unital, so by \dref{sector-hamiltonian},
+\dref{sector-cell-term} and \dref{sector-bond-term}, with the sums over $\upto N$,
+\[
+ H_z=s^{54}\Bigl(\sum_jP_j+\sum_j(C_2)_{[j]}\Bigr)+s^{20}\Bigl((2-s^{-1})\sum_jM_{[j]}-c+\sum_j(G_2)_{[j]}\Bigr)+B ,
+\]
+$G_2$ the hopping gate. Multiply by $J$ on the right. The $P_j$ drop out. The factor of $s^{20}$ becomes $J$ times the operator $(2-s^{-1})m(w)-c-(L+\adj L)$, and
+\[
+ (2-s^{-1})m(w)-c=2m(w)-\frac{m(w)-1}{N^2}-2(1-Z_N^{-1}).
+\]
+By \dref{mark-hopping} this operator is $G-2(1-Z_N^{-1})$. This proves \textbf{form}.
+
+\emph{Bounds.} The letters $B^0_q$ and $R$ have one register each, with an arbitrary entry. So for every $x$ there is exactly one $y$ with the same data, and
+different $x$ have different $y$. As the pairs of letters are orthonormal copies and $k$ is unitary, $\adj{g_q}g_q=\sum_x\hat v_x\adj{\hat v_x}$ is a projection $\Xi$, and
+$\one-\adj{g_q}g_q=\adj{(\one-\Xi)}(\one-\Xi)$. By \mref{all-puncture-lower-bound.arc_norm} $\norm{(g_q)_{[j]}}\le1$, and $h_e$ is a restriction of this operator.
+
+Let the $K_q$ be self-adjoint. The one-cell term is self-adjoint by \mref{sector-clock-local.terms}. It differs from $Q_t$ by a real combination of $\one$ and letter
+projections. So $\adj{Q_t}=Q_t$, hence $\adj B=B$, and its restrictions $\kappa_w$ are self-adjoint.
+
+Finally let $\norm{K_q}\le N$. On the letters $G_{q,N-1}$ with fixed $q$, the gate $Q_t$ is given by the matrix with the entries $(Z_N/\delta^2)\ip{Sd(y)}{K_qSd(x)}$, $S$ a
+unitary and $d(x)$ the basis vector of the data $x$. Different payloads have different data, so this is $(Z_N/\delta^2)$ times a compression of $\adj SK_qS$, and its
+norm is at most $(N^4+2N-1)N=N^5+2N^2-N\le2N^5=:c_0$, as $N^3\ge2$. For different $q$ the letters are orthogonal, and all of them have the object $\funit$. So the
+gates of this form multiply like the families of matrices. Let $A_q$ be the positive square root of $c_0^2-\adj{\Gamma_q}\Gamma_q$, with $\Gamma_q$ the matrix above, and let $g$ be
+the gate of the family $(A_q)_q$ plus $c_0(\one-\Xi')$, $\Xi'$ the projection onto the letters $G_{q,N-1}$. Then $c_0^2\one-\adj{Q_t}Q_t=\adj gg$, and
+\mref{all-puncture-lower-bound.arc_norm} gives $\norm{(Q_t)_{[t]}}\le2N^5$. The sum $B$ of $N$ such operators has norm at most $2N^6$. The $\kappa_w$ are its
+restrictions, and the norm of a block-diagonal operator (\dref{block-diagonal}) is the largest norm of a block.
