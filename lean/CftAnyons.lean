@@ -58,6 +58,7 @@ import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
 import CftAnyons.Defs.EnergyBand
+import CftAnyons.Defs.ExponentialMap
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
@@ -171,6 +172,7 @@ import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.Defs.UltralocalNet
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
