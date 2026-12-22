@@ -1,0 +1,159 @@
+id = "word-fibres"
+title = "Fibres of the cut code and window operators"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+lean_module = "CftAnyons.Results.Nets.WordFibres"
+prover = ""
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+For the gates that move and insert, and for the lifts. The operators T_c act on all N slots; a mask with missing or doubled labels gets the operator that the
+caller chooses (1 for gates, 0 for lifts). R1 for these gates is a condition on the mask, so it belongs in T_c. Any alphabet, finitely many labels, any n ≥ 1.
+Also in the file, not as an output: products of window operators.'''
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "placed-word"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "label-mask"
+
+[[input]]
+kind = "definition"
+ref = "placement-mask"
+
+[[input]]
+kind = "definition"
+ref = "slot-local"
+
+[[input]]
+kind = "definition"
+ref = "window-operator"
+
+[[input]]
+kind = "definition"
+ref = "run-operator"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power-basis"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "module"
+name = "run_action"
+ref = "run-operators.action"
+type = '''{ν β 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (B : HilbertBasis (ν → β) ℂ 𝒟) (A : Set ν) (w : ν → β) :
+    ∃ f : lp (fun _ : A → β ↦ ℂ) 2 →ₗᵢ[ℂ] 𝒟, (∀ u, f (lp.single 2 u 1) = B (fun j ↦ if h : j ∈ A then u ⟨j, h⟩ else w j)) ∧
+      ∀ (o : lp (fun _ : A → β ↦ ℂ) 2 →L[ℂ] lp (fun _ : A → β ↦ ℂ) 2) (ξ : lp (fun _ : A → β ↦ ℂ) 2), onRun B A o (f ξ) = f (o ξ)'''
+
+[[input]]
+kind = "module"
+name = "run_support"
+ref = "run-operators.support"
+type = '''{ν β 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (B : HilbertBasis (ν → β) ℂ 𝒟) (A : Set ν) (o : lp (fun _ : A → β ↦ ℂ) 2 →L[ℂ] lp (fun _ : A → β ↦ ℂ) 2) : IsBinSupportedOn B A (onRun B A o)'''
+
+[[input]]
+kind = "module"
+name = "run_unitary"
+ref = "run-operators.unitary"
+type = '''{ν β 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (B : HilbertBasis (ν → β) ℂ 𝒟) (A : Set ν) {o : lp (fun _ : A → β ↦ ℂ) 2 →L[ℂ] lp (fun _ : A → β ↦ ℂ) 2} (ho : o ∈ unitary _) : onRun B A o ∈ unitary (𝒟 →L[ℂ] 𝒟)'''
+
+[[input]]
+kind = "module"
+name = "run_norm"
+ref = "run-operators.norm"
+type = '''{ν β 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (B : HilbertBasis (ν → β) ℂ 𝒟) (A : Set ν) (o : lp (fun _ : A → β ↦ ℂ) 2 →L[ℂ] lp (fun _ : A → β ↦ ℂ) 2) : ‖onRun B A o‖ ≤ ‖o‖'''
+
+[[input]]
+kind = "module"
+name = "run_adjoint"
+ref = "run-operators.adjoint"
+type = '''{ν β 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] (B : HilbertBasis (ν → β) ℂ 𝒟) (A : Set ν) (o : lp (fun _ : A → β ↦ ℂ) 2 →L[ℂ] lp (fun _ : A → β ↦ ℂ) 2) : onRun B A (star o) = star (onRun B A o)'''
+
+[[output]]
+name = "orthogonal"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {x y : Fin N → ZMod n × Fin g} (h : x ≠ y) (ξ η : HilbertTensorPow H N) : ⟪wordFibre b B x ξ, wordFibre b B y η⟫_ℂ = 0'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $\iota_x\colon\HTensorPow{H}{N}\to\mathcal D$ be the encoding at the places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ \dref{word-fibre}. If $x\ne y$, then $\ip{\iota_x\xi}{\iota_y\eta}=0$ for all $\xi,\eta$.'''
+lean = "CftAnyons.inner_wordFibre"
+
+[[output]]
+name = "shift"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {S : 𝒟 →L[ℂ] 𝒟} (hS : IsBinShift B S) (x : Fin N → ZMod n × Fin g) (ξ : HilbertTensorPow H N) :
+    S (wordFibre b B x ξ) = wordFibre b B (fun l ↦ ((x l).1 + 1, (x l).2)) ξ'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $\iota_x\colon\HTensorPow{H}{N}\to\mathcal D$ be the encoding at the places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ \dref{word-fibre}. If $S$ is the shift of the bins \dref{bin-shift}, then $S\iota_x=\iota_{x'}$, where $x'$ is $x$ with every label moved by one bin at the same offset.'''
+lean = "CftAnyons.shift_wordFibre"
+
+[[output]]
+name = "action"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} (x : Fin N → ZMod n × Fin g)
+    (hT : IsSlotLocal (placeMask A x) (T (placeMask A x))) (ξ : HilbertTensorPow H N) :
+    windowOp b B j₀ T z (wordFibre b B x ξ) = wordFibre b B x (T (placeMask A x) ξ)'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $n\ge1$, $A\subseteq\Zmod{n}$, $T_c\in\BH{\HTensorPow{H}{N}}$ for every mask $c$ \dref{label-mask}, $z\in\CC$, and let $O$ be the window operator of $T$ and $z$ \dref{window-operator}. Let $\iota_x\colon\HTensorPow{H}{N}\to\mathcal D$ be the encoding at the places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ \dref{word-fibre}. Let $c$ be the mask of $x$ on $A$ \dref{placement-mask}. If $T_c$ is slot local for $c$ \dref{slot-local}, then $O\iota_x=\iota_xT_c$.'''
+lean = "CftAnyons.windowOp_wordFibre"
+
+[[output]]
+name = "support"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} : IsBinSupportedOn B A (windowOp b B j₀ T z)'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $n\ge1$, $A\subseteq\Zmod{n}$, $T_c\in\BH{\HTensorPow{H}{N}}$ for every mask $c$ \dref{label-mask}, $z\in\CC$, and let $O$ be the window operator of $T$ and $z$ \dref{window-operator}. Then $O$ is supported on $A$ \dref{bin-support}.'''
+lean = "CftAnyons.isBinSupportedOn_windowOp"
+
+[[output]]
+name = "unitary"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} (hT : ∀ c, T c ∈ unitary _)
+    (hl : ∀ c, IsSlotLocal c (T c)) (hz : ‖z‖ = 1) : windowOp b B j₀ T z ∈ unitary (𝒟 →L[ℂ] 𝒟)'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $n\ge1$, $A\subseteq\Zmod{n}$, $T_c\in\BH{\HTensorPow{H}{N}}$ for every mask $c$ \dref{label-mask}, $z\in\CC$, and let $O$ be the window operator of $T$ and $z$ \dref{window-operator}. If every $T_c$ is unitary and slot local for $c$ \dref{slot-local}, and $\abs{z}=1$, then $O$ is unitary.'''
+lean = "CftAnyons.windowOp_mem_unitary"
+
+[[output]]
+name = "norm"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} {M : ℝ} (hM : 0 ≤ M) (hT : ∀ c, ‖T c‖ ≤ M)
+    (hz : ‖z‖ ≤ M) : ‖windowOp b B j₀ T z‖ ≤ M'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $n\ge1$, $A\subseteq\Zmod{n}$, $T_c\in\BH{\HTensorPow{H}{N}}$ for every mask $c$ \dref{label-mask}, $z\in\CC$, and let $O$ be the window operator of $T$ and $z$ \dref{window-operator}. If $M\ge0$, $\norm{T_c}\le M$ for all $c$ and $\abs{z}\le M$, then $\norm{O}\le M$.'''
+lean = "CftAnyons.norm_windowOp_le"
+
+[[output]]
+name = "adjoint"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} :
+    star (windowOp b B j₀ T z) = windowOp b B j₀ (fun c ↦ star (T c)) (star z)'''
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $n\ge1$, $A\subseteq\Zmod{n}$, $T_c\in\BH{\HTensorPow{H}{N}}$ for every mask $c$ \dref{label-mask}, $z\in\CC$, and let $O$ be the window operator of $T$ and $z$ \dref{window-operator}. Then $\adj{O}$ is the window operator of $(\adj{T_c})_c$ and $\bar z$.'''
+lean = "CftAnyons.windowOp_star"
