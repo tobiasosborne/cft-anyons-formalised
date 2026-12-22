@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The only way to run lake or lean here. Every call runs in the systemd slice cftaf-lean.slice,
 # which caps total CPU and memory. Three pools of slots, so that no call waits in the wrong queue:
-#   workers        at most $CFTAF_SLOTS calls at once (default 6), the rest queue;
+#   workers        at most $CFTAF_SLOTS calls at once (default 10), the rest queue;
 #   CFTAF_ORCH=1   three slots for the short elaborations of orchestrators (statement checks);
 #   CFTAF_LOCKED=1 one slot for the holder of the landing lock, set by scripts/regmerge.sh. The lock is
 #                  exclusive, so the merge gate never queues, and it builds with more threads, because
@@ -26,7 +26,7 @@ for a in "$@"; do
   esac
 done
 export PATH="$HOME/.elan/bin:$PATH"
-SLOTS="${CFTAF_SLOTS:-6}"; POOL=slot; THREADS=2
+SLOTS="${CFTAF_SLOTS:-10}"; POOL=slot; THREADS=2
 if [ "${CFTAF_LOCKED:-0}" = 1 ]; then POOL=gate; SLOTS=1; THREADS=8
 elif [ "${CFTAF_ORCH:-0}" = 1 ]; then POOL=orch; SLOTS=3; fi
 DIR="$HOME/.cache/cftaf-lean/slots"; mkdir -p "$DIR"

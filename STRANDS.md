@@ -19,10 +19,12 @@ Rules for all strands.
 - **Waves of orchestrators (Tobias, 2026-12-21).** The advisor starts Opus orchestrators in waves. Each has one
   tranche and a number of worker slots, both named in its task, and it checks statements, merges and lands itself.
   This replaces the rule of two subagents for the whole project (2026-12-19) and the running without orchestrators.
-- **Quota (Tobias, 2026-12-22).** All subagents (orchestrators, provers, reviewers, Lean provers and auditors) are
-  Claude only — Claude Opus 5.6. Read `python3 scripts/pace.py` before every dispatch. Work up to pace; a small
-  overshoot is fine, stop only when well over pace (more than 3 points). No Gemini, Codex (Sol, Astra), Muse or Fable subagents. Opus may review Opus,
-  because Lean is the final reviewer. Upstream draws on the same Claude quota.
+- **Quota (Tobias, 2026-12-22, evening).** Claude has double quota and a reset in hand, to be used before Christmas. The weekly
+  pace is no limit. Read `python3 scripts/pace.py` before a dispatch and look at the used share only. Up to 90 per cent of the
+  week: go on. From 90: finish what runs, start only short work. From 97: no new worker, land and push what is complete, stop.
+  The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh; Sol may review.
+- **Crashes.** The machine went down on 2026-12-22. Every worker commits on its branch at least every half hour, also unfinished
+  work with a message that says so, and the orchestrator pushes the branch when a worker reports.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
@@ -395,6 +397,11 @@ dual such that every net with dynamics, rotation covariance, Haag duality, inner
 realised. The trivial net is the only net known in the library to satisfy the hypotheses. `reference-vacuum-copy` (99f5473),
 `tensor-slot-extension` and `transition-gate-rules` (88d14cd) are verified. Claude is at 98 per cent of the week: one worker each for clock
 and nets, stop at 99. After the reset at 17:00 both go on, up to 3 points over the new pace.
+
+18:01: the wave until Christmas starts (Tobias). Quota is no longer held to the weekly pace; the rule above has the thresholds.
+Eight Opus orchestrators with two slots each, plan in `briefs/wave-christmas.md`: words, law, vacuum, circuit (the cyclic vector code), star,
+hypotheses, examples, site. Lean runs in ten worker slots instead of six and up to 32 cores; the memory cap is unchanged (peak today 6.5 of
+38 GB). `cut-codes.toml` is split so that no file has two owners. Git now syncs loose objects to disk, because the crash left empty ones.
 
 12:10: work stopped (Tobias), everything in flight landed.
 - **Crash at 11:45.** The machine went down during a merge. Two automatic commits were lost and made again; no proof was lost.
