@@ -27,7 +27,7 @@ namespace Complex
 
 /-- For `‖ζ‖ < 1`, the norm of `Complex.log (1 + ζ)` is at most
 `‖ζ‖ / (1 - ‖ζ‖)`. -/
-theorem norm_log_one_add_le {ζ : ℂ} (hζ : ‖ζ‖ < 1) :
+theorem norm_log_one_add_le_div {ζ : ℂ} (hζ : ‖ζ‖ < 1) :
     ‖Complex.log (1 + ζ)‖ ≤ ‖ζ‖ / (1 - ‖ζ‖) := by
   have h1 : (0 : ℝ) < 1 - ‖ζ‖ := by linarith [norm_nonneg ζ]
   have hnorm : ∀ t ∈ Set.Icc (0 : ℝ) 1, ‖(t : ℂ) * ζ‖ ≤ ‖ζ‖ := by
