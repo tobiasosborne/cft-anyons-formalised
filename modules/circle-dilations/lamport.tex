@@ -3,6 +3,7 @@
 \texttt{dilation}. Let $a<u\le c\le v<b\le a+1$ be real. There are $F\colon\RR\times\RR\to\RR$, smooth, and
 $h_s\in\CircDiff$ \dref{circle-diffeo-group} for $0<s\le1$ such that $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$
 \dref{circle-turn-point} for all real $t$ and $F(s,\cdot)$ is strictly increasing for $0<s\le1$;
+$F(s,t+1)=F(s,t)+1$ for all real $s,t$;
 $F(s,t)=c+s(t-c)$ for $t\in[u,v]$ and $F(s,t)=t$ for $t\in[b,a+1]$, for every real $s$; $h_1=1$; and for
 $0<s\le1$ the closure of $\{p : h_sp\ne p\}$ lies in $\{\TurnPt{t} : a<t<b\}$.
 
@@ -15,11 +16,11 @@ $\TurnArc{a}{b}$ is $\TurnArc{b}{a+1}$.
 
 \par\texttt{left\_extension}. There is $g\in\CircDiff$ with
 $g\,\TurnArc{-1/4}{-1/128}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ such that the closure of $\{p : gp\ne p\}$ lies in
-$\TurnArc{-1/128}{7/8}$. That arc is disjoint from $\TurnArc{-1/8}{-1/128}$.
+$\TurnArc{-1/128}{7/8}$.
 
 \par\texttt{right\_extension}. There is $g\in\CircDiff$ with
 $g\,\TurnArc{1/128}{1/4}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ such that the closure of $\{p : gp\ne p\}$ lies in
-$\TurnArc{-7/8}{1/128}$. That arc is disjoint from $\TurnArc{1/128}{1/8}$.
+$\TurnArc{-7/8}{1/128}$.
 \end{statement}
 
 \begin{proof}
@@ -94,32 +95,25 @@ $\{\TurnPt{t} : a<t<b\}$.
 contradiction. So $t\in[a',b']$. The set $\{\TurnPt{t} : a'\le t\le b'\}$ is the continuous image of a compact interval,
 hence closed, and contains the closure. Finally $a<a'$ and $b'<b$.
 
-\step{1}{12} \texttt{dilation} holds, with the additional property $F(s,t+1)=F(s,t)+1$ for all real $s,t$.
+\step{1}{12} \texttt{dilation} holds.
 \pf Steps 7, 8, 9, 10 and 11.
 
-\step{1}{13} \texttt{left\_extension} holds, except for its last sentence.
+\step{1}{13} \texttt{left\_extension} holds.
 \pf Take step 12 with $a=-1/128$, $u=-1/256$, $c=0$, $v=3/4$, $b=7/8$, where $b\le a+1=127/128$, and let $g=h_s$,
 $f=F(s,\cdot)$ with $s=1/96$. The closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-1/128}{7/8}$. By step 2,
 $\TurnArc{-1/4}{-1/128}=\TurnArc{3/4}{127/128}$. Here $f(3/4)=\frac1{96}\cdot\frac34=\frac1{128}$ since $3/4\in[u,v]$, and
 $f(127/128)=127/128$ since $127/128\in[b,a+1]$. As $127/128<1/128+1$, step 3 gives
 $g\,\TurnArc{-1/4}{-1/128}=\TurnArc{1/128}{127/128}$. This is $\NetArcCompl{\TurnArc{-1/128}{1/128}}$ by step 4.
 
-\step{1}{14} \texttt{right\_extension} holds, except for its last sentence.
+\step{1}{14} \texttt{right\_extension} holds.
 \pf Take step 12 with $a=-7/8$, $u=-3/4$, $c=0$, $v=1/256$, $b=1/128$, where $b\le a+1=1/8$, and let $g=h_s$,
 $f=F(s,\cdot)$ with $s=1/96$. The closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-7/8}{1/128}$. Here $f(1/128)=1/128$ since
 $1/128\in[b,a+1]$, and $f(1/4)=f(-3/4)+1=-\frac1{96}\cdot\frac34+1=\frac{127}{128}$ since $-3/4\in[u,v]$. Step 3 gives
 $g\,\TurnArc{1/128}{1/4}=\TurnArc{1/128}{127/128}$. This is $\NetArcCompl{\TurnArc{-1/128}{1/128}}$ by step 4.
 
-\step{1}{15} $\TurnArc{-1/128}{7/8}$ is disjoint from $\TurnArc{-1/8}{-1/128}$, and $\TurnArc{-7/8}{1/128}$ is disjoint from
-$\TurnArc{1/128}{1/8}$.
-\pf By step 2, $\TurnArc{-1/8}{-1/128}=\TurnArc{7/8}{127/128}$. The intervals $(-1/128,7/8)$ and $(7/8,127/128)$ are disjoint
-and lie in $[-1/128,127/128)$. The intervals $(-7/8,1/128)$ and $(1/128,1/8)$ are disjoint and lie in $[-7/8,1/8)$. Use
-injectivity from step 1.
-
-\qedstep{1} \pf The outputs are steps 12, 3 and 4, steps 13 and 15, and steps 14 and 15.
+\qedstep{1} \pf The outputs are steps 12, 3, 4, 13 and 14.
 \end{proof}
 
 \begin{remark}
-The family $h_s$ is linear in $s$ at the level of lifts and is not a one-parameter group. The disjointness of step 15 is part
-of the statement but not of the Lean types of the two extensions.
+The family $h_s$ is linear in $s$ at the level of lifts and is not a one-parameter group.
 \end{remark}

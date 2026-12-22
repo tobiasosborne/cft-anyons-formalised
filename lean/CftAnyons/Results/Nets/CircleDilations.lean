@@ -90,8 +90,10 @@ private theorem exists_circleDiffeo_of_lift {f : ℝ → ℝ} (hf : ContDiff ℝ
   obtain ⟨t, ht, htp⟩ := Circle.closure_ne_subset_image_Icc hg hid hp
   exact ⟨t, ht, netCayley.symm_apply_eq.2 htp⟩
 
-/-- The dilations of `exists_circleDiffeo_dilation`, with the periodicity of the lifts. -/
-private theorem exists_dilation_add_one {a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v)
+/-- **Dilations of an arc.** For `a < u ≤ c ≤ v < b ≤ a + 1` there is a smooth family of circle
+diffeomorphisms whose lifts multiply the distance from `c` by `s` on `[u, v]` and which move only
+points over a compact part of `(a, b)`. `module: circle-dilations.dilation` -/
+theorem exists_circleDiffeo_dilation {a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v)
     (hvb : v < b) (hba : b ≤ a + 1) :
     ∃ (F : ℝ → ℝ → ℝ) (h : Ioc (0 : ℝ) 1 → circleDiffeoGroup),
       (∀ s t, F s (t + 1) = F s t + 1) ∧
@@ -116,22 +118,6 @@ private theorem exists_dilation_add_one {a u c v b : ℝ} (hau : a < u) (huc : u
   rw [hh, hs, hone]
   rfl
 
-/-- **Dilations of an arc.** For `a < u ≤ c ≤ v < b ≤ a + 1` there is a smooth family of circle
-diffeomorphisms whose lifts multiply the distance from `c` by `s` on `[u, v]` and which move only
-points over a compact part of `(a, b)`. `module: circle-dilations.dilation` -/
-theorem exists_circleDiffeo_dilation {a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v)
-    (hvb : v < b) (hba : b ≤ a + 1) :
-    ∃ (F : ℝ → ℝ → ℝ) (h : Ioc (0 : ℝ) 1 → circleDiffeoGroup),
-      ContDiff ℝ ∞ (fun p : ℝ × ℝ ↦ F p.1 p.2) ∧
-      (∀ (s : Ioc (0 : ℝ) 1) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) ∧
-      (∀ s : Ioc (0 : ℝ) 1, StrictMono (F s)) ∧
-      (∀ s, ∀ t ∈ Icc u v, F s t = c + s * (t - c)) ∧
-      (∀ s, ∀ t ∈ Icc b (a + 1), F s t = t) ∧
-      (∀ s : Ioc (0 : ℝ) 1, s.val = 1 → h s = 1) ∧
-      ∀ s : Ioc (0 : ℝ) 1, closure {p | (h s).val p ≠ p} ⊆ circleTurnPoint '' Ioo a b := by
-  obtain ⟨F, h, -, H⟩ := exists_dilation_add_one hau huc hcv hvb hba
-  exact ⟨F, h, H⟩
-
 /-- A diffeomorphism supported in the arc `(-1/128, 7/8)` that extends the left shoulder
 `(-1/4, -1/128)` to the complement of the middle arc.
 `module: circle-dilations.left_extension` -/
@@ -142,7 +128,7 @@ theorem exists_circleDiffeo_left_extension :
       closure {p | g.val p ≠ p} ⊆
         (ProperArc.ofTurnIoo (-(1 / 128)) (7 / 8) (by norm_num) (by norm_num) :
           Set (OnePoint ℝ)) := by
-  obtain ⟨F, h, -, hF, hh, hm, hdil, hid, -, hsupp⟩ := exists_dilation_add_one
+  obtain ⟨F, h, -, hF, hh, hm, hdil, hid, -, hsupp⟩ := exists_circleDiffeo_dilation
     (a := -(1 / 128)) (u := -(1 / 256)) (c := 0) (v := 3 / 4) (b := 7 / 8)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   let s : Ioc (0 : ℝ) 1 := ⟨1 / 96, by norm_num, by norm_num⟩
@@ -165,7 +151,7 @@ theorem exists_circleDiffeo_right_extension :
       closure {p | g.val p ≠ p} ⊆
         (ProperArc.ofTurnIoo (-(7 / 8)) (1 / 128) (by norm_num) (by norm_num) :
           Set (OnePoint ℝ)) := by
-  obtain ⟨F, h, hadd, hF, hh, hm, hdil, hid, -, hsupp⟩ := exists_dilation_add_one
+  obtain ⟨F, h, hadd, hF, hh, hm, hdil, hid, -, hsupp⟩ := exists_circleDiffeo_dilation
     (a := -(7 / 8)) (u := -(3 / 4)) (c := 0) (v := 1 / 256) (b := 1 / 128)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   let s : Ioc (0 : ℝ) 1 := ⟨1 / 96, by norm_num, by norm_num⟩
