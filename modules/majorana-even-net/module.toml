@@ -2,13 +2,14 @@ id = "majorana-even-net"
 title = "The even part of the real free fermion on the circle is a local Möbius-covariant net"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "666d7208bf61759ed1afc6164d9b134cf6bb2d3c0b32bbc0a51e906f678caea7"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaEvenNet"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M10. By ruling 1 of the brief we say
 "even part of the real free fermion" and do not claim that this is the Virasoro net at c = 1/2.
 Form. (c, Ω) is any Fock representation of ℓ²(ℕ) and j any even part; both exist by fock-representation-exists.exists and fock-representation-rules.even_part. Later modules use only the equation for the
@@ -147,6 +148,16 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
     j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "even_mono"
+ref = "even-algebra-rules.mono"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (j : H →ₗᵢ[ℂ] F) {V W : Set h}
+    (hVW : V ⊆ closure (Submodule.span ℝ W : Set h)) : evenAlgebra c j V ≤ evenAlgebra c j W'''
 
 [[input]]
 kind = "module"
