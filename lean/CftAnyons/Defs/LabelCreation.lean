@@ -65,7 +65,8 @@ private def putLabel {ι J : Type*} {n g : ℕ} {A : Set (ZMod n)} (t : ι) (j�
   fun j ↦ Function.update (u j) t (if j = y.1 then some (y.2, j₀) else none)
 
 private theorem putLabel_eq {ι J : Type*} {n g : ℕ} {A : Set (ZMod n)} {t : ι} {j₀ : J}
-    {y y' : A × Fin g} {u u' : A → CutLetter ι g J} (hu : ∀ j, u j t = none) (hu' : ∀ j, u' j t = none)
+    {y y' : A × Fin g} {u u' : A → CutLetter ι g J} (hu : ∀ j, u j t = none)
+    (hu' : ∀ j, u' j t = none)
     (h : putLabel t j₀ y u = putLabel t j₀ y' u') : u = u' ∧ y = y' := by
   constructor
   · funext j l
@@ -140,8 +141,8 @@ private theorem exists_creation :
 
 /-- Creation of the label `t` in the words on `A`. If `t` is absent from the word `u` and the
 amplitudes `a u` have total square one, then `u` is exchanged with the superposition of the words
-with `t` written at the place `y` with the letter `j₀`. On the orthogonal complement of all these vectors
-the operator is the identity. In the code the amplitudes are those of `pairAmplitude` with a
+with `t` written at the place `y` with the letter `j₀`. On the orthogonal complement of all these
+vectors the operator is the identity. In the code the amplitudes are those of `pairAmplitude` with a
 relation that contains (R1) and (R2); without them the gate is wrong. `db: label-creation` -/
 @[no_expose] def createOp : 𝒟 →L[ℂ] 𝒟 := onRun B A (exists_creation t j₀ a).choose
 
@@ -174,8 +175,8 @@ example : createOp B t j₀ (fun (_ : A → CutLetter ι g J) _ ↦ 0) = 1 := by
   rw [h, hG, onRun_one]
 
 open Classical in
-/-- Example: if the only amplitude is one at the place `y₀`, a word without `t` becomes the word with
-`t` at `y₀`. -/
+/-- Example: if the only amplitude is one at the place `y₀`, a word without `t` becomes the word
+with `t` at `y₀`. -/
 example (y₀ : A × Fin g) (u : A → CutLetter ι g J) (hu : ∀ j, u j t = none) :
     ∃ G, createOp B t j₀ (fun (_ : A → CutLetter ι g J) y ↦ if y = y₀ then 1 else 0) =
         onRun B A G ∧
