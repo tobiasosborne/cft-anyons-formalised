@@ -1,0 +1,210 @@
+id = "sector-exterior-comparison"
+title = "The explicit code of a sector has the exterior comparison with the code of the vacuum"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorExteriorComparison"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = ""
+notes = '''briefs/l68.md §2.3 and condition 1 of the advisor. The operators O_k are averages over the position x_0 of the first cut of the unitaries P_k(x) of charge-gates, read on the bins near x_0, and the limits are W = ∫ φ(w) U'(w) V* R(-w) dw.'''
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector"
+
+[[input]]
+kind = "definition"
+ref = "cut-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-cut-code"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-gates"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "exterior-limit"
+
+[[input]]
+kind = "definition"
+ref = "exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "placement-mask"
+
+[[input]]
+kind = "definition"
+ref = "short-arc"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "module"
+name = "charge"
+ref = "charge-gates.exists"
+type = '''MovingVacuumData.exists_charge_gates'''
+
+[[input]]
+kind = "module"
+name = "gaps"
+ref = "grid-cut-law.gaps"
+type = '''exists_lift_of_cutLaw_ne_zero'''
+
+[[input]]
+kind = "module"
+name = "normalised"
+ref = "grid-cut-law.normalised"
+type = '''sum_cutLaw_sq'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "moving-sector.vacuum"
+type = '''MovingSectorData.movingSector_vacuumSector'''
+
+[[input]]
+kind = "module"
+name = "collar"
+ref = "run-collar.exists"
+type = '''ProperArc.CompactlyInside.eventually_exists_cellArc'''
+
+[[input]]
+kind = "module"
+name = "window"
+ref = "window-lifts.exists"
+type = '''exists_window_lifts'''
+
+[[input]]
+kind = "module"
+name = "orthogonal"
+ref = "word-fibres.orthogonal"
+type = '''inner_wordFibre'''
+
+[[output]]
+name = "codes"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {D : MovingVacuumData A R}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (E : MovingSectorData D π)
+    (hm : 18 ≤ D.m) (hq : D.q = D.m) (hξ : ∀ i, D.ξ i = (i.val : ℝ) / D.m)
+    {u : unitary (H →L[ℂ] H)} {V : K ≃ₗᵢ[ℂ] H}
+    (hJ : ∀ ξ, E.J ξ = HilbertTensorPow.place 0 (u : H →L[ℂ] H) (D.J (V ξ)))
+    (hV : ∀ I : ProperArc, (∀ t, 0 < t → t < nextCut D.ξ 0 → circleTurnPoint t ∉ I) →
+      ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ))
+    {n g : ℕ → ℕ} [∀ k, NeZero (n k)] (hn : ∀ k, n k = 8 * 2 ^ k)
+    (hg : ∀ k, 0 < g k ∧ 64 * D.q * 4 ^ k ∣ n k * g k) {J : Type*} (b : HilbertBasis J ℂ H)
+    {𝒟 : ℕ → Type*} [∀ k, NormedAddCommGroup (𝒟 k)] [∀ k, InnerProductSpace ℂ (𝒟 k)]
+    [∀ k, CompleteSpace (𝒟 k)]
+    (B : ∀ k, HilbertBasis (ZMod (n k) → CutLetter (Fin (cutCount D.m k)) (g k) J) ℂ (𝒟 k))
+    {ℓ : ℝ} (hℓ : ℓ + 13 / D.m < 1) :
+    A.HasExteriorComparison π B (fun k ↦ D.cutCode k b (B k)) (fun k ↦ E.cutCode k b (B k)) ℓ'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data} with $m\ge18$, $q=m$, the reference cuts $\xi_i=i/m$ and the vacuum isometry $J_*$. Let $\pi_I\colon\BH{H}\to\BH{K}$ be maps for all proper arcs $I$ and let data of a moving sector for $\pi$ with isometry $J_\pi$ be given \dref{moving-sector-data}. Let $u$ be a unitary on $H$ and $V\colon K\to H$ a unitary with $J_\pi=\Place{0}{u}\,J_*\,V$ \dref{tensor-place} and with $V\pi_I(a)=aV$ for every proper arc $I$ that contains no $\TurnPt{t}$ with $0<t<\NextCut{\xi}{0}$ \dref{circle-turn-point}, \dref{next-cut} and every $a\in A(I)$. Let $n_k=8\cdot2^k$, $g_k\ge1$ with $64q4^k\mid n_kg_k$, $b$ a Hilbert basis of $H$, and for every $k$ let $B_k$ be a Hilbert basis of a Hilbert space $E_k$ indexed by the words of $n_k$ bins in the letters for $N_k$, $g_k$ and $b$ \dref{cut-letter}. Let $\ell\in\RR$ with $\ell+13/m<1$. Then the codes of the sector for $b$ and $B_k$ \dref{sector-cut-code} have the exterior comparison with the codes of the cuts for $b$ and $B_k$ \dref{cut-code} up to $\ell$ for the bases $B_k$ \dref{exterior-comparison}.'''
+lean = "CftAnyons.MovingSectorData.hasExteriorComparison"

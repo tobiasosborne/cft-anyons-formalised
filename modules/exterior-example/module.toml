@@ -1,0 +1,57 @@
+id = "exterior-example"
+title = "The code of the vacuum has the exterior comparison with itself"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "9a5c7c3b7a43b9a03ca3a1112e815c7edf1ba9f4838caa423a29512794294ab3"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Nets.ExteriorExample"
+prover = "Claude Opus 5.6"
+reviewer = ""
+review_waived = "modules/sector-definitions/review-2.md @ 221a4bde"
+notes = '''First example for exterior-comparison and tower-exterior-comparison, for arcs of every length. The statement and its Lean proof were read by GPT-6.2 Sol in modules/sector-definitions/review-2.md §4 (accept); that reading covers the statement and the argument, so the Lamport text has no second review. For the encodings of a finite spin tower the hypothesis on T is T_k†T_k = P_k → 1 strongly.'''
+
+[[input]]
+kind = "definition"
+ref = "exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "exterior-limit"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[output]]
+name = "vacuum"
+type = '''(A : CircleNet H)
+    {n : ℕ → ℕ} [∀ k, NeZero (n k)] (hn : Tendsto n atTop atTop) {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)] [∀ k, CompleteSpace (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T : ∀ k, H →L[ℂ] E k)
+    (hT : ∀ ξ η, Tendsto (fun k ↦ ⟪T k η, T k ξ⟫_ℂ) atTop (𝓝 ⟪η, ξ⟫_ℂ)) (ℓ : ℝ) :
+    A.HasExteriorComparison (fun _ a ↦ a) b T T ℓ'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $n_k\to\infty$, $E_k$ Hilbert spaces with orthonormal bases indexed by the words with one letter per bin of $\Zmod{n_k}$, and $T_k\colon H\to E_k$ bounded operators with $\ip{T_k\eta}{T_k\xi}\to\ip\eta\xi$ for all $\xi,\eta\in H$. Then, for $\pi_I(a)=a$ and every $\ell\in\RR$, $(T_k)$ has the exterior comparison with itself up to $\ell$ \dref{exterior-comparison}.'''
+lean = "CftAnyons.CircleNet.hasExteriorComparison_vacuum"
