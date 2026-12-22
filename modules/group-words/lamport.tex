@@ -1,0 +1,154 @@
+\modulehead{group-words}{Words of groups: regrouping and insertion of vacancies}
+\begin{statement}
+Let $\cat C$ be a monoidal category and $Y$ an object.
+
+\textbf{letters.} For a family $b_x\colon\funit\to X$ and a word $w$ of $M\ge0$ indices, the word (\dref{unit-word}) of the maps $b_{w_0},\dots,b_{w_{M-1}}$, with the maps themselves as letters, is the word $w$ of the family $b$.
+
+\textbf{append.} Let $k+n=K$ and $t\in\NN$, let $u$ be $k$ maps and $r$ be $n$ maps $\funit\to Y^{\otimes t}$. The tensor product of their regrouped words (\dref{block-power-iso}), precomposed with $\lambda_{\funit}^{-1}$ and read on $Kt=kt+nt$ sites through \dref{tensor-power-iso}, is the regrouped word of the concatenation $ur$.
+
+\textbf{regroup.} Let $s,a,n\in\NN$ and $h_{p,x}\colon\funit\to Y^{\otimes s}$ for $p<n$ and $x<a$. The regrouped word of the $n$ regrouped words $h_{p,0}\cdots h_{p,a-1}$ is, up to the identification $n(as)=(na)s$, the regrouped word of the $na$ maps $h_{p,x}$ in lexicographic order: the letter number $i<na$ is $h_{\lfloor i/a\rfloor,\,i\bmod a}$.
+
+\textbf{insertion.} Let $i\colon\funit\to Y$, let $u$ be a slot word with $c$ letters, $t$ of them coarse, and let $h_p\colon\funit\to Y^{\otimes t}$ for $p<n$. Inserting $i$ at the detail slots of the $n$-fold repetition of $u$ (\dref{detail-insertion}) into the regrouped word of $h_0,\dots,h_{n-1}$ gives the regrouped word of $\dins{u}h_0,\dots,\dins{u}h_{n-1}$, up to the identifications of $nt$ and $nc$ with the number of coarse letters and the length of the repetition.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. Let $A_m=Y^{\otimes m}$ (\dref{tensor-power}), let
+$\alpha$ be the associator $(P\otimes Q)\otimes R\to P\otimes(Q\otimes R)$, $\lambda$ the left
+unitor and $\delta=\lambda_{\funit}^{-1}\colon\funit\to\funit\otimes\funit$. Let
+$r_{m,n}\colon A_m\otimes A_n\to A_{m+n}$ be the regrouping of \dref{tensor-power-iso} and
+$g_{t,n}\colon A_t^{\otimes n}\to A_{nt}$ that of \dref{block-power-iso}. For a list
+$h=(h_0,\dots,h_{n-1})$ of maps $\funit\to A_t$ let $\langle h\rangle\colon\funit\to A_{nt}$
+be the regrouped word, $g_{t,n}$ after the word of $h$. Let $h'=(h_1,\dots,h_{n-1})$ be the
+list without its first map, for $n\ge1$. Letters of slot words are $\texttt{c}$ (coarse,
+\texttt{true} in Lean) and $\texttt{d}$ (detail, \texttt{false}).
+
+For equal exponents $m=m'$ the objects $A_m$ and $A_{m'}$ are equal, and
+$\tau\colon A_m\to A_{m'}$ is the identity, \texttt{eqToHom} in Lean.
+
+\step{1}{1} Let $q=q'$, $f\colon\funit\to A_p$ and $f'\colon\funit\to A_q$. Then
+$r_{p,q'}(f\otimes\tau f')=\tau\,r_{p,q}(f\otimes f')$.
+\pf Substitute $q'=q$. Then both $\tau$ are identities. By this step the maps $\tau$ can be
+collected at the end of a composite, and they are not written from here on.
+
+\step{1}{2} \textbf{letters} holds.
+\pf Induction on $M$ by the recursion of \dref{unit-word}. For $M=0$ both words are
+$\one_{\funit}$. For $M+1$ both are $(b_{w_0}\otimes\,\cdot\,)\delta$ applied to the word of
+the last $M$ letters, and these words agree by induction.
+
+\step{1}{3} For $n=0$, $\langle h\rangle=\one_{\funit}$. For a list $h$ of $n+1$ maps,
+$\langle h\rangle=r_{t,nt}(h_0\otimes\langle h'\rangle)\delta$.
+\pf For $n=0$ the word is $\one_{\funit}$ by \dref{unit-word} and $g_{t,0}=\one_{\funit}$ by
+\dref{block-power-iso}. For $n+1$ let $e$ be the word of $h'$. By the same definitions
+$\langle h\rangle=r_{t,nt}(\one\otimes g_{t,n})(h_0\otimes e)\delta
+=r_{t,nt}(h_0\otimes g_{t,n}e)\delta$.
+
+\step{1}{4} For $i,j,l\in\NN$: $r_{i+j,l}(r_{i,j}\otimes\one)=r_{i,j+l}(\one\otimes r_{j,l})\,\alpha$.
+\pf Induction on $i$ with $r_{0,n}=\lambda$ and $r_{i+1,n}=(\one_Y\otimes r_{i,n})\alpha$ of
+\dref{tensor-power-iso}. For $i=0$ the coherence $\lambda_{A_j}\otimes\one=\lambda_{A_j\otimes A_l}\alpha$
+and naturality of $\lambda$ give
+$r_{j,l}(\lambda_{A_j}\otimes\one)=r_{j,l}\lambda_{A_j\otimes A_l}\alpha=\lambda_{A_{j+l}}(\one\otimes r_{j,l})\alpha$.
+For $i+1$, naturality of $\alpha$, the induction hypothesis and the pentagon for
+$Y,A_i,A_j,A_l$ give
+\begin{align*}
+  r_{i+1+j,l}(r_{i+1,j}\otimes\one)
+  &=(\one_Y\otimes r_{i+j,l})\,\alpha\,((\one_Y\otimes r_{i,j})\alpha\otimes\one)
+   =(\one_Y\otimes r_{i+j,l}(r_{i,j}\otimes\one))\,\alpha(\alpha\otimes\one)\\
+  &=(\one_Y\otimes r_{i,j+l})(\one_Y\otimes(\one\otimes r_{j,l}))(\one_Y\otimes\alpha)\,\alpha(\alpha\otimes\one)\\
+  &=(\one_Y\otimes r_{i,j+l})(\one_Y\otimes(\one\otimes r_{j,l}))\,\alpha\alpha
+   =r_{i+1,j+l}(\one\otimes r_{j,l})\alpha .
+\end{align*}
+
+\step{1}{5} $\alpha(\delta\otimes\one_{\funit})\delta=(\one_{\funit}\otimes\delta)\delta$ as maps
+$\funit\to\funit\otimes(\funit\otimes\funit)$.
+\pf Compose both sides with the isomorphism $\one_{\funit}\otimes\lambda_{\funit}$. The right
+side becomes $\delta$. By the triangle identity $(\one\otimes\lambda_{\funit})\alpha=\rho_{\funit}\otimes\one$,
+with the right unitor $\rho_{\funit}=\lambda_{\funit}=\delta^{-1}$, the left side becomes $\delta$ as well.
+
+\step{1}{6} \textbf{append} holds: $r_{kt,nt}(\langle u\rangle\otimes\langle r\rangle)\delta=\langle ur\rangle$.
+\pf Induction on $k$, for all $n$, $K$ and $r$. For $k=0$, $ur=r$, $\langle u\rangle=\one_{\funit}$ by
+$\langle1\rangle3$ and $r_{0,nt}=\lambda$, so the left side is
+$\lambda(\one\otimes\langle r\rangle)\delta=\langle r\rangle\lambda_{\funit}\delta=\langle r\rangle$. For
+$k+1$ the first map of $ur$ is $u_0$, and $ur$ without it is $u'r$. By $\langle1\rangle3$,
+$\langle1\rangle4$ for $i=t$, $j=kt$, $l=nt$, naturality of $\alpha$, $\langle1\rangle5$ and
+the induction hypothesis,
+\begin{align*}
+  r_{(k+1)t,nt}(\langle u\rangle\otimes\langle r\rangle)\delta
+  &=r_{t+kt,nt}(r_{t,kt}\otimes\one)\bigl((u_0\otimes\langle u'\rangle)\otimes\langle r\rangle\bigr)(\delta\otimes\one)\delta\\
+  &=r_{t,kt+nt}(\one\otimes r_{kt,nt})\bigl(u_0\otimes(\langle u'\rangle\otimes\langle r\rangle)\bigr)\alpha(\delta\otimes\one)\delta\\
+  &=r_{t,kt+nt}\bigl(u_0\otimes r_{kt,nt}(\langle u'\rangle\otimes\langle r\rangle)\delta\bigr)\delta
+   =r_{t,kt+nt}(u_0\otimes\langle u'r\rangle)\delta=\langle ur\rangle .
+\end{align*}
+
+\step{1}{7} Let $h_{p,x}$ be given for $p<n+1$ and $x<a$. The list of the $(n+1)a$ maps
+$h_{\lfloor i/a\rfloor,\,i\bmod a}$ is the concatenation of $(h_{0,x})_{x<a}$ and of the list of the
+$na$ maps $h_{\lfloor i/a\rfloor+1,\,i\bmod a}$.
+\pf For $i<a$, $\lfloor i/a\rfloor=0$ and $i\bmod a=i$. An index $i\ge a$ exists only for
+$a\ge1$. With $i=a+i'$, $\lfloor i/a\rfloor=\lfloor i'/a\rfloor+1$ and $i\bmod a=i'\bmod a$.
+For $a=0$ all lists are empty.
+
+\step{1}{8} \textbf{regroup} holds.
+\pf Induction on $n$, for all families $h$. For $n=0$ both sides are regrouped empty words,
+$\one_{\funit}$ by $\langle1\rangle3$, since $0\cdot a=0$. For $n+1$ let $H_p=\langle(h_{p,x})_x\rangle$,
+and let $e$ be the list of the $na$ maps $h_{\lfloor i/a\rfloor+1,\,i\bmod a}$. By
+$\langle1\rangle3$ with blocks of $as$ sites, the induction hypothesis for the family
+$h_{p+1,x}$ and $\langle1\rangle1$, $\langle1\rangle6$ with blocks of $s$ sites, and
+$\langle1\rangle7$,
+\[
+  \langle(H_p)_{p<n+1}\rangle=r_{as,n(as)}\bigl(H_0\otimes\langle(H_{p+1})_{p<n}\rangle\bigr)\delta
+  =r_{as,(na)s}(H_0\otimes\langle e\rangle)\delta
+  =\langle(h_{\lfloor i/a\rfloor,\,i\bmod a})_{i<(n+1)a}\rangle .
+\]
+
+\step{1}{9} Let $u,w$ be slot words with $c,c'$ letters, $t,t'$ of them coarse. Then $uw$ has
+$c+c'$ letters, $t+t'$ of them coarse, and
+$\dins{uw}\,r_{t,t'}=r_{c,c'}(\dins{u}\otimes\dins{w})$ as maps $A_t\otimes A_{t'}\to A_{c+c'}$.
+\pf Length and number of coarse letters are additive. The equation is proved by induction on
+$u$ with the recursion of \dref{detail-insertion-raw}. The next three substeps are the cases.
+
+\step{2}{1} The equation holds for the empty word $u$.
+\pf $\dins{u}=\one_{\funit}$ and both regroupings are left unitors, so the claim is
+$\dins{w}\lambda=\lambda(\one\otimes\dins{w})$, naturality of $\lambda$.
+
+\step{2}{2} If the equation holds for $u$, it holds for $\texttt{c}u$.
+\pf $\dins{\texttt{c}u}=\one_Y\otimes\dins{u}$ and $\dins{\texttt{c}uw}=\one_Y\otimes\dins{uw}$. By
+\dref{tensor-power-iso}, the hypothesis and naturality of $\alpha$,
+\[
+  \dins{\texttt{c}uw}\,r_{t+1,t'}=(\one_Y\otimes\dins{uw}r_{t,t'})\alpha
+  =(\one_Y\otimes r_{c,c'})\,\alpha\,\bigl((\one_Y\otimes\dins{u})\otimes\dins{w}\bigr)
+  =r_{c+1,c'}(\dins{\texttt{c}u}\otimes\dins{w}).
+\]
+
+\step{2}{3} If the equation holds for $u$, it holds for $\texttt{d}u$.
+\pf $\dins{\texttt{d}u}=(i\otimes\dins{u})\lambda_{A_t}^{-1}$ and
+$\dins{\texttt{d}uw}=(i\otimes\dins{uw})\lambda_{A_{t+t'}}^{-1}$. The numbers of coarse letters are $t$
+and $t+t'$. By naturality of $\lambda$ and the hypothesis
+\[
+  \dins{\texttt{d}uw}\,r_{t,t'}=(i\otimes\dins{uw}r_{t,t'})\lambda_{A_t\otimes A_{t'}}^{-1}
+  =(\one_Y\otimes r_{c,c'})\bigl(i\otimes(\dins{u}\otimes\dins{w})\bigr)\lambda_{A_t\otimes A_{t'}}^{-1}.
+\]
+By coherence $\lambda_{A_t\otimes A_{t'}}^{-1}=\alpha(\lambda_{A_t}^{-1}\otimes\one)$, and by naturality
+of $\alpha$ the right side is
+$(\one_Y\otimes r_{c,c'})\,\alpha\,\bigl((i\otimes\dins{u})\lambda_{A_t}^{-1}\otimes\dins{w}\bigr)
+=r_{c+1,c'}(\dins{\texttt{d}u}\otimes\dins{w})$.
+
+\qedstep{2} \pf Steps $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$ are the
+base and the two cases of the induction. The transports of \dref{detail-insertion} are the maps $\tau$.
+
+\step{1}{10} \textbf{insertion} holds.
+\pf Let $u^n$ be the $n$-fold repetition. It has $nc$ letters, $nt$ of them coarse, by
+$\langle1\rangle9$. The claim is $\dins{u^n}\langle h\rangle=\langle(\dins{u}h_p)_p\rangle$. Induction
+on $n$. For $n=0$ the word $u^0$ is empty, so $\dins{u^0}=\one_{\funit}$, and both sides are
+$\one_{\funit}$ by $\langle1\rangle3$. For $n+1$, $u^{n+1}=u\,u^n$, and by $\langle1\rangle3$,
+$\langle1\rangle9$ for $u$ and $u^n$, and the induction hypothesis for $h'$,
+\[
+  \dins{u^{n+1}}\langle h\rangle=\dins{u\,u^n}\,r_{t,nt}(h_0\otimes\langle h'\rangle)\delta
+  =r_{c,nc}\bigl(\dins{u}h_0\otimes\dins{u^n}\langle h'\rangle\bigr)\delta
+  =r_{c,nc}\bigl(\dins{u}h_0\otimes\langle(\dins{u}h'_p)_p\rangle\bigr)\delta
+  =\langle(\dins{u}h_p)_p\rangle .
+\]
+
+\qedstep{1} \pf The outputs are $\langle1\rangle2$, $\langle1\rangle6$, $\langle1\rangle8$ and
+$\langle1\rangle10$.
+\end{proof}
+\begin{remark}
+All numbers may be $0$. No hypothesis on $i$ is used, in particular not that it is isometric.
+\end{remark}
