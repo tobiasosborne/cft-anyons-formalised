@@ -650,6 +650,7 @@ import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.ArcLifts
 import CftAnyons.Results.Nets.BadEventBound
+import CftAnyons.Results.Nets.ChargeGates
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
