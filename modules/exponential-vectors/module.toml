@@ -1,0 +1,69 @@
+id = "exponential-vectors"
+title = "Exponential vectors: existence, continuity and second quantisation of unitaries"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "865cff703ee75928885f020ce7f004be617bd9af9404136834c702a8eb3d24d8"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ExponentialVectors"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6"
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). The construction of the Fock space stays inside the proof of `exists`: the closed span of the vectors
+(f^{⊗n}/√n!)_n in the Hilbert sum of the Hilbert tensor powers of K.'''
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-product-vector"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "exists"
+type = '''(K : Type u) [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] : ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H) (e : K → H), IsExponential e'''
+statement = '''Every complex Hilbert space $K$ has an exponential map $e\colon K\to H$ into a complex Hilbert space $H$ \dref{exponential-map}.'''
+lean = "CftAnyons.exists_isExponential"
+
+[[output]]
+name = "continuous"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    (he : IsExponential e) : Continuous e'''
+statement = '''Every exponential map $e\colon K\to H$ is continuous.'''
+lean = "CftAnyons.IsExponential.continuous"
+
+[[output]]
+name = "separable"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    (he : IsExponential e) [TopologicalSpace.SeparableSpace K] :
+    TopologicalSpace.SeparableSpace H'''
+statement = '''If $e\colon K\to H$ is an exponential map and $K$ is separable, then $H$ is separable.'''
+lean = "CftAnyons.IsExponential.separableSpace"
+
+[[output]]
+name = "unitary"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    [CompleteSpace K] [CompleteSpace H] (he : IsExponential e) :
+    ∃ Γ : unitary (K →L[ℂ] K) →* unitary (H →L[ℂ] H),
+      (∀ u f, (Γ u : H →L[ℂ] H) (e f) = e ((u : K →L[ℂ] K) f)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (K →L[ℂ] K)),
+        (∀ f, Continuous fun x ↦ (u x : K →L[ℂ] K) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : H →L[ℂ] H) ξ'''
+statement = '''Let $e\colon K\to H$ be an exponential map between Hilbert spaces. There is a homomorphism $\Gamma$ from the unitary group of $K$ to the unitary group of $H$ with $\Gamma(u)e(f)=e(uf)$ for every unitary $u$ and $f\in K$. If $X$ is a topological space and $u(x)$, $x\in X$, are unitaries on $K$ such that $x\mapsto u(x)f$ is continuous for every $f\in K$, then $x\mapsto\Gamma(u(x))\xi$ is continuous for every $\xi\in H$.'''
+lean = "CftAnyons.IsExponential.exists_unitary"
