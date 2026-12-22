@@ -1,0 +1,38 @@
+id = "run-collar"
+title = "A run of bins between two arcs with a margin of two bins"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+lean_module = "CftAnyons.Results.Nets.RunCollar"
+prover = ""
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cut-code-lifts/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+Geometry only. The run contains I with a margin of two bins on each side. "Off the arc" includes the two end points of the open arc of the run; a label on the first end lies in the run all the same, which does no harm to the consumer.
+Nothing equivalent was found in the library (exists_cellArc_compactlyInside gives an arc of cells inside J, not one around I). Proved in modules/cut-code-lifts/Draft.lean.'''
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[output]]
+name = "exists"
+type = '''{I J : ProperArc} (h : I.CompactlyInside J) :
+    ∀ᶠ n : ℕ in atTop, ∀ [NeZero n], ∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n),
+      (cellArc n r j hr hrn).CompactlyInside J ∧
+        ∀ t : ℝ, circleTurnPoint t ∉ cellArc n r j hr hrn →
+          Disjoint (I : Set (OnePoint ℝ)) (circleTurnPoint '' Ioo (t - 2 / n) (t + 2 / n))'''
+statement = '''Let $I,J$ be proper arcs \dref{proper-circle-arc} with $I$ compactly inside $J$ \dref{compactly-inside}. Then for all sufficiently large $n$ there are $j\in\Zmod{n}$ and $0<r<n$ such that the cell arc $C$ of $r$ of the $n$ cells from $j$ \dref{cell-arc} lies compactly inside $J$, and for every real $t$ with $\TurnPt{t}\notin C$ \dref{circle-turn-point} no point $\TurnPt{s}$ with $t-2/n<s<t+2/n$ lies in $I$.'''
+lean = "CftAnyons.ProperArc.CompactlyInside.eventually_exists_cellArc"

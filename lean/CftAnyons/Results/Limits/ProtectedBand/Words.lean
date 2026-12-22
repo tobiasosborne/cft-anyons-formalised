@@ -97,9 +97,24 @@ private theorem propagator_add {R : Type*} [NormedRing R] [NormedAlgebra ℂ R]
   rw [Complex.ofReal_add, mul_add, add_smul, exp_add_of_commute]
   exact ((Commute.refl T).smul_left _).smul_right _
 
--- heartbeats: elaborate both ordered expansions on finite-dimensional Hilbert spaces.
-set_option maxHeartbeats 600000 in
--- Elaborating both finite expansions and their operator-norm estimates takes extra steps.
+section Regroup
+
+variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup G]
+  [NormedSpace ℂ G]
+
+private theorem regroup_word (J : G →L[ℂ] F) (Q A B W D : G →L[ℂ] G) (V : F →L[ℂ] G) :
+    J ∘L Q ∘L (A * (B * W) * D) ∘L Q ∘L V =
+      (J ∘L Q ∘L A) ∘L (B ∘L W) ∘L (D ∘L Q ∘L V) := rfl
+
+private theorem regroup_compress (J : G →L[ℂ] F) (T A R : F →L[ℂ] F) (B W : G →L[ℂ] G)
+    (V : F →L[ℂ] G) (h : J ∘L B = A ∘L J) :
+    (T ∘L J) ∘L (B ∘L W) ∘L (V ∘L R) = T * A * (J ∘L W ∘L V) * R := by
+  change T ∘L (J ∘L B) ∘L W ∘L V ∘L R = _
+  rw [h]
+  rfl
+
+end Regroup
+
 private theorem ordered_bound (P D : Op) (hP : IsStarProjection P) (hD : 0 ≤ D)
     (hPD : P * D * P = D) {d : ℕ} (hd : d ≤ n) (A : Fin (d + 1) → Op)
     (hA : ∀ j, ‖A j‖ ≤ 1) (t : Fin (d + 1) → ℝ) (q : ℝ)
@@ -161,29 +176,9 @@ private theorem ordered_bound (P D : Op) (hP : IsStarProjection P) (hD : 0 ≤ D
           right := by
       dsimp only [C]
       rw [telescope_word (fun x ↦ U[K, x]) (propagator_add K)]
-      let W := (List.ofFn fun j : Fin d ↦ U[K, s j] * mapL (A j.succ) (1 : RegOp)).prod
-      have hV (z : E ⊗[ℂ] S.space) :
-          (Vₑ).adjoint (mapL (A 0) (1 : RegOp) z) = A 0 ((Vₑ).adjoint z) := by
-        have h : (Vₑ).adjoint ∘L mapL (A 0) (1 : RegOp) = A 0 ∘L (Vₑ).adjoint := by
-          apply ContinuousLinearMap.coe_inj.mp
-          apply TensorProduct.ext'
-          intro y w
-          change (Vₑ).adjoint (mapL (A 0) (1 : RegOp) (y ⊗ₜ[ℂ] w)) =
-            A 0 ((Vₑ).adjoint (y ⊗ₜ[ℂ] w))
-          simp [S.adjoint_band_inclusion_tmul]
-        exact DFunLike.congr_fun h z
-      have hleft (z : E ⊗[ℂ] S.space) :
-          (Vₑ).adjoint (mapL P (1 : RegOp) (U[K, t 0] z)) =
-            (P * U[D, t 0]) ((Vₑ).adjoint z) :=
-        DFunLike.congr_fun (S.adjoint_band_inclusion_comp_exp P D hP hPD _) z
-      have hright (x : E) :
-          U[K, -t (Fin.last d)] (mapL P (1 : RegOp) (Vₑ x)) = Vₑ (right x) :=
-        DFunLike.congr_fun (S.exp_comp_band_inclusion P D hP hPD _) x
-      ext x
-      change (Vₑ).adjoint (mapL P (1 : RegOp) (U[K, t 0] (mapL (A 0) (1 : RegOp)
-        (W (U[K, -t (Fin.last d)] (mapL P (1 : RegOp) (Vₑ x))))))) = (left * L W * right) x
-      rw [hright, hleft, hV]
-      rfl
+      rw [regroup_word, S.adjoint_band_inclusion_comp_exp P D hP hPD,
+        S.exp_comp_band_inclusion P D hP hPD]
+      exact regroup_compress _ _ _ _ _ _ _ (S.adjoint_band_inclusion_comp_mapL_one (A 0))
     rw [hs]
     simp_rw [hU, ordered_expand]
     rw [map_sum, Finset.mul_sum, Finset.sum_mul]

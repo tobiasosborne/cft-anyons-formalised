@@ -1,6 +1,6 @@
 # `cut-code-lifts`: design of the lifts
 
-Orchestrator of the tranche circuit, 2026-12-22. On paper only, not in Lean, not tested, not reviewed. Not the argument of L39: `modules/cyclic-vector-code-exists/proposal.md` §3.3 "Lifts" with R7.
+Orchestrator of the tranche circuit, 2026-12-22. Not reviewed. All three statements are proved in Lean in `Draft.lean`, the third from `moving-vacuum.lifts` and `moving-vacuum.intertwines` as unproved inputs. Where this text and the interfaces differ, the interfaces hold: the bound ν ≥ 0 in module 1, one threshold for all rings in module 2, n ≥ 2 in `pasted-locality`. Not the argument of L39: `modules/cyclic-vector-code-exists/proposal.md` §3.3 "Lifts" with R7.
 
 ## Module 1, `window-lifts` (words only)
 

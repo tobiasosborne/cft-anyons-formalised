@@ -4,8 +4,8 @@
 #   workers        at most $CFTAF_SLOTS calls at once (default 10), the rest queue;
 #   CFTAF_ORCH=1   three slots for the short elaborations of orchestrators (statement checks);
 #   CFTAF_LOCKED=1 one slot for the holder of the landing lock, set by scripts/regmerge.sh. The lock is
-#                  exclusive, so the merge gate never queues, and it builds with more threads, because
-#                  every landing waits for it.
+#                  exclusive, so the merge gate never queues, and it builds with more threads and
+#                  ten times the CPU weight of a worker, because every landing waits for it.
 # Until 2026-12-21 the gate and every check.sh shared one reserved slot with the statement checks, and a
 # merge held the landing lock for a quarter of an hour behind the full builds of workers.
 #
@@ -26,8 +26,8 @@ for a in "$@"; do
   esac
 done
 export PATH="$HOME/.elan/bin:$PATH"
-SLOTS="${CFTAF_SLOTS:-10}"; POOL=slot; THREADS=2
-if [ "${CFTAF_LOCKED:-0}" = 1 ]; then POOL=gate; SLOTS=1; THREADS=8
+SLOTS="${CFTAF_SLOTS:-10}"; POOL=slot; THREADS=2; WEIGHT=100
+if [ "${CFTAF_LOCKED:-0}" = 1 ]; then POOL=gate; SLOTS=1; THREADS=8; WEIGHT=1000
 elif [ "${CFTAF_ORCH:-0}" = 1 ]; then POOL=orch; SLOTS=3; fi
 DIR="$HOME/.cache/cftaf-lean/slots"; mkdir -p "$DIR"
 systemctl --user is-active --quiet cftaf-lean.slice || systemctl --user start cftaf-lean.slice \
@@ -37,7 +37,7 @@ while true; do
   for i in $(seq 1 "$SLOTS"); do
     exec {fd}>"$DIR/$POOL$i"
     if flock -n "$fd"; then
-      exec systemd-run --user --scope --quiet --slice=cftaf-lean.slice \
+      exec systemd-run --user --scope --quiet --slice=cftaf-lean.slice -p CPUWeight="$WEIGHT" \
         env LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-$THREADS}" lake "$@"
     fi
     exec {fd}>&-
