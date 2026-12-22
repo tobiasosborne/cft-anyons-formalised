@@ -181,7 +181,8 @@ private theorem exists_rotatedTransfer (Y Y' : C) [ExactPairing Y Y'] [IsStandar
     simp only [U]
     rw [coe_zpow_eq_ringOp _ (hu c), coe_zpow_eq_ringOp _ (hu c), arcOp_add_start]
     rfl
-  refine ⟨U s q ∘L T ∘L U o (-q), ?_, fun y hy ↦ ?_, starRingEnd ℂ (ω s ^ (-j)) * ω o ^ (-j), ?_, ?_⟩
+  refine ⟨U s q ∘L T ∘L U o (-q), ?_, fun y hy ↦ ?_, starRingEnd ℂ (ω s ^ (-j)) * ω o ^ (-j),
+    ?_, ?_⟩
   · refine opNorm_le_bound _ zero_le_one fun x ↦ ?_
     rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       norm_map_of_mem_unitary (u s ^ q).2, ← norm_map_of_mem_unitary (u o ^ (-q)).2 x]
@@ -222,7 +223,7 @@ end Rotation
 
 section Result
 
-/-- The complement of a run: the runs of `Q * r` cells from `Q * j` and of the other `l` cells do
+/-- On a ring of `l + K` cells the run of `K` cells from `a` and the run of the other `l` cells do
 not meet. -/
 private theorem disjoint_cyclicArc_compl {M K l : ℕ} [NeZero M] (h : l + K = M) (a : ℤ) :
     Disjoint (cyclicArc M l ((a + K : ℤ) : ZMod M)) (cyclicArc M K (a : ZMod M)) := by
@@ -289,8 +290,8 @@ private theorem exists_markTransfer_of_lift (Y Y' : C) [ExactPairing Y Y'] [IsSt
     rw [this, one_smul]
     rfl
 
-/-- A spin operator `O` on a run of `r` groups, as an operator between the rings at two punctures, if
-the object of the first is the unit up to isomorphism. It acts as `O` in the site codes and
+/-- A spin operator `O` on a run of `r` groups, as an operator between the rings at two punctures,
+if the object of the first is the unit up to isomorphism. It acts as `O` in the site codes and
 intertwines the arc algebra of the complementary run, and its norm is at most `n / r` times that of
 `O`. `module: mark-transfer.exists` -/
 theorem exists_markTransfer {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]

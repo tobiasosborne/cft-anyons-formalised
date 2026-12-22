@@ -128,7 +128,7 @@ private theorem traceForm_unit_source {a b M : C} (a' b' : C) [ExactPairing a a'
 /-- The transfer at the cut. The object `M` of the ring is the product `P ⊗ Q` of the run and its
 complement. An operator from `b ⟶ M` to `a ⟶ M`, with `b` unitarily the unit, replaces each copy
 `A p` of `b` in `P` by a copy `S p` of `a`, vanishes if there is no copy of `b` in `P`, and does not
-touch `Q`. -/
+touch `Q`. Auxiliary to `module: mark-transfer.exists`. -/
 theorem exists_cutTransfer {a b M P Q : C} (a' b' : C) [ExactPairing a a']
     [ExactPairing b b'] (w : 𝟙_ C ≅ b) (hw : w.IsUnitary) (γ : P ⊗ Q ≅ M) (hγ : γ.IsUnitary)
     {κ : Type*} [Finite κ] {A : κ → (b ⟶ P)} {S : κ → (a ⟶ P)} (hA : IsObjectCopies A)
@@ -235,7 +235,7 @@ theorem unitWord_comp_markWord_dagger {c : b ⟶ X} (hc : ∀ x, v x ≫ c† = 
       simp [ih]
 
 /-- The words with one mark, for all positions and labels of the mark and all unit letters, are
-orthonormal copies of the object of the mark. -/
+orthonormal copies of the object of the mark. Auxiliary to `module: mark-transfer.exists`. -/
 theorem isObjectCopies_markWord (hv : IsUnitCopies v) {c : α × β → (b ⟶ X)}
     (hc : IsObjectCopies c) (h₀ : ∀ x p, v x ≫ (c p)† = 0) (M : ℕ) :
     IsObjectCopies fun p : (Fin M → α) × Fin M × β ↦
@@ -279,7 +279,7 @@ variable {b Y : C} {α : Type*}
 
 omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
 /-- A word of groups with the mark in the first `r` groups, regrouped to sites, and cut after these
-groups. -/
+groups. Auxiliary to `module: mark-transfer.exists`. -/
 theorem markWord_cut_mark {q r k n : ℕ} (h₁ : r + k = n) (h : r * q + k * q = n * q)
     (c : b ⟶ tensorPow Y q) (v : α → (𝟙_ C ⟶ tensorPow Y q)) (y : Fin n → α) (x : Fin r) :
     markWord c v n (Fin.cast h₁ (Fin.castAdd k x)) y ≫ (blockPowerIso Y q n).hom =
@@ -299,7 +299,7 @@ theorem markWord_cut_mark {q r k n : ℕ} (h₁ : r + k = n) (h : r * q + k * q 
 
 omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
 /-- A word of groups with the mark behind the first `r` groups, regrouped to sites, and cut after
-these groups. -/
+these groups. Auxiliary to `module: mark-transfer.exists`. -/
 theorem markWord_cut_unit {q r k n : ℕ} (h₁ : r + k = n) (h : r * q + k * q = n * q)
     (c : b ⟶ tensorPow Y q) (v : α → (𝟙_ C ⟶ tensorPow Y q)) (y : Fin n → α) (x : Fin k) :
     markWord c v n (Fin.cast h₁ (Fin.natAdd r x)) y ≫ (blockPowerIso Y q n).hom =

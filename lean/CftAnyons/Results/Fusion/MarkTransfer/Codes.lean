@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.ArcOperator
 public import CftAnyons.Defs.ChargedGroupCode
+public import CftAnyons.Defs.ObjectWord
 public import CftAnyons.Defs.TwistMatching
 import CftAnyons.Results.Fusion.ChargedGroupCode
 import CftAnyons.Results.Fusion.MarkTransfer.Cut
@@ -80,7 +81,8 @@ private theorem exists_unitVector_eq {p : Puncture C} (hp : 𝟙 p.obj.obj.1 ≠
   have hr' : δ.re ≠ 0 := fun h ↦ hp <| (traceForm_self_eq_zero_iff p.dual).1 <| by
     change δ = 0
     rw [hδ, h, Complex.ofReal_zero]
-  exact ⟨√δ.re, Real.sqrt_pos.2 (lt_of_le_of_ne hr hr'.symm), by rw [Real.sq_sqrt hr]; exact hδ, rfl⟩
+  have hs : δ = ((√δ.re ^ 2 : ℝ) : ℂ) := by rw [Real.sq_sqrt hr]; exact hδ
+  exact ⟨√δ.re, Real.sqrt_pos.2 (lt_of_le_of_ne hr hr'.symm), hs, rfl⟩
 
 /-- Orthonormal copies of the object of a puncture give an orthonormal family of states. -/
 private theorem orthonormal_unitVector_comp {p : Puncture C} (hp : 𝟙 p.obj.obj.1 ≠ 0) {Y : C}
@@ -123,8 +125,9 @@ private theorem adjoint_comp_comp_eq_smul_one {ι β κ H K L : Type*} [NormedAd
     adjoint B ∘L T ∘L A = ((c ^ 2 * S.card : ℝ) : ℂ) • 1 := by
   classical
   refine wordBasis_matrix_ext (b := b) b fun w' w ↦ ?_
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, adjoint_inner_right, hA, hB, map_smul, map_sum, inner_smul_left,
-    inner_smul_right, sum_inner, smul_apply, one_apply_eq_self, inner_smul_right,
+  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, adjoint_inner_right, hA, hB,
+    map_smul, map_sum, inner_smul_left, inner_smul_right, sum_inner, smul_apply,
+    one_apply_eq_self, inner_smul_right,
     orthonormal_iff_ite.1 b.orthonormal]
   simp only [hT, inner_sum, inner_smul_left, apply_ite (inner ℂ _), inner_smul_right,
     inner_zero_right, orthonormal_iff_ite.1 hf, Prod.mk.injEq]
@@ -137,7 +140,7 @@ private theorem adjoint_comp_comp_eq_smul_one {ι β κ H K L : Type*} [NormedAd
 /-- The transfer at the cut, read on the rings of sites: it has norm at most one, it intertwines the
 operators on the sites of the last `n - r` groups, and between the site codes it is the scalar
 `r / n`. Auxiliary to `module: mark-transfer.exists`. -/
-theorem exists_codeTransfer (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ι : Type*}
+theorem exists_codeTransfer (Y Y' : C) [ExactPairing Y Y'] {ι : Type*}
     {ζ : ι → Puncture C} {spin : ι → ℝ} (hζ : IsTwistMatching ζ spin) {n R m d r l : ℕ} [NeZero n]
     (hR : 0 < R)
     {e : ∀ x : Option (Fin d) × Option ι, markObj (fun c ↦ (ζ c).obj.obj.1) x.2 ⟶ tensorPow Y m}
@@ -160,7 +163,8 @@ theorem exists_codeTransfer (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ι
   let g := fun x ↦ chargedCopies (R := R) e x ≫ (blockPowerIso Y m R).hom
   have hg : IsObjectCopies g := isObjectCopies_chargedCopies hR he
   let v (x : Fin d) : 𝟙_ C ⟶ tensorPow Y (R * m) := g (x, none)
-  let c (t : ι) (p : Fin d × Fin R) : (ζ t).obj.obj.1 ⟶ tensorPow Y (R * m) := g (p.1, some (t, p.2))
+  let c (t : ι) (p : Fin d × Fin R) : (ζ t).obj.obj.1 ⟶ tensorPow Y (R * m) :=
+    g (p.1, some (t, p.2))
   have hv : IsUnitCopies v :=
     ⟨fun x ↦ hg.1 (x, none), fun x x' h ↦ hg.2 _ _ fun h' ↦ h (Prod.ext_iff.1 h').1⟩
   have hc (t) : IsObjectCopies (c t) := by
