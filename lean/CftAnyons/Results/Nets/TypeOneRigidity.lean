@@ -267,8 +267,8 @@ private theorem exists_finite_cut {I₀ : ProperArc} (h₀ : I₀.IsBounded) :
     exact image_mono (Ioo_subset_Ioo (not_lt.1 fun h' ↦ hp ⟨h', h.1⟩)
       (not_lt.1 fun h' ↦ hq ⟨h.2, h'⟩))
 
-/-- **A net with a type I arc algebra has local rigidity.** Let `A` be Haag dual, strongly additive
-and inner continuous, and let the algebra of one bounded arc be `U (B(E) ⊗ 1) U*`. Then `A` has
+/-- **A net with a type I factor on one bounded arc has local rigidity.** Let `A` be Haag dual,
+strongly additive and inner continuous, and let the algebra of one bounded arc be `U (B(E) ⊗ 1) U*`. Then `A` has
 local rigidity. The localised endomorphism and all conjugates are the identity map, so local
 rigidity by itself tests nothing about type III. For such nets it is equivalent to charge
 cancellation (module `rigidity-from-charge-cancellation`), which then tests nothing about type III
