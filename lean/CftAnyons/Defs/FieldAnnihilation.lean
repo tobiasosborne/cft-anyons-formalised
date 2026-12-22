@@ -324,6 +324,14 @@ theorem map_fieldCreation (hV : ∀ f x, V (c f x) = c₂ (u f) (V x)) (f : h) (
     V (fieldCreation c f x) = fieldCreation c₂ (u f) (V x) := by
   simp [fieldCreation, hV]
 
+/-- An operator that intertwines two fields along a complex-linear map `u` maps the word of a list
+in the creation parts to the word of its image under `u`. `db: field-creation` -/
+theorem map_fieldCreation_word (hV : ∀ f x, V (c f x) = c₂ (u f) (V x)) (l : List h) (x : F) :
+    V ((l.map (fieldCreation c)).prod x) = ((l.map u).map (fieldCreation c₂)).prod (V x) := by
+  induction l with
+  | nil => simp
+  | cons g l ih => simpa [map_fieldCreation hV] using congrArg _ ih
+
 end intertwiner
 
 end CftAnyons
