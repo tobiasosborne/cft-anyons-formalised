@@ -1,0 +1,13 @@
+# The refinement circuit of the cut code (step 4 of L94). Tranche circuit.
+# Design: modules/cut-circuit/proposal.md. Not the argument of L39.
+
+[[definition]]
+id = "pair-window"
+term = "pair window of a bin"
+statement = '''Let $m\ge1$ and $j\in\Zmod{m}$, read in $\{0,\dots,m-1\}$, and let $a=2\lfloor j/2\rfloor$. A bin $j'\in\Zmod{m}$ lies in the pair window of $j$ if $j'\in\{a,a+1,a+2,a+3\}$ modulo $m$, that is, in the cyclic arc of four bins from $a$ \dref{cyclic-arc}.'''
+notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md. File Defs/PairWindow. For m = 2n the bins a, a+1 are the children of one parent bin and a+2, a+3 those of the next one. The gate of two labels acts if the right label lies in the pair window of the left one; the run from a is then the only one of the runs from even bins that has the left label in its first parent (R1). Not symmetric in j, j'.'''
+lean = "CftAnyons.InPairWindow"
+lean_status = "todo"
+uses = ["cyclic-arc", "ring-sites"]
+lean_form = '''def InPairWindow {m : ℕ} [NeZero m] (j j' : ZMod m) : Prop :=
+  j' ∈ cyclicArc m 4 ((2 * (j.val / 2) : ℕ) : ZMod m)'''

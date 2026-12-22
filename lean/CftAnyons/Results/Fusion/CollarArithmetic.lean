@@ -42,8 +42,9 @@ private theorem coe_cellArc_intCast (M L : ℕ) [NeZero M] (i : ℤ) (hpos : 0 <
   rfl
 
 /-- The open cell arc of the children of the parents `j, …, j + k - 1`, enlarged by `d` children
-at each end, in turns. `module: collar-arithmetic.arc` -/
-theorem cellArc_collar (n s M k d : ℕ) [NeZero M] (j : ℤ) (hM : M = 2 * n * s) (_hk : 0 < k)
+at each end, in turns. For `k = 0` it is the arc of the `2 * d` children around the parent
+boundary `j`. `module: collar-arithmetic.arc` -/
+theorem cellArc_collar (n s M k d : ℕ) [NeZero M] (j : ℤ) (hM : M = 2 * n * s)
     (hpos : 0 < s * (2 * k + 2 * d)) (hL : s * (2 * k + 2 * d) < M) :
     (cellArc M (s * (2 * k + 2 * d)) (((s : ℤ) * (2 * j - (d : ℤ)) : ℤ) : ZMod M) hpos hL :
       Set (OnePoint ℝ)) =
@@ -84,8 +85,9 @@ theorem angularCollar_rounding (n depth width : ℕ) (hn : 0 < n) (a b : ℝ) (h
   · linarith
 
 /-- On a doubling sequence of grids the allowances `c / n (k + j)` of the later stages sum to
-`2 * c / n k`, which bounds every partial sum. `module: collar-arithmetic.tail` -/
-theorem angularCollar_tail (n : ℕ → ℕ) (_hn : ∀ k, 0 < n k) (hdouble : ∀ k, n (k + 1) = 2 * n k)
+`2 * c / n k`, which bounds every partial sum. If some `n k` is zero, all are, and every term is
+zero by the convention for division by zero. `module: collar-arithmetic.tail` -/
+theorem angularCollar_tail (n : ℕ → ℕ) (hdouble : ∀ k, n (k + 1) = 2 * n k)
     (c : ℝ) (hc : 0 ≤ c) (k : ℕ) :
     HasSum (fun j : ℕ ↦ c / (n (k + j) : ℝ)) (2 * c / (n k : ℝ)) ∧
       ∀ m : ℕ, (∑ j ∈ Finset.range m, c / (n (k + j) : ℝ)) ≤ 2 * c / (n k : ℝ) := by

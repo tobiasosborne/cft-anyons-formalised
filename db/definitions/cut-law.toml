@@ -7,7 +7,7 @@ term = "number of cuts at a stage"
 statement = '''For $m\in\NN$: $N_0=m$ and $N_{k+1}=2N_k$, so $N_k=2^km$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. A recursion, so that the labels of stage k+1 are those of even-label and odd-label by definition.'''
 lean = "CftAnyons.cutCount"
-lean_status = "todo"
+lean_status = "project"
 uses = ["naturals"]
 lean_form = '''def cutCount (m : ℕ) : ℕ → ℕ
   | 0 => m
@@ -19,7 +19,7 @@ term = "square root of a hat on the circle"
 statement = '''For real $\varepsilon$ and $u\in\Circ$, with $\norm{u}$ the distance of $u$ to $0$: $g_\varepsilon(u)=\bigl(\max(0,1-\norm{u}/\varepsilon)/\varepsilon\bigr)^{1/2}$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. Meant for 0 < ε ≤ 1/2; then $g_\varepsilon^2$ has integral one, and its sum over any translate of the grid of spacing 1/L is L if εL is a natural number.'''
 lean = "CftAnyons.hatAmplitude"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle", "norm"]
 lean_form = '''noncomputable def hatAmplitude (ε : ℝ) (u : UnitAddCircle) : ℝ := √(max 0 (1 - ‖u‖ / ε) / ε)'''
 
@@ -29,7 +29,7 @@ term = "amplitude of a configuration of cuts"
 statement = '''Let $m\ge1$, $\xi\in\RR^{m}$ and $\varepsilon_0,\varepsilon_1,\dots$ real. For $x\colon\upto{N_k}\to\Circ$ \dref{cut-count} let $F_0(x)=\prod_{i\ne0}g_{\varepsilon_0}(x_i-x_0-\xi_i)$ \dref{hat-amplitude} and $F_{k+1}(z)=F_k(x)\prod_ig_{\varepsilon_{k+1}}(y_i-x_i-\tfrac12\norm{x_{i+1}-x_i})$ with $x_i=z_{2i}$ \dref{even-label}, $y_i=z_{2i+1}$ \dref{odd-label} and $i+1$ modulo $N_k$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. The norm on the circle is the forward gap from x_i to x_{i+1} only if that gap is at most half a turn. This holds where F_k is not zero, for a reference partition with ξ_0 = 0 and gaps below 1/16 (grid-cut-law.gaps). Elsewhere the formula still defines a continuous function with the right normalisation. Rules: invariance under all rotations, continuity. F_k and not its square is the basic object, since the code uses F_k.'''
 lean = "CftAnyons.cutLaw"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-count", "hat-amplitude", "even-label", "odd-label", "circle"]
 lean_form = '''noncomputable def cutLaw {m : ℕ} [NeZero m] (ξ : Fin m → ℝ) (ε : ℕ → ℝ) :
     ∀ k, (Fin (cutCount m k) → UnitAddCircle) → ℝ
@@ -43,7 +43,7 @@ term = "width of the jitter of new cuts"
 statement = '''For $q\ge1$: $\varepsilon_k=1/(64\,q\,4^k)$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. q is the one parameter of the schedule (cut-jitter, cut-radius). It satisfies 1/q ≤ every gap of the reference cuts, but may be taken larger than that: two-copy-family supplies transitions for small radii only, and the final module chooses q after the reference data and that threshold. A grid of L points serves the stages up to k as soon as 64q4^k divides L. '''
 lean = "CftAnyons.cutJitter"
-lean_status = "todo"
+lean_status = "project"
 uses = ["naturals"]
 lean_form = '''noncomputable def cutJitter (q k : ℕ) : ℝ := 1 / (64 * q * 4 ^ k)'''
 
@@ -53,6 +53,6 @@ term = "radius of the cuts at a stage"
 statement = '''For $q\ge1$: $\rho_k=1/(16\,q\,2^k)$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. q is the one parameter of the schedule (cut-jitter, cut-radius). It satisfies 1/q ≤ every gap of the reference cuts, but may be taken larger than that: two-copy-family supplies transitions for small radii only, and the final module chooses q after the reference data and that threshold. A grid of L points serves the stages up to k as soon as 64q4^k divides L. '''
 lean = "CftAnyons.cutRadius"
-lean_status = "todo"
+lean_status = "project"
 uses = ["naturals"]
 lean_form = '''noncomputable def cutRadius (q k : ℕ) : ℝ := 1 / (16 * q * 2 ^ k)'''

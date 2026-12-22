@@ -1,0 +1,212 @@
+\modulehead{lattice-time-width}{The time resolution of the lattice models}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $Y$ an object with a standard solution (\dref{standard-solution}). Let a net $A$ on $\Hlim$ with heat $X$ (\dref{net-dynamics}) have a finite spin tower $T$ (\dref{finite-spin-tower}) with $n_0\ge2$ and padding $c_k$, and let a lattice vacuum model for $T$ (\dref{lattice-vacuum-model}) with Hamiltonians $h_k$ have a vacuum scaling limit for $A$ and $X$ (\dref{vacuum-scaling-limit}), with isometries $j_k\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$. Let $f\colon\RR\to\CC$ be integrable with $\int f=1$. Let $\pi_k$ be the stage projection of stage $k$ (\dref{stage-projection}).
+
+\textbf{width.} If $\eta_k>0$ for all $k$, $\eta_k\to0$ and $\eta_kc_k\to\infty$, then $\eta$ is a time resolution for $f$ and the operators $\pi_k(h_k)$ (\dref{time-resolution-family}): for $g=f$ and for $g=\conj f$ and every $\zeta\in G$
+$$j_k\int_\RR\eta_k^{-1}g(t/\eta_k)\,\ee^{\ii t\pi_k(h_k)}\adj{j_k}\zeta\,dt\to J\adj J\zeta .$$
+
+\textbf{inverse\_cells.} If $n_k^2\le c_k$ for every $k$, then $\eta_k=1/n_k$ is a time resolution for $f$ and the operators $\pi_k(h_k)$.
+\end{statement}
+
+\begin{proof}
+The argument differs from the source, physical-time.md \S4 (L57), in one place: the source identifies the low band of the ring with the
+cutoff space by a last polar step, and here \mref{short-time-band.band} is applied to the whole band of \mref{neutral-ring-heat.band}, so
+that no polar step and no bound on the cutoff energies against the padding is needed.
+
+Notation. The tower $T$ has $n_k$ bins, $d_k$ letters, encodings $T_k\colon\Hlim\to\mathrm{Sp}_k$ into the spin word space
+$\mathrm{Sp}_k$ (\dref{spin-word-space}) and energies $K_k$. The lattice schedule (\dref{lattice-schedule}) has $R_k$ blocks in a group,
+$m_k$ sites in a block and unit copies $b_k$. Let $N_k=n_kR_k$ and $M_k=n_kR_km_k$ (\dref{lattice-schedule-size}).
+\begin{itemize}
+\item The stage space $\Hst{k}$ is the neutral ring of $M_k$ sites $Y$ (\dref{neutral-ring}), $B_k=\pi_k(h_k)\in\BH{\Hst{k}}$, and $\Cmp{k}$,
+$\Step{k}$ are the comparisons and isometries of the stage tower of the model.
+\item $\Hst{k}'$ is the neutral ring of $N_k$ blocks $Y^{\otimes m_k}$, with the nested solution of the block (\dref{tensor-power-pairing}).
+$H_k\in\BH{\Hst{k}'}$ is its clock Hamiltonian (\dref{ring-clock-hamiltonian}) for the copies $b_k$ and the program operator $K_k'$ of $K_k$
+(\dref{sparse-program}), and $D_k\colon\mathrm{Sp}_k\to\Hst{k}'$ is the comparison map of the clock (\dref{idle-comparison}).
+\item $\Omega_k=\SReg{N_k}{m_k}\colon\Hst{k}'\to\Hst{k}$ is the regrouping at the unit puncture (\dref{site-regrouping}, \dref{unit-puncture}),
+and $C_k=\SCode{b_k}$ is the site code (\dref{site-code}).
+\item $Z_k$ is the sparse code, the sparse prefix space of length $N_k$ (\dref{sparse-prefix-space}), $\projon{Z_k}$ the projection of the data
+space onto it, and $I_k$ the insertion at offset $0$ from $\mathrm{Sp}_k$ to the data space (\dref{sparse-insertion}).
+\item $U_t=\Ug{X}{t}$ for $t\in\RR$ (\dref{strip-unitary}). It exists since $0\le X\le\one$ and $X$ is injective (\dref{net-dynamics}).
+\item $\norm f_1=\int\abs{f(u)}\,du$. Integrals without limits are over $\RR$.
+\end{itemize}
+In $\langle1\rangle1$ to $\langle1\rangle12$ let $\eta$ be as in \textbf{width}.
+
+\step{1}{1} (Numbers.) For every $k$: $n_k=2^kn_0\ge2$, $R_k\ge2$, $N_k\ge n_k\ge2$, $d_k\ge1$, $d_k^{n_k}\le N_k$; $K_k$ is self-adjoint and
+$\norm{K_k}\le c_k<N_k\le\tfrac14N_k^{36}$. Moreover $n_k\to\infty$ and $N_k\to\infty$.
+\pf $n_{k+1}=2n_k$, $d_k\ge1$ and $K_k\ge0$ are in \dref{finite-spin-tower}, and $n_0\ge2$ by hypothesis. $R_k\ge2$, $d_k^{n_k}\le N_k$ and the
+strict inequality $c_k<N_k$ are in \dref{lattice-schedule}. $\norm{K_k}\le c_k$ is \mref{spin-tower-repad.norm}. As $N_k\ge2$,
+$N_k^{36}\ge2^{35}N_k\ge4N_k$.
+
+\step{1}{2} (From blocks to sites.) $\Omega_k$ is unitary, $B_k\Omega_k=\Omega_kH_k$ and $\Omega_kD_k=C_k$, for every $k$. $B_k$ is self-adjoint.
+
+\step{2}{1} The solution of the unit puncture, given by identities, is standard, and so is the nested solution of the block $Y^{\otimes m_k}$.
+\pf The first solution is part of the unit puncture (\dref{unit-puncture}), and every puncture has a standard solution. The second claim is
+\mref{nested-block-bend.standard} for the given standard solution of $Y$.
+
+\step{2}{2} $\Omega_k$ is unitary.
+\pf \mref{clock-group-code.regroup} for the unit object of the centre, whose solution is standard by $\langle2\rangle1$, with $N_k$ blocks of
+$m_k$ sites and $N_km_k=M_k$.
+
+\step{2}{3} $B_k\Omega_k=\Omega_kH_k$.
+\pf By \mref{stage-algebra.projection} $B_k=\pi_k(h_k)$ is the neutral projection of the natural family of $h_k$, which is its block at the
+unit puncture (\dref{stage-projection}). By \dref{lattice-vacuum-model} $h_k$ is the site Hamiltonian of $K_k$. The equation of
+\dref{site-hamiltonian} at the unit puncture is the claim, since there the clock Hamiltonian is $H_k$, with the solutions of
+$\langle2\rangle1$.
+
+\step{2}{4} $\Omega_kD_k=C_k$.
+\pf \mref{clock-group-code.comparison} for the copies $b_k$, which are orthonormal copies of the unit by \dref{lattice-schedule}, and $R_k>0$.
+
+\step{2}{5} $B_k$ is self-adjoint.
+\pf $h_k$ is self-adjoint in the stage algebra (\dref{lattice-vacuum-model}, \dref{stage-algebra}) and $\pi_k$ is a star homomorphism
+(\dref{stage-projection}).
+
+\qedstep{2}
+\pf $\langle2\rangle2$ to $\langle2\rangle5$.
+
+\step{1}{3} (The code $E_k$.) $I_k$ is an isometry with range in $Z_k$. Let $E_k\colon\Hlim\to Z_k$, $E_k\xi=I_kT_k\xi$. Then $\adj{E_k}E_k=\adj{T_k}T_k$
+is a projection, $\norm{T_k}\le1$, and $\adj{E_k}x=\adj{T_k}\adj{I_k}x$ for $x\in Z_k$.
+\pf The first claim is \mref{sparse-program.isometry} at offset $0<R_k$. So $E_k$ is defined and bounded. For $x\in Z_k$ and $\xi\in\Hlim$
+$\ip{x}{E_k\xi}=\ip{x}{I_kT_k\xi}=\ip{\adj{T_k}\adj{I_k}x}{\xi}$, which is the last claim. With $\adj{I_k}I_k=\one$ it gives
+$\adj{E_k}E_k=\adj{T_k}T_k$. This is a projection by \dref{finite-spin-tower}, so $\norm{T_k\xi}^2=\ip\xi{\adj{T_k}T_k\xi}\le\norm\xi^2$.
+
+\step{1}{4} (The operator $Q_k$.) $K_k'$ maps $Z_k$ into $Z_k$. Its restriction $Q_k\in\BH{Z_k}$ is self-adjoint, and $\ee^{\ii tQ_k}E_k=E_kU_t$ for
+every $t\in\RR$.
+\pf By $\langle1\rangle1$ $K_k$ is self-adjoint and $R_k>0$, so \mref{sparse-program.energy} applies: $K_k'$ is self-adjoint,
+$\projon{Z_k}K_k'=K_k'$ and $K_k'I_k=I_kK_k$. The first two give the claims on $Z_k$ and $Q_k$. By induction $(K_k')^rI_k=I_kK_k^r$ for all
+$r\in\NN$, so the exponential series (\dref{operator-exponential}) gives $\ee^{\ii tK_k'}I_k=I_k\ee^{\ii tK_k}$. On $Z_k$ the powers of $K_k'$ are
+those of $Q_k$, so $\ee^{\ii tQ_k}x=\ee^{\ii tK_k'}x$ for $x\in Z_k$. Hence for $\xi\in\Hlim$
+$\ee^{\ii tQ_k}E_k\xi=I_k\ee^{\ii tK_k}T_k\xi=I_kT_kU_t\xi=E_kU_t\xi$, where $\ee^{\ii tK_k}T_k=T_kU_t$ is part of \dref{finite-spin-tower}.
+
+\step{1}{5} (Off the code.) If $x\in Z_k$ and $\adj{E_k}x=0$, then $\ip x{Q_kx}\ge c_k\norm x^2$.
+\pf Let $y=\adj{I_k}x$. By $\langle1\rangle3$ $\adj{T_k}y=0$, so $(\one-T_k\adj{T_k})y=y$, and $K_ky=c_ky$ by \mref{spin-tower-repad.energy}. By
+\dref{sparse-program} and $\projon{Z_k}x=x$, $Q_kx=I_kK_ky+N_k(x-I_ky)=c_kI_ky+N_k(x-I_ky)$. As $\ip x{I_ky}=\norm y^2$, this gives
+$\ip x{Q_kx}=c_k\norm y^2+N_k(\norm x^2-\norm y^2)$. Now $\norm y\le\norm x$ since $I_k$ is an isometry, and $N_k>c_k$ by $\langle1\rangle1$.
+
+\step{1}{6} (The band.) For every $\varepsilon>0$ there is $k_1$ such that for every $k\ge k_1$ there is an isometry $W_k\colon Z_k\to\Hst{k}$ with
+(a) $B_kW_kx\in\ran{W_k}$ for $x\in Z_k$; (b) $\abs{\ip{W_kx}{B_kW_ky}-\ip x{Q_ky}}\le\varepsilon\norm x\norm y$ for $x,y\in Z_k$;
+(c) $\norm{W_kE_k-\Cmp{k}}\le\varepsilon$; (d) $\ip\varphi{B_k\varphi}\ge c_k\norm\varphi^2$ for $\varphi\in\Hst{k}$ orthogonal to $\ran{W_k}$.
+
+\step{2}{1} There is $k_1$, depending on $\varepsilon$, such that for every $k\ge k_1$ there is an isometry $L_k\colon Z_k\to\Hst{k}'$ whose range is
+invariant under $H_k$, with $\norm{L_k\projon{Z_k}I_k-D_k}\le\varepsilon$,
+$\abs{\ip{L_kx}{H_kL_ky}-\ip x{K_k'y}}\le\varepsilon\norm x\norm y$ for $x,y\in Z_k$, and
+$\ip\psi{H_k\psi}\ge\tfrac14N_k^{36}\norm\psi^2$ for $\psi$ orthogonal to $\ran{L_k}$.
+\pf Let $N_0$ be the number of \mref{neutral-ring-heat.band} for $\varepsilon$. It depends on $\cat$ and $\varepsilon$ only, not on the block, the
+copies, the energy or the numbers $n$, $R$, $d$, so one $N_0$ serves all stages. By $\langle1\rangle1$ $N_k\to\infty$, so there is $k_1$ with
+$N_k\ge N_0$ for all $k\ge k_1$. Let $k\ge k_1$ and apply the output to the block $Y^{\otimes m_k}$, $n=n_k$, $R=R_k$, $d=d_k$, the copies $b_k$
+and $K=K_k$. Its hypotheses hold: the solutions of the block and of the unit are standard by $\langle2\rangle1$ of $\langle1\rangle2$;
+$n_k\ge2$, $R_k\ge2$, $d_k\ge1$, $N_k\ge2$ and $d_k^{n_k}\le N_k$ by $\langle1\rangle1$; $N_k\ge N_0$ by the choice of $k_1$; $b_k$ is a family of
+orthonormal copies of the unit by \dref{lattice-schedule}; $K_k$ is self-adjoint and $\norm{K_k}<N_k$, strictly, by $\langle1\rangle1$.
+
+Let $k\ge k_1$ and $W_k=\Omega_kL_k$.
+
+\step{2}{2} $W_k$ is an isometry and (a) holds.
+\pf $\Omega_k$ is unitary by $\langle1\rangle2$. For $x\in Z_k$ $H_kL_kx=L_kz$ with $z\in Z_k$ by $\langle2\rangle1$, so by $\langle1\rangle2$
+$B_kW_kx=\Omega_kH_kL_kx=W_kz$.
+
+\step{2}{3} (b) holds.
+\pf By $\langle1\rangle2$ $\ip{W_kx}{B_kW_ky}=\ip{\Omega_kL_kx}{\Omega_kH_kL_ky}=\ip{L_kx}{H_kL_ky}$, and $Q_ky=K_k'y$ by $\langle1\rangle4$. Use
+$\langle2\rangle1$.
+
+\step{2}{4} (c) holds.
+\pf $\Cmp{k}=C_kT_k$ by \dref{lattice-vacuum-model}, so $\Cmp{k}=\Omega_kD_kT_k$ by $\langle1\rangle2$. By $\langle1\rangle3$ $\projon{Z_k}I_k=I_k$, so
+$W_kE_k=\Omega_kL_k\projon{Z_k}I_kT_k$. Hence $W_kE_k-\Cmp{k}=\Omega_k(L_k\projon{Z_k}I_k-D_k)T_k$. Its norm is at most $\varepsilon$ by
+$\langle2\rangle1$, since $\norm{\Omega_k}\le1$ and $\norm{T_k}\le1$ by $\langle1\rangle3$.
+
+\step{2}{5} (d) holds.
+\pf Let $\psi=\adj{\Omega_k}\varphi$. As $\Omega_k$ is unitary, $\varphi=\Omega_k\psi$ and $\norm\psi=\norm\varphi$. For $x\in Z_k$
+$\ip{L_kx}\psi=\ip{W_kx}\varphi=0$, so $\psi$ is orthogonal to $\ran{L_k}$. By $\langle1\rangle2$, $\langle2\rangle1$ and $\langle1\rangle1$
+$\ip\varphi{B_k\varphi}=\ip{\Omega_k\psi}{\Omega_kH_k\psi}=\ip\psi{H_k\psi}\ge\tfrac14N_k^{36}\norm\psi^2\ge c_k\norm\varphi^2$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ to $\langle2\rangle5$.
+
+\step{1}{7} $a_k=\norm{j_k\Cmp{k}-J\adj{\Cmp{k}}\Cmp{k}}\to0$.
+\pf The $\Hst{k}$, $\Cmp{k}$ and $\Step{k}$ are a stage tower (\dref{lattice-vacuum-model}), and $j_{k+1}\Step{k}=j_k$ (\dref{vacuum-scaling-limit}).
+So \mref{vector-limit.tower} gives an isometry $J'$ with $j_k\Cmp{k}\xi\to J'\xi$ for every $\xi\in\Hlim$ and, for $m=k$,
+$\norm{j_k\Cmp{k}\adj{\Cmp{k}}\Cmp{k}-J'\adj{\Cmp{k}}\Cmp{k}}\le\sum_{i\ge k}\delta_i$ with
+$\delta_i=\norm{\Step{i}\Cmp{i}-\Cmp{i+1}\adj{\Cmp{i}}\Cmp{i}}$. Also $j_k\Cmp{k}\xi\to J\xi$ (\dref{vacuum-scaling-limit}), so $J'=J$ by uniqueness of
+limits. In a stage tower $\Cmp{k}\adj{\Cmp{k}}\Cmp{k}=\Cmp{k}$, so the left side is $a_k$, and $\sum_i\delta_i<\infty$, so the tails tend to $0$.
+
+\step{1}{8} For $\zeta\in G$ let $\xi_k=\adj{\Cmp{k}}\adj{j_k}\zeta$. Then $\xi_k\to\adj J\zeta$ in norm.
+\pf Let $p_k=\adj{\Cmp{k}}\Cmp{k}$ and $\xi=\adj J\zeta$. The adjoint of $j_k\Cmp{k}-Jp_k$ is $\adj{\Cmp{k}}\adj{j_k}-p_k\adj J$, so
+$\norm{\xi_k-p_k\xi}\le a_k\norm\zeta\to0$ by $\langle1\rangle7$. By $\Cmp{k}\adj{\Cmp{k}}\Cmp{k}=\Cmp{k}$ $p_k$ is a projection, so
+$\norm{\xi-p_k\xi}^2=\norm\xi^2-\ip\xi{p_k\xi}=\norm\xi^2-\norm{\Cmp{k}\xi}^2$. Since $j_k$ and $J$ are isometries and $j_k\Cmp{k}\xi\to J\xi$
+(\dref{vacuum-scaling-limit}), $\norm{\Cmp{k}\xi}=\norm{j_k\Cmp{k}\xi}\to\norm{J\xi}=\norm\xi$. So $p_k\xi\to\xi$.
+
+\step{1}{9} Let $g\in\{f,\conj f\}$. For $\xi\in\Hlim$ let $A_k\xi=\int\eta_k^{-1}g(t/\eta_k)U_t\xi\,dt$. The integral exists, $A_k$ is linear with
+$\norm{A_k}\le\norm f_1$, and $A_k\xi\to\xi$ for every $\xi\in\Hlim$.
+\pf $g$ is integrable, $\int\abs g=\norm f_1$ and $\int g=1$, since $\int\conj f=\conj{\int f}=1$. By \mref{output-words.continuity}, with the
+hypotheses on $X$ of \dref{net-dynamics}, $t\mapsto U_t\xi$ is continuous, and $\norm{U_t\xi}=\norm\xi$ as $U_t$ is unitary. As $\eta_k>0$, the
+substitution $t=\eta_ku$ gives $A_k\xi=\int g(u)U_{\eta_ku}\xi\,du$, which exists and has norm at most $\norm f_1\norm\xi$. It is linear in $\xi$.
+Since $\int g=1$, $A_k\xi-\xi=\int g(u)(U_{\eta_ku}\xi-\xi)\,du$. For fixed $u$, $\eta_ku\to0$, so $U_{\eta_ku}\xi\to U_0\xi$ by continuity, and
+$U_0=\one$: by \dref{strip-unitary} $U_0X=g_0(X)=X$ and $\one$ is the only bounded operator with this property. The integrand has norm at most
+$2\abs{g(u)}\norm\xi$. So $A_k\xi-\xi\to0$ by dominated convergence.
+
+\step{1}{10} For $g\in\{f,\conj f\}$, $A_k$ as in $\langle1\rangle9$ and $\zeta\in G$: $j_k\Cmp{k}A_k\adj{\Cmp{k}}\adj{j_k}\zeta\to J\adj J\zeta$.
+\pf Let $\xi=\adj J\zeta$ and $\xi_k$ be as in $\langle1\rangle8$. By $\langle1\rangle9$
+$\norm{A_k\xi_k-\xi}\le\norm f_1\norm{\xi_k-\xi}+\norm{A_k\xi-\xi}$, which tends to $0$ by $\langle1\rangle8$ and $\langle1\rangle9$. In the stage tower
+$\norm{\Cmp{k}}\le1$, so $\norm{j_k\Cmp{k}A_k\xi_k-J\xi}\le\norm{A_k\xi_k-\xi}+\norm{j_k\Cmp{k}\xi-J\xi}$, and the last term tends to $0$
+(\dref{vacuum-scaling-limit}).
+
+\step{1}{11} (One late stage.) Let $g\in\{f,\conj f\}$, $\rho>0$ and $A_k$ as in $\langle1\rangle9$. There is $k_0$ such that for all $k\ge k_0$ and
+all $\varphi\in\Hst{k}$
+$$\norm{\int\eta_k^{-1}g(t/\eta_k)\,\ee^{\ii tB_k}\varphi\,dt-\Cmp{k}A_k\adj{\Cmp{k}}\varphi}\le\rho\norm\varphi .$$
+
+\step{2}{1} (Order of choices.) There are $\varepsilon,S>0$, depending on $g$ and $\rho$ only, with the property of \mref{short-time-band.band} for the
+weight $g$ and the bound $\rho$. For this $\varepsilon$ let $N_0$ and then $k_1$ be as in $\langle1\rangle6$. There is $k_0\ge k_1$ such that $\eta_k\le1$ and
+$\eta_kc_k\ge S$ for all $k\ge k_0$.
+\pf $g$ is integrable, so \mref{short-time-band.band} applies, and its $\varepsilon$ and $S$ are chosen before the spaces, the operators, the number called
+$g$ there and the width. So they do not depend on $k$. For $k\ge k_1$ the reason is $N_k=n_kR_k\to\infty$. By hypothesis $\eta_k\to0$, so $\eta_k\le1$
+eventually, and $\eta_kc_k\to\infty$, so $\eta_kc_k\ge S$ eventually.
+
+Let $k\ge k_0$ and let $W_k$ be the isometry of $\langle1\rangle6$ for $\varepsilon$. We apply \mref{short-time-band.band} with $E'=\Hst{k}$, $Z_k$ for
+the space of $Q$, $H=\Hlim$, $B=B_k$, $Q=Q_k$, $W=W_k$, the heat $X$, $E=E_k$, $\Lambda=\Cmp{k}$, the lower bound $c_k$ and $\eta=\eta_k$. The next
+steps are its hypotheses.
+
+\step{2}{2} $\Hst{k}$ and $Z_k$ are finite-dimensional, and $B_k$, $Q_k$ are self-adjoint.
+\pf $\Hst{k}$ is a space of morphisms of $\cat$ (\dref{neutral-ring}, \dref{unitary-fusion-category}), and $Z_k$ is a space of functions on a finite
+set (\dref{sparse-prefix-space}). The rest is $\langle1\rangle2$ and $\langle1\rangle4$.
+
+\step{2}{3} $W_k$ is an isometry with range invariant under $B_k$, and $\abs{\ip{W_kx}{B_kW_ky}-\ip x{Q_ky}}\le\varepsilon\norm x\norm y$ for
+$x,y\in Z_k$.
+\pf $\langle1\rangle6$, (a) and (b), as $k\ge k_1$.
+
+\step{2}{4} $X$ is injective with $0\le X\le\one$.
+\pf \dref{net-dynamics}.
+
+\step{2}{5} $\adj{E_k}E_k$ is a projection, and $\ee^{\ii tQ_k}E_k=E_kU_t$ for all $t\in\RR$.
+\pf $\langle1\rangle3$ and $\langle1\rangle4$.
+
+\step{2}{6} $\norm{\Cmp{k}}\le1$ and $\norm{W_kE_k-\Cmp{k}}\le\varepsilon$.
+\pf The comparisons of a stage tower are contractions (\dref{lattice-vacuum-model}). The second claim is $\langle1\rangle6$, (c).
+
+\step{2}{7} $\ip x{Q_kx}\ge c_k\norm x^2$ if $x\in Z_k$ and $\adj{E_k}x=0$, and $\ip\varphi{B_k\varphi}\ge c_k\norm\varphi^2$ if $\varphi\in\Hst{k}$ is
+orthogonal to $\ran{W_k}$.
+\pf $\langle1\rangle5$ and $\langle1\rangle6$, (d).
+
+\step{2}{8} $0<\eta_k\le1$ and $\eta_kc_k\ge S$.
+\pf $\eta_k>0$ is a hypothesis of \textbf{width}. The rest is $\langle2\rangle1$, as $k\ge k_0$.
+
+\qedstep{2}
+\pf By $\langle2\rangle2$ to $\langle2\rangle8$ \mref{short-time-band.band} applies for every $k\ge k_0$. Its conclusion is the claim, since
+$\int\eta_k^{-1}g(t/\eta_k)U_t\adj{\Cmp{k}}\varphi\,dt=A_k\adj{\Cmp{k}}\varphi$ by $\langle1\rangle9$.
+
+\step{1}{12} \textbf{width} holds.
+\pf Let $g\in\{f,\conj f\}$, $\zeta\in G$ and $v_k=j_k\int\eta_k^{-1}g(t/\eta_k)\,\ee^{\ii tB_k}\adj{j_k}\zeta\,dt$. Let $\rho>0$. By $\langle1\rangle11$ for
+$\varphi=\adj{j_k}\zeta$, with $\norm\varphi\le\norm\zeta$ and $j_k$ an isometry, $\norm{v_k-j_k\Cmp{k}A_k\adj{\Cmp{k}}\adj{j_k}\zeta}\le\rho\norm\zeta$ for
+all $k\ge k_0$, where $k_0$ depends on $g$ and $\rho$. With $\langle1\rangle10$ this gives $\limsup_k\norm{v_k-J\adj J\zeta}\le\rho\norm\zeta$. Here $v_k$ does
+not depend on $\rho$, and $\rho>0$ is arbitrary. So $v_k\to J\adj J\zeta$, which is the condition of \dref{time-resolution-family}.
+
+\step{1}{13} \textbf{inverse\_cells} holds.
+\pf Let $n_k^2\le c_k$ for all $k$ and $\eta_k=1/n_k$. By $n_0\ge2$ and $n_{k+1}=2n_k$ (\dref{finite-spin-tower}) $n_k=2^kn_0>0$ and $n_k\to\infty$. So
+$\eta_k>0$, $\eta_k\to0$, and $\eta_kc_k\ge n_k^2/n_k=n_k\to\infty$. Apply $\langle1\rangle12$ to this $\eta$.
+
+\qedstep{1}
+\pf $\langle1\rangle12$ and $\langle1\rangle13$.
+\end{proof}
+
+\begin{remark}
+The convergence is strong, not in norm, because $A_k\to\one$ and $\adj{\Cmp{k}}\Cmp{k}\to\one$ only strongly. The operators are those on the neutral rings;
+the represented averages, with $\sigma_k$, are not treated here. The statement of the source on the heats at inverse temperature $1/n_k$ is not claimed.
+Of $n_0\ge2$ only $n_k\ge2$ for large $k$ is used, which holds for every finite spin tower.
+\end{remark}

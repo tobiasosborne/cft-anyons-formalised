@@ -1,0 +1,129 @@
+\modulehead{grid-cut-law}{The law of the cuts on a grid: normalisation and gaps}
+\begin{statement}
+\textbf{normalised.} Let $m,q,n,g\ge1$, $\xi\in\RR^{m}$ and $k\in\NN$ such that $64\,q\,4^k$ divides $ng$. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and the widths
+$\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}, and $N_k=2^km$ \dref{cut-count}. Then $\sum_xF_k(x)^2=(ng)^{N_k}$, where $x$ runs over all configurations of $N_k$ labels on the grid of the
+points $j/n+o/(ng)$ \dref{grid-point}.
+
+\textbf{gaps.} Let $m,q\ge1$, $\xi\in\RR^{m}$ with $\xi_0=0$ and $1/q\le\NextCut{\xi}{j}-\xi_j<1/16$ for all $j$ \dref{next-cut}, $k\in\NN$, and let $x$ be a configuration of $N_k$ labels in
+$\Circ$ with $F_k(x)\ne0$, where $F_k$ is the amplitude \dref{cut-law} for $\xi$ and $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $s$ be a real lift of $x_0$. Then there are real
+lifts $y_i$ of all $x_i$ with $y_0=s$ and $\bigl|2^k(\NextCut{y}{i}-y_i)-(\NextCut{\xi}{j}-\xi_j)\bigr|\le3/(64q)$ for every label $i$, where $j$ is the integer part of $i/2^k$.
+\end{statement}
+
+\begin{proof}
+For real $a$ let $[a]$ be its class in $\Circ$, so $[a+1]=[a]$ and $\norm{[a]}=\min_{r\in\ZZ}\abs{a-r}$. In particular $\norm{[a]}=\abs{a}$ if $\abs{a}\le\tfrac12$. The function $g_\varepsilon$ with an index is the one of
+\dref{hat-amplitude}, and the number $g$ without an index is the number of places in a bin. A sum $i+1$ of labels of a configuration of $N$ labels is taken modulo $N$. By \dref{cut-jitter} all $\varepsilon_j$ are positive and at most $1/64$.
+
+\step{1}{1} (One variable.) Let $L,p\in\NN$ with $p\ge1$ and $2p\le L$, let $\varepsilon=p/L$ and $t\in\Circ$. Then $\sum_{a\in\Zmod{L}}g_\varepsilon([a/L]+t)^2=L$.
+
+\step{2}{1} There are $c\in\ZZ$ and $\theta\in[0,1)$ with $t=[(c+\theta)/L]$, and the sum equals $\sum_{a\in\Zmod{L}}g_\varepsilon([(a+\theta)/L])^2$.
+\pf Let $\tau$ be a real lift of $t$, $c$ the integer part of $\tau L$ and $\theta=\tau L-c$. The class $[a/L]$ depends only on $a$ modulo $L$, and $a\mapsto a+c$ is a bijection of $\Zmod{L}$.
+
+\step{2}{2} The map $e\colon\{-p,\dots,p-1\}\to\Zmod{L}$, $i\mapsto i$ modulo $L$, is injective.
+\pf Two elements of the domain differ by at most $2p-1<L$.
+
+\step{2}{3} $g_\varepsilon([(i+\theta)/L])^2=\frac Lp\bigl(1-\abs{i+\theta}/p\bigr)$ for $-p\le i\le p-1$.
+\pf $-p\le i+\theta<p$, so $\abs{(i+\theta)/L}\le p/L\le\tfrac12$. Hence $\norm{[(i+\theta)/L]}=\abs{i+\theta}/L$, and its quotient by $\varepsilon$ is $\abs{i+\theta}/p\le1$. So the maximum in \dref{hat-amplitude} is
+$1-\abs{i+\theta}/p$, and $1/\varepsilon=L/p$.
+
+\step{2}{4} If $a\in\Zmod{L}$ is not in the image of $e$, then $g_\varepsilon([(a+\theta)/L])=0$.
+\pf We show the contraposition. Let $b\in\ZZ$ represent $a$ and let $g_\varepsilon([(b+\theta)/L])\ne0$. By \dref{hat-amplitude} $\norm{[(b+\theta)/L]}<\varepsilon$, so there is $r\in\ZZ$ with $\abs{(b+\theta)/L-r}<p/L$. Then $i=b-Lr$ satisfies
+$\abs{i+\theta}<p$, so $-p-1<i<p$ because $0\le\theta<1$. So $-p\le i\le p-1$ and $a=e(i)$.
+
+\step{2}{5} $\sum_{i=-p}^{p-1}(1-\abs{i+\theta}/p)=p$.
+\pf Pair $i-p$ with $i$ for $0\le i\le p-1$. Here $i-p+\theta<0\le i+\theta$, so $\abs{i-p+\theta}+\abs{i+\theta}=p$, and the two terms add up to $2-1=1$. There are $p$ pairs.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle4$ the sum is $\sum_{i=-p}^{p-1}g_\varepsilon([(i+\theta)/L])^2$, which is $\frac Lp\cdot p=L$ by $\langle2\rangle3$ and $\langle2\rangle5$.
+
+\step{1}{2} \textbf{normalised} holds. Let $m,q,n,g\ge1$ and $\xi\in\RR^m$, let $L=ng$, let $P=\Zmod{n}\times\upto{g}$ be the set of places, and for $v\in P$ let $G(v)\in\Circ$ be its point \dref{grid-point}. For a map
+$u$ into $P$ let $Gu$ be the composition.
+
+\step{2}{1} $\sum_{v\in P}f(G(v))=\sum_{a\in\Zmod{L}}f([a/L])$ for every $f\colon\Circ\to\RR$.
+\pf Represent the elements of $\Zmod{n}$ by $0\le j<n$. By division with remainder $(j,o)\mapsto gj+o$ is a bijection from $\{0,\dots,n-1\}\times\{0,\dots,g-1\}$ to $\{0,\dots,ng-1\}$, which represents $\Zmod{L}$. Moreover
+$G(j,o)=[j/n+o/(ng)]=[(gj+o)/L]$ \dref{grid-point}.
+
+\step{2}{2} Let $j\in\NN$ such that $64\,q\,4^j$ divides $L$, and let $t\in\Circ$. Then $\sum_{v\in P}g_{\varepsilon_j}(G(v)+t)^2=L$.
+\pf Let $L=64\,q\,4^jp$. Then $p\ge1$ since $L\ge1$, $\varepsilon_j=p/L$ \dref{cut-jitter}, and $2p\le64p\le L$. Use $\langle2\rangle1$ with $f(w)=g_{\varepsilon_j}(w+t)^2$ and $\langle1\rangle1$.
+
+\step{2}{3} (Stage $0$.) If $64\,q$ divides $L$, then $\sum_{x\colon\upto{m}\to P}F_0(Gx)^2=L^m$.
+\pf A configuration $x$ is a pair of $x_0\in P$ and the family $(x_i)_{i\ne0}$ in $P$. By \dref{cut-law} and since a product of sums over $P$ is the sum over all families, the sum is
+$\sum_{x_0\in P}\prod_{i\ne0}\sum_{v\in P}g_{\varepsilon_0}\bigl(G(v)-G(x_0)-[\xi_i]\bigr)^2$. By $\langle2\rangle2$ with $j=0$ and $t=-G(x_0)-[\xi_i]$ each inner sum is $L$. The product has $m-1$ factors, and it is $1$ if $m=1$. So the sum is
+$\sum_{x_0\in P}L^{m-1}$, and $P$ has $ng=L$ elements.
+
+\step{2}{4} Let $N\ge1$ and let $X$ be a set. Then $z\mapsto\bigl((z_{2i})_{i<N},(z_{2i+1})_{i<N}\bigr)$ is a bijection from the maps $\upto{2N}\to X$ to the pairs of maps $\upto{N}\to X$.
+\pf Every $l<2N$ is $2i$ or $2i+1$ for exactly one $i<N$, and only one of the two cases occurs. So $\upto{2N}$ is the disjoint union of the images of the injections \dref{even-label} and \dref{odd-label}.
+
+\step{2}{5} (Step.) Let $k\in\NN$ such that $64\,q\,4^{k+1}$ divides $L$, and let $\sum_{u\colon\upto{N_k}\to P}F_k(Gu)^2=L^{N_k}$. Then $\sum_{z\colon\upto{N_{k+1}}\to P}F_{k+1}(Gz)^2=L^{N_{k+1}}$.
+\pf $N_{k+1}=2N_k$ \dref{cut-count}. For $u\colon\upto{N_k}\to P$ and $i<N_k$ let $t_i(u)=-G(u_i)-\bigl[\tfrac12\norm{G(u_{i+1})-G(u_i)}\bigr]$. By \dref{cut-law} and $\langle2\rangle4$ the sum over $z$ is
+$\sum_uF_k(Gu)^2\sum_{w\colon\upto{N_k}\to P}\prod_{i<N_k}g_{\varepsilon_{k+1}}(G(w_i)+t_i(u))^2$. The inner sum is $\prod_{i<N_k}\sum_{v\in P}g_{\varepsilon_{k+1}}(G(v)+t_i(u))^2=L^{N_k}$ by $\langle2\rangle2$ with $j=k+1$. So the sum over $z$ is
+$L^{N_k}\cdot L^{N_k}=L^{2N_k}$.
+
+\qedstep{2}
+\pf Induction on $k$, for the claim that $64\,q\,4^k\mid L$ implies $\sum_xF_k(Gx)^2=L^{N_k}$. The case $k=0$ is $\langle2\rangle3$ with $N_0=m$ \dref{cut-count}. If $64\,q\,4^{k+1}\mid L$, then $64\,q\,4^k\mid L$, so the claim for $k$ applies, and $\langle2\rangle5$ gives
+the claim for $k+1$.
+
+\step{1}{3} \textbf{gaps} holds. Let $m,q\ge1$ and $\xi\in\RR^m$ with $\xi_0=0$ and $1/q\le D_j<1/16$ for all $j<m$, where $D_j=\NextCut{\xi}{j}-\xi_j$. Let $\varepsilon_j=1/(64\,q\,4^j)$.
+
+\step{2}{1} $1/q=64\varepsilon_0$, $\varepsilon_0<1/1024$, and $2^{j}\varepsilon_{j}=2^{-j}\varepsilon_0$ for all $j\in\NN$.
+\pf The two equations are \dref{cut-jitter} and $2^j/4^j=2^{-j}$. Since $m\ge1$ there is a $D_0$, and $64\varepsilon_0=1/q\le D_0<1/16$.
+
+\step{2}{2} Let $N\ge1$, let $x\colon\upto{N}\to\Circ$ and let $y_i$ be real lifts of all $x_i$. Then $[\NextCut{y}{i}-y_i]=x_{i+1}-x_i$ for all $i<N$, also for the last label $i=N-1$.
+\pf If $i+1<N$, then $\NextCut{y}{i}=y_{i+1}$. If $i=N-1$, then $\NextCut{y}{i}=y_0+1$ and $[y_0+1]=[y_0]=x_0=x_{i+1}$ \dref{next-cut}.
+
+\step{2}{3} If $u\in\Circ$, $\varepsilon>0$ and $g_\varepsilon(u)\ne0$, then $u=[\delta]$ for a real $\delta$ with $\abs{\delta}<\varepsilon$.
+\pf If $\norm{u}\ge\varepsilon$, then the maximum in \dref{hat-amplitude} is $0$ and $g_\varepsilon(u)=0$. So $\norm{u}<\varepsilon$. Let $a$ be a lift of $u$ and $r$ an integer with $\abs{a-r}=\norm{u}$, and take $\delta=a-r$.
+
+\step{2}{4} For $k\in\NN$ let $C(k)$ be the following claim. For every $x\colon\upto{N_k}\to\Circ$ with $F_k(x)\ne0$ and every real lift $s$ of $x_0$ there are real lifts $y_i$ of all $x_i$ with $y_0=s$ and
+$\bigl|2^k(\NextCut{y}{i}-y_i)-D_j\bigr|\le(3-2^{-k})\varepsilon_0$ for all $i<N_k$ and $j<m$ such that $j$ is the integer part of $i/2^k$. Then $C(0)$ holds.
+
+\step{3}{1} Let $F_0(x)\ne0$ and $[s]=x_0$. There are real $\delta_i$, $i<m$, with $\delta_0=0$, $\abs{\delta_i}<\varepsilon_0$ and $x_i=[s+\xi_i+\delta_i]$ for all $i<m$.
+\pf For $i\ne0$ the factor $g_{\varepsilon_0}(x_i-x_0-[\xi_i])$ of $F_0(x)$ \dref{cut-law} is not $0$, and $\langle2\rangle3$ gives $\delta_i$ with $x_i=x_0+[\xi_i]+[\delta_i]$. For $i=0$ use $\xi_0=0$.
+
+\step{3}{2} Let $y_i=s+\xi_i+\delta_i$. Then $y_0=s$ and $\NextCut{y}{i}-y_i=D_i+\delta_{i+1}-\delta_i$ for all $i<m$.
+\pf $\xi_0=\delta_0=0$ gives $y_0=s$. If $i+1<m$, then $\NextCut{y}{i}=y_{i+1}=s+\NextCut{\xi}{i}+\delta_{i+1}$. If $i=m-1$, then $\NextCut{y}{i}=y_0+1=s+(\xi_0+1)+\delta_0=s+\NextCut{\xi}{i}+\delta_{i+1}$, since $i+1$ is the label $0$ \dref{next-cut}.
+Subtract $y_i$.
+
+\qedstep{3}
+\pf Here $N_0=m$ \dref{cut-count}, $2^0=1$ and $j=i$. By $\langle3\rangle1$ the $y_i$ of $\langle3\rangle2$ are lifts of the $x_i$, and the error is $\abs{\delta_{i+1}-\delta_i}\le2\varepsilon_0=(3-2^{0})\varepsilon_0$.
+
+\step{2}{5} $C(k)$ implies $C(k+1)$ for all $k\in\NN$. Let $C(k)$ hold, let $z\colon\upto{N_{k+1}}\to\Circ$ with $F_{k+1}(z)\ne0$ and let $s$ be a real lift of $z_0$. Let $N=N_k$, so $N_{k+1}=2N$ \dref{cut-count}, and let $x_i=z_{2i}$ for $i<N$.
+
+\step{3}{1} There are real lifts $Y_i$ of $x_i$, $i<N$, with $Y_0=s$, such that $d_i=\NextCut{Y}{i}-Y_i$ satisfies $\abs{2^kd_i-D_j}\le(3-2^{-k})\varepsilon_0$ for all $i<N$ and $j<m$ such that $j$ is the integer part of $i/2^k$.
+\pf By \dref{cut-law} $F_k(x)$ is a factor of $F_{k+1}(z)$, so $F_k(x)\ne0$. Moreover $x_0=z_0=[s]$. Use $C(k)$.
+
+\step{3}{2} $0<d_i<\tfrac12$ for all $i<N$.
+\pf The integer part $j$ of $i/2^k$ is less than $m$, since $i<N=2^km$. By $\langle3\rangle1$, $\langle2\rangle1$ and the bounds on $D_j$ we get $2^kd_i\ge D_j-3\varepsilon_0\ge61\varepsilon_0>0$ and $2^kd_i\le D_j+3\varepsilon_0<\tfrac1{16}+\tfrac3{1024}<\tfrac12$. The first gives
+$d_i>0$, and then $d_i\le2^kd_i<\tfrac12$.
+
+\step{3}{3} $\norm{x_{i+1}-x_i}=d_i$ for all $i<N$.
+\pf $x_{i+1}-x_i=[d_i]$ by $\langle2\rangle2$, and $\norm{[d_i]}=\abs{d_i}=d_i$ by $\langle3\rangle2$.
+
+\step{3}{4} There are real $\delta_i$, $i<N$, with $\abs{\delta_i}<\varepsilon_{k+1}$ and $z_{2i+1}=[Y_i+\tfrac12d_i+\delta_i]$.
+\pf The factor $g_{\varepsilon_{k+1}}\bigl(z_{2i+1}-x_i-[\tfrac12\norm{x_{i+1}-x_i}]\bigr)$ of $F_{k+1}(z)$ \dref{cut-law} is not $0$. By $\langle3\rangle3$ and $\langle2\rangle3$ $z_{2i+1}-x_i-[\tfrac12d_i]=[\delta_i]$ with $\abs{\delta_i}<\varepsilon_{k+1}$, and $x_i=[Y_i]$.
+
+\step{3}{5} Let $y_{2i}=Y_i$ and $y_{2i+1}=Y_i+\tfrac12d_i+\delta_i$ for $i<N$. This defines $y\in\RR^{2N}$, $y_l$ is a lift of $z_l$ for every $l<2N$, and $y_0=s$.
+\pf Every $l<2N$ is $2i$ or $2i+1$ for exactly one $i<N$, as in step $\langle2\rangle4$ of $\langle1\rangle2$. The lifts are those of $\langle3\rangle1$ and $\langle3\rangle4$, and $y_0=Y_0=s$.
+
+\step{3}{6} $\NextCut{y}{2i}=y_{2i+1}$ and $\NextCut{y}{2i+1}=\NextCut{Y}{i}$ for all $i<N$.
+\pf $2i+1<2N$ gives the first equation \dref{next-cut}. If $i+1<N$, then $2i+2<2N$ and $\NextCut{y}{2i+1}=y_{2(i+1)}=Y_{i+1}=\NextCut{Y}{i}$. If $i=N-1$, then $2i+1=2N-1$ is the last label, and $\NextCut{y}{2i+1}=y_0+1=Y_0+1=\NextCut{Y}{i}$.
+
+\step{3}{7} $\NextCut{y}{2i}-y_{2i}=\tfrac12d_i+\delta_i$ and $\NextCut{y}{2i+1}-y_{2i+1}=\tfrac12d_i-\delta_i$ for all $i<N$.
+\pf Insert $\langle3\rangle5$ in $\langle3\rangle6$, with $\NextCut{Y}{i}=Y_i+d_i$.
+
+\step{3}{8} Let $l<2N$, $i$ the integer part of $l/2$ and $j<m$ the integer part of $l/2^{k+1}$. Then $\bigl|2^{k+1}(\NextCut{y}{l}-y_l)-D_j\bigr|\le(3-2^{-(k+1)})\varepsilon_0$.
+\pf $i<N$, $l$ is $2i$ or $2i+1$, and $j$ is the integer part of $i/2^k$. By $\langle3\rangle7$ $2^{k+1}(\NextCut{y}{l}-y_l)=2^kd_i\pm2^{k+1}\delta_i$. By $\langle3\rangle1$, $\langle3\rangle4$ and $\langle2\rangle1$ the error is at most
+$(3-2^{-k})\varepsilon_0+2^{k+1}\varepsilon_{k+1}=(3-2^{-k}+2^{-(k+1)})\varepsilon_0=(3-2^{-(k+1)})\varepsilon_0$.
+
+\qedstep{3}
+\pf The $y_l$ are lifts of the $z_l$ with $y_0=s$ by $\langle3\rangle5$, and $\langle3\rangle8$ is the bound of $C(k+1)$.
+
+\qedstep{2}
+\pf $C(k)$ holds for all $k$ by induction, $\langle2\rangle4$ and $\langle2\rangle5$. Moreover $(3-2^{-k})\varepsilon_0\le3\varepsilon_0=3/(64q)$.
+
+\qedstep{1}
+\pf $\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+The proof gives $(3-2^{-k})/(64q)$ in \textbf{gaps}. That the gaps of the lifts add up to one turn is not used: by \dref{next-cut} the gap after the last label is measured to $y_0+1$, and $\langle3\rangle2$ of $\langle2\rangle4$ treats it with the others.
+\textbf{normalised} needs no hypothesis on $\xi$. The upper bound $1/16$ is used only for $d_i<\tfrac12$ in $\langle3\rangle2$ of $\langle2\rangle5$, and the lower bound $1/q$ only for $d_i>0$ there and, with $1/16$, for the size of $\varepsilon_0$.
+\end{remark}

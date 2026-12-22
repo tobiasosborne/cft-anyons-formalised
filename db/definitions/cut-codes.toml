@@ -145,11 +145,11 @@ lean_form = '''def partialWord {ι J : Type*} {n g : ℕ} (x : ι → Option (ZM
 [[definition]]
 id = "label-creation"
 term = "creation of a label in a set of bins"
-statement = '''Let $A\subseteq\Zmod{n}$ be finite, $t\in\iota$ a label, $j_0\in J$, and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}. For every word $u$ on $A$ let $a_u\colon A\times\upto{g}\to\CC$ be amplitudes. Let $U$ be the set of the words $u$ on $A$ in which $t$ is absent and $\sum_y\abs{a_u(y)}^2=1$. For $u\in U$ let $\psi_u=\sum_ya_u(y)\,\delta_{u,y}$ in $\ell^2$ of the words on $A$, where $\delta_{u,y}$ is the basis vector of the word $u$ with $t$ written at the place $y$ with the letter $j_0$. The families $(\delta_u)_{u\in U}$ and $(\psi_u)_{u\in U}$ are orthonormal and orthogonal to each other. The creation operator of $t$ is the run operator \dref{run-operator} of the unitary that exchanges $\delta_u$ and $\psi_u$ for all $u\in U$ and is the identity on the orthogonal complement of all these vectors. In the code the amplitudes depend on two labels $s,s'$ and must be those of \dref{pair-amplitude} with the condition \dref{creation-condition}: (R1) $s$ lies in the first parent bin of the run, so that only one window acts, and (R2) the operator acts only if $s$ and $s'$ each occur exactly once in the run and at a distance in the prescribed range, and it is the identity on all other words.'''
-notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. Unitary for every family of amplitudes, since the normalisation is tested inside the definition. Without R1 the windows of several runs that contain both labels would act one after the other; without R2 the gate could act for a wrong pair or on words that no configuration gives. Words in which t occurs twice are fixed. The letter j_0 is that of the vacuum vector Ω in a basis of H that contains Ω.'''
+statement = '''Let $A\subseteq\Zmod{n}$ be finite, $t\in\iota$ a label, $j_0\in J$, and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}. For every word $u$ on $A$ let $a_u\colon A\times\upto{g}\to\CC$ be amplitudes. Let $U$ be the set of the words $u$ on $A$ in which $t$ is absent and $\sum_y\abs{a_u(y)}^2=1$. For $u\in U$ let $\psi_u=\sum_ya_u(y)\,\delta_{u,y}$ in $\ell^2$ of the words on $A$, where $\delta_{u,y}$ is the basis vector of the word $u$ with $t$ written at the place $y$ with the letter $j_0$. The families $(\delta_u)_{u\in U}$ and $(\psi_u)_{u\in U}$ are orthonormal and orthogonal to each other. The creation operator of $t$ is the run operator \dref{run-operator} of the unitary that exchanges $\delta_u$ and $\psi_u$ for all $u\in U$ and is the identity on the orthogonal complement of all these vectors.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. Unitary for every family of amplitudes, since the normalisation is tested inside the definition. The cut circuit takes the amplitudes pair-amplitude with a relation that contains two conditions. R1: the left label lies in the first parent bin of the run, so that only one window acts; without it the windows of several runs that contain both labels would act one after the other. R2: the two labels are at the distance of neighbours; without it the gate could act for a wrong pair or on words that no configuration gives. Words in which t occurs twice are fixed. The letter j_0 is that of the vacuum vector Ω in a basis of H that contains Ω.'''
 lean = "CftAnyons.createOp"
 lean_status = "todo"
-uses = ["cut-letter", "run-operator", "unitary", "pair-amplitude", "creation-condition"]
+uses = ["cut-letter", "run-operator", "unitary", "pair-amplitude"]
 lean_form = '''noncomputable def createOp {A : Set (ZMod n)} [Fintype A] (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) (t : ι) (j₀ : J)
     (a : (A → CutLetter ι g J) → A × Fin g → ℂ) : 𝒟 →L[ℂ] 𝒟'''
 
@@ -157,7 +157,7 @@ lean_form = '''noncomputable def createOp {A : Set (ZMod n)} [Fintype A] (B : Hi
 id = "pair-amplitude"
 term = "amplitudes that depend on the places of two labels"
 statement = '''Let $A\subseteq\Zmod{n}$, let $s,s'\in\iota$ be labels, $C$ a relation on $A\times\upto{g}$ and $a_{p,p'}\colon A\times\upto{g}\to\CC$ for $p,p'\in A\times\upto{g}$. For a word $u$ on $A$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter} the amplitudes are $a_{p,p'}$ if $s$ and $s'$ each occur exactly once in $u$, $s$ at the place $p$ and $s'$ at $p'$, and $C(p,p')$ holds. Otherwise they are $0$.'''
-notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. The amplitudes of label-creation for the gate that writes the new label between two neighbours s, s'. The relation is creation-condition.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. The amplitudes of label-creation for the gate that writes the new label between two neighbours s, s'. The relation is given in the module of the cut circuit; it contains R1 and R2, see label-creation.'''
 lean = "CftAnyons.pairAmplitude"
 lean_status = "todo"
 uses = ["cut-letter", "ring-sites"]
@@ -166,14 +166,50 @@ lean_form = '''noncomputable def pairAmplitude {A : Set (ZMod n)} (s s' : ι) (c
 -- a p p' y if s, s' occur once each in u, at p and p', and cond p p'; else 0'''
 
 [[definition]]
-id = "creation-condition"
-term = "condition for the creation of a label between two labels"
-statement = '''Let $A\subseteq\Zmod{n}$ be a run of bins that starts at $j_0$, and $\lambda,\mu$ integers. For a place $p=(j,o)\in A\times\upto{g}$ let $h(p)=rg+o$, where $r\in\{0,\dots,n-1\}$ is $j-j_0$ modulo $n$. The condition on places $p$ of the left label and $p'$ of the right label is (R1) $p$ lies in the bin $j_0$ or $j_0+1$, the first parent bin of the run, and (R2) $\lambda\le h(p')-h(p)\le\mu$.'''
-notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. h counts steps of the grid from the start of the run. In the circuit λ and μ are 3/4 of 2^-k times the smallest reference gap and 1/n_k, both in steps of the grid. The gate is wrong without R1 and R2: R1 selects one window for each pair of labels, R2 excludes pairs that are not neighbours in the order of the circle. That each label occurs only once in the run is part of pair-amplitude.'''
-lean = "CftAnyons.CreationCond"
+id = "child-place"
+term = "place on the finer grid"
+statement = '''Let $n\ge1$, $m=2n$ and $2g'=Mg$. For a place $(j,o)\in\Zmod{n}\times\upto{g}$, a bin and an offset, and $c\in\upto{M}$ let $P=M(jg+o)+c$, with $j$ read in $\{0,\dots,n-1\}$. The child place is the pair in $\Zmod{m}\times\upto{g'}$ of the integral part of $P/g'$ and the remainder of $P$ modulo $g'$.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The coarse grid has ng points, the fine one mg' = Mng. P is the number of the fine point: the coarse point number jg + o is the fine point number M(jg + o), and c counts the fine steps from it. The parent bin j has the child bins 2j and 2j+1. The Lean form takes any m; the results assume m = 2n.'''
+lean = "CftAnyons.childPlace"
 lean_status = "todo"
-uses = ["ring-sites"]
-lean_form = '''def CreationCond {A : Set (ZMod n)} (j₀ : ZMod n) (lo hi : ℤ) (p p' : A × Fin g) : Prop :=
-  (p.1.1 - j₀).val < 2 ∧
-    lo ≤ (((p'.1.1 - j₀).val * g + p'.2.val : ℕ) : ℤ) - ((p.1.1 - j₀).val * g + p.2.val : ℕ) ∧
-    (((p'.1.1 - j₀).val * g + p'.2.val : ℕ) : ℤ) - ((p.1.1 - j₀).val * g + p.2.val : ℕ) ≤ hi'''
+uses = ["ring-sites", "fin"]
+lean_form = '''def childPlace {n g g' M : ℕ} (m : ℕ) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) : ZMod m × Fin g' :=
+  (((M * (p.1.val * g + p.2.val) + c.val) / g' : ℕ), ⟨(M * (p.1.val * g + p.2.val) + c.val) % g', _⟩)'''
+
+[[definition]]
+id = "spread-entry"
+term = "spread amplitude of one label"
+statement = '''Let $M\ge1$. For $a$ which is nothing or a pair $(o,e)$ in $\upto{g}\times J$, and $x_0,x_1$ each nothing or a pair in $\upto{g'}\times J$, the spread amplitude is: $1$ if $a$, $x_0$ and $x_1$ are all nothing; $M^{-1/2}$ if $a=(o,e)$, exactly one $x_s$ is a pair, this pair is $(o',e)$ with the same $e$, and the integral part of $(sg'+o')/M$ is $o$; and $0$ otherwise.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. One label in a parent bin and its two child bins. An absent label stays absent; a label at o goes with equal amplitudes to the M fine offsets above o, and keeps its letter.'''
+lean = "CftAnyons.spreadEntry"
+lean_status = "todo"
+uses = ["cut-letter", "fin"]
+lean_form = '''open scoped Classical in
+def spreadEntry {g g' : ℕ} {J : Type*} (M : ℕ) : Option (Fin g × J) → Option (Fin g' × J) × Option (Fin g' × J) → ℂ
+  | none, (none, none) => 1
+  | some (o, e), (some (o', e'), none) => if o'.val / M = o.val ∧ e' = e then ((√M : ℝ) : ℂ)⁻¹ else 0
+  | some (o, e), (none, some (o', e')) => if (g' + o'.val) / M = o.val ∧ e' = e then ((√M : ℝ) : ℂ)⁻¹ else 0
+  | _, _ => 0'''
+
+[[definition]]
+id = "spread-matrix"
+term = "spread matrix of one parent bin"
+statement = '''Let $f\colon\iota\to\iota'$ be injective, $\iota'$ finite and $M\ge1$. For a letter $a$ with labels in $\iota$ and a pair $(x_0,x_1)$ of letters with labels in $\iota'$ \dref{cut-letter} the entry of the spread matrix is the product over $l'\in\iota'$ of the spread amplitudes \dref{spread-entry} of $a_l$, $x_0(l')$, $x_1(l')$ if $l'=f(l)$, and of nothing, $x_0(l')$, $x_1(l')$ if $l'$ is not in the image of $f$.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The matrix of the parent isometry of the circuit (field pair of bin-circuit), the same for every parent bin. f takes the old label i to 2i (even-label); the new labels are absent, label-creation writes them.'''
+lean = "CftAnyons.spreadMatrix"
+lean_status = "todo"
+uses = ["cut-letter", "spread-entry"]
+lean_form = '''def spreadMatrix {ι ι' J : Type*} [Fintype ι'] {g g' : ℕ} (M : ℕ) (f : ι ↪ ι') (a : CutLetter ι g J)
+    (x : CutLetter ι' g' J × CutLetter ι' g' J) : ℂ :=
+  ∏ l, spreadEntry M (Function.extend f a (fun _ ↦ none) l) (x.1 l, x.2 l)'''
+
+[[definition]]
+id = "spread-operator"
+term = "isometry that spreads the labels to a finer grid"
+statement = '''Let $n\ge1$, $m=2n$, $M\ge1$ and $2g'=Mg$, let $f\colon\iota\to\iota'$ be injective and $\iota'$ finite. Let $(B_w)$ and $(B'_{w'})$ be Hilbert bases of $\mathcal D$ and $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ and over $\Zmod{m}$ in those of $\iota'$, $g'$, $J$ \dref{cut-letter}. The spread isometry is the isometry $V\colon\mathcal D\to\mathcal D'$ with $\ip{B'_{w'}}{VB_w}=\prod_{p}c(w_p,(w'_{2p},w'_{2p+1}))$, where $p$ runs over $\Zmod{n}$ and $c$ is the spread matrix \dref{spread-matrix}.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The operator pairOp of the cut circuit. It exists because the columns of c are orthonormal (spread-isometry.columns); the matrix elements determine it. Values: spread-isometry.action.'''
+lean = "CftAnyons.spreadIsometry"
+lean_status = "todo"
+uses = ["cut-letter", "spread-matrix", "isometry", "ring-sites"]
+lean_form = '''def spreadIsometry [NeZero n] [NeZero m] [NeZero M] (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟)
+    (B' : HilbertBasis (ZMod m → CutLetter ι' g' J) ℂ 𝒟') (hm : m = 2 * n) (hg : 2 * g' = M * g) (f : ι ↪ ι') : 𝒟 →ₗᵢ[ℂ] 𝒟''''
