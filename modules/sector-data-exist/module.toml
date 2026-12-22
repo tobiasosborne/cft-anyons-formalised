@@ -1,0 +1,112 @@
+id = "sector-data-exist"
+title = "A covariant sector of a net gives data of a moving sector"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorDataExist"
+prover = ""
+reviewer = ""
+notes = '''briefs/l68.md §2.1, §2.2. The reference isometry is reference-sector-copy at the reference cuts of the data. The periodic rotations are U'(t) = e^{-2πiht}U(t), h the spin: U'(1) = 1, so they pass to the circle, and the phase cancels in the covariance.
+The data of the moving vacuum are given, so one choice serves all sectors. The heat X, its trace and the irreducibility are not used. Every spin h with e^{2πih} equal to the full turn is allowed.'''
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "net-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "copy"
+ref = "reference-sector-copy.exists"
+type = '''CircleNet.IsPasted.exists_sector_isometry'''
+
+[[output]]
+name = "exists"
+type = '''(hadd : A.IsStronglyAdditive)
+    (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual) (hrigid : A.HasLocalRigidity)
+    (hS : A.HasSpatialSplit) {V : circleDiffeoGroup → unitary (H →L[ℂ] H)}
+    (hV : LocalImplementers A circleDiffeoGroup V) (D : MovingVacuumData A R)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)}
+    {X : K →L[ℂ] K} {spin : ℝ} (h : A.IsCovariantSector R π U X spin) :
+    ∃ E : MovingSectorData D π, ∀ t : ℝ, (U t : K →L[ℂ] K) =
+      Complex.exp (2 * Real.pi * (spin * t) * Complex.I) • (E.rot t : K →L[ℂ] K)'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} that is strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous}, Haag dual \dref{circle-net-haag-dual}, locally rigid on the line \dref{circle-net-local-rigidity} and spatially split \dref{circle-net-spatial-split} and has projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}. Fix data of a moving vacuum for $A$ and unitaries $R$ \dref{moving-vacuum-data}, and let $(\pi,U,X)$ on $K$ with the spin $h\in\RR$ be a covariant sector of $A$ and $R$ \dref{covariant-sector}. Then there are data of a moving sector for $\pi$ \dref{moving-sector-data} whose rotations $U'$ satisfy $U(t)=\ee^{2\pi\ii ht}U'(t)$ for all real $t$.'''
+lean = "CftAnyons.CircleNet.IsCovariantSector.exists_movingSectorData"
