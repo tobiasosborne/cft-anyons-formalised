@@ -1,0 +1,81 @@
+\modulehead{ring-clock-local}{The clock Hamiltonian at every puncture: positivity, size and period}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $z$ an object of the centre with a standard solution of its underlying object (\dref{standard-solution}) and unitary half-braiding (\dref{unitary-half-braiding}), $B$ an object with a standard solution, $N=nR\ge2$, $s=N^2$, and $b$ a family of morphisms $\funit\to B$ indexed by the decorated letters (\dref{sparse-clock-letter}). Operators act on the ring space of $N$ blocks $B$ (\dref{ring-hilbert-space}). The $P_j$, $j\in\ZZ$, are the unused projections (\dref{unused-projection}).
+
+\textbf{selector.} If $b$ is a family of unit copies (\dref{unit-copies}), the clock selector $C$ of the ring (\dref{ring-clock-selector}) is self-adjoint, commutes with every $P_j$, and $\sum_{j<N}P_j\le C$.
+
+\textbf{remainder.} Let $b$ be a family of unit copies, $K$ a self-adjoint operator on the data space and $X$ the hopping and program part (\dref{ring-clock-remainder}). Then $X$ is self-adjoint and commutes with every $P_j$, and $\norm X\le8Ns^{20}+4N^6$ if $\norm K\le N$.
+
+\textbf{period.} Let $K$ be an operator on the data space that commutes with $S_N^R$, $S_N$ the word shift (\dref{word-shift}). Then the clock Hamiltonian of the ring (\dref{ring-clock-hamiltonian}) commutes with $U^R$, $U$ the rotation of the ring by one block (\dref{ring-rotation}). Here $b$ is arbitrary.
+
+\textbf{bound.} In the setting of \textbf{remainder} with $\norm K\le N$, $\RePart\ip x{Hx}\ge\tfrac12s^{54}\norm x^2$ for the clock Hamiltonian $H$ and every $x$ orthogonal to $\bigcap_{j\in\ZZ}\ker P_j$.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. For a matrix $t$ on the words of length $k$ in the decorated letters let $\Gamma(t)=\sum_{p,q}t_{pq}\,b_q\adj{b_p}$ be its gate (\dref{word-gate}), with the unit words $b_p$ of \dref{unit-word}. Let $\delta=N^{-2}$, $Z=Z_N$ (\dref{clock-norm}) and $c=2(1-Z^{-1})-\delta$. Let $A$ be the matrix of the selector pair at $\delta$ (\dref{selector-pair}), $E$ that of the hopping pair (\dref{hopping-pair}), $M$ that of the mark cost (\dref{mark-site}) and $Q_j$ that of the program at $j$ (\dref{program-site}). A letter or a word of length one is the same thing. Sums over $j$ without range run over $\{0,\dots,N-1\}$.
+
+\step{1}{1} For fixed $k\le N$ and $j\in\ZZ$ the map $T\mapsto T_{[j]}$ from $\End{B^{\otimes k}}$ to the operators on the ring space is linear, $\one_{[j]}=\one$, $(ST)_{[j]}=S_{[j]}T_{[j]}$ and $(\adj T)_{[j]}=\adj{(T_{[j]})}$. Moreover $T_{[j+N]}=T_{[j]}$.
+\pf The first three properties are read off from \dref{arc-operator} and \dref{ring-operator}: the regrouping cancels, tensoring with $\one$ is multiplicative, and $U^{-j}U^j=\one$. The adjoint is \mref{ring-locality.adjoint} and the period \mref{ring-locality.periodic}. Both need the unitary half-braiding and the standard solutions, and nothing about the twist $U^N$.
+
+\step{1}{2} If $t$ is a positive semidefinite matrix on words of length $k\le N$, then $\Gamma(t)_{[j]}\ge0$ for every $j$. No property of $b$ is used.
+\pf Write $t=\adj aa$, that is $t_{pq}=\sum_r\conj{a_{rp}}a_{rq}$, and $c_r=\sum_qa_{rq}b_q\colon\funit\to B^{\otimes k}$. Then $\Gamma(t)=\sum_rc_r\adj{c_r}$. By the positivity of the dagger (\dref{unitary-fusion-category}) there is $g_r\in\End{B^{\otimes k}}$ with $c_r\adj{c_r}=\adj{g_r}g_r$. By $\langle1\rangle1$, $\Gamma(t)_{[j]}=\sum_r\adj{(g_r)_{[j]}}(g_r)_{[j]}\ge0$.
+
+\step{1}{3} $A$ is positive semidefinite.
+\pf By \dref{selector-pair} $A$ is a diagonal matrix with entries $0$ and $1$ plus the sum over the move rows $v$ of the matrices $(\conj{v_p}v_q)_{pq}$. Each summand is positive semidefinite.
+
+\step{1}{4} $C$ is self-adjoint and $\sum_jP_j\le C$.
+\pf By \dref{ring-clock-selector} and \dref{ring-hamiltonian}, $C-\sum_jP_j=\sum_j\Gamma(A)_{[j]}$. This is $\ge0$ by $\langle1\rangle2$ and $\langle1\rangle3$, in particular self-adjoint. The $P_j$ are self-adjoint by \mref{unit-code-sector.sector}.
+
+\step{1}{5} For every matrix $t$ on words of length $k\le N$ and all $i,j\in\ZZ$, $\Gamma(t)_{[i]}$ commutes with $P_j$.
+\pf \mref{unit-code-sector.gate} with the scalar $0$ on the complement of the code.
+
+\step{1}{6} \textbf{selector} holds.
+\pf $\langle1\rangle4$, and $C$ is a sum of the $P_i$, which commute with each other by \mref{unit-code-sector.sector}, and of operators that commute with every $P_j$ by $\langle1\rangle5$.
+
+\step{1}{7} $E$ and $M$ are Hermitian, and $Q_j$ is Hermitian if $K$ is self-adjoint.
+\pf $E$ is real and symmetric in the two directions of the hop, $M$ is real and diagonal. For final heads $p,q$ with stored data $x,y$ and $m=j+1$, the number $\conj{(Q_j)_{qp}}=(Z/\delta^2)\conj{\ip{S_N^mx}{KS_N^my}}=(Z/\delta^2)\ip{KS_N^my}{S_N^mx}$ is $(Q_j)_{pq}$, since $K$ is self-adjoint and $Z/\delta^2$ is real. All other entries are $0$.
+
+\step{1}{8} $X$ is self-adjoint and commutes with every $P_j$.
+\pf By \dref{ring-clock-remainder} and \dref{ring-hamiltonian},
+\[ X=s^{20}\Bigl(\sum_j\Gamma(M)_{[j]}+\sum_j\Gamma(E)_{[j]}-c\Bigr)+\sum_j\Gamma(Q_j)_{[j]} \]
+with real numbers $s^{20}$ and $c$. By \mref{unit-spin-lift.adjoint} the adjoint of $\Gamma(t)$ is $\Gamma(\adj t)$, so by $\langle1\rangle1$ and $\langle1\rangle7$ all gates in $X$ are self-adjoint. They commute with $P_j$ by $\langle1\rangle5$, and so do scalars.
+
+\step{1}{9} Let $I,J$ be finite sets and $\rho\subset I\times J$ a relation in which every element of $I$ and every element of $J$ has at most one partner. Then $(Fv)_i=\sum_{j:(i,j)\in\rho}v_j$ defines a map $F\colon\CC^J\to\CC^I$ with $\norm F\le1$.
+\pf The sum has at most one term, so $\abs{(Fv)_i}^2=\sum_{j:(i,j)\in\rho}\abs{v_j}^2$. Summation over $i$ gives each $\abs{v_j}^2$ at most once.
+
+\step{1}{10} $\norm E\le1$ and $\norm M\le2$.
+\pf Let $(p,q)\in\rho$ if $p$ hops to $q$ or $q$ hops to $p$: one of the two pairs has the letters $(B^0,R)$, the other $(R,B^0)$, and the concatenated data agree. Then $E$ is $-1$ on $\rho$ and $0$ elsewhere: the two cases exclude each other, since $B^0\ne R$. A given $p$ has at most one partner. Its letters fix the letters of the partner. Both $B^0$ and $R$ carry one data register without a condition (\dref{sparse-clock-letter}), so the concatenation has length two on both sides, and its first and second entry are the payloads of the first and the second letter of the partner. The relation is symmetric, so $\langle1\rangle9$ gives $\norm E=\norm{-F}\le1$. $M$ is diagonal with entries in $[0,2]$.
+
+\step{1}{11} $\norm{Q_j}\le(Z/\delta^2)\norm K$.
+\pf Let $F\colon\CC^I\to\CC^J$, $I$ the decorated letters and $J$ the data words of length $N$, send the basis vector of a final head with stored data $x$ to that of $x$, and all other basis vectors to $0$. A final head is $G_{N-1}$, its label and index are fixed, and its payload is the word $x$ (\dref{sparse-clock-letter}). So $x$ has at most one partner, and $\norm F\le1$ by $\langle1\rangle9$. With $D=S_N^{j+1}F$, $\norm D\le1$ because $S_N$ is unitary. For vectors $u,v$ and their entrywise conjugates $\conj u,\conj v$,
+\[ \ip u{Q_jv}=\sum_{p,q}\conj{u_p}(Q_j)_{pq}v_q=\frac Z{\delta^2}\,\ip{D\conj v}{KD\conj u}, \]
+which has absolute value at most $(Z/\delta^2)\norm K\norm u\norm v$.
+
+\step{1}{12} $1\le Z\le2$, $\abs c\le1$ and $(Z/\delta^2)N\le2N^5$.
+\pf $\delta^2=N^{-4}$ and $Z-1=(2N-1)N^{-4}$. For $N\ge2$, $2(2N-1)\le4N\le N^4$, so $0\le Z-1\le\tfrac12$. Hence $0\le2(1-Z^{-1})\le2(Z-1)\le1$, and with $0\le\delta\le1$ we get $-1\le c\le1$. Finally $Z/\delta^2=N^4Z\le2N^4$.
+
+\step{1}{13} \textbf{remainder} holds.
+\pf The first two claims are $\langle1\rangle8$. By \mref{unit-spin-lift.norm} $\norm{\Gamma(t)_{[j]}}\le\norm t$. Let $\norm K\le N$. By the formula in $\langle1\rangle8$ with $\langle1\rangle10$, $\langle1\rangle11$ and $\langle1\rangle12$,
+\[ \norm X\le s^{20}(2N+N+1)+N\cdot2N^5\le8Ns^{20}+4N^6 . \]
+
+\step{1}{14} If $K$ commutes with $S_N^R$, then $Q_{j}=Q_{i}$ for $i,j\in\{0,\dots,N-1\}$ with $i\equiv j+R$ modulo $N$.
+\pf $S_N^N=\one$, since the cyclic right shift of $N$ letters has order dividing $N$ (\dref{word-shift}). So $S_N^m$ depends only on $m$ modulo $N$, also when $j+R\ge N$ or $j+1=N$. For data words $x,y$ and $x'=S_N^{j+1}x$, $y'=S_N^{j+1}y$ this gives $S_N^{i+1}x=S_N^Rx'$ and
+$\ip{S_N^Ry'}{KS_N^Rx'}=\ip{S_N^Ry'}{S_N^RKx'}=\ip{y'}{Kx'}$.
+
+\step{1}{15} \textbf{period} holds.
+\pf Let $T_j$ be the one-block term at $j$ (\dref{clock-site-term}) and $T'$ the two-block term (\dref{clock-bond-term}). By \dref{ring-clock-hamiltonian} $H=\sum_j\bigl((T_j)_{[j]}+T'_{[j]}\bigr)$. By \dref{arc-operator} $U^RT_{[j]}U^{-R}=T_{[j+R]}$. Let $\sigma(j)\in\{0,\dots,N-1\}$ represent $j+R$ modulo $N$. By $\langle1\rangle1$, applied repeatedly, $T_{[j+R]}=T_{[\sigma(j)]}$, although $U^N$ need not be $\one$. Only the program in $T_j$ depends on $j$, so $T_j=T_{\sigma(j)}$ by $\langle1\rangle14$. Hence $U^RHU^{-R}=\sum_j\bigl((T_{\sigma(j)})_{[\sigma(j)]}+T'_{[\sigma(j)]}\bigr)=H$, because $\sigma$ is a permutation.
+
+\step{1}{16} In the setting of \textbf{selector}, $\ip x{Cx}\ge\norm x^2$ for $x$ orthogonal to $\bigcap_{j\in\ZZ}\ker P_j$.
+\pf By $\langle1\rangle1$ $P_{j+N}=P_j$, so the intersection is that over $j<N$. The $P_j$ are commuting projections by \mref{unit-code-sector.sector}, so $\ip x{\sum_jP_jx}\ge\norm x^2$ by \mref{unused-sector.union}. Now use $\langle1\rangle6$.
+
+\step{1}{17} $8Ns^{20}+4N^6\le\tfrac12s^{54}$.
+\pf Since $N\ge2$, the left side is $8N^{41}+4N^6\le12N^{41}\le2^4N^{41}\le N^{45}$, and $N^{45}\le\tfrac12N^{46}\le\tfrac12N^{108}$.
+
+\step{1}{18} \textbf{bound} holds.
+\pf By \mref{ring-clock-form.split} $H=s^{54}C+X$. For $x$ as in the claim, $\langle1\rangle16$, \textbf{remainder} and $\langle1\rangle17$ give
+$\RePart\ip x{Hx}\ge s^{54}\norm x^2-\norm X\norm x^2\ge\tfrac12s^{54}\norm x^2$.
+
+\qedstep{1} \pf $\langle1\rangle6$, $\langle1\rangle13$, $\langle1\rangle15$ and $\langle1\rangle18$.
+\end{proof}
+\begin{remark}
+The argument gives the smaller bound $\norm X\le(3N+1)s^{20}+2N^6$. The constants $8$ and $4$ are those of the source. The input \texttt{unit} is not needed.
+\end{remark}
