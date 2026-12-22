@@ -306,6 +306,7 @@ import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.NeutralChartBridge
+import CftAnyons.Results.Carrier.NeutralRingHeat
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralRingSchedule
 import CftAnyons.Results.Carrier.NeutralRingSpinAction

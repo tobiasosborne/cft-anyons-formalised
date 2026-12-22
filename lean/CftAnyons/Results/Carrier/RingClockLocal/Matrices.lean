@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.ClockGate
-public import CftAnyons.ForMathlib.FinRotate
+public import CftAnyons.ForMathlib.FinRotatePow
 
 /-!
 # The matrices of the clock terms
@@ -256,16 +256,6 @@ private theorem programSite_apply
         simp [h]
     | _ => simp [IsFinal]
   | _ => simp [IsFinal]
-
-/-- The power `a` of the rotation adds `a` modulo `N`. Auxiliary to
-`module: ring-clock-local.period`. -/
-theorem val_finRotate_pow {N : ℕ} (a : ℕ) (j : Fin N) :
-    ((finRotate N ^ a : Equiv.Perm (Fin N)) j : ℕ) = (j.val + a) % N := by
-  induction a with
-  | zero => simp [Nat.mod_eq_of_lt j.isLt]
-  | succ a ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod]
-    rfl
 
 omit [DecidableEq V] in
 /-- The word shift on `N` letters has order dividing `N`. -/
