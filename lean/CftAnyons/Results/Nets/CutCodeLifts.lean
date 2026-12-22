@@ -312,11 +312,11 @@ private theorem exists_lifts_of_run (hA : A.IsStronglyAdditive) {I : ProperArc} 
     _ = ι ∘L U x ∘L (π x I a ∘L V) := by rw [hPU]; rfl
     _ = ((ι ∘L U x) ∘L V) ∘L (a : H →L[ℂ] H) := by rw [hvac x hx I a a.2]; rfl
 
-/-- **Exact local lifts.** If `I` is compactly inside `K`, then at every late stage there is a run of
-bins with its arc compactly inside `K` such that the observables of `I` lift to operators supported
-on the run, with the same bound, compatible with adjoints, and exact on every configuration in the
-support of the law of the cuts. The stage and the run depend on the data and the arcs only, not on
-the grid, the bases or the observable. `module: cut-code-lifts.exists` -/
+/-- **Exact local lifts.** If `I` is compactly inside `K`, then at every late stage there is a run
+of bins with its arc compactly inside `K` such that the observables of `I` lift to operators
+supported on the run, with the same bound, compatible with adjoints, and exact on every
+configuration in the support of the law of the cuts. The stage and the run depend on the data and
+the arcs only, not on the grid, the bases or the observable. `module: cut-code-lifts.exists` -/
 theorem exists_cutCode_lifts (hA : A.IsStronglyAdditive) {I K : ProperArc}
     (h : I.CompactlyInside K) :
     ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n : ℕ} [NeZero n], n = 8 * 2 ^ k →
