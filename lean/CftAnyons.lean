@@ -677,6 +677,7 @@ import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.RealCommutantCriterion
+import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.RunOperators
