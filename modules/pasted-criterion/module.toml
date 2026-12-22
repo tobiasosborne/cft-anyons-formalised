@@ -1,0 +1,151 @@
+id = "pasted-criterion"
+title = "A pasted representation satisfies the criterion for sectors"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "411a6cd8c925583e43a485459476f7f5c6f08d884778aeaf7fba721be472eb8f"
+rows = ["L76", "L62"]
+source_files = ["research/rational-time-zero.md", "research/chiral-cells.md", "research/reviews/rational-time-zero.md", "research/reviews/chiral-cells.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.PastedCriterion"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''Helper module; a changed argument. The source uses that the arc algebras are factors of type III, so that every normal representation on a separable
+space is a unitary conjugation; reference-vacuum-copy takes this as the hypothesis circle-net-spatial-arc-representations. For a pasted representation it
+is not needed: a locally normal family that is a conjugation on one arc is one on every arc, by an implementer that lies in the algebra of a larger arc,
+and in a pasted representation the split gives this for one short arc in a core. Neither type III nor separability nor Haag duality is used, and nothing from
+the literature. The input short-arc-extension is there for Lean only, for three helper lemmas of that file (disjoint arcs and complements,
+(D1) as a rule, unitaries under a locally normal representation); the Lamport proof shows them in place, and covariant itself, which needs strong additivity, is not used. The argument is not in the source. Found in audits/2026-12-22-net-hypotheses.md §2; the tranche examples has another proof on paper of a
+similar statement (modules/free-field-net/proposal.md §4). criterion has the conclusion of reference-vacuum-copy.criterion for K = the tensor power.'''
+
+[[input]]
+kind = "module"
+name = "covariant"
+ref = "short-arc-extension.covariant"
+type = '''CircleNet.IsLocallyNormalFamily.covariant'''
+
+[[input]]
+kind = "module"
+name = "dilation"
+ref = "circle-dilations.dilation"
+type = '''exists_circleDiffeo_dilation: diffeomorphisms of the circle that contract one arc to a point of it and move points only in a larger arc'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''ProperArc.exists_eq_ofTurnIoo'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "one_arc"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {A : CircleNet H}
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (h : A.IsLocallyNormalFamily univ π)
+    {L : ProperArc} {T : H ≃ₗᵢ[ℂ] K} (hT : ∀ a ∈ A.algebras L, π L a = T.conjStarAlgEquiv a)
+    (J : ProperArc) : ∃ V : H ≃ₗᵢ[ℂ] K, ∀ a ∈ A.algebras J, π J a = V.conjStarAlgEquiv a'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} with projective local implementers $U$ of $\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, $K$ a Hilbert space and $\pi$ a locally normal family for $A$ on all proper arcs, on $K$ \dref{locally-normal-family}. If there are a proper arc $L$ and a unitary $T\colon H\to K$ with $\pi_L(a)=TaT^{*}$ for all $a\in A(L)$, then for every proper arc $J$ there is a unitary $V\colon H\to K$ with $\pi_J(a)=VaV^{*}$ for all $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.exists_equiv_of_arc"
+
+[[output]]
+name = "arcs"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H}
+    (hS : A.HasSpatialSplit) {U : circleDiffeoGroup → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A circleDiffeoGroup U) {n : ℕ} [NeZero n] (hn : 2 ≤ n) {x r : Fin n → ℝ}
+    (hx : IsCircleCuts x r) {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (J : ProperArc) :
+    ∃ V : H ≃ₗᵢ[ℂ] HilbertTensorPow H n, ∀ a ∈ A.algebras J, π J a = V.conjStarAlgEquiv a'''
+statement = '''Let $A$ be a net on the circle on $H$ that is spatially split \dref{circle-net-spatial-split} and has projective local implementers $U$ of $\CircDiff$ \dref{circle-net-local-implementers}. Let $n\ge2$, $x,r$ circle cuts \dref{circle-cuts}, $W_i\colon H\to\HTensor{H}{H}$ unitaries and $\pi$ a pasted representation of $A$ for $x,r,W$ \dref{pasted-representation}. Then for every proper arc $J$ there is a unitary $V\colon H\to\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} with $\pi_J(a)=VaV^{*}$ for all $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsPasted.exists_equiv"
+
+[[output]]
+name = "criterion"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H}
+    (hS : A.HasSpatialSplit) {U : circleDiffeoGroup → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A circleDiffeoGroup U) {n : ℕ} [NeZero n] (hn : 2 ≤ n) {x r : Fin n → ℝ}
+    (hx : IsCircleCuts x r) {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) {lam : (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hlam : ∀ I : ProperArc, I.IsBounded → EqOn lam (π I) (A.algebras I)) (I : ProperArc) :
+    ∃ V : H ≃ₗᵢ[ℂ] HilbertTensorPow H n, ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I →
+      ∀ a ∈ A.algebras J, lam a = (V : H →L[ℂ] HilbertTensorPow H n) ∘L a ∘L
+        (V.symm : HilbertTensorPow H n →L[ℂ] H)'''
+statement = '''In the setting of arcs let $\lambda\colon\BH{H}\to\BH{\HTensorPow{H}{n}}$ be a map with $\lambda=\pi_J$ on $A(J)$ for every bounded arc $J$ \dref{bounded-arc}. Then for every proper arc $I$ there is a unitary $V\colon H\to\HTensorPow{H}{n}$ with $\lambda(a)=VaV^{*}$ for all bounded arcs $J$ disjoint from $I$ and all $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsPasted.criterion"
