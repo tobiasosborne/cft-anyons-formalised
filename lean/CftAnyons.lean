@@ -216,9 +216,11 @@ import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WindowOperator
+import CftAnyons.Defs.WindowPlacement
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.AddCircleGridProduct
+import CftAnyons.ForMathlib.AddCircleInvariantAverage
 import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
@@ -390,6 +392,7 @@ import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
+import CftAnyons.ForMathlib.StrongOperatorIntegral
 import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.StronglyMeasurableOperator
 import CftAnyons.ForMathlib.TendstoPowExp
@@ -818,7 +821,13 @@ import CftAnyons.Results.Nets.SectorCellCopy
 import CftAnyons.Results.Nets.SectorCodesExist
 import CftAnyons.Results.Nets.SectorDataExist
 import CftAnyons.Results.Nets.SectorExamples
+import CftAnyons.Results.Nets.SectorExteriorComparison
+import CftAnyons.Results.Nets.SectorExteriorComparison.Marginal
+import CftAnyons.Results.Nets.SectorExteriorComparison.Operator
+import CftAnyons.Results.Nets.SectorExteriorComparison.Readable
+import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
+import CftAnyons.Results.Nets.SectorTowerExists
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
