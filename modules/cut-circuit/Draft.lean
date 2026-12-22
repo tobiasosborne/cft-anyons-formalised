@@ -1,7 +1,24 @@
-/- STATUS: draft, statements of the four modules `pair-gate-layers`, `creation-layers`, `cut-circuit`,
-`cut-refinement` of `proposal.md`. Not library code. Not reviewed.
+/- STATUS: draft for the four modules `pair-gate-layers`, `creation-layers`, `cut-circuit` and
+`cut-refinement` of `proposal.md`. Not library code. Not reviewed. All statements and gates elaborate.
+Module 1 is proved from the outputs of `word-fibres`. Modules 2, 3, 4 are stated, not proved; they pass
+the numerical test `test_circuit.py`, which follows the definitions of this file.
 Needs the definitions of the cut code from the branch `t3/lean-word-fibres` at d4591dc, and main at d15c808.
-Every `sorry` is listed at the end of the file. No definition contains a `sorry`. -/
+
+`sorry`s that are inputs, outputs of other modules:
+  `word-fibres`: windowOp_wordFibre, isBinSupportedOn_windowOp, windowOp_mem_unitary
+  `label-creation`: createOp_mem_unitary, isBinSupportedOn_createOp, createOp_partialWord,
+    createOp_partialWord_of_not
+  `spread-isometry`: hasSum_spreadMatrix, exists_spreadIsometry, childPlace_bijective, childPlace_fst,
+    gridPoint_childPlace
+  `grid-cut-law`: exists_lift_of_cutLaw_ne_zero, sum_hatAmplitude_gridPoint_sq
+`sorry`s that belong here: exists_creationLayers (module 2), exists_binCircuit_of_rule (module 3),
+  isCreationRule_nearRule, nearRule_childPlace, exists_cutCircuit_of_fixed (module 4).
+Definitions that use an input as a proposition: `pairGate` and `creationGate` (unitarity and support),
+`parentPlace` and with it `moveGate` (childPlace_bijective). The statements do not mention them.
+
+Differences from `proposal.md`: module 1 needs no letter `j₀`; module 2 holds for `N ≥ 1`; module 4 does
+not need that `r` is a homomorphism. Difference from `modules/cyclic-vector-code-exists/Contract.lean`:
+`movingFibre` and `IsCutRefinement` need `𝒟` and `𝒟'` complete, because `wordFibre` does. -/
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.CircleCuts
 import CftAnyons.Defs.CutLaw

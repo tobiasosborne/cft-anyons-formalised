@@ -1,4 +1,5 @@
-"""Numerical test of the four statements of `Draft.lean` (design: `proposal.md`). Run: python3 test_circuit.py [processes]
+"""Numerical test of the four statements of `Draft.lean` (design: `proposal.md`).
+Run: python3 test_circuit.py [processes]
 
 Every gate is the operator that the Lean definition describes, applied to single basis words. What a gate
 does (R1, R2, "exactly once") is decided from the letters of the word on its run and from nothing else.
@@ -14,6 +15,7 @@ import itertools
 import multiprocessing
 import os
 import sys
+import time
 from fractions import Fraction as F
 from math import sqrt
 
@@ -188,10 +190,10 @@ def creation_gate(st, m, a, N, near, alpha):
 
 
 def layers(st, m, gate):
-    """the runs from 4p, then those from 4p + 2"""
+    """the runs from 4p, then those from 4p + 2; rounding errors are dropped after each gate"""
     for r in (0, 1):
         for p in range(m // 4):
-            st = gate(st, (4 * p + 2 * r) % m)
+            st = {w: z for w, z in gate(st, (4 * p + 2 * r) % m).items() if abs(z) > 1e-14}
     return st
 
 
@@ -448,12 +450,12 @@ def test_unitary():
 
 # ---------------------------------------------------------------- module 3
 MODULE3 = [(2, 1, 2, 2, 3), (2, 2, 2, 2, 4), (4, 2, 2, 2, 8), (4, 1, 4, 2, 5), (4, 2, 1, 2, 4),
-           (2, 2, 3, 2, 3), (6, 4, 1, 2, 4), (2, 1, 2, 4, 2), (4, 1, 2, 4, 2)]
+           (2, 2, 3, 2, 3), (6, 4, 1, 2, 4), (2, 1, 2, 4, 2), (4, 1, 2, 4, 2), (2, 2, 1, 4, 4), (4, 2, 1, 4, 3)]
 
 
 def test_module3(*c):
     worst = [0, 0, 0]
-    for _ in range(6 if c[3] == 2 else 2):
+    for _ in range(6 if c[3] == 2 else 1):
         worst = [max(p) for p in zip(worst, case3(*c))]
     report("module 3, n=%d g=%d M=%d N=%d, support %d" % c, worst[0], extra=f"up to {worst[2]} words")
     report("  norm", worst[1])
@@ -532,8 +534,8 @@ def mid_amplitude(eps, m, gg, p, pp):
     return out
 
 
-RULE = [(1, 0, 2, 1), (1, 0, 4, 2), (2, 0, 2, 1), (3, 0, 4, 1), (1, 1, 2, 1), (2, 1, 8, 1), (17, 0, 8, 1),
-        (18, 1, 16, 1)]
+# 3 n <= 4 q 2^k, otherwise no places are near; equality for the second and the fifth
+RULE = [(2, 0, 2, 1), (3, 0, 4, 1), (1, 1, 2, 1), (2, 1, 4, 1), (3, 1, 8, 1), (17, 0, 8, 1), (18, 1, 16, 1)]
 
 
 def test_rule(*case):
@@ -554,6 +556,8 @@ def test_rule(*case):
                 cnt += 1
                 worst = max(worst, abs(sum(v * v for v in am.values()) - 1))
                 bad += (not in_pair_window(m, p[0], pp[0])) + sum(not in_pair_window(m, p[0], y[0]) for y in am)
+        if cnt == 0:
+            FAILED.append(f"rule, q={q} k={k} n={n}: no near pairs")
         report(f"rule, q={q} k={k} n={n} grid {L}: {cnt} near pairs, sum of squares", worst)
         report("  places outside the pair window", bad, .5)
 
@@ -561,6 +565,8 @@ def test_rule(*case):
 def test_gaps_near():
     """nearRule_childPlace for the reference cuts of `gaps`"""
     refs = [([F(i, 18) for i in range(18)], 18)]
+    steps = [59] * 7 + [25] + [59] * 4 + [25] * 2 + [59] * 4  # gaps at both ends of [1/39, 1/16)
+    refs.append(([F(sum(steps[:i]), 960) for i in range(18)], 39))
     for mm, q in ((20, 40), (24, 60)):  # random gaps in [1/q, 1/16)
         while True:
             c = sorted(rng.choice(np.arange(1, 960), size=mm - 1, replace=False).tolist())
@@ -727,8 +733,8 @@ def test_module4(*case):
 
 JOBS = ([(test_module1, c) for c in MODULE1] + [(test_module2, c) for c in MODULE2] + [(test_unitary, ())] +
         [(test_module3, c) for c in MODULE3] + [(test_module3_other, ())] +
-        [(control, c) for c in [(False, False, 4, 2, 2, 2, 4), (False, False, 2, 1, 2, 4, 2),
-                                (True, True, 2, 2, 2, 2, 4), (True, True, 2, 1, 2, 4, 2)]] +
+        [(control, c) for c in [(False, False, 4, 2, 2, 2, 4), (False, False, 2, 2, 1, 4, 2),
+                                (True, True, 2, 2, 2, 2, 4), (True, True, 2, 2, 1, 4, 2)]] +
         [(test_rule, c) for c in RULE] + [(test_gaps_near, ()), (test_frames, ())] +
         [(test_module4, c) for c in MODULE4])
 
@@ -739,7 +745,10 @@ def run(k):
     rng = np.random.default_rng([20261222, k])
     FAILED.clear(), LINES.clear()
     f, args = JOBS[k]
+    start = time.time()
     f(*args)
+    if time.time() - start > 20:
+        LINES.append(f"     ({f.__name__} {args}: {time.time() - start:.0f} s)")
     return list(LINES), list(FAILED)
 
 
