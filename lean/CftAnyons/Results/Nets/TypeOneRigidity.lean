@@ -14,7 +14,7 @@ import CftAnyons.Results.Nets.NormalRepresentation
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 
-/-! # A net with a type I arc algebra has local rigidity
+/-! # A net with a type I factor on one bounded arc has local rigidity
 
 Let one bounded arc `I₀` of a Haag dual, strongly additive and inner continuous net have the algebra
 `U (B(E) ⊗ 1) U*`. A locally normal representation `σ` of the bounded arcs that is the identity on
@@ -268,11 +268,11 @@ private theorem exists_finite_cut {I₀ : ProperArc} (h₀ : I₀.IsBounded) :
       (not_lt.1 fun h' ↦ hq ⟨h.2, h'⟩))
 
 /-- **A net with a type I factor on one bounded arc has local rigidity.** Let `A` be Haag dual,
-strongly additive and inner continuous, and let the algebra of one bounded arc be `U (B(E) ⊗ 1) U*`. Then `A` has
-local rigidity. The localised endomorphism and all conjugates are the identity map, so local
-rigidity by itself tests nothing about type III. For such nets it is equivalent to charge
-cancellation (module `rigidity-from-charge-cancellation`), which then tests nothing about type III
-either. The result is no evidence for the north star, the uniform inverse theorem.
+strongly additive and inner continuous, and let the algebra of one bounded arc be `U (B(E) ⊗ 1)
+U*`. Then `A` has local rigidity. The localised endomorphism and all conjugates are the identity
+map, so local rigidity by itself tests nothing about type III. For such nets it is equivalent to
+charge cancellation (module `rigidity-from-charge-cancellation`), which then tests nothing about
+type III either. The result is no evidence for the north star, the uniform inverse theorem.
 `module: type-one-rigidity.main` -/
 theorem IsHaagDual.hasLocalRigidity_of_leftFactor {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} (hH : A.IsHaagDual)
