@@ -273,6 +273,7 @@ import CftAnyons.ForMathlib.IteratedDeriv
 import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
+import CftAnyons.ForMathlib.IsometryStrongContinuity
 import CftAnyons.ForMathlib.IsometryTransfer
 import CftAnyons.ForMathlib.JensenExp
 import CftAnyons.ForMathlib.KaplanskyDensity
@@ -341,6 +342,7 @@ import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraMap
 import CftAnyons.ForMathlib.WedgeRouting
+import CftAnyons.ForMathlib.WeightedChangeOfVariables
 import CftAnyons.ForMathlib.WotCompactBall
 import CftAnyons.ForMathlib.ZModAddChar
 import CftAnyons.ForMathlib.ZModCircleAsymptotics
@@ -662,6 +664,7 @@ import CftAnyons.Results.Nets.AlphabetChart
 import CftAnyons.Results.Nets.ArcProjectionRules
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
+import CftAnyons.Results.Nets.DiffeoUnitaries
 import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
