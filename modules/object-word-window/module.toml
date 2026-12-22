@@ -1,0 +1,102 @@
+id = "object-word-window"
+title = "A window of cells in a word on the ring"
+kind = "lemma"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "33dbab619c19a8854251e7ebc99fe6482ab57cea8dfb9cd00b4b73319807c0c5"
+rows = ["L15", "L68"]
+source_files = ["research/sparse-sweep.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.ObjectWordWindow"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''Every state of a word can be read at the k cells from any j on, across the seam as well: turn the ring back by j cells and cut after k cells. The map \Psi depends on the integer j, not only on j modulo M, since a full turn of the ring need not be the identity. It does not depend on X or on the letters, and it exists for all words and all morphisms as letters, not only for isometries. Split off from sector-clock-form (steps 2 and 3 of its first Lamport proof), because sector-clock-moves can use it as well.
+Proof idea. object-words.rotate, iterated j times, then object-words.split.''' 
+
+[[input]]
+kind = "module"
+name = "rotate"
+ref = "object-words.rotate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    {M : ℕ} (A : Fin (M + 1) → C) :
+    ∃ R : (z.1 ⟶ wordObj (M + 1) A) ≃ₗ[ℂ] (z.1 ⟶ wordObj (M + 1) fun i ↦ A ((finRotate (M + 1)).symm i)),
+      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g), traceForm a' (R f) (R g) = traceForm a' f g) ∧
+      ∀ (X X' : C) [ExactPairing X X'] [IsStandard X X'] (v : ∀ i, A i ⟶ X) (f),
+        Center.ringRotation z X X' (M + 1) (f ≫ objectWord (M + 1) v) =
+          R f ≫ objectWord (M + 1) fun i ↦ v ((finRotate (M + 1)).symm i)'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "object-words.split"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C]
+    [DaggerMonoidal C] {k n M : ℕ} (h : k + n = M) (A : Fin M → C) :
+    ∃ E : wordObj k (fun i ↦ A (Fin.cast h (Fin.castAdd n i))) ⊗
+        wordObj n (fun i ↦ A (Fin.cast h (Fin.natAdd k i))) ≅ wordObj M A,
+      E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
+        (objectWord k (fun i ↦ v (Fin.cast h (Fin.castAdd n i))) ⊗ₘ
+            objectWord n (fun i ↦ v (Fin.cast h (Fin.natAdd k i)))) ≫ (tensorPowIso X h).hom =
+          E.hom ≫ objectWord M v'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "object-word"
+
+[[input]]
+kind = "definition"
+ref = "word-object"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[output]]
+name = "window"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) {k n M : ℕ} [NeZero M] (h : k + n = M) (j : ℤ) (A : Fin M → C) :
+    let l : Fin k → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.castAdd n i))
+    let r : Fin n → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.natAdd k i))
+    ∃ Ψ : (z.1 ⟶ wordObj M A) ≃ₗ[ℂ]
+        (z.1 ⟶ wordObj k (fun i ↦ A (l i)) ⊗ wordObj n fun i ↦ A (r i)),
+      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g),
+        traceForm a' (Ψ f) (Ψ g) = traceForm a' f g) ∧
+      ∀ (X X' : C) [ExactPairing X X'] [IsStandard X X'] (v : ∀ i, A i ⟶ X) (f),
+        f ≫ objectWord M v = (ringRotation z X X' M ^ j)
+          (Ψ f ≫ (objectWord k (fun i ↦ v (l i)) ⊗ₘ objectWord n fun i ↦ v (r i)) ≫
+            (tensorPowIso X h).hom)'''
+statement = '''Let $\cat C$ be a unitary fusion category (\dref{unitary-fusion-category}), $z=(a,e)$ in its centre with unitary half-braiding (\dref{unitary-half-braiding}), $k+n=M\ge1$, $A_0,\dots,A_{M-1}$ objects, $j\in\ZZ$ and $\sigma$ the permutation $i\mapsto i+1$ modulo $M$ of the cells. Put $A'=(A_{\sigma^j0},\dots,A_{\sigma^j(k-1)})$ and $A''=(A_{\sigma^jk},\dots,A_{\sigma^j(M-1)})$. There is a linear bijection $\Psi\colon\Hom a{A_\otimes}\to\Hom a{A'_\otimes\otimes A''_\otimes}$ (\dref{word-object}) that preserves the trace form (\dref{trace-form}) for every standard solution of $a$ (\dref{standard-solution}), such that for all $X$ with a standard solution, all $v_i\colon A_i\to X$ and all $f\colon a\to A_\otimes$, with $v'=(v_{\sigma^j0},\dots,v_{\sigma^j(k-1)})$ and $v''=(v_{\sigma^jk},\dots,v_{\sigma^j(M-1)})$, the word (\dref{object-word}) satisfies $v_\otimes f=U^j\gamma(v'_\otimes\otimes v''_\otimes)\Psi f$. Here $U$ is the rotation of the ring (\dref{ring-rotation}) and $\gamma\colon X^{\otimes k}\otimes X^{\otimes n}\to X^{\otimes M}$ the regrouping (\dref{tensor-power-iso}). The map $\Psi$ does not depend on $X$ and $v$.'''
+lean = "CategoryTheory.Center.exists_objectWord_window"

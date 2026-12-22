@@ -1,0 +1,449 @@
+id = "majorana-odd-sector"
+title = "The odd part of the real free fermion is a sector of the even part with spin one half"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "8667106f0520af942bd00b87de37199befdf0131d3a8d558c55fd3e56ca3ae96"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaOddSector"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''No upstream row. briefs/l68.md, §9 ruling 5: the first example of covariant-sector that is not a shifted vacuum. We say "the odd part of the real free fermion". That this is the sector of weight 1/2 of the Ising net is literature and not claimed.
+Form. sector holds for every net with the even algebras and every family R that is the restriction of the second-quantised rotations; the hypothesis hR says this for every W with the defining properties, and there is exactly one. two_sectors is for the net of majorana-completely-rational.
+X is e^{-D} with D the energy, for the vacuum with D = 0 on the vacuum vector and for the odd part with D = Σ(n+1/2) over odd sets, so the lowest energy is 1/2. The tie is U(x) = stripUnitary X (2πx) for both, as in the chiral clause of uniform-inverse-completely-rational.
+Suggested proof of sector. For an arc I choose a unit vector g_I in V_(I.compl) and V_I from odd-part-rules.charge, and put π_I(a) = V_I^{-1} a V_I on all of B(H). Compatibility for I ≤ J: g_J is orthogonal to V_I too. Covariance: V_I U(x)* = R(x)* V' with V' belonging to r g_I, which is a unit vector of the space of the complement
+of the rotated arc. Heat: majorana-heat.diagonal for the energies minus 1/2, which vanish only at the set {0}, then sector-examples.sector_shift with 1/2. Irreducibility and intertwiner: commutant, for j₁Tj₁* and for jTj₁*; the second maps odd to even, so it is no combination of 1 and P unless it is 0.
+Proof of commutant: for unit vectors f₀, g₀ in the spaces of an arc I and of its complement that lie in the space of a third arc, c(f)c(g) = (c(f)c(f₀))(c(f₀)c(g₀))(c(g₀)c(g)), and the two spaces span h; then odd-part-rules.commutant.
+
+The energies are not used for the inequivalence. The statement excludes every bounded intertwiner, not only unitaries.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-orthogonal-decomposition"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "odd_part"
+ref = "even-algebra-rules.odd_part"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {H₁ : Type*}
+    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁] {j₁ : H₁ →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) (f g : h) (x : H₁) :
+    c f (c g (j₁ x)) ∈ Set.range j₁ ∧ c f (j₁ x) ∈ Set.range j ∧ ∀ y, c f (j y) ∈ Set.range j₁'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "even-algebra-rules.covariance"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂}
+    {R : h → h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x))
+    (V : H ≃ₗᵢ[ℂ] H₂) (hV : ∀ x, j₂ (V x) = U (j x)) (W : Set h) :
+    V.conjStarAlgEquiv '' (evenAlgebra c j W : Set (H →L[ℂ] H)) =
+      (evenAlgebra c₂ j₂ (R '' W) : Set (H₂ →L[ℂ] H₂))'''
+
+[[input]]
+kind = "module"
+name = "even_commutant"
+ref = "odd-part-rules.commutant"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
+    (hS : ∀ f g, Commute S (c f * c g)) : ∃ z w : ℂ, S = z • 1 + w • P'''
+
+[[input]]
+kind = "module"
+name = "charge"
+ref = "odd-part-rules.charge"
+type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) {g : h} (hg : ‖g‖ = 1) :
+    ∃ V : K ≃ₗᵢ[ℂ] H, ∀ x, j (V x) = c g (j₁ x)'''
+
+[[input]]
+kind = "module"
+name = "transport"
+ref = "odd-part-rules.transport"
+type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F} {W : Set h} {g : h}
+    (hg : ∀ f ∈ W, (inner ℂ f g).re = 0) {V : K ≃ₗᵢ[ℂ] H} (hV : ∀ x, j (V x) = c g (j₁ x)) :
+    (∀ f ∈ W, ∀ f' ∈ W, ∀ x,
+      j₁ (V.symm (adjoint j.toContinuousLinearMap (c f (c f' (j (V x)))))) = c f (c f' (j₁ x))) ∧
+    ∀ g' : h, (∀ f ∈ W, (inner ℂ f g').re = 0) → ∀ V' : K ≃ₗᵢ[ℂ] H, (∀ x, j (V' x) = c g' (j₁ x)) →
+      ∀ a ∈ evenAlgebra c j W, ∀ x, V.symm (a (V x)) = V'.symm (a (V' x))'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "majorana-one-particle.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "arc_compl"
+ref = "majorana-one-particle.arc_compl"
+type = '''(I : ProperArc) :
+    (majoranaSpace (I : Set (OnePoint ℝ)))ᗮ = majoranaSpace (I.compl : Set (OnePoint ℝ))'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
+    (hS' : (interior Sᶜ).Nonempty) :
+    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
+
+[[input]]
+kind = "module"
+name = "representation"
+ref = "spinor-mobius.exists"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ n : ℕ, (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "eigenvector"
+ref = "smeared-probe.eigenvector"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (y : ℝ) (hy : 0 < y) (ζ : H) (hζ : X ζ = (y : ℂ) • ζ) (t : ℝ) : stripUnitary X t ζ = Complex.exp (-(t * Real.log y) * Complex.I) • ζ'''
+
+[[input]]
+kind = "module"
+name = "sector_vacuum"
+ref = "sector-examples.sector_vacuum"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (hA : A.IsIrreducible) (hR : A.IsRotationCovariant R)
+    (hX : NetDynamics A.vacuum R X) : A.IsCovariantSector R (fun _ a ↦ a) R X 0'''
+
+[[input]]
+kind = "module"
+name = "sector_shift"
+ref = "sector-examples.sector_shift"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U U' : ℝ → unitary (K →L[ℂ] K)}
+    {X : K →L[ℂ] K} {spin : ℝ} (h : A.IsCovariantSector R π U X spin) {c : ℝ} (hc : 0 ≤ c)
+    (hU : ∀ x, (U' x : K →L[ℂ] K) =
+      Complex.exp (2 * Real.pi * (c * x) * Complex.I) • (U x : K →L[ℂ] K)) :
+    A.IsCovariantSector R π U' (((Real.exp (-c) : ℝ) : ℂ) • X) (spin + c)'''
+
+[[input]]
+kind = "module"
+name = "rational_net"
+ref = "majorana-completely-rational.net"
+type = '''{F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
+
+[[output]]
+name = "commutant"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
+    (hS : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), Commute S (c f * c g)) :
+    ∃ z w : ℂ, S = z • 1 + w • P'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation}. Let $P\in\BH{F}$ with $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f$. If $S\in\BH{F}$ commutes with $c(f)c(g)$ for every proper arc $I$ \dref{proper-circle-arc} and all $f,g\in\MajSp{I}$ \dref{majorana-space}, then $S=z\one+wP$ for some $z,w\in\CC$.'''
+lean = "CftAnyons.IsFockRep.exists_eq_smul_add_smul_parity_of_arcs"
+
+[[output]]
+name = "sector"
+type = '''{F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {R : ℝ → unitary (H →L[ℂ] H)}
+    (hR : ∀ (x : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ n : ℕ, r (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * (2 * Real.pi * x) * Complex.I) • lp.single 2 n 1) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ ξ, j ((R x : H →L[ℂ] H) ξ) = W (j ξ)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K)
+      (b : HilbertBasis {S : Finset ℕ // ¬ Even S.card} ℂ K),
+      A.IsCovariantSector R π U X (1 / 2) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      (∀ S, X (b S) = (Real.exp (-∑ n ∈ S.1, ((n : ℝ) + 1 / 2)) : ℂ) • b S) ∧
+      ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part} and $j_1\colon K\to F$ a linear isometry of a complex Hilbert space $K$ onto the orthogonal complement of $j(H)$. Let $A$ be a net on the circle on $H$ \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Let $R(x)$, $x\in\RR$, be unitaries on $H$ \dref{unitary} such that $jR(x)=Wj$ whenever $W\in\BH{F}$ and $r\in\BH{\ell^2(\NN)}$ satisfy $r\delta_n=\ee^{2\pi\ii x(n+\frac12)}\delta_n$ for all $n$, $W\Omega=\Omega$ and $Wc(f)=c(rf)W$ for all $f$. There are maps $\pi_I\colon\BH{H}\to\BH{K}$ for all proper arcs $I$, unitaries $U(x)$, $x\in\RR$, on $K$, $X\in\BH{K}$ and a Hilbert basis $(b_S)$ of $K$, indexed by the finite subsets $S$ of $\NN$ with an odd number of elements, such that
+
+(a) $(\pi,U,X)$ is an irreducible covariant sector of $A$ with the rotations $R$ of spin $\frac12$ \dref{covariant-sector};
+
+(b) $U(x)=\Ug{X}{2\pi x}$ for every $x\in\RR$ \dref{strip-unitary};
+
+(c) $Xb_S=\ee^{-\sum_{n\in S}(n+\frac12)}b_S$ for every $S$;
+
+(d) $j_1\pi_I(\adj{j}c(f)c(g)j)=c(f)c(g)j_1$ for every proper arc $I$ and all $f,g\in\MajSp{I}$.'''
+lean = "CftAnyons.exists_isCovariantSector_majoranaOdd"
+
+[[output]]
+name = "intertwiner"
+type = '''{F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hπ : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x)))
+    {T : K →L[ℂ] H} (hT : ∀ I : ProperArc, ∀ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
+      T ∘L π I a = a ∘L T) : T = 0'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part} and $j_1\colon K\to F$ a linear isometry of a complex Hilbert space $K$ onto the orthogonal complement of $j(H)$. Let $\pi_I\colon\BH{H}\to\BH{K}$ be maps for all proper arcs $I$ \dref{proper-circle-arc} with $j_1\pi_I(\adj{j}c(f)c(g)j)=c(f)c(g)j_1$ for all $f,g\in\MajSp{I}$ \dref{majorana-space}. If $T\colon K\to H$ is a bounded operator with $T\pi_I(a)=aT$ for every proper arc $I$ and every $a\in\EvenAlg{c}{\MajSp{I}}$ \dref{even-algebra}, then $T=0$.'''
+lean = "CftAnyons.eq_zero_of_intertwines_majoranaOdd"
+
+[[output]]
+name = "two_sectors"
+type = '''{F H K : Type u} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) :
+    ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+      (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) (fun _ a ↦ a)
+        (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ 0 ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π U X (1 / 2) ∧
+      (∀ x : ℝ, (A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      ∀ T : K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = a ∘L T) → T = 0'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part} and $j_1\colon K\to F$ a linear isometry of a complex Hilbert space $K$ onto the orthogonal complement of $j(H)$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U_0$, an operator $X_0\in\BH{H}$, maps $\pi_I\colon\BH{H}\to\BH{K}$ for all proper arcs $I$ \dref{proper-circle-arc}, unitaries $U(x)$, $x\in\RR$, on $K$ \dref{unitary} and $X\in\BH{K}$ such that, with $R(x)=U_0(\NetRot{2\pi x})$ \dref{net-mobius-rotation},
+
+(a) $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}, and the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} with the rotations $R$ and the heat $X_0$ is a completely rational vacuum net \dref{completely-rational-vacuum-net};
+
+(b) the maps $a\mapsto a$ with $R$ and $X_0$ are an irreducible covariant sector of $A$ of spin $0$ \dref{covariant-sector}, and $(\pi,U,X)$ is one of spin $\frac12$;
+
+(c) $R(x)=\Ug{X_0}{2\pi x}$ and $U(x)=\Ug{X}{2\pi x}$ for every $x\in\RR$ \dref{strip-unitary};
+
+(d) if $T\colon K\to H$ is a bounded operator with $T\pi_I(a)=aT$ for every proper arc $I$ and every $a\in A(I)$, then $T=0$.'''
+lean = "CftAnyons.exists_isCovariantSector_vacuum_majoranaOdd"

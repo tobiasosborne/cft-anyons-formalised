@@ -1,0 +1,113 @@
+id = "sector-word-coordinates"
+title = "Coordinates of the word sectors of a ring of charged letters"
+kind = "lemma"
+strand = "carrier"
+status = "verified"
+accepted_sha256 = "0c4ee65eb8b8a28fa70438521726bfe4a7393df489db4de9e904f4be613f3314"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorWordCoordinates"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+statements_checked = "Claude Opus 5.6, 2026-12-22, 8e331164"
+notes = '''First part of the chart of the ring Hamiltonian (sector-clock-chart). A word sector is the Hom space of the objects of its letters tensor the free choice of data. The object of a letter does not depend on its payload, so all payloads of one word share one Hom space. The candidates are part of the word: two words that differ only in a candidate have orthogonal sectors, also when their trials have the same objects. No half-braiding enters.
+Proof idea. By object-words.inner the object words of decorated letters are orthonormal copies of their objects, so in the trace form <v_x f, v_y g> is <f, g> for x = y and 0 for different decorated words. This gives an isometry on the algebraic tensor product with the basis e_x, whose range contains the spanning vectors and is contained in the sector. Payloads x of w and y of w' with w different from w' give different decorated words. Lean: a general lemma for a finite family of orthonormal copies of one object, then the two outputs. The basis vectors use classical decidability of equality of payloads.'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "object-words.inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
+    [DaggerCategory C] [DaggerMonoidal C] {ι : Type*} {A : ι → C} {X : C} (v : ∀ i, A i ⟶ X)
+    (hv : IsObjectCopies v) (M : ℕ) :
+    IsObjectCopies (fun w : Fin M → ι ↦ objectWord M fun i ↦ v (w i))'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "trace-form-space"
+
+[[input]]
+kind = "definition"
+ref = "hom-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "object-word"
+
+[[input]]
+kind = "definition"
+ref = "word-object"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter-forget"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "word-sector"
+
+[[output]]
+name = "coord"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (a' X : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v)
+    (w : Fin (n * R) → ClockLetter Q (n * R)) :
+    (∃ E : HomSpace z.1 a' (wordObj (n * R) fun i ↦ T.obj (w i)) ⊗[ℂ]
+        EuclideanSpace ℂ (∀ i, Payload n R V (w i).forget) ≃ₗᵢ[ℂ] wordSector z a' X v w,
+      ∀ (f : z.1 ⟶ wordObj (n * R) fun i ↦ T.obj (w i)) (x : ∀ i, Payload n R V (w i).forget),
+        (E ((f : HomSpace z.1 a' _) ⊗ₜ[ℂ] EuclideanSpace.single x (1 : ℂ)) :
+          RingSpace z a' X (n * R)) = f ≫ objectWord (n * R) fun i ↦ v ⟨w i, x i⟩) ∧
+    ∀ w', w' ≠ w → wordSector z a' X v w ⟂ wordSector z a' X v w''''
+statement = '''Let $z=(a,e)$ be in the centre, $a$ with a standard solution (\dref{standard-solution}), $X$ an object, $N=nR$ and $v_l$ letters in $X$ with the objects of a list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}). Let $w$ be a word of $N$ clock letters with candidates in $\mathcal Q$, legal or not, $A_w$ the object of the word (\dref{word-object}) of the objects of the letters $w_i$ and $S_w$ the finite set of all choices $x$ of a payload $x_i$ of $w_i$ in every cell $i$ (\dref{sparse-clock-payload}). There is a unitary $E_w$ from $\Hom a{A_w}\otimes\CC^{S_w}$ (\dref{hom-hilbert-space}) onto the sector $\mathcal K_w$ (\dref{word-sector}) in the ring space (\dref{ring-hilbert-space}) with $E_w(f\otimes e_x)=v_\otimes f$, $v_\otimes$ the word (\dref{object-word}) of the letters $v_{(w_i,x_i)}$, for all $f$ and $x$. The sectors of different words are orthogonal.'''
+lean = "CategoryTheory.Center.exists_wordSector_coordinates"

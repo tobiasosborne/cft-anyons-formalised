@@ -445,7 +445,13 @@ def HasSectorClauses {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H
     (∀ I, ∀ a ∈ A.algebras I, (fun s ↦ S.π s I a) ∈ 𝒞 I) ∧
       ∀ I : ProperArc, I.IsShorterThan ℓ → ∀ B ∈ 𝒞 I, ∃ a ∈ A.algebras I, B = fun s ↦ S.π s I a
 
-/-- D13. The proposed main theorem, in the weak form of the hypotheses: a list of covariant sectors
+/-- **Superseded in one point** (ruling of the advisor, 2026-12-22): the final theorem takes a finite
+list `ι` of sectors and adds the vacuum itself, so its list is `Option ι` with the encoding of the
+common tower at `none` and the unit puncture there. See `briefs/l68.md` §1.1 and §10.8. The hypothesis
+on `s₀` below, a member equivalent to the vacuum, disappears. The final statement is `SectorTheorem` in
+`Assembly.lean`.
+
+D13. The proposed main theorem, in the weak form of the hypotheses: a list of covariant sectors
 that contains the vacuum at the unit puncture, and punctures with matching twists. The model may
 depend on `ℓ`. Heat and rotations only have to commute. For the chiral reading add
 `S.U s x = stripUnitary (S.X s) (2πx)`, also for the vacuum. -/

@@ -13,6 +13,7 @@ import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.NearbyOrthogonalUnit
 import CftAnyons.ForMathlib.PeriodicPlateau
 import CftAnyons.ForMathlib.RotationIsometry
+import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.Results.Nets.HilbertSchmidtAbsorption
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.SplitRotation.Multipliers
@@ -49,20 +50,6 @@ namespace CftAnyons
 
 /-! ### Almost complex pairs -/
 
-/-- A standard subspace of a space that is not zero contains a vector that is not zero. -/
-private theorem exists_mem_standardSubspace_ne_zero {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [Nontrivial H] (V : StandardSubspace H) :
-    ∃ x ∈ V.toClosedSubmodule, x ≠ 0 := by
-  by_contra! h
-  have h' : V.toClosedSubmodule.mulI ≤ ⊥ := fun x hx ↦ by
-    rw [ClosedSubmodule.mulI, ClosedSubmodule.mem_mapEquiv_iff,
-      scalarSMulCLE_symm_apply] at hx
-    exact ClosedSubmodule.mem_bot.mpr ((smul_eq_zero_iff_eq _).mp (h _ hx))
-  have htop : (⊤ : ClosedSubmodule ℝ H) ≤ ⊥ :=
-    V.IsCyclic ▸ sup_le (fun x hx ↦ ClosedSubmodule.mem_bot.mpr (h x hx)) h'
-  obtain ⟨x, hx⟩ := exists_ne (0 : H)
-  exact hx (ClosedSubmodule.mem_bot.mp (htop (ClosedSubmodule.mem_top (x := x))))
-
 /-- For every proper arc `K` there are vectors `g` and `g'` localised in `K` that are orthonormal
 for the real inner product and for which `I • g` is as close to `g'` as we like.
 `module: split-rotation.pairs` -/
@@ -75,7 +62,10 @@ theorem exists_almost_complex_pair (K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
       (K.isOpen.interior_eq.symm ▸ K.isConnected.nonempty) K.property.2.2
     have : Nontrivial (lp (fun _ : ℕ ↦ ℂ) 2) := ⟨ell2Basis ℕ 0, 0, fun h ↦ by
       simpa [h] using (ell2Basis ℕ).orthonormal.1 0⟩
-    exact hV ▸ exists_mem_standardSubspace_ne_zero V
+    rw [← hV]
+    by_contra! h
+    exact V.toClosedSubmodule_ne_bot
+      (le_bot_iff.mp fun x hx ↦ ClosedSubmodule.mem_bot.mpr (h x hx))
   have hx' : 0 < ‖x‖ := norm_pos_iff.mpr hx₀
   obtain ⟨η, hη⟩ : ∃ η, η = min (1 / 2) (ε / 4) := ⟨_, rfl⟩
   have hη₀ : 0 < η := hη ▸ by positivity

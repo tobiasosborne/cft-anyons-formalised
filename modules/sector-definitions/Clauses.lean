@@ -1,4 +1,5 @@
 import Model
+import CftAnyons.Defs.BlockOperator
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.ShortArc
@@ -24,22 +25,20 @@ section diagonal
 variable {ι : Type*} [Fintype ι] {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
   [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
 
-/-- D7. The block diagonal operators on a finite Hilbert sum. -/
+/-- D7. The block-diagonal operators on a finite Hilbert sum, as a star homomorphism on the families of
+operators. The operator of a family is `blockDiag`. -/
 def diagonalOp : (∀ s, G s →L[ℂ] G s) →⋆ₐ[ℂ] (PiLp 2 G →L[ℂ] PiLp 2 G) where
-  toFun T := (PiLp.continuousLinearEquiv 2 ℂ G).symm.toContinuousLinearMap ∘L
-    ContinuousLinearMap.piMap T ∘L (PiLp.continuousLinearEquiv 2 ℂ G).toContinuousLinearMap
+  toFun := blockDiag
   map_one' := by ext; rfl
   map_mul' S T := by ext; rfl
   map_zero' := by ext; rfl
   map_add' S T := by ext; rfl
   commutes' c := by ext; rfl
-  map_star' T := by
-    refine (ContinuousLinearMap.eq_adjoint_iff _ _).2 fun x y ↦ ?_
-    simp only [PiLp.inner_apply]
-    exact Finset.sum_congr rfl fun s _ ↦ ContinuousLinearMap.adjoint_inner_left (T s) _ _
+  map_star' T := (blockDiag_adjoint T).symm
 
-theorem diagonalOp_apply (T : ∀ s, G s →L[ℂ] G s) (x : PiLp 2 G) (s : ι) :
-    diagonalOp T x s = T s (x s) := rfl
+/-- The operator of a family is the block-diagonal one. -/
+@[simp]
+theorem diagonalOp_eq_blockDiag (T : ∀ s, G s →L[ℂ] G s) : diagonalOp T = blockDiag T := rfl
 
 /-- The direct sum of finitely many representations of one algebra. -/
 def sumRep {𝔄 : Type*} [Ring 𝔄] [StarRing 𝔄] [Algebra ℂ 𝔄] (σ : ∀ s, 𝔄 →⋆ₐ[ℂ] (G s →L[ℂ] G s)) :

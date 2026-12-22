@@ -1,0 +1,251 @@
+\modulehead{sector-clock-moves}{The rows of the ring selector as isometries between word sectors}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $z=(a,e)$ in its centre (\dref{unitary-centre}) with unitary
+half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $n,R\in\NN$, $N=nR\ge2$, $V$ a
+finite set and $v_l\colon B_l\to X$ one morphism for every decorated letter $l$ with candidate in a set $Q$ of trials
+(\dref{trial-objects}, \dref{sector-letter}), $B_l$ the object of its clock letter (\dref{letter-object}). Let the $v_l$ be orthonormal
+copies (\dref{object-copies}). Let $\epsilon\colon w\to w'$ be a move edge (\dref{clock-move-edge}) at the cell $j\in\upto N$ of the kind
+$\mu$ (\dref{clock-move-edge-kind}, \dref{clock-move-kind}). The words $w,w'$ need not be legal. Let $K_w$, $K_{w'}$ be
+their sectors (\dref{word-sector}), $\alpha$ on $K_w$ the source part and $\beta$ on $K_{w'}$ the target part of the row
+of $\epsilon$ (\dref{row-source}, \dref{row-target}), both with values in the row space (\dref{row-space}), $T_\mu$ the gate of the move
+(\dref{move-gate}) and $(\cdot)_{[j]}$ the arc operator at $j$ (\dref{arc-operator}).
+
+\textbf{rows\_probe.} Let $\mu$ be emit$_q$, carry$_q$ or absorb$_q$ for some $q$. Then $(T_\mu)_{[j]}$ restricts to a linear isometry
+$G\colon K_w\to K_{w'}$, and $\norm{\beta\varphi-t\,\alpha\psi}=\norm{\varphi-t\,G\psi}$ for all $\psi\in K_w$,
+$\varphi\in K_{w'}$ and $t\in\CC$.
+
+\textbf{rows\_collect.} Let $\mu$ be collect$_q$ or extend$_{q,i}$ for some $q$ and $i$. Then $(\adj{T_\mu})_{[j]}$ restricts to a linear
+isometry $G\colon K_{w'}\to K_w$, and $\norm{\beta\varphi-t\,\alpha\psi}=\norm{G\varphi-t\,\psi}$ for all
+$\psi\in K_w$, $\varphi\in K_{w'}$ and $t\in\CC$.
+\end{statement}
+\begin{proof}
+\emph{Ring.} Write $gf$ for first $f$, then $g$. For every object $Y$ the space $\Hom aY$ carries the trace form
+$\ip fg=\adj{R_a}(\one\otimes\adj fg)R_a$ (\dref{trace-form}, \dref{hom-hilbert-space}). The ring space $\Kz zN$ is the case $Y=X^{\otimes N}$
+(\dref{ring-hilbert-space}). Let $U$ be the rotation (\dref{ring-rotation}),
+$\gamma\colon X^{\otimes2}\otimes X^{\otimes(N-2)}\to X^{\otimes N}$ the regrouping (\dref{tensor-power-iso}), which is unitary, and
+$\sigma$ the permutation $i\mapsto i+1$ modulo $N$ of $\upto N$. The cell $j\in\upto N$ is fixed and is used as the natural number $j$ in the
+powers $U^j$ and $\sigma^j$. For $g\colon X^{\otimes2}\to Z$ let $\Xi(g)\colon\Kz zN\to\Hom a{Z\otimes X^{\otimes(N-2)}}$ be the reading of
+$g$ at $j$ (\dref{read-pair}). For $T\in\End{X^{\otimes2}}$, by \dref{read-pair} and \dref{arc-operator},
+\[ \Xi(g)\psi=(g\otimes\one)\gamma^{-1}U^{-j}\psi,\qquad T_{[j]}\psi=U^j\gamma(T\otimes\one)\gamma^{-1}U^{-j}\psi. \]
+
+\emph{Abstract move.} In $\langle1\rangle1$ to $\langle1\rangle7$ let $P,P'$ be any objects, $S,S'$ finite sets, $p_x\colon P\to X^{\otimes2}$,
+$x\in S$, orthonormal copies of the constant family $P$, $p'_y\colon P'\to X^{\otimes2}$, $y\in S'$, orthonormal copies of the constant family
+$P'$, $k\colon P\to P'$ a morphism, and $x\sim y$ a relation between $S$ and $S'$ such that every $x$ is related to at most one $y$ and every
+$y$ to at most one $x$. Let
+\[ T=\sum_{x\sim y}p'_y\,k\,\adj{p_x}\in\End{X^{\otimes2}},\qquad \Pi=\sum_{x\in S}p_x\adj{p_x},\qquad \Pi'=\sum_{y\in S'}p'_y\adj{(p'_y)}. \]
+Call $\psi\in\Kz zN$ \emph{carried} by $p$ if $\Xi(\Pi)\psi=\Xi(\one)\psi$, and carried by $p'$ if
+$\Xi(\Pi')\psi=\Xi(\one)\psi$. For $x\in S$, $\psi,\varphi\in\Kz zN$ and $t\in\CC$ let
+\[ \chi_x(\varphi,\psi,t)=\Xi\Bigl(\sum_{y\sim x}\adj{(p'_y)}\Bigr)\varphi-t\,\Xi(k\,\adj{p_x})\psi
+   \in\Hom a{P'\otimes X^{\otimes(N-2)}}. \]
+
+\step{1}{1} (Morphisms on Hom spaces) For $m\colon Y\to Y'$, $f\in\Hom aY$, $g\in\Hom a{Y'}$: $\ip g{mf}=\ip{\adj mg}f$. If $\adj mm=\one$, then
+$\norm{mf}=\norm f$.
+\pf $\adj g(mf)=\adj{(\adj mg)}f$ (\dref{unitary-fusion-category}); insert this in \dref{trace-form}. For the second claim take $g=mf$.
+
+\step{1}{2} (Readings) Let $g,g_1,g_2\colon X^{\otimes2}\to Z$, $m\colon Z\to Z'$, $T'\in\End{X^{\otimes2}}$, $c\in\CC$ and $\psi\in\Kz zN$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\Xi(g)$ is linear, and $\Xi(g_1+cg_2)=\Xi(g_1)+c\,\Xi(g_2)$.
+\item $\Xi(mg)\psi=(m\otimes\one)\,\Xi(g)\psi$.
+\item $\Xi(g)\,T'_{[j]}\psi=\Xi(gT')\psi$.
+\item For $Y,Y'$ objects, $b\colon Y\to X^{\otimes2}$, $r\colon Y'\to X^{\otimes(N-2)}$ and $h\colon a\to Y\otimes Y'$,
+ $\Xi(g)\,U^j\gamma(b\otimes r)h=(gb\otimes r)h$ and $T'_{[j]}U^j\gamma(b\otimes r)h=U^j\gamma(T'b\otimes r)h$.
+\item $\norm{\Xi(\one)\psi}=\norm\psi$.
+\end{enumerate}
+\pf (a) $U^{-j}$ is linear, and composition and tensor product are bilinear. (b) $mg\otimes\one=(m\otimes\one)(g\otimes\one)$. (c)
+$\Xi(g)T'_{[j]}\psi=(g\otimes\one)\gamma^{-1}U^{-j}U^j\gamma(T'\otimes\one)\gamma^{-1}U^{-j}\psi=(gT'\otimes\one)\gamma^{-1}U^{-j}\psi$. (d)
+Insert the vector in the two formulas, cancel $U^{-j}U^j$ and $\gamma^{-1}\gamma$, and use $(g\otimes\one)(b\otimes r)=gb\otimes r$. (e)
+$\Xi(\one)\psi=\gamma^{-1}U^{-j}\psi$. By \mref{ring-rotation-power.isometry}, $\ip{Uf}{Ug}=\ip fg$; at $f=U^{-1}f'$, $g=U^{-1}g'$ this says
+that $U^{-1}$ preserves the inner product, so $U^{-j}$ does, by induction on $j$. $\gamma^{-1}=\adj\gamma$ is an isometry; use
+$\langle1\rangle1$.
+
+\step{1}{3} (Norm by readings) If $\psi$ is carried by $p$, then $\norm\psi^2=\sum_{x\in S}\norm{\Xi(\adj{p_x})\psi}^2$. If $\psi$ is
+carried by $p'$, then $\norm\psi^2=\sum_{y\in S'}\norm{\Xi(\adj{(p'_y)})\psi}^2$. The vectors carried by $p$ form a linear subspace, and so do
+those carried by $p'$.
+\pf Let $F=\Xi(\one)\psi$. By $\langle1\rangle2$(e), the hypothesis, $\langle1\rangle2$(a),(b) and $\langle1\rangle1$,
+\[ \norm\psi^2=\ip FF=\ip F{\Xi(\Pi)\psi}=\sum_x\ip F{(p_x\otimes\one)(\adj{p_x}\otimes\one)F}
+   =\sum_x\norm{(\adj{p_x}\otimes\one)F}^2, \]
+and $(\adj{p_x}\otimes\one)F=\Xi(\adj{p_x})\psi$ by $\langle1\rangle2$(b). The set of carried vectors is the kernel of the linear map
+$\Xi(\Pi)-\Xi(\one)$. The proof for $p'$ is the same with $(p',\Pi',S')$ in place of $(p,\Pi,S)$; it uses no property of $p$.
+
+\step{1}{4} (Gate algebra) For all $x\in S$ and $y\in S'$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $Tp_x=\sum_{y\sim x}p'_yk$ and $\adj{(p'_y)}T=\sum_{x\sim y}k\adj{p_x}$;
+\item $\adj Tp'_y=\sum_{x\sim y}p_x\adj k$ and $\adj{p_x}\adj T=\sum_{y\sim x}\adj k\adj{(p'_y)}$;
+\item $\Pi p_x=p_x$, $\Pi'p'_y=p'_y$, $\Pi'T=T$ and $\Pi\adj T=\adj T$.
+\end{enumerate}
+\pf By \dref{object-copies}, $\adj{p_{x'}}p_x$ is $\one$ for $x=x'$ and $0$ otherwise, and the same holds for $p'$. This gives (a), and the first
+two claims of (c). (b) is the adjoint of (a). From (a), $\Pi'T=\sum_yp'_y\adj{(p'_y)}T=\sum_y\sum_{x\sim y}p'_yk\adj{p_x}=T$, and from (b)
+$\Pi\adj T=\sum_x\sum_{y\sim x}p_x\adj k\adj{(p'_y)}=\adj T$.
+
+\step{1}{5} (Images are carried) For every $\psi\in\Kz zN$ the vector $T_{[j]}\psi$ is carried by $p'$ and $(\adj T)_{[j]}\psi$ is carried by $p$.
+\pf By $\langle1\rangle2$(c) and $\langle1\rangle4$(c), $\Xi(\Pi')T_{[j]}\psi=\Xi(\Pi'T)\psi=\Xi(T)\psi=\Xi(\one)T_{[j]}\psi$, and in the
+same way $\Xi(\Pi)(\adj T)_{[j]}\psi=\Xi(\Pi\adj T)\psi=\Xi(\adj T)\psi=\Xi(\one)(\adj T)_{[j]}\psi$.
+
+\step{1}{6} (Core, first form) Let $\adj kk=\one_P$, let every $x\in S$ be related to some $y$ and every $y\in S'$ to some $x$. Let $\psi$ be carried
+by $p$ and $\varphi$ by $p'$. Then $\norm{T_{[j]}\psi}=\norm\psi$, and $\sum_{x\in S}\norm{\chi_x(\varphi,\psi,t)}^2=\norm{\varphi-t\,T_{[j]}\psi}^2$ for all
+$t\in\CC$.
+\step{2}{1} There is a bijection $\tau\colon S\to S'$ such that $x\sim y$ if and only if $y=\tau(x)$.
+\pf Every $x$ is related to exactly one $y$; call it $\tau(x)$. Every $y$ is related to exactly one $x$, so $\tau$ is bijective.
+\step{2}{2} $\Xi(\adj{(p'_{\tau(x)})})(\varphi-t\,T_{[j]}\psi)=\chi_x(\varphi,\psi,t)$ for all $x\in S$.
+\pf By $\langle1\rangle2$(a),(c) and $\langle1\rangle4$(a) the left side is
+$\Xi(\adj{(p'_{\tau(x)})})\varphi-t\,\Xi(\sum_{x'\sim\tau(x)}k\adj{p_{x'}})\psi$. By $\langle2\rangle1$ the sum over $x'$ has the one term $x$, and
+$\sum_{y\sim x}\adj{(p'_y)}=\adj{(p'_{\tau(x)})}$.
+\step{2}{3} The norm formula holds.
+\pf $\varphi-t\,T_{[j]}\psi$ is carried by $p'$ by $\langle1\rangle5$ and $\langle1\rangle3$. By $\langle1\rangle3$ the square of its norm is
+$\sum_{y\in S'}\norm{\Xi(\adj{(p'_y)})(\varphi-t\,T_{[j]}\psi)}^2$. Substitute $y=\tau(x)$ and use $\langle2\rangle2$.
+\step{2}{4} $\norm{T_{[j]}\psi}=\norm\psi$.
+\pf Take $\varphi=0$ and $t=1$ in $\langle2\rangle3$; the vector $0$ is carried by $p'$. Then
+$\norm{T_{[j]}\psi}^2=\sum_x\norm{\Xi(k\adj{p_x})\psi}^2$. By $\langle1\rangle2$(b), $\Xi(k\adj{p_x})\psi=(k\otimes\one)\Xi(\adj{p_x})\psi$. As
+$\adj{(k\otimes\one)}(k\otimes\one)=\adj kk\otimes\one=\one$, $\langle1\rangle1$ and $\langle1\rangle3$ give
+$\sum_x\norm{\Xi(\adj{p_x})\psi}^2=\norm\psi^2$.
+\qedstep{2} \pf $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{7} (Core, second form) Let $\adj kk=\one_P$, $k\adj k=\one_{P'}$, and let every $y\in S'$ be related to some $x\in S$. Let $\psi$ be carried by
+$p$ and $\varphi$ by $p'$. Then $\norm{(\adj T)_{[j]}\varphi}=\norm\varphi$, and
+$\sum_{x\in S}\norm{\chi_x(\varphi,\psi,t)}^2=\norm{(\adj T)_{[j]}\varphi-t\,\psi}^2$ for all $t\in\CC$.
+\step{2}{1} $\Xi(\adj{p_x})\bigl((\adj T)_{[j]}\varphi-t\,\psi\bigr)=(\adj k\otimes\one)\chi_x(\varphi,\psi,t)$ for all $x\in S$.
+\pf By $\langle1\rangle2$(a),(c) and $\langle1\rangle4$(b) the left side is
+$\Xi(\sum_{y\sim x}\adj k\adj{(p'_y)})\varphi-t\,\Xi(\adj{p_x})\psi$. Here $\adj{p_x}=\adj k\,k\,\adj{p_x}$. Use $\langle1\rangle2$(a),(b).
+\step{2}{2} The norm formula holds.
+\pf $(\adj T)_{[j]}\varphi-t\,\psi$ is carried by $p$ by $\langle1\rangle5$ and $\langle1\rangle3$. By $\langle1\rangle3$ and $\langle2\rangle1$ the square of
+its norm is $\sum_x\norm{(\adj k\otimes\one)\chi_x(\varphi,\psi,t)}^2$. By $\langle1\rangle1$ this is $\sum_x\norm{\chi_x(\varphi,\psi,t)}^2$, because
+$\adj{(\adj k\otimes\one)}(\adj k\otimes\one)=k\adj k\otimes\one=\one$.
+\step{2}{3} $\norm{(\adj T)_{[j]}\varphi}=\norm\varphi$.
+\pf Take $\psi=0$, $t=0$ in $\langle2\rangle2$. For $x\in S$ the sum over $y\sim x$ has at most one term, so
+$\norm{\Xi(\sum_{y\sim x}\adj{(p'_y)})\varphi}^2=\sum_{y\sim x}\norm{\Xi(\adj{(p'_y)})\varphi}^2$; both sides are $0$ if there is no such $y$. Sum
+over $x$ and exchange the sums: the result is $\sum_{y\in S'}\sum_{x\sim y}\norm{\Xi(\adj{(p'_y)})\varphi}^2$. Every $y$ is related to exactly one $x$, so
+this is $\sum_{y\in S'}\norm{\Xi(\adj{(p'_y)})\varphi}^2=\norm\varphi^2$ by $\langle1\rangle3$.
+\qedstep{2} \pf $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\par\smallskip\emph{Words.} Let $L$ be the set of decorated letters and $\abs l$ the clock letter of $l\in L$. A decorated word of length $m$ is a
+function $c\colon\upto m\to L$. Let $\abs c=(\abs{c_i})_i$, let $B_c$ be the object of the word (\dref{word-object}) of the objects $B_{c_i}$ and
+$v_c\colon B_c\to X^{\otimes m}$ the word (\dref{object-word}) of the letters $v_{c_i}$. For $x\colon A\to X$ and $y\colon B\to X$ let
+$x\diamond y=x\otimes\rho_X^{-1}y\colon A\otimes B\to X^{\otimes2}$ be the pair of letters (\dref{letter-pair}), $\rho$ the right unitor. For
+$l,l'\in L$, $c\in L^{N-2}$ and $h\colon a\to(B_l\otimes B_{l'})\otimes B_c$ let
+\[ [l,l',c,h]=U^j\gamma\bigl((v_l\diamond v_{l'})\otimes v_c\bigr)h\in\Kz zN . \]
+
+\step{1}{8} (Window of a word) Let $d\in L^N$ and $c\in L^{N-2}$, $c_i=d_{\sigma^j(i+2)}$. There is a linear bijection
+$\Psi\colon\Hom a{B_d}\to\Hom a{(B_{d_j}\otimes B_{d_{\sigma j}})\otimes B_c}$ with $v_df=[d_j,d_{\sigma j},c,\Psi f]$ for all $f$.
+\step{2}{1} $\sigma^j0=j$ and $\sigma^j1=\sigma j$, where $0,1\in\upto N$.
+\pf $0+j<N$, so $\sigma^j0=j$. As $N\ge2$, $1=\sigma0$, so $\sigma^j1=\sigma\sigma^j0=\sigma j$.
+\step{2}{2} Let $d'=(d_j,d_{\sigma j})\in L^2$. There is a linear bijection $\Phi\colon\Hom a{B_d}\to\Hom a{B_{d'}\otimes B_c}$ with
+$v_df=U^j\gamma(v_{d'}\otimes v_c)\Phi f$ for all $f$.
+\pf \mref{object-word-window.window} for $k=2$, $n=N-2$, $M=N\ge1$, the integer $j$ and the objects and letters of $d$. By $\langle2\rangle1$ the letters in
+the window are $d_j$, $d_{\sigma j}$. The others are the $c_i$. For $N=2$ the word $c$ is empty, $B_c=\funit$ and $v_c=\one_\funit$.
+\step{2}{3} There is a unitary $\kappa\colon B_{d_j}\otimes B_{d_{\sigma j}}\to B_{d'}$ with $v_{d_j}\diamond v_{d_{\sigma j}}=v_{d'}\kappa$.
+\pf Let $x=v_{d_j}$, $y=v_{d_{\sigma j}}\colon B\to X$. By \dref{object-word} and \dref{tensor-power}, $v_{d'}=x\otimes(y\otimes\one_\funit)$. By
+naturality $\rho_X^{-1}y=(y\otimes\one_\funit)\rho_B^{-1}$. So $\kappa=\one\otimes\rho_B^{-1}$ serves, and it is unitary since the unitors are.
+\qedstep{2} \pf Let $\Psi f=(\kappa^{-1}\otimes\one)\Phi f$. This is a linear bijection. By $\langle2\rangle3$ and $\langle2\rangle2$,
+$[d_j,d_{\sigma j},c,\Psi f]=U^j\gamma((v_{d_j}\diamond v_{d_{\sigma j}})\otimes v_c)(\kappa^{-1}\otimes\one)\Phi f=U^j\gamma(v_{d'}\otimes v_c)\Phi f=v_df$.
+
+\step{1}{9} (Sector by windows) For every word $u=(u_i)_{i\in\upto N}$ of clock letters $K_u$ is the span of the vectors $[l,l',c,h]$ with
+$\abs l=u_j$, $\abs{l'}=u_{\sigma j}$, $\abs{c_i}=u_{\sigma^j(i+2)}$ for $0\le i<N-2$, and $h\in\Hom a{(B_l\otimes B_{l'})\otimes B_c}$.
+\pf By \dref{word-sector} and \dref{sector-letter}, $K_u$ is the span of the $v_df$ with $d\in L^N$, $\abs d=u$ and $f\in\Hom a{B_d}$: the choices of
+a payload of $u_i$ in every cell $i$ are the functions $d$ with $\abs{d_i}=u_i$. By $\langle1\rangle8$ every such $v_df$ is one of the listed vectors.
+Conversely let $l,l',c,h$ be as listed. By $\langle1\rangle8\langle2\rangle1$ and since $\sigma^j$ is a bijection of $\upto N$, every cell is exactly one of
+$j=\sigma^j0$, $\sigma j=\sigma^j1$ and $\sigma^j(i+2)$, $0\le i<N-2$. So there is one $d\in L^N$ with $d_j=l$, $d_{\sigma j}=l'$ and
+$d_{\sigma^j(i+2)}=c_i$, and $\abs d=u$. The map $\Psi$ of $\langle1\rangle8$ for $d$ is onto, so $h=\Psi f$ and $[l,l',c,h]=v_df\in K_u$.
+
+\par\smallskip\emph{The move.} Let $(s_0,s_1)$ be the source pair (\dref{clock-move-kind-source}) and $(s'_0,s'_1)$ the target pair
+(\dref{clock-move-kind-target}) of $\mu$. From here on the abstract data are the following. $S$ is the set of pairs $x=(x_0,x_1)$ of a payload $x_0$ of $s_0$
+and a payload $x_1$ of $s_1$, and $S'$ the same for $(s'_0,s'_1)$ (\dref{sparse-clock-payload}, \dref{clock-letter-forget}). $P$ is the object of $s_0$ tensor
+that of $s_1$, $P'$ the object of $s'_0$ tensor that of $s'_1$ (\dref{letter-object}). $p_x=v_{(s_0,x_0)}\diamond v_{(s_1,x_1)}$ and
+$p'_y=v_{(s'_0,y_0)}\diamond v_{(s'_1,y_1)}$. $k=k_\mu\colon P\to P'$ is the isometry of the move (\dref{move-isometry}). $x\sim y$ means that $x$ and $y$ have the
+same data (\dref{pair-data}): the list of the registers of $x_0$ followed by those of $x_1$ equals the list of the registers of $y_0$ followed by those of
+$y_1$.
+
+\step{1}{10} (The edge) $j\ne\sigma j$, $w_j=s_0$, $w_{\sigma j}=s_1$, $w'_j=s'_0$, $w'_{\sigma j}=s'_1$, and $w'_{\sigma^j(i+2)}=w_{\sigma^j(i+2)}$ for
+$0\le i<N-2$.
+\pf $j\ne\sigma j$ because $N\ge2$. The other equations at $j$ and $\sigma j$ are \dref{clock-move-edge-kind}. By \dref{clock-move-edge} the target word $w'$ is
+$w$ with the letters in the cells $j$ and $\sigma j$ replaced. As $\sigma^j$ is injective, $\sigma^j(i+2)$ is neither $\sigma^j0=j$ nor $\sigma^j1=\sigma j$.
+
+\step{1}{11} (Copies) The sets $S,S'$ are finite, $(p_x)_{x\in S}$ are orthonormal copies of $P$ and $(p'_y)_{y\in S'}$ are orthonormal copies of $P'$.
+\pf The payloads of a letter are functions from a finite set of registers to the finite set $V\cup\{\mathrm{blank}\}$. For $l,l',m,m'\in L$,
+$\adj{(v_l\diamond v_{l'})}(v_m\diamond v_{m'})=\adj{v_l}v_m\otimes\adj{v_{l'}}\rho_X\rho_X^{-1}v_{m'}=\adj{v_l}v_m\otimes\adj{v_{l'}}v_{m'}$, since $\rho_X$ is
+unitary. For $(l,l')=(m,m')$ this is $\one\otimes\one=\one$. For $l\ne m$ or $l'\ne m'$ one factor is $0$ (\dref{object-copies}), so the product is $0$. If
+$x\ne\tilde x$ in $S$, then $x_0\ne\tilde x_0$ or $x_1\ne\tilde x_1$, so $(s_0,x_0)\ne(s_0,\tilde x_0)$ or $(s_1,x_1)\ne(s_1,\tilde x_1)$. The same holds for
+$S'$.
+
+\step{1}{12} (Data determine payloads) If $x,\tilde x\in S$ have the same data, then $x=\tilde x$. If $y,\tilde y\in S'$ have the same data, then
+$y=\tilde y$. So every $x\in S$ is related to at most one $y\in S'$ and every $y\in S'$ to at most one $x\in S$.
+\pf The number of registers of a payload depends only on its clock letter (\dref{sparse-clock-payload}). So the lists of $x_0$ and $\tilde x_0$ have the same
+length, and equality of the two joined lists gives equality of the lists of $x_0$ and $\tilde x_0$ and of those of $x_1$ and $\tilde x_1$. A payload is
+determined by its registers. The same holds for $S'$. If $x\sim y$ and $x\sim\tilde y$, then $y$ and $\tilde y$ have the same data; if $x\sim y$ and
+$\tilde x\sim y$, then $x$ and $\tilde x$ have the same data.
+
+\step{1}{13} (Data of the probe moves) Let $\mu$ be emit$_q$, carry$_q$ or absorb$_q$. Then every $x\in S$ is related to some $y\in S'$ and every $y\in S'$ to
+some $x\in S$.
+\pf The pairs are $B^0_qR\to A_qH_q$, $H_qR\to L_qH_q$ and $L_qB^1_q\to H_qA_q$. By \dref{sparse-clock-payload} each of the letters $B^0_q$, $B^1_q$, $A_q$, $R$,
+$L_q$, $H_q$ has one register, and every element of $V\cup\{\mathrm{blank}\}$ is allowed in it, since only collecting heads have a condition. So $S$ and $S'$
+are both the set of all pairs $(\xi_0,\xi_1)$ of elements of $V\cup\{\mathrm{blank}\}$, the data of such a pair is the list $(\xi_0,\xi_1)$, and the pair
+$(\xi_0,\xi_1)$ in $S$ is related to the pair $(\xi_0,\xi_1)$ in $S'$.
+
+\step{1}{14} (Data of the collecting moves) Let $\mu$ be collect$_q$ or extend$_{q,i}$. Then every $y\in S'$ is related to some $x\in S$.
+\step{2}{1} Let $\mu$ be collect$_q$, $B^0_qR\to P_qG_{q,1}$. Then the claim holds.
+\pf $P_q$ has no register, and $G_{q,1}$ has two. So $y\in S'$ has the data $(\xi_0,\xi_1)$, $\xi$ the registers of $y_1$. Let $x_0$ be the payload of $B^0_q$ with
+the register $\xi_0$ and $x_1$ the payload of $R$ with the register $\xi_1$. Both letters have one register and no condition, so $x=(x_0,x_1)\in S$, and its data
+is $(\xi_0,\xi_1)$.
+\step{2}{2} Let $\mu$ be extend$_{q,i}$, $G_{q,i}R\to D_{q,i}G_{q,i+1}$, $1\le i$, $i+2\le N$. Then the claim holds.
+\pf $D_{q,i}$ has no register, and $G_{q,i+1}$ has $i+2$. So $y\in S'$ has the data $(\xi_0,\dots,\xi_{i+1})$, $\xi$ the registers of $y_1$, and by
+\dref{sparse-clock-payload} there is a sparse word $\eta$ (\dref{sparse-word}) with $\xi_m=\eta_m$ for $m<i+2$. Then $\xi_m=\eta_m$ for $m<i+1$, so
+$x_0=(\xi_0,\dots,\xi_i)$ is an allowed payload of $G_{q,i}$, which has $i+1$ registers. Let $x_1$ be the payload of $R$ with the one register $\xi_{i+1}$; $R$ has
+no condition. Then $x=(x_0,x_1)\in S$, and its data is $(\xi_0,\dots,\xi_i)$ followed by $\xi_{i+1}$, which is the data of $y$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$. If $S'$ is empty, there is nothing to show.
+
+\step{1}{15} (Isometry of the move) $\adj kk=\one_P$. If $\mu$ is collect$_q$ or extend$_{q,i}$, then also $k\adj k=\one_{P'}$.
+\pf By \dref{move-isometry}, with $\lambda$, $\rho$ the unitors, which are unitary: $k=K^+_q\rho$ for emit$_q$, $k=\lambda^{-1}\rho$ for carry$_q$,
+$k=K^-_q\lambda$ for absorb$_q$, and $\adj{(K^\pm_q)}K^\pm_q=\one$ (\dref{trial-objects}). For example
+$\adj{(K^+_q\rho)}K^+_q\rho=\adj\rho\rho=\one$. For collect$_q$, $P=P'=b_q\otimes\funit$, and for extend$_{q,i}$, $P=P'=\funit\otimes\funit$
+(\dref{letter-object}), and $k=\one$.
+
+\step{1}{16} (Gate and rows) $T=T_\mu$. For $\psi\in K_w$, $\varphi\in K_{w'}$ and $t\in\CC$,
+$\norm{\beta\varphi-t\,\alpha\psi}^2=\sum_{x\in S}\norm{\chi_x(\varphi,\psi,t)}^2$.
+\pf The first claim is \dref{move-gate}. By \dref{row-space} the row space is the Hilbert sum over $x\in S$ of the spaces $\Hom a{P'\otimes X^{\otimes(N-2)}}$. By
+\dref{row-source} the component of $\alpha\psi$ at $x$ is $\Xi(k\adj{p_x})\psi$, and by \dref{row-target} that of $\beta\varphi$ is
+$\Xi(\sum_{y\sim x}\adj{(p'_y)})\varphi$. So the component of $\beta\varphi-t\,\alpha\psi$ at $x$ is $\chi_x(\varphi,\psi,t)$.
+
+\step{1}{17} (Sectors of the edge) Let $O$ be the set of $c\in L^{N-2}$ with $\abs{c_i}=w_{\sigma^j(i+2)}$ for $0\le i<N-2$. Then $K_w$ is the span
+of the vectors $U^j\gamma(p_x\otimes v_c)h$ with $x\in S$, $c\in O$, $h\in\Hom a{P\otimes B_c}$, and $K_{w'}$ is the span of the vectors
+$U^j\gamma(p'_y\otimes v_c)h$ with $y\in S'$, $c\in O$, $h\in\Hom a{P'\otimes B_c}$.
+\pf Use $\langle1\rangle9$ for $u=w$ and $u=w'$, with $\langle1\rangle10$. The $l\in L$ with $\abs l=s_0$ are the $(s_0,x_0)$, $x_0$ a payload of $s_0$
+(\dref{sector-letter}), and in the same way for $s_1$, $s'_0$, $s'_1$. The condition on $c$ is the same for $w$ and $w'$ by the last claim of
+$\langle1\rangle10$.
+
+\step{1}{18} (The sectors are carried) Every $\psi\in K_w$ is carried by $p$, and every $\varphi\in K_{w'}$ is carried by $p'$.
+\pf Carried vectors form a subspace ($\langle1\rangle3$), so it is enough to take the spanning vectors of $\langle1\rangle17$. By $\langle1\rangle2$(d) and
+$\langle1\rangle4$(c), $\Xi(\Pi)U^j\gamma(p_x\otimes v_c)h=(\Pi p_x\otimes v_c)h=(p_x\otimes v_c)h=\Xi(\one)U^j\gamma(p_x\otimes v_c)h$, and the same
+with $\Pi'$ and $p'_y$.
+
+\step{1}{19} (Sector to sector) $T_{[j]}K_w\subseteq K_{w'}$ and $(\adj T)_{[j]}K_{w'}\subseteq K_w$.
+\pf The operators are linear, so it is enough to take the spanning vectors of $\langle1\rangle17$. By $\langle1\rangle2$(d) and $\langle1\rangle4$(a),
+\[ T_{[j]}U^j\gamma(p_x\otimes v_c)h=U^j\gamma(Tp_x\otimes v_c)h=\sum_{y\sim x}U^j\gamma(p'_y\otimes v_c)(k\otimes\one)h, \]
+a sum of vectors of $K_{w'}$ with the same $c\in O$. By $\langle1\rangle4$(b),
+$(\adj T)_{[j]}U^j\gamma(p'_y\otimes v_c)h=\sum_{x\sim y}U^j\gamma(p_x\otimes v_c)(\adj k\otimes\one)h\in K_w$. An empty sum is $0$.
+
+\step{1}{20} \textbf{rows\_probe} holds.
+\pf By $\langle1\rangle11$ and $\langle1\rangle12$ the data of the move are abstract data as above, so $\langle1\rangle1$ to $\langle1\rangle7$ apply. By
+$\langle1\rangle19$ and $\langle1\rangle16$ the operator $(T_\mu)_{[j]}=T_{[j]}$ restricts to a linear map $G\colon K_w\to K_{w'}$. The hypotheses of
+$\langle1\rangle6$ hold by $\langle1\rangle15$, $\langle1\rangle13$ and $\langle1\rangle18$. It gives $\norm{G\psi}=\norm\psi$ and, with $\langle1\rangle16$,
+$\norm{\beta\varphi-t\,\alpha\psi}^2=\norm{\varphi-t\,G\psi}^2$. Norms are not negative.
+
+\step{1}{21} \textbf{rows\_collect} holds.
+\pf As in $\langle1\rangle20$ the abstract steps apply, and by $\langle1\rangle19$ and $\langle1\rangle16$ the operator $(\adj{T_\mu})_{[j]}=(\adj T)_{[j]}$ restricts
+to a linear map $G\colon K_{w'}\to K_w$. The hypotheses of $\langle1\rangle7$ hold by $\langle1\rangle15$, $\langle1\rangle14$ and
+$\langle1\rangle18$. It gives $\norm{G\varphi}=\norm\varphi$ and, with $\langle1\rangle16$, $\norm{\beta\varphi-t\,\alpha\psi}^2=\norm{G\varphi-t\,\psi}^2$.
+
+\qedstep{1} \pf $\langle1\rangle20$ and $\langle1\rangle21$.
+\end{proof}
+\begin{remark}
+Edge cases. For $j=N-1$ the second cell is $\sigma j=0$; no step treats the seam apart. For $N=2$ the only $c$ is the empty word, $O$ has one element,
+$B_c=\funit$ and $v_c=\one_\funit$. For $V=\emptyset$ the payloads of a letter with one register are the blank alone, and a collecting head has no payload. Then
+for collect$_q$ and extend$_{q,i}$ the set $S'$ is empty, $K_{w'}=0$, $\beta=0$, and the norm formula reads
+$\norm{t\,\alpha\psi}=\norm{t\,\psi}$. If a Hom space is zero, the spanning vectors are $0$ and all steps hold as they stand.
+
+For the collecting moves a payload of the source pair without a partner in the target pair can exist, for instance two spin letters in neighbouring cells for
+$R\ge2$. So $G$ is not claimed to be onto there. For the moves of the probe with $K^\pm_q$ not unitary $G$ need not be onto either.
+
+For Lean. The steps $\langle1\rangle1$ to $\langle1\rangle7$ mention no letters, and $\langle1\rangle8$ to $\langle1\rangle9$ no payloads: decorated words are
+plain functions into $L$, and equal restrictions to the other cells give equal objects by rewriting $c$. Dependent types enter only in $\langle1\rangle17$, where
+$\abs l=s_0$ is resolved to $l=(s_0,x_0)$. Step $\langle1\rangle2$(d) follows from the definition of the arc operator, and the adjoint of $T_{[j]}$ does not
+occur, only the arc operator of $\adj T$.
+\end{remark}
