@@ -319,6 +319,7 @@ import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.ScalarOfCommute
 import CftAnyons.ForMathlib.SelfAdjointParts
 import CftAnyons.ForMathlib.SincBounds
+import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
@@ -620,6 +621,9 @@ import CftAnyons.Results.Nets.CutRefinement.Frames
 import CftAnyons.Results.Nets.CutRefinement.Rule
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CylinderGeometry
+import CftAnyons.Results.Nets.ExponentialAlgebraRules
+import CftAnyons.Results.Nets.ExponentialAlgebraRules.TensorCommutant
+import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.FineArcGeneration
 import CftAnyons.Results.Nets.FineConeCells
 import CftAnyons.Results.Nets.FiniteCodeComparison
