@@ -64,7 +64,8 @@ private theorem continuous_spinWeight (φ : DiffeoLift) : Continuous (spinWeight
 
 private theorem norm_spinWeight_sq (φ : DiffeoLift) (t : ℝ) :
     ‖spinWeight φ t‖ ^ 2 = deriv φ.val t := by
-  have h : (Real.pi * Complex.I * (φ.val t - t) : ℂ) = (Real.pi * (φ.val t - t) : ℝ) * Complex.I := by
+  have h : (Real.pi * Complex.I * (φ.val t - t) : ℂ) =
+      (Real.pi * (φ.val t - t) : ℝ) * Complex.I := by
     push_cast
     ring
   rw [spinWeight_coe, norm_mul, h, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
@@ -152,7 +153,125 @@ private theorem conj_spinPullback {f : TurnL2}
   rw [h₁, map_mul, h₂, ← mul_assoc, ← mul_assoc]
   congr 1
   induction x using QuotientAddGroup.induction_on with | _ t
-  rw [show spinWeight φ ((t : ℝ) : UnitAddCircle) = _ from spinWeight_coe φ t]
-  sorry
+  change conj (spinWeight φ (t : UnitAddCircle)) * fourier 1 ((φ.val t : ℝ) : UnitAddCircle) =
+    fourier 1 (t : UnitAddCircle) * spinWeight φ (t : UnitAddCircle)
+  rw [spinWeight_coe, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, fourier_coe_apply,
+    fourier_coe_apply, mul_assoc, ← Complex.exp_add, mul_left_comm, ← Complex.exp_add]
+  simp only [map_mul, map_sub, Complex.conj_ofReal, Complex.conj_I]
+  congr 2
+  push_cast
+  ring
+
+/-! ### The real-linear representation on the one-particle vectors -/
+
+/-- The function of the turn with a given one-particle vector. -/
+private noncomputable def turnFun : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2 :=
+  exists_isMajoranaVector_iff.choose
+
+private theorem isMajoranaVector_iff_turnFun (f : TurnL2) (x : lp (fun _ : ℕ ↦ ℂ) 2) :
+    IsMajoranaVector f x ↔ turnFun x = f :=
+  exists_isMajoranaVector_iff.choose_spec.1 f x
+
+private theorem isMajoranaVector_turnFun (x : lp (fun _ : ℕ ↦ ℂ) 2) :
+    IsMajoranaVector (turnFun x) x :=
+  (isMajoranaVector_iff_turnFun _ x).mpr rfl
+
+private theorem exists_spinRep :
+    ∃ R : DiffeoLift →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ φ x, turnFun (R φ x) = spinUnitary φ (turnFun x) :=
+  turnFun.exists_monoidHom_apply_eq spinUnitary fun φ x ↦
+    exists_isMajoranaVector_iff.choose_spec.2 _ (conj_spinPullback (isMajoranaVector_turnFun x).1 φ⁻¹)
+
+/-- The representation of the lifts on the one-particle vectors. -/
+private noncomputable def spinRep :
+    DiffeoLift →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2) :=
+  exists_spinRep.choose
+
+private theorem turnFun_spinRep (φ : DiffeoLift) (x : lp (fun _ : ℕ ↦ ℂ) 2) :
+    turnFun (spinRep φ x) = spinPullback φ⁻¹ (turnFun x) :=
+  exists_spinRep.choose_spec φ x
+
+/-- The representation is strongly continuous along families of lifts that are jointly continuous
+with their derivatives. -/
+private theorem continuous_spinRep {S : Type*} [TopologicalSpace S] {φ : S → DiffeoLift}
+    (h₀ : Continuous fun p : S × ℝ ↦ (φ p.1).val p.2)
+    (h₁ : Continuous fun p : S × ℝ ↦ deriv (φ p.1).val p.2) (x : lp (fun _ : ℕ ↦ ℂ) 2) :
+    Continuous fun s ↦ spinRep (φ s) x := by
+  refine LinearIsometryEquiv.continuous_apply_of_symm (U := fun s ↦ spinRep (φ s)) (fun y ↦ ?_) x
+  rw [← turnFun.isometry.comp_continuous_iff]
+  have h (s : S) : turnFun ((spinRep (φ s)).symm y) = spinPullback (φ s) (turnFun y) := by
+    conv_rhs => rw [← inv_inv (φ s), ← turnFun_spinRep, map_inv]
+    rfl
+  refine Continuous.congr ?_ fun s ↦ (h s).symm
+  refine Lp.continuous_weightedComp_apply _ _ _ ?_ ?_ (turnFun y)
+  · exact AddCircle.continuous_prod_iff.mpr ((AddCircle.continuous_mk' 1).comp h₀)
+  · refine AddCircle.continuous_prod_iff.mpr
+      ((Continuous.congr ?_) fun p ↦ (spinWeight_coe (φ p.1) p.2).symm)
+    fun_prop
+
+/-- The map of the turns modulo one that a lift induces is the given map of the circle. -/
+private theorem lift_toCircle {g : circleDiffeoGroup} {φ : DiffeoLift}
+    (hφ : ∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t)) (x : UnitAddCircle) :
+    circleTurnPoint_periodic.lift (φ.toCircle x) = g.val (circleTurnPoint_periodic.lift x) := by
+  induction x using QuotientAddGroup.induction_on with | _ t
+  exact (hφ t).symm
+
+private theorem lift_inv {g : circleDiffeoGroup} {φ : DiffeoLift}
+    (hφ : ∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t)) (t : ℝ) :
+    (g⁻¹).val (circleTurnPoint t) = circleTurnPoint ((φ⁻¹).val t) := by
+  apply g.val.injective
+  change g.val (g.val.symm _) = g.val (circleTurnPoint (φ.val.symm t))
+  rw [hφ, g.val.apply_symm_apply, φ.val.apply_symm_apply]
+
+/-- The representation moves the localisation of a vector forward. -/
+private theorem spinRep_mem {g : circleDiffeoGroup} {φ : DiffeoLift}
+    (hφ : ∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t)) {S : Set (OnePoint ℝ)}
+    {x : lp (fun _ : ℕ ↦ ℂ) 2} (hx : x ∈ majoranaSpace S) :
+    spinRep φ x ∈ majoranaSpace (g.val '' S) := by
+  rw [mem_majoranaSpace_iff_ae isMajoranaVector_iff_turnFun, turnFun_spinRep]
+  filter_upwards [coeFn_spinPullback φ⁻¹ (turnFun x), (φ⁻¹).quasiMeasurePreserving_toCircle.ae
+    ((mem_majoranaSpace_iff_ae isMajoranaVector_iff_turnFun).mp hx)] with t h₁ h₂ ht
+  rw [h₁, h₂, mul_zero]
+  rw [lift_toCircle (lift_inv hφ)]
+  exact fun h ↦ ht ⟨_, h, g.val.apply_symm_apply _⟩
+
+private theorem spinRep_mem_iff {g : circleDiffeoGroup} {φ : DiffeoLift}
+    (hφ : ∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t)) {S : Set (OnePoint ℝ)}
+    {x : lp (fun _ : ℕ ↦ ℂ) 2} :
+    spinRep φ x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S := by
+  refine ⟨fun h ↦ ?_, spinRep_mem hφ⟩
+  have h' := spinRep_mem (lift_inv hφ) h
+  have hS : (g⁻¹).val '' (g.val '' S) = S := g.val.toEquiv.symm_image_image S
+  rwa [hS, map_inv, LinearIsometryEquiv.inv_def, LinearIsometryEquiv.symm_apply_apply] at h'
+
+/-- If the weight and the map of a lift are a sign and the identity where `f` does not vanish, then
+the lift multiplies `f` by the sign. -/
+private theorem spinRep_eq_smul {φ : DiffeoLift} {σ : ℤˣ} {x : lp (fun _ : ℕ ↦ ℂ) 2}
+    (h : ∀ᵐ t, spinWeight φ⁻¹ t * turnFun x ((φ⁻¹).toCircle t) = ((σ : ℤ) : ℂ) * turnFun x t) :
+    spinRep φ x = σ • x := by
+  apply turnFun.injective
+  rw [turnFun_spinRep, Units.smul_def, map_zsmul]
+  apply Lp.ext
+  rw [← Int.cast_smul_eq_zsmul ℂ]
+  filter_upwards [h, coeFn_spinPullback φ⁻¹ (turnFun x),
+    Lp.coeFn_smul ((σ : ℤ) : ℂ) (turnFun x)] with t h₁ h₂ h₃
+  rw [h₂, h₁, h₃, Pi.smul_apply, smul_eq_mul]
+
+/-- Two lifts that differ by an integer act by the same map up to a sign. -/
+private theorem spinRep_sign {φ ψ : DiffeoLift} {k : ℤ} (h : ∀ t, φ.val t = ψ.val t + k) :
+    ∃ σ : ℤˣ, ∀ x, spinRep φ x = σ • spinRep ψ x := by
+  have hφ : φ = .translation k * ψ := Subtype.ext (Homeomorph.ext h)
+  have hinv : (DiffeoLift.translation k)⁻¹ = .translation (-k) :=
+    inv_eq_of_mul_eq_one_left (Subtype.ext (Homeomorph.ext fun t ↦ by
+      change t + (k : ℝ) + ((-k : ℤ) : ℝ) = t
+      simp))
+  refine ⟨(-k).negOnePow, fun x ↦ ?_⟩
+  rw [hφ, map_mul]
+  refine spinRep_eq_smul (.of_forall fun t ↦ ?_)
+  rw [hinv, spinWeight_translation]
+  congr 2
+  induction t using QuotientAddGroup.induction_on with | _ t
+  change ((t + ((-k : ℤ) : ℝ) : ℝ) : UnitAddCircle) = t
+  simp
 
 end CftAnyons
