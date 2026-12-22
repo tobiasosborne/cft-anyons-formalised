@@ -1,0 +1,160 @@
+id = "neutral-ring-spin-action"
+title = "Spin operators on the groups of the neutral ring"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L57"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.NeutralRingSpinAction"
+prover = ""
+reviewer = ""
+notes = '''L41 §2 ("the lifts") and L57, module 8 of the split of audits/2026-12-22-neutral-ring-heat.md. A spin operator on r neighbouring bins becomes a gate on r groups of R blocks: it acts on the spin letters of the group words, leaves the mark registers alone and is zero off the group code. support turns the bin support of the lifts of a finite spin tower into such a matrix. gate: adjoint and norm, the norm at every puncture. lift: the intertwining with the comparison map, wrapped windows included; for the adjoint apply it to A^*.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "word-gate"
+
+[[input]]
+kind = "definition"
+ref = "group-copies"
+
+[[input]]
+kind = "definition"
+ref = "idle-comparison"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "spin-gate"
+
+[[input]]
+kind = "definition"
+ref = "spin-arc-operator"
+
+[[input]]
+kind = "module"
+name = "groups"
+ref = "neutral-ring-idle.groups"
+type = '''the group letters are unit copies, and the comparison map in group words'''
+
+[[input]]
+kind = "module"
+name = "flatten"
+ref = "neutral-ring-schedule.flatten"
+type = '''unit words of unit words are unit words, through blockPowerIso'''
+
+[[input]]
+kind = "module"
+name = "lift_norm"
+ref = "unit-spin-lift.norm"
+type = '''‖arc operator of the gate of t‖ ≤ ‖t‖ at every puncture'''
+
+[[input]]
+kind = "module"
+name = "lift_adjoint"
+ref = "unit-spin-lift.adjoint"
+type = '''the adjoint of a gate is the gate of the conjugate transpose'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "unit-code-ring.arc"
+type = '''an arc operator acts on f ≫ v_w through its matrix on the window'''
+
+[[output]]
+name = "support"
+type = '''{n d r : ℕ} [NeZero n] (hr : r < n) (j : ℤ) (O : SpinWords n d →L[ℂ] SpinWords n d)
+    (hO : IsBinSupportedOn (spinWordBasis n d) (cyclicArc n r (j : ZMod n) : Set (ZMod n)) O) :
+    ∃ A : EuclideanSpace ℂ (Fin r → Fin d) →L[ℂ] EuclideanSpace ℂ (Fin r → Fin d),
+      O = spinArc j A ∧ ‖A‖ ≤ ‖O‖'''
+statement = '''Let $0\le r<n$, $j\in\ZZ$ and let $O$ be an operator on the spin word space of $n$ bins that acts only on the $r$ bins from $j$ (\dref{bin-support}, \dref{cyclic-arc}). There is an operator $A$ on the functions of words of length $r$ with $\norm A\le\norm O$ whose spin arc operator (\dref{spin-arc-operator}) from $j$ is $O$.'''
+lean = "CftAnyons.exists_eq_spinArc"
+
+[[output]]
+name = "gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {B : C} {n R d r : ℕ} (hR : 0 < R) {b : Letter n R (Fin d) → (𝟙_ C ⟶ B)}
+    (hb : IsUnitCopies b) (A : EuclideanSpace ℂ (Fin r → Fin d) →L[ℂ] EuclideanSpace ℂ (Fin r → Fin d)) :
+    (spinGate b A)† = spinGate b (adjoint A) ∧
+      ∀ (z : Center C) (_ : z.2.IsUnitary) (a' B' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+        [ExactPairing B B'] [IsStandard B B'] {l N : ℕ} (h : r * R + l = N) (j : ℤ),
+        ‖(ringOp a' (arcOp z B B' h j (spinGate b A)) : RingSpace z a' B N →L[ℂ] RingSpace z a' B N)‖ ≤ ‖A‖'''
+statement = '''Let $R\ge1$, let $b$ be unit copies in $B$ indexed by the decorated letters and $A$ an operator on the functions of spin words of length $r$. The adjoint of the spin gate of $A$ (\dref{spin-gate}) is the spin gate of $\adj A$. At every object $z$ of the centre with unitary half-braiding, on every ring of $N\ge rR$ blocks $B$ and from every block, its arc operator (\dref{arc-operator}) has norm at most $\norm A$.'''
+lean = "CategoryTheory.spinGate_spec"
+
+[[output]]
+name = "lift"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (B B' : C) [ExactPairing B B'] [IsStandard B B']
+    [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)]
+    {n R d r l : ℕ} [NeZero n] (hR : 0 < R) (hr : r < n) (h : r * R + l = n * R)
+    {b : Letter n R (Fin d) → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (j : ℤ)
+    (A : EuclideanSpace ℂ (Fin r → Fin d) →L[ℂ] EuclideanSpace ℂ (Fin r → Fin d)) :
+    ringOp (𝟙_ C) (arcOp (𝟙_ (Center C)) B B' h (j * R) (spinGate b A)) ∘L idleComparison B hR b =
+      idleComparison B hR b ∘L spinArc j A'''
+statement = '''Let $B$ be a standard solution, $n,R\ge1$, $r<n$, $j\in\ZZ$, $b$ unit copies in $B$ indexed by the decorated letters, $D$ the comparison map (\dref{idle-comparison}) and $A$ an operator on the functions of spin words of length $r$. The arc operator of the spin gate of $A$ from block $jR$ on the neutral ring, after $D$, is $D$ after the spin arc operator of $A$ from bin $j$.'''
+lean = "CategoryTheory.Center.spinGate_comp_idleComparison"
