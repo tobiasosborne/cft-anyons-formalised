@@ -21,6 +21,8 @@ public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.Defs.TraceNorm
 public import CftAnyons.Defs.UnitSite
 import CftAnyons.ForMathlib.ExponentialShift
+import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.PartialIsometry
 import CftAnyons.Results.Carrier.NeutralRingHeat
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
@@ -56,13 +58,6 @@ namespace CftAnyons
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- The trace norm of a nonnegative operator is its trace. -/
-private theorem traceNorm_eq_re_trace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [FiniteDimensional ℂ E] [CompleteSpace E] {S : E →L[ℂ] E} (hS : 0 ≤ S) :
-    traceNorm S = (LinearMap.trace ℂ E (S : E →ₗ[ℂ] E)).re := by
-  have h := congrArg Complex.re (traceNorm_of_nonneg S hS)
-  rwa [Complex.ofReal_re] at h
-
 /-- The trace norm of the heat of a nonnegative operator is its trace. -/
 private theorem traceNorm_exp_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E] [CompleteSpace E] {K : E →L[ℂ] E} (hK : 0 ≤ K) (t : ℝ) :
@@ -81,19 +76,7 @@ private theorem traceNorm_smul_sub_le {E F : Type*} [NormedAddCommGroup E] [Inne
     traceNorm ((c : ℂ) • G - C ∘L Z ∘L adjoint C) ≤
       |c - 1| * (traceNorm (G - C ∘L S ∘L adjoint C) + M) + traceNorm (G - C ∘L S ∘L adjoint C) +
         Module.finrank ℂ F * r := by
-  have hCn : ‖C‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x ↦ by
-    rw [(ContinuousLinearMap.norm_map_iff_adjoint_comp_self C).2 hC x, one_mul]
-  have hconj (O : F →L[ℂ] F) : traceNorm (C ∘L O ∘L adjoint C) ≤ traceNorm O := by
-    refine (traceNorm_comp_comp_le _ _ _).trans ?_
-    have h1 : ‖adjoint C‖ ≤ 1 := (ContinuousLinearMap.adjoint.norm_map C).trans_le hCn
-    have h0 := traceNorm_nonneg O
-    calc ‖C‖ * traceNorm O * ‖adjoint C‖ ≤ 1 * traceNorm O * 1 := by gcongr
-      _ = _ := by ring
-  have hQt : traceNorm (1 - Q) ≤ Module.finrank ℂ F := by
-    have h2 := traceNorm_eq_re_trace hQ.nonneg
-    rw [traceNorm_eq_re_trace hQ.one_sub.nonneg, toLinearMap_sub, map_sub, toLinearMap_one,
-      LinearMap.trace_one, Complex.sub_re, ← h2, Complex.natCast_re]
-    linarith [traceNorm_nonneg Q]
+  have hconj := traceNorm_conj_le (norm_le_one_of_adjoint_comp_self hC)
   have hGt : traceNorm G ≤ traceNorm (G - C ∘L S ∘L adjoint C) + M := by
     have : G = (G - C ∘L S ∘L adjoint C) + C ∘L S ∘L adjoint C := by abel
     calc traceNorm G = traceNorm ((G - C ∘L S ∘L adjoint C) + C ∘L S ∘L adjoint C) := by rw [← this]
@@ -115,7 +98,7 @@ private theorem traceNorm_smul_sub_le {E F : Type*} [NormedAddCommGroup E] [Inne
   · rw [traceNorm_smul, Complex.norm_real, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hGt (abs_nonneg _)
   · rw [traceNorm_smul, Complex.norm_real, Real.norm_of_nonneg hr, mul_comm]
-    exact mul_le_mul_of_nonneg_right ((hconj _).trans hQt) hr
+    exact mul_le_mul_of_nonneg_right ((hconj _).trans (traceNorm_one_sub_le hQ)) hr
 
 /-- Heats that approximate the spin heats on isometric copies of the spin spaces approximate the
 net heat through the encodings, also after factors that tend to one. -/
@@ -193,10 +176,8 @@ private theorem traceNorm_transport {E F K : Type*} [NormedAddCommGroup E] [Inne
 
 /-- The encodings of a finite spin tower are contractions. -/
 private theorem FiniteSpinTower.norm_T_le {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : ‖T.T k‖ ≤ 1 := by
-  have h := ContinuousLinearMap.norm_adjoint_comp_self (T.T k)
-  rw [T.adjoint_comp_T] at h
-  nlinarith [norm_nonneg (T.T k), (T.isStarProjection k).norm_le]
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : ‖T.T k‖ ≤ 1 :=
+  norm_le_one_of_adjoint_comp_self_eq (T.isStarProjection k) (T.adjoint_comp_T k)
 
 end CftAnyons
 
