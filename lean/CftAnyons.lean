@@ -84,6 +84,7 @@ import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LocalRigidity
 import CftAnyons.Defs.LocalTower
 import CftAnyons.Defs.LocalisedEndomorphism
+import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
 import CftAnyons.Defs.MarkWave
@@ -116,6 +117,7 @@ import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SemisimpleCategory
+import CftAnyons.Defs.ShortArc
 import CftAnyons.Defs.SmearedProbe
 import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparseClock
@@ -223,6 +225,7 @@ import CftAnyons.ForMathlib.IteratedDeriv
 import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
+import CftAnyons.ForMathlib.IsometryTransfer
 import CftAnyons.ForMathlib.KaplanskyDensity
 import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.LaurentPolynomialEval
@@ -278,6 +281,7 @@ import CftAnyons.ForMathlib.TracePositivePart
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.VonNeumannAlgebra
+import CftAnyons.ForMathlib.VonNeumannAlgebraMap
 import CftAnyons.ForMathlib.WedgeRouting
 import CftAnyons.ForMathlib.WotCompactBall
 import CftAnyons.ForMathlib.ZModAddChar
@@ -304,6 +308,7 @@ import CftAnyons.Results.Carrier.NeutralChartBridge
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralRingSchedule
 import CftAnyons.Results.Carrier.NeutralRingSpinAction
+import CftAnyons.Results.Carrier.NeutralRingUnused
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
@@ -335,6 +340,7 @@ import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
 import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Carrier.SparseSelectorLimit
+import CftAnyons.Results.Carrier.SparseWordLimit
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
@@ -359,6 +365,7 @@ import CftAnyons.Results.Fusion.BankEmbedding
 import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
+import CftAnyons.Results.Fusion.BlockGate
 import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.CyclicHamiltonian
 import CftAnyons.Results.Fusion.DualHalfBraiding
@@ -511,6 +518,7 @@ import CftAnyons.Results.Modes.RatioBankRules
 import CftAnyons.Results.Modes.RatioBankUnitary
 import CftAnyons.Results.Modes.ShiftWedge
 import CftAnyons.Results.Modes.WedgePairs
+import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.ArcLifts
 import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CircleDilations
