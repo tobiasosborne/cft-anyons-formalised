@@ -1,0 +1,84 @@
+\modulehead{spin-tower-repad}{A finite spin tower with prescribed padding and first stage}
+\begin{statement}
+Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. Let $P_k=\adj{T_k}T_k$.
+
+\textbf{partial.} $T_kP_k=T_k$.
+
+\textbf{norm.} $\norm{K_k}\le c_k$.
+
+\textbf{energy.} The range projection $Q=T_k\adj{T_k}$ is a projection with $QT_k=T_k$, it commutes with $K_k$ and with the shift of the bins, and $K_k(\one-Q)=c_k(\one-Q)$.
+
+\textbf{repad.} For every sequence $c'_k\ge c_k$ there is a finite spin tower for the same net and heat with the same bins, letters and projections $P_k$ and with padding $c'_k$.
+
+\textbf{tail.} There is a finite spin tower for the same net and heat whose bins, letters, projections and padding at stage $k$ are those of $T$ at stage $k+1$.
+
+\textbf{ready.} There is a finite spin tower for the same net and heat with $n_0\ge2$ and $n_k^2\le c_k$ for all $k$.
+\end{statement}
+\begin{proof}
+Let $S_k$ be the shift of the bins at stage $k$ and $U_{(k)}$ the unitary of the rotations of the net with $S_kT_k=T_kU_{(k)}$. Let
+$Q_k=T_k\adj{T_k}$. For real $t$ let $U_t$ be the strip unitary of $X$ in \dref{finite-spin-tower}.
+
+\step{1}{1} \textbf{partial} holds: $T_kP_k=T_k$ for every $k$.
+\pf $P_k=\adj{T_k}T_k$ is a projection (\dref{finite-spin-tower}, \dref{projection}). For every $\xi$,
+$\norm{T_k(\one-P_k)\xi}^2=\ip{(\one-P_k)\xi}{P_k(\one-P_k)\xi}=0$.
+
+\step{1}{2} \textbf{norm} holds: $c_k\ge0$ and $\norm{K_k}\le c_k$ for every $k$.
+\pf By \dref{finite-spin-tower}, $0\le K_k\le c_k\one$, and the spin space is not zero because $d_k\ge1$. A unit vector $\psi$ gives
+$0\le\ip{\psi}{K_k\psi}\le c_k$. A self-adjoint operator between $0$ and $c_k\one$ has norm at most $c_k$.
+
+\step{1}{3} $Q_k$ is a projection, $Q_kT_k=T_k$ and $\adj{T_k}Q_k=\adj{T_k}$.
+\pf $Q_kT_k=T_kP_k=T_k$ by $\langle1\rangle1$. So $Q_k^2=Q_kT_k\adj{T_k}=Q_k$, and $\adj{Q_k}=Q_k$ by its form, as \dref{projection}
+asks. The last equation is the adjoint of the second.
+
+\step{1}{4} Let $E=\ee^{-K_k}$. Then $EQ_k=Q_kE$ and $E(\one-Q_k)=\ee^{-c_k}(\one-Q_k)$.
+\pf The heat equation of \dref{finite-spin-tower} at $t=1$ is $E=B+\ee^{-c_k}(\one-Q_k)$ with $B=T_kX\adj{T_k}$. By $\langle1\rangle3$,
+$Q_kB=B=BQ_k$ and $(\one-Q_k)Q_k=0=Q_k(\one-Q_k)$. So $EQ_k=B=Q_kE$ and $E(\one-Q_k)=\ee^{-c_k}(\one-Q_k)$.
+
+\step{1}{5} $K_kQ_k=Q_kK_k$ and $K_k(\one-Q_k)=c_k(\one-Q_k)$.
+\pf By $\langle1\rangle4$, for every real polynomial $p$, $p(E)Q_k=Q_kp(E)$ and $p(E)(\one-Q_k)=p(\ee^{-c_k})(\one-Q_k)$. $E$ is
+self-adjoint with spectrum in $(0,\infty)$, since $K_k$ is self-adjoint and bounded. Polynomials that converge to $\log$ uniformly
+on the compact set formed by the spectrum of $E$ and $\ee^{-c_k}$ give both equations for $\log$ in place of $p$. Finally $\log E=-K_k$.
+
+\step{1}{6} $S_kQ_k=Q_kS_k$.
+\pf $S_k$ is unitary by \dref{bin-shift}. From $S_kT_k=T_kU_{(k)}$ (\dref{finite-spin-tower}) we get
+$\adj{S_k}T_k=\adj{S_k}T_kU_{(k)}\adj{U_{(k)}}=\adj{S_k}S_kT_k\adj{U_{(k)}}=T_k\adj{U_{(k)}}$, with the adjoint
+$\adj{T_k}S_k=U_{(k)}\adj{T_k}$. Hence $S_kT_k\adj{T_k}=T_kU_{(k)}\adj{T_k}=T_k\adj{T_k}S_k$.
+
+\step{1}{7} \textbf{energy} holds.
+\pf $\langle1\rangle3$, $\langle1\rangle5$ and $\langle1\rangle6$.
+
+\step{1}{8} Let $c'_k\ge c_k$ for all $k$ and $K'_k=K_k+(c'_k-c_k)(\one-Q_k)$. Then $0\le K'_k\le c'_k\one$ and
+$S_kK'_k=K'_kS_k$.
+\pf $\one-Q_k$ is a projection by $\langle1\rangle3$, so $0\le\one-Q_k\le\one$. With $0\le K_k\le c_k\one$ this gives
+$0\le K'_k\le c_k\one+(c'_k-c_k)\one$. $S_k$ commutes with $K_k$ by \dref{finite-spin-tower} and with $Q_k$ by $\langle1\rangle6$.
+
+\step{1}{9} For every complex $z$, $\ee^{zK'_k}Q_k=Q_k\ee^{zK_k}$ and $\ee^{zK'_k}(\one-Q_k)=\ee^{zc'_k}(\one-Q_k)$.
+\pf By $\langle1\rangle3$ and $\langle1\rangle5$, $K'_kQ_k=K_kQ_k=Q_kK_k$ and
+$K'_k(\one-Q_k)=c_k(\one-Q_k)+(c'_k-c_k)(\one-Q_k)=c'_k(\one-Q_k)$. Both equations pass to powers and to the exponential series.
+
+\step{1}{10} $\ee^{-tK'_k}=T_kX^t\adj{T_k}+\ee^{-tc'_k}(\one-Q_k)$ for $t\ge0$.
+\pf Add the equations of $\langle1\rangle9$ at $z=-t$ and insert $\ee^{-tK_k}=T_kX^t\adj{T_k}+\ee^{-tc_k}(\one-Q_k)$
+(\dref{finite-spin-tower}). By $\langle1\rangle3$, $Q_kT_k=T_k$ and $Q_k(\one-Q_k)=0$.
+
+\step{1}{11} $\ee^{\ii tK'_k}T_k=T_kU_t$ for real $t$.
+\pf By $\langle1\rangle3$, $\langle1\rangle9$ at $z=\ii t$ and $\ee^{\ii tK_k}T_k=T_kU_t$ (\dref{finite-spin-tower}),
+$\ee^{\ii tK'_k}T_k=\ee^{\ii tK'_k}Q_kT_k=Q_k\ee^{\ii tK_k}T_k=Q_kT_kU_t=T_kU_t$.
+
+\step{1}{12} \textbf{repad} holds.
+\pf Replace $K_k$ by $K'_k$ and $c_k$ by $c'_k$ and keep all other data of $T$. The conditions of \dref{finite-spin-tower} that contain
+the energies or the padding are $\langle1\rangle8$, $\langle1\rangle10$, $\langle1\rangle11$ and the limit
+$d_k^{n_k}\ee^{-tc'_k}\to0$ for $t>0$, which holds because $0\le d_k^{n_k}\ee^{-tc'_k}\le d_k^{n_k}\ee^{-tc_k}$. The other conditions
+are those of $T$.
+
+\step{1}{13} \textbf{tail} holds.
+\pf Take all data of $T$ at stage $k+1$ as the data at stage $k$, with the same depth and width of the circuits. The conditions of
+\dref{finite-spin-tower} on one stage or on two neighbouring stages hold for all $k$. The limits along $k$, the statements for all large $k$ and
+the summability of $\norm{V_kT_k-T_{k+1}P_k}$, with the circuit operators $V_k$, stay true when the first stage is left out.
+
+\step{1}{14} \textbf{ready} holds.
+\pf Let $T'$ be the tower of $\langle1\rangle13$, with $n'_k=n_{k+1}$ bins and padding $c_{k+1}$. Then $n'_0=2n_0\ge2$ by
+\dref{finite-spin-tower}. Apply $\langle1\rangle12$ to $T'$ with the padding $\max(c_{k+1},(n'_k)^2)$. The numbers of bins do not change.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle7$, $\langle1\rangle12$,
+$\langle1\rangle13$ and $\langle1\rangle14$.
+\end{proof}
