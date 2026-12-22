@@ -54,7 +54,8 @@ private theorem exists_even_basis {ι : Type*} (b : HilbertBasis (Finset ι) ℂ
 /-- A strongly continuous unitary representation `u` of a group on the one-particle space in which a
 central element `z` acts by `-1` gives a strongly continuous unitary representation `W` on the even
 part. It is trivial on `z`, fixes the vacuum, maps the even algebra of a set `V` onto the even
-algebra of `u g '' V`, and is diagonal in the occupation basis if `u` is diagonal. -/
+algebra of `u g '' V`, and is diagonal in the occupation basis if `u` is diagonal. This is the
+operator part of `module: majorana-even-net.net`. -/
 theorem IsEvenPart.exists_representation (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     {G ι : Type*} [Group G] [TopologicalSpace G] (e : HilbertBasis ι ℂ h)
     (u : G →* unitary (h →L[ℂ] h)) (hu : ∀ f, Continuous fun g ↦ (u g : h →L[ℂ] h) f)
