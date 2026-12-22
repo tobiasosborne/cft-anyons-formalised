@@ -600,6 +600,7 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
+import CftAnyons.Results.Nets.MovingVacuum
 import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.PastedLocality
