@@ -577,3 +577,82 @@ lean_form = '''structure IsTwoCopyTransition (A : CircleNet H) (x r : ℝ) (h₀
     W.conjStarAlgEquiv a ∈ vonNeumannTensor
       (A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)))
       (A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)))'''
+
+[[definition]]
+id = "short-arc"
+term = "arc shorter than a given length"
+statement = '''Let $I$ be a proper arc and $\delta$ real. $I$ is shorter than $\delta$ if $I=\TurnArc{a}{b}$ \dref{turn-arc} for some real $a<b<a+1$ with $b-a<\delta$.'''
+notes = '''Length is measured in turns. For δ ≥ 1 every proper arc is shorter than δ, for δ ≤ 0 none is.'''
+lean = "CftAnyons.ProperArc.IsShorterThan"
+lean_status = "todo"
+uses = ["proper-circle-arc", "turn-arc"]
+lean_form = '''def ProperArc.IsShorterThan (I : ProperArc) (δ : ℝ) : Prop :=
+  ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a < δ ∧ I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[definition]]
+id = "locally-normal-family"
+term = "locally normal representation of a net by a family of maps, one for each arc"
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on $H$, $\mathcal S$ a set of proper arcs, $K$ a complex Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ a map for every proper arc $I$. The family $\pi$ is a locally normal family for $A$ on $\mathcal S$ if for every $I\in\mathcal S$ the map $\pi_I$ is a locally normal representation of $A$ on $\{I\}$ \dref{locally-normal-representation}, and $\pi_I(a)=\pi_J(a)$ for all $I\subseteq J$ in $\mathcal S$ and $a\in A(I)$. Values of $\pi_I$ off $A(I)$, and the maps $\pi_I$ with $I\notin\mathcal S$, carry no meaning.'''
+notes = '''L38 §3 without the vacuum copy. The notion of a representation on all proper arcs of the circle (advisor's ruling 7 of 2026-12-21 and ruling on audits/2026-12-22-pasted-representation.md): for two arcs I, J covering the circle nothing forces π_I and π_J to agree on A(I) ∩ A(J), as one map would. Two families are the same representation if they agree on every A(I). Rules next to the definition: fewer arcs; other values off A(I); conjugation by a unitary of K; composition with a normal unital star homomorphism B(K) → B(K'); the constant family of one locally normal representation. Example: π_I = id. Commutation for disjoint arcs is not part of the definition; for all proper arcs it follows from strong additivity (short-arc-extension.commute).'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily"
+lean_status = "todo"
+uses = ["circle-net", "locally-normal-representation", "bounded-operators"]
+lean_form = '''structure CircleNet.IsLocallyNormalFamily (A : CircleNet H) (S : Set ProperArc)
+    (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) : Prop where
+  rep : ∀ I ∈ S, A.IsLocallyNormalRep {I} (π I)
+  compatible : ∀ I ∈ S, ∀ J ∈ S, I ≤ J → ∀ a ∈ A.algebras I, π I a = π J a'''
+
+[[definition]]
+id = "tensor-pair-place"
+term = "operator on two copies placed on two tensor factors"
+statement = '''Let $E$ be a complex Hilbert space and $i\ne j$ in $\{0,\dots,n-1\}$. $T\mapsto\PairPlace{i}{j}{T}$ is the unital $*$-homomorphism from the bounded operators on $\HTensor{E}{E}$ \dref{hilbert-tensor} to those on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} that is normal \dref{normal-map} and satisfies $\PairPlace{i}{j}{(a\otimes b)}=\Place{i}{a}\Place{j}{b}$ \dref{operator-tensor}, \dref{tensor-place} for all bounded $a,b$ on $E$. These properties determine it.'''
+notes = '''L38 §3 "conjugation by W on the two adjoining copies in left-to-right order": the first factor goes to slot i, the second to slot j, in either order of i and j. The Lean definition chooses the map from the existence theorem; the defining rules are `isNormalOn_placePair` and `placePair_map`. Rule `commute_placePair`: if C commutes with a in slot i for all a in M and with b in slot j for all b in N, it commutes with the placement of every member of the von Neumann tensor product of M and N; if M and N are all operators, so is their von Neumann tensor product.'''
+lean = "CftAnyons.HilbertTensorPow.placePair"
+lean_status = "todo"
+uses = ["hilbert-tensor", "hilbert-tensor-power", "operator-tensor", "tensor-place", "normal-map"]
+lean_form = '''def HilbertTensorPow.placePair [CompleteSpace E] (i j : Fin n) (h : i ≠ j) :
+    (E ⊗̂ E →L[ℂ] E ⊗̂ E) →⋆ₐ[ℂ] (HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n)'''
+
+[[definition]]
+id = "next-cut"
+term = "next cut in cyclic order"
+statement = '''For $n\ge1$, $x\in\RR^{n}$ and $i\in\{0,\dots,n-1\}$ let $\NextCut{x}{i}=x_{i+1}$ if $i+1<n$, and $\NextCut{x}{n-1}=x_0+1$.'''
+notes = '''Positions in turns. The successor after the last cut is the first cut one turn later. Rule: nextCut x (i - 1) is x i or x i + 1, with i - 1 taken cyclically.'''
+lean = "CftAnyons.nextCut"
+lean_status = "todo"
+uses = []
+lean_form = '''def nextCut {n : ℕ} [NeZero n] (x : Fin n → ℝ) (i : Fin n) : ℝ :=
+  if i.val + 1 < n then x (i + 1) else x 0 + 1'''
+
+[[definition]]
+id = "circle-cuts"
+term = "cyclic cuts with disjoint middles"
+statement = '''Let $n\ge1$ and $x,r\in\RR^{n}$. They are circle cuts if $0<r_i<1/8$ and $x_i+r_i<\NextCut{x}{i}-r_{i+1}$ \dref{next-cut} for all $i$, where $i+1$ is taken modulo $n$. The middle of cut $i$ consists of the points $\TurnPt{t}$ \dref{circle-turn-point} with $|t-x_i|<r_i$, and the core of cell $i$ of those with $x_i+r_i<t<\NextCut{x}{i}-r_{i+1}$.'''
+notes = '''L38 §3 takes gaps below 1/16 and r_x a sixteenth of the smaller adjacent gap, a special case. The middles and cores are 2n disjoint open arcs that cover the circle up to 2n points. The bound 1/8 is the one of circle-net-two-copy-transition. Example: x_i = i/n, r_i = 1/(8n) for n ≥ 2.'''
+lean = "CftAnyons.IsCircleCuts"
+lean_status = "todo"
+uses = ["next-cut", "circle-turn-point"]
+lean_form = '''structure IsCircleCuts {n : ℕ} [NeZero n] (x r : Fin n → ℝ) : Prop where
+  pos : ∀ i, 0 < r i
+  small : ∀ i, r i < 1 / 8
+  gap : ∀ i, x i + r i < nextCut x i - r (i + 1)'''
+
+[[definition]]
+id = "pasted-representation"
+term = "pasted representation of a net along circle cuts"
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on $H$, $n\ge1$, $x,r\in\RR^{n}$ and $W_i\colon H\to\HTensor{H}{H}$ unitaries for $i\in\{0,\dots,n-1\}$ \dref{hilbert-tensor}. A family of maps $\pi_I\colon\BH{H}\to\BH{\HTensorPow{H}{n}}$ \dref{hilbert-tensor-power} is a pasted representation if it is a locally normal family for $A$ on all proper arcs \dref{locally-normal-family}; $\pi_I(a)=\Place{i}{a}$ \dref{tensor-place} for $a\in A(I)$ if $I$ lies in the core of cell $i$; and $\pi_I(a)=\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$ \dref{tensor-pair-place} for $a\in A(I)$ if $I$ lies in the middle of cut $i$ \dref{circle-cuts} and $i-1\ne i$, where $i-1$ is taken modulo $n$.'''
+notes = '''L38 §3 without the vacuum copy, which L94 does not use (ruling 11 of briefs/l94.md). Slot i carries cell i, whose left end is cut i. The definition fixes the values on cores and middles only; the formula on the doubled middles of the source is pasted-representation.cut_chart. The theorems take circle cuts with n ≥ 2; for n = 1 the clause on the middles is empty. In use W_i is a two-copy transition at x_i with radius r_i (circle-net-two-copy-transition). No non-trivial net has been checked against all hypotheses of L38 §3 together; the trivial net satisfies them (audits/2026-12-22-pasted-representation.md).'''
+lean = "CftAnyons.CircleNet.IsPasted"
+lean_status = "todo"
+uses = ["circle-net", "locally-normal-family", "tensor-place", "tensor-pair-place", "circle-cuts", "next-cut", "circle-turn-point", "hilbert-tensor", "hilbert-tensor-power", "bounded-operators"]
+lean_form = '''structure CircleNet.IsPasted (A : CircleNet H) {n : ℕ} [NeZero n] (x r : Fin n → ℝ)
+    (W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H)
+    (π : ProperArc → (H →L[ℂ] H) →
+      (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)) : Prop where
+  family : A.IsLocallyNormalFamily univ π
+  core : ∀ (i : Fin n) (I : ProperArc),
+    (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1)) →
+      ∀ a ∈ A.algebras I, π I a = place i a
+  middle : ∀ (i : Fin n) (h : i - 1 ≠ i) (I : ProperArc),
+    (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i - r i) (x i + r i) →
+      ∀ a ∈ A.algebras I, π I a = placePair (i - 1) i h ((W i).conjStarAlgEquiv a)'''

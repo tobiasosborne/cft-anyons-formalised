@@ -11,6 +11,8 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.SpinArc
+import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
@@ -186,6 +188,7 @@ import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FactorialDecay
 import CftAnyons.ForMathlib.FinRotate
+import CftAnyons.ForMathlib.FinRotatePow
 import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
@@ -299,6 +302,7 @@ import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.NeutralChartBridge
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralRingSchedule
+import CftAnyons.Results.Carrier.NeutralRingSpinAction
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
@@ -363,6 +367,7 @@ import CftAnyons.Results.Fusion.GeneratingSite
 import CftAnyons.Results.Fusion.GroupCode
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
+import CftAnyons.Results.Fusion.InsertionIsometry
 import CftAnyons.Results.Fusion.IntegralScheme
 import CftAnyons.Results.Fusion.InverseTwistScalar
 import CftAnyons.Results.Fusion.LatticeAnnulus
@@ -374,10 +379,12 @@ import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
+import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
+import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Limits.AllPunctureBound

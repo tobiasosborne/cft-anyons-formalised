@@ -1,0 +1,163 @@
+id = "pasted-representation"
+title = "The pasted representation of a net along one fixed partition of the circle"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.PastedRepresentation"
+prover = ""
+reviewer = ""
+notes = '''L38 §3 without the vacuum copy (ruling 11 of briefs/l94.md). `exists` and `unique` are the construction; uniqueness carries all consistency.
+`cut_chart` with l = 2r is the chart of the source on the doubled middle and computes the implementers in gate (4) of §4. `core`,
+`commute_middle` and `commute_place` are the hypotheses of single-cell-transport for the cell i, with short-arc-extension.line; the cell must
+be chosen with ∞ off its closed enlarged cell, which is always possible for n ≥ 3 only. Haag duality, the spatial split and
+Tomita's theorem enter only through the existence of W (two-copy-base). (D1)-(D3) and strong additivity are hypotheses on the supplied net.
+No non-trivial net has been checked against all hypotheses together (audits/2026-12-22-pasted-representation.md). Paper proof only so
+far for `exists` and `commute_place`.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "short-arc"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''CircleNet.IsStronglyAdditive.eqOn_of_finite'''
+
+[[input]]
+kind = "module"
+name = "extension"
+ref = "short-arc-extension.extension"
+type = '''CircleNet.exists_extension_of_short'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''ProperArc.exists_eq_ofTurnIoo'''
+
+[[output]]
+name = "exists"
+type = '''(hA : A.IsStronglyAdditive)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i)) :
+    ∃ π : ProperArc → (H →L[ℂ] H) →
+      (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n), A.IsPasted x r W π'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $n\ge2$, $x,r$ circle cuts \dref{circle-cuts} and $W_i$ unitaries from $H$ to $\HTensor{H}{H}$ that are two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}. Suppose $A$ has projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}. Then there is a pasted representation of $A$ for $x,r,W$ \dref{pasted-representation}.'''
+lean = "CftAnyons.CircleNet.exists_isPasted"
+
+[[output]]
+name = "unique"
+type = '''(hA : A.IsStronglyAdditive) (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    {π₁ π₂ : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h₁ : A.IsPasted x r W π₁) (h₂ : A.IsPasted x r W π₂) (I : ProperArc) :
+    EqOn (π₁ I) (π₂ I) (A.algebras I)'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $n\ge2$, $x,r$ circle cuts \dref{circle-cuts} and $W_i$ unitaries from $H$ to $\HTensor{H}{H}$. Two pasted representations $\pi^1,\pi^2$ of $A$ for $x,r,W$ satisfy $\pi^1_I=\pi^2_I$ on $A(I)$ for every proper arc $I$.'''
+lean = "CftAnyons.CircleNet.IsPasted.eqOn"
+
+[[output]]
+name = "cut_chart"
+type = '''(hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (i : Fin n) (hi : i - 1 ≠ i) {l : ℝ} (hl : l ≤ 1 / 8)
+    (hleft : x (i - 1) + r (i - 1) ≤ nextCut x (i - 1) - l)
+    (hright : x i + l ≤ nextCut x i - r (i + 1)) (I : ProperArc)
+    (hI : (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i - l) (x i + l)) :
+    ∀ a ∈ A.algebras I, π I a = placePair (i - 1) i hi ((W i).conjStarAlgEquiv a)'''
+statement = '''Let $A$ be strongly additive, $x,r$ circle cuts, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition} and $\pi$ a pasted representation for $x,r,W$. Let $i$ be a cut with $i-1\ne i$ (cyclically) and $l\le1/8$ with $x_{i-1}+r_{i-1}\le\NextCut{x}{i-1}-l$ and $x_i+l\le\NextCut{x}{i}-r_{i+1}$ \dref{next-cut}. If every point of the proper arc $I$ is $\TurnPt{t}$ \dref{circle-turn-point} for some $t$ with $|t-x_i|<l$, then $\pi_I(a)=\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$ \dref{tensor-pair-place} for $a\in A(I)$.'''
+lean = "CftAnyons.CircleNet.IsPasted.cut_chart"
+
+[[output]]
+name = "commute_place"
+type = '''(hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (i : Fin n) (J : ProperArc)
+    (hJ : Disjoint (J : Set (OnePoint ℝ))
+      (circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)))) :
+    ∀ a ∈ A.algebras J, ∀ v : H →L[ℂ] H, Commute (π J a) (place i v)'''
+statement = '''Let $A$ be strongly additive, $x,r$ circle cuts and $\pi$ a pasted representation for $x,r,W$. If the proper arc $J$ contains no $\TurnPt{t}$ with $x_i-r_i<t<\NextCut{x}{i}+r_{i+1}$, then $\pi_J(a)$ commutes with $\Place{i}{v}$ \dref{tensor-place} for all $a\in A(J)$ and all bounded $v$ on $H$.'''
+lean = "CftAnyons.CircleNet.IsPasted.commute_place"
+
+[[output]]
+name = "commute_middle"
+type = '''(hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (i j : Fin n) (hj : j = i - 1 ∨ j = i) (M : ProperArc)
+    (hM : (M : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo (x i - r i) (x i + r i)) :
+    ∀ a ∈ A.algebras M, ∀ v ∈ (A.algebras M).commutant, Commute (π M a) (place j v)'''
+statement = '''Let $n\ge2$, $x,r$ circle cuts, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}, $\pi$ a pasted representation for $x,r,W$, and $M=\TurnArc{x_i-r_i}{x_i+r_i}$ \dref{turn-arc} the middle of cut $i$. For $a\in A(M)$ and $v$ in the commutant of $A(M)$, $\pi_M(a)$ commutes with $\Place{i-1}{v}$ and $\Place{i}{v}$.'''
+lean = "CftAnyons.CircleNet.IsPasted.commute_place_middle"
