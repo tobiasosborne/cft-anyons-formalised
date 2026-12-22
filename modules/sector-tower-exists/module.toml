@@ -1,0 +1,213 @@
+id = "sector-tower-exists"
+title = "One code and one finite spin tower for a finite list of sectors, with the exterior comparison"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorTowerExists"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''The one existence theorem of tranche N (condition 1 of the advisor, briefs/l68.md §2.3): one C and one F for the whole list, with the exterior comparison for these very C and F. Choose m even, m ≥ 18, ℓ + 13/m < 1, and combine. The only step beyond the inputs: the word basis B_k with renamed letters and the basis of C have the same bin support, so the comparison for B_k is the comparison for C.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-vector-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-vector-code"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "tower-exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "cut-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-cut-code"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "exterior-limit"
+
+[[input]]
+kind = "module"
+name = "data"
+ref = "moving-vacuum-data-fine.exists"
+type = '''CircleNet.exists_movingVacuumData_of_even'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''CircleNet.IsStronglyAdditive.isInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "circle-net-consequences.irreducible"
+type = '''CircleNet.HasSpatialSplit.isIrreducible'''
+
+[[input]]
+kind = "module"
+name = "sector"
+ref = "sector-data-exist.exists"
+type = '''CircleNet.IsCovariantSector.exists_movingSectorData'''
+
+[[input]]
+kind = "module"
+name = "codes"
+ref = "sector-codes-exist.of_data"
+type = '''MovingVacuumData.exists_sectorVectorCodes'''
+
+[[input]]
+kind = "module"
+name = "comparison"
+ref = "sector-exterior-comparison.codes"
+type = '''MovingSectorData.hasExteriorComparison'''
+
+[[input]]
+kind = "module"
+name = "spins"
+ref = "sector-spins-exist.exists"
+type = '''exists_sectorSpins'''
+
+[[output]]
+name = "exists"
+type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hadd : A.IsStronglyAdditive)
+    (hHD : A.IsHaagDual) (hsplit : A.HasSpatialSplit)
+    {V : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hV : LocalImplementers A circleDiffeoGroup V)
+    (hVc : IsProjectivelyContinuous V) (hrigid : A.HasLocalRigidity)
+    {X₀ : H →L[ℂ] H} (hX : NetDynamics A.vacuum R X₀)
+    {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    (h : ∀ s, A.IsCovariantSector R (π s) (U s) (X s) (spin s)) {ℓ : ℝ} (hℓ : ℓ < 1) :
+    ∃ (C : CyclicVectorCode A R) (S : ∀ s, SectorVectorCode C (π s) (U s) (spin s))
+      (F : FiniteSpinTower A R X₀) (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+      (σ : ∀ k, Fin (F.d k) ↪ C.β k) (e : ∀ k, SpinWords (F.n k) (F.d k) →L[ℂ] C.𝒟 k),
+      C.depth = 8 ∧ C.width = 4 ∧ (∀ k, C.n k = 8 * 2 ^ k) ∧ F.n = C.n ∧ F.depth = C.depth ∧ F.width = C.width ∧ (∀ k, ((F.n k : ℝ)) ^ 2 ≤ F.c k) ∧
+      (∀ k x, (R x : H →L[ℂ] H) ∘L F.P k = F.P k ∘L (R x : H →L[ℂ] H)) ∧
+      (∀ k, X₀ ∘L F.P k = F.P k ∘L X₀) ∧
+      (∀ s k x, (U s x : K s →L[ℂ] K s) ∘L (T s).P k = (T s).P k ∘L (U s x : K s →L[ℂ] K s)) ∧
+      (∀ s k, X s ∘L (T s).P k = (T s).P k ∘L X s) ∧
+      (∀ k (v : ZMod (F.n k) → Fin (F.d k)) (w : ZMod (C.n k) → C.β k),
+        (∀ i : ℕ, w i = σ k (v i)) → e k (spinWordBasis (F.n k) (F.d k) v) = C.basis k w) ∧
+      (∀ I J h a k, F.lift I J h a k = (e k)† ∘L C.lift I J h a k ∘L e k) ∧
+      Tendsto (fun k ↦ ‖e k ∘L F.T k - C.code k ∘L F.P k‖) atTop (𝓝 0) ∧
+      (∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0)) ∧
+      (∀ s, A.HasExteriorComparison (π s) C.basis C.code (S s).code ℓ) ∧
+      ∀ s, F.HasExteriorComparison (π s) (T s).T ℓ'''
+statement = '''Let $A$ be a net on the circle on a separable Hilbert space $H$ \dref{circle-net} with a rotation group $R$ \dref{circle-net-rotations} that is strongly additive \dref{circle-net-strongly-additive}, Haag dual \dref{circle-net-haag-dual}, spatially split \dref{circle-net-spatial-split} and locally rigid on the line \dref{circle-net-local-rigidity}. Let $V$ be local implementers of the circle diffeomorphisms for $A$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, projectively continuous \dref{circle-net-projective-continuity}, and $X$ a heat for the vacuum of $A$ and $R$ \dref{net-dynamics}. Let $S$ be a finite set, for every $s\in S$ let $(\pi_s,U_s,X_s)$ on $K_s$ with the spin $h_s\in\RR$ be a covariant sector of $A$ and $R$ \dref{covariant-sector}, and let $\ell<1$ be a real number. Then there are a cyclic vector code $C$ of $A$ and $R$ \dref{cyclic-vector-code} with circuits of depth $8$ and width $4$ and with $n_k=8\cdot2^k$ bins at stage $k$; for every $s$ a code of $\pi_s$ and $U_s$ with the spin $h_s$ on $C$ \dref{sector-vector-code}; a finite spin tower $F$ of $A$, $R$ and $X$ with the bins, the depth and the width of $C$ \dref{finite-spin-tower}; and for every $s$ finite spins of $(\pi_s,U_s,X_s)$ with the spin $h_s$ on $F$ \dref{sector-spins}, with the following properties. For every $s$ the code of $\pi_s$ has the exterior comparison with the code of the vacuum up to $\ell$ for the word bases of $C$ \dref{exterior-comparison}, and the encodings of $s$ in the spins have the exterior comparison on $F$ up to $\ell$ \dref{tower-exterior-comparison}. The penalties of $F$ satisfy $n_k^2\le c_k$, its projections $P_k$ commute with every $R(x)$ and with $X$, and the projections $P_{s,k}$ of $s$ commute with every $U_s(x)$ and with $X_s$. For every stage $k$ there are an injection $\sigma_k$ of the letters of $F$ into the letters of $C$ and a bounded operator $e_k$ from the spin words of $F$ to the word space of $C$ that maps the basis word $v$ to the basis word $\sigma_k\circ v$ of $C$ \dref{spin-word-basis}, such that the lifts of $F$ are $\adj{e_k}\Lambda_k(a)e_k$, with $\Lambda_k(a)$ the lifts of $C$, and for the encodings $T_k,T_{s,k}$ of $F$ and of $s$ and $M_k,M_{s,k}$ of $C$ and of its codes, $\norm{e_kT_k-M_kP_k}\to0$ and $\norm{e_kT_{s,k}-M_{s,k}P_{s,k}}\to0$ for every $s$.'''
+lean = "CftAnyons.CircleNet.exists_sector_tower"

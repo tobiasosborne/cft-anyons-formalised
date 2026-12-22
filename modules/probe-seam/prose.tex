@@ -1,0 +1,47 @@
+Write \(gf\) for first \(f\), then \(g\), and \(x\diamond y\) for the pair of letters \(x,y\) on two cells (\dref{letter-pair}). Let \(U\) be the
+rotation of the ring with \(M+2\) cells. The word of \dref{pair-word} is \(\beta\otimes\markword{\gamma}{y}{w}\), with the mark letter \(\beta\) in the
+cell \(0\) and the moving letter \(\gamma\) in the cell \(y+1\). For a word \(t\) of length \(M\) let
+\(\omega_t(x,y)=x\otimes(y\otimes v_t)\rho^{-1}\) be the state with the letters \(x\), \(y\) in the cells \(0\), \(1\) and the unit letters \(v_t\) after
+them.
+
+\emph{Inner products.} The adjoint and the composition act factor by factor. The cell \(0\) gives \(\adj{\beta_1}\beta\), and the other cells give
+the inner product of two words with one charged letter, \mref{one-mark-rotation.inner}.
+
+\emph{A gate on the first two cells.} Up to regrouping, \(\omega_t(x,y)\) is \((x\diamond y)\otimes v_t\). The operator \(T\otimes\one\) therefore acts
+on \(x\diamond y\) only: if \(T(x\diamond y)J=(x_1\diamond y_1)J_1\), then it sends \(\omega_t(x,y)J\) to \(\omega_t(x_1,y_1)J_1\).
+A word with one charged letter in the cell \(0\) or \(1\) is of the form \(\omega_t(x,y)\), up to a unitor of its source: one of the letters is charged
+and the other is a unit letter. Since \(T_{[0]}\) is this operator by \dref{arc-operator}, \texttt{emit} is the case \(x=\beta_0\), \(y=v_r\), \(J_1=K\).
+
+\emph{A gate away from the seam.} Conjugation by \(U\) turns an operator \(W\otimes\one_X\) on all cells but the last into \(\one_X\otimes W\). Indeed
+\(U^{-1}\) is the bend of the first cell (\dref{ring-rotation}), and \(W\) acts on the other cells, which the bend does not touch. A gate with a free
+cell at the end has the form \(W\otimes\one_X\). So by induction \(T_{[k]}\) is \(\one\otimes T\otimes\one\) as long as the arc does not cross the cut.
+This is \mref{ring-locality.plain}, but the argument needs neither a unitary half-braiding nor a standard solution. For \(k=y+1\) the operator
+passes the letters of the cells \(0,\dots,y\) and replaces \(\gamma\diamond v_r\) by \(v_l\diamond\gamma\). This is \texttt{step}.
+
+\emph{The first letter goes round.} Let \(e\) be unitary, and let \(X\) and \(c\) have standard solutions. For \(x\colon a\to c\otimes A\) the state
+\(\omega_t(\gamma,\beta)x\) has \(\gamma\) in the cell \(0\) and \(\beta\) in the cell \(1\). Its image under \(U^{-1}\) is the bend of the cell \(0\). By
+\mref{one-mark-rotation.covariance} the letters come out of the bend, and what remains is the bend \(L_c(x)\) of the strand \(c\):
+\[
+ U^{-1}\bigl(\omega_t(\gamma,\beta)x\bigr)=(\beta\otimes\markword{\gamma}{M}{s})L_c(x),\qquad s_i=t_i\ (0\le i<M).
+\]
+Here \(\beta\) is in the cell \(0\), the unit letters \(v_{t_0},\dots,v_{t_{M-1}}\) are in the cells \(1,\dots,M\), and \(\gamma\) is in the last cell. The
+regrouping puts \(\gamma\) behind the word \(v_t\). It is a composite of associators and unitors, which pass the letters by naturality, and an induction
+on the length of \(t\) gives the word with the charged letter in the last cell. For \(M=0\) there are two cells and no unit letter.
+In the same way \(U\) takes \(\markword{\beta_0}{0}{w}g\) to the word with \(\beta_0\) in the cell \(1\), by \mref{one-mark-rotation.step}. The last
+letter \(v_{w_{M+1}}\) comes to the cell \(0\), and \(v_{w_1},\dots,v_{w_M}\) come to the cells \(2,\dots,M+1\):
+\[
+ U(\markword{\beta_0}{0}{w}g)=\omega_t(v_{w_{M+1}},\beta_0)\lambda_b^{-1}g,\qquad t_i=w_{i+1}\ (0\le i<M).
+\]
+
+\emph{The gate at the seam.} By \mref{ring-locality.periodic}, \(T_{[M+1]}=T_{[-1]}\), so \(T_{[M+1]}f=U^{-1}(T\otimes\one)Uf\). The last cell is
+rotated to the cell \(0\), the gate acts on the cells \(0\) and \(1\), and the cell \(0\) is rotated back. The three outputs differ only in the state
+before and after the gate.
+For \texttt{wrap} the gate meets \(v_l\diamond\beta_0\) and replaces it by \((\gamma\diamond\beta)K\). The state is then \(\omega_t(\gamma,\beta)Kg\), and
+\(U^{-1}\) gives \((\beta\otimes\markword{\gamma}{M}{w'})L_c(Kg)\).
+For \texttt{wrap\_pair} let \(x=L_c^{-1}(u)\). Then \(U\) takes the state to \(\omega_t(\gamma,\beta)x\), the gate to
+\(\omega_t(\gamma_1,\beta_1)Sx\), and \(U^{-1}\) to the word with \(\gamma_1\) in the last cell after \(L_{c_1}(Sx)\). With \(S=\one\) or \(S=0\) the state is
+fixed or killed.
+For \texttt{absorb} the gate gives \(\omega_t(v_l,\beta_0)\lambda_b^{-1}Sx\), which is \(U(\markword{\beta_0}{0}{w}Sx)\).
+
+\emph{Isometries.} The trace form \(\ip{f}{g}\) depends only on \(\adj fg\) (\dref{trace-form}), and \(\adj{(Kf)}Kg=\adj fg\) for an isometry \(K\). The
+bend \(L_c\) preserves the trace form by \mref{bend-unitary.unitary}.

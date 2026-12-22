@@ -1,0 +1,247 @@
+id = "probe-seam"
+title = "A pair of charged letters on the ring, and its emission across the seam"
+kind = "proposition"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "9014c001ce9fdf6b279eafafdc0904ac1fb4674936a32c497a264e239d85dc71"
+rows = ["L7", "L68"]
+source_files = ["research/annular-selector.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.ProbeSeam"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''The two places where the probe of centre-averaging enters the chart of the charged selector: L7 (1), (2) and "The final transition maps ... in the wrapped pair order" of §2, for goal L68 (briefs/l68.md). Written for arbitrary rows K, so that the probe (A = b ⊗ c', K = probe-cup-after, probe-cup-before) and the simple form (A = b, c = 1, K a unitor) are both instances. The rows K are the parameters of the ring Hamiltonian.
+The mark sits in the cell 0. A mark in the cell j is the image under the j-th power of the rotation, and arc operators at j + l are conjugates of those at l by that power (arc-operator), so no word for other mark positions is needed. The twist of the source does not appear here. It appears only when the idle mark hops across the seam, one-mark-rotation.seam.
+Outputs emit and step hold without a hypothesis on the half-braiding, because their arcs do not cross the cut. The ring has at least two cells; for two cells the arcs at 0 and 1 are different and both outputs emit and wrap are used.
+Numerical test: check_wrap.py in this folder, pointed categories, N = 2, 3, 4. The arc operator is computed literally, and the factor in wrap is 1.'''
+
+[[input]]
+kind = "module"
+name = "inner_mark"
+ref = "one-mark-rotation.inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {b b₁ X : C}
+    {ι : Type*} [DecidableEq ι] (c : b ⟶ X) (c₁ : b₁ ⟶ X) {v : ι → (𝟙_ C ⟶ X)}
+    (hv : IsUnitCopies v) (hc : ∀ i, c ≫ (v i)† = 0) (hc₁ : ∀ i, v i ≫ c₁† = 0) (M : ℕ)
+    (j j₁ : Fin M) (w w₁ : Fin M → ι) :
+    markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
+      if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0'''
+
+[[input]]
+kind = "module"
+name = "append"
+ref = "one-mark-rotation.append_unit"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : Fin n)
+    (u : Fin k → ι) (r : Fin n → ι) :
+    (λ_ b).inv ≫ (unitWord v k u ⊗ₘ markWord c v n j r) ≫ (tensorPowIso X h).hom =
+      markWord c v M (Fin.cast h (Fin.natAdd k j)) (Fin.append u r ∘ Fin.cast h.symm)'''
+
+[[input]]
+kind = "module"
+name = "rotate"
+ref = "one-mark-rotation.step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X'] {b : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (f : z.1 ⟶ b) (j : Fin M)
+    (w : Fin (M + 1) → ι) :
+    ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) j.castSucc w) =
+      f ≫ markWord c v (M + 1) j.succ (w ∘ (finRotate (M + 1)).symm)'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "one-mark-rotation.covariance"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) (A A' X X' V W : C) [ExactPairing A A'] [IsStandard A A']
+    [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ A ⊗ V) (S : A ⟶ X) (T : V ⟶ W) :
+    bend ℂ z X X' W (f ≫ (S ⊗ₘ T)) = bend ℂ z A A' V f ≫ (T ⊗ₘ S)'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+
+[[input]]
+kind = "module"
+name = "bend_unitary"
+ref = "bend-unitary.unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'],
+  Function.Bijective (bend ℂ z X X' V) ∧
+  ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "pair-word"
+
+[[input]]
+kind = "definition"
+ref = "letter-pair"
+
+[[input]]
+kind = "definition"
+ref = "mark-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "bend-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[output]]
+name = "inner"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {A A₁ c c₁ X : C} {ι : Type*} [DecidableEq ι] (β : A ⟶ X) (β₁ : A₁ ⟶ X) (γ : c ⟶ X) (γ₁ : c₁ ⟶ X)
+    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (hγ : ∀ i, γ ≫ (v i)† = 0) (hγ₁ : ∀ i, v i ≫ γ₁† = 0)
+    (M : ℕ) (y y₁ : Fin M) (w w₁ : Fin M → ι) :
+    pairWord β γ v M y w ≫ (pairWord β₁ γ₁ v M y₁ w₁)† =
+      if y = y₁ ∧ ∀ i, i ≠ y → w i = w₁ i then (β ≫ β₁†) ⊗ₘ (γ ≫ γ₁†) else 0'''
+statement = '''Let $v$ be orthonormal copies of the unit (\dref{unit-copies}), $\beta\colon A\to X$, $\beta_1\colon A_1\to X$, $\gamma\colon c\to X$ and $\gamma_1\colon c_1\to X$ with $\adj{v_i}\gamma=0$ and $\adj{\gamma_1}v_i=0$ for all $i$. For the words of \dref{pair-word} with $M$ cells after the mark, the word with $\beta,\gamma,y,w$ followed by the adjoint of the word with $\beta_1,\gamma_1,y_1,w_1$ is $\adj{\beta_1}\beta\otimes\adj{\gamma_1}\gamma$ if $y=y_1$ and $w,w_1$ agree off $y$, and $0$ otherwise.'''
+lean = "CategoryTheory.pairWord_comp_dagger"
+
+[[output]]
+name = "emit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (X X' : C) [ExactPairing X X'] {A b c : C} {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (β₀ : b ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (r : ι) (K : b ⟶ A ⊗ c)
+    (hT : (ρ_ b).inv ≫ letterPair β₀ (v r) ≫ T = K ≫ letterPair β γ) (h : 2 + M = M + 2)
+    (g : z.1 ⟶ b) (w : Fin (M + 2) → ι) (hw : w 1 = r) :
+    arcOp z X X' h 0 T (g ≫ markWord β₀ v (M + 2) 0 w) =
+      (g ≫ K) ≫ pairWord β γ v (M + 1) 0 (Fin.tail w)'''
+statement = '''Let $T\in\End{X\otimes X}$ and $K\colon b\to A\otimes c$ with $T(\beta_0\otimes v_r)=(\beta\otimes\gamma)K$ up to the unitor. On the ring with $M+2$ cells $T_{[0]}$ (\dref{arc-operator}) sends the state $\markword{\beta_0}{0}{w}\,g$ (\dref{mark-word}) with $w_1=r$, $g\colon a\to b$, to $Kg$ followed by the word of \dref{pair-word} with $\beta$ in the cell $0$, $\gamma$ in the cell $1$ and the unit letters of $w$ in the others.'''
+lean = "CategoryTheory.Center.arcOp_zero_comp_markWord_of_emit"
+
+[[output]]
+name = "step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (X X' : C) [ExactPairing X X'] {A c : C} {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (r l : ι)
+    (hT : (ρ_ c).inv ≫ letterPair γ (v r) ≫ T = (λ_ c).inv ≫ letterPair (v l) γ) (h : 2 + M = M + 2)
+    (u : z.1 ⟶ A ⊗ c) (y : Fin M) (w : Fin (M + 1) → ι) (hw : w y.succ = r) :
+    arcOp z X X' h (y + 1 : ℕ) T (u ≫ pairWord β γ v (M + 1) y.castSucc w) =
+      u ≫ pairWord β γ v (M + 1) y.succ (Function.update w y.castSucc l)'''
+statement = '''Let $T(\gamma\otimes v_r)=v_l\otimes\gamma$ up to unitors, $0\le y<M$ and $u\colon a\to A\otimes c$. On the ring with $M+2$ cells $T_{[y+1]}$ sends $u$ followed by the word of \dref{pair-word} with $\gamma$ in the cell $y+1$ and the unit letter $r$ in the cell $y+2$ to $u$ followed by the word with $\gamma$ in the cell $y+2$, the unit letter $l$ in the cell $y+1$ and the other letters unchanged.'''
+lean = "CategoryTheory.Center.arcOp_comp_pairWord_castSucc"
+
+[[output]]
+name = "wrap"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing X X'] [IsStandard X X']
+    {A b c c' : C} [ExactPairing c c'] [IsStandard c c'] {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (β₀ : b ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (l : ι) (K : b ⟶ c ⊗ A)
+    (hT : (λ_ b).inv ≫ letterPair (v l) β₀ ≫ T = K ≫ letterPair γ β) (h : 2 + M = M + 2)
+    (g : z.1 ⟶ b) (w : Fin (M + 2) → ι) (hw : w (Fin.last _) = l) :
+    arcOp z X X' h (M + 1 : ℕ) T (g ≫ markWord β₀ v (M + 2) 0 w) =
+      bend ℂ z c c' A (g ≫ K) ≫ pairWord β γ v (M + 1) (Fin.last M) (Fin.tail w)'''
+statement = '''Let $z=(a,e)$ be in the unitary centre (\dref{unitary-centre}), let $a$, $X$ and $c$ have standard solutions, and let $K\colon b\to c\otimes A$ with $T(v_l\otimes\beta_0)=(\gamma\otimes\beta)K$ up to the unitor. On the ring with $M+2$ cells $T_{[M+1]}$, which acts on the last cell and the cell $0$, sends $\markword{\beta_0}{0}{w}\,g$ with $w_{M+1}=l$ to $L_c(Kg)$, with the bend map $L_c$ of $z$ (\dref{bend-map}), followed by the word of \dref{pair-word} with $\beta$ in the cell $0$, $\gamma$ in the last cell and the unit letters of $w$ in the others. No further factor appears.'''
+lean = "CategoryTheory.Center.arcOp_last_comp_markWord"
+
+[[output]]
+name = "wrap_pair"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing X X'] [IsStandard X X']
+    {A A₁ c c' c₁ c₁' : C} [ExactPairing c c'] [IsStandard c c'] [ExactPairing c₁ c₁'] [IsStandard c₁ c₁']
+    {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (β : A ⟶ X) (β₁ : A₁ ⟶ X) (γ : c ⟶ X) (γ₁ : c₁ ⟶ X)
+    (T : tensorPow X 2 ⟶ tensorPow X 2) (S : c ⊗ A ⟶ c₁ ⊗ A₁)
+    (hT : letterPair γ β ≫ T = S ≫ letterPair γ₁ β₁) (h : 2 + M = M + 2)
+    (u : z.1 ⟶ A ⊗ c) (w : Fin (M + 1) → ι) :
+    arcOp z X X' h (M + 1 : ℕ) T (u ≫ pairWord β γ v (M + 1) (Fin.last M) w) =
+      bend ℂ z c₁ c₁' A₁ ((bendEquiv z c c' A).symm u ≫ S) ≫
+        pairWord β₁ γ₁ v (M + 1) (Fin.last M) w'''
+statement = '''In the situation of \texttt{wrap} let also $c_1$ have a standard solution, and let $S\colon c\otimes A\to c_1\otimes A_1$ with $T(\gamma\otimes\beta)=(\gamma_1\otimes\beta_1)S$. For $u\colon a\to A\otimes c$, $T_{[M+1]}$ sends $u$ followed by the word with $\beta$ in the cell $0$ and $\gamma$ in the last cell to $L_{c_1}(S\,L_c^{-1}(u))$ followed by the word with $\beta_1$, $\gamma_1$ in their places (\dref{bend-equivalence}). In particular $T_{[M+1]}$ fixes the state if $T(\gamma\otimes\beta)=\gamma\otimes\beta$ and kills it if $T(\gamma\otimes\beta)=0$.'''
+lean = "CategoryTheory.Center.arcOp_last_comp_pairWord"
+
+[[output]]
+name = "absorb"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing X X'] [IsStandard X X']
+    {A b c c' : C} [ExactPairing c c'] [IsStandard c c'] {ι : Type*} (v : ι → (𝟙_ C ⟶ X)) {M : ℕ}
+    (β : A ⟶ X) (β₀ : b ⟶ X) (γ : c ⟶ X) (T : tensorPow X 2 ⟶ tensorPow X 2) (l : ι) (S : c ⊗ A ⟶ b)
+    (hT : letterPair γ β ≫ T = S ≫ (λ_ b).inv ≫ letterPair (v l) β₀) (h : 2 + M = M + 2)
+    (u : z.1 ⟶ A ⊗ c) (w : Fin (M + 2) → ι) (hw : w (Fin.last _) = l) :
+    arcOp z X X' h (M + 1 : ℕ) T (u ≫ pairWord β γ v (M + 1) (Fin.last M) (Fin.tail w)) =
+      ((bendEquiv z c c' A).symm u ≫ S) ≫ markWord β₀ v (M + 2) 0 w'''
+statement = '''In the situation of \texttt{wrap} let instead $S\colon c\otimes A\to b$ with $T(\gamma\otimes\beta)=(v_l\otimes\beta_0)S$ up to the unitor. For $u\colon a\to A\otimes c$ and $w_{M+1}=l$, $T_{[M+1]}$ sends $u$ followed by the word with $\beta$ in the cell $0$, $\gamma$ in the last cell and the unit letters of $w$ in the others to $\markword{\beta_0}{0}{w}\,S\,L_c^{-1}(u)$.'''
+lean = "CategoryTheory.Center.arcOp_last_comp_pairWord_of_absorb"
+
+[[output]]
+name = "isometric"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] {A b c c' : C}
+    [ExactPairing c c'] [IsStandard c c'] (f g : z.1 ⟶ b) :
+    (∀ K : b ⟶ A ⊗ c, K ≫ K† = 𝟙 b → traceForm a' (f ≫ K) (g ≫ K) = traceForm a' f g) ∧
+    ∀ K : b ⟶ c ⊗ A, K ≫ K† = 𝟙 b →
+      traceForm a' (bend ℂ z c c' A (f ≫ K)) (bend ℂ z c c' A (g ≫ K)) = traceForm a' f g'''
+statement = '''Let $z=(a,e)$ be in the unitary centre and let $a$ and $c$ have standard solutions. For isometries $K^+\colon b\to A\otimes c$ and $K^-\colon b\to c\otimes A$ the maps $f\mapsto K^+f$ and $g\mapsto L_c(K^-g)$ on $\Hom ab$ preserve the trace form (\dref{trace-form}).'''
+lean = "CategoryTheory.Center.traceForm_comp_isometry_and_bend"
+
