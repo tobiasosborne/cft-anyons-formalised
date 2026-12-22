@@ -269,6 +269,20 @@ A definition that another tranche will use, or that states a hypothesis on the s
 review and the ruling of the advisor before a module rests on it. The orchestrator starts that review itself and sends
 the advisor the report with its recommendation. The two standing approvals of 2026-12-21 hold.
 
+08:35: rulings of the day (advisor). (1) Layer B step 2 (`audits/2026-12-22-two-copy-transition.md`): accepted with both
+changes. The supplied phase lift is replaced by projective continuity along jointly smooth finite-dimensional families
+(D0), a consequence of the hypothesis of the source, on paper; the measurable phases are then proved and T5 is not
+needed. The spatial split loses the clause on the complement, which follows. Modules: `circle-dilations`,
+`two-copy-transition` (base, middle_agrees), `two-copy-family`. No non-trivial net has been checked against all
+hypotheses together. (2) The weekly audit (`audits/2026-12-22.md`): no A, four B, five C. B1, nothing carries the clock
+modules on the ring of blocks to the bank modules on the ring of sites: `ring-of-blocks` (clock), and the dual of a
+block is always the nested solution. B2, the Hilbert limit space is a hypothesis everywhere and constructed nowhere:
+`hilbert-direct-limit` (clock). B3, the stage algebra is too slow inside `StageTower.Observables`: an irreducible form is
+settled in the design of `refinement-step` (bank), which also gets the isometry of vacancy insertion (C4). B4, every net
+example is trivial, and on paper no finite-dimensional net but the trivial one satisfies all predicates: the plane-wave
+tower gets priority (cylinder). C3 is repaired: `pair-step-approximation` and `local-gate-approximation` list
+`hilbert-tensor`, statements unchanged. C1 and C2 wait for the next change of the files concerned.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
