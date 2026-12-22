@@ -158,6 +158,7 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
+import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
 import CftAnyons.Defs.SectorVectorCode
 import CftAnyons.Defs.SemisimpleCategory
@@ -305,6 +306,7 @@ import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
+import CftAnyons.ForMathlib.IsometricTowerRep
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.IsometryCoding
 import CftAnyons.ForMathlib.IsometryCompression
@@ -368,10 +370,12 @@ import CftAnyons.ForMathlib.PowerSeriesNormProd
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
 import CftAnyons.ForMathlib.SpectralMultiplierBounds
+import CftAnyons.ForMathlib.RpowLeOne
 import CftAnyons.ForMathlib.RpowNegHalf
 import CftAnyons.ForMathlib.RpowSubadditive
 import CftAnyons.ForMathlib.ScalarOfCommute
 import CftAnyons.ForMathlib.SelfAdjointParts
+import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
@@ -632,6 +636,7 @@ import CftAnyons.Results.Limits.RepresentedAgreement
 import CftAnyons.Results.Limits.ScalingLimitProducts
 import CftAnyons.Results.Limits.ScalingLimitProducts.Stages
 import CftAnyons.Results.Limits.ScalingLimitVacuum
+import CftAnyons.Results.Limits.SectorScalingLimit
 import CftAnyons.Results.Limits.ShortTimeBand
 import CftAnyons.Results.Limits.SmearedConvergence
 import CftAnyons.Results.Limits.SmearedConvergence.Multiplier
@@ -715,6 +720,9 @@ import CftAnyons.Results.Nets.FineArcGeneration
 import CftAnyons.Results.Nets.FineConeCells
 import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FiniteSpinTowerExists
+import CftAnyons.Results.Nets.FiniteSpinTowerExists.Alphabets
+import CftAnyons.Results.Nets.FiniteSpinTowerExists.Encodings
+import CftAnyons.Results.Nets.FiniteSpinTowerExists.Tower
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.HeatSeparability
@@ -784,6 +792,7 @@ import CftAnyons.Results.Nets.SectorCellCopy
 import CftAnyons.Results.Nets.SectorCodesExist
 import CftAnyons.Results.Nets.SectorDataExist
 import CftAnyons.Results.Nets.SectorExamples
+import CftAnyons.Results.Nets.SectorSpinsExist
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
