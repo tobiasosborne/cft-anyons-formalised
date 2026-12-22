@@ -75,6 +75,7 @@ private theorem eq_or_eq_of_union_eq {a q b : ℝ} (haq : a < q) (hqb : q < b) {
 private noncomputable def dilateAt (q : ℝ) (n : ℕ) : PSL :=
   mobiusTranslate q * mobiusDilate (-n) * mobiusTranslate (-q)
 
+/-- The dilation with centre `q` in the real chart. -/
 private theorem dilateAt_smul_coe (q : ℝ) (n : ℕ) (x : ℝ) :
     dilateAt q n • (x : OnePoint ℝ) = ↑(q + Real.exp (-n) * (x - q)) := by
   simp only [dilateAt, mul_smul, mobiusTranslate_smul_coe, mobiusDilate_smul_coe]
@@ -82,7 +83,8 @@ private theorem dilateAt_smul_coe (q : ℝ) (n : ℕ) (x : ℝ) :
   ring
 
 /-- If the arc `I` without its point `p` is the union of the arcs `I₁` and `I₂`, there are Möbius
-maps that take each of these two arcs into itself and shrink `I` to `p`. -/
+maps that take each of these two arcs into itself and shrink `I` to `p`. Auxiliary to
+`module: majorana-duality.additive`. -/
 theorem exists_mobius_contraction {I I₁ I₂ : ProperArc} {p : OnePoint ℝ} (hp : p ∈ I)
     (hI : (I : Set (OnePoint ℝ)) \ {p} = (I₁ : Set (OnePoint ℝ)) ∪ I₂) :
     ∃ g : ℕ → SL, (∀ n, (g n : PSL) • I₁ ≤ I₁ ∧ (g n : PSL) • I₂ ≤ I₂) ∧
