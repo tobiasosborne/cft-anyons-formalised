@@ -83,6 +83,56 @@ theorem map_one_left_mem_vonNeumannTensor (M : VonNeumannAlgebra H) {N : VonNeum
     {b : K →L[ℂ] K} (hb : b ∈ N) : HilbertTensor.map 1 b ∈ vonNeumannTensor M N :=
   mem_vonNeumannTensor_iff.mpr fun _ _ h ↦ (h b hb).symm
 
+/-- Conjugation of a left placement by `u ⊗ v` is the left placement of the conjugate by `u`.
+`db: von-neumann-tensor-product` -/
+theorem map_mul_map_one_right_mul_star (u : unitary (H →L[ℂ] H)) (v : unitary (K →L[ℂ] K))
+    (a : H →L[ℂ] H) :
+    HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K) * HilbertTensor.map a 1 *
+        star (HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K)) =
+      HilbertTensor.map ((u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) 1 := by
+  rw [HilbertTensor.star_map]
+  refine HilbertTensor.ext_tmul fun x y ↦ ?_
+  have hv : (v : K →L[ℂ] K) (star (v : K →L[ℂ] K) y) = y := congr($(Unitary.mul_star_self v).val y)
+  simp only [mul_apply_eq_comp, HilbertTensor.map_tmul, one_apply_eq_self, hv]
+
+/-- Conjugation of a right placement by `u ⊗ v` is the right placement of the conjugate by `v`.
+`db: von-neumann-tensor-product` -/
+theorem map_mul_map_one_left_mul_star (u : unitary (H →L[ℂ] H)) (v : unitary (K →L[ℂ] K))
+    (b : K →L[ℂ] K) :
+    HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K) * HilbertTensor.map 1 b *
+        star (HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K)) =
+      HilbertTensor.map 1 ((v : K →L[ℂ] K) * b * star (v : K →L[ℂ] K)) := by
+  rw [HilbertTensor.star_map]
+  refine HilbertTensor.ext_tmul fun x y ↦ ?_
+  have hu : (u : H →L[ℂ] H) (star (u : H →L[ℂ] H) x) = x := congr($(Unitary.mul_star_self u).val x)
+  simp only [mul_apply_eq_comp, HilbertTensor.map_tmul, one_apply_eq_self, hu]
+
+/-- If conjugation by `u` maps `M` into `M'` and conjugation by `v` maps `N` into `N'`, then
+conjugation by `u ⊗ v` maps the tensor product of `M` and `N` into that of `M'` and `N'`.
+`db: von-neumann-tensor-product` -/
+theorem conj_mem_vonNeumannTensor {M M' : VonNeumannAlgebra H} {N N' : VonNeumannAlgebra K}
+    (u : unitary (H →L[ℂ] H)) (v : unitary (K →L[ℂ] K))
+    (hM : ∀ a ∈ M, (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H) ∈ M')
+    (hN : ∀ b ∈ N, (v : K →L[ℂ] K) * b * star (v : K →L[ℂ] K) ∈ N')
+    {T : H ⊗̂ K →L[ℂ] H ⊗̂ K} (hT : T ∈ vonNeumannTensor M N) :
+    HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K) * T *
+      star (HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K)) ∈ vonNeumannTensor M' N' := by
+  let w : unitary (H ⊗̂ K →L[ℂ] H ⊗̂ K) :=
+    ⟨HilbertTensor.map u v, HilbertTensor.map_mem_unitary u.2 v.2⟩
+  let φ := Unitary.conjStarAlgAut ℂ (H ⊗̂ K →L[ℂ] H ⊗̂ K) w
+  have hφ (S : H ⊗̂ K →L[ℂ] H ⊗̂ K) : φ S = HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K) * S *
+      star (HilbertTensor.map (u : H →L[ℂ] H) (v : K →L[ℂ] K)) := rfl
+  rw [← hφ, mem_vonNeumannTensor_iff]
+  intro C hCM hCN
+  obtain ⟨D, rfl⟩ := φ.surjective C
+  refine (mem_vonNeumannTensor_iff.1 hT D (fun a ha ↦ ?_) fun b hb ↦ ?_).map φ
+  · refine Commute.of_map (f := φ) φ.injective ?_
+    rw [hφ (HilbertTensor.map a 1), map_mul_map_one_right_mul_star]
+    exact hCM _ (hM a ha)
+  · refine Commute.of_map (f := φ) φ.injective ?_
+    rw [hφ (HilbertTensor.map 1 b), map_mul_map_one_left_mul_star]
+    exact hCN _ (hN b hb)
+
 /-- Every von Neumann algebra on `ℂ ⊗̂ ℂ` contains all operators, because the space is
 one-dimensional. `db: von-neumann-tensor-product` -/
 theorem mem_vonNeumannAlgebra_complex_tensor (M : VonNeumannAlgebra (ℂ ⊗̂ ℂ))
