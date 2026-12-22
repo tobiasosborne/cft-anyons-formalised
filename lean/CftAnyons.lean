@@ -113,14 +113,18 @@ import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
+import CftAnyons.Defs.MarkWord
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
+import CftAnyons.Defs.MovingSector
 import CftAnyons.Defs.MovingVacuum
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NetDynamics
+import CftAnyons.Defs.NetIntertwiner
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
@@ -265,6 +269,7 @@ import CftAnyons.ForMathlib.FourierAffine
 import CftAnyons.ForMathlib.FourierCorrelation
 import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.FourierInterval
+import CftAnyons.ForMathlib.FourierRealForm
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
 import CftAnyons.ForMathlib.GramSchmidtPivots
@@ -303,9 +308,11 @@ import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
 import CftAnyons.ForMathlib.MomentInterpolation
 import CftAnyons.ForMathlib.LpAdjoint
+import CftAnyons.ForMathlib.LpAeEqZero
 import CftAnyons.ForMathlib.LpBlochTransform
 import CftAnyons.ForMathlib.LpFiniteCoordinates
 import CftAnyons.ForMathlib.LpIndicatorCLM
+import CftAnyons.ForMathlib.LpIndicatorLimit
 import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpIndicatorRules
 import CftAnyons.ForMathlib.LpPointwiseIsometry
@@ -400,6 +407,7 @@ import CftAnyons.Results.Carrier.NeutralRingSpinAction
 import CftAnyons.Results.Carrier.NeutralRingUnused
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
+import CftAnyons.Results.Carrier.OneMarkRotation
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
@@ -671,6 +679,7 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
+import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.PairGateLayers
@@ -679,11 +688,12 @@ import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.RealCommutantCriterion
+import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.RunOperators
 import CftAnyons.Results.Nets.RunCollar
-import CftAnyons.Results.Nets.SectorExamples
+import CftAnyons.Results.Nets.SectorLocalisation
 import CftAnyons.Results.Nets.ShortArcExtension
 import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 import CftAnyons.Results.Nets.ShortArcExtension.Line
@@ -717,6 +727,7 @@ import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
+import CftAnyons.Results.Nets.SectorExamples
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.StrongGateApproximation

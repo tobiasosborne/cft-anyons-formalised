@@ -2,15 +2,17 @@ id = "common-code-lifts"
 title = "One set of local lifts for the vacuum and all sectors"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "f474c323193c1d776fdbcc29262b0cab1757526cd7f0dfd656645c7e5d41852e"
 rows = ["L62", "L68"]
 source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
 source_commit = "9e443a7797"
 lean_module = "CftAnyons.Results.Nets.CommonCodeLifts"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''cut-code-lifts for all representations at once (briefs/l68.md §2.2). The lifts are built from the pasted representation at the cuts and not from the vacuum. `pasted` says exactly this: on the fibre at x the lift of a acts as π_x,I(a) on the whole tensor power, for a pasted representation π_x at the cuts x. `exists` follows by the intertwining property, with one choice of lifts for the vacuum and every sector.
-The order of the quantifiers is the content: k₀ and the run depend on the data and the arcs only, and the lifts do not depend on the sector. In Lean the proof of cut-code-lifts becomes a corollary of a part of that module, its statement does not change.'''
+The order of the quantifiers is the content: k₀ and the run depend on the data and the arcs only, and the lifts do not depend on the sector. In Lean the proof of cut-code-lifts becomes a corollary of a part of that module, its statement does not change.
+The verified vacuum module is an input for Lean only: its file carries the common general part. The proof on paper does not cite it.'''
 
 [[input]]
 kind = "definition"
@@ -203,6 +205,12 @@ kind = "module"
 name = "commute_place"
 ref = "pasted-representation.commute_place"
 type = '''CircleNet.IsPasted.commute_place'''
+
+[[input]]
+kind = "module"
+name = "vacuum_case"
+ref = "cut-code-lifts.exists"
+type = '''MovingVacuumData.exists_cutCode_lifts'''
 
 [[output]]
 name = "pasted"
