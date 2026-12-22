@@ -1,12 +1,13 @@
 # `cyclic-vector-code-exists` (L39) without measure theory: proposal to the advisor
 
-Design note, 2026-12-22. **Nothing here is decided, reviewed or proved in Lean** except the one lemma marked so.
+Design note, 2026-12-22. Checked by an independent reader, `audits/2026-12-22-cyclic-vector-code-design.md`: SOUND WITH REPAIRS, no blocker, no
+major. The repairs R1–R8 are in §3.5 and **take precedence over the text of §§3.2–3.3**. Not decided by the advisor. Not proved in Lean except the one lemma marked so.
 [P] = proved on paper here. [B] = believed, not written out. [U] = undecided. Source: L39, L38 §§3–4 and their reviews at
 a19ec78. Files: `Draft.lean` in this folder (drafts, they elaborate; three `sorry`s), `grid_law.py`, `toy_code.py`.
 
 **Result.** There is a route with finite sums only: finite grids, a *fixed number* of labelled cuts, continuous wave
 functions sampled on the grid. It gives every field of `CyclicVectorCode` as it stands. No Poisson law, no bad event,
-no direct integral, no Borel choice. It is a **changed argument**, not L39, so it needs the advisor and a review.
+no direct integral, no Borel choice. It is a **changed argument**, not L39, so it needs the advisor's ruling.
 I found no gap in L39 or L38 §4; I read them for this design and did not re-review them.
 
 ## 1. What the consumers need
@@ -146,6 +147,27 @@ For each x on the grid let ι_x : H^{⊗N_k} → 𝒟_k be the evident isometry;
   into its half-step rotation. If the circuit is natural away from the mark, the two vectors would have to look the same far
   from the mark, and nothing gives that. The argument fails there; I have no proof that no circuit exists.
 
+### 3.5 Repairs of the review (part of the construction)
+
+- **R1, one window per gate.** The window that starts at parent bin p runs exactly the gates whose *left* label (2i, or 2i−2 for a move) has its place
+  in p. Otherwise a pair inside one bin meets its gate twice, and creation undoes itself.
+- **R2, creation.** The gate acts only if each of the labels i, i+1 occurs once in the window, their forward distance is between ¾·2^{−k}t_min and 1/n_k,
+  and 2i+1 occurs at most once in the window. It is the identity otherwise. Only then is |w⟩ a unit vector inside the window.
+- **R3, grid.** Also h_k ≤ 2^{−k}t_min/8, since the gates read the new places x′ while F_k controls ⌊x′⌋.
+- **R4, order.** The product in J_0 is ordered like Sh_k: even i, then odd i. Neighbouring gates W′W* need not commute, unlike the gates (4) of L38.
+- **R5, absorbing unitary.** T₀ needs no new hypothesis. It follows from the spatial split with b = 1 (`refinement-gates`), or from
+  `HasSpatialArcRepresentations` applied to d ↦ W*(d⊗1)W.
+- **R6, alphabet.** β_k uses the *offset* of a place in its bin, as `Fin g` in the draft; otherwise the shift is not a bin shift.
+- **R7, lifts.** x̂(c) has exactly the labels and places of c in the window.
+- **R8, lifts of places.** Take ξ_0 = 0 in the reference data from the start. When x_0 crosses 0, all real lifts jump together, never one alone.
+
+The error estimate also uses `pasted-representation.unique`: both terms intertwine the vacuum with families pasted for the same data.
+
+**Compared with L39.** Lost: the explicit error 2√p_k (here ≤ 2^{−k}, by a choice of h_k that depends on the net), exact equality on good
+configurations, and one-bin spaces that depend on H alone. L94 uses none of these. Upstream rows outside L94 that use the Poisson law are not served.
+Lifts become exact for large k, with a threshold uniform in a. Every module must say in its notes that this is not the argument of L39, and
+`review_waived` cannot be used.
+
 ## 4. Recommendation
 
 **Take the route of §3.** Modules (Lean lines are guesses, an error of a factor two is possible):
@@ -176,8 +198,8 @@ two-slot operators that depend only on their own cut(s), one constant radius per
 arcs, not only those of the line. If m must be odd, a third class of moves (depth 10) repairs it. The radii and W_i are free.
 
 **Risks.** (a) `word-fibres`: tensor powers against words is where the estimate is weakest; build it first. (b) The cyclic order
-and the lifts of places to ℝ at label 0. (c) The hypotheses on the net are as untested for a non-trivial net as before. (d) This argument
-has had no independent reader. Fact A and the error estimate are the two places to attack first.
+and the lifts of places to ℝ at label 0. (c) The hypotheses on the net are as untested for a non-trivial net as before. (d) All-at-once
+insertion was checked in the review in outline only.
 
 **Checked numerically.** Normalisation, shift invariance (of F_1²) and gap bounds of F_1 for m = 3; error of respreading F_0 falls from 0.45
 to 0.035 for L = 24 to 384; covariance and path independence of the gates, isometry and exact shift law in a toy model with H = ℂ²

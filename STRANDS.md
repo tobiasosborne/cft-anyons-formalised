@@ -363,6 +363,13 @@ Three cuts or more suffice; with two, a cell away from ∞ is needed. No non-tri
 changes the argument of the source. An independent check runs, and the ruling waits for it. The interface of `lattice-vector-tower` with
 its ten helpers is on `main` (0da6a32).
 
+10:59: ruling (advisor), Layer B step 4 (`modules/cyclic-vector-code-exists/proposal.md`, check
+`audits/2026-12-22-cyclic-vector-code-design.md`, sound with repairs): the finite construction with repairs R1 to R8 replaces the Poisson
+argument of L39. All fields of `CyclicVectorCode` stay, so L94 is unchanged. It is a paper proof and not the argument of L39: every
+module says so, and none waives its review. Lost are the explicit error of L39, exact equality on good configurations and one-bin
+spaces that depend on H alone. `word-fibres`, `grid-cut-law` and `spread-isometry` are open; modules with gates wait for the ruling on
+`refinement-gates`. The cft-anyons thread is informed.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
