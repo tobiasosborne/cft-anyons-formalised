@@ -403,6 +403,11 @@ Eight Opus orchestrators with two slots each, plan in `briefs/wave-christmas.md`
 hypotheses, examples, site. Lean runs in ten worker slots instead of six and up to 32 cores; the memory cap is unchanged (peak today 6.5 of
 38 GB). `cut-codes.toml` is split so that no file has two owners. Git now syncs loose objects to disk, because the crash left empty ones.
 
+18:17: ruling (advisor), `rational-vacuum-net`, the hypotheses of the star on the net: accepted with nine fields
+(`audits/2026-12-22-uniform-inverse-design.md`, reader Sol). Irreducibility and inner continuity follow and are no fields. The first final form of the star is
+about nets with the properties `split`, `spatial` and `rigid`; that the nets of L94 have them is on paper only. So L94 stays "part" in the roadmap when the star is
+verified, until the three bridges (items bridge-split, bridge-spatial, bridge-rigid) are modules. `child-place` and the three spread definitions: accepted.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |

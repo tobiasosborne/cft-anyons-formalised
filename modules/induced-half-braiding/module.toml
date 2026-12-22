@@ -2,25 +2,28 @@ id = "induced-half-braiding"
 title = "The forgetful functor from the centre has a left adjoint with unitary values: I(X) is the sum of S X S* over simple S"
 kind = "proposition"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "a10ac5bb274d437f9d29cc77b570bea32ce2c46965ca5244b512dd549d6bd969"
 rows = ["L48"]
 source_files = ["research/universal-site.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Carrier.InducedHalfBraiding"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''L48 §1, equation (1). The source cites Etingof, Nikshych and Ostrik, Proposition 5.4, for the underlying object of the adjoint and
 says "use a unitary identification". Here both are proved: the half-braiding is written down, so no literature truth enters and the unitary
 form is explicit. This argument is not in the source, so the module is reviewed.
 Differences: the universal property is stated for every object z of the full Drinfeld centre, not only for unitary half-braidings; D itself has a
 unitary half-braiding. The statement is an existence statement about a decomposition u and a unit η, so no new shared definition is needed.
 That F has a left adjoint (outputs adjoint and unitary_adjoint) is the form of Mathlib.
-Route (strict notation, composition right to left). For simple S_i, S_j and an object W choose α : S_i → W ⊗ S_j running over an orthonormal basis
-(α'^†α = δ). Its rotation is α^♯ : S_j' → S_i' ⊗ W, the coevaluation of S_i' ⊗ S_i, then α, then the evaluation of S_j ⊗ S_j'. For standard
-solutions d_j ⟨α^♯, β^♯⟩ = d_i ⟨α, β⟩. Put h_W : W ⊗ Y → Y ⊗ W with the (j → i) block Σ_α (d_j/d_i)^{1/2} α^† ⊗ 1_X ⊗ α^♯; it does not depend on the
-bases, both unitarity relations are the completeness of one basis together with the orthogonality of the other, naturality and multiplicativity are
-changes of basis, and the half-braiding of D is e_W = h_W^†. The unit η is u at the simple object isomorphic to the unit, up to the unitors. For
-f : X → Fz the extension g has the blocks d_i^{1/2} (S_i ⊗ X ⊗ S_i' → S_i ⊗ z ⊗ S_i' → z ⊗ S_i ⊗ S_i' → z).'''
+Route (strict notation, composition right to left). For an object W and simple S_i, S_j choose α : S_i → W ⊗ S_j running over an orthonormal
+basis (α'^†α = δ). Its rotation is α^ : S_i' ⊗ W → S_j', the coevaluation of S_j ⊗ S_j', then α^†, then the evaluation of S_i' ⊗ S_i. For standard
+solutions d_j β^ (α^)^† = d_i β^†α. The half-braiding e_W : Y ⊗ W → W ⊗ Y has the (i → j) block Σ_α (d_j/d_i)^{1/2} α ⊗ 1_X ⊗ α^, which does not
+depend on the bases. e_W e_W^† = 1 is the completeness of the bases with this rule. The left inverse comes from naturality, multiplicativity and a
+left dual of W. The unit η is u at the simple object S_o isomorphic to the unit, up to unitors. For f : X → Fz the extension g has the blocks
+d_i^{1/2} (S_i ⊗ X ⊗ S_i' → S_i ⊗ z ⊗ S_i' → z ⊗ S_i ⊗ S_i' → z).
+From the review: d_o = 1, by the triangles for S_o, the unitarity of S_o ≅ 1 and standardness. This is why the factors d_o in steps 19 and 20 of the
+proof agree. Neither step needs it.'''
 
 [[input]]
 kind = "module"
@@ -48,51 +51,9 @@ type = "ExactPairing.HasStandardDuals C"
 
 [[input]]
 kind = "module"
-name = "transpose_dagger"
-ref = "dual-half-braiding.transpose_dagger"
-type = "(transpose X' Y' f)† = transpose Y' X' f† for standard solutions"
-
-[[input]]
-kind = "module"
-name = "transpose_identities"
-ref = "spherical-trace.transpose"
-type = "the two mate identities of a transpose for standard solutions"
-
-[[input]]
-kind = "module"
-name = "cyclic"
-ref = "spherical-trace.cyclic"
-type = "trace Y Y' (g ≫ f) = trace X X' (f ≫ g) for standard solutions"
-
-[[input]]
-kind = "module"
 name = "positive"
 ref = "spherical-trace.positive"
 type = "0 ≤ traceForm X' f f, with equality only for f = 0"
-
-[[input]]
-kind = "module"
-name = "partial_left"
-ref = "spherical-trace.partial_left"
-type = "the trace on X ⊗ Y is the trace on Y of the partial trace"
-
-[[input]]
-kind = "module"
-name = "partial_right"
-ref = "spherical-trace.partial_right"
-type = "the trace on W ⊗ X' is the trace on W of the partial trace"
-
-[[input]]
-kind = "module"
-name = "nested"
-ref = "spherical-trace.nested"
-type = "IsStandard (X ⊗ Y) (Y' ⊗ X')"
-
-[[input]]
-kind = "module"
-name = "swap"
-ref = "spherical-trace.swap"
-type = "IsStandard X' X for the adjoint pairing"
 
 [[input]]
 kind = "definition"
@@ -112,18 +73,6 @@ ref = "standard-solution"
 
 [[input]]
 kind = "definition"
-ref = "adjoint-pairing"
-
-[[input]]
-kind = "definition"
-ref = "transpose"
-
-[[input]]
-kind = "definition"
-ref = "categorical-trace"
-
-[[input]]
-kind = "definition"
 ref = "trace-form"
 
 [[input]]
@@ -139,8 +88,8 @@ kind = "definition"
 ref = "additive-dagger"
 
 [[input]]
-kind = "definition"
-ref = "positive-dagger"
+kind = "truth"
+ref = "mathlib-complex-algebraically-closed"
 
 [[output]]
 name = "representatives"

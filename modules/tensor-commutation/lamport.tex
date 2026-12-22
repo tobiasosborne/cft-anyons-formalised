@@ -1,0 +1,199 @@
+\modulehead{tensor-commutation}{The commutant of a tensor product of von Neumann algebras}
+\begin{statement}
+\textbf{main.} Let $M$ and $N$ be von Neumann algebras \dref{von-neumann-algebra} on the complex Hilbert spaces $H$ and $K$. Then
+$\cmt{(\VNTensor{M}{N})}=\VNTensor{\cmt{M}}{\cmt{N}}$ \dref{von-neumann-tensor-product}, \dref{commutant}.
+
+\textbf{net.} Every net on the circle \dref{circle-net} has tensor commutation at every proper arc \dref{circle-net-tomita-at-middle}.
+\end{statement}
+
+\begin{proof}
+\textbf{Conventions.} Inner products are conjugate linear in the first slot, so
+$\RePart\ip{\ii u}{v}=\ImPart\ip{u}{v}$, $\ImPart\ip{u}{\ii v}=\RePart\ip{u}{v}$ and
+$\RePart\ip{u}{\ii v}=-\ImPart\ip{u}{v}$. A \emph{real subspace} of a complex Hilbert space is a set closed
+under addition and under multiplication by real numbers. With $\RePart\ip{\cdot}{\cdot}$ a complex Hilbert space is a real
+Hilbert space with the same norm, and $u\perp_{\RR}v$ means $\RePart\ip{u}{v}=0$.
+Every element $a$ of a von Neumann algebra $R$ \dref{von-neumann-algebra} is $a=a_1+\ii a_2$ with the
+self-adjoint elements $a_1=\frac12(a+\adj{a})$ and $a_2=-\frac{\ii}{2}(a-\adj{a})$ of $R$.
+If $a$ and $c$ are commuting self-adjoint operators, then $ac$ is self-adjoint, and $\ip{au}{cu}=\ip{u}{acu}$ is real for
+every vector $u$. This is used as (R).
+Facts used without mention: $a\otimes b=(a\otimes\one)(\one\otimes b)=(\one\otimes b)(a\otimes\one)$ and
+$\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$ \dref{operator-tensor}, both checked on elementary tensors, whose span is dense in
+$\HTensor{H}{K}$ \dref{hilbert-tensor}. The algebra $\VNTensor{M}{N}$ is the bicommutant of its generators $a\otimes\one$, $a\in M$, and
+$\one\otimes b$, $b\in N$ \dref{von-neumann-tensor-product}, so it contains them.
+
+\step{1}{1} (Pairing.) Let $L$ be a complex Hilbert space, $P\in\BH{L}$ with $P=\adj{P}=P^2$, and
+$X,Y\subseteq L$ sets such that
+(i) $Pv=v$ for all $v\in X$,
+(ii) $\ip{w}{v}\in\RR$ for all $v\in X$ and $w\in Y$,
+(iii) the only $\zeta\in L$ with $P\zeta=\zeta$, $\RePart\ip{\zeta}{v}=0$ for all $v\in X$ and
+$\ImPart\ip{\zeta}{w}=0$ for all $w\in Y$ is $\zeta=0$.
+Let $\eta,\theta\in L$ with $P\eta=\eta$, $P\theta=\theta$, $\RePart\ip{\eta}{v}=0$ for all $v\in X$ and
+$\ImPart\ip{\theta}{w}=0$ for all $w\in Y$. Then $\RePart\ip{\eta}{\theta}=0$.
+\pf \mref{real-commutant-criterion.pairing}.
+
+\step{1}{2} (Local criterion.) Let $R$ be a von Neumann algebra on a complex Hilbert space $L$, let $\omega\in L$, and let
+$\xi$ be in the closure of $\{a\omega : a\in R\}$. If $\RePart\ip{\xi}{a\omega}=0$ for every self-adjoint $a\in R$ and
+$\ImPart\ip{\xi}{c\omega}=0$ for every self-adjoint $c\in\cmt{R}$ \dref{commutant}, then $\xi=0$.
+\pf \mref{real-commutant-criterion.local}.
+
+\step{1}{3} (Positive operators and real subspaces.) Let $L$ be a complex Hilbert space, $V\subseteq L$ a closed real subspace
+and $A\in\BH{L}$ such that $\ip{v}{Av}\in\RR$ and $\norm{Av}^2\le\ip{v}{Av}$ for all $v\in L$, and $\ii Av\in V$ for all $v\in V$. Then
+$Av\in V$ for all $v\in V$.
+\pf $A$ is self-adjoint, since its quadratic form is real, and $\ip{v}{Av}\ge0$ for all $v$. The numbers $\ip{v}{Av}$ below are these real numbers. Let $\rho\colon L\to L$ be the
+orthogonal projection of the real Hilbert space $L$ onto $V$ \dref{projection-onto-subspace}. It is real linear, $\norm{\rho v}\le\norm{v}$, and $\rho v$ is the only
+$v'\in V$ with $v-v'\perp_{\RR}V$. Let $\gamma\colon L\to L$ be the real linear map $\gamma v=\rho(\ii v)-\ii\rho v$, so
+$\norm{\gamma v}\le2\norm{v}$.
+\step{2}{1} $\rho(\ii Av)=\ii A\rho v$ for all $v\in L$.
+\pf $\ii A\rho v\in V$, as $\rho v\in V$. For $v'\in V$ put $u=v-\rho v$. Then
+$\RePart\ip{\ii Au}{v'}=\ImPart\ip{Au}{v'}=\ImPart\ip{u}{Av'}=-\RePart\ip{u}{\ii Av'}=0$, since $\ii Av'\in V$ and $u\perp_{\RR}V$. So
+$\ii Av-\ii A\rho v\perp_{\RR}V$.
+\step{2}{2} $A\rho(\ii v)=\ii\rho(Av)$ for all $v\in L$.
+\pf $\langle2\rangle1$ at $\ii v$ is $\rho(-Av)=\ii A\rho(\ii v)$. Multiply by $-\ii$ and use $\rho(-Av)=-\rho(Av)$.
+\step{2}{3} $A\gamma v=-\gamma(Av)$ for all $v\in L$.
+\pf $A\gamma v=A\rho(\ii v)-\ii A\rho v=\ii\rho(Av)-\rho(\ii Av)=-\gamma(Av)$ by $\langle2\rangle2$ and $\langle2\rangle1$.
+\step{2}{4} $(\one+A)^n\gamma v=\gamma((\one-A)^nv)$ for all $n\in\NN$ and $v\in L$.
+\pf Induction on $n$. The case $n=0$ is trivial. The step is
+$(\one+A)\gamma v'=\gamma v'-\gamma(Av')=\gamma((\one-A)v')$ for $v'=(\one-A)^nv$, by $\langle2\rangle3$ and real linearity.
+\step{2}{5} $\norm{(\one-A)^nv}\le\norm{v}$ for all $n\in\NN$ and $v\in L$.
+\pf For $n=1$, $\norm{(\one-A)v}^2=\norm{v}^2-2\ip{v}{Av}+\norm{Av}^2\le\norm{v}^2-\ip{v}{Av}\le\norm{v}^2$. Then by induction on $n$.
+\step{2}{6} $n\norm{Aw}^2\le\norm{(\one+A)^nw}^2$ for all $n\in\NN$ and $w\in L$.
+\pf For every $u\in L$, $\norm{(\one+A)u}^2=\norm{u}^2+2\ip{u}{Au}+\norm{Au}^2\ge\norm{u}^2+\norm{Au}^2$, and
+$\norm{A(\one+A)u}^2=\norm{(\one+A)Au}^2\ge\norm{Au}^2$ by the first inequality at $Au$. With $w_n=(\one+A)^nw$ the second gives
+$\norm{Aw_n}\ge\norm{Aw}$ for all $n$ by induction, and then the first gives $\norm{w_{n+1}}^2\ge\norm{w_n}^2+\norm{Aw}^2$. The claim
+follows by induction on $n$, starting from $0\le\norm{w}^2$.
+\step{2}{7} $A\gamma v=0$ for all $v\in L$.
+\pf $n\norm{A\gamma v}^2\le\norm{(\one+A)^n\gamma v}^2=\norm{\gamma((\one-A)^nv)}^2\le4\norm{v}^2$ for all $n\in\NN$ by
+$\langle2\rangle6$, $\langle2\rangle4$ and $\langle2\rangle5$.
+\qedstep{2}
+\pf Let $v\in V$. Then $\rho v=v$, and $0=A\gamma v=A\rho(\ii v)-\ii Av=\ii\rho(Av)-\ii Av$ by $\langle2\rangle7$ and $\langle2\rangle2$. So
+$Av=\rho(Av)\in V$.
+
+\step{1}{4} (One factor.) Let $R$ be a von Neumann algebra on a complex Hilbert space $L$ and $\omega\in L$, and let $p$ be the
+orthogonal projection of $L$ onto the closure of $\{a\omega : a\in R\}$ \dref{projection-onto-subspace}. Then $p\in\cmt{R}$, $p\omega=\omega$ and $pa\omega=a\omega$ for all
+$a\in R$. Let
+\begin{align*}
+ V(R,\omega)&=\{\eta\in L : p\eta=\eta,\ \RePart\ip{\eta}{a\omega}=0\text{ for all self-adjoint }a\in R\},\\
+ V'(R,\omega)&=\{\theta\in L : p\theta=\theta,\ \ImPart\ip{\theta}{c\omega}=0\text{ for all self-adjoint }c\in\cmt{R}\}.
+\end{align*}
+Both are closed real subspaces of $L$, and $\RePart\ip{\eta}{\theta}=0$ for all $\eta\in V(R,\omega)$ and $\theta\in V'(R,\omega)$.
+\pf The set $\{a\omega : a\in R\}$ is a complex subspace that contains $\omega$, as $\one\in R$, and that every $a\in R$ maps into itself. Hence every
+$a\in R$ maps its closure $\ran{p}$ into itself, and so does $\adj{a}\in R$. So $a$ maps $\orth{(\ran{p})}$ into itself too, and $ap=pa$.
+Thus $p\in\cmt{R}$. The defining conditions of $V(R,\omega)$ and $V'(R,\omega)$ are real linear and continuous. The last claim is $\langle1\rangle1$ with
+$P=p$, $X=\{a\omega : a\in R\text{ self-adjoint}\}$ and $Y=\{c\omega : c\in\cmt{R}\text{ self-adjoint}\}$: (i) is $pa\omega=a\omega$, (ii) is (R),
+and (iii) is $\langle1\rangle2$, since $p\zeta=\zeta$ says that $\zeta$ is in the closure of $\{a\omega : a\in R\}$.
+
+\medskip\noindent
+From here on $M$ and $N$ are von Neumann algebras on the complex Hilbert spaces $H$ and $K$. Let $x\in H$ and $y\in K$, let $p$ and $q$ be the
+projections of $\langle1\rangle4$ for $(M,x)$ and $(N,y)$, and $P=p\otimes q$, so $P=\adj{P}=P^2$. Write $V_1=V(M,x)$, $V_1'=V'(M,x)$, $V_2=V(N,y)$ and
+$V_2'=V'(N,y)$.
+
+\step{1}{5} (Two factors.) Let $\zeta\in\HTensor{H}{K}$ with $P\zeta=\zeta$, $\RePart\ip{\zeta}{ax\otimes by}=0$ for all self-adjoint $a\in M$ and
+$b\in N$, and $\ImPart\ip{\zeta}{cx\otimes dy}=0$ for all self-adjoint $c\in\cmt{M}$ and $d\in\cmt{N}$. Then $\zeta=0$.
+\pf All conditions are kept if $\zeta$ is multiplied by the positive real number $(1+\norm{\zeta})^{-1}$, so assume $\norm{\zeta}\le1$.
+\step{2}{1} There are maps $F\colon K\to H$ and $G\colon H\to K$ with
+\[
+ \ip{Fk}{h}=\ip{\zeta}{h\otimes k}=\ip{Gh}{k}\qquad\text{for all }h\in H,\ k\in K .
+\]
+They are additive, $F(\lambda k)=\conj{\lambda}Fk$ and $G(\lambda h)=\conj{\lambda}Gh$ for $\lambda\in\CC$, $\norm{Fk}\le\norm{k}$ and $\norm{Gh}\le\norm{h}$.
+\pf For fixed $k$ the map $h\mapsto\ip{\zeta}{h\otimes k}$ is complex linear and bounded by $\norm{\zeta}\norm{h}\norm{k}\le\norm{h}\norm{k}$, so
+\tref{mathlib-riesz-representation} gives a unique $Fk$, with $\norm{Fk}\le\norm{k}$. By uniqueness $F$ is additive, and
+$\ip{F(\lambda k)}{h}=\lambda\ip{Fk}{h}=\ip{\conj{\lambda}Fk}{h}$. For $G$ exchange the roles of $h$ and $k$.
+\step{2}{2} $pFk=Fk$ and $qGh=Gh$ for all $k\in K$ and $h\in H$.
+\pf $\ip{\zeta}{h\otimes k}=\ip{P\zeta}{h\otimes k}=\ip{\zeta}{ph\otimes qk}$. So $\ip{Fk}{h}=\ip{F(qk)}{ph}=\ip{pF(qk)}{h}$ for all $h$, that is
+$Fk=pF(qk)$, and $pFk=Fk$. In the same way $\ip{Gh}{k}=\ip{G(ph)}{qk}$ for all $k$, so $Gh=qG(ph)$ and $qGh=Gh$.
+\step{2}{3} $G(ax)\in V_2$ and $F(by)\in V_1$ for all self-adjoint $a\in M$ and $b\in N$, and $G(cx)\in V_2'$ for all self-adjoint $c\in\cmt{M}$.
+\pf The conditions with $p$ and $q$ are $\langle2\rangle2$. By $\langle2\rangle1$, $\ip{G(ax)}{by}=\ip{\zeta}{ax\otimes by}=\ip{F(by)}{ax}$ and
+$\ip{G(cx)}{dy}=\ip{\zeta}{cx\otimes dy}$. The hypotheses on $\zeta$ say that the first number has real part $0$ and the second imaginary part $0$.
+\step{2}{4} $F\theta\in V_1$ for all $\theta\in V_2'$.
+\pf For self-adjoint $a\in M$, $\ip{F\theta}{ax}=\ip{\zeta}{ax\otimes\theta}=\ip{G(ax)}{\theta}$ by $\langle2\rangle1$. Its real part is $0$ by $\langle1\rangle4$
+for $(N,y)$, as $G(ax)\in V_2$ by $\langle2\rangle3$. And $pF\theta=F\theta$ by $\langle2\rangle2$.
+\step{2}{5} $F(\ii\eta)\in V_1'$ for all $\eta\in V_2$.
+\pf For self-adjoint $c\in\cmt{M}$, $\ip{F(\ii\eta)}{cx}=\ip{G(cx)}{\ii\eta}$ by $\langle2\rangle1$, and
+$\ImPart\ip{G(cx)}{\ii\eta}=\RePart\ip{G(cx)}{\eta}=\RePart\ip{\eta}{G(cx)}=0$ by $\langle1\rangle4$ for $(N,y)$, as $G(cx)\in V_2'$ by $\langle2\rangle3$. And
+$pF(\ii\eta)=F(\ii\eta)$ by $\langle2\rangle2$.
+\step{2}{6} $G\theta\in V_2$ for all $\theta\in V_1'$.
+\pf For self-adjoint $b\in N$, $\ip{G\theta}{by}=\ip{\zeta}{\theta\otimes by}=\ip{F(by)}{\theta}$ by $\langle2\rangle1$. Its real part is $0$ by $\langle1\rangle4$ for
+$(M,x)$, as $F(by)\in V_1$ by $\langle2\rangle3$. And $qG\theta=G\theta$ by $\langle2\rangle2$.
+\step{2}{7} Let $A=GF\colon K\to K$. Then $A\in\BH{K}$, and $\ip{k}{Ak}=\norm{Fk}^2$ and $\norm{Ak}^2\le\ip{k}{Ak}$ for all $k\in K$.
+\pf $A$ is additive and $A(\lambda k)=G(\conj{\lambda}Fk)=\lambda Ak$. By $\langle2\rangle1$ with $h=Fk$, $\ip{Ak}{k}=\ip{G(Fk)}{k}=\ip{Fk}{Fk}$, a real number, so
+$\ip{k}{Ak}=\norm{Fk}^2$. And $\norm{Ak}=\norm{G(Fk)}\le\norm{Fk}\le\norm{k}$.
+\step{2}{8} $\ii A\eta\in V_2$ and $A\eta\in V_2$ for all $\eta\in V_2$.
+\pf $\ii A\eta=A(\ii\eta)=G(F(\ii\eta))\in V_2$ for $\eta\in V_2$ by $\langle2\rangle5$ and $\langle2\rangle6$. For the second claim apply $\langle1\rangle3$ with $L=K$ and $V=V_2$, a closed real
+subspace by $\langle1\rangle4$. Its hypotheses on $A$ are $\langle2\rangle7$.
+\step{2}{9} $F\eta=0$ for all $\eta\in V_2$.
+\pf $A\eta$ and $\ii A\eta$ are in $V_2$ by $\langle2\rangle8$. For self-adjoint $b\in N$ this gives $\RePart\ip{A\eta}{by}=0$ and
+$\ImPart\ip{A\eta}{by}=\RePart\ip{\ii A\eta}{by}=0$. So $\ip{A\eta}{by}=0$ for all self-adjoint $b\in N$, and by linearity for all $b\in N$. Hence $A\eta$ is
+orthogonal to the closure of $\{by : b\in N\}$, which contains $A\eta$, since $qA\eta=A\eta$. So $A\eta=0$ and $\norm{F\eta}^2=\ip{\eta}{A\eta}=0$ by
+$\langle2\rangle7$.
+\step{2}{10} $Gh\in V_2'$ and $\ii Gh\in V_2'$ for all $h\in H$.
+\pf Let $d\in\cmt{N}$ be self-adjoint. For self-adjoint $b\in N$,
+$\RePart\ip{\ii qdy}{by}=\ImPart\ip{qdy}{by}=\ImPart\ip{dy}{qby}=\ImPart\ip{dy}{by}=0$ by (R). So $\ii qdy\in V_2$, and $F(\ii qdy)=0$ by $\langle2\rangle9$. By
+$\langle2\rangle1$ and $\langle2\rangle2$, $0=\ip{F(\ii qdy)}{h}=\ip{Gh}{\ii qdy}=\ii\ip{qGh}{dy}=\ii\ip{Gh}{dy}$. So $\ip{Gh}{dy}=0$ and
+$\ip{\ii Gh}{dy}=0$. And $qGh=Gh$ by $\langle2\rangle2$.
+\step{2}{11} $Gh=0$ for all $h\in H$.
+\pf By $\langle2\rangle10$ and $\langle2\rangle4$, $FGh\in V_1$ and $-\ii FGh=F(\ii Gh)\in V_1$. For self-adjoint $a\in M$ this gives $\RePart\ip{FGh}{ax}=0$ and
+$\ImPart\ip{FGh}{ax}=\RePart\ip{\ii FGh}{ax}=-\RePart\ip{-\ii FGh}{ax}=0$. By linearity $\ip{FGh}{ax}=0$ for all $a\in M$. As $pFGh=FGh$ by $\langle2\rangle2$, $FGh$ is
+in the closure of $\{ax : a\in M\}$ and orthogonal to it, so $FGh=0$. By $\langle2\rangle1$ with $k=Gh$, $\norm{Gh}^2=\ip{Gh}{Gh}=\ip{F(Gh)}{h}=0$.
+\qedstep{2}
+\pf $\ip{\zeta}{h\otimes k}=\ip{Gh}{k}=0$ for all $h\in H$ and $k\in K$ by $\langle2\rangle1$ and $\langle2\rangle11$. The span of the elementary tensors is dense
+\dref{hilbert-tensor}, so $\zeta=0$.
+
+\step{1}{6} Let $S\in\cmt{(\VNTensor{\cmt{M}}{\cmt{N}})}$ and $T\in\cmt{(\VNTensor{M}{N})}$ be self-adjoint, $x\in H$, $y\in K$ and $\omega=x\otimes y$. Then
+$\ImPart\ip{T\omega}{S\omega}=0$.
+\pf $T$ commutes with $a\otimes b$ for all $a\in M$, $b\in N$, and $S$ with $c\otimes d$ for all $c\in\cmt{M}$, $d\in\cmt{N}$, because these are products of
+generators. In particular $SP=PS$, as $p\in\cmt{M}$ and $q\in\cmt{N}$ by $\langle1\rangle4$. Also $P\omega=px\otimes qy=\omega$. Let
+$X=\{ax\otimes by : a\in M,\ b\in N\text{ self-adjoint}\}$ and $Y=\{cx\otimes dy : c\in\cmt{M},\ d\in\cmt{N}\text{ self-adjoint}\}$.
+\step{2}{1} The hypotheses (i), (ii) and (iii) of $\langle1\rangle1$ hold for $L=\HTensor{H}{K}$, $P$, $X$ and $Y$.
+\pf (i) $P(ax\otimes by)=pax\otimes qby=ax\otimes by$ by $\langle1\rangle4$. (ii) $\ip{cx\otimes dy}{ax\otimes by}=\ip{cx}{ax}\ip{dy}{by}$, a product of two real
+numbers by (R). (iii) is $\langle1\rangle5$.
+\step{2}{2} $\eta=\ii PT\omega$ has $P\eta=\eta$ and $\RePart\ip{\eta}{v}=0$ for all $v\in X$.
+\pf Let $v=ax\otimes by=(a\otimes b)\omega$. By $\langle2\rangle1$(i), $\RePart\ip{\ii PT\omega}{v}=\ImPart\ip{PT\omega}{v}=\ImPart\ip{T\omega}{Pv}
+=\ImPart\ip{T\omega}{(a\otimes b)\omega}$, which is $0$ by (R), since $T$ and $a\otimes b$ are commuting self-adjoint operators.
+\step{2}{3} $\theta=S\omega$ has $P\theta=\theta$ and $\ImPart\ip{\theta}{w}=0$ for all $w\in Y$.
+\pf $PS\omega=SP\omega=S\omega$. For $w=(c\otimes d)\omega$, $\ip{S\omega}{(c\otimes d)\omega}$ is real by (R), since $S$ and $c\otimes d$ are commuting self-adjoint
+operators.
+\qedstep{2}
+\pf By $\langle1\rangle1$, $0=\RePart\ip{\ii PT\omega}{S\omega}=\ImPart\ip{PT\omega}{S\omega}=\ImPart\ip{T\omega}{PS\omega}=\ImPart\ip{T\omega}{S\omega}$.
+
+\step{1}{7} $ST=TS$ for all $S\in\cmt{(\VNTensor{\cmt{M}}{\cmt{N}})}$ and $T\in\cmt{(\VNTensor{M}{N})}$.
+\pf Let $D=ST-TS\in\BH{\HTensor{H}{K}}$.
+\step{2}{1} $\ip{x\otimes y}{D(x\otimes y)}=0$ for all $x\in H$ and $y\in K$.
+\pf For self-adjoint $S$ and $T$ and $\omega=x\otimes y$ the left side is
+$\ip{S\omega}{T\omega}-\ip{T\omega}{S\omega}=-2\ii\ImPart\ip{T\omega}{S\omega}=0$ by $\langle1\rangle6$. In general $S=S_1+\ii S_2$ and $T=T_1+\ii T_2$ with self-adjoint $S_j$
+and $T_j$ in the same von Neumann algebras, and $ST-TS$ is complex linear in $S$ and in $T$.
+\step{2}{2} Let $L$ be a complex vector space and $\beta\colon L\times L\to\CC$ conjugate linear in the first and linear in the second variable, with $\beta(u,u)=0$ for
+all $u$. Then $\beta=0$.
+\pf $\beta(u+v,u+v)=0$ gives $\beta(u,v)+\beta(v,u)=0$. With $\ii v$ for $v$ this is $\ii\beta(u,v)-\ii\beta(v,u)=0$. So $\beta(u,v)=\beta(v,u)=-\beta(u,v)$.
+\step{2}{3} $\ip{x\otimes y}{D(x'\otimes y')}=0$ for all $x,x'\in H$ and $y,y'\in K$.
+\pf For fixed $y$, $\langle2\rangle1$ and $\langle2\rangle2$ for $\beta(x,x')=\ip{x\otimes y}{D(x'\otimes y)}$ give $\ip{x\otimes y}{D(x'\otimes y)}=0$ for all $x,x',y$. Then for
+fixed $x,x'$ apply $\langle2\rangle2$ to $\beta(y,y')=\ip{x\otimes y}{D(x'\otimes y')}$.
+\qedstep{2}
+\pf The span of the elementary tensors is dense \dref{hilbert-tensor} and $D$ is bounded, so $D=0$ by $\langle2\rangle3$.
+
+\step{1}{8} $\VNTensor{\cmt{M}}{\cmt{N}}\subseteq\cmt{(\VNTensor{M}{N})}$.
+\pf Each of $c\otimes\one$, $c\in\cmt{M}$, and $\one\otimes d$, $d\in\cmt{N}$, commutes with each of $a\otimes\one$, $a\in M$, and $\one\otimes b$, $b\in N$. So the
+generators of $\VNTensor{\cmt{M}}{\cmt{N}}$ lie in the commutant $Z$ of the generators of $\VNTensor{M}{N}$. As the commutant reverses inclusions,
+$\VNTensor{\cmt{M}}{\cmt{N}}\subseteq\cmt{(\cmt{Z})}$, and $\cmt{(\cmt{Z})}$ is the commutant of $\cmt{Z}=\VNTensor{M}{N}$ \dref{von-neumann-tensor-product}.
+
+\step{1}{9} \textbf{main}: $\cmt{(\VNTensor{M}{N})}=\VNTensor{\cmt{M}}{\cmt{N}}$.
+\pf Let $T\in\cmt{(\VNTensor{M}{N})}$. By $\langle1\rangle7$ it commutes with every $S\in\cmt{(\VNTensor{\cmt{M}}{\cmt{N}})}$, so it is in the bicommutant of the von Neumann
+algebra $\VNTensor{\cmt{M}}{\cmt{N}}$, which is this algebra \dref{von-neumann-algebra}. The other inclusion is $\langle1\rangle8$.
+
+\step{1}{10} \textbf{net}: every net on the circle has tensor commutation at every proper arc.
+\pf Let $A$ be a net on the circle \dref{circle-net} and $J$ a proper arc. By \dref{circle-net-tomita-at-middle} the claim is
+$\cmt{(\VNTensor{M}{M})}=\VNTensor{\cmt{M}}{\cmt{M}}$ for the von Neumann algebra $M=A(\NetArcCompl{J})$ \dref{complementary-circle-arc}. This is $\langle1\rangle9$ with
+$N=M$ and $K=H$.
+
+\qedstep{1}
+\pf $\langle1\rangle9$ and $\langle1\rangle10$. The spaces $H$ and $K$ may be zero and the vectors $x$ and $y$ may be zero, in which case $p$ or $q$ is $0$: no step divides by a
+norm or chooses a nonzero vector.
+\end{proof}
+
+\begin{remark}
+\emph{Why no cyclic vectors.} \mref{real-commutant-criterion.local} holds for every vector, so the proof needs no reduction to corners on smaller Hilbert
+spaces: only the projections $p\in\cmt{M}$ and $q\in\cmt{N}$ on the given spaces occur.
+
+\emph{Step} $\langle1\rangle3$ is elementary on purpose, so that the module needs no further input. With the functional calculus of Mathlib there is a shorter way: $A^2v=-\ii A(\ii Av)\in V$ for
+$v\in V$, and $A$, the positive square root of $A^2$, is a norm limit of polynomials in $A^2$ with real coefficients and without constant term. The declarations are
+\texttt{CFC.sqrt\_mul\_self}, \texttt{CFC.sqrt\_eq\_real\_sqrt} and \texttt{cfc$_{\texttt{n}}$\_mem\_elemental} over the real numbers.
+\end{remark}
