@@ -91,6 +91,7 @@ import CftAnyons.Defs.LatticeArc
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LatticeSchedule
+import CftAnyons.Defs.LatticeClauses
 import CftAnyons.Defs.LatticeVacuumModel
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LiftedMobius

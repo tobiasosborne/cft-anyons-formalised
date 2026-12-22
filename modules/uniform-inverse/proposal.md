@@ -23,7 +23,7 @@ its inputs. The fields `spatial` and `tomita` are gone: `split` and `implementer
 | `circle-net-consequences` | `inner`, `irreducible` | Strong additivity and rotations give inner continuity. Haag duality and the spatial split give irreducibility. |
 | `uniform-inverse` | `main`, `chiral_and_full` | `code` and `full` with the code replaced by `IsRationalVacuumNet`. One output for the two cases, so that they have the same dual of the site; in the chiral case the dynamics is the rotation group. |
 
-All statements quantify over **every** unit site. L48 (`induced-site`) and the site `1 ⊕ 1` are instances. On `1 ⊕ 1` the rings do not see the category, so for that site the
+All statements quantify over **every** unit site. L48 (`induced-site`) and the site `1 ⊕ 1` are instances. On every site the Hamiltonians use only copies of the unit and identities. On `1 ⊕ 1` the rings do not see the category either, so for that site the
 statement is not about `𝒞`; the docstrings say so.
 
 ## 2. The interface for the cyclic vector code

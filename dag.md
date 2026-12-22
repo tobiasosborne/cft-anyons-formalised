@@ -321,7 +321,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ultralocal-implementers](modules/ultralocal-implementers/module.toml) | The ultralocal net has projectively continuous local implementers of the diffeomorphisms | L94 | arc-projection-rules, diffeo-unitaries, exponential-algebra-rules, exponential-vectors | none | accepted |
 | [ultralocal-example](modules/ultralocal-example/module.toml) | A rational vacuum net with a cyclic vector code on an infinite-dimensional space | L94 | arc-projection-rules, circle-net-consequences, exponential-algebra-rules, exponential-vectors, rigidity-from-charge-cancellation, rotation-heat, spatial-split-from-split-property, type-one-rigidity, ultralocal-code, ultralocal-implementers, ultralocal-net-exists | none | accepted |
 | [uniform-inverse-of-code](modules/uniform-inverse-of-code/module.toml) | The common vacuum theorem for nets with a cyclic vector code | L94 | circle-net-consequences, cylinder-generation, finite-spin-tower-exists, lattice-vacuum-limit | none | verified |
-| [uniform-inverse](modules/uniform-inverse/module.toml) | The common vacuum theorem for rational vacuum nets | L94 | circle-net-consequences, cyclic-vector-code-exists, cylinder-generation, heat-separability, rigidity-from-charge-cancellation, spatial-split-from-split-property, uniform-inverse-of-code | none | verified |
+| [uniform-inverse](modules/uniform-inverse/module.toml) | The common vacuum theorem for rational vacuum nets | L94 | circle-net-consequences, cyclic-vector-code-exists, cylinder-generation, heat-separability, lattice-realisation-clauses, rigidity-from-charge-cancellation, spatial-split-from-split-property, uniform-inverse-of-code | none | verified |
 | [wedge-pairs](modules/wedge-pairs/module.toml) | Adjacent pairs move through a wedge without a sign | W42 | none | mathlib-exterior-square-zero | verified |
 
 ```mermaid
@@ -1266,6 +1266,7 @@ graph BT
   cyclic-vector-code-exists --> uniform-inverse
   cylinder-generation --> uniform-inverse
   heat-separability --> uniform-inverse
+  lattice-realisation-clauses --> uniform-inverse
   rigidity-from-charge-cancellation --> uniform-inverse
   spatial-split-from-split-property --> uniform-inverse
   uniform-inverse-of-code --> uniform-inverse
