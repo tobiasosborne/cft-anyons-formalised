@@ -98,6 +98,7 @@ import CftAnyons.Defs.NetDynamics
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
+import CftAnyons.Defs.PastedRepresentation
 import CftAnyons.Defs.PeriodicBank
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PlaneWaveTower
