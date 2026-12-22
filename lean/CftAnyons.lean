@@ -217,6 +217,7 @@ import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.KaplanskyDensity
 import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.LaurentPolynomialEval
+import CftAnyons.ForMathlib.LinearFractional
 import CftAnyons.ForMathlib.LoewnerForm
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
@@ -224,9 +225,11 @@ import CftAnyons.ForMathlib.MomentInterpolation
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpBlochTransform
 import CftAnyons.ForMathlib.LpFiniteCoordinates
+import CftAnyons.ForMathlib.LpIndicatorCLM
 import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
+import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
@@ -497,6 +500,7 @@ import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FiniteSpinTowerExists
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
