@@ -214,7 +214,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [trace-gap-stability](modules/trace-gap-stability/module.toml) | Three traces within a common bulk factor of free values with a purity margin give a simple ground level, a gap and bounded sector bottoms | PR111 | purity-gap, trace-margins | none | verified (Lamport review waived) |
 | [parity-sector-gap](modules/parity-sector-gap/module.toml) | Traces of a pair of seams with parity give a simple ground vector in the unit puncture, a joint gap and bounded bottoms, for operators | PR111 | trace-gap-stability | mathlib-selfadjoint-eigenbasis, mathlib-trace-orthonormal-basis, mathlib-trace-mul-comm, mathlib-parseval | verified |
 | [short-arc-extension](modules/short-arc-extension/module.toml) | A local representation on short arcs extends uniquely to all proper arcs | L38 | arc-generation, arc-lifts, circle-fragmentation, normal-extension | none | open |
-| [pasted-representation](modules/pasted-representation/module.toml) | The pasted representation of a net along one fixed partition of the circle | L38 | arc-generation, arc-lifts, short-arc-extension | none | open |
+| [pasted-representation](modules/pasted-representation/module.toml) | The pasted representation of a net along one fixed partition of the circle | L38 | arc-generation, short-arc-extension | none | open |
 | [poisson-tail](modules/poisson-tail/module.toml) | The Poisson failure probabilities and the comparison errors are summable | L39 | none | none | verified (Lamport review waived) |
 | [program-polar-step](modules/program-polar-step/module.toml) | The last polar step: a low band of a perturbed program is close to the exact label inclusion | L57 | polar-isometry | mathlib-selfadjoint-eigenbasis | verified |
 | [range-central-charge](modules/range-central-charge/module.toml) | Commutator range one forces zero central charge; range two fixes the second-neighbour moment | R3 | none | none | verified |
@@ -835,7 +835,6 @@ graph BT
   circle-fragmentation --> short-arc-extension
   normal-extension --> short-arc-extension
   arc-generation --> pasted-representation
-  arc-lifts --> pasted-representation
   short-arc-extension --> pasted-representation
   polar-isometry --> program-polar-step
   plane-waves --> ratio-bank-unitary
