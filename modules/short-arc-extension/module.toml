@@ -1,0 +1,164 @@
+id = "short-arc-extension"
+title = "A local representation on short arcs extends uniquely to all proper arcs"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ShortArcExtension"
+prover = ""
+reviewer = "Claude Opus 5.6 (audits/2026-12-22-pasted-representation.md)"
+notes = '''L38 §3, formula (3), as a general theorem on nets: no tensor powers. Advisor's ruling (2026-12-22): audits/2026-12-22-pasted-representation.md
+counts as the one review; its author proved `extension` (from the two outputs of circle-fragmentation), `commute`, `covariant` and
+`line` in Lean. `covariant_symm` and `line_intertwiner` were added after it and are compared closely in the statement check.
+Independence of (3) from the choices is arc-generation.short. The source's "commutation otherwise" must refer to the short arc that
+contains the support, not to the support. `line` gives the single map that single-cell-transport and circle-net-local-rigidity take.
+`line_intertwiner` is the return from the line to the circle in L76 §3 and the only output with inner continuity. (D1)-(D3) are
+hypotheses on the supplied net that no truth in the database concludes.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "short-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''CircleNet.IsStronglyAdditive.eqOn_of_finite'''
+
+[[input]]
+kind = "module"
+name = "short"
+ref = "arc-generation.short"
+type = '''CircleNet.IsStronglyAdditive.eqOn_of_short'''
+
+[[input]]
+kind = "module"
+name = "fragmentation"
+ref = "circle-fragmentation.fragmentation"
+type = '''exists_circleDiffeo_fragmentation'''
+
+[[input]]
+kind = "module"
+name = "shrink"
+ref = "circle-fragmentation.shrink"
+type = '''exists_circleDiffeo_shrink'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''ProperArc.exists_eq_ofTurnIoo'''
+
+[[input]]
+kind = "module"
+name = "agree"
+ref = "normal-extension.agree"
+type = '''eqOn_of_eqOn_generating'''
+
+[[output]]
+name = "extension"
+type = '''(hA : A.IsStronglyAdditive)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    {δ : ℝ} (hδ : 0 < δ) {π₀ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h₀ : A.IsLocallyNormalFamily {I | I.IsShorterThan δ} π₀)
+    (hloc : ∀ I J : ProperArc, I.IsShorterThan δ → J.IsShorterThan δ →
+      Disjoint (I : Set (OnePoint ℝ)) J →
+        ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras J, Commute (π₀ I a) (π₀ J b)) :
+    ∃ π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K), A.IsLocallyNormalFamily univ π ∧
+      ∀ I : ProperArc, I.IsShorterThan δ → EqOn (π I) (π₀ I) (A.algebras I)'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive} with projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}, $\delta>0$, and let $\pi^0$ be a locally normal family for $A$ on the arcs shorter than $\delta$ \dref{locally-normal-family}, \dref{short-arc}, such that $\pi^0_I(a)$ and $\pi^0_J(b)$ commute for disjoint $I,J$ shorter than $\delta$, $a\in A(I)$, $b\in A(J)$. Then there is a locally normal family $\pi$ for $A$ on all proper arcs with $\pi_I=\pi^0_I$ on $A(I)$ for every $I$ shorter than $\delta$.'''
+lean = "CftAnyons.CircleNet.exists_extension_of_short"
+
+[[output]]
+name = "commute"
+type = '''(hA : A.IsStronglyAdditive)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (h : A.IsLocallyNormalFamily univ π)
+    {I J : ProperArc} (hd : Disjoint (I : Set (OnePoint ℝ)) J) :
+    ∀ a ∈ A.algebras I, ∀ b ∈ A.algebras J, Commute (π I a) (π J b)'''
+statement = '''Let $A$ be strongly additive and $\pi$ a locally normal family for $A$ on all proper arcs. If $I,J$ are disjoint proper arcs, $a\in A(I)$ and $b\in A(J)$, then $\pi_I(a)$ and $\pi_J(b)$ commute.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.commute"
+
+[[output]]
+name = "covariant"
+type = '''(hA : A.IsStronglyAdditive)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (h : A.IsLocallyNormalFamily univ π)
+    (g : circleDiffeoGroup) (J : ProperArc)
+    (hg : closure {p | g.val p ≠ p} ⊆ (J : Set (OnePoint ℝ))) (I : ProperArc) :
+    ∀ a ∈ A.algebras I, π J (U g) * π I a * star (π J (U g)) =
+      π (I.map g.val) ((U g : H →L[ℂ] H) * a * star (U g : H →L[ℂ] H))'''
+statement = '''Let $A$ be strongly additive with projective local implementers $U$ of $\CircDiff$ and $\pi$ a locally normal family for $A$ on all proper arcs. Let $g\in\CircDiff$ \dref{circle-diffeo-group}, $J$ a proper arc that contains the closure of $\{p : gp\ne p\}$, $I$ a proper arc and $a\in A(I)$. Then $\pi_J(U(g))\,\pi_I(a)\,\pi_J(U(g))^{*}=\pi_{gI}(U(g)aU(g)^{*})$ \dref{proper-arc-image}.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.covariant"
+
+[[output]]
+name = "covariant_symm"
+type = '''(hA : A.IsStronglyAdditive)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (h : A.IsLocallyNormalFamily univ π)
+    (g : circleDiffeoGroup) (J : ProperArc)
+    (hg : closure {p | g.val p ≠ p} ⊆ (J : Set (OnePoint ℝ))) (I : ProperArc) :
+    ∀ a ∈ A.algebras I, star (π J (U g)) * π I a * π J (U g) =
+      π (I.map g⁻¹.val) (star (U g : H →L[ℂ] H) * a * (U g : H →L[ℂ] H))'''
+statement = '''In the situation of \texttt{covariant}, $\pi_J(U(g))^{*}\,\pi_I(a)\,\pi_J(U(g))=\pi_{g^{-1}I}(U(g)^{*}aU(g))$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.covariant_symm"
+
+[[output]]
+name = "line"
+type = '''{π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h : A.IsLocallyNormalFamily {I | I.IsBounded} π) :
+    ∃ lam : (H →L[ℂ] H) → (K →L[ℂ] K), A.IsLocallyNormalRep {I | I.IsBounded} lam ∧
+      ∀ I : ProperArc, I.IsBounded → EqOn lam (π I) (A.algebras I)'''
+statement = '''Let $\pi$ be a locally normal family for a net $A$ on the bounded arcs \dref{bounded-arc}. Then there is a locally normal representation $\lambda$ of $A$ on the bounded arcs \dref{locally-normal-representation} with $\lambda=\pi_I$ on $A(I)$ for every bounded arc $I$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.exists_line"
+
+[[output]]
+name = "line_intertwiner"
+type = '''(hA : A.IsStronglyAdditive)
+    (hc : A.IsInnerContinuous) {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h : A.IsLocallyNormalFamily univ π) (S : H →L[ℂ] K)
+    (hS : ∀ I : ProperArc, I.IsBounded → ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a) :
+    ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a'''
+statement = '''Let $A$ be strongly additive and inner continuous \dref{circle-net-inner-continuous}, $\pi$ a locally normal family for $A$ on all proper arcs, on $K$, and $S\colon H\to K$ bounded linear with $\pi_I(a)S=Sa$ for every bounded arc $I$ and $a\in A(I)$. Then $\pi_I(a)S=Sa$ for every proper arc $I$ and $a\in A(I)$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.intertwiner_of_line"
