@@ -194,7 +194,8 @@ private theorem continuous_RR (z : H ⊗̂ H) :
     ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span HilbertTensor.dense_span_tmul
       zero_le_two (Filter.Eventually.of_forall fun x ↦ ?_) ?_ z
   · linarith [norm_sub_le (HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H))
-      (HilbertTensor.map (R x₀ : H →L[ℂ] H) (R x₀ : H →L[ℂ] H)), norm_RR_le x, norm_RR_le x₀]
+      (HilbertTensor.map (R x₀ : H →L[ℂ] H) (R x₀ : H →L[ℂ] H)),
+      norm_RR_le (R := R) x, norm_RR_le (R := R) x₀]
   · rintro _ ⟨a, b, rfl⟩
     simp only [HilbertTensor.map_tmul]
     exact (((HilbertTensor.tmul (E := H) (F := H)).continuous.comp (hR.continuous a)).clm_apply

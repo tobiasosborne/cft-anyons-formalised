@@ -219,7 +219,8 @@ theorem fillSlots_succAbove (k : Fin (n + 1)) (ω : H) (hω : ‖ω‖ = 1) :
 `module: tensor-slot-extension.fill_power` -/
 theorem map_fillSlots {m : ℕ} (f : Fin m ↪ Fin n) {ω : H} (hω : ‖ω‖ = 1) {a : H →L[ℂ] H}
     (ha : a ω = ω) : map n a ∘L (fillSlots f ω hω).toContinuousLinearMap =
-      (fillSlots f ω hω).toContinuousLinearMap ∘L map m a := ext_ptmul fun v ↦ by
+      (fillSlots f ω hω).toContinuousLinearMap ∘L map m a := by
+  refine ext_ptmul fun v ↦ ?_
   change map n a (fillSlots f ω hω (ptmul v)) = fillSlots f ω hω (map m a (ptmul v))
   rw [fillSlots_ptmul, map_ptmul, map_ptmul, fillSlots_ptmul]
   congr 1
