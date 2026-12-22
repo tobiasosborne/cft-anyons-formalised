@@ -271,6 +271,7 @@ import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometryBlockExp
+import CftAnyons.ForMathlib.IsometryCoding
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryConjugation
 import CftAnyons.ForMathlib.IteratedDeriv
@@ -334,6 +335,7 @@ import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StrongDensity
 import CftAnyons.ForMathlib.StrongFunctionalCalculus
+import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.StronglyMeasurableOperator
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorProductDensity
@@ -345,6 +347,7 @@ import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.VonNeumannAlgebra
+import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
 import CftAnyons.ForMathlib.VonNeumannAlgebraMap
 import CftAnyons.ForMathlib.WedgeRouting
 import CftAnyons.ForMathlib.WeightedChangeOfVariables
@@ -672,6 +675,7 @@ import CftAnyons.Results.Nets.BinSupportOfCommuting
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.DiffeoUnitaries
+import CftAnyons.Results.Nets.ExpectationBasis
 import CftAnyons.Results.Nets.ExponentialAlgebraRules
 import CftAnyons.Results.Nets.ExponentialAlgebraRules.TensorCommutant
 import CftAnyons.Results.Nets.ExponentialCells

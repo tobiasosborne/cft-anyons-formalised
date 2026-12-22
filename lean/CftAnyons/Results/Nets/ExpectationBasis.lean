@@ -6,13 +6,14 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.FiniteIndex
+import CftAnyons.ForMathlib.IsometryCoding
 import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.VonNeumannAlgebra
+import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.InnerProductSpace.StarOrder
-import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
@@ -24,10 +25,10 @@ isometries with orthogonal ranges. A basis `m` gives the canonical endomorphism 
 is unique up to a unitary of `N`, and if the relative commutant is trivial then `E` is the only
 normal conditional expectation.
 
-For the existence we choose one element `a` of `M` such that `E(a* a)` is injective and every
-`x` in `M` is a strong limit of elements `a b`, `b ∈ N`, up to linear combinations. Then `m` is the
-isometric part in the polar decomposition `a = m h`, `h = E(a* a)^{1/2}`, for the `N`-valued inner
-product `E(x* y)`.
+For the existence we choose one element `a` of `M` such that `E(a* a)` is injective and `M` is the
+smallest right `N`-module that contains `a` and is closed under bounded strong limits. Then `m` is
+the isometric part in the polar decomposition `a = m h`, `h = E(a* a)^{1/2}`, for the `N`-valued
+inner product `E(x* y)`.
 -/
 
 @[expose] public section
@@ -235,15 +236,7 @@ private theorem exists_polar (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 
     rw [← div_eq_inv_mul, le_div_iff₀ (Real.sqrt_pos.2 hc), mul_comm]
     refine le_of_sq_le_sq ?_ (norm_nonneg _)
     rwa [mul_pow, Real.sq_sqrt hc.le]
-  let m : H →L[ℂ] H := (a : H →ₗ[ℂ] H).extendOfNorm (h : H →ₗ[ℂ] H)
-  have hmh : m * h = a := ContinuousLinearMap.ext fun ξ ↦
-    LinearMap.extendOfNorm_eq (f := (a : H →ₗ[ℂ] H)) (e := (h : H →ₗ[ℂ] H)) hdense
-      ⟨(√c)⁻¹, hbound⟩ ξ
-  have hmM : m ∈ M := by
-    rw [← M.commutant_commutant, VonNeumannAlgebra.mem_commutant_iff]
-    intro u hu
-    rw [VonNeumannAlgebra.mem_commutant_iff] at hu
-    exact cancel <| by rw [mul_assoc, hmh, mul_assoc, ← hu h hhM, ← mul_assoc, hmh, hu a ha]
+  obtain ⟨m, hmM, hmh⟩ := M.exists_mul_eq_of_norm_le ha hhM hdense hbound
   have hmm := mul_mem (star_mem hmM) hmM
   have hone : E (star m * m) = 1 := by
     have h₁ : h * E (star m * m) = h := cancel <| by
@@ -256,86 +249,52 @@ private theorem exists_polar (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 
   refine ⟨m, hmM, hone, ?_⟩
   rw [← hmh, ← mul_assoc (star m), hE.map_mul_right hmm hhN, hone, one_mul]
 
-/-- The projection of `N` onto the common kernel of the adjoints of a family in `N`. -/
-private theorem exists_projection {ι : Type*} {s : ι → H →L[ℂ] H} (hs : ∀ n, s n ∈ N) :
-    ∃ e ∈ N, star e = e ∧ e * e = e ∧ (∀ n, star (s n) * e = 0) ∧
-      ∀ ξ, (∀ n, star (s n) ξ = 0) → e ξ = ξ := by
-  let K : Submodule ℂ H := ⨅ n, (star (s n)).ker
-  have hKc : IsClosed (K : Set H) := by
-    rw [Submodule.coe_iInf]
-    exact isClosed_iInter fun n ↦ (star (s n)).isClosed_ker
-  have : CompleteSpace K := hKc.completeSpace_coe
-  have hK {ξ : H} : ξ ∈ K ↔ ∀ n, star (s n) ξ = 0 := by simp [K]
-  have he : IsStarProjection K.starProjection := isStarProjection_starProjection
-  refine ⟨K.starProjection, ?_, he.isSelfAdjoint.star_eq, he.isIdempotentElem.eq, fun n ↦ ?_,
-    fun ξ hξ ↦ Submodule.starProjection_eq_self_iff.2 (hK.2 hξ)⟩
-  · refine (VonNeumannAlgebra.IsStarProjection.mem_iff he N).2 fun y hy ↦ ?_
-    rw [Submodule.range_starProjection]
-    intro ξ hξ
-    refine hK.2 fun n ↦ ?_
-    have h := congr($((VonNeumannAlgebra.mem_commutant_iff.1 hy) _ (star_mem (hs n))) ξ)
-    simpa [hK.1 hξ n] using h
-  · ext ξ
-    exact hK.1 (Submodule.starProjection_apply_mem K ξ) n
+/-- If `E a` is diagonal with nonzero entries for the ranges of isometries `s n` in `N` and a
+complementary projection `e`, then `E(a* a)` is injective. -/
+private theorem injective_of_diagonal (hE : IsNormalExpectation N M E) {a e : H →L[ℂ] H}
+    {s : ℕ → H →L[ℂ] H} {d : ℕ → ℂ} (ha : a ∈ M)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) (he : IsStarProjection e)
+    (hes : ∀ n, e * s n = 0) (hse : ∀ ξ, (∀ n, star (s n) ξ = 0) → e ξ = ξ)
+    (hd : ∀ n, d n ≠ 0) (hae : E a * e = e) (has : ∀ n, E a * s n = d n • s n)
+    {ξ : H} (hξ : E (star a * a) ξ = 0) : ξ = 0 := by
+  have h₀ : E a ξ = 0 := by
+    have h := (le_def.1 (hE.star_mul_self_le ha)).re_inner_nonneg_left ξ
+    rw [sub_apply, hξ, zero_sub, inner_neg_left, mul_apply_eq_comp, star_eq_adjoint,
+      adjoint_inner_left, inner_self_eq_norm_sq_to_K] at h
+    have h' : ‖E a ξ‖ ^ 2 ≤ 0 := by simpa [← Complex.ofReal_pow] using h
+    exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h' (sq_nonneg _)))
+  have hse' (n : ℕ) : star (s n) * e = 0 := by
+    simpa [he.isSelfAdjoint.star_eq] using congr(star $(hes n))
+  have h₁ (n : ℕ) : star (s n) * E a = d n • star (s n) := by
+    refine sub_eq_zero.1 (eq_zero_of_mul_eq_zero_of_ker_star he.isSelfAdjoint hse (fun k ↦ ?_) ?_)
+    · rw [sub_mul, mul_assoc, has, mul_smul_comm, smul_mul_assoc, hss]
+      split_ifs with h
+      · rw [h, sub_self]
+      · rw [smul_zero, smul_zero, sub_self]
+    · rw [sub_mul, mul_assoc, hae, smul_mul_assoc, hse', smul_zero, sub_self]
+  have h₂ : e * E a = e := by
+    refine sub_eq_zero.1 (eq_zero_of_mul_eq_zero_of_ker_star he.isSelfAdjoint hse (fun k ↦ ?_) ?_)
+    · rw [sub_mul, mul_assoc, has, mul_smul_comm, hes, smul_zero, sub_self]
+    · rw [sub_mul, mul_assoc, hae, sub_self]
+  have h₃ : e ξ = ξ := hse ξ fun n ↦ by
+    have h : d n • star (s n) ξ = 0 := by
+      rw [← smul_apply, ← h₁, mul_apply_eq_comp, h₀, _root_.map_zero]
+    exact (smul_eq_zero.1 h).resolve_left (hd n)
+  rw [← h₃, ← h₂, mul_apply_eq_comp, h₀, _root_.map_zero]
 
-/-- An operator that annihilates the ranges of a family and the common kernel of the adjoints
-vanishes. -/
-private theorem eq_zero_of_mul_eq_zero {ι : Type*} {s : ι → H →L[ℂ] H} {e x : H →L[ℂ] H}
-    (he : star e = e) (hse : ∀ ξ, (∀ n, star (s n) ξ = 0) → e ξ = ξ) (hxs : ∀ n, x * s n = 0)
-    (hxe : x * e = 0) : x = 0 := by
-  refine star_eq_zero.1 (ContinuousLinearMap.ext fun ξ ↦ ?_)
-  have h₁ : e * star x = 0 := by simpa [he] using congr(star $hxe)
-  have h₂ (n : ι) : star (s n) * star x = 0 := by simpa using congr(star $(hxs n))
-  rw [← hse (star x ξ) fun n ↦ congr($(h₂ n) ξ)]
-  exact congr($h₁ ξ)
-
-private theorem norm_le_one {s : H →L[ℂ] H} (hs : star s * s = 1) : ‖s‖ ≤ 1 := by
-  refine le_of_sq_le_sq ?_ zero_le_one
-  rw [sq, ← CStarRing.norm_star_mul_self, hs, one_pow]
-  exact norm_id_le
-
-private theorem norm_add_smul_le {u s : H →L[ℂ] H} (hu : ‖u‖ ≤ 1) (hs : star s * s = 1) (n : ℕ) :
-    ‖u + (1 / 2 : ℂ) ^ n • s‖ ≤ 2 := by
-  have h : ‖(1 / 2 : ℂ) ^ n‖ ≤ 1 := by
-    rw [norm_pow]
-    exact pow_le_one₀ (norm_nonneg _) (by norm_num)
-  calc _ ≤ ‖u‖ + ‖(1 / 2 : ℂ) ^ n‖ * ‖s‖ := (norm_add_le _ _).trans_eq (by rw [norm_smul])
-    _ ≤ 1 + 1 * 1 := by gcongr; exact norm_le_one hs
-    _ = 2 := by norm_num
-
-/-- A bounded sequence `u` in `M` can be coded in one element `a` of `M`: from `a` and the
-isometries `s n` one recovers each `u n` up to a small multiple of `s n`. -/
-private theorem exists_generator {s u : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ M)
-    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) (huM : ∀ n, u n ∈ M)
-    (hu : ∀ n, ‖u n‖ ≤ 1) {e : H →L[ℂ] H} (heM : e ∈ M) (hee : e * e = e)
-    (hes : ∀ n, star (s n) * e = 0) (he : star e = e) :
-    ∃ a ∈ M, a * e = e ∧
-      ∀ n, a * s n = (1 / 2 : ℂ) ^ n • (u n + (1 / 2 : ℂ) ^ n • s n) := by
-  let f (n : ℕ) : H →L[ℂ] H := (1 / 2 : ℂ) ^ n • ((u n + (1 / 2 : ℂ) ^ n • s n) * star (s n))
-  have hsmul (z : ℂ) {x : H →L[ℂ] H} (hx : x ∈ M) : z • x ∈ M := M.toStarSubalgebra.smul_mem hx z
-  have hfM (n : ℕ) : f n ∈ M :=
-    hsmul _ (mul_mem (add_mem (huM n) (hsmul _ (hs n))) (star_mem (hs n)))
-  have hf : Summable f := by
-    refine .of_norm_bounded (summable_geometric_two.mul_right 2) fun n ↦ ?_
-    have hsn : star (s n) * s n = 1 := by simp [hss]
-    rw [norm_smul, show ‖(1 / 2 : ℂ) ^ n‖ = (1 / 2) ^ n by simp]
-    gcongr
-    refine (norm_mul_le _ _).trans ?_
-    rw [norm_star]
-    exact (mul_le_mul (norm_add_smul_le (hu n) hsn n) (norm_le_one hsn) (norm_nonneg _)
-      zero_le_two).trans_eq (mul_one 2)
-  refine ⟨∑' n, f n + e, add_mem ?_ heM, ?_, fun n ↦ ?_⟩
-  · exact M.isClosed.mem_of_tendsto hf.hasSum (.of_forall fun t ↦ sum_mem fun n _ ↦ hfM n)
-  · have h (n : ℕ) : f n * e = 0 := by rw [smul_mul_assoc, mul_assoc, hes, mul_zero, smul_zero]
-    rw [add_mul, ← hf.tsum_mul_right, hee, tsum_congr h, tsum_zero, zero_add]
-  · have h (k : ℕ) : f k * s n = if k = n then
-        (1 / 2 : ℂ) ^ n • (u n + (1 / 2 : ℂ) ^ n • s n) else 0 := by
-      rw [smul_mul_assoc, mul_assoc, hss]
-      split_ifs with hk
-      · rw [mul_one, hk]
-      · rw [mul_zero, smul_zero]
-    have hen : e * s n = 0 := by simpa [he] using congr(star $(hes n))
-    rw [add_mul, ← hf.tsum_mul_right, hen, add_zero, tsum_congr h, tsum_ite_eq]
+/-- The elements of `M` that `m` reproduces are closed under bounded strong limits. -/
+private theorem expand_of_tendsto (hE : IsNormalExpectation N M E) {m x : H →L[ℂ] H} (hm : m ∈ M)
+    {v : ℕ → H →L[ℂ] H} {r : ℝ} (hv : ∀ n, v n ∈ M ∧ ‖v n‖ ≤ r) (hx : x ∈ M ∧ ‖x‖ ≤ r)
+    (h : ∀ n, m * E (star m * v n) = v n) (hlim : ∀ ξ, Tendsto (fun n ↦ v n ξ) atTop (𝓝 (x ξ))) :
+    m * E (star m * x) = x := by
+  ext ξ
+  have hle {y : H →L[ℂ] H} (hy : y ∈ M ∧ ‖y‖ ≤ r) : star m * y ∈ M ∧ ‖star m * y‖ ≤ ‖star m‖ * r :=
+    ⟨mul_mem (star_mem hm) hy.1, (norm_mul_le _ _).trans (by gcongr; exact hy.2)⟩
+  have h₁ := hE.normal.tendsto_apply (l := atTop) (a := fun n ↦ star m * v n)
+    (.of_forall fun n ↦ hle (hv n)) (hle hx)
+    (fun η ↦ ((star m).continuous.tendsto _).comp (hlim η)) ξ
+  refine tendsto_nhds_unique (((m.continuous.tendsto _).comp h₁).congr fun n ↦ ?_) (hlim ξ)
+  exact congr($(h n) ξ)
 
 /-- An expectation of finite index on a separable space has a one-element basis if the subalgebra
 contains infinitely many isometries with orthogonal ranges. `module: expectation-basis.exists` -/
@@ -346,53 +305,35 @@ theorem exists_basis {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H
     (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
     ∃ m, IsExpectationBasis M E m := by
   have hsM n := hE.le (hs n)
-  have hsmul (z : ℂ) {x : H →L[ℂ] H} (hx : x ∈ M) : z • x ∈ M := M.toStarSubalgebra.smul_mem hx z
-  have hE₀ : E 0 = 0 := hE.of_mem 0 (zero_mem N)
-  -- a strongly dense sequence `u` in the unit ball of the kernel of `E`, with repetitions
-  let S : Set (H →L[ℂ] H) := {x | x ∈ M ∧ E x = 0 ∧ ‖x‖ ≤ 1}
+  have hs₁ n : ‖s n‖ ≤ 1 := norm_le_one_of_star_mul_self_eq_one (by simp [hss])
+  have hsmul (t : ℂ) {x : H →L[ℂ] H} (hx : x ∈ M) : t • x ∈ M := M.toStarSubalgebra.smul_mem hx t
+  -- a strongly dense sequence `u` in the unit ball of the kernel of `E`
+  let S : Set (H →L[ℂ] H) := {x | (x ∈ M ∧ ‖x‖ ≤ 1) ∧ E x = 0}
   obtain ⟨u, huS, hudense⟩ := exists_seq_forall_tendsto_apply (S := S) (r := 1)
-    ⟨0, zero_mem M, hE₀, by simp⟩ fun x hx ↦ hx.2.2
-  obtain ⟨e, heN, he, hee, hes, hse⟩ := exists_projection hs
-  obtain ⟨a, haM, hae, has⟩ := exists_generator (u := fun n ↦ u n.unpair.1) hsM hss
-    (fun n ↦ (huS _).1) (fun n ↦ (huS _).2.2) (hE.le heN) hee hes he
-  let z (n : ℕ) : H →L[ℂ] H := u n.unpair.1 + (1 / 2 : ℂ) ^ n • s n
-  have hzM (n : ℕ) : z n ∈ M := add_mem (huS _).1 (hsmul _ (hsM n))
-  have haz (n : ℕ) : a * ((2 : ℂ) ^ n • s n) = z n := by
-    rw [mul_smul_comm, has, smul_smul, ← mul_pow]
-    norm_num [z]
-  -- the value `E a` is injective, since it is diagonal for the ranges of the `s n` and `e`
+    ⟨0, ⟨zero_mem M, by simp⟩, hE.of_mem 0 (zero_mem N)⟩ fun x hx ↦ hx.1.2
+  -- the generator `a` codes each `u i` infinitely often, with ever smaller multiples of `s n`
+  let q (n : ℕ) : ℂ := (1 / 2 : ℂ) ^ n
+  have hq (n : ℕ) : q n ≠ 0 := pow_ne_zero n (by norm_num)
+  have hqn (n : ℕ) : ‖q n‖ = (1 / 2) ^ n := by simp [q]
+  let z (n : ℕ) : H →L[ℂ] H := u n.unpair.1 + q n • s n
+  have hz (n : ℕ) : z n ∈ M ∧ ‖z n‖ ≤ 1 + 1 * 1 := by
+    refine ⟨add_mem (huS _).1.1 (hsmul _ (hsM n)), (norm_add_le _ _).trans ?_⟩
+    rw [norm_smul, hqn]
+    gcongr
+    exacts [(huS _).1.2, pow_le_one₀ (by norm_num) (by norm_num), hs₁ n]
+  obtain ⟨e, heN, he, hes, hse⟩ := N.exists_isStarProjection_ker_star hs
+  obtain ⟨a, haM, hae, has⟩ := M.exists_mul_eq_smul hsM hss (fun n ↦ (hz n).1) (fun n ↦ (hz n).2)
+    (hE.le heN) he hes
   have hinj (ξ : H) (hξ : E (star a * a) ξ = 0) : ξ = 0 := by
-    have h₁ : E a ξ = 0 := by
-      have h := (le_def.1 (hE.star_mul_self_le haM)).re_inner_nonneg_left ξ
-      rw [sub_apply, hξ, zero_sub, inner_neg_left, mul_apply_eq_comp, star_eq_adjoint,
-        adjoint_inner_left, inner_self_eq_norm_sq_to_K] at h
-      have h' : ‖E a ξ‖ ^ 2 ≤ 0 := by simpa [← Complex.ofReal_pow] using h
-      exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h' (sq_nonneg _)))
-    have h₂ : E a * e = e := by rw [← hE.map_mul_right haM heN, hae, hE.of_mem e heN]
-    have h₃ (n : ℕ) : E a * s n = ((1 / 2 : ℂ) ^ n * (1 / 2 : ℂ) ^ n) • s n := by
-      rw [← hE.map_mul_right haM (hs n), has, hE.map_smul _ _ (hzM n),
-        hE.map_add _ (huS _).1 _ (hsmul _ (hsM n)), (huS _).2.1, zero_add,
+    refine hE.injective_of_diagonal (d := fun n ↦ q n * q n) haM hss he hes hse
+      (fun n ↦ mul_ne_zero (hq n) (hq n)) ?_ (fun n ↦ ?_) hξ
+    · rw [← hE.map_mul_right haM heN, hae, hE.of_mem e heN]
+    · rw [← hE.map_mul_right haM (hs n), has, hE.map_smul _ _ (hz n).1,
+        hE.map_add _ (huS _).1.1 _ (hsmul _ (hsM n)), (huS _).2, zero_add,
         hE.map_smul _ _ (hsM n), hE.of_mem _ (hs n), smul_smul]
-    have h₄ (n : ℕ) : star (s n) * E a = ((1 / 2 : ℂ) ^ n * (1 / 2 : ℂ) ^ n) • star (s n) := by
-      refine sub_eq_zero.1 (eq_zero_of_mul_eq_zero he hse (fun k ↦ ?_) ?_)
-      · rw [sub_mul, mul_assoc, h₃, mul_smul_comm, smul_mul_assoc, hss]
-        split_ifs with h
-        · rw [h, sub_self]
-        · rw [smul_zero, smul_zero, sub_self]
-      · rw [sub_mul, mul_assoc, h₂, smul_mul_assoc, hes, smul_zero, sub_self]
-    have h₅ : e * E a = e := by
-      have hes' (n : ℕ) : e * s n = 0 := by simpa [he] using congr(star $(hes n))
-      refine sub_eq_zero.1 (eq_zero_of_mul_eq_zero he hse (fun k ↦ ?_) ?_)
-      · rw [sub_mul, mul_assoc, h₃, mul_smul_comm, hes', smul_zero, sub_self]
-      · rw [sub_mul, mul_assoc, h₂, sub_self]
-    have h₆ : e ξ = ξ := hse ξ fun n ↦ by
-      have h : ((1 / 2 : ℂ) ^ n * (1 / 2 : ℂ) ^ n) • star (s n) ξ = 0 := by
-        rw [← smul_apply, ← h₄, mul_apply_eq_comp, h₁, _root_.map_zero]
-      exact (smul_eq_zero.1 h).resolve_left (by simp)
-    rw [← h₆, ← h₅, mul_apply_eq_comp, h₁, _root_.map_zero]
   obtain ⟨m, hmM, hmone, hma⟩ := hE.exists_polar hc hb haM hinj
   refine ⟨m, hmM, hmone, ?_⟩
-  -- the set of `x` in `M` that `m` reproduces is a right `N`-module, closed in the strong topology
+  -- the set of `x` in `M` that `m` reproduces is a right `N`-module, closed under strong limits
   have hms := star_mem hmM
   have hmul {x b : H →L[ℂ] H} (hx : x ∈ M) (h : m * E (star m * x) = x) (hbN : b ∈ N) :
       m * E (star m * (x * b)) = x * b := by
@@ -401,43 +342,28 @@ theorem exists_basis {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H
       m * E (star m * (x + t • y)) = m * E (star m * x) + t • (m * E (star m * y)) := by
     rw [mul_add, mul_smul_comm, hE.map_add _ (mul_mem hms hx) _ (hsmul t (mul_mem hms hy)),
       hE.map_smul t _ (mul_mem hms hy), mul_add, mul_smul_comm]
-  have hclosed {v : ℕ → H →L[ℂ] H} {x : H →L[ℂ] H} (hv : ∀ n, v n ∈ M) (hv₂ : ∀ n, ‖v n‖ ≤ 2)
-      (hx : x ∈ M) (hx₂ : ‖x‖ ≤ 2) (h : ∀ n, m * E (star m * v n) = v n)
-      (hlim : ∀ ξ, Tendsto (fun n ↦ v n ξ) atTop (𝓝 (x ξ))) : m * E (star m * x) = x := by
-    ext ξ
-    have hle {y : H →L[ℂ] H} (hy : ‖y‖ ≤ 2) : ‖star m * y‖ ≤ ‖star m‖ * 2 :=
-      (norm_mul_le _ _).trans (by gcongr)
-    have h₁ := hE.normal.tendsto_apply (l := atTop) (a := fun n ↦ star m * v n)
-      (.of_forall fun n ↦ ⟨mul_mem hms (hv n), hle (hv₂ n)⟩) ⟨mul_mem hms hx, hle hx₂⟩
-      (fun η ↦ ((star m).continuous.tendsto _).comp (hlim η)) ξ
-    refine tendsto_nhds_unique (((m.continuous.tendsto _).comp h₁).congr fun n ↦ ?_) (hlim ξ)
-    exact congr($(h n) ξ)
-  have hz (n : ℕ) : m * E (star m * z n) = z n := by
-    rw [← haz]
+  have hzP (n : ℕ) : m * E (star m * z n) = z n := by
+    have h : a * ((q n)⁻¹ • s n) = z n := by rw [mul_smul_comm, has, inv_smul_smul₀ (hq n)]
+    rw [← h]
     exact hmul haM hma (N.toStarSubalgebra.smul_mem (hs n) _)
-  have hsn (n : ℕ) : star (s n) * s n = 1 := by simp [hss]
   have hu (i : ℕ) : m * E (star m * u i) = u i := by
-    refine hclosed (v := fun n ↦ z (Nat.pair i n)) (fun n ↦ hzM _)
-      (fun n ↦ norm_add_smul_le (huS _).2.2 (hsn _) _) (huS i).1
-      ((huS i).2.2.trans one_le_two) (fun n ↦ hz _) fun ξ ↦ ?_
-    have h₀ : Tendsto (fun n ↦ ((1 / 2 : ℂ) ^ Nat.pair i n • s (Nat.pair i n)) ξ) atTop (𝓝 0) := by
-      refine squeeze_zero_norm (a := fun n ↦ (1 / 2 : ℝ) ^ n * ‖ξ‖) (fun n ↦ ?_) ?_
-      · rw [smul_apply, norm_smul, norm_pow]
-        refine mul_le_mul ?_ (((s _).le_of_opNorm_le (norm_le_one (hsn _)) ξ).trans_eq
-          (one_mul _)) (norm_nonneg _) (by positivity)
-        rw [show ‖(1 / 2 : ℂ)‖ = 1 / 2 by simp]
-        exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.right_le_pair i n)
+    refine hE.expand_of_tendsto hmM (v := fun n ↦ z (Nat.pair i n)) (fun n ↦ hz _)
+      ⟨(huS i).1.1, (huS i).1.2.trans (by norm_num)⟩ (fun n ↦ hzP _) fun ξ ↦ ?_
+    have h₀ : Tendsto (fun n ↦ (q (Nat.pair i n) • s (Nat.pair i n)) ξ) atTop (𝓝 0) := by
+      refine squeeze_zero_norm (a := fun n ↦ (1 / 2 : ℝ) ^ n * (1 * ‖ξ‖)) (fun n ↦ ?_) ?_
+      · rw [smul_apply, norm_smul, hqn]
+        exact mul_le_mul (pow_le_pow_of_le_one (by norm_num) (by norm_num) (Nat.right_le_pair i n))
+          ((s _).le_of_opNorm_le (hs₁ _) ξ) (norm_nonneg _) (by positivity)
       · simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num)
-          (by norm_num)).mul_const ‖ξ‖
+          (by norm_num)).mul_const (1 * ‖ξ‖)
     simpa [z] using h₀.const_add (u i ξ)
   have hsP (n : ℕ) : m * E (star m * s n) = s n := by
-    have h := hz n
-    rw [hlin _ (huS _).1 (hsM n), hu] at h
-    exact smul_right_injective _ (pow_ne_zero n (by norm_num : (1 / 2 : ℂ) ≠ 0))
-      (add_left_cancel h)
+    have h := hzP n
+    rw [hlin _ (huS _).1.1 (hsM n), hu] at h
+    exact smul_right_injective _ (hq n) (add_left_cancel h)
   have h1 : m * E (star m * 1) = 1 := by
     rw [mul_one]
-    refine sub_eq_zero.1 (eq_zero_of_mul_eq_zero he hse (fun n ↦ ?_) ?_)
+    refine sub_eq_zero.1 (eq_zero_of_mul_eq_zero_of_ker_star he.isSelfAdjoint hse (fun n ↦ ?_) ?_)
     · rw [sub_mul, mul_assoc, ← hE.map_mul_right hms (hs n), hsP, one_mul, sub_self]
     · have h := hmul haM hma heN
       rw [hae] at h
@@ -446,8 +372,8 @@ theorem exists_basis {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H
     simpa using hmul (one_mem M) h1 hbN
   have hker {x : H →L[ℂ] H} (hx : x ∈ S) : m * E (star m * x) = x := by
     obtain ⟨φ, hφ⟩ := hudense x hx
-    exact hclosed (fun n ↦ (huS (φ n)).1) (fun n ↦ (huS _).2.2.trans one_le_two) hx.1
-      (hx.2.2.trans one_le_two) (fun n ↦ hu _) hφ
+    exact hE.expand_of_tendsto hmM (fun n ↦ (huS (φ n)).1) hx.1 (fun n ↦ hu _) hφ
+  -- decompose `x` into `E x` and an element of the kernel of `E`
   intro x hx
   have hEx := hE.mem x hx
   have hy : x - E x ∈ M := sub_mem hx (hE.le hEx)
@@ -455,11 +381,11 @@ theorem exists_basis {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H
   let t : ℂ := (‖x - E x‖ + 1 : ℝ)
   have ht : t ≠ 0 := Complex.ofReal_ne_zero.2 hr.ne'
   have hyS : t⁻¹ • (x - E x) ∈ S := by
-    refine ⟨hsmul _ hy, ?_, ?_⟩
-    · rw [hE.map_smul _ _ hy, hE.map_sub hx (hE.le hEx), hE.of_mem _ hEx, sub_self, smul_zero]
+    refine ⟨⟨hsmul _ hy, ?_⟩, ?_⟩
     · rw [norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hr.le, inv_mul_le_one₀ hr]
       linarith
+    · rw [hE.map_smul _ _ hy, hE.map_sub hx (hE.le hEx), hE.of_mem _ hEx, sub_self, smul_zero]
   have hsum : x = E x + t • t⁻¹ • (x - E x) := by rw [smul_inv_smul₀ ht, add_sub_cancel]
-  rw [hsum, hlin t (hE.le hEx) hyS.1, hker hyS, hN hEx]
+  rw [hsum, hlin t (hE.le hEx) hyS.1.1, hker hyS, hN hEx]
 
 end CftAnyons.IsNormalExpectation
