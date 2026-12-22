@@ -7,6 +7,8 @@ module
 
 public import CftAnyons.Defs.CellArc
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import CftAnyons.ForMathlib.CircleLiftHomeomorph
+import CftAnyons.ForMathlib.PeriodicHomeomorph
 
 /-! # Orientation-preserving smooth diffeomorphisms of the circle
 
@@ -61,6 +63,19 @@ theorem mem_circleDiffeoGroup_of_lift {g : OnePoint ℝ ≃ₜ OnePoint ℝ} (f 
     (hper : ∀ t, f (t + 1) = f t + 1)
     (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t)) : g ∈ circleDiffeoGroup :=
   ⟨f, hmono, hf, hf', hper, hg⟩
+
+/-- A smooth map of the line with positive derivative that commutes with the shift by one is the
+lift of a circle diffeomorphism. `db: circle-diffeo-group` -/
+theorem exists_circleDiffeo_of_deriv_pos {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
+    (hadd : ∀ t, f (t + 1) = f t + 1) (hpos : ∀ t, 0 < deriv f t) :
+    ∃ h : circleDiffeoGroup, ∀ t, h.val (circleTurnPoint t) = circleTurnPoint (f t) := by
+  obtain ⟨e, rfl, hm, hsymm, -⟩ := exists_homeomorph_of_deriv_pos_of_add_one hf hadd hpos
+  obtain ⟨g, hg⟩ := Circle.exists_homeomorph_of_add_one e hadd
+  have hG (t : ℝ) : ((netCayley.trans g).trans netCayley.symm) (circleTurnPoint t) =
+      circleTurnPoint (e t) := by
+    change netCayley.symm (g (netCayley (netCayley.symm _))) = netCayley.symm _
+    rw [netCayley.apply_symm_apply, hg]
+  exact ⟨⟨_, mem_circleDiffeoGroup_of_lift e hm hf hsymm hadd hG⟩, hG⟩
 
 /-- The neutral diffeomorphism fixes every point. `db: circle-diffeo-group` -/
 @[simp]
