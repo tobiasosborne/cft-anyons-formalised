@@ -1,0 +1,56 @@
+id = "collar-arithmetic"
+title = "Turn arithmetic of the angular collars"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "01007d699a051fbd313054afd1d48e416300137d73260c91a11f55fe84cb5e3f"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
+lean_module = "CftAnyons.Results.Fusion.CollarArithmetic"
+prover = "GPT-6.2 Sol"
+notes = '''The elementary half of L41 §4: the turn endpoints of a run enlarged by d child groups at each end, the outward rounding of an interval to the parent grid, and the sum of the allowances over the later stages. Split from angular-collars so that these outputs do not wait for the support statement. Turns are measured from the same origin at both stages, increasing with the cell index. In rounding, d = depth · (width − 1) with natural subtraction and the allowance per end is c/n with c = 1 + d/2, including the rounding; the source constants 16 and 14 give 105/n, within its 120/n. The source bounds the total future collar by 240/n_k for its 120; tail gives 2c/n_k for every c ≥ 0. After the first rounding the nested child grid makes further rounding unnecessary, and the sum also covers rounding at every stage.'''
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[output]]
+name = "arc"
+type = '''∀ (n s M k d : ℕ) [NeZero M] (j : ℤ), M = 2 * n * s → 0 < k →
+  ∀ (hpos : 0 < s * (2 * k + 2 * d)) (hL : s * (2 * k + 2 * d) < M),
+    (cellArc M (s * (2 * k + 2 * d)) (((s : ℤ) * (2 * j - (d : ℤ)) : ℤ) : ZMod M) hpos hL : Set (OnePoint ℝ)) =
+      circleTurnPoint '' Set.Ioo ((j : ℝ) / n - (d : ℝ) / (2 * n)) (((j : ℝ) + k) / n + (d : ℝ) / (2 * n))'''
+statement = '''On a ring of $M=2ns$ sites, grouped into $2n$ children of $s$ sites, take the run of $s(2k+2d)<M$ sites from $s(2j-d)$, that is, the children of the parents $j,\dots,j+k-1$ and $d$ more children at each end. Its open cell arc is $\TurnArc{j/n-d/(2n)}{(j+k)/n+d/(2n)}$.'''
+lean = "CftAnyons.cellArc_collar"
+
+[[output]]
+name = "rounding"
+type = '''∀ (n depth width : ℕ), 0 < n → ∀ (a b : ℝ), a < b →
+  let l := ⌊(n : ℝ) * a⌋
+  let r := ⌈(n : ℝ) * b⌉
+  let d := depth * (width - 1)
+  let c : ℝ := 1 + (d : ℝ) / 2
+  l < r ∧ (l : ℝ) / n ≤ a ∧ b ≤ (r : ℝ) / n ∧
+    a - c / n ≤ (l : ℝ) / n - (d : ℝ) / (2 * n) ∧
+    (r : ℝ) / n + (d : ℝ) / (2 * n) ≤ b + c / n'''
+statement = '''For $n>0$ and real lifts $a<b$, round outward to parent grid endpoints $l/n,r/n$, where $l=\lfloor na\rfloor$ and $r=\lceil nb\rceil$. For the natural product $d=\mathrm{depth}\,(\mathrm{width}-1)$, the endpoints after adding $d$ child groups per end lie between $a-c/n$ and $b+c/n$, with $c=1+d/2$.'''
+lean = "CftAnyons.angularCollar_rounding"
+
+[[output]]
+name = "tail"
+type = '''∀ (n : ℕ → ℕ), (∀ k, 0 < n k) → (∀ k, n (k + 1) = 2 * n k) →
+  ∀ (c : ℝ), 0 ≤ c → ∀ k : ℕ,
+    HasSum (fun j : ℕ ↦ c / (n (k + j) : ℝ)) (2 * c / (n k : ℝ)) ∧
+      ∀ m : ℕ, (∑ j ∈ Finset.range m, c / (n (k + j) : ℝ)) ≤ 2 * c / (n k : ℝ)'''
+statement = '''If $n_k>0$ and $n_{k+1}=2n_k$, for each $c\ge0$ the future allowances $c/n_{k+j}$ sum to $2c/n_k$ and each finite partial sum is at most that value.'''
+lean = "CftAnyons.angularCollar_tail"

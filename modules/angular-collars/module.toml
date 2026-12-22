@@ -7,7 +7,7 @@ rows = ["L41"]
 source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.AngularCollars"
-notes = '''L41 §4 and its review, using the periodic bank of §3 and W18 items 5 and 7. Coordinates are turns from the same origin at both stages, increasing with cell index. A parent has t microscopic sites and a child has s; a parent pair therefore has 2s sites. The periodic bank mask retains the first t sites in each pair. The initial pair gates preserve whole parent windows; depth counts only the subsequent disjoint layers. Gate width counts child groups and each gate starts on their grid. Later layers are listed in application order, with the rightmost layer product applied first. Gates in a layer commute. Pair gates may be listed in any order supplied by the circuit, and the support conclusion holds even if a pair is used more than once. Positive run lengths are used for open arcs. Starts use integer lifts and are reduced modulo the microscopic ring size for the cyclic arc algebras. The enlarged run must still be proper. Width minus one uses natural subtraction, so width zero permits only empty layers. Rounding is outward on the parent grid. The allowance is (1 + depth · (width − 1) / 2) / n per end, including rounding, and with the source constants 16 and 14 this is 105 / n, within 120 / n. After the initial rounding the nested child grid makes further rounding unnecessary; the summed bound also permits charging for it at every step. No refinement-step declaration is needed. Status: interface and paper proof drafted by a Sol design worker (2026-12-21), not yet checked by the orchestrator and not reviewed. Proposed database entry, not accepted: ArcUnitaryLayers (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M s depth width : ℕ) [NeZero M] (layers : List (List (ℕ × ℕ × naturalFamilyAlgebra C Y M))) : Prop, packaging the layer hypotheses of support; the outputs state those hypotheses explicitly and do not use it.'''
+notes = '''L41 §4 and its review, using the periodic bank of §3 and W18 items 5 and 7. The turn endpoints of the enlarged run, the outward rounding and the sum over the stages are in collar-arithmetic. A parent has t microscopic sites and a child has s; a parent pair of children therefore has 2s sites. The periodic bank mask retains the first t sites in each pair. The initial pair gates preserve whole parent windows; depth counts only the subsequent disjoint layers. The hypotheses on the layers are those of bin-circuit and bin-gate for a ring of m = 2n children: start in ZMod m, size at most width, runs disjoint on the child grid, and the product G is written in the form of bin-circuit-operator. A gate may have size zero, as in bin-gate; its algebra consists of the scalars and it never meets the window. A gate with s · size > M is excluded by the last hypothesis on a gate; a consumer obtains s · size ≤ M from the properness of the enlarged run as soon as there is a layer. Pair gates may be listed in any order, and the conclusion holds even if a pair is used more than once. Starts of windows use integer lifts and are reduced modulo the microscopic ring size. The enlarged run must still be proper. Width minus one uses natural subtraction, so width zero permits only scalar gates. The conclusion iterates: s is the parent size t of the next stage, and the enlarged run consists of 2k + 2d parents of that stage from the lift 2j − d. The allowance per end is d/(2n) = depth · (width − 1)/(2n) turns, which with the source constants 16 and 14 is 104/n as in the review (the source writes 16 · 14/(2n)). Drafted by a GPT-6.2 Sol design worker (2026-12-21); interface checked against the source and revised by the orchestrator (2026-12-22).'''
 
 [[input]]
 kind = "module"
@@ -92,15 +92,15 @@ ref = "unitary"
 
 [[input]]
 kind = "definition"
-ref = "cell-arc"
+ref = "bin-circuit"
 
 [[input]]
 kind = "definition"
-ref = "turn-arc"
+ref = "bin-gate"
 
 [[input]]
 kind = "definition"
-ref = "circle-turn-point"
+ref = "bin-circuit-operator"
 
 [[input]]
 kind = "definition"
@@ -138,8 +138,8 @@ ref = "standard-puncture"
 name = "support"
 type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1]
     [IsStandard D.obj.1 D'.obj.1], IsCentralPairing D D' →
-  ∀ (n t s N M K : ℕ) [NeZero N] [NeZero M],
-    0 < t → t ≤ 2 * s → N = n * t → M = 2 * n * s →
+  ∀ (n m t s N M K : ℕ) [NeZero m] [NeZero N] [NeZero M],
+    0 < t → t ≤ 2 * s → m = 2 * n → N = n * t → M = m * s →
   ∀ (w : List Bool),
     w = (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten →
   ∀ (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K),
@@ -153,52 +153,23 @@ type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.
       bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
         block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
           (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
-  ∀ (depth width k : ℕ) (j : ℤ) (hk : 0 < k),
+  ∀ (depth width k : ℕ) (j : ℤ), 0 < k →
     let d := depth * (width - 1)
     let L := s * (2 * k + 2 * d)
-    let i := ((s : ℤ) * (2 * j - (d : ℤ)) : ZMod M)
-    ∀ (hL : L < M) (hLpos : 0 < L) (hold : t * k + (N - t * k) = N)
-      (hpairs : 2 * s + (M - 2 * s) = M)
-      (pairs : List (ℕ × B)) (layers : List (List (ℕ × ℕ × B))),
+    ∀ (hL : L < M) (hold : t * k + (N - t * k) = N) (hpairs : 2 * s + (M - 2 * s) = M)
+      (pairs : List (ℕ × B)) (layers : List (List (ZMod m × ℕ × B))),
       (∀ p ∈ pairs, p.2 ∈ unitary B ∧
         p.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 hpairs ((2 * s * p.1 : ℕ) : ZMod M)) →
       layers.length ≤ depth →
-      (∀ E ∈ layers, E.Pairwise (fun p q ↦
-        Disjoint (cyclicArc M (s * p.2.1) ((s * p.1 : ℕ) : ZMod M))
-          (cyclicArc M (s * q.2.1) ((s * q.1 : ℕ) : ZMod M)))) →
-      (∀ E ∈ layers, ∀ p ∈ E, 0 < p.2.1 ∧ p.2.1 ≤ width ∧ p.2.2 ∈ unitary B ∧
-        ∃ h : s * p.2.1 + (M - s * p.2.1) = M,
-          p.2.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 h ((s * p.1 : ℕ) : ZMod M)) →
-      let G := (layers.reverse.map (fun E ↦ (E.map (fun p ↦ p.2.2)).prod)).prod *
+      (∀ E ∈ layers, E.Pairwise (fun g g' ↦
+        Disjoint (cyclicArc m g.2.1 g.1) (cyclicArc m g'.2.1 g'.1))) →
+      (∀ E ∈ layers, ∀ g ∈ E, g.2.1 ≤ width ∧ g.2.2 ∈ unitary B ∧
+        ∃ h : s * g.2.1 + (M - s * g.2.1) = M,
+          g.2.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 h ((s * g.1.val : ℕ) : ZMod M)) →
+      let G := (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod *
         (pairs.map Prod.snd).prod
-      (∀ A ∈ arcSubalgebra D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod N),
+      ∀ A ∈ arcSubalgebra D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod N),
         G * ι A * star G ∈ arcSubalgebra D.obj.1 D'.obj.1
-          (Nat.add_sub_of_le hL.le) i) ∧
-      (cellArc M L i hLpos hL : Set (OnePoint ℝ)) =
-        circleTurnPoint '' Set.Ioo
-          ((j : ℝ) / n - (d : ℝ) / (2 * n))
-          (((j : ℝ) + k) / n + (d : ℝ) / (2 * n))'''
-statement = '''Let the old ring consist of $n$ parents of $t>0$ sites each, and the new ring consist of $2n$ children of $s$ sites each, with $t\le 2s$. Let $\iota$ be the bank embedding for the repeated mask retaining the first $t$ sites of every pair. Take a nonempty run of $k$ parents from the integer lift $j$. First apply a product of unitaries supported on whole child pairs. Then apply at most $\mathrm{depth}$ layers of unitaries supported on pairwise disjoint nonempty runs of at most $\mathrm{width}$ children per layer, each run aligned on the child grid. Put $d=\mathrm{depth}\,(\mathrm{width}-1)$, with natural subtraction. If the run obtained by adding $d$ children at each end is proper, conjugation of the bank image by the circuit product sends the old run algebra into that enlarged run algebra. Its open cell arc is $\TurnArc{j/n-d/(2n)}{(j+k)/n+d/(2n)}$.'''
+          (Nat.add_sub_of_le hL.le) (((s : ℤ) * (2 * j - (d : ℤ)) : ℤ) : ZMod M)'''
+statement = '''Let the old ring consist of $n$ parents of $t>0$ sites each, and the new ring consist of $2n$ children of $s$ sites each, with $t\le 2s$. Let $\iota$ be the bank embedding for the repeated mask retaining the first $t$ sites of every pair of children. Take a nonempty run of $k$ parents from the integer lift $j$. First apply a product of unitaries supported on whole child pairs. Then apply at most $\mathrm{depth}$ layers, each a product of unitaries in the algebras of pairwise disjoint runs of at most $\mathrm{width}$ children. Put $d=\mathrm{depth}\,(\mathrm{width}-1)$, with natural subtraction. If the run obtained from the $2k$ children of the $k$ parents by adding $d$ children at each end is proper, conjugation of the bank image by the circuit product sends the algebra of the old run into the algebra of that enlarged run.'''
 lean = "CategoryTheory.Center.bankCircuit_angularCollar"
-
-[[output]]
-name = "rounding"
-type = '''∀ (n depth width : ℕ), 0 < n → ∀ (a b : ℝ), a < b →
-  let l := ⌊(n : ℝ) * a⌋
-  let r := ⌈(n : ℝ) * b⌉
-  let d := depth * (width - 1)
-  let c : ℝ := 1 + (d : ℝ) / 2
-  l < r ∧ (l : ℝ) / n ≤ a ∧ b ≤ (r : ℝ) / n ∧
-    a - c / n ≤ (l : ℝ) / n - (d : ℝ) / (2 * n) ∧
-    (r : ℝ) / n + (d : ℝ) / (2 * n) ≤ b + c / n'''
-statement = '''For $n>0$ and real lifts $a<b$, round outward to parent grid endpoints $l/n,r/n$, where $l=\lfloor na\rfloor$ and $r=\lceil nb\rceil$. For the natural product $d=\mathrm{depth}\,(\mathrm{width}-1)$, the endpoints after adding $d$ child groups per end lie between $a-c/n$ and $b+c/n$, with $c=1+d/2$.'''
-lean = "CftAnyons.angularCollar_rounding"
-
-[[output]]
-name = "tail"
-type = '''∀ (n : ℕ → ℕ), (∀ k, 0 < n k) → (∀ k, n (k + 1) = 2 * n k) →
-  ∀ (c : ℝ), 0 ≤ c → ∀ k : ℕ,
-    HasSum (fun j : ℕ ↦ c / (n (k + j) : ℝ)) (2 * c / (n k : ℝ)) ∧
-      ∀ m : ℕ, (∑ j ∈ Finset.range m, c / (n (k + j) : ℝ)) ≤ 2 * c / (n k : ℝ)'''
-statement = '''If $n_k>0$ and $n_{k+1}=2n_k$, for each $c\ge0$ the future allowances $c/n_{k+j}$ sum to $2c/n_k$ and each finite partial sum is at most that value.'''
-lean = "CftAnyons.angularCollar_tail"
