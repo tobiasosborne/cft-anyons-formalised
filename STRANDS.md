@@ -20,8 +20,8 @@ Rules for all strands.
   tranche and a number of worker slots, both named in its task, and it checks statements, merges and lands itself.
   This replaces the rule of two subagents for the whole project (2026-12-19) and the running without orchestrators.
 - **Quota (Tobias, 2026-12-22).** All subagents (orchestrators, provers, reviewers, Lean provers and auditors) are
-  Claude only — Claude Opus 5.6 — while Claude is behind its pace; read `python3 scripts/pace.py` before every
-  dispatch and do not go beyond pace. No Gemini, Codex (Sol, Astra), Muse or Fable subagents. Opus may review Opus,
+  Claude only — Claude Opus 5.6. Read `python3 scripts/pace.py` before every dispatch. Work up to pace; a small
+  overshoot is fine, stop only when well over pace (more than 3 points). No Gemini, Codex (Sol, Astra), Muse or Fable subagents. Opus may review Opus,
   because Lean is the final reviewer. Upstream draws on the same Claude quota.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
@@ -349,6 +349,11 @@ L38 §4 gates remain closed until step 3 is verified.
 - **Next.** The eleven modules, then `lattice-time-width` and `lattice-vacuum-limit`. In Layer B, `refinement-gates` (L38 §4) is
   open; step 4 (L39) stays closed.
 - **Stop.** Claude is 1.1 points under its weekly pace, so no new worker starts. Nothing is running and no branch waits for a merge.
+
+10:40: work resumes (Tobias: "please keep going. you only have to stop if way over pace"). Until the weekly reset at 17:00 the
+orchestrators work on while Claude is at most 3 points over its pace; finished work is landed by 16:30. Three tranches, Claude Opus 5.6
+only: bank, the eleven modules of `lattice-vector-tower` (3 workers); clock, `lattice-vacuum-limit`, `lattice-time-width` and a
+design note on the star (2 workers); nets, `refinement-gates`, `reference-vacuum-copy` and a design note for L39 (3 workers).
 
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
