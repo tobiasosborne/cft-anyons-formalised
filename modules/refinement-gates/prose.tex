@@ -1,0 +1,21 @@
+Write $l_j=x_j-r_j$ and $m_j=x_j+r_j$ for the ends of the middle of cut $j$, and $s_j=\NextCut{x}{j}-x_{j+1}$, which is $1$ for $j=n-1$ and $0$ otherwise \dref{next-cut}. We call $\TurnArc{l_i}{m_{i+1}+s_i}$ \dref{turn-arc} the enlarged cell $i$:
+the core of cell $i$ together with the middles on both sides of it. The hypotheses say that the middle of the new cut $y_i$ lies in the core of cell $i$, and that the enlarged cell lies between $y_i-1/8$ and $y_i+1/8$.
+
+\textbf{insert\_all.} The old slot $i$ becomes the slot $2i$ \dref{even-label}, and the slot $2i+1$ \dref{odd-label} is fresh. After $\SlotExt{e}{\cdot}$ \dref{tensor-slot-extension} the fresh slots do nothing. The gate
+$g_i=\PairPlace{2i}{2i+1}{\TransGate{S_i}{V_i}}$ distributes the algebra of the enlarged cell over the two slots. On this algebra $S_i$ is $a\mapsto a\otimes\one$, so \mref{transition-gate-rules.chart} gives
+$g_i\,\Place{2i}{a}=\PairPlace{2i}{2i+1}{(V_ia\adj{V_i})}\,g_i$. The other gates act on other pairs of slots and commute with both sides \mref{tensor-slot-extension.commute_pairs}. The enlarged cell lies in the window of radius $1/8$ around $y_i$, so
+\dref{circle-net-two-copy-transition} tells us what $V_ia\adj{V_i}$ is: $G$ leaves $\Place{2i}{a}$ alone if $a$ is localised to the left of $y_i-\rho_i$, and turns it into $\Place{2i+1}{a}$ if $a$ is localised to the right of $y_i+\rho_i$.
+
+In the cyclic order of $2n$ numbers the cut $x_i$ is followed by $y_i$, and $y_i$ by $\NextCut{x}{i}$, also at the seam. So the interleaved lists \dref{interleave} are circle cuts \dref{circle-cuts}, and the core of cell $i$ falls into two cores and the new middle.
+Let $\tilde\pi_I(a)=G\,\SlotExt{e}{\pi_I(a)}\,\adj{G}$. These maps form a locally normal family \dref{locally-normal-family}. On the core of the old cell $i$ we have $\pi_I(a)=\Place{i}{a}$, and the last paragraph gives the values $\Place{2i}{a}$, $\PairPlace{2i}{2i+1}{(V_ia\adj{V_i})}$
+and $\Place{2i+1}{a}$ on the left core, the new middle and the right core. On the middle of an old cut $i$ the value $\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$ first becomes $\PairPlace{2(i-1)}{2i}{(W_ia\adj{W_i})}$ \mref{tensor-slot-extension.pair}. The
+middle lies to the right of $y_{i-1}$ and to the left of $y_i$. So $G$ moves the leg in the slot $2(i-1)$ to the slot $2(i-1)+1$ and leaves the leg in the slot $2i$ alone. The result is the pair of slots just before and at the number $2i$, as
+\dref{pasted-representation} demands. The passage from the two legs to the whole of $\VNTensor{A(M)}{A(M)}$ \dref{von-neumann-tensor-product} uses the permutation that exchanges the two slots \mref{tensor-slot-extension.permute} and the commutation rule of
+\dref{tensor-pair-place}. Strong additivity is not needed.
+
+The product $G$ is unitary \mref{transition-gate-rules.products_unitary}. An enlarged cell has length at most $1/4$ and is longer than its gap. The gaps add up to $1$, so $n\ge5$.
+
+\textbf{family.} The vacuum is invariant under $R(u)$ \dref{circle-net-rotations}, so $F$ intertwines $\OpPow{R(u)}{n}$ and $\OpPow{R(u)}{2n}$ \mref{tensor-slot-extension.fill_power}. The gates satisfy $G(y+u)\OpPow{R(u)}{2n}=\OpPow{R(u)}{2n}G(y)$
+\mref{transition-gate-rules.products_covariant}. Together these are the first claim. The second is \mref{transition-gate-rules.products_continuous} with \mref{transition-gate-rules.continuous}.
+
+\textbf{intertwiner.} $\SlotExt{f}{\pi_I(a)}\SlotFill{f}{\omega}J=\SlotFill{f}{\omega}\pi_I(a)J=\SlotFill{f}{\omega}Ja$ by \mref{tensor-slot-extension.fill} and \dref{vacuum-intertwiner}.

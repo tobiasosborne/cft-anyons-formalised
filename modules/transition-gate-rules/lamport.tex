@@ -1,0 +1,116 @@
+\modulehead{transition-gate-rules}{Gates between two-copy transitions: composition, covariance and continuity}
+\begin{statement}
+\textbf{compose.} For unitaries $V,V',V''\colon H\to\HTensor{H}{H}$ \dref{hilbert-tensor},
+$\TransGate{V'}{V''}\TransGate{V}{V'}=\TransGate{V}{V''}$ \dref{transition-gate}.
+
+\textbf{chart.} For unitaries $V,V'\colon H\to\HTensor{H}{H}$ and every bounded $a$ on $H$,
+$\TransGate{V}{V'}\,Va\adj{V}=V'a\adj{V'}\,\TransGate{V}{V'}$ \dref{transition-gate}.
+
+\textbf{covariant.} Let $u$ be a unitary on $H$ and $V,V',V_u,V'_u\colon H\to\HTensor{H}{H}$ unitaries with
+$V_uu=(u\otimes u)V$ and $V'_uu=(u\otimes u)V'$ \dref{operator-tensor}. Then $\TransGate{V_u}{V'_u}(u\otimes
+u)=(u\otimes u)\TransGate{V}{V'}$ \dref{transition-gate}.
+
+\textbf{absorb\_family.} Let $A$ be a spatially split net on the circle \dref{circle-net-spatial-split} with a
+rotation group $R$ \dref{circle-net-rotations}. There are unitaries $S_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, such
+that $S_xa\adj{S_x}=a\otimes\one$ for $a\in A(\TurnArc{x-1/8}{x+1/8})$ \dref{turn-arc}, and $S_{x+u}R(u)=(R(u)\otimes
+R(u))S_x$ for all real $u,x$ \dref{operator-tensor}.
+
+\textbf{continuous.} Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations} and let
+$S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, be unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for
+$S'$. Then $(x,x')\mapsto\TransGate{S_x}{S'_{x'}}z$ \dref{transition-gate} is continuous on $\RR^2$ for every
+$z\in\HTensor{H}{H}$.
+
+\textbf{products\_unitary.} Let $p_i\ne q_i$ in $\upto{n}$ and $V_i,V'_i\colon H\to\HTensor{H}{H}$ unitaries for
+$i\in\iota$. For every finite list in $\iota$ the product, in the order of the list, of the operators
+$\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate} is unitary.
+
+\textbf{products\_covariant.} Let $p_i\ne q_i$ in $\upto{n}$ for $i\in\iota$, $u$ a unitary on $H$ and
+$V_i,V'_i,V_{u,i},V'_{u,i}\colon H\to\HTensor{H}{H}$ unitaries with $V_{u,i}u=(u\otimes u)V_i$ and
+$V'_{u,i}u=(u\otimes u)V'_i$. For a finite list in $\iota$ let $G$ and $G_u$ be the products, in the order of the
+list, of $\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ and of $\PairPlace{p_i}{q_i}{\TransGate{V_{u,i}}{V'_{u,i}}}$
+\dref{tensor-pair-place}, \dref{transition-gate}. Then $G_u\OpPow{u}{n}=\OpPow{u}{n}G$ \dref{operator-tensor-power}.
+
+\textbf{products\_continuous.} Let $p_i\ne q_i$ in $\upto{n}$ for $i\in\iota$, $X$ a topological space and
+$V_{s,i},V'_{s,i}\colon H\to\HTensor{H}{H}$ unitaries for $s\in X$ such that $s\mapsto\TransGate{V_{s,i}}{V'_{s,i}}z$
+\dref{transition-gate} is continuous for all $i$ and $z$. For every finite list in $\iota$ the product, in the order
+of the list, of the operators $\PairPlace{p_i}{q_i}{\TransGate{V_{s,i}}{V'_{s,i}}}$ \dref{tensor-pair-place} applied
+to a vector of $\HTensorPow{H}{n}$ is continuous in $s$.
+\end{statement}
+
+\begin{proof}
+For $x\in\RR$ let $R_2(x)=R(x)\otimes R(x)$ where a rotation group $R$ is given. By \dref{operator-tensor} the tensor product of operators is
+multiplicative and compatible with adjoints, so $u\otimes u$ is unitary for unitary $u$. By \dref{circle-net-rotations} $R(x)R(-x)=\one$, so
+$R_2(x)R_2(-x)=\one$, and $R(-x)=\adj{R(x)}$.
+
+\step{1}{1} \textbf{compose} holds, and $\TransGate{V}{V}=\one$.
+\pf $V''\adj{V'}V'\adj{V}=V''\adj{V}$ since $\adj{V'}V'=\one$, and $V\adj{V}=\one$ \dref{transition-gate}.
+
+\step{1}{2} \textbf{chart} holds.
+\pf $V'\adj{V}Va\adj{V}=V'a\adj{V}=V'a\adj{V'}V'\adj{V}$, since $\adj{V}V=\one=\adj{V'}V'$.
+
+\step{1}{3} \textbf{covariant} holds.
+\pf Let $z\in\HTensor{H}{H}$ and $\xi=\adj{V}z$, so $z=V\xi$. Then $(u\otimes u)z=V_uu\xi$, hence $V'_u\adj{V_u}(u\otimes u)z=V'_uu\xi=(u\otimes u)V'\xi=(u\otimes u)V'\adj{V}z$.
+
+\step{1}{4} \textbf{absorb\_family} holds.
+
+\step{2}{1} There is a unitary $S_0\colon H\to\HTensor{H}{H}$ with $S_0b\adj{S_0}=b\otimes\one$ for $b\in A(\TurnArc{-1/8}{1/8})$.
+\pf The closures of $\TurnArc{-1/8}{1/8}$ and $\TurnArc{1/4}{1/2}$ consist of the $\TurnPt{t}$ with $-1/8\le t\le1/8$ and with $1/4\le t\le1/2$ \dref{turn-arc}. They are
+disjoint, because all these $t$ lie in $[-1/8,7/8)$ and $t\mapsto\TurnPt{t}$ is injective there \dref{circle-turn-point}. So \dref{circle-net-spatial-split} gives a unitary $S_0$ with
+$S_0bc\adj{S_0}=b\otimes c$ for $b$ in the first and $c$ in the second algebra. Take $c=\one$, which lies in every algebra of the net \dref{circle-net}.
+
+\step{2}{2} Let $S_x=R_2(x)S_0R(-x)$. Then $S_{x+u}R(u)=R_2(u)S_x$ for all real $u,x$, and $S_x$ is unitary.
+\pf $R(-x-u)R(u)=R(-x)$ and $R_2(x+u)=R_2(u)R_2(x)$ by \dref{circle-net-rotations}. For $x=0$ the formula gives $S_0$ again, as $R(0)=\one$. $S_x$ is a product of
+unitaries.
+
+\step{2}{3} $S_xa\adj{S_x}=a\otimes\one$ for $a\in A(\TurnArc{x-1/8}{x+1/8})$.
+\pf The rotation by $x$ turns takes $\TurnArc{-1/8}{1/8}$ to $\TurnArc{x-1/8}{x+1/8}$ \dref{circle-turn-point}. So $a=R(x)b\adj{R(x)}$ with $b\in A(\TurnArc{-1/8}{1/8})$ by
+\dref{circle-net-rotations}. By $\langle2\rangle1$,
+$S_xa\adj{S_x}=R_2(x)S_0b\adj{S_0}\adj{R_2(x)}=R_2(x)(b\otimes\one)\adj{R_2(x)}=R(x)b\adj{R(x)}\otimes\one=a\otimes\one$.
+
+\qedstep{2}
+\pf $\langle2\rangle2$ and $\langle2\rangle3$ are the two claims.
+
+\step{1}{5} Let $X$ be a topological space, $T_s$, $s\in X$, operators of norm at most one between Hilbert spaces such that $s\mapsto T_s\zeta$ is continuous for every $\zeta$,
+and $s\mapsto v_s$ a continuous map into the domain. Then $s\mapsto T_sv_s$ is continuous.
+\pf $\norm{T_sv_s-T_tv_t}\le\norm{v_s-v_t}+\norm{T_sv_t-T_tv_t}$, and both terms tend to $0$ as $s\to t$.
+
+\step{1}{6} $x\mapsto R_2(x)z$ is continuous for every $z\in\HTensor{H}{H}$.
+\pf For $z=\xi\otimes\eta$ it is $R(x)\xi\otimes R(x)\eta$, which is continuous by \dref{circle-net-rotations}. So it is continuous for $z$ in the span of the elementary
+tensors, which is dense. As $\norm{R_2(x)}\le1$, the limit is uniform in $x$ when such $z$ approach a given vector.
+
+\step{1}{7} \textbf{continuous} holds.
+
+\step{2}{1} $S_x=R_2(x)S_0R(-x)$ and $\adj{S_x}=R(x)\adj{S_0}R_2(-x)$. The first formula holds for $S'$ too.
+\pf Put $0$ for $x$ and $x$ for $u$ in the hypothesis: $S_xR(x)=R_2(x)S_0$. Multiply by $R(-x)$ from the right. Take adjoints for the second formula.
+
+\step{2}{2} $x\mapsto S'_x\xi$ and $x\mapsto\adj{S_x}z$ are continuous for all $\xi$ and $z$.
+\pf By $\langle2\rangle1$ each is a product of operators of norm at most one, applied to a fixed vector, and each factor is strongly continuous in $x$ by \dref{circle-net-rotations}
+and $\langle1\rangle6$. Apply $\langle1\rangle5$ twice.
+
+\qedstep{2}
+\pf $\TransGate{S_x}{S'_{x'}}z=S'_{x'}\adj{S_x}z$. Apply $\langle1\rangle5$ on $X=\RR^2$ with $T_{(x,x')}=S'_{x'}$ and $v_{(x,x')}=\adj{S_x}z$, and use $\langle2\rangle2$.
+
+\step{1}{8} \textbf{products\_unitary} holds.
+\pf A gate is unitary and $T\mapsto\PairPlace{p_i}{q_i}{T}$ is a unital $*$-homomorphism \dref{tensor-pair-place}, so every factor is unitary. A product of unitaries is unitary, and the
+empty product is $\one$.
+
+\step{1}{9} \textbf{products\_covariant} holds.
+\pf By induction on the length of the list. The empty product is $\one$. The induction hypothesis moves $\OpPow{u}{n}$ to the left of all factors but the first. By $\langle1\rangle3$, $\TransGate{V_{u,i}}{V'_{u,i}}(u\otimes u)=(u\otimes u)\TransGate{V_i}{V'_i}$, so \mref{tensor-slot-extension.pair_power}
+moves $\OpPow{u}{n}$ to the left of the first factor, which turns from that of $G_u$ into that of $G$.
+
+\step{1}{10} \textbf{products\_continuous} holds.
+
+\step{2}{1} $s\mapsto\PairPlace{p_i}{q_i}{\TransGate{V_{s,i}}{V'_{s,i}}}w$ is continuous for every $i$ and $w\in\HTensorPow{H}{n}$.
+\pf $s\mapsto\TransGate{V_{s,i}}{V'_{s,i}}$ is strongly continuous by hypothesis and bounded by one, and $T\mapsto\PairPlace{p_i}{q_i}{T}$ is strongly continuous on bounded sets, since
+it is normal \dref{tensor-pair-place}.
+
+\qedstep{2}
+\pf By induction on the length of the list. The empty product gives a constant map. For the step use $\langle1\rangle5$ with $T_s$ the first factor, which has norm at most one and is strongly continuous
+by $\langle2\rangle1$, and $v_s$ the rest of the product applied to the vector.
+
+\qedstep{1}
+\pf The eight outputs are $\langle1\rangle1$ to $\langle1\rangle4$ and $\langle1\rangle7$ to $\langle1\rangle10$.
+\end{proof}
+\begin{remark}
+\textbf{compose} concerns gates at one cut. Nothing is claimed about products of passes over all cuts, nor about the commutation of gates that share a slot.
+\end{remark}

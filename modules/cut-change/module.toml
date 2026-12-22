@@ -1,0 +1,235 @@
+id = "cut-change"
+title = "Moving the cuts of a pasted representation"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "7945f6f20d6017db36a780c40dcf0b740159e13808b492284b7db59ae52030ba"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.CutChange"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, 8065411918063de6d8dd29dc031be05a4768ad8f"
+notes = '''L38 §4, change of radius. W'W* replaces gate (4) of L38 §4, not the argument of the source: no diffeomorphism, implementer or phase enters, and
+the cut may move inside its old middle (|x' − x| ≤ r − r', no middle grows). This is a new argument, so the review is not waived. In `change_all` the even labels act first, and the new data x', r', W'
+are prescribed. **Passes over all cuts do not compose**: the product of two passes is in general not the pass from the first to the last data,
+because an odd gate of the first pass stands before an even gate of the second. For a strongly additive net the last representation is determined on every A(I)
+by the last data x', r', W' (pasted-representation.unique), but an intertwiner carried along depends on the history. Only gates at one cut compose (transition-gate-rules.compose). Neighbouring gates need not commute.
+`change_all` holds for every n; that the gates of one round act on disjoint pairs needs n even (`round`), for odd n a third round is needed.
+Adding up the gaps gives n ≥ 9 in `change_all`. `change` alone gives n ≥ 3, which the proof uses. No non-trivial net is checked against all
+hypotheses; the example with 16 cuts of the trivial net is next to refinement-gates.insert_all.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''CircleNet.IsStronglyAdditive.eqOn_of_finite'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "tensor-slot-extension.commute_place"
+type = '''HilbertTensorPow.commute_place_placePair'''
+
+[[input]]
+kind = "module"
+name = "commute_pairs"
+ref = "tensor-slot-extension.commute_pairs"
+type = '''HilbertTensorPow.commute_placePair_placePair'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "transition-gate-rules.chart"
+type = '''transitionGate_mul_conj'''
+
+[[input]]
+kind = "module"
+name = "continuous"
+ref = "transition-gate-rules.continuous"
+type = '''continuous_transitionGate'''
+
+[[input]]
+kind = "module"
+name = "products_unitary"
+ref = "transition-gate-rules.products_unitary"
+type = '''prod_gates_mem_unitary'''
+
+[[input]]
+kind = "module"
+name = "products_covariant"
+ref = "transition-gate-rules.products_covariant"
+type = '''prod_gates_covariant'''
+
+[[input]]
+kind = "module"
+name = "products_continuous"
+ref = "transition-gate-rules.products_continuous"
+type = '''continuous_prod_gates'''
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[output]]
+name = "change"
+type = '''(hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (i : Fin n) (hi : i - 1 ≠ i) {x' r' : ℝ} (h₀ : 0 < r')
+    (h₁ : r' < 1 / 8) (hnl : x i - r i ≤ x' - r') (hnr : x' + r' ≤ x i + r i)
+    (hl : nextCut x (i - 1) - 1 / 8 ≤ x (i - 1) - r (i - 1))
+    (hl' : nextCut x (i - 1) + (x' - x i) - 1 / 8 ≤ x (i - 1) - r (i - 1))
+    (hr : nextCut x i + r (i + 1) ≤ x i + 1 / 8) (hr' : nextCut x i + r (i + 1) ≤ x' + 1 / 8)
+    {W' : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hW' : A.IsTwoCopyTransition x' r' h₀ h₁ W')
+    {G : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n}
+    (hG : G = placePair (i - 1) i hi (transitionGate (W i) W').val) :
+    A.IsPasted (Function.update x i x') (Function.update r i r') (Function.update W i W')
+      (fun I a ↦ G * π I a * star G)'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $x,r$ circle cuts \dref{circle-cuts}, $W_j$ two-copy transitions of $A$ at centre $x_j$ and radius $r_j$ \dref{circle-net-two-copy-transition} and $\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}. Let $i$ be a cut with $i-1\ne i$ (cyclically) and $W'$ a two-copy transition at centre $x'$ and radius $r'$, $0<r'<1/8$, with $x_i-r_i\le x'-r'$ and $x'+r'\le x_i+r_i$. Suppose $\NextCut{x}{i-1}+r_{i-1}\le x_{i-1}+1/8$, $\NextCut{x}{i-1}+(x'-x_i)+r_{i-1}\le x_{i-1}+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'+1/8$ \dref{next-cut}. With $G=\PairPlace{i-1}{i}{\TransGate{W_i}{W'}}$ \dref{tensor-pair-place}, \dref{transition-gate} the maps $a\mapsto G\pi_I(a)\adj{G}$ are a pasted representation for the data in which $x',r',W'$ replace $x_i,r_i,W_i$.'''
+lean = "CftAnyons.CircleNet.IsPasted.change"
+
+[[output]]
+name = "change_all"
+type = '''(hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) {x' r' : Fin n → ℝ} (h₀ : ∀ i, 0 < r' i) (h₁ : ∀ i, r' i < 1 / 8)
+    (hnl : ∀ i, x i - r i ≤ x' i - r' i) (hnr : ∀ i, x' i + r' i ≤ x i + r i)
+    (hl : ∀ i, nextCut x i + r i ≤ x i + 1 / 8) (hl' : ∀ i, nextCut x' i + r i ≤ x i + 1 / 8)
+    (hr : ∀ i, nextCut x i + r (i + 1) ≤ x i + 1 / 8)
+    (hr' : ∀ i, nextCut x i + r (i + 1) ≤ x' i + 1 / 8) {W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hW' : ∀ i, A.IsTwoCopyTransition (x' i) (r' i) (h₀ i) (h₁ i) (W' i))
+    (hi : ∀ i : Fin n, i - 1 ≠ i) {G : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n}
+    (hG : G = (((List.finRange n).filter fun i ↦ i.val % 2 = 1).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (W i) (W' i)).val).prod *
+        (((List.finRange n).filter fun i ↦ i.val % 2 = 0).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (W i) (W' i)).val).prod) :
+    9 ≤ n ∧ G ∈ unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) ∧
+      A.IsPasted x' r' W' (fun I a ↦ G * π I a * star G)'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $x,r$ circle cuts \dref{circle-cuts} with $n$ cuts, $i-1\ne i$ for all $i$, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}, $\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}, and $W'_i$ two-copy transitions at centre $x'_i$ and radius $r'_i$, $0<r'_i<1/8$. Suppose for all $i$ that $x_i-r_i\le x'_i-r'_i$, $x'_i+r'_i\le x_i+r_i$, $\NextCut{x}{i}+r_i\le x_i+1/8$, $\NextCut{{x'}}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$ \dref{next-cut}. Let $g_i=\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate} and $G=G_1G_0$, where $G_1$ is the product of the $g_i$ with $i$ odd and $G_0$ that with $i$ even, each in increasing order from left to right; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a pasted representation for the final data $x',r',W'$.'''
+lean = "CftAnyons.CircleNet.IsPasted.change_all"
+
+[[output]]
+name = "round"
+type = '''(hn : Even n) {i j : Fin n} (hij : i ≠ j) (hp : i.val % 2 = j.val % 2)
+    (hi : i - 1 ≠ i) (hj : j - 1 ≠ j) (S T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+    Commute (placePair (i - 1) i hi S) (placePair (j - 1) j hj T)'''
+statement = '''Let $n$ be even and $i\ne j$ in $\upto{n}$ of the same parity, with $i-1\ne i$ and $j-1\ne j$, taken modulo $n$. Then $\PairPlace{i-1}{i}{S}$ and $\PairPlace{j-1}{j}{T}$ commute for all bounded $S,T$ on $\HTensor{H}{H}$ \dref{tensor-pair-place}.'''
+lean = "CftAnyons.CircleNet.commute_round"
+
+[[output]]
+name = "family"
+type = '''{R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    {S S' : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS : ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
+    (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ))
+    (hi : ∀ i : Fin n, i - 1 ≠ i)
+    {G : (Fin n → ℝ) → (Fin n → ℝ) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hG : ∀ x x', G x x' = (((List.finRange n).filter fun i ↦ i.val % 2 = 1).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (S (x i)) (S' (x' i))).val).prod *
+        (((List.finRange n).filter fun i ↦ i.val % 2 = 0).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (S (x i)) (S' (x' i))).val).prod) :
+    (∀ u x x', G (fun i ↦ x i + u) (fun i ↦ x' i + u) * HilbertTensorPow.map n (R u : H →L[ℂ] H) =
+        HilbertTensorPow.map n (R u : H →L[ℂ] H) * G x x') ∧
+      ∀ z, Continuous fun p : (Fin n → ℝ) × (Fin n → ℝ) ↦ G p.1 p.2 z'''
+statement = '''Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations} and $S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$ \dref{operator-tensor}. Let $i-1\ne i$ for all $i\in\upto{n}$. For $x,x'\in\RR^n$ let $G(x,x')=G_1G_0$, where $G_1$ is the product of the $\PairPlace{i-1}{i}{\TransGate{S_{x_i}}{S'_{x'_i}}}$ \dref{tensor-pair-place}, \dref{transition-gate} with $i$ odd and $G_0$ that with $i$ even, each in increasing order from left to right. Then $G(x+u,x'+u)\OpPow{R(u)}{n}=\OpPow{R(u)}{n}G(x,x')$ \dref{operator-tensor-power} for all real $u$, added to every cut, and $(x,x')\mapsto G(x,x')z$ is continuous for every $z\in\HTensorPow{H}{n}$.'''
+lean = "CftAnyons.CircleNet.change_all_family"
+
+[[output]]
+name = "intertwiner"
+type = '''{A : CircleNet H}
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] {G : K →L[ℂ] K} (hG : G ∈ unitary (K →L[ℂ] K))
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {J : H →L[ℂ] K}
+    (hJ : A.IsVacuumIntertwiner π J) :
+    A.IsVacuumIntertwiner (fun I a ↦ G * π I a * star G) (G ∘L J)'''
+statement = '''Let $A$ be a net on the circle, $G$ a unitary on a Hilbert space $K$ and $J\colon H\to K$ a vacuum intertwiner of maps $\pi_I\colon\BH{H}\to\BH{K}$ \dref{vacuum-intertwiner}. Then $GJ$ is a vacuum intertwiner of $a\mapsto G\pi_I(a)\adj{G}$.'''
+lean = "CftAnyons.CircleNet.intertwiner_conj"

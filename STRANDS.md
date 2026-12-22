@@ -19,10 +19,12 @@ Rules for all strands.
 - **Waves of orchestrators (Tobias, 2026-12-21).** The advisor starts Opus orchestrators in waves. Each has one
   tranche and a number of worker slots, both named in its task, and it checks statements, merges and lands itself.
   This replaces the rule of two subagents for the whole project (2026-12-19) and the running without orchestrators.
-- **Quota (Tobias, 2026-12-22).** All subagents (orchestrators, provers, reviewers, Lean provers and auditors) are
-  Claude only — Claude Opus 5.6. Read `python3 scripts/pace.py` before every dispatch. Work up to pace; a small
-  overshoot is fine, stop only when well over pace (more than 3 points). No Gemini, Codex (Sol, Astra), Muse or Fable subagents. Opus may review Opus,
-  because Lean is the final reviewer. Upstream draws on the same Claude quota.
+- **Quota (Tobias, 2026-12-22, evening).** Claude has double quota and a reset in hand, to be used before Christmas. The weekly
+  pace is no limit. Read `python3 scripts/pace.py` before a dispatch and look at the used share only. Up to 90 per cent of the
+  week: go on. From 90: finish what runs, start only short work. From 97: no new worker, land and push what is complete, stop.
+  The advisor tells Tobias at 85, since only Tobias can use the reset. All subagents are Claude Opus 5.6, high or xhigh; Sol may review.
+- **Crashes.** The machine went down on 2026-12-22. Every worker commits on its branch at least every half hour, also unfinished
+  work with a message that says so, and the orchestrator pushes the branch when a worker reports.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
@@ -389,6 +391,30 @@ review. On paper only so far: the bounds on the gaps and that J_k(x) intertwines
 11:09: tranche bank is complete: `lattice-vector-tower` and its ten helpers are verified (8bfcd0d, 789 outputs in the gate). L41 is covered
 along the whole tower. That a given net has a finite spin tower is an input there. Claude is at 97 per cent of the week, so no new tranche
 starts; clock and nets go on until 99 per cent.
+
+11:32: `lattice-vacuum-limit` with `vacuum-scaling-limit` and `stage-rotation` is verified (7a4d11b). For every unit site there is a
+dual such that every net with dynamics, rotation covariance, Haag duality, inner continuity **and a finite spin tower** is lattice
+realised. The trivial net is the only net known in the library to satisfy the hypotheses. `reference-vacuum-copy` (99f5473),
+`tensor-slot-extension` and `transition-gate-rules` (88d14cd) are verified. Claude is at 98 per cent of the week: one worker each for clock
+and nets, stop at 99. After the reset at 17:00 both go on, up to 3 points over the new pace.
+
+18:01: the wave until Christmas starts (Tobias). Quota is no longer held to the weekly pace; the rule above has the thresholds.
+Eight Opus orchestrators with two slots each, plan in `briefs/wave-christmas.md`: words, law, vacuum, circuit (the cyclic vector code), star,
+hypotheses, examples, site. Lean runs in ten worker slots instead of six and up to 32 cores; the memory cap is unchanged (peak today 6.5 of
+38 GB). `cut-codes.toml` is split so that no file has two owners. Git now syncs loose objects to disk, because the crash left empty ones.
+
+12:10: work stopped (Tobias), everything in flight landed.
+- **Crash at 11:45.** The machine went down during a merge. Two automatic commits were lost and made again; no proof was lost.
+- **Verified since 11:32:** `scaling-limit-products`, `scaling-limit-vacuum`, `short-time-band` (d0f4904), `cut-change`,
+  `refinement-gates` (f41d586, 838 outputs in the gate). 267 modules are verified, 6 are open. The lattice half of L94 is verified for a net
+  with a finite spin tower as hypothesis; L38 §§3 and 4 are verified without the vacuum copy of the source, with other gates than the source.
+- **Open for L94:** the cyclic vector code (step 4). Interfaces of `run-operators`, `word-fibres`, `label-creation` and `grid-cut-law` are on
+  `main`; the draft is on the branch `t3/lean-word-fibres`, without `sorry` and not reviewed. Not started: `spread-isometry`, the gap lemma,
+  `moving-vacuum`, the circuit, the lifts. That J_k intertwines the vacuum where the weight is not zero is a paper proof only.
+- **Next, clock:** `lattice-time-width` (Lamport proof, review, Lean), the review of `modules/uniform-inverse/proposal.md`, then the interface
+  `uniform-inverse-of-code`. Drafts on the branch `t3/lattice-vacuum-limit-draft`.
+- **Next, nets:** `run-operators`, `word-fibres`, `label-creation`, `grid-cut-law`, `spread-isometry`, the gap lemma, `moving-vacuum`.
+- The trivial net is the only net known in the library to satisfy all hypotheses. Nothing runs, and nothing starts without a new message.
 
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the

@@ -7,7 +7,7 @@ term = "vacuum scaling limit"
 statement = '''Let $\Hst{k}$, $\Cmp{k}$, $\Step{k}$ be a stage tower (\dref{stage-tower}) with limit space $\Hlim$, $\mathfrak A_k,\alpha_k,\pi_k$ a local observable tower over it (\dref{local-observable-tower}), $h_k\in\mathfrak A_k$, $A$ a net on the circle on $\Hlim$ (\dref{circle-net}) and $X\in\BH{\Hlim}$. A complex Hilbert space $G$ with isometries $j_k\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ and unital star homomorphisms $\sigma_k\colon\mathfrak A_k\to\BH{G}$ is a vacuum scaling limit of these data if (i) $j_{k+1}\Step{k}=j_k$ and the union of the ranges of the $j_k$ is dense; (ii) $j_k\Cmp{k}\xi\to J\xi$ for every $\xi$; (iii) $\sigma_k(a)j_k=j_k\pi_k(a)$ and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$; (iv) for every $t>0$, $\xtnorm{j_k\ee^{-t\pi_k(h_k)}\adj{j_k}-JX^t\adj J}\to0$ (\dref{extended-trace-norm}) and $\sigma_k(\ee^{-th_k})\zeta\to JX^t\adj J\zeta$ for every $\zeta\in G$; (v) for every proper arc $I$, with $\mathcal M(I)$ the eventual support algebra (\dref{eventual-support-algebra}) and $P=J\adj J$, the sets $\adj J\mathcal M(I)J$ and $\adj J(\mathcal M(I)\cap\{P\}')J$ are both $A(I)$.'''
 notes = '''The display of L94 §1: L42 (3) to (5). The Hamiltonians are not shifted. J need not be onto. The first four groups of clauses determine (G, j, J, σ) up to one unitary (vacuum-scaling-limit.unique). Real times, products, averages, vacuum and rotations are theorems about every vacuum scaling limit and not part of it. Ruled by the advisor on 2026-12-22. The only net known in the library to have one with all hypotheses of L94 is the trivial net.'''
 lean = "CftAnyons.IsVacuumScalingLimit"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''structure IsVacuumScalingLimit {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)]
     {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -37,7 +37,7 @@ term = "time resolution"
 statement = '''Let $B_k\in\BH{\Hst{k}}$, let $j_k\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ be isometries, $f\colon\RR\to\CC$ and $\eta_k\in\RR$. The widths $\eta_k$ are a time resolution for the weight $f$ if for $g=f$ and for $g=\conj f$ and every $\zeta\in G$, $j_k\int_\RR\eta_k^{-1}g(t/\eta_k)\,\ee^{\ii tB_k}\adj{j_k}\zeta\,dt\to J\adj J\zeta$.'''
 notes = '''L57 (4) for the dynamics on the rings; scaling-limit-products.represented gives the represented one. The conjugate weight serves the adjoints of averaged observables. The adjoint of the average itself has the weight conj f(−u) and is not covered. Meant for integrable f with integral one and η_k > 0; otherwise the integral may be a junk value, and every theorem states these hypotheses.'''
 lean = "CftAnyons.IsTimeResolution"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def IsTimeResolution {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)]
     {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -55,7 +55,7 @@ term = "stage rotation"
 statement = '''Let $Y$ have a standard solution. A unitary $\rho\in\StAlg{M}$ is the stage rotation if its block (\dref{puncture-block}) at every puncture (\dref{standard-puncture}) is the ring rotation of $M$ sites (\dref{ring-rotation}).'''
 notes = '''L42 §2: the represented families of the bare rotations. There is exactly one (stage-rotation.exists).'''
 lean = "CategoryTheory.Center.IsStageRotation"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def IsStageRotation {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (ρ : unitary (StageAlgebra C Y M)) :
@@ -71,7 +71,7 @@ term = "number of sites of a stage"
 statement = '''For a lattice schedule (\dref{lattice-schedule}) with $n_k$ groups of $R_k$ blocks of $m_k$ sites, the number $M_k=n_k(R_km_k)$ of sites of the ring at stage $k$.'''
 notes = '''An abbreviation, so that the bracketing n(Rm) of the lattice tower is written once.'''
 lean = "CategoryTheory.Center.LatticeSchedule.size"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''abbrev LatticeSchedule.size {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
     {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c) (k : ℕ) : ℕ :=
   n k * (W.R k * W.m k)'''
@@ -83,7 +83,7 @@ term = "lattice vacuum model"
 statement = '''Let $Y$ have a standard solution, let $T$ be a finite spin tower (\dref{finite-spin-tower}) for a net on $\Hlim$ with bins $n_k$, encodings $T_k$, energies $K_k$ and refinement circuits $V_k$, and $W$ a lattice schedule for its numbers with copies $b_k$ and ring sizes $M_k$ (\dref{lattice-schedule-size}). A lattice vacuum model consists of a stage tower on the neutral rings of $M_k$ sites (\dref{stage-tower}, \dref{neutral-ring}), injective star homomorphisms $\alpha_k\colon\StAlg{M_k}\to\StAlg{M_{k+1}}$ intertwined by the isometries $\Step{k}$ through the stage projections (\dref{stage-projection}), a local structure on the observable tower (\dref{stage-observables}, \dref{local-observable-tower}) and elements $h_k\in\StAlg{M_k}$, such that $\Cmp{k}=\SCode{b_k}T_k$ (\dref{site-code}); $\Step{k}\SCode{b_k}=\SCode{b_{k+1}}V_k$; the algebra of an arc $I$ is $\LatArc{M_k}{I}$ (\dref{lattice-arc}); $h_k$ is self-adjoint and the site Hamiltonian of $K_k$ (\dref{site-hamiltonian}); $h_k$ is a sum of $n_kR_k$ self-adjoint elements $x_i$ of the arc subalgebras (\dref{stage-arc-subalgebra}) of the $2m_k$ sites from $im_k$; and at every puncture the block of $h_k$ commutes with the $R_km_k$-th power of the ring rotation.'''
 notes = '''L94 §1, the lattice side, from L41. The Hamiltonian is one element for all punctures, not shifted. Not fields, because they follow or are stated next to the structure: Rot(1/n_k) on the comparisons, surjectivity of the stage projections, the bound of the heats at all punctures, and that the model represents the net. On the site 1 ⊕ 1 the rings do not see the category.'''
 lean = "CategoryTheory.Center.LatticeVacuumModel"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''structure LatticeVacuumModel {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -120,7 +120,7 @@ term = "observables of a lattice vacuum model"
 statement = '''The observable tower (\dref{stage-observables}) of the stage algebras of a lattice vacuum model (\dref{lattice-vacuum-model}).'''
 notes = '''An abbreviation.'''
 lean = "CategoryTheory.Center.LatticeVacuumModel.obs"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''abbrev LatticeVacuumModel.obs {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -136,7 +136,7 @@ term = "lattice realisation"
 statement = '''Let $Y$ have a standard solution. A net $A$ on the circle on $\Hlim$ with unitaries $R(x)$ and heat $X$ is lattice realised on $Y$ if there are a finite spin tower (\dref{finite-spin-tower}) with $n_0\ge2$ and $n_k^2\le c_k$, a lattice schedule (\dref{lattice-schedule}) and a lattice vacuum model (\dref{lattice-vacuum-model}) with Hamiltonians $h_k$ that represents $A$ locally (\dref{local-representatives}) and has surjective stage representations, and a vacuum scaling limit $G,j_k,J,\sigma_k$ of the model for $A$ and $X$ (\dref{vacuum-scaling-limit}), and if the stage rotations $\rho_k$ (\dref{stage-rotation}) satisfy, for integers $q_k$ with $q_k/n_k\to u$ and every $\xi$, $j_k\pi_k(\rho_k^{R_km_kq_k})\adj{j_k}J\xi\to JR(u)\xi$ and $\sigma_k(\rho_k^{R_km_kq_k})J\xi\to JR(u)\xi$.'''
 notes = '''The conclusion of L94 §1 for one net and one site. Real times, products, averages, the vacuum state and their adjoints follow by the theorems on vacuum scaling limits. Ruled by the advisor on 2026-12-22. The only net known in the library to be lattice realised is the trivial one.'''
 lean = "CategoryTheory.Center.IsLatticeRealised"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def IsLatticeRealised {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

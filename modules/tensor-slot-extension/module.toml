@@ -1,0 +1,142 @@
+id = "tensor-slot-extension"
+title = "Operators and vectors carried along an injection of tensor slots"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "73bb8c0eca8ead5f71ad395bd830e5afc8aff80936b8963d926c09902e009bcb"
+rows = []
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.TensorSlotExtension"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, a3f77b8fdcba2ffafee87e48b05ed48348425973"
+notes = '''Helper without an upstream row, reviewed as usual. Values on placed operators and product vectors, normality, and the rules
+of operator-tensor-power are part of the definitions. Existence is proved from a unitary that splits the slots of the image of f from the others,
+with T ↦ T ⊗ 1. `unique` does not assume normality. This module also writes Defs/InterleavedLabels.lean (even-label, odd-label, interleave).
+For its use in L38 §4: W'W* replaces gate (4) of L38 §4, not the argument of the source.'''
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-product-vector"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-permutation"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pad"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-extension"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-cstar-hom-calculus"
+
+[[output]]
+name = "unique"
+type = '''{m : ℕ} (f : Fin m ↪ Fin n)
+    {φ : (HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) →⋆ₐ[ℂ]
+      (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hφ : ∀ j a, φ (place j a) = place (f j) a) : φ = extendSlots f'''
+statement = '''Let $f\colon\upto{m}\to\upto{n}$ be injective. A unital $*$-homomorphism $\varphi$ from the bounded operators on $\HTensorPow{H}{m}$ to those on $\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} with $\varphi(\Place{j}{a})=\Place{f(j)}{a}$ \dref{tensor-place} for all $j<m$ and all bounded $a$ on $H$ is $T\mapsto\SlotExt{f}{T}$ \dref{tensor-slot-extension}.'''
+lean = "CftAnyons.HilbertTensorPow.eq_extendSlots"
+
+[[output]]
+name = "pair"
+type = '''{m : ℕ} (f : Fin m ↪ Fin n) {i j : Fin m} (h : i ≠ j)
+    (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+    extendSlots f (placePair i j h T) = placePair (f i) (f j) (f.injective.ne h) T'''
+statement = '''For $f\colon\upto{m}\to\upto{n}$ injective, $i\ne j$ in $\upto{m}$ and $T$ bounded on $\HTensor{H}{H}$, $\SlotExt{f}{\PairPlace{i}{j}{T}}=\PairPlace{f(i)}{f(j)}{T}$ \dref{tensor-slot-extension}, \dref{tensor-pair-place}.'''
+lean = "CftAnyons.HilbertTensorPow.extendSlots_placePair"
+
+[[output]]
+name = "fill"
+type = '''{m : ℕ} (f : Fin m ↪ Fin n) (ω : H) (hω : ‖ω‖ = 1)
+    (T : HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) :
+    extendSlots f T ∘L (fillSlots f ω hω).toContinuousLinearMap =
+      (fillSlots f ω hω).toContinuousLinearMap ∘L T'''
+statement = '''For $f\colon\upto{m}\to\upto{n}$ injective, a unit vector $\omega\in H$ and $T$ bounded on $\HTensorPow{H}{m}$, $\SlotExt{f}{T}\,\SlotFill{f}{\omega}=\SlotFill{f}{\omega}\,T$ \dref{tensor-slot-extension}, \dref{tensor-slot-filling}.'''
+lean = "CftAnyons.HilbertTensorPow.extendSlots_fillSlots"
+
+[[output]]
+name = "pad"
+type = '''(k : Fin (n + 1)) (ω : H) (hω : ‖ω‖ = 1) :
+    fillSlots k.succAboveEmb ω hω = pad ω hω k'''
+statement = '''Let $k\in\upto{n+1}$ and let $f\colon\upto{n}\to\upto{n+1}$ be the increasing injection that omits $k$. For a unit vector $\omega$, $\SlotFill{f}{\omega}$ \dref{tensor-slot-filling} is the padding that inserts $\omega$ in slot $k$ \dref{tensor-pad}.'''
+lean = "CftAnyons.HilbertTensorPow.fillSlots_succAbove"
+
+[[output]]
+name = "fill_power"
+type = '''{m : ℕ} (f : Fin m ↪ Fin n) {ω : H} (hω : ‖ω‖ = 1) {a : H →L[ℂ] H}
+    (ha : a ω = ω) : map n a ∘L (fillSlots f ω hω).toContinuousLinearMap =
+      (fillSlots f ω hω).toContinuousLinearMap ∘L map m a'''
+statement = '''Let $f\colon\upto{m}\to\upto{n}$ be injective, $\omega\in H$ a unit vector and $a$ bounded on $H$ with $a\omega=\omega$. Then $\OpPow{a}{n}\SlotFill{f}{\omega}=\SlotFill{f}{\omega}\OpPow{a}{m}$ \dref{operator-tensor-power}, \dref{tensor-slot-filling}.'''
+lean = "CftAnyons.HilbertTensorPow.map_fillSlots"
+
+[[output]]
+name = "pair_power"
+type = '''{i j : Fin n} (h : i ≠ j) {a : H →L[ℂ] H} {T T' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
+    (hT : T * HilbertTensor.map a a = HilbertTensor.map a a * T') :
+    placePair i j h T * map n a = map n a * placePair i j h T''''
+statement = '''Let $i\ne j$ in $\upto{n}$, $a$ bounded on $H$ and $T,T'$ bounded on $\HTensor{H}{H}$ with $T(a\otimes a)=(a\otimes a)T'$ \dref{operator-tensor}. Then $\PairPlace{i}{j}{T}\OpPow{a}{n}=\OpPow{a}{n}\PairPlace{i}{j}{T'}$ \dref{operator-tensor-power}.'''
+lean = "CftAnyons.HilbertTensorPow.placePair_mul_map"
+
+[[output]]
+name = "commute_place"
+type = '''{i j k : Fin n} (h : i ≠ j) (hi : k ≠ i) (hj : k ≠ j)
+    (a : H →L[ℂ] H) (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) : Commute (place k a) (placePair i j h T)'''
+statement = '''For $i\ne j$ and $k\notin\{i,j\}$ in $\upto{n}$, $\Place{k}{a}$ commutes with $\PairPlace{i}{j}{T}$ for all bounded $a$ on $H$ and $T$ on $\HTensor{H}{H}$ \dref{tensor-place}, \dref{tensor-pair-place}.'''
+lean = "CftAnyons.HilbertTensorPow.commute_place_placePair"
+
+[[output]]
+name = "commute_pairs"
+type = '''{i j k l : Fin n} (h : i ≠ j) (h' : k ≠ l) (hik : i ≠ k)
+    (hil : i ≠ l) (hjk : j ≠ k) (hjl : j ≠ l) (S T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+    Commute (placePair i j h S) (placePair k l h' T)'''
+statement = '''If $i\ne j$, $k\ne l$ and $\{i,j\}\cap\{k,l\}=\emptyset$, then $\PairPlace{i}{j}{S}$ commutes with $\PairPlace{k}{l}{T}$ for all bounded $S,T$ on $\HTensor{H}{H}$ \dref{tensor-pair-place}.'''
+lean = "CftAnyons.HilbertTensorPow.commute_placePair_placePair"
+
+[[output]]
+name = "permute"
+type = '''(σ : Equiv.Perm (Fin n)) {i j : Fin n} (h : i ≠ j)
+    (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+    (permUnitary (E := H) σ).conjStarAlgEquiv (placePair i j h T) =
+      placePair (σ i) (σ j) (σ.injective.ne h) T'''
+statement = '''For a permutation $\sigma$ of $\upto{n}$ with unitary $U_\sigma$ \dref{tensor-permutation}, $i\ne j$ and $T$ bounded on $\HTensor{H}{H}$, $U_\sigma\PairPlace{i}{j}{T}\adj{U_\sigma}=\PairPlace{\sigma(i)}{\sigma(j)}{T}$ \dref{tensor-pair-place}.'''
+lean = "CftAnyons.HilbertTensorPow.permUnitary_placePair"

@@ -1,0 +1,116 @@
+\modulehead{refinement-gates}{Insertion of one cut in every cell of a pasted representation}
+\begin{statement}
+\textbf{insert\_all.} Let $A$ be a net on the circle \dref{circle-net}, $x,r$ circle cuts \dref{circle-cuts} with $n$
+cuts, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition} and
+$\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}. For every $i$ let $V_i$ be a two-copy
+transition at centre $y_i$ and radius $\rho_i$, $0<\rho_i<1/8$, with $x_i+r_i<y_i-\rho_i$,
+$y_i+\rho_i<\NextCut{x}{i}-r_{i+1}$, $y_i-1/8\le x_i-r_i$ and $\NextCut{x}{i}+r_{i+1}\le y_i+1/8$ \dref{next-cut}, and
+let $S_i\colon H\to\HTensor{H}{H}$ be a unitary with $S_ia\adj{S_i}=a\otimes\one$ for $a\in A(I)$ whenever every point
+of the proper arc $I$ is $\TurnPt{t}$ \dref{circle-turn-point} for some $t$ with $x_i-r_i<t<\NextCut{x}{i}+r_{i+1}$.
+Let $e(i)=2i$ \dref{even-label} and let $G$ be the product of the $\PairPlace{2i}{2i+1}{\TransGate{S_i}{V_i}}$,
+$i\in\upto{n}$, in increasing order \dref{tensor-pair-place}, \dref{transition-gate}, \dref{odd-label}. Then $n\ge5$,
+$G$ is unitary, the interleaved lists of $x$ with $y$ and of $r$ with $\rho$ \dref{interleave} are circle cuts, and
+the maps $a\mapsto G\,\SlotExt{e}{\pi_I(a)}\,\adj{G}$ \dref{tensor-slot-extension} are a pasted representation for
+them with the interleaved list of $W$ with $V$.
+
+\textbf{family.} Let $R$ be a rotation group of a net on the circle with vacuum $\Omega$ \dref{circle-net-rotations}
+and $S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same
+for $S'$ \dref{operator-tensor}. For $y\in\RR^n$ let $G(y)$ be the product of the
+$\PairPlace{2i}{2i+1}{\TransGate{S_{y_i}}{S'_{y_i}}}$, $i\in\upto{n}$, in increasing order \dref{tensor-pair-place},
+\dref{transition-gate}, and let $F=\SlotFill{e}{\Omega}$ with $e(i)=2i$ \dref{tensor-slot-filling}, \dref{even-label}.
+Then $G(y+u)F\OpPow{R(u)}{n}=\OpPow{R(u)}{2n}G(y)F$ \dref{operator-tensor-power} for all real $u$, added to every cut,
+and $y\mapsto G(y)z$ is continuous for every $z\in\HTensorPow{H}{2n}$.
+
+\textbf{intertwiner.} Let $A$ be a net on the circle, $f\colon\upto{n}\to\upto{m}$ injective, $\omega\in H$ a unit
+vector and $J\colon H\to\HTensorPow{H}{n}$ a vacuum intertwiner \dref{vacuum-intertwiner} of maps
+$\pi_I\colon\BH{H}\to\BH{\HTensorPow{H}{n}}$. Then $\SlotFill{f}{\omega}J$ \dref{tensor-slot-filling} is a vacuum
+intertwiner of $a\mapsto\SlotExt{f}{\pi_I(a)}$ \dref{tensor-slot-extension}.
+\end{statement}
+
+\begin{proof}
+All Hilbert spaces are complex, and $H$ is the Hilbert space of the net $A$. Indices of the cuts $x$ are taken modulo $n$, and those of the interleaved cuts and of slots in $\HTensorPow{H}{2n}$ modulo $2n$. Let $l_j=x_j-r_j$, $m_j=x_j+r_j$ and
+$s_j=\NextCut{x}{j}-x_{j+1}$, so $s_j=0$ for $j\ne n-1$ and $s_{n-1}=1$ \dref{next-cut}. The middle of cut $j$ is $\TurnArc{l_j}{m_j}$, and the core of cell $j$ is $\TurnArc{m_j}{l_{j+1}+s_j}$ \dref{circle-cuts}, \dref{turn-arc}.
+The hypotheses of \textbf{insert\_all} on $y$ and $\rho$ are, for all $i<n$: $m_i<y_i-\rho_i$ and $y_i+\rho_i<l_{i+1}+s_i$ (C); $y_i-1/8\le l_i$ and $m_{i+1}+s_i\le y_i+1/8$ (E). We call
+$\TurnArc{l_i}{m_{i+1}+s_i}$ the enlarged cell $i$. It contains the core of cell $i$, the middle of cut $i$, and the middle of cut $i+1$ in the lift moved by $s_i$. By (E) its lift lies in $(y_i-1/8,y_i+1/8)$.
+
+\step{1}{1} \textbf{insert\_all} holds. Assume its hypotheses. Let $g_i=\PairPlace{2i}{2i+1}{\TransGate{S_i}{V_i}}$, $\tilde\pi_I(a)=G\,\SlotExt{e}{\pi_I(a)}\,\adj{G}$, and let $\tilde x,\tilde r,\tilde W$ be the interleaved lists.
+
+\step{2}{1} $\TurnArc{a+s}{b+s}=\TurnArc{a}{b}$ for every integer $s$.
+\pf $\TurnPt{t+1}=\TurnPt{t}$ \dref{circle-turn-point}.
+
+\step{2}{2} $n\ge5$.
+\pf $\sum_{j<n}(\NextCut{x}{j}-x_j)=\sum_jx_{j+1}+\sum_js_j-\sum_jx_j=1$. By (E) $m_{i+1}+s_i-l_i\le1/4$, and the left side is $\NextCut{x}{i}-x_i+r_{i+1}+r_i$. So every gap is less than $1/4$ and $1<n/4$.
+
+\step{2}{3} In $\upto{2n}$ the number after $2i$ is $2i+1$, and the number after $2i+1$ is $2j$ with $j=i+1$ modulo $n$. So the number before $2i+1$ is $2i$, and the number before $2i$ is $2k+1$ with $k=i-1$ modulo $n$. Moreover $\NextCut{\tilde x}{2i}=y_i$ and
+$\NextCut{\tilde x}{2i+1}=\NextCut{x}{i}$.
+\pf $2i+1<2n$ for $i<n$, so $2i$ is never the last number. If $i+1<n$, then $2i+2=2(i+1)<2n$. If $i=n-1$, then $2i+1=2n-1$ is the last number, its successor is $0=2\cdot0$, and $\NextCut{\tilde x}{2n-1}=\tilde x_0+1=x_0+1=\NextCut{x}{n-1}$
+\dref{next-cut}, \dref{interleave}.
+
+\step{2}{4} $\tilde x,\tilde r$ are circle cuts. The middle of cut $2i$ is $\TurnArc{l_i}{m_i}$ and that of cut $2i+1$ is $\TurnArc{y_i-\rho_i}{y_i+\rho_i}$. The core of cell $2i$ is $\TurnArc{m_i}{y_i-\rho_i}$ and that of cell $2i+1$ is
+$\TurnArc{y_i+\rho_i}{l_{i+1}+s_i}$.
+\pf The radii $r_i,\rho_i$ lie in $(0,1/8)$. By $\langle2\rangle3$ the two inequalities of \dref{circle-cuts} at $2i$ and $2i+1$ are $m_i<y_i-\rho_i$ and $y_i+\rho_i<\NextCut{x}{i}-r_{i+1}=l_{i+1}+s_i$, that is (C).
+
+\step{2}{5} $G$ is unitary. For $i\ne j$ the pairs of slots $\{2i,2i+1\}$ and $\{2j,2j+1\}$ are disjoint, and $g_j$ commutes with $\PairPlace{2i}{2i+1}{T}$ for every bounded $T$ on $\HTensor{H}{H}$.
+\pf $G$ is unitary by \mref{transition-gate-rules.products_unitary}. The pairs are disjoint because $i$ is the integral part of $k/2$ for both $k$ in $\{2i,2i+1\}$. Use \mref{tensor-slot-extension.commute_pairs}.
+
+\step{2}{6} Let $I$ be a proper arc in the enlarged cell $i$ and $a\in A(I)$. Then $G\,\Place{2i}{a}=\PairPlace{2i}{2i+1}{(V_ia\adj{V_i})}\,G$.
+\pf $\Place{2i}{a}=\PairPlace{2i}{2i+1}{(a\otimes\one)}$ \dref{tensor-pair-place}, and $a\otimes\one=S_ia\adj{S_i}$ by hypothesis. By \mref{transition-gate-rules.chart} for $S_i$ and $V_i$,
+$g_i\,\Place{2i}{a}=\PairPlace{2i}{2i+1}{(V_ia\adj{V_i})}\,g_i$. By $\langle2\rangle5$ the gates $g_j$, $j\ne i$, commute with both $\Place{2i}{a}$ and $\PairPlace{2i}{2i+1}{(V_ia\adj{V_i})}$.
+
+\step{2}{7} Let $a\in A(I)$ for a proper arc $I$. If $I\subseteq\TurnArc{l_i}{y_i-\rho_i}$, then $G\,\Place{2i}{a}=\Place{2i}{a}\,G$. If $I\subseteq\TurnArc{y_i+\rho_i}{m_{i+1}+s_i}$, then $G\,\Place{2i}{a}=\Place{2i+1}{a}\,G$.
+\pf By (C) and (E) both arcs lie in the enlarged cell $i$, the first in the left shoulder $\TurnArc{y_i-1/8}{y_i-\rho_i}$ and the second in the right shoulder $\TurnArc{y_i+\rho_i}{y_i+1/8}$ of $V_i$. By isotony \dref{circle-net} and
+\dref{circle-net-two-copy-transition} $V_ia\adj{V_i}$ is $a\otimes\one$ in the first case and $\one\otimes a$ in the second. Use $\langle2\rangle6$ and \dref{tensor-pair-place}.
+
+\step{2}{8} The maps $\tilde\pi_I$ form a locally normal family for $A$ on all proper arcs.
+\pf The maps $\pi_I$ do so by \dref{pasted-representation}. The map $T\mapsto G\,\SlotExt{e}{T}\,\adj{G}$ is a unital $*$-homomorphism, since $\SlotExt{e}{\cdot}$ is one \dref{tensor-slot-extension} and $G$ is unitary. It is normal, because $\SlotExt{e}{\cdot}$ is
+and conjugation with $G$ is strongly continuous. The composition of normal unital $*$-homomorphisms is one, since the inner one does not increase norms \tref{mathlib-cstar-hom-calculus} and so keeps bounded sets bounded \dref{normal-map}. The equations $\pi_I=\pi_J$ on $A(I)$ for
+$I\subseteq J$ persist \dref{locally-normal-family}, \dref{locally-normal-representation}.
+
+\step{2}{9} $\tilde\pi$ has the values of \dref{pasted-representation} on the cores of the cells $2i$ and $2i+1$.
+\pf Let $I$ be a proper arc in one of these cores and $a\in A(I)$. By $\langle2\rangle4$ and (C) $I$ lies in the core $\TurnArc{m_i}{l_{i+1}+s_i}$ of the old cell $i$. So $\pi_I(a)=\Place{i}{a}$ and $\SlotExt{e}{\pi_I(a)}=\Place{2i}{a}$ \dref{tensor-slot-extension}. In the core of
+cell $2i$ we have $I\subseteq\TurnArc{l_i}{y_i-\rho_i}$, and $\tilde\pi_I(a)=\Place{2i}{a}$ by $\langle2\rangle7$. In the core of cell $2i+1$ we have $I\subseteq\TurnArc{y_i+\rho_i}{m_{i+1}+s_i}$, and $\tilde\pi_I(a)=\Place{2i+1}{a}$ by $\langle2\rangle7$.
+
+\step{2}{10} $\tilde\pi$ has the values of \dref{pasted-representation} on the middle of the new cut $2i+1$.
+\pf Let $I$ be a proper arc in $\TurnArc{y_i-\rho_i}{y_i+\rho_i}$ and $a\in A(I)$. By (C) $I$ lies in the core of the old cell $i$, so $\SlotExt{e}{\pi_I(a)}=\Place{2i}{a}$ as in $\langle2\rangle9$. By $\langle2\rangle6$
+$\tilde\pi_I(a)=\PairPlace{2i}{2i+1}{(V_ia\adj{V_i})}$. The number before $2i+1$ is $2i$ by $\langle2\rangle3$, and $\tilde W_{2i+1}=V_i$.
+
+\step{2}{11} $\tilde\pi$ has the values of \dref{pasted-representation} on the middle $M=\TurnArc{l_i}{m_i}$ of the old cut $i$, now number $2i$. Let $k=i-1$ modulo $n$. The number before $2i$ is $2k+1$ by $\langle2\rangle3$, and $k\ne i$ by $\langle2\rangle2$.
+
+\step{3}{1} For $e',f'\in A(M)$, $G\,\Place{2k}{e'}=\Place{2k+1}{e'}\,G$ and $G\,\Place{2i}{f'}=\Place{2i}{f'}\,G$.
+\pf Here $k+1=i$ modulo $n$, so $M=\TurnArc{l_i+s_k}{m_i+s_k}$ by $\langle2\rangle1$, and $y_k+\rho_k<l_i+s_k$ by (C) for $k$. So $M\subseteq\TurnArc{y_k+\rho_k}{m_i+s_k}$, and the second case of $\langle2\rangle7$ for the cell $k$ gives the first equation. By (C) for
+$i$, $M\subseteq\TurnArc{l_i}{y_i-\rho_i}$, and the first case for the cell $i$ gives the second.
+
+\step{3}{2} $G\,\PairPlace{2k}{2i}{T}=\PairPlace{2k+1}{2i}{T}\,G$ for $T\in\VNTensor{A(M)}{A(M)}$.
+\pf Let $\sigma$ be the permutation of $\upto{2n}$ that exchanges $2k$ and $2k+1$. It fixes $2i$ because $k\ne i$. By \mref{tensor-slot-extension.permute} $U_\sigma\PairPlace{2k}{2i}{T}\adj{U_\sigma}=\PairPlace{2k+1}{2i}{T}$ for every bounded $T$ \dref{tensor-permutation}. So the claim for
+$T$ says that $C=\adj{U_\sigma}G$ commutes with $\PairPlace{2k}{2i}{T}$. By $\langle3\rangle1$, and since $U_\sigma\Place{2k}{e'}\adj{U_\sigma}=\Place{2k+1}{e'}$ and $U_\sigma\Place{2i}{f'}\adj{U_\sigma}=\Place{2i}{f'}$ (the same equation for
+$T=e'\otimes\one$ and $T=\one\otimes f'$), $C$ commutes with $\Place{2k}{e'}$ and $\Place{2i}{f'}$ for all $e',f'\in A(M)$. The commutation rule of \dref{tensor-pair-place} gives the claim for all $T\in\VNTensor{A(M)}{A(M)}$ \dref{von-neumann-tensor-product}.
+
+\qedstep{3}
+\pf Let $I$ be a proper arc in $M$ and $a\in A(I)$. Then $\pi_I(a)=\PairPlace{k}{i}{(W_ia\adj{W_i})}$ \dref{pasted-representation}, and $\SlotExt{e}{\pi_I(a)}=\PairPlace{2k}{2i}{(W_ia\adj{W_i})}$ by \mref{tensor-slot-extension.pair}. By isotony and
+\dref{circle-net-two-copy-transition} $W_ia\adj{W_i}\in\VNTensor{A(M)}{A(M)}$. So $\tilde\pi_I(a)=\PairPlace{2k+1}{2i}{(W_ia\adj{W_i})}$ by $\langle3\rangle2$, and $\tilde W_{2i}=W_i$.
+
+\qedstep{2}
+\pf Every number in $\upto{2n}$ is $2i$ or $2i+1$ for one $i<n$ \dref{even-label}, \dref{odd-label}. So $\langle2\rangle8$ to $\langle2\rangle11$ are the clauses of \dref{pasted-representation} for $\tilde x,\tilde r,\tilde W$. The other claims are $\langle2\rangle2$,
+$\langle2\rangle4$ and $\langle2\rangle5$.
+
+\step{1}{2} \textbf{family} holds.
+
+\step{2}{1} $G(y+u)\OpPow{R(u)}{2n}=\OpPow{R(u)}{2n}G(y)$.
+\pf This is \mref{transition-gate-rules.products_covariant} for the list $0,\dots,n-1$ with $p_i=2i$, $q_i=2i+1$ and the unitaries $S_{y_i},S'_{y_i}$ and $S_{y_i+u},S'_{y_i+u}$, which satisfy its hypothesis by assumption.
+
+\step{2}{2} $F\OpPow{R(u)}{n}=\OpPow{R(u)}{2n}F$.
+\pf $R(u)\Omega=\Omega$ \dref{circle-net-rotations}. Use \mref{tensor-slot-extension.fill_power}.
+
+\qedstep{2}
+\pf The first claim follows from $\langle2\rangle2$ and $\langle2\rangle1$. By \mref{transition-gate-rules.continuous} $y\mapsto\TransGate{S_{y_i}}{S'_{y_i}}z$ is continuous for every $z$, so the second is \mref{transition-gate-rules.products_continuous}.
+
+\step{1}{3} \textbf{intertwiner} holds.
+\pf For a proper arc $I$ and $a\in A(I)$, $\SlotExt{f}{\pi_I(a)}\SlotFill{f}{\omega}J=\SlotFill{f}{\omega}\pi_I(a)J=\SlotFill{f}{\omega}Ja$ by \mref{tensor-slot-extension.fill} and \dref{vacuum-intertwiner}.
+
+\qedstep{1}
+\pf The three outputs are $\langle1\rangle1$, $\langle1\rangle2$ and $\langle1\rangle3$.
+\end{proof}
+\begin{remark}
+The gates $V_i\adj{S_i}$ replace the insertion gates of the source and are not its argument. No non-trivial net has been checked against all hypotheses.
+Strong additivity is not used, since no cell grows: every new core and new middle lies in an old core or an old middle. The statement on the final data of \mref{cut-change.change_all} can serve as the input of \textbf{insert\_all}. No composition of such passes is claimed.
+\end{remark}

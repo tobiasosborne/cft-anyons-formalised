@@ -1,0 +1,13 @@
+# Vacuum intertwiners and the moving vacuum (step 4 of L94). Tranche vacuum.
+# Design: modules/cyclic-vector-code-exists/proposal.md and definitions.md. Not the argument of L39.
+
+[[definition]]
+id = "vacuum-intertwiner"
+term = "intertwiner from the vacuum to a family of maps"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $K$ a Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ a map for every proper arc $I$. A bounded linear $S\colon H\to K$ is a vacuum intertwiner of $\pi$ if $\pi_I(a)S=Sa$ for every proper arc $I$ and every $a\in A(I)$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/VacuumIntertwiner. A predicate on bounded operators; that S is an isometry is a separate clause, because differences of intertwiners are used. The outputs of reference-vacuum-copy state this relation written out. Example: the multiples of the identity for π_I = id.'''
+lean = "CftAnyons.CircleNet.IsVacuumIntertwiner"
+lean_status = "project"
+uses = ["circle-net", "proper-circle-arc", "bounded-operators"]
+lean_form = '''def CircleNet.IsVacuumIntertwiner (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (S : H →L[ℂ] K) : Prop :=
+  ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a'''

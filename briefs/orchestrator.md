@@ -104,17 +104,17 @@ it. Ask for a reply of at most ten lines.
 
 Models, see the quota rule in `STRANDS.md`:
 
-- All subagents (provers, reviewers and Lean provers) are Claude only (Tobias, 2026-12-22):
-  Claude Opus 5.6 (`providerInstanceId: "claudeAgent"`, `model: "claude-opus-5-6"`,
-  `options: {"effort": "high"}`). Raise a hard proof to `"xhigh"`. The reviewer may be the same
-  model as the prover.
-- No Gemini, Codex (Sol, Astra), Muse or Fable subagents.
+- Provers, Lean provers and reviewers are Claude Opus 5.6 (`providerInstanceId: "claudeAgent"`,
+  `model: "claude-opus-5-6"`, `options: {"effort": "high"}`, or `"xhigh"` for a hard proof). Never lower.
+- A reviewer may also be GPT-6.2 Sol (`providerInstanceId: "codex"`, `model: "gpt-6.2-sol"`,
+  `options: {"reasoningEffort": "high"}`), where a view from another model is worth it: a new shared definition, a
+  statement that carries much weight, a long argument that is not in the source. Opus may review Opus. Sol only reviews.
 
 Your task names your worker slots. Never have more workers running than that. A Lean worker gets
 `isolation: "worktree"`, which is created from the current commit of main, so land first. Tell every Lean
 worker: `cd lean` first, then `scripts/lake.sh …`, never `--dir`.
 
-Lean calls run in three pools (`lean/scripts/lake.sh`): workers share six slots, your own short elaborations with
+Lean calls run in three pools (`lean/scripts/lake.sh`): workers share ten slots, your own short elaborations with
 `CFTAF_ORCH=1` share three, and the merge gate has a slot of its own under the landing lock. Use `CFTAF_ORCH=1`
 only for single files, never for a build. A worktree created before 2026-12-21 10:20 still has the old scripts, in
 which every `check.sh` queues for one slot: in such a worktree run

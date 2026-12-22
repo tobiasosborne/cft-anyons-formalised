@@ -11,6 +11,7 @@ public import CftAnyons.Defs.SmearedProbe
 public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.Defs.TimeTranslate
 public import CftAnyons.ForMathlib.CfcIsometryComp
+public import CftAnyons.ForMathlib.FourierDilation
 public import CftAnyons.Results.Limits.HeatFunctions
 public import CftAnyons.Results.Limits.OutputWords
 public import CftAnyons.Results.Limits.SmearedProbe
@@ -45,37 +46,9 @@ variable {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)]
   {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
   [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
 
-section Kernel
-
-private theorem integrable_dilation {h : ℝ → ℂ} (hh : Integrable h) {ε : ℝ} (hε : 0 < ε) :
-    Integrable fun t : ℝ ↦ (ε : ℂ)⁻¹ * h (t / ε) :=
-  (hh.comp_div hε.ne').const_mul _
-
-/-- Step <1>3: the substitution `s = ε u` in an integral against a rescaled kernel. -/
-private theorem integral_norm_dilation_mul (h : ℝ → ℂ) (p : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∫ s, ‖(ε : ℂ)⁻¹ * h (s / ε)‖ * p s = ∫ u, ‖h u‖ * p (ε * u) := by
-  have hs := Measure.integral_comp_div (fun u ↦ ε⁻¹ * (‖h u‖ * p (ε * u))) ε
-  rw [integral_const_mul ε⁻¹ fun u ↦ ‖h u‖ * p (ε * u), smul_eq_mul, abs_of_pos hε,
-    mul_inv_cancel_left₀ hε.ne'] at hs
-  rw [← hs]
-  refine integral_congr_ae (.of_forall fun s ↦ ?_)
-  simp only [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hε.le,
-    mul_div_cancel₀ s hε.ne', mul_assoc]
-
-private theorem integral_norm_dilation (h : ℝ → ℂ) {ε : ℝ} (hε : 0 < ε) :
-    ∫ s, ‖(ε : ℂ)⁻¹ * h (s / ε)‖ = ∫ u, ‖h u‖ := by
-  simpa using integral_norm_dilation_mul h (fun _ ↦ 1) hε
-
-end Kernel
-
 section Heat
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-private theorem norm_stripUnitary_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
-    (hinj : Function.Injective X) (t : ℝ) (v : H) : ‖stripUnitary X t v‖ = ‖v‖ :=
-  ContinuousLinearMap.norm_map_of_mem_unitary
-    ((stripGenerator_isSelfAdjoint X h0 h1 hinj).2.2.2.2.2.2.2.1 t).2.2 v
 
 private theorem stripUnitary_zero_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
     (hinj : Function.Injective X) (v : H) : stripUnitary X 0 v = v := by
@@ -108,7 +81,7 @@ private theorem norm_smearedProbe_apply_sub_le (X : H →L[ℂ] H) (h0 : 0 ≤ X
     ‖smearedProbe X D (fun s ↦ (ε : ℂ)⁻¹ * h (s / ε)) φ -
         ∫ s, ((ε : ℂ)⁻¹ * h (s / ε)) • stripUnitary X s (D φ)‖ ≤
       N * ∫ u, ‖h u‖ * ‖stripUnitary X (-(ε * u)) φ - φ‖ := by
-  have hi := integrable_dilation hh hε
+  have hi := hh.inv_mul_comp_div ε
   obtain ⟨ha, ha', -⟩ := smearedProbe_apply X h0 h1 hinj D _ hi
   have hU := norm_stripUnitary_apply X h0 h1 hinj
   have hc : Continuous fun s : ℝ ↦ ‖stripUnitary X (-s) φ - φ‖ :=
@@ -120,7 +93,7 @@ private theorem norm_smearedProbe_apply_sub_le (X : H →L[ℂ] H) (h0 : 0 ≤ X
     rw [norm_norm]
     linarith [norm_sub_le (stripUnitary X (-s) φ) φ, hU (-s) φ]
   rw [ha', ← integral_sub (ha φ) (integrable_smul_stripUnitary X h0 h1 hinj hi (D φ)),
-    ← integral_norm_dilation_mul h (fun s ↦ ‖stripUnitary X (-s) φ - φ‖) hε,
+    ← integral_norm_inv_mul_comp_div_mul h (fun s ↦ ‖stripUnitary X (-s) φ - φ‖) hε,
     ← integral_const_mul]
   refine norm_integral_le_of_norm_le (hb.const_mul N) (.of_forall fun s ↦ ?_)
   change ‖_ • stripUnitary X s (D (stripUnitary X (-s) φ)) - _‖ ≤ _
@@ -205,7 +178,7 @@ private theorem tendsto_smearedProbe_apply (P : HeatLimit atTop K G 𝓗) {h : �
       R k (((P.emb k).toContinuousLinearMap†) ζ))) atTop (𝓝 0) := by
     refine squeeze_zero_norm (fun k ↦ ?_)
       (by simpa using (tendsto_iff_norm_sub_tendsto_zero.mp hV).const_mul (∫ u, ‖h u‖))
-    have hi := integrable_dilation hh (hε0 k)
+    have hi := hh.inv_mul_comp_div (ε k)
     have hU := integrable_smul_stripUnitary (P.heat k) (P.heat_nonneg k) (P.heat_le_one k)
       (P.heat_injective k) hi
     have hadj : ((P.emb k).toContinuousLinearMap†) (P.emb k (D k (ψ k))) = D k (ψ k) :=
@@ -219,7 +192,7 @@ private theorem tendsto_smearedProbe_apply (P : HeatLimit atTop K G 𝓗) {h : �
     rw [(P.emb k).norm_map, hsub]
     refine (norm_integral_smul_stripUnitary_le (P.heat k) (P.heat_nonneg k) (P.heat_le_one k)
       (P.heat_injective k) hi _).trans ?_
-    rw [integral_norm_dilation h (hε0 k)]
+    rw [integral_norm_inv_mul_comp_div h (hε0 k)]
     exact mul_le_mul_of_nonneg_left ((P.emb k).norm_adjoint_toContinuousLinearMap_apply_le _)
       (integral_nonneg fun _ ↦ norm_nonneg _)
   have h3 := (h1.add h2).add (hres ζ)
@@ -256,12 +229,12 @@ theorem HeatLimit.fullOutput_averaged (P : HeatLimit atTop K G 𝓗) (f : ℝ �
       (fun t ↦ timeTranslate P.limitHeat t
         (P.limitEmb.toContinuousLinearMap† ∘L A ∘L P.limitEmb.toContinuousLinearMap)) := by
   have hprobe (k : ℕ) := smearedProbe_apply (P.heat k) (P.heat_nonneg k) (P.heat_le_one k)
-    (P.heat_injective k) (B k) _ (integrable_dilation hf (hε0 k))
+    (P.heat_injective k) (B k) _ (hf.inv_mul_comp_div (ε k))
   have hadj (k : ℕ) : (smearedProbe (P.heat k) (B k) (fun s ↦ (ε k : ℂ)⁻¹ * f (s / ε k)))† =
       smearedProbe (P.heat k) ((B k)†)
         (fun s ↦ (ε k : ℂ)⁻¹ * starRingEnd ℂ (f (s / ε k))) := by
     rw [adjoint_smearedProbe (P.heat k) (P.heat_nonneg k) (P.heat_le_one k) (P.heat_injective k)
-      (B k) _ (integrable_dilation hf (hε0 k))]
+      (B k) _ (hf.inv_mul_comp_div (ε k))]
     simp only [map_mul, map_inv₀, Complex.conj_ofReal]
   have hf' : Integrable fun t ↦ starRingEnd ℂ (f t) :=
     (RCLike.conjLIE (K := ℂ)).integrable_comp_iff.mpr hf
@@ -274,7 +247,7 @@ theorem HeatLimit.fullOutput_averaged (P : HeatLimit atTop K G 𝓗) (f : ℝ �
       fun ξ ↦ (Set.finite_range _).totallyBounded, fun ξ ↦ (Set.finite_range _).totallyBounded,
       fun ξ η hη ↦ ?_, fun ξ η hη ↦ ?_⟩
     · refine (hprobe k).2.2.trans ?_
-      rw [integral_norm_dilation f (hε0 k)]
+      rw [integral_norm_inv_mul_comp_div f (hε0 k)]
       exact mul_le_mul_of_nonneg_left (hM k) (integral_nonneg fun _ ↦ norm_nonneg _)
     · filter_upwards [Metric.tendsto_nhds.mp
         (tendsto_smearedProbe_apply P hf hε0 hε hres hM (hA ξ)) η hη] with k hk _

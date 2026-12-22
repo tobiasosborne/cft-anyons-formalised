@@ -47,10 +47,4 @@ theorem LatticeSchedule.step {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : 
   ⟨by linarith [W.size_lt k, mul_comm (W.R k) (W.m k), mul_comm (W.R (k + 1)) (W.m (k + 1))],
     (W.R_dvd k).mul_left 2⟩
 
-omit [Linear ℂ C] [IsUnitaryFusionCategory C] in
-/-- A stage has at least two blocks. -/
-theorem LatticeSchedule.two_le {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c)
-    (k : ℕ) [NeZero (n k)] : 2 ≤ n k * W.R k :=
-  (W.two_le_R k).trans (Nat.le_mul_of_pos_left _ (NeZero.pos (n k)))
-
 end CategoryTheory.Center
