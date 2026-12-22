@@ -2,12 +2,14 @@ id = "lattice-ring-heat"
 title = "Heat, real times and rotation on the comparison maps"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "b083d07969bf0728948b7be0befece49122aa84f505be8b9f2d8dde5ddfad970"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.LatticeRingHeat"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
 reviewer = ""
 notes = '''L41 §3, last paragraph, and L42 (1) and (4). The verified heat limits ask for contractive heats, so an energy shift δ_k → 0 is found; the heat limit holds for every shift that tends to zero, also for the shift zero (m1 of audits/2026-12-22-lattice-vector-tower.md).'''
 
@@ -172,13 +174,6 @@ type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) (hX : 0 ≤ X) : (traceN
 
 [[input]]
 kind = "module"
-name = "extended_trace_norm_norm"
-ref = "extended-trace-norm.norm"
-type = '''{H K : Type*} (Hilbert spaces) (S T : H →L[ℂ] K) (c : ℂ) : ‖T‖ₑ ≤ extendedTraceNorm T ∧ extendedTraceNorm (S + T) ≤ extendedTraceNorm S + extendedTraceNorm T ∧
-  extendedTraceNorm (c • T) = ‖c‖ₑ * extendedTraceNorm T ∧ extendedTraceNorm (T†) = extendedTraceNorm T ∧ (extendedTraceNorm T = 0 ↔ T = 0)'''
-
-[[input]]
-kind = "module"
 name = "finite_dim"
 ref = "extended-trace-norm.finite_dim"
 type = '''[FiniteDimensional ℂ H] (X : H →L[ℂ] H) : extendedTraceNorm X = ENNReal.ofReal (traceNorm X)'''
@@ -285,6 +280,10 @@ ref = "sparse-clock-letter"
 kind = "definition"
 ref = "spin-word-space"
 
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
 [[output]]
 name = "shift"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -299,7 +298,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (hS : ∀ k, IsSiteHamiltonian Y Y' (hR0 k) (hN k) (Nat.mul_assoc _ _ _) (b k) (T.K k) (S k)) :
     ∃ δ : ℕ → ℝ, (∀ k, 0 ≤ δ k) ∧ Tendsto δ atTop (𝓝 0) ∧
       ∀ k (t : ℝ), 0 ≤ t → ‖NormedSpace.exp ((-t : ℂ) • (S k + (δ k : ℂ) • (1 : StageAlgebra C Y _)))‖ ≤ 1'''
-statement = '''Along a finite spin tower with $n_0\ge2$ let $R_k\ge2$, $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, let $b_k$ be orthonormal copies of the unit in $Y^{\otimes m_k}$ and $S_k$ the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$. Let $S_k$ be self-adjoint. There are $\delta_k\ge0$ with $\delta_k\to0$ and $\norm{e^{-t(S_k+\delta_k)}}\le1$ for all $k$ and $t\ge0$, in the norm over all punctures.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Along a finite spin tower with $n_0\ge2$ let $R_k\ge2$, $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, let $b_k$ be orthonormal copies of the unit in $Y^{\otimes m_k}$ and $S_k$ the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$. Let $S_k$ be self-adjoint. There are $\delta_k\ge0$ with $\delta_k\to0$ and $\norm{e^{-t(S_k+\delta_k)}}\le1$ for all $k$ and $t\ge0$, in the norm over all punctures.'''
 lean = "CategoryTheory.Center.exists_siteShift"
 
 [[output]]
@@ -319,7 +318,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     {δ : ℕ → ℝ} (hδ : Tendsto δ atTop (𝓝 0)) {t : ℝ} (ht : 0 < t) :
     Tendsto (fun k ↦ extendedTraceNorm (NormedSpace.exp ((-t : ℂ) • (stageProjection Y _ (S k) + (δ k : ℂ) • 1)) -
       (siteCode (b k) ∘L T.T k) ∘L (X ^ t) ∘L adjoint (siteCode (b k) ∘L T.T k))) atTop (𝓝 0)'''
-statement = '''Along a finite spin tower with $n_0\ge2$ let $R_k\ge2$, $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, let $b_k$ be orthonormal copies of the unit in $Y^{\otimes m_k}$ and $S_k$ the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$. Let $X^t$ have finite trace norm for all $t>0$ and $m_k\le L(1+\log(n_kR_k))$. For every sequence $\delta_k\to0$ and every $t>0$ the extended trace norm (\dref{extended-trace-norm}) of $e^{-t(\pi(S_k)+\delta_k)}-\Lambda_kX^t\adj{\Lambda_k}$ tends to $0$, where $\Lambda_k=\SCode{b_k}T_k$.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Along a finite spin tower with $n_0\ge2$ let $R_k\ge2$, $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, let $b_k$ be orthonormal copies of the unit in $Y^{\otimes m_k}$ and $S_k$ the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$. Let $X^t$ have finite trace norm for all $t>0$ and $m_k\le L(1+\log(n_kR_k))$. For every sequence $\delta_k\to0$ and every $t>0$ the extended trace norm (\dref{extended-trace-norm}) of $e^{-t(\pi(S_k)+\delta_k)}-\Lambda_kX^t\adj{\Lambda_k}$ tends to $0$, where $\Lambda_k=\SCode{b_k}T_k$.'''
 lean = "CategoryTheory.Center.tendsto_siteHeat"
 
 [[output]]
@@ -338,7 +337,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T₀ →
       ‖NormedSpace.exp (((t : ℂ) * Complex.I) • stageProjection Y _ (S k)) ∘L (siteCode (b k) ∘L T.T k) -
         (siteCode (b k) ∘L T.T k) ∘L stripUnitary X t‖ ≤ ε'''
-statement = '''Along a finite spin tower with $n_0\ge2$ let $R_k\ge2$, $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, let $b_k$ be orthonormal copies of the unit in $Y^{\otimes m_k}$ and $S_k$ the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$. For all $T_0$ and $\varepsilon>0$, eventually $\norm{e^{\ii t\pi(S_k)}\Lambda_k-\Lambda_kU_X(t)}\le\varepsilon$ for all $\abs t\le T_0$, where $\Lambda_k=\SCode{b_k}T_k$ and $U_X$ is the unitary group of the heat $X$ (\dref{strip-unitary}).'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Along a finite spin tower with $n_0\ge2$ let $R_k\ge2$, $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, let $b_k$ be orthonormal copies of the unit in $Y^{\otimes m_k}$ and $S_k$ the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$. For all $T_0$ and $\varepsilon>0$, eventually $\norm{e^{\ii t\pi(S_k)}\Lambda_k-\Lambda_kU_X(t)}\le\varepsilon$ for all $\abs t\le T_0$, where $\Lambda_k=\SCode{b_k}T_k$ and $U_X$ is the unitary group of the heat $X$ (\dref{strip-unitary}).'''
 lean = "CategoryTheory.Center.tendsto_siteEvolution"
 
 [[output]]
@@ -354,5 +353,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
       ringOp Puncture.unit.dual (ringRotation Puncture.unit.obj.obj Y Y' (T.n k * (R * m))).toLinearMap ^ (R * m)
     U ∈ unitary (NeutralRing C Y (T.n k * (R * m)) →L[ℂ] NeutralRing C Y (T.n k * (R * m))) ∧
       U ∘L (siteCode b ∘L T.T k) = (siteCode b ∘L T.T k) ∘L (Rot (1 / T.n k) : H →L[ℂ] H)'''
-statement = '''Let $T$ be a finite spin tower with rotations $\mathrm{Rot}$ of the net, $R>0$ and $b$ orthonormal copies of the unit. The $Rm$-th power $U$ of the rotation of the neutral ring of $n_kRm$ sites, the rotation by one group, is unitary and $U\Lambda=\Lambda\,\mathrm{Rot}(1/n_k)$ for $\Lambda=\SCode{b}T_k$.'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}). Let $T$ be a finite spin tower with rotations $\mathrm{Rot}$ of the net, $R>0$ and $b$ orthonormal copies of the unit. The $Rm$-th power $U$ of the rotation of the neutral ring of $n_kRm$ sites, the rotation by one group, is unitary and $U\Lambda=\Lambda\,\mathrm{Rot}(1/n_k)$ for $\Lambda=\SCode{b}T_k$.'''
 lean = "CategoryTheory.Center.siteRotation_comp_siteCode"
