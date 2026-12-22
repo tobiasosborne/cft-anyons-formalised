@@ -543,6 +543,7 @@ import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
+import CftAnyons.Results.Fusion.GradedMinusOnePuncture
 import CftAnyons.Results.Fusion.GroupCode
 import CftAnyons.Results.Fusion.GroupGateLift
 import CftAnyons.Results.Fusion.GroupPairStep
@@ -567,6 +568,7 @@ import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
 import CftAnyons.Results.Fusion.MarkWave
+import CftAnyons.Results.Fusion.MinusOneMatching
 import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
