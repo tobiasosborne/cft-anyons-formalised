@@ -1,0 +1,142 @@
+\modulehead{sector-lower-bound}{A lower bound of the ring Hamiltonian with charged letters at every puncture}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}).
+
+\textbf{Data.} Let $n,R\ge2$, $d\ge1$ and $N=nR$. Let a finite list of trials be given (\dref{trial-objects}), indexed by a finite set
+$Q$ that may be empty, with marks $b_q$, swept marks $A_q$ and probes $c_q$, and let every $c_q$ have a standard solution
+(\dref{standard-solution}). Let $X$ be an object with a standard solution, $v_l$ one letter in $X$ for every decorated letter $l$ with
+data in $\upto d$ (\dref{sector-letter}), with the objects of the trials (\dref{letter-object}), and let the $v_l$ be orthonormal
+copies (\dref{object-copies}). Let $p_q\in\CC$ with $\abs{p_q}=1$, let $K_q$ be an operator on the spin words of $n$ letters in
+$\upto d$ (\dref{spin-word-space}), and $K'_q$ its program operator on the data space (\dref{sparse-program}), $q\in Q$.
+
+\textbf{lower.} For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $N_0\in\NN$ such that the following holds for all data as
+above with $N\ge N_0$, all $K_q$ self-adjoint, $\norm{K_q}<N$ and $K_q\ge-c_0$. Let $z=(a,e)$ be in the centre with unitary
+half-braiding (\dref{unitary-half-braiding}) and a standard solution for $a$, such that the trials test $z$ with the constant
+$\sigma$ (\dref{trial-gap}). Let $H_z$ be the ring Hamiltonian (\dref{sector-hamiltonian}) of the $v_l$, the $p_q$ and the $K'_q$.
+Then $\RePart\ip x{H_zx}\ge-(c_0+\varepsilon)\norm x^2$ for every $x$ in the ring space (\dref{ring-hilbert-space}).
+
+\textbf{stage.} For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $N_0\in\NN$ such that the following holds for all data as
+above with $N\ge N_0$, $\norm{K_q}<N$ and $K_q\ge-c_0$, where $X=Y^{\otimes m}$ with the nested solution
+(\dref{tensor-power-pairing}) of a standard solution of an object $Y$. Let $M=Nm$, let the trials test every puncture
+(\dref{standard-puncture}) with the constant $\sigma$, and let $S\in\StAlg M$ (\dref{stage-algebra}) be self-adjoint and the site
+Hamiltonian of these data (\dref{sector-site-hamiltonian}). Then $\norm{\ee^{-tS}}\le\ee^{t(c_0+\varepsilon)}$ for every $t\ge0$
+(\dref{operator-exponential}).
+\end{statement}
+\begin{proof}
+\emph{Local notation.} Let $\sigma>0$, $c_0\ge0$, $\varepsilon>0$. Let $D$ be the data space, the functions on the words of $N$ registers
+with values in $\upto d$ or blank, and $P$ the projection of $D$ onto the sparse code (\dref{sparse-program}). For $z=(a,e)$ let
+$F^0_q=\Hom a{b_q}$ and $M^0_q=\Hom a{A_q\otimes c_q}$ with the trace form as inner product, and $i_q$, $j_q$ the start and the
+return map (\dref{trial-start}, \dref{trial-back}). Put $\delta=N^{-2}$ and $Z=Z_N=1+(2N-1)\delta^2$ (\dref{clock-norm}). Let
+$F=\bigoplus_wF_w$ be the sum of the sectors of all words $w$ of $N$ clock letters (\dref{word-sector}), $J\colon F\to\Kz zN$ the map
+of the word sectors (\dref{word-sector-map}), $C$ the clock selector (\dref{clock-selector}) of the rows at $\delta$, $G$ the mark
+hopping (\dref{mark-hopping}) of the $p_q$ and of the hops $h_e$ (\dref{sector-hop}), $\kappa_w$ the programs of the $K'_q$ on the
+sectors (\dref{sector-program}), $B=\bigoplus_w\kappa_w$ (\dref{block-diagonal}) and
+\[ L=N^{108}C+N^{40}\bigl(G-2(1-Z^{-1})\bigr)+B . \]
+Path words are the words with one mark in \dref{clock-path-word}, which \dref{clock-path-chart} uses: $w_{q,j,u}$ has the mark of the trial $q$ in the cell $j$, and $u$ is
+one of the steps idle, sweep $y$, finished, branch $k$, with $y,k\in\upto{N-1}$. In steps $\langle1\rangle1$ to $\langle1\rangle7$ the
+data and $z$ are as in \textbf{lower}, but $N\ge2$ is the only condition on $N$, unless a step says otherwise.
+
+\step{1}{1} (Program operators) Every $K'_q$ is self-adjoint, $\norm{K'_q}\le N$, $K'_q$ maps the sparse code into itself, and
+$\ip u{K'_qu}\ge-c_0\norm u^2$ for every $u\in D$, in the sparse code or not.
+\pf \mref{sparse-program.energy}, with $0<R$, $K_q$ self-adjoint, $\norm{K_q}\le N$ and $K_q\ge-c_0$, gives the first two claims,
+$PK'_q=K'_q$, which is the third, and $K'_q\ge-c_0$ on $D$, because $c_0\ge0$. The last inequality is where $c_0\ge0$ is needed: by
+\dref{sparse-program}, $K'_q$ is $K_q$ on the spin words at the offset $0$, the number $N$ on the rest of the sparse code and $0$ on
+the orthogonal complement of the sparse code, and $-c_0$ is a lower bound of each of the three.
+
+\step{1}{2} (Tensor factor) Let $E$ be a finite-dimensional Hilbert space. Then
+$\ip t{(\one_E\otimes K'_q)t}\ge-c_0\norm t^2$ for every $t\in E\otimes D$.
+\pf Let $(e_i)$ be an orthonormal basis of $E$ and $t=\sum_ie_i\otimes u_i$. The products of $(e_i)$ and an orthonormal basis of $D$ are an orthonormal basis of
+$E\otimes D$ (\tref{mathlib-tensor-orthonormal-basis}). So $\norm t^2=\sum_i\norm{u_i}^2$ and
+$\ip t{(\one\otimes K'_q)t}=\sum_i\ip{u_i}{K'_qu_i}\ge-c_0\sum_i\norm{u_i}^2$ by $\langle1\rangle1$. For $E=0$ both sides are $0$.
+
+\step{1}{3} (Charts) $i_q$ and $j_q$ are isometries, and there are path charts (\dref{clock-path-chart}) $\phi_q$, $q\in Q$, of the rows of
+$C$ with the spaces $F^0_q$, $M^0_q$, $F^0_q$, the spin space $D$, the maps $i_q$, $j_q$, the branch length $N-1$ and one common family of
+branch spaces $Y_k\subseteq D$, $k\in\upto{N-1}$, such that
+\begin{enumerate}[label=(\alph*),nosep]
+\item on the branch word with $k=N-2$, $\kappa_w$ is $(Z/\delta^2)\,\one\otimes K'_q$ in the coordinate in
+$F^0_q\otimes Y_{N-2}\subseteq F^0_q\otimes D$, that is $\phi_q(\kappa_wx)=(Z/\delta^2)(\one\otimes K'_q)\phi_q(x)$ for $x\in F_w$;
+\item $\kappa_w=0$ on every path word that is not a branch word with $k=N-2$.
+\end{enumerate}
+\pf \mref{sector-clock-chart.chart} for the operators $K'_q$ and the data set $\upto d$, which is not empty as $d\ge1$. Its hypotheses are
+those of \textbf{Data} and \textbf{lower}, and that $K'_q$ maps the sparse code into itself, which is $\langle1\rangle1$. The number
+$N-2\in\upto{N-1}$ exists as $N\ge2$. The set $Q$ may be empty.
+
+\step{1}{4} (The kernel lies on the path words) Let $y\in F$ be supported on words with one mark and $Cy=0$. For $q\in Q$ and
+$j\in\upto N$ let $t_{q,j}\in F^0_q\otimes D$ be the coordinate of $y$ on the idle word $w_{q,j,\mathrm{idle}}$. Then the coordinate of
+$y$ on the branch word $w_{q,j,k}$, $k\in\upto{N-1}$, is $\delta t_{q,j}$ in $F^0_q\otimes D$, $\norm y^2=Z\sum_{q,j}\norm{t_{q,j}}^2$, and
+$y_w=0$ for every word $w$ that is not a path word.
+\step{2}{1} The words $w_{q,j,u}$ are pairwise different for different $(q,j,u)$.
+\pf The only mark of $w_{q,j,u}$ is in the cell $j$, so the word determines $j$. The letter there is $B^0_q$, $A_q$, $B^1_q$ or $P_q$, so
+it determines $q$ and which of the four kinds $u$ has. For a sweep the only letter $H_q$ is at the offset $y+1$ from $j$, and for a branch
+the only letter $G_{q,i}$ is at the offset $i=k+1$. So $u$ is determined.
+\step{2}{2} The coordinates and norms of $y$ on the path words of $q$ at $j$ are: $t_{q,j}$ on the idle word;
+$\delta(i_q\otimes\one)t_{q,j}$, of norm $\delta\norm{t_{q,j}}$, on each of the $N-1$ sweep words; a vector $g$ with
+$(j_q\otimes\one)g=\delta(i_q\otimes\one)t_{q,j}$, of norm $\delta\norm{t_{q,j}}$, on the finished word; $\delta t_{q,j}$ on each of the $N-1$
+branch words. Moreover $\norm y^2=Z\sum_{q,j}\norm{t_{q,j}}^2$.
+\pf \mref{kernel-multiplicity-bound.kernel} with $n=N$ and $m=N-1$, as $N\ge2$, $\delta>0$ and $\langle1\rangle3$. Its number
+$1+(N+(N-1))\delta^2$ is $Z$. The norms follow because $i_q\otimes\one$, $j_q\otimes\one$ and the unitaries of the chart preserve norms.
+\qedstep{2} \pf By $\langle2\rangle2$, for fixed $q,j$,
+\[ \sum_u\norm{y_{w_{q,j,u}}}^2=\bigl(1+(N-1)\delta^2+\delta^2+(N-1)\delta^2\bigr)\norm{t_{q,j}}^2=Z\norm{t_{q,j}}^2 . \]
+Summed over $q$ and $j$ this is $\norm y^2=\sum_w\norm{y_w}^2$, the sum over all words. By $\langle2\rangle1$ the left side is the part of
+this sum over the path words, each once. So the other terms are $0$.
+
+\step{1}{5} (Energy on the kernel) Let $y\in F$ be supported on words with one mark and $Cy=0$. Then
+$\RePart\ip y{By}\ge-c_0\norm y^2$.
+\pf Let $t_{q,j}$ be as in $\langle1\rangle4$. By \dref{block-diagonal} $\ip y{By}=\sum_w\ip{y_w}{\kappa_wy_w}$. By $\langle1\rangle4$ only the path
+words contribute, and by $\langle1\rangle3$(b) among them only the branch words $w_{q,j,N-2}$. The unitary of the chart preserves the inner
+product, the inner product of $F^0_q\otimes Y_{N-2}$ is that of $F^0_q\otimes D$, and the coordinate of $y$ is $\delta t_{q,j}$. So
+by $\langle1\rangle3$(a), $\langle1\rangle2$ and $\langle1\rangle4$
+\[ \ip y{By}=\sum_{q,j}\frac Z{\delta^2}\ip{\delta t_{q,j}}{(\one\otimes K'_q)\delta t_{q,j}}=Z\sum_{q,j}\ip{t_{q,j}}{(\one\otimes K'_q)t_{q,j}}
+\ge-c_0Z\sum_{q,j}\norm{t_{q,j}}^2=-c_0\norm y^2 . \]
+Nothing is used about the number of independent $y$. If $Q=\emptyset$, or if no trial accepts $z$ in the sense that $i_qf=j_qg$ has only the
+solution $f=g=0$ for every $q$, then all $t_{q,j}$ are $0$, since by \mref{kernel-multiplicity-bound.kernel} they lie in $E_q\otimes D$ with $E_q$ the space of the $f$
+with $i_qf\in\ran j_q$; so $y=0$ and the claim is $0\ge0$.
+
+\step{1}{6} (The part with letters) Let $N_0$ be the number $n_0$ of \mref{kernel-multiplicity-bound.uniform} for $\sigma,c_0,\varepsilon$. If
+$N\ge N_0$, then $\RePart\ip y{Ly}\ge-(c_0+\varepsilon)\norm y^2$ for every $y\in F$.
+\pf In \mref{kernel-multiplicity-bound.uniform} take $n=N$, $m=N-1$, $s=N^2$, the charts of $\langle1\rangle3$ and the $p_q$, $h_e$, $\kappa_w$. Its number $1+(N+(N-1))\delta^2$ is $Z$,
+$s^{54}=N^{108}$ and $s^{20}=N^{40}$, so its operator is $L$. Its hypotheses hold: the inequality with $\sigma$ for all $q,f,g$ is
+\dref{trial-gap}, as the $i_q,j_q$ of the charts are the start and the return map; $\abs{p_q}=1$; $\norm{h_e}\le1$ by
+\mref{sector-clock-form.bounds}; the lower bound of $B$ on the kernel is $\langle1\rangle5$; $N\le s$; and $\norm B\le2N^6\le N^{12}=s^6$ by
+\mref{sector-clock-form.bounds}, as $\norm{K'_q}\le N$ and $K'_q$ is self-adjoint ($\langle1\rangle1$), and $N^6\ge2$. The number $n_0$ is given before the
+instance, that is before $n,R,d$, the list $Q$, the trials, $X$, the letters, the $p_q$, the $K_q$ and $z$.
+
+\step{1}{7} (Splitting of the ring) $H_z$ is self-adjoint. For $x\in\Kz zN$ let $y=\adj Jx$ and $r=x-Jy$. Then
+$\norm x^2=\norm y^2+\norm r^2$, $\ip x{H_zx}=\ip y{Ly}+\ip r{H_zr}$, and $\RePart\ip r{H_zr}\ge\tfrac12N^{108}\norm r^2\ge0$.
+\pf By \mref{sector-clock-form.form}, $\adj JJ=\one$, $\ran J=\bigcap_j\ker P_j$ with the unused projections $P_j$
+(\dref{sector-unused-projection}), and $H_zJ=JL$, since $s^{-1}=\delta$ for $s=N^2$. So $\adj Jr=\adj Jx-y=0$, that is $r$ is orthogonal to
+$\ran J$, and $\norm{Jy}=\norm y$. By \mref{sector-clock-local.unused}, whose hypotheses are $\abs{p_q}=1$ and
+$\langle1\rangle1$, $H_z$ is self-adjoint and the last claim holds. The mixed terms vanish:
+$\ip r{H_zJy}=\ip r{JLy}=0$ and $\ip{Jy}{H_zr}=\ip{H_zJy}r=0$. Finally $\ip{Jy}{H_zJy}=\ip{Jy}{JLy}=\ip y{Ly}$. This includes $F=0$,
+$\ran J=0$ and $r=0$.
+
+\step{1}{8} \textbf{lower} holds, with the $N_0$ of $\langle1\rangle6$.
+\pf For $N\ge N_0$, $\langle1\rangle7$ and $\langle1\rangle6$ give
+$\RePart\ip x{H_zx}\ge-(c_0+\varepsilon)\norm y^2+0\ge-(c_0+\varepsilon)(\norm y^2+\norm r^2)=-(c_0+\varepsilon)\norm x^2$, as $c_0+\varepsilon\ge0$.
+
+\step{1}{9} (Blocks at all punctures) Let the data and $S$ be as in \textbf{stage} with $N\ge N_0$, $N_0$ from
+$\langle1\rangle6$. Let $p=(z,a')$ be a puncture with $z=(a,e)$, and $S_p$ the block of $S$ at $p$ (\dref{stage-puncture-projection}). Then
+$\RePart\ip x{S_px}\ge-(c_0+\varepsilon)\norm x^2$ for every $x\in\Kz zM$, the ring of $M$ cells $Y$.
+\pf Every $K_q$ is self-adjoint, since $K_q\ge-c_0$ says that $K_q+c_0$ is positive, and $c_0$ is real. The
+half-braiding of $z$ is unitary and the solution $(a,a')$ is standard (\dref{standard-puncture}, \dref{unitary-centre}), the nested solution of
+$X=Y^{\otimes m}$ is standard by \mref{nested-block-bend.standard}, and the trials test $z$ with the constant $\sigma$. So $\langle1\rangle8$
+holds for the ring Hamiltonian $H_p$ of $N$ cells $X$ at $p$. By \mref{ring-of-blocks.unitary}, the regrouping $W=\SReg Nm$ (\dref{site-regrouping}) from the
+ring of $N$ cells $X$ to the ring of $M=Nm$ cells $Y$ is unitary, and $S_pW=WH_p$ by \dref{sector-site-hamiltonian}. For $x\in\Kz zM$ let
+$f=W^{-1}x$. Then $\ip x{S_px}=\ip{Wf}{WH_pf}=\ip f{H_pf}$ and $\norm f=\norm x$. If the ring space at $p$ has dimension $0$, then
+$x=0$ and the claim is $0\ge0$; such punctures need no exception.
+
+\step{1}{10} \textbf{stage} holds, with the $N_0$ of $\langle1\rangle6$.
+\pf Let $\Theta\colon\StAlg M\to\NatFam M$ be the star isomorphism of \dref{stage-algebra-equivalence} and $T=\Theta(S)$. $T$ is self-adjoint,
+and its block at the pair $(p,p)$ is $S_p$ by \dref{stage-puncture-projection}. By $\langle1\rangle9$ the hypothesis of
+\mref{all-puncture-lower-bound.heat} holds with $m=-(c_0+\varepsilon)$ at every puncture. So $\norm{\ee^{-tT}}\le\ee^{t(c_0+\varepsilon)}$ for
+$t\ge0$. By \mref{stage-algebra.norm} $\Theta$ preserves the norm. So it is continuous, it maps the exponential series of $-tS$ to that of $-tT$ (\tref{mathlib-exp-series-calculus}), and
+$\norm{\ee^{-tS}}=\norm{\Theta(\ee^{-tS})}=\norm{\ee^{-tT}}$.
+
+\qedstep{1} \pf $\langle1\rangle8$ and $\langle1\rangle10$. The number $N_0$ was chosen in $\langle1\rangle6$ from $\sigma$, $c_0$ and $\varepsilon$ alone.
+\end{proof}
+\begin{remark}
+The bound is not claimed at a puncture that the trials do not test with the constant $\sigma$. At a tested puncture nothing is said about the spectrum above the bound, and
+the kernel of the test may have any dimension or be zero. The input \texttt{sparse-code.spaces} is not used. That the kernel of $C$ lies on
+the path words is derived in $\langle1\rangle4$ from the norm in \texttt{kernel-multiplicity-bound.kernel}; it also follows from the list of the clock words with one mark in
+the module \texttt{clock-words}, which is not an input. In \textbf{stage} the unitarity of the regrouping is used at each puncture separately.
+\end{remark}
