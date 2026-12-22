@@ -1,0 +1,158 @@
+\modulehead{group-gate-lift}{Lifts of the gates of a refinement circuit to the ring}
+\begin{statement}
+Let $\cat$ be a unitary fusion category and $Y$ an object with a standard solution with dual $Y'$. Let
+$m\ge1$, $ms\ge1$, $M=ms$, $d\in\NN$ and $\Lambda$ a finite set. Let
+$g_{(x,\lambda)}\colon\funit\to Y^{\otimes s}$, $(x,\lambda)\in\upto d\times\Lambda$, be orthonormal copies of the unit
+(\dref{unit-copies}). For $\chi\colon\Lambda^{\Zmod m}\to\CC$ let $\GCode g\chi$ be the group code map
+(\dref{group-code-map}). A gate $H$ of width $\ell$ on the ring of $m$ bins with the word basis
+$\sv w$, $w\colon\Zmod m\to\upto d$ (\dref{spin-word-basis}), has a first bin $j_H\in\Zmod m$, a size $k_H\le\ell$ and
+a unitary operator $O_H$ supported on the run of $k_H$ bins from $j_H$ (\dref{bin-gate}, \dref{bin-support},
+\dref{cyclic-arc}). Let $r_H=\min(k_H,m)$. The representative of $j_H$ in $\{0,\dots,m-1\}$ is also written $j_H$.
+
+\textbf{gate.} For every gate $H$ there is a unitary $W$ of $\NatFam{M}$ (\dref{natural-family-algebra}) such that
+$sr_H+(M-sr_H)=M$, $W$ lies in the arc subalgebra (\dref{arc-subalgebra}) of the $sr_H$ sites from $sj_H$, and
+$\nproj{M}(W)\,\GCode g\chi=\GCode g\chi\,O_H$ for every $\chi$ (\dref{neutral-projection}).
+
+\textbf{layers.} Let $(L_1,\dots,L_q)$ be a list of $q\le\mathrm{depth}$ layers, each a list of gates of width
+$\mathrm{width}$ whose runs are pairwise disjoint, as in \dref{bin-circuit}. There is a list
+$(E_1,\dots,E_{q})$ of layers of arc unitaries on the ring of $m$ groups of $s$ sites with the bounds
+$\mathrm{depth}$ and $\mathrm{width}$ (\dref{arc-unitary-layers}) such that, for every $\chi$,
+\[
+  \nproj{M}(\Pi E_q\cdots\Pi E_1)\,\GCode g\chi=\GCode g\chi\,\Pi L_q\cdots\Pi L_1 .
+\]
+Here $\Pi E_i$ is the product of the families of the entries of $E_i$ in the order of the list, and $\Pi L_i$ the product
+of the operators $O_H$ of the gates $H$ of $L_i$ in the order of the list, as in \dref{bin-circuit-operator}.
+\end{statement}
+\begin{proof}
+Write $fh$ for first $h$, then $f$. Since $ms\ge1$, $s\ge1$. Identify $\Zmod m$ with $\{0,\dots,m-1\}$ by the
+representatives. Let $X=Y^{\otimes s}$ and let $\sigma=\texttt{finRotate m}$, the map $i\mapsto i+1$ modulo $m$. In
+$\langle1\rangle1$ to $\langle1\rangle10$ fix a gate $H$ and write $k,j,r,O$ for $k_H,j_H,r_H,O_H$. Let $b=m-r\ge0$ and
+$A=\{j,\dots,j+k-1\}\subseteq\Zmod m$. For a set $S$, $u\in S^r$ and $e\in S^b$ let $w(u,e)=(ue)\circ\sigma^{-j}$, a word
+$\Zmod m\to S$, where $ue$ is the concatenation. For a word $z$ of $m$ letters in $\upto d\times\Lambda$ let
+$[z]\colon\funit\to Y^{\otimes M}$ be the word $z$ of the family $g$ (\dref{unit-word}) followed by the regrouping
+$X^{\otimes m}\to Y^{\otimes M}$ (\dref{block-power-iso}). A pair of words $u\in(\upto d)^r$, $\lambda\in\Lambda^r$ is read
+as the word $(u,\lambda)$ with the letters $(u_x,\lambda_x)$, and likewise for other lengths.
+
+\step{1}{1} The classes $j+x$ modulo $m$, $0\le x<r$, are pairwise distinct, and $A$ is the set of these classes. So the
+run of $k$ bins from $j$ is the run of $r$ bins from $j$.
+\pf Let $0\le x,x'<r$ and $j+x\equiv j+x'$ modulo $m$. Then $m$ divides $x-x'$ and $\abs{x-x'}<r\le m$, so $x=x'$. If $k\le m$,
+then $r=k$ and the second claim is \dref{cyclic-arc}. If $k>m$, then $r=m$, and the $m$ distinct classes
+$j+x$, $0\le x<m$, are all of $\Zmod m$. They lie in $A$, so $A=\Zmod m$.
+
+\step{1}{2} For every set $S$, $u\in S^r$, $e\in S^b$ and $0\le i<m$, let $i'$ be the residue of $i-j$ modulo $m$ in
+$\{0,\dots,m-1\}$. Then $w(u,e)_i=u_{i'}$ if $i'<r$, and $w(u,e)_i=e_{i'-r}$ if $i'\ge r$. The first case holds if and only
+if $i\in A$.
+\pf $\sigma^{-j}$ maps $i$ to $i'$, and $ue$ reads $u$ on the first $r$ positions and $e$ on the last $b$. By
+$\langle1\rangle1$ $i\in A$ if and only if $i\equiv j+x$ for some $0\le x<r$, that is $i'=x<r$. Nothing is assumed on
+$j+r$. If $j+r>m$, the run goes through the seam: the letters $u_x$ with $x<m-j$ are read at the bins $j,\dots,m-1$ and
+those with $x\ge m-j$ at the bins $j+x-m$, that is $0,\dots,j+r-m-1$.
+
+\step{1}{3} For every set $S$ the map $(u,e)\mapsto w(u,e)$ is a bijection of $S^r\times S^b$ onto $S^{\Zmod m}$. The
+restriction $w(u,e)|_A$ depends only on $u$, and $w(u,e)$ and $w(u',e')$ agree off $A$ if and only if $e=e'$.
+\pf Concatenation is a bijection $S^r\times S^b\to S^m$, since $r+b=m$, and precomposition with the permutation
+$\sigma^{-j}$ is a bijection. The other two claims are $\langle1\rangle2$: as $i$ runs through the complement of $A$,
+$i'-r$ runs through $0,\dots,b-1$.
+
+\step{1}{4} There are numbers $F_{u',u}\in\CC$, $u,u'\in(\upto d)^r$, such that
+$O\,\sv{w(u,e)}=\sum_{u'}F_{u',u}\,\sv{w(u',e)}$ for all $u\in(\upto d)^r$ and all $e\in(\upto d)^b$.
+\pf Let $f$ be the function of \dref{bin-support} for $O$ and $A$, and $F_{u',u}=f(w(u',e)|_A,w(u,e)|_A)$, which does not
+depend on $e$ by $\langle1\rangle3$ (if $(\upto d)^b$ is empty, the claim is empty). By \dref{bin-support} and
+$\langle1\rangle3$, $\ip{\sv{w(u',e')}}{O\,\sv{w(u,e)}}$ is $F_{u',u}$ if $e'=e$ and $0$ if $e'\ne e$. By $\langle1\rangle3$
+the $\sv{w(u',e')}$ are the whole orthonormal basis (\dref{spin-word-basis}), so these are all coefficients of
+$O\,\sv{w(u,e)}$.
+
+\step{1}{5} Let $d\ge1$. Then $\sum_{u'}\conj{F_{u',u}}F_{u',\tilde u}=\kron u{\tilde u}$ for all
+$u,\tilde u\in(\upto d)^r$.
+\pf Since $d\ge1$, there is a word $e\in(\upto d)^b$; for $b=0$ it is the empty word. By $\langle1\rangle4$ the left side is
+$\ip{O\,\sv{w(u,e)}}{O\,\sv{w(\tilde u,e)}}$. This is $\ip{\sv{w(u,e)}}{\sv{w(\tilde u,e)}}$, since $O$ is unitary
+(\dref{bin-gate}), and equals $\kron u{\tilde u}$ by $\langle1\rangle3$.
+
+\step{1}{6} Let $d\ge1$. For $u\in(\upto d)^r$ and $\lambda\in\Lambda^r$ let $v_{(u,\lambda)}\colon\funit\to X^{\otimes r}$
+be the word $(u,\lambda)$ of the family $g$, and $f_{(u,\lambda)}=\sum_{u'}F_{u',u}\,v_{(u',\lambda)}$. Both families are
+orthonormal copies of the unit in $X^{\otimes r}$.
+\pf For $v$ this is \mref{neutral-ring-schedule.words}, as a word in $\upto d\times\Lambda$ is the same as a pair
+$(u,\lambda)$. For $f$, by \dref{unit-copies} for $v$ and by $\langle1\rangle5$,
+\[
+  \adj{f_{(u,\lambda)}}f_{(\tilde u,\tilde\lambda)}
+  =\sum_{u',\tilde u'}\conj{F_{u',u}}F_{\tilde u',\tilde u}\,\adj{v_{(u',\lambda)}}v_{(\tilde u',\tilde\lambda)}
+  =\kron\lambda{\tilde\lambda}\sum_{u'}\conj{F_{u',u}}F_{u',\tilde u}\,\one_{\funit}
+  =\kron\lambda{\tilde\lambda}\kron u{\tilde u}\,\one_{\funit}.
+\]
+
+\step{1}{7} Let $d\ge1$. There is $B\in\End{X^{\otimes r}}$ with $\adj BB=\one$, $B\adj B=\one$ and
+$Bv_{(u,\lambda)}=\sum_{u',\lambda'}\tau_{(u,\lambda),(u',\lambda')}\,v_{(u',\lambda')}$ for all $u,\lambda$, where
+$\tau_{(u,\lambda),(u',\lambda')}=F_{u',u}\kron\lambda{\lambda'}$.
+\pf The index set $(\upto d\times\Lambda)^r$ is finite. Number it by $\upto K$, $K$ its cardinality, and apply
+\mref{unit-isotypic-unitary.extend} to the families $v$ and $f$ of $\langle1\rangle6$ in the object $X^{\otimes r}$. It
+gives a unitary $B$ with $Bv_{(u,\lambda)}=f_{(u,\lambda)}$. If $\Lambda$ is empty and $r\ge1$, then $K=0$ and only the
+unitarity is claimed.
+
+\step{1}{8} Let $d\ge1$. There is a unitary $W$ of $\NatFam{M}$ in the arc subalgebra of the $sr$ sites from $sj$ with
+\[
+  \nproj{M}(W)\,[(w(u,e),w(\lambda,\kappa))]=\sum_{u'}F_{u',u}\,[(w(u',e),w(\lambda,\kappa))]
+\]
+for all $u\in(\upto d)^r$, $e\in(\upto d)^b$, $\lambda\in\Lambda^r$ and $\kappa\in\Lambda^b$.
+\pf Apply \mref{block-gate.run} with $a=r$, $b=m-r$, the start $j$, the finite family $g$, $T=B$ and the $\tau$ of
+$\langle1\rangle7$. Here $rs+bs=ms=M$, so $bs=M-sr$, and the first site is $js=sj$. The word that reads $(u,\lambda)$ at the run
+and $(e,\kappa)$ off it is $((u,\lambda)(e,\kappa))\circ\sigma^{-j}$, and this is $(w(u,e),w(\lambda,\kappa))$ letter by letter
+($\langle1\rangle2$ for $S=\upto d$ and $S=\Lambda$). The sum over $(u',\lambda')$ with the coefficients $\tau$ leaves
+$\lambda'=\lambda$.
+
+\step{1}{9} Let $d\ge1$. For the $W$ of $\langle1\rangle8$, $\nproj{M}(W)\,\GCode g\chi=\GCode g\chi\,O$ for every $\chi$.
+\pf Let $y\colon\Zmod m\to\upto d$. By $\langle1\rangle3$ $y=w(u,e)$ for one pair $(u,e)$. By \mref{group-code.apply}
+$\GCode g\chi\,\sv y=\sum_l\chi(l)\,[(y,l)]$, over all $l\colon\Zmod m\to\Lambda$, and each $l$ is $w(\lambda,\kappa)$ for one
+pair $(\lambda,\kappa)$ by $\langle1\rangle3$. By $\langle1\rangle8$, \mref{group-code.apply} again and $\langle1\rangle4$,
+\[
+  \nproj{M}(W)\,\GCode g\chi\,\sv y=\sum_l\chi(l)\sum_{u'}F_{u',u}\,[(w(u',e),l)]
+  =\sum_{u'}F_{u',u}\,\GCode g\chi\,\sv{w(u',e)}=\GCode g\chi\,O\,\sv y .
+\]
+The $\sv y$ are a basis (\dref{spin-word-basis}). $W$ was chosen before $\chi$.
+
+\step{1}{10} \textbf{gate} holds.
+\pf Since $r\le m$, $sr\le ms=M$ and $sr+(M-sr)=M$. For $d\ge1$ use $\langle1\rangle8$ and $\langle1\rangle9$. Let $d=0$. Since
+$m\ge1$, there is no word $\Zmod m\to\upto0$, so the spin word space is $0$ and both sides of the identity are $0$ for every
+$W$. Take $W=\one$. It is unitary, and it lies in the arc subalgebra, which is a unital $*$-subalgebra: by the rule of
+\dref{arc-subalgebra} with $B=\one$.
+
+\step{1}{11} Let $H,H'$ be gates with disjoint runs of $k_H$ bins from $j_H$ and of $k_{H'}$ bins from $j_{H'}$. Then
+the run of $r_H$ groups from $j_H$ and the run of $r_{H'}$ groups from $j_{H'}$ are disjoint, and so are the run of $sr_H$
+sites from $sj_H$ and the run of $sr_{H'}$ sites from $sj_{H'}$ in $\Zmod M$.
+\pf By $\langle1\rangle1$ for $H$ and $H'$ the runs of groups are the given runs. A site $y$ with $0\le y<ms$ belongs to the
+group $\lfloor y/s\rfloor$. The site $sj_H+z$, $0\le z<sr_H$, with $z=sx+c$, $0\le c<s$, $0\le x<r_H$, is
+$s(j_H+x)+c$, and modulo $ms$ it belongs to the group $j_H+x$ modulo $m$, also when $j_H+x\ge m$. So a common site would
+belong to a common group.
+
+\step{1}{12} For every gate $H$ of width $\mathrm{width}$ choose $W_H$ by $\langle1\rangle10$, and let
+$\hat H=(j_H,r_H,W_H)$. Let $E_i$ be the list of the $\hat H$ for $H$ in $L_i$, in the order of $L_i$, for $1\le i\le q$. Then
+$(E_1,\dots,E_q)$ has at most $\mathrm{depth}$ layers, and every entry has $r_H\le\mathrm{width}$.
+\pf There is one $E_i$ for each $L_i$, so their number is $q\le\mathrm{depth}$. By \dref{bin-gate}
+$r_H=\min(k_H,m)\le k_H\le\mathrm{width}$.
+
+\step{1}{13} $(E_1,\dots,E_q)$ consists of layers of arc unitaries with the bounds $\mathrm{depth}$ and
+$\mathrm{width}$.
+\pf The clauses of \dref{arc-unitary-layers} are: at most $\mathrm{depth}$ layers and numbers of groups at most
+$\mathrm{width}$, by $\langle1\rangle12$; pairwise disjoint runs of groups in $E_i$, by $\langle1\rangle11$ for the pairs of
+entries at different positions of $L_i$, whose runs are disjoint by hypothesis; and for every entry a unitary in the arc
+subalgebra of the $sr_H$ sites from $sj_H$ with $sr_H+(M-sr_H)=M$, by $\langle1\rangle10$.
+
+\step{1}{14} For every list $L$ of gates, with the list $E$ of the $\hat H$ for $H$ in $L$, and every $\chi$,
+$\nproj{M}(\Pi E)\,\GCode g\chi=\GCode g\chi\,\Pi L$.
+\pf Induction on the length of $L$. By \dref{neutral-projection} $\nproj{M}$ is multiplicative and unital. For the empty list
+both products are $\one$. For $L=HL'$, with $E=\hat HE'$, by the induction hypothesis and $\langle1\rangle10$,
+$\nproj{M}(W_H\,\Pi E')\,\GCode g\chi=\nproj{M}(W_H)\,\GCode g\chi\,\Pi L'=\GCode g\chi\,O_H\,\Pi L'$.
+
+\step{1}{15} For $0\le i\le q$ and every $\chi$,
+$\nproj{M}(\Pi E_i\cdots\Pi E_1)\,\GCode g\chi=\GCode g\chi\,\Pi L_i\cdots\Pi L_1$.
+\pf Induction on $i$. For $i=0$ both products are empty. For $i\ge1$, by the induction hypothesis and $\langle1\rangle14$,
+$\nproj{M}(\Pi E_i)\,\nproj{M}(\Pi E_{i-1}\cdots\Pi E_1)\,\GCode g\chi
+=\nproj{M}(\Pi E_i)\,\GCode g\chi\,\Pi L_{i-1}\cdots\Pi L_1=\GCode g\chi\,\Pi L_i\,\Pi L_{i-1}\cdots\Pi L_1$.
+
+\qedstep{1} \pf \textbf{gate} is $\langle1\rangle10$. \textbf{layers} is $\langle1\rangle13$ and $\langle1\rangle15$ with
+$i=q$. The list of layers was chosen before $\chi$.
+\end{proof}
+\begin{remark}
+Extreme sizes. For $k_H=0$ the run is empty, there is one word $u$, and $O_H$ is a scalar of modulus $1$ if $d\ge1$. Then
+$X^{\otimes0}=\funit$ and $W_H$ is this scalar. For $k_H\ge m$ the run is the whole ring, $b=0$ and $e$ is the empty word.
+The lift keeps the marks $l$. So one $W_H$ serves every $\chi$.
+Disjointness is used only for the clause on disjoint runs in $\langle1\rangle13$, not for the products.
+\end{remark}
