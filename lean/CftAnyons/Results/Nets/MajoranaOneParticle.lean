@@ -157,7 +157,8 @@ theorem majoranaSpace_arc_orthogonal (I : ProperArc) :
   ext x
   change x ∈ majoranaSpace (I : Set (OnePoint ℝ))ᶜ ↔
     x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ))
-  have h : 1 - arcProjection I.compl = arcProjection I := by rw [arcProjection_compl, sub_sub_cancel]
+  have h : 1 - arcProjection I.compl = arcProjection I := by
+    rw [arcProjection_compl, sub_sub_cancel]
   rw [mem_majoranaSpace_compl_iff hι I.measurableSet_turns, ← arcProjection, ← h, arcProjection,
     ← Lp.indicatorCLM_compl, Lp.indicatorCLM_apply_eq_zero_iff, mem_majoranaSpace_iff_ae hι]
   rfl
