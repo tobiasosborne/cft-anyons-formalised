@@ -42,6 +42,13 @@ theorem IsExponential.norm_zero {e : K → H} (he : IsExponential e) : ‖e 0‖
   rw [← sq_eq_sq₀ (norm_nonneg _) zero_le_one, one_pow, @norm_sq_eq_re_inner ℂ, he.inner_apply,
     inner_zero_left, Complex.exp_zero, RCLike.one_re]
 
+/-- Bounded operators that agree on the exponential vectors are equal.
+`db: exponential-map` -/
+theorem IsExponential.ext_clm {e : K → H} (he : IsExponential e) {S T : H →L[ℂ] H}
+    (h : ∀ f, S (e f) = T (e f)) :
+    S = T :=
+  ContinuousLinearMap.ext_on he.dense_span (by rintro _ ⟨f, rfl⟩; exact h f)
+
 variable [CompleteSpace H]
 
 /-- The exponential algebra of `P`: the bicommutant of the operators

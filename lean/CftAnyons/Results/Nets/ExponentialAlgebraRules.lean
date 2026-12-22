@@ -126,11 +126,6 @@ theorem image_expAlgebra (P : K →L[ℂ] K) (u : unitary (K →L[ℂ] K)) (V : 
 
 namespace IsExponential
 
-omit [CompleteSpace K] [CompleteSpace H] in
-private theorem ext_clm (he : IsExponential e) {S T : H →L[ℂ] H} (h : ∀ f, S (e f) = T (e f)) :
-    S = T :=
-  ContinuousLinearMap.ext_on he.dense_span (by rintro _ ⟨f, rfl⟩; exact h f)
-
 private theorem inner_apply_right {P : K →L[ℂ] K} (hP : IsStarProjection P) (f g : K) :
     ⟪f, P g⟫_ℂ = ⟪P f, g⟫_ℂ :=
   ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.1 hP.isSelfAdjoint) f g).symm
@@ -382,12 +377,6 @@ private theorem gens_subset_centralizer (he : IsExponential e) (hP : IsStarProje
   congr 2
   · rw [add_comm]
   · abel
-
-private theorem centralizer_centralizer_subset {M : Type*} [Mul M] {S T : Set M}
-    (h : S ⊆ T.centralizer.centralizer) :
-    S.centralizer.centralizer ⊆ T.centralizer.centralizer := by
-  have := centralizer_subset (centralizer_subset h)
-  rwa [centralizer_centralizer_centralizer] at this
 
 /-- The exponential algebra is monotone in the projection.
 `module: exponential-algebra-rules.mono` -/

@@ -108,11 +108,6 @@ theorem separableSpace (he : IsExponential e) [SeparableSpace K] : SeparableSpac
 
 /-! ### Second quantisation of unitaries -/
 
-/-- Bounded operators that agree on the exponential vectors are equal. -/
-private theorem ext_clm (he : IsExponential e) {S T : H →L[ℂ] H} (h : ∀ f, S (e f) = T (e f)) :
-    S = T :=
-  ContinuousLinearMap.ext_on he.dense_span (by rintro _ ⟨f, rfl⟩; exact h f)
-
 /-- A unitary of the source acts by `e f ↦ e (u f)` on the target of an exponential map. This is
 a homomorphism of unitary groups, and it preserves strong continuity.
 `module: exponential-vectors.unitary` -/

@@ -7,6 +7,8 @@ module
 
 public import CftAnyons.Defs.CellArc
 public import CftAnyons.Defs.CircleNet
+import CftAnyons.Defs.ShortArc
+import CftAnyons.ForMathlib.CentralizerImage
 import CftAnyons.Results.Nets.ArcLifts
 
 /-! # Generation of an arc algebra by the algebras of short inner arcs
@@ -21,41 +23,6 @@ bound on their length may depend on the inner arc that contains them.
 open Set
 
 namespace CftAnyons
-
-private theorem centralizer_centralizer_subset {M : Type*} [Mul M] {S T : Set M}
-    (h : S ⊆ centralizer (centralizer T)) :
-    centralizer (centralizer S) ⊆ centralizer (centralizer T) := by
-  simpa only [centralizer_centralizer_centralizer] using
-    centralizer_subset (centralizer_subset h)
-
-private theorem circleTurnPoint_injOn_Ioo (c : ℝ) :
-    InjOn circleTurnPoint (Ioo c (c + 1)) := by
-  intro x hx y hy he
-  have hT : 0 < 2 * Real.pi := by positivity
-  refine mul_left_cancel₀ hT.ne' (Circle.exp_injOn_of_forall_sub_mem_Ioo
-    (s := (2 * Real.pi * ·) '' Ioo c (c + 1)) ?_ (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
-    (netCayley.symm.injective he))
-  rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩
-  exact ⟨by nlinarith [hu.1, hv.2], by nlinarith [hu.2, hv.1]⟩
-
-/-- Cutting a turn arc at an inner turn leaves the two turn arcs on either side. -/
-private theorem image_circleTurnPoint_diff {a p b : ℝ} (hap : a < p) (hpb : p < b)
-    (hb : b < a + 1) :
-    circleTurnPoint '' Ioo a b \ {circleTurnPoint p} =
-      circleTurnPoint '' Ioo a p ∪ circleTurnPoint '' Ioo p b := by
-  have hsub : Ioo a b ⊆ Ioo a (a + 1) := Ioo_subset_Ioo_right hb.le
-  have hp : p ∈ Ioo a b := ⟨hap, hpb⟩
-  rw [← image_singleton, ← ((circleTurnPoint_injOn_Ioo a).mono hsub).image_sdiff_subset
-    (singleton_subset_iff.mpr hp), ← image_union]
-  congr 1
-  ext x
-  simp only [mem_sdiff, mem_Ioo, mem_singleton_iff, mem_union]
-  constructor
-  · rintro ⟨hx, hne⟩
-    exact (lt_or_gt_of_ne hne).imp (fun h ↦ ⟨hx.1, h⟩) fun h ↦ ⟨h, hx.2⟩
-  · rintro (hx | hx)
-    · exact ⟨⟨hx.1, hx.2.trans hpb⟩, hx.2.ne⟩
-    · exact ⟨⟨hap.trans hx.1, hx.2⟩, hx.1.ne'⟩
 
 namespace CircleNet
 
@@ -83,7 +50,7 @@ theorem IsStronglyAdditive.algebras_eq_cells
         (ProperArc.ofTurnIoo (t 0) (t n) hfirst (hlast.trans hlt))
         (ProperArc.ofTurnIoo (t n) (t (n + 1)) hlast (by linarith)) (circleTurnPoint (t n))
         (mem_image_of_mem _ (mem_Ioo.mpr ⟨hfirst, hlast⟩))
-        (image_circleTurnPoint_diff hfirst hlast hlt)]
+        (ProperArc.ofTurnIoo_sdiff_singleton _ hlt hfirst hlast)]
       refine centralizer_centralizer_subset (union_subset ?_ ?_)
       · refine (ih (hlast.trans hlt)).trans (centralizer_subset (centralizer_subset ?_))
         refine iUnion₂_mono' ?_
