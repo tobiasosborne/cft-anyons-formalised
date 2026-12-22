@@ -229,6 +229,7 @@ import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
@@ -657,6 +658,7 @@ import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.ArcLifts
 import CftAnyons.Results.Nets.BadEventBound
+import CftAnyons.Results.Nets.ChargeGates
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
@@ -737,6 +739,8 @@ import CftAnyons.Results.Nets.MovingVacuum.Continuity
 import CftAnyons.Results.Nets.MovingVacuum.Gates
 import CftAnyons.Results.Nets.MovingVacuum.Moves
 import CftAnyons.Results.Nets.MovingVacuumDataExists
+import CftAnyons.Results.Nets.MovingVacuumDataExists.Equidistant
+import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
