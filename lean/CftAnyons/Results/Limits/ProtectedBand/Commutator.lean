@@ -88,8 +88,8 @@ theorem compression_commutator
   have hl : (Vₑ).adjoint ∘L P₁ ∘L (U[K, t] * X₁ * U[K, -t] * Y₁) ∘L P₁ ∘L Vₑ =
       (P * U[D, t]) * (X * (P * U[D, -t] + φ (-t) • (1 - P)) * Y) * P := by
     dsimp only [K, P₁, X₁, Y₁]
-    rw [regroup_left, S.adjoint_band_inclusion_comp_exp P D hP hPD, S.mapL_one_comp_band_inclusion, regroup_middle,
-      inner_exp_protected S P D X Y hP hPD (-t)]
+    rw [regroup_left, S.adjoint_band_inclusion_comp_exp P D hP hPD,
+      S.mapL_one_comp_band_inclusion, regroup_middle, inner_exp_protected S P D X Y hP hPD (-t)]
   have hr : (Vₑ).adjoint ∘L P₁ ∘L (Y₁ * (U[K, t] * X₁ * U[K, -t])) ∘L P₁ ∘L Vₑ =
       P * (Y * (P * U[D, t] + φ t • (1 - P)) * X) * (P * U[D, -t]) := by
     dsimp only [K, P₁, X₁, Y₁]
