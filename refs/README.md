@@ -60,3 +60,26 @@ citation, link, form. Check `~/Projects/cft-anyons` and its notes for links befo
 | `index/` | Longo, Roberts, A theory of dimension, arXiv:funct-an/9604008v1 | PDF |
 | `index/` | Bartels, Douglas, Henriques, Dualizability and index of subfactors, arXiv:1110.5671v2 | PDF |
 | `index/` | Bischoff, Kawahigashi, Longo, Rehren, Tensor categories and endomorphisms of von Neumann algebras, arXiv:1407.4793v3 | PDF |
+| `index/` | Casini, Magán, A generalization of the DHR theorem for higher form symmetries, arXiv:2511.21810v1 | PDF |
+| `index/` | Magán, Three faces of symmetry, arXiv:2612.27344v1 | PDF |
+| `index/` | Bartels, Douglas, Henriques, Conformal nets V: dualizability, arXiv:1905.03393v1 | PDF |
+| `index/` | Henriques, Bicommutant categories from conformal nets, arXiv:1701.02052 | PDF |
+| `index/` | Henriques, Conformal nets are factorization algebras, arXiv:1611.05529 | PDF |
+| `index/` | Henriques, Penneys, Bicommutant categories from fusion categories, arXiv:1511.05226 | PDF |
+| `index/` | Kong, Zheng, Categories of quantum liquids III, arXiv:2201.05726v1 | PDF |
+| `index/` | Naaijkens, Kosaki-Longo index and classification of charges in 2D quantum spin models, arXiv:1303.4420 | PDF |
+| `index/` | Fiedler, Naaijkens, Osborne, Jones index, secret sharing and total quantum dimension, arXiv:1608.02618v2 | PDF |
+| `index/` | Benini, Carmona, Naaijkens, Schenkel, C*-categorical prefactorization algebras for superselection sectors and topological order, arXiv:2505.07960v3 | PDF |
+| `index/` | Hataishi, Jaklitsch, Jones, Yamashita, On the structure of DHR bimodules of abstract spin chains, arXiv:2504.06094v2 | PDF |
+| `index/` | Jones, The generalized Landau paradigm for quasi-local algebras, arXiv:2612.31353 | PDF |
+| `index/` | Nill, Szlachányi, Quantum chains of Hopf algebras with quantum double cosymmetry, arXiv:hep-th/9509100 | PDF |
+| `index/` | Ruzzi, Essential properties of the vacuum sector for a theory of superselection sectors, arXiv:math-ph/0304005v2 | PDF |
+| `index/` | Del Vecchio, Giorgetti, Infinite index extensions of local nets and defects, arXiv:1703.03605v1 | PDF |
+| `index/` | Neshveyev, Yamashita, Drinfeld center and representation theory for monoidal categories, arXiv:1501.07390v3 | PDF |
+| `index/` | Müger, On superselection theory of quantum fields in low dimensions, arXiv:0909.2537v1 | PDF |
+| `index/` | Bachmann, Getz, Naaijkens, Wray, Stacking and the triviality of invertible phases, arXiv:2511.08382v2 | PDF |
+| `index/` | Vadnerkar, An operator-algebraic framework for anyons and defects in quantum spin systems, thesis, arXiv:2601.05515v1 | PDF |
+| `index/` | Wallick, Wilming, A nonabelian anyon violates Haag duality, arXiv:2609.01267v1 | PDF |
+| `index/` | Kawahigashi, Conformal field theory, tensor categories and operator algebras, arXiv:1503.05675 | PDF |
+| `index/` | Giorgetti, Rehren, Braided categories of endomorphisms as invariants for local quantum field theories, arXiv:1512.01995v1 | PDF |
+| `index/` | Carpi, Conti, Hillier, Weiner, Representations of conformal nets, universal C*-algebras and K-theory, arXiv:1202.2543v4 | PDF |

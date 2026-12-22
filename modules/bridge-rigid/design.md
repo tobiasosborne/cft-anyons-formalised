@@ -142,6 +142,9 @@ All mathematical content is in 2 and 3, hence in KLM. Ours is bookkeeping.
 
 ### 3.3 Route D: a direct proof [derived here, unreviewed]
 
+**Credit** (added 2026-12-22, `audits/2026-12-22-conjugates-from-index-literature.md`). The formula `γ(a) = E(m*am)` and the expansion `x = m E(m*x)` are Longo-Rehren, hep-th/9411077, eqs. (4.2) and (4.3), p. 21, with
+`m = λ^{1/2}v*`; the absorbing object is in BDH I and Henriques-Penneys. The statement was not found without PCT or covariance in the sources searched. Whether KLM's proofs already give it is being checked. Do not call it new.
+
 **Claim.** Let `A` be a circle net on a separable space, rotation covariant, Haag dual, strongly additive and spatially split, with finite two-interval index in the sense P for all pairs of bounded arcs with
 disjoint closures. Then `A` has charge cancellation.
 
