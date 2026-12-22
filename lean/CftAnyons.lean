@@ -19,8 +19,6 @@ import CftAnyons.Defs.LabelSpread
 import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
-import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingOfSplit
-import CftAnyons.ForMathlib.CategoryTheory.Rotation
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
@@ -188,9 +186,13 @@ import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
+import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
+import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
+import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingOfSplit
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+import CftAnyons.ForMathlib.CategoryTheory.Rotation
 import CftAnyons.ForMathlib.CentralizerImage
 import CftAnyons.ForMathlib.CfcEigenvector
 import CftAnyons.ForMathlib.CfcFiniteSpectrum

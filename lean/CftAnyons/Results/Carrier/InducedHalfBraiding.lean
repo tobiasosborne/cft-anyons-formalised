@@ -5,9 +5,10 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
+public import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
+public import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
 public import CftAnyons.Results.Carrier.InducedHalfBraiding.Braiding
-public import Mathlib.CategoryTheory.Adjunction.Comma
+public import CftAnyons.Results.Fusion.StandardDuals
 
 /-!
 # The forgetful functor from the centre has a left adjoint with unitary values
@@ -39,37 +40,9 @@ namespace CategoryTheory
 open MonoidalCategory ExactPairing
 open scoped DaggerCategory
 
-/-- A functor `G` is a right adjoint if every object `X` has a morphism `η : X ⟶ G.obj Y` through
-which every morphism `X ⟶ G.obj Z` factors uniquely. -/
-private theorem Functor.isRightAdjoint_of_existsUnique {C : Type*} {D : Type*} [Category* C]
-    [Category* D] (G : D ⥤ C) (h : ∀ X : C, ∃ (Y : D) (η : X ⟶ G.obj Y),
-      ∀ (Z : D) (f : X ⟶ G.obj Z), ∃! g : Y ⟶ Z, η ≫ G.map g = f) : G.IsRightAdjoint := by
-  rw [isRightAdjoint_iff_hasInitial_structuredArrow]
-  intro X
-  obtain ⟨Y, η, h⟩ := h X
-  choose g hg huniq using h
-  exact (Limits.IsInitial.ofUniqueHom (X := StructuredArrow.mk η)
-    (fun A ↦ StructuredArrow.homMk (g A.right A.hom) (hg _ _))
-    fun A m ↦ StructuredArrow.ext _ _ (huniq _ _ _ (StructuredArrow.w m))).hasInitial
-
 section Monoidal
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {A A' B B' V W X Z : C}
-
-private theorem inv_natural (b : HalfBraiding Z) (f : V ⟶ W) :
-    f ▷ Z ≫ (b.β W).inv = (b.β V).inv ≫ Z ◁ f := by
-  rw [Iso.comp_inv_eq, Category.assoc, b.naturality, Iso.inv_hom_id_assoc]
-
-private theorem inv_tensor (b : HalfBraiding Z) (U V : C) :
-    (b.β (U ⊗ V)).inv = (α_ _ _ _).hom ≫ U ◁ (b.β V).inv ≫ (α_ _ _ _).inv ≫ (b.β U).inv ▷ V ≫
-      (α_ _ _ _).hom := by
-  rw [← cancel_mono (b.β (U ⊗ V)).hom, Iso.inv_hom_id, b.monoidal]
-  simp [← comp_whiskerRight_assoc, ← whiskerLeft_comp_assoc]
-
-private theorem inv_unit (b : HalfBraiding Z) :
-    (b.β (𝟙_ C)).inv = (λ_ Z).hom ≫ (ρ_ Z).inv := by
-  rw [← cancel_epi (b.β (𝟙_ C)).hom, Iso.hom_inv_id, b.β_tensorUnit_hom]
-  simp
 
 variable [DaggerCategory C] [ExactPairing A A'] [ExactPairing B B']
 
@@ -121,7 +94,7 @@ private theorem close_tensor (b : HalfBraiding Z) (f : X ⟶ Z) :
   calc
     _ = 𝟙 _ ⊗≫ W ◁ (B ◁ f ≫ (b.β B).inv) ▷ B' ⊗≫ ((b.β W).inv ▷ (B ⊗ B') ≫
           (Z ⊗ W) ◁ (η_ B B')†) ⊗≫ 𝟙 _ := by
-      rw [inv_tensor]; monoidal
+      rw [HalfBraiding.β_inv_tensor]; monoidal
     _ = _ := by rw [← whisker_exchange, extend]; monoidal
 
 /-- The composite of the adjoint of a diagonal block with the extension of `f`. -/
@@ -149,7 +122,7 @@ private theorem dagger_block_comp_extend (b : HalfBraiding Z) (f : X ⟶ Z) (x :
           (Z ⊗ W) ◁ (η_ B B')† ⊗≫ 𝟙 _ := by rw [h]; monoidal
     _ = 𝟙 _ ⊗≫ (x† ≫ x) ▷ (X ⊗ B') ⊗≫ ((W ⊗ B) ◁ f ≫ (b.β (W ⊗ B)).inv) ▷ B' ⊗≫
           (Z ⊗ W) ◁ (η_ B B')† ⊗≫ 𝟙 _ := by
-      rw [← inv_natural, whisker_exchange_assoc]; monoidal
+      rw [← HalfBraiding.β_inv_naturality, whisker_exchange_assoc]; monoidal
     _ = _ := by rw [← close_tensor]; monoidal
 
 omit [DaggerMonoidal C] in
@@ -163,7 +136,9 @@ private theorem unitInclusion_comp_extend (b : HalfBraiding Z) (f : X ⟶ Z) (a 
     _ = 𝟙 _ ⊗≫ (a ▷ X ≫ A ◁ f ≫ (b.β A).inv) ⊗≫ (Z ⊗ A) ◁ a' ⊗≫
           Z ◁ (η_ A A')† ⊗≫ 𝟙 _ := by rw [whisker_exchange]; monoidal
     _ = _ := by
-      rw [← whisker_exchange_assoc, inv_natural, inv_unit, tensorHom_def]; monoidal
+      rw [← whisker_exchange_assoc, HalfBraiding.β_inv_naturality, HalfBraiding.β_tensorUnit_inv,
+        tensorHom_def]
+      monoidal
 
 omit [ExactPairing A A'] in
 private theorem unitInclusion_comp_dagger (a : 𝟙_ C ⟶ A) (a' : 𝟙_ C ⟶ A') :

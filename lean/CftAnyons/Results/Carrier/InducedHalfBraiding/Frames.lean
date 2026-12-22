@@ -6,8 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.ForMathlib.CategoryTheory.Rotation
+public import CftAnyons.Results.Fusion.OrthogonalDecomposition
 public import CftAnyons.Results.Fusion.SphericalTrace
-public import CftAnyons.Results.Fusion.StandardDuals
 
 /-!
 # Frames of simple objects
