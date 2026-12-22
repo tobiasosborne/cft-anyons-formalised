@@ -1,7 +1,7 @@
 # Design of lattice-vector-tower (L41 §§3, 4 and what L42 §1 takes from them)
 
-Status: design accepted with changes on 2026-12-22 (`audits/2026-12-22-lattice-vector-tower.md`, ruling in `STRANDS.md`). No interface
-written. `refinement-step` is verified since, so the `sorry` named below is gone in `scratch/bank/VectorTowerReview.lean`.
+Status: verified, all eleven modules, 2026-12-22 (8bfcd0d). The text below is the design as it was reviewed
+(`audits/2026-12-22-lattice-vector-tower.md`); where it says that `stageStep` is unproved it is out of date.
 Source: cft-anyons `a19ec78`, `research/net-vector-lattice.md` (L41) §§3, 4, `research/net-vector-limit.md` (L42) §1, and their reviews.
 Draft: `scratch/bank/VectorTower.lean` (git ignores `scratch/bank`).
 

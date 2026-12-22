@@ -1,0 +1,66 @@
+id = "grid-cut-law"
+title = "The law of the cuts on a grid: normalisation and gaps"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+lean_module = "CftAnyons.Results.Nets.GridCutLaw"
+prover = ""
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+Helper of cyclic-vector-code-exists, no operators and no net. `normalised` makes the code an isometry; `gaps` shows that the cuts of a
+configuration with nonzero amplitude keep their cyclic order and nearly the gaps of the reference partition, scaled by 2^-k, so there is no bad event.
+The lift y starts at any chosen lift s of the place of label 0. The hypotheses of `gaps` force m ≥ 17.'''
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[output]]
+name = "normalised"
+type = '''{m : ℕ} [NeZero m] (ξ : Fin m → ℝ) {q : ℕ} (hq : 0 < q) {n g : ℕ} [NeZero n] (hg : 0 < g) (k : ℕ)
+    (hL : 64 * q * 4 ^ k ∣ n * g) :
+    ∑ x : Fin (cutCount m k) → ZMod n × Fin g, cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ^ 2 =
+      ((n * g : ℕ) : ℝ) ^ cutCount m k'''
+statement = '''Let $m,q,n,g\ge1$, $\xi\in\RR^{m}$ and $k\in\NN$ such that $64\,q\,4^k$ divides $ng$. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}, and $N_k=2^km$ \dref{cut-count}. Then $\sum_xF_k(x)^2=(ng)^{N_k}$, where $x$ runs over all configurations of $N_k$ labels on the grid of the points $j/n+o/(ng)$ \dref{grid-point}.'''
+lean = "CftAnyons.sum_cutLaw_sq"
+
+[[output]]
+name = "gaps"
+type = '''{m : ℕ} [NeZero m] {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ} (hq : 0 < q)
+    (hge : ∀ i, 1 / q ≤ nextCut ξ i - ξ i) (hlt : ∀ i, nextCut ξ i - ξ i < 1 / 16) (k : ℕ)
+    {x : Fin (cutCount m k) → UnitAddCircle} (hx : cutLaw ξ (cutJitter q) k x ≠ 0) (s : ℝ)
+    (hs : (s : UnitAddCircle) = x 0) :
+    ∃ y : Fin (cutCount m k) → ℝ, (∀ i, (y i : UnitAddCircle) = x i) ∧ y 0 = s ∧
+      ∀ (i : Fin (cutCount m k)) (j : Fin m), i.val / 2 ^ k = j.val →
+        |2 ^ k * (nextCut y i - y i) - (nextCut ξ j - ξ j)| ≤ 3 / (64 * q)'''
+statement = '''Let $m,q\ge1$, $\xi\in\RR^{m}$ with $\xi_0=0$ and $1/q\le\NextCut{\xi}{j}-\xi_j<1/16$ for all $j$ \dref{next-cut}, $k\in\NN$, and let $x$ be a configuration of $N_k$ labels in $\Circ$ with $F_k(x)\ne0$, where $F_k$ is the amplitude \dref{cut-law} for $\xi$ and $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $s$ be a real lift of $x_0$. Then there are real lifts $y_i$ of all $x_i$ with $y_0=s$ and $\bigl|2^k(\NextCut{y}{i}-y_i)-(\NextCut{\xi}{j}-\xi_j)\bigr|\le3/(64q)$ for every label $i$, where $j$ is the integer part of $i/2^k$.'''
+lean = "CftAnyons.exists_lift_of_cutLaw_ne_zero"

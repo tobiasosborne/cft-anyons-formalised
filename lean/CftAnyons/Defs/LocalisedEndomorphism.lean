@@ -99,6 +99,24 @@ theorem isTransportable_id (A : CircleNet H) : A.IsTransportable id := by
   intro L hL
   exact ⟨id, 1, isLocalisedIn_id A L hL, one_mem _, by intros; simp⟩
 
+/-- The value of a transportable endomorphism on a bounded arc is a unitary conjugate, by one
+unitary for the arc. `db: transportable-endomorphism` -/
+theorem IsTransportable.exists_unitary_of_bounded {A : CircleNet H} {ρ : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (h : A.IsTransportable ρ) (a b : ℝ) (hab : a < b) :
+    ∃ u ∈ unitary (H →L[ℂ] H), ∀ T ∈ A.algebras (ProperArc.ofIoo a b hab),
+      u * ρ T * star u = T := by
+  have hL : b + 1 < b + 2 := by linarith
+  obtain ⟨ρ', u, hρ', hu, hi⟩ := h (.ofIoo (b + 1) (b + 2) hL) (ProperArc.isBounded_ofIoo _ _ _)
+  refine ⟨u, hu, fun T hT ↦ ?_⟩
+  have hd : Disjoint (ProperArc.ofIoo a b hab : Set (OnePoint ℝ))
+      (ProperArc.ofIoo (b + 1) (b + 2) hL) := by
+    rw [ProperArc.coe_ofIoo, ProperArc.coe_ofIoo,
+      disjoint_image_iff OnePoint.coe_injective, Set.disjoint_left]
+    exact fun y hy hy' ↦ by linarith [hy.2, hy'.1]
+  rw [hi _ (ProperArc.isBounded_ofIoo a b hab) T hT,
+    hρ'.localised _ (ProperArc.isBounded_ofIoo a b hab) hd T hT, mul_assoc,
+    Unitary.mul_star_self_of_mem hu, mul_one]
+
 /-- A localised map preserves the union of the bounded local algebras.
 `db: localised-endomorphism` -/
 theorem localised_mapsTo (A : CircleNet H)
