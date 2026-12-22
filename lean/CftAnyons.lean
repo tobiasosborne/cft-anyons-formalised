@@ -130,6 +130,7 @@ import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparseClock
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
+import CftAnyons.Defs.SpatialArcRepresentations
 import CftAnyons.Defs.SpectralMultiplier
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.StageAlgebra
@@ -569,6 +570,7 @@ import CftAnyons.Results.Nets.NormalExtension
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.ShortArcExtension
 import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 import CftAnyons.Results.Nets.ShortArcExtension.Line
