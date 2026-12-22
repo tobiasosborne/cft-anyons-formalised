@@ -1,0 +1,209 @@
+\modulehead{neutral-ring-schedule}{Block lengths and unit copies for the neutral rings of a finite spin tower}
+\begin{statement}
+\textbf{reassociate.} In a dagger monoidal category (\dref{dagger-monoidal}) the
+regrouping $g_{m,N}\colon(Y^{\otimes m})^{\otimes N}\to Y^{\otimes Nm}$
+(\dref{block-power-iso}) is unitary for every object $Y$ and all $m,N\in\NN$.
+
+\textbf{words.} Let $\cat$ be a unitary fusion category and $(b_i)_{i\in I}$ a
+family of orthonormal copies of the unit in an object $X$ (\dref{unit-copies}).
+For every $M$ the words $b_w$, $w\in I^M$ (\dref{unit-word}), are orthonormal
+copies of the unit in $X^{\otimes M}$.
+
+\textbf{flatten.} Let $(b_i)_{i\in I}$ be morphisms $\funit\to Y$ in a monoidal
+category and $w=(w_0,\dots,w_{N-1})$ with $w_j\in I^m$. Then
+$g_{m,N}\,(b_\bullet)_{w}=b_{w_0w_1\cdots w_{N-1}}$: the regrouping of the word
+whose letters are the words $b_{w_j}\colon\funit\to Y^{\otimes m}$ is the word of
+the concatenation, whose letter at the site $i<Nm$ is the letter $i\bmod m$ of
+$w_{\lfloor i/m\rfloor}$.
+
+\textbf{letters.} Let $n,R\ge2$, $N=nR$ and let $V$ be a finite set with
+$\abs{V}^n\le N$. The clock letters of length $N$ with one label, each taken with
+its payloads over $V$ (\dref{clock-letter}, \dref{sparse-clock-payload}), are at
+most $4N^3$ in number.
+
+\textbf{schedule.} Let $Y$ be the object of a unit site (\dref{unit-site}) in a
+unitary fusion category, $n_k\ge2$ and $d_k$ natural numbers and $c_k$ real
+numbers, $k\in\NN$. There are natural numbers $R_k,m_k$ and a real $L>0$ such that
+for every $k$, with $N_k=n_kR_k$: $R_k\ge2$, $d_k^{n_k}\le N_k$, $c_k<N_k$,
+$0<m_k\le L(1+\log N_k)$, $R_k$ divides $R_{k+1}$, $m_kR_k<2m_{k+1}R_{k+1}$, and
+$Y^{\otimes m_k}$ has a family of orthonormal copies of the unit
+(\dref{unit-copies}) indexed by the clock letters of length $N_k$ with their
+payloads over a set of $d_k$ elements.
+\end{statement}
+\begin{proof}
+Throughout, $r_{m,n}$ is the regrouping of \dref{tensor-power-iso} and
+$\lambda_X\colon\funit\otimes X\to X$ the left unitor.
+
+\step{1}{1} \textbf{reassociate} holds.
+\pf Induction on $N$ with \dref{block-power-iso}. The map $g_{m,0}$ is the
+identity of $\funit$, which is unitary. Let $g_{m,N}$ be unitary and
+$X=Y^{\otimes m}$. By \dref{dagger-monoidal}
+$\adj{(\one_X\otimes g_{m,N})}=\one_X\otimes\adj{g_{m,N}}
+=\one_X\otimes g_{m,N}^{-1}=(\one_X\otimes g_{m,N})^{-1}$, and $r_{m,Nm}$ is
+unitary by \dref{tensor-power-iso}. So
+$g_{m,N+1}=r_{m,Nm}(\one_X\otimes g_{m,N})$ is a composite of two unitary
+isomorphisms and is unitary. No case distinction for $m=0$ is needed.
+
+\step{1}{2} Let $X$ and $(b_i)_{i\in I}$ be as in \textbf{words}, $M\in\NN$ and
+$w,x\in I^{M+1}$ with first letters $w_0,x_0$ and remaining words $w',x'\in I^M$.
+Then $\adj{b_x}b_w=\lambda_{\funit}\,
+(\adj{b_{x_0}}b_{w_0}\otimes\adj{b_{x'}}b_{w'})\,\lambda_{\funit}^{-1}$.
+\pf By \dref{unit-word} $b_w=(b_{w_0}\otimes b_{w'})\lambda_{\funit}^{-1}$, and
+the same for $x$. By \dref{dagger-monoidal}, which holds in a unitary fusion
+category by \dref{unitary-fusion-category}, $\lambda_{\funit}$ is unitary and
+$\adj{(f\otimes h)}=\adj f\otimes\adj h$. So
+$\adj{b_x}=\lambda_{\funit}(\adj{b_{x_0}}\otimes\adj{b_{x'}})$. Compose, and use
+that $\otimes$ is a functor.
+
+\step{1}{3} \textbf{words} holds.
+\pf Induction on $M$. For $M=0$ there is one word, the empty one, its morphism is
+$\one_{\funit}$ by \dref{unit-word}, $\adj{\one_{\funit}}\one_{\funit}
+=\one_{\funit}$, and there are no two different words. Let the claim hold for $M$
+and $w,x\in I^{M+1}$. If $w=x$, both factors in the middle of $\langle1\rangle2$
+are $\one_{\funit}$, by \dref{unit-copies} for $(b_i)$ and by induction, so
+$\adj{b_w}b_w=\lambda_{\funit}\lambda_{\funit}^{-1}=\one_{\funit}$. If $w\ne x$,
+then $w_0\ne x_0$ or $w'\ne x'$, and the first or the second factor is $0$, for
+the same two reasons. The tensor product is bilinear on morphisms by
+\dref{unitary-fusion-category}, so $\adj{b_x}b_w=0$.
+
+\step{1}{4} Let $(b_i)_{i\in I}$ be morphisms $\funit\to Y$ in a monoidal
+category, $u\in I^m$, $v\in I^n$ and $uv\in I^{m+n}$ the concatenation. Then
+$r_{m,n}(b_u\otimes b_v)\lambda_{\funit}^{-1}=b_{uv}$.
+\pf Induction on $m$ with \dref{tensor-power-iso}. For $m=0$ we have
+$b_u=\one_{\funit}$, $uv=v$ and $r_{0,n}=\lambda_{Y^{\otimes n}}$, and
+$\lambda_{Y^{\otimes n}}(\one_{\funit}\otimes b_v)=b_v\lambda_{\funit}$ by
+naturality. Let the claim hold for $m$ and let $u\in I^{m+1}$ have first letter
+$u_0$ and remaining word $u'$. Insert
+$b_u=(b_{u_0}\otimes b_{u'})\lambda_{\funit}^{-1}$ (\dref{unit-word}) and
+$r_{m+1,n}=(\one_Y\otimes r_{m,n})\alpha$. Naturality of the associator gives
+\[
+  r_{m+1,n}(b_u\otimes b_v)\lambda_{\funit}^{-1}
+  =(\one_Y\otimes r_{m,n})\bigl(b_{u_0}\otimes(b_{u'}\otimes b_v)\bigr)\,
+   \alpha_{\funit,\funit,\funit}
+   (\lambda_{\funit}^{-1}\otimes\one_{\funit})\lambda_{\funit}^{-1}.
+\]
+By the coherence theorem of monoidal categories
+$\alpha_{\funit,\funit,\funit}(\lambda_{\funit}^{-1}\otimes\one_{\funit})
+\lambda_{\funit}^{-1}=(\one_{\funit}\otimes\lambda_{\funit}^{-1})
+\lambda_{\funit}^{-1}$, since both sides are composed of associators and unitors.
+So the right side is
+$\bigl(b_{u_0}\otimes r_{m,n}(b_{u'}\otimes b_v)\lambda_{\funit}^{-1}\bigr)
+\lambda_{\funit}^{-1}=(b_{u_0}\otimes b_{u'v})\lambda_{\funit}^{-1}=b_{uv}$ by
+induction and \dref{unit-word}, because $uv$ has first letter $u_0$ and remaining
+word $u'v$.
+
+\step{1}{5} \textbf{flatten} holds.
+\pf Induction on $N$. For $N=0$ both sides are $\one_{\funit}$. Let the claim hold
+for $N$ and let $w=(w_0,w')$ with $w_0\in I^m$ and $w'=(w_1,\dots,w_N)$. By
+\dref{unit-word} for the family of the words $b_u$, $u\in I^m$, and by
+\dref{block-power-iso},
+\[
+  g_{m,N+1}(b_\bullet)_w
+  =r_{m,Nm}(\one\otimes g_{m,N})(b_{w_0}\otimes(b_\bullet)_{w'})
+   \lambda_{\funit}^{-1}
+  =r_{m,Nm}(b_{w_0}\otimes b_{w_1\cdots w_N})\lambda_{\funit}^{-1},
+\]
+which is $b_{w_0w_1\cdots w_N}$ by $\langle1\rangle4$. The letter of
+$w_0w_1\cdots w_N$ at $i<(N+1)m$ is the letter $i$ of $w_0$ if $i<m$. If $i\ge m$,
+then $m\ge1$, since for $m=0$ there is no site, and the letter is that of
+$w_1\cdots w_N$ at $i-m$, which by induction is the letter $(i-m)\bmod m=i\bmod m$
+of $w_{1+\lfloor(i-m)/m\rfloor}=w_{\lfloor i/m\rfloor}$.
+
+\step{1}{6} Let $n,R,N,V$ be as in \textbf{letters}. The six letters
+$B^0,A,B^1,R,L,H$ together have at most $6(N+1)$ payloads, and the letter $P$ and
+the letters $D_i$, $1\le i\le N-2$, together have $N-1$.
+\pf By \dref{sparse-clock-payload-length} each of the six letters has one register,
+so by \dref{sparse-clock-payload} it has $\abs V+1$ payloads. Here
+$\abs V\le\abs V^n\le N$, since $n\ge1$; for $\abs V=0$ this is $0\le N$. The
+letters $P$ and $D_i$ have no register, so each has one payload, and by
+\dref{clock-letter} there are $1+(N-2)$ of them, since $N\ge4$.
+
+\step{1}{7} In the same situation the letters $G_i$, $1\le i\le N-1$, together have
+at most $(N-1)N^2$ payloads.
+\pf By \dref{sparse-clock-payload-length} and \dref{sparse-clock-payload} the
+payloads of $G_i$ are the sparse prefixes of length $i+1\le N$. As $\abs V^n\le N$,
+there are at most $N^2$ of them by \mref{sparse-prefixes.card_prefix}. By
+\dref{clock-letter} there are $N-1$ letters $G_i$.
+
+\step{1}{8} \textbf{letters} holds.
+\pf The letters in $\langle1\rangle6$ and $\langle1\rangle7$ are all the clock
+letters with one label, by \dref{clock-letter}. So the number is at most
+$6(N+1)+(N-1)+(N-1)N^2=N^3-N^2+7N+5$. Since $N=nR\ge4$, we have
+$7N+5\le 9N\le 3N^2\le3N^3$, and the number is at most $4N^3$.
+
+\step{1}{9} Let $n_k\ge2$, $d_k$ and $c_k$ be as in \textbf{schedule}. Let
+$C_k\in\NN$ with $c_k\le C_k$, let $h_k=2+d_k^{n_k}+C_k$, and define $R_k$ by
+$R_0=h_0$ and $R_{k+1}=n_kR_kh_{k+1}$. Let $N_k=n_kR_k$. Then for every $k$:
+$h_k\le R_k\le N_k$, $R_k$ divides $R_{k+1}$, $R_k\le R_{k+1}$ and
+$N_k\le N_{k+1}$.
+\pf Such a $C_k$ exists, for instance $0$ if $c_k<0$. All $h_k\ge2$ and $n_k\ge2$,
+so $R_k\ge1$ by induction. Then $h_0=R_0$ and $h_{k+1}\le(n_kR_k)h_{k+1}=R_{k+1}$.
+Also $R_k\le n_kR_k=N_k$. By definition $R_{k+1}$ is the multiple $n_kh_{k+1}$ of $R_k$,
+and it is positive, so $R_k\le R_{k+1}$. Finally
+$N_k\le N_kh_{k+1}=R_{k+1}\le N_{k+1}$. No monotonicity of $(n_k)$ is used.
+
+\step{1}{10} In the situation of $\langle1\rangle9$, for every $k$: $R_k\ge2$,
+$d_k^{n_k}\le N_k$ and $c_k<N_k$.
+\pf By $\langle1\rangle9$ $R_k\ge h_k\ge2$, and
+$N_k\ge h_k=2+d_k^{n_k}+C_k$, which is at least $d_k^{n_k}$ and larger than
+$C_k\ge c_k$.
+
+\step{1}{11} In the situation of $\langle1\rangle9$ let $q_k$ be the least
+$q\in\NN$ with $4N_k^3\le2^q$. Then for every $k$: $1\le q_k\le q_{k+1}$ and
+$q_k\le\frac{3}{\log2}(1+\log N_k)$.
+\pf The number $q_k$ exists because the powers of $2$ are unbounded. Since
+$4N_k^3>1=2^0$, $q_k\ne0$. By $\langle1\rangle9$
+$4N_k^3\le4N_{k+1}^3\le2^{q_{k+1}}$, so $q_k\le q_{k+1}$ by minimality. Also by
+minimality $2^{q_k-1}<4N_k^3$. Taking logarithms,
+$(q_k-1)\log2<2\log2+3\log N_k$, so $q_k\log2<3\log2+3\log N_k\le3(1+\log N_k)$,
+since $0<\log2<1$. Divide by $\log2$.
+
+\step{1}{12} Let $a$ be the exponent of the unit site (\dref{unit-site}) and
+$m_k=q_ka$ with $q_k$ as in $\langle1\rangle11$. With $L=3a/\log2$, for every $k$:
+$L>0$, $0<m_k\le L(1+\log N_k)$ and $m_kR_k<2m_{k+1}R_{k+1}$.
+\pf First $a\ge1$. Otherwise $Y^{\otimes0}=\funit$ (\dref{tensor-power}) has two
+orthonormal copies $u_0,u_1\colon\funit\to\funit$. The unit is simple by
+\dref{unitary-fusion-category}, so $\one_{\funit}\ne0$, and $\adj{u_0}u_0=\one_{\funit}$
+gives $u_0\ne0$. A nonzero endomorphism of a simple object is invertible, so
+$\adj{u_1}u_0=0$ gives $\adj{u_1}=0$, against $\adj{u_1}u_1=\one_{\funit}$. So
+$L>0$, and $m_k>0$ and the upper bound follow from $\langle1\rangle11$. By
+$\langle1\rangle11$ and $\langle1\rangle9$ $m_k\le m_{k+1}$ and
+$0<R_k\le R_{k+1}$, so $0<m_kR_k\le m_{k+1}R_{k+1}<2m_{k+1}R_{k+1}$.
+
+\step{1}{13} For every $k$ let $\Lambda_k$ be the set of clock letters of length
+$N_k$ with one label and a payload over a set of $d_k$ elements, with $N_k$ as in
+$\langle1\rangle9$. There is an injective map
+$\phi_k\colon\Lambda_k\to\{0,1\}^{q_k}$.
+\pf By $\langle1\rangle10$ $R_k\ge2$ and $d_k^{n_k}\le N_k$, and $n_k\ge2$. So
+$\Lambda_k$ has at most $4N_k^3$ elements by $\langle1\rangle8$, and
+$4N_k^3\le2^{q_k}$ by $\langle1\rangle11$, which is the number of words of length
+$q_k$ in two letters.
+
+\step{1}{14} Let $u_0,u_1$ be the two copies of the unit in $Y^{\otimes a}$ of the
+unit site. For every $k$ the morphisms
+$b_\ell=g_{a,q_k}\,u_{\phi_k(\ell)}\colon\funit\to Y^{\otimes m_k}$,
+$\ell\in\Lambda_k$, are orthonormal copies of the unit.
+\pf By \dref{unit-site} $(u_0,u_1)$ are orthonormal copies in $Y^{\otimes a}$, so
+by $\langle1\rangle3$ the words $u_w$, $w\in\{0,1\}^{q_k}$, are orthonormal copies
+in $(Y^{\otimes a})^{\otimes q_k}$. The target of $g_{a,q_k}$ is
+$Y^{\otimes q_ka}=Y^{\otimes m_k}$, and $\adj{g_{a,q_k}}g_{a,q_k}=\one$ by
+$\langle1\rangle1$. So
+$\adj{b_{\ell'}}b_\ell=\adj{u_{\phi_k(\ell')}}u_{\phi_k(\ell)}$, which is
+$\one_{\funit}$ for $\ell=\ell'$ and $0$ for $\ell\ne\ell'$, because then
+$\phi_k(\ell)\ne\phi_k(\ell')$ by $\langle1\rangle13$.
+
+\qedstep{1}
+\pf \textbf{reassociate}, \textbf{words}, \textbf{flatten} and \textbf{letters}
+are $\langle1\rangle1$, $\langle1\rangle3$, $\langle1\rangle5$ and
+$\langle1\rangle8$. \textbf{schedule} holds with $R_k$ of $\langle1\rangle9$ and
+$m_k$, $L$ of $\langle1\rangle12$: the bounds on $N_k$ and $R_k$ are
+$\langle1\rangle10$, divisibility is $\langle1\rangle9$, the bounds on $m_k$ are
+$\langle1\rangle12$, and the copies are $\langle1\rangle14$. The number $L$
+depends only on the exponent $a$ of the site.
+\end{proof}
+\begin{remark}
+Differences from the source. The block length is a multiple of $a$, so the central
+vacancy of the site is not used for padding. The case $d_k=0$ is allowed: the
+letters $G_i$ then have no payload. The proof gives no bound on $R_k$ beyond its
+recursion, which grows with $d_k^{n_k}$ and $c_k$.
+\end{remark}
