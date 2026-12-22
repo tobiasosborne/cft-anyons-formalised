@@ -1,6 +1,7 @@
-import Clauses
+import CftAnyons.Defs.SectorClauses
 import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.LocallyNormalFamily
+import CftAnyons.Defs.TwistMatching
 open CategoryTheory MonoidalCategory ExactPairing CftAnyons Filter Topology ContinuousLinearMap
 open scoped CategoryTheory.DaggerCategory InnerProductSpace
 universe w v u

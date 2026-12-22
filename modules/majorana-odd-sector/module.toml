@@ -2,17 +2,21 @@ id = "majorana-odd-sector"
 title = "The odd part of the real free fermion is a sector of the even part with spin one half"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "8667106f0520af942bd00b87de37199befdf0131d3a8d558c55fd3e56ca3ae96"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaOddSector"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''No upstream row. briefs/l68.md, §9 ruling 5: the first example of covariant-sector that is not a shifted vacuum. We say "the odd part of the real free fermion". That this is the sector of weight 1/2 of the Ising net is literature and not claimed.
 Form. sector holds for every net with the even algebras and every family R that is the restriction of the second-quantised rotations; the hypothesis hR says this for every W with the defining properties, and there is exactly one. two_sectors is for the net of majorana-completely-rational.
 X is e^{-D} with D the energy, for the vacuum with D = 0 on the vacuum vector and for the odd part with D = Σ(n+1/2) over odd sets, so the lowest energy is 1/2. The tie is U(x) = stripUnitary X (2πx) for both, as in the chiral clause of uniform-inverse-completely-rational.
 Suggested proof of sector. For an arc I choose a unit vector g_I in V_(I.compl) and V_I from odd-part-rules.charge, and put π_I(a) = V_I^{-1} a V_I on all of B(H). Compatibility for I ≤ J: g_J is orthogonal to V_I too. Covariance: V_I U(x)* = R(x)* V' with V' belonging to r g_I, which is a unit vector of the space of the complement
 of the rotated arc. Heat: majorana-heat.diagonal for the energies minus 1/2, which vanish only at the set {0}, then sector-examples.sector_shift with 1/2. Irreducibility and intertwiner: commutant, for j₁Tj₁* and for jTj₁*; the second maps odd to even, so it is no combination of 1 and P unless it is 0.
-Suggested proof of commutant: even-algebra-rules.join for the identity of F, an arc, its complement and an arc that meets both, then odd-part-rules.commutant.
+Proof of commutant: for unit vectors f₀, g₀ in the spaces of an arc I and of its complement that lie in the space of a third arc, c(f)c(g) = (c(f)c(f₀))(c(f₀)c(g₀))(c(g₀)c(g)), and the two spaces span h; then odd-part-rules.commutant.
+
 The energies are not used for the inequivalence. The statement excludes every bounded intertwiner, not only unitaries.'''
 
 [[input]]
@@ -104,6 +108,10 @@ kind = "definition"
 ref = "real-orthocomplement"
 
 [[input]]
+kind = "truth"
+ref = "mathlib-orthogonal-decomposition"
+
+[[input]]
 kind = "module"
 name = "unitary"
 ref = "fock-representation-rules.unitary"
@@ -187,30 +195,6 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁] {j₁ : H₁ →ₗᵢ[ℂ] F}
     (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) (f g : h) (x : H₁) :
     c f (c g (j₁ x)) ∈ Set.range j₁ ∧ c f (j₁ x) ∈ Set.range j ∧ ∀ y, c f (j y) ∈ Set.range j₁'''
-
-[[input]]
-kind = "module"
-name = "even_mono"
-ref = "even-algebra-rules.mono"
-type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (j : H →ₗᵢ[ℂ] F) {V W : Set h}
-    (hVW : V ⊆ closure (Submodule.span ℝ W : Set h)) : evenAlgebra c j V ≤ evenAlgebra c j W'''
-
-[[input]]
-kind = "module"
-name = "join"
-ref = "even-algebra-rules.join"
-type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
-    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h} {f₀ g₀ : h}
-    (hf₀ : f₀ ∈ V) (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {T : H →L[ℂ] H}
-    (hV : T ∈ (evenAlgebra c j V).commutant) (hW : T ∈ (evenAlgebra c j W).commutant)
-    (hT : ∀ x, c f₀ (c g₀ (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f₀ (c g₀ (j x)))))) :
-    T ∈ (evenAlgebra c j (V ∪ W)).commutant'''
 
 [[input]]
 kind = "module"
@@ -328,6 +312,12 @@ type = '''{t : ℝ} (ht : 0 < t) :
 
 [[input]]
 kind = "module"
+name = "eigenvector"
+ref = "smeared-probe.eigenvector"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (y : ℝ) (hy : 0 < y) (ζ : H) (hζ : X ζ = (y : ℂ) • ζ) (t : ℝ) : stripUnitary X t ζ = Complex.exp (-(t * Real.log y) * Complex.I) • ζ'''
+
+[[input]]
+kind = "module"
 name = "sector_vacuum"
 ref = "sector-examples.sector_vacuum"
 type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
@@ -357,6 +347,11 @@ type = '''{F H : Type u} [NormedAddCommGroup F]
     ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
       j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
       ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
 
