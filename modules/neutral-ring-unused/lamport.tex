@@ -1,0 +1,46 @@
+\modulehead{neutral-ring-unused}{The unused part of the neutral ring in the heat}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}).
+
+\textbf{heat.} Let $B$ be an object with a standard solution (\dref{standard-solution}), $N=nR\ge2$, $s=N^2$, $b$ a family of unit copies (\dref{unit-copies}) in $B$ indexed by the decorated letters (\dref{sparse-clock-letter}) and $K$ a self-adjoint operator on the data space with $\norm K\le N$. Let $H$ be the clock Hamiltonian of the ring (\dref{ring-clock-hamiltonian}) at the unit of the centre, $H_w$ the clock Hamiltonian on words (\dref{clock-word-hamiltonian}) and $J$ the map from the space of decorated words (\dref{sparse-clock-word-space}) to the neutral ring (\dref{word-ring-map}). For every operator $T$ on the space of decorated words and every $t\ge0$,
+\[ \tnorm{\ee^{-tH}-JT\adj J}\le\tnorm{\ee^{-tH_w}-T}+\dim\Hom{\funit}{B^{\otimes N}}\,\ee^{-ts^{54}/2} . \]
+
+\textbf{tail.} Let $Y$ be an object, $N_k\to\infty$ and $m_k\in\NN$ with $m_k\le L(1+\log N_k)$ for all $k$, $L\in\RR$, and $t>0$. Then $\dim\Hom{\funit}{(Y^{\otimes m_k})^{\otimes N_k}}\,\ee^{-tN_k^{108}/2}\to0$.
+\end{statement}
+\begin{proof}
+The trace norm is \dref{trace-norm} and the exponential \dref{operator-exponential}. In $\langle1\rangle1$ to $\langle1\rangle6$ the setting is that of \textbf{heat}. All spaces there have finite dimension. The unit of the centre has the identity up to unitors as half-braiding. Unitors are unitary in a dagger monoidal category, so it belongs to the unitary centre (\dref{unitary-centre}, \dref{unitary-half-braiding}), and the inputs on the ring apply to it. Its underlying object is $\funit$, so the ring space (\dref{ring-hilbert-space}, \dref{ring-operator}) is $\Hom{\funit}{B^{\otimes N}}$. Let $P_j$ be the unused projections (\dref{unused-projection}), $\Pi=J\adj J$ and $\Pi'=\one-\Pi$.
+
+\step{1}{1} $H$ is self-adjoint.
+\pf By \mref{ring-clock-form.split} $H=s^{54}C+X$ with $s$ real. $C$ is self-adjoint by \mref{ring-clock-local.selector} and $X$ by \mref{ring-clock-local.remainder}.
+
+\step{1}{2} $\adj JJ=\one$, $\Pi$ is the orthogonal projection onto $V=\bigcap_{j\in\ZZ}\ker P_j$, and $H\Pi=\Pi H$.
+\pf By \mref{ring-clock-transport.transport} $J$ is an isometry with range $V$ and $HJ=JH_w$. So $\Pi$ is the projection onto $V$, and $\Pi H\Pi=JH_w\adj J=H\Pi$, using $\adj JJ=\one$. The left side is self-adjoint by $\langle1\rangle1$, so $H\Pi=\adj{(H\Pi)}=\Pi H$.
+
+\step{1}{3} $\ee^{-tH}J=J\ee^{-tH_w}$ for every real $t$.
+\pf By induction on $k$, $H^kJ=JH_w^k$ for all $k\in\NN$, from $HJ=JH_w$ (\mref{ring-clock-transport.transport}). Sum the exponential series.
+
+\step{1}{4} For $t\ge0$ the operator $E=\ee^{-tH}\Pi'$ is positive, $E=\Pi'E\Pi'$, and $\Tr E\le\dim\Hom{\funit}{B^{\otimes N}}\,\ee^{-ts^{54}/2}$.
+\pf By $\langle1\rangle1$ and $\langle1\rangle2$ $H$ is self-adjoint and leaves $\orth{V}=\ran\Pi'$ invariant. So $\orth{V}$ has an orthonormal basis $(x_i)$, possibly empty, of eigenvectors of $H$ with real eigenvalues $\mu_i$. By \mref{ring-clock-local.bound} $\mu_i=\ip{x_i}{Hx_i}\ge\tfrac12s^{54}$. $E$ vanishes on $V$, and $Ex_i=\ee^{-t\mu_i}x_i$. So $E$ is positive with $E=\Pi'E\Pi'$, and $\Tr E=\sum_i\ee^{-t\mu_i}\le\dim(\orth{V})\,\ee^{-ts^{54}/2}$, because $t\ge0$.
+
+\step{1}{5} For every operator $A$ on the space of decorated words and every positive $E$ on the ring space with $E=\Pi'E\Pi'$, $\tnorm{JA\adj J+E}=\tnorm A+\Tr E$.
+\pf $\adj J\Pi'=\adj J-\adj JJ\adj J=0$ and $\Pi'J=0$. So with $D=JA\adj J+E$ the mixed terms vanish, and $\adj DD=J\adj AA\adj J+E^2=(J\abs A\adj J+E)^2$ with $\abs A=(\adj AA)^{1/2}$. The operator $J\abs A\adj J+E$ is positive, so it is $(\adj DD)^{1/2}$ by uniqueness of the positive square root. Its trace is $\Tr(\abs A\adj JJ)+\Tr E=\tnorm A+\Tr E$.
+
+\step{1}{6} \textbf{heat} holds.
+\pf By $\langle1\rangle3$ $\ee^{-tH}=\ee^{-tH}\Pi+\ee^{-tH}\Pi'=J\ee^{-tH_w}\adj J+E$ with $E$ of $\langle1\rangle4$. So $\ee^{-tH}-JT\adj J=J(\ee^{-tH_w}-T)\adj J+E$. Apply $\langle1\rangle5$ with $A=\ee^{-tH_w}-T$, and the bound of $\langle1\rangle4$.
+
+\step{1}{7} For every object $W$ let $h(W)=\sum_{i\in I}\dim\Hom{S_i}W$, where $(S_i)_{i\in I}$ represents the simple objects up to isomorphism. For every object $Y$ there is a real $c\ge1$ with $h(Y\otimes W)\le c\,h(W)$ for every $W$.
+\pf By \dref{unitary-fusion-category} $I$ is finite, the morphism spaces have finite dimension, and $W$ is isomorphic to the direct sum of $h_i(W)=\dim\Hom{S_i}W$ copies of $S_i$, $i\in I$. The functor $Y\otimes-$ is additive, and $h$ is additive on direct sums and invariant under isomorphism. So $h(Y\otimes W)=\sum_ih_i(W)\,h(Y\otimes S_i)\le c\,h(W)$ with $c=1+\sum_ih(Y\otimes S_i)$. For $W=0$ both sides are $0$.
+
+\step{1}{8} With $c$ of $\langle1\rangle7$ for $Y$, $\dim\Hom{\funit}{(Y^{\otimes m})^{\otimes N}}\le c^{mN}$ for all $m,N\in\NN$.
+\pf The powers are those of \dref{tensor-power}. First, $h(Y^{\otimes m}\otimes W)\le c^mh(W)$ for every $W$, by induction on $m$. For $m=0$ use $\funit\otimes W\cong W$. For the step, $(Y\otimes Y^{\otimes m})\otimes W\cong Y\otimes(Y^{\otimes m}\otimes W)$, and $\langle1\rangle7$ gives one more factor $c$. Second, $h((Y^{\otimes m})^{\otimes N})\le c^{mN}$, by induction on $N$. For $N=0$ the object is $\funit$, which is simple, so $h(\funit)=1$. The step is the first claim with $W=(Y^{\otimes m})^{\otimes N}$. Finally $\funit$ is isomorphic to one of the $S_i$, so $\dim\Hom{\funit}W\le h(W)$.
+
+\step{1}{9} \textbf{tail} holds.
+\pf Let $c\ge1$ be as in $\langle1\rangle8$, $L'=\max(L,0)$ and $a=L'\log c\ge0$. Since $N_k\to\infty$, only $k$ with $N_k\ge\max(1,2(a+1)/t)$ matter. For such $k$ and $N=N_k$, $1+\log N\le N$, so $m_k\le L'N$ and $c^{m_kN}\le\ee^{aN^2}$. Also $N^{108}\ge N^3$. By $\langle1\rangle8$ the nonnegative number in question is at most
+\[ \ee^{aN^2-tN^3/2}=\ee^{-N^2(tN/2-a)}\le\ee^{-N^2}\le\ee^{-N} , \]
+which tends to $0$ as $k\to\infty$.
+
+\qedstep{1} \pf $\langle1\rangle6$ and $\langle1\rangle9$.
+\end{proof}
+\begin{remark}
+In \textbf{heat} the two parts of the difference live on orthogonal subspaces, so their trace norms add, and no general property of the trace norm is used. That $C$ and $X$ commute with the $P_j$ is not needed either: $H$ is self-adjoint and leaves the range of $J$ invariant.
+\end{remark}
