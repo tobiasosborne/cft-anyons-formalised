@@ -488,6 +488,7 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
+import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
