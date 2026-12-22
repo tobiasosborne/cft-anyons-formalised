@@ -704,6 +704,7 @@ import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.MovingSector
+import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.MovingVacuum
 import CftAnyons.Results.Nets.MovingVacuum.Continuity
 import CftAnyons.Results.Nets.MovingVacuum.Gates
@@ -738,6 +739,7 @@ import CftAnyons.Results.Nets.UltralocalTwoInterval
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Nets.VacuumMoveDefect
+import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
 import CftAnyons.Results.Reconstruction.DefectIdentities
