@@ -1,0 +1,65 @@
+id = "hilbert-schmidt-absorption"
+title = "Real isometries whose antilinear part is Hilbert–Schmidt, and the absorption of a second copy"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "8db90ef55f4f8139210e25918947a339f23ca3028c0d8454ba0ca7c0d1f0ebba"
+rows = []
+source_files = []
+source_commit = ""
+review_waived = "briefs/chiral-example.md ruling 2"
+lean_module = "CftAnyons.Results.Nets.HilbertSchmidtAbsorption"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M14a, the first half of the split rotation.
+For a bounded real-linear R between complex Hilbert spaces, R x + i R(i x) is twice the antilinear part of R at x. basis, symm and comp say that the Hilbert–Schmidt norm of the antilinear part does
+not depend on the basis, that it is the same for the inverse of a real orthogonal map, and that the maps with finite norm are closed under composition. The condition is written out and not
+defined, by agreement with the tranche fock, whose shale-stinespring takes it as a hypothesis. The norms of basis and symm are in [0,∞], so they need no hypothesis.
+absorption: the pairs g_n, g'_n are real orthonormal and almost complex, i g_n ≈ g'_n. We know no source for it. The proof is a Hilbert hotel on their real span.'''
+
+[[output]]
+name = "basis"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    (e : HilbertBasis ι ℂ h) (e' : HilbertBasis κ ℂ h) (R : h →L[ℝ] h₂) :
+    ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
+      ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2'''
+statement = '''Let $(e_i)$ and $(e'_k)$ be Hilbert bases of a complex Hilbert space $h$, and let $R$ be a bounded real-linear map of $h$ into a complex Hilbert space. Then $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2=\sum_k\norm{Re'_k+\ii R(\ii e'_k)}^2$ in $[0,\infty]$.'''
+lean = "CftAnyons.tsum_enorm_antilinear_eq"
+
+[[output]]
+name = "symm"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂) (R : h ≃ₗᵢ[ℝ] h₂) :
+    ∑' k, ‖R.symm (e₂ k) + Complex.I • R.symm (Complex.I • e₂ k)‖ₑ ^ 2 =
+      ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2'''
+statement = '''Let $(e_i)$ and $(f_k)$ be Hilbert bases of the complex Hilbert spaces $h$ and $h_2$, and let $R$ be a real-linear isometry of $h$ onto $h_2$. Then $\sum_k\norm{R^{-1}f_k+\ii R^{-1}(\ii f_k)}^2=\sum_i\norm{Re_i+\ii R(\ii e_i)}^2$ in $[0,\infty]$.'''
+lean = "CftAnyons.tsum_enorm_antilinear_symm"
+
+[[output]]
+name = "comp"
+type = '''{ι κ h h₂ h₃ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup h₃] [InnerProductSpace ℂ h₃] [CompleteSpace h₃]
+    (e : HilbertBasis ι ℂ h) (e₂ : HilbertBasis κ ℂ h₂) (R : h →L[ℝ] h₂) (S : h₂ →L[ℝ] h₃)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
+    (hS : Summable fun k ↦ ‖S (e₂ k) + Complex.I • S (Complex.I • e₂ k)‖ ^ 2) :
+    Summable fun i ↦ ‖S (R (e i)) + Complex.I • S (R (Complex.I • e i))‖ ^ 2'''
+statement = '''Let $(e_i)$ and $(f_k)$ be Hilbert bases of the complex Hilbert spaces $h$ and $h_2$, and let $R\colon h\to h_2$ and $S\colon h_2\to h_3$ be bounded real-linear maps into complex Hilbert spaces with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$ and $\sum_k\norm{Sf_k+\ii S(\ii f_k)}^2<\infty$. Then $\sum_i\norm{SRe_i+\ii SR(\ii e_i)}^2<\infty$.'''
+lean = "CftAnyons.summable_antilinear_comp"
+
+[[output]]
+name = "absorption"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    (e : HilbertBasis ℕ ℂ h) (g g' : ℕ → h)
+    (hg : ∀ m n, (inner ℂ (g m) (g n)).re = if m = n then 1 else 0)
+    (hg' : ∀ m n, (inner ℂ (g' m) (g' n)).re = if m = n then 1 else 0)
+    (hgg' : ∀ m n, (inner ℂ (g m) (g' n)).re = 0)
+    (hJ : Summable fun n ↦ ‖Complex.I • g n - g' n‖ ^ 2) :
+    ∃ T : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x, (∀ n, (inner ℂ (g n) x).re = 0 ∧ (inner ℂ (g' n) x).re = 0) →
+        T x = WithLp.toLp 2 (x, 0)) ∧
+      Summable fun n ↦ ‖T (e n) + Complex.I • T (Complex.I • e n)‖ ^ 2'''
+statement = '''Let $h$ be a complex Hilbert space with a Hilbert basis $(e_n)_{n\in\NN}$ and let $g_n,g'_n\in h$, $n\in\NN$, be such that all $g_n$ and $g'_n$ together are orthonormal for the real inner product $\RePart\ip{\cdot}{\cdot}$ and $\sum_n\norm{\ii g_n-g'_n}^2<\infty$. Then there is a real-linear isometry $T$ of $h$ onto $h\oplus h$ such that $Tx=(x,0)$ whenever $\RePart\ip{g_n}{x}=\RePart\ip{g'_n}{x}=0$ for all $n$, and $\sum_n\norm{Te_n+\ii T(\ii e_n)}^2<\infty$.'''
+lean = "CftAnyons.exists_absorption"

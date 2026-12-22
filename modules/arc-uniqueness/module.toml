@@ -1,0 +1,65 @@
+id = "arc-uniqueness"
+title = "A one-sided Fourier series that vanishes on an arc is zero"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "2d6ff5de0bc8a4f648f5123cb0e02a65c04f9e256093bf6d5be98fdbfb68e208"
+rows = []
+source_files = []
+source_commit = ""
+review_waived = "briefs/chiral-example.md ruling 2"
+lean_module = "CftAnyons.Results.Nets.ArcUniqueness"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M5.
+The proof uses formal power series instead of functions on the disc: ℂ[[X]] is an integral domain. The general statements below and above are for every period T. arc is the case of the
+square integrable functions of the turn and of a proper arc, for the one-particle Reeh–Schlieder property of majorana-one-particle.'''
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-l2-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-haar-volume"
+
+[[output]]
+name = "below"
+type = '''{T : ℝ} [Fact (0 < T)] {f : AddCircle T → ℂ} (hf : MemLp f 2 haarAddCircle)
+    {U : Set (AddCircle T)} (hU : IsOpen U) (hne : U.Nonempty)
+    (h₀ : ∀ᵐ t ∂haarAddCircle, t ∈ U → f t = 0)
+    (N : ℤ) (hN : ∀ n < N, fourierCoeff f n = 0) : f =ᵐ[haarAddCircle] 0'''
+statement = '''Let $T>0$ and let $f$ be a square integrable function on $\RR/T\ZZ$ that vanishes almost everywhere on a nonempty open set. If there is $N\in\ZZ$ such that the Fourier coefficients $\hat f(n)=\frac1T\int_0^T\ee^{-2\pi\ii nt/T}f(t)\,dt$ are zero for all $n<N$, then $f=0$ almost everywhere.'''
+lean = "CftAnyons.ae_eq_zero_of_fourierCoeff_eq_zero_of_lt"
+
+[[output]]
+name = "above"
+type = '''{T : ℝ} [Fact (0 < T)] {f : AddCircle T → ℂ} (hf : MemLp f 2 haarAddCircle)
+    {U : Set (AddCircle T)} (hU : IsOpen U) (hne : U.Nonempty)
+    (h₀ : ∀ᵐ t ∂haarAddCircle, t ∈ U → f t = 0)
+    (N : ℤ) (hN : ∀ n > N, fourierCoeff f n = 0) : f =ᵐ[haarAddCircle] 0'''
+statement = '''Let $T>0$ and let $f$ be a square integrable function on $\RR/T\ZZ$ that vanishes almost everywhere on a nonempty open set. If there is $N\in\ZZ$ such that $\hat f(n)=0$ for all $n>N$, then $f=0$ almost everywhere.'''
+lean = "CftAnyons.ae_eq_zero_of_fourierCoeff_eq_zero_of_gt"
+
+[[output]]
+name = "arc"
+type = '''(I : ProperArc) (f : TurnL2) (hf : arcProjection I f = 0) (N : ℤ)
+    (hN : (∀ n < N, fourierCoeff f n = 0) ∨ ∀ n > N, fourierCoeff f n = 0) : f = 0'''
+statement = '''Let $I$ be a proper arc \dref{proper-circle-arc} and $f\in\TurnSpace$ \dref{turn-space} with $\ArcProj{I}f=0$ \dref{arc-projection}. If there is $N\in\ZZ$ such that $\hat f(n)=0$ for all $n<N$, or $\hat f(n)=0$ for all $n>N$, then $f=0$.'''
+lean = "CftAnyons.eq_zero_of_arcProjection_eq_zero_of_fourierCoeff"

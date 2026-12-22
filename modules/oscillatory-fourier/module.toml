@@ -1,0 +1,36 @@
+id = "oscillatory-fourier"
+title = "A uniform quadratic bound for oscillatory Fourier integrals of a circle diffeomorphism"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "0cab4fbcba4d05125856d1882b444b4971d3f778b1bd4b67cbdf823139688160"
+rows = []
+source_files = []
+source_commit = ""
+review_waived = "briefs/chiral-example.md ruling 2"
+lean_module = "CftAnyons.Results.Nets.OscillatoryFourier"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M6.
+Use. The part of the action of a diffeomorphism on spinors that mixes positive and negative energies has the matrix entries
+∫ √φ'(t) exp(2πi((n+1/2)t + (m+1/2)φ(t))) dt with n, m ≥ 0. So r = n + 1/2, q = m + 1/2 and N = n + m + 1. By bound and summable these are square summable, with a sum that is bounded
+uniformly in families whose derivatives have uniform bounds. The case φ(t) = t covers the multiplication by a smooth function.
+The constant depends only on c, A and B. The proof gives C = A(1/μ² + 4β/μ³ + 3β²/μ⁴) with μ = 2π min(1,c), β = 2πB.'''
+
+[[output]]
+name = "bound"
+type = '''{c : ℝ} (hc : 0 < c) (A B : ℝ) : ∃ C : ℝ, ∀ (a : ℝ → ℂ) (φ : ℝ → ℝ),
+    ContDiff ℝ 2 a → ContDiff ℝ 3 φ → (∀ t, a (t + 1) = a t) → (∀ t, φ (t + 1) = φ t + 1) →
+    (∀ t, ‖a t‖ ≤ A ∧ ‖deriv a t‖ ≤ A ∧ ‖deriv (deriv a) t‖ ≤ A) →
+    (∀ t, c ≤ deriv φ t ∧ |deriv (deriv φ) t| ≤ B ∧ |deriv (deriv (deriv φ)) t| ≤ B) →
+    ∀ (r q : ℝ) (N : ℕ), 0 ≤ r → 0 ≤ q → 0 < N → r + q = N →
+      ‖∫ t in (0 : ℝ)..1, a t * Complex.exp (2 * Real.pi * Complex.I * (r * t + q * φ t))‖ ≤
+        C / N ^ 2'''
+statement = '''For all real $c>0$, $A$ and $B$ there is a real $C$ with the following property. Let $a\colon\RR\to\CC$ be twice and $\varphi\colon\RR\to\RR$ three times continuously differentiable, with $a(t+1)=a(t)$ and $\varphi(t+1)=\varphi(t)+1$ for all $t$. Suppose that $\abs{a}$, $\abs{a'}$ and $\abs{a''}$ are at most $A$, $\varphi'\ge c$, and $\abs{\varphi''}$ and $\abs{\varphi^{(3)}}$ are at most $B$ everywhere. Then for all real $r,q\ge0$ whose sum is an integer $N\ge1$, $\abs{\int_0^1a(t)\,\ee^{2\pi\ii(rt+q\varphi(t))}\,dt}\le C/N^2$.'''
+lean = "CftAnyons.exists_norm_integral_mul_exp_le"
+
+[[output]]
+name = "summable"
+type = ''': Summable fun p : ℕ × ℕ ↦ 1 / ((p.1 + p.2 + 1 : ℕ) : ℝ) ^ 4'''
+statement = '''The family $(m+n+1)^{-4}$, $m,n\in\NN$, is summable.'''
+lean = "CftAnyons.summable_one_div_add_add_one_pow_four"
