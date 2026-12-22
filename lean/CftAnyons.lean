@@ -272,6 +272,8 @@ import CftAnyons.ForMathlib.ZModPlaneWave
 import CftAnyons.Results.Carrier.BottomEnergies
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockGapSpin
+import CftAnyons.Results.Carrier.ClockWordMatrix
+import CftAnyons.Results.Carrier.ClockWordMatrix.Program
 import CftAnyons.Results.Carrier.ClockWords
 import CftAnyons.Results.Carrier.CoherentIdle
 import CftAnyons.Results.Carrier.CoherentMarkGap
