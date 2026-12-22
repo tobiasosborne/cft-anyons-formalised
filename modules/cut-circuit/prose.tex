@@ -1,0 +1,27 @@
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+
+Labels $i\pm1$ are taken modulo $N$. As $N\ge2$, $i-1\ne i$. As $n$ is even, $4\mid m$. Let $e(i)=2i$ be the injection of the old labels \dref{even-label}, $\omega=b_{j_0}$, and $F=\SlotFill{e}{\omega}$ \dref{tensor-slot-filling}.
+
+\textbf{The circuit.} The first part is the spread isometry $V$ for the injection $e$ \dref{spread-operator}. By \mref{spread-isometry.columns} and \mref{spread-isometry.matrix} it is a product of parent isometries as \dref{bin-circuit} asks, with the spread matrix for every parent. Then there are eight layers, in this order.
+\begin{enumerate}
+\item The two layers of \mref{creation-layers.exists} for the relation $\sim$, the amplitudes $\alpha$ and the letter $j_0$.
+\item The two layers of \mref{pair-gate-layers.exists} for the labels $\upto{2N}$, the pairs $(2(i-1),2i)$ with $i$ even, and the unitaries $G_{i,p,p'}$.
+\item The same for the pairs $(2(i-1),2i)$ with $i$ odd.
+\item The same for the pairs $(2i,2i+1)$ with $i\in\upto{N}$ and the unitaries $K_{i,p,p'}$.
+\end{enumerate}
+The pairs in each list are disjoint. For the last one, $i$ is the integral part of half of either element of $\{2i,2i+1\}$. If $i\ne h$ are even, then $i-1\ne h-1$, and $i-1$, $h-1$ are odd, because $N$ is even and so $i\mapsto i-1$ modulo $N$ changes the parity. Hence $\{i-1,i\}$ and $\{h-1,h\}$ are disjoint, and likewise for odd labels. For $N=2$ there is one pair in each of the two
+lists of moves, $(2,0)$ for the cut $0$ and $(0,2)$ for the cut $1$. Both cuts have the same two neighbours, but they are in different lists, so nothing is asked about these two pairs.
+
+\textbf{Spreading and creation.} Let $x$ satisfy the hypothesis, and let $e'\colon\upto{N}\to J$ be letters. The vector $\iota_xb_{e'}$, $b_{e'}=b_{e'_0}\otimes\dots\otimes b_{e'_{N-1}}$, is the basis vector of the placed word of $x$ and $e'$ \dref{word-fibre}. By \mref{spread-isometry.action} $V$ maps it to $M^{-N/2}\sum_cB'_{w^c}$, where $w^c$
+has the label $2i$ at the child place $x'_i$ of $x_i$ and $c_i$ with the letter $e'_i$ and no label $2i+1$. By hypothesis $x'_i\sim x'_{i+1}$ for all $i$. So the creation layers give
+\[ M^{-N/2}\sum_c\sum_y\prod_i\alpha_{x'_i,x'_{i+1}}(y_i)B'_{w^{c,y}}, \]
+where $w^{c,y}$ has in addition the labels $2i+1$ at $y_i$ with the letter $j_0$. This is the placed word of $z$ and the letters $e'_i$ at $2i$, $j_0$ at $2i+1$. The product vector with these letters is $Fb_{e'}$, so $B'_{w^{c,y}}=\iota'_zFb_{e'}$. By linearity and continuity the first two layers after $V$ map $\iota_x\zeta$ to
+$\sum_{c,y}M^{-N/2}\prod_i\alpha_{x'_i,x'_{i+1}}(y_i)\,\iota'_zF\zeta$ for all $\zeta$.
+
+\textbf{The moves.} Now the vector is a finite sum of vectors in the ranges of encodings $\iota'_z$ with $z_{2i}=x'_i$, and \mref{pair-gate-layers.exists} applies to each of them. As $x'_{i-1}\sim x'_i$, the bin of $x'_i$ lies in the pair window of the bin of $x'_{i-1}$ \dref{creation-rule}. So the layers of the even moves act in the slots
+as $\prod_{i\text{ even}}\PairPlace{2(i-1)}{2i}{(G_{i,x'_{i-1},x'_i})}$, and those of the odd moves likewise. By \mref{tensor-slot-extension.pair} the product of the two, the odd one on the left, is $\SlotExt{e}{M_{x'}}$ \dref{tensor-slot-extension}, and $\SlotExt{e}{M_{x'}}F=FM_{x'}$ by
+\mref{tensor-slot-extension.fill}.
+
+\textbf{The insertions.} The last two layers act on the range of $\iota'_z$ in the slots as the product of the $\PairPlace{2i}{2i+1}{(K_{i,x'_i,y_i})}$ over those $i$ for which the bin of $y_i$ lies in the pair window of the bin of $x'_i$. If the coefficient $\prod_i\alpha_{x'_i,x'_{i+1}}(y_i)$ is not $0$, then this holds for all $i$ by
+\dref{creation-rule}, and we get $E_{x',y}$. If the coefficient is $0$, the term is $0$ before and after. This proves the formula.

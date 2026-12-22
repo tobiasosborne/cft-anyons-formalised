@@ -2,8 +2,8 @@ id = "two-copy-base"
 title = "A two-copy transition at the reference arcs"
 kind = "lemma"
 strand = "nets"
-status = "verified"
-accepted_sha256 = "29caa91d63441840070ba4dee6d8cf2e0a9233e8df4a9ef191988678a9cde42e"
+status = "accepted"
+accepted_sha256 = "53283aa7fa618a2912647a5f50211098a3b9d64ba3d827e00345f22865a73a3f"
 rows = ["L38"]
 source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
 source_commit = "a19ec78"
@@ -14,8 +14,8 @@ statements_checked = "Claude Opus 5.6, 2026-12-22, d235a2a"
 review_waived = "research/reviews/net-junction.md @ a19ec78"
 notes = '''L38 §2 (2) at centre 0 with l = 1/8 and r₀ = 1/128. The general construction two-copy-transition.from_extensions with the
 two extensions of circle-dilations. Haag duality, inner continuity and (D1)-(D3) are hypotheses on the supplied net that no truth in the
-database concludes; the split hypothesis is the conclusion of blessed truths, and tensor commutation is an instance of a
-theorem. Open: no non-trivial net has been checked against all these hypotheses together (audits/2026-12-22-two-copy-transition.md).
+database concludes; the split hypothesis is the conclusion of blessed truths. Tensor commutation is no longer a hypothesis
+(2026-12-22, see two-copy-transition). Open: no non-trivial net has been checked against all these hypotheses together (audits/2026-12-22-two-copy-transition.md).
 The trivial net satisfies them, in Lean.'''
 
 [[input]]
@@ -29,10 +29,6 @@ ref = "circle-net-haag-dual"
 [[input]]
 kind = "definition"
 ref = "circle-net-spatial-split"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-tomita-at-middle"
 
 [[input]]
 kind = "definition"
@@ -77,8 +73,7 @@ type = '''ProperArc.compl_ofTurnIoo'''
 [[output]]
 name = "base"
 type = '''(A : CircleNet H) (hHD : A.IsHaagDual) (hS : A.HasSpatialSplit)
-    (hT : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)))
     (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) (hU : LocalImplementers A circleDiffeoGroup U) :
     ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, A.IsTwoCopyTransition 0 (1 / 128) (by norm_num) (by norm_num) W'''
-statement = '''Let $A$ be a net on the circle \dref{circle-net}, Haag dual \dref{circle-net-haag-dual} and spatially split \dref{circle-net-spatial-split}, with tensor commutation at $\TurnArc{-1/128}{1/128}$ \dref{circle-net-tomita-at-middle}, \dref{turn-arc} and with projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}. Then there is a two-copy transition of $A$ at centre $0$ and radius $1/128$ \dref{circle-net-two-copy-transition}.'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net}, Haag dual \dref{circle-net-haag-dual} and spatially split \dref{circle-net-spatial-split}, and with projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}. Then there is a two-copy transition of $A$ at centre $0$ and radius $1/128$ \dref{circle-net-two-copy-transition}.'''
 lean = "CftAnyons.exists_twoCopyTransition"

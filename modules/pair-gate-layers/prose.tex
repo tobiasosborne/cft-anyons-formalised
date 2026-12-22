@@ -1,0 +1,22 @@
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+
+Bins are read in $\{0,\dots,m-1\}$ when they occur in numbers.
+
+\textbf{No letters.} If $J$ is empty, then $H=0$, and both sides of the claim agree for the empty lists: for $N\ge1$ the space $\HTensorPow{H}{N}$ is $0$, and for $N=0$ there is no pair $s_i\ne t_i$ in $\upto{N}$, so $l$ is empty and the product over $l$ is $\one$. From now on let $j_0\in J$.
+
+\textbf{The runs.} Let $m=4\mu$. For an even bin $a$ let $A_a$ be the run $\{a,a+1,a+2,a+3\}$. The even bins are the numbers $4p+2r$ with $p<\mu$ and $r\in\{0,1\}$, each once. For fixed $r$ the runs that start at $4p+2r$, $p<\mu$, are pairwise disjoint, because $j$ lies in such a run if and only if
+the bin $j-2r$ lies in $\{4p,\dots,4p+3\}$, and this determines $p$. These are the runs of the layer $r$. A bin $j$ lies in $\{a,a+1\}$, $a$ even, if and only if $a=2\lfloor j/2\rfloor$. So for every bin $j$ there is exactly one run among all runs of both layers that has $j$ in its first two bins. This includes
+$m=4$, where each layer has one run and both runs consist of all four bins: the first two bins are $\{0,1\}$ for the one and $\{2,3\}$ for the other.
+
+\textbf{The gates.} Let $a$ be even and $c$ a mask on $A_a$ \dref{label-mask}. For an entry $i$ of $l$ let $V_{i,c}=\PairPlace{s_i}{t_i}{(U_{i,q,q'})}$ if $c$ shows $s_i$ in exactly one bin, at the place $q$, this bin is $a$ or $a+1$, and $c$ shows $t_i$ in exactly one bin, at the place $q'$. Otherwise let
+$V_{i,c}=\one$. Let $T_c=\prod_{i\in l}V_{i,c}$. It is unitary. It is slot local for $c$ \dref{slot-local}: if $c$ shows a label $k$ in no bin, then $k\ne s_i,t_i$ whenever $V_{i,c}\ne\one$, so $\Place{k}{x}$ commutes with every factor by \mref{tensor-slot-extension.commute_place}. The gate of the run is the window
+operator $O_a$ of $(T_c)$ and $z=1$ with the letter $j_0$ \dref{window-operator}. It is unitary and supported on $A_a$ by \mref{word-fibres.unitary} and \mref{word-fibres.support}. The list $\ell_r$ consists of the $O_a$ with $a=4p+2r$, $p<\mu$. The gates do not depend on $x$ and $\zeta$.
+
+\textbf{The action.} Let $x$ be places. The mask of $x$ on $A_a$ shows a label $k$ exactly once, at $x_k$, if $x_k$ lies in a bin of $A_a$, and nowhere otherwise \dref{placement-mask}. So for this mask $V_{i,c}$ is the operator $G^a_i$ that is $\PairPlace{s_i}{t_i}{(U_{i,x_{s_i},x_{t_i}})}$ if $x_{s_i}$ lies in the bins $a,a+1$ and $x_{t_i}$ in a bin
+of $A_a$, and $\one$ otherwise. By \mref{word-fibres.action} $O_a\iota_x=\iota_x\prod_{i\in l}G^a_i$. We apply the gates of $\ell_0$ and then those of $\ell_1$, one after the other. At every step the vector is in the range of $\iota_x$, and we get
+\[ \Bigl(\prod_{G\in\ell_1}G\Bigr)\Bigl(\prod_{G\in\ell_0}G\Bigr)\iota_x=\iota_x\prod_a\prod_{i\in l}G^a_i, \]
+where $a$ runs over the even bins, in the order in which the gates stand on the left. No two gates $O_a$ were exchanged. Gates of different layers overlap, and on words that show a label twice they need not commute.
+
+\textbf{Reordering on the slots.} For entries $i,j$ of $l$ at different positions the operators $G^a_i$ and $G^{a'}_j$ commute for all $a,a'$, because their slots are disjoint, by \mref{tensor-slot-extension.commute_pairs}. So $\prod_a\prod_{i\in l}G^a_i=\prod_{i\in l}\prod_aG^a_i$, where the order of $l$ and the order of the $a$ are kept.
+Fix $i$ and let $j$ be the bin of $x_{s_i}$. Then $G^a_i=\one$ for all $a\ne2\lfloor j/2\rfloor$. For $a=2\lfloor j/2\rfloor$ the run $A_a$ is the pair window of $j$ \dref{pair-window}, so $G^a_i=G_i$. Hence $\prod_aG^a_i=G_i$, which is the claim.

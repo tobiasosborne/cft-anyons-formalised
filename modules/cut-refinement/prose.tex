@@ -1,0 +1,59 @@
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+
+\textbf{Conventions.} Let $N=N_k=2^km$ \dref{cut-count}. It is even and at least $2$, and $N_{k+1}=2N$. Labels $i\pm1$ are taken modulo $N$. As $2g'=Mg$ and $g'\ge1$, we have $M,g\ge1$. Let $h=n'g'$. Then $h=2ng'=Mng$. For a place $p$ of either ring $\hat p\in\Circ$ is its point \dref{grid-point}. The fine place $p=(j,o)$ has the number
+$\nu(p)=jg'+o\in\{0,\dots,h-1\}$, $j$ read in $\{0,\dots,n'-1\}$, and $\hat p$ is the class of $\nu(p)/h$. Let $\varepsilon=\varepsilon_{k+1}=1/(256\,q\,4^k)$ \dref{cut-jitter}.
+
+\textbf{The rule.} For fine places let $p\sim p'$ if there is a real $t$ with
+\[ \frac{3}{4q2^k}\le t\le\frac1n\quad\text{and}\quad\hat p'=\hat p+t, \]
+and let $\alpha_{p,p'}(y)=h^{-1/2}g_\varepsilon\bigl(\hat y-\hat p-\tfrac12\norm{\hat p'-\hat p}\bigr)$ \dref{hat-amplitude}. This is a creation rule \dref{creation-rule}, for three reasons.
+
+\emph{A point at most $1/n$ further lies in the pair window.} Let $\hat y=\hat p+u$ with $0\le u\le1/n$, $p=(j,o)$ and $a=2\lfloor j/2\rfloor$. Then $T=uh$ is an integer, because $\nu(y)-\nu(p)-uh$ is a multiple of $h$, and $0\le T\le h/n=2g'$. As $\nu(p)-ag'=(j-a)g'+o<2g'$, we have $0\le\nu(p)+T-ag'<4g'$. So $\nu(p)+T$ lies in one of the
+intervals $[(a+\rho)g',(a+\rho+1)g')$ with $\rho\in\{0,1,2,3\}$. As $\nu(y)$ is congruent to $\nu(p)+T$ modulo $h=n'g'$, the bin of $y$ is $a+\rho$ modulo $n'$. This is the pair window \dref{pair-window}. If the way from $p$ to $y$ crosses the point $0$, then $\nu(y)=\nu(p)+T-h$, and the argument is the same. With $y=p'$ and $u=t$ we get the first
+condition.
+
+\emph{Total square one.} By \mref{grid-cut-law.one_label} for the ring of $n'$ bins with $g'$ offsets and the index $k+1$, for which $64\,q\,4^{k+1}$ divides $n'g'$, the sum of the $g_\varepsilon(\hat y+s)^2$ over all $y$ is $h$ for every $s\in\Circ$. With $s=-\hat p-\frac12\norm{\hat p'-\hat p}$ the sum of the $\abs{\alpha_{p,p'}(y)}^2$ is $1$.
+
+\emph{Support.} Let $p\sim p'$ with $t$. As $n$ is even, $t\le1/n\le1/2$, so $\norm{\hat p'-\hat p}=t$. If $\alpha_{p,p'}(y)\ne0$, then $\hat y=\hat p+t/2+\sigma$ with a real $\abs{\sigma}<\varepsilon$. Now
+\[ \varepsilon=\frac{1}{256\,q\,4^k}<\frac{3}{8q2^k}\le\frac t2, \]
+so $0<t/2+\sigma<t\le1/n$, and $y$ lies in the pair window by the first part.
+
+\textbf{All children are near.} Let $x$ be coarse places with $F_k(x)\ne0$ \dref{cut-law}. By \mref{grid-cut-law.gaps} there are real lifts $Y_i$ of the $\hat x_i$ such that
+\[ \frac{61}{64q}=\frac1q-\frac3{64q}\le2^k(\NextCut{Y}{i}-Y_i)<\frac1{16}+\frac3{64q}. \]
+The class of $\NextCut{Y}{i}$ is $\hat x_{i+1}$, also for $i=N-1$, where it is $Y_0+1$ \dref{next-cut}. Let $c\colon\upto{N}\to\upto{M}$, and let $x'_i$ be the child place \dref{child-place} of $x_i$ and $c_i$. By \mref{spread-isometry.point} $\hat x'_i=\hat x_i+c_i/h$. So $\hat x'_{i+1}=\hat x'_i+t_i$ with
+$t_i=\NextCut{Y}{i}-Y_i+(c_{i+1}-c_i)/h$. As $\abs{c_{i+1}-c_i}<M$ and $h=Mng$, the last term is less than $1/(ng)\le1/(64\,q\,4^k)$ in absolute value, and $2^k$ times it is less than $1/(64q)$. Hence
+\[ \frac{3}{4q}<\frac{60}{64q}<2^kt_i<\frac1{16}+\frac{4}{64q}\le\frac18, \]
+and $t_i<1/(8\cdot2^k)\le1/n$, because $n\le8\cdot2^k$. So $x'_i\sim x'_{i+1}$ for all $i$ and all $c$.
+
+\textbf{The gates.} By \mref{spread-isometry.children} every fine place $p$ is the child place of exactly one coarse place $\pi(p)$ and one $c\in\upto{M}$. For fine places $p$ let $\theta_p=r_{-\hat p}$, and likewise for coarse ones. We use \mref{cut-circuit.exists} with this rule and with the unitaries
+\begin{align*}
+G_{i,p,p'}&=(\theta_p\otimes\theta_{p'})\,\TransGate{W_{\hat\pi(p')}}{W'_{\hat p'}}\,\adj{(\theta_{\pi(p)}\otimes\theta_{\pi(p')})}&&\text{for $i$ even},\\
+G_{i,p,p'}&=(\theta_p\otimes\theta_{p'})\,\TransGate{W_{\hat\pi(p')}}{W'_{\hat p'}}\,\adj{(\theta_{p}\otimes\theta_{p'})}&&\text{for $i$ odd},\\
+K_{i,p,p'}&=(\theta_p\otimes\theta_{p'})\,\TransGate{S_{\hat p'}}{W'_{\hat p'}}\,\adj{(\theta_{p}\otimes\theta_{p'})},
+\end{align*}
+where $\hat\pi(p')$ is the point of $\pi(p')$ \dref{transition-gate}. The hypothesis $b_{j_0}=\omega$ makes the letter of the new labels the vector $\omega$. The circuit does not depend on $x$.
+
+\textbf{Covariance.} Let $(a_l)$ be unitaries on $H$, one for each slot, and $\Lambda(a)=\PlaceAll{a}$ \dref{tensor-place-all}. Then for $s\ne t$ and bounded $Q$ on $\HTensor{H}{H}$
+\[ \PairPlace{s}{t}{\bigl((a_s\otimes a_t)Q\adj{(a_s\otimes a_t)}\bigr)}=\Lambda(a)\,\PairPlace{s}{t}{Q}\,\adj{\Lambda(a)}. \]
+For if we conjugate $Q$ by $\adj{(a_s\otimes a_t)}$, place it, and conjugate by $\Lambda(a)$, we get a normal unital $*$-homomorphism that agrees with $Q\mapsto\PairPlace{s}{t}{Q}$ on all $v\otimes w$, and by \dref{tensor-pair-place} there is only one. In particular, if $a_s=a_t=\one$, then $\Lambda(a)$ commutes with
+$\PairPlace{s}{t}{Q}$.
+
+\textbf{The frames.} Fix $c$ and $y$, let $z$ be the interleaving of $x'$ and $y$ \dref{interleave}, and let $\Lambda_x$, $\Lambda_{x'}$, $\Lambda_z$ be the products $\PlaceAll{a}$ with $a_l=\theta_{x_l}$, $\theta_{x'_l}$ and $\theta_{z_l}$. As $\pi(x'_i)=x_i$, the gates of the circuit contain exactly the transition gates of \dref{cut-moves} and
+\dref{cut-inserts} for the step from $x$ to $z$ \dref{cut-step}: $T_i=\PairPlace{i-1}{i}{\TransGate{W_{\hat x_i}}{W'_{\hat x'_i}}}$ at the cut $i$, and those from $S_{\hat y_i}$ to $W'_{\hat y_i}$ in the slots $2i,2i+1$.
+
+\emph{Odd moves and insertions.} By covariance each of these gates is $\Lambda_{x'}T_i\adj{\Lambda_{x'}}$, or the same with $\Lambda_z$. So the product of the odd moves is $\Lambda_{x'}\bigl(\prod_{i\text{ odd}}T_i\bigr)\adj{\Lambda_{x'}}$, and that of the insertions is $\Lambda_zE\adj{\Lambda_z}$, where $E$ is the operator
+of \dref{cut-inserts}.
+
+\emph{Even moves.} Let $d_l=\theta_{x'_l}\adj{\theta_{x_l}}$, and let $D_i$ be $d_{i-1}\otimes d_i$ placed in the slots $i-1$ and $i$. The gate of the even cut $i$ is $D_i\Lambda_xT_i\adj{\Lambda_x}$. For another even cut $f$ the slots $f-1$, $f$ are different from $i-1$ and $i$, so $D_f$ commutes with $\Lambda_xT_i\adj{\Lambda_x}$. So we can
+collect the $D_i$ on the left. As $N$ is even, every slot belongs to exactly one even cut, and $\prod_{i\text{ even}}D_i=\PlaceAll{d}=\Lambda_{x'}\adj{\Lambda_x}$. So the product of the even moves is $\Lambda_{x'}\bigl(\prod_{i\text{ even}}T_i\bigr)\adj{\Lambda_x}$. For $N=2$ there is one even cut, $0$, with the slots $1$ and $0$, and this is
+all slots.
+
+\emph{Filling.} $F=\SlotFill{e}{\omega}$ puts $\omega$ into the slots $2i+1$. As $\theta_{y_i}\omega=\omega$ and $z_{2i}=x'_i$, $F\Lambda_{x'}=\Lambda_zF$.
+
+Together, the product of insertions, filling and moves in \mref{cut-circuit.exists}, applied to $\Lambda_x\zeta$, is
+\[ \Lambda_zE\adj{\Lambda_z}\,F\,\Lambda_{x'}\Bigl(\prod_{i\text{ odd}}T_i\prod_{i\text{ even}}T_i\Bigr)\adj{\Lambda_x}\Lambda_x\zeta=\Lambda_zE\,F\prod_{i\text{ odd}}T_i\prod_{i\text{ even}}T_i\,\zeta=\Lambda_zG_{x,z}\zeta \]
+with the step $G_{x,z}$ of \dref{cut-step}. Only unitarity of the $r_t$ and $r_t\omega=\omega$ were used.
+
+\textbf{The result.} The moving fibres \dref{moving-fibre} are $\kappa_x=\iota_x\Lambda_x$ and $\kappa'_z=\iota'_z\Lambda_z$. So \mref{cut-circuit.exists} gives
+\[ C\kappa_x\zeta=\sum_{c,y}M^{-N/2}\prod_{i<N}h^{-1/2}g_\varepsilon\bigl(\hat y_i-\hat x'_i-\tfrac12\norm{\hat x'_{i+1}-\hat x'_i}\bigr)\,\kappa'_zG_{x,z}\zeta, \]
+and $M^{-N/2}h^{-N/2}=(Mn'g')^{-N/2}$. This is \dref{cut-refinement-action}.

@@ -33,7 +33,7 @@ def report():
     rows, alerts = [], []
     n = int(run("git", "rev-list", "--count", "origin/main..main") or 0)
     if n:
-        first = run("git", "log", "--reverse", "--format=%ct", "origin/main..main").split()[0]
+        first = run("git", "log", "--first-parent", "--format=%ct", "origin/main..main").split()[-1]
         if minutes(first) > UNPUSHED:
             alerts.append(f"{n} commits on main not pushed for {minutes(first):.0f} min")
     quiet = minutes(run("git", "log", "-1", "--format=%ct", "main"))

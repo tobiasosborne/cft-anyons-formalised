@@ -67,9 +67,6 @@ private theorem tensor_one_unitary {D K : Type*} [NormedAddCommGroup D] [InnerPr
   · apply tensor_one_faithful z hz
     simpa only [hm, HilbertTensor.star_map, star_one] using h.2
 
--- heartbeats: the default limit is exhausted while comparing the two tensor products.
-set_option maxHeartbeats 600000 in
--- The budget also covers the dependent finite-spin compressions below.
 /-- `module: local-gate-approximation.gates` -/
 theorem exists_spin_gates_tendsto {β E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] [Countable β] {m width : ℕ} [NeZero m]
@@ -163,8 +160,8 @@ theorem exists_spin_gates_tendsto {β E : Type*} [NormedAddCommGroup E] [InnerPr
       apply wordBasis_ext (b := b)
       intro w
       simp only [P, Q, R, comp_apply, alphabetProjection_apply_basis]
-      have h : (∀ i, w i ∈ G j) ↔
-          (∀ i : A, (q w).1 i ∈ G j) ∧ (∀ i : (Aᶜ : Set (ZMod m)), (q w).2 i ∈ G j) := by
+      have h : (∀ i, w i ∈ (G j : Set β)) ↔ (∀ i : A, (q w).1 i ∈ (G j : Set β)) ∧
+          ∀ i : (Aᶜ : Set (ZMod m)), (q w).2 i ∈ (G j : Set β) := by
         refine ⟨fun h ↦ ⟨fun i ↦ h i, fun i ↦ h i⟩, fun ⟨h₁, h₂⟩ i ↦ ?_⟩
         by_cases hi : i ∈ A
         · exact h₁ ⟨i, hi⟩
@@ -172,7 +169,11 @@ theorem exists_spin_gates_tendsto {β E : Type*} [NormedAddCommGroup E] [InnerPr
       change T _ = HilbertTensor.map (Q j) (R j) (T (b w))
       rw [hT', HilbertTensor.map_tmul]
       simp only [Q, R, alphabetProjection_apply_basis]
-      split_ifs <;> simp_all
+      by_cases h₁ : ∀ i : A, (q w).1 i ∈ (G j : Set β)
+      · by_cases h₂ : ∀ i : (Aᶜ : Set (ZMod m)), (q w).2 i ∈ (G j : Set β)
+        · rw [ite_eq_left (h.mpr ⟨h₁, h₂⟩), ite_eq_left h₁, ite_eq_left h₂, hT']
+        · rw [ite_eq_right fun h' ↦ h₂ (h.mp h').2, ite_eq_right h₂, map_zero, map_zero]
+      · rw [ite_eq_right fun h' ↦ h₁ (h.mp h').1, ite_eq_right h₁, map_zero, map_zero, zero_apply]
     simpa only [LinearIsometryEquiv.conjStarAlgEquiv_apply_apply,
       LinearIsometryEquiv.symm_apply_apply, comp_apply, ContinuousLinearEquiv.coe_coe,
       LinearIsometryEquiv.coe_toContinuousLinearEquiv] using DFunLike.congr_fun heq y

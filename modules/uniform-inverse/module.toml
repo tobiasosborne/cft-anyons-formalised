@@ -1,0 +1,228 @@
+id = "uniform-inverse"
+title = "The common vacuum theorem for rational vacuum nets"
+kind = "theorem"
+strand = "fusion"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.UniformInverse"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''A theorem about nets with the properties split and rigid of rational-vacuum-net. That the nets of L94 §1 have them rests on theorems of the literature and on arguments on paper that are not in Lean, so the roadmap item L94 stays part until the bridges are modules (rulings of 2026-12-22). tomita restricts no net and goes with tensor-commutation. The input cyclic-vector-code-exists.net still asks for spatial arc representations; the tranche hypotheses replaces them by the split and the implementers in reference-vacuum-copy, and the interface follows (ruling of 2026-12-22). Design proposal.md, review audits/2026-12-22-uniform-inverse-design.md. Rests on cyclic-vector-code-exists, a draft; until that is verified nothing here is proved.
+main allows every heat that commutes with the rotations and does not ask that it is the heat of the net's own Hamiltonian, which is the intended choice. On paper every rotation group on a separable space that fixes the vacuum has such a heat (modules/free-field-net/proposal.md §3.2), so the field dynamics alone excludes no net. It has content where it is tied to the net: in the chiral case to the rotation group, in the full case to the time translations. The docstring of the Lean theorem has to say this. The clauses of L94 §1 for a lattice realised net are lattice-realisation-clauses.
+One output for the chiral and the full case, because the site and its dual are then the same for both. The identification of the sectors with Z(𝒞) is not part of the statement. On the site 1 ⊕ 1 the rings are tensor powers of a two-dimensional space and do not see the category. Not claimed: heats at inverse temperature 1/n_k (L57 §4), Gibbs correlations, sectors at punctures. The trivial net on ℂ is the only net in Lean known to satisfy the hypotheses.'''
+
+[[input]]
+kind = "module"
+name = "code"
+ref = "uniform-inverse-of-code.code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}, NetDynamics A.vacuum Rot X →
+        A.IsRotationCovariant Rot → A.IsHaagDual → A.IsInnerContinuous → Nonempty (CyclicVectorCode A Rot) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "circle-net-consequences.irreducible"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    (hs : A.HasSpatialSplit) (hA : A.IsHaagDual) : A.IsIrreducible'''
+
+[[input]]
+kind = "module"
+name = "separable"
+ref = "heat-separability.of_dynamics"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "cyclic-vector-code-exists.net"
+type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hirr : A.IsIrreducible)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hinner : A.IsInnerContinuous)
+    (hsplit : A.HasSpatialSplit)
+    (hT : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)))
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    (hUc : IsProjectivelyContinuous U) (hspatial : A.HasSpatialArcRepresentations)
+    (hrigid : A.HasLocalRigidity) :
+    ∃ C : CyclicVectorCode A R, C.depth = 8 ∧ C.width = 4 ∧ ∀ k, C.n k = 8 * 2 ^ k'''
+
+[[input]]
+kind = "module"
+name = "closed"
+ref = "cylinder-generation.closed"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CylinderNet H) (hcov : A.IsMobiusCovariant)
+    (hin : A.timeZeroNet.IsInnerContinuous) (hsa : A.timeZeroNet.IsStronglyAdditive)
+    {V : ℝ → H →L[ℂ] H} (hV : A.IsTimeCovariant V) (O : DoubleCone) :
+    (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ (s : ℝ) (J : ProperArc) (_ : closure ((· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+        (fun T : H →L[ℂ] H ↦ V s * T * star (V s)) ''
+          (A.timeZeroNet.algebras J : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "definition"
+ref = "rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-tomita-at-middle"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-arc-representations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-vector-code"
+
+[[input]]
+kind = "definition"
+ref = "lattice-realisation"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-covariant"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-time"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-net"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (u : UnitSite C) : ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}, IsRationalVacuumNet A Rot X →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
+statement = '''This is a theorem about nets with the properties spatial split and local rigidity, which are part of \dref{rational-vacuum-net}. That the nets of L94 have them rests on theorems of the literature and on arguments on paper, and is not claimed here. The identification of the sectors with $Z(\cat)$ is not part of the statement, and on the site $1\oplus1$ the rings do not see the category. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the circle (\dref{circle-net}) with $R(x)$ and $X$ that is a rational vacuum net (\dref{rational-vacuum-net}), $A$ is lattice realised on $Y$ (\dref{lattice-realisation}).'''
+lean = "CategoryTheory.Center.uniformInverse"
+
+[[output]]
+name = "chiral_and_full"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (u : UnitSite C) : ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      (∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+        IsRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X →
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X) ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+        IsRationalVacuumNet A.timeZeroNet Rot X → A.IsMobiusCovariant → A.IsTimeCovariant (stripUnitary X) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A.timeZeroNet Rot X ∧
+        ∀ O : DoubleCone, (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+          (⋃ (s : ℝ) (I : ProperArc) (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+            (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
+              (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
+statement = '''This is a theorem about nets with the properties spatial split and local rigidity, as in main. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
+(chiral) for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, whose underlying net (\dref{local-mobius-net-to-circle-net}) with $R(x)$ and $X$ is a rational vacuum net (\dref{rational-vacuum-net}) and whose dynamics is the rotation group, that is $\Ug{X}{t}$ is the rotation by the angle $t$ for every real $t$, the underlying net is lattice realised on $Y$ (\dref{lattice-realisation});
+(full) for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}), whose time translations are implemented by $\Ug{X}{t}$ (\dref{cylinder-net-time}) and whose time-zero net $A_0$ (\dref{time-zero-net}) with $R(x)$ and $X$ is a rational vacuum net, $A_0$ is lattice realised on $Y$, and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$.'''
+lean = "CategoryTheory.Center.uniformInverse_chiral_and_full"

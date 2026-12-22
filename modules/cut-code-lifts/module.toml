@@ -1,0 +1,233 @@
+id = "cut-code-lifts"
+title = "Exact local lifts of the local observables to the cut code"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "55e9d5679b6f7e27009b8fae07e6bc2db38634d2010c8137f16fcd1b756e9002"
+rows = []
+lean_module = "CftAnyons.Results.Nets.CutCodeLifts"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Not the argument of L39; design modules/cut-code-lifts/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+The threshold and the run depend on the arcs and the data only, not on a, the grid, the bases or the space. So the code T_k of cut-code satisfies Λ(a)T_k = T_k a exactly for k ≥ k₀: T_k is a combination of the maps in the last clause.
+No condition on the number g of places in a bin. On the way P_x(a) is the pasted representation turned back slot by slot. Proved in Draft.lean from moving-vacuum.lifts and moving-vacuum.intertwines, with an example that fills the last four fields of cyclic-vector-code; that MovingVacuumData exists for a given net is another module.'''
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "cell-bin"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-radius"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "placement-mask"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "module"
+name = "window_lifts"
+ref = "window-lifts.exists"
+type = '''{H 𝒟 J X : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {N n g : ℕ} [NeZero n] [Nonempty J] [Star X]
+    (A : Set (ZMod n)) (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {ν : X → ℝ} (hν : ∀ a, 0 ≤ ν a) (good : Set (Fin N → ZMod n × Fin g))
+    {P : (Fin N → ZMod n × Fin g) → X → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)}
+    (hnorm : ∀ x ∈ good, ∀ a, ‖P x a‖ ≤ ν a) (hstar : ∀ x ∈ good, ∀ a, star (P x a) = P x (star a))
+    (hcomm : ∀ x ∈ good, ∀ a l, (x l).1 ∉ A → ∀ v : H →L[ℂ] H, Commute (P x a) (place l v))
+    (hcongr : ∀ x ∈ good, ∀ x' ∈ good, placeMask A x = placeMask A x' → ∀ a, P x a = P x' a) :
+    ∃ Λ : X → 𝒟 →L[ℂ] 𝒟, ∀ a, IsBinSupportedOn B A (Λ a) ∧ ‖Λ a‖ ≤ ν a ∧
+      (Λ a)† = Λ (star a) ∧ ∀ x ∈ good, Λ a ∘L (wordFibre b B x).toContinuousLinearMap =
+        (wordFibre b B x).toContinuousLinearMap ∘L P x a'''
+
+[[input]]
+kind = "module"
+name = "run_collar"
+ref = "run-collar.exists"
+type = '''{I J : ProperArc} (h : I.CompactlyInside J) :
+    ∀ᶠ n : ℕ in atTop, ∀ [NeZero n], ∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n),
+      (cellArc n r j hr hrn).CompactlyInside J ∧
+        ∀ t : ℝ, circleTurnPoint t ∉ cellArc n r j hr hrn →
+          Disjoint (I : Set (OnePoint ℝ)) (circleTurnPoint '' Ioo (t - 2 / n) (t + 2 / n))'''
+
+[[input]]
+kind = "module"
+name = "lifts"
+ref = "moving-vacuum.lifts"
+type = '''(k : ℕ) {x x' : Fin (cutCount D.m k) → UnitAddCircle}
+    (hx : cutLaw D.ξ (cutJitter D.q) k x ≠ 0) (hxx' : ∀ i, ‖x' i - x i‖ ≤ cutRadius D.q (k + 1))
+    (s : ℝ) (hs : (s : UnitAddCircle) = x 0) :
+    ∃ y y' : Fin (cutCount D.m k) → ℝ, (∀ i, (y i : UnitAddCircle) = x i) ∧
+      (∀ i, (y' i : UnitAddCircle) = x' i) ∧ y 0 = s ∧
+      (∀ i, |y' i - y i| ≤ cutRadius D.q (k + 1)) ∧
+      IsCircleCuts y (fun _ ↦ cutRadius D.q k) ∧ IsCircleCuts y' (fun _ ↦ cutRadius D.q (k + 1)) ∧
+      ∀ i, 3 / (4 * D.q) < 2 ^ k * (nextCut y i - y i) ∧ 2 ^ k * (nextCut y i - y i) < 5 / 64'''
+
+[[input]]
+kind = "module"
+name = "intertwines"
+ref = "moving-vacuum.intertwines"
+type = '''(hA : A.IsStronglyAdditive) (k : ℕ)
+    {x : Fin (cutCount D.m k) → UnitAddCircle}
+    (hx : cutLaw D.ξ (cutJitter D.q) k x ≠ 0) {y : Fin (cutCount D.m k) → ℝ}
+    (hy : ∀ i, (y i : UnitAddCircle) = x i) (hc : IsCircleCuts y fun _ ↦ cutRadius D.q k) :
+    (∃ π, A.IsPasted y (fun _ ↦ cutRadius D.q k) (fun i ↦ D.W k (x i)) π) ∧
+      ∀ π, A.IsPasted y (fun _ ↦ cutRadius D.q k) (fun i ↦ D.W k (x i)) π →
+        A.IsVacuumIntertwiner π (D.movingVacuum k x).toContinuousLinearMap'''
+
+[[input]]
+kind = "module"
+name = "agree"
+ref = "pasted-locality.agree"
+type = '''(hA : A.IsStronglyAdditive) (hn : 2 ≤ n)
+    {x x' r r' : Fin n → ℝ} (hx : IsCircleCuts x r) (hx' : IsCircleCuts x' r')
+    {W W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π π' : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (h' : A.IsPasted x' r' W' π') (I : ProperArc)
+    (hI : ∀ i, ((I : Set (OnePoint ℝ)) ∩
+        circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))).Nonempty →
+      ((x' i : UnitAddCircle) = x i ∧ r' i = r i ∧ W' i = W i) ∧
+        (x' (i + 1) : UnitAddCircle) = x (i + 1) ∧ r' (i + 1) = r (i + 1) ∧ W' (i + 1) = W (i + 1)) :
+    EqOn (π' I) (π I) (A.algebras I)'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "pasted-representation.commute_place"
+type = '''(hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (i : Fin n) (J : ProperArc)
+    (hJ : Disjoint (J : Set (OnePoint ℝ))
+      (circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)))) :
+    ∀ a ∈ A.algebras J, ∀ v : H →L[ℂ] H, Commute (π J a) (place i v)'''
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R) (hA : A.IsStronglyAdditive) {I K : ProperArc}
+    (h : I.CompactlyInside K) :
+    ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n : ℕ} [NeZero n], n = 8 * 2 ^ k →
+      ∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n), (cellArc n r j hr hrn).CompactlyInside K ∧
+        ∀ {g : ℕ} {J 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+          (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟),
+        ∃ Λ : A.algebras I → 𝒟 →L[ℂ] 𝒟, ∀ a,
+          IsBinSupportedOn B (cyclicArc n r j : Set (ZMod n)) (Λ a) ∧
+          ‖Λ a‖ ≤ ‖(a : H →L[ℂ] H)‖ ∧ (Λ a)† = Λ (star a) ∧
+          ∀ x : Fin (cutCount D.m k) → ZMod n × Fin g,
+            cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
+              Λ a ∘L (movingFibre D.rotation.onCircle b B x ∘L
+                (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) =
+              (movingFibre D.rotation.onCircle b B x ∘L
+                (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) ∘L (a : H →L[ℂ] H)'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with isometries $\MovVac{k}{x}$ \dref{moving-vacuum}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $A$ be strongly additive \dref{circle-net-strongly-additive}, and $I$ a proper arc \dref{proper-circle-arc} compactly inside the proper arc $K$ \dref{compactly-inside}. Then there is $k_0$ such that for all $k\ge k_0$ and $n=8\cdot2^k$ there is a run of $r$ bins from $j$, $j\in\Zmod{n}$, $0<r<n$, whose cell arc \dref{cell-arc} is compactly inside $K$, with the following property. Let $g\in\NN$, $(b_h)_{h\in J}$ a Hilbert basis of $H$, and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}. Then there is $\Lambda\colon A(I)\to\BH{\mathcal D}$ such that for all $a\in A(I)$: $\Lambda(a)$ is supported on the bins of the run \dref{bin-support}, \dref{cyclic-arc}, $\norm{\Lambda(a)}\le\norm{a}$, $\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
+\[\Lambda(a)\,\kappa_x\MovVac{k}{x}=\kappa_x\MovVac{k}{x}\,a\]
+for all $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$, where $\kappa_x$ is the moving fibre for the rotations \dref{moving-fibre}, \dref{circle-rotation} and places are read as points of $\Circ$ \dref{grid-point}.'''
+lean = "CftAnyons.MovingVacuumData.exists_cutCode_lifts"
