@@ -334,7 +334,7 @@ and `intertwiner_of_line` as the sole inner-continuity step for L76 §3). Split 
 `exists_isPasted`, `commute_place`, `covariant_symm`, `intertwiner_of_line`; no non-trivial net checked. Step 4 and
 L38 §4 gates remain closed until step 3 is verified.
 
-10:35: recovery and ruling on `lattice-vector-tower` (advisor).
+10:31: recovery and ruling on `lattice-vector-tower` (advisor).
 - **Disruption.** A stop at 09:29 ended the orchestrators of the tranches clock, bank and nets. Their branches were intact. The
   advisor finished them with Opus workers: `neutral-ring-heat` (6bddeb7; the clock tranche is complete), `refinement-step` (70067dd;
   its example lives in finite-dimensional Hilbert spaces, not in a general C), `short-arc-extension` and `pasted-representation`
