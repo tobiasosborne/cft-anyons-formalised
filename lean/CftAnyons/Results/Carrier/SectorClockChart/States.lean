@@ -74,8 +74,9 @@ theorem exists_objectWord_eq_markWord_of_sigma {N : ℕ} [NeZero N] {A : Fin N �
 
 /-- A word with two charged letters, one of them in the cell `0`, and unit letters in the others is,
 up to a unitary, the word with a mark and a moving letter. -/
-theorem exists_objectWord_eq_pairWord_of_sigma {N : ℕ} (hN : N - 1 + 1 = N) {A : Fin N → C} (v : ∀ i, A i ⟶ X)
-    {a c : C} (β : a ⟶ X) (γ : c ⟶ X) (y : Fin (N - 1)) (u : Fin (N - 1) → (𝟙_ C ⟶ X))
+theorem exists_objectWord_eq_pairWord_of_sigma {N : ℕ} (hN : N - 1 + 1 = N) {A : Fin N → C}
+    (v : ∀ i, A i ⟶ X) {a c : C} (β : a ⟶ X) (γ : c ⟶ X) (y : Fin (N - 1))
+    (u : Fin (N - 1) → (𝟙_ C ⟶ X))
     (h₀ : (⟨_, v ⟨0, by omega⟩⟩ : Σ D, D ⟶ X) = ⟨a, β⟩)
     (hy : (⟨_, v ⟨y + 1, by omega⟩⟩ : Σ D, D ⟶ X) = ⟨c, γ⟩)
     (hu : ∀ i, i ≠ y → (⟨_, v ⟨i + 1, by omega⟩⟩ : Σ D, D ⟶ X) = ⟨𝟙_ C, u i⟩) :
@@ -103,9 +104,11 @@ section Tensor
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {S D : Type*} [Fintype S]
   [Fintype D] [DecidableEq S] [DecidableEq D]
 
-private theorem span_tmul_single_eq_top :
+omit [Fintype S] in
+private theorem span_tmul_single_eq_top [Finite S] :
     Submodule.span ℂ {t : E ⊗[ℂ] EuclideanSpace ℂ S | ∃ (b : S) (m : E),
       t = m ⊗ₜ[ℂ] EuclideanSpace.single b 1} = ⊤ := by
+  have := Fintype.ofFinite S
   rw [eq_top_iff, ← TensorProduct.span_tmul_eq_top, Submodule.span_le]
   rintro _ ⟨m, c, rfl⟩
   have hc : c = ∑ b, c b • EuclideanSpace.single b (1 : ℂ) := by
@@ -249,14 +252,14 @@ private theorem wordSector_eq_span_relative (z : Center C) (hz : z.2.IsUnitary) 
 end Sector
 
 /-- Coordinates of the sector of a word `w`. The words `ω b : O ⟶ X^N` are the words of the letter
-families `lam b`, read from the cell `j` on, up to unitaries, and `lam` lists all families of payloads.
-Then the sector is spanned by the turned states `U^j (m ≫ ω b)`, and it is `HomSpace z.1 a' O` tensor
-the span of the data words `dat b`. -/
+families `lam b`, read from the cell `j` on, up to unitaries, and `lam` lists all families of
+payloads. Then the sector is spanned by the turned states `U^j (m ≫ ω b)`, and it is
+`HomSpace z.1 a' O` tensor the span of the data words `dat b`. -/
 theorem exists_wordSector_relative_coordinates (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C)
     [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
     {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) {O : C} {S : Type*}
-    [Fintype S] (dat : S → Fin (n * R) → Option V) (hdat : dat.Injective)
+    [Finite S] (dat : S → Fin (n * R) → Option V) (hdat : dat.Injective)
     (lam : S → Fin (n * R) → SectorLetter Q n R V) (hlam : lam.Injective)
     (ω : S → (O ⟶ tensorPow X (n * R)))
     (hω : ∀ b, ∃ E : wordObj (n * R) (fun i ↦ T.obj (lam b i).1) ≅ O, E.IsUnitary ∧
@@ -274,6 +277,7 @@ theorem exists_wordSector_relative_coordinates (z : Center C) (hz : z.2.IsUnitar
       Submodule.span ℂ {x : wordSector z a' X v w | ∃ (b : S) (m : z.1 ⟶ O),
         (x : RingSpace z a' X (n * R)) = (ringRotation z X X' (n * R) ^ j) (m ≫ ω b)} = ⊤ := by
   classical
+  have := Fintype.ofFinite S
   have hcop := isObjectCopies_relative lam ω hω hv hlam
   have hspan := wordSector_eq_span_relative lam ω hω z hz a' X' j w hw
   obtain ⟨Φ, hΦ, hr⟩ := hcop.exists_homSpace_linearIsometry (a := z.1) (a' := a')
@@ -302,13 +306,15 @@ theorem exists_wordSector_relative_coordinates (z : Center C) (hz : z.2.IsUnitar
         (ringRotation z X X' (n * R) ^ j) (m ≫ ω b) := hΦ' b m
   obtain ⟨ι, hι⟩ := exists_linearIsometry_single dat hdat
   refine ⟨(ι.lTensor (HomSpace z.1 a' O)).comp Λ.symm.toLinearIsometry, ?_, fun b m ↦ ?_, ?_⟩
-  · exact (LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.2 Λ.symm.surjective)).trans
+  · exact (LinearMap.range_comp_of_range_eq_top _
+      (LinearMap.range_eq_top.2 Λ.symm.surjective)).trans
       (range_lTensor_of_range_eq (E := HomSpace z.1 a' O) _ (range_eq_span_single hι))
   · refine ⟨Λ (m ⊗ₜ[ℂ] EuclideanSpace.single b 1), hΛ b m, ?_⟩
     change ι.lTensor (HomSpace z.1 a' O) (Λ.symm (Λ _)) = _
     rw [Λ.symm_apply_apply]
     exact congrArg (m ⊗ₜ[ℂ] ·) (hι b)
-  · have e : LinearMap.range Λ.toLinearEquiv.toLinearMap = ⊤ := LinearMap.range_eq_top.2 Λ.surjective
+  · have e : LinearMap.range Λ.toLinearEquiv.toLinearMap = ⊤ :=
+      LinearMap.range_eq_top.2 Λ.surjective
     rw [eq_top_iff, ← e, LinearMap.range_eq_map, ← htop, Submodule.map_span, Submodule.span_le]
     rintro _ ⟨_, ⟨b, m, rfl⟩, rfl⟩
     exact Submodule.subset_span ⟨b, m, hΛ b m⟩

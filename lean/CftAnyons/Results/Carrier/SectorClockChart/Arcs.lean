@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Results.Carrier.ProbeSeam
 public import CftAnyons.Results.Carrier.SectorClockChart.Pieces
 
 /-!
@@ -182,8 +183,13 @@ theorem arcOp_markWord_hop (hz : z.2.IsUnitary) [IsStandard X X'] [NeZero N] (h 
     rw [show (1 : Fin (m + 2)) = Fin.succ 0 from rfl, markWord_succ, Category.assoc]
     refine congrArg (g ≫ (λ_ b).inv ≫ ·) (congrArg₂ (· ⊗ₘ ·) ?_
       (markWord_id_congr _ _ _ _ fun i hi ↦ ?_))
-    · sorry
-    · sorry
+    · refine congrArg u' ?_
+      rw [Equiv.Perm.inv_def, eq_comm, Equiv.symm_apply_eq, finRotate_last]
+    · have hi' : i.val ≠ 0 := fun e ↦ hi (Fin.ext e)
+      have e : (finRotate (m + 2))⁻¹ i.succ = i.castSucc := by
+        rw [Equiv.Perm.inv_def, Equiv.symm_apply_eq, finRotate_apply, Fin.coeSucc_eq_succ]
+      refine ((congrArg u' e).trans ?_).symm
+      exact hu i.val (by omega) (by omega)
 
 end Center
 
