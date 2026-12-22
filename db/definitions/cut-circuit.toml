@@ -7,7 +7,7 @@ term = "pair window of a bin"
 statement = '''Let $m\ge1$ and $j\in\Zmod{m}$, read in $\{0,\dots,m-1\}$, and let $a=2\lfloor j/2\rfloor$. A bin $j'\in\Zmod{m}$ lies in the pair window of $j$ if $j'\in\{a,a+1,a+2,a+3\}$ modulo $m$, that is, in the cyclic arc of four bins from $a$ \dref{cyclic-arc}.'''
 notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md. File Defs/PairWindow. For m = 2n the bins a, a+1 are the children of one parent bin and a+2, a+3 those of the next one. The gate of two labels acts if the right label lies in the pair window of the left one; the run from a is then the only one of the runs from even bins that has the left label in its first parent (R1). Not symmetric in j, j'.'''
 lean = "CftAnyons.InPairWindow"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cyclic-arc", "ring-sites"]
 lean_form = '''def InPairWindow {m : ℕ} [NeZero m] (j j' : ZMod m) : Prop :=
   j' ∈ cyclicArc m 4 ((2 * (j.val / 2) : ℕ) : ZMod m)'''
@@ -18,7 +18,7 @@ term = "creation rule"
 statement = '''Let $m\ge1$. A relation $\sim$ on the places $\Zmod{m}\times\upto{g}$, each a bin and an offset, and amplitudes $\alpha_{p,p'}(y)\in\CC$ for places $p,p',y$ are a creation rule if the following holds for all places with $p\sim p'$: the bin of $p'$ lies in the pair window of the bin of $p$ \dref{pair-window}; $\sum_y\abs{\alpha_{p,p'}(y)}^2=1$, where $y$ runs over all places; and if $\alpha_{p,p'}(y)\ne0$, then the bin of $y$ lies in the pair window of the bin of $p$.'''
 notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md. File Defs/PairWindow. Says when a new label may be created between two neighbours at p and p' by a gate of width 4. Nothing is asked of α where the relation fails. The relation is R2, a prescribed distance; the circuit takes any.'''
 lean = "CftAnyons.IsCreationRule"
-lean_status = "todo"
+lean_status = "project"
 uses = ["pair-window", "ring-sites"]
 lean_form = '''structure IsCreationRule {m g : ℕ} [NeZero m] (near : ZMod m × Fin g → ZMod m × Fin g → Prop)
     (α : ZMod m × Fin g → ZMod m × Fin g → ZMod m × Fin g → ℂ) : Prop where
