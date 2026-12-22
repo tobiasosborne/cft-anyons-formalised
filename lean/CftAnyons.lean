@@ -645,6 +645,7 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
+import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
 import CftAnyons.Results.Nets.TensorSlotExtension
