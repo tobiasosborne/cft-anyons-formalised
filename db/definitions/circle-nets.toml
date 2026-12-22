@@ -269,6 +269,18 @@ lean_form = '''def HasLocalRigidity (A : CircleNet H) : Prop :=
           ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ρ (η a) * R = R * a'''
 
 [[definition]]
+id = "circle-net-spatial-arc-representations"
+term = "spatial representations of the arc algebras"
+statement = '''A net on the circle $A$ on $H$ \dref{circle-net} has spatial arc representations if for every proper arc $I$ and every locally normal representation $\pi$ of $A$ on $\{I\}$ on the space $H$ itself \dref{locally-normal-representation} there is a unitary $V$ on $H$ with $\pi(a)=VaV^{*}$ for all $a\in A(I)$. A representation on a Hilbert space $K$ that is isometric to $H$ reduces to this case (derived rule).'''
+notes = '''Advisor's ruling of 2026-12-22 on audits/2026-12-22-reference-vacuum-copy.md. A hypothesis on the supplied net in conclusion form; it stands for the type III property of L38 §1, and type III is not defined in the library. For separable H and every A(I) a type III factor it follows from the truth type-iii-normal-representation-equivalence with K = H; the derivation uses that bounded strong continuity (normal-map) implies normality in the sense of the truth. Separability cannot be dropped. For separable infinite-dimensional H with the vacuum cyclic for every arc it is equivalent to every A(I) being a type III factor (paper argument in the audit, not in Lean). The predicate has no universe or separability clause; the version for all separable K is false for the trivial net. Rule: `HasSpatialArcRepresentations.exists_equiv` for K isometric to H. Example: the trivial net. Non-example: a constant diagonal net on C², where diag(a,b) ↦ a·1 is normal and unital but not faithful.'''
+lean = "CftAnyons.CircleNet.HasSpatialArcRepresentations"
+lean_status = "project"
+uses = ["circle-net", "locally-normal-representation", "proper-circle-arc", "unitary"]
+lean_form = '''def CircleNet.HasSpatialArcRepresentations (A : CircleNet H) : Prop :=
+  ∀ (I : ProperArc) (π : (H →L[ℂ] H) → (H →L[ℂ] H)), A.IsLocallyNormalRep {I} π →
+    ∃ V ∈ unitary (H →L[ℂ] H), ∀ a ∈ A.algebras I, π a = V * a * star V'''
+
+[[definition]]
 id = "cylinder-deck"
 term = "deck transformation of the cylinder cover"
 statement = '''In light-cone coordinates $(a_R,a_L)=(t-x,t+x)$ on the cover $\mathbb R^2$ of the cylinder $E=\mathbb R\times(\mathbb R/2\pi\mathbb Z)$, the deck transformation $\delta^k$, $k\in\mathbb Z$, is $\delta^k(a_R,a_L)=(a_R-2\pi k,\,a_L+2\pi k)$. A subset of $E$ is represented by its preimage in $\mathbb R^2$.'''
@@ -656,3 +668,50 @@ lean_form = '''structure CircleNet.IsPasted (A : CircleNet H) {n : ℕ} [NeZero 
   middle : ∀ (i : Fin n) (h : i - 1 ≠ i) (I : ProperArc),
     (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i - r i) (x i + r i) →
       ∀ a ∈ A.algebras I, π I a = placePair (i - 1) i h ((W i).conjStarAlgEquiv a)'''
+
+[[definition]]
+id = "operator-tensor-power"
+term = "tensor power of a bounded operator"
+statement = '''For a Hilbert space $E$, $n\in\NN$ and a bounded operator $a$ on $E$, $\OpPow{a}{n}$ is the product of the operators $\Place{i}{a}$, $0\le i<n$ \dref{tensor-place}. It is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} with $\OpPow{a}{n}(x_0\otimes\dots\otimes x_{n-1})=ax_0\otimes\dots\otimes ax_{n-1}$.'''
+notes = '''Rules: value on product vectors (`map_ptmul`), `map_one`, `map_mul`, `star_map`, isometric for isometric a (`norm_map_apply`), unitary for unitary a (`map_mem_unitary`), strongly continuous for strongly continuous unitary families (`continuous_map`). Search on 2026-12-22: operator-tensor is the product of two operators on two factors; tensor-power, block-power-iso, dual-power and vacancy-power concern objects and morphisms of a monoidal category; the exterior powers of the modes side act on another space. None is a tensor power of an operator on hilbert-tensor-power. Used for the rotations R(u) on n copies. Example: for n = 0 it is the identity of ℂ.'''
+lean = "CftAnyons.HilbertTensorPow.map"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place"]
+lean_form = '''def HilbertTensorPow.map [CompleteSpace E] (n : ℕ) (a : E →L[ℂ] E) :
+    HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n :=
+  ((List.finRange n).map fun i ↦ place i a).prod'''
+
+[[definition]]
+id = "tensor-slot-extension"
+term = "extension of operators along an injection of the slots"
+statement = '''Let $E$ be a complex Hilbert space and $f$ an injection of $\{0,\dots,m-1\}$ into $\{0,\dots,n-1\}$. $T\mapsto\SlotExt{f}{T}$ is the unital $*$-homomorphism from the bounded operators on $\HTensorPow{E}{m}$ to those on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} that is normal \dref{normal-map} and satisfies $\SlotExt{f}{\Place{j}{a}}=\Place{f(j)}{a}$ \dref{tensor-place} for all $j<m$ and all bounded $a$ on $E$. The last property determines it.'''
+notes = '''The operator T acts in the slots f(0), …, f(m-1) and trivially in the others. The Lean definition chooses the map from the existence theorem; the defining rules are `isNormalOn_extendSlots` and `extendSlots_place`, and `eq_extendSlots` is uniqueness among all unital star homomorphisms, normal or not. m = 0 and m = n are allowed. L38 §4 uses it when a cut is inserted, i ↦ 2i. Not the entry slot-embedding of modes.toml, an isometry ℂ^N → ℂ^M.'''
+lean = "CftAnyons.HilbertTensorPow.extendSlots"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "tensor-place", "normal-map"]
+lean_form = '''def HilbertTensorPow.extendSlots [CompleteSpace E] {m n : ℕ} (f : Fin m ↪ Fin n) :
+    (HilbertTensorPow E m →L[ℂ] HilbertTensorPow E m) →⋆ₐ[ℂ]
+      (HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n)'''
+
+[[definition]]
+id = "tensor-slot-filling"
+term = "filling of slots by a unit vector"
+statement = '''Let $E$ be a complex Hilbert space, $f$ an injection of $\{0,\dots,m-1\}$ into $\{0,\dots,n-1\}$ and $\omega\in E$ a unit vector. $\SlotFill{f}{\omega}$ is the isometry $\HTensorPow{E}{m}\to\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} that takes $x_0\otimes\dots\otimes x_{m-1}$ to the product vector \dref{hilbert-tensor-product-vector} with $x_j$ in slot $f(j)$ and $\omega$ in every slot outside the image of $f$.'''
+notes = '''Rules: `fillSlots_ptmul`; `extendSlots_fillSlots`, filling intertwines T with its extension (tensor-slot-extension); `fillSlots_succAbove`, tensor-pad at slot k is the case where f is the increasing injection that omits k. Example: for f(0) = 0, f(1) = 2 and n = 3 it takes v ⊗ w to v ⊗ ω ⊗ w.'''
+lean = "CftAnyons.HilbertTensorPow.fillSlots"
+lean_status = "todo"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "isometry"]
+lean_form = '''def HilbertTensorPow.fillSlots [CompleteSpace E] {m n : ℕ} (f : Fin m ↪ Fin n) (ω : E) (hω : ‖ω‖ = 1) :
+    HilbertTensorPow E m →ₗᵢ[ℂ] HilbertTensorPow E n
+-- fillSlots f ω hω (ptmul v) = ptmul (Function.extend f v fun _ ↦ ω)'''
+
+[[definition]]
+id = "transition-gate"
+term = "gate between two unitaries to two copies"
+statement = '''For unitaries $V,V'\colon H\to\HTensor{H}{H}$ \dref{hilbert-tensor} the gate from $V$ to $V'$ is the unitary $\TransGate{V}{V'}=V'\adj{V}$ on $\HTensor{H}{H}$.'''
+notes = '''It takes the chart VaV* to the chart V'aV'* for every bounded a on H. This W'W* replaces gate (4) of L38 §4, (U(f) ⊗ U(f))π(U(f))*, not the argument of the source: no diffeomorphism, implementer or phase enters, and it also moves a cut. Rules: gates at one cut compose, g(V', V'')g(V, V') = g(V, V''), and g(V, V) = 1. Gates at neighbouring cuts need not commute.'''
+lean = "CftAnyons.transitionGate"
+lean_status = "todo"
+uses = ["hilbert-tensor", "unitary"]
+lean_form = '''def transitionGate (V V' : H ≃ₗᵢ[ℂ] H ⊗̂ H) : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) :=
+  Unitary.linearIsometryEquiv.symm (V.symm.trans V')'''

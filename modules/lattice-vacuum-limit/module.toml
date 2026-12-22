@@ -1,0 +1,363 @@
+id = "lattice-vacuum-limit"
+title = "The lattice half of the common vacuum theorem"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "2a548255c44f8ab0ca38f1087d6c2b4e2a626c4b70feac1b262b59df09bb7aa9"
+rows = ["L41", "L42", "L57", "L94"]
+source_files = ["research/uniform-inverse.md", "research/net-vector-limit.md", "research/reviews/net-vector-limit.md", "research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.LatticeVacuumLimit"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/uniform-inverse.md @ a19ec78"
+notes = '''The lattice side of L94 §1 on the actual rings, for the Hamiltonians h_k without shift. uniform is the statement the star cites: every unit site, its dual chosen before the net, the rotations in the conclusion. Design proposal.md, review audits/2026-12-22-lattice-vacuum-limit.md, ruled by the advisor on 2026-12-22. Unit sites exist by site-existence; the one constructed there is 1 ⊕ 1, on which the rings do not see the category. Real times, products, averages and the vacuum are vacuum-scaling-limit, scaling-limit-products and scaling-limit-vacuum applied to the limit. n_k² ≤ c_k is not used here; lattice-time-width needs it. The hypotheses on the net beyond the finite spin tower are dynamics, rotations, Haag duality and inner continuity. The only net known in the library to satisfy the hypotheses is the trivial one on ℂ.'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "lattice-vector-tower.tower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (hn : 2 ≤ T.n 0) (hX : ∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤)
+    (W : LatticeSchedule D.obj.1 T.n T.d T.c) :
+    ∃ (S : StageTower (fun k ↦ NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k))) H)
+      (α : ∀ k, StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (T.n (k + 1) * (W.R (k + 1) * W.m (k + 1))))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ k a, stageProjection D.obj.1 _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+        (S.V k).toContinuousLinearMap ∘L stageProjection D.obj.1 _ a)
+      (L : (stageObservables S α hα hV).Local)
+      (h : ∀ k, StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))) (δ : ℕ → ℝ),
+      (∀ k, S.Λ k = siteCode (W.copies k) ∘L T.T k) ∧
+      (∀ k, (S.V k).toContinuousLinearMap ∘L siteCode (W.copies k) =
+        siteCode (W.copies (k + 1)) ∘L (T.circuit k).op) ∧
+      (∀ k, Function.Surjective ((stageObservables S α hα hV).π k)) ∧
+      (∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (W.R k * W.m k)) I) ∧
+      L.Represents A ∧
+      (∀ k, IsSelfAdjoint (h k)) ∧
+      (∀ k, IsSiteHamiltonian D.obj.1 D'.obj.1 (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
+        (Nat.mul_assoc _ _ _) (W.copies k) (T.K k) (h k)) ∧
+      (∀ k, ∃ (h2 : 2 * W.m k + (T.n k * (W.R k * W.m k) - 2 * W.m k) = T.n k * (W.R k * W.m k))
+        (x : Fin (T.n k * W.R k) → StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))), h k = ∑ j, x j ∧
+        ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc D.obj.1 D'.obj.1 h2 ((j.val * W.m k : ℕ) : ZMod _)) ∧
+      (∀ k (p : Puncture C), Commute
+        (ringOp p.dual (ringRotation p.obj.obj D.obj.1 D'.obj.1 (T.n k * (W.R k * W.m k))).toLinearMap ^
+          (W.R k * W.m k))
+        (block ((stageEquiv D.obj.1 _ (h k) : naturalFamilyAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))) :
+          PunctureSum C D.obj.1 _ →L[ℂ] _) p p)) ∧
+      (∀ k, let U : NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _ :=
+          ringOp Puncture.unit.dual (ringRotation Puncture.unit.obj.obj D.obj.1 D'.obj.1
+            (T.n k * (W.R k * W.m k))).toLinearMap ^ (W.R k * W.m k)
+        U ∈ unitary (NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _) ∧
+          U ∘L S.Λ k = S.Λ k ∘L (Rot (1 / T.n k) : H →L[ℂ] H)) ∧
+      (∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+        (NormedSpace.exp ((-t : ℂ) • stageProjection D.obj.1 _ (h k)) -
+          S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0)) ∧
+      (∀ (T₀ ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T₀ →
+        ‖NormedSpace.exp (((t : ℂ) * Complex.I) • stageProjection D.obj.1 _ (h k)) ∘L S.Λ k -
+          S.Λ k ∘L stripUnitary X t‖ ≤ ε) ∧
+      (∀ k, 0 ≤ δ k) ∧ Tendsto δ atTop (𝓝 0) ∧
+      (∀ k (t : ℝ), 0 ≤ t → ‖NormedSpace.exp ((-t : ℂ) • h k)‖ ≤ Real.exp (t * δ k)) ∧
+      (∀ k (t : ℝ), 0 ≤ t →
+        ‖NormedSpace.exp ((-t : ℂ) • (h k + (δ k : ℂ) • (1 : StageAlgebra C D.obj.1 _)))‖ ≤ 1) ∧
+      (∀ k (t : ℝ), 0 ≤ t →
+        let G : NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _ :=
+          NormedSpace.exp ((-t : ℂ) • (stageProjection D.obj.1 _ (h k) + (δ k : ℂ) • 1))
+        0 ≤ G ∧ G ≤ 1 ∧ Function.Injective G) ∧
+      ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+        (NormedSpace.exp ((-t : ℂ) • (stageProjection D.obj.1 _ (h k) + (δ k : ℂ) • 1)) -
+          S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0)'''
+
+[[input]]
+kind = "module"
+name = "vacuum_scaling_limit_exists"
+ref = "vacuum-scaling-limit.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type w} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} (L : O.Local) (h : ∀ k, O.𝔄 k) (A : CircleNet H)
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X)
+    (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A)
+    (hheat : ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+      (exp ((-t : ℂ) • O.π k (h k)) - S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0))
+    (hbound : ∀ t : ℝ, 0 < t → ∃ c : ℝ, ∀ k, ‖exp ((-t : ℂ) • h k)‖ ≤ c) :
+    ∃ (G : Type w) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      IsVacuumScalingLimit L h A X j J σ'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "vacuum-scaling-limit.rotation"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hRot : A.IsRotationCovariant Rot)
+    (ρ : ∀ k, unitary (O.𝔄 k)) (s : ℕ → ℝ)
+    (hρ : ∀ k, O.π k (ρ k) ∘L S.Λ k = S.Λ k ∘L (Rot (s k) : H →L[ℂ] H)) (q : ℕ → ℤ) (u : ℝ)
+    (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (ξ : H) :
+    Tendsto (fun k ↦ j k (O.π k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k)
+      (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+    Tendsto (fun k ↦ σ k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k) (J ξ)) atTop
+      (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
+
+[[input]]
+kind = "module"
+name = "stage_rotation_exists"
+ref = "stage-rotation.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) :
+    ∃! ρ : unitary (StageAlgebra C Y M), IsStageRotation Y Y' M ρ'''
+
+[[input]]
+kind = "module"
+name = "lattice_schedule_exists"
+ref = "lattice-schedule.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    Nonempty (LatticeSchedule u.obj.1 n d c)'''
+
+[[input]]
+kind = "module"
+name = "spin_tower_repad_ready"
+ref = "spin-tower-repad.ready"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) :
+    ∃ T' : FiniteSpinTower A Rot X, 2 ≤ T'.n 0 ∧ ∀ k, (T'.n k : ℝ) ^ 2 ≤ T'.c k'''
+
+[[input]]
+kind = "module"
+name = "standard_duals_exist_exists"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "module"
+name = "dual"
+ref = "dual-half-braiding.dual"
+type = '''∀ {E E' : C} (e : HalfBraiding E) (he : e.IsUnitary) [ExactPairing E E'] [IsStandard E E'],
+  ∃ (e' : HalfBraiding E') (he' : e'.IsUnitary),
+    (∀ X : C, (e'.β X).hom = 𝟙 _ ⊗≫ (E' ⊗ X) ◁ η_ E E' ⊗≫ E' ◁ (e.β X).inv ▷ E' ⊗≫
+      ε_ E E' ▷ (X ⊗ E') ⊗≫ 𝟙 _) ∧
+    ∃ P : ExactPairing (⟨⟨E, e⟩, he⟩ : (Center.isUnitary C).FullSubcategory) ⟨⟨E', e'⟩, he'⟩,
+      P.coevaluation.hom.f = η_ E E' ∧ P.evaluation.hom.f = ε_ E E''''
+
+[[input]]
+kind = "module"
+name = "projection"
+ref = "stage-algebra.projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stageProjection Y M a = neutralProjection Y M (stageEquiv Y M a)'''
+
+[[input]]
+kind = "definition"
+ref = "lattice-realisation"
+
+[[input]]
+kind = "definition"
+ref = "lattice-vacuum-model"
+
+[[input]]
+kind = "definition"
+ref = "lattice-vacuum-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule"
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule-size"
+
+[[input]]
+kind = "definition"
+ref = "stage-rotation"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-observables"
+
+[[input]]
+kind = "definition"
+ref = "site-code"
+
+[[input]]
+kind = "definition"
+ref = "site-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "sizes"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
+    [DaggerCategory C]
+    {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c)
+    (hn : 2 ≤ n 0) (hn2 : ∀ k, n (k + 1) = 2 * n k) :
+    StrictMono W.size ∧ (∀ k, ((2 * W.m k : ℕ) : ℝ) ≤ 2 * W.logBound * (1 + Real.log (W.size k))) ∧
+      Tendsto (fun k ↦ ((2 * W.m k : ℕ) : ℝ) / W.size k) atTop (𝓝 0)'''
+statement = '''Let $W$ be a lattice schedule (\dref{lattice-schedule}) with $n_0\ge2$ and $n_{k+1}=2n_k$, block sizes $m_k$, log constant $L$ and ring sizes $M_k$ (\dref{lattice-schedule-size}). Then $M_k$ is strictly increasing, $2m_k\le2L(1+\log M_k)$ for every $k$, and $2m_k/M_k\to0$.'''
+lean = "CategoryTheory.Center.LatticeSchedule.sizes"
+
+[[output]]
+name = "limit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X)
+    (hRot : A.IsRotationCovariant Rot) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous)
+    (T : FiniteSpinTower A Rot X) (hn : 2 ≤ T.n 0) (W : LatticeSchedule D.obj.1 T.n T.d T.c) :
+    ∃ (𝓛 : LatticeVacuumModel D.obj.1 D'.obj.1 T W)
+      (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, NeutralRing C D.obj.1 (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+      (σ : ∀ k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      𝓛.loc.Represents A ∧ (∀ k, Function.Surjective (𝓛.obs.π k)) ∧
+      IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ ∧
+      ∃ ρ : ∀ k, unitary (StageAlgebra C D.obj.1 (W.size k)),
+        (∀ k, IsStageRotation D.obj.1 D'.obj.1 (W.size k) (ρ k)) ∧
+        ∀ (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / T.n k)) atTop (𝓝 u) → ∀ ξ,
+          let r := fun k ↦ (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C D.obj.1 (W.size k))) :
+            StageAlgebra C D.obj.1 (W.size k))
+          Tendsto (fun k ↦ j k (stageProjection D.obj.1 _ (r k) (adjoint (j k).toContinuousLinearMap (J ξ))))
+            atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+          Tendsto (fun k ↦ σ k (r k) (J ξ)) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
+statement = '''Let $D$ and $D'$ in the unitary centre have a central solution (\dref{central-solution}) that is standard for the site $Y=FD$, and let $D$ have a central vacancy (\dref{central-vacancy}). Let $A$ be a net on the circle with heat $X$ (\dref{net-dynamics}) and rotations $R(x)$ (\dref{circle-net-rotations}), Haag dual and inner continuous, $T$ a finite spin tower (\dref{finite-spin-tower}) for it with $n_0\ge2$ and $W$ a lattice schedule for its numbers on $Y$. There is a lattice vacuum model (\dref{lattice-vacuum-model}) for $T$ and $W$ that represents $A$ locally and has surjective stage representations, with a vacuum scaling limit $G,j_k,J,\sigma_k$ for $A$ and $X$ (\dref{vacuum-scaling-limit}), and there are stage rotations $\rho_k$ (\dref{stage-rotation}) such that for integers $q_k$ with $q_k/n_k\to u$ and every $\xi$, $j_k\pi_k(\rho_k^{R_km_kq_k})\adj{j_k}J\xi\to JR(u)\xi$ and $\sigma_k(\rho_k^{R_km_kq_k})J\xi\to JR(u)\xi$.'''
+lean = "CategoryTheory.Center.exists_latticeVacuumLimit"
+
+[[output]]
+name = "site"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), letI := P; IsCentralPairing u.unitaryObj D''''
+statement = '''Every unit site $D$ (\dref{unit-site}) has an object $D'$ of the unitary centre with a central solution (\dref{central-solution}) that is standard for the site object.'''
+lean = "CategoryTheory.Center.UnitSite.exists_standardDual"
+
+[[output]]
+name = "ready"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (u : UnitSite C) {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (hT : Nonempty (FiniteSpinTower A Rot X)) :
+    ∃ T : FiniteSpinTower A Rot X, 2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧
+      Nonempty (LatticeSchedule u.unitaryObj.obj.1 T.n T.d T.c)'''
+statement = '''Let a net $A$ with unitaries $R(x)$ and $X$ have a finite spin tower (\dref{finite-spin-tower}). For every unit site there is a finite spin tower for them with $n_0\ge2$ and $n_k^2\le c_k$, and a lattice schedule for its numbers on the site object (\dref{lattice-schedule}).'''
+lean = "CategoryTheory.Center.UnitSite.exists_schedule_tower"
+
+[[output]]
+name = "uniform"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P),
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}, NetDynamics A.vacuum Rot X →
+        A.IsRotationCovariant Rot → A.IsHaagDual → A.IsInnerContinuous → Nonempty (FiniteSpinTower A Rot X) →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
+statement = '''Every unit site $D$ (\dref{unit-site}) has an object $D'$ of the unitary centre and a standard solution between the site object and that of $D'$ such that the following holds for every complex Hilbert space $\Hlim$. Every net on the circle on $\Hlim$ with a heat $X$ (\dref{net-dynamics}) and rotations $R(x)$ (\dref{circle-net-rotations}) that is Haag dual (\dref{circle-net-haag-dual}) and inner continuous (\dref{circle-net-inner-continuous}) and has a finite spin tower (\dref{finite-spin-tower}) is lattice realised on the site object (\dref{lattice-realisation}).'''
+lean = "CategoryTheory.Center.UnitSite.exists_dual_forall_isLatticeRealised"

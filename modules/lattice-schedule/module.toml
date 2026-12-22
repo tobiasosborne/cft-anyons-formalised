@@ -1,0 +1,62 @@
+id = "lattice-schedule"
+title = "The numbers of the lattice tower"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "295f71661775dca769108d6762084483ff2665e9e6f33d60efbd2d981ecaedc4"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.LatticeSchedule"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 99b321b"
+notes = '''L41 §3, choice of R_k and b_k. The structure is lattice-schedule; its fields are the conclusions of neutral-ring-schedule.'''
+
+[[input]]
+kind = "module"
+name = "schedule"
+ref = "neutral-ring-schedule.schedule"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : UnitSite C)
+    (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    ∃ (R m : ℕ → ℕ) (L : ℝ), 0 < L ∧
+      (∀ k, 2 ≤ R k ∧ d k ^ n k ≤ n k * R k ∧ c k < (n k * R k : ℕ) ∧
+        0 < m k ∧ (m k : ℝ) ≤ L * (1 + Real.log (n k * R k : ℕ)) ∧
+        R k ∣ R (k + 1) ∧ m k * R k < 2 * m (k + 1) * R (k + 1)) ∧
+      ∀ k, ∃ b : (Σ a : ClockLetter Unit (n k * R k), UnitChart.Payload (n k) (R k) (Fin (d k)) a) →
+        (𝟙_ C ⟶ tensorPow s.obj.1 (m k)), IsUnitCopies b'''
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    Nonempty (LatticeSchedule u.obj.1 n d c)'''
+statement = '''For a unit site (\dref{unit-site}) and all sequences $n_k\ge2$, $d_k$ and $c_k$ there is a lattice schedule (\dref{lattice-schedule}).'''
+lean = "CategoryTheory.Center.UnitSite.nonempty_latticeSchedule"
+
+[[output]]
+name = "step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+    {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c) (k : ℕ) :
+    W.R k * W.m k ≤ 2 * (W.R (k + 1) * W.m (k + 1)) ∧ W.R k ∣ 2 * W.R (k + 1)'''
+statement = '''Along a lattice schedule $R_km_k\le2R_{k+1}m_{k+1}$ and $R_k\mid2R_{k+1}$.'''
+lean = "CategoryTheory.Center.LatticeSchedule.step"

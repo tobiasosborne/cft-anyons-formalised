@@ -270,22 +270,22 @@ group = "From the net to finite spins"
 kind = "result"
 title = "A vacuum representation splits into tensor cells with local unitary insertion of new cuts"
 rows = ["L38"]
-planned = ["circle-dilations", "two-copy-transition", "two-copy-family", "pasted-representation", "refinement-gates"]
+planned = ["circle-dilations", "two-copy-transition", "two-copy-family", "pasted-representation", "tensor-slot-extension", "transition-gate-rules", "cut-change", "refinement-gates"]
 needs = ["interval-properties", "diffeomorphism-implementers", "lit-standard-form", "lit-measure"]
 coverage = "part"
-note = "§3 is verified without the vacuum copy, which L94 does not use: the two-copy transitions and the representation pasted along one fixed partition (pasted-representation), for a net with the stated hypotheses as inputs. Missing: §4, the local unitaries that insert a new cut (refinement-gates). No non-trivial net has been checked against all hypotheses together."
+note = "§3 is verified without the vacuum copy, which L94 does not use: the two-copy transitions and the representation pasted along one fixed partition (pasted-representation), for a net with the stated hypotheses as inputs. Missing: §4, the local unitaries that move a cut and insert new ones; the design was reviewed (audits/2026-12-22-refinement-gates.md) and accepted, with a simpler gate than the source. No non-trivial net has been checked against all hypotheses together."
 
 [[item]]
 id = "L39"
 star = "L94"
 group = "From the net to finite spins"
 kind = "result"
-title = "Coherent random partitions give an exactly cyclic vector code with summably accurate local isometries"
+title = "An exactly cyclic vector code with summably accurate local isometries"
 rows = ["L39"]
-planned = ["bad-event-bound", "poisson-tail", "poisson-code", "local-refinement-circuit", "local-cut-lifts"]
-needs = ["L38", "lit-measure"]
+planned = ["word-fibres", "grid-cut-law", "spread-isometry", "pasted-locality", "moving-vacuum", "cut-circuit", "cut-code-lifts", "cyclic-vector-code-exists"]
+needs = ["L38", "L76"]
 coverage = "part"
-note = "The two steps of plain operator theory are verified (bad-event-bound, poisson-tail). Missing: the code itself, a direct integral of infinite tensor products over Poisson partitions, its refinement circuits and the local lifts."
+note = "The formalisation does not follow the Poisson argument of L39. A fixed number of labelled cuts on finite grids gives the same statement for L94 with finite sums only. This is a paper proof with one independent check (audits/2026-12-22-cyclic-vector-code-design.md), nothing of it is in Lean but one lemma. The two verified steps of the Poisson argument (bad-event-bound, poisson-tail) are no longer on the path."
 
 [[item]]
 id = "L76"
@@ -343,8 +343,8 @@ title = "A single offset implements the vector code on actual neutral rings, wit
 rows = ["L41"]
 planned = ["neutral-ring-schedule", "neutral-spin-heat-bound", "ring-of-blocks", "clock-word-matrix", "ring-clock-local", "ring-clock-transport", "neutral-ring-idle", "neutral-ring-unused", "sparse-word-limit", "neutral-ring-heat", "neutral-ring-spin-action", "ring-clock-family", "insertion-isometry", "stage-algebra", "mark-wave", "group-words", "block-gate", "group-code", "group-gate-lift", "pair-unitary", "group-pair-step", "refinement-step", "collar-arithmetic", "angular-collars", "spin-tower-repad", "lattice-schedule", "lattice-arcs", "lattice-collars", "clock-group-code", "site-spin-lift", "site-clock-hamiltonian", "lattice-stage-tower", "lattice-representatives", "lattice-ring-heat", "lattice-vector-tower"]
 needs = ["unit-code", "W18", "L14", "L15", "L40"]
-coverage = "part"
-note = "This is where the carrier and the net side meet. The Hamiltonian on the actual ring with its heat, real times and band (neutral-ring-heat) and one step of the tower (refinement-step) are verified. Missing: the assembly along the whole tower, lattice-vector-tower with ten helper modules. Its design was reviewed (audits/2026-12-22-lattice-vector-tower.md) and accepted; a complete Lean draft exists and is not merged."
+coverage = "all"
+note = "Verified along the whole tower: for a net with dynamics, a finite spin tower, and a site with a dual, a vacancy and unit copies, lattice-vector-tower gives the rings, the unital local embeddings, the intertwining isometries and one local Hamiltonian for all punctures, with the limits of heat and real time on the rings. That a given net has a finite spin tower is not part of it."
 
 [[item]]
 id = "scaling-limit"
@@ -379,7 +379,7 @@ rows = ["L57"]
 planned = ["concrete-time-resolution", "lattice-time-width"]
 needs = ["L15", "L40", "L41", "L42"]
 coverage = "part"
-note = "§§1 to 3 and 5 are verified in abstract form, and concrete-time-resolution is verified. §4, the concrete width 1/n (lattice-time-width), waits for lattice-vector-tower; the star does not need it."
+note = "§§1 to 3 and 5 are verified in abstract form, and concrete-time-resolution is verified. §4, the concrete width 1/n (lattice-time-width with short-time-band), is designed and reviewed by a shorter argument than the source and waits for lattice-vector-tower; its statement on heats is not covered. The star does not need it."
 
 [[item]]
 id = "lattice-half"
@@ -387,10 +387,10 @@ star = "L94"
 group = "The limit"
 kind = "result"
 title = "The lattice half: a finite spin tower over a net gives the rings, the Hamiltonians and the three limits of L94"
-planned = ["lattice-vacuum-limit"]
+planned = ["vacuum-scaling-limit", "scaling-limit-products", "scaling-limit-vacuum", "stage-rotation", "lattice-vacuum-limit"]
 needs = ["L41", "L42", "L57"]
 coverage = "none"
-note = "No module."
+note = "Designed, reviewed (audits/2026-12-22-lattice-vacuum-limit.md) and accepted. The main statement is proved in a Lean draft over the draft of the lattice tower; five of its general statements have paper proofs only. Nothing is verified yet."
 
 [[item]]
 id = "W36"

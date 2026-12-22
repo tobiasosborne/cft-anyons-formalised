@@ -1,0 +1,82 @@
+id = "spin-tower-repad"
+title = "A finite spin tower with prescribed padding and first stage"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "a40a58239fdd6170278fdc85a1c0f6317d799ea38bc2f242025dc1107cec7e54"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.SpinTowerRepad"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 99b321b"
+notes = '''L57 §4 pads the energy off the code by any constant. Repadding adds (c' - c)(1 - T T†), and the tail drops the first stage. Independent of the lattice.'''
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[output]]
+name = "partial"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : T.T k ∘L T.P k = T.T k'''
+statement = '''Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. The encodings satisfy $T_kP_k=T_k$, where $P_k=\adj{T_k}T_k$.'''
+lean = "CftAnyons.FiniteSpinTower.T_comp_P"
+
+[[output]]
+name = "norm"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : ‖T.K k‖ ≤ T.c k'''
+statement = '''Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. Then $\norm{K_k}\le c_k$.'''
+lean = "CftAnyons.FiniteSpinTower.norm_K_le"
+
+[[output]]
+name = "energy"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) :
+    let Q := T.T k ∘L adjoint (T.T k)
+    IsStarProjection Q ∧ Q ∘L T.T k = T.T k ∧ T.K k ∘L Q = Q ∘L T.K k ∧
+      T.K k ∘L (1 - Q) = (T.c k : ℂ) • (1 - Q) ∧ T.shift k ∘L Q = Q ∘L T.shift k'''
+statement = '''Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. The range projection $Q=T_k\adj{T_k}$ is a projection with $QT_k=T_k$, it commutes with $K_k$ and with the shift of the bins, and $K_k(\one-Q)=c_k(\one-Q)$.'''
+lean = "CftAnyons.FiniteSpinTower.energy_facts"
+
+[[output]]
+name = "repad"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (c' : ℕ → ℝ) (hc : ∀ k, T.c k ≤ c' k) :
+    ∃ T' : FiniteSpinTower A Rot X, T'.n = T.n ∧ T'.d = T.d ∧ T'.P = T.P ∧ T'.c = c''''
+statement = '''Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. For every sequence $c'_k\ge c_k$ there is a finite spin tower for the same net and heat with the same bins, letters and projections $P_k$ and with padding $c'_k$.'''
+lean = "CftAnyons.FiniteSpinTower.exists_repad"
+
+[[output]]
+name = "tail"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) :
+    ∃ T' : FiniteSpinTower A Rot X, ∀ k, T'.n k = T.n (k + 1) ∧ T'.d k = T.d (k + 1) ∧
+      T'.P k = T.P (k + 1) ∧ T'.c k = T.c (k + 1)'''
+statement = '''Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. There is a finite spin tower for the same net and heat whose bins, letters, projections and padding at stage $k$ are those of $T$ at stage $k+1$.'''
+lean = "CftAnyons.FiniteSpinTower.exists_tail"
+
+[[output]]
+name = "ready"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) :
+    ∃ T' : FiniteSpinTower A Rot X, 2 ≤ T'.n 0 ∧ ∀ k, (T'.n k : ℝ) ^ 2 ≤ T'.c k'''
+statement = '''Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with heat $X$, with $n_k$ bins, $d_k$ letters, energies $K_k\ge0$, padding $c_k$ and encodings $T_k$. There is a finite spin tower for the same net and heat with $n_0\ge2$ and $n_k^2\le c_k$ for all $k$.'''
+lean = "CftAnyons.FiniteSpinTower.exists_ready"

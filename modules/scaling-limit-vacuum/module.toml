@@ -1,0 +1,142 @@
+id = "scaling-limit-vacuum"
+title = "The vacuum of a vacuum scaling limit"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.ScalingLimitVacuum"
+prover = ""
+reviewer = ""
+notes = '''L42 §§1 and 2: irreducibility, the GNS space of the vacuum, convergence of the ground states. The gap passes from the heat to h_k by Jensen's inequality. The ground vectors are given at every stage; if a stage space is zero that clause is empty, which does not happen on the rings, where Λ_k Ω is a unit vector. The only net known in the library to satisfy the hypotheses is the trivial one on ℂ.'''
+
+[[input]]
+kind = "module"
+name = "heat_limit"
+ref = "vacuum-scaling-limit.heat_limit"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) :
+    ∃ (δ : ℕ → ℝ) (P : HeatLimit atTop K G H), (∀ k, 0 ≤ δ k) ∧ Tendsto δ atTop (𝓝 0) ∧
+      P.emb = j ∧ P.limitEmb = J ∧ P.limitHeat = X ∧
+      ∀ k, P.heat k = exp (-(O.π k (h k) + (δ k : ℂ) • 1))'''
+
+[[input]]
+kind = "module"
+name = "irreducible"
+ref = "observable-limit-irreducible.irreducible"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (hdense : Dense (⋃ k, Set.range (j k))) (hsurj : ∀ k, Function.Surjective (O.π k)) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) : Set.centralizer (⋃ k, Set.range (σ k)) ⊆ Set.range fun z : ℂ ↦ z • (1 : G →L[ℂ] G)'''
+
+[[input]]
+kind = "module"
+name = "state"
+ref = "vacuum-gns.state"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (P : HeatLimit atTop K G 𝓗) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (P.emb k ψ) = P.emb k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (ν : ℝ) (hν : P.limitHeat ≤ ν • (1 : 𝓗 →L[ℂ] 𝓗)) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) (hX : P.limitHeat Ω = (ν : ℂ) • Ω) (hsimple : ∀ ξ, P.limitHeat ξ = (ν : ℂ) • ξ → ∃ c : ℂ, ξ = c • Ω) (ω : ∀ k, K k) (hω : ∀ k, ‖ω k‖ = 1) (μ : ℕ → ℝ) (hμ : ∀ k, P.heat k ≤ μ k • (1 : K k →L[ℂ] K k)) (hev : ∀ k, P.heat k (ω k) = (μ k : ℂ) • ω k) (m : ℕ) (x : ∀ k, O.𝔄 k) (hx : ∀ k, m ≤ k → x (k + 1) = O.α k (x k)) : Tendsto (fun k ↦ ⟪ω k, O.π k (x k) (ω k)⟫_ℂ) atTop (𝓝 ⟪P.limitEmb Ω, σ m (x m) (P.limitEmb Ω)⟫_ℂ)'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "vacuum-gns.cyclic"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (P : HeatLimit atTop K G 𝓗) (hj : ∀ k (ψ : K k), P.emb (k + 1) (T.V k ψ) = P.emb k ψ) (hdense : Dense (⋃ k, Set.range (P.emb k))) (hsurj : ∀ k, Function.Surjective (O.π k)) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (P.emb k ψ) = P.emb k (O.π k a ψ)) (hσα : ∀ k a, σ (k + 1) (O.α k a) = σ k a) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) : Dense (⋃ k, Set.range fun a : O.𝔄 k ↦ σ k a (P.limitEmb Ω))'''
+
+[[input]]
+kind = "module"
+name = "ground"
+ref = "ground-vector-limit.ground"
+type = '''(P : HeatLimit l K G 𝓗) (ν : ℝ) (hν : P.limitHeat ≤ ν • (1 : 𝓗 →L[ℂ] 𝓗)) (Ω : 𝓗) (hΩ : ‖Ω‖ = 1) (hX : P.limitHeat Ω = (ν : ℂ) • Ω) (hsimple : ∀ ξ, P.limitHeat ξ = (ν : ℂ) • ξ → ∃ c : ℂ, ξ = c • Ω) (ω : ∀ i, K i) (hω : ∀ i, ‖ω i‖ = 1) (μ : ι → ℝ) (hμ : ∀ i, P.heat i ≤ μ i • (1 : K i →L[ℂ] K i)) (hev : ∀ i, P.heat i (ω i) = (μ i : ℂ) • ω i) : Tendsto μ l (𝓝 ν) ∧ Tendsto (fun i ↦ ‖⟪P.limitEmb Ω, P.emb i (ω i)⟫_ℂ‖) l (𝓝 1) ∧ ∃ θ : ι → ℂ, (∀ i, ‖θ i‖ = 1) ∧ Tendsto (fun i ↦ θ i • P.emb i (ω i)) l (𝓝 (P.limitEmb Ω))'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "ground-vector-limit.unique"
+type = '''(P : HeatLimit l K G 𝓗) (ν, hν, Ω, hΩ, hX, hsimple, ω, hω, μ, hμ, hev as in `ground`) : ∃ s : ℝ, 0 < s ∧ s < ν ∧ ∀ᶠ i in l, (∀ ψ : K i, ⟪ω i, ψ⟫_ℂ = 0 → (⟪ψ, P.heat i ψ⟫_ℂ).re ≤ s * ‖ψ‖ ^ 2) ∧ ∀ ψ : K i, P.heat i ψ = (μ i : ℂ) • ψ → ∃ c : ℂ, ψ = c • ω i'''
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-carry"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "eventual-support-algebra"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "vacuum"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) (hsurj : ∀ k, Function.Surjective (O.π k)) :
+    Set.centralizer (⋃ k, Set.range (σ k)) ⊆ Set.range (fun z : ℂ ↦ z • (1 : G →L[ℂ] G)) ∧
+    Dense (⋃ k, Set.range fun a : O.𝔄 k ↦ σ k a (J A.vacuum)) ∧
+    ∀ (ω : ∀ k, K k) (E : ℕ → ℝ), (∀ k, ‖ω k‖ = 1) → (∀ k, O.π k (h k) (ω k) = (E k : ℂ) • ω k) →
+      (∀ k, (E k : ℂ) • 1 ≤ O.π k (h k)) →
+      Tendsto E atTop (𝓝 0) ∧
+      (∃ θ : ℕ → ℂ, (∀ k, ‖θ k‖ = 1) ∧ Tendsto (fun k ↦ θ k • j k (ω k)) atTop (𝓝 (J A.vacuum))) ∧
+      (∃ s : ℝ, 0 < s ∧ ∀ᶠ k in atTop, ∀ ψ : K k, ⟪ω k, ψ⟫_ℂ = 0 →
+        (E k + s) * ‖ψ‖ ^ 2 ≤ (⟪ψ, O.π k (h k) ψ⟫_ℂ).re) ∧
+      ∀ m (x : ∀ k, O.𝔄 k), (∀ k, m ≤ k → x (k + 1) = O.α k (x k)) →
+        Tendsto (fun k ↦ ⟪ω k, O.π k (x k) (ω k)⟫_ℂ) atTop
+          (𝓝 ⟪J A.vacuum, σ m (x m) (J A.vacuum)⟫_ℂ)'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ and $X$. Let the $h_k$ be self-adjoint and $X$ a heat for the vacuum of $A$ and unitaries $R(x)$ (\dref{net-dynamics}). Let every $\pi_k$ be surjective. (i) An operator on $G$ that commutes with all $\sigma_k(a)$ is a scalar. (ii) The set of all vectors $\sigma_k(a)J\Omega$ with $k\in\NN$ and $a\in\mathfrak A_k$ is dense in $G$. (iii) Let $\omega_k\in\Hst{k}$ be unit vectors and $E_k\in\RR$ with $\pi_k(h_k)\omega_k=E_k\omega_k$ and $\pi_k(h_k)\ge E_k\one$. Then $E_k\to0$; there are $\theta_k\in\CC$ with $\abs{\theta_k}=1$ and $\theta_kj_k\omega_k\to J\Omega$; there is $s>0$ such that for all large $k$ every $\psi\in\Hst{k}$ orthogonal to $\omega_k$ has $\ip{\psi}{\pi_k(h_k)\psi}\ge(E_k+s)\norm\psi^2$; and for $x_k\in\mathfrak A_k$ with $x_{k+1}=\alpha_k(x_k)$ for $k\ge m$, $\ip{\omega_k}{\pi_k(x_k)\omega_k}\to\ip{J\Omega}{\sigma_m(x_m)J\Omega}$.'''
+lean = "CftAnyons.IsVacuumScalingLimit.vacuum"

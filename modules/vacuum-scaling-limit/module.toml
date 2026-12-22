@@ -1,0 +1,281 @@
+id = "vacuum-scaling-limit"
+title = "The vacuum scaling limit of a local observable tower"
+kind = "theorem"
+strand = "limits"
+status = "accepted"
+accepted_sha256 = "d2bd7bf705d5072f1e5cb57736c0e0ddfede3b0fa4603c84cb3dc39c93e0551b"
+rows = ["L42", "L57"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md", "research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.VacuumScalingLimit"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''L42 and L57 §1 for any local observable tower, as in modules/lattice-vacuum-limit/proposal.md, reviewed in audits/2026-12-22-lattice-vacuum-limit.md and ruled by the advisor on 2026-12-22. The Hamiltonians are not shifted: the shifts of L42 and L57 occur only in heat_limit, where they are derived from the convergence, δ_k = log max(1, ‖e^{-π(h_k)}‖). agreement is the step after the definition of U_k(t) in L57 §1, for all bounded elements at once; it turns every limit theorem for one version of the dynamics into the other. evolution gives both versions. rotation is the last paragraph of L42 §2, for any unitaries with the intertwining. exists asks for a bound of ‖e^{-t h_k}‖ in the algebra, where L42 asks for it only in the representation σ, because σ is an output here. Irreducibility, the GNS space of the vacuum and the ground states of L42 are scaling-limit-vacuum; the strong limit of the heats at time zero is not stated. The only net known in the library to satisfy the hypotheses is the trivial one on ℂ.'''
+
+[[input]]
+kind = "module"
+name = "hilbert_direct_limit_exists"
+ref = "hilbert-direct-limit.exists"
+type = '''{K : ℕ → Type u} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] (V : ∀ k, K k →ₗᵢ[ℂ] K (k + 1)) :
+    ∃ (G : Type u) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, K k →ₗᵢ[ℂ] G), (∀ k (ψ : K k), j (k + 1) (V k ψ) = j k ψ) ∧
+        Dense (⋃ k, Set.range (j k))'''
+
+[[input]]
+kind = "module"
+name = "hilbert_direct_limit_unique"
+ref = "hilbert-direct-limit.unique"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] (V : ∀ k, K k →ₗᵢ[ℂ] K (k + 1))
+    {G G' : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup G'] [InnerProductSpace ℂ G'] [CompleteSpace G']
+    (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (V k ψ) = j k ψ)
+    (hdense : Dense (⋃ k, Set.range (j k)))
+    (j' : ∀ k, K k →ₗᵢ[ℂ] G') (hj' : ∀ k (ψ : K k), j' (k + 1) (V k ψ) = j' k ψ)
+    (hdense' : Dense (⋃ k, Set.range (j' k))) :
+    ∃! U : G ≃ₗᵢ[ℂ] G', ∀ k (ψ : K k), U (j k ψ) = j' k ψ'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "vector-limit.tower"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `isometry`) (T : StageTower K 𝓗) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) : ∃ J : 𝓗 →ₗᵢ[ℂ] G, (∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) ∧ ∀ m k, m ≤ k → ‖(j k).toContinuousLinearMap ∘L T.Λ k ∘L ((T.Λ m)† ∘L T.Λ m) - J.toContinuousLinearMap ∘L ((T.Λ m)† ∘L T.Λ m)‖ ≤ ∑' i, ‖(T.V (k + i)).toContinuousLinearMap ∘L T.Λ (k + i) - T.Λ (k + i + 1) ∘L ((T.Λ (k + i))† ∘L T.Λ (k + i))‖'''
+
+[[input]]
+kind = "module"
+name = "observable_limit_irreducible_exists"
+ref = "observable-limit-irreducible.exists"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} (O : T.Observables) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) (hdense : Dense (⋃ k, Set.range (j k))) : ∃ σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G), (∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) ∧ ∀ k a, σ (k + 1) (O.α k a) = σ k a'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "vector-heat-limit.heat"
+type = '''{ι : Type*} {l : Filter ι} {K : ι → Type*} [∀ i, NormedAddCommGroup (K i)] [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ i, K i →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ i, 𝓗 →L[ℂ] K i) (hΛ : ∀ i, ‖Λ i‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun i ↦ j i (Λ i ξ)) l (𝓝 (J ξ))) (X : ∀ i, K i →L[ℂ] K i) (X₀ : 𝓗 →L[ℂ] 𝓗) (h0 : 0 ≤ X₀) (h1 : X₀ ≤ 1) (hT : extendedTraceNorm X₀ ≠ ⊤) (hX : Tendsto (fun i ↦ extendedTraceNorm (X i - Λ i ∘L X₀ ∘L (Λ i)†)) l (𝓝 0)) : Tendsto (fun i ↦ extendedTraceNorm ((j i).toContinuousLinearMap ∘L X i ∘L (j i).toContinuousLinearMap† - J.toContinuousLinearMap ∘L X₀ ∘L J.toContinuousLinearMap†)) l (𝓝 0)'''
+
+[[input]]
+kind = "module"
+name = "vector_heat_limit_represented"
+ref = "vector-heat-limit.represented"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `conjugation`) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (X : ∀ k, K k →L[ℂ] K k) (X₀ : 𝓗 →L[ℂ] 𝓗) (h3 : Tendsto (fun k ↦ extendedTraceNorm ((j k).toContinuousLinearMap ∘L X k ∘L (j k).toContinuousLinearMap† - J.toContinuousLinearMap ∘L X₀ ∘L J.toContinuousLinearMap†)) atTop (𝓝 0)) (hdense : Dense (⋃ k, Set.range (j k))) (Y : ℕ → G →L[ℂ] G) (C : ℝ) (hY : ∀ k, ‖Y k‖ ≤ C) (hagree : ∀ m k, m ≤ k → ∀ ψ : K m, Y k (j m ψ) = j k (X k ((j k).toContinuousLinearMap† (j m ψ)))) : ∀ ζ : G, Tendsto (fun k ↦ Y k ζ) atTop (𝓝 (J (X₀ (J.toContinuousLinearMap† ζ))))'''
+
+[[input]]
+kind = "module"
+name = "compress"
+ref = "eventual-support-algebra.compress"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} {O : T.Observables} (L : O.Local) (A : CircleNet 𝓗) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσcarry : ∀ ⦃k l : ℕ⦄ (h : k ≤ l) (x : O.𝔄 k), σ l (O.carry h x) = σ k x) (I : ProperArc) : (fun X ↦ J.toContinuousLinearMap† ∘L X ∘L J.toContinuousLinearMap) '' (L.eventualSupport σ I : Set (G →L[ℂ] G)) = A.algebras I'''
+
+[[input]]
+kind = "module"
+name = "reducing"
+ref = "eventual-support-algebra.reducing"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] {T : StageTower K 𝓗} {O : T.Observables} (L : O.Local) (A : CircleNet 𝓗) (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (hσ : ∀ k a (ψ : K k), σ k a (j k ψ) = j k (O.π k a ψ)) (hσcarry : ∀ ⦃k l : ℕ⦄ (h : k ≤ l) (x : O.𝔄 k), σ l (O.carry h x) = σ k x) (I : ProperArc) : (fun X ↦ J.toContinuousLinearMap† ∘L X ∘L J.toContinuousLinearMap) '' ((L.eventualSupport σ I : Set (G →L[ℂ] G)) ∩ Set.centralizer {J.toContinuousLinearMap ∘L J.toContinuousLinearMap†}) = A.algebras I'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "heat-functions.unitary"
+type = '''(P : HeatLimit l K G 𝓗) (T : ℝ) (ξ : 𝓗) : ∀ ε > 0, ∀ᶠ i in l, ∀ t ∈ Set.Icc (-T) T, ‖j i (stripUnitary (X i) t ((j i)† (J ξ))) - J (stripUnitary X t ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "dynamics"
+ref = "represented-agreement.dynamics"
+type = '''(P : HeatLimit l K G 𝓗) (W : ι → ℝ → G →L[ℂ] G) (M : ℝ) (hM : ∀ i t, ‖W i t‖ ≤ M) (hW : ∀ i t (ψ : K i), W i t (P.emb i ψ) = P.emb i (stripUnitary (P.heat i) t ψ)) (T : ℝ) (ξ : 𝓗) : ∀ ε : ℝ, 0 < ε → ∀ᶠ i in l, ∀ t ∈ Set.Icc (-T) T, ‖W i t (P.limitEmb ξ) - P.limitEmb (stripUnitary P.limitHeat t ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "actual"
+ref = "bare-rotation-limit.actual"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ k, 𝓗 →L[ℂ] K k) (hΛ : ∀ k, ‖Λ k‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (Λ k ξ)) atTop (𝓝 (J ξ))) (R : ℝ → 𝓗 →L[ℂ] 𝓗) (hR0 : R 0 = 1) (hRadd : ∀ s t, R (s + t) = R s ∘L R t) (hRcont : ∀ ξ, Continuous fun t ↦ R t ξ) (W : ∀ k, unitary (K k →L[ℂ] K k)) (s : ℕ → ℝ) (hW : ∀ k, (W k : K k →L[ℂ] K k) ∘L Λ k = Λ k ∘L R (s k)) (q : ℕ → ℤ) (u : ℝ) (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (ξ : 𝓗) : Tendsto (fun k ↦ j k (((W k ^ q k : unitary (K k →L[ℂ] K k)) : K k →L[ℂ] K k) (((j k).toContinuousLinearMap†) (J ξ)))) atTop (𝓝 (J (R u ξ)))'''
+
+[[input]]
+kind = "module"
+name = "bare_rotation_limit_represented"
+ref = "bare-rotation-limit.represented"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G] [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗] (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : 𝓗 →ₗᵢ[ℂ] G) (Λ : ∀ k, 𝓗 →L[ℂ] K k) (hΛ : ∀ k, ‖Λ k‖ ≤ 1) (hJ : ∀ ξ, Tendsto (fun k ↦ j k (Λ k ξ)) atTop (𝓝 (J ξ))) (R : ℝ → 𝓗 →L[ℂ] 𝓗) (hR0 : R 0 = 1) (hRadd : ∀ s t, R (s + t) = R s ∘L R t) (hRcont : ∀ ξ, Continuous fun t ↦ R t ξ) (W : ∀ k, unitary (K k →L[ℂ] K k)) (s : ℕ → ℝ) (hW : ∀ k, (W k : K k →L[ℂ] K k) ∘L Λ k = Λ k ∘L R (s k)) (q : ℕ → ℤ) (u : ℝ) (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (Y : ℕ → G →L[ℂ] G) (M : ℝ) (hY : ∀ k, ‖Y k‖ ≤ M) (hYW : ∀ k (ψ : K k), Y k (j k ψ) = j k (((W k ^ q k : unitary (K k →L[ℂ] K k)) : K k →L[ℂ] K k) ψ)) (ξ : 𝓗) : Tendsto (fun k ↦ Y k (J ξ)) atTop (𝓝 (J (R u ξ)))'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "extended-trace-norm.norm"
+type = '''{H K : Type*} (Hilbert spaces) (S T : H →L[ℂ] K) (c : ℂ) : ‖T‖ₑ ≤ extendedTraceNorm T ∧ extendedTraceNorm (S + T) ≤ extendedTraceNorm S + extendedTraceNorm T ∧
+  extendedTraceNorm (c • T) = ‖c‖ₑ * extendedTraceNorm T ∧ extendedTraceNorm (T†) = extendedTraceNorm T ∧ (extendedTraceNorm T = 0 ↔ T = 0)'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "extended-trace-norm.isometry"
+type = '''(T : H →L[ℂ] K) (V : K →ₗᵢ[ℂ] K') (W : H →ₗᵢ[ℂ] H') : extendedTraceNorm (V.toContinuousLinearMap ∘L T ∘L (W.toContinuousLinearMap)†) = extendedTraceNorm T'''
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-carry"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "eventual-support-algebra"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type w} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} (L : O.Local) (h : ∀ k, O.𝔄 k) (A : CircleNet H)
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X)
+    (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous) (hrep : L.Represents A)
+    (hheat : ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+      (exp ((-t : ℂ) • O.π k (h k)) - S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0))
+    (hbound : ∀ t : ℝ, 0 < t → ∃ c : ℝ, ∀ k, ‖exp ((-t : ℂ) • h k)‖ ≤ c) :
+    ∃ (G : Type w) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      IsVacuumScalingLimit L h A X j J σ'''
+statement = '''Let $\mathfrak A_k,\alpha_k,\pi_k$ be a local observable tower (\dref{local-observable-tower}) over a stage tower (\dref{stage-tower}) with finite-dimensional stages, and $h_k\in\mathfrak A_k$. Let $A$ be a net on the circle on $\Hlim$, Haag dual (\dref{circle-net-haag-dual}) and inner continuous (\dref{circle-net-inner-continuous}), and $X$ a heat for its vacuum and unitaries $R(x)$ (\dref{net-dynamics}). Let the tower represent $A$ locally (\dref{local-representatives}), let $\xtnorm{\ee^{-t\pi_k(h_k)}-\Cmp{k}X^t\adj{\Cmp{k}}}\to0$ for every $t>0$, and for every $t>0$ let the norms $\norm{\ee^{-th_k}}$ be bounded in $k$. Then these data have a vacuum scaling limit (\dref{vacuum-scaling-limit}).'''
+lean = "CftAnyons.exists_isVacuumScalingLimit"
+
+[[output]]
+name = "unique"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) {G' : Type*} [NormedAddCommGroup G']
+    [InnerProductSpace ℂ G'] [CompleteSpace G'] {j' : ∀ k, K k →ₗᵢ[ℂ] G'} {J' : H →ₗᵢ[ℂ] G'}
+    {σ' : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G' →L[ℂ] G')} (Q' : IsVacuumScalingLimit L h A X j' J' σ') :
+    ∃! U : G ≃ₗᵢ[ℂ] G', (∀ k ψ, U (j k ψ) = j' k ψ) ∧ (∀ ξ, U (J ξ) = J' ξ) ∧
+      ∀ k a ζ, U (σ k a ζ) = σ' k a (U ζ)'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ and $X$. Let $G',j'_k,J',\sigma'_k$ be another one of the same data. There is exactly one unitary $U\colon G\to G'$ with $Uj_k=j'_k$, $UJ=J'$ and $U\sigma_k(a)=\sigma'_k(a)U$ for all $k$ and $a\in\mathfrak A_k$.'''
+lean = "CftAnyons.IsVacuumScalingLimit.unique"
+
+[[output]]
+name = "agreement"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (M : ℝ) (ζ : G) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ y : O.𝔄 k, ‖y‖ ≤ M →
+      ‖σ k y ζ - j k (O.π k y (adjoint (j k).toContinuousLinearMap ζ))‖ < ε'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ and $X$. For $M\in\RR$, $\zeta\in G$ and $\varepsilon>0$, for all large $k$ and every $y\in\mathfrak A_k$ with $\norm y\le M$, $\norm{\sigma_k(y)\zeta-j_k\pi_k(y)\adj{j_k}\zeta}<\varepsilon$.'''
+lean = "CftAnyons.IsVacuumScalingLimit.eventually_norm_represented_sub_lt"
+
+[[output]]
+name = "heat_limit"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) :
+    ∃ (δ : ℕ → ℝ) (P : HeatLimit atTop K G H), (∀ k, 0 ≤ δ k) ∧ Tendsto δ atTop (𝓝 0) ∧
+      P.emb = j ∧ P.limitEmb = J ∧ P.limitHeat = X ∧
+      ∀ k, P.heat k = exp (-(O.π k (h k) + (δ k : ℂ) • 1))'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ and $X$. Let the $h_k$ be self-adjoint and $X$ a heat for the vacuum of $A$ and unitaries $R(x)$ (\dref{net-dynamics}). There are $\delta_k\ge0$ with $\delta_k\to0$ such that $\ee^{-(\pi_k(h_k)+\delta_k)}$, $X$, $j_k$ and $J$ form a heat limit (\dref{heat-limit}).'''
+lean = "CftAnyons.IsVacuumScalingLimit.exists_heatLimit"
+
+[[output]]
+name = "evolution"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) (T : ℝ) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T →
+      ‖j k (exp (((t : ℂ) * Complex.I) • O.π k (h k)) (adjoint (j k).toContinuousLinearMap (J ξ))) -
+        J (stripUnitary X t ξ)‖ < ε ∧
+      ‖σ k (exp (((t : ℂ) * Complex.I) • h k)) (J ξ) - J (stripUnitary X t ξ)‖ < ε'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ and $X$. Let the $h_k$ be self-adjoint and $X$ a heat for the vacuum of $A$ and unitaries $R(x)$ (\dref{net-dynamics}). Let $\Ug{X}{t}$ be the strip unitary (\dref{strip-unitary}). For $T\in\RR$, $\xi\in\Hlim$ and $\varepsilon>0$, for all large $k$ and all $\abs t\le T$, both $\norm{j_k\ee^{\ii t\pi_k(h_k)}\adj{j_k}J\xi-J\Ug{X}{t}\xi}<\varepsilon$ and $\norm{\sigma_k(\ee^{\ii th_k})J\xi-J\Ug{X}{t}\xi}<\varepsilon$.'''
+lean = "CftAnyons.IsVacuumScalingLimit.tendsto_evolution"
+
+[[output]]
+name = "rotation"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hRot : A.IsRotationCovariant Rot)
+    (ρ : ∀ k, unitary (O.𝔄 k)) (s : ℕ → ℝ)
+    (hρ : ∀ k, O.π k (ρ k) ∘L S.Λ k = S.Λ k ∘L (Rot (s k) : H →L[ℂ] H)) (q : ℕ → ℤ) (u : ℝ)
+    (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (ξ : H) :
+    Tendsto (fun k ↦ j k (O.π k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k)
+      (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
+    Tendsto (fun k ↦ σ k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k) (J ξ)) atTop
+      (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ and $X$. Let $R(x)$ be a rotation group of $A$ (\dref{circle-net-rotations}), $\rho_k\in\mathfrak A_k$ unitaries and $s_k\in\RR$ with $\pi_k(\rho_k)\Cmp{k}=\Cmp{k}R(s_k)$. For integers $q_k$ with $q_ks_k\to u$ and every $\xi\in\Hlim$, $j_k\pi_k(\rho_k^{q_k})\adj{j_k}J\xi\to JR(u)\xi$ and $\sigma_k(\rho_k^{q_k})J\xi\to JR(u)\xi$.'''
+lean = "CftAnyons.IsVacuumScalingLimit.tendsto_rotation"

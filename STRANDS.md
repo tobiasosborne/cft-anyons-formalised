@@ -355,6 +355,41 @@ orchestrators work on while Claude is at most 3 points over its pace; finished w
 only: bank, the eleven modules of `lattice-vector-tower` (3 workers); clock, `lattice-vacuum-limit`, `lattice-time-width` and a
 design note on the star (2 workers); nets, `refinement-gates`, `reference-vacuum-copy` and a design note for L39 (3 workers).
 
+10:54: ruling (advisor), `reference-vacuum-copy` (`audits/2026-12-22-reference-vacuum-copy.md`): accepted with the review's
+changes. One new predicate, `HasSpatialArcRepresentations`: every locally normal representation of one A(I) on H is a unitary
+conjugation. It is a hypothesis on the supplied net and stands for the type III property of L38 §1. One module, one Lamport review.
+Three cuts or more suffice; with two, a cell away from ∞ is needed. No non-trivial net has been checked. Step 4 (L39): the design note
+`modules/cyclic-vector-code-exists/proposal.md` replaces the Poisson partitions by a fixed number of labelled cuts on finite grids. This
+changes the argument of the source. An independent check runs, and the ruling waits for it. The interface of `lattice-vector-tower` with
+its ten helpers is on `main` (0da6a32).
+
+10:59: ruling (advisor), Layer B step 4 (`modules/cyclic-vector-code-exists/proposal.md`, check
+`audits/2026-12-22-cyclic-vector-code-design.md`, sound with repairs): the finite construction with repairs R1 to R8 replaces the Poisson
+argument of L39. All fields of `CyclicVectorCode` stay, so L94 is unchanged. It is a paper proof and not the argument of L39: every
+module says so, and none waives its review. Lost are the explicit error of L39, exact equality on good configurations and one-bin
+spaces that depend on H alone. `word-fibres`, `grid-cut-law` and `spread-isometry` are open; modules with gates wait for the ruling on
+`refinement-gates`. The cft-anyons thread is informed.
+
+11:06: ruling (advisor), `refinement-gates` (`audits/2026-12-22-refinement-gates.md`): accepted with M1 to M7. The gate W′W* of two
+transitions replaces gate (4) of L38 §4; it is not the source's argument and needs strong additivity only. Four modules, a proof and one
+review each: `tensor-slot-extension`, `transition-gate-rules`, `cut-change`, `refinement-gates`. Neighbouring gates need not commute, so the
+order is even labels, then odd labels, and passes over all cuts do not compose. No non-trivial net has been checked.
+
+11:07: ruling (advisor), the lattice half (`audits/2026-12-22-lattice-vacuum-limit.md`, `audits/2026-12-22-lattice-time-width.md`):
+both designs accepted with the changes of the reviews, seven modules and five definitions. `uniform` holds for every unit site, with
+the dual chosen before the net, and for the unshifted Hamiltonians. The time width follows without the last polar step of L57 §4, with
+η_k → 0 and η_k c_k → ∞ as the only conditions; heats at 1/n_k are not claimed. The star may be stated now with the cyclic vector code as a
+hypothesis, as `uniform-inverse-of-code`, after one review of its design. It is a conditional result and does not close L94. On the site
+1 ⊕ 1 the rings do not see the category, so the main form is the one for every unit site.
+
+11:09: ruling (advisor), shared definitions of step 4 (`modules/cyclic-vector-code-exists/definitions.md`): accepted, with one
+new condition on the reference radii (R9). They are internal to the construction, so Lean judges them and they get no separate
+review. On paper only so far: the bounds on the gaps and that J_k(x) intertwines the vacuum where the weight is not zero.
+
+11:09: tranche bank is complete: `lattice-vector-tower` and its ten helpers are verified (8bfcd0d, 789 outputs in the gate). L41 is covered
+along the whole tower. That a given net has a finite spin tower is an input there. Claude is at 97 per cent of the week, so no new tranche
+starts; clock and nets go on until 99 per cent.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final

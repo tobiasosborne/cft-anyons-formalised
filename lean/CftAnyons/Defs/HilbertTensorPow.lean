@@ -194,6 +194,39 @@ theorem exists_equivOne [CompleteSpace E] :
     (by intro x y; simp)
   exact ⟨LinearIsometryEquiv.ofSurjective f (fun y ↦ ⟨ptmul (fun _ ↦ y), hf _⟩), hf⟩
 
+/-- A unitary onto the tensor square identifies every power with a factor with the space itself.
+(db: hilbert-tensor-power). -/
+theorem exists_equiv_of_square [CompleteSpace E]
+    (W : E ≃ₗᵢ[ℂ] E ⊗̂ E) :
+    ∀ n : ℕ, Nonempty (HilbertTensorPow E (n + 1) ≃ₗᵢ[ℂ] E)
+  | 0 => ⟨(exists_equivOne (E := E)).choose⟩
+  | n + 1 => by
+    obtain ⟨e⟩ := exists_equiv_of_square W n
+    let f : (Fin (n + 2) → E) → E ⊗̂ E :=
+      fun x ↦ tmul (e (ptmul (x ∘ Fin.castSucc))) (x (Fin.last _))
+    obtain ⟨V, hV⟩ := exists_linearIsometry_of_inner_eq ptmul f dense_span_ptmul
+      (by intro x y; simp [f, inner_ptmul, Fin.prod_univ_castSucc])
+    have hsurj : Function.Surjective V := by
+      let R : Submodule ℂ (E ⊗̂ E) := LinearMap.range V.toLinearMap
+      have hR : IsClosed (R : Set (E ⊗̂ E)) := V.isometry.isClosedEmbedding.isClosed_range
+      have hall (v : HilbertTensorPow E (n + 1)) (y : E) : tmul (e v) y ∈ R := by
+        let B : HilbertTensorPow E (n + 1) →L[ℂ] E ⊗̂ E :=
+          (tmul.flip y).comp (e : HilbertTensorPow E (n + 1) →L[ℂ] E)
+        have hB : IsClosed ((R.comap B.toLinearMap : Submodule ℂ _) :
+            Set (HilbertTensorPow E (n + 1))) := hR.preimage B.continuous
+        refine closure_minimal (Submodule.span_le.mpr ?_) hB (dense_span_ptmul v)
+        rintro _ ⟨w, rfl⟩
+        refine ⟨ptmul (Fin.snoc w y : Fin (n + 2) → E), (hV _).trans ?_⟩
+        have h₁ : (Fin.snoc w y : Fin (n + 2) → E) ∘ Fin.castSucc = w := by
+          funext k; simp
+        simp only [f, h₁, Fin.snoc_last]
+        rfl
+      intro v
+      refine closure_minimal (Submodule.span_le.mpr ?_) hR (dense_span_tmul v)
+      rintro _ ⟨v, w, rfl⟩
+      simpa using hall (e.symm v) w
+    exact ⟨(LinearIsometryEquiv.ofSurjective V hsurj).trans W.symm⟩
+
 private def placeOp (a : E →L[ℂ] E) : (n : ℕ) → Fin n →
     HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n
   | 0, i => i.elim0
