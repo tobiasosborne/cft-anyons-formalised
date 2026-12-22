@@ -1,0 +1,132 @@
+id = "puncture-projection"
+title = "The natural families at a simple puncture"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L68", "L41"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.PunctureProjection"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''The generalisation of bank-embedding.neutral_surjective from the unit puncture to a simple one, needed for the irreducibility in L68 §2 ("each vector representation is irreducible as in L42 §1"). Proof: for x on the ring space at p choose for every puncture q a basis v_α : p → q, orthonormal for v_α v_β† = δ 1_p (diagrammatic order), and take the family T_q(f) = Σ_α v_α† x(v_α f) with the same order; it is natural since the v_α span and it is x at q = p. The hypothesis a ≠ 0 and End(p) = ℂ are those of twist-matching. The verified theorem for the unit puncture may be left as it is or derived from the new one; its statement does not change.'''
+
+[[input]]
+kind = "module"
+name = "stage_algebra_projection"
+ref = "stage-algebra.projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stageProjection Y M a = neutralProjection Y M (stageEquiv Y M a)'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[input]]
+kind = "definition"
+ref = "puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "natural-family"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (p : Puncture C) (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stagePunctureProjection p Y M a = punctureProjection p Y M (stageEquiv Y M a)'''
+statement = '''For $a\in\StAlg{M}$ the stage projection of $a$ at the puncture $p$ (\dref{stage-puncture-projection}) is $\pproj{p}{M}$ of the natural family that corresponds to $a$ (\dref{stage-algebra-equivalence}).'''
+lean = "CategoryTheory.Center.stagePunctureProjection_apply"
+
+[[output]]
+name = "unit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) :
+    stagePunctureProjection (C := C) Puncture.unit Y M = stageProjection Y M'''
+statement = '''At the unit puncture (\dref{unit-puncture}) the stage projection at a puncture (\dref{stage-puncture-projection}) is the stage projection (\dref{stage-projection}).'''
+lean = "CategoryTheory.Center.stagePunctureProjection_unit"
+
+[[output]]
+name = "surjective"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (p : Puncture C)
+    (hp : ∀ h : p.obj.obj ⟶ p.obj.obj, ∃ c : ℂ, h.f = c • 𝟙 p.obj.obj.1) (hp0 : 𝟙 p.obj.obj.1 ≠ 0)
+    (Y : C) (n : ℕ) : Function.Surjective (punctureProjection p Y n)'''
+statement = '''Let $p=(a,e)$ be a puncture with $a\ne0$ all of whose endomorphisms in the centre are scalars. Then $\pproj{p}{n}$ (\dref{puncture-projection}) maps $\NatFam{n}$ onto the bounded operators on the ring space of $n$ cells at $p$.'''
+lean = "CategoryTheory.Center.punctureProjection_surjective"
+
+[[output]]
+name = "stage_surjective"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (p : Puncture C)
+    (hp : ∀ h : p.obj.obj ⟶ p.obj.obj, ∃ c : ℂ, h.f = c • 𝟙 p.obj.obj.1) (hp0 : 𝟙 p.obj.obj.1 ≠ 0)
+    (Y : C) (M : ℕ) : Function.Surjective (stagePunctureProjection p Y M)'''
+statement = '''Let $p=(a,e)$ be a puncture with $a\ne0$ all of whose endomorphisms in the centre are scalars. Then the stage projection at $p$ (\dref{stage-puncture-projection}) maps $\StAlg{M}$ onto the bounded operators on the ring space of $M$ cells at $p$.'''
+lean = "CategoryTheory.Center.stagePunctureProjection_surjective"

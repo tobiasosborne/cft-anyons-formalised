@@ -1,0 +1,163 @@
+We use the setting and the constants of the statement in \texttt{lamport.tex}. In
+particular \(I_q=i_q\otimes\one_S\), \(J_q=j_q\otimes\one_S\),
+\(Z=1+(n+m)\delta^2\) and \(D=\bigcap_kY_k\), with \(D=S\) for \(m=0\). Let \(U\)
+be the space of the vectors \(x\in F\) supported on words with one mark,
+\(L\subseteq U\) the space of those supported on clock words with one mark, and
+\(N=\{x\in U\mid Cx=0\}\). Write \(w_{q,j,s}\) for the words of
+\dref{clock-path-word}, with sweeps and branches numbered from \(0\), so that their
+heads are at the offsets \(y+1\) and \(k+1\) from the mark. Sites are added modulo
+\(n\).
+
+\paragraph{The selector on one mark.}
+By \mref{selector-sectors.nonneg} \(C\) is positive, hence self-adjoint, and
+by \dref{clock-selector} \(\RePart\ip x{Cx}\) is the sum of the violation
+counts times \(\norm{x_w}^2\) and of the squares \(\norm{R_ex}^2\) of the rows of
+\dref{move-row}. If it vanishes, every summand of the operator annihilates \(x\). So
+\(Cx=0\) if and only if \(\RePart\ip x{Cx}=0\).
+
+Reading a word from its mark on preserves the cyclic pairs. So
+\mref{clock-words.classify} says that the clock words with one mark are the words
+\(w_{q,j,s}\). They are pairwise different, since the site and the letter of the
+mark and the offset of the head can be read off. The move edges that meet these
+words are, for every \(q\) and \(j\), the following:
+idle \(\to\) sweep \(0\), of weight \(\delta\), at the offset \(0\);
+sweep \(y\to\) sweep \(y+1\) for \(0\le y<n-2\), at the offset \(y+1\);
+finished \(\to\) sweep \(n-2\), at the offset \(n-1\);
+idle \(\to\) branch \(0\), of weight \(\delta\), at the offset \(0\);
+branch \(k\to\) branch \(k+1\) for \(0\le k<n-2\), at the offset \(k+1\).
+Indeed, suppose the source of an edge is some \(w_{q,j,s}\) and go through the five
+pairs of \dref{clock-move}. The pair \(B^0_pR\) occurs only at the mark of an idle
+word and is the source of two moves. The pair \(H_pR\) occurs only at the head of a
+sweep that is not the last, because the last head is followed by the mark. The pair
+\(L_pB^1_p\) occurs only at the offsets \(n-1,0\) of the finished word. The pair
+\(G_{p,i}R\) with \(i\le n-2\) occurs only at the head of a branch that is not the
+last. In all cases \(p=q\). Suppose instead that the target is some \(w_{q,j,s}\).
+The two sites of a move are different, so the source is recovered by putting the
+source pair back. The target pairs \(A_pH_p\), \(L_pH_p\), \(H_pA_p\),
+\(P_pG_{p,1}\) and \(D_{p,i}G_{p,i+1}\) occur in the sweep \(0\), at the head of a
+sweep \(y\ge1\), at the head of the last sweep, in the branch \(0\), and at the head
+of a branch \(k\ge1\). The recovered sources are idle, the sweep \(y-1\), finished,
+idle, and the branch \(k-1\), so the edge is in the list again.
+
+Let \(T_{q,j}(x)=(t,(u_y),g,(b_k)_{k<m})\) be the coordinates of \(x\) in the chart
+of \(q\) at \(j\), \(E_{q,j}(x)\) the clock form (\dref{clock-form}) of
+\((I_q,J_q,\delta)\) at these coordinates, and \(N_{q,j}(x)\) the sum of their
+squared norms. By \dref{clock-path-chart} the squares of the rows of the listed edges
+of \((q,j)\) add up to \(E_{q,j}(x)\). If \(m=n-1\), every edge gives one term of the
+form. If \(m=0\), the rows into branch words are zero and the form has no branch.
+Now let \(x\in L\). The violation counts do not contribute. An edge with
+\(R_ex\ne0\) has an end at which \(x\) does not vanish, so it is in the list; edges
+between two words that are not of the form \(w_{q,j,s}\) contribute nothing. Hence
+\[
+\RePart\ip x{Cx}=\sum_{q,j}E_{q,j}(x),\qquad
+\norm x^2=\sum_{q,j}N_{q,j}(x)\qquad(x\in L).
+\]
+In the second formula the branch words with \(k\ge m\) do not appear: they exist only
+for \(m=0\), where their spaces are zero by the chart.
+
+For \(x\in U\) let \(x^L\) be the restriction of \(x\) to clock words, extended by
+zero, and \(d=x-x^L\). By \mref{selector-sectors.legal}
+\(Cx^L\in L\), so there are no cross terms, and by
+\mref{selector-sectors.illegal}
+\[
+\RePart\ip x{Cx}\ge\sum_{q,j}E_{q,j}(x)+\norm d^2 ,
+\]
+with equality if \(d=0\). Therefore \(Cx=0\) if and only if \(x\in L\) and
+\(E_{q,j}(x)=0\) for all \(q,j\).
+
+\paragraph{Kernel.}
+By \mref{clock-gap-spin.kernel}, with \(n-1\ge1\) sweep entries and the antitone
+family \(Y\), \(E_{q,j}(x)=0\) says exactly that \(T_{q,j}(x)\) satisfies the four
+conditions of \texttt{kernel}. This proves the equivalence, in both directions. If
+\(Cx=0\), then \mref{clock-gap.norm} gives
+\(N_{q,j}(x)=(1+((n-1)+m+1)\delta^2)\norm{x_{q,j}}^2=Z\norm{x_{q,j}}^2\), and the sum
+over \(q,j\) is the formula for the norm.
+
+\paragraph{Gap.}
+Let \(x\in U\) be orthogonal to \(N\). Take a zero of the clock form of the block
+\((q,j)\), pull its entries back by the chart, and extend by zero. The result \(y'\)
+is in \(L\), its form at \((q,j)\) is zero, and its coordinates in the other blocks
+are zero. So \(y'\in N\), and \(\ip{y'}x=0\). As the chart is unitary, this says that
+\(T_{q,j}(x)\) is orthogonal to every zero of the form. By
+\mref{clock-gap-spin.gap}, \(E_{q,j}(x)\ge\gamma N_{q,j}(x)\) with
+\(\gamma=\delta^2\sigma^2/(8(1+\sigma)^2(n+m)^2)\). Hence
+\[
+\RePart\ip x{Cx}\ge\gamma\norm{x^L}^2+\norm d^2\ge
+\min(1,\gamma)\norm x^2=\Lambda\norm x^2 .
+\]
+
+\paragraph{Hopping.}
+On words with one mark the diagonal of \dref{mark-hopping} is \(2\). So for
+\(x\in U\)
+\[
+\RePart\ip x{Gx}=2\norm x^2-2\sum_e
+\RePart\ip{x_{\mathrm{tgt}\,e}}{p_{q_e}h_ex_{\mathrm{src}\,e}} .
+\]
+Let \(x\in N\). Then \(x\in L\). A hop edge starts at a letter \(B^0_q\) followed by
+\(R\). Among the words \(w_{q,j,s}\) only the idle ones contain a letter \(B^0_q\),
+and only at the mark. So the edges with \(x_{\mathrm{src}\,e}\ne0\) are among the
+edges \(e_{q,j}\) from the idle word of \(q\) at \(j\) to the idle word of \(q\) at
+\(j+1\), one for each \((q,j)\). For \(n=2\) these are two edges for every \(q\), in
+opposite directions. Each term is at most
+\(\frac12(\norm{x_{q,j+1}}^2+\norm{x_{q,j}}^2)\), and in the sum over \(j\) every idle
+word occurs once as a source and once as a target. So the sum over \(e\) is at most
+\(\sum_{q,j}\norm{x_{q,j}}^2=Z^{-1}\norm x^2\), by \texttt{kernel}. This gives
+\(\RePart\ip x{Gx}\ge2(1-Z^{-1})\norm x^2\).
+
+\paragraph{Bound.}
+Split \(x=x'+x''\) into the part on words with one mark and the rest. The operator
+\(C\) maps \(U\) to itself, by \mref{selector-sectors.marks} for each
+one-element set of sites, and so does \(G\), by
+\mref{selector-sectors.count}. Both are self-adjoint, so they have no cross terms
+between \(x'\) and \(x''\). The block diagonal \(B\) has none either, whether
+or not it is self-adjoint. On \(x''\) we have \(C\ge0\) and
+\mref{selector-hopping.form_ge}, hence
+\[
+\RePart\ip{x''}{Kx''}\ge
+\bigl(A_2(n^{-2}-b)-\norm{B}\bigr)\norm{x''}^2 .
+\]
+
+For \(z\in U\) we have \(0\le\RePart\ip z{Gz}\le4\norm z^2\). The upper bound
+is \mref{selector-hopping.one_mark}. The lower bound follows from the same input for
+the phases \(-p_q\), because the forms for \(p\) and \(-p\) have the sum
+\(4\norm z^2\). For \(y,r\in U\), both nonzero, apply the lower bound to
+\(\norm r\,y\pm\norm y\,r\) and the upper bound to \(y\) and \(r\). This gives
+\(\abs{\RePart\ip y{Gr}}\le4\norm y\norm r\), which also holds if \(y\) or
+\(r\) is zero.
+
+Let \(y\) be the orthogonal projection of \(x'\) to \(N\) and \(r=x'-y\in U\). Then
+\(\RePart\ip{x'}{Cx'}=\RePart\ip r{Cr}\ge\Lambda\norm r^2\) by
+\texttt{gap}. In the form of \(G-b\one\) the part of \(y\) is nonnegative by
+\texttt{hopping}, the cross terms are at least \(-8\norm y\norm r\), where \(b\) does
+not contribute since \(\ip yr=0\), and the part of \(r\) is at least
+\(-b\norm r^2\ge-4\norm r^2\). The form of \(B\) is at least
+\(-c_0\norm y^2-2\norm{B}\norm y\norm r-\norm{B}\norm r^2\).
+Altogether, with \(\Gamma-\beta_1\ge\Gamma/2\),
+\[
+\RePart\ip{x'}{Kx'}\ge
+\frac\Gamma2\norm r^2-2\beta_1\norm y\norm r-c_0\norm y^2
+\ge-\Bigl(c_0+\frac{2\beta_1^2}\Gamma\Bigr)\norm y^2
+\ge-\Bigl(c_0+\frac{2\beta_1^2}\Gamma\Bigr)\norm{x'}^2 .
+\]
+The second step completes the square, and the last one uses \(c_0\ge0\). Adding the
+two parts gives \texttt{bound}, since \(\norm x^2=\norm{x'}^2+\norm{x''}^2\).
+
+\paragraph{Uniform.}
+Let \(a=\sigma^2/(32(1+\sigma)^2)\in(0,1]\) and choose \(n_0\ge8\) with
+\(an_0\ge10\) and \(a\varepsilon n_0\ge50\). Let \(s\ge n\ge n_0\) and
+\(\delta=n^{-2}\). As \(m\le n-1\), \(Z-1\le2n\cdot n^{-4}\), so
+\(0\le b\le2(Z-1)\le4n^{-3}\). As \((n+m)^2\le4n^2\), \(\Lambda\ge an^{-6}\), so
+\(\Gamma=s^{54}\Lambda\ge as^{48}\). Moreover \(\beta_1\le4s^{20}+s^6\le5s^{20}\).
+Therefore
+\[
+2\beta_1\le10s^{20}\le as^{21}\le as^{48}\le\Gamma,\qquad
+2\beta_1^2\le50s^{40}\le\varepsilon as^{41}\le\varepsilon as^{48}
+\le\varepsilon\Gamma .
+\]
+So \texttt{bound} applies, and the second entry of its minimum is at least
+\(-(c_0+\varepsilon)\). For the first entry, \(n\ge8\) gives
+\(n^{-2}-b\ge n^{-2}-4n^{-3}\ge\frac12n^{-2}\ge\frac12s^{-2}\), and
+\[
+s^{20}(n^{-2}-b)-\norm{B}\ge\tfrac12s^{18}-s^6\ge0\ge-(c_0+\varepsilon).
+\]
+The choice of \(n_0\) depends on \(\sigma\) and \(\varepsilon\) only.
