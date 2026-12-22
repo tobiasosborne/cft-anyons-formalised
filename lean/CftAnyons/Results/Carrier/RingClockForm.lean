@@ -59,7 +59,7 @@ the hopping and program part `X`. `module: ring-clock-form.split` -/
 theorem clockHamiltonian_eq {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
     (z : Center C) (a' B B' : C) [ExactPairing z.1 a'] [ExactPairing B B']
-    [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R)
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V)) :

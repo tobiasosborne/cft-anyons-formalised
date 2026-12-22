@@ -27,6 +27,7 @@ In every matrix the first index is the input and the second is the output.
 * `CftAnyons.UnitChart.wordHamiltonian`: the Hamiltonian on words.
 * `CftAnyons.UnitChart.sparseInsert`, `programOnData`: spin operators on the data space.
 * `CftAnyons.UnitChart.idleLetter`: the letters of the idle words.
+* `CftAnyons.UnitChart.wordComparison`: the comparison map from spin words to idle words.
 -/
 
 @[expose] public section
@@ -170,6 +171,35 @@ theorem idleLetter_pos {n R : ℕ} {V : Type*} {marked : Prop} [Decidable marked
 theorem idleLetter_neg {n R : ℕ} {V : Type*} {marked : Prop} [Decidable marked] (h : ¬ marked)
     (x : Option V) : (idleLetter marked x : Letter n R V) = ⟨.R, ⟨fun _ ↦ x, trivial⟩⟩ :=
   dite_eq_right h
+
+open Classical in
+/-- The comparison map from the spin words of length `n` to the decorated words on `n * R` sites. It
+sends the basis vector of a spin word to the normalised sum, over the position of the mark, of the
+idle words that carry the spin word at the offset `0`. `db: word-comparison` -/
+def wordComparison {n R d : ℕ} [NeZero n] (hR : 0 < R) : SpinWords n d →L[ℂ] Words n R (Fin d) :=
+  ∑ w : ZMod n → Fin d,
+    let u (j i : Fin (n * R)) : Letter n R (Fin d) :=
+      idleLetter (i = j) (sparseWord ⟨0, hR⟩ (w ∘ ZMod.finEquiv n) i)
+    toSpanSingleton ℂ (((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) • ∑ j : Fin (n * R),
+      (PiLp.single 2 (fun i ↦ (u j i).1) (EuclideanSpace.single (fun i ↦ (u j i).2) 1) :
+        Words n R (Fin d))) ∘L
+      innerSL ℂ (EuclideanSpace.single w (1 : ℂ) : SpinWords n d)
+
+open Classical in
+/-- The comparison map on the basis vector of a spin word. `db: word-comparison` -/
+theorem wordComparison_single {n R d : ℕ} [NeZero n] (hR : 0 < R) (w : ZMod n → Fin d) :
+    wordComparison hR (EuclideanSpace.single w 1) =
+      let u (j i : Fin (n * R)) : Letter n R (Fin d) :=
+        idleLetter (i = j) (sparseWord ⟨0, hR⟩ (w ∘ ZMod.finEquiv n) i)
+      ((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) • ∑ j : Fin (n * R),
+        (PiLp.single 2 (fun i ↦ (u j i).1) (EuclideanSpace.single (fun i ↦ (u j i).2) 1) :
+          Words n R (Fin d)) := by
+  simp only [wordComparison, sum_apply]
+  rw [Finset.sum_eq_single w]
+  · simp
+  · intro v _ hv
+    simp [EuclideanSpace.inner_single_left, hv]
+  · simp
 
 -- The idle mark hops one site forward with the entry `-1`, and the data stay in place.
 example {n R : ℕ} {V : Type*} [Fintype V] (x y : Option V) :
