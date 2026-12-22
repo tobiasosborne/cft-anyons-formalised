@@ -51,7 +51,9 @@ namespace CftAnyons
 representation of `ℓ²(ℕ)` with an even part `j` there are a local Möbius-covariant net, whose
 algebra of an arc is the even algebra of the one-particle vectors localised in the arc, and a heat
 `X` such that the net with its rotations and `X` is a completely rational vacuum net and `X`
-generates the rotations.
+generates the rotations. The rotation through `θ` is the restriction of the operator of the Fock
+space that fixes the vacuum and implements the phases `exp (i (n + 1 / 2) θ)` of the one-particle
+modes.
 `module: majorana-completely-rational.net` -/
 theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -61,9 +63,14 @@ theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddC
     ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
       j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+        ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
       ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t := by
-  obtain ⟨A, b, hA, hΩ, hb, hU⟩ := exists_majoranaEvenNet hc hj
+  obtain ⟨A, b, hA, hΩ, hb, hU, hW⟩ := exists_majoranaEvenNet hc hj
   have hp (n : ℕ) : (0 : ℝ) < n + 1 / 2 := by positivity
   obtain ⟨X, -, hX, ht⟩ := exists_heat_of_hilbertBasis b ⟨∅, by simp⟩
     (fun S ↦ ∑ n ∈ S.1, ((n : ℝ) + 1 / 2)) (fun S ↦ Finset.sum_nonneg fun n _ ↦ (hp n).le)
@@ -75,7 +82,7 @@ theorem exists_isCompletelyRationalVacuumNet_majorana {F H : Type u} [NormedAddC
       simp)
     (fun t ht ↦ (summable_exp_neg_sum_half_integer ht).comp_injective Subtype.val_injective)
     (fun θ ↦ A.U (mobiusRot θ)) hU
-  exact ⟨A, X, hA, hΩ, {
+  exact ⟨A, X, hA, hΩ, hW, {
     dynamics := show NetDynamics A.vacuum _ X from hb ▸ hX
     rotation := A.toCircleNet_isRotationCovariant
     haag := isHaagDual_of_algebras_eq hc hj hA
@@ -97,7 +104,7 @@ theorem exists_chiral_example :
         ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b := by
   obtain ⟨F, _, _, _, c, Ω, hc⟩ := exists_isFockRep (lp (fun _ : ℕ ↦ ℂ) 2)
   obtain ⟨H, _, _, _, j, hj⟩ := hc.exists_isEvenPart
-  obtain ⟨A, X, hA, -, hX, ht⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X, hA, -, -, hX, ht⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
   exact ⟨H, _, _, _, A, X, hX, ht, fun I ↦
     hA I ▸ exists_not_commute_evenAlgebra_majoranaSpace hc hj I⟩
 
@@ -133,7 +140,7 @@ theorem exists_hasLatticeClauses_majorana {F H : Type w} [NormedAddCommGroup F]
           IsCentralPairing u.unitaryObj D' ∧
             HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
               (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X := by
-  obtain ⟨A, X, hA, hΩ, hX, ht⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X, hA, hΩ, -, hX, ht⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
   refine ⟨A, X, hA, hΩ, hX, ht, fun u ↦ ?_⟩
   obtain ⟨D', P, hP, hD, h, -⟩ := uniformInverse_completelyRational u
   exact ⟨D', P, hP, hD, h A X hX ht⟩
