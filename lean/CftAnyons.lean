@@ -130,7 +130,6 @@ import CftAnyons.Defs.NetIntertwiner
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
-import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PairWindow
 import CftAnyons.Defs.PastedRepresentation
 import CftAnyons.Defs.PeriodicBank
