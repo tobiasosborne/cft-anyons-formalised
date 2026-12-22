@@ -78,7 +78,7 @@ private theorem exists_norm_sq_antiPart_le {c : ℝ} (hc : 0 < c) (M : ℝ) :
   simp only [iteratedDeriv_succ, iteratedDeriv_zero] at hφ
   obtain ⟨ha, ha'⟩ := hA (deriv φ.val) ((φ.contDiff.of_le (by simp)).deriv' (n := 2))
     fun t ↦ ⟨(hφ t).1.le, (hφ t).2.1.le, (hφ t).2.2.1.le, (hφ t).2.2.2.le⟩
-  have hentry (m : ℕ) : ‖antiPart (R φ) (ell2Basis ℕ n) m‖ ^ 2 ≤
+  have hle (m : ℕ) : ‖antiPart (R φ) (ell2Basis ℕ n) m‖ ^ 2 ≤
       (2 * C) ^ 2 * (1 / ((n + m + 1 : ℕ) : ℝ) ^ 4) := by
     have h := hC _ φ.val ha (φ.contDiff.of_le (by simp)) (fun t ↦ by simp only [φ.periodic_deriv t])
       φ.add_one ha' (fun t ↦ ⟨(hφ t).1.le, (hφ t).2.2.1.le, (hφ t).2.2.2.le⟩) (n + 1 / 2)
@@ -88,7 +88,7 @@ private theorem exists_norm_sq_antiPart_le {c : ℝ} (hc : 0 < c) (M : ℝ) :
       _ = _ := by ring
   have hnorm := lp.hasSum_norm (p := 2) (by simp) (antiPart (R φ) (ell2Basis ℕ n))
   simp only [ENNReal.toReal_ofNat, Real.rpow_ofNat] at hnorm
-  exact hasSum_le hentry hnorm (hsum.prod_factor n).hasSum
+  exact hasSum_le hle hnorm (hsum.prod_factor n).hasSum
 
 /-- The antilinear part of a lift is a Hilbert–Schmidt map. -/
 private theorem tsum_antiPart_ne_top (φ : DiffeoLift) {κ : Type*}
@@ -99,8 +99,8 @@ private theorem tsum_antiPart_ne_top (φ : DiffeoLift) {κ : Type*}
   rw [tsum_antiPart_eq, ← summable_norm_sq_iff_tsum_eNorm_sq_ne_top]
   exact hβ.of_nonneg_of_le (fun _ ↦ by positivity) (h φ hM)
 
-/-- The Hilbert–Schmidt sums of the antilinear parts tend to zero in a family of lifts at a parameter
-where the antilinear part vanishes. -/
+/-- In a family of lifts, the Hilbert–Schmidt sums of the antilinear parts tend to zero at a
+parameter where the antilinear part vanishes. -/
 private theorem tendsto_tsum_antiPart {S : Type*} [TopologicalSpace S] {φ : S → DiffeoLift}
     (h : ∀ j, Continuous fun p : S × ℝ ↦ iteratedDeriv j (φ p.1).val p.2)
     (hc : ∀ x, Continuous fun s ↦ R (φ s) x) {s₀ : S} (h₀ : ∀ x, antiPart (R (φ s₀)) x = 0)
