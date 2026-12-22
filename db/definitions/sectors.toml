@@ -191,7 +191,7 @@ lean_form = '''structure SectorData (H : Type w) [NormedAddCommGroup H] [InnerPr
 id = "sector-of-net"
 term = "data that are a sector of a net"
 statement = '''The data $(K,\pi,U,X,s)$ \dref{sector-data} are a sector of the net $A$ on $H$ with the unitaries $R(x)$ if $(\pi,U,X)$ is an irreducible covariant sector of $A$ and $R$ of spin $s$ \dref{covariant-sector}.'''
-notes = '''File Defs/SectorData. A name for covariant-sector on the bundle. Examples: vacuum-sector-data for an irreducible net with its rotations and a heat of the vacuum (sector-examples.sector_vacuum). Non-example: any data with K = 0.'''
+notes = '''File Defs/SectorData. A name for covariant-sector on the bundle. Examples: vacuum-as-sector for an irreducible net with its rotations and a heat of the vacuum (sector-examples.sector_vacuum). Non-example: any data with K = 0.'''
 lean = "CftAnyons.SectorData.IsSectorOf"
 lean_status = "project"
 uses = ["sector-data", "covariant-sector", "circle-net"]
@@ -199,8 +199,8 @@ lean_form = '''abbrev SectorData.IsSectorOf (S : SectorData H) (A : CircleNet H)
   A.IsCovariantSector Rot S.π S.U S.X S.spin'''
 
 [[definition]]
-id = "vacuum-sector-data"
-term = "data of the vacuum sector"
+id = "vacuum-as-sector"
+term = "vacuum as data of a sector"
 statement = '''For unitaries $R(x)$, $x\in\RR$, and an operator $X$ on $H$, the data $(H,\pi,R,X,0)$ \dref{sector-data} with $\pi_I(a)=a$ for every proper arc $I$ and $a\in\BH{H}$.'''
 notes = '''File Defs/SectorData. The vacuum representation on H itself, not only up to a unitary: tranche J compares every sector with the vacuum encoding of the common tower.'''
 lean = "CftAnyons.SectorData.vacuum"
@@ -212,11 +212,11 @@ lean_form = '''abbrev SectorData.vacuum (Rot : ℝ → unitary (H →L[ℂ] H)) 
 [[definition]]
 id = "sectors-with-vacuum"
 term = "list of sectors with the vacuum added"
-statement = '''For a family $(S_i)_{i\in I}$ of data of sectors on $H$ \dref{sector-data}, unitaries $R(x)$ and an operator $X$ on $H$, the family on $I$ with one more index, whose member at the new index is the data of the vacuum sector of $R$ and $X$ \dref{vacuum-sector-data} and whose member at $i\in I$ is $S_i$.'''
+statement = '''For a family $(S_i)_{i\in I}$ of data of sectors on $H$ \dref{sector-data}, unitaries $R(x)$ and an operator $X$ on $H$, the family on $I$ with one more index, whose member at the new index is the vacuum of $R$ and $X$ as data of a sector \dref{vacuum-as-sector} and whose member at $i\in I$ is $S_i$.'''
 notes = '''File Defs/SectorData. The list of the main theorem (briefs/l68.md §1.1): the vacuum is added, not supplied. The new index is none in Option ι. If the family is empty, only the vacuum is left.'''
 lean = "CftAnyons.SectorData.withVacuum"
 lean_status = "project"
-uses = ["sector-data", "vacuum-sector-data"]
+uses = ["sector-data", "vacuum-as-sector"]
 lean_form = '''abbrev SectorData.withVacuum {ι : Type*} (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H)
     (S : ι → SectorData H) : Option ι → SectorData H :=
   fun o ↦ o.elim (vacuum Rot X₀) S'''

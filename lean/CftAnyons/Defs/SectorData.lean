@@ -51,7 +51,7 @@ abbrev IsSectorOf (S : SectorData H) (A : CircleNet H) (Rot : ℝ → unitary (H
   A.IsCovariantSector Rot S.π S.U S.X S.spin
 
 /-- The vacuum representation on `H` itself, with the rotations `Rot`, the heat `X₀` and spin zero.
-`db: vacuum-sector-data` -/
+`db: vacuum-as-sector` -/
 abbrev vacuum (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H) : SectorData H :=
   ⟨H, fun _ a ↦ a, Rot, X₀, 0⟩
 
