@@ -11,156 +11,28 @@ public import CftAnyons.ForMathlib.Ell2Basis
 public import CftAnyons.ForMathlib.UnitAddCircleDiffeoLift
 import CftAnyons.Defs.CircleDiffeoLift
 import CftAnyons.ForMathlib.FourierHilbertBasisVolume
+import CftAnyons.ForMathlib.HalfDensityUnitary
 import CftAnyons.ForMathlib.IsometryRestrictHom
 import CftAnyons.ForMathlib.IsometryStrongContinuity
-import CftAnyons.ForMathlib.LpWeightedCompContinuity
 import CftAnyons.Results.Nets.MajoranaOneParticle
 
 /-!
 # Lifts of circle diffeomorphisms act on the one-particle space of the real fermion
 
-A real antiperiodic function `F t = exp (π i t) * f t` is a half-density on the double cover of the
-circle. A lift `φ` of a circle diffeomorphism sends it to `F'` with `F' (φ t) * √(φ' t) = F t`. In
-terms of the periodic function `f`, the inverse of this map is `f ↦ w * (f ∘ φ)` with the weight
-`w t = √(φ' t) * exp (π i (φ t - t))`. These maps are unitary, they keep the reality condition, and
-they form a representation of the group of the lifts in which the translation by one acts as `-1`.
-So they act on the one-particle vectors by real-linear isometries. The antilinear part of such an
-isometry has oscillatory integrals as matrix entries.
+The unitaries `spinUnitary φ` of the lifts `φ` keep the functions `f` of the turn for which
+`exp (π i t) * f t` is real. So the lifts act on the one-particle vectors by real-linear isometries.
+The antilinear part of such an isometry has oscillatory integrals as matrix entries.
 -/
 
 @[expose] public section
 
 open Filter MeasureTheory Set Topology UnitAddCircle
-open scoped ComplexConjugate ContDiff
+open UnitAddCircle.DiffeoLift (spinWeight spinWeight_coe continuous_spinWeight spinPullback
+  coeFn_spinPullback spinPullback_one spinPullback_mul spinUnitary conj_spinPullback
+  spinWeight_translation continuous_spinPullback_apply)
+open scoped ComplexConjugate
 
 namespace CftAnyons
-
-private instance : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
-
-/-! ### The weight -/
-
-/-- The weight `√(φ' t) * exp (π i (φ t - t))` in the coordinate of the line. -/
-private noncomputable def lineWeight (φ : DiffeoLift) (t : ℝ) : ℂ :=
-  √(deriv φ.val t) * Complex.exp (Real.pi * Complex.I * (φ.val t - t))
-
-private theorem periodic_lineWeight (φ : DiffeoLift) : Function.Periodic (lineWeight φ) 1 :=
-  fun t ↦ by
-    rw [lineWeight, φ.periodic_deriv, φ.add_one, Complex.ofReal_add, Complex.ofReal_add,
-      add_sub_add_right_eq_sub, lineWeight]
-
-private noncomputable def spinWeight (φ : DiffeoLift) : UnitAddCircle → ℂ :=
-  (periodic_lineWeight φ).lift
-
-private theorem spinWeight_coe (φ : DiffeoLift) (t : ℝ) : spinWeight φ t =
-    √(deriv φ.val t) * Complex.exp (Real.pi * Complex.I * (φ.val t - t)) := rfl
-
-private theorem continuous_spinWeight (φ : DiffeoLift) : Continuous (spinWeight φ) := by
-  have h₀ := φ.contDiff.continuous
-  have h₁ := φ.contDiff.continuous_deriv (by simp)
-  have h : Continuous (lineWeight φ) := by
-    unfold lineWeight
-    fun_prop
-  exact h.quotient_lift _
-
-private theorem norm_spinWeight_sq (φ : DiffeoLift) (t : ℝ) :
-    ‖spinWeight φ t‖ ^ 2 = deriv φ.val t := by
-  have h : (Real.pi * Complex.I * (φ.val t - t) : ℂ) =
-      (Real.pi * (φ.val t - t) : ℝ) * Complex.I := by
-    push_cast
-    ring
-  rw [spinWeight_coe, norm_mul, h, Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
-    Real.norm_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (φ.deriv_pos t).le]
-
-private theorem spinWeight_one (x : UnitAddCircle) : spinWeight 1 x = 1 := by
-  induction x using QuotientAddGroup.induction_on with | _ t
-  refine (spinWeight_coe 1 t).trans ?_
-  rw [DiffeoLift.deriv_one]
-  simp
-
-private theorem spinWeight_mul (φ ψ : DiffeoLift) (x : UnitAddCircle) :
-    spinWeight (φ * ψ) x = spinWeight ψ x * spinWeight φ (ψ.toCircle x) := by
-  induction x using QuotientAddGroup.induction_on with | _ t
-  refine (spinWeight_coe _ t).trans (.trans ?_
-    (congrArg₂ (· * ·) (spinWeight_coe ψ t) (spinWeight_coe φ (ψ.val t))).symm)
-  rw [DiffeoLift.deriv_mul, Real.sqrt_mul (φ.deriv_pos _).le, DiffeoLift.mul_apply,
-    mul_mul_mul_comm, ← Complex.exp_add, Complex.ofReal_mul, mul_comm (√(deriv ψ.val t) : ℂ)]
-  ring_nf
-
-/-- The weight of an integer translation is a sign. -/
-private theorem spinWeight_translation (k : ℤ) (x : UnitAddCircle) :
-    spinWeight (.translation k) x = ((k.negOnePow : ℤ) : ℂ) := by
-  induction x using QuotientAddGroup.induction_on with | _ t
-  refine (spinWeight_coe _ t).trans ?_
-  have hd : deriv (DiffeoLift.translation k).val t = 1 :=
-    ((hasDerivAt_id t).add_const (k : ℝ)).deriv
-  have he : (Real.pi * Complex.I * ((DiffeoLift.translation k).val t - t) : ℂ) =
-      k * (Real.pi * Complex.I) := by
-    rw [DiffeoLift.translation_apply]
-    push_cast
-    ring
-  rw [hd, he, Complex.exp_int_mul, Complex.exp_pi_mul_I, Real.sqrt_one, Complex.ofReal_one, one_mul,
-    Int.cast_negOnePow]
-
-/-! ### The unitaries on the functions of the turn -/
-
-/-- The isometry `f ↦ w * (f ∘ φ)` for a lift `φ` with its weight `w`. -/
-private noncomputable def spinPullback (φ : DiffeoLift) : TurnL2 →ₗᵢ[ℂ] TurnL2 :=
-  Lp.weightedComp φ.quasiMeasurePreserving_toCircle (continuous_spinWeight φ).aestronglyMeasurable
-    fun F _ ↦ AddCircle.lintegral_enorm_sq_mul_comp φ.strictMono φ.hasDerivAt φ.add_one
-      φ.toCircle_coe (norm_spinWeight_sq φ) F
-
-private theorem coeFn_spinPullback (φ : DiffeoLift) (f : TurnL2) :
-    spinPullback φ f =ᵐ[volume] fun x ↦ spinWeight φ x * f (φ.toCircle x) :=
-  Lp.coeFn_weightedComp _ _ _ f
-
-private theorem spinPullback_one (f : TurnL2) : spinPullback 1 f = f := by
-  apply Lp.ext
-  filter_upwards [coeFn_spinPullback 1 f] with x hx
-  rw [hx, spinWeight_one, DiffeoLift.toCircle_one, one_mul]
-
-private theorem spinPullback_mul (φ ψ : DiffeoLift) (f : TurnL2) :
-    spinPullback (φ * ψ) f = spinPullback ψ (spinPullback φ f) := by
-  apply Lp.ext
-  filter_upwards [coeFn_spinPullback (φ * ψ) f, coeFn_spinPullback ψ (spinPullback φ f),
-    ψ.quasiMeasurePreserving_toCircle.ae (coeFn_spinPullback φ f)] with x h₁ h₂ h₃
-  rw [h₁, h₂, h₃, spinWeight_mul, DiffeoLift.toCircle_mul, mul_assoc]
-
-/-- The unitary representation of the lifts on the functions of the turn. -/
-private noncomputable def spinUnitary : DiffeoLift →* (TurnL2 ≃ₗᵢ[ℂ] TurnL2) where
-  toFun φ :=
-    { spinPullback φ⁻¹ with
-      invFun := spinPullback φ
-      left_inv := fun f ↦ by
-        change spinPullback φ (spinPullback φ⁻¹ f) = f
-        rw [← spinPullback_mul, inv_mul_cancel, spinPullback_one]
-      right_inv := fun f ↦ by
-        change spinPullback φ⁻¹ (spinPullback φ f) = f
-        rw [← spinPullback_mul, mul_inv_cancel, spinPullback_one] }
-  map_one' := by
-    ext1 f
-    change spinPullback 1⁻¹ f = f
-    rw [inv_one, spinPullback_one]
-  map_mul' φ ψ := by
-    ext1 f
-    change spinPullback (φ * ψ)⁻¹ f = spinPullback φ⁻¹ (spinPullback ψ⁻¹ f)
-    rw [mul_inv_rev, spinPullback_mul]
-
-/-- The unitaries keep the reality condition. -/
-private theorem conj_spinPullback {f : TurnL2}
-    (hf : ∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) (φ : DiffeoLift) :
-    ∀ᵐ t, starRingEnd ℂ (spinPullback φ f t) = fourier (1 : ℤ) t * spinPullback φ f t := by
-  filter_upwards [coeFn_spinPullback φ f, φ.quasiMeasurePreserving_toCircle.ae hf] with x h₁ h₂
-  rw [h₁, map_mul, h₂, ← mul_assoc, ← mul_assoc]
-  congr 1
-  induction x using QuotientAddGroup.induction_on with | _ t
-  change conj (spinWeight φ (t : UnitAddCircle)) * fourier 1 ((φ.val t : ℝ) : UnitAddCircle) =
-    fourier 1 (t : UnitAddCircle) * spinWeight φ (t : UnitAddCircle)
-  rw [spinWeight_coe, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, fourier_coe_apply,
-    fourier_coe_apply, mul_assoc, ← Complex.exp_add, mul_left_comm, ← Complex.exp_add]
-  simp only [map_mul, map_sub, Complex.conj_ofReal, Complex.conj_I]
-  congr 2
-  push_cast
-  ring
 
 /-! ### The real-linear representation on the one-particle vectors -/
 
@@ -180,7 +52,8 @@ private theorem exists_spinRep :
     ∃ R : DiffeoLift →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
       ∀ φ x, turnFun (R φ x) = spinUnitary φ (turnFun x) :=
   turnFun.exists_monoidHom_apply_eq spinUnitary fun φ x ↦
-    exists_isMajoranaVector_iff.choose_spec.2 _ (conj_spinPullback (isMajoranaVector_turnFun x).1 φ⁻¹)
+    exists_isMajoranaVector_iff.choose_spec.2 _
+      (conj_spinPullback (isMajoranaVector_turnFun x).1 φ⁻¹)
 
 /-- The representation of the lifts on the one-particle vectors. -/
 private noncomputable def spinRep :
@@ -202,12 +75,7 @@ private theorem continuous_spinRep {S : Type*} [TopologicalSpace S] {φ : S → 
   have h (s : S) : turnFun ((spinRep (φ s)).symm y) = spinPullback (φ s) (turnFun y) := by
     conv_rhs => rw [← inv_inv (φ s), ← turnFun_spinRep, map_inv]
     rfl
-  refine Continuous.congr ?_ fun s ↦ (h s).symm
-  refine Lp.continuous_weightedComp_apply _ _ _ ?_ ?_ (turnFun y)
-  · exact AddCircle.continuous_prod_iff.mpr ((AddCircle.continuous_mk' 1).comp h₀)
-  · refine AddCircle.continuous_prod_iff.mpr
-      ((Continuous.congr ?_) fun p ↦ (spinWeight_coe (φ p.1) p.2).symm)
-    fun_prop
+  exact (continuous_spinPullback_apply h₀ h₁ (turnFun y)).congr fun s ↦ (h s).symm
 
 /-- The map of the turns modulo one that a lift induces is the given map of the circle. -/
 private theorem lift_toCircle {g : circleDiffeoGroup} {φ : DiffeoLift}
@@ -299,8 +167,8 @@ private theorem spinRep_trivial {g : circleDiffeoGroup} {φ : DiffeoLift}
       push_cast
       ring
     change spinWeight φ⁻¹ (t : UnitAddCircle) ^ 2 = 1
-    rw [spinWeight_coe, hd, hk, id, Real.sqrt_one, Complex.ofReal_one, one_mul, ← Complex.exp_nat_mul,
-      he, Complex.exp_int_mul_two_pi_mul_I]
+    rw [spinWeight_coe, hd, hk, id, Real.sqrt_one, Complex.ofReal_one, one_mul,
+      ← Complex.exp_nat_mul, he, Complex.exp_int_mul_two_pi_mul_I]
   obtain ⟨σ, hσ⟩ : ∃ σ : ℤˣ, ∀ x ∈ circleTurnPoint_periodic.lift ⁻¹' J,
       spinWeight φ⁻¹ x = ((σ : ℤ) : ℂ) := by
     obtain h | h := hK.eq_one_or_eq_neg_one_of_sq_eq (continuous_spinWeight φ⁻¹).continuousOn hsq
@@ -332,7 +200,103 @@ private theorem spinRep_antilinear_apply (φ : DiffeoLift) (n m : ℕ) :
   -- the antilinear part of a basis vector is a character with a negative index
   have hbasis : turnFun (ell2Basis ℕ n) - Complex.I • turnFun (Complex.I • ell2Basis ℕ n) =
       (√2 : ℂ) • b (-n - 1 : ℤ) := by
-    sorry
-  sorry
+    have h₁ := isMajoranaVector_turnFun (ell2Basis ℕ n)
+    have h₂ := isMajoranaVector_turnFun (Complex.I • ell2Basis ℕ n)
+    have hsingle (l : ℕ) : (ell2Basis ℕ n) l = if l = n then 1 else 0 := by
+      rw [ell2Basis_apply, lp.single_apply, Pi.single_apply]
+    have hI (l : ℕ) : (Complex.I • ell2Basis ℕ n : lp (fun _ : ℕ ↦ ℂ) 2) l =
+        Complex.I * if l = n then 1 else 0 := by
+      rw [lp.coeFn_smul, Pi.smul_apply, hsingle, smul_eq_mul]
+    have h2 : (√2 : ℂ) * √2 = 2 := by
+      rw [← Complex.ofReal_mul, Real.mul_self_sqrt zero_le_two, Complex.ofReal_ofNat]
+    apply b.repr.injective
+    ext k
+    have hl : b.repr (turnFun (ell2Basis ℕ n) - Complex.I • turnFun (Complex.I • ell2Basis ℕ n)) k =
+        fourierCoeff (turnFun (ell2Basis ℕ n)) k -
+          Complex.I * fourierCoeff (turnFun (Complex.I • ell2Basis ℕ n)) k := by
+      rw [← hb, ← hb, b.repr.map_sub, b.repr.map_smul]
+      rfl
+    have hr : b.repr ((√2 : ℂ) • b (-n - 1 : ℤ)) k = √2 * if k = -n - 1 then 1 else 0 := by
+      rw [b.repr.map_smul, b.repr_self, lp.coeFn_smul, Pi.smul_apply, lp.single_apply,
+        Pi.single_apply, smul_eq_mul]
+    rw [hl, hr]
+    obtain ⟨l, rfl | rfl⟩ : ∃ l : ℕ, k = l ∨ k = -l - 1 := by
+      obtain l | l := k
+      · exact ⟨l, .inl rfl⟩
+      · exact ⟨l, .inr (by rw [Int.negSucc_eq]; ring)⟩
+    · rw [h₁.fourierCoeff_natCast, h₂.fourierCoeff_natCast, hsingle, hI,
+        ite_eq_right (show (l : ℤ) ≠ -n - 1 by omega)]
+      split_ifs
+      · simp only [mul_one, mul_zero, map_one, Complex.conj_I]
+        linear_combination (√2 : ℂ)⁻¹ * Complex.I_sq
+      · simp
+    · rw [h₁.fourierCoeff_neg_sub_one, h₂.fourierCoeff_neg_sub_one, hsingle, hI]
+      by_cases hln : l = n
+      · simp only [hln, ite_true]
+        have : (√2 : ℂ) ≠ 0 := by simp
+        field_simp
+        linear_combination -h2 - Complex.I_sq
+      · rw [ite_eq_right hln, ite_eq_right (by omega)]
+        simp
+  have hflip (u v : TurnL2) : inner ℂ (spinPullback φ⁻¹ u) v = inner ℂ u (spinPullback φ v) := by
+    rw [← (spinPullback φ).inner_map_map, ← spinPullback_mul, inv_mul_cancel, spinPullback_one]
+  calc (spinRep φ (ell2Basis ℕ n) + Complex.I • spinRep φ (Complex.I • ell2Basis ℕ n) :
+      lp (fun _ : ℕ ↦ ℂ) 2) m
+    _ = √2 * conj (inner ℂ (b m) (spinPullback φ⁻¹ (turnFun (ell2Basis ℕ n) -
+          Complex.I • turnFun (Complex.I • ell2Basis ℕ n)))) := by
+      rw [lp.coeFn_add, lp.coeFn_smul, Pi.add_apply, Pi.smul_apply, hcoord, hcoord,
+        turnFun_spinRep, turnFun_spinRep, map_sub, (spinPullback φ⁻¹).map_smul, inner_sub_right,
+        inner_smul_right,
+        map_sub, map_mul, Complex.conj_I, smul_eq_mul]
+      ring
+    _ = 2 * fourierCoeff (spinPullback φ (b m)) (-n - 1 : ℤ) := by
+      have h2 : (√2 : ℂ) * √2 = 2 := by
+        rw [← Complex.ofReal_mul, Real.mul_self_sqrt zero_le_two, Complex.ofReal_ofNat]
+      rw [hbasis, map_smul, inner_smul_right, map_mul, Complex.conj_ofReal, inner_conj_symm, hflip,
+        ← mul_assoc, h2, ← hb, b.repr_apply_apply]
+    _ = _ := by
+      have hae : spinPullback φ (b m) =ᵐ[AddCircle.haarAddCircle]
+          fun x ↦ spinWeight φ x * fourier (m : ℤ) (φ.toCircle x) := by
+        rw [← AddCircle.volume_eq_haarAddCircle_one]
+        filter_upwards [coeFn_spinPullback φ (b m),
+          φ.quasiMeasurePreserving_toCircle.ae (hb' m)] with x h₁ h₂
+        rw [h₁, h₂]
+      rw [fourierCoeff_congr_ae hae, fourierCoeff_eq_intervalIntegral _ _ 0, zero_add, div_one,
+        one_smul]
+      congr 1
+      refine intervalIntegral.integral_congr fun t _ ↦ ?_
+      change fourier (-(-n - 1 : ℤ)) (t : UnitAddCircle) • (spinWeight φ (t : UnitAddCircle) *
+        fourier (m : ℤ) ((φ.val t : ℝ) : UnitAddCircle)) = _
+      rw [spinWeight_coe, fourier_coe_apply, fourier_coe_apply, smul_eq_mul, mul_assoc (√_ : ℂ),
+        ← Complex.exp_add, mul_left_comm, ← Complex.exp_add]
+      congr 2
+      push_cast
+      ring
+
+/-- **The lifts of the circle diffeomorphisms act on the one-particle vectors** by real-linear
+isometries. The action moves the localisation, it depends on the lift only up to a sign, it is a
+sign on the vectors localised in a connected open set of fixed points, it is strongly continuous,
+and its antilinear part has oscillatory integrals as matrix entries.
+Auxiliary to `module: spinor-diffeos.exists`. -/
+theorem exists_diffeoLift_representation :
+    ∃ R : DiffeoLift →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ (g : circleDiffeoGroup) (φ : DiffeoLift),
+        (∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t)) →
+        (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+          R φ x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
+        ∀ J : Set (OnePoint ℝ), IsOpen J → IsPreconnected J → (∀ p ∈ J, g.val p = p) →
+          ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace J, R φ x = σ • x) ∧
+      (∀ (φ ψ : DiffeoLift) (k : ℤ), (∀ t, φ.val t = ψ.val t + k) →
+        ∃ σ : ℤˣ, ∀ x, R φ x = σ • R ψ x) ∧
+      (∀ {S : Type*} [TopologicalSpace S] (φ : S → DiffeoLift),
+        (Continuous fun p : S × ℝ ↦ (φ p.1).val p.2) →
+        (Continuous fun p : S × ℝ ↦ deriv (φ p.1).val p.2) → ∀ x, Continuous fun s ↦ R (φ s) x) ∧
+      ∀ (φ : DiffeoLift) (n m : ℕ),
+        (R φ (ell2Basis ℕ n) + Complex.I • R φ (Complex.I • ell2Basis ℕ n) :
+          lp (fun _ : ℕ ↦ ℂ) 2) m =
+          2 * ∫ t in (0 : ℝ)..1, (√(deriv φ.val t) : ℂ) * Complex.exp (2 * Real.pi * Complex.I *
+            ((n + 1 / 2 : ℝ) * t + (m + 1 / 2 : ℝ) * φ.val t)) :=
+  ⟨spinRep, fun _ _ hφ ↦ ⟨fun _ _ ↦ spinRep_mem_iff hφ, fun _ ↦ spinRep_trivial hφ⟩,
+    fun _ _ _ ↦ spinRep_sign, fun _ ↦ continuous_spinRep, spinRep_antilinear_apply⟩
 
 end CftAnyons
