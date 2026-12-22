@@ -3,6 +3,7 @@ import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.TwoCopyFamily
+import CftAnyons.ForMathlib.StrongConvergenceSpan
 
 /-! Draft for `refinement-gates` (L38 §4). Not library code. Every `sorry` is an open proof. -/
 
@@ -265,6 +266,107 @@ theorem CircleNet.HasSpatialSplit.exists_absorb_family {A : CircleNet H} (hS : A
         HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H)) fun y y' ↦ ?_)
     rw [add_comm, hR.map_add]
     simp [mul_apply_eq_comp]
+
+/-! ### Strong continuity in the cut -/
+
+theorem continuous_apply_of_norm_le_one {X E F : Type*} [TopologicalSpace X] [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] {T : X → E →L[ℂ] F}
+    (hT : ∀ x, ‖T x‖ ≤ 1) (hc : ∀ z, Continuous fun x ↦ T x z) {v : X → E} (hv : Continuous v) :
+    Continuous fun x ↦ T x (v x) := by
+  refine continuous_iff_continuousAt.2 fun x₀ ↦ tendsto_iff_norm_sub_tendsto_zero.2 ?_
+  have h₁ : Filter.Tendsto (fun x ↦ ‖v x - v x₀‖ + ‖T x (v x₀) - T x₀ (v x₀)‖) (nhds x₀)
+      (nhds 0) := by
+    have a := tendsto_iff_norm_sub_tendsto_zero.1 (hv.tendsto x₀)
+    have b := tendsto_iff_norm_sub_tendsto_zero.1 ((hc (v x₀)).tendsto x₀)
+    simpa using a.add b
+  refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun x ↦ ?_) h₁
+  calc ‖T x (v x) - T x₀ (v x₀)‖ = ‖T x (v x - v x₀) + (T x (v x₀) - T x₀ (v x₀))‖ := by
+        rw [map_sub]; abel_nf
+    _ ≤ ‖T x (v x - v x₀)‖ + ‖T x (v x₀) - T x₀ (v x₀)‖ := norm_add_le _ _
+    _ ≤ _ := by
+      gcongr
+      exact ((T x).le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) (hT x))
+
+section covariant
+variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+  {S : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+  (hS : ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+    HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
+include hR
+
+theorem norm_R_le (x : ℝ) : ‖(R x : H →L[ℂ] H)‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
+    rw [one_mul]; exact ((Unitary.linearIsometryEquiv (R x)).norm_map ξ).le
+
+theorem norm_RR_le (x : ℝ) : ‖HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H)‖ ≤ 1 :=
+  (HilbertTensor.norm_map_le _ _).trans (by
+    simpa using mul_le_mul (norm_R_le hR x) (norm_R_le hR x) (norm_nonneg _) zero_le_one)
+
+theorem R_mul (x : ℝ) (ξ : H) : (R x : H →L[ℂ] H) ((R (-x) : H →L[ℂ] H) ξ) = ξ := by
+  have h : R x * R (-x) = 1 := by rw [← hR.map_add, add_neg_cancel, hR.map_zero]
+  exact congrArg (fun T : unitary (H →L[ℂ] H) ↦ (T : H →L[ℂ] H) ξ) h
+
+theorem continuous_RR (z : H ⊗̂ H) :
+    Continuous fun x ↦ HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H) z := by
+  refine continuous_iff_continuousAt.2 fun x₀ ↦
+    ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span HilbertTensor.dense_span_tmul
+      zero_le_two (Filter.Eventually.of_forall fun x ↦ ?_) ?_ z
+  · linarith [norm_sub_le (HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H))
+      (HilbertTensor.map (R x₀ : H →L[ℂ] H) (R x₀ : H →L[ℂ] H)), norm_RR_le hR x, norm_RR_le hR x₀]
+  · rintro _ ⟨a, b, rfl⟩
+    simp only [HilbertTensor.map_tmul]
+    exact (((HilbertTensor.tmul (E := H) (F := H)).continuous.comp (hR.continuous a)).clm_apply
+      (hR.continuous b)).tendsto x₀
+
+include hS
+
+/-- A covariant family is given by its member at `0`. -/
+theorem covariant_apply (x : ℝ) (ξ : H) : S x ξ =
+    HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H) (S 0 ((R (-x) : H →L[ℂ] H) ξ)) := by
+  rw [← hS, zero_add, R_mul hR]
+
+/-- A covariant family has period one. -/
+theorem covariant_periodic (x : ℝ) : S (x + 1) = S x := by
+  ext ξ
+  have := hS 1 x ξ
+  rw [hR.map_one] at this
+  simpa using this
+
+/-- A covariant family is strongly continuous. No measurable choice is involved. -/
+theorem continuous_covariant (ξ : H) : Continuous fun x ↦ S x ξ := by
+  simp only [covariant_apply hR hS _ ξ]
+  exact continuous_apply_of_norm_le_one (norm_RR_le hR) (continuous_RR hR)
+    ((S 0).continuous.comp ((hR.continuous ξ).comp continuous_neg))
+
+/-- The inverses of a covariant family are strongly continuous. -/
+theorem continuous_covariant_symm (z : H ⊗̂ H) : Continuous fun x ↦ (S x).symm z := by
+  have h (x : ℝ) : (S x).symm z = (R x : H →L[ℂ] H) ((S 0).symm
+      (HilbertTensor.map (R (-x) : H →L[ℂ] H) (R (-x) : H →L[ℂ] H) z)) := by
+    rw [LinearIsometryEquiv.symm_apply_eq]
+    have h₁ := hS x 0 ((S 0).symm
+      (HilbertTensor.map (R (-x) : H →L[ℂ] H) (R (-x) : H →L[ℂ] H) z))
+    rw [zero_add, LinearIsometryEquiv.apply_symm_apply] at h₁
+    rw [h₁]
+    have h₂ : HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H) ∘L
+        HilbertTensor.map (R (-x) : H →L[ℂ] H) (R (-x) : H →L[ℂ] H) = 1 :=
+      HilbertTensor.ext_tmul fun a b ↦ by simp [R_mul hR]
+    exact (congrArg (fun T : H ⊗̂ H →L[ℂ] H ⊗̂ H ↦ T z) h₂).symm
+  simp only [h]
+  exact continuous_apply_of_norm_le_one (norm_R_le hR) (fun ξ ↦ hR.continuous ξ)
+    ((S 0).symm.continuous.comp ((continuous_RR hR z).comp continuous_neg))
+
+/-- The gate from one covariant family to another is strongly continuous in both cuts. -/
+theorem continuous_transitionGate {S' : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ)) (z : H ⊗̂ H) :
+    Continuous fun p : ℝ × ℝ ↦ (transitionGate (S p.1) (S' p.2)).val z :=
+  continuous_apply_of_norm_le_one (T := fun p : ℝ × ℝ ↦
+      ((S' p.2).toContinuousLinearEquiv : H →L[ℂ] H ⊗̂ H))
+    (fun p ↦ (S' p.2).toLinearIsometry.norm_toContinuousLinearMap_le)
+    (fun ξ ↦ (continuous_covariant hR hS' ξ).comp continuous_snd)
+    ((continuous_covariant_symm hR hS z).comp continuous_fst)
+
+end covariant
 
 /-! ## 3. Gates in a power -/
 
@@ -701,9 +803,8 @@ theorem IsPasted.change (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
       · have e : (0 : Fin 2) - 1 = 1 := rfl
         simp [nextCut, e] at hl hr
         linarith
-      · have e : (1 : Fin 2) - 1 = 0 := rfl
-        have e' : (1 : Fin 2) + 1 = 0 := rfl
-        simp [nextCut, e, e'] at hl hr
+      · have e' : (1 : Fin 2) + 1 = 0 := rfl
+        simp [nextCut, e'] at hl hr
         linarith
   have hri := hx.pos i
   have hrp := hx.pos (i - 1)
@@ -850,6 +951,91 @@ theorem IsPasted.change (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
           exact gl (I := M) (image_mono (Ioo_subset_Ioo_right (by linarith))) he
         · exact gc h₂ hji e
 
+/-- The distance from `x (j + 1)` to the next cut of `j` is `0` or `1` and does not depend on the cuts. -/
+theorem nextCut_sub_eq (x X : Fin n → ℝ) (j : Fin n) :
+    nextCut X j = nextCut x j + (X (j + 1) - x (j + 1)) := by
+  unfold nextCut
+  split_ifs with h
+  · ring
+  · have h0 : j + 1 = 0 := Fin.ext (by rw [val_add_one', ite_eq_right h, Fin.val_zero])
+    rw [h0]; ring
+
+theorem update_ite_mem {α : Type*} (l : List (Fin n)) (i : Fin n) (u v : Fin n → α) :
+    Function.update (fun j ↦ if j ∈ l then u j else v j) i (u i) =
+      fun j ↦ if j ∈ i :: l then u j else v j := by
+  funext j
+  by_cases hj : j = i
+  · subst hj; simp
+  · rw [Function.update_of_ne hj]; simp [hj]
+
+/-- **Change of all transitions**, one after the other in the order of a list `l` (its last member
+first). With all even labels first and then all odd ones the gates of one round act on disjoint
+pairs of slots. Nothing is said about the commutation of neighbouring gates. -/
+theorem IsPasted.changeList (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (hi : ∀ i : Fin n, i - 1 ≠ i) {x' r' : Fin n → ℝ}
+    (h₀ : ∀ i, 0 < r' i) (h₁ : ∀ i, r' i < 1 / 8) (hnl : ∀ i, x i - r i ≤ x' i - r' i)
+    (hnr : ∀ i, x' i + r' i ≤ x i + r i)
+    (hl : ∀ i, nextCut x (i - 1) - 1 / 8 ≤ x (i - 1) - r (i - 1))
+    (hl' : ∀ i, nextCut x (i - 1) + (x' i - x i) - 1 / 8 ≤ x (i - 1) - r (i - 1))
+    (hr : ∀ i, nextCut x i + r (i + 1) ≤ x i + 1 / 8)
+    (hr' : ∀ i, nextCut x i + r (i + 1) ≤ x' i + 1 / 8)
+    {W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hW' : ∀ i, A.IsTwoCopyTransition (x' i) (r' i) (h₀ i) (h₁ i) (W' i)) (l : List (Fin n))
+    (hnd : l.Nodup) :
+    A.IsPasted (fun i ↦ if i ∈ l then x' i else x i) (fun i ↦ if i ∈ l then r' i else r i)
+      (fun i ↦ if i ∈ l then W' i else W i)
+      (fun I a ↦ (l.map fun i ↦ placeGate (hi i) (W i) (W' i)).prod.val * π I a *
+        star (l.map fun i ↦ placeGate (hi i) (W i) (W' i)).prod.val) := by
+  induction l with
+  | nil => simpa using h
+  | cons i l ih =>
+    rw [List.nodup_cons] at hnd
+    have ih := ih hnd.2
+    set X : Fin n → ℝ := fun i ↦ if i ∈ l then x' i else x i with hX
+    set Q : Fin n → ℝ := fun i ↦ if i ∈ l then r' i else r i with hQ
+    set Y : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H := fun i ↦ if i ∈ l then W' i else W i with hY
+    have hXi : X i = x i := ite_eq_right hnd.1
+    have hQi : Q i = r i := ite_eq_right hnd.1
+    have hYi : Y i = W i := ite_eq_right hnd.1
+    have hlo (j : Fin n) : x j - r j ≤ X j - Q j := by
+      by_cases hj : j ∈ l <;> simp [hX, hQ, hj, hnl j]
+    have hup (j : Fin n) : X j + Q j ≤ x j + r j := by
+      by_cases hj : j ∈ l <;> simp [hX, hQ, hj, hnr j]
+    have hXQ : IsCircleCuts X Q := by
+      refine ⟨fun j ↦ ?_, fun j ↦ ?_, fun j ↦ ?_⟩
+      · by_cases hj : j ∈ l <;> simp [hQ, hj, h₀ j, hx.pos j]
+      · by_cases hj : j ∈ l
+        · simpa [hQ, hj] using h₁ j
+        · simpa [hQ, hj] using hx.small j
+      · rw [nextCut_sub_eq x X]
+        linarith [hx.gap j, hup j, hlo (j + 1)]
+    have hXW (j : Fin n) : A.IsTwoCopyTransition (X j) (Q j) (hXQ.pos j) (hXQ.small j) (Y j) := by
+      by_cases hj : j ∈ l
+      · have e₁ : X j = x' j := ite_eq_left hj
+        have e₂ : Q j = r' j := ite_eq_left hj
+        have e₃ : Y j = W' j := ite_eq_left hj
+        simpa only [e₁, e₂, e₃] using hW' j
+      · have e₁ : X j = x j := ite_eq_right hj
+        have e₂ : Q j = r j := ite_eq_right hj
+        have e₃ : Y j = W j := ite_eq_right hj
+        simpa only [e₁, e₂, e₃] using hW j
+    have hN₁ := nextCut_sub_eq x X (i - 1)
+    have hN₂ := nextCut_sub_eq x X i
+    rw [sub_add_cancel] at hN₁
+    have key := ih.change hA hXQ hXW i (hi i) (h₀ i) (h₁ i) (by rw [hXi, hQi]; exact hnl i)
+      (by rw [hXi, hQi]; exact hnr i) (by linarith [hl i, hlo (i - 1)])
+      (by linarith [hl' i, hlo (i - 1)]) (by linarith [hr i, hup (i + 1)])
+      (by linarith [hr' i, hup (i + 1)]) (hW' i)
+    rw [hX, hQ, hY, update_ite_mem, update_ite_mem, update_ite_mem] at key
+    convert key using 3 with I a
+    rw [List.map_cons, List.prod_cons]
+    have hg : placeGate (hi i) (if i ∈ l then W' i else W i) (W' i) =
+        placeGate (hi i) (W i) (W' i) := by rw [ite_eq_right hnd.1]
+    rw [hg]
+    simp only [Submonoid.coe_mul, star_mul, mul_assoc]
+
 /-- Smaller radii keep the cuts and their fineness. -/
 theorem _root_.CftAnyons.IsCircleCuts.update (hx : IsCircleCuts x r) (i : Fin n) {r' : ℝ}
     (h₀ : 0 < r') (hr : r' ≤ r i) : IsCircleCuts x (Function.update r i r') := by
@@ -862,6 +1048,245 @@ theorem _root_.CftAnyons.IsCircleCuts.update (hx : IsCircleCuts x r) (i : Fin n)
     · subst h; simpa using h₀
     · rw [Function.update_of_ne h]; exact hx.pos j
   · linarith [hx.gap j, hle j, hle (j + 1)]
+
+/-! ## 6a. Insertion of one cut in every cell at once -/
+
+section all
+
+/-- The new label of the old slot or cut `i`. -/
+def evS : Fin n ↪ Fin (2 * n) := ⟨fun i ↦ ⟨2 * i.val, by omega⟩, fun i j h ↦ by
+  have := congrArg Fin.val h
+  exact Fin.ext (by simpa using this)⟩
+
+/-- The label of the fresh slot and of the new cut in cell `i`. -/
+def odS : Fin n ↪ Fin (2 * n) := ⟨fun i ↦ ⟨2 * i.val + 1, by omega⟩, fun i j h ↦ by
+  have := congrArg Fin.val h
+  exact Fin.ext (by simpa using this)⟩
+
+/-- Old data at the even labels, new data at the odd labels. -/
+def interleave {α : Type*} (u v : Fin n → α) (m : Fin (2 * n)) : α :=
+  if m.val % 2 = 0 then u ⟨m.val / 2, by omega⟩ else v ⟨m.val / 2, by omega⟩
+
+omit [NeZero n] in
+theorem val_evS (i : Fin n) : (evS i).val = 2 * i.val := rfl
+omit [NeZero n] in
+theorem val_odS (i : Fin n) : (odS i).val = 2 * i.val + 1 := rfl
+
+omit [NeZero n] in
+theorem interleave_ev {α : Type*} (u v : Fin n → α) (i : Fin n) : interleave u v (evS i) = u i := by
+  unfold interleave
+  rw [ite_eq_left (by rw [val_evS]; omega)]
+  exact congrArg u (Fin.ext (by change (evS i).val / 2 = i.val; rw [val_evS]; omega))
+
+omit [NeZero n] in
+theorem interleave_od {α : Type*} (u v : Fin n → α) (i : Fin n) : interleave u v (odS i) = v i := by
+  unfold interleave
+  rw [ite_eq_right (by rw [val_odS]; omega)]
+  exact congrArg v (Fin.ext (by change (odS i).val / 2 = i.val; rw [val_odS]; omega))
+
+omit [NeZero n] in
+theorem ev_or_od (m : Fin (2 * n)) : (∃ i, m = evS i) ∨ ∃ i, m = odS i := by
+  rcases Nat.mod_two_eq_zero_or_one m.val with h | h
+  · exact Or.inl ⟨⟨m.val / 2, by omega⟩, Fin.ext (by rw [val_evS]; dsimp only; omega)⟩
+  · exact Or.inr ⟨⟨m.val / 2, by omega⟩, Fin.ext (by rw [val_odS]; dsimp only; omega)⟩
+
+omit [NeZero n] in
+theorem ev_ne_od (i j : Fin n) : evS i ≠ odS j := fun h ↦ by
+  have := congrArg Fin.val h
+  rw [val_evS, val_odS] at this
+  omega
+
+theorem ev_add_one (i : Fin n) : evS i + 1 = odS i := by
+  apply Fin.ext
+  rw [val_add_one', val_evS, val_odS, ite_eq_left (by omega)]
+
+theorem od_add_one (i : Fin n) : odS i + 1 = evS (i + 1) := by
+  apply Fin.ext
+  rw [val_add_one', val_odS, val_evS, val_add_one']
+  split_ifs <;> omega
+
+theorem nextCut_ev (x y : Fin n → ℝ) (i : Fin n) : nextCut (interleave x y) (evS i) = y i := by
+  unfold nextCut
+  rw [ite_eq_left (by rw [val_evS]; omega), ev_add_one, interleave_od]
+
+theorem nextCut_od (x y : Fin n → ℝ) (i : Fin n) :
+    nextCut (interleave x y) (odS i) = nextCut x i := by
+  unfold nextCut
+  rw [od_add_one, interleave_ev, show (0 : Fin (2 * n)) = evS 0 from Fin.ext (by
+    rw [val_evS, Fin.val_zero, Fin.val_zero]), interleave_ev, val_odS]
+  split_ifs <;> first | rfl | omega
+
+theorem _root_.CftAnyons.IsCircleCuts.interleave {y ρ : Fin n → ℝ} (hx : IsCircleCuts x r)
+    (hρ : ∀ i, 0 < ρ i) (hρ' : ∀ i, ρ i < 1 / 8) (hl : ∀ i, x i + r i < y i - ρ i)
+    (hr : ∀ i, y i + ρ i < nextCut x i - r (i + 1)) :
+    IsCircleCuts (interleave x y) (interleave r ρ) := by
+  refine ⟨fun m ↦ ?_, fun m ↦ ?_, fun m ↦ ?_⟩ <;> rcases ev_or_od m with ⟨i, rfl⟩ | ⟨i, rfl⟩
+  · rw [interleave_ev]; exact hx.pos i
+  · rw [interleave_od]; exact hρ i
+  · rw [interleave_ev]; exact hx.small i
+  · rw [interleave_od]; exact hρ' i
+  · rw [nextCut_ev, ev_add_one, interleave_ev, interleave_ev, interleave_od]; exact hl i
+  · rw [nextCut_od, od_add_one, interleave_ev, interleave_od, interleave_od]; exact hr i
+
+omit [NeZero n] in
+/-- A product of operators acts through its factor `i` where the others commute. -/
+theorem prod_mul_of_factor {ι G : Type*} [Monoid G] {l : List ι} (hl : l.Nodup) (g : ι → G)
+    {i : ι} (hi : i ∈ l) {T T' : G} (h : g i * T = T' * g i)
+    (hc : ∀ j, j ≠ i → Commute (g j) T ∧ Commute (g j) T') :
+    (l.map g).prod * T = T' * (l.map g).prod := by
+  have hrest (l : List ι) (hl : i ∉ l) (T : G) (hT : ∀ j, j ≠ i → Commute (g j) T) :
+      Commute (l.map g).prod T := by
+    refine Commute.list_prod_left _ _ fun b hb ↦ ?_
+    obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hb
+    exact hT j fun e ↦ hl (e ▸ hj)
+  induction l with
+  | nil => simp at hi
+  | cons k l ih =>
+    rw [List.nodup_cons] at hl
+    rw [List.map_cons, List.prod_cons]
+    by_cases hk : k = i
+    · subst hk
+      rw [mul_assoc, (hrest l hl.1 T fun j hj ↦ (hc j hj).1).eq, ← mul_assoc, h, mul_assoc]
+    · rw [mul_assoc, ih hl.2 ((List.mem_cons.1 hi).resolve_left (Ne.symm hk)), ← mul_assoc,
+        (hc k hk).2.eq, mul_assoc]
+
+/-- The product of the insertion gates of all cells. They act on disjoint pairs of slots. -/
+noncomputable def insertGates (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+    unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
+  ((List.finRange n).map fun i ↦ placeGate (ev_ne_od i i) (S i) (V i)).prod
+
+omit [NeZero n] in
+theorem insertGates_val (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) : (insertGates S V).val =
+    ((List.finRange n).map fun i ↦ (placeGate (ev_ne_od i i) (S i) (V i)).val).prod := by
+  rw [insertGates, Submonoid.coe_list_prod, List.map_map]
+  rfl
+
+/-- **Insertion in every cell at once.** One new cut `y i` in each cell `i`. The old slot `i` becomes
+`2 i`, the fresh slot after it is `2 i + 1`. -/
+theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) {y ρ : Fin n → ℝ} (hρ : ∀ i, 0 < ρ i) (hρ' : ∀ i, ρ i < 1 / 8)
+    (hl : ∀ i, x i + r i < y i - ρ i) (hr : ∀ i, y i + ρ i < nextCut x i - r (i + 1))
+    (hl' : ∀ i, y i - 1 / 8 ≤ x i - r i) (hr' : ∀ i, nextCut x i + r (i + 1) ≤ y i + 1 / 8)
+    {V S : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hV : ∀ i, A.IsTwoCopyTransition (y i) (ρ i) (hρ i) (hρ' i) (V i))
+    (hS : ∀ i, ∀ I : ProperArc, (I : Set (OnePoint ℝ)) ⊆
+      circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)) →
+        ∀ a ∈ A.algebras I, (S i).conjStarAlgEquiv a = HilbertTensor.map a 1) :
+    A.IsPasted (interleave x y) (interleave r ρ) (interleave W V)
+      (fun I a ↦ (insertGates S V).val * extendSlots evS (π I a) * star (insertGates S V).val) := by
+  let G := insertGates S V
+  -- The product acts on what is placed in the slots of cell `i` through the gate of cell `i`.
+  have factor (i : Fin n) {T T' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
+      (hT : (transitionGate (S i) (V i)).val * T = T' * (transitionGate (S i) (V i)).val) :
+      G.val * placePair _ _ (ev_ne_od i i) T = placePair _ _ (ev_ne_od i i) T' * G.val := by
+    rw [show G.val = _ from insertGates_val S V]
+    have hc (j : Fin n) (hj : j ≠ i) (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+        Commute (placeGate (ev_ne_od j j) (S j) (V j)).val (placePair _ _ (ev_ne_od i i) T) :=
+      commute_placePair_placePair _ _ (evS.injective.ne hj) (ev_ne_od j i) (ev_ne_od i j).symm
+        (odS.injective.ne hj) _ _
+    refine prod_mul_of_factor (List.nodup_finRange n)
+      (fun i ↦ (placeGate (ev_ne_od i i) (S i) (V i)).val) (List.mem_finRange i) ?_
+      fun j hj ↦ ⟨hc j hj T, hc j hj T'⟩
+    change placePair _ _ _ _ * _ = _ * placePair _ _ _ _
+    rw [← _root_.map_mul, hT, _root_.map_mul]
+  have hev (i : Fin n) (a : H →L[ℂ] H) :
+      placePair _ _ (ev_ne_od i i) (HilbertTensor.map a 1) = place (evS i) a := by
+    rw [placePair_map, _root_.map_one, mul_one]
+  have hod (i : Fin n) (a : H →L[ℂ] H) :
+      placePair _ _ (ev_ne_od i i) (HilbertTensor.map 1 a) = place (odS i) a := by
+    rw [placePair_map, _root_.map_one, one_mul]
+  have g₁ (i : Fin n) {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
+      circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))) {a} (ha : a ∈ A.algebras I) :
+      G.val * place (evS i) a =
+        placePair _ _ (ev_ne_od i i) ((V i).conjStarAlgEquiv a) * G.val := by
+    rw [← hev, ← hS i I hI a ha]
+    exact factor i (transitionGate_mul_conj _ _ a)
+  have gl (i : Fin n) {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
+      circleTurnPoint '' Ioo (x i - r i) (y i - ρ i)) {a} (ha : a ∈ A.algebras I) :
+      G.val * place (evS i) a = place (evS i) a * G.val := by
+    rw [g₁ i (hI.trans (image_mono (Ioo_subset_Ioo_right
+        (by linarith [hr i, hρ i, hx.pos (i + 1)])))) ha,
+      (hV i).left_of_subset (hI.trans (image_mono (Ioo_subset_Ioo_left (hl' i)))) ha, hev]
+  have gr (i : Fin n) {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
+      circleTurnPoint '' Ioo (y i + ρ i) (nextCut x i + r (i + 1))) {a} (ha : a ∈ A.algebras I) :
+      G.val * place (evS i) a = place (odS i) a * G.val := by
+    rw [g₁ i (hI.trans (image_mono (Ioo_subset_Ioo_left
+        (by linarith [hl i, hρ i, hx.pos i])))) ha,
+      (hV i).right_of_subset (hI.trans (image_mono (Ioo_subset_Ioo_right (hr' i)))) ha, hod]
+  refine ⟨(h.family.starAlgHom_comp (extendSlots evS) (isNormalOn_extendSlots _)).conj G,
+    fun m I hI a ha ↦ conj_of_commute G ?_, fun m hm I hI a ha ↦ conj_of_commute G ?_⟩ <;>
+    rcases ev_or_od m with ⟨i, rfl⟩ | ⟨i, rfl⟩
+  · rw [nextCut_ev, ev_add_one, interleave_ev, interleave_ev, interleave_od] at hI
+    rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo_right
+      (by linarith [hr i, hρ i])))) a ha, extendSlots_place]
+    exact gl i (hI.trans (image_mono (Ioo_subset_Ioo_left (by linarith [hx.pos i])))) ha
+  · rw [nextCut_od, od_add_one, interleave_ev, interleave_od, interleave_od] at hI
+    rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo_left
+      (by linarith [hl i, hρ i])))) a ha, extendSlots_place]
+    exact gr i (hI.trans (image_mono (Ioo_subset_Ioo_right (by linarith [hx.pos (i + 1)])))) ha
+  · -- an old middle: its left leg moves to the fresh slot of the cell before it
+    simp only [interleave_ev] at hI ⊢
+    have hj₁ := sub_one_ne' hn i
+    let M : ProperArc := .ofTurnIoo (x i - r i) (x i + r i) (by linarith [hx.pos i])
+      (by linarith [hx.small i])
+    have hY := (hW i).middle a (A.algebras.monotone (show I ≤ M from hI) ha)
+    rw [h.middle i hj₁ I hI a ha, extendSlots_placePair]
+    have hM : (M : Set (OnePoint ℝ)) ⊆ circleTurnPoint ''
+        Ioo (y (i - 1) + ρ (i - 1)) (nextCut x (i - 1) + r (i - 1 + 1)) := by
+      have hr₁ := hr (i - 1)
+      change circleTurnPoint '' Ioo (x i - r i) (x i + r i) ⊆ _
+      rw [sub_add_cancel] at hr₁ ⊢
+      rcases nextCut_sub_one x i with e | e <;> rw [e] at hr₁ ⊢
+      · exact image_mono (Ioo_subset_Ioo_left hr₁.le)
+      · rw [← image_shift]
+        exact image_mono (Ioo_subset_Ioo (by linarith) (by linarith))
+    let σ := Equiv.swap (evS (i - 1)) (odS (i - 1))
+    let F : unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
+      Unitary.linearIsometryEquiv.symm (permUnitary σ)
+    have hF {T T'} (hT : (permUnitary (E := H) σ).conjStarAlgEquiv T = T') :
+        F.val * T = T' * F.val := by
+      subst hT
+      ext z
+      simp [F, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply]
+    let C := star F.val * G.val
+    have hFF : F.val * star F.val = 1 := Unitary.mul_star_self_of_mem F.2
+    have hFF' : star F.val * F.val = 1 := Unitary.star_mul_self_of_mem F.2
+    have hback {T T' : HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)}
+        (h₁ : F.val * T = T' * F.val) (h₂ : G.val * T = T' * G.val) : Commute C T := by
+      change star F.val * G.val * T = T * (star F.val * G.val)
+      have h₃ : star F.val * T' = T * star F.val := by
+        calc star F.val * T' = star F.val * (T' * F.val) * star F.val := by
+              rw [mul_assoc, mul_assoc, hFF, mul_one]
+          _ = T * star F.val := by rw [← h₁, ← mul_assoc, hFF', one_mul]
+      rw [mul_assoc, h₂, ← mul_assoc, h₃, mul_assoc]
+    have hσs : σ (evS i) = evS i :=
+      Equiv.swap_apply_of_ne_of_ne (evS.injective.ne hj₁.symm) (ev_ne_od _ _)
+    have hσp : σ (evS (i - 1)) = odS (i - 1) := Equiv.swap_apply_left _ _
+    have hC := commute_placePair (evS (i - 1)) (evS i) (evS.injective.ne hj₁) _ _ (C := C)
+      (fun e he ↦ hback (hF (permUnitary_conj_place σ _ e)) (by
+        rw [hσp]; exact gr (i - 1) (I := M) hM he))
+      (fun e he ↦ hback (hF (permUnitary_conj_place σ _ e)) (by
+        rw [hσs]
+        exact gl i (I := M) (image_mono (Ioo_subset_Ioo_right (hl i).le)) he)) _ hY
+    have hFY := hF (permUnitary_placePair σ (evS.injective.ne hj₁) ((W i).conjStarAlgEquiv a))
+    rw [placePair_congr (sub_eq_of_eq_add (by rw [od_add_one, sub_add_cancel])) rfl hm
+      (ev_ne_od _ _).symm]
+    rw [placePair_congr hσp hσs _ (ev_ne_od _ _).symm] at hFY
+    have hGC : G.val = F.val * C := by
+      change _ = F.val * (star F.val * G.val)
+      rw [← mul_assoc, hFF, one_mul]
+    change G.val * _ = _ * G.val
+    rw [hGC, mul_assoc, hC.eq, ← mul_assoc, hFY, mul_assoc]
+  · simp only [interleave_od] at hI ⊢
+    rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo (by linarith [hl i])
+      (by linarith [hr i])))) a ha, extendSlots_place,
+      placePair_congr (sub_eq_of_eq_add (ev_add_one i).symm) rfl hm (ev_ne_od i i)]
+    exact g₁ i (hI.trans (image_mono (Ioo_subset_Ioo (by linarith [hl i, hρ i, hx.pos i])
+      (by linarith [hr i, hρ i, hx.pos (i + 1)])))) ha
+
+end all
 
 /-! ## 7. Vacuum intertwiners -/
 
