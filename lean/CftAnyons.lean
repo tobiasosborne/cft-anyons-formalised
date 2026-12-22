@@ -146,9 +146,9 @@ import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparseClock
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
-import CftAnyons.Defs.SpatialArcRepresentations
 import CftAnyons.Defs.SpectralMultiplier
 import CftAnyons.Defs.SpectralSubspace
+import CftAnyons.Defs.SplitProperty
 import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.StageObservables
@@ -172,6 +172,7 @@ import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.Defs.TypeIFactor
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
@@ -215,6 +216,7 @@ import CftAnyons.ForMathlib.ContinuousLinearMapBounds
 import CftAnyons.ForMathlib.ConjugateEmbedding
 import CftAnyons.ForMathlib.ContractiveFactorization
 import CftAnyons.ForMathlib.CosPiDivFifteen
+import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
@@ -651,9 +653,12 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
+import CftAnyons.Results.Nets.MovingVacuum
+import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
+import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
 import CftAnyons.Results.Nets.TensorSlotExtension
@@ -664,6 +669,7 @@ import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.TypeOneRigidity
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
+import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.WordFibres
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator

@@ -428,6 +428,10 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   gets uniqueness of the vacuum and a new source (Corollary 6.4 of math-ph/0603083). No Lean type is affected. hypotheses has every
   truth about nets tested against that net and the trivial net.
 
+- (19:00) site is complete and gets the design of the second bridge, chiral case (modules/bridge-rigid/design.md): can finite index
+  be stated by a conditional expectation with a lower bound, supported word for word by a source. No Lean before a ruling. words does
+  rotation-heat and type-one-rigidity for examples; circuit does the Lean of cut-code-lifts.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
