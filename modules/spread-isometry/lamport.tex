@@ -1,0 +1,113 @@
+\modulehead{spread-isometry}{The parent isometry of the cut circuit}
+\noindent Not the argument of L39; design \texttt{modules/cyclic-vector-code-exists/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+\begin{statement}
+Let $M\ge1$ and $2g'=Mg$. In \textbf{columns}, \textbf{matrix} and \textbf{action} let $f\colon\iota\to\iota'$ be injective, $\iota'$ finite, and $c$ the spread matrix \dref{spread-matrix}. In all outputs but \textbf{columns} let $n\ge1$ and $m=2n$. In \textbf{matrix} and \textbf{action} let $(B_w)$ and $(B'_{w'})$ be Hilbert bases of $D$ and $D'$
+indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ and over $\Zmod{m}$ in those of $\iota'$, $g'$, $J$ \dref{cut-letter}, and $V$ the spread isometry \dref{spread-operator}.
+
+\textbf{columns.} For all letters $a,a'$ with labels in $\iota$, $\sum_x\conj{c(a,x)}\,c(a',x)$ is $1$ if $a=a'$ and $0$ otherwise. Here $x$ runs over all pairs of letters with labels in $\iota'$, and the family is summable.
+
+\textbf{matrix.} $V$ exists, and $\ip{B'_{w'}}{VB_w}=\prod_pc(w_p,(w'_{2p},w'_{2p+1}))$ for all words $w,w'$, where $p$ runs over $\Zmod{n}$.
+
+\textbf{action.} Let $x\colon\iota\to\Zmod{n}\times\upto{g}$ be places, $e\colon\iota\to J$ and $e'\colon\iota'\to J$ with $e'_{f(i)}=e_i$. Then $VB_{w(x,e)}=M^{-\card{\iota}/2}\sum_\gamma B'_{w(x^\gamma,e')}$, where $\gamma$ runs over the maps $\iota\to\upto{M}$, $x^\gamma$ has the label $f(i)$ at the child place
+of $x_i$ and $\gamma_i$ \dref{child-place} and no other label, $w(x,e)$ is the placed word \dref{placed-word}, and $w(x^\gamma,e')$ is the word of \dref{partial-placement-word}.
+
+\textbf{children.} The map that sends a place in $\Zmod{n}\times\upto{g}$ and $r\in\upto{M}$ to the child place is a bijection onto $\Zmod{m}\times\upto{g'}$.
+
+\textbf{bins.} A child place of a place in the bin $j$ lies in the bin $2j$ or $2j+1$.
+
+\textbf{point.} The point \dref{grid-point} of the child place of a place $q$ and $r\in\upto{M}$ is the point of $q$ plus $r/(mg')$ turns.
+\end{statement}
+
+\begin{proof}
+An element of $\Zmod{n}$ or $\Zmod{m}$ that occurs in a number is read in $\{0,\dots,n-1\}$ or $\{0,\dots,m-1\}$. For $j\in\Zmod{n}$ the bins $2j,2j+1\in\Zmod{m}$ are formed from this representative. The letter $c$ is the spread matrix; the number that \dref{child-place} calls $c$ is called $r$ here, and the family in \textbf{action} is $\gamma$. A word
+shows the label $l$ at the place $(j,o)$ with the letter $h\in J$ if its letter in the bin $j$ gives for $l$ the pair $(o,h)$. The set $J$ is arbitrary. $\iota$ is finite, because $f$ is injective and $\iota'$ is finite.
+
+\step{1}{1} Let $k,h\in\NN$. Then $(j,o)\mapsto jh+o$ is a bijection from $\upto{k}\times\upto{h}$ onto $\upto{kh}$. If $h>0$, its inverse sends $P$ to the integral part of $P/h$ and the remainder of $P$ modulo $h$.
+\pf If $h=0$ or $k=0$, both sets are empty. Otherwise this is division with remainder: $0\le jh+o<(j+1)h\le kh$, and for $P<kh$ the integral part of $P/h$ is less than $k$. For $k\ge1$ we use this also with $\Zmod{k}$ instead of $\upto{k}$, by taking representatives.
+
+\step{1}{2} Let $q=(j,o)\in\Zmod{n}\times\upto{g}$ and $r\in\upto{M}$. Then $g,g'>0$. There are unique $s\in\{0,1\}$ and $o'\in\upto{g'}$ with $Mo+r=sg'+o'$. The child place of $q$ and $r$ is $(2j+s,o')$. It is the only element $(j',o')$ of $\Zmod{m}\times\upto{g'}$ with $j'g'+o'=M(jg+o)+r$.
+\pf As $o\in\upto{g}$, $g>0$, so $2g'=Mg>0$. We have $0\le Mo+r<M(o+1)\le Mg=2g'$, and $\langle1\rangle1$ with $k=2$, $h=g'$ gives $s$ and $o'$. Let $P=M(jg+o)+r$. As $Mg=2g'$, $P=(2j+s)g'+o'$. Here $2j+s\le2(n-1)+1<m$, so $2j+s$ is the representative of its class in $\Zmod{m}$, the integral part of $P/g'$ is
+$2j+s$, and the remainder is $o'$. By \dref{child-place} the child place is $(2j+s,o')$. The last claim is $\langle1\rangle1$ with $k=m$, $h=g'$.
+
+\step{1}{3} \textbf{children} holds.
+\pf By $\langle1\rangle1$ with $k=n$, $h=g$ and then with $k=ng$, $h=M$, the map $(q,r)\mapsto M(jg+o)+r$, $q=(j,o)$, is a bijection onto $\upto{Mng}$. As $mg'=2ng'=Mng$, $\langle1\rangle1$ with $k=m$, $h=g'$
+gives a bijection from $\Zmod{m}\times\upto{g'}$ onto the same set. By $\langle1\rangle2$ the map to the child place is the first bijection followed by the inverse of the second. If $g=0$, then $2g'=Mg=0$ and all sets are empty. If $g'=0$, then $g=0$, because $M\ge1$.
+
+\step{1}{4} \textbf{bins} and \textbf{point} hold.
+\pf \textbf{bins} is $\langle1\rangle2$. Let $(j',o')$ be the child place of $q=(j,o)$ and $r$. By \dref{grid-point} its point is the class modulo $1$ of $j'/m+o'/(mg')=(j'g'+o')/(mg')$, with the representative $j'$; another representative changes the number by an integer. By $\langle1\rangle2$ and $mg'=Mng$ this is
+$(M(jg+o)+r)/(mg')=(jg+o)/(ng)+r/(mg')=j/n+o/(ng)+r/(mg')$. All denominators are positive by $\langle1\rangle2$. The first two terms give the point of $q$.
+
+\step{1}{5} For $\alpha$ which is nothing or a pair in $\upto{g}\times J$, and $y=(y_0,y_1)$ with each $y_s$ nothing or a pair in $\upto{g'}\times J$, let $k(\alpha,y)$ be the spread amplitude \dref{spread-entry}, and $S(\alpha)$ the set of the $y$ with $k(\alpha,y)\ne0$.
+
+\step{2}{1} If $\alpha$ is nothing, $S(\alpha)$ has the one element (nothing, nothing), and $k(\alpha,y)=1$ there.
+\pf \dref{spread-entry}.
+
+\step{2}{2} Let $\alpha=(o,h)$. For $r\in\upto{M}$ let $y^r$ be the pair with $y^r_s=(o',h)$ and $y^r_{1-s}$ nothing, where $Mo+r=sg'+o'$ as in $\langle1\rangle2$. Then $r\mapsto y^r$ is a bijection from $\upto{M}$ onto $S(\alpha)$, and $k(\alpha,y^r)=M^{-1/2}$.
+\pf By \dref{spread-entry} $k(\alpha,y)\ne0$ if and only if exactly one $y_s$ is a pair, this pair is $(o',h)$, and the integral part of $(sg'+o')/M$ is $o$, and then the value is $M^{-1/2}$. The last condition says $sg'+o'=Mo+r$ for some $r\in\upto{M}$. So the $y^r$ are the elements of $S(\alpha)$. Since $y^r$ determines $s$, $o'$ and hence
+$r=sg'+o'-Mo$, they are different.
+
+\step{2}{3} If $\alpha\ne\alpha_1$, then $S(\alpha)$ and $S(\alpha_1)$ are disjoint.
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$ an element $y$ of $S(\alpha)$ has no pair if $\alpha$ is nothing. Otherwise it has exactly one, $y_s=(o',h)$, and $\alpha=(o,h)$ with $o$ the integral part of $(sg'+o')/M$. So $y$ determines $\alpha$.
+
+\qedstep{2}
+\pf So every $S(\alpha)$ is finite, and $\sum_{y}\conj{k(\alpha,y)}k(\alpha_1,y)$, with finitely many nonzero terms, is $0$ if $\alpha\ne\alpha_1$ by $\langle2\rangle3$, and for $\alpha=\alpha_1$ it is $1$ or $M\cdot M^{-1}=1$ by $\langle2\rangle1$ and $\langle2\rangle2$. This is what we use.
+
+\step{1}{6} For a letter $a$ with labels in $\iota$ let $\hat a_{f(l)}=a_l$ for $l\in\iota$, and let $\hat a_{l'}$ be nothing if $l'\in\iota'$ is not in the image of $f$. Then $a\mapsto\hat a$ is well defined and injective. For a pair $x=(x_0,x_1)$ of letters with labels in $\iota'$ let $x(l')=(x_0(l'),x_1(l'))$. Then
+$c(a,x)=\prod_{l'\in\iota'}k(\hat a_{l'},x(l'))$, and the set $S(a)$ of the $x$ with $c(a,x)\ne0$ consists of the $x$ with $x(l')\in S(\hat a_{l'})$ for all $l'$. It is finite.
+\pf $f$ is injective, so $l$ is determined by $f(l)$, and $a_l=\hat a_{f(l)}$. The formula is \dref{spread-matrix}. A finite product of numbers is nonzero if and only if every factor is. A pair $x$ is the same as the family $(x(l'))_{l'}$, so $S(a)$ is in bijection with the product of the sets $S(\hat a_{l'})$ over the finite set
+$\iota'$, which are finite by $\langle1\rangle5$.
+
+\step{1}{7} \textbf{columns} holds.
+\pf The terms $\conj{c(a,x)}c(a',x)$ vanish off the finite set $S(a)$ by $\langle1\rangle6$. So the family is summable, whatever the size of $J$, and its sum is a finite sum. Let $T_{l'}=S(\hat a_{l'})\cup S(\hat a'_{l'})$, a finite set. The terms vanish unless $x(l')\in T_{l'}$ for all $l'$, so by the distributive law for finite
+products of finite sums the sum is $\prod_{l'}\sum_{y\in T_{l'}}\conj{k(\hat a_{l'},y)}k(\hat a'_{l'},y)$. By $\langle1\rangle5$ the factor of $l'$ is $1$ if $\hat a_{l'}=\hat a'_{l'}$ and $0$ otherwise. So the product is $1$ if $\hat a=\hat a'$ and $0$ otherwise, and $\hat a=\hat a'$ if and only if $a=a'$ by $\langle1\rangle6$. If
+$\iota'$ is empty, there is one letter, one $x$, and the empty product $1$.
+
+\step{1}{8} $w'\mapsto((w'_{2p},w'_{2p+1}))_{p\in\Zmod{n}}$ is a bijection from the words over $\Zmod{m}$ onto the families of pairs of letters indexed by $\Zmod{n}$.
+\pf By $\langle1\rangle1$ with $k=n$, $h=2$, $(p,s)\mapsto2p+s$ is a bijection from $\Zmod{n}\times\{0,1\}$ onto $\upto{2n}$, and $\upto{2n}$ is the set of representatives of $\Zmod{m}$. This includes $n=1$, $m=2$, where the bins are $0$ and $1$.
+
+\step{1}{9} \textbf{matrix} holds.
+
+\step{2}{1} For words $w$ over $\Zmod{n}$ and $w'$ over $\Zmod{m}$ let $b_w(w')=\prod_pc(w_p,(w'_{2p},w'_{2p+1}))$. For fixed $w$ only finitely many $b_w(w')$ are not zero, namely those with $(w'_{2p},w'_{2p+1})\in S(w_p)$ for all $p$.
+\pf A finite product is nonzero if and only if every factor is. By $\langle1\rangle8$ these $w'$ are in bijection with the product of the finite sets $S(w_p)$ ($\langle1\rangle6$) over the finite set $\Zmod{n}$.
+
+\step{2}{2} $\sum_{w'}\conj{b_v(w')}b_w(w')$ is $1$ if $v=w$ and $0$ otherwise.
+\pf By $\langle2\rangle1$ the sum is finite. By $\langle1\rangle8$ and the distributive law, applied to the finite sets $S(v_p)\cup S(w_p)$, it is $\prod_p\sum_x\conj{c(v_p,x)}c(w_p,x)$. By $\langle1\rangle7$ the factor of $p$ is $1$ if $v_p=w_p$ and $0$ otherwise.
+
+\step{2}{3} Let $\psi_w=\sum_{w'}b_w(w')B'_{w'}$, a finite sum. There is an isometry $V\colon D\to D'$ with $VB_w=\psi_w$ for all $w$.
+\pf By $\langle2\rangle2$, and because the $B'_{w'}$ are orthonormal, the $\psi_w$ are orthonormal. On finite linear combinations let $V\sum_wz_wB_w=\sum_wz_w\psi_w$. Both sides have the norm $(\sum_w\abs{z_w}^2)^{1/2}$, so $V$ is well defined and isometric on a dense subspace of $D$. It extends to $D$ by continuity, since $D'$ is complete. No
+countability of the set of words is used.
+
+\step{2}{4} A bounded operator $W\colon D\to D'$ with $\ip{B'_{w'}}{WB_w}=b_w(w')$ for all $w,w'$ is $V$.
+\pf $\ip{B'_{w'}}{VB_w}=\ip{B'_{w'}}{\psi_w}=b_w(w')$. So $WB_w-VB_w$ is orthogonal to all $B'_{w'}$ and is $0$. $W$ and $V$ agree on the span of the $B_w$, which is dense, and by continuity on $D$.
+
+\qedstep{2}
+\pf By $\langle2\rangle3$ and $\langle2\rangle4$ there is exactly one isometry with the matrix elements $b_w(w')$. It is the spread isometry \dref{spread-operator}.
+
+\step{1}{10} \textbf{action} holds.
+
+\step{2}{1} Let $w=w(x,e)$ and $x_i=(j_i,o_i)$. For $p\in\Zmod{n}$ and $l'\in\iota'$ the extended letter $\hat w_p$ of $w_p$ gives for $l'$ the pair $(o_i,e_i)$ if $l'=f(i)$ and $p=j_i$, and nothing otherwise.
+\pf \dref{placed-word} and $\langle1\rangle6$.
+
+\step{2}{2} For $\gamma\colon\iota\to\upto{M}$ let $w^\gamma=w(x^\gamma,e')$. For $i\in\iota$ let $Mo_i+\gamma_i=s_ig'+o'_i$ as in $\langle1\rangle2$. Then $w^\gamma$ shows $f(i)$ at $(2j_i+s_i,o'_i)$ with the letter $e_i$ and at no other place, and it shows no label outside the image of $f$.
+\pf By $\langle1\rangle2$ $(2j_i+s_i,o'_i)$ is the child place of $x_i$ and $\gamma_i$. As $f$ is injective, $x^\gamma$ is well defined. Use \dref{partial-placement-word} and $e'_{f(i)}=e_i$. The values of $e'$ at the other labels do not enter.
+
+\step{2}{3} $b_w(w')\ne0$ if and only if $w'=w^\gamma$ for some $\gamma$.
+\pf By $\langle1\rangle6$ and $\langle2\rangle1$ of $\langle1\rangle9$, $b_w(w')\ne0$ if and only if $(w'_{2p}(l'),w'_{2p+1}(l'))\in S(\hat w_p(l'))$ for all $p$ and $l'$. By $\langle1\rangle5$ and $\langle2\rangle1$ this says the following. If $l'$ is not in the image of $f$, or $l'=f(i)$ and $p\ne j_i$, then $w'$ gives nothing for $l'$ in the bins $2p$ and
+$2p+1$. If $l'=f(i)$ and $p=j_i$, then there is $\gamma_i\in\upto{M}$ such that, with $Mo_i+\gamma_i=s_ig'+o'_i$, $w'$ gives for $f(i)$ the pair $(o'_i,e_i)$ in the bin $2j_i+s_i$ and nothing in $2j_i+1-s_i$. By $\langle1\rangle8$ every bin of $\Zmod{m}$ is $2p$ or $2p+1$ for exactly one $p$. So the conditions fix $w'$ in all bins and at all labels, and by
+$\langle2\rangle2$ they say $w'=w^\gamma$.
+
+\step{2}{4} $b_w(w^\gamma)=M^{-\card{\iota}/2}$.
+\pf $b_w(w^\gamma)$ is the product over all $p$ and $l'$ of $k(\hat w_p(l'),(w^\gamma_{2p}(l'),w^\gamma_{2p+1}(l')))$. By $\langle2\rangle3$ no factor is zero, so by $\langle1\rangle5$ it is $M^{-1/2}$ if $\hat w_p(l')$ is a pair and $1$ otherwise. By $\langle2\rangle1$ and because $f$ is injective, there are $\card{\iota}$ pairs $(p,l')$ of the first kind,
+one for each $i$, namely $(j_i,f(i))$.
+
+\step{2}{5} If $\gamma\ne\delta$, then $w^\gamma\ne w^\delta$.
+\pf Let $\gamma_i\ne\delta_i$. By $\langle1\rangle3$ the child places of $x_i$ with $\gamma_i$ and with $\delta_i$ are different. By $\langle2\rangle2$ these are the only places where $w^\gamma$ and $w^\delta$ show $f(i)$.
+
+\qedstep{2}
+\pf By $\langle1\rangle9$ $VB_w=\sum_{w'}b_w(w')B'_{w'}$. By $\langle2\rangle3$ and $\langle2\rangle5$ the nonzero terms are those of $w^\gamma$, each $\gamma$ once, and by $\langle2\rangle4$ all coefficients are $M^{-\card{\iota}/2}$. There are $M^{\card{\iota}}$ of them. If $\iota$ is empty, there is one $\gamma$, and $V$ sends the basis vector of the
+word without labels to that of the word without labels. Two labels may have the same place $x_i$ or the same child place; nothing above excludes it, since a letter treats the labels separately.
+
+\qedstep{1}
+\pf \textbf{columns} is $\langle1\rangle7$, \textbf{matrix} is $\langle1\rangle9$, \textbf{action} is $\langle1\rangle10$, \textbf{children} is $\langle1\rangle3$, \textbf{bins} and \textbf{point} are $\langle1\rangle4$. The first two are the conditions on the matrices and on the operator $W$ in \dref{bin-circuit}, with $c_p=c$ for every parent $p$.
+\end{proof}
