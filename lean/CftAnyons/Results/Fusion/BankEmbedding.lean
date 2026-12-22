@@ -8,6 +8,7 @@ module
 public import CftAnyons.Results.Fusion.BankCutIndependence
 public import CftAnyons.Results.Fusion.NaturalFamilyRules
 public import CftAnyons.Results.Fusion.SphericalTrace
+import CftAnyons.Defs.UnitaryFusion.UnitTrace
 
 /-! # Embedding of natural families across a periodic bank -/
 
@@ -356,13 +357,6 @@ theorem bankEmbedding_injective
 
 
 section Neutral
-
-private theorem trace_unitPairing (f : 𝟙_ C ⟶ 𝟙_ C) :
-    @trace C _ _ _ (𝟙_ C) (𝟙_ C) exactPairingUnit f = f := by
-  change (ρ_ (𝟙_ C)).hom† ≫ (𝟙_ C) ◁ f ≫ (ρ_ (𝟙_ C)).hom = f
-  have h : (ρ_ (𝟙_ C)).hom = (λ_ (𝟙_ C)).hom := by monoidal
-  rw [h, DaggerCategory.dagger_leftUnitor_hom, leftUnitor_naturality]
-  simp
 
 local notation "unitP" => (Puncture.unit (C := C))
 
