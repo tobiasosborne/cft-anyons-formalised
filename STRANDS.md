@@ -249,7 +249,7 @@ checked by the orchestrator, Lean by Sol, the orchestrator only judges, checks s
 modules this size came back within ten minutes, so the Claude pace line, not the provers, set the speed. Open
 question to Tobias: whether GPT-6.2 Sol may orchestrate tranches while Claude is at pace.
 
-**2026-12-22, 08:30: wave 3 (Tobias: only Claude Opus 5.6 workers, until Claude is at pace, then stop).** Every
+**2026-12-22, 08:15: wave 3 (Tobias: only Claude Opus 5.6 workers, until Claude is at pace, then stop).** Every
 orchestrator, prover, reviewer and Lean worker is Claude Opus 5.6; no Sol, Muse, Gemini or Astra today. Claude weekly
 was at 85% used and 94.8% elapsed at the start. The window resets at 17:00, so nothing runs past that.
 
@@ -269,7 +269,7 @@ A definition that another tranche will use, or that states a hypothesis on the s
 review and the ruling of the advisor before a module rests on it. The orchestrator starts that review itself and sends
 the advisor the report with its recommendation. The two standing approvals of 2026-12-21 hold.
 
-08:35: rulings of the day (advisor). (1) Layer B step 2 (`audits/2026-12-22-two-copy-transition.md`): accepted with both
+08:29: rulings of the day (advisor). (1) Layer B step 2 (`audits/2026-12-22-two-copy-transition.md`): accepted with both
 changes. The supplied phase lift is replaced by projective continuity along jointly smooth finite-dimensional families
 (D0), a consequence of the hypothesis of the source, on paper; the measurable phases are then proved and T5 is not
 needed. The spatial split loses the clause on the complement, which follows. Modules: `circle-dilations`,
@@ -282,6 +282,17 @@ settled in the design of `refinement-step` (bank), which also gets the isometry 
 example is trivial, and on paper no finite-dimensional net but the trivial one satisfies all predicates: the plane-wave
 tower gets priority (cylinder). C3 is repaired: `pair-step-approximation` and `local-gate-approximation` list
 `hilbert-tensor`, statements unchanged. C1 and C2 wait for the next change of the files concerned.
+
+08:33: rulings, continued (advisor). (3) The net on the cylinder (`audits/2026-12-22-cylinder-net.md`): accepted as on main.
+B(I) = A(O_I) is a definition, every hypothesis is in the source or weaker, additivity over small arcs is derived. The
+light translations of L76 §1 have no definition yet. In finite dimension every covariant net on the cylinder is constant
+(on paper), so the indicator net on L²(ℝ) becomes an example module after `cylinder-generation`. (4) The Hamiltonian on
+the ring (`audits/2026-12-22-neutral-ring-heat.md`): accepted with all changes. H is defined at every puncture as a sum
+of arc operators on one and two blocks, the neutral one is its value at the unit, the theorem gets the band output that
+`lattice-time-width` needs, and the tranche splits into `clock-word-matrix`, `ring-clock-local`, `ring-clock-transport`,
+`neutral-ring-idle`, `neutral-ring-unused`, `sparse-word-limit`, `neutral-ring-heat`, `neutral-ring-spin-action` and
+`ring-clock-family`. The equality of the word-space selector with the local ring operators holds in the ten cases
+computed (N = 2, 3, 4) and is not proved. The tranche clock has four slots now.
 
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
