@@ -8,15 +8,16 @@ module
 public import CftAnyons.Defs.ChargeCancellation
 public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.NetDynamics
+public import CftAnyons.Defs.SplitProperty
 public import CftAnyons.Defs.TwoCopyTransition
 
 /-!
 # Rational vacuum nets
 
 The hypotheses of the uniform inverse theorem on the supplied vacuum net, chiral or at time zero,
-collected in one structure. Two of the fields are conclusions of theorems of the literature on the
-nets of the theorem. The docstring of the structure says which. The trivial net on `ℂ` satisfies all
-fields together.
+collected in one structure. One of the fields is the conclusion of a theorem of the literature on
+the nets of the theorem. The docstring of the structure says which. The trivial net on `ℂ` satisfies
+all fields together.
 -/
 
 @[expose] public section
@@ -31,12 +32,16 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 /-- A net `A` on the circle with rotations `Rot` and heat `X` at time one that has every property
 which the uniform inverse theorem uses of the supplied net.
 
-The fields `split` and `rigid` are not hypotheses of L94. They are conclusions of theorems on the
-nets of L94, which derive them from the split property and complete rationality. Those derivations
-use the positive-energy structure of the source and are on paper only. Under the other fields
-`rigid` is equivalent to `CircleNet.HasLocalRigidity`, the longer property that the constructions
-use (`CircleNet.hasLocalRigidity_iff_hasChargeCancellation`), so the short form assumes neither more
-nor less.
+The field `split` is the split property as the literature and L94 state it. The constructions use
+the spatial split, which follows from it and the other fields
+(`CircleNet.HasSplitProperty.hasSpatialSplit`).
+
+The field `rigid` is not a hypothesis of L94. It is the conclusion of a theorem on the nets of L94,
+which derives it from complete rationality. That derivation uses the positive-energy structure of
+the source and is on paper only. Under the other fields `rigid` is equivalent to
+`CircleNet.HasLocalRigidity`, the longer property that the constructions use
+(`CircleNet.hasLocalRigidity_iff_hasChargeCancellation`), so the short form assumes neither more nor
+less.
 
 The field `dynamics` ties the heat to the vacuum and to `Rot`, not to the algebras. The theorems on
 the chiral and the full case ask in addition that it is the rotation group or the time evolution.
@@ -59,9 +64,8 @@ structure IsRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[�
   /-- The diffeomorphisms of the circle have projectively continuous local implementers. -/
   implementers : ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
     LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U
-  /-- The algebras of two arcs with disjoint closures are spatially split. For the nets of L94
-  this is the conclusion of a theorem, from the split property and a cyclic separating vacuum. -/
-  split : A.HasSpatialSplit
+  /-- The net has the split property: between the algebras of nested arcs lies a type I factor. -/
+  split : A.HasSplitProperty
   /-- The net has charge cancellation: every transportable localised endomorphism has a one-sided
   conjugate. For the nets of L94 this is the conclusion of a theorem, from complete rationality. -/
   rigid : A.HasChargeCancellation
@@ -102,7 +106,7 @@ theorem trivialCircleNet_isRationalVacuumNet :
   additive := trivialCircleNet_isStronglyAdditive
   implementers := ⟨fun _ ↦ 1, trivialCircleNet_localImplementers _,
     trivialCircleNet_isProjectivelyContinuous⟩
-  split := trivialCircleNet_hasSpatialSplit
+  split := trivialCircleNet_hasSplitProperty
   rigid := trivialCircleNet_hasChargeCancellation
 
 end CftAnyons
