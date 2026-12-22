@@ -1,0 +1,32 @@
+\modulehead{exponential-vectors}{Exponential vectors: existence, continuity and second quantisation of unitaries}
+
+An exponential map $e\colon K\to H$ satisfies $\ip{e(f)}{e(g)}=\ee^{\ip fg}$, and the vectors $e(f)$ have dense span in $H$ \dref{exponential-map}. Everything below follows from
+these two properties.
+
+\paragraph{Existence.} Let $K$ be a complex Hilbert space. For $f\in K$ and $n\in\NN$ let $f^{(n)}\in\HTensorPow{K}{n}$ be the product vector $f\otimes\dots\otimes f$ with $n$ factors
+\dref{hilbert-tensor-product-vector}, which is $1\in\CC$ for $n=0$. By \dref{hilbert-tensor-power} $\ip{f^{(n)}}{g^{(n)}}=\ip fg^n$, also for $n=0$, where both sides are $1$. Let $F$ be the Hilbert sum of the
+spaces $\HTensorPow Kn$, $n\in\NN$: its elements are the sequences $\xi=(\xi_n)_n$ with $\xi_n\in\HTensorPow Kn$ and $\sum_n\norm{\xi_n}^2<\infty$, and $\ip\xi\eta=\sum_n\ip{\xi_n}{\eta_n}$. It is a Hilbert space.
+Put $v(f)=\bigl((n!)^{-1/2}f^{(n)}\bigr)_n$. Since
+\[\sum_n\frac1{n!}\norm{f^{(n)}}^2=\sum_n\frac{\norm f^{2n}}{n!}=\ee^{\norm f^2}<\infty,\]
+$v(f)$ lies in $F$, and $\ip{v(f)}{v(g)}=\sum_n\ip fg^n/n!=\ee^{\ip fg}$. Let $H$ be the closure of the span of the $v(f)$, $f\in K$. As a closed subspace of a Hilbert space it is a Hilbert space, and
+$e(f)=v(f)$, regarded as an element of $H$, is an exponential map $K\to H$. For $K=0$ the construction gives $H=\CC$.
+
+\paragraph{Continuity.} Let $e\colon K\to H$ be an exponential map and $g\in K$. For $f\in K$
+\[\norm{e(f)-e(g)}^2=\ee^{\norm f^2}+\ee^{\norm g^2}-2\RePart\ee^{\ip fg}.\]
+The right side is a continuous function of $f$ and vanishes at $f=g$. So $e(f)\to e(g)$ as $f\to g$.
+
+\paragraph{Separability.} Let $K$ be separable and $D\subseteq K$ countable and dense. Let $N\subseteq H$ be the set of finite linear combinations of vectors $e(d)$, $d\in D$, with coefficients in
+$\QQ+\ii\QQ$. It is countable. Its closure is a complex linear subspace, because $\QQ+\ii\QQ$ is dense in $\CC$. The closure contains $e(D)$, hence by continuity $e(K)$, hence the span of $e(K)$, which is dense. So $N$ is dense in $H$.
+
+\paragraph{Unitaries.} Let $K$ and $H$ be Hilbert spaces and $e\colon K\to H$ an exponential map. A bounded operator on $H$ is determined by its values on the exponential vectors. Let $u$ be a unitary on $K$
+\dref{unitary}. Then $\ip{e(uf)}{e(ug)}=\ee^{\ip{uf}{ug}}=\ee^{\ip fg}=\ip{e(f)}{e(g)}$, so for finitely many $c_i\in\CC$ and $f_i\in K$
+\[\norm{\sum_ic_ie(uf_i)}^2=\sum_{i,j}\conj{c_i}c_j\ip{e(uf_i)}{e(uf_j)}=\norm{\sum_ic_ie(f_i)}^2 .\]
+Hence $\sum_ic_ie(f_i)\mapsto\sum_ic_ie(uf_i)$ is a well-defined linear isometry on a dense subspace, and as $H$ is complete it extends to an isometry $\Gamma(u)$ of $H$ into itself. It is the only bounded operator with
+$\Gamma(u)e(f)=e(uf)$ for all $f$. The operators $\Gamma(u)\Gamma(w)$ and $\Gamma(uw)$ agree on all $e(f)$, and so do $\Gamma(\one)$ and $\one$. So $\Gamma(uw)=\Gamma(u)\Gamma(w)$ and $\Gamma(\one)=\one$. In particular
+the isometry $\Gamma(u)$ has the inverse $\Gamma(\adj u)$, so it is unitary, and $\Gamma$ is a homomorphism of groups.
+
+Let $X$ be a topological space and $u(x)$, $x\in X$, unitaries on $K$ such that $x\mapsto u(x)f$ is continuous for every $f$. Let $D$ be the set of all $\xi\in H$ for which $x\mapsto\Gamma(u(x))\xi$ is continuous. It is a
+linear subspace. It contains $e(f)$ for every $f$, since $x\mapsto e(u(x)f)$ is a composition of continuous maps. It is closed: let $\xi$ be in the closure of $D$, $x_0\in X$ and $\varepsilon>0$. Choose $\eta\in D$ with
+$\norm{\xi-\eta}<\varepsilon/3$ and a neighbourhood $N$ of $x_0$ on which $\norm{\Gamma(u(x))\eta-\Gamma(u(x_0))\eta}<\varepsilon/3$. Since the $\Gamma(u(x))$ are isometries, for $x\in N$
+\[\norm{\Gamma(u(x))\xi-\Gamma(u(x_0))\xi}\le2\norm{\xi-\eta}+\norm{\Gamma(u(x))\eta-\Gamma(u(x_0))\eta}<\varepsilon .\]
+So $D$ is a closed subspace that contains all exponential vectors, and $D=H$.
