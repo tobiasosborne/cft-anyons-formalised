@@ -1,0 +1,155 @@
+id = "moving-vacuum-data-fine"
+title = "Data of a moving vacuum with any even number of at least 18 equidistant cuts"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.MovingVacuumDataFine"
+prover = ""
+reviewer = ""
+notes = '''Not in L68; briefs/l68.md §2.3: with m cuts the exterior comparison gives the converse inclusion for arcs shorter than 1 - 13/m, so a list of models with growing m covers every length below 1.
+The proof of moving-vacuum-data-exists with 18 replaced by m. The radius 1/128 of that module does not work for large m (it fails at m = 64), hence 1/(8m). It lies in the domain (0, 1/128] of two-copy-family since m ≥ 18.
+The equidistant cuts and the radius are part of the statement, because the count of the labels in tranche J uses them. In Lean the general proof is a part of moving-vacuum-data-exists, whose statement does not change.'''
+
+[[input]]
+kind = "module"
+name = "base"
+ref = "two-copy-base.base"
+type = '''exists_twoCopyTransition'''
+
+[[input]]
+kind = "module"
+name = "family"
+ref = "two-copy-family.family"
+type = '''exists_twoCopyTransition_family'''
+
+[[input]]
+kind = "module"
+name = "absorb_family"
+ref = "transition-gate-rules.absorb_family"
+type = '''CircleNet.HasSpatialSplit.exists_absorb_family'''
+
+[[input]]
+kind = "module"
+name = "pasted"
+ref = "pasted-representation.exists"
+type = '''CircleNet.exists_isPasted'''
+
+[[input]]
+kind = "module"
+name = "vacuum_three"
+ref = "reference-vacuum-copy.vacuum_three"
+type = '''CircleNet.IsPasted.exists_vacuum_isometry'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''CircleNet.IsStronglyAdditive.isInnerContinuous'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-radius"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "exists"
+type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual)
+    (hrigid : A.HasLocalRigidity) (hsplit : A.HasSpatialSplit)
+    (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) (hU : LocalImplementers A circleDiffeoGroup U)
+    (hUc : IsProjectivelyContinuous U)
+    (R : ℝ → unitary (H →L[ℂ] H)) (hR : A.IsRotationCovariant R) {m : ℕ} (hm : Even m) (h18 : 18 ≤ m) :
+    ∃ D : MovingVacuumData A R, D.m = m ∧ D.q = m ∧ (∀ i, D.ξ i = (i.val : ℝ) / m) ∧
+      ∀ i, D.r i = 1 / (8 * m)'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ that is strongly additive \dref{circle-net-strongly-additive}, Haag dual \dref{circle-net-haag-dual}, locally rigid on the line \dref{circle-net-local-rigidity} and spatially split \dref{circle-net-spatial-split}. Let $U$ be local implementers of the circle diffeomorphisms for $A$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, projectively continuous \dref{circle-net-projective-continuity}, and $R$ a rotation group of $A$ \dref{circle-net-rotations}. Let $M\ge18$ be an even natural number. Then there are data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data} with $m=q=M$, the reference cuts $\xi_i=i/M$ and the reference radii $r_i=1/(8M)$, $0\le i<M$.'''
+lean = "CftAnyons.CircleNet.exists_movingVacuumData_of_even"
