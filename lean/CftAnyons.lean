@@ -611,6 +611,7 @@ import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 import CftAnyons.Results.Nets.ShortArcExtension.Line
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
+import CftAnyons.Results.Nets.SpreadIsometry
 import CftAnyons.Results.Nets.AlphabetChart
 import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.LocalGateApproximation
