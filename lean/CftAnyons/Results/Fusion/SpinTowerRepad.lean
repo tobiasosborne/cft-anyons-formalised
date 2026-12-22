@@ -6,17 +6,24 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.BinWords
+public import CftAnyons.Defs.FiniteSpinTower
+import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.OperatorExponential
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-public import CftAnyons.Defs.FiniteSpinTower
+import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
-/-! # A finite spin tower with prescribed padding and first stage -/
+/-!
+# A finite spin tower with prescribed padding and first stage
+
+The energy operators of a finite spin tower act on the code space through the Hamiltonian and are a
+number on its complement. That number can be raised at will, and the first stage can be dropped, so
+every net with a finite spin tower has one with at least two bins and a quadratic energy off the
+code.
+-/
 
 @[expose] public section
 
 noncomputable section
-
-universe v u
 
 open ContinuousLinearMap Filter Topology
 open scoped ComplexOrder InnerProductSpace
@@ -27,8 +34,8 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 
 /-- The projections of a finite spin tower increase. -/
 private theorem FiniteSpinTower.P_comp_P_of_le {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) {k l : ℕ} (h : k ≤ l) : T.P l ∘L T.P k = T.P k :=
-    by
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) {k l : ℕ} (h : k ≤ l) :
+    T.P l ∘L T.P k = T.P k := by
   induction l, h using Nat.le_induction with
   | base => exact (T.isStarProjection k).isIdempotentElem
   | succ l h ih =>
@@ -36,7 +43,8 @@ private theorem FiniteSpinTower.P_comp_P_of_le {A : CircleNet H} {Rot : ℝ → 
       _ = (T.P (l + 1) ∘L T.P l) ∘L T.P k := rfl
       _ = T.P k := by rw [T.P_succ_comp, ih]
 
-/-- The encodings of a finite spin tower are partial isometries. -/
+/-- The encodings of a finite spin tower are partial isometries.
+`module: spin-tower-repad.partial` -/
 theorem FiniteSpinTower.T_comp_P {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
     {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : T.T k ∘L T.P k = T.T k := by
   have hP : T.P k ∘L T.P k = T.P k := (T.isStarProjection k).isIdempotentElem
@@ -61,8 +69,8 @@ private theorem FiniteSpinTower.c_nonneg {A : CircleNet H} {Rot : ℝ → unitar
   simpa using h1
 
 private theorem norm_le_of_le_smul_one {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] {K : E →L[ℂ] E} {c : ℝ} (hc : 0 ≤ c) (h0 : 0 ≤ K) (h : K ≤ (c : ℂ) • 1) : ‖K‖
-    ≤ c := by
+    [CompleteSpace E] {K : E →L[ℂ] E} {c : ℝ} (hc : 0 ≤ c) (h0 : 0 ≤ K) (h : K ≤ (c : ℂ) • 1) :
+    ‖K‖ ≤ c := by
   refine (CStarAlgebra.norm_le_iff_le_algebraMap K hc h0).2 (h.trans_eq ?_)
   ext1 x
   exact (RCLike.real_smul_eq_coe_smul (K := ℂ) c x).symm
@@ -73,6 +81,8 @@ theorem FiniteSpinTower.norm_K_le {A : CircleNet H} {Rot : ℝ → unitary (H �
     {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : ‖T.K k‖ ≤ T.c k :=
   norm_le_of_le_smul_one (T.c_nonneg k) (T.K_nonneg k) (T.K_le k)
 
+/-- The range projection `Q` of the encoding commutes with the energy operator and the bin shift,
+and the energy is the complementary energy off the code. `module: spin-tower-repad.energy` -/
 theorem FiniteSpinTower.energy_facts {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
     {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) :
     let Q := T.T k ∘L adjoint (T.T k)
@@ -94,8 +104,8 @@ theorem FiniteSpinTower.energy_facts {A : CircleNet H} {Rot : ℝ → unitary (H
   let B := T.T k ∘L (X ^ (1 : ℝ)) ∘L adjoint (T.T k)
   have hE : E = B + (Real.exp (-T.c k) : ℂ) • (1 - Q) := by
     have h := T.exp_neg_K k 1 zero_le_one
-    have e : (-((1 : ℝ) : ℂ)) • T.K k = -T.K k := by rw [Complex.ofReal_one]; exact neg_one_smul ℂ
-        (T.K k)
+    have e : (-((1 : ℝ) : ℂ)) • T.K k = -T.K k := by
+      rw [Complex.ofReal_one]; exact neg_one_smul ℂ (T.K k)
     rwa [e, one_mul] at h
   have hQB : Q ∘L B = B := by
     change Q ∘L (T.T k ∘L _) = _
@@ -113,15 +123,14 @@ theorem FiniteSpinTower.energy_facts {A : CircleNet H} {Rot : ℝ → unitary (H
     simp
   have hEQ' : E * (1 - Q) = (1 - Q) * algebraMap ℝ _ (Real.exp (-T.c k)) := by
     rw [hE, add_mul, mul_sub, hBQ', smul_mul_assoc, (IsIdempotentElem.one_sub hQQ').eq,
-        ← Algebra.commutes,
-      Algebra.algebraMap_eq_smul_one, smul_mul_assoc]
+      ← Algebra.commutes, Algebra.algebraMap_eq_smul_one, smul_mul_assoc]
     rw [mul_one, sub_self, zero_add, one_mul]
     ext1 x
     simp only [smul_apply]
     exact (RCLike.real_smul_eq_coe_smul (K := ℂ) _ _).symm
-  have hlog2 : cfc Real.log (algebraMap ℝ (SpinWords (T.n k) (T.d k) →L[ℂ] SpinWords (T.n k)
-      (T.d k))
-      (Real.exp (-T.c k))) = algebraMap ℝ _ (-T.c k) := by
+  have hlog2 : cfc Real.log (algebraMap ℝ
+      (SpinWords (T.n k) (T.d k) →L[ℂ] SpinWords (T.n k) (T.d k)) (Real.exp (-T.c k))) =
+      algebraMap ℝ _ (-T.c k) := by
     rw [cfc_algebraMap, Real.log_exp]
   refine ⟨⟨hQQ, hQs⟩, hQT, ?_, ?_, ?_⟩
   · have := cfc_real_comp_of_comp_eq hEs hEs hEQ Real.log
@@ -144,8 +153,8 @@ theorem FiniteSpinTower.energy_facts {A : CircleNet H} {Rot : ℝ → unitary (H
       calc _ = adjoint (T.shift k) ∘L (T.T k ∘L (Rot (1 / T.n k) : H →L[ℂ] H)) ∘L
             adjoint (Rot (1 / T.n k) : H →L[ℂ] H) := by
             rw [ContinuousLinearMap.comp_assoc, hu]; rfl
-        _ = (adjoint (T.shift k) ∘L T.shift k) ∘L T.T k ∘L adjoint (Rot (1 / T.n k) : H →L[ℂ] H) :=
-            by
+        _ = (adjoint (T.shift k) ∘L T.shift k) ∘L T.T k ∘L
+            adjoint (Rot (1 / T.n k) : H →L[ℂ] H) := by
             rw [← h1]; rfl
         _ = _ := by rw [hs]; rfl
     have h3 : adjoint (T.T k) ∘L T.shift k =
@@ -166,8 +175,8 @@ theorem FiniteSpinTower.exists_repad {A : CircleNet H} {Rot : ℝ → unitary (H
   have hf (k : ℕ) := T.energy_facts k
   have h1Q (k : ℕ) : IsStarProjection (1 - Q k) := (hf k).1.one_sub
   have hdc (k : ℕ) : (0 : ℂ) ≤ ((c' k - T.c k : ℝ) : ℂ) := by exact_mod_cast sub_nonneg.2 (hc k)
-  have hexpQ (k : ℕ) (z : ℂ) : NormedSpace.exp (z • K' k) ∘L Q k = Q k ∘L NormedSpace.exp
-      (z • T.K k) := by
+  have hexpQ (k : ℕ) (z : ℂ) :
+      NormedSpace.exp (z • K' k) ∘L Q k = Q k ∘L NormedSpace.exp (z • T.K k) := by
     apply exp_comp_eq_comp_exp
     have h : K' k ∘L Q k = Q k ∘L T.K k := by
       have h0 : (1 - Q k) ∘L Q k = 0 := by

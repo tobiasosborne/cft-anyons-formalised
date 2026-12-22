@@ -9,7 +9,13 @@ public import CftAnyons.Defs.NeutralRing
 public import CftAnyons.Defs.StageAlgebra
 public import CftAnyons.Defs.StageComparison
 
-/-! # The observable tower of stage algebras -/
+/-!
+# The observable tower of stage algebras
+
+A stage tower of neutral rings carries the tower of the stage algebras. Each algebra acts by its
+projection to the unit puncture, and injective connecting maps that intertwine these actions with
+the isometries of the tower are given.
+-/
 
 @[expose] public section
 

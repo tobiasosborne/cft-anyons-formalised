@@ -13,7 +13,14 @@ public import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Results.Fusion.LatticeArcs
 import CftAnyons.Results.Fusion.StageAlgebra
 
-/-! # Later stages stay in a slightly larger arc -/
+/-!
+# Later stages stay in a slightly larger arc
+
+A refinement step enlarges a run of whole groups by a bounded number of groups of the next stage.
+The group count doubles at every step, so the enlargements of all later stages add up to a multiple
+of one cell. Hence an observable of an arc `I` stays in the algebra of every arc `J` that contains
+the closure of `I`, from some stage on and at all later stages.
+-/
 
 @[expose] public section
 
@@ -26,8 +33,6 @@ open ContinuousLinearMap Filter Set Topology
 open scoped BigOperators DaggerCategory InnerProductSpace
 
 namespace CategoryTheory.Center
-
-open CftAnyons.UnitChart
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
@@ -45,8 +50,7 @@ theorem exists_latticeCollar (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n
       ∀ a ∈ stageArc Y Y' hold (((s i : ℤ) * j : ℤ) : ZMod (n i * s i)),
         α i a ∈ stageArc Y Y' (Nat.add_sub_of_le hL.le)
           (((s (i + 1) : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) :
-            ZMod (n (i + 1) * s (i + 1))))
-    {I J : ProperArc} (hIJ : I.CompactlyInside J) :
+            ZMod (n (i + 1) * s (i + 1)))) {I J : ProperArc} (hIJ : I.CompactlyInside J) :
     ∃ k₀, ∀ k ≥ k₀, ∀ x : ∀ l, StageAlgebra C Y (n l * s l), x k ∈ latticeArc Y Y' (n k * s k) I →
       (∀ l ≥ k, x (l + 1) = α l (x l)) → ∀ l ≥ k, x l ∈ latticeArc Y Y' (n l * s l) J := by
   obtain ⟨a, a', b', b, haa', hab', hbb', hba, hI, hJ⟩ := hIJ.exists_turns
@@ -56,8 +60,8 @@ theorem exists_latticeCollar (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n
     | zero => exact NeZero.pos (n 0)
     | succ k ih => rw [hn, pow_succ]; omega
   -- the group count beats the rounding and the collars of all later stages
-  obtain ⟨k₀, hk₀⟩ : ∃ k₀, ∀ k ≥ k₀, a < a' - (1 + d) / (n k : ℝ) ∧ b' + (1 + d) / (n k : ℝ) < b :=
-      by
+  obtain ⟨k₀, hk₀⟩ : ∃ k₀, ∀ k ≥ k₀,
+      a < a' - (1 + d) / (n k : ℝ) ∧ b' + (1 + d) / (n k : ℝ) < b := by
     have ht : Tendsto (fun k ↦ (1 + d) / (n k : ℝ)) atTop (𝓝 0) := by
       have h1 : Tendsto n atTop atTop :=
         tendsto_atTop_mono (fun k ↦ (Nat.lt_two_pow_self (n := k)).le.trans (hpow k)) tendsto_id
@@ -108,8 +112,8 @@ theorem exists_latticeCollar (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n
     have h6 : K < n l := by exact_mod_cast (div_lt_one (hnpos l)).1 h5
     rw [mul_comm (n l)]
     exact Nat.mul_lt_mul_of_pos_left h6 (NeZero.pos (s l))
-  have key : ∀ l ≥ k, ∃ (p : ℤ) (K : ℕ) (_ : 0 < K) (h : s l * K + (n l * s l - s l * K) =
-      n l * s l),
+  have key : ∀ l ≥ k, ∃ (p : ℤ) (K : ℕ) (_ : 0 < K)
+      (h : s l * K + (n l * s l - s l * K) = n l * s l),
       ((p : ℝ) - d) / n l = A ∧ ((p : ℝ) + K + d) / n l = B ∧
       x l ∈ stageArc Y Y' h (((s l : ℤ) * p : ℤ) : ZMod (n l * s l)) := by
     intro l hl

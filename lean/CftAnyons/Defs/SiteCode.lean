@@ -15,7 +15,13 @@ public import CftAnyons.Defs.RingClock
 public import CftAnyons.Defs.RingSpace
 public import CftAnyons.Defs.TensorPower
 
-/-! # Regrouping of blocks to sites, and the code of the comparison maps -/
+/-!
+# Regrouping of blocks to sites, and the code of the comparison maps
+
+The clock of L41 lives on a ring of blocks of `m` sites, the stage algebras on the ring of sites.
+The regrouping identifies the two ring spaces. The site code is the comparison map of the clock on
+the ring of sites, written as a group code.
+-/
 
 @[expose] public section
 

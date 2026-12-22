@@ -24,7 +24,14 @@ import CftAnyons.Results.Fusion.LatticeCollars
 import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.SpinTowerRepad
 
-/-! # The stage tower with its local observables -/
+/-!
+# The stage tower with its local observables
+
+The site codes carry the refinement circuits of a finite spin tower to isometries of the neutral
+rings. These make a stage tower whose comparison maps are the encodings of the net followed by the
+site codes. The stage algebras embed in each other along the tower, and the lattice arc algebras are
+its local observables.
+-/
 
 @[expose] public section
 
@@ -122,8 +129,8 @@ theorem exists_latticeStageTower (D D' : (Center.isUnitary C).FullSubcategory)
         ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (R k * m k)) I := by
   have hR0 (k) : 0 < R k := NeZero.pos (R k)
   have step (k : ℕ) := stageStep D D' hD i hi (T.n_succ k) (t := R k * m k)
-    (s := R (k + 1) * m (k + 1)) (by linarith [hm k, mul_comm (R k) (m k), mul_comm (R (k + 1))
-    (m (k + 1))])
+    (s := R (k + 1) * m (k + 1)) (by
+      linarith [hm k, mul_comm (R k) (m k), mul_comm (R (k + 1)) (m (k + 1))])
     (hR0 k) (hR0 (k + 1)) ((hR k).mul_left 2) (isUnitCopies_groupCopies (hR0 k) (hb k))
     (isUnitCopies_groupCopies (hR0 (k + 1)) (hb (k + 1))) (T.circuit k)
   choose V α hinj hπ hC hcollar using step
@@ -133,8 +140,7 @@ theorem exists_latticeStageTower (D D' : (Center.isUnitary C).FullSubcategory)
     fun k I J h ↦ latticeArc_mono _ _ _ h, fun k I J h x hx y hy ↦ latticeArc_commute _ _ _ h hx hy,
     fun I J hIJ ↦ ?_⟩, fun _ _ ↦ rfl⟩
   obtain ⟨k₀, h⟩ := exists_latticeCollar D.obj.1 D'.obj.1 (n := T.n) (s := fun k ↦ R k * m k)
-      T.n_succ
-    T.depth T.width α hcollar hIJ
+    T.n_succ T.depth T.width α hcollar hIJ
   refine eventually_atTop.2 ⟨k₀, fun k hk l hkl a ha ↦ ?_⟩
   let O := stageObservables S α hinj hπ
   let x (l : ℕ) : StageAlgebra C D.obj.1 (T.n l * (R l * m l)) :=

@@ -24,7 +24,14 @@ import CftAnyons.Results.Fusion.GroupWords
 import CftAnyons.Results.Fusion.MarkWave
 import CftAnyons.Results.Fusion.RingOfBlocks
 
-/-! # The comparison map of the clock is a group code -/
+/-!
+# The comparison map of the clock is a group code
+
+The clock of L41 runs on a ring of `n R` blocks of `m` sites. The regrouping to the ring of sites is
+unitary and carries a rotation by one block to a rotation by `m` sites. It carries the comparison
+map of the clock to the group code of the regrouped group copies with the uniform mark wave, which
+is an isometry.
+-/
 
 @[expose] public section
 
@@ -43,16 +50,17 @@ open CftAnyons.UnitChart
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
+/-- The regrouping acts by composition. `module: clock-group-code.apply` -/
 theorem siteRegroup_apply (z : Center C) (a' : C) [ExactPairing z.1 a'] (Y : C) (m N : ℕ) {M : ℕ}
     (h : N * m = M) (f : z.1 ⟶ tensorPow (tensorPow Y m) N) :
     siteRegroup z a' Y m N h f =
-      (f ≫ (blockPowerIso Y m N).hom ≫ eqToHom (congrArg (tensorPow Y) h) : z.1 ⟶ tensorPow Y M) :=
-      rfl
+      (f ≫ (blockPowerIso Y m N).hom ≫ eqToHom (congrArg (tensorPow Y) h) :
+        z.1 ⟶ tensorPow Y M) :=
+  rfl
 
-/-- The regrouping is unitary. `module: site-spin-lift.regroup` -/
+/-- The regrouping is unitary. `module: clock-group-code.regroup` -/
 theorem siteRegroup_unitary (z : Center C) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
-    (Y : C)
-    (m N : ℕ) {M : ℕ} (h : N * m = M) :
+    (Y : C) (m N : ℕ) {M : ℕ} (h : N * m = M) :
     adjoint (siteRegroup z a' Y m N h) ∘L siteRegroup z a' Y m N h = 1 ∧
       siteRegroup z a' Y m N h ∘L adjoint (siteRegroup z a' Y m N h) = 1 := by
   subst h
@@ -69,23 +77,24 @@ theorem siteRegroup_unitary (z : Center C) (a' : C) [ExactPairing z.1 a'] [IsSta
   · ext1 x
     simp [LinearIsometryEquiv.adjoint_eq_symm]
 
-/-- One rotation of the ring of blocks is `m` rotations of the ring of sites. -/
+/-- One rotation of the ring of blocks is `m` rotations of the ring of sites.
+`module: clock-group-code.rotation` -/
 theorem siteRotation_comp_siteRegroup (z : Center C) (hz : z.2.IsUnitary) (a' : C)
     [ExactPairing z.1 a']
     [IsStandard z.1 a'] (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (m N : ℕ) {M : ℕ}
     (e : N * m = M) :
     letI := tensorPowExactPairing Y Y' m
     (ringOp a' (ringRotation z Y Y' M).toLinearMap ^ m) ∘L siteRegroup z a' Y m N e =
-      siteRegroup z a' Y m N e ∘L ringOp a' (ringRotation z (tensorPow Y m) (dualPow Y' m)
-          N).toLinearMap := by
+      siteRegroup z a' Y m N e ∘L
+        ringOp a' (ringRotation z (tensorPow Y m) (dualPow Y' m) N).toLinearMap := by
   subst e
   have h3 (g : z.1 ⟶ tensorPow (tensorPow Y m) N) :
       siteRegroup z a' Y m N rfl g = (g ≫ (blockPowerIso Y m N).hom : z.1 ⟶ tensorPow Y (N * m)) :=
     (siteRegroup_apply _ _ Y m N rfl g).trans (by rw [eqToHom_refl, Category.comp_id])
   rw [← ringOp_toLinearMap_pow]
   ext1 f
-  exact (congrArg _ (h3 f)).trans ((ringRotation_comp_blockPowerIso z hz Y Y' m N f).symm.trans
-      (h3 _).symm)
+  exact (congrArg _ (h3 f)).trans
+    ((ringRotation_comp_blockPowerIso z hz Y Y' m N f).symm.trans (h3 _).symm)
 
 /-- The regrouped group copies are orthonormal copies of the unit.
 `module: clock-group-code.copies` -/
@@ -105,7 +114,7 @@ theorem isUnitCopies_groupCopies {C : Type u} [Category.{v} C] [Preadditive C] [
 
 /-- The comparison map of the clock, regrouped from `n * R` blocks of `b₀` sites to `n` groups of
 `R * b₀` sites, is the group code of the regrouped group copies with the uniform mark wave.
-`module: clock-group-code.comparison` -/
+`module: clock-group-code.words` -/
 theorem idleComparison_comp_blockPowerIso {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
     (Y : C) {n R d b₀ : ℕ} [NeZero n] (hR : 0 < R)
@@ -129,7 +138,7 @@ theorem idleComparison_comp_blockPowerIso {C : Type u} [Category.{v} C] [Preaddi
       rw [← unitWord_id_comp (groupCopies b), ← unitWord_id_comp (unitWord b R)]
       rfl
     have h2 (p) : groupCopies b p = unitWord id R (fun i ↦ b (ℓ p i)) :=
-        (unitWord_id_comp b R _).symm
+      (unitWord_id_comp b R _).symm
     rw [h1, unitWord_unitWord_comp_blockPowerIso, ← unitWord_id_comp b,
       ← unitWord_id_comp (fun p ↦ groupCopies b p ≫ (blockPowerIso Y b₀ R).hom)]
     simp only [h2]
@@ -146,14 +155,16 @@ theorem idleComparison_comp_blockPowerIso {C : Type u} [Category.{v} C] [Preaddi
     refine Eq.trans hgroups ?_
     exact RCLike.real_smul_eq_coe_smul (K := ℂ) (E := RingSpace (𝟙_ (Center C)) (𝟙_ C)
       (tensorPow Y b₀) (n * R)) c vec
-  refine (congrArg (· ≫ (blockPowerIso Y b₀ (n * R)).hom ≫ eqToHom (by rw [Nat.mul_assoc]))
-      h).trans ?_
+  refine (congrArg
+    (· ≫ (blockPowerIso Y b₀ (n * R)).hom ≫ eqToHom (by rw [Nat.mul_assoc])) h).trans ?_
   change ((c : ℂ) • vec) ≫ _ = _
   rw [Linear.smul_comp, Preadditive.sum_comp]
   refine congrArg ((c : ℂ) • ·) (Finset.sum_congr rfl fun a _ ↦ ?_)
   rw [Preadditive.sum_comp]
   exact Finset.sum_congr rfl fun i _ ↦ key _
 
+/-- The regrouping carries the comparison map of the clock to the site code.
+`module: clock-group-code.comparison` -/
 theorem siteRegroup_comp_idleComparison (Y : C) {n R m d : ℕ} [NeZero n] (hR : 0 < R)
     {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b) :
     letI : ExactPairing (𝟙_ (Center C)).1 (𝟙_ C) := exactPairingUnit
@@ -163,7 +174,7 @@ theorem siteRegroup_comp_idleComparison (Y : C) {n R m d : ℕ} [NeZero n] (hR :
   refine wordBasis_ext (b := spinWordBasis n d) fun w ↦ ?_
   exact idleComparison_comp_blockPowerIso Y hR hb w
 
-/-- `module: clock-group-code.isometry` -/
+/-- The site code is an isometry. `module: clock-group-code.isometry` -/
 theorem siteCode_isometry {Y : C} {n R m d : ℕ} [NeZero n] (hR : 0 < R)
     {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b) :
     adjoint (siteCode b) ∘L siteCode b = 1 :=

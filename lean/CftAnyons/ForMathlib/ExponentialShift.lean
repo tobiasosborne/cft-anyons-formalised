@@ -8,26 +8,29 @@ module
 public import CftAnyons.ForMathlib.CfcIntertwining
 public import CftAnyons.ForMathlib.OperatorExponential
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
-/-! # Exponentials of shifted operators and transport by isometries -/
+/-!
+# Exponentials of shifted operators and transport by isometries
+
+A sequence of elements of C⋆-algebras whose heats are almost contractive becomes contractive after
+energy shifts that tend to zero. The remaining lemmas compute the exponential of a shifted operator,
+carry it through a representation, and move an evolution estimate along an isometry.
+-/
 
 @[expose] public section
 
 noncomputable section
 
-universe v u
-
-open ContinuousLinearMap Filter Topology
+open ContinuousLinearMap Filter Set Topology
 open scoped ComplexOrder InnerProductSpace
 
 namespace CftAnyons
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
+/-- The norm of an exponential is at most the exponential of the norm. -/
 theorem norm_exp_le_exp_norm {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℂ 𝔸] [CompleteSpace 𝔸]
-    [NormOneClass 𝔸]
-    (x : 𝔸) : ‖NormedSpace.exp x‖ ≤ Real.exp ‖x‖ := by
+    [NormOneClass 𝔸] (x : 𝔸) : ‖NormedSpace.exp x‖ ≤ Real.exp ‖x‖ := by
   rw [NormedSpace.exp_eq_tsum (𝕂 := ℂ), Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum (𝕂 := ℝ)]
   have hs := NormedSpace.expSeries_summable' (𝕂 := ℝ) ‖x‖
   refine tsum_of_norm_bounded hs.hasSum fun n ↦ ?_
@@ -93,20 +96,22 @@ theorem exp_heat_facts {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ
   have hv : v * NormedSpace.exp S = 1 := by rw [← hu]; exact u.inv_mul
   exact Function.LeftInverse.injective (g := v) fun x ↦ DFunLike.congr_fun hv x
 
+/-- The real and the complex scalar multiple of an operator have the same exponential. -/
 theorem exp_real_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     (K : E →L[ℂ] E) (t : ℝ) : NormedSpace.exp (-t • K) = NormedSpace.exp (-(t : ℂ) • K) := by
   refine congrArg NormedSpace.exp ?_
   ext1 x
   exact (RCLike.real_smul_eq_coe_smul (K := ℂ) (-t) (K x)).trans (by push_cast; rfl)
 
+/-- The heat of a shifted operator is the heat of the operator times a number. -/
 theorem exp_shift {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     (S : E →L[ℂ] E) (t δ : ℝ) : NormedSpace.exp ((-t : ℂ) • (S + (δ : ℂ) • (1 : E →L[ℂ] E))) =
       ((Real.exp (-t * δ) : ℝ) : ℂ) • NormedSpace.exp (-t • S) := by
   let _ : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
   have hc : Commute ((-t : ℂ) • S) (((-t * δ : ℝ) : ℂ) • (1 : E →L[ℂ] E)) :=
-      (Commute.one_right _).smul_right _
-  have e1 : (-t : ℂ) • (S + (δ : ℂ) • (1 : E →L[ℂ] E)) = (-t : ℂ) • S + ((-t * δ : ℝ) : ℂ) •
-      (1 : E →L[ℂ] E) := by
+    (Commute.one_right _).smul_right _
+  have e1 : (-t : ℂ) • (S + (δ : ℂ) • (1 : E →L[ℂ] E)) =
+      (-t : ℂ) • S + ((-t * δ : ℝ) : ℂ) • (1 : E →L[ℂ] E) := by
     rw [smul_add, smul_smul]; push_cast; rfl
   have e2 : NormedSpace.exp (((-t * δ : ℝ) : ℂ) • (1 : E →L[ℂ] E)) =
       ((Real.exp (-t * δ) : ℝ) : ℂ) • (1 : E →L[ℂ] E) := by
@@ -123,13 +128,14 @@ theorem map_exp_shift {𝔄 E : Type*} [CStarAlgebra 𝔄] [NormedAddCommGroup E
   let _ : NormedAlgebra ℚ 𝔄 := .restrictScalars ℚ ℂ _
   let _ : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
   have hb (x : 𝔄) : ‖φ x‖ ≤ ‖x‖ := NonUnitalStarAlgHom.norm_apply_le φ x
-  have hc : Continuous φ := AddMonoidHomClass.continuous_of_bound φ 1 fun x ↦ (hb x).trans_eq
-      (one_mul _).symm
+  have hc : Continuous φ :=
+    AddMonoidHomClass.continuous_of_bound φ 1 fun x ↦ (hb x).trans_eq (one_mul _).symm
   have h := NormedSpace.map_exp φ hc ((-t : ℂ) • (S + (δ : ℂ) • (1 : 𝔄)))
   rw [map_smul, map_add, map_smul, map_one] at h
   rw [← h]
   exact hb _
 
+/-- A contractive heat of a shifted element bounds the heat of the element. -/
 theorem norm_exp_le_of_shift {𝔄 : Type*} [CStarAlgebra 𝔄] (a : 𝔄) {δ t : ℝ}
     (h : ‖NormedSpace.exp ((-t : ℂ) • (a + (δ : ℂ) • (1 : 𝔄)))‖ ≤ 1) :
     ‖NormedSpace.exp ((-t : ℂ) • a)‖ ≤ Real.exp (t * δ) := by
@@ -140,15 +146,15 @@ theorem norm_exp_le_of_shift {𝔄 : Type*} [CStarAlgebra 𝔄] (a : 𝔄) {δ t
     rw [smul_add, smul_smul, add_assoc, ← add_smul]
     push_cast
     simp
-  have e2 : NormedSpace.exp (((t * δ : ℝ) : ℂ) • (1 : 𝔄)) = ((Real.exp (t * δ) : ℝ) : ℂ) • (1 : 𝔄)
-      := by
+  have e2 : NormedSpace.exp (((t * δ : ℝ) : ℂ) • (1 : 𝔄)) =
+      ((Real.exp (t * δ) : ℝ) : ℂ) • (1 : 𝔄) := by
     rw [← Algebra.algebraMap_eq_smul_one, ← Algebra.algebraMap_eq_smul_one,
       ← NormedSpace.algebraMap_exp_comm, ← Complex.exp_eq_exp_ℂ, Complex.ofReal_exp]
   rw [e1, NormedSpace.exp_add_of_commute hc, e2, mul_smul_comm, mul_one, norm_smul,
-      Complex.norm_real,
-    Real.norm_of_nonneg (Real.exp_pos _).le]
+    Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
   exact mul_le_of_le_one_right (Real.exp_pos _).le h
 
+/-- An operator that intertwines two operators intertwines their powers. -/
 theorem pow_comp_of_comp_eq {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] {W : E →L[ℂ] F} {A : E →L[ℂ] E} {B : F →L[ℂ] F}
     (h : B ∘L W = W ∘L A) (n : ℕ) : (B ^ n) ∘L W = W ∘L (A ^ n) := by
@@ -177,9 +183,8 @@ theorem norm_evolution_transport {E F K H : Type*} [NormedAddCommGroup E] [Inner
   have hkey : NormedSpace.exp (z • B) ∘L ((W ∘L D) ∘L T) - ((W ∘L D) ∘L T) ∘L V =
       W ∘L (NormedSpace.exp (z • A) ∘L D - D ∘L NormedSpace.exp (z • Z)) ∘L T := by
     have h2 : ((W ∘L D) ∘L T) ∘L V = (W ∘L D) ∘L NormedSpace.exp (z • Z) ∘L T := by rw [hV]; rfl
-    have h3 : NormedSpace.exp (z • B) ∘L ((W ∘L D) ∘L T) = (W ∘L NormedSpace.exp (z • A)) ∘L D ∘L
-        T := by
-      rw [← he]; rfl
+    have h3 : NormedSpace.exp (z • B) ∘L ((W ∘L D) ∘L T) =
+        (W ∘L NormedSpace.exp (z • A)) ∘L D ∘L T := by rw [← he]; rfl
     rw [h2, h3, ContinuousLinearMap.sub_comp, ContinuousLinearMap.comp_sub]
     rfl
   rw [hkey]
