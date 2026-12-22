@@ -2,14 +2,15 @@ id = "spatial-split-from-split-property"
 title = "The split property of a net on the circle is spatial"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "4c5c0abb53b513a70b46b76b0cc43265773afd6f03b1220aa6eb8252295581d2"
 rows = ["L94"]
 source_files = ["research/uniform-inverse.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.SpatialSplit"
 prover = "Claude Opus 5.6 (orchestrator)"
-reviewer = ""
-notes = '''The first bridge of the star (modules/uniform-inverse/bridges.md): the field split of rational-vacuum-net follows from the hypothesis that L94 §1 makes, the split property with intermediate type I factors. L94 and L38 §1 say "spatial by standard form", which needs a cyclic separating vacuum and Haagerup's theorem. The proof here is another one and elementary: it uses the isometries of split-arc-algebras to absorb the multiplicity, and no modular theory, no type III, no vacuum property. Main holds for the time-zero net of a full theory as well. chiral: the split property is not assumed but comes from the literature truth trace-class-implies-split, which stays a visible hypothesis hDLR, stated for all nets on H and only in the special case of the truth that is used: Y = e^{-L₀}, with a unique fixed direction. That LocalMobiusNet with this Y satisfies the axioms of the source was read by the orchestrator (D'Antoni, Longo and Rădulescu §2, p. 3; that the vacuum is separating is automatic for local nets, their footnote 2). In chiral, strong additivity and Haag duality could be derived or avoided; they are fields of rational-vacuum-net anyway. The case of scalar arc algebras is the trivial net: Haag duality makes H one-dimensional.'''
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''The first bridge of the star (modules/uniform-inverse/bridges.md): the field split of rational-vacuum-net follows from the hypothesis that L94 §1 makes, the split property with intermediate type I factors. L94 and L38 §1 say "spatial by standard form", which needs a cyclic separating vacuum and Haagerup's theorem. The proof here is another one and elementary: it uses the isometries of split-arc-algebras to absorb the multiplicity, and no modular theory, no type III, no vacuum property. Main holds for the time-zero net of a full theory as well. chiral: the split property is not assumed but comes from the literature truth trace-class-implies-split, which stays a visible hypothesis hDLR, stated for all nets on H and only in the special case of the truth that is used: Y = e^{-L₀}, with a unique fixed direction. That LocalMobiusNet with this Y satisfies the axioms of the source was read by the orchestrator (D'Antoni, Longo and Rădulescu §2, p. 3; that the vacuum is separating is automatic for local nets, their footnote 2). The truth needs an irreducible net; without that it fails for the constant net of the diagonal matrices on ℂ² (review-1). In hDLR the clause NetDynamics gives it, because the fixed vectors of Y are the multiples of the vacuum (step ⟨1⟩10, repaired after the review; types unchanged). In chiral, strong additivity and Haag duality could be derived or avoided; they are fields of rational-vacuum-net anyway. The case of scalar arc algebras is the trivial net: Haag duality makes H one-dimensional.'''
 
 [[input]]
 kind = "module"
@@ -138,5 +139,5 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     (hU : ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t)
     (hadd : A.toCircleNet.IsStronglyAdditive) (hHD : A.toCircleNet.IsHaagDual) :
     A.toCircleNet.HasSpatialSplit'''
-statement = '''Assume \tref{trace-class-implies-split} for the local M\"obius covariant nets on the Hilbert space $H$. Let $A$ be a local M\"obius covariant net \dref{local-mobius-net} on $H$ whose underlying net \dref{local-mobius-net-to-circle-net} is strongly additive and Haag dual. Let $X$ be a heat for the vacuum and the rotations \dref{net-dynamics} such that the rotation by the angle $t$ is $\Ug{X}{t}$ \dref{strip-unitary} for every real $t$. Then the underlying net is spatially split.'''
+statement = '''Assume \tref{trace-class-implies-split} for those local M\"obius covariant nets on the Hilbert space $H$ that have a heat of the kind described next; their vacuum is the only invariant vector, up to multiples. Let $A$ be a local M\"obius covariant net \dref{local-mobius-net} on $H$ whose underlying net \dref{local-mobius-net-to-circle-net} is strongly additive and Haag dual. Let $X$ be a heat for the vacuum and the rotations \dref{net-dynamics} such that the rotation by the angle $t$ is $\Ug{X}{t}$ \dref{strip-unitary} for every real $t$. Then the underlying net is spatially split.'''
 lean = "CftAnyons.LocalMobiusNet.hasSpatialSplit_of_dynamics"
