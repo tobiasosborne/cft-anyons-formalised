@@ -57,6 +57,7 @@ private theorem blockOp_single [DecidableEq ι] {o s : ι} (T : G o →L[ℂ] G 
     blockOp o s T (PiLp.single 2 o x) = PiLp.single 2 s (T x) := by
   rw [blockOp_apply, PiLp.single_eq_same]
 
+omit [Fintype ι] in
 /-- A block commutes with a diagonal operator if it intertwines the two entries. -/
 private theorem commute_blockDiag_blockOp [DecidableEq ι] {T : ∀ s, G s →L[ℂ] G s} {o s : ι}
     {D : G o →L[ℂ] G s} (h : T s ∘L D = D ∘L T o) : Commute (blockDiag T) (blockOp o s D) := by
@@ -287,3 +288,262 @@ private theorem exists_intertwining_block
 end StageTower.Observables.Local
 
 end CftAnyons
+
+namespace CategoryTheory.Center
+
+section helpers
+
+variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+  [DaggerCategory C] [IsUnitaryFusionCategory C]
+  {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+  [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+  {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+  {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+  {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+  {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+  {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+
+/-- The idle letters are a part of the letters of the clock. -/
+private theorem isObjectCopies_idleLetters {n R d : ℕ} {B : C}
+    {l : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ B} (hl : IsObjectCopies l) :
+    IsObjectCopies (idleLetters P l) := by
+  constructor
+  · rintro ⟨o, _ | s⟩
+    exacts [hl.1 _, hl.1 _]
+  · rintro ⟨o, _ | s⟩ ⟨o', _ | s'⟩ h
+    · refine hl.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ h ?_
+      simpa [funext_iff] using h'
+    · exact hl.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ by simp at h'
+    · exact hl.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ by simp at h'
+    · refine hl.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ h ?_
+      simp only [Sigma.mk.injEq, ClockLetter.B0.injEq] at h'
+      obtain ⟨rfl, h'⟩ := h'
+      simpa [funext_iff] using h'
+
+private theorem tendsto_n (F : FiniteSpinTower A Rot X₀) : Tendsto F.n atTop atTop :=
+  (strictMono_nat_of_lt_succ fun k ↦ by
+    have := NeZero.pos (F.n k)
+    rw [F.n_succ]; omega).tendsto_atTop
+
+/-- For every arc there is an operator in the interval algebra that restricts to the
+representation of the net on the images of all sectors at once. -/
+private theorem SectorModel.exists_diagonalOp_mem (𝓛 : SectorModel Y Y' P F T W)
+    (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*}
+    [∀ s, NormedAddCommGroup (G s)] [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s}
+    {J : ∀ s, K s →ₗᵢ[ℂ] G s} {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (s₀ : ι) (I : ProperArc) {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) :
+    ∃ Z : ∀ s, G s →L[ℂ] G s,
+      diagonalOp Z ∈ (𝓛.loc s₀).eventualSupport (fun k ↦ sumRep fun s ↦ σ s k) I ∧
+      ∀ s, (∀ ξ, Z s (J s ξ) = J s (π s I a ξ)) ∧
+        ∀ ξ, adjoint (Z s) (J s ξ) = J s (adjoint (π s I a) ξ) := by
+  have hR k : NeZero (W.R k) := ⟨(two_pos.trans_le (W.two_le_R k)).ne'⟩
+  have hm k : NeZero (W.m k) := ⟨(W.m_pos k).ne'⟩
+  have hrep : ∀ ⦃I₀ I₁ : ProperArc⦄, I₀.CompactlyInside I₁ → ∀ b ∈ A.algebras I₀,
+      ∃ (x : ∀ k, StageAlgebra C Y (W.size k)) (C : ℝ),
+        (∀ᶠ k in atTop, x k ∈ (𝓛.loc s₀).arc k I₁) ∧ (∀ k, ‖x k‖ ≤ C) ∧
+        (∀ ξ, Tendsto (fun k ↦ sumRep (fun s ↦ σ s k) (x k) (sumIsometry J ξ)) atTop
+          (𝓝 (sumIsometry J (diagonalOp (fun s ↦ π s I₀ b) ξ)))) ∧
+        ∀ ξ, Tendsto (fun k ↦ sumRep (fun s ↦ σ s k) (star (x k)) (sumIsometry J ξ)) atTop
+          (𝓝 (sumIsometry J (diagonalOp (fun s ↦ π s I₀ (adjoint b)) ξ))) := by
+    intro I₀ I₁ hI b hb
+    obtain ⟨x, hx, hn, h⟩ := exists_sectorRepresentatives Y Y' F T hζ
+      (fun k ↦ isObjectCopies_idleLetters (W.isObjectCopies k)) hI hb
+    refine ⟨x, ‖b‖, ?_, hn, fun ξ ↦ tendsto_piLp fun s ↦ ?_, fun ξ ↦ tendsto_piLp fun s ↦ ?_⟩
+    · filter_upwards [hx] with k hk
+      rw [𝓛.arc_eq]
+      exact hk
+    · refine tendsto_apply_of_representatives (J s) (hJ s) (S := fun k ↦ σ s k (x k))
+        (fun k ↦ hσ s k (x k)) (fun k ↦ (StarAlgHom.norm_apply_le (σ s k) _).trans (hn k)) ?_
+      simp only [𝓛.Λ_eq]
+      exact (h s (ξ s)).1
+    · refine tendsto_apply_of_representatives (J s) (hJ s) (S := fun k ↦ σ s k (star (x k)))
+        (fun k ↦ hσ s k _) (fun k ↦ (StarAlgHom.norm_apply_le (σ s k) _).trans
+          ((norm_star _).trans_le (hn k))) ?_
+      simp only [𝓛.Λ_eq]
+      exact (h s (ξ s)).2
+  obtain ⟨Z, hZ, h₁, h₂⟩ := (𝓛.loc s₀).exists_eventualSupport_of_representatives hA
+    (isLocallyNormalFamily_diagonalOp hπ) (fun k ↦ sumRep fun s ↦ σ s k) (sumIsometry J) hrep I ha
+  obtain ⟨Z, rfl⟩ := (𝓛.loc s₀).exists_diagonalOp_eq σ hZ
+  classical
+  refine ⟨Z, hZ, fun s ↦ ⟨fun ξ ↦ ?_, fun ξ ↦ ?_⟩⟩
+  · have h := congrArg (fun y : PiLp 2 G ↦ y s) (DFunLike.congr_fun h₁ (PiLp.single 2 s ξ))
+    change Z s (J s (PiLp.single 2 s ξ s)) = J s (π s I a (PiLp.single 2 s ξ s)) at h
+    rwa [PiLp.single_eq_same] at h
+  · rw [diagonalOp_eq_blockDiag, blockDiag_adjoint] at h₂
+    have h := congrArg (fun y : PiLp 2 G ↦ y s) (DFunLike.congr_fun h₂ (PiLp.single 2 s ξ))
+    change adjoint (Z s) (J s (PiLp.single 2 s ξ s)) =
+      J s (π s I (star a) (PiLp.single 2 s ξ s)) at h
+    rwa [PiLp.single_eq_same, ((hπ s).rep I trivial).map_star I rfl a ha] at h
+
+/-- The cell arc of a run of groups, on the ring of sites. -/
+private theorem cellArc_groups {n s r a : ℕ} [NeZero n] [NeZero (n * s)] {j i : ℤ} (hr : 0 < r)
+    (hrn : r < n) (ha : a = r * s) (hi : i = j * s) (h0 : 0 < a) (h1 : a < n * s) :
+    cellArc (n * s) a (i : ZMod (n * s)) h0 h1 = cellArc n r (j : ZMod n) hr hrn := by
+  subst ha hi
+  exact cellArc_mul j hr hrn h0 h1
+
+/-- The operators of an exterior limit move to the rings of sites: they become operators between
+the rings at two punctures that intertwine the algebra of the arc. -/
+private theorem SectorModel.exists_transfer (𝓛 : SectorModel Y Y' P F T W)
+    (hζ : IsTwistMatching ζ spin) {o : ι} (ho : Nonempty ((ζ o).obj.obj.1 ≅ 𝟙_ C))
+    (V : K o →L[ℂ] H) (hT : ∀ k ξ, (T o).T k ξ = F.T k (V ξ)) (s : ι) {I : ProperArc}
+    {S : H →L[ℂ] K s} (hS : IsExteriorLimit (fun k ↦ spinWordBasis (F.n k) (F.d k)) F.T
+      (T s).T I S) :
+    ∃ (c : ℝ) (D : ∀ k, RingSpace (ζ o).obj.obj (ζ o).dual Y (W.size k) →L[ℂ]
+        RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k)), (∀ k, ‖D k‖ ≤ c) ∧
+      (∀ᶠ k in atTop, ∀ y ∈ (𝓛.loc o).arc k I, stagePunctureProjection (ζ s) Y _ y ∘L D k =
+        D k ∘L stagePunctureProjection (ζ o) Y _ y) ∧
+      ∀ ξ η, Tendsto (fun k ↦ ⟪(𝓛.tower s).Λ k ξ, D k ((𝓛.tower o).Λ k η)⟫_ℂ) atTop
+        (𝓝 ⟪ξ, (S ∘L V) η⟫_ℂ) := by
+  obtain ⟨O, hO, hsupp, hlim⟩ := hS
+  obtain ⟨c, N, hc, hrun⟩ := I.exists_exterior_run
+  let good (k : ℕ) (D : RingSpace (ζ o).obj.obj (ζ o).dual Y (W.size k) →L[ℂ]
+      RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k)) : Prop :=
+    (∀ y ∈ (𝓛.loc o).arc k I, stagePunctureProjection (ζ s) Y _ y ∘L D =
+        D ∘L stagePunctureProjection (ζ o) Y _ y) ∧
+      adjoint (W.code spin k s) ∘L D ∘L W.code spin k o = O k
+  have hgood : ∀ᶠ k in atTop, ∃ D, ‖D‖ ≤ 1 / c ∧ good k D := by
+    filter_upwards [hsupp, (tendsto_n F).eventually_ge_atTop N] with k ⟨j', r', hr', hrn', hI', hb⟩ hN
+    obtain ⟨j, r, hr, hrn, hcr, hsub, h, h', hI⟩ := hrun (F.n k) hN
+    have hq : 0 < W.R k * W.m k := Nat.mul_pos (two_pos.trans_le (W.two_le_R k)) (W.m_pos k)
+    have : NeZero (W.size k) := ⟨(W.size_pos k).ne'⟩
+    have hM : (F.n k - r) * (W.R k * W.m k) + W.R k * W.m k * r = W.size k := by
+      rw [mul_comm _ r, ← add_mul, Nat.sub_add_cancel hrn.le]
+    have hl : (F.n k - r) * (W.R k * W.m k) < W.size k := Nat.mul_lt_mul_of_pos_right h' hq
+    obtain ⟨D, hn, hD, hDO⟩ := exists_markTransfer Y Y' hζ (two_pos.trans_le (W.two_le_R k))
+      (isObjectCopies_idleLetters (W.isObjectCopies k)) ho s hr hrn hM j (O k)
+      (hb.mono (hsub r' j' hr' hrn' (subset_closure.trans hI')))
+    refine ⟨D, hn.trans ?_, fun y hy ↦ hD y ?_, hDO⟩
+    · have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
+      refine (mul_le_of_le_one_right (by positivity) (hO k)).trans ?_
+      rw [div_le_div_iff₀ hr0 hc]
+      linarith
+    · rw [𝓛.arc_eq] at hy
+      refine latticeArc_le_stageArc Y Y' hM _ (Nat.mul_pos h hq) hl ?_ hy
+      rw [cellArc_groups h h' rfl (mul_comm _ _)]
+      exact hI
+  have hex (k : ℕ) : ∃ D, ‖D‖ ≤ 1 / c ∧ ((∃ D, ‖D‖ ≤ 1 / c ∧ good k D) → good k D) := by
+    by_cases h : ∃ D, ‖D‖ ≤ 1 / c ∧ good k D
+    · obtain ⟨D, hD, hD'⟩ := h
+      exact ⟨D, hD, fun _ ↦ hD'⟩
+    · exact ⟨0, norm_zero.trans_le (by positivity), fun h' ↦ absurd h' h⟩
+  choose D hDn hDg using hex
+  refine ⟨1 / c, D, hDn, hgood.mono fun k hk ↦ (hDg k hk).1, fun ξ η ↦ ?_⟩
+  refine (hlim (V η) ξ).congr' (hgood.mono fun k hk ↦ ?_)
+  simp only [𝓛.Λ_eq]
+  rw [← hT, ← (hDg k hk).2]
+  exact (adjoint_inner_right (W.code spin k s) _ _)
+
+end helpers
+
+set_option linter.unusedVariables false in
+-- `hα` is part of the interface; the lower inclusion does not need it.
+/-- **The lower inclusion.** For every proper arc `I` and every `a` in the algebra of `I` the family
+`π s I a` is in the joint compression at `I`. No bound on the length of `I` and no Haag duality is
+used. `module: sector-interval-algebras.contains` -/
+theorem SectorModel.mem_jointCompression {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+    [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+    (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
+    {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : (fun s ↦ π s I a) ∈ 𝓛.jointCompression s₀ J σ I := by
+  obtain ⟨Z, hZ, h⟩ := 𝓛.exists_diagonalOp_mem hζ hA hπ hJ hσ s₀ I ha
+  refine ⟨Z, hZ, fun s ↦ ⟨?_, ?_⟩⟩
+  · ext1 η
+    change Z s (J s (adjoint (J s).toContinuousLinearMap η)) =
+      J s (adjoint (J s).toContinuousLinearMap (Z s η))
+    rw [(h s).1, adjoint_apply_of_intertwines (J s) (h s).2]
+  · ext1 ξ
+    change _ = adjoint (J s).toContinuousLinearMap (Z s (J s ξ))
+    rw [(h s).1, adjoint_apply_self]
+
+/-- **The upper inclusion.** For an arc `I` shorter than the length `ℓ` of the exterior comparisons
+every family in the joint compression at `I` is `π s I a` for one `a` in the algebra of `I`. The
+upper inclusion uses Haag duality of the vacuum and the vacuum entry `o` of the list. The length `ℓ`
+enters only through the exterior comparisons. `module: sector-interval-algebras.equal` -/
+theorem SectorModel.exists_of_mem_jointCompression {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
+    [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
+    (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
+    (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
+    (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
+    (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
+    (hHD : A.IsHaagDual) {o : ι} (ho : Nonempty ((ζ o).obj.obj.1 ≅ 𝟙_ C)) (V : K o ≃ₗᵢ[ℂ] H)
+    (hV : ∀ I, ∀ a ∈ A.algebras I, ∀ ξ, V (π o I a ξ) = a (V ξ)) (hT : ∀ k ξ, (T o).T k ξ = F.T k (V ξ))
+    {ℓ : ℝ} (hℓ : ∀ s, s ≠ o → F.HasExteriorComparison (π s) (T s).T ℓ) (hI : I.IsShorterThan ℓ)
+    {B : ∀ s, K s →L[ℂ] K s} (hB : B ∈ 𝓛.jointCompression s₀ J σ I) :
+    ∃ a ∈ A.algebras I, B = fun s ↦ π s I a := by
+  obtain ⟨Z, hZ, hB⟩ := hB
+  have hred s := reducing_rules (J s) (hB s).1 (hB s).2
+  -- the candidate, from the vacuum entry
+  let a : H →L[ℂ] H := V.toContinuousLinearEquiv.toContinuousLinearMap ∘L B o ∘L
+    V.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have haV (ξ) : a (V ξ) = V (B o ξ) := congrArg (fun η ↦ V (B o η)) (V.symm_apply_apply ξ)
+  have ha : a ∈ A.algebras I := by
+    rw [← I.compl_compl, hHD, VonNeumannAlgebra.mem_commutant_iff]
+    intro b hb
+    obtain ⟨Z', hZ', h⟩ := 𝓛.exists_diagonalOp_mem hζ hA hπ hJ hσ s₀ I.compl hb
+    have hcomm := (𝓛.loc s₀).commute_eventualSupport (fun k ↦ sumRep fun s ↦ σ s k)
+      (fun k l h x ↦ congrArg diagonalOp
+        (funext fun s ↦ (𝓛.obs s₀).apply_carry (σ s) (hα s) h x)) I.disjoint_compl _ hZ _ hZ'
+    classical
+    have hZZ (φ : G o) : Z o (Z' o φ) = Z' o (Z o φ) := by
+      have := congrArg (fun y : PiLp 2 G ↦ y o) (DFunLike.congr_fun hcomm (PiLp.single 2 o φ))
+      change Z o (Z' o (PiLp.single 2 o φ o)) = Z' o (Z o (PiLp.single 2 o φ o)) at this
+      rwa [PiLp.single_eq_same] at this
+    have hBb (ξ : K o) : B o (π o I.compl b ξ) = π o I.compl b (B o ξ) := by
+      rw [← adjoint_apply_self (J o) (B o _), ← (hred o).1, ← (h o).1, hZZ, (hred o).1,
+        adjoint_apply_of_intertwines (J o) (h o).2, adjoint_apply_self]
+    ext1 η
+    obtain ⟨ξ, rfl⟩ := V.surjective η
+    change b (a (V ξ)) = a (b (V ξ))
+    rw [haV, ← hV _ b hb, ← hV _ b hb, haV, hBb]
+  refine ⟨a, ha, funext fun s ↦ ?_⟩
+  by_cases hs : s = o
+  · subst hs
+    ext1 ξ
+    exact V.injective (by rw [hV I a ha, haV])
+  -- the other sectors agree with it on the ranges of the exterior limits
+  refine ext_on (hℓ s hs I hI) ?_
+  rintro _ ⟨S, ξ, hS, hSa, rfl⟩
+  obtain ⟨c, D, hDc, hD, hlim⟩ := 𝓛.exists_transfer hζ ho
+    V.toContinuousLinearEquiv.toContinuousLinearMap hT s hS
+  obtain ⟨X', hX', hX⟩ := (𝓛.loc s₀).exists_intertwining_block σ hα I (hσ o) (hσ s) (hJ o) (hJ s)
+    hDc (hD.mono fun k hk y hy ↦ hk y (by rw [𝓛.arc_eq] at hy ⊢; exact hy)) hlim
+  have hXS (η : K o) : adjoint (J s).toContinuousLinearMap (X' (J o η)) = S (V η) :=
+    ext_inner_left ℂ fun ξ ↦ by rw [adjoint_inner_right]; exact hX ξ η
+  obtain ⟨η, rfl⟩ := V.surjective ξ
+  calc B s (S (V η)) = S (V (B o η)) := by
+        rw [← hXS, ← (hred s).2, hX' Z hZ, (hred o).1, hXS]
+    _ = π s I a (S (V η)) := by
+        rw [← haV]
+        exact (DFunLike.congr_fun (hSa a ha) (V η)).symm
+
+end CategoryTheory.Center
