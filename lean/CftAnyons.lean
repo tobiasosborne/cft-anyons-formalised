@@ -258,6 +258,7 @@ import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
+import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
@@ -305,6 +306,7 @@ import CftAnyons.ForMathlib.OrthonormalDiagonalAlgebra
 import CftAnyons.ForMathlib.PeriodicDilation
 import CftAnyons.ForMathlib.PeriodicHomeomorph
 import CftAnyons.ForMathlib.PeriodicSteps
+import CftAnyons.ForMathlib.PeriodicUnitaryEigenbasis
 import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
@@ -657,6 +659,7 @@ import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
+import CftAnyons.Results.Nets.RotationHeat
 import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
