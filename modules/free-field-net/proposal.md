@@ -9,6 +9,8 @@ Author: Claude Opus 5.6 (design worker of the tranche *examples*), 2026-12-22.
 - The construction is approved. The modules are `exponential-vectors`, `exponential-algebra-rules`, `arc-projection-rules`, `ultralocal-net-exists`, `rotation-heat`, `type-one-rigidity`
   (first part) and `normal-representation-isometry` (§2.4 step 2). The definitions are public, in `db/definitions/examples.toml`: §3.2 was wrong that no database entry is needed.
   The interfaces, not `FreeFieldNet.lean`, have the statements that count.
+- **Built and verified in Lean (2026-12-22).** Second part: `exponential-cells`, `bin-support-of-commuting`, `ultralocal-code`, `diffeo-unitaries`, `ultralocal-implementers`, `ultralocal-example`. The assembly is
+  `exists_isRationalVacuumNet_code` in `Results/Nets/UltralocalExample.lean`.
 - The example shows that the hypotheses are consistent on an infinite-dimensional space, with commuting local degrees of freedom. It has no covariance with positive rotation energy. It is not a conformal field theory.
 
 Marks: **[paper]** proved in this note, read by the reviewer. **[lean]** proved in Lean in a scratch file. **[num]** computed. **[lit]** read at the source, with
