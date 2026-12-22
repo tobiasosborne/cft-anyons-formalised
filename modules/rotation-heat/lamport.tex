@@ -1,0 +1,110 @@
+\modulehead{rotation-heat}{Every rotation covariant net on a separable space has a heat}
+\noindent Helper without an upstream row; plan in \S3.2 of \texttt{modules/free-field-net/proposal.md}.
+\begin{statement}
+\textbf{exists.} Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ and $R$ a rotation group of $A$ \dref{circle-net-rotations}. There is a heat $X\in\BH{H}$ for the vacuum of $A$ and $R$ \dref{net-dynamics}.
+\end{statement}
+
+\begin{proof}
+Let $\Omega$ be the vacuum of $A$. The proof uses seven truths of the database:\\
+\tref{mathlib-dense-of-orthogonal-trivial}, \tref{mathlib-cfc-order}, \tref{mathlib-weierstrass},\\
+\tref{mathlib-fourier-l2-basis}, \tref{mathlib-exists-hilbert-basis},\\
+\tref{mathlib-cfc-calculus}, \tref{mathlib-rpow-real-calculus}.\\
+An orthonormal basis is one in the sense of Hilbert spaces. For $m\in\ZZ$ let
+$H_m$ be the set of the $\xi\in H$ with $R(x)\xi=\ee^{2\pi\ii mx}\xi$ for all $x\in\RR$.
+
+\step{1}{1} $\norm{\Omega}=1$. Every $R(x)$ is unitary, $R(0)=\one$, $R(x+y)=R(x)R(y)$, $R(x+1)=R(x)$, $R(x)\Omega=\Omega$ for all real $x,y$, and $x\mapsto R(x)\xi$ is continuous for every $\xi\in H$.
+\pf \dref{circle-net}, \dref{circle-net-rotations}, \dref{unitary}. For the period, $R(x+1)=R(x)R(1)=R(x)$. The covariance of $R$ is not used in this proof.
+
+\step{1}{2} Every $H_m$ is a closed subspace of $H$, and $\Omega\in H_0$.
+\pf $H_m$ is the intersection over $x\in\RR$ of the kernels of the bounded operators $R(x)-\ee^{2\pi\ii mx}\one$. By $\langle1\rangle1$ $R(x)\Omega=\Omega=\ee^0\Omega$.
+
+\step{1}{3} If $m\ne n$, $\xi\in H_m$ and $\eta\in H_n$, then $\ip{\xi}{\eta}=0$.
+\pf For $x\in\RR$, $\ip{\xi}{\eta}=\ip{R(x)\xi}{R(x)\eta}=\ee^{2\pi\ii(n-m)x}\ip{\xi}{\eta}$, because $R(x)$ is unitary and the inner product is conjugate linear in the first slot. For $x=1/(2(n-m))$ the factor is $\ee^{\ii\pi}=-1$.
+
+\step{1}{4} If $\eta\in H$ is orthogonal to $H_m$ for every $m\in\ZZ$, then $\eta=0$.
+
+\step{2}{1} For $m\in\ZZ$ let $h_m(x)=\ee^{-2\pi\ii mx}R(x)\eta$. The function $h_m\colon\RR\to H$ is continuous and has period one. So $\eta_m=\int_0^1h_m(x)\,dx\in H$ exists.
+\pf Continuity and $R(x+1)=R(x)$ are $\langle1\rangle1$, and $\ee^{-2\pi\ii m(x+1)}=\ee^{-2\pi\ii mx}$. A continuous function on $[0,1]$ with values in a Banach space is integrable.
+
+\step{2}{2} $\eta_m\in H_m$ for every $m\in\ZZ$.
+\pf Let $y\in\RR$. The bounded operator $R(y)$ may be taken under the integral, and $R(y)R(x)=R(x+y)$ by $\langle1\rangle1$. So $R(y)h_m(x)=\ee^{-2\pi\ii mx}R(x+y)\eta=\ee^{2\pi\ii my}h_m(x+y)$ and
+$R(y)\eta_m=\ee^{2\pi\ii my}\int_0^1h_m(x+y)\,dx=\ee^{2\pi\ii my}\int_y^{y+1}h_m(u)\,du$. By $\langle2\rangle1$ $h_m$ has period one, so its integral over $[y,y+1]$ is the one over $[0,1]$, which is $\eta_m$.
+
+\step{2}{3} Let $f(x)=\ip{\eta}{R(x)\eta}$. Then $f\colon\RR\to\CC$ is continuous and has period one, and $\int_0^1\ee^{-2\pi\ii mx}f(x)\,dx=0$ for every $m\in\ZZ$.
+\pf The first claims follow from $\langle1\rangle1$. The continuous linear functional $\ip{\eta}{\cdot}$ may be taken under the integral, so the integral is $\ip{\eta}{\eta_m}$. This is $0$ by $\langle2\rangle2$ and the assumption on $\eta$.
+
+\step{2}{4} $f(x)=0$ for every $x\in\RR$.
+\pf By $\langle2\rangle3$ $f$ defines a continuous function on the compact group $\RR/\ZZ$, so an element of $L^2$ for the Haar measure of mass one. Its coordinates in the Hilbert basis of the characters are its Fourier coefficients (\tref{mathlib-fourier-l2-basis} with $T=1$), and these are $0$ by $\langle2\rangle3$. So $f=0$ in $L^2$, and by the formula for the coefficient at $0$ in the same truth, applied to the continuous function $\abs{f}^2$, the squared norm is
+$\int_0^1\abs{f(x)}^2dx=0$. The integrand is continuous and nonnegative, so $f=0$ on $[0,1]$, and on $\RR$ by the period.
+
+\qedstep{2}
+\pf By $\langle1\rangle1$ and $\langle2\rangle4$ $\norm{\eta}^2=\ip{\eta}{R(0)\eta}=f(0)=0$.
+
+\step{1}{5} There are a set $I$ with an element $o$, an orthonormal basis $(\psi_i)_{i\in I}$ of $H$ with $\psi_o=\Omega$, and integers $m_i$ with $R(x)\psi_i=\ee^{2\pi\ii m_ix}\psi_i$ for all $i\in I$ and $x\in\RR$.
+
+\step{2}{1} Let $G_0$ be the set of the $\xi\in H_0$ with $\ip{\Omega}{\xi}=0$, and $G_m=H_m$ for $m\ne0$. Every $G_m$ is a closed subspace of $H$ and has an orthonormal basis $(b_{m,j})_{j\in J_m}$, where $J_m$ may be empty.
+\pf $\langle1\rangle2$, and $G_0$ is the intersection of $H_0$ with the kernel of a continuous functional. A closed subspace of $H$ is complete, so \tref{mathlib-exists-hilbert-basis} applies to it.
+
+\step{2}{2} Let $I$ be the disjoint union of $\{o\}$ and the set of the pairs $(m,j)$ with $m\in\ZZ$ and $j\in J_m$, and let $\psi_o=\Omega$, $m_o=0$, $\psi_{(m,j)}=b_{m,j}$ and $m_{(m,j)}=m$. Then $(\psi_i)$ is an orthonormal family, and $R(x)\psi_i=\ee^{2\pi\ii m_ix}\psi_i$ for all $i$ and $x$.
+\pf The last claim is $\psi_i\in H_{m_i}$, which holds by $\langle1\rangle2$ and $G_m\subseteq H_m$. All $\psi_i$ have norm one, $\Omega$ by $\langle1\rangle1$. Vectors $b_{m,j}$ and $b_{m,j'}$ with $j\ne j'$ are orthogonal by $\langle2\rangle1$, and $b_{m,j}$ and $b_{n,j'}$ with $m\ne n$ by $\langle1\rangle3$. $\Omega$ is orthogonal to $b_{0,j}$ by the definition of
+$G_0$, and to $b_{m,j}$ with $m\ne0$ by $\langle1\rangle3$, since $\Omega\in H_0$.
+
+\step{2}{3} If $\eta\in H$ is orthogonal to every $\psi_i$, then $\eta=0$.
+\pf $\eta$ is orthogonal to $\Omega$. For every $m$ it is orthogonal to the $b_{m,j}$, hence to $G_m$, which is the closure of their span. For $m\ne0$ this says that $\eta$ is orthogonal to $H_m$. Let $\xi\in H_0$. Then $\xi-\ip{\Omega}{\xi}\Omega\in G_0$, because $\Omega\in H_0$ and $\norm{\Omega}=1$. So $\ip{\eta}{\xi}=\ip{\Omega}{\xi}\ip{\eta}{\Omega}+0=0$. Thus $\eta$ is
+orthogonal to every $H_m$, and $\eta=0$ by $\langle1\rangle4$.
+
+\qedstep{2}
+\pf An orthonormal family in a Hilbert space whose only orthogonal vector is $0$ is an orthonormal basis: its span has orthogonal complement $0$, so the closure of the span is $H$ (\tref{mathlib-dense-of-orthogonal-trivial}). With $\langle2\rangle2$ and $\langle2\rangle3$ this is the claim.
+
+\step{1}{6} There is an injective map $\nu\colon I\to\NN$.
+\pf $H$ is separable; let $S$ be a countable dense subset. For $i\in I$ choose $s_i\in S$ with $\norm{\psi_i-s_i}<1/2$. If $i\ne j$ and $s_i=s_j$, then $\norm{\psi_i-\psi_j}<1$, but $\norm{\psi_i-\psi_j}^2=2$ by $\langle1\rangle5$. So $i\mapsto s_i$ is injective into a countable set. A finite $I$, also $I=\{o\}$, is allowed.
+
+\step{1}{7} Let $w_o=1$ and $w_i=\ee^{-(\nu(i)+1)}$ for $i\in I$, $i\ne o$. Then $0<w_i\le1$ for all $i$, $w_i<1$ for $i\ne o$, and $s_t=\sum_{i\in I}w_i^t<\infty$ for every real $t>0$.
+\pf $\nu(i)+1\ge1>0$ gives the bounds. For $i\ne o$, $w_i^t=\ee^{-t(\nu(i)+1)}$. As $\nu$ is injective ($\langle1\rangle6$) and all terms are nonnegative, $s_t\le1+\sum_{n=0}^\infty\ee^{-t(n+1)}$, and this geometric series converges, because $\ee^{-t}<1$.
+
+\step{1}{8} There is $X\in\BH{H}$ with $\ip{\psi_i}{X\xi}=w_i\ip{\psi_i}{\xi}$ for all $i\in I$ and $\xi\in H$. In particular $X\psi_i=w_i\psi_i$ for all $i$.
+\pf By Parseval ($\langle1\rangle5$) and $\langle1\rangle7$, $\sum_i\abs{w_i\ip{\psi_i}{\xi}}^2\le\sum_i\abs{\ip{\psi_i}{\xi}}^2=\norm{\xi}^2$. So $X\xi=\sum_iw_i\ip{\psi_i}{\xi}\psi_i$ converges in $H$, is linear in $\xi$, has $\norm{X\xi}\le\norm{\xi}$, and has the coordinates claimed. For $\xi=\psi_j$ the coordinates are those of $w_j\psi_j$.
+
+\step{1}{9} $0\le X\le\one$ \dref{loewner-order}.
+\pf Let $\xi,\eta\in H$. By Parseval and $\langle1\rangle8$ $\ip{\xi}{X\eta}=\sum_iw_i\ip{\xi}{\psi_i}\ip{\psi_i}{\eta}$, and $\ip{X\xi}{\eta}$ is the same sum, because $w_i$ is real. So $X$ and $\one-X$ are self-adjoint. For $\eta=\xi$ we get $\ip{\xi}{X\xi}=\sum_iw_i\abs{\ip{\psi_i}{\xi}}^2\ge0$ and
+$\ip{\xi}{(\one-X)\xi}=\sum_i(1-w_i)\abs{\ip{\psi_i}{\xi}}^2\ge0$ by $\langle1\rangle7$.
+
+\step{1}{10} $X$ is injective, $X\Omega=\Omega$, and every $\xi\in H$ with $X\xi=\xi$ is a multiple of $\Omega$.
+\pf If $X\xi=0$, then $w_i\ip{\psi_i}{\xi}=0$ for all $i$ by $\langle1\rangle8$, and $w_i\ne0$ by $\langle1\rangle7$. So all coordinates of $\xi$ vanish and $\xi=0$; as $X$ is linear, it is injective. $X\Omega=w_o\Omega=\Omega$ by $\langle1\rangle8$. If $X\xi=\xi$, then $(1-w_i)\ip{\psi_i}{\xi}=0$ for all $i$, so $\ip{\psi_i}{\xi}=0$ for $i\ne o$ by $\langle1\rangle7$, and
+$\xi=\ip{\Omega}{\xi}\Omega$ by $\langle1\rangle5$.
+
+\step{1}{11} $X^t\psi_i=w_i^t\psi_i$ for every real $t>0$ and $i\in I$.
+
+\step{2}{1} $X^t=g(X)$ in the real continuous functional calculus, where $g(x)=x^t$, and the spectrum of $X$ lies in $[0,1]$.
+\pf The first claim is \tref{mathlib-rpow-real-calculus} with $X\ge0$. $X$ is self-adjoint and $0\le X\le\one$ by $\langle1\rangle9$. By \tref{mathlib-cfc-order} with $r=0$ and $r=1$ every point $\lambda$ of the real spectrum of $X$ has $0\le\lambda\le1$.
+
+\step{2}{2} There are real polynomials $p_j$, $j\in\NN$, with $\norm{X^t-p_j(X)}\to0$ and $p_j(w_i)\to w_i^t$ for every $i$.
+\pf As $t>0$, $g$ is continuous on $[0,1]$. By \tref{mathlib-weierstrass} there are real polynomials $p_j$ with $\varepsilon_j=\sup_{x\in[0,1]}\abs{g(x)-p_j(x)}<1/(j+1)$. By $\langle2\rangle1$ $X^t-p_j(X)=(g-p_j)(X)$, and this has norm at most $\varepsilon_j$ (\tref{mathlib-cfc-calculus}). The second claim holds because $w_i\in[0,1]$ by $\langle1\rangle7$.
+
+\qedstep{2}
+\pf By $\langle1\rangle8$ and induction $X^r\psi_i=w_i^r\psi_i$ for $r\in\NN$, so $p_j(X)\psi_i=p_j(w_i)\psi_i$. Let $j\to\infty$ and use $\langle2\rangle2$.
+
+\step{1}{12} $\xtnorm{X^t}\le s_t<\infty$ for every real $t>0$. (In fact $\xtnorm{X^t}=s_t$.)
+
+\step{2}{1} Let $n\in\NN$ and let $(e_k)_{k<n}$ and $(f_k)_{k<n}$ be orthonormal families in $H$. For every $k<n$ the series $\sum_iw_i^t\ip{f_k}{\psi_i}\ip{\psi_i}{e_k}$ converges absolutely, and its sum is $\ip{f_k}{X^te_k}$.
+\pf $e_k=\sum_i\ip{\psi_i}{e_k}\psi_i$ by $\langle1\rangle5$. Apply the bounded operator $X^t$, use $\langle1\rangle11$, and apply the continuous functional $\ip{f_k}{\cdot}$. Absolute convergence: $w_i^t\le1$, and $\sum_i\abs{\ip{f_k}{\psi_i}}\abs{\ip{\psi_i}{e_k}}\le\norm{f_k}\norm{e_k}$ by Cauchy--Schwarz and Parseval.
+
+\step{2}{2} $\sum_{k<n}\abs{\ip{f_k}{X^te_k}}\le s_t$ for all families as in $\langle2\rangle1$.
+\pf By $\langle2\rangle1$ the left side is at most $\sum_iw_i^t\sum_{k<n}\abs{\ip{f_k}{\psi_i}}\abs{\ip{\psi_i}{e_k}}$, where a finite sum over $k$ was exchanged with convergent series of nonnegative terms. For fixed $i$ the sum over $k$ is at most
+\[\Bigl(\sum_k\abs{\ip{f_k}{\psi_i}}^2\Bigr)^{1/2}\Bigl(\sum_k\abs{\ip{e_k}{\psi_i}}^2\Bigr)^{1/2}\le\norm{\psi_i}^2=1\]
+by
+Cauchy--Schwarz and Bessel's inequality for the orthonormal families $(f_k)$ and $(e_k)$. For $n=0$ the left side is $0$.
+
+\qedstep{2}
+\pf $\xtnorm{X^t}$ is the supremum of the left sides of $\langle2\rangle2$ \dref{extended-trace-norm}, and $s_t<\infty$ by $\langle1\rangle7$. For the equality, which is not needed: for a finite $F\subseteq I$ the families $e=f=(\psi_i)_{i\in F}$ give the sum $\sum_{i\in F}w_i^t$ by $\langle1\rangle11$, and the supremum over $F$ is $s_t$.
+
+\step{1}{13} $R(x)X=XR(x)$ for every $x\in\RR$.
+\pf By $\langle1\rangle5$ and $\langle1\rangle8$ $R(x)X\psi_i=w_i\ee^{2\pi\ii m_ix}\psi_i=XR(x)\psi_i$ for every $i$. Both sides are bounded operators, and the span of the $\psi_i$ is dense.
+
+\qedstep{1}
+\pf The conditions of \dref{net-dynamics} for $\Omega$, $R$ and $X$ are $\norm{\Omega}=1$ ($\langle1\rangle1$), $0\le X\le\one$ ($\langle1\rangle9$), injectivity, $X\Omega=\Omega$ and the fixed space ($\langle1\rangle10$), $\xtnorm{X^t}<\infty$ for $t>0$ ($\langle1\rangle12$) and $R(x)X=XR(x)$ ($\langle1\rangle13$).
+\end{proof}
+
+\begin{remark}
+The mere existence of a heat restricts no rotation covariant net on a separable space. The heat built here depends only on $R$, $\Omega$ and arbitrary choices of bases and of $\nu$. It has nothing to do with a Hamiltonian of the net, and the local algebras do not enter. The result is no evidence for the final theorem of the project. Nothing is claimed about a relation between $X$ and the generator of $R$.
+\end{remark}
