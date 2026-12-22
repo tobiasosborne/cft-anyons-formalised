@@ -1,0 +1,180 @@
+id = "two-interval-growth"
+title = "Expectations of the two-interval inclusions extend with the arcs, with the same basis"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.TwoIntervalGrowth"
+prover = ""
+reviewer = ""
+notes = '''Lemma L and step 4 of route D, modules/bridge-rigid/design.md §3.3, with the repairs of §6. Not in the source. localise is for arbitrary proper arcs of the circle, since it is applied to the gaps, one of which contains the point at infinity. The arcs P and P₁ may share end points or be equal. No index is assumed; the basis stands for it.'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "expectation-basis.unique"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E F : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m)
+    (hirr : ∀ x ∈ M, (∀ b ∈ N, Commute x b) → ∃ z : ℂ, x = z • 1)
+    (hF : IsNormalExpectation N M F) : EqOn F E M'''
+
+[[input]]
+kind = "module"
+name = "tensor_commutant"
+ref = "tensor-commutation.main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (M : VonNeumannAlgebra H) (N : VonNeumannAlgebra K) :
+    (vonNeumannTensor M N).commutant = vonNeumannTensor M.commutant N.commutant'''
+
+[[input]]
+kind = "module"
+name = "generated"
+ref = "arc-generation.generated"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) :
+    (A.algebras K' : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ I : {I : ProperArc // I ≤ K' ∧ Disjoint (I : Set (OnePoint ℝ)) F},
+        (A.algebras I.1 : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "irreducible_net"
+ref = "circle-net-consequences.irreducible"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    (hs : A.HasSpatialSplit) (hA : A.IsHaagDual) : A.IsIrreducible'''
+
+[[input]]
+kind = "module"
+name = "line_dual"
+ref = "line-interval-duality.line_dual"
+type = '''(A : CircleNet H) (hHaag : A.IsHaagDual) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous)
+    (a b : ℝ) (hab : a < b) :
+    Set.centralizer (A.algebras (ProperArc.ofIoo a b hab) : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer
+        (⋃ (c : ℝ) (d : ℝ) (hcd : c < d) (_ : Disjoint (Set.Ioo c d) (Set.Ioo a b)),
+          (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "line_irreducible"
+ref = "line-interval-duality.line_irreducible"
+type = '''(A : CircleNet H) (hirr : A.IsIrreducible) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous) :
+    Set.centralizer (⋃ (c : ℝ) (d : ℝ) (hcd : c < d), (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))) ⊆
+      Set.range fun z : ℂ ↦ z • (1 : H →L[ℂ] H)'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "localise"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSpatialSplit) {P P₁ Q Q₁ : ProperArc} (hP : P₁ ≤ P)
+    (hQ : Q₁ ≤ Q) (hd : Disjoint (closure (P : Set (OnePoint ℝ))) (closure (Q : Set (OnePoint ℝ))))
+    {x : H →L[ℂ] H} (hx : x ∈ A.twoArcAlgebra P Q)
+    (hcP : ∀ K : ProperArc, K ≤ P → Disjoint (K : Set (OnePoint ℝ)) P₁ → ∀ a ∈ A.algebras K, Commute a x)
+    (hcQ : ∀ K : ProperArc, K ≤ Q → Disjoint (K : Set (OnePoint ℝ)) Q₁ → ∀ a ∈ A.algebras K, Commute a x) :
+    x ∈ A.twoArcAlgebra P₁ Q₁'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and spatially split \dref{circle-net-spatial-split}. Let $P_1\subseteq P$ and $Q_1\subseteq Q$ be proper arcs, $P$ and $Q$ with disjoint closures. If $x\in\TwoArcAlg{A}{P}{Q}$ \dref{two-arc-algebra} commutes with $A(K)$ for every proper arc $K\subseteq P$ disjoint from $P_1$ and for every proper arc $K\subseteq Q$ disjoint from $Q_1$, then $x\in\TwoArcAlg{A}{P_1}{Q_1}$.'''
+lean = "CftAnyons.CircleNet.mem_twoArcAlgebra_of_commute"
+
+[[output]]
+name = "irreducible"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) (hs : A.HasSpatialSplit)
+    {I₁ I₂ : ProperArc} {x : H →L[ℂ] H} (hx : x ∈ A.twoArcDual I₁ I₂)
+    (hc : ∀ b ∈ A.twoArcAlgebra I₁ I₂, Commute x b) : ∃ z : ℂ, x = z • 1'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous} and spatially split \dref{circle-net-spatial-split}. Let $I,J$ be proper arcs. If $x\in\TwoArcDual{A}{I}{J}$ \dref{two-arc-dual} commutes with every element of $\TwoArcAlg{A}{I}{J}$ \dref{two-arc-algebra}, then $x$ is a complex multiple of $\one$.'''
+lean = "CftAnyons.CircleNet.eq_smul_one_of_mem_twoArcDual"
+
+[[output]]
+name = "growth"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) (hs : A.HasSpatialSplit)
+    {I C J D : ProperArc} (hJ : J.IsBounded) (hD : D.IsBounded) (hIJ : I ≤ J) (hCD : C ≤ D)
+    (hd : Disjoint (closure (J : Set (OnePoint ℝ))) (closure (D : Set (OnePoint ℝ))))
+    {E E' : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I C) (A.twoArcDual I C) E)
+    (hm : IsExpectationBasis (A.twoArcDual I C) E m)
+    (hE' : IsNormalExpectation (A.twoArcAlgebra J D) (A.twoArcDual J D) E') :
+    A.twoArcDual I C ≤ A.twoArcDual J D ∧ EqOn E' E (A.twoArcDual I C) ∧
+      IsExpectationBasis (A.twoArcDual J D) E' m'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous} and spatially split \dref{circle-net-spatial-split}. Let $I\subseteq J$ and $C\subseteq D$ be proper arcs, $J$ and $D$ bounded \dref{bounded-arc} with disjoint closures. Let $E$ be a normal conditional expectation of $\TwoArcDual{A}{I}{C}$ onto $\TwoArcAlg{A}{I}{C}$ \dref{normal-expectation} with a one-element basis $m$ \dref{one-element-basis}, and $E_1$ a normal conditional expectation of $\TwoArcDual{A}{J}{D}$ onto $\TwoArcAlg{A}{J}{D}$. Then $\TwoArcDual{A}{I}{C}\subseteq\TwoArcDual{A}{J}{D}$, $E_1=E$ on $\TwoArcDual{A}{I}{C}$, and $m$ is a one-element basis for $E_1$.'''
+lean = "CftAnyons.CircleNet.expectation_eqOn_of_le"

@@ -1,0 +1,102 @@
+id = "expectation-basis"
+title = "A one-element basis for an expectation of finite index and its canonical endomorphism"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ExpectationBasis"
+prover = ""
+reviewer = ""
+notes = '''Step 1 to 3 of route D, modules/bridge-rigid/design.md §3.3, with the repairs of §6 (review-1 there). Not in the source: L94 cites the literature for the consequences of finite index. General von Neumann algebras, no nets. The range sum of the isometries is not needed, only that they are infinitely many isometries with orthogonal ranges. Outputs unique, hom, isometry and change need only the basis, not the bound; faithfulness of E follows from a basis by the Schwarz inequality.'''
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
+    ∃ m, IsExpectationBasis M E m'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a complex Hilbert space $H$ and $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation}. Suppose that $H$ is separable, that $c\,x\le E(x)$ for all $x\ge0$ in $M$ with a real $c>0$, and that $N$ contains $s_n$, $n\in\NN$, with $\adj{s_k}s_n=\one$ for $k=n$ and $\adj{s_k}s_n=0$ for $k\ne n$. Then $E$ has a one-element basis \dref{one-element-basis}.'''
+lean = "CftAnyons.IsNormalExpectation.exists_basis"
+
+[[output]]
+name = "unique"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E F : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m)
+    (hirr : ∀ x ∈ M, (∀ b ∈ N, Commute x b) → ∃ z : ℂ, x = z • 1)
+    (hF : IsNormalExpectation N M F) : EqOn F E M'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a complex Hilbert space $H$ and $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation}. Let $m$ be a one-element basis for $E$ \dref{one-element-basis}. Suppose that every $x\in M$ that commutes with $N$ is a complex multiple of $\one$. Then every normal conditional expectation $F$ of $M$ onto $N$ agrees with $E$ on $M$.'''
+lean = "CftAnyons.IsNormalExpectation.eqOn_of_basis"
+
+[[output]]
+name = "hom"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    (∀ a ∈ M, E (star m * a * m) ∈ N) ∧ E (star m * 1 * m) = 1 ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a + b) * m) = E (star m * a * m) + E (star m * b * m)) ∧
+    (∀ z : ℂ, ∀ a ∈ M, E (star m * (z • a) * m) = z • E (star m * a * m)) ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a * b) * m) = E (star m * a * m) * E (star m * b * m)) ∧
+    (∀ a ∈ M, E (star m * star a * m) = star (E (star m * a * m))) ∧
+    IsNormalOn (M : Set (H →L[ℂ] H)) fun a ↦ E (star m * a * m)'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a complex Hilbert space $H$ and $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation}. Let $m$ be a one-element basis for $E$ \dref{one-element-basis}. Then $\gamma(a)=E(\adj{m}am)$, $a\in M$, has values in $N$, $\gamma(\one)=\one$, and $\gamma$ is additive, complex linear, multiplicative, adjoint-preserving and normal \dref{normal-map} on $M$.'''
+lean = "CftAnyons.IsNormalExpectation.canonical_hom"
+
+[[output]]
+name = "isometry"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    E (star m) ∈ N ∧ star (E (star m)) * E (star m) = 1 ∧
+      ∀ b ∈ N, E (star m * b * m) * E (star m) = E (star m) * b'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a complex Hilbert space $H$ and $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation}. Let $m$ be a one-element basis for $E$ \dref{one-element-basis}. Then $w=E(\adj{m})$ lies in $N$, $\adj{w}w=\one$, and $E(\adj{m}bm)w=wb$ for every $b\in N$.'''
+lean = "CftAnyons.IsNormalExpectation.canonical_isometry"
+
+[[output]]
+name = "change"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m m₂ : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) (hm₂ : IsExpectationBasis M E m₂) :
+    ∃ v ∈ N, v ∈ unitary (H →L[ℂ] H) ∧ m₂ = m * v'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on a complex Hilbert space $H$ and $E$ a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation}. Let $m$ be a one-element basis for $E$ \dref{one-element-basis}. Let $m_2$ be another one. Then there is a unitary $v\in N$ \dref{unitary} with $m_2=mv$.'''
+lean = "CftAnyons.IsNormalExpectation.exists_unitary_of_bases"
