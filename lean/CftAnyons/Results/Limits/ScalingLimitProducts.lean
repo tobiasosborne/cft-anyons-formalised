@@ -75,7 +75,7 @@ theorem IsVacuumScalingLimit.tendsto_words {K : ℕ → Type*}
   refine eventually_words P Q T (fun i t k ↦ exp (((t : ℂ) * Complex.I) • h k) * x i k *
     exp (((-t : ℂ) * Complex.I) • h k)) (fun i t ↦ timeTranslate P.limitHeat t (b i)) M
     (fun i t k ↦ ?_) (fun i ↦ ?_) ξ hε
-  · simpa only [Complex.ofReal_neg] using norm_conj_exp_le (hh k) (hM i k) t
+  · simpa only [Complex.ofReal_neg] using NormedSpace.norm_conj_exp_le (hh k) (hM i k) t
   · have h1 : P.FullOutput (Θ := Unit) (fun _ k ↦ O.π k (x i k)) (fun _ ↦ b i) := by
       refine ⟨⟨max M 0, fun _ k ↦ ((NonUnitalStarAlgHom.norm_apply_le (O.π k) _).trans
         (hM i k)).trans (le_max_left _ _), fun _ ↦ ?_⟩, fun ξ ↦ (Set.finite_range _).totallyBounded,
@@ -304,7 +304,7 @@ theorem IsVacuumScalingLimit.tendsto_averaged_words {K : ℕ → Type*}
   have hcc (i k) : Continuous (c i k) :=
     ((NormedSpace.continuous_exp_I_smul (h k)).mul continuous_const).mul
       ((NormedSpace.continuous_exp_I_smul (h k)).comp continuous_neg)
-  have hcn (i k t) : ‖c i k t‖ ≤ M := norm_conj_exp_le (hh k) (hM i k) t
+  have hcn (i k t) : ‖c i k t‖ ≤ M := NormedSpace.norm_conj_exp_le (hh k) (hM i k) t
   let z (i) (t : ℝ) (k) : O.𝔄 k := ∫ s : ℝ, ((η k : ℂ)⁻¹ * f (s / η k)) • c i k (t + s)
   have hci (i k) (t : ℝ) : Integrable fun s : ℝ ↦ ((η k : ℂ)⁻¹ * f (s / η k)) • c i k (t + s) :=
     hf.dilation_smul (η k) ((hcc i k).comp (continuous_const.add continuous_id))
