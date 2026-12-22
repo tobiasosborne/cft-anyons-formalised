@@ -12,7 +12,7 @@ public import CftAnyons.Defs.TwistMatching
 
 /-! # Temporary: accepted inputs of `sector-interval-algebras` that are not on `main` yet
 
-Every lemma here is a `sorry`. This file is deleted when the four modules have landed. -/
+Every lemma here is a `sorry`. This file is deleted when the two modules have landed. -/
 
 @[expose] public section
 
@@ -65,46 +65,3 @@ theorem exists_sectorRepresentatives {C : Type u} [Category.{v} C] [Preadditive 
   sorry
 
 end CategoryTheory.Center
-namespace CftAnyons
-/-- Placeholder of an accepted module that is not on `main` yet. -/
-theorem ProperArc.exists_exterior_run (I : ProperArc) :
-    ∃ (c : ℝ) (N : ℕ), 0 < c ∧ ∀ (n : ℕ) [NeZero n], N ≤ n →
-      ∃ (j : ℤ) (r : ℕ) (_ : 0 < r) (hrn : r < n), c * n ≤ r ∧
-        (∀ (r' : ℕ) (j' : ZMod n) (hr' : 0 < r') (hrn' : r' < n), cellArc n r' j' hr' hrn' ≤ I.compl →
-          cyclicArc n r' j' ⊆ cyclicArc n r (j : ZMod n)) ∧
-        ∃ (h : 0 < n - r) (h' : n - r < n), I ≤ cellArc n (n - r) ((j + r : ℤ) : ZMod n) h h' := by
-  sorry
-
-/-- Placeholder of an accepted module that is not on `main` yet. -/
-theorem StageTower.Observables.Local.exists_eventualSupport_of_representatives {E : ℕ → Type*} [∀ k, NormedAddCommGroup (E k)]
-    [∀ k, InnerProductSpace ℂ (E k)] [∀ k, CompleteSpace (E k)] {𝓗 H K G : Type*}
-    [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
-    {T : StageTower E 𝓗} {O : T.Observables} (L : O.Local) {A : CircleNet H} (hA : A.IsInnerContinuous)
-    {ϖ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hϖ : A.IsLocallyNormalFamily Set.univ ϖ)
-    (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) (J : K →ₗᵢ[ℂ] G)
-    (hrep : ∀ ⦃I₀ I : ProperArc⦄, I₀.CompactlyInside I → ∀ a ∈ A.algebras I₀,
-      ∃ (x : ∀ k, O.𝔄 k) (C : ℝ), (∀ᶠ k in atTop, x k ∈ L.arc k I) ∧ (∀ k, ‖x k‖ ≤ C) ∧
-        (∀ ξ, Tendsto (fun k ↦ σ k (x k) (J ξ)) atTop (𝓝 (J (ϖ I₀ a ξ)))) ∧
-        ∀ ξ, Tendsto (fun k ↦ σ k (star (x k)) (J ξ)) atTop (𝓝 (J (ϖ I₀ (adjoint a) ξ))))
-    (I : ProperArc) {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) :
-    ∃ Z ∈ L.eventualSupport σ I, Z ∘L J.toContinuousLinearMap = J.toContinuousLinearMap ∘L ϖ I a ∧
-      adjoint Z ∘L J.toContinuousLinearMap = J.toContinuousLinearMap ∘L ϖ I (adjoint a) := by
-  sorry
-
-/-- Placeholder of an accepted module that is not on `main` yet. -/
-theorem StageTower.Observables.Local.exists_commute_eventualSupport_of_bounded {E : ℕ → Type*} [∀ k, NormedAddCommGroup (E k)]
-    [∀ k, InnerProductSpace ℂ (E k)] [∀ k, CompleteSpace (E k)] {𝓗 G : Type*}
-    [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [CompleteSpace 𝓗]
-    [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
-    {T : StageTower E 𝓗} {O : T.Observables} (L : O.Local) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G))
-    (hσcarry : ∀ ⦃k l : ℕ⦄ (h : k ≤ l) (x : O.𝔄 k), σ l (O.carry h x) = σ k x) (I : ProperArc)
-    (D : ℕ → G →L[ℂ] G) {c : ℝ} (hc : ∀ k, ‖D k‖ ≤ c)
-    (hD : ∀ I₀ : ProperArc, I₀.CompactlyInside I → ∀ᶠ k in atTop, ∀ y ∈ L.arc k I₀, Commute (σ k y) (D k)) :
-    ∃ X : G →L[ℂ] G, ‖X‖ ≤ c ∧ (∀ Z ∈ L.eventualSupport σ I, Commute Z X) ∧
-      ∀ (ξ η : G) (z : ℂ), Tendsto (fun k ↦ inner ℂ η (D k ξ)) atTop (𝓝 z) → inner ℂ η (X ξ) = z := by
-  sorry
-
-end CftAnyons

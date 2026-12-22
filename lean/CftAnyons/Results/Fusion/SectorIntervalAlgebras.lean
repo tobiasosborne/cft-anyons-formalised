@@ -13,6 +13,8 @@ import CftAnyons.Results.Fusion.LatticeArcs
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.SectorIntervalAlgebrasInputs
 import CftAnyons.Results.Limits.EventualSupportAlgebra
+import CftAnyons.Results.Limits.JointCompressionRules
+import CftAnyons.Results.Nets.ExteriorRun
 
 /-!
 # The joint interval algebras of the lattice models of a list of sectors
@@ -304,6 +306,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
   {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
 
+omit [Fintype ι] in
 /-- The idle letters are a part of the letters of the clock. -/
 private theorem isObjectCopies_idleLetters {n R d : ℕ} {B : C}
     {l : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ B} (hl : IsObjectCopies l) :
@@ -313,13 +316,16 @@ private theorem isObjectCopies_idleLetters {n R d : ℕ} {B : C}
     exacts [hl.1 _, hl.1 _]
   · rintro ⟨o, _ | s⟩ ⟨o', _ | s'⟩ h
     · refine hl.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ h ?_
-      simpa [funext_iff] using h'
-    · exact hl.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ by simp at h'
-    · exact hl.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ by simp at h'
+      have h₂ := congrFun (congrArg Subtype.val (eq_of_heq (Sigma.mk.inj_iff.1 h').2)) (0 : Fin 1)
+      exact congrArg (·, none) h₂
+    · exact hl.2 ⟨.R, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩
+        fun h' ↦ nomatch congrArg Sigma.fst h'
+    · exact hl.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.R, ⟨fun _ ↦ o', trivial⟩⟩
+        fun h' ↦ nomatch congrArg Sigma.fst h'
     · refine hl.2 ⟨.B0 s, ⟨fun _ ↦ o, trivial⟩⟩ ⟨.B0 s', ⟨fun _ ↦ o', trivial⟩⟩ fun h' ↦ h ?_
-      simp only [Sigma.mk.injEq, ClockLetter.B0.injEq] at h'
-      obtain ⟨rfl, h'⟩ := h'
-      simpa [funext_iff] using h'
+      obtain rfl := ClockLetter.B0.inj (congrArg Sigma.fst h')
+      have h₂ := congrFun (congrArg Subtype.val (eq_of_heq (Sigma.mk.inj_iff.1 h').2)) (0 : Fin 1)
+      exact congrArg (·, some s) h₂
 
 private theorem tendsto_n (F : FiniteSpinTower A Rot X₀) : Tendsto F.n atTop atTop :=
   (strictMono_nat_of_lt_succ fun k ↦ by
@@ -351,19 +357,22 @@ private theorem SectorModel.exists_diagonalOp_mem (𝓛 : SectorModel Y Y' P F T
         ∀ ξ, Tendsto (fun k ↦ sumRep (fun s ↦ σ s k) (star (x k)) (sumIsometry J ξ)) atTop
           (𝓝 (sumIsometry J (diagonalOp (fun s ↦ π s I₀ (adjoint b)) ξ))) := by
     intro I₀ I₁ hI b hb
-    obtain ⟨x, hx, hn, h⟩ := exists_sectorRepresentatives Y Y' F T hζ
+    obtain ⟨x, hx, hn, h⟩ := exists_sectorRepresentatives Y Y' F T hζ (R := W.R) (m := W.m)
       (fun k ↦ isObjectCopies_idleLetters (W.isObjectCopies k)) hI hb
+    have hc s k : ‖σ s k (x k)‖ ≤ ‖b‖ :=
+      (NonUnitalStarAlgHom.norm_apply_le (σ s k) _).trans (hn k)
+    have hc' s k : ‖σ s k (star (x k))‖ ≤ ‖b‖ :=
+      (NonUnitalStarAlgHom.norm_apply_le (σ s k) _).trans ((norm_star _).trans_le (hn k))
     refine ⟨x, ‖b‖, ?_, hn, fun ξ ↦ tendsto_piLp fun s ↦ ?_, fun ξ ↦ tendsto_piLp fun s ↦ ?_⟩
     · filter_upwards [hx] with k hk
       rw [𝓛.arc_eq]
       exact hk
     · refine tendsto_apply_of_representatives (J s) (hJ s) (S := fun k ↦ σ s k (x k))
-        (fun k ↦ hσ s k (x k)) (fun k ↦ (StarAlgHom.norm_apply_le (σ s k) _).trans (hn k)) ?_
+        (fun k ↦ hσ s k (x k)) (hc s) ?_
       simp only [𝓛.Λ_eq]
       exact (h s (ξ s)).1
     · refine tendsto_apply_of_representatives (J s) (hJ s) (S := fun k ↦ σ s k (star (x k)))
-        (fun k ↦ hσ s k _) (fun k ↦ (StarAlgHom.norm_apply_le (σ s k) _).trans
-          ((norm_star _).trans_le (hn k))) ?_
+        (fun k ↦ hσ s k (star (x k))) (hc' s) ?_
       simp only [𝓛.Λ_eq]
       exact (h s (ξ s)).2
   obtain ⟨Z, hZ, h₁, h₂⟩ := (𝓛.loc s₀).exists_eventualSupport_of_representatives hA
@@ -408,7 +417,8 @@ private theorem SectorModel.exists_transfer (𝓛 : SectorModel Y Y' P F T W)
         D ∘L stagePunctureProjection (ζ o) Y _ y) ∧
       adjoint (W.code spin k s) ∘L D ∘L W.code spin k o = O k
   have hgood : ∀ᶠ k in atTop, ∃ D, ‖D‖ ≤ 1 / c ∧ good k D := by
-    filter_upwards [hsupp, (tendsto_n F).eventually_ge_atTop N] with k ⟨j', r', hr', hrn', hI', hb⟩ hN
+    filter_upwards [hsupp, (tendsto_n F).eventually_ge_atTop N]
+      with k ⟨j', r', hr', hrn', hI', hb⟩ hN
     obtain ⟨j, r, hr, hrn, hcr, hsub, h, h', hI⟩ := hrun (F.n k) hN
     have hq : 0 < W.R k * W.m k := Nat.mul_pos (two_pos.trans_le (W.two_le_R k)) (W.m_pos k)
     have : NeZero (W.size k) := ⟨(W.size_pos k).ne'⟩
@@ -446,19 +456,23 @@ set_option linter.unusedVariables false in
 /-- **The lower inclusion.** For every proper arc `I` and every `a` in the algebra of `I` the family
 `π s I a` is in the joint compression at `I`. No bound on the length of `I` and no Haag duality is
 used. `module: sector-interval-algebras.contains` -/
-theorem SectorModel.mem_jointCompression {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+theorem SectorModel.mem_jointCompression {C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
     [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
     {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
     {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
     {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
     (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
-    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*}
+    [∀ s, NormedAddCommGroup (G s)]
     [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
-    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s}
+    {J : ∀ s, K s →ₗᵢ[ℂ] G s}
     {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
     (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
     (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
@@ -478,25 +492,30 @@ theorem SectorModel.mem_jointCompression {C : Type u} [Category.{v} C] [Preaddit
 every family in the joint compression at `I` is `π s I a` for one `a` in the algebra of `I`. The
 upper inclusion uses Haag duality of the vacuum and the vacuum entry `o` of the list. The length `ℓ`
 enters only through the exterior comparisons. `module: sector-interval-algebras.equal` -/
-theorem SectorModel.exists_of_mem_jointCompression {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+theorem SectorModel.exists_of_mem_jointCompression {C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {ι : Type*} [Fintype ι] {K : ι → Type w}
     [∀ s, NormedAddCommGroup (K s)] [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
     {ζ : ι → Puncture C} {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀} {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
+    {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)}
     {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)} {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
     {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)} {W : SectorSchedule Y P F.n F.d F.c}
     (𝓛 : SectorModel Y Y' P F T W) (hζ : IsTwistMatching ζ spin) (hA : A.IsInnerContinuous)
-    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
+    (hπ : ∀ s, A.IsLocallyNormalFamily Set.univ (π s)) {G : ι → Type*}
+    [∀ s, NormedAddCommGroup (G s)]
     [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)]
-    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s} {J : ∀ s, K s →ₗᵢ[ℂ] G s}
+    {j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G s}
+    {J : ∀ s, K s →ₗᵢ[ℂ] G s}
     {σ : ∀ s k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)}
     (hJ : ∀ s ξ, Tendsto (fun k ↦ j s k ((𝓛.tower s).Λ k ξ)) atTop (𝓝 (J s ξ)))
     (hσ : ∀ s k x ψ, σ s k x (j s k ψ) = j s k (stagePunctureProjection (ζ s) Y _ x ψ))
     (hα : ∀ s k x, σ s (k + 1) (𝓛.α k x) = σ s k x) (s₀ : ι) (I : ProperArc)
     (hHD : A.IsHaagDual) {o : ι} (ho : Nonempty ((ζ o).obj.obj.1 ≅ 𝟙_ C)) (V : K o ≃ₗᵢ[ℂ] H)
-    (hV : ∀ I, ∀ a ∈ A.algebras I, ∀ ξ, V (π o I a ξ) = a (V ξ)) (hT : ∀ k ξ, (T o).T k ξ = F.T k (V ξ))
+    (hV : ∀ I, ∀ a ∈ A.algebras I, ∀ ξ, V (π o I a ξ) = a (V ξ))
+    (hT : ∀ k ξ, (T o).T k ξ = F.T k (V ξ))
     {ℓ : ℝ} (hℓ : ∀ s, s ≠ o → F.HasExteriorComparison (π s) (T s).T ℓ) (hI : I.IsShorterThan ℓ)
     {B : ∀ s, K s →L[ℂ] K s} (hB : B ∈ 𝓛.jointCompression s₀ J σ I) :
     ∃ a ∈ A.algebras I, B = fun s ↦ π s I a := by
