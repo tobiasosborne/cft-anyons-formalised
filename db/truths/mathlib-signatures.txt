@@ -124,6 +124,11 @@ LinearMap.trace_mul_comm : ∀ (R : Type u_1) [inst : CommSemiring R] {M : Type 
   MeasureTheory.Integrable f μ →
     ∀ {ε : ℝ},
       0 < ε → ∃ g, HasCompactSupport g ∧ ∫ (x : α), ‖f x - g x‖ ∂μ ≤ ε ∧ Continuous g ∧ MeasureTheory.Integrable g μ
+## MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul
+@MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul : ∀ {s : Set ℝ} {f f' : ℝ → ℝ},
+  MeasurableSet s →
+    (∀ x ∈ s, HasDerivWithinAt f (f' x) s x) →
+      Set.InjOn f s → ∀ (g : ℝ → ENNReal), ∫⁻ (x : ℝ) in f '' s, g x = ∫⁻ (x : ℝ) in s, ENNReal.ofReal |f' x| * g (f x)
 ## NormedSpace.norm_expSeries_summable'
 @NormedSpace.norm_expSeries_summable' : ∀ {𝕂 : Type u_1} {𝔸 : Type u_2} [inst : NontriviallyNormedField 𝕂]
   [inst_1 : CharZero 𝕂] [ContinuousSMul ℚ 𝕂] [inst_3 : NormedRing 𝔸] [inst_4 : NormedAlgebra 𝕂 𝔸] (x : 𝔸),

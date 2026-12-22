@@ -1,0 +1,152 @@
+id = "ring-clock-transport"
+title = "The clock Hamiltonian of the neutral ring on the letter code"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.RingClockTransport"
+prover = ""
+reviewer = ""
+notes = '''Module 3 of the split of audits/2026-12-22-neutral-ring-heat.md: on the letter code of the neutral ring the sum of arc operators is the clock Hamiltonian on words. The isometry is that of neutral-chart-bridge at the unit of the centre with f the identity (its trace form is 1, scratch/review-neutral-ring-heat/CheckC.lean). Its gate clause with c = 0, summed over sites and bonds, turns clock-word-matrix into HJ = JH_word. The output period of the draft is ring-clock-local.period, which holds at every puncture.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-word-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "clock-site-term"
+
+[[input]]
+kind = "definition"
+ref = "clock-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "word-ring-map"
+
+[[input]]
+kind = "definition"
+ref = "selector-pair"
+
+[[input]]
+kind = "definition"
+ref = "hopping-pair"
+
+[[input]]
+kind = "definition"
+ref = "mark-site"
+
+[[input]]
+kind = "definition"
+ref = "program-site"
+
+[[input]]
+kind = "definition"
+ref = "word-gate"
+
+[[input]]
+kind = "module"
+name = "bridge"
+ref = "neutral-chart-bridge.bridge"
+type = '''the isometry J with range the letter code, and gates on basis vectors'''
+
+[[input]]
+kind = "module"
+name = "selector"
+ref = "clock-word-matrix.selector"
+type = '''matrix of the clock selector on words'''
+
+[[input]]
+kind = "module"
+name = "hopping"
+ref = "clock-word-matrix.hopping"
+type = '''matrix of the mark hopping on words'''
+
+[[input]]
+kind = "module"
+name = "program"
+ref = "clock-word-matrix.program"
+type = '''matrix of the program on words'''
+
+[[input]]
+kind = "module"
+name = "unit"
+ref = "ring-clock-form.unit"
+type = '''the gate of the identity is ∑ b_l b_l^*'''
+
+[[output]]
+name = "transport"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (B B' : C) [ExactPairing B B'] [IsStandard B B']
+  [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)]
+  {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+  {b : Letter n R V → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+  (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V)) :
+    let J := wordToRing B b
+    let P : ℤ → RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R) →L[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R) :=
+      fun j ↦ unusedAt (𝟙_ (Center C)) (𝟙_ C) B B' b (show 1 ≤ n * R by omega) j
+    adjoint J ∘L J = 1 ∧
+      LinearMap.range (J : Words n R V →ₗ[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R)) =
+        ⨅ j, LinearMap.ker (P j : RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R) →ₗ[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R)) ∧
+      clockHamiltonian (𝟙_ (Center C)) (𝟙_ C) B B' b h K ∘L J = J ∘L wordHamiltonian K'''
+statement = '''Let $B$ be a standard solution, $N=nR\ge2$, $b$ unit copies in $B$ indexed by the decorated letters and $K$ an operator on the data space. The map $J$ from the space of decorated words to the neutral ring (\dref{word-ring-map}) is an isometry with range $\bigcap_j\ker P_j$, $P_j$ the unused projections (\dref{unused-projection}), and $HJ=JH_w$ for the clock Hamiltonian $H$ of the ring (\dref{ring-clock-hamiltonian}) at the unit of the centre and the clock Hamiltonian $H_w$ on words (\dref{clock-word-hamiltonian}).'''
+lean = "CategoryTheory.Center.clockHamiltonian_comp_wordToRing"

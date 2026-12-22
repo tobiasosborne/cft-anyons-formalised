@@ -294,6 +294,11 @@ of arc operators on one and two blocks, the neutral one is its value at the unit
 `ring-clock-family`. The equality of the word-space selector with the local ring operators holds in the ten cases
 computed (N = 2, 3, 4) and is not proved. The tranche clock has four slots now.
 
+08:47: Layer B step 2 is verified (advisor): `circle-dilations` (462d34d), `two-copy-transition` (d8700dc), `two-copy-base`
+(99886cf), `two-copy-family` (15f4532). Step 3 is open for one fixed partition: the design of `pasted-representation`,
+with a locally normal representation as a compatible family over arcs (one review, then a ruling), and
+`circle-fragmentation` as general geometry. Step 4 stays closed. 217 modules are verified.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final

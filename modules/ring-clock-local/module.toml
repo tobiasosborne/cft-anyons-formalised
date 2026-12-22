@@ -1,0 +1,221 @@
+id = "ring-clock-local"
+title = "The clock Hamiltonian at every puncture: positivity, size and period"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L42"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.RingClockLocal"
+prover = ""
+reviewer = ""
+notes = '''Module 2 of the split of audits/2026-12-22-neutral-ring-heat.md, clauses 1 and 2 of its question 2: what holds for the sum of arc operators at every object of the centre with unitary half-braiding. L41 §2–§3 states it for the neutral ring; the arguments are local. K is any operator on the data space of norm at most N, in the application the program operator of sparse-program. selector: C is a sum of penalties and of gates of positive semidefinite matrices. remainder: the mark cost has norm at most 2, the hopping pair at most 1, the scalar at most 1, and the program (Z_N/δ²)N ≤ 2N⁵ per block; the constants 8 and 4 are those of the review of L41. bound combines them with unused-sector.union and needs no matrix elements. period needs only that K commutes with S_N^R; it holds at every puncture because the sum of arc operators is periodic, although U^N is a twist there.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-norm"
+
+[[input]]
+kind = "definition"
+ref = "selector-pair"
+
+[[input]]
+kind = "definition"
+ref = "hopping-pair"
+
+[[input]]
+kind = "definition"
+ref = "mark-site"
+
+[[input]]
+kind = "definition"
+ref = "program-site"
+
+[[input]]
+kind = "definition"
+ref = "word-gate"
+
+[[input]]
+kind = "definition"
+ref = "unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "clock-site-term"
+
+[[input]]
+kind = "definition"
+ref = "clock-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-remainder"
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "ring-clock-form.split"
+type = '''H = s⁵⁴C + X'''
+
+[[input]]
+kind = "module"
+name = "unit"
+ref = "ring-clock-form.unit"
+type = '''the gate of the identity is ∑ b_l b_l^*'''
+
+[[input]]
+kind = "module"
+name = "lift_norm"
+ref = "unit-spin-lift.norm"
+type = '''‖arc operator of the gate of t‖ ≤ ‖t‖ at every puncture'''
+
+[[input]]
+kind = "module"
+name = "lift_adjoint"
+ref = "unit-spin-lift.adjoint"
+type = '''the adjoint of a gate is the gate of the conjugate transpose'''
+
+[[input]]
+kind = "module"
+name = "gate"
+ref = "unit-code-sector.gate"
+type = '''gates commute with the unused projections'''
+
+[[input]]
+kind = "module"
+name = "sector"
+ref = "unit-code-sector.sector"
+type = '''the unused projections are commuting star projections'''
+
+[[input]]
+kind = "module"
+name = "union"
+ref = "unused-sector.union"
+type = '''commuting projections: ‖x‖² ≤ Re⟨x, ΣP_i x⟩ for x ⊥ ⋂ ker P_i'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''the adjoint of T_[j] is (T^*)_[j]'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''T_[j+M] = T_[j]'''
+
+[[output]]
+name = "selector"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+  [ExactPairing B B'] [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V]
+  {b : Letter n R V → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R) :
+    let S := ringClockSelector z a' B B' b h
+    IsSelfAdjoint S ∧ (∀ j, Commute S (unusedAt z a' B B' b (by omega) j)) ∧
+      ∑ j : Fin (n * R), unusedAt z a' B B' b (show 1 ≤ n * R by omega) (j : ℤ) ≤ S'''
+statement = '''Let $z$ be an object of the centre with unitary half-braiding, $B$ a standard solution, $N=nR\ge2$ and $b$ unit copies in $B$ indexed by the decorated letters. The clock selector $C$ of the ring (\dref{ring-clock-selector}) is self-adjoint, commutes with every unused projection $P_j$ (\dref{unused-projection}), and $\sum_{j<N}P_j\le C$.'''
+lean = "CategoryTheory.Center.ringClockSelector_spec"
+
+[[output]]
+name = "remainder"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+  [ExactPairing B B'] [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+  {b : Letter n R V → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+  {K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : IsSelfAdjoint K) :
+    let X := ringClockRemainder z a' B B' b h K
+    IsSelfAdjoint X ∧ (∀ j, Commute X (unusedAt z a' B B' b (by omega) j)) ∧
+      (‖K‖ ≤ (n * R : ℕ) → ‖X‖ ≤ 8 * (n * R : ℕ) * (((n * R : ℕ) : ℝ) ^ 2) ^ 20 + 4 * ((n * R : ℕ) : ℝ) ^ 6)'''
+statement = '''In the same setting let $K$ be a self-adjoint operator on the data space and $X$ the hopping and program part (\dref{ring-clock-remainder}). Then $X$ is self-adjoint and commutes with every $P_j$, and $\norm X\le8Ns^{20}+4N^6$, $s=N^2$, if $\norm K\le N$.'''
+lean = "CategoryTheory.Center.ringClockRemainder_spec"
+
+[[output]]
+name = "period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+  [ExactPairing B B'] [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+  (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R)
+  {K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V)} (hS : ∀ v, (wordShift (n * R) (Option V) ^ R) (K v) = K ((wordShift (n * R) (Option V) ^ R) v)) :
+    Commute (ringOp a' (ringRotation z B B' (n * R)).toLinearMap ^ R) (clockHamiltonian z a' B B' b h K)'''
+statement = '''Let $z$ be an object of the centre with unitary half-braiding, $B$ a standard solution, $N=nR\ge2$, $b$ a family of morphisms $\funit\to B$ indexed by the decorated letters and $K$ an operator on the data space that commutes with $S_N^R$, $S_N$ the word shift (\dref{word-shift}). Then the clock Hamiltonian of the ring (\dref{ring-clock-hamiltonian}) commutes with $U^R$, $U$ the rotation of the ring by one block (\dref{ring-rotation}).'''
+lean = "CategoryTheory.Center.commute_ringRotation_pow_clockHamiltonian"
+
+[[output]]
+name = "bound"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+  [ExactPairing B B'] [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+  {b : Letter n R V → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+  {K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : IsSelfAdjoint K) (hKN : ‖K‖ ≤ (n * R : ℕ)) :
+    let N : ℝ := (n * R : ℕ)
+    let P : ℤ → RingSpace z a' B (n * R) →L[ℂ] RingSpace z a' B (n * R) :=
+      fun j ↦ unusedAt z a' B B' b (show 1 ≤ n * R by omega) j
+    ∀ x ∈ (⨅ j, LinearMap.ker (P j : RingSpace z a' B (n * R) →ₗ[ℂ] RingSpace z a' B (n * R)))ᗮ,
+      (N ^ 2) ^ 54 / 2 * ‖x‖ ^ 2 ≤ (⟪x, clockHamiltonian z a' B B' b h K x⟫_ℂ).re'''
+statement = '''In the setting of \textbf{remainder} with $\norm K\le N$, $\ip x{Hx}\ge\tfrac12s^{54}\norm x^2$ for the clock Hamiltonian $H$ and every $x$ orthogonal to $\bigcap_j\ker P_j$.'''
+lean = "CategoryTheory.Center.clockHamiltonian_ge_of_unused"

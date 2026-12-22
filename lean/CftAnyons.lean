@@ -16,6 +16,7 @@ import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
+import CftAnyons.Defs.ChiralCylinderNet
 import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
@@ -28,6 +29,7 @@ import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.Cylinder
+import CftAnyons.Defs.CylinderNet
 import CftAnyons.Defs.DGamma
 import CftAnyons.Defs.Dagger.Basic
 import CftAnyons.Defs.Dagger.Dual
@@ -37,6 +39,7 @@ import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DominationDefect
+import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
@@ -407,6 +410,7 @@ import CftAnyons.Results.Limits.HeatBands.LimitTail
 import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
 import CftAnyons.Results.Limits.HeatTrace
+import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
@@ -497,10 +501,13 @@ import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.AlphabetChart
+import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
+import CftAnyons.Results.Nets.TwoCopyFamily
+import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
