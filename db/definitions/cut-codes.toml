@@ -37,7 +37,7 @@ term = "letter of cuts in one bin"
 statement = '''For a set $\iota$ of labels, $g\in\NN$ and a set $J$, a letter gives for each label in $\iota$ either nothing or a pair of an offset in $\upto{g}$ and an element of $J$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. The alphabet of one bin of the code: which labels lie in the bin, at which offset, and with which basis letter. Offsets, not absolute places, so that moving all cuts by one bin is the bin shift. The letters are countable for finitely many labels and countable J. The word space is any space with a Hilbert basis over words, as in cyclic-vector-code.'''
 lean = "CftAnyons.CutLetter"
-lean_status = "todo"
+lean_status = "project"
 uses = ["fin", "naturals"]
 lean_form = '''abbrev CutLetter (ι : Type*) (g : ℕ) (J : Type*) := ι → Option (Fin g × J)'''
 
@@ -47,7 +47,7 @@ term = "word of labels at given places"
 statement = '''For places $x\colon\iota\to\Zmod{n}\times\upto{g}$, each a bin and an offset, and $e\colon\iota\to J$, the word over $\Zmod{n}$ whose letter \dref{cut-letter} in bin $j$ gives for the label $l$ the pair (offset of $x_l$, $e_l$) if $x_l$ lies in bin $j$, and nothing otherwise.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. Rules: places and letters can be read off the word; moving all places by one bin shifts the word as in bin-shift. For n = 0 the bins are the integers.'''
 lean = "CftAnyons.placedWord"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-letter", "ring-sites"]
 lean_form = '''def placedWord {ι J : Type*} {n g : ℕ} (x : ι → ZMod n × Fin g) (e : ι → J) : ZMod n → CutLetter ι g J :=
   fun j l ↦ if (x l).1 = j then some ((x l).2, e l) else none'''
@@ -58,7 +58,7 @@ term = "point of the circle at a place"
 statement = '''For $n\ge1$ and a place $(j,o)\in\Zmod{n}\times\upto{g}$, the point $j/n+o/(ng)$ of $\Circ$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. Rule: one bin further is 1/n of a turn further.'''
 lean = "CftAnyons.gridPoint"
-lean_status = "todo"
+lean_status = "project"
 uses = ["circle", "ring-sites"]
 lean_form = '''noncomputable def gridPoint {n g : ℕ} [NeZero n] (p : ZMod n × Fin g) : UnitAddCircle :=
   ZMod.toAddCircle p.1 + ((p.2.val / (n * g) : ℝ) : UnitAddCircle)'''
@@ -69,7 +69,7 @@ term = "encoding of a tensor power at given places"
 statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. For places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ the encoding is the isometry $\HTensorPow{H}{N}\to\mathcal D$ \dref{hilbert-tensor-power} that sends $b_{e_0}\otimes\dots\otimes b_{e_{N-1}}$ to $B_{w}$, $w$ the placed word of $x$ and $e$ \dref{placed-word}.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. For different places the ranges are orthogonal. For n = 0 the bins are the integers.'''
 lean = "CftAnyons.wordFibre"
-lean_status = "todo"
+lean_status = "project"
 uses = ["placed-word", "hilbert-tensor-power", "hilbert-tensor-power-basis", "isometry"]
 lean_form = '''noncomputable def wordFibre (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
     (x : Fin N → ZMod n × Fin g) : HilbertTensorPow H N →ₗᵢ[ℂ] 𝒟
@@ -81,7 +81,7 @@ term = "operator on the words of a set of bins"
 statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words $w\colon\nu\to\beta$, let $A\subseteq\nu$, and let $(\delta_u)$ be the standard basis of $\ell^2(\beta^A)$. For a bounded operator $o$ on $\ell^2(\beta^A)$ the run operator of $o$ is the bounded operator $O$ on $\mathcal D$ with $\ip{B_v}{OB_w}=\ip{\delta_{v|A}}{o\,\delta_{w|A}}$ if $v$ and $w$ agree off $A$, and $\ip{B_v}{OB_w}=0$ otherwise. That is $o\otimes\one$ \dref{operator-tensor} under $\mathcal D\cong\ell^2(\beta^A)\otimes\ell^2(\beta^{\nu\setminus A})$.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/RunOperator. Any index set ν, any set A and any alphabet. All gates and lifts of the cut code are run operators, so that support on the run (bin-support) and unitarity are proved once.'''
 lean = "CftAnyons.onRun"
-lean_status = "todo"
+lean_status = "project"
 uses = ["operator-tensor", "bounded-operators"]
 lean_form = '''noncomputable def onRun (B : HilbertBasis (ν → β) ℂ 𝒟) (A : Set ν)
     (o : lp (fun _ : A → β ↦ ℂ) 2 →L[ℂ] lp (fun _ : A → β ↦ ℂ) 2) : 𝒟 →L[ℂ] 𝒟
@@ -93,7 +93,7 @@ term = "places of the labels shown in a set of bins"
 statement = '''For $A\subseteq\Zmod{n}$ and $N,g\in\NN$, a mask gives for each bin in $A$ and each label in $\upto{N}$ either nothing or an offset in $\upto{g}$. It is what a word of letters \dref{cut-letter} shows on $A$ apart from the elements of $J$.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/WindowOperator. For finite A, in particular for n ≥ 1, there are finitely many masks. For n = 0 the bins are the integers. A mask may show a label never, once or several times.'''
 lean = "CftAnyons.Mask"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-letter", "fin", "ring-sites"]
 lean_form = '''abbrev Mask {n : ℕ} (A : Set (ZMod n)) (N g : ℕ) := A → Fin N → Option (Fin g)'''
 
@@ -103,7 +103,7 @@ term = "mask of a configuration"
 statement = '''For places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ and $A\subseteq\Zmod{n}$, the mask \dref{label-mask} that gives in the bin $j\in A$ for the label $l$ the offset of $x_l$ if $x_l$ lies in bin $j$, and nothing otherwise.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/WindowOperator. The mask of every word placed-word x e. For n = 0 the bins are the integers.'''
 lean = "CftAnyons.placeMask"
-lean_status = "todo"
+lean_status = "project"
 uses = ["label-mask"]
 lean_form = '''def placeMask {n N g : ℕ} (A : Set (ZMod n)) (x : Fin N → ZMod n × Fin g) : Mask A N g :=
   fun j l ↦ if (x l).1 = j then some (x l).2 else none'''
@@ -114,7 +114,7 @@ term = "operator on the slots of the labels in a mask"
 statement = '''Let $c$ be a mask \dref{label-mask} with labels in $\upto{N}$. A bounded operator $S$ on $\HTensorPow{H}{N}$ \dref{hilbert-tensor-power} is slot local for $c$ if it commutes with $\Place{l}{a}$ \dref{tensor-place} for every bounded operator $a$ on $H$ and every label $l$ that $c$ shows in no bin.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/WindowOperator. For an operator on two factors it holds as soon as both labels occur in the mask (commute_place_placePair). The operator acts on all N slots, so no tensor power over a subset of the labels appears.'''
 lean = "CftAnyons.IsSlotLocal"
-lean_status = "todo"
+lean_status = "project"
 uses = ["label-mask", "hilbert-tensor-power", "tensor-place", "bounded-operators"]
 lean_form = '''def IsSlotLocal {A : Set (ZMod n)} (c : Mask A N g) (S : HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N) : Prop :=
   ∀ l, (∀ j, c j l = none) → ∀ a : H →L[ℂ] H, Commute S (HilbertTensorPow.place l a)'''
@@ -125,7 +125,7 @@ term = "window operator of a family of operators"
 statement = '''Let $n\ge1$, $A\subseteq\Zmod{n}$, $(b_j)_{j\in J}$ a Hilbert basis of $H$, $j_0\in J$, and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. For a mask $c$ \dref{label-mask} let $E_c$ be the set of the $e\colon\upto{N}\to J$ with $e_l=j_0$ for every label $l$ that $c$ shows in no bin, and for $e\in E_c$ let $u(c,e)$ be the word on $A$ that has for the label $l$ in bin $j$ the pair of $c_j(l)$ and $e_l$, or nothing if $c_j(l)$ is nothing. Let $T_c$ be a bounded operator on $\HTensorPow{H}{N}$ \dref{hilbert-tensor-power} for every mask $c$, and $z\in\CC$. The window operator is the run operator \dref{run-operator} of the operator $o$ on $\ell^2$ of the words on $A$ with $\ip{\delta_{u(c,e')}}{o\,\delta_{u(c,e)}}=\ip{b_{e'}}{T_cb_e}$ for $e,e'\in E_c$, where $b_e=b_{e_0}\otimes\dots\otimes b_{e_{N-1}}$, with $\ip{\delta_u}{o\,\delta_{u(c,e)}}=0$ for every word $u$ on $A$ that is not $u(c,e')$ for some $e'\in E_c$, and with $o\,\delta_u=z\,\delta_u$ for all words $u$ on $A$ that are not of the form $u(c,e)$ for any mask $c$ and $e\in E_c$.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/WindowOperator. The words not of the form u(c,e) are those in which a label occurs twice with different letters; z is 1 for gates and 0 for lifts. For missing or doubled labels the caller chooses T_c. The letter j_0 is auxiliary: if T_c is slot local (slot-local) the action on word-fibre does not depend on it (word-fibres.action). Masks are finitely many, so the sum over c is finite.'''
 lean = "CftAnyons.windowOp"
-lean_status = "todo"
+lean_status = "project"
 uses = ["run-operator", "label-mask", "hilbert-tensor-power", "hilbert-tensor-power-basis"]
 lean_form = '''noncomputable def windowOp [NeZero n] {A : Set (ZMod n)} (b : HilbertBasis J ℂ H)
     (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟) (j₀ : J)
@@ -137,7 +137,7 @@ term = "word of labels some of which are absent"
 statement = '''For $x$ that gives for each label in $\iota$ either nothing or a place in $\Zmod{n}\times\upto{g}$, and $e\colon\iota\to J$, the word over $\Zmod{n}$ whose letter \dref{cut-letter} in bin $j$ gives for the label $l$ the pair (offset of $x_l$, $e_l$) if $x_l$ is a place in bin $j$, and nothing otherwise.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. If no label is absent this is placed-word. The parent isometry of the code gives such words, in which all new labels are absent.'''
 lean = "CftAnyons.partialWord"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-letter", "ring-sites"]
 lean_form = '''def partialWord {ι J : Type*} {n g : ℕ} (x : ι → Option (ZMod n × Fin g)) (e : ι → J) : ZMod n → CutLetter ι g J :=
   fun j l ↦ (x l).bind fun p ↦ if p.1 = j then some (p.2, e l) else none'''
@@ -148,7 +148,7 @@ term = "creation of a label in a set of bins"
 statement = '''Let $A\subseteq\Zmod{n}$ be finite, $t\in\iota$ a label, $j_0\in J$, and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}. For every word $u$ on $A$ let $a_u\colon A\times\upto{g}\to\CC$ be amplitudes. Let $U$ be the set of the words $u$ on $A$ in which $t$ is absent and $\sum_y\abs{a_u(y)}^2=1$. For $u\in U$ let $\psi_u=\sum_ya_u(y)\,\delta_{u,y}$ in $\ell^2$ of the words on $A$, where $\delta_{u,y}$ is the basis vector of the word $u$ with $t$ written at the place $y$ with the letter $j_0$. The families $(\delta_u)_{u\in U}$ and $(\psi_u)_{u\in U}$ are orthonormal and orthogonal to each other. The creation operator of $t$ is the run operator \dref{run-operator} of the unitary that exchanges $\delta_u$ and $\psi_u$ for all $u\in U$ and is the identity on the orthogonal complement of all these vectors.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. Unitary for every family of amplitudes, since the normalisation is tested inside the definition. The cut circuit takes the amplitudes pair-amplitude with a relation that contains two conditions. R1: the left label lies in the first parent bin of the run, so that only one window acts; without it the windows of several runs that contain both labels would act one after the other. R2: the two labels are at the distance of neighbours; without it the gate could act for a wrong pair or on words that no configuration gives. Words in which t occurs twice in A are fixed. One occurrence in A and one outside A is not excluded: such words may be changed. The letter j_0 is that of the vacuum vector Ω in a basis of H that contains Ω.'''
 lean = "CftAnyons.createOp"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-letter", "run-operator", "unitary"]
 lean_form = '''noncomputable def createOp {A : Set (ZMod n)} [Fintype A] (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) (t : ι) (j₀ : J)
     (a : (A → CutLetter ι g J) → A × Fin g → ℂ) : 𝒟 →L[ℂ] 𝒟'''
@@ -159,7 +159,7 @@ term = "amplitudes that depend on the places of two labels"
 statement = '''Let $A\subseteq\Zmod{n}$, let $s,s'\in\iota$ be labels, $C$ a relation on $A\times\upto{g}$ and $a_{p,p'}\colon A\times\upto{g}\to\CC$ for $p,p'\in A\times\upto{g}$. For a word $u$ on $A$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter} the amplitudes are $a_{p,p'}$ if $s$ and $s'$ each occur exactly once in $u$, $s$ at the place $p$ and $s'$ at $p'$, and $C(p,p')$ holds. Otherwise they are $0$.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelCreation. The amplitudes of label-creation for the gate that writes the new label between two neighbours s, s'. The relation is given in the module of the cut circuit; it contains R1 and R2, see label-creation.'''
 lean = "CftAnyons.pairAmplitude"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-letter", "ring-sites"]
 lean_form = '''noncomputable def pairAmplitude {A : Set (ZMod n)} (s s' : ι) (cond : A × Fin g → A × Fin g → Prop)
     (a : A × Fin g → A × Fin g → A × Fin g → ℂ) (u : A → CutLetter ι g J) (y : A × Fin g) : ℂ
@@ -171,7 +171,7 @@ term = "place on the finer grid"
 statement = '''Let $n\ge1$, $m=2n$ and $2g'=Mg$. For a place $(j,o)\in\Zmod{n}\times\upto{g}$, a bin and an offset, and $c\in\upto{M}$ let $P=M(jg+o)+c$, with $j$ read in $\{0,\dots,n-1\}$. The child place is the pair in $\Zmod{m}\times\upto{g'}$ of the integral part of $P/g'$ and the remainder of $P$ modulo $g'$.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The coarse grid has ng points, the fine one mg' = Mng. P is the number of the fine point: the coarse point number jg + o is the fine point number M(jg + o), and c counts the fine steps from it. The parent bin j has the child bins 2j and 2j+1. The Lean form takes any m; the results assume m = 2n.'''
 lean = "CftAnyons.childPlace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ring-sites", "fin"]
 lean_form = '''def childPlace {n g g' M : ℕ} (m : ℕ) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) : ZMod m × Fin g' :=
   (((M * (p.1.val * g + p.2.val) + c.val) / g' : ℕ), ⟨(M * (p.1.val * g + p.2.val) + c.val) % g', _⟩)'''
@@ -211,5 +211,5 @@ notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/pro
 lean = "CftAnyons.spreadIsometry"
 lean_status = "todo"
 uses = ["cut-letter", "spread-matrix", "isometry", "ring-sites"]
-lean_form = '''def spreadIsometry [NeZero n] [NeZero m] [NeZero M] (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟)
+lean_form = '''def spreadIsometry [Fintype ι'] [NeZero n] [NeZero m] [NeZero M] (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟)
     (B' : HilbertBasis (ZMod m → CutLetter ι' g' J) ℂ 𝒟') (hm : m = 2 * n) (hg : 2 * g' = M * g) (f : ι ↪ ι') : 𝒟 →ₗᵢ[ℂ] 𝒟''''

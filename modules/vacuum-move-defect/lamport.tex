@@ -1,0 +1,95 @@
+\modulehead{vacuum-move-defect}{Moving the cuts of the vacuum by a small amount costs little in norm}
+\begin{statement}
+\textbf{norm.} Let $A$ be an irreducible net on the circle \dref{circle-net-irreducible} with vacuum $\Omega$ on $H$, $K$ a Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ maps with $\adj{\pi_I(a)}=\pi_I(\adj{a})$ for every proper arc $I$ and $a\in A(I)$. If
+$S\colon H\to K$ is a vacuum intertwiner of $\pi$ \dref{vacuum-intertwiner}, then $\norm{S}=\norm{S\Omega}$.
+
+\textbf{defect.} Let $A$ be a net on the circle, $R$ unitaries, and fix data of a moving vacuum for them \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$
+\dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the isometries $\MovVac{k}{x}$ \dref{moving-vacuum}. Let $F_k$ be the amplitude \dref{cut-law} for $\xi$ and $\varepsilon$. Suppose that $A$ is strongly additive
+\dref{circle-net-strongly-additive} and irreducible \dref{circle-net-irreducible}, and let $k\in\NN$ and $\delta>0$. For configurations $x,x'$ of stage $k$ let $G(x',x)=\CutMoves{V}{V'}$ with $V_i=W_{k,x_i}$ and $V'_i=W_{k+1,x'_i}$
+\dref{cut-moves}. Then there is $h>0$ such that $\norm{F_k(x)G(x',x)\MovVac{k}{x}\eta-F_k(x')G(x',x')\MovVac{k}{x'}\eta}\le\delta\norm{\eta}$ for all $\eta\in H$ and all $x,x'$ with $\norm{x'_i-x_i}\le h$ for every $i$.
+\end{statement}
+
+\begin{proof}
+All Hilbert spaces are complex, and $H$ is the Hilbert space of the net $A$ with vacuum $\Omega$, $\norm{\Omega}=1$ \dref{circle-net}. For real $a$ let $[a]$ be its class in $\Circ$. Then $\norm{w}$, $w\in\Circ$, is the least $\abs{a}$ with $[a]=w$.
+
+\step{1}{1} \textbf{norm} holds. Assume its hypotheses.
+
+\step{2}{1} $\adj{S}\pi_I(a)=a\adj{S}$ for every proper arc $I$ and $a\in A(I)$.
+\pf $\adj{a}\in A(I)$, so $\pi_I(\adj{a})S=S\adj{a}$ \dref{vacuum-intertwiner}. Take adjoints. By hypothesis $\adj{\pi_I(\adj{a})}=\pi_I(a)$.
+
+\step{2}{2} There is $z\in\CC$ with $\adj{S}S=z\one$.
+\pf For $a\in A(I)$, $a\,\adj{S}S=\adj{S}\pi_I(a)S=\adj{S}S\,a$ by $\langle2\rangle1$ and \dref{vacuum-intertwiner}. So $\adj{S}S$ commutes with $A(I)$ for every proper arc $I$. Use \dref{circle-net-irreducible}.
+
+\step{2}{3} $\norm{S\eta}=\norm{S\Omega}\norm{\eta}$ for every $\eta\in H$.
+\pf $\norm{S\eta}^2=\ip{\eta}{\adj{S}S\eta}=z\norm{\eta}^2$ by $\langle2\rangle2$. For $\eta=\Omega$ this is $\norm{S\Omega}^2=z$. So $\norm{S\eta}^2=\norm{S\Omega}^2\norm{\eta}^2$.
+
+\qedstep{2}
+\pf $\langle2\rangle3$ gives $\norm{S}\le\norm{S\Omega}$, and $\norm{S\Omega}\le\norm{S}\norm{\Omega}=\norm{S}$.
+
+\step{1}{2} (Setting.) From here on assume the hypotheses of \textbf{defect}. Let $N=N_k$, $F=F_k$, $\rho=\rho_{k+1}$ and let $P$ be the set of the configurations $x\colon\upto{N}\to\Circ$ with the metric $d(x,x')=\max_i\norm{x'_i-x_i}$. Then
+$N\ge2$, $i-1\ne i$ modulo $N$ for every $i\in\upto{N}$, $\rho>0$, and $P$ and $P\times P$ are compact.
+\pf $m\ge1$ is even \dref{moving-vacuum-data}, so $m\ge2$ and $N=2^km\ge2$ \dref{cut-count}. So $N$ does not divide $1$. $\rho>0$ by \dref{cut-radius}, since $q\ge1$. $\Circ$ is compact, and $d$ induces the product topology.
+
+\step{1}{3} $F\colon P\to\RR$ is continuous.
+\pf Induction on $k$. For $\varepsilon>0$ the function $u\mapsto g_\varepsilon(u)=(\max(0,1-\norm{u}/\varepsilon)/\varepsilon)^{1/2}$ is continuous on $\Circ$ \dref{hat-amplitude}, and all $\varepsilon_j>0$ \dref{cut-jitter}. By \dref{cut-law} $F_0$ is a finite product
+of functions $g_{\varepsilon_0}(x_i-x_0-\xi_i)$. And $F_{j+1}(z)$ is the product of $F_j$ at the labels $z_{2i}$ and of finitely many $g_{\varepsilon_{j+1}}$ at points of $\Circ$ that depend continuously on $z$, because $w\mapsto[\tfrac12\norm{w}]$ is continuous.
+
+\step{1}{4} For $x,x'\in P$ let $T(x',x)=G(x',x)\MovVac{k}{x}\colon H\to\HTensorPow{H}{N}$. Every $T(x',x)$ is an isometry, and $(x,x')\mapsto T(x',x)\eta$ is continuous on $P\times P$ for every $\eta\in H$.
+
+\step{2}{1} $T(x',x)$ is an isometry.
+\pf $\MovVac{k}{x}$ is an isometry \dref{moving-vacuum}, \dref{isometry} and $G(x',x)$ is unitary \dref{cut-moves}, \dref{unitary}.
+
+\step{2}{2} For $s,t\in\RR^N$ let $\tilde G(t,s)=G(([t_i])_i,([s_i])_i)$. Then $(s,t)\mapsto\tilde G(t,s)\zeta$ is continuous on $\RR^N\times\RR^N$ for every $\zeta\in\HTensorPow{H}{N}$.
+\pf For real $a$ let $S_a=W_{k,[a]}$ and $S'_a=W_{k+1,[a]}$. These are unitaries with $S_{a+u}R(u)=(R(u)\otimes R(u))S_a$ and the same for $S'$, because $[a+u]=[a]+u$ and $W$ is covariant, and $R$ is a rotation group of $A$ \dref{moving-vacuum-data}. By
+$\langle1\rangle2$ $i-1\ne i$ for all $i$. So \mref{cut-change.family} applies with $n=N$. Its operator for the old cuts $s$ and the new cuts $t$ is $G_1G_0$, where $G_1$ is the product over the odd and $G_0$ that over the even $i$, in increasing order from left to right, of
+the gates $\PairPlace{i-1}{i}{\TransGate{S_{s_i}}{S'_{t_i}}}$ \dref{transition-gate}. By \dref{cut-moves} this is $\tilde G(t,s)$.
+
+\step{2}{3} $(x,x')\mapsto G(x',x)\zeta$ is continuous on $P\times P$ for every $\zeta\in\HTensorPow{H}{N}$.
+\pf Let $(x^0,x'^0)\in P\times P$ and choose real lifts $s^0,t^0$ of its entries. For $(x,x')\in P\times P$ choose reals $\alpha_i,\beta_i$ with $[\alpha_i]=x_i-x^0_i$, $\abs{\alpha_i}=\norm{x_i-x^0_i}$, $[\beta_i]=x'_i-x'^0_i$ and
+$\abs{\beta_i}=\norm{x'_i-x'^0_i}$. Then $G(x',x)=\tilde G(t^0+\beta,s^0+\alpha)$. If $(x,x')\to(x^0,x'^0)$, then $\alpha,\beta\to0$, and $\tilde G(t^0+\beta,s^0+\alpha)\zeta\to\tilde G(t^0,s^0)\zeta=G(x'^0,x^0)\zeta$ by $\langle2\rangle2$.
+
+\qedstep{2}
+\pf Let $(x^0,x'^0)\in P\times P$ and $\zeta=\MovVac{k}{x^0}\eta$. As $G(x',x)$ is unitary,
+$$\norm{T(x',x)\eta-T(x'^0,x^0)\eta}\le\norm{\MovVac{k}{x}\eta-\MovVac{k}{x^0}\eta}+\norm{G(x',x)\zeta-G(x'^0,x^0)\zeta}.$$
+For $(x,x')\to(x^0,x'^0)$ the first term tends to $0$ by \mref{moving-vacuum.continuous} and the second by $\langle2\rangle3$. The first claim is $\langle2\rangle1$.
+
+\step{1}{5} For $x,x'\in P$ let $D(x',x)=F(x)T(x',x)-F(x')T(x',x')$. Then $f(x,x')=D(x',x)\Omega$ is continuous on $P\times P$, and $f(x,x)=0$ for every $x\in P$.
+\pf $(x,x')\mapsto(x',x')$ is continuous, so $\langle1\rangle3$ and $\langle1\rangle4$ with $\eta=\Omega$ give the first claim. The second holds because $D(x,x)=0$.
+
+\step{1}{6} If $x,x'\in P$ and $\norm{x'_i-x_i}\le\rho$ for all $i$, then $\norm{D(x',x)}=\norm{D(x',x)\Omega}$.
+
+\step{2}{1} The claim holds if $F(x)=0$ or $F(x')=0$.
+\pf Then $D(x',x)=cT$ with $c\in\RR$ and an isometry $T$, by $\langle1\rangle4$: $c=-F(x')$ and $T=T(x',x')$ if $F(x)=0$, and $c=F(x)$ and $T=T(x',x)$ if $F(x')=0$. So $\norm{cT\eta}=\abs{c}\norm{\eta}$ for all $\eta\in H$, and since $\norm{\Omega}=1$ both sides are
+$\abs{c}$.
+
+\step{2}{2} Let $F(x)\ne0$ and $F(x')\ne0$. There are real lifts $y'$ of $x'$ that are circle cuts with the constant radius $\rho$ \dref{circle-cuts}, and a pasted representation $\pi$ for $y'$, $\rho$ and the transitions $W_{k+1,x'_i}$ \dref{pasted-representation}
+such that $T(x',x)$ is a vacuum intertwiner of $\pi$.
+\pf Let $s$ be any real lift of $x_0$. By \mref{moving-vacuum.lifts} for $x,x',s$, which uses $F(x)\ne0$, there are real lifts $y$ of $x$ and $y'$ of $x'$, and $y'$ with the radius $\rho$ are circle cuts. Only $y'$ is used. Now \mref{moving-vacuum.moved} for $x,x'$ and $y'$ gives
+$\pi$ and the claim on $T(x',x)=G(x',x)\MovVac{k}{x}$.
+
+\step{2}{3} In the situation of $\langle2\rangle2$ $T(x',x')$ is a vacuum intertwiner of the same $\pi$.
+\pf We apply \mref{moving-vacuum.moved} to the pair $x',x'$ in place of $x,x'$ and to the same lifts $y'$. Its hypotheses are $F(x')\ne0$, $\norm{x'_i-x'_i}=0\le\rho$, and that $y'$ are lifts of $x'$ that are circle cuts with the radius $\rho$. The pasted representations in its
+conclusion are those for $y'$, $\rho$ and $W_{k+1,x'_i}$. They do not depend on the first configuration, and $\pi$ is one of them. The conclusion is that $G(x',x')\MovVac{k}{x'}$ is a vacuum intertwiner of every one of them.
+
+\step{2}{4} In the situation of $\langle2\rangle2$ $D(x',x)$ is a vacuum intertwiner of $\pi$, and $\adj{\pi_I(a)}=\pi_I(\adj{a})$ for every proper arc $I$ and $a\in A(I)$.
+\pf For $a\in A(I)$ the operator $\pi_I(a)$ is linear, so $\langle2\rangle2$ and $\langle2\rangle3$ give $\pi_I(a)D(x',x)=F(x)T(x',x)a-F(x')T(x',x')a=D(x',x)a$ \dref{vacuum-intertwiner}. By \dref{pasted-representation} $\pi$ is a locally normal family for $A$ on
+all proper arcs. So $\pi_I$ is a locally normal representation of $A$ on $\{I\}$ \dref{locally-normal-family}, and it preserves adjoints on $A(I)$ \dref{locally-normal-representation}.
+
+\qedstep{2}
+\pf If an amplitude vanishes, use $\langle2\rangle1$. Otherwise use $\langle1\rangle1$ for $K=\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}, $\pi$ and $S=D(x',x)$. Its hypotheses are $\langle2\rangle4$ and the irreducibility of $A$.
+
+\step{1}{7} There is $h_0>0$ such that $\norm{f(x,x')}<\delta$ for all $x,x'\in P$ with $d(x,x')<h_0$.
+\pf $f$ is continuous on the compact metric space $P\times P$ by $\langle1\rangle2$ and $\langle1\rangle5$, with the metric that is the larger of the distances of the two entries. So $f$ is uniformly continuous. Let $h_0>0$ be such that $\norm{f(p)-f(p')}<\delta$ whenever $p,p'\in P\times P$
+have distance less than $h_0$. The points $(x,x')$ and $(x,x)$ have distance $d(x,x')$, and $f(x,x)=0$ by $\langle1\rangle5$.
+
+\step{1}{8} \textbf{defect} holds with $h=\min(\rho,h_0/2)$.
+\pf $h>0$ by $\langle1\rangle2$ and $\langle1\rangle7$, and $h$ does not depend on $x,x',\eta$. Let $\norm{x'_i-x_i}\le h$ for every $i$. Then $\norm{x'_i-x_i}\le\rho$ and $d(x,x')\le h_0/2<h_0$. So $\norm{D(x',x)}=\norm{f(x,x')}<\delta$ by $\langle1\rangle6$ and
+$\langle1\rangle7$, and $\norm{D(x',x)\eta}\le\delta\norm{\eta}$. By $\langle1\rangle4$ and $\langle1\rangle5$ $D(x',x)\eta$ is the vector in the statement.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle1$ and $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+There is no formula for $h$. It depends on $k$, $\delta$, the net and the data, and comes from compactness. Strong additivity enters only through \mref{moving-vacuum.moved}, and irreducibility only through \textbf{norm} in $\langle1\rangle6$.
+For Lean: $\langle1\rangle3$ is the lemma \texttt{continuous\_cutLaw} that comes with \dref{cut-law}. The passage from real lifts to $\Circ$ in $\langle1\rangle4$ says that the product of the quotient maps $\RR\to\Circ$ is an open quotient map.
+\end{remark}
