@@ -442,6 +442,10 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   without literature. Modules expectation-basis, two-interval-growth, decoupled-representation, rigidity-from-finite-index, then
   uniform-inverse-completely-rational, the headline theorem. The star keeps `rigid`, the weaker assumption. Four slots.
 
+- (19:33) examples is done: an ultralocal net with non-commutative arc algebras satisfies every field of IsRationalVacuumNet (bdc00350).
+  No conformal field theory, no evidence for the star. It now corrects the texts that called the trivial net the only example, applies the
+  star to this net (`ultralocal-lattice-realised`), and later proves index one for it with the definitions of site.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
