@@ -165,6 +165,7 @@ import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SectorClauses
+import CftAnyons.Defs.SectorData
 import CftAnyons.Defs.SectorGate
 import CftAnyons.Defs.SectorHamiltonian
 import CftAnyons.Defs.SectorLetter
@@ -359,6 +360,7 @@ import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.LpWeightedCompContinuity
 import CftAnyons.ForMathlib.MatchingContraction
+import CftAnyons.ForMathlib.MatrixSubmatrixNorm
 import CftAnyons.ForMathlib.MultilinearDenseSpan
 import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
@@ -481,6 +483,9 @@ import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SectorClockLocal
+import CftAnyons.Results.Carrier.SectorClockLocal.Arcs
+import CftAnyons.Results.Carrier.SectorClockLocal.Certificates
+import CftAnyons.Results.Carrier.SectorClockLocal.Gates
 import CftAnyons.Results.Carrier.SectorClockLocal.Terms
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
