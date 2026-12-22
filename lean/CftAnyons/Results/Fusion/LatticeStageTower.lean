@@ -71,7 +71,7 @@ private theorem FiniteSpinTower.exists_stageTower {A : CircleNet H} {Rot : ℝ �
   · rw [hP, hP, comp_of_le_of_succ_comp T.isStarProjection T.P_succ_comp h]
   · refine T.summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun k ↦ ?_
     rw [hP]
-    exact norm_comp_sub_comp_le (hc (k + 1)) (hV k)
+    exact norm_comp_sub_comp_le_of_intertwine (hc (k + 1)) (hV k)
 
 end CftAnyons
 
