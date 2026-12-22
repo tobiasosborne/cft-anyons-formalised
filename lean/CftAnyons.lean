@@ -304,6 +304,7 @@ import CftAnyons.Results.Carrier.UnitCodeSector
 import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnitSpinLift
 import CftAnyons.Results.Carrier.UnusedSector
+import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
 import CftAnyons.Results.Fusion.BankCutIndependence
