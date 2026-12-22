@@ -174,7 +174,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [lattice-collars](modules/lattice-collars/module.toml) | Later stages stay in a slightly larger arc | L41 | lattice-arcs | none | accepted (Lamport review waived) |
 | [unit-spin-lift](modules/unit-spin-lift/module.toml) | Spin matrices lift to code-preserving ring gates of the same norm | L41, L15 | lattice-annulus, ring-locality, spherical-trace, unit-code-ring | none | verified |
 | [neutral-ring-spin-action](modules/neutral-ring-spin-action/module.toml) | Spin operators on the groups of the neutral ring | L41, L57 | neutral-ring-idle, neutral-ring-schedule, unit-code-ring, unit-spin-lift | none | verified (Lamport review waived) |
-| [site-spin-lift](modules/site-spin-lift/module.toml) | Lifts of spin operators to the ring of sites | L41 | clock-group-code, nested-block-bend, neutral-ring-spin-action, ring-locality, ring-of-blocks, stage-algebra | none | accepted (Lamport review waived) |
+| [site-spin-lift](modules/site-spin-lift/module.toml) | Lifts of spin operators to the ring of sites | L41 | clock-group-code, nested-block-bend, neutral-ring-spin-action, ring-locality, ring-of-blocks, spherical-trace, stage-algebra | none | accepted (Lamport review waived) |
 | [lattice-representatives](modules/lattice-representatives/module.toml) | Lattice representatives of the local observables | L41 | clock-group-code, lattice-arcs, ring-of-blocks, site-spin-lift | none | accepted (Lamport review waived) |
 | [spin-tower-repad](modules/spin-tower-repad/module.toml) | A finite spin tower with prescribed padding and first stage | L41 | none | none | accepted (Lamport review waived) |
 | [ring-clock-form](modules/ring-clock-form/module.toml) | The clock Hamiltonian of the ring as a sum of arc operators | L41 | none | none | verified (Lamport review waived) |
@@ -771,6 +771,7 @@ graph BT
   neutral-ring-spin-action --> site-spin-lift
   ring-locality --> site-spin-lift
   ring-of-blocks --> site-spin-lift
+  spherical-trace --> site-spin-lift
   stage-algebra --> site-spin-lift
   clock-group-code --> lattice-representatives
   lattice-arcs --> lattice-representatives
