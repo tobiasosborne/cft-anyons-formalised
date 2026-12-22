@@ -10,7 +10,7 @@ public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.ForMathlib.Ell2Basis
 public import CftAnyons.ForMathlib.UnitAddCircleDiffeoLift
 import CftAnyons.Defs.CircleDiffeoLift
-import CftAnyons.ForMathlib.FourierRealForm
+import CftAnyons.ForMathlib.FourierHilbertBasisVolume
 import CftAnyons.ForMathlib.IsometryRestrictHom
 import CftAnyons.ForMathlib.IsometryStrongContinuity
 import CftAnyons.ForMathlib.LpWeightedCompContinuity
@@ -273,5 +273,66 @@ private theorem spinRep_sign {φ ψ : DiffeoLift} {k : ℤ} (h : ∀ t, φ.val t
   induction t using QuotientAddGroup.induction_on with | _ t
   change ((t + ((-k : ℤ) : ℝ) : ℝ) : UnitAddCircle) = t
   simp
+
+/-- A lift of a circle diffeomorphism that fixes the points of an open connected set acts as a sign
+on the vectors that are localised in this set. -/
+private theorem spinRep_trivial {g : circleDiffeoGroup} {φ : DiffeoLift}
+    (hφ : ∀ t, g.val (circleTurnPoint t) = circleTurnPoint (φ.val t)) {J : Set (OnePoint ℝ)}
+    (hJ : IsOpen J) (hJ' : IsPreconnected J) (hfix : ∀ p ∈ J, g.val p = p) :
+    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace J, spinRep φ x = σ • x := by
+  have hψ := lift_inv hφ
+  have hfix' (p : OnePoint ℝ) (hp : p ∈ J) : (g⁻¹).val p = p :=
+    g.val.symm_apply_eq.mpr (hfix p hp).symm
+  have hK : IsPreconnected (circleTurnPoint_periodic.lift ⁻¹' J) :=
+    (isHomeomorph_lift_circleTurnPoint.homeomorph _).isPreconnected_preimage.mpr hJ'
+  have hsq : EqOn (spinWeight φ⁻¹ ^ 2) 1 (circleTurnPoint_periodic.lift ⁻¹' J) := by
+    intro x hx
+    induction x using QuotientAddGroup.induction_on with | _ t
+    have hev : ∀ᶠ s in 𝓝 t, circleTurnPoint ((φ⁻¹).val s) = circleTurnPoint (id s) := by
+      filter_upwards [(hJ.preimage continuous_circleTurnPoint).mem_nhds hx] with s hs
+      rw [← hψ, hfix' _ hs, id]
+    obtain ⟨k, hk⟩ := exists_int_of_circleTurnPoint_eq hev.self_of_nhds
+    have hd : deriv (φ⁻¹).val t = 1 := (deriv_eq_of_circleTurnPoint_comp_eq
+      (φ⁻¹).val.continuous.continuousAt continuousAt_id hev).trans (deriv_id t)
+    have he : (2 : ℕ) * (Real.pi * Complex.I * (((t + k : ℝ) : ℂ) - t)) =
+        k * (2 * Real.pi * Complex.I) := by
+      push_cast
+      ring
+    change spinWeight φ⁻¹ (t : UnitAddCircle) ^ 2 = 1
+    rw [spinWeight_coe, hd, hk, id, Real.sqrt_one, Complex.ofReal_one, one_mul, ← Complex.exp_nat_mul,
+      he, Complex.exp_int_mul_two_pi_mul_I]
+  obtain ⟨σ, hσ⟩ : ∃ σ : ℤˣ, ∀ x ∈ circleTurnPoint_periodic.lift ⁻¹' J,
+      spinWeight φ⁻¹ x = ((σ : ℤ) : ℂ) := by
+    obtain h | h := hK.eq_one_or_eq_neg_one_of_sq_eq (continuous_spinWeight φ⁻¹).continuousOn hsq
+    · exact ⟨1, fun x hx ↦ by simp [h hx]⟩
+    · exact ⟨-1, fun x hx ↦ by simp [h hx]⟩
+  refine ⟨σ, fun x hx ↦ spinRep_eq_smul ?_⟩
+  have hx' := (mem_majoranaSpace_iff_ae isMajoranaVector_iff_turnFun).mp hx
+  filter_upwards [hx', (φ⁻¹).quasiMeasurePreserving_toCircle.ae hx'] with t h₁ h₂
+  have hp := lift_toCircle hψ t
+  by_cases ht : circleTurnPoint_periodic.lift t ∈ J
+  · rw [hσ t ht, isHomeomorph_lift_circleTurnPoint.injective (hp.trans (hfix' _ ht))]
+  · rw [h₁ ht, h₂ fun h ↦ ht ?_, mul_zero, mul_zero]
+    rw [hp] at h
+    rwa [(g⁻¹).val.injective (hfix' _ h)] at h
+
+/-! ### The antilinear part -/
+
+/-- The antilinear part of a lift has oscillatory integrals as matrix entries. -/
+private theorem spinRep_antilinear_apply (φ : DiffeoLift) (n m : ℕ) :
+    (spinRep φ (ell2Basis ℕ n) + Complex.I • spinRep φ (Complex.I • ell2Basis ℕ n) :
+      lp (fun _ : ℕ ↦ ℂ) 2) m =
+      2 * ∫ t in (0 : ℝ)..1, (√(deriv φ.val t) : ℂ) * Complex.exp (2 * Real.pi * Complex.I *
+        ((n + 1 / 2 : ℝ) * t + (m + 1 / 2 : ℝ) * φ.val t)) := by
+  obtain ⟨b, hb, hb'⟩ := AddCircle.exists_hilbertBasis_ae_eq_fourier
+  -- the coordinates of a one-particle vector are inner products with the characters
+  have hcoord (x : lp (fun _ : ℕ ↦ ℂ) 2) : x m = √2 * conj (inner ℂ (b m) (turnFun x)) := by
+    rw [← b.repr_apply_apply, hb]
+    exact (isMajoranaVector_turnFun x).2 m
+  -- the antilinear part of a basis vector is a character with a negative index
+  have hbasis : turnFun (ell2Basis ℕ n) - Complex.I • turnFun (Complex.I • ell2Basis ℕ n) =
+      (√2 : ℂ) • b (-n - 1 : ℤ) := by
+    sorry
+  sorry
 
 end CftAnyons
