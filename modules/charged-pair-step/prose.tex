@@ -1,0 +1,58 @@
+We use the notation of the statement. So $m=2n$, $ms\ge1$, $\delta=2R'/R$ is a positive integer with $\delta R=2R'$, and $\omega$ is the slot word of one pair, with
+$2s$ letters, the first $t$ of them coarse. Products of morphisms apply the rightmost first. Let $X=Y^{\otimes2s}$, and let $C_\pi(x,(y_0,y_1))$ be the matrix of the
+circuit at the parent $\pi<n$ (\dref{bin-circuit}). For unit letters $h_0,\dots,h_{N-1}$ and a charged letter $k$ with values in $Y^{\otimes\ell}$ let $[h]$ be the word of the $h_\nu$ (\dref{unit-word}) and
+$[k,a;h]$ the word with $k$ in the cell $a$ and the $h_\nu$ in the others (\dref{mark-word}), both regrouped to $N\ell$ sites (\dref{block-power-iso}).
+
+\paragraph{Positions.}
+The blocks of a pair of children are numbered by $z=\varepsilon R'+i'$, with the child $\varepsilon\in\{0,1\}$ and the block $i'<R'$. So $0\le z<2R'=\delta R$, and also
+$z=\delta i+v$ with $i<R$ and $v<\delta$. The block $i$ of the parent is replaced by the $\delta$ blocks $\delta i+v$ of the pair. The mark at the block $i$ of the group $a$ is at the position
+$aR+i$ on the old ring. The new position is
+\[
+  (2a+\varepsilon)R'+i'=a\cdot2R'+\delta i+v=\delta(aR+i)+v .
+\]
+Every new position occurs exactly once, for one $(a,i,v)$, and none passes the seam.
+
+\paragraph{One parent.}
+For $y=(y_0,y_1)$ let $e_{y,\varnothing}=[g'_{y_0},g'_{y_1}]\colon\funit\to X$. For $c\in I$ and $z=\varepsilon R'+i'$ let $e_{y,(c,z)}\colon b_c\to X$ be the same word with the charged letter
+$g'_{y_\varepsilon,c,i'}$ in the cell $\varepsilon$. These are orthonormal copies of their objects (\dref{object-copies}). For two marks this is
+\mref{one-mark-rotation.inner} for two cells. For the others the product factors over the two cells. The regrouping is unitary, so it changes nothing. We look for a unitary $U_\pi$ of $X$ with
+\[
+  U_\pi\dins\omega g_x=\sum_yC_\pi(x,y)\,e_{y,\varnothing},\qquad
+  U_\pi\dins\omega g_{x,c,i}=\delta^{-1/2}\sum_yC_\pi(x,y)\sum_{v<\delta}q_c^v\,e_{y,(c,\delta i+v)}
+\]
+for all $x$, $c$ and $i$. The morphisms $\dins\omega g_x$ and $\dins\omega g_{x,c,i}$ are orthonormal copies, because $\dins\omega$ is an isometry (\mref{insertion-isometry.insertion}). So are the right
+sides: the columns of $C_\pi$ are orthonormal, the runs $\{\delta i+v:v<\delta\}$ are disjoint for different $i$, and $\delta^{-1}\sum_{v<\delta}\abs{q_c}^{2v}=1$. As $I$ is finite,
+\mref{object-copies-unitary.unitary} gives $U_\pi$. It is one endomorphism for all trials $c$, each with its own phase.
+
+\paragraph{The ring.}
+View the ring as $n$ blocks $X$. By \mref{ring-of-blocks.gate} there is a natural family $W_\pi$ in the arc subalgebra (\dref{arc-subalgebra}) of the $2s$ sites from $2s\pi$ that acts at every
+puncture (\dref{standard-puncture}) as the arc operator (\dref{arc-operator}) of $U_\pi$ on the block $\pi$. An arc of one block avoids the seam. So this is postcomposition with
+$\one_{X^{\otimes\pi}}\otimes U_\pi\otimes\one$ (output \texttt{plain} of \texttt{ring-locality}), at every puncture. This morphism is unitary, and the regrouping is a unitary of ring spaces
+(\mref{ring-of-blocks.unitary}), so every block of $W_\pi$ is unitary, and $W_\pi$ is. On a word of $n$ letters $W_\pi$ composes the letter in the cell $\pi$ with $U_\pi$, whether it is charged or not. Let
+$G=W_0\cdots W_{n-1}$. Then
+\[
+  \pproj p{ms}(G)\,[k,a;h]f=[U_ak,a;(U_\nu h_\nu)_\nu]f
+\]
+for every puncture $p$, every $f\colon F(p)\to b$ and all letters.
+
+\paragraph{Insertion and regrouping.}
+The insertion at a concatenation of slot words is the tensor product of the insertions, after regrouping, as one sees by induction on the first word from the definition (\dref{detail-insertion}). So the insertion at the
+$n$-fold repetition $w$ of $\omega$ acts letter by letter also on a word with a mark:
+$\dins w[k,a;h]=[\dins\omega k,a;(\dins\omega h_\nu)_\nu]$. For unit words this is \mref{group-words.insertion}. And the word of $n$ pairs with the mark at the block $z=\varepsilon R'+i'$ of the pair $a$ is the word of the $2n$ children
+with the mark in the child $2a+\varepsilon$ at the block $i'$. For unit words this is \mref{group-words.regroup}. For marked words use induction on the number of pairs. If the first pair has the mark, the others form a
+unit word. If not, use the induction hypothesis for the others. In both cases both sides are the two first letters and the rest in the same order, composed with associators and unitors, and are equal by coherence.
+
+\paragraph{The code.}
+Let $x\colon\Zmod n\to\upto d$ and $D(x,y)=\prod_\nu C_\nu(x_\nu,(y_{2\nu},y_{2\nu+1}))$ for $y\colon\Zmod m\to\upto{d'}$. A word is linear in each of its letters. Insert the formulas for $U_\nu\dins\omega g_{x_\nu}$ and for
+$U_a\dins\omega g_{x_a,c,i}$. The result is
+\[
+  \pproj p{ms}(G)V_0\,[g_{x_a,c,i},a;(g_{x_\nu})_\nu]f=\delta^{-1/2}\sum_yD(x,y)\sum_{v<\delta}q_c^v\,[g'_{y_\mu,c,i'},\mu;(g'_{y_\nu})_\nu]f ,
+\]
+with $\mu=2a+\varepsilon$ and $\varepsilon R'+i'=\delta i+v$. By \mref{charged-group-code.apply}, $\ChCode gf{q_c^\delta}\sv x$ is $(nR)^{-1/2}$ times the sum over $a$ and $i$ of $q_c^{\delta(aR+i)}$ times the vector on
+which $\pproj p{ms}(G)V_0$ acts here. The phases combine to $q_c^{\delta(aR+i)+v}=q_c^{\mu R'+i'}$, and $(nR)^{-1/2}\delta^{-1/2}=(n\cdot2R')^{-1/2}=(mR')^{-1/2}$. The sum over $(a,i,v)$ is the sum over
+all $(\mu,i')$, by the count of positions. So, again by \mref{charged-group-code.apply},
+\[
+  \pproj p{ms}(G)V_0\,\ChCode gf{q_c^\delta}\sv x=\sum_yD(x,y)\,\ChCode{g'}f{q_c}\sv y=\ChCode{g'}f{q_c}\,P\sv x ,
+\]
+since the $D(x,y)$ are the matrix entries of $P$ (\dref{bin-circuit}). The vectors $\sv x$ are a basis (\dref{spin-word-basis}). The list $(0,W_0),\dots,(n-1,W_{n-1})$ does not depend on $p$, $c$ or $f$. This
+proves the proposition. For $d=0$ there is no $x$ and the claim is empty. For $n=1$ there is one pair and its arc is the whole ring.
