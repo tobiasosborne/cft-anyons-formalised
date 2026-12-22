@@ -1,0 +1,94 @@
+id = "ring-clock-form"
+title = "The clock Hamiltonian of the ring as a sum of arc operators"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.RingClockForm"
+prover = ""
+reviewer = ""
+notes = '''Finding B1 of audits/2026-12-22-neutral-ring-heat.md and ruling of the advisor of 2026-12-22: the Hamiltonian of L41 is defined once, for every object of the centre, as a sum of arc operators on one and two blocks. This module lands the definitions of the ring clock and ties the two readings together: the sum of arc operators and s⁵⁴C + X. In the review the equality is proved for the neutral ring against the first draft (hamiltonian_eq_at in scratch/review-neutral-ring-heat/CheckB.lean); here it is stated at every z, so the neutral case is an instance. The output unit links the unused projection written with the unit copies (the form of unit-code-sector and all-puncture-lower-bound) with the gate of the identity matrix (finding C2).'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "word-gate"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-site-term"
+
+[[input]]
+kind = "definition"
+ref = "clock-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-remainder"
+
+[[input]]
+kind = "definition"
+ref = "unused-projection"
+
+[[output]]
+name = "split"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' B B' : C) [ExactPairing z.1 a'] [ExactPairing B B']
+    [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R)
+    (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)) :
+    clockHamiltonian z a' B B' b h K =
+      ((((n * R : ℕ) : ℝ) ^ 2) ^ 54) • ringClockSelector z a' B B' b h +
+        ringClockRemainder z a' B B' b h K'''
+statement = '''Let $z$ be an object of the unitary centre, $B$ a standard solution, $N=nR\ge2$, $b$ a family of morphisms $\funit\to B$ indexed by the decorated letters (\dref{sparse-clock-letter}) and $K$ an operator on the data space. The clock Hamiltonian of the ring (\dref{ring-clock-hamiltonian}) is $H=s^{54}C+X$ with $s=N^2$, $C$ the clock selector of the ring (\dref{ring-clock-selector}) and $X$ the hopping and program part (\dref{ring-clock-remainder}).'''
+lean = "CategoryTheory.Center.clockHamiltonian_eq"
+
+[[output]]
+name = "unit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {B : C} {I : Type*} [Fintype I] [DecidableEq (Fin 1 → I)] (b : I → (𝟙_ C ⟶ B)) :
+    wordGate b 1 (1 : Matrix _ _ ℂ) = (∑ l, (b l)† ≫ b l) ▷ 𝟙_ C'''
+statement = '''For finitely many morphisms $b_i\colon\funit\to B$ the gate (\dref{word-gate}) of the identity matrix on words of length one is $\sum_ib_i\adj{b_i}$ on $B^{\otimes1}$.'''
+lean = "CategoryTheory.wordGate_one"

@@ -1,0 +1,117 @@
+id = "indicator-cylinder-net"
+title = "A net on the cylinder that is not constant, with non-trivial time, satisfying every hypothesis of cylinder-generation"
+kind = "proposition"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "b5104ce56aa2e648ce3dfd90f07fc102beab535c4456f7dada9a5e9c66b19f87"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.IndicatorCylinderNet"
+prover = "Claude Opus 5.6"
+reviewer = "Claude Opus 5.6"
+notes = '''A helper without an upstream row: the example owed for the hypotheses of cylinder-generation (advisor's ruling of
+2026-12-22). In finite dimension every covariant net on the cylinder is constant, so the example lives on L²(ℝ). It is the
+example of audits/2026-12-22-cylinder-net.md, section "A nonconstant example": for a proper arc I let N(I) be the bicommutant
+of the multiplications by the indicators of the measurable subsets of I ∩ ℝ, and A = N viewed on the cylinder
+(chiral-cylinder-net). The Möbius group acts by the unitary change of variables. The last clause says that some time
+translation moves some double-cone algebra, so the net is not constant and its time is not trivial.
+It is commutative: it is no example of a local Möbius-covariant net, and neither positive energy nor a cyclic vacuum nor
+Haag duality is claimed. V is not claimed to be a group or continuous.'''
+
+[[input]]
+kind = "definition"
+ref = "double-cone"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "chiral-cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "double-cone-left-arc"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-net"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-cone"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-implements"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-covariant"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-time"
+
+[[input]]
+kind = "definition"
+ref = "lifted-mobius-map"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "net-cayley"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-change-of-variables-real-line"
+
+[[output]]
+name = "exists"
+type = '''∃ (A : CylinderNet (MeasureTheory.Lp ℂ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ)))
+      (V : ℝ → unitary (MeasureTheory.Lp ℂ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ) →L[ℂ]
+        MeasureTheory.Lp ℂ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ))),
+      A.IsMobiusCovariant ∧ A.timeZeroNet.IsInnerContinuous ∧ A.timeZeroNet.IsStronglyAdditive ∧
+      A.IsTimeCovariant (fun s ↦ (V s : MeasureTheory.Lp ℂ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ) →L[ℂ]
+        MeasureTheory.Lp ℂ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ))) ∧
+      ∃ (s : ℝ) (O O' : DoubleCone),
+        (O' : Set (ℝ × ℝ)) = (· + (s, s)) '' (O : Set (ℝ × ℝ)) ∧ A.algebras O ≠ A.algebras O''''
+statement = '''On the Hilbert space $L^2(\mathbb R)$ of Lebesgue measure there are a net on the cylinder $A$ \dref{cylinder-net} and unitaries $V(s)$, $s\in\mathbb R$, such that $A$ is covariant under pairs of lifted Möbius maps \dref{cylinder-net-covariant}, its time-zero net \dref{time-zero-net} is inner continuous \dref{circle-net-inner-continuous} and strongly additive \dref{circle-net-strongly-additive}, $V$ implements cylinder time on $A$ \dref{cylinder-net-time}, and $A(O+(s,s))\neq A(O)$ for some real $s$ and some double cone $O$ \dref{double-cone}.'''
+lean = "CftAnyons.exists_cylinderNet_nonconstant"
