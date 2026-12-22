@@ -99,6 +99,7 @@ import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
+import CftAnyons.Defs.MovingVacuum
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NetDynamics
