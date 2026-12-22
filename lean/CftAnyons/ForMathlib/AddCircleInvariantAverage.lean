@@ -10,7 +10,6 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 
 /-! # Averages over the circle that are invariant under a grid
 

@@ -10,9 +10,8 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import CftAnyons.ForMathlib.AddCircleInvariantAverage
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.WordFibres
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! # Matrix elements between the code of the cuts and the code of a sector
 

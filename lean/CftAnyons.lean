@@ -812,6 +812,7 @@ import CftAnyons.Results.Nets.SectorExteriorComparison.Operator
 import CftAnyons.Results.Nets.SectorExteriorComparison.Readable
 import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
+import CftAnyons.Results.Nets.SectorTowerExists
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity

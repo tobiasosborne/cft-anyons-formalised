@@ -15,7 +15,6 @@ import CftAnyons.Results.Nets.RunCollar
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /-! # The cuts near the anchor are in a run of bins in the complement of an arc
 

@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.MovingSector
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.StrongConvergenceSpan
+import Mathlib.Tactic.Linarith
 
 /-! # The unitaries from the vacuum to a sector at a position of the cut `0`
 
