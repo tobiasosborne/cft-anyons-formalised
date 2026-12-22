@@ -254,6 +254,7 @@ import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
+import CftAnyons.ForMathlib.CompressionReducing
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.InnerProductFamily
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
@@ -415,6 +416,7 @@ import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
+import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
 import CftAnyons.ForMathlib.VonNeumannAlgebraMap
@@ -643,6 +645,7 @@ import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
+import CftAnyons.Results.Limits.JointCompressionRules
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
@@ -800,6 +803,7 @@ import CftAnyons.Results.Nets.ExponentialAlgebraRules.TensorCommutant
 import CftAnyons.Results.Nets.ExponentialCells
 import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.ExteriorExample
+import CftAnyons.Results.Nets.ExteriorRun
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
