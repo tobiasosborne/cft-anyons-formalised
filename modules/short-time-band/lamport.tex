@@ -1,0 +1,93 @@
+\modulehead{short-time-band}{Short-time averages of a Hamiltonian with a low band close to a code}
+\begin{statement}
+\textbf{band.} Let $f\colon\RR\to\CC$ be integrable and $\rho>0$. There are $\varepsilon,S>0$ such that the following holds for all finite-dimensional Hilbert spaces $E'$, $K$ and every Hilbert space $H$. Let $B\in\BH{E'}$ and $Q\in\BH{K}$ be self-adjoint, $W\colon K\to E'$ an isometry whose range is invariant under $B$, with $\abs{\ip{Wx}{BWy}-\ip x{Qy}}\le\varepsilon\norm x\norm y$. Let $X\in\BH{H}$ be injective with $0\le X\le\one$, $E\colon H\to K$ bounded with $\adj EE$ a projection and $\ee^{\ii tQ}E=E\,\Ug{X}{t}$ for all real $t$ (\dref{strip-unitary}), and $\Lambda\colon H\to E'$ with $\norm\Lambda\le1$ and $\norm{WE-\Lambda}\le\varepsilon$. Let $g\in\RR$ with $\ip x{Qx}\ge g\norm x^2$ whenever $\adj Ex=0$ and $\ip x{Bx}\ge g\norm x^2$ for $x$ orthogonal to the range of $W$. Let $0<\eta\le1$ with $\eta g\ge S$. Then for every $\varphi\in E'$ $$\norm{\int_\RR\eta^{-1}f(t/\eta)\,\ee^{\ii tB}\varphi\,dt-\Lambda\int_\RR\eta^{-1}f(t/\eta)\,\Ug{X}{t}\adj\Lambda\varphi\,dt}\le\rho\norm\varphi.$$
+\end{statement}
+
+\begin{proof}
+Notation: $\norm f_1=\int_\RR\abs{f(u)}\,du$, $F(y)=\int_\RR f(u)\ee^{\ii uy}\,du$ for $y\in\RR$, and $f_\eta(t)=\eta^{-1}f(t/\eta)$ for $\eta>0$. All integrals
+without limits are over $\RR$.
+
+\step{1}{1} $F(y)\to0$ as $y\to\infty$.
+\pf This is the Riemann--Lebesgue lemma. For $y>0$ put $a=\pi/y$. The substitution $v=u+a$ gives
+$\int f(u+a)\ee^{\ii uy}\,du=\ee^{-\ii\pi}F(y)=-F(y)$. So $2F(y)=\int(f(u)-f(u+a))\ee^{\ii uy}\,du$ and
+$2\abs{F(y)}\le\int\abs{f(u)-f(u+a)}\,du$. This tends to $0$ as $a\to0$, since translations act continuously on integrable functions.
+
+\step{1}{2} There are $\varepsilon,S>0$, depending on $f$ and $\rho$ only, such that $\abs{F(y)}\le\rho/4$ for all $y\ge S$,
+$\int\abs{f(u)}\min(2,\varepsilon\abs u)\,du\le\rho/4$ and $2\varepsilon\norm f_1\le\rho/4$.
+\pf $S$ exists by $\langle1\rangle1$. As $\varepsilon\to0$, $\abs{f(u)}\min(2,\varepsilon\abs u)$ tends to $0$ for every $u$ and is at most $2\abs{f(u)}$. By
+dominated convergence its integral tends to $0$. So does $2\varepsilon\norm f_1$, and every small $\varepsilon>0$ has both properties.
+
+Fix these $\varepsilon$ and $S$, and let $E',K,H,B,Q,W,X,E,\Lambda,g,\eta$ be as in the statement. Let $\varphi\in E'$.
+
+\step{1}{3} Let $Y$ be a complex Banach space and $c\colon\RR\to Y$ continuous with $\norm{c(t)}\le C$ for all $t$. Then $f_\eta c$ is Bochner
+integrable, $\norm{\int f_\eta(t)c(t)\,dt}\le C\norm f_1$, and $\int f_\eta(t)Lc(t)\,dt=L\int f_\eta(t)c(t)\,dt$ for bounded linear maps $L$ from $Y$ to a
+Banach space.
+\pf The substitution $t=\eta u$ gives $\int\abs{f_\eta(t)}\,dt=\norm f_1$. A bounded continuous function times an integrable scalar function is
+Bochner integrable, with the stated bound, and bounded linear maps commute with the Bochner integral.
+
+\step{1}{4} For $T\in\{B,Q\}$ and $t\in\RR$, $\ee^{\ii tT}$ is unitary with adjoint $\ee^{-\ii tT}$, and $t\mapsto\ee^{\ii tT}$ is continuous in norm. For
+$\xi\in H$, $t\mapsto\Ug{X}{t}\xi$ is continuous and $\norm{\Ug{X}{t}\xi}=\norm\xi$. So all averages below exist by $\langle1\rangle3$.
+\pf $T$ is self-adjoint and bounded, so the first claims follow from the series of \dref{operator-exponential}. The others are
+\mref{output-words.continuity} and the unitarity in \dref{strip-unitary}.
+
+\step{1}{5} Let $T$ be a self-adjoint operator on a finite-dimensional complex Hilbert space $Z$, and $N\subseteq Z$ a subspace with $TN\subseteq N$ and
+$\ip x{Tx}\ge g\norm x^2$ for $x\in N$. Then $\norm{\int f_\eta(t)\ee^{\ii tT}x\,dt}\le\tfrac\rho4\norm x$ for every $x\in N$.
+\pf The restriction of $T$ to $N$ is self-adjoint. So $x=\sum_qx_q$ with pairwise orthogonal $x_q\in N$ and $Tx_q=qx_q$, over the eigenvalues
+$q$ of the restriction. If $x_q\ne0$, then $q\norm{x_q}^2=\ip{x_q}{Tx_q}\ge g\norm{x_q}^2$, so $q\ge g$ and $\eta q\ge\eta g\ge S$. The substitution $t=\eta u$
+gives $\int f_\eta(t)\ee^{\ii tq}\,dt=F(\eta q)$. So the integral is $\sum_qF(\eta q)x_q$, whose squared norm is
+$\sum_q\abs{F(\eta q)}^2\norm{x_q}^2\le(\rho/4)^2\norm x^2$ by $\langle1\rangle2$.
+
+\step{1}{6} (Off the band.) Let $x=\adj W\varphi$ and $\varphi'=\varphi-Wx$. Then $\norm x\le\norm\varphi$ and
+$\norm{\int f_\eta(t)\ee^{\ii tB}\varphi'\,dt}\le\tfrac\rho4\norm\varphi$.
+\pf $\adj WW=\one$ \dref{isometry}, so $\norm{\adj W}\le1$, which is the first claim, and $W\adj W$ is a projection \dref{projection}. So
+$\norm{\varphi'}\le\norm\varphi$, and $\varphi'$ lies in the orthogonal complement $N$ of the range of $W$, as
+$\ip{Wz}{\varphi'}=\ip z{\adj W\varphi-x}=0$. For $\psi\in N$ and $z\in K$, $BWz$ is in the range of $W$, so $\ip{Wz}{B\psi}=\ip{BWz}\psi=0$. Hence
+$BN\subseteq N$. On $N$ $\ip\psi{B\psi}\ge g\norm\psi^2$ by hypothesis. Apply $\langle1\rangle5$ to $B$ and $N$.
+
+\step{1}{7} $\norm{BWy-WQy}\le\varepsilon\norm y$ for every $y\in K$.
+\pf By invariance $BWy=Wz$ with $z\in K$. Let $v=z-Qy$. Then $BWy-WQy=Wv$ has norm $\norm v$, and
+$\norm v^2=\ip vz-\ip v{Qy}=\ip{Wv}{BWy}-\ip v{Qy}\le\varepsilon\norm v\norm y$ by hypothesis. So $\norm v\le\varepsilon\norm y$.
+
+\step{1}{8} $\norm{\ee^{\ii tB}W-W\ee^{\ii tQ}}\le\min(2,\varepsilon\abs t)$ for every $t\in\RR$.
+\pf The bound $2$ holds by $\langle1\rangle4$ and $\norm W\le1$. Let $D(s)=\ee^{\ii(t-s)B}W\ee^{\ii sQ}$ for $s\in\RR$. Then
+$D'(s)=-\ii\,\ee^{\ii(t-s)B}(BW-WQ)\ee^{\ii sQ}$, which has norm at most $\varepsilon$ by $\langle1\rangle7$ and $\langle1\rangle4$. So
+$\norm{D(t)-D(0)}\le\varepsilon\abs t$ by the mean value inequality, and $D(t)-D(0)=W\ee^{\ii tQ}-\ee^{\ii tB}W$.
+
+\step{1}{9} (On the band.) $\norm{\int f_\eta(t)\ee^{\ii tB}Wx\,dt-W\int f_\eta(t)\ee^{\ii tQ}x\,dt}\le\tfrac\rho4\norm\varphi$ for the $x$ of $\langle1\rangle6$.
+\pf By $\langle1\rangle3$ the difference is $\int f_\eta(t)(\ee^{\ii tB}W-W\ee^{\ii tQ})x\,dt$. By $\langle1\rangle8$ and $t=\eta u$ its norm is at most
+$\norm x\int\abs{f(u)}\min(2,\varepsilon\eta\abs u)\,du$. As $\eta\le1$, this is at most $\norm x\rho/4$ by $\langle1\rangle2$, and $\norm x\le\norm\varphi$ by
+$\langle1\rangle6$.
+
+\step{1}{10} $E\adj EE=E$, $\norm E\le1$, and $E\adj E$ is a projection with $\adj E(\one-E\adj E)=0$.
+\pf Let $p=\adj EE$, a projection by hypothesis. For $\xi\in H$ $\norm{E(\one-p)\xi}^2=\ip{(\one-p)\xi}{p(\one-p)\xi}=0$, so $Ep=E$. Also
+$\norm{E\xi}^2=\ip\xi{p\xi}\le\norm\xi^2$. Hence $(E\adj E)^2=Ep\adj E=E\adj E$, which is self-adjoint. The adjoint of $Ep=E$ is
+$\adj EE\adj E=\adj E$.
+
+\step{1}{11} (Off the code.) $\norm{\int f_\eta(t)\ee^{\ii tQ}(x-E\adj Ex)\,dt}\le\tfrac\rho4\norm\varphi$ for the $x$ of $\langle1\rangle6$.
+\pf Let $N$ be the kernel of $\adj E$ and $y\in N$. The adjoint of $\ee^{-\ii tQ}E=E\,\Ug{X}{-t}$ is $\adj E\ee^{\ii tQ}=\adj{(\Ug{X}{-t})}\adj E$ by
+$\langle1\rangle4$, so $\adj E\ee^{\ii tQ}y=0$ for all $t\in\RR$. The derivative at $t=0$ is $\ii\adj EQy=0$. So $QN\subseteq N$. On $N$ $\ip y{Qy}\ge g\norm y^2$ by
+hypothesis. By $\langle1\rangle10$ $x-E\adj Ex\in N$, and its norm is at most $\norm x\le\norm\varphi$. Apply $\langle1\rangle5$ to $Q$ and $N$.
+
+\step{1}{12} $W\int f_\eta(t)\ee^{\ii tQ}E\adj Ex\,dt=WE\int f_\eta(t)\Ug{X}{t}\adj{(WE)}\varphi\,dt$ for the $x$ of $\langle1\rangle6$.
+\pf By hypothesis $\ee^{\ii tQ}E\adj Ex=E\,\Ug{X}{t}\adj Ex$, and $\adj Ex=\adj E\adj W\varphi=\adj{(WE)}\varphi$. Take $E$ out of the integral by
+$\langle1\rangle3$ and $\langle1\rangle4$.
+
+\step{1}{13} (On the code.) $\norm{WE\int f_\eta(t)\Ug{X}{t}\adj{(WE)}\varphi\,dt-\Lambda\int f_\eta(t)\Ug{X}{t}\adj\Lambda\varphi\,dt}\le\tfrac\rho4\norm\varphi$.
+\pf Let $A\xi=\int f_\eta(t)\Ug{X}{t}\xi\,dt$ for $\xi\in H$. This is linear in $\xi$ and $\norm{A\xi}\le\norm f_1\norm\xi$ by $\langle1\rangle3$ and $\langle1\rangle4$.
+The difference is $(WE-\Lambda)A\adj{(WE)}\varphi+\Lambda A\adj{(WE-\Lambda)}\varphi$. By $\langle1\rangle10$ $\norm{WE}\le1$, and $\norm\Lambda\le1$ and
+$\norm{WE-\Lambda}\le\varepsilon$ by hypothesis. So its norm is at most $2\varepsilon\norm f_1\norm\varphi\le\tfrac\rho4\norm\varphi$ by $\langle1\rangle2$.
+
+\qedstep{1}
+\pf The $\varepsilon$ and $S$ are those of $\langle1\rangle2$. By $\langle1\rangle6$ $\varphi=\varphi'+Wx$, and by linearity of the integral
+$\int f_\eta(t)\ee^{\ii tB}\varphi\,dt-\Lambda\int f_\eta(t)\Ug{X}{t}\adj\Lambda\varphi\,dt$ is the sum of the vectors bounded in $\langle1\rangle6$ and
+$\langle1\rangle9$, of $W\int f_\eta(t)\ee^{\ii tQ}(x-E\adj Ex)\,dt$, which is bounded by $\langle1\rangle11$ and $\norm W\le1$, and, by $\langle1\rangle12$, of the
+vector bounded in $\langle1\rangle13$. The four bounds add up to $\rho\norm\varphi$.
+\end{proof}
+
+\begin{remark}
+The argument is not the one of the source, physical-time.md §4 (L57). There a last polar step identifies the low band with the cutoff
+space, and it needs the cutoff energies to be small against the padding. Here there is no polar step, and no bound on $\norm Q$ enters.
+The source also states the convergence of the heats at inverse temperature $1/n$. The corresponding estimate for $\ee^{-\eta B}$ is not
+claimed here. No sign of $B$ or $Q$ is assumed. The spaces $E'$ and $K$ may be zero, $E$ may be zero or onto, and $W$ may be
+onto; then the matching term vanishes. Since $\eta g\ge S>0$, always $g>0$.
+\end{remark}
