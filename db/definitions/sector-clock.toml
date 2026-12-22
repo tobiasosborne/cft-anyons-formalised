@@ -9,7 +9,7 @@ term = "clock letter without its candidate"
 statement = '''The map from the clock letters (\dref{clock-letter}) with candidates in $\mathcal Q$ to those with one candidate that forgets $q$ and keeps the kind of the letter and its index.'''
 notes = '''The payload of a letter depends on its kind only, so the payloads of the clock with one candidate (sparse-clock-payload) serve for every list of candidates. File Defs/SectorLetter.'''
 lean = "CftAnyons.ClockLetter.forget"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-letter"]
 lean_form = '''def forget {Q : Type*} {n : ℕ} : ClockLetter Q n → ClockLetter Unit n
   | .B0 _ => .B0 ()
@@ -28,7 +28,7 @@ term = "kind of a clock move"
 statement = '''Let $\mathcal Q$ be a set of candidates and $n$ a number of sites. The kinds of clock moves are, for $q\in\mathcal Q$: emit$_q$, carry$_q$, absorb$_q$, collect$_q$ (for $n\ge2$) and extend$_{q,i}$ for $1\le i$, $i+2\le n$. They are the five moves of \dref{clock-move}, as data.'''
 notes = '''clock-move is a relation on pairs of letters. The gates need a sum over the moves with an isometry for each of them, so here the moves form a type. The two notions agree: there is a kind with source x and target y exactly if x → y is a clock move (lemma move_iff in the draft). File Defs/SectorLetter.'''
 lean = "CftAnyons.ClockMove"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move"]
 lean_form = '''inductive ClockMove (Q : Type*) (n : ℕ)
   | emit (q : Q)
@@ -43,7 +43,7 @@ term = "source pair of a kind of clock move"
 statement = '''The pair of letters before the move of \dref{clock-move-kind}: $B^0_qR$ for emit$_q$ and collect$_q$, $H_qR$ for carry$_q$, $L_qB^1_q$ for absorb$_q$, $G_{q,i}R$ for extend$_{q,i}$.'''
 notes = '''File Defs/SectorLetter.'''
 lean = "CftAnyons.ClockMove.src"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-kind", "clock-letter"]
 lean_form = '''def src : ClockMove Q n → ClockLetter Q n × ClockLetter Q n
   | .emit q => (.B0 q, .R)
@@ -58,7 +58,7 @@ term = "target pair of a kind of clock move"
 statement = '''The pair of letters after the move of \dref{clock-move-kind}: $A_qH_q$ for emit$_q$, $L_qH_q$ for carry$_q$, $H_qA_q$ for absorb$_q$, $P_qG_{q,1}$ for collect$_q$, $D_{q,i}G_{q,i+1}$ for extend$_{q,i}$.'''
 notes = '''File Defs/SectorLetter.'''
 lean = "CftAnyons.ClockMove.tgt"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-kind", "clock-letter"]
 lean_form = '''def tgt : ClockMove Q n → ClockLetter Q n × ClockLetter Q n
   | .emit q => (.A q, .H q)
@@ -73,7 +73,7 @@ term = "weight of a kind of clock move"
 statement = '''For a real number $\delta$, the number $\delta$ for the two moves out of the idle mark, emit$_q$ and collect$_q$ (\dref{clock-move-kind}), and $1$ for the others.'''
 notes = '''The weights of clock-move-edge-weight. File Defs/SectorLetter.'''
 lean = "CftAnyons.ClockMove.weight"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-kind"]
 lean_form = '''def weight (δ : ℝ) : ClockMove Q n → ℝ
   | .emit _ | .collect .. => δ
@@ -85,7 +85,7 @@ term = "decorated letter with a candidate"
 statement = '''For $N=nR$ cells and a set $V$, a pair $(a,x)$ of a clock letter $a$ on $N$ sites with candidate in $\mathcal Q$ (\dref{clock-letter}) and a payload $x$ of $a$ without its candidate (\dref{sparse-clock-payload}, \dref{clock-letter-forget}).'''
 notes = '''For one candidate this is sparse-clock-letter. At most of the order |Q| N³ letters for d^n ≤ N. File Defs/SectorLetter.'''
 lean = "CftAnyons.SectorLetter"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-letter", "clock-letter-forget", "sparse-clock-payload"]
 lean_form = '''abbrev SectorLetter (Q : Type*) (n R : ℕ) (V : Type*) :=
   Σ a : ClockLetter Q (n * R), Payload n R V a.forget'''
@@ -96,7 +96,7 @@ term = "data of a pair of letters"
 statement = '''For payloads $x$, $y$ of two clock letters (\dref{sparse-clock-payload}), the list of the registers of $x$ followed by those of $y$.'''
 notes = '''The data registers of two neighbouring cells in their order on the ring. A move and a hop keep this list. File Defs/SectorLetter.'''
 lean = "CftAnyons.pairData"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sparse-clock-payload"]
 lean_form = '''def pairData {n R : ℕ} {V : Type*} {a b : ClockLetter Unit (n * R)}
     (x : Payload n R V a × Payload n R V b) : List (Option V) :=
@@ -108,7 +108,7 @@ term = "objects of a list of trials"
 statement = '''Let $\cat$ be a monoidal dagger category and $\mathcal Q$ a set. For every $q\in\mathcal Q$: an object $b_q$, the mark; an object $A_q$, the swept mark; an object $c_q$, the probe; and isometries $K^+_q\colon b_q\to A_q\otimes c_q$ and $K^-_q\colon b_q\to c_q\otimes A_q$.'''
 notes = '''The data with which the ring Hamiltonian tests which puncture is present: the mark sends out the probe on its right by K⁺ and takes it back from its left by K⁻. No object of the centre is part of the data. Instances: probe-trials (A = b ⊗ c', c the sum of all simple objects) and the simple form b → b ⊗ 1. Ruling A of the advisor of 2026-12-22: row maps are parameters. File Defs/SectorLetter.'''
 lean = "CategoryTheory.TrialObjects"
-lean_status = "todo"
+lean_status = "project"
 uses = ["dagger-category", "tensor-power"]
 lean_form = '''structure TrialObjects (C : Type u) [Category.{v} C] [MonoidalCategory C] [DaggerCategory C]
     (Q : Type*) where
@@ -126,7 +126,7 @@ term = "object of a clock letter"
 statement = '''For trial objects (\dref{trial-objects}) and a clock letter (\dref{clock-letter}) with candidates in $\mathcal Q$: $b_q$ for $B^0_q$, $B^1_q$ and $P_q$, $A_q$ for $A_q$, $c_q$ for $H_q$, and $\funit$ for the letters $R$, $L_q$, $D_{q,i}$ and $G_{q,i}$.'''
 notes = '''The charge that a cell carries in the state of the clock. The payload carries no charge. File Defs/SectorLetter.'''
 lean = "CategoryTheory.TrialObjects.obj"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-objects", "clock-letter"]
 lean_form = '''def obj : ClockLetter Q n → C
   | .B0 q | .B1 q | .P q => T.mark q
@@ -140,7 +140,7 @@ term = "isometry of a clock move"
 statement = '''For trial objects (\dref{trial-objects}) and a kind of clock move (\dref{clock-move-kind}) with source pair $(x,x')$ and target pair $(y,y')$, the isometry from the object of $x$ tensor that of $x'$ to the object of $y$ tensor that of $y'$ (\dref{letter-object}): $K^+_q$ for emit$_q$ and $K^-_q$ for absorb$_q$, up to unitors; the unitors $c_q\otimes\funit\cong\funit\otimes c_q$ for carry$_q$; the identity for collect$_q$ and extend$_{q,i}$.'''
 notes = '''File Defs/SectorLetter.'''
 lean = "CategoryTheory.TrialObjects.move"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-objects", "letter-object", "clock-move-kind-source", "clock-move-kind-target"]
 lean_form = '''def move : (μ : ClockMove Q n) →
     (T.obj μ.src.1 ⊗ T.obj μ.src.2 ⟶ T.obj μ.tgt.1 ⊗ T.obj μ.tgt.2)
@@ -156,7 +156,7 @@ term = "violation gate"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). The endomorphism $\sum v_{ll'}\adj{v_{ll'}}$ of $X^{\otimes2}$, over the pairs $(l,l')$ of decorated letters whose clock letters are not an allowed pair (\dref{clock-adjacency}), with $v_{ll'}$ the pair of letters on two cells (\dref{letter-pair}).'''
 notes = '''File Defs/SectorGate.'''
 lean = "CategoryTheory.violationGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "unitary-fusion-category", "letter-pair", "clock-adjacency", "tensor-power"]
 lean_form = '''def violationGate : tensorPow X 2 ⟶ tensorPow X 2 :=
   ∑ a : SectorLetter Q n R V, ∑ b : SectorLetter Q n R V,
@@ -170,7 +170,7 @@ statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a 
 from $X^{\otimes2}$ to the product of the objects of the target pair. The sum is over the payloads $y$ of the target pair with the same data as $x$ (\dref{pair-data}), $v_y$ and $v_x$ are the pairs of letters (\dref{letter-pair}) with the clock letters of the target and of the source, $k_\mu$ is the isometry (\dref{move-isometry}) and $w_\mu$ the weight (\dref{clock-move-kind-weight}) of the move.'''
 notes = '''The rows of L10 and L15 with the object of the letters carried by k_μ. There is at most one y for every x. File Defs/SectorGate.'''
 lean = "CategoryTheory.moveRowGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "unitary-fusion-category", "clock-move-kind", "clock-move-kind-weight", "move-isometry", "pair-data", "letter-pair"]
 lean_form = '''def moveRowGate (δ : ℝ) (μ : ClockMove Q (n * R))
     (x : Payload n R V μ.src.1.forget × Payload n R V μ.src.2.forget) :
@@ -180,12 +180,28 @@ lean_form = '''def moveRowGate (δ : ℝ) (μ : ClockMove Q (n * R))
     (μ.weight δ : ℂ) • ((letterPair (v ⟨μ.src.1, x.1⟩) (v ⟨μ.src.2, x.2⟩))† ≫ T.move μ)'''
 
 [[definition]]
+id = "move-gate"
+term = "gate of a clock move"
+statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For a kind of move $\mu$ (\dref{clock-move-kind}) the endomorphism $\sum v_{y}\,k_\mu\adj{v_{x}}$ of $X^{\otimes2}$, over the payloads $x$ of the source pair and $y$ of the target pair of $\mu$ with the same data (\dref{pair-data}), where $v_x$, $v_y$ are the pairs of letters (\dref{letter-pair}) and $k_\mu$ is the isometry of the move (\dref{move-isometry}).'''
+notes = '''An aid for the chart (modules sector-clock-moves, sector-clock-chart), proposed by the author of that module; it is not a term of the Hamiltonian. The row gate at the data x is v_y† minus w_μ k_μ v_x†, so the rows compare a state on the target pair with the image of a state on the source pair under this gate. File Defs/SectorWord.'''
+lean = "CategoryTheory.moveGate"
+lean_status = "project"
+uses = ["sector-letter", "letter-object", "unitary-fusion-category", "clock-move-kind", "move-isometry", "pair-data", "letter-pair"]
+lean_form = '''def moveGate (μ : ClockMove Q (n * R)) : tensorPow X 2 ⟶ tensorPow X 2 :=
+  ∑ x : Payload n R V μ.src.1.forget × Payload n R V μ.src.2.forget,
+    ∑ y : Payload n R V μ.tgt.1.forget × Payload n R V μ.tgt.2.forget,
+      if pairData y = pairData x then
+        (letterPair (v ⟨μ.src.1, x.1⟩) (v ⟨μ.src.2, x.2⟩))† ≫ T.move μ ≫
+          letterPair (v ⟨μ.tgt.1, y.1⟩) (v ⟨μ.tgt.2, y.2⟩)
+      else 0'''
+
+[[definition]]
 id = "selector-gate"
 term = "selector gate"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For $\delta\in\RR$ the endomorphism of $X^{\otimes2}$ that is the violation gate (\dref{violation-gate}) plus $\sum_\mu\sum_x\adj{r_{\mu,x}}r_{\mu,x}$, over all kinds of moves $\mu$ and all payloads $x$ of the source pair of $\mu$ (\dref{move-row-gate}).'''
 notes = '''The gate version of selector-pair, for letters with objects. File Defs/SectorGate.'''
 lean = "CategoryTheory.selectorGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["violation-gate", "move-row-gate"]
 lean_form = '''def selectorGate (δ : ℝ) : tensorPow X 2 ⟶ tensorPow X 2 :=
   violationGate v + ∑ μ : ClockMove Q (n * R), ∑ x, moveRowGate v δ μ x ≫ (moveRowGate v δ μ x)†'''
@@ -196,7 +212,7 @@ term = "hop gate"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For $q\in\mathcal Q$ the endomorphism $\sum v_{y}\,k\,\adj{v_{x}}$ of $X^{\otimes2}$, over the payloads $x$ of the pair $B^0_qR$ and $y$ of the pair $RB^0_q$ with the same data (\dref{pair-data}), where $v_x$, $v_y$ are the pairs of letters (\dref{letter-pair}) and $k\colon b_q\otimes\funit\to\funit\otimes b_q$ is the product of the unitors.'''
 notes = '''The idle mark moves one cell on and the data stay in place. File Defs/SectorGate.'''
 lean = "CategoryTheory.hopGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "unitary-fusion-category", "pair-data", "letter-pair"]
 lean_form = '''def hopGate (q : Q) : tensorPow X 2 ⟶ tensorPow X 2 :=
   ∑ x : Payload n R V (.B0 ()) × Payload n R V .R, ∑ y : Payload n R V .R × Payload n R V (.B0 ()),
@@ -211,7 +227,7 @@ term = "hopping gate with phases"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For numbers $p_q$, $q\in\mathcal Q$, the endomorphism $-\sum_q(p_qh_q+\conj{p_q}\adj{h_q})$ of $X^{\otimes2}$ with $h_q$ the hop gate (\dref{hop-gate}).'''
 notes = '''hopping-pair is the case of one candidate with p = 1. File Defs/SectorGate.'''
 lean = "CategoryTheory.sectorHoppingGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hop-gate"]
 lean_form = '''def sectorHoppingGate (p : Q → ℂ) : tensorPow X 2 ⟶ tensorPow X 2 :=
   -∑ q, (p q • hopGate v q + star (p q) • (hopGate v q)†)'''
@@ -222,7 +238,7 @@ term = "projection onto letters"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). For a condition on decorated letters, the endomorphism $\sum_lv_l\adj{v_l}$ of the cell $X^{\otimes1}$, over the letters $l$ that satisfy it.'''
 notes = '''A projection if the letters are orthonormal copies (object-copies). File Defs/SectorGate.'''
 lean = "CategoryTheory.letterProjection"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "unitary-fusion-category", "tensor-power"]
 lean_form = '''def letterProjection (s : SectorLetter Q n R V → Prop) [DecidablePred s] :
     tensorPow X 1 ⟶ tensorPow X 1 :=
@@ -234,7 +250,7 @@ term = "program gate"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). Let $N\ge2$, for every $q\in\mathcal Q$ let $K_q$ be an operator on the data space of $N$ registers, and let $t$ be a cell. The endomorphism $\sum_q\sum_{x,y}Q_{x,y}\,v_{G,q,y}\adj{v_{G,q,x}}$ of the cell $X^{\otimes1}$, where $x$ and $y$ are payloads of the final collecting head, $v_{G,q,x}$ is the letter with clock letter $G_{q,N-1}$ and payload $x$, and $Q_{x,y}$ is the entry of the matrix of the program of $K_q$ at $t$ (\dref{program-site}) from $x$ to $y$.'''
 notes = '''The entry is Z/δ² times the matrix element of K_q between the data of x and y, put back in their physical order on the ring by the shift by t + 1 cells. This is the only gate that depends on the cell. File Defs/SectorGate.'''
 lean = "CategoryTheory.sectorProgramGate"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "unitary-fusion-category", "program-site"]
 lean_form = '''def sectorProgramGate [DecidableEq V] (h : 2 ≤ n * R)
     (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
@@ -254,7 +270,7 @@ statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a 
 of the cell $X^{\otimes1}$, with $P$ and $P_{\mathrm{mark}}$ the projections (\dref{letter-projection}) onto all letters and onto the marks (\dref{clock-mark}) and $Q_t$ the program gate (\dref{sector-program-gate}).'''
 notes = '''The weights of clock-site-term. File Defs/SectorGate.'''
 lean = "CategoryTheory.sectorCellTerm"
-lean_status = "todo"
+lean_status = "project"
 uses = ["letter-projection", "sector-program-gate", "clock-norm", "clock-mark"]
 lean_form = '''def sectorCellTerm [DecidableEq V] (h : 2 ≤ n * R)
     (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
@@ -273,7 +289,7 @@ term = "two-cell term with charged letters"
 statement = '''Let $X$ be an object of a unitary fusion category, $N=nR$, $V$ a finite set and $v_l\colon A_l\to X$ one morphism for every decorated letter $l=(a,x)$ (\dref{sector-letter}), $A_l$ the object of $a$ (\dref{letter-object}). With $s=N^2$ and numbers $p_q$, the endomorphism $s^{54}C+s^{20}G$ of $X^{\otimes2}$, $C$ the selector gate (\dref{selector-gate}) at $\delta=s^{-1}$ and $G$ the hopping gate (\dref{sector-hopping-gate}). It is the same for every bond.'''
 notes = '''The weights of clock-bond-term. File Defs/SectorGate.'''
 lean = "CategoryTheory.sectorBondTerm"
-lean_status = "todo"
+lean_status = "project"
 uses = ["selector-gate", "sector-hopping-gate"]
 lean_form = '''def sectorBondTerm (p : Q → ℂ) : tensorPow X 2 ⟶ tensorPow X 2 :=
   let s := ((n * R : ℕ) : ℝ) ^ 2
@@ -285,9 +301,9 @@ term = "ring Hamiltonian with charged letters"
 statement = '''Let $z=(a,e)$ be an object of the centre with a pairing of $a$, and let $X$ have a pairing. Let $N=nR\ge2$, let $v_l$ be letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$. The operator on the ring space of $N$ cells $X$ around $z$ (\dref{ring-hilbert-space})
 \[H_z=\sum_{j=0}^{N-1}\bigl(T^{(j)}_{[j]}+B_{[j]}\bigr),\]
 with $T^{(j)}$ the one-cell term (\dref{sector-cell-term}) at the cell $j$, $B$ the two-cell term (\dref{sector-bond-term}) and $T_{[j]}$ the arc operator (\dref{arc-operator}) from the cell $j$. The terms do not depend on $z$.'''
-notes = '''L68 §2 with the weights of L94. One sum of local terms, the same at every puncture (ruling A of the advisor of 2026-12-22); z enters only through the arc operators. Bond N − 1 is the seam. Reader GPT-6.2 Sol: modules/sector-definitions/review-3.md, ACCEPT. Reader's guide: modules/sector-definitions/Hamiltonian.md. File Defs/SectorHamiltonian.'''
+notes = '''L68 §2 with the weights of L94. One sum of local terms, the same at every puncture (ruling A of the advisor of 2026-12-22); z enters only through the arc operators. Bond N − 1 is the seam. What is put in: the final head carries the whole matrix of the truncated energy K_q (program gate), so the energies are put in and not derived from the category; and the half-braidings of the listed punctures are in the terms through the isometries K⁻_q (for the trials of module probe-trials), while the puncture z of the ring is not. Reader GPT-6.2 Sol: modules/sector-definitions/review-3.md, ACCEPT; approved by the advisor on 2026-12-22. Reader's guide: modules/sector-definitions/Hamiltonian.md. File Defs/SectorHamiltonian.'''
 lean = "CategoryTheory.Center.sectorHamiltonian"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-cell-term", "sector-bond-term", "arc-operator", "ring-hilbert-space", "ring-operator"]
 lean_form = '''def sectorHamiltonian [DecidableEq V] (z : Center C) (a' X X' : C) [ExactPairing z.1 a']
     [ExactPairing X X'] (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R) (p : Q → ℂ)
@@ -308,7 +324,7 @@ statement = '''Let $z=(a,e)$ be an object of the centre with a pairing of $a$, a
 where $\markword{B^0_q}{j}{w}$ is the word (\dref{mark-word}) with the letter $B^0_q$ in the cell $j$, letters $R$ in the other cells, and as data the sparse word of $w$ at the offset $0$ (\dref{sparse-word}).'''
 notes = '''Not idle-comparison, which has unit letters and no wave. With p_q^N the inverse twist of z the image is a state of the mark wave with the momentum of the spin. File Defs/SectorHamiltonian.'''
 lean = "CategoryTheory.Center.sectorComparison"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "mark-word", "sparse-word", "ring-hilbert-space"]
 lean_form = '''def sectorComparison {d : ℕ} [NeZero n] (z : Center C) (a' X : C) [ExactPairing z.1 a']
     (v : ∀ p : SectorLetter Q n R (Fin d), T.obj p.1 ⟶ X) (hR : 0 < R) (p : Q → ℂ) (q : Q)
@@ -330,7 +346,7 @@ term = "site Hamiltonian with charged letters"
 statement = '''Let $Y$ have a standard solution, $R>0$, $nR\ge2$, $nRm=M$, let $v_l$ be letters in $Y^{\otimes m}$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}), $p_q$ numbers and $K_q$ operators on the spin words of $n$ letters. An element $S\in\StAlg{M}$ is the site Hamiltonian of these data if at every puncture $P$ its block (\dref{stage-puncture-projection}) satisfies $S_P\SReg{nR}{m}=\SReg{nR}{m}H_P$, where $H_P$ is the ring Hamiltonian (\dref{sector-hamiltonian}) of $nR$ cells $Y^{\otimes m}$ at $P$ with the programs of the $K_q$ (\dref{sparse-program}). The solution of $Y^{\otimes m}$ is the nested one (\dref{tensor-power-pairing}).'''
 notes = '''The analogue of site-hamiltonian. The regrouping is unitary, so the element is unique. File Defs/SectorHamiltonian.'''
 lean = "CategoryTheory.Center.IsSectorSiteHamiltonian"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-hamiltonian", "sparse-program", "stage-puncture-projection", "site-regrouping", "tensor-power-pairing", "site-hamiltonian"]
 lean_form = '''def IsSectorSiteHamiltonian (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {Q : Type*} [Fintype Q]
     {T : TrialObjects C Q} {n R m d M : ℕ} [NeZero n] (hR : 0 < R) (h : 2 ≤ n * R) (e : n * R * m = M)
@@ -349,7 +365,7 @@ term = "start map of a trial"
 statement = '''For trial objects (\dref{trial-objects}), $z=(a,e)$ in the centre and $q\in\mathcal Q$, the linear map $i_q\colon\Hom a{b_q}\to\Hom a{A_q\otimes c_q}$, $i_qf=K^+_qf$.'''
 notes = '''z enters only through a. File Defs/TrialTest.'''
 lean = "CategoryTheory.TrialObjects.start"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-objects"]
 lean_form = '''def start (z : Center C) (q : Q) : (z.1 ⟶ T.mark q) →ₗ[ℂ] (z.1 ⟶ T.swept q ⊗ T.probe q) :=
   Linear.rightComp ℂ z.1 (T.after q)'''
@@ -360,7 +376,7 @@ term = "return map of a trial"
 statement = '''For trial objects (\dref{trial-objects}), pairings of the $c_q$, $z=(a,e)$ in the centre and $q\in\mathcal Q$, the linear map $j_q\colon\Hom a{b_q}\to\Hom a{A_q\otimes c_q}$, $j_qg=L(K^-_qg)$, with $L\colon\Hom a{c_q\otimes A_q}\to\Hom a{A_q\otimes c_q}$ the bend map of $z$ (\dref{bend-map}).'''
 notes = '''The probe is carried round the puncture to the other side of the mark. Here the half-braiding of z enters. File Defs/TrialTest.'''
 lean = "CategoryTheory.TrialObjects.back"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-objects", "bend-map"]
 lean_form = '''def back (z : Center C) (c' : Q → C) [∀ q, ExactPairing (T.probe q) (c' q)] (q : Q) :
     (z.1 ⟶ T.mark q) →ₗ[ℂ] (z.1 ⟶ T.swept q ⊗ T.probe q) :=
@@ -374,7 +390,7 @@ statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, and $\sigma
 $i_q$ and $j_q$ the start and return maps (\dref{trial-start}, \dref{trial-back}) and $\norm{\cdot}$ the norm of the trace form (\dref{trace-form}).'''
 notes = '''The hypothesis hi of selector-assembly.heat and kernel-multiplicity-bound.gap, word for word. The solutions may form a space of any dimension. For σ = 0 the condition is empty (f' = g' = 0). File Defs/TrialTest.'''
 lean = "CategoryTheory.TrialObjects.HasGap"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-start", "trial-back", "trace-form"]
 lean_form = '''def HasGap (z : Center C) (a' : C) [ExactPairing z.1 a'] (c' : Q → C)
     [∀ q, ExactPairing (T.probe q) (c' q)] (σ : ℝ) : Prop :=
@@ -388,7 +404,7 @@ term = "trial selected at a puncture"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $q_0\in\mathcal Q$ and $f_0\colon a\to b_{q_0}$. The trial $q_0$ alone is selected at $z$ with the vector $f_0$ if $\ip{f_0}{f_0}=1$ in the trace form (\dref{trace-form}), $i_{q_0}f_0=j_{q_0}g_0$ for some $g_0$, every solution $i_{q_0}f=j_{q_0}g$ has $f\in\CC f_0$, and for $q\ne q_0$ every solution $i_qf=j_qg$ has $f=0$ (\dref{trial-start}, \dref{trial-back}).'''
 notes = '''The hypotheses hz and hq of selector-assembly.heat. g is determined by f since j_q is isometric. File Defs/TrialTest.'''
 lean = "CategoryTheory.TrialObjects.Selects"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-start", "trial-back", "trace-form"]
 lean_form = '''structure Selects (z : Center C) (a' : C) [ExactPairing z.1 a'] (c' : Q → C)
     [∀ q, ExactPairing (T.probe q) (c' q)] (q₀ : Q) (f₀ : z.1 ⟶ T.mark q₀) : Prop where
@@ -403,7 +419,7 @@ term = "trials of a list of punctures"
 statement = '''Let $\zeta_s=(b_s,e_s)$, $s\in I$, be punctures (\dref{standard-puncture}), $c$ an object with a pairing with $c'$ and $\kappa\in\End c$, such that the probe cups of every $\zeta_s$ (\dref{probe-cup-after}, \dref{probe-cup-before}) are isometries. The trial objects (\dref{trial-objects}) with the marks $b_s$, the swept marks $b_s\otimes c'$, the probe $c$ for every $s$, and the two probe cups as isometries.'''
 notes = '''For a dimension-weighted probe the hypothesis is centre-averaging.cup_isometry. The half-braiding of ζ_s enters in K⁻. Then the trials test every puncture with σ = 1 (centre-averaging.test). File Defs/TrialTest.'''
 lean = "CategoryTheory.Center.probeTrials"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trial-objects", "probe-cup-after", "probe-cup-before", "standard-puncture"]
 lean_form = '''def probeTrials {ι : Type*} (ζ : ι → Puncture C) (c c' : C) [ExactPairing c c'] (κ : c ⟶ c)
     (h : ∀ s, probeAfter (ζ s).obj.obj c c' κ ≫ (probeAfter (ζ s).obj.obj c c' κ)† = 𝟙 _ ∧
@@ -423,7 +439,7 @@ term = "Hilbert space of morphisms"
 statement = '''For a pairing of $a$ with $a'$ in a unitary fusion category and an object $V$, the space $\Hom aV$ with the inner product of the trace form (\dref{trace-form-space}).'''
 notes = '''ring-hilbert-space for any target in place of a tensor power, also a type synonym that carries a'. The inner product is the same expression, so the two agree by definition for V = Y^{⊗M}. File Defs/SectorWord.'''
 lean = "CategoryTheory.HomSpace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["trace-form-space"]
 lean_form = '''def HomSpace (a _a' V : C) : Type v := a ⟶ V'''
 
@@ -433,7 +449,7 @@ term = "unused projection with charged letters"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For $N\ge1$ and $j\in\ZZ$, the arc operator (\dref{arc-operator}) from the cell $j$ of $\one-P$, $P$ the projection onto all letters (\dref{letter-projection}).'''
 notes = '''unused-projection is the same with unit letters. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.unusedSectorAt"
-lean_status = "todo"
+lean_status = "project"
 uses = ["letter-projection", "arc-operator", "ring-operator"]
 lean_form = '''def unusedSectorAt (h : 1 ≤ n * R) (j : ℤ) : RingSpace z a' X (n * R) →L[ℂ] RingSpace z a' X (n * R) :=
   ringOp a' (arcOp z X X' (show 1 + (n * R - 1) = n * R by omega) j
@@ -442,10 +458,10 @@ lean_form = '''def unusedSectorAt (h : 1 ≤ n * R) (j : ℤ) : RingSpace z a' X
 [[definition]]
 id = "word-sector"
 term = "sector of a clock word"
-statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a word $w$ of $N$ clock letters with candidates in $\mathcal Q$, legal or not, the span in the ring space (\dref{ring-hilbert-space}) of the vectors $v_\otimes f$, where $x_i$ is a payload of $w_i$ for every cell $i$, $v_\otimes$ the word (\dref{object-word}) of the letters $v_{(w_i,x_i)}$ and $f$ a morphism from $a$ to its object (\dref{word-object}).'''
+statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a word $w$ of $N$ clock letters with candidates in $\mathcal Q$, legal or not, the span in the ring space (\dref{ring-hilbert-space}) of the vectors $v_\otimes f$, where $x_i$ is a payload of $w_i$ for every cell $i$, $v_\otimes$ the word (\dref{object-word}) of the letters $v_{(w_i,x_i)}$ and $f$ a morphism from $a$ to its object (\dref{word-object}).'''
 notes = '''The states in which the cell i carries the clock letter w_i, with any data. A subspace of the ring space and not an abstract space Hom(a, A_⊗) ⊗ data, so that no word has to be cut open and regrouped at the seam. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.wordSector"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-letter", "letter-object", "object-word", "word-object", "ring-hilbert-space"]
 lean_form = '''def wordSector (w : Fin (n * R) → ClockLetter Q (n * R)) :
     Submodule ℂ (RingSpace z a' X (n * R)) :=
@@ -456,10 +472,10 @@ lean_form = '''def wordSector (w : Fin (n * R) → ClockLetter Q (n * R)) :
 [[definition]]
 id = "word-sector-map"
 term = "sum of the word sectors"
-statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). The operator from the Hilbert sum $\bigoplus_w\mathcal K_w$ of the word sectors (\dref{word-sector}) over all words $w$ to the ring space, $(\psi_w)_w\mapsto\sum_w\psi_w$.'''
+statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). The operator from the Hilbert sum $\bigoplus_w\mathcal K_w$ of the word sectors (\dref{word-sector}) over all words $w$ to the ring space, $(\psi_w)_w\mapsto\sum_w\psi_w$.'''
 notes = '''An isometry for orthonormal letters, with range the states without unused cells (sector-clock-form.form). File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.wordSectorMap"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-sector"]
 lean_form = '''def wordSectorMap : PiLp 2 (fun w ↦ wordSector z a' X v w) →L[ℂ] RingSpace z a' X (n * R) :=
   ∑ w, (wordSector z a' X v w).subtypeL ∘L PiLp.proj 2 (fun w ↦ wordSector z a' X v w) w'''
@@ -470,7 +486,7 @@ term = "kind of a move edge"
 statement = '''For a move edge (\dref{clock-move-edge}) the kind of clock move (\dref{clock-move-kind}) whose source and target pairs are the letters of its source and target word at its two cells.'''
 notes = '''It exists by the definition of a clock move and is unique, because no two kinds have the same source and target pair. In Lean it is chosen. File Defs/SectorWord.'''
 lean = "CftAnyons.MoveEdge.kind"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-edge", "clock-move-kind"]
 lean_form = '''def MoveEdge.kind (e : MoveEdge Q (n * R)) : ClockMove Q (n * R) :=
   Classical.choose ((ClockMove.move_iff _ _).1 e.2)'''
@@ -481,7 +497,7 @@ term = "reading of a pair of cells"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $M\ge2$ cells, $j\in\ZZ$ and $g\colon X^{\otimes2}\to Z$ a morphism. The operator from the ring space (\dref{ring-hilbert-space}) to the Hilbert space $\Hom a{Z\otimes X^{\otimes(M-2)}}$ (\dref{hom-hilbert-space}) that turns the ring back by $j$ cells, $\psi\mapsto U^{-j}\psi$ with $U$ the rotation (\dref{ring-rotation}), and then composes with $g$ on the first two cells.'''
 notes = '''For g an endomorphism of X² followed by U^j this is the arc operator. The number M is n R in Lean. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.readPair"
-lean_status = "todo"
+lean_status = "project"
 uses = ["ring-hilbert-space", "hom-hilbert-space", "ring-rotation", "tensor-power-iso"]
 lean_form = '''def readPair (h : 2 ≤ n * R) (j : ℤ) {Z : C} (g : tensorPow X 2 ⟶ Z) :
     RingSpace z a' X (n * R) →L[ℂ] HomSpace z.1 a' (Z ⊗ tensorPow X (n * R - 2)) :=
@@ -496,7 +512,7 @@ term = "row space of a move edge"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a move edge $e$ (\dref{clock-move-edge}) of the kind $\mu$ (\dref{clock-move-edge-kind}), the Hilbert sum over the payloads of the source pair of $\mu$ of the spaces $\Hom a{(A_y\otimes A_{y'})\otimes X^{\otimes(N-2)}}$ (\dref{hom-hilbert-space}), $A_y$, $A_{y'}$ the objects of the target pair of $\mu$.'''
 notes = '''The space M_e of the clock form for charged letters. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.RowSpace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["clock-move-edge-kind", "hom-hilbert-space", "letter-object"]
 lean_form = '''abbrev RowSpace (e : MoveEdge Q (n * R)) : Type _ :=
   PiLp 2 fun _ : Payload n R V e.kind.src.1.forget × Payload n R V e.kind.src.2.forget ↦
@@ -508,7 +524,7 @@ term = "source part of a row"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a move edge $e$ at the cell $j$, of the kind $\mu$, the operator from the sector of its source word (\dref{word-sector}) to its row space (\dref{row-space}) whose component at the payloads $x$ of the source pair is the reading (\dref{read-pair}) at $j$ of $k_\mu\adj{v_x}$, $v_x$ the pair of source letters (\dref{letter-pair}) with the payloads $x$ and $k_\mu$ the isometry of the move (\dref{move-isometry}).'''
 notes = '''The map α_e of move-row. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.rowSource"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-sector", "row-space", "read-pair", "letter-pair", "move-isometry"]
 lean_form = '''def rowSource (h : 2 ≤ n * R) (e : MoveEdge Q (n * R)) :
     wordSector z a' X v e.src →L[ℂ] RowSpace (T := T) (V := V) z a' X e :=
@@ -523,7 +539,7 @@ term = "target part of a row"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For a move edge $e$ at the cell $j$, of the kind $\mu$, the operator from the sector of its target word (\dref{word-sector}) to its row space (\dref{row-space}) whose component at the payloads $x$ of the source pair is the reading (\dref{read-pair}) at $j$ of $\sum_y\adj{v_y}$, over the payloads $y$ of the target pair with the same data as $x$ (\dref{pair-data}), $v_y$ the pair of target letters (\dref{letter-pair}).'''
 notes = '''The map β_e of move-row. File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.rowTarget"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-sector", "row-space", "read-pair", "letter-pair", "pair-data"]
 lean_form = '''def rowTarget (h : 2 ≤ n * R) (e : MoveEdge Q (n * R)) :
     wordSector z a' X v e.tgt →L[ℂ] RowSpace (T := T) (V := V) z a' X e :=
@@ -540,7 +556,7 @@ term = "hop between word sectors"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For $N\ge2$ and a hop edge (\dref{hop-edge}) at the cell $j$ with candidate $q$, the operator $P_{w'}\,(h_q)_{[j]}$ from the sector of its source word to the sector of its target word $w'$ (\dref{word-sector}), with $h_q$ the hop gate (\dref{hop-gate}), $(\cdot)_{[j]}$ the arc operator (\dref{arc-operator}) and $P_{w'}$ the orthogonal projection.'''
 notes = '''File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.sectorHop"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-sector", "hop-edge", "hop-gate", "arc-operator"]
 lean_form = '''def sectorHop (h : 2 ≤ n * R) (e : HopEdge Q (n * R)) :
     wordSector z a' X v e.src →L[ℂ] wordSector z a' X v e.tgt :=
@@ -554,7 +570,7 @@ term = "program on a word sector"
 statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$, $X$ an object with a pairing, $N=nR$, and $v_l$ letters in $X$ with the objects of a finite list of trials (\dref{sector-letter}, \dref{letter-object}). For $N\ge2$, operators $K_q$ on the data space and a word $w$, the operator $P_w\sum_{t}(Q_t)_{[t]}$ on the sector of $w$ (\dref{word-sector}), with $Q_t$ the program gate at the cell $t$ (\dref{sector-program-gate}), $(\cdot)_{[t]}$ the arc operator (\dref{arc-operator}) and $P_w$ the orthogonal projection.'''
 notes = '''File Defs/SectorWord.'''
 lean = "CategoryTheory.Center.sectorProgram"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-sector", "sector-program-gate", "arc-operator"]
 lean_form = '''def sectorProgram [DecidableEq V] (h : 2 ≤ n * R) (K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V)) (w : Fin (n * R) → ClockLetter Q (n * R)) :

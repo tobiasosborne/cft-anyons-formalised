@@ -473,6 +473,11 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     Lean running. L2, L3 and G are open. The row maps of the probe are parameters of the Hamiltonian, so G shrinks to `probe-seam` and `probe-kernel`.
     *sectors* takes L2, *site* the probe, *star* L3. The definitions of the Hamiltonian, D10 and D12 come to the advisor after one reader.
   - (21:04) Chiral example: *arcs* has M5 to M14 and M10 to M13, M17, *fock* M1 to M4, M15, M16. The absorption, for which no source is known, is verified.
+  - (21:55) **L68:** milestone (i) verified (`sector-codes-exist`, `sector-spins-exist`), the probe modules verified. The advisor approved the ring Hamiltonian
+    (L2) and D10, D12 with one more clause: the lower bound at every puncture, listed or not. The three drafts elaborate together. Lean on L2 is open,
+    `sector-clock-chart` goes to *site*. A changed definition comes to the advisor first.
+  - (21:55) **Chiral example:** `majorana-duality` verified for every net with the even algebras. The first milestone still needs the net, `majorana-even-net` (Lean).
+    Open besides it: `majorana-implementers`, `majorana-split`, `majorana-two-interval` (Lean), then `majorana-completely-rational`.
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
 
 Threads of this wave, for `t3_thread_send`:

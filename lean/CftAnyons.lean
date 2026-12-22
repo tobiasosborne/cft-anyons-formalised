@@ -12,10 +12,13 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.ObjectWord
+import CftAnyons.Defs.PunctureProjection
 import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
@@ -159,9 +162,13 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
+import CftAnyons.Defs.SectorGate
+import CftAnyons.Defs.SectorHamiltonian
+import CftAnyons.Defs.SectorLetter
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
 import CftAnyons.Defs.SectorVectorCode
+import CftAnyons.Defs.SectorWord
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.ShortArc
 import CftAnyons.Defs.SiteCode
@@ -195,6 +202,7 @@ import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
+import CftAnyons.Defs.TrialTest
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwistMatching
 import CftAnyons.Defs.TwoCopyTransition
@@ -382,6 +390,7 @@ import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
+import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
 import CftAnyons.ForMathlib.StrongDensity
@@ -508,6 +517,8 @@ import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
+import CftAnyons.Results.Fermion.MajoranaSplit
+import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
@@ -519,6 +530,7 @@ import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
 import CftAnyons.Results.Fusion.ChargedLetters
+import CftAnyons.Results.Fusion.ChargedGroupCode
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.CyclicHamiltonian
@@ -559,6 +571,7 @@ import CftAnyons.Results.Fusion.ObjectCopiesUnitary
 import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.PairUnitary
+import CftAnyons.Results.Fusion.PunctureProjection
 import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
