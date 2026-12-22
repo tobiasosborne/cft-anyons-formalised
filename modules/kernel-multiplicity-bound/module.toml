@@ -2,7 +2,7 @@ id = "kernel-multiplicity-bound"
 title = "A lower bound of the selector Hamiltonian with a kernel of any dimension"
 kind = "proposition"
 strand = "carrier"
-status = "accepted"
+status = "verified"
 accepted_sha256 = "cce2f5363a98d4766f982b6c6cba10aafecf3d8cff542c75729abcced9f0f4e9"
 rows = ["L7", "L15", "L68"]
 source_files = ["research/annular-selector.md", "research/sparse-sweep.md", "research/chiral-vector.md"]
@@ -10,6 +10,7 @@ source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.KernelMultiplicityBound"
 prover = "Claude Opus 5.6"
 reviewer = "GPT-6.2 Sol"
+statements_checked = "Claude Opus 5.6, 2026-12-22, 2606a969"
 notes = '''Generalises selector-path.kernel, whose kernel is one line per site for one candidate, to clock kernels of any dimension for every candidate, and gives a lower bound of the full selector Hamiltonian. It replaces the sentence of L68 §1 (end) that the lower bound is uniform by finiteness of the list of simple objects: at a puncture that is not listed, or not simple, the kernel Hom_Z(z, q) of a candidate can have any dimension, and semisimplicity of the centre is not available in the library. No listed puncture, no central pair (f₀, g₀) and no seam phase occurs in the hypotheses.
 Proof idea. kernel: C is a sum of a violation count and of squares of rows. So C x = 0 iff x is supported on clock words and every block (q, j) of its path coordinates has clock form zero (clock-words.classify, clock-gap-spin.kernel). Norm by clock-gap.norm, with n − 1 sweep words, one finished word and m branch words: 1 + (n + m)δ². gap: split x into its illegal part (selector-sectors.illegal, bound 1) and its blocks; a kernel vector of one block, extended by zero, is a one-mark kernel vector of C, so each block of x is orthogonal to the kernel of its form, and clock-gap-spin.gap applies. The verified proof of selector-path has private lemmas of the same kind (le_blockForm, norm_sq_legal): the factorisation into a shared lemma is up to the Lean prover, a verified statement is not changed. hopping: on one mark G = 2 − (hops + adjoints), and in the clock kernel only the idle components meet a hop, since every hop edge with a one-mark clock word as source or target joins the idle word of q at j to that at j + 1. So re ⟪x, G x⟫ ≥ 2‖x‖² − 2 Σ‖x_{q,j}‖² = 2(1 − Z⁻¹)‖x‖². bound: x = y + r with y in the one-mark kernel, r orthogonal to it, and the part with other mark counts, which every operator separates (marks, count). The form of G − b between y and r is that of G, whose form lies between 0 and 4 on one mark; so the cross terms are at most 2β₁‖y‖‖r‖ and the form on r is at least Γ − β₁. Then complete the square. uniform: Λ ≥ c n⁻⁶, Γ ≥ c s⁴⁸, β₁ ≤ 5 s²⁰, b ≤ 4 n⁻³.
 Used by the lower bound at all punctures in tranche L2.'''
