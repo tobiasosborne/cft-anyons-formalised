@@ -63,7 +63,7 @@ private theorem whiskerLeft_eqToHom_comp_tensorPowIso (Y : C) {k m n M : ℕ} (e
   simp
 
 /-- Regrouping blocks is compatible with cutting the ring between two blocks. -/
-private theorem tensorPowIso_comp_blockPowerIso (Y : C) (m : ℕ) {i j M : ℕ} (h : i + j = M)
+theorem tensorPowIso_comp_blockPowerIso (Y : C) (m : ℕ) {i j M : ℕ} (h : i + j = M)
     (h' : i * m + j * m = M * m) :
     (tensorPowIso (tensorPow Y m) h).hom ≫ (blockPowerIso Y m M).hom =
       ((blockPowerIso Y m i).hom ⊗ₘ (blockPowerIso Y m j).hom) ≫ (tensorPowIso Y h').hom := by
