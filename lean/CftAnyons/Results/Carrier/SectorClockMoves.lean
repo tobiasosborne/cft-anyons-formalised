@@ -38,7 +38,7 @@ section Data
 variable {Q : Type*} {n R : ℕ} {V : Type*}
 
 /-- The data determine the payloads of a pair of letters. -/
-private theorem pairData_injective {a b : ClockLetter Unit (n * R)} :
+theorem pairData_injective {a b : ClockLetter Unit (n * R)} :
     (pairData : Payload n R V a × Payload n R V b → List (Option V)).Injective := by
   intro x y h
   obtain ⟨h₁, h₂⟩ := List.append_inj h (by simp)
@@ -56,7 +56,8 @@ private theorem exists_pairData_probe {μ : ClockMove Q (n * R)} {q : Q}
     exact ⟨fun x ↦ ⟨(⟨x.1.1, trivial⟩, ⟨x.2.1, trivial⟩), rfl⟩,
       fun y ↦ ⟨(⟨y.1.1, trivial⟩, ⟨y.2.1, trivial⟩), rfl⟩⟩
 
-private theorem ofFn_append_ofFn {α : Type*} {m : ℕ} (f : Fin 0 → α) (g : Fin (m + 1) → α) :
+/-- The last entry of the second list is split off, and the first list is empty. -/
+theorem ofFn_append_ofFn {α : Type*} {m : ℕ} (f : Fin 0 → α) (g : Fin (m + 1) → α) :
     List.ofFn f ++ List.ofFn g =
       List.ofFn (fun t : Fin m ↦ g t.castSucc) ++ List.ofFn fun _ : Fin 1 ↦ g (Fin.last m) := by
   rw [List.ofFn_succ' g]
@@ -177,7 +178,7 @@ private theorem letterPair_comp_dagger {A B A' B' : C} (x : A ⟶ X) (y : B ⟶ 
 variable [Preadditive C] [MonoidalPreadditive C]
 
 /-- The pairs of letters with given clock letters are orthonormal copies. -/
-private theorem isObjectCopies_letterPair {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*}
+theorem isObjectCopies_letterPair {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*}
     {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v)
     (a b : ClockLetter Q (n * R)) :
     IsObjectCopies fun x : Payload n R V a.forget × Payload n R V b.forget ↦

@@ -71,10 +71,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [DaggerCategory C] {W P P
 
 variable (p p' k d d') in
 /-- The gate of a matching: the copy `p x` goes to the copy `p' y` with the same data. -/
-private noncomputable abbrev matchGate : W ⟶ W :=
+noncomputable abbrev matchGate : W ⟶ W :=
   ∑ x, ∑ y, if d' y = d x then (p x)† ≫ k ≫ p' y else 0
 
-private theorem copy_comp_matchGate (hp : IsObjectCopies p) (x : S) :
+/-- A copy of the source goes to the copies of the target with the same data. -/
+theorem copy_comp_matchGate (hp : IsObjectCopies p) (x : S) :
     p x ≫ matchGate p p' k d d' = ∑ y, if d' y = d x then k ≫ p' y else 0 := by
   rw [Preadditive.comp_sum, Finset.sum_eq_single x (fun x' _ hx ↦ ?_) (by simp)]
   · rw [Preadditive.comp_sum]
@@ -109,7 +110,7 @@ private theorem dagger_ite {X Y : C} (q : Prop) [Decidable q] (f : X ⟶ Y) :
   split_ifs <;> simp
 
 /-- The adjoint of the gate is the gate of the reversed matching. -/
-private theorem dagger_matchGate : (matchGate p p' k d d')† = matchGate p' p (k†) d' d := by
+theorem dagger_matchGate : (matchGate p p' k d d')† = matchGate p' p (k†) d' d := by
   simp only [DaggerCategory.dagger_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun y _ ↦ Finset.sum_congr rfl fun x _ ↦ ?_
