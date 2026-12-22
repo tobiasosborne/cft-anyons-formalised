@@ -1,0 +1,249 @@
+id = "centre-averaging"
+title = "The dimension-weighted probe projects onto the morphisms of the centre, with gap constant one"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L7"]
+source_files = ["research/annular-selector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.CentreAveraging"
+prover = ""
+reviewer = ""
+notes = '''L7 §§1 and 3, for goal L68 (briefs/l68.md §2.5, scratch/l68/lattice.md §2.2). The source has a probe c that generates the category, with the weight d_c^{-1/2}. Its kernel is the same, but its gap constant is a least singular value over the finitely many simple objects of the centre. Here the cups are weighted by the dimensions of the simple objects. Then i†j is the average over all simple lines, an orthogonal projection, and the constant is 1 for all z and q. Neither semisimplicity nor finiteness of the centre is used, and z, q need not be simple. This argument (the handle slide) is not in the source, so the module is reviewed.
+The mark letters are b and b ⊗ c', the moving letter is c, as in the source. The probe is one object c with one weight κ on its line.
+Output test in the form of hypothesis hi of selector-assembly.heat, with σ = 1.'''
+
+[[input]]
+kind = "module"
+name = "bend_unitary"
+ref = "bend-unitary.unitary"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' V : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'],
+  Function.Bijective (bend ℂ z X X' V) ∧
+  ∀ f g, traceForm a' (bend ℂ z X X' V f) (bend ℂ z X X' V g) = traceForm a' f g'''
+
+[[input]]
+kind = "module"
+name = "bend_covariance"
+ref = "bend-unitary.covariance"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (X X' V : C) [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X ⊗ V) (S : X ⟶ X) (T : V ⟶ V),
+  bend ℂ z X X' V (f ≫ (S ⊗ₘ T)) = bend ℂ z X X' V f ≫ (T ⊗ₘ S)'''
+
+[[input]]
+kind = "module"
+name = "representatives"
+ref = "induced-half-braiding.representatives"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ (n : ℕ) (S S' : Fin n → C) (p : ∀ i, ExactPairing (S i) (S' i)),
+      (∀ i, Simple (S i)) ∧ (∀ i, @IsStandard C _ _ _ (S i) (S' i) (p i)) ∧
+      (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧ ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = '''∀ X : C, ∃ (n : ℕ) (S : Fin n → C) (u : ∀ i, S i ⟶ X), (∀ i, Simple (S i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (S i)) ∧
+  (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 X'''
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = '''∀ (n : ℕ) (A : Fin n → C), ∃ (B : C) (v : ∀ i, A i ⟶ B), (∀ i, v i ≫ (v i)† = 𝟙 (A i)) ∧
+  (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧ ∑ i, (v i)† ≫ v i = 𝟙 B'''
+
+[[input]]
+kind = "module"
+name = "unitary_iso"
+ref = "orthogonal-decomposition.unitary_iso"
+type = '''Simple X → Simple Y → Nonempty (X ≅ Y) → ∃ i : X ≅ Y, i.IsUnitary'''
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "spherical-trace.cyclic"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ (f : X ⟶ Y) (g : Y ⟶ X), trace Y Y' (g ≫ f) = trace X X' (f ≫ g)'''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "module"
+name = "partial_right"
+ref = "spherical-trace.partial_right"
+type = '''[IsStandard X X'] → ∀ k : W ⊗ X' ⟶ W ⊗ X', letI := daggerSwap X X'
+  trace (W ⊗ X') (X ⊗ W') k = trace W W' (𝟙 W ⊗≫ W ◁ (ε_ X X')† ⊗≫ k ▷ X ⊗≫ W ◁ ε_ X X' ⊗≫ 𝟙 W)'''
+
+[[input]]
+kind = "module"
+name = "swap"
+ref = "spherical-trace.swap"
+type = '''[IsStandard X X'] → letI := daggerSwap X X'; IsStandard X' X'''
+
+[[input]]
+kind = "module"
+name = "transpose"
+ref = "spherical-trace.transpose"
+type = '''[IsStandard X X'] [IsStandard Y Y'] → ∀ f : X ⟶ Y, Y' ◁ f ≫ ε_ Y Y' = transpose X' Y' f ▷ X ≫ ε_ X X' ∧
+  (ε_ Y Y')† ≫ transpose X' Y' f ▷ Y = (ε_ X X')† ≫ X' ◁ f'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "categorical-trace"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "additive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "left-bend"
+
+[[input]]
+kind = "definition"
+ref = "dimension-weighted-probe"
+
+[[input]]
+kind = "definition"
+ref = "probe-cup-after"
+
+[[input]]
+kind = "definition"
+ref = "probe-cup-before"
+
+[[input]]
+kind = "definition"
+ref = "probe-start"
+
+[[input]]
+kind = "definition"
+ref = "probe-return"
+
+[[input]]
+kind = "definition"
+ref = "centre-average"
+
+[[output]]
+name = "projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (c c' : C)
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ) :
+    (∀ g, ∃ h : z ⟶ q, h.f = centreAverage z q c c' κ g) ∧
+    (∀ h : z ⟶ q, centreAverage z q c c' κ h.f = h.f) ∧
+    ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g : z.1 ⟶ q.1),
+      traceForm a' (centreAverage z q c c' κ f) g = traceForm a' f (centreAverage z q c c' κ g)'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $z=(a,e^z)$ and $q=(b,e^q)$ objects of the unitary centre (\dref{unitary-centre}), not necessarily simple, $c$ and $c'$ objects with a standard solution (\dref{standard-solution}) and $\kappa\in\End{c}$ a dimension-weighted probe (\dref{dimension-weighted-probe}). The centre average $P$ on $\Hom{a}{b}$ (\dref{centre-average}) has its values in the morphisms $z\to q$ of the centre and fixes each of them. For every standard solution for $a$, $\ip{P(f)}{g}=\ip{f}{P(g)}$ in the trace form (\dref{trace-form}). So $P$ is the orthogonal projection onto the morphisms $z\to q$ of the centre.'''
+lean = "CategoryTheory.Center.centreAverage_projection"
+
+[[output]]
+name = "cup_isometry"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (q : Center C) (hq : q.2.IsUnitary) (c c' : C) [ExactPairing c c'] [IsStandard c c']
+    {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ) :
+    probeAfter q c c' κ ≫ (probeAfter q c c' κ)† = 𝟙 q.1 ∧
+    probeBefore q c c' κ ≫ (probeBefore q c c' κ)† = 𝟙 q.1'''
+statement = '''Let $\cat,q=(b,e^q),c,c'$ and $\kappa$ be as in \texttt{projection}. The probe cup after the mark (\dref{probe-cup-after}) and the probe cup before the mark (\dref{probe-cup-before}) are isometries: each of them, followed by its adjoint, is $\one_b$. No object $z$ enters.'''
+lean = "CategoryTheory.Center.probe_cup_isometry"
+
+[[output]]
+name = "isometric"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (f g : z.1 ⟶ q.1) :
+    traceForm a' (probeStart z q c c' κ f) (probeStart z q c c' κ g) = traceForm a' f g ∧
+    traceForm a' (probeReturn z q c c' κ f) (probeReturn z q c c' κ g) = traceForm a' f g ∧
+    traceForm a' (probeStart z q c c' κ f) (probeReturn z q c c' κ g) =
+      traceForm a' f (centreAverage z q c c' κ g)'''
+statement = '''Let $\cat,z,q,c,c',\kappa$ and $P$ be as in \texttt{projection}, and let $a$ have a standard solution. For the start map $i$ (\dref{probe-start}) and the return map $j$ (\dref{probe-return}) and all $f,g\in\Hom{a}{b}$, $\ip{i(f)}{i(g)}=\ip{f}{g}$, $\ip{j(f)}{j(g)}=\ip{f}{g}$ and $\ip{i(f)}{j(g)}=\ip{f}{P(g)}$ in the trace form (\dref{trace-form}).'''
+lean = "CategoryTheory.Center.probe_isometric"
+
+[[output]]
+name = "defect"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (f g : z.1 ⟶ q.1) :
+    traceForm a' (probeStart z q c c' κ f - probeReturn z q c c' κ g)
+        (probeStart z q c c' κ f - probeReturn z q c c' κ g) =
+      traceForm a' (f - centreAverage z q c c' κ f) (f - centreAverage z q c c' κ f) +
+      traceForm a' (g - centreAverage z q c c' κ g) (g - centreAverage z q c c' κ g) +
+      traceForm a' (centreAverage z q c c' κ f - centreAverage z q c c' κ g)
+        (centreAverage z q c c' κ f - centreAverage z q c c' κ g)'''
+statement = '''In the situation of \texttt{isometric}, with $\norm{f}^2=\ip{f}{f}$, $\norm{i(f)-j(g)}^2=\norm{f-P(f)}^2+\norm{g-P(g)}^2+\norm{P(f)-P(g)}^2$ for all $f,g\in\Hom{a}{b}$.'''
+lean = "CategoryTheory.Center.traceForm_probe_sub"
+
+[[output]]
+name = "test"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (f g : z.1 ⟶ q.1) :
+    (probeStart z q c c' κ f = probeReturn z q c c' κ g ↔ f = g ∧ ∃ h : z ⟶ q, h.f = f) ∧
+    ∃ h : z ⟶ q, probeStart z q c c' κ h.f = probeReturn z q c c' κ h.f ∧
+      (traceForm a' (f - h.f) (f - h.f)).re + (traceForm a' (g - h.f) (g - h.f)).re ≤
+        (traceForm a' (probeStart z q c c' κ f - probeReturn z q c c' κ g)
+          (probeStart z q c c' κ f - probeReturn z q c c' κ g)).re'''
+statement = '''In the situation of \texttt{defect}: $i(f)=j(g)$ if and only if $f=g$ and $f$ is a morphism $z\to q$ of the centre. For all $f,g\in\Hom{a}{b}$ there is a morphism $h\colon z\to q$ of the centre with $i(h)=j(h)$ and $\norm{f-h}^2+\norm{g-h}^2\le\norm{i(f)-j(g)}^2$. The constant $1$ on the right does not depend on $\cat$, $z$, $q$ or $c$.'''
+lean = "CategoryTheory.Center.probe_test"
+
+[[output]]
+name = "exists"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ (c c' : C) (p : ExactPairing c c') (_ : @IsStandard C _ _ _ c c' p) (κ : c ⟶ c),
+      IsDimensionWeightedProbe c c' κ'''
+statement = '''Every unitary fusion category has an object $c$ with a standard solution for $c$ and $c'$ (\dref{standard-solution}) and a dimension-weighted probe $\kappa\in\End{c}$ (\dref{dimension-weighted-probe}).'''
+lean = "CategoryTheory.exists_isDimensionWeightedProbe"

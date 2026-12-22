@@ -1,0 +1,229 @@
+id = "sector-cut-code"
+title = "The code of a sector on a grid is a covariant isometry with a small refinement error"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorCutCode"
+prover = ""
+reviewer = ""
+notes = '''cut-code and cut-code-error for a second representation on the same words, grids and circuits (briefs/l68.md §2.2). The refining operator is that of the vacuum: it is a statement on all vectors of the fibres and does not see the source, so one circuit serves all sectors.
+`shift` holds for the periodic rotations U' of the data; the phase of the true rotations appears when the data are made from a covariant sector. L_0 depends on π. For a finite list one takes the largest one. In Lean the common parts are parts of cut-code and cut-code-error, whose statements do not change.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "interleave"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector"
+
+[[input]]
+kind = "definition"
+ref = "cut-gates"
+
+[[input]]
+kind = "definition"
+ref = "sector-cut-code"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "child-place"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "cut-step"
+
+[[input]]
+kind = "definition"
+ref = "cut-refinement-action"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "cut-inserts"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "covariant"
+ref = "moving-sector.covariant"
+type = '''MovingSectorData.movingSector_covariant'''
+
+[[input]]
+kind = "module"
+name = "defect"
+ref = "sector-move-defect.defect"
+type = '''MovingSectorData.exists_move_defect_le'''
+
+[[input]]
+kind = "module"
+name = "normalised"
+ref = "grid-cut-law.normalised"
+type = '''sum_cutLaw_sq'''
+
+[[input]]
+kind = "module"
+name = "one_label"
+ref = "grid-cut-law.one_label"
+type = '''sum_hatAmplitude_gridPoint_sq'''
+
+[[input]]
+kind = "module"
+name = "orthogonal"
+ref = "word-fibres.orthogonal"
+type = '''inner_wordFibre'''
+
+[[input]]
+kind = "module"
+name = "fibre_shift"
+ref = "word-fibres.shift"
+type = '''shift_wordFibre'''
+
+[[input]]
+kind = "module"
+name = "children"
+ref = "spread-isometry.children"
+type = '''childPlace_bijective'''
+
+[[input]]
+kind = "module"
+name = "child_point"
+ref = "spread-isometry.point"
+type = '''gridPoint_childPlace'''
+
+[[output]]
+name = "isometry"
+type = '''{𝒟 J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ} [NeZero n] (E : MovingSectorData D π) (k : ℕ) (hg : 0 < g) (hL : 64 * D.q * 4 ^ k ∣ n * g) (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟) :
+    (E.cutCode k b B)† ∘L E.cutCode k b B = 1'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$. Let $\pi$ be a family of maps $\BH{H}\to\BH{K}$, one for every proper arc, and fix data of a moving sector for $\pi$ over them, with rotations $U'$ on $K$ \dref{moving-sector-data} and the isometries $\MovSec{k}{x}$ \dref{moving-sector}. Let $k\in\NN$, $n\ge1$, $g\in\NN$, $b$ a Hilbert basis of $H$ and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters for $N_k$, $g$ and $b$ \dref{cut-letter}, and let $T$ be the code of the sector \dref{sector-cut-code}. If $g>0$ and $64q4^k$ divides $ng$, then $\adj TT=\one$.'''
+lean = "CftAnyons.MovingSectorData.adjoint_comp_cutCode"
+
+[[output]]
+name = "shift"
+type = '''{𝒟 J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ} [NeZero n] (E : MovingSectorData D π) (k : ℕ) (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟)
+    {S : 𝒟 →L[ℂ] 𝒟} (hS : IsBinShift B S) :
+    S ∘L E.cutCode k b B = E.cutCode k b B ∘L (E.rot ((1 / n : ℝ) : UnitAddCircle) : K →L[ℂ] K)'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$. Let $\pi$ be a family of maps $\BH{H}\to\BH{K}$, one for every proper arc, and fix data of a moving sector for $\pi$ over them, with rotations $U'$ on $K$ \dref{moving-sector-data} and the isometries $\MovSec{k}{x}$ \dref{moving-sector}. Let $k\in\NN$, $n\ge1$, $g\in\NN$, $b$ a Hilbert basis of $H$ and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters for $N_k$, $g$ and $b$ \dref{cut-letter}, and let $T$ be the code of the sector \dref{sector-cut-code}. If $\mathcal S$ is the shift of the bins for $B$ \dref{bin-shift}, then $\mathcal ST=TU'(1/n)$.'''
+lean = "CftAnyons.MovingSectorData.shift_comp_cutCode"
+
+[[output]]
+name = "error"
+type = '''(E : MovingSectorData D π) (k : ℕ) (hA : A.IsStronglyAdditive) (hπ : A.IsLocallyNormalFamily univ π)
+    (hirr : ∀ T : K →L[ℂ] K, (∀ I, ∀ a ∈ A.algebras I, Commute T (π I a)) → ∃ c : ℂ, T = c • 1)
+    {δ : ℝ} (hδ : 0 < δ) : ∃ L₀ : ℕ, ∀ {n n' g g' M : ℕ} [NeZero n] [NeZero n'], n' = 2 * n →
+      0 < g' → ∀ hg : 2 * g' = M * g, L₀ ≤ n * g → 64 * D.q * 4 ^ (k + 1) ∣ n' * g' →
+      ∀ {J 𝒟 𝒟' : Type} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+        [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟']
+        (b : HilbertBasis J ℂ H)
+        (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟)
+        (B' : HilbertBasis (ZMod n' → CutLetter (Fin (cutCount D.m (k + 1))) g' J) ℂ 𝒟')
+        (V : 𝒟 →L[ℂ] 𝒟'), (∀ x : Fin (cutCount D.m k) → ZMod n × Fin g,
+      cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) ≠ 0 → IsCutRefinement (D.W k)
+        (D.W (k + 1)) D.S A.vacuum A.vacuum_norm D.rotation.onCircle (cutJitter D.q (k + 1)) b hg
+          B B' x V) →
+          ‖V ∘L E.cutCode k b B - E.cutCode (k + 1) b B'‖ ≤ δ'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$. Let $\pi$ be a family of maps $\BH{H}\to\BH{K}$, one for every proper arc, and fix data of a moving sector for $\pi$ over them, with rotations $U'$ on $K$ \dref{moving-sector-data} and the isometries $\MovSec{k}{x}$ \dref{moving-sector}. Let $\pi$ be a locally normal family for $A$ on all proper arcs \dref{locally-normal-family}, and suppose that every bounded operator on $K$ that commutes with all $\pi_I(a)$, $I$ a proper arc and $a\in A(I)$, is a scalar. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}, and let $k\in\NN$ and $\delta>0$. Then there is $L_0\in\NN$ such that the following holds for all $n,n'\ge1$, $g,g'>0$ and $M$ with $n'=2n$, $2g'=Mg$, $ng\ge L_0$ and $64q4^{k+1}\mid n'g'$, all Hilbert bases $b$ of $H$, $B$ of $\mathcal D$ and $B'$ of $\mathcal D'$, indexed by the words over $\Zmod n$ and $\Zmod{n'}$ in the letters for $N_k,g$ and for $N_{k+1},g'$ \dref{cut-letter}. If a bounded operator $\mathcal V\colon\mathcal D\to\mathcal D'$ refines the fibre at every $x$ with $F_k(x)\ne0$ \dref{cut-refinement-action}, for $W_k,W_{k+1},S$, the vacuum, the rotations and the width $\varepsilon_{k+1}$, then $\norm{\mathcal VT_k-T_{k+1}}\le\delta$ for the codes $T_k,T_{k+1}$ of the sector \dref{sector-cut-code}.'''
+lean = "CftAnyons.MovingSectorData.exists_refinement_error_le"

@@ -1,0 +1,107 @@
+id = "even-split"
+title = "A type I factor between the even algebras of two subspaces that a real rotation separates"
+kind = "theorem"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.EvenSplit"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. The part of M15 of the proposal that does not see arcs. For J compactly inside I take V = V_J, W the space of the complement of I, and for R the rotation of split-rotation (tranche arcs); then Haag duality turns
+the second inclusion into N ≤ A(I). Proof (proposal §3.3 `split`, with review-1.md §5): the implementer U of R takes F to F ⊗ F, 𝓔(W) to the first factor and 𝓔(V) to the second. The image of the even part is the even or the odd
+sector of F ⊗ F, both cases occur. In both cases it is identified with F ⊗ H by the identity on one half and by 1 ⊗ c(g₀) on the other. N consists of the operators 1 ⊗ T, T ∈ B(H). g₀ is a unit vector real orthogonal to V.
+F and H live in one universe because the definition of a type I factor asks for its tensor factors in the universe of H.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "module"
+name = "exists_tensor"
+ref = "graded-tensor-fock.tensor"
+type = '''c(f) ⊗ 1 + P ⊗ c₂(g) is a Fock representation of h ⊕ h₂'''
+
+[[input]]
+kind = "module"
+name = "exists_implementer"
+ref = "shale-stinespring.exists"
+type = '''∃ U, U c(f) = c₂(R f) U, if the defect of R is square summable'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''∃ P, P† = P ∧ P² = 1 ∧ P Ω = Ω ∧ P c(f) = −c(f) P'''
+
+[[input]]
+kind = "module"
+name = "mem_range_iff"
+ref = "fock-representation-rules.parity"
+type = '''x ∈ range j ↔ P x = x; x ⟂ range j ↔ P x = −x'''
+
+[[input]]
+kind = "module"
+name = "eq_smul_one"
+ref = "fock-representation-rules.irreducible"
+type = '''T commutes with every c(f) → T = z 1'''
+
+[[input]]
+kind = "module"
+name = "anticomm"
+ref = "fock-representation-rules.anticommutator"
+type = '''c(f)c(g) + c(g)c(f) = 2 Re⟪f,g⟫ 1'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''c(f)c(g) maps range j into itself'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''T ∈ 𝓔(V)′ ↔ T commutes with j†c(f)c(g)j for f, g ∈ V'''
+
+[[output]]
+name = "split"
+type = '''{h : Type*} {F H : Type u} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) {V W : Set h}
+    (hV : ∀ f ∈ V, R f = WithLp.toLp 2 (0, f)) (hW : ∀ f ∈ W, R f = WithLp.toLp 2 (f, 0))
+    {g₀ : h} (hg₀ : ‖g₀‖ = 1) (hg₀V : ∀ f ∈ V, (inner ℂ f g₀).re = 0) :
+    ∃ N : VonNeumannAlgebra H, IsTypeIFactor N ∧ evenAlgebra c j V ≤ N ∧
+      N ≤ (evenAlgebra c j W).commutant'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $j\colon H\to F$ be an even part \dref{fock-even-part}. Let $R$ be a real-linear isometry of $h$ onto the Hilbert sum $h\oplus h$, and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$. Let $V,W\subseteq h$ with $Rf=(0,f)$ for $f\in V$ and $Rf=(f,0)$ for $f\in W$. Let $g_0\in h$ be a unit vector with $\RePart\ip{f}{g_0}=0$ for all $f\in V$. Then there is a type I factor $N$ on $H$ \dref{type-i-factor} with $\EvenAlg{c}{V}\subseteq N\subseteq\cmt{\EvenAlg{c}{W}}$ \dref{even-algebra} \dref{commutant}.'''
+lean = "CftAnyons.exists_isTypeIFactor_evenAlgebra"

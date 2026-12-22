@@ -1,0 +1,51 @@
+id = "graded-tensor-fock"
+title = "The graded tensor product of two Fock representations"
+kind = "proposition"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.GradedTensorFock"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. Part of M15 of the proposal. The field of a pair (f, g) is c(f) ⊗ 1 + P ⊗ c₂(g) with the parity P of the first factor. Products of two fields of the second leg are 1 ⊗ c₂(g)c₂(g'), without P.
+P is any operator with the four properties of fock-representation-rules.exists_parity; it is unique.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-tmul"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "module"
+name = "anticomm"
+ref = "fock-representation-rules.anticommutator"
+type = '''c(f)c(g) + c(g)c(f) = 2 Re⟪f,g⟫ 1'''
+
+[[output]]
+name = "tensor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {P : F →L[ℂ] F} (hPs : IsSelfAdjoint P) (hP₂ : P * P = 1) (hP : P Ω = Ω)
+    (hPc : ∀ f, P * c f = -(c f * P)) :
+    ∃ c' : WithLp 2 (h × h₂) →ₗ[ℝ] (F ⊗̂ F₂ →L[ℂ] F ⊗̂ F₂),
+      IsFockRep c' (HilbertTensor.tmul Ω Ω₂) ∧
+      ∀ f g, c' (WithLp.toLp 2 (f, g)) = HilbertTensor.map (c f) 1 + HilbertTensor.map P (c₂ g)'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $P\in\BH{F}$ with $\adj{P}=P$, $P^2=\one$, $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f\in h$. Then $c'(f,g)=c(f)\otimes\one+P\otimes c_2(g)$ \dref{operator-tensor} and the vector $\Omega\otimes\Omega_2$ are a Fock representation of the Hilbert sum $h\oplus h_2$ on $F\otimes F_2$ \dref{hilbert-tensor} \dref{hilbert-tensor-tmul}.'''
+lean = "CftAnyons.IsFockRep.exists_tensor"

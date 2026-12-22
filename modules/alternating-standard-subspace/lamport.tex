@@ -1,0 +1,41 @@
+\modulehead{alternating-standard-subspace}{Alternating projections and antilinear maps between real subspaces}
+\begin{statement}
+\textbf{alternating.} Let $E$ be a real or complex Hilbert space and $U,V\subseteq E$ closed subspaces with the orthogonal projections $p,q$ \dref{projection-onto-subspace}. For every $x\in E$ the vectors $(pq)^nx$ converge in norm, as $n\to\infty$, to the orthogonal projection of $x$ onto $U\cap V$.
+
+\textbf{antilinear.} Let $h$ and $h_2$ be complex Hilbert spaces, $K\subseteq h$ and $L\subseteq h_2$ closed real subspaces with $K\cap\ii K=\{0\}$, and $T\colon h\to h_2$ a bounded antilinear map. If $Tx\in\rperp{L}$ for every $x\in K$ \dref{real-orthocomplement} and $Tx\in L$ for every $x\in\symp{K}$ \dref{symplectic-complement}, then $Tx=0$ for every $x$ in the closure of $K+\ii K$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} Let $A$ be a bounded symmetric operator on $E$ with $\norm{A}\le1$, and let $x\in E$ be orthogonal to every $y$ with $A^2y=y$. Then $A^nx\to0$ in norm.
+\pf Steps $\langle2\rangle1$ to $\langle2\rangle3$.
+\step{2}{1} The numbers $\norm{A^nx}^2=\ip{A^{2n}x}{x}$, $n\ge0$, decrease in $n$.
+\pf The equality holds since $A^n$ is symmetric. The numbers decrease since $\norm{A}\le1$.
+\step{2}{2} For $N\ge1$ put $m_N=\frac1N\sum_{n=0}^{N-1}\norm{A^nx}^2$. Then $m_N\to0$ as $N\to\infty$.
+\pf By $\langle2\rangle1$, $m_N=\ip{\frac1N\sum_{n<N}(A^2)^nx}{x}$. By von Neumann's mean ergodic theorem for the contraction $A^2$ (in Mathlib) the averages $\frac1N\sum_{n<N}(A^2)^nx$ converge to the projection of $x$ onto the fixed space of $A^2$, which is $0$ by the hypothesis on $x$.
+\step{2}{3} For $N\ge1$, $\norm{A^Nx}^2\le m_N$. Hence $A^Nx\to0$.
+\pf By $\langle2\rangle1$ each of the $N$ terms of $m_N$ is at least $\norm{A^Nx}^2$. Then use $\langle2\rangle2$.
+\step{1}{2} Let $A$ be a bounded positive operator on $E$ with $\norm{A}\le1$ and $M=\{y\in E: Ay=y\}$. Then $A^nx\to\projon{M}x$ in norm for every $x\in E$.
+\pf If $A^2y=y$, let $z=Ay-y$. Then $Az=-z$, so $0\le\ip{Az}{z}=-\norm{z}^2$ and $z=0$. So $A^2$ and $A$ have the same fixed vectors. The vector $x-\projon{M}x$ is orthogonal to $M$ \dref{projection-onto-subspace}, so $A^n(x-\projon{M}x)\to0$ by $\langle1\rangle1$. Finally $A^n\projon{M}x=\projon{M}x$ for every $n$.
+\step{1}{3} The operator $pqp$ is positive, $\norm{pqp}\le1$, and $\{y\in E: pqpy=y\}=U\cap V$.
+\pf $\ip{pqpy}{y}=\norm{qpy}^2\ge0$, and $pqp$ is symmetric and a product of contractions. If $y\in U\cap V$ then $py=qy=y$. Conversely let $pqpy=y$. Then $y\in U$, so $py=y$ and $y=pqy$. Hence $\norm{y}\le\norm{qy}\le\norm{y}$, and $\norm{y-qy}^2=\norm{y}^2-\norm{qy}^2=0$, so $y\in V$.
+\step{1}{4} For all $n\ge0$, $(pq)^{n+1}=(pqp)^n\,pq$.
+\pf Induction on $n$ with $p^2=p$.
+\step{1}{5} The output alternating holds.
+\pf Let $x\in E$. By $\langle1\rangle4$, $\langle1\rangle3$ and $\langle1\rangle2$, $(pq)^{n+1}x$ converges to $\projon{U\cap V}pqx$. Since $U\cap V$ is contained in $U$ and in $V$, $\projon{U\cap V}p=\projon{U\cap V}=\projon{U\cap V}q$, so the limit is $\projon{U\cap V}x$.
+\step{1}{6} Let $h,h_2,K,L,T$ be as in the output antilinear. If $a\in K$, $b\in h$ and $a-b\in\symp{K}$, then $\norm{Ta}\le\norm{Tb}$.
+\pf Let $u=Ta\in\rperp{L}$ and $v=Tb$. Then $u-v=T(a-b)\in L$, so $\RePart\ip{u-v}{u}=0$ and $\norm{u}^2=\RePart\ip{v}{u}\le\norm{v}\norm{u}$.
+\step{1}{7} Let $p$ and $q$ be the orthogonal projections of the real Hilbert space $h$, with the inner product $\RePart\ip{\cdot}{\cdot}$, onto $K$ and $\ii K$. Then $\norm{Tx}\le\norm{Tqx}$ for $x\in K$, and $\norm{Tx}\le\norm{Tpx}$ for $x\in\ii K$.
+\pf Let $x\in K$. Then $x-qx\in\rperp{(\ii K)}=\symp{K}$ \dref{symplectic-complement}, and $\langle1\rangle6$ applies to $a=x$, $b=qx$. Let $x\in\ii K$, $a=-\ii x\in K$ and $b=-\ii px$. Then $x-px\in\rperp{K}$, so $a-b\in\ii\rperp{K}=\symp{K}$ \dref{symplectic-complement}, and $\langle1\rangle6$ gives $\norm{Ta}\le\norm{Tb}$. Since $T$ is antilinear, $\norm{Ta}=\norm{Tx}$ and $\norm{Tb}=\norm{Tpx}$.
+\step{1}{8} For $x\in K$ and $n\ge0$, $\norm{Tx}\le\norm{T(pq)^nx}$.
+\pf Induction on $n$, for all $x\in K$. The case $n=0$ is an equality. By $\langle1\rangle7$, for $x$ and for $qx\in\ii K$, $\norm{Tx}\le\norm{Tqx}\le\norm{Tpqx}$. Since $pqx\in K$, the induction hypothesis gives $\norm{Tpqx}\le\norm{T(pq)^n\,pqx}$.
+\step{1}{9} $Tx=0$ for every $x\in K$.
+\pf By $\langle1\rangle5$ for the real Hilbert space $h$, $U=K$ and $V=\ii K$, and by $K\cap\ii K=\{0\}$, $(pq)^nx\to0$. Since $T$ is continuous, $\langle1\rangle8$ gives $\norm{Tx}\le0$.
+\step{1}{10} The output antilinear holds.
+\pf For $x\in\ii K$, $-\ii x\in K$ and $\ii Tx=T(-\ii x)=0$ by $\langle1\rangle9$, so $Tx=0$. The set $\{x\in h: Tx=0\}$ is a closed real subspace and contains $K$ and $\ii K$, hence the closure of $K+\ii K$.
+\qedstep{1}
+\pf $\langle1\rangle5$ and $\langle1\rangle10$.
+\end{proof}
+
+\begin{remark}
+Nothing is said about the rate of convergence in the first output; it can be arbitrarily slow. If $K$ is a standard subspace, the second output gives $T=0$.
+\end{remark}

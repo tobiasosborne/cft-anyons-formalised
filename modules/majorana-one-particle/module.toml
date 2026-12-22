@@ -1,0 +1,128 @@
+id = "majorana-one-particle"
+title = "The localised one-particle vectors of the real fermion are standard subspaces with duality"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaOneParticle"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M7. The paper argument was read independently in modules/chiral-example/review-1.md, §2.
+Use. compl and arc_compl are locality and duality of the one-particle data, standard is the one-particle Reeh–Schlieder property for one arc, for two arcs and for their complements. union and mono give
+the space of an arc that is cut at a point, and of two arcs, since finite sets do not matter. exhaust is inner continuity.
+The branch of this module writes the definitions majorana-vector and majorana-space in lean/CftAnyons/Defs/MajoranaSpace.lean.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-l2-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-haar-volume"
+
+[[input]]
+kind = "module"
+name = "arc_unique"
+ref = "arc-uniqueness.arc"
+type = '''(I : ProperArc) (f : TurnL2) (hf : arcProjection I f = 0) (N : ℤ)
+    (hN : (∀ n < N, fourierCoeff f n = 0) ∨ ∀ n > N, fourierCoeff f n = 0) : f = 0'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_compl"
+ref = "arc-projection-rules.compl"
+type = '''(I : ProperArc) : arcProjection I.compl = 1 - arcProjection I'''
+
+[[output]]
+name = "function"
+type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+statement = '''There is a real-linear isometry $\iota\colon\ell^2(\NN)\to\TurnSpace$ \dref{turn-space} such that $x$ is the one-particle vector of $f$ \dref{majorana-vector} if and only if $\iota x=f$. Its range consists of all $f\in\TurnSpace$ with $\conj{f(t)}=\ee^{2\pi\ii t}f(t)$ for almost every $t$.'''
+lean = "CftAnyons.exists_isMajoranaVector_iff"
+
+[[output]]
+name = "mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+statement = '''If $S$ and $T$ are sets of points of the circle and $S\setminus T$ is finite, then $\MajSp{S}\subseteq\MajSp{T}$ \dref{majorana-space}.'''
+lean = "CftAnyons.majoranaSpace_mono"
+
+[[output]]
+name = "compl"
+type = '''{S : Set (OnePoint ℝ)}
+    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
+    (majoranaSpace S)ᗮ = majoranaSpace Sᶜ'''
+statement = '''Let $S$ be a set of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is measurable \dref{circle-turn-point}. Then $\rperp{\MajSp{S}}$ \dref{real-orthocomplement} is the space $\MajSp{S'}$ \dref{majorana-space} of the complement $S'$ of $S$.'''
+lean = "CftAnyons.majoranaSpace_orthogonal"
+
+[[output]]
+name = "arc_compl"
+type = '''(I : ProperArc) :
+    (majoranaSpace (I : Set (OnePoint ℝ)))ᗮ = majoranaSpace (I.compl : Set (OnePoint ℝ))'''
+statement = '''For every proper arc $I$ \dref{proper-circle-arc}, $\rperp{\MajSp{I}}=\MajSp{\NetArcCompl{I}}$ \dref{complementary-circle-arc}.'''
+lean = "CftAnyons.majoranaSpace_arc_orthogonal"
+
+[[output]]
+name = "union"
+type = '''{S T : Set (OnePoint ℝ)}
+    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
+    majoranaSpace (S ∪ T) = majoranaSpace S ⊔ majoranaSpace T'''
+statement = '''Let $S$ and $T$ be sets of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is measurable. Then $\MajSp{S\cup T}$ is the smallest closed real subspace that contains $\MajSp{S}$ and $\MajSp{T}$.'''
+lean = "CftAnyons.majoranaSpace_union"
+
+[[output]]
+name = "standard"
+type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
+    (hS' : (interior Sᶜ).Nonempty) :
+    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
+statement = '''Let $S$ be a set of points of the circle such that $S$ and its complement both have interior points. Then $\MajSp{S}$ is a standard subspace of $\ell^2(\NN)$ \dref{standard-subspace}.'''
+lean = "CftAnyons.exists_standardSubspace_majoranaSpace"
+
+[[output]]
+name = "exhaust"
+type = '''(I : ProperArc) {x : lp (fun _ : ℕ ↦ ℂ) 2} (hx : x ∈ majoranaSpace (I : Set (OnePoint ℝ)))
+    {ε : ℝ} (hε : 0 < ε) : ∃ J : ProperArc, J.CompactlyInside I ∧
+      ∃ y ∈ majoranaSpace (J : Set (OnePoint ℝ)), ‖x - y‖ < ε'''
+statement = '''Let $I$ be a proper arc, $x\in\MajSp{I}$ and $\varepsilon>0$. Then there are a proper arc $J$ that is compactly inside $I$ \dref{compactly-inside} and $y\in\MajSp{J}$ with $\norm{x-y}<\varepsilon$.'''
+lean = "CftAnyons.exists_mem_majoranaSpace_compactlyInside"

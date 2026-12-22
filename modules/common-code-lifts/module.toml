@@ -1,0 +1,249 @@
+id = "common-code-lifts"
+title = "One set of local lifts for the vacuum and all sectors"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.CommonCodeLifts"
+prover = ""
+reviewer = ""
+notes = '''cut-code-lifts for all representations at once (briefs/l68.md §2.2). The lifts are built from the pasted representation at the cuts and not from the vacuum. `pasted` says exactly this: on the fibre at x the lift of a acts as π_x,I(a) on the whole tensor power, for a pasted representation π_x at the cuts x. `exists` follows by the intertwining property, with one choice of lifts for the vacuum and every sector.
+The order of the quantifiers is the content: k₀ and the run depend on the data and the arcs only, and the lifts do not depend on the sector. In Lean the proof of cut-code-lifts becomes a corollary of a part of that module, its statement does not change.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "cell-bin"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector"
+
+[[input]]
+kind = "definition"
+ref = "cut-gates"
+
+[[input]]
+kind = "definition"
+ref = "cut-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-cut-code"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "placement-mask"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-radius"
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "net-intertwiner"
+
+[[input]]
+kind = "module"
+name = "window_lifts"
+ref = "window-lifts.exists"
+type = '''exists_window_lifts'''
+
+[[input]]
+kind = "module"
+name = "run_collar"
+ref = "run-collar.exists"
+type = '''ProperArc.CompactlyInside.eventually_exists_cellArc'''
+
+[[input]]
+kind = "module"
+name = "lifts"
+ref = "moving-vacuum.lifts"
+type = '''MovingVacuumData.exists_lift'''
+
+[[input]]
+kind = "module"
+name = "pasted_exists"
+ref = "moving-vacuum.intertwines"
+type = '''MovingVacuumData.isVacuumIntertwiner'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "moving-sector.vacuum"
+type = '''MovingSectorData.movingSector_vacuumSector'''
+
+[[input]]
+kind = "module"
+name = "intertwines"
+ref = "moving-sector.intertwines"
+type = '''MovingSectorData.isNetIntertwiner'''
+
+[[input]]
+kind = "module"
+name = "agree"
+ref = "pasted-locality.agree"
+type = '''CircleNet.IsPasted.eqOn_of_near'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "pasted-representation.commute_place"
+type = '''CircleNet.IsPasted.commute_place'''
+
+[[output]]
+name = "pasted"
+type = '''(D : MovingVacuumData A R) (hA : A.IsStronglyAdditive)
+    {I K : ProperArc} (h : I.CompactlyInside K) :
+    ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n : ℕ} [NeZero n], n = 8 * 2 ^ k →
+      ∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n), (cellArc n r j hr hrn).CompactlyInside K ∧
+        ∀ {g : ℕ} {J 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+          (b : HilbertBasis J ℂ H)
+          (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟),
+        ∃ Λ : A.algebras I → 𝒟 →L[ℂ] 𝒟, ∀ a,
+          IsBinSupportedOn B (cyclicArc n r j : Set (ZMod n)) (Λ a) ∧
+          ‖Λ a‖ ≤ ‖(a : H →L[ℂ] H)‖ ∧ (Λ a)† = Λ (star a) ∧
+          ∀ x : Fin (cutCount D.m k) → ZMod n × Fin g,
+            cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
+            ∃ (y : Fin (cutCount D.m k) → ℝ) (π : ProperArc → (H →L[ℂ] H) →
+                (HilbertTensorPow H (cutCount D.m k) →L[ℂ] HilbertTensorPow H (cutCount D.m k))),
+              (∀ i, (y i : UnitAddCircle) = gridPoint (x i)) ∧
+              IsCircleCuts y (fun _ ↦ cutRadius D.q k) ∧
+              A.IsPasted y (fun _ ↦ cutRadius D.q k) (fun i ↦ D.W k (gridPoint (x i))) π ∧
+              Λ a ∘L movingFibre D.rotation.onCircle b B x =
+                movingFibre D.rotation.onCircle b B x ∘L π I a'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}, and let $I$ be compactly inside $K_0$ \dref{compactly-inside}, both proper arcs. Then there is $k_0$ such that for every $k\ge k_0$ and $n=8\cdot2^k$ there is a run of $r$ bins from $j$, $0<r<n$, whose arc is compactly inside $K_0$ \dref{cell-arc}, with the following property. For every $g$ and all Hilbert bases $b$ of $H$ and $B$ of $\mathcal D$, indexed by the words over $\Zmod n$ in the letters for $N_k,g$ \dref{cut-letter}, there are operators $\Lambda(a)$ on $\mathcal D$, $a\in A(I)$, supported on the bins of the run \dref{bin-support}, \dref{cyclic-arc}, with $\norm{\Lambda(a)}\le\norm a$ and $\adj{\Lambda(a)}=\Lambda(\adj a)$, such that for every $a$ and every configuration $x$ of places with $F_k(x)\ne0$ \dref{grid-point} there are real lifts $y$ of $x$ that are circle cuts with the constant radius $\rho_k$ \dref{circle-cuts} and a pasted representation $\pi^x$ for $y$, $\rho_k$ and the transitions $W_{k,x_i}$ \dref{pasted-representation} with $\Lambda(a)\kappa_x=\kappa_x\pi^x_I(a)$, where $\kappa_x$ is the moving fibre at $x$ for the rotations \dref{moving-fibre}, \dref{circle-rotation}.'''
+lean = "CftAnyons.MovingVacuumData.exists_pasted_lifts"
+
+[[output]]
+name = "exists"
+type = '''(D : MovingVacuumData A R) (hA : A.IsStronglyAdditive)
+    {I K : ProperArc} (h : I.CompactlyInside K) :
+    ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n : ℕ} [NeZero n], n = 8 * 2 ^ k →
+      ∀ {g : ℕ} {J 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+        (b : HilbertBasis J ℂ H)
+        (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟),
+      ∃ Λ : A.algebras I → 𝒟 →L[ℂ] 𝒟, (∀ a, 
+        (∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n),
+          (cellArc n r j hr hrn).CompactlyInside K ∧
+            IsBinSupportedOn B (cyclicArc n r j : Set (ZMod n)) (Λ a)) ∧
+        ‖Λ a‖ ≤ ‖(a : H →L[ℂ] H)‖ ∧ (Λ a)† = Λ (star a) ∧
+        Λ a ∘L D.cutCode k b B = D.cutCode k b B ∘L (a : H →L[ℂ] H)) ∧
+        ∀ {L : Type*} [NormedAddCommGroup L] [InnerProductSpace ℂ L] [CompleteSpace L]
+          {π : ProperArc → (H →L[ℂ] H) → (L →L[ℂ] L)} (E : MovingSectorData D π) (a : A.algebras I),
+          Λ a ∘L E.cutCode k b B = E.cutCode k b B ∘L π I (a : H →L[ℂ] H)'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}, and let $I$ be compactly inside $K_0$ \dref{compactly-inside}, both proper arcs. Then there is $k_0$ such that for every $k\ge k_0$, $n=8\cdot2^k$, every $g$ and all Hilbert bases $b$ of $H$ and $B$ of $\mathcal D$, indexed by the words over $\Zmod n$ in the letters for $N_k,g$ \dref{cut-letter}, there are operators $\Lambda(a)$ on $\mathcal D$, $a\in A(I)$, such that for every $a$: $\Lambda(a)$ is supported on the bins of a run whose arc is compactly inside $K_0$ \dref{bin-support}, \dref{cyclic-arc}, \dref{cell-arc}, $\norm{\Lambda(a)}\le\norm a$, $\adj{\Lambda(a)}=\Lambda(\adj a)$, $\Lambda(a)T=Ta$ for the code $T$ of the vacuum \dref{cut-code}, and $\Lambda(a)T^\pi=T^\pi\pi_I(a)$ for the code $T^\pi$ \dref{sector-cut-code} of every moving sector over the same data, for every family $\pi$ on every Hilbert space \dref{moving-sector-data}.'''
+lean = "CftAnyons.MovingVacuumData.exists_common_lifts"

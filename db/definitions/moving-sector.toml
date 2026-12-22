@@ -1,0 +1,80 @@
+# Moving sectors over the data of a moving vacuum (briefs/l68.md, tranche N). Orchestrator: law.
+# The definitions D1, D4, D5, D6 of that brief are in the files of the orchestrator sectors.
+
+[[definition]]
+id = "net-intertwiner"
+term = "intertwiner between two families of maps of one net"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $K,K'$ Hilbert spaces and $\rho_I\colon\BH{H}\to\BH{K}$, $\pi_I\colon\BH{H}\to\BH{K'}$ maps for every proper arc $I$. A bounded linear $S\colon K\to K'$ intertwines $\rho$ and $\pi$ if $\pi_I(a)S=S\rho_I(a)$ for every proper arc $I$ and every $a\in A(I)$.'''
+notes = '''D2 of briefs/l68.md, drafted in modules/sector-definitions/Definitions.lean and read in audits/2026-12-22-l68-plan.md. File Defs/NetIntertwiner. The vacuum intertwiner \dref{vacuum-intertwiner} is the case ρ_I(a) = a, by definition; that entry stays. S need not be an isometry, because differences of intertwiners are used. Example: the identity for ρ = π.'''
+lean = "CftAnyons.CircleNet.IsNetIntertwiner"
+lean_status = "todo"
+uses = ["circle-net", "proper-circle-arc", "bounded-operators", "vacuum-intertwiner"]
+lean_form = '''def CircleNet.IsNetIntertwiner {K' : Type*} [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] (A : CircleNet H)
+    (ρ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (π : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')) (S : K →L[ℂ] K') : Prop :=
+  ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L ρ I a'''
+
+[[definition]]
+id = "cut-gates"
+term = "gates of all stages of the moving vacuum"
+statement = '''Let $m,\xi,r,q,V,J_*,W,S$ be data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data}, $\Omega$ the vacuum of $A$, and $N_k$ the number of cuts \dref{cut-count} for $m$. The isometries $\CutGates{k}{x}\colon\HTensorPow{H}{m}\to\HTensorPow{H}{N_k}$, $x\colon\{0,\dots,N_k-1\}\to\Circ$, are defined by recursion. $\CutGates{0}{x}=\OpPow{R(x_0)}{m}\,\CutMoves{V}{V'}$ with $V'_i=W_{0,x_i-x_0}$ \dref{operator-tensor-power}, \dref{cut-moves}, \dref{circle-rotation}. For a configuration $z$ of stage $k+1$ let $x_i=z_{2i}$ and $y_i=z_{2i+1}$ \dref{even-label}, \dref{odd-label}. Then $\CutGates{k+1}{z}=\CutInserts{S'}{V'}\,\SlotFill{e}{\Omega}\,\CutMoves{W'}{W''}\,\CutGates{k}{x}$ with $e(i)=2i$ \dref{tensor-slot-filling}, $S'_i=S_{y_i}$, $V'_i=W_{k+1,y_i}$, $W'_i=W_{k,x_i}$ and $W''_i=W_{k+1,x_i}$ \dref{cut-inserts}.'''
+notes = '''briefs/l68.md §2.2 and §2.3. File Defs/MovingSector. The recursion of the moving vacuum without its source: J_k(x) = G_k(x) J_* R(-x_0), since z_0 is the anchor of every stage. It is the operator by which a reference isometry of any representation is carried to the cuts x, and by which the exterior comparison of the joint interval algebra is conjugated.'''
+lean = "CftAnyons.MovingVacuumData.cutGates"
+lean_status = "todo"
+uses = ["moving-vacuum-data", "cut-count", "cut-moves", "cut-inserts", "operator-tensor-power", "circle-rotation", "tensor-slot-filling", "even-label", "odd-label", "hilbert-tensor-power", "isometry"]
+lean_form = '''noncomputable def MovingVacuumData.cutGates (D : MovingVacuumData A R) :
+    ∀ k, (Fin (cutCount D.m k) → UnitAddCircle) → (HilbertTensorPow H D.m →ₗᵢ[ℂ] HilbertTensorPow H (cutCount D.m k))
+-- the recursion of MovingVacuumData.movingVacuum without the factors D.J and D.rotation.onCircle (-x 0); text in modules/moving-sector/Statements.lean'''
+
+[[definition]]
+id = "moving-sector-data"
+term = "data of a moving sector"
+statement = '''Fix data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, radii $r$ and transitions $V$. Let $K$ be a Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ a map for every proper arc $I$. Data of a moving sector for $\pi$ are: unitaries $U'(x)$ on $K$, $x\in\Circ$, with $U'(x+y)=U'(x)U'(y)$, such that $x\mapsto U'(x)\eta$ is continuous for every $\eta\in K$ and $U'(u)\pi_I(a)\adj{U'(u)}=\pi_{J}(R(u)a\adj{R(u)})$ for $u\in\RR$, a proper arc $I$, $a\in A(I)$ and $J$ the arc $I$ rotated by $u$ turns \dref{circle-net-rotations}; and an isometry $J_\pi\colon K\to\HTensorPow{H}{m}$ that intertwines $\pi$ and some pasted representation for $\xi,r,V$ \dref{net-intertwiner}, \dref{pasted-representation}.'''
+notes = '''briefs/l68.md §2.2. File Defs/MovingSector. What the moving sector is built from, for one representation. The rotations U' have period one; for a covariant sector with U(1) = e^{2πit} they are U'(u) = e^{-2πitu}U(u). The multiplier does not change the conjugation. Not asked here: that π is locally normal or irreducible; the theorems that need it say so. Example: the vacuum \dref{vacuum-sector-data}.'''
+lean = "CftAnyons.MovingSectorData"
+lean_status = "todo"
+uses = ["moving-vacuum-data", "circle-net", "circle-net-rotations", "pasted-representation", "net-intertwiner", "hilbert-tensor-power", "circle", "isometry", "unitary"]
+lean_form = '''structure MovingSectorData (D : MovingVacuumData A R) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) where
+  rot : UnitAddCircle → unitary (K →L[ℂ] K)
+  rot_add : ∀ x y, rot (x + y) = rot x * rot y
+  continuous_rot : ∀ ξ : K, Continuous fun x ↦ (rot x : K →L[ℂ] K) ξ
+  covariant_rot : ∀ (u : ℝ) (I : ProperArc), ∀ a ∈ A.algebras I, (rot u : K →L[ℂ] K) * π I a * star (rot u : K →L[ℂ] K) =
+      π (mobiusRot (2 * Real.pi * u) • I) ((R u : H →L[ℂ] H) * a * star (R u : H →L[ℂ] H))
+  J : K →ₗᵢ[ℂ] HilbertTensorPow H D.m
+  isNetIntertwiner_J : ∃ π₀, A.IsPasted D.ξ D.r D.V π₀ ∧ A.IsNetIntertwiner π π₀ J.toContinuousLinearMap'''
+
+[[definition]]
+id = "vacuum-sector-data"
+term = "vacuum as data of a moving sector"
+statement = '''Fix data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data}, with the vacuum isometry $J_*$. The vacuum data are the data of a moving sector \dref{moving-sector-data} for $\pi_I(a)=a$ on $H$ with $U'(x)=R(x)$ \dref{circle-rotation} and $J_\pi=J_*$.'''
+notes = '''File Defs/MovingSector. The example of moving-sector-data, and the link to the moving vacuum (moving-sector.vacuum).'''
+lean = "CftAnyons.MovingVacuumData.vacuumSector"
+lean_status = "todo"
+uses = ["moving-vacuum-data", "moving-sector-data", "circle-rotation"]
+lean_form = '''noncomputable def MovingVacuumData.vacuumSector (D : MovingVacuumData A R) : MovingSectorData D (fun _ a ↦ a)
+-- rot := D.rotation.onCircle, J := D.J'''
+
+[[definition]]
+id = "moving-sector"
+term = "moving sector"
+statement = '''Fix data of a moving vacuum \dref{moving-vacuum-data} and data of a moving sector for $\pi$ over them \dref{moving-sector-data}, on $K$, with rotations $U'$ and the isometry $J_\pi$. For $k\in\NN$ and a configuration $x\colon\{0,\dots,N_k-1\}\to\Circ$ of the $N_k$ cuts of stage $k$ \dref{cut-count} the moving sector is the isometry $\MovSec{k}{x}=\CutGates{k}{x}\,J_\pi\,U'(-x_0)\colon K\to\HTensorPow{H}{N_k}$ \dref{cut-gates}.'''
+notes = '''briefs/l68.md §2.2. File Defs/MovingSector. Defined and an isometry for every configuration. The symbol does not show π, which is fixed by the data. For the vacuum data it is the moving vacuum (moving-sector.vacuum).'''
+lean = "CftAnyons.MovingSectorData.movingSector"
+lean_status = "todo"
+uses = ["moving-vacuum-data", "moving-sector-data", "cut-gates", "cut-count", "hilbert-tensor-power", "isometry"]
+lean_form = '''noncomputable def MovingSectorData.movingSector (E : MovingSectorData D π) (k : ℕ) (x : Fin (cutCount D.m k) → UnitAddCircle) :
+    K →ₗᵢ[ℂ] HilbertTensorPow H (cutCount D.m k) :=
+  (D.cutGates k x).comp (E.J.comp (Unitary.linearIsometryEquiv (E.rot (-x 0))).toLinearIsometry)'''
+
+[[definition]]
+id = "sector-cut-code"
+term = "code of a sector on a grid"
+statement = '''Fix data of a moving vacuum for $A$ and $R$ with the numbers $m,q$ and reference cuts $\xi$ \dref{moving-vacuum-data}, and data of a moving sector over them, on $K$ \dref{moving-sector-data}. Let $k\in\NN$, $N_k$ the number of cuts \dref{cut-count}, $F_k$ the amplitude \dref{cut-law} for $\xi$ and the widths \dref{cut-jitter} of $q$, $n\ge1$, $g\in\NN$, $(b_j)_{j\in J}$ a Hilbert basis of $H$ and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}. The code of the sector is the bounded operator $\sum_x(ng)^{-N_k/2}F_k(x)\,\kappa_x\MovSec{k}{x}\colon K\to\mathcal D$, where $x$ runs over all maps $\upto{N_k}\to\Zmod{n}\times\upto{g}$, read as configurations in $\Circ$ \dref{grid-point}, $\kappa_x$ is the moving fibre for the rotations of the net \dref{moving-fibre}, \dref{circle-rotation} and $\MovSec{k}{x}$ is \dref{moving-sector}.'''
+notes = '''briefs/l68.md §2.2. File Defs/MovingSector. The code of the cuts \dref{cut-code} with the moving sector in place of the moving vacuum: the same words, places, weights and fibres, and only the source changes. For the vacuum data it is the code of the cuts.'''
+lean = "CftAnyons.MovingSectorData.cutCode"
+lean_status = "todo"
+uses = ["moving-vacuum-data", "moving-sector-data", "moving-sector", "cut-code", "cut-count", "cut-law", "cut-jitter", "cut-letter", "moving-fibre", "grid-point", "circle-rotation", "bounded-operators"]
+lean_form = '''noncomputable def MovingSectorData.cutCode (E : MovingSectorData D π) (k : ℕ) (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟) : K →L[ℂ] 𝒟 :=
+  ∑ x : Fin (cutCount D.m k) → ZMod n × Fin g,
+    (((√(n * g) ^ cutCount D.m k)⁻¹ * cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) : ℝ) : ℂ) •
+      (movingFibre D.rotation.onCircle b B x ∘L (E.movingSector k fun i ↦ gridPoint (x i)).toContinuousLinearMap)'''
