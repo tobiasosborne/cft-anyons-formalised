@@ -177,3 +177,52 @@ lean_form = '''def CreationCond {A : Set (ZMod n)} (j₀ : ZMod n) (lo hi : ℤ)
   (p.1.1 - j₀).val < 2 ∧
     lo ≤ (((p'.1.1 - j₀).val * g + p'.2.val : ℕ) : ℤ) - ((p.1.1 - j₀).val * g + p.2.val : ℕ) ∧
     (((p'.1.1 - j₀).val * g + p'.2.val : ℕ) : ℤ) - ((p.1.1 - j₀).val * g + p.2.val : ℕ) ≤ hi'''
+
+[[definition]]
+id = "child-place"
+term = "place on the finer grid"
+statement = '''Let $n\ge1$, $m=2n$ and $2g'=Mg$. For a place $(j,o)\in\Zmod{n}\times\upto{g}$, a bin and an offset, and $c\in\upto{M}$ let $P=M(jg+o)+c$, with $j$ read in $\{0,\dots,n-1\}$. The child place is the pair in $\Zmod{m}\times\upto{g'}$ of the integral part of $P/g'$ and the remainder of $P$ modulo $g'$.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The coarse grid has ng points, the fine one mg' = Mng. P is the number of the fine point: the coarse point number jg + o is the fine point number M(jg + o), and c counts the fine steps from it. The parent bin j has the child bins 2j and 2j+1. The Lean form takes any m; the results assume m = 2n.'''
+lean = "CftAnyons.childPlace"
+lean_status = "todo"
+uses = ["ring-sites", "fin"]
+lean_form = '''def childPlace {n g g' M : ℕ} (m : ℕ) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) : ZMod m × Fin g' :=
+  (((M * (p.1.val * g + p.2.val) + c.val) / g' : ℕ), ⟨(M * (p.1.val * g + p.2.val) + c.val) % g', _⟩)'''
+
+[[definition]]
+id = "spread-entry"
+term = "spread amplitude of one label"
+statement = '''Let $M\ge1$. For $a$ which is nothing or a pair $(o,e)$ in $\upto{g}\times J$, and $x_0,x_1$ each nothing or a pair in $\upto{g'}\times J$, the spread amplitude is: $1$ if $a$, $x_0$ and $x_1$ are all nothing; $M^{-1/2}$ if $a=(o,e)$, exactly one $x_s$ is a pair, this pair is $(o',e)$ with the same $e$, and the integral part of $(sg'+o')/M$ is $o$; and $0$ otherwise.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. One label in a parent bin and its two child bins. An absent label stays absent; a label at o goes with equal amplitudes to the M fine offsets above o, and keeps its letter.'''
+lean = "CftAnyons.spreadEntry"
+lean_status = "todo"
+uses = ["cut-letter", "fin"]
+lean_form = '''open scoped Classical in
+def spreadEntry {g g' : ℕ} {J : Type*} (M : ℕ) : Option (Fin g × J) → Option (Fin g' × J) × Option (Fin g' × J) → ℂ
+  | none, (none, none) => 1
+  | some (o, e), (some (o', e'), none) => if o'.val / M = o.val ∧ e' = e then ((√M : ℝ) : ℂ)⁻¹ else 0
+  | some (o, e), (none, some (o', e')) => if (g' + o'.val) / M = o.val ∧ e' = e then ((√M : ℝ) : ℂ)⁻¹ else 0
+  | _, _ => 0'''
+
+[[definition]]
+id = "spread-matrix"
+term = "spread matrix of one parent bin"
+statement = '''Let $f\colon\iota\to\iota'$ be injective, $\iota'$ finite and $M\ge1$. For a letter $a$ with labels in $\iota$ and a pair $(x_0,x_1)$ of letters with labels in $\iota'$ \dref{cut-letter} the entry of the spread matrix is the product over $l'\in\iota'$ of the spread amplitudes \dref{spread-entry} of $a_l$, $x_0(l')$, $x_1(l')$ if $l'=f(l)$, and of nothing, $x_0(l')$, $x_1(l')$ if $l'$ is not in the image of $f$.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The matrix of the parent isometry of the circuit (field pair of bin-circuit), the same for every parent bin. f takes the old label i to 2i (even-label); the new labels are absent, label-creation writes them.'''
+lean = "CftAnyons.spreadMatrix"
+lean_status = "todo"
+uses = ["cut-letter", "spread-entry"]
+lean_form = '''def spreadMatrix {ι ι' J : Type*} [Fintype ι'] {g g' : ℕ} (M : ℕ) (f : ι ↪ ι') (a : CutLetter ι g J)
+    (x : CutLetter ι' g' J × CutLetter ι' g' J) : ℂ :=
+  ∏ l, spreadEntry M (Function.extend f a (fun _ ↦ none) l) (x.1 l, x.2 l)'''
+
+[[definition]]
+id = "spread-operator"
+term = "isometry that spreads the labels to a finer grid"
+statement = '''Let $n\ge1$, $m=2n$, $M\ge1$ and $2g'=Mg$, let $f\colon\iota\to\iota'$ be injective and $\iota'$ finite. Let $(B_w)$ and $(B'_{w'})$ be Hilbert bases of $\mathcal D$ and $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ and over $\Zmod{m}$ in those of $\iota'$, $g'$, $J$ \dref{cut-letter}. The spread isometry is the isometry $V\colon\mathcal D\to\mathcal D'$ with $\ip{B'_{w'}}{VB_w}=\prod_{p}c(w_p,(w'_{2p},w'_{2p+1}))$, where $p$ runs over $\Zmod{n}$ and $c$ is the spread matrix \dref{spread-matrix}.'''
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/LabelSpread. The operator pairOp of the cut circuit. It exists because the columns of c are orthonormal (spread-isometry.columns); the matrix elements determine it. Values: spread-isometry.action.'''
+lean = "CftAnyons.spreadIsometry"
+lean_status = "todo"
+uses = ["cut-letter", "spread-matrix", "isometry", "ring-sites"]
+lean_form = '''def spreadIsometry [NeZero n] [NeZero m] [NeZero M] (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟)
+    (B' : HilbertBasis (ZMod m → CutLetter ι' g' J) ℂ 𝒟') (hm : m = 2 * n) (hg : 2 * g' = M * g) (f : ι ↪ ι') : 𝒟 →ₗᵢ[ℂ] 𝒟''''
