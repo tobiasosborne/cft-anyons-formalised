@@ -63,6 +63,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   [DaggerCategory C] [IsUnitaryFusionCategory C]
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
+-- heartbeats: the default limit is exhausted at `whnf` in the statement and its assembly.
 set_option maxHeartbeats 400000 in
 -- The statement is one long conjunction over the stages; elaborating it takes most of the time.
 /-- The lattice tower of a finite spin tower. `module: lattice-vector-tower.tower` -/
