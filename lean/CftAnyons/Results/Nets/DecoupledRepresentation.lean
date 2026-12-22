@@ -14,6 +14,7 @@ import CftAnyons.Results.Nets.DecoupledRepresentation.Gluing
 import CftAnyons.Results.Nets.ExpectationBasis
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SplitArcAlgebras
+import CftAnyons.Results.Nets.TwoIntervalGrowth
 
 /-!
 # The canonical endomorphism of the two-interval inclusion as a representation of the net
@@ -38,21 +39,6 @@ namespace CftAnyons
 open scoped HilbertTensor
 
 namespace CircleNet
-
-/-- Placeholder for `module: two-interval-growth.growth` until that module is on `main`. -/
-private theorem expectation_eqOn_of_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H]
-    {A : CircleNet H} (hH : A.IsHaagDual)
-    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) (hs : A.HasSpatialSplit)
-    {I C J D : ProperArc} (hJ : J.IsBounded) (hD : D.IsBounded) (hIJ : I ≤ J) (hCD : C ≤ D)
-    (hd : Disjoint (closure (J : Set (OnePoint ℝ))) (closure (D : Set (OnePoint ℝ))))
-    {E E' : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H}
-    (hE : IsNormalExpectation (A.twoArcAlgebra I C) (A.twoArcDual I C) E)
-    (hm : IsExpectationBasis (A.twoArcDual I C) E m)
-    (hE' : IsNormalExpectation (A.twoArcAlgebra J D) (A.twoArcDual J D) E') :
-    A.twoArcDual I C ≤ A.twoArcDual J D ∧ EqOn E' E (A.twoArcDual I C) ∧
-      IsExpectationBasis (A.twoArcDual J D) E' m := by
-  sorry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : CircleNet H}
