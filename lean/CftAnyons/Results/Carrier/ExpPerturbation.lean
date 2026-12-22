@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.JensenExp
 public import CftAnyons.ForMathlib.OperatorExponential
 public import CftAnyons.Results.Carrier.TraceNorm
 public import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -44,30 +45,6 @@ omit [FiniteDimensional ℂ H] in
 private theorem re_inner_self_eq_one {v : H} (hv : ‖v‖ = 1) : (⟪v, v⟫_ℂ).re = 1 := by
   change RCLike.re ⟪v, v⟫_ℂ = 1
   rw [inner_self_eq_norm_sq, hv, one_pow]
-
-private theorem re_inner_exp_ge (A : H →L[ℂ] H) (hA : IsSelfAdjoint A)
-    {v : H} (hv : ‖v‖ = 1) :
-    Real.exp (⟪v, A v⟫_ℂ).re ≤ (⟪v, exp A v⟫_ℂ).re := by
-  let a := (⟪v, A v⟫_ℂ).re
-  have ht : cfc (fun x : ℝ ↦ Real.exp a * (x + (1 - a))) A =
-      Real.exp a • (A + (1 - a) • 1) := by
-    rw [cfc_const_mul (Real.exp a) (fun x ↦ x + (1 - a)) A (by fun_prop)]
-    change Real.exp a • cfc (fun x ↦ id x + (1 - a)) A = _
-    rw [cfc_add_const (1 - a) id A continuousOn_id hA, cfc_id ℝ A hA,
-      Algebra.algebraMap_eq_smul_one]
-  have h : Real.exp a • (A + (1 - a) • 1) ≤ exp A := by
-    rw [← CFC.real_exp_eq_normedSpace_exp hA, ← ht]
-    refine cfc_mono (fun x _ ↦ ?_) (by fun_prop) (by fun_prop)
-    have hx : Real.exp x = Real.exp a * Real.exp (x - a) := by rw [← Real.exp_add]; congr 1; ring
-    rw [hx]
-    exact mul_le_mul_of_nonneg_left (by linarith [Real.add_one_le_exp (x - a)]) (by positivity)
-  have he := re_inner_le_of_le h v
-  have hinner : (⟪v, (A + (1 - a) • 1) v⟫_ℂ).re = 1 := by
-    rw [add_apply, inner_add_right, Complex.add_re, smul_apply, one_apply_eq_self,
-      re_inner_real_smul, re_inner_self_eq_one hv, mul_one]
-    dsimp [a]
-    ring
-  simpa only [smul_apply, re_inner_real_smul, hinner, mul_one] using he
 
 /-- A norm perturbation of self-adjoint operators gives the corresponding Loewner bound.
 `module: exp-perturbation.trace_mono` -/

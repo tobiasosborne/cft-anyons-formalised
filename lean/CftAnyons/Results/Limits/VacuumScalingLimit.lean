@@ -11,6 +11,7 @@ public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.StripUnitaryExponential
 import CftAnyons.ForMathlib.ExponentialShift
+import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.EventualSupportAlgebra
 import CftAnyons.Results.Limits.HeatFunctions
@@ -53,21 +54,6 @@ private theorem adjoint_emb {E F : Type*} [NormedAddCommGroup E] [InnerProductSp
   ext_inner_left ℂ fun x ↦ by
     rw [ContinuousLinearMap.adjoint_inner_right]; exact j.inner_map_map _ _
 
-private theorem map_exp_smul {𝔄 E : Type*} [CStarAlgebra 𝔄] [NormedAddCommGroup E]
-    [InnerProductSpace ℂ E]
-    [CompleteSpace E] (φ : 𝔄 →⋆ₐ[ℂ] (E →L[ℂ] E)) (a : 𝔄) (z : ℂ) : φ (exp (z • a)) =
-      exp (z • φ a) := by
-  let _ : NormedAlgebra ℚ 𝔄 := .restrictScalars ℚ ℂ _
-  let _ : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
-  have hc : Continuous φ := AddMonoidHomClass.continuous_of_bound φ 1 fun x ↦
-    (NonUnitalStarAlgHom.norm_apply_le φ x).trans_eq (one_mul _).symm
-  rw [NormedSpace.map_exp φ hc, map_smul]
-
-private theorem norm_unitary_le {𝔄 : Type*} [CStarAlgebra 𝔄] (u : unitary 𝔄) : ‖(u : 𝔄)‖ ≤ 1 := by
-  rcases subsingleton_or_nontrivial 𝔄 with h | h
-  · rw [Subsingleton.elim (u : 𝔄) 0, norm_zero]; exact zero_le_one
-  · exact (CStarRing.norm_coe_unitary u).le
-
 private theorem emb_eq_stageIsometry {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)]
     [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G H : Type*}
     [NormedAddCommGroup G] [InnerProductSpace ℂ G] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -94,38 +80,6 @@ private theorem norm_conj_iso {E F : Type*} [NormedAddCommGroup E] [InnerProduct
   · refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun x ↦ ?_
     have := (V.toContinuousLinearMap ∘L T ∘L adjoint V.toContinuousLinearMap).le_opNorm (V x)
     simpa [adjoint_emb] using this
-
-private theorem norm_exp_I_smul_le {𝔄 : Type*} [CStarAlgebra 𝔄] {a : 𝔄} (ha : IsSelfAdjoint a)
-    (t : ℝ) :
-    ‖exp (((t : ℂ) * Complex.I) • a)‖ ≤ 1 := by
-  let _ : NormedAlgebra ℚ 𝔄 := .restrictScalars ℚ ℂ _
-  have h1 : star (((t : ℂ) * Complex.I) • a) = -(((t : ℂ) * Complex.I) • a) := by
-    rw [star_smul, ha.star_eq, ← neg_smul]; congr 1; simp
-  have h2 : star (exp (((t : ℂ) * Complex.I) • a)) * exp (((t : ℂ) * Complex.I) • a) = 1 := by
-    rw [NormedSpace.star_exp, h1,
-      ← NormedSpace.exp_add_of_commute (Commute.neg_left (Commute.refl _)),
-      neg_add_cancel, NormedSpace.exp_zero]
-  have h3 : ‖exp (((t : ℂ) * Complex.I) • a)‖ * ‖exp (((t : ℂ) * Complex.I) • a)‖ ≤ 1 := by
-    rw [← CStarRing.norm_star_mul_self, h2]
-    rcases subsingleton_or_nontrivial 𝔄 with h | h
-    · rw [Subsingleton.elim (1 : 𝔄) 0, norm_zero]; exact zero_le_one
-    · exact CStarRing.norm_one.le
-  nlinarith [norm_nonneg (exp (((t : ℂ) * Complex.I) • a))]
-
-private theorem exp_I_smul_add {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] (B : E →L[ℂ] E) (t δ : ℝ) :
-    exp (((t : ℂ) * Complex.I) • (B + (δ : ℂ) • (1 : E →L[ℂ] E))) =
-      Complex.exp (Complex.I * (t * δ : ℝ)) • exp (((t : ℂ) * Complex.I) • B) := by
-  let _ : NormedAlgebra ℚ (E →L[ℂ] E) := .restrictScalars ℚ ℂ _
-  have e : ((t : ℂ) * Complex.I) • (B + (δ : ℂ) • (1 : E →L[ℂ] E)) =
-      ((t : ℂ) * Complex.I) • B + (Complex.I * (t * δ : ℝ)) • (1 : E →L[ℂ] E) := by
-    rw [smul_add, smul_smul]
-    congr 2
-    push_cast
-    ring
-  rw [e, NormedSpace.exp_add_of_commute ((Commute.one_right _).smul_right _),
-    ← Algebra.algebraMap_eq_smul_one, ← NormedSpace.algebraMap_exp_comm, ← Complex.exp_eq_exp_ℂ,
-    Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one]
 
 /-- The vacuum scaling limit exists if the stage heats approach the heat of the net and
 the heats of the observables are bounded in `k` at every positive time.
@@ -164,7 +118,7 @@ theorem exists_isVacuumScalingLimit {H : Type*} [NormedAddCommGroup H] [InnerPro
   refine tendsto_represented_heat j J _ (X ^ t)
     (h3 t ht) hdense (fun k ↦ σ k (exp ((-t : ℂ) • h k))) c
     (fun k ↦ (NonUnitalStarAlgHom.norm_apply_le (σ k) _).trans (hc k)) fun m k hmk ψ ↦ ?_
-  rw [emb_eq_stageIsometry S hj hmk ψ, hσ, adjoint_emb, map_exp_smul]
+  rw [emb_eq_stageIsometry S hj hmk ψ, hσ, adjoint_emb, StarAlgHom.map_exp_smul]
 
 /-- The vacuum scaling limit is unique up to one unitary. `module: vacuum-scaling-limit.unique` -/
 theorem IsVacuumScalingLimit.unique {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)]
@@ -372,15 +326,13 @@ theorem IsVacuumScalingLimit.tendsto_evolution {K : ℕ → Type*} [∀ k, Norme
   set v := adjoint (P.emb k).toContinuousLinearMap (P.limitEmb ξ) with hv
   set U := exp (((t : ℂ) * Complex.I) • O.π k (h k)) with hU
   have hUv : ‖U v‖ ≤ ‖ξ‖ := by
-    refine (U.le_of_opNorm_le (norm_exp_I_smul_le (hsa k) t) v).trans ?_
+    refine (U.le_of_opNorm_le (NormedSpace.norm_exp_I_smul_le_one (hsa k) t) v).trans ?_
     rw [one_mul]
     refine (ContinuousLinearMap.le_of_opNorm_le _ ((adjoint.norm_map _).trans_le
       (P.emb k).norm_toContinuousLinearMap_le) _).trans ?_
     rw [one_mul, P.limitEmb.norm_map]
   have hs : stripUnitary (P.heat k) t = Complex.exp (Complex.I * (t * δ k : ℝ)) • U := by
-    have hs' : IsSelfAdjoint (O.π k (h k) + (δ k : ℂ) • (1 : K k →L[ℂ] K k)) :=
-      (hsa k).add (IsSelfAdjoint.smul (R := ℂ) (Complex.conj_ofReal (δ k)) (IsSelfAdjoint.one _))
-    rw [hP k, stripUnitary_exp_neg _ hs' (hP k ▸ P.heat_nonneg k), exp_I_smul_add]
+    rw [hP k, stripUnitary_exp_neg_add _ (hsa k) _ (hP k ▸ P.heat_nonneg k)]
   have hA : ‖P.emb k (U v) - P.limitEmb (stripUnitary P.limitHeat t ξ)‖ < ε / 2 := by
     have e : P.emb k (U v) - P.limitEmb (stripUnitary P.limitHeat t ξ) =
         (P.emb k (stripUnitary (P.heat k) t v) - P.limitEmb (stripUnitary P.limitHeat t ξ)) -
@@ -397,8 +349,8 @@ theorem IsVacuumScalingLimit.tendsto_evolution {K : ℕ → Type*} [∀ k, Norme
     rw [e]
     exact (norm_sub_le _ _).trans_lt (by linarith [h1 t (abs_le.1 ht)])
   refine ⟨hA.trans (half_lt_self hε), ?_⟩
-  have h5 := h3 (exp (((t : ℂ) * Complex.I) • h k)) (norm_exp_I_smul_le (hh k) t)
-  rw [map_exp_smul (O.π k), ← hU] at h5
+  have h5 := h3 (exp (((t : ℂ) * Complex.I) • h k)) (NormedSpace.norm_exp_I_smul_le_one (hh k) t)
+  rw [StarAlgHom.map_exp_smul (O.π k), ← hU] at h5
   exact (norm_sub_le_norm_sub_add_norm_sub _ (P.emb k (U v)) _).trans_lt (by linarith)
 
 /-- Unitaries of the stages that act on the comparisons as rotations by `s k` converge,
@@ -433,7 +385,8 @@ theorem IsVacuumScalingLimit.tendsto_rotation {K : ℕ → Type*} [∀ k, Normed
       hR0 hRa hRot.continuous _ s hρ q u hq ξ
   · exact tendsto_represented_zpow j J S.Λ S.norm_le_one Q.tendsto_emb (fun t ↦ (Rot t : H →L[ℂ] H))
       hR0 hRa hRot.continuous _ s hρ q u hq _ 1
-      (fun k ↦ (NonUnitalStarAlgHom.norm_apply_le (σ k) _).trans (norm_unitary_le _))
+      (fun k ↦ (NonUnitalStarAlgHom.norm_apply_le (σ k) _).trans
+        (CStarRing.norm_coe_unitary_le_one _))
       (fun k ψ ↦ by rw [Q.rep_emb, hπ]) ξ
 
 end CftAnyons

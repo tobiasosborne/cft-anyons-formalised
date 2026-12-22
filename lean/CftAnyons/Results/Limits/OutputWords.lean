@@ -82,11 +82,15 @@ private theorem stripUnitary_mem_unitary (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 
     (hinj : Function.Injective X) (t : ℝ) : stripUnitary X t ∈ unitary (H →L[ℂ] H) :=
   ((stripGenerator_isSelfAdjoint X h0 h1 hinj).2.2.2.2.2.2.2.1 t).2.2
 
+/-- Strip unitaries of an injective positive contraction preserve the norm. `db: strip-unitary` -/
+theorem norm_stripUnitary_apply (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
+    (hinj : Function.Injective X) (t : ℝ) (v : H) : ‖stripUnitary X t v‖ = ‖v‖ :=
+  ContinuousLinearMap.norm_map_of_mem_unitary (stripUnitary_mem_unitary X h0 h1 hinj t) v
+
 private theorem norm_stripUnitary_le_one (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)
     (hinj : Function.Injective X) (t : ℝ) : ‖stripUnitary X t‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v ↦ by
-    rw [ContinuousLinearMap.norm_map_of_mem_unitary (stripUnitary_mem_unitary X h0 h1 hinj t),
-      one_mul]
+    rw [norm_stripUnitary_apply X h0 h1 hinj, one_mul]
 
 /-- The adjoint of the strip unitary at time `t` is the one at time `-t`. -/
 private theorem adjoint_stripUnitary (X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1)

@@ -47,16 +47,10 @@ private structure IsSymbolFamily (f : ℝ → ℂ) (g : ℝ → C(Set.Icc (0 : �
   apply {ε : ℝ} (hε : 0 < ε) (y : Set.Icc (0 : ℝ) 1) (hy : 0 < (y : ℝ)) :
     g ε y = transform f (ε * Real.log y)
 
-private theorem integrable_dilation {f : ℝ → ℂ} (hf : Integrable f) (ε : ℝ) :
-    Integrable fun t : ℝ ↦ (ε : ℂ)⁻¹ * f (t / ε) := by
-  rcases eq_or_ne ε 0 with rfl | hε
-  · simp
-  · exact (hf.comp_div hε).const_mul _
-
 /-- Step <1>3: the symbols exist. -/
 private theorem exists_isSymbolFamily {f : ℝ → ℂ} (hf : Integrable f) :
     ∃ g, IsSymbolFamily f g := by
-  choose g hg0 hg using fun ε : ℝ ↦ exists_smearing_symbol _ (integrable_dilation hf ε) 0
+  choose g hg0 hg using fun ε : ℝ ↦ exists_smearing_symbol _ (hf.inv_mul_comp_div ε) 0
   refine ⟨g, hg0, fun {ε} hε y hy ↦ ?_⟩
   rw [hg ε y hy, transform, ← integral_inv_mul_comp_div_mul_exp f hε]
   simp only [Complex.ofReal_zero, zero_add]
@@ -94,7 +88,7 @@ private theorem integral_eq (hg : IsSymbolFamily f g) (hf : Integrable f)
     (hT : extendedTraceNorm Q ≠ ⊤) {ε : ℝ} (hε : 0 < ε) (ψ : H) :
     ∫ t, ((ε : ℂ)⁻¹ * f (t / ε)) • stripUnitary Q t ψ =
       cfc (fun z : ℂ ↦ Set.IccExtend zero_le_one (g ε) z.re) Q ψ := by
-  have h := (smearedProbe_apply_eigenvector Q h0 h1 hinj hT _ (integrable_dilation hf ε) 0 (g ε)
+  have h := (smearedProbe_apply_eigenvector Q h0 h1 hinj hT _ (hf.inv_mul_comp_div ε) 0 (g ε)
     fun y hy ↦ ?_).1 ψ
   · simpa using h.2
   · rw [hg.apply hε y hy, transform, ← integral_inv_mul_comp_div_mul_exp f hε]
