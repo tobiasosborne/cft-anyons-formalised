@@ -334,6 +334,20 @@ and `intertwiner_of_line` as the sole inner-continuity step for L76 §3). Split 
 `exists_isPasted`, `commute_place`, `covariant_symm`, `intertwiner_of_line`; no non-trivial net checked. Step 4 and
 L38 §4 gates remain closed until step 3 is verified.
 
+10:35: recovery and ruling on `lattice-vector-tower` (advisor).
+- **Disruption.** A stop at 09:29 ended the orchestrators of the tranches clock, bank and nets. Their branches were intact. The
+  advisor finished them with Opus workers: `neutral-ring-heat` (6bddeb7; the clock tranche is complete), `refinement-step` (70067dd;
+  its example lives in finite-dimensional Hilbert spaces, not in a general C), `short-arc-extension` and `pasted-representation`
+  (ad52620; the first one after its own review, since the design audit did not cover all of its proof). Layer B step 3 is
+  complete. All 246 modules on `main` are verified.
+- **Ruling, `lattice-vector-tower`** (`modules/lattice-vector-tower/proposal.md`, review `audits/2026-12-22-lattice-vector-tower.md`):
+  accepted with m1 to m5 and n1 to n5, six definitions and eleven modules. The Lean draft proves all of it without `sorry`; it is not
+  on `main`, and nothing counts as proved before its modules are verified. The energy shift δ_k → 0 is internal to the use of
+  `tower-heat-limit`. The final statement must also give the limit for the unshifted heats, the period of one coarse cell, the
+  self-adjoint two-block terms, the rotation by one group and V_k C_k = C_{k+1} L_k.
+- **Next.** The eleven modules, then `lattice-time-width` and `lattice-vacuum-limit`. In Layer B, `refinement-gates` (L38 §4) is
+  open; step 4 (L39) stays closed.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
