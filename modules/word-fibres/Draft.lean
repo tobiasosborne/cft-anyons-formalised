@@ -543,18 +543,13 @@ theorem refill_eq (c : Mask A N g) : refill b i₀ c (fun _ ↦ i₀) =
     have h₁ : adjoint (slotFibre b i₀ c).toContinuousLinearMap (ptmul (b ∘ e)) = 0 := by
       refine ext_inner_left ℂ fun y ↦ ?_
       rw [adjoint_inner_right, inner_zero_right]
-      refine inner_eq_zero_of_basis (ell2Basis (RunLetters i₀ c)) (b.tensorPow N)
-        (slotFibre b i₀ c).toContinuousLinearMap (InnerProductSpace.rankOne ℂ (ptmul (b ∘ e))
-          (ptmul (b ∘ e))) (fun f f' ↦ ?_) y (ptmul (b ∘ e)) |> fun h ↦ ?_
-      · rw [InnerProductSpace.rankOne_apply, inner_smul_right]
-        refine mul_eq_zero_of_right _ ?_
-        simp only [LinearIsometry.coe_toContinuousLinearMap, slotFibre_basis,
-          ← HilbertBasis.tensorPow_apply]
+      refine congrArg (fun T : ell2 (RunLetters i₀ c) →L[ℂ] ℂ ↦ star (T y)) ((ell2Basis _).ext_clm
+        (S := innerSL ℂ (ptmul (b ∘ e)) ∘L (slotFibre b i₀ c).toContinuousLinearMap) (T := 0)
+        fun f ↦ ?_) |> fun h ↦ ?_
+      · exact (inner_conj_symm _ _).symm.trans (h.trans (by simp))
+      · change ⟪ptmul (b ∘ e), slotFibre b i₀ c (ell2Basis _ f)⟫_ℂ = 0
+        rw [slotFibre_basis, ← HilbertBasis.tensorPow_apply, ← HilbertBasis.tensorPow_apply]
         exact (b.tensorPow N).orthonormal.inner_eq_zero fun h ↦ hel (h ▸ f.2 l hl)
-      · have hn : ‖ptmul (b ∘ e)‖ = 1 := by
-          rw [← HilbertBasis.tensorPow_apply]; exact (b.tensorPow N).orthonormal.norm_eq_one e
-        rwa [InnerProductSpace.rankOne_apply, inner_self_eq_norm_sq_to_K, hn, RCLike.ofReal_one,
-          one_pow, one_smul] at h
     rw [h₁, map_zero, refill, tens_ptmul, ← norm_eq_zero, norm_ptmul]
     refine Finset.prod_eq_zero (Finset.mem_univ l) ?_
     simp [hl, InnerProductSpace.rankOne_apply, b.orthonormal.inner_eq_zero hel.symm]
@@ -591,9 +586,11 @@ theorem windowOp_one : windowOp b B i₀ (A := A) (fun _ ↦ 1) 1 = 1 := by
   let _ : Fintype (Mask A N g) := Fintype.ofFinite _
   have h (c : Mask A N g) : adjoint (slotFibre b i₀ c).toContinuousLinearMap ∘L 1 ∘L
       (slotFibre b i₀ c).toContinuousLinearMap = 1 :=
-    ContinuousLinearMap.ext fun ξ ↦ isometry_adjoint_apply _ ξ
-  rw [windowOp, funext h]
-  exact (congrArg (onRun B A) blockOp_one).trans (onRun_one B A)
+    ContinuousLinearMap.ext fun ξ ↦ isometry_adjoint_apply (slotFibre b i₀ c) ξ
+  have h' := blockOp_one (V := runFibre (I := I) (A := A) (N := N) (g := g) i₀)
+  rw [windowOp, ← onRun_one B A, ← h']
+  congr 2
+  exact funext h
 
 theorem windowOp_mul (hT' : ∀ c, IsSlotLocal c (T' c)) : windowOp b B i₀ T z * windowOp b B i₀ T' z' =
     windowOp b B i₀ (fun c ↦ T c * T' c) (z * z') := by
@@ -673,7 +670,8 @@ theorem windowOp_wordFibre (x : Fin N → ZMod n × Fin g) (hT : IsSlotLocal (pl
     by_cases hj : j ∈ A
     · by_cases hx : (x l).1 = j
       · have : Present c l := present_placeMask.2 (hx ▸ hj)
-        simp [glueWord, hj, placedWord, maskWord, hx, this, hc, placeMask]
+        have hv : c ⟨j, hj⟩ l = some (x l).2 := by simp [hc, placeMask, hx]
+        simp [glueWord, hj, placedWord, maskWord, hx, this, hv]
       · simp [glueWord, hj, placedWord, maskWord, hx, hc, placeMask]
     · by_cases hx : (x l).1 = j
       · have : ¬ Present c l := fun h ↦ hj (hx ▸ present_placeMask.1 h)
@@ -683,7 +681,8 @@ theorem windowOp_wordFibre (x : Fin N → ZMod n × Fin g) (hT : IsSlotLocal (pl
     funext j l
     by_cases hx : (x l).1 = j
     · have : Present c l := present_placeMask.2 (hx ▸ j.2)
-      simp [placedWord, maskWord, hx, e', this, hc, placeMask]
+      have hv : c j l = some (x l).2 := by simp [hc, placeMask, hx]
+      simp [placedWord, maskWord, hx, e', this, hv]
     · simp [placedWord, maskWord, hx, hc, placeMask]
   have hfill : refill b i₀ c e (slotFibre b i₀ c (ell2Basis _ e')) = ptmul (b ∘ e) := by
     rw [slotFibre_basis, refill_ptmul b i₀ c e e'.1 e'.2]
