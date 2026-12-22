@@ -116,7 +116,7 @@ private theorem half_le_re_one_add_cpow_neg {s₀ : ℝ} (hs : 1 < s₀) {ζ : �
   have hc1 := gevreyC_lt_one hs
   have hζ1 : ‖ζ‖ < 1 := hζ.trans_lt hc1
   have hlog : ‖Complex.log (1 + ζ)‖ ≤ gevreyC s₀ / (1 - gevreyC s₀) := by
-    refine (Complex.norm_log_one_add_le hζ1).trans ?_
+    refine (Complex.norm_log_one_add_le_div hζ1).trans ?_
     rw [div_le_div_iff₀ (by linarith) (by linarith)]
     nlinarith [hζ, norm_nonneg ζ, hc0.le]
   have hu : ‖-((gevreyP s₀ : ℂ) * Complex.log (1 + ζ))‖ ≤ Real.log (3 / 2) := by
