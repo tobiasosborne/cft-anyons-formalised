@@ -506,6 +506,7 @@ import CftAnyons.Results.Limits.RepresentedAgreement
 import CftAnyons.Results.Limits.ScalingLimitProducts
 import CftAnyons.Results.Limits.ScalingLimitProducts.Stages
 import CftAnyons.Results.Limits.ScalingLimitVacuum
+import CftAnyons.Results.Limits.ShortTimeBand
 import CftAnyons.Results.Limits.SmearedConvergence
 import CftAnyons.Results.Limits.SmearedConvergence.Multiplier
 import CftAnyons.Results.Limits.SmearedProbe
