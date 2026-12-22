@@ -1,0 +1,182 @@
+id = "reference-sector-copy"
+title = "A pasted representation contains every representation that is locally the vacuum"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.ReferenceSectorCopy"
+prover = ""
+reviewer = ""
+notes = '''L62 §1 with one vacuum copy as input instead of the conjugate (briefs/l68.md §2.1; the algebra is `sector_copy` in scratch/l68/Copy.lean). Let S be the vacuum copy, ρ localised in the core of one cell off infinity with Vπ = ρV, u the transporter of ρ off the enlarged cell. Then ι(u)SV, with ι the action on the slot of the cell, is the copy: on the line λ(a)ι(u) = ι(u)λ(ρ(a)) is single-cell-transport.transport.
+One pasted representation serves all sectors. Finite statistics and the conjugate enter only through the vacuum copy. `line` is short-arc-extension.line_intertwiner with a second family in place of the vacuum representation. That some cell is off infinity is the step of reference-vacuum-copy.vacuum_three.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "module"
+name = "localised"
+ref = "sector-localisation.exists"
+type = '''CircleNet.IsLocallyNormalFamily.exists_localised'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "reference-vacuum-copy.vacuum_three"
+type = '''CircleNet.IsPasted.exists_vacuum_isometry'''
+
+[[input]]
+kind = "module"
+name = "transport"
+ref = "single-cell-transport.transport"
+type = '''CircleNet.singleCell_transport'''
+
+[[input]]
+kind = "module"
+name = "line_rep"
+ref = "short-arc-extension.line"
+type = '''CircleNet.IsLocallyNormalFamily.exists_line'''
+
+[[input]]
+kind = "module"
+name = "commute_middle"
+ref = "pasted-representation.commute_middle"
+type = '''CircleNet.IsPasted.commute_place_middle'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "pasted-representation.commute_place"
+type = '''CircleNet.IsPasted.commute_place'''
+
+[[output]]
+name = "line"
+type = '''(hadd : A.IsStronglyAdditive)
+    (hinner : A.IsInnerContinuous) {K' : Type*} [NormedAddCommGroup K'] [InnerProductSpace ℂ K']
+    [CompleteSpace K'] {ρ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    {π : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')} (hρ : A.IsLocallyNormalFamily univ ρ)
+    (hπ : A.IsLocallyNormalFamily univ π) (S : K →L[ℂ] K')
+    (h : ∀ I : ProperArc, I.IsBounded → ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L ρ I a) :
+    A.IsNetIntertwiner ρ π S'''
+statement = '''Let $A$ be a strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous} net on the circle, $\rho$ and $\pi$ locally normal families for $A$ on all proper arcs \dref{locally-normal-family}, on $K$ and on $K'$, and $S\colon K\to K'$ bounded linear with $\pi_I(a)S=S\rho_I(a)$ for every bounded arc $I$ \dref{bounded-arc} and $a\in A(I)$. Then $S$ intertwines $\rho$ and $\pi$ \dref{net-intertwiner}.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.netIntertwiner_of_line"
+
+[[output]]
+name = "exists"
+type = '''{n : ℕ} [NeZero n] {x r : Fin n → ℝ}
+    {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π₀ : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual)
+    (hrigid : A.HasLocalRigidity) (hS : A.HasSpatialSplit)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    (hn : 3 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    (h : A.IsPasted x r W π₀) {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hπ : A.IsLocallyNormalFamily univ π)
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)) :
+    ∃ J : K →ₗᵢ[ℂ] HilbertTensorPow H n, A.IsNetIntertwiner π π₀ J.toContinuousLinearMap'''
+statement = '''Let $A$ be a net on the circle that is strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous} and Haag dual \dref{circle-net-haag-dual}, has local rigidity \dref{circle-net-local-rigidity}, is spatially split \dref{circle-net-spatial-split} and has projective local implementers of $\CircDiff$ \dref{circle-net-local-implementers}. Let $n\ge3$, $x,r\in\RR^n$ circle cuts \dref{circle-cuts}, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition} and $\pi^0$ a pasted representation for $x,r,W$ \dref{pasted-representation}. Let $K$ a Hilbert space and $\pi$ a locally normal family for $A$ on all proper arcs, on $K$ \dref{locally-normal-family}, such that on every proper arc $J$ there is a unitary $V\colon K\to H$ with $V\pi_J(a)=aV$ for $a\in A(J)$. Then there is an isometry $J\colon K\to\HTensorPow{H}{n}$ that intertwines $\pi$ and $\pi^0$ \dref{net-intertwiner}.'''
+lean = "CftAnyons.CircleNet.IsPasted.exists_sector_isometry"

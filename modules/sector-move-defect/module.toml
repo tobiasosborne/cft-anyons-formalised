@@ -1,0 +1,158 @@
+id = "sector-move-defect"
+title = "Moving the cuts of a sector by a small amount costs little in norm"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorMoveDefect"
+prover = ""
+reviewer = ""
+notes = '''vacuum-move-defect for an irreducible representation in place of the vacuum (briefs/l68.md §2.2). The vacuum vector of that proof is replaced by any unit vector of K. If K = 0 the defect is zero. In Lean the common part is a part of vacuum-move-defect, whose statements do not change.
+The bound h depends on π, so for a finite list one takes the least one.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "cut-radius"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector-data"
+
+[[input]]
+kind = "definition"
+ref = "moving-sector"
+
+[[input]]
+kind = "definition"
+ref = "cut-gates"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "net-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "continuous"
+ref = "moving-sector.continuous"
+type = '''MovingSectorData.continuous_movingSector'''
+
+[[input]]
+kind = "module"
+name = "moved"
+ref = "moving-sector.moved"
+type = '''MovingSectorData.isNetIntertwiner_moveGates'''
+
+[[input]]
+kind = "module"
+name = "lifts"
+ref = "moving-vacuum.lifts"
+type = '''MovingVacuumData.exists_lift'''
+
+[[input]]
+kind = "module"
+name = "moved_exists"
+ref = "moving-vacuum.moved"
+type = '''MovingVacuumData.isVacuumIntertwiner_moveGates'''
+
+[[input]]
+kind = "module"
+name = "change_family"
+ref = "cut-change.family"
+type = '''CircleNet.change_all_family'''
+
+[[output]]
+name = "norm"
+type = '''{K' : Type*} [NormedAddCommGroup K']
+    [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {ρ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {π : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')}
+    (hirr : ∀ T : K →L[ℂ] K, (∀ I, ∀ a ∈ A.algebras I, Commute T (ρ I a)) → ∃ c : ℂ, T = c • 1)
+    (hρ : ∀ I, ∀ a ∈ A.algebras I, star (ρ I a) = ρ I (star a))
+    (hπ : ∀ I, ∀ a ∈ A.algebras I, star (π I a) = π I (star a))
+    {S : K →L[ℂ] K'} (hS : A.IsNetIntertwiner ρ π S) {η : K} (hη : ‖η‖ = 1) : ‖S‖ = ‖S η‖'''
+statement = '''Let $A$ be a net on the circle, $K,K'$ Hilbert spaces and $\rho_I\colon\BH{H}\to\BH{K}$, $\pi_I\colon\BH{H}\to\BH{K'}$ maps with $\adj{\rho_I(a)}=\rho_I(\adj a)$ and $\adj{\pi_I(a)}=\pi_I(\adj a)$ for every proper arc $I$ and $a\in A(I)$. Suppose that every bounded operator on $K$ that commutes with all $\rho_I(a)$, $a\in A(I)$, is a scalar. If $S\colon K\to K'$ intertwines $\rho$ and $\pi$ \dref{net-intertwiner} and $\eta\in K$ is a unit vector, then $\norm S=\norm{S\eta}$.'''
+lean = "CftAnyons.CircleNet.IsNetIntertwiner.norm_eq"
+
+[[output]]
+name = "defect"
+type = '''(E : MovingSectorData D π) (k : ℕ) (hA : A.IsStronglyAdditive) (hπ : A.IsLocallyNormalFamily univ π)
+    (hirr : ∀ T : K →L[ℂ] K, (∀ I, ∀ a ∈ A.algebras I, Commute T (π I a)) → ∃ c : ℂ, T = c • 1)
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∃ h > 0, ∀ x x' : Fin (cutCount D.m k) → UnitAddCircle, (∀ i, ‖x' i - x i‖ ≤ h) → ∀ η,
+      ‖(cutLaw D.ξ (cutJitter D.q) k x : ℂ) •
+          (moveGates (fun i ↦ D.W k (x i)) fun i ↦ D.W (k + 1) (x' i)).val
+            (E.movingSector k x η) -
+        (cutLaw D.ξ (cutJitter D.q) k x' : ℂ) •
+          (moveGates (fun i ↦ D.W k (x' i)) fun i ↦ D.W (k + 1) (x' i)).val
+            (E.movingSector k x' η)‖ ≤ δ * ‖η‖'''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$. Let $\pi$ be a family of maps $\BH{H}\to\BH{K}$, one for every proper arc, and fix data of a moving sector for $\pi$ over them, with rotations $U'$ on $K$ \dref{moving-sector-data} and the isometries $\MovSec{k}{x}$ \dref{moving-sector}. Let $\pi$ be a locally normal family for $A$ on all proper arcs \dref{locally-normal-family}, and suppose that every bounded operator on $K$ that commutes with all $\pi_I(a)$, $I$ a proper arc and $a\in A(I)$, is a scalar. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}, and let $k\in\NN$ and $\delta>0$. Then there is $h>0$ such that for all configurations $x,x'$ of stage $k$ with $\norm{x'_i-x_i}\le h$ for all $i$ and all $\eta\in K$: $\norm{F_k(x)\CutMoves{V}{V'}\MovSec{k}{x}\eta-F_k(x')\CutMoves{V''}{V'}\MovSec{k}{x'}\eta}\le\delta\norm\eta$, where $V_i=W_{k,x_i}$, $V'_i=W_{k+1,x'_i}$ and $V''_i=W_{k,x'_i}$ \dref{cut-moves}.'''
+lean = "CftAnyons.MovingSectorData.exists_move_defect_le"

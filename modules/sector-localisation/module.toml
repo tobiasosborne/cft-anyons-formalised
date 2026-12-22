@@ -1,0 +1,83 @@
+id = "sector-localisation"
+title = "A representation that is locally the vacuum is a transportable localised endomorphism of the line"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorLocalisation"
+prover = ""
+reviewer = ""
+notes = '''The first step of L68 §1 and of L62 §1, standard for DHR sectors (KLM §3), here derived, for one family on the proper arcs. The hypothesis hloc is the DHR criterion with representation space K, on every proper arc; only the arcs that are complements of bounded arcs are used.
+Not needed: irreducibility, covariance, finite statistics, inner continuity. Locality of π across the point at infinity comes from strong additivity (short-arc-extension.commute). The target of the localised endomorphism is A(J) for J ⊇ I by Haag duality.
+The hypotheses are fields of the covariant sector (D1 of briefs/l68.md), stated here on their own.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "short-arc-extension.commute"
+type = '''CircleNet.IsLocallyNormalFamily.commute'''
+
+[[input]]
+kind = "module"
+name = "line"
+ref = "short-arc-extension.line"
+type = '''CircleNet.IsLocallyNormalFamily.exists_line'''
+
+[[output]]
+name = "exists"
+type = '''(hHD : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hπ : A.IsLocallyNormalFamily univ π)
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ))
+    (I : ProperArc) (hI : I.IsBounded) :
+    ∃ (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H), A.IsLocalisedIn ρ I ∧
+      A.IsTransportable ρ ∧ ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ∀ ξ,
+        V (π J a ξ) = ρ a (V ξ)'''
+statement = '''Let $A$ be a Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} net on the circle on $H$, $K$ a Hilbert space and $\pi$ a locally normal family for $A$ on all proper arcs, on $K$ \dref{locally-normal-family}, such that on every proper arc $J$ there is a unitary $V\colon K\to H$ with $V\pi_J(a)=aV$ for $a\in A(J)$. Let $I$ be a bounded arc \dref{bounded-arc}. Then there are an endomorphism $\rho$ of the line restriction of $A$ that is localised in $I$ \dref{localised-endomorphism} and transportable \dref{transportable-endomorphism}, and a unitary $V\colon K\to H$, with $V\pi_J(a)=\rho(a)V$ for every bounded arc $J$ and $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.exists_localised"
