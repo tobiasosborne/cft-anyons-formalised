@@ -622,6 +622,7 @@ import CftAnyons.Results.Nets.CutRefinement
 import CftAnyons.Results.Nets.CutRefinement.Frames
 import CftAnyons.Results.Nets.CutRefinement.Rule
 import CftAnyons.Results.Nets.CutoffBands
+import CftAnyons.Results.Nets.CyclicVectorCodeExists
 import CftAnyons.Results.Nets.CylinderGeometry
 import CftAnyons.Results.Nets.FineArcGeneration
 import CftAnyons.Results.Nets.FineConeCells
@@ -636,11 +637,11 @@ import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
-import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.PairGateLayers
 import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
+import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
