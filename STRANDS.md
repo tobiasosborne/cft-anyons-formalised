@@ -324,6 +324,16 @@ tranche bank owns that module. Thirteen helper statements of the design are not 
   active/recent ones). Added post-merge worktree removal to `briefs/orchestrator.md` and notified the three running
   orchestrators.
 
+09:07: ruling (advisor), Layer B step 3 (`pasted-representation`, `audits/2026-12-22-pasted-representation.md`):
+accepted. `circle-fragmentation` is verified (`2f8e4cd`, 699 outputs). Six new definitions (`locally-normal-family`,
+`short-arc`, `tensor-pair-place`, `next-cut`, `circle-cuts`, `pasted-representation`) accepted as drafted with the
+review's six minor changes applied (M1–M6, including `commute_placePair`, `vonNeumannTensor ⊤ ⊤ = ⊤`, M5 closure rules,
+and `intertwiner_of_line` as the sole inner-continuity step for L76 §3). Split into `arc-generation` (review waived),
+`short-arc-extension` (the design audit, which proved its core outputs in Lean, counts as its one review), and
+`pasted-representation` (one independent Lamport review). On paper only so far: `placePair`, `commute_placePair`,
+`exists_isPasted`, `commute_place`, `covariant_symm`, `intertwiner_of_line`; no non-trivial net checked. Step 4 and
+L38 §4 gates remain closed until step 3 is verified.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
