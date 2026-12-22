@@ -76,8 +76,8 @@ omit [CompleteSpace H] [CompleteSpace W] [CompleteSpace K] in
 /-- The defect of an intertwining relation `V c = c' L` on the codes `T` and `T'` is at most the
 defect on the code spaces. -/
 theorem norm_comp_sub_comp_le_of_intertwine {W' K' : Type*} [NormedAddCommGroup W']
-    [InnerProductSpace ℂ W'] [CompleteSpace W'] [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
-    {T' : H →L[ℂ] W'} {c' : W' →L[ℂ] K'} (hc' : c'.adjoint ∘L c' = 1) {V : K →L[ℂ] K'}
+    [InnerProductSpace ℂ W'] [CompleteSpace W'] [NormedAddCommGroup K']
+    [InnerProductSpace ℂ K'] [CompleteSpace K'] {T' : H →L[ℂ] W'} {c' : W' →L[ℂ] K'} (hc' : c'.adjoint ∘L c' = 1) {V : K →L[ℂ] K'}
     {L : W →L[ℂ] W'} (hV : V ∘L c = c' ∘L L) :
     ‖V ∘L (c ∘L T) - (c' ∘L T') ∘L P‖ ≤ ‖L ∘L T - T' ∘L P‖ := by
   have h : V ∘L (c ∘L T) - (c' ∘L T') ∘L P = c' ∘L (L ∘L T - T' ∘L P) := by
