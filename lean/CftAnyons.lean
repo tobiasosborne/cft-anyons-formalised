@@ -23,6 +23,7 @@ import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.HilbertBasisSum
+import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.HilbertSchmidtSum
 import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
@@ -447,6 +448,7 @@ import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnitSpinLift
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fermion.AlternatingStandardSubspace
+import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
 import CftAnyons.Results.Fusion.BankGathering
