@@ -10,7 +10,7 @@ lean_module = "CftAnyons.Results.Nets.SectorSpinsExist"
 prover = "Claude Opus 5.6 (high)"
 reviewer = ""
 notes = '''finite-spin-tower-exists for a finite list (briefs/l68.md §2.2). One finite alphabet at every stage serves the energy bands of the vacuum and of all sectors, and one penalty c_k with n_k² ≤ c_k and c_k ≥ (2 + n_kd_k + Σ_s a_{s,k})², a_{s,k} the largest energy of the band of s. The images of different sectors in the spins need not be orthogonal.
-Conclusions beyond the fields, agreed with the orchestrator of the sectors: the bands commute with the rotations and the heat, and there is one family of charts e_k of the spin words into the words of the code, which acts on the letters, gives the lifts, and compares the spin encodings with the encodings of the code in norm. In Lean the common part is a part of finite-spin-tower-exists, whose statements do not change.
+Conclusions beyond the fields, agreed with the orchestrator of the sectors: the bands commute with the rotations and the heat, and there is one family of charts e_k of the spin words into the words of the code, which acts on the letters, gives the lifts, and compares the spin encodings with the encodings of the code in norm. The exterior comparison passes from C to F with the operators e_k† O_k e_k and the same limits W. In Lean the common part is a part of finite-spin-tower-exists, whose statements do not change.
 The verified vacuum module is an input for Lean only: its file carries the common general part. The proof on paper does not cite it.'''
 
 [[input]]
@@ -100,6 +100,18 @@ ref = "strip-unitary"
 [[input]]
 kind = "definition"
 ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "exterior-limit"
+
+[[input]]
+kind = "definition"
+ref = "exterior-comparison"
+
+[[input]]
+kind = "definition"
+ref = "tower-exterior-comparison"
 
 [[input]]
 kind = "module"
@@ -260,6 +272,8 @@ type = '''(A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L
         (∀ i : ℕ, w i = σ k (v i)) → e k (spinWordBasis (F.n k) (F.d k) v) = C.basis k w) ∧
       (∀ I J h a k, F.lift I J h a k = (e k)† ∘L C.lift I J h a k ∘L e k) ∧
       Tendsto (fun k ↦ ‖e k ∘L F.T k - C.code k ∘L F.P k‖) atTop (𝓝 0) ∧
-      ∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0)'''
-statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $R(x)$ unitaries, $X$ a heat for the vacuum of $A$ and $R$ \dref{net-dynamics}, and let a cyclic vector code $C$ of $A$ and $R$ be given \dref{cyclic-vector-code}. Let $S$ be a finite set, and for every $s\in S$ let $(\pi_s,U_s,X_s)$ on $K_s$ with the spin $h_s\in\RR$ be a covariant sector of $A$ and $R$ \dref{covariant-sector}. For every $s$ let a code of $\pi_s$ and $U_s$ with the spin $h_s$ on $C$ be given \dref{sector-vector-code}. Then there are a finite spin tower $F$ of $A$, $R$ and $X$ \dref{finite-spin-tower}, for every $s$ finite spins of $(\pi_s,U_s,X_s)$ with the spin $h_s$ on $F$ \dref{sector-spins}, and for every stage $k$ an injection $\sigma_k$ of the letters of $F$ into the letters of $C$ and a bounded operator $e_k$ from the spin words of $F$ to the word space of $C$, with the following properties. $F$ has the numbers of bins $n_k$, the depth and the width of $C$, and $n_k^2\le c_k$ for its penalties. The projections $P_k$ of $F$ commute with every $R(x)$ and with $X$, and the projections $P_{s,k}$ of $s$ commute with every $U_s(x)$ and with $X_s$. The operator $e_k$ maps the basis word $v$ to the basis word $\sigma_k\circ v$ of $C$ \dref{spin-word-basis}. The lifts of $F$ are $\adj{e_k}\Lambda_k(a)e_k$, with $\Lambda_k(a)$ the lifts of $C$. For the encodings $T_k,T_{s,k}$ of $F$ and of $s$ and $M_k,M_{s,k}$ of $C$ and of its codes, $\norm{e_kT_k-M_kP_k}\to0$ and $\norm{e_kT_{s,k}-M_{s,k}P_{s,k}}\to0$ for every $s$.'''
+      (∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0)) ∧
+      ∀ s ℓ, A.HasExteriorComparison (π s) C.basis C.code (S s).code ℓ →
+        F.HasExteriorComparison (π s) (T s).T ℓ'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $R(x)$ unitaries, $X$ a heat for the vacuum of $A$ and $R$ \dref{net-dynamics}, and let a cyclic vector code $C$ of $A$ and $R$ be given \dref{cyclic-vector-code}. Let $S$ be a finite set, and for every $s\in S$ let $(\pi_s,U_s,X_s)$ on $K_s$ with the spin $h_s\in\RR$ be a covariant sector of $A$ and $R$ \dref{covariant-sector}. For every $s$ let a code of $\pi_s$ and $U_s$ with the spin $h_s$ on $C$ be given \dref{sector-vector-code}. Then there are a finite spin tower $F$ of $A$, $R$ and $X$ \dref{finite-spin-tower}, for every $s$ finite spins of $(\pi_s,U_s,X_s)$ with the spin $h_s$ on $F$ \dref{sector-spins}, and for every stage $k$ an injection $\sigma_k$ of the letters of $F$ into the letters of $C$ and a bounded operator $e_k$ from the spin words of $F$ to the word space of $C$, with the following properties. $F$ has the numbers of bins $n_k$, the depth and the width of $C$, and $n_k^2\le c_k$ for its penalties. The projections $P_k$ of $F$ commute with every $R(x)$ and with $X$, and the projections $P_{s,k}$ of $s$ commute with every $U_s(x)$ and with $X_s$. The operator $e_k$ maps the basis word $v$ to the basis word $\sigma_k\circ v$ of $C$ \dref{spin-word-basis}. The lifts of $F$ are $\adj{e_k}\Lambda_k(a)e_k$, with $\Lambda_k(a)$ the lifts of $C$. For the encodings $T_k,T_{s,k}$ of $F$ and of $s$ and $M_k,M_{s,k}$ of $C$ and of its codes, $\norm{e_kT_k-M_kP_k}\to0$ and $\norm{e_kT_{s,k}-M_{s,k}P_{s,k}}\to0$ for every $s$. If for an $s\in S$ and an $\ell\in\RR$ the code of $\pi_s$ has the exterior comparison with the code of the vacuum up to $\ell$, for the word bases of $C$ \dref{exterior-comparison}, then the encodings $T_{s,k}$ have the exterior comparison on $F$ up to $\ell$ \dref{tower-exterior-comparison}.'''
 lean = "CftAnyons.exists_sectorSpins"
