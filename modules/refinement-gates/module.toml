@@ -1,0 +1,217 @@
+id = "refinement-gates"
+title = "Insertion of one cut in every cell of a pasted representation"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.RefinementGates"
+prover = ""
+reviewer = ""
+notes = '''L38 §4, insertion of cuts, for all cells at once: the old slot i becomes 2i, the fresh slot is 2i+1. W'W* replaces gate (4) of L38 §4, not the
+argument of the source; the insertion gate W_yT_y of the source is the case V S*. The absorbing unitary comes from the spatial split with b = 1
+(transition-gate-rules.absorb_family) and not from type III, so the review is not waived. Here S_i is data; S at y_i from that family satisfies the hypothesis, because the enlarged
+cell lies in (y_i − 1/8, y_i + 1/8). Strong additivity is not used. All gates of the product act on disjoint pairs of slots, so their order does not
+matter. Adding up the inequalities gives n ≥ 5. In `family` the filling is applied before the gates; no composition of passes is stated
+(see cut-change). An example in Lean satisfies all hypotheses of cut-change.change_all and of `insert_all` together: 16 cuts of the trivial net are
+moved with halved radii, then one cut is inserted in every new cell. No non-trivial net is checked.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-extension"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "interleave"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "pair"
+ref = "tensor-slot-extension.pair"
+type = '''HilbertTensorPow.extendSlots_placePair'''
+
+[[input]]
+kind = "module"
+name = "fill"
+ref = "tensor-slot-extension.fill"
+type = '''HilbertTensorPow.extendSlots_fillSlots'''
+
+[[input]]
+kind = "module"
+name = "fill_power"
+ref = "tensor-slot-extension.fill_power"
+type = '''HilbertTensorPow.map_fillSlots'''
+
+[[input]]
+kind = "module"
+name = "commute_pairs"
+ref = "tensor-slot-extension.commute_pairs"
+type = '''HilbertTensorPow.commute_placePair_placePair'''
+
+[[input]]
+kind = "module"
+name = "permute"
+ref = "tensor-slot-extension.permute"
+type = '''HilbertTensorPow.permUnitary_placePair'''
+
+[[input]]
+kind = "module"
+name = "chart"
+ref = "transition-gate-rules.chart"
+type = '''transitionGate_mul_conj'''
+
+[[input]]
+kind = "module"
+name = "continuous"
+ref = "transition-gate-rules.continuous"
+type = '''continuous_transitionGate'''
+
+[[input]]
+kind = "module"
+name = "products_unitary"
+ref = "transition-gate-rules.products_unitary"
+type = '''prod_gates_mem_unitary'''
+
+[[input]]
+kind = "module"
+name = "products_covariant"
+ref = "transition-gate-rules.products_covariant"
+type = '''prod_gates_covariant'''
+
+[[input]]
+kind = "module"
+name = "products_continuous"
+ref = "transition-gate-rules.products_continuous"
+type = '''continuous_prod_gates'''
+
+[[input]]
+kind = "module"
+name = "change_all"
+ref = "cut-change.change_all"
+type = '''CircleNet.IsPasted.change_all'''
+
+[[output]]
+name = "insert_all"
+type = '''(hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) {y ρ : Fin n → ℝ} (hρ : ∀ i, 0 < ρ i) (hρ' : ∀ i, ρ i < 1 / 8)
+    (hl : ∀ i, x i + r i < y i - ρ i) (hr : ∀ i, y i + ρ i < nextCut x i - r (i + 1))
+    (hl' : ∀ i, y i - 1 / 8 ≤ x i - r i) (hr' : ∀ i, nextCut x i + r (i + 1) ≤ y i + 1 / 8)
+    {V S : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hV : ∀ i, A.IsTwoCopyTransition (y i) (ρ i) (hρ i) (hρ' i) (V i))
+    (hS : ∀ i, ∀ I : ProperArc, (I : Set (OnePoint ℝ)) ⊆
+      circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)) →
+        ∀ a ∈ A.algebras I, (S i).conjStarAlgEquiv a = HilbertTensor.map a 1)
+    {G : HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)}
+    (hG : G = ((List.finRange n).map fun i ↦ placePair (evenLabel i) (oddLabel i)
+      (evenLabel_ne_oddLabel i i) (transitionGate (S i) (V i)).val).prod) :
+    5 ≤ n ∧ G ∈ unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) ∧
+      IsCircleCuts (interleave x y) (interleave r ρ) ∧
+      A.IsPasted (interleave x y) (interleave r ρ) (interleave W V)
+        (fun I a ↦ G * extendSlots evenLabel (π I a) * star G)'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net}, $x,r$ circle cuts \dref{circle-cuts} with $n$ cuts, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition} and $\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}. For every $i$ let $V_i$ be a two-copy transition at centre $y_i$ and radius $\rho_i$, $0<\rho_i<1/8$, with $x_i+r_i<y_i-\rho_i$, $y_i+\rho_i<\NextCut{x}{i}-r_{i+1}$, $y_i-1/8\le x_i-r_i$ and $\NextCut{x}{i}+r_{i+1}\le y_i+1/8$ \dref{next-cut}, and let $S_i\colon H\to\HTensor{H}{H}$ be a unitary with $S_ia\adj{S_i}=a\otimes\one$ for $a\in A(I)$ whenever every point of the proper arc $I$ is $\TurnPt{t}$ \dref{circle-turn-point} for some $t$ with $x_i-r_i<t<\NextCut{x}{i}+r_{i+1}$. Let $e(i)=2i$ \dref{even-label} and let $G$ be the product of the $\PairPlace{2i}{2i+1}{\TransGate{S_i}{V_i}}$, $i\in\upto{n}$, in increasing order \dref{tensor-pair-place}, \dref{transition-gate}, \dref{odd-label}. Then $n\ge5$, $G$ is unitary, the interleaved lists of $x$ with $y$ and of $r$ with $\rho$ \dref{interleave} are circle cuts, and the maps $a\mapsto G\,\SlotExt{e}{\pi_I(a)}\,\adj{G}$ \dref{tensor-slot-extension} are a pasted representation for them with the interleaved list of $W$ with $V$.'''
+lean = "CftAnyons.CircleNet.IsPasted.insert_all"
+
+[[output]]
+name = "family"
+type = '''{R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    {S S' : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS : ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
+    (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ))
+    {G : (Fin n → ℝ) → (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n))}
+    (hG : ∀ y, G y = ((List.finRange n).map fun i ↦ placePair (evenLabel i) (oddLabel i)
+      (evenLabel_ne_oddLabel i i) (transitionGate (S (y i)) (S' (y i))).val).prod)
+    {F : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H (2 * n)}
+    (hF : F = (fillSlots evenLabel A.vacuum A.vacuum_norm).toContinuousLinearMap) :
+    (∀ u y, (G (fun i ↦ y i + u) ∘L F) ∘L HilbertTensorPow.map n (R u : H →L[ℂ] H) =
+        HilbertTensorPow.map (2 * n) (R u : H →L[ℂ] H) ∘L (G y ∘L F)) ∧
+      ∀ z, Continuous fun y ↦ G y z'''
+statement = '''Let $R$ be a rotation group of a net on the circle with vacuum $\Omega$ \dref{circle-net-rotations} and $S_x,S'_x\colon H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$ \dref{operator-tensor}. For $y\in\RR^n$ let $G(y)$ be the product of the $\PairPlace{2i}{2i+1}{\TransGate{S_{y_i}}{S'_{y_i}}}$, $i\in\upto{n}$, in increasing order \dref{tensor-pair-place}, \dref{transition-gate}, and let $F=\SlotFill{e}{\Omega}$ with $e(i)=2i$ \dref{tensor-slot-filling}, \dref{even-label}. Then $G(y+u)F\OpPow{R(u)}{n}=\OpPow{R(u)}{2n}G(y)F$ \dref{operator-tensor-power} for all real $u$, added to every cut, and $y\mapsto G(y)z$ is continuous for every $z\in\HTensorPow{H}{2n}$.'''
+lean = "CftAnyons.CircleNet.insert_all_family"
+
+[[output]]
+name = "intertwiner"
+type = '''{A : CircleNet H}
+    {m : ℕ} (f : Fin n ↪ Fin m) (ω : H) (hω : ‖ω‖ = 1)
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    {J : H →L[ℂ] HilbertTensorPow H n} (hJ : A.IsVacuumIntertwiner π J) :
+    A.IsVacuumIntertwiner (fun I a ↦ extendSlots f (π I a))
+      ((fillSlots f ω hω).toContinuousLinearMap ∘L J)'''
+statement = '''Let $A$ be a net on the circle, $f\colon\upto{n}\to\upto{m}$ injective, $\omega\in H$ a unit vector and $J\colon H\to\HTensorPow{H}{n}$ a vacuum intertwiner \dref{vacuum-intertwiner} of maps $\pi_I\colon\BH{H}\to\BH{\HTensorPow{H}{n}}$. Then $\SlotFill{f}{\omega}J$ \dref{tensor-slot-filling} is a vacuum intertwiner of $a\mapsto\SlotExt{f}{\pi_I(a)}$ \dref{tensor-slot-extension}.'''
+lean = "CftAnyons.CircleNet.intertwiner_fillSlots"
