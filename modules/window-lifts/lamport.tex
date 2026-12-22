@@ -1,0 +1,63 @@
+\modulehead{window-lifts}{One local operator for operators that only see the labels in a set of bins}
+\begin{statement}
+\textbf{exists.} Let $n\ge1$, $A\subseteq\Zmod{n}$, $(b_j)_{j\in J}$ a Hilbert basis of $H$ with $J\ne\emptyset$, and $B$ a Hilbert basis of $D$ indexed by the words
+over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $X$ be a set with a map $a\mapsto \adj{a}$, $\nu\colon X\to[0,\infty)$, and $Q$ a set of
+placements $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$. For $x\in Q$ and $a\in X$ let $P_x(a)$ be a bounded operator on $\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}
+such that $\norm{P_x(a)}\le\nu(a)$ and $\adj{P_x(a)}=P_x(\adj{a})$; $P_x(a)$ commutes with $\Place{l}{v}$ \dref{tensor-place} for all bounded $v$ on $H$ and all labels
+$l$ whose place $x_l$ is not in a bin of $A$; and $P_x(a)=P_{x'}(a)$ if $x'\in Q$ has the same mask on $A$ as $x$ \dref{placement-mask}. Then there is $\Lambda\colon
+X\to\BH{D}$ such that for all $a\in X$: $\Lambda(a)$ is supported on $A$ \dref{bin-support}, $\norm{\Lambda(a)}\le\nu(a)$, $\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
+$\Lambda(a)\iota_x=\iota_xP_x(a)$ for all $x\in Q$, with the encodings $\iota_x$ \dref{word-fibre}.
+\end{statement}
+
+\begin{proof}
+Notation as in the statement. For a mask $c$ on $A$ \dref{label-mask} let $Q_c$ be the set of the $x\in Q$ whose mask on $A$ is $c$ \dref{placement-mask}. Every $x\in Q$
+lies in $Q_c$ for exactly one $c$. The set $Q$ may be empty, for instance if $g=0$ and $N\ge1$.
+
+\step{1}{1} There are a letter $j_0\in J$ and a map $c\mapsto\hat x(c)$ from the masks $c$ with $Q_c\ne\emptyset$ to $Q$ with $\hat x(c)\in Q_c$. They are fixed from now
+on, before any element of $X$ is considered.
+\pf $J\ne\emptyset$ by assumption, and one chooses an element of each nonempty $Q_c$. Neither choice refers to an element of $X$.
+
+For $a\in X$ and a mask $c$ let $T^a_c=P_{\hat x(c)}(a)$ if $Q_c\ne\emptyset$, and $T^a_c=0$ if $Q_c=\emptyset$, that is, if no placement in $Q$ has the mask $c$. This
+is a bounded operator on $\HTensorPow{H}{N}$.
+
+\step{1}{2} If $x\in Q$ has the mask $c$, then $T^a_c=P_x(a)$ for every $a\in X$.
+\pf $x\in Q_c$, so $Q_c\ne\emptyset$ and $T^a_c=P_{\hat x(c)}(a)$. The placements $x$ and $\hat x(c)$ are in $Q$ and have the same mask $c$ on $A$, so $P_{\hat
+x(c)}(a)=P_x(a)$ by the last assumption on $P$.
+
+\step{1}{3} $\norm{T^a_c}\le\nu(a)$ for all $a\in X$ and all masks $c$.
+\pf If $Q_c\ne\emptyset$, this is the assumption $\norm{P_x(a)}\le\nu(a)$ for $x=\hat x(c)\in Q$. If $Q_c=\emptyset$, the left side is $0$, and $\nu(a)\ge0$.
+
+\step{1}{4} $\adj{(T^a_c)}=T^{\adj{a}}_c$ for all $a\in X$ and all masks $c$.
+\pf If $Q_c\ne\emptyset$, both sides are formed with the same placement $\hat x(c)\in Q$, because $\hat x(c)$ does not depend on $a$ by $\langle1\rangle1$. So
+$\adj{(T^a_c)}=\adj{P_{\hat x(c)}(a)}=P_{\hat x(c)}(\adj{a})=T^{\adj{a}}_c$ by assumption. If $Q_c=\emptyset$, both sides are $0$.
+
+\step{1}{5} If $x\in Q$ has the mask $c$, then $T^a_c$ is slot local for $c$ \dref{slot-local}, for every $a\in X$.
+\pf Let $l$ be a label that $c$ shows in no bin, and let $v$ be a bounded operator on $H$. Suppose the bin of the place $x_l$ were in $A$. Then the mask $c$ of $x$ would
+give in this bin the offset of $x_l$ for the label $l$ \dref{placement-mask}, so $c$ would show $l$. Hence the place $x_l$ is not in a bin of $A$, and $P_x(a)$ commutes
+with $\Place{l}{v}$ by assumption. By $\langle1\rangle2$ $T^a_c=P_x(a)$.
+
+For $a\in X$ let $\Lambda(a)\in\BH{D}$ be the window operator of the family $(T^a_c)_c$ and the scalar $0$ with the letter $j_0$ \dref{window-operator}. It is defined
+since $n\ge1$.
+
+\step{1}{6} $\Lambda(a)$ is supported on $A$ \dref{bin-support}, for every $a\in X$.
+\pf \mref{word-fibres.support}.
+
+\step{1}{7} $\norm{\Lambda(a)}\le\nu(a)$ for every $a\in X$.
+\pf \mref{word-fibres.norm} with $M=\nu(a)$: $M\ge0$ by assumption, $\norm{T^a_c}\le M$ for all $c$ by $\langle1\rangle3$, and the scalar $0$ has absolute value $0\le M$.
+
+\step{1}{8} $\adj{\Lambda(a)}=\Lambda(\adj{a})$ for every $a\in X$.
+\pf By \mref{word-fibres.adjoint} $\adj{\Lambda(a)}$ is the window operator of the family $(\adj{(T^a_c)})_c$ and the scalar $\conj{0}=0$ with the same letter $j_0$. By
+$\langle1\rangle4$ this family is $(T^{\adj{a}}_c)_c$, whose window operator is $\Lambda(\adj{a})$.
+
+\step{1}{9} $\Lambda(a)\iota_x=\iota_xP_x(a)$ for every $a\in X$ and $x\in Q$.
+\pf Let $c$ be the mask of $x$ on $A$. By $\langle1\rangle5$ $T^a_c$ is slot local for $c$, so $\Lambda(a)\iota_x=\iota_xT^a_c$ by \mref{word-fibres.action}. By
+$\langle1\rangle2$ $T^a_c=P_x(a)$.
+
+\qedstep{1}
+\pf $\langle1\rangle6$, $\langle1\rangle7$, $\langle1\rangle8$ and $\langle1\rangle9$ are the four claims on the map $\Lambda$.
+\end{proof}
+\begin{remark}
+The assumption $\nu\ge0$ is needed only if $Q=\emptyset$; for $x\in Q$ it follows from $0\le\norm{P_x(a)}\le\nu(a)$. The assumption $J\ne\emptyset$ is used only for the
+letter $j_0$. No property of $a\mapsto \adj{a}$ is used, not even that it is an involution. Nothing is claimed about $\Lambda(a)$ on the vectors that are orthogonal to
+the ranges of all $\iota_x$, $x\in Q$, beyond the first three claims. If $X$ carries a linear structure, linearity of $\Lambda$ is not claimed.
+\end{remark}
