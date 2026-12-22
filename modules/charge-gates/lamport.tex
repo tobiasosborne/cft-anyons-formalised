@@ -1,0 +1,147 @@
+\modulehead{charge-gates}{An operator in slot 0 of the reference copies stays near cut 0 under all gates}
+\begin{statement}
+\textbf{exists.} Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}. Let $u$ be a unitary on $H$ \dref{unitary}, $k\in\NN$, $N_k$ the number of cuts
+of stage $k$ \dref{cut-count} and $\CutGates{k}{x}$ the gates \dref{cut-gates}. Then for every configuration $x$ of stage $k$ there is a unitary $P(x)$ on
+$\HTensorPow{H}{N_k}$ \dref{hilbert-tensor-power} such that $P(x)\CutGates{k}{x}=\CutGates{k}{x}\Place{0}{u}$ \dref{tensor-place}; $P(x)$ commutes with $\Place{l}{v}$ for every bounded
+$v$ on $H$ and every label $l$ with $6\cdot2^k\le l<N_k-6\cdot2^k$; and $P(x)=P(x')$ whenever $x_l=x'_l$ for all labels $l$ with $l<6\cdot2^k$ or $l\ge N_k-6\cdot2^k$.
+\end{statement}
+
+\begin{proof}
+Let $m,\xi,r,q,V,J_*,W,S$ be the data and $\Omega$ the vacuum of $A$. Labels in $\upto{n}$ are added and subtracted modulo $n$ where they index pairs. For $n\ge1$ and $t\in\NN$ let
+$\Lambda_n(t)=\{l\in\upto{n}:l<t\text{ or }l+t\ge n\}$. Let $Q$ be a bounded operator on $\HTensorPow{H}{n}$ and $X\subseteq\upto{n}$. In this proof \emph{$Q$ lives on $X$} means that $Q$
+commutes with $\Place{l}{v}$ for every $l\in\upto{n}\setminus X$ and every bounded $v$ on $H$. If $Q$ lives on $X$ and $X\subseteq X'$, then $Q$ lives on $X'$.
+
+\step{1}{1} $N_k$ is even and $N_k\ge2$ for every $k$. With $t_k=6\cdot2^k-4$ we have $t_k\in\NN$, $t_0=2$, $t_k\ge2$ and $t_{k+1}=2t_k+4$.
+\pf $N_k=2^km$, and $m\ge1$ is even \dref{moving-vacuum-data}, \dref{cut-count}. $6\cdot2^k\ge6$, and $6\cdot2^{k+1}-4=2(6\cdot2^k-4)+4$.
+
+\step{1}{2} Let $n\ge2$ be even, $t\ge1$, $i\in\upto{n}$, and suppose that $i-1$ or $i$ lies in $\Lambda_n(t)$. Then $i-1$ and $i$ both lie in $\Lambda_n(t+1)$.
+\pf If $i=0$, then $i-1$ is the label $n-1$. $0<t+1$ and $(n-1)+(t+1)\ge n$, so both lie in $\Lambda_n(t+1)$. Let $i\ge1$. The two labels are the numbers $i-1$ and $i$, which differ by one. Let
+$l$ be one of them in $\Lambda_n(t)$ and $l'$ the other. If $l<t$, then $l'<t+1$. If $l+t\ge n$, then $l'+(t+1)\ge n$.
+
+\step{1}{3} Let $n\in\NN$, $i\ne j$ in $\upto{n}$ and $Q$ a unitary on $\HTensorPow{H}{n}$ that commutes with $\Place{i}{v}$ and with $\Place{j}{v}$ for every bounded $v$ on $H$. Then $Q$ commutes
+with $\PairPlace{i}{j}{T}$ \dref{tensor-pair-place} for every bounded $T$ on $\HTensor{H}{H}$.
+\pf $\varphi(T)=Q\,\PairPlace{i}{j}{T}\,\adj{Q}$ is a unital $*$-homomorphism, as $Q$ is unitary, and normal, as $T\mapsto\PairPlace{i}{j}{T}$ is normal and multiplication by the fixed operators $Q$ and
+$\adj{Q}$ is continuous for pointwise convergence. For bounded $a,b$ on $H$,
+$\varphi(a\otimes b)=Q\Place{i}{a}\Place{j}{b}\adj{Q}=\Place{i}{a}\Place{j}{b}$. By \dref{tensor-pair-place} these properties determine the homomorphism, so
+$\varphi(T)=\PairPlace{i}{j}{T}$ for all $T$.
+
+\step{1}{4} Let $n\in\NN$, $D$ a finite set, and for $d\in D$ let $i_d\ne j_d$ in $\upto{n}$ and $T(d)$ be a unitary on $\HTensor{H}{H}$, such that the sets $\{i_d,j_d\}$ are pairwise
+disjoint. Let $G$ be the product of the $\PairPlace{i_d}{j_d}{T(d)}$, $d\in D$, in some order. Let $Q$ be a unitary on $\HTensorPow{H}{n}$ that lives on $X$, and
+$E=\{d\in D:\{i_d,j_d\}\cap X\ne\emptyset\}$. Then $G$ and $GQ\adj{G}$ are unitaries, $GQ\adj{G}=G_EQ\adj{G_E}$, where $G_E$ is the product over $d\in E$ in the same order, and $GQ\adj{G}$ lives on
+$X\cup\bigcup_{d\in E}\{i_d,j_d\}$.
+
+\step{2}{1} The factors $\PairPlace{i_d}{j_d}{T(d)}$ are unitaries and commute with one another. So $G=G_EG'$ with the product $G'$ over $d\in D\setminus E$, and $G$, $G_E$, $G'$ are unitaries.
+\pf $T\mapsto\PairPlace{i_d}{j_d}{T}$ is a unital $*$-homomorphism \dref{tensor-pair-place}, so it maps unitaries to unitaries. The factors commute by \mref{tensor-slot-extension.commute_pairs}.
+
+\step{2}{2} $Q$ commutes with $G'$.
+\pf For $d\in D\setminus E$ neither $i_d$ nor $j_d$ lies in $X$. As $Q$ lives on $X$, $\langle1\rangle3$ applies to $i_d,j_d$, and $Q$ commutes with $\PairPlace{i_d}{j_d}{T(d)}$.
+
+\step{2}{3} $GQ\adj{G}=G_EQ\adj{G_E}$.
+\pf $G_EG'Q\adj{G'}\adj{G_E}=G_EQG'\adj{G'}\adj{G_E}$ by $\langle2\rangle1$ and $\langle2\rangle2$, and $G'\adj{G'}=\one$.
+
+\step{2}{4} Let $l\in\upto{n}$ lie neither in $X$ nor in $\{i_d,j_d\}$ for any $d\in E$, and $v$ be bounded on $H$. Then $\Place{l}{v}$ commutes with $GQ\adj{G}$.
+\pf $\Place{l}{v}$ commutes with $Q$, as $Q$ lives on $X$, and with the factors of $G_E$ by \mref{tensor-slot-extension.commute_place}, hence with $G_E$. As $G_E$ is unitary, it commutes with
+$\adj{G_E}$ as well. Use $\langle2\rangle3$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{5} Let $n\ge2$ be even, $p\in\{0,1\}$, $s\ge1$, $Q$ a unitary on $\HTensorPow{H}{n}$ that lives on $\Lambda_n(s)$, and $V_i,V'_i,U_i,U'_i\colon H\to\HTensor{H}{H}$ unitaries for
+$i\in\upto{n}$. Let $G_p(V)$ be the product of the gates $\PairPlace{i-1}{i}{\TransGate{V_i}{V'_i}}$ \dref{transition-gate} over the $i\in\upto{n}$ of parity $p$ in increasing order, and $G_p(U)$ the
+same for $U,U'$. Then $G_p(V)Q\adj{G_p(V)}$ is a unitary that lives on $\Lambda_n(s+1)$. If $V_i=U_i$ and $V'_i=U'_i$ for all $i\in\Lambda_n(s+1)$, it is equal to $G_p(U)Q\adj{G_p(U)}$.
+\pf As $n$ is even, $i\mapsto i-1$ changes the parity of a label of $\upto{n}$, also at $i=0$. So for different $i,j$ of parity $p$ the pairs $\{i-1,i\}$ and $\{j-1,j\}$ are disjoint, and
+$i-1\ne i$. This is $\langle1\rangle4$ for $D$ the labels of parity $p$, and $E$ the set of those $i$ for which $\{i-1,i\}$ meets $\Lambda_n(s)$. By $\langle1\rangle2$ $i-1$ and $i$ lie in
+$\Lambda_n(s+1)$ for $i\in E$, and $\Lambda_n(s)\subseteq\Lambda_n(s+1)$. This gives the first claim. For the second, $E$ is the same for both products, and $\TransGate{V_i}{V'_i}=\TransGate{U_i}{U'_i}$ for
+$i\in E$. So the two products over $E$ are equal, and $\langle1\rangle4$ gives the equality.
+
+\step{1}{6} Let $n\ge2$ be even, $t\ge1$, $Q$ a unitary on $\HTensorPow{H}{n}$ that lives on $\Lambda_n(t)$, and $V_i,V'_i,U_i,U'_i\colon H\to\HTensor{H}{H}$ unitaries for $i\in\upto{n}$. Then
+$\CutMoves{V}{V'}\,Q\,\adj{\CutMoves{V}{V'}}$ \dref{cut-moves} is a unitary that lives on $\Lambda_n(t+2)$. If $V_i=U_i$ and $V'_i=U'_i$ for all $i\in\Lambda_n(t+2)$, it is equal to
+$\CutMoves{U}{U'}\,Q\,\adj{\CutMoves{U}{U'}}$.
+\pf By \dref{cut-moves} $\CutMoves{V}{V'}=G_1(V)G_0(V)$ with the products of $\langle1\rangle5$, since the gates of the even $i$ act first. By $\langle1\rangle5$ with $p=0$ and $s=t$,
+$Q'=G_0(V)Q\adj{G_0(V)}$ is a unitary that lives on $\Lambda_n(t+1)$, and under the condition of the second claim it is $G_0(U)Q\adj{G_0(U)}$, because $\Lambda_n(t+1)\subseteq\Lambda_n(t+2)$. Apply
+$\langle1\rangle5$ to $Q'$ with $p=1$ and $s=t+1$.
+
+\step{1}{7} For $k\in\NN$ let $C_k$ be the following claim: there are unitaries $P_k(x)$ on $\HTensorPow{H}{N_k}$, one for every configuration $x\colon\upto{N_k}\to\Circ$, such that (a)
+$P_k(x)\CutGates{k}{x}=\CutGates{k}{x}\Place{0}{u}$; (b) $P_k(x)$ lives on $\Lambda_{N_k}(t_k)$; (c) $P_k(x)=P_k(x')$ if $x_l=x'_l$ for all $l\in\Lambda_{N_k}(t_k)$. Then $C_0$ holds.
+
+\step{2}{1} $\CutGates{0}{x}=\OpPow{R(x_0)}{m}\,\CutMoves{V}{V'}$ with $V'_i=W_{0,x_i-x_0}$ is a unitary on $\HTensorPow{H}{m}$. Let $P_0(x)=\CutGates{0}{x}\,\Place{0}{u}\,\adj{\CutGates{0}{x}}$. It is a
+unitary, and (a) holds.
+\pf The formula is \dref{cut-gates}. $\CutMoves{V}{V'}$ is unitary \dref{cut-moves}, and $\OpPow{R(x_0)}{m}$ is a product of the unitaries $\Place{i}{R(x_0)}$ \dref{operator-tensor-power},
+\dref{circle-rotation}. $\Place{0}{u}$ is unitary by \dref{tensor-place}. Now $P_0(x)\CutGates{0}{x}=\CutGates{0}{x}\Place{0}{u}$ because $\adj{\CutGates{0}{x}}\CutGates{0}{x}=\one$.
+
+\step{2}{2} Let $Q_0(x)=G_0\Place{0}{u}\adj{G_0}$, where $G_0$ is the product of the gates of $\CutMoves{V}{V'}$ with even $i$. It is a unitary that lives on $\Lambda_m(1)$, and it is the same for all $x$.
+\pf $\Place{0}{u}$ lives on $\{0\}$, since operators placed on different factors commute \dref{tensor-place}. The pairs $\{i-1,i\}$ with even $i$ are disjoint, as $m$ is even. The one with $i=0$
+contains $0$, so it is the only one that meets $\{0\}$. By $\langle1\rangle4$ $Q_0(x)$ lives on $\{0,m-1\}=\Lambda_m(1)$ and is the conjugate of $\Place{0}{u}$ by the gate with $i=0$. This gate is given by
+$V_0$ and $V'_0=W_{0,x_0-x_0}=W_{0,0}$.
+
+\step{2}{3} $Q_1(x)=\CutMoves{V}{V'}\Place{0}{u}\adj{\CutMoves{V}{V'}}$ is a unitary that lives on $\Lambda_m(2)$, and $Q_1(x)=Q_1(x')$ if $x_l=x'_l$ for all $l\in\Lambda_m(2)$.
+\pf $Q_1(x)=G_1Q_0(x)\adj{G_1}$ with the product $G_1$ of the gates with odd $i$ \dref{cut-moves}. Apply $\langle1\rangle5$ with $p=1$, $s=1$ and $Q=Q_0(x)$, which is $Q_0(x')$ by
+$\langle2\rangle2$. If $x_l=x'_l$ for $l\in\Lambda_m(2)$, then $x_i-x_0=x'_i-x'_0$ for $i\in\Lambda_m(2)$, as $0\in\Lambda_m(2)$. So the unitaries $W_{0,x_i-x_0}$ and $W_{0,x'_i-x'_0}$ are equal for these $i$.
+
+\step{2}{4} $P_0(x)=\OpPow{R(x_0)}{m}\,Q_1(x)\,\adj{(\OpPow{R(x_0)}{m})}$ lives on $\Lambda_m(2)$.
+\pf Let $T=\OpPow{R(x_0)}{m}$, $w=R(x_0)$, $l\in\upto{m}\setminus\Lambda_m(2)$ and $v$ bounded on $H$. By \dref{operator-tensor-power} and \dref{tensor-place} $T\Place{l}{\adj{w}vw}\adj{T}=\Place{l}{v}$, since
+the factors $\Place{i}{w}$ with $i\ne l$ commute with $\Place{l}{\adj{w}vw}$. By $\langle2\rangle3$ $Q_1(x)$ commutes with $\Place{l}{\adj{w}vw}$, so $TQ_1(x)\adj{T}$ commutes with $\Place{l}{v}$.
+
+\qedstep{2}
+\pf $N_0=m$ and $t_0=2$ by $\langle1\rangle1$. (a) is $\langle2\rangle1$ and (b) is $\langle2\rangle4$. For (c) let $x_l=x'_l$ for $l\in\Lambda_m(2)$. Then $x_0=x'_0$, and $Q_1(x)=Q_1(x')$ by
+$\langle2\rangle3$, so $P_0(x)=P_0(x')$.
+
+\step{1}{8} Let $n\in\NN$, $e\colon\upto{n}\to\upto{2n}$, $e(i)=2i$ \dref{even-label}, and $Q$ a unitary on $\HTensorPow{H}{n}$ that lives on $Y\subseteq\upto{n}$. Then $\SlotExt{e}{Q}$
+\dref{tensor-slot-extension} is a unitary that lives on $e(Y)$.
+
+\step{2}{1} $\SlotExt{e}{Q}$ is a unitary and commutes with $\Place{2i}{v}$ for $i\in\upto{n}\setminus Y$ and bounded $v$.
+\pf $T\mapsto\SlotExt{e}{T}$ is a unital $*$-homomorphism, and $\Place{2i}{v}=\SlotExt{e}{\Place{i}{v}}$ \dref{tensor-slot-extension}. $Q$ commutes with $\Place{i}{v}$.
+
+\step{2}{2} Let $j\in\upto{2n}$ be odd and $w$ a unitary on $H$. Then $\SlotExt{e}{Q}$ commutes with $\Place{j}{w}$.
+\pf $\varphi(T)=\Place{j}{w}\,\SlotExt{e}{T}\,\adj{\Place{j}{w}}$ is a unital $*$-homomorphism, as $\Place{j}{w}$ is unitary. For $i\in\upto{n}$ and bounded $a$, $\varphi(\Place{i}{a})=\Place{j}{w}\Place{2i}{a}\adj{\Place{j}{w}}
+=\Place{2i}{a}$, because $j\ne2i$. By \mref{tensor-slot-extension.unique} $\varphi(T)=\SlotExt{e}{T}$ for all $T$. Take $T=Q$.
+
+\step{2}{3} Let $j\in\upto{2n}$ be odd and $v$ bounded on $H$. Then $\SlotExt{e}{Q}$ commutes with $\Place{j}{v}$.
+\pf $v$ is a linear combination of four unitaries: $v=v_1+\ii v_2$ with self-adjoint $v_1,v_2$, and a self-adjoint $a$ with $\norm{a}\le1$ is $(w+\adj{w})/2$ with the unitary
+$w=a+\ii\sqrt{\one-a^2}$. $v\mapsto\Place{j}{v}$ is linear. Use $\langle2\rangle2$.
+
+\qedstep{2}
+\pf A label of $\upto{2n}$ outside $e(Y)$ is odd or is $2i$ with $i\in\upto{n}\setminus Y$. Use $\langle2\rangle1$ and $\langle2\rangle3$.
+
+\step{1}{9} If $C_k$ holds, then $C_{k+1}$ holds.
+
+\step{2}{1} Fix $P_k$ as in $C_k$. For a configuration $z$ of stage $k+1$ let $x_i=z_{2i}$ and $y_i=z_{2i+1}$ for $i\in\upto{N_k}$ \dref{even-label}, \dref{odd-label},
+$M(z)=\CutMoves{W'}{W''}$ with $W'_i=W_{k,x_i}$ and $W''_i=W_{k+1,x_i}$, $B(z)=\CutInserts{S'}{V'}$ \dref{cut-inserts} with $S'_i=S_{y_i}$ and $V'_i=W_{k+1,y_i}$, $e(i)=2i$, and
+$Q(z)=M(z)P_k(x)\adj{M(z)}$. Then $M(z)$, $B(z)$ and $Q(z)$ are unitaries, and $\CutGates{k+1}{z}=B(z)\,\SlotFill{e}{\Omega}\,M(z)\,\CutGates{k}{x}$ \dref{tensor-slot-filling}.
+\pf \dref{cut-moves}, \dref{cut-inserts} and \dref{cut-gates}.
+
+\step{2}{2} Let $P_{k+1}(z)=B(z)\,\SlotExt{e}{Q(z)}\,\adj{B(z)}$. It is a unitary on $\HTensorPow{H}{N_{k+1}}$, and $P_{k+1}(z)\CutGates{k+1}{z}=\CutGates{k+1}{z}\Place{0}{u}$.
+\pf $N_{k+1}=2N_k$, and $\SlotExt{e}{Q(z)}$ is unitary by \dref{tensor-slot-extension}. By $\langle2\rangle1$, $\adj{B(z)}B(z)=\one$ and
+\mref{tensor-slot-extension.fill}, which applies as $\Omega$ is a unit vector, $P_{k+1}(z)\CutGates{k+1}{z}=B(z)\SlotExt{e}{Q(z)}\SlotFill{e}{\Omega}M(z)\CutGates{k}{x}
+=B(z)\SlotFill{e}{\Omega}Q(z)M(z)\CutGates{k}{x}$. As $\adj{M(z)}M(z)=\one$ and by (a) of $C_k$, $Q(z)M(z)\CutGates{k}{x}=M(z)P_k(x)\CutGates{k}{x}=M(z)\CutGates{k}{x}\Place{0}{u}$.
+
+\step{2}{3} Let $Y=\Lambda_{N_k}(t_k+2)$. If $i\in Y$, then $2i$ and $2i+1$ lie in $\Lambda_{N_{k+1}}(t_{k+1})$.
+\pf By $\langle1\rangle1$ $t_{k+1}=2(t_k+2)$. If $i<t_k+2$, then $2i<2i+1<2(t_k+2)$. If $i+(t_k+2)\ge N_k$, then $2i+1+t_{k+1}>2i+t_{k+1}\ge2N_k=N_{k+1}$.
+
+\step{2}{4} $Q(z)$ lives on $Y$, and $Q(z)=Q(z')$ if $z_l=z'_l$ for all $l\in\Lambda_{N_{k+1}}(t_{k+1})$.
+\pf By (b) $P_k(x)$ lives on $\Lambda_{N_k}(t_k)$, and $t_k\ge1$ and $N_k\ge2$ is even by $\langle1\rangle1$. So $\langle1\rangle6$ with $n=N_k$ and $t=t_k$ gives the first claim. For the second let $x'_i=z'_{2i}$. By
+$\langle2\rangle3$ $x_i=x'_i$ for $i\in Y$, in particular for $i\in\Lambda_{N_k}(t_k)$, so $P_k(x)=P_k(x')$ by (c). For $i\in Y$ the unitaries $W_{k,x_i},W_{k+1,x_i}$ are those of $x'$, so the second claim
+of $\langle1\rangle6$ applies.
+
+\step{2}{5} $P_{k+1}(z)$ lives on $\Lambda_{N_{k+1}}(t_{k+1})$, and $P_{k+1}(z)=P_{k+1}(z')$ if $z_l=z'_l$ for all $l\in\Lambda_{N_{k+1}}(t_{k+1})$.
+\pf By $\langle1\rangle8$ and $\langle2\rangle4$ $\SlotExt{e}{Q(z)}$ is a unitary that lives on $e(Y)=\{2i:i\in Y\}$. By \dref{cut-inserts} $B(z)$ is the product of the
+$\PairPlace{2i}{2i+1}{\TransGate{S_{y_i}}{W_{k+1,y_i}}}$, $i\in\upto{N_k}$, and the sets $\{2i,2i+1\}$ are pairwise disjoint. Such a set meets $e(Y)$ exactly if $i\in Y$. So by $\langle1\rangle4$ $P_{k+1}(z)$ lives on
+$e(Y)\cup\{2i,2i+1:i\in Y\}$, which lies in $\Lambda_{N_{k+1}}(t_{k+1})$ by $\langle2\rangle3$, and it is the conjugate of $\SlotExt{e}{Q(z)}$ by the product of the gates with $i\in Y$. Let $z$ and $z'$
+agree on $\Lambda_{N_{k+1}}(t_{k+1})$. Then $Q(z)=Q(z')$ by $\langle2\rangle4$, and $z_{2i+1}=z'_{2i+1}$ for $i\in Y$ by $\langle2\rangle3$, so the gates with $i\in Y$ are the same.
+
+\qedstep{2}
+\pf (a) is $\langle2\rangle2$, and (b) and (c) are $\langle2\rangle5$.
+
+\step{1}{10} $\Lambda_{N_k}(t_k)\subseteq\{l\in\upto{N_k}:l<6\cdot2^k\text{ or }l\ge N_k-6\cdot2^k\}$.
+\pf $t_k\le6\cdot2^k$ by definition. If $l+t_k\ge N_k$, then $l\ge N_k-6\cdot2^k$.
+
+\qedstep{1}
+\pf By $\langle1\rangle7$, $\langle1\rangle9$ and induction $C_k$ holds for all $k$. Let $P=P_k$. The first property is (a). A label $l$ with $6\cdot2^k\le l<N_k-6\cdot2^k$ is not in
+$\Lambda_{N_k}(t_k)$ by $\langle1\rangle10$, so (b) gives the second. If $x$ and $x'$ agree on the labels $l$ with $l<6\cdot2^k$ or $l\ge N_k-6\cdot2^k$, they agree on $\Lambda_{N_k}(t_k)$ by
+$\langle1\rangle10$, and (c) gives the third.
+\end{proof}
+
+\begin{remark}
+If $N_k\le12\cdot2^k$, that is $m\le12$, no label satisfies $6\cdot2^k\le l<N_k-6\cdot2^k$, and the second property is empty. The third then says only that $P$ is a function of $x$. No property of the
+net is used.
+\end{remark}
