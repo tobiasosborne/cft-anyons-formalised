@@ -1,0 +1,57 @@
+Throughout, $N\subseteq M$ are von Neumann algebras on a complex Hilbert space $H$ (\dref{von-neumann-algebra}) and $E$ is a normal conditional expectation of $M$ onto $N$ (\dref{normal-expectation}).
+Since $E$ carries meaning on $M$ only, we note each time that its argument lies in $M$; this is so because $N\subseteq M$ and $M$ is a unital algebra closed under adjoints.
+
+\paragraph{Rules.} Taking one of the two factors in $E(bxc)=bE(x)c$ to be $\one$ gives $E(xb)=E(x)b$ and $E(bx)=bE(x)$ for $x\in M$, $b\in N$. $E(\one)=\one$, and $E$ is monotone on $M$ because it is additive and positive.
+Let $x\in M$ and $b=E(x)$. Then
+$$0\le E(\adj{(x-b)}(x-b))=E(\adj xx)-E(\adj x)b-\adj bE(x)+\adj bb=E(\adj xx)-\adj bb,$$
+so $\adj{E(x)}E(x)\le E(\adj xx)$, the Schwarz inequality. As $\adj xx\le\norm x^2\one$, it follows that $\adj{E(x)}E(x)\le\norm x^2\one$, that is $\norm{E(x)}\le\norm x$.
+
+\paragraph{Existence: the idea.} Let $H$ be separable, $c>0$ with $c\,x\le E(x)$ for $x\ge0$ in $M$, and $s_n\in N$ isometries with orthogonal ranges. Regard $E(\adj xy)$ as an $N$-valued inner product on $M$. We build one element $t\in M$ such that
+$E(\adj tt)$ is injective and such that $0$ is the only $z\in M$ with $E(\adj tz)=0$. The polar part $m$ of $t$ for this inner product is then the basis. The bound gives $c\,\adj tt\le E(\adj tt)$ for $t\in M$, that is
+$$c\,\norm{t\xi}^2\le\ip\xi{E(\adj tt)\xi}\qquad(\xi\in H).\eqno(1)$$
+In particular $E(\adj tt)=0$ forces $t=0$.
+
+\paragraph{A dense sequence.} There are $x_0,x_1,\dots$ in the unit ball $B$ of $M$ such that every $x\in B$ is the strong limit of a sequence taken from them. Indeed let $(\xi_p)$ be dense in $H$. The map $x\mapsto(x\xi_p)_p$ sends $B$ into $H^{\NN}$, which is
+second countable. So its image has a countable dense subset, and we choose the $x_i$ over it. For $x\in B$ this gives $x_{i(l)}\xi_p\to x\xi_p$ for every $p$, and then $x_{i(l)}\xi\to x\xi$ for every $\xi$, since
+$\norm{x_{i(l)}\xi-x\xi}\le2\norm{\xi-\xi_p}+\norm{x_{i(l)}\xi_p-x\xi_p}$.
+
+Let $d_i=x_i-E(x_i)$. Then $d_i\in M$, $\norm{d_i}\le2$ and $E(d_i)=0$. Let $(y_n)$ be a sequence that takes each value $d_i$ for infinitely many $n$, and no other values.
+
+\paragraph{The element $t$.} The series $u=\sum_n2^{-n}y_n\adj{s_n}$ converges in norm, so $u\in M$, and $us_n=2^{-n}y_n$. If $z\in M$ satisfies $E(\adj{y_n}z)=0$ for all $n$, then $E(\adj uz)=0$: for the partial sums $u_K$ we have
+$E(\adj{u_K}z)=\sum_{n<K}2^{-n}s_nE(\adj{y_n}z)=0$, and $E$ is a contraction. For $z=\one$ this gives $E(u)=0$.
+
+The series $S=\sum_n4^{-n}s_n\adj{s_n}$ also converges in norm. So $S\in N$, $\adj S=S$ and $Ss_n=4^{-n}s_n$. Let $g$ be the orthogonal projection onto $\ker S$. Every $a\in\cmt N$ and its adjoint commute with $S$ and leave $\ker S$ invariant, so $a$ commutes with $g$, and
+$g\in\cmt{(\cmt N)}=N$. We have $Sg=0$, so $gS=0$ and $gs_n=4^ngSs_n=0$. Let $D=S+g$. Then $D\in N$, $\adj D=D$ and $Ds_n=4^{-n}s_n$. Moreover $D$ is injective: if $D\xi=0$, then $g\xi=gD\xi=0$, hence $S\xi=0$, and so $\xi=g\xi=0$.
+
+Let $t=u+D\in M$. Then $E(t)=D$ and
+$$ts_n=2^{-n}y_n+4^{-n}s_n\qquad(n\in\NN).\eqno(2)$$
+
+\paragraph{The polar part.} Let $h$ be the positive square root of $E(\adj tt)$. It is a continuous function of $E(\adj tt)\in N$, so it commutes with $\cmt N$ and lies in $N$. It is injective, because $h\xi=0$ gives $E(\adj tt)\xi=0$ and then
+$\norm{D\xi}^2=\norm{E(t)\xi}^2\le\ip\xi{E(\adj tt)\xi}=0$ by the Schwarz inequality. So its range is dense. By (1) $\norm{t\xi}\le c^{-1/2}\norm{h\xi}$ for every $\xi$. Hence $h\xi\mapsto t\xi$ extends to a bounded operator $m$ on $H$, and $mh=t$.
+For $a\in\cmt M$ we have $mah=mha=ta=at=amh$, so $ma=am$ by density, and $m\in M$. Next
+$$hE(\adj mm)h=E(\adj{(mh)}mh)=E(\adj tt)=h^2,$$
+so $h(E(\adj mm)-\one)h=0$. As $h$ is injective with dense range, $E(\adj mm)=\one$.
+
+\paragraph{Reconstruction.} Let $x\in M$ and $z=x-mE(\adj mx)$. We show $z=0$. First $E(\adj mz)=E(\adj mx)-E(\adj mm)E(\adj mx)=0$, so $E(\adj tz)=E(h\adj mz)=hE(\adj mz)=0$. By (2)
+$$0=\adj{s_n}E(\adj tz)=E(\adj{(ts_n)}z)=2^{-n}E(\adj{y_n}z)+4^{-n}\adj{s_n}E(z),$$
+so $\norm{E(\adj{y_n}z)}\le2^{-n}\norm{E(z)}$. Each $d_i$ equals $y_n$ for arbitrarily large $n$, so $E(\adj{d_i}z)=0$ for every $i$. Hence $E(\adj uz)=0$, and $0=E(\adj tz)=E(\adj uz)+DE(z)=DE(z)$. As $D$ is injective, $E(z)=0$. Therefore
+$E(\adj{x_i}z)=E(\adj{d_i}z)+\adj{E(x_i)}E(z)=0$, and taking adjoints $E(\adj zx_i)=0$ for every $i$.
+
+Let $\lambda=(1+\norm z)^{-1}$. Then $\norm{\lambda z}\le1$, and there is a sequence with $x_{i(l)}\to\lambda z$ strongly. The operators $\adj zx_{i(l)}$ lie in $M$, are bounded in norm by $\norm z$ and converge strongly to $\lambda\adj zz$, whose norm is at most $\norm z$. As $E$ is
+normal (\dref{normal-map}), $E(\lambda\adj zz)$ is the strong limit of $E(\adj zx_{i(l)})=0$. So $E(\adj zz)=0$ and $z=0$ by (1). This shows that $m$ is a one-element basis (\dref{one-element-basis}).
+
+\paragraph{Consequences of a basis.} Now let $m$ be any one-element basis for $E$, without a bound and without separability. Then $E$ is still faithful: if $x\in M$ and $E(\adj xx)=0$, then for $b=E(\adj mx)$ the Schwarz inequality and
+$\adj xm\adj mx\le\norm m^2\adj xx$ give $\adj bb\le E(\adj xm\adj mx)\le\norm m^2E(\adj xx)=0$, so $b=0$ and $x=mb=0$.
+
+\emph{Uniqueness.} Suppose that only the multiples of $\one$ in $M$ commute with $N$, and let $F$ be another normal conditional expectation onto $N$. Let $f=F(m)\adj m\in M$. For $x\in M$ we have $x=mE(\adj mx)$, so
+$$F(x)=F(m)E(\adj mx)=E(F(m)\adj mx)=E(fx).$$
+Let $b\in N$ and $q=fb-bf$. Then $E(qx)=F(bx)-bF(x)=0$ for every $x\in M$. With $x=\adj q$ faithfulness gives $\adj q=0$. So $f$ commutes with $N$, and $f=\zeta\one$ for some $\zeta\in\CC$. Then $f=E(f)=F(\one)=\one$, and $F=E$ on $M$.
+
+\emph{The canonical map.} Let $\gamma(a)=E(\adj mam)\in N$ for $a\in M$. It is linear and preserves adjoints because $E$ does, and $\gamma(\one)=\one$. Reconstruction of $am$ gives $m\gamma(a)=am$. So for $a,b\in M$
+$$\gamma(a)\gamma(b)=E(\adj mam\,\gamma(b))=E(\adj mabm)=\gamma(ab).$$
+The map $X\mapsto\adj mXm$ is strongly continuous and sends the operators of $M$ of norm at most $r$ to operators of $M$ of norm at most $\norm m^2r$. There $E$ is strongly continuous, so $\gamma$ is normal.
+
+\emph{The isometry.} Let $w=E(\adj m)\in N$. Reconstruction of $\one$ gives $mw=\one$. So $\adj ww=E(m)w=E(mw)=\one$ (\dref{isometry}), and for $b\in N$ $\gamma(b)w=E(\adj mbmw)=E(\adj mb)=wb$.
+
+\emph{Change of basis.} Let $m_2$ be another one-element basis and $v=E(\adj mm_2)\in N$. Then $\adj v=E(\adj{m_2}m)$, and reconstruction with each basis gives $mv=m_2$ and $m_2\adj v=m$. So $\adj vv=E(\adj{m_2}mv)=E(\adj{m_2}m_2)=\one$ and
+$v\adj v=E(\adj mm_2\adj v)=E(\adj mm)=\one$. Thus $v$ is unitary (\dref{unitary}) and $m_2=mv$.
