@@ -1,0 +1,131 @@
+id = "implementer-continuity"
+title = "Implementers are even or odd, and depend continuously on the map up to phases"
+kind = "proposition"
+strand = "fermion"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.ImplementerContinuity"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. Part of M3 of the proposal, split off. All statements follow from shale-stinespring.overlap and the parity. even_or_odd: an implementer maps the even part onto the even part, or into its orthogonal
+complement. In the first case it restricts to a unitary V of the even parts. small: it is even if the square sum of the defect is below 4, for then the vacua overlap. continuous is what
+circle-net-projective-continuity asks. In connected the defect of R_{s₀}^{-1}R_s has to tend to zero at every s₀, and one implementer has to be even by small; X is any preconnected space, for the application an interval that joins
+a diffeomorphism to the identity.'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "module"
+name = "exists_implementer"
+ref = "shale-stinespring.exists"
+type = '''the implementer exists if the defect is square summable'''
+
+[[input]]
+kind = "module"
+name = "implements_unique"
+ref = "shale-stinespring.unique"
+type = '''two implementers of R differ by a phase'''
+
+[[input]]
+kind = "module"
+name = "overlap"
+ref = "shale-stinespring.overlap"
+type = '''1 − |⟪Ω₂,UΩ⟫|² ≤ ¼ Σ‖R e_i + i R(i e_i)‖²'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''∃ P, P† = P ∧ P² = 1 ∧ P Ω = Ω ∧ P c(f) = −c(f) P'''
+
+[[input]]
+kind = "module"
+name = "mem_range_iff"
+ref = "fock-representation-rules.parity"
+type = '''x ∈ range j ↔ P x = x; x ⟂ range j ↔ P x = −x'''
+
+[[input]]
+kind = "module"
+name = "eq_smul_one"
+ref = "fock-representation-rules.irreducible"
+type = '''T commutes with every c(f) → T = z 1'''
+
+[[output]]
+name = "even_or_odd"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    {R : h ≃ₗᵢ[ℝ] h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x)) :
+    (∃ V : H ≃ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)) ∨ ∀ x y, inner ℂ (j₂ y) (U (j x)) = 0'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $j\colon H\to F$ and $j_2\colon H_2\to F_2$ be even parts of them \dref{fock-even-part}. Let $R$ be a real-linear isometry of $h$ onto $h_2$ and $U$ a complex-linear isometry of $F$ onto $F_2$ with $Uc(f)=c_2(Rf)U$ for every $f\in h$. Then either there is a complex-linear isometry $V$ of $H$ onto $H_2$ with $j_2V=Uj$, or $Ujx$ is orthogonal to the range of $j_2$ for every $x\in H$.'''
+lean = "CftAnyons.IsFockRep.even_or_odd"
+
+[[output]]
+name = "small"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    {R : h ≃ₗᵢ[ℝ] h₂} {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 < 4)
+    (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x)) :
+    ∃ V : H ≃ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $j\colon H\to F$ and $j_2\colon H_2\to F_2$ be even parts of them \dref{fock-even-part}. Let $R$ and $U$ be as in \texttt{even\_or\_odd}, and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<4$. Then there is a complex-linear isometry $V$ of $H$ onto $H_2$ with $j_2V=Uj$.'''
+lean = "CftAnyons.IsFockRep.even_of_tsum_lt"
+
+[[output]]
+name = "continuous"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {X : Type*} [TopologicalSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂) (U : X → F ≃ₗᵢ[ℂ] F₂)
+    (hU : ∀ s f x, U s (c f x) = c₂ (R s f) (U s x)) (s₀ : X)
+    (hR : ∀ f, ContinuousAt (fun s ↦ R s f) s₀) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hd : Tendsto (fun s ↦ ∑' i, ‖(R s₀).symm (R s (e i)) +
+      Complex.I • (R s₀).symm (R s (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    (ξ : F) (η : F₂) : ContinuousAt (fun s ↦ ‖inner ℂ η (U s ξ)‖) s₀'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $X$ be a topological space, and for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$ and $U_s$ a complex-linear isometry of $F$ onto $F_2$ with $U_sc(f)=c_2(R_sf)U_s$ for every $f\in h$. Let $s_0\in X$, let $s\mapsto R_sf$ be continuous at $s_0$ for every $f\in h$, and let $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ as $s\to s_0$, where $S=R_{s_0}^{-1}R_s$ and $(e_i)_{i\in\iota}$ is a Hilbert basis of $h$. Then $s\mapsto\abs{\ip{\eta}{U_s\xi}}$ is continuous at $s_0$ for all $\xi\in F$, $\eta\in F_2$.'''
+lean = "CftAnyons.IsFockRep.continuousAt_norm_inner"
+
+[[output]]
+name = "connected"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    {X : Type*} [TopologicalSpace X] [PreconnectedSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂)
+    {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hd : ∀ s₀, Tendsto (fun s ↦ ∑' i, ‖(R s₀).symm (R s (e i)) +
+      Complex.I • (R s₀).symm (R s (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    {s₁ : X} (h₁ : ∑' i, ‖R s₁ (e i) + Complex.I • R s₁ (Complex.I • e i)‖ₑ ^ 2 < 4)
+    (s : X) (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R s f) (U x)) :
+    ∃ V : H ≃ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $j\colon H\to F$ and $j_2\colon H_2\to F_2$ be even parts of them \dref{fock-even-part}. Let $X$ be a preconnected topological space, for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$, and $(e_i)_{i\in\iota}$ a Hilbert basis of $h$. Suppose that for every $s_0\in X$, with $S=R_{s_0}^{-1}R_s$, $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ as $s\to s_0$, and that $\sum_i\norm{R_{s_1}e_i+\ii R_{s_1}(\ii e_i)}^2<4$ for one $s_1\in X$. If $s\in X$ and $U$ is a complex-linear isometry of $F$ onto $F_2$ with $Uc(f)=c_2(R_sf)U$ for every $f\in h$, then there is a complex-linear isometry $V$ of $H$ onto $H_2$ with $j_2V=Uj$.'''
+lean = "CftAnyons.IsFockRep.even_of_preconnected"

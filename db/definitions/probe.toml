@@ -1,0 +1,80 @@
+# The probe that tests which puncture is present (goal L68, tranche G). Orchestrator: site. Design: briefs/l68.md §2.5, scratch/averaging/Statement.lean.
+
+[[definition]]
+id = "dimension-weighted-probe"
+term = "dimension-weighted probe"
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $c$ an object with a solution of the conjugate equations for $c$ and $c'$, and $\kappa\in\End{c}$. Then $\kappa$ is a dimension-weighted probe if there are $n\in\NN$, simple objects $S_1,\dots,S_n$, pairwise not isomorphic, such that every simple object is isomorphic to one of them, and $v_i\colon S_i\to c$ with $\adj{v_i}v_i=\one$, $\adj{v_j}v_i=0$ for $i\ne j$, $\sum_iv_i\adj{v_i}=\one_c$ and
+\[\kappa=\sum_i\Bigl(d_i\Big/\sum_jd_j^2\Bigr)^{1/2}p_i,\qquad p_i=v_i\adj{v_i},\qquad d_i=\ip{p_i}{p_i},\]
+where $\ip{\cdot}{\cdot}$ is the trace form of the solution (\dref{trace-form}). So $c$ is the orthogonal sum of all simple objects, each once.'''
+notes = '''For a standard solution d_i is the dimension of S_i, since the trace is cyclic, so κ = Σ_s (√d_s/D) p_s with D² = Σ_s d_s². The number d_i is written with the given solution, so no solutions for the S_i are part of the data. κ is self-adjoint and the trace of κ² is Σ d_i²/D² = 1. n ≥ 1, since the unit object is simple, so the sum in the denominator is positive. Example: centre-averaging.exists gives one in every unitary fusion category; for the finite-dimensional Hilbert spaces c = ℂ and κ = 1. Non-example: κ = 1 on the sum of two simple objects. The probe of the source (upstream research/annular-selector.md §1) is any generating object with the weight d_c^{-1/2}.'''
+lean = "CategoryTheory.IsDimensionWeightedProbe"
+lean_status = "todo"
+lean_form = '''def IsDimensionWeightedProbe (c c' : C) [ExactPairing c c'] (κ : c ⟶ c) : Prop :=
+  ∃ (n : ℕ) (S : Fin n → C) (v : ∀ i, S i ⟶ c),
+    (∀ i, Simple (S i)) ∧ (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧
+    (∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)) ∧
+    (∀ i, v i ≫ (v i)† = 𝟙 _) ∧ (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧
+    ∑ i, (v i)† ≫ v i = 𝟙 c ∧
+    κ = ∑ i, ((√((traceForm c' ((v i)† ≫ v i) ((v i)† ≫ v i)).re /
+      ∑ j, (traceForm c' ((v j)† ≫ v j) ((v j)† ≫ v j)).re ^ 2) : ℝ) : ℂ) • ((v i)† ≫ v i)'''
+uses = ["unitary-fusion-category", "trace-form", "adjoint", "one"]
+
+[[definition]]
+id = "probe-cup-after"
+term = "probe cup after the mark"
+statement = '''For $q=(b,e)$ in the centre, a solution of the conjugate equations for $c$ and $c'$ and $\kappa\in\End{c}$, the morphism $\one_b\otimes(\one_{c'}\otimes\kappa)R_c\colon b\to(b\otimes c')\otimes c$, up to the associator and the unitor.'''
+notes = '''The weighted pair is created to the right of the mark b. The morphism of the first move of the selector, upstream research/annular-selector.md (1), there with κ = d_c^{-1/2}. The half-braiding e is not used; q is an argument so that the two cups have the same form.'''
+lean = "CategoryTheory.Center.probeAfter"
+lean_status = "todo"
+lean_form = '''def probeAfter (q : Center C) (c c' : C) [ExactPairing c c'] (κ : c ⟶ c) :
+    q.1 ⟶ (q.1 ⊗ c') ⊗ c :=
+  (ρ_ q.1).inv ≫ q.1 ◁ ((ε_ c c')† ≫ c' ◁ κ) ≫ (α_ q.1 c' c).inv'''
+uses = ["dagger-monoidal", "adjoint", "one"]
+
+[[definition]]
+id = "probe-cup-before"
+term = "probe cup before the mark"
+statement = '''For $q=(b,e)$ in the centre, a solution of the conjugate equations for $c$ and $c'$ and $\kappa\in\End{c}$, the morphism $(e_c\otimes\one_{c'})(\one_b\otimes(\kappa\otimes\one_{c'})\bar R_c)\colon b\to c\otimes(b\otimes c')$, up to associators and the unitor.'''
+notes = '''The weighted pair is created with c to the left of the mark b, by the half-braiding of q. The morphism of the last move of the selector, which acts across the seam, upstream research/annular-selector.md (1).'''
+lean = "CategoryTheory.Center.probeBefore"
+lean_status = "todo"
+lean_form = '''def probeBefore (q : Center C) (c c' : C) [ExactPairing c c'] (κ : c ⟶ c) :
+    q.1 ⟶ c ⊗ (q.1 ⊗ c') :=
+  (ρ_ q.1).inv ≫ q.1 ◁ (η_ c c' ≫ κ ▷ c') ≫ (α_ q.1 c c').inv ≫ (q.2.β c).hom ▷ c' ≫
+    (α_ c q.1 c').hom'''
+uses = ["dagger-monoidal", "adjoint", "one"]
+
+[[definition]]
+id = "probe-start"
+term = "start map of the probe"
+statement = '''For $z=(a,e^z)$ and $q=(b,e^q)$ in the centre and $c,c',\kappa$ as in \dref{probe-cup-after}, the linear map $i\colon\Hom{a}{b}\to\Hom{a}{(b\otimes c')\otimes c}$ that composes with the probe cup after the mark of $q$.'''
+notes = '''The map i of upstream research/annular-selector.md (1).'''
+lean = "CategoryTheory.Center.probeStart"
+lean_status = "todo"
+lean_form = '''def probeStart (z q : Center C) (c c' : C) [ExactPairing c c'] (κ : c ⟶ c) :
+    (z.1 ⟶ q.1) →ₗ[ℂ] (z.1 ⟶ (q.1 ⊗ c') ⊗ c) := Linear.rightComp ℂ z.1 (probeAfter q c c' κ)'''
+uses = ["probe-cup-after"]
+
+[[definition]]
+id = "probe-return"
+term = "return map of the probe"
+statement = '''For $z=(a,e^z)$ and $q=(b,e^q)$ in the centre and $c,c',\kappa$ as in \dref{probe-cup-before}, the linear map $j\colon\Hom{a}{b}\to\Hom{a}{(b\otimes c')\otimes c}$ that composes with the probe cup before the mark of $q$ and then applies the bend map $L_c$ of $z$ (\dref{bend-map}).'''
+notes = '''The map j of upstream research/annular-selector.md (1). The bend map carries the line c round the puncture z, from the place before the mark to the end of the word.'''
+lean = "CategoryTheory.Center.probeReturn"
+lean_status = "todo"
+lean_form = '''def probeReturn (z q : Center C) (c c' : C) [ExactPairing c c'] (κ : c ⟶ c) :
+    (z.1 ⟶ q.1) →ₗ[ℂ] (z.1 ⟶ (q.1 ⊗ c') ⊗ c) :=
+  bend ℂ z c c' (q.1 ⊗ c') ∘ₗ Linear.rightComp ℂ z.1 (probeBefore q c c' κ)'''
+uses = ["probe-cup-before", "bend-map"]
+
+[[definition]]
+id = "centre-average"
+term = "centre average"
+statement = '''For $z=(a,e^z)$ and $q=(b,e^q)$ in the centre and $c,c',\kappa$ as in \dref{probe-cup-after}, the linear map $P$ on $\Hom{a}{b}$ that applies the return map $j$ (\dref{probe-return}) and then composes with the adjoint of the probe cup after the mark of $q$.'''
+notes = '''With the trace form of any solution for a, ⟨i(f), j(g)⟩ = ⟨f, P(g)⟩ by definition, so P = i†j. In a picture P(g) = Σ_s (d_s/D²) times the partial trace over s' of (e^q_{s'})⁻¹(1 ⊗ g)e^z_{s'}, for the dimension-weighted probe.'''
+lean = "CategoryTheory.Center.centreAverage"
+lean_status = "todo"
+lean_form = '''def centreAverage (z q : Center C) (c c' : C) [ExactPairing c c'] (κ : c ⟶ c) :
+    (z.1 ⟶ q.1) →ₗ[ℂ] (z.1 ⟶ q.1) :=
+  Linear.rightComp ℂ z.1 (probeAfter q c c' κ)† ∘ₗ probeReturn z q c c' κ'''
+uses = ["probe-return", "probe-cup-after", "adjoint"]
