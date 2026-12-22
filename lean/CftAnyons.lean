@@ -588,6 +588,7 @@ import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
+import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SiteSpinLift
