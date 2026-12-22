@@ -40,6 +40,7 @@ import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
+import CftAnyons.Defs.DualPower
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FiniteSpinTower
@@ -139,6 +140,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
@@ -349,9 +351,11 @@ import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
 import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
+import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.RingLocality
+import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
