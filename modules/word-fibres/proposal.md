@@ -1,5 +1,9 @@
 # `word-fibres` (step 4, stage 2): proposal
 
+**State on 2026-12-22, work stopped here.** The interfaces of `run-operators`, `word-fibres` and `label-creation` and nine definition entries (all `todo`)
+are on main (a9063ef). This branch adds `Draft.lean`, which is not reviewed. Its author reports it free of `sorry`. `run-operators.action` has a new form with an
+isometry, which the draft does not prove in that form. Next: library files (`Defs/CutLetters.lean` first), then prose, Lamport proofs and one review for each module.
+
 2026-12-22. `Draft.lean` in this folder: about 940 lines, **every statement in it is proved**, no `sorry`, standard axioms only (`#print axioms` for the four
 main results). Not reviewed. General alphabets $I$ (countability is never used), finitely many labels $\{0,\dots,N-1\}$, any number $n\ge1$ of bins.
 It rests on part (a) of the shared definitions only, repeated in the draft as LOCAL COPY. This is not the argument of L39.
