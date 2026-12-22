@@ -1,0 +1,37 @@
+# The moving vacuum (step 4 of L94). Tranche vacuum.
+
+[[notation]]
+id = "tensor-place-all-symbol"
+macro = '\PlaceAll'
+args = 1
+latex = '\textstyle\bigotimes #1'
+reads = "the tensor product of the operators #1 in all slots"
+type = "HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n"
+lean = "CftAnyons.HilbertTensorPow.placeAll a"
+
+[[notation]]
+id = "cut-moves-symbol"
+macro = '\CutMoves'
+args = 2
+latex = 'M(#1,#2)'
+reads = "the gates from the transitions #1 to the transitions #2 at all cuts, even labels first"
+type = "unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)"
+lean = "CftAnyons.moveGates V V'"
+
+[[notation]]
+id = "cut-inserts-symbol"
+macro = '\CutInserts'
+args = 2
+latex = 'E(#1,#2)'
+reads = "the gates from #1 to #2 in the pairs of slots of all cells"
+type = "unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n))"
+lean = "CftAnyons.insertGates S V"
+
+[[notation]]
+id = "moving-vacuum-symbol"
+macro = '\MovVac'
+args = 2
+latex = 'J_{#1}(#2)'
+reads = "the vacuum isometry of stage #1 at the configuration #2"
+type = "H →ₗᵢ[ℂ] HilbertTensorPow H (cutCount D.m k)"
+lean = "D.movingVacuum k x"

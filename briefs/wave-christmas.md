@@ -14,6 +14,10 @@ cyclic vector code for a given net (step 4), state the star, and make the hypoth
   Lean in `Definitions.lean`; whoever owns them moves them to `lean/CftAnyons/Defs/` in the first merge, before any module.
 - **A new shared definition** gets one independent reader (Opus or Sol), then a message to the advisor with the statement, the verdict and your
   recommendation. Go on with it while the advisor reads. A definition used inside your own tranche only needs no ruling.
+- **Merge often, clean up at once** (Tobias, 2026-12-22). Merge a branch as soon as one module on it passes the statement check; do not collect a tranche
+  on one branch. A branch with verified work waits at most an hour. After a merge that ends the use of a worktree, remove the worktree and its branch in the same turn; if
+  a worker goes on there, let it merge main first. Reuse a worktree for the next module of the same worker instead of asking for a new one. Reviewers and paper provers
+  need no worktree. At most two worktrees per tranche. `python3 scripts/mergequeue.py` shows the queue, unpushed commits and idle worktrees; look at it after every merge.
 - **Between tranches** talk to each other directly with `t3_thread_send` when an interface must change; the ids are in `STRANDS.md`. The advisor is needed
   for rulings, not for coordination.
 - **Every statement is true for a reason you can name.** A hypothesis structure gets an example. A changed argument is called a changed argument.

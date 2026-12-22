@@ -40,6 +40,7 @@ import CftAnyons.Defs.ClockSelector
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
 import CftAnyons.Defs.CutLaw
+import CftAnyons.Defs.CutMoves
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.Cylinder
 import CftAnyons.Defs.CylinderNet
@@ -152,6 +153,7 @@ import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.StripUnitaryExponential
 import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPairPlace
+import CftAnyons.Defs.TensorPlaceAll
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.ThermalDefect
@@ -590,6 +592,7 @@ import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FiniteSpinTowerExists
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.HeatSeparability
 import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
