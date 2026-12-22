@@ -270,9 +270,13 @@ class DB:
             self.err(f"{mid}: verified without statements_checked")
 
     def check_waiver(self, mid):
-        """The Lamport review may be skipped only for a short module that follows reviewed prose."""
+        """The Lamport review may be skipped only for a short module that follows reviewed prose, or
+        that a brief of the advisor names (general mathematics, checked by Lean)."""
         m = self.modules[mid]
-        if not m.get("rows"):
+        by = str(m["review_waived"]).split()[0]
+        lines = (self.root / by).read_text().splitlines() if by.startswith("briefs/") and (self.root / by).is_file() else []
+        brief = any(x.strip().startswith("Review waived:") and f"`{mid}`" in x for x in lines)
+        if not m.get("rows") and not brief:
             self.err(f"{mid}: review_waived without an upstream row")
         if any(i["kind"] == "truth" and not is_mathlib(self.truths.get(i["ref"], {}))
                for i in m.get("input", [])):

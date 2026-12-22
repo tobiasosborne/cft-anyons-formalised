@@ -123,6 +123,9 @@ module after reading the statement against the source. All of these must hold.
 - The proof has at most 20 steps and uses no literature truth.
 
 Helper modules without an upstream row, longer modules and conditional results are reviewed as usual.
+A brief of the advisor may also waive the review for named short modules of general mathematics. `review_waived` then
+names the brief, whose line "Review waived:" lists the modules, and the limits on steps and literature stay.
+
 If Lean finds a gap in any module, the Lean prover stops and reports it, and the orchestrator repairs the
 statement or the proof. A gap in a result that upstream marks reviewed goes to the cft-anyons thread at once.
 

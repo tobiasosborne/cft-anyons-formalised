@@ -190,6 +190,14 @@ truths = ["t"]
         self.assertIn("without an upstream row", self.errors())
         self.assertIn("uses a literature truth", self.errors())
 
+    def test_review_waived_by_brief(self):
+        self.write("briefs/x.md", "`b` is mentioned.\n   Review waived: `a`.\n")
+        for mid in "ab":
+            self.write(f"modules/{mid}/module.toml", module(mid, extra='review_waived = "briefs/x.md ruling 2"\n'))
+        errors = self.errors()
+        self.assertNotIn("a: review_waived", errors)
+        self.assertIn("b: review_waived without an upstream row", errors)
+
     def test_mathlib_truth_needs_signature(self):
         self.write("db/truths/a.toml", TRUTHS.replace("candidate", "blessed").replace(
             'source = "x"', 'source = "Mathlib v4"\nlean = "Foo.bar, Foo.baz"') + 'checked_by = "x"\n')

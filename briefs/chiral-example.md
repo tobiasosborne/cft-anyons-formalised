@@ -12,7 +12,9 @@ arc algebras that do not commute, every hypothesis proved in Lean and no literat
 1. **The name.** We say "even part of the real free fermion". That this is the Virasoro net at c = 1/2 (Ising) is not proved and is said only as literature, with a source.
 2. **No upstream row.** These modules have none; `notes` names this brief and the proposal. The usual review of the Lamport proof applies. A module of at most 20 steps
    that is general mathematics of ForMathlib kind (M1, M5, M6, `exists_absorption`) may go to Lean directly after its interface: Lean is the review, the Lamport proof can be short, and
-   `review_waived` names this ruling. The statement check stays.
+   the interface says `review_waived = "briefs/chiral-example.md ruling 2"`, without `rows`.
+   Review waived: `alternating-standard-subspace`, `arc-uniqueness`, `oscillatory-fourier`, `hilbert-schmidt-absorption`.
+   The statement check stays.
 3. **Definitions.** `IsFockRep`, `IsEvenPart`, `evenAlgebra` as drafted in `Statements.lean` are approved in substance (tranche *fock*). `majoranaSpace` becomes a `ClosedSubmodule ℝ`, or
    comes with the lemma that identifies it with one, so that `StandardSubspace` applies; `IsMajoranaVector` stays (tranche *arcs*). Each gets its example with it: the Fock representation exists (M2a).
    State everything for a general one-particle space where that costs nothing, so that n fermions follow later. No definition of the library changes.

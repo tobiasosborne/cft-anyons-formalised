@@ -453,7 +453,7 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
 
 - (20:15) **After the headline theorem (Tobias: yes to all three).** Three studies run, no Lean in the library before a ruling:
   - *literature*: is "finite two-interval index gives conjugates, without covariance" known? Report to
-    `audits/2026-12-22-conjugates-from-index-literature.md`. Answer (20:50): not found stated without PCT, but the proofs of KLM give it with
+    `audits/2026-12-22-conjugates-from-index-literature.md`. Answer (20:30): not found stated without PCT, but the proofs of KLM give it with
     a page of additions (`audits/2026-12-22-klm-without-pct.md`). Say "adapts KLM, without PCT and without covariance", never "new method".
     By-product on paper: an index bound for ONE pair of arcs implies it for all; make it a module when an example needs it. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3Ab6ef5761-ea19-4c90-8c1d-29b2ccd45c80`.
   - *sectors*: plan for the chiral theorem with all sectors at punctures, L49 §1 or L68 at upstream 9e443a7, to `briefs/l68.md`, with an
@@ -461,7 +461,7 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     the ruling. Thread `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A58091425-9147-49ca-90cd-58f9eb27efdc`.
   - *chiral example*: which genuine chiral net can satisfy every hypothesis in Lean, to `modules/chiral-example/proposal.md`. Thread
     `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A65a18b55-d8b1-49d1-9b50-b5888e67b881`.
-    Answer (21:00): the even part of one real fermion, 18 modules, every field with a proof on paper and the core of Haag duality in Lean. The
+    Answer (20:33): the even part of one real fermion, 18 modules, every field with a proof on paper and the core of Haag duality in Lean. The
     advisor checked the induction for duality, the absorption map and the index averages by hand and approved it: `briefs/chiral-example.md`,
     tranches *fock* and *arcs*, a second star in `roadmap.toml`. An independent review of the proposal runs.
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
