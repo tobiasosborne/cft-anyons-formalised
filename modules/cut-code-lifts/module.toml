@@ -2,11 +2,12 @@ id = "cut-code-lifts"
 title = "Exact local lifts of the local observables to the cut code"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "55e9d5679b6f7e27009b8fae07e6bc2db38634d2010c8137f16fcd1b756e9002"
 rows = []
 lean_module = "CftAnyons.Results.Nets.CutCodeLifts"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''Not the argument of L39; design modules/cut-code-lifts/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
 The threshold and the run depend on the arcs and the data only, not on a, the grid, the bases or the space. So the code T_k of cut-code satisfies Λ(a)T_k = T_k a exactly for k ≥ k₀: T_k is a combination of the maps in the last clause.
 No condition on the number g of places in a bin. On the way P_x(a) is the pasted representation turned back slot by slot. Proved in Draft.lean from moving-vacuum.lifts and moving-vacuum.intertwines, with an example that fills the last four fields of cyclic-vector-code; that MovingVacuumData exists for a given net is another module.'''
@@ -82,6 +83,14 @@ ref = "cut-radius"
 [[input]]
 kind = "definition"
 ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
 
 [[input]]
 kind = "definition"
@@ -218,7 +227,7 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
                 (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) =
               (movingFibre D.rotation.onCircle b B x ∘L
                 (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) ∘L (a : H →L[ℂ] H)'''
-statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with isometries $\MovVac{k}{x}$ \dref{moving-vacuum}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $A$ be strongly additive \dref{circle-net-strongly-additive}, and $I$ a proper arc \dref{proper-circle-arc} compactly inside the proper arc $K$ \dref{compactly-inside}. Then there is $k_0$ such that for all $k\ge k_0$ and $n=8\cdot2^k$ there is a run of $r$ bins from $j$, $j\in\Zmod{n}$, $0<r<n$, whose cell arc \dref{cell-arc} is compactly inside $K$, with the following property. Let $g\in\NN$, $(b_j)_{j\in J}$ a Hilbert basis of $H$, and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}. Then there is $\Lambda\colon A(I)\to\BH{\mathcal D}$ such that for all $a\in A(I)$: $\Lambda(a)$ is supported on the bins of the run \dref{bin-support}, \dref{cyclic-arc}, $\norm{\Lambda(a)}\le\norm{a}$, $\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with isometries $\MovVac{k}{x}$ \dref{moving-vacuum}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes $F_k$ \dref{cut-law} for its reference cuts and the widths $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $A$ be strongly additive \dref{circle-net-strongly-additive}, and $I$ a proper arc \dref{proper-circle-arc} compactly inside the proper arc $K$ \dref{compactly-inside}. Then there is $k_0$ such that for all $k\ge k_0$ and $n=8\cdot2^k$ there is a run of $r$ bins from $j$, $j\in\Zmod{n}$, $0<r<n$, whose cell arc \dref{cell-arc} is compactly inside $K$, with the following property. Let $g\in\NN$, $(b_h)_{h\in J}$ a Hilbert basis of $H$, and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}. Then there is $\Lambda\colon A(I)\to\BH{\mathcal D}$ such that for all $a\in A(I)$: $\Lambda(a)$ is supported on the bins of the run \dref{bin-support}, \dref{cyclic-arc}, $\norm{\Lambda(a)}\le\norm{a}$, $\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
 \[\Lambda(a)\,\kappa_x\MovVac{k}{x}=\kappa_x\MovVac{k}{x}\,a\]
 for all $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$, where $\kappa_x$ is the moving fibre for the rotations \dref{moving-fibre}, \dref{circle-rotation} and places are read as points of $\Circ$ \dref{grid-point}.'''
 lean = "CftAnyons.MovingVacuumData.exists_cutCode_lifts"
