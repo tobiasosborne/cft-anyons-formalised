@@ -1,0 +1,94 @@
+id = "spinor-mobius"
+title = "SL(2,R) acts by unitaries on the one-particle space of the real fermion"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SpinorMobius"
+prover = ""
+reviewer = ""
+notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M9. The paper argument was read independently in modules/chiral-example/review-1.md, §7.
+The map. A function F with F(t+1) = -F(t) is an odd function on the unit circle of ℝ² through q(t) = (sin πt, cos πt), the column of the point of the circle at t turns. Extend it to ℝ² ∖ 0 with degree -1.
+Then (u_g F)(v) = F(g⁻¹v). This is an honest representation, and -1 acts as -1. On the periodic form f, with z = exp(2πit), it is (u_g f)(z) = (β̄z + ᾱ)⁻¹ f((αz+β)/(β̄z+ᾱ)), where
+α = (a+d + i(b-c))/2, β = (d-a + i(b+c))/2 and a, b, c, d are the entries of g⁻¹. It preserves the functions with coefficients at n ≥ 0 only, because |β| < |α|, and it commutes with the reality
+condition. So it is complex linear on ℓ²(ℕ).
+Use. The second quantisation sends -1 to the parity, which is trivial on the even part. So the representation of the even net descends to the library's group PSL(2,ℝ) = SL(2,ℝ)/±1 with the quotient
+topology. No descent is needed here. The rotation clause has no sign ambiguity: the matrix is that of mobiusRot_matrix.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-vector"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-l2-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-haar-volume"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-change-of-variables-real-line"
+
+[[input]]
+kind = "module"
+name = "function"
+ref = "majorana-one-particle.function"
+type = '''∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
+    ∀ f : TurnL2, (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) → ∃ x, ι x = f'''
+
+[[output]]
+name = "exists"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ n : ℕ, (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
+statement = '''There is a homomorphism $u$ of $SL(2,\RR)$ into the unitary group of $\ell^2(\NN)$ \dref{unitary} such that the following holds.
+
+(a) $u(-\one)=-\one$.
+
+(b) $g\mapsto u(g)x$ is continuous for every $x\in\ell^2(\NN)$.
+
+(c) For every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x$, $u(g)x\in\MajSp{gS}$ if and only if $x\in\MajSp{S}$ \dref{majorana-space}, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-action}.
+
+(d) If $g$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$, $\theta\in\RR$, then $u(g)\delta_n=\ee^{\ii(n+1/2)\theta}\delta_n$ for all $n\in\NN$, where $\delta_n$ is the unit vector of $\ell^2(\NN)$ at $n$. The class of $g$ is $\NetRot{\theta}$ \dref{net-mobius-rotation}.'''
+lean = "CftAnyons.exists_spinor_mobius"
