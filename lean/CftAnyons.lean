@@ -523,6 +523,7 @@ import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
+import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
@@ -763,6 +764,11 @@ import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaHeat
+import CftAnyons.Results.Nets.MajoranaOddSector
+import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
+import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
+import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
+import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift

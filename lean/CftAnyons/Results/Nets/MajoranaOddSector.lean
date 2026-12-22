@@ -47,7 +47,6 @@ intertwines it with the vacuum.
 @[expose] public section
 
 open ContinuousLinearMap
-open scoped ClosedSubmodule
 
 namespace CftAnyons
 
@@ -146,6 +145,23 @@ private theorem majoranaSpace_mono_arc : Monotone fun I : ProperArc ↦
     (majoranaSpace (I : Set (OnePoint ℝ)) : Set (lp (fun _ : ℕ ↦ ℂ) 2)) := fun I J hIJ ↦
   majoranaSpace_mono (S := (I : Set (OnePoint ℝ))) (T := J)
     (by rw [Set.sdiff_eq_empty.mpr hIJ]; exact Set.finite_empty)
+
+/-- The even algebras of the arcs have only scalars as their common commutant. -/
+private theorem isIrreducible_of_even (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.IsIrreducible := by
+  intro T hT
+  obtain ⟨P, -, -, hP, hPc⟩ := hc.exists_parity
+  have hinv := hj.apply_mem_range hc
+  obtain ⟨z, w, h⟩ := exists_apply_eq_smul_add_smul_parity hc hP hPc (k := j) (l := j) (T := T)
+    hinv fun I f hf g hg ξ ↦ by
+      have hTa := Set.mem_centralizer_iff.mp hT _
+        (Set.mem_iUnion.mpr ⟨I, hA I ▸ generator_mem_evenAlgebra c j hf hg⟩)
+      exact (congrArg j (DFunLike.congr_fun hTa ξ)).symm.trans
+        (apply_adjoint_generator hinv f g (T ξ))
+  refine ⟨z + w, ContinuousLinearMap.ext fun ξ ↦ j.injective ?_⟩
+  rw [h, (hc.mem_range_iff hj hP hPc _).1.mp ⟨ξ, rfl⟩, ← add_smul]
+  exact map_smul j (z + w) ξ
 
 end sector
 
@@ -268,5 +284,43 @@ theorem eq_zero_of_intertwines_majoranaOdd {F H K : Type*} [NormedAddCommGroup F
     exact Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self j.toLinearMap (T ξ))
       ((hz ξ).symm ▸ Submodule.smul_mem _ z hξ)
   exact (inner_self_eq_zero.mp h).trans (map_zero j).symm
+
+/-- The two sectors of the net of the even part, from the net itself: the hypothesis `hnet` is the
+conclusion of `module: majorana-completely-rational.net`. -/
+private theorem exists_two_sectors_of_net {F H K : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    (hnet : ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) :
+    ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+      (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) (fun _ a ↦ a)
+        (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ 0 ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π U X (1 / 2) ∧
+      (∀ x : ℝ, (A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H) =
+        stripUnitary X₀ (2 * Real.pi * x)) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      ∀ T : K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = a ∘L T) → T = 0 := by
+  obtain ⟨A, X₀, hA, -, hrot, hrat, hstrip⟩ := hnet
+  obtain ⟨π, U, X, -, hsec, hU, -, hπ⟩ := exists_isCovariantSector_majoranaOdd hc hj hj₁
+    (A := A.toCircleNet) hA (R := fun x ↦ A.U (mobiusRot (2 * Real.pi * x)))
+    fun x r W hr ↦ hrot (2 * Real.pi * x) r W (by simpa using hr)
+  exact ⟨A, X₀, π, U, X, hA, hrat, CircleNet.isCovariantSector_vacuum
+    (isIrreducible_of_even hc hj hA) hrat.rotation hrat.dynamics, hsec, fun x ↦ hstrip _, hU,
+    fun T hT ↦ eq_zero_of_intertwines_majoranaOdd hc hj hj₁ hπ fun I a ha ↦ hT I a (hA I ▸ ha)⟩
 
 end CftAnyons
