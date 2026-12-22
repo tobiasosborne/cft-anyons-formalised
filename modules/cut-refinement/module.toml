@@ -1,0 +1,218 @@
+id = "cut-refinement"
+title = "The refinement circuit of the cut code"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+lean_module = "CftAnyons.Results.Nets.CutRefinement"
+prover = ""
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+The concrete gates in `cut-circuit`. No net: W, W', S are any maps from the circle to unitaries, r any map to unitaries that fix ω; r need not be a homomorphism, so the consumer has one hypothesis more than this needs.
+Near is "between 3/(4q2^k) and 1/n turns further", α the hat of width ε_(k+1) around the middle divided by √(n'g'). The gates of the even moves turn from the frames at the old places to those at the child places, all others have the new frames on both sides.
+Statement tested numerically only for N = 4, n = 2 and gaps 1/4, which violate hlt (modules/cut-circuit/test_circuit.py).'''
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "moving-fibre"
+
+[[input]]
+kind = "definition"
+ref = "cut-step"
+
+[[input]]
+kind = "definition"
+ref = "cut-refinement-action"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "cut-inserts"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place-all"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "child-place"
+
+[[input]]
+kind = "definition"
+ref = "interleave"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-jitter"
+
+[[input]]
+kind = "definition"
+ref = "hat-amplitude"
+
+[[input]]
+kind = "definition"
+ref = "cut-law"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "pair-window"
+
+[[input]]
+kind = "definition"
+ref = "creation-rule"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[input]]
+kind = "module"
+name = "circuit"
+ref = "cut-circuit.exists"
+type = '''{H 𝒟 𝒟' J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+    [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟'] {N n m g g' M : ℕ}
+    [NeZero n] [NeZero m] [NeZero M] [NeZero N] (hN : Even N) (hi : ∀ i : Fin N, i - 1 ≠ i)
+    (hn : Even n) (hm : m = 2 * n) (hg : 2 * g' = M * g) (b : HilbertBasis J ℂ H) (j₀ : J)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    (B' : HilbertBasis (ZMod m → CutLetter (Fin (2 * N)) g' J) ℂ 𝒟')
+    {near : ZMod m × Fin g' → ZMod m × Fin g' → Prop}
+    {α : ZMod m × Fin g' → ZMod m × Fin g' → ZMod m × Fin g' → ℂ} (h : IsCreationRule near α)
+    (G K : Fin N → ZMod m × Fin g' → ZMod m × Fin g' → unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H)) :
+    ∃ C : BinCircuit n m hm B B' 8 4, ∀ x : Fin N → ZMod n × Fin g,
+      (∀ (c : Fin N → Fin M) (i : Fin N),
+        near (childPlace m hg (x i) (c i)) (childPlace m hg (x (i + 1)) (c (i + 1)))) →
+      ∀ ζ : HilbertTensorPow H N, C.op (wordFibre b B x ζ) =
+        ∑ c : Fin N → Fin M, ∑ y : Fin N → ZMod m × Fin g',
+          let x' := fun i ↦ childPlace m hg (x i) (c i)
+          ((((√M : ℝ) : ℂ)⁻¹) ^ N * ∏ i, α (x' i) (x' (i + 1)) (y i)) •
+            wordFibre b B' (interleave x' y)
+              (((List.finRange N).map fun i ↦ placePair (evenLabel i) (oddLabel i)
+                  (evenLabel_ne_oddLabel i i) (K i (x' i) (y i)).val).prod
+                (fillSlots evenLabel (b j₀) (b.orthonormal.norm_eq_one j₀)
+                  ((((List.finRange N).filter fun i ↦ i.val % 2 = 1).map fun i ↦
+                      placePair (i - 1) i (hi i) (G i (x' (i - 1)) (x' i)).val).prod
+                    ((((List.finRange N).filter fun i ↦ i.val % 2 = 0).map fun i ↦
+                      placePair (i - 1) i (hi i) (G i (x' (i - 1)) (x' i)).val).prod ζ))))'''
+
+[[input]]
+kind = "module"
+name = "gaps"
+ref = "grid-cut-law.gaps"
+type = '''{m : ℕ} [NeZero m] {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ} (hq : 0 < q)
+    (hge : ∀ i, 1 / q ≤ nextCut ξ i - ξ i) (hlt : ∀ i, nextCut ξ i - ξ i < 1 / 16) (k : ℕ)
+    {x : Fin (cutCount m k) → UnitAddCircle} (hx : cutLaw ξ (cutJitter q) k x ≠ 0) (s : ℝ)
+    (hs : (s : UnitAddCircle) = x 0) :
+    ∃ y : Fin (cutCount m k) → ℝ, (∀ i, (y i : UnitAddCircle) = x i) ∧ y 0 = s ∧
+      ∀ (i : Fin (cutCount m k)) (j : Fin m), i.val / 2 ^ k = j.val →
+        |2 ^ k * (nextCut y i - y i) - (nextCut ξ j - ξ j)| ≤ 3 / (64 * q)'''
+
+[[input]]
+kind = "module"
+name = "one_label"
+ref = "grid-cut-law.one_label"
+type = '''{q : ℕ} (hq : 0 < q) {n g : ℕ} [NeZero n] (hg : 0 < g) (j : ℕ) (hL : 64 * q * 4 ^ j ∣ n * g) (t : UnitAddCircle) :
+    ∑ p : ZMod n × Fin g, hatAmplitude (cutJitter q j) (gridPoint p + t) ^ 2 = ((n * g : ℕ) : ℝ)'''
+
+[[input]]
+kind = "module"
+name = "children"
+ref = "spread-isometry.children"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) [NeZero M] :
+    Function.Bijective fun q : (ZMod n × Fin g) × Fin M ↦ childPlace m hg q.1 q.2'''
+
+[[input]]
+kind = "module"
+name = "bins"
+ref = "spread-isometry.bins"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) :
+    (childPlace m hg p c).1 = 2 * (p.1.val : ZMod m) ∨ (childPlace m hg p c).1 = 2 * (p.1.val : ZMod m) + 1'''
+
+[[input]]
+kind = "module"
+name = "point"
+ref = "spread-isometry.point"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) :
+    gridPoint (childPlace m hg p c) = gridPoint p + ((c.val / (m * g') : ℝ) : UnitAddCircle)'''
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {m : ℕ} [NeZero m] (hm : Even m) {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ}
+    (hq : 0 < q) (hge : ∀ i, 1 / q ≤ nextCut ξ i - ξ i) (hlt : ∀ i, nextCut ξ i - ξ i < 1 / 16)
+    (k : ℕ) {n n' g g' M : ℕ} [NeZero n] [NeZero n'] (hn : Even n) (hnk : n ≤ 8 * 2 ^ k)
+    (hn' : n' = 2 * n) (hg' : 0 < g') (hg : 2 * g' = M * g) (hL : 64 * q * 4 ^ k ∣ n * g)
+    (hL' : 64 * q * 4 ^ (k + 1) ∣ n' * g') (W W' S : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H))
+    {ω : H} (hω : ‖ω‖ = 1) (r : UnitAddCircle → unitary (H →L[ℂ] H)) (hrω : ∀ t, (r t).val ω = ω)
+    {J 𝒟 𝒟' : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+    [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟']
+    (b : HilbertBasis J ℂ H) {j₀ : J} (hb : b j₀ = ω)
+    (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount m k)) g J) ℂ 𝒟)
+    (B' : HilbertBasis (ZMod n' → CutLetter (Fin (cutCount m (k + 1))) g' J) ℂ 𝒟') :
+    ∃ C : BinCircuit n n' hn' B B' 8 4, ∀ x : Fin (cutCount m k) → ZMod n × Fin g,
+      cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
+        IsCutRefinement W W' S ω hω r (cutJitter q (k + 1)) b hg B B' x C.op'''
+statement = '''Let $m\ge2$ be even, $q\ge1$, $\xi\in\RR^{m}$ with $\xi_0=0$ and $1/q\le\NextCut{\xi}{i}-\xi_i<1/16$ for all $i$ \dref{next-cut}, $k\in\NN$, $n\ge2$ even with $n\le8\cdot2^k$, $n'=2n$, $g'\ge1$, $2g'=Mg$, $64\,q\,4^k\mid ng$ and $64\,q\,4^{k+1}\mid n'g'$. Let $W_t,W'_t,S_t\colon H\to\HTensor{H}{H}$ \dref{hilbert-tensor} and $r_t$ on $H$ be unitaries for $t\in\Circ$, and $\omega\in H$ a unit vector with $r_t\omega=\omega$ for all $t$. Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ with $b_{j_0}=\omega$, and $B$, $B'$ Hilbert bases of $\mathcal D$, $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ and over $\Zmod{n'}$ in those of $\upto{N_{k+1}}$, $g'$, $J$ \dref{cut-letter}, $N_k=2^km$ \dref{cut-count}. Then there is a local refinement circuit $C$ from $B$ to $B'$ of depth $8$ and width $4$ \dref{bin-circuit} whose operator \dref{bin-circuit-operator} refines the fibre at $x$ \dref{cut-refinement-action}, for $W,W',S,\omega,r$ and the width $\varepsilon_{k+1}$, for every $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$. Here $F_k$ is the amplitude \dref{cut-law} for $\xi$ and $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}, at the points of the places \dref{grid-point}.'''
+lean = "CftAnyons.exists_cutCircuit"

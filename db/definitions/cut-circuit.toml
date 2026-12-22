@@ -11,3 +11,17 @@ lean_status = "todo"
 uses = ["cyclic-arc", "ring-sites"]
 lean_form = '''def InPairWindow {m : ℕ} [NeZero m] (j j' : ZMod m) : Prop :=
   j' ∈ cyclicArc m 4 ((2 * (j.val / 2) : ℕ) : ZMod m)'''
+
+[[definition]]
+id = "creation-rule"
+term = "creation rule"
+statement = '''Let $m\ge1$. A relation $\sim$ on the places $\Zmod{m}\times\upto{g}$, each a bin and an offset, and amplitudes $\alpha_{p,p'}(y)\in\CC$ for places $p,p',y$ are a creation rule if the following holds for all places with $p\sim p'$: the bin of $p'$ lies in the pair window of the bin of $p$ \dref{pair-window}; $\sum_y\abs{\alpha_{p,p'}(y)}^2=1$, where $y$ runs over all places; and if $\alpha_{p,p'}(y)\ne0$, then the bin of $y$ lies in the pair window of the bin of $p$.'''
+notes = '''Not the argument of L39; design modules/cut-circuit/proposal.md. File Defs/PairWindow. Says when a new label may be created between two neighbours at p and p' by a gate of width 4. Nothing is asked of α where the relation fails. The relation is R2, a prescribed distance; the circuit takes any.'''
+lean = "CftAnyons.IsCreationRule"
+lean_status = "todo"
+uses = ["pair-window", "ring-sites"]
+lean_form = '''structure IsCreationRule {m g : ℕ} [NeZero m] (near : ZMod m × Fin g → ZMod m × Fin g → Prop)
+    (α : ZMod m × Fin g → ZMod m × Fin g → ZMod m × Fin g → ℂ) : Prop where
+  window : ∀ {q q'}, near q q' → InPairWindow q.1 q'.1
+  sum_sq : ∀ {q q'}, near q q' → ∑ y, ‖α q q' y‖ ^ 2 = 1
+  support : ∀ {q q' y}, near q q' → α q q' y ≠ 0 → InPairWindow q.1 y.1'''
