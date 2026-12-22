@@ -13,7 +13,8 @@ notes = '''Finding B1 of audits/2026-12-22.md: the clock modules live on the rin
 the ring of Nm cells Y, and L41 identifies the two without comment (its Hom(1, Y^{⊗ m_N N}) and "blocks of m_N sites"). The identification is
 postcomposition with block-power-iso, unitary by neutral-ring-schedule.reassociate. The solution of B is the nested one of the solution
 of Y (ruling of the advisor, 2026-12-22); with an arbitrary standard solution one would need that the rotation does not depend on it.
-rotation and arc hold also for m = 0 and N = 0. In arc and gate the start j is an integer, so arcs through the seam are included. gate puts a
+unitary, rotation and arc together are B2 of audits/2026-12-22-neutral-ring-heat.md: conjugation by the regrouping carries the block rotation to
+U^m and the block arc operators to the site arc operators. rotation and arc hold also for m = 0 and N = 0. In arc and gate the start j is an integer, so arcs through the seam are included. gate puts a
 lifted gate on a run of blocks into the arc subalgebra of the corresponding run of sites, with one natural family for all punctures. It needs a
 norm bound on the arc operators that is uniform in the puncture: for fixed E in the finite-dimensional algebra End(Y^{⊗Nm}) the operators
 f ↦ Ef on all ring spaces are images of E under unital star homomorphisms, so the square of their norm is a root of the minimal polynomial of E^*E.
@@ -149,6 +150,16 @@ ref = "cell-arc"
 [[input]]
 kind = "definition"
 ref = "cyclic-arc"
+
+[[output]]
+name = "unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C) (m N : ℕ) :
+    ∃ W : RingSpace z a' (tensorPow Y m) N ≃ₗᵢ[ℂ] RingSpace z a' Y (N * m),
+      ∀ f : z.1 ⟶ tensorPow (tensorPow Y m) N, W f = f ≫ (blockPowerIso Y m N).hom'''
+statement = '''Let $z$ be an object of the centre with a standard solution of its underlying object. Postcomposition with the regrouping $g_{m,N}$ (\dref{block-power-iso}) is a unitary from the ring space of $N$ cells $Y^{\otimes m}$ to that of $Nm$ cells $Y$ (\dref{ring-hilbert-space}).'''
+lean = "CategoryTheory.Center.exists_blockPower_linearIsometryEquiv"
 
 [[output]]
 name = "rotation"
