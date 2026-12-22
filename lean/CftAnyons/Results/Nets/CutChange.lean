@@ -597,7 +597,8 @@ theorem change_all_family {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotati
 omit [NeZero n] in
 /-- A unitary carries intertwiners from the vacuum to intertwiners from the vacuum.
 `module: cut-change.intertwiner` -/
-theorem intertwiner_conj {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+theorem intertwiner_conj {A : CircleNet H}
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
     [CompleteSpace K] {G : K →L[ℂ] K} (hG : G ∈ unitary (K →L[ℂ] K))
     {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {J : H →L[ℂ] K}
     (hJ : A.IsVacuumIntertwiner π J) :

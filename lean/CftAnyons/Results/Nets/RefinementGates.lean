@@ -352,8 +352,8 @@ private theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
 
 /-- **Insertion of one cut in every cell.** The new cut `y i` lies in cell `i`, the old slot `i`
 becomes `2 i` and the fresh slot after it is `2 i + 1`. The unitary `S i` absorbs a fresh copy next
-to the enlarged cell `i`. The hypotheses force at least five cuts. `module:
-refinement-gates.insert_all` -/
+to the enlarged cell `i`. The hypotheses force at least five cuts.
+`module: refinement-gates.insert_all` -/
 theorem IsPasted.insert_all (hx : IsCircleCuts x r)
     (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
@@ -421,7 +421,8 @@ omit [NeZero n] in
 /-- Filling with a unit vector carries intertwiners from the vacuum to intertwiners from the
 vacuum.
 `module: refinement-gates.intertwiner` -/
-theorem intertwiner_fillSlots {m : ℕ} (f : Fin n ↪ Fin m) (ω : H) (hω : ‖ω‖ = 1)
+theorem intertwiner_fillSlots {A : CircleNet H}
+    {m : ℕ} (f : Fin n ↪ Fin m) (ω : H) (hω : ‖ω‖ = 1)
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     {J : H →L[ℂ] HilbertTensorPow H n} (hJ : A.IsVacuumIntertwiner π J) :
     A.IsVacuumIntertwiner (fun I a ↦ extendSlots f (π I a))
