@@ -3,14 +3,16 @@ title = "A net with the standing hypotheses has the data of a moving vacuum"
 kind = "theorem"
 strand = "nets"
 status = "accepted"
-accepted_sha256 = "cf16d59ff84362609173ce36ca3a91dd391d9a8e3f74802c8dfc8943581cdc9a"
+accepted_sha256 = "8e2a1cf468931c9edafc73848ada71a32a9791ac351b3accc071b87e952e2f33"
 rows = []
 lean_module = "CftAnyons.Results.Nets.MovingVacuumDataExists"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "Claude Opus 5.6 (high)"
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3 and definitions.md (c), (d), check audits/2026-12-22-cyclic-vector-code-design.md.
 All hypotheses on the net that the moving vacuum needs, in one list. They are those of two-copy-family, transition-gate-rules.absorb_family, pasted-representation.exists and reference-vacuum-copy.vacuum_three, and
-each is a field of the structure of hypotheses of the star (modules/uniform-inverse/proposal.md) or a consequence of them: inner continuity by circle-net-consequences.inner, separability of H by the heat. The absorbing unitaries come from the spatial split (R5), not from type III.
+each is a field of the structure of hypotheses of the star (modules/uniform-inverse/proposal.md) or, for separability of H, a consequence of its heat. The absorbing unitaries come from the spatial split (R5), not from type III.
+No hypothesis on representations of the arc algebras (ruling of the advisor, 2026-12-22, after the review): reference-vacuum-copy.vacuum_three takes the split and the local implementers.
+Inner continuity is not a hypothesis either: it follows from strong additivity and the rotations by circle-net-consequences.inner.
 The numbers m = q = 18 are explicit: 18 equidistant cuts of radius 1/128. No non-trivial net has been checked against all hypotheses together.'''
 
 [[input]]
@@ -44,6 +46,12 @@ ref = "reference-vacuum-copy.vacuum_three"
 type = '''CircleNet.IsPasted.exists_vacuum_isometry'''
 
 [[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''CircleNet.IsStronglyAdditive.isInnerContinuous'''
+
+[[input]]
 kind = "definition"
 ref = "circle-net"
 
@@ -65,15 +73,7 @@ ref = "circle-net-local-rigidity"
 
 [[input]]
 kind = "definition"
-ref = "circle-net-spatial-arc-representations"
-
-[[input]]
-kind = "definition"
 ref = "circle-net-spatial-split"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-tomita-at-middle"
 
 [[input]]
 kind = "definition"
@@ -146,12 +146,11 @@ ref = "isometry"
 [[output]]
 name = "exists"
 type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
-    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hinner : A.IsInnerContinuous)
-    (hrigid : A.HasLocalRigidity) (hspatial : A.HasSpatialArcRepresentations) (hsplit : A.HasSpatialSplit)
-    (hT : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)))
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual)
+    (hrigid : A.HasLocalRigidity) (hsplit : A.HasSpatialSplit)
     (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) (hU : LocalImplementers A circleDiffeoGroup U)
     (hUc : IsProjectivelyContinuous U)
     (R : ℝ → unitary (H →L[ℂ] H)) (hR : A.IsRotationCovariant R) :
     ∃ D : MovingVacuumData A R, D.m = 18 ∧ D.q = 18'''
-statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ that is strongly additive \dref{circle-net-strongly-additive}, Haag dual \dref{circle-net-haag-dual}, inner continuous \dref{circle-net-inner-continuous}, locally rigid on the line \dref{circle-net-local-rigidity}, has spatial arc representations \dref{circle-net-spatial-arc-representations}, is spatially split \dref{circle-net-spatial-split} and has tensor commutation at the arc $\TurnArc{-1/128}{1/128}$ \dref{circle-net-tomita-at-middle}. Let $U$ be local implementers of the circle diffeomorphisms for $A$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, projectively continuous \dref{circle-net-projective-continuity}, and $R$ a rotation group of $A$ \dref{circle-net-rotations}. Then there are data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data} with $m=q=18$.'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ that is strongly additive \dref{circle-net-strongly-additive}, Haag dual \dref{circle-net-haag-dual}, locally rigid on the line \dref{circle-net-local-rigidity} and spatially split \dref{circle-net-spatial-split}. Let $U$ be local implementers of the circle diffeomorphisms for $A$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, projectively continuous \dref{circle-net-projective-continuity}, and $R$ a rotation group of $A$ \dref{circle-net-rotations}. Then there are data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data} with $m=q=18$.'''
 lean = "CftAnyons.CircleNet.exists_movingVacuumData"

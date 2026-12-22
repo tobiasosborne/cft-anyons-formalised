@@ -46,11 +46,10 @@ private theorem ofTurnIoo_le {a b c d : ℝ} {h₁ : a < b} {h₂ : b < a + 1} {
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- A Haag dual, spatially split net with projective local implementers and tensor commutation at
-the arc of radius `1 / 128` has a two-copy transition at centre `0` and this radius.
+/-- A Haag dual, spatially split net with projective local implementers has a two-copy transition at
+centre `0` and radius `1 / 128`.
 `module: two-copy-base.base` -/
 theorem exists_twoCopyTransition (A : CircleNet H) (hHD : A.IsHaagDual) (hS : A.HasSpatialSplit)
-    (hT : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)))
     (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) (hU : LocalImplementers A circleDiffeoGroup U) :
     ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, A.IsTwoCopyTransition 0 (1 / 128) (by norm_num) (by norm_num) W := by
   obtain ⟨g₁, h₁, hB₁⟩ := exists_circleDiffeo_left_extension
@@ -62,7 +61,7 @@ theorem exists_twoCopyTransition (A : CircleNet H) (hHD : A.IsHaagDual) (hS : A.
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   obtain ⟨W, hl, hr, hm⟩ := exists_twoCopy_of_extensions A hHD hS U hU _ _ _
     (.ofTurnIoo (-(1 / 8)) (-(1 / 128)) (by norm_num) (by norm_num))
-    (.ofTurnIoo (1 / 128) (1 / 8) (by norm_num) (by norm_num)) _ _ hT
+    (.ofTurnIoo (1 / 128) (1 / 8) (by norm_num) (by norm_num)) _ _
     (hK₁.mono_right (by
       rw [ProperArc.closure_ofTurnIoo, ProperArc.coe_ofTurnIoo]
       exact image_mono (Icc_subset_Ioo (by norm_num) (by norm_num))))

@@ -1,0 +1,96 @@
+\modulehead{exponential-vectors}{Exponential vectors: existence, continuity and second quantisation of unitaries}
+\begin{statement}
+\textbf{exists.} Every complex Hilbert space $K$ has an exponential map $e\colon K\to H$ into a complex Hilbert space $H$ \dref{exponential-map}.
+
+\textbf{continuous.} Every exponential map $e\colon K\to H$ is continuous.
+
+\textbf{separable.} If $e\colon K\to H$ is an exponential map and $K$ is separable, then $H$ is separable.
+
+\textbf{unitary.} Let $e\colon K\to H$ be an exponential map between Hilbert spaces. There is a homomorphism $\Gamma$ from the unitary group of $K$ to the unitary group of $H$ \dref{unitary} with $\Gamma(u)e(f)=e(uf)$ for every
+unitary $u$ and $f\in K$. If $X$ is a topological space and $u(x)$, $x\in X$, are unitaries on $K$ such that $x\mapsto u(x)f$ is continuous for every $f\in K$, then $x\mapsto\Gamma(u(x))\xi$ is continuous for every $\xi\in H$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The output exists holds.
+
+\step{2}{1} Let $K$ be a complex Hilbert space. For $f\in K$ and $n\in\NN$ let $f^{(n)}\in\HTensorPow Kn$ be the product vector of the constant family with value $f$ \dref{hilbert-tensor-product-vector}. Then
+$\ip{f^{(n)}}{g^{(n)}}=\ip fg^n$ for all $f,g\in K$ and $n\in\NN$.
+\pf \dref{hilbert-tensor-power}: the inner product of two product vectors is the product of the $n$ inner products of the factors. For $n=0$ both sides are $1$.
+
+\step{2}{2} Let $F$ be the Hilbert sum of the spaces $\HTensorPow Kn$, $n\in\NN$: the sequences $\xi=(\xi_n)_n$ with $\sum_n\norm{\xi_n}^2<\infty$, with $\ip\xi\eta=\sum_n\ip{\xi_n}{\eta_n}$. It is a Hilbert space. For $f\in K$ the
+sequence $v(f)=\bigl((n!)^{-1/2}f^{(n)}\bigr)_n$ lies in $F$.
+\pf Each $\HTensorPow Kn$ is complete \dref{hilbert-tensor-power}, so $F$ is. By $\langle2\rangle1$ with $g=f$, $\norm{(n!)^{-1/2}f^{(n)}}^2=\norm f^{2n}/n!$, and $\sum_n(\norm f^2)^n/n!$ is the exponential series of $\norm f^2$, which converges.
+
+\step{2}{3} $\ip{v(f)}{v(g)}=\ee^{\ip fg}$ for all $f,g\in K$.
+\pf By $\langle2\rangle2$ and $\langle2\rangle1$ the inner product is $\sum_n(n!)^{-1/2}(n!)^{-1/2}\ip{f^{(n)}}{g^{(n)}}=\sum_n\ip fg^n/n!$, the exponential series.
+
+\step{2}{4} Let $H\subseteq F$ be the closure of the span of $\{v(f):f\in K\}$, and $e\colon K\to H$, $e(f)=v(f)$. Then $H$ is a complex Hilbert space, and the span of the $e(f)$, $f\in K$, is dense in $H$.
+\pf A closed subspace of the complete space $F$ is complete. The inclusion $H\to F$ is isometric and maps the span of the $e(f)$ onto the span of the $v(f)$. Every point of $H$ is a limit in $F$ of points of that span, hence a limit in $H$.
+
+\qedstep{2}
+\pf The inner product of $H$ is that of $F$, so $\langle2\rangle3$ and $\langle2\rangle4$ are the two conditions of \dref{exponential-map}.
+
+\step{1}{2} Let $e\colon K\to H$ be an exponential map. Then $\norm{e(f)-e(g)}^2=\ee^{\norm f^2}+\ee^{\norm g^2}-2\RePart\ee^{\ip fg}$ for all $f,g\in K$.
+\pf Expand the square: $\norm{e(f)-e(g)}^2=\ip{e(f)}{e(f)}+\ip{e(g)}{e(g)}-2\RePart\ip{e(f)}{e(g)}$. Insert \dref{exponential-map}.
+
+\step{1}{3} The output continuous holds.
+\pf Fix $g\in K$. The inner product, the norm and the exponential function are continuous, so the right side of $\langle1\rangle2$ is a continuous function of $f$. At $f=g$ it is $2\ee^{\norm g^2}-2\ee^{\norm g^2}=0$. So
+$\norm{e(f)-e(g)}\to0$ as $f\to g$.
+
+\step{1}{4} The output separable holds.
+
+\step{2}{1} Let $D\subseteq K$ be countable and dense, and $N\subseteq H$ the set of finite linear combinations of vectors $e(d)$, $d\in D$, with coefficients in $\QQ+\ii\QQ$. Then $N$ is countable, and its closure $M$ is a complex linear subspace.
+\pf $D$ and $\QQ+\ii\QQ$ are countable, so $N$ is. $N$ is closed under sums and under multiplication by $\QQ+\ii\QQ$. By continuity of the operations $M$ is closed under sums, and, since $\QQ+\ii\QQ$ is dense in $\CC$, under multiplication by $\CC$.
+
+\step{2}{2} $e(f)\in M$ for every $f\in K$.
+\pf $f$ is in the closure of $D$, $e$ is continuous by $\langle1\rangle3$ and $e(D)\subseteq N$. So $e(f)$ is in the closure of $e(D)$.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$ and $\langle2\rangle2$ the closed set $M$ contains the span of the $e(f)$, which is dense \dref{exponential-map}. So $M=H$, and $N$ is a countable dense set.
+
+\step{1}{5} Let $e\colon K\to H$ be an exponential map. Two bounded operators $S,T\in\BH H$ with $Se(f)=Te(f)$ for every $f\in K$ are equal.
+\pf They agree on the span of the $e(f)$ by linearity, and on its closure $H$ by continuity \dref{exponential-map}.
+
+\step{1}{6} Let $e\colon K\to H$ be an exponential map between Hilbert spaces and $u$ a unitary on $K$. There is exactly one $\Gamma(u)\in\BH H$ with $\Gamma(u)e(f)=e(uf)$ for every $f\in K$. It satisfies $\norm{\Gamma(u)\xi}=\norm\xi$ for every $\xi\in H$.
+
+\step{2}{1} $\ip{e(uf)}{e(ug)}=\ip{e(f)}{e(g)}$ for all $f,g\in K$.
+\pf Both sides are $\ee^{\ip fg}$ by \dref{exponential-map}, since $\ip{uf}{ug}=\ip f{\adj uug}=\ip fg$ \dref{unitary}.
+
+\step{2}{2} For every finite family $c_i\in\CC$, $f_i\in K$: $\norm{\sum_ic_ie(uf_i)}=\norm{\sum_ic_ie(f_i)}$.
+\pf Expand both squares into $\sum_{i,j}\conj{c_i}c_j\ip{e(uf_i)}{e(uf_j)}$ and $\sum_{i,j}\conj{c_i}c_j\ip{e(f_i)}{e(f_j)}$ and use $\langle2\rangle1$.
+
+\qedstep{2}
+\pf By $\langle2\rangle2$, applied to differences, $\sum_ic_ie(f_i)\mapsto\sum_ic_ie(uf_i)$ is a well-defined linear map on the span of the $e(f)$, and it preserves norms. The span is dense and $H$ is complete, so the map extends to a linear map
+$\Gamma(u)$ on $H$ that preserves norms. Uniqueness is $\langle1\rangle5$.
+
+\step{1}{7} $\Gamma(\one)=\one$, and $\Gamma(uw)=\Gamma(u)\Gamma(w)$ for all unitaries $u,w$ on $K$.
+\pf On $e(f)$ the first two operators give $e(f)$, and the other two give $e(uwf)=\Gamma(u)e(wf)=\Gamma(u)\Gamma(w)e(f)$. Use $\langle1\rangle5$.
+
+\step{1}{8} $\Gamma(u)$ is unitary for every unitary $u$ on $K$, and $\Gamma$ is a homomorphism from the unitary group of $K$ to the unitary group of $H$.
+\pf By $\langle1\rangle7$ $\Gamma(u)\Gamma(\adj u)=\Gamma(u\adj u)=\Gamma(\one)=\one$ and $\Gamma(\adj u)\Gamma(u)=\one$. By $\langle1\rangle6$ $\Gamma(u)$ preserves norms, hence inner products, so $\adj{\Gamma(u)}\Gamma(u)=\one$. Multiplying by $\Gamma(\adj u)$ from the right gives
+$\adj{\Gamma(u)}=\Gamma(\adj u)$, so $\Gamma(u)\adj{\Gamma(u)}=\one$. Now use $\langle1\rangle7$.
+
+\step{1}{9} Let $X$ be a topological space and $u(x)$, $x\in X$, unitaries on $K$ such that $x\mapsto u(x)f$ is continuous for every $f\in K$. Then $x\mapsto\Gamma(u(x))\xi$ is continuous for every $\xi\in H$.
+
+\step{2}{1} Let $D$ be the set of all $\xi\in H$ for which $x\mapsto\Gamma(u(x))\xi$ is continuous. Then $e(f)\in D$ for every $f\in K$.
+\pf $\Gamma(u(x))e(f)=e(u(x)f)$ by $\langle1\rangle6$. This is the composition of $x\mapsto u(x)f$ with $e$, which is continuous by $\langle1\rangle3$.
+
+\step{2}{2} $D$ is a linear subspace of $H$.
+\pf $\Gamma(u(x))$ is linear, and sums and scalar multiples of continuous maps into $H$ are continuous. The map $x\mapsto\Gamma(u(x))0=0$ is continuous.
+
+\step{2}{3} $D$ is closed.
+\pf Let $\xi$ be in the closure of $D$, $x_0\in X$ and $\varepsilon>0$. Choose $\eta\in D$ with $\norm{\xi-\eta}<\varepsilon/3$ and a neighbourhood $N$ of $x_0$ with $\norm{\Gamma(u(x))\eta-\Gamma(u(x_0))\eta}<\varepsilon/3$ for $x\in N$. By $\langle1\rangle6$
+$\norm{\Gamma(u(x))(\xi-\eta)}=\norm{\xi-\eta}$ for every $x$. So for $x\in N$ the triangle inequality gives
+$\norm{\Gamma(u(x))\xi-\Gamma(u(x_0))\xi}\le2\norm{\xi-\eta}+\norm{\Gamma(u(x))\eta-\Gamma(u(x_0))\eta}<\varepsilon$.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$ to $\langle2\rangle3$ $D$ is a closed subspace that contains the span of the $e(f)$, which is dense \dref{exponential-map}. So $D=H$.
+
+\qedstep{1}
+\pf $\langle1\rangle1$ is exists, $\langle1\rangle3$ is continuous, $\langle1\rangle4$ is separable. $\langle1\rangle6$, $\langle1\rangle8$ and $\langle1\rangle9$ are unitary.
+\end{proof}
+\begin{remark}
+The case $K=0$ is covered: then $e(0)$ is a unit vector that spans $H$. In Lean the step $\langle1\rangle6$ is the lemma
+\texttt{exists\_linearIsometry\_of\_}\allowbreak\texttt{inner\_eq} with the families $e(f)$ and $e(uf)$, indexed by $f\in K$. Completeness of $K$ and $H$ is not used for
+continuous and separable. $X$ is an arbitrary topological space.
+\end{remark}
