@@ -203,8 +203,9 @@ private theorem detailInsertion_false (Y : C) (i : 𝟙_ C ⟶ Y) {u : List Bool
   rw [h, detailInsertion, insertAux, eqToHom_refl, Category.comp_id, tensorHom_def]
   exact eqToHom_comp_eqToHom_comp _ _ _
 
-/-- Insertion at a concatenation of two masks is the product of the two insertions. -/
-private theorem detailInsertion_append (Y : C) (i : 𝟙_ C ⟶ Y) (u w : List Bool) {c t c' t' M N : ℕ}
+/-- Insertion at a concatenation of two masks is the product of the two insertions.
+Auxiliary to `module: group-words.insertion`. -/
+theorem detailInsertion_append (Y : C) (i : 𝟙_ C ⟶ Y) (u w : List Bool) {c t c' t' M N : ℕ}
     (hc : u.length = c) (ht : u.count true = t) (hc' : w.length = c') (ht' : w.count true = t')
     (hM : (u ++ w).length = M) (hN : (u ++ w).count true = N) (eN : t + t' = N)
     (eM : c + c' = M) :
