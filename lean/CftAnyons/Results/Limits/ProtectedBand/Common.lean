@@ -57,6 +57,26 @@ theorem adjoint_band_inclusion_tmul (x : E) (z : S.space) :
   change ⟪x ⊗ₜ[ℂ] z, y ⊗ₜ[ℂ] S.e⟫_ℂ = _
   rw [TensorProduct.inner_tmul, inner_conj_symm, mul_comm]
 
+/-- The adjoint of the inclusion intertwines a data operator on the full space with that operator.
+`db: protected-band-hamiltonian` -/
+theorem adjoint_band_inclusion_comp_mapL_one (A : Op) :
+    (V).adjoint ∘L mapL A (1 : RegOp) = A ∘L (V).adjoint := by
+  apply ContinuousLinearMap.coe_inj.mp
+  apply TensorProduct.ext'
+  intro x z
+  change (V).adjoint (mapL A (1 : RegOp) (x ⊗ₜ[ℂ] z)) = A ((V).adjoint (x ⊗ₜ[ℂ] z))
+  rw [mapL_tmul, adjoint_band_inclusion_tmul, adjoint_band_inclusion_tmul, map_smul,
+    one_apply_eq_self]
+
+omit [FiniteDimensional ℂ E] in
+/-- The inclusion intertwines a data operator with that operator on the full space.
+`db: protected-band-hamiltonian` -/
+theorem mapL_one_comp_band_inclusion (A : Op) :
+    mapL A (1 : RegOp) ∘L V = V ∘L A := by
+  ext x
+  change mapL A (1 : RegOp) (x ⊗ₜ[ℂ] S.e) = A x ⊗ₜ[ℂ] S.e
+  rw [mapL_tmul, one_apply_eq_self]
+
 /-- The protected band projection is the tensor product of its two factor projections.
 `db: protected-band-hamiltonian` -/
 theorem band_projection_eq_mapL (P : Op) :

@@ -4,13 +4,13 @@ By a research worker of the tranche examples (Claude Opus 5.6), 2026-12-22. Obje
 `t3/lattice-vacuum-limit-draft:modules/lattice-vacuum-limit/draft/Star.lean` and the extra hypotheses of `uniformInverse_chiral_and_full`,
 unfolded in `lean/CftAnyons/Defs/`. This is a paper check. Nothing here was built or proved in Lean.
 
-**State: not yet checked by an independent reader. The check goes to `audits/2026-12-22-hypotheses-on-a-known-net-review.md`.**
+**State: checked by GPT-6.2 Sol on paper, `audits/2026-12-22-hypotheses-on-a-known-net-review.md`: every field confirmed, no blocker, no major. The minor repairs are listed at the end. Nothing here is in Lean.**
 
 ## Summary
 
 - **Verdict.** I found no field that fails and no two fields that contradict each other. The Virasoro net Vir_{1/2} (the chiral Ising net) satisfies every
   field in the Lean form, by the sources and derivations below. So do all Vir_c with c = 1 − 6/(m(m+1)), m ≥ 3, by one more chain of citations.
-- **No field is open** for Vir_{1/2}. Three fields (`spatial`, `rigid`, the continuity in `implementers`) are not in the literature in our form. The bridge is derived here and nobody has reviewed it.
+- **No field is open** for Vir_{1/2}. Three fields (`spatial`, `rigid`, the continuity in `implementers`) are not in the literature in our form. The bridge is derived here and was reviewed once.
 - **Weakest step.** `rigid` for reducible representations. Both arguments given here use the disintegration of KLM, Appendix C, Proposition 56. I read its proof and found no gap, but I have no second source for it.
 - **Second weakest.** `additive` for general c < 1 rests on a long chain (Xu, Toledano-Laredo, Longo). For c = 1/2 there is a short direct proof (Böckenhauer, Lemma 4.1), rederived below.
 - **Full case.** Derived for the product net Vir_c ⊗ Vir_c. The two rotations have opposite sense, the period is one turn, and the heat is e^{−(L₀⊗1+1⊗L₀)} without the shift −c/12.
@@ -230,7 +230,7 @@ strong operator topology. The space of π is H itself. Nothing is asked of π of
 2. *Normality implies the condition* (needed for `rigid`). Let a_i → a strongly with ‖a_i‖, ‖a‖ ≤ r in M. Then (a_i−a)*(a_i−a) → 0 weakly and is bounded, so it tends to 0 σ-weakly. A normal *-homomorphism is σ-weakly continuous, so ‖π(a_i−a)ξ‖² = ⟨ξ, π((a_i−a)*(a_i−a))ξ⟩ → 0.
 3. By the truth `type-iii-normal-representation-equivalence` with K = H ≠ 0 there is a unitary V with π(a) = VaV* on M.
 
-**Status: derived.** **Traps.** The representation space is H, so its separability is automatic. No universe question arises. The field fails for type I factors on an infinite-dimensional space (π could change the multiplicity), so it does need type III.
+**Status: derived.** **Traps.** The representation space is H, so its separability is automatic. No universe question arises. The field can fail for type I factors on an infinite-dimensional space (π could change the multiplicity).
 
 ## 11. `rigid`
 
@@ -408,176 +408,24 @@ Vir_c is not even strongly additive [11] and has uncountably many sectors". Whet
 
 ## 16. What is not checked
 
-- No Lean. The derivations in sections 5, 6b, 7, 8, 10, 11, 13 and 15 have had no second reader.
+- No Lean.
 - The proofs in Xu-d and Xu-c. They matter for `additive` and μ < ∞ when 1/2 < c < 1, not for c = 1/2.
 - The proof of KLM Lemma 31 beyond a reading. It matters for route A only.
 - Theorems used without a new citation: Howe–Moore (section 6b, item 6) and Takesaki's theorem on conditional expectations (6b, item 2). Both are standard, but neither is in `db/truths/`.
 
-## Proposed truths
+## Repairs after the review
 
-All with status "candidate". Nobody has checked them against the source except the author of this report.
-The quotes are from the text layer of the PDFs, with formulas transcribed.
+The review (`audits/2026-12-22-hypotheses-on-a-known-net-review.md`) confirms every field, with these local repairs. It has the details.
 
-```toml
-[[truth]]
-id = "virasoro-net-completely-rational"
-statement = '''
-Let $c=1-6/(m(m+1))$ with an integer $m\ge 2$. The Virasoro net $\mathrm{Vir}_c(I)=U(\mathrm{Diff}(I))''$ on the vacuum module with central charge $c$ is completely rational: it is split, strongly additive (removing a point from an interval of the circle does not change the generated algebra) and has finite $\mu$-index.
-'''
-source = "Yasuyuki Kawahigashi and Roberto Longo, Classification of local conformal nets. Case c < 1, arXiv:math-ph/0201015v3."
-locator = "Corollary 3.4, p. 15, with Corollary 3.3, p. 15. Definition of the net in §2.2, p. 9. Definition of complete rationality in Longo, arXiv:math/0102196v2, p. 19."
-quote = "The Virasoro net on the circle Vir_c with central charge c < 1 is completely rational."
-local = "refs/virasoro/kawahigashi-longo-0201015.pdf"
-status = "candidate"
-lean = "hypothesis"
-notes = "m = 2 is the trivial net. The proof cites Longo, Corollary 28, which rests on Xu and on the thesis of Toledano-Laredo."
+1. `rigid`, functions: use KLM's endomorphisms on the norm-closed line algebra and set them to 0 outside it, not outside the union of the A(J). ρ(η(a)) then uses only true values.
+2. `rigid`, route A: the direct-sum step rests on KLM Lemma 13, Proposition 56 and Lemma 60, since Corollary 14 speaks of factor representations only. One finite summand does not exclude infinite ones, but one summand is all the field asks.
+3. `rigid`, route B, c < 1: `klm-pct-sector-conjugates` assumes complete rationality and modular PCT. So for c < 1 route B is not free of them, unless the vacuum summand is read off the fusion rules of KL eq. (3).
+4. `additive`, c < 1: Longo's Corollary 28 also uses Lemma 25, Corollary 26 and Xu, arXiv:math/9904098. For the thesis of Toledano-Laredo the numbers are IV.1.3.2 and IV.1.3.3.
+5. `additive`, c = 1/2, item 2 (iii): Haag duality of both nets gives equality at once, without Takesaki's theorem.
+6. `spatial`: the field *can* fail for a type I factor. It holds for the scalars.
+7. Full case: irreducibility on the line and the cyclic separating vacuum for the half-lines must be stated when KLM is applied. Both hold.
+8. U(1)-current net: the W(f) are taken with the representative of f that vanishes outside the arc. The review gives explicit cutoffs f_n.
 
-[[truth]]
-id = "finite-index-subnet-complete-rationality"
-statement = '''
-Let $A$ be an irreducible local conformal net on $S^1$ and $B\subset A$ a conformal subnet of finite index. Then $A$ is completely rational if and only if $B$ is.
-'''
-source = "Roberto Longo, Conformal subnets and intermediate subfactors, arXiv:math/0102196v2."
-locator = "Theorem 24, p. 20, proof in §3.5.2, pp. 22–25. Coset nets in Corollary 28, p. 22. Fermi version for split and strong additivity in Proposition 36, p. 26."
-quote = "Let A be an irreducible local conformal net on S¹ and B ⊂ A a conformal subnet with [A : B] < ∞. Then A is completely rational iff B is completely rational."
-local = "refs/virasoro/longo-subnets-0102196.pdf"
-status = "candidate"
-lean = "hypothesis"
+## Truths
 
-[[truth]]
-id = "ising-net-duality-punctured-circle"
-statement = '''
-Let $R(I)$ be the von Neumann algebra generated by the even part of the algebra of the Majorana field over $L^2(I)$ in the Neveu–Schwarz vacuum representation, restricted to the even subspace. Fix $\zeta\in S^1$. For every interval $I$ whose closure does not contain $\zeta$, $R(I)'$ is generated by the algebras $R(I_0)$ of the intervals $I_0$ disjoint from $I$ whose closure does not contain $\zeta$.
-'''
-source = "Jens Böckenhauer, Localized endomorphisms of the chiral Ising model, arXiv:hep-th/9407079v2."
-locator = "Lemma 4.1, p. 18, proof on pp. 18–20."
-quote = "We have Haag duality on the punctured circle. For I ∈ J_ζ the following relation holds, R(I)′ = R_ζ(I′)."
-local = "refs/virasoro/bockenhauer-9407079.pdf"
-status = "candidate"
-lean = "hypothesis"
-notes = "With Haag duality on the circle this is strong additivity of the net. The identification of this net with Vir_{1/2} is not in the lemma."
-
-[[truth]]
-id = "ising-net-fusion-rules"
-statement = '''
-The chiral Ising net on the punctured circle has localized transportable endomorphisms $\rho_0=\mathrm{id},\rho_{1/2},\rho_1$ of its quasilocal algebra, belonging to three inequivalent irreducible representations, with $[\rho_{1/2}^2]=[\rho_0]+[\rho_1]$, $[\rho_{1/2}\rho_1]=[\rho_1\rho_{1/2}]=[\rho_{1/2}]$ and $[\rho_1^2]=[\rho_0]$.
-'''
-source = "Jens Böckenhauer, Localized endomorphisms of the chiral Ising model, arXiv:hep-th/9407079v2."
-locator = "Theorem 4.4, p. 24. Extension to local von Neumann algebras and transportability, p. 23."
-quote = "[ρ²_{1/2}] = [ρ₀] + [ρ₁], [ρ_{1/2}ρ₁] = [ρ₁ρ_{1/2}] = [ρ_{1/2}], [ρ₁²] = [ρ₀], i.e. the localized endomorphisms obey the Ising fusion rules."
-local = "refs/virasoro/bockenhauer-9407079.pdf"
-status = "candidate"
-lean = "hypothesis"
-
-[[truth]]
-id = "virasoro-diffeomorphism-exponentiation"
-statement = '''
-Every unitarisable highest weight representation of the Virasoro algebra exponentiates uniquely to a strongly continuous homomorphism from $\mathrm{Diff}^+(S^1)$ to the projective unitary group of the Hilbert space completion.
-'''
-source = "Valerio Toledano Laredo, Integrating unitary representations of infinite-dimensional Lie groups, arXiv:math/0106195v1."
-locator = "Theorem 6.1.1, p. 16. Definition of exponentiation in §5.1, (5.1.2), p. 10."
-quote = "Then, π exponentiates uniquely to a projective unitary representation of Diff⁺(S¹) on the Hilbert space completion H of V."
-local = "refs/virasoro/toledano-laredo-0106195.pdf"
-status = "candidate"
-lean = "hypothesis"
-notes = "Proved earlier by Goodman and Wallach, as stated there."
-
-[[truth]]
-id = "virasoro-net-irreducible-representations"
-statement = '''
-Every irreducible locally normal representation of the Virasoro net with central charge $c$ on the circle is obtained by integrating an irreducible unitary positive-energy representation of the Virasoro algebra with the same central charge. Positivity of the energy is a conclusion and not a hypothesis.
-'''
-source = "Mihály Weiner, Conformal covariance and positivity of energy in charged sectors, arXiv:math-ph/0507066v1."
-locator = "Corollary 3.9, p. 19, from Theorem 3.8, p. 18, and Carpi, arXiv:math/0306425v1, Proposition 2.1, p. 12."
-quote = "An irreducible representation of the local net A_{Vir,c} must be one of those that we get by integrating a positive energy unitary representation of the Virasoro algebra corresponding to the same central charge."
-local = "refs/sectors/weiner-positivity-0507066.pdf"
-status = "candidate"
-lean = "hypothesis"
-
-[[truth]]
-id = "klm-locally-normal-disintegration"
-statement = '''
-Let $A$ be a split net on the circle as in Appendix C of the source and $\pi$ a locally normal representation of $C^*(A)$ on a separable Hilbert space. In a direct integral decomposition of $\pi$, restricted to the separable $C^*$-algebra $\mathfrak A$ of that appendix, into irreducible representations $\pi_\lambda$, almost every $\pi_\lambda$ extends to a locally normal representation of $C^*(A)$. For an irreducible representation $\sigma$ the set of all $\lambda$ with $\pi_\lambda\simeq\sigma$ is measurable.
-'''
-source = "Yasuyuki Kawahigashi, Roberto Longo and Michael Müger, Multi-interval subfactors and modularity of representations in conformal field theory, arXiv:math/9903104v2."
-locator = "Proposition 56, p. 41, and Lemma 60, p. 42."
-quote = "then π_λ extends to a locally normal representation π̃_λ of C*(A) for almost all λ."
-local = "refs/klm/math9903104v2.pdf"
-status = "candidate"
-lean = "hypothesis"
-notes = "Used by both routes to rigidity in the audit of 2026-12-22."
-
-[[truth]]
-id = "trace-class-implies-split"
-statement = '''
-A local conformal net on the circle with $\operatorname{Tr}e^{-\beta L_0}<\infty$ for every $\beta>0$ has the split property: whenever the closure of $I_1$ lies in $I_2$ there is a type I factor between $A(I_1)$ and $A(I_2)$.
-'''
-source = "Claudio D'Antoni, Roberto Longo and Florin Rădulescu, Conformal nets, maximal temperature and models from free probability, arXiv:math/9810003v1."
-locator = "Theorem 3.2, p. 11. The trace class condition is on p. 2."
-quote = "If A satisfies the trace class condition, then A is split."
-local = "refs/covariance/dantoni-longo-radulescu-9810003.pdf"
-status = "candidate"
-lean = "hypothesis"
-
-[[truth]]
-id = "conformal-net-automatic-split"
-statement = '''
-Every conformal (diffeomorphism covariant) net on the circle has the split property.
-'''
-source = "Vincenzo Morinelli, Yoh Tanimoto and Mihály Weiner, Conformal covariance and the split property, arXiv:1609.02196."
-locator = "Theorem 5.4, p. 21."
-quote = "A conformal net (A, U, Ω) on the circle automatically has the split property."
-local = "refs/covariance/morinelli-tanimoto-weiner-1609.02196.pdf"
-status = "candidate"
-lean = "hypothesis"
-
-[[truth]]
-id = "mobius-net-modular-structure"
-statement = '''
-Let $A$ be an irreducible local Möbius covariant net on $S^1$ with positive energy and vacuum $\Omega$. Then $\Omega$ is cyclic and separating for each $A(I)$, the modular group and conjugation of $(A(I),\Omega)$ are $\Delta_I^{it}=U(\Lambda_I(2\pi t))$ and $J_I=U(r_I)$ in the sign convention of the source, $A(I)'=A(I')$, and the $A(I)$ are type III$_1$ factors unless $A(I)=\mathbb C$ for all $I$.
-'''
-source = "Yasuyuki Kawahigashi and Roberto Longo, Classification of local conformal nets. Case c < 1, arXiv:math-ph/0201015v3."
-locator = "§2.1, equation (1) and the text around it, p. 6. With proofs in Longo, Lectures on Conformal Nets II, Theorems 6.2.2 and 6.2.3, pp. 88–89."
-quote = "This immediately implies Haag duality: A(I)′ = A(I′), I ∈ I, where I′ ≡ S¹ ∖ I."
-local = "refs/virasoro/kawahigashi-longo-0201015.pdf"
-status = "candidate"
-lean = "hypothesis"
-notes = "The lecture notes write Δ_I^{it} = U(δ_I(−2πt)). The two sources orient the dilations differently. No argument in this report uses the sign."
-
-[[truth]]
-id = "split-net-finite-uncountable-dichotomy"
-statement = '''
-Let $A$ be a local conformal net with the split property all of whose irreducible sectors are finite-dimensional. Then $A$ is completely rational or has uncountably many irreducible sectors. A split local conformal net with finite $\mu$-index is strongly additive.
-'''
-source = "Roberto Longo and Feng Xu, Topological sectors and a dichotomy in conformal field theory, arXiv:math/0309366v3."
-locator = "Theorem 4.9, pp. 20–21, and Theorem 5.3, p. 24."
-quote = "Let A be a local conformal net with the split property. If μ_A is finite, then A is strongly additive (thus completely rational)."
-local = "refs/sectors/longo-xu-dichotomy-0309366.pdf"
-status = "candidate"
-lean = "hypothesis"
-
-[[truth]]
-id = "virasoro-duality-failure-above-one"
-statement = '''
-For the Virasoro net with central charge $c>1$, Haag duality on the line fails: for a bounded interval $I$ the algebra generated by the two half-lines of $\mathbb R\setminus I$ has a commutant strictly larger than the algebra of $I$. So the net on the circle is not strongly additive.
-'''
-source = "Detlev Buchholz and Hanns Schulz-Mirbach, Haag duality in conformal quantum field theory, DESY 90-040 (1990); Rev. Math. Phys. 2 (1990) 105–125."
-locator = "§4, equations (4.8)–(4.18), preprint pp. 17–19, central charge c = 1 + 12x² with x ≠ 0."
-quote = "It will turn out that this inclusion is proper if x ≠ 0, i.e. Haag duality fails."
-local = "refs/controls/buchholz-schulz-mirbach-desy90-040.pdf"
-status = "candidate"
-lean = "none"
-notes = "Read from the page images of a scan of the preprint, not from the journal. The last sentence of the statement is our consequence, by duality on the circle."
-
-[[truth]]
-id = "abelian-current-net-sectors"
-statement = '''
-For $\ell$ smooth with support in an interval, $W(f)\mapsto e^{i\langle f,\ell\rangle}W(f)$ defines a localized representation of the abelian current net. Two of them are equivalent if they have the same charge $\int\ell$. The charges add under composition, and the net is not completely rational.
-'''
-source = "Marcel Bischoff, Models in boundary quantum field theory associated with lattices and loop group models, arXiv:1108.4889."
-locator = "§3.3.1, p. 9."
-quote = "We note that because there are infinitely many sectors (with dimension 1) the index of the inclusion (1) is infinite and the nets cannot be completely rational."
-local = "refs/controls/bischoff-1108.4889.pdf"
-status = "candidate"
-lean = "none"
-```
+The 13 literature statements are in `db/truths/examples.toml`. Eleven are as proposed here. `klm-locally-normal-disintegration` and `abelian-current-net-sectors` were restated after the review.

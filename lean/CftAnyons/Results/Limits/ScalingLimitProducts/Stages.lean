@@ -84,28 +84,10 @@ theorem smearedProbe_eq [CompleteSpace E] {X B W : E →L[ℂ] E} {f : ℝ → �
   ext v
   rw [h.choose_spec, hW]
 
-/-- Conjugation with `exp (i t h)` does not increase the norm. -/
-theorem norm_conj_exp_le {h : 𝔄} (hh : IsSelfAdjoint h) {x : 𝔄} {M : ℝ} (hx : ‖x‖ ≤ M)
-    (t : ℝ) : ‖exp (((t : ℂ) * Complex.I) • h) * x * exp ((((-t : ℝ) : ℂ) * Complex.I) • h)‖ ≤ M :=
-  calc _ ≤ 1 * ‖x‖ * 1 := (norm_mul_le _ _).trans (mul_le_mul ((norm_mul_le _ _).trans
-        (mul_le_mul_of_nonneg_right (NormedSpace.norm_exp_I_smul_le_one hh t) (norm_nonneg _)))
-        (NormedSpace.norm_exp_I_smul_le_one hh (-t)) (norm_nonneg _) (by positivity))
-    _ ≤ M := by rwa [one_mul, mul_one]
-
 /-- The conjugate of an integrable function is integrable. -/
 theorem integrable_conj {f : ℝ → ℂ} (hf : Integrable f) :
     Integrable fun t ↦ starRingEnd ℂ (f t) :=
   (LinearIsometryEquiv.integrable_comp_iff Complex.conjLIE).2 hf
-
-/-- A product of `m` elements of norm at most `M` is bounded in terms of `m` and `M`. -/
-theorem norm_prod_ofFn_le {M : ℝ} {m : ℕ} (f : Fin m → 𝔄) (hf : ∀ i, ‖f i‖ ≤ M) :
-    ‖(List.ofFn f).prod‖ ≤ max 1 M ^ m := by
-  induction m with
-  | zero => simpa using CStarRing.norm_coe_unitary_le_one (1 : unitary 𝔄)
-  | succ m ih =>
-    rw [List.ofFn_succ, List.prod_cons, pow_succ']
-    exact (norm_mul_le _ _).trans (mul_le_mul ((hf 0).trans (le_max_right _ _))
-      (ih _ fun i ↦ hf _) (norm_nonneg _) (zero_le_one.trans (le_max_left _ _)))
 
 /-- A representation goes under the integral. -/
 theorem map_integral_apply [CompleteSpace E] (φ : 𝔄 →⋆ₐ[ℂ] (E →L[ℂ] E)) {w : ℝ → ℂ}
@@ -194,7 +176,7 @@ theorem eventually_words (P : HeatLimit atTop K G H) {σ : ∀ k, O.𝔄 k →�
     (fun (t : Fin m → Set.Icc (-T) T) k ↦ σ k (List.ofFn fun i ↦ z i (t i) k).prod)
     (fun t k ↦ O.π k (List.ofFn fun i ↦ z i (t i) k).prod) _ (max 1 M ^ m)
     (fun t k ↦ (NonUnitalStarAlgHom.norm_apply_le (σ k) _).trans
-      (norm_prod_ofFn_le _ fun i ↦ hM i _ k))
+      (CStarRing.norm_prod_ofFn_le _ fun i ↦ hM i _ k))
     (fun t k ψ ↦ Q.rep_emb k _ ψ)
     (fun t k ψ ↦ by rw [adjoint_map, adjoint_map, Q.rep_emb])
     (by simpa only [map_list_prod, List.map_ofFn, Function.comp_def] using h1)
