@@ -5,7 +5,8 @@
 \end{statement}
 
 \begin{proof}
-Let $\Omega$ be the vacuum of $A$. The proof uses four truths of the database:\\
+Let $\Omega$ be the vacuum of $A$. The proof uses seven truths of the database:\\
+\tref{mathlib-dense-of-orthogonal-trivial}, \tref{mathlib-cfc-order}, \tref{mathlib-weierstrass},\\
 \tref{mathlib-fourier-l2-basis}, \tref{mathlib-exists-hilbert-basis},\\
 \tref{mathlib-cfc-calculus}, \tref{mathlib-rpow-real-calculus}.\\
 An orthonormal basis is one in the sense of Hilbert spaces. For $m\in\ZZ$ let
@@ -33,7 +34,7 @@ $R(y)\eta_m=\ee^{2\pi\ii my}\int_0^1h_m(x+y)\,dx=\ee^{2\pi\ii my}\int_y^{y+1}h_m
 \pf The first claims follow from $\langle1\rangle1$. The continuous linear functional $\ip{\eta}{\cdot}$ may be taken under the integral, so the integral is $\ip{\eta}{\eta_m}$. This is $0$ by $\langle2\rangle2$ and the assumption on $\eta$.
 
 \step{2}{4} $f(x)=0$ for every $x\in\RR$.
-\pf By $\langle2\rangle3$ $f$ defines a continuous function on the compact group $\RR/\ZZ$, so an element of $L^2$ for the Haar measure of mass one. Its coordinates in the Hilbert basis of the characters are its Fourier coefficients (\tref{mathlib-fourier-l2-basis} with $T=1$), and these are $0$ by $\langle2\rangle3$. So $f=0$ in $L^2$ and
+\pf By $\langle2\rangle3$ $f$ defines a continuous function on the compact group $\RR/\ZZ$, so an element of $L^2$ for the Haar measure of mass one. Its coordinates in the Hilbert basis of the characters are its Fourier coefficients (\tref{mathlib-fourier-l2-basis} with $T=1$), and these are $0$ by $\langle2\rangle3$. So $f=0$ in $L^2$, and by the formula for the coefficient at $0$ in the same truth, applied to the continuous function $\abs{f}^2$, the squared norm is
 $\int_0^1\abs{f(x)}^2dx=0$. The integrand is continuous and nonnegative, so $f=0$ on $[0,1]$, and on $\RR$ by the period.
 
 \qedstep{2}
@@ -53,7 +54,7 @@ $G_0$, and to $b_{m,j}$ with $m\ne0$ by $\langle1\rangle3$, since $\Omega\in H_0
 orthogonal to every $H_m$, and $\eta=0$ by $\langle1\rangle4$.
 
 \qedstep{2}
-\pf An orthonormal family in a Hilbert space whose only orthogonal vector is $0$ is an orthonormal basis: the closure of its span has orthogonal complement $0$, so it is $H$. With $\langle2\rangle2$ and $\langle2\rangle3$ this is the claim.
+\pf An orthonormal family in a Hilbert space whose only orthogonal vector is $0$ is an orthonormal basis: its span has orthogonal complement $0$, so the closure of the span is $H$ (\tref{mathlib-dense-of-orthogonal-trivial}). With $\langle2\rangle2$ and $\langle2\rangle3$ this is the claim.
 
 \step{1}{6} There is an injective map $\nu\colon I\to\NN$.
 \pf $H$ is separable; let $S$ be a countable dense subset. For $i\in I$ choose $s_i\in S$ with $\norm{\psi_i-s_i}<1/2$. If $i\ne j$ and $s_i=s_j$, then $\norm{\psi_i-\psi_j}<1$, but $\norm{\psi_i-\psi_j}^2=2$ by $\langle1\rangle5$. So $i\mapsto s_i$ is injective into a countable set. A finite $I$, also $I=\{o\}$, is allowed.
@@ -75,10 +76,10 @@ $\xi=\ip{\Omega}{\xi}\Omega$ by $\langle1\rangle5$.
 \step{1}{11} $X^t\psi_i=w_i^t\psi_i$ for every real $t>0$ and $i\in I$.
 
 \step{2}{1} $X^t=g(X)$ in the real continuous functional calculus, where $g(x)=x^t$, and the spectrum of $X$ lies in $[0,1]$.
-\pf The first claim is \tref{mathlib-rpow-real-calculus} with $X\ge0$. $X$ is self-adjoint and $0\le X\le\one$ by $\langle1\rangle9$. For real $\lambda<0$ the operator $X-\lambda\one$ is self-adjoint and at least $\abs{\lambda}\one$, so it is invertible; for $\lambda>1$ the same holds for $\lambda\one-X\ge(\lambda-1)\one$.
+\pf The first claim is \tref{mathlib-rpow-real-calculus} with $X\ge0$. $X$ is self-adjoint and $0\le X\le\one$ by $\langle1\rangle9$. By \tref{mathlib-cfc-order} with $r=0$ and $r=1$ every point $\lambda$ of the real spectrum of $X$ has $0\le\lambda\le1$.
 
 \step{2}{2} There are real polynomials $p_j$, $j\in\NN$, with $\norm{X^t-p_j(X)}\to0$ and $p_j(w_i)\to w_i^t$ for every $i$.
-\pf As $t>0$, $g$ is continuous on $[0,1]$. By the theorem of Weierstrass there are real polynomials $p_j$ with $\varepsilon_j=\sup_{x\in[0,1]}\abs{g(x)-p_j(x)}\to0$. By $\langle2\rangle1$ $X^t-p_j(X)=(g-p_j)(X)$, and this has norm at most $\varepsilon_j$ (\tref{mathlib-cfc-calculus}). The second claim holds because $w_i\in[0,1]$ by $\langle1\rangle7$.
+\pf As $t>0$, $g$ is continuous on $[0,1]$. By \tref{mathlib-weierstrass} there are real polynomials $p_j$ with $\varepsilon_j=\sup_{x\in[0,1]}\abs{g(x)-p_j(x)}<1/(j+1)$. By $\langle2\rangle1$ $X^t-p_j(X)=(g-p_j)(X)$, and this has norm at most $\varepsilon_j$ (\tref{mathlib-cfc-calculus}). The second claim holds because $w_i\in[0,1]$ by $\langle1\rangle7$.
 
 \qedstep{2}
 \pf By $\langle1\rangle8$ and induction $X^r\psi_i=w_i^r\psi_i$ for $r\in\NN$, so $p_j(X)\psi_i=p_j(w_i)\psi_i$. Let $j\to\infty$ and use $\langle2\rangle2$.
