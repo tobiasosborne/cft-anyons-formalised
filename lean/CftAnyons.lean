@@ -460,6 +460,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProbeKernel
 import CftAnyons.Results.Carrier.ProbeSeam
+import CftAnyons.Results.Carrier.ProbeTrials
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.RingClockFamily
