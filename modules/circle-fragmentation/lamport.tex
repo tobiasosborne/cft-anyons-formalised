@@ -1,0 +1,109 @@
+\modulehead{circle-fragmentation}{Every circle diffeomorphism is reached from the identity by moves in short arcs that keep short arcs short}
+\begin{statement}
+\texttt{fragmentation}. Let $g\in\CircDiff$ \dref{circle-diffeo-group} and $\varepsilon>0$. There are $m\in\NN$, elements
+$s_0,s_1,\dots$ of $\CircDiff$ and $\delta>0$ with $s_0=1$ and $s_m=g$ such that for every $k<m$ the closure of
+$\{p : s_{k+1}s_k^{-1}p\ne p\}$ lies in an arc $\TurnArc{a}{b}$ \dref{turn-arc} with $b-a<\varepsilon$, and for every $k\le m$ and
+every arc $\TurnArc{a}{b}$ with $b-a<\delta$ the image $s_k\TurnArc{a}{b}$ \dref{proper-arc-image} is an arc $\TurnArc{a'}{b'}$ with
+$b'-a'<\varepsilon$.
+
+\par\texttt{shrink}. Let $K$ be a proper arc \dref{proper-circle-arc} and $\varepsilon>0$. There is $g\in\CircDiff$ such that $gK$ is an arc $\TurnArc{a}{b}$ with
+$b-a<\varepsilon$.
+\end{statement}
+
+\begin{proof}
+Smooth means infinitely often differentiable. A function on $\RR$ is called periodic if it has period $1$. A continuous periodic
+function on $\RR$ is bounded and attains its minimum, because it takes all its values on the compact interval $[0,1]$.
+
+\step{1}{1} Let $0<w\le1/2$. There is a smooth periodic $\beta\colon\RR\to[0,1]$ with $\beta(t)=0$ for $w\le t\le1-w$ and
+$\beta(t)>0$ for $0\le t<w$.
+\pf Let $\lambda\colon\RR\to[0,1]$ be smooth with $\lambda=0$ on $(-\infty,0]$ and $\lambda>0$ on $(0,\infty)$; for instance
+$\lambda(x)=\varphi(x)/(\varphi(x)+\varphi(1-x))$ with $\varphi(x)=\ee^{-1/x}$ for $x>0$ and $\varphi(x)=0$ for $x\le0$. Put
+$\beta(t)=\lambda(\cos2\pi t-\cos2\pi w)$. The function $t\mapsto\cos2\pi t$ is strictly decreasing on $[0,1/2]$ and
+$\cos2\pi(1-t)=\cos2\pi t$. So $\cos2\pi t\le\cos2\pi w$ for $w\le t\le1-w$, and $\cos2\pi t>\cos2\pi w$ for $0\le t<w$.
+
+\step{1}{2} Let $0<w\le1/2$ and let $q>1/w$ be an integer. There are smooth periodic $\chi_l\colon\RR\to[0,\infty)$, $l\in\NN$, with
+$\chi_{l+q}=\chi_l$, $\sum_{l<q}\chi_l=1$, and $\chi_l(t)=0$ for $l/q+w\le t\le l/q+1-w$.
+\pf Let $\beta_l(t)=\beta(t-l/q)$ with $\beta$ of step 1. Then $\beta_{l+q}=\beta_l$ since $\beta$ is periodic. Let
+$D=\sum_{l<q}\beta_l$. For $t\in\RR$ let $t_0=t-\lfloor t\rfloor\in[0,1)$ and $l=\lfloor qt_0\rfloor$. Then $0\le l<q$ and
+$0\le t_0-l/q<1/q<w$, so $\beta_l(t)=\beta(t_0-l/q)>0$. Hence $D>0$ everywhere. Put $\chi_l=\beta_l/D$. The last property is
+that of $\beta$ at $t-l/q\in[w,1-w]$.
+
+\step{1}{3} Let $S_k=\sum_{l<k}\chi_l$ for $k\in\NN$, with $\chi_l$ of step 2. Then $S_{k+q}=S_k+1$ for all $k$, and there is $M$ with
+$|S_k'(t)|\le M$ for all $k\in\NN$ and $t\in\RR$.
+\pf The first claim is $\sum_{l<q}\chi_l=1$ for $k=0$, and it passes from $k$ to $k+1$ because $\chi_{k+q}=\chi_k$. So $S_{k+q}'=S_k'$,
+and every $S_k'$ is one of $S_0',\dots,S_{q-1}'$. These are finitely many continuous periodic functions, so they have a common
+bound.
+
+\step{1}{4} Let $0<w\le1/2$ and $\eta>0$. There are $m\in\NN$, reals $x_k$ and smooth periodic $\theta_k\colon\RR\to\RR$, $k\in\NN$, such that
+$\theta_0=0$, $\theta_m=1$, $0\le\theta_k\le1$ for $k\le m$, $|\theta_k'|\le\eta$ for all $k$, and
+$\theta_{k+1}(t)=\theta_k(t)$ for $x_k+w\le t\le x_k+1-w$.
+\pf With $q$, $\chi_l$, $S_k$, $M$ of steps 2 and 3 let $N\ge1$ be an integer with $M\le\eta N$, and put $m=Nq$, $x_k=k/q$ and
+$\theta_k=S_k/N$. By step 3, $S_{Nq}=S_0+N=N$, so $\theta_m=1$. As $\chi_l\ge0$, $S_k$ is nondecreasing in $k$ and
+$0\le\theta_k\le\theta_m=1$ for $k\le m$. The derivative bound is step 3. Finally $\theta_{k+1}-\theta_k=\chi_k/N$; use step 2.
+
+\step{1}{5} Let $g\in\CircDiff$, let $f$ be a lift of $g$ as in \dref{circle-diffeo-group}, and $\phi(t)=f(t)-t$. Then $\phi$ is periodic, and
+there are $0<c\le1$, $C\ge0$ and $\Lambda\ge0$ with $c\le f'(t)\le\Lambda$ and $|\phi(t)|\le C$ for all $t$.
+\pf $\phi(t+1)=\phi(t)$ by $f(t+1)=f(t)+1$. So $\phi$ and $f'=1+\phi'$ are continuous and periodic, hence bounded. Since $f$ is increasing,
+$f'\ge0$. Since $f$ has a differentiable inverse, the chain rule gives $(f^{-1})'(f(t))f'(t)=1$, so $f'(t)\ne0$. Hence the
+minimum of $f'$ is positive. Let $c$ be the smaller of it and $1$.
+
+\step{1}{6} In the situation of step 5 let $L=\Lambda+2$, and let $\theta\colon\RR\to[0,1]$ be smooth and periodic with
+$|\theta'|\,C\le c/2$. Then $p(t)=t+\theta(t)\phi(t)$ is smooth, $p(t+1)=p(t)+1$, and $0<p'(t)\le L$ for all $t$.
+\pf $p'=1+\theta\phi'+\theta'\phi=(1-\theta)+\theta f'+\theta'\phi$. Since $0\le\theta\le1$, $c\le1$ and $c\le f'$, the first two terms add up to
+at least $c$ and at most $1+\Lambda$. The last term is at most $c/2\le1$ in absolute value. So $c/2\le p'\le\Lambda+2$.
+
+\step{1}{7} Let $p\colon\RR\to\RR$ be smooth with $p(t+1)=p(t)+1$ and $p'>0$. Then there is $h\in\CircDiff$ with $h(\TurnPt{t})=\TurnPt{p(t)}$ for all
+$t$.
+\pf $p$ is strictly increasing, and onto by $p(n)=p(0)+n$ for $n\in\ZZ$ and the intermediate value theorem. Its inverse is smooth
+by the inverse function theorem, and $p^{-1}(t+1)=p^{-1}(t)+1$. By \dref{circle-turn-point}, $t\mapsto\TurnPt{t}$ is a continuous map of $\RR$
+onto the circle, and $\TurnPt{t}=\TurnPt{t'}$ exactly if $t-t'\in\ZZ$. So $\TurnPt{t}\mapsto\TurnPt{p(t)}$ and
+$\TurnPt{t}\mapsto\TurnPt{p^{-1}(t)}$ are well defined and inverse to each other. They are continuous, because $t\mapsto\TurnPt{t}$ maps the
+compact interval $[0,1]$ onto the circle, a Hausdorff space, and hence is a quotient map there. So $h$ is a homeomorphism with the lift
+$p$, as \dref{circle-diffeo-group} requires.
+
+\step{1}{8} Let $g\in\CircDiff$ and $\varepsilon>0$. Take $f,\phi,c,C$ of step 5 and $L$ of step 6, let $\varepsilon_0=\min(\varepsilon,1)$,
+$w=\varepsilon_0/(8L)$ and $\eta=c/(2(C+1))$, and take $m,x_k,\theta_k$ of step 4 for these $w,\eta$. For $k\le m$ let
+$p_k(t)=t+\theta_k(t)\phi(t)$. Then there are $s_k\in\CircDiff$, $k\in\NN$, with $s_k(\TurnPt{t})=\TurnPt{p_k(t)}$ for all $t$ and $k\le m$, and
+$s_0=1$, $s_m=g$.
+\pf As $L\ge2$, $w\le1/16$, so step 4 applies. For $k\le m$ step 6 applies to $\theta_k$, since $\eta C\le c/2$. Step 7 gives $s_k$ for
+$k\le m$; let $s_k=s_m$ for $k>m$. As $\theta_0=0$, $p_0(t)=t$, and as $\theta_m=1$, $p_m=f$. Every point of the circle is some
+$\TurnPt{t}$, so $s_0=1$ and $s_m=g$.
+
+\step{1}{9} In step 8, $0<p_k(b)-p_k(a)\le L(b-a)$ for $k\le m$ and $a<b$.
+\pf $0<p_k'\le L$ by step 6, and the mean value theorem.
+
+\step{1}{10} In step 8 let $\delta=\varepsilon_0/L$. For $k\le m$ and every arc $\TurnArc{a}{b}$ with $a<b<a+1$ and $b-a<\delta$ one has
+$s_k\TurnArc{a}{b}=\TurnArc{p_k(a)}{p_k(b)}$, and $p_k(b)-p_k(a)<\varepsilon$.
+\pf By step 9, $0<p_k(b)-p_k(a)\le L(b-a)<\varepsilon_0\le1$. So \mref{circle-dilations.map_turn_arc} applies to $s_k$ and $p_k$.
+
+\step{1}{11} In step 8 let $k<m$, $y_k=x_k-w$ and $z_k=x_k+w$. The closure of $\{p : s_{k+1}s_k^{-1}p\ne p\}$ lies in
+$\{\TurnPt{t} : p_k(y_k)\le t\le p_k(z_k)\}$.
+\pf Let $s_{k+1}s_k^{-1}p\ne p$. There is $t\in[y_k,y_k+1)$ with $s_k^{-1}p=\TurnPt{t}$, because $\TurnPt{t}$ has period $1$ and takes all
+values. Then $p=\TurnPt{p_k(t)}$ and $s_{k+1}s_k^{-1}p=\TurnPt{p_{k+1}(t)}$, so $p_{k+1}(t)\ne p_k(t)$ and
+$\theta_{k+1}(t)\ne\theta_k(t)$. If $t\ge z_k$, then $x_k+w\le t\le x_k+1-w$, which contradicts step 4. So $y_k\le t\le z_k$, and
+$p_k(y_k)\le p_k(t)\le p_k(z_k)$ since $p_k$ is increasing. The set in the claim is the continuous image of a compact interval,
+hence closed.
+
+\step{1}{12} In step 8 let $k<m$, $a=p_k(x_k-2w)$ and $b=p_k(x_k+2w)$. Then $a<b<a+1$, $b-a<\varepsilon$, and the closure of
+$\{p : s_{k+1}s_k^{-1}p\ne p\}$ lies in $\TurnArc{a}{b}$.
+\pf By step 9, $0<b-a\le4wL=\varepsilon_0/2<\varepsilon_0\le1$. As $p_k$ is strictly increasing,
+$[p_k(x_k-w),p_k(x_k+w)]\subset(a,b)$. Use step 11.
+
+\step{1}{13} \texttt{fragmentation} holds.
+\pf Steps 8, 12 and 10, with $\delta=\varepsilon_0/L>0$.
+
+\step{1}{14} \texttt{shrink} holds.
+\pf By \mref{arc-lifts.exists_turn_arc}, $K=\TurnArc{a}{b}$ with $a<b<a+1$. Let $\rho=(a+1-b)/2>0$. Apply \mref{circle-dilations.dilation} with
+$a-\rho<a\le a\le b<b+\rho\le(a-\rho)+1$ in place of $a<u\le c\le v<b\le a+1$; the last inequality is an equality. Let
+$s=\min(1,\varepsilon/2)\in(0,1]$, and take the diffeomorphism $h_s$ with its lift $F(s,\cdot)$, which is continuous and strictly
+increasing. Then $F(s,a)=a$ and $F(s,b)=a+s(b-a)$. Here $0<s(b-a)<s\le1$ because $0<b-a<1$. By
+\mref{circle-dilations.map_turn_arc}, $h_sK=\TurnArc{a}{a+s(b-a)}$, and $s(b-a)<s<\varepsilon$.
+
+\qedstep{1} \pf Steps 13 and 14.
+\end{proof}
+
+\begin{remark}
+The source interpolates the lifts linearly, $f_\tau=(1-\tau)\,t+\tau f$, and inserts the partition of unity after each increment, in the variable
+$f_\tau(t)$. Here the interpolation parameter itself is a function $\theta_k(t)$, in the variable $t$. No inverse lift has to be
+estimated.
+\end{remark}

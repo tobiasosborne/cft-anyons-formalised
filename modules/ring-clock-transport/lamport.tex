@@ -1,0 +1,128 @@
+\modulehead{ring-clock-transport}{The clock Hamiltonian of the neutral ring on the letter code}
+\begin{statement}
+\textbf{transport.} Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), let the unit $\funit$ of the
+centre, with dual $\funit$, and an object $B$, with a dual $B'$, have standard solutions (\dref{standard-solution}). Let
+$n,R\in\NN$ with $N=nR\ge2$, let $V$ be a finite set, $b$ a family of orthonormal copies of the unit in $B$
+(\dref{unit-copies}) indexed by the decorated letters (\dref{sparse-clock-letter}), and $K$ an operator on the data space.
+Let $J$ be the map from the space of decorated words (\dref{sparse-clock-word-space}) to the neutral ring
+(\dref{word-ring-map}), $P_j$, $j\in\ZZ$, the unused projections (\dref{unused-projection}), $H$ the clock Hamiltonian of the
+ring (\dref{ring-clock-hamiltonian}) at the unit of the centre, and $H_w$ the clock Hamiltonian on words
+(\dref{clock-word-hamiltonian}). Then $\adj JJ=\one$, the range of $J$ is $\bigcap_j\ker P_j$, and $HJ=JH_w$.
+\end{statement}
+\begin{proof}
+\emph{Local notation.} Let $\chi(S)$ be $1$ if the statement $S$ holds and $0$ otherwise. Let $\sigma$ be the permutation
+$i\mapsto i+1$ modulo $N$ of the sites $\upto N$. Words are words of $N$ decorated letters unless a length is given. Let
+$e_u$ be the basis vector of the word $u$ and $b_u$ its unit word (\dref{unit-word}), so $Je_u=b_u$. For $k\in\{1,2\}$ and a
+site $j$, the window of length $k$ at $j$ is $(\sigma^j0,\dots,\sigma^j(k-1))$. Let $u_{(j,k)}$ be the word
+$a\mapsto u_{\sigma^ja}$ of length $k$, and write $u\sim_{j,k}w$ if $u_i=w_i$ for every site $i$ outside the window. For a
+matrix $t$ on the words of length $k$, let $g(t)$ be its gate (\dref{word-gate}) on $B^{\otimes k}$ (\dref{tensor-power}),
+and $g(t)_{[j]}$ the arc operator (\dref{arc-operator}) on the ring space (\dref{ring-hilbert-space}), read as a bounded
+operator (\dref{ring-operator}). The first index of $t$ is the input. Composition of morphisms is written from right to left.
+
+\step{1}{1} (Trace form of the unit) In the trace form of the given standard solution of $\funit$ with dual $\funit$,
+$\ip{\one_{\funit}}{\one_{\funit}}=1$.
+\pf Let $\lambda\colon\funit\otimes\funit\to\funit$ be the left unitor. It is unitary and equal to the right unitor. As
+$\End{\funit}=\CC\one$ (\dref{unitary-fusion-category}), the evaluation is $\adj{R}=x\lambda$ and the coevaluation is
+$R'=y\adj\lambda$ with $x,y\in\CC$. The first two equations of \dref{standard-solution} give $xy=1$. The last one, at the
+identity, says $\adj RR=\adj{R'}R'$, that is $\abs x^2=\abs y^2$. So $\abs x^4=\abs{xy}^2=1$ and $\abs x^2=1$. By
+\dref{ring-hilbert-space}, $\ip{\one}{\one}=\adj RR=\abs x^2$.
+
+\step{1}{2} The unit of the centre has a unitary half-braiding (\dref{unitary-half-braiding}), and every
+$g\colon\funit\to\funit$ is a complex multiple of $\one_{\funit}$.
+\pf The unit is an object of the unitary centre (\dref{unitary-centre}): its half-braiding is made of unitors, which are
+unitary. The second claim is $\End{\funit}=\CC\one$.
+
+\step{1}{3} (Isometry and range) $\adj JJ=\one$ and the range of $J$ is $\bigcap_j\ker P_j$.
+\pf By steps $\langle1\rangle1$ and $\langle1\rangle2$, \mref{neutral-chart-bridge.bridge} applies to the unit of the centre
+with $f=\one_{\funit}$, the clock letters as alphabet, their payloads as payload sets, and $M=N=1+(N-1)$. It gives an isometry
+$J_0$ from the space of decorated words with $J_0e_u=b_uf=b_u$ and with range $\bigcap_j\ker P_j$, where its $P_j$ are those
+of \dref{unused-projection}. By \dref{word-ring-map} $Je_u=b_u$, and the $e_u$ are a basis (\dref{sparse-clock-word-space}),
+so $J=J_0$.
+
+\step{1}{4} (Expansion) For an operator $L$ on the space of decorated words and a word $u$,
+$JLe_u=\sum_w\ip{e_w}{Le_u}\,Je_w$, the sum over all words $w$.
+\pf The $e_w$ are an orthonormal basis (\dref{sparse-clock-word-space}), so $Le_u=\sum_w\ip{e_w}{Le_u}e_w$. Apply $J$.
+
+\step{1}{5} (Windows) Let $k\in\{1,2\}$ and $j$ a site. (a) The $k$ sites of the window are distinct. It is $(j)$ for $k=1$
+and $(j,\sigma j)$ for $k=2$. (b) Let $u$ be a word and $q$ the word $a\mapsto u_{\sigma^j(k+a)}$ of length $N-k$. For a
+word $p$ of length $k$ let $u^p$ be the concatenation of $p$ and $q$ precomposed with $\sigma^{-j}$. Then $u^p=u$ for
+$p=u_{(j,k)}$, and $p\mapsto u^p$ is a bijection from the words of length $k$ onto $\{w:u\sim_{j,k}w\}$ with inverse
+$w\mapsto w_{(j,k)}$.
+\pf As $k\le2\le N$, the numbers $0,\dots,k-1$ are distinct elements of $\upto N$, and $\sigma^j$ is a bijection. Since
+$\sigma^ja$ is $a+j$ modulo $N$, $\sigma^j0=j$ and $\sigma^j1=\sigma j$. This is (a). The word $u^p$ has the letter $p_a$ at
+$\sigma^ja$ for $a<k$ and $u_i$ at $i=\sigma^ja$ for $a\ge k$, that is, at every $i$ outside the window. So
+$u\sim_{j,k}u^p$ and $(u^p)_{(j,k)}=p$. A word $w$ with $u\sim_{j,k}w$ is determined by its letters in the window, so
+$w=u^p$ for $p=w_{(j,k)}$. For $w=u$ this is the first claim.
+
+\step{1}{6} (One gate) For $k\in\{1,2\}$, a matrix $t$ on the words of length $k$, a site $j$ and a word $u$,
+\[
+ g(t)_{[j]}Je_u=\sum_w\chi(u\sim_{j,k}w)\,t(u_{(j,k)},w_{(j,k)})\,Je_w .
+\]
+\pf Apply the gate clause of \mref{neutral-chart-bridge.bridge}, as in step $\langle1\rangle3$, with $k+(N-k)=N$, the scalar
+$c=0$, for which its $T$ is $g(t)$, and the words $p=u_{(j,k)}$ and $q$ of step $\langle1\rangle5$. Its word $w(p',q)$ is
+$u^{p'}$, and $w(p,q)=u$. So $g(t)_{[j]}Je_u=\sum_{p'}t(u_{(j,k)},p')Je_{u^{p'}}$. Replace the sum over $p'$ by a sum
+over $w=u^{p'}$ with step $\langle1\rangle5$(b).
+
+\step{1}{7} (The seam) For $j=N-1$ and $k=2$ the window is $(N-1,0)$, and step $\langle1\rangle6$ reads
+\[
+ g(t)_{[N-1]}Je_u=\sum_w\chi\bigl(u_i=w_i\text{ for }0<i<N-1\bigr)\,t\bigl((u_{N-1},u_0),(w_{N-1},w_0)\bigr)\,Je_w .
+\]
+\pf $\sigma(N-1)=0$, so step $\langle1\rangle5$(a) gives the window. The first letter of the pair is the one at $N-1$. The
+sites outside the window are those with $0<i<N-1$.
+
+\step{1}{8} (Two sites) Let $N=2$ and let $t$ be a matrix on the words of length two. The bonds $j=0$ and $j=1$ have the
+windows $(0,1)$ and $(1,0)$, and
+\[
+ \sum_{j\in\upto2}g(t)_{[j]}Je_u=\sum_w\bigl(t((u_0,u_1),(w_0,w_1))+t((u_1,u_0),(w_1,w_0))\bigr)Je_w .
+\]
+\pf Step $\langle1\rangle5$(a) with $\sigma0=1$ and $\sigma1=0$ gives the windows. No site lies outside them, so
+$u\sim_{j,2}w$ holds for all $w$. In step $\langle1\rangle6$ the complementary word $q$ has length $0$. Add its two instances.
+The two bonds join the same sites in opposite orders, and each contributes its own term.
+
+\step{1}{9} (Transport) Let $k\in\{1,2\}$, let $t_j$, $j\in\upto N$, be matrices on the words of length $k$, and let
+$\tau(w,u)=\sum_j\chi(u\sim_{j,k}w)\,t_j(u_{(j,k)},w_{(j,k)})$. Then for every word $u$,
+$\sum_jg(t_j)_{[j]}Je_u=\sum_w\tau(w,u)Je_w$.
+\pf Sum step $\langle1\rangle6$ over $j$ and interchange the two finite sums. This covers the seam and, for $N=2$, both
+bonds, by steps $\langle1\rangle7$ and $\langle1\rangle8$.
+
+\step{1}{10} (Selector) Let $\delta=N^{-2}$, $C_2$ the gate of the selector pair at $\delta$ (\dref{selector-pair}), and $C_w$
+the clock selector of \dref{clock-word-hamiltonian}. Then $\sum_j(C_2)_{[j]}J=JC_w$.
+\pf By \mref{clock-word-matrix.selector} and step $\langle1\rangle5$(a), $\ip{e_w}{C_we_u}$ is the $\tau(w,u)$ of step
+$\langle1\rangle9$ for $k=2$ and $t_j$ the selector pair. Steps $\langle1\rangle9$ and $\langle1\rangle4$ show that both
+sides agree at every $e_u$.
+
+\step{1}{11} (Hopping) Let $M$ and $G_2$ be the gates of the mark cost (\dref{mark-site}) and of the hopping pair
+(\dref{hopping-pair}), and $G_w$ the mark hopping of \dref{clock-word-hamiltonian}. Then
+$\sum_jM_{[j]}J+\sum_j(G_2)_{[j]}J=J(G_w-N^{-2})$.
+\pf By \mref{clock-word-matrix.hopping}, step $\langle1\rangle5$(a) and $\ip{e_w}{e_u}=\chi(u=w)$, the matrix element
+$\ip{e_w}{(G_w-N^{-2})e_u}$ is the sum of the $\tau(w,u)$ of step $\langle1\rangle9$ for $k=1$ and the mark cost and for
+$k=2$ and the hopping pair. Conclude as in step $\langle1\rangle10$.
+
+\step{1}{12} (Program) Let $Q_j$ be the gate of the one-site matrix of the program at $j$ (\dref{program-site}), and $B_w$ the
+program of \dref{clock-word-hamiltonian} on all word fibres. Then $\sum_j(Q_j)_{[j]}J=JB_w$.
+\pf By \mref{clock-word-matrix.program} and step $\langle1\rangle5$(a), $\ip{e_w}{B_we_u}$ is the $\tau(w,u)$ of step
+$\langle1\rangle9$ for $k=1$ and $t_j$ the one-site matrix at $j$. Conclude as in step $\langle1\rangle10$.
+
+\step{1}{13} $P_jJ=0$ for every $j\in\ZZ$.
+\pf By step $\langle1\rangle3$ the range of $J$ is contained in $\ker P_j$.
+
+\step{1}{14} (Expansion of $H$) Let $s=N^2$, $Z=Z_N$ the number in \dref{clock-site-term}, and $c=2(1-Z^{-1})-N^{-2}$. Then
+\[
+ H=s^{54}\Bigl(\sum_jP_j+\sum_j(C_2)_{[j]}\Bigr)+s^{20}\Bigl(\sum_jM_{[j]}+\sum_j(G_2)_{[j]}-c\Bigr)+\sum_j(Q_j)_{[j]},
+\]
+all sums over $j\in\upto N$.
+\pf By \dref{arc-operator}, $T\mapsto T_{[j]}$ is linear and sends $\one$ to $\one$. By \dref{ring-clock-hamiltonian} $H$ is
+the sum over $j$ of $T_{[j]}$ for the terms $T$ of \dref{clock-site-term} and \dref{clock-bond-term}. The term
+$\one-\sum_lb_l\adj{b_l}$ gives $P_j$ (\dref{unused-projection}). The scalar $-c/N$ occurs $N$ times, and $N\ne0$.
+
+\step{1}{15} $HJ=JH_w$.
+\pf Multiply step $\langle1\rangle14$ by $J$ on the right and insert steps $\langle1\rangle13$, $\langle1\rangle10$,
+$\langle1\rangle11$ and $\langle1\rangle12$. This gives $HJ=J\bigl(s^{54}C_w+s^{20}(G_w-N^{-2}-c)+B_w\bigr)$. As
+$N^{-2}+c=2(1-Z^{-1})$, the bracket is $H_w$ (\dref{clock-word-hamiltonian}).
+
+\qedstep{1} \pf Steps $\langle1\rangle3$ and $\langle1\rangle15$.
+\end{proof}
+\begin{remark}
+The proof uses $N\ge2$ for the windows of length two and for $N\ne0$. The projections $P_j$ commute
+with $H$ and with each other; this is not part of the statement.
+\end{remark}

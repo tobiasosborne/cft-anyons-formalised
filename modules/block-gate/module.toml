@@ -1,0 +1,155 @@
+id = "block-gate"
+title = "Gates on a run of groups as natural families"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "1a9360c4dcccbb094a6a673c1a00b82c46a6823da2da6d107600f9c42a7fde56"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.BlockGate"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
+reviewer = ""
+notes = '''L41 §3 ("giving local unitary natural families") and §2, last paragraph. For every operator T on a groups, unitary or not, since neutral-ring-spin-action lifts spin matrices in the same way (review m3); if T is unitary the family is. The start j is an integer, so windows through the seam are included, and a = 0 and a = m are allowed. The second output is the case of one group for arbitrary words, not only words of a finite family.'''
+
+[[input]]
+kind = "module"
+name = "gate"
+ref = "ring-of-blocks.gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] {m a b N : ℕ} [NeZero (N * m)] (h : a + b = N)
+    (h' : a * m + b * m = N * m) (j : ℤ)
+    (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ S ∈ arcSubalgebra Y Y' h' ((j * m : ℤ) : ZMod (N * m)), ∀ (p : Puncture C)
+      (f : p.obj.obj.1 ⟶ tensorPow (tensorPow Y m) N),
+      block (S : PunctureSum C Y (N * m) →L[ℂ] _) p p (f ≫ (blockPowerIso Y m N).hom) =
+        (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T f ≫ (blockPowerIso Y m N).hom :
+          RingSpace p.obj.obj p.dual Y (N * m))'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "unit-code-ring.arc"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M)
+    (T : tensorPow X k ⟶ tensorPow X k) (t : (Fin k → ι) → (Fin k → ι) → ℂ)
+    (hT : ∀ u, unitWord v k u ≫ T = ∑ u', t u u' • unitWord v k u') (j : ℤ)
+    (f : z.1 ⟶ 𝟙_ C) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h j T (f ≫ unitWord v M (Fin.append u r ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j)))) =
+      ∑ u', t u u' • (f ≫ unitWord v M (Fin.append u' r ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j))))'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "spherical-trace.nested"
+type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[output]]
+name = "run"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ι : Type*} [Fintype ι]
+    {s a b m M : ℕ} [NeZero M] (h : a + b = m) (hM : m * s = M) (h' : a * s + b * s = M) (j : ℤ)
+    (v : ι → (𝟙_ C ⟶ tensorPow Y s))
+    (T : tensorPow (tensorPow Y s) a ⟶ tensorPow (tensorPow Y s) a)
+    (τ : (Fin a → ι) → (Fin a → ι) → ℂ)
+    (hτ : ∀ u, unitWord v a u ≫ T = ∑ u', τ u u' • unitWord v a u') :
+    ∃ W ∈ arcSubalgebra Y Y' h' ((j * s : ℤ) : ZMod M),
+      (T ≫ T† = 𝟙 _ → T† ≫ T = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y M)) ∧
+      ∀ (u : Fin a → ι) (r : Fin b → ι),
+        neutralProjection Y M W ((unitWord v m (Fin.append u r ∘ Fin.cast h.symm ∘
+            ⇑(finRotate m ^ (-j))) ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
+          (∑ u', τ u u' • ((unitWord v m (Fin.append u' r ∘ Fin.cast h.symm ∘
+            ⇑(finRotate m ^ (-j))) ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) :
+              𝟙_ C ⟶ tensorPow Y M)'''
+statement = '''Let $a+b=m$, $ms=M\ge1$, $j\in\ZZ$, let $v_x\colon\funit\to Y^{\otimes s}$ be a finite family and $T\in\End{(Y^{\otimes s})^{\otimes a}}$ with $T v_u=\sum_{u'}\tau_{u,u'}v_{u'}$ on the words $u$ of $a$ letters. There is a natural family $W$ in the arc subalgebra $\ArcAlg{M}{I}$ of the run $I$ of $as$ sites from $js$, unitary if $T$ is, whose neutral block acts on the regrouped words of $m$ letters by $\tau$ on the $a$ letters at the groups $j,\dots,j+a-1$ of the ring and fixes the other letters.'''
+lean = "CategoryTheory.Center.exists_blockGate"
+
+[[output]]
+name = "single"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {s c m M : ℕ} [NeZero M]
+    (hM : m * s = M) (h' : s + c = M) (U : tensorPow Y s ⟶ tensorPow Y s) (p : Fin m) :
+    ∃ W ∈ arcSubalgebra Y Y' h' ((p.val * s : ℕ) : ZMod M),
+      (U ≫ U† = 𝟙 _ → U† ≫ U = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y M)) ∧
+      ∀ h : Fin m → (𝟙_ C ⟶ tensorPow Y s),
+        neutralProjection Y M W
+            ((unitWord id m h ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
+          ((unitWord id m (Function.update h p (h p ≫ U)) ≫ (blockPowerIso Y s m).hom) ≫
+            eqToHom (by rw [hM]) : 𝟙_ C ⟶ tensorPow Y M)'''
+statement = '''Let $ms=M\ge1$, $p<m$ and $U\in\End{Y^{\otimes s}}$. There is a natural family $W$ in the arc subalgebra of the $s$ sites from $ps$, unitary if $U$ is, whose neutral block sends the regrouped word of any maps $h_0,\dots,h_{m-1}\colon\funit\to Y^{\otimes s}$ to the regrouped word with $h_p$ replaced by $Uh_p$.'''
+lean = "CategoryTheory.Center.exists_singleGate"

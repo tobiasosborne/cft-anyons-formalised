@@ -1,0 +1,83 @@
+id = "group-words"
+title = "Words of groups: regrouping and insertion of vacancies"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "e5fcbf235e3cc56eba91c45ddd10660b6ddb79c0bb1101ce89ca4cf45f5782e7"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.GroupWords"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 45e7dc0"
+notes = '''The coherence used silently in L41 §3 when groups of blocks, child pairs and sites are identified, in every monoidal category. A word of n maps h_p into the t-th power of Y is regrouped to nt sites by block-power-iso. The first output identifies the two ways to write a word, with letters from a family and with the maps themselves as letters.'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion-raw"
+
+[[output]]
+name = "letters"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
+    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
+statement = '''For a family $b_x\colon\funit\to X$ and a word $w$ of $M$ indices, the word (\dref{unit-word}) of the maps $b_{w_0},\dots,b_{w_{M-1}}$ is the word $w$ of the family $b$.'''
+lean = "CategoryTheory.unitWord_id_comp"
+
+[[output]]
+name = "append"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {Y : C} {t k n K : ℕ} (e : k + n = K) (e' : k * t + n * t = K * t)
+    (u : Fin k → (𝟙_ C ⟶ tensorPow Y t)) (r : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
+    (λ_ (𝟙_ C)).inv ≫ ((unitWord id k u ≫ (blockPowerIso Y t k).hom) ⊗ₘ
+        (unitWord id n r ≫ (blockPowerIso Y t n).hom)) ≫ (tensorPowIso Y e').hom =
+      unitWord id K (Fin.append u r ∘ Fin.cast e.symm) ≫ (blockPowerIso Y t K).hom'''
+statement = '''Let $u$ be $k$ maps and $r$ be $n$ maps $\funit\to Y^{\otimes t}$. The tensor product of their regrouped words (\dref{block-power-iso}), read on $(k+n)t$ sites through \dref{tensor-power-iso}, is the regrouped word of the concatenation $ur$.'''
+lean = "CategoryTheory.unitWord_append_blockPowerIso"
+
+[[output]]
+name = "regroup"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (s a n : ℕ) (h : Fin n → Fin a → (𝟙_ C ⟶ tensorPow Y s)) :
+    unitWord id n (fun p ↦ unitWord id a (h p) ≫ (blockPowerIso Y s a).hom) ≫
+        (blockPowerIso Y (a * s) n).hom =
+      (unitWord id (n * a) (fun i ↦ h i.divNat i.modNat) ≫ (blockPowerIso Y s (n * a)).hom) ≫
+        eqToHom (by rw [Nat.mul_assoc])'''
+statement = '''Let $h_{p,x}\colon\funit\to Y^{\otimes s}$ for $p<n$ and $x<a$. The regrouped word of the $n$ regrouped words $h_{p,0}\cdots h_{p,a-1}$ is the regrouped word of the $na$ maps $h_{p,x}$ in lexicographic order.'''
+lean = "CategoryTheory.unitWord_unitWord_blockPowerIso"
+
+[[output]]
+name = "insertion"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) {t c n N M : ℕ} (u : List Bool) (hc : u.length = c)
+    (ht : u.count true = t) (hM : (List.replicate n u).flatten.length = M)
+    (hN : (List.replicate n u).flatten.count true = N) (eN : n * t = N) (eM : n * c = M)
+    (h : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
+    (unitWord id n h ≫ (blockPowerIso Y t n).hom) ≫ eqToHom (by rw [eN]) ≫
+        detailInsertion Y i (List.replicate n u).flatten hM hN =
+      (unitWord id n (fun p ↦ h p ≫ detailInsertion Y i u hc ht) ≫ (blockPowerIso Y c n).hom) ≫
+        eqToHom (by rw [eM])'''
+statement = '''Let $u$ be a slot word with $c$ letters, $t$ of them coarse, and let $h_p\colon\funit\to Y^{\otimes t}$ for $p<n$. Inserting $i\colon\funit\to Y$ at the detail slots of the $n$-fold repetition of $u$ (\dref{detail-insertion}) into the regrouped word of $h_0,\dots,h_{n-1}$ gives the regrouped word of $\dins{u}h_0,\dots,\dins{u}h_{n-1}$.'''
+lean = "CategoryTheory.Center.unitWord_blockPowerIso_detailInsertion"

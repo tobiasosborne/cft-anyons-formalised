@@ -1,0 +1,41 @@
+id = "mark-wave"
+title = "The uniform mark refines to the uniform mark"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "1c3b6336a60d1d07ec926c5fc6a0557d2042e1c4130607b65443341df012b986"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.MarkWave"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, a907236"
+notes = '''L41 §3, the isometry on the mark register L_R: the empty register goes to two empty registers and the mark r to the normalised sum of the marks qr, …, q(r+1) - 1 of the two concatenated children, q = 2R'/R. The source has R | R', here R | 2R' is enough. The matrix is existential, since group-pair-step takes any matrix with these two properties. Children 2p and 2p+1 of the parent p as in bin-circuit.'''
+
+[[input]]
+kind = "definition"
+ref = "group-mark-wave"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[output]]
+name = "split"
+type = '''{n m R R' : ℕ} [NeZero n] [NeZero m]
+    (hm : m = 2 * n) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R') :
+    ∃ μ : Option (Fin R) → Option (Fin R') × Option (Fin R') → ℂ,
+      (∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0) ∧
+      ∀ l' : ZMod m → Option (Fin R'), ∑ l : ZMod n → Option (Fin R), markWave n R l *
+        ∏ p, μ (l p) (l' (2 * (p.val : ZMod m)), l' (2 * (p.val : ZMod m) + 1)) = markWave m R' l''''
+statement = '''Let $m=2n$, $R,R'>0$ and $R\mid2R'$. There is a matrix $\mu$ from the mark register $\{\varnothing,0,\dots,R-1\}$ to pairs of registers $\{\varnothing,0,\dots,R'-1\}$ with orthonormal columns such that for every configuration $l'$ of the $m$ children $\sum_l\MWave{n}{R}(l)\prod_p\mu_{(l'_{2p},l'_{2p+1}),\,l_p}=\MWave{m}{R'}(l')$, summed over the configurations $l$ of the $n$ parents.'''
+lean = "CftAnyons.exists_markSplit"
+
+[[output]]
+name = "norm"
+type = '''{n R : ℕ} [NeZero n] (hR : 0 < R) :
+    ∑ l : ZMod n → Option (Fin R), ‖markWave n R l‖ ^ 2 = 1'''
+statement = '''For $R>0$ the wave of \dref{group-mark-wave} is a unit vector: $\sum_l\abs{\MWave{n}{R}(l)}^2=1$.'''
+lean = "CftAnyons.markWave_norm"

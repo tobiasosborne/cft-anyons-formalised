@@ -1,0 +1,72 @@
+\modulehead{arc-generation}{Normal representations of an arc algebra are determined off a finite set of points}
+\begin{statement}
+Let $A$ be a strongly additive net on the circle on $H$ \dref{circle-net}, \dref{circle-net-strongly-additive}, and $K$ a proper arc
+\dref{proper-circle-arc}.
+
+\par\texttt{generated}. Let $F$ be a finite set of points of the circle. Then $A(K)$ is the double commutant of the union of the $A(I)$
+over the proper arcs $I\subseteq K$ with $I\cap F=\emptyset$.
+
+\par\texttt{off\_finite}. Let $F$ be a finite set of points of the circle and let $\pi_1,\pi_2$ be locally normal representations of $A$
+on $\{K\}$ \dref{locally-normal-representation}. If they agree on $A(I)$ for every proper arc $I\subseteq K$ with
+$I\cap F=\emptyset$, they agree on $A(K)$.
+
+\par\texttt{short}. Let $\delta>0$ and let $\pi_1,\pi_2$ be locally normal representations of $A$ on $\{K\}$. If they agree on $A(I)$ for
+every proper arc $I\subseteq K$ shorter than $\delta$ \dref{short-arc}, they agree on $A(K)$.
+\end{statement}
+
+\begin{proof}
+Write $\TurnPt{t}$ for the point with turn coordinate $t$ \dref{circle-turn-point}. The map $t\mapsto\TurnPt{t}$ is continuous and onto,
+has period $1$, and is injective on every $[a,a+1)$. For a proper arc $L$ and a finite set $F$ let $G(L,F)$ be the union of the
+$A(I)$ over the proper arcs $I\subseteq L$ with $I\cap F=\emptyset$. The double commutant of a set $S$ is $S''$; it is monotone in $S$,
+contains $S$, and $S''''=S''$.
+
+\step{1}{1} For every proper arc $L$ and finite $F$, $G(L,F)''\subseteq A(L)$.
+\pf By isotony \dref{circle-net} $G(L,F)\subseteq A(L)$, and $A(L)''=A(L)$ since $A(L)$ is a von Neumann algebra.
+
+\step{1}{2} Let $L$ be a proper arc and $p\in L$. There are proper arcs $I_1,I_2$ with $L\setminus\{p\}=I_1\cup I_2$.
+\pf By \mref{arc-lifts.exists_turn_arc} $L=\TurnArc{a}{b}$ \dref{turn-arc} with $a<b<a+1$, and $p=\TurnPt{t}$ with $a<t<b$. Since
+$s\mapsto\TurnPt{s}$ is injective on $(a,b)$, $L\setminus\{p\}$ is the image of $(a,b)\setminus\{t\}=(a,t)\cup(t,b)$. So $I_1=\TurnArc{a}{t}$ and
+$I_2=\TurnArc{t}{b}$ will do.
+
+\step{1}{3} Let $F$ be finite, $p$ a point, and assume $A(L)\subseteq G(L,F)''$ for every proper arc $L$. If $L\subseteq K$ are proper arcs with
+$p\notin L$, then $A(L)\subseteq G(K,F\cup\{p\})''$.
+\pf An arc $I\subseteq L$ with $I\cap F=\emptyset$ lies in $K$ and does not contain $p$. So $G(L,F)\subseteq G(K,F\cup\{p\})$. Take double
+commutants.
+
+\step{1}{4} For every finite $F$ and every proper arc $K$, $A(K)\subseteq G(K,F)''$.
+\pf Induction on the number of points of $F$, for all $K$ at once. For $F=\emptyset$ the arc $K$ is one of the arcs in the union,
+so $A(K)\subseteq G(K,\emptyset)$. Assume the claim for $F$ and let $p\notin F$. If $p\notin K$, use step 3 with $L=K$. If
+$p\in K$, let $I_1,I_2$ be the arcs of step 2 for $L=K$. Neither contains $p$, so $A(I_1)\cup A(I_2)\subseteq G(K,F\cup\{p\})''$ by step 3. By
+strong additivity \dref{circle-net-strongly-additive} $A(K)=(A(I_1)\cup A(I_2))''\subseteq G(K,F\cup\{p\})''''=G(K,F\cup\{p\})''$.
+
+\step{1}{5} \texttt{generated} holds.
+\pf Steps 1 (with $L=K$) and 4.
+
+\step{1}{6} \texttt{off\_finite} holds.
+\pf By \dref{locally-normal-representation} $\pi_1,\pi_2$ are normal \dref{normal-map}, additive, complex-linear, multiplicative and
+adjoint-preserving on $A(K)$, and $\pi_1(\one)=\one=\pi_2(\one)$. They agree on $G(K,F)\subseteq A(K)$ by assumption, and $G(K,F)''=A(K)$ by
+step 5. So they agree on $A(K)$ by \mref{normal-extension.agree}.
+
+\step{1}{7} Let $a<b<a+1$ and let $I$ be a proper arc with $\TurnPt{a},\TurnPt{b}\notin I$ and $\TurnPt{t}\in I$ for some $t\in(a,b)$. Then
+$I\subseteq\TurnArc{a}{b}$.
+\pf Let $B=\TurnArc{a}{b}$. The compact set $\TurnPt{[a,b]}$ is closed and contains $B$, so the closure of $B$ is $B$ together
+with at most $\TurnPt{a}$ and $\TurnPt{b}$. So $I$ lies in the union of the disjoint open sets $B$ and the complement of the closure of $B$. It is
+connected and meets $B$, so it lies in $B$.
+
+\step{1}{8} Let $a<b<a+1$ with $b-a<\delta$, and let $I\subseteq\TurnArc{a}{b}$ be a proper arc. Then $I$ is shorter than $\delta$.
+\pf By \mref{arc-lifts.exists_turn_arc} $I=\TurnArc{a'}{b'}$ with $a'<b'<a'+1$. The set $T=\{t\in(a',b')\}$ is connected and
+$\TurnPt{T}\subseteq\TurnArc{a}{b}$. Two coordinates of one point differ by an integer, so $T$ lies in the union of the disjoint open intervals $(a+k,b+k)$, $k\in\ZZ$; they are disjoint as $b<a+1$.
+So $T\subseteq(a+k,b+k)$ for one $k$, and $b'-a'\le b-a<\delta$.
+
+\step{1}{9} Let $\delta>0$. There is a finite set $F$ of points such that every proper arc $I$ with $I\cap F=\emptyset$ is shorter than
+$\delta$.
+\pf Let $N$ be an integer with $N>1$ and $N>1/\delta$, and $F=\{\TurnPt{j/N}:0\le j\le N\}$. Let $I\cap F=\emptyset$. As $I$ is not empty, there is
+$t\in[0,1)$ with $\TurnPt{t}\in I$. Let $j$ be the integer part of $tN$. Then $0\le j<N$ and $j/N\le t<(j+1)/N$, and $t\ne j/N$ because
+$\TurnPt{j/N}\in F$. Also $\TurnPt{(j+1)/N}\in F$. So $I\subseteq\TurnArc{j/N}{(j+1)/N}$ by step 7, as $1/N<1$. Now step 8 applies, because $1/N<\delta$.
+
+\step{1}{10} \texttt{short} holds.
+\pf Let $F$ be the set of step 9. An arc $I\subseteq K$ with $I\cap F=\emptyset$ is shorter than $\delta$, so $\pi_1=\pi_2$ on $A(I)$ by assumption. Now
+\texttt{off\_finite} (step 6) applies.
+
+\qedstep{1} \pf Steps 5, 6 and 10.
+\end{proof}
