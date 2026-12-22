@@ -1,0 +1,103 @@
+\modulehead{hilbert-direct-limit}{Isometries between Hilbert spaces have a Hilbert direct limit}
+\begin{statement}
+\textbf{exists.} Let $K_k$, $k\in\NN$, be complex inner product spaces and $V_k\colon K_k\to K_{k+1}$ linear isometries
+(\dref{isometry}). There are a complex Hilbert space $G$ and linear isometries $j_k\colon K_k\to G$ with
+$j_{k+1}V_k=j_k$ for every $k$ such that the union of the ranges of the $j_k$ is dense in $G$.
+
+\textbf{unique.} Let $(G,(j_k))$ and $(G',(j'_k))$ be complex Hilbert spaces with linear isometries from the $K_k$ such
+that $j_{k+1}V_k=j_k$ and $j'_{k+1}V_k=j'_k$ for every $k$, each with a dense union of ranges. There is exactly one
+unitary $U\colon G\to G'$ with $Uj_k=j'_k$ for every $k$.
+\end{statement}
+\begin{proof}
+The spaces $K_k$ need not be complete. A linear isometry here is a linear map with $\norm{Vx}=\norm{x}$ for all $x$. By
+polarisation it satisfies $\ip{Vx}{Vy}=\ip{x}{y}$, and it is injective. Steps $\langle1\rangle1$--$\langle1\rangle6$ prove
+\textbf{exists} and steps $\langle1\rangle7$--$\langle1\rangle10$ prove \textbf{unique}.
+
+\step{1}{1} (Transition maps) There are linear isometries $V_{l,i}\colon K_i\to K_l$ for $i\le l$ with $V_{i,i}=\one$,
+$V_{l+1,i}=V_lV_{l,i}$, and $V_{m,l}V_{l,i}=V_{m,i}$ for $i\le l\le m$.
+\pf Fix $i$ and define $V_{l,i}$ by recursion on $l\ge i$ by the first two formulas. The identity is a linear isometry and
+a composition of linear isometries is one. The third formula holds for $m=l$, as $V_{l,l}=\one$. If it holds for $m$, then
+$V_{m+1,l}V_{l,i}=V_mV_{m,l}V_{l,i}=V_mV_{m,i}=V_{m+1,i}$. So it holds for all $m\ge l$ by induction.
+
+\step{1}{2} (The set $E$) On the pairs $(i,x)$ with $i\in\NN$, $x\in K_i$, let $(i,x)\sim(i',x')$ if there is $l\ge i,i'$
+with $V_{l,i}x=V_{l,i'}x'$. This is an equivalence relation. Let $E$ be the set of classes $[i,x]$. Then (a)
+$[i,x]=[l,V_{l,i}x]$ for $l\ge i$; (b) any finitely many elements of $E$ have representatives at one common stage; (c)
+$[i,x]=[i,y]$ only if $x=y$.
+\pf Reflexivity and symmetry are immediate from the definition. If $V_{l,i}x=V_{l,i'}x'$ and
+$V_{l',i'}x'=V_{l',i''}x''$, let $m\ge l,l'$. Applying $V_{m,l}$ and $V_{m,l'}$ and step $\langle1\rangle1$ gives
+$V_{m,i}x=V_{m,i'}x'=V_{m,i''}x''$, which is transitivity. For (a), at stage $l$ both sides give $V_{l,i}x$, as
+$V_{l,l}=\one$. For (b), apply (a) with $l$ the largest of the given stages. For (c), $V_{l,i}x=V_{l,i}y$ for some $l$,
+and $V_{l,i}$ is injective.
+
+\step{1}{3} ($E$ is a vector space) There is exactly one structure of a complex vector space on $E$ with
+$[i,x]+[i,y]=[i,x+y]$ and $c[i,x]=[i,cx]$ for all $i\in\NN$, $x,y\in K_i$ and $c\in\CC$. Its zero is $[i,0]$, for any $i$.
+\pf Given two elements, represent them at a common stage $i$ by step $\langle1\rangle2$(b), as $[i,x]$ and $[i,y]$, and
+let the sum be $[i,x+y]$. If $[i',x']$ and $[i',y']$ are other representatives of the same elements, choose $m$ so large
+that $V_{m,i}x=V_{m,i'}x'$ and $V_{m,i}y=V_{m,i'}y'$; by step $\langle1\rangle1$ an equality at one stage persists at
+later ones. Since the maps are linear, $V_{m,i}(x+y)=V_{m,i'}(x'+y')$, so $[i,x+y]=[i',x'+y']$. The product with $c$ is
+well defined in the same way: $V_{m,i}(cx)=cV_{m,i}x=cV_{m,i'}x'=V_{m,i'}(cx')$. The axioms of a vector space involve at
+most three vectors; at a common stage they are the axioms of $K_i$. The class $[i,0]$ does not depend on $i$, because
+$V_{l,i}0=0$. The formulas determine the operations by step $\langle1\rangle2$(b).
+
+\step{1}{4} ($E$ is an inner product space) There is an inner product on $E$ with $\ip{[i,x]}{[i,y]}=\ip{x}{y}$ for all
+$i\in\NN$ and $x,y\in K_i$.
+\pf Define it by this formula at a common stage (step $\langle1\rangle2$(b)). With other representatives at a stage $i'$
+and $m$ as in step $\langle1\rangle3$,
+$\ip{x}{y}=\ip{V_{m,i}x}{V_{m,i}y}=\ip{V_{m,i'}x'}{V_{m,i'}y'}=\ip{x'}{y'}$, as the transition maps preserve inner products
+(step $\langle1\rangle1$). Conjugate symmetry, linearity in the second and conjugate linearity in the first slot, and
+$\ip{[i,x]}{[i,x]}\ge0$ hold because they hold in $K_i$ and by step $\langle1\rangle3$. If $\ip{[i,x]}{[i,x]}=0$, then
+$\norm{x}^2=0$, so $x=0$ and $[i,x]=[i,0]=0$.
+
+\step{1}{5} (The maps into $E$) For $k\in\NN$ let $e_k\colon K_k\to E$, $e_kx=[k,x]$. Each $e_k$ is a linear isometry,
+$e_{k+1}V_k=e_k$, and $E$ is the union of the ranges of the $e_k$.
+\pf $e_k$ is linear by step $\langle1\rangle3$, and $\norm{e_kx}^2=\ip{x}{x}=\norm{x}^2$ by step $\langle1\rangle4$. By
+step $\langle1\rangle1$, $V_{k+1,k}=V_kV_{k,k}=V_k$, so $[k+1,V_kx]=[k,x]$ by step $\langle1\rangle2$(a). Every element of
+$E$ is a class $[k,x]=e_kx$.
+
+\step{1}{6} (\textbf{exists}) There are $G$ and $(j_k)$ as claimed. The space $G$ lives in the universe of the $K_k$.
+\pf Let $G$ be the metric completion of $E$: the classes of Cauchy sequences in $E$, two sequences $(x_n)$, $(y_n)$ being
+identified when $\norm{x_n-y_n}\to0$, with $E$ embedded as the constant sequences. It is complete and $E$ is dense in it.
+The vector space operations are defined term by term. For Cauchy sequences, which are bounded,
+\[
+ \abs{\ip{x_n}{y_n}-\ip{x_m}{y_m}}\le\norm{x_n-x_m}\norm{y_n}+\norm{x_m}\norm{y_n-y_m},
+\]
+so $\lim_n\ip{x_n}{y_n}$ exists; by the same estimate it depends only on the classes. It is sesquilinear, conjugate
+symmetric and nonnegative on the diagonal as a limit, extends the inner product of $E$, and
+$\lim_n\norm{x_n}^2=0$ means that $(x_n)$ is identified with $0$. The metric of $G$ is the one of this inner product. So
+$G$ is a complex Hilbert space and the inclusion $\iota\colon E\to G$ is a linear isometry with dense range. Let
+$j_k=\iota e_k$. By step $\langle1\rangle5$ it is a linear isometry, $j_{k+1}V_k=\iota e_{k+1}V_k=\iota e_k=j_k$, and the
+union of the ranges is $\iota(E)$, which is dense. As $E$ is a quotient of the disjoint union of the $K_k$ over the
+countable set $\NN$, and $G$ is a quotient of a set of sequences in $E$, no larger universe is used.
+
+\step{1}{7} (Equal inner products) Let $(G,(j_k))$ and $(G',(j'_k))$ be as in \textbf{unique}. For all $k,l\in\NN$,
+$\psi\in K_k$ and $\varphi\in K_l$, $\ip{j'_k\psi}{j'_l\varphi}=\ip{j_k\psi}{j_l\varphi}$.
+\pf First, $j_mV_{m,k}=j_k$ for $m\ge k$: this holds for $m=k$, and
+$j_{m+1}V_{m+1,k}=j_{m+1}V_mV_{m,k}=j_mV_{m,k}$ by step $\langle1\rangle1$ and the hypothesis on the $j_k$. In the same
+way $j'_mV_{m,k}=j'_k$, by the hypothesis on the $j'_k$. Let $m\ge k,l$. As $j_m$ and $j'_m$ preserve inner products,
+both sides are equal to $\ip{V_{m,k}\psi}{V_{m,l}\varphi}$.
+
+\step{1}{8} There is a linear isometry $U\colon G\to G'$ with $Uj_k\psi=j'_k\psi$ for all $k\in\NN$ and $\psi\in K_k$.
+\pf Let $D$ be the union of the ranges of the $j_k$. These are subspaces, and they increase, since $j_k=j_{k+1}V_k$. So $D$
+is a subspace, and it is dense by hypothesis. If $j_k\psi=j_l\varphi$, then expanding the square and step
+$\langle1\rangle7$ give $\norm{j'_k\psi-j'_l\varphi}^2=\norm{j_k\psi-j_l\varphi}^2=0$. So $U_0j_k\psi=j'_k\psi$ defines a
+map $U_0\colon D\to G'$. Two vectors of $D$ lie in the range of one $j_k$, and $j_k$, $j'_k$ are linear isometries, so
+$U_0$ is linear and $\norm{U_0v}=\norm{v}$. For $v\in G$ choose $v_n\in D$ with $v_n\to v$. Then $(U_0v_n)$ is a Cauchy
+sequence in the complete space $G'$. Its limit $Uv$ does not depend on the choice of the sequence, because
+$\norm{U_0v_n-U_0w_n}=\norm{v_n-w_n}$. Linearity and $\norm{Uv}=\norm{v}$ pass to the limit, and $U=U_0$ on $D$.
+
+\step{1}{9} The map $U$ of step $\langle1\rangle8$ is onto, so it is unitary.
+\pf The range of the isometry $U$ is complete, since $G$ is complete, so it is closed in $G'$. It contains
+$Uj_k\psi=j'_k\psi$ for all $k$ and $\psi$, and these vectors are dense in $G'$ by hypothesis. So the range is $G'$. A
+linear isometry of $G$ onto $G'$ is unitary.
+
+\step{1}{10} If $U,U'\colon G\to G'$ are unitaries with $Uj_k=j'_k=U'j_k$ for every $k$, then $U=U'$.
+\pf $U$ and $U'$ are continuous and agree on the union of the ranges of the $j_k$, which is dense in $G$.
+
+\qedstep{1} \pf \textbf{exists} is step $\langle1\rangle6$. In \textbf{unique}, a unitary with the property exists by
+steps $\langle1\rangle8$ and $\langle1\rangle9$, and there is only one by step $\langle1\rangle10$.
+\end{proof}
+\begin{remark}
+The representations $\sigma_k$ of \mref{observable-limit-irreducible.exists} exist on the space $G$ of \textbf{exists} when
+the $V_k$ are the isometries of a stage tower (\dref{stage-tower}) with an observable tower (\dref{observable-tower}). This
+is the example at the end of the Lean file. It is not used in the proof.
+\end{remark}
