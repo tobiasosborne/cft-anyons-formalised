@@ -1,0 +1,17 @@
+# Review 1 of sector-clock-chart
+
+Reviewer: GPT-6.2 Sol. Prover: Claude Opus 5.6. 2026-12-22.
+Verdict: ACCEPT
+
+## Findings
+
+1. **Minor**, ⟨1⟩4 and ⟨1⟩8⟨2⟩1, ⟨2⟩3, ⟨2⟩5, ⟨2⟩7. The word argument of `markWord` and `pairWord` must be a family of unit letters, including at the ignored mark or probe index. The displayed `x` and `u` carry the charged maps there. Use the actual unit letters off the ignored index and any fixed unit letter there, for example `[R;blank]`. For the blank carry use `[L;blank]` at the old probe index so the updated word also has the required unit letter at the vacated site.
+2. **Nit**, output `chart` (ii). The Lean interface gives the block component equality while the Lamport statement also explicitly names the edge target. The target equality follows from the source hypothesis and `HopEdge.tgt`, as shown in ⟨1⟩17⟨2⟩1. The formulations agree under the declared hypotheses.
+
+## Checked
+
+- Compared the interface, statement, and definitions, including the branch range in `ClockPathChart`, the pointwise equalities for `TrialObjects.start` and `TrialObjects.back`, and the final-branch index. The bound `h : 2 ≤ n * R` follows from `hn` and `hR` and supplies the proof argument for the operators. All imported types match their registered outputs. The chart captures the finite-ring ingredient of L68 §2 and uses the seam orientation of L7 §2.
+- Re-derived ⟨1⟩1–⟨1⟩8 from the ordered payloads and object words. Equation (1) converts the carry's pair gate to a fixed map on the two-letter object. The window and the two sweep word isomorphisms then give one coefficient map for every datum. The all-blank sweep is admissible, `probe-seam.step` fixes its coefficient, and the isometric embedding on that basis word is injective. For absorption the ordered input is `(L, B¹)` at `(N−1, 0)`. Cancelling the source left unitor meets `probe-seam.wrap`, whose bend gives exactly `T.back`. In the replacement lemma the empty finite sum in `object-words.arc` is zero, using `B′ = B` and `κ = 𝟙` in the program's vanishing case.
+- Checked ⟨1⟩9–⟨1⟩16. In `unit-chart.chart`, take the operator on the code to be zero and its positive parameter to be one. The symmetry hypothesis is then immediate and the returned `Sh` has the two claimed restrictions. Its powers preserve the branch spaces since they contain the code. The five edge types are forced by the two changed cells and the ordered replacement, with weight δ on the source in the emit and collect rows. The adjoint collect and extend gates use the inclusion of the smaller data space. The absent-branch fields are vacuous at length `N−1`.
+- Checked ⟨1⟩17–⟨1⟩18. The hop preserves physical data order. At wrap, the permutation power `σ^N` is the identity while `U^(−N)` precomposes with `inverseTwist`. On the stated eigenspace this gives `U^N χ = τ⁻¹ χ`. The program uses its source word as the first argument of `programSite`, giving the matrix coefficient with the output basis vector in the first inner-product slot. The successor of the final head is `j`, and `S_N^N = 1`, including when the head is at `N−1`. Thus the coordinate matrix is `Z_N/δ²` times `K_q` on the code, using only code invariance. The projected hop and program already land in their target sectors.
+- Independently enumerated the rotated move endpoints and checked program index order with a nonsymmetric matrix unit for `(n,R,|V|) = (2,2,1), (2,2,2), (2,3,2), (3,2,2)`. These checks exercise the seam and the smallest allowed ring.
