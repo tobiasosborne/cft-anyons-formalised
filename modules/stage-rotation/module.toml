@@ -1,0 +1,114 @@
+id = "stage-rotation"
+title = "The rotation of the ring is an element of the stage algebra"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md", "research/reviews/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.StageRotation"
+prover = ""
+reviewer = ""
+notes = '''L42 §2, last paragraph: "the represented families of these unitaries". natural is the naturality of the ring rotation in the puncture, which bank-cut-independence and ring-of-blocks prove privately. For M = 0 the rotation is the identity. The reviewer of audits/2026-12-22-lattice-vacuum-limit.md proved exists in Lean (scratch/clock/review-lvl/Rot.lean).'''
+
+[[input]]
+kind = "module"
+name = "setting"
+ref = "lattice-annulus.setting"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y']
+  {k n M : ℕ} [NeZero M] (h : k + n = M) (B : tensorPow Y k ⟶ tensorPow Y k), B† = B → 
+  ringOp a' (ringRotation z Y Y' M).toLinearMap ∈ unitary (RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M) ∧
+  ∃ b : ZMod M → RingSpace z a' Y M →L[ℂ] RingSpace z a' Y M, (∀ j : ℤ, b j = ringOp a' (arcOp z Y Y' h j B)) ∧ (∀ j, IsSelfAdjoint (b j)) ∧
+    (∀ j, b (j + 1) * ringOp a' (ringRotation z Y Y' M).toLinearMap = ringOp a' (ringRotation z Y Y' M).toLinearMap * b j) ∧
+    ∀ i j, Disjoint (cyclicArc M k i) (cyclicArc M k j) → Commute (b i) (b j)'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "stage-algebra.norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) : ‖stageEquiv Y M a‖ = ‖a‖'''
+
+[[input]]
+kind = "definition"
+ref = "stage-rotation"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "natural-family"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[output]]
+name = "natural"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {z₁ z₂ : Center C} (h : z₁ ⟶ z₂) (Y Y' : C)
+    [ExactPairing Y Y'] (M : ℕ) (f : z₂.1 ⟶ tensorPow Y M) :
+    ringRotation z₁ Y Y' M (h.f ≫ f) = h.f ≫ ringRotation z₂ Y Y' M f'''
+statement = '''Let $Y$ have a solution of the conjugate equations, $h\colon z_1\to z_2$ a morphism of the centre and $M\in\NN$. For every $f\in\Kz{z_2}{M}$ the ring rotation satisfies $U(f\,h)=U(f)\,h$ (\dref{ring-rotation}).'''
+lean = "CategoryTheory.Center.ringRotation_source"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) :
+    ∃! ρ : unitary (StageAlgebra C Y M), IsStageRotation Y Y' M ρ'''
+statement = '''Let $Y$ have a standard solution and $M\in\NN$. There is exactly one stage rotation (\dref{stage-rotation}) in $\StAlg{M}$.'''
+lean = "CategoryTheory.Center.exists_stageRotation"

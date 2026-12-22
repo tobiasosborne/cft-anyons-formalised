@@ -1,0 +1,59 @@
+id = "short-time-band"
+title = "Short-time averages of a Hamiltonian with a low band close to a code"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L57"]
+source_files = ["research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.ShortTimeBand"
+prover = ""
+reviewer = ""
+notes = '''L57 §4 for one stage, by a different argument: the source identifies the low band with the cutoff space by a last polar step, which needs the cutoff energies to be small against the padding. Here no polar step is used, only the unitary Duhamel estimate on the whole band, so no bound on the energies of the code enters. ε and S depend on f and ρ only. No sign of B or Q is assumed and f may be complex. The proof is in modules/lattice-time-width/proposal.md, checked on paper in audits/2026-12-22-lattice-time-width.md, §2, with all constants. The estimate for the heats e^{-ηB} is not claimed. Not waived: one independent review.'''
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (ξ : H) : Continuous fun t : ℝ ↦ stripUnitary X t ξ'''
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "band"
+type = '''{f : ℝ → ℂ} (hf : Integrable f) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ ε S : ℝ, 0 < ε ∧ 0 < S ∧ ∀ {E' 𝒳 H : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℂ E']
+      [FiniteDimensional ℂ E'] [CompleteSpace E'] [NormedAddCommGroup 𝒳] [InnerProductSpace ℂ 𝒳]
+      [FiniteDimensional ℂ 𝒳] [CompleteSpace 𝒳] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+      (B : E' →L[ℂ] E') (_ : IsSelfAdjoint B) (Q : 𝒳 →L[ℂ] 𝒳) (_ : IsSelfAdjoint Q)
+      (W : 𝒳 →ₗᵢ[ℂ] E') (_ : ∀ x, B (W x) ∈ LinearMap.range W.toLinearMap)
+      (_ : ∀ x y, ‖⟪W x, B (W y)⟫_ℂ - ⟪x, Q y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖)
+      (X : H →L[ℂ] H) (_ : 0 ≤ X) (_ : X ≤ 1) (_ : Function.Injective X)
+      (E : H →L[ℂ] 𝒳) (_ : IsStarProjection (adjoint E ∘L E))
+      (_ : ∀ t : ℝ, NormedSpace.exp (((t : ℂ) * Complex.I) • Q) ∘L E = E ∘L stripUnitary X t)
+      (Λ : H →L[ℂ] E') (_ : ‖Λ‖ ≤ 1) (_ : ‖W.toContinuousLinearMap ∘L E - Λ‖ ≤ ε)
+      (g : ℝ) (_ : ∀ x, adjoint E x = 0 → g * ‖x‖ ^ 2 ≤ (⟪x, Q x⟫_ℂ).re)
+      (_ : ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ, g * ‖x‖ ^ 2 ≤ (⟪x, B x⟫_ℂ).re)
+      (η : ℝ) (_ : 0 < η) (_ : η ≤ 1) (_ : S ≤ η * g) (φ : E'),
+      ‖(∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • NormedSpace.exp (((t : ℂ) * Complex.I) • B) φ) -
+        Λ (∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • stripUnitary X t (adjoint Λ φ))‖ ≤ ρ * ‖φ‖'''
+statement = '''Let $f\colon\RR\to\CC$ be integrable and $\rho>0$. There are $\varepsilon,S>0$ such that the following holds for all finite-dimensional Hilbert spaces $E'$, $\mathcal X$ and every Hilbert space $H$. Let $B\in\BH{E'}$ and $Q\in\BH{\mathcal X}$ be self-adjoint, $W\colon\mathcal X\to E'$ an isometry whose range is invariant under $B$, with $\abs{\ip{Wx}{BWy}-\ip x{Qy}}\le\varepsilon\norm x\norm y$. Let $X\in\BH{H}$ be injective with $0\le X\le\one$, $E\colon H\to\mathcal X$ bounded with $\adj EE$ a projection and $\ee^{\ii tQ}E=E\,\Ug{X}{t}$ for all real $t$ (\dref{strip-unitary}), and $\Lambda\colon H\to E'$ with $\norm\Lambda\le1$ and $\norm{WE-\Lambda}\le\varepsilon$. Let $g\in\RR$ with $\ip x{Qx}\ge g\norm x^2$ whenever $\adj Ex=0$ and $\ip x{Bx}\ge g\norm x^2$ for $x$ orthogonal to the range of $W$. Let $0<\eta\le1$ with $\eta g\ge S$. Then for every $\varphi\in E'$ $$\norm{\int_\RR\eta^{-1}f(t/\eta)\,\ee^{\ii tB}\varphi\,dt-\Lambda\int_\RR\eta^{-1}f(t/\eta)\,\Ug{X}{t}\adj\Lambda\varphi\,dt}\le\rho\norm\varphi.$$'''
+lean = "CftAnyons.exists_norm_average_sub_le"
