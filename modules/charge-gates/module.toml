@@ -1,0 +1,132 @@
+id = "charge-gates"
+title = "An operator in slot 0 of the reference copies stays near cut 0 under all gates"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.ChargeGates"
+prover = ""
+reviewer = ""
+notes = '''briefs/l68.md §2.3: the light cone of one slot. P_0(x) is the conjugate of Place_0(u) by the gates of stage 0. If P_k acts on the labels [a,b] and its cuts are there, the moves widen [a,b] by two on each side, filling doubles the labels, and the new gates add one: [a,b] → [2a-4, 2b+5]. From [-2,1] this gives [4-6·2^k, 6·2^k-5], which lies in the range [-6·2^k, 6·2^k-1] of the statement. Labels count modulo N_k; if N_k ≤ 12·2^k the statement on the outside is empty.
+No net property is used, only that the gates are unitaries in neighbouring slots and that the fresh slots are filled with a unit vector. u need not be a charge.'''
+
+[[input]]
+kind = "definition"
+ref = "moving-vacuum-data"
+
+[[input]]
+kind = "definition"
+ref = "cut-gates"
+
+[[input]]
+kind = "definition"
+ref = "cut-count"
+
+[[input]]
+kind = "definition"
+ref = "cut-moves"
+
+[[input]]
+kind = "definition"
+ref = "cut-inserts"
+
+[[input]]
+kind = "definition"
+ref = "transition-gate"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-filling"
+
+[[input]]
+kind = "definition"
+ref = "tensor-slot-extension"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "even-label"
+
+[[input]]
+kind = "definition"
+ref = "odd-label"
+
+[[input]]
+kind = "definition"
+ref = "circle-rotation"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "round"
+ref = "cut-change.round"
+type = '''CircleNet.commute_round'''
+
+[[input]]
+kind = "module"
+name = "fill"
+ref = "tensor-slot-extension.fill"
+type = '''HilbertTensorPow.extendSlots_fillSlots'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "tensor-slot-extension.commute_place"
+type = '''HilbertTensorPow.commute_place_placePair'''
+
+[[input]]
+kind = "module"
+name = "commute_pairs"
+ref = "tensor-slot-extension.commute_pairs"
+type = '''HilbertTensorPow.commute_placePair_placePair'''
+
+[[input]]
+kind = "module"
+name = "pair"
+ref = "tensor-slot-extension.pair"
+type = '''HilbertTensorPow.extendSlots_placePair'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "tensor-slot-extension.unique"
+type = '''HilbertTensorPow.eq_extendSlots'''
+
+[[output]]
+name = "exists"
+type = '''{A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R)
+    (u : unitary (H →L[ℂ] H)) (k : ℕ) :
+    ∃ P : (Fin (cutCount D.m k) → UnitAddCircle) →
+        unitary (HilbertTensorPow H (cutCount D.m k) →L[ℂ] HilbertTensorPow H (cutCount D.m k)),
+      (∀ x ζ, (P x).val (D.cutGates k x ζ) =
+        D.cutGates k x (HilbertTensorPow.place 0 (u : H →L[ℂ] H) ζ)) ∧
+      (∀ x (l : Fin (cutCount D.m k)), 6 * 2 ^ k ≤ l.val → l.val + 6 * 2 ^ k < cutCount D.m k →
+        ∀ v : H →L[ℂ] H, Commute (P x).val (HilbertTensorPow.place l v)) ∧
+      ∀ x x', (∀ l : Fin (cutCount D.m k),
+        l.val < 6 * 2 ^ k ∨ cutCount D.m k ≤ l.val + 6 * 2 ^ k → x l = x' l) → P x = P x''''
+statement = '''Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}. Let $u$ be a unitary on $H$, $k\in\NN$, $N_k$ the number of cuts of stage $k$ \dref{cut-count} and $\CutGates{k}{x}$ the gates \dref{cut-gates}. Then for every configuration $x$ of stage $k$ there is a unitary $P(x)$ on $\HTensorPow{H}{N_k}$ such that $P(x)\CutGates{k}{x}=\CutGates{k}{x}\Place{0}{u}$ \dref{tensor-place}; $P(x)$ commutes with $\Place{l}{v}$ for every bounded $v$ on $H$ and every label $l$ with $6\cdot2^k\le l<N_k-6\cdot2^k$; and $P(x)=P(x')$ whenever $x_l=x'_l$ for all labels $l$ with $l<6\cdot2^k$ or $l\ge N_k-6\cdot2^k$.'''
+lean = "CftAnyons.MovingVacuumData.exists_charge_gates"
