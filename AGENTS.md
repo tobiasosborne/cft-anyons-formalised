@@ -158,7 +158,7 @@ Mathlib naming, style and docstrings. Reuse Mathlib before defining anything. Ge
   push or delegate.
 - **Subagents** (orchestrators, provers, reviewers, Lean provers and auditors) are Claude only —
   Claude Opus 5.6 (Tobias, 2026-12-22). No Gemini, Codex (Sol, Astra), Muse or Fable subagents.
-- Run `python3 scripts/pace.py` before dispatching. Work up to pace and not beyond it. The
+- Run `python3 scripts/pace.py` before dispatching. Work up to pace; stop only when well over it (Tobias, 2026-12-22). The
   cft-anyons thread draws on the same Claude quota.
 
 ## Upstream
