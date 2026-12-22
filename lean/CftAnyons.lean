@@ -216,6 +216,7 @@ import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
+import CftAnyons.ForMathlib.CompressionCommute
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.InnerProductFamily
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
@@ -703,6 +704,8 @@ import CftAnyons.Results.Nets.TransitionGateRules
 import CftAnyons.Results.Nets.TwoCopyFamily
 import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
+import CftAnyons.Results.Nets.TwoIntervalGrowth
+import CftAnyons.Results.Nets.TwoIntervalGrowth.BasisExtension
 import CftAnyons.Results.Nets.TypeOneRigidity
 import CftAnyons.Results.Nets.UltralocalCode
 import CftAnyons.Results.Nets.UltralocalCode.Cells
