@@ -179,7 +179,7 @@ term = "decorated letter of the sparse unit clock"
 statement = '''For $N=nR$ sites and a finite spin basis $V$, a pair of a clock letter $a$ of the one-candidate clock on $N$ sites and a payload of $a$ (\dref{sparse-clock-payload}).'''
 notes = '''L41 §2: the letters b of the unit copies v_b in B = Y^{⊗m}. The finite type that indexes the unit copies of one block. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.Letter"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''abbrev Letter (n R : ℕ) (V : Type*) :=
   Σ a : ClockLetter Unit (n * R), Payload n R V a'''
 uses = ["sparse-clock-payload", "clock-letter"]
@@ -190,7 +190,7 @@ term = "space of decorated words of the sparse unit clock"
 statement = '''The orthogonal direct sum over all clock words $w$ on $N=nR$ sites, legal or not, of the word fibres (\dref{sparse-clock-word-fibre}). Its orthonormal basis is indexed by the words of $N$ decorated letters (\dref{sparse-clock-letter}).'''
 notes = '''The word space of the selector modules (word-space) for the sparse unit clock. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.Words"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''abbrev Words (n R : ℕ) (V : Type*) [Fintype V] :=
   PiLp 2 (Fibre n R V)'''
 uses = ["sparse-clock-word-fibre", "word-space", "sparse-clock-letter"]
@@ -201,7 +201,7 @@ term = "kernel norm of the clock"
 statement = '''For $N\in\NN$, $Z_N=1+(2N-1)\delta^2$ with $\delta=N^{-2}$, the squared norm of the unnormalised kernel vector of the clock.'''
 notes = '''L41 §1: Z = 1 + (2N−1)δ². The sum N + (N−1) is not contracted, to agree with sparse-selector-limit at m = N − 1. δ is the inverse square of the cast of a natural number (convention 8 of the review). Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.clockNorm"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def clockNorm (N : ℕ) : ℝ := 1 + ((N : ℝ) + (N - 1 : ℕ)) * (((N : ℝ) ^ 2)⁻¹) ^ 2'''
 uses = []
 
@@ -211,7 +211,7 @@ term = "two-site matrix of the clock selector"
 statement = '''For $\delta\in\RR$ the matrix on pairs of decorated letters (\dref{sparse-clock-letter}) that is the sum of the diagonal matrix with entry $1$ at the pairs that are not adjacent (\dref{clock-adjacency}) and of the Gram matrix of the move rows: one row for every decorated pair $x$ and every pair $b$ of clock letters to which the letters of $x$ move (\dref{clock-move}), with entry $1$ at each pair with letters $b$ and the same concatenated data as $x$, minus the weight of the move at $x$. The weight is $\delta$ if $x$ begins with $B^0$ and $1$ otherwise.'''
 notes = '''L41 §2: the two-block gate of C. The first index is the input (convention 1). The equality of the sum over the bonds with the clock selector on words is clock-word-matrix.selector. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.selectorPair"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def selectorPair {n R : ℕ} {V : Type*} [Fintype V] (δ : ℝ) :
     Matrix (Fin 2 → Letter n R V) (Fin 2 → Letter n R V) ℂ := fun p q ↦
   let tags (x : Fin 2 → Letter n R V) := ((x 0).1, (x 1).1)
@@ -232,7 +232,7 @@ term = "two-site matrix of mark hopping"
 statement = '''The matrix on pairs of decorated letters (\dref{sparse-clock-letter}) with entry $-1$ from $(B^0,R)$ to $(R,B^0)$ and back when the concatenated data agree, and $0$ otherwise.'''
 notes = '''L41 §2: −(X + X^*) on one bond. The hop has phase 1. The mark cost is mark-site. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.hoppingPair"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def hoppingPair {n R : ℕ} {V : Type*} [Fintype V] :
     Matrix (Fin 2 → Letter n R V) (Fin 2 → Letter n R V) ℂ := fun p q ↦
   let data (x : Fin 2 → Letter n R V) := List.ofFn (x 0).2.1 ++ List.ofFn (x 1).2.1
@@ -247,7 +247,7 @@ term = "one-site matrix of the mark cost"
 statement = '''The diagonal matrix on decorated letters (\dref{sparse-clock-letter}) with entry $2-N^{-2}$ at the marks and $0$ at the other letters.'''
 notes = '''The diagonal of mark-hopping is 2M − (M − 1)/N², M the number of marks. The constant 1/N² of this expression is not in this matrix but in clock-site-term. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.markSite"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def markSite {n R : ℕ} {V : Type*} :
     Matrix (Fin 1 → Letter n R V) (Fin 1 → Letter n R V) ℂ := fun p q ↦
   if p = q ∧ (p 0).1.IsMark then ((2 - (((n * R : ℕ) : ℝ) ^ 2)⁻¹ : ℝ) : ℂ) else 0'''
@@ -259,7 +259,7 @@ term = "one-site matrix of the program"
 statement = '''For an operator $K$ on the data space of $N=nR$ sites and a site $t$, the matrix on decorated letters that between two final collecting heads $G_{N-1}$ with stored data $x$ (input) and $y$ (output) has the entry $(Z_N/\delta^2)\ip{S_N^{j}y}{KS_N^{j}x}$, $j=t+1$, $\delta=N^{-2}$, with the word shift $S_N$ (\dref{word-shift}) and $Z_N$ of \dref{clock-norm}, and $0$ at all other pairs of letters.'''
 notes = '''L41 (1). A final head at t belongs to the mark t + 1 and its data are read in physical order (convention 4). This is sparse-clock-program at one site. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.programSite"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def programSite {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V))
@@ -287,7 +287,7 @@ term = "clock Hamiltonian on words"
 statement = '''For an operator $K$ on the data space of $N=nR$ sites, with $s=N^2$ and $\delta=N^{-2}$, the operator $s^{54}C+s^{20}\bigl(G-2(1-Z_N^{-1})\bigr)+B$ on the space of decorated words (\dref{sparse-clock-word-space}), where $C$ is the clock selector (\dref{clock-selector}) and $G$ the mark hopping (\dref{mark-hopping}) with phase $1$, both with the pair maps of \dref{sparse-clock-pair-map}, and $B$ is the program (\dref{sparse-clock-program}) of $K$.'''
 notes = '''The operator of sparse-selector-limit for the sparse unit clock: Ksel with s = N², p = 1. Energies are not shifted (convention 9): the scalar b₀ = 2(1 − Z⁻¹) is already subtracted. Public by finding C1. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.wordHamiltonian"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def wordHamiltonian {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V)) : Words n R V →L[ℂ] Words n R V :=
@@ -305,7 +305,7 @@ term = "insertion of spin words at an offset"
 statement = '''For $n\ge1$, $0\le s<R$ the operator from the spin word space of $n$ bins (\dref{spin-word-space}) to the data space of $nR$ sites that sends the basis vector of a word $x$ to that of the sparse word $e(s,x)$ (\dref{sparse-word}).'''
 notes = '''L41 §1: E_s. It is an isometry onto the span of the sparse words with offset s. The same map as sparse-code.embedding, written on words indexed by ZMod n as in finite-spin-tower. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.sparseInsert"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def sparseInsert (n R d : ℕ) [NeZero n] (s : Fin R) :
     SpinWords n d →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)) :=
   ((EuclideanSpace.basisFun _ _).toBasis.constr ℂ fun w ↦
@@ -318,7 +318,7 @@ term = "program operator on the data space"
 statement = '''For $n,R\ge1$, $N=nR$ and an operator $K$ on the spin word space, the operator $E_0K\adj{E_0}+N(P_X-E_0\adj{E_0})$ on the data space, with $E_0$ the insertion at offset $0$ (\dref{sparse-insertion}) and $P_X$ the projection onto the sparse code $X=\mathcal D_N$ (\dref{sparse-prefix-space}).'''
 notes = '''L41 (1), K' extended by zero off X. The clock Hamiltonian sees K only through this operator (convention 7). The energy N on X off the code differs from the padding c_k of the tower inside the spin space. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.programOnData"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def programOnData {n R d : ℕ} [NeZero n] (hR : 0 < R) (K : SpinWords n d →L[ℂ] SpinWords n d) :
     EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option (Fin d)) :=
@@ -335,7 +335,7 @@ term = "idle decorated letter"
 statement = '''For $x\in V\cup\{\mathrm{blank}\}$, the decorated letter (\dref{sparse-clock-letter}) $B^0$ with payload $x$ at a marked site, and $R$ with payload $x$ at an unmarked one.'''
 notes = '''Convention 5: in an idle word the mark is B⁰ and every other letter is R, also when the mark sits on the first block of a group. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.idleLetter"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def idleLetter {n R : ℕ} {V : Type*} (marked : Prop) [Decidable marked] (x : Option V) :
     Letter n R V :=
   if marked then ⟨.B0 (), ⟨fun _ ↦ x, trivial⟩⟩ else ⟨.R, ⟨fun _ ↦ x, trivial⟩⟩'''
@@ -347,7 +347,7 @@ term = "gate of a matrix on unit words"
 statement = '''For finitely many morphisms $b_i\colon\funit\to B$, $i\in I$, and a matrix $t$ on the words of length $k$ in $I$, the endomorphism $\sum_{p,q}t_{pq}\,b_q\adj{b_p}$ of $B^{\otimes k}$, with the unit words $b_p$ of \dref{unit-word}.'''
 notes = '''The first index is the input (convention 1). For unit copies it is t on the letter code and zero off it (convention 6). unit-spin-lift states the norm bound and the adjoint of this sum written out. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.wordGate"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def wordGate {B : C} {I : Type*} [Fintype I] (b : I → (𝟙_ C ⟶ B)) (k : ℕ)
     (t : Matrix (Fin k → I) (Fin k → I) ℂ) : tensorPow B k ⟶ tensorPow B k :=
   ∑ p, ∑ q, t p q • ((unitWord b k p)† ≫ unitWord b k q)'''
@@ -359,7 +359,7 @@ term = "unused projection of a block on the ring"
 statement = '''For finitely many morphisms $b_i\colon\funit\to B$, an object $z$ of the centre, $N\ge1$ and $j\in\ZZ$, the arc operator (\dref{arc-operator}) on the ring space (\dref{ring-hilbert-space}) of $N$ cells $B$ of the endomorphism $\one-\sum_ib_i\adj{b_i}$ of the cell $j$.'''
 notes = '''The P_j of unit-code-sector, neutral-chart-bridge and all-puncture-lower-bound (finding C2), which write it out. An orthogonal projection when the b_i are unit copies and the half-braiding is unitary. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.unusedAt"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def unusedAt (z : Center C) (a' B B' : C) [ExactPairing z.1 a'] [ExactPairing B B']
     {I : Type*} [Fintype I] (b : I → (𝟙_ C ⟶ B)) {N : ℕ} (h : 1 ≤ N) (j : ℤ) :
     RingSpace z a' B N →L[ℂ] RingSpace z a' B N :=
@@ -374,7 +374,7 @@ $$s^{54}\Bigl(\one-\sum_lb_l\adj{b_l}\Bigr)+s^{20}\Bigl(M-\tfrac{2(1-Z_N^{-1})-\
 of $B$, with $M$ and $Q_j$ the gates (\dref{word-gate}) of the mark cost (\dref{mark-site}) and of the program at $j$ (\dref{program-site}).'''
 notes = '''Finding B1. The scalar of the Hamiltonian is shared out over the N blocks; its part δ is the constant 1/N² of mark-hopping. The unused penalty is separate from the gates and has weight s⁵⁴ (convention 6). Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.clockSiteTerm"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def clockSiteTerm {B : C} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (b : Letter n R V → (𝟙_ C ⟶ B))
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
@@ -395,7 +395,7 @@ term = "two-block term of the ring clock"
 statement = '''For decorated letters embedded by $b$ as morphisms $\funit\to B$ and $s=N^2$, the endomorphism $s^{54}C_2+s^{20}G_2$ of $B^{\otimes2}$ with $C_2$ and $G_2$ the gates (\dref{word-gate}) of the selector pair (\dref{selector-pair}) at $\delta=N^{-2}$ and of the hopping pair (\dref{hopping-pair}).'''
 notes = '''Finding B1. The same for every bond, the seam included. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.clockBondTerm"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def clockBondTerm {B : C} {n R : ℕ} {V : Type*} [Fintype V] (b : Letter n R V → (𝟙_ C ⟶ B)) :
     tensorPow B 2 ⟶ tensorPow B 2 :=
   let s := ((n * R : ℕ) : ℝ) ^ 2
@@ -408,7 +408,7 @@ term = "clock Hamiltonian of the ring"
 statement = '''For an object $z$ of the centre, $N=nR\ge2$ blocks $B$, decorated letters embedded by $b$ as morphisms $\funit\to B$ and an operator $K$ on the data space, the operator on the ring space (\dref{ring-hilbert-space}) that is the sum over $j\in\{0,\dots,N-1\}$ of the arc operators (\dref{arc-operator}) from block $j$ of the one-block term (\dref{clock-site-term}) at $j$ and of the two-block term (\dref{clock-bond-term}).'''
 notes = '''The Hamiltonian H of L41 (1), defined once for every half-braiding (finding B1, ruling of the advisor of 2026-12-22). The Hamiltonian of the neutral ring is the value at the unit of the centre. At other punctures it is this sum of arc operators, never a transported neutral operator (convention 11). Bond N − 1 is the seam, N ≥ 2 (convention 2). The block B = Y^{⊗m} carries the nested solution (tensor-power-pairing). Energies are not shifted (convention 9). ring-clock-form.split writes it as s⁵⁴C + X. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.clockHamiltonian"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def clockHamiltonian [DecidableEq V] (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R)
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V)) :
@@ -424,7 +424,7 @@ term = "clock selector of the ring"
 statement = '''In the setting of \dref{ring-clock-hamiltonian}, the sum of the unused projections (\dref{unused-projection}) of all blocks and of the arc operators of the gate of the selector pair (\dref{selector-pair}) at $\delta=N^{-2}$ over all bonds.'''
 notes = '''L41 §2: C with the unused penalty. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.ringClockSelector"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def ringClockSelector (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R) :
     RingSpace z a' B (n * R) →L[ℂ] RingSpace z a' B (n * R) :=
   ∑ j : Fin (n * R), unusedAt z a' B B' b (show 1 ≤ n * R by omega) (j : ℤ) +
@@ -438,7 +438,7 @@ term = "hopping and program part of the ring clock"
 statement = '''In the setting of \dref{ring-clock-hamiltonian}, with $s=N^2$ and $\delta=N^{-2}$, the operator $s^{20}\bigl(G-(2(1-Z_N^{-1})-\delta)\bigr)+Q$, where $G$ is the sum over the ring of the gates of the mark cost (\dref{mark-site}) and of the hopping pair (\dref{hopping-pair}), and $Q$ that of the gates of the program (\dref{program-site}).'''
 notes = '''The part of H that the penalty s⁵⁴ has to dominate off the letter code (L41 §3). Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.ringClockRemainder"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def ringClockRemainder [DecidableEq V] (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R)
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V)) :
@@ -458,7 +458,7 @@ term = "comparison map of the neutral ring"
 statement = '''For $n,R\ge1$, $N=nR$ and decorated letters embedded by $b$ as morphisms $\funit\to B$, the operator from the spin word space (\dref{spin-word-space}) to the neutral ring space of $N$ blocks that sends the basis vector of $x$ to $N^{-1/2}\sum_jb_{w^{(j)}}$, where $w^{(j)}$ is the word of idle letters (\dref{idle-letter}) with data the sparse word $e(0,x)$ (\dref{sparse-word}) and the mark at $j$.'''
 notes = '''L41 (2): C_k. The spin word sits at offset zero: bin i at block iR (convention 5). U^R C = C S for the right shift U by one block and the bin shift S (convention 3). Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.idleComparison"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def idleComparison {n R d : ℕ} [NeZero n] (hR : 0 < R) (b : Letter n R (Fin d) → (𝟙_ C ⟶ B)) :
     SpinWords n d →L[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R) :=
   ∑ w : ZMod n → Fin d,
@@ -475,7 +475,7 @@ term = "unit words as states of the neutral ring"
 statement = '''For decorated letters embedded by $b$ as morphisms $\funit\to B$, the operator from the space of decorated words (\dref{sparse-clock-word-space}) of $N$ letters to the neutral ring space of $N$ blocks that sends the basis vector of a word $w$ to the unit word $b_w$ (\dref{unit-word}).'''
 notes = '''The isometry J of neutral-chart-bridge at the unit of the centre with f the identity of the unit object. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.Center.wordToRing"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def wordToRing {n R : ℕ} {V : Type*} [Fintype V] (b : Letter n R V → (𝟙_ C ⟶ B)) :
     Words n R V →L[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R) :=
   ∑ w : Fin (n * R) → ClockLetter Unit (n * R), ∑ x : ∀ i, Payload n R V (w i),
@@ -490,7 +490,7 @@ term = "idle letters of a group of blocks"
 statement = '''For decorated letters embedded by $b$ as morphisms $\funit\to B$, a spin letter $v$ and an element $i$ of $\{0,\dots,R-1\}\cup\{\mathrm{none}\}$, the unit word $\funit\to B^{\otimes R}$ of the idle letters (\dref{idle-letter}) with datum $v$ at block $0$, blanks elsewhere, and the mark at block $i$ if there is one.'''
 notes = '''Finding C5: the comparison map in words of groups. L41 §2 and L57 act with spin gates on these groups. Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CategoryTheory.groupCopies"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def groupCopies {B : C} {n R d : ℕ} (b : Letter n R (Fin d) → (𝟙_ C ⟶ B))
     (p : Fin d × Option (Fin R)) : 𝟙_ C ⟶ tensorPow B R :=
   unitWord b R fun i ↦ idleLetter (p.2 = some i) (if i.val = 0 then some p.1 else none)'''
@@ -502,7 +502,7 @@ term = "comparison map on decorated words"
 statement = '''For $n,R\ge1$ and $N=nR$, the operator from the spin word space (\dref{spin-word-space}) to the space of decorated words (\dref{sparse-clock-word-space}) that sends the basis vector of $x$ to $N^{-1/2}\sum_j\sv{w^{(j)}}$, where $w^{(j)}$ is the word of idle letters (\dref{idle-letter}) with data the sparse word $e(0,x)$ (\dref{sparse-word}) and the mark at $j$.'''
 notes = '''The coherent idle embedding of the chart of unit-chart after the insertion at offset 0, written without the chart. The comparison map of the neutral ring is its image under word-ring-map (neutral-ring-idle.words). Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
 lean = "CftAnyons.UnitChart.wordComparison"
-lean_status = "todo"
+lean_status = "project"
 lean_form = '''def wordComparison {n R d : ℕ} [NeZero n] (hR : 0 < R) : SpinWords n d →L[ℂ] Words n R (Fin d) :=
   ∑ w : ZMod n → Fin d,
     let u (j i : Fin (n * R)) : Letter n R (Fin d) :=
