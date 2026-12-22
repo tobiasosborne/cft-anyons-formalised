@@ -1,0 +1,303 @@
+id = "decoupled-representation"
+title = "The canonical endomorphism of the two-interval inclusion gives a transportable localised endomorphism"
+kind = "proposition"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.DecoupledRepresentation"
+prover = ""
+reviewer = ""
+notes = '''Steps 5 and 6 of route D, modules/bridge-rigid/design.md §3.3, with the repairs of §6. Not in the source. The arc C lies to the right of I. A bounded arc K disjoint from I may meet C or contain it; there the formula π(y) = y ⊗ 1 needs a second auxiliary arc further to the right. localised says that the representation built from (I, C) is unitarily equivalent to an endomorphism localised in any given bounded arc L. The hypothesis on scalars excludes the trivial net only (split-arc-algebras.scalars), where a one-element basis exists but the isometries do not. π is determined on the union of the bounded local algebras only.'''
+
+[[input]]
+kind = "module"
+name = "basis_exists"
+ref = "expectation-basis.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
+    ∃ m, IsExpectationBasis M E m'''
+
+[[input]]
+kind = "module"
+name = "basis_hom"
+ref = "expectation-basis.hom"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    (∀ a ∈ M, E (star m * a * m) ∈ N) ∧ E (star m * 1 * m) = 1 ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a + b) * m) = E (star m * a * m) + E (star m * b * m)) ∧
+    (∀ z : ℂ, ∀ a ∈ M, E (star m * (z • a) * m) = z • E (star m * a * m)) ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a * b) * m) = E (star m * a * m) * E (star m * b * m)) ∧
+    (∀ a ∈ M, E (star m * star a * m) = star (E (star m * a * m))) ∧
+    IsNormalOn (M : Set (H →L[ℂ] H)) fun a ↦ E (star m * a * m)'''
+
+[[input]]
+kind = "module"
+name = "basis_change"
+ref = "expectation-basis.change"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m m₂ : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) (hm₂ : IsExpectationBasis M E m₂) :
+    ∃ v ∈ N, v ∈ unitary (H →L[ℂ] H) ∧ m₂ = m * v'''
+
+[[input]]
+kind = "module"
+name = "growth"
+ref = "two-interval-growth.growth"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) (hs : A.HasSpatialSplit)
+    {I C J D : ProperArc} (hJ : J.IsBounded) (hD : D.IsBounded) (hIJ : I ≤ J) (hCD : C ≤ D)
+    (hd : Disjoint (closure (J : Set (OnePoint ℝ))) (closure (D : Set (OnePoint ℝ))))
+    {E E' : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H}
+    (hE : IsNormalExpectation (A.twoArcAlgebra I C) (A.twoArcDual I C) E)
+    (hm : IsExpectationBasis (A.twoArcDual I C) E m)
+    (hE' : IsNormalExpectation (A.twoArcAlgebra J D) (A.twoArcDual J D) E') :
+    A.twoArcDual I C ≤ A.twoArcDual J D ∧ EqOn E' E (A.twoArcDual I C) ∧
+      IsExpectationBasis (A.twoArcDual J D) E' m'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "spatial"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "inner"
+ref = "circle-net-consequences.inner"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    (hA : A.IsStronglyAdditive) (hR : A.IsRotationCovariant Rot) : A.IsInnerContinuous'''
+
+[[input]]
+kind = "module"
+name = "line_dual"
+ref = "line-interval-duality.line_dual"
+type = '''(A : CircleNet H) (hHaag : A.IsHaagDual) (hSA : A.IsStronglyAdditive) (hIC : A.IsInnerContinuous)
+    (a b : ℝ) (hab : a < b) :
+    Set.centralizer (A.algebras (ProperArc.ofIoo a b hab) : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer
+        (⋃ (c : ℝ) (d : ℝ) (hcd : c < d) (_ : Disjoint (Set.Ioo c d) (Set.Ioo a b)),
+          (A.algebras (ProperArc.ofIoo c d hcd) : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "generated"
+ref = "arc-generation.generated"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) :
+    (A.algebras K' : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ I : {I : ProperArc // I ≤ K' ∧ Disjoint (I : Set (OnePoint ℝ)) F},
+        (A.algebras I.1 : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) {π₁ π₂ : (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h₁ : A.IsLocallyNormalRep {K'} π₁) (h₂ : A.IsLocallyNormalRep {K'} π₂)
+    (h : ∀ I : ProperArc, I ≤ K' → Disjoint (I : Set (OnePoint ℝ)) F →
+      EqOn π₁ π₂ (A.algebras I)) : EqOn π₁ π₂ (A.algebras K')'''
+
+[[input]]
+kind = "module"
+name = "agree"
+ref = "normal-extension.agree"
+type = '''(M : VonNeumannAlgebra H) (π₁ π₂ : (H →L[ℂ] H) → (K →L[ℂ] K))
+    (hπ₁ : IsNormalOn (M : Set (H →L[ℂ] H)) π₁) (hπ₂ : IsNormalOn (M : Set (H →L[ℂ] H)) π₂)
+    (hadd₁ : ∀ a ∈ M, ∀ b ∈ M, π₁ (a + b) = π₁ a + π₁ b)
+    (hadd₂ : ∀ a ∈ M, ∀ b ∈ M, π₂ (a + b) = π₂ a + π₂ b)
+    (hsmul₁ : ∀ (z : ℂ), ∀ a ∈ M, π₁ (z • a) = z • π₁ a)
+    (hsmul₂ : ∀ (z : ℂ), ∀ a ∈ M, π₂ (z • a) = z • π₂ a)
+    (hmul₁ : ∀ a ∈ M, ∀ b ∈ M, π₁ (a * b) = π₁ a * π₁ b)
+    (hmul₂ : ∀ a ∈ M, ∀ b ∈ M, π₂ (a * b) = π₂ a * π₂ b)
+    (hstar₁ : ∀ a ∈ M, π₁ (star a) = star (π₁ a))
+    (hstar₂ : ∀ a ∈ M, π₂ (star a) = star (π₂ a))
+    (hone : π₁ 1 = π₂ 1)
+    (S : Set (H →L[ℂ] H)) (hSM : S ⊆ M)
+    (hgen : Set.centralizer (Set.centralizer S) = (M : Set (H →L[ℂ] H)))
+    (heq : EqOn π₁ π₂ S) :
+    EqOn π₁ π₂ (M : Set (H →L[ℂ] H))'''
+
+[[input]]
+kind = "module"
+name = "line"
+ref = "short-arc-extension.line"
+type = '''{π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h : A.IsLocallyNormalFamily {I | I.IsBounded} π) :
+    ∃ lam : (H →L[ℂ] H) → (K →L[ℂ] K), A.IsLocallyNormalRep {I | I.IsBounded} lam ∧
+      ∀ I : ProperArc, I.IsBounded → EqOn lam (π I) (A.algebras I)'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "representation"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {A : CircleNet H} (hi : A.HasFiniteTwoIntervalIndex)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
+    {a b c d : ℝ} (hab : a < b) (hbc : b < c) (hcd : c < d)
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H} (W : H ≃ₗᵢ[ℂ] H ⊗̂ H)
+    (hE : IsNormalExpectation (A.twoArcAlgebra (.ofIoo a b hab) (.ofIoo c d hcd))
+      (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E)
+    (hm : IsExpectationBasis (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E m)
+    (hW : ∀ x ∈ A.algebras (.ofIoo a b hab), ∀ y ∈ A.algebras (.ofIoo c d hcd),
+      W.conjStarAlgEquiv (x * y) = HilbertTensor.map x y) :
+    ∃ π : (H →L[ℂ] H) → (H ⊗̂ H →L[ℂ] H ⊗̂ H), A.IsLocallyNormalRep {J | J.IsBounded} π ∧
+      (∀ x ∈ A.algebras (.ofIoo a b hab), π x = W.conjStarAlgEquiv (E (star m * x * m))) ∧
+      ∀ K : ProperArc, K.IsBounded → Disjoint (K : Set (OnePoint ℝ)) (ProperArc.ofIoo a b hab) →
+        ∀ y ∈ A.algebras K, π y = HilbertTensor.map y 1'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property} and finite two-interval index \dref{circle-net-finite-two-interval-index}. Suppose that no $A(I)$ consists of scalars only. Let $a<b<c<d$ be real, $I=(a,b)$, $C=(c,d)$ \dref{net-affine-interval}, $E$ a normal conditional expectation of $\TwoArcDual{A}{I}{C}$ onto $\TwoArcAlg{A}{I}{C}$ \dref{normal-expectation}, $m$ a one-element basis for $E$ \dref{one-element-basis} and $W\colon H\to\HTensor{H}{H}$ a unitary with $Wxy\adj{W}=x\otimes y$ \dref{operator-tensor} for $x\in A(I)$, $y\in A(C)$. Then there is a locally normal representation $\pi$ of $A$ on the bounded arcs, on $\HTensor{H}{H}$ \dref{locally-normal-representation}, with $\pi(x)=W\,E(\adj{m}xm)\,\adj{W}$ for $x\in A(I)$ and $\pi(y)=y\otimes\one$ for $y\in A(K)$, $K$ any bounded arc \dref{bounded-arc} disjoint from $I$.'''
+lean = "CftAnyons.CircleNet.HasFiniteTwoIntervalIndex.exists_decoupledRep"
+
+[[output]]
+name = "localised"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {A : CircleNet H} (hi : A.HasFiniteTwoIntervalIndex)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
+    {a b c d : ℝ} (hab : a < b) (hbc : b < c) (hcd : c < d)
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H} (W : H ≃ₗᵢ[ℂ] H ⊗̂ H)
+    (hE : IsNormalExpectation (A.twoArcAlgebra (.ofIoo a b hab) (.ofIoo c d hcd))
+      (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E)
+    (hm : IsExpectationBasis (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E m)
+    (hW : ∀ x ∈ A.algebras (.ofIoo a b hab), ∀ y ∈ A.algebras (.ofIoo c d hcd),
+      W.conjStarAlgEquiv (x * y) = HilbertTensor.map x y)
+    {L : ProperArc} (hL : L.IsBounded) :
+    ∃ (η : (H →L[ℂ] H) → (H →L[ℂ] H)) (Z : H ≃ₗᵢ[ℂ] H ⊗̂ H),
+      A.IsLocalisedIn η L ∧ A.IsTransportable η ∧
+      (∀ x ∈ A.algebras (.ofIoo a b hab),
+        Z.conjStarAlgEquiv (η x) = W.conjStarAlgEquiv (E (star m * x * m))) ∧
+      ∀ K : ProperArc, K.IsBounded → Disjoint (K : Set (OnePoint ℝ)) (ProperArc.ofIoo a b hab) →
+        ∀ y ∈ A.algebras K, Z.conjStarAlgEquiv (η y) = HilbertTensor.map y 1'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property} and finite two-interval index \dref{circle-net-finite-two-interval-index}. Suppose that no $A(I)$ consists of scalars only. Let $a<b<c<d$ be real, $I=(a,b)$, $C=(c,d)$ \dref{net-affine-interval}, $E$ a normal conditional expectation of $\TwoArcDual{A}{I}{C}$ onto $\TwoArcAlg{A}{I}{C}$ \dref{normal-expectation}, $m$ a one-element basis for $E$ \dref{one-element-basis} and $W\colon H\to\HTensor{H}{H}$ a unitary with $Wxy\adj{W}=x\otimes y$ \dref{operator-tensor} for $x\in A(I)$, $y\in A(C)$. Let $L$ be a bounded arc. Then there are an endomorphism $\eta$ localised in $L$ \dref{localised-endomorphism} and transportable \dref{transportable-endomorphism} and a unitary $Z\colon H\to\HTensor{H}{H}$ with $Z\eta(x)\adj{Z}=W\,E(\adj{m}xm)\,\adj{W}$ for $x\in A(I)$ and $Z\eta(y)\adj{Z}=y\otimes\one$ for $y\in A(K)$, $K$ any bounded arc disjoint from $I$.'''
+lean = "CftAnyons.CircleNet.HasFiniteTwoIntervalIndex.exists_localised"
