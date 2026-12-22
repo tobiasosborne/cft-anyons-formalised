@@ -1,0 +1,144 @@
+# Shared definitions of the finite construction of the cyclic vector code (Layer B step 4).
+# Design: modules/cyclic-vector-code-exists/proposal.md and definitions.md. Not the argument of L39.
+
+[[definition]]
+id = "even-label"
+term = "label of an old cut after insertion"
+statement = '''The injection $\upto{n}\to\upto{2n}$, $i\mapsto2i$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/InterleavedLabels. After one new cut is inserted in every cell the old cut i has the label 2i. The successor of 2i+1 is 2(i+1) in the cyclic order of 2n labels, also for the last cell.'''
+lean = "CftAnyons.evenLabel"
+lean_status = "todo"
+uses = ["fin"]
+lean_form = '''def evenLabel {n : ℕ} : Fin n ↪ Fin (2 * n)  -- i ↦ 2 i'''
+
+[[definition]]
+id = "odd-label"
+term = "label of a new cut"
+statement = '''The injection $\upto{n}\to\upto{2n}$, $i\mapsto2i+1$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/InterleavedLabels. The new cut in cell i has the label 2i+1.'''
+lean = "CftAnyons.oddLabel"
+lean_status = "todo"
+uses = ["fin"]
+lean_form = '''def oddLabel {n : ℕ} : Fin n ↪ Fin (2 * n)  -- i ↦ 2 i + 1'''
+
+[[definition]]
+id = "interleave"
+term = "interleaving of two lists of the same length"
+statement = '''For lists $u,v$ of length $n$, the list of length $2n$ with entry $u_i$ at $2i$ \dref{even-label} and $v_i$ at $2i+1$ \dref{odd-label}.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/InterleavedLabels. Used for cuts, radii and transitions after one new cut is inserted in every cell.'''
+lean = "CftAnyons.interleave"
+lean_status = "todo"
+uses = ["even-label", "odd-label"]
+lean_form = '''def interleave {α : Type*} {n : ℕ} (u v : Fin n → α) : Fin (2 * n) → α'''
+
+[[definition]]
+id = "cut-letter"
+term = "letter of cuts in one bin"
+statement = '''For a set $\iota$ of labels, $g\in\NN$ and a set $J$, a letter gives for each label in $\iota$ either nothing or a pair of an offset in $\upto{g}$ and an element of $J$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. The alphabet of one bin of the code: which labels lie in the bin, at which offset, and with which basis letter. Offsets, not absolute places, so that moving all cuts by one bin is the bin shift. The letters are countable for finitely many labels and countable J. The word space is any space with a Hilbert basis over words, as in cyclic-vector-code.'''
+lean = "CftAnyons.CutLetter"
+lean_status = "todo"
+uses = ["fin", "naturals"]
+lean_form = '''abbrev CutLetter (ι : Type*) (g : ℕ) (J : Type*) := ι → Option (Fin g × J)'''
+
+[[definition]]
+id = "placed-word"
+term = "word of labels at given places"
+statement = '''For places $x\colon\iota\to\Zmod{n}\times\upto{g}$, each a bin and an offset, and $e\colon\iota\to J$, the word over $\Zmod{n}$ whose letter \dref{cut-letter} in bin $j$ gives for the label $l$ the pair (offset of $x_l$, $e_l$) if $x_l$ lies in bin $j$, and nothing otherwise.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. Rules: places and letters can be read off the word; moving all places by one bin shifts the word as in bin-shift.'''
+lean = "CftAnyons.placedWord"
+lean_status = "todo"
+uses = ["cut-letter", "ring-sites"]
+lean_form = '''def placedWord {ι J : Type*} {n g : ℕ} (x : ι → ZMod n × Fin g) (e : ι → J) : ZMod n → CutLetter ι g J :=
+  fun j l ↦ if (x l).1 = j then some ((x l).2, e l) else none'''
+
+[[definition]]
+id = "grid-point"
+term = "point of the circle at a place"
+statement = '''For $n\ge1$ and a place $(j,o)\in\Zmod{n}\times\upto{g}$, the point $j/n+o/(ng)$ of $\Circ$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. Rule: one bin further is 1/n of a turn further.'''
+lean = "CftAnyons.gridPoint"
+lean_status = "todo"
+uses = ["circle", "ring-sites"]
+lean_form = '''noncomputable def gridPoint {n g : ℕ} [NeZero n] (p : ZMod n × Fin g) : UnitAddCircle :=
+  ZMod.toAddCircle p.1 + ((p.2.val / (n * g) : ℝ) : UnitAddCircle)'''
+
+[[definition]]
+id = "word-fibre"
+term = "encoding of a tensor power at given places"
+statement = '''Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. For places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ the encoding is the isometry $\HTensorPow{H}{N}\to\mathcal D$ \dref{hilbert-tensor-power} that sends $b_{e_0}\otimes\dots\otimes b_{e_{N-1}}$ to $B_{w}$, $w$ the placed word of $x$ and $e$ \dref{placed-word}.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLetters. For different places the ranges are orthogonal.'''
+lean = "CftAnyons.wordFibre"
+lean_status = "todo"
+uses = ["placed-word", "hilbert-tensor-power", "hilbert-tensor-power-basis", "isometry"]
+lean_form = '''noncomputable def wordFibre (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    (x : Fin N → ZMod n × Fin g) : HilbertTensorPow H N →ₗᵢ[ℂ] 𝒟
+-- wordFibre b B x (ptmul (b ∘ e)) = B (placedWord x e)'''
+
+[[definition]]
+id = "cut-count"
+term = "number of cuts at a stage"
+statement = '''For $m\in\NN$: $N_0=m$ and $N_{k+1}=2N_k$, so $N_k=2^km$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. A recursion, so that the labels of stage k+1 are those of even-label and odd-label by definition.'''
+lean = "CftAnyons.cutCount"
+lean_status = "todo"
+uses = ["naturals"]
+lean_form = '''def cutCount (m : ℕ) : ℕ → ℕ
+  | 0 => m
+  | k + 1 => 2 * cutCount m k'''
+
+[[definition]]
+id = "hat-amplitude"
+term = "square root of a hat on the circle"
+statement = '''For real $\varepsilon$ and $u\in\Circ$, with $\norm{u}$ the distance of $u$ to $0$: $g_\varepsilon(u)=\bigl(\max(0,1-\norm{u}/\varepsilon)/\varepsilon\bigr)^{1/2}$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. Meant for 0 < ε ≤ 1/2; then $g_\varepsilon^2$ has integral one, and its sum over any translate of the grid of spacing 1/L is L if εL is a natural number.'''
+lean = "CftAnyons.hatAmplitude"
+lean_status = "todo"
+uses = ["circle", "norm"]
+lean_form = '''noncomputable def hatAmplitude (ε : ℝ) (u : UnitAddCircle) : ℝ := √(max 0 (1 - ‖u‖ / ε) / ε)'''
+
+[[definition]]
+id = "cut-law"
+term = "amplitude of a configuration of cuts"
+statement = '''Let $m\ge1$, $\xi\in\RR^{m}$ and $\varepsilon_0,\varepsilon_1,\dots$ real. For $x\colon\upto{N_k}\to\Circ$ \dref{cut-count} let $F_0(x)=\prod_{i\ne0}g_{\varepsilon_0}(x_i-x_0-\xi_i)$ \dref{hat-amplitude} and $F_{k+1}(z)=F_k(x)\prod_ig_{\varepsilon_{k+1}}(y_i-x_i-\tfrac12\norm{x_{i+1}-x_i})$ with $x_i=z_{2i}$ \dref{even-label}, $y_i=z_{2i+1}$ \dref{odd-label} and $i+1$ modulo $N_k$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. The norm on the circle is the forward gap from x_i to x_{i+1} only if that gap is at most half a turn. This holds where F_k is not zero, for a reference partition with ξ_0 = 0 and gaps below 1/16 (grid-cut-law.gaps). Elsewhere the formula still defines a continuous function with the right normalisation. Rules: invariance under all rotations, continuity. F_k and not its square is the basic object, since the code uses F_k.'''
+lean = "CftAnyons.cutLaw"
+lean_status = "todo"
+uses = ["cut-count", "hat-amplitude", "even-label", "odd-label", "circle"]
+lean_form = '''noncomputable def cutLaw {m : ℕ} [NeZero m] (ξ : Fin m → ℝ) (ε : ℕ → ℝ) :
+    ∀ k, (Fin (cutCount m k) → UnitAddCircle) → ℝ
+  | 0, x => ∏ i ∈ (Finset.univ : Finset (Fin m)).erase 0, hatAmplitude (ε 0) (x i - x (0 : Fin m) - (ξ i : UnitAddCircle))
+  | k + 1, z => cutLaw ξ ε k (z ∘ evenLabel) * ∏ i : Fin (cutCount m k), hatAmplitude (ε (k + 1))
+      (z (oddLabel i) - z (evenLabel i) - ((‖z (evenLabel (i + 1)) - z (evenLabel i)‖ / 2 : ℝ) : UnitAddCircle))'''
+
+[[definition]]
+id = "cut-jitter"
+term = "width of the jitter of new cuts"
+statement = '''For $q\ge1$: $\varepsilon_k=1/(64\,q\,4^k)$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. q is the one parameter of the schedule (cut-jitter, cut-radius). It satisfies 1/q ≤ every gap of the reference cuts, but may be taken larger than that: two-copy-family supplies transitions for small radii only, and the final module chooses q after the reference data and that threshold. A grid of L points serves the stages up to k as soon as 64q4^k divides L. '''
+lean = "CftAnyons.cutJitter"
+lean_status = "todo"
+uses = ["naturals"]
+lean_form = '''noncomputable def cutJitter (q k : ℕ) : ℝ := 1 / (64 * q * 4 ^ k)'''
+
+[[definition]]
+id = "cut-radius"
+term = "radius of the cuts at a stage"
+statement = '''For $q\ge1$: $\rho_k=1/(16\,q\,2^k)$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/CutLaw. q is the one parameter of the schedule (cut-jitter, cut-radius). It satisfies 1/q ≤ every gap of the reference cuts, but may be taken larger than that: two-copy-family supplies transitions for small radii only, and the final module chooses q after the reference data and that threshold. A grid of L points serves the stages up to k as soon as 64q4^k divides L. '''
+lean = "CftAnyons.cutRadius"
+lean_status = "todo"
+uses = ["naturals"]
+lean_form = '''noncomputable def cutRadius (q k : ℕ) : ℝ := 1 / (16 * q * 2 ^ k)'''
+
+[[definition]]
+id = "vacuum-intertwiner"
+term = "intertwiner from the vacuum to a family of maps"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $K$ a Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ a map for every proper arc $I$. A bounded linear $S\colon H\to K$ is a vacuum intertwiner of $\pi$ if $\pi_I(a)S=Sa$ for every proper arc $I$ and every $a\in A(I)$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/VacuumIntertwiner. A predicate on bounded operators; that S is an isometry is a separate clause, because differences of intertwiners are used. The outputs of reference-vacuum-copy state this relation written out. Example: the multiples of the identity for π_I = id.'''
+lean = "CftAnyons.CircleNet.IsVacuumIntertwiner"
+lean_status = "todo"
+uses = ["circle-net", "proper-circle-arc", "bounded-operators"]
+lean_form = '''def CircleNet.IsVacuumIntertwiner (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (S : H →L[ℂ] K) : Prop :=
+  ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a'''
+
