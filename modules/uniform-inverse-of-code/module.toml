@@ -9,7 +9,7 @@ source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.UniformInverseOfCode"
 prover = "Claude Opus 5.6"
 reviewer = ""
-notes = '''Design modules/uniform-inverse/proposal.md, review audits/2026-12-22-uniform-inverse-design.md. Conditional: the cyclic vector code (cyclic-vector-code) is a hypothesis, supplied by nothing in the library for a net of L94. The item L94 stays open. Main form: every unit site, the dual chosen before the net. Unit sites exist by site-existence; on the site 1 ⊕ 1 constructed there the rings are tensor powers of a two-dimensional space and do not see the category. chiral: L94 takes the rotations for the dynamics; the hypothesis stripUnitary X t = U(rot t) would not be used, so any dynamics commuting with the rotations is allowed and the docstring says it. full: inner continuity follows from strong additivity (circle-net-consequences.inner). Example in Lean: the trivial net on ℂ. On paper the constant diagonal net on ℂ² with constant words as code satisfies the hypotheses too (review, §3), so the word conformal is not earned by the hypotheses.'''
+notes = '''Design modules/uniform-inverse/proposal.md, review audits/2026-12-22-uniform-inverse-design.md. Conditional: the cyclic vector code (cyclic-vector-code) is a hypothesis, supplied by nothing in the library for a net of L94. The item L94 stays open. Main form: every unit site, the dual chosen before the net. Unit sites exist by site-existence; on the site 1 ⊕ 1 constructed there the rings are tensor powers of a two-dimensional space and do not see the category. mobius: any dynamics commuting with the rotations is allowed. It is not the chiral case of L94, which takes the rotations for the dynamics, stripUnitary X t = U(rot t); only the version with this hypothesis may be called that (ruling of 2026-12-22). full: inner continuity follows from strong additivity (circle-net-consequences.inner). Example in Lean: the trivial net on ℂ. On paper the constant diagonal net on ℂ² with constant words as code satisfies the hypotheses too (review, §3), so the word conformal is not earned by the hypotheses.'''
 
 [[input]]
 kind = "module"
@@ -210,7 +210,7 @@ statement = '''Let $\cat$ be a unitary fusion category and $u$ a unit site of $\
 lean = "CategoryTheory.Center.uniformInverse_of_code"
 
 [[output]]
-name = "chiral"
+name = "mobius"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]
     (u : UnitSite C) :
@@ -223,7 +223,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         Nonempty (CyclicVectorCode A.toCircleNet Rot) →
         IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X'''
 statement = '''Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every M\"obius covariant net on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, Haag dual and inner continuous, with $X$ a heat for the vacuum and the $R(x)$ (\dref{net-dynamics}), \textbf{and that has a cyclic vector code} (\dref{cyclic-vector-code}), the underlying net on the circle (\dref{local-mobius-net-to-circle-net}) is lattice realised on $Y$ (\dref{lattice-realisation}).'''
-lean = "CategoryTheory.Center.uniformInverse_chiral_of_code"
+lean = "CategoryTheory.Center.uniformInverse_mobius_of_code"
 
 [[output]]
 name = "full"

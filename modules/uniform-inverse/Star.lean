@@ -109,10 +109,10 @@ theorem uniformInverse_of_code :
     u.vacancy u.isCentralVacancy hX hR hH hi T hn W
   exact ⟨T, W, 𝓛, G, i1, i2, i3, j, J, σ, hn, hc, h1, h2, h, hr⟩
 
-/-- `chiral_of_code`. A Möbius covariant net on the circle with a cyclic vector code for its rotations. The rotation
-covariance is part of the net. The dynamics is any that commutes with the rotations; L94 takes the rotations themselves,
-`stripUnitary X t = A.U (mobiusRot t)`, and then the clause on real time gives the rotations. -/
-theorem uniformInverse_chiral_of_code :
+/-- `mobius_of_code`. A Möbius covariant net on the circle with a cyclic vector code for its rotations. The rotation
+covariance is part of the net. The dynamics is any that commutes with the rotations, so this is not the chiral case of L94,
+where the dynamics is the rotation group, `stripUnitary X t = A.U (mobiusRot t)`. -/
+theorem uniformInverse_mobius_of_code :
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
       ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -144,7 +144,10 @@ theorem uniformInverse_full_of_code :
     ⟨h hX hR hH (hs.isInnerContinuous hR) hc, fun O ↦
       A.generated_by_time_translates hcov (hs.isInnerContinuous hR) hs hV O⟩⟩
 
-/-- `main`. The uniform inverse theorem for vacuum nets on the circle. -/
+/-- `main`. The common vacuum theorem for rational vacuum nets, on every unit site. It is a theorem about nets with the
+properties `split`, `spatial` and `rigid` of `IsRationalVacuumNet`. That the nets of L94 have them rests on theorems of the
+literature and on arguments on paper that are not in Lean. The identification of the sectors with `Z(𝒞)` is not part of the
+statement, and on the site `1 ⊕ 1` the rings do not see the category. -/
 theorem uniformInverse :
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
@@ -181,5 +184,5 @@ end CategoryTheory.Center
 #print axioms CategoryTheory.Center.uniformInverse_of_code
 #print axioms CategoryTheory.Center.uniformInverse_chiral_and_full
 #print axioms CftAnyons.trivialCircleNet_isRationalVacuumNet
-#print axioms CategoryTheory.Center.uniformInverse_chiral_of_code
+#print axioms CategoryTheory.Center.uniformInverse_mobius_of_code
 #print axioms CategoryTheory.Center.uniformInverse_full_of_code
