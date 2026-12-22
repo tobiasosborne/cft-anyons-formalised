@@ -1,0 +1,166 @@
+id = "probe-trials"
+title = "The probe trials of a twist matching select the listed punctures"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.ProbeTrials"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''The hypotheses HasGap, Selects and the condition on the phase of sector-lower-bound and sector-word-limit hold for the trials made from a list of punctures and one dimension-weighted probe. These are the second and third clause of tranche G in the language of L2; the isometry hypothesis h is centre-averaging.cup_isometry at each puncture.
+Proof idea. start and back of probe-trials are probe-start and probe-return by definition. gap: centre-averaging.test gives h with f' = g' = h. selects: probe-kernel.line at ζ_s for the vector and the line; for r ≠ s probe-kernel.empty, whose hypothesis Hom(ζ_s, ζ_r) = 0 is a field of twist-matching. phase: markPhase^N = e^{−2πi spin}, and the twist field of twist-matching.'''
+
+[[input]]
+kind = "module"
+name = "test"
+ref = "centre-averaging.test"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (f g : z.1 ⟶ q.1) :
+    (probeStart z q c c' κ f = probeReturn z q c c' κ g ↔ f = g ∧ ∃ h : z ⟶ q, h.f = f) ∧
+    ∃ h : z ⟶ q, probeStart z q c c' κ h.f = probeReturn z q c c' κ h.f ∧
+      (traceForm a' (f - h.f) (f - h.f)).re + (traceForm a' (g - h.f) (g - h.f)).re ≤
+        (traceForm a' (probeStart z q c c' κ f - probeReturn z q c c' κ g)
+          (probeStart z q c c' κ f - probeReturn z q c c' κ g)).re'''
+
+[[input]]
+kind = "module"
+name = "line"
+ref = "probe-kernel.line"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (hs : ∀ h : z ⟶ z, ∃ t : ℂ, h.f = t • 𝟙 z.1) (h₀ : 𝟙 z.1 ≠ 0) :
+    ∃ f₀ : z.1 ⟶ z.1, (∃ t : ℂ, f₀ = t • 𝟙 z.1) ∧ traceForm a' f₀ f₀ = 1 ∧
+      probeStart z z c c' κ f₀ = probeReturn z z c c' κ f₀ ∧
+      ∀ f g, probeStart z z c c' κ f = probeReturn z z c c' κ g → f = g ∧ ∃ t : ℂ, f = t • f₀'''
+
+[[input]]
+kind = "module"
+name = "empty"
+ref = "probe-kernel.empty"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z q : Center C) (hz : z.2.IsUnitary) (hq : q.2.IsUnitary) (a' c c' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ)
+    (hzq : ∀ h : z ⟶ q, h.f = 0) (f g : z.1 ⟶ q.1)
+    (hfg : probeStart z q c c' κ f = probeReturn z q c c' κ g) : f = 0 ∧ g = 0'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "dimension-weighted-probe"
+
+[[input]]
+kind = "definition"
+ref = "probe-cup-after"
+
+[[input]]
+kind = "definition"
+ref = "probe-cup-before"
+
+[[input]]
+kind = "definition"
+ref = "probe-start"
+
+[[input]]
+kind = "definition"
+ref = "probe-return"
+
+[[input]]
+kind = "definition"
+ref = "probe-trials"
+
+[[input]]
+kind = "definition"
+ref = "trial-gap"
+
+[[input]]
+kind = "definition"
+ref = "trial-selects"
+
+[[input]]
+kind = "definition"
+ref = "trial-start"
+
+[[input]]
+kind = "definition"
+ref = "trial-back"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "mark-phase"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[output]]
+name = "gap"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} (c c' : C) [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c}
+    (hκ : IsDimensionWeightedProbe c c' κ)
+    (h : ∀ s, probeAfter (ζ s).obj.obj c c' κ ≫ (probeAfter (ζ s).obj.obj c c' κ)† = 𝟙 _ ∧
+      probeBefore (ζ s).obj.obj c c' κ ≫ (probeBefore (ζ s).obj.obj c c' κ)† = 𝟙 _)
+    (z : Center C) (hz : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] :
+    letI (s : ι) : ExactPairing ((probeTrials ζ c c' κ h).probe s) c' := inferInstanceAs (ExactPairing c c')
+    (probeTrials ζ c c' κ h).HasGap z a' (fun _ ↦ c') 1'''
+statement = '''Let $\zeta_s$, $s\in I$, be punctures (\dref{standard-puncture}), $c$ an object with a standard solution, $\kappa\in\End c$ a dimension-weighted probe (\dref{dimension-weighted-probe}) and $\mathcal T$ the trials of the list (\dref{probe-trials}). Then $\mathcal T$ tests every $z$ in the centre with unitary half-braiding and a standard solution with the constant $\sigma=1$ (\dref{trial-gap}).'''
+lean = "CategoryTheory.Center.probeTrials_hasGap"
+
+[[output]]
+name = "selects"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} (c c' : C) [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c}
+    (hκ : IsDimensionWeightedProbe c c' κ)
+    (h : ∀ s, probeAfter (ζ s).obj.obj c c' κ ≫ (probeAfter (ζ s).obj.obj c c' κ)† = 𝟙 _ ∧
+      probeBefore (ζ s).obj.obj c c' κ ≫ (probeBefore (ζ s).obj.obj c c' κ)† = 𝟙 _)
+    {spin : ι → ℝ} (hζ : IsTwistMatching ζ spin) (s : ι) :
+    letI (s : ι) : ExactPairing ((probeTrials ζ c c' κ h).probe s) c' := inferInstanceAs (ExactPairing c c')
+    ∃ f₀ : (ζ s).obj.obj.1 ⟶ (ζ s).obj.obj.1, (∃ t : ℂ, f₀ = t • 𝟙 (ζ s).obj.obj.1) ∧
+      (probeTrials ζ c c' κ h).Selects (ζ s).obj.obj (ζ s).dual (fun _ ↦ c') s f₀'''
+statement = '''In the situation of \textbf{gap} let the $\zeta_s$ be matched to spins (\dref{twist-matching}). For every $s$ there is a multiple $f_0$ of $\one$ such that the trial $s$ alone is selected at $\zeta_s$ with the vector $f_0$ (\dref{trial-selects}).'''
+lean = "CategoryTheory.Center.probeTrials_selects"
+
+[[output]]
+name = "phase"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} {spin : ι → ℝ} (hζ : IsTwistMatching ζ spin) (s : ι) {N : ℕ} (hN : 0 < N) :
+    markPhase (spin s) N ^ N • 𝟙 (ζ s).obj.obj.1 = inverseTwist (ζ s).obj.obj (ζ s).dual'''
+statement = '''Let the punctures $\zeta_s=(b_s,e_s)$ be matched to the spins $\mathrm{spin}_s$ (\dref{twist-matching}). For $N\ge1$ the $N$-th power of the phase $\mphase{\mathrm{spin}_s}{N}$ (\dref{mark-phase}), times $\one_{b_s}$, is the inverse twist of $\zeta_s$ (\dref{inverse-twist}).'''
+lean = "CategoryTheory.Center.markPhase_pow_smul_id"
