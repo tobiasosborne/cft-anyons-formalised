@@ -147,7 +147,7 @@ variable {z q : Center C} {c c' : C} [ExactPairing c c'] [IsStandard c c'] {κ :
 private theorem carry_centreAverage (hz : z.2.IsUnitary) (hκ : IsDimensionWeightedProbe c c' κ)
     (g : z.1 ⟶ q.1) (W : C) :
     carry W (centreAverage z q c c' κ g) = centreAverage z q c c' κ g ▷ W := by
-  obtain ⟨n, S, S', p, v, r, d, hp, hS, hinj, hall, hv, hr, -, -, -, hη, hκ₁, hκ₂⟩ :=
+  obtain ⟨n, S, S', p, v, r, d, hp, hS, hinj, hall, hv, hr, -, -, -, hη, -, hκ₁, hκ₂⟩ :=
     hκ.exists_weights
   obtain ⟨hS', hinj', hall'⟩ := dual_representatives (S' := S') hS hinj hall
   let (i : Fin n) : ExactPairing (S' i) (S i) := daggerSwap (S i) (S' i)
@@ -174,7 +174,8 @@ private theorem sum_weights {n : ℕ} {r : Fin n → ℝ} {d : ℝ} (hd : d ≠ 
 /-- The centre average fixes the morphisms of the centre. -/
 private theorem centreAverage_hom (hz : z.2.IsUnitary) (hκ : IsDimensionWeightedProbe c c' κ)
     (h : z ⟶ q) : centreAverage z q c c' κ h.f = h.f := by
-  obtain ⟨n, S, S', p, v, r, d, hp, -, -, -, hv, -, hd, hrd, hε, -, hκ₁, hκ₂⟩ := hκ.exists_weights
+  obtain ⟨n, S, S', p, v, r, d, hp, -, -, -, hv, -, hd, hrd, hε, -, -, hκ₁, hκ₂⟩ :=
+    hκ.exists_weights
   rw [centreAverage_eq_sum (S' := S') hz hκ₁ hv hκ₂]
   simp only [slab_hom h (hε _), smul_smul, ← Finset.sum_smul, sum_weights hd hrd, one_smul]
 
@@ -183,7 +184,8 @@ private theorem traceForm_hom_centreAverage (hz : z.2.IsUnitary) (hq : q.2.IsUni
     (hκ : IsDimensionWeightedProbe c c' κ) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
     (h : z ⟶ q) (g : z.1 ⟶ q.1) :
     traceForm a' h.f (centreAverage z q c c' κ g) = traceForm a' h.f g := by
-  obtain ⟨n, S, S', p, v, r, d, hp, -, -, -, hv, -, hd, hrd, -, hη, hκ₁, hκ₂⟩ := hκ.exists_weights
+  obtain ⟨n, S, S', p, v, r, d, hp, -, -, -, hv, -, hd, hrd, -, hη, -, hκ₁, hκ₂⟩ :=
+    hκ.exists_weights
   rw [centreAverage_eq_sum (S' := S') hz hκ₁ hv hκ₂]
   simp only [traceForm_sum_right, traceForm_smul_right, traceForm_slab hz hq a' (hη _), ← mul_assoc,
     ← Finset.sum_mul, sum_weights hd hrd, one_mul]
@@ -191,11 +193,9 @@ private theorem traceForm_hom_centreAverage (hz : z.2.IsUnitary) (hq : q.2.IsUni
 /-- The weight of a dimension-weighted probe has unit trace on both sides. -/
 private theorem trace_weight (hκ : IsDimensionWeightedProbe c c' κ) :
     κ† = κ ∧ trace c c' (κ ≫ κ) = 𝟙 _ := by
-  obtain ⟨n, S, S', p, v, r, d, hp, -, -, -, hv, -, hd, hrd, hε, -, hκ₁, hκ₂⟩ := hκ.exists_weights
+  obtain ⟨n, S, S', p, v, r, d, -, -, -, -, -, -, hd, hrd, -, -, h, hκ₁, hκ₂⟩ :=
+    hκ.exists_weights
   refine ⟨hκ₁, ?_⟩
-  have h (i : Fin n) : trace c c' ((v i)† ≫ v i) = ((r i : ℂ) ^ 2) • 𝟙 (𝟙_ C) := by
-    rw [trace_comp_comm (X' := S' i), hv i, trace]
-    simp [hε i]
   have h' : trace c c' (κ ≫ κ) = ∑ i, ((r i : ℂ) ^ 2 / d) • trace c c' ((v i)† ≫ v i) := by
     simp only [hκ₂, trace, whiskerLeft_sum, MonoidalLinear.whiskerLeft_smul, Preadditive.sum_comp,
       Preadditive.comp_sum, Linear.smul_comp, Linear.comp_smul]

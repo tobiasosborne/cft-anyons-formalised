@@ -41,7 +41,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 /-- A dimension-weighted probe `κ` is self-adjoint. Its square is the sum of the projections `p i`
 onto the simple summands `S i` with the weights `r i ^ 2 / ∑ j, r j ^ 4`, where `r i ^ 2` is the
-squared norm of the evaluation and of the coevaluation of a standard pairing of `S i`. -/
+trace of `p i` and the squared norm of the evaluation and of the coevaluation of a standard pairing
+of `S i`. -/
 theorem IsDimensionWeightedProbe.exists_weights {c c' : C} [ExactPairing c c'] [IsStandard c c']
     {κ : c ⟶ c} (hκ : IsDimensionWeightedProbe c c' κ) :
     ∃ (n : ℕ) (S S' : Fin n → C) (p : ∀ i, ExactPairing (S i) (S' i)) (v : ∀ i, S i ⟶ c)
@@ -51,23 +52,24 @@ theorem IsDimensionWeightedProbe.exists_weights {c c' : C} [ExactPairing c c'] [
       (∀ i, 0 < r i) ∧ d ≠ 0 ∧ ∑ i, r i ^ 4 = d ∧
       (∀ i, (ε_ (S i) (S' i))† ≫ ε_ (S i) (S' i) = ((r i : ℂ) ^ 2) • 𝟙 (𝟙_ C)) ∧
       (∀ i, η_ (S i) (S' i) ≫ (η_ (S i) (S' i))† = ((r i : ℂ) ^ 2) • 𝟙 (𝟙_ C)) ∧
+      (∀ i, trace c c' ((v i)† ≫ v i) = ((r i : ℂ) ^ 2) • 𝟙 (𝟙_ C)) ∧
       κ† = κ ∧ κ ≫ κ = ∑ i, ((r i : ℂ) ^ 2 / d) • (v i)† ≫ v i := by
   obtain ⟨n, S, v, hS, hinj, hall, hv, hv', hv₁, hκ⟩ := hκ
   choose S' p hp using fun i ↦ hasStandardDuals C (S i)
   obtain ⟨r, hr, hε, hη⟩ := exists_evaluation_norm (S' := S') hS
+  have ht (i : Fin n) : trace c c' ((v i)† ≫ v i) = ((r i : ℂ) ^ 2) • 𝟙 (𝟙_ C) := by
+    rw [trace_comp_comm (X' := S' i), hv i, trace]
+    simp [hε i]
   have hd (i : Fin n) : (traceForm c' ((v i)† ≫ v i) ((v i)† ≫ v i)).re = r i ^ 2 := by
-    have h : trace c c' ((v i)† ≫ v i) = ((r i : ℂ) ^ 2) • 𝟙 (𝟙_ C) := by
-      rw [trace_comp_comm (X' := S' i), hv i, trace]
-      simp [hε i]
     have h' : ((v i)† ≫ v i) ≫ ((v i)† ≫ v i)† = (v i)† ≫ v i := by simp [reassoc_of% hv i]
-    rw [traceForm, h', h, map_smul, unitScalar_id, smul_eq_mul, mul_one]
+    rw [traceForm, h', ht, map_smul, unitScalar_id, smul_eq_mul, mul_one]
     norm_cast
   obtain ⟨i₀, -⟩ := hall (𝟙_ C) inferInstance
   have hpos : 0 < ∑ i, r i ^ 4 :=
     Finset.sum_pos (fun i _ ↦ pow_pos (hr i) 4) ⟨i₀, Finset.mem_univ _⟩
   have hsq : ∑ i, (r i ^ 2) ^ 2 = ∑ i, r i ^ 4 := Finset.sum_congr rfl fun i _ ↦ by ring
   simp only [hd, hsq] at hκ
-  refine ⟨n, S, S', p, v, r, _, hp, hS, hinj, hall, hv, hr, hpos.ne', rfl, hε, hη, ?_, ?_⟩
+  refine ⟨n, S, S', p, v, r, _, hp, hS, hinj, hall, hv, hr, hpos.ne', rfl, hε, hη, ht, ?_, ?_⟩
   · simp [hκ, -Complex.coe_smul]
   · rw [hκ]
     simp only [Preadditive.sum_comp, Preadditive.comp_sum]

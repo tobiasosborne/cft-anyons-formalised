@@ -97,11 +97,6 @@ theorem slab_comp_whiskerLeft (f : z.1 ⟶ q.1) (n : W ⟶ Y ⊗ Z) (k : Z ⟶ Z
           q.1 ◁ e := by simp [slab]
     _ = _ := by rw [whisker_exchange]; simp [slab]
 
-/-- Morphisms before the creation and after the absorption leave the slab. -/
-theorem slab_comp_comp (f : z.1 ⟶ q.1) {V' W' : C} (m : W' ⟶ W) (n : W ⟶ Y ⊗ Z) (e : Y ⊗ Z ⟶ V)
-    (l : V ⟶ V') : slab f (m ≫ n) (e ≫ l) = z.1 ◁ m ≫ slab f n e ≫ q.1 ◁ l := by
-  simp [slab]
-
 /-- Carrying a slab along `W` adds `W` to the line that carries. -/
 theorem carry_slab (W : C) (f : z.1 ⟶ q.1) (n : 𝟙_ C ⟶ Y ⊗ Z) (e : Y ⊗ Z ⟶ 𝟙_ C) :
     carry W ((ρ_ _).inv ≫ slab f n e ≫ (ρ_ _).hom) =
