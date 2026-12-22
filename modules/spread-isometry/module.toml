@@ -1,0 +1,100 @@
+id = "spread-isometry"
+title = "The parent isometry of the cut circuit"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+lean_module = "CftAnyons.Results.Nets.SpreadIsometry"
+prover = ""
+reviewer = ""
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+Every label goes to a uniform superposition of the M fine places above its coarse place and keeps its letter; the new labels are absent. `columns` and `matrix` are the fields
+hasSum_pair and inner_pairOp of bin-circuit, with the same matrix for every parent. Any alphabet, any labels with a finite set of new labels. The coarse place is read off the fine one
+by `children`. For the code g = L_k/n_k, g' = L_(k+1)/n_(k+1), M = L_(k+1)/L_k and n_(k+1) = 2n_k, so 2g' = Mg.'''
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "placed-word"
+
+[[input]]
+kind = "definition"
+ref = "partial-placement-word"
+
+[[input]]
+kind = "definition"
+ref = "grid-point"
+
+[[input]]
+kind = "definition"
+ref = "child-place"
+
+[[input]]
+kind = "definition"
+ref = "spread-entry"
+
+[[input]]
+kind = "definition"
+ref = "spread-matrix"
+
+[[input]]
+kind = "definition"
+ref = "spread-operator"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[output]]
+name = "columns"
+type = '''{ι ι' J : Type*} [Fintype ι'] {g g' M : ℕ} [NeZero M] (hg : 2 * g' = M * g) (f : ι ↪ ι') (a a' : CutLetter ι g J) [Decidable (a = a')] :
+    HasSum (fun x : CutLetter ι' g' J × CutLetter ι' g' J ↦
+      starRingEnd ℂ (spreadMatrix M f a x) * spreadMatrix M f a' x) (if a = a' then 1 else 0)'''
+statement = '''Let $M\ge1$, $2g'=Mg$, $f\colon\iota\to\iota'$ injective and $\iota'$ finite. The columns of the spread matrix $c$ \dref{spread-matrix} are orthonormal: $\sum_x\overline{c(a,x)}\,c(a',x)$ is $1$ if $a=a'$ and $0$ otherwise, for all letters $a,a'$ with labels in $\iota$ \dref{cut-letter}; $x$ runs over all pairs of letters with labels in $\iota'$.'''
+lean = "CftAnyons.hasSum_spreadMatrix"
+
+[[output]]
+name = "matrix"
+type = '''{ι ι' J 𝒟 𝒟' : Type*} [Fintype ι'] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+    [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟'] {n m g g' M : ℕ} [NeZero n] [NeZero m] [NeZero M]
+    (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) (B' : HilbertBasis (ZMod m → CutLetter ι' g' J) ℂ 𝒟')
+    (hm : m = 2 * n) (hg : 2 * g' = M * g) (f : ι ↪ ι') (w : ZMod n → CutLetter ι g J) (w' : ZMod m → CutLetter ι' g' J) :
+    ⟪B' w', spreadIsometry B B' hm hg f (B w)⟫_ℂ = ∏ p, spreadMatrix M f (w p) (w' (2 * (p.val : ZMod m)), w' (2 * (p.val : ZMod m) + 1))'''
+statement = '''Let $n\ge1$, $m=2n$, $M\ge1$, $2g'=Mg$, $f\colon\iota\to\iota'$ injective, $\iota'$ finite, $(B_w)$ and $(B'_{w'})$ Hilbert bases of $\mathcal D$ and $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ and over $\Zmod{m}$ in those of $\iota'$, $g'$, $J$ \dref{cut-letter}, and $V$ the spread isometry \dref{spread-operator}. Then $V$ exists, and $\ip{B'_{w'}}{VB_w}=\prod_pc(w_p,(w'_{2p},w'_{2p+1}))$ for all words $w,w'$, where $c$ is the spread matrix \dref{spread-matrix} and $p$ runs over $\Zmod{n}$.'''
+lean = "CftAnyons.inner_spreadIsometry"
+
+[[output]]
+name = "action"
+type = '''{ι ι' J 𝒟 𝒟' : Type*} [Fintype ι'] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+    [NormedAddCommGroup 𝒟'] [InnerProductSpace ℂ 𝒟'] [CompleteSpace 𝒟'] {n m g g' M : ℕ} [NeZero n] [NeZero m] [NeZero M]
+    (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) (B' : HilbertBasis (ZMod m → CutLetter ι' g' J) ℂ 𝒟')
+    (hm : m = 2 * n) (hg : 2 * g' = M * g) (f : ι ↪ ι') [Fintype ι] [DecidableEq ι]
+    (x : ι → ZMod n × Fin g) (e : ι → J) (e' : ι' → J) (he : ∀ i, e' (f i) = e i) :
+    spreadIsometry B B' hm hg f (B (placedWord x e)) = (((√M : ℝ) : ℂ)⁻¹) ^ Fintype.card ι •
+      ∑ c : ι → Fin M, B' (partialWord (Function.extend f (fun i ↦ some (childPlace m hg (x i) (c i))) fun _ ↦ none) e')'''
+statement = '''Let $n\ge1$, $m=2n$, $M\ge1$, $2g'=Mg$, $f\colon\iota\to\iota'$ injective, $\iota'$ finite, $(B_w)$ and $(B'_{w'})$ Hilbert bases of $\mathcal D$ and $\mathcal D'$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ and over $\Zmod{m}$ in those of $\iota'$, $g'$, $J$ \dref{cut-letter}, and $V$ the spread isometry \dref{spread-operator}. Let $x\colon\iota\to\Zmod{n}\times\upto{g}$, $e\colon\iota\to J$ and $e'\colon\iota'\to J$ with $e'_{f(i)}=e_i$. Then $VB_{w(x,e)}=M^{-\card{\iota}/2}\sum_cB'_{w(x^c,e')}$, where $w(x,e)$ is the placed word \dref{placed-word}, $c$ runs over the maps $\iota\to\upto{M}$, $x^c$ has the label $f(i)$ at the child place of $x_i$ and $c_i$ \dref{child-place} and no other label, and $w(x^c,e')$ is the word of \dref{partial-placement-word}.'''
+lean = "CftAnyons.spreadIsometry_placedWord"
+
+[[output]]
+name = "children"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) [NeZero M] :
+    Function.Bijective fun q : (ZMod n × Fin g) × Fin M ↦ childPlace m hg q.1 q.2'''
+statement = '''Let $n\ge1$, $m=2n$, $M\ge1$ and $2g'=Mg$. The map that sends a place in $\Zmod{n}\times\upto{g}$ and $c\in\upto{M}$ to the child place \dref{child-place} is a bijection onto $\Zmod{m}\times\upto{g'}$.'''
+lean = "CftAnyons.childPlace_bijective"
+
+[[output]]
+name = "bins"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) :
+    (childPlace m hg p c).1 = 2 * (p.1.val : ZMod m) ∨ (childPlace m hg p c).1 = 2 * (p.1.val : ZMod m) + 1'''
+statement = '''Let $n\ge1$, $m=2n$ and $2g'=Mg$. A child place \dref{child-place} of a place in the bin $j$ lies in the bin $2j$ or $2j+1$.'''
+lean = "CftAnyons.childPlace_fst"
+
+[[output]]
+name = "point"
+type = '''{n m g g' M : ℕ} [NeZero n] [NeZero m] (hm : m = 2 * n) (hg : 2 * g' = M * g) (p : ZMod n × Fin g) (c : Fin M) :
+    gridPoint (childPlace m hg p c) = gridPoint p + ((c.val / (m * g') : ℝ) : UnitAddCircle)'''
+statement = '''Let $n\ge1$, $m=2n$ and $2g'=Mg$. The point \dref{grid-point} of the child place \dref{child-place} of $p$ and $c\in\upto{M}$ is the point of $p$ plus $c/(mg')$ turns.'''
+lean = "CftAnyons.gridPoint_childPlace"

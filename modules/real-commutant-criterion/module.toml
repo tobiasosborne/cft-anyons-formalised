@@ -1,0 +1,37 @@
+id = "real-commutant-criterion"
+title = "A cyclic vector detects the commutant through real subspaces"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RealCommutantCriterion"
+prover = ""
+reviewer = ""
+notes = '''No upstream row; allowed by the advisor on 2026-12-22 as part of the commutation theorem for tensor products (briefs/wave-christmas.md).
+Origin. The criterion belongs to M. A. Rieffel and A. Van Daele, The commutation theorem for tensor products of von Neumann algebras, Bull. London
+Math. Soc. 7 (1975) 257-260. That note could not be read here. What was read is their A bounded operator approach to Tomita-Takesaki theory, Pacific J.
+Math. 69 (1977) 187-221 (refs/rieffel-van-daele/rvd77.pdf): Proposition 4.1, pp. 200-201, proves for a cyclic and separating vector that M'_s ω is
+real orthogonal to i M_s ω, and the remark after it says without proof that the closure of M'_s ω is all of the real orthocomplement of i M_s ω, "see
+Theorem 1 of [10]", [10] being the 1975 note. The proof here is our own derivation, with a cyclic vector only (not separating) and with the converse. It is
+not a transcription, and nothing is quoted as a truth.
+Form. "The real subspace M_s ω + i N_s ω is dense" is stated as: a vector real orthogonal to both parts is zero.'''
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "iff"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (M N : VonNeumannAlgebra H) (hN : ∀ b ∈ N, b ∈ M.commutant) (ω : H)
+    (hω : Dense ((fun a : H →L[ℂ] H ↦ a ω) '' (M : Set (H →L[ℂ] H)))) :
+    N = M.commutant ↔ ∀ ξ : H, (∀ a ∈ M, IsSelfAdjoint a → (inner ℂ ξ (a ω)).re = 0) →
+      (∀ b ∈ N, IsSelfAdjoint b → (inner ℂ ξ (b ω)).im = 0) → ξ = 0'''
+statement = '''Let $M$ and $N$ be von Neumann algebras \dref{von-neumann-algebra} on the complex Hilbert space $H$ with $N\subseteq\cmt{M}$ \dref{commutant}, and let $\omega\in H$ be a vector such that $\{a\omega : a\in M\}$ is dense in $H$. Then $N=\cmt{M}$ if and only if the only $\xi\in H$ with $\operatorname{Re}\ip{\xi}{a\omega}=0$ for every self-adjoint $a\in M$ and $\operatorname{Im}\ip{\xi}{b\omega}=0$ for every self-adjoint $b\in N$ is $\xi=0$.'''
+lean = "CftAnyons.eq_commutant_iff_forall_inner_eq_zero"

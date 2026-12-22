@@ -1,0 +1,43 @@
+id = "heat-separability"
+title = "An injective trace-class heat forces a separable Hilbert space"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.HeatSeparability"
+prover = ""
+reviewer = ""
+notes = '''Helper module. L94 supposes a trace-class heat and uses a separable Hilbert space without a word on it; two-copy-family takes separability as
+a hypothesis. No source argument is transcribed: an orthonormal basis has a finite sum of the diagonal entries of the positive operator X, each of
+which is nonzero because X is injective, so the basis is countable. of_trace needs neither a vacuum nor rotations and uses the trace norm of X alone,
+not of its powers.'''
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[output]]
+name = "of_trace"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {X : H →L[ℂ] H}
+    (hX : 0 ≤ X) (hinj : Function.Injective X) (htr : extendedTraceNorm X ≠ ⊤) :
+    TopologicalSpace.SeparableSpace H'''
+statement = '''Let $H$ be a complex Hilbert space and $X\in\BH{H}$ with $0\le X$ \dref{loewner-order}, $X$ injective and $\xtnorm{X}<\infty$ \dref{extended-trace-norm}. Then $H$ has a countable dense subset.'''
+lean = "CftAnyons.separableSpace_of_extendedTraceNorm_ne_top"
+
+[[output]]
+name = "of_dynamics"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
+    TopologicalSpace.SeparableSpace H'''
+statement = '''Let $X$ be a heat for $(\Omega,R)$ on the complex Hilbert space $H$ \dref{net-dynamics}. Then $H$ has a countable dense subset.'''
+lean = "CftAnyons.NetDynamics.separableSpace"
