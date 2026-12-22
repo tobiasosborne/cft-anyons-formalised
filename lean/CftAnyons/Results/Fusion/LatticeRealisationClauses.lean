@@ -79,9 +79,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 /-- The clauses of L94 §1, one by one, for one lattice realisation of a net. The lattice models are
 those of the realisation: local self-adjoint terms, the coarse-cell period and unital local
 embeddings are fields of `LatticeVacuumModel`. Every element of the norm closure of the observables
-is covered by (6), as a norm limit of a bounded sequence `x k`. On the trivial site `1 ⊕ 1` the
-rings do not see the category, and the only net that Lean knows to be lattice realised is the
-trivial one. `module: lattice-realisation-clauses.clauses` -/
+is covered by (6), as a norm limit of a bounded sequence `x k`. On every site the Hamiltonians are
+built from copies of the unit and identities only, so they select no interaction from `𝒞`. The only
+net that Lean knows to be lattice realised is the trivial one.
+`module: lattice-realisation-clauses.clauses` -/
 theorem IsLatticeRealised.clauses
     {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y']
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]

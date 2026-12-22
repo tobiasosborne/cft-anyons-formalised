@@ -65,7 +65,8 @@ theorem LatticeSchedule.size_pos {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (
 stage isometries, the unital embeddings of the stage algebras, the algebras of the arcs and one
 Hamiltonian for every ring. It is the clock Hamiltonian of the spin energy at every puncture at
 once, a sum of self-adjoint terms on two neighbouring blocks, and invariant under the rotation by
-one group. It is not shifted. On the site `1 ⊕ 1` the rings do not see the category.
+one group. It is not shifted. On every site it is built from copies of the unit and identities only,
+so the model selects no interaction from `𝒞`.
 `db: lattice-vacuum-model` -/
 structure LatticeVacuumModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
     {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
