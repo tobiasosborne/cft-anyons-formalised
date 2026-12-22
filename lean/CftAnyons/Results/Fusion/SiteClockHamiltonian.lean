@@ -22,7 +22,6 @@ import CftAnyons.Results.Carrier.RingClockFamily
 import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Fusion.ClockGroupCode
-import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.SiteSpinLift
 import CftAnyons.Results.Fusion.StageAlgebra
