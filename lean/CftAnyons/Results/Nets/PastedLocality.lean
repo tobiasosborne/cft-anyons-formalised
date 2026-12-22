@@ -49,6 +49,11 @@ private theorem nextCut_sub_nextCut (x x' : Fin n → ℝ) (i : Fin n) :
   · rfl
   · rw [add_one_eq_zero h]; ring
 
+/-- Circle cuts are in cyclic order. -/
+private theorem lt_nextCut {x r : Fin n → ℝ} (hx : IsCircleCuts x r) (i : Fin n) :
+    x i < nextCut x i := by
+  linarith [hx.gap i, hx.pos i, hx.pos (i + 1)]
+
 /-- The gaps of cuts in cyclic order add up to one turn. -/
 private theorem sum_nextCut_sub (x : Fin n → ℝ) : ∑ i, (nextCut x i - x i) = 1 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
@@ -261,6 +266,102 @@ theorem rotate {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant
     change φ a (star (R u).val η) = _
     rw [hφ]
     exact congrArg (fun ζ ↦ star (R u).val (a ζ)) (DFunLike.congr_fun hu' η)
+
+end CircleNet.IsPasted
+
+/-! ### Locality in the cuts -/
+
+/-- An arc that misses the ends of all middles lies in a core or in a middle. -/
+private theorem exists_core_or_middle (hn : 2 ≤ n) {x r : Fin n → ℝ} (hx : IsCircleCuts x r)
+    {I : ProperArc} (hm : ∀ i, circleTurnPoint (x i - r i) ∉ I)
+    (hp : ∀ i, circleTurnPoint (x i + r i) ∉ I) :
+    ∃ i, (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1)) ∨
+      (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x i - r i) (x i + r i) := by
+  have hend (i : Fin n) : circleTurnPoint (nextCut x i - r (i + 1)) ∉ I := by
+    have h := nextCut_sub_one x (i + 1)
+    rw [add_sub_cancel_right] at h
+    rcases h with h | h <;> rw [h]
+    · exact hm (i + 1)
+    · rw [add_sub_right_comm, circleTurnPoint_periodic]
+      exact hm (i + 1)
+  obtain ⟨p, hpI⟩ := I.isConnected.nonempty
+  obtain ⟨t₀, rfl⟩ := circleTurnPoint_surjective p
+  obtain ⟨t, ht, he⟩ := circleTurnPoint_periodic.exists_mem_Ico zero_lt_one t₀ (x 0 - r 0)
+  rw [he] at hpI
+  -- The last middle that begins before `t`.
+  obtain ⟨i, hi, hmax⟩ := Finset.exists_max_image (Finset.univ.filter fun i ↦ x i - r i ≤ t)
+    (fun i : Fin n ↦ i.val) ⟨0, by simpa using ht.1⟩
+  have hi : x i - r i ≤ t := by simpa using hi
+  have hlt : t < nextCut x i - r (i + 1) := by
+    by_cases h : i.val + 1 < n
+    · rw [nextCut, ite_eq_left h]
+      by_contra hge
+      have := hmax (i + 1) (by simpa using not_lt.mp hge)
+      rw [Fin.val_add_one_of_lt' h] at this
+      omega
+    · rw [nextCut, ite_eq_right h, add_one_eq_zero h]
+      linarith [ht.2]
+  have hr := hx.pos i
+  refine ⟨i, ?_⟩
+  rcases lt_trichotomy t (x i + r i) with h | rfl | h
+  · exact Or.inr (ProperArc.le_ofTurnIoo_of_mem (by linarith) (by linarith [hx.small i]) (hm i)
+      (hp i) ⟨lt_of_le_of_ne hi (by rintro rfl; exact hm i hpI), h⟩ hpI)
+  · exact absurd hpI (hp i)
+  · have hlen := nextCut_sub_lt_one hn (lt_nextCut hx) i
+    exact Or.inl (ProperArc.le_ofTurnIoo_of_mem (hx.gap i)
+      (by linarith [hx.pos (i + 1)]) (hp i) (hend i) ⟨h, hlt⟩ hpI)
+
+namespace CircleNet.IsPasted
+
+/-- Two pasted representations of a strongly additive net agree on an arc if their data agree at the
+two cuts of every cell that the arc meets, where a cell is taken with the middles of both its cuts.
+Nothing is assumed about the other cuts. `module: pasted-locality.agree` -/
+theorem eqOn_of_near (hA : A.IsStronglyAdditive) (hn : 2 ≤ n)
+    {x x' r r' : Fin n → ℝ} (hx : IsCircleCuts x r) (hx' : IsCircleCuts x' r')
+    {W W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π π' : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (h' : A.IsPasted x' r' W' π') (I : ProperArc)
+    (hI : ∀ i, ((I : Set (OnePoint ℝ)) ∩
+        circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))).Nonempty →
+      ((x' i : UnitAddCircle) = x i ∧ r' i = r i ∧ W' i = W i) ∧
+        (x' (i + 1) : UnitAddCircle) = x (i + 1) ∧ r' (i + 1) = r (i + 1) ∧
+          W' (i + 1) = W (i + 1)) :
+    EqOn (π' I) (π I) (A.algebras I) := by
+  have hne (i : Fin n) : i - 1 ≠ i := fun hi ↦ by
+    have h₁ := congrArg Fin.val (sub_eq_self.1 hi)
+    rw [Fin.coe_ofNat_eq_mod, Fin.val_zero, Nat.mod_eq_of_lt hn] at h₁
+    exact one_ne_zero h₁
+  -- The arc meets cell `i` with its two middles if a subarc lies in a part of it.
+  have hnear {I₀ : ProperArc} (hI₀ : I₀ ≤ I) {i : Fin n} {a b : ℝ} (ha : x i - r i ≤ a)
+      (hb : b ≤ nextCut x i + r (i + 1))
+      (hs : (I₀ : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo a b) :
+      ((I : Set (OnePoint ℝ)) ∩
+        circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))).Nonempty := by
+    obtain ⟨p, hp⟩ := I₀.isConnected.nonempty
+    exact ⟨p, hI₀ hp, image_mono (Ioo_subset_Ioo ha hb) (hs hp)⟩
+  refine hA.eqOn_of_finite I (F := range (fun i ↦ circleTurnPoint (x i - r i)) ∪
+    range fun i ↦ circleTurnPoint (x i + r i)) ((finite_range _).union (finite_range _))
+    (h'.family.rep I (mem_univ _)) (h.family.rep I (mem_univ _)) fun I₀ hI₀ hF a ha ↦ ?_
+  rw [disjoint_union_right] at hF
+  rw [← h'.family.compatible I₀ (mem_univ _) I (mem_univ _) hI₀ a ha,
+    ← h.family.compatible I₀ (mem_univ _) I (mem_univ _) hI₀ a ha]
+  obtain ⟨i, hc | hm⟩ := exists_core_or_middle hn hx (I := I₀)
+    (fun i hi ↦ disjoint_left.1 hF.1 hi ⟨i, rfl⟩) (fun i hi ↦ disjoint_left.1 hF.2 hi ⟨i, rfl⟩)
+  · obtain ⟨⟨hxi, hri, -⟩, hxi', hri', -⟩ := hI i (hnear hI₀
+      (by linarith [hx.pos i]) (by linarith [hx.pos (i + 1)]) hc)
+    obtain ⟨c, hc₁⟩ := exists_int_of_coe_eq hxi
+    obtain ⟨d, hd⟩ := exists_int_of_coe_eq hxi'
+    obtain rfl := shift_eq hn (lt_nextCut hx) (lt_nextCut hx') hc₁ hd
+    rw [h.core i I₀ hc a ha, h'.core i I₀ (hc.trans (image_Ioo_add_int d ?_ ?_).superset) a ha]
+    · rw [hc₁, hri]; ring
+    · rw [hri']; linarith [nextCut_sub_nextCut x x' i]
+  · obtain ⟨⟨hxi, hri, hWi⟩, -⟩ := hI i (hnear hI₀ le_rfl
+      (by linarith [hx.gap i, hx.pos (i + 1)]) hm)
+    obtain ⟨c, hc⟩ := exists_int_of_coe_eq hxi
+    rw [h.middle i (hne i) I₀ hm a ha,
+      h'.middle i (hne i) I₀ (hm.trans (image_Ioo_add_int c ?_ ?_).superset) a ha, hWi]
+    · rw [hc, hri]; ring
+    · rw [hc, hri]; ring
 
 end CircleNet.IsPasted
 
