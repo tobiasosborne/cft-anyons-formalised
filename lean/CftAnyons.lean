@@ -22,6 +22,8 @@ import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
+import CftAnyons.ForMathlib.HilbertBasisSum
+import CftAnyons.ForMathlib.HilbertSchmidtSum
 import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
@@ -653,6 +655,7 @@ import CftAnyons.Results.Nets.FiniteSpinTowerExists
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
 import CftAnyons.Results.Nets.HeatSeparability
+import CftAnyons.Results.Nets.HilbertSchmidtAbsorption
 import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LabelCreation
