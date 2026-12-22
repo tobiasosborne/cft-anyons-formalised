@@ -22,6 +22,7 @@ are small by the exponential bounds at the end.
 
 * `CftAnyons.Selector.exists_ringConstants`: the constants.
 * `CftAnyons.Selector.dim_mul_exp_le`: a dimension at most `exp (n ^ 2)` against the gap.
+* `CftAnyons.Selector.heat_error_le`: the error of the heat.
 * `CftAnyons.Selector.sparse_excess_le`: the heat of the unused sparse words.
 -/
 
@@ -240,6 +241,21 @@ theorem dim_mul_exp_le {x t D gap : ℝ} (hx : 8 ≤ x) (ht : 0 < t) (htx : 8 / 
     _ ≤ Real.exp (-x) := Real.exp_le_exp.2 (by nlinarith)
     _ = 1 / Real.exp x := by rw [Real.exp_neg, one_div]
     _ ≤ 1 / x := one_div_le_one_div_of_le (by linarith) (by linarith [Real.add_one_le_exp x])
+
+/-- The error of the heat of the clock selector, with the errors `E` and `η` and the trace at half
+the time. `module: sector-word-limit.heat` -/
+theorem heat_error_le {t r x C E η tail trace τ : ℝ} (ht : 0 < t) (hx : 0 < x) (hC : C ≤ x)
+    (hE₀ : 0 ≤ E) (hE : E ≤ C / x) (hη₀ : 0 ≤ η) (hη : η ≤ C / x) (htail : tail ≤ 1 / x)
+    (htrace : trace ≤ τ) (hτ : 0 ≤ τ) :
+    tail + (t * E * Real.exp (t * (r / 2 + E)) + 2 * η * Real.exp (t * r / 2)) * trace ≤
+      (1 + C * (t * Real.exp (t * (r / 2 + 1)) + 2 * Real.exp (t * r / 2)) * τ) / x := by
+  have hE₁ : E ≤ 1 := hE.trans ((div_le_one hx).2 hC)
+  have hCx : 0 ≤ C / x := hE₀.trans hE
+  calc _ ≤ 1 / x + (t * E * Real.exp (t * (r / 2 + E)) + 2 * η * Real.exp (t * r / 2)) * τ := by
+        gcongr
+    _ ≤ 1 / x + (t * (C / x) * Real.exp (t * (r / 2 + 1)) +
+        2 * (C / x) * Real.exp (t * r / 2)) * τ := by gcongr
+    _ = _ := by ring
 
 /-- The heat of the energy `N = n * R` on the `(R - 1) * d ^ n` sparse words with another offset.
 `module: sector-word-limit.heat` -/

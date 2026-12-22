@@ -170,14 +170,18 @@ theorem exists_selector_program_bounds {σ : ℝ} (hσ : 0 < σ) :
       (by positivity) (by positivity) r t ht.le h₁ h₂
     rw [hav] at key
     refine (key hr).trans ?_
-    sorry
+    have hd₀ : (0 : ℝ) ≤ finrank ℂ ↥(⨅ k, Y k) := Nat.cast_nonneg _
+    have htail := (mul_le_mul_of_nonneg_right (sub_le_self _ hd₀) (Real.exp_nonneg _)).trans
+      (dim_mul_exp_le hx8 ht htn hdim hgap)
+    exact heat_error_le ht hx hCn hE₀ hE hη₀ hη htail hτ hτ₀
   · have key := norm_evolution_sub_le _ α β hn2 hδ hδ' i₀ j₀ _ le_rfl Y c σ hσ hi z f₀ g₀ hf₀ hg₀
       hz hq p hp h hh θ hpθ hhop κ hκsa (fun _ ↦ K) hker (((n : ℝ) ^ 2) ^ 54) (((n : ℝ) ^ 2) ^ 20)
       (by positivity) (by positivity) (-t) h₁ h₂
     rw [hav] at key
     simp only [Complex.ofReal_neg, neg_neg, abs_neg] at key
     refine key.trans ?_
-    sorry
+    calc _ ≤ 2 * (C / n) + |t| * (C / n) := by gcongr
+      _ = _ := by ring
   · have key := exists_band _ α β hn2 hδ hδ' i₀ j₀ _ le_rfl Y c σ hσ hi z f₀ g₀ hf₀ hg₀
       hz hq p hp h hh θ hpθ hhop κ hκsa (fun _ ↦ K) hker (((n : ℝ) ^ 2) ^ 54) (((n : ℝ) ^ 2) ^ 20)
       (by positivity) (by positivity) h₁ h₂
