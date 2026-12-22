@@ -93,7 +93,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 /-- Let infinity lie off the closure of cell `i` enlarged by the middles at its two ends. For a
 transportable endomorphism localised in the core of the cell, a unitary acting in slot `i`
 implements it in the restriction of the pasted representation to the line.
-Auxiliary to `module: reference-vacuum-copy.vacuum`. -/
+Auxiliary to `module: reference-vacuum-copy.vacuum` and `module: reference-sector-copy.exists`. -/
 theorem IsPasted.exists_cell_transport {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (hadd : A.IsStronglyAdditive) (hn : 2 ≤ n) (hx : IsCircleCuts x r)
@@ -103,8 +103,10 @@ theorem IsPasted.exists_cell_transport {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H
     {lam : (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (hlam : A.IsLocallyNormalRep {I | I.IsBounded} lam)
     (hπ : ∀ I : ProperArc, I.IsBounded → EqOn lam (π I) (A.algebras I)) :
-    ∃ C : ProperArc, C.IsBounded ∧ ∀ η : (H →L[ℂ] H) → (H →L[ℂ] H), A.IsLocalisedIn η C →
-      A.IsTransportable η → ∃ u ∈ unitary (H →L[ℂ] H), ∀ I : ProperArc, I.IsBounded →
+    ∃ C : ProperArc, C.IsBounded ∧ (C : Set (OnePoint ℝ)) =
+        circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1)) ∧
+      ∀ η : (H →L[ℂ] H) → (H →L[ℂ] H), A.IsLocalisedIn η C → A.IsTransportable η →
+        ∃ u ∈ unitary (H →L[ℂ] H), ∀ I : ProperArc, I.IsBounded →
         ∀ a ∈ A.algebras I, HilbertTensorPow.place i (star u) * lam a *
           star (HilbertTensorPow.place i (star u)) = lam (η a) := by
   -- The four chart points of the cell.
@@ -133,7 +135,7 @@ theorem IsPasted.exists_cell_transport {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H
         show x (i + 1) + 1 + r (i + 1) = x (i + 1) + r (i + 1) + 1 by ring,
         ← image_add_const_Ioo, image_image]
       simp only [circleTurnPoint_periodic _]
-  refine ⟨_, ProperArc.isBounded_ofIoo _ _ h₂₃, fun η hη hηt ↦ ?_⟩
+  refine ⟨_, ProperArc.isBounded_ofIoo _ _ h₂₃, c₂₃, fun η hη hηt ↦ ?_⟩
   obtain ⟨u, hu, huK⟩ := hηt.exists_unitary_of_bounded _ _ (h₁₂.trans (h₂₃.trans h₃₄))
   refine ⟨u, hu, fun I hI a ha ↦ ?_⟩
   obtain ⟨c, d, hcd, rfl⟩ := hI.eq_ofIoo
@@ -174,7 +176,7 @@ theorem IsPasted.exists_vacuum_isometry_of_cell {W : Fin n → H ≃ₗᵢ[ℂ] 
   obtain ⟨ρ, I₀, S₀, -, -, hS₀, hinter, hconj⟩ := hrigid.exists_of_criterion lam hlam
     fun I _ ↦ h.criterion hS hU hn hx hπ I
   -- The conjugate in the cell, and its transporter off the enlarged cell.
-  obtain ⟨C, hC, htrans⟩ := h.exists_cell_transport hadd hn hx hW i hi hlam hπ
+  obtain ⟨C, hC, -, htrans⟩ := h.exists_cell_transport hadd hn hx hW i hi hlam hπ
   obtain ⟨η, R, hη, hηt, hR, hρη⟩ := hconj C hC
   obtain ⟨u, hu, hT⟩ := htrans η hη hηt
   have hTu : HilbertTensorPow.place i (star u) ∈ unitary _ :=

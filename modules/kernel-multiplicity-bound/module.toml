@@ -2,7 +2,8 @@ id = "kernel-multiplicity-bound"
 title = "A lower bound of the selector Hamiltonian with a kernel of any dimension"
 kind = "proposition"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "cce2f5363a98d4766f982b6c6cba10aafecf3d8cff542c75729abcced9f0f4e9"
 rows = ["L7", "L15", "L68"]
 source_files = ["research/annular-selector.md", "research/sparse-sweep.md", "research/chiral-vector.md"]
 source_commit = "9e443a7"
@@ -279,7 +280,7 @@ type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Cloc
       ∀ k, ((c q).branch j k (x (clockPathWord q j (.branch (Fin.castLE hm k)))) : F₀ q ⊗[ℂ] S) = (δ : ℂ) • t) ∧
     (clockSelector δ α β x = 0 →
       ‖x‖ ^ 2 = (1 + ((n : ℝ) + m) * δ ^ 2) * ∑ q, ∑ j, ‖x (clockPathWord q j .idle)‖ ^ 2)'''
-statement = '''Let $\mathcal F=\bigoplus_wF_w$ be the sum over the clock words $w$ of length $n\ge2$ (\dref{word-space}) with candidates $q\in Q$ and rows given by $\alpha_e,\beta_e$, let $\mathsf C$ be the clock selector (\dref{clock-selector}) with parameter $\delta$, and let every candidate $q$ have a path chart (\dref{clock-path-chart}) for isometries $i_q\colon F^0_q\to M^0_q$ and $j_q\colon G^0_q\to M^0_q$, a spin space $S$ and the same branch spaces $Y_1\supseteq\dots\supseteq Y_m$, $m\le n-1$. Every space is a finite-dimensional complex Hilbert space. Let $\delta>0$ and let $x$ be supported on words with one mark (\dref{mark-count}). Then $\mathsf Cx=0$ if and only if $x$ is supported on clock words and for every candidate $q$ and every site $j$ the coordinate $t$ of $x$ on the idle word of $q$ at $j$ lies in $\{f\mid i_qf\in\ran j_q\}\otimes\bigcap_kY_k$, all coordinates on the sweep words are $\delta(i_q\otimes\one)t$, the coordinate $g$ on the finished word has $(j_q\otimes\one)g=\delta(i_q\otimes\one)t$, and all coordinates on the branch words are $\delta t$. In this case $\norm{x}^2=(1+(n+m)\delta^2)\sum_{q,j}\norm{x_{q,j}}^2$ with the component $x_{q,j}$ on the idle word of $q$ at $j$.'''
+statement = '''Let $\mathcal F=\bigoplus_wF_w$ be the sum over all words $w$ of length $n\ge2$ in the clock letters with candidates $q\in Q$ (\dref{word-space}), legal or not, with rows given by $\alpha_e,\beta_e$ for every move edge $e$, let $\mathsf C$ be the clock selector (\dref{clock-selector}) with parameter $\delta$, and let every candidate $q$ have a path chart (\dref{clock-path-chart}) for isometries $i_q\colon F^0_q\to M^0_q$ and $j_q\colon G^0_q\to M^0_q$, a spin space $S$ and the same branch spaces $Y_1\supseteq\dots\supseteq Y_m$, $m\le n-1$. Every space is a finite-dimensional complex Hilbert space. Let $\delta>0$ and let $x$ be supported on words with one mark (\dref{mark-count}). Then $\mathsf Cx=0$ if and only if $x$ is supported on clock words and for every candidate $q$ and every site $j$ the coordinate $t$ of $x$ on the idle word of $q$ at $j$ lies in $\{f\mid i_qf\in\ran j_q\}\otimes\bigcap_kY_k$, all coordinates on the sweep words are $\delta(i_q\otimes\one)t$, the coordinate $g$ on the finished word has $(j_q\otimes\one)g=\delta(i_q\otimes\one)t$, and the coordinates on the $m$ branch words are $\delta t$ (for $m=0$ there are none). In this case $\norm{x}^2=(1+(n+m)\delta^2)\sum_{q,j}\norm{x_{q,j}}^2$ with the component $x_{q,j}$ on the idle word of $q$ at $j$.'''
 lean = "CftAnyons.Selector.clockSelector_eq_zero_iff_idle"
 
 [[output]]
@@ -393,5 +394,5 @@ type = '''{σ : ℝ} (hσ : 0 < σ) {c₀ ε : ℝ} (hc₀ : 0 ≤ c₀) (hε : 
       let B := blockDiag κ
       let Ksel := s ^ 54 • clockSelector δ α β + s ^ 20 • (markHopping p h - (2 * (1 - Z⁻¹)) • 1) + B
       (n : ℝ) ≤ s → ‖B‖ ≤ s ^ 6 → ∀ x : PiLp 2 F, -(c₀ + ε) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, Ksel x⟫_ℂ'''
-statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $n_0$ such that the following holds for every instance as in \texttt{bound} of size $n\ge n_0$ with this $\sigma$ and $c_0$, $\delta=n^{-2}$, $A_1=s^{54}$, $A_2=s^{20}$, $s\ge n$ and $\norm{\mathsf B}\le s^6$: $\RePart\ip{x}{\mathsf Kx}\ge-(c_0+\varepsilon)\norm x^2$ for every $x\in\mathcal F$.'''
+statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $n_0$ such that the following holds for every instance of the data of \texttt{bound} of size $n\ge n_0$ with this $\sigma$ and $c_0$, $\delta=n^{-2}$, $A_1=s^{54}$, $A_2=s^{20}$, $s\ge n$ and $\norm{\mathsf B}\le s^6$: $\RePart\ip{x}{\mathsf Kx}\ge-(c_0+\varepsilon)\norm x^2$ for every $x\in\mathcal F$. The condition $2\beta_1\le\Gamma$ of \texttt{bound} is a consequence, not a hypothesis.'''
 lean = "CftAnyons.Selector.exists_le_selectorHamiltonian"
