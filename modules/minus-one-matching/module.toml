@@ -1,0 +1,86 @@
+id = "minus-one-matching"
+title = "A simple puncture of twist minus one and the unit match the spins one half and zero"
+kind = "proposition"
+strand = "lattice"
+status = "accepted"
+accepted_sha256 = "aead46f0264c94d53e6a723827f311a830a30c9a1e0bab5e305fe14da2e17c62"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.MinusOneMatching"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''No upstream row. The matching of briefs/l68.md, §9 ruling 5, for the list of the vacuum and the odd part of the real free fermion (majorana-odd-sector). It says nothing about the existence of such a puncture.
+The inverse twist is natural for morphisms of the centre: bend-full-turn.full_turn for a morphism f : z → z' of the centre gives (inverse twist of z) f = f (inverse twist of z'), because the bend is defined with the half-braiding, with which f commutes. For the unit puncture the inverse twist is the identity.
+option is what the assembly of the lattice theorem for the list Option ι needs (briefs/l68.md, §10.8).'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "inverse-twist"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unit-scalar"
+
+[[input]]
+kind = "module"
+name = "full_turn"
+ref = "bend-full-turn.full_turn"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] (f : z.1 ⟶ X),
+  bend ℂ z X X' (𝟙_ C) (f ≫ (ρ_ X).inv) ≫ (λ_ X).hom = inverseTwist z a' ≫ f'''
+
+[[output]]
+name = "disjoint"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {z z' : Puncture C} {α β : ℂ} (hαβ : α ≠ β)
+    (hz : inverseTwist z.obj.obj z.dual = α • 𝟙 z.obj.obj.1)
+    (hz' : inverseTwist z'.obj.obj z'.dual = β • 𝟙 z'.obj.obj.1)
+    (f : z.obj.obj ⟶ z'.obj.obj) : f.f = 0'''
+statement = '''Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $z=(a,e)$, $z'=(a',e')$ punctures \dref{standard-puncture} with $\itw{z}=\alpha\one_a$ and $\itw{z'}=\beta\one_{a'}$ \dref{inverse-twist}, $\alpha\ne\beta$. Then every morphism $z\to z'$ of the centre is $0$.'''
+lean = "CategoryTheory.Center.f_eq_zero_of_inverseTwist"
+
+[[output]]
+name = "option"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} {spin : ι → ℝ} (h : IsTwistMatching ζ spin)
+    (h0 : ∀ s, ∀ f : (Puncture.unit : Puncture C).obj.obj ⟶ (ζ s).obj.obj, f.f = 0) :
+    IsTwistMatching (fun s : Option ι ↦ s.elim Puncture.unit ζ) (fun s ↦ s.elim 0 spin)'''
+statement = '''Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $(z_i)_{i\in I}$ a family of punctures \dref{standard-puncture} that matches the spins $(s_i)_{i\in I}$ \dref{twist-matching}. If every morphism of the centre from the unit puncture \dref{unit-puncture} to a $z_i$ is $0$, then the family with the unit puncture as one further member matches the spins with $0$ as the further spin.'''
+lean = "CategoryTheory.Center.IsTwistMatching.option"
+
+[[output]]
+name = "matching"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {z : Puncture C} (hz : ∀ f : z.obj.obj ⟶ z.obj.obj, ∃ a : ℂ, f.f = a • 𝟙 z.obj.obj.1)
+    (h0 : 𝟙 z.obj.obj.1 ≠ 0) (ht : inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1) :
+    IsTwistMatching (fun s : Option Unit ↦ s.elim Puncture.unit fun _ ↦ z)
+      (fun s ↦ s.elim 0 fun _ ↦ 1 / 2)'''
+statement = '''Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $z=(a,e)$ a puncture \dref{standard-puncture} such that every endomorphism of $z$ in the centre is a scalar, $\one_a\ne0$ and $\itw{z}=-\one_a$ \dref{inverse-twist}. Then the family that consists of the unit puncture \dref{unit-puncture} and $z$ matches the spins $0$ and $\frac12$ \dref{twist-matching}.'''
+lean = "CategoryTheory.Center.isTwistMatching_unit_of_inverseTwist_eq_neg"

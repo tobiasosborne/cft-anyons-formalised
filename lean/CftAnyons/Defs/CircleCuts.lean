@@ -78,6 +78,19 @@ theorem sum_nextCut_sub (x : Fin n → ℝ) : ∑ i, (nextCut x i - x i) = 1 := 
   simp only [h₁]
   ring
 
+/-- The gaps of `m` equidistant cuts are `1 / m`. `db: next-cut` -/
+theorem nextCut_equidistant {m : ℕ} [NeZero m] (i : Fin m) :
+    nextCut (fun i : Fin m ↦ (i.val : ℝ) / m) i - (i.val : ℝ) / m = 1 / m := by
+  have hm : (m : ℝ) ≠ 0 := NeZero.ne _
+  simp only [nextCut]
+  split_ifs with h
+  · rw [Fin.val_add_one_of_lt' h]
+    push_cast
+    ring
+  · have hi : (i.val : ℝ) + 1 = m := by exact_mod_cast (show i.val + 1 = m by omega)
+    rw [sub_eq_iff_eq_add, ← add_div, add_comm (1 : ℝ), hi, div_self hm]
+    simp
+
 /-- If every gap is less than `1 / k` turns, there are more than `k` cuts. `db: next-cut` -/
 theorem lt_of_nextCut_sub_lt (x : Fin n → ℝ) {k : ℕ} (hk : 0 < k)
     (h : ∀ i, nextCut x i - x i < 1 / k) : k < n := by

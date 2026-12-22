@@ -3,7 +3,7 @@ title = "The even part of the real free fermion is a completely rational vacuum 
 kind = "theorem"
 strand = "nets"
 status = "accepted"
-accepted_sha256 = "fb581f448daa280cbf71b451b2968da1ed3452311628f635fe38a7ed4b07b69e"
+accepted_sha256 = "81a91cb95661a6a97aaeec85d2b5057d1850db1170ca7ddfd73391c2484b7e1e"
 rows = []
 source_files = []
 source_commit = ""
@@ -17,7 +17,8 @@ The net is called the even part of the real free fermion. No identification with
 not computed. The identification of the sectors of the net with a centre Z(𝒞) is not claimed; it is no hypothesis of the Lean theorem either.
 realised is the chiral case of uniform-inverse-completely-rational.clauses for this net (asked for by the advisor on 2026-12-22). What is said there on the Hamiltonians holds here too: their coefficients are computed from the supplied energy -log X, the theorem selects no
 interaction from 𝒞, and 𝒞 has no relation to the net. In particular nothing says that the lattice models of a category with the centre of the Ising category realise its anyons in the sectors of the net.
-F and H lie in one universe, because the split property is stated with a type I factor on spaces of the universe of H and majorana-split needs F there.'''
+F and H lie in one universe, because the split property is stated with a type I factor on spaces of the universe of H and majorana-split needs F there.
+The clause of net on the operators W on F was added on 2026-12-22 with the approval of the advisor. It is passed on from majorana-even-net.net and used in majorana-odd-sector.'''
 
 [[input]]
 kind = "definition"
@@ -121,8 +122,13 @@ type = '''{F H : Type*}
     ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ H),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
       j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
-      ∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
-        Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S'''
+      (∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
+        Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S) ∧
+      ∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)'''
 
 [[input]]
 kind = "module"
@@ -245,9 +251,14 @@ type = '''{F H : Type u} [NormedAddCommGroup F]
     ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
       j A.vacuum = Ω ∧
+      (∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x)) ∧
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
       ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, and $X\in\BH{H}$ such that $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}, $j\omega=\Omega$, the net $A$ with the rotations $x\mapsto U(\NetRot{2\pi x})$ \dref{net-mobius-rotation} and the heat $X$ is a completely rational vacuum net \dref{completely-rational-vacuum-net}, and $U(\NetRot{t})=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, and $X\in\BH{H}$ such that $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}, $j\omega=\Omega$, the net $A$ with the rotations $x\mapsto U(\NetRot{2\pi x})$ \dref{net-mobius-rotation} and the heat $X$ is a completely rational vacuum net \dref{completely-rational-vacuum-net}, and $U(\NetRot{t})=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}. If $\theta\in\RR$, $r\in\BH{\ell^2(\NN)}$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$ and $r\delta_n=\ee^{\ii\theta(n+\frac12)}\delta_n$ for the unit vector $\delta_n$ at $n$, for all $n\in\NN$, and $Wc(f)=c(rf)W$ for all $f\in\ell^2(\NN)$, then $jU(\NetRot{\theta})=Wj$.'''
 lean = "CftAnyons.exists_isCompletelyRationalVacuumNet_majorana"
 
 [[output]]
