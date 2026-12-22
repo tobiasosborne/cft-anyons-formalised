@@ -36,8 +36,10 @@ the chiral and the full case ask in addition that it is the rotation group or th
 Positive energy, Möbius covariance and the identification of the sectors are not among the fields.
 
 Nontriviality is not asked: the trivial net satisfies all fields,
-`trivialCircleNet_isCompletelyRationalVacuumNet`. The module ultralocal-two-interval has an example
-with non-commutative arc algebras, which is not a conformal field theory.
+`trivialCircleNet_isCompletelyRationalVacuumNet`. A chiral conformal net with non-commutative arc
+algebras that satisfies them is the even part of the real free fermion, `exists_chiral_example`. The
+module ultralocal-two-interval has an example with non-commutative arc algebras which is not a
+conformal field theory.
 `db: completely-rational-vacuum-net` -/
 structure IsCompletelyRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H))
     (X : H →L[ℂ] H) : Prop where
