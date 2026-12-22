@@ -1,0 +1,479 @@
+\modulehead{kernel-multiplicity-bound}{A lower bound of the selector Hamiltonian with a kernel of any dimension}
+\begin{statement}
+\textbf{Setting.} Let \(Q\) be finite with decidable equality and
+\(n\ge2\). For every word \(w\) on \(\upto{n}\) in the clock letters with
+candidates \(Q\) let \(F_w\) be a finite-dimensional complex inner product
+space, and \(F=\bigoplus_wF_w\) (\dref{word-space}). For every move
+edge \(e\) let \(M_e\) be a finite-dimensional complex inner product space and
+let \(\alpha_e\colon F_{\mathrm{src}\,e}\to M_e\) and
+\(\beta_e\colon F_{\mathrm{tgt}\,e}\to M_e\) be complex-linear. Let \(\delta>0\)
+and let \(C\) be the clock selector of \dref{clock-selector}. For every
+\(q\in Q\) let \(F^0_q,M^0_q,G^0_q\) be finite-dimensional complex inner product
+spaces with linear isometries \(i_q\colon F^0_q\to M^0_q\) and
+\(j_q\colon G^0_q\to M^0_q\). Let \(S\) be a finite-dimensional complex inner
+product space, \(m\le n-1\), and \(Y_k\subseteq S\) a subspace for each
+\(k\in\upto{m}\). For every \(q\) let \(c_q\) be a path chart of
+\dref{clock-path-chart} for these data, with common \(m,Y\). Put
+\(D=\bigcap_{k\in\upto{m}}Y_k\), with \(D=S\) for \(m=0\), and
+\(Z=1+(n+m)\delta^2\).
+
+\textbf{kernel.} Let \(x\in F\) with \(M(w)=1\) for every \(w\) with
+\(x_w\ne0\) (\dref{mark-count}). Then \(Cx=0\) if and only if every
+\(w\) with \(x_w\ne0\) is a clock word and for every \(q\in Q\) and
+\(j\in\upto{n}\) the coordinate \(t\) of \(x\) on the idle word of \(q\) at
+\(j\) satisfies the following.
+\begin{enumerate}
+\item \(t\in\{f\in F^0_q\mid i_qf\in\ran{j_q}\}\otimes D\).
+\item The coordinate of \(x\) on each of the \(n-1\) sweep words of \(q\) at
+\(j\) is \(\delta(i_q\otimes\one_S)t\).
+\item The coordinate \(g\) of \(x\) on the finished word of \(q\) at \(j\) has
+\((j_q\otimes\one_S)g=\delta(i_q\otimes\one_S)t\).
+\item For \(k\in\upto{m}\) the coordinate of \(x\) on the branch word number
+\(k\) of \(q\) at \(j\) is \(\delta t\) in \(F^0_q\otimes S\).
+\end{enumerate}
+If \(Cx=0\), then \(\norm x^2=Z\sum_{q,j}\norm{x_{q,j}}^2\), where
+\(x_{q,j}\) is the component of \(x\) on the idle word of \(q\) at \(j\).
+
+\textbf{gap.} Let moreover \(\delta\le1\) and \(\sigma>0\), and suppose that for
+all \(q\), \(f\in F^0_q\), \(g\in G^0_q\) there are \(f'\in F^0_q\),
+\(g'\in G^0_q\) with \(i_qf'=j_qg'\) and
+\(\sigma^2(\norm{f-f'}^2+\norm{g-g'}^2)\le\norm{i_qf-j_qg}^2\). Let
+\[
+\Lambda=\min\Bigl(1,\frac{\delta^2\sigma^2}{8(1+\sigma)^2(n+m)^2}\Bigr).
+\]
+Let \(x\) be supported on words with one mark, and suppose \(\ip yx=0\) for
+every \(y\) supported on words with one mark with \(Cy=0\). Then
+\(\Lambda\norm x^2\le\RePart\ip x{Cx}\).
+
+\textbf{hopping.} In the setting (without the hypotheses of \texttt{gap}) let
+\(p_q\in\CC\) with \(\abs{p_q}=1\) for \(q\in Q\), and
+\(h_e\colon F_{\mathrm{src}\,e}\to F_{\mathrm{tgt}\,e}\) linear with
+\(\norm{h_e}\le1\) for every hop edge \(e\) (\dref{hop-edge}). Let \(G\)
+be the mark hopping of \dref{mark-hopping}. If \(x\) is supported on words with
+one mark and \(Cx=0\), then
+\(2(1-Z^{-1})\norm x^2\le\RePart\ip x{Gx}\).
+
+\textbf{bound.} Let the hypotheses of \texttt{gap} on \(\delta,\sigma\) and
+those of \texttt{hopping} on \(p,h\) hold. Let \(\kappa_w\) be a linear operator
+on \(F_w\) for every \(w\), let \(B=\bigoplus_w\kappa_w\)
+(\dref{block-diagonal}) and \(c_0\ge0\), and suppose
+\(\RePart\ip y{By}\ge-c_0\norm y^2\) for every \(y\) supported on words
+with one mark with \(Cy=0\). Let \(A_1>0\), \(A_2\ge0\),
+\(b=2(1-Z^{-1})\), \(\Gamma=A_1\Lambda\), \(\beta_1=4A_2+\norm{B}\) and
+\(K=A_1C+A_2(G-b\one)+B\). If
+\(2\beta_1\le\Gamma\), then for every \(x\in F\)
+\[
+\RePart\ip x{Kx}\ge
+\min\Bigl(A_2(n^{-2}-b)-\norm{B},\,
+-\bigl(c_0+2\beta_1^2/\Gamma\bigr)\Bigr)\norm x^2 .
+\]
+
+\textbf{uniform.} For all \(\sigma>0\), \(c_0\ge0\), \(\varepsilon>0\) there is
+\(n_0\in\NN\) such that for every \(n\ge n_0\), all data of the setting with
+\(\delta=n^{-2}\) satisfying the hypotheses of \texttt{bound} for this
+\(\sigma\) and \(c_0\), and every real \(s\ge n\) with
+\(\norm{B}\le s^6\), the operator \(K\) with \(A_1=s^{54}\) and
+\(A_2=s^{20}\) satisfies
+\(\RePart\ip x{Kx}\ge-(c_0+\varepsilon)\norm x^2\) for every
+\(x\in F\). One may take any \(n_0\) with
+\[
+n_0\ge8,\qquad n_0\ge\frac{320(1+\sigma)^2}{\sigma^2},\qquad
+n_0\ge\frac{1600(1+\sigma)^2}{\sigma^2\varepsilon}.
+\]
+\end{statement}
+
+\begin{proof}
+\textbf{Local variables.} Let \(U\) be the subspace of the \(x\in F\)
+with \(M(w)=1\) whenever \(x_w\ne0\), let \(L\subseteq U\) be the subspace of
+those for which moreover \(w\) is a clock word whenever \(x_w\ne0\), and let
+\(N=\{x\in U\mid Cx=0\}\). For \(q\in Q\) and \(j\in\upto n\) let
+\(w_{q,j,s}\) be the word of \dref{clock-path-word}, where the step \(s\)
+(\dref{clock-path-step}) is idle, sweep \(y\) with \(y\in\upto{n-1}\), finished,
+or branch \(k\) with \(k\in\upto{n-1}\). Sweeps and branches are numbered from
+\(0\), so that sweep \(y\) and branch \(k\) have their head at the offsets
+\(y+1\) and \(k+1\) from \(j\). Sites are added modulo \(n\). Let
+\(R_ex=\beta_ex_{\mathrm{tgt}\,e}-\lambda_e\alpha_ex_{\mathrm{src}\,e}\) be the
+row of \dref{move-row}, and \(v(w)\) the violation count of
+\dref{violation-count}. Let \(I_q=i_q\otimes\one_S\) and
+\(J_q=j_q\otimes\one_S\), which are isometries (\dref{tensor-product-space}).
+For \(x\in F\) let
+\[
+T_{q,j}(x)=\bigl(t,(u_y)_{y\in\upto{n-1}},g,(b_k)_{k\in\upto m}\bigr)
+\]
+be the images of the components of \(x\) on idle, sweep \(y\), finished and
+branch \(k<m\) under the unitaries \texttt{idle}, \texttt{sweep}, \texttt{done},
+\texttt{branch} of \(c_q\) at \(j\), with \(b_k\in F^0_q\otimes Y_k\) regarded in
+\(F^0_q\otimes S\). Let \(E_{q,j}(x)\) be the clock form (\dref{clock-form}) of
+\((I_q,J_q,\delta)\) at \(T_{q,j}(x)\), with \(n-1\) entries \(u_y\) and \(m\)
+entries \(b_k\), and let
+\(N_{q,j}(x)=\norm t^2+\sum_y\norm{u_y}^2+\norm g^2+\sum_k\norm{b_k}^2\).
+
+\step{1}{1} For all \(x,x'\in F\): \(\ip{x'}{Cx}=\ip{Cx'}x\);
+\(\RePart\ip x{Cx}=\sum_wv(w)\norm{x_w}^2+\sum_e\norm{R_ex}^2\ge0\); and
+\(Cx=0\) if and only if \(\RePart\ip x{Cx}=0\).
+\pf By \mref{selector-sectors.nonneg} \(C\) is positive, hence
+self-adjoint. The formula is \dref{clock-selector}, whose operator is the
+diagonal of the numbers \(v(w)\) plus \(\sum_e\adj{R_e}R_e\). If the sum of
+nonnegative terms is \(0\), then \(v(w)x_w=0\) for every \(w\) and \(R_ex=0\) for
+every \(e\), so each summand of the operator annihilates \(x\). The other
+direction is immediate.
+
+\step{1}{2} The words \(w_{q,j,s}\) are pairwise different for different
+\((q,j,s)\), each has exactly one mark, at \(j\), and a word with exactly one
+mark is a clock word if and only if it is one of them.
+\pf By \dref{clock-path-word} the only mark of \(w_{q,j,s}\) is at the offset
+\(0\) (\dref{clock-mark}). So \(j\) is determined by the word, the mark
+determines \(q\) and which of the four kinds \(s\) has, and the offset \(y+1\) of
+the letter \(H_q\), or \(k+1\) of the letter \(G_{q,k+1}\), determines \(y\) or
+\(k\). Let \(w\) have its only mark at \(j\), and let \(w'_r=w_{j+r}\). The
+cyclic pairs of \(w'\) are those of \(w\), so \(w\) is a clock word if and only if
+\(w'\) is (\dref{clock-word}). Apply \mref{clock-words.classify} to \(w'\); its
+words with the parameters \(y,k\in\{1,\dots,n-1\}\) are the words
+\(w_{q,0,s}\) with sweep \(y-1\) and branch \(k-1\).
+
+\step{1}{3} For all \(q,j\) there are move edges with the following source,
+site, target and weight, one for each line and each value of the parameter.
+\[
+\begin{array}{l|l|l|l|l}
+&\text{source}&\text{site}&\text{target}&\lambda_e\\ \hline
+(a)&\text{idle}&j&\text{sweep }0&\delta\\
+(b)\ 0\le y<n-2&\text{sweep }y&j+y+1&\text{sweep }y+1&1\\
+(c)&\text{finished}&j+n-1&\text{sweep }n-2&1\\
+(d)&\text{idle}&j&\text{branch }0&\delta\\
+(e)\ 0\le k<n-2&\text{branch }k&j+k+1&\text{branch }k+1&1
+\end{array}
+\]
+They are pairwise different for all \(q,j\), lines and parameters, and every move
+edge whose source or target is some \(w_{q,j,s}\) is one of them.
+\pf \(\langle2\rangle1\) to \(\langle2\rangle4\).
+
+\step{2}{1} The lines describe move edges, with the stated weights.
+\pf By \dref{clock-path-word} the source word has at the site and the next site
+the pairs \(B^0_qR\); \(H_qR\), since \(y+2\le n-1\); \(L_qB^1_q\), since the next
+site is \(j\) and \(n-1\ne0\); \(B^0_qR\); and \(G_{q,k+1}R\), since
+\(k+2\le n-1\). By \dref{clock-move} these are the sources of moves with target
+pairs \(A_qH_q\); \(L_qH_q\); \(H_qA_q\); \(P_qG_{q,1}\); and
+\(D_{q,k+1}G_{q,k+2}\), where \(D_{q,k+1}\) exists because \(k+1\le n-2\). Replacing
+the two letters (\dref{pair-replacement}, \dref{clock-move-edge-target}) gives
+the word in the column of targets, by comparing the letters at every offset.
+Only \((a)\) and \((d)\) have a source pair starting with \(B^0_q\)
+(\dref{clock-move-edge-weight}).
+
+\step{2}{2} Edges with different labels are different.
+\pf By \(\langle1\rangle2\) the source word (\dref{clock-move-edge-source})
+determines \(q,j\) and the step, hence the label, except for \((a)\) and
+\((d)\), whose targets differ.
+
+\step{2}{3} A move edge \(e\) with source \(w_{q,j,s}\) is one of the listed ones.
+\pf Let \(r\) be the offset of the site of \(e\) from \(j\). The five cases of
+\dref{clock-move} are the following. If the source pair is \(B^0_pR\), the word
+has a letter \(B^0_p\), so \(s\) is idle, \(r=0\) and \(p=q\); the two moves with
+this source pair give \((a)\) and \((d)\). If it is \(H_pR\), then \(s\) is a sweep
+\(y\), \(r=y+1\) and \(p=q\); the next letter is \(R\), so it is not at the offset
+\(0\), that is \(y+2\le n-1\), and this is \((b)\). If it is \(L_pB^1_p\), then
+\(s\) is finished, the next site is \(j\), so \(r=n-1\) and \(p=q\), and this is
+\((c)\). If it is \(G_{p,i}R\) with \(1\le i\le n-2\), then \(s\) is a branch \(k\)
+with \(i=k+1=r\) and \(p=q\), and this is \((e)\). An edge is the triple of its
+source, its site and its target pair (\dref{clock-move-edge}).
+
+\step{2}{4} A move edge \(e\) with target \(w_{q,j,s}\) is one of the listed ones.
+\pf The two sites of \(e\) are different, since the two letters of every source
+pair are different, so the target word carries the target pair at these sites, and
+replacing it by the source pair recovers the source word. Let \(r\) be the offset
+of the site of \(e\). If the target pair is \(A_pH_p\), then \(s\) is a sweep,
+\(r=0\), \(p=q\), and \(H_q\) at the offset \(1\) gives \(y=0\); the source is idle.
+If it is \(L_pH_p\), then \(s\) is a sweep \(y\) with \(H_q\) at the offset
+\(r+1=y+1\), where \(r+1\ne n\) because the letter at offset \(0\) is \(A_q\);
+since the letter at \(r=y\) is \(L_q\), \(y\ge1\), and the source, with \(H_qR\) at
+the offsets \(y,y+1\), is sweep \(y-1\). If it is \(H_pA_p\), then \(s\) is a sweep
+\(y\), the mark is at the second site, so \(r=n-1=y+1\), and the source, with
+\(L_qB^1_q\) at these sites, is the finished word. If it is \(P_pG_{p,1}\), then
+\(s\) is a branch, \(r=0\), and \(G_{q,1}\) at the offset \(1\) gives \(k=0\); the
+source is idle. If it is \(D_{p,i}G_{p,i+1}\), then \(s\) is a branch \(k\) with
+\(i+1=k+1=r+1\) and \(i\ge1\), and the source, with \(G_{q,k}R\) at the offsets
+\(k,k+1\), is branch \(k-1\). In every case the source is some \(w_{q,j,s'}\), so
+\(\langle2\rangle3\) applies.
+
+\step{1}{4} For all \(q,j\) and all \(x\in F\), the sum of
+\(\norm{R_ex}^2\) over the edges \(e\) of \(\langle1\rangle3\) with this \(q,j\)
+is \(E_{q,j}(x)\).
+\pf By \texttt{length} of \dref{clock-path-chart} \(m=0\) or \(m=n-1\). The edge
+\((a)\) contributes \(\norm{u_0-\delta I_qt}^2\) by \texttt{row\_start}, the edges
+\((b)\) contribute \(\norm{u_{y+1}-u_y}^2\) for \(0\le y<n-2\) by
+\texttt{row\_sweep}, and \((c)\) contributes \(\norm{u_{n-2}-J_qg}^2\) by
+\texttt{row\_done}. If \(m=n-1\), then \(m\ge1\), \((d)\) contributes
+\(\norm{b_0-\delta t}^2\) by \texttt{row\_branch} and \((e)\) contributes
+\(\norm{b_{k+1}-b_k}^2\) for \(0\le k<m-1\) by \texttt{row\_extend}. If \(m=0\),
+the rows of \((d)\) and \((e)\) are zero by \texttt{row\_absent}, since their
+targets are branch words, and the clock form has no branch terms. In both cases
+the sum is that of \dref{clock-form}.
+
+\step{1}{5} For \(x\in L\),
+\(\RePart\ip x{Cx}=\sum_{q,j}E_{q,j}(x)\) and
+\(\norm x^2=\sum_{q,j}N_{q,j}(x)\).
+\pf In \(\langle1\rangle1\) the terms \(v(w)\norm{x_w}^2\) vanish, since
+\(v(w)=0\) for a clock word (\dref{violation-count}, \dref{clock-adjacency}) and
+\(x_w=0\) otherwise. If \(R_ex\ne0\), then \(x_{\mathrm{src}\,e}\ne0\) or
+\(x_{\mathrm{tgt}\,e}\ne0\), so by \(\langle1\rangle2\) the source or the target is
+some \(w_{q,j,s}\), and \(e\) is one of the edges of \(\langle1\rangle3\), with a
+unique label. In particular the edges between two words that are not of the form
+\(w_{q,j,s}\) contribute \(0\). Sum over the labels and use \(\langle1\rangle4\). For
+the norm, \(\norm x^2=\sum_{q,j,s}\norm{x_{w_{q,j,s}}}^2\) by \(\langle1\rangle2\).
+A branch step \(k\ge m\) occurs only for \(m=0\), by \texttt{length}, and then its
+space is zero by \texttt{absent}. The unitaries of the chart preserve the norms of
+the other components.
+
+\step{1}{6} For all \(q,j\) and all \(x\in F\), \(E_{q,j}(x)=0\) if and
+only if \(T_{q,j}(x)\) satisfies (1) to (4) of \texttt{kernel}. In this case
+\(N_{q,j}(x)=Z\norm{x_{q,j}}^2\).
+\pf The equivalence is \mref{clock-gap-spin.kernel} for \(i_q,j_q\), with
+\(n-1\ge1\) entries \(u_y\), \(\delta>0\), and the family \(Y\), which is antitone
+by \texttt{antitone}. For \(m=0\) condition (4) is empty and \(D=S\). The norm is
+\mref{clock-gap.norm} for the isometries \(I_q,J_q\):
+\(N_{q,j}(x)=(1+((n-1)+m+1)\delta^2)\norm t^2\), and
+\(\norm t=\norm{x_{q,j}}\).
+
+\step{1}{7} Let \(x\in U\), let \(x^L_w=x_w\) if \(w\) is a clock word and
+\(x^L_w=0\) otherwise, and let \(d=x-x^L\). Then \(x^L\in L\),
+\(\norm x^2=\norm{x^L}^2+\norm d^2\), and
+\[
+\RePart\ip x{Cx}=\sum_{q,j}E_{q,j}(x)+\RePart\ip d{Cd}
+\ge\sum_{q,j}E_{q,j}(x)+\norm d^2 .
+\]
+\pf The supports of \(x^L\) and \(d\) are disjoint, and \(d\) is supported on words
+with one mark that are not clock words. By \mref{selector-sectors.legal}
+\(Cx^L\in L\), so \(\ip d{Cx^L}=0\), and
+\(\ip{x^L}{Cd}=\ip{Cx^L}d=0\) by \(\langle1\rangle1\). Hence
+\(\RePart\ip x{Cx}=\RePart\ip{x^L}{Cx^L}+\RePart\ip d{Cd}\).
+Apply \(\langle1\rangle5\) to \(x^L\), with \(T_{q,j}(x^L)=T_{q,j}(x)\) because the
+\(w_{q,j,s}\) are clock words, and \mref{selector-sectors.illegal} to \(d\).
+
+\step{1}{8} For \(x\in U\), \(Cx=0\) if and only if \(x\in L\) and
+\(E_{q,j}(x)=0\) for all \(q,j\).
+\pf Every \(E_{q,j}(x)\) is a sum of squares, hence nonnegative. If
+\(Cx=0\), then \(\langle1\rangle7\) gives \(\norm d^2=0\), so
+\(x=x^L\in L\), and \(E_{q,j}(x)=0\) for all \(q,j\). Conversely, if \(x\in L\) and
+all \(E_{q,j}(x)=0\), then \(\RePart\ip x{Cx}=0\) by \(\langle1\rangle5\),
+and \(Cx=0\) by \(\langle1\rangle1\).
+
+\step{1}{9} \textbf{kernel} holds.
+\pf The equivalence is \(\langle1\rangle8\) with \(\langle1\rangle6\). If
+\(Cx=0\), then \(x\in L\) and
+\(\norm x^2=\sum_{q,j}N_{q,j}(x)=Z\sum_{q,j}\norm{x_{q,j}}^2\) by
+\(\langle1\rangle5\), \(\langle1\rangle8\) and \(\langle1\rangle6\). If \(Q\) is
+empty, there is no mark, so \(x=0\) and both sides are \(0\).
+
+\step{1}{10} \textbf{gap} holds.
+\pf \(\langle2\rangle5\) to \(\langle2\rangle7\), for \(x\) as in \texttt{gap}.
+
+\step{2}{5} Let \(q,j\) be given and let
+\(T'=(t',(u'_y)_y,g',(b'_k)_k)\), with \(b'_k\in F^0_q\otimes Y_k\), have clock form
+\(0\) for \((I_q,J_q,\delta)\). Then
+\(\ip{t'}t+\sum_y\ip{u'_y}{u_y}+\ip{g'}g+\sum_k\ip{b'_k}{b_k}=0\) for
+\(T_{q,j}(x)=(t,u,g,b)\).
+\pf Let \(y'\in F\) have at the words \(w_{q,j,s}\) (branches \(k<m\)) the
+preimages of the entries of \(T'\) under the chart, and \(0\) at every other word.
+This is well defined and \(y'\in L\) by \(\langle1\rangle2\). Then
+\(T_{q,j}(y')=T'\), and \(T_{q',j'}(y')=0\) for \((q',j')\ne(q,j)\), where the clock
+form is \(0\). So \(Cy'=0\) by \(\langle1\rangle8\), and \(\ip{y'}x=0\) by
+hypothesis. The unitaries of the chart preserve inner products, so \(\ip{y'}x\) is
+the sum in the claim.
+
+\step{2}{6} With \(\gamma=\delta^2\sigma^2/(8(1+\sigma)^2(n+m)^2)\),
+\(E_{q,j}(x)\ge\gamma N_{q,j}(x)\) for all \(q,j\).
+\pf \mref{clock-gap-spin.gap} for \(i_q,j_q\), with \(0<\delta\le1\),
+\(\sigma>0\) and its hypothesis from \texttt{gap}, \(n-1\ge1\) entries \(u_y\), the
+antitone family \(Y\), and the orthogonality \(\langle2\rangle5\). Its denominator is
+\(8(1+\sigma)^2((n-1)+m+1)^2\).
+
+\step{2}{7} \(\RePart\ip x{Cx}\ge\Lambda\norm x^2\).
+\pf By \(\langle1\rangle7\), \(\langle2\rangle6\) and \(\langle1\rangle5\) for
+\(x^L\),
+\(\RePart\ip x{Cx}\ge\gamma\sum_{q,j}N_{q,j}(x)+\norm d^2
+=\gamma\norm{x^L}^2+\norm d^2\ge\min(1,\gamma)(\norm{x^L}^2+\norm d^2)\).
+
+\step{1}{11} \(G\) is self-adjoint, and for \(x\in U\)
+\[
+\RePart\ip x{Gx}=2\norm x^2
+-2\sum_e\RePart\ip{x_{\mathrm{tgt}\,e}}{p_{q_e}h_ex_{\mathrm{src}\,e}},
+\]
+the sum over all hop edges \(e=(w,j,q_e)\).
+\pf By \dref{mark-hopping} \(G\) is a real diagonal minus
+\(\sum_e(p_{q_e}X_e+\adj{(p_{q_e}X_e)})\). By \dref{block-operator}
+\(\ip x{p_{q_e}X_ex}=\ip{x_{\mathrm{tgt}\,e}}{p_{q_e}h_ex_{\mathrm{src}\,e}}\), and the
+adjoint contributes the complex conjugate. The diagonal entry
+\(2M(w)-n^{-2}(M(w)-1)\) is \(2\) if \(M(w)=1\), and \(x_w=0\) otherwise.
+
+\step{1}{12} For all \(q,j\) there is exactly one hop edge \(e_{q,j}\) with source
+\(w_{q,j,\mathrm{idle}}\). Its target is \(w_{q,j+1,\mathrm{idle}}\). For
+\(x\in L\) every hop edge \(e\) with \(x_{\mathrm{src}\,e}\ne0\) is some
+\(e_{q,j}\), and \((q,j)\mapsto e_{q,j}\) is injective.
+\pf The word \(w_{q,j,\mathrm{idle}}\) has \(B^0_q\) at \(j\) and \(R\) at all other
+sites. A hop edge (\dref{hop-edge}, \dref{hop-edge-source}) with this source has its
+site at a letter \(B^0_p\), so its site is \(j\) and \(p=q\). This is an edge, since
+\(j+1\ne j\) for \(n\ge2\). Replacing the letters at \(j,j+1\) by \(R,B^0_q\)
+(\dref{hop-edge-target}, \dref{pair-replacement}) gives \(B^0_q\) at \(j+1\) and
+\(R\) elsewhere. If \(x\in L\) and \(x_{\mathrm{src}\,e}\ne0\), then
+\(\mathrm{src}\,e=w_{q,j,s}\) by \(\langle1\rangle2\), and a letter \(B^0_p\)
+occurs in it only if \(s\) is idle (\dref{clock-path-word}). The source of
+\(e_{q,j}\) determines \((q,j)\) by \(\langle1\rangle2\). For \(n=2\) the edges
+\(e_{q,0}\) and \(e_{q,1}\) join the same two words in opposite directions and are
+different.
+
+\step{1}{13} \textbf{hopping} holds.
+\pf Let \(x\in N\). Then \(x\in L\) by \(\langle1\rangle8\), and with
+\(x_{q,j}\) the component on \(w_{q,j,\mathrm{idle}}\), \(\langle1\rangle12\) gives
+\[
+\sum_e\RePart\ip{x_{\mathrm{tgt}\,e}}{p_{q_e}h_ex_{\mathrm{src}\,e}}
+=\sum_{q,j}\RePart\ip{x_{q,j+1}}{p_qh_{e_{q,j}}x_{q,j}}
+\le\sum_{q,j}\tfrac12\bigl(\norm{x_{q,j+1}}^2+\norm{x_{q,j}}^2\bigr)
+=\sum_{q,j}\norm{x_{q,j}}^2 ,
+\]
+since \(\abs{p_q}=1\), \(\norm{h_e}\le1\), and \(j\mapsto j+1\) permutes the sites.
+By \(\langle1\rangle9\) the last sum is \(Z^{-1}\norm x^2\), where \(Z\ge1\). Insert
+this in \(\langle1\rangle11\).
+
+\step{1}{14} Let \(x\in F\), let \(x'_w=x_w\) if \(M(w)=1\) and \(x'_w=0\)
+otherwise, and \(x''=x-x'\). Then \(\norm x^2=\norm{x'}^2+\norm{x''}^2\) and, for
+\(K\) as in \texttt{bound},
+\(\RePart\ip x{Kx}=\RePart\ip{x'}{Kx'}+\RePart\ip{x''}{Kx''}\).
+\pf The supports of \(x'\) and \(x''\) are disjoint. It suffices that for each
+\(X\in\{C,G,\one,B\}\) both \(\ip{x''}{Xx'}\) and
+\(\ip{x'}{Xx''}\) are \(0\). For \(\one\) and \(B\) this holds componentwise
+(\dref{block-diagonal}). For \(C\): \(x'\) is the sum over \(j\in\upto n\)
+of its restrictions to the words with their only mark at \(j\), and
+\mref{selector-sectors.marks} with the set \(\{j\}\) gives \(Cx'\in U\). For
+\(G\): \(Gx'\in U\) by \mref{selector-sectors.count} with the count
+\(1\). So \(\ip{x''}{Xx'}=0\) for both, and \(\ip{x'}{Xx''}=\ip{Xx'}{x''}=0\) by the
+self-adjointness in \(\langle1\rangle1\) and \(\langle1\rangle11\).
+
+\step{1}{15} \(\RePart\ip{x''}{Kx''}\ge
+\bigl(A_2(n^{-2}-b)-\norm{B}\bigr)\norm{x''}^2\).
+\pf \(A_1\RePart\ip{x''}{Cx''}\ge0\) by \(\langle1\rangle1\) and
+\(A_1>0\). \(\RePart\ip{x''}{Gx''}\ge n^{-2}\norm{x''}^2\) by
+\mref{selector-hopping.form_ge}, multiplied by \(A_2\ge0\). Finally
+\(\RePart\ip{x''}{Bx''}\ge-\norm{B}\norm{x''}^2\).
+
+\step{1}{16} For \(z\in U\), \(0\le\RePart\ip z{Gz}\le4\norm z^2\).
+\pf The upper bound is \mref{selector-hopping.one_mark}. Let \(G^-\) be the
+mark hopping for the phases \(-p_q\) and the same \(h_e\). By the formula of
+\(\langle1\rangle11\) for both,
+\(\RePart\ip z{Gz}+\RePart\ip z{G^-z}=4\norm z^2\). Since
+\(\abs{-p_q}=1\), \mref{selector-hopping.one_mark} for \(G^-\) gives
+\(\RePart\ip z{G^-z}\le4\norm z^2\).
+
+\step{1}{17} For \(y,r\in U\),
+\(\abs{\RePart\ip y{Gr}}\le4\norm y\norm r\).
+\pf If \(y=0\) or \(r=0\) both sides are \(0\). Otherwise let
+\(\rho=\RePart\ip y{Gr}\) and \(\epsilon\in\{1,-1\}\), and apply
+\(\langle1\rangle16\) to \(\norm r\,y+\epsilon\norm y\,r\in U\), to \(y\) and to
+\(r\). With \(\RePart\ip r{Gy}=\rho\) from \(\langle1\rangle11\),
+\(0\le\norm r^2\RePart\ip y{Gy}+2\epsilon\norm y\norm r\rho
++\norm y^2\RePart\ip r{Gr}
+\le8\norm y^2\norm r^2+2\epsilon\norm y\norm r\rho\). Divide by
+\(2\norm y\norm r>0\).
+
+\step{1}{18} In the situation of \texttt{bound} with \(2\beta_1\le\Gamma\),
+\(\RePart\ip{x'}{Kx'}\ge-(c_0+2\beta_1^2/\Gamma)\norm{x'}^2\).
+\pf Use \(\langle2\rangle8\) to \(\langle2\rangle12\). Here \(\Lambda>0\), so
+\(\Gamma>0\).
+
+\step{2}{8} There are \(y\in N\) and \(r\in U\) with \(x'=y+r\) and
+\(\ip{z}r=0\) for all \(z\in N\). Then \(\norm{x'}^2=\norm y^2+\norm r^2\).
+\pf \(N\) is a subspace of the finite-dimensional space \(F\). Let \(y\) be
+the orthogonal projection of \(x'\) to \(N\) and \(r=x'-y\). As \(x',y\in U\),
+\(r\in U\).
+
+\step{2}{9} \(\RePart\ip{x'}{Cx'}=\RePart\ip r{Cr}
+\ge\Lambda\norm r^2\).
+\pf \(Cy=0\) and \(\ip y{Cr}=\ip{Cy}r=0\) by
+\(\langle1\rangle1\). Apply \(\langle1\rangle10\) to \(r\), by
+\(\langle2\rangle8\).
+
+\step{2}{10} \(\RePart\ip{x'}{(G-b\one)x'}\ge
+-8\norm y\norm r-4\norm r^2\).
+\pf As \(\ip yr=0\) and \(G\) is self-adjoint, the left side is
+\(\RePart\ip y{Gy}-b\norm y^2+2\RePart\ip y{Gr}
++\RePart\ip r{Gr}-b\norm r^2\). The first two terms have a sum \(\ge0\) by
+\(\langle1\rangle13\) for \(y\in N\). The third is \(\ge-8\norm y\norm r\) by
+\(\langle1\rangle17\). The fourth is \(\ge0\) by \(\langle1\rangle16\), and
+\(b=2(1-Z^{-1})\le2\le4\).
+
+\step{2}{11} \(\RePart\ip{x'}{Bx'}\ge
+-c_0\norm y^2-2\norm{B}\norm y\norm r-\norm{B}\norm r^2\).
+\pf Expand in \(x'=y+r\). The term of \(y\) is bounded by the hypothesis on
+\(B\) for \(y\in N\). The two cross terms are each at least
+\(-\norm{B}\norm y\norm r\), without any symmetry of \(B\), and the
+last term is at least \(-\norm{B}\norm r^2\).
+
+\step{2}{12} The claim of \(\langle1\rangle18\) holds.
+\pf Add \(A_1\) times \(\langle2\rangle9\), \(A_2\ge0\) times \(\langle2\rangle10\)
+and \(\langle2\rangle11\), and use \(\Gamma-\beta_1\ge\Gamma/2\):
+\[
+\RePart\ip{x'}{Kx'}\ge
+(\Gamma-\beta_1)\norm r^2-2\beta_1\norm y\norm r-c_0\norm y^2
+\ge\frac\Gamma2\norm r^2-2\beta_1\norm y\norm r-c_0\norm y^2 .
+\]
+From \(0\le\frac\Gamma2\bigl(\norm r-\frac{2\beta_1}\Gamma\norm y\bigr)^2\) one has
+\(\frac\Gamma2\norm r^2-2\beta_1\norm y\norm r\ge-\frac{2\beta_1^2}\Gamma\norm y^2\).
+So the left side is at least \(-(c_0+2\beta_1^2/\Gamma)\norm y^2\). Since
+\(c_0\ge0\), the number \(c_0+2\beta_1^2/\Gamma\) is nonnegative, and
+\(\norm y^2\le\norm{x'}^2\) by \(\langle2\rangle8\).
+
+\step{1}{19} \textbf{bound} holds.
+\pf Let \(\mu\) be the minimum in the claim. By \(\langle1\rangle14\),
+\(\langle1\rangle15\) and \(\langle1\rangle18\),
+\(\RePart\ip x{Kx}\ge\mu\norm{x''}^2+\mu\norm{x'}^2=\mu\norm x^2\).
+
+\step{1}{20} \textbf{uniform} holds.
+\pf Let \(a=\sigma^2/(32(1+\sigma)^2)\), so \(0<a\le1\). Let \(n_0\) be a natural
+number with \(n_0\ge8\), \(an_0\ge10\) and \(a\varepsilon n_0\ge50\); these are the
+three conditions in the statement, and \(c_0\) does not enter. Let \(n\ge n_0\),
+\(\delta=n^{-2}\), \(s\ge n\), \(\norm{B}\le s^6\), \(A_1=s^{54}\) and
+\(A_2=s^{20}\). Then \(n\ge2\), \(0<\delta\le1\), \(s\ge8\), \(A_1>0\) and
+\(A_2\ge0\). Use \(\langle2\rangle13\) to \(\langle2\rangle18\).
+
+\step{2}{13} \(0\le b\le4n^{-3}\).
+\pf \(Z-1=(n+m)n^{-4}\le2n\cdot n^{-4}=2n^{-3}\), as \(m\le n-1\). Since
+\(Z\ge1\), \(b=2(Z-1)/Z\) lies between \(0\) and \(2(Z-1)\).
+
+\step{2}{14} \(\Lambda\ge an^{-6}\) and \(\Gamma\ge as^{48}\).
+\pf \((n+m)^2\le4n^2\), so the second entry of the minimum is at least
+\(n^{-4}\sigma^2/(32(1+\sigma)^2n^2)=an^{-6}\). The first entry is
+\(1\ge a\ge an^{-6}\). As \(0<n\le s\), \(n^{-6}\ge s^{-6}\), and
+\(\Gamma=s^{54}\Lambda\ge s^{54}as^{-6}\).
+
+\step{2}{15} \(\beta_1\le5s^{20}\) and \(2\beta_1\le\Gamma\).
+\pf \(\beta_1=4s^{20}+\norm{B}\le4s^{20}+s^6\le5s^{20}\), as \(s\ge1\). Since
+\(as\ge an\ge an_0\ge10\),
+\(2\beta_1\le10s^{20}\le as^{21}\le as^{48}\le\Gamma\) by \(\langle2\rangle14\).
+
+\step{2}{16} \(2\beta_1^2/\Gamma\le\varepsilon\).
+\pf By \(\langle2\rangle14\) and \(\langle2\rangle15\),
+\(2\beta_1^2\le50s^{40}\). Since \(a\varepsilon s\ge a\varepsilon n_0\ge50\),
+\(50s^{40}\le a\varepsilon s^{41}\le\varepsilon as^{48}\le\varepsilon\Gamma\). Divide
+by \(\Gamma>0\).
+
+\step{2}{17} \(A_2(n^{-2}-b)-\norm{B}\ge0\).
+\pf By \(\langle2\rangle13\) and \(n\ge8\),
+\(n^{-2}-b\ge n^{-2}-4n^{-3}\ge\frac12n^{-2}\ge\frac12s^{-2}\). So the left side is at
+least \(\frac12s^{18}-s^6=s^6(\frac12s^{12}-1)\ge0\), as \(s\ge8\).
+
+\step{2}{18} \(\RePart\ip x{Kx}\ge-(c_0+\varepsilon)\norm x^2\).
+\pf Apply \(\langle1\rangle19\), whose condition is \(\langle2\rangle15\). By
+\(\langle2\rangle17\) and \(\langle2\rangle16\) both entries of the minimum are at
+least \(-(c_0+\varepsilon)\), where \(c_0+\varepsilon\ge0\).
+
+\qedstep{1} \pf The outputs are \(\langle1\rangle9\), \(\langle1\rangle10\),
+\(\langle1\rangle13\), \(\langle1\rangle19\) and \(\langle1\rangle20\).
+\end{proof}
+
+\begin{remark}
+Nothing is claimed on the dimension of \(N\). The hypothesis on \(B\) is
+used only for the component \(y\in N\), and \(c_0\ge0\) only in the passage from
+\(\norm y^2\) to \(\norm{x'}^2\). The operators \(\kappa_w\) need not be
+self-adjoint, and nothing is assumed on \(h_e\) at the last site beyond
+\(\norm{h_e}\le1\). The steps \(\langle1\rangle1\) to
+\(\langle1\rangle5\) and \(\langle1\rangle7\) correspond to private lemmas in the
+Lean proof of the module \texttt{selector-path} that do not use a central pair.
+\end{remark}
