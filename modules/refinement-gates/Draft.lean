@@ -1265,12 +1265,14 @@ theorem change_all_family {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotati
       exact (continuous_transitionGate hR hS hS' z).comp hφ
     have h (l : List (Fin n)) := continuous_prod_gates (p := fun i ↦ i - 1) (q := id) hi
       (V := fun (p : (Fin n → ℝ) × (Fin n → ℝ)) i ↦ S (p.1 i)) (V' := fun p i ↦ S' (p.2 i))
-      hc
+      hc l
     have hu (l : List (Fin n)) (p : (Fin n → ℝ) × (Fin n → ℝ)) := norm_le_one
       (prod_gates_mem_unitary (p := fun i ↦ i - 1) (q := id) hi (fun i ↦ S (p.1 i))
         (fun i ↦ S' (p.2 i)) l)
     simp only [hG, mul_apply_eq_comp]
-    exact continuous_apply_of_norm_le_one (hu _) (h _ ) (h _ z)
+    exact continuous_apply_of_norm_le_one (hu ((List.finRange n).filter fun i ↦ i.val % 2 = 1))
+      (h ((List.finRange n).filter fun i ↦ i.val % 2 = 1))
+      (h ((List.finRange n).filter fun i ↦ i.val % 2 = 0) z)
 
 /-- Local copy of `vacuum-intertwiner`, planned for `Defs/VacuumIntertwiner.lean`. -/
 def IsVacuumIntertwiner {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
@@ -1592,9 +1594,10 @@ theorem insert_all_family {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotati
       have hφ : Continuous fun y : Fin n → ℝ ↦ (y i, y i) := by fun_prop
       exact (continuous_transitionGate hR hS hS' z).comp hφ
     simp only [hG]
-    exact continuous_prod_gates (p := evenLabel) (q := oddLabel)
-      (fun i ↦ evenLabel_ne_oddLabel i i) (V := fun y i ↦ S (y i)) (V' := fun y i ↦ S' (y i))
-      hc (List.finRange n) z
+    have h := continuous_prod_gates (p := evenLabel) (q := oddLabel)
+      (fun i ↦ evenLabel_ne_oddLabel i i) (V := fun (y : Fin n → ℝ) i ↦ S (y i))
+      (V' := fun y i ↦ S' (y i)) hc (List.finRange n)
+    exact h z
 
 omit [NeZero n] in
 /-- Filling with a unit vector carries intertwiners from the vacuum to intertwiners from the
@@ -1607,6 +1610,56 @@ theorem intertwiner_fillSlots {m : ℕ} (f : Fin n ↪ Fin m) (ω : H) (hω : �
   intro I a ha
   rw [← ContinuousLinearMap.comp_assoc, extendSlots_fillSlots, ContinuousLinearMap.comp_assoc,
     hJ I a ha, ContinuousLinearMap.comp_assoc]
+
+omit [NeZero n] in
+/-- All hypotheses of `IsPasted.change_all` and `IsPasted.insert_all` hold together: sixteen cuts of
+the trivial net are moved with halved radii, and then one cut is inserted in every new cell. -/
+example : ∃ (x r x' r' y ρ : Fin 16 → ℝ) (W W' V S : Fin 16 → ℂ ≃ₗᵢ[ℂ] ℂ ⊗̂ ℂ)
+    (π : ProperArc → (ℂ →L[ℂ] ℂ) → (HilbertTensorPow ℂ 16 →L[ℂ] HilbertTensorPow ℂ 16))
+    (G : HilbertTensorPow ℂ 16 →L[ℂ] HilbertTensorPow ℂ 16)
+    (G' : HilbertTensorPow ℂ (2 * 16) →L[ℂ] HilbertTensorPow ℂ (2 * 16)),
+    trivialCircleNet.IsPasted x r W π ∧ (∀ i, x i ≠ x' i) ∧
+      trivialCircleNet.IsPasted x' r' W' (fun I a ↦ G * π I a * star G) ∧
+      G' = ((List.finRange 16).map fun i ↦ placePair (evenLabel i) (oddLabel i)
+        (evenLabel_ne_oddLabel i i) (transitionGate (S i) (V i)).val).prod ∧
+      trivialCircleNet.IsPasted (interleave x' y) (interleave r' ρ) (interleave W' V)
+        (fun I a ↦ G' * extendSlots evenLabel (G * π I a * star G) * star G') := by
+  let x : Fin 16 → ℝ := fun i ↦ i.val / 16
+  let x' : Fin 16 → ℝ := fun i ↦ i.val / 16 + 1 / 1024
+  let e : ℂ ≃ₗᵢ[ℂ] ℂ ⊗̂ ℂ := HilbertTensor.lid.symm
+  have hnx (i : Fin 16) : nextCut x i = x i + 1 / 16 := by
+    fin_cases i <;> simp [nextCut, x] <;> norm_num
+  have hxx (i : Fin 16) : x' i = x i + 1 / 1024 := rfl
+  have hnx' (i : Fin 16) : nextCut x' i = x i + 1 / 16 + 1 / 1024 := by
+    rw [nextCut_sub_eq x x', hnx, hxx]; ring
+  have hx : IsCircleCuts x fun _ ↦ 1 / 512 :=
+    ⟨fun _ ↦ by norm_num, fun _ ↦ by norm_num, fun i ↦ by rw [hnx]; linarith⟩
+  have hx' : IsCircleCuts x' fun _ ↦ 1 / 1024 :=
+    ⟨fun _ ↦ by norm_num, fun _ ↦ by norm_num, fun i ↦ by rw [hnx', hxx]; linarith⟩
+  have hs (a : ℂ →L[ℂ] ℂ) : a = algebraMap ℂ (ℂ →L[ℂ] ℂ) (a 1) := by
+    ext; simp [Algebra.algebraMap_eq_smul_one]
+  have hπ : trivialCircleNet.IsPasted x (fun _ ↦ 1 / 512) (fun _ ↦ e)
+      fun _ ↦ place (0 : Fin 16) := by
+    refine ⟨((CircleNet.isLocallyNormalRep_id trivialCircleNet univ).starAlgHom_comp (place 0)
+      (isNormalOn_place 0)).isLocallyNormalFamily, fun i _ _ a _ ↦ ?_, fun i h _ _ a _ ↦ ?_⟩
+    · rw [hs a, AlgHomClass.commutes, AlgHomClass.commutes]
+    · rw [hs a, AlgHomClass.commutes, AlgHomClass.commutes, AlgHomClass.commutes]
+  have hW (x r : ℝ) (h₀ : 0 < r) (h₁ : r < 1 / 8) :
+      trivialCircleNet.IsTwoCopyTransition x r h₀ h₁ e :=
+    trivialCircleNet_isTwoCopyTransition _ _ _ _ _
+  have h := (hπ.change_all trivialCircleNet_isStronglyAdditive hx (fun i ↦ hW _ _ _ _)
+    (x' := x') (r' := fun _ ↦ 1 / 1024) (fun _ ↦ by norm_num) (fun _ ↦ by norm_num)
+    (fun i ↦ by rw [hxx]; linarith) (fun i ↦ by rw [hxx]; linarith)
+    (fun i ↦ by rw [hnx]; linarith) (fun i ↦ by rw [hnx']; linarith)
+    (fun i ↦ by rw [hnx]; linarith) (fun i ↦ by rw [hnx, hxx]; linarith)
+    (W' := fun _ ↦ e) (fun i ↦ hW _ _ _ _) (by decide) rfl).2.2
+  refine ⟨x, _, x', _, fun i ↦ x' i + 1 / 32, fun _ ↦ 1 / 1024, _, _, fun _ ↦ e, fun _ ↦ e, _, _, _,
+    hπ, fun i ↦ by rw [hxx]; linarith, h, rfl,
+    (h.insert_all hx' (fun i ↦ hW _ _ _ _) (fun _ ↦ by norm_num) (fun _ ↦ by norm_num)
+      (fun i ↦ by linarith) (fun i ↦ by rw [hnx', hxx]; linarith) (fun i ↦ by linarith)
+      (fun i ↦ by rw [hnx', hxx]; linarith) (fun i ↦ hW _ _ _ _) (fun i I hI a ha ↦ ?_) rfl).2.2.2⟩
+  exact (hW 0 (1 / 16) (by norm_num) (by norm_num)).left a (by
+    rw [hs a]; exact (trivialCircleNet.algebras _).toStarSubalgebra.algebraMap_mem _)
 
 
 end CircleNet
