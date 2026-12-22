@@ -339,9 +339,7 @@ private theorem fourierCoeff_pullback_inv_rotation {θ : ℝ} {g : SL}
     fourierCoeff (pullback g⁻¹ f) k =
       Complex.exp (-((k + 1 / 2) * θ * Complex.I)) * fourierCoeff f k := by
   have hA : coeffA g⁻¹ = Complex.exp ((-(θ / 2) : ℝ) * Complex.I) := by
-    apply Complex.ext <;>
-      simp [coeffA, adjugate_fin_two, hg, Complex.exp_re,
-        Complex.exp_im]
+    apply Complex.ext <;> simp [coeffA, adjugate_fin_two, hg, Complex.exp_re, Complex.exp_im]
     ring
   have hB : coeffB g⁻¹ = 0 := by
     apply Complex.ext <;> simp [coeffB, adjugate_fin_two, hg]
