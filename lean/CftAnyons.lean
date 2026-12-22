@@ -150,6 +150,7 @@ import CftAnyons.Defs.PlaneWaveTower
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
+import CftAnyons.Defs.ProgramSite
 import CftAnyons.Defs.ProperArc
 import CftAnyons.Defs.ProtectedBandHamiltonian
 import CftAnyons.Defs.PunctureOffDiagonal
@@ -165,6 +166,7 @@ import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
 import CftAnyons.Defs.SectorClauses
+import CftAnyons.Defs.SectorData
 import CftAnyons.Defs.SectorGate
 import CftAnyons.Defs.SectorHamiltonian
 import CftAnyons.Defs.SectorLetter
@@ -259,6 +261,7 @@ import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
+import CftAnyons.ForMathlib.CompressionReducing
 import CftAnyons.ForMathlib.InnerProductRange
 import CftAnyons.ForMathlib.InnerProductFamily
 import CftAnyons.ForMathlib.ContinuousLinearMapBounds
@@ -359,6 +362,8 @@ import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.LpWeightedCompContinuity
+import CftAnyons.ForMathlib.MatchingContraction
+import CftAnyons.ForMathlib.MatrixSubmatrixNorm
 import CftAnyons.ForMathlib.MultilinearDenseSpan
 import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
@@ -370,6 +375,7 @@ import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalFamilySmul
+import CftAnyons.ForMathlib.OrthogonalFamilyTensor
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.OrthonormalColumns
 import CftAnyons.ForMathlib.OrthonormalDiagonal
@@ -422,6 +428,7 @@ import CftAnyons.ForMathlib.UnitaryExponential
 import CftAnyons.ForMathlib.UnitaryIntertwining
 import CftAnyons.ForMathlib.UnitaryListConjugation
 import CftAnyons.ForMathlib.UnitaryOfRealIsometry
+import CftAnyons.ForMathlib.WeakCoefficientLimit
 import CftAnyons.ForMathlib.VonNeumannAlgebra
 import CftAnyons.ForMathlib.VonNeumannAlgebraFactorization
 import CftAnyons.ForMathlib.VonNeumannAlgebraMap
@@ -470,6 +477,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProbeKernel
 import CftAnyons.Results.Carrier.ProbeSeam
+import CftAnyons.Results.Carrier.ProbeTrials
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.RingClockFamily
@@ -481,6 +489,12 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorClockLocal
+import CftAnyons.Results.Carrier.SectorClockLocal.Arcs
+import CftAnyons.Results.Carrier.SectorClockLocal.Certificates
+import CftAnyons.Results.Carrier.SectorClockLocal.Gates
+import CftAnyons.Results.Carrier.SectorClockLocal.Terms
+import CftAnyons.Results.Carrier.SectorWordCoordinates
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
@@ -583,6 +597,7 @@ import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.ObjectCopiesUnitary
+import CftAnyons.Results.Fusion.ObjectWordWindow
 import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.PairUnitary
@@ -654,6 +669,7 @@ import CftAnyons.Results.Limits.HeatBands.Spectrum
 import CftAnyons.Results.Limits.HeatBands.TraceTail
 import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
+import CftAnyons.Results.Limits.JointCompressionRules
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
 import CftAnyons.Results.Limits.LocalCommutatorBound
@@ -811,6 +827,7 @@ import CftAnyons.Results.Nets.ExponentialAlgebraRules.TensorCommutant
 import CftAnyons.Results.Nets.ExponentialCells
 import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.ExteriorExample
+import CftAnyons.Results.Nets.ExteriorRun
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
