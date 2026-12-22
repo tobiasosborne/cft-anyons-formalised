@@ -1,0 +1,44 @@
+\noindent Helper without an upstream row; the plan is \S3.2 of \texttt{modules/free-field-net/proposal.md}.
+
+\textbf{What is shown.} Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ with vacuum $\Omega$ and a rotation group $R$ \dref{circle-net-rotations}. Then there is a heat for $(\Omega,R)$ \dref{net-dynamics}. So the mere existence of a heat restricts no rotation covariant net on a separable space. The heat built here
+is chosen by hand: it uses only the unitaries $R(x)$ and the vector $\Omega$, and neither the local algebras nor the covariance. It has nothing to do with a Hamiltonian of the net, and the result is no evidence for the final theorem of the project.
+
+\textbf{Mathlib facts.} Seven entries of \texttt{db/truths} are used. All other steps are proved here. They are\\
+\tref{mathlib-fourier-l2-basis}, \tref{mathlib-exists-hilbert-basis},\\
+\tref{mathlib-cfc-calculus}, \tref{mathlib-rpow-real-calculus}, \tref{mathlib-cfc-order},\\
+\tref{mathlib-dense-of-orthogonal-trivial}, \tref{mathlib-weierstrass}.
+
+\textbf{The eigenspaces.} For $m\in\ZZ$ let $H_m$ be the set of the $\xi\in H$ with $R(x)\xi=\ee^{2\pi\ii mx}\xi$ for all real $x$. It is an intersection of kernels of bounded operators, so it is a closed subspace. It may be $0$. The vacuum lies in $H_0$.
+
+If $\xi\in H_m$, $\eta\in H_n$ and $m\ne n$, then $\ip{\xi}{\eta}=\ip{R(x)\xi}{R(x)\eta}=\ee^{2\pi\ii(n-m)x}\ip{\xi}{\eta}$ for every $x$, because $R(x)$ is unitary. For $x=1/(2(n-m))$ the factor is $-1$. Hence $\ip{\xi}{\eta}=0$.
+
+\textbf{The eigenspaces are complete.} Let $\eta\in H$ be orthogonal to all $H_m$. We show $\eta=0$. For $m\in\ZZ$ the function $h(x)=\ee^{-2\pi\ii mx}R(x)\eta$ is continuous from $\RR$ to $H$. It has period one, because $R(x+1)=R(x)R(1)=R(x)$ and $\ee^{-2\pi\ii m}=1$. Let $\eta_m=\int_0^1h(x)\,dx$, the integral of a continuous function
+on a compact interval with values in a Hilbert space. A bounded operator may be taken under this integral. So for real $y$
+\[R(y)\eta_m=\int_0^1\ee^{-2\pi\ii mx}R(x+y)\eta\,dx=\ee^{2\pi\ii my}\int_0^1h(x+y)\,dx=\ee^{2\pi\ii my}\int_y^{y+1}h(u)\,du=\ee^{2\pi\ii my}\eta_m,\]
+since the integral of a function of period one over an interval of length one does not depend on the interval. Thus $\eta_m\in H_m$, and by assumption
+\[0=\ip{\eta}{\eta_m}=\int_0^1\ee^{-2\pi\ii mx}f(x)\,dx,\qquad f(x)=\ip{\eta}{R(x)\eta}.\]
+The function $f$ is continuous and has period one, so it is a continuous function on the compact circle $\RR/\ZZ$ and lies in $L^2$. All its Fourier coefficients vanish. The characters form a Hilbert basis of $L^2$ (\tref{mathlib-fourier-l2-basis}), so $f=0$ in $L^2$. By the formula for the coefficient at $0$ of $\abs{f}^2$ in the same truth this says $\int_0^1\abs{f(x)}^2dx=0$. As $f$ is continuous, $f(x)=0$ for every $x$. In
+particular $\norm{\eta}^2=f(0)=0$, since $R(0)=\one$.
+
+\textbf{A basis of eigenvectors.} Let $G_0$ be the set of the $\xi\in H_0$ with $\ip{\Omega}{\xi}=0$, and $G_m=H_m$ for $m\ne0$. These are closed subspaces of $H$, hence Hilbert spaces, and each has an orthonormal basis, possibly empty (\tref{mathlib-exists-hilbert-basis}). Let $(\psi_i)_{i\in I}$ be the family that consists of $\Omega$, with the index $o$, and of all these basis
+vectors. It is orthonormal: $\norm{\Omega}=1$, $\Omega\in H_0$ is orthogonal to $G_0$ by definition and to $H_m$, $m\ne0$, by the orthogonality of the eigenspaces, and the same orthogonality separates the $G_m$. Suppose that $\eta$ is orthogonal to all $\psi_i$. Then $\eta$ is orthogonal to $\Omega$ and to every $G_m$. It is orthogonal to $H_0$ too, because $\xi\in H_0$ is the sum
+of $\ip{\Omega}{\xi}\Omega$ and a vector of $G_0$. So $\eta=0$ by completeness. Therefore the span of the $\psi_i$ is dense (\tref{mathlib-dense-of-orthogonal-trivial}), $(\psi_i)$ is an orthonormal basis of $H$, and for every $i$ there is $m_i\in\ZZ$ with $R(x)\psi_i=\ee^{2\pi\ii m_ix}\psi_i$ for all $x$.
+
+The set $I$ is countable. For $i\ne j$ we have $\norm{\psi_i-\psi_j}=\sqrt2$, so the open balls of radius $1/2$ about the $\psi_i$ are disjoint. Each contains a point of a fixed countable dense set, and different balls contain different points. Hence there is an injective map $\nu\colon I\to\NN$. If $H$ is finite-dimensional, $I$ is finite, and if $H$ has dimension one, $I=\{o\}$. Nothing
+below distinguishes these cases.
+
+\textbf{The operator.} Let $w_o=1$ and $w_i=\ee^{-(\nu(i)+1)}$ for $i\ne o$. Then $0<w_i\le1$ for all $i$, and $w_i<1$ for $i\ne o$. For $t>0$ let $s_t=\sum_iw_i^t$. Since $\nu$ is injective,
+\[s_t\le1+\sum_{n=0}^\infty\ee^{-t(n+1)}=1+\frac1{\ee^t-1}<\infty.\]
+For $\xi\in H$ let $c_i=\ip{\psi_i}{\xi}$. As $\sum_i\abs{w_ic_i}^2\le\sum_i\abs{c_i}^2=\norm{\xi}^2$, the sum $X\xi=\sum_iw_ic_i\psi_i$ converges, and $X$ is a linear operator with $\norm{X}\le1$, $X\psi_i=w_i\psi_i$ and $\ip{\psi_i}{X\xi}=w_i\ip{\psi_i}{\xi}$.
+
+By Parseval $\ip{\xi}{X\eta}=\sum_iw_i\ip{\xi}{\psi_i}\ip{\psi_i}{\eta}=\ip{X\xi}{\eta}$, because the $w_i$ are real. So $X$ is self-adjoint. Moreover $\ip{\xi}{X\xi}=\sum_iw_i\abs{c_i}^2$ lies between $0$ and $\sum_i\abs{c_i}^2=\norm{\xi}^2$. This gives $0\le X\le\one$. If $X\xi=0$, then $w_ic_i=0$ for all $i$, so all $c_i=0$ and $\xi=0$; thus $X$ is injective. We have $X\Omega=w_o\Omega=\Omega$.
+If $X\xi=\xi$, then $(1-w_i)c_i=0$ for all $i$, so $c_i=0$ for $i\ne o$, and $\xi=c_o\Omega$.
+
+\textbf{The powers.} Let $t>0$. By \tref{mathlib-rpow-real-calculus} $X^t$ is the value at $X$ of the function $g(x)=x^t$ under the real continuous functional calculus. The spectrum of $X$ lies in $[0,1]$, because $0\le X\le\one$ (\tref{mathlib-cfc-order}), and $g$ is continuous on $[0,1]$. By \tref{mathlib-weierstrass} there are real polynomials $p_j$ that converge to $g$ uniformly on $[0,1]$.
+By \tref{mathlib-cfc-calculus} $\norm{X^t-p_j(X)}\le\sup_{[0,1]}\abs{g-p_j}\to0$. From $X\psi_i=w_i\psi_i$ we get $p_j(X)\psi_i=p_j(w_i)\psi_i$, and in the limit $X^t\psi_i=w_i^t\psi_i$.
+
+\textbf{The trace.} Let $(e_k)_{k<n}$ and $(f_k)_{k<n}$ be orthonormal families in $H$. As $X^t$ is bounded, $X^te_k=\sum_iw_i^t\ip{\psi_i}{e_k}\psi_i$. Therefore, by the Cauchy--Schwarz inequality for the sum over $k$ and Bessel's inequality for the unit vector $\psi_i$,
+\[\sum_{k<n}\abs{\ip{f_k}{X^te_k}}\le\sum_iw_i^t\sum_{k<n}\abs{\ip{f_k}{\psi_i}}\abs{\ip{\psi_i}{e_k}}\le\sum_iw_i^t\Bigl(\sum_{k<n}\abs{\ip{f_k}{\psi_i}}^2\Bigr)^{1/2}\Bigl(\sum_{k<n}\abs{\ip{e_k}{\psi_i}}^2\Bigr)^{1/2}\le s_t.\]
+The supremum over all such families is $\xtnorm{X^t}$, so $\xtnorm{X^t}\le s_t<\infty$. Equality holds: for finitely many indices $i$, the families $e=f=(\psi_i)$ give the partial sum of the $w_i^t$. Only the upper bound is needed.
+
+\textbf{The rotations.} Let $x\in\RR$. Then $R(x)X\psi_i=w_i\ee^{2\pi\ii m_ix}\psi_i=XR(x)\psi_i$ for every $i$. The bounded operators $R(x)X$ and $XR(x)$ agree on the basis vectors, hence on their span, which is dense, and so everywhere. All conditions of \dref{net-dynamics} are verified, and $X$ is a heat for $(\Omega,R)$.
