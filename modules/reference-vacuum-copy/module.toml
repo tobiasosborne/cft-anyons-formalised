@@ -1,0 +1,179 @@
+id = "reference-vacuum-copy"
+title = "The pasted representation contains the vacuum representation"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L76", "L62"]
+source_files = ["research/rational-time-zero.md", "research/chiral-cells.md", "research/reviews/rational-time-zero.md", "research/reviews/chiral-cells.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ReferenceVacuumCopy"
+prover = ""
+reviewer = ""
+notes = '''L76 §3 and L62 §§1-2 for the vacuum sector only (ruling 11 of briefs/l94.md). Design: proposal.md, audits/2026-12-22-reference-vacuum-copy.md; advisor's ruling of 2026-12-22.
+Conditional on two hypotheses that stand for the literature: circle-net-local-rigidity, which with its unrecorded bridges carries most of the content,
+and circle-net-spatial-arc-representations (type III). Light translations and modular PCT enter only through the derivation of local rigidity.
+n = 2 is conditional on a cell with ∞ off its closed enlarged cell (`vacuum`); for n ≥ 3 such a cell exists (`vacuum_three`). The source
+chooses ∞, here ∞ is fixed and the cell is chosen. No non-trivial net has been checked against all hypotheses together; the trivial net has.
+Uniqueness of S, its dependence on the cuts and covariance are not claimed.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-arc-representations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "module"
+name = "commute_middle"
+ref = "pasted-representation.commute_middle"
+type = '''CircleNet.IsPasted.commute_place_middle'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "pasted-representation.commute_place"
+type = '''CircleNet.IsPasted.commute_place'''
+
+[[input]]
+kind = "module"
+name = "line"
+ref = "short-arc-extension.line"
+type = '''CircleNet.IsLocallyNormalFamily.exists_line'''
+
+[[input]]
+kind = "module"
+name = "line_intertwiner"
+ref = "short-arc-extension.line_intertwiner"
+type = '''CircleNet.IsLocallyNormalFamily.intertwiner_of_line'''
+
+[[input]]
+kind = "module"
+name = "transport"
+ref = "single-cell-transport.transport"
+type = '''CircleNet.singleCell_transport'''
+
+[[input]]
+kind = "module"
+name = "conjugate_isometry"
+ref = "vacuum-from-conjugate.isometry"
+type = '''vacuumFromConjugate_isometry'''
+
+[[input]]
+kind = "module"
+name = "conjugate_intertwiner"
+ref = "vacuum-from-conjugate.intertwiner"
+type = '''vacuumFromConjugate_intertwiner'''
+
+[[output]]
+name = "criterion"
+type = '''(hA : A.HasSpatialArcRepresentations) (e : H ≃ₗᵢ[ℂ] K)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (h : A.IsLocallyNormalFamily univ π)
+    {lam : (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (hlam : ∀ I : ProperArc, I.IsBounded → EqOn lam (π I) (A.algebras I)) (I : ProperArc) :
+    ∃ V : H ≃ₗᵢ[ℂ] K, ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I →
+      ∀ a ∈ A.algebras J, lam a = (V : H →L[ℂ] K) ∘L a ∘L (V.symm : K →L[ℂ] H)'''
+statement = '''Let $A$ be a net on the circle on $H$ with spatial arc representations \dref{circle-net-spatial-arc-representations}, $K$ a Hilbert space isometric to $H$, $\pi$ a locally normal family for $A$ on all proper arcs, on $K$ \dref{locally-normal-family}, and $\lambda\colon\BH{H}\to\BH{K}$ a map with $\lambda=\pi_J$ on $A(J)$ for every bounded arc $J$ \dref{bounded-arc}. Then for every proper arc $I$ there is a unitary $V\colon H\to K$ with $\lambda(a)=VaV^{*}$ for all bounded arcs $J$ disjoint from $I$ and all $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalFamily.criterion"
+
+[[output]]
+name = "vacuum"
+type = '''{W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous)
+    (hrigid : A.HasLocalRigidity) (hspatial : A.HasSpatialArcRepresentations)
+    (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    (h : A.IsPasted x r W π)
+    (i : Fin n) (hi : ∞ ∉ circleTurnPoint '' Icc (x i - r i) (nextCut x i + r (i + 1))) :
+    ∃ S : H →L[ℂ] HilbertTensorPow H n, S.adjoint ∘L S = 1 ∧
+      ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a'''
+statement = '''Let $A$ be a net on the circle that is strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}, has local rigidity \dref{circle-net-local-rigidity} and has spatial arc representations \dref{circle-net-spatial-arc-representations}. Let $n\ge2$, $x,r$ circle cuts \dref{circle-cuts}, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition} and $\pi$ a pasted representation of $A$ for $x,r,W$ \dref{pasted-representation}. Let $i$ be a cell such that $\infty$ is not one of the points $\TurnPt{t}$ \dref{circle-turn-point} with $x_i-r_i\le t\le\NextCut{x}{i}+r_{i+1}$ \dref{next-cut}. Then there is an isometry $S\colon H\to\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} with $\pi_I(a)S=Sa$ for every proper arc $I$ and every $a\in A(I)$.'''
+lean = "CftAnyons.CircleNet.IsPasted.exists_vacuum_isometry_of_cell"
+
+[[output]]
+name = "vacuum_three"
+type = '''{W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous)
+    (hrigid : A.HasLocalRigidity) (hspatial : A.HasSpatialArcRepresentations)
+    (hn : 3 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    (h : A.IsPasted x r W π) :
+    ∃ S : H →L[ℂ] HilbertTensorPow H n, S.adjoint ∘L S = 1 ∧
+      ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a'''
+statement = '''Let $A$ be a net on the circle that is strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}, has local rigidity \dref{circle-net-local-rigidity} and has spatial arc representations \dref{circle-net-spatial-arc-representations}. Let $n\ge3$, $x,r$ circle cuts \dref{circle-cuts}, $W_i$ two-copy transitions of $A$ at centre $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition} and $\pi$ a pasted representation of $A$ for $x,r,W$ \dref{pasted-representation}. Then there is an isometry $S\colon H\to\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} with $\pi_I(a)S=Sa$ for every proper arc $I$ and every $a\in A(I)$.'''
+lean = "CftAnyons.CircleNet.IsPasted.exists_vacuum_isometry"

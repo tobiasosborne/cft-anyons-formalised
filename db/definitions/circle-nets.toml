@@ -269,6 +269,18 @@ lean_form = '''def HasLocalRigidity (A : CircleNet H) : Prop :=
           ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ρ (η a) * R = R * a'''
 
 [[definition]]
+id = "circle-net-spatial-arc-representations"
+term = "spatial representations of the arc algebras"
+statement = '''A net on the circle $A$ on $H$ \dref{circle-net} has spatial arc representations if for every proper arc $I$ and every locally normal representation $\pi$ of $A$ on $\{I\}$ on the space $H$ itself \dref{locally-normal-representation} there is a unitary $V$ on $H$ with $\pi(a)=VaV^{*}$ for all $a\in A(I)$. A representation on a Hilbert space $K$ that is isometric to $H$ reduces to this case (derived rule).'''
+notes = '''Advisor's ruling of 2026-12-22 on audits/2026-12-22-reference-vacuum-copy.md. A hypothesis on the supplied net in conclusion form; it stands for the type III property of L38 §1, and type III is not defined in the library. For separable H and every A(I) a type III factor it follows from the truth type-iii-normal-representation-equivalence with K = H; the derivation uses that bounded strong continuity (normal-map) implies normality in the sense of the truth. Separability cannot be dropped. For separable infinite-dimensional H with the vacuum cyclic for every arc it is equivalent to every A(I) being a type III factor (paper argument in the audit, not in Lean). The predicate has no universe or separability clause; the version for all separable K is false for the trivial net. Rule: `HasSpatialArcRepresentations.exists_equiv` for K isometric to H. Example: the trivial net. Non-example: a constant diagonal net on C², where diag(a,b) ↦ a·1 is normal and unital but not faithful.'''
+lean = "CftAnyons.CircleNet.HasSpatialArcRepresentations"
+lean_status = "todo"
+uses = ["circle-net", "locally-normal-representation", "proper-circle-arc", "unitary"]
+lean_form = '''def CircleNet.HasSpatialArcRepresentations (A : CircleNet H) : Prop :=
+  ∀ (I : ProperArc) (π : (H →L[ℂ] H) → (H →L[ℂ] H)), A.IsLocallyNormalRep {I} π →
+    ∃ V ∈ unitary (H →L[ℂ] H), ∀ a ∈ A.algebras I, π a = V * a * star V'''
+
+[[definition]]
 id = "cylinder-deck"
 term = "deck transformation of the cylinder cover"
 statement = '''In light-cone coordinates $(a_R,a_L)=(t-x,t+x)$ on the cover $\mathbb R^2$ of the cylinder $E=\mathbb R\times(\mathbb R/2\pi\mathbb Z)$, the deck transformation $\delta^k$, $k\in\mathbb Z$, is $\delta^k(a_R,a_L)=(a_R-2\pi k,\,a_L+2\pi k)$. A subset of $E$ is represented by its preimage in $\mathbb R^2$.'''

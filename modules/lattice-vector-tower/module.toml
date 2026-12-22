@@ -1,0 +1,410 @@
+id = "lattice-vector-tower"
+title = "The lattice tower of a finite spin tower"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.LatticeVectorTower"
+prover = ""
+reviewer = ""
+notes = '''L41 and what L42 §1 takes from it, with the changes m1 to m5 of audits/2026-12-22-lattice-vector-tower.md, ruled by the advisor on 2026-12-22. The clauses, in order: comparison maps, step on the codes, surjectivity, arc algebras, representatives, self-adjoint site Hamiltonian, self-adjoint terms on pairs of neighbouring blocks, period of one group at every puncture, rotation of the comparison maps, heat of h_k in trace norm, real times, the shift with its bounds, heat of the shifted Hamiltonian. The site needs a dual in the unitary centre with a standard solution, which L41 does not mention. The second output supplies all hypotheses beyond the net and its tower. Design: proposal.md. Vacuum and time width are other modules.'''
+
+[[input]]
+kind = "module"
+name = "exists"
+ref = "lattice-schedule.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    Nonempty (LatticeSchedule u.obj.1 n d c)'''
+
+[[input]]
+kind = "module"
+name = "ready"
+ref = "spin-tower-repad.ready"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) :
+    ∃ T' : FiniteSpinTower A Rot X, 2 ≤ T'.n 0 ∧ ∀ k, (T'.n k : ℝ) ^ 2 ≤ T'.c k'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "lattice-stage-tower.tower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (R m : ℕ → ℕ) [∀ k, NeZero (R k)] [∀ k, NeZero (m k)] (hR : ∀ k, R k ∣ R (k + 1))
+    (hm : ∀ k, m k * R k < 2 * m (k + 1) * R (k + 1))
+    (b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow D.obj.1 (m k)))
+    (hb : ∀ k, IsUnitCopies (b k)) :
+    ∃ (S : StageTower (fun k ↦ NeutralRing C D.obj.1 (T.n k * (R k * m k))) H)
+      (α : ∀ k, StageAlgebra C D.obj.1 (T.n k * (R k * m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (T.n (k + 1) * (R (k + 1) * m (k + 1))))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ k a, stageProjection D.obj.1 _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+        (S.V k).toContinuousLinearMap ∘L stageProjection D.obj.1 _ a),
+      (∀ k, S.Λ k = siteCode (b k) ∘L T.T k) ∧
+      (∀ k, (S.V k).toContinuousLinearMap ∘L siteCode (b k) =
+        siteCode (b (k + 1)) ∘L (T.circuit k).op) ∧
+      ∃ L : (stageObservables S α hα hV).Local,
+        ∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (R k * m k)) I'''
+
+[[input]]
+kind = "module"
+name = "represents"
+ref = "lattice-representatives.represents"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    {R m : ℕ → ℕ} [∀ k, NeZero (R k)] [∀ k, NeZero (m k)]
+    {b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y (m k))} (hb : ∀ k, IsUnitCopies (b k))
+    (S : StageTower (fun k ↦ NeutralRing C Y (T.n k * (R k * m k))) H)
+    (α : ∀ k, StageAlgebra C Y (T.n k * (R k * m k)) →⋆ₐ[ℂ]
+      StageAlgebra C Y (T.n (k + 1) * (R (k + 1) * m (k + 1))))
+    (hα : ∀ k, Function.Injective (α k))
+    (hV : ∀ k a, stageProjection Y _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+      (S.V k).toContinuousLinearMap ∘L stageProjection Y _ a)
+    (hΛ : ∀ k, S.Λ k = siteCode (b k) ∘L T.T k) (L : (stageObservables S α hα hV).Local)
+    (hL : ∀ k I, L.arc k I = latticeArc Y Y' (T.n k * (R k * m k)) I) : L.Represents A'''
+
+[[input]]
+kind = "module"
+name = "site_clock_hamiltonian_exists"
+ref = "site-clock-hamiltonian.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n R m d M l : ℕ} [NeZero n]
+    [NeZero M] (hR : 0 < R) (h : 2 ≤ n * R) (h3 : 3 ≤ n * R) (hm : 0 < m) (e : n * R * m = M)
+    (h2 : 2 * m + l = M) {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b)
+    {K : SpinWords n d →L[ℂ] SpinWords n d} (hK : IsSelfAdjoint K) :
+    ∃ S, IsSiteHamiltonian Y Y' hR h e b K S ∧ IsSelfAdjoint S ∧
+      ∃ x : Fin (n * R) → StageAlgebra C Y M, S = ∑ j, x j ∧
+        ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc Y Y' h2 ((j.val * m : ℕ) : ZMod M)'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "site-clock-hamiltonian.period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {n R m d M : ℕ} [NeZero n]
+    {hR : 0 < R} {h : 2 ≤ n * R} {e : n * R * m = M} {b : Letter n R (Fin d) → (𝟙_ C ⟶ tensorPow Y m)}
+    {K : SpinWords n d →L[ℂ] SpinWords n d} {S : StageAlgebra C Y M}
+    (hS : IsSiteHamiltonian Y Y' hR h e b K S) {Sh : SpinWords n d →L[ℂ] SpinWords n d}
+    (hSh : IsBinShift (spinWordBasis n d) Sh) (hK : Sh ∘L K = K ∘L Sh) (p : Puncture C) :
+    Commute (ringOp p.dual (ringRotation p.obj.obj Y Y' M).toLinearMap ^ (R * m))
+      (block ((stageEquiv Y M S : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p)'''
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "lattice-ring-heat.shift"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (hn : 2 ≤ T.n 0) {R m : ℕ → ℕ} (hR0 : ∀ k, 0 < R k) (hR : ∀ k, 2 ≤ R k) (hN : ∀ k, 2 ≤ T.n k * R k)
+    (hsize : ∀ k, T.d k ^ T.n k ≤ T.n k * R k) (henergy : ∀ k, T.c k < (T.n k * R k : ℕ))
+    {b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y (m k))} (hb : ∀ k, IsUnitCopies (b k))
+    (S : ∀ k, StageAlgebra C Y (T.n k * (R k * m k))) (hSs : ∀ k, IsSelfAdjoint (S k))
+    (hS : ∀ k, IsSiteHamiltonian Y Y' (hR0 k) (hN k) (Nat.mul_assoc _ _ _) (b k) (T.K k) (S k)) :
+    ∃ δ : ℕ → ℝ, (∀ k, 0 ≤ δ k) ∧ Tendsto δ atTop (𝓝 0) ∧
+      ∀ k (t : ℝ), 0 ≤ t → ‖NormedSpace.exp ((-t : ℂ) • (S k + (δ k : ℂ) • (1 : StageAlgebra C Y _)))‖ ≤ 1'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "lattice-ring-heat.heat"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (hX : ∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤)
+    (hn : 2 ≤ T.n 0) {R m : ℕ → ℕ} (hR0 : ∀ k, 0 < R k) (hR : ∀ k, 2 ≤ R k) (hN : ∀ k, 2 ≤ T.n k * R k)
+    (hsize : ∀ k, T.d k ^ T.n k ≤ T.n k * R k) (henergy : ∀ k, T.c k < (T.n k * R k : ℕ))
+    (L : ℝ) (hlog : ∀ k, (m k : ℝ) ≤ L * (1 + Real.log (T.n k * R k : ℕ)))
+    {b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y (m k))} (hb : ∀ k, IsUnitCopies (b k))
+    (S : ∀ k, StageAlgebra C Y (T.n k * (R k * m k)))
+    (hS : ∀ k, IsSiteHamiltonian Y Y' (hR0 k) (hN k) (Nat.mul_assoc _ _ _) (b k) (T.K k) (S k))
+    {δ : ℕ → ℝ} (hδ : Tendsto δ atTop (𝓝 0)) {t : ℝ} (ht : 0 < t) :
+    Tendsto (fun k ↦ extendedTraceNorm (NormedSpace.exp ((-t : ℂ) • (stageProjection Y _ (S k) + (δ k : ℂ) • 1)) -
+      (siteCode (b k) ∘L T.T k) ∘L (X ^ t) ∘L adjoint (siteCode (b k) ∘L T.T k))) atTop (𝓝 0)'''
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "lattice-ring-heat.evolution"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (hn : 2 ≤ T.n 0) {R m : ℕ → ℕ} (hR0 : ∀ k, 0 < R k) (hR : ∀ k, 2 ≤ R k) (hN : ∀ k, 2 ≤ T.n k * R k)
+    (hsize : ∀ k, T.d k ^ T.n k ≤ T.n k * R k) (henergy : ∀ k, T.c k < (T.n k * R k : ℕ))
+    {b : ∀ k, Letter (T.n k) (R k) (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y (m k))} (hb : ∀ k, IsUnitCopies (b k))
+    (S : ∀ k, StageAlgebra C Y (T.n k * (R k * m k)))
+    (hS : ∀ k, IsSiteHamiltonian Y Y' (hR0 k) (hN k) (Nat.mul_assoc _ _ _) (b k) (T.K k) (S k))
+    (T₀ : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T₀ →
+      ‖NormedSpace.exp (((t : ℂ) * Complex.I) • stageProjection Y _ (S k)) ∘L (siteCode (b k) ∘L T.T k) -
+        (siteCode (b k) ∘L T.T k) ∘L stripUnitary X t‖ ≤ ε'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "lattice-ring-heat.rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    {k R m : ℕ} (hR : 0 < R) {b : Letter (T.n k) R (Fin (T.d k)) → (𝟙_ C ⟶ tensorPow Y m)}
+    (hb : IsUnitCopies b) :
+    let U : NeutralRing C Y (T.n k * (R * m)) →L[ℂ] NeutralRing C Y (T.n k * (R * m)) :=
+      ringOp Puncture.unit.dual (ringRotation Puncture.unit.obj.obj Y Y' (T.n k * (R * m))).toLinearMap ^ (R * m)
+    U ∈ unitary (NeutralRing C Y (T.n k * (R * m)) →L[ℂ] NeutralRing C Y (T.n k * (R * m))) ∧
+      U ∘L (siteCode b ∘L T.T k) = (siteCode b ∘L T.T k) ∘L (Rot (1 / T.n k) : H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "surjective"
+ref = "stage-algebra.surjective"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) : Function.Surjective (stageProjection Y M)'''
+
+[[input]]
+kind = "module"
+name = "site_existence_exists"
+ref = "site-existence.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    ∃ s : UnitSite C, s.power = 1'''
+
+[[input]]
+kind = "module"
+name = "standard_duals_exist_exists"
+ref = "standard-duals-exist.exists"
+type = '''ExactPairing.HasStandardDuals C'''
+
+[[input]]
+kind = "module"
+name = "dual"
+ref = "dual-half-braiding.dual"
+type = '''∀ {E E' : C} (e : HalfBraiding E) (he : e.IsUnitary) [ExactPairing E E'] [IsStandard E E'],
+  ∃ (e' : HalfBraiding E') (he' : e'.IsUnitary),
+    (∀ X : C, (e'.β X).hom = 𝟙 _ ⊗≫ (E' ⊗ X) ◁ η_ E E' ⊗≫ E' ◁ (e.β X).inv ▷ E' ⊗≫
+      ε_ E E' ▷ (X ⊗ E') ⊗≫ 𝟙 _) ∧
+    ∃ P : ExactPairing (⟨⟨E, e⟩, he⟩ : (Center.isUnitary C).FullSubcategory) ⟨⟨E', e'⟩, he'⟩,
+      P.coevaluation.hom.f = η_ E E' ∧ P.evaluation.hom.f = ε_ E E''''
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "stage-observables"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "lattice-arc"
+
+[[input]]
+kind = "definition"
+ref = "site-code"
+
+[[input]]
+kind = "definition"
+ref = "site-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[output]]
+name = "tower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
+    (hn : 2 ≤ T.n 0) (hX : ∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤)
+    (W : LatticeSchedule D.obj.1 T.n T.d T.c) :
+    ∃ (S : StageTower (fun k ↦ NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k))) H)
+      (α : ∀ k, StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (T.n (k + 1) * (W.R (k + 1) * W.m (k + 1))))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ k a, stageProjection D.obj.1 _ (α k a) ∘L (S.V k).toContinuousLinearMap =
+        (S.V k).toContinuousLinearMap ∘L stageProjection D.obj.1 _ a)
+      (L : (stageObservables S α hα hV).Local)
+      (h : ∀ k, StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))) (δ : ℕ → ℝ),
+      (∀ k, S.Λ k = siteCode (W.copies k) ∘L T.T k) ∧
+      (∀ k, (S.V k).toContinuousLinearMap ∘L siteCode (W.copies k) =
+        siteCode (W.copies (k + 1)) ∘L (T.circuit k).op) ∧
+      (∀ k, Function.Surjective ((stageObservables S α hα hV).π k)) ∧
+      (∀ k I, L.arc k I = latticeArc D.obj.1 D'.obj.1 (T.n k * (W.R k * W.m k)) I) ∧
+      L.Represents A ∧
+      (∀ k, IsSelfAdjoint (h k)) ∧
+      (∀ k, IsSiteHamiltonian D.obj.1 D'.obj.1 (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
+        (Nat.mul_assoc _ _ _) (W.copies k) (T.K k) (h k)) ∧
+      (∀ k, ∃ (h2 : 2 * W.m k + (T.n k * (W.R k * W.m k) - 2 * W.m k) = T.n k * (W.R k * W.m k))
+        (x : Fin (T.n k * W.R k) → StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))), h k = ∑ j, x j ∧
+        ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc D.obj.1 D'.obj.1 h2 ((j.val * W.m k : ℕ) : ZMod _)) ∧
+      (∀ k (p : Puncture C), Commute
+        (ringOp p.dual (ringRotation p.obj.obj D.obj.1 D'.obj.1 (T.n k * (W.R k * W.m k))).toLinearMap ^
+          (W.R k * W.m k))
+        (block ((stageEquiv D.obj.1 _ (h k) : naturalFamilyAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))) :
+          PunctureSum C D.obj.1 _ →L[ℂ] _) p p)) ∧
+      (∀ k, let U : NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _ :=
+          ringOp Puncture.unit.dual (ringRotation Puncture.unit.obj.obj D.obj.1 D'.obj.1
+            (T.n k * (W.R k * W.m k))).toLinearMap ^ (W.R k * W.m k)
+        U ∈ unitary (NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _) ∧
+          U ∘L S.Λ k = S.Λ k ∘L (Rot (1 / T.n k) : H →L[ℂ] H)) ∧
+      (∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+        (NormedSpace.exp ((-t : ℂ) • stageProjection D.obj.1 _ (h k)) -
+          S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0)) ∧
+      (∀ (T₀ ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T₀ →
+        ‖NormedSpace.exp (((t : ℂ) * Complex.I) • stageProjection D.obj.1 _ (h k)) ∘L S.Λ k -
+          S.Λ k ∘L stripUnitary X t‖ ≤ ε) ∧
+      (∀ k, 0 ≤ δ k) ∧ Tendsto δ atTop (𝓝 0) ∧
+      (∀ k (t : ℝ), 0 ≤ t → ‖NormedSpace.exp ((-t : ℂ) • h k)‖ ≤ Real.exp (t * δ k)) ∧
+      (∀ k (t : ℝ), 0 ≤ t →
+        ‖NormedSpace.exp ((-t : ℂ) • (h k + (δ k : ℂ) • (1 : StageAlgebra C D.obj.1 _)))‖ ≤ 1) ∧
+      (∀ k (t : ℝ), 0 ≤ t →
+        let G : NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _ :=
+          NormedSpace.exp ((-t : ℂ) • (stageProjection D.obj.1 _ (h k) + (δ k : ℂ) • 1))
+        0 ≤ G ∧ G ≤ 1 ∧ Function.Injective G) ∧
+      ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+        (NormedSpace.exp ((-t : ℂ) • (stageProjection D.obj.1 _ (h k) + (δ k : ℂ) • 1)) -
+          S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0)'''
+statement = '''Let $D=(Y,e)$ be an object of the unitary centre with a standard solution (\dref{standard-solution}) that is central (\dref{central-solution}) and a central vacancy (\dref{central-vacancy}). Let $T$ be a finite spin tower (\dref{finite-spin-tower}) for the net $A$ with rotations $\mathrm{Rot}$ and heat $X$, with $n_0\ge2$ bins, circuits $L_k$ and encodings $T_k$, and let $X^t$ have finite trace norm for all $t>0$. Let $(R_k,m_k,b_k)$ be a lattice schedule (\dref{lattice-schedule}) for it and $M_k=n_kR_km_k$. There are a stage tower on the neutral ring spaces of $M_k$ sites with isometries $V_k$ and comparison maps $\Lambda_k$, injective star homomorphisms $\alpha_k\colon\StAlg{M_k}\to\StAlg{M_{k+1}}$ that form the observable tower (\dref{stage-observables}) with the stage projections $\pi$, a local structure on it, elements $h_k\in\StAlg{M_k}$ and numbers $\delta_k$ such that: $\Lambda_k=\SCode{b_k}T_k$; $V_k\SCode{b_k}=\SCode{b_{k+1}}L_k$; every $\pi$ is surjective; the local algebras are $\LatArc{M_k}{I}$; they contain local representatives of $A$ (\dref{local-representatives}); $h_k$ is self-adjoint and is the site Hamiltonian (\dref{site-hamiltonian}) of the energy $K_k$; $h_k=\sum_jx_j$ over the $n_kR_k$ blocks with $x_j$ self-adjoint in the arc subalgebra of the $2m_k$ sites from site $jm_k$; at every puncture the block of $h_k$ commutes with the rotation by $R_km_k$ sites; on the neutral ring the rotation $U$ by $R_km_k$ sites is unitary and $U\Lambda_k=\Lambda_k\mathrm{Rot}(1/n_k)$; for every $t>0$ the extended trace norm of $e^{-t\pi(h_k)}-\Lambda_kX^t\adj{\Lambda_k}$ tends to $0$; for every $T_0$ the operators $e^{\ii t\pi(h_k)}\Lambda_k-\Lambda_kU_X(t)$ (\dref{strip-unitary}) tend to $0$ in norm uniformly for $\abs t\le T_0$; $\delta_k\ge0$, $\delta_k\to0$, and for $t\ge0$ over all punctures $\norm{e^{-th_k}}\le e^{t\delta_k}$ and $\norm{e^{-t(h_k+\delta_k)}}\le1$; for $t\ge0$ the operator $e^{-t(\pi(h_k)+\delta_k)}$ is injective and lies between $0$ and $\one$; for every $t>0$ the extended trace norm of $e^{-t(\pi(h_k)+\delta_k)}-\Lambda_kX^t\adj{\Lambda_k}$ tends to $0$.'''
+lean = "CategoryTheory.Center.exists_latticeVectorTower"
+
+[[output]]
+name = "data"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X)
+    (T₀ : FiniteSpinTower A Rot X) :
+    ∃ (D D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing D.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P) (_ : letI := P; IsCentralPairing D D')
+      (i : 𝟙_ (Center C) ⟶ D.obj) (_ : IsCentralVacancy i) (T : FiniteSpinTower A Rot X),
+      2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
+      Nonempty (LatticeSchedule D.obj.1 T.n T.d T.c)'''
+statement = '''Let a net with dynamics (\dref{net-dynamics}) have a finite spin tower. In every unitary fusion category there are an object of the unitary centre with a dual there, a standard solution that is a central solution, a central vacancy, a finite spin tower for the same net and heat with $n_0\ge2$ and $n_k^2\le c_k$, and a lattice schedule for it, and $X^t$ has finite trace norm for all $t>0$. So all hypotheses of the first output beyond the net and its tower can be met.'''
+lean = "CategoryTheory.Center.exists_latticeVectorTower_data"

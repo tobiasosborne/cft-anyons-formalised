@@ -1,0 +1,82 @@
+id = "lattice-collars"
+title = "Later stages stay in a slightly larger arc"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "503ee28222da1478908c37f630136c838faa2992bf272a123864b764ead2fab3"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.LatticeCollars"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
+reviewer = ""
+notes = '''L41 §4, eventual angular locality, for any depth and width of the circuits, with the collar in whole groups. If a run of K groups from p has the collar d, then (p - d)/n and (p + K + d)/n do not change under the step, which replaces the sum of collars.'''
+
+[[input]]
+kind = "module"
+name = "run"
+ref = "lattice-arcs.run"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {r l M : ℕ} [NeZero M]
+    (h : r + l = M) (j : ZMod M) (hr : 0 < r) (hrM : r < M) {I : ProperArc}
+    (hI : cellArc M r j hr hrM ≤ I) : stageArc Y Y' h j ≤ latticeArc Y Y' M I'''
+
+[[input]]
+kind = "module"
+name = "le_run"
+ref = "lattice-arcs.le_run"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {r l M : ℕ} [NeZero M]
+    (h : r + l = M) (j : ZMod M) (hr : 0 < r) (hrM : r < M) {I : ProperArc}
+    (hI : I ≤ cellArc M r j hr hrM) : latticeArc Y Y' M I ≤ stageArc Y Y' h j'''
+
+[[input]]
+kind = "definition"
+ref = "lattice-arc"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[output]]
+name = "eventually"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n s : ℕ → ℕ}
+    [∀ k, NeZero (n k)] [∀ k, NeZero (s k)] (hn : ∀ k, n (k + 1) = 2 * n k) (depth width : ℕ)
+    (α : ∀ k, StageAlgebra C Y (n k * s k) →⋆ₐ[ℂ] StageAlgebra C Y (n (k + 1) * s (k + 1)))
+    (hα : ∀ (i k : ℕ) (j : ℤ), 0 < k →
+      ∀ (hL : s (i + 1) * (2 * k + 2 * (depth * (width - 1))) < n (i + 1) * s (i + 1))
+        (hold : s i * k + (n i * s i - s i * k) = n i * s i),
+      ∀ a ∈ stageArc Y Y' hold (((s i : ℤ) * j : ℤ) : ZMod (n i * s i)),
+        α i a ∈ stageArc Y Y' (Nat.add_sub_of_le hL.le)
+          (((s (i + 1) : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) :
+            ZMod (n (i + 1) * s (i + 1))))
+    {I J : ProperArc} (hIJ : I.CompactlyInside J) :
+    ∃ k₀, ∀ k ≥ k₀, ∀ x : ∀ l, StageAlgebra C Y (n l * s l), x k ∈ latticeArc Y Y' (n k * s k) I →
+      (∀ l ≥ k, x (l + 1) = α l (x l)) → ∀ l ≥ k, x l ∈ latticeArc Y Y' (n l * s l) J'''
+statement = '''Let $Y$ have a standard solution, $n_{k+1}=2n_k$, $n_k,s_k>0$, and $d=\mathrm{depth}\cdot(\mathrm{width}-1)$, where $\mathrm{width}-1$ is read as $0$ for $\mathrm{width}=0$. Let $\alpha_k\colon\StAlg{n_ks_k}\to\StAlg{n_{k+1}s_{k+1}}$ be star homomorphisms that carry the arc subalgebra of the $K>0$ groups from group $j$ into that of the $2K+2d$ groups from group $2j-d$ of the next stage, whenever these are fewer than $n_{k+1}$ groups. If $I$ lies compactly inside $J$ (\dref{compactly-inside}), there is a stage $k_0$ such that for $k\ge k_0$ and $x_k\in\LatArc{n_ks_k}{I}$ all later images $x_{l+1}=\alpha_l(x_l)$ satisfy $x_l\in\LatArc{n_ls_l}{J}$ for $l\ge k$.'''
+lean = "CategoryTheory.Center.exists_latticeCollar"
