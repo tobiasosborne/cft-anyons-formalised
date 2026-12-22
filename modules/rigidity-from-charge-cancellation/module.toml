@@ -1,0 +1,90 @@
+id = "rigidity-from-charge-cancellation"
+title = "Local rigidity is charge cancellation for localised endomorphisms"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "12d7f9a7069402b30bf632e0e8d67dfacc90a1b4d7d9ac9698f27b993bf4bc90"
+rows = ["L62", "L76"]
+source_files = ["research/chiral-cells.md", "research/rational-time-zero.md", "research/reviews/chiral-cells.md", "research/reviews/rational-time-zero.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.RigidityFromChargeCancellation"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, df0d6fd"
+notes = '''Replaces the hypothesis circle-net-local-rigidity by the shorter circle-net-charge-cancellation. It does not weaken what is assumed: the two are equivalent.
+Found in audits/2026-12-22-net-hypotheses.md §3. Source for the localisation: L76 §3, "Single-interval duality makes the localised action an endomorphism, and
+moving the interval gives transportability"; the conjugate of the contained sector is L62 §2. That one conjugate, placed anywhere, can be moved into a prescribed
+arc by a local transporter is implicit there.
+Hypotheses by direction. Local rigidity ⇒ charge cancellation: none on the net. Charge cancellation ⇒ local rigidity: Haag duality, strong additivity and inner
+continuity, all three only through line-interval-duality.line_dual. Irreducibility, the split, covariance and separability are used in neither direction.
+Charge cancellation itself stays a hypothesis. For completely rational nets it is a conclusion of KLM (conjugates and a finite-statistics summand), which is not used here.'''
+
+[[input]]
+kind = "module"
+name = "line_dual"
+ref = "line-interval-duality.line_dual"
+type = '''CircleNet.commutant_ofIoo_eq_line'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-charge-cancellation"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "iff"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H}
+    (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) :
+    A.HasLocalRigidity ↔ A.HasChargeCancellation'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} that is Haag dual \dref{circle-net-haag-dual}, strongly additive \dref{circle-net-strongly-additive} and inner continuous \dref{circle-net-inner-continuous}. Then $A$ has local rigidity \dref{circle-net-local-rigidity} if and only if it has charge cancellation \dref{circle-net-charge-cancellation}.'''
+lean = "CftAnyons.CircleNet.hasLocalRigidity_iff_hasChargeCancellation"

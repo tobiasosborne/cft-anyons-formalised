@@ -12,7 +12,7 @@ locator. **[open]** not known to me. *Not located*: I found no copy I could read
 | Field | Result | Recommendation |
 |---|---|---|
 | `spatial` | Not needed. Its only use follows from `split` and `implementers` [lean]. As a statement about nets it does not follow from the other fields [proved here] | drop it |
-| `rigid` | Equivalent to "every transportable localised endomorphism has a one-sided conjugate" [proved here]. Follows from two-interval duality, the case μ = 1 [proved here]. Otherwise a theorem of KLM | keep, in the shorter form |
+| `rigid` | Equivalent to "every transportable localised endomorphism has a one-sided conjugate" [lean]. For two-interval index μ = 1 (two-interval duality) it follows from the other fields [proved here]. **L94 has finite μ, in general μ > 1, and is not covered by this**: there `rigid` rests on KLM | keep, in the shorter form |
 | `split` | One pair of arcs is enough [proved here]. The algebraic half follows from finite propagation, a cyclic vacuum and a growth bound on the trace [proved here]. The star has no growth bound | keep |
 
 Two facts about the other fields:
@@ -54,15 +54,21 @@ standard axioms. No type III, no separability and no literature is used. The fre
 2. *Moving `C`* [proved here]. Let `η` with `T` work in one arc, and let `uη(a) = η'(a)u` with `η'` localised in `C`. Then `u` commutes with `A(M)` for `M` disjoint from a bounded arc containing both, so `u` is local by duality. `ρ(u)T` works for `η'`.
 3. *What remains* is `HasChargeCancellation`: **every transportable localised `ρ` has some transportable localised `η` and an isometry `T` with `ρ(η(a))T = Ta`.** Parts 1 and 2 give `rigid` from it. Conversely apply `rigid` to `π = ρ` and put `T = SR`.
 
+The equivalence is proved in Lean in `ChargeCancellation.lean` [lean]. From `rigid` to charge cancellation no hypothesis on the net is needed; the converse uses `haag`, `additive` and `inner`, only through `line_dual`. That `ρ` is localised may be dropped from the condition, for every net [lean].
+
 In general part 3 stays a hypothesis. For completely rational nets it comes from finite index and conjugates [read: KLM, math/9903104v2, Def. 8, p. 10; Cor. 39, p. 27]. The way from KLM to arbitrary, reducible `π` is in `audits/2026-12-22-hypotheses-on-a-known-net.md` §11.
 
-**Two-interval duality implies `rigid` [proved here]** (idea: KLM Cor. 32, p. 24). *Let `a<b<c<d` and suppose that `(A(b,c) ∪ A((a,d)^c))' = A(a,b) ∨ A(c,d)`. With `split`, `haag`, `additive`, `inner`: `rigid` holds, with `ρ = η = id` and `R = 1`.*
+**The special case μ = 1: two-interval duality implies `rigid` [proved here]** (idea: KLM Cor. 32, p. 24). *Let `a<b<c<d` and suppose that `(A(b,c) ∪ A((a,d)^c))' = A(a,b) ∨ A(c,d)`. With `split`, `haag`, `additive`, `inner`: `rigid` holds, with `ρ = η = id` and `R = 1`.*
 
 *Proof.* Put `I₁ = (a,b)`, `I₂ = (c,d)`, let `V₁, V₂` be the criterion unitaries, `ρ_i = V_i*π(·)V_i` and `u = V₂*V₁`. Then `uρ₁(x) = ρ₂(x)u`.
 - On bounded arcs in the two gaps `ρ₁ = ρ₂ = id`, so `u` commutes with their algebras. These generate the algebras of the gaps, for the gap through ∞ by strong additivity and inner continuity. So `u ∈ A(I₁) ∨ A(I₂)`, and `WuW* ∈ A(I₁) ⊗̄ A(I₂)` for the split unitary `W`.
 - Choose a vector slice `v = (1 ⊗ ω)(WuW*) ≠ 0`. It commutes with `A(I₁)'`, so `v ∈ A(I₁)`. For `x ∈ A(I₁)` we have `ρ₁(x) ∈ A(I₁)` and `ρ₂(x) = x`, so `uρ₁(x) = xu`, and slicing gives `vρ₁(x) = xv`.
   The same holds on bounded arcs disjoint from `I₁`, where `ρ₁ = id` and `v` commutes. By strong additivity and local normality it holds on all bounded arcs.
 - `vv*` commutes with all bounded-arc algebras, so `vv* = c > 0` by `line_irreducible`. `S = c^{-1/2}V₁v*` is an isometry with `π(x)S = Sx`. The identity is transportable and localised everywhere. ∎
+
+**This does not discharge `rigid` for L94.** Two-interval duality says that the two-interval index μ is 1 [read: KLM Cor. 32 (iii), p. 24]. L94 assumes *finite* index in place of it [read: cft-anyons, `research/uniform-inverse.md` §1, the paragraph after the chiral and the full case].
+For a completely rational net with modular PCT, μ = 1 holds only if the net has no non-trivial sector [read: same corollary]. So a chiral net whose sectors realise a non-trivial `Z(𝒞)` has 1 < μ < ∞, the proof above does not apply to it, and its `ρ` and `η` cannot all be the identity.
+There `rigid`, or charge cancellation, remains a hypothesis that stands for KLM. The case μ = 1 gives examples of nets with all fields and tests the statement, no more.
 
 Hint "holomorphic ⇒ `rigid`": true. If every representation with the criterion is equivalent to the vacuum it is immediate, and for μ = 1 it is this theorem. For completely rational nets with modular PCT, KLM Cor. 32 says that μ = 1 is the same as having no non-trivial sector.
 
@@ -121,7 +127,7 @@ No condition `D ≥ |P|` is used, so the full case is covered. The trace enters 
 | Step | Missing | Modules, rough guess |
 |---|---|---|
 | `spatial` dropped | nothing; changed interfaces of `reference-vacuum-copy` and the two modules after it | 1 |
-| two-interval duality ⇒ `rigid` | slices of an element of `A ⊗̄ B` as public lemmas | 1–2 |
+| two-interval duality ⇒ `rigid`, only μ = 1 | slices of an element of `A ⊗̄ B` as public lemmas | 1–2 |
 | charge cancellation ⇔ `rigid` | nothing | 1 |
 | finite propagation, cyclic vacuum | uniqueness for boundary values of bounded analytic functions | 2 |
 | `split` from one pair | a diffeomorphism that moves two arcs at once | 1 |
@@ -131,7 +137,7 @@ No condition `D ≥ |P|` is used, so the full case is covered. The trace enters 
 
 ## 7. Recommendation, ranked
 
-All statements elaborate in `scratch/net-hypotheses/Statements.lean`; 1 is proved in `PastedCriterion.lean` and `VacuumWithoutSpatial.lean`.
+All statements elaborate in `scratch/net-hypotheses/Statements.lean`; 1 is proved in `PastedCriterion.lean` and `VacuumWithoutSpatial.lean`, 2 in `ChargeCancellation.lean`.
 
 **1. `pasted-criterion`.** Removes the field `spatial`. The ultralocal net then satisfies all fields, so the star has a non-trivial example (on paper).
 
@@ -146,7 +152,7 @@ All statements elaborate in `scratch/net-hypotheses/Statements.lean`; 1 is prove
     theorem hasLocalRigidity_iff_hasChargeCancellation (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive)
         (hin : A.IsInnerContinuous) : A.HasLocalRigidity ↔ A.HasChargeCancellation
 
-**3. `two-interval-rigidity`.** A checkable condition for examples: holomorphic nets, maximal full nets, the ultralocal net.
+**3. `two-interval-rigidity`.** Only for examples with μ = 1: holomorphic nets, the ultralocal net, and maximal full nets with c < 1 and parity symmetry [read: Kawahigashi–Longo, math-ph/0304022, p. 3 and §6, pp. 35–36, for double cones; the passage to the time-zero net is not checked]. It does not discharge `rigid` for L94, where μ is finite and in general larger than 1.
 
     theorem HasTwoIntervalDuality.hasLocalRigidity (h : A.HasTwoIntervalDuality) (hS : A.HasSpatialSplit)
         (hH : A.IsHaagDual) (hadd : A.IsStronglyAdditive) (hin : A.IsInnerContinuous) : A.HasLocalRigidity

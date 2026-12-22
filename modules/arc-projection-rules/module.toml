@@ -1,0 +1,102 @@
+id = "arc-projection-rules"
+title = "Projections of arcs and translations on the square integrable functions of the turn"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ArcProjectionRules"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). A point has measure zero, so the end points of an arc and the point at infinity do not matter. `diff_singleton` does not assert that
+the two arcs are disjoint (they are, but nothing needs it).'''
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "turn-translation"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "projection"
+type = '''(I : ProperArc) : IsStarProjection (arcProjection I)'''
+statement = '''$\ArcProj{I}$ is a projection for every proper arc $I$.'''
+lean = "CftAnyons.isStarProjection_arcProjection"
+
+[[output]]
+name = "ne_zero"
+type = '''(I : ProperArc) : arcProjection I ≠ 0'''
+statement = '''$\ArcProj{I}\ne0$ for every proper arc $I$.'''
+lean = "CftAnyons.arcProjection_ne_zero"
+
+[[output]]
+name = "mono"
+type = '''{I J : ProperArc} (h : I ≤ J) :
+    arcProjection J * arcProjection I = arcProjection I'''
+statement = '''For proper arcs $I\subseteq J$, $\ArcProj{J}\ArcProj{I}=\ArcProj{I}$.'''
+lean = "CftAnyons.arcProjection_mul_of_le"
+
+[[output]]
+name = "disjoint"
+type = '''{I J : ProperArc}
+    (h : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ))) :
+    arcProjection I * arcProjection J = 0'''
+statement = '''For disjoint proper arcs $I,J$, $\ArcProj{I}\ArcProj{J}=0$.'''
+lean = "CftAnyons.arcProjection_mul_of_disjoint"
+
+[[output]]
+name = "compl"
+type = '''(I : ProperArc) : arcProjection I.compl = 1 - arcProjection I'''
+statement = '''$\ArcProj{\NetArcCompl{I}}=\one-\ArcProj{I}$ for every proper arc $I$.'''
+lean = "CftAnyons.arcProjection_compl"
+
+[[output]]
+name = "diff_singleton"
+type = '''{I I₁ I₂ : ProperArc} {p : OnePoint ℝ}
+    (h : (I : Set (OnePoint ℝ)) \ {p} = (I₁ : Set (OnePoint ℝ)) ∪ I₂) :
+    arcProjection I = arcProjection I₁ + arcProjection I₂ - arcProjection I₁ * arcProjection I₂'''
+statement = '''Let $I,I_1,I_2$ be proper arcs and $p$ a point of the circle with $I\setminus\{p\}=I_1\cup I_2$. Then $\ArcProj{I}=\ArcProj{I_1}+\ArcProj{I_2}-\ArcProj{I_1}\ArcProj{I_2}$.'''
+lean = "CftAnyons.arcProjection_of_diff_singleton"
+
+[[output]]
+name = "translations"
+type = ''': ∃ u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2), IsTurnTranslation u ∧
+    u 0 = 1 ∧ (∀ x y, u (x + y) = u x * u y) ∧ u 1 = 1 ∧
+    (∀ f, Continuous fun x ↦ (u x : TurnL2 →L[ℂ] TurnL2) f) ∧
+    ∀ (x : ℝ) (I : ProperArc),
+      (u x : TurnL2 →L[ℂ] TurnL2) * arcProjection I * star (u x : TurnL2 →L[ℂ] TurnL2) =
+        arcProjection (mobiusRot (2 * Real.pi * x) • I)'''
+statement = '''There are translations of the turn $u(x)$, $x\in\RR$ \dref{turn-translation}. They satisfy $u(0)=\one$, $u(x+y)=u(x)u(y)$ and $u(1)=\one$, $x\mapsto u(x)f$ is continuous for every $f\in\TurnSpace$, and $u(x)\ArcProj{I}\adj{u(x)}=\ArcProj{\NetRot{2\pi x}I}$ for every real $x$ and proper arc $I$.'''
+lean = "CftAnyons.exists_isTurnTranslation"

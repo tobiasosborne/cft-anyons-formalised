@@ -1,0 +1,142 @@
+id = "spatial-split-from-split-property"
+title = "The split property of a net on the circle is spatial"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.SpatialSplit"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''The first bridge of the star (modules/uniform-inverse/bridges.md): the field split of rational-vacuum-net follows from the hypothesis that L94 §1 makes, the split property with intermediate type I factors. L94 and L38 §1 say "spatial by standard form", which needs a cyclic separating vacuum and Haagerup's theorem. The proof here is another one and elementary: it uses the isometries of split-arc-algebras to absorb the multiplicity, and no modular theory, no type III, no vacuum property. Main holds for the time-zero net of a full theory as well. chiral: the split property is not assumed but comes from the literature truth trace-class-implies-split, which stays a visible hypothesis hDLR, stated for all nets on H and only in the special case of the truth that is used: Y = e^{-L₀}, with a unique fixed direction. That LocalMobiusNet with this Y satisfies the axioms of the source was read by the orchestrator (D'Antoni, Longo and Rădulescu §2, p. 3; that the vacuum is separating is automatic for local nets, their footnote 2). In chiral, strong additivity and Haag duality could be derived or avoided; they are fields of rational-vacuum-net anyway. The case of scalar arc algebras is the trivial net: Haag duality makes H one-dimensional.'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "scalars"
+ref = "split-arc-algebras.scalars"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (I : ProperArc) (hI : ∀ a ∈ A.algebras I, ∃ z : ℂ, a = z • 1)
+    (J : ProperArc) : ∀ a ∈ A.algebras J, ∃ z : ℂ, a = z • 1'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "module"
+name = "of_dynamics"
+ref = "heat-separability.of_dynamics"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "truth"
+ref = "trace-class-implies-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space that is rotation covariant \dref{circle-net-rotations}, strongly additive \dref{circle-net-strongly-additive} and Haag dual \dref{circle-net-haag-dual} and has the split property \dref{split-property}. Then $A$ is spatially split \dref{circle-net-spatial-split}.'''
+lean = "CftAnyons.CircleNet.HasSplitProperty.hasSpatialSplit"
+
+[[output]]
+name = "chiral"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (hDLR : ∀ (B : LocalMobiusNet H) (Y : H →L[ℂ] H),
+      NetDynamics B.vacuum (fun x ↦ B.U (mobiusRot (2 * Real.pi * x))) Y →
+      (∀ t : ℝ, (B.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary Y t) → B.toCircleNet.HasSplitProperty)
+    (A : LocalMobiusNet H) (X : H →L[ℂ] H)
+    (hX : NetDynamics A.vacuum (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X)
+    (hU : ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t)
+    (hadd : A.toCircleNet.IsStronglyAdditive) (hHD : A.toCircleNet.IsHaagDual) :
+    A.toCircleNet.HasSpatialSplit'''
+statement = '''Assume \tref{trace-class-implies-split} for the local M\"obius covariant nets on the Hilbert space $H$. Let $A$ be a local M\"obius covariant net \dref{local-mobius-net} on $H$ whose underlying net \dref{local-mobius-net-to-circle-net} is strongly additive and Haag dual. Let $X$ be a heat for the vacuum and the rotations \dref{net-dynamics} such that the rotation by the angle $t$ is $\Ug{X}{t}$ \dref{strip-unitary} for every real $t$. Then the underlying net is spatially split.'''
+lean = "CftAnyons.LocalMobiusNet.hasSpatialSplit_of_dynamics"

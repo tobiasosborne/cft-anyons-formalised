@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.Results.Nets.TensorCommutation
 
 /-!
 # A unitary to two copies of a net from two extension diffeomorphisms
@@ -59,13 +60,13 @@ private theorem conj_eq_of_eq_smul_mul {K : Type*} [NormedAddCommGroup K] [Inner
     _ = v * x * (w * star w) * star v := by rw [hx.eq]; noncomm_ring
     _ = v * x * star v := by rw [hw, mul_one]
 
-/-- On a Haag dual, spatially split net with tensor commutation at `J`, two extension
-diffeomorphisms give a unitary to two copies: `L₁` goes to the first copy, `L₂` to the second, and
-`J` into the tensor product of its two copies. `module: two-copy-transition.from_extensions` -/
+/-- On a Haag dual, spatially split net, two extension diffeomorphisms give a unitary to two
+copies: `L₁` goes to the first copy, `L₂` to the second, and `J` into the tensor product of its two
+copies. `module: two-copy-transition.from_extensions` -/
 theorem exists_twoCopy_of_extensions (A : CircleNet H) (hHD : A.IsHaagDual) (hS : A.HasSpatialSplit)
     (U : circleDiffeoGroup → unitary (H →L[ℂ] H))
     (hU : LocalImplementers A circleDiffeoGroup U)
-    (J K₁ K₂ L₁ L₂ B₁ B₂ : ProperArc) (hT : A.HasTomitaAt J)
+    (J K₁ K₂ L₁ L₂ B₁ B₂ : ProperArc)
     (hK : Disjoint (closure (K₁ : Set (OnePoint ℝ))) (closure (K₂ : Set (OnePoint ℝ))))
     (hJ₁ : Disjoint (J : Set (OnePoint ℝ)) K₁) (hJ₂ : Disjoint (J : Set (OnePoint ℝ)) K₂)
     (hL₁ : L₁ ≤ K₁) (hL₂ : L₂ ≤ K₂) (g₁ g₂ : circleDiffeoGroup)
@@ -99,8 +100,7 @@ theorem exists_twoCopy_of_extensions (A : CircleNet H) (hHD : A.IsHaagDual) (hS 
       conj_eq_of_commute _ (A.locality hd₂ _ (hU.local_mem _ _ hB₂) a ha)]
   · have hD : (A.algebras J.compl).commutant = A.algebras J := by
       rw [← hHD J.compl, ProperArc.compl_compl]
-    rw [CircleNet.HasTomitaAt, hD] at hT
-    rw [← hT, VonNeumannAlgebra.mem_commutant_iff]
+    rw [← hD, ← commutant_vonNeumannTensor, VonNeumannAlgebra.mem_commutant_iff]
     intro X hX
     refine (mem_vonNeumannTensor_iff.mp hX _ (fun d hd ↦ ?_) fun d hd ↦ ?_).symm.eq
     · rw [← h₁] at hd

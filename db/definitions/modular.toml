@@ -1,0 +1,18 @@
+# Hypotheses on nets that stand for modular theory and complete rationality (L38, L62, L76). Tranche hypotheses.
+# Design: audits/2026-12-22-net-hypotheses.md.
+
+[[definition]]
+id = "circle-net-charge-cancellation"
+term = "charge cancellation on the line restriction"
+statement = '''A net on the circle $A$ on $H$ \dref{circle-net} has charge cancellation if for every bounded arc $I$ \dref{bounded-arc} and every transportable \dref{transportable-endomorphism} endomorphism $\rho$ localised in $I$ \dref{localised-endomorphism} there are a bounded arc $C$, a transportable endomorphism $\eta$ localised in $C$ and an isometry $T$ on $H$ with $\rho(\eta(a))T=Ta$ for every bounded arc $J$ and every $a\in A(J)$.'''
+notes = '''Audit audits/2026-12-22-net-hypotheses.md §3; L62 §2 and L76 §3 ("λX̄ contains XX̄, which contains the vacuum"). File Defs/ChargeCancellation. A hypothesis on the supplied net. For Haag dual, strongly additive and inner continuous nets it is equivalent to circle-net-local-rigidity (module rigidity-from-charge-cancellation), and it is shorter: no representation π, no criterion, no prescribed C. It is one-sided: nothing is said about ηρ, about finite statistics or about irreducibility, so it is weaker than a conjugate in the sense of tensor categories. ρ may be reducible, and one copy of the vacuum in ρη is enough.
+Edge cases. (1) That ρ is localised can be dropped without changing the property, for every net and with no further hypothesis. If ρ is only transportable, take ρ' localised in some bounded L and a unitary u with uρ(a) = ρ'(a)u. ρ' is transportable. If ρ'(η(a))T' = T'a, then ρ(η(a))T = Ta for T = u*T', because η(a) lies in the algebra of a bounded arc. The clause is kept because it makes the hypothesis weaker in form. (2) That η is localised is needed for a meaningful ρη: ρ has a meaning only on the algebras of the bounded arcs, and the localisation of η puts η(a) there. Transportability alone does not. The maps in Lean are total, so without the clause the formula would still typecheck and could read unconstrained values of ρ. (3) C may depend on ρ, and no position of C is asked for. For a prescribed bounded C line duality suffices, by the transporter argument of the module. (4) T ≠ 0, since H ≠ 0. (5) On the line only: no claim about ∞.
+Example: the trivial net, where every ρ fixes the scalars and η = id, T = 1 work. In every net ρ = id has η = id, T = 1. On paper also the ultralocal Bose net, a non-constant example (review-1 of rigidity-from-charge-cancellation). Non-example, on paper: the U(1)-current net. Local rigidity fails for it by audits/2026-12-22-hypotheses-on-a-known-net.md, so charge cancellation fails if the net is Haag dual, strongly additive and inner continuous. The audit has a source for strong additivity and did not check the other fields one by one.'''
+lean = "CftAnyons.CircleNet.HasChargeCancellation"
+lean_status = "project"
+uses = ["circle-net", "bounded-arc", "localised-endomorphism", "transportable-endomorphism", "isometry"]
+lean_form = '''def HasChargeCancellation (A : CircleNet H) : Prop :=
+  ∀ (ρ : (H →L[ℂ] H) → (H →L[ℂ] H)) (I : ProperArc), A.IsLocalisedIn ρ I → A.IsTransportable ρ →
+    ∃ (η : (H →L[ℂ] H) → (H →L[ℂ] H)) (C : ProperArc) (T : H →L[ℂ] H),
+      A.IsLocalisedIn η C ∧ A.IsTransportable η ∧ star T * T = 1 ∧
+        ∀ J : ProperArc, J.IsBounded → ∀ a ∈ A.algebras J, ρ (η a) * T = T * a'''

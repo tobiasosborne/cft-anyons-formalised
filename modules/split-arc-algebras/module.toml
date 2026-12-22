@@ -1,0 +1,91 @@
+id = "split-arc-algebras"
+title = "The arc algebras of a split net contain countably many orthogonal isometries"
+kind = "lemma"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.SplitArcAlgebras"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''Helper for spatial-split-from-split-property, without an upstream row of its own; the proof is new here. The output isometries says that every A(J) is properly infinite, in the form with countably many isometries. In the literature this comes from type III (truths mobius-net-modular-structure and type-iii-countable-isometries). Here the split property alone gives it: a type I factor between two nested arc algebras contains infinitely many commuting non-scalar type I factors, so it is infinite, and it lies in A(J). No vacuum property, no Haag duality, no positive energy. The hypothesis hA cannot be dropped: the trivial net on ℂ. Separability: a type I factor B(K₁) ⊗ 1 with K₁ of uncountable dimension has no countable family of this kind with sum 1 that comes from a basis indexed by ℕ; the proof uses it only there.'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space $H$ with the split property \dref{split-property}, and suppose that $A(I)\ne\CC\one$ for every proper arc $I$ \dref{proper-circle-arc}. Then for every proper arc $J$ there are $s_n\in A(J)$, $n\in\NN$, with $\adj{s_m}s_n=\one$ for $m=n$ and $\adj{s_m}s_n=0$ for $m\ne n$, and $\sum_n s_n\adj{s_n}\xi=\xi$ for every $\xi\in H$, as an unconditional sum.'''
+lean = "CftAnyons.CircleNet.HasSplitProperty.exists_isometries"
+
+[[output]]
+name = "scalars"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (I : ProperArc) (hI : ∀ a ∈ A.algebras I, ∃ z : ℂ, a = z • 1)
+    (J : ProperArc) : ∀ a ∈ A.algebras J, ∃ z : ℂ, a = z • 1'''
+statement = '''Let $A$ be a net on the circle that is rotation covariant \dref{circle-net-rotations} and strongly additive \dref{circle-net-strongly-additive}. If $A(I)=\CC\one$ for one proper arc $I$, then $A(J)=\CC\one$ for every proper arc $J$.'''
+lean = "CftAnyons.CircleNet.IsStronglyAdditive.forall_scalar_of_scalar"

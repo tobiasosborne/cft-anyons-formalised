@@ -5,8 +5,8 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.ChargeCancellation
 public import CftAnyons.Defs.LocalImplementers
-public import CftAnyons.Defs.LocalRigidity
 public import CftAnyons.Defs.NetDynamics
 public import CftAnyons.Defs.TwoCopyTransition
 
@@ -15,8 +15,8 @@ public import CftAnyons.Defs.TwoCopyTransition
 
 The hypotheses of the uniform inverse theorem on the supplied vacuum net, chiral or at time zero,
 collected in one structure. Two of the fields are conclusions of theorems of the literature on the
-nets of the theorem, and one is an instance of a general theorem on von Neumann algebras. The
-docstring of the structure says which. The trivial net on `ℂ` satisfies all fields together.
+nets of the theorem. The docstring of the structure says which. The trivial net on `ℂ` satisfies all
+fields together.
 -/
 
 @[expose] public section
@@ -33,9 +33,10 @@ which the uniform inverse theorem uses of the supplied net.
 
 The fields `split` and `rigid` are not hypotheses of L94. They are conclusions of theorems on the
 nets of L94, which derive them from the split property and complete rationality. Those derivations
-use the positive-energy structure of the source and are on paper only. The field `tomita` is an
-instance of the commutation theorem for tensor products of von Neumann algebras. It restricts no
-net, and it goes once that theorem is in Lean.
+use the positive-energy structure of the source and are on paper only. Under the other fields
+`rigid` is equivalent to `CircleNet.HasLocalRigidity`, the longer property that the constructions
+use (`CircleNet.hasLocalRigidity_iff_hasChargeCancellation`), so the short form assumes neither more
+nor less.
 
 The field `dynamics` ties the heat to the vacuum and to `Rot`, not to the algebras. The theorems on
 the chiral and the full case ask in addition that it is the rotation group or the time evolution.
@@ -61,13 +62,9 @@ structure IsRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[�
   /-- The algebras of two arcs with disjoint closures are spatially split. For the nets of L94
   this is the conclusion of a theorem, from the split property and a cyclic separating vacuum. -/
   split : A.HasSpatialSplit
-  /-- The commutation theorem holds for two copies of the algebra of the complement of the arc
-  between `-1/128` and `1/128` turns. This is an instance of a general theorem and restricts no
-  net. -/
-  tomita : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num))
-  /-- The net has local rigidity. For the nets of L94 this is the conclusion of a theorem, from
-  complete rationality. -/
-  rigid : A.HasLocalRigidity
+  /-- The net has charge cancellation: every transportable localised endomorphism has a one-sided
+  conjugate. For the nets of L94 this is the conclusion of a theorem, from complete rationality. -/
+  rigid : A.HasChargeCancellation
 
 private theorem extendedTraceNorm_one_le_one : extendedTraceNorm (1 : ℂ →L[ℂ] ℂ) ≤ 1 := by
   refine iSup_le fun n ↦ iSup_le fun e ↦ iSup_le fun f ↦ iSup_le fun he ↦ iSup_le fun hf ↦ ?_
@@ -106,7 +103,6 @@ theorem trivialCircleNet_isRationalVacuumNet :
   implementers := ⟨fun _ ↦ 1, trivialCircleNet_localImplementers _,
     trivialCircleNet_isProjectivelyContinuous⟩
   split := trivialCircleNet_hasSpatialSplit
-  tomita := trivialCircleNet_hasTomitaAt _
-  rigid := trivialCircleNet_hasLocalRigidity
+  rigid := trivialCircleNet_hasChargeCancellation
 
 end CftAnyons
