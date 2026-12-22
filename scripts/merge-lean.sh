@@ -3,9 +3,15 @@
 #   scripts/merge-lean.sh BRANCH
 # With CFTAF_GATE_DIR=WORKTREE (scripts/regmerge.sh) the gate runs in the worktree of the branch before the merge. The
 # branch contains main, so its tree is the merged tree, and most of it is compiled there already. The trees are
-# compared after the merge. Without it the gate runs here on the merged tree.
+# compared after the merge. Without it, a branch with a worktree goes through scripts/regmerge.sh, and only a branch
+# without one is gated here on the merged tree.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Called by hand for a branch with a worktree: the same way as regmerge.sh, with no module to mark. So the branch is
+# compiled before it takes the lock.
+if [ "${CFTAF_LOCKED:-0}" != 1 ] && [ -z "${CFTAF_GATE_DIR:-}" ] && git worktree list | awk -v b="[$1]" '$3==b {f=1} END {exit !f}'; then
+  CHECKER=none exec scripts/regmerge.sh "$1" none none
+fi
 if [ "${CFTAF_LOCKED:-0}" != 1 ]; then
   exec {fd}>".git/land.lock"
   flock -n "$fd" || { echo "merge-lean.sh: waiting for the lock" >&2; flock "$fd"; }
