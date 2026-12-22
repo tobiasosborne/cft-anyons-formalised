@@ -174,17 +174,25 @@ private theorem re_inner_majoranaSpace_eq_zero {I J : ProperArc}
 /-- The even part of the real free fermion on the circle is a local Möbius-covariant net. Its
 algebra of an arc is the even algebra of the one-particle space of the arc. The even part has a
 Hilbert basis, indexed by the finite sets `S` of natural numbers with an even number of elements, in
-which the rotations are diagonal with the energies `∑ n ∈ S, (n + 1/2)`.
+which the rotations are diagonal with the energies `∑ n ∈ S, (n + 1/2)`. The rotation by `θ` is the
+restriction to the even part of every operator `W` on `F` that fixes the vacuum and intertwines the
+field with the one-particle rotation `r`. There is exactly one such `W`, the second quantisation of
+`r`; see `CftAnyons.IsFockRep.exists_unitary` for its existence.
 `module: majorana-even-net.net` -/
 theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
     ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ H),
       (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
       j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
-      ∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
-        Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S := by
+      (∀ (θ : ℝ) (S : {S : Finset ℕ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
+        Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S) ∧
+      ∀ (θ : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+        (∀ n : ℕ, r (lp.single 2 n 1) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1) →
+        W Ω = Ω → (∀ f, W * c f = c (r f) * W) →
+          ∀ x, j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) = W (j x) := by
   obtain ⟨u, hneg, hcont, hsupp, hrot⟩ := exists_spinor_mobius
-  obtain ⟨W, b, hW, hWc, hbΩ, hWb, hWcov, hWdiag⟩ := hj.exists_representation hc (ell2Basis ℕ) u
-    hcont hneg fun g ↦ Commute.neg_one_left g
+  obtain ⟨W, b, hW, hWc, hbΩ, hWb, hWcov, hWdiag, hWj⟩ := hj.exists_representation hc
+    (ell2Basis ℕ) u hcont hneg fun g ↦ Commute.neg_one_left g
   obtain ⟨U, hU, hUc⟩ := exists_monoidHom_mobius W hW hWc
   have hUb (θ : ℝ) (S : {S : Finset ℕ // Even S.card}) : (U (mobiusRot θ) : H →L[ℂ] H) (b S) =
       Complex.exp (θ * (∑ n ∈ S.1, ((n : ℝ) + 1 / 2) : ℝ) * Complex.I) • b S := by
@@ -210,7 +218,7 @@ theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
     vacuum := b ⟨∅, by simp⟩
     vacuum_norm := b.orthonormal.1 _
     vacuum_invariant := fun p ↦ ?_
-    vacuum_cyclic := ?_ }, b, fun I ↦ rfl, hbΩ, rfl, hUb⟩
+    vacuum_cyclic := ?_ }, b, fun I ↦ rfl, hbΩ, rfl, hUb, fun θ r T hr hT hTc x ↦ ?_⟩
   · obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective p
     have himage : (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) ''
         majoranaSpace (I : Set (OnePoint ℝ)) = majoranaSpace
@@ -229,5 +237,10 @@ theorem exists_majoranaEvenNet (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
   · let I₀ : ProperArc := .positiveHalfLine
     refine (dense_evenAlgebra_vacuum hc hj (dense_span_majoranaSpace I₀) hbΩ).mono
       (Set.image_mono fun a ha ↦ Set.subset_centralizer_centralizer (Set.mem_iUnion.mpr ⟨I₀, ha⟩))
+  · obtain ⟨g, hg, hgθ⟩ := mobiusRot_matrix θ
+    have hrg : r = u g := (ell2Basis ℕ).ext_clm fun n ↦ by
+      rw [ell2Basis_apply, hr, hrot θ g hgθ n]
+    exact (congrArg (fun V : unitary (H →L[ℂ] H) ↦ j ((V : H →L[ℂ] H) x)) (hg ▸ hU g)).trans
+      (hWj g T hT (hrg ▸ hTc) x)
 
 end CftAnyons
