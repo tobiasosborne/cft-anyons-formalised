@@ -22,7 +22,7 @@ public import CftAnyons.Defs.TraceNorm
 public import CftAnyons.Defs.UnitSite
 import CftAnyons.ForMathlib.ExponentialShift
 import CftAnyons.ForMathlib.IsometryCompression
-import CftAnyons.ForMathlib.PartialIsometry
+import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.Results.Carrier.NeutralRingHeat
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
