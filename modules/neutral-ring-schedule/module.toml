@@ -1,0 +1,123 @@
+id = "neutral-ring-schedule"
+title = "Block lengths and unit copies for the neutral rings of a finite spin tower"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.NeutralRingSchedule"
+prover = ""
+reviewer = ""
+notes = '''L41 §1, group 1 of the proposal modules/neutral-ring-heat/proposal.md, with the counts of the review §1 (O(N³) copies per
+block, 2^⌊m/a⌋ copies in Y^{⊗m}). The stage data of L41: n = n_k coarse cells, R = R_k blocks per cell, N = nR blocks, m = m_k
+sites per block. A decorated letter is a clock letter with a payload; the Lean type is the sigma type, no new name.
+Differences from the source.
+(1) The schedule does not mention the tower. It takes sequences n_k ≥ 2 and d_k and an arbitrary real sequence c_k with the demand
+c_k < N_k. For a finite spin tower take c_k = max(‖K_k‖, c_k) (rulings 8 of briefs/l94.md: N > ‖K_k‖ of L41 and N > c_k of L57);
+other demands of the assembly enter the same way. N_k ≥ 2n_k is R_k ≥ 2, and N_k ≥ (dim S_k)^{n_k} is kept.
+(2) The block length is a multiple of the exponent a of the site, so no vacancy padding is needed. m_k ≤ L(1 + log N_k) with L > 0
+depending on the site only up to the choice made by the existential; it does not depend on k.
+(3) 2 m_{k+1} R_{k+1} > m_k R_k is the condition of L41 §1 for the retained sites (W18), R_k | R_{k+1}.
+(4) The bound 4N³ on the letters: six letters with one register, the letter P, N − 2 letters D, and N − 1 collecting letters G with
+at most R d^n ≤ N² sparse prefixes each (sparse-prefixes.card_prefix). d = 0 is allowed.
+(5) words and flatten are the two facts about unit copies the later modules quote: words of orthonormal copies are orthonormal
+copies in the power of blocks, and regrouping a word of words gives the concatenated word.'''
+
+[[input]]
+kind = "module"
+name = "card_prefix"
+ref = "sparse-prefixes.card_prefix"
+type = '''a sparse prefix of length k ≤ nR: at most R·|V|^n of them, and at most (nR)² if |V|^n ≤ nR'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload-length"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[output]]
+name = "reassociate"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] [DaggerMonoidal C] (Y : C) (m N : ℕ) :
+    (blockPowerIso Y m N).IsUnitary'''
+statement = '''In a dagger monoidal category (\dref{dagger-monoidal}) the regrouping $g_{m,N}\colon(Y^{\otimes m})^{\otimes N}\to Y^{\otimes Nm}$ (\dref{block-power-iso}) is unitary for every object $Y$ and all $m,N\in\NN$.'''
+lean = "CategoryTheory.blockPowerIso_isUnitary"
+
+[[output]]
+name = "words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+statement = '''Let $\cat C$ be a unitary fusion category and $(b_i)_{i\in I}$ a family of orthonormal copies of the unit in an object $X$ (\dref{unit-copies}). For every $M$ the words $b_w$, $w\in I^M$ (\dref{unit-word}), are orthonormal copies of the unit in $X^{\otimes M}$.'''
+lean = "CategoryTheory.IsUnitCopies.unitWord"
+
+[[output]]
+name = "flatten"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {Y : C} {ι : Type*}
+    (b : ι → (𝟙_ C ⟶ Y)) (m N : ℕ) (w : Fin N → Fin m → ι) :
+    unitWord (unitWord b m) N w ≫ (blockPowerIso Y m N).hom =
+      unitWord b (N * m) (fun i ↦ w i.divNat i.modNat)'''
+statement = '''Let $(b_i)_{i\in I}$ be morphisms $\funit\to Y$ in a monoidal category and $w=(w_0,\dots,w_{N-1})$ with $w_j\in I^m$. Then $g_{m,N}\,(b_\bullet)_{w}=b_{w_0w_1\cdots w_{N-1}}$: the regrouping of the word whose letters are the words $b_{w_j}\colon\funit\to Y^{\otimes m}$ is the word of the concatenation, whose letter at the site $i<Nm$ is the letter $i\bmod m$ of $w_{\lfloor i/m\rfloor}$.'''
+lean = "CategoryTheory.unitWord_unitWord_comp_blockPowerIso"
+
+[[output]]
+name = "letters"
+type = '''{n R : ℕ} {V : Type*} [Fintype V] (hn : 2 ≤ n) (hR : 2 ≤ R)
+    (hV : Fintype.card V ^ n ≤ n * R) :
+    Fintype.card (Σ a : ClockLetter Unit (n * R), UnitChart.Payload n R V a) ≤
+      4 * (n * R) ^ 3'''
+statement = '''Let $n,R\ge2$, $N=nR$ and let $V$ be a finite set with $\abs{V}^n\le N$. The clock letters of length $N$ with one label, each taken with its payloads over $V$ (\dref{clock-letter}, \dref{sparse-clock-payload}), are at most $4N^3$ in number.'''
+lean = "CftAnyons.card_sigma_payload_le"
+
+[[output]]
+name = "schedule"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : UnitSite C)
+    (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+    ∃ (R m : ℕ → ℕ) (L : ℝ), 0 < L ∧
+      (∀ k, 2 ≤ R k ∧ d k ^ n k ≤ n k * R k ∧ c k < (n k * R k : ℕ) ∧
+        0 < m k ∧ (m k : ℝ) ≤ L * (1 + Real.log (n k * R k : ℕ)) ∧
+        R k ∣ R (k + 1) ∧ m k * R k < 2 * m (k + 1) * R (k + 1)) ∧
+      ∀ k, ∃ b : (Σ a : ClockLetter Unit (n k * R k), UnitChart.Payload (n k) (R k) (Fin (d k)) a) →
+        (𝟙_ C ⟶ tensorPow s.obj.1 (m k)), IsUnitCopies b'''
+statement = '''Let $Y$ be the object of a unit site (\dref{unit-site}) in a unitary fusion category, $n_k\ge2$ and $d_k$ natural numbers and $c_k$ real numbers, $k\in\NN$. There are natural numbers $R_k,m_k$ and a real $L>0$ such that for every $k$, with $N_k=n_kR_k$: $R_k\ge2$, $d_k^{n_k}\le N_k$, $c_k<N_k$, $0<m_k\le L(1+\log N_k)$, $R_k$ divides $R_{k+1}$, $m_kR_k<2m_{k+1}R_{k+1}$, and $Y^{\otimes m_k}$ has a family of orthonormal copies of the unit (\dref{unit-copies}) indexed by the clock letters of length $N_k$ with their payloads over a set of $d_k$ elements.'''
+lean = "CategoryTheory.Center.UnitSite.exists_schedule"
