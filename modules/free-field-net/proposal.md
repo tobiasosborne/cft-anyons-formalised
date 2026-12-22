@@ -3,7 +3,15 @@
 Design only. No module is opened, no database entry is written, nothing is to be built before the advisor's ruling.
 Author: Claude Opus 5.6 (design worker of the tranche *examples*), 2026-12-22.
 
-Marks: **[paper]** proved in this note, unreviewed. **[lean]** proved in Lean in a scratch file. **[num]** computed. **[lit]** read at the source, with
+**State after the review and the rulings (evening of 2026-12-22).** Independent review: `audits/2026-12-22-ultralocal-net.md`, all claims true on paper, no blocker, no major.
+- `spatial` has left the star altogether: the split and the local implementers do its work (module `pasted-criterion`, another route than §4). So §4, step 0 and step 3 of §7,
+  §8 and `ReferenceVacuumCopyFamilies.lean` are superseded and kept as a record. Where this note says "the star", it means the star with `spatial`.
+- The construction is approved. The modules are `exponential-vectors`, `exponential-algebra-rules`, `arc-projection-rules`, `ultralocal-net-exists`, `rotation-heat`, `type-one-rigidity`
+  (first part) and `normal-representation-isometry` (§2.4 step 2). The definitions are public, in `db/definitions/examples.toml`: §3.2 was wrong that no database entry is needed.
+  The interfaces, not `FreeFieldNet.lean`, have the statements that count.
+- The example shows that the hypotheses are consistent on an infinite-dimensional space, with commuting local degrees of freedom. It has no covariance with positive rotation energy. It is not a conformal field theory.
+
+Marks: **[paper]** proved in this note, read by the reviewer. **[lean]** proved in Lean in a scratch file. **[num]** computed. **[lit]** read at the source, with
 locator. **[memory]** from memory, not checked. **[guess]** an estimate.
 
 Drafts. The two Lean files are also in this directory; `scratch/` is ignored by git.
@@ -51,7 +59,7 @@ These operators generate `𝓑(P)`, since the `e(f)` are total in `H_P`. From (1
 |---|---|
 | isotony, locality | for `PQ = 0` the operators (1) of `P` and `Q` commute; for `P ≤ Q` therefore `𝓑(P) ⊆ 𝓑(1-Q)' = 𝓑(Q)` |
 | `IsHaagDual` | `I` and `I.compl` leave out two points, so `P_{I.compl} = 1 - P_I`. No orientation or case of ∞ enters |
-| `IsStronglyAdditive` | `P_I = P_{I₁} + P_{I₂}` (a point is null, also ∞) and (2) |
+| `IsStronglyAdditive` | `P_I = P_{I₁} + (1-P_{I₁})P_{I₂}` (a point is null, also ∞), (2) and monotonicity |
 | `IsInnerContinuous` | arcs `J_n` increasing to `I`: `P_{J_n} → P_I` strongly, and `θ_{J_n}(P_{J_n}f, P_{J_n}g) → θ_I(f,g)` strongly on exponential vectors, with bounded norms |
 | `IsIrreducible` | a commutant element lies in `A(I) ∩ A(I)'`, the centre of a type I factor |
 | non-commutative | `K_I` is infinite-dimensional, so `A(I) ≅ B(H_I)` with `dim H_I = ∞` |
@@ -75,7 +83,7 @@ Then `⟨e k, U_{h(s)} e f⟩ = exp⟨k, u_{h(s)}f⟩` is continuous, and by den
   The commutant of the identity representation is `A(I)' ≠ ℂ`. So no unitary `V` exists, for any arc.
 - `Ω = Ω_I ⊗ Ω_{I'}`. `A(I)Ω = H_I ⊗ Ω_{I'}` is not dense, and `(1-|Ω_I⟩⟨Ω_I|) ⊗ 1` kills `Ω`. So `HasCyclicSeparatingVacuum` fails for every arc.
 - No positive-energy Möbius covariance with an invariant vector that is cyclic for the global algebra, **for any choice of vector**. The algebras of an irreducible net of that kind are of type III₁ or trivial
-  [lit: Guido–Longo, arXiv:funct-an/9505059, Prop. 1.2 (i),(ii),(iv), pp. 5–6; for `Ω` also Prop. 1.1(a), p. 5]. So the net gives no `LocalMobiusNet`. It is Möbius covariant by `Γ(u_g)`, but the rotation energy has both signs.
+  [lit: Guido–Longo, arXiv:hep-th/9505059, Prop. 1.2 (i),(ii),(iv), pp. 5–6; for `Ω` also Prop. 1.1(a), p. 5]. So the net gives no `LocalMobiusNet`. It is Möbius covariant by `Γ(u_g)`, but the rotation energy has both signs.
 
 ### 2.4 Claim (c): true, and general [paper]
 
@@ -246,10 +254,10 @@ Second, `NetDynamics` alone excludes no rotation covariant net on a separable sp
 | present `spatial` | ultralocal net: fails alone | [paper] |
 | weaker `spatial` | none: it follows from `haag`, `additive`, `split`, `dynamics` | [paper], §4.3 |
 | `haag` | `A(I) = ℂ` on an infinite-dimensional separable space: fails alone | [paper] |
-| `additive` | even part of the ultralocal net on the even Fock space, `A(I)` = operators of `B(H_I)` that commute with the parity. `haag`, `split`, `rotation`, `dynamics`, `implementers`, `tomita`, weaker `spatial` hold. For `I∖{p} = I₁ ∪ I₂` the parity of `I₁` commutes with `A(I₁)` and `A(I₂)`, but not with `A(I)` | [paper]. The present `spatial` fails too, `rigid` not checked |
-| `split` | constant diagonal net on `ℂ²`: `split` fails, but both forms of `spatial` fail with it. An example with `split` alone: a type III ultralocal algebra together with its commutant displaced by a fixed angle | the second [memory] for the types, `implementers` probably fail |
+| `additive` | even part of the ultralocal net on the even Fock space, `A(I)` = operators of `B(H_I)` that commute with the parity. `haag`, `split`, `rotation`, `dynamics`, `implementers`, `tomita`, weaker `spatial` hold. For `I∖{p} = I₁ ∪ I₂` the parity of `I₁` commutes with `A(I₁)` and `A(I₂)`, but not with `A(I)` | [paper]. `rigid` holds too (argument of the reviewer, C4, not read by anybody else), so `additive` fails alone |
+| `split` | constant diagonal net on `ℂ²`: fails alone in the star without `spatial`. The net is reducible; for irreducible nets this is open | reviewer, C3: `haag`, `additive`, `rotation`, `implementers`, `rigid` in Lean (scratch), `dynamics` [paper] |
 | `rigid` | `U(1)`-current net, §6.2: fails alone if its other fields hold | [lit] and [paper] |
-| `dynamics` | none on a separable space with `rotation` | [paper] |
+| `dynamics` | none on a separable space with `rotation`; on a non-separable one it fails alone, so its content for `(A, R)` is that `H` is separable | [paper], reviewer C5 |
 | `tomita` | none, a general theorem | |
 | `implementers` | open | |
 
@@ -321,5 +329,5 @@ Step 0 changes a verified interface (`reference-vacuum-copy`), an accepted one (
 
 ## 9. Open points and defects found
 
-- §2.3 to §2.5, §4.2 and §4.3 have had no independent review.
-- Not decided: independence of `implementers`; `rigid` for the even ultralocal net; the types in the displaced example of §5.3.
+- §2 to §5.3 were read by an independent reviewer. §6 was read only in the argument of §6.2, the estimates not at all.
+- Not decided: independence of `implementers`; independence of `split` among irreducible nets.
