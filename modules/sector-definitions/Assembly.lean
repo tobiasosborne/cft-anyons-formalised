@@ -1,13 +1,14 @@
-import Clauses
+import CftAnyons.Defs.SectorClauses
+import CftAnyons.Results.Fusion.ChargedLetters
 import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
 import CftAnyons.Results.Nets.ExteriorExample
 import CftAnyons.Results.Nets.SectorExamples
 import CftAnyons.Results.Nets.SectorTowerExists
 
 /-! Draft of D3 and D13 of `briefs/l68.md`: the main theorem for a finite list of sectors, to which the
-vacuum is added. It replaces `MainTheorem` in `MainTheorem.lean`. Statement only, not library code; it
-elaborates against `Hamiltonian.lean`, `Model.lean`, `Clauses.lean` in this folder
-(`modules/sector-definitions/elaborate.sh Assembly`). -/
+vacuum is added. It replaces `MainTheorem` in `MainTheorem.lean`. Statement only, not library code. It
+imports the library alone: in `lean/`, `scripts/lake.sh env lean ../modules/sector-definitions/Assembly.lean`.
+The first definitions are those of Defs/SectorData, which is on its way to main. -/
 
 open ContinuousLinearMap
 
@@ -71,11 +72,6 @@ end CftAnyons
 namespace CategoryTheory.Center
 
 open CategoryTheory MonoidalCategory ExactPairing CftAnyons
-
-/-- D11, copy of the library declaration in Defs/GeneratingSite, which cannot be imported beside the
-copies in `Hamiltonian.lean`. -/
-def IsGeneratingSite {C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] (Y : C) :
-    Prop := ∀ Z : C, ∃ (m : ℕ) (v : Z ⟶ tensorPow Y m), v ≫ DaggerCategory.dagger v = 𝟙 Z
 
 /-- D13, the clauses of the main theorem for one net with a finite list `S` of sectors at punctures `ζ`,
 on the site `Y` with the dual `Y'`: the vacuum is added to the list at the unit puncture, and if all
@@ -146,11 +142,9 @@ theorem SectorTheorem.chiral {C : Type u} [Category.{v} C] [Preadditive C] [Line
   exact ⟨D', P, hP, hD, fun A X₀ hA ι _ S ζ hS _ ↦ h hA.isRationalVacuumNet S ζ hS⟩
 
 /-- The hypothesis on the site is no restriction on `𝒞`: every unitary fusion category has a unit site,
-of power one, whose object is a generating site, and on it all of this holds. The hypothesis `hsite` is
-the verified theorem `exists_generating_unitSite` (`charged-letters`). -/
+of power one, whose object is a generating site, and on it all of this holds. -/
 theorem SectorTheorem.exists_site {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (h : SectorTheorem.{w} C)
-    (hsite : ∃ s : UnitSite C, s.power = 1 ∧ IsGeneratingSite s.obj.1) :
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (h : SectorTheorem.{w} C) :
     ∃ (u : UnitSite C) (D' : (Center.isUnitary C).FullSubcategory)
       (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard C _ _ _ _ _ P),
       u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
@@ -159,7 +153,7 @@ theorem SectorTheorem.exists_site {C : Type u} [Category.{v} C] [Preadditive C] 
         IsRationalVacuumNet A Rot X₀ → ∀ {ι : Type} [Fintype ι] (S : ι → SectorData H)
         (ζ : ι → Puncture C), (∀ s, (S s).IsSectorOf A Rot) →
           SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X₀ S ζ := by
-  obtain ⟨u, h1, hu⟩ := hsite
+  obtain ⟨u, h1, hu⟩ := exists_generating_unitSite (C := C)
   obtain ⟨D', P, hP, hD, h⟩ := h u hu
   exact ⟨u, D', P, hP, h1, hu, hD, h⟩
 

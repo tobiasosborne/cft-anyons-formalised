@@ -6,8 +6,8 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.LocalTower
-public import CftAnyons.ForMathlib.CompressionClosed
-public import CftAnyons.ForMathlib.WotCompactBall
+import CftAnyons.ForMathlib.CompressionReducing
+import CftAnyons.ForMathlib.WeakCoefficientLimit
 
 /-! # Locality and compression of eventual support algebras -/
 
@@ -17,41 +17,6 @@ open ContinuousLinearMap Filter Topology
 open scoped InnerProduct InnerProductSpace
 
 namespace CftAnyons
-
-private theorem exists_wot_limit {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
-    [CompleteSpace G] (M : VonNeumannAlgebra G) (X : ℕ → G →L[ℂ] G) (C : ℝ)
-    (hC : ∀ k, ‖X k‖ ≤ C) (hM : ∀ᶠ k in atTop, X k ∈ M) :
-    ∃ (F : Ultrafilter ℕ) (Y : G →L[ℂ] G), (F : Filter ℕ) ≤ atTop ∧ Y ∈ M ∧
-      Tendsto (fun k ↦ ContinuousLinearMapWOT.ofCLM (X k)) F
-        (𝓝 (ContinuousLinearMapWOT.ofCLM Y)) := by
-  let F := Ultrafilter.of (atTop : Filter ℕ)
-  let W := fun k ↦ ContinuousLinearMapWOT.ofCLM (X k)
-  let S := ContinuousLinearMapWOT.ofCLM '' (M.commutant : Set (G →L[ℂ] G))
-  let B := ContinuousLinearMapWOT.equiv.symm '' Metric.closedBall (0 : G →L[ℂ] G) C
-  have hF : (F : Filter ℕ) ≤ atTop := Ultrafilter.of_le _
-  have hcompact : IsCompact (B ∩ S.centralizer) :=
-    (ContinuousLinearMapWOT.isCompact_equiv_symm_closedBall C).inter_right
-      (Set.isClosed_centralizer S)
-  have hmem (Y : G →L[ℂ] G) :
-      ContinuousLinearMapWOT.ofCLM Y ∈ S.centralizer ↔ Y ∈ M := by
-    rw [← SetLike.mem_coe, ← M.centralizer_centralizer, ← VonNeumannAlgebra.coe_commutant]
-    constructor
-    · intro h Z hZ
-      exact ContinuousLinearMapWOT.equiv.symm.injective (h _ ⟨Z, hZ, rfl⟩)
-    · rintro h _ ⟨Z, hZ, rfl⟩
-      exact congrArg ContinuousLinearMapWOT.ofCLM (h Z hZ)
-  obtain ⟨Y, hY, hlim⟩ := hcompact.ultrafilter_le_nhds' (F.map W) <| hF <| hM.mono
-    fun k hk ↦ ⟨⟨X k, mem_closedBall_zero_iff.mpr (hC k), rfl⟩, (hmem _).mpr hk⟩
-  refine ⟨F, ContinuousLinearMapWOT.toCLM Y, hF, (hmem _).mp hY.2, ?_⟩
-  exact hlim
-
-private theorem apply_eq_of_wot_limit {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
-    [CompleteSpace G] {F : Filter ℕ} [NeBot F] {X : ℕ → G →WOT[ℂ] G} {Y : G →WOT[ℂ] G}
-    (hY : Tendsto X F (𝓝 Y)) {v w : G} (hw : Tendsto (fun k ↦ X k v) F (𝓝 w)) :
-    Y v = w := by
-  refine ext_inner_left ℂ fun u ↦ tendsto_nhds_unique
-    (ContinuousLinearMapWOT.tendsto_iff_forall_inner_apply_tendsto.mp hY v u) ?_
-  exact (continuous_const.inner continuous_id).continuousAt.tendsto.comp hw
 
 namespace StageTower.Observables.Local
 
@@ -112,13 +77,10 @@ private theorem tendsto_replica_apply (x : ∀ k, O.𝔄 k) (a : 𝓗 →L[ℂ] 
     (h₁.add h₂).add (hJ (a ξ))
 
 local notation "V" => J.toContinuousLinearMap
-local notation "P" => (V ∘L V†)
-local notation "C" => (fun X ↦ V† ∘L X ∘L V)
-
-private theorem inner_mem_compression (hrep : L.Represents A)
+private theorem exists_lift_of_compactlyInside (hrep : L.Represents A)
     {I₀ I : ProperArc} (hI : I₀.CompactlyInside I) {a : 𝓗 →L[ℂ] 𝓗}
     (ha : a ∈ A.algebras I₀) :
-    a ∈ C '' ((L.eventualSupport σ I : Set (G →L[ℂ] G)) ∩ Set.centralizer {P}) := by
+    ∃ Z ∈ L.eventualSupport σ I, Z ∘L V = V ∘L a ∧ Z† ∘L V = V ∘L a† := by
   obtain ⟨U, hI₀U, hUI⟩ := ProperArc.exists_compactlyInside_between hI
   obtain ⟨Iplus, hI₀plus, hplusU⟩ := ProperArc.exists_compactlyInside_between hI₀U
   obtain ⟨x, r, hx, hr, hlim, hlimStar⟩ := hrep hI₀plus a ha
@@ -129,89 +91,61 @@ private theorem inner_mem_compression (hrep : L.Represents A)
     rw [← SetLike.mem_coe, L.coe_eventualSupport]
     exact Set.subset_centralizer_centralizer
       ⟨k, x k, U, hUI, (eventually_ge_atTop k).mono fun l hkl h ↦ hcarry l h (x k) hk, rfl⟩
-  obtain ⟨F, Y, hF, hY, hYlim⟩ := exists_wot_limit _ _ r hnorm hmem
-  have hYJ : Y ∘L V = V ∘L a := by
-    ext ξ
-    exact apply_eq_of_wot_limit hYlim
+  have hF : ((Ultrafilter.of atTop : Ultrafilter ℕ) : Filter ℕ) ≤ atTop := Ultrafilter.of_le _
+  obtain ⟨Y, hY, hYlim⟩ := (L.eventualSupport σ I).exists_tendsto_inner_of_norm_le
+    (.of atTop) hnorm (hF hmem)
+  refine ⟨Y, hY, ?_, ?_⟩
+  · ext ξ
+    exact apply_eq_of_tendsto_inner hYlim
       ((tendsto_replica_apply j J hJ σ hσ x a r hnorm hlim ξ).mono_left hF)
-  have hYJStar : Y† ∘L V = V ∘L a† := by
-    have hnormStar (k : ℕ) : ‖σ k (star (x k))‖ ≤ r := by
+  · have hnormStar (k : ℕ) : ‖σ k (star (x k))‖ ≤ r := by
       simpa only [map_star, norm_star] using hnorm k
     have hstarLim := tendsto_replica_apply j J hJ σ hσ
       (fun k ↦ star (x k)) (a†) r hnormStar hlimStar
     ext ξ
-    refine apply_eq_of_wot_limit hYlim.star ?_
-    change Tendsto (fun k ↦ star (σ k (x k)) (J ξ)) F (𝓝 (J ((a†) ξ)))
-    simpa only [map_star] using (hstarLim ξ).mono_left hF
-  have hJY : V† ∘L Y = a ∘L V† := by
-    simpa only [adjoint_comp, adjoint_adjoint] using congrArg adjoint hYJStar
-  refine ⟨Y, ⟨hY, ?_⟩, ?_⟩
-  · intro Z hZ
-    rw [Set.mem_singleton_iff.mp hZ]
-    change (V ∘L V†) ∘L Y = Y ∘L (V ∘L V†)
-    rw [comp_assoc, hJY, ← comp_assoc, ← comp_assoc, hYJ]
-  · change V† ∘L (Y ∘L V) = a
-    rw [hYJ, ← comp_assoc, J.adjoint_comp_self, one_def, id_comp]
+    have h := (hstarLim ξ).mono_left hF
+    simp only [map_star] at h
+    exact apply_eq_of_tendsto_inner (tendsto_inner_star hYlim) h
 
-private theorem subset_compression_reducing (hinner : A.IsInnerContinuous) (hrep : L.Represents A)
-    (I : ProperArc) :
-    (A.algebras I : Set (𝓗 →L[ℂ] 𝓗)) ⊆
-      C '' ((L.eventualSupport σ I : Set (G →L[ℂ] G)) ∩ Set.centralizer {P}) := by
-  let M := L.eventualSupport σ I
-  let S := (M.commutant : Set (G →L[ℂ] G)) ∪ {P}
-  have hS : ∀ X ∈ S, star X ∈ S := by
-    intro X hX
-    rcases hX with hX | hX
-    · exact Or.inl (star_mem hX)
-    · obtain rfl := Set.mem_singleton_iff.mp hX
-      exact Or.inr (by simp [ContinuousLinearMap.star_eq_adjoint, adjoint_comp])
-  have hcomm : S.centralizer = (M : Set (G →L[ℂ] G)) ∩ Set.centralizer {P} := by
-    dsimp only [S]
-    rw [Set.centralizer_union, VonNeumannAlgebra.coe_commutant, M.centralizer_centralizer]
-  have hclosed := centralizer_centralizer_image_compression S hS J
-    (show P ∈ S from Or.inr rfl)
-  rw [hcomm] at hclosed
-  rw [hinner I, ← hclosed]
-  apply Set.centralizer_subset
-  apply Set.centralizer_subset
-  refine Set.iUnion₂_subset fun I₀ hI₀ a ha ↦ ?_
-  exact L.inner_mem_compression A j J hJ σ hσ hrep hI₀ ha
+private theorem exists_lift (hinner : A.IsInnerContinuous) (hrep : L.Represents A)
+    (I : ProperArc) {a : 𝓗 →L[ℂ] 𝓗} (ha : a ∈ A.algebras I) :
+    ∃ Z ∈ L.eventualSupport σ I, Z ∘L V = V ∘L a ∧ Z† ∘L V = V ∘L a† := by
+  obtain ⟨N, hN⟩ := (L.eventualSupport σ I).exists_mem_iff_exists_lift J
+  rw [← SetLike.mem_coe, hinner I] at ha
+  rw [← hN, ← SetLike.mem_coe, ← N.centralizer_centralizer]
+  refine Set.centralizer_subset (Set.centralizer_subset ?_) ha
+  exact Set.iUnion₂_subset fun I₀ hI₀ b hb ↦
+    (hN b).2 (L.exists_lift_of_compactlyInside A j J hJ σ hσ hrep hI₀ hb)
 
 private theorem compression_subset (hHaag : A.IsHaagDual) (hinner : A.IsInnerContinuous)
     (hrep : L.Represents A)
     (hσcarry : ∀ ⦃k l : ℕ⦄ (h : k ≤ l) (x : O.𝔄 k), σ l (O.carry h x) = σ k x)
     (I : ProperArc) :
-    C '' (L.eventualSupport σ I : Set (G →L[ℂ] G)) ⊆
+    (fun X ↦ V† ∘L X ∘L V) '' (L.eventualSupport σ I : Set (G →L[ℂ] G)) ⊆
       (A.algebras I : Set (𝓗 →L[ℂ] 𝓗)) := by
   rintro _ ⟨X, hX, rfl⟩
   have hdual := hHaag I.compl
   rw [ProperArc.compl_compl] at hdual
   rw [hdual, VonNeumannAlgebra.coe_commutant]
   intro b hb
-  obtain ⟨Y, ⟨hY, hP⟩, rfl⟩ :=
-    L.subset_compression_reducing A j J hJ σ hσ hinner hrep I.compl hb
-  have hV : V† ∘L V = 1 := J.adjoint_comp_self
-  have hPY : (V ∘L V†) ∘L Y = Y ∘L (V ∘L V†) := hP _ rfl
-  have hright : V ∘L (C Y) = Y ∘L V := by
-    calc
-      V ∘L (C Y) = ((V ∘L V†) ∘L Y) ∘L V := by simp only [comp_assoc]
-      _ = (Y ∘L P) ∘L V := by rw [hPY]
-      _ = Y ∘L V ∘L (V† ∘L V) := by simp only [comp_assoc]
-      _ = Y ∘L V := by rw [hV, one_def, comp_id]
-  have hleft : (C Y) ∘L V† = V† ∘L Y := by
-    calc
-      (C Y) ∘L V† = V† ∘L (Y ∘L P) := by simp only [comp_assoc]
-      _ = V† ∘L (P ∘L Y) := by rw [hPY]
-      _ = (V† ∘L V) ∘L V† ∘L Y := by simp only [comp_assoc]
-      _ = V† ∘L Y := by rw [hV, one_def, id_comp]
+  obtain ⟨Y, hY, hYV, hYV'⟩ := L.exists_lift A j J hJ σ hσ hinner hrep I.compl hb
+  have hleft : b ∘L V† = V† ∘L Y := by
+    simpa only [adjoint_comp, adjoint_adjoint] using (congrArg adjoint hYV').symm
   have hXY : X ∘L Y = Y ∘L X := L.commute_eventualSupport σ hσcarry I.disjoint_compl X hX Y hY
-  change (C Y) ∘L (C X) = (C X) ∘L (C Y)
+  change b ∘L V† ∘L X ∘L V = (V† ∘L X ∘L V) ∘L b
   calc
-    (C Y) ∘L (C X) = (C Y ∘L V†) ∘L X ∘L V := by simp only [comp_assoc]
-    _ = V† ∘L (Y ∘L X) ∘L V := by rw [hleft]; simp only [comp_assoc]
-    _ = V† ∘L (X ∘L Y) ∘L V := by rw [hXY]
-    _ = V† ∘L X ∘L (V ∘L C Y) := by rw [hright]; simp only [comp_assoc]
-    _ = (C X) ∘L (C Y) := by simp only [comp_assoc]
+    b ∘L V† ∘L X ∘L V = V† ∘L (Y ∘L X) ∘L V := by
+      rw [← comp_assoc, hleft]; simp only [comp_assoc]
+    _ = V† ∘L X ∘L Y ∘L V := by rw [← hXY, comp_assoc]
+    _ = (V† ∘L X ∘L V) ∘L b := by rw [hYV]; simp only [comp_assoc]
+
+private theorem subset_compression_reducing (hinner : A.IsInnerContinuous) (hrep : L.Represents A)
+    (I : ProperArc) :
+    (A.algebras I : Set (𝓗 →L[ℂ] 𝓗)) ⊆ (fun X ↦ V† ∘L X ∘L V) ''
+      ((L.eventualSupport σ I : Set (G →L[ℂ] G)) ∩ Set.centralizer {V ∘L V†}) := fun a ha ↦ by
+  obtain ⟨Z, hZ, h⟩ := L.exists_lift A j J hJ σ hσ hinner hrep I ha
+  obtain ⟨hc, hZa⟩ := J.commute_range_and_compression_eq_iff.2 h
+  exact ⟨Z, ⟨hZ, by rintro _ rfl; exact hc⟩, hZa⟩
 
 end
 
