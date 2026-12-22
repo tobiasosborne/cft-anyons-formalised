@@ -83,6 +83,7 @@ import CftAnyons.Defs.LocalTower
 import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
@@ -363,6 +364,7 @@ import CftAnyons.Results.Fusion.InverseTwistScalar
 import CftAnyons.Results.Fusion.LatticeAnnulus
 import CftAnyons.Results.Fusion.LayeredHeat
 import CftAnyons.Results.Fusion.LieProduct
+import CftAnyons.Results.Fusion.MarkWave
 import CftAnyons.Results.Fusion.NaturalArcAlgebra
 import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
