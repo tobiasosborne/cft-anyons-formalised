@@ -230,7 +230,8 @@ private theorem group_edges (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src �
   simp [groupVector, moveOf_target hm, moveOf_source hm]
 
 omit [Fintype Q] [DecidableEq Q] in
-private theorem hop_inner_bound (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1)
+/-- A hop with a phase and a contraction costs at most the squared norms at its two ends. -/
+theorem hop_inner_bound (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1)
     (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
     (x : PiLp 2 F) (e : HopEdge Q n) :
     -2 * RCLike.re ⟪x e.tgt, p e.1.2.2 • h e (x e.src)⟫_ℂ ≤ ‖x e.tgt‖ ^ 2 + ‖x e.src‖ ^ 2 := by
@@ -310,6 +311,24 @@ theorem le_markHopping_of_ne_one
   · rw [hoppingDiagonal, sub_mul, sub_right_comm, ← one_div]
     exact hBound.2 hk
 
+/-- On mark count one, the hopping form is twice the squared norm minus twice the sum over the hop
+edges. -/
+theorem re_inner_markHopping_of_one
+    {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+    (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) :
+    RCLike.re ⟪x, markHopping p h x⟫_ℂ = 2 * ‖x‖ ^ 2 -
+      2 * ∑ e : HopEdge Q n, RCLike.re ⟪x e.tgt, p e.1.2.2 • h e (x e.src)⟫_ℂ := by
+  rw [hopping_form, PiLp.norm_sq_eq_of_L2]
+  congr 1
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro w _
+  by_cases hw : x w = 0
+  · simp [hw]
+  · simp [hx w hw, hoppingDiagonal]
+
 /-- On mark count one, the hopping form is at most four times the squared norm.
 `module: selector-hopping.one_mark` -/
 theorem markHopping_le_of_one
@@ -321,14 +340,7 @@ theorem markHopping_le_of_one
     (hh : ∀ e, ‖h e‖ ≤ 1) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) :
     RCLike.re ⟪x, markHopping p h x⟫_ℂ ≤ 4 * ‖x‖ ^ 2 := by
   classical
-  rw [hopping_form]
-  have hdiag : (∑ w, hoppingDiagonal n (markCount w) * ‖x w‖ ^ 2) = 2 * ‖x‖ ^ 2 := by
-    rw [PiLp.norm_sq_eq_of_L2, Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro w _
-    by_cases hw : x w = 0
-    · simp [hw]
-    · simp [hx w hw, hoppingDiagonal]
+  rw [re_inner_markHopping_of_one p h x hx]
   let s := Finset.univ.filter fun e : HopEdge Q n ↦ markCount e.src = 1
   have hfilter :
       (∑ e ∈ s, RCLike.re ⟪x e.tgt, p e.1.2.2 • h e (x e.src)⟫_ℂ) =
@@ -342,10 +354,38 @@ theorem markHopping_le_of_one
     fun e he _ _ hsrc ↦ hopSrc_inj_one (Finset.mem_filter.mp he).2 hsrc
   have ht : Set.InjOn HopEdge.tgt (s : Set (HopEdge Q n)) :=
     fun e he _ _ htgt ↦ hopTgt_inj_one (Finset.mem_filter.mp he).2 htgt
-  rw [hdiag, ← hfilter, sub_eq_add_neg, ← neg_mul, Finset.mul_sum]
+  rw [← hfilter, sub_eq_add_neg, ← neg_mul, Finset.mul_sum]
   have hsum := Finset.sum_le_sum (s := s) fun e _ ↦ hop_inner_bound p hp h hh x e
   rw [Finset.sum_add_distrib] at hsum
   linarith only [hsum, PiLp.sum_sq_component_le s HopEdge.src hs x,
     PiLp.sum_sq_component_le s HopEdge.tgt ht x]
+
+/-- On mark count one, the hopping form is nonnegative. Changing the phases `p` into `-p` changes
+the sign of the hops, and the form for `-p` is at most `4 ‖x‖²`. -/
+theorem re_inner_markHopping_nonneg_of_one
+    {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)]
+    [∀ w, FiniteDimensional ℂ (F w)] [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+    (hh : ∀ e, ‖h e‖ ≤ 1) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) :
+    0 ≤ RCLike.re ⟪x, markHopping p h x⟫_ℂ := by
+  have h4 := markHopping_le_of_one (-p) (fun q ↦ by simp [hp]) h hh x hx
+  rw [re_inner_markHopping_of_one _ h x hx] at h4 ⊢
+  simp only [Pi.neg_apply, neg_smul, inner_neg_right, map_neg, Finset.sum_neg_distrib] at h4
+  linarith
+
+/-- Mark hopping is self-adjoint. -/
+theorem isSelfAdjoint_markHopping
+    {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) :
+    IsSelfAdjoint (markHopping p h) := by
+  have hd : IsSelfAdjoint (blockDiag (F := F) fun w ↦
+      ((2 * (markCount w : ℝ) - ((markCount w : ℝ) - 1) / (n : ℝ) ^ 2 : ℝ) : ℂ) • 1) :=
+    isSelfAdjoint_blockDiag fun w ↦
+      (isSelfAdjoint_iff.mpr (Complex.conj_ofReal _)).smul (IsSelfAdjoint.one _)
+  have hs := isSelfAdjoint_sum (R := PiLp 2 F →L[ℂ] PiLp 2 F) Finset.univ
+    fun (e : HopEdge Q n) _ ↦ IsSelfAdjoint.add_star_self (p e.1.2.2 • blockOp e.src e.tgt (h e))
+  exact hd.sub hs
 
 end CftAnyons.Selector

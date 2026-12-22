@@ -33,106 +33,8 @@ variable {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → Clock
   [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)]
   [∀ w, FiniteDimensional ℂ (F w)] [∀ w, CompleteSpace (F w)]
 
-/-- An operator that keeps every sector of a labelling of the summands keeps every union of such
-sectors. -/
-private theorem apply_ne_zero_of_label {W : Type*} [Finite W] {E : W → Type*}
-    [∀ w, NormedAddCommGroup (E w)] [∀ w, InnerProductSpace ℂ (E w)] {α : Type*}
-    (f : W → α) (T : PiLp 2 E →L[ℂ] PiLp 2 E)
-    (hT : ∀ a (x : PiLp 2 E), (∀ w, x w ≠ 0 → f w = a) → ∀ w, T x w ≠ 0 → f w = a)
-    (P : α → Prop) (x : PiLp 2 E) (hx : ∀ w, x w ≠ 0 → P (f w)) :
-    ∀ w, T x w ≠ 0 → P (f w) := by
-  classical
-  have := Fintype.ofFinite W
-  let r (a : α) : PiLp 2 E := WithLp.toLp 2 fun w ↦ if f w = a then x w else 0
-  have hr : x = ∑ a ∈ Finset.univ.image f, r a := by
-    ext w
-    rw [PiLp.sum_apply, Finset.sum_eq_single (f w) (fun a _ ha ↦ by simp [r, Ne.symm ha])
-      (by simp)]
-    simp [r]
-  intro w hw
-  rw [hr, map_sum, PiLp.sum_apply] at hw
-  obtain ⟨a, -, ha⟩ := Finset.exists_ne_zero_of_sum_ne_zero hw
-  have hfa := hT a (r a) (fun w' h ↦ by by_contra hne; simp [r, hne] at h) w ha
-  obtain ⟨w', hw'⟩ : ∃ w', r a w' ≠ 0 := by
-    by_contra h
-    simp only [not_exists, not_not] at h
-    exact ha (by rw [show r a = 0 from PiLp.ext h, map_zero]; rfl)
-  have hfw' : f w' = a := by by_contra hne; simp [r, hne] at hw'
-  have hxw' : x w' ≠ 0 := by simpa [r, hfw'] using hw'
-  rw [hfa, ← hfw']
-  exact hx w' hxw'
-
-omit [Fintype Q] [DecidableEq Q] [∀ w, FiniteDimensional ℂ (F w)] [∀ w, CompleteSpace (F w)] in
-/-- The vectors supported on words whose mark counts satisfy `P` form a subspace. -/
-theorem exists_markSector (P : ℕ → Prop) :
-    ∃ V : Submodule ℂ (PiLp 2 F), ∀ x, x ∈ V ↔ ∀ w, x w ≠ 0 → P (markCount w) :=
-  ⟨{ carrier := {x | ∀ w, x w ≠ 0 → P (markCount w)}
-     add_mem' := fun {x y} hx hy w h ↦ by
-       by_cases hxw : x w = 0
-       · exact hy w (by simpa [hxw] using h)
-       · exact hx w hxw
-     zero_mem' := fun w h ↦ absurd rfl h
-     smul_mem' := fun c x hx w h ↦ hx w fun h' ↦ h (by simp [h']) }, fun _ ↦ Iff.rfl⟩
-
 variable {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)]
   [∀ e, InnerProductSpace ℂ (M e)] [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
-
-omit [DecidableEq Q] in
-/-- The clock selector keeps every sector of prescribed mark counts. -/
-theorem clockSelector_apply_ne_zero (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e)
-    (β : ∀ e, F e.tgt →L[ℂ] M e) (P : ℕ → Prop) (x : PiLp 2 F)
-    (hx : ∀ w, x w ≠ 0 → P (markCount w)) :
-    ∀ w, clockSelector δ α β x w ≠ 0 → P (markCount w) := by
-  classical
-  let f (w : Fin n → ClockLetter Q n) : Finset (Fin n) := Finset.univ.filter fun t ↦ (w t).IsMark
-  have hf (w : Fin n → ClockLetter Q n) : markCount w = (f w).card := by
-    rw [markCount, Nat.card_eq_fintype_card, Fintype.card_subtype]
-  have hset (w : Fin n → ClockLetter Q n) (a : Finset (Fin n)) :
-      f w = a ↔ ∀ t, (w t).IsMark ↔ t ∈ (a : Set (Fin n)) := by
-    simp [f, Finset.ext_iff]
-  intro w hw
-  rw [hf]
-  refine apply_ne_zero_of_label f _ (fun a y hy w hw ↦ ?_) (fun a ↦ P a.card) x
-    (fun w hw ↦ by rw [← hf]; exact hx w hw) w hw
-  exact (hset w a).mpr <| clockSelector_preserves_marks δ α β (a : Set (Fin n)) y
-    (fun w' h ↦ (hset w' a).mp (hy w' h)) w hw
-
-omit [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
-  [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)] in
-/-- Mark hopping keeps every sector of prescribed mark counts. -/
-theorem markHopping_apply_ne_zero (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
-    (P : ℕ → Prop) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → P (markCount w)) :
-    ∀ w, markHopping p h x w ≠ 0 → P (markCount w) :=
-  apply_ne_zero_of_label markCount _ (fun k y hy ↦
-    markHopping_preserves_count (M := fun _ ↦ ℂ) 0 0 0 p h k y hy) P x hx
-
-/-- The selector assembly `A₁ C + A₂ (G - b) + blockDiag κ` keeps every sector of prescribed mark
-counts. -/
-theorem selector_apply_ne_zero (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e)
-    (β : ∀ e, F e.tgt →L[ℂ] M e) (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
-    (κ : ∀ w, F w →L[ℂ] F w) (A₁ A₂ b : ℝ) (P : ℕ → Prop) (x : PiLp 2 F)
-    (hx : ∀ w, x w ≠ 0 → P (markCount w)) :
-    ∀ w, (A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + blockDiag κ) x w ≠ 0 →
-      P (markCount w) := by
-  intro w hw
-  by_contra hP
-  have hC := not_imp_comm.mp (clockSelector_apply_ne_zero δ α β P x hx w) hP
-  have hG := not_imp_comm.mp (markHopping_apply_ne_zero p h P x hx w) hP
-  have hx' := not_imp_comm.mp (hx w) hP
-  apply hw
-  simp [hC, hG, hx']
-
-omit [∀ w, FiniteDimensional ℂ (F w)] in
-/-- Mark hopping is self-adjoint. -/
-theorem isSelfAdjoint_markHopping (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) :
-    IsSelfAdjoint (markHopping p h) := by
-  have hd : IsSelfAdjoint (blockDiag (F := F) fun w ↦
-      ((2 * (markCount w : ℝ) - ((markCount w : ℝ) - 1) / (n : ℝ) ^ 2 : ℝ) : ℂ) • 1) :=
-    isSelfAdjoint_blockDiag fun w ↦
-      (isSelfAdjoint_iff.mpr (Complex.conj_ofReal _)).smul (IsSelfAdjoint.one _)
-  have hs := isSelfAdjoint_sum (R := PiLp 2 F →L[ℂ] PiLp 2 F) Finset.univ
-    fun (e : HopEdge Q n) _ ↦ IsSelfAdjoint.add_star_self (p e.1.2.2 • blockOp e.src e.tgt (h e))
-  exact hd.sub hs
 
 /-- The selector assembly is self-adjoint. -/
 theorem isSelfAdjoint_selector (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e)
@@ -143,16 +45,6 @@ theorem isSelfAdjoint_selector (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e)
   exact (((IsSelfAdjoint.all A₁).smul hC).add ((IsSelfAdjoint.all A₂).smul
     ((isSelfAdjoint_markHopping p h).sub ((IsSelfAdjoint.all b).smul (IsSelfAdjoint.one _))))).add
     (isSelfAdjoint_blockDiag hκ)
-
-omit [DecidableEq Q] [∀ w, FiniteDimensional ℂ (F w)] [∀ w, CompleteSpace (F w)] in
-/-- The form of the selector assembly splits into the forms of its parts. -/
-private theorem re_inner_selector (C G B : PiLp 2 F →L[ℂ] PiLp 2 F) (A₁ A₂ b : ℝ) (x : PiLp 2 F) :
-    RCLike.re ⟪x, (A₁ • C + A₂ • (G - b • 1) + B) x⟫_ℂ =
-      A₁ * RCLike.re ⟪x, C x⟫_ℂ + A₂ * (RCLike.re ⟪x, G x⟫_ℂ - b * ‖x‖ ^ 2) +
-        RCLike.re ⟪x, B x⟫_ℂ := by
-  rw [add_apply, add_apply, inner_add_right, inner_add_right, map_add, map_add,
-    re_inner_real_smul_apply, re_inner_real_smul_apply, sub_apply, inner_sub_right, map_sub,
-    re_inner_real_smul_one_apply]
 
 /-- Off one mark the form of the selector assembly is at least `μ = A₂ (n⁻² - b) - ‖B‖`, so the
 assembly commutes with the projection onto the one-mark sector `V` and its form is at least `μ`
@@ -207,38 +99,6 @@ theorem commute_and_le_off_one (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e)
       nlinarith [(blockDiag κ).le_opNorm x, norm_nonneg x]
   nlinarith [mul_nonneg hA₁ hC, mul_le_mul_of_nonneg_left hG hA₂, neg_abs_le
     (RCLike.re ⟪x, blockDiag κ x⟫_ℂ)]
-
-/-- On one mark the form of mark hopping is nonnegative. Changing the phases `p` into `-p` changes
-the sign of the hops, and both hoppings have form at most `4` there by
-`module: selector-hopping.one_mark`, while their sum is `4`. -/
-theorem re_inner_markHopping_nonneg_of_one (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1)
-    (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1) (x : PiLp 2 F)
-    (hx : ∀ w, x w ≠ 0 → markCount w = 1) : 0 ≤ RCLike.re ⟪x, markHopping p h x⟫_ℂ := by
-  let D : PiLp 2 F →L[ℂ] PiLp 2 F := blockDiag fun w ↦
-    ((2 * (markCount w : ℝ) - ((markCount w : ℝ) - 1) / (n : ℝ) ^ 2 : ℝ) : ℂ) • 1
-  have hsum : markHopping p h + markHopping (-p) h = (2 : ℝ) • D := by
-    have hneg : ∀ e : HopEdge Q n, (-p) e.1.2.2 • blockOp e.src e.tgt (h e) +
-        ((-p) e.1.2.2 • blockOp e.src e.tgt (h e))† =
-          -(p e.1.2.2 • blockOp e.src e.tgt (h e) + (p e.1.2.2 • blockOp e.src e.tgt (h e))†) :=
-      fun e ↦ by
-        have h1 : -(p e.1.2.2) • blockOp e.src e.tgt (h e) =
-            -(p e.1.2.2 • blockOp e.src e.tgt (h e)) :=
-          neg_smul (p e.1.2.2) (blockOp e.src e.tgt (h e))
-        rw [Pi.neg_apply, h1, map_neg, neg_add]
-    have h2 : (2 : ℝ) • D = D + D := two_smul ℝ D
-    simp only [markHopping, hneg, Finset.sum_neg_distrib, sub_neg_eq_add, h2, D]
-    abel
-  have hD : RCLike.re ⟪x, D x⟫_ℂ = 2 * ‖x‖ ^ 2 := by
-    rw [re_inner_blockDiag_real, PiLp.norm_sq_eq_of_L2, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun w _ ↦ ?_
-    by_cases hw : x w = 0
-    · simp [hw]
-    · rw [hx w hw]
-      norm_num
-  have h4 := markHopping_le_of_one (-p) (fun q ↦ by simp [hp]) h hh x hx
-  have hs := congrArg (fun T ↦ RCLike.re ⟪x, T x⟫_ℂ) hsum
-  simp only [add_apply, inner_add_right, map_add, re_inner_real_smul_apply, hD] at hs
-  linarith
 
 /-- On the one-mark sector `V`, the shifted hopping `A₂ (G - b)` has norm at most `4 A₂` when
 `0 ≤ b ≤ 2`, because its form lies between `-b` and `4 - b`. -/
