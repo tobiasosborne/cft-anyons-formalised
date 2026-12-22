@@ -217,6 +217,7 @@ import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WindowOperator
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.Defs.WordSum
 import CftAnyons.ForMathlib.AddCircleGridProduct
 import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.ForMathlib.AddCircleTentSum
@@ -519,6 +520,8 @@ import CftAnyons.Results.Fusion.BlockGate
 import CftAnyons.Results.Fusion.ChargedGateLift
 import CftAnyons.Results.Fusion.ChargedGateLift.Words
 import CftAnyons.Results.Fusion.ChargedGroupCode
+import CftAnyons.Results.Fusion.ChargedPairStep
+import CftAnyons.Results.Fusion.ChargedPairStep.Words
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.CyclicHamiltonian
