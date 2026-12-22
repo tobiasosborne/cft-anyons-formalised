@@ -28,9 +28,10 @@ variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complet
 normal representations of the arc algebras on `K`, unitarily equivalent to the vacuum on every
 proper arc (the DHR criterion), with rotations `U` that implement those of the net and whose full
 turn is the scalar `e^{2πi spin}`, and a heat `X` of finite trace that commutes with `U`. The number
-`spin` counts modulo one only. No relation between `U` and `X` beyond the commutation is asked; in a
-chiral theory `U x = stripUnitary X (2πx)`. The heat has no unique fixed vector in general.
-D1 of `briefs/l68.md`. -/
+`spin` counts modulo one only. That `R` is a rotation representation of the net is not part of the
+structure (`CircleNet.IsRotationCovariant`). No relation between `U` and `X` beyond the commutation is
+asked; that `U x = stripUnitary X (2πx)` in a chiral theory is a separate hypothesis. The heat has no
+unique fixed vector in general. D1 of `briefs/l68.md`. -/
 structure CircleNet.IsCovariantSector (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H))
     (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (U : ℝ → unitary (K →L[ℂ] K))
     (X : K →L[ℂ] K) (spin : ℝ) : Prop where
@@ -188,7 +189,9 @@ example (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K
 lifts of the cyclic vector code `C` of the net: isometric encodings that are covariant up to the
 phase which makes `U` periodic, have summable refinement errors for the **same** circuits, and on
 which the **same** lifts act as `π`. The code `C` has to be chosen after the list of the
-representations. D4 of `briefs/l68.md`. -/
+representations. The structure compares every representation with the vacuum from below only: nothing
+in it stops a local operator from telling two representations apart. The common interval algebra needs
+the exterior comparison of the particular codes in addition. D4 of `briefs/l68.md`. -/
 structure SectorVectorCode {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
     (C : CyclicVectorCode A R) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
     (U : ℝ → unitary (K →L[ℂ] K)) (spin : ℝ) where
@@ -232,7 +235,8 @@ noncomputable def SectorVectorCode.shift {A : CircleNet H} {R : ℝ → unitary 
 /-- The finite spins of a second representation `π` with rotations `U` and heat `X` on the spins, the
 circuits and the lifts of the finite spin tower `F` of the net, with energies `E` of its own and the
 complementary energy `F.c` of the tower. Only `F.n`, `F.d`, `F.shift`, `F.c`, the circuits and the
-lifts of `F` occur. D5 of `briefs/l68.md`. -/
+lifts of `F` occur. As for `SectorVectorCode`, the exterior comparison of the representations is not
+part of the structure. D5 of `briefs/l68.md`. -/
 structure SectorSpins {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
     (F : FiniteSpinTower A R X₀) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
     (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K) (spin : ℝ) where
@@ -307,7 +311,8 @@ open CategoryTheory MonoidalCategory ExactPairing CftAnyons
 
 /-- Punctures for sectors with given spins: simple, pairwise not isomorphic, and the twist of the
 puncture `ζ s` is `e^{2πi spin s}`, the full turn of the sector. The net, fusion and braiding do not
-occur. The twist is stated by the inverse twist of the library, `θ • inverseTwist = 1`.
+occur. The twist is the full turn of the ring, stated by the inverse twist of the library as
+`θ • inverseTwist = 1`; that it is the ribbon twist is not proved in the library.
 D6 of `briefs/l68.md`. -/
 structure IsTwistMatching {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] {ι : Type*} (ζ : ι → Puncture C) (spin : ι → ℝ) :
