@@ -254,6 +254,7 @@ import CftAnyons.ForMathlib.FiniteRankWeakLimit
 import CftAnyons.ForMathlib.FinrankSpan
 import CftAnyons.ForMathlib.FinsetCut
 import CftAnyons.ForMathlib.FourierAffine
+import CftAnyons.ForMathlib.FourierCorrelation
 import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.FourierInterval
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
@@ -326,6 +327,7 @@ import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
+import CftAnyons.ForMathlib.PowerSeriesNormProd
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
 import CftAnyons.ForMathlib.SpectralMultiplierBounds
@@ -677,6 +679,7 @@ import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.SpreadIsometry
 import CftAnyons.Results.Nets.AlphabetChart
 import CftAnyons.Results.Nets.ArcProjectionRules
+import CftAnyons.Results.Nets.ArcUniqueness
 import CftAnyons.Results.Nets.BinSupportOfCommuting
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
