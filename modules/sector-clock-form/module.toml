@@ -8,9 +8,9 @@ source_files = ["research/chiral-vector.md", "research/annular-selector.md", "re
 source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.SectorClockForm"
 prover = "Claude Opus 5.6"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''The bridge from the ring to the abstract clock of selector-assembly, for letters that carry objects: where every cell carries a letter, the ring is the Hilbert sum of the sectors of the clock words, and the Hamiltonian is s⁵⁴C + s²⁰(G − b) + B in the form of clock-selector and mark-hopping. The analogue of ring-clock-transport; there the summands are spaces of data words, here they are subspaces of the ring, so that no word is cut open at the seam. Valid at every puncture z.
-Proof idea. form: words of orthonormal letters are orthonormal copies (object-words.inner), so sectors of different words are orthogonal and J is an isometry; ∏_j(1 − P_j)ψ = Σ over all decorated words of ψ v_⊗† v_⊗ gives the range. The P_j vanish on ran J. For the selector take the norm squared: ⟨Jψ, (r†r)_[j] Jψ⟩ = ‖r on the first two cells of U^{-j}Jψ‖². On the sector of w the ring turned back by j cells is again a word with the letters of w shifted (object-words.rotate), so only the letters w_j, w_{j+1} meet r. For fixed j and move μ the words that agree outside j, j + 1 give one edge each, and different outside letters give orthogonal vectors. So Σ_j Σ_μ Σ_x ‖r_{μ,x}…‖² = Σ_e ‖β_eψ_tgt − w_eα_eψ_src‖², and polarisation gives the operator identity. The violation gate counts the pairs that are not allowed. The mark cost and the constant give 2·marks − (marks − 1)/N² − 2(1 − Z⁻¹) after division by s²⁰, as in mark-hopping. The hop at j takes the sector of w into that of the hopped word and vanishes on the other words. bounds: h_q is a partial isometry, so the hop has norm ≤ 1 (all-puncture-lower-bound.arc_norm). The program is self-adjoint as in sector-clock-local.terms. A program gate has norm ≤ (Z/δ²) max‖K_q‖ ≤ 2N⁵, there are N of them.'''
+Proof idea. form: words of orthonormal letters are orthonormal copies (object-words.inner), so sectors of different words are orthogonal and J is an isometry; ∏_j(1 − P_j)ψ = Σ over all decorated words of ψ v_⊗† v_⊗ gives the range. The P_j vanish on ran J. For the selector take the norm squared: ⟨Jψ, (r†r)_[j] Jψ⟩ = ‖r on the first two cells of U^{-j}Jψ‖². On the sector of w the ring turned back by j cells is again a word with the letters of w shifted (object-word-window.window), so only the letters w_j, w_{j+1} meet r. For fixed j and move μ the words that agree outside j, j + 1 give one edge each, and different outside letters give orthogonal vectors. So Σ_j Σ_μ Σ_x ‖r_{μ,x}…‖² = Σ_e ‖β_eψ_tgt − w_eα_eψ_src‖², and polarisation gives the operator identity. The violation gate counts the pairs that are not allowed. The mark cost and the constant give 2·marks − (marks − 1)/N² − 2(1 − Z⁻¹) after division by s²⁰, as in mark-hopping. The hop at j takes the sector of w into that of the hopped word and vanishes on the other words. bounds: h_q is a partial isometry, so the hop has norm ≤ 1 (all-puncture-lower-bound.arc_norm). The program is self-adjoint as in sector-clock-local.terms. A program gate has norm ≤ (Z/δ²) max‖K_q‖ ≤ 2N⁵, there are N of them.'''
 
 [[input]]
 kind = "module"
@@ -23,46 +23,21 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [Mo
 
 [[input]]
 kind = "module"
-name = "split"
-ref = "object-words.split"
-type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C]
-    [DaggerMonoidal C] {k n M : ℕ} (h : k + n = M) (A : Fin M → C) :
-    ∃ E : wordObj k (fun i ↦ A (Fin.cast h (Fin.castAdd n i))) ⊗
-        wordObj n (fun i ↦ A (Fin.cast h (Fin.natAdd k i))) ≅ wordObj M A,
-      E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
-        (objectWord k (fun i ↦ v (Fin.cast h (Fin.castAdd n i))) ⊗ₘ
-            objectWord n (fun i ↦ v (Fin.cast h (Fin.natAdd k i)))) ≫ (tensorPowIso X h).hom =
-          E.hom ≫ objectWord M v'''
-
-[[input]]
-kind = "module"
-name = "rotate"
-ref = "object-words.rotate"
+name = "window"
+ref = "object-word-window.window"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
-    {M : ℕ} (A : Fin (M + 1) → C) :
-    ∃ R : (z.1 ⟶ wordObj (M + 1) A) ≃ₗ[ℂ] (z.1 ⟶ wordObj (M + 1) fun i ↦ A ((finRotate (M + 1)).symm i)),
-      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g), traceForm a' (R f) (R g) = traceForm a' f g) ∧
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) {k n M : ℕ} [NeZero M] (h : k + n = M) (j : ℤ) (A : Fin M → C) :
+    let l : Fin k → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.castAdd n i))
+    let r : Fin n → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.natAdd k i))
+    ∃ Ψ : (z.1 ⟶ wordObj M A) ≃ₗ[ℂ]
+        (z.1 ⟶ wordObj k (fun i ↦ A (l i)) ⊗ wordObj n fun i ↦ A (r i)),
+      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g),
+        traceForm a' (Ψ f) (Ψ g) = traceForm a' f g) ∧
       ∀ (X X' : C) [ExactPairing X X'] [IsStandard X X'] (v : ∀ i, A i ⟶ X) (f),
-        Center.ringRotation z X X' (M + 1) (f ≫ objectWord (M + 1) v) =
-          R f ≫ objectWord (M + 1) fun i ↦ v ((finRotate (M + 1)).symm i)'''
-
-[[input]]
-kind = "module"
-name = "arc"
-ref = "object-words.arc"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (X X' : C)
-    [ExactPairing X X'] {ι : Type*} [Fintype ι] {k n M : ℕ} (h : k + n = M)
-    {A : Fin k → C} (v : ∀ i, A i ⟶ X) {A' : ι → Fin k → C} (v' : ∀ s i, A' s i ⟶ X)
-    {B : Fin n → C} (r : ∀ i, B i ⟶ X) (T : tensorPow X k ⟶ tensorPow X k)
-    (t : ∀ s, wordObj k A ⟶ wordObj k (A' s))
-    (hT : objectWord k v ≫ T = ∑ s, t s ≫ objectWord k (v' s)) (l : ℤ)
-    (f : z.1 ⟶ wordObj k A ⊗ wordObj n B) :
-    Center.arcOp z X X' h l T ((Center.ringRotation z X X' M ^ l)
-        (f ≫ (objectWord k v ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)) =
-      ∑ s, (Center.ringRotation z X X' M ^ l)
-        (f ≫ t s ▷ wordObj n B ≫ (objectWord k (v' s) ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)'''
+        f ≫ objectWord M v = (ringRotation z X X' M ^ j)
+          (Ψ f ≫ (objectWord k (fun i ↦ v (l i)) ⊗ₘ objectWord n fun i ↦ v (r i)) ≫
+            (tensorPowIso X h).hom)'''
 
 [[input]]
 kind = "module"
@@ -102,6 +77,10 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
       EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) (t : Fin (n * R)) :
     (sectorCellTerm v h K t)† = sectorCellTerm v h K t ∧
       (sectorBondTerm v p)† = sectorBondTerm v p'''
+
+[[input]]
+kind = "truth"
+ref = "mathlib-cstar-hom-calculus"
 
 [[input]]
 kind = "definition"
@@ -283,6 +262,46 @@ ref = "trace-form"
 kind = "definition"
 ref = "ring-rotation"
 
+[[input]]
+kind = "definition"
+ref = "letter-pair"
+
+[[input]]
+kind = "definition"
+ref = "pair-data"
+
+[[input]]
+kind = "definition"
+ref = "move-isometry"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-weight"
+
+[[input]]
+kind = "definition"
+ref = "program-site"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-payload"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
 [[output]]
 name = "form"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -302,7 +321,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         (s ^ 54 • clockSelector s⁻¹ (rowSource z a' X X' v h) (rowTarget z a' X X' v h) +
           s ^ 20 • (markHopping p (sectorHop z a' X X' v h) - (2 * (1 - (clockNorm (n * R))⁻¹)) • 1) +
           blockDiag (sectorProgram z a' X X' v h K))'''
-statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let $J$ be the map of the word sectors (\dref{word-sector-map}), $P_j$ the unused projections (\dref{sector-unused-projection}), $\alpha_e$, $\beta_e$ the parts of the rows (\dref{row-source}, \dref{row-target}), $h_e$ the hops (\dref{sector-hop}), $\kappa_w$ the programs on the sectors (\dref{sector-program}) and $s=N^2$. Then $J$ is an isometry with range $\bigcap_j\ker P_j$, and $H_zJ=J\bigl(s^{54}\mathsf C+s^{20}(\mathsf G-2(1-Z_N^{-1}))+\bigoplus_w\kappa_w\bigr)$, where $\mathsf C$ is the clock selector (\dref{clock-selector}) of $\alpha,\beta$ at $\delta=s^{-1}$ and $\mathsf G$ the mark hopping (\dref{mark-hopping}) of $p,h$, and $Z_N$ is the clock norm (\dref{clock-norm}).'''
+statement = '''Let $z=(a,e)$ be in the centre of a unitary fusion category (\dref{unitary-fusion-category}) with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $V$ a finite set, $v_l$ letters in $X$ with data in $V$ and with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q\in\CC$ and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let $J$ be the map of the word sectors (\dref{word-sector-map}), $P_j$ the unused projections (\dref{sector-unused-projection}), $\alpha_e$, $\beta_e$ the parts of the rows (\dref{row-source}, \dref{row-target}), $h_e$ the hops (\dref{sector-hop}), $\kappa_w$ the programs on the sectors (\dref{sector-program}) and $s=N^2$. Then $J$ is an isometry with range $\bigcap_j\ker P_j$, and $H_zJ=J\bigl(s^{54}\mathsf C+s^{20}(\mathsf G-2(1-Z_N^{-1}))+\bigoplus_w\kappa_w\bigr)$, where $\mathsf C$ is the clock selector (\dref{clock-selector}) of $\alpha,\beta$ at $\delta=s^{-1}$ and $\mathsf G$ the mark hopping (\dref{mark-hopping}) of $p,h$, and $Z_N$ is the clock norm (\dref{clock-norm}).'''
 lean = "CategoryTheory.Center.sectorHamiltonian_comp_wordSectorMap"
 
 [[output]]
@@ -318,5 +337,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (∀ e, ‖sectorHop z a' X X' v h e‖ ≤ 1) ∧ (∀ w, IsSelfAdjoint (sectorProgram z a' X X' v h K w)) ∧
       ((∀ q, ‖K q‖ ≤ (n * R : ℕ)) →
         ‖blockDiag (sectorProgram z a' X X' v h K)‖ ≤ 2 * ((n * R : ℕ) : ℝ) ^ 6)'''
-statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let the $K_q$ be self-adjoint. Then the hops $h_e$ (\dref{sector-hop}) have norm at most $1$, the programs $\kappa_w$ (\dref{sector-program}) are self-adjoint, and $\norm{\bigoplus_w\kappa_w}\le2N^6$ if $\norm{K_q}\le N$ for all $q$.'''
+statement = '''Let $z=(a,e)$ be in the centre of a unitary fusion category (\dref{unitary-fusion-category}) with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $V$ a finite set, $v_l$ letters in $X$ with data in $V$ and with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q\in\CC$ and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let the $K_q$ be self-adjoint. Then the hops $h_e$ (\dref{sector-hop}) have norm at most $1$, the programs $\kappa_w$ (\dref{sector-program}) are self-adjoint, and $\norm{\bigoplus_w\kappa_w}\le2N^6$ if $\norm{K_q}\le N$ for all $q$.'''
 lean = "CategoryTheory.Center.sectorHop_sectorProgram_bounds"
