@@ -2,27 +2,16 @@ id = "sector-clock-chart"
 title = "The path chart of a charged mark at any puncture"
 kind = "proposition"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "ed99cd496002ced8c1bc9fc561d4b3dbad80e17eb0687e8b8293183f465c6d83"
 rows = ["L68"]
 source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
 lean_module = "CftAnyons.Results.Carrier.SectorClockChart"
 prover = "Claude Opus 5.6"
-reviewer = ""
+reviewer = "GPT-6.2 Sol"
 notes = '''K1 to K5 of selector-assembly for the clock whose mark b_q, swept mark A_q and probe c_q carry charge, at any puncture z. unit-chart is the case of units. The comparison maps of the chart are i_q = K⁺_q· and j_q = L(K⁻_q·): the probe leaves on the right of the mark, is carried round the ring by the sweep, crosses the seam where the half-braiding of z enters, and is taken back on the left. L7 (annular-selector) §2 and L68 §2.
-Proof idea. The state of a path word (q, j, u) has one or two charged letters: f with the mark at j (idle, finished, branch: Hom(a, b_q)), or u with the swept mark at j and the head at j + 1 + y (sweep: Hom(a, A_q ⊗ c_q)), and data. Coordinates: turn the ring back by j cells, U^{-j}; then the mark is in the cell 0 and the word is a mark word or a pair word (object-words.one_mark, two_marks), and the coordinate is the coefficient f or u, for the finished word f, tensor the data. The data parts and the branch spaces Y_k are those of unit-chart, whose chart is tensored with the coefficient space. By one-mark-rotation.position the idle coordinates are the mark words at j without a twist, for 0 ≤ j < N. Rows, after turning back by j: emit at the bond (0, 1) gives i_q (probe-seam.emit), carry at the bond (y + 1, y + 2) keeps u (probe-seam.step), absorb at the bond (N − 1, 0) compares u with L(K⁻_q g) = j_q g (probe-seam.wrap), collect and extend keep f. All norms are invariant under U^j, and T_[l+N] = T_[l]. i_q and j_q are isometries by probe-seam.isometric. Hop: from j to j + 1 the mark word goes to the mark word; at j = N − 1 one-mark-rotation.seam gives U(mark at N − 1) = τ⁻¹(mark at 0). Program: it is zero unless a letter is the final collecting head, which among the path words occurs in the branch k = N − 2 only; there its matrix is (Z/δ²)K_q in the physical order of the data, by unit-chart.'''
-
-[[input]]
-kind = "module"
-name = "inner"
-ref = "probe-seam.inner"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
-    {A A₁ c c₁ X : C} {ι : Type*} [DecidableEq ι] (β : A ⟶ X) (β₁ : A₁ ⟶ X) (γ : c ⟶ X) (γ₁ : c₁ ⟶ X)
-    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (hγ : ∀ i, γ ≫ (v i)† = 0) (hγ₁ : ∀ i, v i ≫ γ₁† = 0)
-    (M : ℕ) (y y₁ : Fin M) (w w₁ : Fin M → ι) :
-    pairWord β γ v M y w ≫ (pairWord β₁ γ₁ v M y₁ w₁)† =
-      if y = y₁ ∧ ∀ i, i ≠ y → w i = w₁ i then (β ≫ β₁†) ⊗ₘ (γ ≫ γ₁†) else 0'''
+Proof idea. Every state of a path word is U^j of a word at the cell 0 (object-word-window.window), and its coordinate is the coefficient f or u tensor the data in the order seen from the mark; an operator A_j on the data, the j-th power of the code rotation of unit-chart, brings the sparse code back to physical order. The gate of a move acts on the relative words by probe-seam.emit, wrap and, for the carry move, by one linear map on the coefficient that does not depend on the data; for blank data it is probe-seam.step, so it is the identity. The rows follow from sector-clock-moves. Hop: one step of the mark is U times the word with rotated data, and at the seam ring-rotation-power.power gives the inverse of tau. Program: program-site read at the final head. The K_q need not be self-adjoint.'''
 
 [[input]]
 kind = "module"
@@ -79,18 +68,6 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
 
 [[input]]
 kind = "module"
-name = "mark_inner"
-ref = "one-mark-rotation.inner"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {b b₁ X : C}
-    {ι : Type*} [DecidableEq ι] (c : b ⟶ X) (c₁ : b₁ ⟶ X) {v : ι → (𝟙_ C ⟶ X)}
-    (hv : IsUnitCopies v) (hc : ∀ i, c ≫ (v i)† = 0) (hc₁ : ∀ i, v i ≫ c₁† = 0) (M : ℕ)
-    (j j₁ : Fin M) (w w₁ : Fin M → ι) :
-    markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
-      if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0'''
-
-[[input]]
-kind = "module"
 name = "position"
 ref = "one-mark-rotation.position"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C]
@@ -100,32 +77,6 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C]
     (w : Fin (M + 1) → ι) :
     (ringRotation z X X' (M + 1) ^ (j : ℕ)) (f ≫ markWord c v (M + 1) 0 w) =
       f ≫ markWord c v (M + 1) j (w ∘ ⇑((finRotate (M + 1))⁻¹ ^ (j : ℕ)))'''
-
-[[input]]
-kind = "module"
-name = "mark_step"
-ref = "one-mark-rotation.step"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C]
-    [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
-    (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X'] {b : C}
-    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (f : z.1 ⟶ b) (j : Fin M)
-    (w : Fin (M + 1) → ι) :
-    ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) j.castSucc w) =
-      f ≫ markWord c v (M + 1) j.succ (w ∘ (finRotate (M + 1)).symm)'''
-
-[[input]]
-kind = "module"
-name = "seam"
-ref = "one-mark-rotation.seam"
-type = '''{C : Type u} [Category.{v} C]
-    [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
-    [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' : C)
-    [ExactPairing z.1 a'] [IsStandard z.1 a'] (X X' : C) [ExactPairing X X'] [IsStandard X X']
-    (b b' : C) [ExactPairing b b'] [IsStandard b b'] {ι : Type*} (c : b ⟶ X)
-    (v : ι → (𝟙_ C ⟶ X)) (M : ℕ) (f : z.1 ⟶ b) (w : Fin (M + 1) → ι) :
-    inverseTwist z a' ≫
-        ringRotation z X X' (M + 1) (f ≫ markWord c v (M + 1) (Fin.last M) w) =
-      f ≫ markWord c v (M + 1) 0 (w ∘ (finRotate (M + 1)).symm)'''
 
 [[input]]
 kind = "module"
@@ -211,13 +162,6 @@ type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V]
 
 [[input]]
 kind = "module"
-name = "isometry"
-ref = "ring-rotation-power.isometry"
-type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (f g),
-  traceForm a' (ringRotation z Y Y' M f) (ringRotation z Y Y' M g) = traceForm a' f g'''
-
-[[input]]
-kind = "module"
 name = "power"
 ref = "ring-rotation-power.power"
 type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ), 0 < M →
@@ -241,6 +185,77 @@ type = '''(n R : ℕ) (V : Type*) [Fintype V] [DecidableEq V] (hn : 1 ≤ n) :
     (2 ≤ n * R → ⨅ k : Fin (n * R - 1), sparsePrefixSpace n R V (k + 2) =
       sparsePrefixSpace n R V (n * R)) ∧
     finrank ℂ (sparsePrefixSpace n R V (n * R)) = R * Fintype.card V ^ n'''
+
+[[input]]
+kind = "module"
+name = "window"
+ref = "object-word-window.window"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (hz : z.2.IsUnitary) {k n M : ℕ} [NeZero M] (h : k + n = M) (j : ℤ) (A : Fin M → C) :
+    let l : Fin k → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.castAdd n i))
+    let r : Fin n → Fin M := fun i ↦ (finRotate M ^ j) (Fin.cast h (Fin.natAdd k i))
+    ∃ Ψ : (z.1 ⟶ wordObj M A) ≃ₗ[ℂ]
+        (z.1 ⟶ wordObj k (fun i ↦ A (l i)) ⊗ wordObj n fun i ↦ A (r i)),
+      (∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (f g),
+        traceForm a' (Ψ f) (Ψ g) = traceForm a' f g) ∧
+      ∀ (X X' : C) [ExactPairing X X'] [IsStandard X X'] (v : ∀ i, A i ⟶ X) (f),
+        f ≫ objectWord M v = (ringRotation z X X' M ^ j)
+          (Ψ f ≫ (objectWord k (fun i ↦ v (l i)) ⊗ₘ objectWord n fun i ↦ v (r i)) ≫
+            (tensorPowIso X h).hom)'''
+
+[[input]]
+kind = "module"
+name = "coord"
+ref = "sector-word-coordinates.coord"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (a' X : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v)
+    (w : Fin (n * R) → ClockLetter Q (n * R)) :
+    (∃ E : HomSpace z.1 a' (wordObj (n * R) fun i ↦ T.obj (w i)) ⊗[ℂ]
+        EuclideanSpace ℂ (∀ i, Payload n R V (w i).forget) ≃ₗᵢ[ℂ] wordSector z a' X v w,
+      ∀ (f : z.1 ⟶ wordObj (n * R) fun i ↦ T.obj (w i)) (x : ∀ i, Payload n R V (w i).forget),
+        (E ((f : HomSpace z.1 a' _) ⊗ₜ[ℂ] EuclideanSpace.single x (1 : ℂ)) :
+          RingSpace z a' X (n * R)) = f ≫ objectWord (n * R) fun i ↦ v ⟨w i, x i⟩) ∧
+    ∀ w', w' ≠ w → wordSector z a' X v w ⟂ wordSector z a' X v w''''
+
+[[input]]
+kind = "module"
+name = "rows_probe"
+ref = "sector-clock-moves.rows_probe"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (e : MoveEdge Q (n * R)) (q : Q)
+    (he : e.kind = .emit q ∨ e.kind = .carry q ∨ e.kind = .absorb q) :
+    ∃ G : wordSector z a' X v e.src →ₗᵢ[ℂ] wordSector z a' X v e.tgt,
+      (∀ ψ, (G ψ : RingSpace z a' X (n * R)) =
+        arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (moveGate v e.kind)
+          (ψ : RingSpace z a' X (n * R))) ∧
+      ∀ ψ φ (t : ℂ), ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ = ‖φ - t • G ψ‖'''
+
+[[input]]
+kind = "module"
+name = "rows_collect"
+ref = "sector-clock-moves.rows_collect"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X} (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+    (e : MoveEdge Q (n * R)) (q : Q)
+    (he : (∃ hn, e.kind = .collect q hn) ∨ ∃ i hi hn, e.kind = .extend q i hi hn) :
+    ∃ G : wordSector z a' X v e.tgt →ₗᵢ[ℂ] wordSector z a' X v e.src,
+      (∀ φ, (G φ : RingSpace z a' X (n * R)) =
+        arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (moveGate v e.kind)†
+          (φ : RingSpace z a' X (n * R))) ∧
+      ∀ ψ φ (t : ℂ), ‖rowTarget z a' X X' v h e φ - t • rowSource z a' X X' v h e ψ‖ = ‖G φ - t • ψ‖'''
 
 [[input]]
 kind = "definition"
@@ -276,15 +291,7 @@ ref = "object-copies"
 
 [[input]]
 kind = "definition"
-ref = "sector-hamiltonian"
-
-[[input]]
-kind = "definition"
 ref = "ring-hilbert-space"
-
-[[input]]
-kind = "definition"
-ref = "ring-operator"
 
 [[input]]
 kind = "definition"
@@ -296,23 +303,11 @@ ref = "word-sector"
 
 [[input]]
 kind = "definition"
-ref = "word-sector-map"
-
-[[input]]
-kind = "definition"
 ref = "clock-move-edge"
 
 [[input]]
 kind = "definition"
 ref = "clock-move-edge-kind"
-
-[[input]]
-kind = "definition"
-ref = "read-pair"
-
-[[input]]
-kind = "definition"
-ref = "row-space"
 
 [[input]]
 kind = "definition"
@@ -329,10 +324,6 @@ ref = "sector-hop"
 [[input]]
 kind = "definition"
 ref = "sector-program"
-
-[[input]]
-kind = "definition"
-ref = "sector-unused-projection"
 
 [[input]]
 kind = "definition"
@@ -422,6 +413,62 @@ ref = "clock-norm"
 kind = "definition"
 ref = "trace-form"
 
+[[input]]
+kind = "definition"
+ref = "clock-letter-forget"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-kind-target"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "move-gate"
+
+[[input]]
+kind = "definition"
+ref = "move-isometry"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "pair-data"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "word-shift"
+
 [[output]]
 name = "chart"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -471,7 +518,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
             ((c q).branch j k x : HomSpace z.1 a' (T.mark q) ⊗[ℂ] S)) ∧
       ∀ q (j : Fin N) (u : ClockStep N), (∀ k : Fin (N - 1), (k : ℕ) + 2 = N → u ≠ .branch k) →
         sectorProgram z a' X X' v h K (clockPathWord q j u) = 0'''
-statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}), $p_q$ numbers and $K_q$ operators on the data space, $q\in\mathcal Q$, and $H_z$ the ring Hamiltonian (\dref{sector-hamiltonian}). Let the probes $c_q$ have standard solutions, $n,R\ge2$, $V\ne\varnothing$, and let every $K_q$ map the sparse code $\mathcal D_N$ (\dref{sparse-prefix-space}) into itself. Put $\delta=N^{-2}$, $S$ the data space and $Y_k=\mathcal D_{k+2}$, $0\le k<N-1$. For every $q$ the start map $i_q$ and the return map $j_q$ (\dref{trial-start}, \dref{trial-back}) are isometries for the trace forms, and there is a clock path chart (\dref{clock-path-chart}) of the rows (\dref{row-source}, \dref{row-target}) with the spaces $\Hom a{b_q}$, $\Hom a{A_q\otimes c_q}$, $\Hom a{b_q}$ (\dref{hom-hilbert-space}), $S$, the maps $i_q$, $j_q$ and the branch spaces $Y_k$, such that:
+statement = '''Let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), $a$ and $X$ with standard solutions (\dref{standard-solution}), $N=nR\ge2$, $v_l$ letters in $X$ with the objects of a finite list $\mathcal Q$ of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}) that are orthonormal copies (\dref{object-copies}) and $K_q$ operators on the data space, $q\in\mathcal Q$. Let the probes $c_q$ have standard solutions, $n,R\ge2$, $V\ne\varnothing$, and let every $K_q$ map the sparse code $\mathcal D_N$ (\dref{sparse-prefix-space}) into itself. Put $\delta=N^{-2}$, $S$ the data space and $Y_k=\mathcal D_{k+2}$, $0\le k<N-1$. For every $q$ the start map $i_q$ and the return map $j_q$ (\dref{trial-start}, \dref{trial-back}) are isometries for the trace forms, and there is a clock path chart (\dref{clock-path-chart}) of the rows (\dref{row-source}, \dref{row-target}) with the spaces $\Hom a{b_q}$, $\Hom a{A_q\otimes c_q}$, $\Hom a{b_q}$ (\dref{hom-hilbert-space}), $S$, the maps $i_q$, $j_q$ and the branch spaces $Y_k$, such that:
 (i) for a basis word $d\in\mathcal D_N$ the idle state at $j$ with coordinate $f\otimes d$ is $\markword{B^0_q}{j}{d}f$, the word (\dref{mark-word}) with the letter $B^0_q$ in the cell $j$, letters $R$ in the other cells and the data $d$ in physical order;
 (ii) if $f\,\itw z=\tau f$ with $\tau\ne0$ (\dref{inverse-twist}) and $x\in\bigcap_kY_k$, the hop (\dref{sector-hop}) from the idle word at $j$ to that at $j+1$ sends $f\otimes x$ to $f\otimes x$ for $j<N-1$ and to $\tau^{-1}f\otimes x$ for $j=N-1$;
 (iii) the program (\dref{sector-program}) is $(Z_N/\delta^2)\,\one\otimes K_q$ in the coordinates of the last branch word, and zero on every other path word.'''

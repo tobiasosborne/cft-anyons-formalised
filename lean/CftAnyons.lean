@@ -66,6 +66,7 @@ import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
+import CftAnyons.Defs.DiagonalOperator
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
@@ -162,9 +163,11 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
+import CftAnyons.Defs.SectorClauses
 import CftAnyons.Defs.SectorGate
 import CftAnyons.Defs.SectorHamiltonian
 import CftAnyons.Defs.SectorLetter
+import CftAnyons.Defs.SectorModel
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
 import CftAnyons.Defs.SectorVectorCode
@@ -365,6 +368,7 @@ import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalFamilySmul
+import CftAnyons.ForMathlib.OrthogonalFamilyTensor
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.OrthonormalColumns
 import CftAnyons.ForMathlib.OrthonormalDiagonal
@@ -476,6 +480,7 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorWordCoordinates
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
@@ -810,6 +815,7 @@ import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
+import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDuality
 import CftAnyons.Results.Nets.MajoranaDuality.Contraction
 import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit

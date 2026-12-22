@@ -1,0 +1,76 @@
+Use the notation of the statement. Write $gf$ for first $f$, then $g$. Fix $q$ and leave out this index at the letters. For a clock letter $c$ and a payload $t$ let $[c;t]$ be
+the letter $v_{(c,t)}$ in $X$, and let $\sigma$ be the permutation $i\mapsto i+1$ modulo $N$ of the cells. As $n,R\ge2$, $N\ge4$. $U$ is the rotation of the ring
+(\dref{ring-rotation}) and $T_{[l]}$ the arc operator (\dref{arc-operator}). A cell $j$ is a natural number below $N$; this matters only for powers of $U$, because $U^N$ is not the
+identity.
+
+\emph{States.} The path word $w(q,j,s)$ is $w(q,0,s)$ moved by $j$ cells (\dref{clock-path-word}). Read from the mark on, it is $B^0R^{N-1}$, $AL^yHR^{N-2-y}$, $B^1L^{N-1}$ or
+$PD_1\cdots D_kG_{k+1}R^{N-2-k}$. The index $q$ plays no role for its shape or for the payloads (\dref{clock-letter-forget}, \dref{sector-letter}). Its data, read from the mark on, are a
+word $b$ of $N$ entries in $V\sqcup\{\mathrm{blank}\}$. This word is free, except that in branch $k$ the head $G_{k+1}$ stores $b_0,\dots,b_{k+1}$ and these must be a sparse prefix
+(\dref{sparse-clock-payload}). So the data span $S$, or $Y_k$ in branch $k$ (\dref{sparse-prefix-space}). Call this space $Y_s$.
+
+All letters except the mark and the probe head have the object $\funit$. By \mref{object-words.one_mark} the word of the letters with data $b$ at $j=0$ is, up to a unitary that does not
+depend on $b$, the word $\omega_s(b)\colon b_q\to X^{\otimes N}$ with one charged letter in the cell $0$ (\dref{mark-word}). For $s=\mathrm{sweep}\,y$ it is by
+\mref{object-words.two_marks} the word $\omega_s(b)\colon A_q\otimes c_q\to X^{\otimes N}$ with the letters $[A;b_0]$ in the cell $0$ and $[H;b_{y+1}]$ in the cell $y+1$
+(\dref{pair-word}). Let $O_s$ be $A_q\otimes c_q$ for the sweeps and $b_q$ otherwise, and let
+\[ J_s\colon\Hom a{O_s}\otimes Y_s\to\Kz zN,\qquad J_s(m\otimes\sv b)=\omega_s(b)m . \]
+
+\emph{Two tools.} By \mref{object-word-window.window} a word of letters $x$ is $x_\otimes f=U^l\gamma(x'_\otimes\otimes x''_\otimes)\Psi f$, where $x'$ are the letters in the $k$ cells from
+$\sigma^l0$ on, $x''$ the others, $\gamma$ the regrouping, and the bijection $\Psi$ preserves the trace form and depends only on the objects and on $k,l$.
+
+The first tool is turning. Compare the window at $j$ of the word moved by $j$ cells with the window at $0$ of the word itself. The letters in the two windows are the same, so
+$U^j(x_\otimes f)=(x\circ\sigma^{-j})_\otimes\Phi f$ with a unitary $\Phi$ that depends only on the objects and $j$. Hence $U^jJ_s$ sends $m\otimes\sv b$ to the word of $w(q,j,s)$ with the
+data $b$, moved by $j$, applied to $\Phi'm$ with a unitary $\Phi'$ independent of $b$. By \mref{sector-word-coordinates.coord} $U^jJ_s$ is a unitary from $\Hom a{O_s}\otimes Y_s$ onto the
+sector of $w(q,j,s)$.
+
+The second tool is replacement. Let $T$ act on $k$ cells and send the word of the letters $x_{\sigma^l0},\dots,x_{\sigma^l(k-1)}$ to $\sum_\eta c_\eta(\,\cdot\,)\kappa$, a combination of words
+of other letters in these cells, with one morphism $\kappa$ between the objects. Let $x^\eta$ be the family $x$ with these letters put in. By \mref{object-words.arc} and the window,
+$T_{[l]}(x_\otimes f)=\sum_\eta c_\eta\,x^\eta_\otimes M_\kappa f$ with a linear map $M_\kappa$ that depends on the objects and $\kappa$, and not on the letters. If the objects do not change
+and $\kappa=\one$, then $M_\kappa=\one$. If $T$ kills the word in the window, then $T_{[l]}(x_\otimes f)=0$.
+
+\emph{Moves at $j=0$.} Because the letters are orthonormal copies, the gates (\dref{move-gate}) act on pairs of letters as they should: emission sends $[B^0;d],[R;d']$ to $[A;d],[H;d']$
+through $K^+_q$, the carry sends $[H;d],[R;d']$ to $[L;d],[H;d']$, absorption sends $[L;d],[B^1;d']$ to $[H;d],[A;d']$ through $K^-_q$, and the adjoint gates of collection and extension
+return the last datum of the head to a letter $R$. With $i_q$ and $j_q$ of \dref{trial-start} and \dref{trial-back} this gives
+\begin{align*}
+ (T_{\mathrm{emit}})_{[0]}J_{\mathrm{idle}}&=J_{\mathrm{sweep}\,0}(i_q\otimes\one), & (T_{\mathrm{carry}})_{[y+1]}J_{\mathrm{sweep}\,y}&=J_{\mathrm{sweep}\,y+1},\\
+ (T_{\mathrm{absorb}})_{[N-1]}J_{\mathrm{done}}&=J_{\mathrm{sweep}\,N-2}(j_q\otimes\one), & (\adj{T_{\mathrm{collect}}})_{[0]}J_{\mathrm{branch}\,0}&=J_{\mathrm{idle}},\qquad
+ (\adj{T_{\mathrm{extend}}})_{[k+1]}J_{\mathrm{branch}\,k+1}=J_{\mathrm{branch}\,k},
+\end{align*}
+the last two on the smaller space $\Hom a{b_q}\otimes Y_0$, respectively $\Hom a{b_q}\otimes Y_{k+1}$.
+Emission is \mref{probe-seam.emit} for every $b$, and absorption is \mref{probe-seam.wrap}: the pair sits in the cells $N-1$ and $0$, the probe appears on the left of the mark, and the bend map
+takes it round to the right. This is where the half-braiding enters. Collection and extension are the replacement tool with $\kappa=\one$. The carry needs one more remark, because
+\mref{probe-seam.step} is stated for a moving letter that is the same before and after, and here $[H;d]$ becomes $[H;d']$. By replacement
+$(T_{\mathrm{carry}})_{[y+1]}(\omega_{\mathrm{sweep}\,y}(b)u)=\omega_{\mathrm{sweep}\,y+1}(b)M'u$ with one linear map $M'$ for all data $b$. For the word $b$ with all data blank the moving letter
+does not change, and \mref{probe-seam.step} gives $M'u=u$, since $\omega_{\mathrm{sweep}\,y+1}(b)$ is injective on $\Hom a{A_q\otimes c_q}$.
+
+\emph{Coordinates.} The data in physical order are $d=b\circ\sigma^{-j}$, that is $S_N^j\sv b$ with the word shift $S_N$ (\dref{word-shift}). The shift preserves the sparse code
+$Y_{N-2}$, but in general not the other spaces $Y_k$. By \mref{unit-chart.chart} there is a unitary on $S$ that is $S_N$ on the code and the identity on its orthogonal complement. Let $A_j$ be its power $j$,
+$0\le j<N$. It is $S_N^j$ on the code. It changes a vector only by an element of the code, and the code lies in every $Y_k$ by \mref{sparse-code.spaces}, so $A_jY_k=Y_k$. Put
+\[ \Theta_{j,s}=(\one\otimes A_j)(U^jJ_s)^{-1}. \]
+These are unitaries from the sectors onto $\Hom a{O_s}\otimes Y_s$.
+
+\emph{Rows.} Let a move edge go from $w(q,j,s)$ to $w(q,j,s')$ with neighbouring steps $s,s'$. Its two cells are those in which the two words differ, and as $N\ge3$ this fixes the first cell. It is
+$j+r$ modulo $N$ with $r=0$ for emission and collection, $r=y+1$ for the carry from $\mathrm{sweep}\,y$, $r=N-1$ for absorption and $r=k+1$ for the extension of branch $k$. The weight is
+$\delta$ for emission and collection, whose source pair starts with $B^0$, and $1$ otherwise (\dref{clock-move-edge-weight}). The arc operators satisfy $T_{[j+r]}U^j=U^jT_{[r]}$ and depend only on the
+cell modulo $N$ (\mref{ring-locality.periodic}). By \mref{sector-clock-moves.rows_probe} the row with the weight $t$ has the norm $\norm{\varphi-t\,(T_\mu)_{[j+r]}\psi}$ for the moves of the probe, with $\psi$ in the source and
+$\varphi$ in the target sector, and by \mref{sector-clock-moves.rows_collect} the norm $\norm{(\adj{T_\mu})_{[j+r]}\varphi-t\,\psi}$ for the collecting moves. Insert the relative moves. The factor $\one\otimes A_j$
+commutes with $i_q\otimes\one$ and $j_q\otimes\one$. With $\zeta=\Theta_{j,s}\psi$ and $\zeta'=\Theta_{j,s'}\varphi$ the norms are $\norm{\zeta'-\delta(i_q\otimes\one)\zeta}$, $\norm{\zeta'-\zeta}$,
+$\norm{\zeta'-(j_q\otimes\one)\zeta}$, $\norm{\zeta'-\delta\zeta}$ and $\norm{\zeta'-\zeta}$, as claimed. The maps $i_q$ and $j_q$ are isometries by \mref{probe-seam.isometric}, and the $Y_k$ decrease. This is the chart.
+
+\emph{(i).} Let $\sv d$ be in the code. Then $A_j^{-1}\sv d=\sv{d\circ\sigma^j}$, so $\Theta_{j,\mathrm{idle}}^{-1}(f\otimes\sv d)=U^j\omega_{\mathrm{idle}}(d\circ\sigma^j)f$. By
+\mref{one-mark-rotation.position} the rotation $U^j$ with $j<N$ moves the mark from the cell $0$ to the cell $j$, and the data back to the order $d$, without a factor. The letter at the mark has the
+datum $(d\circ\sigma^j)_0=d_j$.
+
+\emph{(ii).} A hop edge from $w(q,j,\mathrm{idle})$ sits at the only letter $B^0$, so its target is the idle word at $\sigma j$. The hop gate (\dref{hop-gate}) sends $[B^0;d],[R;d']$ to $[R;d],[B^0;d']$. By
+\mref{probe-seam.emit} with the trivial object in the place of $A_q$ it sends the word with the mark in the cell $0$ to the word with the mark in the cell $1$ and the same data in the same cells. By
+\mref{one-mark-rotation.position} this says $(h_q)_{[0]}J_{\mathrm{idle}}(f\otimes\sv b)=UJ_{\mathrm{idle}}(f\otimes\sv{b\circ\sigma})$. Turn by $j$ cells and let $\sv d$ be in the code:
+\[ (h_q)_{[j]}\Theta_{j,\mathrm{idle}}^{-1}(f\otimes\sv d)=U^{j+1}J_{\mathrm{idle}}(f\otimes\sv{d\circ\sigma^{j+1}}). \]
+For $j+1<N$ this is $\Theta_{j+1,\mathrm{idle}}^{-1}(f\otimes\sv d)$. For $j+1=N$ it is $U^N\chi$ with $\chi=J_{\mathrm{idle}}(f\otimes\sv d)=\Theta_{0,\mathrm{idle}}^{-1}(f\otimes\sv d)$. By
+\mref{ring-rotation-power.power}, $U^{-N}$ is composition with $\itw z$ on the side of $a$. So $U^{-N}\chi=\tau\chi$ if $f\,\itw z=\tau f$, and $U^N\chi=\tau^{-1}\chi$. The result lies in the target sector, so
+the projection in \dref{sector-hop} changes nothing. By \mref{sparse-code.spaces} the basis words in the code span $\bigcap_kY_k$, and (ii) follows by linearity.
+
+\emph{(iii).} The program gate at a cell acts on final heads $G_{N-1}$ and kills all other letters (\dref{sector-program-gate}). By the replacement tool for one cell the program vanishes on every word without a final
+head. Among the path words only branch $N-2$ has one, in the cell $t=\sigma^j(N-1)$, and there the head stores the whole word $b$. Since $t+1\equiv j$ modulo $N$ and $S_N^N=\one$, the matrix of the
+program at $t$ (\dref{program-site}) has the entries $(Z_N/\delta^2)\ip{S_N^j\sv{b'}}{K_qS_N^j\sv b}$ from $b$ to $b'$. The replacement tool with $\kappa=\one$ shows that the program sends
+$U^jJ_s(f\otimes\sv b)$ to the sum over the sparse words $b'$ of these numbers times $U^jJ_s(f\otimes\sv{b'})$. In the coordinates $\Theta_{j,s}$, where $\sv b$ becomes $S_N^j\sv b$, this is
+\[ f\otimes S_N^j\sv b\ \longmapsto\ \frac{Z_N}{\delta^2}\,f\otimes\sum_{b'}\ip{S_N^j\sv{b'}}{K_qS_N^j\sv b}\,S_N^j\sv{b'}=\frac{Z_N}{\delta^2}\,f\otimes K_qS_N^j\sv b, \]
+because the $S_N^j\sv{b'}$ are an orthonormal basis of the code and $K_q$ maps the code into itself. The result lies in the sector, so the projection in \dref{sector-program} acts as the identity.
