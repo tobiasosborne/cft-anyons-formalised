@@ -30,6 +30,37 @@ namespace CategoryTheory
 open MonoidalCategory ExactPairing ContinuousLinearMap CftAnyons CftAnyons.UnitChart
 open scoped DaggerCategory InnerProductSpace
 
+section general
+
+/-- A sum over words, cells and trials that vanishes off the hop edges is a sum over the hop
+edges. -/
+private theorem sum_eq_sum_hopEdge {Q M : Type*} [Fintype Q] [DecidableEq Q] [AddCommMonoid M]
+    {n : ℕ} (f : (Fin n → ClockLetter Q n) → Fin n → Q → M)
+    (hf : ∀ w j q, ¬(w j = .B0 q ∧ w (finRotate n j) = .R) → f w j q = 0) :
+    ∑ w, ∑ j, ∑ q, f w j q = ∑ e : HopEdge Q n, f e.src e.1.2.1 e.1.2.2 := by
+  refine Eq.trans ?_ (Fintype.sum_of_injective (Subtype.val : HopEdge Q n → _)
+    Subtype.val_injective _ (fun t ↦ f t.1 t.2.1 t.2.2)
+    (fun t ht ↦ hf _ _ _ fun hw ↦ ht ⟨⟨t, hw⟩, rfl⟩) fun _ ↦ rfl).symm
+  simp only [Fintype.sum_prod_type]
+
+/-- If `J` is an isometry, `A J = J ∑ X i`, and `A†` maps the range of `J` into itself, then the
+self-adjoint part of `A` acts through `J` as that of the sum. -/
+private theorem neg_add_adjoint_comp {E F ι : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [Fintype ι] {J : E →L[ℂ] F} {A : F →L[ℂ] F} {X : ι → E →L[ℂ] E}
+    (hJ : adjoint J ∘L J = 1) (hA : A ∘L J = J ∘L ∑ i, X i)
+    (hA' : adjoint A ∘L J = J ∘L adjoint J ∘L adjoint A ∘L J) :
+    (-(A + adjoint A)) ∘L J = -(J ∘L ∑ i, (X i + adjoint (X i))) := by
+  have hL : adjoint J ∘L A ∘L J = ∑ i, X i := by
+    rw [hA, ← ContinuousLinearMap.comp_assoc, hJ]
+    rfl
+  have hA₂ : adjoint A ∘L J = J ∘L adjoint (∑ i, X i) := by
+    rw [hA', ← hL, adjoint_comp, adjoint_comp, adjoint_adjoint, ContinuousLinearMap.comp_assoc]
+  rw [Finset.sum_add_distrib, ← map_sum, ContinuousLinearMap.neg_comp,
+    ContinuousLinearMap.add_comp, ContinuousLinearMap.comp_add, hA, hA₂]
+
+end general
+
 section payload
 
 variable {n R : ℕ} {V : Type*}
@@ -200,6 +231,85 @@ theorem arcOp_dagger_hopGate_mem [DecidableEq Q] (j : Fin (n * R)) (q : Q)
   · exact Set.mem_of_eq_of_mem (arcOp_letterPair_eq_zero z a' X X' hz hv h j
       (a := ⟨.R, (swapPayload x).1⟩) (b := ⟨.B0 q, (swapPayload x).2⟩) hw _ hψ)
       (Submodule.zero_mem _)
+
+/-- The hop of a hop edge, as a block of the sum of the sectors, is the hop gate on the source
+component. -/
+private theorem wordSectorMap_blockOp_sectorHop [DecidableEq Q] (e : HopEdge Q (n * R)) (ψ) :
+    wordSectorMap z a' X v (blockOp (F := fun w ↦ wordSector z a' X v w) e.src e.tgt
+      (sectorHop z a' X X' v h e) ψ) = ringOp a' (arcOp z X X'
+        (show 2 + (n * R - 2) = n * R by omega) (e.1.2.1 : ℕ) (hopGate v e.1.2.2)) (ψ e.src) := by
+  rw [← coe_sectorHop_apply z hz a' X X' hv h, blockOp_apply]
+  generalize sectorHop z a' X X' v h e (ψ e.src) = φ
+  rw [wordSectorMap, sum_apply, Finset.sum_eq_single e.tgt]
+  · change ((PiLp.single 2 e.tgt φ : PiLp 2 fun w ↦ wordSector z a' X v w) e.tgt :
+      RingSpace z a' X (n * R)) = φ
+    rw [PiLp.single_eq_same]
+  · intro w _ hw
+    change ((PiLp.single 2 e.tgt φ : PiLp 2 fun w ↦ wordSector z a' X v w) w :
+      RingSpace z a' X (n * R)) = 0
+    rw [PiLp.single_eq_of_ne _ hw]
+    rfl
+  · exact fun h ↦ absurd (Finset.mem_univ _) h
+
+/-- The hop gates of all cells with their phases act as the sum of the hops. -/
+private theorem sum_arcOp_hopGate_comp_wordSectorMap [DecidableEq Q] (p : Q → ℂ) :
+    (∑ j : Fin (n * R), ∑ q, p q • ringOp a' (arcOp z X X'
+      (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (hopGate v q))) ∘L wordSectorMap z a' X v =
+        wordSectorMap z a' X v ∘L ∑ e : HopEdge Q (n * R), p e.1.2.2 •
+          blockOp (F := fun w ↦ wordSector z a' X v w) e.src e.tgt
+            (sectorHop z a' X X' v h e) := by
+  refine ContinuousLinearMap.ext fun ψ ↦ ?_
+  have hJ : wordSectorMap z a' X v ψ = ∑ w, (ψ w : RingSpace z a' X (n * R)) := by
+    simp [wordSectorMap, sum_apply]
+  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, hJ]
+  simp only [sum_apply, smul_apply, map_sum, map_smul,
+    wordSectorMap_blockOp_sectorHop z hz a' X X' hv h]
+  refine sum_eq_sum_hopEdge (fun w (j : Fin (n * R)) q ↦ p q • ringOp a' (arcOp z X X'
+    (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (hopGate v q)) (ψ w)) fun w j q hw ↦ ?_
+  rw [arcOp_hopGate_eq_zero z hz a' X X' hv h hw (ψ w).2, smul_zero]
+
+omit hz [IsStandard z.1 a'] [IsStandard X X'] hv in
+/-- The hopping gate on an arc in terms of the hop gates and their adjoints. -/
+private theorem arcOp_sectorHoppingGate (p : Q → ℂ) (j : ℤ) :
+    ringOp a' (arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) j (sectorHoppingGate v p)) =
+      -(∑ q, p q • ringOp a' (arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) j
+          (hopGate v q)) +
+        ∑ q, star (p q) • ringOp a' (arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) j
+          (hopGate v q)†)) := by
+  rw [sectorHoppingGate, ringOp_arcOp_neg, ringOp_arcOp_sum, ← Finset.sum_add_distrib]
+  simp only [arcOp_add, arcOp_smul, ringOp_add, ringOp_smul]
+
+/-- The hopping gates act on the sectors of the clock words as the hopping of the idle marks.
+`module: sector-clock-form.form` -/
+theorem sum_arcOp_sectorHoppingGate_comp_wordSectorMap [DecidableEq Q] (p : Q → ℂ) :
+    (∑ j : Fin (n * R), ringOp a' (arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (j : ℕ)
+      (sectorHoppingGate v p))) ∘L wordSectorMap z a' X v =
+        -(wordSectorMap z a' X v ∘L ∑ e : HopEdge Q (n * R),
+          (p e.1.2.2 • blockOp (F := fun w ↦ wordSector z a' X v w) e.src e.tgt
+              (sectorHop z a' X X' v h e) +
+            adjoint (p e.1.2.2 • blockOp (F := fun w ↦ wordSector z a' X v w) e.src e.tgt
+              (sectorHop z a' X X' v h e)))) := by
+  have hA := sum_arcOp_hopGate_comp_wordSectorMap z hz a' X X' hv h p
+  set A := ∑ j : Fin (n * R), ∑ q, p q • ringOp a' (arcOp z X X'
+      (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (hopGate v q)) with hA'
+  have hAd : adjoint A = ∑ j : Fin (n * R), ∑ q, star (p q) • ringOp a' (arcOp z X X'
+      (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (hopGate v q)†) := by
+    rw [hA', map_sum]
+    refine Finset.sum_congr rfl fun j _ ↦ (map_sum _ _ _).trans (Finset.sum_congr rfl fun q _ ↦ ?_)
+    rw [map_smulₛₗ, adjoint_ringOp_arcOp z a' X X' _ _ hz]
+    rfl
+  have hgate : ∑ j : Fin (n * R), ringOp a' (arcOp z X X'
+      (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (sectorHoppingGate v p)) =
+        -(A + adjoint A) := by
+    rw [hAd, hA', ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun j _ ↦ arcOp_sectorHoppingGate z a' X X' h p j
+  rw [hgate]
+  refine neg_add_adjoint_comp (adjoint_wordSectorMap_comp_self z a' X hv) hA
+    (comp_wordSectorMap_eq z a' X hv (S := adjoint A) fun w ψ hψ ↦ ?_)
+  rw [hAd]
+  simp only [sum_apply, smul_apply]
+  exact Submodule.sum_mem _ fun j _ ↦ Submodule.sum_mem _ fun q _ ↦
+    Submodule.smul_mem _ _ (arcOp_dagger_hopGate_mem z hz a' X X' hv h j q w hψ)
 
 end Center
 
