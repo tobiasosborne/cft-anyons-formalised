@@ -70,6 +70,7 @@ import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LiftedMobius
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
+import CftAnyons.Defs.LocalImplementers
 import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LocalRigidity
@@ -123,6 +124,7 @@ import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
+import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
@@ -130,6 +132,7 @@ import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.UnitSite
 import CftAnyons.Defs.UnitWord
 import CftAnyons.Defs.Virasoro
+import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.BoundedListBlocks
