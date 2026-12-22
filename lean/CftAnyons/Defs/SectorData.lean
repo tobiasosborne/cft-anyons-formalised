@@ -10,8 +10,8 @@ public import CftAnyons.Defs.CovariantSector
 /-!
 # Lists of sectors and the vacuum
 
-A finite list of sectors of a net on `H` is a family `S : ι → SectorData H`, whose members carry their
-own Hilbert spaces. That they are covariant sectors is the separate hypothesis
+A finite list of sectors of a net on `H` is a family `S : ι → SectorData H`, whose members carry
+their own Hilbert spaces. That they are covariant sectors is the separate hypothesis
 `SectorData.IsSectorOf`. The list with the vacuum added is a family on `Option ι`.
 -/
 
