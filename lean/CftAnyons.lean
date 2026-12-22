@@ -720,6 +720,8 @@ import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.MovingVacuum
 import CftAnyons.Results.Nets.MovingVacuum.Moves
 import CftAnyons.Results.Nets.MovingVacuumDataExists
+import CftAnyons.Results.Nets.MovingVacuumDataExists.Equidistant
+import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
