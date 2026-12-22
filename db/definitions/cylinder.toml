@@ -1,0 +1,118 @@
+# The full net on the cylinder: double cones, the net, its time-zero net and its covariance (tranche cylinder, L94 ⟨1⟩5).
+# Lean draft that elaborates: scratch/cylinder/CylinderNetDraft.lean (planned files lean/CftAnyons/Defs/DoubleCone.lean,
+# CylinderNet.lean and ChiralCylinderNet.lean). Under review: audits/2026-12-22-cylinder-net.md. No module rests on it
+# before the ruling. The geometry (deck maps, diamonds, causal complement, lifted Möbius maps) is in circle-nets.toml.
+
+[[definition]]
+id = "double-cone"
+term = "double cone of the cylinder"
+statement = '''A double cone is a set $O=\bigcup_{k\in\mathbb Z}\delta^kP\subset\mathbb R^2$ \dref{cylinder-double-cone} with $P=(p_R,q_R)\times(p_L,q_L)$ an open box whose two side lengths lie in $(0,2\pi)$, in the coordinates $(a_R,a_L)=(t-x,t+x)$ \dref{cylinder-deck}. It is the preimage in the cover of a double cone of the cylinder $E$. Double cones are ordered by inclusion.'''
+notes = '''W36 Lemma 6. A double cone of E is given by its preimage, so inclusion, closure and the causal complement in E are those of the preimages (closure_cylinderLift, cylinder-causal-complement). The pair of projected arcs does not determine the cone: the time translate by 2π has the same projections and is a different double cone.'''
+lean = "def CftAnyons.DoubleCone"
+lean_status = "todo"
+uses = ["cylinder-double-cone", "cylinder-deck"]
+lean_form = '''def DoubleCone := {O : Set (ℝ × ℝ) // ∃ pR qR pL qL : ℝ, pR < qR ∧ qR - pR < 2 * Real.pi ∧ pL < qL ∧
+  qL - pL < 2 * Real.pi ∧ O = cylinderLift (Set.Ioo pR qR ×ˢ Set.Ioo pL qL)}
+-- SetLike and PartialOrder (inclusion) as for ProperArc'''
+
+[[definition]]
+id = "time-zero-cone"
+term = "time-zero double cone of an arc"
+statement = '''For a proper arc $I$ \dref{proper-circle-arc} the time-zero double cone $O_I$ is the set of $(a_R,a_L)\in\mathbb R^2$ such that $C^{-1}(e^{\ii\theta})\in I$ for every $\theta$ between $-a_R$ and $a_L$, where $C$ is the Cayley map \dref{net-cayley}. With $a_R=t-x$ and $a_L=t+x$ this is the interval $[x-\abs{t},x+\abs{t}]$ at time zero. For $a<b<a+1$ the cone of $\TurnArc{a}{b}$ \dref{turn-arc} is $\bigcup_k\delta^k\tilde O_{(2\pi a,2\pi b)}$ \dref{time-zero-diamond}.'''
+notes = '''W36 §1: O_I is the image of Õ_Ĩ = (−Ĩ) × Ĩ for a lift Ĩ of I. The condition on the interval between −a_R and a_L needs no choice of a lift; the last sentence is a rule proved with the definition, and since every proper arc is a turn arc (arc-lifts.exists_turn_arc) it determines O_I. Isotony in I is immediate from this form.'''
+lean = "def CftAnyons.ProperArc.timeZeroCone (I : ProperArc) : DoubleCone"
+lean_status = "todo"
+uses = ["double-cone", "proper-circle-arc", "net-cayley", "turn-arc", "time-zero-diamond", "imaginary-unit"]
+lean_form = '''def ProperArc.timeZeroCone (I : ProperArc) : DoubleCone :=
+  ⟨{x | ∀ θ ∈ Set.uIcc (-x.1) x.2, netCayley.symm (Circle.exp θ) ∈ I}, _⟩
+-- rule: ((ProperArc.ofTurnIoo a b hab hb).timeZeroCone : Set (ℝ × ℝ)) = cylinderLift (timeZeroDiamond (2πa) (2πb))'''
+
+[[definition]]
+id = "cylinder-net"
+term = "net on the cylinder"
+statement = '''On a complex Hilbert space $H$, a net on the cylinder consists of an inclusion-monotone assignment $O\mapsto A(O)$ from the double cones \dref{double-cone} to von Neumann algebras on $H$ (isotony), such that $A(O_1)$ and $A(O_2)$ commute elementwise whenever $O_1$ lies in the causal complement of $O_2$ \dref{cylinder-causal-complement} (locality), together with a vector $\Omega\in H$ of norm one, the vacuum. No covariance, no positivity and no further property of $\Omega$ is part of the notion.'''
+notes = '''L94 §1 supplies "a positive-energy two-dimensional conformal net on the cylinder, covariant under the two lifted Möbius groups". As for circle-net (ruling 4 of briefs/l94.md) this entry is the bare object and every further property is a separate predicate. Locality is used only to make the time-zero net a net on the circle; the generation of double cones uses isotony alone. Example: every local Möbius-covariant net on the circle, chiral-cylinder-net; and for a commutative von Neumann algebra M the constant net A(O) = M.'''
+lean = "structure CftAnyons.CylinderNet"
+lean_status = "todo"
+uses = ["double-cone", "cylinder-causal-complement"]
+lean_form = '''structure CylinderNet (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] where
+  algebras : DoubleCone →o VonNeumannAlgebra H
+  locality {O₁ O₂ : DoubleCone} : (O₁ : Set (ℝ × ℝ)) ⊆ cylinderCausalCompl (O₂ : Set (ℝ × ℝ)) →
+    ∀ a ∈ algebras O₁, ∀ b ∈ algebras O₂, Commute a b
+  vacuum : H
+  vacuum_norm : ‖vacuum‖ = 1'''
+
+[[definition]]
+id = "time-zero-net"
+term = "time-zero net of a net on the cylinder"
+statement = '''The time-zero net $B$ of a net on the cylinder $A$ \dref{cylinder-net} is the net on the circle \dref{circle-net} with $B(I)=A(O_I)$ for every proper arc $I$ \dref{time-zero-cone} and the same vacuum. It is local because the time-zero cones of disjoint arcs are spacelike.'''
+notes = '''L94 §1, full case: "Write B(I) for its time-zero diamond algebras". This is a definition, so the identification of B(I) with the algebra of the time-zero diamond is no hypothesis. The hypotheses of L38 §1 and L76 §1 are the predicates of circle-net on B. If the unitaries R(x) implement the spatial rotations, the lifted pairs (· − 2πx, · + 2πx), they are covariant for B in the sense of circle-net-rotations.'''
+lean = "def CftAnyons.CylinderNet.timeZeroNet (A : CylinderNet H) : CircleNet H"
+lean_status = "todo"
+uses = ["cylinder-net", "circle-net", "time-zero-cone"]
+lean_form = '''def CylinderNet.timeZeroNet (A : CylinderNet H) : CircleNet H where
+  algebras := ⟨fun I ↦ A.algebras I.timeZeroCone, _⟩
+  locality := _
+  vacuum := A.vacuum
+  vacuum_norm := A.vacuum_norm'''
+
+[[definition]]
+id = "cylinder-net-implements"
+term = "implementation of a pair of maps on a net on the cylinder"
+statement = '''Let $A$ be a net on the cylinder \dref{cylinder-net}, $u\in\BH{H}$ and $\varphi_R,\varphi_L\colon\mathbb R\to\mathbb R$. The operator $u$ implements the pair $(\varphi_R,\varphi_L)$ on $A$ if $uA(O)\adj{u}=A(O')$ for all double cones $O,O'$ \dref{double-cone} with $O'=(\varphi_R\times\varphi_L)(O)$.'''
+notes = '''The pair acts by (a_R, a_L) ↦ (φ_R a_R, φ_L a_L), W36 §1. For lifted Möbius maps the image of a double cone is a double cone (cylinder-generation.image), so the condition is not void; the relational form avoids carrying that proof in the definition. The pair itself is retained, not its projective class (ruling 10 and note 8 of briefs/l94.md): (· + 2π, · + 2π) is the time translation by 2π and moves double cones, (· − 2π, · + 2π) is a deck transformation and fixes each of them.'''
+lean = "def CftAnyons.CylinderNet.Implements (A : CylinderNet H) (u : H →L[ℂ] H) (φR φL : ℝ → ℝ) : Prop"
+lean_status = "todo"
+uses = ["cylinder-net", "double-cone", "adjoint", "bounded-operators"]
+lean_form = '''def CylinderNet.Implements (A : CylinderNet H) (u : H →L[ℂ] H) (φR φL : ℝ → ℝ) : Prop :=
+  ∀ O O' : DoubleCone, (O' : Set (ℝ × ℝ)) = Prod.map φR φL '' (O : Set (ℝ × ℝ)) →
+    (fun T : H →L[ℂ] H ↦ u * T * star u) '' (A.algebras O : Set (H →L[ℂ] H)) =
+      (A.algebras O' : Set (H →L[ℂ] H))'''
+
+[[definition]]
+id = "cylinder-net-covariant"
+term = "covariance under pairs of lifted Möbius maps"
+statement = '''A net on the cylinder $A$ is covariant under pairs of lifted Möbius maps if for all lifted Möbius maps $\varphi_R,\varphi_L$ \dref{lifted-mobius-map} some unitary on $H$ implements the pair $(\varphi_R,\varphi_L)$ on $A$ \dref{cylinder-net-implements}.'''
+notes = '''L94 §1: "covariant under the two lifted Möbius groups". A projective unitary representation of the product of the two covers that acts covariantly gives this at once. The source has a representation, with continuity, positive energy and invariant vacuum; the generation of double cones uses only one implementing unitary for each pair, so only that is assumed. What the vacuum choice of L76 §§2–3 needs, two commuting positive light translations with half-sided inclusions, is a separate hypothesis of the star.'''
+lean = "def CftAnyons.CylinderNet.IsMobiusCovariant (A : CylinderNet H) : Prop"
+lean_status = "todo"
+uses = ["cylinder-net-implements", "lifted-mobius-map", "unitary"]
+lean_form = '''def CylinderNet.IsMobiusCovariant (A : CylinderNet H) : Prop :=
+  ∀ φR φL : ℝ → ℝ, IsLiftedMobius φR → IsLiftedMobius φL →
+    ∃ u : unitary (H →L[ℂ] H), A.Implements u φR φL'''
+
+[[definition]]
+id = "cylinder-net-time"
+term = "implementation of cylinder time"
+statement = '''A family $V(s)\in\BH{H}$, $s\in\mathbb R$, implements cylinder time on a net on the cylinder $A$ if for every real $s$ the operator $V(s)$ implements the pair $(a\mapsto a+s,\,a\mapsto a+s)$ on $A$ \dref{cylinder-net-implements}, that is $V(s)A(O)\adj{V(s)}=A(O+(s,s))$ for every double cone $O$ \dref{double-cone}.'''
+notes = '''Ruling 10: that the given dynamics implements the time translation of the two lifted Möbius groups is an explicit hypothesis about the lifted pair. L94 §1 calls D "its generator of cylinder time". In use V(s) = stripUnitary X s = e^{isD} for the heat X = e^{−D} of net-dynamics. A time translation by s adds (s, s) in the coordinates (a_R, a_L) = (t − x, t + x). No group law, continuity or unitarity is asked here; for the strip unitary group they are theorems.'''
+lean = "def CftAnyons.CylinderNet.IsTimeCovariant (A : CylinderNet H) (V : ℝ → H →L[ℂ] H) : Prop"
+lean_status = "todo"
+uses = ["cylinder-net-implements", "double-cone", "bounded-operators", "adjoint"]
+lean_form = '''def CylinderNet.IsTimeCovariant (A : CylinderNet H) (V : ℝ → H →L[ℂ] H) : Prop :=
+  ∀ s : ℝ, A.Implements (V s) (· + s) (· + s)'''
+
+[[definition]]
+id = "double-cone-left-arc"
+term = "left arc of a double cone"
+statement = '''The left arc of a double cone $O$ \dref{double-cone} is the proper arc \dref{proper-circle-arc} of the points $C^{-1}(e^{\ii a_L})$ with $(a_R,a_L)\in O$, where $C$ is the Cayley map \dref{net-cayley}. For the box $(p_R,q_R)\times(p_L,q_L)$ it is the image of $(p_L,q_L)$, and for a time-zero cone \dref{time-zero-cone} $O_I$ it is $I$.'''
+notes = '''The projection of a double cone along the right-moving rays. Used for the example chiral-cylinder-net only.'''
+lean = "def CftAnyons.DoubleCone.leftArc (O : DoubleCone) : ProperArc"
+lean_status = "todo"
+uses = ["double-cone", "time-zero-cone", "proper-circle-arc", "net-cayley", "imaginary-unit"]
+lean_form = '''noncomputable def DoubleCone.leftArc (O : DoubleCone) : ProperArc :=
+  ⟨(fun x : ℝ × ℝ ↦ netCayley.symm (Circle.exp x.2)) '' (O : Set (ℝ × ℝ)), _⟩'''
+
+[[definition]]
+id = "chiral-cylinder-net"
+term = "chiral net viewed on the cylinder"
+statement = '''A local Möbius-covariant net $A$ on the circle \dref{local-mobius-net} gives a net on the cylinder \dref{cylinder-net}, $O\mapsto A(I)$ with $I$ the left arc of $O$ \dref{double-cone-left-arc}, with the same vacuum. Its time-zero net \dref{time-zero-net} is the net on the circle underlying $A$ \dref{local-mobius-net-to-circle-net}, it is covariant under pairs of lifted Möbius maps \dref{cylinder-net-covariant}, and $s\mapsto U(\NetRot{s})$ implements cylinder time \dref{cylinder-net-time}.'''
+notes = '''The example of the structure and of both predicates, and the chiral input of L94 with trivial second ray: the right factor acts trivially. With trivial-mobius-net it is an unconditional example in which all hypotheses of cylinder-generation hold.'''
+lean = "def CftAnyons.LocalMobiusNet.toCylinderNet (A : LocalMobiusNet H) : CylinderNet H"
+lean_status = "todo"
+uses = ["cylinder-net", "local-mobius-net", "double-cone-left-arc", "time-zero-net", "local-mobius-net-to-circle-net", "cylinder-net-covariant", "cylinder-net-time", "net-mobius-rotation"]
+lean_form = '''noncomputable def LocalMobiusNet.toCylinderNet (A : LocalMobiusNet H) : CylinderNet H where
+  algebras := ⟨fun O ↦ A.algebras O.leftArc, _⟩
+  locality := _
+  vacuum := A.vacuum
+  vacuum_norm := A.vacuum_norm'''
