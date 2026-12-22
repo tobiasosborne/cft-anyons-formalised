@@ -1,0 +1,59 @@
+id = "hilbert-direct-limit"
+title = "Isometries between Hilbert spaces have a Hilbert direct limit"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["L42"]
+source_files = ["research/net-vector-limit.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Limits.HilbertDirectLimit"
+prover = ""
+reviewer = ""
+notes = '''Finding B2 of audits/2026-12-22.md: L42 §1 writes $\mathcal G=\varinjlim\mathcal K_k$ with isometries $j_k$, and the limit modules (vector-limit,
+observable-limit-irreducible, vacuum-gns, vector-heat-limit) take the space and the isometries as hypotheses. This module supplies them, in the
+form of those hypotheses. Mathlib has the limit of metric spaces, Metric.InductiveLimit, and the algebraic Module.DirectLimit, but no inner
+product on a direct limit. The limit space lives in the universe of the stages. The stages need not be complete. The Lean file ends with an
+example that applies observable-limit-irreducible.exists to the constructed limit; this is the only use of that input, and it does not enter the
+proof. unique is the universal property among dense limits.'''
+
+[[input]]
+kind = "module"
+name = "limit_rep"
+ref = "observable-limit-irreducible.exists"
+type = '''representations of an observable tower on a Hilbert space G with compatible isometries of dense union of ranges; used only in an example'''
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[output]]
+name = "exists"
+type = '''{K : ℕ → Type u} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] (V : ∀ k, K k →ₗᵢ[ℂ] K (k + 1)) :
+    ∃ (G : Type u) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, K k →ₗᵢ[ℂ] G), (∀ k (ψ : K k), j (k + 1) (V k ψ) = j k ψ) ∧
+        Dense (⋃ k, Set.range (j k))'''
+statement = '''Let $K_k$, $k\in\NN$, be complex inner product spaces and $V_k\colon K_k\to K_{k+1}$ linear isometries (\dref{isometry}). There are a complex Hilbert space $G$ and linear isometries $j_k\colon K_k\to G$ with $j_{k+1}V_k=j_k$ for every $k$ such that the union of the ranges of the $j_k$ is dense in $G$.'''
+lean = "CftAnyons.exists_hilbertDirectLimit"
+
+[[output]]
+name = "unique"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] (V : ∀ k, K k →ₗᵢ[ℂ] K (k + 1))
+    {G G' : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup G'] [InnerProductSpace ℂ G'] [CompleteSpace G']
+    (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (V k ψ) = j k ψ)
+    (hdense : Dense (⋃ k, Set.range (j k)))
+    (j' : ∀ k, K k →ₗᵢ[ℂ] G') (hj' : ∀ k (ψ : K k), j' (k + 1) (V k ψ) = j' k ψ)
+    (hdense' : Dense (⋃ k, Set.range (j' k))) :
+    ∃! U : G ≃ₗᵢ[ℂ] G', ∀ k (ψ : K k), U (j k ψ) = j' k ψ'''
+statement = '''Let $(G,(j_k))$ and $(G',(j'_k))$ be complex Hilbert spaces with linear isometries from the $K_k$ such that $j_{k+1}V_k=j_k$ and $j'_{k+1}V_k=j'_k$ for every $k$, each with a dense union of ranges. There is exactly one unitary $U\colon G\to G'$ with $Uj_k=j'_k$ for every $k$.'''
+lean = "CftAnyons.existsUnique_hilbertDirectLimit_equiv"
