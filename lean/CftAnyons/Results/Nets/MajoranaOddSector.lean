@@ -19,6 +19,7 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Limits.SmearedProbe
+import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
 import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
 import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
@@ -42,9 +43,13 @@ intertwines it with the vacuum.
 * `CftAnyons.exists_isCovariantSector_majoranaOdd`: the sector, with a Hilbert basis of eigenvectors
   of its heat.
 * `CftAnyons.eq_zero_of_intertwines_majoranaOdd`: there is no intertwiner to the vacuum.
+* `CftAnyons.exists_isCovariantSector_vacuum_majoranaOdd`: the vacuum and the odd part as two
+  sectors of one completely rational net.
 -/
 
 @[expose] public section
+
+universe u
 
 open ContinuousLinearMap
 
@@ -322,5 +327,29 @@ private theorem exists_two_sectors_of_net {F H K : Type*} [NormedAddCommGroup F]
   exact ⟨A, X₀, π, U, X, hA, hrat, CircleNet.isCovariantSector_vacuum
     (isIrreducible_of_even hc hj hA) hrat.rotation hrat.dynamics, hsec, fun x ↦ hstrip _, hU,
     fun T hT ↦ eq_zero_of_intertwines_majoranaOdd hc hj hj₁ hπ fun I a ha ↦ hT I a (hA I ▸ ha)⟩
+
+/-- The even part of the real free fermion is a completely rational vacuum net with two irreducible
+covariant sectors: the vacuum with spin `0` and the odd part with spin `1 / 2`. In both the
+rotations are the strip unitaries of the heat, in the same normalisation. No bounded operator other
+than zero intertwines the two. `module: majorana-odd-sector.two_sectors` -/
+theorem exists_isCovariantSector_vacuum_majoranaOdd {F H K : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ) :
+    ∃ (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+      (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) (fun _ a ↦ a)
+        (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ 0 ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π U X (1 / 2) ∧
+      (∀ x : ℝ, (A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H) =
+        stripUnitary X₀ (2 * Real.pi * x)) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      ∀ T : K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L π I a = a ∘L T) → T = 0 :=
+  exists_two_sectors_of_net hc hj hj₁ (exists_isCompletelyRationalVacuumNet_majorana hc hj)
 
 end CftAnyons
