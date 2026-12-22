@@ -1,0 +1,49 @@
+\modulehead{ring-clock-transport}{The clock Hamiltonian of the neutral ring on the letter code}
+Let $N=nR\ge2$ and let $b$ be orthonormal copies of the unit in $B$ (\dref{unit-copies}), one for each decorated letter
+(\dref{sparse-clock-letter}). For a word $u$ of $N$ decorated letters let $e_u$ be its basis vector and $b_u$ its unit word
+(\dref{unit-word}). The $e_u$ are an orthonormal basis of the space of decorated words (\dref{sparse-clock-word-space}), and
+$Je_u=b_u$ (\dref{word-ring-map}). Sites are counted modulo $N$, and $\chi(S)$ is $1$ if $S$ holds and $0$ otherwise.
+
+\emph{Isometry and range.} We apply \mref{neutral-chart-bridge.bridge} to the unit of the centre and the morphism
+$f=\one_{\funit}$. The half-braiding of the unit consists of unitors, so it is unitary (\dref{unitary-half-braiding}), and
+$\End{\funit}=\CC\one$ since $\cat$ is a fusion category. It remains to see that $f$ has norm one in the trace form. The
+evaluation of the given standard solution (\dref{standard-solution}) of $\funit$ is $x\lambda$ and its coevaluation is
+$y\adj\lambda$, with $\lambda$ the unitor $\funit\otimes\funit\to\funit$ and $x,y\in\CC$. The conjugate equations give $xy=1$, and
+the standard property gives $\abs x^2=\abs y^2$. So $\abs x^2=1$, and this is the value of the trace form at
+$(\one_{\funit},\one_{\funit})$. The bridge therefore gives an isometry with $e_u\mapsto b_uf=b_u$, which is $J$, and its range
+is $\bigcap_j\ker P_j$. In particular $P_jJ=0$.
+
+\emph{One gate.} Let $k$ be $1$ or $2$, let $t$ be a matrix on words of length $k$, the first index being the input, and let
+$g(t)_{[j]}$ be the arc operator (\dref{arc-operator}) at $j$ of its gate (\dref{word-gate}). The window at $j$ is $j$ for $k=1$ and
+$(j,j+1)$ for $k=2$. Its sites are distinct because $N\ge2$. Let $u_{(j)}$ be the word of the letters of $u$ in the window, in
+this order. The gate clause of the bridge, with its scalar equal to $0$, says that $g(t)_{[j]}$ maps $b_u$ to the sum over the words $p'$ of
+length $k$ of $t(u_{(j)},p')$ times the unit word of $u$ with $p'$ put into the window. The words obtained in this way are
+exactly the words $w$ that agree with $u$ outside the window, each once, with $p'=w_{(j)}$. Hence
+\begin{equation*}
+ g(t)_{[j]}Je_u=\sum_w\chi(u=w\text{ outside the window at }j)\;t(u_{(j)},w_{(j)})\,Je_w .\tag{$*$}
+\end{equation*}
+At the seam $j=N-1$ the window is $(N-1,0)$, and the letter at $N-1$ comes first. For $N=2$ the two bonds have the windows
+$(0,1)$ and $(1,0)$. Nothing lies outside them, so each contributes a term for every $w$: $t((u_0,u_1),(w_0,w_1))$ and
+$t((u_1,u_0),(w_1,w_0))$.
+
+\emph{Sum over the ring.} For an operator $L$ on the decorated words, $JLe_u=\sum_w\ip{e_w}{Le_u}Je_w$. We compare this with
+the sum of $(*)$ over $j$. Let $\delta=N^{-2}$, and let $C_2,G_2$ be the gates of the selector pair (\dref{selector-pair})
+at $\delta$ and of the hopping pair (\dref{hopping-pair}), $M$ and $Q_j$ those of the mark cost (\dref{mark-site}) and of
+the program at $j$ (\dref{program-site}). Let $C_w,G_w,B_w$ be the clock selector, the mark hopping and the program on words, as
+in \dref{clock-word-hamiltonian}. Their matrix elements are given by \mref{clock-word-matrix.selector},
+\mref{clock-word-matrix.hopping} and \mref{clock-word-matrix.program}. They are sums over $j$ of exactly the coefficients
+in $(*)$, for the hopping up to the extra term $N^{-2}\chi(u=w)$. So
+\[
+ \sum_j(C_2)_{[j]}J=JC_w,\qquad \sum_j\bigl(M_{[j]}+(G_2)_{[j]}\bigr)J=J(G_w-N^{-2}),\qquad \sum_j(Q_j)_{[j]}J=JB_w .
+\]
+
+\emph{The Hamiltonian.} Let $s=N^2$ and $c=2(1-Z_N^{-1})-N^{-2}$. Taking the arc operator is linear and unital. So by
+\dref{ring-clock-hamiltonian}, \dref{clock-site-term}, \dref{clock-bond-term} and \dref{unused-projection},
+\[
+ H=s^{54}\Bigl(\sum_jP_j+\sum_j(C_2)_{[j]}\Bigr)+s^{20}\Bigl(\sum_jM_{[j]}+\sum_j(G_2)_{[j]}-c\Bigr)+\sum_j(Q_j)_{[j]} .
+\]
+Here the scalar $c/N$ of the one-block term has been summed over $N$ blocks. Multiplying by $J$ on the right and using $P_jJ=0$,
+\[
+ HJ=J\bigl(s^{54}C_w+s^{20}(G_w-N^{-2}-c)+B_w\bigr).
+\]
+Since $N^{-2}+c=2(1-Z_N^{-1})$, the bracket is $H_w$. The input \mref{ring-clock-form.unit} is not needed.
