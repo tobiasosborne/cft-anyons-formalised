@@ -19,3 +19,31 @@ citation, link, form. Check `~/Projects/cft-anyons` and its notes for links befo
 | `schottenloher/` | Schottenloher, arXiv:1309.5891v1 | PDF |
 | `sinclair/` | Sinclair, Type III notes (2024 course), https://www.math.purdue.edu/~tsincla/Type_III_Notes.pdf | PDF |
 | `rieffel-van-daele/` | Rieffel, Van Daele, A bounded operator approach to Tomita-Takesaki theory, Pacific J. Math. 69 (1977) 187-221, https://msp.org/pjm/1977/69-1/pjm-v69-n1-p17-p.pdf | PDF |
+| `virasoro/` | Kawahigashi, Longo, Classification of local conformal nets. Case c < 1, arXiv:math-ph/0201015v3 | PDF |
+| `virasoro/` | Carpi, On the representation theory of Virasoro nets, arXiv:math/0306425v1 | PDF |
+| `virasoro/` | Weiner, Restricting positive energy representations of Diff⁺(S¹) to the stabilizer of n points, arXiv:math/0702704v2 | PDF |
+| `virasoro/` | Toledano Laredo, Integrating unitary representations of infinite-dimensional Lie groups, arXiv:math/0106195v1 | PDF |
+| `virasoro/` | Toledano Laredo, Fusion of positive energy representations of LSpin(2n), thesis, arXiv:math/0409044v1 | PDF |
+| `virasoro/` | Longo, Conformal subnets and intermediate subfactors, arXiv:math/0102196v2 | PDF |
+| `virasoro/` | Xu, Algebraic coset conformal field theories, arXiv:math/9810035v2 | PDF |
+| `virasoro/` | Xu, Jones-Wassermann subfactors for disconnected intervals, arXiv:q-alg/9704003v1 | PDF |
+| `virasoro/` | Xu, Strong additivity and conformal nets, arXiv:math/0303266v2 | PDF |
+| `virasoro/` | Wassermann, Operator algebras and conformal field theory III, arXiv:math/9806031 | PDF |
+| `virasoro/` | Böckenhauer, Localized endomorphisms of the chiral Ising model, arXiv:hep-th/9407079v2 | PDF |
+| `virasoro/` | Bostelmann, Lechner, Morsella, Scaling limits of integrable quantum field theories, arXiv:1105.2781v2 | PDF |
+| `virasoro/` | Camassa, Longo, Tanimoto, Weiner, Thermal states in conformal QFT II, arXiv:1109.2064v3 | PDF |
+| `virasoro/` | Carpi, Kawahigashi, Longo, Structure and classification of superconformal nets, arXiv:0705.3609v2 | PDF |
+| `virasoro/` | Kawahigashi, Longo, Local conformal nets arising from framed vertex operator algebras, arXiv:math/0407263v2 | PDF |
+| `sectors/` | Weiner, Conformal covariance and positivity of energy in charged sectors, arXiv:math-ph/0507066v1 | PDF |
+| `sectors/` | Longo, Xu, Topological sectors and a dichotomy in conformal field theory, arXiv:math/0309366v3 | PDF |
+| `sectors/` | Henriques, Loop groups and diffeomorphism groups of the circle as colimits, arXiv:1706.08471v3 | PDF |
+| `covariance/` | Morinelli, Tanimoto, Weiner, Conformal covariance and the split property, arXiv:1609.02196v2 | PDF |
+| `covariance/` | D'Antoni, Longo, Rădulescu, Conformal nets, maximal temperature and models from free probability, arXiv:math/9810003v1 | PDF |
+| `covariance/` | D'Antoni, Fredenhagen, Köster, Implementation of conformal covariance by diffeomorphism symmetry, arXiv:math-ph/0312017v1 | PDF |
+| `covariance/` | Fewster, Hollands, Quantum energy inequalities in two-dimensional conformal field theory, arXiv:math-ph/0412028v2 | PDF |
+| `covariance/` | Buchholz, D'Antoni, Longo, Nuclearity and thermal states in conformal field theory, arXiv:math-ph/0603083v2 | PDF |
+| `covariance/` | Guido, Longo, The conformal spin and statistics theorem, arXiv:hep-th/9505059v1 | PDF |
+| `bdh/` | Bartels, Douglas, Henriques, Conformal nets I, II, III, arXiv:1302.2604, arXiv:1409.8672, arXiv:1310.8263v4 | PDF |
+| `full-cft/` | Kawahigashi, Longo, Classification of two-dimensional local conformal nets with c < 1 and 2-cohomology vanishing for tensor categories, arXiv:math-ph/0304022v1 | PDF |
+| `controls/` | Bischoff, Models in boundary quantum field theory associated with lattices and loop group models, arXiv:1108.4889 | PDF |
+| `controls/` | Buchholz, Schulz-Mirbach, Haag duality in conformal quantum field theory, Rev. Math. Phys. 2 (1990), preprint DESY 90-040, https://inspirehep.net/files/1137e461351aba62fbcbd0177855b360 | PDF scan, no text layer |
