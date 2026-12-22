@@ -2,12 +2,15 @@ id = "angular-collars"
 title = "Angular collars for bank refinement circuits"
 kind = "theorem"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "f05831add488abb235dc6bcc31a5eee75b631e79841ea232aaebca14511173ed"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.AngularCollars"
-notes = '''L41 §4 and its review, using the periodic bank of §3 and W18 items 5 and 7. The turn endpoints of the enlarged run, the outward rounding and the sum over the stages are in collar-arithmetic. A parent has t microscopic sites and a child has s; a parent pair of children therefore has 2s sites. The periodic bank mask retains the first t sites in each pair. The initial pair gates preserve whole parent windows; depth counts only the subsequent disjoint layers. The hypotheses on the layers are those of bin-circuit and bin-gate for a ring of m = 2n children: start in ZMod m, size at most width, runs disjoint on the child grid, and the product G is written in the form of bin-circuit-operator. A gate may have size zero, as in bin-gate; its algebra consists of the scalars and it never meets the window. A gate with s · size > M is excluded by the last hypothesis on a gate; a consumer obtains s · size ≤ M from the properness of the enlarged run as soon as there is a layer. Pair gates may be listed in any order, and the conclusion holds even if a pair is used more than once. Starts of windows use integer lifts and are reduced modulo the microscopic ring size. The enlarged run must still be proper. Width minus one uses natural subtraction, so width zero permits only scalar gates. The conclusion iterates: s is the parent size t of the next stage, and the enlarged run consists of 2k + 2d parents of that stage from the lift 2j − d. The allowance per end is d/(2n) = depth · (width − 1)/(2n) turns, which with the source constants 16 and 14 is 104/n as in the review (the source writes 16 · 14/(2n)). Drafted by a GPT-6.2 Sol design worker (2026-12-21); interface checked against the source and revised by the orchestrator (2026-12-22).'''
+prover = "GPT-6.2 Sol"
+reviewer = "Claude Opus 5.6"
+notes = '''L41 §4 and its review, using the periodic bank of §3 and W18 items 5 and 7. The turn endpoints of the enlarged run, the outward rounding and the sum over the stages are in collar-arithmetic. A parent has t microscopic sites and a child has s; a parent pair of children therefore has 2s sites. The periodic bank mask retains the first t sites in each pair. The initial pair gates preserve whole parent windows; depth counts only the subsequent disjoint layers. The hypotheses on the layers are those of bin-circuit and bin-gate for a ring of m = 2n children: start in ZMod m, size at most width, runs disjoint on the child grid, and the product G is written in the form of bin-circuit-operator. A gate may have size zero, as in bin-gate; its algebra consists of the scalars and it never meets the window. The properness of the enlarged run gives 2 · size ≤ m for every gate that occurs, so no gate covers the ring; at early stages, where a circuit may contain larger gates, properness fails and support says nothing. Pair gates may be listed in any order, and the conclusion holds even if a pair is used more than once. Starts of windows use integer lifts and are reduced modulo the microscopic ring size. The enlarged run must still be proper. Width minus one uses natural subtraction, so width zero permits only scalar gates. The conclusion iterates: s is the parent size t of the next stage, and the enlarged run consists of 2k + 2d parents of that stage from the lift 2j − d. The allowance per end is d/(2n) = depth · (width − 1)/(2n) turns, which with the source constants 16 and 14 is 104/n as in the review (the source writes 16 · 14/(2n)). Drafted by a GPT-6.2 Sol design worker (2026-12-21); interface checked against the source and revised by the orchestrator (2026-12-22).'''
 
 [[input]]
 kind = "module"
@@ -24,16 +27,6 @@ ref = "natural-arc-algebra.commute"
 type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
   (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
   ∀ S ∈ arcSubalgebra Y Y' h i, ∀ T ∈ arcSubalgebra Y Y' h' j, Commute S T'''
-
-[[input]]
-kind = "module"
-name = "gate"
-ref = "natural-arc-algebra.gate"
-type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {g ng m nm m' n' M : ℕ} [NeZero M]
-  (hg : g + ng = M) (hm : m + nm = M) (h' : m' + n' = M) (j i : ZMod M), 1 ≤ g →
-  m' = m + 2 * (g - 1) → m' < M →
-  ∀ W ∈ arcSubalgebra Y Y' hg j, W ∈ unitary (naturalFamilyAlgebra C Y M) →
-  ∀ A ∈ arcSubalgebra Y Y' hm i, W * A * star W ∈ arcSubalgebra Y Y' h' (i - ((g - 1 : ℕ) : ZMod M))'''
 
 [[input]]
 kind = "module"
@@ -167,7 +160,7 @@ type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.
         ∃ h : s * g.2.1 + (M - s * g.2.1) = M,
           g.2.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 h ((s * g.1.val : ℕ) : ZMod M)) →
       let G := (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod *
-        (pairs.map Prod.snd).prod
+        (pairs.map (fun p ↦ p.2)).prod
       ∀ A ∈ arcSubalgebra D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod N),
         G * ι A * star G ∈ arcSubalgebra D.obj.1 D'.obj.1
           (Nat.add_sub_of_le hL.le) (((s : ℤ) * (2 * j - (d : ℤ)) : ℤ) : ZMod M)'''
