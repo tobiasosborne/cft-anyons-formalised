@@ -3,7 +3,7 @@ title = "The group code with one charged mark"
 kind = "lemma"
 strand = "fusion"
 status = "accepted"
-accepted_sha256 = "1839bb8cf5ec327feb6e7b2175ac2c68130d15e1089b86b3c8e908a0850b269e"
+accepted_sha256 = "30b81f9bb5cac07156ab91b170d356e16a3cf1b35482715ace89f762a20e735f"
 rows = ["L68", "L41"]
 source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
@@ -261,7 +261,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     {g : ∀ x : Fin d × Option (ι × Fin R), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow Y t}
     (hg : IsObjectCopies g) (r : ι) {f : z.1 ⟶ b r} (hf : traceForm a' f f = 1) {q : ℂ} (hq : ‖q‖ = 1) :
     adjoint (chargedCode (n := n) z a' g r f q) ∘L chargedCode z a' g r f q = 1'''
-statement = '''Let $\ChCode{g}{f}{p}$ be a charged group code (\dref{charged-group-code}) with $f\colon a\to b_s$ on the ring of $nt$ sites at $z=(a,e)$. Let the pairing of $a$ be standard (\dref{standard-solution}), $R\ge1$, the group letters orthonormal copies (\dref{object-copies}), $f$ of norm one for the trace form (\dref{trace-form}) and $\abs p=1$. Then $\adj{\ChCode{g}{f}{p}}\ChCode{g}{f}{p}=\one$.'''
+statement = '''Let $\ChCode{g}{f}{p}$ be a charged group code (\dref{charged-group-code}) with $f\colon a\to b_s$ on the ring of $nt$ sites at $z=(a,e)$. Let the pairing of $a$ be standard (\dref{standard-solution}), $R\ge1$, the group letters orthonormal copies (\dref{object-copies}), $f$ of norm one for the trace form (\dref{trace-form}) and $\abs p=1$. Then $\adj{(\ChCode{g}{f}{p})}\ChCode{g}{f}{p}=\one$.'''
 lean = "CategoryTheory.Center.chargedCode_isometry"
 
 [[output]]
@@ -286,7 +286,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     {ι : Type*} {Y : C} {n m d R : ℕ} [NeZero n]
     (ζ : ι → Puncture C) (spin : ι → ℝ)
     (e : ∀ x : Option (Fin d) × Option ι, markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y m)
-    (hR : 0 < R) (r : ι) (w : ZMod n → Fin d) :
+    (r : ι) (w : ZMod n → Fin d) :
     let x (l : Fin (n * R)) : Option (Fin d) :=
       if l.modNat.val = 0 then some (w (ZMod.finEquiv n l.divNat)) else none
     chargedSiteCode ζ spin (R := R) e r (spinWordBasis n d w) =
@@ -294,7 +294,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         ((ζ r).unitVector ≫ markWord (e (x l, some r)) (fun o ↦ e (o, none)) (n * R) l x ≫
           (blockPowerIso Y m (n * R)).hom ≫ eqToHom (by rw [Nat.mul_assoc])) :
             (ζ r).obj.obj.1 ⟶ tensorPow Y (n * (R * m)))'''
-statement = '''Let $R\ge1$ and $\ChSite{s}$ be the site code of idle block letters $e$ (\dref{charged-site-code}), $N=nR$. For a spin word $w$ let $x_l=w_{l/R}$ for the blocks $l<N$ divisible by $R$ and $x_l=\varnothing$ otherwise. Then $\ChSite{s}$ sends the basis word $w$ to $N^{-1/2}\sum_{l<N}\mphase{t_s}{N}^l$ times the word with the charged letter $e_{x_l,s}$ at the block $l$ and the letters $e_{x_i}$ at the blocks $i\ne l$, after the normalised identity of $\zeta_s$, regrouped to sites.'''
+statement = '''Let $\ChSite{s}$ be the site code of idle block letters $e$ (\dref{charged-site-code}), $N=nR$. For a spin word $w$ let $x_l=w_{l/R}$ for the blocks $l<N$ divisible by $R$ and $x_l=\varnothing$ otherwise. Then $\ChSite{s}$ sends the basis word $w$ to $N^{-1/2}\sum_{l<N}\mphase{t_s}{N}^l$ times the word with the charged letter $e_{x_l,s}$ at the block $l$ and the letters $e_{x_i}$ at the blocks $i\ne l$, after the normalised identity of $\zeta_s$, regrouped to sites.'''
 lean = "CategoryTheory.Center.chargedSiteCode_apply"
 
 [[output]]
@@ -306,7 +306,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     {e : ∀ x : Option (Fin d) × Option ι, markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y m}
     (he : IsObjectCopies e) (hR : 0 < R) (r : ι) :
     adjoint (chargedSiteCode (n := n) ζ spin (R := R) e r) ∘L chargedSiteCode ζ spin (R := R) e r = 1'''
-statement = '''Let the punctures $\zeta_s$ have the spins $t_s$ (\dref{twist-matching}), let the idle block letters be orthonormal copies (\dref{object-copies}) and $R\ge1$. Then $\adj{\ChSite{s}}\ChSite{s}=\one$ for every $s$.'''
+statement = '''Let the punctures $\zeta_s$ have the spins $t_s$ (\dref{twist-matching}), let the idle block letters be orthonormal copies (\dref{object-copies}) and $R\ge1$. Then $\adj{(\ChSite{s})}\ChSite{s}=\one$ for every $s$.'''
 lean = "CategoryTheory.Center.chargedSiteCode_isometry"
 
 [[output]]

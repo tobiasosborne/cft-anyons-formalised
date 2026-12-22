@@ -445,8 +445,6 @@ theorem chargedCode_rotation {C : Type u} [Category.{v} C] [Preadditive C] [Line
 
 /-! ### The code on the ring of sites at a puncture -/
 
--- The interface supplies `0 < R`. For `R = 0` both sides are `0`.
-set_option linter.unusedVariables false in
 /-- The site code on the basis: one sum over the block of the mark.
 `module: charged-group-code.site_apply` -/
 theorem chargedSiteCode_apply {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
@@ -454,7 +452,7 @@ theorem chargedSiteCode_apply {C : Type u} [Category.{v} C] [Preadditive C] [Lin
     {ι : Type*} {Y : C} {n m d R : ℕ} [NeZero n]
     (ζ : ι → Puncture C) (spin : ι → ℝ)
     (e : ∀ x : Option (Fin d) × Option ι, markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y m)
-    (hR : 0 < R) (r : ι) (w : ZMod n → Fin d) :
+    (r : ι) (w : ZMod n → Fin d) :
     let x (l : Fin (n * R)) : Option (Fin d) :=
       if l.modNat.val = 0 then some (w (ZMod.finEquiv n l.divNat)) else none
     chargedSiteCode ζ spin (R := R) e r (spinWordBasis n d w) =
