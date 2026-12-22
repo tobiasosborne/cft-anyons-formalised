@@ -32,8 +32,8 @@ noncomputable section words
 
 /-! ## 1. LOCAL COPY: words of a run and the window operator
 
-From `git show t3/lean-word-fibres:modules/word-fibres/Draft.lean`, all proved there. `placeAll` is the
-one of the library, and `IsSlotLocal` has the form of `db/definitions/cut-codes.toml`. -/
+From `git show t3/lean-word-fibres:modules/word-fibres/Draft.lean`, all proved there. `placeAll` is
+the one of the library, and `IsSlotLocal` has the form of `db/definitions/cut-codes.toml`. -/
 
 /-! ### Words 0. General facts -/
 
@@ -331,7 +331,8 @@ theorem inner_wordFibre {x y : Fin N → ZMod n × Fin g} (h : x ≠ y) (ξ η :
   refine inner_eq_zero_of_basis (b.tensorPow N) (b.tensorPow N)
     (wordFibre b B x).toContinuousLinearMap (wordFibre b B y).toContinuousLinearMap
     (fun e f ↦ ?_) ξ η
-  simp only [HilbertBasis.tensorPow_apply, LinearIsometry.coe_toContinuousLinearMap, wordFibre_ptmul]
+  simp only [HilbertBasis.tensorPow_apply, LinearIsometry.coe_toContinuousLinearMap,
+    wordFibre_ptmul]
   exact B.orthonormal.inner_eq_zero fun he ↦ h (placedWord_eq he).1
 
 /-! ### Words 5. The window operator -/
@@ -397,7 +398,8 @@ theorem orthogonalFamily_runFibre : OrthogonalFamily ℂ (fun c : Mask A N g ↦
       exact (ell2Basis _).orthonormal.inner_eq_zero fun he ↦ h (maskWord_eq he).1
 
 omit [CompleteSpace H] in
-theorem exists_slotFibre (c : Mask A N g) : ∃ f : ell2 (RunLetters i₀ c) →ₗᵢ[ℂ] HilbertTensorPow H N,
+theorem exists_slotFibre (c : Mask A N g) :
+    ∃ f : ell2 (RunLetters i₀ c) →ₗᵢ[ℂ] HilbertTensorPow H N,
     ∀ e, f (ell2Basis _ e) = ptmul (b ∘ e.1) := by
   obtain ⟨f, hf⟩ := (ell2Basis (RunLetters i₀ c)).exists_isometry
     ((b.tensorPow N).orthonormal.comp Subtype.val Subtype.val_injective)
@@ -495,7 +497,8 @@ variable [NeZero n] {T T' : Mask A N g → (HilbertTensorPow H N →L[ℂ] Hilbe
 theorem isBinSupportedOn_windowOp : IsBinSupportedOn B A (windowOp b B i₀ T z) :=
   isBinSupportedOn_onRun _ _ _
 
-theorem windowOp_star : star (windowOp b B i₀ T z) = windowOp b B i₀ (fun c ↦ star (T c)) (star z) := by
+theorem windowOp_star : star (windowOp b B i₀ T z) =
+    windowOp b B i₀ (fun c ↦ star (T c)) (star z) := by
   let _ : Fintype (Mask A N g) := Fintype.ofFinite _
   rw [windowOp, ← onRun_star, blockOp_star, windowOp]
   congr 2
@@ -1051,7 +1054,7 @@ namespace MovingVacuumData
 variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R)
 
 /-- CONSUMED, `moving-vacuum.lifts`, in the form of the interface. Not proved. It is used for
-`x' = x` only, and only the existence of the lifts and the bounds on the gaps are used. -/
+`x' = x` only, and only `y` over `x`, its `IsCircleCuts` and the upper bound on its gaps are used. -/
 theorem exists_lift (k : ℕ) {x x' : Fin (cutCount D.m k) → UnitAddCircle}
     (hx : cutLaw D.ξ (cutJitter D.q) k x ≠ 0) (hxx' : ∀ i, ‖x' i - x i‖ ≤ cutRadius D.q (k + 1))
     (s : ℝ) (hs : (s : UnitAddCircle) = x 0) :
@@ -1125,21 +1128,19 @@ theorem exists_representation (hA : A.IsStronglyAdditive) (k : ℕ)
     rw [cutRadius, hw, hu]; field_simp
   have hn : 2 / ((8 * 2 ^ k : ℕ) : ℝ) = u / 4 := by
     push_cast; rw [hu]; field_simp; norm_num
-  have hgap' (i) : 3 / 4 * w < nextCut y i - y i ∧ nextCut y i - y i < 5 / 64 * u := by
-    obtain ⟨h₁, h₂⟩ := hgap i
+  -- Only the upper bound on the gaps is used.
+  have hgap' (i) : nextCut y i - y i < 5 / 64 * u := by
     have hpu : u * 2 ^ k = 1 := inv_mul_cancel₀ (by positivity)
-    have e : nextCut y i - y i = u * (2 ^ k * (nextCut y i - y i)) := by
-      rw [← mul_assoc, hpu, one_mul]
-    have e' : 3 / 4 * w = u * (3 / (4 * D.q)) := by rw [hw]; field_simp
-    refine ⟨?_, ?_⟩
-    · rw [e, e']; exact mul_lt_mul_of_pos_left h₁ hu₀
-    · rw [e, mul_comm (5 / 64 : ℝ)]; exact mul_lt_mul_of_pos_left h₂ hu₀
+    calc nextCut y i - y i = u * (2 ^ k * (nextCut y i - y i)) := by rw [← mul_assoc, hpu, one_mul]
+      _ < u * (5 / 64) := mul_lt_mul_of_pos_left (hgap i).2 hu₀
+      _ = _ := mul_comm _ _
+  have hpos (i) : y i < nextCut y i := by
+    linarith [hcuts.gap i, hcuts.pos i, hcuts.pos (i + 1)]
   obtain ⟨⟨π, hπ⟩, hJ⟩ := D.isVacuumIntertwiner hA k hx hy hcuts
   refine ⟨y, π, hy, hcuts, hπ, hJ π hπ, fun i t ht ↦ ?_⟩
   rw [hρ, hn]
   rcases ht with rfl | rfl <;>
-    exact Ioo_subset_Ioo (by linarith [(hgap' i).1, (hgap' i).2])
-      (by linarith [(hgap' i).1, (hgap' i).2])
+    exact Ioo_subset_Ioo (by linarith [hpos i, hgap' i]) (by linarith [hpos i, hgap' i])
 
 /-- **`cut-code-lifts`.** The threshold `k₀` and the run depend on the arcs only. No condition on the
 number `g` of places in a bin. -/
@@ -1190,7 +1191,8 @@ theorem exists_cutCode_lifts (hA : A.IsStronglyAdditive) {I K : ProperArc}
   let U (x : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g) := placeAll fun l ↦ (u x l).val
   have hU (x) : star (U x) * U x = 1 := Unitary.star_mul_self_of_mem (placeAll_val_mem (u x))
   -- If `I` meets the enlarged cell of `i`, then the places of `i` and `i + 1` are in the run.
-  have hmeet {x : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hx : x ∈ good) {i : Fin (cutCount D.m k)} (hi : ¬ Disjoint (I : Set (OnePoint ℝ)) (circleTurnPoint ''
+  have hmeet {x : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hx : x ∈ good)
+      {i : Fin (cutCount D.m k)} (hi : ¬ Disjoint (I : Set (OnePoint ℝ)) (circleTurnPoint ''
       Ioo (y (G x) i - cutRadius D.q k) (nextCut (y (G x)) i + cutRadius D.q k))) :
       (x i).1 ∈ S ∧ (x (i + 1)).1 ∈ S := by
     have key {l : Fin (cutCount D.m k)} {t : ℝ} (ht : t ∈ ({y (G x) i, nextCut (y (G x)) i} : Set ℝ))
@@ -1204,18 +1206,21 @@ theorem exists_cutCode_lifts (hA : A.IsStronglyAdditive) {I K : ProperArc}
     · rw [AddCircle.coe_add, AddCircle.coe_period, add_zero]
       exact hy (G x) hx (i + 1)
   -- Slots of labels outside the run commute with the representation.
-  have hout {x : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hx : x ∈ good) {l : Fin (cutCount D.m k)} (hl : (x l).1 ∉ S) {a : H →L[ℂ] H} (ha : a ∈ A.algebras I)
+  have hout {x : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hx : x ∈ good)
+      {l : Fin (cutCount D.m k)} (hl : (x l).1 ∉ S) {a : H →L[ℂ] H} (ha : a ∈ A.algebras I)
       (v : H →L[ℂ] H) : Commute (π (G x) I a) (place l v) := by
     refine (hπ (G x) hx).commute_place hA (hcuts (G x) hx) l I ?_ a ha v
     by_contra hd
     exact hl (hmeet hx hd).1
   -- Two configurations with the same places in the run have the same representation on `I`.
-  have hmask {x x' : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hm : placeMask S x = placeMask S x') {l : Fin (cutCount D.m k)} (hl : (x l).1 ∈ S) : x' l = x l := by
+  have hmask {x x' : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g}
+      (hm : placeMask S x = placeMask S x') {l : Fin (cutCount D.m k)} (hl : (x l).1 ∈ S) : x' l = x l := by
     have := congrFun (congrFun hm ⟨_, hl⟩) l
     simp only [placeMask, ite_true] at this
     split_ifs at this with h₁
     exact Prod.ext h₁ (Option.some_injective _ this).symm
-  have hsame {x x' : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hx : x ∈ good) (hx' : x' ∈ good) (hm : placeMask S x = placeMask S x')
+  have hsame {x x' : Fin (cutCount D.m k) → ZMod (8 * 2 ^ k) × Fin g} (hx : x ∈ good)
+      (hx' : x' ∈ good) (hm : placeMask S x = placeMask S x')
       {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : π (G x) I a = π (G x') I a := by
     refine ((hπ (G x) hx).eqOn_of_near hA hN (hcuts (G x) hx) (hcuts (G x') hx') (hπ (G x') hx') I
       (fun i hi ↦ ?_) ha).symm
