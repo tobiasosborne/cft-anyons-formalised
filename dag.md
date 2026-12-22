@@ -297,7 +297,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [majorana-implementers](modules/majorana-implementers/module.toml) | Local implementers of the circle diffeomorphisms for the even part of the real free fermion |  | even-algebra-rules, fock-representation-rules, implementer-continuity, majorana-duality, shale-stinespring, spinor-diffeos | none | open |
 | [split-rotation](modules/split-rotation/module.toml) | A real rotation that separates the one-particle spaces of an arc and of the complement of a larger arc |  | hilbert-schmidt-absorption, majorana-one-particle, oscillatory-fourier | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume | open |
 | [majorana-split](modules/majorana-split/module.toml) | The even part of the real free fermion has the split property |  | even-duality, even-split, majorana-one-particle, split-rotation | none | open |
-| [majorana-two-interval](modules/majorana-two-interval/module.toml) | The even part of the real free fermion has finite two-interval index |  | even-algebra-rules, even-expectations, fock-representation-rules, majorana-one-particle, split-rotation | none | open |
+| [majorana-two-interval](modules/majorana-two-interval/module.toml) | The even part of the real free fermion has finite two-interval index |  | even-expectations, majorana-duality, majorana-one-particle, split-rotation | none | open |
 | [mass-separation](modules/mass-separation/module.toml) | A small weighted refinement defect moves each sector bottom by little, and exact splittings then bound the mass | PR108 | none | mathlib-cfc-calculus, mathlib-selfadjoint-eigenbasis | verified |
 | [mass-functional](modules/mass-functional/module.toml) | The mass functional of a refinement step: its value on the defect, its weighted bound, its response to a deformation and its rank-one cocycles | PR108 | mass-separation | mathlib-cfc-calculus | verified (Lamport review waived) |
 | [moving-vacuum-data-fine](modules/moving-vacuum-data-fine/module.toml) | Data of a moving vacuum with any even number of at least 18 equidistant cuts | L68 | circle-net-consequences, moving-vacuum-data-exists, pasted-representation, reference-vacuum-copy, transition-gate-rules, two-copy-base, two-copy-family | none | draft |
@@ -1321,9 +1321,8 @@ graph BT
   even-split --> majorana-split
   majorana-one-particle --> majorana-split
   split-rotation --> majorana-split
-  even-algebra-rules --> majorana-two-interval
   even-expectations --> majorana-two-interval
-  fock-representation-rules --> majorana-two-interval
+  majorana-duality --> majorana-two-interval
   majorana-one-particle --> majorana-two-interval
   split-rotation --> majorana-two-interval
   mass-separation --> mass-functional

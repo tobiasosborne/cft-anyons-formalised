@@ -11,10 +11,10 @@ prover = ""
 reviewer = ""
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M12.
 Form. A is any net whose arc algebras are the even algebras, so majorana-even-net is no input. Only the algebras matter.
-commutant: even-duality.duality for the standard subspace of S and majorana-one-particle.compl. haag is the case of an arc.
+haag: even-duality.duality for the standard subspace of an arc and majorana-one-particle.arc_compl.
 two_arcs is for majorana-two-interval. The gaps are the two components of the complement of the closures. The second gap contains ∞, so the bounded arcs in it lie in one of its two halves; additive at the point ∞, applied to I₄, says
 that the algebras of the halves generate the algebra of I₄, and exhaust with even-algebra-rules.mono generates the algebra of a half from bounded arcs. The dual algebra is larger than the even algebra of the two arcs: an element
-of it need not commute with c(f)c(g) for f in the one gap and g in the other. By even-algebra-rules.join one such product of unit vectors is enough to get back to the even algebra of the two arcs.
+of it need not commute with c(f)c(g) for f in the one gap and g in the other. How to get back to the even algebra of the two arcs is even-expectations, without arcs.
 additive. Suggested proof, shorter than in the proposal. Let T commute with A(I₁) and A(I₂). By even-algebra-rules.join it is enough that T commutes with one product c(f₀)c(g₀), f₀ and g₀ unit vectors in the spaces of I₁ and I₂. Choose h₁, h₂ in
 these spaces with λ = ⟨h₁,h₂⟩ ≠ 0, which exist because both spaces are standard and real orthogonal. Choose elements g_n of SL(2,ℝ) that map I₁ into I₁ and I₂ into I₂ and shrink both to the point p: conjugates of dilations with the
 attracting fixed point p and the other fixed point outside I. Then the vectors h_i(n) = u(g_n)h_i of spinor-mobius lie in the spaces of I₁ and I₂, have ⟨h₁(n),h₂(n)⟩ = λ and tend weakly to zero, because the functions live on shrinking sets.
@@ -213,14 +213,6 @@ type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ 
 
 [[input]]
 kind = "module"
-name = "compl"
-ref = "majorana-one-particle.compl"
-type = '''{S : Set (OnePoint ℝ)}
-    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
-    (majoranaSpace S)ᗮ = majoranaSpace Sᶜ'''
-
-[[input]]
-kind = "module"
 name = "arc_compl"
 ref = "majorana-one-particle.arc_compl"
 type = '''(I : ProperArc) :
@@ -268,18 +260,6 @@ type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
         Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
 
 [[output]]
-name = "commutant"
-type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {S : Set (OnePoint ℝ)}
-    (hm : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) (hS : (interior S).Nonempty)
-    (hS' : (interior Sᶜ).Nonempty) :
-    (evenAlgebra c j (majoranaSpace S)).commutant = evenAlgebra c j (majoranaSpace Sᶜ)'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $S$ be a set of points of the circle such that $S$ and its complement $S^c$ have nonempty interior and the set of turns $t$ with $\TurnPt{t}\in S$ \dref{circle-turn-point} is measurable. Then the commutant of $\EvenAlg{c}{\MajSp{S}}$ is $\EvenAlg{c}{\MajSp{S^c}}$ \dref{even-algebra} \dref{majorana-space}.'''
-lean = "CftAnyons.evenAlgebra_majoranaSpace_commutant"
-
-[[output]]
 name = "haag"
 type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -300,15 +280,9 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     ∃ I₃ I₄ : ProperArc, I₃.IsBounded ∧
       (closure ((I₁ : Set (OnePoint ℝ)) ∪ I₂))ᶜ = (I₃ : Set (OnePoint ℝ)) ∪ I₄ ∧
       Disjoint (closure (I₃ : Set (OnePoint ℝ))) (closure (I₄ : Set (OnePoint ℝ))) ∧
-      (evenAlgebra c j (majoranaSpace ((I₁ : Set (OnePoint ℝ)) ∪ I₂))).commutant =
-        evenAlgebra c j (majoranaSpace ((I₃ : Set (OnePoint ℝ)) ∪ I₄)) ∧
-      (∀ x, x ∈ A.twoArcDual I₁ I₂ ↔
-        (∀ a ∈ A.algebras I₃, Commute a x) ∧ ∀ a ∈ A.algebras I₄, Commute a x) ∧
-      ∀ f ∈ majoranaSpace (I₃ : Set (OnePoint ℝ)), ∀ g ∈ majoranaSpace (I₄ : Set (OnePoint ℝ)),
-        ‖f‖ = 1 → ‖g‖ = 1 → ∀ x, x ∈ evenAlgebra c j (majoranaSpace ((I₁ : Set (OnePoint ℝ)) ∪ I₂)) ↔
-          x ∈ A.twoArcDual I₁ I₂ ∧ Commute x (ContinuousLinearMap.adjoint j.toContinuousLinearMap ∘L
-            (c f * c g) ∘L j.toContinuousLinearMap)'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}. Let $I_1$ and $I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then the complement of the closure of $I_1\cup I_2$ is the union of two proper arcs $I_3$ and $I_4$ with disjoint closures, $I_3$ is bounded, the commutant of $\EvenAlg{c}{\MajSp{I_1\cup I_2}}$ is $\EvenAlg{c}{\MajSp{I_3\cup I_4}}$, and a bounded operator lies in the dual algebra $\TwoArcDual{A}{I_1}{I_2}$ \dref{two-arc-dual} if and only if it commutes with all elements of $A(I_3)$ and of $A(I_4)$. If $f\in\MajSp{I_3}$ and $g\in\MajSp{I_4}$ are unit vectors, then $\EvenAlg{c}{\MajSp{I_1\cup I_2}}$ is the set of all elements of $\TwoArcDual{A}{I_1}{I_2}$ that commute with $\adj{j}c(f)c(g)j$.'''
+      ∀ x, x ∈ A.twoArcDual I₁ I₂ ↔
+        (∀ a ∈ A.algebras I₃, Commute a x) ∧ ∀ a ∈ A.algebras I₄, Commute a x'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}. Let $I_1$ and $I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then the complement of the closure of $I_1\cup I_2$ is the union of two proper arcs $I_3$ and $I_4$ with disjoint closures, $I_3$ is bounded, and a bounded operator lies in the dual algebra $\TwoArcDual{A}{I_1}{I_2}$ \dref{two-arc-dual} if and only if it commutes with all elements of $A(I_3)$ and of $A(I_4)$.'''
 lean = "CftAnyons.exists_gaps_twoArcDual"
 
 [[output]]

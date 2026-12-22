@@ -9,10 +9,9 @@ source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.MajoranaTwoInterval"
 prover = ""
 reviewer = ""
-notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M16 of the proposal, the part with arcs. I₁, I₂ are bounded arcs with disjoint closures, G₁, G₂ the two gaps, G₂ the one with the point at infinity. V_(G₁) + V_(G₂) is the space of G₁ ∪ G₂, standard, and its real orthocomplement is the space of I₁ ∪ I₂ up to four
-points. R is the rotation of split-rotation for J = I₁ and I = I₂.compl, so that I.compl = I₂. Then even-expectations.finite_index applies.
-dual: a bounded arc that misses I₁ and I₂ lies in G₁ or in G₂. G₁ is bounded. For G₂ one cuts at infinity: the two halves are exhausted by bounded arcs (majorana-one-particle.exhaust), and strong additivity gives the algebra of G₂. Strong additivity of A is a
-hypothesis; for the net of majorana-even-net it is an output of the module majorana-duality (tranche arcs), and the assembly discharges it. The constant 1/4 is a bound. No value of an index is claimed (briefs/chiral-example.md, ruling 7).'''
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M16 of the proposal, the part with arcs. I₁, I₂ are bounded arcs with disjoint closures. majorana-duality.two_arcs gives the two gaps I₃, I₄ and says that the dual algebra of the two arcs is the commutant of A(I₃) ∪ A(I₄); only this part of it is used.
+V_(I₃) ⊔ V_(I₄) is the space of I₃ ∪ I₄, which is standard, and its real orthocomplement is the space of I₁ ∪ I₂, because the rest of the circle is the four end points. R is the rotation of split-rotation for J = I₁ inside I = I₂.compl, so that I.compl = I₂. Then
+even-expectations.finite_index applies. The constant 1/4 is a bound. No value of an index is claimed (briefs/chiral-example.md, ruling 7).'''
 
 [[input]]
 kind = "definition"
@@ -49,10 +48,6 @@ ref = "compactly-inside"
 [[input]]
 kind = "definition"
 ref = "bounded-arc"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-strongly-additive"
 
 [[input]]
 kind = "definition"
@@ -94,6 +89,12 @@ type = '''∃ E : M → N normal conditional expectation, x/4 ≤ E x, for four 
 
 [[input]]
 kind = "module"
+name = "two_arcs"
+ref = "majorana-duality.two_arcs"
+type = '''∃ I₃ I₄, (closure (I₁ ∪ I₂))ᶜ = I₃ ∪ I₄, disjoint closures, x ∈ twoArcDual I₁ I₂ ↔ x commutes with A(I₃) and A(I₄)'''
+
+[[input]]
+kind = "module"
 name = "rotation"
 ref = "split-rotation.exists"
 type = '''J ⋐ I → ∃ R, R x = (x, 0) on V_(I.compl), R x = (0, x) on V_J, with square summable defect'''
@@ -128,58 +129,18 @@ name = "union"
 ref = "majorana-one-particle.union"
 type = '''V_(S ∪ T) = V_S ⊔ V_T for measurable S'''
 
-[[input]]
-kind = "module"
-name = "exhaust"
-ref = "majorana-one-particle.exhaust"
-type = '''x ∈ V_I is approximated by vectors of V_J with J ⋐ I'''
-
-[[input]]
-kind = "module"
-name = "commutant"
-ref = "even-algebra-rules.commutant"
-type = '''T ∈ 𝓔(V)′ ↔ T commutes with j†c(f)c(g)j for f, g ∈ V'''
-
-[[input]]
-kind = "module"
-name = "invariant"
-ref = "even-algebra-rules.invariant"
-type = '''c(f)c(g) maps range j into itself'''
-
-[[input]]
-kind = "module"
-name = "norm_apply"
-ref = "fock-representation-rules.norm"
-type = '''‖c f‖ = ‖f‖'''
-
-[[output]]
-name = "dual"
-type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
-    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
-    (hadd : A.IsStronglyAdditive) {I₁ I₂ G₁ G₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
-    (hG : (G₁ : Set (OnePoint ℝ)) ∪ G₂ = (closure (I₁ : Set (OnePoint ℝ)) ∪ closure (I₂ : Set (OnePoint ℝ)))ᶜ)
-    (hd : Disjoint (G₁ : Set (OnePoint ℝ)) G₂) :
-    (A.twoArcDual I₁ I₂ : Set (H →L[ℂ] H)) =
-      Set.centralizer (A.algebras G₁ ∪ A.algebras G₂ : Set (H →L[ℂ] H))'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} and $G_1,G_2$ disjoint proper arcs whose union is the complement of $\overline{I_1}\cup\overline{I_2}$. Then the dual algebra of $I_1,I_2$ \dref{two-arc-dual} is the commutant \dref{commutant} of $A(G_1)\cup A(G_2)$.'''
-lean = "CftAnyons.coe_twoArcDual_of_evenAlgebra_majoranaSpace"
-
 [[output]]
 name = "bound"
 type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
-    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
-    (hadd : A.IsStronglyAdditive) {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
     (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
     ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
       IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
         ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then there is a normal conditional expectation $E$ \dref{normal-expectation} of the dual algebra of $I_1,I_2$ \dref{two-arc-dual} onto the algebra of $I_1,I_2$ \dref{two-arc-algebra} with $\frac14x\le E(x)$ for every $x\ge0$ in the dual algebra.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then there is a normal conditional expectation $E$ \dref{normal-expectation} of the dual algebra of $I_1,I_2$ \dref{two-arc-dual} onto the algebra of $I_1,I_2$ \dref{two-arc-algebra} with $\frac14x\le E(x)$ for every $x\ge0$ in the dual algebra.'''
 lean = "CftAnyons.exists_isNormalExpectation_twoArcDual"
 
 [[output]]
@@ -188,7 +149,7 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
-    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
-    (hadd : A.IsStronglyAdditive) : A.HasFiniteTwoIntervalIndex'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. If $A$ is strongly additive \dref{circle-net-strongly-additive}, then $A$ has finite two-interval index \dref{circle-net-finite-two-interval-index}.'''
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasFiniteTwoIntervalIndex'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Then $A$ has finite two-interval index \dref{circle-net-finite-two-interval-index}.'''
 lean = "CftAnyons.hasFiniteTwoIntervalIndex_of_evenAlgebra_majoranaSpace"
