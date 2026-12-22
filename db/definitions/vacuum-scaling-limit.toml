@@ -156,3 +156,23 @@ lean_form = '''def IsLatticeRealised {C : Type u} [Category.{v} C] [Preadditive 
           atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
         Tendsto (fun k ↦ σ k (r k) (J ξ)) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
 uses = ["finite-spin-tower", "lattice-schedule", "lattice-vacuum-model", "lattice-vacuum-model-observables", "lattice-schedule-size", "local-representatives", "vacuum-scaling-limit", "stage-rotation", "stage-projection", "circle-net", "net-dynamics", "standard-solution"]
+
+[[definition]]
+id = "rational-vacuum-net"
+term = "rational vacuum net"
+statement = '''Let $A$ be a net on the circle on $\Hlim$ (\dref{circle-net}), $R(x)$, $x\in\RR$, unitaries and $X\in\BH{\Hlim}$. Then $(A,R,X)$ is a rational vacuum net if (i) $X$ is a heat for the vacuum and the $R(x)$ (\dref{net-dynamics}); (ii) the $R(x)$ are a rotation group of $A$ (\dref{circle-net-rotations}); (iii) $A$ is Haag dual (\dref{circle-net-haag-dual}) and strongly additive (\dref{circle-net-strongly-additive}); (iv) there are local implementers of the diffeomorphisms of the circle (\dref{circle-net-local-implementers}, \dref{circle-diffeo-group}) that are projectively continuous (\dref{circle-net-projective-continuity}); (v) $A$ is spatially split (\dref{circle-net-spatial-split}); (vi) the commutation theorem holds for the arc between $-1/128$ and $1/128$ turns (\dref{circle-net-tomita-at-middle}); (vii) $A$ has spatial arc representations (\dref{circle-net-spatial-arc-representations}); (viii) $A$ has local rigidity (\dref{circle-net-local-rigidity}).'''
+notes = '''All hypotheses of the star on the supplied net, chiral or time-zero. (v), (vii) and (viii) are conclusions of theorems about the nets of L94 §1, not hypotheses of L94; their derivations from the split property, type III factors and complete rationality are on paper only and use the positive-energy structure of the source. (vi) is an instance of the commutation theorem for tensor products, restricts no net and goes once that is verified. Not fields because they follow: irreducibility and inner continuity (circle-net-consequences), separability (heat-separability). No relation between the implementers and the R(x) is asked, none follows and none is used. Nontriviality is not asked: the trivial net on ℂ is an example and the only one in Lean. Design modules/uniform-inverse/proposal.md, independent review audits/2026-12-22-uniform-inverse-design.md.'''
+lean = "CftAnyons.IsRationalVacuumNet"
+lean_status = "todo"
+lean_form = '''structure IsRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop where
+  dynamics : NetDynamics A.vacuum Rot X
+  rotation : A.IsRotationCovariant Rot
+  haag : A.IsHaagDual
+  additive : A.IsStronglyAdditive
+  implementers : ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+    LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U
+  split : A.HasSpatialSplit
+  tomita : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num))
+  spatial : A.HasSpatialArcRepresentations
+  rigid : A.HasLocalRigidity'''
+uses = ["circle-net", "net-dynamics", "circle-net-rotations", "circle-net-haag-dual", "circle-net-strongly-additive", "circle-net-local-implementers", "circle-diffeo-group", "circle-net-projective-continuity", "circle-net-spatial-split", "circle-net-tomita-at-middle", "circle-net-spatial-arc-representations", "circle-net-local-rigidity"]
