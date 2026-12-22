@@ -1,0 +1,95 @@
+id = "circle-dilations"
+title = "Explicit dilations and arc extensions in the diffeomorphism group of the circle"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "defa8424c3b807d454f10186190324f9f20fa7d1487147106c198128523b8fa1"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.CircleDilations"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 4ad9bc6"
+review_waived = "research/reviews/net-junction.md @ a19ec78"
+notes = '''L38 §2 takes the extensions "by mapping the remaining arcs monotonically with smooth positive derivative" and the
+dilations from the flow of a vector field. Here one explicit map gives both: a convex combination of the identity and a
+smooth nondecreasing map that is constant on [u,v] (ForMathlib/PeriodicDilation.lean). `dilation` with (a,b) = (-1/8,1/8),
+c = 0, [u,v] = [-1/128,1/128], s = 128r is h_r of the source; it is linear in s, not a one-parameter group, which L38 does
+not use. `left_extension` is its case (-1/128,7/8), c = 0, v = 3/4, s = 1/96, and `right_extension` the mirror image. The
+supports lie in the open arc next to the shoulder, so no inner continuity is needed later. The numbers were checked on paper
+in audits/2026-12-22-two-copy-transition.md, answer 6. No literature truth.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[output]]
+name = "dilation"
+type = '''{a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v) (hvb : v < b)
+    (hba : b ≤ a + 1) :
+    ∃ (F : ℝ → ℝ → ℝ) (h : Ioc (0 : ℝ) 1 → circleDiffeoGroup),
+      (∀ s t, F s (t + 1) = F s t + 1) ∧
+      ContDiff ℝ ∞ (fun p : ℝ × ℝ ↦ F p.1 p.2) ∧
+      (∀ (s : Ioc (0 : ℝ) 1) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) ∧
+      (∀ s : Ioc (0 : ℝ) 1, StrictMono (F s)) ∧
+      (∀ s, ∀ t ∈ Icc u v, F s t = c + s * (t - c)) ∧
+      (∀ s, ∀ t ∈ Icc b (a + 1), F s t = t) ∧
+      (∀ s : Ioc (0 : ℝ) 1, s.val = 1 → h s = 1) ∧
+      ∀ s : Ioc (0 : ℝ) 1, closure {p | (h s).val p ≠ p} ⊆ circleTurnPoint '' Ioo a b'''
+statement = '''Let $a<u\le c\le v<b\le a+1$ be real. There are $F\colon\RR\times\RR\to\RR$, smooth, and $h_s\in\CircDiff$ \dref{circle-diffeo-group} for $0<s\le1$ such that $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ \dref{circle-turn-point} and $F(s,\cdot)$ is strictly increasing for $0<s\le1$; $F(s,t+1)=F(s,t)+1$ for all real $s,t$; $F(s,t)=c+s(t-c)$ for $t\in[u,v]$ and $F(s,t)=t$ for $t\in[b,a+1]$, for every real $s$; $h_1=1$; and for $0<s\le1$ the closure of $\{p : h_sp\ne p\}$ lies in $\{\TurnPt{t} : a<t<b\}$.'''
+lean = "CftAnyons.exists_circleDiffeo_dilation"
+
+[[output]]
+name = "map_turn_arc"
+type = '''(g : OnePoint ℝ ≃ₜ OnePoint ℝ) {f : ℝ → ℝ} (hf : StrictMono f)
+    (hc : Continuous f) (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))
+    {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hfb : f b < f a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).map g = ProperArc.ofTurnIoo (f a) (f b) (hf hab) hfb'''
+statement = '''Let $g$ be a homeomorphism of the circle and $f\colon\RR\to\RR$ strictly increasing and continuous with $g(\TurnPt{t})=\TurnPt{f(t)}$ for all $t$ \dref{circle-turn-point}. If $a<b<a+1$ and $f(b)<f(a)+1$, then $g\,\TurnArc{a}{b}=\TurnArc{f(a)}{f(b)}$ \dref{proper-arc-image}, \dref{turn-arc}.'''
+lean = "CftAnyons.ProperArc.map_ofTurnIoo"
+
+[[output]]
+name = "compl_turn_arc"
+type = '''{a b : ℝ} (hab : a < b) (hb : b < a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).compl = ProperArc.ofTurnIoo b (a + 1) hb (by linarith)'''
+statement = '''For $a<b<a+1$ the complementary arc \dref{complementary-circle-arc} of $\TurnArc{a}{b}$ \dref{turn-arc} is $\TurnArc{b}{a+1}$.'''
+lean = "CftAnyons.ProperArc.compl_ofTurnIoo"
+
+[[output]]
+name = "left_extension"
+type = ''':
+    ∃ g : circleDiffeoGroup,
+      (ProperArc.ofTurnIoo (-(1 / 4)) (-(1 / 128)) (by norm_num) (by norm_num)).map g.val =
+        (ProperArc.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)).compl ∧
+      closure {p | g.val p ≠ p} ⊆
+        (ProperArc.ofTurnIoo (-(1 / 128)) (7 / 8) (by norm_num) (by norm_num) : Set (OnePoint ℝ))'''
+statement = '''There is $g\in\CircDiff$ \dref{circle-diffeo-group} with $g\,\TurnArc{-1/4}{-1/128}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ \dref{complementary-circle-arc} such that the closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-1/128}{7/8}$ \dref{turn-arc}.'''
+lean = "CftAnyons.exists_circleDiffeo_left_extension"
+
+[[output]]
+name = "right_extension"
+type = ''':
+    ∃ g : circleDiffeoGroup,
+      (ProperArc.ofTurnIoo (1 / 128) (1 / 4) (by norm_num) (by norm_num)).map g.val =
+        (ProperArc.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)).compl ∧
+      closure {p | g.val p ≠ p} ⊆
+        (ProperArc.ofTurnIoo (-(7 / 8)) (1 / 128) (by norm_num) (by norm_num) : Set (OnePoint ℝ))'''
+statement = '''There is $g\in\CircDiff$ \dref{circle-diffeo-group} with $g\,\TurnArc{1/128}{1/4}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ \dref{complementary-circle-arc} such that the closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-7/8}{1/128}$ \dref{turn-arc}.'''
+lean = "CftAnyons.exists_circleDiffeo_right_extension"

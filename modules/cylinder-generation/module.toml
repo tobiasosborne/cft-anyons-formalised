@@ -1,0 +1,169 @@
+id = "cylinder-generation"
+title = "Time translates of the time-zero algebras generate every double-cone algebra"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "a46283c02ad2ca6b46e1cf0017399778d2d531186967298008a6c62ef61fbce1"
+review_waived = "research/reviews/uniform-inverse.md @ a19ec78"
+rows = ["L94", "W36"]
+source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md", "research/dimer-conformal.md", "research/reviews/dimer-conformal.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.CylinderGeneration"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''L94 ⟨1⟩5, in the form of W36 Proposition 8. `closed` asks that the closure of the translated diamond lies in the
+cone (W36), `main` that the translated diamond does (L94). "Generated" is the smallest von Neumann algebra, the bicommutant of
+the union, as in circle-net-inner-continuous.
+Hypotheses. Covariance is one implementing unitary for each pair of lifted Möbius maps, a consequence of the covariance that
+L94 §1 supplies. Inner continuity and strong additivity are those of L38 §1 for the time-zero net. That V implements cylinder
+time is an explicit hypothesis about the lifted pair (· + s, · + s) (ruling 10 of briefs/l94.md); in the star V(s) is
+stripUnitary X s for the heat X of net-dynamics. Additivity over small diamonds (N3 of W36) is not assumed but derived in
+fine-arc-generation. Locality and the vacuum of the net are not used. `image` shows that the relational form of
+cylinder-net-implements is not void for lifted Möbius pairs.
+The complete paper proof of the reviewer of the definitions is in audits/2026-12-22-cylinder-net.md, "The generation theorem".
+What stays a hypothesis of the star L94 on the supplied full net: covariance of the cylinder net under lifted Möbius pairs,
+the implementation of cylinder time by the dynamics (IsTimeCovariant (stripUnitary X)), inner continuity and strong
+additivity of the time-zero net, and the two commuting positive light translations with half-sided inclusions of L76 §1,
+which no definition covers yet.
+Only the generation in the limit is claimed, nothing about microscopic supports (L94 ⟨1⟩QED).'''
+
+[[input]]
+kind = "definition"
+ref = "double-cone"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-cone"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-net"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-implements"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-covariant"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-net-time"
+
+[[input]]
+kind = "definition"
+ref = "lifted-mobius-map"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-diamond"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-double-cone"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-deck"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "module"
+name = "fine"
+ref = "fine-arc-generation.fine"
+type = '''B inner continuous and strongly additive → B(I) is the bicommutant of the union over a family of arcs in I that contains all short arcs of each K compactly inside I'''
+
+[[input]]
+kind = "module"
+name = "cells"
+ref = "fine-cone-cells.cells"
+type = '''a pair of lifts carries a time-zero diamond onto a given lifted double cone, and small diamonds over an inner arc land in time translates of diamonds with closure in the cone'''
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "arc-lifts.nested"
+type = '''J.CompactlyInside I → nested turn coordinates'''
+
+[[input]]
+kind = "module"
+name = "subset_deck"
+ref = "cylinder-geometry.subset_deck"
+type = '''a box inside a lifted box lies in one deck translate'''
+
+[[input]]
+kind = "module"
+name = "lift_image"
+ref = "cylinder-geometry.lift_image"
+type = '''cylinderLift (Prod.map φR φL '' P) = Prod.map φR φL '' cylinderLift P'''
+
+[[input]]
+kind = "module"
+name = "monotone"
+ref = "mobius-lift.monotone"
+type = '''IsLiftedMobius φ → StrictMono φ ∧ Function.Surjective φ ∧ ∀ θ, φ (θ + 2π) = φ θ + 2π'''
+
+[[input]]
+kind = "module"
+name = "translate"
+ref = "mobius-lift.translate"
+type = '''IsLiftedMobius (· + t)'''
+
+[[output]]
+name = "image"
+type = '''(O : DoubleCone) {φR φL : ℝ → ℝ} (hR : IsLiftedMobius φR) (hL : IsLiftedMobius φL) :
+    ∃ O' : DoubleCone, (O' : Set (ℝ × ℝ)) = Prod.map φR φL '' (O : Set (ℝ × ℝ))'''
+statement = '''For a double cone $O$ \dref{double-cone} and lifted Möbius maps $\varphi_R,\varphi_L$ \dref{lifted-mobius-map} the set $(\varphi_R\times\varphi_L)(O)$ is a double cone.'''
+lean = "CftAnyons.DoubleCone.exists_image"
+
+[[output]]
+name = "closed"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CylinderNet H) (hcov : A.IsMobiusCovariant)
+    (hin : A.timeZeroNet.IsInnerContinuous) (hsa : A.timeZeroNet.IsStronglyAdditive)
+    {V : ℝ → H →L[ℂ] H} (hV : A.IsTimeCovariant V) (O : DoubleCone) :
+    (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ (s : ℝ) (J : ProperArc) (_ : closure ((· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+        (fun T : H →L[ℂ] H ↦ V s * T * star (V s)) ''
+          (A.timeZeroNet.algebras J : Set (H →L[ℂ] H))))'''
+statement = '''Let $A$ be a net on the cylinder \dref{cylinder-net} on $H$, covariant under pairs of lifted Möbius maps \dref{cylinder-net-covariant}, whose time-zero net $B$ \dref{time-zero-net} is inner continuous \dref{circle-net-inner-continuous} and strongly additive \dref{circle-net-strongly-additive}, and let the family $V(s)\in\BH{H}$, $s\in\mathbb R$, implement cylinder time on $A$ \dref{cylinder-net-time}. Then for every double cone $O$ the algebra $A(O)$ is the bicommutant \dref{commutant} of the union of the sets $V(s)B(J)\adj{V(s)}$ over all real $s$ and proper arcs $J$ such that the closure of $O_J+(s,s)$ \dref{time-zero-cone} lies in $O$.'''
+lean = "CftAnyons.CylinderNet.generated_by_time_translates"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CylinderNet H) (hcov : A.IsMobiusCovariant)
+    (hin : A.timeZeroNet.IsInnerContinuous) (hsa : A.timeZeroNet.IsStronglyAdditive)
+    {V : ℝ → H →L[ℂ] H} (hV : A.IsTimeCovariant V) (O : DoubleCone) :
+    (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ (s : ℝ) (J : ProperArc) (_ : (· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ)) ⊆ O),
+        (fun T : H →L[ℂ] H ↦ V s * T * star (V s)) ''
+          (A.timeZeroNet.algebras J : Set (H →L[ℂ] H))))'''
+statement = '''Let $A$ be a net on the cylinder \dref{cylinder-net} on $H$, covariant under pairs of lifted Möbius maps \dref{cylinder-net-covariant}, whose time-zero net $B$ \dref{time-zero-net} is inner continuous \dref{circle-net-inner-continuous} and strongly additive \dref{circle-net-strongly-additive}, and let the family $V(s)\in\BH{H}$, $s\in\mathbb R$, implement cylinder time on $A$ \dref{cylinder-net-time}. Then for every double cone $O$ the algebra $A(O)$ is the bicommutant \dref{commutant} of the union of the sets $V(s)B(J)\adj{V(s)}$ over all real $s$ and proper arcs $J$ such that $O_J+(s,s)\subseteq O$ \dref{time-zero-cone}.'''
+lean = "CftAnyons.CylinderNet.generated_by_time_translates_of_subset"

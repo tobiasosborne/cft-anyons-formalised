@@ -1,0 +1,112 @@
+id = "two-copy-family"
+title = "Measurable, rotation-covariant families of two-copy transitions"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.TwoCopyFamily"
+prover = ""
+reviewer = ""
+review_waived = "research/reviews/net-junction.md @ a19ec78"
+notes = '''L38 §2, last paragraph. `borel_lift` is the Borel choice of phases, for any smooth finite-dimensional family, because
+L38 §4 (two parameters) and L39 use it again; the source takes local sections of U(H) → PU(H), here the phases are explicit.
+`family` starts from any transition W₀ at (0,1/128), so it needs no duality, split or tensor commutation; two-copy-base gives W₀.
+It returns the dilations h_r and the formula for W(0,r) up to a phase, which L38 §4 needs with two-copy-transition.middle_agrees.
+Period one in x follows from the last clause at u = 1. (D0)-(D3) and the rotations are hypotheses on the supplied net that no
+truth in the database concludes; the relation between U and R is not assumed. Open: no non-trivial net has been checked against
+all these hypotheses together (audits/2026-12-22-two-copy-transition.md).'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "module"
+name = "dilation"
+ref = "circle-dilations.dilation"
+type = '''exists_circleDiffeo_dilation'''
+
+[[input]]
+kind = "module"
+name = "map_turn_arc"
+ref = "circle-dilations.map_turn_arc"
+type = '''ProperArc.map_ofTurnIoo'''
+
+[[output]]
+name = "borel_lift"
+type = '''[TopologicalSpace.SeparableSpace H]
+    (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) (hUc : IsProjectivelyContinuous U)
+    (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup)
+    (hF : ∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t))
+    (hh : ∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) :
+    ∃ V : S → unitary (H →L[ℂ] H),
+      (∀ s, ∃ z : ℂ, ‖z‖ = 1 ∧ (V s : H →L[ℂ] H) = z • (U (h s) : H →L[ℂ] H)) ∧
+      ∀ ξ, MeasureTheory.StronglyMeasurable fun s : S ↦ (V s : H →L[ℂ] H) ξ'''
+statement = '''Let $H$ be separable, $U$ a projectively continuous map from $\CircDiff$ to the unitaries of $H$ \dref{circle-net-projective-continuity}, $S\subseteq\RR^{n}$, $F\colon\RR^{n}\times\RR\to\RR$ smooth at each point of $S\times\RR$ and $h_s\in\CircDiff$ \dref{circle-diffeo-group} for $s\in S$ with $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ \dref{circle-turn-point}. Then there are unitaries $V_s$, $s\in S$, each a multiple of $U(h_s)$ by a complex number of modulus one, such that $s\mapsto V_s\xi$ is strongly measurable on $S$ for every $\xi\in H$.'''
+lean = "CftAnyons.exists_stronglyMeasurable_implementers"
+
+[[output]]
+name = "family"
+type = '''[TopologicalSpace.SeparableSpace H] (A : CircleNet H)
+    (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) (hU : LocalImplementers A circleDiffeoGroup U)
+    (hUc : IsProjectivelyContinuous U)
+    (R : ℝ → unitary (H →L[ℂ] H)) (hR : A.IsRotationCovariant R)
+    (W₀ : H ≃ₗᵢ[ℂ] H ⊗̂ H)
+    (hW₀ : A.IsTwoCopyTransition 0 (1 / 128) (by norm_num) (by norm_num) W₀) :
+    ∃ (h : Ioc (0 : ℝ) (1 / 128) → circleDiffeoGroup)
+      (W : ℝ → Ioc (0 : ℝ) (1 / 128) → H ≃ₗᵢ[ℂ] H ⊗̂ H),
+      (∀ r, closure {p | (h r).val p ≠ p} ⊆
+        (ProperArc.ofTurnIoo (-(1 / 8)) (1 / 8) (by norm_num) (by norm_num) : Set (OnePoint ℝ))) ∧
+      (∀ r, ∀ t ∈ Icc (-(1 / 128) : ℝ) (1 / 128),
+        (h r).val (circleTurnPoint t) = circleTurnPoint (128 * r * t)) ∧
+      (∀ r (hr : r.val = 1 / 128), h r = 1 ∧ W 0 r = W₀) ∧
+      (∀ x (r : Ioc (0 : ℝ) (1 / 128)), A.IsTwoCopyTransition x r r.2.1 (r.2.2.trans_lt (by norm_num)) (W x r)) ∧
+      (∀ r, ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ ξ, W 0 r ((U (h r) : H →L[ℂ] H) ξ) =
+        z • HilbertTensor.map (U (h r) : H →L[ℂ] H) (U (h r) : H →L[ℂ] H) (W₀ ξ)) ∧
+      (∀ ξ, MeasureTheory.StronglyMeasurable fun p : ℝ × Ioc (0 : ℝ) (1 / 128) ↦ W p.1 p.2 ξ) ∧
+      (∀ u x r ξ, W (x + u) r ((R u : H →L[ℂ] H) ξ) =
+        HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (W x r ξ))'''
+statement = '''Let $H$ be separable and $A$ a net on the circle \dref{circle-net} with projective local implementers $U$ of $\CircDiff$ \dref{circle-net-local-implementers} that are projectively continuous \dref{circle-net-projective-continuity}, and with rotations $R$ \dref{circle-net-rotations}. Let $W_0$ be a two-copy transition of $A$ at centre $0$ and radius $1/128$ \dref{circle-net-two-copy-transition}. Then there are $h_r\in\CircDiff$ and unitaries $W_{x,r}\colon H\to\HTensor{H}{H}$ for $x\in\RR$ and $0<r\le1/128$ such that: the closure of $\{p : h_rp\ne p\}$ lies in $\TurnArc{-1/8}{1/8}$ \dref{turn-arc}; $h_r(\TurnPt{t})=\TurnPt{128rt}$ for $|t|\le1/128$; $h_{1/128}=1$ and $W_{0,1/128}=W_0$; $W_{x,r}$ is a two-copy transition of $A$ at centre $x$ and radius $r$; for each $r$ there is $z$ with $|z|=1$ and $W_{0,r}U(h_r)=z\,(U(h_r)\otimes U(h_r))W_0$ \dref{operator-tensor}; $(x,r)\mapsto W_{x,r}\xi$ is strongly measurable for every $\xi\in H$; and $W_{x+u,r}R(u)=(R(u)\otimes R(u))W_{x,r}$ for all real $u,x$.'''
+lean = "CftAnyons.exists_twoCopyTransition_family"
