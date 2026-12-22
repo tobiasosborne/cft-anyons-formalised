@@ -2,7 +2,8 @@ id = "object-words"
 title = "Words of letters that carry objects, on the line and on the ring"
 kind = "proposition"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "2a2f2f0031510fcea6fef382db43f1c12ba077bcd8b33df5beb01753a026d313"
 rows = ["L15", "L68"]
 source_files = ["research/sparse-sweep.md", "research/chiral-vector.md"]
 source_commit = "9e443a7"
@@ -119,7 +120,7 @@ lean = "CategoryTheory.IsObjectCopies.objectWord"
 
 [[output]]
 name = "split"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C]
     [DaggerMonoidal C] {k n M : ℕ} (h : k + n = M) (A : Fin M → C) :
     ∃ E : wordObj k (fun i ↦ A (Fin.cast h (Fin.castAdd n i))) ⊗
         wordObj n (fun i ↦ A (Fin.cast h (Fin.natAdd k i))) ≅ wordObj M A,
@@ -132,7 +133,7 @@ lean = "CategoryTheory.exists_objectWord_split"
 
 [[output]]
 name = "relabel"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [DaggerCategory C]
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C]
     [DaggerMonoidal C] {M : ℕ} {A B : Fin M → C} (e : ∀ i, A i ⟶ B i) :
     ∃ E : wordObj M A ⟶ wordObj M B,
       ((∀ i, e i ≫ (e i)† = 𝟙 _) → E ≫ E† = 𝟙 _) ∧ ((∀ i, (e i)† ≫ e i = 𝟙 _) → E† ≫ E = 𝟙 _) ∧
@@ -147,7 +148,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [Da
     ∃ E : wordObj M A ≅ A j, E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
       objectWord M v =
         E.hom ≫ markWord (v j) (fun i ↦ if h : i = j then 0 else eqToHom (hA i h).symm ≫ v i) M j id'''
-statement = '''Let $\cat C$ be as in \texttt{split}, $A_0,\dots,A_{M-1}$ objects and $0\le j<M$ with $A_i=\funit$ for $i\ne j$. There is a unitary $E\colon A_\otimes\to A_j$ such that for all $X$ and all $v_i\colon A_i\to X$ the word $v_\otimes$ is $\markword{v_j}{j}{\mathrm{id}}E$, the word with the charged letter $v_j$ in the cell $j$ and the unit letters $v_i$ in the cells $i\ne j$ (\dref{mark-word}).'''
+statement = '''Let $\cat C$ be as in \texttt{split} and preadditive, $A_0,\dots,A_{M-1}$ objects and $0\le j<M$ with $A_i=\funit$ for $i\ne j$. There is a unitary $E\colon A_\otimes\to A_j$ such that for all $X$ and all $v_i\colon A_i\to X$ the word $v_\otimes$ is $\markword{v_j}{j}{\mathrm{id}}E$, the word with the charged letter $v_j$ in the cell $j$ and the unit letters $v_i$ in the cells $i\ne j$ (\dref{mark-word}).'''
 lean = "CategoryTheory.exists_objectWord_eq_markWord"
 
 [[output]]
@@ -157,7 +158,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C] [Da
     ∃ E : wordObj (M + 1) A ≅ A 0 ⊗ A y.succ, E.IsUnitary ∧ ∀ {X : C} (v : ∀ i, A i ⟶ X),
       objectWord (M + 1) v = E.hom ≫ (v 0 ⊗ₘ
         markWord (v y.succ) (fun i ↦ if h : i = y then 0 else eqToHom (hA i h).symm ≫ v i.succ) M y id)'''
-statement = '''Let $\cat C$ be as in \texttt{split}, $A_0,\dots,A_M$ objects and $0\le y<M$ with $A_{i+1}=\funit$ for $0\le i<M$, $i\ne y$. There is a unitary $E\colon A_\otimes\to A_0\otimes A_{y+1}$ such that for all $X$ and all $v_i\colon A_i\to X$ the word $v_\otimes$ is $(v_0\otimes\markword{v_{y+1}}{y}{\mathrm{id}})E$ with the unit letters $v_{i+1}$, $i\ne y$ (\dref{mark-word}).'''
+statement = '''Let $\cat C$ be as in \texttt{split} and preadditive, $A_0,\dots,A_M$ objects and $0\le y<M$ with $A_{i+1}=\funit$ for $0\le i<M$, $i\ne y$. There is a unitary $E\colon A_\otimes\to A_0\otimes A_{y+1}$ such that for all $X$ and all $v_i\colon A_i\to X$ the word $v_\otimes$ is $(v_0\otimes\markword{v_{y+1}}{y}{\mathrm{id}})E$ with the unit letters $v_{i+1}$, $i\ne y$ (\dref{mark-word}).'''
 lean = "CategoryTheory.exists_objectWord_eq_mark_tensor_markWord"
 
 [[output]]
@@ -187,5 +188,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
         (f ≫ (objectWord k v ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)) =
       ∑ s, (Center.ringRotation z X X' M ^ l)
         (f ≫ t s ▷ wordObj n B ≫ (objectWord k (v' s) ⊗ₘ objectWord n r) ≫ (tensorPowIso X h).hom)'''
-statement = '''Let $\cat C$ be a unitary fusion category, $z=(a,e)$ an object of its centre, $X$ an object with a dual, $k+n=M$, $v_i\colon A_i\to X$, $0\le i<k$, and $r_i\colon B_i\to X$, $0\le i<n$, morphisms, and $T$ an endomorphism of $X^{\otimes k}$ with $Tv_\otimes=\sum_{s\in I}v^s_\otimes t_s$ for a finite set $I$, letters $v^s_i\colon A^s_i\to X$ and morphisms $t_s\colon A_\otimes\to A^s_\otimes$. Let $U$ be the rotation of the ring, $l\in\ZZ$ and $f\colon a\to A_\otimes\otimes B_\otimes$. Then the arc operator $T_{[l]}$ (\dref{arc-operator}) sends $U^l((v_\otimes\otimes r_\otimes)f)$ to $\sum_sU^l((v^s_\otimes\otimes r_\otimes)(t_s\otimes\one)f)$, where $X^{\otimes k}\otimes X^{\otimes n}$ is identified with $X^{\otimes M}$ (\dref{tensor-power-iso}). For $l=0$ this is composition with $T\otimes\one$.'''
+statement = '''Let $\cat C$ be a unitary fusion category, $z=(a,e)$ an object of its centre, $X$ an object with a dual, $k+n=M$, $v_i\colon A_i\to X$, $0\le i<k$, and $r_i\colon B_i\to X$, $0\le i<n$, morphisms, and $T$ an endomorphism of $X^{\otimes k}$ with $Tv_\otimes=\sum_{s\in I}v^s_\otimes t_s$ for a finite set $I$, letters $v^s_i\colon A^s_i\to X$ and morphisms $t_s\colon A_\otimes\to A^s_\otimes$. Let $U$ be the rotation of the ring, $l\in\ZZ$ and $f\colon a\to A_\otimes\otimes B_\otimes$. Then the arc operator $T_{[l]}$ (\dref{arc-operator}) sends $U^l((v_\otimes\otimes r_\otimes)f)$ to $\sum_sU^l((v^s_\otimes\otimes r_\otimes)(t_s\otimes\one)f)$, where $X^{\otimes k}\otimes X^{\otimes n}$ is identified with $X^{\otimes M}$ (\dref{tensor-power-iso}). For $l=0$ this is composition with $T\otimes\one$. The same integer $l$ stands on both sides, and no solution is assumed to be standard, so nothing is said about $T_{[l]}$ and $T_{[l+M]}$ being equal.'''
 lean = "CategoryTheory.Center.arcOp_comp_objectWord"

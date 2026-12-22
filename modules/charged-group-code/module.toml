@@ -52,6 +52,26 @@ type = '''{C : Type u} [Category.{v} C]
 
 [[input]]
 kind = "module"
+name = "append_unit"
+ref = "one-mark-rotation.append_unit"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : Fin n)
+    (u : Fin k → ι) (r : Fin n → ι) :
+    (λ_ b).inv ≫ (unitWord v k u ⊗ₘ markWord c v n j r) ≫ (tensorPowIso X h).hom =
+      markWord c v M (Fin.cast h (Fin.natAdd k j)) (Fin.append u r ∘ Fin.cast h.symm)'''
+
+[[input]]
+kind = "module"
+name = "append_mark"
+ref = "one-mark-rotation.append_mark"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {b X : C}
+    {ι : Type*} (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : Fin k)
+    (u : Fin k → ι) (r : Fin n → ι) :
+    (ρ_ b).inv ≫ (markWord c v k j u ⊗ₘ unitWord v n r) ≫ (tensorPowIso X h).hom =
+      markWord c v M (Fin.cast h (Fin.castAdd n j)) (Fin.append u r ∘ Fin.cast h.symm)'''
+
+[[input]]
+kind = "module"
 name = "reassociate"
 ref = "neutral-ring-schedule.reassociate"
 type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] [DaggerMonoidal C] (Y : C) (m N : ℕ) :
@@ -59,10 +79,55 @@ type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] 
 
 [[input]]
 kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "module"
+name = "flatten"
+ref = "neutral-ring-schedule.flatten"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] {Y : C} {ι : Type*}
+    (b : ι → (𝟙_ C ⟶ Y)) (m N : ℕ) (w : Fin N → Fin m → ι) :
+    unitWord (unitWord b m) N w ≫ (blockPowerIso Y m N).hom =
+      unitWord b (N * m) (fun i ↦ w i.divNat i.modNat)'''
+
+[[input]]
+kind = "module"
 name = "source"
 ref = "ring-rotation-power.source"
 type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (h : z ⟶ z) (f),
   ringRotation z Y Y' M (h.f ≫ f) = h.f ≫ ringRotation z Y Y' M f'''
+
+[[input]]
+kind = "module"
+name = "ring_of_blocks_rotation"
+ref = "ring-of-blocks.rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (m N : ℕ) (f : z.1 ⟶ tensorPow (tensorPow Y m) N) :
+    letI := tensorPowExactPairing Y Y' m
+    ringRotation z (tensorPow Y m) (dualPow Y' m) N f ≫ (blockPowerIso Y m N).hom =
+      (ringRotation z Y Y' (N * m) ^ m) (f ≫ (blockPowerIso Y m N).hom)'''
+
+[[input]]
+kind = "module"
+name = "central"
+ref = "inverse-twist-scalar.central"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'], ∃ t : z ⟶ z, t.f = inverseTwist z a''''
+
+[[input]]
+kind = "module"
+name = "positive"
+ref = "spherical-trace.positive"
+type = '''∀ [ExactPairing X X'] (f : X ⟶ Y), 0 ≤ traceForm X' f f ∧ (traceForm X' f f = 0 ↔ f = 0)'''
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
 
 [[input]]
 kind = "definition"
