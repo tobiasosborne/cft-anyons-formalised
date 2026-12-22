@@ -11,7 +11,6 @@ public import CftAnyons.Defs.LatticeArc
 public import CftAnyons.Defs.ProperArc
 public import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Results.Fusion.LatticeArcs
-import CftAnyons.Results.Fusion.StageAlgebra
 
 /-!
 # Later stages stay in a slightly larger arc

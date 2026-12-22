@@ -26,12 +26,12 @@ public import CftAnyons.Defs.StageComparison
 public import CftAnyons.Defs.StageObservables
 public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.Defs.UnitSite
+public import CftAnyons.Results.Fusion.LatticeSchedule
 import CftAnyons.ForMathlib.ExponentialShift
 import CftAnyons.Results.Carrier.SiteExistence
 import CftAnyons.Results.Fusion.DualHalfBraiding
 import CftAnyons.Results.Fusion.LatticeRepresentatives
 import CftAnyons.Results.Fusion.LatticeRingHeat
-import CftAnyons.Results.Fusion.LatticeSchedule
 import CftAnyons.Results.Fusion.LatticeStageTower
 import CftAnyons.Results.Fusion.SiteClockHamiltonian
 import CftAnyons.Results.Fusion.SpinTowerRepad
@@ -138,7 +138,8 @@ theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
     rw [Nat.mul_assoc] at this
     omega
   choose h hh hs hx using fun k ↦ exists_isSiteHamiltonian D.obj.1 D'.obj.1 (hR0 k) (W.two_le k)
-    (h3 k) (W.m_pos k) (Nat.mul_assoc (T.n k) (W.R k) (W.m k)) (hM k) (W.isUnitCopies k) (K := T.K k)
+    (h3 k) (W.m_pos k) (Nat.mul_assoc (T.n k) (W.R k) (W.m k))
+    (hM k) (W.isUnitCopies k) (K := T.K k)
     (.of_nonneg (T.K_nonneg k))
   obtain ⟨δ, hδ0, hδ, hδ1⟩ := exists_siteShift D.obj.1 D'.obj.1 T hn hR0 W.two_le_R
     (fun k ↦ W.two_le k) W.card_le W.energy_lt W.isUnitCopies h hs hh

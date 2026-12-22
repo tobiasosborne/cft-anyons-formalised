@@ -160,7 +160,8 @@ private theorem FiniteSpinTower.tendsto_heat {A : CircleNet H} {Rot : ℝ → un
 /-- Transport of the heat estimate along a unitary. -/
 private theorem traceNorm_transport {E F K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-    [FiniteDimensional ℂ F] [CompleteSpace F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {W : E →L[ℂ] F}
+    [FiniteDimensional ℂ F] [CompleteSpace F] [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] [CompleteSpace K] {W : E →L[ℂ] F}
     (h1 : adjoint W ∘L W = 1) (h2 : W ∘L adjoint W = 1) {A : E →L[ℂ] E} {B : F →L[ℂ] F}
     (h : B ∘L W = W ∘L A) (D : K →L[ℂ] E) (Z : K →L[ℂ] K) (t : ℝ) :
     traceNorm (NormedSpace.exp (-t • B) - (W ∘L D) ∘L Z ∘L adjoint (W ∘L D)) ≤
