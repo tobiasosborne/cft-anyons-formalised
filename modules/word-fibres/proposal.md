@@ -32,7 +32,7 @@ form of these two would be `onRun` again, so I did not look for one.
 | `windowOp_one`, `_mul`, `_star`, `_mem_unitary` | unital, multiplicative and compatible with adjoints; unitary if all $T_c$ are unitary and slot local and $\abs{z}=1$ |
 | `createOp_mem_unitary`, `isBinSupportedOn_createOp` | for **every** family of amplitudes, without hypothesis |
 | `createOp_partialWord` | the word of $x$ without $t$ goes to $\sum_y a_{p,p'}(y)\,\lvert x,\ t\text{ at }y\text{ with letter }i_0\rangle$ |
-| `createOp_partialWord_of_not` | a window whose condition fails, or whose labels are not all in the run, leaves the word alone |
+| `createOp_partialWord_of_not` | a window whose condition fails, or in which $s$ or $s'$ is missing, leaves the word alone, also if $t$ is already there |
 
 - **Missing and doubled labels.** A mask may show any label never, once or several times. The caller chooses $T_c$ for it: $\one$ for gates, $0$ for lifts. Words
   in which a doubled label has two different letters belong to no block and get $z$, so $z=1$ for gates and $z=0$ for lifts.
