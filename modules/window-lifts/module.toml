@@ -1,0 +1,101 @@
+id = "window-lifts"
+title = "One local operator for operators that only see the labels in a set of bins"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "a4b5edbc3c54f8856f3ee58e6bb8bb8c5971a1b28a2cedf28a7a2921ec9cc8de"
+rows = []
+lean_module = "CftAnyons.Results.Nets.WindowLifts"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Not the argument of L39; design modules/cut-code-lifts/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
+No net. The chosen placement for a mask depends on the mask only, not on a (R7), so the lift respects the involution. 0 ≤ ν a is needed when no placement is good, J nonempty because the window operator needs a letter; if J is empty, then H = 0.
+Placements with the same mask agree on the labels in A. A is any set of bins. Proved in modules/cut-code-lifts/Draft.lean from the rules of the window operator.'''
+
+[[input]]
+kind = "definition"
+ref = "cut-letter"
+
+[[input]]
+kind = "definition"
+ref = "word-fibre"
+
+[[input]]
+kind = "definition"
+ref = "label-mask"
+
+[[input]]
+kind = "definition"
+ref = "placement-mask"
+
+[[input]]
+kind = "definition"
+ref = "slot-local"
+
+[[input]]
+kind = "definition"
+ref = "window-operator"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "module"
+name = "window_action"
+ref = "word-fibres.action"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} (x : Fin N → ZMod n × Fin g)
+    (hT : IsSlotLocal (placeMask A x) (T (placeMask A x))) (ξ : HilbertTensorPow H N) :
+    windowOp b B j₀ T z (wordFibre b B x ξ) = wordFibre b B x (T (placeMask A x) ξ)'''
+
+[[input]]
+kind = "module"
+name = "window_support"
+ref = "word-fibres.support"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} : IsBinSupportedOn B A (windowOp b B j₀ T z)'''
+
+[[input]]
+kind = "module"
+name = "window_norm"
+ref = "word-fibres.norm"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} {M : ℝ} (hM : 0 ≤ M) (hT : ∀ c, ‖T c‖ ≤ M)
+    (hz : ‖z‖ ≤ M) : ‖windowOp b B j₀ T z‖ ≤ M'''
+
+[[input]]
+kind = "module"
+name = "window_adjoint"
+ref = "word-fibres.adjoint"
+type = '''{H 𝒟 J : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
+    [CompleteSpace 𝒟] {N n g : ℕ} (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    [NeZero n] {A : Set (ZMod n)} (j₀ : J) {T : Mask A N g → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)} {z : ℂ} :
+    star (windowOp b B j₀ T z) = windowOp b B j₀ (fun c ↦ star (T c)) (star z)'''
+
+[[output]]
+name = "exists"
+type = '''{H 𝒟 J X : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {N n g : ℕ} [NeZero n] [Nonempty J] [Star X]
+    (A : Set (ZMod n)) (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟)
+    {ν : X → ℝ} (hν : ∀ a, 0 ≤ ν a) (good : Set (Fin N → ZMod n × Fin g))
+    {P : (Fin N → ZMod n × Fin g) → X → (HilbertTensorPow H N →L[ℂ] HilbertTensorPow H N)}
+    (hnorm : ∀ x ∈ good, ∀ a, ‖P x a‖ ≤ ν a) (hstar : ∀ x ∈ good, ∀ a, star (P x a) = P x (star a))
+    (hcomm : ∀ x ∈ good, ∀ a l, (x l).1 ∉ A → ∀ v : H →L[ℂ] H, Commute (P x a) (place l v))
+    (hcongr : ∀ x ∈ good, ∀ x' ∈ good, placeMask A x = placeMask A x' → ∀ a, P x a = P x' a) :
+    ∃ Λ : X → 𝒟 →L[ℂ] 𝒟, ∀ a, IsBinSupportedOn B A (Λ a) ∧ ‖Λ a‖ ≤ ν a ∧
+      (Λ a)† = Λ (star a) ∧ ∀ x ∈ good, Λ a ∘L (wordFibre b B x).toContinuousLinearMap =
+        (wordFibre b B x).toContinuousLinearMap ∘L P x a'''
+statement = '''Let $n\ge1$, $A\subseteq\Zmod{n}$, $(b_j)_{j\in J}$ a Hilbert basis of $H$ with $J\ne\emptyset$, and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let $X$ be a set with a map $a\mapsto a^*$, $\nu\colon X\to[0,\infty)$, and $Q$ a set of placements $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$. For $x\in Q$ and $a\in X$ let $P_x(a)$ be a bounded operator on $\HTensorPow{H}{N}$ \dref{hilbert-tensor-power} such that $\norm{P_x(a)}\le\nu(a)$ and $\adj{P_x(a)}=P_x(a^*)$; $P_x(a)$ commutes with $\Place{l}{v}$ \dref{tensor-place} for all bounded $v$ on $H$ and all labels $l$ whose place $x_l$ is not in a bin of $A$; and $P_x(a)=P_{x'}(a)$ if $x'\in Q$ has the same mask on $A$ as $x$ \dref{placement-mask}. Then there is $\Lambda\colon X\to\BH{\mathcal D}$ such that for all $a\in X$: $\Lambda(a)$ is supported on $A$ \dref{bin-support}, $\norm{\Lambda(a)}\le\nu(a)$, $\adj{\Lambda(a)}=\Lambda(a^*)$, and $\Lambda(a)\iota_x=\iota_xP_x(a)$ for all $x\in Q$, with the encodings $\iota_x$ \dref{word-fibre}.'''
+lean = "CftAnyons.exists_window_lifts"

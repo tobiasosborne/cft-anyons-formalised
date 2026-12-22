@@ -1,6 +1,6 @@
 # `cut-circuit`: design of the refinement circuit
 
-Orchestrator of the tranche circuit, 2026-12-22. On paper only, not in Lean, not tested, not reviewed. Not the argument of L39: this is the circuit of
+Orchestrator of the tranche circuit, 2026-12-22. Not reviewed. The statements elaborate (`Draft.lean`) and pass a numerical test (`test_circuit.py`), limits below; only module 1 has a Lean proof, in the draft. Not the argument of L39: this is the circuit of
 `modules/cyclic-vector-code-exists/proposal.md` §3.3 with the repairs R1–R4, written with the operators of `word-fibres` and `label-creation`.
 
 **Point of the design.** No net, no transition and no law of cuts enters the circuit. It exists for **arbitrary** two-slot unitaries and creation amplitudes. The
@@ -29,7 +29,7 @@ T_c is unitary and slot local for c. On ι_x the run acts as the product of the 
 
 ## Module 2, `creation-layers`
 
-Ring of m bins, 4 ∣ m, N ≥ 2, `near` **any** relation on places, α q q' y ∈ ℂ **any** amplitudes such that `near q q'` implies: q' is in the pair window of q, Σ_y |α q q' y|² = 1 over **all** places y,
+Ring of m bins, 4 ∣ m, N ≥ 1, `near` **any** relation on places, α q q' y ∈ ℂ **any** amplitudes such that `near q q'` implies: q' is in the pair window of q, Σ_y |α q q' y|² = 1 over **all** places y,
 and α q q' y ≠ 0 only for y in the pair window of q. Then there are ℓ₀, ℓ₁ as above such that for all q : `Fin N` → places with `near (q i) (q (i+1))` for all i (cyclically) and all letters e
 
     (∏ ℓ₁)(∏ ℓ₀) B(word with 2i at q_i, letter e_i, and 2i+1 absent) = Σ_y ∏_i α(q_i, q_{i+1}; y_i) · B(word with 2i at q_i, letter e_i, and 2i+1 at y_i, letter j₀).
@@ -54,7 +54,7 @@ Input from words: `spread-isometry`, the parent isometry with its product matrix
 ## Module 4, `cut-refinement`
 
 Now the cuts. ξ, q as in `grid-cut-law.gaps`, k, N = `cutCount m₀ k` with m₀ even, n even with n ≤ 8·2^k, 64q4^k ∣ n g, 64q4^{k+1} ∣ m g'. W, W', S : circle → (H ≃ₗᵢ H ⊗̂ H) **arbitrary**,
-r : circle → unitaries of H a homomorphism with r_u Ω = Ω, Ω = b j₀. Then there is C : `BinCircuit … 8 4` such that for all x with F_k(x) ≠ 0 and all ζ, writing x', z = interleave x' y also for the points on the circle,
+r : circle → unitaries of H with r_u Ω = Ω, Ω = b j₀; r need not be a homomorphism. Then there is C : `BinCircuit … 8 4` such that for all x with F_k(x) ≠ 0 and all ζ, writing x', z = interleave x' y also for the points on the circle,
 
     C.op ι_x (⊗ r(−x_i)) ζ = Σ_c Σ_y M^{-N/2} (m g')^{-N/2} ∏_i g_{ε_{k+1}}(y_i − x'_i − ½‖x'_{i+1} − x'_i‖)
                                · ι'_z (⊗ r(−z_l)) insertGates(S_y → W'_y) · fill_Ω · moveGates(W_x → W'_{x'}) ζ.
@@ -66,7 +66,13 @@ This is what the error estimate uses: with ζ = J_k(x)ξ and F_k(x)(n g)^{-N/2} 
 - Frames. Even i: G = (r(−x'_{i−1}) ⊗ r(−x'_i)) W'W* (r(x_{i−1}) ⊗ r(x_i)), x = ⌊x'⌋ read off the place itself. Odd i and insertion: the same with x' (and y) on both sides. N even: each pass covers every slot once.
   In front of Fill the frame on the odd slots is free since r_uΩ = Ω.
 
+## Two rules for the proofs (from the review of `word-fibres`)
+
+- Window operators of overlapping runs need not commute on the whole code space, since words that show a label twice are basis vectors too. Reorder gates only on the range of ι_x, by `word-fibres.action`,
+  that is, as operators on the slots. Modules 1 and 3 state the action on ι_x only, and within a layer the runs are disjoint.
+- `label-creation.action` needs the new label absent in **all** bins, not only in the run. In module 2 each label 2i+1 is absent everywhere until its own gate; for the runs after it `no-action` applies, with the label present.
+
 ## Test on a small case
 
-n = 4, m = 8 (or n = 2, m = 4), N = 2, H = ℂ², g, g' ∈ {1,2,4}, random unitaries: build every gate literally as defined (with the R1 and R2 tests on the word) on words in which each label occurs at most once, and compare with the formula of module 3.
-Then drop R1 and see that it fails.
+`test_circuit.py` builds every gate literally as defined and compares with the formulas: modules 1–3 for N = 2, 4, n = 2, 4, 6, M = 1–4 and H = ℂ², creation also for N = 1–4, errors at most 2e-15. Without R1, or with the odd moves first, the error is of order 1.
+Limits: module 4 only for N = 4, n = 2 and gaps 1/4, which violate the hypothesis on the gaps, so the arithmetic of the gaps is untested. Words that show a label twice are tested for unitarity only for one pair. H of infinite dimension is not tested.

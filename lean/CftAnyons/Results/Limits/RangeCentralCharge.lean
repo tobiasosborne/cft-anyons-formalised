@@ -250,9 +250,6 @@ private theorem abs_one_sub_cos_le (x : ℝ) : |1 - Real.cos x| ≤ x ^ 2 := by
   have hs := (sq_le_sq.mpr (Real.abs_sin_le_abs (x := x / 2)))
   nlinarith
 
--- heartbeats: elaborating the eventual Fourier identities requires repeated dependent coercions.
-set_option maxHeartbeats 400000 in
--- The range-two identity and rate proof elaborate coercions across the varying spaces.
 /-- Range two fixes the second-neighbour limit and bounds the first moment and central charge.
 `module: range-central-charge.range_two` -/
 theorem tendsto_of_commRange_two
@@ -336,9 +333,11 @@ theorem tendsto_of_commRange_two
     simpa [θ, Function.comp_def] using (Complex.continuous_ofReal.continuousAt.tendsto.comp
       (Real.continuous_sinc.continuousAt.tendsto.comp (tendsto_latticeAngle.const_mul d)))
   have hP : Tendsto P atTop (𝓝 (-24 * Real.pi * Complex.I * (s : ℂ))) := by
-    simpa [P, mul_div_assoc, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
-      using ((((hsinc 2).const_mul (-24 * Real.pi * Complex.I * (s : ℂ))).mul
-        (hsinc (3 / 2))).mul (hsinc (1 / 2)))
+    have h := (((hsinc 2).const_mul (-24 * Real.pi * Complex.I * (s : ℂ))).mul
+      (hsinc (3 / 2))).mul (hsinc (1 / 2))
+    rw [mul_one, mul_one, mul_one] at h
+    refine h.congr fun N ↦ ?_
+    rw [show 3 / 2 * θ N = 3 * θ N / 2 by ring, show 1 / 2 * θ N = θ N / 2 by ring]
   have hQ : Tendsto Q atTop (𝓝 (Complex.I * (s : ℂ) / Real.pi)) := by
     simpa [Q] using (hsinc 1).const_mul (Complex.I * (s : ℂ) / Real.pi)
   have hD : Tendsto D atTop (𝓝 2) := by

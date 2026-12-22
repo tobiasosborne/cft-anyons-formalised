@@ -149,6 +149,17 @@ theorem cutJitter_pos (hq : 0 < q) (k : ℕ) : 0 < cutJitter q k := by
 theorem cutRadius_pos (hq : 0 < q) (k : ℕ) : 0 < cutRadius q k := by
   unfold cutRadius; positivity
 
+/-- The radius halves from one stage to the next. `db: cut-jitter`, `db: cut-radius` -/
+theorem cutRadius_eq_two_mul (q k : ℕ) : cutRadius q k = 2 * cutRadius q (k + 1) := by
+  rw [cutRadius, cutRadius, pow_succ]; ring
+
+/-- The radius is less than the length `1 / 8` of the shoulders of a two-copy transition.
+`db: cut-jitter`, `db: cut-radius` -/
+theorem cutRadius_lt {q : ℕ} (hq : 0 < q) (k : ℕ) : cutRadius q k < 1 / 8 := by
+  have h : (1 : ℝ) ≤ q * 2 ^ k := by
+    exact_mod_cast Nat.succ_le_of_lt (by positivity : 0 < q * 2 ^ k)
+  exact one_div_lt_one_div_of_lt (by norm_num) (by linarith)
+
 /-- A grid of `L` points with `64 q 4^k ∣ L` resolves the hats of all stages up to `k`.
 `db: cut-jitter` -/
 theorem cutJitter_mul_grid {k L : ℕ} (hq : 0 < q) (hL : 64 * q * 4 ^ k ∣ L) {j : ℕ} (hj : j ≤ k) :

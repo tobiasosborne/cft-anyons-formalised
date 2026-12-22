@@ -19,39 +19,58 @@ open scoped DaggerCategory
 
 namespace CategoryTheory.Center
 
--- The underlying objects of the unitary centre are definitionally the corresponding
--- objects of the centre. Allow simplification to use this identification in morphism types.
-set_option backward.isDefEq.respectTransparency.types false
-
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-private theorem gather_eq_aux (D : (isUnitary C).FullSubcategory) (u : List Bool) :
+section Transport
+
+omit [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+  [IsUnitaryFusionCategory C]
+
+/-! The transports between the counts of a word cancel. The objects are variables here, so that no
+rewriting happens inside the objects of the centre. -/
+
+private theorem transport_left {A X Y : C} (h : A = X) (h' : X = A) (f : A ⟶ Y) (hY : Y = Y) :
+    eqToHom h ≫ (eqToHom h' ≫ f) ≫ eqToHom hY = f := by
+  subst h; simp
+
+private theorem transport_right {A X Y Z : C} (hA : A = A) (a : A ⟶ X) (b : X ⟶ Y)
+    (h : Y = Z) (h' : Z = Y) : eqToHom hA ≫ (a ≫ b ≫ eqToHom h) ≫ eqToHom h' = a ≫ b := by
+  subst h; simp
+
+private theorem transport_right' {A X Y Z W V : C} (hA : A = A) (a : A ⟶ X) (b : X ⟶ Y)
+    (c : Y ⟶ Z) (d : Z ⟶ W) (h : W = V) (h' : V = W) :
+    eqToHom hA ≫ (a ≫ b ≫ c ≫ d ≫ eqToHom h) ≫ eqToHom h' = a ≫ b ≫ c ≫ d := by
+  subst h; simp
+
+end Transport
+
+/-- At the counts of the word itself, gathering is its recursion without transports.
+`db: gathering-map` -/
+theorem gather_eq_aux (D : (isUnitary C).FullSubcategory) (u : List Bool) :
     gather D u rfl rfl rfl = gatherAux D u := by
   simp [gather]
 
-private theorem gather_cons_true (D : (isUnitary C).FullSubcategory) (u : List Bool)
+/-- Gathering a word that starts with a retained cell. `db: gathering-map` -/
+theorem gather_cons_true (D : (isUnitary C).FullSubcategory) (u : List Bool)
     {M N K : ℕ} (hM : u.length = M) (hN : u.count true = N) (hK : u.count false = K) :
     gather D (true :: u) (M := M + 1) (N := N + 1) (K := K)
       (by simp [hM]) (by simp [hN]) (by simp [hK]) =
       D.obj.1 ◁ gather D u hM hN hK ≫ (α_ _ _ _).inv := by
   subst M N K
-  simp only [gather, gatherAux, eqToHom_refl, Category.id_comp, Category.comp_id]
-  simp only [Category.assoc, eqToHom_trans]
-  erw [eqToHom_refl, Category.comp_id]
-  rfl
+  rw [gather_eq_aux D u]
+  exact transport_right _ _ _ _ _
 
-private theorem gather_cons_false (D : (isUnitary C).FullSubcategory) (u : List Bool)
+/-- Gathering a word that starts with a detail cell. `db: gathering-map` -/
+theorem gather_cons_false (D : (isUnitary C).FullSubcategory) (u : List Bool)
     {M N K : ℕ} (hM : u.length = M) (hN : u.count true = N) (hK : u.count false = K) :
     gather D (false :: u) (M := M + 1) (N := N) (K := K + 1)
       (by simp [hM]) (by simp [hN]) (by simp [hK]) =
       D.obj.1 ◁ gather D u hM hN hK ≫ (α_ _ _ _).inv ≫ (D.obj.2.β _).hom ▷ _ ≫
         (α_ _ _ _).hom := by
   subst M N K
-  simp only [gather, gatherAux, eqToHom_refl, Category.id_comp, Category.comp_id]
-  simp only [Category.assoc, eqToHom_trans]
-  erw [eqToHom_refl, Category.comp_id]
-  rfl
+  rw [gather_eq_aux D u]
+  exact transport_right' _ _ _ _ _ _ _
 
 section
 
@@ -184,7 +203,7 @@ private theorem gather_split (D : (isUnitary C).FullSubcategory) (u v : List Boo
     have hb : ((tensorPow D 0).obj.2.β (tensorPow D.obj.1 (v.count true))).hom =
         (λ_ (tensorPow D.obj.1 (v.count true))).hom ≫ (ρ_ _).inv := rfl
     rw [hb]
-    simp only [Category.id_comp]
+    erw [Category.id_comp]
     monoidal
   | cons b u ih =>
     cases b
@@ -204,7 +223,7 @@ private theorem gather_split (D : (isUnitary C).FullSubcategory) (u v : List Boo
             (α_ _ _ _).inv ≫ (D.obj.2.β _).hom ▷ (tensorPow D (u.count false)).obj.1 ≫
               (α_ _ _ _).hom := rfl
       rw [hb]
-      simp only [Category.id_comp]
+      erw [Category.id_comp]
       let g := gather D u rfl rfl rfl
       let g' := gather D v rfl rfl rfl
       let r := (tensorPowIso D.obj.1 (rfl : u.count true + v.count true = _)).hom
@@ -244,27 +263,29 @@ theorem gather_append (D : (Center.isUnitary C).FullSubcategory) (u v : List Boo
   rw [← cancel_epi (tensorPowIso D.obj.1 hM).hom]
   simpa only [Iso.hom_inv_id_assoc] using gather_split D u v rfl rfl rfl hM hN hK
 
-omit [Preadditive C] [Linear ℂ C] [IsUnitaryFusionCategory C] in
-private theorem insert_cons_true (D : (isUnitary C).FullSubcategory) (i : 𝟙_ C ⟶ D.obj.1)
-    (u : List Bool) {M N : ℕ} (hM : u.length = M) (hN : u.count true = N) :
-    detailInsertion D.obj.1 i (true :: u) (M := M + 1) (N := N + 1)
-      (by simp [hM]) (by simp [hN]) = D.obj.1 ◁ detailInsertion D.obj.1 i u hM hN := by
-  subst M N
-  simp only [detailInsertion, insertAux, eqToHom_refl, Category.comp_id, ← Category.assoc,
-    eqToHom_trans]
-  erw [eqToHom_refl, Category.id_comp, Category.id_comp]
+omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
+private theorem insert_eq_aux (Y : C) (i : 𝟙_ C ⟶ Y) (u : List Bool) :
+    detailInsertion Y i u rfl rfl = insertAux Y i u := by
+  simp [detailInsertion]
 
-omit [Preadditive C] [Linear ℂ C] [IsUnitaryFusionCategory C] in
-private theorem insert_cons_false (D : (isUnitary C).FullSubcategory) (i : 𝟙_ C ⟶ D.obj.1)
+omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
+private theorem insert_cons_true (Y : C) (i : 𝟙_ C ⟶ Y)
     (u : List Bool) {M N : ℕ} (hM : u.length = M) (hN : u.count true = N) :
-    detailInsertion D.obj.1 i (false :: u) (M := M + 1) (N := N)
-      (by simp [hM]) (by simp [hN]) =
-      (λ_ _).inv ≫ i ▷ _ ≫ D.obj.1 ◁ detailInsertion D.obj.1 i u hM hN := by
+    detailInsertion Y i (true :: u) (M := M + 1) (N := N + 1)
+      (by simp [hM]) (by simp [hN]) = Y ◁ detailInsertion Y i u hM hN := by
   subst M N
-  simp only [detailInsertion, insertAux, eqToHom_refl, Category.comp_id, ← Category.assoc,
-    eqToHom_trans]
-  erw [Category.id_comp, Category.id_comp]
-  rfl
+  rw [insert_eq_aux Y i u]
+  exact transport_left _ _ _ _
+
+omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
+private theorem insert_cons_false (Y : C) (i : 𝟙_ C ⟶ Y)
+    (u : List Bool) {M N : ℕ} (hM : u.length = M) (hN : u.count true = N) :
+    detailInsertion Y i (false :: u) (M := M + 1) (N := N)
+      (by simp [hM]) (by simp [hN]) =
+      (λ_ _).inv ≫ i ▷ _ ≫ Y ◁ detailInsertion Y i u hM hN := by
+  subst M N
+  rw [insert_eq_aux Y i u]
+  exact transport_left _ _ _ _
 
 omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
 private theorem vacancy_slide {Z : Center C} (i : 𝟙_ (Center C) ⟶ Z) {A B : C}
@@ -299,8 +320,7 @@ theorem detailInsertion_gather (D : (Center.isUnitary C).FullSubcategory)
   induction u generalizing M N K with
   | nil =>
     subst M N K
-    simp only [gather_eq_aux, gatherAux, detailInsertion, insertAux, eqToHom_refl,
-      Category.id_comp, Category.comp_id]
+    refine (congrArg₂ (· ≫ ·) (insert_eq_aux D.obj.1 i.f []) (gather_eq_aux D [])).trans ?_
     change 𝟙 (𝟙_ C) ≫ (λ_ (𝟙_ C)).inv = (ρ_ (𝟙_ C)).inv ≫ (𝟙_ C) ◁ 𝟙 (𝟙_ C)
     monoidal
   | cons b u ih =>
@@ -308,7 +328,7 @@ theorem detailInsertion_gather (D : (Center.isUnitary C).FullSubcategory)
     · obtain rfl : u.length + 1 = M := hM
       obtain rfl : u.count true = N := by simpa using hN
       obtain rfl : u.count false + 1 = K := by simpa using hK
-      erw [insert_cons_false D i.f u rfl rfl, gather_cons_false D u rfl rfl rfl]
+      erw [insert_cons_false D.obj.1 i.f u rfl rfl, gather_cons_false D u rfl rfl rfl]
       erw [Category.assoc, Category.assoc, ← whiskerLeft_comp_assoc, ih rfl rfl rfl]
       let p := (vacancyPow D i (u.count false)).f
       refine Eq.trans ?_ ((vacancy_slide i p).trans ?_)
@@ -319,7 +339,7 @@ theorem detailInsertion_gather (D : (Center.isUnitary C).FullSubcategory)
     · obtain rfl : u.length + 1 = M := hM
       obtain rfl : u.count true + 1 = N := by simpa using hN
       obtain rfl : u.count false = K := by simpa using hK
-      erw [insert_cons_true D i.f u rfl rfl, gather_cons_true D u rfl rfl rfl,
+      erw [insert_cons_true D.obj.1 i.f u rfl rfl, gather_cons_true D u rfl rfl rfl,
         ← whiskerLeft_comp_assoc, ih rfl rfl rfl]
       monoidal
 
@@ -379,7 +399,8 @@ private theorem gather_conj_append (D : (isUnitary C).FullSubcategory) (u v : Li
   · exact (gather_unitary D v rfl rfl rfl).2
   · exact (gather_unitary D (u ++ v) _ _ _).1
   · have hs := gather_split D u v rfl rfl rfl hM hN hK
-    rwa [Category.id_comp] at hs
+    erw [Category.id_comp] at hs
+    exact hs
 
 omit [Preadditive C] [Linear ℂ C] [DaggerCategory C] [IsUnitaryFusionCategory C] in
 private theorem whiskerLeft_conj (A : C) {B B' E : C} (q : B ≅ B') (r : A ⊗ B' ≅ E)

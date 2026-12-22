@@ -4,8 +4,9 @@ Status: design, reviewed by Sol (`audits/2026-12-22-uniform-inverse-design.md`, 
 Source: cft-anyons `a19ec78`, `research/uniform-inverse.md` §1. Rulings: `briefs/l94.md`, `STRANDS.md`, `briefs/wave-christmas.md`.
 Lean: `Star.lean` and `Clauses.lean` next to this file, against `main` (run with `cd lean && CFTAF_ORCH=1 scripts/lake.sh env lean ../modules/uniform-inverse/Star.lean`).
 
-**State.** Everything elaborates. `Star.lean` has three `sorry`: the existence of the cyclic vector code and the two outputs of `circle-net-consequences` (Lamport proof written).
-`code` and `mobius` are proved there from verified modules; `full` uses `circle-net-consequences.inner`. In `Clauses.lean` both proofs are open (Lamport proofs written).
+**State (2026-12-22, evening).** All interfaces are written. `uniform-inverse-of-code`, `circle-net-consequences`, `lattice-realisation-clauses`, `reducing-products` and `lattice-time-width` are proved in Lean and
+on their way through the merge gate. `uniform-inverse` is a draft; its only open input is `cyclic-vector-code-exists`. The field `spatial` leaves `IsRationalVacuumNet` (ruling of the evening); §2 below and `Star.lean` still show it.
+Its work is done by `split` and `implementers` in `reference-vacuum-copy`. `tomita` goes when `tensor-commutation` is on main; then seven fields remain.
 
 **L94 is not closed by anything here** until the code exists for the nets in question.
 
@@ -20,7 +21,7 @@ Lean: `Star.lean` and `Clauses.lean` next to this file, against `main` (run with
 | `reducing-products` | `words` | For **every** vacuum scaling limit: products of the time translates, under the represented dynamics, of fixed operators `Z_i` of the limit space that commute with `P` converge on `JH`, with adjoints, uniformly for independent bounded times. The same for the dynamics of the rings, extended by zero. |
 | `lattice-realisation-clauses` | `clauses` | The corollary that lists L94 §1: a lattice realised net with dynamics has a tower, a schedule, a model, `G, j, J, σ` with the clauses (1)–(8) of §3. |
 | `circle-net-consequences` | `inner`, `irreducible` | Strong additivity and rotations give inner continuity. Haag duality and the spatial split give irreducibility. |
-| `uniform-inverse` | `main`, `chiral`, `full` | `code`, `mobius`, `full` with the code replaced by `IsRationalVacuumNet`; in `chiral` the dynamics is the rotation group. |
+| `uniform-inverse` | `main`, `chiral_and_full` | `code` and `full` with the code replaced by `IsRationalVacuumNet`. One output for the two cases, so that they have the same dual of the site; in the chiral case the dynamics is the rotation group. |
 
 All statements quantify over **every** unit site. L48 (`induced-site`) and the site `1 ⊕ 1` are instances. On `1 ⊕ 1` the rings do not see the category, so for that site the
 statement is not about `𝒞`; the docstrings say so.
