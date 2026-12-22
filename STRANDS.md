@@ -375,6 +375,13 @@ transitions replaces gate (4) of L38 §4; it is not the source's argument and ne
 review each: `tensor-slot-extension`, `transition-gate-rules`, `cut-change`, `refinement-gates`. Neighbouring gates need not commute, so the
 order is even labels, then odd labels, and passes over all cuts do not compose. No non-trivial net has been checked.
 
+11:07: ruling (advisor), the lattice half (`audits/2026-12-22-lattice-vacuum-limit.md`, `audits/2026-12-22-lattice-time-width.md`):
+both designs accepted with the changes of the reviews, seven modules and five definitions. `uniform` holds for every unit site, with
+the dual chosen before the net, and for the unshifted Hamiltonians. The time width follows without the last polar step of L57 §4, with
+η_k → 0 and η_k c_k → ∞ as the only conditions; heats at 1/n_k are not claimed. The star may be stated now with the cyclic vector code as a
+hypothesis, as `uniform-inverse-of-code`, after one review of its design. It is a conditional result and does not close L94. On the site
+1 ⊕ 1 the rings do not see the category, so the main form is the one for every unit site.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final

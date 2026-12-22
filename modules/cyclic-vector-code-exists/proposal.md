@@ -1,7 +1,7 @@
 # `cyclic-vector-code-exists` (L39) without measure theory: proposal to the advisor
 
 Design note, 2026-12-22. Checked by an independent reader, `audits/2026-12-22-cyclic-vector-code-design.md`: SOUND WITH REPAIRS, no blocker, no
-major. The repairs R1–R8 are in §3.5 and **take precedence over the text of §§3.2–3.3**. Not decided by the advisor. Not proved in Lean except the one lemma marked so.
+major. The repairs R1–R9 are in §3.5 and **take precedence over the text of §§3.2–3.3**. Not decided by the advisor. Not proved in Lean except the one lemma marked so.
 [P] = proved on paper here. [B] = believed, not written out. [U] = undecided. Source: L39, L38 §§3–4 and their reviews at
 a19ec78. Files: `Draft.lean` in this folder (drafts, they elaborate; three `sorry`s), `grid_law.py`, `toy_code.py`.
 
@@ -160,6 +160,8 @@ For each x on the grid let ι_x : H^{⊗N_k} → 𝒟_k be the evident isometry;
 - **R6, alphabet.** β_k uses the *offset* of a place in its bin, as `Fin g` in the draft; otherwise the shift is not a bin shift.
 - **R7, lifts.** x̂(c) has exactly the labels and places of c in the window.
 - **R8, lifts of places.** Take ξ_0 = 0 in the reference data from the start. When x_0 crosses 0, all real lifts jump together, never one alone.
+- **R9, reference radii** (found while writing `definitions.md`). r_i ≤ 1/32 for the reference cuts. Gaps below 1/16 alone allow r_i close to 1/16, and then
+  a neighbouring middle can leave the shoulder of length 1/8 after the first moves. `exists_code` in `Draft.lean` lacks this condition.
 
 The error estimate also uses `pasted-representation.unique`: both terms intertwine the vacuum with families pasted for the same data.
 
