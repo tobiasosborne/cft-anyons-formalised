@@ -432,6 +432,11 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   be stated by a conditional expectation with a lower bound, supported word for word by a source. No Lean before a ruling. words does
   rotation-heat and type-one-rigidity for examples; circuit does the Lean of cut-code-lifts.
 
+- (19:16) The independent audit of the star (audits/2026-12-22-star-statement.md): no blocker, the Lean types stay. "Local lattice models on
+  fusion rings of 𝒞" must always come with its reading: coefficients computed from the net's energy, only copies of the unit, every net
+  on every category, nothing on the locality of the dynamics. star corrects all texts and adds the corollary with real time and products.
+  The tranches law, vacuum, circuit, hypotheses and words (first task) are complete; cyclic-vector-code-exists is verified.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
