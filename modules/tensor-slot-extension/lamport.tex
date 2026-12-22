@@ -1,0 +1,178 @@
+\modulehead{tensor-slot-extension}{Operators and vectors carried along an injection of tensor slots}
+\begin{statement}
+\textbf{unique.} Let $f\colon\upto{m}\to\upto{n}$ be injective. A unital $*$-homomorphism $\varphi$ from the bounded
+operators on $\HTensorPow{H}{m}$ to those on $\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} with
+$\varphi(\Place{j}{a})=\Place{f(j)}{a}$ \dref{tensor-place} for all $j<m$ and all bounded $a$ on $H$ is
+$T\mapsto\SlotExt{f}{T}$ \dref{tensor-slot-extension}.
+
+\textbf{pair.} For $f\colon\upto{m}\to\upto{n}$ injective, $i\ne j$ in $\upto{m}$ and $T$ bounded on $\HTensor{H}{H}$,
+$\SlotExt{f}{\PairPlace{i}{j}{T}}=\PairPlace{f(i)}{f(j)}{T}$ \dref{tensor-slot-extension}, \dref{tensor-pair-place}.
+
+\textbf{fill.} For $f\colon\upto{m}\to\upto{n}$ injective, a unit vector $\omega\in H$ and $T$ bounded on
+$\HTensorPow{H}{m}$, $\SlotExt{f}{T}\,\SlotFill{f}{\omega}=\SlotFill{f}{\omega}\,T$ \dref{tensor-slot-extension},
+\dref{tensor-slot-filling}.
+
+\textbf{pad.} Let $k\in\upto{n+1}$ and let $f\colon\upto{n}\to\upto{n+1}$ be the increasing injection that omits $k$.
+For a unit vector $\omega$, $\SlotFill{f}{\omega}$ \dref{tensor-slot-filling} is the padding that inserts $\omega$ in
+slot $k$ \dref{tensor-pad}.
+
+\textbf{fill\_power.} Let $f\colon\upto{m}\to\upto{n}$ be injective, $\omega\in H$ a unit vector and $a$ bounded on
+$H$ with $a\omega=\omega$. Then $\OpPow{a}{n}\SlotFill{f}{\omega}=\SlotFill{f}{\omega}\OpPow{a}{m}$
+\dref{operator-tensor-power}, \dref{tensor-slot-filling}.
+
+\textbf{pair\_power.} Let $i\ne j$ in $\upto{n}$, $a$ bounded on $H$ and $T,T'$ bounded on $\HTensor{H}{H}$ with
+$T(a\otimes a)=(a\otimes a)T'$ \dref{operator-tensor}. Then
+$\PairPlace{i}{j}{T}\OpPow{a}{n}=\OpPow{a}{n}\PairPlace{i}{j}{T'}$ \dref{operator-tensor-power}.
+
+\textbf{commute\_place.} For $i\ne j$ and $k\notin\{i,j\}$ in $\upto{n}$, $\Place{k}{a}$ commutes with
+$\PairPlace{i}{j}{T}$ for all bounded $a$ on $H$ and $T$ on $\HTensor{H}{H}$ \dref{tensor-place},
+\dref{tensor-pair-place}.
+
+\textbf{commute\_pairs.} If $i\ne j$, $k\ne l$ and $\{i,j\}\cap\{k,l\}=\emptyset$, then $\PairPlace{i}{j}{S}$ commutes
+with $\PairPlace{k}{l}{T}$ for all bounded $S,T$ on $\HTensor{H}{H}$ \dref{tensor-pair-place}.
+
+\textbf{permute.} For a permutation $\sigma$ of $\upto{n}$ with unitary $U_\sigma$ \dref{tensor-permutation}, $i\ne j$
+and $T$ bounded on $\HTensor{H}{H}$, $U_\sigma\PairPlace{i}{j}{T}\adj{U_\sigma}=\PairPlace{\sigma(i)}{\sigma(j)}{T}$
+\dref{tensor-pair-place}.
+\end{statement}
+
+\begin{proof}
+Let $m,n\in\NN$ and $f\colon\upto{m}\to\upto{n}$ injective. For vectors $\xi,\eta$ of a Hilbert space $K$ let $\theta_{\xi,\eta}$ be
+the operator $\zeta\mapsto\ip{\eta}{\zeta}\xi$. For a finite set $s\subseteq K$ let $P_s$ be the projection onto the span of $s$;
+finite sets are directed by inclusion.
+
+\step{1}{1} Let $K$ be a Hilbert space, $D\subseteq K$ a set with dense span and $N$ a norm closed linear subspace of $\BH{K}$ that
+contains $\theta_{\xi,\eta}$ for all $\xi,\eta\in D$. Then $N$ contains $TP_s$ for every bounded $T$ on $K$ and every finite
+$s\subseteq K$. Moreover $\norm{P_s}\le1$, and $P_s\to\one$ strongly along the finite sets.
+
+\step{2}{1} $\theta_{\xi,\eta}\in N$ for all $\xi,\eta\in K$.
+\pf $\norm{\theta_{\xi,\eta}}=\norm{\xi}\norm{\eta}$, and $\theta$ is linear in $\xi$ and conjugate linear in $\eta$. Since $N$ is a closed
+subspace, for fixed $\eta\in D$ the set of $\xi$ with $\theta_{\xi,\eta}\in N$ is a closed subspace that contains $D$, so it is $K$. For fixed
+$\xi\in K$ the set of $\eta$ with $\theta_{\xi,\eta}\in N$ is again a closed subspace that contains $D$, so it is $K$.
+
+\step{2}{2} $TP_s\in N$.
+\pf If $b_1,\dots,b_k$ is an orthonormal basis of the span of $s$, then $TP_s=\sum_l\theta_{Tb_l,b_l}$. Use $\langle2\rangle1$.
+
+\qedstep{2}
+\pf The first claim is $\langle2\rangle2$. A projection has norm at most one, and $P_s\xi=\xi$ as soon as $\xi\in s$.
+
+\step{1}{2} Let $k=n-m$ and let $g\colon\upto{k}\to\upto{n}$ be the increasing injection onto the complement of the image of $f$. There is
+a unitary $V\colon\HTensorPow{H}{n}\to\HTensor{\HTensorPow{H}{m}}{\HTensorPow{H}{k}}$ with
+$V(x_0\otimes\dots\otimes x_{n-1})=(x_{f(0)}\otimes\dots\otimes x_{f(m-1)})\otimes(x_{g(0)}\otimes\dots\otimes x_{g(k-1)})$ for all
+$x_0,\dots,x_{n-1}\in H$.
+
+\step{2}{1} For $x,y\in H^n$ the right sides for $x$ and $y$ have the inner product $\prod_{i<n}\ip{x_i}{y_i}$.
+\pf By \dref{hilbert-tensor} and \dref{hilbert-tensor-power} it is $\prod_{j<m}\ip{x_{f(j)}}{y_{f(j)}}\prod_{l<k}\ip{x_{g(l)}}{y_{g(l)}}$, and every
+$i<n$ is exactly one of the $f(j)$ and $g(l)$. Empty products are one, so $m=0$ and $k=0$ are included.
+
+\step{2}{2} There is a linear isometry $V$ with the values of the claim.
+\pf By $\langle2\rangle1$ and \dref{hilbert-tensor-power} the assignment keeps the inner products of the product vectors. So a linear combination of
+product vectors and the same combination of their images have the same norm. Hence the assignment extends to a linear isometry of the span of the product vectors, which is
+dense, and then by continuity to $\HTensorPow{H}{n}$.
+
+\step{2}{3} $V$ is surjective.
+\pf The range of an isometry is closed. It contains $u\otimes w$ for all product vectors $u$ and $w$: choose $x$ with $x_{f(j)}=u_j$ and
+$x_{g(l)}=w_l$. Since $(u,w)\mapsto u\otimes w$ is bilinear and continuous and product vectors have dense span, it contains $u\otimes w$ for all
+$u\in\HTensorPow{H}{m}$ and $w\in\HTensorPow{H}{k}$. These have dense span \dref{hilbert-tensor}.
+
+\qedstep{2}
+\pf By $\langle2\rangle2$ and $\langle2\rangle3$, $V$ is a surjective isometry with the stated values.
+
+\step{1}{3} $\iota(T)=\adj{V}(T\otimes\one)V$ is a normal unital $*$-homomorphism \dref{normal-map} from $\BH{\HTensorPow{H}{m}}$ to
+$\BH{\HTensorPow{H}{n}}$ with $\iota(\Place{j}{a})=\Place{f(j)}{a}$ for all $j<m$ and all bounded $a$ on $H$.
+
+\step{2}{1} $\iota$ is a unital $*$-homomorphism.
+\pf On elementary tensors $T\mapsto T\otimes\one$ is linear, multiplicative and unital, and $\adj{(T\otimes\one)}=\adj{T}\otimes\one$ by
+\dref{operator-tensor}. Conjugation with the unitary $V$ of $\langle1\rangle2$ keeps these properties.
+
+\step{2}{2} $\iota$ is normal.
+\pf Let $T_\lambda\to T$ strongly with $\norm{T_\lambda}\le c$. Then $(T_\lambda\otimes\one)(u\otimes w)=T_\lambda u\otimes w\to Tu\otimes w$. The operators
+$T_\lambda\otimes\one$ are bounded by $c$ and the $u\otimes w$ have dense span, so $T_\lambda\otimes\one\to T\otimes\one$ strongly. Conjugation with
+$V$ is strongly continuous.
+
+\step{2}{3} $\iota(\Place{j}{a})=\Place{f(j)}{a}$.
+\pf For a product vector $x$, $V\Place{f(j)}{a}x$ is the right side of $\langle1\rangle2$ with $ax_{f(j)}$ in place of $x_{f(j)}$, because $f$ is injective
+and $g$ does not take the value $f(j)$. By \dref{tensor-place} this is $(\Place{j}{a}\otimes\one)Vx$. Product vectors have dense span
+\dref{hilbert-tensor-product-vector}.
+
+\qedstep{2}
+\pf These are the three claims.
+
+\step{1}{4} \textbf{unique} holds, with $\iota$ in place of $T\mapsto\SlotExt{f}{T}$.
+
+\step{2}{1} Let $\varphi$ be a unital $*$-homomorphism with $\varphi(\Place{j}{a})=\Place{f(j)}{a}$ for all $j$ and $a$. For product vectors $x,y$ of
+$\HTensorPow{H}{m}$, $\varphi(\theta_{x,y})=\iota(\theta_{x,y})$.
+\pf $\theta_{x,y}=\Place{0}{{\theta_{x_0,y_0}}}\cdots\Place{m-1}{{\theta_{x_{m-1},y_{m-1}}}}$, since both sides take the product vector $v$ to
+$\prod_j\ip{y_j}{v_j}\,x_0\otimes\dots\otimes x_{m-1}$. For $m=0$ both are $\one$. Both homomorphisms are multiplicative and agree on the factors
+by $\langle1\rangle3$.
+
+\step{2}{2} $\varphi(TP_s)=\iota(TP_s)$ for all bounded $T$ on $\HTensorPow{H}{m}$ and all finite $s$.
+\pf $\varphi$ and $\iota$ are $*$-homomorphisms between algebras of all bounded operators, so they do not increase norms. Hence $N=\{T:\varphi(T)=\iota(T)\}$ is a norm closed
+subspace. By $\langle2\rangle1$ it contains the $\theta_{x,y}$ for product vectors, which have dense span. Use $\langle1\rangle1$.
+
+\qedstep{2}
+\pf By $\langle2\rangle2$ for $T$ and for $\one$, $\varphi(T)\iota(P_s)=\varphi(T)\varphi(P_s)=\varphi(TP_s)=\iota(TP_s)=\iota(T)\iota(P_s)$. By $\langle1\rangle1$ and
+since $\iota$ is normal by $\langle1\rangle3$, $\iota(P_s)\to\iota(\one)=\one$ strongly. So $\varphi(T)z=\iota(T)z$ for every vector $z$.
+
+\step{1}{5} The map $T\mapsto\SlotExt{f}{T}$ of \dref{tensor-slot-extension} exists and is $\iota$, and \textbf{unique} holds.
+\pf $\iota$ has the required properties by $\langle1\rangle3$, and by $\langle1\rangle4$ it is the only unital $*$-homomorphism with its values on placed operators.
+
+\step{1}{6} For a unit vector $\omega$ the isometry $\SlotFill{f}{\omega}$ of \dref{tensor-slot-filling} exists, and \textbf{fill} holds.
+
+\step{2}{1} Let $\omega_k\in\HTensorPow{H}{k}$ be the product vector with all $k$ entries $\omega$ and let $Fz=\adj{V}(z\otimes\omega_k)$. Then $F$ is a linear isometry
+from $\HTensorPow{H}{m}$ to $\HTensorPow{H}{n}$, and it takes $x_0\otimes\dots\otimes x_{m-1}$ to the product vector with $x_j$ in slot $f(j)$
+and $\omega$ in the slots outside the image of $f$.
+\pf $\norm{\omega_k}=1$ by \dref{hilbert-tensor-power}, so $\norm{z\otimes\omega_k}=\norm{z}$, and $V$ is unitary. The values follow from $\langle1\rangle2$.
+
+\step{2}{2} $\iota(T)F=FT$ for every bounded $T$ on $\HTensorPow{H}{m}$.
+\pf $V\iota(T)Fz=(T\otimes\one)(z\otimes\omega_k)=Tz\otimes\omega_k=VFTz$ by $\langle1\rangle3$.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$, $F$ has the values that define $\SlotFill{f}{\omega}$, and a bounded operator is determined by its values on product
+vectors \dref{hilbert-tensor-product-vector}. By $\langle1\rangle5$ the claim \textbf{fill} is $\langle2\rangle2$.
+
+\step{1}{7} \textbf{pad} holds.
+\pf Let $f$ be the increasing injection that omits $k$. $\SlotFill{f}{\omega}$ takes $x_0\otimes\dots\otimes x_{n-1}$ to the product vector with $\omega$ in slot
+$k$ and the $x_j$ in the other slots in their order. So does the padding of \dref{tensor-pad}. Product vectors determine bounded operators.
+
+\step{1}{8} \textbf{fill\_power} holds.
+\pf On $x_0\otimes\dots\otimes x_{m-1}$ both sides give the product vector with $ax_j$ in slot $f(j)$ and $\omega$ in the other slots. For
+$\OpPow{a}{n}\SlotFill{f}{\omega}$ this uses $a\omega=\omega$ and \dref{operator-tensor-power}.
+
+\step{1}{9} \textbf{pair} holds.
+\pf Let $i\ne j$. Then $f(i)\ne f(j)$. $T\mapsto\SlotExt{f}{\PairPlace{i}{j}{T}}$ is a unital $*$-homomorphism, normal as a composition of normal unital $*$-homomorphisms, which
+do not increase norms. It takes $a\otimes b$ to $\SlotExt{f}{\Place{i}{a}\Place{j}{b}}=\Place{f(i)}{a}\Place{f(j)}{b}$. By \dref{tensor-pair-place} these
+properties determine $T\mapsto\PairPlace{f(i)}{f(j)}{T}$.
+
+\step{1}{10} Let $i\ne j$ in $\upto{n}$ and let $C$ be a bounded operator on $\HTensorPow{H}{n}$ that commutes with $\Place{i}{a}$ and with $\Place{j}{a}$ for all
+bounded $a$ on $H$. Then $C$ commutes with $\PairPlace{i}{j}{T}$ for every bounded $T$ on $\HTensor{H}{H}$.
+
+\step{2}{1} The claim holds for $TP_s$ with $s\subseteq\HTensor{H}{H}$ finite.
+\pf The set $N$ of the $T$ for which the claim holds is a norm closed subspace. It contains $a\otimes b$ for all $a,b$, since
+$\PairPlace{i}{j}{(a\otimes b)}=\Place{i}{a}\Place{j}{b}$ \dref{tensor-pair-place}. As $\theta_{x\otimes y,x'\otimes y'}=\theta_{x,x'}\otimes\theta_{y,y'}$ and
+elementary tensors have dense span, $\langle1\rangle1$ applies.
+
+\qedstep{2}
+\pf $TP_s\to T$ strongly with $\norm{TP_s}\le\norm{T}$ by $\langle1\rangle1$. So $\PairPlace{i}{j}{(TP_s)}\to\PairPlace{i}{j}{T}$ strongly by normality, and
+the operators that commute with $C$ are strongly closed.
+
+\step{1}{11} \textbf{commute\_place} holds.
+\pf $\Place{k}{a}$ commutes with $\Place{i}{b}$ and $\Place{j}{b}$ for all $b$, because $k\ne i$ and $k\ne j$ \dref{tensor-place}. Use $\langle1\rangle10$ with
+$C=\Place{k}{a}$.
+
+\step{1}{12} \textbf{commute\_pairs} holds.
+\pf By $\langle1\rangle11$, $\PairPlace{i}{j}{S}$ commutes with $\Place{k}{b}$ and $\Place{l}{b}$ for all $b$, because $k,l\notin\{i,j\}$. Use $\langle1\rangle10$ for the pair
+$k,l$ and $C=\PairPlace{i}{j}{S}$.
+
+\step{1}{13} \textbf{permute} holds.
+\pf $T\mapsto U_\sigma\PairPlace{i}{j}{T}\adj{U_\sigma}$ is a normal unital $*$-homomorphism. It takes $a\otimes b$ to $\Place{\sigma(i)}{a}\Place{\sigma(j)}{b}$ by
+\dref{tensor-permutation}. By \dref{tensor-pair-place} it is $T\mapsto\PairPlace{\sigma(i)}{\sigma(j)}{T}$.
+
+\step{1}{14} \textbf{pair\_power} holds.
+\pf Let $Q$ be the product of the $\Place{k}{a}$ with $k\notin\{i,j\}$. The $n$ factors of $\OpPow{a}{n}$ \dref{operator-tensor-power} commute, so
+$\OpPow{a}{n}=\Place{i}{a}\Place{j}{a}Q=\PairPlace{i}{j}{(a\otimes a)}Q$. By $\langle1\rangle11$, $Q$ commutes with $\PairPlace{i}{j}{T'}$. Hence
+$\PairPlace{i}{j}{T}\OpPow{a}{n}=\PairPlace{i}{j}{(T(a\otimes a))}Q=\PairPlace{i}{j}{((a\otimes a)T')}Q=\PairPlace{i}{j}{(a\otimes a)}Q\PairPlace{i}{j}{T'}=\OpPow{a}{n}\PairPlace{i}{j}{T'}$.
+
+\qedstep{1}
+\pf The nine outputs are $\langle1\rangle5$ to $\langle1\rangle9$ and $\langle1\rangle11$ to $\langle1\rangle14$.
+\end{proof}
