@@ -267,6 +267,208 @@ def pairGate (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod m → CutLetter 
     (isSlotLocal_runPairsOp hst U l a) norm_one
   isBinSupportedOn := isBinSupportedOn_windowOp b B j₀
 
+/-! ### The runs -/
+
+private theorem val_natCast_of_lt {m c : ℕ} [NeZero m] (h : c < m) : ((c : ℕ) : ZMod m).val = c :=
+  ZMod.val_natCast_of_lt h
+
+/-- The runs start at the even bins. -/
+theorem mem_runStarts_append (hm : 4 ∣ m) {a : ZMod m} :
+    a ∈ runStarts m 1 ++ runStarts m 0 ↔ a.val % 2 = 0 := by
+  obtain ⟨d, rfl⟩ := hm
+  have hd : 4 * d / 4 = d := by omega
+  have ha := a.val_lt
+  simp only [runStarts, hd, List.mem_append, List.mem_map, List.mem_range]
+  constructor
+  · rintro (⟨p, hp, rfl⟩ | ⟨p, hp, rfl⟩) <;> rw [val_natCast_of_lt (by omega)] <;> omega
+  · intro h
+    rcases (by omega : a.val % 4 = 2 ∨ a.val % 4 = 0) with h | h
+    · exact .inl ⟨a.val / 4, by omega, by
+        rw [show 4 * (a.val / 4) + 2 * 1 = a.val by omega, ZMod.natCast_zmod_val]⟩
+    · exact .inr ⟨a.val / 4, by omega, by
+        rw [show 4 * (a.val / 4) + 2 * 0 = a.val by omega, ZMod.natCast_zmod_val]⟩
+
+/-- No run occurs twice. -/
+theorem nodup_runStarts_append (hm : 4 ∣ m) : (runStarts m 1 ++ runStarts m 0).Nodup := by
+  obtain ⟨d, rfl⟩ := hm
+  have hd : 4 * d / 4 = d := by omega
+  have key (r r' p p' : ℕ) (hr : r < 2) (hr' : r' < 2) (hp : p < d) (hp' : p' < d)
+      (h : ((4 * p + 2 * r : ℕ) : ZMod (4 * d)) = ((4 * p' + 2 * r' : ℕ) : ZMod (4 * d))) :
+      r = r' ∧ p = p' := by
+    have := congrArg ZMod.val h
+    rw [val_natCast_of_lt (by omega), val_natCast_of_lt (by omega)] at this
+    omega
+  have h1 (r : ℕ) (hr : r < 2) : (runStarts (4 * d) r).Nodup := by
+    rw [runStarts, hd]
+    exact List.nodup_range.map_on fun p hp p' hp' h ↦
+      (key r r p p' hr hr (List.mem_range.1 hp) (List.mem_range.1 hp') h).2
+  refine (h1 1 one_lt_two).append (h1 0 two_pos) fun a h₁ h₀ ↦ ?_
+  simp only [runStarts, hd, List.mem_map, List.mem_range] at h₁ h₀
+  obtain ⟨p, hp, rfl⟩ := h₁
+  obtain ⟨p', hp', h⟩ := h₀
+  exact absurd (key 0 1 p' p two_pos one_lt_two hp' hp h).1 (by decide)
+
+/-- The first parent of a run contains the bin `j` exactly if the run starts at the first child of the
+parent of `j`. -/
+theorem mem_cyclicArc_two_iff (hm : 4 ∣ m) {a j : ZMod m} (ha : a.val % 2 = 0) :
+    j ∈ cyclicArc m 2 a ↔ a = ((2 * (j.val / 2) : ℕ) : ZMod m) := by
+  have hj := j.val_lt
+  have ha' := a.val_lt
+  have hval (r : ℕ) (hr : r < 2) : (a + (r : ZMod m)).val = a.val + r := by
+    conv_lhs => rw [← ZMod.natCast_zmod_val a, ← Nat.cast_add]
+    exact val_natCast_of_lt (by omega)
+  rw [mem_cyclicArc]
+  constructor
+  · rintro ⟨r, hr, rfl⟩
+    rw [hval r hr, show 2 * ((a.val + r) / 2) = a.val by omega, ZMod.natCast_zmod_val]
+  · intro h
+    have h' := congrArg ZMod.val h
+    rw [val_natCast_of_lt (by omega)] at h'
+    refine ⟨j.val % 2, by omega, ZMod.val_injective m ?_⟩
+    rw [hval _ (by omega)]
+    omega
+
+/-- The runs of one layer are pairwise disjoint. -/
+theorem pairwise_disjoint_runStarts (hm : 4 ∣ m) (r : ℕ) :
+    (runStarts m r).Pairwise fun a a' ↦ Disjoint (cyclicArc m 4 a) (cyclicArc m 4 a') := by
+  rw [runStarts, List.pairwise_map]
+  refine List.nodup_range.imp_of_mem fun {p p'} hp hp' hne ↦ ?_
+  rw [List.mem_range] at hp hp'
+  have key (q : ℕ) (hq : q < m / 4) (j : ZMod m) (h : j ∈ cyclicArc m 4 ((4 * q + 2 * r : ℕ) : ZMod m)) :
+      (j - ((2 * r : ℕ) : ZMod m)).val / 4 = q := by
+    obtain ⟨u, hu, rfl⟩ := mem_cyclicArc.1 h
+    have : ((4 * q + 2 * r : ℕ) : ZMod m) + (u : ZMod m) - ((2 * r : ℕ) : ZMod m) =
+        ((4 * q + u : ℕ) : ZMod m) := by push_cast; ring
+    rw [this, val_natCast_of_lt (by omega)]
+    omega
+  exact Finset.disjoint_left.2 fun j h h' ↦ hne ((key p hp j h).symm.trans (key p' hp' j h'))
+
+/-! ### The gates on a fibre -/
+
+omit [NeZero m] in
+/-- A configuration shows every label at most once. -/
+theorem showsOnceAt_placeMask {A : Set (ZMod m)} {x : Fin N → ZMod m × Fin g} {l : Fin N}
+    {p : A × Fin g} : ShowsOnceAt (placeMask A x) l p ↔ x l = (p.1.1, p.2) := by
+  refine ⟨fun h ↦ ?_, fun h j ↦ ?_⟩
+  · have := h p.1
+    simp only [placeMask, ite_true] at this
+    split_ifs at this with h₁
+    exact Prod.ext h₁ (Option.some.inj this)
+  · simp only [placeMask, h, eq_comm (a := j), Subtype.ext_iff]
+
+open Classical in
+/-- What the run from `a` does with one pair of labels of a configuration. -/
+theorem runPairOp_placeMask (a : ZMod m) {s t : Fin N} (h : s ≠ t)
+    (U : ZMod m × Fin g → ZMod m × Fin g → unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H))
+    (x : Fin N → ZMod m × Fin g) : runPairOp a h U (placeMask (pairRun m a) x) =
+      if (x s).1 ∈ cyclicArc m 2 a ∧ (x t).1 ∈ cyclicArc m 4 a then
+        placePair s t h (U (x s) (x t)).val else 1 := by
+  rw [runPairOp]
+  by_cases hx : (x s).1 ∈ cyclicArc m 2 a ∧ (x t).1 ∈ cyclicArc m 4 a
+  · have hs : (x s).1 ∈ cyclicArc m 4 a := by
+      obtain ⟨r, hr, h⟩ := mem_cyclicArc.1 hx.1
+      exact mem_cyclicArc.2 ⟨r, by omega, h⟩
+    have hc : ∃ q : (pairRun m a × Fin g) × (pairRun m a × Fin g),
+        ShowsOnceAt (placeMask (pairRun m a) x) s q.1 ∧ ShowsOnceAt (placeMask (pairRun m a) x) t q.2 ∧
+          q.1.1.1 ∈ cyclicArc m 2 a :=
+      ⟨((⟨_, hs⟩, (x s).2), (⟨_, hx.2⟩, (x t).2)), showsOnceAt_placeMask.2 rfl,
+        showsOnceAt_placeMask.2 rfl, hx.1⟩
+    rw [dite_eq_left hc, ite_eq_left hx, ← showsOnceAt_placeMask.1 hc.choose_spec.1,
+      ← showsOnceAt_placeMask.1 hc.choose_spec.2.1]
+  · rw [dite_eq_right, ite_eq_right hx]
+    rintro ⟨q, h₁, h₂, h₃⟩
+    rw [showsOnceAt_placeMask] at h₁ h₂
+    exact hx ⟨by rw [h₁]; exact h₃, by rw [h₂]; exact q.2.1.2⟩
+
+/-- A run acts on a fibre in the slots. -/
+theorem pairGate_op_wordFibre (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod m → CutLetter (Fin N) g J) ℂ 𝒟) (j₀ : J) (a : ZMod m)
+    (x : Fin N → ZMod m × Fin g) (ζ : HilbertTensorPow H N) :
+    (pairGate hst U l b B j₀ a).op (wordFibre b B x ζ) =
+      wordFibre b B x (runPairsOp hst U l a (placeMask (pairRun m a) x) ζ) :=
+  windowOp_wordFibre b B j₀ x (isSlotLocal_runPairsOp hst U l a _) ζ
+
+/-- A list of runs acts on a fibre in the slots. -/
+theorem prod_pairGate_wordFibre (b : HilbertBasis J ℂ H)
+    (B : HilbertBasis (ZMod m → CutLetter (Fin N) g J) ℂ 𝒟) (j₀ : J) (as : List (ZMod m))
+    (x : Fin N → ZMod m × Fin g) (ζ : HilbertTensorPow H N) :
+    ((as.map (pairGate hst U l b B j₀)).map BinGate.op).prod (wordFibre b B x ζ) =
+      wordFibre b B x ((as.map fun a ↦ runPairsOp hst U l a (placeMask (pairRun m a) x)).prod ζ) := by
+  induction as with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [List.map_cons, List.prod_cons, mul_apply_eq_comp]
+    rw [ih, pairGate_op_wordFibre]
+
+/-! ### Rearranging the product -/
+
+/-- Two products over the same list are multiplied entry by entry if the later factors of the first
+commute with the earlier ones of the second. -/
+theorem _root_.List.prod_map_mul_of_pairwise {M ι : Type*} [Monoid M] {f f' : ι → M} :
+    ∀ {l : List ι}, l.Pairwise (fun i j ↦ Commute (f j) (f' i)) →
+      (l.map f).prod * (l.map f').prod = (l.map fun i ↦ f i * f' i).prod
+  | [], _ => by simp
+  | i :: l, h => by
+    rw [List.pairwise_cons] at h
+    have hc : Commute (l.map f).prod (f' i) := Commute.list_prod_left _ _ fun y hy ↦ by
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hy
+      exact h.1 j hj
+    simp only [List.map_cons, List.prod_cons, ← List.prod_map_mul_of_pairwise h.2]
+    rw [mul_assoc, ← mul_assoc _ (f' i), hc.eq]
+    simp only [mul_assoc]
+
+/-- A product over two lists may be taken in the other order if factors of different entries of the
+second list commute. -/
+theorem _root_.List.prod_map_prod_map_comm {M ι κ : Type*} [Monoid M] (f : κ → ι → M) {l : List ι}
+    (h : l.Pairwise fun i j ↦ ∀ a a', Commute (f a j) (f a' i)) : ∀ as : List κ,
+      (as.map fun a ↦ (l.map (f a)).prod).prod = (l.map fun i ↦ (as.map fun a ↦ f a i).prod).prod
+  | [] => by simp
+  | a :: as => by
+    simp only [List.map_cons, List.prod_cons]
+    rw [List.prod_map_prod_map_comm f h as]
+    refine List.prod_map_mul_of_pairwise (h.imp fun {i j} hij ↦ ?_)
+    refine Commute.list_prod_right _ _ fun y hy ↦ ?_
+    obtain ⟨a', -, rfl⟩ := List.mem_map.1 hy
+    exact hij a a'
+
+open Classical in
+/-- All runs together act on a configuration by every gate exactly once (R1). -/
+theorem prod_runPairsOp_placeMask (hm : 4 ∣ m)
+    (hl : l.Pairwise fun i j ↦ s i ≠ s j ∧ s i ≠ t j ∧ t i ≠ s j ∧ t i ≠ t j)
+    (x : Fin N → ZMod m × Fin g) : ((runStarts m 1 ++ runStarts m 0).map fun a ↦
+        runPairsOp hst U l a (placeMask (pairRun m a) x)).prod =
+      (l.map fun i ↦ if InPairWindow (x (s i)).1 (x (t i)).1 then
+        placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1).prod := by
+  simp only [runPairsOp, runPairOp_placeMask]
+  rw [List.prod_map_prod_map_comm (fun (a : ZMod m) i ↦
+    if (x (s i)).1 ∈ cyclicArc m 2 a ∧ (x (t i)).1 ∈ cyclicArc m 4 a then
+      placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1)]
+  · congr 1
+    refine List.map_congr_left fun i _ ↦ ?_
+    set a₀ : ZMod m := ((2 * ((x (s i)).1.val / 2) : ℕ) : ZMod m) with ha₀
+    have hlt := (x (s i)).1.val_lt
+    have hmem : a₀ ∈ runStarts m 1 ++ runStarts m 0 := (mem_runStarts_append hm).2 (by
+      rw [ha₀, val_natCast_of_lt (by omega)]; omega)
+    have hone := List.prod_map_eq_pow_single (l := runStarts m 1 ++ runStarts m 0) a₀ (fun a ↦
+      if (x (s i)).1 ∈ cyclicArc m 2 a ∧ (x (t i)).1 ∈ cyclicArc m 4 a then
+        placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1) fun a ha hmem' ↦
+      ite_eq_right fun h ↦
+        ha ((mem_cyclicArc_two_iff hm ((mem_runStarts_append hm).1 hmem')).1 h.1)
+    refine hone.trans ?_
+    rw [List.count_eq_one_of_mem (nodup_runStarts_append hm) hmem, pow_one]
+    have h₂ : (x (s i)).1 ∈ cyclicArc m 2 a₀ :=
+      (mem_cyclicArc_two_iff hm ((mem_runStarts_append hm).1 hmem)).2 ha₀
+    simp only [h₂, true_and]
+    by_cases hw : (x (t i)).1 ∈ cyclicArc m 4 a₀
+    · rw [ite_eq_left hw, ite_eq_left (show InPairWindow (x (s i)).1 (x (t i)).1 from hw)]
+    · rw [ite_eq_right hw, ite_eq_right (show ¬ InPairWindow (x (s i)).1 (x (t i)).1 from hw)]
+  · refine hl.imp fun {i j} h a a' ↦ ?_
+    split_ifs
+    · exact commute_placePair_placePair (hst j) (hst i) h.1.symm h.2.2.1.symm h.2.1.symm h.2.2.2.symm _ _
+    · exact Commute.one_right _
+    · exact Commute.one_left _
+    · exact Commute.one_left _
+
 open Classical in
 /-- **Module 1, `pair-gate-layers`.** -/
 theorem exists_pairGateLayers (hm : 4 ∣ m) (b : HilbertBasis J ℂ H)
@@ -276,7 +478,24 @@ theorem exists_pairGateLayers (hm : 4 ∣ m) (b : HilbertBasis J ℂ H)
       ∀ (x : Fin N → ZMod m × Fin g) (ζ : HilbertTensorPow H N),
         (ℓ₁.map BinGate.op).prod ((ℓ₀.map BinGate.op).prod (wordFibre b B x ζ)) =
           wordFibre b B x ((l.map fun i ↦ if InPairWindow (x (s i)).1 (x (t i)).1 then
-            placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1).prod ζ) := sorry
+            placePair (s i) (t i) (hst i) (U i (x (s i)) (x (t i))).val else 1).prod ζ) := by
+  rcases isEmpty_or_nonempty J with hJ | ⟨⟨j₀⟩⟩
+  · -- without a basis letter there is nothing to do: no pair of labels, or `H = 0`
+    refine ⟨[], [], List.Pairwise.nil, List.Pairwise.nil, fun x ζ ↦ ?_⟩
+    cases l with
+    | nil => rfl
+    | cons i l =>
+      have : IsEmpty (Fin N → J) := ⟨fun e ↦ hJ.elim (e (s i))⟩
+      have h0 (ζ : HilbertTensorPow H N) : ζ = 0 := (b.tensorPow N).repr.injective (by
+        ext e; exact this.elim e)
+      rw [h0 ζ]
+      simp only [map_zero]
+  · have hlayer (r : ℕ) : IsGateLayer ((runStarts m r).map (pairGate hst U l b B j₀)) :=
+      List.pairwise_map.2 (pairwise_disjoint_runStarts hm r)
+    refine ⟨_, _, hlayer 0, hlayer 1, fun x ζ ↦ ?_⟩
+    rw [← prod_runPairsOp_placeMask hst U l hm hl x, ← prod_pairGate_wordFibre hst U l b B j₀,
+      List.map_append, List.map_append, List.prod_append]
+    rfl
 
 end pairGates
 
@@ -514,6 +733,10 @@ theorem exists_cutCircuit {m : ℕ} [NeZero m] (hm : Even m) {ξ : Fin m → ℝ
   exists_cutCircuit_of_fixed hm h₀ hq hge hlt k hn hnk hn' hg' hg hL hL' W W' S hω r hrω b hb B B'
 
 end refinement
+
+#print axioms exists_pairGateLayers
+#print axioms prod_runPairsOp_placeMask
+#print axioms pairwise_disjoint_runStarts
 
 end
 end CftAnyons
