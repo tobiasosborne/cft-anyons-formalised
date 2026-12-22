@@ -8,15 +8,14 @@ module
 public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.LocalRigidity
 public import CftAnyons.Defs.NetDynamics
-public import CftAnyons.Defs.SpatialArcRepresentations
 public import CftAnyons.Defs.TwoCopyTransition
 
 /-!
 # Rational vacuum nets
 
 The hypotheses of the uniform inverse theorem on the supplied vacuum net, chiral or at time zero,
-collected in one structure. Three of the fields are conclusions of theorems of the literature on
-the nets of the theorem, and one is an instance of a general theorem on von Neumann algebras. The
+collected in one structure. Two of the fields are conclusions of theorems of the literature on the
+nets of the theorem, and one is an instance of a general theorem on von Neumann algebras. The
 docstring of the structure says which. The trivial net on `ℂ` satisfies all fields together.
 -/
 
@@ -32,11 +31,14 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 /-- A net `A` on the circle with rotations `Rot` and heat `X` at time one that has every property
 which the uniform inverse theorem uses of the supplied net.
 
-The fields `split`, `spatial` and `rigid` are not hypotheses of L94. They are conclusions of
-theorems on the nets of L94, which derive them from the split property, type III factors and
-complete rationality. Those derivations use the positive-energy structure of the source and are on
-paper only. The field `tomita` is an instance of the commutation theorem for tensor products of
-von Neumann algebras. It restricts no net, and it goes once that theorem is in Lean.
+The fields `split` and `rigid` are not hypotheses of L94. They are conclusions of theorems on the
+nets of L94, which derive them from the split property and complete rationality. Those derivations
+use the positive-energy structure of the source and are on paper only. The field `tomita` is an
+instance of the commutation theorem for tensor products of von Neumann algebras. It restricts no
+net, and it goes once that theorem is in Lean.
+
+The field `dynamics` ties the heat to the vacuum and to `Rot`, not to the algebras. The theorems on
+the chiral and the full case ask in addition that it is the rotation group or the time evolution.
 
 Irreducibility, inner continuity and separability of `H` are not fields, because they follow. No
 relation between the implementers and `Rot` is asked. Nontriviality is not asked either: the
@@ -57,16 +59,12 @@ structure IsRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[�
   implementers : ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
     LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U
   /-- The algebras of two arcs with disjoint closures are spatially split. For the nets of L94
-  this is the conclusion of a theorem, from the split property and type III factors. -/
+  this is the conclusion of a theorem, from the split property and a cyclic separating vacuum. -/
   split : A.HasSpatialSplit
   /-- The commutation theorem holds for two copies of the algebra of the complement of the arc
   between `-1/128` and `1/128` turns. This is an instance of a general theorem and restricts no
   net. -/
   tomita : A.HasTomitaAt (.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num))
-  /-- Locally normal representations of an arc algebra on `H` are unitarily equivalent to the
-  identity representation. For the nets of L94 this is the conclusion of a theorem, from type III
-  factors. -/
-  spatial : A.HasSpatialArcRepresentations
   /-- The net has local rigidity. For the nets of L94 this is the conclusion of a theorem, from
   complete rationality. -/
   rigid : A.HasLocalRigidity
@@ -109,7 +107,6 @@ theorem trivialCircleNet_isRationalVacuumNet :
     trivialCircleNet_isProjectivelyContinuous⟩
   split := trivialCircleNet_hasSpatialSplit
   tomita := trivialCircleNet_hasTomitaAt _
-  spatial := trivialCircleNet_hasSpatialArcRepresentations
   rigid := trivialCircleNet_hasLocalRigidity
 
 end CftAnyons
