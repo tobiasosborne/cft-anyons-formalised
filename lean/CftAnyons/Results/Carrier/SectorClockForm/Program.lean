@@ -17,7 +17,10 @@ import Mathlib.Analysis.Matrix.Order
 /-!
 # The program on the sectors of the clock words
 
-Module `sector-clock-form`, steps ⟨1⟩17 and ⟨1⟩21 to ⟨1⟩23.
+Module `sector-clock-form`, steps ⟨1⟩17 and ⟨1⟩21 to ⟨1⟩23. The program gates keep the sector of
+every clock word, and there their sum is the program of the abstract clock. A program gate is given
+by a matrix on orthonormal copies of the unit. If the energies have norm at most `N`, this matrix
+has norm at most `2 N⁵`, and so has the gate at every puncture.
 -/
 
 @[expose] public section
