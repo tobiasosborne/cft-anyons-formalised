@@ -1,0 +1,185 @@
+id = "sector-cell-copy"
+title = "A sector of the net is a charge in one cell of a given vacuum copy"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L62", "L68"]
+source_files = ["research/chiral-cells.md", "research/chiral-vector.md", "research/reviews/chiral-cells.md", "research/reviews/chiral-vector.md"]
+source_commit = "9e443a7797"
+lean_module = "CftAnyons.Results.Nets.SectorCellCopy"
+prover = ""
+reviewer = ""
+notes = '''reference-sector-copy in explicit form, for a given vacuum isometry S and a given cell off infinity: the isometry of π is Place_i(u) S V, with V trivial off the core of the cell. The exterior comparison needs both facts: the charge sits in one slot, over the vacuum isometry of the data itself, and V is known off the core.
+The argument is that of sector-localisation and reference-sector-copy. New: V is taken from the criterion for the arc complementary to the core, so it is trivial there also on arcs that contain infinity. The output exists of sector-localisation says only that some V exists, so its argument is repeated for this V. Local rigidity, the split and the implementers are not used, since S is given.
+In Lean the auxiliary lemmas CircleNet.IsPasted.exists_cell_transport and the proof of exists_localised are generalised; the verified statements do not change.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-two-copy-transition"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "short-arc-extension.commute"
+type = '''CircleNet.IsLocallyNormalFamily.commute'''
+
+[[input]]
+kind = "module"
+name = "line_rep"
+ref = "short-arc-extension.line"
+type = '''CircleNet.IsLocallyNormalFamily.exists_line'''
+
+[[input]]
+kind = "module"
+name = "line"
+ref = "reference-sector-copy.line"
+type = '''CircleNet.IsLocallyNormalFamily.netIntertwiner_of_line'''
+
+[[input]]
+kind = "module"
+name = "transport"
+ref = "single-cell-transport.transport"
+type = '''CircleNet.singleCell_transport'''
+
+[[input]]
+kind = "module"
+name = "commute_middle"
+ref = "pasted-representation.commute_middle"
+type = '''CircleNet.IsPasted.commute_place_middle'''
+
+[[input]]
+kind = "module"
+name = "commute_place"
+ref = "pasted-representation.commute_place"
+type = '''CircleNet.IsPasted.commute_place'''
+
+[[input]]
+kind = "module"
+name = "agree"
+ref = "normal-extension.agree"
+type = '''eqOn_of_eqOn_generating'''
+
+[[input]]
+kind = "module"
+name = "localised"
+ref = "sector-localisation.exists"
+type = '''CircleNet.IsLocallyNormalFamily.exists_localised'''
+
+[[input]]
+kind = "module"
+name = "vacuum_three"
+ref = "reference-vacuum-copy.vacuum_three"
+type = '''CircleNet.IsPasted.exists_vacuum_isometry'''
+
+[[output]]
+name = "exists"
+type = '''{n : ℕ} [NeZero n] {x r : Fin n → ℝ}
+    {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π₀ : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual)
+    (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    (h : A.IsPasted x r W π₀) (i : Fin n)
+    (hi : OnePoint.infty ∉ circleTurnPoint '' Icc (x i - r i) (nextCut x i + r (i + 1)))
+    {S : H →L[ℂ] HilbertTensorPow H n} (hS : A.IsVacuumIntertwiner π₀ S)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π)
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)) :
+    ∃ (u : unitary (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H),
+      (∀ I : ProperArc, (∀ t, x i + r i < t → t < nextCut x i - r (i + 1) → circleTurnPoint t ∉ I) →
+        ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ)) ∧
+      A.IsNetIntertwiner π π₀ (HilbertTensorPow.place i (u : H →L[ℂ] H) ∘L S ∘L
+        (V.toContinuousLinearEquiv : K →L[ℂ] H))'''
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} that is strongly additive \dref{circle-net-strongly-additive}, inner continuous \dref{circle-net-inner-continuous} and Haag dual \dref{circle-net-haag-dual}. Let $n\ge2$, $x,r\in\RR^n$ circle cuts \dref{circle-cuts}, $W_j$ two-copy transitions of $A$ at centre $x_j$ and radius $r_j$ \dref{circle-net-two-copy-transition} and $\pi^0$ a pasted representation for $x,r,W$ \dref{pasted-representation}. Let $i$ be a cell such that $\infty$ is not one of the points $\TurnPt{t}$ \dref{circle-turn-point} with $x_i-r_i\le t\le\NextCut{x}{i}+r_{i+1}$ \dref{next-cut}, and let $S\colon H\to\HTensorPow{H}{n}$ be a vacuum intertwiner of $\pi^0$ \dref{vacuum-intertwiner}. Let $K$ be a Hilbert space and $\pi$ a locally normal family for $A$ on all proper arcs, on $K$ \dref{locally-normal-family}, such that on every proper arc $J$ there is a unitary $V\colon K\to H$ with $V\pi_J(a)=aV$ for $a\in A(J)$. Then there are a unitary $u$ on $H$ and a unitary $V\colon K\to H$ such that $V\pi_I(a)=aV$ for every proper arc $I$ that contains no $\TurnPt{t}$ with $x_i+r_i<t<\NextCut{x}{i}-r_{i+1}$ and every $a\in A(I)$, and such that $\Place{i}{u}\,S\,V$ intertwines $\pi$ and $\pi^0$ \dref{tensor-place}, \dref{net-intertwiner}.'''
+lean = "CftAnyons.CircleNet.IsPasted.exists_cell_sector_isometry"
