@@ -307,6 +307,7 @@ import CftAnyons.Results.Carrier.NeutralChartBridge
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralRingSchedule
 import CftAnyons.Results.Carrier.NeutralRingSpinAction
+import CftAnyons.Results.Carrier.NeutralRingUnused
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
