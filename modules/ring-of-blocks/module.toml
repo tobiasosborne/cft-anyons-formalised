@@ -1,0 +1,220 @@
+id = "ring-of-blocks"
+title = "The ring of blocks is the ring of sites"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["A1", "A2", "L41"]
+source_files = ["research/annulus-lattice.md", "research/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.RingOfBlocks"
+prover = ""
+reviewer = ""
+notes = '''Finding B1 of audits/2026-12-22.md: the clock modules live on the ring of N cells B = Y^{⊗m}, the bank modules and the natural families on
+the ring of Nm cells Y, and L41 identifies the two without comment (its Hom(1, Y^{⊗ m_N N}) and "blocks of m_N sites"). The identification is
+postcomposition with block-power-iso, unitary by neutral-ring-schedule.reassociate. The solution of B is the nested one of the solution
+of Y (ruling of the advisor, 2026-12-22); with an arbitrary standard solution one would need that the rotation does not depend on it.
+unitary, rotation and arc together are B2 of audits/2026-12-22-neutral-ring-heat.md: conjugation by the regrouping carries the block rotation to
+U^m and the block arc operators to the site arc operators. rotation and arc hold also for m = 0 and N = 0. In arc and gate the start j is an integer, so arcs through the seam are included. gate puts a
+lifted gate on a run of blocks into the arc subalgebra of the corresponding run of sites, with one natural family for all punctures. It needs a
+norm bound on the arc operators that is uniform in the puncture: for fixed E in the finite-dimensional algebra End(Y^{⊗Nm}) the operators
+f ↦ Ef on all ring spaces are images of E under unital star homomorphisms, so the square of their norm is a root of the minimal polynomial of E^*E.
+arcs and cells are the geometry: a run of a blocks from j and the run of am sites from jm are the same open arc of the circle, and a site lies
+on the run of sites if and only if its block lies on the run of blocks.'''
+
+[[input]]
+kind = "module"
+name = "power"
+ref = "nested-block-bend.power"
+type = '''U^{-m} on Y^M bends the first m cells with the nested solution'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "nested-block-bend.standard"
+type = '''the nested solution of a tensor power is standard'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''the adjoint of T_[j] is (T^*)_[j]'''
+
+[[input]]
+kind = "module"
+name = "source"
+ref = "ring-rotation-power.source"
+type = '''U (h.f ≫ f) = h.f ≫ U f for endomorphisms h of z'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "ring-rotation-power.isometry"
+type = '''the rotation preserves the trace form'''
+
+[[input]]
+kind = "module"
+name = "reassociate"
+ref = "neutral-ring-schedule.reassociate"
+type = '''(blockPowerIso Y m N).IsUnitary'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "bend-map"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "dual-power"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "natural-family"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[output]]
+name = "unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C) (m N : ℕ) :
+    ∃ W : RingSpace z a' (tensorPow Y m) N ≃ₗᵢ[ℂ] RingSpace z a' Y (N * m),
+      ∀ f : z.1 ⟶ tensorPow (tensorPow Y m) N, W f = f ≫ (blockPowerIso Y m N).hom'''
+statement = '''Let $z$ be an object of the centre with a standard solution of its underlying object. Postcomposition with the regrouping $g_{m,N}$ (\dref{block-power-iso}) is a unitary from the ring space of $N$ cells $Y^{\otimes m}$ to that of $Nm$ cells $Y$ (\dref{ring-hilbert-space}).'''
+lean = "CategoryTheory.Center.exists_blockPower_linearIsometryEquiv"
+
+[[output]]
+name = "rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (m N : ℕ) (f : z.1 ⟶ tensorPow (tensorPow Y m) N) :
+    letI := tensorPowExactPairing Y Y' m
+    ringRotation z (tensorPow Y m) (dualPow Y' m) N f ≫ (blockPowerIso Y m N).hom =
+      (ringRotation z Y Y' (N * m) ^ m) (f ≫ (blockPowerIso Y m N).hom)'''
+statement = '''Let $z$ be an object of the centre with unitary half-braiding and $Y$ an object with a standard solution. Give $B=Y^{\otimes m}$ the nested solution (\dref{tensor-power-pairing}), let $U_B$ be the rotation of the ring of $N$ cells $B$, $U$ that of the ring of $Nm$ cells $Y$ (\dref{ring-rotation}) and $g=g_{m,N}$ the regrouping $B^{\otimes N}\to Y^{\otimes Nm}$ (\dref{block-power-iso}). For every $f\colon F(z)\to B^{\otimes N}$, $g\,(U_Bf)=U^m(gf)$.'''
+lean = "CategoryTheory.Center.ringRotation_comp_blockPowerIso"
+
+[[output]]
+name = "arc"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (m : ℕ) {a b N : ℕ} (h : a + b = N)
+    (h' : a * m + b * m = N * m) (j : ℤ)
+    (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a)
+    (f : z.1 ⟶ tensorPow (tensorPow Y m) N) :
+    letI := tensorPowExactPairing Y Y' m
+    arcOp z (tensorPow Y m) (dualPow Y' m) h j T f ≫ (blockPowerIso Y m N).hom =
+      arcOp z Y Y' h' (j * m) ((blockPowerIso Y m a).inv ≫ T ≫ (blockPowerIso Y m a).hom)
+        (f ≫ (blockPowerIso Y m N).hom)'''
+statement = '''In the same situation let $a+b=N$, $j\in\ZZ$ and $T\in\End{B^{\otimes a}}$. Then $g_{m,N}\,(T_{[j]}f)=(g_{m,a}\,T\,g_{m,a}^{-1})_{[jm]}\,(g_{m,N}f)$: the arc operator (\dref{arc-operator}) of $T$ on the $a$ blocks from block $j$ is the arc operator of the regrouped $T$ on the $am$ sites from site $jm$.'''
+lean = "CategoryTheory.Center.arcOp_comp_blockPowerIso"
+
+[[output]]
+name = "gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] {m a b N : ℕ} [NeZero (N * m)] (h : a + b = N)
+    (h' : a * m + b * m = N * m) (j : ℤ)
+    (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ S ∈ arcSubalgebra Y Y' h' ((j * m : ℤ) : ZMod (N * m)), ∀ (p : Puncture C)
+      (f : p.obj.obj.1 ⟶ tensorPow (tensorPow Y m) N),
+      block (S : PunctureSum C Y (N * m) →L[ℂ] _) p p (f ≫ (blockPowerIso Y m N).hom) =
+        (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T f ≫ (blockPowerIso Y m N).hom :
+          RingSpace p.obj.obj p.dual Y (N * m))'''
+statement = '''In the same situation let $Nm\ge1$. For $T\in\End{B^{\otimes a}}$ and $j\in\ZZ$ there is a natural family $S$ in the arc subalgebra (\dref{arc-subalgebra}) of the $am$ sites from $jm$ on the ring of $Nm$ sites $Y$ that acts at every puncture $p$ (\dref{standard-puncture}) as $T$ on the $a$ blocks from $j$: $S_p(g_{m,N}f)=g_{m,N}(T_{[j]}f)$ for every $f\colon F(p)\to B^{\otimes N}$.'''
+lean = "CategoryTheory.Center.exists_mem_arcSubalgebra_blockArc"
+
+[[output]]
+name = "arcs"
+type = '''{N a m : ℕ} [NeZero N] [NeZero (N * m)] (j : ℤ) (ha : 0 < a) (haN : a < N)
+    (ham : 0 < a * m) (haNm : a * m < N * m) :
+    cellArc (N * m) (a * m) ((j * m : ℤ) : ZMod (N * m)) ham haNm = cellArc N a (j : ZMod N) ha haN'''
+statement = '''For $0<a<N$, $m\ge1$ and $j\in\ZZ$ the open arc of the circle (\dref{cell-arc}) of the $am$ cells from $jm$ on the ring of $Nm$ cells is that of the $a$ cells from $j$ on the ring of $N$ cells.'''
+lean = "CftAnyons.cellArc_mul"
+
+[[output]]
+name = "cells"
+type = '''{N a m : ℕ} [NeZero N] [NeZero (N * m)] (j : ℤ) (i : ZMod (N * m)) :
+    i ∈ cyclicArc (N * m) (a * m) ((j * m : ℤ) : ZMod (N * m)) ↔
+      ((i.val / m : ℕ) : ZMod N) ∈ cyclicArc N a (j : ZMod N)'''
+statement = '''For $N,m\ge1$, $a\in\NN$ and $j\in\ZZ$ the site $i\in\{0,\dots,Nm-1\}$ lies on the cyclic arc (\dref{cyclic-arc}) of $am$ sites from $jm$ if and only if its block $\lfloor i/m\rfloor$ lies on the cyclic arc of $a$ blocks from $j$ on the ring of $N$ blocks.'''
+lean = "CftAnyons.mem_cyclicArc_mul_iff"
