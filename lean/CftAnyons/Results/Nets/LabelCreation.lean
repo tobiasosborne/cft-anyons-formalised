@@ -12,8 +12,8 @@ import CftAnyons.Results.Nets.RunOperators
 /-! # Creation of a label between two labels in one window
 
 The creation operator is unitary and supported on its window. With the amplitudes of a pair of
-labels it writes the new label next to them in a superposition of places. A window in which no pair of
-places satisfies the condition leaves the word alone, also if the new label is already there. -/
+labels it writes the new label next to them in a superposition of places. A window in which no pair
+of places satisfies the condition leaves the word alone, also if the new label is already there. -/
 
 @[expose] public section
 
@@ -42,8 +42,8 @@ theorem isBinSupportedOn_createOp {𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] 
   exact isBinSupportedOn_onRun B A G
 
 open Classical in
-/-- The gate writes the label `t` at the places `y` with the amplitudes `a p p' y`, if the labels `s`
-and `s'` lie in the window at places that satisfy the condition. -/
+/-- The gate writes the label `t` at the places `y` with the amplitudes `a p p' y`, if the labels
+`s` and `s'` lie in the window at places that satisfy the condition. -/
 theorem createOp_partialWord {𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟]
     [CompleteSpace 𝒟] {n g : ℕ} (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟)
     {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)

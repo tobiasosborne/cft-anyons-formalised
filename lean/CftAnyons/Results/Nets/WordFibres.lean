@@ -11,10 +11,11 @@ import CftAnyons.Results.Nets.RunOperators
 
 /-! # Fibres of the cut code and window operators
 
-The encodings at different places have orthogonal ranges, and the shift of the bins moves all places
-by one bin. On the encoding at `x` a window operator acts as the operator that belongs to the mask of
-`x`, if that operator acts only on the slots of the labels in the window. For this the letters of the
-labels outside the window are first replaced by the auxiliary letter and then written back. -/
+The encodings at different places have orthogonal ranges, and the shift of the bins moves all
+places by one bin. On the encoding at `x` a window operator acts as the operator that belongs to the
+mask of `x`, if that operator acts only on the slots of the labels in the window. For this the
+letters of the labels outside the window are first replaced by the auxiliary letter and then written
+back. -/
 
 @[expose] public section
 
