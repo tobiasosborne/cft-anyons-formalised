@@ -1,0 +1,194 @@
+id = "ultralocal-code"
+title = "The ultralocal net has a cyclic vector code without gates and without error"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.UltralocalCode"
+prover = ""
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). The code spaces are H itself, the codes are the identity and the circuits have no layers. All content is in the word bases of proposal §2.5. The alphabets are
+countable and infinite. The net is not a conformal field theory: no Möbius covariance with positive energy, type I arc algebras, a vacuum that is not cyclic for them. So the code says nothing about the gates of the construction for an interacting net.'''
+
+[[input]]
+kind = "module"
+name = "exponential_vectors_separable"
+ref = "exponential-vectors.separable"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    (he : IsExponential e) [TopologicalSpace.SeparableSpace K] :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "exponential_cells_exists"
+ref = "exponential-cells.exists"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {n : ℕ} {Q : Fin n → K →L[ℂ] K} {u : Fin n → unitary (K →L[ℂ] K)}
+    {P : K →L[ℂ] K} (hP : IsStarProjection P)
+    (hu : ∀ i, Q i = (u i : K →L[ℂ] K) * P * star (u i : K →L[ℂ] K))
+    (hQ : Pairwise fun i j ↦ Q i * Q j = 0) (hsum : ∑ i, Q i = 1) :
+    ∃ V : HilbertTensorPow (Submodule.span ℂ (e '' {f | P f = f})).topologicalClosure n ≃ₗᵢ[ℂ] H,
+      ∀ (x : Fin n → (Submodule.span ℂ (e '' {f | P f = f})).topologicalClosure) (f : Fin n → K),
+        (∀ i, P (f i) = f i) → (∀ i, (x i : H) = e (f i)) →
+        V (HilbertTensorPow.ptmul x) = e (∑ i, (u i : K →L[ℂ] K) (f i))'''
+
+[[input]]
+kind = "module"
+name = "bin_support_of_commuting_main"
+ref = "bin-support-of-commuting.main"
+type = '''{ι β E : Type*} [Finite ι] [DecidableEq ι] [DecidableEq β]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    {b : HilbertBasis (ι → β) ℂ E} {A : Set ι} {O : E →L[ℂ] E}
+    (h : ∀ i ∉ A, ∀ x y : β, ∃ T : E →L[ℂ] E,
+      (∀ w, T (b w) = if w i = y then b (Function.update w i x) else 0) ∧ Commute O T) :
+    IsBinSupportedOn b A O'''
+
+[[input]]
+kind = "module"
+name = "exponential_algebra_rules_commutant"
+ref = "exponential-algebra-rules.commutant"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) : (expAlgebra e P).commutant = expAlgebra e (1 - P)'''
+
+[[input]]
+kind = "module"
+name = "exponential_algebra_rules_mono"
+ref = "exponential-algebra-rules.mono"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P Q : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (h : Q * P = P) :
+    expAlgebra e P ≤ expAlgebra e Q'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_projection"
+ref = "arc-projection-rules.projection"
+type = '''(I : ProperArc) : IsStarProjection (arcProjection I)'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_mono"
+ref = "arc-projection-rules.mono"
+type = '''{I J : ProperArc} (h : I ≤ J) :
+    arcProjection J * arcProjection I = arcProjection I'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_translations"
+ref = "arc-projection-rules.translations"
+type = ''': ∃ u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2), IsTurnTranslation u ∧
+    u 0 = 1 ∧ (∀ x y, u (x + y) = u x * u y) ∧ u 1 = 1 ∧
+    (∀ f, Continuous fun x ↦ (u x : TurnL2 →L[ℂ] TurnL2) f) ∧
+    ∀ (x : ℝ) (I : ProperArc),
+      (u x : TurnL2 →L[ℂ] TurnL2) * arcProjection I * star (u x : TurnL2 →L[ℂ] TurnL2) =
+        arcProjection (mobiusRot (2 * Real.pi * x) • I)'''
+
+[[input]]
+kind = "module"
+name = "run_collar_exists"
+ref = "run-collar.exists"
+type = '''{I J : ProperArc} (h : I.CompactlyInside J) :
+    ∀ᶠ n : ℕ in atTop, ∀ [NeZero n], ∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n),
+      (cellArc n r j hr hrn).CompactlyInside J ∧
+        ∀ t : ℝ, circleTurnPoint t ∉ cellArc n r j hr hrn →
+          Disjoint (I : Set (OnePoint ℝ)) (circleTurnPoint '' Ioo (t - 2 / n) (t + 2 / n))'''
+
+[[input]]
+kind = "definition"
+ref = "ultralocal-net"
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "exponential-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-translation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-vector-code"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[input]]
+kind = "definition"
+ref = "cell-arc"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-product-vector"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power-basis"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[output]]
+name = "exists"
+type = '''{H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A)
+    {u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2)} (hu : IsTurnTranslation u)
+    {R : ℝ → unitary (H →L[ℂ] H)}
+    (hRe : ∀ x f, (R x : H →L[ℂ] H) (e f) = e ((u x : TurnL2 →L[ℂ] TurnL2) f)) :
+    Nonempty (CyclicVectorCode A R)'''
+statement = '''Let $A$ be the ultralocal net of an exponential map $e\colon\TurnSpace\to H$ \dref{ultralocal-net}, $u$ the translations of the turn \dref{turn-translation} and $R(x)$, $x\in\RR$, unitaries on $H$ with $R(x)e(f)=e(u(x)f)$ for every $x\in\RR$ and $f\in\TurnSpace$. Then $A$ with $R$ has a cyclic vector code \dref{cyclic-vector-code}.'''
+lean = "CftAnyons.IsUltralocalNet.nonempty_cyclicVectorCode"
