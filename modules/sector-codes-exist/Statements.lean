@@ -10,6 +10,10 @@ import CftAnyons.Results.Nets.FiniteSpinTowerExists
 import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Results.Nets.MovingVacuumDataExists
 
+import CftAnyons.Defs.ShortArc
+import CftAnyons.Defs.BinWords
+import CftAnyons.Defs.CellArcCompact
+
 /-! Statements of the modules of tranche N (briefs/l68.md), with `sorry`. Not library code. -/
 
 open Set
@@ -318,16 +322,100 @@ structure SectorSpins {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} {X
   tendsto_lift : ∀ I J h (a : A.algebras I) ξ,
     Tendsto (fun k ↦ ‖F.lift I J h a k (T k ξ) - T k (π I (a : H →L[ℂ] H) ξ)‖) atTop (𝓝 0)
 
+/-- `W : H → K` is a limit of exterior operators between two codes: there are contractions `O k` on
+the word spaces, for large `k` supported on the bins of an arc compactly inside the complement of
+`I`, whose matrix elements between the two codes converge to those of `W`. -/
+def IsExteriorLimit {n : ℕ → ℕ} [∀ k, NeZero (n k)] {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T₀ : ∀ k, H →L[ℂ] E k)
+    (T : ∀ k, K →L[ℂ] E k) (I : ProperArc) (W : H →L[ℂ] K) : Prop :=
+  ∃ O : ∀ k, E k →L[ℂ] E k, (∀ k, ‖O k‖ ≤ 1) ∧
+    (∀ᶠ k in atTop, ∃ (j : ZMod (n k)) (r : ℕ) (hr : 0 < r) (hrn : r < n k),
+      (cellArc (n k) r j hr hrn).CompactlyInside I.compl ∧
+        IsBinSupportedOn (b k) (cyclicArc (n k) r j : Set (ZMod (n k))) (O k)) ∧
+    ∀ ξ η, Tendsto (fun k ↦ ⟪T k η, O k (T₀ k ξ)⟫_ℂ) atTop (𝓝 ⟪η, W ξ⟫_ℂ)
+
+/-- The code `T` of the representation `π` is compared with the code `T₀` of the vacuum
+representation from the exterior of every arc shorter than `ℓ`: the ranges of the limits of exterior
+operators that intertwine the algebra of the arc span a dense subspace. -/
+def CircleNet.HasExteriorComparison (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    {n : ℕ → ℕ} [∀ k, NeZero (n k)] {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T₀ : ∀ k, H →L[ℂ] E k)
+    (T : ∀ k, K →L[ℂ] E k) (ℓ : ℝ) : Prop :=
+  ∀ I : ProperArc, I.IsShorterThan ℓ →
+    Dense (Submodule.span ℂ {ζ : K | ∃ (W : H →L[ℂ] K) (ξ : H), IsExteriorLimit b T₀ T I W ∧
+      (∀ a ∈ A.algebras I, π I a ∘L W = W ∘L a) ∧ W ξ = ζ} : Set K)
+
+/-- The form in which the tranche of the net delivers it: one tower for the whole list, with the
+comparison for that tower. -/
+def FiniteSpinTower.HasExteriorComparison {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (F : FiniteSpinTower A R X) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    (T : ∀ k, K →L[ℂ] SpinWords (F.n k) (F.d k)) (ℓ : ℝ) : Prop :=
+  A.HasExteriorComparison π (fun k ↦ spinWordBasis (F.n k) (F.d k)) F.T T ℓ
+
+/-! ### M7a: the sector in one cell -/
+
+theorem CircleNet.IsPasted.exists_cell_sector_isometry {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
+    {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π₀ : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual)
+    (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    (h : A.IsPasted x r W π₀) (i : Fin n)
+    (hi : OnePoint.infty ∉ circleTurnPoint '' Icc (x i - r i) (nextCut x i + r (i + 1)))
+    {S : H →L[ℂ] HilbertTensorPow H n} (hS : A.IsVacuumIntertwiner π₀ S)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π)
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)) :
+    ∃ (u : unitary (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H),
+      (∀ I : ProperArc, (∀ t, x i + r i < t → t < nextCut x i - r (i + 1) → circleTurnPoint t ∉ I) →
+        ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ)) ∧
+      A.IsNetIntertwiner π π₀ (HilbertTensorPow.place i (u : H →L[ℂ] H) ∘L S ∘L
+        (V.toContinuousLinearEquiv : K →L[ℂ] H)) := sorry
+
 /-! ### M7 -/
 
 theorem CircleNet.IsCovariantSector.exists_movingSectorData (hadd : A.IsStronglyAdditive)
-    (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual) (hrigid : A.HasLocalRigidity)
-    (hS : A.HasSpatialSplit) {V : circleDiffeoGroup → unitary (H →L[ℂ] H)}
-    (hV : LocalImplementers A circleDiffeoGroup V) (D : MovingVacuumData A R)
+    (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual) (D : MovingVacuumData A R)
     {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)}
     {X : K →L[ℂ] K} {spin : ℝ} (h : A.IsCovariantSector R π U X spin) :
-    ∃ E : MovingSectorData D π, ∀ t : ℝ, (U t : K →L[ℂ] K) =
-      Complex.exp (2 * Real.pi * (spin * t) * Complex.I) • (E.rot t : K →L[ℂ] K) := sorry
+    ∃ (E : MovingSectorData D π) (u : unitary (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H),
+      (∀ t : ℝ, (U t : K →L[ℂ] K) =
+        Complex.exp (2 * Real.pi * (spin * t) * Complex.I) • (E.rot t : K →L[ℂ] K)) ∧
+      (∀ ξ, E.J ξ = HilbertTensorPow.place 0 (u : H →L[ℂ] H) (D.J (V ξ))) ∧
+      ∀ I : ProperArc, (∀ t, 0 < t → t < nextCut D.ξ 0 → circleTurnPoint t ∉ I) →
+        ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ) := sorry
+
+/-! ### M10: a charge in slot `0` after all gates -/
+
+theorem MovingVacuumData.exists_charge_gates (D : MovingVacuumData A R)
+    (u : unitary (H →L[ℂ] H)) (k : ℕ) :
+    ∃ P : (Fin (cutCount D.m k) → UnitAddCircle) →
+        unitary (HilbertTensorPow H (cutCount D.m k) →L[ℂ] HilbertTensorPow H (cutCount D.m k)),
+      (∀ x ζ, (P x).val (D.cutGates k x ζ) =
+        D.cutGates k x (HilbertTensorPow.place 0 (u : H →L[ℂ] H) ζ)) ∧
+      (∀ x (l : Fin (cutCount D.m k)), 6 * 2 ^ k ≤ l.val → l.val + 6 * 2 ^ k < cutCount D.m k →
+        ∀ v : H →L[ℂ] H, Commute (P x).val (HilbertTensorPow.place l v)) ∧
+      ∀ x x', (∀ l : Fin (cutCount D.m k),
+        l.val < 6 * 2 ^ k ∨ cutCount D.m k ≤ l.val + 6 * 2 ^ k → x l = x' l) → P x = P x' := sorry
+
+/-! ### M11: the exterior comparison of the explicit codes -/
+
+theorem MovingSectorData.hasExteriorComparison {D : MovingVacuumData A R}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (E : MovingSectorData D π)
+    (hm : 18 ≤ D.m) (hq : D.q = D.m) (hξ : ∀ i, D.ξ i = (i.val : ℝ) / D.m)
+    {u : unitary (H →L[ℂ] H)} {V : K ≃ₗᵢ[ℂ] H}
+    (hJ : ∀ ξ, E.J ξ = HilbertTensorPow.place 0 (u : H →L[ℂ] H) (D.J (V ξ)))
+    (hV : ∀ I : ProperArc, (∀ t, 0 < t → t < nextCut D.ξ 0 → circleTurnPoint t ∉ I) →
+      ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ))
+    {n g : ℕ → ℕ} [∀ k, NeZero (n k)] (hn : ∀ k, n k = 8 * 2 ^ k)
+    (hg : ∀ k, 0 < g k ∧ 64 * D.q * 4 ^ k ∣ n k * g k) {J : Type*} (b : HilbertBasis J ℂ H)
+    {𝒟 : ℕ → Type*} [∀ k, NormedAddCommGroup (𝒟 k)] [∀ k, InnerProductSpace ℂ (𝒟 k)]
+    [∀ k, CompleteSpace (𝒟 k)]
+    (B : ∀ k, HilbertBasis (ZMod (n k) → CutLetter (Fin (cutCount D.m k)) (g k) J) ℂ (𝒟 k))
+    {ℓ : ℝ} (hℓ : ℓ + 13 / D.m < 1) :
+    A.HasExteriorComparison π B (fun k ↦ D.cutCode k b (B k)) (fun k ↦ E.cutCode k b (B k)) ℓ :=
+  sorry
 
 /-! ### M8 -/
 
@@ -386,7 +474,38 @@ theorem exists_sectorSpins (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H
         (∀ i : ℕ, w i = σ k (v i)) → e k (spinWordBasis (F.n k) (F.d k) v) = C.basis k w) ∧
       (∀ I J h a k, F.lift I J h a k = (e k)† ∘L C.lift I J h a k ∘L e k) ∧
       Tendsto (fun k ↦ ‖e k ∘L F.T k - C.code k ∘L F.P k‖) atTop (𝓝 0) ∧
-      ∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0) := sorry
+      (∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0)) ∧
+      ∀ s ℓ, A.HasExteriorComparison (π s) C.basis C.code (S s).code ℓ →
+        F.HasExteriorComparison (π s) (T s).T ℓ := sorry
+
+/-! ### M12: one tower for a finite list of sectors -/
+
+theorem CircleNet.exists_sector_tower [TopologicalSpace.SeparableSpace H] (A : CircleNet H)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hadd : A.IsStronglyAdditive)
+    (hHD : A.IsHaagDual) (hsplit : A.HasSpatialSplit)
+    {V : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hV : LocalImplementers A circleDiffeoGroup V)
+    (hVc : IsProjectivelyContinuous V) (hrigid : A.HasLocalRigidity)
+    {X₀ : H →L[ℂ] H} (hX : NetDynamics A.vacuum R X₀)
+    {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ}
+    (h : ∀ s, A.IsCovariantSector R (π s) (U s) (X s) (spin s)) {ℓ : ℝ} (hℓ : ℓ < 1) :
+    ∃ (C : CyclicVectorCode A R) (S : ∀ s, SectorVectorCode C (π s) (U s) (spin s))
+      (F : FiniteSpinTower A R X₀) (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+      (σ : ∀ k, Fin (F.d k) ↪ C.β k) (e : ∀ k, SpinWords (F.n k) (F.d k) →L[ℂ] C.𝒟 k),
+      C.depth = 8 ∧ C.width = 4 ∧ (∀ k, C.n k = 8 * 2 ^ k) ∧ F.n = C.n ∧ F.depth = C.depth ∧ F.width = C.width ∧ (∀ k, ((F.n k : ℝ)) ^ 2 ≤ F.c k) ∧
+      (∀ k x, (R x : H →L[ℂ] H) ∘L F.P k = F.P k ∘L (R x : H →L[ℂ] H)) ∧
+      (∀ k, X₀ ∘L F.P k = F.P k ∘L X₀) ∧
+      (∀ s k x, (U s x : K s →L[ℂ] K s) ∘L (T s).P k = (T s).P k ∘L (U s x : K s →L[ℂ] K s)) ∧
+      (∀ s k, X s ∘L (T s).P k = (T s).P k ∘L X s) ∧
+      (∀ k (v : ZMod (F.n k) → Fin (F.d k)) (w : ZMod (C.n k) → C.β k),
+        (∀ i : ℕ, w i = σ k (v i)) → e k (spinWordBasis (F.n k) (F.d k) v) = C.basis k w) ∧
+      (∀ I J h a k, F.lift I J h a k = (e k)† ∘L C.lift I J h a k ∘L e k) ∧
+      Tendsto (fun k ↦ ‖e k ∘L F.T k - C.code k ∘L F.P k‖) atTop (𝓝 0) ∧
+      (∀ s, Tendsto (fun k ↦ ‖e k ∘L (T s).T k - (S s).code k ∘L (T s).P k‖) atTop (𝓝 0)) ∧
+      (∀ s, A.HasExteriorComparison (π s) C.basis C.code (S s).code ℓ) ∧
+      ∀ s, F.HasExteriorComparison (π s) (T s).T ℓ := sorry
 
 end
 end CftAnyons
