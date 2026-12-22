@@ -141,31 +141,14 @@ theorem exists_singleGate {C : Type u} [Category.{v} C] [Preadditive C] [Linear 
             ((unitWord id m h ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
           ((unitWord id m (Function.update h p (h p ≫ U)) ≫ (blockPowerIso Y s m).hom) ≫
             eqToHom (by rw [hM]) : 𝟙_ C ⟶ tensorPow Y M) := by
-  subst hM
   let := tensorPowExactPairing Y Y' s
-  have := isStandard_tensorPowExactPairing Y Y' s
   obtain ⟨b, hb⟩ : ∃ b, 1 + b = m := ⟨m - 1, by have := p.isLt; lia⟩
-  have h₁ : 1 * s + b * s = m * s := by rw [← add_mul, hb]
-  obtain ⟨W, hW, hu, ha⟩ := exists_unitary_blockArc Y Y' hb h₁ p.val (U ▷ 𝟙_ C)
-  refine ⟨W, ?_, fun h₂ h₃ ↦ hu ?_ ?_, fun h ↦ ?_⟩
-  · have key {k l : ℕ} (hk : k = s) (hl : l = c) (e : k + l = m * s) {i i' : ZMod (m * s)}
-        (hi : i = i') (hW : W ∈ arcSubalgebra Y Y' e i) : W ∈ arcSubalgebra Y Y' h' i' := by
-      subst hk hl hi
-      exact hW
-    exact key (one_mul s) (by lia) h₁ (by push_cast; rfl) hW
-  · refine (congrArg (U ▷ 𝟙_ C ≫ ·) (DaggerMonoidal.dagger_whiskerRight _ _)).trans ?_
-    rw [← comp_whiskerRight, h₂, id_whiskerRight]
-    rfl
-  · refine (congrArg (· ≫ U ▷ 𝟙_ C) (DaggerMonoidal.dagger_whiskerRight _ _)).trans ?_
-    rw [← comp_whiskerRight, h₃, id_whiskerRight]
-    rfl
-  · have e := arcOp_single_comp_unitWord (𝟙_ (Center C))
-      (tensorPow Y s) (dualPow Y' s) hb U p (𝟙 (𝟙_ C)) h
-    have hw (f : 𝟙_ C ⟶ tensorPow (tensorPow Y s) m) : 𝟙 (𝟙_ C) ≫ f = f := Category.id_comp f
-    have key (q : 𝟙_ C ⟶ tensorPow Y (m * s)) : q ≫ eqToHom rfl = q := Category.comp_id q
-    refine (congrArg (neutralProjection Y (m * s) W) (key _)).trans ((ha .unit _).trans ?_)
-    refine Eq.trans ?_ (key _).symm
-    exact congrArg (· ≫ (blockPowerIso Y s m).hom)
-      ((congrArg _ (hw _).symm).trans (e.trans (hw _)))
+  obtain ⟨W, hW, hu, ha⟩ := exists_unitary_cellArc Y Y' hM h' hb U p
+  refine ⟨W, hW, hu, fun h ↦ (ha .unit _).trans ?_⟩
+  have hw (f : 𝟙_ C ⟶ tensorPow (tensorPow Y s) m) : 𝟙 (𝟙_ C) ≫ f = f := Category.id_comp f
+  exact congrArg (fun g : 𝟙_ C ⟶ tensorPow (tensorPow Y s) m ↦
+      (g ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM]))
+    ((congrArg _ (hw _).symm).trans ((arcOp_single_comp_unitWord (𝟙_ (Center C))
+      (tensorPow Y s) (dualPow Y' s) hb U p (𝟙 (𝟙_ C)) h).trans (hw _)))
 
 end CategoryTheory.Center
