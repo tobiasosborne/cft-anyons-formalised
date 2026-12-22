@@ -7,7 +7,7 @@ module
 
 public import CftAnyons.Defs.UnitaryFusion.Trace
 
-/-! # The trace form of the unit object -/
+/-! # The trace and the trace form of the unit object -/
 
 @[expose] public section
 
@@ -21,6 +21,14 @@ open MonoidalCategory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
   [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+
+/-- For the pairing of the unit with itself by unitors, the trace of an endomorphism of the unit is
+that endomorphism. `db: standard-solution` -/
+theorem trace_unitPairing (f : 𝟙_ C ⟶ 𝟙_ C) :
+    @trace C _ _ _ (𝟙_ C) (𝟙_ C) exactPairingUnit f = f := by
+  change (ρ_ (𝟙_ C)).hom† ≫ (𝟙_ C) ◁ f ≫ (ρ_ (𝟙_ C)).hom = f
+  rw [← unitors_equal, DaggerCategory.dagger_leftUnitor_hom, leftUnitor_naturality]
+  simp
 
 /-- The identity of the unit object has norm one in the trace form of every standard pairing of the
 unit with itself. `db: standard-solution` -/

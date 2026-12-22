@@ -63,9 +63,6 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   [DaggerCategory C] [IsUnitaryFusionCategory C]
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
--- heartbeats: the default limit is exhausted at `whnf` in the statement and its assembly.
-set_option maxHeartbeats 400000 in
--- The statement is one long conjunction over the stages; elaborating it takes most of the time.
 /-- The lattice tower of a finite spin tower. `module: lattice-vector-tower.tower` -/
 theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
@@ -128,8 +125,10 @@ theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
     induction k with
     | zero => exact hn
     | succ k ih => rw [T.n_succ]; omega
-  obtain ⟨S, α, hα, hV, hΛ, hVC, L, hL⟩ :=
+  -- Naming the two existence statements before `obtain` saves most of the elaboration time.
+  have htower :=
     exists_latticeStageTower D D' hD i hi T W.R W.m W.R_dvd W.size_lt W.copies W.isUnitCopies
+  obtain ⟨S, α, hα, hV, hΛ, hVC, L, hL⟩ := htower
   have h3 (k) : 3 ≤ T.n k * W.R k := (by omega : 3 ≤ 2 * 2).trans
     (Nat.mul_le_mul ((Nat.le_add_left 2 k).trans (hn' k)) (W.two_le_R k))
   have hM (k) : 2 * W.m k + (T.n k * (W.R k * W.m k) - 2 * W.m k) = T.n k * (W.R k * W.m k) := by
@@ -140,8 +139,9 @@ theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
     (h3 k) (W.m_pos k) (Nat.mul_assoc (T.n k) (W.R k) (W.m k))
     (hM k) (W.isUnitCopies k) (K := T.K k)
     (.of_nonneg (T.K_nonneg k))
-  obtain ⟨δ, hδ0, hδ, hδ1⟩ := exists_siteShift D.obj.1 D'.obj.1 T hn hR0 W.two_le_R
+  have hshift := exists_siteShift D.obj.1 D'.obj.1 T hn hR0 W.two_le_R
     (fun k ↦ W.two_le k) W.card_le W.energy_lt W.isUnitCopies h hs hh
+  obtain ⟨δ, hδ0, hδ, hδ1⟩ := hshift
   have heat {η : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) {t : ℝ} (ht : 0 < t) :=
     tendsto_siteHeat D.obj.1 D'.obj.1 T hX hn hR0 W.two_le_R (fun k ↦ W.two_le k) W.card_le
       W.energy_lt W.logBound W.m_le W.isUnitCopies h hh hη ht
