@@ -183,6 +183,7 @@ import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WindowOperator
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.ForMathlib.AddCircleGridProduct
 import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
@@ -601,6 +602,7 @@ import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
+import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
@@ -617,6 +619,7 @@ import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
+import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorSlotExtension
 import CftAnyons.Results.Nets.TransitionGateRules

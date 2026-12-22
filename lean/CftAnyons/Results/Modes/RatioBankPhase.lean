@@ -88,9 +88,6 @@ theorem card_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset ℝ)
     have hs : d.shift = d.b - d.a := rfl; have hlt := d.a_lt_b; omega
   exact card_routed_excited (alpha_facts hα) ha hb hD habD hab hab2 (fun j ↦ rfl) hR hP
 
--- heartbeats: one long computation with the label sets and matched families kept in scope.
-set_option maxHeartbeats 400000 in
--- One long computation with the label sets and matched families in scope.
 /-- The bank at twist `α ∈ {1/2, 1}` acts on an excited occupation set wedged with the
 filled detail ring `0` by multiplying with the sea phase. The set `A` is the occupied
 coarse label set, obtained by removing the labels `R` from the coarse sea and adding the
@@ -286,7 +283,7 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
   have hpairs : exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Z =
       (∏ j ∈ Jset, Complex.exp (↑(d.detailPhase j) * Complex.I)) •
         exteriorPower.ιMulti ℂ (A.card + 2 * d.shift) Ŷ := by
-    refine exteriorPower.ιMulti_eq_prod_smul_of_routed (μ := μ) (U₁ := planeWaveVec (4 * d.a))
+    have h := exteriorPower.ιMulti_eq_prod_smul_of_routed (μ := μ) (U₁ := planeWaveVec (4 * d.a))
       (U₃ := planeWaveVec (2 * d.shift)) (U₂ := planeWaveVec (4 * d.b)) (C := d.coarse)
       (D₀ := d.detail 0) (L := d.map α) (θ := d.angle)
       (T := fun j ↦ d.map α (d.coarse (planeWaveVec (4 * d.a) j)))
@@ -300,7 +297,8 @@ theorem extMap_excited (α : ℝ) (hα : α = 1 / 2 ∨ α = 1) (R P : Finset �
       (fun j hj ↦ sign_shift_mem_image_gridLabel hα01 (by linarith) hx_apply
         (hAgrid j (hJmem.mp hj).1) (hJmem.mp hj).2)
       (fun i ↦ by rw [hμdef, Fin.append_left]) (fun k ↦ by rw [hμdef, Fin.append_right])
-      (fun j ↦ rfl) (fun j ↦ rfl) (fun i ↦ rfl) habsA hroute hsub hdet hblocks hwavex
+      (fun j ↦ rfl) (fun j ↦ rfl) (Ŷ := Ŷ) (fun i ↦ rfl) habsA hroute hsub hdet hblocks hwavex
+    exact h
   obtain ⟨σ, hσemb, hσlt⟩ := Equiv.Perm.exists_perm_orderEmbOfFin_eq hcardA' μ hμmem hμinj
   have hŶ : Ŷ = Y ∘ σ := funext fun i ↦ congrArg (planeWaveVec (4 * d.b)) (hσemb i).symm
   have hUm : (Finset.univ.filter (fun k ↦ q k < -(d.shift : ℝ) + d.width)).card =
