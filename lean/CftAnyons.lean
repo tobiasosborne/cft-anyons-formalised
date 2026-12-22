@@ -68,6 +68,7 @@ import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.EvenAlgebra
 import CftAnyons.Defs.ExponentialMap
 import CftAnyons.Defs.ExtendedTraceNorm
+import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.FiniteIndex
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
@@ -748,6 +749,7 @@ import CftAnyons.Results.Nets.ExponentialAlgebraRules
 import CftAnyons.Results.Nets.ExponentialAlgebraRules.TensorCommutant
 import CftAnyons.Results.Nets.ExponentialCells
 import CftAnyons.Results.Nets.ExponentialVectors
+import CftAnyons.Results.Nets.ExteriorExample
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
