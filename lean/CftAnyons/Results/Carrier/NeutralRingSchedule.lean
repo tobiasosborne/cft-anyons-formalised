@@ -183,7 +183,10 @@ namespace CategoryTheory
 open MonoidalCategory CftAnyons
 open scoped DaggerCategory
 
-private theorem exists_blocks (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
+/-- Numbers of blocks with prescribed lower bounds such that each divides the next and the numbers
+of all blocks do not decrease. A step of the output `module: neutral-ring-schedule.schedule`, which
+also the schedule for letters with charge uses. -/
+theorem exists_blocks (n d : ℕ → ℕ) (hn : ∀ k, 2 ≤ n k) (c : ℕ → ℝ) :
     ∃ R : ℕ → ℕ, ∀ k, 2 ≤ R k ∧ d k ^ n k ≤ n k * R k ∧ c k < (n k * R k : ℕ) ∧
       R k ∣ R (k + 1) ∧ n k * R k ≤ n (k + 1) * R (k + 1) := by
   let h (k : ℕ) : ℕ := 2 + d k ^ n k + ⌈c k⌉₊
@@ -225,6 +228,24 @@ private theorem clog_four_mul_cube_le {N : ℕ} (hN : 0 < N) :
   push_cast at h'
   nlinarith
 
+/-- The power `t * a` of a unit site of exponent `a` has `2 ^ t` orthonormal copies of the unit, the
+regrouped binary words of length `t`. A step of the output
+`module: neutral-ring-schedule.schedule`, which also the letters with charge use. -/
+theorem Center.UnitSite.exists_isUnitCopies_of_card_le {C : Type u} [Category.{v} C]
+    [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (s : UnitSite C) {t : ℕ} {I : Type*} [Fintype I]
+    (hI : Fintype.card I ≤ 2 ^ t) :
+    ∃ b : I → (𝟙_ C ⟶ tensorPow s.obj.1 (t * s.power)), IsUnitCopies b := by
+  obtain ⟨φ⟩ := Function.Embedding.nonempty_of_card_le (β := Fin t → Fin 2) (by simpa using hI)
+  let g := blockPowerIso s.obj.1 s.power t
+  have hg (x y : 𝟙_ C ⟶ tensorPow (tensorPow s.obj.1 s.power) t) :
+      (x ≫ g.hom) ≫ (y ≫ g.hom)† = x ≫ y† := by
+    rw [DaggerCategory.dagger_comp, (blockPowerIso_isUnitary s.obj.1 s.power t).dagger_hom]
+    simp [g]
+  have hw := s.isUnitCopies.unitWord t
+  exact ⟨fun l ↦ unitWord s.copies t (φ l) ≫ g.hom, fun l ↦ (hg _ _).trans (hw.1 _),
+    fun l l' h ↦ (hg _ _).trans (hw.2 _ _ (φ.injective.ne h))⟩
+
 /-- For a finite spin tower with prescribed lower bounds there are numbers of blocks and block
 lengths, logarithmic in the number of blocks, such that every block has room for one orthonormal
 copy of the unit per clock letter with payload. `module: neutral-ring-schedule.schedule` -/
@@ -259,19 +280,8 @@ theorem Center.UnitSite.exists_schedule {C : Type u} [Category.{v} C] [Preadditi
     change q k * s.power * R k < 2 * (q (k + 1) * s.power) * R (k + 1)
     rw [mul_assoc 2]
     omega
-  · have hcard : Fintype.card (Σ a : ClockLetter Unit (n k * R k),
-        UnitChart.Payload (n k) (R k) (Fin (d k)) a) ≤ Fintype.card (Fin (q k) → Fin 2) := by
-      rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
-      exact (card_sigma_payload_le (hn k) (hR k).1 (by simpa using (hR k).2.1)).trans
+  · exact s.exists_isUnitCopies_of_card_le <|
+      (card_sigma_payload_le (hn k) (hR k).1 (by simpa using (hR k).2.1)).trans
         (Nat.le_pow_clog one_lt_two _)
-    obtain ⟨φ⟩ := Function.Embedding.nonempty_of_card_le hcard
-    let g := blockPowerIso s.obj.1 s.power (q k)
-    have hg (x y : 𝟙_ C ⟶ tensorPow (tensorPow s.obj.1 s.power) (q k)) :
-        (x ≫ g.hom) ≫ (y ≫ g.hom)† = x ≫ y† := by
-      rw [DaggerCategory.dagger_comp, (blockPowerIso_isUnitary s.obj.1 s.power (q k)).dagger_hom]
-      simp [g]
-    have hw := s.isUnitCopies.unitWord (q k)
-    exact ⟨fun l ↦ unitWord s.copies (q k) (φ l) ≫ g.hom, fun l ↦ (hg _ _).trans (hw.1 _),
-      fun l l' h ↦ (hg _ _).trans (hw.2 _ _ (φ.injective.ne h))⟩
 
 end CategoryTheory
