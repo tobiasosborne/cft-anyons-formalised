@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.PairWord
+public import CftAnyons.Results.Carrier.SectorClockLocal.Gates
 public import CftAnyons.Results.Fusion.ObjectWords
 
 /-!
@@ -18,8 +19,7 @@ complete.
 
 ## Main results
 
-* `CategoryTheory.IsObjectCopies.letterPair`, `CategoryTheory.IsObjectCopies.whiskerRight_unit`:
-  the letters of the gates are orthonormal copies.
+* `CategoryTheory.IsObjectCopies.whiskerRight_unit`: letters beside the unit are orthonormal copies.
 * `CategoryTheory.sum_dagger_objectWord_comp`: the words of a complete family are complete.
 -/
 
@@ -36,22 +36,6 @@ open scoped DaggerCategory
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
-
-/-- Pairs of orthonormal copies are orthonormal copies. `module: sector-clock-form.form` -/
-theorem IsObjectCopies.letterPair {ι : Type*} {A : ι → C} {X : C} {v : ∀ i, A i ⟶ X}
-    (hv : IsObjectCopies v) :
-    IsObjectCopies (A := fun p : ι × ι ↦ A p.1 ⊗ A p.2) fun p ↦ letterPair (v p.1) (v p.2) := by
-  have key (p q : ι × ι) : CategoryTheory.letterPair (v p.1) (v p.2) ≫
-      (CategoryTheory.letterPair (v q.1) (v q.2))† =
-        (v p.1 ≫ (v q.1)†) ⊗ₘ (v p.2 ≫ (v q.2)†) := by
-    change (v p.1 ⊗ₘ (v p.2 ≫ (ρ_ X).inv)) ≫ (v q.1 ⊗ₘ (v q.2 ≫ (ρ_ X).inv))† = _
-    simp
-  refine ⟨fun p ↦ ?_, fun p q h ↦ ?_⟩
-  · rw [key, hv.1, hv.1, id_tensorHom_id]
-  · rw [key]
-    by_cases h₁ : p.1 = q.1
-    · rw [hv.2 p.2 q.2 fun h₂ ↦ h (Prod.ext h₁ h₂), MonoidalPreadditive.tensor_zero]
-    · rw [hv.2 _ _ h₁, MonoidalPreadditive.zero_tensor]
 
 /-- Orthonormal copies beside the unit are orthonormal copies. `module: sector-clock-form.form` -/
 theorem IsObjectCopies.whiskerRight_unit {ι : Type*} {A : ι → C} {X : C} {v : ∀ i, A i ⟶ X}
