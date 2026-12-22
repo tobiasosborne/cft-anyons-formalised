@@ -278,6 +278,8 @@ structure MovingVacuumData (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H
   q_pos : 0 < q
   le_gap : ∀ i, 1 / q ≤ nextCut ξ i - ξ i
   gap_lt : ∀ i, nextCut ξ i - ξ i < 1 / 16
+  /-- With `gap_lt`: the neighbouring middles lie in the shoulders, also after the first moves. -/
+  r_le : ∀ i, r i ≤ 1 / 32
   /-- The first moves stay inside the reference middles. -/
   jitter_add_radius_le : ∀ i, cutJitter q 0 + cutRadius q 0 ≤ r i
   /-- The reference transitions. -/
@@ -342,8 +344,8 @@ private theorem sum_hat_aux (L s : ℕ) [NeZero L] (hs : 0 < s) (hsL : 2 * s ≤
     have := j.2
     obtain ⟨c, hc⟩ := h
     have hc0 : c = 0 := by
-      have h₁ : (L : ℤ) * c < L * 1 := by push_cast at *; omega
-      have h₂ : (L : ℤ) * (-1) < L * c := by push_cast at *; omega
+      have h₁ : (L : ℤ) * c < L * 1 := by omega
+      have h₂ : (L : ℤ) * (-1) < L * c := by omega
       have hLz : (0 : ℤ) < L := by exact_mod_cast NeZero.pos L
       have := lt_of_mul_lt_mul_left h₁ hLz.le
       have := lt_of_mul_lt_mul_left h₂ hLz.le
@@ -434,7 +436,9 @@ private theorem conj_mul_eq_map' (W : ℂ ≃ₗᵢ[ℂ] ℂ ⊗̂ ℂ) (a : ℂ
     W.conjStarAlgEquiv a = HilbertTensor.map a 1 := by
   rw [scalar a, AlgHomClass.commutes]
   refine HilbertTensor.ext_tmul fun x y ↦ ?_
-  simp [Algebra.algebraMap_eq_smul_one, ← smul_eq_mul]
+  have : HilbertTensor.tmul (a 1 * x) y = a 1 • HilbertTensor.tmul x y := by
+    rw [← smul_eq_mul, map_smul, smul_apply]
+  simp [Algebra.algebraMap_eq_smul_one, this]
 
 private theorem eighteen :
     IsCircleCuts (fun i : Fin 18 ↦ (i.val : ℝ) / 18) (fun _ ↦ 1 / 144) ∧
@@ -458,6 +462,7 @@ noncomputable example : MovingVacuumData trivialCircleNet (fun _ ↦ 1) where
   q_pos := by norm_num
   le_gap i := by rw [eighteen.2 i]; norm_num
   gap_lt i := by rw [eighteen.2 i]; norm_num
+  r_le _ := by norm_num
   jitter_add_radius_le _ := by norm_num [cutJitter, cutRadius]
   V _ := HilbertTensor.lid.symm
   isTransition_V _ := trivialCircleNet_isTwoCopyTransition _ _ _ _ _
@@ -480,6 +485,197 @@ noncomputable example : MovingVacuumData trivialCircleNet (fun _ ↦ 1) where
   absorb _ a _ := conj_mul_eq_map' _ a
   covariant_S _ _ _ := by simp
 
+/-! ### Covariance of the moving vacuum -/
+
+theorem placeAll_ptmul {n : ℕ} (u : Fin n → unitary (H →L[ℂ] H)) (v : Fin n → H) :
+    (placeAll u).val (ptmul v) = ptmul fun i ↦ (u i).val (v i) := by
+  have key (l : List (Fin n)) (hl : l.Nodup) :
+      ((l.map fun i ↦ onUnitary (place i) (u i)).prod).val (ptmul v) =
+        ptmul fun i ↦ if i ∈ l then (u i).val (v i) else v i := by
+    induction l with
+    | nil => simp
+    | cons i l ih =>
+      rw [List.nodup_cons] at hl
+      rw [List.map_cons, List.prod_cons, Submonoid.coe_mul, mul_apply_eq_comp, ih hl.2]
+      change place i (u i).val _ = _
+      rw [place_ptmul]
+      congr 1
+      ext j
+      by_cases hj : j = i
+      · subst hj; simp [hl.1]
+      · simp [hj]
+  exact (key _ (List.nodup_finRange n)).trans (congrArg ptmul (funext fun i ↦ by simp))
+
+/-- The tensor square of a unitary. -/
+noncomputable def square (u : unitary (H →L[ℂ] H)) : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) :=
+  ⟨HilbertTensor.map u.val u.val, HilbertTensor.map_mem_unitary u.2 u.2⟩
+
+theorem placeAll_conj_place {n : ℕ} (u : unitary (H →L[ℂ] H)) (i : Fin n) (a : H →L[ℂ] H) :
+    (placeAll fun _ : Fin n ↦ u).val * place i (star u.val * a * u.val) =
+      place i a * (placeAll fun _ : Fin n ↦ u).val := by
+  refine ext_ptmul fun v ↦ ?_
+  simp only [mul_apply_eq_comp, place_ptmul, placeAll_ptmul]
+  congr 1
+  ext j
+  have h (z : H) : u.val (star u.val z) = z :=
+    congrArg (fun T : H →L[ℂ] H ↦ T z) (Unitary.mul_star_self_of_mem u.2)
+  by_cases hj : j = i
+  · subst hj; simp [h]
+  · simp [hj]
+
+theorem placeAll_mul_placePair {n : ℕ} (u : unitary (H →L[ℂ] H)) {i j : Fin n} (h : i ≠ j)
+    (T : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H)) :
+    (placeAll fun _ : Fin n ↦ u) * onUnitary (placePair i j h) T =
+      onUnitary (placePair i j h) (square u * T * star (square u)) * placeAll fun _ : Fin n ↦ u := by
+  set P := placeAll fun _ : Fin n ↦ u with hP
+  let φ : (H ⊗̂ H →L[ℂ] H ⊗̂ H) →⋆ₐ[ℂ] (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
+    ((Unitary.conjStarAlgAut ℂ _ (star P)).toStarAlgHom.comp (placePair i j h)).comp
+      (Unitary.conjStarAlgAut ℂ _ (square u)).toStarAlgHom
+  have hP₁ : star P.val * P.val = 1 := Unitary.star_mul_self_of_mem P.2
+  have hφ (S : H ⊗̂ H →L[ℂ] H ⊗̂ H) : φ S =
+      star P.val * placePair i j h ((square u).val * S * star (square u).val) * P.val := by
+    change (star P).val * _ * star (star P).val = _
+    simp [Unitary.conjStarAlgAut_apply]
+  have hu₁ : u.val * star u.val = 1 := Unitary.mul_star_self_of_mem u.2
+  have hu₂ : star u.val * u.val = 1 := Unitary.star_mul_self_of_mem u.2
+  have hpl (k : Fin n) (a : H →L[ℂ] H) :
+      star P.val * place k (u.val * a * star u.val) * P.val = place k a := by
+    rw [mul_assoc, ← placeAll_conj_place, ← mul_assoc, hP₁, one_mul]
+    congr 1
+    rw [mul_assoc, mul_assoc, hu₂, mul_one, ← mul_assoc, hu₂, one_mul]
+  have key := eq_placePair i j h (φ := φ) fun a b ↦ by
+    have hm : (square u).val * HilbertTensor.map a b * star (square u).val =
+        HilbertTensor.map (u.val * a * star u.val) (u.val * b * star u.val) := by
+      change HilbertTensor.map u.val u.val * _ * star (HilbertTensor.map u.val u.val) = _
+      rw [HilbertTensor.star_map]
+      exact HilbertTensor.ext_tmul fun x y ↦ by simp [mul_apply_eq_comp]
+    have hP₂ : P.val * star P.val = 1 := Unitary.mul_star_self_of_mem P.2
+    rw [hφ, hm, placePair_map]
+    calc _ = (star P.val * place i (u.val * a * star u.val) * P.val) *
+          (star P.val * place j (u.val * b * star u.val) * P.val) := by
+            simp only [mul_assoc]; rw [← mul_assoc P.val, hP₂, one_mul]
+      _ = _ := by rw [hpl, hpl]
+  apply Subtype.ext
+  have := hφ T.val
+  rw [key] at this
+  change P.val * placePair i j h T.val = placePair i j h _ * P.val
+  rw [this, ← mul_assoc, ← mul_assoc, Unitary.mul_star_self_of_mem P.2, one_mul]
+  rfl
+
+/-- A gate between covariant families is covariant. -/
+theorem square_conj_transitionGate (u : unitary (H →L[ℂ] H)) {W W' V V' : H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (h : ∀ η, V (u.val η) = (square u).val (W η)) (h' : ∀ η, V' (u.val η) = (square u).val (W' η)) :
+    square u * transitionGate W W' * star (square u) = transitionGate V V' := by
+  rw [← eq_mul_inv_iff_mul_eq, ← Unitary.star_eq_inv, star_star]
+  apply Subtype.ext
+  ext z
+  obtain ⟨η, rfl⟩ := W.surjective z
+  change (square u).val (W' (W.symm (W η))) = V' (V.symm ((square u).val (W η)))
+  rw [← h, V.symm_apply_apply, W.symm_apply_apply, h']
+
+theorem placeAll_mul_prod {n : ℕ} (u : unitary (H →L[ℂ] H)) {ι : Type*} (l : List ι)
+    (G G' : ι → unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n))
+    (h : ∀ i, (placeAll fun _ : Fin n ↦ u) * G i = G' i * placeAll fun _ : Fin n ↦ u) :
+    (placeAll fun _ : Fin n ↦ u) * (l.map G).prod = (l.map G').prod * placeAll fun _ : Fin n ↦ u := by
+  induction l with
+  | nil => simp
+  | cons i l ih => rw [List.map_cons, List.map_cons, List.prod_cons, List.prod_cons, ← mul_assoc, h,
+      mul_assoc, ih, mul_assoc]
+
+theorem placeAll_mul_moveGates {n : ℕ} [NeZero n] (u : unitary (H →L[ℂ] H))
+    {W W' V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H} (h : ∀ i η, V i (u.val η) = (square u).val (W i η))
+    (h' : ∀ i η, V' i (u.val η) = (square u).val (W' i η)) :
+    (placeAll fun _ : Fin n ↦ u) * moveGates W W' = moveGates V V' * placeAll fun _ : Fin n ↦ u := by
+  refine placeAll_mul_prod u _ _ _ fun i ↦ ?_
+  split_ifs
+  · rw [placeAll_mul_placePair, square_conj_transitionGate u (h i) (h' i)]
+  · rw [mul_one, one_mul]
+
+theorem placeAll_mul_insertGates {n : ℕ} (u : unitary (H →L[ℂ] H))
+    {W W' V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H} (h : ∀ i η, V i (u.val η) = (square u).val (W i η))
+    (h' : ∀ i η, V' i (u.val η) = (square u).val (W' i η)) :
+    (placeAll fun _ ↦ u) * insertGates W W' = insertGates V V' * placeAll fun _ ↦ u := by
+  refine placeAll_mul_prod u _ _ _ fun i ↦ ?_
+  rw [placeAll_mul_placePair, square_conj_transitionGate u (h i) (h' i)]
+
+omit [CompleteSpace H] in
+@[simp] theorem fillOdd_ptmul (ω : H) (hω : ‖ω‖ = 1) (n : ℕ) (v : Fin n → H) :
+    fillOdd ω hω n (ptmul v) = ptmul (extend evenLabel v fun _ ↦ ω) :=
+  (exists_fillSlots ω hω n).choose_spec v
+
+theorem placeAll_fillOdd (u : unitary (H →L[ℂ] H)) (ω : H) (hω : ‖ω‖ = 1) (hu : u.val ω = ω) (n : ℕ)
+    (z : HilbertTensorPow H n) : (placeAll fun _ ↦ u).val (fillOdd ω hω n z) =
+      fillOdd ω hω n ((placeAll fun _ ↦ u).val z) := by
+  refine congrArg (fun T : HilbertTensorPow H n →L[ℂ] _ ↦ T z) (ext_ptmul
+    (f := (placeAll fun _ ↦ u).val ∘L (fillOdd ω hω n).toContinuousLinearMap)
+    (g := (fillOdd ω hω n).toContinuousLinearMap ∘L (placeAll fun _ ↦ u).val) fun v ↦ ?_)
+  change (placeAll fun _ ↦ u).val (fillOdd ω hω n (ptmul v)) =
+    fillOdd ω hω n ((placeAll fun _ ↦ u).val (ptmul v))
+  rw [placeAll_ptmul, fillOdd_ptmul, fillOdd_ptmul, placeAll_ptmul]
+  congr 1
+  have he : Injective (evenLabel (n := n)) := fun i j h ↦ by
+    simp only [evenLabel, Fin.mk.injEq] at h; omega
+  ext j
+  by_cases hj : ∃ i, evenLabel i = j
+  · obtain ⟨i, rfl⟩ := hj
+    rw [he.extend_apply, he.extend_apply]
+  · rw [extend_apply' _ _ _ hj, extend_apply' _ _ _ hj, hu]
+
+/-- The moving vacuum is covariant under every rotation, for every configuration. -/
+theorem MovingVacuumData.movingVacuum_covariant {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    (D : MovingVacuumData A R) (u : ℝ) (η : H) : ∀ k (x : Fin (cutCount D.m k) → UnitAddCircle),
+    D.movingVacuum k (fun i ↦ x i + u) ((R u).val η) =
+      (placeAll fun _ ↦ R u).val (D.movingVacuum k x η)
+  | 0, x => by
+    have hadd (y : UnitAddCircle) : D.rotation.onCircle (y + u) = R u * D.rotation.onCircle y := by
+      obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective y
+      change R (y + u) = R u * R y
+      rw [add_comm, D.rotation.map_add]
+    have h₁ : D.rotation.onCircle (-(x (0 : Fin D.m) + u)) * R u =
+        D.rotation.onCircle (-x (0 : Fin D.m)) := by
+      obtain ⟨y, hy⟩ := QuotientAddGroup.mk_surjective (x (0 : Fin D.m))
+      rw [← hy]
+      change R (-(y + u)) * R u = R (-y)
+      rw [← D.rotation.map_add]
+      congr 1
+      ring
+    have h₁' := congrArg (fun T : H →L[ℂ] H ↦ T η) (congrArg Subtype.val h₁)
+    have h₂ (v w : unitary (H →L[ℂ] H)) (z : HilbertTensorPow H D.m) :
+        (placeAll fun _ ↦ v * w).val z = (placeAll fun _ ↦ v).val ((placeAll fun _ ↦ w).val z) := by
+      refine congrArg (fun T : HilbertTensorPow H D.m →L[ℂ] _ ↦ T z) (ext_ptmul
+        (g := (placeAll fun _ ↦ v).val ∘L (placeAll fun _ ↦ w).val) fun y ↦ ?_)
+      simp [placeAll_ptmul, mul_apply_eq_comp]
+    change (placeAll fun _ ↦ D.rotation.onCircle (x (0 : Fin D.m) + u)).val
+      ((moveGates D.V fun i : Fin D.m ↦ D.W 0 (x i + u - (x (0 : Fin D.m) + u))).val
+        (D.J ((D.rotation.onCircle (-(x (0 : Fin D.m) + u)) * R u).val η))) =
+      (placeAll fun _ ↦ R u).val ((placeAll fun _ ↦ D.rotation.onCircle (x (0 : Fin D.m))).val
+        ((moveGates D.V fun i : Fin D.m ↦ D.W 0 (x i - x (0 : Fin D.m))).val
+          (D.J ((D.rotation.onCircle (-x (0 : Fin D.m))).val η))))
+    rw [h₁, hadd, h₂]
+    simp only [add_sub_add_right_eq_sub]
+  | k + 1, z => by
+    have ih := D.movingVacuum_covariant u η k (z ∘ evenLabel)
+    have h₁ := placeAll_mul_moveGates (n := cutCount D.m k) (R u)
+      (fun i η ↦ D.covariant_W k (z (evenLabel i)) u η)
+      (fun i η ↦ D.covariant_W (k + 1) (z (evenLabel i)) u η)
+    have h₂ := placeAll_mul_insertGates (n := cutCount D.m k) (R u)
+      (fun i η ↦ D.covariant_S (z (oddLabel i)) u η)
+      (fun i η ↦ D.covariant_W (k + 1) (z (oddLabel i)) u η)
+    have h₁' (y) := congrArg (fun T : HilbertTensorPow H _ →L[ℂ] _ ↦ T y) (congrArg Subtype.val h₁)
+    have h₂' (y) := congrArg (fun T : HilbertTensorPow H _ →L[ℂ] _ ↦ T y) (congrArg Subtype.val h₂)
+    change (insertGates _ _).val (fillOdd _ _ _ ((moveGates _ _).val (D.movingVacuum k
+      (fun i ↦ (z ∘ evenLabel) i + u) ((R u).val η)))) = (placeAll fun _ ↦ R u).val
+        ((insertGates _ _).val (fillOdd _ _ _ ((moveGates _ _).val (D.movingVacuum k
+          (z ∘ evenLabel) η))))
+    rw [ih]
+    refine Eq.trans ?_ (h₂' _).symm
+    refine congrArg (insertGates _ _).val ?_
+    refine Eq.trans ?_ (placeAll_fillOdd _ _ A.vacuum_norm (D.rotation.vacuum u) _ _).symm
+    refine congrArg (fillOdd _ _ _) ?_
+    exact (h₁' _).symm
+
 end checks
 
+#print axioms sum_hat
+#print axioms MovingVacuumData.movingVacuum_covariant
 end CftAnyons
