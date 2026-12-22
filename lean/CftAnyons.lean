@@ -11,6 +11,8 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.SpinArc
+import CftAnyons.Defs.SpinGate
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
@@ -182,6 +184,7 @@ import CftAnyons.ForMathlib.ExteriorPowerMinors
 import CftAnyons.ForMathlib.ExteriorPowerReorder
 import CftAnyons.ForMathlib.FactorialDecay
 import CftAnyons.ForMathlib.FinRotate
+import CftAnyons.ForMathlib.FinRotatePow
 import CftAnyons.ForMathlib.FinSquareSum
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteMinimizers
@@ -244,6 +247,7 @@ import CftAnyons.ForMathlib.OrthonormalDiagonal
 import CftAnyons.ForMathlib.OrthonormalDiagonalAlgebra
 import CftAnyons.ForMathlib.PeriodicDilation
 import CftAnyons.ForMathlib.PeriodicHomeomorph
+import CftAnyons.ForMathlib.PeriodicSteps
 import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
@@ -294,6 +298,7 @@ import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.NeutralChartBridge
 import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralRingSchedule
+import CftAnyons.Results.Carrier.NeutralRingSpinAction
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.PolarIsometry
@@ -497,6 +502,7 @@ import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.ArcLifts
 import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CircleDilations
+import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CylinderGeometry

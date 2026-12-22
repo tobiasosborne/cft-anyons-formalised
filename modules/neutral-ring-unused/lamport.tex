@@ -22,25 +22,22 @@ The trace norm is \dref{trace-norm} and the exponential \dref{operator-exponenti
 \step{1}{4} For $t\ge0$ the operator $E=\ee^{-tH}\Pi'$ is positive, $E=\Pi'E\Pi'$, and $\Tr E\le\dim\Hom{\funit}{B^{\otimes N}}\,\ee^{-ts^{54}/2}$.
 \pf By $\langle1\rangle1$ and $\langle1\rangle2$ $H$ is self-adjoint and leaves $\orth{V}=\ran\Pi'$ invariant. So $\orth{V}$ has an orthonormal basis $(x_i)$, possibly empty, of eigenvectors of $H$ with real eigenvalues $\mu_i$. By \mref{ring-clock-local.bound} $\mu_i=\ip{x_i}{Hx_i}\ge\tfrac12s^{54}$. $E$ vanishes on $V$, and $Ex_i=\ee^{-t\mu_i}x_i$. So $E$ is positive with $E=\Pi'E\Pi'$, and $\Tr E=\sum_i\ee^{-t\mu_i}\le\dim(\orth{V})\,\ee^{-ts^{54}/2}$, because $t\ge0$.
 
-\step{1}{5} For every operator $A$ on the space of decorated words and every positive $E$ on the ring space with $E=\Pi'E\Pi'$, $\tnorm{JA\adj J+E}=\tnorm A+\Tr E$.
-\pf $\adj J\Pi'=\adj J-\adj JJ\adj J=0$ and $\Pi'J=0$. So with $D=JA\adj J+E$ the mixed terms vanish, and $\adj DD=J\adj AA\adj J+E^2=(J\abs A\adj J+E)^2$ with $\abs A=(\adj AA)^{1/2}$. The operator $J\abs A\adj J+E$ is positive, so it is $(\adj DD)^{1/2}$ by uniqueness of the positive square root. Its trace is $\Tr(\abs A\adj JJ)+\Tr E=\tnorm A+\Tr E$.
+\step{1}{5} For every operator $A$ on the space of decorated words and every positive $E$ on the ring space, $\tnorm{JA\adj J+E}\le\tnorm A+\Tr E$.
+\pf The triangle inequality is \mref{trace-norm.norm}, $\tnorm{JA\adj J}\le\norm J\,\tnorm A\,\norm{\adj J}\le\tnorm A$ is \mref{trace-norm.ideal} with $\adj JJ=\one$ from $\langle1\rangle2$, and $\tnorm E=\Tr E$ is \mref{trace-norm.pos}.
 
 \step{1}{6} \textbf{heat} holds.
 \pf By $\langle1\rangle3$ $\ee^{-tH}=\ee^{-tH}\Pi+\ee^{-tH}\Pi'=J\ee^{-tH_w}\adj J+E$ with $E$ of $\langle1\rangle4$. So $\ee^{-tH}-JT\adj J=J(\ee^{-tH_w}-T)\adj J+E$. Apply $\langle1\rangle5$ with $A=\ee^{-tH_w}-T$, and the bound of $\langle1\rangle4$.
 
-\step{1}{7} For every object $W$ let $h(W)=\sum_{i\in I}\dim\Hom{S_i}W$, where $(S_i)_{i\in I}$ represents the simple objects up to isomorphism. For every object $Y$ there is a real $c\ge1$ with $h(Y\otimes W)\le c\,h(W)$ for every $W$.
-\pf By \dref{unitary-fusion-category} $I$ is finite, the morphism spaces have finite dimension, and $W$ is isomorphic to the direct sum of $h_i(W)=\dim\Hom{S_i}W$ copies of $S_i$, $i\in I$. The functor $Y\otimes-$ is additive, and $h$ is additive on direct sums and invariant under isomorphism. So $h(Y\otimes W)=\sum_ih_i(W)\,h(Y\otimes S_i)\le c\,h(W)$ with $c=1+\sum_ih(Y\otimes S_i)$. For $W=0$ both sides are $0$.
+\step{1}{7} For every object $Y$ there is a real $c\ge1$ with $\dim\Hom{\funit}{(Y^{\otimes m})^{\otimes N}}\le c^{mN+1}$ for all $m,N\in\NN$.
+\pf The powers are those of \dref{tensor-power}. By \dref{block-power-iso} $(Y^{\otimes m})^{\otimes N}\cong Y^{\otimes Nm}$, so the two morphism spaces have the same dimension. Take $c=\max(c',1)$ with $c'$ from \mref{ring-dimension-bound.bound} for the objects $\funit$ and $Y$.
 
-\step{1}{8} With $c$ of $\langle1\rangle7$ for $Y$, $\dim\Hom{\funit}{(Y^{\otimes m})^{\otimes N}}\le c^{mN}$ for all $m,N\in\NN$.
-\pf The powers are those of \dref{tensor-power}. First, $h(Y^{\otimes m}\otimes W)\le c^mh(W)$ for every $W$, by induction on $m$. For $m=0$ use $\funit\otimes W\cong W$. For the step, $(Y\otimes Y^{\otimes m})\otimes W\cong Y\otimes(Y^{\otimes m}\otimes W)$, and $\langle1\rangle7$ gives one more factor $c$. Second, $h((Y^{\otimes m})^{\otimes N})\le c^{mN}$, by induction on $N$. For $N=0$ the object is $\funit$, which is simple, so $h(\funit)=1$. The step is the first claim with $W=(Y^{\otimes m})^{\otimes N}$. Finally $\funit$ is isomorphic to one of the $S_i$, so $\dim\Hom{\funit}W\le h(W)$.
-
-\step{1}{9} \textbf{tail} holds.
-\pf Let $c\ge1$ be as in $\langle1\rangle8$, $L'=\max(L,0)$ and $a=L'\log c\ge0$. Since $N_k\to\infty$, only $k$ with $N_k\ge\max(1,2(a+1)/t)$ matter. For such $k$ and $N=N_k$, $1+\log N\le N$, so $m_k\le L'N$ and $c^{m_kN}\le\ee^{aN^2}$. Also $N^{108}\ge N^3$. By $\langle1\rangle8$ the nonnegative number in question is at most
+\step{1}{8} \textbf{tail} holds.
+\pf Let $c\ge1$ be as in $\langle1\rangle7$, $L'=\max(L,0)$ and $a=(L'+1)\log c\ge0$. Since $N_k\to\infty$, only $k$ with $N_k\ge\max(1,2(a+1)/t)$ matter. For such $k$ and $N=N_k$, $1+\log N\le N$, so $m_k\le L'N$ and $m_kN+1\le(L'+1)N^2$, hence $c^{m_kN+1}\le\ee^{aN^2}$. Also $N^{108}\ge N^3$. By $\langle1\rangle7$ the nonnegative number in question is at most
 \[ \ee^{aN^2-tN^3/2}=\ee^{-N^2(tN/2-a)}\le\ee^{-N^2}\le\ee^{-N} , \]
 which tends to $0$ as $k\to\infty$.
 
-\qedstep{1} \pf $\langle1\rangle6$ and $\langle1\rangle9$.
+\qedstep{1} \pf $\langle1\rangle6$ and $\langle1\rangle8$.
 \end{proof}
 \begin{remark}
-In \textbf{heat} the two parts of the difference live on orthogonal subspaces, so their trace norms add, and no general property of the trace norm is used. That $C$ and $X$ commute with the $P_j$ is not needed either: $H$ is self-adjoint and leaves the range of $J$ invariant.
+That $C$ and $X$ commute with the $P_j$ is not needed: $H$ is self-adjoint and leaves the range of $J$ invariant.
 \end{remark}

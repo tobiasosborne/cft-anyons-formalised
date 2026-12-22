@@ -1,0 +1,106 @@
+id = "group-code"
+title = "The group code map of the neutral ring"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "825b8e5d82265174cfeedda4acdd11b2846f95293ddef3c1b1d2b2b20a618ec3"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.GroupCode"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
+reviewer = ""
+notes = '''L41 §3, first paragraph: the spin words with a mark register per group, embedded in the neutral ring. The third output is the form in which the comparison of the clock tranche is written (neutral-ring-idle.groups); lattice-vector-tower identifies the two after regrouping (ruling of the advisor, 2026-12-22).'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "module"
+name = "reassociate"
+ref = "neutral-ring-schedule.reassociate"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] [DaggerMonoidal C] (Y : C) (m N : ℕ) :
+    (blockPowerIso Y m N).IsUnitary'''
+
+[[input]]
+kind = "definition"
+ref = "group-code-map"
+
+[[input]]
+kind = "definition"
+ref = "group-mark-wave"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[output]]
+name = "apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n d : ℕ} [NeZero n] {Λ : Type*} [Fintype Λ]
+    (g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)) (χ : (ZMod n → Λ) → ℂ) (w : ZMod n → Fin d) :
+    groupCode g χ (spinWordBasis n d w) = (∑ l : ZMod n → Λ, χ l • (unitWord g n (fun i ↦
+      (w (ZMod.finEquiv n i), l (ZMod.finEquiv n i))) ≫ (blockPowerIso Y t n).hom) :
+        𝟙_ C ⟶ tensorPow Y (n * t))'''
+statement = '''For copies $g_{(x,\lambda)}\colon\funit\to Y^{\otimes t}$, a function $\chi$ on the register configurations and a spin word $w$ of $n$ letters, $\GCode{g}{\chi}w$ is the sum over the configurations $l$ of $\chi(l)$ times the regrouped word of $g_{(w_p,l_p)}$, $p=0,\dots,n-1$.'''
+lean = "CategoryTheory.Center.groupCode_apply"
+
+[[output]]
+name = "isometry"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n d : ℕ} [NeZero n] {Λ : Type*} [Fintype Λ]
+    {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
+    {χ : (ZMod n → Λ) → ℂ} (hχ : ∑ l, ‖χ l‖ ^ 2 = 1) :
+    (groupCode g χ).adjoint ∘L groupCode g χ = 1'''
+statement = '''If $g$ is a family of orthonormal copies of the unit (\dref{unit-copies}) and $\sum_l\abs{\chi(l)}^2=1$, then $\GCode{g}{\chi}$ is an isometry.'''
+lean = "CategoryTheory.Center.groupCode_isometry"
+
+[[output]]
+name = "wave"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n R d : ℕ} [NeZero n] (g : Fin d × Option (Fin R) → (𝟙_ C ⟶ tensorPow Y t))
+    (w : ZMod n → Fin d) :
+    groupCode g (markWave n R) (spinWordBasis n d w) =
+      ((((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) : ℂ) • ∑ a : Fin n, ∑ i : Fin R,
+        (unitWord g n (fun l ↦ (w (ZMod.finEquiv n l), if l = a then some i else none)) ≫
+          (blockPowerIso Y t n).hom) : 𝟙_ C ⟶ tensorPow Y (n * t))'''
+statement = '''For the uniform mark wave, $\GCode{g}{\MWave{n}{R}}w=(nR)^{-1/2}\sum_{a<n}\sum_{i<R}$ of the regrouped word in which group $a$ carries the mark $i$ and the other groups carry none.'''
+lean = "CategoryTheory.Center.groupCode_markWave"

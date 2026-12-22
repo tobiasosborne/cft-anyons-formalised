@@ -174,3 +174,137 @@ statement = '''For an object $D$ of the unitary centre and a morphism $i\colon 1
 lean = "CategoryTheory.Center.vacancyPow"
 lean_status = "project"
 uses = ["unitary-centre", "tensor-power", "one"]
+
+# L41 §3, the step of the lattice tower. Design modules/refinement-step/proposal.md, review
+# audits/2026-12-22-refinement-step.md, ruled by the advisor on 2026-12-22.
+
+[[definition]]
+id = "neutral-ring"
+term = "neutral ring space"
+statement = '''The ring Hilbert space $\Kz{\funit}{M}$ of \dref{ring-hilbert-space} for the unit puncture \dref{unit-puncture}.'''
+notes = '''The space $\Hom{\funit}{Y^{\otimes M}}$ on which the lattice Hamiltonians act. The type of the operators in the range of \dref{neutral-projection}.'''
+lean = "CategoryTheory.Center.NeutralRing"
+lean_status = "todo"
+lean_form = '''abbrev NeutralRing (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) : Type v :=
+  RingSpace (Puncture.unit (C := C)).obj.obj Puncture.unit.dual Y M'''
+uses = ["ring-hilbert-space", "unit-puncture"]
+
+[[definition]]
+id = "ring-postcomposition"
+term = "postcomposition on ring spaces"
+statement = '''For a morphism $F\colon Y^{\otimes N}\to Y^{\otimes M}$ and an object $z$ of the centre with a solution of the conjugate equations, the bounded linear map $\Kz{z}{N}\to\Kz{z}{M}$, $f\mapsto Ff$.'''
+notes = '''Between ring spaces of different size, unlike the operators of \dref{natural-family}. Used for the insertion $v$ of the vacancies.'''
+lean = "CategoryTheory.Center.ringPostcomp"
+lean_status = "todo"
+lean_form = '''def ringPostcomp {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (a' : C) [ExactPairing z.1 a'] {Y : C} {N M : ℕ}
+    (F : tensorPow Y N ⟶ tensorPow Y M) : RingSpace z a' Y N →L[ℂ] RingSpace z a' Y M :=
+  LinearMap.toContinuousLinearMap (E := RingSpace z a' Y N) (F' := RingSpace z a' Y M)
+    (Linear.rightComp ℂ z.1 F)'''
+uses = ["ring-hilbert-space", "tensor-power"]
+
+[[definition]]
+id = "stage-algebra"
+term = "stage algebra"
+statement = '''The C*-algebra $\StAlg{M}$ is the algebra $\NatFam{M}$ of natural families \dref{natural-family-algebra} under a name of its own.'''
+notes = '''Irreducible in Lean, with the CStarAlgebra instance of natural-family-algebra, because the tower structures are too slow on the algebra itself (finding B3 of audits/2026-12-22.md; ruling of the advisor, 2026-12-22). Every rule crosses through \dref{stage-algebra-equivalence}.'''
+lean = "CategoryTheory.Center.StageAlgebra"
+lean_status = "todo"
+lean_form = '''@[irreducible] def StageAlgebra (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) : Type _ := naturalFamilyAlgebra C Y M'''
+uses = ["natural-family-algebra"]
+
+[[definition]]
+id = "stage-algebra-equivalence"
+term = "isomorphism of the stage algebra with the natural families"
+statement = '''The star isomorphism $\StAlg{M}\to\NatFam{M}$ given by the identity.'''
+notes = '''Irreducible in Lean.'''
+lean = "CategoryTheory.Center.stageEquiv"
+lean_status = "todo"
+lean_form = '''unseal StageAlgebra in
+@[irreducible] def stageEquiv {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) : StageAlgebra C Y M ≃⋆ₐ[ℂ] naturalFamilyAlgebra C Y M :=
+  StarAlgEquiv.refl ℂ _'''
+uses = ["stage-algebra", "natural-family-algebra"]
+
+[[definition]]
+id = "stage-projection"
+term = "stage projection"
+statement = '''The star homomorphism from $\StAlg{M}$ to the bounded operators on the neutral ring space \dref{neutral-ring}: the isomorphism of \dref{stage-algebra-equivalence} followed by $\nproj{M}$.'''
+notes = '''The map $\pi_k$ of the observable tower. Irreducible in Lean.'''
+lean = "CategoryTheory.Center.stageProjection"
+lean_status = "todo"
+lean_form = '''@[irreducible] def stageProjection {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) : StageAlgebra C Y M →⋆ₐ[ℂ] (NeutralRing C Y M →L[ℂ] NeutralRing C Y M) :=
+  (neutralProjection Y M).comp (StarAlgHom.ofClass (stageEquiv Y M))'''
+uses = ["stage-algebra-equivalence", "neutral-projection", "neutral-ring"]
+
+[[definition]]
+id = "stage-arc-subalgebra"
+term = "arc subalgebra of the stage algebra"
+statement = '''For a run $I$ of cells the star subalgebra of $\StAlg{M}$ that corresponds to $\ArcAlg{M}{I}$ \dref{arc-subalgebra} under the isomorphism of \dref{stage-algebra-equivalence}.'''
+lean = "CategoryTheory.Center.stageArc"
+lean_status = "todo"
+lean_form = '''def stageArc {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} [NeZero M]
+    (h : m + n = M) (j : ZMod M) : StarSubalgebra ℂ (StageAlgebra C Y M) :=
+  (arcSubalgebra Y Y' h j).comap (StarAlgHom.ofClass (stageEquiv Y M))'''
+uses = ["stage-algebra-equivalence", "arc-subalgebra"]
+
+[[definition]]
+id = "group-mark-wave"
+term = "uniform mark wave"
+statement = '''The function $\MWave{n}{R}$ on the configurations $l\colon\Zmod n\to\{\varnothing,0,\dots,R-1\}$ with the value $(nR)^{-1/2}$ if exactly one $l_p$ is a mark, that is $l_p\ne\varnothing$, and $0$ otherwise.'''
+notes = '''L41 §§2-3: one idle mark in uniform superposition over the $N=nR$ blocks, read by groups of $R$ blocks. A unit vector for $R>0$ (mark-wave.norm).'''
+lean = "CftAnyons.markWave"
+lean_status = "todo"
+lean_form = '''def _root_.CftAnyons.markWave (n R : ℕ) [NeZero n] (l : ZMod n → Option (Fin R)) : ℂ :=
+  if (Finset.univ.filter fun p ↦ (l p).isSome).card = 1 then
+    (((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) : ℂ) else 0'''
+uses = []
+
+[[definition]]
+id = "group-code-map"
+term = "group code map"
+statement = '''Let $g_{(x,\lambda)}\colon\funit\to Y^{\otimes t}$ be a family indexed by a letter $x<d$ and an element $\lambda$ of a finite set, and $\chi$ a function on the configurations $l$ of such elements on $\Zmod n$. The linear map $\GCode{g}{\chi}$ from the spin word space of $n$ letters \dref{spin-word-space} to the neutral ring space of $nt$ sites sends the basis word $w$ to $\sum_l\chi(l)$ times the word \dref{unit-word} of $g_{(w_0,l_0)},\dots,g_{(w_{n-1},l_{n-1})}$, regrouped to $nt$ sites by \dref{block-power-iso}.'''
+notes = '''L41 §3, first paragraph: the group code $S_k\otimes L_R$ in every group. More general than idle-comparison, which is the case of the idle letters and the uniform mark after regrouping. The basis word is read through ZMod.finEquiv.'''
+lean = "CategoryTheory.Center.groupCode"
+lean_status = "todo"
+lean_form = '''def groupCode {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n d : ℕ} [NeZero n] {Λ : Type*} [Fintype Λ]
+    (g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)) (χ : (ZMod n → Λ) → ℂ) :
+    SpinWords n d →L[ℂ] NeutralRing C Y (n * t) :=
+  LinearMap.toContinuousLinearMap (F' := NeutralRing C Y (n * t))
+    ((EuclideanSpace.basisFun (ZMod n → Fin d) ℂ).toBasis.constr ℂ fun w ↦
+      (∑ l : ZMod n → Λ, χ l • (unitWord g n (fun i ↦
+        (w (ZMod.finEquiv n i), l (ZMod.finEquiv n i))) ≫ (blockPowerIso Y t n).hom :
+          𝟙_ C ⟶ tensorPow Y (n * t)) : NeutralRing C Y (n * t)))'''
+uses = ["neutral-ring", "spin-word-space", "unit-word", "block-power-iso"]
+
+[[definition]]
+id = "arc-unitary-layers"
+term = "layers of arc unitaries"
+statement = '''On a ring of $m$ groups of $s$ sites, a list of layers, each a list of triples of a first group, a number $r$ of groups and a natural family, consists of layers of arc unitaries with depth and width bounds if there are at most $\mathrm{depth}$ layers, the runs of a layer are pairwise disjoint on the ring of groups, and each family is a unitary in the arc subalgebra of the $sr$ sites from the first site of its first group, with $r\le\mathrm{width}$ and $sr\le M$.'''
+notes = '''The hypotheses that angular-collars.support places on its layers, clause by clause and in that order. An entry of its own because the lift of a circuit and refinement-step state them again (ruling of the advisor, 2026-12-22).'''
+lean = "CategoryTheory.Center.ArcUnitaryLayers"
+lean_status = "todo"
+lean_form = '''def ArcUnitaryLayers {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (m s : ℕ) {M : ℕ} [NeZero m]
+    [NeZero M] (depth width : ℕ)
+    (layers : List (List (ZMod m × ℕ × naturalFamilyAlgebra C Y M))) : Prop :=
+  layers.length ≤ depth ∧
+  (∀ E ∈ layers, E.Pairwise (fun g g' ↦
+    Disjoint (cyclicArc m g.2.1 g.1) (cyclicArc m g'.2.1 g'.1))) ∧
+  ∀ E ∈ layers, ∀ g ∈ E, g.2.1 ≤ width ∧ g.2.2 ∈ unitary (naturalFamilyAlgebra C Y M) ∧
+    ∃ h : s * g.2.1 + (M - s * g.2.1) = M,
+      g.2.2 ∈ arcSubalgebra Y Y' h ((s * g.1.val : ℕ) : ZMod M)'''
+uses = ["cyclic-arc", "natural-family-algebra", "arc-subalgebra", "unitary"]
