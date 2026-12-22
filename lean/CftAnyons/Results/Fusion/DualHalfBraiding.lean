@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.UnitaryCentre
 public import CftAnyons.Defs.Dagger.Dual
 public import CftAnyons.Defs.FusionCategory
+public import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
 public import CftAnyons.Results.Fusion.SphericalTrace
 public import CftAnyons.Results.Fusion.StandardDuals
 
@@ -42,35 +43,6 @@ open MonoidalCategory ExactPairing
 open scoped DaggerCategory
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
-
-private theorem inv_natural {E X Y : C} (e : HalfBraiding E) (f : X ⟶ Y) :
-    (f ▷ E) ≫ (e.β Y).inv = (e.β X).inv ≫ E ◁ f := by
-  rw [← cancel_epi (e.β X).hom, ← cancel_mono (e.β Y).hom]
-  simp [← e.naturality_assoc]
-
-private theorem inv_tensor {E : C} (e : HalfBraiding E) (X Y : C) :
-    (e.β (X ⊗ Y)).inv =
-      𝟙 _ ⊗≫ X ◁ (e.β Y).inv ⊗≫ (e.β X).inv ▷ Y ⊗≫ 𝟙 _ := by
-  rw [← cancel_mono (e.β (X ⊗ Y)).hom, Iso.inv_hom_id, e.monoidal]
-  simp [monoidalComp, ← comp_whiskerRight_assoc, ← whiskerLeft_comp_assoc]
-
-private theorem hom_unit {E : C} (e : HalfBraiding E) :
-    (e.β (𝟙_ C)).hom = (ρ_ E).hom ≫ (λ_ E).inv := by
-  let f := (e.β (𝟙_ C)).hom
-  have h := e.naturality (λ_ (𝟙_ C)).hom
-  rw [e.monoidal] at h
-  have hh : f = f ⊗≫ f := by
-    calc
-      f = 𝟙 _ ⊗≫ (E ◁ (λ_ (𝟙_ C)).hom ≫ (e.β (𝟙_ C)).hom) := by
-        dsimp [f]
-        monoidal
-      _ = _ := by rw [h]; dsimp [f]; monoidal
-  rw [← cancel_epi ((e.β (𝟙_ C)).hom ≫ (λ_ E).hom ≫ (ρ_ E).inv)]
-  change (f ≫ (λ_ E).hom ≫ (ρ_ E).inv) ≫ f = _
-  calc
-    _ = f ⊗≫ f := by monoidal
-    _ = f := hh.symm
-    _ = _ := by dsimp [f]; monoidal
 
 private def dualHom {E E' : C} [ExactPairing E E'] (e : HalfBraiding E) (X : C) :
     E' ⊗ X ⟶ X ⊗ E' :=
@@ -118,7 +90,7 @@ private theorem dualHom_natural {E E' X Y : C} [ExactPairing E E']
       monoidal
     _ = 𝟙 (E' ⊗ X) ⊗≫ (E' ⊗ X) ◁ η_ E E' ⊗≫ E' ◁ (e.β X).inv ▷ E' ⊗≫
           ((E' ⊗ E) ◁ (f ▷ E') ≫ ε_ E E' ▷ (Y ⊗ E')) ⊗≫ 𝟙 (Y ⊗ E') := by
-      rw [inv_natural]
+      rw [β_inv_naturality]
       monoidal
     _ = _ := by
       rw [whisker_exchange]
@@ -130,7 +102,7 @@ private theorem dualHom_tensor {E E' : C} [ExactPairing E E'] (e : HalfBraiding 
       𝟙 _ ⊗≫ dualHom (E' := E') e X ▷ Y ⊗≫ X ◁ dualHom (E' := E') e Y ⊗≫ 𝟙 _ := by
   apply (tensorLeftHomEquiv (X ⊗ Y) E E' ((X ⊗ Y) ⊗ E')).injective
   have h := dualHom_cup (E' := E') e (X ⊗ Y)
-  rw [inv_tensor] at h
+  rw [β_inv_tensor] at h
   refine Eq.trans ?_ (Eq.trans h ?_)
   · dsimp [tensorLeftHomEquiv]
     monoidal
@@ -156,7 +128,7 @@ private theorem inv_eq_cross_dual {E X X' : C} [ExactPairing X' X]
       𝟙 _ ⊗≫ (X ⊗ E) ◁ η_ X' X ⊗≫ X ◁ (e.β X').hom ▷ X ⊗≫
         ε_ X' X ▷ (E ⊗ X) ⊗≫ 𝟙 _ := by
   have h := e.naturality (η_ X' X)
-  rw [e.monoidal, hom_unit] at h
+  rw [e.monoidal, β_tensorUnit_hom] at h
   have hc : 𝟙 E ⊗≫ E ◁ η_ X' X ⊗≫ (e.β X').hom ▷ X ⊗≫ 𝟙 (X' ⊗ (E ⊗ X)) =
       𝟙 E ⊗≫ η_ X' X ▷ E ⊗≫ X' ◁ (e.β X).inv := by
     symm
