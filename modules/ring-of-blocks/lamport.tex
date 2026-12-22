@@ -1,0 +1,163 @@
+\modulehead{ring-of-blocks}{The ring of blocks is the ring of sites}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}).
+
+\textbf{unitary.} Let $z$ be an object of the centre with a standard solution of its underlying object. Postcomposition with the regrouping $g_{m,N}$ (\dref{block-power-iso}) is a unitary from the ring space of $N$ cells $Y^{\otimes m}$ to that of $Nm$ cells $Y$ (\dref{ring-hilbert-space}).
+
+\textbf{rotation.} Let $z$ be an object of the centre with unitary half-braiding and $Y$ an object with a standard solution. Give $B=Y^{\otimes m}$ the nested solution (\dref{tensor-power-pairing}), let $U_B$ be the rotation of the ring of $N$ cells $B$, $U$ that of the ring of $Nm$ cells $Y$ (\dref{ring-rotation}) and $g=g_{m,N}$ the regrouping $B^{\otimes N}\to Y^{\otimes Nm}$ (\dref{block-power-iso}). For every $f\colon F(z)\to B^{\otimes N}$, $g\,(U_Bf)=U^m(gf)$.
+
+\textbf{arc.} In the same situation let $a+b=N$, $j\in\ZZ$ and $T\in\End{B^{\otimes a}}$. Then $g_{m,N}\,(T_{[j]}f)=(g_{m,a}\,T\,g_{m,a}^{-1})_{[jm]}\,(g_{m,N}f)$: the arc operator (\dref{arc-operator}) of $T$ on the $a$ blocks from block $j$ is the arc operator of the regrouped $T$ on the $am$ sites from site $jm$.
+
+\textbf{gate.} In the same situation let $Nm\ge1$. For $T\in\End{B^{\otimes a}}$ and $j\in\ZZ$ there is a natural family $S$ in the arc subalgebra (\dref{arc-subalgebra}) of the $am$ sites from $jm$ on the ring of $Nm$ sites $Y$ that acts at every puncture $p$ (\dref{standard-puncture}) as $T$ on the $a$ blocks from $j$: $S_p(g_{m,N}f)=g_{m,N}(T_{[j]}f)$ for every $f\colon F(p)\to B^{\otimes N}$.
+
+\textbf{arcs.} For $0<a<N$, $m\ge1$ and $j\in\ZZ$ the open arc of the circle (\dref{cell-arc}) of the $am$ cells from $jm$ on the ring of $Nm$ cells is that of the $a$ cells from $j$ on the ring of $N$ cells.
+
+\textbf{cells.} For $N,m\ge1$, $a\in\NN$ and $j\in\ZZ$ the site $i\in\{0,\dots,Nm-1\}$ lies on the cyclic arc (\dref{cyclic-arc}) of $am$ sites from $jm$ if and only if its block $\lfloor i/m\rfloor$ lies on the cyclic arc of $a$ blocks from $j$ on the ring of $N$ blocks.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. Let $A_n=Y^{\otimes n}$ and $B=A_m$
+(\dref{tensor-power}), with the solution of $B$ given by \dref{tensor-power-pairing} and
+the dual of \dref{dual-power}. Let $r_{i,j}\colon A_i\otimes A_j\to A_{i+j}$ and
+$r^B_{i,j}\colon B^{\otimes i}\otimes B^{\otimes j}\to B^{\otimes(i+j)}$ be the regroupings of
+\dref{tensor-power-iso} for $Y$ and for $B$, and $g_N=g_{m,N}$. The associator is
+$\alpha\colon(X\otimes V)\otimes W\to X\otimes(V\otimes W)$, the unitors are $\lambda$ and
+$\rho$, and $L_X$ is the bend of $X$ (\dref{bend-map}). Equal exponents, such as $(i+j)m$
+and $im+jm$, are identified.
+
+\step{1}{1} \textbf{unitary} holds.
+\pf By \mref{neutral-ring-schedule.reassociate}, which applies by \dref{dagger-monoidal},
+$\adj{g_N}g_N=\one$ and $g_N\adj{g_N}=\one$. So $f\mapsto g_Nf$ is a linear bijection with
+inverse $h\mapsto\adj{g_N}h$. In the inner product of \dref{ring-hilbert-space} only
+$\adj{(g_Nf)}(g_Nf')=\adj f\adj{g_N}g_Nf'=\adj ff'$ enters, so it is isometric. No condition
+on the half-braiding is used.
+
+\step{1}{2} For $i,j,l\in\NN$:
+$r_{i+j,l}(r_{i,j}\otimes\one)=r_{i,j+l}(\one\otimes r_{j,l})\,\alpha$, and
+$r_{i,0}=\rho_{A_i}$.
+\pf Induction on $i$ with the recursion $r_{0,n}=\lambda$,
+$r_{i+1,n}=(\one_Y\otimes r_{i,n})\alpha$ of \dref{tensor-power-iso}. For $i=0$,
+$r_{j,l}(\lambda_{A_j}\otimes\one)=r_{j,l}\lambda_{A_j\otimes A_l}\alpha
+=\lambda_{A_{j+l}}(\one\otimes r_{j,l})\alpha$, and $r_{0,0}=\lambda_{\funit}=\rho_{\funit}$.
+In the step, naturality of $\alpha$ and the pentagon for $Y,A_i,A_j,A_l$ reduce the first
+equation to $\one_Y$ tensored with the equation at $i$, and
+$r_{i+1,0}=(\one_Y\otimes\rho_{A_i})\alpha=\rho_{A_{i+1}}$ by coherence.
+
+\step{1}{3} For $i,j\in\NN$: $g_{i+j}\,r^B_{i,j}=r_{im,jm}(g_i\otimes g_j)$ as morphisms
+$B^{\otimes i}\otimes B^{\otimes j}\to A_{(i+j)m}$.
+\pf Induction on $i$. For $i=0$, $g_0=\one_{\funit}$ by \dref{block-power-iso} and both
+regroupings are left unitors, so the claim is $g_j\lambda=\lambda(\one\otimes g_j)$,
+naturality. For the step use $g_{k+1}=r_{m,km}(\one_B\otimes g_k)$ of
+\dref{block-power-iso} for $k=i+j$ and for $k=i$. By induction, naturality of $\alpha$ and
+$\langle1\rangle2$,
+\begin{align*}
+  g_{i+1+j}\,r^B_{i+1,j}
+  &=r_{m,(i+j)m}\bigl(\one_B\otimes g_{i+j}r^B_{i,j}\bigr)\alpha
+   =r_{m,im+jm}(\one_B\otimes r_{im,jm})\,\alpha\,\bigl((\one_B\otimes g_i)\otimes g_j\bigr)\\
+  &=r_{m+im,jm}(r_{m,im}\otimes\one)\bigl((\one_B\otimes g_i)\otimes g_j\bigr)
+   =r_{(i+1)m,jm}(g_{i+1}\otimes g_j).
+\end{align*}
+
+\step{1}{4} For $K\in\NN$ let
+$s_K=r^B_{K,1}(\one\otimes\rho_B^{-1})\colon B^{\otimes K}\otimes B\to B^{\otimes(K+1)}$.
+Then $g_{K+1}s_K=r_{Km,m}(g_K\otimes\one_B)$.
+\pf By $\langle1\rangle3$ $g_{K+1}s_K=r_{Km,m}(g_K\otimes g_1\rho_B^{-1})$. By
+\dref{block-power-iso} $g_1=r_{m,0}(\one_B\otimes g_0)=r_{m,0}$, which is $\rho_B$ by
+$\langle1\rangle2$.
+
+\step{1}{5} For $N\ge1$ and $f\in\Kz{z}{N}$ of the ring of cells $B$:
+$U^{-m}(g_Nf)=g_N\,(U_B^{-1}f)$.
+\pf Let $N=K+1$. By \dref{ring-rotation} for the site $B$, $U_B^{-1}f=s_KL_Bf$. By
+\mref{nested-block-bend.power} for $m+Km=Nm$, whose block solution is the one of $B$,
+$U^{-m}(g_Nf)=r_{Km,m}L_B(r_{m,Km}^{-1}g_Nf)$, and
+$r_{m,Km}^{-1}g_N=\one_B\otimes g_K$ by \dref{block-power-iso}. In \dref{bend-map} a
+morphism on the remainder is applied last, by interchange, so
+$L_B((\one_B\otimes g_K)f)=(g_K\otimes\one_B)L_Bf$. Now use $\langle1\rangle4$. For $m=0$
+the same formulas hold with $B=\funit$ and $U$ the identity of a ring without sites.
+
+\step{1}{6} \textbf{rotation} holds, and $g_N\,(U_B^jf)=U^{jm}(g_Nf)$ for every $j\in\ZZ$.
+\pf For $N=0$ both $U_B$ and $U$ are identities by \dref{ring-rotation}. For $N\ge1$ apply
+$\langle1\rangle5$ to $U_Bf$ and then apply $U^m$. This gives \textbf{rotation}. Iteration of
+\textbf{rotation} gives the claim for $j\ge0$, and iteration of $\langle1\rangle5$ gives it
+for $j<0$.
+
+\step{1}{7} \textbf{arc} holds.
+\pf Let $E=g_aTg_a^{-1}\in\End{A_{am}}$. By $\langle1\rangle3$
+$g_Nr^B_{a,b}=r_{am,bm}(g_a\otimes g_b)$, so
+\[
+  g_N\,r^B_{a,b}(T\otimes\one)(r^B_{a,b})^{-1}
+  =r_{am,bm}(E\otimes\one)\,r_{am,bm}^{-1}\,g_N .
+\]
+By \dref{arc-operator} $T_{[j]}$ is $U_B^j$ after postcomposition with
+$r^B_{a,b}(T\otimes\one)(r^B_{a,b})^{-1}$ after $U_B^{-j}$, and $E_{[jm]}$ is the same with
+$r$, $E$ and $U^{jm}$. Two uses of $\langle1\rangle6$, for $j$ and $-j$, give
+$g_N(T_{[j]}f)=E_{[jm]}(g_Nf)$. Here $j\in\ZZ$ is arbitrary, and $a$, $b$, $m$ may be $0$.
+
+\step{1}{8} Let $M\ge1$, $k+l=M$, $E\in\End{A_k}$ and $i\in\ZZ$. For punctures $p,q$ let
+$\varphi\colon p\to q$ be a morphism of the unitary centre and
+$f\colon F(q)\to A_M$. Then $E_{[i]}(f\,F(\varphi))=(E_{[i]}f)\,F(\varphi)$, with the arc
+operator at $p$ on the left and at $q$ on the right.
+\pf By associativity precomposition with $F(\varphi)$ commutes with every postcomposition.
+By \dref{arc-operator} it suffices that it commutes with $U^{-1}$, hence with all powers of
+$U$. By \dref{ring-rotation} $U^{-1}$ is the bend of $Y$ followed by a postcomposition. In
+\dref{bend-map} let $h\colon Y'\otimes F(q)\to A_{M-1}$ be the left bend of $f$. The left
+bend of $fF(\varphi)$ is $h(\one_{Y'}\otimes F(\varphi))$. Since $\varphi$ is a morphism of
+the centre, $(\one_{Y'}\otimes F(\varphi))e_{p,Y'}=e_{q,Y'}(F(\varphi)\otimes\one_{Y'})$ for
+the half-braidings $e_p,e_q$. So
+$L_Y(fF(\varphi))=(he_{q,Y'}\otimes\one)(F(\varphi)\otimes\one\otimes\one)
+(\one\otimes R_Y)=(L_Yf)F(\varphi)$ by interchange.
+
+\step{1}{9} In the situation of $\langle1\rangle8$ there is $c\ge0$ with
+$\norm{E_{[i]}}\le c$ on the ring space of every puncture $p$.
+\pf Let $H=\adj EE$. The algebra $\End{A_k}$ is finite-dimensional
+(\dref{unitary-fusion-category}), so there is a polynomial $\pi\ne0$ with $\pi(H)=0$. It
+does not depend on $p$. Let $c$ be the square root of the largest absolute value of a root
+of $\pi$, or $0$ if there is no root. At $p$ the map $E'\mapsto E'_{[i]}$ is linear,
+multiplicative and unital (\dref{arc-operator}), and $(\adj E)_{[i]}$ is the adjoint of
+$E_{[i]}$ by \mref{ring-locality.adjoint}. So $P=H_{[i]}=\adj{(E_{[i]})}E_{[i]}$ is positive
+and $\pi(P)=0$. If the ring space is $0$, the norm is $0$. Otherwise it is
+finite-dimensional, and $\norm{E_{[i]}}^2=\norm P$ is an eigenvalue of $P$. For an
+eigenvector $v$ with $Pv=\mu v$, $0=\pi(P)v=\pi(\mu)v$, so $\mu$ is a root of $\pi$ and
+$\norm{E_{[i]}}^2\le c^2$.
+
+\step{1}{10} In the situation of $\langle1\rangle8$ there is $S\in\NatFam{M}$ in the arc
+subalgebra of the $k$ sites from $i$ with $S_p=E_{[i]}$ for every puncture $p$.
+\pf By $\langle1\rangle9$ the operators $E_{[i]}$ on the summands of \dref{puncture-sum} are
+uniformly bounded, so $(f_p)_p\mapsto(E_{[i]}f_p)_p$ is a bounded operator $S$ on the Hilbert
+sum. Its blocks (\dref{puncture-block}) are $S_{pq}=0$ for $p\ne q$ and $S_{pp}=E_{[i]}$. By
+$\langle1\rangle8$ it is a natural family (\dref{natural-family}), so $S\in\NatFam{M}$ by the
+rule of \dref{natural-family-algebra}. Let $i'\in\{0,\dots,M-1\}$ represent $i$ modulo $M$.
+Repeated use of \mref{ring-locality.periodic} at each puncture (\dref{standard-puncture})
+gives $E_{[i]}=E_{[i']}$. So $S$ is in the arc subalgebra by \dref{arc-subalgebra}, also
+when the run passes the seam.
+
+\step{1}{11} \textbf{gate} holds.
+\pf Apply $\langle1\rangle10$ with $M=Nm\ge1$, $k=am$, $l=bm$, $i=jm$ and
+$E=g_aTg_a^{-1}$. At a puncture $p$ the operator $E_{[jm]}$ satisfies
+$S_p(g_Nf)=E_{[jm]}(g_Nf)=g_N(T_{[j]}f)$ by $\langle1\rangle7$, since the half-braiding of
+$p$ is unitary (\dref{standard-puncture}).
+
+\step{1}{12} \textbf{arcs} holds.
+\pf Let $j_0\in\{0,\dots,N-1\}$ represent $j$ modulo $N$. Then $jm-j_0m$ is a multiple of
+$Nm$ and $0\le j_0m<Nm$, so $j_0m$ represents $jm$ modulo $Nm$. By \dref{cell-arc} the arc
+on the ring of $Nm$ cells consists of the points at turns between $j_0m/(Nm)=j_0/N$ and
+$(j_0m+am)/(Nm)=(j_0+a)/N$. These are the bounds of the arc on the ring of $N$ cells.
+
+\step{1}{13} \textbf{cells} holds.
+\pf Let $i=bm+s$ with $0\le s<m$, so that $b=\lfloor i/m\rfloor$. By \dref{cyclic-arc} the
+site $i$ is on the run of sites if and only if $jm+t\equiv i$ modulo $Nm$ for some
+$0\le t<am$. Writing $t=um+v$ with $0\le v<m$, this says $0\le u<a$ and
+$(j+u)m+v\equiv bm+s$ modulo $Nm$. Reduction modulo $m$ gives $v=s$, and then
+$(j+u-b)m$ is a multiple of $Nm$, that is $j+u\equiv b$ modulo $N$. Conversely, if
+$j+u\equiv b$ modulo $N$ with $0\le u<a$, then $t=um+s<am$ satisfies $jm+t\equiv i$. So the
+condition is that $b$ is on the run of $a$ blocks from $j$. For $a=0$ both sides are false,
+and $a>N$ is allowed.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle1$, $\langle1\rangle6$, $\langle1\rangle7$,
+$\langle1\rangle11$, $\langle1\rangle12$ and $\langle1\rangle13$.
+\end{proof}
+\begin{remark}
+The inputs \texttt{standard}, \texttt{source} and \texttt{isometry} are not needed.
+Naturality under morphisms between different punctures is $\langle1\rangle8$, since
+\texttt{source} covers only endomorphisms, and the bound of $\langle1\rangle9$ holds at every
+start without the isometry of the rotation.
+\end{remark}
