@@ -1,0 +1,85 @@
+id = "circle-fragmentation"
+title = "Every circle diffeomorphism is reached from the identity by moves in short arcs that keep short arcs short"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = ["L38"]
+source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.CircleFragmentation"
+prover = ""
+reviewer = ""
+notes = '''The geometry behind formula (3) of L38 §3: linear interpolation of the lift, small increments, a periodic partition of
+unity. The source writes g = g_m⋯g_1. Here the partial products s_k = g_k⋯g_1 are the data, s_0 = 1 and s_m = g, because
+the consumer (extension of a representation from short arcs to all proper arcs) needs both the supports of the moves
+s_{k+1}s_k⁻¹ and the images s_k(I) of short arcs. The bound δ on the arcs depends on g and ε only. `shrink` is the source's
+"take a diffeomorphism carrying its closure into a chart"; it is a case of circle-dilations. No literature truth.'''
+
+[[input]]
+kind = "module"
+ref = "circle-dilations.dilation"
+name = "dilation"
+type = '''{a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v) (hvb : v < b)
+    (hba : b ≤ a + 1) :
+    ∃ (F : ℝ → ℝ → ℝ) (h : Ioc (0 : ℝ) 1 → circleDiffeoGroup),
+      (∀ s t, F s (t + 1) = F s t + 1) ∧
+      ContDiff ℝ ∞ (fun p : ℝ × ℝ ↦ F p.1 p.2) ∧
+      (∀ (s : Ioc (0 : ℝ) 1) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) ∧
+      (∀ s : Ioc (0 : ℝ) 1, StrictMono (F s)) ∧
+      (∀ s, ∀ t ∈ Icc u v, F s t = c + s * (t - c)) ∧
+      (∀ s, ∀ t ∈ Icc b (a + 1), F s t = t) ∧
+      (∀ s : Ioc (0 : ℝ) 1, s.val = 1 → h s = 1) ∧
+      ∀ s : Ioc (0 : ℝ) 1, closure {p | (h s).val p ≠ p} ⊆ circleTurnPoint '' Ioo a b'''
+
+[[input]]
+kind = "module"
+ref = "circle-dilations.map_turn_arc"
+name = "map_turn_arc"
+type = '''(g : OnePoint ℝ ≃ₜ OnePoint ℝ) {f : ℝ → ℝ} (hf : StrictMono f)
+    (hc : Continuous f) (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))
+    {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hfb : f b < f a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).map g = ProperArc.ofTurnIoo (f a) (f b) (hf hab) hfb'''
+
+[[input]]
+kind = "module"
+ref = "arc-lifts.exists_turn_arc"
+name = "exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[output]]
+name = "fragmentation"
+type = '''(g : circleDiffeoGroup) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (m : ℕ) (s : ℕ → circleDiffeoGroup) (δ : ℝ), 0 < δ ∧ s 0 = 1 ∧ s m = g ∧
+      (∀ k < m, ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a < ε ∧
+        closure {p | (s (k + 1) * (s k)⁻¹).val p ≠ p} ⊆
+          (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ))) ∧
+      ∀ k ≤ m, ∀ (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a < δ →
+        ∃ (a' b' : ℝ) (hab' : a' < b') (hb' : b' < a' + 1), b' - a' < ε ∧
+          (ProperArc.ofTurnIoo a b hab hb).map (s k).val = ProperArc.ofTurnIoo a' b' hab' hb''''
+statement = '''Let $g\in\CircDiff$ \dref{circle-diffeo-group} and $\varepsilon>0$. There are $m\in\NN$, elements $s_0,s_1,\dots$ of $\CircDiff$ and $\delta>0$ with $s_0=1$ and $s_m=g$ such that for every $k<m$ the closure of $\{p : s_{k+1}s_k^{-1}p\ne p\}$ lies in an arc $\TurnArc{a}{b}$ \dref{turn-arc} with $b-a<\varepsilon$, and for every $k\le m$ and every arc $\TurnArc{a}{b}$ with $b-a<\delta$ the image $s_k\TurnArc{a}{b}$ \dref{proper-arc-image} is an arc $\TurnArc{a'}{b'}$ with $b'-a'<\varepsilon$.'''
+lean = "CftAnyons.exists_circleDiffeo_fragmentation"
+
+[[output]]
+name = "shrink"
+type = '''(K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (g : circleDiffeoGroup) (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a < ε ∧
+      K.map g.val = ProperArc.ofTurnIoo a b hab hb'''
+statement = '''Let $K$ be a proper arc and $\varepsilon>0$. There is $g\in\CircDiff$ \dref{circle-diffeo-group} such that $gK$ \dref{proper-arc-image} is an arc $\TurnArc{a}{b}$ \dref{turn-arc} with $b-a<\varepsilon$.'''
+lean = "CftAnyons.exists_circleDiffeo_shrink"
