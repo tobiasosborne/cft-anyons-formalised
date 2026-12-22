@@ -1,0 +1,36 @@
+Indices of cuts are taken modulo $n$. Every point of the circle is $\TurnPt{t}$ for some real $t$, the map $t\mapsto\TurnPt{t}$ is continuous, and
+$\TurnPt{t}=\TurnPt{t'}$ exactly when $t-t'$ is an integer, because the Cayley image of $\TurnPt{t}$ is $\ee^{2\pi\ii t}$ \dref{circle-turn-point}. For a
+unitary $V\colon H\to K$ we say that $V$ implements $\pi_J$ if $\pi_J(a)=Va\adj{V}$ for all $a\in A(J)$.
+
+\textbf{Moving one arc into another.} Let $J$ and $L$ be proper arcs. There are $g\in\CircDiff$ and a proper arc $P\supseteq J$ such that the closure of the
+set of points moved by $g$ lies in $P$ and $gJ\subseteq L$. To see this, write $J=\TurnArc{a}{b}$ with $a<b<a+1$ \mref{arc-lifts.exists_turn_arc} and choose
+$c\in[a,a+1)$ with $\TurnPt{c}\in L$. Let $v=\max(b,c)<a+1$ and $\delta=(a+1-v)/3$, and let $P=\TurnArc{a-\delta}{v+\delta}$. This is a proper arc, since
+$(a-\delta+1)-(v+\delta)=\delta>0$, and it contains $J$. The dilations of \mref{circle-dilations.dilation} with centre $c$ and the numbers
+$a-\delta<a\le c\le v<v+\delta$ move points only in a closed subset of $P$, and $h_s$ maps $\TurnPt{t}$ to $\TurnPt{c+s(t-c)}$ for $a\le t\le v$. For $a<t<b$ we have
+$\abs{t-c}<1$, so $h_sJ$ consists of points $\TurnPt{t'}$ with $\abs{t'-c}<s$. As $L$ is open, $h_sJ\subseteq L$ for small $s$. Take $g=h_s$.
+
+\textbf{one\_arc.} Let $T$ implement $\pi_L$, let $J$ be a proper arc, and take $g$ and $P$ for $J$ and $L$. By (D2) \dref{circle-net-local-implementers} the
+unitary $U=U(g)$ lies in $A(P)$. So $Y=\pi_P(U)$ is a unitary on $K$. The arc $gJ$ lies in $P$: a point $p\in J$ with $gp\notin P$ would give $g(gp)=gp$, hence
+$gp=p\in P$. Let $a\in A(J)$ and $b=Ua\adj{U}$. By (D1) $b\in A(gJ)$. Now $gJ$ lies in $L$ and in $P$, and the maps of nested arcs agree
+\dref{locally-normal-family}, so
+\[TUa\adj{U}\adj{T}=\pi_L(b)=\pi_{gJ}(b)=\pi_P(b)=\pi_P(U)\pi_P(a)\adj{\pi_P(U)}=Y\pi_J(a)\adj{Y}.\]
+Hence $V=\adj{Y}TU$ implements $\pi_J$.
+
+The proof uses neither (D3) nor normality. The implementer $U$ need not commute with anything and $\pi$ need not be covariant under a group. All that matters is
+that $U$ lies in the algebra of one proper arc, on which $\pi$ is a homomorphism.
+
+\textbf{One slot.} Let $n\ge2$, let $i$ be a slot and $I$, $I'$ proper arcs with disjoint closures. Then there is a unitary $T\colon H\to\HTensorPow{H}{n}$ with
+$\Place{i}{a}=Ta\adj{T}$ for all $a\in A(I)$. The split \dref{circle-net-spatial-split} for the pair $I',I$, with $\one$ as the element of $A(I')$, gives a unitary
+$S\colon H\to\HTensor{H}{H}$ with $Sa\adj{S}=\one\otimes a$ for $a\in A(I)$. It also shows that $H$ is isometric to $\HTensor{H}{H}$. By induction there is a unitary
+$e_m\colon\HTensorPow{H}{m}\to H$ for every $m\ge1$. We collect the slots other than $i$ and identify their tensor power with $H$. This gives a unitary
+$Q\colon\HTensorPow{H}{n}\to\HTensor{H}{H}$ with
+\[Q(x_0\otimes\dots\otimes x_{n-1})=e_{n-1}\Bigl(\bigotimes_{j\ne i}x_j\Bigr)\otimes x_i,\]
+because both sides have the inner products $\prod_j\ip{x_j}{y_j}$ and the vectors on the right have dense span. On product vectors
+$Q\Place{i}{a}=(\one\otimes a)Q$, so this holds for all bounded $a$. For $a\in A(I)$ it follows that $\Place{i}{a}=\adj{Q}Sa\adj{S}Q$. Take $T=\adj{Q}S$.
+
+\textbf{arcs.} Let $p=x_0+r_0$ and let $q$ be the smaller of $\NextCut{x}{0}-r_1$ and $p+1/4$. By \dref{circle-cuts} $p<q$. The arc $L=\TurnArc{p}{q}$ lies in the core of cell
+$0$, so $\pi_L(a)=\Place{0}{a}$ on $A(L)$ \dref{pasted-representation}. The closures of $L$ and of $\TurnArc{p+1/2}{p+3/4}$ are disjoint, since the turns of their points differ
+by at least $1/4$ and at most $3/4$. By the last paragraph a unitary implements $\pi_L$. Now one\_arc gives a unitary for every proper arc.
+
+\textbf{criterion.} Let $I$ be a proper arc and let $V$ implement $\pi_{\NetArcCompl{I}}$ \dref{complementary-circle-arc}. A bounded arc $J$ disjoint from $I$ is open, so it lies in
+$\NetArcCompl{I}$. For $a\in A(J)$ we get $\lambda(a)=\pi_J(a)=\pi_{\NetArcCompl{I}}(a)=Va\adj{V}$. The unitary depends on $I$ only.
