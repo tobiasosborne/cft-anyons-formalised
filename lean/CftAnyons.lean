@@ -29,6 +29,7 @@ import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
+import CftAnyons.Defs.CentreProbe
 import CftAnyons.Defs.ChargeCancellation
 import CftAnyons.Defs.ChiralCylinderNet
 import CftAnyons.Defs.CircleCuts
@@ -213,6 +214,7 @@ import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
+import CftAnyons.ForMathlib.CategoryTheory.CenterCarry
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
@@ -229,6 +231,7 @@ import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
+import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
 import CftAnyons.ForMathlib.CompressionCommute
@@ -384,6 +387,9 @@ import CftAnyons.ForMathlib.ZModCircleAsymptotics
 import CftAnyons.ForMathlib.ZModCyclicDistance
 import CftAnyons.ForMathlib.ZModPlaneWave
 import CftAnyons.Results.Carrier.BottomEnergies
+import CftAnyons.Results.Carrier.CentreAveraging
+import CftAnyons.Results.Carrier.CentreAveraging.HandleSlide
+import CftAnyons.Results.Carrier.CentreAveraging.Turn
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockGapSpin
 import CftAnyons.Results.Carrier.ClockWordMatrix
@@ -660,6 +666,7 @@ import CftAnyons.Results.Modes.WedgePairs
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.ArcLifts
 import CftAnyons.Results.Nets.BadEventBound
+import CftAnyons.Results.Nets.ChargeGates
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
@@ -739,6 +746,8 @@ import CftAnyons.Results.Nets.MovingVacuum.Continuity
 import CftAnyons.Results.Nets.MovingVacuum.Gates
 import CftAnyons.Results.Nets.MovingVacuum.Moves
 import CftAnyons.Results.Nets.MovingVacuumDataExists
+import CftAnyons.Results.Nets.MovingVacuumDataExists.Equidistant
+import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
