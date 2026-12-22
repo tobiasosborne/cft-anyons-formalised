@@ -78,7 +78,7 @@ vacuum scaling limit, for the chiral and the full input alike.
 Private lemmas to make public instead of proving them again: `stripUnitary_exp_neg` (`ConcreteTimeResolution.lean`), `re_inner_exp_ge`
 (`ExpPerturbation.lean`), the naturality of the ring rotation in the puncture (`bank-cut-independence`, `ring-of-blocks`).
 
-**Examples.** The trivial net is lattice realised in every unitary fusion category (`nonvacuous` in `scratch/clock/review-lvl/Triv.lean`,
+**Examples.** The trivial net is lattice realised in every unitary fusion category (`nonvacuous` in `scratch/clock/lv/Triv.lean`,
 proved). This goes to the end of the file as an `example`. It needs the finite spin tower of the trivial net, now an anonymous
 `example` in `Defs/FiniteSpinTower.lean`, as a theorem `Nonempty (FiniteSpinTower …)`.
 
