@@ -1,0 +1,443 @@
+id = "sector-lattice-limit"
+title = "The lattice half of the theorem for a finite list of sectors"
+kind = "theorem"
+strand = "fusion"
+status = "draft"
+rows = ["L68", "L41", "L42"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.SectorLatticeLimit"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+review_waived = "research/reviews/chiral-vector.md @ 9e443a7"
+notes = '''All clauses of sector-clauses except the joint interval algebras, for a given finite spin tower with the spins of the sectors, a probe and a schedule. The tower comes from sector-tower-exists, the schedule from sector-schedule.exists, the clause on the interval algebras is tranche J. The vacuum version is lattice-vacuum-limit.limit. Nothing about the net enters except the spins: covariance, Haag duality and additivity are used where the tower is made. The limit spaces and isometries belong to the punctures separately.
+Proof idea. sector-stage-tower for the idle letters of the schedule (a subfamily of its orthonormal letters) gives towers, embeddings, the common D and G and the arcs; sector-site-form.exists the Hamiltonian with its terms, as N_k ≥ 4, period its commutation with the rotation (shift_comp_E). sector-scaling-limit.exists at every ζ_s: surjectivity from puncture-projection.stage_surjective since ζ_s is simple, 0 ≤ X_s ≤ 1 from sector-spin-heat. evolution and rotation are the theorems on scaling limits; one stage-rotation.exists serves all punctures.'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "sector-stage-tower.tower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Finite ι] {K : ι → Type*} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (F : FiniteSpinTower A Rot X₀)
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+    {ζ : ι → Puncture C} (hζ : IsTwistMatching ζ spin)
+    (R m : ℕ → ℕ) [∀ k, NeZero (R k)] [∀ k, NeZero (m k)] (hR : ∀ k, R k ∣ R (k + 1))
+    (hm : ∀ k, m k * R k < 2 * m (k + 1) * R (k + 1))
+    (e : ∀ k, ∀ x : Option (Fin (F.d k)) × Option ι,
+      markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow D.obj.1 (m k))
+    (he : ∀ k, IsObjectCopies (e k)) :
+    ∃ (S : ∀ s, StageTower (fun k ↦
+        RingSpace (ζ s).obj.obj (ζ s).dual D.obj.1 (F.n k * (R k * m k))) (K s))
+      (α : ∀ k, StageAlgebra C D.obj.1 (F.n k * (R k * m k)) →⋆ₐ[ℂ]
+        StageAlgebra C D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1))))
+      (hα : ∀ k, Function.Injective (α k))
+      (hV : ∀ s k a, stagePunctureProjection (ζ s) D.obj.1 _ (α k a) ∘L
+          ((S s).V k).toContinuousLinearMap =
+        ((S s).V k).toContinuousLinearMap ∘L stagePunctureProjection (ζ s) D.obj.1 _ a),
+      (∀ s k, (S s).Λ k = chargedSiteCode ζ spin (R := R k) (e k) s ∘L (T s).T k) ∧
+      (∀ s k, ((S s).V k).toContinuousLinearMap ∘L chargedSiteCode ζ spin (R := R k) (e k) s =
+        chargedSiteCode ζ spin (R := R (k + 1)) (e (k + 1)) s ∘L (F.circuit k).op) ∧
+      (∀ k, ∃ (E : tensorPow D.obj.1 (F.n k * (R k * m k)) ⟶
+            tensorPow D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1))))
+          (G : unitary (StageAlgebra C D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1))))), ∀ s,
+        ((S s).V k).toContinuousLinearMap = stagePunctureProjection (ζ s) D.obj.1 _
+            (G : StageAlgebra C D.obj.1 (F.n (k + 1) * (R (k + 1) * m (k + 1)))) ∘L
+          ringPostcomp (ζ s).obj.obj (ζ s).dual E) ∧
+      ∃ L : ∀ s, StageTower.Observables.Local (T := S s)
+          { 𝔄 := fun k ↦ StageAlgebra C D.obj.1 (F.n k * (R k * m k)), α := α, injective_α := hα,
+            π := fun _ ↦ stagePunctureProjection (ζ s) D.obj.1 _, π_α_comp_V := hV s },
+        ∀ s k I, (L s).arc k I = latticeArc D.obj.1 D'.obj.1 (F.n k * (R k * m k)) I'''
+
+[[input]]
+kind = "module"
+name = "sector_site_form_exists"
+ref = "sector-site-form.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ}
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m d M l : ℕ} [NeZero n]
+    [NeZero M] (hR : 0 < R) (h : 2 ≤ n * R) (h3 : 3 ≤ n * R) (hm : 0 < m) (e : n * R * m = M)
+    (h2 : 2 * m + l = M) (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (p : Q → ℂ)
+    {K : Q → SpinWords n d →L[ℂ] SpinWords n d} (hK : ∀ q, IsSelfAdjoint (K q)) :
+    ∃ S, IsSectorSiteHamiltonian Y Y' hR h e v p K S ∧ IsSelfAdjoint S ∧
+      ∃ x : Fin (n * R) → StageAlgebra C Y M, S = ∑ j, x j ∧
+        ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc Y Y' h2 ((j.val * m : ℕ) : ZMod M)'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "sector-site-form.period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ}
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {m d M : ℕ} [NeZero n]
+    {hR : 0 < R} {h : 2 ≤ n * R} {e : n * R * m = M}
+    {v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m} {p : Q → ℂ}
+    {K : Q → SpinWords n d →L[ℂ] SpinWords n d} {S : StageAlgebra C Y M}
+    (hS : IsSectorSiteHamiltonian Y Y' hR h e v p K S) {Sh : SpinWords n d →L[ℂ] SpinWords n d}
+    (hSh : IsBinShift (spinWordBasis n d) Sh) (hK : ∀ q, Sh ∘L K q = K q ∘L Sh) (P : Puncture C) :
+    Commute (ringOp P.dual (ringRotation P.obj.obj Y Y' M).toLinearMap ^ (R * m))
+      (stagePunctureProjection P Y M S)'''
+
+[[input]]
+kind = "module"
+name = "lower"
+ref = "sector-ring-heat.lower"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C} {P : SectorProbe ζ}
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+    (W : SectorSchedule Y P F.n F.d F.c) (hn : 2 ≤ F.n 0) {h : ∀ k, StageAlgebra C Y (W.size k)}
+    (hh : ∀ k, IsSectorSiteHamiltonian Y Y' (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
+      (Nat.mul_assoc _ _ _) (W.letters k) (fun s ↦ markPhase (spin s) (F.n k * W.R k)) (fun s ↦ (T s).E k) (h k))
+    (hsa : ∀ k, IsSelfAdjoint (h k)) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ k in atTop, ∀ p : Puncture C,
+    -ε • (1 : RingSpace p.obj.obj p.dual Y (W.size k) →L[ℂ] _) ≤ stagePunctureProjection p Y _ (h k)'''
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "sector-ring-heat.bound"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C} {P : SectorProbe ζ}
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+    (W : SectorSchedule Y P F.n F.d F.c) (hn : 2 ≤ F.n 0) {h : ∀ k, StageAlgebra C Y (W.size k)}
+    (hh : ∀ k, IsSectorSiteHamiltonian Y Y' (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
+      (Nat.mul_assoc _ _ _) (W.letters k) (fun s ↦ markPhase (spin s) (F.n k * W.R k)) (fun s ↦ (T s).E k) (h k))
+    (hsa : ∀ k, IsSelfAdjoint (h k)) {t : ℝ} (ht : 0 ≤ t) :
+    ∃ c : ℝ, ∀ k, ‖exp ((-t : ℂ) • h k)‖ ≤ c'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "sector-ring-heat.heat"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C} {P : SectorProbe ζ}
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+    (W : SectorSchedule Y P F.n F.d F.c) (hn : 2 ≤ F.n 0) {h : ∀ k, StageAlgebra C Y (W.size k)}
+    (hh : ∀ k, IsSectorSiteHamiltonian Y Y' (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
+      (Nat.mul_assoc _ _ _) (W.letters k) (fun s ↦ markPhase (spin s) (F.n k * W.R k)) (fun s ↦ (T s).E k) (h k))
+    (hζ : IsTwistMatching ζ spin) (s : ι) (hX : ∀ t : ℝ, 0 < t → extendedTraceNorm (X s ^ t) ≠ ⊤)
+    {t : ℝ} (ht : 0 < t) :
+    Tendsto (fun k ↦ extendedTraceNorm (exp ((-t : ℂ) • stagePunctureProjection (ζ s) Y _ (h k)) -
+      (W.code spin k s ∘L (T s).T k) ∘L (X s ^ t) ∘L adjoint (W.code spin k s ∘L (T s).T k))) atTop (𝓝 0)'''
+
+[[input]]
+kind = "module"
+name = "sector_ring_heat_rotation"
+ref = "sector-ring-heat.rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C} {P : SectorProbe ζ}
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s))
+    (W : SectorSchedule Y P F.n F.d F.c)
+    (hζ : IsTwistMatching ζ spin) (s : ι) (k : ℕ) :
+    (ringOp (ζ s).dual (ringRotation (ζ s).obj.obj Y Y' (W.size k)).toLinearMap ^ (W.R k * W.m k)) ∘L
+        (W.code spin k s ∘L (T s).T k) =
+      (W.code spin k s ∘L (T s).T k) ∘L (U s (1 / F.n k) : K s →L[ℂ] K s)'''
+
+[[input]]
+kind = "module"
+name = "contraction"
+ref = "sector-spin-heat.contraction"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)} {X : K →L[ℂ] K} {spin : ℝ}
+    (T : SectorSpins F π U X spin) : 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X'''
+
+[[input]]
+kind = "module"
+name = "sector_scaling_limit_exists"
+ref = "sector-scaling-limit.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] {K : ℕ → Type w} [∀ k, NormedAddCommGroup (K k)]
+    [∀ k, InnerProductSpace ℂ (K k)] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} (hπ : ∀ k, Function.Surjective (O.π k)) (h : ∀ k, O.𝔄 k)
+    {X : H →L[ℂ] H} (hX0 : 0 ≤ X) (hX1 : X ≤ 1)
+    (hX : ∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤)
+    (hheat : ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+      (exp ((-t : ℂ) • O.π k (h k)) - S.Λ k ∘L (X ^ t) ∘L adjoint (S.Λ k))) atTop (𝓝 0))
+    (hbound : ∀ t : ℝ, 0 < t → ∃ c : ℝ, ∀ k, ‖exp ((-t : ℂ) • h k)‖ ≤ c) :
+    ∃ (G : Type w) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G) (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      IsSectorScalingLimit h X j J σ'''
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "sector-scaling-limit.evolution"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {h : ∀ k, O.𝔄 k} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsSectorScalingLimit h X j J σ)
+    (hh : ∀ k, IsSelfAdjoint (h k)) (hX0 : 0 ≤ X) (hX1 : X ≤ 1) (hXi : Function.Injective X)
+    (hX : extendedTraceNorm X ≠ ⊤) (T : ℝ) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T →
+      ‖j k (exp (((t : ℂ) * Complex.I) • O.π k (h k)) (adjoint (j k).toContinuousLinearMap (J ξ))) -
+        J (stripUnitary X t ξ)‖ < ε ∧
+      ‖σ k (exp (((t : ℂ) * Complex.I) • h k)) (J ξ) - J (stripUnitary X t ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "sector_scaling_limit_rotation"
+ref = "sector-scaling-limit.rotation"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {h : ∀ k, O.𝔄 k} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsSectorScalingLimit h X j J σ)
+    {U : ℝ → unitary (H →L[ℂ] H)} (hU : ∀ x y, U (x + y) = U x * U y)
+    (hUc : ∀ ξ : H, Continuous fun x ↦ (U x : H →L[ℂ] H) ξ)
+    (ρ : ∀ k, unitary (O.𝔄 k)) (s : ℕ → ℝ)
+    (hρ : ∀ k, O.π k (ρ k) ∘L S.Λ k = S.Λ k ∘L (U (s k) : H →L[ℂ] H)) (q : ℕ → ℤ) (u : ℝ)
+    (hq : Tendsto (fun k ↦ (q k : ℝ) * s k) atTop (𝓝 u)) (ξ : H) :
+    Tendsto (fun k ↦ j k (O.π k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k)
+      (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop (𝓝 (J ((U u : H →L[ℂ] H) ξ))) ∧
+    Tendsto (fun k ↦ σ k ((ρ k ^ q k : unitary (O.𝔄 k)) : O.𝔄 k) (J ξ)) atTop
+      (𝓝 (J ((U u : H →L[ℂ] H) ξ)))'''
+
+[[input]]
+kind = "module"
+name = "stage_rotation_exists"
+ref = "stage-rotation.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) :
+    ∃! ρ : unitary (StageAlgebra C Y M), IsStageRotation Y Y' M ρ'''
+
+[[input]]
+kind = "module"
+name = "stage_surjective"
+ref = "puncture-projection.stage_surjective"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (p : Puncture C)
+    (hp : ∀ h : p.obj.obj ⟶ p.obj.obj, ∃ c : ℂ, h.f = c • 𝟙 p.obj.obj.1) (hp0 : 𝟙 p.obj.obj.1 ≠ 0)
+    (Y : C) (M : ℕ) : Function.Surjective (stagePunctureProjection p Y M)'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "idle-letters"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "mark-phase"
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe-trials"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule-size"
+
+[[input]]
+kind = "definition"
+ref = "sector-site-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "sector-model"
+
+[[input]]
+kind = "definition"
+ref = "sector-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "sector-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "lattice-arc"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-rotation"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[output]]
+name = "limit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)] {ζ : ι → Puncture C} (P : SectorProbe ζ)
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} (F : FiniteSpinTower A Rot X₀)
+    (hn : 2 ≤ F.n 0)
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    (hU : ∀ s x y, U s (x + y) = U s x * U s y) (hUc : ∀ s (ξ : K s), Continuous fun x ↦ (U s x : K s →L[ℂ] K s) ξ)
+    {X : ∀ s, K s →L[ℂ] K s} (hX : ∀ s (t : ℝ), 0 < t → extendedTraceNorm (X s ^ t) ≠ ⊤)
+    {spin : ι → ℝ} (T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)) (hζ : IsTwistMatching ζ spin)
+    (W : SectorSchedule D.obj.1 P F.n F.d F.c) :
+    ∃ (𝓛 : SectorModel D.obj.1 D'.obj.1 P F T W)
+      (G : ι → Type v) (_ : ∀ s, NormedAddCommGroup (G s)) (_ : ∀ s, InnerProductSpace ℂ (G s))
+      (_ : ∀ s, CompleteSpace (G s))
+      (j : ∀ s k, RingSpace (ζ s).obj.obj (ζ s).dual D.obj.1 (W.size k) →ₗᵢ[ℂ] G s) (J : ∀ s, K s →ₗᵢ[ℂ] G s)
+      (σ : ∀ s k, StageAlgebra C D.obj.1 (W.size k) →⋆ₐ[ℂ] (G s →L[ℂ] G s)),
+      (∀ s, IsSectorScalingLimit (O := 𝓛.obs s) 𝓛.h (X s) (j s) (J s) (σ s)) ∧
+      (∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ p : Puncture C,
+        -ε • (1 : RingSpace p.obj.obj p.dual D.obj.1 (W.size k) →L[ℂ] _) ≤ stagePunctureProjection p D.obj.1 _ (𝓛.h k)) ∧
+      (∀ s (t₀ : ℝ) (ξ : K s) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ t₀ →
+        ‖σ s k (exp (((t : ℂ) * Complex.I) • 𝓛.h k)) (J s ξ) - J s (stripUnitary (X s) t ξ)‖ < ε) ∧
+      ∃ ρ : ∀ k, unitary (StageAlgebra C D.obj.1 (W.size k)), (∀ k, IsStageRotation D.obj.1 D'.obj.1 _ (ρ k)) ∧
+        ∀ s (q : ℕ → ℤ) (u : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / F.n k)) atTop (𝓝 u) → ∀ ξ,
+          Tendsto (fun k ↦ σ s k (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C D.obj.1 (W.size k))) :
+            StageAlgebra C D.obj.1 (W.size k)) (J s ξ)) atTop (𝓝 (J s ((U s u : K s →L[ℂ] K s) ξ)))'''
+statement = '''Let $D=(Y,e)$ be an object of the unitary centre with a standard solution (\dref{standard-solution}) that is central (\dref{central-solution}) and a central vacancy (\dref{central-vacancy}). Let $F$ be a finite spin tower (\dref{finite-spin-tower}) of a net on the circle with $n_0\ge2$, and for $s$ in a finite set $I$ let $T_s$ be spins on $F$ (\dref{sector-spins}) of a representation $\pi_s$ on $K_s$ with a strongly continuous group $U_s(x)$ of rotations, heat $X_s$, $\xtnorm{X_s^t}<\infty$ for $t>0$, and spin $t_s$. Let $\zeta_s$ be punctures that match the spins (\dref{twist-matching}), with a probe (\dref{sector-probe}), and take a schedule on $Y$ (\dref{sector-schedule}) with $M_k$ sites (\dref{sector-schedule-size}). There are a model $(h_k)$ (\dref{sector-model}), Hilbert spaces $G_s$, isometries $j_{s,k}$, $J_s$ and representations $\sigma_{s,k}$ of $\StAlg{M_k}$ on $G_s$ such that: (i) for every $s$ they are an irreducible scaling limit (\dref{sector-scaling-limit}) of the Hamiltonians $h_k$ with heat $X_s$ over the observables of the model at $\zeta_s$ (\dref{sector-model-observables}); (ii) for every $\varepsilon>0$ there is $k_0$ with $\pi_p(h_k)\ge-\varepsilon$ for $k\ge k_0$ at every puncture $p$ (\dref{standard-puncture}, \dref{stage-puncture-projection}); (iii) $\sigma_{s,k}(\ee^{\ii th_k})J_s\xi\to J_sX_s^{-\ii t}\xi$ uniformly for $\abs t\le t_0$ (\dref{strip-unitary}, \dref{operator-exponential}); (iv) there are stage rotations $\rho_k$ (\dref{stage-rotation}) such that for all $s$, all integers $q_k$ with $q_k/n_k\to u$ and all $\xi\in K_s$, $\sigma_{s,k}(\rho_k^{R_km_kq_k})J_s\xi\to J_sU_s(u)\xi$.'''
+lean = "CategoryTheory.Center.exists_sectorLatticeLimit"

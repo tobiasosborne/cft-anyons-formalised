@@ -59,6 +59,8 @@ On `f : a → b_q` put `i_q(f) = K⁺_q f` and `j_q(g) = L(K⁻_q g)`, `L` the b
 
 The half-braiding of a listed `ζ_s` occurs in the Hamiltonian, in `K⁻_s`. That is the list, not the puncture of the ring: all `ζ_s` stand in one Hamiltonian, whatever `z` is.
 
+The energies are put in, too: the final head carries the whole matrix of the truncated energy `K_q` (program gate). They are not derived from the category.
+
 ## 4. The comparison
 `D_q : (spin words) → (ring at z)` for `f : a → b_q`: a spin word goes to `N^{-1/2} Σ_j p_q^j` (idle word with the mark `B⁰_q f` in the cell `j` and the spins at the offset 0 of each bin). At `ζ_s` take `p_s = e^{−2πi spin_s / N}`, so that `p_s^N` is the scalar `inverseTwist` of `ζ_s`. That `inverseTwist` is the inverse of the ribbon twist is not used and not proved in the library. Lean: `Center.sectorComparison`.
 

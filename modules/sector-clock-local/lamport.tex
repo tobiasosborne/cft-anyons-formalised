@@ -1,0 +1,102 @@
+\modulehead{sector-clock-local}{The ring Hamiltonian with charged letters: self-adjoint terms, unused cells and the period}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $X$ an object, $N=nR\ge2$, $V$ a finite set, and let a finite list of trials, indexed by $q$, be given (\dref{trial-objects}). Let $v_l\colon A_l\to X$ be one morphism for every decorated letter $l$ (\dref{sector-letter}), $A_l$ the object of its clock letter (\dref{letter-object}). Let $p_q$ be numbers and $K_q$ operators on the data space.
+
+\textbf{terms.} If all $K_q$ are self-adjoint, then the one-cell term at every cell (\dref{sector-cell-term}) and the two-cell term (\dref{sector-bond-term}) are self-adjoint. Nothing else is assumed of the $v_l$ and the $p_q$.
+
+For the other two outputs let $z=(a,e)$ be in the centre with unitary half-braiding (\dref{unitary-half-braiding}), let $a$ and $X$ have standard solutions (\dref{standard-solution}), and let $H$ be the ring Hamiltonian at $z$ (\dref{sector-hamiltonian}).
+
+\textbf{unused.} Let the $v_l$ be orthonormal copies (\dref{object-copies}), $\abs{p_q}=1$ and all $K_q$ self-adjoint. Let $P_j$, $j\in\ZZ$, be the unused projections (\dref{sector-unused-projection}). Then $H$ is self-adjoint, every $P_j$ is an orthogonal projection that commutes with $H$, and the $P_j$ commute with each other. If moreover $\norm{K_q}\le N$ for all $q$, then $\RePart\ip x{Hx}\ge\tfrac12N^{108}\norm x^2$ for every $x$ orthogonal to $\bigcap_{j\in\ZZ}\ker P_j$.
+
+\textbf{period.} If every $K_q$ commutes with $S_N^R$, $S_N$ the word shift (\dref{word-shift}), then $H$ commutes with $U^R$, $U$ the rotation of the ring by one cell (\dref{ring-rotation}). Here the $v_l$ and the $p_q$ are arbitrary.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. Operators act on the ring space $\Hom a{X^{\otimes N}}$ with the trace form (\dref{ring-hilbert-space}), and $T_{[j]}$ is the arc operator (\dref{arc-operator}).
+
+\emph{Cells.} $X^{\otimes1}=X\otimes\funit$ and $X^{\otimes2}=X\otimes(X\otimes\funit)$ (\dref{tensor-power}). An endomorphism $A$ of $X$ is also read as $A\otimes\one_\funit$ on $X^{\otimes1}$. This is linear, unital, multiplicative and compatible with adjoints. For letters $l,l'$ let $v_{ll'}=v_l\otimes v_{l'}\colon A_l\otimes A_{l'}\to X^{\otimes2}$ be the pair of letters (\dref{letter-pair}), with the unitor $X\cong X\otimes\funit$ of the last factor suppressed. The regroupings $X^{\otimes k}\otimes X^{\otimes n}\cong X^{\otimes(k+n)}$ are suppressed.
+
+\emph{Gates.} Let $s=N^2$, $\delta=s^{-1}$, $Z=Z_N$ (\dref{clock-norm}) and $c=2(1-Z^{-1})-s^{-1}$. Let $\Pi=\sum_lv_l\adj{v_l}$, $E=\one-\Pi$, and $M=\sum v_l\adj{v_l}$ over the marks $l$ (\dref{letter-projection}). Let $C$ be the selector gate at $\delta$ (\dref{selector-gate}), $h_q$ the hop gate (\dref{hop-gate}), $h=\sum_qp_qh_q$, and $G=-(h+\adj h)$, which is the hopping gate (\dref{sector-hopping-gate}). Let $F$ be the set of payloads of the final collecting head and $u_{q,x}$, $x\in F$, the letter $v_l$ with the clock letter $G_{q,N-1}$ and the payload $x$. Such an $x$ is a word of $N$ registers with a condition on the word (\dref{sector-letter}), so $F$ is a set of data words. For a cell $t$ let $D_t^q$ be the matrix with the entry
+\[(D_t^q)_{yx}=\frac Z{\delta^2}\ip{S_N^{t+1}\sv y}{K_qS_N^{t+1}\sv x}\qquad(x,y\in F)\]
+in the row $y$ and the column $x$. This is the entry of \dref{program-site} from the input $x$ to the output $y$. So the program gate (\dref{sector-program-gate}) is $Q_t=\sum_q\sum_{x,y\in F}(D_t^q)_{yx}\,u_{q,y}\adj{u_{q,x}}$. The one-cell and the two-cell term are
+\[T_t=s^{54}E+s^{20}\bigl((2-s^{-1})M-\tfrac cN\bigr)+Q_t,\qquad B=s^{54}C+s^{20}G .\]
+Then $P_j=E_{[j]}$ and $H=\sum_{j=0}^{N-1}\bigl((T_j)_{[j]}+B_{[j]}\bigr)$.
+
+\step{1}{1} $E$, $M$, $C$ and $G$ are self-adjoint, for all morphisms $v_l$ and numbers $p_q$.
+\pf $\adj{(v_l\adj{v_l})}=v_l\adj{v_l}$, so $\Pi$, $E$ and $M$ are self-adjoint. By \dref{violation-gate} and \dref{selector-gate}, $C$ is a sum of terms $v_{ll'}\adj{v_{ll'}}$ and $\adj rr$ with the rows $r=r_{\mu,x}$ of \dref{move-row-gate}, and each of these is self-adjoint. $\adj{(h+\adj h)}=h+\adj h$.
+
+\step{1}{2} If $K_q$ is self-adjoint, then $\conj{(D_t^q)_{yx}}=(D_t^q)_{xy}$. If all $K_q$ are self-adjoint, $Q_t$ is self-adjoint.
+\pf Let $x'=S_N^{t+1}\sv x$ and $y'=S_N^{t+1}\sv y$. Then $\conj{\ip{y'}{K_qx'}}=\ip{K_qx'}{y'}=\ip{x'}{K_qy'}$, and $Z/\delta^2$ is real. Hence $\adj{Q_t}=\sum_q\sum_{x,y}\conj{(D_t^q)_{yx}}\,u_{q,x}\adj{u_{q,y}}=\sum_q\sum_{x,y}(D_t^q)_{xy}\,u_{q,x}\adj{u_{q,y}}=Q_t$.
+
+\step{1}{3} \textbf{terms} holds.
+\pf $\langle1\rangle1$ and $\langle1\rangle2$, because the numbers $s^{54}$, $s^{20}$, $2-s^{-1}$ and $c/N$ are real.
+
+\step{1}{4} For fixed $k\le N$ and $j\in\ZZ$ the map $T\mapsto T_{[j]}$ from $\End{X^{\otimes k}}$ to the operators on the ring space is linear, $\one_{[j]}=\one$, $(ST)_{[j]}=S_{[j]}T_{[j]}$ and $(\adj T)_{[j]}=\adj{(T_{[j]})}$. For $i\in\ZZ$, $U^iT_{[j]}U^{-i}=T_{[i+j]}$. Moreover $T_{[j+N]}=T_{[j]}$.
+\pf The first three properties are read off from \dref{arc-operator} and \dref{ring-operator}, since tensoring with $\one$ is linear, unital and multiplicative and $U^{-j}U^j=\one$. The adjoint is \mref{ring-locality.adjoint}. The conjugation is \mref{ring-locality.shift}, applied $\abs i$ times. The period is \mref{ring-locality.periodic}. No statement about $U^N$ is needed.
+
+\step{1}{5} Let $A\in\End X$ and $0\le i\le N-1$. Then $A_{[i]}$ is composition with $A^{(i)}=\one_{X^{\otimes i}}\otimes A\otimes\one_{X^{\otimes(N-1-i)}}$.
+\pf Induction on $i$. For $i=0$ this is \dref{arc-operator}. Let $V'=X^{\otimes(N-1)}$ and let $L=U^{-1}\colon\Hom a{X\otimes V'}\to\Hom a{V'\otimes X}$ be the bend map of \dref{ring-rotation}. It is $Lf=(\hat f\,e_{X'}\otimes\one_X)(\one_a\otimes R_X)$ with $\hat f=(\adj{R_X}\otimes\one_{V'})(\one_{X'}\otimes f)$. For $w\in\End{V'}$ the morphism $(\one_X\otimes w)f$ has $w\hat f$ in place of $\hat f$, so $L((\one_X\otimes w)f)=(w\otimes\one_X)Lf$. With $f=Uk$ this is $U((w\otimes\one_X)k)=(\one_X\otimes w)Uk$. Let $i+1\le N-1$ and $w=\one_{X^{\otimes i}}\otimes A\otimes\one_{X^{\otimes(N-2-i)}}$. Then $A^{(i)}=w\otimes\one_X$ and $A^{(i+1)}=\one_X\otimes w$. By $\langle1\rangle4$ and the induction hypothesis $A_{[i+1]}k=UA_{[i]}U^{-1}k=U(A^{(i)}U^{-1}k)=A^{(i+1)}k$.
+
+\step{1}{6} Let the $v_l$ be orthonormal copies. For letters $l,l',m,m'$, $\adj{v_{mm'}}v_{ll'}$ is $\one$ if $(l,l')=(m,m')$ and $0$ otherwise. Moreover $Ev_l=0$, $\adj{v_l}E=0$ and $E=\adj E=E^2$.
+\pf $\adj{v_{mm'}}v_{ll'}=\adj{v_m}v_l\otimes\adj{v_{m'}}v_{l'}$, and \dref{object-copies} gives the first claim. It also gives $\Pi v_l=v_l$, so $Ev_l=0$, $\Pi^2=\Pi$ and $E^2=E$. The rest follows by taking adjoints, with $\langle1\rangle1$.
+
+\step{1}{7} Let the $v_l$ be orthonormal copies. Then $ET_t=T_tE$ for every $t$, and $B$ commutes with $E\otimes\one$ and with $\one\otimes E$ on $X^{\otimes2}$.
+\pf By $\langle1\rangle6$, $EM=ME=0$ and $EQ_t=Q_tE=0$, and $E$ commutes with $E$ and $\one$. This is the first claim. Let $E'$ be $E\otimes\one$ or $\one\otimes E$. By $\langle1\rangle6$, $\adj{v_{ll'}}E'=0$ for all $l,l'$. By their definitions the gates $v_{ll'}\adj{v_{ll'}}$, $r_{\mu,x}$, $h_q$ and $\adj{h_q}$ are sums of products that begin on the right, that is with the morphism applied first, with some $\adj{v_{ll'}}$. So $CE'=0$ and $GE'=0$, hence $BE'=0$. By $\langle1\rangle1$ $B$ is self-adjoint, so $E'B=\adj{(BE')}=0$.
+
+\step{1}{8} Let the $v_l$ be orthonormal copies. Every $P_j$ is an orthogonal projection, and all $P_i$, $P_j$ commute.
+\pf The first claim is $\langle1\rangle4$ with $E=\adj E=E^2$. For the second, conjugation with $U^{-i}$ sends $P_i$ and $P_j$ to $P_0$ and $P_{j-i}$ ($\langle1\rangle4$). By periodicity we may replace $j-i$ by $k\in\{0,\dots,N-1\}$. For $k=0$ there is nothing to prove. For $k\ge1$ the operators are composition with $E^{(0)}$ and $E^{(k)}$ by $\langle1\rangle5$, which act on different tensor factors and commute.
+
+\step{1}{9} Let the $v_l$ be orthonormal copies. Then $H$ commutes with every $P_j$.
+\pf It is enough that $(T_i)_{[i]}$ and $B_{[i]}$ commute with $P_j$ for $0\le i<N$ and $j\in\ZZ$. As in $\langle1\rangle8$, conjugation with $U^{-i}$ and periodicity reduce this to $(T_i)_{[0]}$, $B_{[0]}$ and $P_k$ with $0\le k\le N-1$. By \dref{arc-operator} and $\langle1\rangle5$ these are composition with $T_i\otimes\one_{X^{\otimes(N-1)}}$, $B\otimes\one_{X^{\otimes(N-2)}}$ and $E^{(k)}$. For the one-cell term, $k=0$ is $\langle1\rangle7$, and for $k\ge1$ the two act on different factors. For the two-cell term, $E^{(0)}=(E\otimes\one)\otimes\one$ and $E^{(1)}=(\one\otimes E)\otimes\one$, so $k\le1$ is $\langle1\rangle7$, and for $k\ge2$ the two act on different factors. For $N=2$ the last case does not occur.
+
+\step{1}{10} If all $K_q$ are self-adjoint, $H$ is self-adjoint.
+\pf \textbf{terms} ($\langle1\rangle3$) and the adjoint in $\langle1\rangle4$.
+
+\step{1}{11} For every morphism $f\colon X^{\otimes k}\to Y$, $k\le N$, and every $j$, $(\adj ff)_{[j]}\ge0$. In particular $C_{[j]}\ge0$ and $M_{[j]}\ge0$.
+\pf By the positivity of the dagger (\dref{unitary-fusion-category}) there is $g\in\End{X^{\otimes k}}$ with $\adj ff=\adj gg$. By $\langle1\rangle4$ $(\adj ff)_{[j]}=\adj{(g_{[j]})}g_{[j]}\ge0$. The gate $C$ is a sum of terms $\adj ff$ with $f=\adj{v_{ll'}}$ and $f=r_{\mu,x}$, and $M$ is one with $f=\adj{v_l}$.
+
+\step{1}{12} Let the $v_l$ be orthonormal copies and $\abs{p_q}=1$. Then $\norm{G_{[j]}}\le2$ for every $j$.
+\pf The letters $B^0_q$ and $R$ carry one register without a condition (\dref{sector-letter}). So the payloads of the pair $B^0_qR$ and those of $RB^0_q$ are both the pairs $(\alpha,\beta)$ of registers, and in both cases the data are the list $(\alpha,\beta)$. Let $x_{q\alpha\beta}$ be the pair of the letters $(B^0_q,\alpha)$, $(R,\beta)$, let $y_{q\alpha\beta}$ be that of $(R,\alpha)$, $(B^0_q,\beta)$, and $k_q\colon b_q\otimes\funit\to\funit\otimes b_q$ the product of the unitors. By \dref{hop-gate}
+\[h=\sum_{q,\alpha,\beta}p_q\,y_{q\alpha\beta}\,k_q\,\adj{x_{q\alpha\beta}} .\]
+Different triples $(q,\alpha,\beta)$ give different pairs of letters, for the $x$ and for the $y$. By $\langle1\rangle6$, since $k_q$ is unitary and $\abs{p_q}=1$, $\adj hh=\sum x_{q\alpha\beta}\adj{x_{q\alpha\beta}}=:\Pi'$ and $\Pi'=\adj{\Pi'}=\Pi'^2$. So $\one-\adj hh=\adj{(\one-\Pi')}(\one-\Pi')$, and \mref{all-puncture-lower-bound.arc_norm} with the constant $1$ gives $\norm{h_{[j]}}\le1$. By $\langle1\rangle4$ $\norm{(\adj h)_{[j]}}=\norm{h_{[j]}}$, and $G=-(h+\adj h)$.
+
+\step{1}{13} $1\le Z\le\tfrac32$, $c\le1$ and $(Z/\delta^2)N\le2N^5$.
+\pf $Z-1=(2N-1)\delta^2=(2N-1)N^{-4}$. For $N\ge2$, $2(2N-1)\le4N\le N^4$, because $N^3\ge8$. So $0\le Z-1\le\tfrac12$. Hence $2(1-Z^{-1})=2(Z-1)Z^{-1}\le1$ and $c\le1$. Finally $Z/\delta^2=N^4Z\le2N^4$.
+
+\step{1}{14} Let the $v_l$ be orthonormal copies and $\norm{K_q}\le N$ for all $q$. Then $\norm{(Q_t)_{[j]}}\le2N^5$ for every cell $t$ and every $j$.
+\pf Let $\kappa=2N^5$.
+\step{2}{1} $\norm{D_t^q}\le\kappa$ as an operator on $\CC^F$, for every $q$.
+\pf Let $J$ be the isometry from $\CC^F$ to the data space with $J\sv x=\sv x$, and $W=S_N^{t+1}J$, an isometry since $S_N$ is unitary (\dref{word-shift}). By the definition of the entries $D_t^q=(Z/\delta^2)\adj WK_qW$. So $\norm{D_t^q}\le(Z/\delta^2)\norm{K_q}\le\kappa$ by $\langle1\rangle13$.
+\step{2}{2} There are matrices $\Lambda^q$ on $\CC^F$ with $\kappa^2\one-\adj{(D_t^q)}D_t^q=\adj{(\Lambda^q)}\Lambda^q$.
+\pf The left side is positive semidefinite by $\langle2\rangle1$.
+\step{2}{3} Let $\Theta=\sum_q\sum_{x\in F}u_{q,x}\adj{u_{q,x}}$ and $g=\kappa(\one-\Theta)+\sum_q\sum_{x,y\in F}\Lambda^q_{yx}\,u_{q,y}\adj{u_{q,x}}$. Then $\kappa^2\one-\adj{Q_t}Q_t=\adj gg$.
+\pf Different pairs $(q,x)$ give different letters, so the $u_{q,x}$ are orthonormal copies. Therefore matrices multiply: $\adj{Q_t}Q_t=\sum_q\sum_{x,y}\bigl(\adj{(D_t^q)}D_t^q\bigr)_{yx}\,u_{q,y}\adj{u_{q,x}}$, and there are no products between different $q$. Also $(\one-\Theta)u_{q,x}=0$ and $\one-\Theta$ is a self-adjoint idempotent, so the mixed terms of $\adj gg$ vanish and
+\[\adj gg=\kappa^2(\one-\Theta)+\sum_q\sum_{x,y}\bigl(\kappa^2\one-\adj{(D_t^q)}D_t^q\bigr)_{yx}\,u_{q,y}\adj{u_{q,x}}=\kappa^2\one-\adj{Q_t}Q_t .\]
+\qedstep{2} \pf \mref{all-puncture-lower-bound.arc_norm} with the constant $\kappa\ge0$ and the certificate $g$ of $\langle2\rangle3$.
+
+\step{1}{15} Let the $v_l$ be orthonormal copies. For $x$ orthogonal to $\bigcap_{j\in\ZZ}\ker P_j$, $\norm x^2\le\RePart\ip x{\sum_{j=0}^{N-1}P_jx}$.
+\pf By $\langle1\rangle4$ $P_{j+N}=P_j$, so the intersection is that over $0\le j<N$. The space is finite-dimensional, and the $P_j$ are commuting orthogonal projections by $\langle1\rangle8$. Now use \mref{unused-sector.union}.
+
+\step{1}{16} $N^{40}(2N+1)+2N^6\le\tfrac12N^{108}$.
+\pf For $N\ge2$, $2N+1\le3N$ and $2N^6\le N^7\le N^{41}$. So the left side is at most $4N^{41}\le N^{43}\le N^{107}\le\tfrac12N^{108}$.
+
+\step{1}{17} \textbf{unused} holds.
+\pf The qualitative claims are $\langle1\rangle8$, $\langle1\rangle9$ and $\langle1\rangle10$. Let $\norm{K_q}\le N$ for all $q$ and let $x$ be as in the claim. By $\langle1\rangle4$, and since the $N$ scalars $c/N$ add up to $c$,
+\[H=s^{54}\sum_jP_j+s^{54}\sum_jC_{[j]}+s^{20}(2-s^{-1})\sum_jM_{[j]}-s^{20}c+s^{20}\sum_jG_{[j]}+\sum_j(Q_j)_{[j]},\]
+with sums over $0\le j<N$. The first sum is bounded below by $\langle1\rangle15$. The second and the third are $\ge0$ by $\langle1\rangle11$ and $2-s^{-1}>0$. The others are estimated by $\langle1\rangle13$, $\langle1\rangle12$ and $\langle1\rangle14$. With $s^{20}=N^{40}$ and $s^{54}=N^{108}$,
+\[\RePart\ip x{Hx}\ge\bigl(N^{108}-N^{40}-2N\cdot N^{40}-N\cdot2N^5\bigr)\norm x^2\ge\tfrac12N^{108}\norm x^2\]
+by $\langle1\rangle16$.
+
+\step{1}{18} Let every $K_q$ commute with $S_N^R$. If $t,t'\in\{0,\dots,N-1\}$ and $t'\equiv t+R$ modulo $N$, then $D_{t'}^q=D_t^q$ for all $q$, and $T_{t'}=T_t$.
+\pf $S_N^N=\one$, because $N$ cyclic shifts bring a word of length $N$ back to itself (\dref{word-shift}). So $S_N^{t'+1}=S_N^RS_N^{t+1}$, also when $t+R\ge N$ or $t'+1=N$. Let $x'=S_N^{t+1}\sv x$ and $y'=S_N^{t+1}\sv y$. Then
+$\ip{S_N^Ry'}{K_qS_N^Rx'}=\ip{S_N^Ry'}{S_N^RK_qx'}=\ip{y'}{K_qx'}$, since $S_N^R$ is unitary. This is the first claim. In $T_t$ only $Q_t$ depends on $t$.
+
+\step{1}{19} \textbf{period} holds.
+\pf Let $\sigma(j)\in\{0,\dots,N-1\}$ represent $j+R$ modulo $N$. By $\langle1\rangle4$, with the period applied as often as needed, $U^RT_{[j]}U^{-R}=T_{[j+R]}=T_{[\sigma(j)]}$. By $\langle1\rangle18$ $T_j=T_{\sigma(j)}$, and $B$ does not depend on the cell. So $U^RHU^{-R}=\sum_j\bigl((T_{\sigma(j)})_{[\sigma(j)]}+B_{[\sigma(j)]}\bigr)=H$, because $\sigma$ is a permutation of $\{0,\dots,N-1\}$.
+
+\qedstep{1} \pf $\langle1\rangle3$, $\langle1\rangle17$ and $\langle1\rangle19$.
+\end{proof}
+\begin{remark}
+What charge changes against the case of unit letters (\texttt{ring-clock-local}): the gates are no longer matrices on words, because a pair of letters carries the object $A_l\otimes A_{l'}$ and the moves carry the isometries of the trials. So the commutation with the $P_j$ and the norms are proved on the gates themselves. The isometry property of the maps in the rows is not used.
+
+The case of different factors in $\langle1\rangle8$ and $\langle1\rangle9$ is also a case of \mref{ring-locality.commute}, a declared input, which is shorter in Lean when the two arcs are disjoint. $\langle1\rangle5$ is the case of one cell of \texttt{ring-locality.plain}; that output is not declared, and the short argument is given here.
+\end{remark}

@@ -1,0 +1,360 @@
+id = "sector-time-width"
+title = "The time resolution of the lattice models at the punctures"
+kind = "theorem"
+strand = "fusion"
+status = "draft"
+rows = ["L57", "L68"]
+source_files = ["research/chiral-vector.md", "research/reviews/chiral-vector.md", "research/net-vector-lattice.md", "research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.SectorTimeWidth"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''The version of lattice-time-width at a listed puncture, for the rings; the argument is that module's, with sector-word-limit.band for neutral-ring-heat.band, the spins of the sector for the spin tower and the scaling limit without a net. Not a clause of sector-clauses. The heat facts come from sector-spin-heat.contraction, so no hypothesis on X_s is needed. The time resolution is a statement about each sector separately. In Lean the parts that do not see the rings are in LatticeTimeWidth/Code.lean; its lemma on the code of a spin tower in the sparse prefix space is to be stated for any T, K with the shared properties, so that both files use it.'''
+
+[[input]]
+kind = "module"
+name = "short_time_band_band"
+ref = "short-time-band.band"
+type = '''{f : ℝ → ℂ} (hf : Integrable f) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ ε S : ℝ, 0 < ε ∧ 0 < S ∧ ∀ {E' 𝒳 H : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℂ E']
+      [FiniteDimensional ℂ E'] [CompleteSpace E'] [NormedAddCommGroup 𝒳] [InnerProductSpace ℂ 𝒳]
+      [FiniteDimensional ℂ 𝒳] [CompleteSpace 𝒳] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+      (B : E' →L[ℂ] E') (_ : IsSelfAdjoint B) (Q : 𝒳 →L[ℂ] 𝒳) (_ : IsSelfAdjoint Q)
+      (W : 𝒳 →ₗᵢ[ℂ] E') (_ : ∀ x, B (W x) ∈ LinearMap.range W.toLinearMap)
+      (_ : ∀ x y, ‖⟪W x, B (W y)⟫_ℂ - ⟪x, Q y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖)
+      (X : H →L[ℂ] H) (_ : 0 ≤ X) (_ : X ≤ 1) (_ : Function.Injective X)
+      (E : H →L[ℂ] 𝒳) (_ : IsStarProjection (adjoint E ∘L E))
+      (_ : ∀ t : ℝ, NormedSpace.exp (((t : ℂ) * Complex.I) • Q) ∘L E = E ∘L stripUnitary X t)
+      (Λ : H →L[ℂ] E') (_ : ‖Λ‖ ≤ 1) (_ : ‖W.toContinuousLinearMap ∘L E - Λ‖ ≤ ε)
+      (g : ℝ) (_ : ∀ x, adjoint E x = 0 → g * ‖x‖ ^ 2 ≤ (⟪x, Q x⟫_ℂ).re)
+      (_ : ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ, g * ‖x‖ ^ 2 ≤ (⟪x, B x⟫_ℂ).re)
+      (η : ℝ) (_ : 0 < η) (_ : η ≤ 1) (_ : S ≤ η * g) (φ : E'),
+      ‖(∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • NormedSpace.exp (((t : ℂ) * Complex.I) • B) φ) -
+        Λ (∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • stripUnitary X t (adjoint Λ φ))‖ ≤ ρ * ‖φ‖'''
+
+[[input]]
+kind = "module"
+name = "sector_word_limit_band"
+ref = "sector-word-limit.band"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {σ ε : ℝ} (hσ : 0 < σ) (hε : 0 < ε) :
+    ∃ N₀ : ℕ, ∀ {Q : Type*} [Fintype Q] (T : TrialObjects C Q) (c' : Q → C)
+      [∀ q, ExactPairing (T.probe q) (c' q)] [∀ q, IsStandard (T.probe q) (c' q)]
+      (X X' : C) [ExactPairing X X'] [IsStandard X X'] {n R d : ℕ} [NeZero n] [NeZero d]
+      (_ : 2 ≤ n) (hR : 2 ≤ R) (h : 2 ≤ n * R) (_ : N₀ ≤ n * R) (_ : d ^ n ≤ n * R)
+      (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ X) (_ : IsObjectCopies v)
+      (p : Q → ℂ) (_ : ∀ q, ‖p q‖ = 1) (K : Q → SpinWords n d →L[ℂ] SpinWords n d)
+      (_ : ∀ q, IsSelfAdjoint (K q)) (_ : ∀ q, ‖K q‖ < (n * R : ℕ))
+      (z : Center C) (_ : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+      (_ : T.HasGap z a' c' σ) (q₀ : Q) (f₀ : z.1 ⟶ T.mark q₀) (_ : T.Selects z a' c' q₀ f₀)
+      (_ : p q₀ ^ (n * R) • 𝟙 z.1 = inverseTwist z a'),
+      let B := programOnData (show 0 < R by omega) (K q₀)
+      let H := sectorHamiltonian z a' X X' v h p (fun q ↦ programOnData (by omega) (K q))
+      let E := sparsePrefixSpace n R (Fin d) (n * R)
+      haveI : CompleteSpace E := FiniteDimensional.completeSpace ℂ _
+      ∃ W : E →ₗᵢ[ℂ] RingSpace z a' X (n * R),
+        (∀ x, H (W x) ∈ LinearMap.range W.toLinearMap) ∧
+        ‖W.toContinuousLinearMap ∘L E.orthogonalProjectionOnto ∘L sparseInsert n R d ⟨0, by omega⟩ -
+          sectorComparison z a' X v (by omega) p q₀ f₀‖ ≤ ε ∧
+        (∀ x y : E, ‖⟪W x, H (W y)⟫_ℂ -
+          ⟪(x : EuclideanSpace ℂ (Fin (n * R) → Option (Fin d))), B y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖) ∧
+        ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ,
+          ((n * R : ℕ) : ℝ) ^ 36 / 4 * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+
+[[input]]
+kind = "module"
+name = "gap"
+ref = "probe-trials.gap"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} (c c' : C) [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c}
+    (hκ : IsDimensionWeightedProbe c c' κ)
+    (h : ∀ s, probeAfter (ζ s).obj.obj c c' κ ≫ (probeAfter (ζ s).obj.obj c c' κ)† = 𝟙 _ ∧
+      probeBefore (ζ s).obj.obj c c' κ ≫ (probeBefore (ζ s).obj.obj c c' κ)† = 𝟙 _)
+    (z : Center C) (hz : z.2.IsUnitary) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] :
+    letI (s : ι) : ExactPairing ((probeTrials ζ c c' κ h).probe s) c' := inferInstanceAs (ExactPairing c c')
+    (probeTrials ζ c c' κ h).HasGap z a' (fun _ ↦ c') 1'''
+
+[[input]]
+kind = "module"
+name = "selects"
+ref = "probe-trials.selects"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} (c c' : C) [ExactPairing c c'] [IsStandard c c'] {κ : c ⟶ c}
+    (hκ : IsDimensionWeightedProbe c c' κ)
+    (h : ∀ s, probeAfter (ζ s).obj.obj c c' κ ≫ (probeAfter (ζ s).obj.obj c c' κ)† = 𝟙 _ ∧
+      probeBefore (ζ s).obj.obj c c' κ ≫ (probeBefore (ζ s).obj.obj c c' κ)† = 𝟙 _)
+    {spin : ι → ℝ} (hζ : IsTwistMatching ζ spin) (s : ι) :
+    letI (s : ι) : ExactPairing ((probeTrials ζ c c' κ h).probe s) c' := inferInstanceAs (ExactPairing c c')
+    (probeTrials ζ c c' κ h).Selects (ζ s).obj.obj (ζ s).dual (fun _ ↦ c') s (ζ s).unitVector'''
+
+[[input]]
+kind = "module"
+name = "phase"
+ref = "probe-trials.phase"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} {spin : ι → ℝ} (hζ : IsTwistMatching ζ spin) (s : ι) {N : ℕ} (hN : 0 < N) :
+    markPhase (spin s) N ^ N • 𝟙 (ζ s).obj.obj.1 = inverseTwist (ζ s).obj.obj (ζ s).dual'''
+
+[[input]]
+kind = "module"
+name = "comparison"
+ref = "sector-site-code.comparison"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {ζ : ι → Puncture C} (P : SectorProbe ζ) (spin : ι → ℝ) {Y : C} {n R m d : ℕ} [NeZero n]
+    (hR : 0 < R) (v : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ tensorPow Y m) (s : ι) :
+    chargedSiteCode ζ spin (R := R) (idleLetters P v) s =
+      siteRegroup (ζ s).obj.obj (ζ s).dual Y m (n * R) (Nat.mul_assoc _ _ _) ∘L
+        sectorComparison (T := P.trials) (ζ s).obj.obj (ζ s).dual (tensorPow Y m) v hR
+          (fun r ↦ markPhase (spin r) (n * R)) s (ζ s).unitVector'''
+
+[[input]]
+kind = "module"
+name = "contraction"
+ref = "sector-spin-heat.contraction"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {U : ℝ → unitary (K →L[ℂ] K)} {X : K →L[ℂ] K} {spin : ℝ}
+    (T : SectorSpins F π U X spin) : 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "ring-of-blocks.unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C) (m N : ℕ) :
+    ∃ W : RingSpace z a' (tensorPow Y m) N ≃ₗᵢ[ℂ] RingSpace z a' Y (N * m),
+      ∀ f : z.1 ⟶ tensorPow (tensorPow Y m) N, W f = f ≫ (blockPowerIso Y m N).hom'''
+
+[[input]]
+kind = "module"
+name = "energy"
+ref = "sparse-program.energy"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] SpinWords n d}
+    (hK : IsSelfAdjoint K) :
+    let X := sparsePrefixSpace n R (Fin d) (n * R)
+    haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+    let P := X.subtypeL ∘L X.orthogonalProjectionOnto
+    let Q := programOnData hR K
+    let E := sparseInsert n R d ⟨0, hR⟩
+    IsSelfAdjoint Q ∧ P ∘L Q = Q ∧ Q ∘L P = Q ∧ Q ∘L E = E ∘L K ∧ (‖K‖ ≤ (n * R : ℕ) → ‖Q‖ ≤ (n * R : ℕ)) ∧
+      ∀ c : ℝ, 0 ≤ c → -c • 1 ≤ K → -c • 1 ≤ Q'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "sparse-program.isometry"
+type = '''{n R d : ℕ} [NeZero n] (s : Fin R) :
+    adjoint (sparseInsert n R d s) ∘L sparseInsert n R d s = 1 ∧
+      ∀ x, sparseInsert n R d s x ∈ sparsePrefixSpace n R (Fin d) (n * R)'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "nested-block-bend.standard"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (k : ℕ) :
+    letI := tensorPowExactPairing Y Y' k
+    IsStandard (tensorPow Y k) (dualPow Y' k)'''
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (ξ : H) : Continuous fun t : ℝ ↦ stripUnitary X t ξ'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "vector-limit.tower"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `isometry`) (T : StageTower K 𝓗) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) : ∃ J : 𝓗 →ₗᵢ[ℂ] G, (∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) ∧ ∀ m k, m ≤ k → ‖(j k).toContinuousLinearMap ∘L T.Λ k ∘L ((T.Λ m)† ∘L T.Λ m) - J.toContinuousLinearMap ∘L ((T.Λ m)† ∘L T.Λ m)‖ ≤ ∑' i, ‖(T.V (k + i)).toContinuousLinearMap ∘L T.Λ (k + i) - T.Λ (k + i + 1) ∘L ((T.Λ (k + i))† ∘L T.Λ (k + i))‖'''
+
+[[input]]
+kind = "definition"
+ref = "time-resolution-family"
+
+[[input]]
+kind = "definition"
+ref = "sector-model"
+
+[[input]]
+kind = "definition"
+ref = "sector-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "sector-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule-size"
+
+[[input]]
+kind = "definition"
+ref = "sector-schedule-code"
+
+[[input]]
+kind = "definition"
+ref = "sector-spins"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe"
+
+[[input]]
+kind = "definition"
+ref = "sector-probe-trials"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "idle-letters"
+
+[[input]]
+kind = "definition"
+ref = "sector-site-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "sector-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "sector-idle-comparison"
+
+[[input]]
+kind = "definition"
+ref = "trial-gap"
+
+[[input]]
+kind = "definition"
+ref = "trial-selects"
+
+[[input]]
+kind = "definition"
+ref = "mark-phase"
+
+[[input]]
+kind = "definition"
+ref = "puncture-unit-vector"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "site-regrouping"
+
+[[input]]
+kind = "definition"
+ref = "sparse-program"
+
+[[input]]
+kind = "definition"
+ref = "sparse-insertion"
+
+[[input]]
+kind = "definition"
+ref = "sparse-prefix-space"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[output]]
+name = "width"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C} {P : SectorProbe ζ}
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)}
+    {W : SectorSchedule Y P F.n F.d F.c} (𝓛 : SectorModel Y Y' P F T W) (hn : 2 ≤ F.n 0)
+    (hζ : IsTwistMatching ζ spin) (s : ι) {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    {j : ∀ k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G} {J : K s →ₗᵢ[ℂ] G}
+    {σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsSectorScalingLimit (O := 𝓛.obs s) 𝓛.h (X s) j J σ) {f : ℝ → ℂ} (hf : Integrable f) (hf1 : ∫ u, f u = 1)
+    {η : ℕ → ℝ} (hη : ∀ k, 0 < η k) (hη0 : Tendsto η atTop (𝓝 0))
+    (hηc : Tendsto (fun k ↦ η k * F.c k) atTop atTop) :
+    IsTimeResolution (fun k ↦ stagePunctureProjection (ζ s) Y _ (𝓛.h k)) j J f η'''
+statement = '''Let $\mathcal L$ be a lattice model $(h_k)$ (\dref{sector-model}) for a finite list of sectors on a finite spin tower $F$ (\dref{finite-spin-tower}) with $n_0\ge2$ and padding $c_k$, with heats $X_s$ and spins $t_s$ (\dref{sector-spins}), at punctures $\zeta_s$ that match the spins (\dref{twist-matching}). Fix $s$ and let $G$, $j_k$, $J$, $\sigma_k$ be an irreducible scaling limit (\dref{sector-scaling-limit}) of the $h_k$ with heat $X_s$ over the observables of the model at $\zeta_s$ (\dref{sector-model-observables}). Let $f\colon\RR\to\CC$ be integrable with $\int f=1$. If $\eta_k>0$, $\eta_k\to0$ and $\eta_kc_k\to\infty$, then $\eta$ is a time resolution for $f$ and the operators $\pi_{\zeta_s}(h_k)$ (\dref{time-resolution-family}, \dref{stage-puncture-projection}).'''
+lean = "CategoryTheory.Center.SectorModel.isTimeResolution"
+
+[[output]]
+name = "inverse_cells"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {ι : Type*} [Fintype ι] {K : ι → Type w} [∀ s, NormedAddCommGroup (K s)]
+    [∀ s, InnerProductSpace ℂ (K s)] [∀ s, CompleteSpace (K s)]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C} {P : SectorProbe ζ}
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H} {F : FiniteSpinTower A Rot X₀}
+    {π : ∀ s, ProperArc → (H →L[ℂ] H) → (K s →L[ℂ] K s)} {U : ∀ s, ℝ → unitary (K s →L[ℂ] K s)}
+    {X : ∀ s, K s →L[ℂ] K s} {spin : ι → ℝ} {T : ∀ s, SectorSpins F (π s) (U s) (X s) (spin s)}
+    {W : SectorSchedule Y P F.n F.d F.c} (𝓛 : SectorModel Y Y' P F T W) (hn : 2 ≤ F.n 0)
+    (hc : ∀ k, (F.n k : ℝ) ^ 2 ≤ F.c k)
+    (hζ : IsTwistMatching ζ spin) (s : ι) {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    {j : ∀ k, RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) →ₗᵢ[ℂ] G} {J : K s →ₗᵢ[ℂ] G}
+    {σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsSectorScalingLimit (O := 𝓛.obs s) 𝓛.h (X s) j J σ) {f : ℝ → ℂ} (hf : Integrable f) (hf1 : ∫ u, f u = 1) :
+    IsTimeResolution (fun k ↦ stagePunctureProjection (ζ s) Y _ (𝓛.h k)) j J f fun k ↦ (F.n k : ℝ)⁻¹'''
+statement = '''Let $\mathcal L$ be a lattice model $(h_k)$ (\dref{sector-model}) for a finite list of sectors on a finite spin tower $F$ (\dref{finite-spin-tower}) with $n_0\ge2$ and padding $c_k$, with heats $X_s$ and spins $t_s$ (\dref{sector-spins}), at punctures $\zeta_s$ that match the spins (\dref{twist-matching}). Fix $s$ and let $G$, $j_k$, $J$, $\sigma_k$ be an irreducible scaling limit (\dref{sector-scaling-limit}) of the $h_k$ with heat $X_s$ over the observables of the model at $\zeta_s$ (\dref{sector-model-observables}). Let $f\colon\RR\to\CC$ be integrable with $\int f=1$. If $n_k^2\le c_k$ for every $k$, then $\eta_k=1/n_k$ is a time resolution for $f$ and the operators $\pi_{\zeta_s}(h_k)$ (\dref{time-resolution-family}, \dref{stage-puncture-projection}).'''
+lean = "CategoryTheory.Center.SectorModel.isTimeResolution_inv"
