@@ -8,8 +8,10 @@ module
 public import CftAnyons.Defs.ArcOperator
 public import CftAnyons.Defs.MarkWord
 public import CftAnyons.Defs.UnitSite
+public import CftAnyons.Results.Fusion.BendFullTurn
 public import CftAnyons.Results.Fusion.InverseTwistScalar
 public import CftAnyons.Results.Fusion.RingRotation
+public import CftAnyons.Results.Fusion.SphericalTrace
 
 /-!
 # Words with one charged letter on the ring, and the seam
@@ -106,6 +108,84 @@ namespace Center
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
+
+section Inner
+
+private theorem unitWord_comp_dagger {X : C} {ι : Type*} [DecidableEq ι]
+    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ) (w w' : Fin M → ι) :
+    unitWord v M w ≫ (unitWord v M w')† = if w = w' then 𝟙 _ else 0 := by
+  induction M with
+  | zero =>
+    rw [unitWord_zero, unitWord_zero, ite_eq_left (Subsingleton.elim w w')]
+    change (𝟙 (𝟙_ C)) ≫ (𝟙 (𝟙_ C))† = _
+    simp
+  | succ M ih =>
+    rw [unitWord_succ, unitWord_succ]
+    change ((λ_ (𝟙_ C)).inv ≫ (v (w 0) ⊗ₘ unitWord v M (Fin.tail w))) ≫
+      ((λ_ (𝟙_ C)).inv ≫ (v (w' 0) ⊗ₘ unitWord v M (Fin.tail w')))† = _
+    simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_leftUnitor_inv,
+      DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc, ih]
+    by_cases h : w 0 = w' 0
+    · rw [h, hv.1]
+      by_cases ht : Fin.tail w = Fin.tail w'
+      · have hw : w = w' := by
+          rw [← Fin.cons_self_tail w, ← Fin.cons_self_tail w', h, ht]
+        simp [hw]
+      · have hw : w ≠ w' := fun e ↦ ht (congrArg Fin.tail e)
+        simp [ht, hw]
+    · have hw : w ≠ w' := fun e ↦ h (congrFun e 0)
+      simp [hv.2 _ _ h, hw]
+
+/-- Words with one charged letter are orthogonal unless the charged letter is in the same cell and
+the unit letters agree. `module: one-mark-rotation.inner` -/
+theorem markWord_comp_dagger {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {b b₁ X : C}
+    {ι : Type*} [DecidableEq ι] (c : b ⟶ X) (c₁ : b₁ ⟶ X) {v : ι → (𝟙_ C ⟶ X)}
+    (hv : IsUnitCopies v) (hc : ∀ i, c ≫ (v i)† = 0) (hc₁ : ∀ i, v i ≫ c₁† = 0) (M : ℕ)
+    (j j₁ : Fin M) (w w₁ : Fin M → ι) :
+    markWord c v M j w ≫ (markWord c₁ v M j₁ w₁)† =
+      if j = j₁ ∧ ∀ i, i ≠ j → w i = w₁ i then c ≫ c₁† else 0 := by
+  induction M with
+  | zero => exact j.elim0
+  | succ M ih =>
+    cases j using Fin.cases with
+    | zero =>
+      cases j₁ using Fin.cases with
+      | zero =>
+        have hw : (∀ i, i ≠ 0 → w i = w₁ i) ↔ Fin.tail w = Fin.tail w₁ := by
+          simp [Fin.forall_fin_succ, funext_iff, Fin.tail]
+        change ((ρ_ b).inv ≫ (c ⊗ₘ unitWord v M (Fin.tail w))) ≫
+          ((ρ_ b₁).inv ≫ (c₁ ⊗ₘ unitWord v M (Fin.tail w₁)))† = _
+        simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_rightUnitor_inv,
+          DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc,
+          unitWord_comp_dagger hv, hw, true_and]
+        split_ifs <;> simp
+      | succ j₁ =>
+        change ((ρ_ b).inv ≫ (c ⊗ₘ unitWord v M (Fin.tail w))) ≫
+          ((λ_ b₁).inv ≫ (v (w₁ 0) ⊗ₘ markWord c₁ v M j₁ (Fin.tail w₁)))† = _
+        simp [hc, (Fin.succ_ne_zero j₁).symm]
+    | succ j =>
+      cases j₁ using Fin.cases with
+      | zero =>
+        change ((λ_ b).inv ≫ (v (w 0) ⊗ₘ markWord c v M j (Fin.tail w))) ≫
+          ((ρ_ b₁).inv ≫ (c₁ ⊗ₘ unitWord v M (Fin.tail w₁)))† = _
+        simp [hc₁]
+      | succ j₁ =>
+        have hw : (∀ i, i ≠ j.succ → w i = w₁ i) ↔
+            w 0 = w₁ 0 ∧ ∀ i, i ≠ j → Fin.tail w i = Fin.tail w₁ i := by
+          simp [Fin.forall_fin_succ, Fin.tail, (Fin.succ_ne_zero j).symm]
+        change ((λ_ b).inv ≫ (v (w 0) ⊗ₘ markWord c v M j (Fin.tail w))) ≫
+          ((λ_ b₁).inv ≫ (v (w₁ 0) ⊗ₘ markWord c₁ v M j₁ (Fin.tail w₁)))† = _
+        simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_leftUnitor_inv,
+          DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc,
+          ih, hw, Fin.succ_inj]
+        by_cases h : w 0 = w₁ 0
+        · rw [h, hv.1]
+          simp only [true_and]
+          split_ifs <;> simp
+        · simp [hv.2 _ _ h, h]
+
+end Inner
 
 section Rotation
 
@@ -234,6 +314,56 @@ theorem ringRotation_pow_comp_markWord_zero {C : Type u} [Category.{v} C] [Pread
     rfl
 
 end Rotation
+
+section Arc
+
+private theorem arcOp_zpow_ringRotation (z : Center C) (X X' : C) [ExactPairing X X'] {k n M : ℕ}
+    (h : k + n = M) (T : tensorPow X k ⟶ tensorPow X k) (l : ℤ) (g : z.1 ⟶ tensorPow X M) :
+    arcOp z X X' h l T ((ringRotation z X X' M ^ l) g) = (ringRotation z X X' M ^ l)
+      (g ≫ (tensorPowIso X h).inv ≫ T ▷ tensorPow X n ≫ (tensorPowIso X h).hom) := by
+  rw [arcOp_apply, ← mul_apply_eq_comp, zpow_neg, inv_mul_cancel, one_apply_eq_self]
+
+/-- An operator on an arc that contains the charged letter acts by its matrix on the words of the
+arc. `module: one-mark-rotation.arc_mark` -/
+theorem arcOp_comp_markWord {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (X X' : C) [ExactPairing X X'] {b : C} {ι : Type*} [Fintype ι] (c : b ⟶ X)
+    (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (T : tensorPow X k ⟶ tensorPow X k)
+    (t : (Fin k × (Fin k → ι)) → (Fin k × (Fin k → ι)) → ℂ)
+    (hT : ∀ j u, markWord c v k j u ≫ T = ∑ p, t (j, u) p • markWord c v k p.1 p.2) (l : ℤ)
+    (f : z.1 ⟶ b) (j : Fin k) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h l T ((ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.castAdd n j)) (Fin.append u r ∘ Fin.cast h.symm))) =
+      ∑ p, t (j, u) p • (ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.castAdd n p.1)) (Fin.append p.2 r ∘ Fin.cast h.symm)) := by
+  rw [arcOp_zpow_ringRotation]
+  simp only [← _root_.map_smul, ← map_sum]
+  congr 1
+  simp only [← markWord_append_mark c v h, Category.assoc, Iso.hom_inv_id_assoc,
+    tensorHom_comp_whiskerRight_assoc, hT, sum_tensor, Preadditive.comp_sum, Preadditive.sum_comp]
+  simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
+
+/-- An operator on an arc without the charged letter acts by its matrix on the unit words of the
+arc. `module: one-mark-rotation.arc_unit` -/
+theorem arcOp_comp_markWord_of_unit {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C)
+    (X X' : C) [ExactPairing X X'] {b : C} {ι : Type*} [Fintype ι] (c : b ⟶ X)
+    (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (T : tensorPow X k ⟶ tensorPow X k)
+    (t : (Fin k → ι) → (Fin k → ι) → ℂ)
+    (hT : ∀ u, unitWord v k u ≫ T = ∑ u', t u u' • unitWord v k u') (l : ℤ)
+    (f : z.1 ⟶ b) (j : Fin n) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h l T ((ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.natAdd k j)) (Fin.append u r ∘ Fin.cast h.symm))) =
+      ∑ u', t u u' • (ringRotation z X X' M ^ l) (f ≫ markWord c v M
+        (Fin.cast h (Fin.natAdd k j)) (Fin.append u' r ∘ Fin.cast h.symm)) := by
+  rw [arcOp_zpow_ringRotation]
+  simp only [← _root_.map_smul, ← map_sum]
+  congr 1
+  simp only [← markWord_append_unit c v h, Category.assoc, Iso.hom_inv_id_assoc,
+    tensorHom_comp_whiskerRight_assoc, hT, sum_tensor, Preadditive.comp_sum, Preadditive.sum_comp]
+  simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
+
+end Arc
 
 end Center
 
