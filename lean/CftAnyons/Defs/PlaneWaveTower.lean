@@ -25,6 +25,9 @@ as the word of zeros and `e₁` as the plane wave `n^{-1/2} ∑ j, e^{-2πij/n} 
 letter. The refinement circuits have no gates and map each encoding exactly to the next one. The
 energy is `0` on the vacuum, `1` on the wave and `(3 + 2n)²` on the orthogonal complement of the
 code.
+
+A second example has non-scalar local algebras: the constant net of the diagonal matrices on `ℂ²`
+with trivial rotations. Its codes are the constant words, refined by doubling every letter.
 -/
 
 @[expose] public section
@@ -862,7 +865,8 @@ end Diagonal
 /-- Cyclic vector codes exist over a net whose local algebras are not scalar, and all hypotheses on
 the net in `uniformInverse_of_code` hold for it. The net is constant: every arc has the algebra of
 diagonal matrices on `ℂ²`, the rotations are trivial, and the codes are the constant words. The net
-is reducible, and it is not a conformal field theory. `db: cyclic-vector-code` -/
+is reducible, and it is not a conformal field theory. The refinement circuits have no gates, so the
+example says nothing about the gates. `db: cyclic-vector-code` -/
 theorem exists_cyclicVectorCode_nonscalar :
     ∃ (A : CircleNet (EuclideanSpace ℂ (Fin 2)))
       (X : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2)),
