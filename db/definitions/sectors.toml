@@ -109,3 +109,51 @@ lean_form = '''structure IsTwistMatching {C : Type u} [Category.{v} C] [Preaddit
   disjoint : ∀ s t, s ≠ t → ∀ h : (ζ s).obj.obj ⟶ (ζ t).obj.obj, h.f = 0
   twist : ∀ s, Complex.exp (2 * Real.pi * spin s * Complex.I) •
     inverseTwist (ζ s).obj.obj (ζ s).dual = 𝟙 (ζ s).obj.obj.1'''
+
+[[definition]]
+id = "exterior-limit"
+term = "limit of exterior operators between two codes"
+statement = '''Let $E_k$, $k\in\NN$, be Hilbert spaces with orthonormal bases indexed by the words of length $n_k\ge1$, one letter per bin of $\Zmod{n_k}$, let $T^0_k\colon H\to E_k$ and $T_k\colon K\to E_k$ be bounded operators, and $I$ a proper arc. A bounded operator $W\colon H\to K$ is a limit of exterior operators between $(T^0_k)$ and $(T_k)$ for $I$ if there are operators $O_k\in\BH{E_k}$ with $\norm{O_k}\le1$ such that, for all large $k$, $O_k$ is supported \dref{bin-support} on the bins of a cyclic arc \dref{cyclic-arc} of $r$ bins, $0<r<n_k$, whose cell arc \dref{cell-arc} lies compactly inside \dref{compactly-inside} the complementary arc of $I$ \dref{complementary-circle-arc}, and $\ip{T_k\eta}{O_kT^0_k\xi}\to\ip{\eta}{W\xi}$ for all $\xi\in H$, $\eta\in K$.'''
+notes = '''Brief §2.3. File Defs/ExteriorComparison. The convergence is weak: O_k T⁰_k ≈ T_k W is not claimed, and it is false for the codes of the net side, where O_k reads the position of the charge. The arc of bins may vary with k and may shrink; the mark window of the ring argument is chosen separately, with a fixed positive length (review 2, finding 2). There is no common stage from which the support holds for all W. Letterwise truncation to finite alphabets keeps the same W (review 2, §5). Read by GPT-6.2 Sol, modules/sector-definitions/review-2.md: accept.'''
+lean = "CftAnyons.IsExteriorLimit"
+lean_status = "todo"
+uses = ["bin-support", "cyclic-arc", "cell-arc", "compactly-inside", "complementary-circle-arc", "proper-circle-arc", "bounded-operators"]
+lean_form = '''def IsExteriorLimit {n : ℕ → ℕ} [∀ k, NeZero (n k)] {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T₀ : ∀ k, H →L[ℂ] E k)
+    (T : ∀ k, K →L[ℂ] E k) (I : ProperArc) (W : H →L[ℂ] K) : Prop :=
+  ∃ O : ∀ k, E k →L[ℂ] E k, (∀ k, ‖O k‖ ≤ 1) ∧
+    (∀ᶠ k in atTop, ∃ (j : ZMod (n k)) (r : ℕ) (hr : 0 < r) (hrn : r < n k),
+      (cellArc (n k) r j hr hrn).CompactlyInside I.compl ∧
+        IsBinSupportedOn (b k) (cyclicArc (n k) r j : Set (ZMod (n k))) (O k)) ∧
+    ∀ ξ η, Tendsto (fun k ↦ ⟪T k η, O k (T₀ k ξ)⟫_ℂ) atTop (𝓝 ⟪η, W ξ⟫_ℂ)'''
+
+[[definition]]
+id = "exterior-comparison"
+term = "exterior comparison of a code with the code of the vacuum"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $\pi_I\colon\BH{H}\to\BH{K}$ maps for every proper arc $I$, $E_k$ word spaces with bases, $T^0_k\colon H\to E_k$ and $T_k\colon K\to E_k$ as in \dref{exterior-limit}, and $\ell\in\RR$. The code $(T_k)$ has the exterior comparison with $(T^0_k)$ up to $\ell$ if for every proper arc $I$ shorter than $\ell$ \dref{short-arc} the vectors $W\xi$, where $\xi\in H$ and $W$ is a limit of exterior operators between $(T^0_k)$ and $(T_k)$ for $I$ \dref{exterior-limit} with $\pi_I(a)W=Wa$ for all $a\in A(I)$, span a dense subspace of $K$.'''
+notes = '''Brief §2.3 and condition 1 of the advisor (2026-12-22). File Defs/ExteriorComparison. This is the upper bound on common local operators that sector-vector-code and sector-spins do not contain: an operator on the bins of I that acts as z_0 on the vacuum and as z_s on K satisfies z_s W = W z_0, hence z_s = π_I(z_0) if z_0 ∈ A(I). It excludes the tagged code of sector-vector-code for every arc it covers (review 2, §2). It is a condition on the particular codes, so an existence theorem has to give it for the same code or the same spins in which it gives the sectors. For ℓ ≤ 0 it is empty; the construction of the net side reaches every ℓ < 1, with a code that depends on ℓ. Example: the vacuum code compared with itself, by O_k = 1 and W = 1 (module exterior-example). Read by GPT-6.2 Sol, modules/sector-definitions/review-2.md: accept.'''
+lean = "CftAnyons.CircleNet.HasExteriorComparison"
+lean_status = "todo"
+uses = ["exterior-limit", "circle-net", "proper-circle-arc", "short-arc"]
+lean_form = '''def CircleNet.HasExteriorComparison (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    {n : ℕ → ℕ} [∀ k, NeZero (n k)] {β : ℕ → Type*} {E : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (E k)] [∀ k, InnerProductSpace ℂ (E k)]
+    (b : ∀ k, HilbertBasis (ZMod (n k) → β k) ℂ (E k)) (T₀ : ∀ k, H →L[ℂ] E k)
+    (T : ∀ k, K →L[ℂ] E k) (ℓ : ℝ) : Prop :=
+  ∀ I : ProperArc, I.IsShorterThan ℓ →
+    Dense (Submodule.span ℂ {ζ : K | ∃ (W : H →L[ℂ] K) (ξ : H), IsExteriorLimit b T₀ T I W ∧
+      (∀ a ∈ A.algebras I, π I a ∘L W = W ∘L a) ∧ W ξ = ζ} : Set K)'''
+
+[[definition]]
+id = "tower-exterior-comparison"
+term = "exterior comparison on a finite spin tower"
+statement = '''Let $F$ be a finite spin tower \dref{finite-spin-tower} of the net $A$ with bins $n_k$, letters $d_k$ and encodings $T^0_k$ of the vacuum, $\pi_I\colon\BH{H}\to\BH{K}$ maps for every proper arc $I$, and $T_k$ operators from $K$ to the spin space \dref{spin-word-space} with $n_k$ bins and $d_k$ letters. Then $(T_k)$ has the exterior comparison on $F$ up to $\ell$ if it has the exterior comparison with $(T^0_k)$ up to $\ell$ \dref{exterior-comparison} for the bases of words \dref{spin-word-basis}.'''
+notes = '''The form in which the net side delivers the exterior comparison and the lattice side uses it: one tower F for the whole list, and the encodings T s of the finite spins (sector-spins) on that F. File Defs/ExteriorComparison. Read by GPT-6.2 Sol, modules/sector-definitions/review-2.md: accept.'''
+lean = "CftAnyons.FiniteSpinTower.HasExteriorComparison"
+lean_status = "todo"
+uses = ["exterior-comparison", "finite-spin-tower", "spin-word-space", "spin-word-basis", "sector-spins"]
+lean_form = '''def FiniteSpinTower.HasExteriorComparison {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (F : FiniteSpinTower A R X) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    (T : ∀ k, K →L[ℂ] SpinWords (F.n k) (F.d k)) (ℓ : ℝ) : Prop :=
+  A.HasExteriorComparison π (fun k ↦ spinWordBasis (F.n k) (F.d k)) F.T T ℓ'''
