@@ -161,8 +161,8 @@ theorem LatticeVacuumModel.isTimeResolution (𝓛 : LatticeVacuumModel Y Y' T W)
     (hdyn : NetDynamics A.vacuum Rot X) {j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G}
       {J : H →ₗᵢ[ℂ] G}
     {σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)}
-    (Q : IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ) {f : ℝ → ℂ} (hf : Integrable f) (hf1 : ∫ u, f u =
-      1)
+    (Q : IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ) {f : ℝ → ℂ} (hf : Integrable f)
+    (hf1 : ∫ u, f u = 1)
     {η : ℕ → ℝ} (hη : ∀ k, 0 < η k) (hη0 : Tendsto η atTop (𝓝 0))
     (hηc : Tendsto (fun k ↦ η k * T.c k) atTop atTop) :
     IsTimeResolution (fun k ↦ stageProjection Y _ (𝓛.h k)) j J f η := by
@@ -213,14 +213,14 @@ theorem LatticeVacuumModel.isTimeResolution (𝓛 : LatticeVacuumModel Y Y' T W)
   have hι (y) : y ∈ sparsePrefixSpace (T.n k) (W.R k) (Fin (T.d k)) (T.n k * W.R k) ↔ ∃ x : Z, ι x =
       y :=
     ⟨fun h ↦ ⟨⟨y, h⟩, rfl⟩, fun ⟨x, hx⟩ ↦ hx ▸ x.2⟩
-  obtain ⟨hE, hQ, hQc, hQE, hQg⟩ := FiniteSpinTower.sparse_code (𝒳 := Z) T k hR0 (W.energy_lt k) ι
-      hι
+  obtain ⟨hE, hQ, hQc, hQE, hQg⟩ := FiniteSpinTower.sparse_code (𝒳 := Z) T k hR0 (W.energy_lt k)
+    ι hι
   have h5 (y : EuclideanSpace ℂ (Fin (T.n k * W.R k) → Option (Fin (T.d k)))) :
       (adjoint (𝕜 := ℂ) (E := Z) ι.toContinuousLinearMap) y = Z.orthogonalProjectionOnto y := by
     refine ext_inner_right ℂ fun z ↦ (adjoint_inner_left _ _ _).trans ?_
     exact (Submodule.inner_orthogonalProjectionOnto_eq_of_mem_right z y).symm
-  refine hband (stageProjection Y _ (𝓛.h k)) ((𝓛.isSelfAdjoint k).map _) _ hQ V hV1 (fun x y ↦ ?_) X
-      hdyn.nonneg
+  refine hband (stageProjection Y _ (𝓛.h k)) ((𝓛.isSelfAdjoint k).map _) _ hQ V hV1 (fun x y ↦ ?_)
+    X hdyn.nonneg
     hdyn.le_one hdyn.injective _ hE hQE (𝓛.tower.Λ k) (𝓛.tower.norm_le_one k) ?_ (T.c k) hQg
       (fun x hx ↦ ?_)
     (η k) (hη k) hk1 hkS φ
@@ -247,8 +247,8 @@ theorem LatticeVacuumModel.isTimeResolution_inv (𝓛 : LatticeVacuumModel Y Y' 
     (hdyn : NetDynamics A.vacuum Rot X) {j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G}
       {J : H →ₗᵢ[ℂ] G}
     {σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)}
-    (Q : IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ) {f : ℝ → ℂ} (hf : Integrable f) (hf1 : ∫ u, f u =
-      1) :
+    (Q : IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ) {f : ℝ → ℂ} (hf : Integrable f)
+    (hf1 : ∫ u, f u = 1) :
     IsTimeResolution (fun k ↦ stageProjection Y _ (𝓛.h k)) j J f fun k ↦ (T.n k : ℝ)⁻¹ := by
   have hn0 (k) : k + 2 ≤ T.n k := by
     induction k with

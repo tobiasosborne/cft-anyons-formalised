@@ -79,8 +79,8 @@ theorem tendsto_average_stripUnitary {X : H →L[ℂ] H} (h0 : 0 ≤ X) (h1 : X 
     (hg : Integrable g) (hg1 : ∫ u, g u = 1) {η : ℕ → ℝ} (hη : ∀ k, 0 < η k) (hη0 :
       Tendsto η atTop (𝓝 0))
     {x : ℕ → H} {ξ : H} (hx : Tendsto x atTop (𝓝 ξ)) :
-    Tendsto (fun k ↦ ∫ t : ℝ, ((η k : ℂ)⁻¹ * g (t / η k)) • stripUnitary X t (x k)) atTop (𝓝 ξ) :=
-      by
+    Tendsto (fun k ↦ ∫ t : ℝ, ((η k : ℂ)⁻¹ * g (t / η k)) • stripUnitary X t (x k)) atTop
+      (𝓝 ξ) := by
   have hU0 : stripUnitary X 0 ξ = ξ := by
     have hh : stripUnitary X 0 = 1 := by
       have hd := (IsSelfAdjoint.of_nonneg h0).denseRange_of_injective hinj
@@ -275,8 +275,8 @@ theorem FiniteSpinTower.sparse_code (T : FiniteSpinTower A Rot X) (k : ℕ) {R :
       have hs (r : ℝ) (z : EuclideanSpace ℂ (Fin (T.n k * R) → Option (Fin (T.d k)))) :
           ⟪V x, r • z⟫_ℂ = (r : ℂ) * ⟪V x, z⟫_ℂ := by
         rw [← Complex.coe_smul, inner_smul_right]
-      rw [← hVi, hQc, hQ, map_smul, inner_add_right, inner_smul_right, hs, inner_sub_right, hxy,
-          hxx]
+      rw [← hVi, hQc, hQ, map_smul, inner_add_right, inner_smul_right, hs, inner_sub_right,
+        hxy, hxx]
       norm_cast
     rw [e]
     have h4 : ‖y‖ ^ 2 ≤ ‖x‖ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hyx 2
