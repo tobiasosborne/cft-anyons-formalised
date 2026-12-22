@@ -19,8 +19,8 @@ import Mathlib.Analysis.CStarAlgebra.Spectrum
 Let one bounded arc `I₀` of a Haag dual, strongly additive and inner continuous net have the algebra
 `U (B(E) ⊗ 1) U*`. A locally normal representation `σ` of the bounded arcs that is the identity on
 the arcs disjoint from `I₀` maps the algebra of `I₀` into itself. So it gives a normal
-representation of `B(E)` on `E`, which contains the identity representation. The isometry lies in the
-algebra of `I₀` and intertwines `σ` with the identity on every bounded arc.
+representation of `B(E)` on `E`, which contains the identity representation. The isometry lies in
+the algebra of `I₀` and intertwines `σ` with the identity on every bounded arc.
 
 The localised endomorphism and the conjugates are the identity map. So local rigidity by itself
 tests nothing about type III. For nets with the three properties it is equivalent to charge
