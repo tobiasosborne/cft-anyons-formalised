@@ -148,6 +148,7 @@ import CftAnyons.Defs.PlaneWaveTower
 import CftAnyons.Defs.PolarIsometry
 import CftAnyons.Defs.PowerDomain
 import CftAnyons.Defs.PrincipalRoot
+import CftAnyons.Defs.ProgramSite
 import CftAnyons.Defs.ProperArc
 import CftAnyons.Defs.ProtectedBandHamiltonian
 import CftAnyons.Defs.PunctureOffDiagonal
@@ -354,6 +355,7 @@ import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
 import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.LpWeightedCompContinuity
+import CftAnyons.ForMathlib.MatchingContraction
 import CftAnyons.ForMathlib.MultilinearDenseSpan
 import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
@@ -463,6 +465,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProbeKernel
 import CftAnyons.Results.Carrier.ProbeSeam
+import CftAnyons.Results.Carrier.ProbeTrials
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.RingClockFamily
@@ -474,6 +477,8 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorClockLocal
+import CftAnyons.Results.Carrier.SectorClockLocal.Terms
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
