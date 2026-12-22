@@ -10,6 +10,7 @@ public import CftAnyons.Defs.LocalRigidity
 public import CftAnyons.Defs.NetIntertwiner
 public import CftAnyons.Defs.PastedRepresentation
 public import CftAnyons.Defs.TwoCopyTransition
+public import CftAnyons.Defs.VacuumIntertwiner
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.SectorLocalisation
 import CftAnyons.Results.Nets.ShortArcExtension
@@ -47,6 +48,49 @@ theorem IsLocallyNormalFamily.netIntertwiner_of_line (hadd : A.IsStronglyAdditiv
     A.IsNetIntertwiner ρ π S :=
   hρ.intertwiner_of_line_family hadd hinner hπ S h
 
+/-- Let infinity lie off the closure of cell `i` enlarged by the middles at its two ends, and let
+`S` be an intertwiner from the vacuum. A family that is unitarily equivalent to the vacuum on each
+proper arc has the intertwiner `Place_i(u) S V` into the pasted representation, for a unitary `u`
+and a unitary `V` that trivialises the family on every proper arc disjoint from the core.
+Auxiliary to `module: reference-sector-copy.exists` and `module: sector-cell-copy.exists`. -/
+theorem IsPasted.exists_core_sector_intertwiner {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
+    {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π₀ : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous) (hHD : A.IsHaagDual)
+    (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    (h : A.IsPasted x r W π₀) (i : Fin n)
+    (hi : OnePoint.infty ∉ circleTurnPoint '' Icc (x i - r i) (nextCut x i + r (i + 1)))
+    {S : H →L[ℂ] HilbertTensorPow H n} (hS : A.IsVacuumIntertwiner π₀ S)
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (hπ : A.IsLocallyNormalFamily univ π)
+    (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)) :
+    ∃ (u : unitary (H →L[ℂ] H)) (V : K ≃ₗᵢ[ℂ] H),
+      (∀ I : ProperArc, Disjoint (I : Set (OnePoint ℝ))
+          (circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1))) →
+        ∀ a ∈ A.algebras I, ∀ ξ, V (π I a ξ) = a (V ξ)) ∧
+      A.IsNetIntertwiner π π₀ (HilbertTensorPow.place i (u : H →L[ℂ] H) ∘L S ∘L
+        (V.toContinuousLinearEquiv : K →L[ℂ] H)) := by
+  -- The sector `ρ` in the core `C` of the cell, and its transporter `u`.
+  obtain ⟨lam, hlam, hlamπ⟩ := (h.family.mono (subset_univ {I | I.IsBounded})).exists_line
+  obtain ⟨C, hC, hCi, htrans⟩ := h.exists_cell_transport hadd hn hx hW i hi hlam hlamπ
+  obtain ⟨ρ, V, hρ, hρt, hV, htriv⟩ := hπ.exists_localised_trivial_off hHD hadd hloc C hC
+  obtain ⟨u, hu, hT⟩ := htrans ρ hρ hρt
+  refine ⟨⟨u, hu⟩, V, fun I hI ↦ htriv I (hCi ▸ hI),
+    hπ.netIntertwiner_of_line hadd hinner h.family _ fun J hJ a ha ↦ ?_⟩
+  -- On the line the operator in the slot moves `a` to `ρ a`, which acts on the vacuum copy.
+  have hmove : lam a * HilbertTensorPow.place i u = HilbertTensorPow.place i u * lam (ρ a) := by
+    rw [← hT J hJ a ha, ← map_star, star_star, ← mul_assoc, ← mul_assoc, ← map_mul,
+      Unitary.mul_star_self_of_mem hu, map_one, one_mul]
+  obtain ⟨L, hL, hCL, hJL⟩ := ProperArc.exists_bounded_superarc hC hJ
+  have hρa := hρ.endo L hL hCL a (A.algebras.monotone hJL ha)
+  ext ξ
+  change π₀ J a (HilbertTensorPow.place i u (S (V ξ))) =
+    HilbertTensorPow.place i u (S (V (π J a ξ)))
+  rw [← hlamπ J hJ ha, hV J hJ a ha]
+  refine (DFunLike.congr_fun hmove (S (V ξ))).trans (congrArg (HilbertTensorPow.place i u) ?_)
+  rw [hlamπ L hL hρa]
+  exact DFunLike.congr_fun (hS L _ hρa) (V ξ)
+
 /-- **Copies of sectors.** A pasted representation along three or more cuts contains every locally
 normal family that is unitarily equivalent to the vacuum representation on each proper arc.
 `module: reference-sector-copy.exists` -/
@@ -62,31 +106,15 @@ theorem IsPasted.exists_sector_isometry {n : ℕ} [NeZero n] {x r : Fin n → �
     (hπ : A.IsLocallyNormalFamily univ π)
     (hloc : ∀ J : ProperArc, ∃ V : K ≃ₗᵢ[ℂ] H, ∀ a ∈ A.algebras J, ∀ ξ, V (π J a ξ) = a (V ξ)) :
     ∃ J : K →ₗᵢ[ℂ] HilbertTensorPow H n, A.IsNetIntertwiner π π₀ J.toContinuousLinearMap := by
-  -- The vacuum copy `S`, the sector `ρ` in the core `C` of one cell, and its transporter `u`.
   obtain ⟨S, hSS, hSπ⟩ := h.exists_vacuum_isometry hadd hinner hrigid hS hU hn hx hW
-  obtain ⟨lam, hlam, hlamπ⟩ := (h.family.mono (subset_univ {I | I.IsBounded})).exists_line
   obtain ⟨i, hi⟩ := exists_cell_off_infty hx hn
-  obtain ⟨C, hC, htrans⟩ := h.exists_cell_transport hadd (by omega) hx hW i hi hlam hlamπ
-  obtain ⟨ρ, V, hρ, hρt, hV⟩ := hπ.exists_localised hHD hadd hloc C hC
-  obtain ⟨u, hu, hT⟩ := htrans ρ hρ hρt
+  obtain ⟨u, V, -, hT⟩ := h.exists_core_sector_intertwiner hadd hinner hHD (by omega) hx hW i hi
+    hSπ hπ hloc
   let T : unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
-    ⟨HilbertTensorPow.place i u, Unitary.map_mem (HilbertTensorPow.place i) hu⟩
+    ⟨HilbertTensorPow.place i u, Unitary.map_mem (HilbertTensorPow.place i) u.2⟩
   let S' : H →ₗᵢ[ℂ] HilbertTensorPow H n :=
     ⟨S.toLinearMap, S.norm_map_iff_adjoint_comp_self.2 hSS⟩
-  refine ⟨(Unitary.linearIsometryEquiv T).toLinearIsometry.comp (S'.comp V.toLinearIsometry),
-    hπ.netIntertwiner_of_line hadd hinner h.family _ fun J hJ a ha ↦ ?_⟩
-  -- On the line the operator in the slot moves `a` to `ρ a`, which acts on the vacuum copy.
-  have hmove : lam a * T.1 = T.1 * lam (ρ a) := by
-    rw [← hT J hJ a ha, ← map_star, star_star, ← mul_assoc, ← mul_assoc, ← map_mul,
-      Unitary.mul_star_self_of_mem hu, map_one, one_mul]
-  obtain ⟨L, hL, hCL, hJL⟩ := ProperArc.exists_bounded_superarc hC hJ
-  have hρa := hρ.endo L hL hCL a (A.algebras.monotone hJL ha)
-  ext ξ
-  change π₀ J a (T.1 (S (V ξ))) = T.1 (S (V (π J a ξ)))
-  rw [← hlamπ J hJ ha, hV J hJ a ha]
-  refine (DFunLike.congr_fun hmove (S (V ξ))).trans (congrArg T.1 ?_)
-  rw [hlamπ L hL hρa]
-  exact DFunLike.congr_fun (hSπ L _ hρa) (V ξ)
+  exact ⟨(Unitary.linearIsometryEquiv T).toLinearIsometry.comp (S'.comp V.toLinearIsometry), hT⟩
 
 /-- The trivial net and its vacuum representation satisfy all hypotheses together. -/
 example {n : ℕ} [NeZero n] (hn : 3 ≤ n) {x r : Fin n → ℝ} (hx : IsCircleCuts x r)

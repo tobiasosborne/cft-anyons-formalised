@@ -151,11 +151,6 @@ theorem IsEvenPart.range_subset (hj : IsEvenPart c Ω j) {K : Submodule ℂ F}
   rintro _ ⟨T, hT, rfl⟩
   exact apply_mem_of_mem_adjoin (by rintro _ ⟨f, g, rfl⟩; exact hcK f g) hT Ω hΩ
 
-omit [CompleteSpace F] [CompleteSpace H] in
-/-- The vacuum lies in the even part. `db: fock-even-part` -/
-theorem IsEvenPart.vacuum_mem_range (hj : IsEvenPart c Ω j) : Ω ∈ Set.range j :=
-  hj ▸ subset_closure ⟨1, one_mem _, rfl⟩
-
 /-- The range of an even part is invariant under the products of two field operators.
 `module: even-algebra-rules.invariant` -/
 theorem IsEvenPart.apply_mem_range (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
