@@ -396,6 +396,19 @@ realised. The trivial net is the only net known in the library to satisfy the hy
 `tensor-slot-extension` and `transition-gate-rules` (88d14cd) are verified. Claude is at 98 per cent of the week: one worker each for clock
 and nets, stop at 99. After the reset at 17:00 both go on, up to 3 points over the new pace.
 
+12:10: work stopped (Tobias), everything in flight landed.
+- **Crash at 11:45.** The machine went down during a merge. Two automatic commits were lost and made again; no proof was lost.
+- **Verified since 11:32:** `scaling-limit-products`, `scaling-limit-vacuum`, `short-time-band` (d0f4904), `cut-change`,
+  `refinement-gates` (f41d586, 838 outputs in the gate). 267 modules are verified, 6 are open. The lattice half of L94 is verified for a net
+  with a finite spin tower as hypothesis; L38 §§3 and 4 are verified without the vacuum copy of the source, with other gates than the source.
+- **Open for L94:** the cyclic vector code (step 4). Interfaces of `run-operators`, `word-fibres`, `label-creation` and `grid-cut-law` are on
+  `main`; the draft is on the branch `t3/lean-word-fibres`, without `sorry` and not reviewed. Not started: `spread-isometry`, the gap lemma,
+  `moving-vacuum`, the circuit, the lifts. That J_k intertwines the vacuum where the weight is not zero is a paper proof only.
+- **Next, clock:** `lattice-time-width` (Lamport proof, review, Lean), the review of `modules/uniform-inverse/proposal.md`, then the interface
+  `uniform-inverse-of-code`. Drafts on the branch `t3/lattice-vacuum-limit-draft`.
+- **Next, nets:** `run-operators`, `word-fibres`, `label-creation`, `grid-cut-law`, `spread-isometry`, the gap lemma, `moving-vacuum`.
+- The trivial net is the only net known in the library to satisfy all hypotheses. Nothing runs, and nothing starts without a new message.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
