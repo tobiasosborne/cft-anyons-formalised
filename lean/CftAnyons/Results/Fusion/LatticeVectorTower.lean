@@ -54,19 +54,17 @@ noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Center MonoidalCategory ExactPairing CftAnyons
-open ContinuousLinearMap Filter Set Topology
-open scoped BigOperators DaggerCategory InnerProductSpace
+open CategoryTheory MonoidalCategory ExactPairing CftAnyons
+open ContinuousLinearMap Filter Topology
 
 namespace CategoryTheory.Center
-
-open CftAnyons.UnitChart
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
+-- The statement is one long conjunction over the stages; elaborating it takes most of the time.
 /-- The lattice tower of a finite spin tower. `module: lattice-vector-tower.tower` -/
 theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
     [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')

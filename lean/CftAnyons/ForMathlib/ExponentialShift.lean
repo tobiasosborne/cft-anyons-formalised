@@ -24,7 +24,6 @@ carry it through a representation, and move an evolution estimate along an isome
 noncomputable section
 
 open ContinuousLinearMap Filter Set Topology
-open scoped ComplexOrder InnerProductSpace
 
 namespace CftAnyons
 

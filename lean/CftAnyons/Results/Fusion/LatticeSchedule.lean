@@ -24,13 +24,9 @@ noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Center MonoidalCategory ExactPairing CftAnyons
-open ContinuousLinearMap Filter Set Topology
-open scoped BigOperators DaggerCategory InnerProductSpace
+open CategoryTheory MonoidalCategory CftAnyons
 
 namespace CategoryTheory.Center
-
-open CftAnyons.UnitChart
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]

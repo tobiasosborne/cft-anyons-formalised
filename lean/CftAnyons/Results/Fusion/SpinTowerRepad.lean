@@ -25,8 +25,8 @@ code.
 
 noncomputable section
 
-open ContinuousLinearMap Filter Topology
-open scoped ComplexOrder InnerProductSpace
+open ContinuousLinearMap Filter
+open scoped ComplexOrder
 
 namespace CftAnyons
 
