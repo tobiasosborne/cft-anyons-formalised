@@ -512,3 +512,39 @@ lean_form = '''def wordComparison {n R d : ℕ} [NeZero n] (hR : 0 < R) : SpinWo
         Words n R (Fin d))) ∘L
       innerSL ℂ (EuclideanSpace.single w (1 : ℂ) : SpinWords n d)'''
 uses = ["spin-word-space", "sparse-clock-word-space", "idle-letter", "sparse-word"]
+
+[[definition]]
+id = "spin-gate"
+term = "spin operator on the groups of blocks"
+statement = '''For decorated letters embedded by $b$ as morphisms $\funit\to B$ and an operator $A$ on the functions of spin words of length $r$, the endomorphism of $B^{\otimes rR}$ that is, through the regrouping $(B^{\otimes R})^{\otimes r}\cong B^{\otimes rR}$ (\dref{block-power-iso}), the gate (\dref{word-gate}) of the group letters (\dref{group-copies}) with the matrix of $A$ on the spin letters tensored with the identity on the marks.'''
+notes = '''L41 §2, L57: the lift of a spin operator, zero off the group code. Lean draft scratch/clock/Last.lean. Added 2026-12-22 by the orchestrator of the clock tranche.'''
+lean = "CategoryTheory.spinGate"
+lean_status = "todo"
+lean_form = '''def spinGate {B : C} {n R d r : ℕ} (b : Letter n R (Fin d) → (𝟙_ C ⟶ B))
+    (A : EuclideanSpace ℂ (Fin r → Fin d) →L[ℂ] EuclideanSpace ℂ (Fin r → Fin d)) :
+    tensorPow B (r * R) ⟶ tensorPow B (r * R) :=
+  (blockPowerIso B R r).inv ≫
+    wordGate (groupCopies b) r (fun p q ↦
+      if (fun i ↦ (p i).2) = (fun i ↦ (q i).2) then
+        ⟪(EuclideanSpace.single (fun i ↦ (q i).1) 1 : EuclideanSpace ℂ (Fin r → Fin d)),
+          A (EuclideanSpace.single (fun i ↦ (p i).1) 1)⟫_ℂ else 0) ≫
+    (blockPowerIso B R r).hom'''
+uses = ["word-gate", "group-copies", "block-power-iso"]
+
+[[definition]]
+id = "spin-arc-operator"
+term = "spin operator on an arc of bins"
+statement = '''For an operator $A$ on the functions of words of length $r$ in $\{0,\dots,d-1\}$ and $j\in\ZZ$, the operator on the spin word space of $n$ bins (\dref{spin-word-space}) whose matrix element between two words is that of $A$ between their restrictions to the bins $j,\dots,j+r-1$ modulo $n$ if they agree at the other bins, and $0$ otherwise.'''
+notes = '''L41 §2: A on the bins of an arc and the identity on the others. Meant for r ≤ n; for r > n the bins repeat. Lean draft scratch/clock/Last.lean. Added 2026-12-22 by the orchestrator of the clock tranche.'''
+lean = "CftAnyons.spinArc"
+lean_status = "todo"
+lean_form = '''def spinArc {n d r : ℕ} [NeZero n] (j : ℤ)
+    (A : EuclideanSpace ℂ (Fin r → Fin d) →L[ℂ] EuclideanSpace ℂ (Fin r → Fin d)) :
+    SpinWords n d →L[ℂ] SpinWords n d :=
+  let pos (i : Fin r) : ZMod n := (j : ZMod n) + (i.val : ZMod n)
+  ((EuclideanSpace.basisFun _ _).toBasis.constr ℂ fun w ↦
+    ∑ w' : ZMod n → Fin d, (if ∀ i ∉ Set.range pos, w i = w' i then
+        ⟪(EuclideanSpace.single (w' ∘ pos) 1 : EuclideanSpace ℂ (Fin r → Fin d)),
+          A (EuclideanSpace.single (w ∘ pos) 1)⟫_ℂ else 0) •
+      EuclideanSpace.single w' (1 : ℂ)).toContinuousLinearMap'''
+uses = ["spin-word-space"]
