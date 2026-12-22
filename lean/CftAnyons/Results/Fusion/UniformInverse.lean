@@ -30,11 +30,12 @@ implements its time translations. Then the time translates of the realised algeb
 algebras of the double cones.
 
 The hypotheses on the net are the fields of `IsRationalVacuumNet`. They include the split property
-and charge cancellation, the fields `split` and `rigid`. That the nets of L94 have charge
-cancellation is not proved in this file. In Lean the trivial net on `ℂ` and the ultralocal net of
-`exists_isRationalVacuumNet_code` satisfy all fields. The second lives on an infinite-dimensional
-space and has non-commutative arc algebras. It is not a conformal field theory and is no evidence
-for the theorem.
+and charge cancellation, the fields `split` and `rigid`. L94 assumes finite two-interval index in
+place of charge cancellation. Under the other fields the index implies it, and the theorem for nets
+with finite index is `CategoryTheory.Center.uniformInverse_completelyRational`. In Lean the trivial
+net on `ℂ` and the ultralocal net of `exists_isRationalVacuumNet_code` satisfy all fields. The
+second lives on an infinite-dimensional space and has non-commutative arc algebras. It is not a
+conformal field theory and is no evidence for the theorem.
 
 Each term of the Hamiltonian of a ring of `M` sites acts on two neighbouring blocks of `O(log M)`
 sites. The coefficients are computed from the supplied energy `-log X`: one term contains the whole
@@ -82,9 +83,10 @@ category. The dual of the site is a dual in the centre and a standard dual of th
 objects.
 
 This is a theorem on nets with the split property and charge cancellation, the fields `split` and
-`rigid` of `IsRationalVacuumNet`. The first is a hypothesis of L94, the second is not. That the nets
-of L94 have it rests on theorems of the literature and on arguments that are not in Lean. The
-identification of the sectors of the net with `Z(𝒞)` is not part of the statement.
+`rigid` of `IsRationalVacuumNet`. The first is a hypothesis of L94, the second is not. Under
+the other fields it follows from finite two-interval index, the hypothesis of L94, by
+`IsCompletelyRationalVacuumNet.isRationalVacuumNet`, which is not used here. The identification of
+the sectors of the net with `Z(𝒞)` is not part of the statement.
 
 Each term of the Hamiltonian of a ring of `M` sites acts on two neighbouring blocks of `O(log M)`
 sites. The coefficients are computed from the supplied energy `-log X`: one term contains the whole
@@ -172,9 +174,10 @@ both heats and the interval algebras, both real-time evolutions, the products of
 lattice representatives and of time averages, the vacuum as limit of the ground states, and the
 rotations.
 
-What separates it from L94 §1: the nets have charge cancellation, which L94 derives from a finite
-two-interval index and which is not proved here. Everything said at `uniformInverse` on the
-Hamiltonians, on the order of the choices and on the sectors holds here too.
+It assumes charge cancellation of the nets, where L94 §1 assumes finite two-interval index. Under
+the other hypotheses the index implies charge cancellation. The headline theorem
+`uniformInverse_completelyRational` is this theorem for nets with finite index. Everything said at
+`uniformInverse` on the Hamiltonians, on the order of the choices and on the sectors holds here too.
 `module: uniform-inverse.clauses` -/
 theorem uniformInverse_clauses :
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)

@@ -1,9 +1,13 @@
 # What the bridges need and our nets do not carry
 
+**Status, 2026-12-22, evening: both bridges are verified in Lean, and the light translations are not needed.** The bridge `rigid` is `rigidity-from-finite-index`. It takes finite two-interval index and fields of the star, for the chiral and for the
+time-zero net alike: no modular PCT, no positive energy, no light translations and no literature truth. The star for nets with finite two-interval index is `uniform-inverse-completely-rational`. The proof is route D of `modules/bridge-rigid/design.md`.
+§§1, 3 and 4 below are the record of the route through Kawahigashi, Longo and Müger, which was not taken. What they say on a missing notion of index and on light translations is out of date. §2 stands.
+
 By the orchestrator of the star (Claude Opus 5.6), 2026-12-22, for the advisor. Nobody has reviewed this. It rests on the report of the tranche hypotheses, `audits/2026-12-22-net-hypotheses.md` (cited as NH, unreviewed), on
 `audits/2026-12-22-hypotheses-on-a-known-net.md` (reviewed by Sol), on the blessed truths named below, and on L94 §1 and L76 §§1–2 at `a19ec78`. Bridge: "a net of L94 §1 has the property that the star assumes".
 
-## 1. Short answer
+## 1. Short answer (`rigid`: superseded)
 
 | Bridge | Chiral case | Full case |
 |---|---|---|
@@ -32,7 +36,7 @@ Wanted: a unitary `W` with `W ab W* = a ⊗ b` for `a ∈ A(I₁)`, `b ∈ A(I�
 - Full: `HasSplitProperty` of the time-zero net is a hypothesis of L94 §1. No theorem that starts from our fields gives it (NH §4).
 - The field `split` of `rational-vacuum-net` is therefore `HasSplitProperty`. The star assumes the split property as the literature defines it, and only `rigid` is left in conclusion form.
 
-## 3. `rigid`
+## 3. `rigid` (superseded, the route that was not taken)
 
 By NH §3 it is enough that every transportable localised `ρ` has a transportable localised `η` and an isometry `T` with `ρ(η(a))T = Ta`. That comes from `klm-sector-decomposition` (some irreducible summand of finite dimension) and
 `klm-pct-sector-conjugates` (its conjugate). Both assume a completely rational line net with modular PCT. NH derives the localisation and the transport from the fields.
@@ -63,7 +67,7 @@ invariant vector, follows from `dynamics`: a vector that `U` fixes is fixed by e
   Then 3 and 4 follow from the geometry of double cones, isotony, `haag` and inner continuity. The sign of `s` on the first ray has to be checked against `a_R = t - x` when the entry is written.
 - `stripUnitary X` is no substitute. It is the cylinder time, a rotation of both rays, and not a translation of the line. In a representation of the two lifted Möbius groups its positivity would give that of the light translations, but the star has no such representation.
 
-## 4. Proposal
+## 4. Proposal (points 2 and 3 superseded)
 
 1. The field `split` as in §2 (done).
 2. Entry `cylinder-net-light-translations` (structure of §3) as a hypothesis of a bridge module only. The star itself does not change.
