@@ -2,12 +2,14 @@ id = "ring-clock-form"
 title = "The clock Hamiltonian of the ring as a sum of arc operators"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "5f0ba875e758dcfa18858753d6ee2319e13004e8d40b3dfa9a56b15a0b30d6b9"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Carrier.RingClockForm"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
 reviewer = ""
 notes = '''Finding B1 of audits/2026-12-22-neutral-ring-heat.md and ruling of the advisor of 2026-12-22: the Hamiltonian of L41 is defined once, for every object of the centre, as a sum of arc operators on one and two blocks. This module lands the definitions of the ring clock and ties the two readings together: the sum of arc operators and s⁵⁴C + X. In the review the equality is proved for the neutral ring against the first draft (hamiltonian_eq_at in scratch/review-neutral-ring-heat/CheckB.lean); here it is stated at every z, so the neutral case is an instance. The output unit links the unused projection written with the unit copies (the form of unit-code-sector and all-puncture-lower-bound) with the gate of the identity matrix (finding C2).'''
 
@@ -75,14 +77,14 @@ ref = "unused-projection"
 name = "split"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' B B' : C) [ExactPairing z.1 a'] [ExactPairing B B']
-    [IsStandard B B'] {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (b : Letter n R V → (𝟙_ C ⟶ B)) (h : 2 ≤ n * R)
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V)) :
     clockHamiltonian z a' B B' b h K =
       ((((n * R : ℕ) : ℝ) ^ 2) ^ 54) • ringClockSelector z a' B B' b h +
         ringClockRemainder z a' B B' b h K'''
-statement = '''Let $z$ be an object of the unitary centre, $B$ a standard solution, $N=nR\ge2$, $b$ a family of morphisms $\funit\to B$ indexed by the decorated letters (\dref{sparse-clock-letter}) and $K$ an operator on the data space. The clock Hamiltonian of the ring (\dref{ring-clock-hamiltonian}) is $H=s^{54}C+X$ with $s=N^2$, $C$ the clock selector of the ring (\dref{ring-clock-selector}) and $X$ the hopping and program part (\dref{ring-clock-remainder}).'''
+statement = '''Let $z$ be an object of the unitary centre, $B$ an object with a solution of the conjugate equations, $N=nR\ge2$, $b$ a family of morphisms $\funit\to B$ indexed by the decorated letters (\dref{sparse-clock-letter}) and $K$ an operator on the data space. The clock Hamiltonian of the ring (\dref{ring-clock-hamiltonian}) is $H=s^{54}C+X$ with $s=N^2$, $C$ the clock selector of the ring (\dref{ring-clock-selector}) and $X$ the hopping and program part (\dref{ring-clock-remainder}).'''
 lean = "CategoryTheory.Center.clockHamiltonian_eq"
 
 [[output]]

@@ -2,12 +2,14 @@ id = "clock-word-matrix"
 title = "Matrices of the clock operators on decorated words"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "1a7185d9f18b76d73bee2b4d608ba917019584a921076473b77bd3723234eba2"
 rows = ["L14", "L15", "L41"]
 source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Carrier.ClockWordMatrix"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "research/reviews/net-vector-lattice.md @ a19ec78"
 reviewer = ""
 notes = '''Finding B5 of audits/2026-12-22-neutral-ring-heat.md, question 3: the clock selector, the mark hopping and the program on words, defined by edges and fibres, have the matrix elements of the sums over bonds and sites of the local matrices of L41 §2. No category enters. L41 uses it without comment ("the local gates of C, G and B"). The review computed it in floating point for N ≤ 4 on all words, legal or not, and did not prove it. Ruling: if it fails for some N, R or d, stop and tell the advisor. Proof sketch: question 3 of the report. u is the input, w the output. The step needs j ≠ j + 1, that is N ≥ 2; at N = 2 the bonds (0,1) and (1,0) are different and both count.'''
 
@@ -136,7 +138,7 @@ lean = "CftAnyons.UnitChart.inner_markHopping"
 
 [[output]]
 name = "program"
-type = '''{n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V] (h : 2 ≤ n * R)
+type = '''{n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
     (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
       EuclideanSpace ℂ (Fin (n * R) → Option V))
     (u w : Fin (n * R) → Letter n R V) :
@@ -144,5 +146,5 @@ type = '''{n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V] (h : 2 ≤ n * R)
       blockDiag (program (((n * R : ℕ) : ℝ) ^ 2)⁻¹ K)
         (PiLp.single 2 (fun i ↦ (u i).1) (EuclideanSpace.single (fun i ↦ (u i).2) 1))⟫_ℂ =
     ∑ j, if ∀ i, i ≠ j → u i = w i then programSite K j ![u j] ![w j] else 0'''
-statement = '''In the same setting, for an operator $K$ on the data space and its program $B$ at $\delta=N^{-2}$ (\dref{sparse-clock-program}) on all word fibres, $\ip{e_w}{Be_u}$ is the sum, over the sites $j$ such that $u$ and $w$ agree outside $j$, of the entries of the one-site matrix of the program at $j$ (\dref{program-site}) from $u_j$ to $w_j$.'''
+statement = '''In the same setting, but for every $n$ and $R$, for an operator $K$ on the data space and its program $B$ at $\delta=N^{-2}$ (\dref{sparse-clock-program}) on all word fibres, $\ip{e_w}{Be_u}$ is the sum, over the sites $j$ such that $u$ and $w$ agree outside $j$, of the entries of the one-site matrix of the program at $j$ (\dref{program-site}) from $u_j$ to $w_j$.'''
 lean = "CftAnyons.UnitChart.inner_program"
