@@ -211,7 +211,7 @@ theorem continuousAt_norm_inner {h h₂ F F₂ : Type*} [NormedAddCommGroup h] [
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (_hc₂ : IsFockRep c₂ Ω₂)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
     {X : Type*} [TopologicalSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂) (U : X → F ≃ₗᵢ[ℂ] F₂)
     (hU : ∀ s f x, U s (c f x) = c₂ (R s f) (U s x)) (s₀ : X)
     (hR : ∀ f, ContinuousAt (fun s ↦ R s f) s₀) {ι : Type*} (e : HilbertBasis ι ℂ h)
