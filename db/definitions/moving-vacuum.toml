@@ -18,7 +18,7 @@ term = "tensor product of one operator per slot"
 statement = '''For a Hilbert space $E$, $n\in\NN$ and bounded operators $a_0,\dots,a_{n-1}$ on $E$, $\PlaceAll{a}$ is the product of the operators $\Place{i}{a_i}$, $0\le i<n$ \dref{tensor-place}. It is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} that takes $x_0\otimes\dots\otimes x_{n-1}$ to $a_0x_0\otimes\dots\otimes a_{n-1}x_{n-1}$.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, ruling of 2026-12-22, there for unitaries only; stated for bounded operators, so that it is also the product called tens in the draft of word-fibres. File Defs/TensorPlaceAll. operator-tensor-power is the case of a constant family. Rules: value on product vectors, multiplicative, adjoint, unitary for unitaries, strongly continuous for strongly continuous families of unitaries, commutes with what commutes with every factor. The code turns slot i by the rotation back from its own cut. Example: n = 0 gives the identity of ℂ. Shared by the tranches words, law and circuit.'''
 lean = "CftAnyons.HilbertTensorPow.placeAll"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place", "bounded-operators"]
 lean_form = '''def HilbertTensorPow.placeAll [CompleteSpace E] {n : ℕ} (a : Fin n → E →L[ℂ] E) :
     HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n := ((List.finRange n).map fun i ↦ place i (a i)).prod'''
@@ -29,7 +29,7 @@ term = "moves of all cuts"
 statement = '''Let $n\ge1$ and let $V_i,V'_i\colon H\to\HTensor{H}{H}$ be unitaries for $i\in\{0,\dots,n-1\}$ \dref{hilbert-tensor}. $\CutMoves{V}{V'}$ is the unitary on $\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} that is the product of the gates $\PairPlace{i-1}{i}{\TransGate{V_i}{V'_i}}$ \dref{transition-gate}, \dref{tensor-pair-place}, where $i-1$ is taken modulo $n$. The gates of the even $i$ act first and those of the odd $i$ after them; within each of the two groups the product is in increasing order of $i$ from left to right. If $n=1$ it is the identity.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22, repair R4. File Defs/CutMoves. Gates at neighbouring cuts share a slot and need not commute, so the order of the two groups is part of the definition. For even n the gates of one group act on disjoint pairs of slots (cut-change.round), and their order does not matter. Rule: if i - 1 ≠ i for all i, the value is the product (odd group)(even group) of cut-change.change_all. Shared with the tranche circuit.'''
 lean = "CftAnyons.moveGates"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor", "hilbert-tensor-power", "transition-gate", "tensor-pair-place", "unitary"]
 lean_form = '''noncomputable def moveGates {n : ℕ} [NeZero n] (V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
@@ -42,7 +42,7 @@ term = "gates of the new cuts of all cells"
 statement = '''Let $n\in\NN$ and let $S_i,V_i\colon H\to\HTensor{H}{H}$ be unitaries for $i\in\{0,\dots,n-1\}$ \dref{hilbert-tensor}. $\CutInserts{S}{V}$ is the unitary on $\HTensorPow{H}{2n}$ \dref{hilbert-tensor-power} that is the product, in increasing order of $i$ from left to right, of the gates $\PairPlace{2i}{2i+1}{\TransGate{S_i}{V_i}}$ \dref{transition-gate}, \dref{tensor-pair-place}, \dref{even-label}, \dref{odd-label}.'''
 notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22 (there a local copy of a notion of refinement-gates). File Defs/CutMoves. The pairs of slots are disjoint, so the order does not matter. Its value is the product G of refinement-gates.insert_all. In use S_i absorbs a fresh slot and V_i is the transition at the new cut. Shared with the tranche circuit.'''
 lean = "CftAnyons.insertGates"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor", "hilbert-tensor-power", "transition-gate", "tensor-pair-place", "even-label", "odd-label", "unitary"]
 lean_form = '''noncomputable def insertGates {n : ℕ} (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
