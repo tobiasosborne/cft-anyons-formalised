@@ -12,6 +12,7 @@ public import CftAnyons.Defs.MarkWave
 public import CftAnyons.Defs.StageAlgebra
 public import CftAnyons.Defs.UnitSite
 import CftAnyons.Defs.UnitaryFusion.UnitBlock
+import CftAnyons.ForMathlib.OperatorIntertwining
 public import CftAnyons.Results.Fusion.AngularCollars
 public import CftAnyons.Results.Fusion.BankEmbedding
 public import CftAnyons.Results.Fusion.BankLocality
@@ -49,37 +50,6 @@ namespace CategoryTheory.Center
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-/-- A unitary family composed with an isometry is an isometry on the neutral ring. -/
-private theorem neutral_comp_isometry {Y : C} {M : ℕ} {G : naturalFamilyAlgebra C Y M}
-    (hG : G ∈ unitary (naturalFamilyAlgebra C Y M)) {H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [CompleteSpace H] (F : H →L[ℂ] NeutralRing C Y M)
-    (hF : F.adjoint ∘L F = 1) :
-    (neutralProjection Y M G ∘L F).adjoint ∘L (neutralProjection Y M G ∘L F) = 1 := by
-  have hGG : (neutralProjection Y M G).adjoint ∘L neutralProjection Y M G = 1 := by
-    change star (neutralProjection Y M G) * neutralProjection Y M G = 1
-    rw [← map_star, ← map_mul, (Unitary.mem_iff.1 hG).1, map_one]
-  generalize neutralProjection Y M G = P at hGG ⊢
-  rw [ContinuousLinearMap.adjoint_comp]
-  calc
-    _ = F.adjoint ∘L (P.adjoint ∘L P) ∘L F := rfl
-    _ = _ := by rw [hGG]; exact hF
-
-/-- An operator with `V† V = 1` is a linear isometry. -/
-private theorem exists_linearIsometry {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    (V : H →L[ℂ] K) (hV : V.adjoint ∘L V = 1) : ∃ W : H →ₗᵢ[ℂ] K, W.toContinuousLinearMap = V :=
-  ⟨⟨V.toLinearMap, ((V.norm_map_iff_adjoint_comp_self).2 hV)⟩, rfl⟩
-
-/-- Conjugation by an operator with `P† P = 1` carries an intertwining relation along. -/
-private theorem conj_intertwine {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
-    {P A A' : H →L[ℂ] H} {F : K →L[ℂ] H} {T : K →L[ℂ] K} (hA' : A' = P ∘L A ∘L P.adjoint)
-    (hP : P.adjoint ∘L P = 1) (hF : A ∘L F = F ∘L T) : A' ∘L (P ∘L F) = (P ∘L F) ∘L T := by
-  calc
-    _ = P ∘L A ∘L (P.adjoint ∘L P) ∘L F := by rw [hA']; rfl
-    _ = P ∘L (A ∘L F) := by rw [hP]; rfl
-    _ = _ := by rw [hF]; rfl
-
 /-- Two unitary families `A`, `B` after an isometry `F`: the isometry `(A B)₁ F` and its composite
 intertwining relation. -/
 private theorem exists_circuitIsometry {Y : C} {M : ℕ} (A B : naturalFamilyAlgebra C Y M)
@@ -93,7 +63,9 @@ private theorem exists_circuitIsometry {Y : C} {M : ℕ} (A B : naturalFamilyAlg
     ∃ V : H →ₗᵢ[ℂ] NeutralRing C Y M,
       V.toContinuousLinearMap = neutralProjection Y M (A * B) ∘L F ∧
       V.toContinuousLinearMap ∘L c = c' ∘L LL := by
-  obtain ⟨V, hV⟩ := exists_linearIsometry _ (neutral_comp_isometry (mul_mem hA hB) F hF)
+  obtain ⟨V, hV⟩ := ContinuousLinearMap.exists_linearIsometry _
+    (ContinuousLinearMap.adjoint_comp_self_comp
+      ((neutralProjection Y M).adjoint_comp_self_of_mem_unitary (mul_mem hA hB)) hF)
   refine ⟨V, hV, ?_⟩
   have h : neutralProjection Y M (A * B) = neutralProjection Y M A ∘L neutralProjection Y M B :=
     map_mul _ _ _
@@ -191,24 +163,6 @@ private theorem neutral_bank_insertion (D D' : (Center.isUnitary C).FullSubcateg
   exact ContinuousLinearMap.ext fun x ↦
     block_bankEmbedding_detailInsertion D D' hD w hM hN hK i ι hι T Puncture.unit x
 
-/-- The image of a conjugate under a representation. -/
-private theorem map_conj_adjoint {A H : Type*} [Ring A] [StarRing A] [Algebra ℂ A]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (a b : A) :
-    π (a * b * star a) = π a ∘L π b ∘L (π a).adjoint := by
-  rw [map_mul, map_mul, map_star]
-  rfl
-
-/-- The intertwining relation of `conj_intertwine` for an isometry. -/
-private theorem conj_intertwine_isometry {H K : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
-    {P A A' : H →L[ℂ] H} {F : K →L[ℂ] H} {T : K →L[ℂ] K} (hA' : A' = P ∘L A ∘L P.adjoint)
-    (hP : P.adjoint ∘L P = 1) (hF : A ∘L F = F ∘L T) {V : K →ₗᵢ[ℂ] H}
-    (hV : V.toContinuousLinearMap = P ∘L F) :
-    A' ∘L V.toContinuousLinearMap = V.toContinuousLinearMap ∘L T := by
-  rw [hV]
-  exact conj_intertwine hA' hP hF
-
 /-- Conjugating a bank embedding by a unitary family intertwines the conjugated vacancy
 insertion. -/
 private theorem exists_conjBank (D D' : (Center.isUnitary C).FullSubcategory)
@@ -236,15 +190,13 @@ private theorem exists_conjBank (D D' : (Center.isUnitary C).FullSubcategory)
           ∀ T, neutralProjection D.obj.1 M (α T) ∘L V.toContinuousLinearMap =
             V.toContinuousLinearMap ∘L neutralProjection D.obj.1 N T := by
   intro ι hι G hGu V hV
-  have hGG : (neutralProjection D.obj.1 M G).adjoint ∘L neutralProjection D.obj.1 M G = 1 := by
-    change star (neutralProjection D.obj.1 M G) * neutralProjection D.obj.1 M G = 1
-    rw [← map_star, ← map_mul, (Unitary.mem_iff.1 hGu).1, map_one]
   let e := Unitary.conjStarAlgAut ℂ (naturalFamilyAlgebra C D.obj.1 M) ⟨G, hGu⟩
   refine ⟨(StarAlgHom.ofClass e).comp ι, fun T ↦ rfl, ?_, ?_⟩
   · exact (EquivLike.injective e).comp
       (bankEmbedding_injective D D' hD w hM hN hK NeZero.one_le ι hι)
   · intro T
-    exact conj_intertwine_isometry (map_conj_adjoint _ G (ι T)) hGG
+    exact ContinuousLinearMap.conj_intertwine_isometry (StarAlgHom.map_conj_adjoint _ G (ι T))
+      ((neutralProjection D.obj.1 M).adjoint_comp_self_of_mem_unitary hGu)
       (neutral_bank_insertion D D' hD i w hM hN hK ι hι T) hV
 
 /-- One refinement step on natural families: the lifted circuit `G`, the isometry `V = G₁ ∘ v` of
