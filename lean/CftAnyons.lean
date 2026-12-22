@@ -137,6 +137,7 @@ import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
@@ -351,6 +352,7 @@ import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.RingLocality
+import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SphericalTrace
 import CftAnyons.Results.Fusion.StandardDuals
