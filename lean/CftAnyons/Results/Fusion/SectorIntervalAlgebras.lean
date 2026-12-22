@@ -10,8 +10,8 @@ public import CftAnyons.Defs.LocallyNormalFamily
 public import CftAnyons.Defs.SectorClauses
 public import CftAnyons.Defs.TwistMatching
 import CftAnyons.Results.Fusion.LatticeArcs
+import CftAnyons.Results.Fusion.MarkTransfer
 import CftAnyons.Results.Fusion.RingOfBlocks
-import CftAnyons.Results.Fusion.SectorIntervalAlgebrasInputs
 import CftAnyons.Results.Fusion.SectorStageTower
 import CftAnyons.Results.Limits.EventualSupportAlgebra
 import CftAnyons.Results.Limits.JointCompressionRules
