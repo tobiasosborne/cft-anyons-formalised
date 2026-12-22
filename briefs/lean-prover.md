@@ -14,6 +14,7 @@ You own the Lean file the interface names, new files under `lean/CftAnyons/ForMa
 - Follow the Lamport steps where they help. A shorter Mathlib route is welcome.
 - No `sorry`, `axiom`, `native_decide` or unexplained `maxHeartbeats`. A literature truth enters as an
   explicit hypothesis of the theorem.
+- Delete only files you created yourself. Another session's scratch directory is not yours, even in your worktree.
 - Mathlib style: naming, docstrings on every public declaration, a module docstring, narrow imports,
   short proofs, `private` or `ForMathlib` for helpers. The linters stay silent.
 - Nobody polishes the code after you. Before you finish, look for instance diamonds, duplicate instances,
