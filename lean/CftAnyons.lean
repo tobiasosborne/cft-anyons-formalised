@@ -478,7 +478,9 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorClockChart.Arcs
 import CftAnyons.Results.Carrier.SectorClockChart.Pieces
+import CftAnyons.Results.Carrier.SectorClockChart.States
 import CftAnyons.Results.Carrier.SectorClockMoves
 import CftAnyons.Results.Carrier.SectorClockMoves.Core
 import CftAnyons.Results.Carrier.SectorWordCoordinates
