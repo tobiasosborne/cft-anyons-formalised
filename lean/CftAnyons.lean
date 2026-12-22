@@ -21,6 +21,7 @@ import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
+import CftAnyons.Defs.ClockGate
 import CftAnyons.Defs.ClockKernelVector
 import CftAnyons.Defs.ClockPath
 import CftAnyons.Defs.ClockPathChart
@@ -103,6 +104,7 @@ import CftAnyons.Defs.RankBoundedProjection
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RefinementTower
 import CftAnyons.Defs.ReturnRegister
+import CftAnyons.Defs.RingClock
 import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
@@ -289,6 +291,7 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.RingClockForm
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
