@@ -1,0 +1,174 @@
+\modulehead{majorana-one-particle}{The localised one-particle vectors of the real fermion are standard subspaces with duality}
+\begin{statement}
+\textbf{function.} There is a real-linear isometry $\iota\colon\ell^2(\NN)\to\TurnSpace$ \dref{turn-space} such that $x$ is the one-particle vector of $f$
+\dref{majorana-vector} if and only if $\iota x=f$. Its range consists of all $f\in\TurnSpace$ with $\conj{f(t)}=\ee^{2\pi\ii t}f(t)$ for almost every $t$.
+
+\textbf{mono.} If $S$ and $T$ are sets of points of the circle and $S\setminus T$ is finite, then $\MajSp{S}\subseteq\MajSp{T}$ \dref{majorana-space}.
+
+\textbf{compl.} Let $S$ be a set of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is measurable \dref{circle-turn-point}. Then $\rperp{\MajSp{S}}$
+\dref{real-orthocomplement} is the space $\MajSp{S'}$ \dref{majorana-space} of the complement $S'$ of $S$.
+
+\textbf{arc\_compl.} For every proper arc $I$ \dref{proper-circle-arc}, $\rperp{\MajSp{I}}=\MajSp{\NetArcCompl{I}}$ \dref{complementary-circle-arc}.
+
+\textbf{union.} Let $S$ and $T$ be sets of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is measurable. Then $\MajSp{S\cup T}$ is the smallest closed
+real subspace that contains $\MajSp{S}$ and $\MajSp{T}$.
+
+\textbf{standard.} Let $S$ be a set of points of the circle such that $S$ and its complement both have interior points. Then $\MajSp{S}$ is a standard subspace of
+$\ell^2(\NN)$ \dref{standard-subspace}.
+
+\textbf{exhaust.} Let $I$ be a proper arc, $x\in\MajSp{I}$ and $\varepsilon>0$. Then there are a proper arc $J$ that is compactly inside $I$ \dref{compactly-inside} and
+$y\in\MajSp{J}$ with $\norm{x-y}<\varepsilon$.
+\end{statement}
+
+\begin{proof}
+The measure on $\RR/\ZZ$ is the Haar measure of total mass one \tref{mathlib-addcircle-haar-volume}. For $f\in\TurnSpace$ and $n\in\ZZ$ let
+$\hat f(n)=\int_0^1\ee^{-2\pi\ii nt}f(t)\,dt$. Let $R$ be the set of all $f\in\TurnSpace$ with $\conj{f(t)}=\ee^{2\pi\ii t}f(t)$ for almost every $t$. For any set $S$ of points
+of the circle let $S'$ be its complement, and let $Z_S$ be the set of all $f\in\TurnSpace$ with $f(t)=0$ for almost every $t$ with $\TurnPt{t}\notin S$. For real $a<b$ let
+$B(a,b)=\{\TurnPt{t}:a<t<b\}$.
+
+\textit{The isometry.}
+
+\step{1}{1} For $f\in\TurnSpace$: $f\in R$ if and only if $\hat f(-n-1)=\conj{\hat f(n)}$ for all $n\in\ZZ$.
+\pf The function $\conj f$ has the coefficient $\conj{\hat f(-m)}$ at $m$, and $t\mapsto\ee^{2\pi\ii t}f(t)$ has the coefficient $\hat f(m-1)$ at $m$. Two elements of
+$\TurnSpace$ are equal if and only if all their coefficients are \tref{mathlib-fourier-l2-basis}. So $f\in R$ if and only if $\conj{\hat f(-m)}=\hat f(m-1)$ for all $m\in\ZZ$. Put $m=-n$.
+
+\step{1}{2} For $x\in\ell^2(\NN)$ there is exactly one $f\in\TurnSpace$ with $\hat f(n)=\conj{x_n}/\sqrt2$ and $\hat f(-n-1)=x_n/\sqrt2$ for all $n\in\NN$. Call it $\iota x$.
+\pf Every integer is either $n$ or $-n-1$ for exactly one $n\in\NN$. So the two rules define one family on $\ZZ$, and it is square summable. Now use the isometric
+equivalence of $\TurnSpace$ and $\ell^2(\ZZ)$ of \tref{mathlib-fourier-l2-basis}.
+
+\step{1}{3} $\iota$ is real-linear and $\norm{\iota x}=\norm x$ for all $x\in\ell^2(\NN)$.
+\pf The two rules of $\langle1\rangle2$ are real-linear in $x$, and $f$ is determined by its coefficients. By \tref{mathlib-fourier-l2-basis},
+$\norm{\iota x}^2=\sum_{n\in\NN}\big(\abs{\conj{x_n}/\sqrt2}^2+\abs{x_n/\sqrt2}^2\big)=\norm x^2$.
+
+\step{1}{4} For all $f\in\TurnSpace$ and $x\in\ell^2(\NN)$, $x$ is the one-particle vector of $f$ if and only if $\iota x=f$.
+\pf By \dref{majorana-vector} and $\langle1\rangle1$ the left side says: (i) $\hat f(-n-1)=\conj{\hat f(n)}$ for all $n\in\ZZ$, and (ii) $x_n=\sqrt2\,\conj{\hat f(n)}$, that is
+$\hat f(n)=\conj{x_n}/\sqrt2$, for all $n\in\NN$. For $n=-m-1$ with $m\in\NN$ the equation in (i) is the conjugate of the one for $m$. So (i) is needed for $n\in\NN$ only, and (i)
+and (ii) together are the two rules of $\langle1\rangle2$.
+
+\step{1}{5} The range of $\iota$ is $R$.
+\pf If $f=\iota x$, then $x$ is the one-particle vector of $f$ by $\langle1\rangle4$, so $f\in R$ \dref{majorana-vector}. Let $f\in R$ and $x_n=\sqrt2\,\conj{\hat f(n)}$ for
+$n\in\NN$. Then $x\in\ell^2(\NN)$ by \tref{mathlib-fourier-l2-basis}, $x$ is the one-particle vector of $f$, and $f=\iota x$ by $\langle1\rangle4$.
+
+\step{1}{6} \textbf{function} holds, and $\RePart\ip{\iota y}{\iota x}=\RePart\ip yx$ for all $x,y\in\ell^2(\NN)$.
+\pf $\langle1\rangle3$, $\langle1\rangle4$, $\langle1\rangle5$. The last claim is the polarisation identity $4\RePart\ip yx=\norm{y+x}^2-\norm{y-x}^2$ and $\langle1\rangle3$.
+
+\textit{The closed real subspace.}
+
+\step{1}{7} For every set $S$ of points of the circle, $Z_S$ is a closed complex subspace of $\TurnSpace$.
+\pf It contains $0$ and is closed under sums and complex multiples, since a union of two null sets is null. Let $f_k\in Z_S$ and $f_k\to f$ in $\TurnSpace$. A
+subsequence converges to $f$ almost everywhere. For almost every $t$ with $\TurnPt{t}\notin S$ all its terms are zero at $t$, so $f(t)=0$.
+
+\step{1}{8} For every set $S$ of points of the circle, $\MajSp{S}=\{x\in\ell^2(\NN):\iota x\in Z_S\}$, and this is a closed real subspace.
+\pf By \dref{majorana-space} and $\langle1\rangle4$, $x\in\MajSp{S}$ if and only if $\iota x=f$ for some $f\in Z_S$. The preimage of a closed real subspace under the
+continuous real-linear map $\iota$ is a closed real subspace ($\langle1\rangle3$, $\langle1\rangle7$).
+
+\step{1}{9} Let $S$ be a set of points of the circle and $f\in R\cap Z_S$. Then there is $y\in\MajSp{S}$ with $\iota y=f$.
+\pf $\langle1\rangle5$ and $\langle1\rangle8$.
+
+\step{1}{10} Let $A\subseteq\RR/\ZZ$ be measurable with indicator function $1_A$, and $f\in R$. Then $1_Af\in R$.
+\pf $1_Af\in\TurnSpace$, and $1_A$ is real. Multiply $\conj{f(t)}=\ee^{2\pi\ii t}f(t)$ by $1_A(t)$.
+
+\textit{Inclusion, complement and union.}
+
+\step{1}{11} \textbf{mono} holds.
+\pf The map $t\mapsto\TurnPt{t}$ is injective on $\RR/\ZZ$, since the Cayley image of $\TurnPt{t}$ is $\ee^{2\pi\ii t}$ \dref{circle-turn-point}. So
+$\{t:\TurnPt{t}\in S\setminus T\}$ is finite, hence a null set. Let $f\in Z_S$. For almost every $t$ with $\TurnPt{t}\notin T$ also $\TurnPt{t}\notin S\setminus T$, so
+$\TurnPt{t}\notin S$ and $f(t)=0$. Hence $Z_S\subseteq Z_T$. Use $\langle1\rangle8$.
+
+\step{1}{12} For every set $S$ of points of the circle, $\MajSp{S'}\subseteq\rperp{\MajSp{S}}$.
+\pf Let $x\in\MajSp{S'}$, $y\in\MajSp{S}$, $f=\iota x$, $g=\iota y$. For almost every $t$, $f(t)=0$ if $\TurnPt{t}\in S$ and $g(t)=0$ if $\TurnPt{t}\notin S$ ($\langle1\rangle8$). So $\conj gf=0$ almost
+everywhere, and $\RePart\ip yx=\RePart\ip gf=0$ by $\langle1\rangle6$.
+
+\step{1}{13} Let $S$ be as in \textbf{compl}. Then $\rperp{\MajSp{S}}\subseteq\MajSp{S'}$.
+\pf Let $x\in\rperp{\MajSp{S}}$, $f=\iota x$, $A=\{t:\TurnPt{t}\in S\}$ and $g=1_Af$. Then $g\in R$ by $\langle1\rangle5$ and $\langle1\rangle10$, and $g\in Z_S$. By $\langle1\rangle9$, $g=\iota y$ with
+$y\in\MajSp{S}$. So $0=\RePart\ip yx=\RePart\ip gf=\int_A\abs f^2$ by $\langle1\rangle6$. Hence $f=0$ almost everywhere on $A$, that is $f\in Z_{S'}$, and
+$x\in\MajSp{S'}$ by $\langle1\rangle8$.
+
+\step{1}{14} \textbf{compl} holds.
+\pf $\langle1\rangle12$ and $\langle1\rangle13$.
+
+\step{1}{15} Let $I$ be a proper arc and $f\in\TurnSpace$. Then $f\in Z_I$ if and only if $\ArcProj{I}f=f$, and $f$ is in $Z$ of the set-theoretic complement of $I$ if and only
+if $\ArcProj{I}f=0$.
+\pf $\ArcProj{I}$ multiplies by the indicator function of $\{t:\TurnPt{t}\in I\}$ \dref{arc-projection}. So $\ArcProj{I}f=f$ says that $f(t)=0$ for almost every $t$ with
+$\TurnPt{t}\notin I$, and $\ArcProj{I}f=0$ says that $f(t)=0$ for almost every $t$ with $\TurnPt{t}\in I$.
+
+\step{1}{16} \textbf{arc\_compl} holds.
+\pf The set $\{t:\TurnPt{t}\in I\}$ is open, because $I$ is open and $t\mapsto\TurnPt{t}$ is continuous \dref{circle-turn-point}. By $\langle1\rangle14$, $\rperp{\MajSp{I}}$ is the space of the
+set-theoretic complement of $I$. By \mref{arc-projection-rules.compl}, $\ArcProj{I}f=0$ if and only if $\ArcProj{\NetArcCompl{I}}f=f$. So by $\langle1\rangle15$ the set
+$Z$ of the set-theoretic complement is $Z_{\NetArcCompl{I}}$. Use $\langle1\rangle8$.
+
+\step{1}{17} Let $S$ and $T$ be as in \textbf{union}. Every $x\in\MajSp{S\cup T}$ is $y+z$ with $y\in\MajSp{S}$ and $z\in\MajSp{T}$.
+\pf Let $f=\iota x$, $A=\{t:\TurnPt{t}\in S\}$, $g=1_Af$ and $h=f-g$. By $\langle1\rangle5$ and $\langle1\rangle10$, $g\in R$, and $h\in R$ since $R$ is a real subspace. Also $g\in Z_S$. For almost every
+$t$ with $\TurnPt{t}\notin T$, $h(t)=0$: if $\TurnPt{t}\in S$, then $g(t)=f(t)$, and otherwise $\TurnPt{t}\notin S\cup T$ and $f(t)=g(t)=0$. So $h\in Z_T$. By
+$\langle1\rangle9$, $g=\iota y$ and $h=\iota z$ with $y\in\MajSp{S}$, $z\in\MajSp{T}$. As $\iota$ is linear and injective, $x=y+z$.
+
+\step{1}{18} \textbf{union} holds.
+\pf $\MajSp{S\cup T}$ is a closed real subspace ($\langle1\rangle8$) and contains $\MajSp{S}$ and $\MajSp{T}$ by $\langle1\rangle11$, with empty differences. By $\langle1\rangle17$ every real subspace that contains both
+contains $\MajSp{S\cup T}$.
+
+\textit{Turn arcs.}
+
+\step{1}{19} If $a<b<a+1$, then $B(a,b)$ is a proper arc, and its closure is contained in $\{\TurnPt{t}:a\le t\le b\}$.
+\pf The map $t\mapsto\TurnPt{t}$ is a homeomorphism of $\RR/\ZZ$ onto the circle \dref{circle-turn-point}, and $\RR\to\RR/\ZZ$ is continuous and open. So $B(a,b)$ is open, connected and
+not empty. The set $B(b,a+1)$ is open, not empty and disjoint from $B(a,b)$, because $t\mapsto\TurnPt{t}$ is injective on $[a,a+1)$. So the complement has interior points
+\dref{proper-circle-arc}. The set $\{\TurnPt{t}:a\le t\le b\}$ is compact, hence closed.
+
+\step{1}{20} Every open nonempty set $U$ of points of the circle contains a proper arc.
+\pf Let $\TurnPt{c}\in U$; the map is onto. By continuity there is $\delta\in(0,1/2)$ with $B(c-\delta,c+\delta)\subseteq U$. Use $\langle1\rangle19$.
+
+\step{1}{21} Every proper arc $I$ is $B(a,b)$ for some real $a<b<a+1$.
+\pf The complement of $I$ is not empty. Let $\TurnPt{c}\notin I$. The map $t\mapsto\TurnPt{t}$ is a homeomorphism of $(c,c+1)$ onto the circle without $\TurnPt{c}$. So
+$\{t\in(c,c+1):\TurnPt{t}\in I\}$ is open, connected and not empty, that is an interval $(a,b)$ with $c\le a<b\le c+1$, and $I=B(a,b)$. If $b\ge a+1$, then $a=c$ and
+$b=c+1$, and the complement of $I$ is the point $\TurnPt{c}$, which has no interior. This contradicts \dref{proper-circle-arc}.
+
+\textit{Standard subspaces.}
+
+\step{1}{22} Let $S$ be a set of points of the circle such that $S'$ has interior points. If $x,y\in\MajSp{S}$ and $x=\ii y$, then $x=0$.
+\pf Let $f=\iota x$, $g=\iota y$ and $u=f+\ii g$. The claim is $\langle2\rangle4$.
+
+\step{2}{1} $\hat f(n)=-\ii\hat g(n)$ for all $n\in\NN$.
+\pf By $\langle1\rangle2$, $\hat f(n)=\conj{\ii y_n}/\sqrt2=-\ii\,\conj{y_n}/\sqrt2=-\ii\hat g(n)$.
+
+\step{2}{2} $\hat f(-n-1)=\ii\hat g(-n-1)$ for all $n\in\NN$.
+\pf By $\langle1\rangle2$, $\hat f(-n-1)=\ii y_n/\sqrt2=\ii\hat g(-n-1)$.
+
+\step{2}{3} $u=0$.
+\pf By $\langle1\rangle20$ there is a proper arc $J\subseteq S'$. By $\langle1\rangle7$ and $\langle1\rangle8$, $u\in Z_S$. So $u(t)=0$ for almost every $t$ with $\TurnPt{t}\in J$, that is $\ArcProj{J}u=0$
+\dref{arc-projection}. By $\langle2\rangle1$, $\hat u(n)=0$ for all $n>-1$. Use \mref{arc-uniqueness.arc} with $N=-1$.
+
+\step{2}{4} $x=0$.
+\pf By $\langle2\rangle3$ and $\langle2\rangle2$, $0=\hat u(-n-1)=2\ii\hat g(-n-1)$ for all $n\in\NN$. By $\langle1\rangle2$, $y_n=\sqrt2\,\hat g(-n-1)=0$ for all $n\in\NN$. So $x=\ii y=0$.
+
+\step{1}{23} Let $S$ be a set of points of the circle with interior points. If $w\in\rperp{\MajSp{S}}$ and $\ii w\in\rperp{\MajSp{S}}$, then $w=0$.
+\pf By $\langle1\rangle20$ there is a proper arc $J\subseteq S$. By $\langle1\rangle11$, $\MajSp{J}\subseteq\MajSp{S}$, so
+$\rperp{\MajSp{S}}\subseteq\rperp{\MajSp{J}}=\MajSp{\NetArcCompl{J}}$ by $\langle1\rangle16$. So $w$ and $\ii w$ lie in $\MajSp{\NetArcCompl{J}}$. The complement of $\NetArcCompl{J}$ contains the
+nonempty open set $J$, because $\NetArcCompl{J}$ is contained in the complement of $J$ \dref{complementary-circle-arc}. By $\langle1\rangle22$ for the set $\NetArcCompl{J}$, with $\ii w$ and $w$ for $x$ and $y$,
+$\ii w=0$.
+
+\step{1}{24} \textbf{standard} holds.
+\pf Let $V=\MajSp{S}$, a closed real subspace by $\langle1\rangle8$. By $\langle1\rangle22$, $V\cap\ii V=\{0\}$. Let $w$ be real orthogonal to $V+\ii V$. Then $w\in\rperp V$, and for
+$y\in V$, $\RePart\ip y{\ii w}=\RePart(\ii\ip yw)=-\RePart(\conj{\ii}\ip yw)=-\RePart\ip{\ii y}w=0$, so $\ii w\in\rperp V$. By $\langle1\rangle23$, $w=0$. A real subspace of a Hilbert
+space whose real orthogonal complement is zero is dense. So $V+\ii V$ is dense \dref{standard-subspace}.
+
+\textit{Inner continuity.}
+
+\step{1}{25} Let $a<b<a+1$, $I=B(a,b)$, $\delta_k=(b-a)/(k+3)$ and $J_k=B(a+\delta_k,b-\delta_k)$ for $k\in\NN$. Then $J_k$ is a proper arc that is compactly inside $I$.
+\pf $a<a+\delta_k<b-\delta_k<b<a+1$, since $0<2\delta_k<b-a$. By $\langle1\rangle19$, $J_k$ is a proper arc with closure in
+$\{\TurnPt{t}:a+\delta_k\le t\le b-\delta_k\}\subseteq I$ \dref{compactly-inside}.
+
+\step{1}{26} With $I$ and $J_k$ as in $\langle1\rangle25$ and $f\in Z_I$, $\norm{f-\ArcProj{J_k}f}\to0$ as $k\to\infty$.
+\pf By \dref{arc-projection}, $\norm{f-\ArcProj{J_k}f}^2$ is the integral of the function $h_k$ that is $\abs f^2$ where $\TurnPt{t}\notin J_k$ and $0$ elsewhere. Here $0\le h_k\le\abs f^2$, which is
+integrable. For almost every $t$, $h_k(t)\to0$: if $\TurnPt{t}\notin I$, then $f(t)=0$ outside a null set. If $\TurnPt{t}\in I$, then $\TurnPt{t}=\TurnPt{s}$ with $a<s<b$. As $\delta_k\to0$,
+$a+\delta_k<s<b-\delta_k$ for all large $k$, and then $h_k(t)=0$. Use dominated convergence.
+
+\step{1}{27} \textbf{exhaust} holds.
+\pf By $\langle1\rangle21$, $I=B(a,b)$ with $a<b<a+1$. Let $J_k$ be as in $\langle1\rangle25$ and $f=\iota x$, so $f\in R\cap Z_I$ by $\langle1\rangle5$ and $\langle1\rangle8$. By $\langle1\rangle26$ there is $k$ with
+$\norm{f-\ArcProj{J_k}f}<\varepsilon$. By $\langle1\rangle10$, $\ArcProj{J_k}f\in R$, and it lies in $Z_{J_k}$ \dref{arc-projection}. By $\langle1\rangle9$, $\ArcProj{J_k}f=\iota y$ with
+$y\in\MajSp{J_k}$. By $\langle1\rangle3$, $\norm{x-y}=\norm{\iota x-\iota y}<\varepsilon$. Let $J=J_k$.
+
+\qedstep{1} \pf Steps $\langle1\rangle6$, $\langle1\rangle11$, $\langle1\rangle14$, $\langle1\rangle16$, $\langle1\rangle18$, $\langle1\rangle24$ and $\langle1\rangle27$.
+\end{proof}
+\begin{remark}
+The one-particle vector depends on $f$ conjugate-linearly: for $x=\ii y$ the coefficients of $\iota x$ are $-\ii$ times those of $\iota y$ at $n\ge0$ and $\ii$ times those at $n<0$. In
+\textbf{mono} no set need be measurable, in \textbf{union} only $S$, and in \textbf{standard} none. The sum of \textbf{union} is already closed, by $\langle1\rangle17$.
+\end{remark}
