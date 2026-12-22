@@ -10,24 +10,7 @@ reviewer = ""
 notes = '''The place of L39, but not its argument and not its statement: finite grids and a fixed number of labelled cuts replace the Poisson partitions (proposal.md, audits/2026-12-22-cyclic-vector-code-design.md,
 advisor's ruling of 2026-12-22). Every field of cyclic-vector-code holds; the explicit error of L39 and one-bin spaces that depend on H alone are lost. A paper construction until every input is verified.
 Order of the choices: data of the moving vacuum, then for every k the number L₀(k) of cut-code-error for δ = 2^-k, then the grids g_k with 64q4^k and all the L₀(k) taken into account and g_k ∣ 2g_(k+1), then the bases.
-The hypotheses of `net` are those of the star (uniform-inverse, proposal §2) without the dynamics, which gives separability. No non-trivial net is checked against them.
-One input of the tranche circuit is still to be declared; its module has no interface yet. The form agreed on 2026-12-22, in the notation of the draft modules/cyclic-vector-code-exists/Contract.lean:
-cut-code-lifts: theorem exists_cutCode_lifts (hA : A.IsStronglyAdditive) {I K : ProperArc}
-    (h : I.CompactlyInside K) :
-    ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n g : ℕ} [NeZero n], n = 8 * 2 ^ k → 64 * D.q * 4 ^ k ∣ n * g →
-      ∀ {J 𝒟 : Type} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
-        (b : HilbertBasis J ℂ H)
-        (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟),
-      ∃ (Λ : A.algebras I → 𝒟 →L[ℂ] 𝒟) (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n),
-        (cellArc n r j hr hrn).CompactlyInside K ∧ ∀ a,
-          IsBinSupportedOn B (cyclicArc n r j : Set (ZMod n)) (Λ a) ∧
-          ‖Λ a‖ ≤ ‖(a : H →L[ℂ] H)‖ ∧ (Λ a)† = Λ (star a) ∧
-          ∀ x : Fin (cutCount D.m k) → ZMod n × Fin g,
-            cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
-              Λ a ∘L (movingFibre D.rotation.onCircle b B x ∘L
-                (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) =
-              (movingFibre D.rotation.onCircle b B x ∘L
-                (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) ∘L (a : H →L[ℂ] H)'''
+The hypotheses of `net` are those of the star (uniform-inverse, proposal §2) without the dynamics, which gives separability. No non-trivial net is checked against them.'''
 
 [[input]]
 kind = "definition"
@@ -225,6 +208,27 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
     ∃ C : BinCircuit n n' hn' B B' 8 4, ∀ x : Fin (cutCount m k) → ZMod n × Fin g,
       cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
         IsCutRefinement W W' S ω hω r (cutJitter q (k + 1)) b hg B B' x C.op'''
+
+[[input]]
+kind = "module"
+name = "lifts"
+ref = "cut-code-lifts.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacuumData A R) (hA : A.IsStronglyAdditive) {I K : ProperArc}
+    (h : I.CompactlyInside K) :
+    ∃ k₀ : ℕ, ∀ k ≥ k₀, ∀ {n : ℕ} [NeZero n], n = 8 * 2 ^ k →
+      ∃ (j : ZMod n) (r : ℕ) (hr : 0 < r) (hrn : r < n), (cellArc n r j hr hrn).CompactlyInside K ∧
+        ∀ {g : ℕ} {J 𝒟 : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
+          (b : HilbertBasis J ℂ H) (B : HilbertBasis (ZMod n → CutLetter (Fin (cutCount D.m k)) g J) ℂ 𝒟),
+        ∃ Λ : A.algebras I → 𝒟 →L[ℂ] 𝒟, ∀ a,
+          IsBinSupportedOn B (cyclicArc n r j : Set (ZMod n)) (Λ a) ∧
+          ‖Λ a‖ ≤ ‖(a : H →L[ℂ] H)‖ ∧ (Λ a)† = Λ (star a) ∧
+          ∀ x : Fin (cutCount D.m k) → ZMod n × Fin g,
+            cutLaw D.ξ (cutJitter D.q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
+              Λ a ∘L (movingFibre D.rotation.onCircle b B x ∘L
+                (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) =
+              (movingFibre D.rotation.onCircle b B x ∘L
+                (D.movingVacuum k fun i ↦ gridPoint (x i)).toContinuousLinearMap) ∘L (a : H →L[ℂ] H)'''
 
 [[output]]
 name = "of_data"

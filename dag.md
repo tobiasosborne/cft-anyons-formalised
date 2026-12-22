@@ -137,7 +137,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [vacuum-from-conjugate](modules/vacuum-from-conjugate/module.toml) | A sector, its conjugate and a single-cell transporter give a vacuum isometry | L76, L62 | none | none | verified (Lamport review waived) |
 | [reference-vacuum-copy](modules/reference-vacuum-copy/module.toml) | The pasted representation contains the vacuum representation | L76, L62 | pasted-representation, short-arc-extension, single-cell-transport, vacuum-from-conjugate | none | verified |
 | [moving-vacuum-data-exists](modules/moving-vacuum-data-exists/module.toml) | A net with the standing hypotheses has the data of a moving vacuum |  | pasted-representation, reference-vacuum-copy, transition-gate-rules, two-copy-base, two-copy-family | none | accepted |
-| [cyclic-vector-code-exists](modules/cyclic-vector-code-exists/module.toml) | A net with the standing hypotheses has a cyclic vector code |  | cut-code, cut-code-error, cut-refinement, moving-vacuum-data-exists | none | draft |
+| [cyclic-vector-code-exists](modules/cyclic-vector-code-exists/module.toml) | A net with the standing hypotheses has a cyclic vector code |  | cut-code, cut-code-error, cut-code-lifts, cut-refinement, moving-vacuum-data-exists | none | draft |
 | [fine-arc-generation](modules/fine-arc-generation/module.toml) | Strong additivity and inner continuity generate an arc algebra from arbitrarily small inner arcs | L94 | arc-lifts | none | verified (Lamport review waived) |
 | [mobius-lift](modules/mobius-lift/module.toml) | Lifts of Möbius transformations to the line: monotone, periodic and transitive on short intervals | W36 | none | none | verified |
 | [cylinder-geometry](modules/cylinder-geometry/module.toml) | Double cones on the cylinder: deck translates, causal complements and fine equal-sided boxes | W36, L94 | none | none | verified |
@@ -813,6 +813,7 @@ graph BT
   two-copy-family --> moving-vacuum-data-exists
   cut-code --> cyclic-vector-code-exists
   cut-code-error --> cyclic-vector-code-exists
+  cut-code-lifts --> cyclic-vector-code-exists
   cut-refinement --> cyclic-vector-code-exists
   moving-vacuum-data-exists --> cyclic-vector-code-exists
   arc-lifts --> fine-arc-generation

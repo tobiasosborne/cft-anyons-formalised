@@ -12,13 +12,7 @@ for $A$ and $R$ \dref{cyclic-vector-code} with circuits of depth $8$ and width $
 \end{statement}
 
 \begin{proof}
-\textbf{An input without an interface yet.} The proof uses the following statement of the tranche circuit, in the form agreed on 2026-12-22 (notes of this module, and \texttt{exists\_cutCode\_lifts} in \texttt{Contract.lean}). It is
-\emph{assumed} here. For $q\ge1$ let $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}.
-
-\emph{Circuit input (C2), \texttt{exists\_cutCode\_lifts}.} Let data of a moving vacuum for $A$ and $R$ be given \dref{moving-vacuum-data}, let $A$ be strongly additive \dref{circle-net-strongly-additive} and $I$ a proper arc compactly inside a proper arc $K$ \dref{compactly-inside}. Then there is $k_0\in\NN$ such that for all $k\ge k_0$,
-$n=8\cdot2^k$ and $g$ with $64\,q\,4^k\mid ng$, every Hilbert basis $(b_j)_{j\in J}$ of $H$ and every Hilbert basis $B$ of a Hilbert space $D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ there are a map $\Lambda\colon A(I)\to\BH{D}$, $j\in\Zmod{n}$ and $0<r<n$ with the following
-properties. The arc of the $r$ cells from $j$ \dref{cell-arc} is compactly inside $K$. For every $a\in A(I)$ the operator $\Lambda(a)$ is supported on the bins $j,\dots,j+r-1$ \dref{bin-support}, \dref{cyclic-arc}, $\norm{\Lambda(a)}\le\norm{a}$, $\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
-$\Lambda(a)\kappa_x\MovVac{k}{x}=\kappa_x\MovVac{k}{x}a$ for all $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$, where $\kappa_x$ is the moving fibre for the rotations \dref{moving-fibre} and $\MovVac{k}{x}$ is \dref{moving-vacuum}. (In Lean $J$ and $D$ are in \texttt{Type}.)
+For $q\ge1$ let $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}.
 
 \medskip\noindent\emph{Setting for the steps $\langle1\rangle1$ to $\langle1\rangle10$.} Let $A$, $R$ be as in \textbf{of\_data}, and fix data of a moving vacuum: $m,\xi,q,W_{k,x},S_x$ and the rest \dref{moving-vacuum-data}. Let $\Omega$ be the vacuum vector, a unit vector \dref{circle-net}. Let $N_k$, $F_k$, $\varepsilon_j$ belong to these data. For
 $t\in\Circ$ let $R(t)$ be $R(s)$ for any real lift $s$ of $t$; this is well defined since $R(s+1)=R(s)$ \dref{circle-net-rotations}. Let $n_k=8\cdot2^k$ for $k\in\NN$.
@@ -66,14 +60,14 @@ and that $V_k$ refines the fibre where $F_k\ne0$, which is $\langle1\rangle7$. T
 (b) for $k\ge k_0$ the arc of the $r_k$ cells from $j_k$ \dref{cell-arc} is compactly inside $K$, and $\Lambda_k(a)$ is supported on the bins of this run \dref{cyclic-arc}, \dref{bin-support} for all $a\in A(I)$;
 (c) $\Lambda_k(a)T_k=T_ka$ for all $k\ge k_0$ and $a\in A(I)$.
 
-\step{2}{1} There is $k_0$ such that for every $k\ge k_0$ (C2) applies to $n=n_k$, $g=g_k$, $b$, $D_k$ and $B^k$.
-\pf Take the $k_0$ of (C2) for the data, $I$ and $K$; $A$ is strongly additive. It is chosen before $k$ and before every $a$. For $k\ge k_0$ the conditions are $n_k=8\cdot2^k$ and $\langle1\rangle3$(iii).
+\step{2}{1} There is $k_0$ such that for every $k\ge k_0$ \mref{cut-code-lifts.exists} applies to $n=n_k$, $g=g_k$, $b$, $D_k$ and $B^k$.
+\pf Take the $k_0$ of \mref{cut-code-lifts.exists} for the data, $I$ and $K$; $A$ is strongly additive. It is chosen before $k$ and before every $a$. For $k\ge k_0$ the only condition is $n_k=8\cdot2^k$.
 
-\step{2}{2} For $k\ge k_0$ let $\Lambda_k$, $j_k$ and $r_k$ be the map, the bin and the number of (C2) for $k$, and for $k<k_0$ let $\Lambda_k(a)=0$ for all $a\in A(I)$. Then (a) and (b) hold.
-\pf For $k\ge k_0$ these are properties of (C2), and $j_k$ and $r_k$ do not depend on $a$. For $k<k_0$ (a) says $0\le\norm{a}$ and $\adj{0}=0$. If $a\in A(I)$, then $\adj{a}\in A(I)$, since $A(I)$ is a von Neumann algebra.
+\step{2}{2} For $k\ge k_0$ let $\Lambda_k$, $j_k$ and $r_k$ be the map, the bin and the number of \mref{cut-code-lifts.exists} for $k$, and for $k<k_0$ let $\Lambda_k(a)=0$ for all $a\in A(I)$. Then (a) and (b) hold.
+\pf For $k\ge k_0$ these are stated in \mref{cut-code-lifts.exists}, and $j_k$ and $r_k$ do not depend on $a$. For $k<k_0$ (a) says $0\le\norm{a}$ and $\adj{0}=0$. If $a\in A(I)$, then $\adj{a}\in A(I)$, since $A(I)$ is a von Neumann algebra.
 
 \step{2}{3} (c) holds.
-\pf Let $k\ge k_0$ and $a\in A(I)$. By \dref{cut-code} $T_k=\sum_xc_x\kappa_x\MovVac{k}{x}$ with $c_x=(n_kg_k)^{-N_k/2}F_k(x)$, a finite sum over the maps $x\colon\upto{N_k}\to\Zmod{n_k}\times\upto{g_k}$. For every $x$ we have $c_x\Lambda_k(a)\kappa_x\MovVac{k}{x}=c_x\kappa_x\MovVac{k}{x}a$: if $F_k(x)\ne0$ by (C2), and if $F_k(x)=0$ because
+\pf Let $k\ge k_0$ and $a\in A(I)$. By \dref{cut-code} $T_k=\sum_xc_x\kappa_x\MovVac{k}{x}$ with $c_x=(n_kg_k)^{-N_k/2}F_k(x)$, a finite sum over the maps $x\colon\upto{N_k}\to\Zmod{n_k}\times\upto{g_k}$. For every $x$ we have $c_x\Lambda_k(a)\kappa_x\MovVac{k}{x}=c_x\kappa_x\MovVac{k}{x}a$: if $F_k(x)\ne0$ by \mref{cut-code-lifts.exists}, and if $F_k(x)=0$ because
 $c_x=0$. Sum over $x$.
 
 \qedstep{2}
@@ -104,6 +98,6 @@ $c_x=0$. Sum over $x$.
 \pf $\langle1\rangle10$ and $\langle1\rangle11$.
 \end{proof}
 \begin{remark}
-This proof is conditional on (C2) until its module exists. The order of the choices has no circle: data, then all $\ell_k$, then all $g_k$, then spaces, codes and circuits. Irreducibility enters only through $\langle1\rangle2$, and separability of $H$ in \textbf{of\_data} only through the countability of $J$. The values $m=q=18$ of
+The order of the choices has no circle: data, then all $\ell_k$, then all $g_k$, then spaces, codes and circuits. Irreducibility enters only through $\langle1\rangle2$, and separability of $H$ in \textbf{of\_data} only through the countability of $J$. The values $m=q=18$ of
 \mref{moving-vacuum-data-exists.exists} are not used. The lifts are exact from $k_0$ on, and $k_0$ depends on $I$ and $K$ only, not on $a$; the lift of $\one$ need not be $\one$, and \dref{cyclic-vector-code} does not ask for it.
 \end{remark}
