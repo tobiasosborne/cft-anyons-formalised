@@ -1,0 +1,128 @@
+id = "ultralocal-implementers"
+title = "The ultralocal net has projectively continuous local implementers of the diffeomorphisms"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.UltralocalImplementers"
+prover = ""
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). Second quantisation of diffeo-unitaries; all phases are 1. The net is not a conformal field theory: no Möbius covariance with positive energy, type I arc algebras, a vacuum that is not cyclic for them.'''
+
+[[input]]
+kind = "module"
+name = "exponential_vectors_unitary"
+ref = "exponential-vectors.unitary"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    [CompleteSpace K] [CompleteSpace H] (he : IsExponential e) :
+    ∃ Γ : unitary (K →L[ℂ] K) →* unitary (H →L[ℂ] H),
+      (∀ u f, (Γ u : H →L[ℂ] H) (e f) = e ((u : K →L[ℂ] K) f)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (K →L[ℂ] K)),
+        (∀ f, Continuous fun x ↦ (u x : K →L[ℂ] K) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : H →L[ℂ] H) ξ'''
+
+[[input]]
+kind = "module"
+name = "exponential_algebra_rules_commutant"
+ref = "exponential-algebra-rules.commutant"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) : (expAlgebra e P).commutant = expAlgebra e (1 - P)'''
+
+[[input]]
+kind = "module"
+name = "exponential_algebra_rules_conj"
+ref = "exponential-algebra-rules.conj"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (P : K →L[ℂ] K)
+    (u : unitary (K →L[ℂ] K)) (V : unitary (H →L[ℂ] H))
+    (hV : ∀ f, (V : H →L[ℂ] H) (e f) = e ((u : K →L[ℂ] K) f)) :
+    (fun T : H →L[ℂ] H ↦ (V : H →L[ℂ] H) * T * star (V : H →L[ℂ] H)) ''
+      (expAlgebra e P : Set (H →L[ℂ] H)) =
+      expAlgebra e ((u : K →L[ℂ] K) * P * star (u : K →L[ℂ] K))'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_projection"
+ref = "arc-projection-rules.projection"
+type = '''(I : ProperArc) : IsStarProjection (arcProjection I)'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_compl"
+ref = "arc-projection-rules.compl"
+type = '''(I : ProperArc) : arcProjection I.compl = 1 - arcProjection I'''
+
+[[input]]
+kind = "module"
+name = "diffeo_unitaries_exists"
+ref = "diffeo-unitaries.exists"
+type = ''': ∃ u : circleDiffeoGroup →* unitary (TurnL2 →L[ℂ] TurnL2),
+    (∀ (g : circleDiffeoGroup) (I : ProperArc),
+      (u g : TurnL2 →L[ℂ] TurnL2) * arcProjection I * star (u g : TurnL2 →L[ℂ] TurnL2) =
+        arcProjection (I.map g.val)) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+      (u g : TurnL2 →L[ℂ] TurnL2) * arcProjection I.compl = arcProjection I.compl) ∧
+    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
+      ∀ f, Continuous fun s : S ↦ (u (h s) : TurnL2 →L[ℂ] TurnL2) f'''
+
+[[input]]
+kind = "definition"
+ref = "ultralocal-net"
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "exponential-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U'''
+statement = '''Let $A$ be the ultralocal net of an exponential map $e\colon\TurnSpace\to H$ \dref{ultralocal-net}. There are unitaries $U(g)$, $g\in\CircDiff$ \dref{circle-diffeo-group}, on $H$ that are projective local implementers for $A$ \dref{circle-net-local-implementers} and projectively continuous \dref{circle-net-projective-continuity}.'''
+lean = "CftAnyons.IsUltralocalNet.exists_localImplementers"

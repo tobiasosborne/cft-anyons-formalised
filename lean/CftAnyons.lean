@@ -146,7 +146,6 @@ import CftAnyons.Defs.SmoothDomain
 import CftAnyons.Defs.SparseClock
 import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
-import CftAnyons.Defs.SpatialArcRepresentations
 import CftAnyons.Defs.SpectralMultiplier
 import CftAnyons.Defs.SpectralSubspace
 import CftAnyons.Defs.SplitProperty
@@ -659,6 +658,7 @@ import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.MovingVacuum
+import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
