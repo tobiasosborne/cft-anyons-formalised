@@ -41,8 +41,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
 /-- A morphism that cancels source endomorphisms against zero becomes an isometry after
-precomposition with an automorphism of its source. -/
-private theorem exists_iso_comp_isometry {X Y : C} (f : X ⟶ Y)
+precomposition with an automorphism of its source.
+Auxiliary to `module: orthogonal-decomposition.unitary_iso`. -/
+theorem exists_iso_comp_isometry {X Y : C} (f : X ⟶ Y)
     (hf : ∀ x : X ⟶ X, x ≫ f = 0 → x = 0) :
     ∃ h : X ≅ X, (h.hom ≫ f) ≫ (h.hom ≫ f)† = 𝟙 X := by
   obtain ⟨g, hg⟩ := DaggerPositive.exists_end_comp_dagger_eq f
