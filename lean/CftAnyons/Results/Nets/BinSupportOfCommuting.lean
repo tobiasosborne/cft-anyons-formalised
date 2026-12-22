@@ -15,9 +15,9 @@ On a space with a Hilbert basis of words, let `O` commute with the matrix units 
 many bins.
 
 The matrix unit of bin `i` for the letters `x` and `y` changes the letter `y` at `i` to `x` and
-kills the words with another letter at `i`. Commutation makes the matrix element of `O` between two words
-vanish if their letters at `i` differ, and otherwise independent of the common letter. The letters
-outside `A` are then changed one after the other to those of a fixed word.
+kills the words with another letter at `i`. Commutation makes the matrix element of `O` between two
+words vanish if their letters at `i` differ, and otherwise independent of the common letter. The
+letters outside `A` are then changed one after the other to those of a fixed word.
 -/
 
 @[expose] public section
