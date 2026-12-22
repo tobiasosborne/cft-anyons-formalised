@@ -653,6 +653,8 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
+import CftAnyons.Results.Nets.MovingVacuum
+import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
@@ -666,6 +668,7 @@ import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
+import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.WordFibres
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
