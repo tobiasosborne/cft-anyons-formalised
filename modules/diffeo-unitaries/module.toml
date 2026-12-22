@@ -1,0 +1,61 @@
+id = "diffeo-unitaries"
+title = "The diffeomorphisms of the circle act on the square integrable functions of the turn"
+kind = "lemma"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.DiffeoUnitaries"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). The unitaries are (u(g)f)(gt)·√(g'(t)) = f(t) in turns. A true representation, on one-particle functions of density one half. The families of the last clause are
+those of circle-net-projective-continuity.'''
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "exists"
+type = ''': ∃ u : circleDiffeoGroup →* unitary (TurnL2 →L[ℂ] TurnL2),
+    (∀ (g : circleDiffeoGroup) (I : ProperArc),
+      (u g : TurnL2 →L[ℂ] TurnL2) * arcProjection I * star (u g : TurnL2 →L[ℂ] TurnL2) =
+        arcProjection (I.map g.val)) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+      (u g : TurnL2 →L[ℂ] TurnL2) * arcProjection I.compl = arcProjection I.compl) ∧
+    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
+      ∀ f, Continuous fun s : S ↦ (u (h s) : TurnL2 →L[ℂ] TurnL2) f'''
+statement = '''There is a homomorphism $u$ from $\CircDiff$ \dref{circle-diffeo-group} to the unitary group of $\TurnSpace$ \dref{turn-space} with the following properties. For every $g\in\CircDiff$ and proper arc $I$, $u(g)\ArcProj{I}\adj{u(g)}=\ArcProj{gI}$ \dref{arc-projection} \dref{proper-arc-image}. If the closure of $\{p:gp\ne p\}$ lies in $I$, then $u(g)\ArcProj{\NetArcCompl{I}}=\ArcProj{\NetArcCompl{I}}$ \dref{complementary-circle-arc}. Let $S\subseteq\RR^{n}$, let $F\colon\RR^{n}\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $h_s\in\CircDiff$, $s\in S$, satisfy $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then $s\mapsto u(h_s)f$ is continuous on $S$ for every $f\in\TurnSpace$.'''
+lean = "CftAnyons.exists_unitary_circleDiffeo"

@@ -1,0 +1,48 @@
+id = "exponential-cells"
+title = "The exponential law for n unitarily equivalent orthogonal projections"
+kind = "lemma"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ExponentialCells"
+prover = "Claude Opus 5.6 (orchestrator)"
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). The n-fold form of exponential-algebra-rules.factor, with all factors identified with the one of P. For n = 0 the hypothesis makes K zero.'''
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-product-vector"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "exists"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {n : ℕ} {Q : Fin n → K →L[ℂ] K} {u : Fin n → unitary (K →L[ℂ] K)}
+    {P : K →L[ℂ] K} (hP : IsStarProjection P)
+    (hu : ∀ i, Q i = (u i : K →L[ℂ] K) * P * star (u i : K →L[ℂ] K))
+    (hQ : Pairwise fun i j ↦ Q i * Q j = 0) (hsum : ∑ i, Q i = 1) :
+    ∃ V : HilbertTensorPow (Submodule.span ℂ (e '' {f | P f = f})).topologicalClosure n ≃ₗᵢ[ℂ] H,
+      ∀ (x : Fin n → (Submodule.span ℂ (e '' {f | P f = f})).topologicalClosure) (f : Fin n → K),
+        (∀ i, P (f i) = f i) → (∀ i, (x i : H) = e (f i)) →
+        V (HilbertTensorPow.ptmul x) = e (∑ i, (u i : K →L[ℂ] K) (f i))'''
+statement = '''Let $e\colon K\to H$ be an exponential map between Hilbert spaces \dref{exponential-map}, $P$ a projection on $K$ \dref{projection}, and $u_i$, $0\le i<n$, unitaries on $K$ such that the projections $Q_i=u_iP\adj{u_i}$ satisfy $Q_iQ_j=0$ for $i\ne j$ and $\sum_iQ_i=\one$. Let $E$ be the closed span of the $e(f)$ with $Pf=f$. There is a unitary $V\colon\HTensorPow{E}{n}\to H$ \dref{hilbert-tensor-power} with $V(e(f_0)\otimes\dots\otimes e(f_{n-1}))=e(\sum_iu_if_i)$ whenever $Pf_i=f_i$ for all $i$ \dref{hilbert-tensor-product-vector}.'''
+lean = "CftAnyons.IsExponential.exists_cells"
