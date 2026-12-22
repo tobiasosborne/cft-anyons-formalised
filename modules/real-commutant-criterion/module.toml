@@ -2,12 +2,12 @@ id = "real-commutant-criterion"
 title = "A cyclic vector detects the commutant through real subspaces"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "draft"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RealCommutantCriterion"
-prover = ""
+prover = "Claude Opus 5.6 (xhigh)"
 reviewer = ""
 notes = '''No upstream row; allowed by the advisor on 2026-12-22 as part of the commutation theorem for tensor products (briefs/wave-christmas.md).
 Origin. The criterion belongs to M. A. Rieffel and A. Van Daele, The commutation theorem for tensor products of von Neumann algebras, Bull. London
@@ -16,6 +16,7 @@ Math. 69 (1977) 187-221 (refs/rieffel-van-daele/rvd77.pdf): Proposition 4.1, pp.
 real orthogonal to i M_s ω, and the remark after it says without proof that the closure of M'_s ω is all of the real orthocomplement of i M_s ω, "see
 Theorem 1 of [10]", [10] being the 1975 note. The proof here is our own derivation, with a cyclic vector only (not separating) and with the converse. It is
 not a transcription, and nothing is quoted as a truth.
+Outputs. pairing and local are the two steps that tensor-commutation needs. local is the hard direction of iff for a vector that need not be cyclic.
 Form. "The real subspace M_s ω + i N_s ω is dense" is stated as: a vector real orthogonal to both parts is zero.'''
 
 [[input]]
@@ -25,6 +26,27 @@ ref = "von-neumann-algebra"
 [[input]]
 kind = "definition"
 ref = "commutant"
+
+[[output]]
+name = "pairing"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {P : H →L[ℂ] H} (hP : IsStarProjection P) {X Y : Set H} (hX : ∀ v ∈ X, P v = v)
+    (hYX : ∀ v ∈ X, ∀ w ∈ Y, (inner ℂ w v).im = 0)
+    (h₀ : ∀ ζ : H, P ζ = ζ → (∀ v ∈ X, (inner ℂ ζ v).re = 0) → (∀ w ∈ Y, (inner ℂ ζ w).im = 0) → ζ = 0)
+    {η θ : H} (hη : P η = η) (hθ : P θ = θ) (hηX : ∀ v ∈ X, (inner ℂ η v).re = 0)
+    (hθY : ∀ w ∈ Y, (inner ℂ θ w).im = 0) : (inner ℂ η θ).re = 0'''
+statement = '''Let $H$ be a complex Hilbert space, $P\in\BH{H}$ with $P=\adj{P}=P^2$, and $X,Y\subseteq H$ sets with $Pv=v$ for $v\in X$ and $\ip{w}{v}$ real for $v\in X$, $w\in Y$. Suppose that the only $\zeta\in H$ with $P\zeta=\zeta$, $\operatorname{Re}\ip{\zeta}{v}=0$ for all $v\in X$ and $\operatorname{Im}\ip{\zeta}{w}=0$ for all $w\in Y$ is $\zeta=0$. If $P\eta=\eta$, $P\theta=\theta$, $\operatorname{Re}\ip{\eta}{v}=0$ for all $v\in X$ and $\operatorname{Im}\ip{\theta}{w}=0$ for all $w\in Y$, then $\operatorname{Re}\ip{\eta}{\theta}=0$.'''
+lean = "CftAnyons.re_inner_eq_zero_of_forall_eq_zero"
+
+[[output]]
+name = "local"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (M : VonNeumannAlgebra H) {ω ξ : H}
+    (hξ : ξ ∈ closure ((fun a : H →L[ℂ] H ↦ a ω) '' (M : Set (H →L[ℂ] H))))
+    (hM : ∀ a ∈ M, IsSelfAdjoint a → (inner ℂ ξ (a ω)).re = 0)
+    (hM' : ∀ c ∈ M.commutant, IsSelfAdjoint c → (inner ℂ ξ (c ω)).im = 0) : ξ = 0'''
+statement = '''Let $M$ be a von Neumann algebra \dref{von-neumann-algebra} on the complex Hilbert space $H$, $\omega\in H$ any vector and $\xi$ in the closure of $\{a\omega : a\in M\}$. If $\operatorname{Re}\ip{\xi}{a\omega}=0$ for every self-adjoint $a\in M$ and $\operatorname{Im}\ip{\xi}{c\omega}=0$ for every self-adjoint $c\in\cmt{M}$ \dref{commutant}, then $\xi=0$.'''
+lean = "CftAnyons.eq_zero_of_mem_closure_of_forall_inner_eq_zero"
 
 [[output]]
 name = "iff"

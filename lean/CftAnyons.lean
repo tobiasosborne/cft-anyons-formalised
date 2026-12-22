@@ -12,10 +12,17 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.InterleavedLabels
+import CftAnyons.Defs.LabelCreation
+import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
+import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
+import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
@@ -99,6 +106,7 @@ import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
+import CftAnyons.Defs.MovingVacuum
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NetDynamics
@@ -172,6 +180,7 @@ import CftAnyons.Defs.VacuumIntertwiner
 import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
+import CftAnyons.Defs.WindowOperator
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.AddCircleTentSum
