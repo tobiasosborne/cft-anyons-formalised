@@ -3,17 +3,17 @@ title = "The commutant of a tensor product of von Neumann algebras"
 kind = "theorem"
 strand = "nets"
 status = "verified"
-accepted_sha256 = "d97a507386b8ab185bf0ff00d2c65b23a4c77b34cbdf0d0930eb7f17e1b39031"
+accepted_sha256 = "fb1e112e1c0d1a0a0789e234a5a2c1a276202d79063a26859c9a8fe1df285157"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.TensorCommutation"
 prover = "Claude Opus 5.6 (xhigh)"
 reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-22, 9035db5"
+statements_checked = "Claude Opus 5.6, 2026-12-22, c29850d6"
 notes = '''Tomita's commutation theorem for all von Neumann algebras on all Hilbert spaces. It is the blessed truth tomita-commutation-tensor (Blackadar,
-Theorem III.4.5.8, p. 319), proved here instead of assumed; the truth is not an input. The output net discharges the hypothesis
-circle-net-tomita-at-middle of two-copy-transition and two-copy-base for every net and every arc.
+Theorem III.4.5.8, p. 319), proved here instead of assumed; the truth is not an input. Used in two-copy-transition, which
+assumed the theorem at one arc until 2026-12-22.
 No upstream row; allowed by the advisor on 2026-12-22 (briefs/wave-christmas.md).
 Generality. A cyclic vector for each factor is not assumed: the projections on the closures of
 Mx and Ny, which lie in the commutants, take its place, so the question whether the vacuum is cyclic for the arc algebras does not arise.
@@ -55,18 +55,6 @@ ref = "von-neumann-tensor-product"
 
 [[input]]
 kind = "definition"
-ref = "circle-net"
-
-[[input]]
-kind = "definition"
-ref = "complementary-circle-arc"
-
-[[input]]
-kind = "definition"
-ref = "circle-net-tomita-at-middle"
-
-[[input]]
-kind = "definition"
 ref = "projection-onto-subspace"
 
 [[input]]
@@ -82,10 +70,3 @@ type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Comple
     (vonNeumannTensor M N).commutant = vonNeumannTensor M.commutant N.commutant'''
 statement = '''Let $M$ and $N$ be von Neumann algebras \dref{von-neumann-algebra} on the complex Hilbert spaces $H$ and $K$. Then $\cmt{(\VNTensor{M}{N})}=\VNTensor{\cmt{M}}{\cmt{N}}$ \dref{von-neumann-tensor-product}, \dref{commutant}.'''
 lean = "CftAnyons.commutant_vonNeumannTensor"
-
-[[output]]
-name = "net"
-type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (A : CircleNet H) (J : ProperArc) : A.HasTomitaAt J'''
-statement = '''Every net on the circle \dref{circle-net} has tensor commutation at every proper arc \dref{circle-net-tomita-at-middle}.'''
-lean = "CftAnyons.CircleNet.hasTomitaAt"
