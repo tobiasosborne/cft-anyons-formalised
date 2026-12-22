@@ -21,8 +21,8 @@ namespace CftAnyons
 
 universe w
 
-/-- The data of a sector of a net on `H`, with its Hilbert space: a representation, rotations, a heat
-and a spin. Nothing is asked of them here. The space lies in the universe of `H`, so that the vacuum
+/-- The data of a sector of a net on `H`, with its Hilbert space: a representation, rotations, a
+heat and a spin. Nothing is asked of them here. The space lies in the universe of `H`, so that the vacuum
 representation on `H` itself can stand in the same list. D3 of `briefs/l68.md`. `db: sector-data` -/
 structure SectorData (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
   /-- The space of the sector. -/
