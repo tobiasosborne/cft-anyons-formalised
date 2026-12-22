@@ -1,0 +1,171 @@
+id = "group-pair-step"
+title = "The pair step of the refinement circuit on the ring"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.GroupPairStep"
+prover = ""
+reviewer = ""
+notes = '''L41 §3: the product over the parents of the pair unitaries, after the insertion of the vacancies, carries the group code to the group code. The registers and their matrix μ are arbitrary with the one identity that relates χ and χ'; mark-wave supplies it for the uniform mark. The conditions on the pairs are the hypothesis of angular-collars.support.'''
+
+[[input]]
+kind = "module"
+name = "exists"
+ref = "pair-unitary.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {i : 𝟙_ C ⟶ Y} (hi : i ≫ i† = 𝟙 _) {t s d d' : ℕ}
+    {Λ Λ' : Type*} [Fintype Λ] [Fintype Λ'] [DecidableEq Λ]
+    {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Λ' → (𝟙_ C ⟶ tensorPow Y s)} (hg' : IsUnitCopies g')
+    (P : Fin d → Fin d' × Fin d' → ℂ)
+    (hP : ∀ a a', ∑ x, starRingEnd ℂ (P a x) * P a' x = if a = a' then 1 else 0)
+    (μ : Λ → Λ' × Λ' → ℂ)
+    (hμ : ∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0)
+    (u : List Bool) (hu : u.length = 2 * s) (ht : u.count true = t) :
+    ∃ U : tensorPow Y (2 * s) ⟶ tensorPow Y (2 * s), U ≫ U† = 𝟙 _ ∧ U† ≫ U = 𝟙 _ ∧
+      ∀ a r, g (a, r) ≫ detailInsertion Y i u hu ht ≫ U =
+        ∑ x : Fin d' × Fin d', ∑ y : Λ' × Λ', (P a x * μ r y) •
+          (unitWord g' 2 ![(x.1, y.1), (x.2, y.2)] ≫ (blockPowerIso Y s 2).hom)'''
+
+[[input]]
+kind = "module"
+name = "single"
+ref = "block-gate.single"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {s c m M : ℕ} [NeZero M]
+    (hM : m * s = M) (h' : s + c = M) (U : tensorPow Y s ⟶ tensorPow Y s) (p : Fin m) :
+    ∃ W ∈ arcSubalgebra Y Y' h' ((p.val * s : ℕ) : ZMod M),
+      (U ≫ U† = 𝟙 _ → U† ≫ U = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y M)) ∧
+      ∀ h : Fin m → (𝟙_ C ⟶ tensorPow Y s),
+        neutralProjection Y M W
+            ((unitWord id m h ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
+          ((unitWord id m (Function.update h p (h p ≫ U)) ≫ (blockPowerIso Y s m).hom) ≫
+            eqToHom (by rw [hM]) : 𝟙_ C ⟶ tensorPow Y M)'''
+
+[[input]]
+kind = "module"
+name = "apply"
+ref = "group-code.apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n d : ℕ} [NeZero n] {Λ : Type*} [Fintype Λ]
+    (g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)) (χ : (ZMod n → Λ) → ℂ) (w : ZMod n → Fin d) :
+    groupCode g χ (spinWordBasis n d w) = (∑ l : ZMod n → Λ, χ l • (unitWord g n (fun i ↦
+      (w (ZMod.finEquiv n i), l (ZMod.finEquiv n i))) ≫ (blockPowerIso Y t n).hom) :
+        𝟙_ C ⟶ tensorPow Y (n * t))'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "group-words.letters"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
+    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
+
+[[input]]
+kind = "module"
+name = "regroup"
+ref = "group-words.regroup"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (s a n : ℕ) (h : Fin n → Fin a → (𝟙_ C ⟶ tensorPow Y s)) :
+    unitWord id n (fun p ↦ unitWord id a (h p) ≫ (blockPowerIso Y s a).hom) ≫
+        (blockPowerIso Y (a * s) n).hom =
+      (unitWord id (n * a) (fun i ↦ h i.divNat i.modNat) ≫ (blockPowerIso Y s (n * a)).hom) ≫
+        eqToHom (by rw [Nat.mul_assoc])'''
+
+[[input]]
+kind = "module"
+name = "insertion"
+ref = "group-words.insertion"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) {t c n N M : ℕ} (u : List Bool) (hc : u.length = c)
+    (ht : u.count true = t) (hM : (List.replicate n u).flatten.length = M)
+    (hN : (List.replicate n u).flatten.count true = N) (eN : n * t = N) (eM : n * c = M)
+    (h : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
+    (unitWord id n h ≫ (blockPowerIso Y t n).hom) ≫ eqToHom (by rw [eN]) ≫
+        detailInsertion Y i (List.replicate n u).flatten hM hN =
+      (unitWord id n (fun p ↦ h p ≫ detailInsertion Y i u hc ht) ≫ (blockPowerIso Y c n).hom) ≫
+        eqToHom (by rw [eM])'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "definition"
+ref = "group-code-map"
+
+[[input]]
+kind = "definition"
+ref = "ring-postcomposition"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {i : 𝟙_ C ⟶ Y} (hi : i ≫ i† = 𝟙 _)
+    {n m t s d d' depth width : ℕ} [NeZero n] [NeZero m] [NeZero (m * s)]
+    (hm : m = 2 * n) (hts : t ≤ 2 * s)
+    {Λ Λ' : Type*} [Fintype Λ] [Fintype Λ'] [DecidableEq Λ]
+    {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Λ' → (𝟙_ C ⟶ tensorPow Y s)} (hg' : IsUnitCopies g')
+    (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width)
+    (μ : Λ → Λ' × Λ' → ℂ)
+    (hμ : ∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0)
+    (χ : (ZMod n → Λ) → ℂ) (χ' : (ZMod m → Λ') → ℂ)
+    (hχ : ∀ l', ∑ l, χ l * ∏ p, μ (l p)
+      (l' (2 * (p.val : ZMod m)), l' (2 * (p.val : ZMod m) + 1)) = χ' l')
+    (w : List Bool)
+    (hw : w = (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
+    (hM : w.length = m * s) (hN : w.count true = n * t) :
+    ∃ (hpairs : 2 * s + (m * s - 2 * s) = m * s)
+      (pairs : List (ℕ × naturalFamilyAlgebra C Y (m * s))),
+      (∀ p ∈ pairs, p.2 ∈ unitary (naturalFamilyAlgebra C Y (m * s)) ∧
+        p.2 ∈ arcSubalgebra Y Y' hpairs ((2 * s * p.1 : ℕ) : ZMod (m * s))) ∧
+      neutralProjection Y (m * s) (pairs.map (fun p ↦ p.2)).prod ∘L
+          ringPostcomp _ _ (detailInsertion Y i w hM hN) ∘L groupCode g χ =
+        groupCode g' χ' ∘L L.pairOp'''
+statement = '''Let $m=2n$, $t\le2s$, let $L$ be a refinement circuit (\dref{bin-circuit}) with product $P$ of its parent isometries, $\mu$ a matrix with orthonormal columns from registers to pairs of registers, and $\chi,\chi'$ with $\sum_l\chi(l)\prod_p\mu_{(l'_{2p},l'_{2p+1}),l_p}=\chi'(l')$ for every $l'$. For the slot word $w$ that retains the first $t$ sites of each of the $n$ pairs of $2s$ sites there are unitary natural families in the arc subalgebras of whole child pairs whose product $G$ satisfies $\nproj{ms}(G)\,\dins{w}\,\GCode{g}{\chi}=\GCode{g'}{\chi'}P$.'''
+lean = "CategoryTheory.Center.exists_pairLift"

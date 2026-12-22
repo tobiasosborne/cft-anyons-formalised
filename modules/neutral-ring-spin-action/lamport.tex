@@ -1,0 +1,62 @@
+\modulehead{neutral-ring-spin-action}{Spin operators on the groups of the neutral ring}
+\begin{statement}
+Let $d,r\ge0$, let $E_r$ be the Euclidean space of functions on the words of length $r$ in $\upto d$, with the basis vectors $\sv v$, and let $A$ be an operator on $E_r$.
+
+\textbf{support.} Let $r<n$, $j\in\ZZ$ and let $O$ be an operator on the spin word space of $n$ bins (\dref{spin-word-space}) that acts only on the $r$ bins from $j$ (\dref{bin-support}, \dref{cyclic-arc}). There is an operator $A$ on $E_r$ with $\norm A\le\norm O$ whose spin arc operator (\dref{spin-arc-operator}) from $j$ is $O$.
+
+For the other outputs let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $n\ge0$, $R\ge1$, and let $b$ be unit copies (\dref{unit-copies}) in $B$ indexed by the decorated letters (\dref{sparse-clock-letter}) for $nR$ sites. Let $T_A$ be the spin gate of $A$ (\dref{spin-gate}), an endomorphism of $B^{\otimes rR}$.
+
+\textbf{gate.} $\adj{T_A}=T_{\adj A}$. Let $z=(a,e)$ be an object of the centre with unitary half-braiding (\dref{unitary-centre}, \dref{unitary-half-braiding}), let $a$ and $B$ have standard solutions (\dref{standard-solution}), $rR+l=N$ and $j\in\ZZ$. The arc operator $\Place j{(T_A)}$ (\dref{arc-operator}) on the ring space of $N$ blocks (\dref{ring-hilbert-space}, \dref{ring-operator}) has norm at most $\norm A$.
+
+\textbf{lift.} Let $B$ have a standard solution, $r<n$, $j\in\ZZ$, and let $D$ be the comparison map of the neutral ring of $nR$ blocks (\dref{idle-comparison}). Then $\Place{jR}{(T_A)}\,D=D\,A_j$, where $A_j$ is the spin arc operator of $A$ from bin $j$.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. The bins are $\Zmod n$, identified with $\upto n$. A group letter is a pair $(v,m)$ of a spin letter $v\in\upto d$ and a mark $m\in\upto R\cup\{\mathrm{none}\}$, and $c_{(v,m)}\colon\funit\to B^{\otimes R}$ is the morphism of \dref{group-copies}. It is the unit word (\dref{unit-word}) $b_{\phi(v,m)}$ of a word $\phi(v,m)$ of $R$ decorated letters. A word $p$ of group letters is a pair $p=(v,m)$ of a word of spin letters and a word of marks. For a word $p$ of length $k$ let $\Phi(p)$ be the concatenation of the $\phi(p_i)$: a word of $kR$ decorated letters whose letter at $s+Ri$, $s\in\upto R$, $i\in\upto k$, is the letter $s$ of $\phi(p_i)$. Let $g_k\colon(B^{\otimes R})^{\otimes k}\to B^{\otimes kR}$ be the regrouping (\dref{block-power-iso}). For words $p=(v,m)$ and $q=(v',m')$ of length $r$ put $t_A(p,q)=\ip{\sv{v'}}{A\sv v}$ if $m=m'$ and $t_A(p,q)=0$ otherwise. By \dref{spin-gate} and \dref{word-gate}, $T_A=g_r\bigl(\sum_{p,q}t_A(p,q)\,c_q\adj{c_p}\bigr)g_r^{-1}$. For $i\in\upto r$ let $\pi(i)=j+i\in\Zmod n$.
+
+\step{1}{1} If $r\le n$, the map $\pi\colon\upto r\to\Zmod n$ is a bijection onto the cyclic arc of $r$ bins from $j$. This includes the arcs over the seam and the case $r=n$, in which it is a bijection onto $\Zmod n$.
+\pf \dref{cyclic-arc} gives the image. If $j+i=j+i'$ in $\Zmod n$ with $0\le i,i'<r\le n$, then $n$ divides $i-i'$ and $\abs{i-i'}<n$, so $i=i'$. The seam plays no role, since the bins are residues.
+
+\step{1}{2} \textbf{support} holds for $d=0$.
+\pf Since $n\ge1$ there is no spin word of length $n$, so the spin word space is $0$. Take $A=0$.
+
+\step{1}{3} \textbf{support} holds for $d\ge1$.
+\pf For a word $v$ of length $r$ let $\tilde v$ be the spin word with $\tilde v_{\pi(i)}=v_i$ and $\tilde v_k=0$ off the arc. It is well defined by $\langle1\rangle1$, and $v\mapsto\tilde v$ is injective. So $V\sv v=\sv{\tilde v}$ defines an isometry $V$ of $E_r$ into the spin word space. Put $A=\adj VOV$. Then $\norm A\le\norm O$. By \dref{bin-support} in the basis of \dref{spin-word-basis} there is a function $f$ such that $\ip{\sv{w'}}{O\sv w}$ is $f(w'|,w|)$, with $|$ the restriction to the arc, if $w$ and $w'$ agree off the arc, and $0$ otherwise. In the first case put $v=w\circ\pi$ and $v'=w'\circ\pi$. The words $\tilde v,\tilde v'$ agree off the arc and have on the arc the letters of $w$ and $w'$, so $\ip{\sv{v'}}{A\sv v}=\ip{\sv{\tilde v'}}{O\sv{\tilde v}}=f(w'|,w|)$. By \dref{spin-arc-operator}, $A_j$ and $O$ have the same matrix elements.
+
+\step{1}{4} $\Phi$ is injective on the words of any length $k$.
+\pf It is enough that $\phi$ is injective. By \dref{group-copies} the letter of $\phi(v,m)$ at the block $0$, which exists as $R\ge1$, has the datum $v$, and the letter at the block $i$ is marked exactly if $m=i$. So $\phi(v,m)$ determines $v$ and $m$. This holds for $n=0$ as well.
+
+\step{1}{5} $g_r$ is unitary, and $g_kc_p=b_{\Phi(p)}$ for every $k$ and every word $p$ of $k$ group letters.
+\pf By \dref{block-power-iso} and \dref{tensor-power}, $g_r$ is composed of associators and unitors, tensored with identities. These are unitary (\dref{unitary-fusion-category}). The second claim is \mref{neutral-ring-schedule.flatten}, since $c_{p_i}=b_{\phi(p_i)}$.
+
+\step{1}{6} $T_A=\sum_{u,u'}\hat t_A(u,u')\,b_{u'}\adj{b_u}$, summed over the words $u,u'$ of $rR$ decorated letters, with $\hat t_A(\Phi(p),\Phi(q))=t_A(p,q)$ and $\hat t_A(u,u')=0$ if $u$ or $u'$ is not in the image of $\Phi$.
+\pf $\hat t_A$ is well defined by $\langle1\rangle4$. By $\langle1\rangle5$, $g_r^{-1}=\adj{g_r}$ and $g_rc_q\adj{c_p}\adj{g_r}=b_{\Phi(q)}\adj{b_{\Phi(p)}}$.
+
+\step{1}{7} $\adj{T_A}=T_{\adj A}$.
+\pf By $\langle1\rangle6$ and \mref{unit-spin-lift.adjoint}, $\adj{T_A}$ is the gate of the conjugate transpose of $\hat t_A$. Its entry at $(\Phi(p),\Phi(q))$, $p=(v,m)$, $q=(v',m')$, is $0$ for $m\ne m'$ and $\conj{\ip{\sv v}{A\sv{v'}}}=\ip{\sv{v'}}{\adj A\sv v}$ for $m=m'$, and it is $0$ off the image. So it is $\hat t_{\adj A}$.
+
+\step{1}{8} The matrix $\hat t_A$, acting by $(\hat t_Ay)_u=\sum_{u'}\hat t_A(u,u')y_{u'}$, has norm at most $\norm A$.
+\pf For $y$ and a word $m$ of $r$ marks let $y^m\in E_r$ have the entries $y^m_v=y_{\Phi(v,m)}$. By $\langle1\rangle4$, $\sum_m\norm{y^m}^2\le\norm y^2$, and $\norm{\hat t_Ay}^2=\sum_m\sum_v\abs{\sum_{v'}\ip{\sv{v'}}{A\sv v}y^m_{v'}}^2$. The inner sum is $\ip{\conj{y^m}}{A\sv v}=\ip{\adj A\conj{y^m}}{\sv v}$, with entrywise conjugation. So the sum over $v$ is $\norm{\adj A\conj{y^m}}^2\le\norm A^2\norm{y^m}^2$.
+
+\step{1}{9} \textbf{gate} holds.
+\pf The adjoint is $\langle1\rangle7$. By $\langle1\rangle6$, \mref{unit-spin-lift.norm} applies to $T_A$ with the unit copies $b$, words of length $rR$ and the matrix $\hat t_A$, for every $l\ge0$ and $j\in\ZZ$, and $\langle1\rangle8$ bounds its right side. The arc may cross the seam, as $\Place j{(T_A)}$ is the conjugate by $U^j$ of the operator at $j=0$ (\dref{arc-operator}), and $l=0$ is the arc of all blocks. This is where the half-braiding of $z$ has to be unitary: only then is the rotation $U$ unitary for the trace form, so that conjugation by $U^j$ keeps the norm. The unitarity is a hypothesis of \mref{unit-spin-lift.norm}.
+
+\step{1}{10} Let $\sigma$ and $\rho$ be the permutations $t\mapsto t+1$ of $\upto{nR}$ and of $\upto n$, modulo $nR$ and $n$. For a word $x$ of $n$ group letters, $\Phi(x)\circ\sigma^{jR}=\Phi(x\circ\rho^j)$.
+\pf For $s\in\upto R$ and $i\in\upto n$, $\sigma^{jR}(s+Ri)$ is the residue of $s+R(i+j)$ modulo $nR$, which is $s+R\rho^j(i)$. This holds also for $i+j\ge n$ and for $j<0$, that is over the seam. So both words have at $s+Ri$ the letter $s$ of $\phi(x_{\rho^j(i)})$.
+
+\step{1}{11} Let $x$ be a word of $n$ group letters and $p=x\circ\pi$. For a word $q$ of $r$ group letters let $x^q$ be the word with $x^q\circ\pi=q$ and $x^q=x$ off the arc. Then $\Place{jR}{(T_A)}\,b_{\Phi(x)}=\sum_qt_A(p,q)\,b_{\Phi(x^q)}$ on the neutral ring.
+\pf $x^q$ is well defined by $\langle1\rangle1$. The unit words $b_u$ are unit copies, by induction on the length with \dref{unit-word} and \dref{unit-copies}. So $\langle1\rangle6$ gives $T_Ab_u=\sum_{u'}\hat t_A(u,u')b_{u'}$. By $\langle1\rangle10$ the first $rR$ letters of $\Phi(x)\circ\sigma^{jR}$ are $\Phi(p)$, since $\pi(i)=\rho^j(i)$ for $i<r$. Let $y$ be its last $l$ letters. By \mref{unit-code-ring.arc} at the unit of the centre, whose half-braiding is unitary (\dref{unitary-centre}), with $f=\one_{\funit}$, the left side is $\sum_{u'}\hat t_A(\Phi(p),u')b_{w(u')}$, where $w(u')\circ\sigma^{jR}$ is $u'$ followed by $y$. By $\langle1\rangle6$ only $u'=\Phi(q)$ contribute, with $t_A(p,q)$. By $\langle1\rangle10$ for $x^q$, $\Phi(x^q)\circ\sigma^{jR}=\Phi(x^q\circ\rho^j)$ is $\Phi(q)$ followed by $y$, so $w(\Phi(q))=\Phi(x^q)$. For $r=n$ the word $y$ is empty.
+
+\step{1}{12} For a spin word $w$ and a word $m$ of $n$ marks, $\Place{jR}{(T_A)}\,b_{\Phi(w,m)}=\sum_{w'}\ip{\sv{w'\circ\pi}}{A\sv{w\circ\pi}}\,b_{\Phi(w',m)}$, summed over the spin words $w'$ that agree with $w$ off the arc.
+\pf In $\langle1\rangle11$ with $x=(w,m)$, $t_A(p,q)=0$ unless $q=(v',m\circ\pi)$. Then $x^q=(w',m)$ with $w'\circ\pi=v'$ and $w'=w$ off the arc. By $\langle1\rangle1$, $v'\mapsto w'$ is a bijection of the words of length $r$ onto the spin words that agree with $w$ off the arc.
+
+\step{1}{13} There is a set $W$ of words of $n$ marks, independent of $w$, with $D\sv w=(nR)^{-1/2}\sum_{m\in W}b_{\Phi(w,m)}$ for every spin word $w$.
+\pf \mref{neutral-ring-idle.groups} with $\langle1\rangle5$: the words $m$ have one entry $i\in\upto R$ at one $g\in\upto n$ and the entry $\mathrm{none}$ elsewhere. Different $(g,i)$ give different words.
+
+\step{1}{14} \textbf{lift} holds.
+\pf By $\langle1\rangle13$ and $\langle1\rangle12$, $\Place{jR}{(T_A)}D\sv w=\sum_{w'}\ip{\sv{w'\circ\pi}}{A\sv{w\circ\pi}}\,(nR)^{-1/2}\sum_{m\in W}b_{\Phi(w',m)}$, summed over the $w'$ that agree with $w$ off the arc. By $\langle1\rangle13$ this is $D$ applied to $\sum_{w'}\ip{\sv{w'\circ\pi}}{A\sv{w\circ\pi}}\sv{w'}=A_j\sv w$ (\dref{spin-arc-operator}). The $\sv w$ are a basis (\dref{spin-word-basis}).
+
+\qedstep{1} \pf $\langle1\rangle2$, $\langle1\rangle3$, $\langle1\rangle9$ and $\langle1\rangle14$.
+\end{proof}
+\begin{remark}
+The interface asks for $r<n$ in \textbf{support} and \textbf{lift}. The proof uses only $r\le n$, so the case $r=n$, in which the arc is the whole ring, holds as well. In \textbf{lift} the pairing of $\funit$ with itself only serves to define the ring space; that it is standard is not used. All declared inputs are used. For the adjoint, \textbf{lift} applies to $\adj A$, and by \textbf{gate} $\adj{T_A}=T_{\adj A}$.
+\end{remark}

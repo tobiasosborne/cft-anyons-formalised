@@ -1,0 +1,58 @@
+id = "insertion-isometry"
+title = "Insertion of an isometric vacancy is an isometry of ring spaces"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "68352375eddd1a80f2fe3faa235baea5cc68bdc3555d1ae653f3bc8c7074d2d6"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.InsertionIsometry"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
+reviewer = ""
+notes = '''Finding C4 of audits/2026-12-22.md. L41 §3 calls the insertion v an isometry of neutral spaces and W18 item 4 gives it for the central vacancy; only the isometry of the morphism i is used here, for every slot word and every puncture. The second output is stated for any isometric morphism, and needs no standardness of the solution at the source.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion-raw"
+
+[[input]]
+kind = "definition"
+ref = "ring-postcomposition"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
+
+[[output]]
+name = "insertion"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) (hi : i ≫ i† = 𝟙 _) (u : List Bool) {M N : ℕ}
+    (hM : u.length = M) (hN : u.count true = N) :
+    detailInsertion Y i u hM hN ≫ (detailInsertion Y i u hM hN)† = 𝟙 _'''
+statement = '''Let $i\colon\funit\to Y$ satisfy $\adj ii=\one$. For every slot word $u$ with $M$ letters, $N$ of them coarse, the insertion $\dins{u}\colon Y^{\otimes N}\to Y^{\otimes M}$ (\dref{detail-insertion}) satisfies $\adj{\dins{u}}\dins{u}=\one$.'''
+lean = "CategoryTheory.Center.detailInsertion_comp_dagger"
+
+[[output]]
+name = "postcomposition"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (a' : C) [ExactPairing z.1 a'] {Y : C} {N M : ℕ}
+    {F : tensorPow Y N ⟶ tensorPow Y M} (hF : F ≫ F† = 𝟙 _) :
+    (ringPostcomp z a' F).adjoint ∘L ringPostcomp z a' F = 1'''
+statement = '''Let $F\colon Y^{\otimes N}\to Y^{\otimes M}$ satisfy $\adj FF=\one$. Postcomposition with $F$ (\dref{ring-postcomposition}) is an isometry of the ring spaces $\Kz{z}{N}\to\Kz{z}{M}$ for every object $z$ of the centre with a solution of the conjugate equations.'''
+lean = "CategoryTheory.Center.ringPostcomp_isometry"

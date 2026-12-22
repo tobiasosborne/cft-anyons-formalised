@@ -147,21 +147,19 @@ Mathlib naming, style and docstrings. Reuse Mathlib before defining anything. Ge
 
 ## Roles and quota
 
-- The **advisor** (Fable 5.2, one thread) owns this file, `STRANDS.md`, `briefs/`, the overall DAG and
+- The **advisor** (one thread) owns this file, `STRANDS.md`, `briefs/`, the overall DAG and
   the contact with the cft-anyons thread. It rules on rejected modules, changed database entries
   and changed interfaces of accepted modules.
-- **Orchestrators** (Opus 5.6) each run one tranche of the DAG: write its interfaces and database
+- **Orchestrators** (Claude Opus 5.6) each run one tranche of the DAG: write its interfaces and database
   entries, dispatch provers and reviewers, judge their reports, check the statements, merge, land and
   push. The advisor starts them in waves; each task names the tranche and the worker slots. See
   `briefs/orchestrator.md`.
 - **Provers and reviewers** edit only the files their task names. They do not commit to `main`,
   push or delegate.
-- **Workhorses** are Claude Opus 5.6 and GPT-6.2 Sol, as provers and as reviewers.
-- At most one Gemini 4 Neon and one Muse Wonder Full subagent at a time. No other Gemini or Muse
-  model. No Fable subagents.
-- GPT-6.3 Astra only as an exceptional prover for a critical blocker.
-- Run `python3 scripts/pace.py` before dispatching. Work up to pace and not beyond it. Muse usage
-  shows up only after use. The cft-anyons thread draws on the same Claude and Codex quota.
+- **Subagents** (orchestrators, provers, reviewers, Lean provers and auditors) are Claude only —
+  Claude Opus 5.6 (Tobias, 2026-12-22). No Gemini, Codex (Sol, Astra), Muse or Fable subagents.
+- Run `python3 scripts/pace.py` before dispatching. Work up to pace and not beyond it. The
+  cft-anyons thread draws on the same Claude quota.
 
 ## Upstream
 

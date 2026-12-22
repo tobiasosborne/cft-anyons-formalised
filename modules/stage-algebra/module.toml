@@ -1,0 +1,139 @@
+id = "stage-algebra"
+title = "The stage algebra of a lattice tower"
+kind = "lemma"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "c8a58172859ec07b7c79674527f815144624779766bf8ca85e675ac339a23bd2"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.StageAlgebra"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
+reviewer = ""
+notes = '''Finding B3 of audits/2026-12-22.md: the tower structures are too slow on the algebra of natural families itself, so the towers use an algebra under a name that does not unfold, with a star isomorphism (advisor, 2026-12-22). The outputs carry the rules of the bank modules across: neutral projection and its surjectivity, norm, arc subalgebras with isotony and locality, and star homomorphisms with injectivity. No verified module changes.'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "natural-arc-algebra.mono"
+type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+  (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M), m' < M →
+  cyclicArc M m i ⊆ cyclicArc M m' j → arcSubalgebra Y Y' h i ≤ arcSubalgebra Y Y' h' j'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "natural-arc-algebra.commute"
+type = '''∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+  (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
+  ∀ S ∈ arcSubalgebra Y Y' h i, ∀ T ∈ arcSubalgebra Y Y' h' j, Commute S T'''
+
+[[input]]
+kind = "module"
+name = "neutral_surjective"
+ref = "bank-embedding.neutral_surjective"
+type = '''∀ (Y : C) (n : ℕ), Function.Surjective (neutralProjection (C := C) Y n)'''
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[output]]
+name = "projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stageProjection Y M a = neutralProjection Y M (stageEquiv Y M a)'''
+statement = '''For $a\in\StAlg{M}$ the stage projection (\dref{stage-projection}) of $a$ is the neutral projection $\nproj{M}$ of the natural family that corresponds to $a$ (\dref{stage-algebra-equivalence}).'''
+lean = "CategoryTheory.Center.stageProjection_apply"
+
+[[output]]
+name = "norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) : ‖stageEquiv Y M a‖ = ‖a‖'''
+statement = '''The star isomorphism $\StAlg{M}\to\NatFam{M}$ of \dref{stage-algebra-equivalence} preserves the norm.'''
+lean = "CategoryTheory.Center.norm_stageEquiv"
+
+[[output]]
+name = "surjective"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) : Function.Surjective (stageProjection Y M)'''
+statement = '''The stage projection of $\StAlg{M}$ onto the bounded operators on the neutral ring space is surjective.'''
+lean = "CategoryTheory.Center.stageProjection_surjective"
+
+[[output]]
+name = "mem"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} [NeZero M]
+    {h : m + n = M} {j : ZMod M} {a : StageAlgebra C Y M} :
+    a ∈ stageArc Y Y' h j ↔ stageEquiv Y M a ∈ arcSubalgebra Y Y' h j'''
+statement = '''An element of $\StAlg{M}$ lies in the arc subalgebra of a run (\dref{stage-arc-subalgebra}) if and only if the corresponding natural family lies in the arc subalgebra $\ArcAlg{M}{I}$ of the run $I$.'''
+lean = "CategoryTheory.Center.mem_stageArc"
+
+[[output]]
+name = "mono"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+    (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M) (hm : m' < M)
+    (hij : cyclicArc M m i ⊆ cyclicArc M m' j) : stageArc Y Y' h i ≤ stageArc Y Y' h' j'''
+statement = '''If the run $I$ is contained in the run $J$ of fewer than $M$ cells, the arc subalgebra of $\StAlg{M}$ for $I$ is contained in that for $J$.'''
+lean = "CategoryTheory.Center.stageArc_mono"
+
+[[output]]
+name = "commute"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ}
+    [NeZero M] (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M)
+    (hij : Disjoint (cyclicArc M m i) (cyclicArc M m' j)) (a b : StageAlgebra C Y M)
+    (ha : a ∈ stageArc Y Y' h i) (hb : b ∈ stageArc Y Y' h' j) : Commute a b'''
+statement = '''Elements of the arc subalgebras of $\StAlg{M}$ for two disjoint runs commute.'''
+lean = "CategoryTheory.Center.stageArc_commute"
+
+[[output]]
+name = "hom"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {N M : ℕ} (α : naturalFamilyAlgebra C Y N →⋆ₐ[ℂ] naturalFamilyAlgebra C Y M) :
+    ∃ β : StageAlgebra C Y N →⋆ₐ[ℂ] StageAlgebra C Y M,
+      (∀ a, stageEquiv Y M (β a) = α (stageEquiv Y N a)) ∧
+      (Function.Injective α → Function.Injective β)'''
+statement = '''Every star homomorphism $\alpha\colon\NatFam{N}\to\NatFam{M}$ corresponds under the isomorphisms of \dref{stage-algebra-equivalence} to a star homomorphism $\beta\colon\StAlg{N}\to\StAlg{M}$, and $\beta$ is injective if $\alpha$ is.'''
+lean = "CategoryTheory.Center.exists_stageHom"
