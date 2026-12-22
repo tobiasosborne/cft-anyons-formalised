@@ -5,7 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.Defs.TwoCopyTransition
+public import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.SelfAdjointParts
@@ -336,10 +336,5 @@ theorem commutant_vonNeumannTensor (M : VonNeumannAlgebra H) (N : VonNeumannAlge
       · rw [commute_iff_eq, map_mul_map, map_mul_map, one_mul, one_mul, mul_one, mul_one]
       · rw [commute_iff_eq, map_mul_map, map_mul_map,
           VonNeumannAlgebra.mem_commutant_iff.mp hd b hb]
-
-/-- Every net on the circle has tensor commutation at every proper arc.
-`module: tensor-commutation.net` -/
-theorem CircleNet.hasTomitaAt (A : CircleNet H) (J : ProperArc) : A.HasTomitaAt J :=
-  commutant_vonNeumannTensor _ _
 
 end CftAnyons
