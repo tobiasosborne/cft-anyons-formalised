@@ -287,7 +287,7 @@ rows = ["L39"]
 planned = ["run-operators", "word-fibres", "label-creation", "grid-cut-law", "spread-isometry", "pasted-locality", "moving-vacuum", "cut-circuit", "cut-code-lifts", "cyclic-vector-code-exists", "pair-gate-layers", "creation-layers", "cut-refinement", "window-lifts", "run-collar", "cut-code", "cut-code-error", "vacuum-move-defect", "moving-vacuum-data-exists"]
 needs = ["L38", "L76"]
 coverage = "part"
-note = "The formalisation does not follow the Poisson argument of L39. A fixed number of labelled cuts on finite grids gives the same statement for L94 with finite sums only. This is a paper proof with one independent check (audits/2026-12-22-cyclic-vector-code-design.md), nothing of it is in Lean but one lemma. The two verified steps of the Poisson argument (bad-event-bound, poisson-tail) are no longer on the path."
+note = "The formalisation does not follow the Poisson argument of L39. A fixed number of labelled cuts on finite grids gives a cyclic vector code with finite sums only, which is what L94 needs. All of it is verified (cyclic-vector-code-exists). The explicit error bound of L39 is lost: the errors are summable, without a rate. The two verified steps of the Poisson argument (bad-event-bound, poisson-tail) are no longer on the path."
 
 [[item]]
 id = "L76"
@@ -309,8 +309,8 @@ kind = "result"
 title = "A net with the standing hypotheses has a cyclic vector code"
 planned = ["cyclic-vector-code-exists"]
 needs = ["L38", "L39", "L76"]
-coverage = "none"
-note = "The composite of L38, L39 and L76: the long pole. Until it is verified, the code is an explicit hypothesis of the star."
+coverage = "all"
+note = "Verified (cyclic-vector-code-exists): depth 8, width 4, 8·2^k bins at stage k. Hypotheses on the net: separable space, rotation group, strong additivity, Haag duality, spatial split, local rigidity, projectively continuous local implementers of the circle diffeomorphisms. No net but the trivial one has been checked against all of them together."
 
 [[item]]
 id = "L40"
@@ -496,8 +496,8 @@ title = "The nets of L94 are spatially split"
 planned = ["split-arc-algebras", "spatial-split-from-split-property"]
 truths = ["trace-class-implies-split"]
 needs = ["interval-properties"]
-coverage = "none"
-note = "The star takes the spatial split of separated arcs as a property of the net. The step from the split property is on paper (split-arc-algebras, spatial-split-from-split-property), by an elementary argument that uses no modular theory and is not yet reviewed. For the chiral net the split property follows from trace-class heat by a blessed truth."
+coverage = "all"
+note = "Verified: a rotation covariant, strongly additive, Haag dual net on a separable space with the split property, as the literature defines it, is spatially split (split-arc-algebras, spatial-split-from-split-property), by an elementary argument without modular theory. The split property itself stays a hypothesis for full nets, as in L94; for the chiral net it follows from trace-class heat by a blessed truth."
 
 [[item]]
 id = "bridge-rigid"
@@ -521,4 +521,4 @@ rows = ["L94"]
 planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses"]
 needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "none"
-note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The final statement (uniform-inverse) has an interface and a proof on paper, both drafts, and waits for the vector code. Its nets have the split property and charge cancellation as hypotheses."
+note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The vector code is verified, so the final statement (uniform-inverse, accepted) waits only for its own Lean proof and for an independent audit of what it says. Its nets have the split property and charge cancellation as hypotheses."

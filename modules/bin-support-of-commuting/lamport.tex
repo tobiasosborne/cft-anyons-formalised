@@ -1,0 +1,39 @@
+\modulehead{bin-support-of-commuting}{An operator that commutes with the matrix units of the other bins is supported on the given bins}
+\begin{statement}
+\textbf{main.} Let $\iota$ be finite, $(b_w)$ a Hilbert basis of $E$ indexed by the words $w\colon\iota\to\beta$, $A\subseteq\iota$ and $O\in\BH{E}$. Suppose that for every $i\notin A$ and all letters $x,y\in\beta$ there is $T\in\BH{E}$ with $TO=OT$ such that, for every word $w$, $Tb_w=b_{w'}$ if $w_i=y$, where $w'$ is $w$ with the letter at $i$ changed to $x$, and $Tb_w=0$ if $w_i\ne y$. Then $O$ is supported on $A$ \dref{bin-support}.
+\end{statement}
+
+\begin{proof}
+For a word $w$, $i\in\iota$ and $x\in\beta$ let $w[i\to x]$ be the word $w$ with the letter at $i$ changed to $x$.
+
+\step{1}{1} For $i\notin A$ and $x,y\in\beta$ there is $T_{i,x,y}\in\BH E$ with $T_{i,x,y}O=OT_{i,x,y}$, $T_{i,x,y}b_w=b_{w[i\to x]}$ if $w_i=y$, and $T_{i,x,y}b_w=0$ if $w_i\ne y$, for every word $w$.
+\pf This is the hypothesis. Choose one for each $(i,x,y)$.
+
+\step{1}{2} For $i\notin A$, $x,y\in\beta$ and every word $w$, $\adj{T_{i,x,y}}b_w=b_{w[i\to y]}$ if $w_i=x$, and $\adj{T_{i,x,y}}b_w=0$ if $w_i\ne x$.
+\step{2}{1} For words $v,w$: $v_i=y$ and $w=v[i\to x]$ hold together if and only if $w_i=x$ and $v=w[i\to y]$ hold together.
+\pf If $w=v[i\to x]$ and $v_i=y$, then $w_i=x$ and $w[i\to y]=v[i\to y]=v$. The converse is the same with the roles of $(v,y)$ and $(w,x)$ exchanged.
+\step{2}{2} For words $v,w$, $\ip{\adj{T_{i,x,y}}b_w}{b_v}=\ip{b_w}{T_{i,x,y}b_v}$ is $1$ if $w_i=x$ and $v=w[i\to y]$, and $0$ otherwise.
+\pf By $\langle1\rangle1$ the right-hand side is $\ip{b_w}{b_{v[i\to x]}}$ if $v_i=y$ and $0$ if not. The $b_w$ are orthonormal. Use $\langle2\rangle1$.
+\qedstep{2} \pf The vector claimed for $\adj{T_{i,x,y}}b_w$ has the same inner products with every $b_v$ by $\langle2\rangle2$, and the $b_v$ have dense span.
+
+\step{1}{3} If $i\notin A$ and $w,w'$ are words with $w_i\ne w'_i$, then $\ip{b_w}{Ob_{w'}}=0$.
+\pf Let $z=w'_i$ and $T=T_{i,z,z}$. By $\langle1\rangle1$ $Tb_{w'}=b_{w'[i\to z]}=b_{w'}$, and by $\langle1\rangle2$ $\adj Tb_w=0$, since $w_i\ne z$. So $\ip{b_w}{Ob_{w'}}=\ip{b_w}{OTb_{w'}}=\ip{b_w}{TOb_{w'}}=\ip{\adj Tb_w}{Ob_{w'}}=0$.
+
+\step{1}{4} If $i\notin A$, $x\in\beta$ and $w,w'$ are words with $w_i=w'_i$, then $\ip{b_{w[i\to x]}}{Ob_{w'[i\to x]}}=\ip{b_w}{Ob_{w'}}$.
+\pf Let $y=w_i=w'_i$ and $T=T_{i,x,y}$. By $\langle1\rangle1$ $Tb_{w'}=b_{w'[i\to x]}$. By $\langle1\rangle2$, as $w[i\to x]$ has the letter $x$ at $i$, $\adj Tb_{w[i\to x]}=b_{w[i\to x][i\to y]}=b_w$. So $\ip{b_{w[i\to x]}}{Ob_{w'[i\to x]}}=\ip{b_{w[i\to x]}}{TOb_{w'}}=\ip{b_w}{Ob_{w'}}$.
+
+\step{1}{5} Let $v$ be a word, $F\subseteq\iota$ a finite set with $F\cap A=\emptyset$, and $w,w'$ words that agree on $F$. Let $w^F$ be the word that is $v$ on $F$ and $w$ off $F$, and $w'^F$ likewise. Then $\ip{b_{w^F}}{Ob_{w'^F}}=\ip{b_w}{Ob_{w'}}$.
+\pf Induction on $F$. For $F=\emptyset$ both sides are the same. Let $F=G\cup\{i\}$ with $i\notin G$. Then $w^F=w^G[i\to v_i]$ and $w'^F=w'^G[i\to v_i]$, and $w^G$, $w'^G$ have at $i$ the letters $w_i=w'_i$. Use $\langle1\rangle4$ and the induction hypothesis for $G$.
+
+\step{1}{6} If there is no word, $O$ is supported on $A$.
+\pf The condition of \dref{bin-support} is about all pairs of words. Any $f$, for example $f=0$, satisfies it.
+
+\step{1}{7} If there is a word $v$, $O$ is supported on $A$.
+\step{2}{1} For $p\colon A\to\beta$ let $\hat p$ be the word that is $p$ on $A$ and $v$ off $A$, and for $p,q\colon A\to\beta$ let $f(p,q)=\ip{b_{\hat p}}{Ob_{\hat q}}$. If $w,w'$ agree off $A$, then $\ip{b_w}{Ob_{w'}}=f(w|_A,w'|_A)$.
+\pf $F=\iota\setminus A$ is finite, because $\iota$ is. With this $F$, $w^F$ of $\langle1\rangle5$ is $\hat p$ for $p=w|_A$, and $w'^F$ is $\hat q$ for $q=w'|_A$. Use $\langle1\rangle5$.
+\step{2}{2} If $w,w'$ do not agree off $A$, then $\ip{b_w}{Ob_{w'}}=0$.
+\pf There is $i\notin A$ with $w_i\ne w'_i$. Use $\langle1\rangle3$.
+\qedstep{2} \pf $\langle2\rangle1$ and $\langle2\rangle2$ are the condition of \dref{bin-support} with the function $f$.
+
+\qedstep{1} \pf $\langle1\rangle6$ and $\langle1\rangle7$.
+\end{proof}
