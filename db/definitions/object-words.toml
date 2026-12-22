@@ -7,7 +7,7 @@ term = "orthonormal copies of objects"
 statement = '''Let $\cat C$ be a preadditive dagger category, $X$ an object and $(A_i)_{i\in I}$ a family of objects. Morphisms $v_i\colon A_i\to X$, $i\in I$, are orthonormal copies if each $v_i$ is an isometry, $\adj{v_i}v_i=\one_{A_i}$, and $\adj{v_j}v_i=0$ for $i\ne j$.'''
 notes = '''The letters of a block with charged letters. unit-copies is the case A_i = 1 for all i, by definition. The objects A_i may be isomorphic to each other and need not be simple. Lean writes composition in diagrammatic order. File Defs/ObjectWord. Ambient assumptions in Lean: [Category C] [Preadditive C] [DaggerCategory C].'''
 lean = "CategoryTheory.IsObjectCopies"
-lean_status = "todo"
+lean_status = "project"
 uses = ["dagger-category"]
 lean_form = '''def IsObjectCopies {C : Type u} [Category.{v} C] [Preadditive C] [DaggerCategory C] {ι : Type*}
     {A : ι → C} {X : C} (v : ∀ i, A i ⟶ X) : Prop :=
@@ -19,7 +19,7 @@ term = "object of a word"
 statement = '''Let $\cat C$ be a monoidal category, $(A_i)_{i\in I}$ a family of objects and $w\colon\{0,\dots,M-1\}\to I$ a word. The object of the word is $A_w=\funit$ for $M=0$ and $A_w=A_{w_0}\otimes A_{w'}$ for $M\ge1$, where $w'$ is the word $w$ without its first letter.'''
 notes = '''Right-nested, as tensor-power; for a constant family it is the tensor power. For the ring at a source a the coefficient space of the word w is Hom(a, A_w). File Defs/ObjectWord.'''
 lean = "CategoryTheory.wordObj"
-lean_status = "todo"
+lean_status = "project"
 uses = ["tensor-power"]
 lean_form = '''def wordObj {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} (A : ι → C) :
     (M : ℕ) → (Fin M → ι) → C
@@ -32,7 +32,7 @@ term = "word of letters with objects"
 statement = '''Let $\cat C$ be a monoidal category, $X$ an object, $v_i\colon A_i\to X$, $i\in I$, morphisms and $w\colon\{0,\dots,M-1\}\to I$ a word. The word of the letters $v$ is the morphism $v_w\colon A_w\to X^{\otimes M}$ from the object of the word \dref{word-object}, with $v_w=\one_{\funit}$ for $M=0$ and $v_w=v_{w_0}\otimes v_{w'}$ for $M\ge1$, where $w'$ is the word $w$ without its first letter.'''
 notes = '''The states of the ring at z = (a, e) that carry the word w are the morphisms v_w f, f : a → A_w (Lean: f ≫ objectWord v M w). unit-word and mark-word differ from it by unitors only (module object-words, output one_mark). File Defs/ObjectWord.'''
 lean = "CategoryTheory.objectWord"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-object", "tensor-power"]
 lean_form = '''def objectWord {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} {A : ι → C} {X : C}
     (v : ∀ i, A i ⟶ X) : (M : ℕ) → (w : Fin M → ι) → (wordObj A M w ⟶ tensorPow X M)
