@@ -1,6 +1,7 @@
 -- The root file imports every file of the library. `scripts/gate.py scan` enforces this.
 import CftAnyons.Defs.AnnulusOperator
 import CftAnyons.Defs.ArcOperator
+import CftAnyons.Defs.ArcUnitaryLayers
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BankWindows
@@ -316,6 +317,10 @@ import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
+import CftAnyons.Results.Carrier.RingClockFamily
+import CftAnyons.Results.Carrier.RingClockFamily.Code
+import CftAnyons.Results.Carrier.RingClockFamily.Lower
+import CftAnyons.Results.Carrier.RingClockFamily.Member
 import CftAnyons.Results.Carrier.RingClockForm
 import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
@@ -375,6 +380,7 @@ import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
 import CftAnyons.Results.Fusion.GroupCode
+import CftAnyons.Results.Fusion.GroupGateLift
 import CftAnyons.Results.Fusion.GroupWords
 import CftAnyons.Results.Fusion.HalfE8Ring
 import CftAnyons.Results.Fusion.HalfE8Subsets
