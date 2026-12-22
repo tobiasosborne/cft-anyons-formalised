@@ -2,18 +2,17 @@ id = "uniform-inverse"
 title = "The common vacuum theorem for rational vacuum nets"
 kind = "theorem"
 strand = "fusion"
-status = "verified"
-accepted_sha256 = "9e6982640e0c9ddf8860051a96e3d73586087a1525e05e96efbc3a2aa7535031"
+status = "accepted"
+accepted_sha256 = "e6b9c446b8014db9c58c4ff5c0b3b72bdb70774ed5910966814ad8ec3a9fd34a"
 rows = ["L94"]
 source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.UniformInverse"
 prover = "Claude Opus 5.6"
 reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-22, 64fc668bd683ba6e1918e52c53aab0cc8ac15ffb"
-notes = '''A theorem about nets with the split property and charge cancellation, the fields split and rigid of rational-vacuum-net. The split property is a hypothesis of L94 §1, charge cancellation is not. That the nets of L94 §1 have it rests on theorems of the literature and on arguments on paper that are not in Lean, so the roadmap item L94 stays part until that bridge is a module (rulings of 2026-12-22). rigid is charge cancellation, equivalent to local rigidity under the other fields. The field split was the spatial split at the time of review-1.md; the change to the weaker split property, through spatial-split-from-split-property, needs no second review (ruling of 2026-12-22). Design proposal.md, review audits/2026-12-22-uniform-inverse-design.md.
-main allows every heat that commutes with the rotations and does not ask that it is the heat of the net's own Hamiltonian, which is the intended choice. On paper every rotation group on a separable space that fixes the vacuum has such a heat (modules/free-field-net/proposal.md §3.2), so on a separable space the field dynamics alone excludes no net. It has content where it is tied to the net: in the chiral case to the rotation group, in the full case to the time translations. The docstring of the Lean theorem has to say this. The clauses of L94 §1 for a lattice realised net are lattice-realisation-clauses.
-One output for the chiral and the full case, because the site and its dual are then the same for both. The identification of the sectors with Z(𝒞) is not part of the statement. On the site 1 ⊕ 1 the rings are tensor powers of a two-dimensional space and do not see the category. Not claimed: heats at inverse temperature 1/n_k (L57 §4), Gibbs correlations, sectors at punctures. The trivial net on ℂ is the only net in Lean known to satisfy the hypotheses.'''
+notes = '''A theorem about nets with the split property and charge cancellation, the fields split and rigid of rational-vacuum-net. The split property is a hypothesis of L94 §1, charge cancellation is not. That the nets of L94 §1 have it rests on theorems of the literature and on arguments on paper that are not in Lean, so the roadmap item L94 stays part until that bridge is a module (rulings of 2026-12-22). rigid is charge cancellation, equivalent to local rigidity under the other fields. The field split was the spatial split at the time of review-1.md; the change to the weaker split property, through spatial-split-from-split-property, needs no second review (ruling of 2026-12-22). The texts were corrected and the output clauses was added after the independent audit audits/2026-12-22-star-statement.md, without a second review (ruling of 2026-12-22): clauses only composes two verified results. Design proposal.md, review audits/2026-12-22-uniform-inverse-design.md.
+main allows every heat that commutes with the rotations and does not ask that it is the heat of the net's own Hamiltonian, which is the intended choice. On paper every rotation group on a separable space that fixes the vacuum has such a heat (modules/free-field-net/proposal.md §3.2), so on a separable space the field dynamics alone excludes no net. It has content where it is tied to the net: in the chiral case to the rotation group, in the full case to the time translations. The clauses of L94 §1 for a lattice realised net are lattice-realisation-clauses; the output clauses combines them with the chiral and the full case.
+One output for the chiral and the full case, because the site and its dual are then the same for both. The identification of the sectors with Z(𝒞) is not part of the statement. On every unit site the Hamiltonians use only copies of the unit and identities; the category enters through the rings, the arc algebras and the punctures. Not claimed: heats at inverse temperature 1/n_k (L57 §4), Gibbs correlations, sectors at punctures. The trivial net on ℂ is the only net in Lean known to satisfy the hypotheses.'''
 
 [[input]]
 kind = "module"
@@ -84,6 +83,103 @@ type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
       (⋃ (s : ℝ) (J : ProperArc) (_ : closure ((· + (s, s)) '' (J.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
         (fun T : H →L[ℂ] H ↦ V s * T * star (V s)) ''
           (A.timeZeroNet.algebras J : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "lattice_clauses"
+ref = "lattice-realisation-clauses.clauses"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y']
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    (hdyn : NetDynamics A.vacuum Rot X) (hA : IsLatticeRealised Y Y' A Rot X) :
+    ∃ (T : FiniteSpinTower A Rot X) (W : LatticeSchedule Y T.n T.d T.c) (𝓛 : LatticeVacuumModel Y Y' T W)
+      (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+      (j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+      (σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+      -- (1) the rings grow and the range of the terms is logarithmic
+      (StrictMono W.size ∧ (∀ k, ((2 * W.m k : ℕ) : ℝ) ≤ 2 * W.logBound * (1 + Real.log (W.size k))) ∧
+        Tendsto (fun k ↦ ((2 * W.m k : ℕ) : ℝ) / W.size k) atTop (𝓝 0)) ∧
+      -- (2) both heats and the interval algebras
+      IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ ∧
+      -- (3) both real-time evolutions, locally uniformly in time
+      (∀ (S : ℝ) (ξ : H) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ S →
+        ‖j k (exp (((t : ℂ) * Complex.I) • stageProjection Y _ (𝓛.h k))
+          (adjoint (j k).toContinuousLinearMap (J ξ))) - J (stripUnitary X t ξ)‖ < ε ∧
+        ‖σ k (exp (((t : ℂ) * Complex.I) • 𝓛.h k)) (J ξ) - J (stripUnitary X t ξ)‖ < ε) ∧
+      -- (4) products of the reducing representatives, with adjoints: every net operator has one in `M(I)`
+      (∀ (I : ProperArc), ∀ a ∈ A.algebras I, ∃ Z ∈ 𝓛.loc.eventualSupport σ I,
+        Commute Z (J.toContinuousLinearMap ∘L adjoint J.toContinuousLinearMap) ∧
+          adjoint J.toContinuousLinearMap ∘L Z ∘L J.toContinuousLinearMap = a) ∧
+      (∀ (m : ℕ) (Z : Fin m → G →L[ℂ] G),
+        (∀ i, Commute (Z i) (J.toContinuousLinearMap ∘L adjoint J.toContinuousLinearMap)) →
+          ∀ (S : ℝ) (ξ : H) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : Fin m → ℝ, (∀ i, |t i| ≤ S) →
+            let R : ℝ → G →L[ℂ] G := fun s ↦ (j k).toContinuousLinearMap ∘L
+              exp (((s : ℂ) * Complex.I) • stageProjection Y _ (𝓛.h k)) ∘L adjoint (j k).toContinuousLinearMap
+            let y : G →L[ℂ] G := (List.ofFn fun i ↦ σ k (exp (((t i : ℂ) * Complex.I) • 𝓛.h k)) * Z i *
+              σ k (exp (((-t i : ℂ) * Complex.I) • 𝓛.h k))).prod
+            let z : G →L[ℂ] G := (List.ofFn fun i ↦ R (t i) * Z i * R (-t i)).prod
+            let b : H →L[ℂ] H := (List.ofFn fun i ↦ timeTranslate X (t i)
+              (adjoint J.toContinuousLinearMap ∘L Z i ∘L J.toContinuousLinearMap)).prod
+            (‖y (J ξ) - J (b ξ)‖ < ε ∧ ‖adjoint y (J ξ) - J (adjoint b ξ)‖ < ε) ∧
+              ‖z (J ξ) - J (b ξ)‖ < ε ∧ ‖adjoint z (J ξ) - J (adjoint b ξ)‖ < ε) ∧
+      -- (5) every net operator has lattice representatives in each slightly larger arc, with the same products
+      (∀ I I' : ProperArc, I.CompactlyInside I' → ∀ a ∈ A.algebras I,
+        ∃ (x : ∀ k, StageAlgebra C Y (W.size k)) (M : ℝ), (∀ᶠ k in atTop, x k ∈ 𝓛.loc.arc k I') ∧ (∀ k, ‖x k‖ ≤ M) ∧
+          (∀ ξ, Tendsto (fun k ↦ σ k (x k) (J ξ)) atTop (𝓝 (J (a ξ)))) ∧
+          ∀ ξ, Tendsto (fun k ↦ σ k (star (x k)) (J ξ)) atTop (𝓝 (J (adjoint a ξ)))) ∧
+      (∀ (m : ℕ) (x : Fin m → ∀ k, StageAlgebra C Y (W.size k)) (M : ℝ) (a : Fin m → H →L[ℂ] H), (∀ i k, ‖x i k‖ ≤ M) →
+        (∀ i ξ, Tendsto (fun k ↦ σ k (x i k) (J ξ)) atTop (𝓝 (J (a i ξ)))) →
+        (∀ i ξ, Tendsto (fun k ↦ σ k (star (x i k)) (J ξ)) atTop (𝓝 (J (adjoint (a i) ξ)))) →
+          ∀ (S : ℝ) (ξ : H) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : Fin m → ℝ, (∀ i, |t i| ≤ S) →
+            let y : StageAlgebra C Y (W.size k) := (List.ofFn fun i ↦ exp (((t i : ℂ) * Complex.I) • 𝓛.h k) *
+              x i k * exp (((-t i : ℂ) * Complex.I) • 𝓛.h k)).prod
+            let b : H →L[ℂ] H := (List.ofFn fun i ↦ timeTranslate X (t i) (a i)).prod
+            (‖σ k y (J ξ) - J (b ξ)‖ < ε ∧ ‖σ k (star y) (J ξ) - J (adjoint b ξ)‖ < ε) ∧
+              ‖j k (stageProjection Y _ y (adjoint (j k).toContinuousLinearMap (J ξ))) - J (b ξ)‖ < ε ∧
+              ‖j k (stageProjection Y _ (star y) (adjoint (j k).toContinuousLinearMap (J ξ))) - J (adjoint b ξ)‖ < ε) ∧
+      -- (6) one width `1/n` for all observables: the averaged evolutions converge to the physical projection, and products
+      -- of averages of arbitrary bounded observables converge, with adjoints
+      (∀ f : ℝ → ℂ, Integrable f → ∫ s, f s = 1 →
+        IsTimeResolution (fun k ↦ stageProjection Y _ (𝓛.h k)) j J f (fun k ↦ (T.n k : ℝ)⁻¹) ∧
+        (∀ g ∈ ({f, fun t ↦ starRingEnd ℂ (f t)} : Set (ℝ → ℂ)), ∀ ζ : G,
+          Tendsto (fun k ↦ σ k (∫ t : ℝ, ((((T.n k : ℝ)⁻¹ : ℝ) : ℂ)⁻¹ * g (t / (T.n k : ℝ)⁻¹)) •
+            exp (((t : ℂ) * Complex.I) • 𝓛.h k)) ζ) atTop (𝓝 (J (adjoint J.toContinuousLinearMap ζ)))) ∧
+        ∀ (m : ℕ) (x : Fin m → ∀ k, StageAlgebra C Y (W.size k)) (M : ℝ) (a : Fin m → G →L[ℂ] G), (∀ i k, ‖x i k‖ ≤ M) →
+          (∀ i ξ, Tendsto (fun k ↦ σ k (x i k) (J ξ)) atTop (𝓝 (a i (J ξ)))) →
+          (∀ i ξ, Tendsto (fun k ↦ σ k (star (x i k)) (J ξ)) atTop (𝓝 (adjoint (a i) (J ξ)))) →
+          ∀ (S : ℝ) (ξ : H) (ε : ℝ), 0 < ε → ∀ᶠ k in atTop, ∀ t : Fin m → ℝ, (∀ i, |t i| ≤ S) →
+            let y : StageAlgebra C Y (W.size k) := (List.ofFn fun i ↦ ∫ s : ℝ,
+              ((((T.n k : ℝ)⁻¹ : ℝ) : ℂ)⁻¹ * f (s / (T.n k : ℝ)⁻¹)) •
+                (exp ((((t i + s : ℝ) : ℂ) * Complex.I) • 𝓛.h k) * x i k *
+                  exp ((((-(t i + s) : ℝ) : ℂ) * Complex.I) • 𝓛.h k))).prod
+            let b : H →L[ℂ] H := (List.ofFn fun i ↦ timeTranslate X (t i)
+              (adjoint J.toContinuousLinearMap ∘L a i ∘L J.toContinuousLinearMap)).prod
+            (‖σ k y (J ξ) - J (b ξ)‖ < ε ∧ ‖σ k (star y) (J ξ) - J (adjoint b ξ)‖ < ε) ∧
+              ‖j k (stageProjection Y _ y (adjoint (j k).toContinuousLinearMap (J ξ))) - J (b ξ)‖ < ε ∧
+              ‖j k (stageProjection Y _ (star y) (adjoint (j k).toContinuousLinearMap (J ξ))) - J (adjoint b ξ)‖ < ε) ∧
+      -- (7) the vacuum: `J Ω` is cyclic with a pure state, and it is the limit of the ground states of the rings
+      (Set.centralizer (⋃ k, Set.range (σ k)) ⊆ Set.range (fun z : ℂ ↦ z • (1 : G →L[ℂ] G)) ∧
+        Dense (⋃ k, Set.range fun a : StageAlgebra C Y (W.size k) ↦ σ k a (J A.vacuum)) ∧
+        ∀ (ω : ∀ k, NeutralRing C Y (W.size k)) (E : ℕ → ℝ), (∀ k, ‖ω k‖ = 1) →
+          (∀ k, stageProjection Y _ (𝓛.h k) (ω k) = (E k : ℂ) • ω k) →
+          (∀ k, (E k : ℂ) • 1 ≤ stageProjection Y _ (𝓛.h k)) →
+          Tendsto E atTop (𝓝 0) ∧
+          (∃ θ : ℕ → ℂ, (∀ k, ‖θ k‖ = 1) ∧ Tendsto (fun k ↦ θ k • j k (ω k)) atTop (𝓝 (J A.vacuum))) ∧
+          (∃ s : ℝ, 0 < s ∧ ∀ᶠ k in atTop, ∀ ψ : NeutralRing C Y (W.size k), ⟪ω k, ψ⟫_ℂ = 0 →
+            (E k + s) * ‖ψ‖ ^ 2 ≤ (⟪ψ, stageProjection Y _ (𝓛.h k) ψ⟫_ℂ).re) ∧
+          ∀ m (x : ∀ k, StageAlgebra C Y (W.size k)), (∀ k, m ≤ k → x (k + 1) = 𝓛.α k (x k)) →
+            Tendsto (fun k ↦ ⟪ω k, stageProjection Y _ (x k) (ω k)⟫_ℂ) atTop
+              (𝓝 ⟪J A.vacuum, σ m (x m) (J A.vacuum)⟫_ℂ)) ∧
+      -- (8) rotations by whole groups, on the rings and represented
+      ∃ ρ : ∀ k, unitary (StageAlgebra C Y (W.size k)), (∀ k, IsStageRotation Y Y' (W.size k) (ρ k)) ∧
+        ∀ (q : ℕ → ℤ) (r : ℝ), Tendsto (fun k ↦ (q k : ℝ) * (1 / T.n k)) atTop (𝓝 r) → ∀ ξ,
+          let r' := fun k ↦ (((ρ k ^ (W.R k * W.m k)) ^ q k : unitary (StageAlgebra C Y (W.size k))) :
+            StageAlgebra C Y (W.size k))
+          Tendsto (fun k ↦ j k (stageProjection Y _ (r' k) (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop
+            (𝓝 (J ((Rot r : H →L[ℂ] H) ξ))) ∧
+          Tendsto (fun k ↦ σ k (r' k) (J ξ)) atTop (𝓝 (J ((Rot r : H →L[ℂ] H) ξ)))'''
 
 [[input]]
 kind = "definition"
@@ -171,6 +267,10 @@ ref = "lattice-realisation"
 
 [[input]]
 kind = "definition"
+ref = "lattice-clauses"
+
+[[input]]
+kind = "definition"
 ref = "local-mobius-net"
 
 [[input]]
@@ -206,7 +306,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
         {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H},
         IsRationalVacuumNet A Rot X →
         IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
-statement = '''This is a theorem about nets with the split property and charge cancellation, which are part of \dref{rational-vacuum-net}. The first is a hypothesis of L94, the second is not. That the nets of L94 have it rests on theorems of the literature and on arguments on paper, and is not claimed here. The identification of the sectors with $Z(\cat)$ is not part of the statement, and on the site $1\oplus1$ the rings do not see the category. The heat $X$ is any heat for the vacuum that commutes with the $R(x)$ (\dref{net-dynamics}); it need not belong to the net's own Hamiltonian, and only the extra hypotheses on the dynamics in the output chiral\_and\_full tie it to the net. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the circle (\dref{circle-net}) with $R(x)$ and $X$ that is a rational vacuum net (\dref{rational-vacuum-net}), $A$ is lattice realised on $Y$ (\dref{lattice-realisation}).'''
+statement = '''This is a theorem about nets with the split property and charge cancellation, which are part of \dref{rational-vacuum-net}. The first is a hypothesis of L94, the second is not. That the nets of L94 have it rests on theorems of the literature and on arguments on paper, and is not claimed here. The identification of the sectors with $Z(\cat)$ is not part of the statement. The heat $X$ is any heat for the vacuum that commutes with the $R(x)$ (\dref{net-dynamics}); it need not belong to the net's own Hamiltonian, and only the extra hypotheses on the dynamics in the outputs chiral\_and\_full and clauses tie it to the net. Each term of the Hamiltonian of a ring of $M$ sites acts on two neighbouring blocks of $O(\log M)$ sites. The coefficients are computed from the supplied energy $-\log X$: one term contains the whole matrix of its truncation to finitely many spins, which need not be local on them, and the couplings grow with a power of the number of blocks. On every site the terms are built from copies of the unit and identities only, so every rational vacuum net is realised on every unit site of every category. The theorem selects no interaction from $\cat$ and says nothing on the locality of the dynamics. Only the site and its dual are chosen before the net; everything else depends on the net and the heat. Uniform means one site and one form of the Hamiltonian. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that for every net $A$ on the circle (\dref{circle-net}) with $R(x)$ and $X$ that is a rational vacuum net (\dref{rational-vacuum-net}), $A$ is lattice realised on $Y$ (\dref{lattice-realisation}).'''
 lean = "CategoryTheory.Center.uniformInverse"
 
 [[output]]
@@ -230,7 +330,33 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
             (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
             (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
               (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
-statement = '''This is a theorem about nets with the split property and charge cancellation, as in main. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
+statement = '''This is a theorem about nets with the split property and charge cancellation, as in main. Each term of the Hamiltonian of a ring of $M$ sites acts on two neighbouring blocks of $O(\log M)$ sites. The coefficients are computed from the supplied energy $-\log X$: one term contains the whole matrix of its truncation to finitely many spins, which need not be local on them, and the couplings grow with a power of the number of blocks. On every site the terms are built from copies of the unit and identities only, so every rational vacuum net is realised on every unit site of every category. The theorem selects no interaction from $\cat$ and says nothing on the locality of the dynamics. Only the site and its dual are chosen before the net; everything else depends on the net and the heat. Uniform means one site and one form of the Hamiltonian. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
 (chiral) for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, whose underlying net (\dref{local-mobius-net-to-circle-net}) with $R(x)$ and $X$ is a rational vacuum net (\dref{rational-vacuum-net}) and whose dynamics is the rotation group, that is $\Ug{X}{t}$ is the rotation by the angle $t$ for every real $t$, the underlying net is lattice realised on $Y$ (\dref{lattice-realisation});
-(full) for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}), whose time translations are implemented by $\Ug{X}{t}$ (\dref{cylinder-net-time}) and whose time-zero net $A_0$ (\dref{time-zero-net}) with $R(x)$ and $X$ is a rational vacuum net, $A_0$ is lattice realised on $Y$, and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$.'''
+(full) for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}), whose time translations are implemented by $\Ug{X}{t}$ (\dref{cylinder-net-time}) and whose time-zero net $A_0$ (\dref{time-zero-net}) with $R(x)$ and $X$ is a rational vacuum net, $A_0$ is lattice realised on $Y$, and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$. This last formula is a statement on the supplied net alone. That the $R(x)$ are the space translations of the cylinder net is not asked; on paper it follows, because they commute with $X$ and the time translates generate.'''
 lean = "CategoryTheory.Center.uniformInverse_chiral_and_full"
+
+[[output]]
+name = "clauses"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (u : UnitSite C) : ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      (∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+        IsRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X →
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) →
+        HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+          (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X) ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+        IsRationalVacuumNet A.timeZeroNet Rot X → A.IsMobiusCovariant →
+        A.IsTimeCovariant (stripUnitary X) →
+        HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.timeZeroNet Rot X ∧
+        ∀ O : DoubleCone, (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+          (⋃ (s : ℝ) (I : ProperArc)
+            (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+            (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
+              (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
+statement = '''This is a theorem about nets with the split property and charge cancellation, as in main. It is the closest form of L94 \S1: the lattice clauses contain the real-time evolutions, the products of reducing representatives and the vacuum as limit of the ground states. Each term of the Hamiltonian of a ring of $M$ sites acts on two neighbouring blocks of $O(\log M)$ sites. The coefficients are computed from the supplied energy $-\log X$: one term contains the whole matrix of its truncation to finitely many spins, which need not be local on them, and the couplings grow with a power of the number of blocks. On every site the terms are built from copies of the unit and identities only, so every rational vacuum net is realised on every unit site of every category. The theorem selects no interaction from $\cat$ and says nothing on the locality of the dynamics. Only the site and its dual are chosen before the net; everything else depends on the net and the heat. Uniform means one site and one form of the Hamiltonian. Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object $Y'$ of $D'$ which is a solution in the centre (\dref{central-solution}), such that with this one solution for all nets:
+(chiral) for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) with $R(x)$ its rotation by $x$ turns, whose underlying net (\dref{local-mobius-net-to-circle-net}) with $R(x)$ and $X$ is a rational vacuum net (\dref{rational-vacuum-net}) and whose dynamics is the rotation group, that is $\Ug{X}{t}$ is the rotation by the angle $t$ for every real $t$, the underlying net has the lattice clauses on $Y$ (\dref{lattice-clauses});
+(full) for every net $A$ on the cylinder (\dref{cylinder-net}) that is covariant under the lifted M\"obius maps (\dref{cylinder-net-covariant}), whose time translations are implemented by $\Ug{X}{t}$ (\dref{cylinder-net-time}) and whose time-zero net $A_0$ (\dref{time-zero-net}) with $R(x)$ and $X$ is a rational vacuum net, $A_0$ has the lattice clauses on $Y$, and for every double cone $O$ the algebra $A(O)$ is generated by the algebras $\Ug{X}{s}A_0(I)\adj{(\Ug{X}{s})}$ for all $s$ and $I$ such that the time-zero cone of $I$, translated in time by $s$, has closure inside $O$. This last formula is a statement on the supplied net alone. That the $R(x)$ are the space translations of the cylinder net is not asked; on paper it follows, because they commute with $X$ and the time translates generate.'''
+lean = "CategoryTheory.Center.uniformInverse_clauses"
