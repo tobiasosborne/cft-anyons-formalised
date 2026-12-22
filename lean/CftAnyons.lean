@@ -118,6 +118,7 @@ import CftAnyons.Defs.PunctureOffDiagonal
 import CftAnyons.Defs.QubitPrefixMatrix
 import CftAnyons.Defs.RankBoundedProjection
 import CftAnyons.Defs.RatioBank
+import CftAnyons.Defs.RationalVacuumNet
 import CftAnyons.Defs.RefinementTower
 import CftAnyons.Defs.ReturnRegister
 import CftAnyons.Defs.RingClock
