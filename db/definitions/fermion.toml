@@ -80,7 +80,7 @@ statement = '''Let $f\in\TurnSpace$ \dref{turn-space} and $x\in\ell^2(\NN)$. The
 notes = '''The one-particle data of one real Neveu–Schwarz fermion. The condition on f says that F(t) = exp(πit) f(t) is real. F changes its sign when t goes to t + 1, and its coefficient at the frequency n + 1/2 is f̂(n). Reality gives f̂(-n-1) = conj f̂(n), so x determines f, and ‖x‖ = ‖f‖. Every x in ℓ²(ℕ) is the vector of exactly one f (majorana-one-particle.function). The map f ↦ x is only real-linear.
 The conjugate makes the rotations positive: rotation by the angle θ multiplies x_n by exp(i(n+1/2)θ) (spinor-mobius.exists). Approved by the advisor, briefs/chiral-example.md, ruling 3. In the Lean form fourier 1 is the character exp(2πit).'''
 lean = "CftAnyons.IsMajoranaVector"
-lean_status = "todo"
+lean_status = "project"
 uses = ["turn-space"]
 lean_form = '''def IsMajoranaVector (f : TurnL2) (x : lp (fun _ : ℕ ↦ ℂ) 2) : Prop :=
   (∀ᵐ t, starRingEnd ℂ (f t) = fourier (1 : ℤ) t * f t) ∧
@@ -92,7 +92,7 @@ term = "localised one-particle vectors"
 statement = '''For a set $S$ of points of the circle, $\MajSp{S}$ is the closed real subspace of $\ell^2(\NN)$ of the one-particle vectors \dref{majorana-vector} of those $f\in\TurnSpace$ \dref{turn-space} for which $f(t)=0$ for almost every $t$ with $\TurnPt{t}\notin S$ \dref{circle-turn-point}.'''
 notes = '''The real fermion field smeared with functions supported in S has the one-particle vectors in this space. S is a proper arc, a union of two arcs or a complement of these. For S with measurable set of turns the real orthogonal complement is the space of the complement of S (majorana-one-particle.compl). For a set S whose turns are not measurable the definition still makes sense and is not used. That the set is a real subspace and closed is part of the Lean definition. The space of the empty set is zero, the space of the whole circle is ℓ²(ℕ).'''
 lean = "CftAnyons.majoranaSpace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["majorana-space-symbol", "majorana-vector", "turn-space", "circle-turn-point"]
 lean_form = '''noncomputable def majoranaSpace (S : Set (OnePoint ℝ)) : ClosedSubmodule ℝ (lp (fun _ : ℕ ↦ ℂ) 2) where
   carrier := {x | ∃ f : TurnL2, (∀ᵐ t, circleTurnPoint_periodic.lift t ∉ S → f t = 0) ∧
