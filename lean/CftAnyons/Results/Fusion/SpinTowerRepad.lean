@@ -9,6 +9,7 @@ public import CftAnyons.Defs.BinWords
 public import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.ForMathlib.CfcIntertwining
 import CftAnyons.ForMathlib.OperatorExponential
+import CftAnyons.ForMathlib.PartialIsometry
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic
 
@@ -46,17 +47,8 @@ theorem FiniteSpinTower.P_comp_P_of_le {A : CircleNet H} {Rot : ℝ → unitary 
 /-- The encodings of a finite spin tower are partial isometries.
 `module: spin-tower-repad.partial` -/
 theorem FiniteSpinTower.T_comp_P {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : T.T k ∘L T.P k = T.T k := by
-  have hP : T.P k ∘L T.P k = T.P k := (T.isStarProjection k).isIdempotentElem
-  have hs : adjoint (T.P k) = T.P k := (T.isStarProjection k).isSelfAdjoint
-  have h (ξ : H) : T.T k ξ - T.T k (T.P k ξ) = 0 := by
-    rw [← map_sub, ← inner_self_eq_zero (𝕜 := ℂ), ← ContinuousLinearMap.adjoint_inner_right]
-    have h1 : adjoint (T.T k) (T.T k (ξ - T.P k ξ)) = T.P k (ξ - T.P k ξ) :=
-      DFunLike.congr_fun (T.adjoint_comp_T k) _
-    have h2 : T.P k (T.P k ξ) = T.P k ξ := DFunLike.congr_fun hP ξ
-    rw [h1, map_sub, h2, sub_self, inner_zero_right]
-  ext1 ξ
-  exact (sub_eq_zero.1 (h ξ)).symm
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) : T.T k ∘L T.P k = T.T k :=
+  comp_eq_self_of_adjoint_comp_self_eq (T.isStarProjection k) (T.adjoint_comp_T k)
 
 /-- The complementary energies are nonnegative. -/
 private theorem FiniteSpinTower.c_nonneg {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}

@@ -10,6 +10,7 @@ public import CftAnyons.Defs.TwistMatching
 public import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.TraceNormTransport
 import CftAnyons.ForMathlib.ExponentialShift
+import CftAnyons.ForMathlib.PartialIsometry
 import CftAnyons.Results.Carrier.ProbeTrials
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SectorLowerBound
@@ -351,7 +352,7 @@ theorem sectorSite_evolution (hn : 2 ≤ F.n 0) {h : ∀ k, StageAlgebra C Y (W.
     (sectorComparison (T := P.trials) (ζ s).obj.obj (ζ s).dual (tensorPow Y (W.m k))
       (W.letters k) (two_pos.trans_le (W.two_le_R k))
       (fun r ↦ markPhase (spin r) (F.n k * W.R k)) s (ζ s).unitVector)
-    (norm_le_one_of_adjoint_comp_eq_projection ((T s).isStarProjection k) ((T s).adjoint_comp_T k))
+    (norm_le_one_of_adjoint_comp_self_eq ((T s).isStarProjection k) ((T s).adjoint_comp_T k))
     ((T s).exp_E_comp_T k t)
   rw [← chargedSiteCode_idleLetters] at htr
   exact htr.trans hle

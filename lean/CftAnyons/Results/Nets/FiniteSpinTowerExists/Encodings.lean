@@ -11,6 +11,7 @@ public import CftAnyons.Defs.StripUnitary
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.PartialIsometry
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.FiniteCodeComparison
@@ -57,21 +58,6 @@ section OneStage
 variable {𝒦 𝒟 : Type*} [NormedAddCommGroup 𝒦] [InnerProductSpace ℂ 𝒦] [CompleteSpace 𝒦]
   [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟]
 
-/-- An operator with initial projection `P` does not see the complement of `P`. -/
-private theorem comp_eq_self_of_adjoint_comp_eq {T : K →L[ℂ] 𝒦} {P : K →L[ℂ] K}
-    (hP : IsStarProjection P) (hT : T† ∘L T = P) : T ∘L P = T := by
-  apply ContinuousLinearMap.ext
-  intro x
-  change T (P x) = T x
-  rw [← sub_eq_zero, ← map_sub]
-  have hx : P x - x ∈ T.ker := by
-    rw [← T.ker_adjoint_comp_self, hT]
-    change P (P x - x) = 0
-    rw [map_sub, ← comp_apply]
-    change (P * P) x - P x = 0
-    rw [hP.isIdempotentElem.eq, sub_self]
-  exact hx
-
 /-- The strip unitary of an injective positive heat commutes with the heat. -/
 private theorem stripUnitary_comp_heat_comm (X : K →L[ℂ] K)
     (hX : 0 ≤ X) (hinj : Function.Injective X) (t : ℝ) :
@@ -112,7 +98,7 @@ theorem exists_encoded_energy {X : K →L[ℂ] K} (h0 : 0 ≤ X) (h1 : X ≤ 1)
       ∀ t : ℝ, exp (((t : ℂ) * Complex.I) • E) ∘L T = T ∘L stripUnitary X t := by
   obtain ⟨B, hB0, hBa, hBP, hPB, hBR, hBheat, hBtime⟩ := exists_band_generator X h0 h1 r hr hr1 hrX
   set P := energyBand X r
-  have hTP : T ∘L P = T := comp_eq_self_of_adjoint_comp_eq hP hT
+  have hTP : T ∘L P = T := comp_eq_self_of_adjoint_comp_self_eq hP hT
   have hPT : P ∘L T† = T† := by
     have h := congrArg adjoint hTP
     rwa [adjoint_comp, ← star_eq_adjoint P, hP.isSelfAdjoint.star_eq] at h
