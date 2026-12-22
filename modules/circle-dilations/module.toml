@@ -43,6 +43,7 @@ name = "dilation"
 type = '''{a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v) (hvb : v < b)
     (hba : b ≤ a + 1) :
     ∃ (F : ℝ → ℝ → ℝ) (h : Ioc (0 : ℝ) 1 → circleDiffeoGroup),
+      (∀ s t, F s (t + 1) = F s t + 1) ∧
       ContDiff ℝ ∞ (fun p : ℝ × ℝ ↦ F p.1 p.2) ∧
       (∀ (s : Ioc (0 : ℝ) 1) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) ∧
       (∀ s : Ioc (0 : ℝ) 1, StrictMono (F s)) ∧
@@ -50,7 +51,7 @@ type = '''{a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v) (hvb :
       (∀ s, ∀ t ∈ Icc b (a + 1), F s t = t) ∧
       (∀ s : Ioc (0 : ℝ) 1, s.val = 1 → h s = 1) ∧
       ∀ s : Ioc (0 : ℝ) 1, closure {p | (h s).val p ≠ p} ⊆ circleTurnPoint '' Ioo a b'''
-statement = '''Let $a<u\le c\le v<b\le a+1$ be real. There are $F\colon\RR\times\RR\to\RR$, smooth, and $h_s\in\CircDiff$ \dref{circle-diffeo-group} for $0<s\le1$ such that $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ \dref{circle-turn-point} and $F(s,\cdot)$ is strictly increasing for $0<s\le1$; $F(s,t)=c+s(t-c)$ for $t\in[u,v]$ and $F(s,t)=t$ for $t\in[b,a+1]$, for every real $s$; $h_1=1$; and for $0<s\le1$ the closure of $\{p : h_sp\ne p\}$ lies in $\{\TurnPt{t} : a<t<b\}$.'''
+statement = '''Let $a<u\le c\le v<b\le a+1$ be real. There are $F\colon\RR\times\RR\to\RR$, smooth, and $h_s\in\CircDiff$ \dref{circle-diffeo-group} for $0<s\le1$ such that $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ \dref{circle-turn-point} and $F(s,\cdot)$ is strictly increasing for $0<s\le1$; $F(s,t+1)=F(s,t)+1$ for all real $s,t$; $F(s,t)=c+s(t-c)$ for $t\in[u,v]$ and $F(s,t)=t$ for $t\in[b,a+1]$, for every real $s$; $h_1=1$; and for $0<s\le1$ the closure of $\{p : h_sp\ne p\}$ lies in $\{\TurnPt{t} : a<t<b\}$.'''
 lean = "CftAnyons.exists_circleDiffeo_dilation"
 
 [[output]]
@@ -77,7 +78,7 @@ type = ''':
         (ProperArc.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)).compl ∧
       closure {p | g.val p ≠ p} ⊆
         (ProperArc.ofTurnIoo (-(1 / 128)) (7 / 8) (by norm_num) (by norm_num) : Set (OnePoint ℝ))'''
-statement = '''There is $g\in\CircDiff$ \dref{circle-diffeo-group} with $g\,\TurnArc{-1/4}{-1/128}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ \dref{complementary-circle-arc} such that the closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-1/128}{7/8}$ \dref{turn-arc}. That arc is disjoint from $\TurnArc{-1/8}{-1/128}$.'''
+statement = '''There is $g\in\CircDiff$ \dref{circle-diffeo-group} with $g\,\TurnArc{-1/4}{-1/128}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ \dref{complementary-circle-arc} such that the closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-1/128}{7/8}$ \dref{turn-arc}.'''
 lean = "CftAnyons.exists_circleDiffeo_left_extension"
 
 [[output]]
@@ -88,5 +89,5 @@ type = ''':
         (ProperArc.ofTurnIoo (-(1 / 128)) (1 / 128) (by norm_num) (by norm_num)).compl ∧
       closure {p | g.val p ≠ p} ⊆
         (ProperArc.ofTurnIoo (-(7 / 8)) (1 / 128) (by norm_num) (by norm_num) : Set (OnePoint ℝ))'''
-statement = '''There is $g\in\CircDiff$ \dref{circle-diffeo-group} with $g\,\TurnArc{1/128}{1/4}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ \dref{complementary-circle-arc} such that the closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-7/8}{1/128}$ \dref{turn-arc}. That arc is disjoint from $\TurnArc{1/128}{1/8}$.'''
+statement = '''There is $g\in\CircDiff$ \dref{circle-diffeo-group} with $g\,\TurnArc{1/128}{1/4}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ \dref{complementary-circle-arc} such that the closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-7/8}{1/128}$ \dref{turn-arc}.'''
 lean = "CftAnyons.exists_circleDiffeo_right_extension"
