@@ -1,0 +1,158 @@
+\modulehead{exponential-algebra-rules}{The exponential algebra of a projection is a type I factor, with duality and additivity}
+\begin{statement}
+In all outputs $K$ and $H$ are complex Hilbert spaces.
+
+\textbf{factor.} Let $e\colon K\to H$ be an exponential map \dref{exponential-map} and $P$ a projection on $K$ \dref{projection}. Let $H_1$ and $H_0$ be the closed spans of the $e(f)$ with $Pf=f$ and with $Pf=0$. There is a unitary $U\colon\HTensor{H_1}{H_0}\to H$ \dref{hilbert-tensor}
+with $U(e(f)\otimes e(g))=e(f+g)$ whenever $Pf=f$ and $Pg=0$, $\ExpAlg{e}{P}=\{U(a\otimes\one)\adj{U}:a\in\BH{H_1}\}$ and $\ExpAlg{e}{\one-P}=\{U(\one\otimes b)\adj{U}:b\in\BH{H_0}\}$ \dref{exponential-algebra}.
+
+\textbf{commutant.} For an exponential map $e$ and a projection $P$, $\cmt{\ExpAlg{e}{P}}=\ExpAlg{e}{\one-P}$ \dref{commutant}.
+
+\textbf{mono.} For an exponential map $e$ and projections $P,Q$ with $QP=P$, $\ExpAlg{e}{P}\subseteq\ExpAlg{e}{Q}$.
+
+\textbf{add.} For an exponential map $e$ and projections $P,Q$ with $PQ=0$, $\ExpAlg{e}{P+Q}$ is the bicommutant of $\ExpAlg{e}{P}\cup\ExpAlg{e}{Q}$.
+
+\textbf{centre.} For an exponential map $e$ and a projection $P$, the commutant of $\ExpAlg{e}{P}\cup\ExpAlg{e}{\one-P}$ is $\CC\one$.
+
+\textbf{conj.} Let $e\colon K\to H$ be any map, $P\in\BH{K}$, and $u$ and $V$ unitaries on $K$ and $H$ with $Ve(f)=e(uf)$ for every $f\in K$. Then $V\ExpAlg{e}{P}\adj{V}=\ExpAlg{e}{uP\adj{u}}$.
+
+\textbf{noncommutative.} For an exponential map $e$ and a projection $P\ne0$ there are $a,b\in\ExpAlg{e}{P}$ with $ab\ne ba$.
+\end{statement}
+
+\begin{proof}
+For vectors $x,y$ of a Hilbert space $E$ let $\theta_{x,y}\in\BH E$ be the operator $\theta_{x,y}z=\ip yzx$. For a map $e\colon K\to H$, $P\in\BH K$ and $f,g\in K$ with $Pf=f$ and $Pg=g$, call $T\in\BH H$ a \emph{$(P;f,g)$ operator} if
+$Te(h)=\ee^{\ip gh}\,e(f+(h-Ph))$ for every $h\in K$. Let $G(P)$ be the set of all $(P;f,g)$ operators, for all such $f,g$. From $\langle1\rangle4$ on, except in $\langle1\rangle14$, $e$ is an exponential map.
+
+\step{1}{1} For sets $S,S_1,S_2$ of bounded operators on a Hilbert space: if $S_1\subseteq S_2$, then $\cmt{S_2}\subseteq\cmt{S_1}$; $S\subseteq\cmt{(\cmt S)}$; the commutant of $\cmt{(\cmt S)}$ is $\cmt S$; if $S_1\subseteq\cmt{(\cmt{S_2})}$, then $\cmt{(\cmt{S_1})}\subseteq\cmt{(\cmt{S_2})}$.
+\pf The first two are immediate from \dref{commutant}. With $\cmt S$ for $S$ the second gives $\cmt S\subseteq\cmt{(\cmt{(\cmt S)})}$, and the first applied to $S\subseteq\cmt{(\cmt S)}$ gives the other inclusion. For the last apply the first twice and use the third for $S_2$.
+
+\step{1}{2} Let $E$ and $F$ be Hilbert spaces and $A\in\BH{\HTensor EF}$.
+(a) Let $X\subseteq E$ have dense span and let $\omega\in X$ with $\norm\omega=1$. If $A$ commutes with $\theta_{x,\omega}\otimes\one$ for every $x\in X$, then $A=\one\otimes b$ for some $b\in\BH F$.
+(b) Let $Y\subseteq F$ have dense span and let $\omega\in Y$ with $\norm\omega=1$. If $A$ commutes with $\one\otimes\theta_{y,\omega}$ for every $y\in Y$, then $A=a\otimes\one$ for some $a\in\BH E$.
+
+\step{2}{1} In (a) let $j\colon F\to\HTensor EF$, $jy=\omega\otimes y$. Then $j$ is bounded, and $(\theta_{x,\omega}\otimes\one)\zeta=x\otimes\adj j\zeta$ for all $x\in E$ and $\zeta\in\HTensor EF$.
+\pf $\norm{jy}=\norm y$ \dref{hilbert-tensor-tmul}. For $z\in E$ and $w,y\in F$, $\ip y{\adj j(z\otimes w)}=\ip{\omega\otimes y}{z\otimes w}=\ip\omega z\ip yw$, so $\adj j(z\otimes w)=\ip\omega z\,w$. At $\zeta=z\otimes w$ both sides are therefore $\ip\omega z\,x\otimes w$
+\dref{operator-tensor}. Both are bounded and linear in $\zeta$, and the $z\otimes w$ have dense span \dref{hilbert-tensor}.
+
+\step{2}{2} In (a) let $b=\adj jAj\in\BH F$. Then $A(x\otimes y)=x\otimes by$ for all $x\in X$ and $y\in F$.
+\pf $\theta_{x,\omega}\omega=x$, since $\norm\omega=1$. So $A(x\otimes y)=A(\theta_{x,\omega}\otimes\one)(\omega\otimes y)=(\theta_{x,\omega}\otimes\one)A(\omega\otimes y)=x\otimes\adj jAjy$ by the hypothesis on $A$ and $\langle2\rangle1$.
+
+\step{2}{3} (a) holds.
+\pf For fixed $y$ both sides of $\langle2\rangle2$ are bounded and linear in $x$, and $X$ has dense span. So $A(x\otimes y)=x\otimes by=(\one\otimes b)(x\otimes y)$ for all $x\in E$, $y\in F$, and $A=\one\otimes b$, since the $x\otimes y$ have dense span.
+
+\step{2}{4} In (b) let $k\colon E\to\HTensor EF$, $kx=x\otimes\omega$. Then $k$ is bounded, and $(\one\otimes\theta_{y,\omega})\zeta=\adj k\zeta\otimes y$ for all $y\in F$ and $\zeta\in\HTensor EF$.
+\pf $\norm{kx}=\norm x$. For $z,x\in E$ and $w\in F$, $\ip x{\adj k(z\otimes w)}=\ip{x\otimes\omega}{z\otimes w}=\ip xz\ip\omega w$, so $\adj k(z\otimes w)=\ip\omega w\,z$. At $\zeta=z\otimes w$ both sides are $\ip\omega w\,z\otimes y$. Conclude by boundedness and density as in $\langle2\rangle1$.
+
+\step{2}{5} (b) holds.
+\pf Let $a=\adj kAk\in\BH E$. For $y\in Y$ and $x\in E$, $\theta_{y,\omega}\omega=y$ and the hypothesis on $A$ give $A(x\otimes y)=A(\one\otimes\theta_{y,\omega})(x\otimes\omega)=(\one\otimes\theta_{y,\omega})A(x\otimes\omega)=ax\otimes y$ by $\langle2\rangle4$. Both ends are bounded and linear in $y$, and $Y$ has
+dense span, so $A(x\otimes y)=(a\otimes\one)(x\otimes y)$ for all $x\in E$, $y\in F$. Hence $A=a\otimes\one$.
+
+\qedstep{2}
+\pf $\langle2\rangle3$ and $\langle2\rangle5$.
+
+\step{1}{3} Let $E,F,X,Y$ be as in $\langle1\rangle2$, with a unit vector in $X$ and one in $Y$. In $\BH{\HTensor EF}$
+(a) the commutant of $\{\theta_{x,x'}\otimes\one:x,x'\in X\}$ and the commutant of $\{a\otimes\one:a\in\BH E\}$ are both $\{\one\otimes b:b\in\BH F\}$;
+(b) the commutant of $\{\one\otimes\theta_{y,y'}:y,y'\in Y\}$ and the commutant of $\{\one\otimes b:b\in\BH F\}$ are both $\{a\otimes\one:a\in\BH E\}$.
+\pf $(a\otimes\one)(\one\otimes b)=a\otimes b=(\one\otimes b)(a\otimes\one)$, by evaluation on the $x\otimes y$ \dref{operator-tensor}. So in (a) $\{\one\otimes b\}$ lies in the commutant of $\{a\otimes\one\}$, which lies in the commutant of $\{\theta_{x,x'}\otimes\one\}$ by $\langle1\rangle1$, which lies in
+$\{\one\otimes b\}$ by $\langle1\rangle2$(a). In (b) $\{a\otimes\one\}$ lies in the commutant of $\{\one\otimes b\}$, which lies in the commutant of $\{\one\otimes\theta_{y,y'}\}$, which lies in $\{a\otimes\one\}$ by $\langle1\rangle2$(b).
+
+\step{1}{4} Two bounded operators on $H$ that agree on $e(h)$ for every $h\in K$ are equal. In particular for given $f,g$ there is at most one $(P;f,g)$ operator. Moreover $\norm{e(f)}^2=\ee^{\norm f^2}$ for $f\in K$, and $\norm{e(0)}=1$.
+\pf The $e(h)$ have dense span and $\ip{e(f)}{e(f)}=\ee^{\ip ff}$ \dref{exponential-map}.
+
+\step{1}{5} Let $P$ be a projection on $K$, $K_1=\{f\in K:Pf=f\}$, $K_0=\{f\in K:Pf=0\}$, and $H_1$ and $H_0$ the closed spans of $e(K_1)$ and $e(K_0)$. There is a unitary $U\colon\HTensor{H_1}{H_0}\to H$ with $U(e(f)\otimes e(g))=e(f+g)$ for all $f\in K_1$, $g\in K_0$.
+
+\step{2}{1} $\ip{e(f)\otimes e(g)}{e(f')\otimes e(g')}=\ip{e(f+g)}{e(f'+g')}$ for $f,f'\in K_1$ and $g,g'\in K_0$.
+\pf $\ip f{g'}=\ip{Pf}{g'}=\ip f{Pg'}=0$ and $\ip g{f'}=\ip g{Pf'}=\ip{Pg}{f'}=0$ \dref{projection}. So $\ip{f+g}{f'+g'}=\ip f{f'}+\ip g{g'}$, and both sides are $\ee^{\ip f{f'}}\ee^{\ip g{g'}}$ by \dref{hilbert-tensor-tmul} and \dref{exponential-map}.
+
+\step{2}{2} The vectors $e(f)\otimes e(g)$, $f\in K_1$, $g\in K_0$, have dense span in $\HTensor{H_1}{H_0}$.
+\pf Let $L$ be their closed span. For $g\in K_0$ the set of $x\in H_1$ with $x\otimes e(g)\in L$ is a closed subspace \dref{hilbert-tensor-tmul} that contains $e(K_1)$, so it is $H_1$. For $x\in H_1$ the set of $y\in H_0$ with $x\otimes y\in L$ is then a closed subspace that contains $e(K_0)$, so it is $H_0$. So $L$ contains all
+$x\otimes y$, whose span is dense \dref{hilbert-tensor}.
+
+\step{2}{3} There is a linear isometry $U\colon\HTensor{H_1}{H_0}\to H$ with $U(e(f)\otimes e(g))=e(f+g)$ for all $f\in K_1$, $g\in K_0$.
+\pf By $\langle2\rangle1$ finite linear combinations of the $e(f)\otimes e(g)$ have the same norm as the combinations of the $e(f+g)$ with the same coefficients. So the rule defines a linear map on the span that preserves norms. By $\langle2\rangle2$ and completeness of $H$ it extends.
+
+\step{2}{4} $Ph\in K_1$, $h-Ph\in K_0$ and $U(e(Ph)\otimes e(h-Ph))=e(h)$ for every $h\in K$.
+\pf $P^2=P$, so $P(Ph)=Ph$ and $P(h-Ph)=0$. Use $\langle2\rangle3$.
+
+\qedstep{2}
+\pf The range of the isometry $U$ is a complete, hence closed, subspace of $H$. By $\langle2\rangle4$ it contains all $e(h)$, so it is $H$ \dref{exponential-map}. A surjective linear isometry is unitary \dref{unitary}.
+
+\step{1}{6} In the situation of $\langle1\rangle5$: for $f,g\in K_1$ the operator $U(\theta_{e(f),e(g)}\otimes\one)\adj U$ is the $(P;f,g)$ operator, and $G(P)=\{U(\theta_{e(f),e(g)}\otimes\one)\adj U:f,g\in K_1\}$.
+\pf Let $h\in K$. By $\langle1\rangle5$ $\adj Ue(h)=e(Ph)\otimes e(h-Ph)$. So the operator sends $e(h)$ to $\ip{e(g)}{e(Ph)}\,U(e(f)\otimes e(h-Ph))=\ee^{\ip g{Ph}}\,e(f+(h-Ph))$, and $\ip g{Ph}=\ip{Pg}h=\ip gh$. The second claim follows by uniqueness, $\langle1\rangle4$.
+
+\step{1}{7} In the situation of $\langle1\rangle5$: for $f,g\in K_0$ the operator $U(\one\otimes\theta_{e(f),e(g)})\adj U$ is the $(\one-P;f,g)$ operator, and $G(\one-P)=\{U(\one\otimes\theta_{e(f),e(g)})\adj U:f,g\in K_0\}$.
+\pf $(\one-P)f=f$ is equivalent to $Pf=0$, so the pairs admitted for $\one-P$ are those in $K_0$. For $h\in K$ the operator sends $e(h)$ to $\ip{e(g)}{e(h-Ph)}\,U(e(Ph)\otimes e(f))=\ee^{\ip g{h-Ph}}\,e(Ph+f)$. Here $\ip g{h-Ph}=\ip gh-\ip{Pg}h=\ip gh$, and $Ph=h-(\one-P)h$. The second
+claim follows by $\langle1\rangle4$.
+
+\step{1}{8} For every projection $P$ the set $G(P)$ is closed under adjoints, and $\ExpAlg eP$ is the bicommutant of $G(P)$.
+\pf $\ip{\theta_{x,y}z}w=\ip zy\ip xw=\ip z{\theta_{y,x}w}$, so $\adj{\theta_{x,y}}=\theta_{y,x}$, and $\adj{(a\otimes\one)}=\adj a\otimes\one$, by evaluation on the $x\otimes y$ \dref{operator-tensor}. By $\langle1\rangle6$ the adjoint of the $(P;f,g)$ operator is the $(P;g,f)$ operator. So $G(P)$ together with
+its adjoints is $G(P)$, and \dref{exponential-algebra} gives the claim.
+
+\step{1}{9} The output factor holds, with the $U$ of $\langle1\rangle5$. Moreover the commutant of $\{U(a\otimes\one)\adj U:a\in\BH{H_1}\}$ is $\{U(\one\otimes b)\adj U:b\in\BH{H_0}\}$.
+\pf The map $A\mapsto UA\adj U$ is a multiplicative bijection from $\BH{\HTensor{H_1}{H_0}}$ to $\BH H$, so it sends the commutant of a set to the commutant of its image. The sets $X=e(K_1)\subseteq H_1$ and $Y=e(K_0)\subseteq H_0$ have dense span, and both contain the unit vector $e(0)$ ($\langle1\rangle4$, $P0=0$). By
+$\langle1\rangle6$ and $\langle1\rangle3$(a) the commutant of $G(P)$ is $\{U(\one\otimes b)\adj U\}$, and by $\langle1\rangle3$(b) the commutant of that is $\{U(a\otimes\one)\adj U\}$. By $\langle1\rangle7$ and $\langle1\rangle3$(b) the commutant of $G(\one-P)$ is $\{U(a\otimes\one)\adj U\}$, and by $\langle1\rangle3$(a) the
+commutant of that is $\{U(\one\otimes b)\adj U\}$. Use $\langle1\rangle8$ for $P$ and for the projection $\one-P$. The last claim is $\langle1\rangle3$(a) again.
+
+\step{1}{10} The output commutant holds.
+\pf Insert the two descriptions of $\langle1\rangle9$ into its last claim.
+
+\step{1}{11} Let $P$ and $R$ be projections on $K$ with $PR=0$, $T$ the $(P;f,g)$ operator and $T'$ the $(R;f',g')$ operator. Then $TT'=T'T$, and $TT'e(h)=\ee^{\ip gh+\ip{g'}h}\,e(f+f'+h-Ph-Rh)$ for every $h\in K$.
+\pf $RP=\adj{(PR)}=0$. $T'e(h)=\ee^{\ip{g'}h}e(k)$ with $k=f'+h-Rh$. Here $Pk=PRf'+Ph-PRh=Ph$, and $\ip gk=\ip{Pg}k=\ip g{Pk}=\ip g{Ph}=\ip gh$. So $Te(k)=\ee^{\ip gh}\,e(f+k-Ph)$, which is the formula. The hypotheses are symmetric in $(P,f,g)$ and $(R,f',g')$, since $RP=0$, and so is the right side
+of the formula. So $T'Te(h)=TT'e(h)$ for every $h$, and $\langle1\rangle4$ applies.
+
+\step{1}{12} The output mono holds.
+\pf Let $R=\one-Q$, a projection. From $QP=P$ follows $PQ=\adj{(QP)}=P$, so $PR=0$. By $\langle1\rangle11$ $G(P)\subseteq\cmt{G(R)}$. By $\langle1\rangle1$ $\cmt{G(R)}$ is its own bicommutant, so $\ExpAlg eP\subseteq\cmt{G(R)}$ by $\langle1\rangle8$. By $\langle1\rangle8$ and $\langle1\rangle1$
+$\cmt{G(R)}=\cmt{\ExpAlg eR}$, and this is $\ExpAlg e{\one-R}=\ExpAlg eQ$ by $\langle1\rangle10$ for $R$.
+
+\step{1}{13} The output add holds. Let $B$ be the bicommutant of $\ExpAlg eP\cup\ExpAlg eQ$.
+
+\step{2}{1} $QP=0$, $P+Q$ is a projection, $(P+Q)P=P$ and $(P+Q)Q=Q$.
+\pf $QP=\adj{(PQ)}=0$. Then $(P+Q)^2=P^2+PQ+QP+Q^2=P+Q$, and $P+Q$ is self-adjoint.
+
+\step{2}{2} $B\subseteq\ExpAlg e{P+Q}$.
+\pf By $\langle2\rangle1$ and $\langle1\rangle12$ both algebras lie in $\ExpAlg e{P+Q}$, which is the bicommutant of $G(P+Q)$ by $\langle1\rangle8$. Use the last part of $\langle1\rangle1$.
+
+\step{2}{3} $G(P+Q)\subseteq B$.
+\pf Let $S$ be the $(P+Q;f,g)$ operator. By $\langle1\rangle6$, applied to $P$ and to $Q$, there are a $(P;Pf,Pg)$ operator $T$ and a $(Q;Qf,Qg)$ operator $T'$. By $\langle1\rangle11$ with $R=Q$, and since $Pf+Qf=f$ and $Pg+Qg=g$, $TT'e(h)=\ee^{\ip{Pg}h+\ip{Qg}h}\,e(Pf+Qf+h-Ph-Qh)=\ee^{\ip gh}\,e(f+(h-(P+Q)h))=Se(h)$
+for every $h$. So $S=TT'$ by $\langle1\rangle4$. $T\in\ExpAlg eP\subseteq B$ and $T'\in\ExpAlg eQ\subseteq B$ by $\langle1\rangle8$ and $\langle1\rangle1$, and the commutant $B$ is closed under products \dref{commutant}.
+
+\qedstep{2}
+\pf By $\langle1\rangle8$, $\langle2\rangle3$ and the last part of $\langle1\rangle1$ $\ExpAlg e{P+Q}\subseteq B$. The other inclusion is $\langle2\rangle2$.
+
+\step{1}{14} The output conj holds. Here $e\colon K\to H$ is any map and $P\in\BH K$ is any operator.
+
+\step{2}{1} Let $e$, $P$, $u$, $V$ be as in conj and $P'=uP\adj u$. If $T$ is a $(P;f,g)$ operator, then $VT\adj V$ is a $(P';uf,ug)$ operator.
+\pf $P'uf=uPf=uf$ and $P'ug=ug$, since $\adj uu=\one$ \dref{unitary}. For $h\in K$, $Ve(\adj uh)=e(h)$, so $\adj Ve(h)=e(\adj uh)$. Hence $VT\adj Ve(h)=\ee^{\ip g{\adj uh}}\,Ve(f+(\adj uh-P\adj uh))=\ee^{\ip{ug}h}\,e(uf+(h-P'h))$.
+
+\step{2}{2} $VG(P)\adj V=G(P')$.
+\pf $\langle2\rangle1$ gives $VG(P)\adj V\subseteq G(P')$. The unitaries $\adj u$ and $\adj V$ satisfy $\adj Ve(f)=e(\adj uf)$, and $\adj uP'u=P$. So $\langle2\rangle1$ for $P',\adj u,\adj V$ gives $\adj VG(P')V\subseteq G(P)$.
+
+\qedstep{2}
+\pf The map $A\mapsto VA\adj V$ is a multiplicative bijection of $\BH H$ with $\adj{(VA\adj V)}=V\adj A\adj V$. By $\langle2\rangle2$ it maps $G(P)$ together with its adjoints onto $G(P')$ together with its adjoints, and it sends the commutant of a set to the commutant of its image. Apply this twice and use
+\dref{exponential-algebra}.
+
+\step{1}{15} The output centre holds.
+
+\step{2}{1} The commutant of $\ExpAlg eP\cup\ExpAlg e{\one-P}$ is $\ExpAlg e0$.
+\pf $P(\one-P)=0$, so by $\langle1\rangle13$ $\ExpAlg e\one$ is the bicommutant of the union. By $\langle1\rangle1$ the commutant of the union is the commutant of $\ExpAlg e\one$, which is $\ExpAlg e0$ by $\langle1\rangle10$ for the projection $\one$.
+
+\step{2}{2} $G(0)=\{\one\}$.
+\pf $0f=f$ forces $f=0$, and so for $g$. The $(0;0,0)$ operator is characterised by $Te(h)=\ee^{\ip0h}\,e(0+h)=e(h)$, so it is $\one$ by $\langle1\rangle4$.
+
+\step{2}{3} If $A\in\BH H$ commutes with every operator in $\BH H$, then $A=\ip{e(0)}{Ae(0)}\one$.
+\pf Let $\omega=e(0)$, a unit vector by $\langle1\rangle4$, and $x\in H$. Then $Ax=A\theta_{x,\omega}\omega=\theta_{x,\omega}A\omega=\ip\omega{A\omega}x$.
+
+\qedstep{2}
+\pf By $\langle1\rangle8$ and $\langle2\rangle2$ $\ExpAlg e0$ is the bicommutant of $\{\one\}$. The commutant of $\{\one\}$ is $\BH H$, and the commutant of $\BH H$ is $\CC\one$ by $\langle2\rangle3$, since scalars commute with every operator. Use $\langle2\rangle1$.
+
+\step{1}{16} The output noncommutative holds.
+\pf As $P\ne0$ there is $k\in K$ with $f=Pk\ne0$, and $Pf=f$. By $\langle1\rangle6$ there are a $(P;f,0)$ operator $a$ and a $(P;0,0)$ operator $b$, and both lie in $\ExpAlg eP$ by $\langle1\rangle8$ and $\langle1\rangle1$. Since $\ip0h=0$, $ae(0)=e(f)$, $be(0)=e(0)$ and $be(f)=e(f-Pf)=e(0)$. So $abe(0)=e(f)$ and $bae(0)=e(0)$. By
+$\langle1\rangle4$ $\norm{e(f)}^2=\ee^{\norm f^2}>1=\norm{e(0)}^2$, so $ab\ne ba$.
+
+\qedstep{1}
+\pf $\langle1\rangle9$, $\langle1\rangle10$, $\langle1\rangle12$, $\langle1\rangle13$, $\langle1\rangle15$, $\langle1\rangle14$ and $\langle1\rangle16$ are the outputs, in the order of the statement.
+\end{proof}
+\begin{remark}
+The projections $0$ and $\one$ and the case $K=0$ are covered without a separate argument: for $P=0$ the space $H_1$ is $\CC e(0)$ and $H_0=H$, for $P=\one$ the roles are exchanged, and for $K=0$ both are $H=\CC e(0)$. The unit vectors that $\langle1\rangle2$ asks for are $e(0)$ in both factors. In Lean $\langle1\rangle1$ is
+\texttt{Set.centralizer\_centralizer\_centralizer} and its neighbours, $\langle2\rangle3$ under $\langle1\rangle5$ is \texttt{exists\_linearIsometry\_of\_inner\_eq}, the transport of commutants is \texttt{Set.image\_centralizer}, and
+$\langle2\rangle3$ under $\langle1\rangle15$ is \texttt{ContinuousLinearMap.eq\_inner\_smul\_one\_of\_forall\_commute}. Uniqueness of $U$ is not claimed.
+\end{remark}

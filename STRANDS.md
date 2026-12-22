@@ -419,6 +419,19 @@ star assumes `split` and `rigid` in conclusion form and nothing else beyond L94.
 (`audits/2026-12-22-hypotheses-on-a-known-net.md`, reviewed by Sol); `rigid` rests there on one literature proof, KLM Proposition 56. (3) The Lean gate
 runs in the worktree of the branch, on exactly the tree that is merged, and most of the building happens before the lock. No check is dropped.
 
+- (18:52) `split`: becomes `HasSplitProperty` once split-arc-algebras and spatial-split-from-split-property are verified. hypotheses does
+  their review, Lean and statement check, star keeps the wording. `rigid`: becomes `HasChargeCancellation` once
+  rigidity-from-charge-cancellation is verified. No bridge from the index and no light translations module for now
+  (modules/uniform-inverse/bridges.md §4). Possible later, not started: split-from-one-pair, two-interval-rigidity.
+
+- (18:58) Truth `trace-class-implies-split` was false as stated: the constant diagonal net on ℂ² has finite trace and no split. It
+  gets uniqueness of the vacuum and a new source (Corollary 6.4 of math-ph/0603083). No Lean type is affected. hypotheses has every
+  truth about nets tested against that net and the trivial net.
+
+- (19:00) site is complete and gets the design of the second bridge, chiral case (modules/bridge-rigid/design.md): can finite index
+  be stated by a conditional expectation with a lower bound, supported word for word by a source. No Lean before a ruling. words does
+  rotation-heat and type-one-rigidity for examples; circuit does the Lean of cut-code-lifts.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |

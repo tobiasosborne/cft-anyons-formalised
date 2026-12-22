@@ -46,8 +46,9 @@ python3 -B scripts/db.py build >/dev/null
 out=$(python3 -B scripts/db.py check || true); echo "$out" | tail -4
 echo "$out" | grep -q ': ok$' || { echo "db check failed on the branch"; git checkout -q -- .; exit 1; }
 git checkout -q -- dag.md tex/macros.tex tex/all.tex
-git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}"
+[ $# = 0 ] || { git add modules; git commit -q -m "Mark $* verified after the statement check" -m "Co-Authored-By: ${LAND_AUTHOR:-Claude Opus 5.6 <noreply@anthropic.com>}"; }
 cd "$ROOT"
 CFTAF_GATE_DIR="$W" scripts/merge-lean.sh "$branch"
+[ $# = 0 ] && exit 0
 paths=""; for m in "$@"; do paths="$paths modules/$m"; done
 scripts/land.sh "$* verified (Lean by $by)" $paths 2>&1 | tail -1

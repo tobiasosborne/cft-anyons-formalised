@@ -1,0 +1,107 @@
+id = "type-one-rigidity"
+title = "A net with a type I factor on one bounded arc has local rigidity"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "dcc723f7a6ad1e3fc2e82868f43a7e97f27b2580e48da9cd686ba7ed352a0c41"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.TypeOneRigidity"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). The proof takes the identity as the localised endomorphism and as every conjugate. So local rigidity by itself tests nothing about type III.'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "normal-representation-isometry.isometry"
+type = '''{E K : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [Nontrivial K]
+    (π : (E →L[ℂ] E) →⋆ₐ[ℂ] (K →L[ℂ] K)) (hπ : IsNormalOn Set.univ π) :
+    ∃ s : E →L[ℂ] K, s† ∘L s = 1 ∧ ∀ a, π a ∘L s = s ∘L a'''
+
+[[input]]
+kind = "module"
+name = "generated"
+ref = "arc-generation.generated"
+type = '''CircleNet.IsStronglyAdditive.generated_off_finite'''
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''CircleNet.IsStronglyAdditive.eqOn_of_finite'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-rigidity"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} (hH : A.IsHaagDual)
+    (hs : A.IsStronglyAdditive) (hi : A.IsInnerContinuous) {E F : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] (I₀ : ProperArc) (h₀ : I₀.IsBounded) (U : E ⊗̂ F ≃ₗᵢ[ℂ] H)
+    (hU : (A.algebras I₀ : Set (H →L[ℂ] H)) =
+      range fun a ↦ U.conjStarAlgEquiv (HilbertTensor.map a 1)) : A.HasLocalRigidity'''
+statement = '''Let $A$ be a net on the circle on $H$ that is Haag dual, strongly additive and inner continuous. Let $I_0$ be a bounded arc, $E$ and $F$ Hilbert spaces and $U\colon\HTensor{E}{F}\to H$ a unitary with $A(I_0)=\{U(a\otimes\one)\adj{U}:a\in\BH{E}\}$. Then $A$ has local rigidity \dref{circle-net-local-rigidity}.'''
+lean = "CftAnyons.CircleNet.IsHaagDual.hasLocalRigidity_of_leftFactor"

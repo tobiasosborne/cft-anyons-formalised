@@ -1,0 +1,75 @@
+# Definitions of the tranche examples: exponential vectors and the ultralocal net, an example net for the star.
+
+[[definition]]
+id = "exponential-map"
+term = "exponential map, exponential vectors"
+statement = '''Let $K$ and $H$ be complex inner product spaces. A map $e\colon K\to H$ is an exponential map if $\ip{e(f)}{e(g)}=\ee^{\ip{f}{g}}$ for all $f,g\in K$ and the span of the vectors $e(f)$, $f\in K$, is dense in $H$. The $e(f)$ are the exponential vectors.'''
+notes = '''For Hilbert spaces the pair (H, e) is determined up to a unitary: H is the symmetric Fock space of K and e(f) the sum of the f^{⊗n}/√n!. We state it by its defining property, so no construction of the Fock space is seen by what follows; existence is exponential-vectors.exists. e is not linear, and e(0) is a unit vector.'''
+lean = "CftAnyons.IsExponential"
+lean_status = "todo"
+uses = ["euler"]
+lean_form = '''structure IsExponential (e : K → H) : Prop where
+  inner_apply : ∀ f g, ⟪e f, e g⟫_ℂ = Complex.exp ⟪f, g⟫_ℂ
+  dense_span : Dense (Submodule.span ℂ (range e) : Set H)'''
+
+[[definition]]
+id = "exponential-algebra"
+term = "exponential algebra of a projection"
+statement = '''Let $e\colon K\to H$ be a map into a complex Hilbert space $H$ and $P\in\BH{K}$. The exponential algebra $\ExpAlg{e}{P}$ is the bicommutant of the set of all $T\in\BH{H}$ for which there are $f,g\in K$ with $Pf=f$, $Pg=g$ and $Te(h)=\ee^{\ip{g}{h}}\,e(f+(h-Ph))$ for every $h\in K$, together with their adjoints. It is a von Neumann algebra.'''
+notes = '''Meant for an exponential map e (exponential-map) and a projection P; without them the definition has no meaning of its own (for e = 0 it gives all bounded operators). For these it is the algebra of all operators on the Fock space of PK, acting on the first factor of H: the generators are the rank-one operators between exponential vectors of PK, tensored with the identity (exponential-algebra-rules.factor). The set of generators is then closed under adjoints.'''
+lean = "CftAnyons.expAlgebra"
+lean_status = "todo"
+uses = ["exponential-algebra-symbol", "commutant", "von-neumann-algebra", "euler"]
+lean_form = '''noncomputable def expAlgebra (e : K → H) (P : K →L[ℂ] K) : VonNeumannAlgebra H where
+  toStarSubalgebra := StarSubalgebra.centralizer ℂ
+    (StarSubalgebra.centralizer ℂ {T : H →L[ℂ] H | ∃ f g, P f = f ∧ P g = g ∧
+      ∀ h, T (e h) = Complex.exp ⟪g, h⟫_ℂ • e (f + (h - P h))} : Set (H →L[ℂ] H))
+  centralizer_centralizer' := _'''
+
+[[definition]]
+id = "turn-space"
+term = "square integrable functions of the turn"
+statement = '''$\TurnSpace$ is the Hilbert space of square integrable complex functions on $\RR/\ZZ$, with Lebesgue measure of total mass one.'''
+notes = '''The one-particle space of the ultralocal net. The coordinate is the number of turns: t stands for the point \TurnPt{t} of the circle (circle-turn-point).'''
+lean = "CftAnyons.TurnL2"
+lean_status = "todo"
+uses = ["turn-space-symbol"]
+lean_form = '''noncomputable abbrev TurnL2 := Lp ℂ 2 (volume : Measure (AddCircle (1 : ℝ)))'''
+
+[[definition]]
+id = "arc-projection"
+term = "projection of an arc"
+statement = '''For a proper arc $I$ \dref{proper-circle-arc}, $\ArcProj{I}$ is the operator on $\TurnSpace$ \dref{turn-space} that multiplies by the indicator function of the set of all $t\in\RR/\ZZ$ with $\TurnPt{t}\in I$ \dref{circle-turn-point}.'''
+notes = '''The set is open, because the arc is open and t ↦ \TurnPt{t} is continuous. \TurnPt{t} is well defined for t in ℝ/ℤ, since \TurnPt{t+1} = \TurnPt{t}. That \ArcProj{I} is a projection and the rules for complements and inclusions are in arc-projection-rules.'''
+lean = "CftAnyons.arcProjection"
+lean_status = "todo"
+uses = ["arc-projection-symbol", "turn-space", "proper-circle-arc", "circle-turn-point"]
+lean_form = '''noncomputable def arcProjection (I : ProperArc) : TurnL2 →L[ℂ] TurnL2 :=
+  Lp.indicatorCLM ℂ I.measurableSet_turns
+-- theorem ProperArc.measurableSet_turns (I : ProperArc) :
+--   MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ (I : Set (OnePoint ℝ))}'''
+
+[[definition]]
+id = "turn-translation"
+term = "translations of the turn"
+statement = '''Unitaries $u(x)$, $x\in\RR$, on $\TurnSpace$ \dref{turn-space} are the translations of the turn if $(u(x)f)(t)=f(t-x)$ for almost every $t$, for every $x\in\RR$ and $f\in\TurnSpace$.'''
+notes = '''This determines u. Existence and the group law are in arc-projection-rules.translations.'''
+lean = "CftAnyons.IsTurnTranslation"
+lean_status = "todo"
+uses = ["turn-space", "unitary"]
+lean_form = '''def IsTurnTranslation (u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2)) : Prop :=
+  ∀ (x : ℝ) (f : TurnL2), ((u x : TurnL2 →L[ℂ] TurnL2) f : AddCircle (1 : ℝ) → ℂ) =ᵐ[volume]
+    fun t ↦ f (t - (x : AddCircle (1 : ℝ)))'''
+
+[[definition]]
+id = "ultralocal-net"
+term = "ultralocal net"
+statement = '''Let $e\colon\TurnSpace\to H$ be a map into a complex Hilbert space. A net on the circle $A$ on $H$ \dref{circle-net} is the ultralocal net of $e$ if $e$ is an exponential map \dref{exponential-map}, $A(I)=\ExpAlg{e}{\ArcProj{I}}$ for every proper arc $I$ \dref{exponential-algebra} \dref{arc-projection}, and its vacuum is $e(0)$.'''
+notes = '''Advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; independent review audits/2026-12-22-ultralocal-net.md. Meant as an example that the hypotheses of the star are consistent on an infinite-dimensional space. In modules so far: Haag duality, strong additivity, irreducibility and the rotations (ultralocal-net-exists). The other fields are proved on paper only. The net has commuting local degrees of freedom, one Bose mode for each vector of an orthonormal basis of the square integrable functions on the circle, without coupling. It is not a conformal field theory: the arc algebras are of type I, the vacuum is not cyclic for them, and the generator of the rotations has both signs. The net is determined by e, by this definition. It exists for every exponential map (ultralocal-net-exists), and exponential maps exist (exponential-vectors.exists).'''
+lean = "CftAnyons.IsUltralocalNet"
+lean_status = "todo"
+uses = ["exponential-map", "exponential-algebra", "arc-projection", "turn-space", "circle-net"]
+lean_form = '''structure IsUltralocalNet (e : TurnL2 → H) (A : CircleNet H) : Prop where
+  isExponential : IsExponential e
+  algebras_eq : ∀ I, A.algebras I = expAlgebra e (arcProjection I)
+  vacuum_eq : A.vacuum = e 0'''

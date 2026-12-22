@@ -1,0 +1,244 @@
+id = "ultralocal-net-exists"
+title = "The ultralocal net exists, is Haag dual, strongly additive, irreducible and rotation covariant"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "9c7b08e379b57bc9f3676d3a081ddebba3aa1ba6379b55025d5f20ccd0a84a1f"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.UltralocalNetExists"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6"
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). First landing of the example: a net on an infinite-dimensional space (on paper: the exponential vectors of distinct functions are linearly independent; the output comes with the assembly) with non-commutative local algebras. Inner continuity follows by
+circle-net-consequences.inner. Heat, split, implementers, local rigidity and the code are separate modules.'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "exponential-vectors.unitary"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] {e : K → H}
+    [CompleteSpace K] [CompleteSpace H] (he : IsExponential e) :
+    ∃ Γ : unitary (K →L[ℂ] K) →* unitary (H →L[ℂ] H),
+      (∀ u f, (Γ u : H →L[ℂ] H) (e f) = e ((u : K →L[ℂ] K) f)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (K →L[ℂ] K)),
+        (∀ f, Continuous fun x ↦ (u x : K →L[ℂ] K) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : H →L[ℂ] H) ξ'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "exponential-algebra-rules.commutant"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) : (expAlgebra e P).commutant = expAlgebra e (1 - P)'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "exponential-algebra-rules.mono"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P Q : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (h : Q * P = P) :
+    expAlgebra e P ≤ expAlgebra e Q'''
+
+[[input]]
+kind = "module"
+name = "add"
+ref = "exponential-algebra-rules.add"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P Q : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (hPQ : P * Q = 0) :
+    (expAlgebra e (P + Q) : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      ((expAlgebra e P : Set (H →L[ℂ] H)) ∪ expAlgebra e Q))'''
+
+[[input]]
+kind = "module"
+name = "centre"
+ref = "exponential-algebra-rules.centre"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) :
+    Set.centralizer ((expAlgebra e P : Set (H →L[ℂ] H)) ∪ expAlgebra e (1 - P)) =
+      range fun z : ℂ ↦ z • (1 : H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "conj"
+ref = "exponential-algebra-rules.conj"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (P : K →L[ℂ] K)
+    (u : unitary (K →L[ℂ] K)) (V : unitary (H →L[ℂ] H))
+    (hV : ∀ f, (V : H →L[ℂ] H) (e f) = e ((u : K →L[ℂ] K) f)) :
+    (fun T : H →L[ℂ] H ↦ (V : H →L[ℂ] H) * T * star (V : H →L[ℂ] H)) ''
+      (expAlgebra e P : Set (H →L[ℂ] H)) =
+      expAlgebra e ((u : K →L[ℂ] K) * P * star (u : K →L[ℂ] K))'''
+
+[[input]]
+kind = "module"
+name = "noncommutative"
+ref = "exponential-algebra-rules.noncommutative"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) (h0 : P ≠ 0) :
+    ∃ a ∈ expAlgebra e P, ∃ b ∈ expAlgebra e P, ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "arc_projection"
+ref = "arc-projection-rules.projection"
+type = '''(I : ProperArc) : IsStarProjection (arcProjection I)'''
+
+[[input]]
+kind = "module"
+name = "arc_ne_zero"
+ref = "arc-projection-rules.ne_zero"
+type = '''(I : ProperArc) : arcProjection I ≠ 0'''
+
+[[input]]
+kind = "module"
+name = "arc_mono"
+ref = "arc-projection-rules.mono"
+type = '''{I J : ProperArc} (h : I ≤ J) :
+    arcProjection J * arcProjection I = arcProjection I'''
+
+[[input]]
+kind = "module"
+name = "arc_disjoint"
+ref = "arc-projection-rules.disjoint"
+type = '''{I J : ProperArc}
+    (h : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ))) :
+    arcProjection I * arcProjection J = 0'''
+
+[[input]]
+kind = "module"
+name = "arc_compl"
+ref = "arc-projection-rules.compl"
+type = '''(I : ProperArc) : arcProjection I.compl = 1 - arcProjection I'''
+
+[[input]]
+kind = "module"
+name = "arc_diff_singleton"
+ref = "arc-projection-rules.diff_singleton"
+type = '''{I I₁ I₂ : ProperArc} {p : OnePoint ℝ}
+    (h : (I : Set (OnePoint ℝ)) \ {p} = (I₁ : Set (OnePoint ℝ)) ∪ I₂) :
+    arcProjection I = arcProjection I₁ + arcProjection I₂ - arcProjection I₁ * arcProjection I₂'''
+
+[[input]]
+kind = "module"
+name = "arc_translations"
+ref = "arc-projection-rules.translations"
+type = ''': ∃ u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2), IsTurnTranslation u ∧
+    u 0 = 1 ∧ (∀ x y, u (x + y) = u x * u y) ∧ u 1 = 1 ∧
+    (∀ f, Continuous fun x ↦ (u x : TurnL2 →L[ℂ] TurnL2) f) ∧
+    ∀ (x : ℝ) (I : ProperArc),
+      (u x : TurnL2 →L[ℂ] TurnL2) * arcProjection I * star (u x : TurnL2 →L[ℂ] TurnL2) =
+        arcProjection (mobiusRot (2 * Real.pi * x) • I)'''
+
+[[input]]
+kind = "definition"
+ref = "ultralocal-net"
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "exponential-algebra"
+
+[[input]]
+kind = "definition"
+ref = "arc-projection"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "turn-translation"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-irreducible"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {e : TurnL2 → H} (he : IsExponential e) :
+    ∃ A : CircleNet H, IsUltralocalNet e A'''
+statement = '''For every exponential map $e\colon\TurnSpace\to H$ into a Hilbert space there is a net on the circle that is the ultralocal net of $e$ \dref{ultralocal-net}.'''
+lean = "CftAnyons.IsExponential.exists_isUltralocalNet"
+
+[[output]]
+name = "haag"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.IsHaagDual'''
+statement = '''The ultralocal net of $e$ is Haag dual.'''
+lean = "CftAnyons.IsUltralocalNet.isHaagDual"
+
+[[output]]
+name = "additive"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.IsStronglyAdditive'''
+statement = '''The ultralocal net of $e$ is strongly additive.'''
+lean = "CftAnyons.IsUltralocalNet.isStronglyAdditive"
+
+[[output]]
+name = "irreducible"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) : A.IsIrreducible'''
+statement = '''The ultralocal net of $e$ is irreducible.'''
+lean = "CftAnyons.IsUltralocalNet.isIrreducible"
+
+[[output]]
+name = "noncommutative"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A) (I : ProperArc) :
+    ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+statement = '''If $A$ is the ultralocal net of $e$ and $I$ a proper arc, there are $a,b\in A(I)$ with $ab\ne ba$.'''
+lean = "CftAnyons.IsUltralocalNet.exists_not_commute"
+
+[[output]]
+name = "rotations"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {e : TurnL2 → H} {A : CircleNet H}
+    (h : IsUltralocalNet e A)
+    {u : ℝ → unitary (TurnL2 →L[ℂ] TurnL2)} (hu : IsTurnTranslation u) :
+    ∃ R : ℝ → unitary (H →L[ℂ] H), A.IsRotationCovariant R ∧
+      ∀ x f, (R x : H →L[ℂ] H) (e f) = e ((u x : TurnL2 →L[ℂ] TurnL2) f)'''
+statement = '''Let $A$ be the ultralocal net of $e$ and $u$ the translations of the turn \dref{turn-translation}. There is a rotation group $R$ of $A$ \dref{circle-net-rotations} with $R(x)e(f)=e(u(x)f)$ for every $x\in\RR$ and $f\in\TurnSpace$.'''
+lean = "CftAnyons.IsUltralocalNet.exists_isRotationCovariant"

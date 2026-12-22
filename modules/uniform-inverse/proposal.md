@@ -1,12 +1,12 @@
 # Design of the star (L94 §1)
 
-Status: design, reviewed by Sol (`audits/2026-12-22-uniform-inverse-design.md`, accept with changes); the changes are made. The definition `rational-vacuum-net` is ruled on (accepted, nine fields).
+Status: design, reviewed by Sol (`audits/2026-12-22-uniform-inverse-design.md`, accept with changes); the changes are made. The definition `rational-vacuum-net` is ruled on (it has seven fields now).
 Source: cft-anyons `a19ec78`, `research/uniform-inverse.md` §1. Rulings: `briefs/l94.md`, `STRANDS.md`, `briefs/wave-christmas.md`.
-Lean: `Star.lean` and `Clauses.lean` next to this file, against `main` (run with `cd lean && CFTAF_ORCH=1 scripts/lake.sh env lean ../modules/uniform-inverse/Star.lean`).
+Lean of the design: `Star.lean` and `Clauses.lean` in this folder at `cad6696`, replaced by the verified modules and by the branch `t3/lean-uniform-inverse`.
 
-**State (2026-12-22, evening).** All interfaces are written. `uniform-inverse-of-code`, `circle-net-consequences`, `lattice-realisation-clauses`, `reducing-products` and `lattice-time-width` are proved in Lean and
-on their way through the merge gate. `uniform-inverse` is a draft; its only open input is `cyclic-vector-code-exists`. The field `spatial` leaves `IsRationalVacuumNet` (ruling of the evening); §2 below and `Star.lean` still show it.
-Its work is done by `split` and `implementers` in `reference-vacuum-copy`. `tomita` goes when `tensor-commutation` is on main; then seven fields remain.
+**State (2026-12-22, night).** `uniform-inverse-of-code`, `circle-net-consequences`, `lattice-realisation-clauses`, `reducing-products` and `lattice-time-width` are verified. `uniform-inverse` is a draft, and its Lean is proved from
+its inputs; the one input that is not verified is `cyclic-vector-code-exists` (accepted). The fields `spatial` and `tomita` are gone: `split` and `implementers` do the work of the first in `reference-vacuum-copy`, the second is
+`tensor-commutation`. `rigid` is charge cancellation. `split` becomes the split property of the literature once `spatial-split-from-split-property` is verified.
 
 **L94 is not closed by anything here** until the code exists for the nets in question.
 
@@ -45,14 +45,12 @@ theorem IsRationalVacuumNet.nonempty_cyclicVectorCode {H : Type*} [NormedAddComm
 | `haag` | Haag duality | direct | `eventual-support-algebra` |
 | `additive` | strong additivity | direct | pasted representation, double cones |
 | `implementers` | local spatial diffeomorphism implementers | direct, with projective continuity | transitions of small radius |
-| `split` | split property and type III factors | `circle-net-spatial-split`: `ab ↦ a ⊗ b` is spatial for arcs with disjoint closures | two-copy transitions |
-| `tomita` | not in L94 | `circle-net-tomita-at-middle`: Tomita's commutation theorem for one arc | two-copy transitions |
-| `spatial` | interval algebras of type III | every locally normal representation of one `A(I)` on `H` is spatial | vacuum copy, absorbing unitary |
-| `rigid` | finite two-interval index | local rigidity of the line restriction | vacuum copy |
+| `split` | split property | `circle-net-spatial-split`: `ab ↦ a ⊗ b` is spatial for arcs with disjoint closures; soon `split-property` | two-copy transitions, vacuum copy |
+| `rigid` | finite two-interval index | `circle-net-charge-cancellation`, equivalent to local rigidity (`rigidity-from-charge-cancellation`) | vacuum copy |
 
-- `split`, `spatial` and `rigid` are **conclusions of theorems, not hypotheses of L94**. Their derivations are on paper only (notes of the three entries).
-- `tomita` restricts no net: it is an instance of a theorem on all von Neumann algebras. It goes when the tranche *hypotheses* has the commutation theorem.
-- Separability of `H` follows from `dynamics`; the lemma is with the tranche *hypotheses*. It is not a field.
+- `split` and `rigid` are **conclusions of theorems, not hypotheses of L94**. For `split` the derivation from the split property is `spatial-split-from-split-property` (accepted, Lean under way). For `rigid` it is on paper only, by
+  Kawahigashi, Longo and Müger. See `bridges.md`.
+- Separability of `H` follows from `dynamics` (`heat-separability`). It is not a field.
 - Irreducibility and inner continuity are not fields: they follow (`circle-net-consequences`).
 - Only for the full case, outside the structure: `IsMobiusCovariant` and `IsTimeCovariant (stripUnitary X)`.
 - The trivial net satisfies all fields (`trivialCircleNet_isRationalVacuumNet`, proved). **It is the only net known in the library to do so.** The two-level plane-wave net has a code
@@ -87,9 +85,9 @@ Unital local embeddings, locality of the Hamiltonians and the period are fields 
 
 ## 5. What separates `uniform-inverse` from L94
 
-1. The cyclic vector code (`cyclic-vector-code-exists`), open.
-2. **From the hypotheses of L94 to `split`, `spatial` and `rigid`.** These are theorems of the literature on paper only. `rigid` uses the modular reflection, which L94 gets from positive energy (chiral) or
-   from the two light translations with half-sided inclusions (full); our `CylinderNet` with `IsMobiusCovariant` does not carry that structure. Ruling of 2026-12-22: the first final form takes the three as
-   properties of the net and says so in its first lines; L94 stays "part" until the three bridges are modules with the literature theorems as explicit inputs.
+1. The cyclic vector code (`cyclic-vector-code-exists`), accepted, not verified.
+2. **From the hypotheses of L94 to `split` and `rigid`.** `split` is nearly done, see `bridges.md` §2. `rigid` rests on theorems of the literature and on paper only. It uses the modular reflection, which L94 gets from positive energy
+   (chiral) or from the two light translations with half-sided inclusions (full); our `CylinderNet` with `IsMobiusCovariant` does not carry that structure. Ruling of 2026-12-22: the theorem takes both as properties of the net and says so
+   in its first lines; L94 stays "part" until the bridges are modules with the literature theorems as explicit inputs.
 3. The site of L48 (`induced-site`), an instance of the general statement.
 4. The identification of the sectors with `Z(𝒞)` is not a hypothesis and not in the conclusion.
