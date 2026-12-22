@@ -1,0 +1,159 @@
+# The lattice tower at a finite list of punctures (briefs/l68.md, tranche L3). Orchestrator: star.
+
+[[definition]]
+id = "sector-scaling-limit"
+term = "irreducible scaling limit"
+statement = '''Let $\Hst{k}$, $\Cmp{k}$, $\Step{k}$ be a stage tower (\dref{stage-tower}) with limit space $\Hlim$, $\mathfrak A_k,\alpha_k,\pi_k$ an observable tower over it (\dref{observable-tower}), $h_k\in\mathfrak A_k$ and $X\in\BH{\Hlim}$. A complex Hilbert space $G$ with isometries $j_k\colon\Hst{k}\to G$ and $J\colon\Hlim\to G$ and unital star homomorphisms $\sigma_k\colon\mathfrak A_k\to\BH{G}$ is an irreducible scaling limit of these data if (i) $j_{k+1}\Step{k}=j_k$ and the union of the ranges of the $j_k$ is dense; (ii) $j_k\Cmp{k}\xi\to J\xi$ for every $\xi$; (iii) $\sigma_k(a)j_k=j_k\pi_k(a)$ and $\sigma_{k+1}(\alpha_k(a))=\sigma_k(a)$; (iv) every bounded operator on $G$ that commutes with all $\sigma_k(a)$ is a scalar; (v) for every $t>0$, $\xtnorm{j_k\ee^{-t\pi_k(h_k)}\adj{j_k}-JX^t\adj J}\to0$ (\dref{extended-trace-norm}) and $\sigma_k(\ee^{-th_k})\zeta\to JX^t\adj J\zeta$ for every $\zeta\in G$.'''
+notes = '''D8 of briefs/l68.md: the limit of one sector, L68 §2 last paragraph with L42 (3), (4) and the irreducibility of L42 §1. It is vacuum-scaling-limit without the net and its two clauses on interval algebras and with irreducibility. No fixed vector and no simple ground level is assumed. Real time and rotations are theorems about every such limit (module sector-scaling-limit). The net of a sector enters only in the joint interval algebra of the whole list. J need not be onto. The Hamiltonians are not shifted.'''
+lean = "CftAnyons.IsSectorScalingLimit"
+lean_status = "todo"
+uses = ["stage-tower", "observable-tower", "extended-trace-norm", "operator-exponential", "isometry", "bounded-operators"]
+lean_form = '''structure IsSectorScalingLimit {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    [∀ k, CompleteSpace (K k)] {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {S : StageTower K H} {O : S.Observables}
+    (h : ∀ k, O.𝔄 k) (X : H →L[ℂ] H) (j : ∀ k, K k →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+    (σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)) : Prop where
+  emb_step : ∀ k ψ, j (k + 1) (S.V k ψ) = j k ψ
+  dense_emb : Dense (⋃ k, Set.range (j k))
+  tendsto_emb : ∀ ξ, Tendsto (fun k ↦ j k (S.Λ k ξ)) atTop (𝓝 (J ξ))
+  rep_emb : ∀ k a ψ, σ k a (j k ψ) = j k (O.π k a ψ)
+  rep_step : ∀ k a, σ (k + 1) (O.α k a) = σ k a
+  irreducible : ∀ T : G →L[ℂ] G, (∀ k a, Commute T (σ k a)) → ∃ c : ℂ, T = c • 1
+  tendsto_heat : ∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
+    ((j k).toContinuousLinearMap ∘L exp ((-t : ℂ) • O.π k (h k)) ∘L
+        adjoint (j k).toContinuousLinearMap -
+      J.toContinuousLinearMap ∘L (X ^ t) ∘L adjoint J.toContinuousLinearMap)) atTop (𝓝 0)
+  tendsto_rep_heat : ∀ t : ℝ, 0 < t → ∀ ζ, Tendsto (fun k ↦ σ k (exp ((-t : ℂ) • h k)) ζ) atTop
+    (𝓝 (J ((X ^ t) (adjoint J.toContinuousLinearMap ζ))))'''
+
+[[definition]]
+id = "puncture-projection"
+term = "projection to the component at a puncture"
+statement = '''Let $p$ be a puncture (\dref{standard-puncture}). The unital star homomorphism $\pproj{p}{n}\colon\NatFam{n}\to\BH(\Kz{p}{n})$ takes the block (\dref{puncture-block}) of a natural family at the pair $(p,p)$.'''
+notes = '''D9 of briefs/l68.md. For the unit puncture this is neutral-projection, by definition. Surjective at a simple puncture (module puncture-projection), in general not.'''
+lean = "CategoryTheory.Center.punctureProjection"
+lean_status = "todo"
+uses = ["natural-family-algebra", "standard-puncture", "puncture-block", "ring-hilbert-space", "bounded-operators"]
+lean_form = '''def punctureProjection {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (p : Puncture C) (Y : C) (n : ℕ) : naturalFamilyAlgebra C Y n →⋆ₐ[ℂ]
+    (RingSpace p.obj.obj p.dual Y n →L[ℂ] RingSpace p.obj.obj p.dual Y n) where
+  toFun T := block (T : PunctureSum C Y n →L[ℂ] _) p p
+  map_one' := block_one (Y := Y) (n := n) p
+  map_mul' S T := by
+    change block ((S : PunctureSum C Y n →L[ℂ] _) * (T : PunctureSum C Y n →L[ℂ] _)) p p = _
+    exact block_mul _ _ p p T.property.1.1
+  map_zero' := block_zero (Y := Y) (n := n) p p
+  map_add' S T := by
+    change block ((S : PunctureSum C Y n →L[ℂ] _) + (T : PunctureSum C Y n →L[ℂ] _)) p p = _
+    rw [block_add]
+  commutes' c := by
+    change block (algebraMap ℂ (PunctureSum C Y n →L[ℂ] _) c) p p = _
+    simp only [Algebra.algebraMap_eq_smul_one, block_smul, block_one]
+  map_star' T := by
+    change block (star (T : PunctureSum C Y n →L[ℂ] _)) p p =
+      (block (T : PunctureSum C Y n →L[ℂ] _) p p).adjoint
+    rw [block_star]'''
+
+[[definition]]
+id = "stage-puncture-projection"
+term = "stage projection at a puncture"
+statement = '''The star homomorphism from $\StAlg{M}$ to the bounded operators on the ring space at the puncture $p$: the isomorphism of \dref{stage-algebra-equivalence} followed by $\pproj{p}{M}$ (\dref{puncture-projection}).'''
+notes = '''The map $\pi_k$ of the observable tower at the puncture p. The stage algebra does not depend on p. Irreducible in Lean, as stage-projection.'''
+lean = "CategoryTheory.Center.stagePunctureProjection"
+lean_status = "todo"
+uses = ["stage-algebra-equivalence", "puncture-projection", "ring-hilbert-space"]
+lean_form = '''@[irreducible] def stagePunctureProjection {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (p : Puncture C) (Y : C) (M : ℕ) :
+    StageAlgebra C Y M →⋆ₐ[ℂ] (RingSpace p.obj.obj p.dual Y M →L[ℂ] RingSpace p.obj.obj p.dual Y M) :=
+  (punctureProjection p Y M).comp (StarAlgHom.ofClass (stageEquiv Y M))'''
+
+[[definition]]
+id = "mark-object"
+term = "object of a letter with a mark"
+statement = '''Let $(b_s)_{s\in I}$ be objects of a monoidal category. The object of a letter without a mark is the unit $\funit$, and the object of a letter with the mark $s$ is $b_s$.'''
+notes = '''The marks of a trial carry the forgetful image of its puncture, L68 §2. Lean: a letter has a component in Option ι, and none is no mark.'''
+lean = "CategoryTheory.markObj"
+lean_status = "todo"
+uses = ["tensor-power"]
+lean_form = '''def markObj {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} (b : ι → C) : Option ι → C
+  | none => 𝟙_ C
+  | some s => b s'''
+
+[[definition]]
+id = "charged-group-letters"
+term = "group letters with one charged mark"
+statement = '''Let $(b_s)_{s\in I}$ be objects, $B$ an object, and for every $o\in\{\varnothing,0,\dots,d-1\}$ let $e_{o}\colon\funit\to B$ and $e_{o,s}\colon b_s\to B$, $s\in I$, be morphisms, the idle block letters. For $x\in\{0,\dots,d-1\}$ the group letter $g_x\colon\funit\to B^{\otimes R}$ is the word (\dref{unit-word}) with $e_x$ at the block $0$ and $e_\varnothing$ at the others. For $s\in I$ and $0\le i<R$ the group letter $g_{x,s,i}\colon b_s\to B^{\otimes R}$ is the word with one charged letter (\dref{mark-word}) with the letter at the block $i$ replaced by the charged one with the same first index, so $e_{x,s}$ for $i=0$ and $e_{\varnothing,s}$ for $i>0$.'''
+notes = '''L68 §1 and §2, L41 §3: one group carries one spin letter, at the offset zero, and possibly the mark of one trial at one of its R blocks. The analogue of group-copies with charged marks. The unit letters are the case without a mark. Only the idle letters of the clock occur, the letters of a mark that is waiting or of an empty block.'''
+lean = "CategoryTheory.chargedCopies"
+lean_status = "todo"
+uses = ["mark-object", "unit-word", "mark-word"]
+lean_form = '''def chargedCopies {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} {b : ι → C} {B : C} {d R : ℕ}
+    (e : ∀ x : Option (Fin d) × Option ι, markObj b x.2 ⟶ B) :
+    ∀ x : Fin d × Option (ι × Fin R), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow B R
+  | (a, none) => unitWord (fun o ↦ e (o, none)) R fun i ↦ if i.val = 0 then some a else none
+  | (a, some (s, i)) => markWord (e (if i.val = 0 then some a else none, some s))
+      (fun o ↦ e (o, none)) R i fun l ↦ if l.val = 0 then some a else none'''
+
+[[definition]]
+id = "charged-group-code"
+term = "group code with one charged mark"
+statement = '''Let $z=(a,e)$ be an object of the centre with a dual $a'$ of $a$, $(b_s)_{s\in I}$ objects, $n\ge1$, $g_x\colon\funit\to Y^{\otimes t}$ and $g_{x,s,i}\colon b_s\to Y^{\otimes t}$ for $0\le x<d$, $s\in I$, $0\le i<R$ a family of group letters, $s\in I$, $f\colon a\to b_s$ and $p\in\CC$. The linear map $\ChCode{g}{f}{p}$ from the spin word space of $n$ letters (\dref{spin-word-space}) to the ring space (\dref{ring-hilbert-space}) of $nt$ sites at $z$ sends the basis word $w$ to
+$$\frac1{\sqrt{nR}}\sum_{a=0}^{n-1}\sum_{i=0}^{R-1}p^{\,aR+i}\;\markword{g_{w_a,s,i}}{a}{w}\,f,$$
+the words with the charged letter $g_{w_a,s,i}$ at the group $a$ and the letters $g_{w_l}$ at the groups $l\ne a$ (\dref{mark-word}), regrouped to $nt$ sites (\dref{block-power-iso}).'''
+notes = '''L68 §1: the comparison C_{z,k} with the wave of the mark of L10 (3), in the group form of L41 §3. The vacuum analogue is group-code-map with group-mark-wave. The position of the mark is aR + i in blocks. For R = 0 the map is 0. The basis word is read through ZMod.finEquiv.'''
+lean = "CategoryTheory.Center.chargedCode"
+lean_status = "todo"
+uses = ["mark-object", "mark-word", "block-power-iso", "spin-word-space", "spin-word-basis", "ring-hilbert-space"]
+lean_form = '''def chargedCode {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} {b : ι → C} (z : Center C) (a' : C) [ExactPairing z.1 a'] {Y : C}
+    {t n d R : ℕ} [NeZero n]
+    (g : ∀ x : Fin d × Option (ι × Fin R), markObj b (x.2.map _root_.Prod.fst) ⟶ tensorPow Y t)
+    (s : ι) (f : z.1 ⟶ b s) (p : ℂ) : SpinWords n d →L[ℂ] RingSpace z a' Y (n * t) :=
+  LinearMap.toContinuousLinearMap (F' := RingSpace z a' Y (n * t))
+    ((EuclideanSpace.basisFun (ZMod n → Fin d) ℂ).toBasis.constr ℂ fun w ↦
+      ((((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) : ℂ) • ∑ a : Fin n, ∑ i : Fin R, p ^ (a.val * R + i.val) •
+        (f ≫ markWord (g (w (ZMod.finEquiv n a), some (s, i))) (fun x ↦ g (x, none)) n a
+          (w ∘ ZMod.finEquiv n) ≫ (blockPowerIso Y t n).hom : z.1 ⟶ tensorPow Y (n * t)) :
+        RingSpace z a' Y (n * t)))'''
+
+[[definition]]
+id = "mark-phase"
+term = "phase of a step of the mark"
+statement = '''For a spin $s\in\RR$ and $N\in\NN$ the phase is $\mphase{s}{N}=\ee^{-2\pi\ii s/N}$.'''
+notes = '''L68 §1, p_{z,N}. With a puncture whose twist is e^{2πis} the N-th power is the inverse twist, so the wave of the mark has no jump at the seam. For N = 0 Lean gives 1.'''
+lean = "CategoryTheory.Center.markPhase"
+lean_status = "todo"
+uses = []
+lean_form = '''def markPhase (spin : ℝ) (N : ℕ) : ℂ := Complex.exp (-(2 * Real.pi * (spin / N)) * Complex.I)'''
+
+[[definition]]
+id = "puncture-unit-vector"
+term = "normalised identity of a puncture"
+statement = '''For a puncture $p=(a,e)$ (\dref{standard-puncture}) the morphism $\norm{\one_a}^{-1}\one_a\colon a\to a$, with the norm of the trace form (\dref{trace-form}).'''
+notes = '''L68 §1: 1_{Fz}/√d_z. It is 0 for a = 0.'''
+lean = "CategoryTheory.Center.Puncture.unitVector"
+lean_status = "todo"
+uses = ["standard-puncture", "trace-form"]
+lean_form = '''def Puncture.unitVector {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] (p : Puncture C) : p.obj.obj.1 ⟶ p.obj.obj.1 :=
+  (((Real.sqrt (traceForm p.dual (𝟙 p.obj.obj.1) (𝟙 p.obj.obj.1)).re)⁻¹ : ℝ) : ℂ) • 𝟙 _'''
+
+[[definition]]
+id = "charged-site-code"
+term = "site code with a charged mark"
+statement = '''Let $(\zeta_s)_{s\in I}$ be punctures (\dref{standard-puncture}) with underlying objects $b_s$, $t_s\in\RR$ spins, and $e$ idle block letters with values in $Y^{\otimes m}$ for these objects as in \dref{charged-group-letters}. The site code $\ChSite{s}$ on the ring of $n(Rm)$ sites at $\zeta_s$ is the charged group code (\dref{charged-group-code}) of the group letters of $e$ (\dref{charged-group-letters}), regrouped to $Rm$ sites (\dref{block-power-iso}), with the normalised identity of $\zeta_s$ (\dref{puncture-unit-vector}) and the phase $\mphase{t_s}{nR}$ (\dref{mark-phase}).'''
+notes = '''L68 §1: C_{z,k} on the sites. The comparison of the sector s is this map after T_{s,k}. The letters e are the same for all s.'''
+lean = "CategoryTheory.Center.chargedSiteCode"
+lean_status = "todo"
+uses = ["charged-group-code", "charged-group-letters", "puncture-unit-vector", "mark-phase", "block-power-iso", "standard-puncture", "spin-word-space", "ring-hilbert-space"]
+lean_form = '''def chargedSiteCode {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {ι : Type*} (ζ : ι → Puncture C) (spin : ι → ℝ) {Y : C} {n R m d : ℕ} [NeZero n]
+    (e : ∀ x : Option (Fin d) × Option ι, markObj (fun s ↦ (ζ s).obj.obj.1) x.2 ⟶ tensorPow Y m)
+    (s : ι) : SpinWords n d →L[ℂ] RingSpace (ζ s).obj.obj (ζ s).dual Y (n * (R * m)) :=
+  chargedCode (b := fun s ↦ (ζ s).obj.obj.1) (ζ s).obj.obj (ζ s).dual
+    (fun x ↦ chargedCopies (R := R) e x ≫ (blockPowerIso Y m R).hom) s (ζ s).unitVector
+      (markPhase (spin s) (n * R))'''
