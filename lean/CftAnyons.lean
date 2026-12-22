@@ -323,6 +323,7 @@ import CftAnyons.ForMathlib.KaplanskyDensity
 import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.LaurentPolynomialEval
 import CftAnyons.ForMathlib.LinearFractional
+import CftAnyons.ForMathlib.LinearIsometryRestrict
 import CftAnyons.ForMathlib.LoewnerForm
 import CftAnyons.ForMathlib.ListProdCommute
 import CftAnyons.ForMathlib.LocallyFiniteInterior
@@ -496,8 +497,10 @@ import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
+import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
+import CftAnyons.Results.Fermion.GradedTensorFock
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars

@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Results.Fermion.ShaleStinespring
+import CftAnyons.ForMathlib.LinearIsometryRestrict
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 /-!
@@ -79,23 +80,6 @@ private theorem exists_sign (hc : IsFockRep c Ω) {R : h ≃ₗᵢ[ℝ] h₂} {U
   · exact .inl fun x ↦ by rw [hz', one_smul]
   · exact .inr fun x ↦ by rw [hz', neg_one_smul]
 
-omit [CompleteSpace F] [CompleteSpace F₂] [CompleteSpace H] [CompleteSpace H₂] in
-/-- A unitary that maps the range of `j` onto the range of `j₂` restricts to a unitary. -/
-private theorem exists_restrict {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂} {U : F ≃ₗᵢ[ℂ] F₂}
-    (h : ∀ x, U x ∈ Set.range j₂ ↔ x ∈ Set.range j) :
-    ∃ V : H ≃ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x) := by
-  choose V hV using fun x ↦ (h (j x)).2 ⟨x, rfl⟩
-  let V' : H →ₗᵢ[ℂ] H₂ :=
-    { toFun := V
-      map_add' := fun x y ↦ j₂.injective (by simp [hV])
-      map_smul' := fun z x ↦ j₂.injective (by simp [hV])
-      norm_map' := fun x ↦ by
-        change ‖V x‖ = ‖x‖
-        rw [← j₂.norm_map, hV, U.norm_map, j.norm_map] }
-  refine ⟨LinearIsometryEquiv.ofSurjective V' fun y ↦ ?_, hV⟩
-  obtain ⟨x, hx⟩ := (h (U.symm (j₂ y))).1 (by simp)
-  exact ⟨x, j₂.injective ((hV x).trans (by simp [hx]))⟩
-
 /-- An implementer restricts to a unitary of the even parts, or it maps the even part into the
 orthogonal complement of the even part. `module: implementer-continuity.even_or_odd` -/
 theorem even_or_odd {h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
@@ -113,7 +97,7 @@ theorem even_or_odd {h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [Inner
   obtain ⟨P₂, -, hP₂, hPΩ₂, hPc₂⟩ := hc₂.exists_parity
   have hr := hc.mem_range_iff hj hPΩ hPc
   have hr₂ := hc₂.mem_range_iff hj₂ hPΩ₂ hPc₂
-  refine (hc.exists_sign hU hP hPc hP₂ hPc₂).imp (fun h ↦ exists_restrict fun x ↦ ?_)
+  refine (hc.exists_sign hU hP hPc hP₂ hPc₂).imp (fun h ↦ U.exists_restrict fun x ↦ ?_)
     fun h x y ↦ ?_
   · rw [(hr₂ _).1, (hr x).1, h, U.injective.eq_iff]
   · have h₁ := (hr₂ (U (j x))).2.2 (by rw [h, (hr (j x)).1.1 ⟨x, rfl⟩])
@@ -274,7 +258,7 @@ theorem even_of_preconnected {h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup 
   have hs₁ : s₁ ∈ G := ⟨U₁, hU₁, hc.even_of_tsum_lt hc₂ hj hj₂ e h₁ U₁ hU₁⟩
   obtain ⟨U', hU', V', hV'⟩ := (hcl.eq_univ ⟨s₁, hs₁⟩ ▸ Set.mem_univ s : s ∈ G)
   obtain ⟨z, hz, hUz⟩ := hc.exists_eq_smul_of_implements hU' hU
-  refine exists_restrict fun x ↦ ?_
+  refine U.exists_restrict fun x ↦ ?_
   have hz₀ : z ≠ 0 := by rintro rfl; simp at hz
   have hmem (y : F₂) :
       z • y ∈ LinearMap.range j₂.toLinearMap ↔ y ∈ LinearMap.range j₂.toLinearMap :=

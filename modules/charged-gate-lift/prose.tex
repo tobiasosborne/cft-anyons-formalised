@@ -1,0 +1,89 @@
+We use the notation of the statement. So $ms\ge1$, $I$ is finite, $g_x$ and $g_{x,c,i}$ are orthonormal copies of $\funit$ and $b_c$ in
+$X=Y^{\otimes s}$ (\dref{object-copies}), and $\ChCode gfq$ is the group code with one mark (\dref{charged-group-code}). Products of
+morphisms apply the rightmost first. The nested solution of $X$ is standard (output \texttt{standard} of \texttt{nested-block-bend}). For a
+puncture $p$ (\dref{standard-puncture}) let $U$ be the rotation of the ring of $m$ cells $X$ (\dref{ring-rotation}), $S$ the regrouping
+$X^{\otimes m}\to Y^{\otimes ms}$ (\dref{block-power-iso}) and $\tau_p=\itw p$ (\dref{inverse-twist}).
+
+\paragraph{The seam without division.}
+For a word with the mark in the last cell, \mref{one-mark-rotation.seam} says $U(\markword h{m-1}wf)\,\tau_p=\markword h0{w\circ\sigma^{-1}}f$,
+with $\sigma(i)=i+1$ modulo $m$. We want the twist inside $U$. First, $\tau_p$ is invertible. On the ring of a single cell $a=F(p)$, with the
+charged letter $\one_a$, the only word is the inverse $\rho_a^{-1}$ of the right unitor, and the seam reads
+$U_1(\rho_a^{-1})\tau_p=\rho_a^{-1}$. So $\tau_p$ has a left inverse in $\End a$. This algebra is finite-dimensional, so the left inverse is an
+inverse. Secondly, a morphism before a word can be absorbed in the charged letter: $\markword hawf=\markword{hf}aw$, by induction along the
+recursion of \dref{mark-word}. Apply the seam to the charged letter $hf\tau_p\colon F(p)\to X$. It gives
+$U(\markword h{m-1}wf\tau_p)\tau_p=\markword h0{w\circ\sigma^{-1}}f\tau_p$. Cancel $\tau_p$:
+\[
+  U(\markword h{m-1}w\,f\tau_p)=\markword h0{w\circ\sigma^{-1}}f .
+\]
+In all other cells $U(\markword hawf)=\markword h{a+1}{w\circ\sigma^{-1}}f$ by \mref{one-mark-rotation.step}.
+
+\paragraph{Recutting a word.}
+Let $0\le j<m$ and let $a'$ be the residue of $a-j$ modulo $m$. Put $\phi=f$ if $a\ge j$ and $\phi=f\tau_p$ if $a<j$. Then
+\begin{equation*}
+  \markword hawf=U^j\bigl(\markword h{a'}{w\circ\sigma^j}\phi\bigr)
+  \qquad\text{for every charged letter $h$ and every word $w$.}
+\end{equation*}
+Indeed, move the cut from $t$ to $t+1$ for $t=0,1,\dots,j-1$. The mark goes one cell to the left each time. It passes the seam once if $a<j$, namely
+from $t=a$ to $t=a+1$, and there $f$ becomes $f\tau_p$. Otherwise it never does. The point is that $\phi$ depends on $a,j$ and $f$ only. The charged letter and the word may
+change, and $\phi$ stays.
+
+\paragraph{One endomorphism for all words of the run.}
+Let $0\le r\le m$ and $k=m-r$. For $u\in(\upto d)^r$ let $t_{u,\varnothing}\colon\funit\to X^{\otimes r}$ be the word of the unit letters $g_{u_x}$
+(\dref{unit-word}). For $x<r$, $c\in I$ and $i<R$ let $t_{u,(x,c,i)}\colon b_c\to X^{\otimes r}$ be the same word with $g_{u_x,c,i}$ in the
+cell $x$. All of these are orthonormal copies of their objects. For two marks this is \mref{one-mark-rotation.inner} together with the orthogonality of
+the letters $g_{u_x,c,i}$ for different $u_x$. For unit words it follows letter by letter, and a unit word is orthogonal to a word with a mark because
+the product contains the factor $\adj{g_y}g_{y',c,i}=0$ at the cell of the mark. Let $\alpha$ run through the finite set of the values
+$\varnothing$ and $(x,c,i)$. For a complex matrix $T$ over $(\upto d)^r$ and $\kappa\in\CC$ let
+\[
+  P_T=\sum_\alpha\sum_{u,u'}T_{u',u}\,t_{u',\alpha}\adj{t_{u,\alpha}},\qquad B_{T,\kappa}=P_T+\kappa(\one-P_{\one}).
+\]
+Then $B_{T,\kappa}t_{u,\alpha}=\sum_{u'}T_{u',u}t_{u',\alpha}$ for all $\alpha$ at once. The map $(T,\kappa)\mapsto B_{T,\kappa}$ is linear,
+multiplicative and unital, and $\adj{B_{T,\kappa}}=B_{\adj T,\conj\kappa}$.
+
+By \mref{ring-of-blocks.gate} there is a natural family $W_{T,\kappa}$ in the arc subalgebra (\dref{arc-subalgebra}) of the $sr$ sites from $sj$ that acts at every
+puncture $p$ as the arc operator (\dref{arc-operator}) of $B_{T,\kappa}$ on the $r$ blocks from $j$:
+$\pproj p{ms}(W_{T,\kappa})S=S\,U^j(B_{T,\kappa}\otimes\one)U^{-j}$, with $B\otimes\one$ short for the postcomposition. Since $S$ is unitary
+(\mref{ring-of-blocks.unitary}) and the adjoint of an arc operator is the arc operator of the adjoint (output \texttt{adjoint} of
+\texttt{ring-locality}), $(T,\kappa)\mapsto W_{T,\kappa}$ is linear, multiplicative, unital and compatible with adjoints as well. A natural family is
+determined by its blocks at the punctures (\dref{natural-family-algebra}).
+
+So $W_{T,1}$ is unitary for unitary $T$. And if $C\ge0$ bounds the operator norm of $T$, write $C^2\one-\adj TT=\adj KK$. Then
+$\adj{W_{T,0}}W_{T,0}+\adj{W_{K,C}}W_{K,C}=C^2\one$, and $\norm{W_{T,0}}\le C$.
+
+\paragraph{The action on a word of the ring.}
+Every word $y\colon\Zmod m\to\upto d$ is $w(u,e)=(ue)\circ\sigma^{-j}$ for one pair $u\in(\upto d)^r$, $e\in(\upto d)^k$: $u$ is read on the run and
+$e$ off it. Fix $p$, $c$, $f\colon F(p)\to b_c$, a cell $a$ and $i<R$, and let
+$[y]=S\,\markword{g_{y_a,c,i}}ay\,f$. We claim
+\[
+  \pproj p{ms}(W_{T,\kappa})[w(u,e)]=\sum_{u'}T_{u',u}[w(u',e)] .
+\]
+Recut at $j$. With $a'$ and $\phi$ as above, $[w(u',e)]=S\,U^j\,\markword h{a'}{u'e}\phi$ for every $u'$, where $h=g_{(u'e)_{a'},c,i}$. If $a'<r$, the mark is in the run,
+and $\markword h{a'}{u'e}$ is $t_{u',(a',c,i)}$ followed by the unit word of $e$, by \mref{one-mark-rotation.append_mark}. If $a'\ge r$, the mark is
+outside. Then $h=g_{e_{a'-r},c,i}$ does not depend on $u'$, and the word is $t_{u',\varnothing}$ followed by the marked word of $e$, by
+\mref{one-mark-rotation.append_unit}. In both cases $B_{T,\kappa}\otimes\one$ replaces the first factor for $u$ by
+$\sum_{u'}T_{u',u}$ times that for $u'$. Now go back with $U^j$. The morphism $\phi$ is the same for $u$ and all $u'$, so no phase is left. This proves the claim.
+For $r=0$ the mark is always outside, and for $r=m$ always inside with $e$ empty. The run may pass the seam.
+
+\paragraph{operator.}
+If $d=0$, there are no words, since $m\ge1$, the spin word space is $0$, and $W=0$ will do. Let $d\ge1$. As $O$ is supported on the run (\dref{bin-support}), it
+acts by a matrix on the letters of the run: $O\sv{w(u,e)}=\sum_{u'}T_{u',u}\sv{w(u',e)}$, and $\adj O$ acts in the same way by $\adj T$. For one fixed $e$ the map
+$\sv u\mapsto\sv{w(u,e)}$ is an isometry $J$ with $OJ=JT$, so $\norm T\le\norm O$, and $T$ is unitary if $O$ is. Let $W=W_{T,0}$. Then
+$\norm W\le\norm O$. By \mref{charged-group-code.apply}, $\ChCode gfq\sv y$ is $(mR)^{-1/2}\sum_{a,i}q^{aR+i}$ times the vectors $[y]$ for $a$ and $i$. The
+coefficients do not depend on $y$. So the claim gives $\pproj p{ms}(W)\ChCode gfq=\ChCode gfq\,O$ for every phase $q$, and with $\adj T$ the equation for
+$\adj W$. The family $W$ depends only on $O$, not on $p$, $c$, $f$ or $q$.
+
+\paragraph{gate.}
+Let $r$ be the minimum of the size of the gate and $m$. The run of the gate is the run of $r$ bins from the same start, because a run of more than $m$ bins is the whole
+ring. For $d\ge1$ take $W_{T,1}$ with the unitary matrix $T$ of the gate, and for $d=0$ take $W=\one$.
+
+\paragraph{layers.}
+Replace every gate by its lift, with its first bin and the number $r$. The runs of groups are the runs of the gates, so they stay disjoint within a layer, and $r$ is at most the width.
+This is a list of layers of arc unitaries (\dref{arc-unitary-layers}). Two intertwining relations multiply:
+$\pproj p{ms}(W_1W_2)\ChCode gfq=\pproj p{ms}(W_1)\ChCode gfq\,O_2=\ChCode gfq\,O_1O_2$. Induct on the lengths of the lists.
+
+\paragraph{site.}
+The site code $\ChSite c$ (\dref{charged-site-code}) is the group code with one mark for groups of $s=Rk$ sites on $n$ groups, the group letters of
+\dref{charged-group-letters}, the morphism $f$ the normalised identity of $\zeta_c$ and a phase $q$. The letters are orthonormal copies by
+\mref{charged-group-code.letters}. Apply \textbf{operator} with the representative of $j$ in $\{0,\dots,n-1\}$, which does not change the first site $Rkj$ modulo
+$nRk$. Carry $W$ to the stage algebra by the star isomorphism of \dref{stage-algebra-equivalence}. The arc, the norm and the projection at $\zeta_c$ are carried along by
+\mref{stage-algebra.mem}, \mref{stage-algebra.norm} and \mref{puncture-projection.projection}. One element serves the whole list.
