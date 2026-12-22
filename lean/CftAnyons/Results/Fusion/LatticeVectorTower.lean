@@ -38,7 +38,15 @@ import CftAnyons.Results.Fusion.SpinTowerRepad
 import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StandardDuals
 
-/-! # The lattice tower of a finite spin tower -/
+/-!
+# The lattice tower of a finite spin tower
+
+This assembles L41 §§3 and 4. A finite spin tower of a net and a lattice schedule give one stage
+tower of neutral rings with embeddings of the stage algebras, local observables that represent the
+net, and local Hamiltonians whose heat, real times and rotations converge to those of the net. The
+second theorem shows that every net with a finite spin tower meets the other hypotheses in every
+unitary fusion category.
+-/
 
 @[expose] public section
 
@@ -84,22 +92,20 @@ theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
       (∀ k, IsSiteHamiltonian D.obj.1 D'.obj.1 (two_pos.trans_le (W.two_le_R k)) (W.two_le k)
         (Nat.mul_assoc _ _ _) (W.copies k) (T.K k) (h k)) ∧
       (∀ k, ∃ (h2 : 2 * W.m k + (T.n k * (W.R k * W.m k) - 2 * W.m k) = T.n k * (W.R k * W.m k))
-        (x : Fin (T.n k * W.R k) → StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))), h k = ∑ j,
-        x j ∧
-        ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc D.obj.1 D'.obj.1 h2 ((j.val * W.m k : ℕ) : ZMod
-        _)) ∧
+        (x : Fin (T.n k * W.R k) → StageAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))),
+        h k = ∑ j, x j ∧ ∀ j, IsSelfAdjoint (x j) ∧
+          x j ∈ stageArc D.obj.1 D'.obj.1 h2 ((j.val * W.m k : ℕ) : ZMod _)) ∧
       (∀ k (p : Puncture C), Commute
         (ringOp p.dual (ringRotation p.obj.obj D.obj.1 D'.obj.1
-        (T.n k * (W.R k * W.m k))).toLinearMap ^
-          (W.R k * W.m k))
-        (block ((stageEquiv D.obj.1 _ (h k) : naturalFamilyAlgebra C D.obj.1
-        (T.n k * (W.R k * W.m k))) :
-          PunctureSum C D.obj.1 _ →L[ℂ] _) p p)) ∧
+          (T.n k * (W.R k * W.m k))).toLinearMap ^ (W.R k * W.m k))
+        (block ((stageEquiv D.obj.1 _ (h k) :
+          naturalFamilyAlgebra C D.obj.1 (T.n k * (W.R k * W.m k))) :
+            PunctureSum C D.obj.1 _ →L[ℂ] _) p p)) ∧
       (∀ k, let U : NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _ :=
           ringOp Puncture.unit.dual (ringRotation Puncture.unit.obj.obj D.obj.1 D'.obj.1
             (T.n k * (W.R k * W.m k))).toLinearMap ^ (W.R k * W.m k)
-        U ∈ unitary (NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _)
-            ∧
+        U ∈ unitary
+            (NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] NeutralRing C D.obj.1 _) ∧
           U ∘L S.Λ k = S.Λ k ∘L (Rot (1 / T.n k) : H →L[ℂ] H)) ∧
       (∀ t : ℝ, 0 < t → Tendsto (fun k ↦ extendedTraceNorm
         (NormedSpace.exp ((-t : ℂ) • stageProjection D.obj.1 _ (h k)) -
@@ -132,33 +138,29 @@ theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
     rw [Nat.mul_assoc] at this
     omega
   choose h hh hs hx using fun k ↦ exists_isSiteHamiltonian D.obj.1 D'.obj.1 (hR0 k) (W.two_le k)
-      (h3 k) (W.m_pos k)
-    (Nat.mul_assoc (T.n k) (W.R k) (W.m k)) (hM k) (W.isUnitCopies k) (K := T.K k)
+    (h3 k) (W.m_pos k) (Nat.mul_assoc (T.n k) (W.R k) (W.m k)) (hM k) (W.isUnitCopies k) (K := T.K k)
     (.of_nonneg (T.K_nonneg k))
   obtain ⟨δ, hδ0, hδ, hδ1⟩ := exists_siteShift D.obj.1 D'.obj.1 T hn hR0 W.two_le_R
-      (fun k ↦ W.two_le k) W.card_le
-    W.energy_lt W.isUnitCopies h hs hh
+    (fun k ↦ W.two_le k) W.card_le W.energy_lt W.isUnitCopies h hs hh
   have heat {η : ℕ → ℝ} (hη : Tendsto η atTop (𝓝 0)) {t : ℝ} (ht : 0 < t) :=
-      (tendsto_siteHeat D.obj.1 D'.obj.1 T
-    hX hn hR0 W.two_le_R (fun k ↦ W.two_le k) W.card_le W.energy_lt W.logBound W.m_le
-        W.isUnitCopies h hh hη ht)
+    tendsto_siteHeat D.obj.1 D'.obj.1 T hX hn hR0 W.two_le_R (fun k ↦ W.two_le k) W.card_le
+      W.energy_lt W.logBound W.m_le W.isUnitCopies h hh hη ht
   refine ⟨S, α, hα, hV, L, h, δ, hΛ, hVC, fun k ↦ stageProjection_surjective _ _, hL,
     represents_latticeArc _ _ T W.isUnitCopies S α hα hV hΛ L hL, hs, hh, fun k ↦ ⟨hM k, hx k⟩,
     fun k p ↦ (hh k).period (T.isBinShift k) (T.shift_comp_K k) p, fun k ↦ ?_, fun t ht ↦ ?_,
-        fun T₀ ε hε ↦ ?_,
-    hδ0, hδ, fun k t ht ↦ norm_exp_le_of_shift _ (hδ1 k t ht), hδ1, fun k t ht ↦ ?_, fun t ht ↦ ?_⟩
+    fun T₀ ε hε ↦ ?_, hδ0, hδ, fun k t ht ↦ norm_exp_le_of_shift _ (hδ1 k t ht), hδ1,
+    fun k t ht ↦ ?_, fun t ht ↦ ?_⟩
   · rw [hΛ k]
     exact siteRotation_comp_siteCode D.obj.1 D'.obj.1 T (hR0 k) (W.isUnitCopies k)
   · refine (heat (η := fun _ ↦ 0) tendsto_const_nhds ht).congr fun k ↦ ?_
     rw [hΛ k, Complex.ofReal_zero, zero_smul, add_zero]
   · filter_upwards [tendsto_siteEvolution D.obj.1 D'.obj.1 T hn hR0 W.two_le_R (fun k ↦ W.two_le k)
-      W.card_le
-      W.energy_lt W.isUnitCopies h hh T₀ hε] with k hk t ht
+      W.card_le W.energy_lt W.isUnitCopies h hh T₀ hε] with k hk t ht
     rw [hΛ k]
     exact hk t ht
   · intro G
     refine exp_heat_facts ?_ ((map_exp_shift (stageProjection D.obj.1 _) (h k) (δ k) t).trans
-        (hδ1 k t ht))
+      (hδ1 k t ht))
     have h1 : IsSelfAdjoint (stageProjection D.obj.1 _ (h k)) := (hs k).map _
     have h2 := h1.add (IsSelfAdjoint.smul (R := ℂ) (Complex.conj_ofReal (δ k))
       (IsSelfAdjoint.one (NeutralRing C D.obj.1 (T.n k * (W.R k * W.m k)) →L[ℂ] _)))
@@ -170,21 +172,20 @@ theorem exists_latticeVectorTower (D D' : (Center.isUnitary C).FullSubcategory)
 be met, in every unitary fusion category. `module: lattice-vector-tower.data` -/
 theorem exists_latticeVectorTower_data (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
-    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum
-    Rot X)
-    (T₀ : FiniteSpinTower A Rot X) :
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    (hdyn : NetDynamics A.vacuum Rot X) (T₀ : FiniteSpinTower A Rot X) :
     ∃ (D D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing D.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P) (_ : letI := P; IsCentralPairing D D')
       (i : 𝟙_ (Center C) ⟶ D.obj) (_ : IsCentralVacancy i) (T : FiniteSpinTower A Rot X),
-      2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤)
-          ∧
+      2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧
+      (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
       Nonempty (LatticeSchedule D.obj.1 T.n T.d T.c) := by
   obtain ⟨u, -⟩ := UnitSite.exists_power_eq_one (C := C)
   obtain ⟨E', P, hP⟩ := hasStandardDuals (C := C) u.obj.1
   let _ := P
   let _ := hP
   obtain ⟨e', he', -, Q, hQ1, hQ2⟩ := HalfBraiding.exists_dual (E := u.obj.1) (E' := E') u.obj.2
-      u.isUnitary
+    u.isUnitary
   obtain ⟨T, hn, hc⟩ := T₀.exists_ready
   have hn' (k : ℕ) : 2 ≤ T.n k := by
     induction k with

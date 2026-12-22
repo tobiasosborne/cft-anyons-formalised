@@ -33,7 +33,7 @@ namespace CftAnyons
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- The projections of a finite spin tower increase. -/
-private theorem FiniteSpinTower.P_comp_P_of_le {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+theorem FiniteSpinTower.P_comp_P_of_le {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
     {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) {k l : ℕ} (h : k ≤ l) :
     T.P l ∘L T.P k = T.P k := by
   induction l, h using Nat.le_induction with
