@@ -703,7 +703,10 @@ import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
+import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.MovingVacuum
+import CftAnyons.Results.Nets.MovingVacuum.Continuity
+import CftAnyons.Results.Nets.MovingVacuum.Gates
 import CftAnyons.Results.Nets.MovingVacuum.Moves
 import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.NormalRepresentation
