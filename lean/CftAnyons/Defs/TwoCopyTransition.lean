@@ -14,8 +14,8 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 # Two-copy transitions of a net on the circle
 
 A two-copy transition is a unitary from the space of a net to two copies of it, which takes the
-algebra on the left of a point to the first copy and the algebra on the right to the second. The two
-hypotheses on a net from which one is built are the spatial split and tensor commutation at an arc.
+algebra on the left of a point to the first copy and the algebra on the right to the second. It
+is built from the spatial split of the net.
 -/
 
 @[expose] public section
@@ -37,13 +37,6 @@ def HasSpatialSplit (A : CircleNet H) : Prop :=
     Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))) →
     ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, ∀ a ∈ A.algebras I₁, ∀ b ∈ A.algebras I₂,
       W.conjStarAlgEquiv (a * b) = HilbertTensor.map a b
-
-/-- Tomita's commutation theorem for two copies of the algebra of the arc complementary to `J`: the
-commutant of the tensor product is the tensor product of the commutants.
-`db: circle-net-tomita-at-middle` -/
-def HasTomitaAt (A : CircleNet H) (J : ProperArc) : Prop :=
-  (vonNeumannTensor (A.algebras J.compl) (A.algebras J.compl)).commutant =
-    vonNeumannTensor (A.algebras J.compl).commutant (A.algebras J.compl).commutant
 
 /-- A two-copy transition at centre `x` and radius `r`, in turns. Its shoulders have outer distance
 `1 / 8` from the centre. `db: circle-net-two-copy-transition` -/
@@ -80,11 +73,6 @@ private theorem conj_mul_eq_map (W : ℂ ≃ₗᵢ[ℂ] ℂ ⊗̂ ℂ) (a b : �
 /-- The trivial net is spatially split. `db: circle-net-spatial-split` -/
 theorem trivialCircleNet_hasSpatialSplit : trivialCircleNet.HasSpatialSplit :=
   fun _ _ _ ↦ ⟨HilbertTensor.lid.symm, fun a _ b _ ↦ conj_mul_eq_map _ a b⟩
-
-/-- The trivial net has tensor commutation at every arc. `db: circle-net-tomita-at-middle` -/
-theorem trivialCircleNet_hasTomitaAt (J : ProperArc) : trivialCircleNet.HasTomitaAt J :=
-  SetLike.ext fun T ↦ iff_of_true (mem_vonNeumannAlgebra_complex_tensor _ T)
-    (mem_vonNeumannAlgebra_complex_tensor _ T)
 
 /-- Every unitary is a two-copy transition of the trivial net, at every centre and radius.
 `db: circle-net-two-copy-transition` -/
