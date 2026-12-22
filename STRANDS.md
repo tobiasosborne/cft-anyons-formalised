@@ -390,6 +390,12 @@ review. On paper only so far: the bounds on the gaps and that J_k(x) intertwines
 along the whole tower. That a given net has a finite spin tower is an input there. Claude is at 97 per cent of the week, so no new tranche
 starts; clock and nets go on until 99 per cent.
 
+11:32: `lattice-vacuum-limit` with `vacuum-scaling-limit` and `stage-rotation` is verified (7a4d11b). For every unit site there is a
+dual such that every net with dynamics, rotation covariance, Haag duality, inner continuity **and a finite spin tower** is lattice
+realised. The trivial net is the only net known in the library to satisfy the hypotheses. `reference-vacuum-copy` (99f5473),
+`tensor-slot-extension` and `transition-gate-rules` (88d14cd) are verified. Claude is at 98 per cent of the week: one worker each for clock
+and nets, stop at 99. After the reset at 17:00 both go on, up to 3 points over the new pace.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
