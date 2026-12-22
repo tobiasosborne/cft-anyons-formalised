@@ -2,18 +2,21 @@ id = "circle-fragmentation"
 title = "Every circle diffeomorphism is reached from the identity by moves in short arcs that keep short arcs short"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "0583e0e63c770774e676c9dfe7277e56e357679769155163f8b72321e7e85d58"
 rows = ["L38"]
 source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.CircleFragmentation"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''The geometry behind formula (3) of L38 §3: linear interpolation of the lift, small increments, a periodic partition of
 unity. The source writes g = g_m⋯g_1. Here the partial products s_k = g_k⋯g_1 are the data, s_0 = 1 and s_m = g, because
 the consumer (extension of a representation from short arcs to all proper arcs) needs both the supports of the moves
 s_{k+1}s_k⁻¹ and the images s_k(I) of short arcs. The bound δ on the arcs depends on g and ε only. `shrink` is the source's
-"take a diffeomorphism carrying its closure into a chart"; it is a case of circle-dilations. No literature truth.'''
+"take a diffeomorphism carrying its closure into a chart"; it is a case of circle-dilations. No literature truth.
+The proof departs from the source: the interpolation parameter is a periodic function rising from 0 to 1 in small local steps,
+so no inverse lift is estimated. Hence one review (review-1.md) instead of a waiver.'''
 
 [[input]]
 kind = "module"
@@ -49,6 +52,10 @@ type = '''(I : ProperArc) :
 
 [[input]]
 kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
 ref = "circle-diffeo-group"
 
 [[input]]
@@ -81,5 +88,5 @@ name = "shrink"
 type = '''(K : ProperArc) {ε : ℝ} (hε : 0 < ε) :
     ∃ (g : circleDiffeoGroup) (a b : ℝ) (hab : a < b) (hb : b < a + 1), b - a < ε ∧
       K.map g.val = ProperArc.ofTurnIoo a b hab hb'''
-statement = '''Let $K$ be a proper arc and $\varepsilon>0$. There is $g\in\CircDiff$ \dref{circle-diffeo-group} such that $gK$ \dref{proper-arc-image} is an arc $\TurnArc{a}{b}$ \dref{turn-arc} with $b-a<\varepsilon$.'''
+statement = '''Let $K$ be a proper arc \dref{proper-circle-arc} and $\varepsilon>0$. There is $g\in\CircDiff$ \dref{circle-diffeo-group} such that $gK$ \dref{proper-arc-image} is an arc $\TurnArc{a}{b}$ \dref{turn-arc} with $b-a<\varepsilon$.'''
 lean = "CftAnyons.exists_circleDiffeo_shrink"
