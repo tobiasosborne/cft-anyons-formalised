@@ -20,6 +20,7 @@ import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
 import CftAnyons.Defs.ChiralCylinderNet
+import CftAnyons.Defs.CircleCuts
 import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleNet
 import CftAnyons.Defs.ClockEdges
@@ -98,6 +99,7 @@ import CftAnyons.Defs.NetDynamics
 import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
+import CftAnyons.Defs.PastedRepresentation
 import CftAnyons.Defs.PeriodicBank
 import CftAnyons.Defs.PlaneWave
 import CftAnyons.Defs.PlaneWaveTower
@@ -132,6 +134,7 @@ import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.SymmetricTransition
+import CftAnyons.Defs.TensorPairPlace
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.ThermalDefect
 import CftAnyons.Defs.ThermallyContinuous
@@ -546,7 +549,12 @@ import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
+import CftAnyons.Results.Nets.PastedRepresentation
+import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.ShortArcExtension
+import CftAnyons.Results.Nets.ShortArcExtension.Covariance
+import CftAnyons.Results.Nets.ShortArcExtension.Line
 import CftAnyons.Results.Nets.SingleCellTransport
 import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.AlphabetChart
