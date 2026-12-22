@@ -15,7 +15,7 @@ circle cuts \dref{circle-cuts} with $n$ cuts, $i-1\ne i$ for all $i$, $W_i$ two-
 $x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}, $\pi$ a pasted representation for $x,r,W$
 \dref{pasted-representation}, and $W'_i$ two-copy transitions at centre $x'_i$ and radius $r'_i$, $0<r'_i<1/8$.
 Suppose for all $i$ that $x_i-r_i\le x'_i-r'_i$, $x'_i+r'_i\le x_i+r_i$, $\NextCut{x}{i}+r_i\le x_i+1/8$,
-$\NextCut{x'}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$
+$\NextCut{{x'}}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$
 \dref{next-cut}. Let $g_i=\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate}
 and $G=G_1G_0$, where $G_1$ is the product of the $g_i$ with $i$ odd and $G_0$ that with $i$ even, each in increasing
 order; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a
@@ -41,12 +41,12 @@ of $a\mapsto G\pi_I(a)\adj{G}$.
 \begin{proof}
 All Hilbert spaces are complex, and $H$ is the Hilbert space of the net $A$. Indices of cuts, cells and slots are taken modulo $n$. For cuts $x$ with radii $r$ let
 $y_j=x_j-r_j$ and $z_j=x_j+r_j$, and let $s_j=\NextCut{x}{j}-x_{j+1}$. By \dref{next-cut} $s_j=0$ for $j\ne n-1$ and $s_{n-1}=1$. So $s_j$ does not depend on the cuts, and
-$\NextCut{x}{j}-r_{j+1}=y_{j+1}+s_j$ and $\NextCut{x}{j}+r_{j+1}=z_{j+1}+s_j$ are lifts of the ends of the middle of cut $j+1$ next to the cell $j$. For real $a<b$ let
-$E(a,b)$ be the set of the $\TurnPt{t}$ with $a<t<b$. The middle of cut $j$ is $E(y_j,z_j)$ and the core of cell $j$ is $E(z_j,y_{j+1}+s_j)$ \dref{circle-cuts}.
+$\NextCut{x}{j}-r_{j+1}=y_{j+1}+s_j$ and $\NextCut{x}{j}+r_{j+1}=z_{j+1}+s_j$ are lifts of the ends of the middle of cut $j+1$ next to the cell $j$. By \dref{turn-arc} $\TurnArc{a}{b}$ is
+the set of the $\TurnPt{t}$ with $a<t<b$. The middle of cut $j$ is $\TurnArc{y_j}{z_j}$ and the core of cell $j$ is $\TurnArc{z_j}{y_{j+1}+s_j}$ \dref{circle-cuts}.
 
-\step{1}{1} (a) $E(a+s,b+s)=E(a,b)$ for every integer $s$. (b) Let $a<c<b<a+1$ and let $I$ be a proper arc with $I\subseteq E(a,b)$ and $\TurnPt{c}\notin I$. Then $I\subseteq E(a,c)$ or
-$I\subseteq E(c,b)$.
-\pf (a) $\TurnPt{t+1}=\TurnPt{t}$ \dref{circle-turn-point}. (b) By \dref{circle-turn-point} $t\mapsto\TurnPt{t}$ is injective on $[a,a+1)$ and a homeomorphism from $(a,b)$ onto the open set $E(a,b)$.
+\step{1}{1} (a) $\TurnArc{a+s}{b+s}=\TurnArc{a}{b}$ for every integer $s$. (b) Let $a<c<b<a+1$ and let $I$ be a proper arc with $I\subseteq \TurnArc{a}{b}$ and $\TurnPt{c}\notin I$. Then $I\subseteq \TurnArc{a}{c}$ or
+$I\subseteq \TurnArc{c}{b}$.
+\pf (a) $\TurnPt{t+1}=\TurnPt{t}$ \dref{circle-turn-point}. (b) By \dref{circle-turn-point} $t\mapsto\TurnPt{t}$ is injective on $[a,a+1)$ and a homeomorphism from $(a,b)$ onto the open set $\TurnArc{a}{b}$.
 The preimage of $I$ in $(a,b)$ is connected and does not contain $c$.
 
 \step{1}{2} $\sum_{j<n}(\NextCut{x}{j}-x_j)=1$.
@@ -67,34 +67,34 @@ $W_ie\adj{W_i}=\one\otimes e=W'e\adj{W'}$, then $G$ commutes with $\Place{i}{e}$
 \pf The first claim is \mref{tensor-slot-extension.commute_place}. The others are $\langle2\rangle2$ for $a=e$, since $\PairPlace{i-1}{i}{(e\otimes\one)}=\Place{i-1}{e}$ and $\PairPlace{i-1}{i}{(\one\otimes e)}=\Place{i}{e}$
 \dref{tensor-pair-place}, \dref{tensor-place}.
 
-\step{2}{4} Let $I$ be a proper arc with $I\subseteq E(y_{i-1},y_i+s_{i-1})$ and $a\in A(I)$. Then $G$ commutes with $\Place{i-1}{a}$.
-\pf By $\langle1\rangle1$(a) $I\subseteq E(y_{i-1}-s_{i-1},y_i)$. By (L) $y_{i-1}-s_{i-1}\ge x_i-1/8$ and $y_{i-1}-s_{i-1}\ge x'-1/8$, and $y_i\le x'-r'$ by (N). So $I$ lies in the left shoulders $\TurnArc{x_i-1/8}{x_i-r_i}$ and
+\step{2}{4} Let $I$ be a proper arc with $I\subseteq \TurnArc{y_{i-1}}{y_i+s_{i-1}}$ and $a\in A(I)$. Then $G$ commutes with $\Place{i-1}{a}$.
+\pf By $\langle1\rangle1$(a) $I\subseteq \TurnArc{y_{i-1}-s_{i-1}}{y_i}$. By (L) $y_{i-1}-s_{i-1}\ge x_i-1/8$ and $y_{i-1}-s_{i-1}\ge x'-1/8$, and $y_i\le x'-r'$ by (N). So $I$ lies in the left shoulders $\TurnArc{x_i-1/8}{x_i-r_i}$ and
 $\TurnArc{x'-1/8}{x'-r'}$ \dref{turn-arc}. By isotony \dref{circle-net} and \dref{circle-net-two-copy-transition} both transitions take $a$ to $a\otimes\one$. Use $\langle2\rangle3$.
 
-\step{2}{5} Let $I$ be a proper arc with $I\subseteq E(z_i,z_{i+1}+s_i)$ and $a\in A(I)$. Then $G$ commutes with $\Place{i}{a}$.
+\step{2}{5} Let $I$ be a proper arc with $I\subseteq \TurnArc{z_i}{z_{i+1}+s_i}$ and $a\in A(I)$. Then $G$ commutes with $\Place{i}{a}$.
 \pf By (R) $z_{i+1}+s_i$ is at most $x_i+1/8$ and at most $x'+1/8$, and $z_i\ge x'+r'$ by (N). So $I$ lies in the right shoulders $\TurnArc{x_i+r_i}{x_i+1/8}$ and $\TurnArc{x'+r'}{x'+1/8}$. By isotony and
 \dref{circle-net-two-copy-transition} both transitions take $a$ to $\one\otimes a$. Use $\langle2\rangle3$.
 
-\step{2}{6} Let $I$ be a proper arc with $I\subseteq E(y_i,z_i)$ and $a\in A(I)$. Then $G\pi_I(a)\adj{G}=\PairPlace{i-1}{i}{(W'a\adj{W'})}$.
+\step{2}{6} Let $I$ be a proper arc with $I\subseteq \TurnArc{y_i}{z_i}$ and $a\in A(I)$. Then $G\pi_I(a)\adj{G}=\PairPlace{i-1}{i}{(W'a\adj{W'})}$.
 \pf $\pi_I(a)=\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$ by \dref{pasted-representation}. Use $\langle2\rangle2$ and $G\adj{G}=\one$.
 
 \step{2}{7} The maps $\pi'_I(a)=G\pi_I(a)\adj{G}$ form a locally normal family for $A$ on all proper arcs.
-\pf The maps $\pi_I$ do so by \dref{pasted-representation}. Conjugation with a unitary is a unital $*$-homomorphism, strongly continuous on all operators, and keeps the equations $\pi_I=\pi_J$ on $A(I)$ for $I\subseteq J$
+\pf The maps $\pi_I$ do so by \dref{pasted-representation}. Conjugation with a unitary is a unital $*$-homomorphism, strongly continuous on all operators, and so keeps normality \dref{normal-map} and the equations $\pi_I=\pi_J$ on $A(I)$ for $I\subseteq J$
 \dref{locally-normal-family}, \dref{locally-normal-representation}.
 
 \step{2}{8} $\pi'$ has the values of \dref{pasted-representation} on the middles of the new data.
 
-\step{3}{1} This holds for the middle of the cut $i$, which is $E(x'-r',x'+r')$.
-\pf It lies in $E(y_i,z_i)$ by (N). Use $\langle2\rangle6$.
+\step{3}{1} This holds for the middle of the cut $i$, which is $\TurnArc{x'-r'}{x'+r'}$.
+\pf It lies in $\TurnArc{y_i}{z_i}$ by (N). Use $\langle2\rangle6$.
 
-\step{3}{2} Let $j\ne i$, and let $e\in A(M)$ with $M=E(y_j,z_j)$. Then $G$ commutes with $\Place{j-1}{e}$ and with $\Place{j}{e}$.
-\pf Slot $j-1$: it is not $i-1$. If it is not $i$, use $\langle2\rangle3$. If $j-1=i$, then $j=i+1$ and $M=E(y_{i+1}+s_i,z_{i+1}+s_i)$ by $\langle1\rangle1$(a). Since $z_i<y_{i+1}+s_i$ \dref{circle-cuts}, $\langle2\rangle5$ applies.
-Slot $j$: it is not $i$. If it is not $i-1$, use $\langle2\rangle3$. If $j=i-1$, then $M=E(y_{i-1},z_{i-1})$ and $z_{i-1}<y_i+s_{i-1}$ \dref{circle-cuts}, so $\langle2\rangle4$ applies. For $n=3$ the middles $i-1$ and $i+1$ share the
+\step{3}{2} Let $j\ne i$, and let $e\in A(M)$ with $M=\TurnArc{y_j}{z_j}$. Then $G$ commutes with $\Place{j-1}{e}$ and with $\Place{j}{e}$.
+\pf Slot $j-1$: it is not $i-1$. If it is not $i$, use $\langle2\rangle3$. If $j-1=i$, then $j=i+1$ and $M=\TurnArc{y_{i+1}+s_i}{z_{i+1}+s_i}$ by $\langle1\rangle1$(a). Since $z_i<y_{i+1}+s_i$ \dref{circle-cuts}, $\langle2\rangle5$ applies.
+Slot $j$: it is not $i$. If it is not $i-1$, use $\langle2\rangle3$. If $j=i-1$, then $M=\TurnArc{y_{i-1}}{z_{i-1}}$ and $z_{i-1}<y_i+s_{i-1}$ \dref{circle-cuts}, so $\langle2\rangle4$ applies. For $n=3$ the middles $i-1$ and $i+1$ share the
 slot $i+1=i-2$. It is neither $i-1$ nor $i$, so it is covered by $\langle2\rangle3$ in both cases.
 
 \step{3}{3} This holds for the middles of the cuts $j\ne i$, which are the old ones.
-\pf Let $I\subseteq M=E(y_j,z_j)$ and $a\in A(I)$. Then $\pi_I(a)=\PairPlace{j-1}{j}{(W_ja\adj{W_j})}$, and $W_ja\adj{W_j}\in\VNTensor{A(M)}{A(M)}$ by isotony and \dref{circle-net-two-copy-transition}. By $\langle3\rangle2$ and \dref{tensor-pair-place}
-$G$ commutes with $\PairPlace{j-1}{j}{T}$ for every $T$ in the von Neumann algebra generated by the $e\otimes f$ with $e,f\in A(M)$, which is $\VNTensor{A(M)}{A(M)}$ \dref{von-neumann-tensor-product}. So $\pi'_I(a)=\pi_I(a)$.
+\pf Let $I\subseteq M=\TurnArc{y_j}{z_j}$ and $a\in A(I)$. Then $\pi_I(a)=\PairPlace{j-1}{j}{(W_ja\adj{W_j})}$, and $W_ja\adj{W_j}\in\VNTensor{A(M)}{A(M)}$ by isotony and \dref{circle-net-two-copy-transition}. By $\langle3\rangle2$ and the commutation rule of
+\dref{tensor-pair-place} $G$ commutes with $\PairPlace{j-1}{j}{T}$ for every $T\in\VNTensor{A(M)}{A(M)}$ \dref{von-neumann-tensor-product}. So $\pi'_I(a)=\pi_I(a)$.
 
 \qedstep{3}
 \pf These are all cuts.
@@ -104,16 +104,16 @@ $G$ commutes with $\PairPlace{j-1}{j}{T}$ for every $T$ in the von Neumann algeb
 \step{3}{1} This holds for the cells $j\notin\{i-1,i\}$, whose cores are the old ones.
 \pf The core of cell $j$ depends on the cuts $j$ and $j+1$ only, and neither is $i$. For $I$ in it and $a\in A(I)$, $\pi_I(a)=\Place{j}{a}$, which commutes with $G$ by $\langle2\rangle3$.
 
-\step{3}{2} The new core of cell $i$ is $E(x'+r',y_{i+1}+s_i)$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i}{a}$ for $a\in A(I)$.
+\step{3}{2} The new core of cell $i$ is $\TurnArc{x'+r'}{y_{i+1}+s_i}$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i}{a}$ for $a\in A(I)$.
 \pf The cut $i+1\ne i$ is not changed, which gives the core. We have $x'+r'\le z_i<y_{i+1}+s_i$ by (N) and \dref{circle-cuts}, and $y_{i+1}+s_i<x'+1/8$ by (R). Let $p=\TurnPt{z_i}$ and let $I'\subseteq I$ be a proper arc with
-$p\notin I'$. By $\langle1\rangle1$(b) $I'\subseteq E(z_i,y_{i+1}+s_i)$, or $x'+r'<z_i$ and $I'\subseteq E(x'+r',z_i)$. Let $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i$, so $\pi_{I'}(b)=\Place{i}{b}$, and $G$ commutes with it
+$p\notin I'$. By $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_i}{y_{i+1}+s_i}$, or $x'+r'<z_i$ and $I'\subseteq \TurnArc{x'+r'}{z_i}$. Let $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i$, so $\pi_{I'}(b)=\Place{i}{b}$, and $G$ commutes with it
 by $\langle2\rangle5$. In the second case $y_i\le x'-r'<x'+r'$, so $\langle2\rangle6$ gives $\pi'_{I'}(b)=\PairPlace{i-1}{i}{(W'b\adj{W'})}$. As $z_i<x'+1/8$, $I'$ lies in the right shoulder of $W'$, and this is
 $\PairPlace{i-1}{i}{(\one\otimes b)}=\Place{i}{b}$. So $\pi'_I(b)=\pi'_{I'}(b)=\Place{i}{b}$ in both cases, by $\langle2\rangle7$. The maps $\pi'_I$ and $a\mapsto\Place{i}{a}$ are locally normal representations of $A$ on $\{I\}$, by $\langle2\rangle7$ and
 \dref{tensor-place}. As $A$ is strongly additive, \mref{arc-generation.off_finite} with the finite set $\{p\}$ shows that they agree on $A(I)$.
 
-\step{3}{3} The new core of cell $i-1$ is $E(z_{i-1},x'-r'+s_{i-1})$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i-1}{a}$ for $a\in A(I)$.
+\step{3}{3} The new core of cell $i-1$ is $\TurnArc{z_{i-1}}{x'-r'+s_{i-1}}$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i-1}{a}$ for $a\in A(I)$.
 \pf The cut $i-1\ne i$ is not changed and the cut $i$ becomes $x'$ with radius $r'$, which gives the core. We have $z_{i-1}<y_i+s_{i-1}\le x'-r'+s_{i-1}$ by \dref{circle-cuts} and (N), and $x'+s_{i-1}-1/8\le y_{i-1}<z_{i-1}$ by (L). Let
-$p=\TurnPt{y_i}=\TurnPt{y_i+s_{i-1}}$ and let $I'\subseteq I$ be a proper arc with $p\notin I'$. By $\langle1\rangle1$(b) $I'\subseteq E(z_{i-1},y_i+s_{i-1})$, or $y_i<x'-r'$ and $I'\subseteq E(y_i+s_{i-1},x'-r'+s_{i-1})=E(y_i,x'-r')$. Let
+$p=\TurnPt{y_i}=\TurnPt{y_i+s_{i-1}}$ and let $I'\subseteq I$ be a proper arc with $p\notin I'$. By $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_{i-1}}{y_i+s_{i-1}}$, or $y_i<x'-r'$ and $I'\subseteq \TurnArc{y_i+s_{i-1}}{x'-r'+s_{i-1}}=\TurnArc{y_i}{x'-r'}$. Let
 $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i-1$, so $\pi_{I'}(b)=\Place{i-1}{b}$, and $G$ commutes with it by $\langle2\rangle4$. In the second case $x'-r'<x'+r'\le z_i$, so $\langle2\rangle6$ gives
 $\pi'_{I'}(b)=\PairPlace{i-1}{i}{(W'b\adj{W'})}$. As $y_i>z_{i-1}-s_{i-1}>x'-1/8$, $I'$ lies in the left shoulder of $W'$, and this is $\PairPlace{i-1}{i}{(b\otimes\one)}=\Place{i-1}{b}$. As in $\langle3\rangle2$, compatibility and
 \mref{arc-generation.off_finite} with $\{p\}$ give the claim. Here strong additivity is used for the second and last time.
