@@ -208,6 +208,7 @@ import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WindowOperator
+import CftAnyons.Defs.WindowPlacement
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.AddCircleGridProduct
