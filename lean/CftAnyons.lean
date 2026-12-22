@@ -67,6 +67,7 @@ import CftAnyons.Defs.Dagger.Monoidal
 import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
+import CftAnyons.Defs.DiagonalOperator
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
@@ -91,6 +92,7 @@ import CftAnyons.Defs.FullOutput
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
+import CftAnyons.Defs.GeneratingSite
 import CftAnyons.Defs.GeneratorPower
 import CftAnyons.Defs.GevreyBump
 import CftAnyons.Defs.GevreyCutoff
@@ -162,9 +164,15 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
+import CftAnyons.Defs.SectorClauses
+import CftAnyons.Defs.SectorGate
+import CftAnyons.Defs.SectorHamiltonian
+import CftAnyons.Defs.SectorLetter
+import CftAnyons.Defs.SectorModel
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
 import CftAnyons.Defs.SectorVectorCode
+import CftAnyons.Defs.SectorWord
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.ShortArc
 import CftAnyons.Defs.SiteCode
@@ -198,6 +206,7 @@ import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
+import CftAnyons.Defs.TrialTest
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwistMatching
 import CftAnyons.Defs.TwoCopyTransition
@@ -356,8 +365,8 @@ import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
 import CftAnyons.ForMathlib.NumberFieldRoots
 import CftAnyons.ForMathlib.OperatorAmplification
-import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorExpansion
+import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalFamilySmul
@@ -533,6 +542,7 @@ import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
 import CftAnyons.Results.Fusion.ChargedGateLift
 import CftAnyons.Results.Fusion.ChargedGateLift.Words
+import CftAnyons.Results.Fusion.ChargedLetters
 import CftAnyons.Results.Fusion.ChargedGroupCode
 import CftAnyons.Results.Fusion.ChargedPairStep
 import CftAnyons.Results.Fusion.ChargedPairStep.Words
@@ -807,6 +817,7 @@ import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
+import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDuality
 import CftAnyons.Results.Nets.MajoranaDuality.Contraction
 import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit

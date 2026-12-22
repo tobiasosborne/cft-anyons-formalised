@@ -3,7 +3,7 @@ title = "The ring Hamiltonian with charged letters: self-adjoint terms, unused c
 kind = "lemma"
 strand = "carrier"
 status = "accepted"
-accepted_sha256 = "cdda6e59d2abe603e9597afdcf64671ae7a59e0b9edd49caefff4abab89ba9ce"
+accepted_sha256 = "d1c703642778bad80fbdbbda8f97967b03e1d2cc1a6e878448ca7f11e086c4b1"
 rows = ["L68"]
 source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
 source_commit = "9e443a7"
@@ -46,6 +46,15 @@ type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing 
   {m n m' n' M : ℕ} [NeZero M] (h : m + n = M) (h' : m' + n' = M) (i j : ℤ) (S : tensorPow Y m ⟶ tensorPow Y m)
   (T : tensorPow Y m' ⟶ tensorPow Y m'), Disjoint (cyclicArc M m i) (cyclicArc M m' j) →
   Commute (arcOp z Y Y' h i S) (arcOp z Y Y' h' j T)'''
+
+[[input]]
+kind = "module"
+name = "plain"
+ref = "ring-locality.plain"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {l m n p M : ℕ} (h : m + n = M)
+  (h' : l + (m + p) = M) (T : tensorPow Y m ⟶ tensorPow Y m), arcOp z Y Y' h l T = Linear.rightComp ℂ z.1
+    ((tensorPowIso Y h').inv ≫ tensorPow Y l ◁ ((tensorPowIso Y rfl).inv ≫ T ▷ tensorPow Y p ≫
+      (tensorPowIso Y rfl).hom) ≫ (tensorPowIso Y h').hom)'''
 
 [[input]]
 kind = "module"
