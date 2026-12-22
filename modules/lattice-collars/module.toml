@@ -2,12 +2,14 @@ id = "lattice-collars"
 title = "Later stages stay in a slightly larger arc"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "503ee28222da1478908c37f630136c838faa2992bf272a123864b764ead2fab3"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.LatticeCollars"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-lattice-vector-tower.md @ bf27d04"
 reviewer = ""
 notes = '''L41 §4, eventual angular locality, for any depth and width of the circuits, with the collar in whole groups. If a run of K groups from p has the collar d, then (p - d)/n and (p + K + d)/n do not change under the step, which replaces the sum of collars.'''
 
@@ -30,16 +32,6 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {r l M : ℕ} [NeZero M]
     (h : r + l = M) (j : ZMod M) (hr : 0 < r) (hrM : r < M) {I : ProperArc}
     (hI : I ≤ cellArc M r j hr hrM) : latticeArc Y Y' M I ≤ stageArc Y Y' h j'''
-
-[[input]]
-kind = "module"
-name = "mono"
-ref = "stage-algebra.mono"
-type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-    [DaggerCategory C] [IsUnitaryFusionCategory C]
-    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
-    (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M) (hm : m' < M)
-    (hij : cyclicArc M m i ⊆ cyclicArc M m' j) : stageArc Y Y' h i ≤ stageArc Y Y' h' j'''
 
 [[input]]
 kind = "definition"
@@ -86,5 +78,5 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [Monoidal
     {I J : ProperArc} (hIJ : I.CompactlyInside J) :
     ∃ k₀, ∀ k ≥ k₀, ∀ x : ∀ l, StageAlgebra C Y (n l * s l), x k ∈ latticeArc Y Y' (n k * s k) I →
       (∀ l ≥ k, x (l + 1) = α l (x l)) → ∀ l ≥ k, x l ∈ latticeArc Y Y' (n l * s l) J'''
-statement = '''Let $n_{k+1}=2n_k$, $s_k>0$, and $d=\mathrm{depth}\cdot(\mathrm{width}-1)$. Let $\alpha_k\colon\StAlg{n_ks_k}\to\StAlg{n_{k+1}s_{k+1}}$ be star homomorphisms that carry the arc subalgebra of the $K>0$ groups from group $j$ into that of the $2K+2d$ groups from group $2j-d$ of the next stage, whenever these are fewer than $n_{k+1}$ groups. If $I$ lies compactly inside $J$ (\dref{compactly-inside}), there is a stage $k_0$ such that for $k\ge k_0$ and $x_k\in\LatArc{n_ks_k}{I}$ all later images $x_{l+1}=\alpha_l(x_l)$ satisfy $x_l\in\LatArc{n_ls_l}{J}$ for $l\ge k$.'''
+statement = '''Let $Y$ have a standard solution, $n_{k+1}=2n_k$, $n_k,s_k>0$, and $d=\mathrm{depth}\cdot(\mathrm{width}-1)$, where $\mathrm{width}-1$ is read as $0$ for $\mathrm{width}=0$. Let $\alpha_k\colon\StAlg{n_ks_k}\to\StAlg{n_{k+1}s_{k+1}}$ be star homomorphisms that carry the arc subalgebra of the $K>0$ groups from group $j$ into that of the $2K+2d$ groups from group $2j-d$ of the next stage, whenever these are fewer than $n_{k+1}$ groups. If $I$ lies compactly inside $J$ (\dref{compactly-inside}), there is a stage $k_0$ such that for $k\ge k_0$ and $x_k\in\LatArc{n_ks_k}{I}$ all later images $x_{l+1}=\alpha_l(x_l)$ satisfy $x_l\in\LatArc{n_ls_l}{J}$ for $l\ge k$.'''
 lean = "CategoryTheory.Center.exists_latticeCollar"
