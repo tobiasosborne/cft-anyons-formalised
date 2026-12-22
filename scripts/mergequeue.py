@@ -4,7 +4,7 @@
   scripts/mergequeue.py                 one report; exit code 1 if something needs attention
   scripts/mergequeue.py --watch MIN     check every three minutes, return at the first new alert or after MIN minutes
 """
-import re, shutil, subprocess, sys, time
+import os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,6 +21,14 @@ def minutes(t):
     return (time.time() - float(t or 0)) / 60
 
 
+def ours(pid):
+    """Other projects on this machine have a scripts/land.sh too."""
+    try:
+        return ROOT.name in os.readlink(f"/proc/{pid}/cwd")
+    except OSError:
+        return False
+
+
 def report():
     rows, alerts = [], []
     n = int(run("git", "rev-list", "--count", "origin/main..main") or 0)
@@ -34,7 +42,7 @@ def report():
     jobs = []
     for l in run("ps", "-eo", "pid,etimes,args").splitlines():
         m = re.match(r"\s*(\d+)\s+(\d+)\s+(?:/usr/bin/env )?(?:/bin/)?(?:ba)?sh (?:\S*/)?scripts/(regmerge|merge-lean|land)\.sh(.*)", l)
-        if m:
+        if m and ours(m[1]):
             jobs.append(f"{m[3]}{m[4][:60]} ({int(m[2]) // 60} min)")
             if int(m[2]) / 60 > HELD:
                 alerts.append(f"{m[3]} runs or waits for {int(m[2]) // 60} min:{m[4][:60]}")

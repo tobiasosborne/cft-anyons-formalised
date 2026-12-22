@@ -11,3 +11,105 @@ lean_status = "project"
 uses = ["circle-net", "proper-circle-arc", "bounded-operators"]
 lean_form = '''def CircleNet.IsVacuumIntertwiner (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (S : H →L[ℂ] K) : Prop :=
   ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a'''
+
+[[definition]]
+id = "tensor-place-all"
+term = "tensor product of one operator per slot"
+statement = '''For a Hilbert space $E$, $n\in\NN$ and bounded operators $a_0,\dots,a_{n-1}$ on $E$, $\PlaceAll{a}$ is the product of the operators $\Place{i}{a_i}$, $0\le i<n$ \dref{tensor-place}. It is the bounded operator on $\HTensorPow{E}{n}$ \dref{hilbert-tensor-power} that takes $x_0\otimes\dots\otimes x_{n-1}$ to $a_0x_0\otimes\dots\otimes a_{n-1}x_{n-1}$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, ruling of 2026-12-22, there for unitaries only; stated for bounded operators, so that it is also the product called tens in the draft of word-fibres. File Defs/TensorPlaceAll. operator-tensor-power is the case of a constant family. Rules: value on product vectors, multiplicative, adjoint, unitary for unitaries, strongly continuous for strongly continuous families of unitaries, commutes with what commutes with every factor. The code turns slot i by the rotation back from its own cut. Example: n = 0 gives the identity of ℂ. Shared by the tranches words, law and circuit.'''
+lean = "CftAnyons.HilbertTensorPow.placeAll"
+lean_status = "project"
+uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "tensor-place", "bounded-operators"]
+lean_form = '''def HilbertTensorPow.placeAll [CompleteSpace E] {n : ℕ} (a : Fin n → E →L[ℂ] E) :
+    HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n := ((List.finRange n).map fun i ↦ place i (a i)).prod'''
+
+[[definition]]
+id = "cut-moves"
+term = "moves of all cuts"
+statement = '''Let $n\ge1$ and let $V_i,V'_i\colon H\to\HTensor{H}{H}$ be unitaries for $i\in\{0,\dots,n-1\}$ \dref{hilbert-tensor}. $\CutMoves{V}{V'}$ is the unitary on $\HTensorPow{H}{n}$ \dref{hilbert-tensor-power} that is the product of the gates $\PairPlace{i-1}{i}{\TransGate{V_i}{V'_i}}$ \dref{transition-gate}, \dref{tensor-pair-place}, where $i-1$ is taken modulo $n$. The gates of the even $i$ act first and those of the odd $i$ after them; within each of the two groups the product is in increasing order of $i$ from left to right. If $n=1$ it is the identity.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22, repair R4. File Defs/CutMoves. Gates at neighbouring cuts share a slot and need not commute, so the order of the two groups is part of the definition. For even n the gates of one group act on disjoint pairs of slots (cut-change.round), and their order does not matter. Rule: if i - 1 ≠ i for all i, the value is the product (odd group)(even group) of cut-change.change_all. Shared with the tranche circuit.'''
+lean = "CftAnyons.moveGates"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-power", "transition-gate", "tensor-pair-place", "unitary"]
+lean_form = '''noncomputable def moveGates {n : ℕ} [NeZero n] (V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+    unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
+  (((List.finRange n).filter (fun i ↦ i.val % 2 = 1) ++ (List.finRange n).filter (fun i ↦ i.val % 2 = 0)).map fun i ↦
+      if h : i - 1 ≠ i then Unitary.map (StarMonoidHom.ofClass (placePair (i - 1) i h)) (transitionGate (V i) (V' i)) else 1).prod'''
+
+[[definition]]
+id = "cut-inserts"
+term = "gates of the new cuts of all cells"
+statement = '''Let $n\in\NN$ and let $S_i,V_i\colon H\to\HTensor{H}{H}$ be unitaries for $i\in\{0,\dots,n-1\}$ \dref{hilbert-tensor}. $\CutInserts{S}{V}$ is the unitary on $\HTensorPow{H}{2n}$ \dref{hilbert-tensor-power} that is the product, in increasing order of $i$ from left to right, of the gates $\PairPlace{2i}{2i+1}{\TransGate{S_i}{V_i}}$ \dref{transition-gate}, \dref{tensor-pair-place}, \dref{even-label}, \dref{odd-label}.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22 (there a local copy of a notion of refinement-gates). File Defs/CutMoves. The pairs of slots are disjoint, so the order does not matter. Its value is the product G of refinement-gates.insert_all. In use S_i absorbs a fresh slot and V_i is the transition at the new cut. Shared with the tranche circuit.'''
+lean = "CftAnyons.insertGates"
+lean_status = "project"
+uses = ["hilbert-tensor", "hilbert-tensor-power", "transition-gate", "tensor-pair-place", "even-label", "odd-label", "unitary"]
+lean_form = '''noncomputable def insertGates {n : ℕ} (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+    unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
+  ((List.finRange n).map fun i ↦ Unitary.map (StarMonoidHom.ofClass (placePair (evenLabel i) (oddLabel i)
+    (evenLabel_ne_oddLabel i i))) (transitionGate (S i) (V i))).prod'''
+
+[[definition]]
+id = "circle-rotation"
+term = "rotation group as a function on the circle"
+statement = '''Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations}. For $x\in\Circ$ let $R(x)$ be the unitary $R(t)$ for any real $t$ with class $x$. It is well defined, since $R(t+1)=R(t)$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. File Defs/MovingVacuum. Rules: value at the class of a real number, R(x + y) = R(x)R(y), strong continuity. The parameter is in turns.'''
+lean = "CftAnyons.CircleNet.IsRotationCovariant.onCircle"
+lean_status = "todo"
+uses = ["circle-net", "circle-net-rotations", "circle", "unitary"]
+lean_form = '''noncomputable def CircleNet.IsRotationCovariant.onCircle {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
+    (hR : A.IsRotationCovariant R) : UnitAddCircle → unitary (H →L[ℂ] H) := Periodic.lift (f := R) (c := 1) _'''
+
+[[definition]]
+id = "moving-vacuum-data"
+term = "data of a moving vacuum"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} and $R(x)$, $x\in\RR$, unitaries of $H$. Data of a moving vacuum for $A$ and $R$ are: the property that $R$ is a rotation group of $A$ \dref{circle-net-rotations}; an even number $m\ge1$ and circle cuts $\xi,r\in\RR^m$ \dref{circle-cuts} with $\xi_0=0$; a natural number $q\ge1$ with $1/q\le\NextCut{\xi}{i}-\xi_i<1/16$ \dref{next-cut}, $r_i\le1/32$ and $\varepsilon_0+\rho_0\le r_i$ for all $i$, where $\varepsilon_k$ is \dref{cut-jitter} and $\rho_k$ is \dref{cut-radius} for $q$; two-copy transitions $V_i$ of $A$ at centre $\xi_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}; an isometry $J_*\colon H\to\HTensorPow{H}{m}$ \dref{hilbert-tensor-power} that is a vacuum intertwiner \dref{vacuum-intertwiner} of some pasted representation for $\xi,r,V$ \dref{pasted-representation}; for every $k\in\NN$ and $x\in\Circ$ a unitary $W_{k,x}\colon H\to\HTensor{H}{H}$ that is a two-copy transition of $A$ at centre $t$ and radius $\rho_k$ for every real $t$ with class $x$; and for every $x\in\Circ$ a unitary $S_x\colon H\to\HTensor{H}{H}$ with $S_xa\adj{S_x}=a\otimes\one$ \dref{operator-tensor} for $a\in A(\TurnArc{t-1/8}{t+1/8})$ \dref{turn-arc} and every real $t$ with class $x$. Both families are covariant: $W_{k,x+u}R(u)=(R(u)\otimes R(u))W_{k,x}$ and $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ for all $k$, $x$ and real $u$.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22, with R4, R5, R8 and R9 of the proposal. File Defs/MovingVacuum. A structure and not a list of hypotheses, since every later statement uses all of it. The pasted representation is not a field: only its existence is used, and pasted-representation.unique gives the rest. The bounds on the gaps force m ≥ 17 and q ≥ 17. The bound 1/32 on r_i keeps the neighbouring middles in the shoulders of length 1/8 after the first moves. Existence for a net: moving-vacuum-data-exists. Example: the trivial net with m = q = 18. No non-trivial net is checked.'''
+lean = "CftAnyons.MovingVacuumData"
+lean_status = "todo"
+uses = ["circle-net", "circle-net-rotations", "circle-cuts", "next-cut", "cut-jitter", "cut-radius", "circle-net-two-copy-transition", "pasted-representation", "vacuum-intertwiner", "hilbert-tensor", "hilbert-tensor-power", "operator-tensor", "turn-arc", "circle", "isometry"]
+lean_form = '''structure MovingVacuumData (A : CircleNet H) (R : ℝ → unitary (H →L[ℂ] H)) where
+  rotation : A.IsRotationCovariant R
+  m : ℕ
+  [neZero : NeZero m]
+  even : Even m
+  ξ : Fin m → ℝ
+  r : Fin m → ℝ
+  ξ_zero : ξ 0 = 0
+  isCircleCuts : IsCircleCuts ξ r
+  q : ℕ
+  q_pos : 0 < q
+  le_gap : ∀ i, 1 / q ≤ nextCut ξ i - ξ i
+  gap_lt : ∀ i, nextCut ξ i - ξ i < 1 / 16
+  r_le : ∀ i, r i ≤ 1 / 32
+  jitter_add_radius_le : ∀ i, cutJitter q 0 + cutRadius q 0 ≤ r i
+  V : Fin m → H ≃ₗᵢ[ℂ] H ⊗̂ H
+  isTransition_V : ∀ i, A.IsTwoCopyTransition (ξ i) (r i) (isCircleCuts.pos i) (isCircleCuts.small i) (V i)
+  J : H →ₗᵢ[ℂ] HilbertTensorPow H m
+  isVacuumIntertwiner_J : ∃ π, A.IsPasted ξ r V π ∧ A.IsVacuumIntertwiner π J.toContinuousLinearMap
+  W : ℕ → UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H)
+  isTransition_W : ∀ k (x : ℝ) (h₀ : 0 < cutRadius q k) (h₁ : cutRadius q k < 1 / 8),
+    A.IsTwoCopyTransition x (cutRadius q k) h₀ h₁ (W k x)
+  covariant_W : ∀ k x (u : ℝ) η, W k (x + u) ((R u : H →L[ℂ] H) η) =
+    HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (W k x η)
+  S : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H)
+  absorb : ∀ x : ℝ, ∀ a ∈ A.algebras (.ofTurnIoo (x - 1 / 8) (x + 1 / 8) (by linarith) (by linarith)),
+    (S x).conjStarAlgEquiv a = HilbertTensor.map a 1
+  covariant_S : ∀ x (u : ℝ) η, S (x + u) ((R u : H →L[ℂ] H) η) =
+    HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x η)'''
+
+[[definition]]
+id = "moving-vacuum"
+term = "moving vacuum"
+statement = '''Let $m,\xi,r,q,V,J_*,W,S$ be data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data}, $\Omega$ the vacuum of $A$, and $N_k$ the number of cuts \dref{cut-count} for $m$. The isometries $\MovVac{k}{x}\colon H\to\HTensorPow{H}{N_k}$, $x\colon\{0,\dots,N_k-1\}\to\Circ$, are defined by recursion. $\MovVac{0}{x}=\OpPow{R(x_0)}{m}\,\CutMoves{V}{V'}\,J_*\,R(-x_0)$ with $V'_i=W_{0,x_i-x_0}$ \dref{operator-tensor-power}, \dref{cut-moves}, \dref{circle-rotation}. For a configuration $z$ of stage $k+1$ let $x_i=z_{2i}$ and $y_i=z_{2i+1}$ \dref{even-label}, \dref{odd-label}. Then $\MovVac{k+1}{z}=\CutInserts{S'}{V'}\,\SlotFill{e}{\Omega}\,\CutMoves{W'}{W''}\,\MovVac{k}{x}$ with $e(i)=2i$ \dref{tensor-slot-filling}, $S'_i=S_{y_i}$, $V'_i=W_{k+1,y_i}$, $W'_i=W_{k,x_i}$ and $W''_i=W_{k+1,x_i}$ \dref{cut-inserts}.'''
+notes = '''Design modules/cyclic-vector-code-exists/definitions.md, advisor's ruling of 2026-12-22. Not the argument of L39. File Defs/MovingVacuum. It is defined and an isometry for every configuration, before any grid or law; the cut law only weights it. That it intertwines the vacuum with the pasted representation at x is claimed only where the cut law does not vanish (module moving-vacuum). The value depends on the history of the cuts, since passes over all cuts do not compose (cut-change).'''
+lean = "CftAnyons.MovingVacuumData.movingVacuum"
+lean_status = "todo"
+uses = ["moving-vacuum-data", "cut-count", "cut-moves", "cut-inserts", "operator-tensor-power", "circle-rotation", "tensor-slot-filling", "even-label", "odd-label", "hilbert-tensor-power", "isometry"]
+lean_form = '''noncomputable def MovingVacuumData.movingVacuum (D : MovingVacuumData A R) :
+    ∀ k, (Fin (cutCount D.m k) → UnitAddCircle) → (H →ₗᵢ[ℂ] HilbertTensorPow H (cutCount D.m k))
+  | 0, x => HilbertTensorPow.map D.m (D.rotation.onCircle (x 0)) ∘ moveGates D.V (fun i ↦ D.W 0 (x i - x 0)) ∘ D.J ∘ D.rotation.onCircle (-x 0)
+  | k + 1, z => insertGates (fun i ↦ D.S (z (oddLabel i))) (fun i ↦ D.W (k + 1) (z (oddLabel i))) ∘
+      fillSlots evenLabel A.vacuum A.vacuum_norm ∘
+      moveGates (fun i ↦ D.W k (z (evenLabel i))) (fun i ↦ D.W (k + 1) (z (evenLabel i))) ∘ movingVacuum k (z ∘ evenLabel)
+-- composition of linear isometries, each unitary through Unitary.linearIsometryEquiv'''
