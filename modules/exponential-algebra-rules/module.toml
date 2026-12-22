@@ -1,0 +1,126 @@
+id = "exponential-algebra-rules"
+title = "The exponential algebra of a projection is a type I factor, with duality and additivity"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.ExponentialAlgebraRules"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). `factor` is the exponential law H = H_P ⊗ H_{1-P} for one projection, with both algebras. The other outputs are what the net needs.'''
+
+[[input]]
+kind = "definition"
+ref = "exponential-map"
+
+[[input]]
+kind = "definition"
+ref = "exponential-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-tmul"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "factor"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K} (hP : IsStarProjection P) :
+    ∃ U : (Submodule.span ℂ (e '' {f | P f = f})).topologicalClosure ⊗̂
+        (Submodule.span ℂ (e '' {f | P f = 0})).topologicalClosure ≃ₗᵢ[ℂ] H,
+      (∀ (x : (Submodule.span ℂ (e '' {f | P f = f})).topologicalClosure)
+          (y : (Submodule.span ℂ (e '' {f | P f = 0})).topologicalClosure) (f g : K), P f = f → P g = 0 → (x : H) = e f → (y : H) = e g →
+        U (HilbertTensor.tmul x y) = e (f + g)) ∧
+      (expAlgebra e P : Set (H →L[ℂ] H)) =
+        range (fun a ↦ U.conjStarAlgEquiv (HilbertTensor.map a 1)) ∧
+      (expAlgebra e (1 - P) : Set (H →L[ℂ] H)) =
+        range (fun b ↦ U.conjStarAlgEquiv (HilbertTensor.map 1 b))'''
+statement = '''Let $e\colon K\to H$ be an exponential map between Hilbert spaces and $P$ a projection on $K$. Let $H_1$ and $H_0$ be the closed spans of the $e(f)$ with $Pf=f$ and with $Pf=0$. There is a unitary $U\colon\HTensor{H_1}{H_0}\to H$ with $U(e(f)\otimes e(g))=e(f+g)$ whenever $Pf=f$ and $Pg=0$, $\ExpAlg{e}{P}=\{U(a\otimes\one)\adj{U}:a\in\BH{H_1}\}$ and $\ExpAlg{e}{\one-P}=\{U(\one\otimes b)\adj{U}:b\in\BH{H_0}\}$.'''
+lean = "CftAnyons.IsExponential.exists_factor"
+
+[[output]]
+name = "commutant"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) : (expAlgebra e P).commutant = expAlgebra e (1 - P)'''
+statement = '''For an exponential map $e$ and a projection $P$, $\cmt{\ExpAlg{e}{P}}=\ExpAlg{e}{\one-P}$.'''
+lean = "CftAnyons.IsExponential.commutant_expAlgebra"
+
+[[output]]
+name = "mono"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P Q : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (h : Q * P = P) :
+    expAlgebra e P ≤ expAlgebra e Q'''
+statement = '''For an exponential map $e$ and projections $P,Q$ with $QP=P$, $\ExpAlg{e}{P}\subseteq\ExpAlg{e}{Q}$.'''
+lean = "CftAnyons.IsExponential.expAlgebra_mono"
+
+[[output]]
+name = "add"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P Q : K →L[ℂ] K}
+    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (hPQ : P * Q = 0) :
+    (expAlgebra e (P + Q) : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      ((expAlgebra e P : Set (H →L[ℂ] H)) ∪ expAlgebra e Q))'''
+statement = '''For an exponential map $e$ and projections $P,Q$ with $PQ=0$, $\ExpAlg{e}{P+Q}$ is the bicommutant of $\ExpAlg{e}{P}\cup\ExpAlg{e}{Q}$.'''
+lean = "CftAnyons.IsExponential.expAlgebra_add"
+
+[[output]]
+name = "centre"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) :
+    Set.centralizer ((expAlgebra e P : Set (H →L[ℂ] H)) ∪ expAlgebra e (1 - P)) =
+      range fun z : ℂ ↦ z • (1 : H →L[ℂ] H)'''
+statement = '''For an exponential map $e$ and a projection $P$, the commutant of $\ExpAlg{e}{P}\cup\ExpAlg{e}{\one-P}$ is $\CC\one$.'''
+lean = "CftAnyons.IsExponential.centralizer_union"
+
+[[output]]
+name = "conj"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (P : K →L[ℂ] K)
+    (u : unitary (K →L[ℂ] K)) (V : unitary (H →L[ℂ] H))
+    (hV : ∀ f, (V : H →L[ℂ] H) (e f) = e ((u : K →L[ℂ] K) f)) :
+    (fun T : H →L[ℂ] H ↦ (V : H →L[ℂ] H) * T * star (V : H →L[ℂ] H)) ''
+      (expAlgebra e P : Set (H →L[ℂ] H)) =
+      expAlgebra e ((u : K →L[ℂ] K) * P * star (u : K →L[ℂ] K))'''
+statement = '''Let $e\colon K\to H$ be any map between Hilbert spaces, $P\in\BH{K}$, and $u$ and $V$ unitaries on $K$ and $H$ with $Ve(f)=e(uf)$ for every $f\in K$. Then $V\ExpAlg{e}{P}\adj{V}=\ExpAlg{e}{uP\adj{u}}$.'''
+lean = "CftAnyons.image_expAlgebra"
+
+[[output]]
+name = "noncommutative"
+type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
+    (he : IsExponential e) {P : K →L[ℂ] K}
+    (hP : IsStarProjection P) (h0 : P ≠ 0) :
+    ∃ a ∈ expAlgebra e P, ∃ b ∈ expAlgebra e P, ¬ Commute a b'''
+statement = '''For an exponential map $e$ and a projection $P\ne0$ there are $a,b\in\ExpAlg{e}{P}$ with $ab\ne ba$.'''
+lean = "CftAnyons.IsExponential.exists_not_commute"

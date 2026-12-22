@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.FiniteSpinTower
+import CftAnyons.ForMathlib.DiagonalBounds
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthonormalDiagonalAlgebra
@@ -24,6 +25,9 @@ as the word of zeros and `e₁` as the plane wave `n^{-1/2} ∑ j, e^{-2πij/n} 
 letter. The refinement circuits have no gates and map each encoding exactly to the next one. The
 energy is `0` on the vacuum, `1` on the wave and `(3 + 2n)²` on the orthogonal complement of the
 code.
+
+A second example has non-scalar local algebras: the constant net of the diagonal matrices on `ℂ²`
+with trivial rotations. Its codes are the constant words, refined by doubling every letter.
 -/
 
 @[expose] public section
@@ -657,5 +661,234 @@ theorem exists_finiteSpinTower_nontrivial :
     exact diag_ne_smul_one h
   · rw [stripUnitary_heat, Complex.exp_pi_mul_I]
     exact diag_ne_smul_one h
+
+/-! ### The constant diagonal net and its code of constant words -/
+
+section Diagonal
+
+private theorem coe_centralizer_diag :
+    Set.centralizer {T : Two →L[ℂ] Two | ∃ a b, T = diag a b} = {T | ∃ a b, T = diag a b} := by
+  ext T
+  refine ⟨fun h ↦ ⟨⟪lev 0, T (lev 0)⟫_ℂ, ⟪lev 1, T (lev 1)⟫_ℂ, ?_⟩, ?_⟩
+  · have hc := h (diag 1 0) ⟨1, 0, rfl⟩
+    have hd (v : Two) : diag 1 0 v = ⟪lev 0, v⟫_ℂ • lev 0 := by
+      conv_lhs => rw [← lev.sum_repr' v, Fin.sum_univ_two, map_add, map_smul, map_smul, diag_zero,
+        diag_one, one_smul, zero_smul, smul_zero, add_zero]
+    have h₀ : diag 1 0 (T (lev 0)) = T (diag 1 0 (lev 0)) := DFunLike.congr_fun hc (lev 0)
+    have h₁ : diag 1 0 (T (lev 1)) = T (diag 1 0 (lev 1)) := DFunLike.congr_fun hc (lev 1)
+    rw [hd, diag_zero, one_smul] at h₀
+    rw [hd, diag_one, zero_smul, T.map_zero] at h₁
+    refine two_ext ?_ ?_
+    · rw [diag_zero, h₀]
+    · rw [diag_one]
+      conv_lhs => rw [← lev.sum_repr' (T (lev 1)), Fin.sum_univ_two, h₁, zero_add]
+  · rintro ⟨a, b, rfl⟩ _ ⟨c, d, rfl⟩
+    exact diag_commute _ _ _ _
+
+private noncomputable def diagonals : VonNeumannAlgebra Two where
+  carrier := {T | ∃ a b, T = diag a b}
+  mul_mem' := by
+    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+    exact ⟨_, _, diag_mul _ _ _ _⟩
+  add_mem' := by
+    rintro _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+    exact ⟨a + c, b + d, two_ext
+      (by rw [add_apply, diag_zero, diag_zero, diag_zero, add_smul])
+      (by rw [add_apply, diag_one, diag_one, diag_one, add_smul])⟩
+  algebraMap_mem' z := ⟨z, z, two_ext
+    (by rw [Algebra.algebraMap_eq_smul_one, diag_zero, smul_apply, one_apply_eq_self])
+    (by rw [Algebra.algebraMap_eq_smul_one, diag_one, smul_apply, one_apply_eq_self])⟩
+  star_mem' := by
+    rintro _ ⟨a, b, rfl⟩
+    exact ⟨_, _, star_diag _ _⟩
+  centralizer_centralizer' := by
+    change Set.centralizer (Set.centralizer {T : Two →L[ℂ] Two | ∃ a b, T = diag a b}) = _
+    rw [coe_centralizer_diag, coe_centralizer_diag]
+
+private theorem centralizer_diagonals :
+    Set.centralizer (diagonals : Set (Two →L[ℂ] Two)) = diagonals := coe_centralizer_diag
+
+private noncomputable def diagonalNet : CircleNet Two where
+  algebras := ⟨fun _ ↦ diagonals, fun _ _ _ ↦ le_rfl⟩
+  locality _ := by
+    rintro _ ⟨a, b, rfl⟩ _ ⟨c, d, rfl⟩
+    exact diag_commute _ _ _ _
+  vacuum := lev 0
+  vacuum_norm := lev.norm_eq_one 0
+
+private theorem diagonalNet_covariant : diagonalNet.IsRotationCovariant fun _ ↦ 1 where
+  map_zero := rfl
+  map_add _ _ := (one_mul _).symm
+  map_one := rfl
+  continuous _ := continuous_const
+  vacuum _ := rfl
+  covariant x I := by
+    change _ '' (diagonals : Set (Two →L[ℂ] Two)) = (diagonals : Set (Two →L[ℂ] Two))
+    simp
+
+private theorem diagonalNet_haagDual : diagonalNet.IsHaagDual := fun _ ↦
+  SetLike.coe_injective (by
+    rw [VonNeumannAlgebra.coe_commutant]
+    exact centralizer_diagonals.symm)
+
+variable (n : ℕ) [NeZero n]
+
+private noncomputable def constCode : Two →L[ℂ] SpinWords n 2 :=
+  (lev.toBasis.constr ℂ fun i ↦ word n fun _ ↦ i).toContinuousLinearMap
+
+private theorem constCode_lev (i : Fin 2) : constCode n (lev i) = word n fun _ ↦ i := by
+  have h := lev.toBasis.constr_basis ℂ (fun i ↦ word n fun _ ↦ i) i
+  rwa [lev.coe_toBasis] at h
+
+private theorem constCode_adjoint_comp : (constCode n)† ∘L constCode n = 1 := by
+  refine lev.continuousLinearMap_ext fun i ↦
+    InnerProductSpace.ext_inner_left_basis lev.toBasis fun j ↦ ?_
+  rw [lev.coe_toBasis, comp_apply, adjoint_inner_right, constCode_lev, constCode_lev, inner_word,
+    one_apply_eq_self, orthonormal_iff_ite.mp lev.orthonormal]
+  exact if_congr (Function.const_injective.eq_iff (a := j) (b := i)) rfl rfl
+
+/-- The circuit that doubles every letter. -/
+private noncomputable def doubling (m : ℕ) [NeZero m] (hm : m = 2 * n) :
+    BinCircuit n m hm (word n) (word m) 0 0 where
+  pair _ a x := if x = (a, a) then 1 else 0
+  hasSum_pair _ a a' := by
+    convert hasSum_fintype fun x : Fin 2 × Fin 2 ↦
+      starRingEnd ℂ (if x = (a, a) then 1 else 0) * if x = (a', a') then 1 else 0
+    fin_cases a <;> fin_cases a' <;> simp
+  pairOp := (Matrix.toEuclideanLin (Matrix.of fun w' w ↦
+    ∏ p, if parentPairs n m w' p = (w p, w p) then (1 : ℂ) else 0)).toContinuousLinearMap
+  inner_pairOp w w' := by simp [EuclideanSpace.inner_single_left, parentPairs]
+  layers := []
+  length_layers_le := le_rfl
+  pairwise_disjoint := by simp
+
+private theorem doubling_comp_constCode (m : ℕ) [NeZero m] (hm : m = 2 * n) :
+    (doubling n m hm).op ∘L constCode n = constCode m := by
+  have h : (doubling n m hm).op = (doubling n m hm).pairOp := by
+    ext1 x
+    simp [BinCircuit.op, doubling]
+  refine lev.continuousLinearMap_ext fun i ↦ (word m).repr.injective ?_
+  ext w'
+  rw [comp_apply, constCode_lev, constCode_lev, (word m).repr_apply_apply,
+    (word m).repr_apply_apply, h, (doubling n m hm).inner_pairOp, inner_word]
+  change ∏ p, (if parentPairs n m w' p = (i, i) then (1 : ℂ) else 0) = _
+  have hp : (∀ p ∈ Finset.univ, parentPairs n m w' p = (i, i)) ↔ w' = fun _ ↦ i := by
+    rw [← (parentPairs_injective hm).eq_iff, funext_iff]
+    exact ⟨fun h p ↦ h p (Finset.mem_univ p), fun h p _ ↦ h p⟩
+  simp only [Finset.prod_ite_zero, Finset.prod_const_one, hp]
+
+/-- A diagonal matrix as an operator on the letter of the bin `j`. -/
+private noncomputable def siteLift (j : ZMod n) (a : Two →L[ℂ] Two) :
+    SpinWords n 2 →L[ℂ] SpinWords n 2 :=
+  (EuclideanSpace.basisFun (ZMod n → Fin 2) ℂ).diagonalCLM fun w ↦ ⟪lev (w j), a (lev (w j))⟫_ℂ
+
+private theorem siteLift_word (j : ZMod n) (a : Two →L[ℂ] Two) (w : ZMod n → Fin 2) :
+    siteLift n j a (word n w) = ⟪lev (w j), a (lev (w j))⟫_ℂ • word n w := by
+  simp only [OrthonormalBasis.coe_toHilbertBasis]
+  exact OrthonormalBasis.diagonalCLM_apply_basis _ _ w
+
+private theorem siteLift_supported (j : ZMod n) (a : Two →L[ℂ] Two) {A : Set (ZMod n)}
+    (hj : j ∈ A) : IsBinSupportedOn (word n) A (siteLift n j a) := by
+  classical
+  refine ⟨fun u v ↦ if u = v then ⟪lev (v ⟨j, hj⟩), a (lev (v ⟨j, hj⟩))⟫_ℂ else 0, fun w w' ↦ ?_⟩
+  rw [siteLift_word, inner_smul_right, inner_word, mul_ite, mul_one, mul_zero]
+  by_cases h : ∀ i ∉ A, w i = w' i
+  · rw [ite_eq_left h]
+    refine if_congr ⟨fun e ↦ by rw [e], fun e ↦ funext fun i ↦ ?_⟩ rfl rfl
+    exact if hi : i ∈ A then congrFun e ⟨i, hi⟩ else h i hi
+  · rw [ite_eq_right h, ite_eq_right fun e ↦ h fun i _ ↦ congrFun e i]
+
+private theorem norm_siteLift_le (j : ZMod n) (a : Two →L[ℂ] Two) : ‖siteLift n j a‖ ≤ ‖a‖ := by
+  refine OrthonormalBasis.opNorm_le_of_diagonal _
+    (OrthonormalBasis.diagonalCLM_apply_basis _ _) (norm_nonneg a) fun w ↦ ?_
+  simpa [lev.norm_eq_one] using (norm_inner_le_norm (lev (w j)) (a (lev (w j)))).trans
+    (mul_le_mul_of_nonneg_left (a.le_opNorm (lev (w j))) (norm_nonneg _))
+
+private theorem adjoint_siteLift (j : ZMod n) (a : Two →L[ℂ] Two) :
+    (siteLift n j a)† = siteLift n j (star a) := by
+  rw [siteLift, siteLift, ← star_eq_adjoint, OrthonormalBasis.star_diagonalCLM]
+  congr 1
+  funext w
+  rw [Pi.star_apply, star_eq_adjoint a, adjoint_inner_right, ← inner_conj_symm (a _)]
+  rfl
+
+private theorem siteLift_comp_constCode (j : ZMod n) {a : Two →L[ℂ] Two} (ha : a ∈ diagonals) :
+    siteLift n j a ∘L constCode n = constCode n ∘L a := by
+  obtain ⟨c, d, rfl⟩ := ha
+  have h (i : Fin 2) : ⟪lev i, lev i⟫_ℂ = 1 := by simp [inner_self_eq_norm_sq_to_K]
+  refine two_ext ?_ ?_ <;>
+    simp only [comp_apply, constCode_lev, siteLift_word, diag_zero, diag_one, map_smul,
+      inner_smul_right, h, mul_one]
+
+local instance (k : ℕ) : NeZero (2 ^ k) := ⟨pow_ne_zero _ two_ne_zero⟩
+
+open scoped Classical in
+/-- The bin that carries the lift to the collar `J`. -/
+private noncomputable def site (J : ProperArc) (k : ℕ) : ZMod (2 ^ k) :=
+  if h : ∃ (j : ZMod (2 ^ k)) (r : ℕ) (hr : 0 < r) (hrn : r < 2 ^ k),
+    (cellArc (2 ^ k) r j hr hrn).CompactlyInside J then h.choose else 0
+
+/-- The code of constant words of the constant diagonal net. -/
+private noncomputable def constantCode : CyclicVectorCode diagonalNet fun _ ↦ 1 where
+  n k := 2 ^ k
+  n_succ k := pow_succ' 2 k
+  β _ := Fin 2
+  countable _ := inferInstance
+  𝒟 k := SpinWords (2 ^ k) 2
+  basis k := word (2 ^ k)
+  shift k := binShift (2 ^ k)
+  isBinShift k := isBinShift_binShift (2 ^ k)
+  code k := constCode (2 ^ k)
+  adjoint_comp_code k := constCode_adjoint_comp (2 ^ k)
+  shift_comp_code k := lev.continuousLinearMap_ext fun i ↦ by
+    simp only [comp_apply, constCode_lev, isBinShift_binShift (2 ^ k) _, OneMemClass.coe_one,
+      one_apply_eq_self]
+  depth := 0
+  width := 0
+  circuit k := doubling (2 ^ k) (2 ^ (k + 1)) (pow_succ' 2 k)
+  summable := by simp only [doubling_comp_constCode, sub_self, norm_zero, summable_zero]
+  lift _ J _ a k := siteLift (2 ^ k) (site J k) a
+  eventually_isBinSupportedOn _ J _ a := by
+    filter_upwards [exists_cellArc_compactlyInside J
+      (tendsto_pow_atTop_atTop_of_one_lt (one_lt_two (α := ℕ)))] with k hk
+    obtain ⟨r, hr, hrn, hJ⟩ := hk.choose_spec
+    refine ⟨hk.choose, r, hr, hrn, hJ, siteLift_supported _ _ _ ?_⟩
+    rw [site, dite_eq_left hk]
+    exact mem_cyclicArc.mpr ⟨0, hr, by simp⟩
+  norm_lift_le _ J _ a k := norm_siteLift_le (2 ^ k) (site J k) a
+  adjoint_lift _ J _ a k := adjoint_siteLift (2 ^ k) (site J k) a
+  tendsto_lift _ _ _ a := by
+    simp only [siteLift_comp_constCode _ _ a.2, sub_self, norm_zero, tendsto_const_nhds]
+
+end Diagonal
+
+/-- Cyclic vector codes exist over a net whose local algebras are not scalar, and all hypotheses on
+the net in `uniformInverse_of_code` hold for it. The net is constant: every arc has the algebra of
+diagonal matrices on `ℂ²`, the rotations are trivial, and the codes are the constant words. The net
+is reducible, and it is not a conformal field theory. The refinement circuits have no gates, so the
+example says nothing about the gates. `db: cyclic-vector-code` -/
+theorem exists_cyclicVectorCode_nonscalar :
+    ∃ (A : CircleNet (EuclideanSpace ℂ (Fin 2)))
+      (X : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2)),
+      A.IsRotationCovariant (fun _ ↦ 1) ∧ NetDynamics A.vacuum (fun _ ↦ 1) X ∧
+      A.IsHaagDual ∧ A.IsInnerContinuous ∧ ¬ A.IsIrreducible ∧
+      (∀ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) ∧
+      Nonempty (CyclicVectorCode A fun _ ↦ 1) := by
+  have h : (1 : ℂ) ≠ 0 := one_ne_zero
+  refine ⟨diagonalNet, heat, diagonalNet_covariant,
+    { heat_dynamics with rotation_comp := fun _ ↦ rfl }, diagonalNet_haagDual, fun I ↦ ?_,
+    fun hi ↦ ?_, fun _ ↦ ⟨diag 1 0, ⟨1, 0, rfl⟩, diag_ne_smul_one h⟩, ⟨constantCode⟩⟩
+  · obtain ⟨k, j, r, hr, hrn, hJ⟩ := (exists_cellArc_compactlyInside I
+      (tendsto_pow_atTop_atTop_of_one_lt (one_lt_two (α := ℕ)))).exists
+    have hU : (⋃ (J : ProperArc) (_ : J.CompactlyInside I),
+        (diagonalNet.algebras J : Set (Two →L[ℂ] Two))) = diagonals :=
+      Set.Subset.antisymm (Set.iUnion₂_subset fun _ _ ↦ Set.Subset.rfl)
+        (Set.subset_iUnion₂_of_subset _ hJ Set.Subset.rfl)
+    rw [hU, centralizer_diagonals, centralizer_diagonals]
+    rfl
+  · obtain ⟨z, hz⟩ := hi (a := diag 1 0) (Set.mem_centralizer_iff.mpr fun T hT ↦ by
+      obtain ⟨I, c, d, rfl⟩ := Set.mem_iUnion.mp hT
+      exact diag_commute _ _ _ _)
+    exact diag_ne_smul_one h z hz.symm
 
 end CftAnyons

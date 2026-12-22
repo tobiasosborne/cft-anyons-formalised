@@ -5,10 +5,11 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.LocalImplementers
 public import CftAnyons.Defs.LocalRigidity
 public import CftAnyons.Defs.PastedRepresentation
-public import CftAnyons.Defs.SpatialArcRepresentations
 public import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.ShortArcExtension
 import CftAnyons.Results.Nets.SingleCellTransport
@@ -17,10 +18,10 @@ import CftAnyons.Results.Nets.VacuumFromConjugate
 /-! # The vacuum copy in the pasted representation
 
 Module `reference-vacuum-copy`. The restriction of a pasted representation to the line satisfies the
-criterion for sectors, so local rigidity gives a sector in it, with a conjugate localised in the
-core of one cell. The transporter of the conjugate acts in the slot of this cell and turns the
-sector into the vacuum. Strong additivity and inner continuity extend the intertwiner across
-infinity. -/
+criterion for sectors, by the spatial split and the local implementers (module `pasted-criterion`).
+So local rigidity gives a sector in it, with a conjugate localised in the core of one cell. The
+transporter of the conjugate acts in the slot of this cell and turns the sector into the vacuum.
+Strong additivity and inner continuity extend the intertwiner across infinity. -/
 
 @[expose] public section
 
@@ -87,25 +88,8 @@ private theorem exists_cell_off_infty {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
 
 namespace CircleNet
 
-variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {A : CircleNet H}
-
-/-- The criterion for sectors holds for the line restriction of every locally normal family on the
-whole circle, on a space that is isometric to the space of the net.
-`module: reference-vacuum-copy.criterion` -/
-theorem IsLocallyNormalFamily.criterion (hA : A.HasSpatialArcRepresentations) (e : H ≃ₗᵢ[ℂ] K)
-    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} (h : A.IsLocallyNormalFamily univ π)
-    {lam : (H →L[ℂ] H) → (K →L[ℂ] K)}
-    (hlam : ∀ I : ProperArc, I.IsBounded → EqOn lam (π I) (A.algebras I)) (I : ProperArc) :
-    ∃ V : H ≃ₗᵢ[ℂ] K, ∀ J : ProperArc, J.IsBounded → Disjoint (J : Set (OnePoint ℝ)) I →
-      ∀ a ∈ A.algebras J, lam a = (V : H →L[ℂ] K) ∘L a ∘L (V.symm : K →L[ℂ] H) := by
-  obtain ⟨V, hV⟩ := hA.exists_equiv e I.compl (h.rep I.compl (mem_univ _))
-  refine ⟨V, fun J hJ hd a ha ↦ ?_⟩
-  have hle := ProperArc.le_compl_of_disjoint hd
-  rw [hlam J hJ ha, h.compatible J (mem_univ _) _ (mem_univ _) hle a ha,
-    hV a (A.algebras.monotone hle ha)]
-
-variable {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {A : CircleNet H} {n : ℕ} [NeZero n] {x r : Fin n → ℝ}
 
 /-- A pasted representation contains the vacuum representation, if infinity lies off the closure of
 some cell enlarged by the middles at its two ends: an isometry intertwines the net with it on every
@@ -113,7 +97,8 @@ proper arc. `module: reference-vacuum-copy.vacuum` -/
 theorem IsPasted.exists_vacuum_isometry_of_cell {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous)
-    (hrigid : A.HasLocalRigidity) (hspatial : A.HasSpatialArcRepresentations)
+    (hrigid : A.HasLocalRigidity) (hS : A.HasSpatialSplit)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
     (hn : 2 ≤ n) (hx : IsCircleCuts x r)
     (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
     (h : A.IsPasted x r W π) (i : Fin n)
@@ -122,11 +107,8 @@ theorem IsPasted.exists_vacuum_isometry_of_cell {W : Fin n → H ≃ₗᵢ[ℂ] 
       ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a := by
   -- One map on the line, and the sector of the net that it contains.
   obtain ⟨lam, hlam, hπ⟩ := (h.family.mono (subset_univ {I | I.IsBounded})).exists_line
-  obtain ⟨e⟩ : Nonempty (HilbertTensorPow H n ≃ₗᵢ[ℂ] H) := by
-    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    exact HilbertTensorPow.exists_equiv_of_square (W 0) m
   obtain ⟨ρ, I₀, S₀, -, -, hS₀, hinter, hconj⟩ := hrigid.exists_of_criterion lam hlam
-    fun I _ ↦ h.family.criterion hspatial e.symm hπ I
+    fun I _ ↦ h.criterion hS hU hn hx hπ I
   -- The four chart points of the cell.
   have p₁ := hx.pos i
   have p₂ := hx.pos (i + 1)
@@ -200,14 +182,15 @@ theorem IsPasted.exists_vacuum_isometry_of_cell {W : Fin n → H ≃ₗᵢ[ℂ] 
 theorem IsPasted.exists_vacuum_isometry {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (hadd : A.IsStronglyAdditive) (hinner : A.IsInnerContinuous)
-    (hrigid : A.HasLocalRigidity) (hspatial : A.HasSpatialArcRepresentations)
+    (hrigid : A.HasLocalRigidity) (hS : A.HasSpatialSplit)
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
     (hn : 3 ≤ n) (hx : IsCircleCuts x r)
     (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
     (h : A.IsPasted x r W π) :
     ∃ S : H →L[ℂ] HilbertTensorPow H n, S.adjoint ∘L S = 1 ∧
       ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a := by
   obtain ⟨i, hi⟩ := exists_cell_off_infty hx hn
-  exact h.exists_vacuum_isometry_of_cell hadd hinner hrigid hspatial (by omega) hx hW i hi
+  exact h.exists_vacuum_isometry_of_cell hadd hinner hrigid hS hU (by omega) hx hW i hi
 
 end CircleNet
 
@@ -217,7 +200,8 @@ example {n : ℕ} [NeZero n] (hn : 3 ≤ n) {x r : Fin n → ℝ} (hx : IsCircle
     ∃ S : ℂ →L[ℂ] HilbertTensorPow ℂ n, S.adjoint ∘L S = 1 ∧
       ∀ I : ProperArc, ∀ a ∈ trivialCircleNet.algebras I, π I a ∘L S = S ∘L a :=
   h.exists_vacuum_isometry trivialCircleNet_isStronglyAdditive trivialCircleNet_isInnerContinuous
-    trivialCircleNet_hasLocalRigidity trivialCircleNet_hasSpatialArcRepresentations hn hx
+    trivialCircleNet_hasLocalRigidity trivialCircleNet_hasSpatialSplit
+    (trivialCircleNet_localImplementers _) hn hx
     fun _ ↦ trivialCircleNet_isTwoCopyTransition _ _ _ _ _
 
 end CftAnyons
