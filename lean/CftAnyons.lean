@@ -322,6 +322,7 @@ import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
+import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometricTowerRep
@@ -487,6 +488,8 @@ import CftAnyons.Results.Carrier.SectorClockLocal.Arcs
 import CftAnyons.Results.Carrier.SectorClockLocal.Certificates
 import CftAnyons.Results.Carrier.SectorClockLocal.Gates
 import CftAnyons.Results.Carrier.SectorClockLocal.Terms
+import CftAnyons.Results.Carrier.SectorLowerBound
+import CftAnyons.Results.Carrier.SectorLowerBound.KernelEnergy
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift

@@ -18,6 +18,7 @@ coordinates `V† x` plus that of `H` on the part of `x` orthogonal to the range
 
 * `ContinuousLinearMap.commute_comp_adjoint_of_comp_eq`: `H` commutes with the projection `V V†`.
 * `ContinuousLinearMap.inner_apply_eq_add_of_comp_eq`: the splitting of the quadratic form.
+* `ContinuousLinearMap.mul_norm_sq_le_re_inner_of_comp_eq`: a lower bound from the two parts.
 -/
 
 @[expose] public section
@@ -80,6 +81,21 @@ theorem inner_apply_eq_add_of_comp_eq (hH : IsSelfAdjoint H) (h : H ∘L V = V �
     rw [← adjoint_inner_right]
     exact congrArg _ (DFunLike.congr_fun hV _)
   conv_lhs => rw [show x = V ((V†) x) + r from (add_sub_cancel _ _).symm]
-  rw [map_add, inner_add_left, inner_add_right, inner_add_right, hHV, h₁, h₂, h₃, add_zero, zero_add]
+  rw [map_add, inner_add_left, inner_add_right, inner_add_right, hHV, h₁, h₂, h₃, add_zero,
+    zero_add]
+
+/-- A self-adjoint operator is bounded below by `c`, if it is so on the coordinates of an isometry
+that intertwines it and on the vectors orthogonal to the range. -/
+theorem mul_norm_sq_le_re_inner_of_comp_eq (hH : IsSelfAdjoint H) (h : H ∘L V = V ∘L L)
+    (hV : V† ∘L V = 1) {c : ℝ} (hL : ∀ y, c * ‖y‖ ^ 2 ≤ RCLike.re ⟪y, L y⟫_𝕜)
+    (hr : ∀ r ∈ (LinearMap.range V.toLinearMap)ᗮ, c * ‖r‖ ^ 2 ≤ RCLike.re ⟪r, H r⟫_𝕜) (x : F) :
+    c * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, H x⟫_𝕜 := by
+  rw [inner_apply_eq_add_of_comp_eq hH h hV, norm_sq_eq_add_of_adjoint_comp_self hV x, map_add,
+    mul_add]
+  refine add_le_add (hL _) (hr _ ?_)
+  rw [Submodule.mem_orthogonal]
+  rintro _ ⟨y, rfl⟩
+  exact (adjoint_inner_right V y _).symm.trans
+    (by rw [adjoint_apply_sub_apply hV, inner_zero_right])
 
 end ContinuousLinearMap

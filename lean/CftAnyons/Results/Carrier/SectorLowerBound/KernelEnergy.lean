@@ -33,7 +33,8 @@ theorem mul_norm_sq_le_re_inner_lTensor {E S : Type*} [NormedAddCommGroup E]
   have : CompleteSpace E := FiniteDimensional.completeSpace ℂ E
   have : CompleteSpace S := FiniteDimensional.completeSpace ℂ S
   have : CompleteSpace (E ⊗[ℂ] S) := FiniteDimensional.completeSpace ℂ _
-  have h : 0 ≤ TensorProduct.mapL (1 : E →L[ℂ] E) (K - r • 1) := TensorProduct.mapL_nonneg zero_le_one (sub_nonneg.2 hK)
+  have h : 0 ≤ TensorProduct.mapL (1 : E →L[ℂ] E) (K - r • 1) :=
+    TensorProduct.mapL_nonneg zero_le_one (sub_nonneg.2 hK)
   have h₁ := (nonneg_iff_isPositive.1 h).re_inner_nonneg_right t
   have h₂ : TensorProduct.mapL (1 : E →L[ℂ] E) (K - r • 1) t =
       K.toLinearMap.lTensor E t - (r : ℂ) • t := by
@@ -114,8 +115,10 @@ theorem mul_norm_sq_le_re_inner_blockDiag {δ : ℝ} {α : ∀ e, F e.src →L[�
     change ⟪y (clockPathWord q j (.branch (Fin.castLE le_rfl k₀))),
       κ _ (y (clockPathWord q j (.branch (Fin.castLE le_rfl k₀))))⟫_ℂ = _
     have hu (x x') : ⟪((c q).branch j k₀ x : F₀ q ⊗[ℂ] S), (c q).branch j k₀ x'⟫_ℂ = ⟪x, x'⟫_ℂ := by
-      simpa using (ClockPathChart.inner_branch_symm_apply_apply ((c q).branch j k₀)
-        ((c q).branch j k₀ x) ((c q).branch j k₀ x')).symm
+      have hs := ClockPathChart.inner_branch_symm_apply_apply ((c q).branch j k₀)
+        ((c q).branch j k₀ x) ((c q).branch j k₀ x')
+      rw [LinearIsometryEquiv.symm_apply_apply, LinearIsometryEquiv.symm_apply_apply] at hs
+      exact hs.symm
     rw [← hu, hκ q j k₀ hk₀, ht, map_smul]
     refine (inner_smul_smul_smul (E := F₀ q ⊗[ℂ] S) δ (Z / δ ^ 2) t _).trans ?_
     rw [mul_div_cancel₀ _ (pow_ne_zero 2 hδ.ne')]
