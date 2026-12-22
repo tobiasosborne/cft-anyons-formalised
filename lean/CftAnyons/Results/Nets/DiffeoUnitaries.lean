@@ -7,13 +7,10 @@ module
 
 public import CftAnyons.Defs.CircleDiffeo
 public import CftAnyons.Defs.UltralocalNet
+import CftAnyons.Defs.CircleDiffeoLift
+import CftAnyons.ForMathlib.ContDiffAtPartialDeriv
 import CftAnyons.ForMathlib.IsometryStrongContinuity
-import CftAnyons.ForMathlib.LpWeightedComp
-import CftAnyons.ForMathlib.WeightedChangeOfVariables
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import CftAnyons.ForMathlib.LpWeightedCompContinuity
 
 /-!
 # The diffeomorphisms of the circle act on the square integrable functions of the turn
@@ -28,7 +25,7 @@ derivative.
 
 @[expose] public section
 
-open Filter MeasureTheory Set Topology
+open Filter MeasureTheory Set Topology UnitAddCircle
 open scoped ContDiff
 
 namespace CftAnyons
@@ -37,17 +34,7 @@ namespace CftAnyons
 
 /-- The turns are homeomorphic to the points of the circle. -/
 private noncomputable def turnHomeo : AddCircle (1 : ℝ) ≃ₜ OnePoint ℝ :=
-  have : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
-  have hinj : Function.Injective circleTurnPoint_periodic.lift := by
-    intro s t h
-    obtain ⟨a, ha, rfl⟩ := AddCircle.coe_image_Ico_eq (1 : ℝ) 0 ▸ mem_univ s
-    obtain ⟨b, hb, rfl⟩ := AddCircle.coe_image_Ico_eq (1 : ℝ) 0 ▸ mem_univ t
-    exact congrArg _ (circleTurnPoint_injOn_Ico 0 ha hb h)
-  have hsurj : Function.Surjective circleTurnPoint_periodic.lift := fun p ↦
-    have ⟨t, ht⟩ := circleTurnPoint_surjective p
-    ⟨(t : AddCircle (1 : ℝ)), ht⟩
-  Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ ⟨hinj, hsurj⟩)
-    (continuous_circleTurnPoint.quotient_lift _)
+  isHomeomorph_lift_circleTurnPoint.homeomorph _
 
 private theorem turnHomeo_coe (t : ℝ) : turnHomeo t = circleTurnPoint t := rfl
 
@@ -75,79 +62,30 @@ private theorem turnMap_coe {g : circleDiffeoGroup} {t s : ℝ}
   rw [turnHomeo_turnMap, turnHomeo_coe, h, turnHomeo_coe]
 
 /-- A lift of a diffeomorphism in turns. -/
-private noncomputable def turnLift (g : circleDiffeoGroup) : ℝ ≃ₜ ℝ := g.2.choose
-
-private theorem strictMono_turnLift (g : circleDiffeoGroup) : StrictMono (turnLift g) :=
-  g.2.choose_spec.1
-
-private theorem contDiff_turnLift (g : circleDiffeoGroup) : ContDiff ℝ ∞ (turnLift g) :=
-  g.2.choose_spec.2.1
-
-private theorem contDiff_turnLift_symm (g : circleDiffeoGroup) : ContDiff ℝ ∞ (turnLift g).symm :=
-  g.2.choose_spec.2.2.1
-
-private theorem turnLift_add_one (g : circleDiffeoGroup) (t : ℝ) :
-    turnLift g (t + 1) = turnLift g t + 1 :=
-  g.2.choose_spec.2.2.2.1 t
+private noncomputable def turnLift (g : circleDiffeoGroup) : DiffeoLift :=
+  (exists_diffeoLift g).choose
 
 private theorem apply_circleTurnPoint (g : circleDiffeoGroup) (t : ℝ) :
-    g.val (circleTurnPoint t) = circleTurnPoint (turnLift g t) :=
-  g.2.choose_spec.2.2.2.2 t
-
-private theorem hasDerivAt_turnLift (g : circleDiffeoGroup) (t : ℝ) :
-    HasDerivAt (turnLift g) (deriv (turnLift g) t) t :=
-  ((contDiff_turnLift g).differentiable (by simp) t).hasDerivAt
-
-private theorem deriv_turnLift_pos (g : circleDiffeoGroup) (t : ℝ) : 0 < deriv (turnLift g) t := by
-  refine (strictMono_turnLift g).monotone.deriv_nonneg.lt_of_ne' fun h ↦ ?_
-  have hs := ((contDiff_turnLift_symm g).differentiable (by simp) (turnLift g t)).hasDerivAt
-  have hid := (hs.comp t (hasDerivAt_turnLift g t)).congr_of_eventuallyEq
-    (f₁ := id) (Eventually.of_forall fun s ↦ ((turnLift g).symm_apply_apply s).symm)
-  rw [h, mul_zero] at hid
-  exact zero_ne_one (hid.unique (hasDerivAt_id t))
-
-private theorem periodic_deriv_turnLift (g : circleDiffeoGroup) :
-    Function.Periodic (deriv (turnLift g)) 1 := fun t ↦ by
-  rw [← deriv_comp_add_const, funext (turnLift_add_one g), deriv_add_const]
+    g.val (circleTurnPoint t) = circleTurnPoint ((turnLift g).val t) :=
+  (exists_diffeoLift g).choose_spec t
 
 /-- The derivative of a diffeomorphism of the circle in turns. -/
 private noncomputable def turnDeriv (g : circleDiffeoGroup) : AddCircle (1 : ℝ) → ℝ :=
-  (periodic_deriv_turnLift g).lift
+  (turnLift g).periodic_deriv.lift
 
 private theorem turnDeriv_pos (g : circleDiffeoGroup) (x : AddCircle (1 : ℝ)) :
     0 < turnDeriv g x := by
   induction x using QuotientAddGroup.induction_on with | _ t
-  exact deriv_turnLift_pos g t
+  exact (turnLift g).deriv_pos t
 
 private theorem continuous_turnDeriv (g : circleDiffeoGroup) : Continuous (turnDeriv g) :=
-  ((contDiff_turnLift g).continuous_deriv (by simp)).quotient_lift _
-
-/-- Two maps of the line that agree modulo the integers near a point have the same derivative. -/
-private theorem deriv_eq_of_circleTurnPoint {φ ψ : ℝ → ℝ} {t : ℝ} (hφ : ContinuousAt φ t)
-    (hψ : ContinuousAt ψ t) (h : ∀ᶠ s in 𝓝 t, circleTurnPoint (φ s) = circleTurnPoint (ψ s)) :
-    deriv φ t = deriv ψ t := by
-  have hint {a b : ℝ} (hab : circleTurnPoint a = circleTurnPoint b) : ∃ n : ℤ, a - b = n := by
-    have h₀ : ((a - b : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-      rw [AddCircle.coe_sub, sub_eq_zero]
-      exact turnHomeo.injective hab
-    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff 1).mp h₀
-    exact ⟨n, by rw [← hn, zsmul_one]⟩
-  obtain ⟨n, hn⟩ := hint h.self_of_nhds
-  have hev : φ =ᶠ[𝓝 t] fun s ↦ ψ s + n := by
-    filter_upwards [h, (hφ.sub hψ).eventually (Metric.ball_mem_nhds _ one_pos)] with s hs hd
-    obtain ⟨m, hm⟩ := hint hs
-    change dist (φ s - ψ s) (φ t - ψ t) < 1 at hd
-    rw [hm, hn, Int.dist_cast_real] at hd
-    rw [Int.dist_eq, ← Int.cast_sub, ← Int.cast_abs, ← Int.cast_one, Int.cast_lt,
-      Int.abs_lt_one_iff, sub_eq_zero] at hd
-    rw [← hd, ← hm, add_sub_cancel]
-  rw [hev.deriv_eq, deriv_add_const]
+  ((turnLift g).contDiff.continuous_deriv (by simp)).quotient_lift _
 
 /-- The derivative in turns is that of any map of the line which describes `g` near the point. -/
 private theorem turnDeriv_coe {g : circleDiffeoGroup} {φ : ℝ → ℝ} {t : ℝ} (hφ : ContinuousAt φ t)
     (h : ∀ᶠ s in 𝓝 t, g.val (circleTurnPoint s) = circleTurnPoint (φ s)) :
     turnDeriv g t = deriv φ t := by
-  refine deriv_eq_of_circleTurnPoint (turnLift g).continuous.continuousAt hφ ?_
+  refine deriv_eq_of_circleTurnPoint_comp_eq (turnLift g).val.continuous.continuousAt hφ ?_
   filter_upwards [h] with s hs
   rw [← apply_circleTurnPoint, hs]
 
@@ -158,14 +96,11 @@ private theorem turnDeriv_one (x : AddCircle (1 : ℝ)) : turnDeriv 1 x = 1 := b
 private theorem turnDeriv_mul (g h : circleDiffeoGroup) (x : AddCircle (1 : ℝ)) :
     turnDeriv (g * h) x = turnDeriv g (turnMap h x) * turnDeriv h x := by
   induction x using QuotientAddGroup.induction_on with | _ t
-  have hgh (s : ℝ) : (g * h).val (circleTurnPoint s) =
-      circleTurnPoint ((turnLift g ∘ turnLift h) s) := by
-    change g.val (h.val _) = _
-    rw [apply_circleTurnPoint, apply_circleTurnPoint, Function.comp_apply]
-  have hc := (hasDerivAt_turnLift g (turnLift h t)).comp t (hasDerivAt_turnLift h t)
-  refine (turnDeriv_coe hc.continuousAt (Eventually.of_forall hgh)).trans (hc.deriv.trans ?_)
   rw [turnMap_coe (apply_circleTurnPoint h t)]
-  rfl
+  refine (turnDeriv_coe (turnLift g * turnLift h).val.continuous.continuousAt
+    (.of_forall fun s ↦ ?_)).trans (DiffeoLift.deriv_mul _ _ t)
+  change g.val (h.val _) = _
+  rw [apply_circleTurnPoint, apply_circleTurnPoint, DiffeoLift.mul_apply]
 
 /-! ### The unitaries -/
 
@@ -184,22 +119,18 @@ private theorem turnWeight_mul (g h : circleDiffeoGroup) (x : AddCircle (1 : ℝ
 private theorem lintegral_turnWeight (g : circleDiffeoGroup) (F : AddCircle (1 : ℝ) → ENNReal) :
     ∫⁻ x, ‖turnWeight g x‖ₑ ^ 2 * F (turnMap g x) = ∫⁻ x, F x := by
   have : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
-  have h (x : AddCircle (1 : ℝ)) : ‖turnWeight g x‖ₑ ^ 2 = ENNReal.ofReal (turnDeriv g x) := by
-    rw [turnWeight, ← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (by positivity),
-      ← ENNReal.ofReal_pow (by positivity), Real.sq_sqrt (turnDeriv_pos g x).le]
-  simp only [h]
-  exact AddCircle.lintegral_ofReal_mul_comp (strictMono_turnLift g) (hasDerivAt_turnLift g)
-    (turnLift_add_one g) (fun t ↦ turnMap_coe (apply_circleTurnPoint g t)) (fun _ ↦ rfl) F
+  refine AddCircle.lintegral_enorm_sq_mul_comp (turnLift g).strictMono (turnLift g).hasDerivAt
+    (turnLift g).add_one (fun t ↦ turnMap_coe (apply_circleTurnPoint g t)) (fun t ↦ ?_) F
+  rw [turnWeight, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _),
+    Real.sq_sqrt (turnDeriv_pos g t).le]
+  rfl
 
 private theorem quasiMeasurePreserving_turnMap (g : circleDiffeoGroup) :
     QuasiMeasurePreserving (turnMap g) := by
-  refine .of_lintegral_mul_comp (w := fun x ↦ ‖turnWeight g x‖ₑ ^ 2)
-    (turnMap g).continuous.measurable ?_ (Eventually.of_forall fun x ↦ ?_)
-    fun F _ ↦ lintegral_turnWeight g F
-  · exact (continuous_turnWeight g).measurable.eNorm.pow_const 2
-  · have h : turnWeight g x ≠ 0 :=
-      Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (turnDeriv_pos g x)).ne'
-    simpa using h
+  have h : ⇑(turnMap g) = (turnLift g).toCircle := funext fun x ↦ by
+    induction x using QuotientAddGroup.induction_on with | _ t
+    exact turnMap_coe (apply_circleTurnPoint g t)
+  exact h ▸ (turnLift g).quasiMeasurePreserving_toCircle
 
 /-- The isometry `f ↦ √g' (f ∘ g)`, which is the inverse of the unitary of `g`. -/
 private noncomputable def turnPullback (g : circleDiffeoGroup) : TurnL2 →ₗᵢ[ℂ] TurnL2 :=
@@ -309,50 +240,13 @@ private theorem continuous_family {n : ℕ} {S : Set (Fin n → ℝ)} {F : (Fin 
     (hh : ∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) :
     (Continuous fun p : S × AddCircle (1 : ℝ) ↦ turnMap (h p.1) p.2) ∧
       Continuous fun p : S × AddCircle (1 : ℝ) ↦ turnDeriv (h p.1) p.2 := by
-  have hq : IsOpenQuotientMap (Prod.map id (↑) : S × ℝ → S × AddCircle (1 : ℝ)) :=
-    IsOpenQuotientMap.id.prodMap QuotientAddGroup.isOpenQuotientMap_mk
-  have hι : Continuous fun p : S × ℝ ↦ ((p.1 : Fin n → ℝ), p.2) := by fun_prop
-  have hslice (s : S) (t : ℝ) : HasDerivAt (F s)
-      (fderiv ℝ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t) (0, 1)) t :=
-    (((hF s s.2 t).differentiableAt (by simp)).hasFDerivAt).comp_hasDerivAt t
-      ((hasDerivAt_const t (s : Fin n → ℝ)).prodMk (hasDerivAt_id t))
-  rw [← hq.continuous_comp_iff, ← hq.continuous_comp_iff]
-  constructor
-  · have heq : (fun p : S × AddCircle (1 : ℝ) ↦ turnMap (h p.1) p.2) ∘ Prod.map id (↑) =
-        fun p : S × ℝ ↦ (F p.1 p.2 : AddCircle (1 : ℝ)) :=
-      funext fun p ↦ turnMap_coe (hh p.1 p.2)
-    rw [heq]
-    refine (AddCircle.continuous_mk' 1).comp (continuous_iff_continuousAt.mpr fun p ↦ ?_)
-    exact (hF p.1 p.1.2 p.2).continuousAt.comp (f := fun p : S × ℝ ↦ ((p.1 : Fin n → ℝ), p.2))
-      hι.continuousAt
-  · have heq : (fun p : S × AddCircle (1 : ℝ) ↦ turnDeriv (h p.1) p.2) ∘ Prod.map id (↑) =
-        fun p : S × ℝ ↦ fderiv ℝ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (p.1, p.2) (0, 1) :=
-      funext fun p ↦ (turnDeriv_coe (hslice p.1 p.2).continuousAt
-        (Eventually.of_forall (hh p.1))).trans (hslice p.1 p.2).deriv
-    rw [heq]
-    refine (continuous_iff_continuousAt.mpr fun p ↦ ?_).clm_apply continuous_const
-    exact ((hF p.1 p.1.2 p.2).continuousAt_fderiv (by simp)).comp
-      (f := fun p : S × ℝ ↦ ((p.1 : Fin n → ℝ), p.2)) hι.continuousAt
-
-private theorem continuous_turnPullback_toLp {S : Type*} [TopologicalSpace S]
-    {h : S → circleDiffeoGroup}
-    (h₁ : Continuous fun p : S × AddCircle (1 : ℝ) ↦ turnMap (h p.1) p.2)
-    (h₂ : Continuous fun p : S × AddCircle (1 : ℝ) ↦ turnDeriv (h p.1) p.2)
-    (k : C(AddCircle (1 : ℝ), ℂ)) :
-    Continuous fun s ↦ turnPullback (h s) (ContinuousMap.toLp 2 volume ℂ k) := by
-  let G (s : S) : C(AddCircle (1 : ℝ), ℂ) :=
-    ⟨fun x ↦ turnWeight (h s) x • k (turnMap (h s) x),
-      (continuous_turnWeight _).smul (k.continuous.comp (turnMap _).continuous)⟩
-  have hG : Continuous G := ContinuousMap.continuous_of_continuous_uncurry _
-    ((Complex.continuous_ofReal.comp h₂.sqrt).smul (k.continuous.comp h₁))
-  refine ((ContinuousMap.toLp 2 volume ℂ).continuous.comp hG).congr fun s ↦ ?_
-  apply Lp.ext
-  filter_upwards [ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) volume (G s),
-    coeFn_turnPullback (h s) (ContinuousMap.toLp 2 volume ℂ k),
-    (quasiMeasurePreserving_turnMap (h s)).ae
-      (ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℂ) volume k)] with x h₁ h₂ h₃
-  rw [h₂, h₃]
-  exact h₁
+  have h₀ := continuous_iteratedDeriv_of_contDiffAt hF 0
+  have h₁ := continuous_iteratedDeriv_of_contDiffAt hF 1
+  simp only [iteratedDeriv_zero, iteratedDeriv_one] at h₀ h₁
+  rw [AddCircle.continuous_prod_iff, AddCircle.continuous_prod_iff]
+  refine ⟨((AddCircle.continuous_mk' 1).comp h₀).congr fun p ↦ (turnMap_coe (hh p.1 p.2)).symm,
+    h₁.congr fun p ↦ (turnDeriv_coe ?_ (.of_forall (hh p.1))).symm⟩
+  exact (h₀.comp (.prodMk_right p.1)).continuousAt
 
 /-- The orientation-preserving diffeomorphisms of the circle act by unitaries on the square
 integrable functions of the turn. The unitaries move the projections of the arcs, they are trivial
@@ -374,9 +268,6 @@ theorem exists_unitary_circleDiffeo : ∃ u : circleDiffeoGroup →* unitary (Tu
       Unitary.mul_star_self_of_mem (SetLike.coe_mem _), mul_one]
   · obtain ⟨h₁, h₂⟩ := continuous_family hF hh
     refine LinearIsometryEquiv.continuous_apply_of_symm (U := fun s ↦ turnEquiv (h s)) ?_
-    refine LinearIsometryEquiv.continuous_apply_of_dense (U := fun s ↦ (turnEquiv (h s)).symm)
-      (ContinuousMap.toLp_denseRange ℂ volume ℂ ENNReal.ofNat_ne_top) ?_
-    rintro _ ⟨k, rfl⟩
-    exact continuous_turnPullback_toLp h₁ h₂ k
+    exact Lp.continuous_weightedComp_apply _ _ _ h₁ (Complex.continuous_ofReal.comp h₂.sqrt)
 
 end CftAnyons
