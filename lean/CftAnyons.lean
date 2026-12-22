@@ -499,6 +499,7 @@ import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
+import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
 import CftAnyons.Results.Fusion.UniformInverseOfCode
 import CftAnyons.Results.Limits.AllPunctureBound
 import CftAnyons.Results.Limits.AlternatingRegister
@@ -697,6 +698,7 @@ import CftAnyons.Results.Nets.MovingVacuumDataExists
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
+import CftAnyons.Results.Nets.RigidityFromFiniteIndex
 import CftAnyons.Results.Nets.RotationHeat
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SplitArcAlgebras

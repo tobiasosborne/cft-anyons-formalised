@@ -11,8 +11,9 @@ public import CftAnyons.Defs.TwoIntervalIndex
 /-!
 # Completely rational vacuum nets
 
-The hypotheses of L94 on the supplied vacuum net, chiral or at time zero, with complete rationality
-in the form of the literature: split property, strong additivity and finite two-interval index.
+The interval, covariance and heat hypotheses of L94 on the supplied vacuum net, chiral or at time
+zero, with complete rationality in the form of the literature: Haag duality, split property, strong
+additivity and finite two-interval index.
 -/
 
 @[expose] public section
@@ -22,9 +23,17 @@ namespace CftAnyons
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- A net `A` on the circle with rotations `Rot` and heat `X` at time one that satisfies the
-hypotheses of L94 on the supplied net. It is `IsRationalVacuumNet` with finite two-interval index in
-place of charge cancellation, and no field is the conclusion of a theorem on nets. In the full case
-`A` is the time-zero net, and the index is that of the time-zero net.
+interval, covariance and heat hypotheses of L94 on the supplied net. It is `IsRationalVacuumNet`
+with finite two-interval index in place of charge cancellation. In the full case `A` is the
+time-zero net, and the index is that of the time-zero net.
+
+Every field is a hypothesis of L94 §1. The fields are not independent: in the chiral case Haag
+duality and the split property follow from the other hypotheses by theorems of the literature, which
+are not used here.
+
+The field `dynamics` ties the heat to the vacuum and to `Rot`, not to the algebras. The theorems on
+the chiral and the full case ask in addition that it is the rotation group or the time evolution.
+Positive energy, Möbius covariance and the identification of the sectors are not among the fields.
 
 Nontriviality is not asked: the trivial net satisfies all fields,
 `trivialCircleNet_isCompletelyRationalVacuumNet`. The module ultralocal-two-interval has an example
