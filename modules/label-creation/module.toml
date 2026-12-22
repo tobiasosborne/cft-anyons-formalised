@@ -2,11 +2,12 @@ id = "label-creation"
 title = "Creation of a label between two labels in one window"
 kind = "lemma"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "07de799b5abb9f64866b609998c84f114a1ebb0b3f3fd5e9b419f31feebe0737"
 rows = []
 lean_module = "CftAnyons.Results.Nets.LabelCreation"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
 The gate that writes a new cut between two neighbours. The circuit chooses the relation (cut-circuit): R1, the left label lies in the first parent
 bin of the run, selects one window for each pair, and R2, a range for the distance, selects the pairs of neighbours. The outputs hold for every relation. `no-action` allows t to be present: the windows act one after the other, and those after the acting one see the new label.
@@ -61,7 +62,7 @@ name = "unitary"
 type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ}
     (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)
     (a : (A → CutLetter ι g J) → A × Fin g → ℂ) : createOp B t j₀ a ∈ unitary (𝒟 →L[ℂ] 𝒟)'''
-statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. For every family of amplitudes $a_u\colon A\times\upto{g}\to\CC$, $u$ a word on $A$, the creation operator of $t$ \dref{label-creation} is unitary.'''
+statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ (for $n=0$ the bins are the integers) in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. For every family of amplitudes $a_u\colon A\times\upto{g}\to\CC$, $u$ a word on $A$, the creation operator of $t$ \dref{label-creation} is unitary.'''
 lean = "CftAnyons.createOp_mem_unitary"
 
 [[output]]
@@ -69,7 +70,7 @@ name = "support"
 type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ 𝒟] [CompleteSpace 𝒟] {n g : ℕ}
     (B : HilbertBasis (ZMod n → CutLetter ι g J) ℂ 𝒟) {A : Set (ZMod n)} [Fintype A] (t : ι) (j₀ : J)
     (a : (A → CutLetter ι g J) → A × Fin g → ℂ) : IsBinSupportedOn B A (createOp B t j₀ a)'''
-statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. For every family of amplitudes $a_u\colon A\times\upto{g}\to\CC$, $u$ a word on $A$, the creation operator of $t$ \dref{label-creation} is supported on $A$ \dref{bin-support}.'''
+statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ (for $n=0$ the bins are the integers) in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. For every family of amplitudes $a_u\colon A\times\upto{g}\to\CC$, $u$ a word on $A$, the creation operator of $t$ \dref{label-creation} is supported on $A$ \dref{bin-support}.'''
 lean = "CftAnyons.isBinSupportedOn_createOp"
 
 [[output]]
@@ -84,7 +85,7 @@ type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ �
     createOp B t j₀ (pairAmplitude s s' cond a) (B (partialWord x e)) =
       ∑ y : A × Fin g, a (⟨p.1, hp⟩, p.2) (⟨p'.1, hp'⟩, p'.2) y •
         B (partialWord (Function.update x t (some (y.1.1, y.2))) (Function.update e t j₀))'''
-statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. Let $s,s'\in\iota$, $C$ a relation on $A\times\upto{g}$, $a_{p,p'}\colon A\times\upto{g}\to\CC$ amplitudes, and $G$ the creation operator of $t$ with the letter $j_0$ \dref{label-creation} for the amplitudes of $s,s',C,a$ \dref{pair-amplitude}. Let $x$ give for each label a place or nothing, let $e\colon\iota\to J$, and let $w(x,e)$ be the word of \dref{partial-placement-word}. Suppose that $x_t$ is nothing, that $x_s=p$ and $x_{s'}=p'$ are places in bins of $A$ with $C(p,p')$, and that $\sum_y\abs{a_{p,p'}(y)}^2=1$. Then $GB_{w(x,e)}=\sum_ya_{p,p'}(y)B_{w(x^y,e')}$, where $y$ runs over $A\times\upto{g}$, $x^y$ is $x$ with $t$ at the place $y$, and $e'$ is $e$ with $e'_t=j_0$.'''
+statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ (for $n=0$ the bins are the integers) in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. Let $s,s'\in\iota$, $C$ a relation on $A\times\upto{g}$, $a_{p,p'}\colon A\times\upto{g}\to\CC$ amplitudes, and $G$ the creation operator of $t$ with the letter $j_0$ \dref{label-creation} for the amplitudes of $s,s',C,a$ \dref{pair-amplitude}. Let $x$ give for each label a place or nothing, let $e\colon\iota\to J$, and let $w(x,e)$ be the word of \dref{partial-placement-word}. Suppose that $x_t$ is nothing, that $x_s=p$ and $x_{s'}=p'$ are places in bins of $A$ with $C(p,p')$, and that $\sum_y\abs{a_{p,p'}(y)}^2=1$. Then $GB_{w(x,e)}=\sum_ya_{p,p'}(y)B_{w(x^y,e')}$, where $y$ runs over $A\times\upto{g}$, $x^y$ is $x$ with $t$ at the place $y$, and $e'$ is $e$ with $e'_t=j_0$.'''
 lean = "CftAnyons.createOp_partialWord"
 
 [[output]]
@@ -95,5 +96,5 @@ type = '''{𝒟 ι J : Type*} [NormedAddCommGroup 𝒟] [InnerProductSpace ℂ �
     {a : A × Fin g → A × Fin g → A × Fin g → ℂ} {x : ι → Option (ZMod n × Fin g)} (e : ι → J) (hs : s ≠ t) (hs' : s' ≠ t)
     (hc : ∀ q q' : A × Fin g, x s = some (q.1.1, q.2) → x s' = some (q'.1.1, q'.2) → ¬ cond q q') :
     createOp B t j₀ (pairAmplitude s s' cond a) (B (partialWord x e)) = B (partialWord x e)'''
-statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. Let $s,s'\in\iota$, $C$ a relation on $A\times\upto{g}$, $a_{p,p'}\colon A\times\upto{g}\to\CC$ amplitudes, and $G$ the creation operator of $t$ with the letter $j_0$ \dref{label-creation} for the amplitudes of $s,s',C,a$ \dref{pair-amplitude}. Let $x$ give for each label a place or nothing, let $e\colon\iota\to J$, and let $w(x,e)$ be the word of \dref{partial-placement-word}. Suppose that $s,s'\ne t$, and that there are no places $q,q'\in A\times\upto{g}$ with $x_s=q$, $x_{s'}=q'$ and $C(q,q')$. Then $GB_{w(x,e)}=B_{w(x,e)}$, whether or not $t$ is present.'''
+statement = '''Let $(B_w)$ be a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ (for $n=0$ the bins are the integers) in the letters of $\iota$, $g$, $J$ \dref{cut-letter}, $A\subseteq\Zmod{n}$ finite, $t\in\iota$ and $j_0\in J$. Let $s,s'\in\iota$, $C$ a relation on $A\times\upto{g}$, $a_{p,p'}\colon A\times\upto{g}\to\CC$ amplitudes, and $G$ the creation operator of $t$ with the letter $j_0$ \dref{label-creation} for the amplitudes of $s,s',C,a$ \dref{pair-amplitude}. Let $x$ give for each label a place or nothing, let $e\colon\iota\to J$, and let $w(x,e)$ be the word of \dref{partial-placement-word}. Suppose that $s,s'\ne t$, and that there are no places $q,q'\in A\times\upto{g}$ with $x_s=q$, $x_{s'}=q'$ and $C(q,q')$. Then $GB_{w(x,e)}=B_{w(x,e)}$, whether or not $t$ is present.'''
 lean = "CftAnyons.createOp_partialWord_of_not"
