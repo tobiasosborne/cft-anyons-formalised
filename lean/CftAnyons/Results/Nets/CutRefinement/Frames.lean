@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.CutMoves
 public import CftAnyons.Defs.TensorPlaceAll
+import CftAnyons.ForMathlib.FinCyclic
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 
 /-! # Two-slot gates between moving frames
@@ -24,106 +25,11 @@ open HilbertTensorPow
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {n : ℕ}
 
-/-- Conjugation by a unitary in every slot acts on a two-slot operator through its two slots. -/
-private theorem placeAll_mul_placePair_mul_star {w : Fin n → H →L[ℂ] H}
-    (hw : ∀ l, w l ∈ unitary (H →L[ℂ] H)) {i j : Fin n} (h : i ≠ j) (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
-    placeAll w * placePair i j h T * star (placeAll w) =
-      placePair i j h
-        (HilbertTensor.map (w i) (w j) * T * star (HilbertTensor.map (w i) (w j))) := by
-  let P : unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
-    ⟨placeAll w, placeAll_mem_unitary hw⟩
-  let Q : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) :=
-    ⟨HilbertTensor.map (w i) (w j), HilbertTensor.map_mem_unitary (hw i) (hw j)⟩
-  have hP : star P.val * P.val = 1 := Unitary.star_mul_self_of_mem P.2
-  have hQ : star Q.val * Q.val = 1 := Unitary.star_mul_self_of_mem Q.2
-  let φ : (H ⊗̂ H →L[ℂ] H ⊗̂ H) →⋆ₐ[ℂ] (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
-    ((Unitary.conjStarAlgAut ℂ _ (star P)).toStarAlgHom.comp (placePair i j h)).comp
-      (Unitary.conjStarAlgAut ℂ _ Q).toStarAlgHom
-  have hφ (S : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
-      φ S = star P.val * placePair i j h (Q.val * S * star Q.val) * P.val := by
-    change (star P).val * placePair i j h (Q.val * S * star Q.val) * star (star P).val = _
-    simp
-  have key : φ = placePair i j h := eq_placePair i j h fun a b ↦ by
-    have hm : Q.val * HilbertTensor.map a b * star Q.val =
-        HilbertTensor.map (w i * a * star (w i)) (w j * b * star (w j)) := by
-      change HilbertTensor.map (w i) (w j) * _ * star (HilbertTensor.map (w i) (w j)) = _
-      rw [HilbertTensor.star_map]
-      exact HilbertTensor.ext_tmul fun x y ↦ by simp [mul_apply_eq_comp]
-    rw [hφ, hm, placePair_map, ← placeAll_mul_place_mul_star hw, ← placeAll_mul_place_mul_star hw]
-    change star P.val * ((P.val * _ * star P.val) * (P.val * _ * star P.val)) * P.val = _
-    simp only [mul_assoc, hP, mul_one]
-    rw [← mul_assoc (star P.val) P.val, hP, one_mul, ← mul_assoc (star P.val) P.val, hP, one_mul]
-  have hT := hφ T
-  rw [key] at hT
-  have hP' : P.val * star P.val = 1 := Unitary.mul_star_self_of_mem P.2
-  change P.val * _ * star P.val = placePair i j h (Q.val * T * star Q.val)
-  rw [hT]
-  simp only [mul_assoc, hP', mul_one]
-  rw [← mul_assoc, hP', one_mul]
-
-/-- A gate that carries the frame `w` in its two slots to the frame `w'` carries the product of `w`
-over all slots to that of `w'`, if the two frames agree in the other slots. -/
-private theorem placePair_mul_placeAll {w w' : Fin n → H →L[ℂ] H}
-    (hw : ∀ l, w l ∈ unitary (H →L[ℂ] H)) {i j : Fin n} (h : i ≠ j)
-    (hww : ∀ l, l ≠ i → l ≠ j → w' l = w l) {T T' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
-    (hT : T * HilbertTensor.map (w i) (w j) = HilbertTensor.map (w' i) (w' j) * T') :
-    placePair i j h T * placeAll w = placeAll w' * placePair i j h T' := by
-  have hu (l) : star (w l) * w l = 1 := Unitary.star_mul_self_of_mem (hw l)
-  have hP : star (placeAll w) * placeAll w = 1 :=
-    Unitary.star_mul_self_of_mem (placeAll_mem_unitary hw)
-  have hQ : HilbertTensor.map (w i) (w j) * star (HilbertTensor.map (w i) (w j)) = 1 :=
-    Unitary.mul_star_self_of_mem (HilbertTensor.map_mem_unitary (hw i) (hw j))
-  -- The change of frames happens in the two slots.
-  have hd : placeAll w' = placePair i j h (HilbertTensor.map (w' i) (w' j) *
-      star (HilbertTensor.map (w i) (w j))) * placeAll w := by
-    have e : HilbertTensor.map (w' i) (w' j) * star (HilbertTensor.map (w i) (w j)) =
-        HilbertTensor.map (w' i * star (w i)) (w' j * star (w j)) := by
-      rw [HilbertTensor.star_map]
-      exact HilbertTensor.ext_tmul fun x y ↦ by simp [mul_apply_eq_comp]
-    have hs (l) (x : H) : star (w l) (w l x) = x :=
-      congrArg (fun S : H →L[ℂ] H ↦ S x) (hu l)
-    rw [e, placePair_map]
-    refine ext_ptmul fun v ↦ ?_
-    simp only [mul_apply_eq_comp, place_ptmul, placeAll_ptmul]
-    congr 1
-    funext l
-    by_cases hi : l = i
-    · subst hi; simp [h, hs]
-    · by_cases hj : l = j
-      · subst hj; simp [hi, hs]
-      · simp [hi, hj, hww l hi hj]
-  have hc : placeAll w * placePair i j h T' = placePair i j h (HilbertTensor.map (w i) (w j) * T' *
-      star (HilbertTensor.map (w i) (w j))) * placeAll w := by
-    rw [← placeAll_mul_placePair_mul_star hw, mul_assoc, hP, mul_one]
-  have hs : star (HilbertTensor.map (w i) (w j)) * HilbertTensor.map (w i) (w j) = 1 :=
-    Unitary.star_mul_self_of_mem (HilbertTensor.map_mem_unitary (hw i) (hw j))
-  rw [hd, mul_assoc, hc, ← mul_assoc, ← map_mul]
-  congr 2
-  rw [mul_assoc, ← mul_assoc (star _), ← mul_assoc (star _), hs, one_mul, ← mul_assoc, ← hT,
-    mul_assoc, hQ, mul_one]
-
 /-! ### The even gates -/
 
 section moves
 
 variable [NeZero n]
-
-/-- On a ring of even length neighbouring labels have different parity. -/
-private theorem val_sub_one_mod_two (hn : Even n) (i : Fin n) :
-    (i - 1).val % 2 = (i.val + 1) % 2 := by
-  obtain ⟨d, hd⟩ := hn
-  have hn₀ := NeZero.pos n
-  have h1 : ((1 : Fin n) : ℕ) = 1 := by
-    rw [Fin.val_one', Nat.mod_eq_of_lt (by omega)]
-  have hi := i.isLt
-  rw [Fin.sub_def]
-  simp only [h1]
-  rcases Nat.eq_zero_or_pos i.val with h | h
-  · rw [h, add_zero, Nat.mod_eq_of_lt (show n - 1 < n by omega)]
-    omega
-  · rw [show n - 1 + i.val = i.val - 1 + n by omega, Nat.add_mod_right,
-      Nat.mod_eq_of_lt (show i.val - 1 < n by omega)]
-    omega
 
 /-- The gates of some even cuts change the frames of the slots at these cuts from `u` to `u'`. -/
 private theorem prod_even_mul_placeAll (hn : Even n) (hi : ∀ i : Fin n, i - 1 ≠ i)
@@ -141,7 +47,7 @@ private theorem prod_even_mul_placeAll (hn : Even n) (hi : ∀ i : Fin n, i - 1 
     rw [List.nodup_cons] at hL
     have hi₀ := hL' i List.mem_cons_self
     have hL₀ : ∀ i ∈ L, i.val % 2 = 0 := fun k hk ↦ hL' k (List.mem_cons_of_mem _ hk)
-    have hpar := val_sub_one_mod_two hn
+    have hpar := Fin.val_sub_one_mod_two hn
     -- The slots `i - 1` and `i` belong to no other even cut.
     have h₁ : ¬ (i ∈ L ∨ i + 1 ∈ L) := by
       rintro (h | h)
@@ -183,7 +89,7 @@ private theorem prod_all_even_mul_placeAll (hn : Even n) (hi : ∀ i : Fin n, i 
   congr 2
   funext l
   refine ite_eq_left ?_
-  have := val_sub_one_mod_two hn (l + 1)
+  have := Fin.val_sub_one_mod_two hn (l + 1)
   rw [add_sub_cancel_right] at this
   simp only [List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq]
   omega

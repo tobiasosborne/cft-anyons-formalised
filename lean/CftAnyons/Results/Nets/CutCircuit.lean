@@ -12,6 +12,7 @@ public import CftAnyons.Defs.PairWindow
 public import CftAnyons.Defs.TensorPairPlace
 public import CftAnyons.Defs.TensorSlots
 import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.PairGateLayers
 import CftAnyons.Results.Nets.SpreadIsometry
@@ -34,19 +35,6 @@ open HilbertTensorPow
 
 /-! ### Neighbouring labels -/
 
-/-- On a ring with an even number of labels, neighbours have different parities. -/
-private theorem val_sub_one_mod_two {N : ℕ} [NeZero N] (hN : Even N) (i : Fin N) :
-    (i - 1).val % 2 ≠ i.val % 2 := by
-  have h : i.val = ((i - 1).val + 1) % N := by
-    conv_lhs => rw [← sub_add_cancel i 1, Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod]
-  obtain ⟨d, rfl⟩ := hN
-  have := (i - 1).isLt
-  rcases (by omega : (i - 1).val + 1 < d + d ∨ (i - 1).val + 1 = d + d) with h' | h'
-  · rw [Nat.mod_eq_of_lt h'] at h
-    omega
-  · rw [h', Nat.mod_self] at h
-    omega
-
 /-- The pairs of old labels at the cuts of one parity are disjoint. -/
 private theorem pairwise_cuts {N : ℕ} [NeZero N] (hN : Even N) (r : ℕ) :
     ((List.finRange N).filter fun i ↦ i.val % 2 = r).Pairwise fun i j ↦
@@ -58,9 +46,13 @@ private theorem pairwise_cuts {N : ℕ} [NeZero N] (hN : Even N) (r : ℕ) :
   simp only [evenLabel.injective.ne_iff]
   refine ⟨fun h ↦ hij (sub_left_injective h), ?_, ?_, hij⟩
   · intro h
-    exact val_sub_one_mod_two hN i (by rw [h, hi', hj'])
+    have := Fin.val_sub_one_mod_two hN i
+    rw [h] at this
+    omega
   · intro h
-    exact val_sub_one_mod_two hN j (by rw [← h, hi', hj'])
+    have := Fin.val_sub_one_mod_two hN j
+    rw [← h] at this
+    omega
 
 /-- The pairs of an old label and the new label after it are disjoint. -/
 private theorem pairwise_cells (N : ℕ) : (List.finRange N).Pairwise fun i j ↦

@@ -71,16 +71,7 @@ theorem exists_isShorterThan_superarc {a b c d ρ : ℝ} (hab : a < b) (hb : b <
     (hm : ¬Disjoint (ofTurnIoo a b hab hb : Set (OnePoint ℝ)) (ofTurnIoo c d hcd hd)) :
     ∃ L : ProperArc, L.IsShorterThan ρ ∧ ofTurnIoo a b hab hb ≤ L ∧ ofTurnIoo c d hcd hd ≤ L := by
   obtain ⟨p, ⟨s, hs, rfl⟩, ⟨t, ht, he⟩⟩ := not_disjoint_iff.1 hm
-  obtain ⟨k, hk⟩ : ∃ k : ℤ, s = t + k := by
-    -- Move `t` into the turn that starts at `s`.
-    refine ⟨-⌊t - s⌋, ?_⟩
-    have hper := circleTurnPoint_periodic.int_mul (-⌊t - s⌋) t
-    have h₀ := Int.floor_le (t - s)
-    have h₁ := Int.lt_floor_add_one (t - s)
-    have := circleTurnPoint_injOn_Ico s ⟨le_rfl, by linarith⟩
-      (x₂ := t + (-⌊t - s⌋ : ℤ) * 1) ⟨by push_cast; linarith, by push_cast; linarith⟩
-      (by rw [hper, he])
-    simpa using this
+  obtain ⟨k, hk⟩ := exists_int_of_circleTurnPoint_eq he.symm
   obtain ⟨hs₁, hs₂⟩ := hs
   obtain ⟨ht₁, ht₂⟩ := ht
   have hlt : min a (c + k) < max b (d + k) :=

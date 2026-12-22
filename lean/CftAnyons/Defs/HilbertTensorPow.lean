@@ -422,6 +422,16 @@ theorem permUnitary_place [CompleteSpace E] (σ : Equiv.Perm (Fin n)) (i : Fin n
   congr 1
   simpa using Function.update_comp_eq_of_injective x σ.symm.injective (σ i) (a (x i))
 
+/-- Conjugation by a permutation moves a placement to the destination slot.
+`db: tensor-permutation` -/
+theorem permUnitary_conj_place [CompleteSpace E] (σ : Equiv.Perm (Fin n)) (k : Fin n)
+    (a : E →L[ℂ] E) : (permUnitary (E := E) σ).conjStarAlgEquiv (place k a) = place (σ k) a := by
+  ext z
+  rw [LinearIsometryEquiv.conjStarAlgEquiv_apply_apply]
+  have := congrArg (fun S : HilbertTensorPow E n →L[ℂ] HilbertTensorPow E n ↦
+    S ((permUnitary (E := E) σ).symm z)) (permUnitary_place σ k a)
+  simpa using this
+
 private theorem exists_pad (ω : E) (hω : ‖ω‖ = 1) (i : Fin (n + 1)) :
     ∃ f : HilbertTensorPow E n →ₗᵢ[ℂ] HilbertTensorPow E (n + 1),
       ∀ x, f (ptmul x) = ptmul (Fin.insertNth i ω x) := by

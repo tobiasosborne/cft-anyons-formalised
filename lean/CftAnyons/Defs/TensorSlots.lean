@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.ForMathlib.InnerProductFamily
+import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.CStarAlgebra.Spectrum
@@ -100,11 +101,6 @@ theorem map_mem_unitary {a : H →L[ℂ] H} (ha : a ∈ unitary (H →L[ℂ] H))
   · rw [star_map, ← HilbertTensorPow.map_mul, Unitary.mul_star_self_of_mem ha,
       HilbertTensorPow.map_one]
 
-private theorem norm_le_one {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
-    [CompleteSpace K] {a : K →L[ℂ] K} (ha : a ∈ unitary (K →L[ℂ] K)) : ‖a‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
-    rw [one_mul]; exact ((Unitary.linearIsometryEquiv ⟨a, ha⟩).norm_map ξ).le
-
 /-- The tensor powers of a strongly continuous family of unitaries are strongly continuous.
 `db: operator-tensor-power` -/
 theorem continuous_map {X : Type*} [TopologicalSpace X] {u : X → unitary (H →L[ℂ] H)}
@@ -114,8 +110,8 @@ theorem continuous_map {X : Type*} [TopologicalSpace X] {u : X → unitary (H �
     ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span dense_span_ptmul
       zero_le_two (Filter.Eventually.of_forall fun s ↦ ?_) ?_ z
   · linarith [norm_sub_le (map n (u s : H →L[ℂ] H)) (map n (u s₀ : H →L[ℂ] H)),
-      norm_le_one (map_mem_unitary (n := n) (u s).2),
-      norm_le_one (map_mem_unitary (n := n) (u s₀).2)]
+      ContinuousLinearMap.norm_le_one_of_mem_unitary (map_mem_unitary (n := n) (u s).2),
+      ContinuousLinearMap.norm_le_one_of_mem_unitary (map_mem_unitary (n := n) (u s₀).2)]
   · rintro _ ⟨v, rfl⟩
     simp only [map_ptmul]
     exact (continuous_ptmul.comp (continuous_pi fun i ↦ hu (v i))).tendsto s₀

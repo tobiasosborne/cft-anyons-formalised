@@ -54,6 +54,22 @@ structure IsTwoCopyTransition (A : CircleNet H) (x r : ℝ) (h₀ : 0 < r) (h₁
       (A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)))
       (A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)))
 
+/-- The algebra of an arc in the left shoulder goes to the first copy.
+`db: circle-net-two-copy-transition` -/
+theorem IsTwoCopyTransition.left_of_subset {A : CircleNet H} {x r : ℝ} {h₀ : 0 < r}
+    {h₁ : r < 1 / 8} {W : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hW : A.IsTwoCopyTransition x r h₀ h₁ W)
+    {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x - 1 / 8) (x - r))
+    {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : W.conjStarAlgEquiv a = HilbertTensor.map a 1 :=
+  hW.left a (A.algebras.monotone hI ha)
+
+/-- The algebra of an arc in the right shoulder goes to the second copy.
+`db: circle-net-two-copy-transition` -/
+theorem IsTwoCopyTransition.right_of_subset {A : CircleNet H} {x r : ℝ} {h₀ : 0 < r}
+    {h₁ : r < 1 / 8} {W : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hW : A.IsTwoCopyTransition x r h₀ h₁ W)
+    {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x + r) (x + 1 / 8))
+    {a : H →L[ℂ] H} (ha : a ∈ A.algebras I) : W.conjStarAlgEquiv a = HilbertTensor.map 1 a :=
+  hW.right a (A.algebras.monotone hI ha)
+
 end CircleNet
 
 /-! ### The trivial net -/

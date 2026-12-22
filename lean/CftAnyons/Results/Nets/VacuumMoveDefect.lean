@@ -6,6 +6,9 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.MovingVacuum
+import CftAnyons.ForMathlib.FinCyclic
+import CftAnyons.ForMathlib.IsometryCompression
+import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.MovingVacuum
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -66,16 +69,12 @@ variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (D : MovingVacu
 /-- The configurations of the cuts of stage `k`. -/
 private abbrev Cuts (k : ℕ) : Type := Fin (cutCount D.m k) → UnitAddCircle
 
-private theorem sub_one_ne (k : ℕ) (i : Fin (cutCount D.m k)) : i - 1 ≠ i := fun he ↦ by
-  have hm : 2 ≤ D.m := by
-    obtain ⟨j, hj⟩ := D.even
-    have := NeZero.ne D.m
-    omega
-  have hn : 2 ≤ cutCount D.m k := by
-    rw [cutCount_eq]; exact hm.trans (Nat.le_mul_of_pos_left _ (by positivity))
-  have h := congrArg Fin.val (sub_eq_self.1 he)
-  rw [Fin.val_one', Fin.val_zero, Nat.mod_eq_of_lt (by omega)] at h
-  exact one_ne_zero h
+private theorem sub_one_ne (k : ℕ) (i : Fin (cutCount D.m k)) : i - 1 ≠ i := by
+  refine Fin.sub_one_ne_self ?_ i
+  obtain ⟨j, hj⟩ := D.even
+  have := NeZero.ne D.m
+  rw [cutCount_eq]
+  exact (by omega : 2 ≤ D.m).trans (Nat.le_mul_of_pos_left _ (by positivity))
 
 /-- Stage `k` at the cuts `x`, with the cuts moved to `x'` and to the radius of stage `k + 1`. -/
 private noncomputable def moved (k : ℕ) (x x' : D.Cuts k) :
@@ -102,21 +101,9 @@ private theorem continuous_moveGates (k : ℕ) (z : HilbertTensorPow H (cutCount
       (D.sub_one_ne k))).2 z
 
 private theorem continuous_moved (k : ℕ) (η : H) :
-    Continuous fun p : D.Cuts k × D.Cuts k ↦ D.moved k p.1 p.2 η := by
-  let G (p : D.Cuts k × D.Cuts k) :=
-    moveGates (fun i ↦ D.W k (p.1 i)) fun i ↦ D.W (k + 1) (p.2 i)
-  have hJ := (D.continuous_movingVacuum k η).comp (continuous_fst (Y := D.Cuts k))
-  refine continuous_iff_continuousAt.2 fun p₀ ↦ tendsto_iff_norm_sub_tendsto_zero.2 ?_
-  have h₁ := tendsto_iff_norm_sub_tendsto_zero.1 (hJ.tendsto p₀)
-  have h₂ := tendsto_iff_norm_sub_tendsto_zero.1
-    ((D.continuous_moveGates k (D.movingVacuum k p₀.1 η)).tendsto p₀)
-  refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun p ↦ ?_) (by simpa using h₁.add h₂)
-  calc ‖(G p).val (D.movingVacuum k p.1 η) - (G p₀).val (D.movingVacuum k p₀.1 η)‖
-      = ‖(G p).val (D.movingVacuum k p.1 η - D.movingVacuum k p₀.1 η) +
-          ((G p).val (D.movingVacuum k p₀.1 η) - (G p₀).val (D.movingVacuum k p₀.1 η))‖ := by
-        rw [map_sub]; congr 1; abel
-    _ ≤ _ := (norm_add_le _ _).trans_eq
-        (congrArg (· + _) ((Unitary.linearIsometryEquiv (G p)).norm_map _))
+    Continuous fun p : D.Cuts k × D.Cuts k ↦ D.moved k p.1 p.2 η :=
+  continuous_apply_of_norm_le_one (fun _ ↦ norm_le_one_of_mem_unitary (moveGates _ _).2)
+    (D.continuous_moveGates k) ((D.continuous_movingVacuum k η).comp continuous_fst)
 
 /-- The error of moving the cuts from `x` to `x'`. -/
 private noncomputable def defect (k : ℕ) (x x' : D.Cuts k) :

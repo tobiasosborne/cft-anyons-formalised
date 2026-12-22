@@ -9,6 +9,7 @@ public import CftAnyons.Defs.BinWords
 public import CftAnyons.Defs.CellArc
 public import CftAnyons.Defs.CutCode
 import CftAnyons.Defs.WindowOperator
+import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.Results.Nets.MovingVacuum
 import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
@@ -98,41 +99,14 @@ section places
 
 variable {n : ℕ} [NeZero n]
 
-/-- A point lies in one bin only. -/
-private theorem cellBin_eq {i i' : ZMod n} {p : OnePoint ℝ} (h : p ∈ cellBin n i)
-    (h' : p ∈ cellBin n i') : i = i' := by
-  have hn₀ : (0 : ℝ) < n := by exact_mod_cast NeZero.pos n
-  have hsub {i : ZMod n} {s : ℝ} (hs : s ∈ Ico ((i.val : ℝ) / n) (((i.val + 1 : ℕ) : ℝ) / n)) :
-      s ∈ Ico (0 : ℝ) (0 + 1) := by
-    refine ⟨le_trans (by positivity) hs.1, hs.2.trans_le ?_⟩
-    rw [zero_add, div_le_one hn₀]
-    exact_mod_cast i.val_lt
-  obtain ⟨s, hs, rfl⟩ := h
-  obtain ⟨s', hs', he⟩ := h'
-  obtain rfl := circleTurnPoint_injOn_Ico 0 (hsub hs') (hsub hs) he
-  have h₁ := (div_le_iff₀ hn₀).1 hs.1
-  have h₂ := (lt_div_iff₀ hn₀).1 hs.2
-  have h₃ := (div_le_iff₀ hn₀).1 hs'.1
-  have h₄ := (lt_div_iff₀ hn₀).1 hs'.2
-  have a₁ : i.val < i'.val + 1 := by exact_mod_cast h₁.trans_lt h₄
-  have a₂ : i'.val < i.val + 1 := by exact_mod_cast h₃.trans_lt h₂
-  exact ZMod.val_injective n (by omega)
-
 /-- A turn over the point of a place lies in the bin of the place. Any lift is allowed. -/
 private theorem circleTurnPoint_mem_cellBin {g : ℕ} {p : ZMod n × Fin g} {t : ℝ}
     (ht : (t : UnitAddCircle) = gridPoint p) : circleTurnPoint t ∈ cellBin n p.1 := by
   have hn : (0 : ℝ) < n := by exact_mod_cast NeZero.pos n
   have hg : (0 : ℝ) < g := by exact_mod_cast p.2.pos
   rw [gridPoint, ZMod.toAddCircle_apply, ← AddCircle.coe_add] at ht
-  obtain ⟨z, hz⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).1
-    (show ((t - (p.1.val / n + p.2.val / (n * g)) : ℝ) : UnitAddCircle) = 0 by
-      rw [AddCircle.coe_sub, ht, sub_self])
-  obtain rfl : t = p.1.val / n + p.2.val / (n * g) + z := by
-    rw [zsmul_eq_mul, mul_one] at hz
-    linarith
-  have hz' (s : ℝ) : circleTurnPoint (s + z) = circleTurnPoint s := by
-    simpa using circleTurnPoint_periodic.int_mul z s
-  rw [hz']
+  obtain ⟨z, rfl⟩ := UnitAddCircle.exists_int_of_coe_eq ht
+  rw [circleTurnPoint_add_int]
   have h₁ : (p.2.val : ℝ) / (n * g) < 1 / n := by
     rw [div_lt_div_iff₀ (by positivity) hn, one_mul, mul_comm (n : ℝ)]
     exact mul_lt_mul_of_pos_right (by exact_mod_cast p.2.isLt) hn
@@ -148,18 +122,7 @@ private theorem fst_mem_cyclicArc {g r : ℕ} {j : ZMod n} (hr : 0 < r) (hrn : r
   change _ ∈ (cellArc n r j hr hrn : Set (OnePoint ℝ)) at h
   rw [coe_cellArc_eq_interior] at h
   obtain ⟨i, hi, h'⟩ := mem_iUnion₂.1 (interior_subset h)
-  exact cellBin_eq (circleTurnPoint_mem_cellBin ht) h' ▸ hi
-
-/-- The cut after `i`, read on the circle, is the cut `i + 1`, also after the last cut. -/
-private theorem coe_nextCut (y : Fin n → ℝ) (i : Fin n) :
-    (nextCut y i : UnitAddCircle) = y (i + 1) := by
-  unfold nextCut
-  split_ifs with h
-  · rfl
-  · have h₀ : i + 1 = 0 := Fin.ext (by
-      rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod, Fin.val_zero,
-        show i.val + 1 = n by omega, Nat.mod_self])
-    rw [h₀, AddCircle.coe_add, AddCircle.coe_period, add_zero]
+  exact cellBin_eq_of_mem (circleTurnPoint_mem_cellBin ht) h' ▸ hi
 
 omit [NeZero n] in
 /-- Places with the same mask agree at every label that is in the window. -/

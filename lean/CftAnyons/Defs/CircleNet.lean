@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.CellArc
 public import CftAnyons.Defs.TrivialMobiusNet
 import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Order.DenselyOrdered
@@ -21,6 +22,32 @@ namespace CftAnyons
 `db: compactly-inside` -/
 def ProperArc.CompactlyInside (J I : ProperArc) : Prop :=
   closure (J : Set (OnePoint ℝ)) ⊆ (I : Set (OnePoint ℝ))
+
+/-- `I ⋐ J` in turns from one cut: with a common chart the ends of `I` lie strictly between those
+of `J`. `db: compactly-inside` -/
+theorem ProperArc.CompactlyInside.exists_turns {I J : ProperArc} (h : I.CompactlyInside J) :
+    ∃ a a' b' b : ℝ, a < a' ∧ a' < b' ∧ b' < b ∧ b < a + 1 ∧
+      (I : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a' b' ∧
+      (J : Set (OnePoint ℝ)) = circleTurnPoint '' Ioo a b := by
+  obtain ⟨p, hp⟩ := J.2.2.2
+  rw [interior_compl] at hp
+  obtain ⟨c, rfl⟩ := circleTurnPoint_surjective p
+  have hcI : circleTurnPoint c ∉ closure (I : Set (OnePoint ℝ)) :=
+    fun hc ↦ hp (subset_closure (h hc))
+  obtain ⟨a, b, hca, hab, hbc, hJ⟩ := J.turnArc_of_cut hp
+  obtain ⟨a', b', hca', hab', hbc', hI⟩ := I.turnArc_of_cut hcI
+  have hcl : closure (I : Set (OnePoint ℝ)) = circleTurnPoint '' Icc a' b' := by
+    rw [hI, closure_turnPoint_image_Ioo hab']
+  have key : ∀ x ∈ Icc a' b', x ∈ Ioo a b := by
+    intro x hx
+    have hxJ : circleTurnPoint x ∈ (J : Set (OnePoint ℝ)) :=
+      h (by rw [hcl]; exact mem_image_of_mem _ hx)
+    rw [hJ] at hxJ
+    obtain ⟨y, hy, he⟩ := hxJ
+    rwa [← circleTurnPoint_injOn_Ico c ⟨(hca.trans hy.1).le, hy.2.trans hbc⟩
+      ⟨hca'.le.trans hx.1, hx.2.trans_lt hbc'⟩ he]
+  exact ⟨a, a', b', b, (key a' (left_mem_Icc.2 hab'.le)).1, hab',
+    (key b' (right_mem_Icc.2 hab'.le)).2, by linarith, hI, hJ⟩
 
 private theorem closure_coe_Ioo {a b : ℝ} (hab : a < b) :
     closure (((↑) : ℝ → OnePoint ℝ) '' Ioo a b) = ((↑) : ℝ → OnePoint ℝ) '' Icc a b := by
