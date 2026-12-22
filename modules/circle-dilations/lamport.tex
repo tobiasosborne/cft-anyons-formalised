@@ -1,0 +1,125 @@
+\modulehead{circle-dilations}{Explicit dilations and arc extensions in the diffeomorphism group of the circle}
+\begin{statement}
+\texttt{dilation}. Let $a<u\le c\le v<b\le a+1$ be real. There are $F\colon\RR\times\RR\to\RR$, smooth, and
+$h_s\in\CircDiff$ \dref{circle-diffeo-group} for $0<s\le1$ such that $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$
+\dref{circle-turn-point} for all real $t$ and $F(s,\cdot)$ is strictly increasing for $0<s\le1$;
+$F(s,t)=c+s(t-c)$ for $t\in[u,v]$ and $F(s,t)=t$ for $t\in[b,a+1]$, for every real $s$; $h_1=1$; and for
+$0<s\le1$ the closure of $\{p : h_sp\ne p\}$ lies in $\{\TurnPt{t} : a<t<b\}$.
+
+\par\texttt{map\_turn\_arc}. Let $g$ be a homeomorphism of the circle and $f\colon\RR\to\RR$ strictly increasing and
+continuous with $g(\TurnPt{t})=\TurnPt{f(t)}$ for all $t$. If $a<b<a+1$ and $f(b)<f(a)+1$, then
+$g\,\TurnArc{a}{b}=\TurnArc{f(a)}{f(b)}$ \dref{proper-arc-image}, \dref{turn-arc}.
+
+\par\texttt{compl\_turn\_arc}. For $a<b<a+1$ the complementary arc \dref{complementary-circle-arc} of
+$\TurnArc{a}{b}$ is $\TurnArc{b}{a+1}$.
+
+\par\texttt{left\_extension}. There is $g\in\CircDiff$ with
+$g\,\TurnArc{-1/4}{-1/128}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ such that the closure of $\{p : gp\ne p\}$ lies in
+$\TurnArc{-1/128}{7/8}$. That arc is disjoint from $\TurnArc{-1/8}{-1/128}$.
+
+\par\texttt{right\_extension}. There is $g\in\CircDiff$ with
+$g\,\TurnArc{1/128}{1/4}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$ such that the closure of $\{p : gp\ne p\}$ lies in
+$\TurnArc{-7/8}{1/128}$. That arc is disjoint from $\TurnArc{1/128}{1/8}$.
+\end{statement}
+
+\begin{proof}
+\step{1}{1} The map $t\mapsto\TurnPt{t}$ from $\RR$ to the circle is continuous and surjective, $\TurnPt{t+1}=\TurnPt{t}$
+for all $t$, and it is injective on $[x,x+1)$ for every real $x$. Hence $\TurnPt{t}=\TurnPt{t'}$ if and only if
+$t-t'\in\ZZ$.
+\pf By \dref{circle-turn-point} it is $t\mapsto\ee^{2\pi\ii t}$ followed by the inverse of the Cayley homeomorphism, and
+$t\mapsto\ee^{2\pi\ii t}$ has these properties as a map onto the unit circle. For the last sentence choose
+$n\in\ZZ$ with $t'+n\in[t,t+1)$; then $\TurnPt{t'+n}=\TurnPt{t}$ forces $t'+n=t$.
+
+\step{1}{2} For $a<b<a+1$ one has $\TurnArc{a+1}{b+1}=\TurnArc{a}{b}$.
+\pf By \dref{turn-arc} the points are $\TurnPt{t+1}$ and $\TurnPt{t}$ for $a<t<b$. Use step 1.
+
+\step{1}{3} \texttt{map\_turn\_arc} holds.
+\pf The points of $g\,\TurnArc{a}{b}$ are $g(\TurnPt{t})=\TurnPt{f(t)}$ with $a<t<b$, by \dref{proper-arc-image} and
+\dref{turn-arc}. Since $f$ is strictly increasing, $f$ maps $(a,b)$ into $(f(a),f(b))$, and onto it by the intermediate
+value theorem. As $f(a)<f(b)<f(a)+1$, the arc $\TurnArc{f(a)}{f(b)}$ is defined, and it has the same points.
+
+\step{1}{4} \texttt{compl\_turn\_arc} holds.
+\pf By \dref{complementary-circle-arc} the points of $\NetArcCompl{\TurnArc{a}{b}}$ are the interior of the complement of
+$\TurnArc{a}{b}$, that is, the complement of its closure, and by \dref{turn-arc} the closure is
+$\{\TurnPt{t} : a\le t\le b\}$. By step 1 each point of the circle is $\TurnPt{t}$ for exactly one $t\in[a,a+1)$, and
+$[a,b]\subset[a,a+1)$. So the complement of the closure is $\{\TurnPt{t} : b<t<a+1\}=\TurnArc{b}{a+1}$. This arc is
+defined because $b<a+1<b+1$.
+
+\step{1}{5} Let $a<u\le c\le v<b\le a+1$ and choose $a'\in(a,u)$ and $b'\in(v,b)$. There is a smooth
+$\beta\colon\RR\to\RR$ with $\beta(t)=t-c$ on $[u,v]$, $\beta(t)=0$ for $t\notin(a',b')$, and $\beta'(t)\le1$ for all $t$.
+\pf Let $\theta\colon\RR\to[0,1]$ be smooth and nondecreasing with $\theta(x)=0$ for $x\le0$ and $\theta(x)=1$ for
+$x\ge1$; for instance $\theta(x)=\varphi(x)/(\varphi(x)+\varphi(1-x))$ with $\varphi(x)=\ee^{-1/x}$ for $x>0$ and
+$\varphi(x)=0$ for $x\le0$. Let $p(t)=\theta((t-a')/(u-a'))$, $q(t)=\theta((b'-t)/(b'-v))$ and
+$\beta(t)=(t-c)\,p(t)\,q(t)$. On $[u,v]$ both $p$ and $q$ are $1$; $p=0$ on $(-\infty,a']$ and $q=0$ on $[b',\infty)$.
+Moreover $\beta'=pq+(t-c)p'q+(t-c)q'p$ and $0\le pq\le1$. If $t\le c$ then $(t-c)p'(t)\le0$ because $p$ is nondecreasing;
+if $t>c$ then $t>u$, so $p=1$ near $t$ and $p'(t)=0$. If $t\ge c$ then $(t-c)q'(t)\le0$ because $q$ is nonincreasing; if
+$t<c$ then $t<v$, so $q'(t)=0$. Since $p,q\ge0$, $\beta'\le1$.
+
+\step{1}{6} With $a',b',\beta$ of step 5 there is a smooth $B\colon\RR\to\RR$ with $B(t+1)=B(t)$ for all $t$, $B=\beta$ on
+$[a,a+1]$, $B=0$ on $[b',a'+1]$, and $B'\le1$.
+\pf Let $B(t)=\beta(t-n)$ for the integer $n$ with $a+n\le t<a+n+1$. Then $B$ has period $1$ and equals $\beta$ on
+$[a,a+1)$; also $B(a+1)=\beta(a)=0=\beta(a+1)$, since $a<a'$ and $b'<b\le a+1$. Let $t_0\in\RR$ and
+$a+n\le t_0<a+n+1$. We claim $B(t)=\beta(t-n)$ for $t$ near $t_0$. For $a+n\le t<a+n+1$ this is the definition. This
+covers a neighbourhood of $t_0$ unless $t_0=a+n$; then for $t<t_0$ close to $t_0$ one has $t-n<a<a'$, so $\beta(t-n)=0$, and
+$B(t)=\beta(t-n+1)=0$ since $t-n+1$ is close to $a+1>b'$. So $B$ is smooth with $B'\le1$ by step 5. On $[b',a+1]$ one has
+$B=\beta=0$, because $a\le b'$ and $\beta=0$ on $[b',\infty)$. For $t\in[a+1,a'+1]$ one has $t-1\in[a,a']\subset[a,a+1]$, so
+$B(t)=B(t-1)=\beta(t-1)=0$.
+
+\step{1}{7} Let $F(s,t)=t-(1-s)B(t)$ with $B$ of step 6. Then $F$ is smooth on $\RR\times\RR$, and for all real $s,t$:
+$F(s,t+1)=F(s,t)+1$; $F(1,t)=t$; $F(s,t)=c+s(t-c)$ if $t\in[u,v]$; $F(s,t)=t$ if $t\in[b',a'+1]$, in particular if
+$t\in[b,a+1]$. If $0<s\le1$ then $\partial_tF(s,t)\ge s>0$ for all $t$.
+\pf All from step 6. On $[u,v]\subset[a,a+1]$, $B(t)=t-c$ and $t-(1-s)(t-c)=c+s(t-c)$. The inclusion
+$[b,a+1]\subset[b',a'+1]$ holds since $b'<b$ and $a<a'$. Finally
+$\partial_tF=1-(1-s)B'(t)\ge1-(1-s)=s$, since $1-s\ge0$ and $B'\le1$.
+
+\step{1}{8} For $0<s\le1$ the function $f_s=F(s,\cdot)$ is a strictly increasing bijection of $\RR$, smooth with smooth
+inverse, and $f_s^{-1}(t+1)=f_s^{-1}(t)+1$ for all $t$.
+\pf By step 7 its derivative is positive, so $f_s$ is strictly increasing. By $f_s(n)=f_s(0)+n$ for $n\in\ZZ$ and the
+intermediate value theorem it is onto. The inverse is smooth by the inverse function theorem. Apply $f_s^{-1}$ to
+$f_s(f_s^{-1}(t)+1)=t+1$.
+
+\step{1}{9} For $0<s\le1$ there is a unique $h_s\in\CircDiff$ with $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ for all $t$.
+\pf By steps 1 and 7, $\TurnPt{F(s,t)}$ depends only on $\TurnPt{t}$, so the formula defines one map $h_s$ of the circle.
+Likewise $\TurnPt{t}\mapsto\TurnPt{f_s^{-1}(t)}$ is well defined by step 8, and it is the inverse of $h_s$. Both are
+continuous: $t\mapsto\TurnPt{t}$ is a continuous map of the compact interval $[0,1]$ onto the circle, a Hausdorff space, hence
+a quotient map, and $t\mapsto\TurnPt{F(s,t)}$ and $t\mapsto\TurnPt{f_s^{-1}(t)}$ are continuous. So $h_s$ is a homeomorphism, and
+$f_s$ is a lift of it as \dref{circle-diffeo-group} requires, by steps 7 and 8.
+
+\step{1}{10} $h_1=1$.
+\pf $h_1(\TurnPt{t})=\TurnPt{F(1,t)}=\TurnPt{t}$ by step 7, and every point is some $\TurnPt{t}$ by step 1.
+
+\step{1}{11} For $0<s\le1$ the closure of $\{p : h_sp\ne p\}$ lies in $\{\TurnPt{t} : a'\le t\le b'\}$, hence in
+$\{\TurnPt{t} : a<t<b\}$.
+\pf Let $h_sp\ne p$. By step 1, $p=\TurnPt{t}$ with $t\in[a',a'+1)$. If $t>b'$, then $F(s,t)=t$ by step 7 and $h_sp=p$, a
+contradiction. So $t\in[a',b']$. The set $\{\TurnPt{t} : a'\le t\le b'\}$ is the continuous image of a compact interval,
+hence closed, and contains the closure. Finally $a<a'$ and $b'<b$.
+
+\step{1}{12} \texttt{dilation} holds, with the additional property $F(s,t+1)=F(s,t)+1$ for all real $s,t$.
+\pf Steps 7, 8, 9, 10 and 11.
+
+\step{1}{13} \texttt{left\_extension} holds, except for its last sentence.
+\pf Take step 12 with $a=-1/128$, $u=-1/256$, $c=0$, $v=3/4$, $b=7/8$, where $b\le a+1=127/128$, and let $g=h_s$,
+$f=F(s,\cdot)$ with $s=1/96$. The closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-1/128}{7/8}$. By step 2,
+$\TurnArc{-1/4}{-1/128}=\TurnArc{3/4}{127/128}$. Here $f(3/4)=\frac1{96}\cdot\frac34=\frac1{128}$ since $3/4\in[u,v]$, and
+$f(127/128)=127/128$ since $127/128\in[b,a+1]$. As $127/128<1/128+1$, step 3 gives
+$g\,\TurnArc{-1/4}{-1/128}=\TurnArc{1/128}{127/128}$. This is $\NetArcCompl{\TurnArc{-1/128}{1/128}}$ by step 4.
+
+\step{1}{14} \texttt{right\_extension} holds, except for its last sentence.
+\pf Take step 12 with $a=-7/8$, $u=-3/4$, $c=0$, $v=1/256$, $b=1/128$, where $b\le a+1=1/8$, and let $g=h_s$,
+$f=F(s,\cdot)$ with $s=1/96$. The closure of $\{p : gp\ne p\}$ lies in $\TurnArc{-7/8}{1/128}$. Here $f(1/128)=1/128$ since
+$1/128\in[b,a+1]$, and $f(1/4)=f(-3/4)+1=-\frac1{96}\cdot\frac34+1=\frac{127}{128}$ since $-3/4\in[u,v]$. Step 3 gives
+$g\,\TurnArc{1/128}{1/4}=\TurnArc{1/128}{127/128}$. This is $\NetArcCompl{\TurnArc{-1/128}{1/128}}$ by step 4.
+
+\step{1}{15} $\TurnArc{-1/128}{7/8}$ is disjoint from $\TurnArc{-1/8}{-1/128}$, and $\TurnArc{-7/8}{1/128}$ is disjoint from
+$\TurnArc{1/128}{1/8}$.
+\pf By step 2, $\TurnArc{-1/8}{-1/128}=\TurnArc{7/8}{127/128}$. The intervals $(-1/128,7/8)$ and $(7/8,127/128)$ are disjoint
+and lie in $[-1/128,127/128)$. The intervals $(-7/8,1/128)$ and $(1/128,1/8)$ are disjoint and lie in $[-7/8,1/8)$. Use
+injectivity from step 1.
+
+\qedstep{1} \pf The outputs are steps 12, 3 and 4, steps 13 and 15, and steps 14 and 15.
+\end{proof}
+
+\begin{remark}
+The family $h_s$ is linear in $s$ at the level of lifts and is not a one-parameter group. The disjointness of step 15 is part
+of the statement but not of the Lean types of the two extensions.
+\end{remark}
