@@ -40,9 +40,6 @@ private theorem twoWords_splitChildren {n : ℕ} [NeZero n] [NeZero (2 * n)]
   change (w (2 * _ + (0 : ℕ)), w (2 * _ + (1 : ℕ))) = _
   simp
 
--- heartbeats: elaborating the tensor and finite basis comparisons requires dependent coercions.
-set_option maxHeartbeats 1000000 in
--- Several basis comparisons refer to the same parent and child word types.
 /-- `module: pair-step-approximation.pair` -/
 theorem exists_spin_pair_step {β β' E E' : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E] [NormedAddCommGroup E']
