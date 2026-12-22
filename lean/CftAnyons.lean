@@ -223,6 +223,7 @@ import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
+import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.CompressionClosed
@@ -456,6 +457,7 @@ import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 import CftAnyons.Results.Carrier.UnitSpinLift
 import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fermion.AlternatingStandardSubspace
+import CftAnyons.Results.Fermion.EvenDuality
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fusion.AngularCollars
 import CftAnyons.Results.Fusion.AnnulusHeat
