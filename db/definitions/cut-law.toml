@@ -63,7 +63,7 @@ term = "step from one configuration of cuts to a finer one"
 statement = '''Let $N\ge1$, let $W_x,W'_x,S_x\colon H\to\HTensor{H}{H}$, $x\in\Circ$, be unitaries \dref{hilbert-tensor} and $\omega\in H$ a unit vector. For $x\colon\upto{N}\to\Circ$ and $z\colon\upto{2N}\to\Circ$ the step from $x$ to $z$ is $\CutInserts{S'}{V'}\,\SlotFill{e}{\omega}\,\CutMoves{V}{V''}\colon\HTensorPow{H}{N}\to\HTensorPow{H}{2N}$ \dref{cut-inserts}, \dref{tensor-slot-filling}, \dref{cut-moves} with $e(i)=2i$, $V_i=W_{x_i}$, $V''_i=W'_{z_{2i}}$, $S'_i=S_{z_{2i+1}}$ and $V'_i=W'_{z_{2i+1}}$ \dref{even-label}, \dref{odd-label}.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/CutCode. No net. An isometry. If the even entries of z are x, it is the step of the recursion of moving-vacuum. In the circuit the even entries are children of x on the finer grid, and the moves correct the rounding.'''
 lean = "CftAnyons.cutStep"
-lean_status = "todo"
+lean_status = "project"
 uses = ["hilbert-tensor", "hilbert-tensor-power", "cut-moves", "cut-inserts", "tensor-slot-filling", "even-label", "odd-label", "circle"]
 lean_form = '''noncomputable def cutStep {N : ℕ} [NeZero N] (W W' S : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H)) (ω : H)
     (hω : ‖ω‖ = 1) (x : Fin N → UnitAddCircle) (z : Fin (2 * N) → UnitAddCircle) :
@@ -78,7 +78,7 @@ term = "encoding at given places in moving coordinates"
 statement = '''Let $r_x$, $x\in\Circ$, be unitaries of $H$. For places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ the moving fibre is $\iota_x\PlaceAll{a}\colon\HTensorPow{H}{N}\to\mathcal D$ with the encoding $\iota_x$ \dref{word-fibre} and $a_l=r_{-p_l}$ \dref{tensor-place-all}, $p_l\in\Circ$ the point of the place $x_l$ \dref{grid-point}.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/CutCode. Slot l is turned back by the place of its label before it is written, so that a rotation of all cuts and of the vector is only a shift of the word. An isometry. In use r is circle-rotation.'''
 lean = "CftAnyons.movingFibre"
-lean_status = "todo"
+lean_status = "project"
 uses = ["word-fibre", "tensor-place-all", "grid-point", "hilbert-tensor-power", "circle", "unitary"]
 lean_form = '''noncomputable def movingFibre (r : UnitAddCircle → unitary (H →L[ℂ] H)) (b : HilbertBasis J ℂ H)
     (B : HilbertBasis (ZMod n → CutLetter (Fin N) g J) ℂ 𝒟) (x : Fin N → ZMod n × Fin g) :
@@ -93,7 +93,7 @@ statement = '''Let $N,n\ge1$, $n'=2n$, $2g'=Mg$, let $(b_j)_{j\in J}$ be a Hilbe
 Here $c$ runs over the maps $\upto{N}\to\upto{M}$ and $y$ over the maps $\upto{N}\to\Zmod{n'}\times\upto{g'}$, $x'_i$ is the child place of $x_i$ and $c_i$ \dref{child-place}, $z$ is the interleaving of $x'$ and $y$ \dref{interleave}, $\kappa_x$ and $\kappa'_z$ are the moving fibres for $r$ \dref{moving-fibre}, $G_{x,z}$ is the step from $x$ to $z$ for $W,W',S,\omega$ \dref{cut-step}, $g_\varepsilon$ is \dref{hat-amplitude}, places are read as points of $\Circ$ \dref{grid-point}, and $i+1$ is taken modulo $N$.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/CutCode. The interface between the circuit, which has this action where the cut law does not vanish, and the error estimate cut-code-error. No net and no law of cuts enters. Read by the tranche circuit on 2026-12-22. The Lean form takes any n' >= 1; the results assume n' = 2n.'''
 lean = "CftAnyons.IsCutRefinement"
-lean_status = "todo"
+lean_status = "project"
 uses = ["cut-letter", "child-place", "interleave", "moving-fibre", "cut-step", "hat-amplitude", "grid-point", "hilbert-tensor", "hilbert-tensor-power", "circle", "norm"]
 lean_form = '''def IsCutRefinement [NeZero N] (W W' S : UnitAddCircle → (H ≃ₗᵢ[ℂ] H ⊗̂ H)) (ω : H) (hω : ‖ω‖ = 1)
     (r : UnitAddCircle → unitary (H →L[ℂ] H)) (ε : ℝ) (b : HilbertBasis J ℂ H)
@@ -114,7 +114,7 @@ term = "code of the cuts on a grid"
 statement = '''Let $m,\xi,q,\dots$ be data of a moving vacuum for $A$ and $R$ \dref{moving-vacuum-data}, $k\in\NN$, $N_k$ the number of cuts \dref{cut-count}, $F_k$ the amplitude \dref{cut-law} for $\xi$ and the widths \dref{cut-jitter} of $q$, $n\ge1$, $g\in\NN$, $(b_j)_{j\in J}$ a Hilbert basis of $H$ and $B$ a Hilbert basis of $\mathcal D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ \dref{cut-letter}. The code is the bounded operator $\sum_x(ng)^{-N_k/2}F_k(x)\,\kappa_x\MovVac{k}{x}\colon H\to\mathcal D$, where $x$ runs over all maps $\upto{N_k}\to\Zmod{n}\times\upto{g}$, read as configurations in $\Circ$ \dref{grid-point}, $\kappa_x$ is the moving fibre for the rotations \dref{moving-fibre}, \dref{circle-rotation} and $\MovVac{k}{x}$ is \dref{moving-vacuum}.'''
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3, check audits/2026-12-22-cyclic-vector-code-design.md. File Defs/CutCode. The map T_k of the design. A finite sum. An isometry if 64 q 4^k divides ng (cut-code.isometry).'''
 lean = "CftAnyons.MovingVacuumData.cutCode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["moving-vacuum-data", "moving-vacuum", "cut-count", "cut-law", "cut-jitter", "cut-letter", "moving-fibre", "grid-point", "circle-rotation", "bounded-operators"]
 lean_form = '''noncomputable def MovingVacuumData.cutCode {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)}
     (D : MovingVacuumData A R) (k : ℕ) (b : HilbertBasis J ℂ H)
