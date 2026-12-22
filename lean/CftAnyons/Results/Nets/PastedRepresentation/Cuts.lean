@@ -171,8 +171,9 @@ theorem exists_core_or_middle (hx : IsCircleCuts x r) {I : ProperArc}
   · exact Or.inl (ProperArc.le_ofTurnIoo_of_mem (hx.gap i)
       (by linarith [hx.core_le_turn i, hx.zero_le i]) (hp i) (hend i) ⟨h, hlt⟩ hpI)
 
-/-- An arc around the cut `i` that misses the ends of its middle lies in the middle or in a shoulder,
-and the shoulders lie in the two cores next to the cut. `module: pasted-representation.cut_chart` -/
+/-- An arc around the cut `i` that misses the ends of its middle lies in the middle or in a
+shoulder, and the shoulders lie in the two cores next to the cut.
+`module: pasted-representation.cut_chart` -/
 theorem middle_or_shoulder (hx : IsCircleCuts x r) {i : Fin n} {l : ℝ} (hl : l ≤ 1 / 8)
     (hleft : x (i - 1) + r (i - 1) ≤ nextCut x (i - 1) - l)
     (hright : x i + l ≤ nextCut x i - r (i + 1)) {I : ProperArc}

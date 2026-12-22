@@ -11,7 +11,8 @@ public import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Results.Nets.ArcGeneration
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.ShortArcExtension
-import CftAnyons.Results.Nets.ShortArcExtension.Covariance
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+import Mathlib.Analysis.CStarAlgebra.Spectrum
 
 /-! # The pasted representation of a net along circle cuts
 
@@ -41,7 +42,7 @@ variable {A : CircleNet H}
 /-! ### The maps on cores and middles -/
 
 /-- The core of a cell (`inl`) or the middle of a cut (`inr`). -/
-private def piece (x r : Fin n → ℝ) : Fin n ⊕ Fin n → Set (OnePoint ℝ)
+private noncomputable def piece (x r : Fin n → ℝ) : Fin n ⊕ Fin n → Set (OnePoint ℝ)
   | .inl i => circleTurnPoint '' Ioo (x i + r i) (nextCut x i - r (i + 1))
   | .inr i => circleTurnPoint '' Ioo (x i - r i) (x i + r i)
 
@@ -49,7 +50,7 @@ private def piece (x r : Fin n → ℝ) : Fin n ⊕ Fin n → Set (OnePoint ℝ)
 private noncomputable def chart (hn : ∀ i : Fin n, i - 1 ≠ i) (W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     Fin n ⊕ Fin n → (H →L[ℂ] H) →⋆ₐ[ℂ] (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)
   | .inl i => place i
-  | .inr i => (placePair (i - 1) i (hn i)).comp (StarAlgHom.ofClass ℂ (W i).conjStarAlgEquiv)
+  | .inr i => (placePair (i - 1) i (hn i)).comp (W i).conjStarAlgEquiv.toStarAlgHom
 
 private theorem chart_inl (hn : ∀ i : Fin n, i - 1 ≠ i) (i : Fin n) (a : H →L[ℂ] H) :
     chart hn W (.inl i) a = place i a := rfl
@@ -84,9 +85,10 @@ private theorem IsPasted.eq_chart (hn : ∀ i : Fin n, i - 1 ≠ i)
 /-! ### Arcs that miss the ends of the middles -/
 
 /-- The ends of the middles. -/
-private def ends (x r : Fin n → ℝ) : Set (OnePoint ℝ) :=
+private noncomputable def ends (x r : Fin n → ℝ) : Set (OnePoint ℝ) :=
   range (fun i ↦ circleTurnPoint (x i - r i)) ∪ range (fun i ↦ circleTurnPoint (x i + r i))
 
+omit [NeZero n] in
 private theorem finite_ends (x r : Fin n → ℝ) : (ends x r).Finite :=
   (finite_range _).union (finite_range _)
 
@@ -179,10 +181,12 @@ theorem IsPasted.cut_chart (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
   refine hA.eqOn_of_finite I (finite_ends x r) (h.family.rep I (mem_univ _))
     (isLocallyNormalRep_chart (W := W) hn (.inr i) {I}) fun I' hI' hF a ha ↦ ?_
   obtain ⟨p, hp, he⟩ := exists_piece_eqOn hn hx hW hl hleft hright (Subset.trans hI' hI) hF
-  rw [← h.family.compatible I' (mem_univ _) I (mem_univ _) hI' a ha, h.eq_chart hn hp ha, he ha]
+  rw [← h.family.compatible I' (mem_univ _) I (mem_univ _) hI' a ha, h.eq_chart hn hp ha, ← he ha,
+    chart_inr]
 
 /-! ### Operators in one slot that commute with the representation -/
 
+omit [NeZero n] in
 private theorem commute_place_place (p q : Fin n) {c d : H →L[ℂ] H} (h : Commute c d) :
     Commute (place p c) (place q d) := by
   rcases eq_or_ne p q with rfl | hpq
@@ -202,6 +206,8 @@ private theorem commute_chart_inr (hn : ∀ i : Fin n, i - 1 ≠ i) (hx : IsCirc
   exact fun b hb ↦ commute_placePair (k - 1) k (hn k) _ _ (fun d hd ↦ (h d hd).1)
     (fun d hd ↦ (h d hd).2) _ ((hW k).middle b hb)
 
+-- The proof works for every slot `j`; the interface names the two slots at the cut.
+set_option linter.unusedVariables false in
 /-- An operator in one of the two slots at a cut that commutes with the algebra of the middle
 commutes with the representation of the middle. `module: pasted-representation.commute_middle` -/
 theorem IsPasted.commute_place_middle (hn : 2 ≤ n) (hx : IsCircleCuts x r)
@@ -218,7 +224,7 @@ theorem IsPasted.commute_place_middle (hn : 2 ≤ n) (hx : IsCircleCuts x r)
     ⟨commute_place_place _ _ (hv' d hd), commute_place_place _ _ (hv' d hd)⟩) a ha).symm
 
 /-- The algebra of all bounded operators. -/
-private def allOperators (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+private noncomputable def allOperators (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] : VonNeumannAlgebra H where
   toStarSubalgebra := ⊤
   centralizer_centralizer' := univ_subset_iff.1 Set.subset_centralizer_centralizer
@@ -258,7 +264,7 @@ theorem IsPasted.commute_place (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x 
   rw [← h.family.compatible J' (mem_univ _) J (mem_univ _) hJ' b hb,
     h.eq_chart (sub_one_ne hn) hp hb]
   rcases p with j | j
-  · refine place_commute (fun hj ↦ hne (q := .inl i) ?_ (hj ▸ rfl)) b v
+  · refine place_commute (fun hj : j = i ↦ hne (q := .inl i) ?_ (hj ▸ rfl)) b v
     exact image_mono (Ioo_subset_Ioo (by linarith) (by linarith))
   · have h₁ : i ≠ j := fun hj ↦ hne (q := .inr i)
       (image_mono (Ioo_subset_Ioo le_rfl (by linarith))) (hj ▸ rfl)
@@ -300,7 +306,7 @@ private theorem commute_chart {p q : Fin n ⊕ Fin n} {I J : ProperArc}
         commute_place_place _ _ (A.locality hL c hc e he)⟩) d hd
   have hdis := disjoint_piece hx hpq
   rcases p with i | i <;> rcases q with j | j
-  · exact place_commute (fun h ↦ hpq (h ▸ rfl)) a b
+  · exact place_commute (fun h : i = j ↦ hpq (h ▸ rfl)) a b
   · exact key (hdis.mono_left hp) i ha (A.algebras.monotone hq hb)
   · exact (key (hdis.symm.mono_left hq) j hb (A.algebras.monotone hp ha)).symm
   · exact (commute_chart_inr hn hx hW i (M := M i) rfl (fun e he ↦
@@ -309,7 +315,7 @@ private theorem commute_chart {p q : Fin n ⊕ Fin n} {I J : ProperArc}
 
 omit hn hW in
 /-- The domain of a map: a core, or a middle enlarged by `δ`. -/
-private def domain (x r : Fin n → ℝ) (δ : ℝ) : Fin n ⊕ Fin n → Set (OnePoint ℝ)
+private noncomputable def domain (x r : Fin n → ℝ) (δ : ℝ) : Fin n ⊕ Fin n → Set (OnePoint ℝ)
   | .inl i => piece x r (.inl i)
   | .inr i => circleTurnPoint '' Ioo (x i - (r i + δ)) (x i + (r i + δ))
 
@@ -322,12 +328,11 @@ private theorem chart_eqOn_piece {p q : Fin n ⊕ Fin n} {I : ProperArc}
     (hF : Disjoint (I : Set (OnePoint ℝ)) (ends x r)) :
     EqOn (chart hn W p) (chart hn W q) (A.algebras I) := by
   rcases p with i | i
-  · rw [piece_unique hx hp hq]
+  · obtain rfl := piece_unique hx (p := .inl i) hp hq
     exact fun _ _ ↦ rfl
   · have h := (hδ (i - 1)).2
-    have h' := (hδ i).1
-    obtain ⟨p', hp', he⟩ := exists_piece_eqOn hn hx hW (hδ i).1 (by
-      sorry) (hδ i).2 hp hF
+    rw [sub_add_cancel] at h
+    obtain ⟨p', hp', he⟩ := exists_piece_eqOn hn hx hW (hδ i).1 (by linarith) (hδ i).2 hp hF
     rwa [← piece_unique hx hp' hq]
 
 /-- Two maps agree on the smaller of two nested arcs in their domains. -/
@@ -387,8 +392,8 @@ theorem exists_isPasted (hA : A.IsStronglyAdditive)
       fun I' hI' hs a ha ↦ ?_
     rw [← hπ.compatible I' (mem_univ _) I (mem_univ _) hI' a ha, he I' hs ha]
     exact chart_eqOn hn' hx hW hδ hA (hp I' hs) (Subset.trans hI' hI) le_rfl ha
-  exact ⟨π, hπ, fun i I hI ↦ key (q := .inl i) hI, fun i _ I hI ↦ key (q := .inr i)
-    (hI.trans (image_mono (Ioo_subset_Ioo (by linarith) (by linarith))))⟩
+  exact ⟨π, hπ, fun i I hI a ha ↦ key (q := .inl i) hI ha, fun i _ I hI a ha ↦ key (q := .inr i)
+    (Subset.trans hI (image_mono (Ioo_subset_Ioo (by linarith) (by linarith)))) ha⟩
 
 end CircleNet
 end CftAnyons
