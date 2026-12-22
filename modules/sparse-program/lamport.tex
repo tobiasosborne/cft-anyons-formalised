@@ -1,0 +1,79 @@
+\modulehead{sparse-program}{The single-offset program on the data space}
+\begin{statement}
+Let $n,R\ge1$, $d\ge0$ and $N=nR$. Let $E$ be the spin word space of $n$ bins and $d$ letters (\dref{spin-word-space}), $F$
+the data space, that is the functions on the words of length $N$ in the $d$ letters and the blank, and $X\subseteq F$ the
+sparse code (\dref{sparse-prefix-space}) with the projection $P_X$. Let $K$ be an operator on $E$ and $K'$ its program
+operator (\dref{sparse-program}).
+
+\textbf{isometry.} For $0\le s<R$ the insertion $E_s$ (\dref{sparse-insertion}) is an isometry with range in $X$.
+
+\textbf{energy.} Let $K$ be self-adjoint. Then $K'$ is self-adjoint, $P_XK'=K'=K'P_X$, $K'E_0=E_0K$, $\norm{K'}\le N$ if
+$\norm K\le N$, and $K'\ge-c$ for every real $c\ge0$ with $K\ge-c$.
+
+\textbf{shift.} Let $S$ be the cyclic shift of the bins (\dref{bin-shift}) for the word basis (\dref{spin-word-basis}) and
+$S_N$ the word shift (\dref{word-shift}) on $F$. If $K$ commutes with $S$, then $S_N^RE_0=E_0S$ and $S_N^R$ commutes with
+$K'$. The first equation does not involve $K$.
+
+\textbf{heat.} Let $K$ be self-adjoint and $t\in\RR$. Then
+$\tnorm{P_X\ee^{-tK'}-E_0\ee^{-tK}\adj{E_0}}=(R-1)d^n\ee^{-tN}$ (\dref{trace-norm}) and
+$\Tr P_X\ee^{-tK'}=\Tr\ee^{-tK}+(R-1)d^n\ee^{-tN}$ (\dref{operator-exponential}).
+\end{statement}
+\begin{proof}
+Let $J\colon X\to F$ be the inclusion, so that $\adj JJ=\one$ and $P_X=J\adj J$. All spaces are finite-dimensional. If
+$d=0$, then $E=0$ and $X=0$, since $n\ge1$; the arguments below cover this case.
+
+\step{1}{1} There are isometries $V_s\colon E\to X$, $0\le s<R$, with $E_s=JV_s$. So $E_s$ is an isometry with range in
+$X$, which is \textbf{isometry}.
+\pf \mref{sparse-code.embedding} gives isometries into $X$ from the functions on the words $\upto{n}\to\upto{d}$ that send
+the basis vector of $x$ to $\sv{e(s,x)}$ (\dref{sparse-word}). Compose them with the unitary from $E$ that relabels the
+words by the bijection $\upto{n}\to\Zmod{n}$, $i\mapsto i$. The composition with $J$ agrees with $E_s$ on the basis
+vectors by \dref{sparse-insertion}. Finally $\adj{E_s}E_s=\adj{V_s}\adj JJV_s=\one$.
+
+\step{1}{2} Let $V=V_0$ and $L=VK\adj V+N(\one-V\adj V)$ on $X$. Then $K'=JL\adj J$, $\adj JK'J=L$ and
+$P_XK'=K'=K'P_X$.
+\pf By \dref{sparse-program} and step $\langle1\rangle1$,
+$K'=JVK\adj V\adj J+N(J\adj J-JV\adj V\adj J)=JL\adj J$. The other equations follow from $\adj JJ=\one$ and $P_X=J\adj J$.
+
+\step{1}{3} \textbf{energy} holds.
+\pf Apply \mref{single-offset-program.energy} to $V$, $K$, $\lambda=N$ and the identities in place of both shifts. So $L$ is
+self-adjoint, $\norm L\le\max(\norm K,N)$, and $L\ge-c$ if $K\ge-c$ and $N\ge-c$; the last condition holds for $c\ge0$. By
+step $\langle1\rangle2$, $\adj{(K')}=J\adj L\adj J=K'$, and $\norm{K'}\le\norm J\norm L\norm{\adj J}\le\norm L\le N$ if
+$\norm K\le N$. The equations with $P_X$ are in step $\langle1\rangle2$. As $\adj VV=\one$, $LV=VK$, so
+$K'E_0=JL\adj JJV=JLV=JVK=E_0K$. If $c\ge0$ and $K\ge-c$, then $K'+c\one=J(L+c\one)\adj J+c(\one-P_X)$ is a sum of two
+positive operators.
+
+\step{1}{4} $S_N^RE_0=E_0S$.
+\pf By \mref{sparse-code.embedding} there is a unitary $T_X$ of $X$ with $JT_X=S_NJ$, $T_XV_s=V_{s+1}$ for $s<R-1$ and
+$T_XV_{R-1}=V_0S'$, where $S'$ is the word shift of $n$ letters carried to $E$ by the relabelling of step
+$\langle1\rangle1$. It sends the basis vector of $x$ to that of the word $i\mapsto x_{i-1}$, because $i\mapsto i$ carries
+the cyclic successor of $\upto{n}$ to $i\mapsto i+1$ in $\Zmod{n}$. So $S'=S$ (\dref{word-shift}, \dref{bin-shift}). By
+\mref{single-offset-program.sparse}, $T_X^RV_0=V_0S$; this includes $R=1$. Hence
+$S_N^RE_0=S_N^RJV_0=JT_X^RV_0=E_0S$.
+
+\step{1}{5} If $KS=SK$, then $S_N^R$ commutes with $K'$. With step $\langle1\rangle4$ this is \textbf{shift}.
+\pf Let $T=S_N^R$, a unitary of $F$. If $A$ is an isometry into $F$ and $B$ a unitary of its source with $TA=AB$, then
+$A\adj B=\adj TA$, and the adjoint of this equation is $B\adj A=\adj AT$. For $A=E_0$, $B=S$ this gives
+$\adj{E_0}T=S\adj{E_0}$ (step $\langle1\rangle4$), and for $A=J$, $B=T_X^R$ it gives $\adj JT=T_X^R\adj J$. So
+$TE_0K\adj{E_0}=E_0SK\adj{E_0}=E_0KS\adj{E_0}=E_0K\adj{E_0}T$, and the same with $\one$ in place of $K$. Also
+$TJ\adj J=JT_X^R\adj J=J\adj JT$. By \dref{sparse-program}, $K'$ is a linear combination of $E_0K\adj{E_0}$, $J\adj J$ and
+$E_0\adj{E_0}$, so $T$ commutes with $K'$.
+
+\step{1}{6} For self-adjoint $K$ and $t\in\RR$,
+$P_X\ee^{-tK'}=J\ee^{-tL}\adj J$ and $E_0\ee^{-tK}\adj{E_0}=J(V\ee^{-tK}\adj V)\adj J$.
+\pf By step $\langle1\rangle2$, $\adj JK'=L\adj J$. So $\adj J(K')^m=L^m\adj J$ for every $m\in\NN$, and the exponential
+series gives $\adj J\ee^{-tK'}=\ee^{-tL}\adj J$. Multiply by $J$ from the left. The second equation is $E_0=JV$.
+
+\step{1}{7} For every operator $A$ on $X$, $\Tr JA\adj J=\Tr A$ and $\tnorm{JA\adj J}=\tnorm A$.
+\pf The trace is cyclic and $\adj JJ=\one$. Let $\abs A=(\adj AA)^{1/2}$. The operator $J\abs A\adj J$ is positive and its
+square is $J\adj AA\adj J=\adj{(JA\adj J)}(JA\adj J)$. The positive square root is unique, so
+$\tnorm{JA\adj J}=\Tr J\abs A\adj J=\Tr\abs A=\tnorm A$ (\dref{trace-norm}).
+
+\step{1}{8} \textbf{heat} holds.
+\pf By steps $\langle1\rangle6$ and $\langle1\rangle7$ the left sides of the two claims are
+$\tnorm{\ee^{-tL}-V\ee^{-tK}\adj V}$ and $\Tr\ee^{-tL}$. By \mref{single-offset-program.heat} with $\lambda=N$ they are
+equal to $(\dimn X-\dimn E)\ee^{-tN}$ and $\Tr\ee^{-tK}+(\dimn X-\dimn E)\ee^{-tN}$. Here $\dimn E=d^n$, the number of
+words, and $\dimn X=Rd^n$ by \mref{sparse-code.spaces}.
+
+\qedstep{1} \pf Steps $\langle1\rangle1$, $\langle1\rangle3$, $\langle1\rangle5$ and $\langle1\rangle8$ are the four
+outputs.
+\end{proof}
