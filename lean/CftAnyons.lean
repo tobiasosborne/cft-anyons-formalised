@@ -739,12 +739,6 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
-<<<<<<< HEAD
-import CftAnyons.Results.Nets.MajoranaDuality
-import CftAnyons.Results.Nets.MajoranaDuality.Contraction
-import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
-=======
->>>>>>> main
 import CftAnyons.Results.Nets.MajoranaHeat
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusLift
