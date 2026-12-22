@@ -22,6 +22,13 @@ statement = '''Every completely rational CFT, chiral or full, with trace-class h
 source = "research/uniform-inverse.md §1 (the common vacuum theorem), upstream a19ec78"
 set = "Tobias, 2026-12-21"
 
+[[star]]
+id = "chiral-example"
+title = "A real chiral net that satisfies every hypothesis"
+statement = '''The even part of the real free fermion on the circle is a chiral net with positive energy and trace-class heat which satisfies every hypothesis of the uniform inverse theorem in the chiral case, and its arc algebras do not commute.'''
+source = "modules/chiral-example/proposal.md, no upstream row; brief briefs/chiral-example.md"
+set = "advisor, on Tobias' yes of 2026-12-22"
+
 [[item]]
 id = "chiral-net"
 star = "L94"
@@ -473,3 +480,124 @@ planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequence
 needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "all"
 note = "Verified: uniform-inverse-completely-rational, for completely rational nets with trace-class heat, chiral and full, with all clauses of L94 §1 and no theorem of the literature as a hypothesis. uniform-inverse is the more general form with charge cancellation in place of finite index. How to read the headline (audits/2026-12-22-star-statement.md): each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The identification of the sectors with the centre is not part of the statement, and L94 §1 does not use it. In Lean only the trivial net is known to satisfy all hypotheses of the chiral or the full case; an ultralocal net satisfies those on the net itself."
+
+[[item]]
+id = "ex-fock"
+star = "chiral-example"
+group = "General theorems"
+kind = "result"
+title = "Fermionic Fock space and the Clifford relations"
+planned = ["fock-representation-exists", "fock-representation-rules"]
+needs = []
+coverage = "none"
+note = "M2 of the proposal."
+
+[[item]]
+id = "ex-shale"
+star = "chiral-example"
+group = "General theorems"
+kind = "result"
+title = "Shale–Stinespring theorem with the overlap bound"
+planned = ["shale-stinespring"]
+needs = ["ex-fock"]
+coverage = "none"
+note = "M3. The proof on paper uses no spectral theorem."
+
+[[item]]
+id = "ex-even-duality"
+star = "chiral-example"
+group = "General theorems"
+kind = "result"
+title = "Duality of the even algebras of a standard real subspace"
+planned = ["alternating-standard-subspace", "even-duality"]
+needs = ["ex-fock"]
+coverage = "none"
+note = "M1 and M4. No modular theory. The key lemma of M1 is proved in a scratch file."
+
+[[item]]
+id = "ex-fourier"
+star = "chiral-example"
+group = "General theorems"
+kind = "result"
+title = "Fourier series on an arc: uniqueness and the oscillatory bound"
+planned = ["arc-uniqueness", "oscillatory-fourier"]
+needs = []
+coverage = "none"
+note = "M5 and M6."
+
+[[item]]
+id = "ex-one-particle"
+star = "chiral-example"
+group = "The net"
+kind = "result"
+title = "One-particle space of the real fermion, its arc subspaces, diffeomorphisms and Möbius maps"
+planned = ["majorana-one-particle", "spinor-diffeos", "spinor-mobius"]
+needs = ["ex-fourier"]
+coverage = "none"
+note = "M7, M8, M9."
+
+[[item]]
+id = "ex-net"
+star = "chiral-example"
+group = "The net"
+kind = "result"
+title = "The even part as a chiral net, with its heat"
+planned = ["majorana-even-net", "majorana-heat"]
+needs = ["ex-fock", "ex-one-particle"]
+coverage = "none"
+note = "M10 and M11."
+
+[[item]]
+id = "ex-duality"
+star = "chiral-example"
+group = "The hypotheses"
+kind = "result"
+title = "Haag duality and strong additivity"
+planned = ["majorana-duality"]
+needs = ["ex-even-duality", "ex-net"]
+coverage = "none"
+note = "M12. A first milestone: a non-trivial net with positive energy, duality and additivity."
+
+[[item]]
+id = "ex-implementers"
+star = "chiral-example"
+group = "The hypotheses"
+kind = "result"
+title = "Local implementers of all diffeomorphisms"
+planned = ["majorana-implementers"]
+needs = ["ex-shale", "ex-duality"]
+coverage = "none"
+note = "M13."
+
+[[item]]
+id = "ex-split"
+star = "chiral-example"
+group = "The hypotheses"
+kind = "result"
+title = "The split property"
+planned = ["hilbert-schmidt-absorption", "split-rotation", "majorana-split"]
+needs = ["ex-shale", "ex-duality"]
+coverage = "none"
+note = "M14 and M15. The absorption map has no known source and is tested first."
+
+[[item]]
+id = "ex-index"
+star = "chiral-example"
+group = "The hypotheses"
+kind = "result"
+title = "Finite two-interval index"
+planned = ["majorana-two-interval"]
+needs = ["ex-split"]
+coverage = "none"
+note = "M16. A bound with constant 1/4, not the value of the index."
+
+[[item]]
+id = "ex-target"
+star = "chiral-example"
+group = "The theorem"
+kind = "result"
+title = "Every hypothesis holds"
+planned = ["majorana-completely-rational"]
+needs = ["ex-implementers", "ex-split", "ex-index"]
+coverage = "none"
+note = "M17. The identification with the Ising net is literature and not claimed."
