@@ -93,11 +93,13 @@ section Linear
 
 variable [Preadditive C] [MonoidalPreadditive C]
 
+/-- The rotation is additive. -/
 theorem rotate_add (y z : W ⊗ B ⟶ A) :
     rotate A' B' (y + z) = rotate A' B' y + rotate A' B' z := by
   simp [rotate, monoidalComp, MonoidalPreadditive.whiskerLeft_add,
     MonoidalPreadditive.add_whiskerRight]
 
+/-- The rotation commutes with scalars. -/
 theorem rotate_smul {R : Type w} [Semiring R] [Linear R C] [MonoidalLinear R C] (r : R)
     (y : W ⊗ B ⟶ A) : rotate A' B' (r • y) = r • rotate A' B' y := by
   simp [rotate, monoidalComp]

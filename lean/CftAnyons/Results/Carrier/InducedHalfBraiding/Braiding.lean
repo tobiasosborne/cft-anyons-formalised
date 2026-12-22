@@ -220,18 +220,12 @@ theorem Center.exists_unitary_sum (hS : ∀ i, Simple (S i))
     · intro i _ hi
       rw [hu' i j hi, MonoidalPreadditive.whiskerLeft_zero, Limits.comp_zero]
     · simp
-  have ext_sum {Z W : C} {f g : Z ⟶ W ⊗ Y} (h : ∀ j, f ≫ W ◁ (u j)† = g ≫ W ◁ (u j)†) : f = g := by
-    have h₁ : ∑ j, W ◁ (u j)† ≫ W ◁ u j = 𝟙 (W ⊗ Y) := by
-      simp only [← whiskerLeft_comp, ← whiskerLeft_sum, hu₁, whiskerLeft_id]
-    rw [← Category.comp_id f, ← Category.comp_id g, ← h₁, Preadditive.comp_sum,
-      Preadditive.comp_sum]
-    exact Finset.sum_congr rfl fun j _ ↦ by rw [reassoc_of% h j]
   have e_natural {W V : C} (f : W ⟶ V) : Y ◁ f ≫ e V = e W ≫ f ▷ Y := by
-    refine ext_sum fun j ↦ ?_
+    refine eq_of_forall_comp (sum_whiskerLeft_eq_id hu₁ _) fun j ↦ ?_
     rw [Category.assoc, Category.assoc, e_comp, ← whisker_exchange, reassoc_of% e_comp, T_natural]
   have e_monoidal (U V : C) : e (U ⊗ V) = (α_ Y U V).inv ≫ e U ▷ V ≫ (α_ U Y V).hom ≫
       U ◁ e V ≫ (α_ U V Y).inv := by
-    refine ext_sum fun k ↦ ?_
+    refine eq_of_forall_comp (sum_whiskerLeft_eq_id hu₁ _) fun k ↦ ?_
     -- the composites of the frames of `V ⊗ S k` and of all `U ⊗ S j` are complete
     let γ (p : Σ b : Fin (m (V ⊗ S k)), Fin (m (U ⊗ S (c _ b)))) :
         S (c _ p.2) ⟶ (U ⊗ V) ⊗ S k := α _ p.2 ≫ U ◁ α _ p.1 ≫ (α_ _ _ _).inv
@@ -278,7 +272,7 @@ theorem Center.exists_unitary_sum (hS : ∀ i, Simple (S i))
     simp only [T, DaggerCategory.dagger_sum, Preadditive.sum_comp, Preadditive.comp_sum,
       dagger_piece_comp_piece_eq_zero_of_ne hS hinj hu hu' h, Finset.sum_const_zero]
   have e_isometry (W : C) : (e W)† ≫ e W = 𝟙 (W ⊗ Y) := by
-    refine ext_sum fun j ↦ ?_
+    refine eq_of_forall_comp (sum_whiskerLeft_eq_id hu₁ _) fun j ↦ ?_
     rw [Category.assoc, e_comp]
     simp only [e, DaggerCategory.dagger_sum, DaggerCategory.dagger_comp, Preadditive.sum_comp,
       Category.assoc]

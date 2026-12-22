@@ -10,7 +10,7 @@ public import CftAnyons.Results.Fusion.SphericalTrace
 public import CftAnyons.Results.Fusion.StandardDuals
 
 /-!
-# Representatives of the simple objects and frames
+# Frames of simple objects
 
 Part of the module `induced-half-braiding`. Let `S i` be pairwise non-isomorphic simple objects that
 represent all simple objects. A frame of an object `A` is a finite family of isometries
@@ -19,7 +19,6 @@ the family, so no index set depends on a label.
 
 ## Main results
 
-* `CategoryTheory.exists_standard_representatives`: representatives with standard duals exist.
 * `CategoryTheory.exists_frame`: every object has a frame.
 * `CategoryTheory.sum_frame_exchange`: a bilinear expression in `S i ⟶ B` and `A ⟶ S i`, summed over
   a frame, does not depend on the frame, and a morphism `A ⟶ B` moves from one slot to the other.
@@ -38,30 +37,30 @@ open scoped DaggerCategory ComplexOrder
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
-variable (C) in
-/-- A unitary fusion category has finitely many pairwise non-isomorphic simple objects with standard
-duals that represent all simple objects. `module: induced-half-braiding.representatives` -/
-theorem exists_standard_representatives :
-    ∃ (n : ℕ) (S S' : Fin n → C) (p : ∀ i, ExactPairing (S i) (S' i)),
-      (∀ i, Simple (S i)) ∧ (∀ i, @IsStandard C _ _ _ (S i) (S' i) (p i)) ∧
-      (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧ ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i) := by
-  classical
-  obtain ⟨m, T, hT, hall⟩ := IsFiniteLinearCategory.exists_simple_representatives (K := ℂ) (C := C)
-  -- keep the first representative of every isomorphism class
-  let I := {a : Fin m // ∀ b < a, ¬ Nonempty (T b ≅ T a)}
-  let ι := (Fintype.equivFin I).symm
-  choose S' p hp using fun i ↦ hasStandardDuals C (T (ι i))
-  refine ⟨Fintype.card I, fun i ↦ T (ι i), S', p, fun i ↦ hT _, hp, fun i j ⟨h⟩ ↦ ?_,
-    fun s hs ↦ ?_⟩
-  · refine ι.injective (Subtype.ext ?_)
-    rcases lt_trichotomy (ι i).1 (ι j).1 with hij | hij | hij
-    · exact absurd ⟨h⟩ ((ι j).2 _ hij)
-    · exact hij
-    · exact absurd ⟨h.symm⟩ ((ι i).2 _ hij)
-  · obtain ⟨a, ha, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := Fin m))
-      {a | Nonempty (s ≅ T a)} (hall s hs)
-    let a' : I := ⟨a, fun b hb ⟨h⟩ ↦ hmin b (ha.map (· ≪≫ h.symm)) hb⟩
-    exact ⟨ι.symm a', by simpa using ha⟩
+section Sum
+
+variable {ι : Type*} [Fintype ι] {Y Z : C} {A : ι → C} {p : ∀ j, Y ⟶ A j} {q : ∀ j, A j ⟶ Y}
+
+/-- Tensoring on the left preserves a decomposition of the identity. -/
+theorem sum_whiskerLeft_eq_id (h : ∑ j, p j ≫ q j = 𝟙 Y) (W : C) :
+    ∑ j, W ◁ p j ≫ W ◁ q j = 𝟙 (W ⊗ Y) := by
+  simp only [← whiskerLeft_comp, ← whiskerLeft_sum, h, whiskerLeft_id]
+
+omit [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+
+/-- Morphisms into a direct sum agree if their components agree. -/
+theorem eq_of_forall_comp (h : ∑ j, p j ≫ q j = 𝟙 Y) {f g : Z ⟶ Y}
+    (hfg : ∀ j, f ≫ p j = g ≫ p j) : f = g := by
+  rw [← Category.comp_id f, ← Category.comp_id g, ← h]
+  simp only [Preadditive.comp_sum, reassoc_of% hfg]
+
+/-- Morphisms out of a direct sum agree if their restrictions agree. -/
+theorem eq_of_forall_comp_left (h : ∑ j, p j ≫ q j = 𝟙 Y) {f g : Y ⟶ Z}
+    (hfg : ∀ j, q j ≫ f = q j ≫ g) : f = g := by
+  rw [← Category.id_comp f, ← Category.id_comp g, ← h]
+  simp only [Preadditive.sum_comp, Category.assoc, hfg]
+
+end Sum
 
 variable {n : ℕ} {S : Fin n → C}
 
