@@ -1,0 +1,63 @@
+\modulehead{neutral-ring-idle}{The idle comparison on the neutral ring}
+\begin{statement}
+Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}), $n,R\ge1$, $N=nR$ and $d\ge0$, let $B$ be an object and let $b$ be a family of morphisms $\funit\to B$ indexed by the decorated letters (\dref{sparse-clock-letter}) with spin basis $\upto d$. Fix a pairing of $\funit$ with itself, which gives the neutral ring space its inner product (\dref{ring-hilbert-space}), and let $D$ be the comparison map (\dref{idle-comparison}).
+
+\textbf{words.} $D$ is the composition of the comparison map on words (\dref{word-comparison}) and the map of words to states of the neutral ring (\dref{word-ring-map}).
+
+\textbf{rotation.} Let the pairings of $B$ and of $\funit$ be standard (\dref{standard-solution}), let $b$ be unit copies (\dref{unit-copies}), $U$ the rotation of the neutral ring of $N$ blocks (\dref{ring-rotation}) and $S$ the cyclic shift of the bins (\dref{bin-shift}). Then $\adj DD=\one$ and $U^RD=DS$.
+
+\textbf{groups.} Let $b$ be unit copies. The group letters $c_{(v,m)}$ (\dref{group-copies}), $v\in\upto d$, $m\in\upto R\cup\{\mathrm{none}\}$, are unit copies in $B^{\otimes R}$. For a spin word $x$ the map $D$ sends the basis vector $\sv x$ to $N^{-1/2}$ times the sum over $g\in\upto n$ and $i\in\upto R$ of $g_{R,n}\,c_{q^{g,i}}$, where $g_{R,n}$ is the regrouping $(B^{\otimes R})^{\otimes n}\to B^{\otimes N}$ (\dref{block-power-iso}) and $q^{g,i}$ is the word of length $n$ with the letter $(x_l,i)$ at $l=g$ and $(x_l,\mathrm{none})$ at the other $l$.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. The bins are $\Zmod n$, identified with $\upto n$. For a spin word $x$ and $j\in\upto N$ let $u^{x,j}$ be the word of idle letters (\dref{idle-letter}) with data the sparse word $e(0,x)$ (\dref{sparse-word}) and the mark at $j$. Every site is $t=r+Rl$ with unique $l\in\upto n$, $r\in\upto R$, and $e(0,x)_t$ is $x_l$ for $r=0$ and blank for $r>0$. Let $\sigma$ be the permutation $t\mapsto t+1$ modulo $N$ of $\upto N$.
+
+\step{1}{1} $D\sv x=N^{-1/2}\sum_{j\in\upto N}b_{u^{x,j}}$ for every spin word $x$.
+\pf \dref{idle-comparison}, with the unit words of \dref{unit-word}.
+
+\step{1}{2} \textbf{words} holds.
+\pf The comparison map on words sends $\sv x$ to $N^{-1/2}\sum_j\sv{u^{x,j}}$ (\dref{word-comparison}), and the map of \dref{word-ring-map} is linear and sends $\sv{u^{x,j}}$ to $b_{u^{x,j}}$. By \step{1}{1} both sides agree on the basis $\sv x$ (\dref{spin-word-basis}).
+
+\step{1}{3} If the idle letter with datum $y$, marked or not, equals the idle letter with datum $y'$, marked or not, then $y=y'$ and both are marked or both are not.
+\pf By \dref{idle-letter} the clock letter is $B^0$ at a marked site and $R$ at an unmarked one, and these are different. In both cases the payload is the one entry $y$.
+
+\step{1}{4} $u^{x,j}=u^{y,k}$ if and only if $x=y$ and $j=k$.
+\pf Let the words be equal. By \step{1}{3} at the site $j$, which is marked in the first word, $j=k$. By \step{1}{3} at the sites $Rl$, which exist because $R\ge1$, $x_l=y_l$ for every $l\in\upto n$. The converse is clear from the definition of $u^{x,j}$.
+
+\step{1}{5} For a standard pairing of $\funit$ with $\funit$ the trace form satisfies $\ip{\one_{\funit}}{\one_{\funit}}=1$.
+\pf Let $\varepsilon$ and $\eta$ be the evaluation and the coevaluation. Since $\End{\funit}=\CC\one$ (\dref{unitary-fusion-category}), $\varepsilon=x\,\lambda_{\funit}$ and $\eta=y\,\lambda_{\funit}^{-1}$ with $x,y\in\CC$. The conjugate equation gives $xy=1$. The left and the right trace of $\one_{\funit}$ are $\conj xx$ and $y\conj y$, as $\lambda_{\funit}$ is unitary, and they agree by \dref{standard-solution}. So $(\conj xx)^2=\conj xx\,y\conj y=\conj{xy}\,xy=1$, and $\conj xx\ge0$ gives $\conj xx=1$.
+
+\step{1}{6} Under the hypotheses of \textbf{rotation}, $\ip{b_{u^{x,j}}}{b_{u^{y,k}}}$ is $1$ if $x=y$ and $j=k$, and $0$ otherwise.
+\pf \mref{unit-code-ring.orthonormal} at the unit of the centre with $f=g=\one_{\funit}$, then \step{1}{4} and \step{1}{5}.
+
+\step{1}{7} $\adj DD=\one$.
+\pf By \step{1}{1} and \step{1}{6}, $\ip{D\sv x}{D\sv y}=N^{-1}\sum_{j,k}\ip{b_{u^{x,j}}}{b_{u^{y,k}}}$. For $x=y$ this is $N^{-1}N=1$, since $N\ge1$. For $x\ne y$ it is $0$. These are the matrix elements of $\one$ in the basis $\sv x$ (\dref{spin-word-basis}).
+
+\step{1}{8} $U^k\,b_w=b_{w\circ\sigma^{-k}}$ for every word $w$ of $N$ decorated letters and $k\in\NN$.
+\pf Induction on $k$ with \mref{unit-code-ring.rotation} at the unit of the centre, whose half-braiding is unitary (\dref{unitary-centre}), and $f=\one_{\funit}$.
+
+\step{1}{9} $\sigma^R(r+Rl)=r+Rl'$ for $l\in\upto n$, $r\in\upto R$, with $l'\in\upto n$ and $l'=l+1$ modulo $n$.
+\pf $\sigma^R(t)$ is the remainder of $t+R=r+R(l+1)$ modulo $Rn$. As $0\le r<R$, it is $r+Rl'$ with $l'$ the remainder of $l+1$ modulo $n$. For $l=n-1$ this is $l'=0$, the seam.
+
+\step{1}{10} $u^{x,j}\circ\sigma^{-R}=u^{x',\sigma^Rj}$ with $x'_i=x_{i-1}$, $i\in\Zmod n$.
+\pf Compare the letters at $\sigma^R(t)$ for $t=r+Rl$. On the left the site $t$ is marked if and only if $t=j$, on the right $\sigma^R(t)$ if and only if $\sigma^R(t)=\sigma^R(j)$, and this is the same. For $r>0$ both data are blank. For $r=0$ the left datum is $x_l$, and by \step{1}{9} the right datum is $x'_{l+1}=x_l$.
+
+\step{1}{11} $U^RD=DS$.
+\pf By \step{1}{1}, \step{1}{8} and \step{1}{10}, $U^RD\sv x=N^{-1/2}\sum_jb_{u^{x',\sigma^Rj}}$. As $\sigma^R$ is a bijection of $\upto N$, this is $N^{-1/2}\sum_jb_{u^{x',j}}=D\sv{x'}$, and $\sv{x'}=S\sv x$ by \dref{bin-shift}.
+
+\step{1}{12} \textbf{rotation} holds.
+\pf \step{1}{7} and \step{1}{11}.
+
+\step{1}{13} The group letters are unit copies in $B^{\otimes R}$.
+\pf By \dref{group-copies}, $c_{(v,m)}$ is the unit word of the word $\phi(v,m)$ of $R$ idle letters with datum $v$ at $0$, blanks elsewhere, and the mark at $m$ if $m\ne\mathrm{none}$. The map $\phi$ is injective: by \step{1}{3} at the site $0$, which exists because $R\ge1$, the word determines $v$, and by \step{1}{3} at all sites it determines the marked site or that there is none. By \mref{neutral-ring-schedule.words} the unit words of length $R$ are unit copies, so the subfamily along $\phi$ is a family of unit copies.
+
+\step{1}{14} $g_{R,n}\,c_{q^{g,i}}=b_{u^{x,i+Rg}}$ for $g\in\upto n$ and $i\in\upto R$.
+\pf By \mref{neutral-ring-schedule.flatten} the left side is the unit word whose letter at $t=r+Rl$ is the letter $r$ of $\phi(q^{g,i}_l)$. Its datum is $x_l$ for $r=0$ and blank otherwise, that is $e(0,x)_t$. It is marked if and only if $l=g$ and $r=i$, that is $t=i+Rg$.
+
+\step{1}{15} \textbf{groups} holds.
+\pf The first part is \step{1}{13}. As $(g,i)\mapsto i+Rg$ is a bijection of $\upto n\times\upto R$ onto $\upto N$, \step{1}{1} and \step{1}{14} give the second.
+
+\qedstep{1} \pf \step{1}{2}, \step{1}{12} and \step{1}{15}.
+\end{proof}
+\begin{remark}
+\textbf{words} and the formula for $D\sv x$ in \textbf{groups} hold for every family $b$. For $d=0$ the spin word space is zero and the claims on $D$ are empty. In \textbf{rotation} the case $n=1$ is included; there $S=\one$ and $U^R$ fixes the range of $D$.
+\end{remark}
