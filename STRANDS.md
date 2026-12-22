@@ -19,10 +19,10 @@ Rules for all strands.
 - **Waves of orchestrators (Tobias, 2026-12-21).** The advisor starts Opus orchestrators in waves. Each has one
   tranche and a number of worker slots, both named in its task, and it checks statements, merges and lands itself.
   This replaces the rule of two subagents for the whole project (2026-12-19) and the running without orchestrators.
-- **Quota.** Workers are GPT-6.2 Sol while Codex is behind its pace, and Claude Opus 5.6 while Claude is behind its
-  pace; read `python3 scripts/pace.py` before every dispatch and do not go beyond pace. No Gemini (Tobias,
-  2026-12-20). Muse Wonder Full is one shared seat: ask the advisor. No Fable workers, and Astra only with the
-  advisor's agreement. Opus may review Opus, because Lean is the final reviewer. Upstream draws on the same quota.
+- **Quota (Tobias, 2026-12-22).** All subagents (orchestrators, provers, reviewers, Lean provers and auditors) are
+  Claude only — Claude Opus 5.6 — while Claude is behind its pace; read `python3 scripts/pace.py` before every
+  dispatch and do not go beyond pace. No Gemini, Codex (Sol, Astra), Muse or Fable subagents. Opus may review Opus,
+  because Lean is the final reviewer. Upstream draws on the same Claude quota.
 - A tranche ends when its modules are `verified` or `rejected`, or when nothing can proceed.
 - Take rows in the given order, but never hold a ready module back for a slower one.
 - Only rows marked `reviewed` upstream. A row marked conditional keeps its condition as an input.
@@ -283,7 +283,7 @@ example is trivial, and on paper no finite-dimensional net but the trivial one s
 tower gets priority (cylinder). C3 is repaired: `pair-step-approximation` and `local-gate-approximation` list
 `hilbert-tensor`, statements unchanged. C1 and C2 wait for the next change of the files concerned.
 
-08:33: rulings, continued (advisor). (3) The net on the cylinder (`audits/2026-12-22-cylinder-net.md`): accepted as on main.
+08:32: rulings, continued (advisor). (3) The net on the cylinder (`audits/2026-12-22-cylinder-net.md`): accepted as on main.
 B(I) = A(O_I) is a definition, every hypothesis is in the source or weaker, additivity over small arcs is derived. The
 light translations of L76 §1 have no definition yet. In finite dimension every covariant net on the cylinder is constant
 (on paper), so the indicator net on L²(ℝ) becomes an example module after `cylinder-generation`. (4) The Hamiltonian on
@@ -294,18 +294,35 @@ of arc operators on one and two blocks, the neutral one is its value at the unit
 `ring-clock-family`. The equality of the word-space selector with the local ring operators holds in the ten cases
 computed (N = 2, 3, 4) and is not proved. The tranche clock has four slots now.
 
-08:47: Layer B step 2 is verified (advisor): `circle-dilations` (462d34d), `two-copy-transition` (d8700dc), `two-copy-base`
+08:46: Layer B step 2 is verified (advisor): `circle-dilations` (462d34d), `two-copy-transition` (d8700dc), `two-copy-base`
 (99886cf), `two-copy-family` (15f4532). Step 3 is open for one fixed partition: the design of `pasted-representation`,
 with a locally normal representation as a compatible family over arcs (one review, then a ruling), and
 `circle-fragmentation` as general geometry. Step 4 stays closed. 217 modules are verified.
 
-08:52: ruling (advisor), refinement-step (`audits/2026-12-22-refinement-step.md`): accepted with all changes, nine entries, ten
+08:49: ruling (advisor), refinement-step (`audits/2026-12-22-refinement-step.md`): accepted with all changes, nine entries, ten
 modules. The towers use an irreducible stage algebra with a star isomorphism to the natural families, so no verified
 module changes (audit B3). The abstract interface "isometry, rotation, spin action" to the clock does not suffice: the
 word without a mark has all three and the pair step carries it off the range of the next comparison. Needed is the
 equation C_k = groupCode g_k (markWave n_k R_k) after regrouping blocks to sites; `lattice-vector-tower` owns it, and the
 tranche bank owns that module. Thirteen helper statements of the design are not proved yet. `angular-collars` and
 `collar-arithmetic` are verified (2484f3b).
+
+08:55: standing subagent rule and `cylinder` tranche complete (advisor).
+- **Standing rule (Tobias, 2026-12-22):** no Gemini or Codex subagents from now on; Claude subagents only (Claude Opus
+  5.6). Updated `AGENTS.md`, `STRANDS.md` and `briefs/orchestrator.md`. All running orchestrators and workers were
+  already Claude Opus 5.6.
+- **Tranche `cylinder` finished (`8d41c87`):** `fine-arc-generation`, `fine-cone-cells`, `cylinder-generation`
+  (L94 ⟨1⟩5) and `indicator-cylinder-net` are verified (687 outputs in the gate), and the plane-wave tower example
+  (`PlaneWaveTower.lean`, `d515871`) is merged. All definitions of `db/definitions/cylinder.toml` are in Lean
+  (`Defs/DoubleCone`, `CylinderNet`, `ChiralCylinderNet`), and `ProperArc.turnArc_of_cut` is public in `Defs/CellArc`.
+  Still undefined: the light translations of L76 §1. For the weekly audit: `indicator-cylinder-net` is commutative with
+  trivial right ray (does not test locality; hypothesis independence unchecked); the plane-wave example has scalar
+  algebras and no gates; `PlaneWaveTower.lean` (661 lines) and `IndicatorCylinderNet.lean` (417 lines) exceed ~400
+  lines; `Lp.indicatorCLM` could replace `Lp.indicatorProjection`. Claude weekly at 87% used, 8.2 points under pace.
+- **Worktree cleanup:** removed 97 merged worktrees without `--force` (plus their merged branches), freeing ~78 GB
+  (disk now 83%, 127 GB free; 8 worktrees kept, including the unmerged `t3/add-roadmap-dashboard-sections` and today's
+  active/recent ones). Added post-merge worktree removal to `briefs/orchestrator.md` and notified the three running
+  orchestrators.
 
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the

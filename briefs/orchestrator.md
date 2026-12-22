@@ -35,7 +35,9 @@ where most of the value and most of the risk sits.
    a log file and look for "CHECK PASSED". Land your own database and module files before you merge: a merge
    does not apply over an unlanded edit to a file the branch also changes. Put several small modules of one
    Lean worker on one branch, so that one gate covers them.
-7. Update the status, land, continue with the next layer.
+7. Update the status, land, continue with the next layer. Once a merged worktree will not be reused by a
+   continuing worker, remove it (delete `.claude/` inside it if that is the only untracked directory, then run
+   `git worktree remove PATH` without `--force`, and `git branch -d BRANCH`) so old build trees do not fill the disk.
 
 ## The interface file
 
@@ -102,14 +104,11 @@ it. Ask for a reply of at most ten lines.
 
 Models, see the quota rule in `STRANDS.md`:
 
-- GPT-6.2 Sol (`providerInstanceId: "codex"`, `model: "gpt-6.2-sol"`, `options: {"reasoningEffort": "high"}`) and
-  Claude Opus 5.6 (`"claudeAgent"`, `"claude-opus-5-6"`, `{"effort": "high"}`) are the workhorses, as provers,
-  reviewers and Lean provers. Take the one whose quota is further behind pace. The reviewer may be the same model
-  as the prover.
-- Do not put the owner's name, e-mail or home directory into a task for Sol: say "the repository of the current
-  working directory" and `../cft-anyons`.
-- Raise a hard proof to `xhigh`. Astra 6.3 needs the advisor's agreement. No Gemini. Muse Wonder Full is one
-  shared seat: ask the advisor. No Fable workers.
+- All subagents (provers, reviewers and Lean provers) are Claude only (Tobias, 2026-12-22):
+  Claude Opus 5.6 (`providerInstanceId: "claudeAgent"`, `model: "claude-opus-5-6"`,
+  `options: {"effort": "high"}`). Raise a hard proof to `"xhigh"`. The reviewer may be the same
+  model as the prover.
+- No Gemini, Codex (Sol, Astra), Muse or Fable subagents.
 
 Your task names your worker slots. Never have more workers running than that. A Lean worker gets
 `isolation: "worktree"`, which is created from the current commit of main, so land first. Tell every Lean
@@ -142,5 +141,5 @@ to fix; `land.sh` checks only what it commits.
 ## Talking to the advisor
 
 Report by ending your turn with a short summary. Message the advisor's thread only for: a false or
-gapped upstream result, a rejected module, a database entry that must change, an interface another
-strand depends on, or a wish for Astra, Neon or Muse. State what you need in the first sentence.
+gapped upstream result, a rejected module, a database entry that must change, or an interface another
+strand depends on. State what you need in the first sentence.

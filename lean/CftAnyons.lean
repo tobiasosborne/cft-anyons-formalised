@@ -136,6 +136,7 @@ import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
 import CftAnyons.Defs.UnitaryFusion.Trace
+import CftAnyons.Defs.UnitaryFusion.UnitBlock
 import CftAnyons.Defs.UnitSite
 import CftAnyons.Defs.UnitWord
 import CftAnyons.Defs.Virasoro
@@ -217,6 +218,7 @@ import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.KaplanskyDensity
 import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
 import CftAnyons.ForMathlib.LaurentPolynomialEval
+import CftAnyons.ForMathlib.LinearFractional
 import CftAnyons.ForMathlib.LoewnerForm
 import CftAnyons.ForMathlib.LocallyFiniteInterior
 import CftAnyons.ForMathlib.LpDiagonal
@@ -224,9 +226,11 @@ import CftAnyons.ForMathlib.MomentInterpolation
 import CftAnyons.ForMathlib.LpAdjoint
 import CftAnyons.ForMathlib.LpBlochTransform
 import CftAnyons.ForMathlib.LpFiniteCoordinates
+import CftAnyons.ForMathlib.LpIndicatorCLM
 import CftAnyons.ForMathlib.LpIndicatorProjection
 import CftAnyons.ForMathlib.LpPointwiseIsometry
 import CftAnyons.ForMathlib.LpReindex
+import CftAnyons.ForMathlib.LpWeightedComp
 import CftAnyons.ForMathlib.NearIdentitySquareRoot
 import CftAnyons.ForMathlib.NonnegMatrixEigenvalue
 import CftAnyons.ForMathlib.NormedRingCommutator
@@ -275,6 +279,8 @@ import CftAnyons.ForMathlib.ZModPlaneWave
 import CftAnyons.Results.Carrier.BottomEnergies
 import CftAnyons.Results.Carrier.ClockGap
 import CftAnyons.Results.Carrier.ClockGapSpin
+import CftAnyons.Results.Carrier.ClockWordMatrix
+import CftAnyons.Results.Carrier.ClockWordMatrix.Program
 import CftAnyons.Results.Carrier.ClockWords
 import CftAnyons.Results.Carrier.CoherentIdle
 import CftAnyons.Results.Carrier.CoherentMarkGap
@@ -287,6 +293,7 @@ import CftAnyons.Results.Carrier.LowBandAngles
 import CftAnyons.Results.Carrier.LowBandCompression
 import CftAnyons.Results.Carrier.LowBandHeat
 import CftAnyons.Results.Carrier.NeutralChartBridge
+import CftAnyons.Results.Carrier.NeutralRingIdle
 import CftAnyons.Results.Carrier.NeutralRingSchedule
 import CftAnyons.Results.Carrier.NeutralSpinHeatBound
 import CftAnyons.Results.Carrier.OffsetCode
@@ -295,6 +302,8 @@ import CftAnyons.Results.Carrier.PrincipalRoot
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.RingClockForm
+import CftAnyons.Results.Carrier.RingClockLocal
+import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
@@ -314,6 +323,7 @@ import CftAnyons.Results.Carrier.SingleOffsetProgram
 import CftAnyons.Results.Carrier.SiteExistence
 import CftAnyons.Results.Carrier.SparseCode
 import CftAnyons.Results.Carrier.SparsePrefixes
+import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Carrier.SparseSelectorLimit
 import CftAnyons.Results.Carrier.SpectralGap
 import CftAnyons.Results.Carrier.TraceNorm
@@ -498,6 +508,7 @@ import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FiniteSpinTowerExists
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
