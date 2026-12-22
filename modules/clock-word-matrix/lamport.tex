@@ -1,0 +1,208 @@
+\modulehead{clock-word-matrix}{Matrices of the clock operators on decorated words}
+\begin{statement}
+Let $n,R\in\NN$ with $N=nR\ge2$, let $V$ be a finite set, let $u,w$ be words of $N$ decorated letters
+(\dref{sparse-clock-letter}), and let $e_u,e_w$ be their basis vectors in the space of decorated words
+(\dref{sparse-clock-word-space}). Sites are counted modulo $N$.
+
+\textbf{selector.} Let $\delta\in\RR$ and let $C$ be the clock selector (\dref{clock-selector}) with the identity on the
+sources and the pair maps (\dref{sparse-clock-pair-map}) on the targets. Then $\ip{e_w}{Ce_u}$ is the sum, over the sites
+$j$ such that $u$ and $w$ agree outside $j$ and $j+1$, of the entries of the selector pair (\dref{selector-pair}) from
+$(u_j,u_{j+1})$ to $(w_j,w_{j+1})$.
+
+\textbf{hopping.} Let $G$ be the mark hopping (\dref{mark-hopping}) with phase $1$ and the pair maps. Then
+$\ip{e_w}{Ge_u}$ is the sum of the entries of the mark cost (\dref{mark-site}) from $u_j$ to $w_j$ over the sites $j$ such
+that $u$ and $w$ agree outside $j$, of the entries of the hopping pair (\dref{hopping-pair}) from $(u_j,u_{j+1})$ to
+$(w_j,w_{j+1})$ over the $j$ such that they agree outside $j$ and $j+1$, and of $N^{-2}$ if $u=w$.
+
+\textbf{program.} Let $K$ be an operator on the data space and $B$ its program at $\delta=N^{-2}$
+(\dref{sparse-clock-program}) on all word fibres. Then $\ip{e_w}{Be_u}$ is the sum, over the sites $j$ such that $u$ and
+$w$ agree outside $j$, of the entries of the one-site matrix of the program at $j$ (\dref{program-site}) from $u_j$ to
+$w_j$.
+\end{statement}
+\begin{proof}
+\emph{Local notation.} Let $\chi(S)$ be $1$ if the statement $S$ holds and $0$ otherwise. For a site $j$ let $j^+$ be the
+cyclically next site; $j^+\ne j$ because $N\ge2$. For a decorated letter $a$ let $\abs a$ be its clock letter and $d(a)$
+the list of the entries of its payload, in order. For a pair $p=(p_0,p_1)$ of decorated letters let
+$\abs p=(\abs{p_0},\abs{p_1})$ and let $d(p)$ be the list $d(p_0)$ followed by $d(p_1)$. For a decorated word $z$ let
+$\abs z$ be the clock word $(\abs{z_i})_i$ and $z_{(j)}=(z_j,z_{j^+})$. If $v$ is a clock word and $x$ a family of payloads
+of its letters, let $(v,x)$ be the decorated word with letters $(v_i,x_i)$. Every decorated word is $(v,x)$ for exactly
+one $v$ and one $x$. Let $F_v$ be the fibre of $v$ (\dref{sparse-clock-word-fibre}), with basis vectors $\sv{x}$, and
+$D_j\colon F_v\to F_{v'}$ the pair map. For a clock word $v$ and a pair $b$ of clock letters let $v^{j,b}$ be $v$ with
+$b_0$ put at $j$ and $b_1$ at $j^+$. Write $z\sim_jz'$ if $z_i=z'_i$ for all $i\ne j,j^+$, and $z\approx_jz'$ if
+$z_i=z'_i$ for all $i\ne j$. For $\delta\in\RR$ and a pair $x$ of decorated letters let $\lambda_x=\delta$ if
+$\abs{x_0}=B^0$ and $\lambda_x=1$ otherwise, and for a pair $b$ of clock letters let
+\[
+ r_{x,b}(p)=\chi\bigl(\abs p=b\text{ and }d(p)=d(x)\bigr)-\lambda_x\chi(p=x)\in\RR .
+\]
+With this notation the entry of the selector pair from $p$ to $q$ is
+\[
+ \chi(p=q\text{ and }\abs p\text{ is not allowed})+\sum_x\ \sum_{b:\,\abs x\to b}r_{x,b}(p)\,r_{x,b}(q),
+\]
+where $x$ runs
+over all pairs of decorated letters and $\abs x\to b$ means a clock move (\dref{clock-move}).
+
+\step{1}{1} (Letters) Decorated letters $a,a'$ are equal if and only if $\abs a=\abs{a'}$ and $d(a)=d(a')$.
+\pf Only ``if'' needs a proof. Let $\abs a=\abs{a'}$. Then the payloads of $a$ and $a'$ are elements of the same set, of
+assignments on the same registers, possibly with a side condition (\dref{sparse-clock-payload}). Two assignments with the
+same list of values are equal, and the side condition is a property of the assignment, not further data.
+
+\step{1}{2} (Coordinates) Let $u$ be a decorated word. (a) For every clock word $v$ and every $x$, the coordinate at $x$
+of the component of $e_u$ in $F_v$ is $\chi(u=(v,x))$. (b) For $\psi$ in the space of decorated words, $\ip{e_u}{\psi}$ is
+the coordinate at $y$ of the component of $\psi$ in $F_{\abs u}$, where $u=(\abs u,y)$. (c) $\ip{e_w}{e_u}=\chi(u=w)$.
+\pf Let $u=(\abs u,y)$. By \dref{sparse-clock-word-space} the component of $e_u$ in $F_{\abs u}$ is $\sv{y}$, and the
+others are $0$. If $v\ne\abs u$, both sides of (a) are $0$. If $v=\abs u$, the coordinate of $\sv{y}$ at $x$ is
+$\chi(x=y)$, and $x=y$ if and only if $u=(v,x)$. The inner product is the sum over $v$ of those of the components, so
+$\ip{e_u}{\psi}=\ip{\sv{y}}{\psi_{\abs u}}$, which is (b). (c) is (b) with $w$ for $u$ and $\psi=e_u$, and (a).
+
+\step{1}{3} (Pair map) Let $v,v'$ be clock words, $j$ a site, $u$ a decorated word, $\psi$ the component of $e_u$ in
+$F_v$, and $z=(v',x)$. The coordinate of $D_j\psi\in F_{v'}$ at $x$ is $1$ if $\abs u=v$, $d(u_i)=d(z_i)$ for all
+$i\ne j,j^+$, and $d(u_{(j)})=d(z_{(j)})$. It is $0$ otherwise.
+\pf By \dref{sparse-clock-pair-map}, $D_j\sv{y}$ is the sum of the $\sv{x}$ over the payload families $x$ of $v'$ for
+which $(v,y)$ and $(v',x)$ have equal lists at each $i\ne j,j^+$ and equal concatenated lists at $(j)$. So its coordinate
+at $x$ is the indicator $\rho(y,x)$ of this relation, and by linearity $(D_j\psi)_x=\sum_y\psi_y\rho(y,x)$. By step
+$\langle1\rangle2$(a), $\psi_y=\chi(u=(v,y))$. If $\abs u\ne v$, all terms are $0$. If $\abs u=v$, exactly one $y$ has
+$u=(v,y)$, and the sum is $\rho(y,x)$ for this $y$.
+
+\step{1}{4} (Replacement) Let $z,w$ be decorated words, $j$ a site and $b$ a pair of clock letters. Then
+\[
+ \abs w=\abs z^{j,b},\quad d(w_i)=d(z_i)\ (i\ne j,j^+),\quad d(w_{(j)})=d(z_{(j)})
+\]
+hold if and only if $w\sim_jz$, $\abs{w_{(j)}}=b$ and $d(w_{(j)})=d(z_{(j)})$.
+\pf As $j\ne j^+$, the word $\abs z^{j,b}$ has the letter $b_0$ at $j$, $b_1$ at $j^+$ and $\abs{z_i}$ at every other $i$.
+So $\abs w=\abs z^{j,b}$ if and only if $\abs{w_{(j)}}=b$ and $\abs{w_i}=\abs{z_i}$ for $i\ne j,j^+$. By step
+$\langle1\rangle1$, $\abs{w_i}=\abs{z_i}$ and $d(w_i)=d(z_i)$ together mean $w_i=z_i$.
+
+\step{1}{5} (Sum over edges and fibre basis) Let $T$ be a finite set, $S$ a relation between pairs of clock letters and
+elements of $T$, and $E$ the set of triples $(v,j,\tau)$ of a clock word, a site and $\tau\in T$ with
+$S((v_j,v_{j^+}),\tau)$. For every complex function $g$ of a decorated word, a site and an element of $T$,
+\[
+ \sum_{(v,j,\tau)\in E}\ \sum_xg((v,x),j,\tau)=\sum_j\sum_z\ \sum_{\tau:\,S(\abs{z_{(j)}},\tau)}g(z,j,\tau),
+\]
+where $x$ runs over the payload families of $v$, $j$ over the sites and $z$ over all decorated words.
+\pf The left side is the sum over all $v,j,\tau,x$ of $\chi(S((v_j,v_{j^+}),\tau))\,g((v,x),j,\tau)$. The map
+$(v,x)\mapsto(v,x)$ from pairs of a clock word and a payload family of it to decorated words is a bijection, and
+$z=(v,x)$ has $\abs{z_{(j)}}=(v_j,v_{j^+})$. All sums are finite and may be interchanged.
+
+\step{1}{6} (Localisation) Let $j$ be a site, $u,w$ decorated words and $f,g$ complex functions of two pairs of decorated
+letters. With $z$ running over all decorated words and $x$ over all pairs of decorated letters,
+\[
+ \sum_z\chi(u\sim_jz)f(z_{(j)},u_{(j)})\,\chi(w\sim_jz)g(z_{(j)},w_{(j)})
+ =\chi(u\sim_jw)\sum_xf(x,u_{(j)})g(x,w_{(j)}).
+\]
+\pf The relation $\sim_j$ is an equivalence relation. If $u\not\sim_jw$, no $z$ has $u\sim_jz$ and $w\sim_jz$, and both
+sides are $0$. Let $u\sim_jw$. For a pair $x$ let $z^x$ be $u$ with $x_0$ put at $j$ and $x_1$ at $j^+$. As $j\ne j^+$,
+$z^x_{(j)}=x$, so $x\mapsto z^x$ is injective, and $z^x\sim_ju$, $z^x\sim_jw$. If $z\sim_ju$, then $z=z^x$ for
+$x=z_{(j)}$. So the terms with $z$ outside the image are $0$, and the term of $z^x$ is $f(x,u_{(j)})g(x,w_{(j)})$. For
+$N=2$ the relation $\sim_j$ always holds and the argument is the same.
+
+\step{1}{7} (Rows) Let $e=(v,j,b)$ be a clock move edge (\dref{clock-move-edge}), $x$ a payload family of $v$ and
+$z=(v,x)$. The coordinate at $x$ of the row (\dref{move-row}) of $e$ at $e_u$ is
+$\chi(u\sim_jz)\,r_{z_{(j)},b}(u_{(j)})$.
+\pf The row is $D_j$ of the component of $e_u$ in $F_{v^{j,b}}$, minus the weight of $e$ times the component in $F_v$. By
+step $\langle1\rangle3$, from $v^{j,b}$ to $v$, and step $\langle1\rangle4$ with $u$ for $w$, the first term has the
+coordinate $\chi(u\sim_jz)\,\chi(\abs{u_{(j)}}=b\text{ and }d(u_{(j)})=d(z_{(j)}))$. The weight is $\delta$ if
+$v_j=B^0$ and $1$ otherwise. As $v_j=\abs{z_j}$, it is $\lambda_{z_{(j)}}$. By step $\langle1\rangle2$(a) the second
+component has the coordinate $\chi(u=z)=\chi(u\sim_jz)\chi(u_{(j)}=z_{(j)})$.
+
+\step{1}{8} (Squares) Let $\rho_e$ be the row of the clock move edge $e$. Then
+\[
+ \sum_e\ip{\rho_ee_w}{\rho_ee_u}
+ =\sum_j\chi(u\sim_jw)\sum_x\ \sum_{b:\,\abs x\to b}r_{x,b}(u_{(j)})\,r_{x,b}(w_{(j)}).
+\]
+\pf For $e=(v,j,b)$ the inner product in $F_v$ is the sum over $x$ of the products of the coordinates at $x$, the first one
+conjugated. By step $\langle1\rangle7$ they are real, and the product is $s((v,x),j,b)$ with
+$s(z,j,b)=\chi(u\sim_jz)r_{z_{(j)},b}(u_{(j)})\,\chi(w\sim_jz)r_{z_{(j)},b}(w_{(j)})$. Step $\langle1\rangle5$, with $T$
+the set of pairs of clock letters and $S$ the clock moves, gives
+$\sum_j\sum_z\sum_{b:\,\abs{z_{(j)}}\to b}s(z,j,b)$. For fixed $j$ and $b$ apply step $\langle1\rangle6$ with
+$f(x,p)=\chi(\abs x\to b)\,r_{x,b}(p)$ and $g(x,p)=r_{x,b}(p)$, and sum over $b$ and $j$.
+
+\step{1}{9} (Violations) Let $\nu(v)$ be the violation count (\dref{violation-count}) of $v$. Then
+$\nu(\abs u)\ip{e_w}{e_u}=\sum_j\chi(u\sim_jw)\,\chi(u_{(j)}=w_{(j)}\text{ and }\abs{u_{(j)}}\text{ is not allowed})$.
+\pf By definition $\nu(\abs u)=\sum_j\chi(\abs{u_{(j)}}\text{ is not allowed})$ (\dref{clock-adjacency}). By step
+$\langle1\rangle2$(c) the left side is $\chi(u=w)\nu(\abs u)$. For every $j$, $u=w$ if and only if $u\sim_jw$ and
+$u_{(j)}=w_{(j)}$.
+
+\step{1}{10} The output \textbf{selector} holds.
+\pf By \dref{clock-selector}, $C$ is the sum of the block-diagonal operator (\dref{block-diagonal}) with the scalar
+$\nu(v)$ on $F_v$ and of $\sum_e\adj{\rho_e}\rho_e$. The first one sends $e_u$ to $\nu(\abs u)e_u$, because the only nonzero
+component of $e_u$ is the one in $F_{\abs u}$. Hence
+$\ip{e_w}{Ce_u}=\nu(\abs u)\ip{e_w}{e_u}+\sum_e\ip{\rho_ee_w}{\rho_ee_u}$. Insert steps $\langle1\rangle9$ and
+$\langle1\rangle8$. The factor of $\chi(u\sim_jw)$ is the entry of the selector pair (\dref{selector-pair}) from
+$u_{(j)}$ to $w_{(j)}$.
+
+\step{1}{11} (One hop) Let $e=(v,j,q)$ be a hop edge (\dref{hop-edge}) and $X_e$ the block operator (\dref{block-operator})
+of $D_j\colon F_v\to F_{v^{j,(R,B^0)}}$. Then
+\[
+ \ip{e_w}{X_ee_u}=\sum_x\chi(u=z)\,\chi(w\sim_jz)\,\chi\bigl(\abs{w_{(j)}}=(R,B^0)\text{ and }d(w_{(j)})=d(z_{(j)})\bigr),
+ \qquad z=(v,x),
+\]
+where $x$ runs over the payload families of $v$.
+\pf Let $v'=v^{j,(R,B^0)}$. The only component of $X_ee_u$ that can be nonzero is the one in $F_{v'}$, and it is $D_j$ of
+the component of $e_u$ in $F_v$. By steps $\langle1\rangle2$(b) and $\langle1\rangle3$, $\ip{e_w}{X_ee_u}$ is the indicator
+of: $\abs w=v'$, $\abs u=v$, $d(u_i)=d(w_i)$ for $i\ne j,j^+$, and $d(u_{(j)})=d(w_{(j)})$. If $\abs u\ne v$, this is $0$,
+and so is every term on the right. If $\abs u=v$, exactly one $x$ has $u=z$, so the right side is its term, and it equals
+the indicator by step $\langle1\rangle4$ with $z=u$ and $b=(R,B^0)$.
+
+\step{1}{12} (All hops) For pairs $p,q$ of decorated letters let
+$h(p,q)=\chi(\abs p=(B^0,R),\ \abs q=(R,B^0)\text{ and }d(p)=d(q))$. Then
+$\sum_e\ip{e_w}{X_ee_u}=\sum_j\chi(u\sim_jw)\,h(u_{(j)},w_{(j)})$, the sum on the left over all hop edges.
+\pf Insert step $\langle1\rangle11$, with $\chi(u=z)=\chi(u\sim_jz)\chi(u_{(j)}=z_{(j)})$. There is one candidate $q$, so
+step $\langle1\rangle5$ applies with $T$ the set of this candidate and $S$ the relation ``the pair is $(B^0,R)$''. It
+turns the sum over $e$ and $x$ into a sum over $j$ and $z$ with the factor $\chi(\abs{z_{(j)}}=(B^0,R))$. Step
+$\langle1\rangle6$ with $f(x,p)=\chi(\abs x=(B^0,R))\chi(p=x)$ and
+$g(x,p)=\chi(\abs p=(R,B^0)\text{ and }d(p)=d(x))$ gives $\sum_j\chi(u\sim_jw)\sum_xf(x,u_{(j)})g(x,w_{(j)})$. Only
+$x=u_{(j)}$ contributes to the inner sum, which is therefore $h(u_{(j)},w_{(j)})$.
+
+\step{1}{13} (Adjoint hops) $\sum_e\ip{e_w}{\adj{X_e}e_u}=\sum_j\chi(u\sim_jw)\,h(w_{(j)},u_{(j)})$.
+\pf $\ip{e_w}{\adj{X_e}e_u}=\ip{X_ee_w}{e_u}=\conj{\ip{e_u}{X_ee_w}}$. Sum over $e$ and apply step $\langle1\rangle12$ with
+$u$ and $w$ exchanged. The result is real, and $\sim_j$ is symmetric.
+
+\step{1}{14} (Marks) Let $M$ be the number of sites $j$ at which $\abs{u_j}$ is a mark (\dref{clock-mark}), and let $m(a,a')$
+be the entry of the mark cost (\dref{mark-site}) from $a$ to $a'$. Then
+\[
+ \Bigl(2M-\frac{M-1}{N^2}\Bigr)\ip{e_w}{e_u}=\sum_j\chi(u\approx_jw)\,m(u_j,w_j)+\chi(u=w)N^{-2}.
+\]
+\pf $m(a,a')=\chi(a=a'\text{ and }\abs a\text{ is a mark})(2-N^{-2})$, and for every $j$, $u=w$ if and only if
+$u\approx_jw$ and $u_j=w_j$. So the sum on the right is $\chi(u=w)M(2-N^{-2})$. The left side is
+$\chi(u=w)(M(2-N^{-2})+N^{-2})$ by step $\langle1\rangle2$(c).
+
+\step{1}{15} The output \textbf{hopping} holds.
+\pf By \dref{mark-hopping} with phase $1$, $G$ is the block-diagonal operator (\dref{block-diagonal}) with the scalar
+$2M(v)-(M(v)-1)N^{-2}$ on $F_v$, $M(v)$ the number of marks of $v$, minus $\sum_e(X_e+\adj{X_e})$. As in step
+$\langle1\rangle10$ the first one multiplies $e_u$ by its scalar at $v=\abs u$, so it contributes the right side of step
+$\langle1\rangle14$. By steps $\langle1\rangle12$ and $\langle1\rangle13$ the second one contributes
+$\sum_j\chi(u\sim_jw)\bigl(-h(u_{(j)},w_{(j)})-h(w_{(j)},u_{(j)})\bigr)$, and the bracket is the entry of the hopping pair
+(\dref{hopping-pair}) from $u_{(j)}$ to $w_{(j)}$.
+
+\step{1}{16} (One head) Let $\delta=N^{-2}$, let $v$ be a clock word, $x,y$ payload families of $v$ and $t$ a site. Let $P_t$
+be the term of the site $t$ in the program on $F_v$ (\dref{sparse-clock-program}), including the factor $Z/\delta^2$, and
+let $k_t(a,a')$ be the entry of the one-site matrix of the program at $t$ from $a$ to $a'$. Then
+$(P_t\sv{x})_y=\chi(x_l=y_l\text{ for all }l\ne t)\,k_t((v_t,x_t),(v_t,y_t))$.
+\pf If $v_t$ is not a final collecting head $G_{N-1}$, then $P_t=0$ and $k_t((v_t,x_t),(v_t,y_t))=0$ (\dref{program-site}).
+Let $v_t=G_{N-1}$. Its payloads have $N$ registers, so $x_t$ and $y_t$ are read as words $\hat x,\hat y$ of length $N$,
+the letter at $l$ being the register $l$. The program and the one-site matrix read them in the same way: both only rename
+the index set $\upto{N}$ by the equality $(N-1)+1=N$, which does not change the value of an index. With $j=t^+$, taken in
+$\upto{N}$, and $S_N$ the word shift (\dref{word-shift}),
+$(P_t\sv{x})_y$ is $\chi(x_l=y_l\text{ for all }l\ne t)$ times
+$(Z/\delta^2)\ip{S_N^j\sv{\hat y}}{KS_N^j\sv{\hat x}}$. Here $Z=1+(2N-1)\delta^2$ at $\delta=N^{-2}$, which is $Z_N$
+(\dref{clock-norm}). So the second factor is $k_t((v_t,x_t),(v_t,y_t))$.
+
+\step{1}{17} If $\abs a\ne\abs{a'}$, then $k_t(a,a')=0$ for every site $t$.
+\pf By \dref{program-site} the entry is $0$ unless $\abs a$ and $\abs{a'}$ are both the final collecting head $G_{N-1}$.
+There is one candidate, so there is only one such letter.
+
+\step{1}{18} The output \textbf{program} holds.
+\pf The operator $B$ is block-diagonal (\dref{block-diagonal}) with the block $\sum_tP_t$ on each $F_v$. Let
+$u=(\abs u,x)$. The only component of $Be_u$ that can be nonzero is $\sum_tP_t\sv{x}$ in $F_{\abs u}$. If
+$\abs w=\abs u$, let $w=(\abs u,y)$. By steps $\langle1\rangle2$(b) and $\langle1\rangle16$,
+$\ip{e_w}{Be_u}=\sum_t\chi(x_l=y_l\text{ for all }l\ne t)k_t(u_t,w_t)$, and $x_l=y_l$ if and only if $u_l=w_l$, so the
+indicator is $\chi(u\approx_tw)$. If $\abs w\ne\abs u$, then $\ip{e_w}{Be_u}=0$ by step $\langle1\rangle2$(b). Let $j$ be a
+site with $u\approx_jw$. Then $\abs{u_i}=\abs{w_i}$ for $i\ne j$, so $\abs{u_j}\ne\abs{w_j}$, and $k_j(u_j,w_j)=0$ by step
+$\langle1\rangle17$. So the claimed sum is $0$ as well.
+
+\qedstep{1} \pf Steps $\langle1\rangle10$, $\langle1\rangle15$ and $\langle1\rangle18$.
+\end{proof}
+\begin{remark}
+The hypothesis $N\ge2$ enters only through $j\ne j^+$, in steps $\langle1\rangle4$ and $\langle1\rangle6$. The proof of
+\textbf{program} does not use it.
+\end{remark}
