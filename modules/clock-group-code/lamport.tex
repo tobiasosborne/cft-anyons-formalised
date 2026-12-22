@@ -1,0 +1,77 @@
+\modulehead{clock-group-code}{The comparison map of the clock is a group code}
+\begin{statement}
+Let $\cat C$ be a unitary fusion category, $Y$ an object and $m,N\in\NN$.
+
+\textbf{apply.} Let $z$ be an object of the centre with a solution of the conjugate equations and $Nm=M$. The regrouping of $N$ blocks of $m$ sites (\dref{site-regrouping}) is composition with the isomorphism of \dref{block-power-iso}, followed by the identification of $Y^{\otimes Nm}$ with $Y^{\otimes M}$.
+
+\textbf{regroup.} If the solution for $z$ is standard (\dref{standard-solution}), the regrouping $\SReg{N}{m}$ is unitary.
+
+\textbf{rotation.} Let $z$ have a unitary half-braiding and a standard solution, and let $Y$ have a standard solution. The $m$-th power of the rotation of the ring of $M=Nm$ sites composed with $\SReg{N}{m}$ is $\SReg{N}{m}$ composed with the rotation of the ring of $N$ blocks $Y^{\otimes m}$ with the nested solution (\dref{tensor-power-pairing}).
+
+For the other outputs let $n\ge1$, $R>0$ and $d\in\NN$, and let $b$ be orthonormal copies of the unit in $Y^{\otimes m}$ (\dref{unit-copies}), indexed by the letters of the clock on $n$ groups of $R$ blocks with $d$ spin letters (\dref{sparse-clock-letter}), and $M=nRm$.
+
+\textbf{copies.} The group copies (\dref{group-copies}), regrouped to $Rm$ sites, are orthonormal copies of the unit.
+
+\textbf{words.} On every basis word the comparison map of the clock (\dref{idle-comparison}), regrouped from $nR$ blocks to $nRm$ sites, is the group code (\dref{group-code-map}) of the regrouped group copies with the uniform mark wave (\dref{group-mark-wave}).
+
+\textbf{comparison.} The regrouping $\SReg{nR}{m}$ composed with the comparison map of the clock is the site code $\SCode{b}$ (\dref{site-code}).
+
+\textbf{isometry.} The site code $\SCode{b}$ is an isometry.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. Let $g_{m,N}\colon(Y^{\otimes m})^{\otimes N}\to Y^{\otimes Nm}$ be the isomorphism
+of \dref{block-power-iso}, and let $g^B_{R,n}$ be the same isomorphism for the object $B=Y^{\otimes m}$. For equal
+exponents the powers of $Y$ are equal objects, and their identification (\texttt{eqToHom} in Lean) is not written. Let
+$\gamma_p\colon\funit\to B^{\otimes R}$, $p=(v,\iota)$ with $v<d$ and $\iota\in\{0,\dots,R-1\}\cup\{\mathrm{none}\}$, be the
+group copies of $b$, and $D$ the comparison map of the clock. The neutral ring spaces carry the unit solution.
+
+\step{1}{1} \textbf{apply} holds: $\SReg{N}{m}f=g_{m,N}f$ for every $f$ in the ring space of $N$ blocks.
+\pf This is \dref{site-regrouping}.
+
+\step{1}{2} \textbf{regroup} holds.
+\pf Substitute $M=Nm$. By \mref{ring-of-blocks.unitary} there is a linear isometry $W$ of the ring space of $N$ blocks onto
+that of $Nm$ sites (\dref{ring-hilbert-space}) with $Wf=g_{m,N}f$. By $\langle1\rangle1$, $\SReg{N}{m}=W$. A linear
+isometry onto satisfies $\adj WW=\one$ and $W\adj W=\one$.
+
+\step{1}{3} \textbf{rotation} holds.
+\pf Substitute $M=Nm$. Let $U$ and $U_B$ be the rotations (\dref{ring-rotation}) of the rings of sites and of blocks, read
+as operators (\dref{ring-operator}). The $m$-th power of the operator is the operator of the $m$-th power. For every $f$,
+$\langle1\rangle1$ and \mref{ring-of-blocks.rotation} give
+$U^m\SReg{N}{m}f=U^m(g_{m,N}f)=g_{m,N}(U_Bf)=\SReg{N}{m}U_Bf$.
+
+\step{1}{4} \textbf{copies} holds: the maps $g_{m,R}\gamma_p$ are orthonormal copies of the unit in $Y^{\otimes Rm}$.
+\pf By \mref{neutral-ring-idle.groups} for the object $B$, the $\gamma_p$ are orthonormal copies of the unit. By
+\mref{neutral-ring-schedule.reassociate}, $\adj{g_{m,R}}g_{m,R}=\one$. Hence
+$\adj{(g_{m,R}\gamma_q)}(g_{m,R}\gamma_p)=\adj{\gamma_q}\gamma_p$, which is $\one_{\funit}$ for $p=q$ and $0$ for $p\ne q$.
+
+\step{1}{5} Let $u_0,\dots,u_{n-1}$ be indices of group copies. Then $g_{m,nR}\,g^B_{R,n}$ after the word of
+$\gamma_{u_0},\dots,\gamma_{u_{n-1}}$ equals $g_{Rm,n}$ after the word of $g_{m,R}\gamma_{u_0},\dots,g_{m,R}\gamma_{u_{n-1}}$.
+\pf By \dref{group-copies}, $\gamma_{u_p}$ is the word of the maps $b_{\ell(p,0)},\dots,b_{\ell(p,R-1)}$ for idle letters
+$\ell(p,i)$. By \mref{group-words.letters} the letters of a word may be replaced by the maps themselves. By
+\mref{neutral-ring-schedule.flatten} with $n$ groups of $R$ blocks, $g^B_{R,n}$ after the word of the $\gamma_{u_p}$ is the
+word of the $nR$ maps $b_{\ell(\lfloor i/R\rfloor,\,i\bmod R)}$, $i<nR$. By \mref{group-words.regroup} for the maps
+$h_{p,i}=b_{\ell(p,i)}\colon\funit\to Y^{\otimes m}$, $g_{m,nR}$ after this word is $g_{Rm,n}$ after the word of the maps
+$g_{m,R}\gamma_{u_p}$.
+
+\step{1}{6} \textbf{words} holds: $g_{m,nR}(De_w)=\GCode{g_{m,R}\gamma}{\MWave{n}{R}}e_w$ for every vector $e_w$ of the word
+basis (\dref{spin-word-basis}).
+\pf For $a<n$ and $i<R$ let $u^{a,i}_p=(w_p,i)$ if $p=a$ and $u^{a,i}_p=(w_p,\mathrm{none})$ if $p\ne a$. By
+\mref{neutral-ring-idle.groups}, $De_w$ is $(nR)^{-1/2}\sum_{a<n}\sum_{i<R}$ of $g^B_{R,n}$ after the word of the
+$\gamma_{u^{a,i}_p}$, $p<n$. Composition with $g_{m,nR}$ is linear, so by $\langle1\rangle5$ the left side is
+$(nR)^{-1/2}\sum_{a<n}\sum_{i<R}$ of $g_{Rm,n}$ after the word of the $g_{m,R}\gamma_{u^{a,i}_p}$. By \mref{group-code.wave}
+this is the right side (\dref{group-code-map}, \dref{group-mark-wave}).
+
+\step{1}{7} \textbf{comparison} holds: $\SReg{nR}{m}D=\SCode{b}$.
+\pf Both sides are linear on the spin word space (\dref{spin-word-space}). By $\langle1\rangle1$ and \dref{site-code} their
+values at $e_w$ are the two sides of $\langle1\rangle6$, and the vectors $e_w$ span the space.
+
+\step{1}{8} \textbf{isometry} holds: $\adj{\SCode{b}}\SCode{b}=\one$.
+\pf By \dref{site-code}, $\SCode{b}=\GCode{g_{m,R}\gamma}{\MWave{n}{R}}$. The copies are orthonormal by $\langle1\rangle4$, and
+$\sum_l\abs{\MWave{n}{R}(l)}^2=1$ by \mref{mark-wave.norm}, since $R>0$. So \mref{group-code.isometry} applies.
+
+\qedstep{1} \pf The outputs are $\langle1\rangle1$, $\langle1\rangle2$, $\langle1\rangle3$, $\langle1\rangle4$,
+$\langle1\rangle6$, $\langle1\rangle7$ and $\langle1\rangle8$.
+\end{proof}
+\begin{remark}
+The numbers $m$, $N$ and $d$ may be $0$. No solution for $Y$ is used except in \textbf{rotation}.
+\end{remark}
