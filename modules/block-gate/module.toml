@@ -2,12 +2,14 @@ id = "block-gate"
 title = "Gates on a run of groups as natural families"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "1a9360c4dcccbb094a6a673c1a00b82c46a6823da2da6d107600f9c42a7fde56"
 rows = ["L41"]
 source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.BlockGate"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22-refinement-step.md @ 6275519"
 reviewer = ""
 notes = '''L41 §3 ("giving local unitary natural families") and §2, last paragraph. For every operator T on a groups, unitary or not, since neutral-ring-spin-action lifts spin matrices in the same way (review m3); if T is unitary the family is. The start j is an integer, so windows through the seam are included, and a = 0 and a = m are allowed. The second output is the case of one group for arbitrary words, not only words of a finite family.'''
 
@@ -64,25 +66,6 @@ ref = "spherical-trace.nested"
 type = '''[IsStandard X X'] → [IsStandard Y Y'] → IsStandard (X ⊗ Y) (Y' ⊗ X')'''
 
 [[input]]
-kind = "module"
-name = "append"
-ref = "group-words.append"
-type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
-    {Y : C} {t k n K : ℕ} (e : k + n = K) (e' : k * t + n * t = K * t)
-    (u : Fin k → (𝟙_ C ⟶ tensorPow Y t)) (r : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
-    (λ_ (𝟙_ C)).inv ≫ ((unitWord id k u ≫ (blockPowerIso Y t k).hom) ⊗ₘ
-        (unitWord id n r ≫ (blockPowerIso Y t n).hom)) ≫ (tensorPowIso Y e').hom =
-      unitWord id K (Fin.append u r ∘ Fin.cast e.symm) ≫ (blockPowerIso Y t K).hom'''
-
-[[input]]
-kind = "module"
-name = "letters"
-ref = "group-words.letters"
-type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
-    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
-    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
-
-[[input]]
 kind = "definition"
 ref = "natural-family-algebra"
 
@@ -113,6 +96,10 @@ ref = "tensor-power"
 [[input]]
 kind = "definition"
 ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-iso"
 
 [[input]]
 kind = "definition"

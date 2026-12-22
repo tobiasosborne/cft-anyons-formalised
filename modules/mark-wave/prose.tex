@@ -1,0 +1,62 @@
+Let $m=2n$ with $n\ge1$, let $R,R'\ge1$ and $R\mid2R'$, and let $q=2R'/R$, a positive integer with
+$qR=2R'$. A register value in $\{\varnothing,0,\dots,R-1\}$ or $\{\varnothing,0,\dots,R'-1\}$ is a
+mark if it is not $\varnothing$.
+
+\paragraph{The matrix.}
+Two children of one parent, laid end to end, have the $2R'$ positions $0,\dots,2R'-1$. For
+$x\in\upto{2R'}$ let $c(x)$ be the pair with its only mark at the position $x$, that is
+$c(x)=(x,\varnothing)$ for $x<R'$ and $c(x)=(\varnothing,x-R')$ for $x\ge R'$. The map $c$ is a
+bijection of $\upto{2R'}$ onto the pairs with exactly one mark. Define
+\[
+  \mu_{y,\varnothing}=\begin{cases}1&y=(\varnothing,\varnothing)\\0&\text{otherwise}\end{cases}
+  \qquad
+  \mu_{y,r}=\begin{cases}q^{-1/2}&y=c(x)\text{ with }\lfloor x/q\rfloor=r\\0&\text{otherwise.}\end{cases}
+\]
+So $\varnothing$ goes to two empty registers and $r$ to the normalised sum of the marks
+$qr,\dots,qr+q-1$ of the concatenated children. The entries are real.
+
+\paragraph{Orthonormal columns.}
+The column $\varnothing$ has the one entry $1$, at $(\varnothing,\varnothing)$, which is no $c(x)$, so it is
+a unit vector orthogonal to the other columns. Two columns $r\ne r'$ have disjoint supports, since
+$\lfloor x/q\rfloor$ has one value. The column $r$ has the entry $q^{-1/2}$ at the pairs $c(x)$ with
+$qr\le x<qr+q$. As $r\le R-1$, we have $qr+q\le qR=2R'$, so all $q$ of these $x$ are positions. The
+squares add up to $q\cdot q^{-1}=1$. This is where $R\mid2R'$ is used.
+
+\paragraph{The wave.}
+Fix a configuration $l'$ of the children and let $y_p=(l'_{2p},l'_{2p+1})$ for $0\le p<n$. Since
+$2p+1<2n=m$, the numbers $2p$ and $2p+1$ run through every child once. So the number of marks of $l'$ is
+the sum of the numbers of marks of the pairs $y_p$. We have to compute
+\[
+  S=\sum_l\MWave{n}{R}(l)\prod_p\mu_{y_p,l_p},
+\]
+and by \dref{group-mark-wave} only the $l$ with exactly one mark count.
+
+\emph{No mark in $l'$.} All $y_p$ are $(\varnothing,\varnothing)$. An $l$ with a mark $r$ at $p$ has the
+factor $\mu_{(\varnothing,\varnothing),r}=0$. So $S=0$.
+
+\emph{Two marks in one pair $y_p$.} Such a pair is neither $(\varnothing,\varnothing)$ nor any $c(x)$, so
+$\mu_{y_p,a}=0$ for every register value $a$, and every product is $0$. So $S=0$.
+
+\emph{Marks in two different pairs $y_p$, $y_{p'}$.} Let $l$ have exactly one mark. Then $l_p=\varnothing$ or
+$l_{p'}=\varnothing$, and that factor is $0$, because $\mu_{y,\varnothing}=0$ for
+$y\ne(\varnothing,\varnothing)$. So $S=0$.
+
+In these cases $l'$ does not have exactly one mark, and $\MWave{m}{R'}(l')=0$ too.
+
+\emph{Exactly one mark.} It lies in one pair, $y_{p_0}=c(x)$, and $y_p=(\varnothing,\varnothing)$ for
+$p\ne p_0$. Let $r_0=\lfloor x/q\rfloor$, which is less than $R$ since $x<qR$. A product is nonzero only if
+$l_p=\varnothing$ for all $p\ne p_0$ and $l_{p_0}=r_0$. This is one configuration, it has exactly one mark, and
+its product is $q^{-1/2}$. Hence
+\[
+  S=(nR)^{-1/2}q^{-1/2}=(n\cdot2R')^{-1/2}=(mR')^{-1/2}=\MWave{m}{R'}(l').
+\]
+
+Two marks lie in one pair or in two different pairs, so these are all cases. For $n=1$ there is one
+pair, the children $0$ and $1$, and the third case is empty. For $R=1$ the only mark goes to all $2R'$
+positions. For $R'=1$ either $R=1$, $q=2$, or $R=2$, $q=1$ and $r\mapsto c(r)$. The argument covers all of them.
+This proves \textbf{split}.
+
+\paragraph{The norm.}
+A configuration of $n$ groups with exactly one mark is the same as a group $a\in\Zmod n$ and a mark
+$i\in\upto R$. There are $nR$ of them, each with $\abs{\MWave{n}{R}(l)}^2=(nR)^{-1}$, and $nR>0$. All other
+configurations have the value $0$. So the sum of the squares is $1$, which is \textbf{norm}.
