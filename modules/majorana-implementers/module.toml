@@ -2,19 +2,21 @@ id = "majorana-implementers"
 title = "Local implementers of the circle diffeomorphisms for the even part of the real free fermion"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "2465e2b39dca4c2f9baa2ff4ca884ac3405052e74f47120e13a5471e98154e6a"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaImplementers"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M13. The way from spinor-diffeos.exists to (D0) to (D3) was read independently
 in modules/spinor-diffeos/review-1.md.
 Suggested proof. Let R_g be the family of spinor-diffeos. By its clause (d) and shale-stinespring.exists there is a unitary W_g of F with W_g c(f) = c(R_g f) W_g. It maps the even part onto itself: join a lift φ of g to the identity by the lifts
 (1-s)t + sφ(t), s ∈ [0,1], which is a family as in clause (e), and use implementer-continuity.connected; at s = 0 the map is ±1 by clause (c) or (b), with the sum 0. So there is a unitary U_g of H with jU_g = W_g j.
 (D1) is even-algebra-rules.covariance with clause (a). (D2): by clause (c) R_g is a sign on the space of I.compl, so U_g commutes with A(I.compl), and haag gives U_g ∈ A(I). (D3): W_gW_h implements σR_gh with a sign σ. On the
-even part the sign does not matter: compose with a parity, which is 1 on the even part, and use shale-stinespring.unique. (D0): implementer-continuity.continuous for the signed family σ_s R_(h_s) of clause (e).'''
+even part the sign does not matter: compose with a parity, which is 1 on the even part, and use shale-stinespring.unique. (D0): implementer-continuity.continuous for the signed family σ_s R_(h_s) of clause (e).
+After the review the input type of implementer-continuity.continuous lost its unused hypothesis that the target is a Fock representation (advisor, 2026-12-22). The proof is unchanged.'''
 
 [[input]]
 kind = "definition"
@@ -152,7 +154,7 @@ type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ 
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
     {X : Type*} [TopologicalSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂) (U : X → F ≃ₗᵢ[ℂ] F₂)
     (hU : ∀ s f x, U s (c f x) = c₂ (R s f) (U s x)) (s₀ : X)
     (hR : ∀ f, ContinuousAt (fun s ↦ R s f) s₀) {ι : Type*} (e : HilbertBasis ι ℂ h)

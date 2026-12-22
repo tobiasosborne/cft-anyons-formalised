@@ -2,17 +2,18 @@ id = "implementer-continuity"
 title = "Implementers are even or odd, and depend continuously on the map up to phases"
 kind = "proposition"
 strand = "fermion"
-status = "accepted"
-accepted_sha256 = "dd3f3d0aa86b66cfa001623787a4eccb1c546a7f8f8062894533072f68c07e10"
+status = "verified"
+accepted_sha256 = "4bdb1a432a0e4a8f1836d95b4c82a5bcf5360504fa27e72696057a3def2d2cf2"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fermion.ImplementerContinuity"
 prover = "Claude Opus 5.6 (xhigh)"
 reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, bdf4c015"
 notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. Part of M3 of the proposal, split off. All statements follow from shale-stinespring.overlap and the parity. even_or_odd: an implementer maps the even part onto the even part, or into its orthogonal
 complement. In the first case it restricts to a unitary V of the even parts. small: it is even if the square sum of the defect is below 4, for then the vacua overlap. continuous is what
-circle-net-projective-continuity asks. In connected the defect of R_{s₀}^{-1}R_s has to tend to zero at every s₀, and one implementer has to be even by small; X is any preconnected space, for the application an interval that joins
+circle-net-projective-continuity asks. Its target c₂ is any real-linear field: the hypothesis that it is a Fock representation, which Lean found unused, was dropped after the review (advisor, 2026-12-22). In connected the defect of R_{s₀}^{-1}R_s has to tend to zero at every s₀, and one implementer has to be even by small; X is any preconnected space, for the application an interval that joins
 a diffeomorphism to the identity.'''
 
 [[input]]
@@ -100,14 +101,14 @@ type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ 
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
-    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
     {X : Type*} [TopologicalSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂) (U : X → F ≃ₗᵢ[ℂ] F₂)
     (hU : ∀ s f x, U s (c f x) = c₂ (R s f) (U s x)) (s₀ : X)
     (hR : ∀ f, ContinuousAt (fun s ↦ R s f) s₀) {ι : Type*} (e : HilbertBasis ι ℂ h)
     (hd : Tendsto (fun s ↦ ∑' i, ‖(R s₀).symm (R s (e i)) +
       Complex.I • (R s₀).symm (R s (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
     (ξ : F) (η : F₂) : ContinuousAt (fun s ↦ ‖inner ℂ η (U s ξ)‖) s₀'''
-statement = '''Let $(c,\Omega)$ and $(c_2,\Omega_2)$ be Fock representations of $h$ on $F$ and of $h_2$ on $F_2$ \dref{fock-representation}. Let $X$ be a topological space, and for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$ and $U_s$ a complex-linear isometry of $F$ onto $F_2$ with $U_sc(f)=c_2(R_sf)U_s$ for every $f\in h$. Let $s_0\in X$, let $s\mapsto R_sf$ be continuous at $s_0$ for every $f\in h$, and let $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ in $[0,\infty]$ as $s\to s_0$, where $S=R_{s_0}^{-1}R_s$ and $(e_i)_{i\in\iota}$ is a Hilbert basis of $h$. Then $s\mapsto\abs{\ip{\eta}{U_s\xi}}$ is continuous at $s_0$ for all $\xi\in F$, $\eta\in F_2$.'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation} and $c_2\colon h_2\to\BH{F_2}$ real linear. Let $X$ be a topological space, and for $s\in X$ let $R_s$ be a real-linear isometry of $h$ onto $h_2$ and $U_s$ a complex-linear isometry of $F$ onto $F_2$ with $U_sc(f)=c_2(R_sf)U_s$ for every $f\in h$. Let $s_0\in X$, let $s\mapsto R_sf$ be continuous at $s_0$ for every $f\in h$, and let $\sum_i\norm{Se_i+\ii S(\ii e_i)}^2\to0$ in $[0,\infty]$ as $s\to s_0$, where $S=R_{s_0}^{-1}R_s$ and $(e_i)_{i\in\iota}$ is a Hilbert basis of $h$. Then $s\mapsto\abs{\ip{\eta}{U_s\xi}}$ is continuous at $s_0$ for all $\xi\in F$, $\eta\in F_2$.'''
 lean = "CftAnyons.IsFockRep.continuousAt_norm_inner"
 
 [[output]]
