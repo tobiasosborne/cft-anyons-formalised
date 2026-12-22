@@ -12,10 +12,13 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.ObjectWord
+import CftAnyons.Defs.PunctureProjection
 import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
@@ -509,6 +512,7 @@ import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
+import CftAnyons.Results.Fusion.ChargedGroupCode
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.CyclicHamiltonian
@@ -547,6 +551,7 @@ import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.PairUnitary
+import CftAnyons.Results.Fusion.PunctureProjection
 import CftAnyons.Results.Fusion.RefinementStep
 import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
