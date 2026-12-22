@@ -168,3 +168,55 @@ lean_status = "project"
 uses = ["dagger-monoidal", "tensor-power", "adjoint", "one"]
 lean_form = '''def IsGeneratingSite {C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] (Y : C) : Prop :=
   ∀ Z : C, ∃ (m : ℕ) (v : Z ⟶ tensorPow Y m), v ≫ v† = 𝟙 Z'''
+
+[[definition]]
+id = "sector-data"
+term = "data of a sector"
+statement = '''For a Hilbert space $H$, a tuple $(K,\pi,U,X,s)$ of a Hilbert space $K$, maps $\pi_I\colon\BH{H}\to\BH{K}$ for every proper arc $I$ \dref{proper-circle-arc}, unitaries $U(x)$ on $K$, $x\in\RR$, an operator $X\in\BH{K}$ and a number $s\in\RR$. Nothing is asked of them.'''
+notes = '''D3 of briefs/l68.md. File Defs/SectorData. A finite list of sectors is a family of such data, whose members have their own spaces. The property is separate (sector-of-net), so that the vacuum can be added to a list without a proof inside the data. In Lean K lies in the universe of H, because H itself stands in the same list. Approved by the advisor as part of the main theorem, first with the property as a field.'''
+lean = "CftAnyons.SectorData"
+lean_status = "project"
+uses = ["proper-circle-arc", "bounded-operators", "unitary"]
+lean_form = '''structure SectorData (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
+  K : Type w
+  [normedAddCommGroup : NormedAddCommGroup K]
+  [innerProductSpace : InnerProductSpace ℂ K]
+  [completeSpace : CompleteSpace K]
+  π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)
+  U : ℝ → unitary (K →L[ℂ] K)
+  X : K →L[ℂ] K
+  spin : ℝ'''
+
+[[definition]]
+id = "sector-of-net"
+term = "data that are a sector of a net"
+statement = '''The data $(K,\pi,U,X,s)$ \dref{sector-data} are a sector of the net $A$ on $H$ with the unitaries $R(x)$ if $(\pi,U,X)$ is an irreducible covariant sector of $A$ and $R$ of spin $s$ \dref{covariant-sector}.'''
+notes = '''File Defs/SectorData. A name for covariant-sector on the bundle. Examples: vacuum-sector-data for an irreducible net with its rotations and a heat of the vacuum (sector-examples.sector_vacuum). Non-example: any data with K = 0.'''
+lean = "CftAnyons.SectorData.IsSectorOf"
+lean_status = "project"
+uses = ["sector-data", "covariant-sector", "circle-net"]
+lean_form = '''abbrev SectorData.IsSectorOf (S : SectorData H) (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) : Prop :=
+  A.IsCovariantSector Rot S.π S.U S.X S.spin'''
+
+[[definition]]
+id = "vacuum-sector-data"
+term = "data of the vacuum sector"
+statement = '''For unitaries $R(x)$, $x\in\RR$, and an operator $X$ on $H$, the data $(H,\pi,R,X,0)$ \dref{sector-data} with $\pi_I(a)=a$ for every proper arc $I$ and $a\in\BH{H}$.'''
+notes = '''File Defs/SectorData. The vacuum representation on H itself, not only up to a unitary: tranche J compares every sector with the vacuum encoding of the common tower.'''
+lean = "CftAnyons.SectorData.vacuum"
+lean_status = "project"
+uses = ["sector-data"]
+lean_form = '''abbrev SectorData.vacuum (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H) : SectorData H :=
+  ⟨H, fun _ a ↦ a, Rot, X₀, 0⟩'''
+
+[[definition]]
+id = "sectors-with-vacuum"
+term = "list of sectors with the vacuum added"
+statement = '''For a family $(S_i)_{i\in I}$ of data of sectors on $H$ \dref{sector-data}, unitaries $R(x)$ and an operator $X$ on $H$, the family on $I$ with one more index, whose member at the new index is the data of the vacuum sector of $R$ and $X$ \dref{vacuum-sector-data} and whose member at $i\in I$ is $S_i$.'''
+notes = '''File Defs/SectorData. The list of the main theorem (briefs/l68.md §1.1): the vacuum is added, not supplied. The new index is none in Option ι. If the family is empty, only the vacuum is left.'''
+lean = "CftAnyons.SectorData.withVacuum"
+lean_status = "project"
+uses = ["sector-data", "vacuum-sector-data"]
+lean_form = '''abbrev SectorData.withVacuum {ι : Type*} (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H)
+    (S : ι → SectorData H) : Option ι → SectorData H :=
+  fun o ↦ o.elim (vacuum Rot X₀) S'''
