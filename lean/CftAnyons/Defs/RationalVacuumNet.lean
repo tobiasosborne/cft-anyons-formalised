@@ -48,8 +48,9 @@ the chiral and the full case ask in addition that it is the rotation group or th
 
 Irreducibility, inner continuity and separability of `H` are not fields, because they follow. No
 relation between the implementers and `Rot` is asked. Nontriviality is not asked either: the
-trivial net satisfies all fields, `trivialCircleNet_isRationalVacuumNet`, and is the only example
-in Lean. `db: rational-vacuum-net` -/
+trivial net satisfies all fields, `trivialCircleNet_isRationalVacuumNet`. An example on an
+infinite-dimensional space with non-commutative arc algebras, which is not a conformal field theory,
+is `exists_isRationalVacuumNet_code`. `db: rational-vacuum-net` -/
 structure IsRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) :
     Prop where
   /-- `X` is a heat for the vacuum: an injective positive contraction whose fixed vectors are the
@@ -96,8 +97,9 @@ private theorem trivialCircleNet_netDynamics :
     exact ne_top_of_le_ne_top ENNReal.one_ne_top extendedTraceNorm_one_le_one
   rotation_comp _ := rfl
 
-/-- The trivial net with the constant rotations and the heat `1` satisfies all fields together. It
-is the only example in Lean. `db: rational-vacuum-net` -/
+/-- The trivial net with the constant rotations and the heat `1` satisfies all fields together.
+`exists_isRationalVacuumNet_code` gives an example on an infinite-dimensional space with
+non-commutative arc algebras, which is not a conformal field theory. `db: rational-vacuum-net` -/
 theorem trivialCircleNet_isRationalVacuumNet :
     IsRationalVacuumNet trivialCircleNet (fun _ ↦ 1) 1 where
   dynamics := trivialCircleNet_netDynamics
