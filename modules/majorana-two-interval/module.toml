@@ -1,0 +1,159 @@
+id = "majorana-two-interval"
+title = "The even part of the real free fermion has finite two-interval index"
+kind = "theorem"
+strand = "fermion"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.MajoranaTwoInterval"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M16 of the proposal, the part with arcs. I₁, I₂ are bounded arcs with disjoint closures. majorana-duality.two_arcs gives the two gaps I₃, I₄ and says that the dual algebra of the two arcs is the commutant of A(I₃) ∪ A(I₄); only this part of it is used.
+V_(I₃) ⊔ V_(I₄) is the space of I₃ ∪ I₄, which is standard, and its real orthocomplement is the space of I₁ ∪ I₂, because the rest of the circle is the four end points. R is the rotation of split-rotation for J = I₁ inside I = I₂.compl, so that I.compl = I₂. Then
+even-expectations.finite_index applies. The constant 1/4 is a bound. No value of an index is claimed (briefs/chiral-example.md, ruling 7).'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "module"
+name = "finite_index"
+ref = "even-expectations.finite_index"
+type = '''∃ E : M → N normal conditional expectation, x/4 ≤ E x, for four subspaces and a rotation R'''
+
+[[input]]
+kind = "module"
+name = "two_arcs"
+ref = "majorana-duality.two_arcs"
+type = '''∃ I₃ I₄, (closure (I₁ ∪ I₂))ᶜ = I₃ ∪ I₄, disjoint closures, x ∈ twoArcDual I₁ I₂ ↔ x commutes with A(I₃) and A(I₄)'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "split-rotation.exists"
+type = '''J ⋐ I → ∃ R, R x = (x, 0) on V_(I.compl), R x = (0, x) on V_J, with square summable defect'''
+
+[[input]]
+kind = "module"
+name = "arc_compl"
+ref = "majorana-one-particle.arc_compl"
+type = '''V_I^⊥ = V_(I.compl)'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''V_S is standard, if S and its complement have interior points'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "majorana-one-particle.mono"
+type = '''S ∖ T finite → V_S ≤ V_T'''
+
+[[input]]
+kind = "module"
+name = "compl"
+ref = "majorana-one-particle.compl"
+type = '''V_S^⊥ = V_(Sᶜ), if the set of turns that map into S is Borel'''
+
+[[input]]
+kind = "module"
+name = "union"
+ref = "majorana-one-particle.union"
+type = '''V_(S ∪ T) = V_S ⊔ V_T, if the set of turns that map into S is Borel'''
+
+[[output]]
+name = "bound"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
+        ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures. Then there is a normal conditional expectation $E$ \dref{normal-expectation} of the dual algebra of $I_1,I_2$ \dref{two-arc-dual} onto the algebra of $I_1,I_2$ \dref{two-arc-algebra} with $\frac14x\le E(x)$ for every $x\ge0$ in the dual algebra.'''
+lean = "CftAnyons.exists_isNormalExpectation_twoArcDual"
+
+[[output]]
+name = "finite"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
+    A.HasFiniteTwoIntervalIndex'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Then $A$ has finite two-interval index \dref{circle-net-finite-two-interval-index}.'''
+lean = "CftAnyons.hasFiniteTwoIntervalIndex_of_evenAlgebra_majoranaSpace"

@@ -1,0 +1,88 @@
+id = "object-copies-unitary"
+title = "Orthonormal copies of objects have a complement and extend to a unitary"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41", "L68"]
+source_files = ["research/net-vector-lattice.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Fusion.ObjectCopiesUnitary"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''The sentence "extend their identification to a unitary morphism by matching complements" of L41 §3, for letters that carry any objects. Replaces unit-isotypic-unitary where marks are charged. The clause of that module that the unitary fixes all other simple summands is not claimed here: the complements of the two families are isomorphic but in general different.
+Proof idea. complement: for one simple S_i of each isomorphism class the space of all g : S_i → X with g†-products zero against all v_b is a finite-dimensional Hilbert space; an orthonormal basis of it for every i, and one orthogonal biproduct D of the sources, give d : D → X. Σ v†v + d†d = 1 is tested on the simple summands of X (orthogonal-decomposition.decomposition). Alternatively decompose the range of the projection 1 − Σ v†v. unitary: with complements (D, d) and (D', d') of v and w, dim Hom(S, D) = dim Hom(S, X) − Σ dim Hom(S, A_b) = dim Hom(S, D') for every simple S, so there is a unitary u : D → D' (match simple summands), and U = Σ_b v_b†w_b + d†ud' in diagrammatic order.'''
+
+[[input]]
+kind = "module"
+name = "decomposition"
+ref = "orthogonal-decomposition.decomposition"
+type = '''∀ X : C, ∃ (n : ℕ) (S : Fin n → C) (u : ∀ i, S i ⟶ X), (∀ i, Simple (S i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (S i)) ∧
+  (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 X'''
+
+[[input]]
+kind = "module"
+name = "biproduct"
+ref = "orthogonal-decomposition.biproduct"
+type = '''∀ (n : ℕ) (A : Fin n → C), ∃ (B : C) (v : ∀ i, A i ⟶ B), (∀ i, v i ≫ (v i)† = 𝟙 (A i)) ∧
+  (∀ i j, i ≠ j → v i ≫ (v j)† = 0) ∧ ∑ i, (v i)† ≫ v i = 𝟙 B'''
+
+[[input]]
+kind = "module"
+name = "unitary_iso"
+ref = "orthogonal-decomposition.unitary_iso"
+type = '''Simple X → Simple Y → Nonempty (X ≅ Y) → ∃ i : X ≅ Y, i.IsUnitary'''
+
+[[input]]
+kind = "definition"
+ref = "object-copies"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "semisimple-category"
+
+[[input]]
+kind = "definition"
+ref = "finite-linear-category"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "linear-dagger"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "dagger-category"
+
+[[output]]
+name = "complement"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {ι : Type*} [Fintype ι]
+    {A : ι → C} {X : C} (v : ∀ i, A i ⟶ X) (hv : IsObjectCopies v) :
+    ∃ (D : C) (d : D ⟶ X), d ≫ d† = 𝟙 D ∧ (∀ i, v i ≫ d† = 0) ∧
+      ∑ i, (v i)† ≫ v i + d† ≫ d = 𝟙 X'''
+statement = '''Let $\cat C$ be a unitary fusion category (\dref{unitary-fusion-category}) and $v_i\colon A_i\to X$, $i\in I$, a finite family of orthonormal copies of objects (\dref{object-copies}). There are an object $D$ and an isometry $d\colon D\to X$ with $\adj dv_i=0$ for all $i$ and $\sum_iv_i\adj{v_i}+d\adj d=\one_X$.'''
+lean = "CategoryTheory.IsObjectCopies.exists_complement"
+
+[[output]]
+name = "unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {ι : Type*} [Finite ι]
+    {A : ι → C} {X : C} (v w : ∀ i, A i ⟶ X) (hv : IsObjectCopies v) (hw : IsObjectCopies w) :
+    ∃ U : X ≅ X, U.IsUnitary ∧ ∀ i, v i ≫ U.hom = w i'''
+statement = '''Let $\cat C$ be a unitary fusion category, $(A_i)_{i\in I}$ a finite family of objects and $v_i,w_i\colon A_i\to X$ two families of orthonormal copies (\dref{object-copies}) in the same object $X$. There is a unitary automorphism $U$ of $X$ (\dref{unitary-isomorphism}) with $Uv_i=w_i$ for all $i\in I$.'''
+lean = "CategoryTheory.IsObjectCopies.exists_isUnitary"

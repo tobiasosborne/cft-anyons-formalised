@@ -1,0 +1,31 @@
+Put $c_k=6\cdot2^k$ and $t_k=c_k-4$, so $t_0=2$ and $t_{k+1}=2t_k+4$. For $n\ge1$ and $t\in\NN$ let $\Lambda_n(t)$ be the set of the labels $l\in\upto{n}$ with
+$l<t$ or $l+t\ge n$. These are the labels that are congruent modulo $n$ to an integer from $-t$ to $t-1$. If $2t\ge n$ they are all labels. Let
+$X_k=\Lambda_{N_k}(t_k)$. Since $t_k\le c_k$, no label $l$ with $c_k\le l<N_k-c_k$ lies in $X_k$. We say that an operator $Q$ on $\HTensorPow{H}{n}$ lives on a set
+$X$ of labels if it commutes with $\Place{l}{v}$ for every $l\notin X$ and every bounded $v$. We construct unitaries $P_k(x)$ with
+$P_k(x)\CutGates{k}{x}=\CutGates{k}{x}\Place{0}{u}$ that live on $X_k$ and depend only on the $x_l$ with $l\in X_k$. All $N_k=2^km$ are even and at least $2$, because $m$
+is even and $m\ge1$.
+
+\textbf{One round of gates.} Let $n\ge2$ be even, $p$ a parity, and $G$ the product of gates $\PairPlace{i-1}{i}{g(i)}$ over the $i\in\upto{n}$ of parity $p$. As $n$ is
+even, the pairs $\{i-1,i\}$, taken modulo $n$, with $i$ of parity $p$ are disjoint, and the gates commute. Let $Q$ be a unitary that lives on $X$. If a pair does not
+meet $X$, then $Q$ commutes with everything placed on its two slots, hence with its gate: conjugation by $Q$ does not change the normal homomorphism
+$T\mapsto\PairPlace{i-1}{i}{T}$ on the operators $a\otimes b$, so it does not change it at all. Therefore these gates cancel in $GQ\adj{G}$. What is left is the conjugate of $Q$
+by the gates whose pairs meet $X$. So $GQ\adj{G}$ depends only on $Q$ and these gates, and it lives on the union of $X$ and these pairs.
+
+If $t\ge1$ and a pair $\{i-1,i\}$ meets $\Lambda_n(t)$, it lies in $\Lambda_n(t+1)$. For the pair $\{n-1,0\}$ this holds since $\Lambda_n(1)=\{0,n-1\}$, and
+otherwise the two labels differ by one.
+
+\textbf{Stage $0$.} $\CutGates{0}{x}=\OpPow{R(x_0)}{m}\CutMoves{V}{V'}$ with $V'_i=W_{0,x_i-x_0}$ is unitary, and we put $P_0(x)=\CutGates{0}{x}\Place{0}{u}\adj{\CutGates{0}{x}}$.
+$\Place{0}{u}$ lives on $\{0\}$. The only even pair that meets $\{0\}$ is $\{m-1,0\}=\Lambda_m(1)$. So after the even round the operator lives on $\Lambda_m(1)$ and
+depends on the gate with index $0$. After the odd round it lives on $\Lambda_m(2)=X_0$ and depends on the gates with indices in $X_0$, that is on the $x_i-x_0$ with $i\in X_0$.
+Conjugation by $\OpPow{R(x_0)}{m}$ keeps the set of labels, since it maps $\Place{l}{v}$ to $\Place{l}{R(x_0)v\adj{R(x_0)}}$, and it depends on $x_0$, where $0\in X_0$.
+
+\textbf{From stage $k$ to stage $k+1$.} Let $z$ be a configuration of stage $k+1$, $x_i=z_{2i}$, $y_i=z_{2i+1}$, $M$ the moves, $B$ the inserts, $e(i)=2i$ and $\Omega$ the vacuum, so
+$\CutGates{k+1}{z}=B\,\SlotFill{e}{\Omega}\,M\,\CutGates{k}{x}$. Put
+\[P_{k+1}(z)=B\,\SlotExt{e}{MP_k(x)\adj{M}}\,\adj{B}.\]
+As $\SlotExt{e}{T}\SlotFill{e}{\Omega}=\SlotFill{e}{\Omega}T$ \mref{tensor-slot-extension.fill}, we get
+\[P_{k+1}(z)\CutGates{k+1}{z}=B\,\SlotFill{e}{\Omega}\,MP_k(x)\CutGates{k}{x}=\CutGates{k+1}{z}\Place{0}{u}.\]
+The two rounds of the moves take $X_k=\Lambda_{N_k}(t_k)$ to $Y=\Lambda_{N_k}(t_k+2)$, and only the gates with indices in $Y$ enter. These depend on the $x_i=z_{2i}$, $i\in Y$. The extension
+lives on the even labels $2i$, $i\in Y$: for an old slot this is multiplicativity of the extension, and for an odd label $j$ conjugation by a unitary $\Place{j}{v}$ does not change the extension, by
+its uniqueness \mref{tensor-slot-extension.unique}. A bounded operator is a linear combination of unitaries, and placement is linear, so this holds for every bounded $v$. The gate of an insert lies on a pair $\{2i,2i+1\}$. These pairs are disjoint, so again only those with $i\in Y$ enter, with $y_i=z_{2i+1}$, and
+$P_{k+1}(z)$ lives on the $2i$ and $2i+1$ with $i\in Y$. For $i<t_k+2$ both are less than $2t_k+4=t_{k+1}$, and for $i+t_k+2\ge N_k$ both satisfy $l+t_{k+1}\ge2N_k=N_{k+1}$. So
+they lie in $X_{k+1}$. This is the induction step.

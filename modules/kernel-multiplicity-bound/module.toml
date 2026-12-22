@@ -1,0 +1,397 @@
+id = "kernel-multiplicity-bound"
+title = "A lower bound of the selector Hamiltonian with a kernel of any dimension"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L7", "L15", "L68"]
+source_files = ["research/annular-selector.md", "research/sparse-sweep.md", "research/chiral-vector.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.KernelMultiplicityBound"
+prover = "Claude Opus 5.6"
+reviewer = "GPT-6.2 Sol"
+notes = '''Generalises selector-path.kernel, whose kernel is one line per site for one candidate, to clock kernels of any dimension for every candidate, and gives a lower bound of the full selector Hamiltonian. It replaces the sentence of L68 §1 (end) that the lower bound is uniform by finiteness of the list of simple objects: at a puncture that is not listed, or not simple, the kernel Hom_Z(z, q) of a candidate can have any dimension, and semisimplicity of the centre is not available in the library. No listed puncture, no central pair (f₀, g₀) and no seam phase occurs in the hypotheses.
+Proof idea. kernel: C is a sum of a violation count and of squares of rows. So C x = 0 iff x is supported on clock words and every block (q, j) of its path coordinates has clock form zero (clock-words.classify, clock-gap-spin.kernel). Norm by clock-gap.norm, with n − 1 sweep words, one finished word and m branch words: 1 + (n + m)δ². gap: split x into its illegal part (selector-sectors.illegal, bound 1) and its blocks; a kernel vector of one block, extended by zero, is a one-mark kernel vector of C, so each block of x is orthogonal to the kernel of its form, and clock-gap-spin.gap applies. The verified proof of selector-path has private lemmas of the same kind (le_blockForm, norm_sq_legal): the factorisation into a shared lemma is up to the Lean prover, a verified statement is not changed. hopping: on one mark G = 2 − (hops + adjoints), and in the clock kernel only the idle components meet a hop, since every hop edge with a one-mark clock word as source or target joins the idle word of q at j to that at j + 1. So re ⟪x, G x⟫ ≥ 2‖x‖² − 2 Σ‖x_{q,j}‖² = 2(1 − Z⁻¹)‖x‖². bound: x = y + r with y in the one-mark kernel, r orthogonal to it, and the part with other mark counts, which every operator separates (marks, count). The form of G − b between y and r is that of G, whose form lies between 0 and 4 on one mark; so the cross terms are at most 2β₁‖y‖‖r‖ and the form on r is at least Γ − β₁. Then complete the square. uniform: Λ ≥ c n⁻⁶, Γ ≥ c s⁴⁸, β₁ ≤ 5 s²⁰, b ≤ 4 n⁻³.
+Used by the lower bound at all punctures in tranche L2.'''
+
+[[input]]
+kind = "module"
+name = "nonneg"
+ref = "selector-sectors.nonneg"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    : (0 : PiLp 2 F →L[ℂ] PiLp 2 F) ≤ clockSelector δ α β'''
+
+[[input]]
+kind = "module"
+name = "marks"
+ref = "selector-sectors.marks"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (A : Set (Fin n)) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → ∀ t, (w t).IsMark ↔ t ∈ A) :
+    ∀ w, clockSelector δ α β x w ≠ 0 → ∀ t, (w t).IsMark ↔ t ∈ A'''
+
+[[input]]
+kind = "module"
+name = "count"
+ref = "selector-sectors.count"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (p : Q → ℂ) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (k : ℕ) (x : PiLp 2 F)
+    (hx : ∀ w, x w ≠ 0 → markCount w = k) : ∀ w, markHopping p h x w ≠ 0 → markCount w = k'''
+
+[[input]]
+kind = "module"
+name = "legal"
+ref = "selector-sectors.legal"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (hn : 2 ≤ n) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1 ∧ IsClockWord w) :
+    ∀ w, clockSelector δ α β x w ≠ 0 → markCount w = 1 ∧ IsClockWord w'''
+
+[[input]]
+kind = "module"
+name = "illegal"
+ref = "selector-sectors.illegal"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    (hn : 2 ≤ n) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1 ∧ ¬ IsClockWord w) :
+    ‖x‖ ^ 2 ≤ RCLike.re ⟪x, clockSelector δ α β x⟫_ℂ'''
+
+[[input]]
+kind = "module"
+name = "form_ge"
+ref = "selector-hopping.form_ge"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+    (hh : ∀ e, ‖h e‖ ≤ 1) (hn : 2 ≤ n) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w ≠ 1) :
+    ((n : ℝ) ^ 2)⁻¹ * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, markHopping p h x⟫_ℂ'''
+
+[[input]]
+kind = "module"
+name = "one_mark"
+ref = "selector-hopping.one_mark"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+    (hh : ∀ e, ‖h e‖ ≤ 1) (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) :
+    RCLike.re ⟪x, markHopping p h x⟫_ℂ ≤ 4 * ‖x‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "classify"
+ref = "clock-words.classify"
+type = '''(n : ℕ) (hn : 2 ≤ n) (w : Fin n → ClockLetter Q n) (h0 : (w 0).IsMark) (h : ∀ j ≠ 0, ¬ (w j).IsMark) :
+  IsClockWord w ↔ ∃ q, w = B⁰_q R^{n-1} ∨ (∃ y, 1 ≤ y ≤ n-1, w = A_q L_q^{y-1} H_q R^{n-1-y}) ∨ w = B¹_q L_q^{n-1} ∨
+    (∃ k, 1 ≤ k ≤ n-1, w = P_q D_{q,1} ⋯ D_{q,k-1} G_{q,k} R^{n-1-k})'''
+
+[[input]]
+kind = "module"
+name = "spin_kernel"
+ref = "clock-gap-spin.kernel"
+type = '''[finite-dimensional complex inner product spaces F M G S] (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) {δ : ℝ} (hδ : 0 < δ) {n m : ℕ} (hn : 1 ≤ n)
+    (Y : Fin m → Submodule ℂ S) (hY : Antitone Y) (f : F ⊗[ℂ] S) (u : Fin n → M ⊗[ℂ] S)
+    (g : G ⊗[ℂ] S) (w : ∀ k, ((Y k).subtype.lTensor F).range) :
+    clockForm (i.rTensor S) (j.rTensor S) δ f u g (fun k ↦ (w k : F ⊗[ℂ] S)) = 0 ↔
+      f ∈ (TensorProduct.mapIncl (j.toLinearMap.range.comap i.toLinearMap) (⨅ k, Y k)).range ∧
+        j.rTensor S g = δ • i.rTensor S f ∧ (∀ y, u y = δ • i.rTensor S f) ∧
+        ∀ k, (w k : F ⊗[ℂ] S) = δ • f'''
+
+[[input]]
+kind = "module"
+name = "spin_gap"
+ref = "clock-gap-spin.gap"
+type = '''[finite-dimensional complex inner product spaces F M G S] (i : F →ₗᵢ[ℂ] M) (j : G →ₗᵢ[ℂ] M) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1)
+    {n m : ℕ} (hn : 1 ≤ n) (Y : Fin m → Submodule ℂ S) (hY : Antitone Y) {σ : ℝ} (hσ : 0 < σ)
+    (hi : ∀ f g, ∃ f' g', i f' = j g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i f - j g‖ ^ 2)
+    (f : F ⊗[ℂ] S) (u : Fin n → M ⊗[ℂ] S) (g : G ⊗[ℂ] S)
+    (w : ∀ k, ((Y k).subtype.lTensor F).range)
+    (hx : ∀ f₀ u₀ g₀ (w₀ : ∀ k, ((Y k).subtype.lTensor F).range),
+      clockForm (i.rTensor S) (j.rTensor S) δ f₀ u₀ g₀ (fun k ↦ (w₀ k : F ⊗[ℂ] S)) = 0 →
+      ⟪f₀, f⟫_ℂ + ∑ y, ⟪u₀ y, u y⟫_ℂ + ⟪g₀, g⟫_ℂ + ∑ k, ⟪(w₀ k : F ⊗[ℂ] S), w k⟫_ℂ = 0) :
+    δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + (m : ℝ) + 1) ^ 2) *
+        (‖f‖ ^ 2 + ∑ y, ‖u y‖ ^ 2 + ‖g‖ ^ 2 + ∑ k, ‖w k‖ ^ 2) ≤
+      clockForm (i.rTensor S) (j.rTensor S) δ f u g (fun k ↦ (w k : F ⊗[ℂ] S))'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "clock-gap.norm"
+type = '''(setting of kernel) : clockForm i j δ f u g w = 0 → ‖f‖ ^ 2 + ∑ y, ‖u y‖ ^ 2 + ‖g‖ ^ 2 + ∑ k, ‖w k‖ ^ 2 = (1 + (n + m + 1) * δ ^ 2) * ‖f‖ ^ 2 ∧ (∀ y, ‖u y‖ = δ * ‖f‖) ∧ ‖g‖ = δ * ‖f‖ ∧ ∀ k, ‖w k‖ = δ * ‖f‖'''
+
+[[input]]
+kind = "definition"
+ref = "word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "clock-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-mark"
+
+[[input]]
+kind = "definition"
+ref = "clock-adjacency"
+
+[[input]]
+kind = "definition"
+ref = "clock-move"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "clock-move-edge-weight"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-source"
+
+[[input]]
+kind = "definition"
+ref = "hop-edge-target"
+
+[[input]]
+kind = "definition"
+ref = "pair-replacement"
+
+[[input]]
+kind = "definition"
+ref = "mark-count"
+
+[[input]]
+kind = "definition"
+ref = "violation-count"
+
+[[input]]
+kind = "definition"
+ref = "block-operator"
+
+[[input]]
+kind = "definition"
+ref = "block-diagonal"
+
+[[input]]
+kind = "definition"
+ref = "move-row"
+
+[[input]]
+kind = "definition"
+ref = "clock-selector"
+
+[[input]]
+kind = "definition"
+ref = "mark-hopping"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-step"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-word"
+
+[[input]]
+kind = "definition"
+ref = "clock-path-chart"
+
+[[input]]
+kind = "definition"
+ref = "tensor-product-space"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "clock-form"
+
+[[output]]
+name = "kernel"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) :
+    (clockSelector δ α β x = 0 ↔ (∀ w, x w ≠ 0 → IsClockWord w) ∧ ∀ (q : Q) (j : Fin n),
+      let t := (c q).idle j (x (clockPathWord q j .idle))
+      t ∈ (TensorProduct.mapIncl ((j₀ q).toLinearMap.range.comap (i₀ q).toLinearMap) (⨅ k, Y k)).range ∧
+      (∀ y, (c q).sweep j y (x (clockPathWord q j (.sweep y))) = (δ : ℂ) • (i₀ q).rTensor S t) ∧
+      (j₀ q).rTensor S ((c q).done j (x (clockPathWord q j .done))) = (δ : ℂ) • (i₀ q).rTensor S t ∧
+      ∀ k, ((c q).branch j k (x (clockPathWord q j (.branch (Fin.castLE hm k)))) : F₀ q ⊗[ℂ] S) = (δ : ℂ) • t) ∧
+    (clockSelector δ α β x = 0 →
+      ‖x‖ ^ 2 = (1 + ((n : ℝ) + m) * δ ^ 2) * ∑ q, ∑ j, ‖x (clockPathWord q j .idle)‖ ^ 2)'''
+statement = '''Let $\mathcal F=\bigoplus_wF_w$ be the sum over the clock words $w$ of length $n\ge2$ (\dref{word-space}) with candidates $q\in Q$ and rows given by $\alpha_e,\beta_e$, let $\mathsf C$ be the clock selector (\dref{clock-selector}) with parameter $\delta$, and let every candidate $q$ have a path chart (\dref{clock-path-chart}) for isometries $i_q\colon F^0_q\to M^0_q$ and $j_q\colon G^0_q\to M^0_q$, a spin space $S$ and the same branch spaces $Y_1\supseteq\dots\supseteq Y_m$, $m\le n-1$. Every space is a finite-dimensional complex Hilbert space. Let $\delta>0$ and let $x$ be supported on words with one mark (\dref{mark-count}). Then $\mathsf Cx=0$ if and only if $x$ is supported on clock words and for every candidate $q$ and every site $j$ the coordinate $t$ of $x$ on the idle word of $q$ at $j$ lies in $\{f\mid i_qf\in\ran j_q\}\otimes\bigcap_kY_k$, all coordinates on the sweep words are $\delta(i_q\otimes\one)t$, the coordinate $g$ on the finished word has $(j_q\otimes\one)g=\delta(i_q\otimes\one)t$, and all coordinates on the branch words are $\delta t$. In this case $\norm{x}^2=(1+(n+m)\delta^2)\sum_{q,j}\norm{x_{q,j}}^2$ with the component $x_{q,j}$ on the idle word of $q$ at $j$.'''
+lean = "CftAnyons.Selector.clockSelector_eq_zero_iff_idle"
+
+[[output]]
+name = "gap"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1)
+    (hxo : ∀ y : PiLp 2 F, (∀ w, y w ≠ 0 → markCount w = 1) → clockSelector δ α β y = 0 → ⟪y, x⟫_ℂ = 0) :
+    min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2)) * ‖x‖ ^ 2 ≤
+      RCLike.re ⟪x, clockSelector δ α β x⟫_ℂ'''
+statement = '''In the situation of \texttt{kernel} let $\delta\le1$ and let $\sigma>0$ be such that for all $q$, $f$, $g$ there are $f',g'$ with $i_qf'=j_qg'$ and $\sigma^2(\norm{f-f'}^2+\norm{g-g'}^2)\le\norm{i_qf-j_qg}^2$. If $x$ is supported on words with one mark and orthogonal to every such vector $y$ with $\mathsf Cy=0$, then $\Lambda\norm x^2\le\RePart\ip{x}{\mathsf Cx}$ with $\Lambda=\min\bigl(1,\delta^2\sigma^2/(8(1+\sigma)^2(n+m)^2)\bigr)$. No bound on the dimension of the kernel is assumed, and $\Lambda$ does not depend on it.'''
+lean = "CftAnyons.Selector.le_clockSelector_of_orthogonal_ker"
+
+[[output]]
+name = "hopping"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (x : PiLp 2 F) (hx : ∀ w, x w ≠ 0 → markCount w = 1) (hx0 : clockSelector δ α β x = 0) :
+    2 * (1 - (1 + ((n : ℝ) + m) * δ ^ 2)⁻¹) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, markHopping p h x⟫_ℂ'''
+statement = '''In the situation of \texttt{kernel} let $p_q$ be phases, $h_e$ contractions for the hop edges $e$ (\dref{hop-edge}) and $\mathsf G$ the mark hopping (\dref{mark-hopping}). If $x$ is supported on words with one mark and $\mathsf Cx=0$, then $2(1-Z^{-1})\norm x^2\le\RePart\ip{x}{\mathsf Gx}$ with $Z=1+(n+m)\delta^2$. Nothing is assumed about the action of $h_e$ at the seam.'''
+lean = "CftAnyons.Selector.le_markHopping_of_clockSelector_eq_zero"
+
+[[output]]
+name = "bound"
+type = '''{Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+    [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+    [∀ w, CompleteSpace (F w)]
+    {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+    [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+    (δ : ℝ) (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+    {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+    [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+    [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+    [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+    [FiniteDimensional ℂ S]
+    (hn : 2 ≤ n) (hδ : 0 < δ) (hδ' : δ ≤ 1) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+    (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+    (c : ∀ q, ClockPathChart δ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+    (σ : ℝ) (hσ : 0 < σ)
+    (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+      σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+    (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt) (hh : ∀ e, ‖h e‖ ≤ 1)
+    (κ : ∀ w, F w →L[ℂ] F w) (c₀ : ℝ) (hc₀ : 0 ≤ c₀)
+    (hκ : ∀ y : PiLp 2 F, (∀ w, y w ≠ 0 → markCount w = 1) → clockSelector δ α β y = 0 →
+      -c₀ * ‖y‖ ^ 2 ≤ RCLike.re ⟪y, blockDiag κ y⟫_ℂ)
+    (A₁ A₂ : ℝ) (hA₁ : 0 < A₁) (hA₂ : 0 ≤ A₂) :
+    let b := 2 * (1 - (1 + ((n : ℝ) + m) * δ ^ 2)⁻¹)
+    let Γ := A₁ * min 1 (δ ^ 2 * σ ^ 2 / (8 * (1 + σ) ^ 2 * ((n : ℝ) + m) ^ 2))
+    let β₁ := 4 * A₂ + ‖blockDiag κ‖
+    let Ksel := A₁ • clockSelector δ α β + A₂ • (markHopping p h - b • 1) + blockDiag κ
+    2 * β₁ ≤ Γ → ∀ x : PiLp 2 F,
+      min (A₂ * (((n : ℝ) ^ 2)⁻¹ - b) - ‖blockDiag κ‖) (-(c₀ + 2 * β₁ ^ 2 / Γ)) * ‖x‖ ^ 2 ≤
+        RCLike.re ⟪x, Ksel x⟫_ℂ'''
+statement = '''In the situation of \texttt{gap}, with phases $p_q$ and contractions $h_e$ as in \texttt{hopping}, let $\mathsf B=\bigoplus_w\kappa_w$ be block diagonal (\dref{block-diagonal}), $c_0\ge0$, and suppose that $\RePart\ip{y}{\mathsf By}\ge-c_0\norm y^2$ for every $y$ supported on words with one mark with $\mathsf Cy=0$. Let $A_1>0$, $A_2\ge0$, $b=2(1-Z^{-1})$, $\Gamma=A_1\Lambda$, $\beta_1=4A_2+\norm{\mathsf B}$ and $\mathsf K=A_1\mathsf C+A_2(\mathsf G-b)+\mathsf B$. If $2\beta_1\le\Gamma$, then $\RePart\ip{x}{\mathsf Kx}\ge\min\bigl(A_2(n^{-2}-b)-\norm{\mathsf B},\,-(c_0+2\beta_1^2/\Gamma)\bigr)\norm x^2$ for every $x\in\mathcal F$.'''
+lean = "CftAnyons.Selector.le_selectorHamiltonian"
+
+[[output]]
+name = "uniform"
+type = '''{σ : ℝ} (hσ : 0 < σ) {c₀ ε : ℝ} (hc₀ : 0 ≤ c₀) (hε : 0 < ε) :
+    ∃ n₀ : ℕ, ∀ {Q : Type*} [Fintype Q] [DecidableEq Q] {n : ℕ} {F : (Fin n → ClockLetter Q n) → Type*}
+      [∀ w, NormedAddCommGroup (F w)] [∀ w, InnerProductSpace ℂ (F w)] [∀ w, FiniteDimensional ℂ (F w)]
+      [∀ w, CompleteSpace (F w)]
+      {M : MoveEdge Q n → Type*} [∀ e, NormedAddCommGroup (M e)] [∀ e, InnerProductSpace ℂ (M e)]
+      [∀ e, FiniteDimensional ℂ (M e)] [∀ e, CompleteSpace (M e)]
+      (α : ∀ e, F e.src →L[ℂ] M e) (β : ∀ e, F e.tgt →L[ℂ] M e)
+      {F₀ M₀ G₀ : Q → Type*} [∀ q, NormedAddCommGroup (F₀ q)] [∀ q, InnerProductSpace ℂ (F₀ q)]
+      [∀ q, FiniteDimensional ℂ (F₀ q)] [∀ q, NormedAddCommGroup (M₀ q)] [∀ q, InnerProductSpace ℂ (M₀ q)]
+      [∀ q, FiniteDimensional ℂ (M₀ q)] [∀ q, NormedAddCommGroup (G₀ q)] [∀ q, InnerProductSpace ℂ (G₀ q)]
+      [∀ q, FiniteDimensional ℂ (G₀ q)] {S : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S]
+      [FiniteDimensional ℂ S]
+      (hn : n₀ ≤ n) (i₀ : ∀ q, F₀ q →ₗᵢ[ℂ] M₀ q) (j₀ : ∀ q, G₀ q →ₗᵢ[ℂ] M₀ q)
+      (m : ℕ) (hm : m ≤ n - 1) (Y : Fin m → Submodule ℂ S)
+      (c : ∀ q, ClockPathChart ((n : ℝ) ^ 2)⁻¹ α β q (F₀ q) (M₀ q) (G₀ q) S (i₀ q) (j₀ q) m hm Y)
+      (hi : ∀ q f g, ∃ f' g', i₀ q f' = j₀ q g' ∧
+        σ ^ 2 * (‖f - f'‖ ^ 2 + ‖g - g'‖ ^ 2) ≤ ‖i₀ q f - j₀ q g‖ ^ 2)
+      (p : Q → ℂ) (hp : ∀ q, ‖p q‖ = 1) (h : ∀ e : HopEdge Q n, F e.src →L[ℂ] F e.tgt)
+      (hh : ∀ e, ‖h e‖ ≤ 1) (κ : ∀ w, F w →L[ℂ] F w)
+      (hκ : ∀ y : PiLp 2 F, (∀ w, y w ≠ 0 → markCount w = 1) → clockSelector ((n : ℝ) ^ 2)⁻¹ α β y = 0 →
+        -c₀ * ‖y‖ ^ 2 ≤ RCLike.re ⟪y, blockDiag κ y⟫_ℂ)
+      (s : ℝ),
+      let δ : ℝ := ((n : ℝ) ^ 2)⁻¹
+      let Z := 1 + ((n : ℝ) + m) * δ ^ 2
+      let B := blockDiag κ
+      let Ksel := s ^ 54 • clockSelector δ α β + s ^ 20 • (markHopping p h - (2 * (1 - Z⁻¹)) • 1) + B
+      (n : ℝ) ≤ s → ‖B‖ ≤ s ^ 6 → ∀ x : PiLp 2 F, -(c₀ + ε) * ‖x‖ ^ 2 ≤ RCLike.re ⟪x, Ksel x⟫_ℂ'''
+statement = '''For all $\sigma>0$, $c_0\ge0$ and $\varepsilon>0$ there is $n_0$ such that the following holds for every instance as in \texttt{bound} of size $n\ge n_0$ with this $\sigma$ and $c_0$, $\delta=n^{-2}$, $A_1=s^{54}$, $A_2=s^{20}$, $s\ge n$ and $\norm{\mathsf B}\le s^6$: $\RePart\ip{x}{\mathsf Kx}\ge-(c_0+\varepsilon)\norm x^2$ for every $x\in\mathcal F$.'''
+lean = "CftAnyons.Selector.exists_le_selectorHamiltonian"

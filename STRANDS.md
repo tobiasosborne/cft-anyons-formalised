@@ -469,6 +469,10 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     The Hamiltonian waits for the two risk tests.
   - (20:50) The review of the fermion proposal (Sol) has no blocker: all seven points complete, with repairs written out in `modules/chiral-example/review-1.md`.
     *fock* and *arcs* use the repaired arguments. Thread of *arcs*: `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A0b328ff6-b549-43a2-90a5-64826a619df3`; *fock* is the thread of the chiral example.
+  - (21:04) **The two risks of the sectors plan are decided:** `one-mark-rotation` verified, `centre-averaging` accepted on paper with constant 1 at every puncture,
+    Lean running. L2, L3 and G are open. The row maps of the probe are parameters of the Hamiltonian, so G shrinks to `probe-seam` and `probe-kernel`.
+    *sectors* takes L2, *site* the probe, *star* L3. The definitions of the Hamiltonian, D10 and D12 come to the advisor after one reader.
+  - (21:04) Chiral example: *arcs* has M5 to M14 and M10 to M13, M17, *fock* M1 to M4, M15, M16. The absorption, for which no source is known, is verified.
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
 
 Threads of this wave, for `t3_thread_send`:
