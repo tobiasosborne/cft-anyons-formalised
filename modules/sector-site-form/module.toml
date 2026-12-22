@@ -1,0 +1,265 @@
+id = "sector-site-form"
+title = "One Hamiltonian on the sites of the ring for all punctures"
+kind = "proposition"
+strand = "carrier"
+status = "open"
+rows = ["L68"]
+source_files = ["research/chiral-vector.md", "research/annular-selector.md", "research/net-vector-lattice.md"]
+source_commit = "9e443a7"
+lean_module = "CftAnyons.Results.Carrier.SectorSiteForm"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''The analogue of site-clock-hamiltonian.unique, exists and period for charged letters. It says that the ring Hamiltonians at all punctures are the blocks of one self-adjoint element of the stage algebra, a sum of terms on two neighbouring blocks, L68 §2 (2). It replaces the statement sectorHamiltonian_member that the reader of review-3 read: that one had the natural family algebra in place of the stage algebra, no locality, and allowed blocks without sites (m = 0), which nobody needs. No orthonormality of the letters is needed.
+Proof idea. unique: the regrouping is unitary and the blocks at all punctures determine a natural family. exists: apply site-spin-lift.gate to the cell term at j, written on the cells j, j + 1, and to the bond term; x_j is their sum. Self-adjoint by sector-clock-local.terms: the arc operators of a self-adjoint gate are self-adjoint, and uniqueness, or take the self-adjoint part. period: sector-clock-local.period and ring-of-blocks.rotation, U^{Rm} on sites is U_B^R on blocks; the program operator commutes with S_N^R by sparse-program.shift.'''
+
+[[input]]
+kind = "module"
+name = "terms"
+ref = "sector-clock-local.terms"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {X : C} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R)
+    (p : Q → ℂ) {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)} (hK : ∀ q, IsSelfAdjoint (K q)) (t : Fin (n * R)) :
+    (sectorCellTerm v h K t)† = sectorCellTerm v h K t ∧
+      (sectorBondTerm v p)† = sectorBondTerm v p'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "sector-clock-local.period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {X : C} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+    (z : Center C) (hz : z.2.IsUnitary) (a' X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    (v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X) (h : 2 ≤ n * R) (p : Q → ℂ)
+    {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)}
+    (hS : ∀ q x, (wordShift (n * R) (Option V) ^ R) (K q x) =
+      K q ((wordShift (n * R) (Option V) ^ R) x)) :
+    Commute (ringOp a' (ringRotation z X X' (n * R)).toLinearMap ^ R)
+      (sectorHamiltonian z a' X X' v h p K)'''
+
+[[input]]
+kind = "module"
+name = "gate"
+ref = "site-spin-lift.gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m N M a l a₁ l₁ : ℕ} [NeZero M]
+    (hM : N * m = M) (h : a + l = N) (ha : a₁ = a * m) (h' : a₁ + l₁ = M) (j : ℤ) (i : ZMod M)
+    (hi : i = ((j * m : ℤ) : ZMod M)) (T : tensorPow (tensorPow Y m) a ⟶ tensorPow (tensorPow Y m) a) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ x ∈ stageArc Y Y' h' i, ∀ (p : Puncture C),
+      block ((stageEquiv Y M x : naturalFamilyAlgebra C Y M) : PunctureSum C Y M →L[ℂ] _) p p ∘L
+          siteRegroup p.obj.obj p.dual Y m N hM =
+        siteRegroup p.obj.obj p.dual Y m N hM ∘L
+          ringOp p.dual (arcOp p.obj.obj (tensorPow Y m) (dualPow Y' m) h j T)'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "ring-of-blocks.rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (m N : ℕ) (f : z.1 ⟶ tensorPow (tensorPow Y m) N) :
+    letI := tensorPowExactPairing Y Y' m
+    ringRotation z (tensorPow Y m) (dualPow Y' m) N f ≫ (blockPowerIso Y m N).hom =
+      (ringRotation z Y Y' (N * m) ^ m) (f ≫ (blockPowerIso Y m N).hom)'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "ring-of-blocks.unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C) (m N : ℕ) :
+    ∃ W : RingSpace z a' (tensorPow Y m) N ≃ₗᵢ[ℂ] RingSpace z a' Y (N * m),
+      ∀ f : z.1 ⟶ tensorPow (tensorPow Y m) N, W f = f ≫ (blockPowerIso Y m N).hom'''
+
+[[input]]
+kind = "module"
+name = "energy"
+ref = "sparse-program.energy"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K : SpinWords n d →L[ℂ] SpinWords n d}
+    (hK : IsSelfAdjoint K) :
+    let X := sparsePrefixSpace n R (Fin d) (n * R)
+    haveI : CompleteSpace X := FiniteDimensional.completeSpace ℂ _
+    let P := X.subtypeL ∘L X.orthogonalProjectionOnto
+    let Q := programOnData hR K
+    let E := sparseInsert n R d ⟨0, hR⟩
+    IsSelfAdjoint Q ∧ P ∘L Q = Q ∧ Q ∘L P = Q ∧ Q ∘L E = E ∘L K ∧ (‖K‖ ≤ (n * R : ℕ) → ‖Q‖ ≤ (n * R : ℕ)) ∧
+      ∀ c : ℝ, 0 ≤ c → -c • 1 ≤ K → -c • 1 ≤ Q'''
+
+[[input]]
+kind = "module"
+name = "shift"
+ref = "sparse-program.shift"
+type = '''{n R d : ℕ} [NeZero n] (hR : 0 < R) {K S : SpinWords n d →L[ℂ] SpinWords n d}
+    (hS : IsBinShift (spinWordBasis n d) S) (hKS : Commute K S) :
+    let T := wordShift (n * R) (Option (Fin d))
+    let E := sparseInsert n R d ⟨0, hR⟩
+    (∀ x, (T ^ R) (E x) = E (S x)) ∧ ∀ v, (T ^ R) (programOnData hR K v) = programOnData hR K ((T ^ R) v)'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "nested-block-bend.standard"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (k : ℕ) :
+    letI := tensorPowExactPairing Y Y' k
+    IsStandard (tensorPow Y k) (dualPow Y' k)'''
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "stage-algebra.mono"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n m' n' M : ℕ} [NeZero M]
+    (h : m + n = M) (h' : m' + n' = M) (i j : ZMod M) (hm : m' < M)
+    (hij : cyclicArc M m i ⊆ cyclicArc M m' j) : stageArc Y Y' h i ≤ stageArc Y Y' h' j'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "ring-locality.adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "trial-objects"
+
+[[input]]
+kind = "definition"
+ref = "sector-letter"
+
+[[input]]
+kind = "definition"
+ref = "letter-object"
+
+[[input]]
+kind = "definition"
+ref = "sector-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "sector-site-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "sector-cell-term"
+
+[[input]]
+kind = "definition"
+ref = "sector-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "sparse-program"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-puncture-projection"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "site-regrouping"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[output]]
+name = "unique"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ}
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {m d M : ℕ} [NeZero n]
+    {hR : 0 < R} {h : 2 ≤ n * R} {e : n * R * m = M}
+    {v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m} {p : Q → ℂ}
+    {K : Q → SpinWords n d →L[ℂ] SpinWords n d} {S S' : StageAlgebra C Y M}
+    (hS : IsSectorSiteHamiltonian Y Y' hR h e v p K S)
+    (hS' : IsSectorSiteHamiltonian Y Y' hR h e v p K S') : S = S''''
+statement = '''Two elements of $\StAlg M$ that are site Hamiltonians with charged letters (\dref{sector-site-hamiltonian}) of the same data are equal.'''
+lean = "CategoryTheory.Center.IsSectorSiteHamiltonian.unique"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ}
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m d M l : ℕ} [NeZero n]
+    [NeZero M] (hR : 0 < R) (h : 2 ≤ n * R) (h3 : 3 ≤ n * R) (hm : 0 < m) (e : n * R * m = M)
+    (h2 : 2 * m + l = M) (v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m) (p : Q → ℂ)
+    {K : Q → SpinWords n d →L[ℂ] SpinWords n d} (hK : ∀ q, IsSelfAdjoint (K q)) :
+    ∃ S, IsSectorSiteHamiltonian Y Y' hR h e v p K S ∧ IsSelfAdjoint S ∧
+      ∃ x : Fin (n * R) → StageAlgebra C Y M, S = ∑ j, x j ∧
+        ∀ j, IsSelfAdjoint (x j) ∧ x j ∈ stageArc Y Y' h2 ((j.val * m : ℕ) : ZMod M)'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}), $nR\ge3$, $m\ge1$, $M=nRm$, $v_l$ letters in $Y^{\otimes m}$ with the objects of a finite list of trials (\dref{trial-objects}, \dref{sector-letter}, \dref{letter-object}), $p_q$ numbers and $K_q$ self-adjoint operators on the spin words of $n$ letters. There is a self-adjoint site Hamiltonian $S\in\StAlg M$ of these data (\dref{sector-site-hamiltonian}), and $S=\sum_{j<nR}x_j$ with $x_j$ self-adjoint in the arc subalgebra (\dref{stage-arc-subalgebra}) of the $2m$ sites from the site $jm$.'''
+lean = "CategoryTheory.Center.exists_isSectorSiteHamiltonian"
+
+[[output]]
+name = "period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ}
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {m d M : ℕ} [NeZero n]
+    {hR : 0 < R} {h : 2 ≤ n * R} {e : n * R * m = M}
+    {v : ∀ a : SectorLetter Q n R (Fin d), T.obj a.1 ⟶ tensorPow Y m} {p : Q → ℂ}
+    {K : Q → SpinWords n d →L[ℂ] SpinWords n d} {S : StageAlgebra C Y M}
+    (hS : IsSectorSiteHamiltonian Y Y' hR h e v p K S) {Sh : SpinWords n d →L[ℂ] SpinWords n d}
+    (hSh : IsBinShift (spinWordBasis n d) Sh) (hK : ∀ q, Sh ∘L K q = K q ∘L Sh) (P : Puncture C) :
+    Commute (ringOp P.dual (ringRotation P.obj.obj Y Y' M).toLinearMap ^ (R * m))
+      (stagePunctureProjection P Y M S)'''
+statement = '''Let $S$ be a site Hamiltonian with charged letters (\dref{sector-site-hamiltonian}) and let every $K_q$ commute with the cyclic shift of the bins (\dref{bin-shift}). At every puncture $P$ the block of $S$ (\dref{stage-puncture-projection}) commutes with $U^{Rm}$, $U$ the rotation of the ring of $M$ sites (\dref{ring-rotation}).'''
+lean = "CategoryTheory.Center.IsSectorSiteHamiltonian.period"
