@@ -2,20 +2,23 @@ id = "refinement-gates"
 title = "Insertion of one cut in every cell of a pasted representation"
 kind = "lemma"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "a8aff5d647155605b78a7e2e314191b532b6f1343ea3bcaa55188b8c46eb64dc"
 rows = ["L38"]
 source_files = ["research/net-junction.md", "research/reviews/net-junction.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.RefinementGates"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, 8065411918063de6d8dd29dc031be05a4768ad8f"
 notes = '''L38 §4, insertion of cuts, for all cells at once: the old slot i becomes 2i, the fresh slot is 2i+1. W'W* replaces gate (4) of L38 §4, not the
-argument of the source; the insertion gate W_yT_y of the source is the case V S*. The absorbing unitary comes from the spatial split with b = 1
+argument of the source; the insertion gate W_yT_y of the source is the case V S*. The absorbing unitary comes from the spatial split with c = 1
 (transition-gate-rules.absorb_family) and not from type III, so the review is not waived. Here S_i is data; S at y_i from that family satisfies the hypothesis, because the enlarged
 cell lies in (y_i − 1/8, y_i + 1/8). Strong additivity is not used. All gates of the product act on disjoint pairs of slots, so their order does not
 matter. Adding up the inequalities gives n ≥ 5. In `family` the filling is applied before the gates; no composition of passes is stated
-(see cut-change). An example in Lean satisfies all hypotheses of cut-change.change_all and of `insert_all` together: 16 cuts of the trivial net are
-moved with halved radii, then one cut is inserted in every new cell. No non-trivial net is checked.'''
+(see cut-change). An example in Lean satisfies all hypotheses of cut-change.change_all and of `insert_all` together: 16 cuts of the trivial net on ℂ, where every gate is a phase, are
+moved with halved radii, then one cut is inserted in every new cell. No non-trivial net is checked. The input
+cut-change.change_all is used by the remark and by that example only, not by the proofs.'''
 
 [[input]]
 kind = "definition"
@@ -162,6 +165,34 @@ kind = "module"
 name = "change_all"
 ref = "cut-change.change_all"
 type = '''CircleNet.IsPasted.change_all'''
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "tensor-permutation"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-cstar-hom-calculus"
 
 [[output]]
 name = "insert_all"

@@ -572,6 +572,7 @@ import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
+import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CylinderGeometry
 import CftAnyons.Results.Nets.FineArcGeneration
@@ -589,6 +590,7 @@ import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
+import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.ShortArcExtension
 import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 import CftAnyons.Results.Nets.ShortArcExtension.Line

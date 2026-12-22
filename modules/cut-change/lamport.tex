@@ -1,0 +1,171 @@
+\modulehead{cut-change}{Moving the cuts of a pasted representation}
+\begin{statement}
+\textbf{change.} Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $x,r$ circle
+cuts \dref{circle-cuts}, $W_j$ two-copy transitions of $A$ at centre $x_j$ and radius $r_j$
+\dref{circle-net-two-copy-transition} and $\pi$ a pasted representation for $x,r,W$ \dref{pasted-representation}. Let
+$i$ be a cut with $i-1\ne i$ (cyclically) and $W'$ a two-copy transition at centre $x'$ and radius $r'$, $0<r'<1/8$,
+with $x_i-r_i\le x'-r'$ and $x'+r'\le x_i+r_i$. Suppose $\NextCut{x}{i-1}+r_{i-1}\le x_{i-1}+1/8$,
+$\NextCut{x}{i-1}+(x'-x_i)+r_{i-1}\le x_{i-1}+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le
+x'+1/8$ \dref{next-cut}. With $G=\PairPlace{i-1}{i}{\TransGate{W_i}{W'}}$ \dref{tensor-pair-place},
+\dref{transition-gate} the maps $a\mapsto G\pi_I(a)\adj{G}$ are a pasted representation for the data in which
+$x',r',W'$ replace $x_i,r_i,W_i$.
+
+\textbf{change\_all.} Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $x,r$
+circle cuts \dref{circle-cuts} with $n$ cuts, $i-1\ne i$ for all $i$, $W_i$ two-copy transitions of $A$ at centre
+$x_i$ and radius $r_i$ \dref{circle-net-two-copy-transition}, $\pi$ a pasted representation for $x,r,W$
+\dref{pasted-representation}, and $W'_i$ two-copy transitions at centre $x'_i$ and radius $r'_i$, $0<r'_i<1/8$.
+Suppose for all $i$ that $x_i-r_i\le x'_i-r'_i$, $x'_i+r'_i\le x_i+r_i$, $\NextCut{x}{i}+r_i\le x_i+1/8$,
+$\NextCut{{x'}}{i}+r_i\le x_i+1/8$, $\NextCut{x}{i}+r_{i+1}\le x_i+1/8$ and $\NextCut{x}{i}+r_{i+1}\le x'_i+1/8$
+\dref{next-cut}. Let $g_i=\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}$ \dref{tensor-pair-place}, \dref{transition-gate}
+and $G=G_1G_0$, where $G_1$ is the product of the $g_i$ with $i$ odd and $G_0$ that with $i$ even, each in increasing
+order from left to right; the even round $G_0$ acts first. Then $n\ge9$, $G$ is unitary, and the maps $a\mapsto G\pi_I(a)\adj{G}$ are a
+pasted representation for the final data $x',r',W'$.
+
+\textbf{round.} Let $n$ be even and $i\ne j$ in $\upto{n}$ of the same parity, with $i-1\ne i$ and $j-1\ne j$, taken
+modulo $n$. Then $\PairPlace{i-1}{i}{S}$ and $\PairPlace{j-1}{j}{T}$ commute for all bounded $S,T$ on $\HTensor{H}{H}$
+\dref{tensor-pair-place}.
+
+\textbf{family.} Let $R$ be a rotation group of a net on the circle \dref{circle-net-rotations} and $S_x,S'_x\colon
+H\to\HTensor{H}{H}$, $x\in\RR$, unitaries with $S_{x+u}R(u)=(R(u)\otimes R(u))S_x$ and the same for $S'$
+\dref{operator-tensor}. Let $i-1\ne i$ for all $i\in\upto{n}$. For $x,x'\in\RR^n$ let $G(x,x')=G_1G_0$, where $G_1$ is
+the product of the $\PairPlace{i-1}{i}{\TransGate{S_{x_i}}{S'_{x'_i}}}$ \dref{tensor-pair-place},
+\dref{transition-gate} with $i$ odd and $G_0$ that with $i$ even, each in increasing order from left to right. Then
+$G(x+u,x'+u)\OpPow{R(u)}{n}=\OpPow{R(u)}{n}G(x,x')$ \dref{operator-tensor-power} for all real $u$, added to every cut,
+and $(x,x')\mapsto G(x,x')z$ is continuous for every $z\in\HTensorPow{H}{n}$.
+
+\textbf{intertwiner.} Let $A$ be a net on the circle, $G$ a unitary on a Hilbert space $K$ and $J\colon H\to K$ a
+vacuum intertwiner of maps $\pi_I\colon\BH{H}\to\BH{K}$ \dref{vacuum-intertwiner}. Then $GJ$ is a vacuum intertwiner
+of $a\mapsto G\pi_I(a)\adj{G}$.
+\end{statement}
+
+\begin{proof}
+All Hilbert spaces are complex, and $H$ is the Hilbert space of the net $A$. Indices of cuts, cells and slots are taken modulo $n$. For cuts $x$ with radii $r$ let
+$y_j=x_j-r_j$ and $z_j=x_j+r_j$, and let $s_j=\NextCut{x}{j}-x_{j+1}$. By \dref{next-cut} $s_j=0$ for $j\ne n-1$ and $s_{n-1}=1$. So $s_j$ does not depend on the cuts, and
+$\NextCut{x}{j}-r_{j+1}=y_{j+1}+s_j$ and $\NextCut{x}{j}+r_{j+1}=z_{j+1}+s_j$ are lifts of the ends of the middle of cut $j+1$ next to the cell $j$. By \dref{turn-arc} $\TurnArc{a}{b}$ is
+the set of the $\TurnPt{t}$ with $a<t<b$. The middle of cut $j$ is $\TurnArc{y_j}{z_j}$ and the core of cell $j$ is $\TurnArc{z_j}{y_{j+1}+s_j}$ \dref{circle-cuts}.
+
+\step{1}{1} (a) $\TurnArc{a+s}{b+s}=\TurnArc{a}{b}$ for every integer $s$. (b) Let $a<c<b<a+1$ and let $I$ be a proper arc with $I\subseteq \TurnArc{a}{b}$ and $\TurnPt{c}\notin I$. Then $I\subseteq \TurnArc{a}{c}$ or
+$I\subseteq \TurnArc{c}{b}$.
+\pf (a) $\TurnPt{t+1}=\TurnPt{t}$ \dref{circle-turn-point}. (b) By \dref{circle-turn-point} $t\mapsto\TurnPt{t}$ is injective on $[a,a+1)$ and a homeomorphism from $(a,b)$ onto the open set $\TurnArc{a}{b}$.
+The preimage of $I$ in $(a,b)$ is connected and does not contain $c$.
+
+\step{1}{2} $\sum_{j<n}(\NextCut{x}{j}-x_j)=1$.
+\pf The sum is $\sum_jx_{j+1}+\sum_js_j-\sum_jx_j$. The first and the last sum are equal, since $j\mapsto j+1$ is a permutation of $\upto{n}$, and $\sum_js_j=1$.
+
+\step{1}{3} \textbf{change} holds. Assume its hypotheses. In terms of lifts they are: $y_i\le x'-r'$ and $x'+r'\le z_i$ (N); $x_i+s_{i-1}-1/8\le y_{i-1}$ and $x'+s_{i-1}-1/8\le y_{i-1}$ (L);
+$z_{i+1}+s_i\le x_i+1/8$ and $z_{i+1}+s_i\le x'+1/8$ (R).
+
+\step{2}{1} $n\ge3$. So $i-1$, $i$, $i+1$ are pairwise distinct.
+\pf $n\ne1$ because $i-1\ne i$. Let $n=2$ and $j=i-1=i+1$. The first inequalities of (L) and (R) are $\NextCut{x}{j}+r_j\le x_j+1/8$ and $\NextCut{x}{i}+r_j\le x_i+1/8$. By $\langle1\rangle2$ their
+sum gives $1+2r_j\le1/4$, which is false. If $n\ge3$, then $n$ divides neither $1$ nor $2$.
+
+\step{2}{2} $G$ is unitary. For every bounded $a$ on $H$, $G\,\PairPlace{i-1}{i}{(W_ia\adj{W_i})}=\PairPlace{i-1}{i}{(W'a\adj{W'})}\,G$.
+\pf The gate is unitary \dref{transition-gate} and $T\mapsto\PairPlace{i-1}{i}{T}$ is a unital $*$-homomorphism \dref{tensor-pair-place}. Apply it to \mref{transition-gate-rules.chart}.
+
+\step{2}{3} The gate touches the slots $i-1$ and $i$ only: $G$ commutes with $\Place{k}{e}$ for $k\notin\{i-1,i\}$ and bounded $e$. If $W_ie\adj{W_i}=e\otimes\one=W'e\adj{W'}$, then $G$ commutes with $\Place{i-1}{e}$. If
+$W_ie\adj{W_i}=\one\otimes e=W'e\adj{W'}$, then $G$ commutes with $\Place{i}{e}$.
+\pf The first claim is \mref{tensor-slot-extension.commute_place}. The others are $\langle2\rangle2$ for $a=e$, since $\PairPlace{i-1}{i}{(e\otimes\one)}=\Place{i-1}{e}$ and $\PairPlace{i-1}{i}{(\one\otimes e)}=\Place{i}{e}$
+\dref{tensor-pair-place}, \dref{tensor-place}.
+
+\step{2}{4} Let $I$ be a proper arc with $I\subseteq \TurnArc{y_{i-1}}{y_i+s_{i-1}}$ and $a\in A(I)$. Then $G$ commutes with $\Place{i-1}{a}$.
+\pf By $\langle1\rangle1$(a) $I\subseteq \TurnArc{y_{i-1}-s_{i-1}}{y_i}$. By (L) $y_{i-1}-s_{i-1}\ge x_i-1/8$ and $y_{i-1}-s_{i-1}\ge x'-1/8$, and $y_i\le x'-r'$ by (N). So $I$ lies in the left shoulders $\TurnArc{x_i-1/8}{x_i-r_i}$ and
+$\TurnArc{x'-1/8}{x'-r'}$ \dref{turn-arc}. By isotony \dref{circle-net} and \dref{circle-net-two-copy-transition} both transitions take $a$ to $a\otimes\one$. Use $\langle2\rangle3$.
+
+\step{2}{5} Let $I$ be a proper arc with $I\subseteq \TurnArc{z_i}{z_{i+1}+s_i}$ and $a\in A(I)$. Then $G$ commutes with $\Place{i}{a}$.
+\pf By (R) $z_{i+1}+s_i$ is at most $x_i+1/8$ and at most $x'+1/8$, and $z_i\ge x'+r'$ by (N). So $I$ lies in the right shoulders $\TurnArc{x_i+r_i}{x_i+1/8}$ and $\TurnArc{x'+r'}{x'+1/8}$. By isotony and
+\dref{circle-net-two-copy-transition} both transitions take $a$ to $\one\otimes a$. Use $\langle2\rangle3$.
+
+\step{2}{6} Let $I$ be a proper arc with $I\subseteq \TurnArc{y_i}{z_i}$ and $a\in A(I)$. Then $G\pi_I(a)\adj{G}=\PairPlace{i-1}{i}{(W'a\adj{W'})}$.
+\pf $\pi_I(a)=\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$ by \dref{pasted-representation}. Use $\langle2\rangle2$ and $G\adj{G}=\one$.
+
+\step{2}{7} The maps $\pi'_I(a)=G\pi_I(a)\adj{G}$ form a locally normal family for $A$ on all proper arcs.
+\pf The maps $\pi_I$ do so by \dref{pasted-representation}. Conjugation with a unitary is a unital $*$-homomorphism, strongly continuous on all operators, and so keeps normality \dref{normal-map} and the equations $\pi_I=\pi_J$ on $A(I)$ for $I\subseteq J$
+\dref{locally-normal-family}, \dref{locally-normal-representation}.
+
+\step{2}{8} $\pi'$ has the values of \dref{pasted-representation} on the middles of the new data.
+
+\step{3}{1} This holds for the middle of the cut $i$, which is $\TurnArc{x'-r'}{x'+r'}$.
+\pf It lies in $\TurnArc{y_i}{z_i}$ by (N). Use $\langle2\rangle6$.
+
+\step{3}{2} Let $j\ne i$, and let $e\in A(M)$ with $M=\TurnArc{y_j}{z_j}$. Then $G$ commutes with $\Place{j-1}{e}$ and with $\Place{j}{e}$.
+\pf Slot $j-1$: it is not $i-1$. If it is not $i$, use $\langle2\rangle3$. If $j-1=i$, then $j=i+1$ and $M=\TurnArc{y_{i+1}+s_i}{z_{i+1}+s_i}$ by $\langle1\rangle1$(a). Since $z_i<y_{i+1}+s_i$ \dref{circle-cuts}, $\langle2\rangle5$ applies.
+Slot $j$: it is not $i$. If it is not $i-1$, use $\langle2\rangle3$. If $j=i-1$, then $M=\TurnArc{y_{i-1}}{z_{i-1}}$ and $z_{i-1}<y_i+s_{i-1}$ \dref{circle-cuts}, so $\langle2\rangle4$ applies. For $n=3$ the middles $i-1$ and $i+1$ share the
+slot $i+1=i-2$. It is neither $i-1$ nor $i$, so it is covered by $\langle2\rangle3$ in both cases.
+
+\step{3}{3} This holds for the middles of the cuts $j\ne i$, which are the old ones.
+\pf Let $I\subseteq M=\TurnArc{y_j}{z_j}$ and $a\in A(I)$. Then $\pi_I(a)=\PairPlace{j-1}{j}{(W_ja\adj{W_j})}$, and $W_ja\adj{W_j}\in\VNTensor{A(M)}{A(M)}$ by isotony and \dref{circle-net-two-copy-transition}. By $\langle3\rangle2$ and the commutation rule of
+\dref{tensor-pair-place} $G$ commutes with $\PairPlace{j-1}{j}{T}$ for every $T\in\VNTensor{A(M)}{A(M)}$ \dref{von-neumann-tensor-product}. So $\pi'_I(a)=\pi_I(a)$.
+
+\qedstep{3}
+\pf These are all cuts.
+
+\step{2}{9} $\pi'$ has the values of \dref{pasted-representation} on the cores of the new data.
+
+\step{3}{1} This holds for the cells $j\notin\{i-1,i\}$, whose cores are the old ones.
+\pf The core of cell $j$ depends on the cuts $j$ and $j+1$ only, and neither is $i$. For $I$ in it and $a\in A(I)$, $\pi_I(a)=\Place{j}{a}$, which commutes with $G$ by $\langle2\rangle3$.
+
+\step{3}{2} The new core of cell $i$ is $\TurnArc{x'+r'}{y_{i+1}+s_i}$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i}{a}$ for $a\in A(I)$.
+\pf The cut $i+1\ne i$ is not changed, which gives the core. We have $x'+r'\le z_i<y_{i+1}+s_i$ by (N) and \dref{circle-cuts}, and $y_{i+1}+s_i<x'+1/8$ by (R). Let $p=\TurnPt{z_i}$ and let $I'\subseteq I$ be a proper arc with
+$p\notin I'$. If $x'+r'=z_i$, the new core is the old one and only the first case below occurs. Otherwise by $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_i}{y_{i+1}+s_i}$, or $x'+r'<z_i$ and $I'\subseteq \TurnArc{x'+r'}{z_i}$. Let $b\in A(I')$. In the first case $I'$ lies in the old core of cell $i$, so $\pi_{I'}(b)=\Place{i}{b}$, and $G$ commutes with it
+by $\langle2\rangle5$. In the second case $y_i\le x'-r'<x'+r'$, so $\langle2\rangle6$ gives $\pi'_{I'}(b)=\PairPlace{i-1}{i}{(W'b\adj{W'})}$. As $z_i<x'+1/8$, $I'$ lies in the right shoulder of $W'$, and this is
+$\PairPlace{i-1}{i}{(\one\otimes b)}=\Place{i}{b}$. So $\pi'_I(b)=\pi'_{I'}(b)=\Place{i}{b}$ in both cases, by $\langle2\rangle7$. The maps $\pi'_I$ and $a\mapsto\Place{i}{a}$ are locally normal representations of $A$ on $\{I\}$, by $\langle2\rangle7$ and
+\dref{tensor-place}. As $A$ is strongly additive, \mref{arc-generation.off_finite} with the finite set $\{p\}$ shows that they agree on $A(I)$.
+
+\step{3}{3} The new core of cell $i-1$ is $\TurnArc{z_{i-1}}{x'-r'+s_{i-1}}$. If $I$ is a proper arc in it, $\pi'_I(a)=\Place{i-1}{a}$ for $a\in A(I)$.
+\pf The cut $i-1\ne i$ is not changed and the cut $i$ becomes $x'$ with radius $r'$, which gives the core. We have $z_{i-1}<y_i+s_{i-1}\le x'-r'+s_{i-1}$ by \dref{circle-cuts} and (N), and $x'+s_{i-1}-1/8\le y_{i-1}<z_{i-1}$ by (L). Let
+$p=\TurnPt{y_i}=\TurnPt{y_i+s_{i-1}}$ and let $I'\subseteq I$ be a proper arc with $p\notin I'$. If $y_i=x'-r'$, only the first case below occurs. Otherwise by $\langle1\rangle1$(b) $I'\subseteq \TurnArc{z_{i-1}}{y_i+s_{i-1}}$, or $y_i<x'-r'$ and $I'\subseteq \TurnArc{y_i+s_{i-1}}{x'-r'+s_{i-1}}=\TurnArc{y_i}{x'-r'}$. Let
+$b\in A(I')$. In the first case $I'$ lies in the old core of cell $i-1$, so $\pi_{I'}(b)=\Place{i-1}{b}$, and $G$ commutes with it by $\langle2\rangle4$. In the second case $x'-r'<x'+r'\le z_i$, so $\langle2\rangle6$ gives
+$\pi'_{I'}(b)=\PairPlace{i-1}{i}{(W'b\adj{W'})}$. As $y_i>z_{i-1}-s_{i-1}>x'-1/8$, $I'$ lies in the left shoulder of $W'$, and this is $\PairPlace{i-1}{i}{(b\otimes\one)}=\Place{i-1}{b}$. As in $\langle3\rangle2$, compatibility and
+\mref{arc-generation.off_finite} with $\{p\}$ give the claim. Here strong additivity is used for the second and last time.
+
+\qedstep{3}
+\pf These are all cells.
+
+\qedstep{2}
+\pf $\langle2\rangle7$, $\langle2\rangle8$ and $\langle2\rangle9$ are the clauses of \dref{pasted-representation} for the new data.
+
+\step{1}{4} \textbf{change\_all} holds. Assume its hypotheses. Let $y'_j=x'_j-r'_j$ and $z'_j=x'_j+r'_j$. The hypotheses are, for all $j$: $y_j\le y'_j$ and $z'_j\le z_j$ (N); $x_{j+1}+s_j-1/8\le y_j$ and $x'_{j+1}+s_j-1/8\le y_j$ (L);
+$z_{j+1}+s_j\le x_j+1/8$ and $z_{j+1}+s_j\le x'_j+1/8$ (R).
+
+\step{2}{1} $n\ge9$, and $G$ is unitary.
+\pf The gap of cell $j$ satisfies $\NextCut{x}{j}-x_j\le1/8-r_j<1/8$ by (L). The gaps add up to $1$ by $\langle1\rangle2$, so $1<n/8$. $G$ is unitary by \mref{transition-gate-rules.products_unitary} for the list of the odd labels followed by the
+even labels.
+
+\step{2}{2} Let $i_1,\dots,i_n$ be the labels in the order in which their gates act, that is, the factors of $G$ read from right to left: $G=g_{i_n}\cdots g_{i_1}$. For $0\le k\le n$ let $\hat x,\hat r,\hat W$ be the data with the entries $x'_j,r'_j,W'_j$ for
+$j\in\{i_1,\dots,i_k\}$ and $x_j,r_j,W_j$ for the other $j$. Then $\hat x,\hat r$ are circle cuts, each $\hat W_j$ is a two-copy transition at centre $\hat x_j$ and radius $\hat r_j$, and with $G_k=g_{i_k}\cdots g_{i_1}$ the maps
+$a\mapsto G_k\pi_I(a)\adj{G_k}$ are a pasted representation for $\hat x,\hat r,\hat W$.
+
+\step{3}{1} The first two claims hold for every $k$. Moreover $\hat y_j=\hat x_j-\hat r_j\ge y_j$ and $\hat z_j=\hat x_j+\hat r_j\le z_j$ for all $j$.
+\pf The inequalities hold by (N) in both cases. So $\hat z_j\le z_j<y_{j+1}+s_j\le\hat y_{j+1}+s_j$ for every cell $j$, since $x,r$ are circle cuts. The radii lie in $(0,1/8)$, and the second claim is a hypothesis for each $j$.
+
+\step{3}{2} The third claim holds for $k=0$, and if it holds for $k<n$, then it holds for $k+1$.
+\pf For $k=0$, $G_0=\one$ and the data are the old ones. Let $k<n$ and $i=i_{k+1}$. The labels $i_1,\dots,i_n$ are distinct, so $\hat x_i=x_i$, $\hat r_i=r_i$ and $\hat W_i=W_i$. We apply $\langle1\rangle3$ to $\hat x,\hat r,\hat W$, the
+representation for $k$, the cut $i$ and $x'_i,r'_i,W'_i$. Its hypothesis (N) is (N) for $i$. Its (L) reads $x_i+s_{i-1}-1/8\le\hat y_{i-1}$ and $x'_i+s_{i-1}-1/8\le\hat y_{i-1}$. This follows from (L) for $j=i-1$ and $y_{i-1}\le\hat y_{i-1}$. Its (R)
+reads $\hat z_{i+1}+s_i\le x_i+1/8$ and $\hat z_{i+1}+s_i\le x'_i+1/8$, which follows from (R) for $j=i$ and $\hat z_{i+1}\le z_{i+1}$. The gate of $\langle1\rangle3$ is $\PairPlace{i-1}{i}{\TransGate{W_i}{W'_i}}=g_i$, and $g_iG_k=G_{k+1}$.
+
+\qedstep{3}
+\pf By $\langle3\rangle1$, $\langle3\rangle2$ and induction on $k$.
+
+\qedstep{2}
+\pf For $k=n$ the data of $\langle2\rangle2$ are $x',r',W'$, because every label is even or odd, and $G_n=G$. The other claims are $\langle2\rangle1$. For $n\ge9$ the hypothesis $i-1\ne i$ is automatic; it is stated because the $g_i$ need it.
+
+\step{1}{5} \textbf{round} holds.
+\pf Let $n$ be even. For $1\le k<n$ the numbers $k-1$ and $k$ have different parity, and for $k=0$ the slot $k-1$ is $n-1$, which is odd. So $k-1$ and $k$ always have different parity. Let $i\ne j$ have the same parity. Then $i-1\ne j$ and $i\ne j-1$ by parity, and
+$i-1\ne j-1$. So the pairs $\{i-1,i\}$ and $\{j-1,j\}$ are disjoint. Use \mref{tensor-slot-extension.commute_pairs}.
+
+\step{1}{6} \textbf{family} holds.
+\pf Consider the list of the odd labels followed by the even ones, each in increasing order from left to right, and $p_i=i-1$, $q_i=i$. Then $G(x,x')$ is the product of the $\PairPlace{p_i}{q_i}{\TransGate{V_i}{V'_i}}$ over the list with $V_i=S_{x_i}$ and $V'_i=S'_{x'_i}$, and
+$G(x+u,x'+u)$ is that with $V_{u,i}=S_{x_i+u}$ and $V'_{u,i}=S'_{x'_i+u}$. By hypothesis $V_{u,i}R(u)=(R(u)\otimes R(u))V_i$ and the same for $V'$. So \mref{transition-gate-rules.products_covariant} gives the first claim. By
+\mref{transition-gate-rules.continuous} $(x,x')\mapsto\TransGate{S_{x_i}}{S'_{x'_i}}z$ is continuous on $\RR^n\times\RR^n$, since it depends continuously on $(x_i,x'_i)$. So \mref{transition-gate-rules.products_continuous} gives the second.
+
+\step{1}{7} \textbf{intertwiner} holds.
+\pf For a proper arc $I$ and $a\in A(I)$, $G\pi_I(a)\adj{G}GJ=G\pi_I(a)J=GJa$ by $\adj{G}G=\one$ and \dref{vacuum-intertwiner}.
+
+\qedstep{1}
+\pf The five outputs are $\langle1\rangle3$ to $\langle1\rangle7$.
+\end{proof}
+\begin{remark}
+The gate $W'\adj{W}$ is not the argument of the source, which changes the radius with a diffeomorphism. No non-trivial net has been checked against all hypotheses.
+Only \textbf{change} and through it \textbf{change\_all} use strong additivity, in the two cores next to the changed cut. The product of two passes over all cuts is not claimed to be a pass. For odd $n$ the labels $0$ and $n-1$ are both even and
+their gates share the slot $n-1$; \textbf{change\_all} holds nevertheless, because it treats the cuts one after the other.
+\end{remark}
