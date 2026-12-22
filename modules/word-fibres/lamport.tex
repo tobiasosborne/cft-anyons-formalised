@@ -1,0 +1,131 @@
+\modulehead{word-fibres}{Fibres of the cut code and window operators}
+\begin{statement}
+Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ and $(B_w)$ a Hilbert basis of $D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N}$, $g$, $J$ \dref{cut-letter}. Let
+$\iota_x\colon\HTensorPow{H}{N}\to D$ be the encoding at the places $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ \dref{word-fibre}.
+
+\textbf{orthogonal.} If $x\ne y$, then $\ip{\iota_x\xi}{\iota_y\eta}=0$ for all $\xi,\eta$.
+
+\textbf{shift.} If $S$ is the shift of the bins \dref{bin-shift}, then $S\iota_x=\iota_{x'}$, where $x'$ is $x$ with every label moved by one bin at the same offset.
+
+In the other outputs let $n\ge1$, $A\subseteq\Zmod{n}$, $T_c\in\BH{\HTensorPow{H}{N}}$ for every mask $c$ \dref{label-mask}, $z\in\CC$, $j_0\in J$, and let $O$ be the window operator of $T$ and $z$
+\dref{window-operator}.
+
+\textbf{action.} Let $c$ be the mask of $x$ on $A$ \dref{placement-mask}. If $T_c$ is slot local for $c$ \dref{slot-local}, then $O\iota_x=\iota_xT_c$.
+
+\textbf{support.} $O$ is supported on $A$ \dref{bin-support}.
+
+\textbf{unitary.} If every $T_c$ is unitary and slot local for $c$, and $\abs{z}=1$, then $O$ is unitary.
+
+\textbf{norm.} If $M\ge0$, $\norm{T_c}\le M$ for all $c$ and $\abs{z}\le M$, then $\norm{O}\le M$.
+
+\textbf{adjoint.} $\adj{O}$ is the window operator of $(\adj{T_c})_c$ and $\conj{z}$.
+\end{statement}
+
+\begin{proof}
+For $e\colon\upto{N}\to J$ let $b_e=b_{e_0}\otimes\dots\otimes b_{e_{N-1}}\in\HTensorPow{H}{N}$ \dref{hilbert-tensor-power}, and for places $x$ let $w(x,e)$ be the placed word of $x$ and $e$ \dref{placed-word}. We say that a word, or a mask, shows a label $l$ in the
+bin $j$ if its letter, or its value, in $j$ gives something for $l$. For a set $I$ let $(\delta_i)_{i\in I}$ be the standard basis of $\ell^2(I)$. In $\langle1\rangle4$ to $\langle1\rangle12$ let $n\ge1$, and let $A$, $(T_c)$, $z$, $j_0$ be as in the statement. For a mask $c$ let $P_c\subseteq\upto{N}$ be the
+set of the labels that $c$ shows in at least one bin, and let $E_c$ and $u(c,e)$ be as in \dref{window-operator}, so $E_c$ is the set of the $e$ with $e_l=j_0$ for $l\notin P_c$. Let $L$ be $\ell^2$ of the set of words on $A$.
+
+\step{1}{1} The $b_e$, $e\colon\upto{N}\to J$, are a Hilbert basis of $\HTensorPow{H}{N}$, and $\iota_xb_e=B_{w(x,e)}$. Bounded operators on a Hilbert space that agree on a Hilbert basis are equal. An injective map from the index set of
+a Hilbert basis $(e_i)$ of $K$ to that of a Hilbert basis $(e'_j)$ of $K'$ gives an isometry $K\to K'$ that maps the one basis into the other accordingly.
+\pf The first claim is \dref{hilbert-tensor-power-basis}, the second \dref{word-fibre}. The third holds by linearity and continuity, since the span is dense. In the fourth, the assignment on the span of $(e_i)$ keeps norms, because the images are
+orthonormal, and it extends to $K$ by continuity. For $N=0$ there is one $e$, and $b_e=1\in\CC$.
+
+\step{1}{2} If $w(x,e)=w(y,f)$, then $x=y$ and $e=f$.
+\pf By \dref{placed-word} $w(x,e)$ shows the label $l$ in exactly one bin, that of $x_l$, and its letter there gives for $l$ the pair of the offset of $x_l$ and $e_l$. So $x_l$ and $e_l$ can be read off the word, for every $l$.
+
+\step{1}{3} \textbf{orthogonal} and \textbf{shift} hold.
+
+\step{2}{1} Let $x\ne y$. Then $\ip{\iota_x\xi}{\iota_y\eta}=0$ for all $\xi,\eta$.
+\pf By $\langle1\rangle1$ and $\langle1\rangle2$ $\ip{\iota_xb_e}{\iota_yb_f}=\ip{B_{w(x,e)}}{B_{w(y,f)}}=0$ for all $e,f$. The left side of the claim is linear in $\eta$, conjugate linear in $\xi$ and continuous in both, and the $b_e$ have dense span.
+
+\step{2}{2} Let $x'_l$ be $x_l$ moved by one bin at the same offset. Then $S\iota_x=\iota_{x'}$.
+\pf By \dref{bin-shift} $SB_{w(x,e)}=B_{w'}$, where the letter of $w'$ in the bin $j$ is that of $w(x,e)$ in the bin $j-1$. It gives for $l$ the pair of the offset of $x_l$ and $e_l$ if $x_l$ lies in the bin $j-1$, that is, if $x'_l$ lies in the bin $j$, and nothing
+otherwise. So $w'=w(x',e)$, and $S\iota_xb_e=\iota_{x'}b_e$ for all $e$. Use $\langle1\rangle1$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ and $\langle2\rangle2$. Nothing was assumed about $n$, $N$ and $g$.
+
+\step{1}{4} There are finitely many masks. For masks $c,d$, $e\in E_c$ and $f\in E_d$: if $u(c,e)=u(d,f)$, then $c=d$ and $e=f$.
+\pf As $n\ge1$, $A$ is finite, and a mask is a map from $A\times\upto{N}$ to a set of $g+1$ elements \dref{label-mask}. Let $u(c,e)=u(d,f)$. In the bin $j$ this word gives for $l$ the pair of $c_j(l)$ and $e_l$, or nothing if $c_j(l)$ is nothing. If we
+drop the letters, we get $c$, and likewise $d$. So $c=d$. If $l\in P_c$, then $l$ is shown in some bin and $e_l=f_l$ is read there. If $l\notin P_c$, then $e_l=j_0=f_l$ by the definition of $E_c$. So $e=f$.
+
+The cases. If $c$ shows $l$ in two bins, $u(c,e)$ has the same letter $e_l$ in both. So a word on $A$ that shows a label twice with different letters is of no form $u(c,e)$; every other word is, with its own mask, its letters at the labels shown and $j_0$ at the others. If $A$ is empty, there is one word on $A$, one mask $c$, $P_c$ is empty and $E_c$ has one element, the constant $j_0$. If $N=0$, there is again one mask and one $e$, the empty map,
+and one word on $A$, which shows nothing.
+
+\step{1}{5} For every mask $c$ there are isometries $V_c\colon\ell^2(E_c)\to L$ and $Q_c\colon\ell^2(E_c)\to\HTensorPow{H}{N}$ with $V_c\delta_e=\delta_{u(c,e)}$ and $Q_c\delta_e=b_e$. We have $\adj{V_c}V_c=\one$, $\adj{Q_c}Q_c=\one$ and
+$\adj{V_d}V_c=0$ for $d\ne c$. Moreover $P=\one-\sum_cV_c\adj{V_c}$ is a projection with $PV_c=0$ and $\adj{V_c}P=0$ for all $c$, and $P\delta_u=\delta_u$ for every word $u$ on $A$ that is not of the form $u(c,e)$.
+\pf $e\mapsto u(c,e)$ is injective on $E_c$ by $\langle1\rangle4$, and so is the inclusion of $E_c$ into all maps $\upto{N}\to J$. So $\langle1\rangle1$ gives $V_c$ and $Q_c$. For $d\ne c$ the vectors $\delta_{u(c,e)}$ and $\delta_{u(d,f)}$ belong to different words by
+$\langle1\rangle4$, so $\ip{V_d\eta}{V_c\xi}=0$ first for basis vectors and then, by continuity, for all $\xi\in\ell^2(E_c)$ and $\eta\in\ell^2(E_d)$. So the $V_c\adj{V_c}$ are finitely many projections with orthogonal ranges, their sum is a projection, and $P$ is the projection onto the complement. If
+$u$ is of no form $u(c,e)$, then $\delta_u$ is orthogonal to the range of every $V_c$.
+
+\step{1}{6} Let $t_c=\adj{Q_c}T_cQ_c$ and
+\[ o(T,z)=zP+\sum_cV_ct_c\adj{V_c}. \]
+Then $o(T,z)$ is the operator $o$ of \dref{window-operator}, and $O$ is its run operator \dref{run-operator}. For all $c$, $o(T,z)V_c=V_ct_c$.
+\pf $o(T,z)$ is bounded, as the sum is finite by $\langle1\rangle4$. By $\langle1\rangle5$ $o(T,z)V_c=zPV_c+\sum_dV_dt_d\adj{V_d}V_c=V_ct_c$. So
+$\ip{\delta_{u(d,f)}}{o(T,z)\delta_{u(c,e)}}=\ip{V_d\delta_f}{V_ct_c\delta_e}$. This is $0$ for $d\ne c$. For $d=c$ it is $\ip{\delta_f}{t_c\delta_e}=\ip{Q_c\delta_f}{T_cQ_c\delta_e}=\ip{b_f}{T_cb_e}$. For a word $u$ that is not of the form $u(c,e)$ we have
+$\adj{V_c}\delta_u=0$ for all $c$, so $o(T,z)\delta_u=z\delta_u$. These are the conditions of \dref{window-operator}. The entry means that the blocks are invariant, that is, $\ip{\delta_u}{o\,\delta_{u(c,e)}}=0$ also for the words $u$ that are of no form $u(d,f)$. This holds here,
+because $V_ct_c\delta_e$ lies in the range of $V_c$. With it all matrix elements of $o$ in the basis $(\delta_u)$ are fixed, so $o(T,z)$ is the only operator with these properties.
+
+\step{1}{7} $\adj{o(T,z)}=o(\adj{T},\conj{z})$, where $\adj{T}=(\adj{T_c})_c$. If $M\ge0$, $\norm{T_c}\le M$ for all $c$ and $\abs{z}\le M$, then $\norm{o(T,z)}\le M$.
+\pf $P$ is self-adjoint and $\adj{(\adj{Q_c}T_cQ_c)}=\adj{Q_c}\adj{T_c}Q_c$. This gives the first claim. For the second let $\xi\in L$. By $\langle1\rangle5$ the vectors $P\xi$ and $V_c\adj{V_c}\xi$, and likewise $zP\xi$ and $V_ct_c\adj{V_c}\xi$, are pairwise orthogonal,
+and $\norm{t_c}\le\norm{T_c}\le M$ because $Q_c$ is an isometry and $\norm{\adj{Q_c}}\le1$. Hence
+\[ \norm{o(T,z)\xi}^2=\abs{z}^2\norm{P\xi}^2+\sum_c\norm{t_c\adj{V_c}\xi}^2\le M^2\Bigl(\norm{P\xi}^2+\sum_c\norm{V_c\adj{V_c}\xi}^2\Bigr)=M^2\norm{\xi}^2. \]
+Slot locality was not used.
+
+\step{1}{8} \textbf{support}, \textbf{norm} and \textbf{adjoint} hold.
+\pf By $\langle1\rangle6$ $O$ is the run operator of $o(T,z)$. So \mref{run-operators.support} is the first claim. \mref{run-operators.norm} and $\langle1\rangle7$ give $\norm{O}\le\norm{o(T,z)}\le M$. By \mref{run-operators.adjoint} and $\langle1\rangle7$ $\adj{O}$ is the
+run operator of $o(\adj{T},\conj{z})$, which by $\langle1\rangle6$ is the window operator of $\adj{T}$ and $\conj{z}$.
+
+\step{1}{9} Let $c$ be a mask and $e\colon\upto{N}\to J$. Let $R_{c,e}$ be the product over $l\in\upto{N}\setminus P_c$ of the operators $\Place{l}{(\theta_l)}$ \dref{tensor-place}, where $\theta_l\zeta=\ip{b_{j_0}}{\zeta}b_{e_l}$ on $H$.
+
+\step{2}{1} The factors commute. For $f\in E_c$, $R_{c,e}b_f=b_{f'}$, where $f'_l=f_l$ for $l\in P_c$ and $f'_l=e_l$ for $l\notin P_c$. For $f\notin E_c$, $R_{c,e}b_f=0$.
+\pf Operators in different slots commute \dref{tensor-place}. $\Place{l}{(\theta_l)}$ replaces the factor $b_{f_l}$ of $b_f$ by $\theta_lb_{f_l}$, which is $b_{e_l}$ if $f_l=j_0$ and $0$ otherwise. If $f\notin E_c$, there is an $l\notin P_c$ with $f_l\ne j_0$, and a product vector with a
+factor $0$ is $0$ by the inner product in \dref{hilbert-tensor-power}.
+
+\step{2}{2} If $S$ is slot local for $c$, then $SR_{c,e}=R_{c,e}S$, and $\adj{S}$ is slot local for $c$.
+\pf $S$ commutes with every $\Place{l}{a}$, $l\notin P_c$ \dref{slot-local}, in particular with the factors of $R_{c,e}$. If the product is empty, $R_{c,e}=\one$. Taking adjoints of $S\Place{l}{\adj{a}}=\Place{l}{\adj{a}}S$ gives
+$\Place{l}{a}\adj{S}=\adj{S}\Place{l}{a}$, as $\Place{l}{\adj{a}}=\adj{\Place{l}{a}}$ \dref{tensor-place}.
+
+\step{2}{3} $Q_c\adj{Q_c}=R_{c,e}$ for the constant $e=j_0$. If $S$ is slot local for $c$, then $Q_c\adj{Q_c}S=SQ_c\adj{Q_c}$ and $Q_c\adj{Q_c}SQ_c=SQ_c$.
+\pf For the constant $e=j_0$ and $f\in E_c$ we have $f'=f$ in $\langle2\rangle1$. So $R_{c,e}b_f$ is $b_f$ for $f\in E_c$ and $0$ otherwise. By $\langle1\rangle5$ the same holds for $Q_c\adj{Q_c}$, the projection onto the closed span of the $b_f$, $f\in E_c$. So they are equal by
+$\langle1\rangle1$. The second claim is $\langle2\rangle2$, and the third follows with $\adj{Q_c}Q_c=\one$.
+
+\qedstep{2}
+\pf These are the facts on $R_{c,e}$ used below.
+
+\step{1}{10} \textbf{unitary} holds.
+
+\step{2}{1} $\adj{t_c}t_c=t_c\adj{t_c}=\one$ for every $c$.
+\pf By $\langle1\rangle9$ $Q_c\adj{Q_c}T_cQ_c=T_cQ_c$ and $Q_c\adj{Q_c}\adj{T_c}Q_c=\adj{T_c}Q_c$. So $\adj{t_c}t_c=\adj{Q_c}\adj{T_c}Q_c\adj{Q_c}T_cQ_c=\adj{Q_c}\adj{T_c}T_cQ_c=\one$ and $t_c\adj{t_c}=\adj{Q_c}T_c\adj{T_c}Q_c=\one$.
+
+\step{2}{2} $o(T,z)$ is unitary.
+\pf By $\langle1\rangle7$ and the relations of $\langle1\rangle5$, $\adj{o(T,z)}o(T,z)=\abs{z}^2P+\sum_cV_c\adj{t_c}t_c\adj{V_c}=P+\sum_cV_c\adj{V_c}=\one$, and likewise for the other order.
+
+\qedstep{2}
+\pf Use $\langle1\rangle6$, $\langle2\rangle2$ and \mref{run-operators.unitary}. Slot locality is needed in $\langle2\rangle1$. Without it $t_c$ is only the compression of $T_c$ to the span of the $b_e$, $e\in E_c$. For example, let $A$ be empty, $N=1$ and
+$j_1\ne j_0$ in $J$, and let $T_c$ be the unitary that exchanges $b_{j_0}$ and $b_{j_1}$ and fixes the other $b_j$. Then $E_c$ has one element, $t_c=\ip{b_{j_0}}{T_cb_{j_0}}=0$, and $O=0$.
+
+\step{1}{11} Let $x$ be places, $c$ the mask of $x$ on $A$ and $e\colon\upto{N}\to J$. Let $h_l=e_l$ for $l\in P_c$ and $h_l=j_0$ for $l\notin P_c$. Let $w=w(x,e)$, and let $f_w\colon L\to D$ be the isometry of
+\mref{run-operators.action}. Then $h\in E_c$, $f_w\delta_{u(c,h)}=B_w$, $R_{c,e}b_{h}=b_e$ and $f_wV_c=\iota_xR_{c,e}Q_c$.
+
+\step{2}{1} $P_c$ is the set of the $l$ such that $x_l$ lies in a bin of $A$. For $f\in E_c$ and $f'$ as in $\langle1\rangle9$ the word $w(x,f')$ is $u(c,f)$ on $A$ and $w(x,e)$ off $A$.
+\pf By \dref{placement-mask} $c$ shows $l$ in the bin $j\in A$ if and only if $x_l$ lies in the bin $j$, and then $c_j(l)$ is the offset of $x_l$. This is the first claim. Let $j\in A$. If $x_l$ lies in $j$, then $l\in P_c$, and both words give for $l$ the pair of the offset
+of $x_l$ and $f'_l=f_l$. If not, both give nothing. Let $j\notin A$. If $x_l$ lies in $j$, then $l\notin P_c$, and both words give the pair of the offset of $x_l$ and $f'_l=e_l$. If not, both give nothing.
+
+\qedstep{2}
+\pf $h\in E_c$ by its definition. For $f=h$ we have $f'=e$, so $R_{c,e}b_{h}=b_e$ by $\langle1\rangle9$, and by $\langle2\rangle1$ the word $w$ is $u(c,h)$ on $A$. As $f_w\delta_u=B_{w'}$ with $w'$ equal to $u$ on $A$ and to $w$ off $A$,
+$f_w\delta_{u(c,h)}=B_w$. For $f\in E_c$, by $\langle2\rangle1$ and $\langle1\rangle9$, $f_wV_c\delta_f=f_w\delta_{u(c,f)}=B_{w(x,f')}=\iota_xb_{f'}=\iota_xR_{c,e}b_f=\iota_xR_{c,e}Q_c\delta_f$. Use $\langle1\rangle1$ (third claim).
+
+\step{1}{12} \textbf{action} holds.
+\pf Let $T_c$ be slot local for $c$, let $e\colon\upto{N}\to J$ and use the notation of $\langle1\rangle11$. By $\langle1\rangle1$, $\langle1\rangle11$ and \mref{run-operators.action}
+\[ O\iota_xb_e=OB_w=Of_w\delta_{u(c,h)}=f_w\,o(T,z)V_c\delta_{h}=f_wV_ct_c\delta_{h}=\iota_xR_{c,e}Q_c\adj{Q_c}T_cQ_c\delta_{h}, \]
+where the fourth equality is $\langle1\rangle6$. By $\langle1\rangle9$ the right side is $\iota_xR_{c,e}T_cb_{h}=\iota_xT_cR_{c,e}b_{h}=\iota_xT_cb_e$. As this holds for all $e$, $O\iota_x=\iota_xT_c$ by $\langle1\rangle1$.
+
+The result does not contain $j_0$. The operator $o(T,z)$ sees only the value of $T_c$ on vectors with $b_{j_0}$ in the slots of the labels outside $A$. Slot locality is what carries this value to the vectors with $b_{e_l}$ in these slots, by $R_{c,e}$, and it was used for the one mask $c$ only.
+If $A$ is empty or $N=0$, then $P_c$ is empty. A slot local $T_c$ then commutes with every $\Place{l}{a}$, and the claim says that $O$ acts on the range of $\iota_x$ as $T_c$ does; for $N=0$, $T_c$ is a number. Places $x$ with $N>0$ exist only if $g>0$; otherwise there is nothing to prove.
+
+\qedstep{1}
+\pf \textbf{orthogonal} and \textbf{shift} are $\langle1\rangle3$; \textbf{support}, \textbf{norm} and \textbf{adjoint} are $\langle1\rangle8$; \textbf{unitary} is $\langle1\rangle10$; \textbf{action} is $\langle1\rangle12$. The mask of places shows no label twice, but the other outputs also
+concern the masks that do, with the operator $T_c$ that is given for them. This is not the argument of L39.
+\end{proof}
