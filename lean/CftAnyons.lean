@@ -615,6 +615,8 @@ import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
 import CftAnyons.Results.Nets.CutCircuit
+import CftAnyons.Results.Nets.CutCode
+import CftAnyons.Results.Nets.CutCodeError
 import CftAnyons.Results.Nets.CutRefinement
 import CftAnyons.Results.Nets.CutRefinement.Frames
 import CftAnyons.Results.Nets.CutRefinement.Rule
