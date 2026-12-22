@@ -600,6 +600,7 @@ import CftAnyons.Results.Nets.CircleFragmentation
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
+import CftAnyons.Results.Nets.CutCircuit
 import CftAnyons.Results.Nets.CutoffBands
 import CftAnyons.Results.Nets.CylinderGeometry
 import CftAnyons.Results.Nets.FineArcGeneration
