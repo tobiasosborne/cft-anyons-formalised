@@ -4,7 +4,7 @@ Sources at a19ec78: `rational-time-zero.md` (L76) §§1–3, `chiral-cells.md` (
 `net-random-cuts.md` (L39) §2, and their reviews. Lean: `Draft.lean` in this folder.
 
 **State.** The target is proved in `Draft.lean`: no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`.
-It is a draft: not in the library, not reviewed, no check of the statements by an orchestrator yet.
+Reviewed as a design: `audits/2026-12-22-reference-vacuum-copy.md`, ACCEPT WITH CHANGES; the changes are applied here. Not in the library.
 
 ## 1. Definition (one new entry)
 
@@ -18,8 +18,12 @@ It is a draft: not in the library, not reviewed, no check of the statements by a
     ∀ (I : ProperArc) (π : (H →L[ℂ] H) → (H →L[ℂ] H)), A.IsLocallyNormalRep {I} π →
       ∃ V ∈ unitary (H →L[ℂ] H), ∀ a ∈ A.algebras I, π a = V * a * star V
   ```
-- Notes: a hypothesis in conclusion form. For $H$ nonzero and separable and every $A(I)$ a type III factor it follows from
-  `type-iii-normal-representation-equivalence` with $K=H$. Type III is not defined in the library.
+- File: `Defs/SpatialArcRepresentations.lean`, imports `Defs/LocallyNormalFamily` (the rule uses `starAlgHom_comp`).
+- Notes: a hypothesis in conclusion form. For separable $H$ and every $A(I)$ a type III factor it follows from
+  `type-iii-normal-representation-equivalence` with $K=H$. The derivation uses that bounded strong continuity (`normal-map`) implies
+  normality in the sense of the truth. Separability cannot be dropped. For separable infinite-dimensional $H$ with the vacuum cyclic for
+  every arc, the predicate holds if and only if every $A(I)$ is a type III factor (paper argument in the review). Type III is not defined
+  in the library.
 - Example: the trivial net (`trivialCircleNet_hasSpatialArcRepresentations`, proved). Non-example, on paper only: the constant
   diagonal net on $\mathbb C^2$ (as in `Defs/TwoCopyTransition.lean`) with $\mathrm{diag}(a,b)\mapsto a\,\mathbf 1$, which is normal,
   unital and not faithful. The predicate implies that every such $\pi$ is faithful on $A(I)$.
@@ -31,7 +35,7 @@ Comparison of three forms of the hypothesis:
 |---|---|---|---|---|
 | all nonzero separable $K$ | fixes a universe for $K$ | a clause on $K$; must be proved for $H^{\otimes n}$ | **false** ($K=\mathbb C^2$) | reject: no example in the library |
 | $K=H^{\otimes n}$ only | none | none | true | mentions $n$; ties a hypothesis on the net to the tensor power |
-| $K=H$ (**proposed**) | none | none | true | same style as `HasLocalRigidity`; one transfer step |
+| $K=H$ (**proposed**) | none | none in the Lean form; $H$ separable to derive it | true | same style as `HasLocalRigidity`; one transfer step |
 
 The transfer $H^{\otimes n}\cong H$ needs no Hilbert basis: a transition is a unitary $W\colon H\to H\otimes H$, and induction
 gives $H^{\otimes(n+1)}\cong H$ (`HilbertTensorPow.exists_equiv_of_square`, proved). Given $W$, forms 2 and 3 are equivalent.
@@ -60,13 +64,15 @@ gives $H^{\otimes(n+1)}\cong H$ (`HilbertTensorPow.exists_equiv_of_square`, prov
 
 ## 4. Module split
 
-One module `reference-vacuum-copy`, rows L76 and L62, outputs `criterion`, `transporter`, `vacuum`, `vacuum_three`. Rules of existing entries go to
+One module `reference-vacuum-copy`, rows L76 and L62, outputs `criterion`, `vacuum`, `vacuum_three`. Rules of existing entries go to
 their files first: chart lemmas to `Defs/CellArc.lean` (`circle-turn-point`, `turn-arc`), `cell` to
 `PastedRepresentation/Cuts.lean` (`circle-cuts`), `exists_equiv_of_square` to `Defs/HilbertTensorPow.lean`
-(`hilbert-tensor-power`). `turnChart` is a public `def` in the draft; inline it or make it private.
+(`hilbert-tensor-power`), `transporter` to `Defs/LocalisedEndomorphism.lean` (`transportable-endomorphism`), so it is no output. The chart is
+written out as `Real.tan (Real.pi * (t - k))`; it cannot be a private `def`, since public statements use it.
 
 Inputs: definitions `circle-net`, `circle-net-strongly-additive`, `circle-net-inner-continuous`, `circle-net-local-rigidity`,
-`circle-net-two-copy-transition`, `circle-cuts`, `next-cut`, `pasted-representation`, `locally-normal-family`, `hilbert-tensor-power` and the new one;
+`circle-net-two-copy-transition`, `circle-cuts`, `next-cut`, `pasted-representation`, `locally-normal-family`, `locally-normal-representation`, `transportable-endomorphism`, `bounded-arc`,
+`circle-turn-point`, `hilbert-tensor-power` and the new one;
 outputs `pasted-representation.{commute_middle, commute_place}`, `short-arc-extension.{line, line_intertwiner}`,
 `single-cell-transport.transport`, both outputs of `vacuum-from-conjugate`. A Lamport proof has about 15 steps. The result is
 conditional, so by AGENTS.md it gets the usual review; I do not see a ground for `review_waived`.
@@ -92,17 +98,21 @@ literature; nothing in the library shows it. Haag duality, the split property an
 
 §3 of L76 uses them only through KLM. What a net must have so that `HasLocalRigidity` follows, with truth ids (all blessed):
 1. $U_\pm$ commuting, strongly continuous, nonnegative generators, fixing $\Omega$; $U_+(s)MU_+(-s)\subset M$, $U_-(s)M'U_-(-s)\subset M'$ for
-   $s\ge0$, $M=A((0,\infty))$; $T(s)=U_+(s)U_-(-s)$ implements translations. Then $JU_\pm(s)J=U_\pm(-s)$: `borchers-half-sided-translations`.
+   $s\ge0$, $M=A((0,\infty))$; $T(s)=U_+(s)U_-(-s)$ implements translations. Then $JU_\pm(s)J=U_\pm(-s)$: `borchers-half-sided-translations`,
+   applied to $(M,U_+)$ and to $(M',U_-)$; $M$ and $M'$ have the same $J$ by `tomita-modular-commutant-covariance`.
 2. $J$ reflects half-lines and bounded intervals: `tomita-modular-commutant-covariance`, Haag duality, modules `line-interval-duality` and
    `half-line-reflection`. This is `klm-modular-pct`.
-3. Split, additivity, duality, irreducibility and finite two-interval index: `klm-complete-rationality`.
-4. Criterion ⇒ localised transportable endomorphism: `klm-dhr-line-restriction` (separable $H$, properly infinite algebras).
+3. Split, additivity, duality, irreducibility and finite two-interval index: `klm-complete-rationality`. The type I intermediate factor of the split
+   comes from `split-tensor-product`.
+4. Criterion ⇒ localised transportable endomorphism: `klm-dhr-line-restriction` (separable $H$, properly infinite algebras; the latter by
+   `type-iii-countable-isometries`).
 5. Finite-statistics summand: `klm-sector-decomposition` (infinite multiplicity rests on one sentence of the KLM proof).
 6. Conjugate and $R$: `klm-pct-sector-conjugates`; placed in any $C$: `klm-dhr-charge-transportability`.
 
 No blessed truth states: completion of the union of the $A(J)$ to a C*-algebra; normality against bounded strong continuity; the
-local range and restriction arguments; the passage from equivalence and summands to the isometry equations; split tensor form
-⇒ type I intermediate factor (Longo Lemma 7.1.2(a), only in notes); proper infiniteness from type III.
+local range and restriction arguments; the passage from equivalence and summands to the isometry equations; the passage from
+the circle hypotheses to KLM Definition 8 on the line (irreducibility, half-line algebras generated by bounded intervals, equality of the circle
+and line two-interval index), argued in L76 §2.
 
 ## 7. Differences from the source, and doubts
 

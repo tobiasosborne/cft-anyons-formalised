@@ -124,11 +124,8 @@ theorem circleTurnPoint_eq_tan {k : ℤ} {t : ℝ} (h₁ : k - 1 / 2 < t) (h₂ 
   field_simp
   linear_combination (c + d * Complex.I) * (hsq' - (d : ℂ) ^ 2 * Complex.I_sq)
 
-/-- The chart function on the turns around the integer `k`. -/
-noncomputable def turnChart (k : ℤ) (t : ℝ) : ℝ := Real.tan (Real.pi * (t - k))
-
-theorem turnChart_lt {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hst : s < t)
-    (ht : t < k + 1 / 2) : turnChart k s < turnChart k t := by
+theorem tan_turn_lt {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hst : s < t)
+    (ht : t < k + 1 / 2) : Real.tan (Real.pi * (s - k)) < Real.tan (Real.pi * (t - k)) := by
   apply Real.strictMonoOn_tan
   · constructor <;> nlinarith [Real.pi_pos]
   · constructor <;> nlinarith [Real.pi_pos]
@@ -138,13 +135,13 @@ theorem turnChart_lt {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hst : s < t)
 theorem image_circleTurnPoint_Ioo {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hst : s < t)
     (ht : t < k + 1 / 2) :
     circleTurnPoint '' Ioo s t =
-      ((↑) : ℝ → OnePoint ℝ) '' Ioo (turnChart k s) (turnChart k t) := by
+      ((↑) : ℝ → OnePoint ℝ) '' Ioo (Real.tan (Real.pi * (s - k))) (Real.tan (Real.pi * (t - k))) := by
   have hπ := Real.pi_pos
   apply Subset.antisymm
   · rintro _ ⟨u, hu, rfl⟩
     rw [circleTurnPoint_eq_tan (hs.trans hu.1) (hu.2.trans ht)]
-    exact mem_image_of_mem _ ⟨turnChart_lt hs hu.1 (hu.2.trans ht),
-      turnChart_lt (hs.trans hu.1) hu.2 ht⟩
+    exact mem_image_of_mem _ ⟨tan_turn_lt hs hu.1 (hu.2.trans ht),
+      tan_turn_lt (hs.trans hu.1) hu.2 ht⟩
   · rintro _ ⟨y, hy, rfl⟩
     let v := k + Real.arctan y / Real.pi
     have hv₁ : k - 1 / 2 < v := by
@@ -155,18 +152,18 @@ theorem image_circleTurnPoint_Ioo {k : ℤ} {s t : ℝ} (hs : k - 1 / 2 < s) (hs
       have := (div_lt_iff₀ hπ).2 (by linarith [Real.arctan_lt_pi_div_two y] :
         Real.arctan y < (1 / 2) * Real.pi)
       simp only [v]; linarith
-    have hv : turnChart k v = y := by
-      rw [turnChart, show Real.pi * (v - k) = Real.arctan y by simp only [v]; field_simp; ring,
+    have hv : Real.tan (Real.pi * (v - k)) = y := by
+      rw [show Real.pi * (v - k) = Real.arctan y by simp only [v]; field_simp; ring,
         Real.tan_arctan]
     refine ⟨v, ⟨?_, ?_⟩, by rw [circleTurnPoint_eq_tan hv₁ hv₂]; exact congrArg _ hv⟩
     · by_contra! h
       rcases h.eq_or_lt with h | h
       · exact hy.1.ne (by rw [← hv, h])
-      · linarith [hy.1, turnChart_lt hv₁ h (hst.trans ht)]
+      · linarith [hy.1, tan_turn_lt hv₁ h (hst.trans ht)]
     · by_contra! h
       rcases h.eq_or_lt with h | h
       · exact hy.2.ne (by rw [← hv, h])
-      · linarith [hy.2, turnChart_lt (hs.trans hst) h hv₂]
+      · linarith [hy.2, tan_turn_lt (hs.trans hst) h hv₂]
 
 /-- The turns that give infinity are the half-integers. -/
 theorem circleTurnPoint_half (k : ℤ) : circleTurnPoint (k + 1 / 2) = ∞ := by
@@ -310,12 +307,12 @@ theorem IsPasted.exists_vacuum_isometry_of_cell {n : ℕ} [NeZero n] {x r : Fin 
   have p₂ := hx.pos (i + 1)
   have g := hx.gap i
   obtain ⟨k, hk₁, hk₂⟩ := exists_int_of_infty_notMem (by linarith) hi
-  have h₁₂ : turnChart k (x i - r i) < turnChart k (x i + r i) :=
-    turnChart_lt hk₁ (by linarith) (by linarith)
-  have h₂₃ : turnChart k (x i + r i) < turnChart k (nextCut x i - r (i + 1)) :=
-    turnChart_lt (by linarith) g (by linarith)
-  have h₃₄ : turnChart k (nextCut x i - r (i + 1)) < turnChart k (nextCut x i + r (i + 1)) :=
-    turnChart_lt (by linarith) (by linarith) hk₂
+  have h₁₂ : Real.tan (Real.pi * ((x i - r i) - k)) < Real.tan (Real.pi * ((x i + r i) - k)) :=
+    tan_turn_lt hk₁ (by linarith) (by linarith)
+  have h₂₃ : Real.tan (Real.pi * ((x i + r i) - k)) < Real.tan (Real.pi * ((nextCut x i - r (i + 1)) - k)) :=
+    tan_turn_lt (by linarith) g (by linarith)
+  have h₃₄ : Real.tan (Real.pi * ((nextCut x i - r (i + 1)) - k)) < Real.tan (Real.pi * ((nextCut x i + r (i + 1)) - k)) :=
+    tan_turn_lt (by linarith) (by linarith) hk₂
   have c₁₂ : (ProperArc.ofIoo _ _ h₁₂ : Set (OnePoint ℝ)) =
       circleTurnPoint '' Ioo (x i - r i) (x i + r i) := by
     rw [ProperArc.coe_ofIoo, image_circleTurnPoint_Ioo (k := k) hk₁ (by linarith) (by linarith)]
