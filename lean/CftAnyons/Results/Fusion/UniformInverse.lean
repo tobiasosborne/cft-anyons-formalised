@@ -14,6 +14,7 @@ import CftAnyons.Results.Fusion.UniformInverseOfCode
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.HeatSeparability
+import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 
 /-!
 # The common vacuum theorem for rational vacuum nets
@@ -21,7 +22,8 @@ import CftAnyons.Results.Nets.HeatSeparability
 Every rational vacuum net on the circle, and every net on the cylinder whose time-zero net is one,
 is realised by local lattice models on the rings of every unit site of every unitary fusion
 category. The hypotheses on the net are the fields of `IsRationalVacuumNet`. That the nets of L94
-have the two fields `split` and `rigid` is not proved in this file.
+have a spatial split and charge cancellation, the fields `split` and `rigid`, is not proved in this
+file.
 -/
 
 @[expose] public section
@@ -50,9 +52,10 @@ private theorem nonempty_cyclicVectorCode {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
     {X : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X) : Nonempty (CyclicVectorCode A Rot) := by
   have := hA.dynamics.separableSpace
+  have hin := hA.additive.isInnerContinuous hA.rotation
   obtain ⟨U, hU, hUc⟩ := hA.implementers
   obtain ⟨c, -⟩ := exists_code_placeholder A hA.rotation hA.additive hA.haag hA.split hU hUc
-    hA.rigid
+    ((CircleNet.hasLocalRigidity_iff_hasChargeCancellation hA.haag hA.additive hin).2 hA.rigid)
   exact ⟨c⟩
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -62,10 +65,11 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 category. The dual of the site is a dual in the centre and a standard dual of the underlying
 objects, and is chosen before the net.
 
-This is a theorem on nets with the properties `split` and `rigid` of `IsRationalVacuumNet`. That the
-nets of L94 have them rests on theorems of the literature and on arguments that are not in Lean.
-The identification of the sectors of the net with `Z(𝒞)` is not part of the statement, and on the
-site `1 ⊕ 1` the rings are tensor powers of a two-dimensional space and do not see the category.
+This is a theorem on nets with a spatial split and charge cancellation, the fields `split` and
+`rigid` of `IsRationalVacuumNet`. That the nets of L94 have them rests on theorems of the literature
+and on arguments that are not in Lean. The identification of the sectors of the net with `Z(𝒞)` is
+not part of the statement, and on the site `1 ⊕ 1` the rings are tensor powers of a two-dimensional
+space and do not see the category.
 
 The heat `X` is any heat that commutes with the rotations. It need not be the heat of the
 Hamiltonian of the net, so the field `dynamics` is no trace-class condition on that Hamiltonian.
@@ -82,8 +86,7 @@ theorem uniformInverse :
     (hA.additive.isInnerContinuous hA.rotation) (nonempty_cyclicVectorCode hA)⟩
 
 /-- The chiral and the full case of the common vacuum theorem, with one site and one dual for both.
-As `uniformInverse`, this is a theorem on nets with the properties `split` and `rigid` of
-`IsRationalVacuumNet`.
+As `uniformInverse`, this is a theorem on nets with a spatial split and charge cancellation.
 
 In the chiral case the dynamics is the rotation group: `stripUnitary X t` is the rotation through
 the angle `t`, so `X` is the heat of the conformal Hamiltonian of the net. The proof does not use
