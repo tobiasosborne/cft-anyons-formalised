@@ -157,3 +157,14 @@ lean_form = '''def FiniteSpinTower.HasExteriorComparison {A : CircleNet H} {R : 
     {X : H →L[ℂ] H} (F : FiniteSpinTower A R X) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
     (T : ∀ k, K →L[ℂ] SpinWords (F.n k) (F.d k)) (ℓ : ℝ) : Prop :=
   A.HasExteriorComparison π (fun k ↦ spinWordBasis (F.n k) (F.d k)) F.T T ℓ'''
+
+[[definition]]
+id = "generating-site"
+term = "generating site"
+statement = '''An object $Y$ of a monoidal category with a dagger is a generating site if for every object $Z$ there are $m\in\NN$ and an isometry $v\colon Z\to Y^{\otimes m}$ (\dref{tensor-power}), $\adj vv=\one_Z$.'''
+notes = '''D11 of briefs/l68.md. Needed for the letters of the ring Hamiltonian that carry marks, swept marks and probes; the unit copies come from unit-site. Example: the site of module induced-site for X that contains every simple object; charged-letters.exists_site gives one in every unitary fusion category. Non-example: the unit object, if there is another simple object. It is a stronger demand on the site than unit-site, which the vacuum theorem needs: Y = 1 ⊕ 1 is a unit site and generates only sums of the unit. File Defs/GeneratingSite. Ambient assumptions in Lean: [Category C] [MonoidalCategory C] [DaggerCategory C].'''
+lean = "CategoryTheory.IsGeneratingSite"
+lean_status = "todo"
+uses = ["dagger-monoidal", "tensor-power", "adjoint", "one"]
+lean_form = '''def IsGeneratingSite {C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] (Y : C) : Prop :=
+  ∀ Z : C, ∃ (m : ℕ) (v : Z ⟶ tensorPow Y m), v ≫ v† = 𝟙 Z'''
