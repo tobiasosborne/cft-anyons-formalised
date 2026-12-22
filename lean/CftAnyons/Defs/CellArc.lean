@@ -33,8 +33,18 @@ theorem mobiusRot_smul_circleTurnPoint (s t : ℝ) :
     Circle.exp_add]
   exact mul_comm _ _
 
-private theorem continuous_turnPoint : Continuous circleTurnPoint :=
+/-- The point at `t` turns depends continuously on `t`. `db: circle-turn-point` -/
+theorem continuous_circleTurnPoint : Continuous circleTurnPoint :=
   netCayley.symm.continuous.comp (Circle.exp.continuous.comp (continuous_const.mul continuous_id))
+
+/-- Every point of the circle is the point at some number of turns. `db: circle-turn-point` -/
+theorem circleTurnPoint_surjective : Function.Surjective circleTurnPoint :=
+  netCayley.symm.surjective.comp (Circle.exp_surjective.comp
+    (mul_left_surjective₀ (by positivity)))
+
+/-- One full turn returns to the same point. `db: circle-turn-point` -/
+theorem circleTurnPoint_periodic : Function.Periodic circleTurnPoint 1 := fun t ↦ by
+  simp only [circleTurnPoint, mul_add, mul_one, Circle.exp_add_two_pi]
 
 private theorem isOpenMap_turnPoint : IsOpenMap circleTurnPoint := by
   have he : IsOpenMap Circle.exp := Circle.isCoveringMap_exp.isOpenMap
@@ -46,7 +56,9 @@ private theorem turnPoint_add_nat (t : ℝ) (n : ℕ) :
   simp only [circleTurnPoint, mul_add, Circle.exp_add]
   rw [← Int.cast_natCast, Circle.exp_two_pi_mul_int, mul_one]
 
-private theorem turnPoint_injOn (a : ℝ) : InjOn circleTurnPoint (Ico a (a + 1)) := by
+/-- Different turns in a half-open interval of one turn give different points.
+`db: circle-turn-point` -/
+theorem circleTurnPoint_injOn_Ico (a : ℝ) : InjOn circleTurnPoint (Ico a (a + 1)) := by
   intro x hx y hy he
   have hπ : 0 < 2 * Real.pi := by positivity
   have hs : InjOn Circle.exp (Ico (2 * Real.pi * a) (2 * Real.pi * (a + 1))) := by
@@ -62,7 +74,7 @@ private theorem turnPoint_image_disjoint {a b : ℝ} (hb : b < a + 1) :
     Disjoint (circleTurnPoint '' Ico a b) (circleTurnPoint '' Ioo b (a + 1)) := by
   refine disjoint_left.mpr ?_
   rintro p ⟨x, hx, rfl⟩ ⟨y, hy, he⟩
-  have hyx := turnPoint_injOn a ⟨(hx.1.trans hx.2.le).trans hy.1.le, hy.2⟩
+  have hyx := circleTurnPoint_injOn_Ico a ⟨(hx.1.trans hx.2.le).trans hy.1.le, hy.2⟩
     ⟨hx.1, hx.2.trans hb⟩ he
   exact (hx.2.trans hy.1).ne hyx.symm
 
@@ -71,7 +83,7 @@ theorem turnPoint_image_Ioo_proper {a b : ℝ} (hab : a < b) (hb : b < a + 1) :
     IsOpen (circleTurnPoint '' Ioo a b) ∧ IsConnected (circleTurnPoint '' Ioo a b) ∧
       (interior (circleTurnPoint '' Ioo a b)ᶜ).Nonempty := by
   refine ⟨isOpenMap_turnPoint _ isOpen_Ioo,
-    (isConnected_Ioo hab).image _ continuous_turnPoint.continuousOn, ?_⟩
+    (isConnected_Ioo hab).image _ continuous_circleTurnPoint.continuousOn, ?_⟩
   apply ((nonempty_Ioo.mpr hb).image circleTurnPoint).mono
   apply interior_maximal _ (isOpenMap_turnPoint _ isOpen_Ioo)
   exact ((turnPoint_image_disjoint hb).mono_left (image_mono Ioo_subset_Ico_self)).subset_compl_left
@@ -80,10 +92,10 @@ theorem turnPoint_image_Ioo_proper {a b : ℝ} (hab : a < b) (hb : b < a + 1) :
 theorem closure_turnPoint_image_Ioo {a b : ℝ} (hab : a < b) :
     closure (circleTurnPoint '' Ioo a b) = circleTurnPoint '' Icc a b := by
   apply subset_antisymm
-  · exact (isCompact_Icc.image continuous_turnPoint).isClosed.closure_subset_iff.mpr
+  · exact (isCompact_Icc.image continuous_circleTurnPoint).isClosed.closure_subset_iff.mpr
       (image_mono Ioo_subset_Icc_self)
   · rw [← closure_Ioo hab.ne]
-    exact image_closure_subset_closure_image continuous_turnPoint
+    exact image_closure_subset_closure_image continuous_circleTurnPoint
 
 /-- The proper arc from turn `a` to turn `b`, with length less than one turn. `db: turn-arc` -/
 noncomputable def ProperArc.ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) : ProperArc :=
@@ -99,9 +111,6 @@ theorem ProperArc.closure_ofTurnIoo (a b : ℝ) (hab : a < b) (hb : b < a + 1) :
     closure (ProperArc.ofTurnIoo a b hab hb : Set (OnePoint ℝ)) = circleTurnPoint '' Icc a b :=
   closure_turnPoint_image_Ioo hab
 
-private theorem turnPoint_periodic : Function.Periodic circleTurnPoint 1 := fun t ↦ by
-  simpa only [Nat.cast_one] using turnPoint_add_nat t 1
-
 /-- Cutting the circle at a point off the closure of a proper arc gives turn coordinates for the
 arc within one turn from the cut. `db: turn-arc` -/
 theorem ProperArc.turnArc_of_cut (I : ProperArc) {c : ℝ}
@@ -111,8 +120,8 @@ theorem ProperArc.turnArc_of_cut (I : ProperArc) {c : ℝ}
   let U := Ioo c (c + 1)
   let f : U → OnePoint ℝ := circleTurnPoint ∘ Subtype.val
   have he : IsOpenEmbedding f := .of_continuous_injective_isOpenMap
-    (continuous_turnPoint.comp continuous_subtype_val)
-    (fun x y h ↦ Subtype.ext (turnPoint_injOn c (Ioo_subset_Ico_self x.property)
+    (continuous_circleTurnPoint.comp continuous_subtype_val)
+    (fun x y h ↦ Subtype.ext (circleTurnPoint_injOn_Ico c (Ioo_subset_Ico_self x.property)
       (Ioo_subset_Ico_self y.property) h))
     (isOpenMap_turnPoint.comp isOpen_Ioo.isOpenMap_subtype_val)
   have hcover : (I : Set (OnePoint ℝ)) ⊆ range f := by
@@ -121,10 +130,10 @@ theorem ProperArc.turnArc_of_cut (I : ProperArc) {c : ℝ}
     have hp' : p ∈ range circleTurnPoint := ⟨x / (2 * Real.pi), by
       rw [circleTurnPoint, mul_div_cancel₀ _ (by positivity : 2 * Real.pi ≠ 0), hx,
         netCayley.symm_apply_apply]⟩
-    obtain ⟨t, ht, htp⟩ := (turnPoint_periodic.image_Ioc zero_lt_one c).symm ▸ hp'
+    obtain ⟨t, ht, htp⟩ := (circleTurnPoint_periodic.image_Ioc zero_lt_one c).symm ▸ hp'
     refine ⟨⟨t, ht.1, lt_of_le_of_ne ht.2 ?_⟩, htp⟩
     rintro rfl
-    rw [turnPoint_periodic c] at htp
+    rw [circleTurnPoint_periodic c] at htp
     exact hc (subset_closure (htp.symm ▸ hp))
   have himage : f '' (f ⁻¹' (I : Set (OnePoint ℝ))) = (I : Set (OnePoint ℝ)) := by
     rw [image_preimage_eq_inter_range, inter_eq_left.mpr hcover]
@@ -157,7 +166,7 @@ theorem ProperArc.turnArc_of_cut (I : ProperArc) {c : ℝ}
     exact mem_image_of_mem _ (left_mem_Icc.mpr hab.le)
   · intro h
     apply hc
-    rw [hclosed, ← turnPoint_periodic c, ← h]
+    rw [hclosed, ← circleTurnPoint_periodic c, ← h]
     exact mem_image_of_mem _ (right_mem_Icc.mpr hab.le)
 
 private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
@@ -174,7 +183,7 @@ private theorem interior_turnPoint_image_Ico {a b : ℝ} (hb : b < a + 1) :
   have hclosure := closure_minimal hsub isOpen_interior.isClosed_compl
   rw [closure_turnPoint_image_Ioo hb] at hclosure
   have hmem := hclosure (mem_image_of_mem circleTurnPoint (right_mem_Icc.mpr hb.le))
-  rw [turnPoint_periodic a] at hmem
+  rw [circleTurnPoint_periodic a] at hmem
   exact hmem hp
 
 private theorem turn_bounds {M k : ℕ} [NeZero M] (j : ZMod M) (hk : 0 < k) (hkM : k < M) :

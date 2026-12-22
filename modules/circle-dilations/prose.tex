@@ -1,0 +1,41 @@
+The map $t\mapsto\TurnPt{t}$ \dref{circle-turn-point} is $t\mapsto\ee^{2\pi\ii t}$ followed by a homeomorphism. So it is
+continuous and onto, has period $1$, and is injective on every half-open interval of length one. In particular the arc
+$\TurnArc{a}{b}$ \dref{turn-arc} does not change when both ends move by $1$.
+
+\emph{Arcs.} Let $g(\TurnPt{t})=\TurnPt{f(t)}$ with $f$ continuous and strictly increasing. Then $f$ maps $(a,b)$ onto
+$(f(a),f(b))$ by the intermediate value theorem, so the image \dref{proper-arc-image} of $\TurnArc{a}{b}$ has the points of
+$\TurnArc{f(a)}{f(b)}$, which is defined if $f(b)<f(a)+1$. This is \texttt{map\_turn\_arc}. The complementary arc
+\dref{complementary-circle-arc} of $\TurnArc{a}{b}$ is the complement of its closure $\{\TurnPt{t} : a\le t\le b\}$. Every point
+is $\TurnPt{t}$ for exactly one $t\in[a,a+1)$, so what remains is $\{\TurnPt{t} : b<t<a+1\}$. This is
+\texttt{compl\_turn\_arc}.
+
+\emph{Dilations.} Let $a<u\le c\le v<b\le a+1$ and choose $a<a'<u$ and $v<b'<b$. Let $\theta$ be a smooth nondecreasing step
+with $\theta=0$ on $(-\infty,0]$ and $\theta=1$ on $[1,\infty)$, and
+\[
+ \beta(t)=(t-c)\,p(t)\,q(t),\qquad p(t)=\theta\Bigl(\frac{t-a'}{u-a'}\Bigr),\quad q(t)=\theta\Bigl(\frac{b'-t}{b'-v}\Bigr).
+\]
+Then $\beta(t)=t-c$ on $[u,v]$ and $\beta=0$ outside $(a',b')$. The factor $p$ increases only to the left of $u\le c$, where
+$t-c\le0$, and $q$ decreases only to the right of $v\ge c$, where $t-c\ge0$. So $(t-c)p'\le0$ and $(t-c)q'\le0$ everywhere, and
+$\beta'\le pq\le1$. As $\beta$ vanishes near $a$ and near $a+1$, the function on $\RR$ of period $1$ that equals $\beta$ on
+$[a,a+1]$ is smooth. Call it $B$. It satisfies $B'\le1$, and it vanishes on $[b',a'+1]$. Put
+\[
+ F(s,t)=t-(1-s)B(t).
+\]
+This is smooth in both variables, $F(s,t+1)=F(s,t)+1$, and $F(1,t)=t$. On $[u,v]$ it is $t-(1-s)(t-c)=c+s(t-c)$, and on
+$[b',a'+1]\supset[b,a+1]$ it is $t$. For $0<s\le1$ its $t$-derivative is $1-(1-s)B'(t)\ge s>0$. Hence $F(s,\cdot)$ is strictly
+increasing. It is onto, because $F(s,n)=F(s,0)+n$ for integers $n$, and its inverse is smooth and commutes with the shift
+by $1$. Therefore $\TurnPt{t}\mapsto\TurnPt{F(s,t)}$ is a well-defined homeomorphism $h_s$ of the circle, and it lies in
+$\CircDiff$ \dref{circle-diffeo-group}. Moreover $h_1=1$, by $F(1,t)=t$. A point moved by $h_s$ is $\TurnPt{t}$ with
+$t\in[a',a'+1)$ and $F(s,t)\ne t$, so $t\in[a',b']$. The image of $[a',b']$ is compact, so it contains the closure of the set
+of moved points, and it lies in the image of $(a,b)$. This is \texttt{dilation}.
+
+\emph{Extensions.} Take $(a,u,c,v,b)=(-1/128,-1/256,0,3/4,7/8)$ and $s=1/96$, and let $g=h_s$, $f=F(s,\cdot)$. The arc
+$\TurnArc{-1/4}{-1/128}$ is $\TurnArc{3/4}{127/128}$. Now $f(3/4)=3/(4\cdot96)=1/128$, and $f$ fixes $127/128=a+1$. So $g$ maps
+the arc onto $\TurnArc{1/128}{127/128}=\NetArcCompl{\TurnArc{-1/128}{1/128}}$. The closure of the set of moved points lies in
+$\TurnArc{-1/128}{7/8}$, which is disjoint from $\TurnArc{-1/8}{-1/128}=\TurnArc{7/8}{127/128}$ because both lie over
+$[-1/128,127/128)$. This is \texttt{left\_extension}.
+
+For \texttt{right\_extension} take the mirror image $(a,u,c,v,b)=(-7/8,-3/4,0,1/256,1/128)$ and $s=1/96$. Then $f$ fixes
+$1/128=b$, and $f(1/4)=f(-3/4)+1=-1/128+1=127/128$. So $g$ maps $\TurnArc{1/128}{1/4}$ onto $\TurnArc{1/128}{127/128}$ again. The
+closure of the set of moved points lies in $\TurnArc{-7/8}{1/128}$, which is disjoint from $\TurnArc{1/128}{1/8}$ because both
+lie over $[-7/8,1/8)$.

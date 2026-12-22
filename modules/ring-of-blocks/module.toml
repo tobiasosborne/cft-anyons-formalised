@@ -2,18 +2,21 @@ id = "ring-of-blocks"
 title = "The ring of blocks is the ring of sites"
 kind = "lemma"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "7c003b66d40c25882c2e9252134792f3b2cb846caa1fe90fe9b783e713a382a1"
 rows = ["A1", "A2", "L41"]
 source_files = ["research/annulus-lattice.md", "research/net-vector-lattice.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Fusion.RingOfBlocks"
-prover = ""
+prover = "Claude Opus 5.6 (high)"
+review_waived = "audits/2026-12-22.md @ 50babcb"
 reviewer = ""
 notes = '''Finding B1 of audits/2026-12-22.md: the clock modules live on the ring of N cells B = Y^{⊗m}, the bank modules and the natural families on
 the ring of Nm cells Y, and L41 identifies the two without comment (its Hom(1, Y^{⊗ m_N N}) and "blocks of m_N sites"). The identification is
 postcomposition with block-power-iso, unitary by neutral-ring-schedule.reassociate. The solution of B is the nested one of the solution
 of Y (ruling of the advisor, 2026-12-22); with an arbitrary standard solution one would need that the rotation does not depend on it.
-rotation and arc hold also for m = 0 and N = 0. In arc and gate the start j is an integer, so arcs through the seam are included. gate puts a
+unitary, rotation and arc together are B2 of audits/2026-12-22-neutral-ring-heat.md: conjugation by the regrouping carries the block rotation to
+U^m and the block arc operators to the site arc operators. rotation and arc hold also for m = 0 and N = 0. In arc and gate the start j is an integer, so arcs through the seam are included. gate puts a
 lifted gate on a run of blocks into the arc subalgebra of the corresponding run of sites, with one natural family for all punctures. It needs a
 norm bound on the arc operators that is uniform in the puncture: for fixed E in the finite-dimensional algebra End(Y^{⊗Nm}) the operators
 f ↦ Ef on all ring spaces are images of E under unital star homomorphisms, so the square of their norm is a root of the minimal polynomial of E^*E.
@@ -28,12 +31,6 @@ type = '''U^{-m} on Y^M bends the first m cells with the nested solution'''
 
 [[input]]
 kind = "module"
-name = "standard"
-ref = "nested-block-bend.standard"
-type = '''the nested solution of a tensor power is standard'''
-
-[[input]]
-kind = "module"
 name = "periodic"
 ref = "ring-locality.periodic"
 type = '''arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
@@ -43,18 +40,6 @@ kind = "module"
 name = "adjoint"
 ref = "ring-locality.adjoint"
 type = '''the adjoint of T_[j] is (T^*)_[j]'''
-
-[[input]]
-kind = "module"
-name = "source"
-ref = "ring-rotation-power.source"
-type = '''U (h.f ≫ f) = h.f ≫ U f for endomorphisms h of z'''
-
-[[input]]
-kind = "module"
-name = "isometry"
-ref = "ring-rotation-power.isometry"
-type = '''the rotation preserves the trace form'''
 
 [[input]]
 kind = "module"
@@ -149,6 +134,16 @@ ref = "cell-arc"
 [[input]]
 kind = "definition"
 ref = "cyclic-arc"
+
+[[output]]
+name = "unitary"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C) (m N : ℕ) :
+    ∃ W : RingSpace z a' (tensorPow Y m) N ≃ₗᵢ[ℂ] RingSpace z a' Y (N * m),
+      ∀ f : z.1 ⟶ tensorPow (tensorPow Y m) N, W f = f ≫ (blockPowerIso Y m N).hom'''
+statement = '''Let $z$ be an object of the centre with a standard solution of its underlying object. Postcomposition with the regrouping $g_{m,N}$ (\dref{block-power-iso}) is a unitary from the ring space of $N$ cells $Y^{\otimes m}$ to that of $Nm$ cells $Y$ (\dref{ring-hilbert-space}).'''
+lean = "CategoryTheory.Center.exists_blockPower_linearIsometryEquiv"
 
 [[output]]
 name = "rotation"
