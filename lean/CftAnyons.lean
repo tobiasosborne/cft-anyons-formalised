@@ -367,6 +367,7 @@ import CftAnyons.ForMathlib.OperatorExponential
 import CftAnyons.ForMathlib.OperatorTrace
 import CftAnyons.ForMathlib.OperatorTraceEigenbasis
 import CftAnyons.ForMathlib.OrthogonalFamilySmul
+import CftAnyons.ForMathlib.OrthogonalFamilyTensor
 import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.OrthonormalColumns
 import CftAnyons.ForMathlib.OrthonormalDiagonal
@@ -477,6 +478,7 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorWordCoordinates
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
