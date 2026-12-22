@@ -2,25 +2,26 @@
 # usage: scripts/premerge.sh BRANCH      (run in the main checkout, before scripts/regmerge.sh)
 # Bring a Lean branch up to main in its worktree. Resolves the two routine conflicts: the root import
 # list (union of both sides) and the generated files (rebuilt). Anything else stops.
+# PREMERGE_REF=origin/main takes the last pushed state, which has passed the gate, instead of main.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-branch="$1"
+branch="$1"; ref="${PREMERGE_REF:-main}"
 W=$(git -C "$ROOT" worktree list | awk -v b="[$branch]" '$3==b {print $1}')
 [ -n "$W" ] || { echo "no worktree for $branch"; exit 1; }
 cd "$W"
 [ -z "$(git status --porcelain | grep -v "^?? .claude/")" ] || { echo "worktree dirty:"; git status --short; exit 1; }
-base=$(git merge-base HEAD main)
-if ! git merge --no-edit main >/dev/null 2>&1; then
+base=$(git merge-base HEAD "$ref")
+if ! git merge --no-edit "$ref" >/dev/null 2>&1; then
   for f in $(git diff --name-only --diff-filter=U); do
     case "$f" in
       dag.md|tex/macros.tex|tex/all.tex) git checkout --theirs -- "$f"; git add "$f" ;;
       lean/CftAnyons.lean)
-        python3 - "$base" <<'PY'
+        python3 - "$base" "$ref" <<'PY'
 import subprocess, sys
 from pathlib import Path
-base = sys.argv[1]
+base, ref = sys.argv[1:3]
 show = lambda ref: subprocess.run(["git", "show", f"{ref}:lean/CftAnyons.lean"], capture_output=True, text=True, check=True).stdout.splitlines()
-b, ours, main = show(base), show("HEAD"), show("main")
+b, ours, main = show(base), show("HEAD"), show(ref)
 new = [l for l in ours if l.startswith("import ") and l not in b and l not in main]
 gone = [l for l in b if l not in ours]
 assert not gone, f"branch removed lines: {gone}"

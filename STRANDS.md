@@ -413,6 +413,12 @@ verified, until the three bridges (items bridge-split, bridge-spatial, bridge-ri
 (`modules/free-field-net/proposal.md` §4, found by the tranche examples); a module proves it, then the field goes. The ultralocal Bose net may be built as a non-trivial
 example once its independent check is positive. It is an example for the hypotheses, not a conformal field theory.
 
+18:36: rulings and the merge gate (advisor). (1) `spatial` leaves the star altogether: for a pasted family the split and the local implementers do its work
+(tranche hypotheses, module `pasted-criterion`). This replaces the ruling on `HasSpatialArcFamilies`. `tomita` goes when `tensor-commutation` is on main. Then the
+star assumes `split` and `rigid` in conclusion form and nothing else beyond L94. (2) On paper the Virasoro nets with c < 1 satisfy every field
+(`audits/2026-12-22-hypotheses-on-a-known-net.md`, reviewed by Sol); `rigid` rests there on one literature proof, KLM Proposition 56. (3) The Lean gate
+runs in the worktree of the branch, on exactly the tree that is merged, and most of the building happens before the lock. No check is dropped.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
