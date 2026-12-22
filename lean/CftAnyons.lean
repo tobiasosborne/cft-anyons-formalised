@@ -269,6 +269,7 @@ import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.IsometryCompression
 import CftAnyons.ForMathlib.IsometryConjugation
+import CftAnyons.ForMathlib.MultilinearDenseSpan
 import CftAnyons.ForMathlib.IteratedDeriv
 import CftAnyons.ForMathlib.IteratedDerivMulBound
 import CftAnyons.ForMathlib.IsometryExtension
@@ -663,6 +664,7 @@ import CftAnyons.Results.Nets.ArcProjectionRules
 import CftAnyons.Results.Nets.BinSupportOfCommuting
 import CftAnyons.Results.Nets.CircleNetConsequences
 import CftAnyons.Results.Nets.CylinderGeneration
+import CftAnyons.Results.Nets.ExponentialCells
 import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
