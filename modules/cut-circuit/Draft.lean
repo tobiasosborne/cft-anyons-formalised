@@ -1,11 +1,13 @@
 /- STATUS: draft, statements of the four modules `pair-gate-layers`, `creation-layers`, `cut-circuit`,
 `cut-refinement` of `proposal.md`. Not library code. Not reviewed.
-Needs the definitions of the cut code from the branch `t3/lean-word-fibres` at d4591dc.
+Needs the definitions of the cut code from the branch `t3/lean-word-fibres` at d4591dc, and main at d15c808.
 Every `sorry` is listed at the end of the file. No definition contains a `sorry`. -/
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.CircleCuts
 import CftAnyons.Defs.CutLaw
+import CftAnyons.Defs.CutMoves
 import CftAnyons.Defs.LabelCreation
+import CftAnyons.Defs.TensorPlaceAll
 import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.WindowOperator
@@ -377,28 +379,7 @@ end circuit
 section refinement
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-! ### LOCAL COPIES of the definitions of the tranche law, `scratch/law/Contract.lean` -/
-
-abbrev onUnitary {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    (φ : (E →L[ℂ] E) →⋆ₐ[ℂ] (F →L[ℂ] F)) (u : unitary (E →L[ℂ] E)) : unitary (F →L[ℂ] F) :=
-  ⟨φ u, Unitary.map_mem φ u.2⟩
-
-def insertGates {n : ℕ} (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
-    unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
-  ((List.finRange n).map fun i ↦ onUnitary (placePair (evenLabel i) (oddLabel i)
-    (evenLabel_ne_oddLabel i i)) (transitionGate (S i) (V i))).prod
-
-def moveGates {n : ℕ} [NeZero n] (V V' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
-    unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
-  (((List.finRange n).filter (fun i ↦ i.val % 2 = 1) ++
-    (List.finRange n).filter (fun i ↦ i.val % 2 = 0)).map fun i ↦
-      if h : i - 1 ≠ i then onUnitary (placePair (i - 1) i h) (transitionGate (V i) (V' i))
-      else 1).prod
-
-def _root_.CftAnyons.HilbertTensorPow.placeAll {n : ℕ} (a : Fin n → H →L[ℂ] H) :
-    HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n :=
-  ((List.finRange n).map fun i ↦ place i (a i)).prod
+/-! ### LOCAL COPIES of the definitions of the tranche law, `modules/cyclic-vector-code-exists/Contract.lean` -/
 
 /-- One step from the places `x` to the places `z`: moves from `W` at `x` to `W'` at the even entries of
 `z`, the filling with `ω`, and the insertion from `S` to `W'` at the odd entries of `z`. No net. -/
@@ -513,7 +494,8 @@ theorem exists_cutCircuit_of_fixed {m : ℕ} [NeZero m] (hm : Even m) {ξ : Fin 
       cutLaw ξ (cutJitter q) k (fun i ↦ gridPoint (x i)) ≠ 0 →
         IsCutRefinement W W' S ω hω r (cutJitter q (k + 1)) b hg B B' x C.op := sorry
 
-/-- **Module 4, `cut-refinement`**, word for word `exists_cutCircuit` of `scratch/law/Contract.lean`. -/
+/-- **Module 4, `cut-refinement`**, word for word `exists_cutCircuit` of
+`modules/cyclic-vector-code-exists/Contract.lean`. -/
 theorem exists_cutCircuit {m : ℕ} [NeZero m] (hm : Even m) {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ}
     (hq : 0 < q) (hge : ∀ i, 1 / q ≤ nextCut ξ i - ξ i) (hlt : ∀ i, nextCut ξ i - ξ i < 1 / 16)
     (k : ℕ) {n n' g g' M : ℕ} [NeZero n] [NeZero n'] (hn : Even n) (hnk : n ≤ 8 * 2 ^ k)

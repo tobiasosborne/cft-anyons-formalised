@@ -1,4 +1,4 @@
-"""Numerical test of the four statements of `Draft.lean` (design: `proposal.md`). Run: python3 test_circuit.py
+"""Numerical test of the four statements of `Draft.lean` (design: `proposal.md`). Run: python3 test_circuit.py [processes]
 
 Every gate is the operator that the Lean definition describes, applied to single basis words. What a gate
 does (R1, R2, "exactly once") is decided from the letters of the word on its run and from nothing else.
@@ -11,11 +11,14 @@ Not literal: `sum = 1` in createOp is tested up to 1e-9. H = C^d with d = 2, 3 h
 so W, W', S are here unitaries from an auxiliary C^(d*d) to H (x) H. Only products W' W^* enter.
 """
 import itertools
+import multiprocessing
+import os
 import sys
 from fractions import Fraction as F
 from math import sqrt
 
-import numpy as np
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+import numpy as np  # noqa: E402
 
 rng = np.random.default_rng(20261222)
 R1, SWAP = True, False  # switches of the negative controls
@@ -337,26 +340,29 @@ def case3(n, g, M, N, size, d=2, x=None):
 
 
 # ---------------------------------------------------------------- reports
-FAILED = []
+FAILED, LINES = [], []
 
 
 def report(name, val, tol=1e-9, extra=""):
     ok = val < tol
     if not ok:
         FAILED.append(name)
-    print(f"{'ok  ' if ok else 'FAIL'} {name}: {val:.1e} {extra}", flush=True)
+    LINES.append(f"{'ok  ' if ok else 'FAIL'} {name}: {val:.1e} {extra}")
 
 
 def must_fail(name, val):
     ok = val > 1e-2
     if not ok:
         FAILED.append(name)
-    print(f"{'ok  ' if ok else 'FAIL'} control, must be large: {name}: {val:.2f}", flush=True)
+    LINES.append(f"{'ok  ' if ok else 'FAIL'} control, must be large: {name}: {val:.2f}")
 
 
 # ---------------------------------------------------------------- module 1
-def test_module1():
-    for m, g, L, d in [(4, 1, 4, 2), (4, 3, 5, 2), (8, 2, 6, 2), (12, 1, 4, 3), (16, 2, 6, 2)]:
+MODULE1 = [(4, 1, 4, 2), (4, 3, 5, 2), (8, 2, 6, 2), (12, 1, 4, 3), (16, 2, 6, 2)]
+
+
+def test_module1(*case):
+    for m, g, L, d in [case]:
         worst = 0
         for _ in range(12):
             x = [(int(rng.integers(min(m, 6))), int(rng.integers(g))) for _ in range(L)]
@@ -375,8 +381,11 @@ def test_module1():
 
 
 # ---------------------------------------------------------------- module 2
-def test_module2():
-    for n, g, N in [(2, 2, 1), (4, 3, 1), (2, 2, 2), (4, 1, 2), (4, 2, 3), (2, 1, 3), (4, 1, 4)]:
+MODULE2 = [(2, 2, 1), (4, 3, 1), (2, 2, 2), (4, 1, 2), (4, 2, 3), (2, 1, 3), (4, 1, 4)]
+
+
+def test_module2(*case):
+    for n, g, N in [case]:
         m, worst = 2 * n, 0
         for _ in range(10):
             q = [(2 * p + int(rng.integers(2)), int(rng.integers(g))) for p in random_chain(n, N)]
@@ -438,27 +447,29 @@ def test_unitary():
 
 
 # ---------------------------------------------------------------- module 3
-def test_module3():
-    global R1, SWAP
-    cases = [(2, 1, 2, 2, 3), (2, 2, 2, 2, 4), (4, 2, 2, 2, 8), (4, 1, 4, 2, 5), (4, 2, 1, 2, 4),
-             (2, 2, 3, 2, 3), (6, 4, 1, 2, 4), (2, 1, 2, 4, 2), (4, 1, 2, 4, 2)]
-    for c in cases:
-        worst = [0, 0, 0]
-        for _ in range(6 if c[3] == 2 else 2):
-            worst = [max(p) for p in zip(worst, case3(*c))]
-        report("module 3, n=%d g=%d M=%d N=%d, support %d" % c, worst[0], extra=f"up to {worst[2]} words")
-        report("  norm", worst[1])
+MODULE3 = [(2, 1, 2, 2, 3), (2, 2, 2, 2, 4), (4, 2, 2, 2, 8), (4, 1, 4, 2, 5), (4, 2, 1, 2, 4),
+           (2, 2, 3, 2, 3), (6, 4, 1, 2, 4), (2, 1, 2, 4, 2), (4, 1, 2, 4, 2)]
+
+
+def test_module3(*c):
+    worst = [0, 0, 0]
+    for _ in range(6 if c[3] == 2 else 2):
+        worst = [max(p) for p in zip(worst, case3(*c))]
+    report("module 3, n=%d g=%d M=%d N=%d, support %d" % c, worst[0], extra=f"up to {worst[2]} words")
+    report("  norm", worst[1])
+
+
+def test_module3_other():
     report("module 3, d=3, n=2 g=2 M=2 N=2", case3(2, 2, 2, 2, 3, d=3)[0])
-    # controls
-    x = [(1, 0), (1, 1)]  # both labels in one parent
-    report("module 3, both labels in one parent", case3(4, 2, 2, 2, 4, x=x)[0])
-    R1 = False
-    must_fail("without R1, both labels in one parent", case3(4, 2, 2, 2, 4, x=x)[0])
-    must_fail("without R1, N=4", case3(2, 1, 2, 4, 2)[0])
-    R1, SWAP = True, True
-    must_fail("odd moves before even moves, N=2", case3(2, 2, 2, 2, 4)[0])
-    must_fail("odd moves before even moves, N=4", case3(2, 1, 2, 4, 2)[0])
-    SWAP = False
+    report("module 3, both labels in one parent", case3(4, 2, 2, 2, 4, x=[(1, 0), (1, 1)])[0])
+
+
+def control(r1, swap, *case):
+    global R1, SWAP
+    R1, SWAP = r1, swap
+    must_fail(f"module 3 {case} " + ("without R1" if not r1 else "odd moves before even moves"),
+              case3(*case, x=[(1, 0), (1, 1)] if not r1 and case[3] == 2 else None)[0])
+    R1, SWAP = True, False
 
 
 # ---------------------------------------------------------------- module 4: the law, the rule, the frames
@@ -521,10 +532,13 @@ def mid_amplitude(eps, m, gg, p, pp):
     return out
 
 
-def test_rule():
-    """isCreationRule_nearRule for all pairs of places"""
-    for q, k, n, f in [(1, 0, 2, 1), (1, 0, 4, 2), (2, 0, 2, 1), (3, 0, 4, 1), (1, 1, 2, 1), (2, 1, 8, 1),
-                       (17, 0, 8, 1), (18, 1, 16, 1)]:
+RULE = [(1, 0, 2, 1), (1, 0, 4, 2), (2, 0, 2, 1), (3, 0, 4, 1), (1, 1, 2, 1), (2, 1, 8, 1), (17, 0, 8, 1),
+        (18, 1, 16, 1)]
+
+
+def test_rule(*case):
+    """isCreationRule_nearRule, for all pairs of places if the grid has less than 2000"""
+    for q, k, n, f in [case]:
         m, L = 2 * n, 64 * q * 4 ** (k + 1) * f
         if L % m:
             L *= m
@@ -641,14 +655,16 @@ def moving_fibre(fr, m, g, x, zeta):
     return fibre(m, x, place_all(zeta, lambda l: fr.r(-grid_point(m, g, x[l]))))
 
 
-def test_module4():
+MODULE4 = [(4, 4, 0, 2, 256, 2, True, None), (4, 4, 0, 2, 256, 2, False, None),
+           (2, 2, 1, 2, 512, 2, False, None), (2, 2, 1, 2, 256, 4, True, 40)]
+
+
+def test_module4(*case):
     """IsCutRefinement for the circuit with the concrete rule and gates, the whole circuit. The gaps are
     1/4 instead of < 1/16, so hlt fails; n = 2 makes up for it, since only gap <= 1/n is used."""
     global SWAP
-    for xi, q, k, n, g, M, hom, take in [([F(i, 4) for i in range(4)], 4, 0, 2, 256, 2, True, None),
-                                         ([F(i, 4) for i in range(4)], 4, 0, 2, 256, 2, False, None),
-                                         ([F(0), F(1, 2)], 2, 1, 2, 512, 2, False, None),
-                                         ([F(0), F(1, 2)], 2, 1, 2, 256, 4, True, 40)]:
+    for m0, q, k, n, g, M, hom, take in [case]:
+        xi = [F(i, m0) for i in range(m0)]
         m, gg, d = 2 * n, M * g // 2, 2
         N = len(xi) * 2 ** k
         assert n * g % (64 * q * 4 ** k) == 0 and m * gg % (64 * q * 4 ** (k + 1)) == 0
@@ -709,9 +725,29 @@ def test_module4():
             SWAP = False
 
 
+JOBS = ([(test_module1, c) for c in MODULE1] + [(test_module2, c) for c in MODULE2] + [(test_unitary, ())] +
+        [(test_module3, c) for c in MODULE3] + [(test_module3_other, ())] +
+        [(control, c) for c in [(False, False, 4, 2, 2, 2, 4), (False, False, 2, 1, 2, 4, 2),
+                                (True, True, 2, 2, 2, 2, 4), (True, True, 2, 1, 2, 4, 2)]] +
+        [(test_rule, c) for c in RULE] + [(test_gaps_near, ()), (test_frames, ())] +
+        [(test_module4, c) for c in MODULE4])
+
+
+def run(k):
+    """one job, with its own random numbers"""
+    global rng
+    rng = np.random.default_rng([20261222, k])
+    FAILED.clear(), LINES.clear()
+    f, args = JOBS[k]
+    f(*args)
+    return list(LINES), list(FAILED)
+
+
 if __name__ == "__main__":
-    for f in (test_module1, test_module2, test_unitary, test_module3, test_rule, test_gaps_near, test_frames,
-              test_module4):
-        f()
-    print("FAILED: " + ", ".join(FAILED) if FAILED else "all as expected")
-    sys.exit(bool(FAILED))
+    failed = []
+    with multiprocessing.Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 8) as pool:
+        for lines, bad in pool.imap(run, range(len(JOBS)), chunksize=1):
+            print("\n".join(lines), flush=True)
+            failed += bad
+    print("FAILED: " + ", ".join(failed) if failed else "all as expected")
+    sys.exit(bool(failed))
