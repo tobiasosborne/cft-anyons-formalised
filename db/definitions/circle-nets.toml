@@ -471,3 +471,109 @@ lean = "HilbertBasis.tensorPow"
 lean_status = "project"
 uses = ["hilbert-tensor-power", "hilbert-tensor-product-vector", "hilbert-tensor-basis"]
 lean_form = '''def HilbertBasis.tensorPow (b : HilbertBasis ι ℂ E) (n : ℕ) : HilbertBasis (Fin n → ι) ℂ (HilbertTensorPow E n)'''
+
+[[definition]]
+id = "circle-diffeo-group"
+term = "orientation-preserving smooth diffeomorphism group of the circle"
+statement = '''The group $\CircDiff$ of the homeomorphisms $g$ of the circle that have a lift in turns: a strictly increasing bijection $f\colon\RR\to\RR$, smooth with smooth inverse, with $f(t+1)=f(t)+1$ and $g(\TurnPt{t})=\TurnPt{f(t)}$ \dref{circle-turn-point} for every real $t$. The product is composition, the right-hand factor acting first.'''
+notes = '''L38 §1, Diff₊ of ℝ/ℤ. The lift is unique up to an integer and is not part of the element. Smooth means smooth in turns; the point at infinity of the real chart is the turn 1/2 and is not special. The review audits/2026-12-22-two-copy-transition.md, answer 5, compares it with the diffeomorphisms of the manifold on paper.'''
+lean = "CftAnyons.circleDiffeoGroup"
+lean_status = "todo"
+uses = ["proper-circle-arc", "circle-turn-point", "net-cayley"]
+lean_form = '''def circleDiffeoGroup : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ) where
+  carrier := {g | ∃ f : ℝ ≃ₜ ℝ,
+    StrictMono f ∧ ContDiff ℝ ∞ f ∧ ContDiff ℝ ∞ f.symm ∧
+    (∀ t, f (t + 1) = f t + 1) ∧ (∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))}'''
+
+[[definition]]
+id = "circle-net-local-implementers"
+term = "projective local implementers of diffeomorphisms on a net on the circle"
+statement = '''Let $A$ be a net on the circle \dref{circle-net}, $G$ a group of homeomorphisms of the circle and $g\mapsto U(g)$ a map from $G$ to the unitaries of $H$ \dref{unitary}. The $U(g)$ are projective local implementers if (D1) $U(g)A(I)\adj{U(g)}=A(gI)$ \dref{proper-arc-image} for every $g\in G$ and proper arc $I$; (D2) $U(g)\in A(I)$ whenever the closure of $\{p : gp\neq p\}$ lies in $I$; (D3) for all $g,h\in G$ there is a complex $z$ with $|z|=1$ and $U(g)U(h)=z\,U(gh)$. It is used with $G=\CircDiff$ \dref{circle-diffeo-group}.'''
+notes = '''L38 §1, covariance for smooth orientation-preserving circle diffeomorphisms "with local implementers (support compactly in I implies U(g) ∈ A(I))". A hypothesis on the supplied net; no truth in the database has it as conclusion. Only a projective representation is asked for, because that is what a full theory has. No relation between U and the rotations of circle-net-rotations is assumed.'''
+lean = "CftAnyons.LocalImplementers"
+lean_status = "todo"
+uses = ["circle-net", "proper-arc-image", "unitary", "adjoint", "circle-diffeo-group"]
+lean_form = '''structure LocalImplementers (A : CircleNet H)
+    (G : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ)) (U : G → unitary (H →L[ℂ] H)) : Prop where
+  covariant : ∀ (g : G) (I : ProperArc),
+    (fun a : H →L[ℂ] H ↦ (U g : H →L[ℂ] H) * a * star (U g : H →L[ℂ] H)) ''
+      (A.algebras I : Set (H →L[ℂ] H)) =
+        (A.algebras (I.map g.val) : Set (H →L[ℂ] H))
+  local_mem : ∀ (g : G) (I : ProperArc),
+    closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+      (U g : H →L[ℂ] H) ∈ A.algebras I
+  projective_mul : ∀ g h : G, ∃ z : ℂ, ‖z‖ = 1 ∧
+    (U g : H →L[ℂ] H) * (U h : H →L[ℂ] H) = z • (U (g * h) : H →L[ℂ] H)'''
+
+[[definition]]
+id = "circle-net-projective-continuity"
+term = "projective continuity of implementers along smooth families"
+statement = '''Let $g\mapsto U(g)$ be a map from $\CircDiff$ \dref{circle-diffeo-group} to the unitaries of $H$ \dref{unitary}. It is projectively continuous if the following holds for every $n$, every $S\subseteq\RR^{n}$, every $F\colon\RR^{n}\times\RR\to\RR$ smooth at each point of $S\times\RR$, and every family $h_s\in\CircDiff$, $s\in S$, with $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ \dref{circle-turn-point}: for all $\xi,\eta\in H$ the function $s\mapsto|\ip{\eta}{U(h_s)\xi}|$ is continuous on $S$.'''
+notes = '''L38 §1 asks for strongly continuous projective covariance. This is the part of it that L38 uses, stated without a topology on the diffeomorphism group. It follows from strong continuity into the projective unitary group for the smooth topology (paper argument in audits/2026-12-22-two-copy-transition.md, answer 3: for $s_k\to s$ in $S$ each $F(s_k,\cdot)$ is a lift of $h_{s_k}$ up to an integer, and all its $t$-derivatives converge uniformly on $[0,1]$, so $h_{s_k}\to h_s$); it is not in Lean. A hypothesis on the supplied net; no truth in the database has it as conclusion. Measurable phases along such a family are then proved (two-copy-family.borel_lift), so projective-unitary-local-sections is not used. Smoothness is asked only at the points of S × ℝ because the shrinking family of L38 §4 is singular outside its parameter set.'''
+lean = "CftAnyons.IsProjectivelyContinuous"
+lean_status = "todo"
+uses = ["circle-diffeo-group", "circle-turn-point", "unitary"]
+lean_form = '''def IsProjectivelyContinuous (U : circleDiffeoGroup → unitary (H →L[ℂ] H)) : Prop :=
+  ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+    (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
+    (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
+    ∀ ξ η : H, Continuous fun s : S ↦ ‖inner ℂ η ((U (h s) : H →L[ℂ] H) ξ)‖'''
+
+[[definition]]
+id = "von-neumann-tensor-product"
+term = "von Neumann tensor product"
+statement = '''For von Neumann algebras $M$ on $H$ and $N$ on $K$ \dref{von-neumann-algebra}, $\VNTensor{M}{N}$ is the von Neumann algebra on $\HTensor{H}{K}$ \dref{hilbert-tensor} given by the bicommutant \dref{commutant} of $\{a\otimes\one : a\in M\}\cup\{\one\otimes b : b\in N\}$ \dref{operator-tensor}.'''
+notes = '''L38 §2 (2), last line. The set of generators is closed under adjoints, so the bicommutant is the von Neumann algebra it generates.'''
+lean = "CftAnyons.vonNeumannTensor"
+lean_status = "todo"
+uses = ["von-neumann-algebra", "commutant", "hilbert-tensor", "operator-tensor", "one"]
+lean_form = '''noncomputable def vonNeumannTensor (M : VonNeumannAlgebra H) (N : VonNeumannAlgebra K) :
+    VonNeumannAlgebra (H ⊗̂ K) where
+  toStarSubalgebra := StarSubalgebra.centralizer ℂ (StarSubalgebra.centralizer ℂ
+    ((fun a ↦ HilbertTensor.map a 1) '' (M : Set (H →L[ℂ] H)) ∪
+      (fun b ↦ HilbertTensor.map 1 b) '' (N : Set (K →L[ℂ] K))) : Set (H ⊗̂ K →L[ℂ] H ⊗̂ K))'''
+
+[[definition]]
+id = "circle-net-spatial-split"
+term = "spatial split of a net on the circle"
+statement = '''A net on the circle $A$ \dref{circle-net} is spatially split if for any two proper arcs $I_1,I_2$ with disjoint closures there is a unitary $W\colon H\to\HTensor{H}{H}$ \dref{hilbert-tensor} with $W\,ab\,\adj{W}=a\otimes b$ \dref{operator-tensor} for all $a\in A(I_1)$ and $b\in A(I_2)$.'''
+notes = '''L38 §1, "the split identification for two separated intervals … is spatial by standard form". A hypothesis on the supplied net in the form of its conclusion: \tref{split-tensor-product} gives the isomorphism from the split property and locality, \tref{haagerup-standard-form-spatiality} makes it spatial when the vacuum is cyclic and separating \dref{circle-net-cyclic-separating}. The split property itself is not defined. The source adds that the union has open complement; this follows, since two disjoint nonempty closed sets do not cover the circle.'''
+lean = "CftAnyons.CircleNet.HasSpatialSplit"
+lean_status = "todo"
+uses = ["circle-net", "unitary", "hilbert-tensor", "operator-tensor"]
+lean_form = '''def HasSpatialSplit (A : CircleNet H) : Prop :=
+  ∀ I₁ I₂ : ProperArc,
+    Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))) →
+    ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, ∀ a ∈ A.algebras I₁, ∀ b ∈ A.algebras I₂,
+      W.conjStarAlgEquiv (a * b) = HilbertTensor.map a b'''
+
+[[definition]]
+id = "circle-net-tomita-at-middle"
+term = "tensor commutation at an arc of a net on the circle"
+statement = '''A net on the circle $A$ \dref{circle-net} has tensor commutation at the proper arc $J$ if $\cmt{(\VNTensor{M}{M})}=\VNTensor{\cmt{M}}{\cmt{M}}$ \dref{von-neumann-tensor-product} for $M=A(\NetArcCompl{J})$ \dref{complementary-circle-arc}.'''
+notes = '''An instance of Tomita's commutation theorem \tref{tomita-commutation-tensor}, which holds for all von Neumann algebras. So this hypothesis restricts no net: it stands for a theorem that Mathlib does not have, and disappears once that is formalised. L38 §2 uses it at the reference middle arc $J=(-1/128,1/128)$ only.'''
+lean = "CftAnyons.CircleNet.HasTomitaAt"
+lean_status = "todo"
+uses = ["circle-net", "complementary-circle-arc", "von-neumann-tensor-product", "commutant"]
+lean_form = '''def HasTomitaAt (A : CircleNet H) (J : ProperArc) : Prop :=
+  (vonNeumannTensor (A.algebras J.compl) (A.algebras J.compl)).commutant =
+    vonNeumannTensor (A.algebras J.compl).commutant (A.algebras J.compl).commutant'''
+
+[[definition]]
+id = "circle-net-two-copy-transition"
+term = "two-copy transition of a net on the circle"
+statement = '''Let $A$ be a net on the circle \dref{circle-net}, $x$ real and $0<r<1/8$. A unitary $W\colon H\to\HTensor{H}{H}$ \dref{hilbert-tensor} is a two-copy transition at centre $x$ and radius $r$ if $Wa\adj{W}=a\otimes\one$ for $a\in A(\TurnArc{x-1/8}{x-r})$, $Wa\adj{W}=\one\otimes a$ for $a\in A(\TurnArc{x+r}{x+1/8})$ \dref{operator-tensor}, and $Wa\adj{W}\in\VNTensor{A(J)}{A(J)}$ \dref{von-neumann-tensor-product} for $a\in A(J)$ with $J=\TurnArc{x-r}{x+r}$ \dref{turn-arc}.'''
+notes = '''L38 (2), at any centre and radius; the length 1/8 of the shoulders is l of the source, which takes r ≤ r₀ = 1/128. L38 §§3-4 use it at every cut of a partition.'''
+lean = "CftAnyons.CircleNet.IsTwoCopyTransition"
+lean_status = "todo"
+uses = ["circle-net", "unitary", "hilbert-tensor", "operator-tensor", "one", "turn-arc", "von-neumann-tensor-product"]
+lean_form = '''structure IsTwoCopyTransition (A : CircleNet H) (x r : ℝ) (h₀ : 0 < r) (h₁ : r < 1 / 8)
+    (W : H ≃ₗᵢ[ℂ] H ⊗̂ H) : Prop where
+  left : ∀ a ∈ A.algebras (.ofTurnIoo (x - 1 / 8) (x - r) (by linarith) (by linarith)),
+    W.conjStarAlgEquiv a = HilbertTensor.map a 1
+  right : ∀ a ∈ A.algebras (.ofTurnIoo (x + r) (x + 1 / 8) (by linarith) (by linarith)),
+    W.conjStarAlgEquiv a = HilbertTensor.map 1 a
+  middle : ∀ a ∈ A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)),
+    W.conjStarAlgEquiv a ∈ vonNeumannTensor
+      (A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)))
+      (A.algebras (.ofTurnIoo (x - r) (x + r) (by linarith) (by linarith)))'''
