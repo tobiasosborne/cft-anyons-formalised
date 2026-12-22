@@ -130,6 +130,7 @@ import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
 import CftAnyons.Defs.PairWindow
+import CftAnyons.Defs.PairWord
 import CftAnyons.Defs.PastedRepresentation
 import CftAnyons.Defs.PeriodicBank
 import CftAnyons.Defs.PlaneWave
@@ -412,6 +413,7 @@ import CftAnyons.Results.Carrier.OffsetCode
 import CftAnyons.Results.Carrier.OneMarkRotation
 import CftAnyons.Results.Carrier.PolarIsometry
 import CftAnyons.Results.Carrier.PrincipalRoot
+import CftAnyons.Results.Carrier.ProbeSeam
 import CftAnyons.Results.Carrier.ProgramCompression
 import CftAnyons.Results.Carrier.ReducingSector
 import CftAnyons.Results.Carrier.RingClockFamily
