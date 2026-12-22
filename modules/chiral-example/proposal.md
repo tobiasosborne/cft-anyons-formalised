@@ -1,5 +1,8 @@
 # A non-trivial chiral conformal net in Lean: design note
 
+> Written before ruling 1 of `briefs/chiral-example.md`. "Ising net" here means the even part of the real free fermion. No identification with the Virasoro net at c = 1/2 is proved
+> (audits/2026-12-22-fermion-example.md, finding 4).
+
 Design note, approved by the advisor on 2026-12-22 (`briefs/chiral-example.md`). It was written before any module was opened.
 **Independent review:** `review-1.md`, no blocker, every point complete after the repairs that it writes out. §§3.2 and 3.3 are corrected after it; where the review says more, the review counts.
 Author: Claude Opus 5.6 (design worker), 2026-12-22.
