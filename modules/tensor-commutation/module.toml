@@ -1,0 +1,90 @@
+id = "tensor-commutation"
+title = "The commutant of a tensor product of von Neumann algebras"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "d97a507386b8ab185bf0ff00d2c65b23a4c77b34cbdf0d0930eb7f17e1b39031"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TensorCommutation"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
+notes = '''Tomita's commutation theorem for all von Neumann algebras on all Hilbert spaces. It is the blessed truth tomita-commutation-tensor (Blackadar,
+Theorem III.4.5.8, p. 319), proved here instead of assumed; the truth is not an input. The output net discharges the hypothesis
+circle-net-tomita-at-middle of two-copy-transition and two-copy-base for every net and every arc.
+No upstream row; allowed by the advisor on 2026-12-22 (briefs/wave-christmas.md).
+Generality. A cyclic vector for each factor is not assumed: the projections on the closures of
+Mx and Ny, which lie in the commutants, take its place, so the question whether the vacuum is cyclic for the arc algebras does not arise.
+Origin. The strategy, real subspaces of self-adjoint parts at a cyclic vector, is that of Rieffel and Van Daele, Bull. London Math. Soc. 7 (1975)
+257-260, which could not be read here; see the notes of real-commutant-criterion. The step to the tensor product through a bounded antilinear operator
+and the treatment of general vectors are our own derivation and may differ from theirs. Blackadar's proof is another one, by modular Hilbert algebras.'''
+
+[[input]]
+kind = "module"
+name = "pairing"
+ref = "real-commutant-criterion.pairing"
+type = '''P a projection, X in its range, ⟨w, v⟩ real for v ∈ X, w ∈ Y, no nonzero vector of the range real orthogonal to X and i Y: then η and θ in the range with η real orthogonal to X and θ real orthogonal to i Y are real orthogonal'''
+
+[[input]]
+kind = "module"
+name = "local"
+ref = "real-commutant-criterion.local"
+type = '''for ξ in the closure of Mω: ξ = 0 if ξ is real orthogonal to M_s ω and i M'_s ω'''
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-tensor-product"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-tomita-at-middle"
+
+[[input]]
+kind = "definition"
+ref = "projection-onto-subspace"
+
+[[input]]
+kind = "truth"
+name = "riesz"
+ref = "mathlib-riesz-representation"
+
+[[output]]
+name = "main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (M : VonNeumannAlgebra H) (N : VonNeumannAlgebra K) :
+    (vonNeumannTensor M N).commutant = vonNeumannTensor M.commutant N.commutant'''
+statement = '''Let $M$ and $N$ be von Neumann algebras \dref{von-neumann-algebra} on the complex Hilbert spaces $H$ and $K$. Then $\cmt{(\VNTensor{M}{N})}=\VNTensor{\cmt{M}}{\cmt{N}}$ \dref{von-neumann-tensor-product}, \dref{commutant}.'''
+lean = "CftAnyons.commutant_vonNeumannTensor"
+
+[[output]]
+name = "net"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : CircleNet H) (J : ProperArc) : A.HasTomitaAt J'''
+statement = '''Every net on the circle \dref{circle-net} has tensor commutation at every proper arc \dref{circle-net-tomita-at-middle}.'''
+lean = "CftAnyons.CircleNet.hasTomitaAt"

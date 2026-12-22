@@ -1,0 +1,149 @@
+id = "pasted-locality"
+title = "Pasted representations are local in the cuts and covariant under rotations"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "a1b525e0c54510b60297ca6a53bb30dcdb786b5b126975c9b91a8682a2e5f709"
+rows = []
+lean_module = "CftAnyons.Results.Nets.PastedLocality"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "GPT-6.2 Sol (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-22, 1e221f8"
+notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md §3 and definitions.md (c), (d), check audits/2026-12-22-cyclic-vector-code-design.md.
+`agree` is the clause behind the lifts of the cyclic vector code: only the cuts next to the arc matter, exactly and not up to an error. The hypothesis is on the cells of
+the first family alone; the cells of the second that meet the arc are then the same ones. The labels must agree, not only the places. `shift` and `lift` remove the choice of real
+lifts of cuts on the circle. `rotate` is used at stage 0 of the moving vacuum. Strong additivity enters `agree` only.'''
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''CircleNet.IsStronglyAdditive.eqOn_of_finite'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "circle-cuts"
+
+[[input]]
+kind = "definition"
+ref = "next-cut"
+
+[[input]]
+kind = "definition"
+ref = "pasted-representation"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "tensor-pair-place"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "agree"
+type = '''(hA : A.IsStronglyAdditive) (hn : 2 ≤ n)
+    {x x' r r' : Fin n → ℝ} (hx : IsCircleCuts x r) (hx' : IsCircleCuts x' r')
+    {W W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π π' : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (h' : A.IsPasted x' r' W' π') (I : ProperArc)
+    (hI : ∀ i, ((I : Set (OnePoint ℝ)) ∩
+        circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))).Nonempty →
+      ((x' i : UnitAddCircle) = x i ∧ r' i = r i ∧ W' i = W i) ∧
+        (x' (i + 1) : UnitAddCircle) = x (i + 1) ∧ r' (i + 1) = r (i + 1) ∧ W' (i + 1) = W (i + 1)) :
+    EqOn (π' I) (π I) (A.algebras I)'''
+statement = '''Let $A$ be a strongly additive net on the circle \dref{circle-net-strongly-additive}, $n\ge2$, and let $x,r$ and $x',r'$ be circle cuts with $n$ cuts each \dref{circle-cuts}. Let $\pi$ be a pasted representation for $x,r,W$ and $\pi'$ one for $x',r',W'$ \dref{pasted-representation}. Let $I$ be a proper arc such that for every $i$ for which some point of $I$ is $\TurnPt{t}$ with $x_i-r_i<t<\NextCut{x}{i}+r_{i+1}$ \dref{next-cut}, \dref{circle-turn-point} the two data agree at $i$ and at $i+1$ (modulo $n$): $x'_j$ and $x_j$ have the same class in $\Circ$, $r'_j=r_j$ and $W'_j=W_j$ for $j=i$ and $j=i+1$. Then $\pi'_I(a)=\pi_I(a)$ for all $a\in A(I)$.'''
+lean = "CftAnyons.CircleNet.IsPasted.eqOn_of_near"
+
+[[output]]
+name = "shift"
+type = '''{x x' : Fin n → ℝ} (hx : ∀ i, x i < nextCut x i)
+    (hx' : ∀ i, x' i < nextCut x' i) (h : ∀ i, (x' i : UnitAddCircle) = x i) :
+    ∃ c : ℤ, ∀ i, x' i = x i + c'''
+statement = '''Let $n\ge1$ and $x,x'\in\RR^n$ with $x_i<\NextCut{x}{i}$ and $x'_i<\NextCut{{x'}}{i}$ \dref{next-cut} for all $i$, such that $x_i$ and $x'_i$ have the same class in $\Circ$ for every $i$. Then there is one integer $c$ with $x'_i=x_i+c$ for all $i$.'''
+lean = "CftAnyons.exists_int_shift"
+
+[[output]]
+name = "lift"
+type = '''{x x' r : Fin n → ℝ} {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hx : ∀ i, x i < nextCut x i)
+    (hx' : ∀ i, x' i < nextCut x' i) (h : ∀ i, (x' i : UnitAddCircle) = x i)
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hπ : A.IsPasted x r W π) : A.IsPasted x' r W π'''
+statement = '''Let $x,x'$ be as in \textbf{shift}, $r\in\RR^n$ and $W_i\colon H\to\HTensor{H}{H}$ unitaries. A pasted representation for $x,r,W$ \dref{pasted-representation} is also one for $x',r,W$.'''
+lean = "CftAnyons.CircleNet.IsPasted.of_lift"
+
+[[output]]
+name = "rotate"
+type = '''{R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    {x r : Fin n → ℝ} {W W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (u : ℝ)
+    (hW : ∀ i ξ, W' i ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (W i ξ)) :
+    ∃ π' : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n),
+      A.IsPasted (fun i ↦ x i + u) r W' π' ∧
+      (∀ I a, π' I a = HilbertTensorPow.map n (R u : H →L[ℂ] H) *
+        π (mobiusRot (2 * Real.pi * -u) • I) (star (R u : H →L[ℂ] H) * a * R u) *
+          star (HilbertTensorPow.map n (R u : H →L[ℂ] H))) ∧
+      ∀ J : H →L[ℂ] HilbertTensorPow H n, A.IsVacuumIntertwiner π J →
+        A.IsVacuumIntertwiner π' (HilbertTensorPow.map n (R u : H →L[ℂ] H) ∘L J ∘L
+          star (R u : H →L[ℂ] H))'''
+statement = '''Let $R$ be a rotation group of the net $A$ \dref{circle-net-rotations}, $\pi$ a pasted representation for $x,r,W$ with $n$ cuts \dref{pasted-representation}, $u\in\RR$, and $W'_i\colon H\to\HTensor{H}{H}$ unitaries with $W'_iR(u)=(R(u)\otimes R(u))W_i$ \dref{operator-tensor}. Then $\pi'_I(a)=\OpPow{R(u)}{n}\,\pi_{I'}(\adj{R(u)}aR(u))\,\adj{(\OpPow{R(u)}{n})}$ with $I'=\NetRot{-2\pi u}I$ \dref{operator-tensor-power} is a pasted representation for the cuts $x_i+u$, the radii $r$ and $W'$. If $J\colon H\to\HTensorPow{H}{n}$ is a vacuum intertwiner of $\pi$ \dref{vacuum-intertwiner}, then $\OpPow{R(u)}{n}J\adj{R(u)}$ is one of $\pi'$.'''
+lean = "CftAnyons.CircleNet.IsPasted.rotate"

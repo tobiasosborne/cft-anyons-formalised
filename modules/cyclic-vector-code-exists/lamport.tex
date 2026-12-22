@@ -1,0 +1,114 @@
+\modulehead{cyclic-vector-code-exists}{A net with the standing hypotheses has a cyclic vector code}
+\begin{statement}
+\textbf{of\_data.} Let $A$ be a net on the circle on a separable Hilbert space $H$ \dref{circle-net} that is strongly additive \dref{circle-net-strongly-additive} and irreducible \dref{circle-net-irreducible}, and suppose there
+are data of a moving vacuum for $A$ and unitaries $R$ \dref{moving-vacuum-data}. Then there is a cyclic vector code for $A$ and $R$ \dref{cyclic-vector-code} with circuits of depth $8$ and width $4$ and with $n_k=8\cdot2^k$ bins
+at stage $k$ for all $k$.
+
+\textbf{net.} Let $A$ be a net on the circle on a separable Hilbert space $H$ \dref{circle-net} with a rotation group $R$ \dref{circle-net-rotations} that is irreducible \dref{circle-net-irreducible}, strongly additive
+\dref{circle-net-strongly-additive}, Haag dual \dref{circle-net-haag-dual}, inner continuous \dref{circle-net-inner-continuous}, spatially split \dref{circle-net-spatial-split}, locally rigid on the line
+\dref{circle-net-local-rigidity}, has spatial arc representations \dref{circle-net-spatial-arc-representations} and tensor commutation at the arc $\TurnArc{-1/128}{1/128}$ \dref{circle-net-tomita-at-middle}, \dref{turn-arc}. Let
+$U$ be local implementers of the circle diffeomorphisms for $A$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, projectively continuous \dref{circle-net-projective-continuity}. Then there is a cyclic vector code
+for $A$ and $R$ \dref{cyclic-vector-code} with circuits of depth $8$ and width $4$ and with $n_k=8\cdot2^k$ bins at stage $k$ for all $k$.
+\end{statement}
+
+\begin{proof}
+\textbf{Two inputs without an interface yet.} The proof uses the following two statements of the tranche circuit, in the forms agreed on 2026-12-22 (notes of this module, and \texttt{exists\_cutCircuit} and \texttt{exists\_cutCode\_lifts} in \texttt{Contract.lean}). They are
+\emph{assumed} here. For $q\ge1$ let $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}.
+
+\emph{Circuit input (C1), \texttt{exists\_cutCircuit}.} Let $m\ge1$ be even, $q\ge1$, $\xi\in\RR^m$ with $\xi_0=0$ and $1/q\le\NextCut{\xi}{i}-\xi_i<1/16$ for all $i$, and $k\in\NN$. Let $N_k$ be \dref{cut-count} for $m$ and $F_k$ the amplitude \dref{cut-law} for $\xi$ and the $\varepsilon_j$. Let $n\ge1$ be even with
+$n\le8\cdot2^k$, $n'=2n$, $g'\ge1$, $2g'=Mg$, $64\,q\,4^k\mid ng$ and $64\,q\,4^{k+1}\mid n'g'$. Let $W_t,W'_t,S_t\colon H\to\HTensor{H}{H}$, $t\in\Circ$, be unitaries, $\omega\in H$ a unit vector, and $r_t$, $t\in\Circ$, unitaries of $H$ with $r_{s+t}=r_sr_t$ and $r_t\omega=\omega$ for all $s,t$. Let $(b_j)_{j\in J}$ be a
+Hilbert basis of $H$ with $b_{j_0}=\omega$ for some $j_0\in J$, and $B$, $B'$ Hilbert bases of Hilbert spaces $D$, $D'$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ and over $\Zmod{n'}$ in those of $\upto{N_{k+1}}$, $g'$, $J$ \dref{cut-letter}. Then there is a local refinement
+circuit $C$ from $B$ to $B'$ of depth $8$ and width $4$ \dref{bin-circuit} such that for every $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$ its operator \dref{bin-circuit-operator} refines the fibre at $x$ for $W,W',S,\omega,r$ and the width $\varepsilon_{k+1}$ \dref{cut-refinement-action}.
+
+\emph{Circuit input (C2), \texttt{exists\_cutCode\_lifts}.} Let data of a moving vacuum for $A$ and $R$ be given \dref{moving-vacuum-data}, let $A$ be strongly additive \dref{circle-net-strongly-additive} and $I$ a proper arc compactly inside a proper arc $K$ \dref{compactly-inside}. Then there is $k_0\in\NN$ such that for all $k\ge k_0$,
+$n=8\cdot2^k$ and $g$ with $64\,q\,4^k\mid ng$, every Hilbert basis $(b_j)_{j\in J}$ of $H$ and every Hilbert basis $B$ of a Hilbert space $D$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ there are a map $\Lambda\colon A(I)\to\BH{D}$, $j\in\Zmod{n}$ and $0<r<n$ with the following
+properties. The arc of the $r$ cells from $j$ \dref{cell-arc} is compactly inside $K$. For every $a\in A(I)$ the operator $\Lambda(a)$ is supported on the bins $j,\dots,j+r-1$ \dref{bin-support}, \dref{cyclic-arc}, $\norm{\Lambda(a)}\le\norm{a}$, $\adj{\Lambda(a)}=\Lambda(\adj{a})$, and
+$\Lambda(a)\kappa_x\MovVac{k}{x}=\kappa_x\MovVac{k}{x}a$ for all $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$, where $\kappa_x$ is the moving fibre for the rotations \dref{moving-fibre} and $\MovVac{k}{x}$ is \dref{moving-vacuum}. (In Lean $J$ and $D$ are in \texttt{Type}.)
+
+\medskip\noindent\emph{Setting for the steps $\langle1\rangle1$ to $\langle1\rangle10$.} Let $A$, $R$ be as in \textbf{of\_data}, and fix data of a moving vacuum: $m,\xi,q,W_{k,x},S_x$ and the rest \dref{moving-vacuum-data}. Let $\Omega$ be the vacuum vector, a unit vector \dref{circle-net}. Let $N_k$, $F_k$, $\varepsilon_j$ belong to these data. For
+$t\in\Circ$ let $R(t)$ be $R(s)$ for any real lift $s$ of $t$; this is well defined since $R(s+1)=R(s)$ \dref{circle-net-rotations}. Let $n_k=8\cdot2^k$ for $k\in\NN$.
+
+\step{1}{1} (Basis.) There are a set $J\subseteq\NN$ and a Hilbert basis $(b_j)_{j\in J}$ of $H$ with $b_{j_0}=\Omega$ for some $j_0\in J$.
+
+\step{2}{1} There is an orthonormal set $E\subseteq H$ with $\Omega\in E$ whose elements, indexed by themselves, are a Hilbert basis of $H$.
+\pf The set $\{\Omega\}$ is orthonormal, and the union of a chain of orthonormal sets that contain $\Omega$ is orthonormal and contains $\Omega$. By Zorn's lemma there is a maximal orthonormal set $E\ni\Omega$. If $v\ne0$ were orthogonal to $E$, then $E\cup\{v/\norm{v}\}$ would be orthonormal and larger. So the orthogonal complement of
+the span of $E$ is $0$, and the span is dense because $H$ is complete.
+
+\step{2}{2} $E$ is countable.
+\pf Two different elements of $E$ have distance $\sqrt2$, so the open balls of radius $1/2$ around the elements of $E$ are pairwise disjoint. $H$ is separable; let $Q$ be a countable dense set. Every ball contains an element of $Q$, and different balls contain different ones. This gives an injection $E\to Q$.
+
+\qedstep{2}
+\pf By $\langle2\rangle2$ there is an injection $f\colon E\to\NN$. Let $J=f(E)$, $b_{f(e)}=e$ and $j_0=f(\Omega)$. This is the basis of $\langle2\rangle1$ with new names for the indices. ($H$ may be in any universe, but $J$ is a subset of $\NN$ and so in \texttt{Type}.)
+
+\step{1}{2} (Thresholds.) There are natural numbers $\ell_k\ge1$, $k\in\NN$, such that for every $k$ the assertion of \mref{cut-code-error.error} for the stage $k$ and $\delta=2^{-k}$ holds with $\ell_k$ in the place of $L_0$.
+\pf $A$ is strongly additive and irreducible \dref{circle-net-irreducible} and $2^{-k}>0$, so \mref{cut-code-error.error} gives a number $L_0(k)$ for every $k$. Let $\ell_k=L_0(k)+1$. The assertion for $L_0(k)$ implies the one for a larger number, since the condition $\ell_k\le ng$ implies $L_0(k)\le ng$. The numbers depend only on the data and
+on $k$.
+
+\step{1}{3} (Grids.) Let $g_0=8\,q\,\ell_0$, $g_{k+1}=2\,\ell_{k+1}\,g_k$ and $M_k=4\,\ell_{k+1}$. Then for all $k\in\NN$: (i) $g_k\ge1$; (ii) $n_kg_k=64\,q\,4^k\,\ell_0\ell_1\cdots\ell_k$; (iii) $64\,q\,4^k\mid n_kg_k$; (iv) $2g_{k+1}=M_kg_k$; (v) $n_kg_k\ge\ell_k$; (vi) $n_{k+1}=2n_k$, $n_k\ge1$ and $n_k$ is even.
+\pf (i) Induction, since $q\ge1$ \dref{moving-vacuum-data} and all $\ell_k\ge1$. (ii) Induction: $n_0g_0=8\cdot8\,q\,\ell_0=64\,q\,\ell_0$, and $n_{k+1}g_{k+1}=2n_k\cdot2\ell_{k+1}g_k=4\ell_{k+1}\,n_kg_k$. (iii) follows from (ii). (iv) $2g_{k+1}=4\ell_{k+1}g_k$. (v) By (ii) $n_kg_k$ is a product of $\ell_k$ and natural numbers that are at
+least $1$. (vi) $n_k=8\cdot2^k$.
+
+\step{1}{4} (Spaces.) For $k\in\NN$ let $\beta_k$ be the set of letters of $\upto{N_k}$, $g_k$, $J$ \dref{cut-letter}, $D_k$ the Hilbert space $\ell^2$ of the square-summable functions on the set of words $\Zmod{n_k}\to\beta_k$, and $B^k$ its Hilbert basis of the indicator functions $B^k_w$ of the words $w$. Then $\beta_k$ is countable.
+\pf $\beta_k$ is the set of maps from the finite set $\upto{N_k}$ to the disjoint union of one point and $\upto{g_k}\times J$. The latter is countable because $J\subseteq\NN$, and a finite power of a countable set is countable. ($\beta_k$ and $D_k$ are built from $\NN$ and $\CC$ alone, so they are in \texttt{Type}.)
+
+\step{1}{5} (Shift.) For every $k$ there is $S_k\in\BH{D_k}$ that is the shift of the bins for $B^k$ \dref{bin-shift}.
+\pf The map $w\mapsto w^+$, $w^+_i=w_{i-1}$, is a bijection of the words with the inverse $w\mapsto(i\mapsto w_{i+1})$. So $(S_kf)(w)=f(i\mapsto w_{i+1})$ defines a unitary $S_k$ of $D_k$, and $S_kB^k_w=B^k_{w^+}$, since $(i\mapsto u_{i+1})=w$ exactly if $u=w^+$.
+
+\step{1}{6} (Codes.) Let $T_k\colon H\to D_k$ be the code at stage $k$ for the data, $n_k$, $g_k$, $b$ and $B^k$ \dref{cut-code}. Then $\adj{T_k}T_k=\one$ and $S_kT_k=T_kR(1/n_k)$ for all $k$.
+\pf The first equation is \mref{cut-code.isometry}, whose conditions are $\langle1\rangle3$(i) and (iii). The second is \mref{cut-code.shift} with $\langle1\rangle5$.
+
+\step{1}{7} (Circuits.) For every $k$ there is a local refinement circuit $C_k$ from $B^k$ to $B^{k+1}$ of depth $8$ and width $4$ \dref{bin-circuit} whose operator $V_k$ \dref{bin-circuit-operator} refines the fibre at every $x\colon\upto{N_k}\to\Zmod{n_k}\times\upto{g_k}$ with $F_k(x)\ne0$, for $W_{k,\cdot}$, $W_{k+1,\cdot}$, $S$, $\Omega$,
+$(R(t))_{t\in\Circ}$ and the width $\varepsilon_{k+1}$ \dref{cut-refinement-action}.
+\pf Circuit input (C1) with $n=n_k$, $n'=n_{k+1}$, $g=g_k$, $g'=g_{k+1}$, $M=M_k$, $W=W_{k,\cdot}$, $W'=W_{k+1,\cdot}$, $\omega=\Omega$ and $r_t=R(t)$. Its conditions hold: $m$ is even, $\xi_0=0$, $q\ge1$ and $1/q\le\NextCut{\xi}{i}-\xi_i<1/16$ by \dref{moving-vacuum-data}; $n_k$ is even and at least $1$, $n_k\le8\cdot2^k$ with equality,
+$n_{k+1}=2n_k$, $g_{k+1}\ge1$, $2g_{k+1}=M_kg_k$, and the two divisibilities are (iii) for $k$ and $k+1$, all by $\langle1\rangle3$; $R(s+t)=R(s)R(t)$ and $R(t)\Omega=\Omega$ for $s,t\in\Circ$ by \dref{circle-net-rotations}; and $b_{j_0}=\Omega$ by $\langle1\rangle1$.
+
+\step{1}{8} (Error.) $\norm{V_kT_k-T_{k+1}}\le2^{-k}$ for all $k$, so $\sum_k\norm{V_kT_k-T_{k+1}}<\infty$.
+\pf \mref{cut-code-error.error} for the stage $k$ and $\delta=2^{-k}$ in the form $\langle1\rangle2$, with $n=n_k$, $n'=n_{k+1}$, $g=g_k$, $g'=g_{k+1}$, $M=M_k$, the bases $b$, $B^k$, $B^{k+1}$ and $V=V_k$. Its conditions are $n_{k+1}=2n_k$, $g_{k+1}\ge1$, $2g_{k+1}=M_kg_k$, $\ell_k\le n_kg_k$ and $64\,q\,4^{k+1}\mid n_{k+1}g_{k+1}$, all by $\langle1\rangle3$,
+and that $V_k$ refines the fibre where $F_k\ne0$, which is $\langle1\rangle7$. The norms are at least $0$ and the geometric series converges.
+
+\step{1}{9} (Lifts.) For every pair of proper arcs $I$ and $K$ with $I$ compactly inside $K$ \dref{compactly-inside} there are $k_0\in\NN$, operators $\Lambda_k(a)\in\BH{D_k}$ for $a\in A(I)$ and $k\in\NN$, and for every $k\ge k_0$ a bin $j_k\in\Zmod{n_k}$ and a number $0<r_k<n_k$ such that
+(a) $\norm{\Lambda_k(a)}\le\norm{a}$ and $\adj{\Lambda_k(a)}=\Lambda_k(\adj{a})$ for all $a\in A(I)$ and $k\in\NN$;
+(b) for $k\ge k_0$ the arc of the $r_k$ cells from $j_k$ \dref{cell-arc} is compactly inside $K$, and $\Lambda_k(a)$ is supported on the bins of this run \dref{cyclic-arc}, \dref{bin-support} for all $a\in A(I)$;
+(c) $\Lambda_k(a)T_k=T_ka$ for all $k\ge k_0$ and $a\in A(I)$.
+
+\step{2}{1} There is $k_0$ such that for every $k\ge k_0$ (C2) applies to $n=n_k$, $g=g_k$, $b$, $D_k$ and $B^k$.
+\pf Take the $k_0$ of (C2) for the data, $I$ and $K$; $A$ is strongly additive. It is chosen before $k$ and before every $a$. For $k\ge k_0$ the conditions are $n_k=8\cdot2^k$ and $\langle1\rangle3$(iii).
+
+\step{2}{2} For $k\ge k_0$ let $\Lambda_k$, $j_k$ and $r_k$ be the map, the bin and the number of (C2) for $k$, and for $k<k_0$ let $\Lambda_k(a)=0$ for all $a\in A(I)$. Then (a) and (b) hold.
+\pf For $k\ge k_0$ these are properties of (C2), and $j_k$ and $r_k$ do not depend on $a$. For $k<k_0$ (a) says $0\le\norm{a}$ and $\adj{0}=0$. If $a\in A(I)$, then $\adj{a}\in A(I)$, since $A(I)$ is a von Neumann algebra.
+
+\step{2}{3} (c) holds.
+\pf Let $k\ge k_0$ and $a\in A(I)$. By \dref{cut-code} $T_k=\sum_xc_x\kappa_x\MovVac{k}{x}$ with $c_x=(n_kg_k)^{-N_k/2}F_k(x)$, a finite sum over the maps $x\colon\upto{N_k}\to\Zmod{n_k}\times\upto{g_k}$. For every $x$ we have $c_x\Lambda_k(a)\kappa_x\MovVac{k}{x}=c_x\kappa_x\MovVac{k}{x}a$: if $F_k(x)\ne0$ by (C2), and if $F_k(x)=0$ because
+$c_x=0$. Sum over $x$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$.
+
+\step{1}{10} \textbf{of\_data} holds.
+
+\step{2}{1} The numbers $n_k$, the alphabets $\beta_k$, the spaces $D_k$ with the bases $B^k$, the shifts $S_k$, the codes $T_k$, the circuits $C_k$ with depth $8$ and width $4$, and, for $I$ compactly inside $K$ and $a\in A(I)$, the operators $\Lambda_k(a)$ of $\langle1\rangle9$ are a cyclic vector code for $A$ and $R$.
+\pf We go through \dref{cyclic-vector-code}.
+\emph{Bins:} $n_k\ge1$ and $n_{k+1}=2n_k$ by $\langle1\rangle3$(vi).
+\emph{Alphabets:} countable by $\langle1\rangle4$.
+\emph{Spaces and bases:} $D_k$ is a Hilbert space and $B^k$ a Hilbert basis indexed by the words $\Zmod{n_k}\to\beta_k$ by $\langle1\rangle4$.
+\emph{Shift:} $\langle1\rangle5$.
+\emph{Isometry and shift law of the code:} $\langle1\rangle6$.
+\emph{Circuits:} $C_k$ goes from $B^k$ to $B^{k+1}$, and depth $8$ and width $4$ are the same for all $k$, by $\langle1\rangle7$.
+\emph{Summable errors:} $\langle1\rangle8$.
+\emph{Lifts, for all $I$ compactly inside $K$ and $a\in A(I)$.} Norm bound and adjoints for all $k$: $\langle1\rangle9$(a). Support: for all $k\ge k_0$ by $\langle1\rangle9$(b), with the run $j_k,r_k$. Convergence: $\norm{\Lambda_k(a)T_k-T_ka}=0$ for all $k\ge k_0$ by $\langle1\rangle9$(c), so the limit is $0$.
+
+\qedstep{2}
+\pf The code of $\langle2\rangle1$ has depth $8$, width $4$ and $n_k=8\cdot2^k$ for all $k$.
+
+\step{1}{11} \textbf{net} holds.
+\pf Let $A$, $R$, $U$ be as in \textbf{net}. $H$ is separable, $R$ is a rotation group of $A$ \dref{circle-net-rotations}, and $A$ is strongly additive, Haag dual \dref{circle-net-haag-dual}, inner continuous \dref{circle-net-inner-continuous}, locally rigid on the line \dref{circle-net-local-rigidity}, has spatial arc representations
+\dref{circle-net-spatial-arc-representations}, is spatially split \dref{circle-net-spatial-split} and has tensor commutation at $\TurnArc{-1/128}{1/128}$ \dref{circle-net-tomita-at-middle}, \dref{turn-arc}. $U$ are local implementers \dref{circle-net-local-implementers} of the circle diffeomorphisms \dref{circle-diffeo-group} and projectively continuous
+\dref{circle-net-projective-continuity}. These are the hypotheses of \mref{moving-vacuum-data-exists.exists}, which gives data of a moving vacuum for $A$ and $R$. Since $A$ is also irreducible \dref{circle-net-irreducible}, $\langle1\rangle10$ applies.
+
+\qedstep{1}
+\pf $\langle1\rangle10$ and $\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+This proof is conditional on (C1) and (C2) until their modules exist. The order of the choices has no circle: data, then all $\ell_k$, then all $g_k$, then spaces, codes and circuits. Irreducibility enters only through $\langle1\rangle2$, and separability of $H$ in \textbf{of\_data} only through the countability of $J$. The values $m=q=18$ of
+\mref{moving-vacuum-data-exists.exists} are not used. The lifts are exact from $k_0$ on, and $k_0$ depends on $I$ and $K$ only, not on $a$; the lift of $\one$ need not be $\one$, and \dref{cyclic-vector-code} does not ask for it.
+\end{remark}

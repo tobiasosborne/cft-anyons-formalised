@@ -12,10 +12,17 @@ import CftAnyons.Defs.BottomEnergy
 import CftAnyons.Defs.BinCircuit
 import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
+import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.InterleavedLabels
+import CftAnyons.Defs.LabelCreation
+import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.RunOperator
 import CftAnyons.Defs.SpinArc
 import CftAnyons.Defs.SpinGate
+import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.FamilyBlock
 import CftAnyons.ForMathlib.HilbertBasisEmbedding
+import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
 import CftAnyons.Defs.CellArc
@@ -33,6 +40,8 @@ import CftAnyons.Defs.ClockPathChart
 import CftAnyons.Defs.ClockSelector
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
+import CftAnyons.Defs.CutLaw
+import CftAnyons.Defs.CutMoves
 import CftAnyons.Defs.CyclicArc
 import CftAnyons.Defs.Cylinder
 import CftAnyons.Defs.CylinderNet
@@ -97,6 +106,7 @@ import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MinimalProjection
 import CftAnyons.Defs.MobiusAction
 import CftAnyons.Defs.MomentumProjection
+import CftAnyons.Defs.MovingVacuum
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NetDynamics
@@ -145,6 +155,7 @@ import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.StripUnitaryExponential
 import CftAnyons.Defs.SymmetricTransition
 import CftAnyons.Defs.TensorPairPlace
+import CftAnyons.Defs.TensorPlaceAll
 import CftAnyons.Defs.TensorPower
 import CftAnyons.Defs.TensorSlots
 import CftAnyons.Defs.ThermalDefect
@@ -169,8 +180,11 @@ import CftAnyons.Defs.VacuumIntertwiner
 import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.Virasoro
 import CftAnyons.Defs.VonNeumannTensor
+import CftAnyons.Defs.WindowOperator
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
+import CftAnyons.ForMathlib.AddCircleGridProduct
+import CftAnyons.ForMathlib.AddCircleTentSum
 import CftAnyons.ForMathlib.AlgHomNormBound
 import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
@@ -581,11 +595,13 @@ import CftAnyons.Results.Nets.FiniteCodeComparison
 import CftAnyons.Results.Nets.FiniteSpinTowerExists
 import CftAnyons.Results.Nets.FullOutputLifts
 import CftAnyons.Results.Nets.HalfLineReflection
+import CftAnyons.Results.Nets.HeatSeparability
 import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MobiusLift
 import CftAnyons.Results.Nets.NormalExtension
+import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
@@ -601,6 +617,7 @@ import CftAnyons.Results.Nets.CylinderGeneration
 import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
+import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorSlotExtension
 import CftAnyons.Results.Nets.TransitionGateRules

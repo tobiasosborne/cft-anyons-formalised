@@ -22,8 +22,12 @@ export GIT_INDEX_FILE="$tmp/index"
 git read-tree HEAD
 git add -A -- "$@"
 mkdir "$tmp/tree"; git checkout-index -a --prefix="$tmp/tree/"
-( cd "$tmp/tree" && python3 -B scripts/db.py build && python3 -B scripts/db.py check \
-  && python3 -B -m unittest discover -q -s tests )
+# The check and the tests only read the built tree, so they run side by side. Both must pass.
+( cd "$tmp/tree" && python3 -B scripts/db.py build
+  python3 -B -m unittest discover -q -s tests & tests=$!
+  ok=0; python3 -B scripts/db.py check || ok=1
+  wait "$tests" || ok=1
+  exit "$ok" )
 git --work-tree="$tmp/tree" add -- $derived
 tree=$(git write-tree); old=$(git rev-parse HEAD)
 [ "$tree" != "$(git rev-parse 'HEAD^{tree}')" ] || { echo "land.sh: nothing to commit"; exit 0; }
