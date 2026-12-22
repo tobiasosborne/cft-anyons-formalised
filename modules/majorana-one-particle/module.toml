@@ -2,17 +2,19 @@ id = "majorana-one-particle"
 title = "The localised one-particle vectors of the real fermion are standard subspaces with duality"
 kind = "theorem"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "aeec534868ddabc43bb10cf8147002f83bcdd4554ac687c2b1127bb4a575127f"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaOneParticle"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "GPT-6.2 Sol (high)"
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M7. The paper argument was read independently in modules/chiral-example/review-1.md, §2.
 Use. compl and arc_compl are locality and duality of the one-particle data, standard is the one-particle Reeh–Schlieder property for one arc, for two arcs and for their complements. union and mono give
 the space of an arc that is cut at a point, and of two arcs, since finite sets do not matter. exhaust is inner continuity.
-The branch of this module writes the definitions majorana-vector and majorana-space in lean/CftAnyons/Defs/MajoranaSpace.lean.'''
+The branch of this module writes the definitions majorana-vector and majorana-space in lean/CftAnyons/Defs/MajoranaSpace.lean.
+Review 1, minor 1: the almost everywhere convergence of a subsequence and dominated convergence are taken from Mathlib in Lean and are not entries of the truths.'''
 
 [[input]]
 kind = "definition"
@@ -93,7 +95,7 @@ name = "compl"
 type = '''{S : Set (OnePoint ℝ)}
     (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
     (majoranaSpace S)ᗮ = majoranaSpace Sᶜ'''
-statement = '''Let $S$ be a set of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is measurable \dref{circle-turn-point}. Then $\rperp{\MajSp{S}}$ \dref{real-orthocomplement} is the space $\MajSp{S'}$ \dref{majorana-space} of the complement $S'$ of $S$.'''
+statement = '''Let $S$ be a set of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is a Borel set \dref{circle-turn-point}. Then $\rperp{\MajSp{S}}$ \dref{real-orthocomplement} is the space $\MajSp{S'}$ \dref{majorana-space} of the complement $S'$ of $S$.'''
 lean = "CftAnyons.majoranaSpace_orthogonal"
 
 [[output]]
@@ -108,7 +110,7 @@ name = "union"
 type = '''{S T : Set (OnePoint ℝ)}
     (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
     majoranaSpace (S ∪ T) = majoranaSpace S ⊔ majoranaSpace T'''
-statement = '''Let $S$ and $T$ be sets of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is measurable. Then $\MajSp{S\cup T}$ is the smallest closed real subspace that contains $\MajSp{S}$ and $\MajSp{T}$.'''
+statement = '''Let $S$ and $T$ be sets of points of the circle such that $\{t\in\RR/\ZZ : \TurnPt{t}\in S\}$ is a Borel set. Then $\MajSp{S\cup T}$ is the smallest closed real subspace that contains $\MajSp{S}$ and $\MajSp{T}$.'''
 lean = "CftAnyons.majoranaSpace_union"
 
 [[output]]
