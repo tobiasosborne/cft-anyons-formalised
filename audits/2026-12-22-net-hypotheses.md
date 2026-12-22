@@ -137,6 +137,8 @@ No condition `D ≥ |P|` is used, so the full case is covered. The trace enters 
 
 ## 7. Recommendation, ranked
 
+**Ruling of the advisor, 2026-12-22, evening.** 1 and 2 became modules: `pasted-criterion` and `rigidity-from-charge-cancellation`. 3 and 5 are possible later modules and are not started: 3 gives only examples with μ = 1, and 5 needs the local implementers of all diffeomorphisms and changes little. For `split` the route is now `spatial-split-from-split-property`: the star is to assume the split property as the literature defines it.
+
 All statements elaborate in `scratch/net-hypotheses/Statements.lean`; 1 is proved in `PastedCriterion.lean` and `VacuumWithoutSpatial.lean`, 2 in `ChargeCancellation.lean`.
 
 **1. `pasted-criterion`.** Removes the field `spatial`. The ultralocal net then satisfies all fields, so the star has a non-trivial example (on paper).

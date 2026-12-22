@@ -1,0 +1,39 @@
+id = "rotation-heat"
+title = "Every rotation covariant net on a separable space has a heat"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.RotationHeat"
+prover = ""
+reviewer = ""
+notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
+read independently (audits/2026-12-22-ultralocal-net.md). So the existence of a heat alone restricts no rotation covariant net on a separable space. The heat constructed here has nothing to do
+with a Hamiltonian of the net.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] [TopologicalSpace.SeparableSpace H] {A : CircleNet H}
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) :
+    ∃ X : H →L[ℂ] H, NetDynamics A.vacuum R X'''
+statement = '''Let $A$ be a net on the circle on a separable Hilbert space $H$ and $R$ a rotation group of $A$ \dref{circle-net-rotations}. There is a heat $X\in\BH{H}$ for the vacuum of $A$ and $R$ \dref{net-dynamics}.'''
+lean = "CftAnyons.exists_netDynamics"
