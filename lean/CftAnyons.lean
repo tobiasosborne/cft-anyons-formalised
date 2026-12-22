@@ -661,6 +661,7 @@ import CftAnyons.Results.Nets.TransitionGateRules
 import CftAnyons.Results.Nets.TwoCopyFamily
 import CftAnyons.Results.Nets.TwoCopyBase
 import CftAnyons.Results.Nets.TwoCopyTransition
+import CftAnyons.Results.Nets.TypeOneRigidity
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Nets.WordFibres
