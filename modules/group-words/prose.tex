@@ -1,0 +1,70 @@
+Write $gf$ for first $f$, then $g$. Let $A_m=Y^{\otimes m}$ (\dref{tensor-power}), let $\alpha$ be
+the associator, $\lambda$ the left unitor and $\delta=\lambda_{\funit}^{-1}$. Let $r_{m,n}$ be the
+regrouping of \dref{tensor-power-iso} and $g_{t,n}$ that of \dref{block-power-iso}. For a list $h$
+of $n$ maps $\funit\to A_t$ let $\langle h\rangle\colon\funit\to A_{nt}$ be its regrouped word,
+$g_{t,n}$ after the word of \dref{unit-word}, and let $h'$ be the list without its first map.
+Powers with equal exponents are identified. This is harmless, because the identification commutes with
+every regrouping.
+
+\paragraph{Letters.}
+The word of the maps $b_{w_0},\dots,b_{w_{M-1}}$ and the word $w$ of the family $b$ satisfy the same
+recursion with the same start. So they agree, which is \textbf{letters}.
+
+\paragraph{The recursion.}
+The recursions of the word and of $g_{t,n}$ combine to
+\[
+  \langle\,\rangle=\one_{\funit},\qquad
+  \langle h\rangle=r_{t,nt}(h_0\otimes\langle h'\rangle)\delta
+\]
+for a list of $n+1$ maps, since
+$(\one\otimes g_{t,n})(h_0\otimes e)=h_0\otimes g_{t,n}e$ for the word $e$ of $h'$.
+
+\paragraph{Concatenation.}
+The regroupings are associative, $r_{i+j,l}(r_{i,j}\otimes\one)=r_{i,j+l}(\one\otimes r_{j,l})\alpha$.
+This follows by induction on $i$ from $r_{0,n}=\lambda$ and
+$r_{i+1,n}=(\one_Y\otimes r_{i,n})\alpha$, with the pentagon in the step. Also
+$\alpha(\delta\otimes\one)\delta=(\one\otimes\delta)\delta$ by the triangle identity and
+$\lambda_{\funit}=\rho_{\funit}$. We claim
+\[
+  r_{kt,nt}(\langle u\rangle\otimes\langle r\rangle)\delta=\langle ur\rangle
+\]
+and induct on the number $k$ of maps in $u$. For $k=0$ the left side is
+$\lambda(\one\otimes\langle r\rangle)\delta=\langle r\rangle$. In the step we insert the recursion for
+$\langle u\rangle$, move the brackets with the two identities above and find
+$r_{t,kt+nt}\bigl(u_0\otimes r_{kt,nt}(\langle u'\rangle\otimes\langle r\rangle)\delta\bigr)\delta$. By
+induction this is $r_{t,kt+nt}(u_0\otimes\langle u'r\rangle)\delta=\langle ur\rangle$. This is
+\textbf{append}.
+
+\paragraph{Regrouping in two steps.}
+Let $H_p$ be the regrouped word of $h_{p,0},\dots,h_{p,a-1}$. We show by induction on $n$ that
+$\langle H_0,\dots,H_{n-1}\rangle$ is the regrouped word of all $h_{p,x}$ in lexicographic order. For
+$n=0$ both are $\one_{\funit}$. The lexicographic list for $n+1$ is the list $h_{0,0},\dots,h_{0,a-1}$
+followed by the lexicographic list $e$ of the remaining $na$ maps, also for $a=0$, when all lists are
+empty. By the recursion and the induction hypothesis
+$\langle H_0,\dots,H_n\rangle=r_{as,nas}(H_0\otimes\langle e\rangle)\delta$, and by \textbf{append} this
+is the regrouped word of the whole list. This is \textbf{regroup}.
+
+\paragraph{Insertion.}
+Let $u$ and $w$ be slot words with $c$ and $c'$ letters, $t$ and $t'$ of them coarse. The insertion
+of a concatenation is the product of the insertions,
+\[
+  \dins{uw}\,r_{t,t'}=r_{c,c'}(\dins{u}\otimes\dins{w}).
+\]
+We induct on $u$ with the recursion of \dref{detail-insertion-raw}. For the empty word this is naturality of
+$\lambda$. If $u$ starts with a coarse letter, both sides are $\one_Y$ tensored with the equation for the
+shorter word, after $\alpha$. If $u=\texttt{d}u_1$ starts with a detail letter, then
+$\dins{u}=(i\otimes\dins{u_1})\lambda^{-1}$ has the same source as $\dins{u_1}$, and by naturality of
+$\lambda$ and the equation for $u_1$ the left side is
+$(\one_Y\otimes r_{c-1,c'})\bigl(i\otimes(\dins{u_1}\otimes\dins{w})\bigr)\lambda^{-1}_{A_t\otimes A_{t'}}$.
+Since $\lambda^{-1}_{A_t\otimes A_{t'}}=\alpha(\lambda^{-1}_{A_t}\otimes\one)$, this is the right side.
+
+Now let $u^n$ be the $n$-fold repetition. It has $nc$ letters, $nt$ of them coarse. Then
+$\dins{u^n}\langle h\rangle=\langle\dins{u}h_0,\dots,\dins{u}h_{n-1}\rangle$ by induction on $n$. For $n=0$
+both sides are $\one_{\funit}$. For $n+1$ the recursion, the product formula for $u^{n+1}=u\,u^n$ and the
+induction hypothesis give
+\[
+  \dins{u^{n+1}}\,r_{t,nt}(h_0\otimes\langle h'\rangle)\delta
+  =r_{c,nc}\bigl(\dins{u}h_0\otimes\dins{u^n}\langle h'\rangle\bigr)\delta
+  =\langle\dins{u}h_0,\dots,\dins{u}h_n\rangle .
+\]
+With the transports of \dref{detail-insertion} this is \textbf{insertion}. Nothing is assumed about $i$.
