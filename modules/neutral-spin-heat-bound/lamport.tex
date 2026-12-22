@@ -1,0 +1,57 @@
+\modulehead{neutral-spin-heat-bound}{The heat trace of a finite spin tower is bounded uniformly in the stage}
+\begin{statement}
+\textbf{spin\_trace.} Let $(n_k,d_k,T_k,K_k,\dots)$ be a finite spin tower over a net for the heat $X$
+(\dref{finite-spin-tower}), and let $t>0$ be such that $X^t$ has finite extended trace norm. There is a real $M$
+with $\Tr\ee^{-tK_k}\le M$ for every $k$.
+\end{statement}
+\begin{proof}
+Let $H$ be the Hilbert space of the net, let $E_k$ be the spin space of stage $k$, and let $P_k$ and $c_k$ be
+the projections and the real numbers of \dref{finite-spin-tower}. Fix $t>0$ with $\xtnorm{X^t}<\infty$, and let
+$B\ge0$ be the real number $\xtnorm{X^t}$. The inequality of the statement is proved for the real part of the trace,
+and step $\langle1\rangle7$ records that the trace is real.
+
+\step{1}{1} For every $k$, $\norm{T_k}\le1$ and $\norm{\adj{T_k}}\le1$.
+\pf Let $\xi\in H$. By \dref{finite-spin-tower}, $\adj{T_k}T_k=P_k$ with $P_k=\adj{P_k}=P_k^2$ (\dref{projection}), so
+$\norm{T_k\xi}^2=\ip{\xi}{P_k\xi}=\norm{P_k\xi}^2$. By Cauchy--Schwarz
+$\norm{P_k\xi}^2=\ip{\xi}{P_k\xi}\le\norm{\xi}\norm{P_k\xi}$, so $\norm{P_k\xi}\le\norm{\xi}$ (trivially if
+$P_k\xi=0$). Hence $\norm{T_k\xi}\le\norm{\xi}$. The adjoint has the same norm.
+
+\step{1}{2} For every $k$, $\RePart\Tr(T_kX^t\adj{T_k})\le B$.
+\pf Let $Z=T_kX^t\adj{T_k}$, an operator on $E_k$. By \mref{extended-trace-norm.ideal} and step
+$\langle1\rangle1$, $\xtnorm{Z}\le\norm{T_k}\,\xtnorm{X^t}\,\norm{\adj{T_k}}\le B$ (\dref{extended-trace-norm}). The space
+$E_k$ is finite-dimensional (\dref{spin-word-space}), so $\tnorm{Z}=\xtnorm{Z}\le B$ by
+\mref{extended-trace-norm.finite_dim}. By \mref{trace-norm.dual} with $Y=\one$, where $\norm{\one}\le1$,
+$\RePart\Tr Z\le\abs{\Tr Z}\le\tnorm{Z}$.
+
+\step{1}{3} For every $k$, $\Tr(T_k\adj{T_k})$ is a real number and $\Tr(T_k\adj{T_k})\ge0$.
+\pf The operator $T_k\adj{T_k}$ is self-adjoint and $\ip{x}{T_k\adj{T_k}x}=\norm{\adj{T_k}x}^2\ge0$ for
+$x\in E_k$, so $T_k\adj{T_k}\ge0$ (\dref{loewner-order}). By \mref{trace-norm.pos},
+$\Tr(T_k\adj{T_k})=\tnorm{T_k\adj{T_k}}$, which is a nonnegative real number (\dref{trace-norm}).
+
+\step{1}{4} For every $k$, $\RePart\Tr\big(\ee^{-tc_k}(\one-T_k\adj{T_k})\big)\le d_k^{n_k}\ee^{-tc_k}$.
+\pf $\Tr\one$ is the dimension of $E_k$, which is the number $d_k^{n_k}$ of words
+$\Zmod{n_k}\to\upto{d_k}$ (\dref{spin-word-space}). The trace is linear and $\ee^{-tc_k}$ is a positive real number, so
+by step $\langle1\rangle3$ the left side is
+$\ee^{-tc_k}\big(d_k^{n_k}-\Tr(T_k\adj{T_k})\big)\le\ee^{-tc_k}d_k^{n_k}$.
+
+\step{1}{5} There is a real $C$ with $d_k^{n_k}\ee^{-tc_k}\le C$ for every $k$.
+\pf Since $t>0$, $d_k^{n_k}\ee^{-tc_k}\to0$ as $k\to\infty$ (\dref{finite-spin-tower}). So there is $k_0$ with
+$d_k^{n_k}\ee^{-tc_k}\le1$ for $k\ge k_0$. Let $C=1+\sum_{k<k_0}d_k^{n_k}\ee^{-tc_k}$. All terms are nonnegative, so $C$
+bounds the sequence for $k<k_0$ and for $k\ge k_0$.
+
+\step{1}{6} For every $k$, $\RePart\Tr\ee^{-tK_k}\le B+C$, with $C$ from step $\langle1\rangle5$.
+\pf By \dref{finite-spin-tower}, as $t\ge0$, $\ee^{-tK_k}=T_kX^t\adj{T_k}+\ee^{-tc_k}(\one-T_k\adj{T_k})$. Take the
+real part of the trace, which is additive, and add the bounds of steps $\langle1\rangle2$, $\langle1\rangle4$ and
+$\langle1\rangle5$.
+
+\step{1}{7} For every $k$, $\Tr\ee^{-tK_k}$ is real.
+\pf $K_k\ge0$ is self-adjoint (\dref{finite-spin-tower}, \dref{loewner-order}) and $t$ is real, so $\ee^{-tK_k}$ is
+self-adjoint. The trace of a self-adjoint operator on a finite-dimensional space is real, since
+$\Tr\adj{Z}=\conj{\Tr Z}$.
+
+\qedstep{1} \pf Let $M=B+C$, which does not depend on $k$. By steps $\langle1\rangle6$ and $\langle1\rangle7$,
+$\Tr\ee^{-tK_k}=\RePart\Tr\ee^{-tK_k}\le M$ for every $k$.
+\end{proof}
+\begin{remark}
+The bound $M$ depends on $t$. Nothing is claimed about its size or about uniformity in $t$.
+\end{remark}
