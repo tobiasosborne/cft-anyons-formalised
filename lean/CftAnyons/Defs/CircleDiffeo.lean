@@ -14,6 +14,7 @@ The circle is `OnePoint ℝ`, and smoothness is smoothness in turns, along `circ
 
 @[expose] public section
 
+open Set
 open scoped ContDiff
 
 namespace CftAnyons
@@ -65,5 +66,42 @@ theorem mem_circleDiffeoGroup_of_lift {g : OnePoint ℝ ≃ₜ OnePoint ℝ} (f 
 @[simp]
 theorem circleDiffeoGroup_one_apply (p : OnePoint ℝ) : (1 : circleDiffeoGroup).val p = p :=
   rfl
+
+/-! ### Examples -/
+
+/-- A rotation by `s` turns is a diffeomorphism. -/
+example (s : ℝ) :
+    netCayley.trans ((Homeomorph.mulLeft (Circle.exp (2 * Real.pi * s))).trans netCayley.symm)
+      ∈ circleDiffeoGroup := by
+  refine mem_circleDiffeoGroup_of_lift (Homeomorph.addRight s) (fun a b h ↦ by simpa using h)
+    (contDiff_id.add contDiff_const) (contDiff_id.add contDiff_const) (fun t ↦ ?_) (fun t ↦ ?_)
+  · change t + 1 + s = t + s + 1
+    ring
+  · apply netCayley.injective
+    simp only [Homeomorph.trans_apply, circleTurnPoint, Homeomorph.apply_symm_apply,
+      Homeomorph.coe_mulLeft]
+    change _ = Circle.exp (2 * Real.pi * (t + s))
+    rw [mul_add, Circle.exp_add, mul_comm]
+
+/-- The inversion of the circle reverses the orientation, so it is not in the group. -/
+example : netCayley.trans ((Homeomorph.inv Circle).trans netCayley.symm) ∉ circleDiffeoGroup := by
+  rintro ⟨f, _, hs, _, hp, hl⟩
+  have he (t : ℝ) : Circle.exp (2 * Real.pi * (f t + t)) = 1 := by
+    have h : (Circle.exp (2 * Real.pi * t))⁻¹ = Circle.exp (2 * Real.pi * f t) := by
+      simpa [circleTurnPoint] using congrArg netCayley (hl t)
+    rw [mul_add, Circle.exp_add, ← h, inv_mul_cancel]
+  -- `f t + t` gains `2` along a turn, so it passes a point where the exponential is `-1`
+  have hf : f 1 = f 0 + 1 := by simpa using hp 0
+  obtain ⟨t, _, ht⟩ : f 0 + 1 / 2 ∈ (fun t : ℝ ↦ f t + t) '' Icc 0 1 := by
+    apply intermediate_value_Icc (by norm_num) (hs.continuous.add continuous_id).continuousOn
+    change f 0 + 1 / 2 ∈ Icc (f 0 + 0) (f 1 + 1)
+    rw [hf]
+    constructor <;> linarith
+  have h₀ : Circle.exp (2 * Real.pi * f 0) = 1 := by simpa using he 0
+  have hbad := he t
+  change f t + t = f 0 + 1 / 2 at ht
+  rw [ht, mul_add, Circle.exp_add, h₀, one_mul,
+    show 2 * Real.pi * (1 / 2) = Real.pi by ring] at hbad
+  exact Circle.exp_pi_ne_one hbad
 
 end CftAnyons

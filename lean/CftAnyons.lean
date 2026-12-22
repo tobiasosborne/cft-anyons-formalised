@@ -70,6 +70,7 @@ import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LiftedMobius
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
+import CftAnyons.Defs.LocalImplementers
 import CftAnyons.Defs.LocalMobiusNet
 import CftAnyons.Defs.LocalModeSystem
 import CftAnyons.Defs.LocalRigidity
@@ -124,6 +125,7 @@ import CftAnyons.Defs.TraceFormCore
 import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
+import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Defs.UnitaryCentre
 import CftAnyons.Defs.UnitaryFusion.GradedHilb
 import CftAnyons.Defs.UnitaryFusion.Tests
@@ -131,6 +133,7 @@ import CftAnyons.Defs.UnitaryFusion.Trace
 import CftAnyons.Defs.UnitSite
 import CftAnyons.Defs.UnitWord
 import CftAnyons.Defs.Virasoro
+import CftAnyons.Defs.VonNeumannTensor
 import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.ForMathlib.BoundedListBlocks
@@ -494,6 +497,7 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.StrongGateApproximation
+import CftAnyons.Results.Nets.TwoCopyTransition
 import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Reconstruction.DefectIdentities
