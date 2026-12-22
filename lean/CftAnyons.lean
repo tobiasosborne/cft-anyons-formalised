@@ -44,6 +44,7 @@ import CftAnyons.Defs.ClockSelector
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
 import CftAnyons.Defs.CompletelyRationalNet
+import CftAnyons.Defs.CovariantSector
 import CftAnyons.Defs.CutCode
 import CftAnyons.Defs.CutLaw
 import CftAnyons.Defs.CutMoves
@@ -145,6 +146,8 @@ import CftAnyons.Defs.RingHamiltonian
 import CftAnyons.Defs.RingRotation
 import CftAnyons.Defs.RingSpace
 import CftAnyons.Defs.Sea
+import CftAnyons.Defs.SectorSpins
+import CftAnyons.Defs.SectorVectorCode
 import CftAnyons.Defs.SemisimpleCategory
 import CftAnyons.Defs.ShortArc
 import CftAnyons.Defs.SiteCode
@@ -179,6 +182,7 @@ import CftAnyons.Defs.TraceNorm
 import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
+import CftAnyons.Defs.TwistMatching
 import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Defs.TwoIntervalIndex
 import CftAnyons.Defs.TypeIFactor
