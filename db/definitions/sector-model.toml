@@ -8,7 +8,7 @@ term = "probe of a list of punctures"
 statement = '''Let $(\zeta_s)_{s\in I}$ be punctures (\dref{standard-puncture}). A probe for them is an object $c$ with a standard solution (\dref{standard-solution}) with dual $c'$ and a dimension-weighted probe $\kappa\in\End c$ (\dref{dimension-weighted-probe}) such that for every $s$ the two probe cups of $\zeta_s$ (\dref{probe-cup-after}, \dref{probe-cup-before}) are isometries.'''
 notes = '''The object that goes round the ring. One probe serves all sectors and all stages. That the cups are isometries is an output of centre-averaging. A dimension-weighted probe is never zero, also for an empty list. File Defs/SectorModel. Reader GPT-6.2 Sol: modules/sector-definitions/review-4.md, ACCEPT; approved by the advisor on 2026-12-22.'''
 lean = "CategoryTheory.Center.SectorProbe"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-puncture", "standard-solution", "dimension-weighted-probe", "probe-cup-after", "probe-cup-before"]
 lean_form = '''structure SectorProbe {ι : Type*} (ζ : ι → Puncture C) where
   /-- The object that goes round the ring, and its dual. -/
@@ -28,7 +28,7 @@ term = "trials of a probe"
 statement = '''The trial objects (\dref{probe-trials}) of a probe (\dref{sector-probe}) for the punctures $\zeta_s$: the mark of $s$ is the underlying object of $\zeta_s$.'''
 notes = '''File Defs/SectorModel.'''
 lean = "CategoryTheory.Center.SectorProbe.trials"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-probe", "probe-trials"]
 lean_form = '''def SectorProbe.trials {ι : Type*} {ζ : ι → Puncture C} (P : SectorProbe ζ) : TrialObjects C ι :=
   letI := P.pairing
@@ -40,7 +40,7 @@ term = "idle letters among the letters of the clock"
 statement = '''Let $v$ be letters in an object $X$ with the objects of the trials of a probe (\dref{sector-probe-trials}, \dref{letter-object}), indexed by the letters of the clock with data in $\upto d$ (\dref{sector-letter}). The idle block letters (as in \dref{charged-group-letters}) are $e_o=v_{(R,o)}$ and $e_{o,s}=v_{(B^0_s,o)}$, for $o\in\{\varnothing,0,\dots,d-1\}$ and $s\in I$: an empty block or a block with the waiting mark of $s$, with the datum $o$.'''
 notes = '''They connect the letters of the ring Hamiltonian with the site code of a charged mark. File Defs/SectorModel.'''
 lean = "CategoryTheory.Center.idleLetters"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-probe-trials", "letter-object", "sector-letter", "charged-group-letters"]
 lean_form = '''def idleLetters {ι : Type*} {ζ : ι → Puncture C} (P : SectorProbe ζ) {n R d : ℕ} {X : C}
     (v : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ X) :
@@ -54,7 +54,7 @@ term = "schedule with charged letters"
 statement = '''Given an object $Y$, a probe for punctures $(\zeta_s)_{s\in I}$ (\dref{sector-probe}) and sequences $n_k$ of groups, $d_k$ of letters and $c_k$ of energies, a schedule consists of numbers $R_k\ge2$ and $m_k>0$ and orthonormal copies (\dref{object-copies}) in $Y^{\otimes m_k}$ of the objects (\dref{letter-object}) of all letters of the clock on $n_k$ groups of $R_k$ blocks with $d_k$ spin letters (\dref{sector-letter}) and the trials of the probe (\dref{sector-probe-trials}), with $d_k^{n_k}\le n_kR_k$, $c_k<n_kR_k$, $R_k\mid R_{k+1}$, $m_kR_k<2m_{k+1}R_{k+1}$, and one constant $L>0$ with $m_k\le L(1+\log(n_kR_k))$ for all $k$.'''
 notes = '''The lattice-schedule with objects at the letters. No sector occurs, and no puncture except the list. File Defs/SectorModel. Reader GPT-6.2 Sol: modules/sector-definitions/review-4.md, ACCEPT; approved by the advisor on 2026-12-22.'''
 lean = "CategoryTheory.Center.SectorSchedule"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-probe", "sector-probe-trials", "object-copies", "letter-object", "sector-letter", "tensor-power", "lattice-schedule"]
 lean_form = '''structure SectorSchedule {ι : Type*} (Y : C) {ζ : ι → Puncture C} (P : SectorProbe ζ) (n d : ℕ → ℕ)
     (c : ℕ → ℝ) where
@@ -82,7 +82,7 @@ term = "number of sites of a stage with charged letters"
 statement = '''For a schedule with charged letters (\dref{sector-schedule}) the number $M_k=n_k(R_km_k)$ of sites of the ring at stage $k$.'''
 notes = '''As lattice-schedule-size. An abbreviation. File Defs/SectorModel.'''
 lean = "CategoryTheory.Center.SectorSchedule.size"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-schedule"]
 lean_form = '''abbrev size (W : SectorSchedule Y P n d c) (k : ℕ) : ℕ := n k * (W.R k * W.m k)'''
 
@@ -92,7 +92,7 @@ term = "site code of a schedule"
 statement = '''For a schedule with charged letters (\dref{sector-schedule}) and spins $t_s\in\RR$, the site code (\dref{charged-site-code}) of the idle letters (\dref{idle-letters}) of the stage $k$ at the puncture $\zeta_s$, from the spin words of $n_k$ letters to the ring space of $M_k$ sites (\dref{sector-schedule-size}) at $\zeta_s$.'''
 notes = '''An abbreviation. File Defs/SectorModel.'''
 lean = "CategoryTheory.Center.SectorSchedule.code"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-schedule", "sector-schedule-size", "charged-site-code", "idle-letters"]
 lean_form = '''abbrev code (W : SectorSchedule Y P n d c) (spin : ι → ℝ) (k : ℕ) [NeZero (n k)] (s : ι) :
     SpinWords (n k) (d k) →L[ℂ] RingSpace (ζ s).obj.obj (ζ s).dual Y (W.size k) :=
@@ -114,7 +114,7 @@ such that
 (9) at every puncture the $R_km_k$-th power of the ring rotation (\dref{ring-rotation}) commutes with the block of $h_k$.'''
 notes = '''D10 of briefs/l68.md. Everything on the lattice without an index s is common to all sectors: α, G, D, the arcs, h, the letters and the circuits. The rings of different s are not summed here. Two entries at one nonzero puncture are excluded by twist-matching, a hypothesis of the theorem. That D is the insertion of the vacancy and G a product of local gates is how the model is built (sector-stage-tower), and not part of the definition. The case of the vacuum alone is lattice-vacuum-model, up to the letters of the marks. File Defs/SectorModel. Reader GPT-6.2 Sol: modules/sector-definitions/review-4.md, ACCEPT; approved by the advisor on 2026-12-22.'''
 lean = "CategoryTheory.Center.SectorModel"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-solution", "finite-spin-tower", "sector-spins", "sector-schedule", "sector-schedule-code", "sector-schedule-size", "sector-probe", "stage-puncture-projection", "stage-tower", "stage-algebra", "local-observable-tower", "lattice-arc", "ring-postcomposition", "bin-circuit-operator", "sector-site-hamiltonian", "mark-phase", "stage-arc-subalgebra", "ring-rotation", "ring-operator"]
 lean_form = '''structure SectorModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C}
     (P : SectorProbe ζ) {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
@@ -175,7 +175,7 @@ term = "observable tower of a sector in a model"
 statement = '''For a lattice model (\dref{sector-model}) and $s\in I$ the observable tower (\dref{observable-tower}) of the $\StAlg{M_k}$ with $\alpha_k$ and the stage projections at $\zeta_s$, over the stage tower of $s$. Only the representation depends on $s$.'''
 notes = '''File Defs/SectorModel.'''
 lean = "CategoryTheory.Center.SectorModel.obs"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-model", "observable-tower"]
 lean_form = '''abbrev SectorModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C}
     {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
@@ -192,24 +192,20 @@ lean_form = '''abbrev SectorModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard
 [[definition]]
 id = "diagonal-operators"
 term = "diagonal operators on a finite Hilbert sum"
-statement = '''Let $(G_s)_{s\in I}$ be a finite family of complex Hilbert spaces. The unital star homomorphism from the families $(T_s)_{s\in I}$, $T_s\in\BH{G_s}$, with the componentwise operations, to $\BH{\bigoplus_sG_s}$ that sends $(T_s)$ to the operator $(\xi_s)\mapsto(T_s\xi_s)$.'''
-notes = '''D7 of briefs/l68.md. The sum is PiLp 2. File Defs/DiagonalOperator.'''
+statement = '''Let $(G_s)_{s\in I}$ be a finite family of complex Hilbert spaces. The unital star homomorphism from the families $(T_s)_{s\in I}$, $T_s\in\BH{G_s}$, with the componentwise operations, to $\BH{\bigoplus_sG_s}$ that sends $(T_s)$ to its block-diagonal operator (\dref{block-diagonal}) $(\xi_s)\mapsto(T_s\xi_s)$.'''
+notes = '''D7 of briefs/l68.md. The operator of a family is that of block-diagonal; here it is a star homomorphism on the families, which sum-representation needs. File Defs/DiagonalOperator.'''
 lean = "CftAnyons.diagonalOp"
-lean_status = "todo"
-uses = ["bounded-operators"]
+lean_status = "project"
+uses = ["block-diagonal", "bounded-operators"]
 lean_form = '''def diagonalOp {ι : Type*} [Fintype ι] {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
     [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)] : (∀ s, G s →L[ℂ] G s) →⋆ₐ[ℂ] (PiLp 2 G →L[ℂ] PiLp 2 G) where
-  toFun T := (PiLp.continuousLinearEquiv 2 ℂ G).symm.toContinuousLinearMap ∘L
-    ContinuousLinearMap.piMap T ∘L (PiLp.continuousLinearEquiv 2 ℂ G).toContinuousLinearMap
+  toFun := blockDiag
   map_one' := by ext; rfl
   map_mul' S T := by ext; rfl
   map_zero' := by ext; rfl
   map_add' S T := by ext; rfl
   commutes' c := by ext; rfl
-  map_star' T := by
-    refine (ContinuousLinearMap.eq_adjoint_iff _ _).2 fun x y ↦ ?_
-    simp only [PiLp.inner_apply]
-    exact Finset.sum_congr rfl fun s _ ↦ ContinuousLinearMap.adjoint_inner_left (T s) _ _'''
+  map_star' T := (blockDiag_adjoint T).symm'''
 
 [[definition]]
 id = "sum-representation"
@@ -217,7 +213,7 @@ term = "direct sum of representations"
 statement = '''For unital star homomorphisms $\sigma_s\colon\mathfrak A\to\BH{G_s}$, $s\in I$, $I$ finite, the unital star homomorphism $\mathfrak A\to\BH{\bigoplus_sG_s}$ that sends $a$ to the diagonal operator (\dref{diagonal-operators}) of $(\sigma_s(a))_s$.'''
 notes = '''D7 of briefs/l68.md. One element of the algebra acts in all sectors at once. File Defs/DiagonalOperator.'''
 lean = "CftAnyons.sumRep"
-lean_status = "todo"
+lean_status = "project"
 uses = ["diagonal-operators"]
 lean_form = '''def sumRep {ι : Type*} [Fintype ι] {G : ι → Type*} [∀ s, NormedAddCommGroup (G s)]
     [∀ s, InnerProductSpace ℂ (G s)] [∀ s, CompleteSpace (G s)] {𝔄 : Type*} [Ring 𝔄] [StarRing 𝔄] [Algebra ℂ 𝔄] (σ : ∀ s, 𝔄 →⋆ₐ[ℂ] (G s →L[ℂ] G s)) :
@@ -236,7 +232,7 @@ term = "joint compression of an interval algebra"
 statement = '''Let a lattice model for $I\ne\emptyset$ (\dref{sector-model}), isometries $J_s\colon K_s\to G_s$ into Hilbert spaces and unital star homomorphisms $\sigma_{s,k}\colon\StAlg{M_k}\to\BH{G_s}$ be given. For a proper arc $J$ let $\mathcal M(J)$ be the eventual support algebra (\dref{eventual-support-algebra}) of the direct sums $\bigoplus_s\sigma_{s,k}$ (\dref{sum-representation}) on $\bigoplus_sG_s$. The joint compression at $J$ is the set of the families $(\adj{J_s}Z_sJ_s)_{s\in I}$ for $(Z_s)$ whose diagonal operator (\dref{diagonal-operators}) lies in $\mathcal M(J)$ and for which every $Z_s$ commutes with $J_s\adj{J_s}$.'''
 notes = '''The left side of L68 (5), with reducing elements only. Every element of M(J) is diagonal, since the generators are, so naming the blocks is no restriction. Lean has an s₀ whose local structure names the arcs; by the model the arcs do not depend on it. File Defs/SectorClauses. Reader GPT-6.2 Sol: modules/sector-definitions/review-4.md, ACCEPT; approved by the advisor on 2026-12-22.'''
 lean = "CategoryTheory.Center.SectorModel.jointCompression"
-lean_status = "todo"
+lean_status = "project"
 uses = ["sector-model", "eventual-support-algebra", "sum-representation", "diagonal-operators", "isometry", "proper-circle-arc"]
 lean_form = '''def SectorModel.jointCompression {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι → Puncture C}
     {P : SectorProbe ζ} {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
@@ -263,7 +259,7 @@ statement = '''Let $Y$ have a standard solution, $(\zeta_s)_{s\in I}$ a finite f
 (5) for every proper arc $J$ and $a\in A(J)$ the family $(\sigma^A_{s,J}(a))_s$ is in the joint compression at $J$ (\dref{joint-compression}), and if $J$ is shorter than $\ell$ turns (\dref{short-arc}), every element of the joint compression is of this form with one $a\in A(J)$ for all $s$.'''
 notes = '''D12 of briefs/l68.md. The limit spaces G_s and the J_s belong to the punctures separately; only the interval algebra is joint. (5) is about reducing elements only, and the model may depend on ℓ. That the list contains the vacuum at the unit, that the representations are covariant, that the punctures have the prescribed spins (twist-matching) and 0 < ℓ < 1 are hypotheses of the theorem. (2) is all that is said of punctures outside the list. Not contained: time averages with a time width, equality for all arcs in one model, fusion or braiding of the sectors. File Defs/SectorClauses. Reader GPT-6.2 Sol: modules/sector-definitions/review-4.md, ACCEPT; approved by the advisor on 2026-12-22.'''
 lean = "CategoryTheory.Center.HasSectorClauses"
-lean_status = "todo"
+lean_status = "project"
 uses = ["standard-solution", "standard-puncture", "circle-net", "finite-spin-tower", "sector-spins", "sector-probe", "sector-schedule", "sector-model", "sector-scaling-limit", "sector-model-observables", "stage-puncture-projection", "loewner-order", "strip-unitary", "stage-rotation", "joint-compression", "short-arc", "proper-circle-arc"]
 lean_form = '''def HasSectorClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (ζ : ι → Puncture C)
     (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H)
