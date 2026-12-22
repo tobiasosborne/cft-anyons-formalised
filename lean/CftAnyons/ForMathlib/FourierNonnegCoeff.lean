@@ -6,13 +6,15 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.ForMathlib.FourierRealForm
+import CftAnyons.ForMathlib.FourierHilbertBasisVolume
 
 /-!
 # Functions on the circle without negative frequencies
 
 If the Fourier coefficients of `(a + b z) f` at the negative integers vanish and `|b| < |a|`, then
 those of `f` vanish. So multiplication by the inverse of a polynomial `a + b z` without zeros in the
-closed unit disc preserves the functions without negative frequencies.
+closed unit disc preserves the functions without negative frequencies. A bounded operator preserves
+them if it does so for the characters.
 -/
 
 @[expose] public section
@@ -68,12 +70,28 @@ theorem fourierCoeff_eq_zero_of_add_mul_fourier_one_mul (hf : Integrable f haarA
   gcongr
   exact norm_fourierCoeff_le f _
 
-/-- On the circle of length one the characters are a Hilbert basis of the space of square integrable
-functions for the volume, and the Fourier coefficients are the coordinates. -/
-theorem AddCircle.exists_hilbertBasis_ae_eq_fourier :
-    ∃ b : HilbertBasis ℤ ℂ (Lp ℂ 2 (volume : Measure (AddCircle (1 : ℝ)))),
-      (∀ f n, b.repr f n = fourierCoeff f n) ∧ ∀ n, b n =ᵐ[volume] fourier n := by
-  rw [volume_eq_haarAddCircle_one]
-  exact ⟨fourierBasis, fourierBasis_repr, fun n ↦ by
-    rw [coe_fourierBasis]
-    exact coeFn_fourierLp 2 n⟩
+/-- On the circle of length one, functions that agree almost everywhere for the volume have the same
+Fourier coefficients. -/
+theorem AddCircle.fourierCoeff_congr_volume_ae {f g : AddCircle (1 : ℝ) → ℂ} (h : f =ᵐ[volume] g)
+    (n : ℤ) : fourierCoeff f n = fourierCoeff g n := by
+  rw [volume_eq_haarAddCircle_one] at h
+  exact congrFun (fourierCoeff_congr_ae h) n
+
+/-- A bounded operator that maps the characters of nonnegative frequency to functions whose Fourier
+coefficient at `k` vanishes does so for every function without negative frequencies. -/
+theorem AddCircle.fourierCoeff_clm_apply_eq_zero
+    (V : Lp ℂ 2 (volume : Measure (AddCircle (1 : ℝ))) →L[ℂ]
+      Lp ℂ 2 (volume : Measure (AddCircle (1 : ℝ)))) {k : ℤ}
+    (hV : ∀ (n : ℕ) (e : Lp ℂ 2 (volume : Measure (AddCircle (1 : ℝ)))),
+      e =ᵐ[volume] fourier (n : ℤ) → fourierCoeff (V e) k = 0)
+    {f : Lp ℂ 2 (volume : Measure (AddCircle (1 : ℝ)))} (hf : ∀ n < 0, fourierCoeff f n = 0) :
+    fourierCoeff (V f) k = 0 := by
+  obtain ⟨b, hb, hb'⟩ := exists_hilbertBasis_ae_eq_fourier
+  have hsum := ((b.hasSum_repr f).mapL V).mapL (innerSL ℂ (b k))
+  simp only [innerSL_apply_apply, ← b.repr_apply_apply, map_smul, smul_eq_mul, hb] at hsum
+  refine hsum.unique ?_
+  convert! hasSum_zero with n
+  obtain hn | hn := lt_or_ge n 0
+  · rw [hf n hn, zero_mul]
+  · lift n to ℕ using hn
+    rw [hV n _ (hb' n), mul_zero]

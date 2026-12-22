@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Complex.RealDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-! # Derivative bounds for the square root of a positive function -/
@@ -39,7 +41,7 @@ theorem exists_norm_deriv_sqrt_le {c : ℝ} (hc : 0 < c) (M : ℝ) :
   have h₂ (t : ℝ) : HasDerivAt (fun t ↦ deriv u t / (2 * √(u t)))
       ((deriv (deriv u) t - 2 * (deriv u t / (2 * √(u t))) ^ 2) / (2 * √(u t))) t := by
     have hne : √(u t) ≠ 0 := (hs.trans_le (hroot t)).ne'
-    convert ((hu'.differentiable (by simp) t).hasDerivAt).div ((h₁ t).const_mul 2)
+    convert ((hu'.differentiable (by simp) t).hasDerivAt).fun_div ((h₁ t).const_mul 2)
       (mul_ne_zero two_ne_zero hne) using 1
     field_simp
   have hd₁ : deriv (fun t ↦ (√(u t) : ℂ)) = fun t ↦ ((deriv u t / (2 * √(u t)) : ℝ) : ℂ) :=
