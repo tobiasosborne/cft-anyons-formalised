@@ -12,6 +12,7 @@ import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Results.Nets.ArcGeneration
+import CftAnyons.Results.Nets.DecoupledRepresentation
 import CftAnyons.Results.Nets.ExpectationBasis
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SplitArcAlgebras
@@ -38,30 +39,6 @@ open ContinuousLinearMap Set
 open scoped CftAnyons
 
 namespace CftAnyons.CircleNet
-
-/-- Placeholder for `decoupled-representation.localised`. -/
-private theorem HasFiniteTwoIntervalIndex.exists_localised
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    [TopologicalSpace.SeparableSpace H]
-    {A : CircleNet H} (hi : A.HasFiniteTwoIntervalIndex)
-    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
-    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
-    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
-    {a b c d : ℝ} (hab : a < b) (hbc : b < c) (hcd : c < d)
-    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H} (W : H ≃ₗᵢ[ℂ] H ⊗̂ H)
-    (hE : IsNormalExpectation (A.twoArcAlgebra (.ofIoo a b hab) (.ofIoo c d hcd))
-      (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E)
-    (hm : IsExpectationBasis (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E m)
-    (hW : ∀ x ∈ A.algebras (.ofIoo a b hab), ∀ y ∈ A.algebras (.ofIoo c d hcd),
-      W.conjStarAlgEquiv (x * y) = HilbertTensor.map x y)
-    {L : ProperArc} (hL : L.IsBounded) :
-    ∃ (η : (H →L[ℂ] H) → (H →L[ℂ] H)) (Z : H ≃ₗᵢ[ℂ] H ⊗̂ H),
-      A.IsLocalisedIn η L ∧ A.IsTransportable η ∧
-      (∀ x ∈ A.algebras (.ofIoo a b hab),
-        Z.conjStarAlgEquiv (η x) = W.conjStarAlgEquiv (E (star m * x * m))) ∧
-      ∀ K : ProperArc, K.IsBounded → Disjoint (K : Set (OnePoint ℝ)) (ProperArc.ofIoo a b hab) →
-        ∀ y ∈ A.algebras K, Z.conjStarAlgEquiv (η y) = HilbertTensor.map y 1 := by
-  sorry
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {A : CircleNet H}
