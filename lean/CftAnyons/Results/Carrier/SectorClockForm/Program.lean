@@ -224,4 +224,105 @@ private theorem exists_programGate_factor (hv : IsObjectCopies v) (h : 2 ≤ n *
 
 end programGate
 
+namespace Center
+
+variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+  [DaggerCategory C] [IsUnitaryFusionCategory C]
+  {Q : Type*} [Fintype Q] {T : TrialObjects C Q} {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+  (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+  [ExactPairing X X'] [IsStandard X X'] {v : ∀ p : SectorLetter Q n R V, T.obj p.1 ⟶ X}
+  (hv : IsObjectCopies v) (h : 2 ≤ n * R)
+  {K : Q → EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ]
+    EuclideanSpace ℂ (Fin (n * R) → Option V)}
+
+include hz hv
+
+/-- A program gate has norm at most `2 N⁵` at every puncture if the energies have norm at most `N`.
+`module: sector-clock-form.bounds` -/
+theorem norm_arcOp_sectorProgramGate_le (hK : ∀ q, ‖K q‖ ≤ (n * R : ℕ)) (t : Fin (n * R)) :
+    ‖ringOp a' (arcOp z X X' (show 1 + (n * R - 1) = n * R by omega) (t : ℤ)
+      (sectorProgramGate v h K t))‖ ≤ 2 * ((n * R : ℕ) : ℝ) ^ 5 := by
+  obtain ⟨g, hg⟩ := exists_programGate_factor hv h hK t
+  exact norm_ringOp_arcOp_le z hz a' X X' _ _ _ g _ (by positivity) hg
+
+/-- The program gates keep the sector of every clock word. `module: sector-clock-form.form` -/
+theorem sum_arcOp_sectorProgramGate_mem {w : Fin (n * R) → ClockLetter Q (n * R)} {ψ}
+    (hψ : ψ ∈ wordSector z a' X v w) :
+    (∑ t : Fin (n * R), ringOp a' (arcOp z X X' (show 1 + (n * R - 1) = n * R by omega) (t : ℤ)
+      (sectorProgramGate v h K t))) ψ ∈ wordSector z a' X v w := by
+  rw [sum_apply]
+  refine Submodule.sum_mem _ fun t _ ↦ ?_
+  let F (q : Q) (x y : Payload n R V (.G () (n * R - 1) (by omega) (by omega))) :
+      tensorPow X 1 ⟶ tensorPow X 1 :=
+    ((v ⟨.G q (n * R - 1) (by omega) (by omega), x⟩)† ≫
+      v ⟨.G q (n * R - 1) (by omega) (by omega), y⟩) ▷ 𝟙_ C
+  have e : sectorProgramGate v h K t =
+      ∑ q, ∑ x, ∑ y, programSite (K q) t ![⟨_, x⟩] ![⟨_, y⟩] • F q x y := by
+    refine (sum_whiskerRight ..).trans (Finset.sum_congr rfl fun q _ ↦ ?_)
+    refine (sum_whiskerRight ..).trans (Finset.sum_congr rfl fun x _ ↦ ?_)
+    refine (sum_whiskerRight ..).trans (Finset.sum_congr rfl fun y _ ↦ ?_)
+    exact MonoidalLinear.smul_whiskerRight ..
+  simp only [e, ringOp_arcOp_sum, arcOp_smul, ringOp_smul, sum_apply]
+  refine Submodule.sum_mem _ fun q _ ↦ Submodule.sum_mem _ fun x _ ↦
+    Submodule.sum_mem _ fun y _ ↦ Submodule.smul_mem _ _ ?_
+  have := arcOp_letter_mem z a' X X' hz hv h t
+    (a := ⟨.G q (n * R - 1) (by omega) (by omega), x⟩)
+    (b := ⟨.G q (n * R - 1) (by omega) (by omega), y⟩) rfl (𝟙 _) hψ
+  rwa [Category.id_comp] at this
+
+/-- The program on a sector is the sum of the program gates. `module: sector-clock-form.form` -/
+theorem coe_sectorProgram_apply {w : Fin (n * R) → ClockLetter Q (n * R)}
+    (ψ : wordSector z a' X v w) :
+    (sectorProgram z a' X X' v h K w ψ : RingSpace z a' X (n * R)) =
+      (∑ t : Fin (n * R), ringOp a' (arcOp z X X' (show 1 + (n * R - 1) = n * R by omega) (t : ℤ)
+        (sectorProgramGate v h K t))) ψ :=
+  congrArg Subtype.val (Submodule.orthogonalProjectionOnto_mem_subspace_eq_self
+    ⟨_, sum_arcOp_sectorProgramGate_mem z hz a' X X' hv h ψ.2⟩)
+
+/-- The program gates act on the sectors of the clock words as the programs.
+`module: sector-clock-form.form` -/
+theorem sum_arcOp_sectorProgramGate_comp_wordSectorMap :
+    (∑ t : Fin (n * R), ringOp a' (arcOp z X X' (show 1 + (n * R - 1) = n * R by omega) (t : ℤ)
+      (sectorProgramGate v h K t))) ∘L wordSectorMap z a' X v =
+        wordSectorMap z a' X v ∘L blockDiag (sectorProgram z a' X X' v h K) := by
+  have hJ (ψ) : wordSectorMap z a' X v ψ = ∑ w, (ψ w : RingSpace z a' X (n * R)) := by
+    simp [wordSectorMap, sum_apply]
+  refine ContinuousLinearMap.ext fun ψ ↦ ?_
+  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, hJ, hJ, map_sum]
+  exact Finset.sum_congr rfl fun w _ ↦ (coe_sectorProgram_apply z hz a' X X' hv h _).symm
+
+/-- The program on every sector is self-adjoint for self-adjoint energies.
+`module: sector-clock-form.bounds` -/
+theorem isSelfAdjoint_sectorProgram (hK : ∀ q, IsSelfAdjoint (K q))
+    (w : Fin (n * R) → ClockLetter Q (n * R)) :
+    IsSelfAdjoint (sectorProgram z a' X X' v h K w) := by
+  set B := ∑ t : Fin (n * R), ringOp a' (arcOp z X X'
+    (show 1 + (n * R - 1) = n * R by omega) (t : ℤ) (sectorProgramGate v h K t)) with hB
+  have hs : adjoint B = B := by
+    rw [hB, map_sum]
+    refine Finset.sum_congr rfl fun t _ ↦ ?_
+    rw [adjoint_ringOp_arcOp z a' X X' _ _ hz, dagger_sectorProgramGate v h hK]
+  rw [isSelfAdjoint_iff_isSymmetric]
+  intro φ ψ
+  change ⟪(sectorProgram z a' X X' v h K w φ : RingSpace z a' X (n * R)), ψ⟫_ℂ =
+    ⟪(φ : RingSpace z a' X (n * R)), sectorProgram z a' X X' v h K w ψ⟫_ℂ
+  rw [coe_sectorProgram_apply z hz a' X X' hv h, coe_sectorProgram_apply z hz a' X X' hv h, ← hB,
+    ← adjoint_inner_right, hs]
+
+/-- The sum of the programs on all sectors has norm at most `2 N⁶` if the energies have norm at most
+`N`. `module: sector-clock-form.bounds` -/
+theorem norm_blockDiag_sectorProgram_le (hK : ∀ q, ‖K q‖ ≤ (n * R : ℕ)) :
+    ‖blockDiag (sectorProgram z a' X X' v h K)‖ ≤ 2 * ((n * R : ℕ) : ℝ) ^ 6 := by
+  refine norm_blockDiag_le (by positivity) fun w ↦
+    ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun ψ ↦ ?_
+  change ‖(sectorProgram z a' X X' v h K w ψ : RingSpace z a' X (n * R))‖ ≤ _
+  rw [coe_sectorProgram_apply z hz a' X X' hv h]
+  refine (le_opNorm _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+  refine (norm_sum_le_of_le _ fun t _ ↦
+    norm_arcOp_sectorProgramGate_le z hz a' X X' hv h hK t).trans_eq ?_
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  ring
+
+end Center
+
 end CategoryTheory
