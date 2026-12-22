@@ -257,8 +257,8 @@ private theorem spinExp_smul_zero (k : ℕ) (z : ℂ) :
     simp only [zero_apply, smul_zero]
   rw [hz, NormedSpace.exp_zero]
 
-/-- The trivial net admits a one-letter spin tower with zero spin energy and no gates. -/
-noncomputable example : FiniteSpinTower trivialCircleNet (fun _ ↦ 1) (1 : ℂ →L[ℂ] ℂ) where
+private noncomputable def unitSpinTower :
+    FiniteSpinTower trivialCircleNet (fun _ ↦ 1) (1 : ℂ →L[ℂ] ℂ) where
   n k := 2 ^ k
   n_succ k := by rw [pow_succ, mul_comm]
   d _ := 1
@@ -306,6 +306,12 @@ noncomputable example : FiniteSpinTower trivialCircleNet (fun _ ↦ 1) (1 : ℂ 
   adjoint_lift _ _ _ a := unitLift_adjoint a
   tendsto_lift _ _ _ a ξ := by
     simp only [← comp_apply, unitLift_comp_code, sub_self, norm_zero, tendsto_const_nhds]
+
+/-- The trivial net admits a one-letter spin tower with zero spin energy and no gates.
+`db: finite-spin-tower` -/
+theorem nonempty_finiteSpinTower_trivialCircleNet :
+    Nonempty (FiniteSpinTower trivialCircleNet (fun _ ↦ 1) (1 : ℂ →L[ℂ] ℂ)) :=
+  ⟨unitSpinTower⟩
 
 end Examples
 
