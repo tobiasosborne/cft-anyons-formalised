@@ -89,6 +89,7 @@ import CftAnyons.Defs.MomentumProjection
 import CftAnyons.Defs.NaturalFamily
 import CftAnyons.Defs.NetCayley
 import CftAnyons.Defs.NetDynamics
+import CftAnyons.Defs.NeutralRing
 import CftAnyons.Defs.NoEscape
 import CftAnyons.Defs.NormalMap
 import CftAnyons.Defs.PeriodicBank
@@ -118,6 +119,7 @@ import CftAnyons.Defs.SparsePrefixSpace
 import CftAnyons.Defs.SparseWord
 import CftAnyons.Defs.SpectralMultiplier
 import CftAnyons.Defs.SpectralSubspace
+import CftAnyons.Defs.StageAlgebra
 import CftAnyons.Defs.StageComparison
 import CftAnyons.Defs.StripGenerator
 import CftAnyons.Defs.StripSystem
