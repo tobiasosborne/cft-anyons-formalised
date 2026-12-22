@@ -1,6 +1,7 @@
 -- The root file imports every file of the library. `scripts/gate.py scan` enforces this.
 import CftAnyons.Defs.AnnulusOperator
 import CftAnyons.Defs.ArcOperator
+import CftAnyons.Defs.ArcUnitaryLayers
 import CftAnyons.Defs.Bandwidth
 import CftAnyons.Defs.BankLayout
 import CftAnyons.Defs.BankWindows
@@ -378,6 +379,7 @@ import CftAnyons.Results.Fusion.FPDimConjugate
 import CftAnyons.Results.Fusion.FPDimUnique
 import CftAnyons.Results.Fusion.GeneratingSite
 import CftAnyons.Results.Fusion.GroupCode
+import CftAnyons.Results.Fusion.GroupGateLift
 import CftAnyons.Results.Fusion.GroupPairStep
 import CftAnyons.Results.Fusion.GroupWords
 import CftAnyons.Results.Fusion.HalfE8Ring
