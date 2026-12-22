@@ -179,9 +179,10 @@ theorem UnitSite.exists_schedule_tower {C : Type u} [Category.{v} C] [Preadditiv
 
 /-- The lattice half of L94 §1 with its order of choices. Every unit site has a dual,
 chosen before any net, such that every net with rotations, a heat, Haag duality, inner continuity
-and a finite spin tower is lattice realised on that site. The only net known in the library to
-satisfy the hypotheses is the trivial one, and on the site `1 ⊕ 1` the rings do not see the
-category. `module: lattice-vacuum-limit.uniform` -/
+and a finite spin tower is lattice realised on that site. In the library the trivial net and the
+ultralocal net (module ultralocal-example) satisfy the hypotheses. The second is not a conformal
+field theory. On the site `1 ⊕ 1` the rings do not see the category.
+`module: lattice-vacuum-limit.uniform` -/
 theorem UnitSite.exists_dual_forall_isLatticeRealised {C : Type u} [Category.{v} C] [Preadditive C]
     [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C]

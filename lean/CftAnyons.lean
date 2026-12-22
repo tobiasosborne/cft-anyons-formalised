@@ -487,6 +487,7 @@ import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StageRotation
 import CftAnyons.Results.Fusion.StandardDuals
 import CftAnyons.Results.Fusion.SupportIteration
+import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
 import CftAnyons.Results.Fusion.UniformInverseOfCode
 import CftAnyons.Results.Limits.AllPunctureBound
