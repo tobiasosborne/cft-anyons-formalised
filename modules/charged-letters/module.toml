@@ -2,7 +2,8 @@ id = "charged-letters"
 title = "Orthonormal letters with prescribed objects in short powers of a site"
 kind = "lemma"
 strand = "carrier"
-status = "open"
+status = "accepted"
+accepted_sha256 = "cfaf5d7caed12148895fdb040a561bcdf17a37f539dd4b3dc7e3bad9dc7d11c7"
 rows = ["L7", "L41", "L68"]
 source_files = ["research/annular-selector.md", "research/net-vector-lattice.md", "research/chiral-vector.md"]
 source_commit = "9e443a7"
@@ -16,8 +17,17 @@ Proof idea. copies: pad each isometry Z_j → Y^{m_j} by vacancies to a common p
 kind = "module"
 name = "isometry"
 ref = "induced-site.exists"
-type = '''{n : ℕ} (S S' : Fin n → C) … (X : C) (v : 𝟙_ C ⟶ X), v ≫ v† = 𝟙 _ → (2 ≤ n ∨ X has two orthonormal copies of the unit) →
-  ∃ (s : UnitSite C) …, s.power = 1 ∧ … ∃ η : X ⟶ s.obj.1, η ≫ η† = 𝟙 X ∧ …'''
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {n : ℕ} (S S' : Fin n → C) [∀ i, ExactPairing (S i) (S' i)]
+    [∀ i, IsStandard (S i) (S' i)] (hS : ∀ i, Simple (S i))
+    (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
+    (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i)) (X : C) (v : 𝟙_ C ⟶ X)
+    (hv : v ≫ v† = 𝟙 _) (hn : 2 ≤ n ∨ ∃ w : Fin 2 → (𝟙_ C ⟶ X), IsUnitCopies w) :
+    ∃ (s : UnitSite C) (u : ∀ i, S i ⊗ (X ⊗ S' i) ⟶ s.obj.1) (η : X ⟶ s.obj.1), s.power = 1 ∧
+      (∀ i, u i ≫ (u i)† = 𝟙 _) ∧ (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧
+      ∑ i, (u i)† ≫ u i = 𝟙 s.obj.1 ∧ η ≫ η† = 𝟙 X ∧
+      ∀ (z : Center C) (f : X ⟶ z.1), ∃! g : s.obj ⟶ z, η ≫ g.f = f'''
 
 [[input]]
 kind = "module"
@@ -73,6 +83,10 @@ ref = "unit-word"
 
 [[input]]
 kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
 ref = "central-vacancy"
 
 [[input]]
@@ -92,8 +106,11 @@ kind = "definition"
 ref = "fusion-category"
 
 [[input]]
-kind = "definition"
-ref = "semisimple-category"
+kind = "module"
+name = "reassociate"
+ref = "neutral-ring-schedule.reassociate"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] [DaggerMonoidal C] (Y : C) (m N : ℕ) :
+    (blockPowerIso Y m N).IsUnitary'''
 
 [[input]]
 kind = "definition"
@@ -113,7 +130,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : Center.UnitSite C)
     (h : ∀ S : C, Simple S → ∃ (m : ℕ) (v : S ⟶ tensorPow s.obj.1 m), v ≫ v† = 𝟙 S) :
     IsGeneratingSite s.obj.1'''
-statement = '''Let $\cat C$ be a unitary fusion category and $Y$ the object of a unit site (\dref{unit-site}). If for every simple object $S$ there are $m\in\NN$ and an isometry $S\to Y^{\otimes m}$ (\dref{tensor-power}), then $Y$ is a generating site (\dref{generating-site}).'''
+statement = '''Let $\cat$ be a unitary fusion category and $Y$ the object of a unit site (\dref{unit-site}). If for every simple object $S$ there are $m\in\NN$ and an isometry $S\to Y^{\otimes m}$ (\dref{tensor-power}), then $Y$ is a generating site (\dref{generating-site}).'''
 lean = "CategoryTheory.IsGeneratingSite.of_simple"
 
 [[output]]
@@ -132,7 +149,7 @@ type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     (hZ : ∀ j, ∃ (m : ℕ) (v : Z j ⟶ tensorPow s.obj.1 m), v ≫ v† = 𝟙 (Z j)) :
     ∃ m₀ : ℕ, ∀ (t : ℕ) {I : Type w} [Fintype I] (_ : Fintype.card I ≤ 2 ^ t) (o : I → J),
       ∃ v : ∀ i, Z (o i) ⟶ tensorPow s.obj.1 (s.power * t + m₀), IsObjectCopies v'''
-statement = '''Let $Y$ be the object of a unit site with power $a$ (\dref{unit-site}) and $(Z_j)_{j\in J}$ a finite family of objects, each with an isometry into some power of $Y$. There is $m_0\in\NN$ such that for all $t\in\NN$, every finite set $I$ with at most $2^t$ elements and every map $o\colon I\to J$ there are orthonormal copies (\dref{object-copies}) $v_i\colon Z_{o(i)}\to Y^{\otimes(at+m_0)}$, $i\in I$. The number $m_0$ depends on $Y$ and the $Z_j$ only.'''
+statement = '''Let $Y$ be the object of a unit site with power $a$ (\dref{unit-site}) and $(Z_j)_{j\in J}$ a finite family of objects, each with an isometry into some power of $Y$. There is $m_0\in\NN$ such that for all $t\in\NN$, every finite set $I$ with at most $2^t$ elements and every map $o\colon I\to J$ there are orthonormal copies (\dref{object-copies}) $v_i\colon Z_{o(i)}\to Y^{\otimes(at+m_0)}$, $i\in I$. So $m_0$ is chosen before $t$, $I$ and $o$.'''
 lean = "CategoryTheory.Center.UnitSite.exists_isObjectCopies"
 
 [[output]]
