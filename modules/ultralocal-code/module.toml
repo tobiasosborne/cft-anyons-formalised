@@ -2,16 +2,38 @@ id = "ultralocal-code"
 title = "The ultralocal net has a cyclic vector code without gates and without error"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "draft"
 rows = ["L94"]
 source_files = ["research/uniform-inverse.md"]
 source_commit = "a19ec78"
 lean_module = "CftAnyons.Results.Nets.UltralocalCode"
-prover = ""
+prover = "Claude Opus 5.6 (orchestrator)"
 reviewer = ""
 notes = '''Helper without an upstream row, by the advisor's ruling (c) of 2026-12-22 on modules/free-field-net/proposal.md; the paper argument there was
 read independently (audits/2026-12-22-ultralocal-net.md). The code spaces are H itself, the codes are the identity and the circuits have no layers. All content is in the word bases of proposal §2.5. The alphabets are
 countable and infinite. The net is not a conformal field theory: no Möbius covariance with positive energy, type I arc algebras, a vacuum that is not cyclic for them. So the code says nothing about the gates of the construction for an interacting net.'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_diff_singleton"
+ref = "arc-projection-rules.diff_singleton"
+type = '''{I I₁ I₂ : ProperArc} {p : OnePoint ℝ}
+    (h : (I : Set (OnePoint ℝ)) \ {p} = (I₁ : Set (OnePoint ℝ)) ∪ I₂) :
+    arcProjection I = arcProjection I₁ + arcProjection I₂ - arcProjection I₁ * arcProjection I₂'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_compl"
+ref = "arc-projection-rules.compl"
+type = '''(I : ProperArc) : arcProjection I.compl = 1 - arcProjection I'''
+
+[[input]]
+kind = "module"
+name = "arc_projection_rules_disjoint"
+ref = "arc-projection-rules.disjoint"
+type = '''{I J : ProperArc}
+    (h : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ))) :
+    arcProjection I * arcProjection J = 0'''
 
 [[input]]
 kind = "module"
@@ -50,35 +72,9 @@ type = '''{ι β E : Type*} [Finite ι] [DecidableEq ι] [DecidableEq β]
 
 [[input]]
 kind = "module"
-name = "exponential_algebra_rules_commutant"
-ref = "exponential-algebra-rules.commutant"
-type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
-    (he : IsExponential e) {P : K →L[ℂ] K}
-    (hP : IsStarProjection P) : (expAlgebra e P).commutant = expAlgebra e (1 - P)'''
-
-[[input]]
-kind = "module"
-name = "exponential_algebra_rules_mono"
-ref = "exponential-algebra-rules.mono"
-type = '''{K H : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {e : K → H}
-    (he : IsExponential e) {P Q : K →L[ℂ] K}
-    (hP : IsStarProjection P) (hQ : IsStarProjection Q) (h : Q * P = P) :
-    expAlgebra e P ≤ expAlgebra e Q'''
-
-[[input]]
-kind = "module"
 name = "arc_projection_rules_projection"
 ref = "arc-projection-rules.projection"
 type = '''(I : ProperArc) : IsStarProjection (arcProjection I)'''
-
-[[input]]
-kind = "module"
-name = "arc_projection_rules_mono"
-ref = "arc-projection-rules.mono"
-type = '''{I J : ProperArc} (h : I ≤ J) :
-    arcProjection J * arcProjection I = arcProjection I'''
 
 [[input]]
 kind = "module"
@@ -180,6 +176,18 @@ ref = "hilbert-tensor-power-basis"
 [[input]]
 kind = "definition"
 ref = "tensor-place"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
 
 [[output]]
 name = "exists"

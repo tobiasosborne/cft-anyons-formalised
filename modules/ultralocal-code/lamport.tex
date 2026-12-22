@@ -1,0 +1,74 @@
+\modulehead{ultralocal-code}{The ultralocal net has a cyclic vector code without gates and without error}
+\begin{statement}
+\textbf{exists.} Let $A$ be the ultralocal net of an exponential map $e\colon\TurnSpace\to H$ \dref{ultralocal-net}, $u$ the translations of the turn \dref{turn-translation} and $R(x)$, $x\in\RR$, unitaries on $H$ with $R(x)e(f)=e(u(x)f)$ for every $x\in\RR$ and $f\in\TurnSpace$. Then $A$ with $R$ has a cyclic vector code \dref{cyclic-vector-code}.
+\end{statement}
+
+\begin{proof}
+Write $P_I=\ArcProj{I}$, a projection for every proper arc $I$ \mref{arc-projection-rules.projection}. $e$ is an exponential map and $A(I)=\ExpAlg{e}{P_I}$ \dref{ultralocal-net}. For vectors $x,y$ of a Hilbert space let $\theta_{x,y}$ be the operator $z\mapsto\ip yz\,x$.
+
+\step{1}{1} $u(0)=\one$, $u(x+y)=u(x)u(y)$, $u(1)=\one$, and $u(x)P_I\adj{u(x)}=P_{\NetRot{2\pi x}I}$ for real $x,y$ and proper arcs $I$.
+\pf \mref{arc-projection-rules.translations} gives translations of the turn with these properties. By \dref{turn-translation} they are the given $u$.
+
+\step{1}{2} Let $n\ge2$, $v=u(1/n)$, $c_i=\CellArc{n}{1}{i}$ for $0\le i<n$, $P=P_{c_0}$. Then $v^iP\adj{(v^i)}=P_{c_i}$ for $0\le i<n$, $P_{c_i}P_{c_j}=0$ for $i\ne j$, and $\sum_{i<n}P_{c_i}=\one$.
+\step{2}{1} The first claim holds.
+\pf $\NetRot{2\pi/n}c_i=c_{i+1}$ for $i+1<n$ \dref{cell-arc}. Use $\langle1\rangle1$ and induction on $i$.
+\step{2}{2} The second claim holds.
+\pf $c_i=\{\TurnPt{t}:i/n<t<(i+1)/n\}$ \dref{cell-arc}, and $t\mapsto\TurnPt{t}$ is injective on $[0,1)$ \dref{circle-turn-point}. So $c_i$ and $c_j$ are disjoint. Use \mref{arc-projection-rules.disjoint}.
+\step{2}{3} For $1\le r<n$ and $C_r=\CellArc{n}{r}{0}$, $P_{C_r}=\sum_{i<r}P_{c_i}$.
+\pf Induction on $r$. $C_1=c_0$. For $r+1<n$, $C_{r+1}\setminus\{\TurnPt{r/n}\}=C_r\cup c_r$, and $C_r$ and $c_r$ are disjoint. Use \mref{arc-projection-rules.diff_singleton} and \mref{arc-projection-rules.disjoint}.
+\step{2}{4} $c_{n-1}=\NetArcCompl{C_{n-1}}$.
+\pf The closure of $C_{n-1}$ is $\{\TurnPt{t}:0\le t\le(n-1)/n\}$ \dref{cell-arc}. Its complement is $c_{n-1}$ \dref{complementary-circle-arc}.
+\qedstep{2} \pf By $\langle2\rangle4$ and \mref{arc-projection-rules.compl} $P_{c_{n-1}}=\one-P_{C_{n-1}}$. Use $\langle2\rangle3$ for $r=n-1$. With $\langle2\rangle1$ and $\langle2\rangle2$ this is all.
+
+\step{1}{3} Let $n\ge2$ and $v,P$ as in $\langle1\rangle2$, and let $E_n$ be the closed span of the $e(f)$ with $Pf=f$. There is a unitary $V_n\colon\HTensorPow{E_n}{n}\to H$ with $V_n(e(f_0)\otimes\dots\otimes e(f_{n-1}))=e(\sum_iv^if_i)$ whenever $Pf_i=f_i$ for all $i$.
+\pf \mref{exponential-cells.exists} with $u_i=v^i$. The hypotheses are $\langle1\rangle2$.
+
+\step{1}{4} There are a countable set $\beta_n$ and a Hilbert basis $(\varepsilon_x)_{x\in\beta_n}$ of $E_n$. The vectors $b_w=V_n(\varepsilon_{w(0)}\otimes\dots\otimes\varepsilon_{w(n-1)})$, $w\colon\Zmod{n}\to\beta_n$, are a Hilbert basis of $H$.
+\pf $\TurnSpace$ is separable (an instance in Mathlib), so $H$ is \mref{exponential-vectors.separable}, and an orthonormal set in $H$ is countable. The product vectors are a Hilbert basis of $\HTensorPow{E_n}{n}$ \dref{hilbert-tensor-power-basis}, where words over $\Zmod{n}$ are words over $\{0,\dots,n-1\}$. A unitary takes a Hilbert basis to a Hilbert basis.
+
+\step{1}{5} Two continuous multilinear maps on $E_n^{n}$ with values in $\CC$ or in $H$ that agree whenever all arguments are of the form $e(f)$ with $Pf=f$ are equal.
+\pf Replace the arguments one after the other. In one argument, with the others fixed, the maps are linear and continuous, and the $e(f)$ have dense span in $E_n$.
+
+\step{1}{6} (Shift.) $R(1/n)b_w=b_{w'}$ with $w'_i=w_{i-1}$, $i\in\Zmod{n}$. So $R(1/n)$ is the shift of the bins \dref{bin-shift} for $(b_w)$.
+\step{2}{1} $R(1/n)V_n(x_0\otimes\dots\otimes x_{n-1})=V_n(x_{n-1}\otimes x_0\otimes\dots\otimes x_{n-2})$ for $x_i\in E_n$.
+\pf Both sides are continuous and multilinear in the $x_i$, so by $\langle1\rangle5$ let $x_i=e(f_i)$ with $Pf_i=f_i$. By $\langle1\rangle3$ and the hypothesis on $R$ the left-hand side is $e(v\sum_{i<n}v^if_i)=e(\sum_{i<n}v^{i+1}f_i)$. By $\langle1\rangle1$ $v^n=u(1)=\one$, so the term $i=n-1$ is $v^0f_{n-1}$, and the vector is $e(f_{n-1}+\sum_{1\le i<n}v^if_{i-1})$. This is the right-hand side.
+\qedstep{2} \pf Put $x_i=\varepsilon_{w(i)}$.
+
+\step{1}{7} (Refinement.) Let $n\ge2$, $m=2n$, and let $v',P',E_m,V_m,\varepsilon',b'$ be the objects of $\langle1\rangle2$, $\langle1\rangle3$ and $\langle1\rangle4$ for $m$. There are numbers $d(x;y,z)$, $x\in\beta_n$, $y,z\in\beta_m$, with $\sum_{y,z}\conj{d(x;y,z)}\,d(x';y,z)=\delta_{xx'}$ and $\ip{b'_{w'}}{b_w}=\prod_{0\le p<n}d(w(p);w'(2p),w'(2p+1))$ for all words $w\colon\Zmod{n}\to\beta_n$ and $w'\colon\Zmod{m}\to\beta_m$.
+\step{2}{1} $P=P'+v'P'\adj{v'}$ and $v'^2=v$.
+\pf $\CellArc{n}{1}{0}=\CellArc{m}{2}{0}$, both are $\{\TurnPt{t}:0<t<1/n\}$, and without the point $\TurnPt{1/m}$ this arc is the union of the disjoint arcs $\CellArc{m}{1}{0}$ and $\CellArc{m}{1}{1}$ \dref{cell-arc}. Use \mref{arc-projection-rules.diff_singleton}, \mref{arc-projection-rules.disjoint} and $\langle1\rangle2$ for $m$. The second claim is $\langle1\rangle1$.
+\step{2}{2} For $f$ with $Pf=f$ let $f^0=P'f$ and $f^1=P'\adj{v'}f$. Then $P'f^0=f^0$, $P'f^1=f^1$, $f=f^0+v'f^1$, and $\ip{f^0}{g^0}+\ip{f^1}{g^1}=\ip fg$ for $f,g$ with $Pf=f$, $Pg=g$.
+\pf The first three are $\langle2\rangle1$ and $P'^2=P'$. The last is $\ip f{P'g}+\ip f{v'P'\adj{v'}g}=\ip f{Pg}$.
+\step{2}{3} There is a linear isometry $D\colon E_n\to\HTensorPow{E_m}{2}$ with $De(f)=e(f^0)\otimes e(f^1)$ for $f$ with $Pf=f$.
+\pf By $\langle2\rangle2$ and \dref{exponential-map} $\ip{e(f^0)\otimes e(f^1)}{e(g^0)\otimes e(g^1)}=\ee^{\ip{f^0}{g^0}+\ip{f^1}{g^1}}=\ip{e(f)}{e(g)}$ \dref{hilbert-tensor-power}. The $e(f)$ have dense span in $E_n$ and $\HTensorPow{E_m}{2}$ is complete.
+\step{2}{4} Let $d(x;y,z)=\ip{\varepsilon'_y\otimes\varepsilon'_z}{D\varepsilon_x}$. The sums over $y,z$ are as claimed.
+\pf The $\varepsilon'_y\otimes\varepsilon'_z$ are a Hilbert basis of $\HTensorPow{E_m}{2}$ \dref{hilbert-tensor-power-basis}. By Parseval the sum is $\ip{D\varepsilon_x}{D\varepsilon_{x'}}=\ip{\varepsilon_x}{\varepsilon_{x'}}$.
+\step{2}{5} $\ip{b'_{w'}}{V_n(x_0\otimes\dots\otimes x_{n-1})}=\prod_{p<n}\ip{\varepsilon'_{w'(2p)}\otimes\varepsilon'_{w'(2p+1)}}{Dx_p}$ for $x_p\in E_n$ and $w'\colon\Zmod{m}\to\beta_m$.
+\pf Both sides are continuous and multilinear in the $x_p$, so by $\langle1\rangle5$ let $x_p=e(f_p)$ with $Pf_p=f_p$. By $\langle2\rangle1$ and $\langle2\rangle2$ $\sum_{p<n}v^pf_p=\sum_{p<n}(v'^{2p}f_p^0+v'^{2p+1}f_p^1)$. By $\langle1\rangle3$ for $n$ and for $m$, $V_n(\bigotimes_pe(f_p))=V_m(\bigotimes_{j<m}e(g_j))$ with $g_{2p}=f_p^0$, $g_{2p+1}=f_p^1$. As $V_m$ is unitary, the left-hand side is $\prod_{j<m}\ip{\varepsilon'_{w'(j)}}{e(g_j)}$. Group the factors $j=2p$ and $j=2p+1$ and use $\langle2\rangle3$.
+\qedstep{2} \pf $\langle2\rangle4$, and $\langle2\rangle5$ with $x_p=\varepsilon_{w(p)}$.
+
+\step{1}{8} (Support.) Let $n\ge2$, $0<r<n$, $j\in\Zmod{n}$ and $a\in A(\CellArc{n}{r}{j})$. Then $a$ is supported on the run of the $r$ bins from $j$ \dref{cyclic-arc} for the basis $(b_w)$.
+\step{2}{1} Let $0\le i<n$ and $Pf=f$, $Pg=g$. The operator $S=V_n\Place{i}{(\theta_{e(f),e(g)})}\adj{V_n}$ lies in $A(c_i)$.
+\pf Let $h\in\TurnSpace$ and $h_l=P\adj{(v^l)}h$. Then $Ph_l=h_l$, $v^lh_l=P_{c_l}h$ and $\sum_lv^lh_l=h$ by $\langle1\rangle2$. So $e(h)=V_n(\bigotimes_le(h_l))$ by $\langle1\rangle3$. The operator $\Place{i}{(\theta_{e(f),e(g)})}$ replaces the factor $e(h_i)$ by $\ip{e(g)}{e(h_i)}e(f)$ \dref{tensor-place}. So $Se(h)=\ee^{\ip g{h_i}}e(v^if+h-P_{c_i}h)$. Here $\ip g{h_i}=\ip{Pg}{\adj{(v^i)}h}=\ip{v^ig}h$, and $P_{c_i}v^if=v^iPf=v^if$, $P_{c_i}v^ig=v^ig$. So $S$ is one of the operators in \dref{exponential-algebra} for $P_{c_i}$, with the vectors $v^if$ and $v^ig$, and lies in the bicommutant.
+\step{2}{2} If the bin $i$ is not in the run, then $a$ commutes with $V_n\Place{i}{(\theta_{x,y})}\adj{V_n}$ for all $x,y\in E_n$.
+\pf The arcs $c_i$ and $\CellArc{n}{r}{j}$ are disjoint \dref{cell-arc}, so $A(c_i)$ and $A(\CellArc{n}{r}{j})$ commute \dref{circle-net}. By $\langle2\rangle1$ the claim holds for $x=e(f)$, $y=e(g)$ with $Pf=f$, $Pg=g$. The operator $\theta_{x,y}$ is linear in $x$, conjugate linear in $y$ and bounded by $\norm x\norm y$, and $\Place{i}{\cdot}$ is a $*$-homomorphism \dref{tensor-place}, hence linear and contractive. The $e(f)$ have dense span in $E_n$.
+\step{2}{3} For $x,y\in\beta_n$ and a word $w$ the operator $T=V_n\Place{i}{(\theta_{\varepsilon_x,\varepsilon_y})}\adj{V_n}$ sends $b_w$ to $0$ if $w_i\ne y$, and to $b_{w'}$ if $w_i=y$, where $w'$ is $w$ with the letter at $i$ changed to $x$.
+\pf $\theta_{\varepsilon_x,\varepsilon_y}\varepsilon_{w(i)}=\ip{\varepsilon_y}{\varepsilon_{w(i)}}\varepsilon_x$. Use \dref{tensor-place} and the definition of $b_w$.
+\qedstep{2} \pf \mref{bin-support-of-commuting.main} for the finite set $\Zmod{n}$ of bins, with the operators of $\langle2\rangle3$, which commute with $a$ by $\langle2\rangle2$ for $i$ off the run.
+
+\step{1}{9} Let $I$ be compactly inside $J$. For all large $n$ there are $j\in\Zmod{n}$ and $0<r<n$ such that $C=\CellArc{n}{r}{j}$ is compactly inside $J$ and every $a\in A(I)$ is supported on the run of $C$ for $(b_w)$.
+\pf Take $C$ from \mref{run-collar.exists}. If $\TurnPt{t}\notin C$, then $\TurnPt{t}\notin I$, by the case $s=t$ of that output. Every point of the circle is a $\TurnPt{t}$ \dref{circle-turn-point}, so $I\subseteq C$ and $A(I)\subseteq A(C)$ \dref{circle-net}. Use $\langle1\rangle8$.
+
+\step{1}{10} The following data are a cyclic vector code of $A$ with $R$: $n_k=2^{k+1}$, the alphabet $\beta_{n_k}$, the space $H$ at every stage with the basis $(b_w)$ of $\langle1\rangle4$ for $n_k$, the shift $R(1/n_k)$, the encodings $\Gamma_k=\one$, depth and width $0$, circuits without layers and with pair operator $\one$, and $b_k(a)=a$.
+\step{2}{1} $n_k\ge2$, $n_{k+1}=2n_k$, the alphabets are countable, and $R(1/n_k)$ is the shift of the bins.
+\pf $\langle1\rangle4$ and $\langle1\rangle6$.
+\step{2}{2} $\Gamma_k$ is an isometry and $R(1/n_k)\Gamma_k=\Gamma_kR(1/n_k)$.
+\pf $\Gamma_k=\one$.
+\step{2}{3} The matrix $d$ of $\langle1\rangle7$ for $n=n_k$, the same for every parent, with pair operator $\one$ and no layers, is a local refinement circuit of depth $0$ and width $0$ from stage $k$ to stage $k+1$. Its operator is $\one$, and $\sum_k\norm{\one\,\Gamma_k-\Gamma_{k+1}}=0$.
+\pf The conditions of \dref{bin-circuit} are the two claims of $\langle1\rangle7$. The operator is \dref{bin-circuit-operator}.
+\step{2}{4} For $I$ compactly inside $J$ and $a\in A(I)$: $\norm{b_k(a)}\le\norm a$, $\adj{b_k(a)}=b_k(\adj a)$, $b_k(a)\Gamma_k-\Gamma_ka=0$, and for all large $k$ the operator $b_k(a)$ is supported on a run of cells whose arc is compactly inside $J$.
+\pf The first three are trivial. The last is $\langle1\rangle9$, since $n_k\to\infty$.
+\qedstep{2} \pf These are all conditions of \dref{cyclic-vector-code}.
+
+\qedstep{1} \pf $\langle1\rangle10$.
+\end{proof}
