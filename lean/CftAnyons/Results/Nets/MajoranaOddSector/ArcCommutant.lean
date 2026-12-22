@@ -11,21 +11,18 @@ public import CftAnyons.Defs.ProperArc
 import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.Ell2Basis
 import CftAnyons.ForMathlib.StandardSubspaceNonzero
-import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Nets.MajoranaOneParticle
 
 /-!
 # The commutant of the products of two fields in one arc
 
 An operator that commutes with the products of two fields localised in one arc, for every proper
-arc, commutes with all products of two fields. So it is a combination of the identity and the
-parity. The same holds for an operator between two invariant subspaces that intertwines the
-products.
+arc, commutes with all products of two fields. For two fields of an arc `I` and of the complementary
+arc one inserts the squares of two unit vectors that lie in one third arc.
 -/
 
 @[expose] public section
 
-open ContinuousLinearMap
 open scoped ClosedSubmodule
 
 namespace CftAnyons
@@ -112,56 +109,16 @@ private theorem exists_overlapping_arcs :
   exact ⟨I, J, f₀, g₀, hf, hg, hf₀, hmono hIJ hf₀, hmono hLI hg₀, hmono hLJ hg₀⟩
 
 /-- An operator that commutes with the products of two fields localised in one arc, for every
-proper arc, is a combination of the identity and the parity.
-`module: majorana-odd-sector.commutant` -/
-theorem IsFockRep.exists_eq_smul_add_smul_parity_of_arcs {F : Type*} [NormedAddCommGroup F]
+proper arc, commutes with all products of two fields. This is the part of
+`module: majorana-odd-sector.commutant` that concerns the arcs. -/
+theorem IsFockRep.commute_field_mul_field_of_arcs {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
-    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {S : F →L[ℂ] F}
     (hS : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), Commute S (c f * c g)) :
-    ∃ z w : ℂ, S = z • 1 + w • P := by
+      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), Commute S (c f * c g))
+    (f g : lp (fun _ : ℕ ↦ ℂ) 2) : Commute S (c f * c g) := by
   obtain ⟨I, J, f₀, g₀, hf₀, hg₀, hfI, hfJ, hgI, hgJ⟩ := exists_overlapping_arcs
-  exact hc.exists_eq_smul_add_smul_parity hP hPc <| commute_field_mul_field hc (hS I) (hS I.compl)
-    (hS J) (majoranaSpace_arc_orthogonal I ▸ exists_add_mem_orthogonal _) hf₀ hg₀ hfI hfJ hgI hgJ
-
-/-- Let the range of `k` be invariant under the products of two fields. An operator that intertwines
-the products of two fields localised in one arc, for every proper arc, on the ranges of `k` and `l`
-is a combination of the identity and the parity. -/
-theorem IsFockRep.exists_apply_eq_smul_add_smul_parity {F K H : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
-    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {k : K →ₗᵢ[ℂ] F} {l : H →ₗᵢ[ℂ] F}
-    (hk : ∀ f g ξ, c f (c g (k ξ)) ∈ Set.range k) {T : K →L[ℂ] H}
-    (hT : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ ξ,
-        l (T (adjoint k.toContinuousLinearMap (c f (c g (k ξ))))) = c f (c g (l (T ξ)))) :
-    ∃ z w : ℂ, ∀ ξ, l (T ξ) = z • k ξ + w • P (k ξ) := by
-  have hkk (ξ : K) : adjoint k.toContinuousLinearMap (k ξ) = ξ :=
-    DFunLike.congr_fun (k.toContinuousLinearMap.norm_map_iff_adjoint_comp_self.mp k.norm_map) ξ
-  -- the products commute with the projection onto the range of `k`
-  have hred (f g : lp (fun _ : ℕ ↦ ℂ) 2) (y : F) :
-      adjoint k.toContinuousLinearMap (c f (c g y)) =
-        adjoint k.toContinuousLinearMap (c f (c g (k (adjoint k.toContinuousLinearMap y)))) := by
-    refine ext_inner_left ℂ fun η ↦ ?_
-    obtain ⟨ζ, hζ⟩ := hk g f η
-    have hmove (x : F) : inner ℂ (k η) (c f (c g x)) = inner ℂ (k ζ) x := by
-      rw [hζ]
-      exact ((hc.isSelfAdjoint f).isSymmetric _ _).symm.trans
-        ((hc.isSelfAdjoint g).isSymmetric _ _).symm
-    rw [adjoint_inner_right, adjoint_inner_right]
-    refine (hmove y).trans (Eq.trans ?_ (hmove _).symm)
-    rw [k.inner_map_map]
-    exact (adjoint_inner_right k.toContinuousLinearMap ζ y).symm
-  obtain ⟨z, w, h⟩ := hc.exists_eq_smul_add_smul_parity_of_arcs hP hPc
-    (S := l.toContinuousLinearMap ∘L T ∘L adjoint k.toContinuousLinearMap) fun I f hf g hg ↦
-      ContinuousLinearMap.ext fun y ↦
-        (congrArg (fun x ↦ l (T x)) (hred f g y)).trans (hT I f hf g hg _)
-  refine ⟨z, w, fun ξ ↦ ?_⟩
-  have := DFunLike.congr_fun h (k ξ)
-  change l (T (adjoint k.toContinuousLinearMap (k ξ))) = _ at this
-  rwa [hkk] at this
+  exact commute_field_mul_field hc (hS I) (hS I.compl) (hS J)
+    (majoranaSpace_arc_orthogonal I ▸ exists_add_mem_orthogonal _) hf₀ hg₀ hfI hfJ hgI hgJ f g
 
 end CftAnyons
