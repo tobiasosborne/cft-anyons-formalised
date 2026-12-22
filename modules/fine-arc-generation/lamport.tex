@@ -1,0 +1,114 @@
+\modulehead{fine-arc-generation}{Strong additivity and inner continuity generate an arc algebra from arbitrarily small inner arcs}
+\begin{statement}
+Let $B$ be a net on the circle on a complex Hilbert space $H$ \dref{circle-net}.
+For a set $S$ of bounded operators on $H$ let $G(S)=\cmt{(\cmt{S})}$ be its
+bicommutant \dref{commutant}.
+
+\textbf{cells.} Let $B$ be strongly additive \dref{circle-net-strongly-additive},
+$(t_i)_{i\in\NN}$ a strictly increasing real sequence and $N\in\NN$ with $N\ge1$ and
+$t_N<t_0+1$. Then
+$B(\TurnArc{t_0}{t_N})=G\bigl(\bigcup_{0\le i<N}B(\TurnArc{t_i}{t_{i+1}})\bigr)$
+\dref{turn-arc}.
+
+\textbf{fine.} Let $B$ be inner continuous \dref{circle-net-inner-continuous} and
+strongly additive, $I$ a proper arc \dref{proper-circle-arc} and $S$ a set of proper
+arcs $J\subseteq I$. Suppose that for every proper arc $K$ compactly inside $I$
+\dref{compactly-inside} there is $\varepsilon>0$ such that every arc
+$\TurnArc{a}{b}\subseteq K$ with $a<b<a+1$ and $b-a<\varepsilon$ belongs to $S$. Then
+$B(I)=G\bigl(\bigcup_{J\in S}B(J)\bigr)$.
+\end{statement}
+\begin{proof}
+\step{1}{1} Let $S,T$ be sets of bounded operators on $H$. Then $S\subseteq G(S)$. If
+$S\subseteq T$, then $G(S)\subseteq G(T)$. If $S\subseteq G(T)$, then
+$G(S)\subseteq G(T)$. For every proper arc $J$, $G(B(J))=B(J)$.
+\pf By \dref{commutant} every element of $S$ commutes with every element of
+$\cmt{S}$, so $S\subseteq G(S)$. If $S\subseteq T$, then $\cmt{T}\subseteq\cmt{S}$, and
+a second application gives $G(S)\subseteq G(T)$. Let $S\subseteq G(T)$. An element of
+$\cmt{T}$ commutes with $G(T)=\cmt{(\cmt{T})}$, hence with $S$, so
+$\cmt{T}\subseteq\cmt{S}$ and $G(S)\subseteq G(T)$. The last claim holds since $B(J)$
+is a von Neumann algebra by \dref{circle-net}, and such an algebra equals its
+bicommutant.
+
+\step{1}{2} Let $c\in\RR$ and $x,y\in(c,c+1)$ with $\TurnPt{x}=\TurnPt{y}$. Then $x=y$.
+\pf By \dref{circle-turn-point} the Cayley images $\ee^{2\pi\ii x}$ and
+$\ee^{2\pi\ii y}$ agree, so $x-y\in\ZZ$. As $\abs{x-y}<1$, $x-y=0$.
+
+\step{1}{3} Let $a<p<b<a+1$. Then $\TurnPt{p}\in\TurnArc{a}{b}$, the arcs
+$\TurnArc{a}{p}$ and $\TurnArc{p}{b}$ are defined, and
+$\TurnArc{a}{b}\setminus\{\TurnPt{p}\}=\TurnArc{a}{p}\cup\TurnArc{p}{b}$.
+\pf $p<a+1$ and $b<a+1<p+1$, so both arcs are defined by \dref{turn-arc}, and
+$p\in(a,b)$ gives the first claim. Let $z\in\TurnArc{a}{b}$ with $z\ne\TurnPt{p}$.
+Then $z=\TurnPt{x}$ with $x\in(a,b)$ and $x\ne p$, so $x\in(a,p)$ or $x\in(p,b)$.
+Conversely let $z=\TurnPt{x}$ with $x\in(a,p)$ or $x\in(p,b)$. Then $x\in(a,b)$, so
+$z\in\TurnArc{a}{b}$. Also $x\ne p$, and $x,p\in(a,b)\subseteq(a,a+1)$, so
+$z\ne\TurnPt{p}$ by $\langle1\rangle2$ with $c=a$.
+
+\step{1}{4} \textbf{cells} holds.
+
+\step{2}{1} Let $(t_i)$ and $N$ be as in \textbf{cells}. For all $i,n\in\NN$ with
+$i<n\le N$ we have $t_i<t_n<t_i+1$. So the arcs $J_i=\TurnArc{t_i}{t_{i+1}}$,
+$0\le i<N$, and $\TurnArc{t_0}{t_n}$, $1\le n\le N$, are defined.
+\pf $t_i<t_n\le t_N<t_0+1\le t_i+1$, since the sequence is increasing. Use
+\dref{turn-arc}.
+
+\step{2}{2} With $U_n=\bigcup_{0\le i<n}B(J_i)$, $B(\TurnArc{t_0}{t_1})=G(U_1)$.
+\pf $U_1=B(J_0)$ and $J_0=\TurnArc{t_0}{t_1}$. Use $\langle1\rangle1$.
+
+\step{2}{3} Let $1\le n<N$ and $B(\TurnArc{t_0}{t_n})=G(U_n)$. Then
+$B(\TurnArc{t_0}{t_{n+1}})=G(U_{n+1})$.
+\pf By $\langle2\rangle1$ $t_0<t_n<t_{n+1}<t_0+1$. By $\langle1\rangle3$ with
+$a=t_0$, $p=t_n$, $b=t_{n+1}$ the hypotheses of \dref{circle-net-strongly-additive}
+hold for the arc $\TurnArc{t_0}{t_{n+1}}$, its point $\TurnPt{t_n}$ and the arcs
+$\TurnArc{t_0}{t_n}$ and $J_n$. So
+$B(\TurnArc{t_0}{t_{n+1}})=G(B(\TurnArc{t_0}{t_n})\cup B(J_n))=G(G(U_n)\cup B(J_n))$.
+Since $U_{n+1}=U_n\cup B(J_n)$, $\langle1\rangle1$ gives
+$G(U_n)\subseteq G(U_{n+1})$ and $B(J_n)\subseteq U_{n+1}\subseteq G(U_{n+1})$, hence
+$G(G(U_n)\cup B(J_n))\subseteq G(U_{n+1})$. Conversely
+$U_{n+1}\subseteq G(U_n)\cup B(J_n)$, so
+$G(U_{n+1})\subseteq G(G(U_n)\cup B(J_n))$ by $\langle1\rangle1$.
+
+\qedstep{2}
+\pf Induction on $n$ from $\langle2\rangle2$ with $\langle2\rangle3$ gives
+$B(\TurnArc{t_0}{t_n})=G(U_n)$ for $1\le n\le N$. Take $n=N$.
+
+\step{1}{5} Let $B$ be strongly additive, $K$ a proper arc compactly inside a proper
+arc $I$, and $\varepsilon>0$. Then $B(K)=G\bigl(\bigcup_{J\in F}B(J)\bigr)$ for a set
+$F$ of arcs $\TurnArc{a}{b}\subseteq K$ with $a<b<a+1$ and $b-a<\varepsilon$.
+\pf By \mref{arc-lifts.nested} there are $r<u<v<s<r+1$ with $I=\TurnArc{r}{s}$ and
+$K=\TurnArc{u}{v}$. So $u<v<u+1$. Choose $N\in\NN$ with $N\ge1$ and
+$N>(v-u)/\varepsilon$, let $h=(v-u)/N$, so $0<h<\varepsilon$, and $t_i=u+ih$ for
+$i\in\NN$. This sequence is strictly increasing with $t_0=u$ and $t_N=v<t_0+1$. Let
+$F$ be the set of the arcs $\TurnArc{t_i}{t_{i+1}}$, $0\le i<N$. By
+$\langle1\rangle4$ $B(K)=G\bigl(\bigcup_{J\in F}B(J)\bigr)$. For $0\le i<N$ we have
+$t_i<t_{i+1}\le t_N<t_0+1\le t_i+1$ and $t_{i+1}-t_i=h<\varepsilon$, and
+$(t_i,t_{i+1})\subseteq(u,v)$ gives $\TurnArc{t_i}{t_{i+1}}\subseteq K$ by
+\dref{turn-arc}.
+
+\step{1}{6} \textbf{fine} holds.
+
+\step{2}{1} Let $B$, $I$ and $S$ be as in \textbf{fine} and
+$W=\bigcup_{J\in S}B(J)$. Then $G(W)\subseteq B(I)$.
+\pf Every $J\in S$ satisfies $J\subseteq I$, so $B(J)\subseteq B(I)$ by isotony
+\dref{circle-net}. So $W\subseteq B(I)$, and $G(W)\subseteq G(B(I))=B(I)$ by
+$\langle1\rangle1$.
+
+\step{2}{2} In the same situation $B(K)\subseteq G(W)$ for every proper arc $K$
+compactly inside $I$.
+\pf Let $\varepsilon>0$ be the number that the hypothesis on $S$ gives for $K$, and
+take $F$ from $\langle1\rangle5$ for $K$ and $\varepsilon$. By that hypothesis
+$F\subseteq S$. So $\bigcup_{J\in F}B(J)\subseteq W$, and $B(K)\subseteq G(W)$ by
+$\langle1\rangle1$. The arc $K$ itself need not belong to $S$.
+
+\qedstep{2}
+\pf By \dref{circle-net-inner-continuous} $B(I)=G(V)$, where $V$ is the union of the
+$B(K)$ over the proper arcs $K$ compactly inside $I$. By $\langle2\rangle2$
+$V\subseteq G(W)$, so $B(I)\subseteq G(W)$ by $\langle1\rangle1$. The other inclusion
+is $\langle2\rangle1$.
+
+\qedstep{1}
+\pf \textbf{cells} is $\langle1\rangle4$ and \textbf{fine} is $\langle1\rangle6$.
+\end{proof}
+\begin{remark}
+Locality and the vacuum of $B$ are not used. In \textbf{fine} the number
+$\varepsilon$ may depend on $K$.
+\end{remark}

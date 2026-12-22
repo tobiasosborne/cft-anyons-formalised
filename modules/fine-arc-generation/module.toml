@@ -1,0 +1,85 @@
+id = "fine-arc-generation"
+title = "Strong additivity and inner continuity generate an arc algebra from arbitrarily small inner arcs"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "ddafd7a3c2585a410e287c1d7e2f46af9000f39d6af858326a64efc25d05f01b"
+review_waived = "research/reviews/uniform-inverse.md @ a19ec78"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md", "research/dimer-conformal.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.FineArcGeneration"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 9a7ab96"
+notes = '''L94 ⟨1⟩5 ⟨2⟩1: "Exhaust I by inner intervals. Subdivide each such interval into arbitrarily small intervals, recovering
+its algebra by repeated strong additivity. Use inner continuity." The review of L94 repeats the argument ("including across
+its finitely many cut points"). It concerns the net on the circle alone, so it needs no net on the cylinder.
+`cells` is repeated strong additivity along a finite strictly increasing family of turn coordinates (induction on the number
+of cells). `fine` packages exhaustion and subdivision for the use in cylinder-generation: a family S of arcs inside I that
+contains, for every K compactly inside I, all sufficiently short arcs of K generates A(I). The threshold may depend on K, as
+in the source, where the clearance depends on the inner interval. This replaces the additivity over small arcs that W36 has
+as hypothesis N3; here it is derived from the hypotheses of L38 §1. "Generated" is the bicommutant of the union, as in
+circle-net-inner-continuous.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "module"
+name = "nested"
+ref = "arc-lifts.nested"
+type = '''J.CompactlyInside I → ∃ a < a' < b' < b < a + 1, I = ProperArc.ofTurnIoo a b _ _ ∧ J = ProperArc.ofTurnIoo a' b' _ _'''
+
+[[output]]
+name = "cells"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {B : CircleNet H}
+    (hsa : B.IsStronglyAdditive) {t : ℕ → ℝ} (ht : StrictMono t) {N : ℕ} (hN : 0 < N)
+    (hlt : t N < t 0 + 1) :
+    (B.algebras (ProperArc.ofTurnIoo (t 0) (t N) (ht hN) hlt) : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer (⋃ (J : ProperArc)
+        (_ : ∃ i < N, (J : Set (OnePoint ℝ)) = circleTurnPoint '' Set.Ioo (t i) (t (i + 1))),
+          (B.algebras J : Set (H →L[ℂ] H))))'''
+statement = '''Let $B$ be a strongly additive \dref{circle-net-strongly-additive} net on the circle \dref{circle-net} on $H$, $(t_i)_{i\in\NN}$ a strictly increasing real sequence and $N\ge1$ with $t_N<t_0+1$. Then $B(\TurnArc{t_0}{t_N})$ \dref{turn-arc} is the bicommutant \dref{commutant} of the union of the $B(\TurnArc{t_i}{t_{i+1}})$, $0\le i<N$.'''
+lean = "CftAnyons.CircleNet.IsStronglyAdditive.algebras_eq_cells"
+
+[[output]]
+name = "fine"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {B : CircleNet H}
+    (hin : B.IsInnerContinuous) (hsa : B.IsStronglyAdditive) (I : ProperArc) (S : Set ProperArc)
+    (hSI : ∀ J ∈ S, J ≤ I)
+    (hS : ∀ K : ProperArc, K.CompactlyInside I → ∃ ε > 0, ∀ (a b : ℝ) (hab : a < b) (hb : b < a + 1),
+      b - a < ε → ProperArc.ofTurnIoo a b hab hb ≤ K → ProperArc.ofTurnIoo a b hab hb ∈ S) :
+    (B.algebras I : Set (H →L[ℂ] H)) =
+      Set.centralizer (Set.centralizer (⋃ J ∈ S, (B.algebras J : Set (H →L[ℂ] H))))'''
+statement = '''Let $B$ be an inner continuous \dref{circle-net-inner-continuous} and strongly additive \dref{circle-net-strongly-additive} net on the circle on $H$, $I$ a proper arc \dref{proper-circle-arc} and $S$ a set of proper arcs $J\subseteq I$. Suppose that for every proper arc $K$ compactly inside $I$ \dref{compactly-inside} there is $\varepsilon>0$ such that every arc $\TurnArc{a}{b}\subseteq K$ with $a<b<a+1$ and $b-a<\varepsilon$ belongs to $S$. Then $B(I)$ is the bicommutant of $\bigcup_{J\in S}B(J)$.'''
+lean = "CftAnyons.CircleNet.algebras_eq_fine_family"

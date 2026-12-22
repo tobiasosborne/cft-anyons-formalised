@@ -1,0 +1,90 @@
+Write $r_{m,n}$ for the regrouping of \dref{tensor-power-iso}, $g_{m,N}$ for that of
+\dref{block-power-iso} and $\lambda$ for the left unitor.
+
+\paragraph{Regrouping blocks.}
+The map $g_{m,0}$ is an identity. If $g_{m,N}$ is unitary, so is
+$\one\otimes g_{m,N}$, because the adjoint of a dagger monoidal category
+(\dref{dagger-monoidal}) is compatible with the tensor product. The regrouping
+$r_{m,Nm}$ is unitary, hence so is $g_{m,N+1}=r_{m,Nm}(\one\otimes g_{m,N})$. This is
+\textbf{reassociate}.
+
+\paragraph{Words of copies.}
+Let $(b_i)_{i\in I}$ be orthonormal copies of the unit (\dref{unit-copies}) in an
+object $X$ of a unitary fusion category (\dref{unitary-fusion-category}). By
+\dref{unit-word}, a word $w=w_0w'$ of length $M+1$ has the morphism
+$b_w=(b_{w_0}\otimes b_{w'})\lambda_{\funit}^{-1}$. Since $\lambda_{\funit}$ is
+unitary,
+\[
+  \adj{b_x}b_w=\lambda_{\funit}
+  (\adj{b_{x_0}}b_{w_0}\otimes\adj{b_{x'}}b_{w'})\lambda_{\funit}^{-1}.
+\]
+By induction on the length this is $\one_{\funit}$ if $w=x$. If $w\ne x$, the words
+differ in the first letter or in the rest, one tensor factor vanishes, and so does the
+product, as the tensor product is bilinear. The induction starts with the empty word,
+whose morphism is $\one_{\funit}$. This is \textbf{words}.
+
+\paragraph{Words of words.}
+Let now $(b_i)$ be any morphisms $\funit\to Y$ in a monoidal category. Concatenation
+of words is the tensor product followed by regrouping,
+\[
+  r_{m,n}(b_u\otimes b_v)\lambda_{\funit}^{-1}=b_{uv},\qquad u\in I^m,\ v\in I^n .
+\]
+For $m=0$ this is naturality of $\lambda$, as $r_{0,n}=\lambda$. For the step from $m$
+to $m+1$ write $u=u_0u'$ and $r_{m+1,n}=(\one\otimes r_{m,n})\alpha$. Move the
+associator past $(b_{u_0}\otimes b_{u'})\otimes b_v$ by naturality. What remains on the
+unit object is
+$\alpha(\lambda_{\funit}^{-1}\otimes\one)\lambda_{\funit}^{-1}$, which equals
+$(\one\otimes\lambda_{\funit}^{-1})\lambda_{\funit}^{-1}$ by coherence. So the left side
+is $(b_{u_0}\otimes b_{u'v})\lambda_{\funit}^{-1}=b_{uv}$ by induction.
+
+Now \textbf{flatten} follows by induction on $N$. For $N=0$ both sides are
+$\one_{\funit}$. For $N+1$ blocks $w=(w_0,w_1,\dots,w_N)$ the definition of $g_{m,N+1}$
+and the induction hypothesis turn the left side into
+$r_{m,Nm}(b_{w_0}\otimes b_{w_1\cdots w_N})\lambda_{\funit}^{-1}
+=b_{w_0w_1\cdots w_N}$. The letter of the concatenation at the site $i$ is the letter
+$i$ of $w_0$ if $i<m$, and otherwise the letter $i-m$ of $w_1\cdots w_N$. Inductively
+it is the letter $i\bmod m$ of $w_{\lfloor i/m\rfloor}$. For $m=0$ there are no sites.
+
+\paragraph{Counting letters.}
+Let $n,R\ge2$, $N=nR\ge4$ and $\abs V^n\le N$. Then $\abs V\le N$. By
+\dref{clock-letter}, \dref{sparse-clock-payload-length} and
+\dref{sparse-clock-payload} the clock letters with one label and their payloads are the
+following.
+\begin{itemize}
+\item The six letters $B^0,A,B^1,R,L,H$ have one register each, hence $\abs V+1\le N+1$
+payloads each.
+\item The letter $P$ and the $N-2$ letters $D_i$ have one payload each, the empty one.
+\item Each of the $N-1$ letters $G_i$ has the sparse prefixes of length $i+1\le N$ as
+payloads, at most $N^2$ by \mref{sparse-prefixes.card_prefix}.
+\end{itemize}
+The total is at most $6(N+1)+(N-1)+(N-1)N^2=N^3-N^2+7N+5\le4N^3$, because
+$7N+5\le9N\le3N^2$ for $N\ge4$. This is \textbf{letters}.
+
+\paragraph{The schedule.}
+Let $a$ be the exponent of the unit site (\dref{unit-site}) and $u_0,u_1$ its two
+copies of the unit in $Y^{\otimes a}$. Then $a\ge1$: the unit is simple, so an isometry
+$u_0\colon\funit\to\funit$ is invertible, and nothing nonzero is orthogonal to it.
+
+Choose natural numbers $C_k\ge c_k$, put $h_k=2+d_k^{n_k}+C_k$ and define
+\[
+  R_0=h_0,\qquad R_{k+1}=n_kR_kh_{k+1},\qquad N_k=n_kR_k .
+\]
+All these numbers are positive, and $R_k$ divides $R_{k+1}$. Moreover
+$h_k\le R_k\le N_k$, which gives $R_k\ge2$, $d_k^{n_k}\le N_k$ and $c_k\le C_k<N_k$. The
+factor $n_k$ in the recursion gives $N_k\le R_{k+1}\le N_{k+1}$, also when the sequence
+$(n_k)$ decreases.
+
+Let $q_k$ be the least natural number with $4N_k^3\le2^{q_k}$. It is not $0$, and
+$q_k\le q_{k+1}$ because $N_k\le N_{k+1}$. By minimality $2^{q_k-1}<4N_k^3$, so
+$q_k\log2<3\log2+3\log N_k\le3(1+\log N_k)$. Put $m_k=q_ka$ and $L=3a/\log2$. Then
+$0<m_k\le L(1+\log N_k)$. Both $m_k$ and $R_k$ are positive and do not decrease, so
+$m_kR_k\le m_{k+1}R_{k+1}<2m_{k+1}R_{k+1}$.
+
+By \textbf{letters} the set $\Lambda_k$ of clock letters of length $N_k$ with payloads
+over $d_k$ elements has at most $4N_k^3\le2^{q_k}$ elements. So there is an injection
+$\phi_k$ of $\Lambda_k$ into the words of length $q_k$ in the letters $0,1$. By
+\textbf{words} the morphisms $u_w$ for these words are orthonormal copies of the unit in
+$(Y^{\otimes a})^{\otimes q_k}$. The regrouping $g_{a,q_k}$ onto $Y^{\otimes m_k}$ is
+unitary by \textbf{reassociate} and preserves the relations. Hence the morphisms
+$g_{a,q_k}u_{\phi_k(\ell)}$, $\ell\in\Lambda_k$, are orthonormal copies of the unit in
+$Y^{\otimes m_k}$. This is \textbf{schedule}.

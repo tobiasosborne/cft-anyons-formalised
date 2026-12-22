@@ -1,0 +1,82 @@
+id = "fine-cone-cells"
+title = "Small time-zero diamonds moved into a double cone fit into time translates of time-zero diamonds"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "e232445c3603c94b00cc13353d3a0bf7d5e043df6f9a5abf51d6eac879a8576a"
+review_waived = "research/reviews/uniform-inverse.md @ a19ec78"
+rows = ["L94", "W36"]
+source_files = ["research/uniform-inverse.md", "research/reviews/uniform-inverse.md", "research/dimer-conformal.md", "research/reviews/dimer-conformal.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.FineConeCells"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-22, 9a7ab96"
+notes = '''L94 ⟨1⟩5 ⟨2⟩2 on the cylinder, with the choice O = gO_I of ⟨2⟩1: the box statements of cylinder-geometry and
+mobius-lift, assembled for the preimages of double cones. The arc (α, β) is given and the pair of lifts is found, as in W36
+Lemma 6(2) ("for any given I"). The threshold ε depends on the inner arc (α₁, β₁), as in the source. The bound
+β' − α' < 2π, which makes the translated diamond the time translate of the cone of a proper arc, follows because the
+translated diamond lies in the box P itself, whose sides are below 2π. The boxes contain the moved cells and may overlap;
+they serve the generation of algebras. No net enters.'''
+
+[[input]]
+kind = "definition"
+ref = "cylinder-deck"
+
+[[input]]
+kind = "definition"
+ref = "cylinder-double-cone"
+
+[[input]]
+kind = "definition"
+ref = "time-zero-diamond"
+
+[[input]]
+kind = "definition"
+ref = "lifted-mobius-map"
+
+[[input]]
+kind = "module"
+name = "pair"
+ref = "mobius-lift.pair"
+type = '''∃ φR φL lifted Möbius with Prod.map φR φL '' timeZeroDiamond α β = Ioo pR qR ×ˢ Ioo pL qL'''
+
+[[input]]
+kind = "module"
+name = "monotone"
+ref = "mobius-lift.monotone"
+type = '''IsLiftedMobius φ → StrictMono φ ∧ Function.Surjective φ ∧ ∀ θ, φ (θ + 2 * Real.pi) = φ θ + 2 * Real.pi'''
+
+[[input]]
+kind = "module"
+name = "lift_image"
+ref = "cylinder-geometry.lift_image"
+type = '''cylinderLift (Prod.map φR φL '' P) = Prod.map φR φL '' cylinderLift P for φ commuting with + 2π'''
+
+[[input]]
+kind = "module"
+name = "closure_lift"
+ref = "cylinder-geometry.closure_lift"
+type = '''closure (cylinderLift (Ioo pR qR ×ˢ Ioo pL qL)) = cylinderLift (closure (Ioo pR qR ×ˢ Ioo pL qL))'''
+
+[[input]]
+kind = "module"
+name = "fine_boxes"
+ref = "cylinder-geometry.fine_boxes"
+type = '''∃ ε > 0, every cell (c, d) of [α₁, β₁] shorter than ε has a time translate of a diamond between g of its closed diamond and g of the diamond of (α, β), with closure'''
+
+[[output]]
+name = "cells"
+type = '''{pR qR pL qL α β : ℝ} (hR : pR < qR) (hR' : qR - pR < 2 * Real.pi) (hL : pL < qL)
+    (hL' : qL - pL < 2 * Real.pi) (h : α < β) (h' : β - α < 2 * Real.pi) :
+    ∃ φR φL : ℝ → ℝ, IsLiftedMobius φR ∧ IsLiftedMobius φL ∧
+      Prod.map φR φL '' cylinderLift (timeZeroDiamond α β) =
+        cylinderLift (Set.Ioo pR qR ×ˢ Set.Ioo pL qL) ∧
+      ∀ α₁ β₁, α < α₁ → β₁ < β → ∃ ε > 0, ∀ c d, α₁ ≤ c → c < d → d ≤ β₁ → d - c < ε →
+        ∃ α' β' s : ℝ, α' < β' ∧ β' - α' < 2 * Real.pi ∧
+          closure ((· + (s, s)) '' cylinderLift (timeZeroDiamond α' β')) ⊆
+            cylinderLift (Set.Ioo pR qR ×ˢ Set.Ioo pL qL) ∧
+          Prod.map φR φL '' closure (cylinderLift (timeZeroDiamond c d)) ⊆
+            (· + (s, s)) '' cylinderLift (timeZeroDiamond α' β')'''
+statement = '''Let $P=(p_R,q_R)\times(p_L,q_L)$ be a box with both side lengths in $(0,2\pi)$ and $(\alpha,\beta)$ an interval of length in $(0,2\pi)$. There are lifted Möbius maps $\varphi_R,\varphi_L$ \dref{lifted-mobius-map} such that $g=\varphi_R\times\varphi_L$ maps $\bigcup_k\delta^k\tilde O_{(\alpha,\beta)}$ \dref{time-zero-diamond} onto $\bigcup_k\delta^kP$ \dref{cylinder-double-cone}, and such that for all $\alpha_1>\alpha$ and $\beta_1<\beta$ there is $\varepsilon>0$ with the following property. For all $\alpha_1\le c<d\le\beta_1$ with $d-c<\varepsilon$ there are real $\alpha'<\beta'$ with $\beta'-\alpha'<2\pi$ and $s$ such that the time translate $(s,s)+\bigcup_k\delta^k\tilde O_{(\alpha',\beta')}$ has closure inside $\bigcup_k\delta^kP$ and contains $g$ of the closure of $\bigcup_k\delta^k\tilde O_{(c,d)}$.'''
+lean = "CftAnyons.exists_fine_cells_cylinderLift"
