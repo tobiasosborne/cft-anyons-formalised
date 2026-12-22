@@ -68,6 +68,7 @@ import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.FiniteIndex
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
+import CftAnyons.Defs.FieldAnnihilation
 import CftAnyons.Defs.FilteredDensity
 import CftAnyons.Defs.FilteredMode
 import CftAnyons.Defs.FineChain
