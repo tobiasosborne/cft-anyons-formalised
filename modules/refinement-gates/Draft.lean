@@ -1,14 +1,15 @@
-import CftAnyons.Results.Nets.PastedRepresentation
-import CftAnyons.Results.Nets.PastedRepresentation.Cuts
+import CftAnyons.Defs.PastedRepresentation
+import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.Defs.LocalImplementers
+import CftAnyons.Defs.ShortArc
 import CftAnyons.Results.Nets.ArcGeneration
-import CftAnyons.Results.Nets.CircleDilations
-import CftAnyons.Results.Nets.TwoCopyFamily
 import CftAnyons.ForMathlib.StrongConvergenceSpan
+import CftAnyons.ForMathlib.InnerProductFamily
 
-/-! Draft for `refinement-gates` (L38 §4). Not library code. Every `sorry` is an open proof. -/
+/-! Draft for `refinement-gates` (L38 §4). Not library code. No `sorry`; the lemmas that only the
+source's route needs are in `SourceRoute.lean`. The headings name the module of each part. -/
 
 set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open Set
 
@@ -19,17 +20,18 @@ open HilbertTensorPow
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {n : ℕ}
 
-/-! ## 1. Slots -/
+/-! ## 1. Slots: `tensor-slot-extension` -/
 
 namespace HilbertTensorPow
 
-/-- The algebra of all operators. -/
-noncomputable def allOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] :
+/-! ### Localisation and permutations -/
+
+private noncomputable def allOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] :
     VonNeumannAlgebra H where
   toStarSubalgebra := ⊤
   centralizer_centralizer' := univ_subset_iff.1 Set.subset_centralizer_centralizer
 
-theorem mem_allOp (a : H →L[ℂ] H) : a ∈ allOp H := StarSubalgebra.mem_top
+private theorem mem_allOp (a : H →L[ℂ] H) : a ∈ allOp H := StarSubalgebra.mem_top
 
 /-- What commutes with all operators in two slots commutes with every pair placement there. -/
 theorem commute_placePair_of_place {i j : Fin n} (h : i ≠ j)
@@ -74,18 +76,307 @@ theorem permUnitary_placePair (σ : Equiv.Perm (Fin n)) {i j : Fin n} (h : i ≠
       rw [placePair_map, _root_.map_mul, hp, hp]
   exact DFunLike.congr_fun this T
 
+/-! ### Products of placed operators and the tensor power of an operator -/
+
+/-- A product of operators in distinct slots acts slot by slot. -/
+private theorem prod_place_ptmul (a : Fin n → H →L[ℂ] H) (l : List (Fin n)) (hl : l.Nodup)
+    (v : Fin n → H) : (l.map fun i ↦ place i (a i)).prod (ptmul v) =
+      ptmul fun i ↦ if i ∈ l then a i (v i) else v i := by
+  induction l with
+  | nil => simp
+  | cons k l ih =>
+    rw [List.nodup_cons] at hl
+    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, ih hl.2, place_ptmul]
+    congr 1
+    funext i
+    by_cases hi : i = k
+    · subst hi; simp [hl.1]
+    · simp [hi]
+
+/-- The tensor power `a ⊗ … ⊗ a` of an operator. -/
+noncomputable def map (n : ℕ) (a : H →L[ℂ] H) : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n :=
+  ((List.finRange n).map fun i ↦ place i a).prod
+
+@[simp] theorem map_ptmul (a : H →L[ℂ] H) (v : Fin n → H) :
+    map n a (ptmul v) = ptmul fun i ↦ a (v i) := by
+  rw [map, prod_place_ptmul _ _ (List.nodup_finRange n)]
+  simp
+
+protected theorem map_one : map n (1 : H →L[ℂ] H) = 1 := ext_ptmul fun v ↦ by simp
+
+protected theorem map_mul (a b : H →L[ℂ] H) : map n (a * b) = map n a * map n b :=
+  ext_ptmul fun v ↦ by simp [mul_apply_eq_comp]
+
+/-- Two vectors with the same inner products with all product vectors are equal. -/
+private theorem ext_inner_ptmul {z w : HilbertTensorPow H n}
+    (h : ∀ v, inner ℂ (ptmul v) z = inner ℂ (ptmul v) w) : z = w := by
+  have : (innerSL ℂ z) = innerSL ℂ w := ext_ptmul fun v ↦ by
+    simp only [innerSL_apply_apply]
+    rw [← inner_conj_symm, h, inner_conj_symm]
+  exact ext_inner_right ℂ fun u ↦ DFunLike.congr_fun this u
+
+@[simp] theorem star_map (a : H →L[ℂ] H) : star (map n a) = map n (star a) :=
+  ext_ptmul fun v ↦ ext_inner_ptmul fun w ↦ by
+    rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right, map_ptmul,
+      map_ptmul, inner_ptmul, inner_ptmul]
+    exact Finset.prod_congr rfl fun i _ ↦ (ContinuousLinearMap.adjoint_inner_right _ _ _).symm
+
+/-- The tensor power of an isometry is an isometry. -/
+theorem norm_map_apply {a : H →L[ℂ] H} (ha : ∀ ξ, ‖a ξ‖ = ‖ξ‖) (z : HilbertTensorPow H n) :
+    ‖map n a z‖ = ‖z‖ := by
+  have h₁ : star a * a = 1 := (ContinuousLinearMap.norm_map_iff_adjoint_comp_self a).1 ha
+  refine (ContinuousLinearMap.norm_map_iff_adjoint_comp_self _).2 ?_ z
+  change star (map n a) * map n a = 1
+  rw [star_map, ← HilbertTensorPow.map_mul, h₁, HilbertTensorPow.map_one]
+
+theorem map_mem_unitary {a : H →L[ℂ] H} (ha : a ∈ unitary (H →L[ℂ] H)) :
+    map n a ∈ unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) := by
+  constructor
+  · rw [star_map, ← HilbertTensorPow.map_mul, Unitary.star_mul_self_of_mem ha,
+      HilbertTensorPow.map_one]
+  · rw [star_map, ← HilbertTensorPow.map_mul, Unitary.mul_star_self_of_mem ha,
+      HilbertTensorPow.map_one]
+
+private theorem norm_le_one {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] {a : K →L[ℂ] K} (ha : a ∈ unitary (K →L[ℂ] K)) : ‖a‖ ≤ 1 :=
+  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
+    rw [one_mul]; exact ((Unitary.linearIsometryEquiv ⟨a, ha⟩).norm_map ξ).le
+
+/-- The tensor powers of a strongly continuous family of unitaries are strongly continuous. -/
+theorem continuous_map {X : Type*} [TopologicalSpace X] {u : X → unitary (H →L[ℂ] H)}
+    (hu : ∀ ξ, Continuous fun s ↦ (u s : H →L[ℂ] H) ξ) (z : HilbertTensorPow H n) :
+    Continuous fun s ↦ map n (u s : H →L[ℂ] H) z := by
+  refine continuous_iff_continuousAt.2 fun s₀ ↦
+    ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span dense_span_ptmul
+      zero_le_two (Filter.Eventually.of_forall fun s ↦ ?_) ?_ z
+  · linarith [norm_sub_le (map n (u s : H →L[ℂ] H)) (map n (u s₀ : H →L[ℂ] H)),
+      norm_le_one (map_mem_unitary (n := n) (u s).2), norm_le_one (map_mem_unitary (n := n) (u s₀).2)]
+  · rintro _ ⟨v, rfl⟩
+    simp only [map_ptmul]
+    exact (continuous_ptmul.comp (continuous_pi fun i ↦ hu (v i))).tendsto s₀
+
+/-- Intertwining two slots with `a ⊗ a` is intertwining the whole power with its tensor power. -/
+theorem placePair_mul_map {i j : Fin n} (h : i ≠ j) {a : H →L[ℂ] H} {T T' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
+    (hT : T * HilbertTensor.map a a = HilbertTensor.map a a * T') :
+    placePair i j h T * map n a = map n a * placePair i j h T' := by
+  classical
+  let l := (List.finRange n).filter fun k ↦ k ≠ i ∧ k ≠ j
+  let P := (l.map fun k ↦ place k a).prod
+  have hP : map n a = placePair i j h (HilbertTensor.map a a) * P := ext_ptmul fun v ↦ by
+    rw [map_ptmul, mul_apply_eq_comp, prod_place_ptmul _ _ ((List.nodup_finRange n).filter _),
+      placePair_map, mul_apply_eq_comp, place_ptmul, place_ptmul]
+    congr 1
+    funext k
+    by_cases hi : k = i
+    · subst hi; simp [Function.update_of_ne h]
+    · by_cases hj : k = j
+      · subst hj; simp [Function.update_of_ne hi]
+      · simp [hi, hj]
+  have hc (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) : Commute (placePair i j h T) P :=
+    Commute.list_prod_right _ _ fun b hb ↦ by
+      obtain ⟨k, hk, rfl⟩ := List.mem_map.1 hb
+      have hk : k ≠ i ∧ k ≠ j := by simpa [l] using hk
+      exact (commute_place_placePair h hk.1 hk.2 a T).symm
+  rw [hP, ← mul_assoc, ← _root_.map_mul, hT, _root_.map_mul, mul_assoc, (hc T').eq, mul_assoc]
+
+/-! ### The extension along an injection of the slots -/
+
+section amp
+open Filter Topology HilbertTensor
+open scoped InnerProductSpace
+variable {G F : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+  [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+
+/-- The amplification `T ↦ T ⊗ 1`. -/
+private noncomputable def ampL : (G →L[ℂ] G) →⋆ₐ[ℂ] (G ⊗̂ F →L[ℂ] G ⊗̂ F) where
+  toFun T := HilbertTensor.map T 1
+  map_zero' := HilbertTensor.ext_tmul fun x y ↦ by simp
+  map_one' := HilbertTensor.map_one
+  map_add' S T := HilbertTensor.ext_tmul fun x y ↦ by simp
+  map_mul' S T := HilbertTensor.ext_tmul fun x y ↦ by simp
+  commutes' c := HilbertTensor.ext_tmul fun x y ↦ by simp [Algebra.algebraMap_eq_smul_one]
+  map_star' T := by simp
+
+private theorem ampL_tmul (T : G →L[ℂ] G) (x : G) (y : F) : ampL T (tmul x y) = tmul (T x) y := by
+  change HilbertTensor.map T 1 (tmul x y) = _
+  simp
+
+private theorem isNormalOn_ampL : IsNormalOn univ (ampL (G := G) (F := F)) := by
+  intro r X hX
+  let B : Set (G →Lₚₜ[ℂ] G) := {Y | (show G →L[ℂ] G from Y) ∈ univ ∧
+    ‖(show G →L[ℂ] G from Y)‖ ≤ r}
+  let toOp : (G →Lₚₜ[ℂ] G) → (G →L[ℂ] G) := fun Y ↦ Y
+  refine PointwiseConvergenceCLM.tendsto_iff_forall_tendsto.mpr fun z ↦ ?_
+  change Tendsto (fun Y ↦ ampL (toOp Y) z) (𝓝[B] X) (𝓝 (ampL (toOp X) z))
+  refine ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span dense_span_tmul
+    (C := 2 * r) (by linarith [hX.2, norm_nonneg (toOp X)]) ?_ ?_ z
+  · filter_upwards [show ∀ᶠ Y in 𝓝[B] X, Y ∈ B from self_mem_nhdsWithin] with Y hY
+    rw [← map_sub]
+    exact (NonUnitalStarAlgHom.norm_apply_le ampL (toOp Y - toOp X)).trans
+      ((norm_sub_le (toOp Y) (toOp X)).trans (by linarith [hY.2, hX.2]))
+  · rintro _ ⟨x, y, rfl⟩
+    simp only [ampL_tmul]
+    have hY : Tendsto (fun Y : G →Lₚₜ[ℂ] G ↦ toOp Y x) (𝓝[B] X) (𝓝 (toOp X x)) :=
+      (continuous_eval_const x).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    exact (((tmul (E := G) (F := F)).flip y).continuous.tendsto _).comp hY
+
+/-- Split the slots of the image of `f` from the others. -/
+private theorem exists_splitUnitary {m : ℕ} (f : Fin m ↪ Fin n) :
+    ∃ (k : ℕ) (g : Fin k → Fin n)
+      (V : HilbertTensorPow H n ≃ₗᵢ[ℂ] HilbertTensorPow H m ⊗̂ HilbertTensorPow H k),
+      (∀ l j, g l ≠ f j) ∧ (∀ x, V (ptmul x) = tmul (ptmul (x ∘ f)) (ptmul (x ∘ g))) := by
+  classical
+  let C := {i : Fin n // i ∉ Set.range f}
+  let k := Fintype.card C
+  let e : Fin k ≃ C := (Fintype.equivFin C).symm
+  let g : Fin k → Fin n := fun l ↦ (e l).1
+  have hg (l j) : g l ≠ f j := fun h ↦ (e l).2 ⟨j, h.symm⟩
+  let s : Fin m ⊕ Fin k ≃ Fin n :=
+    (Equiv.sumCongr (Equiv.ofInjective f f.injective) e).trans (Equiv.Set.sumCompl (Set.range f))
+  have hsl (j) : s (.inl j) = f j := rfl
+  have hsr (l) : s (.inr l) = g l := rfl
+  let q (x : Fin n → H) := tmul (ptmul (x ∘ f)) (ptmul (x ∘ g))
+  have hq (x y : Fin n → H) : ⟪q x, q y⟫_ℂ = ⟪ptmul x, ptmul y⟫_ℂ := by
+    rw [inner_tmul, inner_ptmul, inner_ptmul, inner_ptmul,
+      ← Equiv.prod_comp s fun k ↦ ⟪x k, y k⟫_ℂ, Fintype.prod_sum_type]
+    rfl
+  obtain ⟨V, hV⟩ := exists_linearIsometry_of_inner_eq ptmul q dense_span_ptmul hq
+  have hsurj : Function.Surjective V := by
+    let R : Submodule ℂ (HilbertTensorPow H m ⊗̂ HilbertTensorPow H k) :=
+      LinearMap.range V.toLinearMap
+    have hR : IsClosed (R : Set (HilbertTensorPow H m ⊗̂ HilbertTensorPow H k)) :=
+      V.isometry.isClosedEmbedding.isClosed_range
+    have hall (v : HilbertTensorPow H m) (w : HilbertTensorPow H k) : tmul v w ∈ R := by
+      refine tmul.bilinear_mem_of_dense_span dense_span_ptmul dense_span_ptmul hR ?_ v w
+      rintro _ ⟨v, rfl⟩ _ ⟨w, rfl⟩
+      let x : Fin n → H := Sum.elim v w ∘ s.symm
+      refine ⟨ptmul x, (hV x).trans ?_⟩
+      have h₁ : x ∘ f = v := by funext j; simp [x, ← hsl]
+      have h₂ : x ∘ g = w := by funext l; simp [x, ← hsr]
+      simp only [q, h₁, h₂]
+    intro v
+    refine closure_minimal (Submodule.span_le.mpr ?_) hR (dense_span_tmul v)
+    rintro _ ⟨v, w, rfl⟩
+    exact hall v w
+  exact ⟨k, g, LinearIsometryEquiv.ofSurjective V hsurj, hg, hV⟩
+
 /-- Operators on `m` copies act on `n` copies along an injection `f` of the slots, trivially in the
 other slots, and filling the other slots with a unit vector intertwines the two actions. -/
-theorem exists_extendSlots {m : ℕ} (f : Fin m ↪ Fin n) :
+private theorem exists_extendSlots {m : ℕ} (f : Fin m ↪ Fin n) :
     ∃ ι : (HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) →⋆ₐ[ℂ]
         (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n),
       IsNormalOn univ ι ∧ (∀ j a, ι (place j a) = place (f j) a) ∧
       ∀ (ω : H), ‖ω‖ = 1 → ∃ F : HilbertTensorPow H m →ₗᵢ[ℂ] HilbertTensorPow H n,
         (∀ v, F (ptmul v) = ptmul (Function.extend f v fun _ ↦ ω)) ∧
-        ∀ T, ι T ∘L F.toContinuousLinearMap = F.toContinuousLinearMap ∘L T :=
-  sorry
+        ∀ T, ι T ∘L F.toContinuousLinearMap = F.toContinuousLinearMap ∘L T := by
+  classical
+  obtain ⟨k, g, V, hg, hV⟩ := exists_splitUnitary (H := H) f
+  let ι : (HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) →⋆ₐ[ℂ]
+      (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
+    (StarAlgHom.ofClass V.symm.conjStarAlgEquiv).comp ampL
+  have hι (T) (z : HilbertTensorPow H n) : ι T z = V.symm (ampL T (V z)) := rfl
+  refine ⟨ι, isNormalOn_ampL.comp_clm V.symm.toContinuousLinearEquiv.toContinuousLinearMap
+      V.toContinuousLinearEquiv.toContinuousLinearMap, fun j a ↦ ext_ptmul fun x ↦ ?_,
+      fun ω hω ↦ ?_⟩
+  · rw [hι, V.symm_apply_eq, hV, ampL_tmul, place_ptmul, place_ptmul, hV]
+    congr 2
+    · congr 1
+      exact (Function.update_comp_eq_of_injective x f.injective j _).symm
+    · funext l
+      simp [Function.update_of_ne (hg l j)]
+  · have hpt (v : Fin m → H) : V (ptmul (Function.extend f v fun _ ↦ ω)) =
+        tmul (ptmul v) (ptmul fun _ : Fin k ↦ ω) := by
+      rw [hV]
+      congr 2
+      · congr 1; funext j; exact f.injective.extend_apply v _ j
+      · funext l
+        exact Function.extend_apply' _ _ _ fun ⟨j, hj⟩ ↦ hg l j hj.symm
+    obtain ⟨F, hF⟩ := exists_linearIsometry_of_inner_eq
+      (ptmul : (Fin m → H) → HilbertTensorPow H m)
+      (fun v ↦ (ptmul (Function.extend f v fun _ ↦ ω) : HilbertTensorPow H n))
+      dense_span_ptmul (fun v w ↦ by
+        rw [← V.inner_map_map, hpt, hpt, inner_tmul, inner_ptmul (fun _ : Fin k ↦ ω)]
+        simp [inner_self_eq_norm_sq_to_K, hω])
+    have hF' (z : HilbertTensorPow H m) : V (F z) = tmul z (ptmul fun _ : Fin k ↦ ω) := by
+      have : (V.toContinuousLinearEquiv.toContinuousLinearMap ∘L F.toContinuousLinearMap) =
+          (tmul (E := HilbertTensorPow H m) (F := HilbertTensorPow H k)).flip
+            (ptmul fun _ : Fin k ↦ ω) := ext_ptmul fun v ↦ by
+        change V (F (ptmul v)) = tmul (ptmul v) _
+        rw [hF, hpt]
+      exact DFunLike.congr_fun this z
+    refine ⟨F, hF, fun T ↦ ContinuousLinearMap.ext fun z ↦ ?_⟩
+    change ι T (F z) = F (T z)
+    rw [hι, V.symm_apply_eq, hF', hF', ampL_tmul]
 
-/-- The action along an injection of the slots. -/
+
+/-- Star homomorphisms, the first one normal, that agree on the operators of rank one between the
+vectors of a total set are equal. -/
+private theorem eq_of_rankOne {G K : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
+    [CompleteSpace G] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {φ ψ : (G →L[ℂ] G) →⋆ₐ[ℂ] (K →L[ℂ] K)} (hφ : IsNormalOn univ φ) {D : Set G}
+    (hD : ∀ z, z ∈ closure (Submodule.span ℂ D : Set G))
+    (h : ∀ x ∈ D, ∀ y ∈ D, φ (InnerProductSpace.rankOne ℂ x y) =
+      ψ (InnerProductSpace.rankOne ℂ x y)) : φ = ψ := by
+  classical
+  let L (φ : (G →L[ℂ] G) →⋆ₐ[ℂ] (K →L[ℂ] K)) : (G →L[ℂ] G) →L[ℂ] (K →L[ℂ] K) :=
+    LinearMap.mkContinuous φ.toAlgHom.toLinearMap 1
+      fun T ↦ by simpa using NonUnitalStarAlgHom.norm_apply_le φ T
+  let R (η : G) : G →L[ℂ] (G →L[ℂ] G) := ContinuousLinearMap.smulRightL ℂ G G (innerSL ℂ η)
+  have hR (ξ η : G) : R η ξ = InnerProductSpace.rankOne ℂ ξ η := by ext; simp [R]
+  have hstar (φ : (G →L[ℂ] G) →⋆ₐ[ℂ] (K →L[ℂ] K)) (ξ η : G) :
+      φ (InnerProductSpace.rankOne ℂ ξ η) = star (φ (InnerProductSpace.rankOne ℂ η ξ)) := by
+    rw [← map_star, ContinuousLinearMap.star_eq_adjoint, InnerProductSpace.adjoint_rankOne]
+  -- Equality on a total set of left vectors gives equality for all of them.
+  have hext {η : G} (hη : ∀ x ∈ D, φ (InnerProductSpace.rankOne ℂ x η) =
+      ψ (InnerProductSpace.rankOne ℂ x η)) (ξ : G) :
+      φ (InnerProductSpace.rankOne ℂ ξ η) = ψ (InnerProductSpace.rankOne ℂ ξ η) := by
+    let N : Submodule ℂ G := LinearMap.ker ((L φ).comp (R η) - (L ψ).comp (R η)).toLinearMap
+    have hN : IsClosed (N : Set G) := ((L φ).comp (R η) - (L ψ).comp (R η)).isClosed_ker
+    have hξ : ξ ∈ N := closure_minimal (Submodule.span_le.2 fun x hx ↦ by
+      change φ (R η x) - ψ (R η x) = 0
+      rw [hR, hη x hx, sub_self]) hN (hD ξ)
+    have : φ (R η ξ) - ψ (R η ξ) = 0 := hξ
+    rwa [hR, sub_eq_zero] at this
+  have hall (ξ η : G) : φ (InnerProductSpace.rankOne ℂ ξ η) =
+      ψ (InnerProductSpace.rankOne ℂ ξ η) := by
+    refine hext (fun x hx ↦ ?_) ξ
+    rw [hstar φ, hstar ψ, hext (fun y hy ↦ h y hy x hx)]
+  refine StarAlgHom.ext fun T ↦ ContinuousLinearMap.ext fun z ↦ ?_
+  let P (s : Finset G) : G →L[ℂ] G := (Submodule.span ℂ (s : Set G)).starProjection
+  have hP (s : Finset G) (S : G →L[ℂ] G) : φ (S * P s) = ψ (S * P s) := by
+    let b := stdOrthonormalBasis ℂ (Submodule.span ℂ (s : Set G))
+    have hs : S * P s = ∑ k, InnerProductSpace.rankOne ℂ (S (b k)) (b k : G) := by
+      change S * Submodule.starProjection _ = _
+      rw [b.starProjection_eq_sum_rankOne, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun k _ ↦ by ext; simp
+    rw [hs, map_sum, map_sum]
+    exact Finset.sum_congr rfl fun k _ ↦ hall _ _
+  have hlim : Tendsto (fun s ↦ φ (P s) z) atTop (𝓝 (φ 1 z)) := by
+    refine hφ.tendsto_apply (r := 1) (Eventually.of_forall fun s ↦ ⟨mem_univ _,
+      Submodule.starProjection_norm_le _⟩) ⟨mem_univ _, ContinuousLinearMap.norm_id_le⟩
+      (fun ξ ↦ tendsto_const_nhds.congr' ?_) z
+    filter_upwards [eventually_ge_atTop {ξ}] with s hs
+    exact (Submodule.starProjection_eq_self_iff.mpr
+      (Submodule.subset_span (hs (Finset.mem_singleton_self ξ)))).symm
+  have hzero (s : Finset G) : φ T (φ (P s) z) = ψ T (φ (P s) z) := by
+    have h₁ : φ (P s) = ψ (P s) := by simpa using hP s 1
+    have h₂ := hP s T
+    rw [_root_.map_mul, _root_.map_mul, ← h₁] at h₂
+    exact DFunLike.congr_fun h₂ z
+  have := tendsto_nhds_unique (((φ T).continuous.tendsto _).comp hlim)
+    ((((ψ T).continuous.tendsto _).comp hlim).congr fun s ↦ (hzero s).symm)
+  simpa using this
+
+/-- The operator of rank one between two product vectors is a product of placed operators. -/
+private theorem rankOne_ptmul (x y : Fin n → H) : InnerProductSpace.rankOne ℂ (ptmul x) (ptmul y) =
+    ((List.finRange n).map fun i ↦ place i (InnerProductSpace.rankOne ℂ (x i) (y i))).prod :=
+  ext_ptmul fun v ↦ ext_inner_ptmul fun w ↦ by
+    rw [prod_place_ptmul _ _ (List.nodup_finRange n)]
+    simp [InnerProductSpace.rankOne_apply, inner_smul_right, Finset.prod_mul_distrib]
+
+end amp
+
+/-- The action along an injection `f` of the slots: what acts in slot `j` acts in slot `f j`. -/
 noncomputable def extendSlots {m : ℕ} (f : Fin m ↪ Fin n) :
     (HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) →⋆ₐ[ℂ]
       (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) := (exists_extendSlots f).choose
@@ -93,38 +384,22 @@ noncomputable def extendSlots {m : ℕ} (f : Fin m ↪ Fin n) :
 theorem isNormalOn_extendSlots {m : ℕ} (f : Fin m ↪ Fin n) :
     IsNormalOn univ (extendSlots (H := H) f) := (exists_extendSlots f).choose_spec.1
 
-theorem extendSlots_place {m : ℕ} (f : Fin m ↪ Fin n) (j : Fin m) (a : H →L[ℂ] H) :
+@[simp] theorem extendSlots_place {m : ℕ} (f : Fin m ↪ Fin n) (j : Fin m) (a : H →L[ℂ] H) :
     extendSlots f (place j a) = place (f j) a := (exists_extendSlots f).choose_spec.2.1 j a
 
-/-- An operator on `n` copies, acting on `n + 1` copies and trivially in the slot `k`. -/
-noncomputable def insertSlot (k : Fin (n + 1)) :
-    (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) →⋆ₐ[ℂ]
-      (HilbertTensorPow H (n + 1) →L[ℂ] HilbertTensorPow H (n + 1)) := extendSlots k.succAboveEmb
-
-theorem insertSlot_place (k : Fin (n + 1)) (j : Fin n) (a : H →L[ℂ] H) :
-    insertSlot k (place j a) = place (k.succAbove j) a := extendSlots_place _ j a
-
-theorem isNormalOn_insertSlot (k : Fin (n + 1)) : IsNormalOn univ (insertSlot (H := H) k) :=
-  isNormalOn_extendSlots _
-
-theorem insertSlot_pad (k : Fin (n + 1)) (ω : H) (hω : ‖ω‖ = 1)
-    (T : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :
-    insertSlot k T ∘L (pad ω hω k).toContinuousLinearMap =
-      (pad ω hω k).toContinuousLinearMap ∘L T := by
-  obtain ⟨F, hF, h⟩ := (exists_extendSlots (H := H) k.succAboveEmb).choose_spec.2.2 ω hω
-  have : F.toContinuousLinearMap = (pad ω hω k).toContinuousLinearMap := ext_ptmul fun v ↦ by
-    change F (ptmul v) = pad ω hω k (ptmul v)
-    rw [hF, pad_ptmul]
-    congr 1
-    ext m
-    rcases Fin.eq_self_or_eq_succAbove k m with rfl | ⟨j, rfl⟩
-    · rw [Fin.insertNth_apply_same, Function.extend_apply']
-      rintro ⟨j, hj⟩
-      exact Fin.succAbove_ne _ _ hj
-    · rw [Fin.insertNth_apply_succAbove]
-      exact k.succAboveEmb.injective.extend_apply v _ j
-  rw [← this]
-  exact h T
+/-- The extension is the only unital star homomorphism with its values on placed operators;
+normality need not be assumed. -/
+theorem eq_extendSlots {m : ℕ} (f : Fin m ↪ Fin n)
+    {φ : (HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) →⋆ₐ[ℂ]
+      (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hφ : ∀ j a, φ (place j a) = place (f j) a) : φ = extendSlots f := by
+  refine (eq_of_rankOne (isNormalOn_extendSlots f) dense_span_ptmul ?_).symm
+  rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
+  rw [rankOne_ptmul, map_list_prod, map_list_prod, List.map_map, List.map_map]
+  congr 2
+  funext i
+  change extendSlots f (place i _) = φ (place i _)
+  rw [extendSlots_place, hφ]
 
 theorem extendSlots_placePair {m : ℕ} (f : Fin m ↪ Fin n) {i j : Fin m} (h : i ≠ j)
     (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
@@ -134,18 +409,63 @@ theorem extendSlots_placePair {m : ℕ} (f : Fin m ↪ Fin n) {i j : Fin m} (h :
       change extendSlots f (placePair i j h (HilbertTensor.map a b)) = _
       rw [placePair_map, _root_.map_mul, extendSlots_place, extendSlots_place])
 
-theorem insertSlot_placePair (k : Fin (n + 1)) {i j : Fin n} (h : i ≠ j)
-    (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
-    insertSlot k (placePair i j h T) =
-      placePair (k.succAbove i) (k.succAbove j) (k.succAbove_right_injective.ne h) T :=
-  congrArg (fun φ ↦ φ T) (eq_placePair (k.succAbove i) (k.succAbove j)
-    (k.succAbove_right_injective.ne h) (φ := (insertSlot k).comp (placePair i j h)) fun a b ↦ by
-      change insertSlot k (placePair i j h (HilbertTensor.map a b)) = _
-      rw [placePair_map, _root_.map_mul, insertSlot_place, insertSlot_place])
+/-- Filling: `v j` goes to slot `f j`, and a unit vector goes to the other slots. -/
+noncomputable def fillSlots {m : ℕ} (f : Fin m ↪ Fin n) (ω : H) (hω : ‖ω‖ = 1) :
+    HilbertTensorPow H m →ₗᵢ[ℂ] HilbertTensorPow H n :=
+  ((exists_extendSlots f).choose_spec.2.2 ω hω).choose
+
+@[simp] theorem fillSlots_ptmul {m : ℕ} (f : Fin m ↪ Fin n) (ω : H) (hω : ‖ω‖ = 1) (v : Fin m → H) :
+    fillSlots f ω hω (ptmul v) = ptmul (Function.extend f v fun _ ↦ ω) :=
+  ((exists_extendSlots f).choose_spec.2.2 ω hω).choose_spec.1 v
+
+/-- Filling intertwines an operator with its extension. -/
+theorem extendSlots_fillSlots {m : ℕ} (f : Fin m ↪ Fin n) (ω : H) (hω : ‖ω‖ = 1)
+    (T : HilbertTensorPow H m →L[ℂ] HilbertTensorPow H m) :
+    extendSlots f T ∘L (fillSlots f ω hω).toContinuousLinearMap =
+      (fillSlots f ω hω).toContinuousLinearMap ∘L T :=
+  ((exists_extendSlots f).choose_spec.2.2 ω hω).choose_spec.2 T
+
+/-- Padding is filling of one slot. -/
+theorem fillSlots_succAbove (k : Fin (n + 1)) (ω : H) (hω : ‖ω‖ = 1) :
+    fillSlots k.succAboveEmb ω hω = pad ω hω k := by
+  have : (fillSlots k.succAboveEmb ω hω).toContinuousLinearMap =
+      (pad ω hω k).toContinuousLinearMap := ext_ptmul fun v ↦ by
+    change fillSlots _ ω hω (ptmul v) = pad ω hω k (ptmul v)
+    rw [fillSlots_ptmul, pad_ptmul]
+    congr 1
+    ext m
+    rcases Fin.eq_self_or_eq_succAbove k m with rfl | ⟨j, rfl⟩
+    · rw [Fin.insertNth_apply_same, Function.extend_apply']
+      rintro ⟨j, hj⟩
+      exact Fin.succAbove_ne _ _ hj
+    · rw [Fin.insertNth_apply_succAbove]
+      exact k.succAboveEmb.injective.extend_apply v _ j
+  exact LinearIsometry.ext fun z ↦ DFunLike.congr_fun this z
+
+/-- Filling with a fixed vector of `a` intertwines the tensor powers of `a`. -/
+theorem map_fillSlots {m : ℕ} (f : Fin m ↪ Fin n) {ω : H} (hω : ‖ω‖ = 1) {a : H →L[ℂ] H}
+    (ha : a ω = ω) : map n a ∘L (fillSlots f ω hω).toContinuousLinearMap =
+      (fillSlots f ω hω).toContinuousLinearMap ∘L map m a := ext_ptmul fun v ↦ by
+  change map n a (fillSlots f ω hω (ptmul v)) = fillSlots f ω hω (map m a (ptmul v))
+  rw [fillSlots_ptmul, map_ptmul, map_ptmul, fillSlots_ptmul]
+  congr 1
+  funext i
+  by_cases hi : ∃ j, f j = i
+  · obtain ⟨j, rfl⟩ := hi
+    rw [f.injective.extend_apply, f.injective.extend_apply]
+  · rw [Function.extend_apply' _ _ _ hi, Function.extend_apply' _ _ _ hi, ha]
+
+/-- Example: the tensor powers of the identity, and filling two slots of three. -/
+example (ω v w : H) (hω : ‖ω‖ = 1) :
+    fillSlots (Fin.succAboveEmb (1 : Fin 3)) ω hω (ptmul ![v, w]) = ptmul ![v, ω, w] := by
+  rw [fillSlots_succAbove, pad_ptmul]
+  congr 1
+  funext i
+  fin_cases i <;> rfl
 
 end HilbertTensorPow
 
-/-! ## 2. The gate between two transitions -/
+/-! ## 2. Gates between transitions: `transition-gate-rules` -/
 
 /-- The gate `W' W*` that turns the transition `W` into the transition `W'`. -/
 noncomputable def transitionGate (W W' : H ≃ₗᵢ[ℂ] H ⊗̂ H) : unitary (H ⊗̂ H →L[ℂ] H ⊗̂ H) :=
@@ -269,7 +589,7 @@ theorem CircleNet.HasSpatialSplit.exists_absorb_family {A : CircleNet H} (hS : A
 
 /-! ### Strong continuity in the cut -/
 
-theorem continuous_apply_of_norm_le_one {X E F : Type*} [TopologicalSpace X] [NormedAddCommGroup E]
+private theorem continuous_apply_of_norm_le_one {X E F : Type*} [TopologicalSpace X] [NormedAddCommGroup E]
     [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] {T : X → E →L[ℂ] F}
     (hT : ∀ x, ‖T x‖ ≤ 1) (hc : ∀ z, Continuous fun x ↦ T x z) {v : X → E} (hv : Continuous v) :
     Continuous fun x ↦ T x (v x) := by
@@ -294,19 +614,19 @@ variable {A : CircleNet H} {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotat
     HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
 include hR
 
-theorem norm_R_le (x : ℝ) : ‖(R x : H →L[ℂ] H)‖ ≤ 1 :=
+private theorem norm_R_le (x : ℝ) : ‖(R x : H →L[ℂ] H)‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ by
     rw [one_mul]; exact ((Unitary.linearIsometryEquiv (R x)).norm_map ξ).le
 
-theorem norm_RR_le (x : ℝ) : ‖HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H)‖ ≤ 1 :=
+private theorem norm_RR_le (x : ℝ) : ‖HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H)‖ ≤ 1 :=
   (HilbertTensor.norm_map_le _ _).trans (by
     simpa using mul_le_mul (norm_R_le hR x) (norm_R_le hR x) (norm_nonneg _) zero_le_one)
 
-theorem R_mul (x : ℝ) (ξ : H) : (R x : H →L[ℂ] H) ((R (-x) : H →L[ℂ] H) ξ) = ξ := by
+private theorem R_mul (x : ℝ) (ξ : H) : (R x : H →L[ℂ] H) ((R (-x) : H →L[ℂ] H) ξ) = ξ := by
   have h : R x * R (-x) = 1 := by rw [← hR.map_add, add_neg_cancel, hR.map_zero]
   exact congrArg (fun T : unitary (H →L[ℂ] H) ↦ (T : H →L[ℂ] H) ξ) h
 
-theorem continuous_RR (z : H ⊗̂ H) :
+private theorem continuous_RR (z : H ⊗̂ H) :
     Continuous fun x ↦ HilbertTensor.map (R x : H →L[ℂ] H) (R x : H →L[ℂ] H) z := by
   refine continuous_iff_continuousAt.2 fun x₀ ↦
     ContinuousLinearMap.tendsto_apply_of_bounded_of_dense_span HilbertTensor.dense_span_tmul
@@ -373,34 +693,34 @@ end covariant
 section gate
 variable {W W' : H ≃ₗᵢ[ℂ] H ⊗̂ H} {i j : Fin n} (h : i ≠ j)
 
-theorem placeGate_star_mul : star (placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H)) *
+private theorem placeGate_star_mul : star (placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H)) *
     placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H) = 1 := by
   rw [← map_star, ← _root_.map_mul, Unitary.coe_star_mul_self, _root_.map_one]
 
-theorem placeGate_mul_star : placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H) *
+private theorem placeGate_mul_star : placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H) *
     star (placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H)) = 1 := by
   rw [← map_star, ← _root_.map_mul, Unitary.mul_star_self_of_mem (transitionGate W W').2, _root_.map_one]
 
 /-- The placed gate as a unitary. -/
-noncomputable def placeGate (W W' : H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+private noncomputable def placeGate (W W' : H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
   ⟨placePair i j h (transitionGate W W' : H ⊗̂ H →L[ℂ] H ⊗̂ H),
     placeGate_star_mul h, placeGate_mul_star h⟩
 
-theorem conj_of_commute {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+private theorem conj_of_commute {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
     [CompleteSpace K] (G : unitary (K →L[ℂ] K)) {T T' : K →L[ℂ] K}
     (hc : (G : K →L[ℂ] K) * T = T' * G) : (G : K →L[ℂ] K) * T * star (G : K →L[ℂ] K) = T' := by
   rw [hc, mul_assoc, Unitary.mul_star_self_of_mem G.2, mul_one]
 
 /-- The gate takes the first transition to the second, in a power. -/
-theorem placeGate_mul (a : H →L[ℂ] H) :
+private theorem placeGate_mul (a : H →L[ℂ] H) :
     (placeGate h W W').val * placePair i j h (W.conjStarAlgEquiv a) =
       placePair i j h (W'.conjStarAlgEquiv a) * (placeGate h W W').val := by
   change placePair i j h _ * _ = _ * placePair i j h _
   rw [← _root_.map_mul, transitionGate_mul_conj, _root_.map_mul]
 
 /-- What both transitions take to the first copy commutes with the gate in the first slot. -/
-theorem commute_placeGate_left {e : H →L[ℂ] H} (h₁ : W.conjStarAlgEquiv e = HilbertTensor.map e 1)
+private theorem commute_placeGate_left {e : H →L[ℂ] H} (h₁ : W.conjStarAlgEquiv e = HilbertTensor.map e 1)
     (h₂ : W'.conjStarAlgEquiv e = HilbertTensor.map e 1) :
     Commute (placeGate h W W').val (place i e) := by
   have := placeGate_mul (W := W) (W' := W') h e
@@ -408,31 +728,81 @@ theorem commute_placeGate_left {e : H →L[ℂ] H} (h₁ : W.conjStarAlgEquiv e 
   exact this
 
 /-- What both transitions take to the second copy commutes with the gate in the second slot. -/
-theorem commute_placeGate_right {e : H →L[ℂ] H} (h₁ : W.conjStarAlgEquiv e = HilbertTensor.map 1 e)
+private theorem commute_placeGate_right {e : H →L[ℂ] H} (h₁ : W.conjStarAlgEquiv e = HilbertTensor.map 1 e)
     (h₂ : W'.conjStarAlgEquiv e = HilbertTensor.map 1 e) :
     Commute (placeGate h W W').val (place j e) := by
   have := placeGate_mul (W := W) (W' := W') h e
   rw [h₁, h₂, placePair_map, _root_.map_one, one_mul] at this
   exact this
 
-theorem commute_placeGate_other {k : Fin n} (hi : k ≠ i) (hj : k ≠ j) (e : H →L[ℂ] H) :
+private theorem commute_placeGate_other {k : Fin n} (hi : k ≠ i) (hj : k ≠ j) (e : H →L[ℂ] H) :
     Commute (placeGate h W W').val (place k e) :=
   (commute_place_placePair h hi hj e _).symm
 
 end gate
 
-/-! ## 4. Fine cuts -/
+/-! ### Products of placed gates -/
 
-/-- Every enlarged cell, from the beginning of the middle at its left end to the end of the middle
-at its right end, is at most `1 / 8` turns long. -/
-def IsFineCuts [NeZero n] (x r : Fin n → ℝ) : Prop :=
-  ∀ i, nextCut x i + r (i + 1) ≤ x i - r i + 1 / 8
+section products
+variable {ι : Type*} {p q : ι → Fin n} (hpq : ∀ i, p i ≠ q i)
+
+private theorem placeGate_mem {i j : Fin n} (h : i ≠ j) (W W' : H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+    placePair i j h (transitionGate W W').val ∈
+      unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) := (placeGate h W W').2
+
+/-- A product of placed gates is unitary. -/
+theorem prod_gates_mem_unitary (V V' : ι → H ≃ₗᵢ[ℂ] H ⊗̂ H) (l : List ι) :
+    (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V i) (V' i)).val).prod ∈
+      unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) :=
+  Submonoid.list_prod_mem _ fun b hb ↦ by
+    obtain ⟨i, -, rfl⟩ := List.mem_map.1 hb
+    exact placeGate_mem _ _ _
+
+/-- If a unitary `u` carries the transitions `V, V'` to `Vu, Vu'`, its tensor power carries every
+product of placed gates to the product of the new gates. -/
+theorem prod_gates_covariant (u : unitary (H →L[ℂ] H)) {V V' Vu Vu' : ι → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (h : ∀ i ξ, Vu i ((u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (u : H →L[ℂ] H) (u : H →L[ℂ] H) (V i ξ))
+    (h' : ∀ i ξ, Vu' i ((u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (u : H →L[ℂ] H) (u : H →L[ℂ] H) (V' i ξ)) (l : List ι) :
+    (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (Vu i) (Vu' i)).val).prod *
+        HilbertTensorPow.map n (u : H →L[ℂ] H) =
+      HilbertTensorPow.map n (u : H →L[ℂ] H) *
+        (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V i) (V' i)).val).prod := by
+  induction l with
+  | nil => simp
+  | cons i l ih =>
+    rw [List.map_cons, List.prod_cons, List.map_cons, List.prod_cons, mul_assoc, ih, ← mul_assoc,
+      placePair_mul_map _ (transitionGate_covariant u (h i) (h' i)), mul_assoc]
+
+/-- A product of placed gates is strongly continuous in a parameter in which every gate is. -/
+theorem continuous_prod_gates {X : Type*} [TopologicalSpace X] {V V' : X → ι → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hc : ∀ i z, Continuous fun s ↦ (transitionGate (V s i) (V' s i)).val z) (l : List ι)
+    (z : HilbertTensorPow H n) : Continuous fun s ↦
+      (l.map fun i ↦ placePair (p i) (q i) (hpq i) (transitionGate (V s i) (V' s i)).val).prod z := by
+  induction l with
+  | nil => simpa using continuous_const
+  | cons i l ih =>
+    simp only [List.map_cons, List.prod_cons, mul_apply_eq_comp]
+    have hm (s : X) := placeGate_mem (n := n) (hpq i) (V s i) (V' s i)
+    refine continuous_apply_of_norm_le_one (T := fun s ↦ placePair (p i) (q i) (hpq i)
+      (transitionGate (V s i) (V' s i)).val) (fun s ↦ norm_le_one (hm s)) (fun w ↦ ?_) ih
+    refine continuous_iff_continuousAt.2 fun s₀ ↦ ?_
+    exact (isNormalOn_placePair (E := H) _ _ (hpq i)).tendsto_apply (r := 1)
+      (a := fun s ↦ (transitionGate (V s i) (V' s i)).val)
+      (b := (transitionGate (V s₀ i) (V' s₀ i)).val)
+      (Filter.Eventually.of_forall fun s ↦ ⟨mem_univ _, norm_le_one (transitionGate _ _).2⟩)
+      ⟨mem_univ _, norm_le_one (transitionGate _ _).2⟩ (fun ξ ↦ (hc i ξ).tendsto s₀) w
+
+end products
+
+/-! ## 3. Change of cuts: `cut-change` -/
 
 namespace CircleNet
 variable {A : CircleNet H}
 
 /-- Arcs one turn apart are equal. -/
-theorem image_shift (a b : ℝ) :
+private theorem image_shift (a b : ℝ) :
     circleTurnPoint '' Ioo (a + 1) (b + 1) = circleTurnPoint '' Ioo a b := by
   ext p
   constructor
@@ -441,293 +811,43 @@ theorem image_shift (a b : ℝ) :
   · rintro ⟨t, ht, rfl⟩
     exact ⟨t + 1, ⟨by linarith [ht.1], by linarith [ht.2]⟩, circleTurnPoint_periodic t⟩
 
-theorem sub_one_ne' [NeZero n] (hn : 2 ≤ n) (i : Fin n) : i - 1 ≠ i := fun he ↦ by
+private theorem sub_one_ne' [NeZero n] (hn : 2 ≤ n) (i : Fin n) : i - 1 ≠ i := fun he ↦ by
   have h₁ : (1 : Fin n) = 0 := by simpa using sub_eq_self.1 he
   have := congrArg Fin.val h₁
   rw [Fin.val_zero, Fin.coe_ofNat_eq_mod, Nat.mod_eq_of_lt (by omega)] at this
   omega
 
-theorem IsTwoCopyTransition.left_of_subset {x r : ℝ} {h₀ : 0 < r} {h₁ : r < 1 / 8}
+private theorem IsTwoCopyTransition.left_of_subset {x r : ℝ} {h₀ : 0 < r} {h₁ : r < 1 / 8}
     {W : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hW : A.IsTwoCopyTransition x r h₀ h₁ W) {I : ProperArc}
     (hI : (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x - 1 / 8) (x - r)) {a : H →L[ℂ] H}
     (ha : a ∈ A.algebras I) : W.conjStarAlgEquiv a = HilbertTensor.map a 1 :=
   hW.left a (A.algebras.monotone hI ha)
 
-theorem IsTwoCopyTransition.right_of_subset {x r : ℝ} {h₀ : 0 < r} {h₁ : r < 1 / 8}
+private theorem IsTwoCopyTransition.right_of_subset {x r : ℝ} {h₀ : 0 < r} {h₁ : r < 1 / 8}
     {W : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hW : A.IsTwoCopyTransition x r h₀ h₁ W) {I : ProperArc}
     (hI : (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo (x + r) (x + 1 / 8)) {a : H →L[ℂ] H}
     (ha : a ∈ A.algebras I) : W.conjStarAlgEquiv a = HilbertTensor.map 1 a :=
   hW.right a (A.algebras.monotone hI ha)
 
-/-! ## 5. Insertion of a cut -/
-
-section fin
-theorem val_add_one' {m : ℕ} [NeZero m] (a : Fin m) :
+private theorem val_add_one' {m : ℕ} [NeZero m] (a : Fin m) :
     (a + 1).val = if a.val + 1 < m then a.val + 1 else 0 := by
   rw [Fin.val_add, Fin.coe_ofNat_eq_mod, Nat.add_mod_mod]
   split_ifs with h
   · exact Nat.mod_eq_of_lt h
   · rw [show a.val + 1 = m by omega, Nat.mod_self]
 
-theorem val_succAbove (i j : Fin n) :
-    (i.succ.succAbove j).val = if j.val ≤ i.val then j.val else j.val + 1 := by
-  by_cases h : j.val ≤ i.val
-  · rw [Fin.succAbove_of_castSucc_lt _ _ (by change j.val < i.val + 1; omega), ite_eq_left h]
-    rfl
-  · rw [Fin.succAbove_of_le_castSucc _ _ (by change i.val + 1 ≤ j.val; omega), ite_eq_right h]
-    rfl
-
-variable [NeZero n] (i : Fin n)
-
-theorem succAbove_self : i.succ.succAbove i = i.castSucc := by
-  apply Fin.ext; rw [val_succAbove]; simp
-
-theorem castSucc_add_one : i.castSucc + 1 = i.succ := by
-  apply Fin.ext; rw [val_add_one']; simp
-
-theorem succAbove_self_add_one : i.succ.succAbove i + 1 = i.succ := by
-  rw [succAbove_self, castSucc_add_one]
-
-theorem succ_add_one : i.succ + 1 = i.succ.succAbove (i + 1) := by
-  apply Fin.ext; rw [val_add_one', val_succAbove, val_add_one']
-  simp only [Fin.val_succ]
-  split_ifs <;> omega
-
-theorem succAbove_add_one {j : Fin n} (h : j ≠ i) :
-    i.succ.succAbove j + 1 = i.succ.succAbove (j + 1) := by
-  have h' : j.val ≠ i.val := fun e ↦ h (Fin.ext e)
-  apply Fin.ext; rw [val_add_one', val_succAbove, val_succAbove, val_add_one']
-  split_ifs <;> omega
-
-theorem nextCut_insert_succ (x : Fin n → ℝ) (t : ℝ) :
-    nextCut (Fin.insertNth (α := fun _ ↦ ℝ) i.succ t x) i.succ = nextCut x i := by
-  unfold nextCut
-  rw [succ_add_one, Fin.insertNth_apply_succAbove,
-    show (0 : Fin (n + 1)) = i.succ.succAbove 0 from Fin.ext (by rw [val_succAbove]; simp),
-    Fin.insertNth_apply_succAbove]
-  simp only [Fin.val_succ, Nat.add_lt_add_iff_right]
-
-theorem nextCut_insert_self (x : Fin n → ℝ) (t : ℝ) :
-    nextCut (Fin.insertNth (α := fun _ ↦ ℝ) i.succ t x) (i.succ.succAbove i) = t := by
-  unfold nextCut
-  rw [succAbove_self, castSucc_add_one, Fin.insertNth_apply_same, ite_eq_left]
-  simp
-
-theorem nextCut_insert_of_ne (x : Fin n → ℝ) (t : ℝ) {j : Fin n} (h : j ≠ i) :
-    nextCut (Fin.insertNth (α := fun _ ↦ ℝ) i.succ t x) (i.succ.succAbove j) = nextCut x j := by
-  have h' : j.val ≠ i.val := fun e ↦ h (Fin.ext e)
-  unfold nextCut
-  rw [succAbove_add_one i h, Fin.insertNth_apply_succAbove,
-    show (0 : Fin (n + 1)) = i.succ.succAbove 0 from Fin.ext (by rw [val_succAbove]; simp),
-    Fin.insertNth_apply_succAbove, val_succAbove]
-  have hi := i.isLt
-  split_ifs <;> first | rfl | omega
-end fin
-
 variable [NeZero n] {x r : Fin n → ℝ} {W : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
 
-/-- The refined cuts are circle cuts. -/
-theorem _root_.CftAnyons.IsCircleCuts.insert (hx : IsCircleCuts x r) (i : Fin n) {t ρ : ℝ}
-    (hρ : 0 < ρ) (hρ' : ρ < 1 / 8) (hl : x i + r i < t - ρ)
-    (hr : t + ρ < nextCut x i - r (i + 1)) :
-    IsCircleCuts (Fin.insertNth (α := fun _ ↦ ℝ) i.succ t x)
-      (Fin.insertNth (α := fun _ ↦ ℝ) i.succ ρ r) := by
-  refine ⟨fun m ↦ ?_, fun m ↦ ?_, fun m ↦ ?_⟩ <;>
-    rcases Fin.eq_self_or_eq_succAbove i.succ m with rfl | ⟨j, rfl⟩
-  · simpa using hρ
-  · simpa using hx.pos j
-  · simpa using hρ'
-  · simpa using hx.small j
-  · rw [nextCut_insert_succ, succ_add_one]
-    simpa using hr
-  · by_cases h : j = i
-    · subst h
-      rw [nextCut_insert_self, succAbove_self_add_one]
-      simp only [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_same]
-      exact hl
-    · rw [nextCut_insert_of_ne i x t h, succAbove_add_one i h]
-      simpa using hx.gap j
-
-/-- The refined cuts are fine. -/
-theorem _root_.CftAnyons.IsFineCuts.insert (hx : IsCircleCuts x r) (hf : IsFineCuts x r)
-    (i : Fin n) {t ρ : ℝ} (hρ : 0 < ρ) (hl : x i + r i < t - ρ)
-    (hr : t + ρ < nextCut x i - r (i + 1)) :
-    IsFineCuts (Fin.insertNth (α := fun _ ↦ ℝ) i.succ t x)
-      (Fin.insertNth (α := fun _ ↦ ℝ) i.succ ρ r) := by
-  have h₁ := hx.pos i
-  have h₂ := hx.pos (i + 1)
-  have h₃ := hf i
-  intro m
-  rcases Fin.eq_self_or_eq_succAbove i.succ m with rfl | ⟨j, rfl⟩
-  · rw [nextCut_insert_succ, succ_add_one]
-    simp only [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_same]
-    linarith
-  · by_cases h : j = i
-    · subst h
-      rw [nextCut_insert_self, succAbove_self_add_one]
-      simp only [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_same]
-      linarith
-    · rw [nextCut_insert_of_ne i x t h, succAbove_add_one i h]
-      simpa using hf j
-
-theorem castSucc_ne_succ (i : Fin n) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ).ne
-
-theorem placePair_congr {i i' j j' : Fin n} (hi : i = i') (hj : j = j') (h : i ≠ j) (h' : i' ≠ j')
+private theorem placePair_congr {i i' j j' : Fin n} (hi : i = i') (hj : j = j') (h : i ≠ j) (h' : i' ≠ j')
     (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) : placePair i j h T = placePair i' j' h' T := by
   subst hi hj; rfl
 
-/-- **Insertion.** Let `t` be a new cut in cell `i` with its final radius `ρ`, let `Wt` be a
-transition there, and let `S` put the enlarged old cell in the first of two copies. The gate
-`Wt S*` on the old slot of the cell and the fresh slot after it, applied to the old
-representation with an identity slot inserted, gives the pasted representation of the new cuts. No strong
-additivity, implementers or duality. -/
-theorem IsPasted.insert (hn : 2 ≤ n) (hx : IsCircleCuts x r)
-    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
-    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
-    (h : A.IsPasted x r W π) (i : Fin n) {t ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ < 1 / 8)
-    (hl : x i + r i < t - ρ) (hr : t + ρ < nextCut x i - r (i + 1))
-    (hl' : t - 1 / 8 ≤ x i - r i) (hr' : nextCut x i + r (i + 1) ≤ t + 1 / 8)
-    {Wt S : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hWt : A.IsTwoCopyTransition t ρ hρ hρ' Wt)
-    (hS : ∀ I : ProperArc, (I : Set (OnePoint ℝ)) ⊆
-      circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)) →
-        ∀ a ∈ A.algebras I, S.conjStarAlgEquiv a = HilbertTensor.map a 1) :
-    A.IsPasted (Fin.insertNth (α := fun _ ↦ ℝ) i.succ t x)
-      (Fin.insertNth (α := fun _ ↦ ℝ) i.succ ρ r)
-      (Fin.insertNth (α := fun _ ↦ H ≃ₗᵢ[ℂ] H ⊗̂ H) i.succ Wt W)
-      (fun I a ↦ (placeGate (castSucc_ne_succ i) S Wt).val *
-        insertSlot i.succ (π I a) *
-          star (placeGate (castSucc_ne_succ i) S Wt).val) := by
-  have hri := hx.pos i
-  have hrj := hx.pos (i + 1)
-  let G := placeGate (n := n + 1) (castSucc_ne_succ i) S Wt
-  -- The values of the gate on operators placed in the old slot.
-  have g₁ {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
-      circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))) {a} (ha : a ∈ A.algebras I) :
-      G.val * place i.castSucc a =
-        placePair _ _ (castSucc_ne_succ i) (Wt.conjStarAlgEquiv a) * G.val := by
-    rw [← placeGate_mul, hS I hI a ha, placePair_map, _root_.map_one, mul_one]
-  have gl {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
-      circleTurnPoint '' Ioo (x i - r i) (t - ρ)) {a} (ha : a ∈ A.algebras I) :
-      G.val * place i.castSucc a = place i.castSucc a * G.val := by
-    rw [g₁ (hI.trans (image_mono (Ioo_subset_Ioo_right (by linarith)))) ha,
-      hWt.left_of_subset (hI.trans (image_mono (Ioo_subset_Ioo_left hl'))) ha, placePair_map,
-      _root_.map_one, mul_one]
-  have gr {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
-      circleTurnPoint '' Ioo (t + ρ) (nextCut x i + r (i + 1))) {a} (ha : a ∈ A.algebras I) :
-      G.val * place i.castSucc a = place i.succ a * G.val := by
-    rw [g₁ (hI.trans (image_mono (Ioo_subset_Ioo_left (by linarith)))) ha,
-      hWt.right_of_subset (hI.trans (image_mono (Ioo_subset_Ioo_right hr'))) ha, placePair_map,
-      _root_.map_one, one_mul]
-  have gc {j : Fin n} (hj : j ≠ i) (a : H →L[ℂ] H) :
-      Commute G.val (place (i.succ.succAbove j) a) :=
-    commute_placeGate_other _
-      (fun e ↦ hj (Fin.succAbove_right_injective (e.trans (succAbove_self i).symm)))
-      (Fin.succAbove_ne _ _) a
-  refine ⟨(h.family.starAlgHom_comp (insertSlot i.succ) (isNormalOn_insertSlot _)).conj G,
-    fun m I hI a ha ↦ conj_of_commute G ?_, fun m hm I hI a ha ↦ conj_of_commute G ?_⟩ <;>
-    rcases Fin.eq_self_or_eq_succAbove i.succ m with rfl | ⟨j, rfl⟩
-  · -- the new core to the right of `t`
-    rw [nextCut_insert_succ, succ_add_one] at hI
-    simp only [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_same] at hI
-    rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo_left (by linarith)))) a ha,
-      insertSlot_place, succAbove_self]
-    exact gr (hI.trans (image_mono (Ioo_subset_Ioo_right (by linarith)))) ha
-  · by_cases hj : j = i
-    · subst hj
-      rw [nextCut_insert_self, succAbove_self_add_one] at hI
-      simp only [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_same] at hI
-      rw [h.core j I (hI.trans (image_mono (Ioo_subset_Ioo_right (by linarith)))) a ha,
-        insertSlot_place, succAbove_self]
-      exact gl (hI.trans (image_mono (Ioo_subset_Ioo_left (by linarith)))) ha
-    · rw [nextCut_insert_of_ne i x t hj, succAbove_add_one i hj] at hI
-      simp only [Fin.insertNth_apply_succAbove] at hI
-      rw [h.core j I hI a ha, insertSlot_place]
-      exact gc hj a
-  · -- the new middle
-    simp only [Fin.insertNth_apply_same] at hI ⊢
-    rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo (by linarith) (by linarith)))) a ha,
-      insertSlot_place, succAbove_self,
-      placePair_congr (eq_sub_of_add_eq (castSucc_add_one i)).symm rfl hm (castSucc_ne_succ i)]
-    exact g₁ (hI.trans (image_mono (Ioo_subset_Ioo (by linarith) (by linarith)))) ha
-  · simp only [Fin.insertNth_apply_succAbove] at hI ⊢
-    have hj₁ := sub_one_ne' hn j
-    let M : ProperArc := .ofTurnIoo (x j - r j) (x j + r j) (by linarith [hx.pos j])
-      (by linarith [hx.small j])
-    have hY := (hW j).middle a (A.algebras.monotone (show I ≤ M from hI) ha)
-    rw [h.middle j hj₁ I hI a ha, insertSlot_placePair]
-    by_cases hj : j = i + 1
-    · -- the old right middle moves to the fresh slot
-      have hji : j - 1 = i := by rw [hj, add_sub_cancel_right]
-      have hne : j ≠ i := fun e ↦ hj₁ (hji.trans e.symm)
-      have hM : (M : Set (OnePoint ℝ)) ⊆
-          circleTurnPoint '' Ioo (t + ρ) (nextCut x i + r (i + 1)) := by
-        change circleTurnPoint '' Ioo (x j - r j) (x j + r j) ⊆ _
-        rcases nextCut_eq_or x i with e | e <;> rw [e, ← hj] at hr ⊢
-        · exact image_mono (Ioo_subset_Ioo_left hr.le)
-        · rw [← image_shift]
-          exact image_mono (Ioo_subset_Ioo (by linarith) (by linarith))
-      let σ := Equiv.swap i.castSucc i.succ
-      let F : unitary (HilbertTensorPow H (n + 1) →L[ℂ] HilbertTensorPow H (n + 1)) :=
-        Unitary.linearIsometryEquiv.symm (permUnitary σ)
-      have hF {T T'} (hT : (permUnitary (E := H) σ).conjStarAlgEquiv T = T') :
-          F.val * T = T' * F.val := by
-        subst hT
-        ext z
-        simp [F, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply]
-      let C := star F.val * G.val
-      have hFF : F.val * star F.val = 1 := Unitary.mul_star_self_of_mem F.2
-      have hFF' : star F.val * F.val = 1 := Unitary.star_mul_self_of_mem F.2
-      -- `F* G` commutes with both legs, so with the tensor product.
-      have hback {T T' : HilbertTensorPow H (n + 1) →L[ℂ] HilbertTensorPow H (n + 1)}
-          (h₁ : F.val * T = T' * F.val) (h₂ : G.val * T = T' * G.val) : Commute C T := by
-        change star F.val * G.val * T = T * (star F.val * G.val)
-        have h₃ : star F.val * T' = T * star F.val := by
-          calc star F.val * T' = star F.val * (T' * F.val) * star F.val := by
-                rw [mul_assoc, mul_assoc, hFF, mul_one]
-            _ = T * star F.val := by rw [← h₁, ← mul_assoc, hFF', one_mul]
-        rw [mul_assoc, h₂, ← mul_assoc, h₃, mul_assoc]
-      have hp (k : Fin (n + 1)) (e : H →L[ℂ] H) :
-          (permUnitary (E := H) σ).conjStarAlgEquiv (place k e) = place (σ k) e :=
-        permUnitary_conj_place σ k e
-      have hs : i.succ.succAbove j ≠ i.castSucc := fun e ↦
-        hne (Fin.succAbove_right_injective (e.trans (succAbove_self i).symm))
-      have hσs : σ (i.succ.succAbove j) = i.succ.succAbove j :=
-        Equiv.swap_apply_of_ne_of_ne hs (Fin.succAbove_ne _ _)
-      have hσp : σ (i.succ.succAbove (j - 1)) = i.succ := by
-        rw [hji, succAbove_self]; exact Equiv.swap_apply_left _ _
-      have hC := commute_placePair (i.succ.succAbove (j - 1)) (i.succ.succAbove j)
-        (Fin.succAbove_right_injective.ne hj₁) _ _ (C := C)
-        (fun e he ↦ hback (hF (hp _ e)) (by
-          rw [hσp, hji, succAbove_self]; exact gr (I := M) hM he))
-        (fun e he ↦ hback (hF (hp _ e)) (by rw [hσs]; exact gc hne e)) _ hY
-      have hFY := hF (permUnitary_placePair σ
-        (i := i.succ.succAbove (j - 1)) (j := i.succ.succAbove j)
-        (Fin.succAbove_right_injective.ne hj₁) ((W j).conjStarAlgEquiv a))
-      rw [placePair_congr (sub_eq_of_eq_add (by
-        rw [succ_add_one, hj])) rfl hm (by exact (Fin.succAbove_ne _ _).symm)]
-      rw [placePair_congr hσp hσs _ (Fin.succAbove_ne _ _).symm] at hFY
-      have hGC : G.val = F.val * C := by
-        change _ = F.val * (star F.val * G.val)
-        rw [← mul_assoc, hFF, one_mul]
-      change G.val * _ = _ * G.val
-      rw [hGC, mul_assoc, hC.eq, ← mul_assoc, hFY, mul_assoc]
-    · have hji : j - 1 ≠ i := fun e ↦ hj (by rw [← e, sub_add_cancel])
-      have hc := commute_placePair (i.succ.succAbove (j - 1)) (i.succ.succAbove j)
-        (Fin.succAbove_right_injective.ne hj₁) _ _
-        (C := G.val) (fun e _ ↦ gc hji e) (fun e he ↦ by
-          by_cases hij : j = i
-          · subst hij
-            rw [succAbove_self]
-            exact gl (I := M) (image_mono (Ioo_subset_Ioo_right (by linarith))) he
-          · exact gc hij e) _ hY
-      rw [placePair_congr (eq_sub_of_add_eq (by rw [succAbove_add_one i hji, sub_add_cancel])).symm
-        rfl hm (Fin.succAbove_right_injective.ne hj₁)]
-      exact hc
-
-/-! ## 6. Change of the transition at one cut -/
+private theorem nextCut_eq_or (x : Fin n → ℝ) (i : Fin n) :
+    nextCut x i = x (i + 1) ∨ nextCut x i = x (i + 1) + 1 := by
+  simpa using nextCut_sub_one x (i + 1)
 
 /-- An arc in a turn interval that misses an inner point lies on one side of it. -/
-theorem split_at {I : ProperArc} {a b c : ℝ} (hac : a < c) (hcb : c < b) (hb : b < a + 1)
+private theorem split_at {I : ProperArc} {a b c : ℝ} (hac : a < c) (hcb : c < b) (hb : b < a + 1)
     (hI : (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo a b) (hc : circleTurnPoint c ∉ I) :
     (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo a c ∨
       (I : Set (OnePoint ℝ)) ⊆ circleTurnPoint '' Ioo c b := by
@@ -745,25 +865,8 @@ theorem split_at {I : ProperArc} {a b c : ℝ} (hac : a < c) (hcb : c < b) (hb :
   · exact Or.inr (ProperArc.le_ofTurnIoo_of_mem hcb (by linarith) hc (hout (Or.inr rfl))
       ⟨h, ht₂⟩ hpI)
 
-/-- Fine cuts are at least three (in fact more than eight). -/
-theorem _root_.CftAnyons.IsFineCuts.three_le (hx : IsCircleCuts x r) (hf : IsFineCuts x r) :
-    3 ≤ n := by
-  by_contra hlt
-  have hn := NeZero.pos n
-  rcases (show n = 1 ∨ n = 2 by omega) with rfl | rfl
-  · have h := hf 0
-    have h₁ := hx.pos 0
-    simp [nextCut] at h
-    linarith
-  · have h := hf 0
-    have h' := hf 1
-    have h₀ := hx.pos 0
-    have h₁ := hx.pos 1
-    simp [nextCut] at h h'
-    linarith
-
 /-- Moving the cut `i` changes the next cut of `i - 1` only. -/
-theorem nextCut_update (x : Fin n → ℝ) (i j : Fin n) (x' : ℝ) :
+private theorem nextCut_update (x : Fin n → ℝ) (i j : Fin n) (x' : ℝ) :
     nextCut (Function.update x i x') j =
       if j + 1 = i then nextCut x j + (x' - x i) else nextCut x j := by
   have h0 (h : ¬j.val + 1 < n) : j + 1 = 0 := by
@@ -776,12 +879,12 @@ theorem nextCut_update (x : Fin n → ℝ) (i j : Fin n) (x' : ℝ) :
   · rw [h0 h₁] at h₂; subst h₂; simp; ring
   · rw [h0 h₁] at h₂; rw [Function.update_of_ne h₂]
 
-/-- **Change of transition.** Let `W'` be any transition whose middle lies in the middle of the
+/-- Change of transition. Let `W'` be any transition whose middle lies in the middle of the
 cut `i`. If the two neighbouring middles lie in the shoulders of both transitions, the gate `W' W*` turns
 the pasted representation for the old data at `i` into the one for the new data. No
 diffeomorphism, implementer, phase, duality or inner continuity enters. The inequalities exclude
 `n = 2`: the two enlarged cells would then cover the circle and have total length at most `1 / 4`. -/
-theorem IsPasted.change (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+private theorem IsPasted.change_aux (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
     (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (h : A.IsPasted x r W π) (i : Fin n) (hi : i - 1 ≠ i) {x' r' : ℝ} (h₀ : 0 < r')
@@ -952,7 +1055,7 @@ theorem IsPasted.change (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
         · exact gc h₂ hji e
 
 /-- The distance from `x (j + 1)` to the next cut of `j` is `0` or `1` and does not depend on the cuts. -/
-theorem nextCut_sub_eq (x X : Fin n → ℝ) (j : Fin n) :
+private theorem nextCut_sub_eq (x X : Fin n → ℝ) (j : Fin n) :
     nextCut X j = nextCut x j + (X (j + 1) - x (j + 1)) := by
   unfold nextCut
   split_ifs with h
@@ -960,7 +1063,7 @@ theorem nextCut_sub_eq (x X : Fin n → ℝ) (j : Fin n) :
   · have h0 : j + 1 = 0 := Fin.ext (by rw [val_add_one', ite_eq_right h, Fin.val_zero])
     rw [h0]; ring
 
-theorem update_ite_mem {α : Type*} (l : List (Fin n)) (i : Fin n) (u v : Fin n → α) :
+private theorem update_ite_mem {α : Type*} (l : List (Fin n)) (i : Fin n) (u v : Fin n → α) :
     Function.update (fun j ↦ if j ∈ l then u j else v j) i (u i) =
       fun j ↦ if j ∈ i :: l then u j else v j := by
   funext j
@@ -968,10 +1071,10 @@ theorem update_ite_mem {α : Type*} (l : List (Fin n)) (i : Fin n) (u v : Fin n 
   · subst hj; simp
   · rw [Function.update_of_ne hj]; simp [hj]
 
-/-- **Change of all transitions**, one after the other in the order of a list `l` (its last member
+/-- Change of the transitions of a list, one after the other in the order of a list `l` (its last member
 first). With all even labels first and then all odd ones the gates of one round act on disjoint
 pairs of slots. Nothing is said about the commutation of neighbouring gates. -/
-theorem IsPasted.changeList (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+private theorem IsPasted.changeList (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
     (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (h : A.IsPasted x r W π) (hi : ∀ i : Fin n, i - 1 ≠ i) {x' r' : Fin n → ℝ}
@@ -1024,7 +1127,7 @@ theorem IsPasted.changeList (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
     have hN₁ := nextCut_sub_eq x X (i - 1)
     have hN₂ := nextCut_sub_eq x X i
     rw [sub_add_cancel] at hN₁
-    have key := ih.change hA hXQ hXW i (hi i) (h₀ i) (h₁ i) (by rw [hXi, hQi]; exact hnl i)
+    have key := ih.change_aux hA hXQ hXW i (hi i) (h₀ i) (h₁ i) (by rw [hXi, hQi]; exact hnl i)
       (by rw [hXi, hQi]; exact hnr i) (by linarith [hl i, hlo (i - 1)])
       (by linarith [hl' i, hlo (i - 1)]) (by linarith [hr i, hup (i + 1)])
       (by linarith [hr' i, hup (i + 1)]) (hW' i)
@@ -1036,30 +1139,171 @@ theorem IsPasted.changeList (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
     rw [hg]
     simp only [Submonoid.coe_mul, star_mul, mul_assoc]
 
-/-- Smaller radii keep the cuts and their fineness. -/
-theorem _root_.CftAnyons.IsCircleCuts.update (hx : IsCircleCuts x r) (i : Fin n) {r' : ℝ}
-    (h₀ : 0 < r') (hr : r' ≤ r i) : IsCircleCuts x (Function.update r i r') := by
-  have hle (j : Fin n) : Function.update r i r' j ≤ r j := by
-    by_cases h : j = i
-    · subst h; simpa using hr
-    · rw [Function.update_of_ne h]
-  refine ⟨fun j ↦ ?_, fun j ↦ (hle j).trans_lt (hx.small j), fun j ↦ ?_⟩
-  · by_cases h : j = i
-    · subst h; simpa using h₀
-    · rw [Function.update_of_ne h]; exact hx.pos j
-  · linarith [hx.gap j, hle j, hle (j + 1)]
+/-- **Change of one cut.** Let `W'` be any transition whose middle lies in the middle of the cut
+`i`. If the two neighbouring middles lie in the shoulders of both transitions, the gate from `W i` to
+`W'` turns the pasted representation for the old data at `i` into the one for the new data. -/
+theorem IsPasted.change (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) (i : Fin n) (hi : i - 1 ≠ i) {x' r' : ℝ} (h₀ : 0 < r')
+    (h₁ : r' < 1 / 8) (hnl : x i - r i ≤ x' - r') (hnr : x' + r' ≤ x i + r i)
+    (hl : nextCut x (i - 1) - 1 / 8 ≤ x (i - 1) - r (i - 1))
+    (hl' : nextCut x (i - 1) + (x' - x i) - 1 / 8 ≤ x (i - 1) - r (i - 1))
+    (hr : nextCut x i + r (i + 1) ≤ x i + 1 / 8) (hr' : nextCut x i + r (i + 1) ≤ x' + 1 / 8)
+    {W' : H ≃ₗᵢ[ℂ] H ⊗̂ H} (hW' : A.IsTwoCopyTransition x' r' h₀ h₁ W')
+    {G : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n}
+    (hG : G = placePair (i - 1) i hi (transitionGate (W i) W').val) :
+    A.IsPasted (Function.update x i x') (Function.update r i r') (Function.update W i W')
+      (fun I a ↦ G * π I a * star G) := by
+  subst hG
+  exact h.change_aux hA hx hW i hi h₀ h₁ hnl hnr hl hl' hr hr' hW'
 
-/-! ## 6a. Insertion of one cut in every cell at once -/
+/-- The gaps between the cuts add up to one turn. -/
+private theorem sum_gap (x : Fin n → ℝ) : ∑ i, (nextCut x i - x i) = 1 := by
+  have h (i : Fin n) : nextCut x i = x (i + 1) + if i = -1 then 1 else 0 := by
+    have h0 : i = -1 ↔ ¬ i.val + 1 < n := by
+      rw [eq_neg_iff_add_eq_zero, Fin.ext_iff, val_add_one', Fin.val_zero]
+      split_ifs <;> simp_all
+    unfold nextCut
+    by_cases hi : i.val + 1 < n
+    · rw [ite_eq_left hi, ite_eq_right (fun e ↦ h0.1 e hi), add_zero]
+    · rw [ite_eq_right hi, ite_eq_left (h0.2 hi), h0.2 hi, neg_add_cancel]
+  have h₁ : ∑ i, x (i + 1) = ∑ i, x i := Equiv.sum_comp (Equiv.addRight (1 : Fin n)) x
+  simp [h, Finset.sum_sub_distrib, Finset.sum_add_distrib, h₁]
+
+/-- If every gap is less than `1 / k` turns, there are more than `k` cuts. -/
+private theorem lt_of_gap_lt (x : Fin n → ℝ) {k : ℕ} (hk : 0 < k)
+    (h : ∀ i, nextCut x i - x i < 1 / k) : k < n := by
+  have h₁ : ∑ i, (nextCut x i - x i) < ∑ _i : Fin n, (1 / k : ℝ) :=
+    Finset.sum_lt_sum_of_nonempty ⟨0, Finset.mem_univ _⟩ fun i _ ↦ h i
+  rw [sum_gap, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_one_div, one_lt_div (by exact_mod_cast hk)] at h₁
+  exact_mod_cast h₁
+
+/-- **Change of all cuts.** The new data `x', r', W'` replace all old ones. The gates of the even
+labels act first, those of the odd labels after them. The hypotheses force at least nine cuts. -/
+theorem IsPasted.change_all (hA : A.IsStronglyAdditive) (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) {x' r' : Fin n → ℝ} (h₀ : ∀ i, 0 < r' i) (h₁ : ∀ i, r' i < 1 / 8)
+    (hnl : ∀ i, x i - r i ≤ x' i - r' i) (hnr : ∀ i, x' i + r' i ≤ x i + r i)
+    (hl : ∀ i, nextCut x i + r i ≤ x i + 1 / 8) (hl' : ∀ i, nextCut x' i + r i ≤ x i + 1 / 8)
+    (hr : ∀ i, nextCut x i + r (i + 1) ≤ x i + 1 / 8)
+    (hr' : ∀ i, nextCut x i + r (i + 1) ≤ x' i + 1 / 8) {W' : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hW' : ∀ i, A.IsTwoCopyTransition (x' i) (r' i) (h₀ i) (h₁ i) (W' i))
+    (hi : ∀ i : Fin n, i - 1 ≠ i) {G : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n}
+    (hG : G = (((List.finRange n).filter fun i ↦ i.val % 2 = 1).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (W i) (W' i)).val).prod *
+        (((List.finRange n).filter fun i ↦ i.val % 2 = 0).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (W i) (W' i)).val).prod) :
+    9 ≤ n ∧ G ∈ unitary (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n) ∧
+      A.IsPasted x' r' W' (fun I a ↦ G * π I a * star G) := by
+  have hmem (i : Fin n) : i ∈ (List.finRange n).filter (fun i ↦ i.val % 2 = 1) ++
+      (List.finRange n).filter (fun i ↦ i.val % 2 = 0) := by
+    simp only [List.mem_append, List.mem_filter, List.mem_finRange, true_and, decide_eq_true_eq]
+    omega
+  have hN (i : Fin n) := nextCut_sub_eq x x' (i - 1)
+  simp only [sub_add_cancel] at hN
+  have key := h.changeList hA hx hW hi h₀ h₁ hnl hnr (fun i ↦ by linarith [hl (i - 1)])
+    (fun i ↦ by linarith [hl' (i - 1), hN i]) hr hr' hW' _
+    (List.Nodup.append ((List.nodup_finRange n).filter fun i ↦ i.val % 2 = 1)
+      ((List.nodup_finRange n).filter fun i ↦ i.val % 2 = 0) (by
+        intro i h₁ h₂
+        simp only [List.mem_filter, decide_eq_true_eq] at h₁ h₂
+        omega))
+  have hG' : G = (((List.finRange n).filter (fun i ↦ i.val % 2 = 1) ++
+      (List.finRange n).filter (fun i ↦ i.val % 2 = 0)).map
+        fun i ↦ placeGate (hi i) (W i) (W' i)).prod.val := by
+    rw [hG, Submonoid.coe_list_prod, List.map_map, List.map_append, List.prod_append]
+    rfl
+  simp only [hmem, ite_true] at key
+  rw [← hG'] at key
+  exact ⟨lt_of_gap_lt x (k := 8) (by norm_num) fun i ↦ by
+    push_cast; linarith [hl i, hx.pos i], hG' ▸ Subtype.property _, key⟩
+
+/-- With an even number of cuts the gates of one round act on disjoint pairs of slots, so they
+commute. -/
+theorem commute_round (hn : Even n) {i j : Fin n} (hij : i ≠ j) (hp : i.val % 2 = j.val % 2)
+    (hi : i - 1 ≠ i) (hj : j - 1 ≠ j) (S T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
+    Commute (placePair (i - 1) i hi S) (placePair (j - 1) j hj T) := by
+  have hpar {k : Fin n} : (k - 1).val % 2 ≠ k.val % 2 := by
+    have h := val_add_one' (k - 1)
+    rw [sub_add_cancel] at h
+    obtain ⟨m, hm⟩ := hn
+    split_ifs at h <;> omega
+  exact commute_placePair_placePair _ _ (sub_left_injective.ne hij)
+    (fun e ↦ hpar (k := i) (by rw [e, hp])) (fun e ↦ hpar (k := j) (by rw [← e, hp])) hij S T
+
+/-- For covariant families of transitions the pass over all cuts is covariant under the tensor
+powers of the rotations and strongly continuous in the old and the new cuts. -/
+theorem change_all_family {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    {S S' : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS : ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
+    (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ))
+    (hi : ∀ i : Fin n, i - 1 ≠ i)
+    {G : (Fin n → ℝ) → (Fin n → ℝ) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (hG : ∀ x x', G x x' = (((List.finRange n).filter fun i ↦ i.val % 2 = 1).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (S (x i)) (S' (x' i))).val).prod *
+        (((List.finRange n).filter fun i ↦ i.val % 2 = 0).map fun i ↦
+          placePair (i - 1) i (hi i) (transitionGate (S (x i)) (S' (x' i))).val).prod) :
+    (∀ u x x', G (fun i ↦ x i + u) (fun i ↦ x' i + u) * HilbertTensorPow.map n (R u : H →L[ℂ] H) =
+        HilbertTensorPow.map n (R u : H →L[ℂ] H) * G x x') ∧
+      ∀ z, Continuous fun p : (Fin n → ℝ) × (Fin n → ℝ) ↦ G p.1 p.2 z := by
+  constructor
+  · intro u x x'
+    have h (l : List (Fin n)) := prod_gates_covariant (p := fun i ↦ i - 1) (q := id) hi (R u)
+      (V := fun i ↦ S (x i)) (V' := fun i ↦ S' (x' i)) (fun i ↦ hS u (x i))
+      (fun i ↦ hS' u (x' i)) l
+    simp only [id] at h
+    rw [hG, hG, mul_assoc, h, ← mul_assoc, h, mul_assoc]
+  · intro z
+    have hc (i : Fin n) (z : H ⊗̂ H) : Continuous fun p : (Fin n → ℝ) × (Fin n → ℝ) ↦
+        (transitionGate (S (p.1 i)) (S' (p.2 i))).val z := by
+      have hφ : Continuous fun p : (Fin n → ℝ) × (Fin n → ℝ) ↦ (p.1 i, p.2 i) := by fun_prop
+      exact (continuous_transitionGate hR hS hS' z).comp hφ
+    have h (l : List (Fin n)) := continuous_prod_gates (p := fun i ↦ i - 1) (q := id) hi
+      (V := fun (p : (Fin n → ℝ) × (Fin n → ℝ)) i ↦ S (p.1 i)) (V' := fun p i ↦ S' (p.2 i))
+      hc
+    have hu (l : List (Fin n)) (p : (Fin n → ℝ) × (Fin n → ℝ)) := norm_le_one
+      (prod_gates_mem_unitary (p := fun i ↦ i - 1) (q := id) hi (fun i ↦ S (p.1 i))
+        (fun i ↦ S' (p.2 i)) l)
+    simp only [hG, mul_apply_eq_comp]
+    exact continuous_apply_of_norm_le_one (hu _) (h _ ) (h _ z)
+
+/-- Local copy of `vacuum-intertwiner`, planned for `Defs/VacuumIntertwiner.lean`. -/
+def IsVacuumIntertwiner {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (S : H →L[ℂ] K) : Prop :=
+  ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a
+
+omit [NeZero n] in
+/-- A unitary carries intertwiners from the vacuum to intertwiners from the vacuum. -/
+theorem intertwiner_conj {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] {G : K →L[ℂ] K} (hG : G ∈ unitary (K →L[ℂ] K))
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {J : H →L[ℂ] K}
+    (hJ : A.IsVacuumIntertwiner π J) :
+    A.IsVacuumIntertwiner (fun I a ↦ G * π I a * star G) (G ∘L J) := by
+  intro I a ha
+  have hG : star G * G = 1 := Unitary.star_mul_self_of_mem hG
+  ext ξ
+  have h₁ := congrArg (fun S : K →L[ℂ] K ↦ S (J ξ)) hG
+  have h₂ := congrArg (fun S : H →L[ℂ] K ↦ S ξ) (hJ I a ha)
+  simp only [ContinuousLinearMap.comp_apply, mul_apply_eq_comp, one_apply_eq_self] at h₁ h₂ ⊢
+  rw [h₁, h₂]
+
+
+/-! ## 4. Insertion of cuts: `refinement-gates` -/
 
 section all
 
 /-- The new label of the old slot or cut `i`. -/
-def evS : Fin n ↪ Fin (2 * n) := ⟨fun i ↦ ⟨2 * i.val, by omega⟩, fun i j h ↦ by
+def evenLabel : Fin n ↪ Fin (2 * n) := ⟨fun i ↦ ⟨2 * i.val, by omega⟩, fun i j h ↦ by
   have := congrArg Fin.val h
   exact Fin.ext (by simpa using this)⟩
 
 /-- The label of the fresh slot and of the new cut in cell `i`. -/
-def odS : Fin n ↪ Fin (2 * n) := ⟨fun i ↦ ⟨2 * i.val + 1, by omega⟩, fun i j h ↦ by
+def oddLabel : Fin n ↪ Fin (2 * n) := ⟨fun i ↦ ⟨2 * i.val + 1, by omega⟩, fun i j h ↦ by
   have := congrArg Fin.val h
   exact Fin.ext (by simpa using this)⟩
 
@@ -1068,69 +1312,69 @@ def interleave {α : Type*} (u v : Fin n → α) (m : Fin (2 * n)) : α :=
   if m.val % 2 = 0 then u ⟨m.val / 2, by omega⟩ else v ⟨m.val / 2, by omega⟩
 
 omit [NeZero n] in
-theorem val_evS (i : Fin n) : (evS i).val = 2 * i.val := rfl
+theorem val_evenLabel (i : Fin n) : (evenLabel i).val = 2 * i.val := rfl
 omit [NeZero n] in
-theorem val_odS (i : Fin n) : (odS i).val = 2 * i.val + 1 := rfl
+theorem val_oddLabel (i : Fin n) : (oddLabel i).val = 2 * i.val + 1 := rfl
 
 omit [NeZero n] in
-theorem interleave_ev {α : Type*} (u v : Fin n → α) (i : Fin n) : interleave u v (evS i) = u i := by
+theorem interleave_evenLabel {α : Type*} (u v : Fin n → α) (i : Fin n) : interleave u v (evenLabel i) = u i := by
   unfold interleave
-  rw [ite_eq_left (by rw [val_evS]; omega)]
-  exact congrArg u (Fin.ext (by change (evS i).val / 2 = i.val; rw [val_evS]; omega))
+  rw [ite_eq_left (by rw [val_evenLabel]; omega)]
+  exact congrArg u (Fin.ext (by change (evenLabel i).val / 2 = i.val; rw [val_evenLabel]; omega))
 
 omit [NeZero n] in
-theorem interleave_od {α : Type*} (u v : Fin n → α) (i : Fin n) : interleave u v (odS i) = v i := by
+theorem interleave_oddLabel {α : Type*} (u v : Fin n → α) (i : Fin n) : interleave u v (oddLabel i) = v i := by
   unfold interleave
-  rw [ite_eq_right (by rw [val_odS]; omega)]
-  exact congrArg v (Fin.ext (by change (odS i).val / 2 = i.val; rw [val_odS]; omega))
+  rw [ite_eq_right (by rw [val_oddLabel]; omega)]
+  exact congrArg v (Fin.ext (by change (oddLabel i).val / 2 = i.val; rw [val_oddLabel]; omega))
 
 omit [NeZero n] in
-theorem ev_or_od (m : Fin (2 * n)) : (∃ i, m = evS i) ∨ ∃ i, m = odS i := by
+theorem eq_evenLabel_or_oddLabel (m : Fin (2 * n)) : (∃ i, m = evenLabel i) ∨ ∃ i, m = oddLabel i := by
   rcases Nat.mod_two_eq_zero_or_one m.val with h | h
-  · exact Or.inl ⟨⟨m.val / 2, by omega⟩, Fin.ext (by rw [val_evS]; dsimp only; omega)⟩
-  · exact Or.inr ⟨⟨m.val / 2, by omega⟩, Fin.ext (by rw [val_odS]; dsimp only; omega)⟩
+  · exact Or.inl ⟨⟨m.val / 2, by omega⟩, Fin.ext (by rw [val_evenLabel]; dsimp only; omega)⟩
+  · exact Or.inr ⟨⟨m.val / 2, by omega⟩, Fin.ext (by rw [val_oddLabel]; dsimp only; omega)⟩
 
 omit [NeZero n] in
-theorem ev_ne_od (i j : Fin n) : evS i ≠ odS j := fun h ↦ by
+theorem evenLabel_ne_oddLabel (i j : Fin n) : evenLabel i ≠ oddLabel j := fun h ↦ by
   have := congrArg Fin.val h
-  rw [val_evS, val_odS] at this
+  rw [val_evenLabel, val_oddLabel] at this
   omega
 
-theorem ev_add_one (i : Fin n) : evS i + 1 = odS i := by
+theorem evenLabel_add_one (i : Fin n) : evenLabel i + 1 = oddLabel i := by
   apply Fin.ext
-  rw [val_add_one', val_evS, val_odS, ite_eq_left (by omega)]
+  rw [val_add_one', val_evenLabel, val_oddLabel, ite_eq_left (by omega)]
 
-theorem od_add_one (i : Fin n) : odS i + 1 = evS (i + 1) := by
+theorem oddLabel_add_one (i : Fin n) : oddLabel i + 1 = evenLabel (i + 1) := by
   apply Fin.ext
-  rw [val_add_one', val_odS, val_evS, val_add_one']
+  rw [val_add_one', val_oddLabel, val_evenLabel, val_add_one']
   split_ifs <;> omega
 
-theorem nextCut_ev (x y : Fin n → ℝ) (i : Fin n) : nextCut (interleave x y) (evS i) = y i := by
+theorem nextCut_evenLabel (x y : Fin n → ℝ) (i : Fin n) : nextCut (interleave x y) (evenLabel i) = y i := by
   unfold nextCut
-  rw [ite_eq_left (by rw [val_evS]; omega), ev_add_one, interleave_od]
+  rw [ite_eq_left (by rw [val_evenLabel]; omega), evenLabel_add_one, interleave_oddLabel]
 
-theorem nextCut_od (x y : Fin n → ℝ) (i : Fin n) :
-    nextCut (interleave x y) (odS i) = nextCut x i := by
+theorem nextCut_oddLabel (x y : Fin n → ℝ) (i : Fin n) :
+    nextCut (interleave x y) (oddLabel i) = nextCut x i := by
   unfold nextCut
-  rw [od_add_one, interleave_ev, show (0 : Fin (2 * n)) = evS 0 from Fin.ext (by
-    rw [val_evS, Fin.val_zero, Fin.val_zero]), interleave_ev, val_odS]
+  rw [oddLabel_add_one, interleave_evenLabel, show (0 : Fin (2 * n)) = evenLabel 0 from Fin.ext (by
+    rw [val_evenLabel, Fin.val_zero, Fin.val_zero]), interleave_evenLabel, val_oddLabel]
   split_ifs <;> first | rfl | omega
 
 theorem _root_.CftAnyons.IsCircleCuts.interleave {y ρ : Fin n → ℝ} (hx : IsCircleCuts x r)
     (hρ : ∀ i, 0 < ρ i) (hρ' : ∀ i, ρ i < 1 / 8) (hl : ∀ i, x i + r i < y i - ρ i)
     (hr : ∀ i, y i + ρ i < nextCut x i - r (i + 1)) :
     IsCircleCuts (interleave x y) (interleave r ρ) := by
-  refine ⟨fun m ↦ ?_, fun m ↦ ?_, fun m ↦ ?_⟩ <;> rcases ev_or_od m with ⟨i, rfl⟩ | ⟨i, rfl⟩
-  · rw [interleave_ev]; exact hx.pos i
-  · rw [interleave_od]; exact hρ i
-  · rw [interleave_ev]; exact hx.small i
-  · rw [interleave_od]; exact hρ' i
-  · rw [nextCut_ev, ev_add_one, interleave_ev, interleave_ev, interleave_od]; exact hl i
-  · rw [nextCut_od, od_add_one, interleave_ev, interleave_od, interleave_od]; exact hr i
+  refine ⟨fun m ↦ ?_, fun m ↦ ?_, fun m ↦ ?_⟩ <;> rcases eq_evenLabel_or_oddLabel m with ⟨i, rfl⟩ | ⟨i, rfl⟩
+  · rw [interleave_evenLabel]; exact hx.pos i
+  · rw [interleave_oddLabel]; exact hρ i
+  · rw [interleave_evenLabel]; exact hx.small i
+  · rw [interleave_oddLabel]; exact hρ' i
+  · rw [nextCut_evenLabel, evenLabel_add_one, interleave_evenLabel, interleave_evenLabel, interleave_oddLabel]; exact hl i
+  · rw [nextCut_oddLabel, oddLabel_add_one, interleave_evenLabel, interleave_oddLabel, interleave_oddLabel]; exact hr i
 
 omit [NeZero n] in
 /-- A product of operators acts through its factor `i` where the others commute. -/
-theorem prod_mul_of_factor {ι G : Type*} [Monoid G] {l : List ι} (hl : l.Nodup) (g : ι → G)
+private theorem prod_mul_of_factor {ι G : Type*} [Monoid G] {l : List ι} (hl : l.Nodup) (g : ι → G)
     {i : ι} (hi : i ∈ l) {T T' : G} (h : g i * T = T' * g i)
     (hc : ∀ j, j ≠ i → Commute (g j) T ∧ Commute (g j) T') :
     (l.map g).prod * T = T' * (l.map g).prod := by
@@ -1151,19 +1395,19 @@ theorem prod_mul_of_factor {ι G : Type*} [Monoid G] {l : List ι} (hl : l.Nodup
         (hc k hk).2.eq, mul_assoc]
 
 /-- The product of the insertion gates of all cells. They act on disjoint pairs of slots. -/
-noncomputable def insertGates (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
+private noncomputable def insertGates (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) :
     unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
-  ((List.finRange n).map fun i ↦ placeGate (ev_ne_od i i) (S i) (V i)).prod
+  ((List.finRange n).map fun i ↦ placeGate (evenLabel_ne_oddLabel i i) (S i) (V i)).prod
 
 omit [NeZero n] in
-theorem insertGates_val (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) : (insertGates S V).val =
-    ((List.finRange n).map fun i ↦ (placeGate (ev_ne_od i i) (S i) (V i)).val).prod := by
+private theorem insertGates_val (S V : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H) : (insertGates S V).val =
+    ((List.finRange n).map fun i ↦ (placeGate (evenLabel_ne_oddLabel i i) (S i) (V i)).val).prod := by
   rw [insertGates, Submonoid.coe_list_prod, List.map_map]
   rfl
 
-/-- **Insertion in every cell at once.** One new cut `y i` in each cell `i`. The old slot `i` becomes
+/-- Insertion in every cell at once. One new cut `y i` in each cell `i`. The old slot `i` becomes
 `2 i`, the fresh slot after it is `2 i + 1`. -/
-theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
+private theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
     (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
     (h : A.IsPasted x r W π) {y ρ : Fin n → ℝ} (hρ : ∀ i, 0 < ρ i) (hρ' : ∀ i, ρ i < 1 / 8)
@@ -1175,59 +1419,59 @@ theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
       circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)) →
         ∀ a ∈ A.algebras I, (S i).conjStarAlgEquiv a = HilbertTensor.map a 1) :
     A.IsPasted (interleave x y) (interleave r ρ) (interleave W V)
-      (fun I a ↦ (insertGates S V).val * extendSlots evS (π I a) * star (insertGates S V).val) := by
+      (fun I a ↦ (insertGates S V).val * extendSlots evenLabel (π I a) * star (insertGates S V).val) := by
   let G := insertGates S V
   -- The product acts on what is placed in the slots of cell `i` through the gate of cell `i`.
   have factor (i : Fin n) {T T' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
       (hT : (transitionGate (S i) (V i)).val * T = T' * (transitionGate (S i) (V i)).val) :
-      G.val * placePair _ _ (ev_ne_od i i) T = placePair _ _ (ev_ne_od i i) T' * G.val := by
+      G.val * placePair _ _ (evenLabel_ne_oddLabel i i) T = placePair _ _ (evenLabel_ne_oddLabel i i) T' * G.val := by
     rw [show G.val = _ from insertGates_val S V]
     have hc (j : Fin n) (hj : j ≠ i) (T : H ⊗̂ H →L[ℂ] H ⊗̂ H) :
-        Commute (placeGate (ev_ne_od j j) (S j) (V j)).val (placePair _ _ (ev_ne_od i i) T) :=
-      commute_placePair_placePair _ _ (evS.injective.ne hj) (ev_ne_od j i) (ev_ne_od i j).symm
-        (odS.injective.ne hj) _ _
+        Commute (placeGate (evenLabel_ne_oddLabel j j) (S j) (V j)).val (placePair _ _ (evenLabel_ne_oddLabel i i) T) :=
+      commute_placePair_placePair _ _ (evenLabel.injective.ne hj) (evenLabel_ne_oddLabel j i) (evenLabel_ne_oddLabel i j).symm
+        (oddLabel.injective.ne hj) _ _
     refine prod_mul_of_factor (List.nodup_finRange n)
-      (fun i ↦ (placeGate (ev_ne_od i i) (S i) (V i)).val) (List.mem_finRange i) ?_
+      (fun i ↦ (placeGate (evenLabel_ne_oddLabel i i) (S i) (V i)).val) (List.mem_finRange i) ?_
       fun j hj ↦ ⟨hc j hj T, hc j hj T'⟩
     change placePair _ _ _ _ * _ = _ * placePair _ _ _ _
     rw [← _root_.map_mul, hT, _root_.map_mul]
   have hev (i : Fin n) (a : H →L[ℂ] H) :
-      placePair _ _ (ev_ne_od i i) (HilbertTensor.map a 1) = place (evS i) a := by
+      placePair _ _ (evenLabel_ne_oddLabel i i) (HilbertTensor.map a 1) = place (evenLabel i) a := by
     rw [placePair_map, _root_.map_one, mul_one]
   have hod (i : Fin n) (a : H →L[ℂ] H) :
-      placePair _ _ (ev_ne_od i i) (HilbertTensor.map 1 a) = place (odS i) a := by
+      placePair _ _ (evenLabel_ne_oddLabel i i) (HilbertTensor.map 1 a) = place (oddLabel i) a := by
     rw [placePair_map, _root_.map_one, one_mul]
   have g₁ (i : Fin n) {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
       circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1))) {a} (ha : a ∈ A.algebras I) :
-      G.val * place (evS i) a =
-        placePair _ _ (ev_ne_od i i) ((V i).conjStarAlgEquiv a) * G.val := by
+      G.val * place (evenLabel i) a =
+        placePair _ _ (evenLabel_ne_oddLabel i i) ((V i).conjStarAlgEquiv a) * G.val := by
     rw [← hev, ← hS i I hI a ha]
     exact factor i (transitionGate_mul_conj _ _ a)
   have gl (i : Fin n) {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
       circleTurnPoint '' Ioo (x i - r i) (y i - ρ i)) {a} (ha : a ∈ A.algebras I) :
-      G.val * place (evS i) a = place (evS i) a * G.val := by
+      G.val * place (evenLabel i) a = place (evenLabel i) a * G.val := by
     rw [g₁ i (hI.trans (image_mono (Ioo_subset_Ioo_right
         (by linarith [hr i, hρ i, hx.pos (i + 1)])))) ha,
       (hV i).left_of_subset (hI.trans (image_mono (Ioo_subset_Ioo_left (hl' i)))) ha, hev]
   have gr (i : Fin n) {I : ProperArc} (hI : (I : Set (OnePoint ℝ)) ⊆
       circleTurnPoint '' Ioo (y i + ρ i) (nextCut x i + r (i + 1))) {a} (ha : a ∈ A.algebras I) :
-      G.val * place (evS i) a = place (odS i) a * G.val := by
+      G.val * place (evenLabel i) a = place (oddLabel i) a * G.val := by
     rw [g₁ i (hI.trans (image_mono (Ioo_subset_Ioo_left
         (by linarith [hl i, hρ i, hx.pos i])))) ha,
       (hV i).right_of_subset (hI.trans (image_mono (Ioo_subset_Ioo_right (hr' i)))) ha, hod]
-  refine ⟨(h.family.starAlgHom_comp (extendSlots evS) (isNormalOn_extendSlots _)).conj G,
+  refine ⟨(h.family.starAlgHom_comp (extendSlots evenLabel) (isNormalOn_extendSlots _)).conj G,
     fun m I hI a ha ↦ conj_of_commute G ?_, fun m hm I hI a ha ↦ conj_of_commute G ?_⟩ <;>
-    rcases ev_or_od m with ⟨i, rfl⟩ | ⟨i, rfl⟩
-  · rw [nextCut_ev, ev_add_one, interleave_ev, interleave_ev, interleave_od] at hI
+    rcases eq_evenLabel_or_oddLabel m with ⟨i, rfl⟩ | ⟨i, rfl⟩
+  · rw [nextCut_evenLabel, evenLabel_add_one, interleave_evenLabel, interleave_evenLabel, interleave_oddLabel] at hI
     rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo_right
       (by linarith [hr i, hρ i])))) a ha, extendSlots_place]
     exact gl i (hI.trans (image_mono (Ioo_subset_Ioo_left (by linarith [hx.pos i])))) ha
-  · rw [nextCut_od, od_add_one, interleave_ev, interleave_od, interleave_od] at hI
+  · rw [nextCut_oddLabel, oddLabel_add_one, interleave_evenLabel, interleave_oddLabel, interleave_oddLabel] at hI
     rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo_left
       (by linarith [hl i, hρ i])))) a ha, extendSlots_place]
     exact gr i (hI.trans (image_mono (Ioo_subset_Ioo_right (by linarith [hx.pos (i + 1)])))) ha
   · -- an old middle: its left leg moves to the fresh slot of the cell before it
-    simp only [interleave_ev] at hI ⊢
+    simp only [interleave_evenLabel] at hI ⊢
     have hj₁ := sub_one_ne' hn i
     let M : ProperArc := .ofTurnIoo (x i - r i) (x i + r i) (by linarith [hx.pos i])
       (by linarith [hx.small i])
@@ -1242,7 +1486,7 @@ theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
       · exact image_mono (Ioo_subset_Ioo_left hr₁.le)
       · rw [← image_shift]
         exact image_mono (Ioo_subset_Ioo (by linarith) (by linarith))
-    let σ := Equiv.swap (evS (i - 1)) (odS (i - 1))
+    let σ := Equiv.swap (evenLabel (i - 1)) (oddLabel (i - 1))
     let F : unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) :=
       Unitary.linearIsometryEquiv.symm (permUnitary σ)
     have hF {T T'} (hT : (permUnitary (E := H) σ).conjStarAlgEquiv T = T') :
@@ -1261,161 +1505,109 @@ theorem IsPasted.insertAll (hn : 2 ≤ n) (hx : IsCircleCuts x r)
               rw [mul_assoc, mul_assoc, hFF, mul_one]
           _ = T * star F.val := by rw [← h₁, ← mul_assoc, hFF', one_mul]
       rw [mul_assoc, h₂, ← mul_assoc, h₃, mul_assoc]
-    have hσs : σ (evS i) = evS i :=
-      Equiv.swap_apply_of_ne_of_ne (evS.injective.ne hj₁.symm) (ev_ne_od _ _)
-    have hσp : σ (evS (i - 1)) = odS (i - 1) := Equiv.swap_apply_left _ _
-    have hC := commute_placePair (evS (i - 1)) (evS i) (evS.injective.ne hj₁) _ _ (C := C)
+    have hσs : σ (evenLabel i) = evenLabel i :=
+      Equiv.swap_apply_of_ne_of_ne (evenLabel.injective.ne hj₁.symm) (evenLabel_ne_oddLabel _ _)
+    have hσp : σ (evenLabel (i - 1)) = oddLabel (i - 1) := Equiv.swap_apply_left _ _
+    have hC := commute_placePair (evenLabel (i - 1)) (evenLabel i) (evenLabel.injective.ne hj₁) _ _ (C := C)
       (fun e he ↦ hback (hF (permUnitary_conj_place σ _ e)) (by
         rw [hσp]; exact gr (i - 1) (I := M) hM he))
       (fun e he ↦ hback (hF (permUnitary_conj_place σ _ e)) (by
         rw [hσs]
         exact gl i (I := M) (image_mono (Ioo_subset_Ioo_right (hl i).le)) he)) _ hY
-    have hFY := hF (permUnitary_placePair σ (evS.injective.ne hj₁) ((W i).conjStarAlgEquiv a))
-    rw [placePair_congr (sub_eq_of_eq_add (by rw [od_add_one, sub_add_cancel])) rfl hm
-      (ev_ne_od _ _).symm]
-    rw [placePair_congr hσp hσs _ (ev_ne_od _ _).symm] at hFY
+    have hFY := hF (permUnitary_placePair σ (evenLabel.injective.ne hj₁) ((W i).conjStarAlgEquiv a))
+    rw [placePair_congr (sub_eq_of_eq_add (by rw [oddLabel_add_one, sub_add_cancel])) rfl hm
+      (evenLabel_ne_oddLabel _ _).symm]
+    rw [placePair_congr hσp hσs _ (evenLabel_ne_oddLabel _ _).symm] at hFY
     have hGC : G.val = F.val * C := by
       change _ = F.val * (star F.val * G.val)
       rw [← mul_assoc, hFF, one_mul]
     change G.val * _ = _ * G.val
     rw [hGC, mul_assoc, hC.eq, ← mul_assoc, hFY, mul_assoc]
-  · simp only [interleave_od] at hI ⊢
+  · simp only [interleave_oddLabel] at hI ⊢
     rw [h.core i I (hI.trans (image_mono (Ioo_subset_Ioo (by linarith [hl i])
       (by linarith [hr i])))) a ha, extendSlots_place,
-      placePair_congr (sub_eq_of_eq_add (ev_add_one i).symm) rfl hm (ev_ne_od i i)]
+      placePair_congr (sub_eq_of_eq_add (evenLabel_add_one i).symm) rfl hm (evenLabel_ne_oddLabel i i)]
     exact g₁ i (hI.trans (image_mono (Ioo_subset_Ioo (by linarith [hl i, hρ i, hx.pos i])
       (by linarith [hr i, hρ i, hx.pos (i + 1)])))) ha
 
 end all
 
-/-! ## 7. Vacuum intertwiners -/
-
-/-- A gate carries intertwiners to intertwiners. -/
-theorem intertwiner_conj {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
-    [CompleteSpace K] (G : unitary (K →L[ℂ] K)) {T : K →L[ℂ] K} {a : H →L[ℂ] H} {J : H →L[ℂ] K}
-    (h : T ∘L J = J ∘L a) : (G.val * T * star G.val) ∘L (G.val ∘L J) = (G.val ∘L J) ∘L a := by
-  have hG : star G.val * G.val = 1 := Unitary.star_mul_self_of_mem G.2
-  ext ξ
-  have h₁ := congrArg (fun S : K →L[ℂ] K ↦ S (J ξ)) hG
-  have h₂ := congrArg (fun S : H →L[ℂ] K ↦ S ξ) h
-  simp only [ContinuousLinearMap.comp_apply, mul_apply_eq_comp, one_apply_eq_self] at h₁ h₂ ⊢
-  rw [h₁, h₂]
-
-/-- Adjoining a unit vector carries intertwiners to intertwiners. -/
-theorem intertwiner_pad (k : Fin (n + 1)) (ω : H) (hω : ‖ω‖ = 1)
-    {T : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n} {a : H →L[ℂ] H}
-    {J : H →L[ℂ] HilbertTensorPow H n} (h : T ∘L J = J ∘L a) :
-    insertSlot k T ∘L ((pad ω hω k).toContinuousLinearMap ∘L J) =
-      ((pad ω hω k).toContinuousLinearMap ∘L J) ∘L a := by
-  rw [← ContinuousLinearMap.comp_assoc, insertSlot_pad, ContinuousLinearMap.comp_assoc, h,
-    ContinuousLinearMap.comp_assoc]
-
-/-! ## 8. Gates at neighbouring cuts commute -/
-
-section
-open HilbertTensor InnerProductSpace
-omit [NeZero n]
-
-/-- What commutes with all `a ⊗ 1` is some `1 ⊗ c`. -/
-theorem exists_eq_map_one_left {C : H ⊗̂ H →L[ℂ] H ⊗̂ H}
-    (hC : ∀ a : H →L[ℂ] H, Commute C (HilbertTensor.map a 1)) :
-    ∃ c : H →L[ℂ] H, C = HilbertTensor.map 1 c := by
-  rcases subsingleton_or_nontrivial H with hs | hs
-  · exact ⟨0, ext_tmul fun x y ↦ by rw [Subsingleton.elim x 0]; simp⟩
-  obtain ⟨ξ, hξ⟩ := exists_norm_eq H zero_le_one
-  refine ⟨(tmul ξ : H →L[ℂ] H ⊗̂ H).adjoint ∘L C ∘L tmul ξ, ext_tmul fun x y ↦
-    HilbertTensor.ext_inner_left fun x' y' ↦ ?_⟩
-  have h₁ : tmul x y = HilbertTensor.map (rankOne ℂ x ξ) 1 (tmul ξ y) := by
-    simp [rankOne_apply, hξ]
-  have h₂ : C (tmul x y) = HilbertTensor.map (rankOne ℂ x ξ) 1 (C (tmul ξ y)) := by
-    rw [h₁]
-    exact congrArg (fun T : H ⊗̂ H →L[ℂ] H ⊗̂ H ↦ T (tmul ξ y)) (hC (rankOne ℂ x ξ)).eq
-  rw [h₂, ← ContinuousLinearMap.adjoint_inner_left, HilbertTensor.adjoint_map]
-  simp only [map_tmul, adjoint_rankOne, rankOne_apply, inner_tmul, map_smul,
-    smul_apply, inner_smul_left, inner_conj_symm, one_apply_eq_self]
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right]
-  simp [ContinuousLinearMap.one_def, ContinuousLinearMap.adjoint_id]
-
-/-- `1 ⊗ c` and `1 ⊗ b` commute only if `c` and `b` do. -/
-theorem commute_of_map_one_left {c b : H →L[ℂ] H}
-    (h : Commute (HilbertTensor.map (1 : H →L[ℂ] H) c) (HilbertTensor.map 1 b)) :
-    Commute c b := by
-  ext y
-  rcases eq_or_ne (c (b y) - b (c y)) 0 with h₀ | h₀
-  · exact sub_eq_zero.1 h₀
-  have := congrArg (fun T : H ⊗̂ H →L[ℂ] H ⊗̂ H ↦ T (tmul (c (b y) - b (c y)) y)) h.eq
-  simp only [mul_apply_eq_comp, map_tmul, one_apply_eq_self] at this
-  rw [← sub_eq_zero, ← map_sub, ← norm_eq_zero, norm_tmul] at this
-  simp [h₀] at this
-
-end
+/-- **Insertion of one cut in every cell.** The new cut `y i` lies in cell `i`, the old slot `i`
+becomes `2 i` and the fresh slot after it is `2 i + 1`. The unitary `S i` absorbs a fresh copy next to
+the enlarged cell `i`. The hypotheses force at least five cuts. -/
+theorem IsPasted.insert_all (hx : IsCircleCuts x r)
+    (hW : ∀ i, A.IsTwoCopyTransition (x i) (r i) (hx.pos i) (hx.small i) (W i))
+    {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
+    (h : A.IsPasted x r W π) {y ρ : Fin n → ℝ} (hρ : ∀ i, 0 < ρ i) (hρ' : ∀ i, ρ i < 1 / 8)
+    (hl : ∀ i, x i + r i < y i - ρ i) (hr : ∀ i, y i + ρ i < nextCut x i - r (i + 1))
+    (hl' : ∀ i, y i - 1 / 8 ≤ x i - r i) (hr' : ∀ i, nextCut x i + r (i + 1) ≤ y i + 1 / 8)
+    {V S : Fin n → H ≃ₗᵢ[ℂ] H ⊗̂ H}
+    (hV : ∀ i, A.IsTwoCopyTransition (y i) (ρ i) (hρ i) (hρ' i) (V i))
+    (hS : ∀ i, ∀ I : ProperArc, (I : Set (OnePoint ℝ)) ⊆
+      circleTurnPoint '' Ioo (x i - r i) (nextCut x i + r (i + 1)) →
+        ∀ a ∈ A.algebras I, (S i).conjStarAlgEquiv a = HilbertTensor.map a 1)
+    {G : HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)}
+    (hG : G = ((List.finRange n).map fun i ↦ placePair (evenLabel i) (oddLabel i)
+      (evenLabel_ne_oddLabel i i) (transitionGate (S i) (V i)).val).prod) :
+    5 ≤ n ∧ G ∈ unitary (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n)) ∧
+      IsCircleCuts (interleave x y) (interleave r ρ) ∧
+      A.IsPasted (interleave x y) (interleave r ρ) (interleave W V)
+        (fun I a ↦ G * extendSlots evenLabel (π I a) * star G) := by
+  have h5 : 5 ≤ n := lt_of_gap_lt x (k := 4) (by norm_num) fun i ↦ by
+    push_cast; linarith [hl' i, hr' i, hx.pos i, hx.pos (i + 1)]
+  have hG' : G = (insertGates S V).val := by rw [hG, insertGates_val]; rfl
+  subst hG'
+  exact ⟨h5, (insertGates S V).2, hx.interleave hρ hρ' hl hr,
+    h.insertAll (by omega) hx hW hρ hρ' hl hr hl' hr' hV hS⟩
 
 omit [NeZero n] in
-/-- Two gates that share a slot commute if their legs there are localised in complementary arcs. This
-is where Haag duality enters. -/
-theorem commute_gates_of_haag (hH : A.IsHaagDual) (L : ProperArc) {p q s : Fin n} (hpq : p ≠ q)
-    (hqs : q ≠ s) (hps : p ≠ s) {V V' : H ⊗̂ H →L[ℂ] H ⊗̂ H}
-    (hV : ∀ a ∈ A.algebras L, Commute V (HilbertTensor.map 1 a))
-    (hV' : ∀ a ∈ A.algebras L.compl, Commute V' (HilbertTensor.map a 1)) :
-    Commute (placePair p q hpq V) (placePair q s hqs V') := by
-  -- `V` lies in the tensor product of all operators and `A(L')`.
-  have hmem : V ∈ vonNeumannTensor (allOp H) (A.algebras L.compl) := by
-    refine mem_vonNeumannTensor_iff.2 fun C hC hC' ↦ ?_
-    obtain ⟨c, rfl⟩ : ∃ c : H →L[ℂ] H, C = HilbertTensor.map 1 c := by
-      exact exists_eq_map_one_left fun a ↦ (hC a (mem_allOp a)).symm
-    refine (hV c ?_).symm
-    rw [← (A.algebras L).commutant_commutant, ← hH L, VonNeumannAlgebra.mem_commutant_iff]
-    exact fun b hb ↦ (commute_of_map_one_left (hC' b hb)).eq
-  refine (commute_placePair p q hpq _ _ (C := placePair q s hqs V') (fun a _ ↦
-    (commute_place_placePair hqs hpq hps a V').symm) (fun a ha ↦ ?_) V hmem).symm
-  have := (hV' a ha).map (placePair q s hqs)
-  rwa [placePair_map, _root_.map_one, mul_one] at this
+/-- For covariant families the insertion gates, applied after filling the new slots with the
+vacuum, are covariant under the tensor powers of the rotations, and they are strongly continuous in
+the new cuts. -/
+theorem insert_all_family {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    {S S' : ℝ → (H ≃ₗᵢ[ℂ] H ⊗̂ H)}
+    (hS : ∀ u x ξ, S (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S x ξ))
+    (hS' : ∀ u x ξ, S' (x + u) ((R u : H →L[ℂ] H) ξ) =
+      HilbertTensor.map (R u : H →L[ℂ] H) (R u : H →L[ℂ] H) (S' x ξ))
+    {G : (Fin n → ℝ) → (HilbertTensorPow H (2 * n) →L[ℂ] HilbertTensorPow H (2 * n))}
+    (hG : ∀ y, G y = ((List.finRange n).map fun i ↦ placePair (evenLabel i) (oddLabel i)
+      (evenLabel_ne_oddLabel i i) (transitionGate (S (y i)) (S' (y i))).val).prod)
+    {F : HilbertTensorPow H n →L[ℂ] HilbertTensorPow H (2 * n)}
+    (hF : F = (fillSlots evenLabel A.vacuum A.vacuum_norm).toContinuousLinearMap) :
+    (∀ u y, (G (fun i ↦ y i + u) ∘L F) ∘L HilbertTensorPow.map n (R u : H →L[ℂ] H) =
+        HilbertTensorPow.map (2 * n) (R u : H →L[ℂ] H) ∘L (G y ∘L F)) ∧
+      ∀ z, Continuous fun y ↦ G y z := by
+  constructor
+  · intro u y
+    have h := prod_gates_covariant (p := evenLabel) (q := oddLabel)
+      (fun i ↦ evenLabel_ne_oddLabel i i) (R u) (V := fun i ↦ S (y i)) (V' := fun i ↦ S' (y i))
+      (fun i ↦ hS u (y i)) (fun i ↦ hS' u (y i)) (List.finRange n)
+    rw [ContinuousLinearMap.comp_assoc, hF, ← map_fillSlots _ _ (hR.vacuum u),
+      ← ContinuousLinearMap.comp_assoc, ← ContinuousLinearMap.comp_assoc, hG, hG]
+    exact congrArg (· ∘L _) h
+  · intro z
+    have hc (i : Fin n) (z : H ⊗̂ H) : Continuous fun y : Fin n → ℝ ↦
+        (transitionGate (S (y i)) (S' (y i))).val z := by
+      have hφ : Continuous fun y : Fin n → ℝ ↦ (y i, y i) := by fun_prop
+      exact (continuous_transitionGate hR hS hS' z).comp hφ
+    simp only [hG]
+    exact continuous_prod_gates (p := evenLabel) (q := oddLabel)
+      (fun i ↦ evenLabel_ne_oddLabel i i) (V := fun y i ↦ S (y i)) (V' := fun y i ↦ S' (y i))
+      hc (List.finRange n) z
 
-/-- The gates of the family of `two-copy-family` are localised: the first leg in the arc from
-`x - m` to `x + 1 / 8`, the second in the arc from `x - 1 / 8` to `x + m`, where `m` is the larger
-radius. Strong additivity joins the shoulder and the far arc. -/
-theorem transitionGate_local (hA : A.IsStronglyAdditive) (x : ℝ) {m r₁ r₂ : ℝ} (h₁ : 0 < r₁)
-    (h₂ : 0 < r₂) (hm₁ : r₁ ≤ m) (hm₂ : r₂ ≤ m) (hm : m < 1 / 8) {W₁ W₂ : H ≃ₗᵢ[ℂ] H ⊗̂ H}
-    (hW₁ : A.IsTwoCopyTransition x r₁ h₁ (hm₁.trans_lt hm) W₁)
-    (hW₂ : A.IsTwoCopyTransition x r₂ h₂ (hm₂.trans_lt hm) W₂)
-    (hfar : ∀ a ∈ A.algebras (.ofTurnIoo (x + 1 / 8) (x + 7 / 8) (by linarith) (by linarith)),
-      Commute (transitionGate W₁ W₂).val (HilbertTensor.map a 1) ∧
-      Commute (transitionGate W₁ W₂).val (HilbertTensor.map 1 a)) :
-    (∀ a ∈ A.algebras (.ofTurnIoo (x + 1 / 8) (x + 1 - m) (by linarith) (by linarith)),
-      Commute (transitionGate W₁ W₂).val (HilbertTensor.map a 1)) ∧
-    ∀ a ∈ A.algebras (.ofTurnIoo (x + m) (x + 7 / 8) (by linarith) (by linarith)),
-      Commute (transitionGate W₁ W₂).val (HilbertTensor.map 1 a) :=
-  sorry
-
-/-- The hypothesis `hfar` of `transitionGate_local` holds for the family: each member is, up to a phase,
-one transition conjugated by implementers supported near the cut. -/
-theorem transitionGate_far (hA : A.IsStronglyAdditive)
-    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
-    {r₀ : ℝ} (h₀ : 0 < r₀) (h₁ : r₀ < 1 / 8) {W₀ W₁ W₂ : H ≃ₗᵢ[ℂ] H ⊗̂ H}
-    (hW₀ : A.IsTwoCopyTransition 0 r₀ h₀ h₁ W₀) (g₁ g₂ : circleDiffeoGroup)
-    (hg₁ : closure {p | g₁.val p ≠ p} ⊆ (ProperArc.ofTurnIoo (-(1 / 8)) (1 / 8) (by norm_num)
-      (by norm_num) : Set (OnePoint ℝ)))
-    (hg₂ : closure {p | g₂.val p ≠ p} ⊆ (ProperArc.ofTurnIoo (-(1 / 8)) (1 / 8) (by norm_num)
-      (by norm_num) : Set (OnePoint ℝ)))
-    (h₁ : ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ ξ, W₁ ((U g₁ : H →L[ℂ] H) ξ) =
-      z • HilbertTensor.map (U g₁ : H →L[ℂ] H) (U g₁ : H →L[ℂ] H) (W₀ ξ))
-    (h₂ : ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ ξ, W₂ ((U g₂ : H →L[ℂ] H) ξ) =
-      z • HilbertTensor.map (U g₂ : H →L[ℂ] H) (U g₂ : H →L[ℂ] H) (W₀ ξ)) :
-    ∀ a ∈ A.algebras (.ofTurnIoo (1 / 8) (7 / 8) (by norm_num) (by norm_num)),
-      Commute (transitionGate W₁ W₂).val (HilbertTensor.map a 1) ∧
-      Commute (transitionGate W₁ W₂).val (HilbertTensor.map 1 a) :=
-  sorry
-
-/-! ## 9. The cut `1` becomes the cut `0` -/
-
-/-- Renumbering of the cuts permutes the slots cyclically. -/
-theorem IsPasted.renumber (hn : 2 ≤ n)
+omit [NeZero n] in
+/-- Filling with a unit vector carries intertwiners from the vacuum to intertwiners from the
+vacuum. -/
+theorem intertwiner_fillSlots {m : ℕ} (f : Fin n ↪ Fin m) (ω : H) (hω : ‖ω‖ = 1)
     {π : ProperArc → (H →L[ℂ] H) → (HilbertTensorPow H n →L[ℂ] HilbertTensorPow H n)}
-    (h : A.IsPasted x r W π) :
-    A.IsPasted (nextCut x) (fun i ↦ r (i + 1)) (fun i ↦ W (i + 1))
-      (fun I a ↦ (permUnitary (E := H) (Equiv.addRight (1 : Fin n)).symm).conjStarAlgEquiv
-        (π I a)) :=
-  sorry
+    {J : H →L[ℂ] HilbertTensorPow H n} (hJ : A.IsVacuumIntertwiner π J) :
+    A.IsVacuumIntertwiner (fun I a ↦ extendSlots f (π I a))
+      ((fillSlots f ω hω).toContinuousLinearMap ∘L J) := by
+  intro I a ha
+  rw [← ContinuousLinearMap.comp_assoc, extendSlots_fillSlots, ContinuousLinearMap.comp_assoc,
+    hJ I a ha, ContinuousLinearMap.comp_assoc]
+
 
 end CircleNet
 end CftAnyons
