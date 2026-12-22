@@ -16,25 +16,24 @@ lean_form = '''def IsObjectCopies {C : Type u} [Category.{v} C] [Preadditive C] 
 [[definition]]
 id = "word-object"
 term = "object of a word"
-statement = '''Let $\cat C$ be a monoidal category, $(A_i)_{i\in I}$ a family of objects and $w\colon\{0,\dots,M-1\}\to I$ a word. The object of the word is $A_w=\funit$ for $M=0$ and $A_w=A_{w_0}\otimes A_{w'}$ for $M\ge1$, where $w'$ is the word $w$ without its first letter.'''
-notes = '''Right-nested, as tensor-power; for a constant family it is the tensor power. For the ring at a source a the coefficient space of the word w is Hom(a, A_w). File Defs/ObjectWord.'''
+statement = '''Let $\cat C$ be a monoidal category and $A=(A_0,\dots,A_{M-1})$ a family of objects, one for each of $M$ cells. The object of the word is $A_\otimes=\funit$ for $M=0$ and $A_\otimes=A_0\otimes A'_\otimes$ for $M\ge1$, where $A'=(A_1,\dots,A_{M-1})$.'''
+notes = '''Right-nested, as tensor-power; for a constant family it is the tensor power. The family is indexed by the cells and not by letters of an alphabet; for an alphabet (B_l) and a word w take A_i = B_{w_i}. For the ring at a source a the coefficient space of the word is Hom(a, A_⊗). File Defs/ObjectWord. Changed on the day it was landed, before any use.'''
 lean = "CategoryTheory.wordObj"
 lean_status = "todo"
 uses = ["tensor-power"]
-lean_form = '''def wordObj {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} (A : ι → C) :
-    (M : ℕ) → (Fin M → ι) → C
+lean_form = '''def wordObj {C : Type u} [Category.{v} C] [MonoidalCategory C] : (M : ℕ) → (Fin M → C) → C
   | 0, _ => 𝟙_ C
-  | M + 1, w => A (w 0) ⊗ wordObj A M (Fin.tail w)'''
+  | M + 1, A => A 0 ⊗ wordObj M (Fin.tail A)'''
 
 [[definition]]
 id = "object-word"
 term = "word of letters with objects"
-statement = '''Let $\cat C$ be a monoidal category, $X$ an object, $v_i\colon A_i\to X$, $i\in I$, morphisms and $w\colon\{0,\dots,M-1\}\to I$ a word. The word of the letters $v$ is the morphism $v_w\colon A_w\to X^{\otimes M}$ from the object of the word \dref{word-object}, with $v_w=\one_{\funit}$ for $M=0$ and $v_w=v_{w_0}\otimes v_{w'}$ for $M\ge1$, where $w'$ is the word $w$ without its first letter.'''
-notes = '''The states of the ring at z = (a, e) that carry the word w are the morphisms v_w f, f : a → A_w (Lean: f ≫ objectWord v M w). unit-word and mark-word differ from it by unitors only (module object-words, output one_mark). File Defs/ObjectWord.'''
+statement = '''Let $\cat C$ be a monoidal category, $X$ an object and $v_i\colon A_i\to X$, $0\le i<M$, one morphism for each of $M$ cells. The word of the letters $v$ is the morphism $v_\otimes=v_0\otimes\dots\otimes v_{M-1}\colon A_\otimes\to X^{\otimes M}$ from the object of the word \dref{word-object}, defined by $v_\otimes=\one_{\funit}$ for $M=0$ and $v_\otimes=v_0\otimes v'_\otimes$ for $M\ge1$, where $v'=(v_1,\dots,v_{M-1})$.'''
+notes = '''The states of the ring at z = (a, e) that carry this word are the morphisms v_⊗ f, f : a → A_⊗ (Lean: f ≫ objectWord M v). unit-word and mark-word differ from it by unitors only (module object-words, output one_mark). For letters v_l : B_l → X of an alphabet and a word w the letters of the cells are v_{w_i}. File Defs/ObjectWord.'''
 lean = "CategoryTheory.objectWord"
 lean_status = "todo"
 uses = ["word-object", "tensor-power"]
-lean_form = '''def objectWord {C : Type u} [Category.{v} C] [MonoidalCategory C] {ι : Type*} {A : ι → C} {X : C}
-    (v : ∀ i, A i ⟶ X) : (M : ℕ) → (w : Fin M → ι) → (wordObj A M w ⟶ tensorPow X M)
-  | 0, _ => 𝟙 _
-  | M + 1, w => v (w 0) ⊗ₘ objectWord v M (Fin.tail w)'''
+lean_form = '''def objectWord {C : Type u} [Category.{v} C] [MonoidalCategory C] {X : C} :
+    (M : ℕ) → {A : Fin M → C} → (∀ i, A i ⟶ X) → (wordObj M A ⟶ tensorPow X M)
+  | 0, _, _ => 𝟙 _
+  | M + 1, _, v => v 0 ⊗ₘ objectWord M (Fin.tail v)'''
