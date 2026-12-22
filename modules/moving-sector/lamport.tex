@@ -1,0 +1,182 @@
+\modulehead{moving-sector}{The moving sector intertwines a representation with the pasted representation at the cuts}
+\begin{statement}
+Fix data of a moving vacuum for a net $A$ on the circle and unitaries $R$ \dref{moving-vacuum-data}, with reference cuts $\xi$, numbers $m,q$, transitions $W_{k,x}$, radii $\rho_k$ \dref{cut-radius}, widths $\varepsilon_k$ \dref{cut-jitter}, $N_k$ cuts at stage $k$ \dref{cut-count} and the amplitudes
+$F_k$ \dref{cut-law} for $\xi$ and $\varepsilon$.
+
+\textbf{vacuum.} For all $k$ and all configurations $x$ of stage $k$ the moving sector $\MovSec{k}{x}$ of the vacuum data \dref{vacuum-sector-data} is the moving vacuum $\MovVac{k}{x}$ \dref{moving-vacuum}.
+
+For the other outputs let $\pi$ be a family of maps $\BH{H}\to\BH{K}$, one for every proper arc, and fix data of a moving sector for $\pi$ over them, with rotations $U'$ on $K$ \dref{moving-sector-data} and the isometries $\MovSec{k}{x}$ \dref{moving-sector}.
+
+\textbf{covariant.} Then $\MovSec{k}{x+u}U'(u)=\OpPow{R(u)}{N_k}\MovSec{k}{x}$ \dref{operator-tensor-power} for all $k$, all configurations $x$ and all real $u$, where $u$ is added to every $x_i$.
+
+\textbf{continuous.} Then $x\mapsto\MovSec{k}{x}\eta$ is continuous on the configurations $x\colon\{0,\dots,N_k-1\}\to\Circ$, for every $k$ and every $\eta\in K$.
+
+\textbf{intertwines.} Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}. Let $x$ be a configuration of stage $k$ with $F_k(x)\ne0$ and $y$ real lifts of the $x_i$ that are circle cuts with the constant radius $\rho_k$ \dref{circle-cuts}. Then $\MovSec{k}{x}$ intertwines $\pi$ and every
+pasted representation for $y$, $\rho_k$ and the transitions $W_{k,x_i}$ \dref{pasted-representation}, \dref{net-intertwiner}.
+
+\textbf{moved.} Suppose that $A$ is strongly additive \dref{circle-net-strongly-additive}. Let $x,x'$ be configurations of stage $k$ with $F_k(x)\ne0$ and $\norm{x'_i-x_i}\le\rho_{k+1}$ for all $i$, and let $y'$ be real lifts of the $x'_i$ that are circle cuts with the constant radius $\rho_{k+1}$
+\dref{circle-cuts}. Then $\CutMoves{V}{V'}\MovSec{k}{x}$ with $V_i=W_{k,x_i}$ and $V'_i=W_{k+1,x'_i}$ \dref{cut-moves} intertwines $\pi$ and every pasted representation for $y'$, $\rho_{k+1}$ and the transitions $W_{k+1,x'_i}$ \dref{pasted-representation}, \dref{net-intertwiner}.
+\end{statement}
+
+\begin{proof}
+$H$ is the Hilbert space of $A$ and $\Omega$ its vacuum. We use the names $m,\xi,r,q,V,J_*,W,S$ of \dref{moving-vacuum-data}. For real $a$ let $[a]$ be its class in $\Circ$; a real lift of $w\in\Circ$ is a real $a$ with $[a]=w$. Labels of a list of $n$ entries are added modulo $n$. Let
+$d_i=\NextCut{\xi}{i}-\xi_i$. If $y'_i=y_i+\delta_i$ for all $i$, then $\NextCut{{y'}}{i}=\NextCut{y}{i}+\delta_{i+1}$ for all $i$, also for the last label, where both sides are $y_0+1+\delta_0$ \dref{next-cut}. For $z$ of stage $k+1$ we write $z^{\mathrm e}_i=z_{2i}$ and $z^{\mathrm o}_i=z_{2i+1}$, $i<N_k$
+\dref{even-label}, \dref{odd-label}. For $x,x'$ of stage $k$ and $z$ of stage $k+1$ let
+\[M_k(x',x)=\CutMoves{V}{V'}\ (V_i=W_{k,x_i},\ V'_i=W_{k+1,x'_i}),\qquad B_k(z)=\CutInserts{S'}{V'}\ (S'_i=S_{z_{2i+1}},\ V'_i=W_{k+1,z_{2i+1}}),\]
+\[Q(x)=\CutMoves{V}{V'}\ (V'_i=W_{0,x_i-x_0})\ \text{for }k=0,\]
+and $e(i)=2i$. These are unitary \dref{cut-moves}, \dref{cut-inserts}. By \dref{cut-gates}
+\[\CutGates{0}{x}=\OpPow{R(x_0)}{m}\,Q(x),\qquad\CutGates{k+1}{z}=B_k(z)\,\SlotFill{e}{\Omega}\,M_k(z^{\mathrm e},z^{\mathrm e})\,\CutGates{k}{z^{\mathrm e}}.\tag{G}\]
+For $s\in\RR$, a proper arc $I$ and $a\in A(I)$ let $I^s=\NetRot{-2\pi s}I$ and $a^s=\adj{R(s)}aR(s)$. Since $R(s)R(-s)=R(0)=\one$, $\adj{R(s)}=R(-s)$ and $a^s=R(-s)a\adj{R(-s)}\in A(I^s)$ \dref{circle-net-rotations}.
+
+\step{1}{1} \textbf{vacuum} holds.
+\pf Induction on $k$. For the vacuum data $\MovSec{k}{x}=\CutGates{k}{x}J_*R(-x_0)$ \dref{moving-sector}, \dref{vacuum-sector-data}. For $k=0$ this is $\MovVac{0}{x}$ by (G) and \dref{moving-vacuum}. Let the claim hold for $k$ and let $z$ be of stage $k+1$. The even label of $0$ is $0$, so $z^{\mathrm e}_0=z_0$. By
+\dref{moving-vacuum}, the induction hypothesis for $z^{\mathrm e}$ and (G),
+$\MovVac{k+1}{z}=B_k(z)\SlotFill{e}{\Omega}M_k(z^{\mathrm e},z^{\mathrm e})\CutGates{k}{z^{\mathrm e}}J_*R(-z^{\mathrm e}_0)=\CutGates{k+1}{z}J_*R(-z_0)$.
+
+\step{1}{2} (Numbers.) $m\ge17$ and $q\ge17$. For every $k$: $N_k\ge17$, so $i-1\ne i$ for every label $i<N_k$; $\rho_k=2\rho_{k+1}$; $2^k\rho_k=1/(16q)$; $0<\rho_k\le1/272$; and $\varepsilon_0=1/(64q)\le1/1088$.
+\pf By \dref{next-cut} $\sum_{i<m}d_i=\sum_i\xi_{i+1}+1-\sum_i\xi_i=1$. By \dref{moving-vacuum-data} $1/q\le d_i<1/16$ for the $m\ge1$ labels $i$, so $m/q\le1<m/16$. Hence $m>16$ and $q\ge m$. Also $N_k=2^km\ge m$ \dref{cut-count}, and $n$ does not divide $1$ for $n\ge2$. The rest is \dref{cut-radius} and
+\dref{cut-jitter}.
+
+\step{1}{3} (Covariance of the gates.) $\CutGates{k}{x+u}=\OpPow{R(u)}{N_k}\CutGates{k}{x}$ for all $k$, all configurations $x$ of stage $k$ and all real $u$, where $x+u$ has the entries $x_i+[u]$.
+
+\step{2}{1} For $n\in\NN$ and unitaries $a,b$ on $H$, $\OpPow{(ab)}{n}=\OpPow{a}{n}\OpPow{b}{n}$. For $w\in\Circ$, $R(w+[u])=R(u)R(w)$.
+\pf Both sides of the first equation are bounded and agree on product vectors \dref{operator-tensor-power}, whose span is dense \dref{hilbert-tensor-power}. The second is $R(t+u)=R(u)R(t)$ for a real lift $t$ of $w$ \dref{circle-rotation}, \dref{circle-net-rotations}.
+
+\step{2}{2} $M_k(x+u,x+u)\OpPow{R(u)}{N_k}=\OpPow{R(u)}{N_k}M_k(x,x)$ and $B_k(z+u)\OpPow{R(u)}{2N_k}=\OpPow{R(u)}{2N_k}B_k(z)$ for $x$ of stage $k$ and $z$ of stage $k+1$.
+\pf By \dref{moving-vacuum-data} $W_{j,w+[u]}R(u)=(R(u)\otimes R(u))W_{j,w}$ for $j=k,k+1$, and the same for $S$. Use \mref{transition-gate-rules.products_covariant} for the list of the odd labels followed by the even ones, with $p_i=i-1\ne i=q_i$ by $\langle1\rangle2$ \dref{cut-moves}, and for the list
+$0,\dots,N_k-1$ with $p_i=2i$, $q_i=2i+1$ \dref{cut-inserts}.
+
+\step{2}{3} The claim holds for $k=0$.
+\pf $Q(x+u)=Q(x)$, because $(x_i+[u])-(x_0+[u])=x_i-x_0$. By (G) and $\langle2\rangle1$ $\CutGates{0}{x+u}=\OpPow{(R(u)R(x_0))}{m}Q(x)=\OpPow{R(u)}{m}\CutGates{0}{x}$.
+
+\step{2}{4} If the claim holds for $k$, it holds for $k+1$.
+\pf Let $z$ be of stage $k+1$, $N=N_k$ and $x=z^{\mathrm e}$. Then $(z+u)^{\mathrm e}=x+u$. As $R(u)\Omega=\Omega$ \dref{circle-net-rotations}, $\OpPow{R(u)}{2N}\SlotFill{e}{\Omega}=\SlotFill{e}{\Omega}\OpPow{R(u)}{N}$ by \mref{tensor-slot-extension.fill_power}. So by (G), the claim for $k$ and $\langle2\rangle2$
+\begin{align*}\CutGates{k+1}{z+u}&=B_k(z+u)\SlotFill{e}{\Omega}M_k(x+u,x+u)\OpPow{R(u)}{N}\CutGates{k}{x}=B_k(z+u)\SlotFill{e}{\Omega}\OpPow{R(u)}{N}M_k(x,x)\CutGates{k}{x}\\&=B_k(z+u)\OpPow{R(u)}{2N}\SlotFill{e}{\Omega}M_k(x,x)\CutGates{k}{x}=\OpPow{R(u)}{2N}\CutGates{k+1}{z}.\end{align*}
+
+\qedstep{2}
+\pf Induction on $k$ with $\langle2\rangle3$ and $\langle2\rangle4$.
+
+\step{1}{4} \textbf{covariant} holds.
+\pf By \dref{moving-sector-data} $U'(-x_0-[u])U'([u])=U'(-x_0)$. By \dref{moving-sector} and $\langle1\rangle3$ $\MovSec{k}{x+u}U'(u)=\CutGates{k}{x+u}J_\pi U'(-x_0-[u])U'([u])=\OpPow{R(u)}{N_k}\CutGates{k}{x}J_\pi U'(-x_0)=\OpPow{R(u)}{N_k}\MovSec{k}{x}$.
+
+\step{1}{5} (Continuity of the gates.) $x\mapsto\CutGates{k}{x}\zeta$ is continuous on $\Circ^{N_k}$ for every $k$ and every $\zeta\in\HTensorPow{H}{m}$. We call a family $T_x$ of bounded operators, $x$ in a topological space, strongly continuous if $x\mapsto T_xh$ is continuous for every vector $h$.
+
+\step{2}{1} (From the line to the circle.) Let $Y$ be a topological space and $f\colon\Circ\to Y$ such that $t\mapsto f([t])$ is continuous on $\RR$. Then $f$ is continuous.
+\pf The map $t\mapsto[t]$ is onto. It is open: for open $O\subseteq\RR$ the preimage of the image of $O$ is the union of the $O+p$, $p\in\ZZ$, which is open. For open $O'\subseteq Y$ let $O$ be the preimage of $O'$ in $\RR$, an open set. Its image in $\Circ$ is the preimage of $O'$ under $f$.
+
+\step{2}{2} If $T_x$ and $T'_x$ are strongly continuous families of operators of norm at most $1$ for which $T_xT'_x$ is defined, then $T_xT'_x$ is strongly continuous.
+\pf $\norm{T_xT'_xh-T_{x_0}T'_{x_0}h}\le\norm{T'_xh-T'_{x_0}h}+\norm{(T_x-T_{x_0})T'_{x_0}h}$, and both terms tend to $0$ for $x\to x_0$.
+
+\step{2}{3} The family $\OpPow{R(w)}{m}$, $w\in\Circ$, is strongly continuous, and its operators have norm at most $1$.
+\pf By $\langle2\rangle1$ and \dref{circle-rotation} it is enough to consider $t\mapsto\OpPow{R(t)}{m}h$ on $\RR$. For $h=h_0\otimes\dots\otimes h_{m-1}$ it is $R(t)h_0\otimes\dots\otimes R(t)h_{m-1}$ \dref{operator-tensor-power}. The product vector is linear in each factor and its norm is the product of the norms
+\dref{hilbert-tensor-power}, so it depends continuously on its factors, and each $R(t)h_j$ is continuous in $t$ \dref{circle-net-rotations}. By linearity the claim holds for $h$ in the span of the product vectors, which is dense. $\OpPow{R(t)}{m}$ keeps the inner products of product vectors, hence the norm on
+their span, so its norm is at most $1$. So $t\mapsto\OpPow{R(t)}{m}h$ is a uniform limit of continuous functions for every $h$.
+
+\step{2}{4} For $k\in\NN$ and $i<m$ the families $\TransGate{W_{k,w}}{W_{k+1,w}}$, $\TransGate{S_w}{W_{k+1,w}}$ and $\TransGate{V_i}{W_{0,w}}$, $w\in\Circ$, are strongly continuous.
+\pf By $\langle2\rangle1$ we may put $w=[t]$ and show continuity in $t\in\RR$. The families $t\mapsto W_{j,[t]}$ and $t\mapsto S_{[t]}$ satisfy the covariance that \mref{transition-gate-rules.continuous} assumes \dref{moving-vacuum-data}. So $(t,t')\mapsto\TransGate{W_{k,[t]}}{W_{k+1,[t']}}h$,
+$(t,t')\mapsto\TransGate{S_{[t]}}{W_{k+1,[t']}}h$ and $(t,t')\mapsto\TransGate{W_{0,[t]}}{W_{0,[t']}}h$ are continuous on $\RR^2$ for every $h$. The first two claims follow with $t'=t$. By \dref{transition-gate}
+$\TransGate{V_i}{W_{0,[t]}}=W_{0,[t]}\adj{W_{0,[0]}}W_{0,[0]}\adj{V_i}=\TransGate{W_{0,[0]}}{W_{0,[t]}}\TransGate{V_i}{W_{0,[0]}}$. The right factor does not depend on $t$, which gives the third claim.
+
+\step{2}{5} The families $Q(x)$ on $\Circ^m$, $M_k(x,x)$ on $\Circ^{N_k}$ and $B_k(z)$ on $\Circ^{2N_k}$ are strongly continuous.
+\pf The maps $x\mapsto x_i$, $x\mapsto x_i-x_0$ and $z\mapsto z_{2i+1}$ are continuous into $\Circ$. So by $\langle2\rangle4$ every single gate is strongly continuous. Use \mref{transition-gate-rules.products_continuous} for the two lists of step $\langle2\rangle2$ of $\langle1\rangle3$.
+
+\qedstep{2}
+\pf Induction on $k$ with (G). For $k=0$ use $\langle2\rangle2$, $\langle2\rangle3$ and $\langle2\rangle5$. If the claim holds for $k$, then $z\mapsto\CutGates{k}{z^{\mathrm e}}$ is strongly continuous, because $z\mapsto z^{\mathrm e}$ is continuous. $\SlotFill{e}{\Omega}$ is a constant isometry. All
+factors have norm at most $1$. So $\langle2\rangle2$ and $\langle2\rangle5$ give the claim for $k+1$.
+
+\step{1}{6} \textbf{continuous} holds.
+\pf $\MovSec{k}{x}\eta=\CutGates{k}{x}J_\pi U'(-x_0)\eta$ \dref{moving-sector}. The families $\CutGates{k}{x}$, $J_\pi$ and $U'(-x_0)$ have norm at most $1$ and are strongly continuous, by $\langle1\rangle5$, as a constant, and by \dref{moving-sector-data}, since $x\mapsto-x_0$ is continuous. Use step
+$\langle2\rangle2$ of $\langle1\rangle5$.
+
+\step{1}{7} (Filling.) Let $f\colon\upto{n}\to\upto{n'}$ be injective, $\omega\in H$ a unit vector and $T$ a bounded operator on $\HTensorPow{H}{n}$. Then $\SlotExt{f}{T}\,\SlotFill{f}{\omega}=\SlotFill{f}{\omega}\,T$.
+\pf \mref{tensor-slot-extension.fill}.
+
+\step{1}{8} (Change of lifts.) Let $A$ be strongly additive, $n\ge2$, let $y$ and $w$, both with the radii $r'$, be circle cuts with $n$ cuts and $[w_i]=[y_i]$ for all $i$, and let $W'_i\colon H\to\HTensor{H}{H}$ be unitaries. If $\varpi$ is a pasted representation for $y,r',W'$ and $\varpi'$ one for $w,r',W'$, then
+$\varpi'_I=\varpi_I$ on $A(I)$ for every proper arc $I$.
+\pf For circle cuts $y_i<y_i+r'_i<\NextCut{y}{i}-r'_{i+1}<\NextCut{y}{i}$ \dref{circle-cuts}, and the same holds for $w$. So $\varpi$ is a pasted representation for $w,r',W'$ by \mref{pasted-locality.lift}. Use \mref{pasted-representation.unique} for $w,r'$.
+
+\step{1}{9} (The gates intertwine.) Let $A$ be strongly additive and $\pi^0$ a pasted representation for $\xi,r,V$. For $k\in\NN$ let $\Gamma(k)$ be the following claim. For every configuration $x$ of stage $k$ with $F_k(x)\ne0$, every real lift $s$ of $x_0$, all real lifts $y$ of the $x_i$ that are circle cuts with the
+radius $\rho_k$ and every pasted representation $\varpi$ for $y$, $\rho_k$ and $W_{k,x_i}$: $\varpi_I(a)\CutGates{k}{x}=\CutGates{k}{x}\pi^0_{I^s}(a^s)$ for every proper arc $I$ and $a\in A(I)$. Let $\Gamma'(k)$ be the claim: for all $x,x'$ of stage $k$ with $F_k(x)\ne0$ and $\norm{x'_i-x_i}\le\rho_{k+1}$ for all $i$, every
+real lift $s$ of $x_0$, all real lifts $y'$ of the $x'_i$ that are circle cuts with the radius $\rho_{k+1}$ and every pasted representation $\varpi'$ for $y'$, $\rho_{k+1}$ and $W_{k+1,x'_i}$: $\varpi'_I(a)M_k(x',x)\CutGates{k}{x}=M_k(x',x)\CutGates{k}{x}\pi^0_{I^s}(a^s)$ for all $I$ and $a\in A(I)$. Then $\Gamma(k)$ and
+$\Gamma'(k)$ hold for every $k$.
+
+\step{2}{1} To prove $\Gamma(k)$ for given $x$ and $s$ it is enough to find one $y$ and one $\varpi$ as there for which the equation holds. The same is true for $\Gamma'(k)$, for given $x,x',s$, with $y'$ and $\varpi'$.
+\pf By $\langle1\rangle8$ with $n=N_k\ge2$ any other choice gives the same operators $\varpi_I(a)$, $a\in A(I)$.
+
+\step{2}{2} $\Gamma(0)$ holds.
+
+\step{3}{1} Let $F_0(x)\ne0$ and $s$ a real lift of $x_0$. There are real $\delta_i$ with $\abs{\delta_i}<\varepsilon_0$ such that $y_i=s+\xi_i+\delta_i$ is a real lift of $x_i$ for every $i$. So $\xi_i+\delta_i$ is a real lift of $x_i-x_0$.
+\pf \mref{grid-cut-law.anchor}, since $\xi_0=0$. The second claim holds because $[s]=x_0$.
+
+\step{3}{2} $a\mapsto Q(x)\pi^0_I(a)\adj{Q(x)}$ is a pasted representation for the cuts $\xi_i+\delta_i$, the radius $\rho_0$ and the unitaries $W_{0,x_i-x_0}$.
+\pf We use \mref{cut-change.change_all} for $\xi,r,V,\pi^0$. $\xi,r$ are circle cuts and $V_i$ are two-copy transitions for them \dref{moving-vacuum-data}, and $i-1\ne i$ by $\langle1\rangle2$. By $\langle3\rangle1$ and \dref{moving-vacuum-data} $W_{0,x_i-x_0}$ is a two-copy transition at centre $\xi_i+\delta_i$ and radius
+$\rho_0\in(0,1/8)$. The middles are nested because $\abs{\delta_i}+\rho_0<\varepsilon_0+\rho_0\le r_i$. The other four inequalities are $d_i+r_i\le1/8$, $d_i+\delta_{i+1}+r_i\le1/8$, $d_i+r_{i+1}\le1/8$ and $d_i+r_{i+1}-\delta_i\le1/8$. They hold because $d_i<1/16$, $r_j\le1/32$ and
+$\abs{\delta_j}<\varepsilon_0<1/32$ for all $j$. By \dref{cut-moves} $Q(x)$ is the product $G_1G_0$ there: both have the factors $\PairPlace{i-1}{i}{\TransGate{V_i}{V'_i}}$, the even ones to the right of the odd ones, each group in increasing order from left to right.
+
+\step{3}{3} $\varpi_I(a)=\OpPow{R(s)}{m}Q(x)\,\pi^0_{I^s}(a^s)\,\adj{Q(x)}\adj{(\OpPow{R(s)}{m})}$ is a pasted representation for $y$, $\rho_0$ and $W_{0,x_i}$.
+\pf This is \mref{pasted-locality.rotate} with $u=s$ for the representation of $\langle3\rangle2$. Its hypothesis is $W_{0,x_i}R(s)=(R(s)\otimes R(s))W_{0,x_i-x_0}$, the covariance of $W_0$ at $x_i-x_0$, since $x_i-x_0+[s]=x_i$ \dref{moving-vacuum-data}. The rotated cuts are $\xi_i+\delta_i+s=y_i$.
+
+\step{3}{4} $y$ with the radius $\rho_0$ are circle cuts.
+\pf $0<\rho_0<1/8$, and $\NextCut{y}{i}-y_i=d_i+\delta_{i+1}-\delta_i>1/q-2/(64q)=31/(32q)>1/(8q)=2\rho_0$ by $\langle1\rangle2$.
+
+\qedstep{3}
+\pf $\OpPow{R(s)}{m}$ is unitary: by step $\langle2\rangle1$ of $\langle1\rangle3$ $\OpPow{R(-s)}{m}$ is its inverse, and it keeps the inner products of product vectors. By (G) and $R(x_0)=R(s)$ \dref{circle-rotation} $\CutGates{0}{x}=\OpPow{R(s)}{m}Q(x)$. So $\langle3\rangle3$ gives
+$\varpi_I(a)\CutGates{0}{x}=\CutGates{0}{x}\pi^0_{I^s}(a^s)$. Use $\langle3\rangle1$, $\langle3\rangle4$ and $\langle2\rangle1$.
+
+\step{2}{3} If $\Gamma(k)$ holds, then $\Gamma'(k)$ holds. Let $x,x',s$ be as in $\Gamma'(k)$.
+
+\step{3}{1} There are real lifts $y$ of $x$ and $y'$ of $x'$ with $\abs{y'_i-y_i}\le\rho_{k+1}$ for all $i$, such that $y$ with radius $\rho_k$ and $y'$ with radius $\rho_{k+1}$ are circle cuts and $c_i=\NextCut{y}{i}-y_i<5/64$ for all $i$. There is a pasted representation $\varpi$ for $y$, $\rho_k$ and $W_{k,x_i}$, and
+$\varpi_I(a)\CutGates{k}{x}=\CutGates{k}{x}\pi^0_{I^s}(a^s)$ for all $I$ and $a\in A(I)$.
+\pf \mref{moving-vacuum.lifts} for $x,x',s$, with $c_i\le2^kc_i<5/64$, since $c_i>0$. The representation exists by \mref{moving-vacuum.intertwines}. The equation is $\Gamma(k)$.
+
+\step{3}{2} $a\mapsto M_k(x',x)\varpi_I(a)\adj{M_k(x',x)}$ is a pasted representation for $y'$, $\rho_{k+1}$ and $W_{k+1,x'_i}$.
+\pf We use \mref{cut-change.change_all} for $y,\rho_k$, $W_{k,x_i}$, $\varpi$ and $y',\rho_{k+1}$, $W_{k+1,x'_i}$; its product $G_1G_0$ is $M_k(x',x)$ as in step $\langle3\rangle2$ of $\langle2\rangle2$. $y,\rho_k$ are circle cuts and $i-1\ne i$ by $\langle1\rangle2$. Since $[y_i]=x_i$ and $[y'_i]=x'_i$, the unitaries are two-copy
+transitions at $y_i$ with radius $\rho_k$ and at $y'_i$ with radius $\rho_{k+1}$ \dref{moving-vacuum-data}, and $0<\rho_{k+1}<1/8$. Let $\delta_i=y'_i-y_i$. The middles are nested because $\abs{\delta_i}+\rho_{k+1}\le2\rho_{k+1}=\rho_k$. The other four inequalities are $c_i+\rho_k\le1/8$, $c_i+\delta_{i+1}+\rho_k\le1/8$,
+$c_i+\rho_k\le1/8$ and $c_i+\rho_k-\delta_i\le1/8$. They hold because $c_i<5/64$ and $\rho_k+\abs{\delta_j}\le\frac32\rho_k<1/64$ for all $j$ by $\langle1\rangle2$.
+
+\qedstep{3}
+\pf $M=M_k(x',x)$ is unitary, so $M\varpi_I(a)\adj{M}M\CutGates{k}{x}=M\varpi_I(a)\CutGates{k}{x}=M\CutGates{k}{x}\pi^0_{I^s}(a^s)$ by $\langle3\rangle1$. Use $\langle3\rangle2$ and $\langle2\rangle1$.
+
+\step{2}{4} If $\Gamma'(k)$ holds, then $\Gamma(k+1)$ holds. Let $z$ be of stage $k+1$ with $F_{k+1}(z)\ne0$, $s$ a real lift of $z_0$, $N=N_k$, so $N_{k+1}=2N$ \dref{cut-count}, $\rho=\rho_{k+1}$, $x=z^{\mathrm e}$ and $v=z^{\mathrm o}$.
+
+\step{3}{1} There are real lifts $\tilde y$ of $z$ such that $\tilde y$ with the radius $\rho$ are circle cuts and $c_l=\NextCut{\tilde y}{l}-\tilde y_l$ satisfies $2\rho<c_l$ and $c_l+\rho<1/8$ for every $l<2N$.
+\pf \mref{moving-vacuum.lifts} for the stage $k+1$, the configurations $z$ and $z$ and the lift $s$, where $\norm{z_l-z_l}=0\le\rho_{k+2}$, gives circle cuts $\tilde y$ with $3/(4q)<2^{k+1}c_l<5/64$. By $\langle1\rangle2$ $2^{k+1}\cdot2\rho=1/(8q)<3/(4q)$, and $c_l+\rho<5/128+1/272<1/8$.
+
+\step{3}{2} Let $u_i=\tilde y_{2i}$ and $t_i=\tilde y_{2i+1}$ for $i<N$. Then $t_i-u_i=c_{2i}$ and $\NextCut{u}{i}-t_i=c_{2i+1}$. The interleaved list of $u$ with $t$ \dref{interleave} is $\tilde y$. $u$ with the constant radius $\rho$ are circle cuts, and $u_i$ is a real lift of $x_i$.
+\pf $2i+1<2N$, so $\NextCut{\tilde y}{2i}=t_i$. If $i+1<N$, then $\NextCut{\tilde y}{2i+1}=\tilde y_{2(i+1)}=u_{i+1}=\NextCut{u}{i}$. If $i=N-1$, then $2i+1$ is the last label, and $\NextCut{\tilde y}{2N-1}=\tilde y_0+1=u_0+1=\NextCut{u}{N-1}$ \dref{next-cut}. Next, \dref{interleave}. Finally
+$\NextCut{u}{i}-u_i=c_{2i}+c_{2i+1}>2\rho$ by $\langle3\rangle1$, and $0<\rho<1/8$.
+
+\step{3}{3} There is a pasted representation $\varpi$ for $u$, $\rho$ and $W_{k+1,x_i}$, and with $J=M_k(x,x)\CutGates{k}{x}$ we have $\varpi_I(a)J=J\pi^0_{I^s}(a^s)$ for all $I$ and $a\in A(I)$.
+\pf $F_k(x)$ is a factor of $F_{k+1}(z)$ \dref{cut-law}, so $F_k(x)\ne0$. Also $\norm{x_i-x_i}=0\le\rho$, and $u$ are real lifts of $x$ that are circle cuts with the radius $\rho$ by $\langle3\rangle2$. So $\varpi$ exists by \mref{moving-vacuum.moved} with $x'=x$ and the lifts $u$. As $x_0=z_0$, $s$ is a real lift of $x_0$, and the
+equation is $\Gamma'(k)$ for $x'=x$.
+
+\step{3}{4} $a\mapsto B_k(z)\,\SlotExt{e}{\varpi_I(a)}\,\adj{B_k(z)}$ is a pasted representation for $\tilde y$, $\rho$ and $W_{k+1,z_l}$, $l<2N$.
+\pf We use \mref{refinement-gates.insert_all} for $u,\rho,W_{k+1,x_i},\varpi$, the new cuts $t_i$ with radius $\rho$, the transitions $W_{k+1,v_i}$ and the unitaries $S_{v_i}$. By \dref{moving-vacuum-data} $W_{k+1,x_i}$ and $W_{k+1,v_i}$ are two-copy transitions at $u_i$ and at $t_i$ with radius $\rho\in(0,1/8)$, since $[u_i]=x_i$ and
+$[t_i]=v_i$. By $\langle3\rangle2$ the four inequalities $u_i+\rho<t_i-\rho$, $t_i+\rho<\NextCut{u}{i}-\rho$, $t_i-1/8\le u_i-\rho$ and $\NextCut{u}{i}+\rho\le t_i+1/8$ are $2\rho<c_{2i}$, $2\rho<c_{2i+1}$, $c_{2i}+\rho\le1/8$ and $c_{2i+1}+\rho\le1/8$, which hold by $\langle3\rangle1$. Let $I$ be a proper arc whose
+points are $\TurnPt{t}$ with $u_i-\rho<t<\NextCut{u}{i}+\rho$. By the last two inequalities $I\subseteq\TurnArc{t_i-1/8}{t_i+1/8}$ \dref{turn-arc}. By isotony \dref{circle-net} and \dref{moving-vacuum-data} $S_{v_i}a\adj{S_{v_i}}=a\otimes\one$ for $a\in A(I)$. The product in \mref{refinement-gates.insert_all} is $B_k(z)$
+\dref{cut-inserts}. The interleaved lists \dref{interleave} are $\tilde y$ by $\langle3\rangle2$, the constant list $\rho$, and $W_{k+1,z_l}$, since every $l<2N$ is $2i$ or $2i+1$ for one $i<N$.
+
+\qedstep{3}
+\pf By (G) $\CutGates{k+1}{z}=B\,\SlotFill{e}{\Omega}J$ with the unitary $B=B_k(z)$. By $\langle1\rangle7$ for $f=e$, $\omega=\Omega$ and $T=\varpi_I(a)$, and by $\langle3\rangle3$,
+\[B\,\SlotExt{e}{\varpi_I(a)}\,\adj{B}\,\CutGates{k+1}{z}=B\,\SlotExt{e}{\varpi_I(a)}\SlotFill{e}{\Omega}J=B\,\SlotFill{e}{\Omega}\varpi_I(a)J=\CutGates{k+1}{z}\pi^0_{I^s}(a^s).\]
+Use $\langle3\rangle1$, $\langle3\rangle4$ and $\langle2\rangle1$ for the stage $k+1$.
+
+\qedstep{2}
+\pf Induction on $k$: $\Gamma(0)$ is $\langle2\rangle2$, $\Gamma(k)$ gives $\Gamma'(k)$ by $\langle2\rangle3$, and $\Gamma'(k)$ gives $\Gamma(k+1)$ by $\langle2\rangle4$.
+
+\step{1}{10} (The source.) Let $\pi^0$ be a pasted representation for $\xi,r,V$ such that $J_\pi$ intertwines $\pi$ and $\pi^0$. Let $w\in\Circ$ and $s$ a real lift of $w$. Then $\pi^0_{I^s}(a^s)J_\pi U'(-w)=J_\pi U'(-w)\pi_I(a)$ for every proper arc $I$ and $a\in A(I)$.
+\pf $U'(-w)=U'([-s])$. By \dref{moving-sector-data} for $u=-s$, $I$ and $a$, $U'(-w)\pi_I(a)\adj{U'(-w)}=\pi_{I^s}(R(-s)a\adj{R(-s)})=\pi_{I^s}(a^s)$, since $I^s$ is $I$ rotated by $-s$ turns. So $U'(-w)\pi_I(a)=\pi_{I^s}(a^s)U'(-w)$. As $a^s\in A(I^s)$, $\pi^0_{I^s}(a^s)J_\pi=J_\pi\pi_{I^s}(a^s)$
+\dref{net-intertwiner}.
+
+\step{1}{11} \textbf{intertwines} and \textbf{moved} hold.
+\pf Take $\pi^0$ as in $\langle1\rangle10$, which exists by \dref{moving-sector-data}, and a real lift $s$ of $x_0$. In \textbf{intertwines} let $\varpi$ be a pasted representation for $y$, $\rho_k$ and $W_{k,x_i}$. By \dref{moving-sector}, $\Gamma(k)$ of $\langle1\rangle9$ and $\langle1\rangle10$ with $w=x_0$,
+\[\varpi_I(a)\MovSec{k}{x}=\varpi_I(a)\CutGates{k}{x}J_\pi U'(-x_0)=\CutGates{k}{x}\pi^0_{I^s}(a^s)J_\pi U'(-x_0)=\MovSec{k}{x}\pi_I(a)\]
+for every proper arc $I$ and $a\in A(I)$. For \textbf{moved} replace $\varpi$ by a pasted representation for $y'$, $\rho_{k+1}$ and $W_{k+1,x'_i}$, $\CutGates{k}{x}$ by $M_k(x',x)\CutGates{k}{x}$ and $\Gamma(k)$ by $\Gamma'(k)$.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle1$, $\langle1\rangle4$, $\langle1\rangle6$ and $\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+The source enters only in $\langle1\rangle4$, $\langle1\rangle6$ and $\langle1\rangle10$, and there only through the entries of \dref{moving-sector-data}. No linearity, adjoint, normality or irreducibility of $\pi$ is used, and $K=0$ is allowed. $\langle1\rangle9$ is a statement on the gates alone, so in Lean it can be
+the common part of this module and of moving-vacuum.
+\end{remark}
