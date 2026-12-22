@@ -1,0 +1,24 @@
+Write $gf$ for first $f$, then $g$. For a matrix $t$ on words of decorated letters let $\Gamma(t)=\sum t_{pq}\,b_q\adj{b_p}$ be its gate (\dref{word-gate}). Let $\delta=N^{-2}$, $s=N^2$, $Z=Z_N$ (\dref{clock-norm}), and let $A$, $E$, $M$, $Q_j$ be the matrices of the selector pair, the hopping pair, the mark cost and the program at $j$ (\dref{selector-pair}, \dref{hopping-pair}, \dref{mark-site}, \dref{program-site}). The map $T\mapsto T_{[j]}$ (\dref{arc-operator}) is linear, unital and multiplicative. By \mref{ring-locality.adjoint} and \mref{ring-locality.periodic} it respects adjoints and has period $N$ in $j$, at every puncture with unitary half-braiding.
+
+\paragraph{The selector.}
+Let $t=\adj aa$ be positive semidefinite and $c_r=\sum_qa_{rq}b_q$. Then $\Gamma(t)=\sum_rc_r\adj{c_r}$. By the positivity of the dagger $c_r\adj{c_r}=\adj{g_r}g_r$ with an endomorphism $g_r$ of $B^{\otimes k}$, so $\Gamma(t)_{[j]}=\sum_r\adj{(g_r)_{[j]}}(g_r)_{[j]}\ge0$. This holds for all morphisms $b$. The matrix $A$ is a diagonal matrix with entries $0$ and $1$ plus a Gram matrix, so it is positive semidefinite. Hence $C-\sum_jP_j=\sum_j\Gamma(A)_{[j]}\ge0$. The $P_j$ are commuting projections by \mref{unit-code-sector.sector}, and gates commute with them by \mref{unit-code-sector.gate}. This is \textbf{selector}.
+
+\paragraph{The remainder.}
+$E$ and $M$ are real symmetric, and $Q_j$ is Hermitian for self-adjoint $K$. By \mref{unit-spin-lift.adjoint} their gates are self-adjoint. So $X$ is self-adjoint, and it commutes with the $P_j$ like every gate.
+
+For the size we use \mref{unit-spin-lift.norm}, $\norm{\Gamma(t)_{[j]}}\le\norm t$, and one remark. If $\rho$ is a relation between two finite sets in which every element on either side has at most one partner, then $(Fv)_i=\sum_{j:(i,j)\in\rho}v_j$ has norm at most $1$.
+\begin{itemize}
+\item $M$ is diagonal with entries in $[0,2]$.
+\item $-E$ is of the form $F$. The partner of a pair with letters $(B^0,R)$ has letters $(R,B^0)$ and conversely. Each of these letters carries exactly one register without a condition, so equal concatenated data determine both payloads of the partner. The two cases exclude each other. So $\norm E\le1$.
+\item Let $F$ send a final head to its stored word and all other letters to $0$. The stored word determines the final head, so $\norm F\le1$. With $D=S_N^{j+1}F$, $\ip u{Q_jv}=(Z/\delta^2)\ip{D\conj v}{KD\conj u}$. So $\norm{Q_j}\le(Z/\delta^2)\norm K$.
+\item $Z-1=(2N-1)N^{-4}\in[0,\tfrac12]$, so $0\le2(1-Z^{-1})\le1$ and $\abs{2(1-Z^{-1})-\delta}\le1$. Also $Z/\delta^2=N^4Z\le2N^4$.
+\end{itemize}
+With $\norm K\le N$ this gives $\norm X\le s^{20}(2N+N+1)+2N^6\le8Ns^{20}+4N^6$, which is \textbf{remainder}.
+
+\paragraph{The period.}
+$U^RT_{[j]}U^{-R}=T_{[j+R]}$, and by periodicity this is $T_{[i]}$ for the $i\in\{0,\dots,N-1\}$ with $i\equiv j+R$ modulo $N$, although $U^N$ is a twist and need not be $\one$. The two-block term does not depend on $j$. In the one-block term only $Q_j$ does. It is built from $\ip{S_N^{j+1}y}{KS_N^{j+1}x}$. Since $S_N^N=\one$, the power $S_N^{i+1}$ equals $S_N^RS_N^{j+1}$ also when $j+R\ge N$, and $S_N^R$ is unitary and commutes with $K$. So $Q_i=Q_j$, and conjugation by $U^R$ permutes the summands of $H$. This is \textbf{period}. It uses no property of $b$.
+
+\paragraph{The lower bound.}
+By periodicity the common kernel of all $P_j$ is that of $P_0,\dots,P_{N-1}$. For $x$ orthogonal to it, \mref{unused-sector.union} and \textbf{selector} give $\ip x{Cx}\ge\norm x^2$. By \mref{ring-clock-form.split} $H=s^{54}C+X$, so
+\[ \RePart\ip x{Hx}\ge\bigl(s^{54}-8Ns^{20}-4N^6\bigr)\norm x^2\ge\tfrac12s^{54}\norm x^2, \]
+since $8N^{41}+4N^6\le12N^{41}\le N^{45}\le\tfrac12N^{108}$ for $N\ge2$. This is \textbf{bound}.
