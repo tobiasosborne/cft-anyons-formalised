@@ -8,7 +8,7 @@ module
 public import CftAnyons.Defs.RingClock
 public import CftAnyons.Defs.UnitaryFusion.UnitBlock
 public import CftAnyons.Defs.UnitaryFusion.UnitTrace
-public import CftAnyons.ForMathlib.FinRotate
+public import CftAnyons.ForMathlib.FinRotatePow
 public import CftAnyons.Results.Carrier.ClockWordMatrix
 public import CftAnyons.Results.Carrier.NeutralChartBridge
 
@@ -34,14 +34,6 @@ open MonoidalCategory ExactPairing ContinuousLinearMap
 /-! ### Windows -/
 
 section Window
-
-private theorem val_finRotate_pow {N : ℕ} (a : ℕ) (j : Fin N) :
-    ((finRotate N ^ a : Equiv.Perm (Fin N)) j : ℕ) = (j.val + a) % N := by
-  induction a with
-  | zero => simp [Nat.mod_eq_of_lt j.isLt]
-  | succ a ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod]
-    rfl
 
 variable {N k r : ℕ} (hk : k + r = N) (j : Fin N)
 
