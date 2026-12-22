@@ -370,6 +370,11 @@ module says so, and none waives its review. Lost are the explicit error of L39, 
 spaces that depend on H alone. `word-fibres`, `grid-cut-law` and `spread-isometry` are open; modules with gates wait for the ruling on
 `refinement-gates`. The cft-anyons thread is informed.
 
+11:06: ruling (advisor), `refinement-gates` (`audits/2026-12-22-refinement-gates.md`): accepted with M1 to M7. The gate W′W* of two
+transitions replaces gate (4) of L38 §4; it is not the source's argument and needs strong additivity only. Four modules, a proof and one
+review each: `tensor-slot-extension`, `transition-gate-rules`, `cut-change`, `refinement-gates`. Neighbouring gates need not commute, so the
+order is even labels, then odd labels, and passes over all cuts do not compose. No non-trivial net has been checked.
+
 09:30: a hypothesis of two verified modules is weakened (advisor). The review of `sparse-selector-limit` showed that
 K4 of `hopping-compression` and `selector-assembly`, the hop identity on every spin vector, cannot hold on the
 sparse ring of L15 and L41 when the prefix spaces are common to all marks; the source asks for it only on the final
