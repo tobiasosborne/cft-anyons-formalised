@@ -1,0 +1,277 @@
+\modulehead{pasted-representation}{The pasted representation of a net along circle cuts}
+\begin{statement}
+Let $A$ be a net on the circle \dref{circle-net} on $H$, let $x,r\in\RR^n$ be circle cuts \dref{circle-cuts} and let $W_i$,
+for $i\in\{0,\dots,n-1\}$, be unitaries from $H$ to $\HTensor{H}{H}$ \dref{hilbert-tensor}. Indices are taken modulo $n$.
+$(\mathrm{T})$ is the hypothesis that each $W_i$ is a two-copy transition of $A$ at centre $x_i$ and radius $r_i$
+\dref{circle-net-two-copy-transition}.
+
+\textbf{exists.} Let $A$ be strongly additive \dref{circle-net-strongly-additive} with projective local implementers of
+$\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}, let $n\ge2$ and assume $(\mathrm{T})$. Then
+there is a pasted representation of $A$ for $x,r,W$ \dref{pasted-representation}.
+
+\textbf{unique.} Let $A$ be strongly additive and $n\ge2$. Two pasted representations $\pi^1,\pi^2$ of $A$ for $x,r,W$ satisfy
+$\pi^1_I=\pi^2_I$ on $A(I)$ for every proper arc $I$.
+
+\textbf{cut\_chart.} Let $A$ be strongly additive, assume $(\mathrm{T})$ and let $\pi$ be a pasted representation for $x,r,W$.
+Let $i$ be a cut with $i-1\ne i$ and $l\le1/8$ with $x_{i-1}+r_{i-1}\le\NextCut{x}{i-1}-l$ and
+$x_i+l\le\NextCut{x}{i}-r_{i+1}$ \dref{next-cut}. If every point of the proper arc $I$ is $\TurnPt{t}$
+\dref{circle-turn-point} for some $t$ with $\abs{t-x_i}<l$, then $\pi_I(a)=\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$
+\dref{tensor-pair-place} for $a\in A(I)$.
+
+\textbf{commute\_place.} Let $A$ be strongly additive and $\pi$ a pasted representation for $x,r,W$. If the proper arc $J$
+contains no $\TurnPt{t}$ with $x_i-r_i<t<\NextCut{x}{i}+r_{i+1}$, then $\pi_J(a)$ commutes with $\Place{i}{v}$
+\dref{tensor-place} for all $a\in A(J)$ and all bounded $v$ on $H$.
+
+\textbf{commute\_middle.} Let $n\ge2$, assume $(\mathrm{T})$, let $\pi$ be a pasted representation for $x,r,W$ and
+$M=\TurnArc{x_i-r_i}{x_i+r_i}$ \dref{turn-arc}. For $a\in A(M)$ and $v$ in the commutant of $A(M)$, $\pi_M(a)$ commutes with
+$\Place{i-1}{v}$ and $\Place{i}{v}$.
+\end{statement}
+
+\begin{proof}
+Let $y_i=x_i-r_i$ and $z_i=x_i+r_i$. Let $M_i$ be the middle of cut $i$ and $C_i$ the core of cell $i$ \dref{circle-cuts},
+that is, the sets of the $\TurnPt{t}$ with $y_i<t<z_i$ and with $z_i<t<\NextCut{x}{i}-r_{i+1}$. Let $F$ be the set of the
+$2n$ points $\TurnPt{y_i}$ and $\TurnPt{z_i}$. We call a proper arc \emph{cut} if it is disjoint from $F$. For
+$a\in\BH{H}$ let $\kappa_i(a)=\Place{i}{a}$ and, if $i-1\ne i$, $\tau_i(a)=\PairPlace{i-1}{i}{(W_ia\adj{W_i})}$.
+
+\step{1}{1} The following hold.
+
+\step{2}{1} $\TurnPt{t}=\TurnPt{t'}$ if and only if $t-t'\in\ZZ$. For every real $c$ the map $t\mapsto\TurnPt{t}$ is a bijection
+from $[c,c+1)$ onto the circle, and a homeomorphism from $(c,c+1)$ onto the circle without $\TurnPt{c}$.
+\pf By \dref{circle-turn-point}, $\TurnPt{t}$ is the image of $\ee^{2\pi\ii t}$ under a homeomorphism from the unit circle, and
+$t\mapsto\ee^{2\pi\ii t}$ has these properties.
+
+\step{2}{2} $\NextCut{x}{i-1}-x_i$ is $0$ or $1$ for every $i$. If $n\ge2$ then $i-1\ne i$ for every $i$.
+\pf By \dref{next-cut}, $\NextCut{x}{i-1}=x_i$ if $i\ne0$, and $\NextCut{x}{n-1}=x_0+1$. If $i-1=i$ modulo $n$, then $n$
+divides $1$.
+
+\step{2}{3} $y_0<z_0<y_1<z_1<\dots<y_{n-1}<z_{n-1}<y_0+1$. The set $C_i$ consists of the $\TurnPt{t}$ with $z_i<t<y_{i+1}$ if
+$i+1<n$, and with $z_{n-1}<t<y_0+1$ if $i=n-1$.
+\pf $y_i<z_i$ because $r_i>0$. The inequality $x_i+r_i<\NextCut{x}{i}-r_{i+1}$ of \dref{circle-cuts} is $z_i<y_{i+1}$ for
+$i+1<n$ and $z_{n-1}<y_0+1$ for $i=n-1$, by \dref{next-cut}.
+
+\step{2}{4} The $2n$ sets $M_i$, $C_i$ are open, nonempty and pairwise disjoint, and their union is the complement of $F$. Each
+$M_i$ is the proper arc $\TurnArc{y_i}{z_i}$.
+\pf By $\langle2\rangle3$ the numbers there divide $[y_0,y_0+1)$ into the $2n$ points $y_i,z_i$ and $2n$ disjoint nonempty open
+intervals. Apply $\langle2\rangle1$ with $c=y_0$. For the last sentence $z_i-y_i=2r_i<1/4$, so \dref{turn-arc} applies.
+
+\step{2}{5} Every cut arc $I$ is contained in exactly one of the $2n$ sets $M_i$, $C_i$.
+\pf $I$ is connected and nonempty, and by $\langle2\rangle4$ it is covered by disjoint open sets. So it lies in one of them, and
+only in one, since they are disjoint.
+
+\qedstep{2}
+\pf These are the five claims.
+
+\step{1}{2} $\kappa_i$, and $\tau_i$ if $i-1\ne i$, are unital $*$-homomorphisms from $\BH{H}$ to $\BH{\HTensorPow{H}{n}}$ that are
+normal on $\BH{H}$. In particular each of them is a locally normal representation of $A$ on $\{I\}$ for every proper arc $I$, and
+$\kappa_i(\one)=\tau_i(\one)=\one$.
+\pf For $\kappa_i$ this is \dref{tensor-place}. The map $a\mapsto W_ia\adj{W_i}$ is a unital $*$-homomorphism since $W_i$ is
+unitary, it keeps norms and it is strongly continuous. $T\mapsto\PairPlace{i-1}{i}{T}$ is a normal unital $*$-homomorphism by
+\dref{tensor-pair-place}. So the composition $\tau_i$ is one. The second sentence is the definition of a locally normal
+representation on one arc, see \dref{locally-normal-family}.
+
+\step{1}{3} Assume $(\mathrm{T})$, let $i-1\ne i$ and $l\le1/8$ with $z_{i-1}\le\NextCut{x}{i-1}-l$ and
+$x_i+l\le\NextCut{x}{i}-r_{i+1}$. Let $I$ be a proper arc that contains neither $\TurnPt{y_i}$ nor $\TurnPt{z_i}$ and all of
+whose points are $\TurnPt{t}$ with $\abs{t-x_i}<l$. Then one of the following holds:
+(a) $I\subseteq M_i$; (b) $I\subseteq C_{i-1}$ and $\tau_i=\kappa_{i-1}$ on $A(I)$; (c) $I\subseteq C_i$ and
+$\tau_i=\kappa_i$ on $A(I)$.
+
+\step{2}{1} All points of $I$ are $\TurnPt{t}$ with $t$ in one of the intervals $(y_i,z_i)$, $(x_i-l,y_i)$, $(z_i,x_i+l)$.
+\pf $l>0$ because $I$ is nonempty. The interval $(x_i-l,x_i+l)$ has length at most $1/4$, so by $\langle1\rangle1$ (first claim)
+$t\mapsto\TurnPt{t}$ is a homeomorphism from it onto an open set, which contains $I$. The preimage of $I$ in it is connected and
+contains neither $y_i$ nor $z_i$. So it lies to the left of $y_i$, between $y_i$ and $z_i$, or to the right of $z_i$.
+
+\step{2}{2} In the first case of $\langle2\rangle1$, (a) holds.
+\pf This is the definition of $M_i$.
+
+\step{2}{3} In the second case, (b) holds.
+\pf Let $s=\NextCut{x}{i-1}-x_i$, an integer by $\langle1\rangle1$. For $x_i-l<t<y_i$ we have
+$z_{i-1}\le\NextCut{x}{i-1}-l<t+s<\NextCut{x}{i-1}-r_i$, and $\TurnPt{t}=\TurnPt{t+s}$. So $I\subseteq C_{i-1}$. As $l\le1/8$,
+$I\subseteq\TurnArc{x_i-1/8}{x_i-r_i}$. For $a\in A(I)$ isotony and \dref{circle-net-two-copy-transition} give
+$W_ia\adj{W_i}=a\otimes\one$, so $\tau_i(a)=\Place{i-1}{a}\,\Place{i}{\one}=\kappa_{i-1}(a)$ by \dref{tensor-pair-place}.
+
+\step{2}{4} In the third case, (c) holds.
+\pf For $z_i<t<x_i+l$ we have $t<\NextCut{x}{i}-r_{i+1}$, so $I\subseteq C_i$. As $l\le1/8$,
+$I\subseteq\TurnArc{x_i+r_i}{x_i+1/8}$. For $a\in A(I)$, $W_ia\adj{W_i}=\one\otimes a$ by
+\dref{circle-net-two-copy-transition}, so $\tau_i(a)=\Place{i-1}{\one}\,\Place{i}{a}=\kappa_i(a)$.
+
+\qedstep{2}
+\pf $\langle2\rangle1$ to $\langle2\rangle4$.
+
+\step{1}{4} Let $A$ be strongly additive, $K$ a proper arc, $\rho$ a locally normal representation of $A$ on $\{K\}$ on a Hilbert
+space, and $V$ a unitary on that space. If $V$ commutes with $\rho(a)$ for every cut arc $K'\subseteq K$ and
+$a\in A(K')$, then $V$ commutes with $\rho(a)$ for every $a\in A(K)$.
+\pf The map $a\mapsto V\rho(a)\adj{V}$ is a locally normal representation of $A$ on $\{K\}$, because conjugation by $V$ is a
+unital $*$-homomorphism that is strongly continuous. It agrees with $\rho$ on $A(K')$ for every cut arc $K'\subseteq K$. The set
+$F$ is finite, so \mref{arc-generation.off_finite} gives $V\rho(a)\adj{V}=\rho(a)$ on $A(K)$.
+
+\step{1}{5} Every member $a$ of a von Neumann algebra $N$ is a linear combination of four unitaries of $N$.
+\pf $a$ is a linear combination of two self-adjoint members of $N$ of norm at most $1$. For such $b$ let $w=(\one-b^2)^{1/2}$, a
+norm limit of polynomials in $b$, hence in $N$, self-adjoint and commuting with $b$. Then $b\pm\ii w$ are unitaries of $N$ and $b$
+is half their sum.
+
+\step{1}{6} Let $p,q\in\{0,\dots,n-1\}$, and let $c,d$ be commuting bounded operators on $H$. Then $\Place{p}{c}$ and
+$\Place{q}{d}$ commute.
+\pf If $p\ne q$ by \dref{tensor-place}. If $p=q$, because $\Place{p}{\cdot}$ is multiplicative.
+
+\step{1}{7} Let $n\ge2$ and assume $(\mathrm{T})$. For $k\in\{0,\dots,n-1\}$ and $b\in A(M_k)$, an operator
+that commutes with $\Place{k-1}{d}$ and $\Place{k}{d}$ for every $d\in A(M_k)$ commutes with $\tau_k(b)$.
+\pf By $(\mathrm{T})$ and \dref{circle-net-two-copy-transition}, $W_kb\adj{W_k}\in\VNTensor{A(M_k)}{A(M_k)}$
+\dref{von-neumann-tensor-product}. Apply the commutation rule of \dref{tensor-pair-place} to the factors $k-1$ and $k$, which
+differ by $\langle1\rangle1$.
+
+\step{1}{8} Let $n\ge2$ and assume $(\mathrm{T})$. Let $I',J'$ be disjoint cut arcs. Let $\sigma=\kappa_j$ if $I'\subseteq C_j$
+and $\sigma=\tau_j$ if $I'\subseteq M_j$, and let $\sigma'$ be defined in the same way for $J'$. Then $\sigma(a)$ and
+$\sigma'(b)$ commute for $a\in A(I')$ and $b\in A(J')$.
+
+\step{2}{1} If $I'$ and $J'$ lie in the same one of the $2n$ sets, the claim holds.
+\pf Then $\sigma=\sigma'$ is multiplicative by $\langle1\rangle2$, and $ab=ba$ by locality \dref{circle-net}.
+
+\step{2}{2} If $I'\subseteq C_j$ and $J'\subseteq C_k$ with $j\ne k$, the claim holds.
+\pf Operators placed on different factors commute \dref{tensor-place}.
+
+\step{2}{3} If one of $I',J'$ lies in a core and the other in a middle, the claim holds.
+\pf By symmetry let $I'\subseteq C_j$ and $J'\subseteq M_k$. Then $I'$ and $M_k$ are disjoint by $\langle1\rangle1$, so $a$
+commutes with every $d\in A(M_k)$. By $\langle1\rangle6$, $\Place{j}{a}$ commutes with $\Place{k-1}{d}$ and $\Place{k}{d}$,
+whether or not $j$ is one of $k-1,k$. As $b\in A(J')\subseteq A(M_k)$, $\langle1\rangle7$ applies to $\Place{j}{a}=\sigma(a)$.
+
+\step{2}{4} If $I'\subseteq M_j$ and $J'\subseteq M_k$ with $j\ne k$, the claim holds.
+\pf $M_j$ and $M_k$ are disjoint, so every $e\in A(M_j)$ commutes with every $d\in A(M_k)$. By $\langle1\rangle6$, for
+$p\in\{j-1,j\}$, $\Place{p}{e}$ commutes with $\Place{k-1}{d}$ and $\Place{k}{d}$, whether the pairs $\{j-1,j\}$ and $\{k-1,k\}$
+share no factor, one factor, or both, which happens for $n=2$. By $\langle1\rangle7$ for $k$, $\Place{p}{e}$ commutes with
+$\tau_k(b)$, for $p=j-1$ and $p=j$ and every $e\in A(M_j)$. By $\langle1\rangle7$ for $j$, $\tau_k(b)$ commutes with $\tau_j(a)$.
+
+\qedstep{2}
+\pf By $\langle1\rangle1$ each of $I',J'$ lies in exactly one core or middle, so $\langle2\rangle1$, $\langle2\rangle2$,
+$\langle2\rangle3$ and $\langle2\rangle4$ are all cases.
+
+\step{1}{9} The output unique holds.
+\pf Let $n\ge2$ and let $I$ be a proper arc. By $\langle1\rangle1$ a cut arc $I'\subseteq I$ lies in some $C_i$ or some $M_i$, and
+$i-1\ne i$. So by \dref{pasted-representation} $\pi^1_{I'}$ and $\pi^2_{I'}$ are both equal to $\kappa_i$, or both to $\tau_i$, on
+$A(I')$. By compatibility \dref{locally-normal-family} $\pi^1_I=\pi^1_{I'}=\pi^2_{I'}=\pi^2_I$ on $A(I')$. As $F$ is finite,
+\mref{arc-generation.off_finite} gives $\pi^1_I=\pi^2_I$ on $A(I)$.
+
+\step{1}{10} The output cut\_chart holds.
+\pf Let $I'\subseteq I$ be a proper arc that contains neither $\TurnPt{y_i}$ nor $\TurnPt{z_i}$. By $\langle1\rangle3$ and
+\dref{pasted-representation}, $\pi_{I'}=\tau_i$ on $A(I')$: in case (a) this is the clause on middles, in cases (b) and (c) the
+clause on cores gives $\pi_{I'}=\kappa_{i-1}=\tau_i$, respectively $\pi_{I'}=\kappa_i=\tau_i$. By compatibility $\pi_I=\tau_i$
+on $A(I')$. Both $\pi_I$ and $\tau_i$ are locally normal representations on $\{I\}$, the second by $\langle1\rangle2$. So
+\mref{arc-generation.off_finite}, for the set of the two points, gives $\pi_I=\tau_i$ on $A(I)$.
+
+\step{1}{11} The output commute\_middle holds.
+\pf By $\langle1\rangle1$, $i-1\ne i$ and $M=M_i$. So $\pi_M(a)=\tau_i(a)$ by \dref{pasted-representation}. The operator $v$
+commutes with every $d\in A(M)$. For $p=i-1$ and $p=i$, $\Place{p}{v}$ commutes with $\Place{i-1}{d}$ and
+$\Place{i}{d}$ by $\langle1\rangle6$, hence with $\tau_i(a)$ by $\langle1\rangle7$.
+
+\step{1}{12} The output commute\_place holds.
+
+\step{2}{1} $n\ge2$.
+\pf If $n=1$, then $i=0$ and $\NextCut{x}{0}=x_0+1$, so the interval $(x_0-r_0,x_0+1+r_0)$ is longer than $1$ and every
+point of the circle is $\TurnPt{t}$ with $t$ in it. This contradicts that $J$ is nonempty.
+
+\step{2}{2} $J$ is disjoint from $C_i$, $M_i$ and $M_{i+1}$.
+\pf We have $x_i-r_i<x_i+r_i<\NextCut{x}{i}-r_{i+1}<\NextCut{x}{i}+r_{i+1}$ by \dref{circle-cuts}. So the points of $C_i$ and $M_i$
+are $\TurnPt{t}$ with $x_i-r_i<t<\NextCut{x}{i}+r_{i+1}$. So are those of $M_{i+1}$, since $\NextCut{x}{i}-x_{i+1}$ is an integer by
+$\langle1\rangle1$ and $\abs{t-x_{i+1}}<r_{i+1}$ gives
+$\NextCut{x}{i}-r_{i+1}<t+\NextCut{x}{i}-x_{i+1}<\NextCut{x}{i}+r_{i+1}$.
+
+\step{2}{3} For a cut arc $J'\subseteq J$, $a\in A(J')$ and bounded $v$ on $H$, $\pi_{J'}(a)$ and $\Place{i}{v}$ commute.
+\pf By $\langle1\rangle1$ and $\langle2\rangle2$, $J'\subseteq C_j$ with $j\ne i$, or $J'\subseteq M_j$ with $j\ne i$ and
+$j\ne i+1$. In the first case $\pi_{J'}(a)=\Place{j}{a}$, and \dref{tensor-place} applies. In the second case
+$\pi_{J'}(a)=\PairPlace{j-1}{j}{(W_ja\adj{W_j})}$ by \dref{pasted-representation}, as $j-1\ne j$ by $\langle2\rangle1$. Since
+$i\ne j-1$ and $i\ne j$, $\Place{i}{v}$ commutes with $\Place{j-1}{d}$ and $\Place{j}{d}$ for every bounded $d$ on $H$. The von
+Neumann tensor product of $\BH{H}$ with itself consists of all bounded operators on $\HTensor{H}{H}$, so the commutation rule
+\dref{tensor-pair-place} applies.
+
+\qedstep{2}
+\pf Let $u$ be a unitary on $H$. Then $\Place{i}{u}$ is unitary. By $\langle2\rangle3$ and compatibility it commutes with
+$\pi_J(a)=\pi_{J'}(a)$ for every cut arc $J'\subseteq J$ and $a\in A(J')$. By $\langle1\rangle4$ it commutes with $\pi_J(a)$ for
+$a\in A(J)$. By $\langle1\rangle5$ for $\BH{H}$ and linearity the same holds for $\Place{i}{v}$ with any bounded $v$.
+
+For steps $\langle1\rangle13$ to $\langle1\rangle19$ assume the hypotheses of exists. By $\langle1\rangle1$, $i-1\ne i$ for all
+$i$, so all $\tau_i$ are defined.
+
+\step{1}{13} There is $\delta>0$ with $\delta\le1/8-r_i$ and $z_i+\delta\le\NextCut{x}{i}-r_{i+1}$ for every $i$.
+\pf These are $2n$ upper bounds, positive by \dref{circle-cuts}. Take the least of them.
+
+Let $D_i$ be the set of the $\TurnPt{t}$ with $y_i-\delta<t<z_i+\delta$. Call $\kappa_i$ \emph{admissible} for a proper arc $I$ if
+$I\subseteq C_i$, and $\tau_i$ if $I\subseteq D_i$.
+
+\step{1}{14} Every proper arc $I$ shorter than $\delta$ has an admissible map.
+\pf By \dref{short-arc}, $I=\TurnArc{a}{b}$ with $0<b-a<\delta$. If $I$ is cut, it lies in some $C_i$ or in some
+$M_i\subseteq D_i$ by $\langle1\rangle1$. If not, it contains $\TurnPt{c}$ with $c=y_i$ or $c=z_i$ for some $i$. So there is
+$t\in(a,b)$ with $t-c\in\ZZ$. Replace $a,b,t$ by $a-(t-c)$, $b-(t-c)$, $c$; by $\langle1\rangle1$ this does not change $I$. Now
+$a<c<b$, so $a>b-\delta>c-\delta\ge y_i-\delta$ and $b<a+\delta<c+\delta\le z_i+\delta$. Hence $I\subseteq D_i$. No bound on
+$a$ or $b$ is used, so an arc across $\TurnPt{0}$ or across the seam between the last cell and cut $0$ is no exception.
+
+\step{1}{15} Let $\rho$ be admissible for a proper arc $I$, and let $I'\subseteq I$ be a cut arc. If $I'\subseteq C_j$ then
+$\rho=\kappa_j$ on $A(I')$, and if $I'\subseteq M_j$ then $\rho=\tau_j$ on $A(I')$.
+\pf If $\rho=\kappa_i$, then $I'\subseteq C_i$. By $\langle1\rangle1$ the set that contains $I'$ is unique, so $I'\subseteq C_j$
+with $j=i$. If $\rho=\tau_i$, then $I'\subseteq D_i$. Apply $\langle1\rangle3$ with $l=r_i+\delta$: by $\langle1\rangle13$,
+$l\le1/8$, $x_i+l=z_i+\delta\le\NextCut{x}{i}-r_{i+1}$, and, for the index $i-1$,
+$z_{i-1}\le\NextCut{x}{i-1}-r_i-\delta=\NextCut{x}{i-1}-l$. In case (a) $I'\subseteq M_i$, so $I'\subseteq M_j$ with $j=i$. In
+case (b) $I'\subseteq C_{i-1}$, so $I'\subseteq C_j$ with $j=i-1$ and $\rho=\tau_i=\kappa_j$ on $A(I')$. In case (c) the same holds
+with $j=i$.
+
+\step{1}{16} Let $I\subseteq J$ be proper arcs, $\rho$ admissible for $I$ and $\rho'$ admissible for $J$. Then $\rho=\rho'$ on $A(I)$.
+\pf A cut arc $I'\subseteq I$ is contained in $J$ as well and lies in a core or a middle by $\langle1\rangle1$. By
+$\langle1\rangle15$ for $\rho,I$ and for $\rho',J$, both maps are the same $\kappa_j$ or $\tau_j$ on $A(I')$. By
+$\langle1\rangle2$ both are locally normal representations on $\{I\}$, so \mref{arc-generation.off_finite} gives the claim. The
+case $I=J$ says that any two maps admissible for one arc agree on its algebra, for instance $\tau_i$ and $\tau_{i+1}$ on an arc
+in $D_i\cap D_{i+1}$.
+
+For every proper arc $I$ shorter than $\delta$ choose an admissible map $\pi^0_I$, by $\langle1\rangle14$. For the other proper
+arcs let $\pi^0_I=\kappa_0$.
+
+\step{1}{17} $\pi^0$ is a locally normal family for $A$ on the arcs shorter than $\delta$, and $\pi^0_I(a)$ and $\pi^0_J(b)$ commute
+for disjoint $I,J$ shorter than $\delta$, $a\in A(I)$ and $b\in A(J)$.
+
+\step{2}{1} $\pi^0$ is a locally normal family on the arcs shorter than $\delta$.
+\pf \dref{locally-normal-family}: the maps are locally normal representations by $\langle1\rangle2$ and compatible by
+$\langle1\rangle16$.
+
+\step{2}{2} If $I',J'$ are cut arcs with $I'\subseteq I$ and $J'\subseteq J$, then $\pi^0_I(a)$ and $\pi^0_J(b)$ commute for
+$a\in A(I')$ and $b\in A(J')$.
+\pf $I'$ and $J'$ are disjoint. By $\langle1\rangle15$, $\pi^0_I=\sigma$ on $A(I')$ and $\pi^0_J=\sigma'$ on $A(J')$ with
+$\sigma,\sigma'$ of $\langle1\rangle8$. Apply $\langle1\rangle8$.
+
+\step{2}{3} If $J'\subseteq J$ is a cut arc, then $\pi^0_I(a)$ and $\pi^0_J(b)$ commute for $a\in A(I)$ and $b\in A(J')$.
+\pf Let $b$ be a unitary of $A(J')$. Then $\pi^0_J(b)$ is unitary, as $\pi^0_J$ is a unital $*$-homomorphism, and by
+$\langle2\rangle2$ it commutes with $\pi^0_I(a)$ for every cut arc $I'\subseteq I$ and $a\in A(I')$. By $\langle1\rangle4$ for
+$\rho=\pi^0_I$ it commutes with $\pi^0_I(a)$ for $a\in A(I)$. For general $b\in A(J')$ use $\langle1\rangle5$ and linearity.
+
+\qedstep{2}
+\pf Let $a$ be a unitary of $A(I)$. Then $\pi^0_I(a)$ is unitary, and by $\langle2\rangle3$ it commutes with $\pi^0_J(b)$ for every
+cut arc $J'\subseteq J$ and $b\in A(J')$. By $\langle1\rangle4$ for $\rho=\pi^0_J$ it commutes with $\pi^0_J(b)$ for $b\in A(J)$. For
+general $a\in A(I)$ use $\langle1\rangle5$ and linearity.
+
+\step{1}{18} There is a locally normal family $\pi$ for $A$ on all proper arcs such that $\pi_I=\rho$ on $A(I)$ whenever $I$ is a
+proper arc shorter than $\delta$ and $\rho$ is admissible for $I$.
+\pf \mref{short-arc-extension.extension} applies to $\pi^0$ by $\langle1\rangle17$, and to the implementers of the hypothesis. It gives
+$\pi$ with $\pi_I=\pi^0_I$ on $A(I)$ for $I$ shorter than $\delta$. By $\langle1\rangle16$ with $J=I$, $\pi^0_I=\rho$ on $A(I)$.
+
+\step{1}{19} The family $\pi$ of $\langle1\rangle18$ is a pasted representation of $A$ for $x,r,W$. So the output exists holds.
+
+\step{2}{1} There is a finite set $G$ of points of the circle such that every proper arc disjoint from $G$ is shorter than $\delta$.
+\pf Take an integer $N>1/\delta$ and $G=\{\TurnPt{k/N} : k\in\ZZ\}$, which has at most $N$ points since $\TurnPt{k/N}$ depends on $k$
+modulo $N$ only. By \mref{arc-lifts.exists_turn_arc} a proper arc is $\TurnArc{a}{b}$ with $a<b<a+1$. If it is disjoint from $G$,
+then $(a,b)$ contains no $k/N$, so $b-a\le1/N<\delta$, and the arc is shorter than $\delta$ \dref{short-arc}.
+
+\step{2}{2} Let $I$ be a proper arc of any length and $\rho$ admissible for $I$. Then $\pi_I=\rho$ on $A(I)$.
+\pf Let $I'\subseteq I$ be a proper arc disjoint from $G$. It is shorter than $\delta$ by $\langle2\rangle1$, and $\rho$ is admissible for
+$I'$, because $I'\subseteq I$. So $\pi_{I'}=\rho$ on $A(I')$ by $\langle1\rangle18$, and $\pi_I=\pi_{I'}$ on $A(I')$ by compatibility.
+Both $\pi_I$ and $\rho$ are locally normal representations on $\{I\}$. Apply \mref{arc-generation.off_finite} with the set $G$.
+
+\qedstep{2}
+\pf \dref{pasted-representation}: $\pi$ is a locally normal family on all proper arcs. If $I$ lies in the core $C_i$, then
+$\kappa_i$ is admissible for $I$, and $\pi_I=\kappa_i$ on $A(I)$ by $\langle2\rangle2$. If $I$ lies in the middle $M_i$, then
+$I\subseteq D_i$ and $\tau_i$ is admissible, so $\pi_I=\tau_i$ on $A(I)$.
+
+\qedstep{1}
+\pf The outputs are $\langle1\rangle19$, $\langle1\rangle9$, $\langle1\rangle10$, $\langle1\rangle12$ and $\langle1\rangle11$, in the
+order of the statement.
+\end{proof}
+\begin{remark}
+No non-trivial net has been checked against all hypotheses of exists together. Haag duality, inner continuity, continuity of the
+implementers and the vacuum are not used. The implementers enter only through \mref{short-arc-extension.extension}, and strong
+additivity only through \mref{arc-generation.off_finite} and \mref{short-arc-extension.extension}.
+\end{remark}
