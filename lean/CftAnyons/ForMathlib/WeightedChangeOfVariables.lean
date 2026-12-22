@@ -8,13 +8,17 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Shift
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 /-! # Changes of variables with a positive weight
 
 A change of variables with a weight that vanishes almost nowhere pulls null sets back to null sets.
 An increasing differentiable map of the line that commutes with the translation by `T` descends to
-the additive circle `ℝ / Tℤ`, and its derivative is the weight of the change of variables there.
+the additive circle `ℝ / Tℤ`, and its derivative is the weight of the change of variables there. If
+the derivative is positive, the induced map pulls null sets back to null sets.
 -/
 
 @[expose] public section
@@ -55,3 +59,39 @@ theorem AddCircle.lintegral_ofReal_mul_comp {T : ℝ} [hT : Fact (0 < T)] {f f' 
     lintegral_image_eq_lintegral_deriv_mul_of_monotoneOn measurableSet_Ioc
       (fun t _ ↦ (hf t).hasDerivWithinAt) (hm.monotone.monotoneOn _)]
   simp only [hτ, hD]
+
+/-- The change of variables of `AddCircle.lintegral_ofReal_mul_comp` for a vector-valued weight
+whose squared norm is the derivative. -/
+theorem AddCircle.lintegral_enorm_sq_mul_comp {T : ℝ} [Fact (0 < T)] {E : Type*}
+    [SeminormedAddCommGroup E] {f f' : ℝ → ℝ} (hm : StrictMono f)
+    (hf : ∀ t, HasDerivAt f (f' t) t) (hadd : ∀ t, f (t + T) = f t + T)
+    {τ : AddCircle T → AddCircle T} {w : AddCircle T → E} (hτ : ∀ t : ℝ, τ t = f t)
+    (hw : ∀ t : ℝ, ‖w t‖ ^ 2 = f' t) (F : AddCircle T → ℝ≥0∞) :
+    ∫⁻ x, ‖w x‖ₑ ^ 2 * F (τ x) = ∫⁻ x, F x := by
+  refine .trans ?_ (AddCircle.lintegral_ofReal_mul_comp (D := fun x ↦ ‖w x‖ ^ 2) hm hf hadd hτ hw F)
+  simp only [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
+
+/-- The map of the additive circle that an increasing map of the line with positive derivative
+induces pulls null sets back to null sets. -/
+theorem AddCircle.quasiMeasurePreserving_of_lift {T : ℝ} [hT : Fact (0 < T)] {f f' : ℝ → ℝ}
+    (hf : ∀ t, HasDerivAt f (f' t) t) (hadd : ∀ t, f (t + T) = f t + T) (hpos : ∀ t, 0 < f' t)
+    {τ : AddCircle T → AddCircle T} (hτ : ∀ t : ℝ, τ t = f t) : QuasiMeasurePreserving τ := by
+  obtain rfl : f' = deriv f := funext fun t ↦ (hf t).deriv.symm
+  have hfc : Continuous f := continuous_iff_continuousAt.mpr fun t ↦ (hf t).continuousAt
+  have hτc : Continuous τ := by
+    refine QuotientAddGroup.isOpenQuotientMap_mk.isQuotientMap.continuous_iff.mpr ?_
+    exact ((AddCircle.continuous_mk' T).comp hfc).congr fun t ↦ (hτ t).symm
+  have hper : Function.Periodic (deriv f) T := fun t ↦ by
+    rw [← deriv_comp_add_const, funext hadd, deriv_add_const]
+  have hD : Measurable hper.lift := by
+    have h : hper.lift = fun x ↦ deriv f (AddCircle.measurableEquivIoc T 0 x) := funext fun x ↦ by
+      conv_lhs => rw [← AddCircle.coe_equivIoc (p := T) (a := 0) (y := x)]
+      rfl
+    rw [h]
+    exact (measurable_deriv f).comp (measurable_subtype_coe.comp
+      (AddCircle.measurableEquivIoc T 0).measurable)
+  refine .of_lintegral_mul_comp hτc.measurable hD.ennreal_ofReal (.of_forall fun x ↦ ?_)
+    fun F _ ↦ AddCircle.lintegral_ofReal_mul_comp (strictMono_of_deriv_pos hpos) hf hadd hτ
+      (fun _ ↦ rfl) F
+  induction x using QuotientAddGroup.induction_on with | _ t
+  exact (ENNReal.ofReal_pos.mpr (hpos t)).ne'
