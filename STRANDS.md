@@ -464,6 +464,11 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     Answer (20:33): the even part of one real fermion, 18 modules, every field with a proof on paper and the core of Haag duality in Lean. The
     advisor checked the induction for duality, the absorption map and the index averages by hand and approved it: `briefs/chiral-example.md`,
     tranches *fock* and *arcs*, a second star in `roadmap.toml`. An independent review of the proposal runs.
+  - (20:50) **Sectors ruled on:** `briefs/l68.md` §9. The target is the weaker form T: a finite list of covariant sectors, matched with simple punctures by the
+    twist; no category of sectors. A third star. *law* takes the net side, *sectors* the charged letters and the definitions, *site* `centre-averaging`.
+    The Hamiltonian waits for the two risk tests.
+  - (20:50) The review of the fermion proposal (Sol) has no blocker: all seven points complete, with repairs written out in `modules/chiral-example/review-1.md`.
+    *fock* and *arcs* use the repaired arguments. Thread of *arcs*: `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A0b328ff6-b549-43a2-90a5-64826a619df3`; *fock* is the thread of the chiral example.
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
 
 Threads of this wave, for `t3_thread_send`:
