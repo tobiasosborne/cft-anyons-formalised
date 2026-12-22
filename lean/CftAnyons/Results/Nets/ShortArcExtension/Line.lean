@@ -11,10 +11,10 @@ import CftAnyons.Results.Nets.ShortArcExtension.Covariance
 
 /-! # Between the bounded arcs and all proper arcs
 
-A locally normal family on the bounded arcs comes from one map. Conversely, an intertwiner on the
-bounded arcs intertwines on every proper arc, if the net is strongly additive and inner
-continuous: strong additivity cuts an arc at infinity, and inner continuity generates the algebra
-of an arc that misses infinity by bounded arcs. -/
+A locally normal family on the bounded arcs comes from one map. Conversely, an intertwiner of two
+families on the bounded arcs intertwines on every proper arc, if the net is strongly additive and
+inner continuous: strong additivity cuts an arc at infinity, and inner continuity generates the
+algebra of an arc that misses infinity by bounded arcs. The vacuum representation is one case. -/
 
 @[expose] public section
 
@@ -23,8 +23,9 @@ open Set OnePoint
 namespace CftAnyons
 namespace CircleNet
 
-variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {A : CircleNet H}
+variable {H K K' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K'] {A : CircleNet H}
 
 /-- A locally normal family on the bounded arcs is given by one map, because two bounded arcs lie
 in a common one. `module: short-arc-extension.line` -/
@@ -47,89 +48,95 @@ theorem IsLocallyNormalFamily.exists_line
     fun I hI ↦ (rep I hI).map_mul I rfl, fun I hI ↦ (rep I hI).map_star I rfl,
     fun I hI ↦ (rep I hI).normal I rfl⟩, key⟩
 
-/-- The direct sum of the identity and a locally normal representation on one arc. -/
-private theorem exists_id_sum {I : ProperArc} {π : (H →L[ℂ] H) → (K →L[ℂ] K)}
-    (h : A.IsLocallyNormalRep {I} π) :
-    ∃ ρ : (H →L[ℂ] H) → (WithLp 2 (H × K) →L[ℂ] WithLp 2 (H × K)), A.IsLocallyNormalRep {I} ρ ∧
-      ∀ a x y, ρ a (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (a x, π a y) := by
-  let e := WithLp.prodContinuousLinearEquiv 2 ℂ H K
-  let i₁ : H →L[ℂ] WithLp 2 (H × K) := e.symm.toContinuousLinearMap ∘L .inl ℂ H K
-  let i₂ : K →L[ℂ] WithLp 2 (H × K) := e.symm.toContinuousLinearMap ∘L .inr ℂ H K
-  let p₁ : WithLp 2 (H × K) →L[ℂ] H := .fst ℂ H K ∘L e.toContinuousLinearMap
-  let p₂ : WithLp 2 (H × K) →L[ℂ] K := .snd ℂ H K ∘L e.toContinuousLinearMap
-  let ρ (a : H →L[ℂ] H) := i₁ ∘L a ∘L p₁ + i₂ ∘L π a ∘L p₂
-  have hρ (a x y) : ρ a (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (a x, π a y) := by
-    change WithLp.toLp 2 (a x, (0 : K)) + WithLp.toLp 2 ((0 : H), π a y) = _
+/-- The direct sum of two locally normal representations on one arc. -/
+private theorem exists_sum {I : ProperArc} {ρ : (H →L[ℂ] H) → (K →L[ℂ] K)}
+    {π : (H →L[ℂ] H) → (K' →L[ℂ] K')} (hρ : A.IsLocallyNormalRep {I} ρ)
+    (hπ : A.IsLocallyNormalRep {I} π) :
+    ∃ σ : (H →L[ℂ] H) → (WithLp 2 (K × K') →L[ℂ] WithLp 2 (K × K')),
+      A.IsLocallyNormalRep {I} σ ∧
+        ∀ a x y, σ a (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (ρ a x, π a y) := by
+  let e := WithLp.prodContinuousLinearEquiv 2 ℂ K K'
+  let i₁ : K →L[ℂ] WithLp 2 (K × K') := e.symm.toContinuousLinearMap ∘L .inl ℂ K K'
+  let i₂ : K' →L[ℂ] WithLp 2 (K × K') := e.symm.toContinuousLinearMap ∘L .inr ℂ K K'
+  let p₁ : WithLp 2 (K × K') →L[ℂ] K := .fst ℂ K K' ∘L e.toContinuousLinearMap
+  let p₂ : WithLp 2 (K × K') →L[ℂ] K' := .snd ℂ K K' ∘L e.toContinuousLinearMap
+  let σ (a : H →L[ℂ] H) := i₁ ∘L ρ a ∘L p₁ + i₂ ∘L π a ∘L p₂
+  have hσ (a x y) : σ a (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (ρ a x, π a y) := by
+    change WithLp.toLp 2 (ρ a x, (0 : K')) + WithLp.toLp 2 ((0 : K), π a y) = _
     rw [← WithLp.toLp_add]
     simp
-  refine ⟨ρ, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, hρ⟩
+  refine ⟨σ, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, hσ⟩
   · refine ContinuousLinearMap.ext_toLp fun x y ↦ ?_
-    simp [hρ, h.map_one]
+    simp [hσ, hρ.map_one, hπ.map_one]
   all_goals rintro _ rfl
   · intro a ha b hb
     refine ContinuousLinearMap.ext_toLp fun x y ↦ ?_
-    simp [hρ, h.map_add _ rfl a ha b hb, ← WithLp.toLp_add]
+    simp [hσ, hρ.map_add _ rfl a ha b hb, hπ.map_add _ rfl a ha b hb, ← WithLp.toLp_add]
   · intro z a ha
     refine ContinuousLinearMap.ext_toLp fun x y ↦ ?_
-    simp [hρ, h.map_smul _ rfl z a ha, ← WithLp.toLp_smul]
+    simp [hσ, hρ.map_smul _ rfl z a ha, hπ.map_smul _ rfl z a ha, ← WithLp.toLp_smul]
   · intro a ha b hb
     refine ContinuousLinearMap.ext_toLp fun x y ↦ ?_
-    simp [hρ, h.map_mul _ rfl a ha b hb]
+    simp [hσ, hρ.map_mul _ rfl a ha b hb, hπ.map_mul _ rfl a ha b hb]
   · intro a ha
     refine ContinuousLinearMap.ext_toLp fun x y ↦ ?_
-    rw [hρ, h.map_star _ rfl a ha]
-    exact (ContinuousLinearMap.adjoint_toLp_of_diag (hρ a) x y).symm
-  · exact fun r ↦ (((IsNormalOn.id _).comp_clm i₁ p₁) r).add (((h.normal _ rfl).comp_clm i₂ p₂) r)
+    rw [hσ, hρ.map_star _ rfl a ha, hπ.map_star _ rfl a ha]
+    exact (ContinuousLinearMap.adjoint_toLp_of_diag (hσ a) x y).symm
+  · exact fun r ↦ (((hρ.normal _ rfl).comp_clm i₁ p₁) r).add (((hπ.normal _ rfl).comp_clm i₂ p₂) r)
 
-/-- An operator that intertwines the identity with a locally normal representation on a generating
-set intertwines them on the whole algebra. -/
-private theorem intertwiner_of_generating {I : ProperArc} {π : (H →L[ℂ] H) → (K →L[ℂ] K)}
-    (h : A.IsLocallyNormalRep {I} π) {G : Set (H →L[ℂ] H)} (hG : G ⊆ A.algebras I)
+/-- An operator that intertwines two locally normal representations on a generating set intertwines
+them on the whole algebra. -/
+private theorem intertwiner_of_generating {I : ProperArc} {ρ : (H →L[ℂ] H) → (K →L[ℂ] K)}
+    {π : (H →L[ℂ] H) → (K' →L[ℂ] K')} (hρ : A.IsLocallyNormalRep {I} ρ)
+    (hπ : A.IsLocallyNormalRep {I} π) {G : Set (H →L[ℂ] H)} (hG : G ⊆ A.algebras I)
     (hstar : ∀ a ∈ G, star a ∈ G)
     (hgen : (A.algebras I : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer G))
-    {S : H →L[ℂ] K} (hS : ∀ a ∈ G, π a ∘L S = S ∘L a) :
-    ∀ a ∈ A.algebras I, π a ∘L S = S ∘L a := by
-  -- The corner of `S` commutes with the direct sum of the identity and `π`.
-  obtain ⟨ρ, hρ, hρa⟩ := exists_id_sum h
-  let T : WithLp 2 (H × K) →L[ℂ] WithLp 2 (H × K) :=
-    (WithLp.prodContinuousLinearEquiv 2 ℂ H K).symm.toContinuousLinearMap ∘L
-      .inr ℂ H K ∘L S ∘L .fst ℂ H K ∘L
-        (WithLp.prodContinuousLinearEquiv 2 ℂ H K).toContinuousLinearMap
+    {S : K →L[ℂ] K'} (hS : ∀ a ∈ G, π a ∘L S = S ∘L ρ a) :
+    ∀ a ∈ A.algebras I, π a ∘L S = S ∘L ρ a := by
+  -- The corner of `S` commutes with the direct sum of `ρ` and `π`.
+  obtain ⟨σ, hσ, hσa⟩ := exists_sum hρ hπ
+  let T : WithLp 2 (K × K') →L[ℂ] WithLp 2 (K × K') :=
+    (WithLp.prodContinuousLinearEquiv 2 ℂ K K').symm.toContinuousLinearMap ∘L
+      .inr ℂ K K' ∘L S ∘L .fst ℂ K K' ∘L
+        (WithLp.prodContinuousLinearEquiv 2 ℂ K K').toContinuousLinearMap
   have hT (x y) : T (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (0, S x) := rfl
-  have hiff (a : H →L[ℂ] H) : Commute (ρ a) T ↔ π a ∘L S = S ∘L a := by
+  have hiff (a : H →L[ℂ] H) : Commute (σ a) T ↔ π a ∘L S = S ∘L ρ a := by
     constructor
     · intro hc
       ext x
       have := congrArg WithLp.snd (DFunLike.congr_fun hc.eq (WithLp.toLp 2 (x, 0)))
-      simpa [hρa, hT] using this
+      simpa [hσa, hT] using this
     · intro hc
       refine ContinuousLinearMap.ext_toLp fun x y ↦ ?_
       have := DFunLike.congr_fun hc x
-      simpa [hρa, hT] using this
+      simpa [hσa, hT] using this
   exact fun a ha ↦ (hiff a).1
-    (hρ.commute_of_generating hG hstar hgen.symm (fun b hb ↦ (hiff b).2 (hS b hb)) a ha)
+    (hσ.commute_of_generating hG hstar hgen.symm (fun b hb ↦ (hiff b).2 (hS b hb)) a ha)
 
-/-- Let the net be strongly additive and inner continuous. An operator that intertwines the vacuum
-representation with a locally normal family on the bounded arcs does so on every proper arc.
-`module: short-arc-extension.line_intertwiner` -/
-theorem IsLocallyNormalFamily.intertwiner_of_line (hA : A.IsStronglyAdditive)
-    (hc : A.IsInnerContinuous) {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
-    (h : A.IsLocallyNormalFamily univ π) (S : H →L[ℂ] K)
-    (hS : ∀ I : ProperArc, I.IsBounded → ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a) :
-    ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a := by
+/-- Let the net be strongly additive and inner continuous. An operator that intertwines two locally
+normal families on the bounded arcs does so on every proper arc. With the vacuum representation as
+the first family this is `intertwiner_of_line`.
+Auxiliary to `module: short-arc-extension.line_intertwiner`. -/
+theorem IsLocallyNormalFamily.intertwiner_of_line_family (hA : A.IsStronglyAdditive)
+    (hc : A.IsInnerContinuous) {ρ : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    {π : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')} (hρ : A.IsLocallyNormalFamily univ ρ)
+    (h : A.IsLocallyNormalFamily univ π) (S : K →L[ℂ] K')
+    (hS : ∀ I : ProperArc, I.IsBounded → ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L ρ I a) :
+    ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L ρ I a := by
   -- An arc that misses infinity: the arcs compactly inside it are bounded.
   have miss (I : ProperArc) (hI : (∞ : OnePoint ℝ) ∉ I) :
-      ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a := by
+      ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L ρ I a := by
     have hle {J : ProperArc} (hJ : J.CompactlyInside I) : J ≤ I := subset_closure.trans hJ
     let G : Set (H →L[ℂ] H) :=
       ⋃ (J : ProperArc) (_ : J.CompactlyInside I), (A.algebras J : Set (H →L[ℂ] H))
     have hG (a : H →L[ℂ] H) : a ∈ G ↔ ∃ J : ProperArc, J.CompactlyInside I ∧ a ∈ A.algebras J := by
       simp only [G, mem_iUnion, SetLike.mem_coe, exists_prop]
-    refine intertwiner_of_generating (h.rep I (mem_univ _)) (G := G) (fun a ha ↦ ?_)
-      (fun a ha ↦ ?_) (hc I) fun a ha ↦ ?_ <;> obtain ⟨J, hJ, ha⟩ := (hG a).1 ha
+    refine intertwiner_of_generating (hρ.rep I (mem_univ _)) (h.rep I (mem_univ _)) (G := G)
+      (fun a ha ↦ ?_) (fun a ha ↦ ?_) (hc I) fun a ha ↦ ?_ <;> obtain ⟨J, hJ, ha⟩ := (hG a).1 ha
     · exact A.algebras.monotone (hle hJ) ha
     · exact (hG _).2 ⟨J, hJ, star_mem ha⟩
-    · rw [← h.compatible J (mem_univ _) I (mem_univ _) (hle hJ) a ha]
+    · rw [← h.compatible J (mem_univ _) I (mem_univ _) (hle hJ) a ha,
+        ← hρ.compatible J (mem_univ _) I (mem_univ _) (hle hJ) a ha]
       exact hS J (fun hm ↦ hI (hJ hm)) a ha
   intro I
   by_cases hI : (∞ : OnePoint ℝ) ∈ I
@@ -139,15 +146,27 @@ theorem IsLocallyNormalFamily.intertwiner_of_line (hA : A.IsStronglyAdditive)
     have h₂ := subset_union_right.trans hcut.symm.subset
     have hle₁ : I₁ ≤ I := h₁.trans sdiff_subset
     have hle₂ : I₂ ≤ I := h₂.trans sdiff_subset
-    refine intertwiner_of_generating (h.rep I (mem_univ _))
+    refine intertwiner_of_generating (hρ.rep I (mem_univ _)) (h.rep I (mem_univ _))
       (union_subset (A.algebras.monotone hle₁) (A.algebras.monotone hle₂))
       (fun a ha ↦ ha.imp star_mem star_mem) (hA I I₁ I₂ ∞ hI hcut) ?_
     rintro a (ha | ha)
-    · rw [← h.compatible I₁ (mem_univ _) I (mem_univ _) hle₁ a ha]
+    · rw [← h.compatible I₁ (mem_univ _) I (mem_univ _) hle₁ a ha,
+        ← hρ.compatible I₁ (mem_univ _) I (mem_univ _) hle₁ a ha]
       exact miss I₁ (fun hm ↦ (h₁ hm).2 rfl) a ha
-    · rw [← h.compatible I₂ (mem_univ _) I (mem_univ _) hle₂ a ha]
+    · rw [← h.compatible I₂ (mem_univ _) I (mem_univ _) hle₂ a ha,
+        ← hρ.compatible I₂ (mem_univ _) I (mem_univ _) hle₂ a ha]
       exact miss I₂ (fun hm ↦ (h₂ hm).2 rfl) a ha
   · exact miss I hI
+
+/-- Let the net be strongly additive and inner continuous. An operator that intertwines the vacuum
+representation with a locally normal family on the bounded arcs does so on every proper arc.
+`module: short-arc-extension.line_intertwiner` -/
+theorem IsLocallyNormalFamily.intertwiner_of_line (hA : A.IsStronglyAdditive)
+    (hc : A.IsInnerContinuous) {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h : A.IsLocallyNormalFamily univ π) (S : H →L[ℂ] K)
+    (hS : ∀ I : ProperArc, I.IsBounded → ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a) :
+    ∀ I : ProperArc, ∀ a ∈ A.algebras I, π I a ∘L S = S ∘L a :=
+  (isLocallyNormalFamily_id A univ).intertwiner_of_line_family hA hc h S hS
 
 end CircleNet
 end CftAnyons
