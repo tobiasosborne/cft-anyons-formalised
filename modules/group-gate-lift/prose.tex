@@ -1,0 +1,82 @@
+Let $\cat$ be a unitary fusion category and $Y$ an object with a standard solution with dual $Y'$. Let $m\ge1$, $ms\ge1$,
+$M=ms$, so $s\ge1$, and $X=Y^{\otimes s}$. Let $g_{(x,\lambda)}\colon\funit\to X$, $x\in\upto d$, $\lambda\in\Lambda$, be
+orthonormal copies of the unit (\dref{unit-copies}), $\Lambda$ finite. We identify $\Zmod m$ with $\{0,\dots,m-1\}$. For words
+$y$ in $\upto d$ and $l$ in $\Lambda$ of $m$ letters let $[y,l]\colon\funit\to Y^{\otimes M}$ be the word (\dref{unit-word}) of the
+$g_{(y_i,l_i)}$, regrouped to $M$ sites (\dref{block-power-iso}). By \mref{group-code.apply} the group code map
+(\dref{group-code-map}) is
+\[
+  \GCode g\chi\,\sv y=\sum_l\chi(l)\,[y,l] .
+\]
+A gate consists of a run of $k\le\mathrm{width}$ bins from $j$ and a unitary $O$ supported on it (\dref{bin-gate}). We lift $O$ to
+a unitary natural family that acts on the letters $x$ of the run and leaves the marks $\lambda$ alone.
+
+\paragraph{The run.}
+Let $r=\min(k,m)$ and $b=m-r$. The classes $j+x$ modulo $m$, $0\le x<r$, are distinct, because the difference of two such $x$ is
+smaller than $m$ in absolute value. They form the run of the gate: for $k\le m$ this is the definition (\dref{cyclic-arc}), and for $k>m$
+both are the whole ring. Let $\sigma$ be the shift $i\mapsto i+1$ of $\Zmod m$, and for a word $u$ of $r$ letters and a word $e$
+of $b$ letters let $w(u,e)=(ue)\circ\sigma^{-j}$. Its letter at $i$ is determined by the residue $i'$ of $i-j$ in
+$\{0,\dots,m-1\}$: it is $u_{i'}$ for $i'<r$, that is for $i$ in the run, and $e_{i'-r}$ otherwise.
+
+The run may go through the seam. Suppose $0\le j<m$ and $j+r>m$. Then $u_0,\dots,u_{m-j-1}$ stand at the bins $j,\dots,m-1$, and
+$u_{m-j},\dots,u_{r-1}$ stand at $0,\dots,j+r-m-1$. The formula with the residue $i'$ covers this case, and nothing below
+distinguishes it. In all cases $(u,e)\mapsto w(u,e)$ is a bijection onto the words on $\Zmod m$, the restriction of $w(u,e)$ to
+the run depends only on $u$, and two such words agree off the run exactly if they have the same $e$.
+
+\paragraph{The matrix of the gate.}
+By \dref{bin-support} and the last remark there are numbers $F_{u',u}$, independent of $e$, with
+\[
+  O\,\sv{w(u,e)}=\sum_{u'}F_{u',u}\,\sv{w(u',e)} .
+\]
+Suppose $d\ge1$. Then there is at least one $e$, the empty word if $b=0$. Since $O$ is unitary, the vectors $O\,\sv{w(u,e)}$ for this
+fixed $e$ and all $u$ are orthonormal, so $\sum_{u'}\conj{F_{u',u}}F_{u',\tilde u}=\kron u{\tilde u}$.
+
+\paragraph{The unitary on the run.}
+For $u\in(\upto d)^r$ and $\lambda\in\Lambda^r$ let $v_{(u,\lambda)}\colon\funit\to X^{\otimes r}$ be the word of the
+$g_{(u_x,\lambda_x)}$. By \mref{neutral-ring-schedule.words} these are orthonormal copies of the unit. So are the
+$f_{(u,\lambda)}=\sum_{u'}F_{u',u}v_{(u',\lambda)}$, since
+\[
+  \adj{f_{(u,\lambda)}}f_{(\tilde u,\tilde\lambda)}
+  =\kron\lambda{\tilde\lambda}\sum_{u'}\conj{F_{u',u}}F_{u',\tilde u}\,\one_{\funit}
+  =\kron\lambda{\tilde\lambda}\kron u{\tilde u}\,\one_{\funit} .
+\]
+The index set is finite. By \mref{unit-isotypic-unitary.extend} there is a unitary $B$ of $X^{\otimes r}$ with
+$Bv_{(u,\lambda)}=f_{(u,\lambda)}$ for all $u,\lambda$.
+
+\paragraph{The lift of one gate.}
+Apply \mref{block-gate.run} to the $r$ groups from $j$, the family $g$ and $T=B$. It gives a unitary $W$ in the arc subalgebra
+(\dref{arc-subalgebra}) of the $sr$ sites from $sj$ with
+\[
+  \nproj{M}(W)\,[w(u,e),w(\lambda,\kappa)]=\sum_{u'}F_{u',u}\,[w(u',e),w(\lambda,\kappa)]
+\]
+for all $u,\lambda$ on the run and all $e,\kappa$ off it. Here $sr\le M$ and the remaining $(m-r)s$ sites are $M-sr$. Every
+configuration $l$ is $w(\lambda,\kappa)$ for one pair. Multiply by $\chi(l)$ and sum over $l$:
+\[
+  \nproj{M}(W)\,\GCode g\chi\,\sv{w(u,e)}=\sum_{u'}F_{u',u}\,\GCode g\chi\,\sv{w(u',e)}=\GCode g\chi\,O\,\sv{w(u,e)} .
+\]
+The $\sv{w(u,e)}$ are the word basis (\dref{spin-word-basis}), so $\nproj{M}(W)\GCode g\chi=\GCode g\chi O$, with one $W$ for all
+$\chi$. For $d=0$ there is no word on $\Zmod m$, as $m\ge1$. The space is $0$, and $W=\one$ will do, which lies in every arc
+subalgebra. This is \textbf{gate}.
+
+\paragraph{The layers.}
+Let $L_1,\dots,L_q$, $q\le\mathrm{depth}$, be layers of gates as in \dref{bin-circuit}. Choose a lift $W_H$ for every gate $H$, with
+first bin $j_H$, size $k_H$, operator $O_H$ and $r_H=\min(k_H,m)$. Replace every gate $H$ in the lists by the entry
+$(j_H,r_H,W_H)$. This gives lists $E_1,\dots,E_q$. We check the clauses of \dref{arc-unitary-layers}.
+\begin{itemize}
+\item \emph{Depth.} Each layer gives one layer, so there are $q\le\mathrm{depth}$ of them.
+\item \emph{Width.} $r_H\le k_H\le\mathrm{width}$.
+\item \emph{Disjointness.} The run of $r_H$ groups from $j_H$ is the run of the gate, by the first paragraph. The runs of different
+entries of $L_i$ are disjoint, so those of $E_i$ are. The same holds for the sites. The site $sj_H+sx+c$ with $0\le x<r_H$ and
+$0\le c<s$ belongs, modulo $ms$, to the group $j_H+x$ modulo $m$, also when the run goes through the seam. So two runs of sites
+with a common site have a common group.
+\item \emph{Arcs.} $W_H$ is unitary, in the arc subalgebra of the $sr_H$ sites from $sj_H$, and $sr_H+(M-sr_H)=M$.
+\end{itemize}
+
+The map $\nproj{M}$ is multiplicative and unital (\dref{neutral-projection}). Let $H_1,\dots,H_a$ be the gates of a layer. Move
+$\GCode g\chi$ through one factor at a time, starting from the right:
+\[
+  \nproj{M}(W_{H_1}\cdots W_{H_a})\,\GCode g\chi=\GCode g\chi\,O_{H_1}\cdots O_{H_a} .
+\]
+For an empty layer both products are $\one$. Do the same with the layers, the first one on the right as in
+\dref{bin-circuit-operator}. With the products $\Pi E_i$ and $\Pi L_i$ of the layers this gives
+$\nproj{M}(\Pi E_q\cdots\Pi E_1)\,\GCode g\chi=\GCode g\chi\,\Pi L_q\cdots\Pi L_1$. The lifts were chosen before $\chi$. This is
+\textbf{layers}.
