@@ -577,6 +577,7 @@ import CftAnyons.Results.Fusion.NaturalFamilyRules
 import CftAnyons.Results.Fusion.NestedBlockBend
 import CftAnyons.Results.Fusion.NoTower
 import CftAnyons.Results.Fusion.ObjectCopiesUnitary
+import CftAnyons.Results.Fusion.ObjectWordWindow
 import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
 import CftAnyons.Results.Fusion.PairUnitary
