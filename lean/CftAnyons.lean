@@ -41,6 +41,7 @@ import CftAnyons.Defs.ClockPathChart
 import CftAnyons.Defs.ClockSelector
 import CftAnyons.Defs.ClockWord
 import CftAnyons.Defs.CoherentOffset
+import CftAnyons.Defs.CompletelyRationalNet
 import CftAnyons.Defs.CutCode
 import CftAnyons.Defs.CutLaw
 import CftAnyons.Defs.CutMoves
@@ -61,6 +62,7 @@ import CftAnyons.Defs.DualPower
 import CftAnyons.Defs.EnergyBand
 import CftAnyons.Defs.ExponentialMap
 import CftAnyons.Defs.ExtendedTraceNorm
+import CftAnyons.Defs.FiniteIndex
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
 import CftAnyons.Defs.FilteredDensity
@@ -174,6 +176,7 @@ import CftAnyons.Defs.TransitionGate
 import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwoCopyTransition
+import CftAnyons.Defs.TwoIntervalIndex
 import CftAnyons.Defs.TypeIFactor
 import CftAnyons.Defs.UltralocalNet
 import CftAnyons.Defs.UnitaryCentre
