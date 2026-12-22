@@ -139,7 +139,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [vacuum-from-conjugate](modules/vacuum-from-conjugate/module.toml) | A sector, its conjugate and a single-cell transporter give a vacuum isometry | L76, L62 | none | none | verified (Lamport review waived) |
 | [pasted-criterion](modules/pasted-criterion/module.toml) | A pasted representation satisfies the criterion for sectors | L76, L62 | arc-lifts, circle-dilations, short-arc-extension | none | accepted |
 | [reference-vacuum-copy](modules/reference-vacuum-copy/module.toml) | The pasted representation contains the vacuum representation | L76, L62 | pasted-criterion, pasted-representation, short-arc-extension, single-cell-transport, vacuum-from-conjugate | none | accepted |
-| [moving-vacuum-data-exists](modules/moving-vacuum-data-exists/module.toml) | A net with the standing hypotheses has the data of a moving vacuum |  | pasted-representation, reference-vacuum-copy, transition-gate-rules, two-copy-base, two-copy-family | none | accepted |
+| [moving-vacuum-data-exists](modules/moving-vacuum-data-exists/module.toml) | A net with the standing hypotheses has the data of a moving vacuum |  | circle-net-consequences, pasted-representation, reference-vacuum-copy, transition-gate-rules, two-copy-base, two-copy-family | none | accepted |
 | [cyclic-vector-code-exists](modules/cyclic-vector-code-exists/module.toml) | A net with the standing hypotheses has a cyclic vector code |  | cut-code, cut-code-error, cut-code-lifts, cut-refinement, moving-vacuum-data-exists | none | draft |
 | [fine-arc-generation](modules/fine-arc-generation/module.toml) | Strong additivity and inner continuity generate an arc algebra from arbitrarily small inner arcs | L94 | arc-lifts | none | verified (Lamport review waived) |
 | [mobius-lift](modules/mobius-lift/module.toml) | Lifts of Möbius transformations to the line: monotone, periodic and transitive on short intervals | W36 | none | none | verified |
@@ -822,6 +822,7 @@ graph BT
   short-arc-extension --> reference-vacuum-copy
   single-cell-transport --> reference-vacuum-copy
   vacuum-from-conjugate --> reference-vacuum-copy
+  circle-net-consequences --> moving-vacuum-data-exists
   pasted-representation --> moving-vacuum-data-exists
   reference-vacuum-copy --> moving-vacuum-data-exists
   transition-gate-rules --> moving-vacuum-data-exists
