@@ -90,6 +90,7 @@ import CftAnyons.Defs.FullOutput
 import CftAnyons.Defs.FusionCategory
 import CftAnyons.Defs.FusionRing
 import CftAnyons.Defs.FusionTable
+import CftAnyons.Defs.GeneratingSite
 import CftAnyons.Defs.GeneratorPower
 import CftAnyons.Defs.GevreyBump
 import CftAnyons.Defs.GevreyCutoff
@@ -534,6 +535,7 @@ import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
+import CftAnyons.Results.Fusion.ChargedLetters
 import CftAnyons.Results.Fusion.ChargedGroupCode
 import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
