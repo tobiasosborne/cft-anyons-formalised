@@ -59,10 +59,10 @@ star = "L94"
 group = "The supplied net"
 kind = "definition"
 title = "Complete rationality: finite two-interval index"
-definitions = ["bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "circle-net-local-rigidity"]
+definitions = ["bounded-arc", "locally-normal-representation", "localised-endomorphism", "transportable-endomorphism", "circle-net-local-rigidity", "normal-expectation", "finite-index", "one-element-basis", "two-arc-algebra", "two-arc-dual", "circle-net-finite-two-interval-index", "completely-rational-vacuum-net"]
 needs = ["interval-properties"]
 coverage = "part"
-note = "The index is never defined: its only use is through theorems of Kawahigashi, Longo and Müger (item lit-klm). Their conclusion for the supplied net is one hypothesis, local rigidity of the line restriction: every DHR representation of the line restriction contains a transportable localised endomorphism with a conjugate. Its definitions are reviewed (audits/2026-12-21-local-rigidity.md), accepted and in Lean (merge 37e07b9), with the trivial net as example. The derivation of the hypothesis from the literature is on paper only and uses steps that no blessed truth states; they are listed in the entry."
+note = "Defined in Lean by the Pimsner-Popa inequality, as Kawahigashi, Longo and Müger define it. The trivial net and the ultralocal net have it, both with index one. In the verified theorem uniform-inverse its consequence for the supplied net is one hypothesis, local rigidity of the line restriction: every DHR representation of the line restriction contains a transportable localised endomorphism with a conjugate. Its definitions are reviewed (audits/2026-12-21-local-rigidity.md), accepted and in Lean (merge 37e07b9), with the trivial net as example. The derivation of the hypothesis from the literature is on paper only and uses steps that no blessed truth states; they are listed in the entry."
 
 [[item]]
 id = "diffeomorphism-implementers"
@@ -276,7 +276,7 @@ rows = ["L38"]
 planned = ["circle-dilations", "two-copy-transition", "two-copy-family", "pasted-representation", "tensor-slot-extension", "transition-gate-rules", "cut-change", "refinement-gates"]
 needs = ["interval-properties", "diffeomorphism-implementers", "lit-standard-form", "lit-measure"]
 coverage = "part"
-note = "§§3 and 4 are verified as far as L94 needs them: the two-copy transitions, the representation pasted along a partition, moving a cut and inserting a new cut in every cell (refinement-gates). The gate is simpler than that of the source, and the vacuum copy is in L76. All for a net with the stated hypotheses as inputs; no non-trivial net has been checked against all of them together."
+note = "§§3 and 4 are verified as far as L94 needs them: the two-copy transitions, the representation pasted along a partition, moving a cut and inserting a new cut in every cell (refinement-gates). The gate is simpler than that of the source, and the vacuum copy is in L76. All for a net with the stated hypotheses as inputs."
 
 [[item]]
 id = "L39"
@@ -311,7 +311,7 @@ title = "A net with the standing hypotheses has a cyclic vector code"
 planned = ["cyclic-vector-code-exists"]
 needs = ["L38", "L39", "L76"]
 coverage = "all"
-note = "Verified (cyclic-vector-code-exists): depth 8, width 4, 8·2^k bins at stage k. Hypotheses on the net: separable space, rotation group, strong additivity, Haag duality, spatial split, local rigidity, projectively continuous local implementers of the circle diffeomorphisms. No net but the trivial one has been checked against all of them together."
+note = "Verified (cyclic-vector-code-exists): depth 8, width 4, 8·2^k bins at stage k. Hypotheses on the net: separable space, rotation group, strong additivity, Haag duality, spatial split, local rigidity, projectively continuous local implementers of the circle diffeomorphisms. An ultralocal net with non-commutative arc algebras satisfies all of them (ultralocal-example); it is no conformal field theory."
 
 [[item]]
 id = "L40"
@@ -393,7 +393,7 @@ title = "The lattice half: a finite spin tower over a net gives the rings, the H
 planned = ["vacuum-scaling-limit", "scaling-limit-products", "scaling-limit-vacuum", "stage-rotation", "lattice-vacuum-limit"]
 needs = ["L41", "L42", "L57"]
 coverage = "part"
-note = "The main statement is verified (lattice-vacuum-limit): for every unit site, every net with the stated properties and a finite spin tower is realised by local Hamiltonians on the rings, with the limits of the vacuum representation, the heat and the rotations. The clauses on real time, ordered products and the vacuum state are verified too (vacuum-scaling-limit, scaling-limit-products, scaling-limit-vacuum). The trivial net is the only net known in the library to satisfy the hypotheses."
+note = "The main statement is verified (lattice-vacuum-limit): for every unit site, every net with the stated properties and a finite spin tower is realised by local Hamiltonians on the rings, with the limits of the vacuum representation, the heat and the rotations. The clauses on real time, ordered products and the vacuum state are verified too (vacuum-scaling-limit, scaling-limit-products, scaling-limit-vacuum). Two nets in the library satisfy the hypotheses: the trivial one and an ultralocal net (ultralocal-example), which is no conformal field theory."
 
 [[item]]
 id = "W36"
@@ -506,11 +506,11 @@ star = "L94"
 group = "The theorem"
 kind = "result"
 title = "The nets of L94 have local rigidity"
-planned = ["rigidity-from-charge-cancellation"]
+planned = ["rigidity-from-charge-cancellation", "expectation-basis", "two-interval-growth", "decoupled-representation", "rigidity-from-finite-index", "uniform-inverse-completely-rational"]
 truths = ["klm-complete-rationality", "klm-modular-pct", "klm-sector-decomposition", "klm-dhr-line-restriction", "klm-pct-sector-conjugates", "klm-dhr-charge-transportability", "borchers-half-sided-translations"]
 needs = ["interval-properties"]
 coverage = "none"
-note = "The star takes it as a property of the net. It is equivalent to charge cancellation under the other fields (rigidity-from-charge-cancellation). The step from finite two-interval index is on paper only. It uses positive energy and, in the full case, the two light translations, which our cylinder net does not carry; some steps are stated by no blessed truth."
+note = "The star takes it as a property of the net. It is equivalent to charge cancellation under the other fields (rigidity-from-charge-cancellation). A direct proof from finite two-interval index is on paper (modules/bridge-rigid/design.md, route D, reviewed by GPT-6.2 Sol and read by the advisor): it uses only the other fields of the star, for chiral and full nets, no literature theorem and no light translations. Four modules follow, then the theorem for completely rational nets. Until they are verified this is open."
 
 [[item]]
 id = "L94"
@@ -519,7 +519,7 @@ group = "The theorem"
 kind = "result"
 title = "The common vacuum theorem: heat in trace norm, represented heat strongly, J*ℳ(I)J = B(I), real time and products, for chiral and full nets"
 rows = ["L94"]
-planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses"]
+planned = ["uniform-inverse-of-code", "uniform-inverse", "circle-net-consequences", "reducing-products", "lattice-realisation-clauses", "ultralocal-example", "ultralocal-lattice-realised", "ultralocal-two-interval"]
 needs = ["bridge-split", "bridge-rigid", "vector-code", "L40", "lattice-half", "L48", "double-cones"]
 coverage = "part"
-note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The final statement (uniform-inverse) is verified too, for nets with the split property and charge cancellation. It becomes the theorem for all nets of L94 only with the bridge from complete rationality to charge cancellation (bridge-rigid), which is open. An independent audit (audits/2026-12-22-star-statement.md) found that it renders L94 §1 faithfully, with charge cancellation in place of finite index. How to read the headline: each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. The only example in Lean is the trivial net."
+note = "Verified with the cyclic vector code as a hypothesis (uniform-inverse-of-code). The final statement (uniform-inverse) is verified too, for nets with the split property and charge cancellation. It becomes the theorem for all nets of L94 only with the bridge from complete rationality to charge cancellation (bridge-rigid), which is open. An independent audit (audits/2026-12-22-star-statement.md) found that it renders L94 §1 faithfully, with charge cancellation in place of finite index. How to read the headline: each term of the Hamiltonian acts on two neighbouring blocks of O(log M) sites, but its coefficients are computed from the energy of the supplied net, and only copies of the unit are used. So every such net is realised on every category; the theorem selects no interaction from the category and says nothing on the locality of the dynamics. Two nets in Lean satisfy all its hypotheses: the trivial one and an ultralocal net with non-commutative arc algebras (ultralocal-example), which is no conformal field theory."

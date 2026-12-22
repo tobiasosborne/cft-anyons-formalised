@@ -437,6 +437,15 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
   on every category, nothing on the locality of the dynamics. star corrects all texts and adds the corollary with real time and products.
   The tranches law, vacuum, circuit, hypotheses and words (first task) are complete; cyclic-vector-code-exists is verified.
 
+- (19:30) `uniform-inverse` is verified with three outputs (fc581301), for nets with the split property and charge cancellation. star is
+  closed. site takes the second bridge by route D of modules/bridge-rigid/design.md: finite two-interval index gives charge cancellation
+  without literature. Modules expectation-basis, two-interval-growth, decoupled-representation, rigidity-from-finite-index, then
+  uniform-inverse-completely-rational, the headline theorem. The star keeps `rigid`, the weaker assumption. Four slots.
+
+- (19:33) examples is done: an ultralocal net with non-commutative arc algebras satisfies every field of IsRationalVacuumNet (bdc00350).
+  No conformal field theory, no evidence for the star. It now corrects the texts that called the trivial net the only example, applies the
+  star to this net (`ultralocal-lattice-realised`), and later proves index one for it with the definitions of site.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |

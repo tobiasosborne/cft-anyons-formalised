@@ -1,0 +1,224 @@
+id = "rigidity-from-finite-index"
+title = "Finite two-interval index gives charge cancellation"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "139e763c1ed36b1cdded1c3b2fba9c1536ec6e8d1ccc819617c01187ecab30b6"
+rows = ["L94"]
+source_files = ["research/uniform-inverse.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Nets.RigidityFromFiniteIndex"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''Steps 7 and 8 of route D, modules/bridge-rigid/design.md §3.3, and the case of scalar arc algebras. The second bridge of the star. L94 §1 takes finite two-interval index as hypothesis and gets the conjugates from Kawahigashi, Longo and Müger, who use modular PCT. The proof here is another one: no modular theory, no positivity of the energy, no sectors, of the vacuum only that it is a unit vector, and no literature truth. The review of the design (modules/bridge-rigid/review-1.md) found no source for the argument, after a limited search. It holds for the time-zero net of a full theory as well. ρ may be reducible with infinite multiplicity.'''
+
+[[input]]
+kind = "module"
+name = "localised"
+ref = "decoupled-representation.localised"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {A : CircleNet H} (hi : A.HasFiniteTwoIntervalIndex)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1)
+    {a b c d : ℝ} (hab : a < b) (hbc : b < c) (hcd : c < d)
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} {m : H →L[ℂ] H} (W : H ≃ₗᵢ[ℂ] H ⊗̂ H)
+    (hE : IsNormalExpectation (A.twoArcAlgebra (.ofIoo a b hab) (.ofIoo c d hcd))
+      (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E)
+    (hm : IsExpectationBasis (A.twoArcDual (.ofIoo a b hab) (.ofIoo c d hcd)) E m)
+    (hW : ∀ x ∈ A.algebras (.ofIoo a b hab), ∀ y ∈ A.algebras (.ofIoo c d hcd),
+      W.conjStarAlgEquiv (x * y) = HilbertTensor.map x y)
+    {L : ProperArc} (hL : L.IsBounded) :
+    ∃ (η : (H →L[ℂ] H) → (H →L[ℂ] H)) (Z : H ≃ₗᵢ[ℂ] H ⊗̂ H),
+      A.IsLocalisedIn η L ∧ A.IsTransportable η ∧
+      (∀ x ∈ A.algebras (.ofIoo a b hab),
+        Z.conjStarAlgEquiv (η x) = W.conjStarAlgEquiv (E (star m * x * m))) ∧
+      ∀ K : ProperArc, K.IsBounded → Disjoint (K : Set (OnePoint ℝ)) (ProperArc.ofIoo a b hab) →
+        ∀ y ∈ A.algebras K, Z.conjStarAlgEquiv (η y) = HilbertTensor.map y 1'''
+
+[[input]]
+kind = "module"
+name = "basis_exists"
+ref = "expectation-basis.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
+    ∃ m, IsExpectationBasis M E m'''
+
+[[input]]
+kind = "module"
+name = "basis_hom"
+ref = "expectation-basis.hom"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    (∀ a ∈ M, E (star m * a * m) ∈ N) ∧ E (star m * 1 * m) = 1 ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a + b) * m) = E (star m * a * m) + E (star m * b * m)) ∧
+    (∀ z : ℂ, ∀ a ∈ M, E (star m * (z • a) * m) = z • E (star m * a * m)) ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a * b) * m) = E (star m * a * m) * E (star m * b * m)) ∧
+    (∀ a ∈ M, E (star m * star a * m) = star (E (star m * a * m))) ∧
+    IsNormalOn (M : Set (H →L[ℂ] H)) fun a ↦ E (star m * a * m)'''
+
+[[input]]
+kind = "module"
+name = "basis_isometry"
+ref = "expectation-basis.isometry"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    E (star m) ∈ N ∧ star (E (star m)) * E (star m) = 1 ∧
+      ∀ b ∈ N, E (star m * b * m) * E (star m) = E (star m) * b'''
+
+[[input]]
+kind = "module"
+name = "isometries"
+ref = "split-arc-algebras.isometries"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) (hs : A.HasSplitProperty)
+    (hA : ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) (J : ProperArc) :
+    ∃ s : ℕ → H →L[ℂ] H, (∀ n, s n ∈ A.algebras J) ∧
+      (∀ m n, star (s m) * s n = if m = n then 1 else 0) ∧
+      ∀ ξ, HasSum (fun n ↦ s n (star (s n) ξ)) ξ'''
+
+[[input]]
+kind = "module"
+name = "scalars"
+ref = "split-arc-algebras.scalars"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (I : ProperArc) (hI : ∀ a ∈ A.algebras I, ∃ z : ℂ, a = z • 1)
+    (J : ProperArc) : ∀ a ∈ A.algebras J, ∃ z : ℂ, a = z • 1'''
+
+[[input]]
+kind = "module"
+name = "spatial"
+ref = "spatial-split-from-split-property.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [TopologicalSpace.SeparableSpace H]
+    (A : CircleNet H) {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R)
+    (hadd : A.IsStronglyAdditive) (hHD : A.IsHaagDual) (hs : A.HasSplitProperty) :
+    A.HasSpatialSplit'''
+
+[[input]]
+kind = "module"
+name = "off_finite"
+ref = "arc-generation.off_finite"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) {π₁ π₂ : (H →L[ℂ] H) → (K →L[ℂ] K)}
+    (h₁ : A.IsLocallyNormalRep {K'} π₁) (h₂ : A.IsLocallyNormalRep {K'} π₂)
+    (h : ∀ I : ProperArc, I ≤ K' → Disjoint (I : Set (OnePoint ℝ)) F →
+      EqOn π₁ π₂ (A.algebras I)) : EqOn π₁ π₂ (A.algebras K')'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-charge-cancellation"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {A : CircleNet H} (hi : A.HasFiniteTwoIntervalIndex)
+    {R : ℝ → unitary (H →L[ℂ] H)} (hR : A.IsRotationCovariant R) (hH : A.IsHaagDual)
+    (hadd : A.IsStronglyAdditive) (hs : A.HasSplitProperty) : A.HasChargeCancellation'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} on a separable Hilbert space that is rotation covariant \dref{circle-net-rotations}, Haag dual \dref{circle-net-haag-dual} and strongly additive \dref{circle-net-strongly-additive} and has the split property \dref{split-property} and finite two-interval index \dref{circle-net-finite-two-interval-index}. Then $A$ has charge cancellation \dref{circle-net-charge-cancellation}.'''
+lean = "CftAnyons.CircleNet.HasFiniteTwoIntervalIndex.hasChargeCancellation"

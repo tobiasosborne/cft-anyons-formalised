@@ -65,7 +65,8 @@ theorem LatticeSchedule.size_pos {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (
 stage isometries, the unital embeddings of the stage algebras, the algebras of the arcs and one
 Hamiltonian for every ring. It is the clock Hamiltonian of the spin energy at every puncture at
 once, a sum of self-adjoint terms on two neighbouring blocks, and invariant under the rotation by
-one group. It is not shifted. On the site `1 ⊕ 1` the rings do not see the category.
+one group. It is not shifted. On every site it is built from copies of the unit and identities only,
+so the model selects no interaction from `𝒞`.
 `db: lattice-vacuum-model` -/
 structure LatticeVacuumModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
     {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X)
@@ -117,7 +118,8 @@ abbrev LatticeVacuumModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {
 /-- The lattice half of L94 §1 for one net `A` and one site `Y` with dual `Y'`: a finite spin tower
 with `n² ≤ c`, a schedule and a lattice vacuum model that represents the net, whose vacuum scaling
 limit is the net, and whose rotations by whole groups converge to those of the net, on the rings and
-in the representation. The only net known in the library to be lattice realised is the trivial one.
+in the representation. In the library the trivial net and the ultralocal net (module
+ultralocal-lattice-realised) are lattice realised. The second is not a conformal field theory.
 `db: lattice-realisation` -/
 def IsLatticeRealised (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
     (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=

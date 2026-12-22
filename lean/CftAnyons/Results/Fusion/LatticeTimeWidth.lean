@@ -154,8 +154,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 /-- Every vanishing width `η k` with `η k * c k → ∞`, for the padding `c k` of the spin tower, is a
 time resolution of the lattice models on the rings, for every integrable weight of integral one.
-`scaling-limit-products.represented` gives the represented version. The only net known in the
-library to satisfy the hypotheses is the trivial one.
+`scaling-limit-products.represented` gives the represented version. In the library the trivial net
+and the ultralocal net (module ultralocal-lattice-realised) satisfy the hypotheses. The second is
+not a conformal field theory.
 `module: lattice-time-width.width` -/
 theorem LatticeVacuumModel.isTimeResolution (𝓛 : LatticeVacuumModel Y Y' T W) (hn : 2 ≤ T.n 0)
     (hdyn : NetDynamics A.vacuum Rot X) {j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G}
