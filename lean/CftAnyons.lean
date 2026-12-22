@@ -497,6 +497,7 @@ import CftAnyons.Results.Carrier.UnusedSector
 import CftAnyons.Results.Fermion.AlternatingStandardSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
+import CftAnyons.Results.Fermion.EvenExpectations
 import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
