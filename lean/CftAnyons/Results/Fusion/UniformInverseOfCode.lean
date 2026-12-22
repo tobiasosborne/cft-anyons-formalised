@@ -43,8 +43,8 @@ dual of the site is a dual in the centre and a standard dual of the underlying o
 chosen before the net. This does not prove L94: the code is assumed. In Lean the hypotheses hold for
 the trivial net, for the constant net of the diagonal matrices on `ℂ²`, which is reducible
 (`exists_cyclicVectorCode_nonscalar`), and for the ultralocal net of the module ultralocal-example.
-The last two are not conformal field theories. On every site the Hamiltonians are built from copies of the unit and identities only, so the
-theorem selects no interaction from `𝒞`.
+The last two are not conformal field theories. On every site the Hamiltonians are built from copies
+of the unit and identities only, so the theorem selects no interaction from `𝒞`.
 `module: uniform-inverse-of-code.code` -/
 theorem uniformInverse_of_code :
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
