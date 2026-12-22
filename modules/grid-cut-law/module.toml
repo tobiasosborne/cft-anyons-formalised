@@ -2,15 +2,18 @@ id = "grid-cut-law"
 title = "The law of the cuts on a grid: normalisation and gaps"
 kind = "lemma"
 strand = "nets"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "863f2aeeb39723f29d15a56597e44707e19a2872f00a1b954310db4ff628d0c8"
 rows = []
 lean_module = "CftAnyons.Results.Nets.GridCutLaw"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''Not the argument of L39; design modules/cyclic-vector-code-exists/proposal.md, check audits/2026-12-22-cyclic-vector-code-design.md.
 Helper of cyclic-vector-code-exists, no operators and no net. `normalised` makes the code an isometry; `gaps` shows that the cuts of a
 configuration with nonzero amplitude keep their cyclic order and nearly the gaps of the reference partition, scaled by 2^-k, so there is no bad event.
-The lift y starts at any chosen lift s of the place of label 0. The hypotheses of `gaps` force m ≥ 17.'''
+The lift y starts at any chosen lift s of the place of label 0. The hypotheses of `gaps` force m ≥ 17.
+`anchor` is for the base case of the moving vacuum, where the bound of `gaps` on neighbours would add up along the circle. `one_label` is for the creation gates of the circuit.
+Both are steps of the reviewed proof (review-1.md), added as outputs after the review.'''
 
 [[input]]
 kind = "definition"
@@ -64,3 +67,18 @@ type = '''{m : ℕ} [NeZero m] {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ} 
         |2 ^ k * (nextCut y i - y i) - (nextCut ξ j - ξ j)| ≤ 3 / (64 * q)'''
 statement = '''Let $m,q\ge1$, $\xi\in\RR^{m}$ with $\xi_0=0$ and $1/q\le\NextCut{\xi}{j}-\xi_j<1/16$ for all $j$ \dref{next-cut}, $k\in\NN$, and let $x$ be a configuration of $N_k$ labels in $\Circ$ with $F_k(x)\ne0$, where $F_k$ is the amplitude \dref{cut-law} for $\xi$ and $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $s$ be a real lift of $x_0$. Then there are real lifts $y_i$ of all $x_i$ with $y_0=s$ and $\bigl|2^k(\NextCut{y}{i}-y_i)-(\NextCut{\xi}{j}-\xi_j)\bigr|\le3/(64q)$ for every label $i$, where $j$ is the integer part of $i/2^k$.'''
 lean = "CftAnyons.exists_lift_of_cutLaw_ne_zero"
+
+[[output]]
+name = "anchor"
+type = '''{m : ℕ} [NeZero m] {ξ : Fin m → ℝ} (h₀ : ξ 0 = 0) {q : ℕ} (hq : 0 < q)
+    {x : Fin m → UnitAddCircle} (hx : cutLaw ξ (cutJitter q) 0 x ≠ 0) (s : ℝ) (hs : (s : UnitAddCircle) = x 0) :
+    ∃ y : Fin m → ℝ, (∀ i, (y i : UnitAddCircle) = x i) ∧ y 0 = s ∧ ∀ i, |y i - (s + ξ i)| < cutJitter q 0'''
+statement = '''Let $m,q\ge1$, $\xi\in\RR^{m}$ with $\xi_0=0$, and let $x$ be a configuration of $m$ labels in $\Circ$ with $F_0(x)\ne0$, where $F_0$ is the amplitude \dref{cut-law} for $\xi$ and $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}. Let $s$ be a real lift of $x_0$. Then there are real lifts $y_i$ of all $x_i$ with $y_0=s$ and $\abs{y_i-(s+\xi_i)}<\varepsilon_0$ for every label $i$.'''
+lean = "CftAnyons.exists_lift_near_of_cutLaw_zero_ne_zero"
+
+[[output]]
+name = "one_label"
+type = '''{q : ℕ} (hq : 0 < q) {n g : ℕ} [NeZero n] (hg : 0 < g) (j : ℕ) (hL : 64 * q * 4 ^ j ∣ n * g) (t : UnitAddCircle) :
+    ∑ p : ZMod n × Fin g, hatAmplitude (cutJitter q j) (gridPoint p + t) ^ 2 = ((n * g : ℕ) : ℝ)'''
+statement = '''Let $q,n,g\ge1$ and $j\in\NN$ such that $64\,q\,4^j$ divides $ng$, let $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter} and $t\in\Circ$. Then $\sum_pg_{\varepsilon_j}(p+t)^2=ng$ \dref{hat-amplitude}, where $p$ runs over the points $i/n+o/(ng)$ of all places \dref{grid-point}.'''
+lean = "CftAnyons.sum_hatAmplitude_gridPoint_sq"
