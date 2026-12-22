@@ -495,3 +495,20 @@ lean_form = '''def groupCopies {B : C} {n R d : ℕ} (b : Letter n R (Fin d) →
     (p : Fin d × Option (Fin R)) : 𝟙_ C ⟶ tensorPow B R :=
   unitWord b R fun i ↦ idleLetter (p.2 = some i) (if i.val = 0 then some p.1 else none)'''
 uses = ["idle-letter", "unit-word"]
+
+[[definition]]
+id = "word-comparison"
+term = "comparison map on decorated words"
+statement = '''For $n,R\ge1$ and $N=nR$, the operator from the spin word space (\dref{spin-word-space}) to the space of decorated words (\dref{sparse-clock-word-space}) that sends the basis vector of $x$ to $N^{-1/2}\sum_j\sv{w^{(j)}}$, where $w^{(j)}$ is the word of idle letters (\dref{idle-letter}) with data the sparse word $e(0,x)$ (\dref{sparse-word}) and the mark at $j$.'''
+notes = '''The coherent idle embedding of the chart of unit-chart after the insertion at offset 0, written without the chart. The comparison map of the neutral ring is its image under word-ring-map (neutral-ring-idle.words). Lean draft scratch/clock/RingClock.lean, after the review audits/2026-12-22-neutral-ring-heat.md. Added 2026-12-22 by the orchestrator of the clock tranche.'''
+lean = "CftAnyons.UnitChart.wordComparison"
+lean_status = "todo"
+lean_form = '''def wordComparison {n R d : ℕ} [NeZero n] (hR : 0 < R) : SpinWords n d →L[ℂ] Words n R (Fin d) :=
+  ∑ w : ZMod n → Fin d,
+    let u (j i : Fin (n * R)) : Letter n R (Fin d) :=
+      idleLetter (i = j) (sparseWord ⟨0, hR⟩ (w ∘ ZMod.finEquiv n) i)
+    toSpanSingleton ℂ (((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) • ∑ j : Fin (n * R),
+      (PiLp.single 2 (fun i ↦ (u j i).1) (EuclideanSpace.single (fun i ↦ (u j i).2) 1) :
+        Words n R (Fin d))) ∘L
+      innerSL ℂ (EuclideanSpace.single w (1 : ℂ) : SpinWords n d)'''
+uses = ["spin-word-space", "sparse-clock-word-space", "idle-letter", "sparse-word"]

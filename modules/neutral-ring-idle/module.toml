@@ -1,0 +1,159 @@
+id = "neutral-ring-idle"
+title = "The idle comparison on the neutral ring"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.NeutralRingIdle"
+prover = ""
+reviewer = ""
+notes = '''L41 (2) and §2, module 4 of the split of audits/2026-12-22-neutral-ring-heat.md. words replaces the draft statement idle_bridge: the comparison map factors through the comparison map on words, which sees no category. That the latter is the coherent idle embedding of the chart of unit-chart belongs to sparse-word-limit, where the chart is used. rotation is the relation U^R C = C S of convention 3. groups is finding C5: the comparison in the words of the groups of R blocks, on which the spin gates act.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "sparse-word"
+
+[[input]]
+kind = "definition"
+ref = "idle-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-space"
+
+[[input]]
+kind = "definition"
+ref = "word-comparison"
+
+[[input]]
+kind = "definition"
+ref = "idle-comparison"
+
+[[input]]
+kind = "definition"
+ref = "word-ring-map"
+
+[[input]]
+kind = "definition"
+ref = "group-copies"
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "unit-code-ring.orthonormal"
+type = '''traceForm (f ≫ v_w) (g ≫ v_w') = δ_{ww'} traceForm f g'''
+
+[[input]]
+kind = "module"
+name = "rotation"
+ref = "unit-code-ring.rotation"
+type = '''U (f ≫ v_w) = f ≫ v_{w ∘ shift⁻¹}'''
+
+[[input]]
+kind = "module"
+name = "copies"
+ref = "neutral-ring-schedule.words"
+type = '''unit words of unit copies are unit copies'''
+
+[[input]]
+kind = "module"
+name = "flatten"
+ref = "neutral-ring-schedule.flatten"
+type = '''unit words of unit words are unit words, through blockPowerIso'''
+
+[[output]]
+name = "words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (B : C) [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] {n R d : ℕ} [NeZero n] (hR : 0 < R)
+    (b : Letter n R (Fin d) → (𝟙_ C ⟶ B)) :
+    idleComparison B hR b = wordToRing B b ∘L wordComparison hR'''
+statement = '''Let $n,R\ge1$ and let $b$ be a family of morphisms $\funit\to B$ indexed by the decorated letters. The comparison map (\dref{idle-comparison}) is the composition of the comparison map on words (\dref{word-comparison}) and the map of words to states of the neutral ring (\dref{word-ring-map}).'''
+lean = "CategoryTheory.Center.idleComparison_eq"
+
+[[output]]
+name = "rotation"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (B B' : C) [ExactPairing B B'] [IsStandard B B']
+    [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)]
+    {n R d : ℕ} [NeZero n] (hR : 0 < R) {b : Letter n R (Fin d) → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b)
+    {S : SpinWords n d →L[ℂ] SpinWords n d} (hS : IsBinShift (spinWordBasis n d) S) :
+    let D := idleComparison B hR b
+    let U := ringOp (𝟙_ C) (ringRotation (𝟙_ (Center C)) B B' (n * R)).toLinearMap
+    adjoint D ∘L D = 1 ∧ (U ^ R) ∘L D = D ∘L S'''
+statement = '''Let $B$ be a standard solution, $n,R\ge1$, $N=nR$, $b$ unit copies in $B$ (\dref{unit-copies}) indexed by the decorated letters, $D$ the comparison map (\dref{idle-comparison}), $U$ the rotation of the neutral ring of $N$ blocks (\dref{ring-rotation}) and $S$ the cyclic shift of the bins (\dref{bin-shift}). Then $\adj DD=\one$ and $U^RD=DS$.'''
+lean = "CategoryTheory.Center.idleComparison_rotation"
+
+[[output]]
+name = "groups"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (B : C) [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] {n R d : ℕ} [NeZero n] (hR : 0 < R)
+    {b : Letter n R (Fin d) → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) :
+    IsUnitCopies (groupCopies b) ∧ ∀ w : ZMod n → Fin d,
+      idleComparison B hR b (EuclideanSpace.single w 1) = ((Real.sqrt (n * R : ℕ))⁻¹ : ℝ) •
+        ∑ g : Fin n, ∑ i : Fin R,
+          (unitWord (groupCopies b) n (fun l ↦ (w (ZMod.finEquiv n l), if l = g then some i else none)) ≫
+            (blockPowerIso B R n).hom : 𝟙_ C ⟶ tensorPow B (n * R))'''
+statement = '''Let $n,R\ge1$, $N=nR$ and let $b$ be unit copies in $B$ indexed by the decorated letters. The group letters (\dref{group-copies}) are unit copies in $B^{\otimes R}$, and for a spin word $x$ the comparison map sends the basis vector of $x$ to $N^{-1/2}$ times the sum over $g\in\{0,\dots,n-1\}$ and $i\in\{0,\dots,R-1\}$ of the unit words in $(B^{\otimes R})^{\otimes n}\cong B^{\otimes N}$ (\dref{block-power-iso}) with the group letter $(x_l,i)$ at $l=g$ and $(x_l,\mathrm{none})$ at the other $l$.'''
+lean = "CategoryTheory.Center.idleComparison_groups"

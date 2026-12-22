@@ -1,0 +1,150 @@
+\modulehead{two-copy-family}{Measurable, rotation-covariant families of two-copy transitions}
+\begin{statement}
+\texttt{borel\_lift}. Let $H$ be separable, $U$ a projectively continuous map from $\CircDiff$ to the unitaries of $H$
+\dref{circle-net-projective-continuity}, $S\subseteq\RR^{n}$, $F\colon\RR^{n}\times\RR\to\RR$ smooth at each point of
+$S\times\RR$ and $h_s\in\CircDiff$ \dref{circle-diffeo-group} for $s\in S$ with $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$
+\dref{circle-turn-point}. Then there are unitaries $V_s$, $s\in S$, each a multiple of $U(h_s)$ by a complex number of modulus
+one, such that $s\mapsto V_s\xi$ is strongly measurable on $S$ for every $\xi\in H$.
+
+\par\texttt{family}. Let $H$ be separable and $A$ a net on the circle \dref{circle-net} with projective local implementers $U$ of
+$\CircDiff$ \dref{circle-net-local-implementers} that are projectively continuous \dref{circle-net-projective-continuity}, and with
+rotations $R$ \dref{circle-net-rotations}. Let $W_0$ be a two-copy transition of $A$ at centre $0$ and radius $1/128$
+\dref{circle-net-two-copy-transition}. Then there are $h_r\in\CircDiff$ and unitaries $W_{x,r}\colon H\to\HTensor{H}{H}$
+for $x\in\RR$ and $0<r\le1/128$ such that:
+the closure of $\{p : h_rp\ne p\}$ lies in $\TurnArc{-1/8}{1/8}$ \dref{turn-arc};
+$h_r(\TurnPt{t})=\TurnPt{128rt}$ for $|t|\le1/128$;
+$h_{1/128}=1$ and $W_{0,1/128}=W_0$;
+$W_{x,r}$ is a two-copy transition of $A$ at centre $x$ and radius $r$;
+for each $r$ there is $z$ with $|z|=1$ and $W_{0,r}U(h_r)=z\,(U(h_r)\otimes U(h_r))W_0$ \dref{operator-tensor};
+$(x,r)\mapsto W_{x,r}\xi$ is strongly measurable for every $\xi\in H$;
+and $W_{x+u,r}R(u)=(R(u)\otimes R(u))W_{x,r}$ for all real $u,x$.
+\end{statement}
+
+\begin{proof}
+Subsets of $\RR^{n}$ and of $\RR\times\RR$ carry their Borel $\sigma$-algebras. A function from a measurable space to a normed
+space is strongly measurable if it is a pointwise limit of a sequence of measurable functions with finitely many values. Sums,
+products with measurable scalar functions and pointwise limits of sequences of strongly measurable functions are strongly
+measurable, and so are continuous functions of them; for scalar functions strongly measurable means measurable.
+
+\step{1}{1} In \texttt{borel\_lift}, for all $\eta,\xi,\eta',\xi'\in H$ the function
+$s\mapsto\ip{\eta}{U(h_s)\xi}\,\conj{\ip{\eta'}{U(h_s)\xi'}}$ is measurable on $S$.
+\pf Write $B_s(\eta,\xi)=\ip{\eta}{U(h_s)\xi}$. By \dref{circle-net-projective-continuity}, $s\mapsto|B_s(\eta,\xi)|$ is
+continuous on $S$ for all $\eta,\xi$. For complex $z,w$,
+\[
+ 4z\conj{w}=|z+w|^{2}-|z-w|^{2}+\ii|z+\ii w|^{2}-\ii|z-\ii w|^{2}.
+\]
+With $z=B_s(\eta,\xi)$ and $w=B_s(\eta',\xi)$ one has $z\pm w=B_s(\eta\pm\eta',\xi)$ and $z\pm\ii w=B_s(\eta\mp\ii\eta',\xi)$. So
+the claim holds if $\xi=\xi'$. The form $\beta_s(\xi,\xi')=B_s(\eta,\xi)\conj{B_s(\eta',\xi')}$ is linear in $\xi$ and
+conjugate linear in $\xi'$, so $4\beta_s(\xi,\xi')=\sum_{k=0}^{3}\ii^{k}\beta_s(\xi+\ii^{k}\xi',\xi+\ii^{k}\xi')$, and each term
+is measurable by the first case.
+
+\step{1}{2} In \texttt{borel\_lift} there is $c\colon S\to\{z : |z|=1\}$ such that $s\mapsto c(s)\ip{\eta}{U(h_s)\xi}$ is
+measurable for all $\eta,\xi\in H$.
+\pf If $H=0$ take $c=1$. Otherwise let $(\eta_k,\xi_k)$, $k\ge0$, be a dense sequence in $H\times H$ and
+$a_k(s)=\ip{\eta_k}{U(h_s)\xi_k}$. The sets $\{a_k\ne0\}$ are measurable by step 1. They cover $S$: if $a_k(s)=0$ for all $k$,
+then $\ip{\eta}{U(h_s)\xi}=0$ for all $\eta,\xi$ by continuity, so $U(h_s)=0$, which is impossible for a unitary on $H\ne0$. Let
+$S_k$ be the set where $k$ is the first index with $a_k(s)\ne0$. The $S_k$ are measurable and partition $S$. Put
+$c(s)=\conj{a_k(s)}/|a_k(s)|$ on $S_k$. On $S_k$ the function in the claim is
+$\ip{\eta}{U(h_s)\xi}\conj{a_k(s)}/|a_k(s)|$, measurable by step 1.
+
+\step{1}{3} Let $H$ be separable, $X$ a measurable space and $f\colon X\to H$ such that $x\mapsto\ip{\eta}{f(x)}$ is
+measurable for every $\eta\in H$. Then $f$ is strongly measurable.
+\pf Let $(e_i)$ be a countable orthonormal basis. Then $f(x)=\sum_i\ip{e_i}{f(x)}e_i$, a pointwise limit of finite sums of
+strongly measurable functions.
+
+\step{1}{4} \texttt{borel\_lift} holds.
+\pf Let $V_s=c(s)U(h_s)$ with $c$ of step 2. It is unitary because $|c(s)|=1$. By step 2, $s\mapsto\ip{\eta}{V_s\xi}$ is
+measurable for all $\eta,\xi$. Use step 3 with $f(s)=V_s\xi$.
+
+\step{1}{5} Let $H$ be separable, $X$ a measurable space, $K$ a Hilbert space, $f\colon X\to H$ strongly measurable and
+$T_x$, $x\in X$, bounded operators $H\to K$ such that $x\mapsto T_x\xi$ is strongly measurable for every $\xi\in H$. Then
+$x\mapsto T_xf(x)$ is strongly measurable. If $K=H$, then $x\mapsto\adj{T_x}\xi$ is strongly measurable for every $\xi\in H$,
+and $x\mapsto(T_x\otimes T_x)\zeta$ is strongly measurable for every $\zeta\in\HTensor{H}{H}$.
+\pf Let $f_m\to f$ pointwise with $f_m$ measurable with finitely many values. Then $T_xf_m(x)$ is a finite sum of functions
+$1_{\{f_m=\xi\}}(x)\,T_x\xi$, and it converges to $T_xf(x)$ because $T_x$ is bounded. This is the first claim. For the
+second, $\ip{\eta}{\adj{T_x}\xi}=\ip{T_x\eta}{\xi}$ is measurable in $x$; use step 3. For the third, let $E$ be the set of
+$\zeta\in\HTensor{H}{H}$ for which $x\mapsto(T_x\otimes T_x)\zeta$ is strongly measurable. It is a linear subspace, and it is
+closed because each $T_x\otimes T_x$ is bounded \dref{operator-tensor} and pointwise limits are strongly measurable. It contains
+$\xi\otimes\eta$, since $(T_x\otimes T_x)(\xi\otimes\eta)=T_x\xi\otimes T_x\eta$ and $\otimes$ is a continuous bilinear map. The
+span of these vectors is dense \dref{hilbert-tensor}, so $E=\HTensor{H}{H}$.
+
+\step{1}{6} For a unitary $Q$ on $H$ and a unitary $W\colon H\to\HTensor{H}{H}$ let $W^{Q}=(Q\otimes Q)W\adj{Q}$. Then $W^{Q}$ is
+unitary, $W^{\one}=W$, and $W^{QQ'}=(W^{Q'})^{Q}$ for unitaries $Q,Q'$.
+\pf On elementary tensors $(a\otimes b)(a'\otimes b')=aa'\otimes bb'$ and $\adj{(a\otimes b)}=\adj{a}\otimes\adj{b}$, hence
+everywhere by \dref{operator-tensor} and density \dref{hilbert-tensor}. So $Q\otimes Q$ is unitary,
+$\one\otimes\one=\one$ and $QQ'\otimes QQ'=(Q\otimes Q)(Q'\otimes Q')$.
+
+\step{1}{7} Let $W$ be a two-copy transition of $A$ at centre $x$ and radius $r$, let $0<r'<1/8$, $x'\in\RR$, and let $Q$ be a
+unitary on $H$ with $QA(I)\adj{Q}=A(I')$ for the three pairs
+\begin{gather*}
+ (I,I')=(\TurnArc{x-\tfrac18}{x-r},\TurnArc{x'-\tfrac18}{x'-r'}),\qquad
+ (I,I')=(\TurnArc{x+r}{x+\tfrac18},\TurnArc{x'+r'}{x'+\tfrac18}),\\
+ (I,I')=(\TurnArc{x-r}{x+r},\TurnArc{x'-r'}{x'+r'}).
+\end{gather*}
+Then $W^{Q}$ is a two-copy transition of $A$ at centre $x'$ and radius $r'$.
+\pf Let $a\in A(I')$. Then $a=Qb\adj{Q}$ with $b\in A(I)$, and $W^{Q}a\adj{(W^{Q})}=(Q\otimes Q)Wb\adj{W}\adj{(Q\otimes Q)}$. For
+the first pair $Wb\adj{W}=b\otimes\one$ \dref{circle-net-two-copy-transition}, so the result is
+$Qb\adj{Q}\otimes\one=a\otimes\one$. For the second pair it is $\one\otimes Qb\adj{Q}=\one\otimes a$. For the third pair write
+$(I,I')=(J,J')$ and $C=Wb\adj{W}\in\VNTensor{A(J)}{A(J)}$. By \dref{von-neumann-tensor-product} we must show that
+$(Q\otimes Q)C\adj{(Q\otimes Q)}$ commutes with every bounded $D$ on $\HTensor{H}{H}$ that commutes with $a'\otimes\one$ and
+$\one\otimes a'$ for all $a'\in A(J')$. Let $D'=\adj{(Q\otimes Q)}D(Q\otimes Q)$. For $b'\in A(J)$ put
+$a'=Qb'\adj{Q}\in A(J')$. Since $b'\otimes\one=\adj{(Q\otimes Q)}(a'\otimes\one)(Q\otimes Q)$, and likewise for $\one\otimes b'$, the
+operator $D'$ commutes with $b'\otimes\one$ and $\one\otimes b'$. So $D'$ commutes with $C$, and conjugation with $Q\otimes Q$ gives
+the claim.
+
+\step{1}{8} In \texttt{family} there are $h_r\in\CircDiff$ and strictly increasing smooth $f_r\colon\RR\to\RR$ for
+$0<r\le1/128$ with $h_r(\TurnPt{t})=\TurnPt{f_r(t)}$ for all $t$, such that $(r,t)\mapsto f_r(t)$ is the restriction of a smooth
+function on $\RR\times\RR$; $f_r(t)=128rt$ for $|t|\le1/128$; $f_r(\pm1/8)=\pm1/8$; $h_{1/128}=1$; and the closure of
+$\{p : h_rp\ne p\}$ lies in $\TurnArc{-1/8}{1/8}$.
+\pf Apply \mref{circle-dilations.dilation} with $(a,u,c,v,b)=(-1/8,-1/128,0,1/128,1/8)$, where $b\le a+1=7/8$, and take its
+diffeomorphism and its $F(s,\cdot)$ at $s=128r\in(0,1]$. It gives $F(s,t)=st$ on $[-1/128,1/128]$ and $F(s,t)=t$ on
+$[1/8,7/8]$. So $f_r(1/8)=1/8$ and $f_r(-1/8)=f_r(7/8)-1=-1/8$ by $F(s,t+1)=F(s,t)+1$. At $r=1/128$, $s=1$.
+
+\step{1}{9} For $0<r\le1/128$: $h_r\TurnArc{-1/8}{-1/128}=\TurnArc{-1/8}{-r}$, $h_r\TurnArc{1/128}{1/8}=\TurnArc{r}{1/8}$ and
+$h_r\TurnArc{-1/128}{1/128}=\TurnArc{-r}{r}$.
+\pf By step 8, $f_r(\pm1/128)=\pm r$ and $f_r(\pm1/8)=\pm1/8$. All image intervals are shorter than $1$. Use
+\mref{circle-dilations.map_turn_arc}.
+
+\step{1}{10} In \texttt{family} there are unitaries $V_r$, $0<r\le1/128$, with $V_r=z_rU(h_r)$, $|z_r|=1$, such that $V_{1/128}=\one$
+and $r\mapsto V_r\xi$ is strongly measurable for every $\xi\in H$. Moreover $V_rA(I)\adj{V_r}=A(h_rI)$ for every proper arc $I$.
+\pf Step 4 with $n=1$, $S=(0,1/128]$ and the smooth function of step 8 gives such a family except for the condition at $1/128$.
+By (D3) of \dref{circle-net-local-implementers} for $g=h=1$, $U(1)U(1)=zU(1)$ with $|z|=1$, so $U(1)=z\one$. As
+$h_{1/128}=1$, we may replace the value at the one point $1/128$ by $\one=\conj{z}\,U(1)$. A strongly measurable function changed
+at one point stays strongly measurable, because the point is a measurable set. The last claim is (D1), since
+$z_r\conj{z_r}=1$.
+
+\step{1}{11} Let $W_{x,r}=(W_0^{V_r})^{R(x)}$ in the notation of step 6. Then $W_{x,r}$ is unitary, $W_{0,r}=W_0^{V_r}$, and
+$W_{0,1/128}=W_0$.
+\pf Step 6, with $R(0)=\one$ \dref{circle-net-rotations} and $V_{1/128}=\one$ from step 10.
+
+\step{1}{12} $W_{x,r}$ is a two-copy transition of $A$ at centre $x$ and radius $r$.
+\pf First $x=0$: apply step 7 to $W_0$, with centre $0$ and radius $1/128$, centre $0$ and radius $r$, and $Q=V_r$. The hypothesis on
+$Q$ is steps 9 and 10. So $W_{0,r}$ is a transition at centre $0$ and radius $r$. Now apply step 7 to $W_{0,r}$ with $x'=x$, $r'=r$
+and $Q=R(x)$. By \dref{circle-net-rotations}, $R(x)A(I)\adj{R(x)}=A(\NetRot{2\pi x}I)$, and
+$\NetRot{2\pi x}\TurnArc{a}{b}=\TurnArc{a+x}{b+x}$ by \dref{circle-turn-point} and \dref{turn-arc}.
+
+\step{1}{13} $W_{0,r}U(h_r)=z_r\,(U(h_r)\otimes U(h_r))W_0$ with $z_r$ of step 10.
+\pf By step 11, $W_{0,r}V_r=(V_r\otimes V_r)W_0$. Insert $V_r=z_rU(h_r)$ and $V_r\otimes V_r=z_r^{2}\,U(h_r)\otimes U(h_r)$, and divide by
+$z_r\ne0$.
+
+\step{1}{14} $(x,r)\mapsto W_{x,r}\xi$ is strongly measurable on $\RR\times(0,1/128]$ for every $\xi\in H$.
+\pf $W_{x,r}\xi=(R(x)\otimes R(x))(V_r\otimes V_r)W_0\adj{V_r}\adj{R(x)}\xi$. For each $\eta\in H$ the functions
+$(x,r)\mapsto R(x)\eta$ and $(x,r)\mapsto V_r\eta$ are strongly measurable: the first is continuous \dref{circle-net-rotations} on
+a separable metric space, the second is strongly measurable by step 10, and both are composed with a coordinate projection. By
+step 5 the same holds for $\adj{R(x)}\eta$ and $\adj{V_r}\eta$, and for $(R(x)\otimes R(x))\zeta$ and $(V_r\otimes V_r)\zeta$ with
+$\zeta\in\HTensor{H}{H}$. Now apply the operators one after the other. Each application preserves strong
+measurability: by the first claim of step 5 for $\adj{V_r}$, by continuity for $W_0$, and for the two operators on
+$\HTensor{H}{H}$ by the first claim of step 5 with $\HTensor{H}{H}$ in place of $H$; its proof does not use separability.
+
+\step{1}{15} $W_{x+u,r}R(u)=(R(u)\otimes R(u))W_{x,r}$ for all real $u,x$ and $0<r\le1/128$.
+\pf By \dref{circle-net-rotations}, $R(x+u)=R(u)R(x)$. So $W_{x+u,r}=(W_{x,r})^{R(u)}=(R(u)\otimes R(u))W_{x,r}\adj{R(u)}$ by
+steps 6 and 11. Multiply by $R(u)$ on the right.
+
+\qedstep{1} \pf \texttt{borel\_lift} is step 4. For \texttt{family} the clauses are, in order, step 8, step 8, steps 8 and 11,
+step 12, step 13, step 14 and step 15.
+\end{proof}
+
+\begin{remark}
+The function $c$ of step 2 need not be measurable. No relation between $U$ and $R$ is used, and no duality, split property or
+tensor commutation.
+\end{remark}

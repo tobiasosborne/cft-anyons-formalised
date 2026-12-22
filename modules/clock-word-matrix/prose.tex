@@ -1,0 +1,80 @@
+\modulehead{clock-word-matrix}{Matrices of the clock operators on decorated words}
+Let $N=nR\ge2$ and let $u,w$ be words of $N$ decorated letters (\dref{sparse-clock-letter}). Sites are counted modulo $N$,
+and $j\ne j+1$ because $N\ge2$. Let $\chi(S)$ be $1$ if $S$ holds and $0$ otherwise. For a decorated letter $a$ let
+$\abs a$ be its clock letter and $d(a)$ the list of its stored data. For a pair $p$ of decorated letters let $\abs p$ be the
+pair of clock letters and $d(p)$ the concatenated list. Two pairs with $d(p)=d(q)$ may split this list differently. For a
+decorated word $z$ let $\abs z$ be its clock word and $z_{(j)}=(z_j,z_{j+1})$. Write $z\sim_jz'$ if $z$ and $z'$ agree
+outside $j$ and $j+1$, and $z\approx_jz'$ if they agree outside $j$. A decorated letter is determined by $\abs a$ and
+$d(a)$: the clock letter fixes the number of registers, and the condition on the payloads of a collecting head
+(\dref{sparse-clock-payload}) is a property of the data, not further data.
+
+\emph{Coordinates.} A decorated word is the same as a clock word $v$ with a payload family $x$ of $v$, written $(v,x)$. The
+coordinate of $e_u$ at $x$ in the fibre of $v$ is $\chi(u=(v,x))$. The pair map at $j$ from the fibre of $v$ to that of
+$v'$ (\dref{sparse-clock-pair-map}) has the matrix entry $1$ from $y$ to $x$ if the lists of $(v,y)$ and $(v',x)$ agree at
+every site outside $j,j+1$ and the concatenated lists agree at $(j)$, and $0$ otherwise. So it sends the component of
+$e_u$ at $v$ to the vector whose coordinate at $x$ is the indicator of $\abs u=v$ and this relation between $u$ and
+$(v',x)$.
+
+Suppose now that one of two decorated words $z,w$ has the clock word of the other with the pair at $j$ replaced, say
+$\abs w$ is $\abs z$ with the pair $b$ put at $(j)$. Outside $j,j+1$ the clock letters agree, so equal lists mean equal
+decorated letters. Hence the replacement together with the relation of the pair map says exactly that $w\sim_jz$,
+$\abs{w_{(j)}}=b$ and $d(w_{(j)})=d(z_{(j)})$. Here $j\ne j+1$ is used.
+
+\emph{Two sums.} An edge is a triple $(v,j,\tau)$ of a clock word, a site and a label $\tau$ from a finite set, subject to
+a condition on $(v_j,v_{j+1})$ and $\tau$. An edge with a payload family $x$ of $v$ is the same as a site $j$, a decorated
+word $z=(v,x)$ and a label $\tau$, subject to the condition on $\abs{z_{(j)}}$ and $\tau$. So a sum over edges and the
+basis of the source fibre is a sum over $j$, $z$ and $\tau$. Moreover, for complex functions $f,g$ of two pairs,
+\begin{equation*}
+ \sum_z\chi(u\sim_jz)f(z_{(j)},u_{(j)})\,\chi(w\sim_jz)g(z_{(j)},w_{(j)})
+ =\chi(u\sim_jw)\sum_xf(x,u_{(j)})g(x,w_{(j)}),\tag{$*$}
+\end{equation*}
+with $z$ over all decorated words and $x$ over all pairs of decorated letters. Indeed, if $u\not\sim_jw$, no $z$
+contributes. If $u\sim_jw$, the words $z$ that contribute are those that agree with $u$ outside $j,j+1$, and
+$z\mapsto z_{(j)}$ is a bijection from them to all pairs, since $j\ne j+1$. For $N=2$ nothing lies outside $j,j+1$. The
+bonds $(0,1)$ and $(1,0)$ are then two different $j$, each with its own term.
+
+\emph{The selector.} Let $e=(v,j,b)$ be a clock move edge (\dref{clock-move-edge}) and $z=(v,x)$. The row of $e$
+(\dref{move-row}) at $e_u$ is the pair map applied to the component of $e_u$ at the target word, minus the weight of $e$
+times the component at the source word. By what was shown, its coordinate at $x$ is $\chi(u\sim_jz)\,r_{z_{(j)},b}(u_{(j)})$
+with
+\[
+ r_{x,b}(p)=\chi\bigl(\abs p=b\text{ and }d(p)=d(x)\bigr)-\lambda_x\chi(p=x),
+\]
+where $\lambda_x=\delta$ if $x$ begins with $B^0$ and $\lambda_x=1$ otherwise. This is the weight of the edge, because it
+depends only on $v_j=\abs{z_j}$. The coordinates are real. So the sum over the edges of the inner products of the rows at
+$e_w$ and $e_u$ is, by the first sum and $(*)$,
+\[
+ \sum_j\chi(u\sim_jw)\sum_x\ \sum_{b}r_{x,b}(u_{(j)})r_{x,b}(w_{(j)}),
+\]
+the inner sum over the pairs $b$ to which $\abs x$ moves (\dref{clock-move}). The violation count
+(\dref{violation-count}) of $\abs u$ is the number of $j$ for which $\abs{u_{(j)}}$ is not allowed. As $u=w$ if and only if
+$u\sim_jw$ and $u_{(j)}=w_{(j)}$, for every $j$, its contribution $\chi(u=w)\sum_j\chi(\abs{u_{(j)}}\text{ is not allowed})$
+is the sum over $j$ with $u\sim_jw$ of the diagonal part of the selector pair. The two parts together are the entries
+of the selector pair (\dref{selector-pair}) from $u_{(j)}$ to $w_{(j)}$, which proves \textbf{selector}. The payloads of a
+collecting head are restricted in the same way on both sides, since both sums run over the same decorated letters.
+
+\emph{The hopping.} For a hop edge $e=(v,j,q)$ (\dref{hop-edge}) let $X_e$ be the block operator (\dref{block-operator}) of
+the pair map from the source to the target. The same computation shows that $\ip{e_w}{X_ee_u}$ is $1$ if $\abs u=v$,
+$w\sim_ju$, $\abs{w_{(j)}}=(R,B^0)$ and $d(w_{(j)})=d(u_{(j)})$, and $0$ otherwise. We write it as the sum over the payload
+families $x$ of $v$, $z=(v,x)$, of $\chi(u=z)$ times the indicator that $w\sim_jz$, $\abs{w_{(j)}}=(R,B^0)$ and
+$d(w_{(j)})=d(z_{(j)})$. There is one candidate $q$, and the condition on the edge is $\abs{z_{(j)}}=(B^0,R)$. So the first
+sum and $(*)$ give
+\[
+ \sum_e\ip{e_w}{X_ee_u}=\sum_j\chi(u\sim_jw)\,h(u_{(j)},w_{(j)}),
+\]
+where $h(p,q)$ is $1$ if $\abs p=(B^0,R)$, $\abs q=(R,B^0)$ and $d(p)=d(q)$, and $0$ otherwise. Exchanging $u$ and $w$ and
+conjugating gives the sum for the adjoints, with $h(w_{(j)},u_{(j)})$. The hopping pair (\dref{hopping-pair}) has the
+entry $-h(p,q)-h(q,p)$ from $p$ to $q$. The diagonal part of $G$ (\dref{mark-hopping}) multiplies $e_u$ by
+$2M-(M-1)N^{-2}=M(2-N^{-2})+N^{-2}$, with $M$ the number of marks of $\abs u$. As $u=w$ if and only if $u\approx_jw$ and
+$u_j=w_j$, the term $\chi(u=w)M(2-N^{-2})$ is the sum over the $j$ with $u\approx_jw$ of the entries of the mark cost
+(\dref{mark-site}). This proves \textbf{hopping}.
+
+\emph{The program.} The operator $B$ is block-diagonal (\dref{block-diagonal}). Let first $\abs u=\abs w=v$. On the fibre
+of $v$ the program at $\delta=N^{-2}$ (\dref{sparse-clock-program}) is a sum over sites $t$. The term of $t$ is $0$ unless
+$v_t$ is the final collecting head $G_{N-1}$. In that case its entry from $u$ to $w$ is $\chi(u\approx_tw)$ times
+$(Z/\delta^2)\ip{S_N^jy}{KS_N^jx}$, where $x$ and $y$ are the $N$ stored letters of $u_t$ and $w_t$, read in the order of
+the registers, and $j=t+1$ in $\upto{N}$. The one-site matrix (\dref{program-site}) reads the registers in the same order,
+and $Z=1+(2N-1)\delta^2$ is $Z_N$ at $\delta=N^{-2}$. So the term is $\chi(u\approx_tw)$ times the entry of the one-site
+matrix from $u_t$ to $w_t$, for every $t$. If $\abs u\ne\abs w$, then $\ip{e_w}{Be_u}=0$. On the other side, if
+$u\approx_jw$, then $\abs{u_j}\ne\abs{w_j}$, so the two letters are not both $G_{N-1}$, and the entry of the one-site matrix
+is $0$. This proves \textbf{program}.

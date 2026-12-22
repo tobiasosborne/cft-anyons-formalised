@@ -1,0 +1,137 @@
+id = "neutral-ring-unused"
+title = "The unused part of the neutral ring in the heat"
+kind = "lemma"
+strand = "carrier"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/reviews/net-vector-lattice.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Carrier.NeutralRingUnused"
+prover = ""
+reviewer = ""
+notes = '''Module 5 of the split of audits/2026-12-22-neutral-ring-heat.md, L41 §3. heat: the letter code and its complement are invariant, and on the complement the energy is at least s⁵⁴/2, so the trace norm of the heat splits. The lower bound itself is ring-clock-local.bound, at every puncture. tail: dim Hom(1, Y^{⊗mN}) is at most exponential in mN and m ≤ L(1 + log N), against e^{-tN¹⁰⁸/2}.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-letter"
+
+[[input]]
+kind = "definition"
+ref = "sparse-clock-word-space"
+
+[[input]]
+kind = "definition"
+ref = "clock-word-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "ring-clock-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "word-ring-map"
+
+[[input]]
+kind = "definition"
+ref = "trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "module"
+name = "transport"
+ref = "ring-clock-transport.transport"
+type = '''J isometry onto ⋂ ker P_j and HJ = JH_word'''
+
+[[input]]
+kind = "module"
+name = "selector"
+ref = "ring-clock-local.selector"
+type = '''C is self-adjoint and commutes with P_j'''
+
+[[input]]
+kind = "module"
+name = "remainder"
+ref = "ring-clock-local.remainder"
+type = '''X is self-adjoint and commutes with P_j'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "ring-clock-form.split"
+type = '''H = s⁵⁴C + X'''
+
+[[input]]
+kind = "module"
+name = "bound"
+ref = "ring-clock-local.bound"
+type = '''H ≥ s⁵⁴/2 off the letter code'''
+
+[[output]]
+name = "heat"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (B B' : C) [ExactPairing B B'] [IsStandard B B']
+  [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)]
+  {n R : ℕ} {V : Type*} [Fintype V] [DecidableEq V]
+  {b : Letter n R V → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+  (K : EuclideanSpace ℂ (Fin (n * R) → Option V) →L[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V)) (hK : IsSelfAdjoint K) (hKN : ‖K‖ ≤ (n * R : ℕ)) (T : Words n R V →L[ℂ] Words n R V)
+    {t : ℝ} (ht : 0 ≤ t) :
+    let N : ℝ := (n * R : ℕ)
+    let J := wordToRing B b
+    traceNorm (NormedSpace.exp (-t • clockHamiltonian (𝟙_ (Center C)) (𝟙_ C) B B' b h K) - J ∘L T ∘L adjoint J) ≤
+      traceNorm (NormedSpace.exp (-t • wordHamiltonian K) - T) +
+        Module.finrank ℂ (RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R)) * Real.exp (-t * ((N ^ 2) ^ 54 / 2))'''
+statement = '''In the setting of \mref{ring-clock-transport.transport} let $K$ be self-adjoint with $\norm K\le N$, $T$ an operator on the space of decorated words and $t\ge0$. Then $\tnorm{\ee^{-tH}-JT\adj J}\le\tnorm{\ee^{-tH_w}-T}+\dim\Hom{\funit}{B^{\otimes N}}\,\ee^{-ts^{54}/2}$, $s=N^2$ (\dref{trace-norm}).'''
+lean = "CategoryTheory.Center.traceNorm_exp_clockHamiltonian_sub_le"
+
+[[output]]
+name = "tail"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y : C) {N m : ℕ → ℕ} (hN : Tendsto N atTop atTop) (L : ℝ)
+    (hm : ∀ k, (m k : ℝ) ≤ L * (1 + Real.log (N k))) {t : ℝ} (ht : 0 < t) :
+    Tendsto (fun k ↦ (Module.finrank ℂ (𝟙_ C ⟶ tensorPow (tensorPow Y (m k)) (N k)) : ℝ) *
+      Real.exp (-t * ((((N k : ℝ) ^ 2) ^ 54) / 2))) atTop (𝓝 0)'''
+statement = '''Let $Y$ be an object, $N_k\to\infty$ and $m_k\in\NN$ with $m_k\le L(1+\log N_k)$ for all $k$, and $t>0$. Then $\dim\Hom{\funit}{(Y^{\otimes m_k})^{\otimes N_k}}\,\ee^{-tN_k^{108}/2}\to0$.'''
+lean = "CategoryTheory.Center.tendsto_finrank_mul_exp_unused"
