@@ -46,9 +46,23 @@ private theorem inner_exp_protected (P D X Y : Op) (hP : IsStarProjection P)
   simp only [one_smul, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc]
   abel
 
--- heartbeats: elaborate the mixed-domain compositions in the two boundary identities.
-set_option maxHeartbeats 600000 in
--- Elaborating the compositions across the two Hilbert spaces takes extra reduction steps.
+section Regroup
+
+variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup G]
+  [NormedSpace ℂ G]
+
+private theorem regroup_left (J : G →L[ℂ] F) (Q A B C D : G →L[ℂ] G) (V : F →L[ℂ] G) :
+    J ∘L Q ∘L (A * B * C * D) ∘L Q ∘L V = (J ∘L Q ∘L A) ∘L (B * C * D) ∘L (Q ∘L V) := rfl
+
+private theorem regroup_right (J : G →L[ℂ] F) (Q A B C D : G →L[ℂ] G) (V : F →L[ℂ] G) :
+    J ∘L Q ∘L (A * (B * C * D)) ∘L Q ∘L V = (J ∘L Q) ∘L (A * B * C) ∘L (D ∘L Q ∘L V) := rfl
+
+private theorem regroup_middle (J : G →L[ℂ] F) (A : F →L[ℂ] F) (M : G →L[ℂ] G)
+    (V : F →L[ℂ] G) (B : F →L[ℂ] F) :
+    (A ∘L J) ∘L M ∘L (V ∘L B) = A * (J ∘L M ∘L V) * B := rfl
+
+end Regroup
+
 /-- The excess compressed commutator is given by the two return amplitudes.
 `module: protected-band.commutator` -/
 theorem compression_commutator
@@ -67,41 +81,20 @@ theorem compression_commutator
     intro s
     apply Commute.exp_right (Commute.smul_right _ _)
     exact (mul_hamiltonian_data_eq hP hPD).1.trans (mul_hamiltonian_data_eq hP hPD).2.symm
-  have hedgel : (Vₑ).adjoint ∘L mapL P (1 : RegOp) = P ∘L (Vₑ).adjoint := by
-    apply ContinuousLinearMap.coe_inj.mp
-    apply TensorProduct.ext'
-    intro x z
-    change (Vₑ).adjoint (mapL P (1 : RegOp) (x ⊗ₜ[ℂ] z)) = P ((Vₑ).adjoint (x ⊗ₜ[ℂ] z))
-    simp [S.adjoint_band_inclusion_tmul]
-  have hedger : mapL P (1 : RegOp) ∘L Vₑ = Vₑ ∘L P := by
-    ext x
-    change mapL P (1 : RegOp) (x ⊗ₜ[ℂ] S.e) = P x ⊗ₜ[ℂ] S.e
-    simp
   let K := S.hamiltonian P D
   let P₁ := mapL P (1 : RegOp)
   let X₁ := mapL X (1 : RegOp)
   let Y₁ := mapL Y (1 : RegOp)
   have hl : (Vₑ).adjoint ∘L P₁ ∘L (U[K, t] * X₁ * U[K, -t] * Y₁) ∘L P₁ ∘L Vₑ =
       (P * U[D, t]) * (X * (P * U[D, -t] + φ (-t) • (1 - P)) * Y) * P := by
-    calc
-      _ = ((Vₑ).adjoint ∘L P₁ ∘L U[K, t]) ∘L
-          (X₁ * U[K, -t] * Y₁) ∘L (P₁ ∘L Vₑ) := rfl
-      _ = ((P * U[D, t]) ∘L (Vₑ).adjoint) ∘L
-          (X₁ * U[K, -t] * Y₁) ∘L (Vₑ ∘L P) := by
-        dsimp only [K, P₁]
-        rw [S.adjoint_band_inclusion_comp_exp P D hP hPD, hedger]
-      _ = (P * U[D, t]) * ((Vₑ).adjoint ∘L (X₁ * U[K, -t] * Y₁) ∘L Vₑ) * P := rfl
-      _ = _ := by dsimp only [X₁, K, Y₁]; rw [inner_exp_protected S P D X Y hP hPD (-t)]
+    dsimp only [K, P₁, X₁, Y₁]
+    rw [regroup_left, S.adjoint_band_inclusion_comp_exp P D hP hPD,
+      S.mapL_one_comp_band_inclusion, regroup_middle, inner_exp_protected S P D X Y hP hPD (-t)]
   have hr : (Vₑ).adjoint ∘L P₁ ∘L (Y₁ * (U[K, t] * X₁ * U[K, -t])) ∘L P₁ ∘L Vₑ =
       P * (Y * (P * U[D, t] + φ t • (1 - P)) * X) * (P * U[D, -t]) := by
-    calc
-      _ = ((Vₑ).adjoint ∘L P₁) ∘L (Y₁ * U[K, t] * X₁) ∘L
-          (U[K, -t] ∘L P₁ ∘L Vₑ) := rfl
-      _ = (P ∘L (Vₑ).adjoint) ∘L (Y₁ * U[K, t] * X₁) ∘L (Vₑ ∘L (P * U[D, -t])) := by
-        dsimp only [K, P₁]
-        rw [S.exp_comp_band_inclusion P D hP hPD, hedgel]
-      _ = P * ((Vₑ).adjoint ∘L (Y₁ * U[K, t] * X₁) ∘L Vₑ) * (P * U[D, -t]) := rfl
-      _ = _ := by dsimp only [Y₁, K, X₁]; rw [inner_exp_protected S P D Y X hP hPD]
+    dsimp only [K, P₁, X₁, Y₁]
+    rw [regroup_right, S.exp_comp_band_inclusion P D hP hPD,
+      S.adjoint_band_inclusion_comp_mapL_one, regroup_middle, inner_exp_protected S P D Y X hP hPD]
   dsimp only
   rw [Ring.lie_def, Ring.lie_def, sub_comp, comp_sub, comp_sub, hl, hr]
   have slide (s : ℝ) (Z : Op) : P * (U[D, s] * Z) = U[D, s] * (P * Z) := by

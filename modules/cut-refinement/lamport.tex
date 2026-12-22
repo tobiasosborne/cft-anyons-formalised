@@ -1,0 +1,152 @@
+\modulehead{cut-refinement}{The refinement circuit of the cut code}
+\noindent Not the argument of L39; design \texttt{modules/cut-circuit/proposal.md},\\
+check \texttt{audits/2026-12-22-cyclic-vector-code-design.md}.
+\begin{statement}
+\textbf{exists.} Let $m\ge2$ be even, $q\ge1$, $\xi\in\RR^{m}$ with $\xi_0=0$ and $1/q\le\NextCut{\xi}{i}-\xi_i<1/16$ for all $i$ \dref{next-cut}, $k\in\NN$, $n\ge2$ even with $n\le8\cdot2^k$, $n'=2n$, $g'\ge1$, $2g'=Mg$, $64\,q\,4^k\mid ng$ and $64\,q\,4^{k+1}\mid n'g'$. Let $W_t,W'_t,S_t\colon H\to\HTensor{H}{H}$
+\dref{hilbert-tensor} and $r_t$ on $H$ be unitaries for $t\in\Circ$, and $\omega\in H$ a unit vector with $r_t\omega=\omega$ for all $t$. Let $(b_j)_{j\in J}$ be a Hilbert basis of $H$ with $b_{j_0}=\omega$, and $B$, $B'$ Hilbert bases of $D$, $D'$ indexed by the words over $\Zmod{n}$ in the letters of $\upto{N_k}$, $g$, $J$ and
+over $\Zmod{n'}$ in those of $\upto{N_{k+1}}$, $g'$, $J$ \dref{cut-letter}, $N_k=2^km$ \dref{cut-count}. Then there is a local refinement circuit $C$ from $B$ to $B'$ of depth $8$ and width $4$ \dref{bin-circuit} whose operator \dref{bin-circuit-operator} refines the fibre at $x$ \dref{cut-refinement-action}, for $W,W',S,\omega,r$
+and the width $\varepsilon_{k+1}$, for every $x\colon\upto{N_k}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$. Here $F_k$ is the amplitude \dref{cut-law} for $\xi$ and $\varepsilon_j=1/(64\,q\,4^j)$ \dref{cut-jitter}, at the points of the places \dref{grid-point}.
+\end{statement}
+
+\begin{proof}
+Let $N=N_k$, so $N_{k+1}=2N$. For $i\in\upto{N}$ the indices $i\pm1$ are taken modulo $N$. A coarse place is an element of $\Zmod{n}\times\upto{g}$, a fine place one of $\Zmod{n'}\times\upto{g'}$. The first component is the bin. A bin that occurs in a number is read in $\{0,\dots,n-1\}$ or $\{0,\dots,n'-1\}$. For a place $p$ let
+$\hat p\in\Circ$ be its point \dref{grid-point}. A real number added to an element of $\Circ$ stands for its class modulo $1$. For $u\in\Circ$, $\norm{u}$ is the distance to $0$, that is, the minimum of $\abs{\tau}$ over the real $\tau$ in the class $u$. Let $h=n'g'$ and $\varepsilon=\varepsilon_{k+1}$. For a fine place
+$p=(j,o)$ let $\nu(p)=jg'+o$. $M^{-N/2}$ is $(\sqrt M)^{-N}$, and likewise for $h$. Products over sets of labels are in increasing order from left to right.
+
+\step{1}{1} $N$ is even and $N\ge2$. $M,g\ge1$, $h=Mng$, $ng\ge64\,q\,4^k$ and $\varepsilon=1/(256\,q\,4^k)>0$. For fine places $p$, $0\le\nu(p)<h$, and $\hat p$ is the class of $\nu(p)/h$.
+\pf $N=2^km$ with $m\ge2$ even. As $Mg=2g'\ge2$, $M,g\ge1$. $h=n'g'=2ng'=nMg$. $ng$ is a positive multiple of $64\,q\,4^k$. $4^{k+1}=4\cdot4^k$ in \dref{cut-jitter}. For $p=(j,o)$, $\nu(p)\le(n'-1)g'+g'-1<h$, and $j/n'+o/(n'g')=\nu(p)/h$ \dref{grid-point}.
+
+\step{1}{2} For fine places $p,p'$ let $p\sim p'$ if there is a real $t$ with $3/(4q2^k)\le t\le1/n$ and $\hat p'=\hat p+t$. For fine places $p,p',y$ let $\alpha_{p,p'}(y)=h^{-1/2}g_\varepsilon\bigl(\hat y-\hat p-\frac12\norm{\hat p'-\hat p}\bigr)$ \dref{hat-amplitude}. Then $\sim$ and $\alpha$ are a creation rule on the ring of $n'$ bins with $g'$
+offsets \dref{creation-rule}.
+
+\step{2}{1} Let $p,y$ be fine places and $u$ real with $0\le u\le1/n$ and $\hat y=\hat p+u$. Then the bin of $y$ lies in the pair window of the bin of $p$ \dref{pair-window}.
+\pf Let $p=(j,o)$, $y=(j',o')$ and $a=2\lfloor j/2\rfloor$. By $\langle1\rangle1$ there is an integer $\beta$ with $\nu(y)/h=\nu(p)/h+u+\beta$. So $T=uh=\nu(y)-\nu(p)-\beta h$ is an integer, and $0\le T\le h/n=2g'$. As $j-a\in\{0,1\}$, $0\le\nu(p)-ag'=(j-a)g'+o<2g'$. So $0\le\nu(p)+T-ag'<4g'$. Hence there are
+$\rho\in\{0,1,2,3\}$ and $o''\in\upto{g'}$ with $\nu(p)+T=(a+\rho)g'+o''$. Then $j'g'+o'=\nu(y)=\nu(p)+T+\beta h=(a+\rho+\beta n')g'+o''$. Division of an integer by $g'$ with remainder in $\upto{g'}$ is unique, so $j'=a+\rho+\beta n'$. So the bin $j'$ is $a+\rho$ modulo $n'$, which is in the cyclic arc of four bins from $a$ \dref{cyclic-arc}.
+The case that the way from $\hat p$ to $\hat y$ reaches or crosses the point $0$ is included. It is the case $\nu(p)+T\ge h$, in which $\beta=-1$. Otherwise $\beta=0$. The argument is the same for both.
+
+\step{2}{2} Let $0\le t\le1/n$ and $\hat p'=\hat p+t$. Then $\norm{\hat p'-\hat p}=t$.
+\pf $n\ge2$, so $0\le t\le1/2$. The class of $t$ consists of the $t+\beta$, $\beta\in\ZZ$. For $\beta\ge0$, $\abs{t+\beta}\ge t$. For $\beta\le-1$, $\abs{t+\beta}\ge1-t\ge t$. So the minimum is $t$.
+
+\step{2}{3} If $p\sim p'$, then the bin of $p'$ lies in the pair window of the bin of $p$.
+\pf $\langle2\rangle1$ with $y=p'$ and $u=t$, since $0<3/(4q2^k)\le t\le1/n$.
+
+\step{2}{4} For all fine places $p,p'$, $\sum_y\abs{\alpha_{p,p'}(y)}^2=1$, where $y$ runs over all fine places.
+\pf Let $s=-\hat p-\frac12\norm{\hat p'-\hat p}\in\Circ$. By \mref{grid-cut-law.one_label} with $n'$, $g'$ and $j=k+1$, whose hypotheses are $q,n',g'\ge1$ and $64\,q\,4^{k+1}\mid n'g'$, $\sum_yg_\varepsilon(\hat y+s)^2=n'g'=h$. Divide by $h$.
+
+\step{2}{5} If $p\sim p'$ and $\alpha_{p,p'}(y)\ne0$, then the bin of $y$ lies in the pair window of the bin of $p$.
+\pf Let $t$ be as in the definition of $\sim$. By $\langle2\rangle2$ $\norm{\hat p'-\hat p}=t$. So $g_\varepsilon(v)\ne0$ for $v=\hat y-\hat p-t/2$. By \dref{hat-amplitude} and $\varepsilon>0$, $1-\norm{v}/\varepsilon>0$, that is, $\norm{v}<\varepsilon$. So there is a real $\sigma$ in the class $v$ with $\abs{\sigma}<\varepsilon$, and
+$\hat y=\hat p+u$ with $u=t/2+\sigma$. By $\langle1\rangle1$ and $4^k\ge2^k$,
+\[ \varepsilon=\frac1{256\,q\,4^k}\le\frac1{256\,q\,2^k}<\frac{3}{8\,q\,2^k}\le\frac t2. \]
+So $0<u<t\le1/n$, and $\langle2\rangle1$ applies.
+
+\qedstep{2}
+\pf The three conditions of \dref{creation-rule} are $\langle2\rangle3$, $\langle2\rangle4$ and $\langle2\rangle5$.
+
+\step{1}{3} Let $x\colon\upto{N}\to\Zmod{n}\times\upto{g}$ with $F_k(x)\ne0$, let $c\colon\upto{N}\to\upto{M}$, and let $x'_i$ be the child place of $x_i$ and $c_i$ \dref{child-place}. Then $x'_i\sim x'_{i+1}$ for every $i\in\upto{N}$.
+
+\step{2}{1} There are real $Y_i$, $i\in\upto{N}$, in the classes $\hat x_i$ such that $61/(64q)\le2^k(\NextCut{Y}{i}-Y_i)<1/16+3/(64q)$ for all $i$ \dref{next-cut}.
+\pf Let $s$ be any real number in the class $\hat x_0$. By \mref{grid-cut-law.gaps} for the configuration of the points $\hat x_i$ there are $Y_i$ in the classes $\hat x_i$ with $\abs{2^k(\NextCut{Y}{i}-Y_i)-\gamma}\le3/(64q)$, where $\gamma=\NextCut{\xi}{j}-\xi_j$ for some $j\in\upto{m}$. By hypothesis $1/q\le\gamma<1/16$, and
+$1/q-3/(64q)=61/(64q)$.
+
+\step{2}{2} The class of $\NextCut{Y}{i}$ is $\hat x_{i+1}$ for every $i\in\upto{N}$.
+\pf If $i+1<N$ as a number, $\NextCut{Y}{i}=Y_{i+1}$. For $i=N-1$, $\NextCut{Y}{i}=Y_0+1$, whose class is $\hat x_0$, and $i+1=0$ modulo $N$.
+
+\step{2}{3} Let $\delta_i=(c_{i+1}-c_i)/h$ and $t_i=\NextCut{Y}{i}-Y_i+\delta_i$. Then $\hat x'_{i+1}=\hat x'_i+t_i$, and $2^k\abs{\delta_i}<1/(64q)$.
+\pf By \mref{spread-isometry.point} $\hat x'_i=\hat x_i+c_i/h$ for all $i$. So $Y_i+c_i/h$ is in the class $\hat x'_i$, and by $\langle2\rangle2$ $\NextCut{Y}{i}+c_{i+1}/h$ is in the class $\hat x'_{i+1}$. Their difference is $t_i$. As $c_i,c_{i+1}\in\upto{M}$, $\abs{c_{i+1}-c_i}\le M-1<M$. By $\langle1\rangle1$
+$\abs{\delta_i}<M/h=1/(ng)\le1/(64\,q\,4^k)$, and $2^k/4^k\le1$.
+
+\step{2}{4} $3/(4q2^k)<t_i<1/n$.
+\pf By $\langle2\rangle1$ and $\langle2\rangle3$
+\[ 2^kt_i>\frac{61}{64q}-\frac1{64q}=\frac{60}{64q}=\frac{15}{16q}>\frac{12}{16q}=\frac3{4q},\qquad 2^kt_i<\frac1{16}+\frac3{64q}+\frac1{64q}=\frac1{16}+\frac1{16q}\le\frac18. \]
+The last inequality uses $q\ge1$. So $t_i<1/(8\cdot2^k)$, and $1/(8\cdot2^k)\le1/n$, because $1\le n\le8\cdot2^k$.
+
+\qedstep{2}
+\pf $\langle2\rangle3$ and $\langle2\rangle4$ are the definition of $x'_i\sim x'_{i+1}$ with $t=t_i$. The map $c$ was arbitrary.
+
+\step{1}{4} For a fine place $p$ let $\pi(p)$ be the coarse place such that $p$ is the child place of $\pi(p)$ and some $c\in\upto{M}$. It exists and is unique. For a coarse or fine place $p$ let $\theta_p=r_{-\hat p}$ and $W_p=W_{\hat p}$, and likewise for $W'$ and $S$. For $i\in\upto{N}$ and fine places $p,p'$ let
+\begin{align*}
+G_{i,p,p'}&=(\theta_p\otimes\theta_{p'})\,\TransGate{W_{\pi(p')}}{W'_{p'}}\,\adj{(\theta_{\pi(p)}\otimes\theta_{\pi(p')})}&&\text{for $i$ even},\\
+G_{i,p,p'}&=(\theta_p\otimes\theta_{p'})\,\TransGate{W_{\pi(p')}}{W'_{p'}}\,\adj{(\theta_{p}\otimes\theta_{p'})}&&\text{for $i$ odd},\\
+K_{i,p,p'}&=(\theta_p\otimes\theta_{p'})\,\TransGate{S_{p'}}{W'_{p'}}\,\adj{(\theta_{p}\otimes\theta_{p'})}&&\text{for all $i$}.
+\end{align*}
+These are unitaries on $\HTensor{H}{H}$, and they do not depend on $x$, $c$ and $y$.
+\pf $\pi$ is well defined by \mref{spread-isometry.children}. Let $v,w$ be unitaries on $H$. By \dref{operator-tensor} $(v\otimes w)(\adj v\otimes\adj w)$ and $(\adj v\otimes\adj w)(v\otimes w)$ fix all elementary tensors, whose span is dense \dref{hilbert-tensor}, so they are $\one$. $v\otimes w$ preserves the inner products of
+elementary tensors, hence all inner products. So $v\otimes w$ is unitary with the adjoint $\adj v\otimes\adj w$. The gate $\TransGate{V}{V'}=V'\adj V$ is unitary \dref{transition-gate}.
+
+\step{1}{5} Let $C$ be the circuit of \mref{cut-circuit.exists} for $N$, $n$, $n'$ in place of $m$, $M$, $g$, $g'$, the bases $b$, $B$, $B'$, the letter $j_0$, the creation rule of $\langle1\rangle2$ and the unitaries of $\langle1\rangle4$. Let $x$ be coarse places with $F_k(x)\ne0$. For $c\colon\upto{N}\to\upto{M}$ and maps $y$ from $\upto{N}$ to the
+fine places let $x'$ be as in $\langle1\rangle3$, and $z$ the interleaving of $x'$ and $y$ \dref{interleave}. Let $e(i)=2i$ \dref{even-label}, $F=\SlotFill{e}{\omega}$ \dref{tensor-slot-filling}, and let
+\[ E_{x',y}=\prod_{i<N}\PairPlace{2i}{2i+1}{(K_{i,x'_i,y_i})},\quad A_0=\prod_{i\text{ even}}\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})},\quad A_1=\prod_{i\text{ odd}}\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})}. \]
+Then for all $\eta\in\HTensorPow{H}{N}$, $C\iota_x\eta=\sum_{c,y}M^{-N/2}\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)\,\iota'_zE_{x',y}FA_1A_0\eta$.
+\pf The hypotheses of \mref{cut-circuit.exists}: $n$ and $N$ are even and at least $2$, $M\ge1$ by $\langle1\rangle1$, $n'=2n$, $2g'=Mg$, $\langle1\rangle2$ and $\langle1\rangle4$. The condition on $x$ is $\langle1\rangle3$, for all $c$. The unit vector there is $b_{j_0}=\omega$. The circuit is chosen before $x$.
+
+\step{1}{6} Let $L\ge1$. For a family $a=(a_l)_{l\in\upto{L}}$ of bounded operators on $H$ let $\Lambda(a)=\PlaceAll{a}$ on $\HTensorPow{H}{L}$ \dref{tensor-place-all}. The claims $\langle2\rangle1$, $\langle2\rangle2$ and $\langle2\rangle3$ on these operators hold.
+
+\step{2}{1} $\Lambda(a)\Lambda(a')=\Lambda((a_la'_l)_l)$. If all $a_l$ are unitary, then $\Lambda(a)$ is unitary with $\adj{\Lambda(a)}=\Lambda((\adj{a_l})_l)$. If $s\ne t$ in $\upto{L}$ and $v,w$ are bounded on $H$, then $\PairPlace{s}{t}{(v\otimes w)}=\Lambda(a)$ for the family $a$ with $a_s=v$, $a_t=w$ and $a_l=\one$ for all other $l$.
+\pf $\Lambda(a)$ takes $\eta_0\otimes\dots\otimes\eta_{L-1}$ to $a_0\eta_0\otimes\dots\otimes a_{L-1}\eta_{L-1}$ \dref{tensor-place-all}. Bounded operators that agree on product vectors are equal, because the span of these is dense \dref{hilbert-tensor-power}. This gives the first claim. It also gives $\Lambda(a)=\one$ if all $a_l=\one$. If the $a_l$
+are unitary, $\Lambda(a)$ preserves the inner products $\prod_l\ip{\eta_l}{\eta'_l}$ of product vectors, hence it is an isometry, and by the first claim it has the inverse $\Lambda((\adj{a_l})_l)$. By \dref{tensor-pair-place} $\PairPlace{s}{t}{(v\otimes w)}$ is the product of $v$ placed in the slot $s$ and $w$ placed in the slot $t$. So on
+product vectors it acts as $\Lambda(a)$ for the family in the third claim.
+
+\step{2}{2} Let all $a_l$ be unitary, $s\ne t$ in $\upto{L}$ and $Q$ a bounded operator on $\HTensor{H}{H}$. Then
+\[ \PairPlace{s}{t}{\bigl((a_s\otimes a_t)Q\adj{(a_s\otimes a_t)}\bigr)}=\Lambda(a)\,\PairPlace{s}{t}{Q}\,\adj{\Lambda(a)}. \]
+\pf Let $u=a_s\otimes a_t$, a unitary by the proof of $\langle1\rangle4$, and $\Phi(Q)=\Lambda(a)\,\PairPlace{s}{t}{(\adj uQu)}\,\adj{\Lambda(a)}$. $\Phi$ is a unital $*$-homomorphism, because $Q\mapsto\PairPlace{s}{t}{Q}$ is one and $u$ and $\Lambda(a)$ are unitary. It is normal: on operators of norm at most $R$, $Q\mapsto\adj uQu$ is
+continuous for pointwise convergence and keeps the bound $R$, $Q\mapsto\PairPlace{s}{t}{Q}$ is normal, and $X\mapsto\Lambda(a)X\adj{\Lambda(a)}$ is continuous for pointwise convergence. For bounded $v,w$ on $H$ we have $\adj u(v\otimes w)u=\adj{a_s}va_s\otimes\adj{a_t}wa_t$. By $\langle2\rangle1$ $\Phi(v\otimes w)=\Lambda(a'')$, where
+$a''_s=a_s\adj{a_s}va_s\adj{a_s}=v$, $a''_t=w$, and $a''_l=a_l\adj{a_l}=\one$ for all other $l$. So $\Phi(v\otimes w)=\PairPlace{s}{t}{(v\otimes w)}$. By \dref{tensor-pair-place} a normal unital $*$-homomorphism with these values is unique, so $\Phi(Q)=\PairPlace{s}{t}{Q}$ for all $Q$. Put $uQ\adj u$ in place of $Q$.
+
+\step{2}{3} Let all $a_l$ be unitary, $s\ne t$ and $a_s=a_t=\one$. Then $\Lambda(a)$ commutes with $\PairPlace{s}{t}{Q}$ for every bounded $Q$ on $\HTensor{H}{H}$.
+\pf $\langle2\rangle2$ with $a_s\otimes a_t=\one$ says $\PairPlace{s}{t}{Q}=\Lambda(a)\,\PairPlace{s}{t}{Q}\,\adj{\Lambda(a)}$.
+
+\qedstep{2}
+\pf These are the facts on $\Lambda(a)$ used below.
+
+\step{1}{7} Let $x$, $c$, $y$, $x'$ and $z$ be as in $\langle1\rangle5$. Let $\Lambda_x=\Lambda((\theta_{x_l})_l)$ and $\Lambda_{x'}=\Lambda((\theta_{x'_l})_l)$ on $\HTensorPow{H}{N}$, and $\Lambda_z=\Lambda((\theta_{z_l})_l)$ on $\HTensorPow{H}{2N}$. For $i\in\upto{N}$ let $T_i=\PairPlace{i-1}{i}{\TransGate{W_{x_i}}{W'_{x'_i}}}$, where $i-1\ne i$ because
+$N\ge2$, and let $E$ be the operator $\CutInserts{(S_{y_i})_i}{(W'_{y_i})_i}$ \dref{cut-inserts}. Then $E_{x',y}FA_1A_0\Lambda_x=\Lambda_zG_{x,z}$, where $G_{x,z}$ is the step from the points of $x$ to those of $z$ for $W,W',S,\omega$ \dref{cut-step}.
+
+\step{2}{1} $A_1=\Lambda_{x'}\bigl(\prod_{i\text{ odd}}T_i\bigr)\adj{\Lambda_{x'}}$.
+\pf Let $i$ be odd. $x'_i$ is the child place of $x_i$ and $c_i$, so $\pi(x'_i)=x_i$. So $G_{i,x'_{i-1},x'_i}=(\theta_{x'_{i-1}}\otimes\theta_{x'_i})\TransGate{W_{x_i}}{W'_{x'_i}}\adj{(\theta_{x'_{i-1}}\otimes\theta_{x'_i})}$, and by $\langle2\rangle2$ of $\langle1\rangle6$ with $s=i-1$, $t=i$ it is placed in these slots as
+$\Lambda_{x'}T_i\adj{\Lambda_{x'}}$. In the product over $i$ the factors $\adj{\Lambda_{x'}}\Lambda_{x'}=\one$ cancel.
+
+\step{2}{2} $A_0=\Lambda_{x'}\bigl(\prod_{i\text{ even}}T_i\bigr)\adj{\Lambda_x}$.
+
+\step{3}{1} For $l\in\upto{N}$ let $d_l=\theta_{x'_l}\adj{\theta_{x_l}}$. For even $i$ let $D_i=\PairPlace{i-1}{i}{(d_{i-1}\otimes d_i)}$ and $X_i=\Lambda_xT_i\adj{\Lambda_x}$. Then $\PairPlace{i-1}{i}{(G_{i,x'_{i-1},x'_i})}=D_iX_i$.
+\pf $\pi(x'_{i-1})=x_{i-1}$ and $\pi(x'_i)=x_i$. As $\theta_{x'_l}=d_l\theta_{x_l}$,
+\[ G_{i,x'_{i-1},x'_i}=(d_{i-1}\otimes d_i)\,(\theta_{x_{i-1}}\otimes\theta_{x_i})\,\TransGate{W_{x_i}}{W'_{x'_i}}\,\adj{(\theta_{x_{i-1}}\otimes\theta_{x_i})}. \]
+Placing in two slots is multiplicative \dref{tensor-pair-place}. Use $\langle2\rangle2$ of $\langle1\rangle6$ for the second part.
+
+\step{3}{2} Every slot $l\in\upto{N}$ lies in $\{i-1,i\}$ for exactly one even $i\in\upto{N}$. If $f\ne i$ is another even label, then $D_f$ commutes with $X_i$.
+\pf $N$ is even, so $i-1$ modulo $N$ is odd for even $i$. If $l$ is even, then $l=i$ is the only possibility. If $l$ is odd, then $l=i-1$ is the only possibility, and $i=l+1$ modulo $N$ is even. By $\langle2\rangle1$ of $\langle1\rangle6$ $D_f=\Lambda(a)$ with $a_{f-1}=d_{f-1}$, $a_f=d_f$ and $a_l=\one$ for the other $l$, in particular
+for $l\in\{i-1,i\}$. By $\langle2\rangle2$ of $\langle1\rangle6$ $X_i=\PairPlace{i-1}{i}{Q}$ for some $Q$. So $\langle2\rangle3$ of $\langle1\rangle6$ applies.
+
+\step{3}{3} $\prod_{i\text{ even}}D_iX_i=\bigl(\prod_{i\text{ even}}D_i\bigr)\bigl(\prod_{i\text{ even}}X_i\bigr)$ and $\prod_{i\text{ even}}D_i=\Lambda((d_l)_l)=\Lambda_{x'}\adj{\Lambda_x}$.
+\pf Let $i_1<\dots<i_R$ be the even labels. The first equation is shown by induction on the number of factors: $D_{i_1}X_{i_1}(D_{i_2}\cdots D_{i_R})(X_{i_2}\cdots X_{i_R})=D_{i_1}(D_{i_2}\cdots D_{i_R})X_{i_1}(X_{i_2}\cdots X_{i_R})$ by $\langle3\rangle2$. By $\langle2\rangle1$ of $\langle1\rangle6$ $\prod_iD_i=\Lambda(a)$, where $a_l$ is the product over the even
+$i$ of $d_l$ if $l\in\{i-1,i\}$ and $\one$ otherwise. By $\langle3\rangle2$ $a_l=d_l$. The last equation is $\langle2\rangle1$ of $\langle1\rangle6$.
+
+\qedstep{3}
+\pf By $\langle3\rangle1$ and $\langle3\rangle3$ $A_0=\Lambda_{x'}\adj{\Lambda_x}\prod_{i\text{ even}}\bigl(\Lambda_xT_i\adj{\Lambda_x}\bigr)=\Lambda_{x'}\bigl(\prod_{i\text{ even}}T_i\bigr)\adj{\Lambda_x}$, where $\adj{\Lambda_x}\Lambda_x=\one$ cancels; there is at least one even label, $0$. For $N=2$ it is the only one, with the slots $1$ and $0$.
+
+\step{2}{3} $E_{x',y}=\Lambda_zE\adj{\Lambda_z}$.
+\pf $z_{2i}=x'_i$ and $z_{2i+1}=y_i$ \dref{interleave}, \dref{odd-label}. So $K_{i,x'_i,y_i}=(\theta_{z_{2i}}\otimes\theta_{z_{2i+1}})\TransGate{S_{y_i}}{W'_{y_i}}\adj{(\theta_{z_{2i}}\otimes\theta_{z_{2i+1}})}$, and by $\langle2\rangle2$ of $\langle1\rangle6$ with $L=2N$, $s=2i$, $t=2i+1$ it is placed in these slots as
+$\Lambda_z\,\PairPlace{2i}{2i+1}{\TransGate{S_{y_i}}{W'_{y_i}}}\,\adj{\Lambda_z}$. In the product over $i$ the inner factors cancel, and the order of the factors is that of \dref{cut-inserts}.
+
+\step{2}{4} $F\Lambda_{x'}=\Lambda_zF$.
+\pf Let $\eta=\eta_0\otimes\dots\otimes\eta_{N-1}$. By \dref{tensor-slot-filling} $F\Lambda_{x'}\eta$ is the product vector with $\theta_{x'_i}\eta_i$ in the slot $2i$ and $\omega$ in the slots $2i+1$, which are the slots outside the image of $e$. $\Lambda_zF\eta$ has $\theta_{z_{2i}}\eta_i=\theta_{x'_i}\eta_i$ in the slot $2i$ and
+$\theta_{y_i}\omega=r_{-\hat y_i}\omega=\omega$ in the slot $2i+1$. Both sides are bounded, and the product vectors have dense span \dref{hilbert-tensor-power}.
+
+\step{2}{5} $EF\prod_{i\text{ odd}}T_i\prod_{i\text{ even}}T_i$ is the step $G_{x,z}$.
+\pf In \dref{cut-step} $V_i=W_{x_i}$, $V''_i=W'_{z_{2i}}=W'_{x'_i}$, $S'_i=S_{z_{2i+1}}=S_{y_i}$ and $V'_i=W'_{z_{2i+1}}=W'_{y_i}$. By \dref{cut-moves} and $N\ge2$, $\CutMoves{V}{V''}=\prod_{i\text{ odd}}T_i\prod_{i\text{ even}}T_i$, because the gates of the even $i$ act first and each group is in increasing order from left to right.
+
+\qedstep{2}
+\pf By $\langle2\rangle1$ to $\langle2\rangle5$
+\[ E_{x',y}FA_1A_0\Lambda_x=\Lambda_zE\adj{\Lambda_z}F\Lambda_{x'}\prod_{i\text{ odd}}T_i\,\adj{\Lambda_{x'}}\Lambda_{x'}\prod_{i\text{ even}}T_i\,\adj{\Lambda_x}\Lambda_x=\Lambda_zEF\prod_{i\text{ odd}}T_i\prod_{i\text{ even}}T_i=\Lambda_zG_{x,z}, \]
+where the second equality uses $\adj{\Lambda_z}F\Lambda_{x'}=\adj{\Lambda_z}\Lambda_zF=F$. It was used that the $r_t$ are unitary and fix $\omega$, and no other property of $r$.
+
+\step{1}{8} Let $x$ be coarse places with $F_k(x)\ne0$. Then the operator of $C$ refines the fibre at $x$ for $W,W',S,\omega,r$ and the width $\varepsilon_{k+1}$.
+\pf Let $\zeta\in\HTensorPow{H}{N}$. By \dref{moving-fibre} $\kappa_x=\iota_x\Lambda_x$ and $\kappa'_z=\iota'_z\Lambda_z$ are the moving fibres for $B$ and $B'$ \dref{word-fibre}. By $\langle1\rangle5$ with $\eta=\Lambda_x\zeta$, and $\langle1\rangle7$,
+\[ C\kappa_x\zeta=\sum_{c,y}M^{-N/2}\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)\,\iota'_z\Lambda_zG_{x,z}\zeta=\sum_{c,y}M^{-N/2}\prod_{i<N}\alpha_{x'_i,x'_{i+1}}(y_i)\,\kappa'_zG_{x,z}\zeta. \]
+By $\langle1\rangle2$ the coefficient is $M^{-N/2}h^{-N/2}\prod_{i<N}g_\varepsilon\bigl(\hat y_i-\hat x'_i-\frac12\norm{\hat x'_{i+1}-\hat x'_i}\bigr)$, since the product has $N$ factors $h^{-1/2}$. As $\sqrt M\sqrt h=\sqrt{Mn'g'}$, $M^{-N/2}h^{-N/2}=(Mn'g')^{-N/2}$. This is the formula of \dref{cut-refinement-action}.
+
+\qedstep{1}
+\pf $C$ is a local refinement circuit from $B$ to $B'$ of depth $8$ and width $4$ by $\langle1\rangle5$, chosen before $x$. $\langle1\rangle8$ is the claim for every $x$ with $F_k(x)\ne0$.
+\end{proof}
+\begin{remark}
+The maps $W$, $W'$, $S$ and $r$ are arbitrary apart from unitarity and $r_t\omega=\omega$. Neither continuity nor $r_{t+t'}=r_tr_{t'}$ is assumed. Nothing is claimed for places $x$ with $F_k(x)=0$.
+\end{remark}

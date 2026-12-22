@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Merge one Lean branch into main after the full Lean gate has passed on the merged tree.
 #   scripts/merge-lean.sh BRANCH
+# With CFTAF_GATE_DIR=WORKTREE (scripts/regmerge.sh) the gate runs in the worktree of the branch before the merge. The
+# branch contains main, so its tree is the merged tree, and most of it is compiled there already. The trees are
+# compared after the merge. Without it the gate runs here on the merged tree.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ "${CFTAF_LOCKED:-0}" != 1 ]; then
@@ -9,6 +12,15 @@ if [ "${CFTAF_LOCKED:-0}" != 1 ]; then
 fi
 [ "$(git branch --show-current)" = main ] || { echo "merge-lean.sh: not on main" >&2; exit 2; }
 before=$(git rev-parse HEAD)
+if [ -n "${CFTAF_GATE_DIR:-}" ]; then
+  clean() { [ -z "$(git -C "$CFTAF_GATE_DIR" status --porcelain | grep -v '^?? .claude/')" ]; }
+  git merge-base --is-ancestor main "$1" || { echo "merge-lean.sh: $1 does not contain main" >&2; exit 1; }
+  gated=$(git rev-parse "$1^{tree}")
+  [ "$(git -C "$CFTAF_GATE_DIR" rev-parse 'HEAD^{tree}')" = "$gated" ] && clean || { echo "merge-lean.sh: $CFTAF_GATE_DIR is not a clean checkout of $1" >&2; exit 1; }
+  (cd "$CFTAF_GATE_DIR/lean" && scripts/check.sh) || { echo "merge-lean.sh: gate failed, nothing merged" >&2; exit 1; }
+  # Somebody may have worked there meanwhile.
+  [ "$(git rev-parse "$1^{tree}")" = "$gated" ] && clean || { echo "merge-lean.sh: the worktree changed during the gate, nothing merged" >&2; exit 1; }
+fi
 # Generated files that somebody's `db.py build` left modified would block the merge.
 git checkout -q -- dag.md tex/macros.tex tex/all.tex
 if ! git merge --no-ff -q -m "Merge $1" "$1"; then
@@ -16,7 +28,15 @@ if ! git merge --no-ff -q -m "Merge $1" "$1"; then
   echo "files it names, run scripts/premerge.sh again, then repeat." >&2
   git merge --abort 2>/dev/null || true; exit 1
 fi
-if ! (cd lean && scripts/check.sh); then
+W="${CFTAF_GATE_DIR:-}"
+if [ -n "$W" ]; then
+  if [ "$gated" != "$(git rev-parse 'HEAD^{tree}')" ]; then
+    echo "merge-lean.sh: the merged tree is not the tree that was checked, undoing the merge" >&2
+    git reset -q --keep "$before"; exit 1
+  fi
+  # Bring the compiled files over, so that short checks in this checkout find them. Lake compares the hashes in the traces.
+  rsync -a --exclude '*.lock' "$W/lean/.lake/build/" lean/.lake/build/ || echo "merge-lean.sh: build files not copied" >&2
+elif ! (cd lean && scripts/check.sh); then
   echo "merge-lean.sh: gate failed, undoing the merge" >&2
   git reset -q --keep "$before"; exit 1
 fi
