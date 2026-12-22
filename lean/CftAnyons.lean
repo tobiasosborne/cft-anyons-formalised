@@ -422,6 +422,8 @@ import CftAnyons.Results.Fusion.LatticeRepresentatives
 import CftAnyons.Results.Fusion.LatticeRingHeat
 import CftAnyons.Results.Fusion.LatticeSchedule
 import CftAnyons.Results.Fusion.LatticeStageTower
+import CftAnyons.Results.Fusion.LatticeTimeWidth
+import CftAnyons.Results.Fusion.LatticeTimeWidth.Code
 import CftAnyons.Results.Fusion.LatticeVacuumLimit
 import CftAnyons.Results.Fusion.LatticeVectorTower
 import CftAnyons.Results.Fusion.LayeredHeat
