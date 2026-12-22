@@ -1,0 +1,33 @@
+\modulehead{neutral-ring-spin-action}{Spin operators on the groups of the neutral ring}
+Write $gf$ for first $f$, then $g$. Let $E_r$ be the space of functions on the words of length $r$ in $\upto d$, with the basis vectors $\sv v$, let $A$ be an operator on $E_r$, and let $\pi(i)=j+i\in\Zmod n$ for $i\in\upto r$.
+
+\paragraph{The window.}
+For $r\le n$ the map $\pi$ is injective, because two of the numbers $0,\dots,r-1$ with the same residue modulo $n$ are equal, and its image is the cyclic arc of $r$ bins from $j$ (\dref{cyclic-arc}). Bins are residues, so an arc over the seam is no special case. For $r=n$ the image is the whole ring.
+
+\paragraph{Operators on an arc.}
+Let $O$ act only on this arc (\dref{bin-support}). So there is a function $f$ such that the matrix element of $O$ from $\sv w$ to $\sv{w'}$ is $f(w'|,w|)$, with $|$ the restriction to the arc, if $w$ and $w'$ agree off the arc, and $0$ otherwise. If $d=0$, the spin word space is $0$, since $n\ge1$, and $A=0$ will do. If $d\ge1$, extend a word $v$ of length $r$ by the letter $0$ off the arc to a spin word $\tilde v$ with $\tilde v\circ\pi=v$. Then $V\sv v=\sv{\tilde v}$ is an isometry, $A=\adj VOV$ has norm at most $\norm O$, and its matrix element from $\sv v$ to $\sv{v'}$ is $f$ at the pair of $v'$ and $v$, moved to the arc by $\pi$. So the spin arc operator $A_j$ (\dref{spin-arc-operator}) has the matrix elements of $O$.
+
+\paragraph{The gate in the letters of single blocks.}
+A group letter $(v,m)$ is a spin letter with a mark $m\in\upto R\cup\{\mathrm{none}\}$. Its morphism (\dref{group-copies}) is the unit word $b_{\phi(v,m)}$ of a word of $R$ decorated letters, with the datum $v$ at the block $0$ and the mark at $m$. As $R\ge1$, $\phi$ is injective. Let $\Phi(p)$ be the concatenation of the words $\phi(p_i)$ for a word $p$ of group letters. $\Phi$ is injective on words of a fixed length. By \mref{neutral-ring-schedule.flatten} the regrouping $g$ (\dref{block-power-iso}) sends the unit word of $p$ in the group letters to $b_{\Phi(p)}$. It is unitary, since it is composed of associators and unitors. So the spin gate $T_A$ (\dref{spin-gate}) is
+\[
+  T_A=\sum_{v,v',m}\ip{\sv{v'}}{A\sv v}\,b_{\Phi(v',m)}\adj{b_{\Phi(v,m)}},
+\]
+summed over words $v,v'$ of $r$ spin letters and words $m$ of $r$ marks. It keeps the marks and is $0$ on the words that are not of the form $\Phi(v,m)$.
+
+\paragraph{Adjoint and norm.}
+By \mref{unit-spin-lift.adjoint} the adjoint of $T_A$ has the conjugate transposed matrix, which is the matrix of $T_{\adj A}$. For the norm, \mref{unit-spin-lift.norm} applies with the unit copies $b$ and words of $rR$ blocks, to any number $N=rR+l$ of blocks. It bounds the arc operator by the norm of the matrix of $T_A$, which acts by
+\[
+  y\mapsto\Bigl(\Phi(v,m)\mapsto\sum_{v'}\ip{\sv{v'}}{A\sv v}\,y_{\Phi(v',m)}\Bigr).
+\]
+For fixed $m$ the sum is $\ip{\adj A\conj{y^m}}{\sv v}$ with $y^m_v=y_{\Phi(v,m)}$. So the square of the norm of the image is $\sum_m\norm{\adj A\conj{y^m}}^2\le\norm A^2\norm y^2$. The half-braiding of $z$ has to be unitary here: \mref{unit-spin-lift.norm} needs it so that the rotation $U$ of the ring space at $z$ is unitary and conjugation by $U^j$ keeps the norm.
+
+\paragraph{The lift.}
+Let $\sigma$ be the shift by one of the $nR$ blocks and $\rho$ the shift by one of the $n$ groups. Then $\sigma^{jR}(s+Ri)=s+R\rho^j(i)$ for $s\in\upto R$ and all $j\in\ZZ$, also over the seam. So $\Phi(x)\circ\sigma^{jR}=\Phi(x\circ\rho^j)$ for a word $x$ of $n$ group letters, and its first $rR$ letters are $\Phi(x\circ\pi)$. Unit words are orthonormal, so $T_A$ acts on them by its matrix. With \mref{unit-code-ring.arc} at the unit of the centre, whose half-braiding is unitary, the arc operator of $T_A$ from the block $jR$ sends $b_{\Phi(w,m)}$, for a spin word $w$ and a word $m$ of $n$ marks, to
+\[
+  \sum_{w'}\ip{\sv{w'\circ\pi}}{A\sv{w\circ\pi}}\,b_{\Phi(w',m)},
+\]
+summed over the spin words $w'$ that agree with $w$ off the arc. These $w'$ correspond to the words $w'\circ\pi$ of length $r$, because $\pi$ is injective. The marks do not change. By \mref{neutral-ring-idle.groups} the comparison map $D$ (\dref{idle-comparison}) sends $\sv w$ to $(nR)^{-1/2}\sum_mb_{\Phi(w,m)}$, summed over the words $m$ with one mark in one group. This set does not depend on $w$. So the arc operator sends $D\sv w$ to $\sum_{w'}\ip{\sv{w'\circ\pi}}{A\sv{w\circ\pi}}D\sv{w'}=DA_j\sv w$.
+
+\begin{remark}
+\textbf{support} and \textbf{lift} are stated for $r<n$. The proof uses only $r\le n$.
+\end{remark}
