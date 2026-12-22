@@ -315,7 +315,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [type-one-rigidity](modules/type-one-rigidity/module.toml) | A net with a type I arc algebra has local rigidity | L94 | arc-generation, normal-representation-isometry | none | open |
 | [ultralocal-net-exists](modules/ultralocal-net-exists/module.toml) | The ultralocal net exists, is Haag dual, strongly additive, irreducible and rotation covariant | L94 | arc-projection-rules, exponential-algebra-rules, exponential-vectors | none | draft |
 | [uniform-inverse-of-code](modules/uniform-inverse-of-code/module.toml) | The common vacuum theorem for nets with a cyclic vector code | L94 | circle-net-consequences, cylinder-generation, finite-spin-tower-exists, lattice-vacuum-limit | none | verified |
-| [uniform-inverse](modules/uniform-inverse/module.toml) | The common vacuum theorem for rational vacuum nets | L94 | circle-net-consequences, cyclic-vector-code-exists, cylinder-generation, heat-separability, uniform-inverse-of-code | none | draft |
+| [uniform-inverse](modules/uniform-inverse/module.toml) | The common vacuum theorem for rational vacuum nets | L94 | circle-net-consequences, cyclic-vector-code-exists, cylinder-generation, heat-separability, rigidity-from-charge-cancellation, uniform-inverse-of-code | none | draft |
 | [wedge-pairs](modules/wedge-pairs/module.toml) | Adjacent pairs move through a wedge without a sign | W42 | none | mathlib-exterior-square-zero | verified |
 
 ```mermaid
@@ -1234,5 +1234,6 @@ graph BT
   cyclic-vector-code-exists --> uniform-inverse
   cylinder-generation --> uniform-inverse
   heat-separability --> uniform-inverse
+  rigidity-from-charge-cancellation --> uniform-inverse
   uniform-inverse-of-code --> uniform-inverse
 ```
