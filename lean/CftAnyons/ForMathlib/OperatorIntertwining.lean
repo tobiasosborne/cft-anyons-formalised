@@ -74,3 +74,9 @@ theorem adjoint_comp_self_of_mem_unitary (π : A →⋆ₐ[ℂ] (H →L[ℂ] H))
   rw [← map_star, ← map_mul, (Unitary.mem_iff.1 hu).1, map_one]
 
 end StarAlgHom
+
+/-- Every unitary is the image of a unitary under a star isomorphism. -/
+theorem StarAlgEquiv.exists_unitary_apply_eq {R A B : Type*} [CommSemiring R] [Semiring A]
+    [StarRing A] [Algebra R A] [Semiring B] [StarRing B] [Algebra R B] (e : A ≃⋆ₐ[R] B) {b : B}
+    (hb : b ∈ unitary B) : ∃ a : unitary A, e a = b :=
+  ⟨⟨e.symm b, Unitary.map_mem e.symm hb⟩, e.apply_symm_apply b⟩
