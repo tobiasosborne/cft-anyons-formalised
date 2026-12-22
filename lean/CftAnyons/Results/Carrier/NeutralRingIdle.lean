@@ -9,7 +9,7 @@ public import CftAnyons.Defs.BlockPower
 public import CftAnyons.Defs.RingClock
 public import CftAnyons.Defs.UnitaryFusion.UnitBlock
 public import CftAnyons.Defs.UnitaryFusion.UnitTrace
-public import CftAnyons.ForMathlib.FinRotate
+public import CftAnyons.ForMathlib.FinRotatePow
 public import CftAnyons.Results.Carrier.NeutralRingSchedule
 public import CftAnyons.Results.Carrier.UnitCodeRing
 
@@ -71,31 +71,6 @@ private theorem idleWord_eq_iff {x y : Fin n → Fin d} {j k : Fin (n * R)} :
   · have := (idleLetter_inj (congrFun h (finProdFinEquiv (g, ⟨0, hR⟩)))).2
     simpa [sparseWord_finProdFinEquiv] using this
   · exact ((idleLetter_inj (congrFun h j)).1.1 rfl)
-
-private theorem val_finRotate_pow {N : ℕ} (a : ℕ) (j : Fin N) :
-    ((finRotate N ^ a : Equiv.Perm (Fin N)) j : ℕ) = (j.val + a) % N := by
-  induction a with
-  | zero => simp [Nat.mod_eq_of_lt j.isLt]
-  | succ a ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, val_finRotate, ih, Nat.mod_add_mod]
-    rfl
-
-include hR in
-/-- The shift by `R` sites moves every bin to the next one and keeps the offset. -/
-private theorem finRotate_pow_finProdFinEquiv (g : Fin n) (r : Fin R) :
-    (finRotate (n * R) ^ R) (finProdFinEquiv (g, r)) = finProdFinEquiv (finRotate n g, r) := by
-  apply Fin.ext
-  rw [val_finRotate_pow]
-  simp only [finProdFinEquiv_apply_val, val_finRotate]
-  rw [show (r : ℕ) + R * g + R = r + R * (g + 1) by ring, Nat.mul_comm n R, Nat.mod_mul,
-    Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt r.isLt, Nat.add_mul_div_left _ _ hR,
-    Nat.div_eq_of_lt r.isLt, Nat.zero_add]
-
-private theorem finEquiv_finRotate [NeZero n] (g : Fin n) :
-    ZMod.finEquiv n (finRotate n g) = ZMod.finEquiv n g + 1 := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
-  rw [finRotate_apply]
-  rfl
 
 /-- The shift of an idle word by `R` sites shifts the spin word by one bin and the mark by `R`
 sites. -/
