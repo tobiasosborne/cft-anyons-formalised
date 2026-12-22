@@ -12,11 +12,11 @@ public import CftAnyons.Results.Carrier.InducedHalfBraiding
 # The handle slide for the average over the simple objects
 
 Part of the module `centre-averaging`. Let `z` and `q` be objects of the centre and `f` a morphism
-between the underlying objects. Create a simple object `T i` with its dual, carry `f` round `T i` and
-close the pair. The sum over `i` with the dimensions as weights passes every object `W` unchanged,
-so it is a morphism of the centre. The proof decomposes `W ⊗ T i` into simple objects `T j` and
-turns the inclusions into morphisms between `T' j ⊗ W` and `T' i`. With the weights these rotated
-morphisms are again complete.
+between the underlying objects. Create a simple object `T i` with its dual, carry `f` round `T i`
+and close the pair. The sum over `i` with the dimensions as weights passes every object `W`
+unchanged, so it is a morphism of the centre. The proof decomposes `W ⊗ T i` into simple objects
+`T j` and turns the inclusions into morphisms between `T' j ⊗ W` and `T' i`. With the weights these
+rotated morphisms are again complete.
 
 ## Main results
 
@@ -36,7 +36,8 @@ open MonoidalCategory ExactPairing
 open scoped DaggerCategory
 
 /-- Every morphism `A' ⊗ W ⟶ B'` is a rotation. -/
-theorem rotate_surjective {C : Type u} [Category.{v} C] [MonoidalCategory C] {A B W : C} (A' B' : C) [ExactPairing A A'] [ExactPairing B B'] :
+theorem rotate_surjective {C : Type u} [Category.{v} C] [MonoidalCategory C] {A B W : C}
+    (A' B' : C) [ExactPairing A A'] [ExactPairing B B'] :
     Function.Surjective (rotate A' B' : (W ⊗ B ⟶ A) → _) := by
   intro w
   refine ⟨𝟙 _ ⊗≫ η_ A A' ▷ (W ⊗ B) ⊗≫ A ◁ (w ▷ B ≫ ε_ B B') ⊗≫ 𝟙 _,
