@@ -1,0 +1,146 @@
+id = "group-gate-lift"
+title = "Lifts of the gates of a refinement circuit to the ring"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.GroupGateLift"
+prover = ""
+reviewer = ""
+notes = '''L41 §3: the remaining gates of L40 act on the child group codes with the identity on the marks and are extended by the identity off the code, windows through the seam included. The lift is the identity on every mark configuration, so the intertwining holds for every χ. Gates of size 0 and gates longer than the ring occur in bin-circuit and are treated; the run of a longer gate is the whole ring from its start. The clause on layers is the hypothesis of angular-collars.support.'''
+
+[[input]]
+kind = "module"
+name = "run"
+ref = "block-gate.run"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ι : Type*} [Fintype ι]
+    {s a b m M : ℕ} [NeZero M] (h : a + b = m) (hM : m * s = M) (h' : a * s + b * s = M) (j : ℤ)
+    (v : ι → (𝟙_ C ⟶ tensorPow Y s))
+    (T : tensorPow (tensorPow Y s) a ⟶ tensorPow (tensorPow Y s) a)
+    (τ : (Fin a → ι) → (Fin a → ι) → ℂ)
+    (hτ : ∀ u, unitWord v a u ≫ T = ∑ u', τ u u' • unitWord v a u') :
+    ∃ W ∈ arcSubalgebra Y Y' h' ((j * s : ℤ) : ZMod M),
+      (T ≫ T† = 𝟙 _ → T† ≫ T = 𝟙 _ → W ∈ unitary (naturalFamilyAlgebra C Y M)) ∧
+      ∀ (u : Fin a → ι) (r : Fin b → ι),
+        neutralProjection Y M W ((unitWord v m (Fin.append u r ∘ Fin.cast h.symm ∘
+            ⇑(finRotate m ^ (-j))) ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) =
+          (∑ u', τ u u' • ((unitWord v m (Fin.append u' r ∘ Fin.cast h.symm ∘
+            ⇑(finRotate m ^ (-j))) ≫ (blockPowerIso Y s m).hom) ≫ eqToHom (by rw [hM])) :
+              𝟙_ C ⟶ tensorPow Y M)'''
+
+[[input]]
+kind = "module"
+name = "apply"
+ref = "group-code.apply"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {t n d : ℕ} [NeZero n] {Λ : Type*} [Fintype Λ]
+    (g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)) (χ : (ZMod n → Λ) → ℂ) (w : ZMod n → Fin d) :
+    groupCode g χ (spinWordBasis n d w) = (∑ l : ZMod n → Λ, χ l • (unitWord g n (fun i ↦
+      (w (ZMod.finEquiv n i), l (ZMod.finEquiv n i))) ≫ (blockPowerIso Y t n).hom) :
+        𝟙_ C ⟶ tensorPow Y (n * t))'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "module"
+name = "extend"
+ref = "unit-isotypic-unitary.extend"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {k : ℕ}
+    (v w : Fin k → (𝟙_ C ⟶ X)) (hv : IsUnitCopies v) (hw : IsUnitCopies w) :
+    ∃ U : X ≅ X, U.IsUnitary ∧ (∀ b, v b ≫ U.hom = w b) ∧
+      ∀ (s : C), Simple s → ¬ Nonempty (s ≅ 𝟙_ C) → ∀ g : s ⟶ X, g ≫ U.hom = g'''
+
+[[input]]
+kind = "definition"
+ref = "group-code-map"
+
+[[input]]
+kind = "definition"
+ref = "arc-unitary-layers"
+
+[[input]]
+kind = "definition"
+ref = "bin-gate"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[input]]
+kind = "definition"
+ref = "bin-support"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[output]]
+name = "gate"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m s d : ℕ} [NeZero m] [NeZero (m * s)]
+    {Λ : Type*} [Fintype Λ] {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y s)} (hg : IsUnitCopies g)
+    {width : ℕ} (G : BinGate (spinWordBasis m d) width) :
+    ∃ W : naturalFamilyAlgebra C Y (m * s), W ∈ unitary (naturalFamilyAlgebra C Y (m * s)) ∧
+      (∃ h : s * min G.size m + (m * s - s * min G.size m) = m * s,
+        W ∈ arcSubalgebra Y Y' h ((s * G.start.val : ℕ) : ZMod (m * s))) ∧
+      ∀ χ : (ZMod m → Λ) → ℂ,
+        neutralProjection Y (m * s) W ∘L groupCode g χ = groupCode g χ ∘L G.op'''
+statement = '''Let $g$ be orthonormal copies of the unit in $Y^{\otimes s}$, indexed by a spin letter and a register, and let $G$ be a gate (\dref{bin-gate}) on a ring of $m$ groups. There is a unitary natural family $W$ in the arc subalgebra of the $s\min(r,m)$ sites from the start of the gate, $r$ its size, with $\nproj{ms}(W)\GCode{g}{\chi}=\GCode{g}{\chi}G$ for every $\chi$.'''
+lean = "CategoryTheory.Center.exists_gateLift"
+
+[[output]]
+name = "layers"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m s d : ℕ} [NeZero m] [NeZero (m * s)]
+    {Λ : Type*} [Fintype Λ] {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y s)} (hg : IsUnitCopies g)
+    {depth width : ℕ} (Ls : List (List (BinGate (spinWordBasis m d) width)))
+    (hdepth : Ls.length ≤ depth)
+    (hdisj : ∀ L ∈ Ls, L.Pairwise fun G G' ↦
+      Disjoint (cyclicArc m G.size G.start) (cyclicArc m G'.size G'.start)) :
+    ∃ layers : List (List (ZMod m × ℕ × naturalFamilyAlgebra C Y (m * s))),
+      ArcUnitaryLayers Y Y' m s depth width layers ∧
+      ∀ χ : (ZMod m → Λ) → ℂ,
+        neutralProjection Y (m * s)
+            (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod ∘L groupCode g χ =
+          groupCode g χ ∘L (Ls.map fun L ↦ (L.map BinGate.op).prod).reverse.prod'''
+statement = '''Let $L_1,\dots,L_e$, $e\le\mathrm{depth}$, be layers of gates with pairwise disjoint runs. There are layers of unitary natural families as in \dref{arc-unitary-layers}, with the same depth and width, whose product $W$, earlier layers to the right, satisfies $\nproj{ms}(W)\GCode{g}{\chi}=\GCode{g}{\chi}L_e\cdots L_1$ for every $\chi$.'''
+lean = "CategoryTheory.Center.exists_layerLift"

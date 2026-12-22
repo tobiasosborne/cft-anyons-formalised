@@ -1,0 +1,111 @@
+id = "pair-unitary"
+title = "The unitary of a child pair"
+kind = "lemma"
+strand = "fusion"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.PairUnitary"
+prover = ""
+reviewer = ""
+notes = '''L41 §3: "Extend their identification to a unitary morphism of the whole child pair by matching complements." The two unit subobjects have the same finite index set, so the extension exists by unit-isotypic-unitary. The spin matrix P and the register matrix μ are arbitrary matrices with orthonormal columns.'''
+
+[[input]]
+kind = "module"
+name = "insertion"
+ref = "insertion-isometry.insertion"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) (hi : i ≫ i† = 𝟙 _) (u : List Bool) {M N : ℕ}
+    (hM : u.length = M) (hN : u.count true = N) :
+    detailInsertion Y i u hM hN ≫ (detailInsertion Y i u hM hN)† = 𝟙 _'''
+
+[[input]]
+kind = "module"
+name = "letters"
+ref = "group-words.letters"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {X : C} {ι : Type*} (b : ι → (𝟙_ C ⟶ X)) (M : ℕ) (w : Fin M → ι) :
+    unitWord id M (fun i ↦ b (w i)) = unitWord b M w'''
+
+[[input]]
+kind = "module"
+name = "append"
+ref = "group-words.append"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C]
+    {Y : C} {t k n K : ℕ} (e : k + n = K) (e' : k * t + n * t = K * t)
+    (u : Fin k → (𝟙_ C ⟶ tensorPow Y t)) (r : Fin n → (𝟙_ C ⟶ tensorPow Y t)) :
+    (λ_ (𝟙_ C)).inv ≫ ((unitWord id k u ≫ (blockPowerIso Y t k).hom) ⊗ₘ
+        (unitWord id n r ≫ (blockPowerIso Y t n).hom)) ≫ (tensorPowIso Y e').hom =
+      unitWord id K (Fin.append u r ∘ Fin.cast e.symm) ≫ (blockPowerIso Y t K).hom'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "module"
+name = "reassociate"
+ref = "neutral-ring-schedule.reassociate"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] [DaggerMonoidal C] (Y : C) (m N : ℕ) :
+    (blockPowerIso Y m N).IsUnitary'''
+
+[[input]]
+kind = "module"
+name = "extend"
+ref = "unit-isotypic-unitary.extend"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {k : ℕ}
+    (v w : Fin k → (𝟙_ C ⟶ X)) (hv : IsUnitCopies v) (hw : IsUnitCopies w) :
+    ∃ U : X ≅ X, U.IsUnitary ∧ (∀ b, v b ≫ U.hom = w b) ∧
+      ∀ (s : C), Simple s → ¬ Nonempty (s ≅ 𝟙_ C) → ∀ g : s ⟶ X, g ≫ U.hom = g'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {i : 𝟙_ C ⟶ Y} (hi : i ≫ i† = 𝟙 _) {t s d d' : ℕ}
+    {Λ Λ' : Type*} [Fintype Λ] [Fintype Λ'] [DecidableEq Λ]
+    {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Λ' → (𝟙_ C ⟶ tensorPow Y s)} (hg' : IsUnitCopies g')
+    (P : Fin d → Fin d' × Fin d' → ℂ)
+    (hP : ∀ a a', ∑ x, starRingEnd ℂ (P a x) * P a' x = if a = a' then 1 else 0)
+    (μ : Λ → Λ' × Λ' → ℂ)
+    (hμ : ∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0)
+    (u : List Bool) (hu : u.length = 2 * s) (ht : u.count true = t) :
+    ∃ U : tensorPow Y (2 * s) ⟶ tensorPow Y (2 * s), U ≫ U† = 𝟙 _ ∧ U† ≫ U = 𝟙 _ ∧
+      ∀ a r, g (a, r) ≫ detailInsertion Y i u hu ht ≫ U =
+        ∑ x : Fin d' × Fin d', ∑ y : Λ' × Λ', (P a x * μ r y) •
+          (unitWord g' 2 ![(x.1, y.1), (x.2, y.2)] ≫ (blockPowerIso Y s 2).hom)'''
+statement = '''Let $i\colon\funit\to Y$ satisfy $\adj ii=\one$, let $g_{(x,\lambda)}$ in $Y^{\otimes t}$ and $g'_{(y,\kappa)}$ in $Y^{\otimes s}$ be orthonormal copies of the unit, let $P$ and $\mu$ be matrices with orthonormal columns from letters to pairs of letters and from registers to pairs of registers, and let $u$ be a slot word with $2s$ letters, $t$ of them coarse. There is a unitary $U\in\End{Y^{\otimes2s}}$ with $U\dins{u}g_{(x,\lambda)}=\sum P_{(y,y'),x}\,\mu_{(\kappa,\kappa'),\lambda}\,g'_{(y,\kappa)}g'_{(y',\kappa')}$ for all $x,\lambda$, where the words are regrouped to $2s$ sites.'''
+lean = "CategoryTheory.Center.exists_pairUnitary"

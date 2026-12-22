@@ -1,0 +1,380 @@
+id = "refinement-step"
+title = "One step of the lattice tower"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["L41"]
+source_files = ["research/net-vector-lattice.md", "research/periodic-bank.md"]
+source_commit = "a19ec78"
+lean_module = "CftAnyons.Results.Fusion.RefinementStep"
+prover = ""
+reviewer = ""
+notes = '''L41 §3, equation (3), with the collar of §4. V = G_1 v and α = Ad G ∘ ι; the first identity holds on the whole old neutral ring for every element of the algebra, the second is on the group code with the uniform mark. G and V do not depend on ι. Differences from the source: t ≤ 2s instead of t < 2s, R | 2R' instead of R | R', depth and width as parameters, families over all punctures with a standard solution. Design and example: proposal.md; review audits/2026-12-22-refinement-step.md; ruled by the advisor 2026-12-22. The comparison C_k of the clock tranche is the group code with the uniform mark after regrouping blocks to sites; lattice-vector-tower proves it. The example scratch/bank/RefinementExample.lean goes into the Lean file.'''
+
+[[input]]
+kind = "module"
+name = "insertion"
+ref = "insertion-isometry.insertion"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (i : 𝟙_ C ⟶ Y) (hi : i ≫ i† = 𝟙 _) (u : List Bool) {M N : ℕ}
+    (hM : u.length = M) (hN : u.count true = N) :
+    detailInsertion Y i u hM hN ≫ (detailInsertion Y i u hM hN)† = 𝟙 _'''
+
+[[input]]
+kind = "module"
+name = "postcomposition"
+ref = "insertion-isometry.postcomposition"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (a' : C) [ExactPairing z.1 a'] {Y : C} {N M : ℕ}
+    {F : tensorPow Y N ⟶ tensorPow Y M} (hF : F ≫ F† = 𝟙 _) :
+    (ringPostcomp z a' F).adjoint ∘L ringPostcomp z a' F = 1'''
+
+[[input]]
+kind = "module"
+name = "projection"
+ref = "stage-algebra.projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stageProjection Y M a = neutralProjection Y M (stageEquiv Y M a)'''
+
+[[input]]
+kind = "module"
+name = "mem"
+ref = "stage-algebra.mem"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} [NeZero M]
+    {h : m + n = M} {j : ZMod M} {a : StageAlgebra C Y M} :
+    a ∈ stageArc Y Y' h j ↔ stageEquiv Y M a ∈ arcSubalgebra Y Y' h j'''
+
+[[input]]
+kind = "module"
+name = "hom"
+ref = "stage-algebra.hom"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {N M : ℕ} (α : naturalFamilyAlgebra C Y N →⋆ₐ[ℂ] naturalFamilyAlgebra C Y M) :
+    ∃ β : StageAlgebra C Y N →⋆ₐ[ℂ] StageAlgebra C Y M,
+      (∀ a, stageEquiv Y M (β a) = α (stageEquiv Y N a)) ∧
+      (Function.Injective α → Function.Injective β)'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "mark-wave.split"
+type = '''{n m R R' : ℕ} [NeZero n] [NeZero m]
+    (hm : m = 2 * n) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R') :
+    ∃ μ : Option (Fin R) → Option (Fin R') × Option (Fin R') → ℂ,
+      (∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0) ∧
+      ∀ l' : ZMod m → Option (Fin R'), ∑ l : ZMod n → Option (Fin R), markWave n R l *
+        ∏ p, μ (l p) (l' (2 * (p.val : ZMod m)), l' (2 * (p.val : ZMod m) + 1)) = markWave m R' l''''
+
+[[input]]
+kind = "module"
+name = "layers"
+ref = "group-gate-lift.layers"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m s d : ℕ} [NeZero m] [NeZero (m * s)]
+    {Λ : Type*} [Fintype Λ] {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y s)} (hg : IsUnitCopies g)
+    {depth width : ℕ} (Ls : List (List (BinGate (spinWordBasis m d) width)))
+    (hdepth : Ls.length ≤ depth)
+    (hdisj : ∀ L ∈ Ls, L.Pairwise fun G G' ↦
+      Disjoint (cyclicArc m G.size G.start) (cyclicArc m G'.size G'.start)) :
+    ∃ layers : List (List (ZMod m × ℕ × naturalFamilyAlgebra C Y (m * s))),
+      ArcUnitaryLayers Y Y' m s depth width layers ∧
+      ∀ χ : (ZMod m → Λ) → ℂ,
+        neutralProjection Y (m * s)
+            (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod ∘L groupCode g χ =
+          groupCode g χ ∘L (Ls.map fun L ↦ (L.map BinGate.op).prod).reverse.prod'''
+
+[[input]]
+kind = "module"
+name = "pairs"
+ref = "group-pair-step.exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {i : 𝟙_ C ⟶ Y} (hi : i ≫ i† = 𝟙 _)
+    {n m t s d d' depth width : ℕ} [NeZero n] [NeZero m] [NeZero (m * s)]
+    (hm : m = 2 * n) (hts : t ≤ 2 * s)
+    {Λ Λ' : Type*} [Fintype Λ] [Fintype Λ'] [DecidableEq Λ]
+    {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Λ' → (𝟙_ C ⟶ tensorPow Y s)} (hg' : IsUnitCopies g')
+    (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width)
+    (μ : Λ → Λ' × Λ' → ℂ)
+    (hμ : ∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0)
+    (χ : (ZMod n → Λ) → ℂ) (χ' : (ZMod m → Λ') → ℂ)
+    (hχ : ∀ l', ∑ l, χ l * ∏ p, μ (l p)
+      (l' (2 * (p.val : ZMod m)), l' (2 * (p.val : ZMod m) + 1)) = χ' l')
+    (w : List Bool)
+    (hw : w = (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
+    (hM : w.length = m * s) (hN : w.count true = n * t) :
+    ∃ (hpairs : 2 * s + (m * s - 2 * s) = m * s)
+      (pairs : List (ℕ × naturalFamilyAlgebra C Y (m * s))),
+      (∀ p ∈ pairs, p.2 ∈ unitary (naturalFamilyAlgebra C Y (m * s)) ∧
+        p.2 ∈ arcSubalgebra Y Y' hpairs ((2 * s * p.1 : ℕ) : ZMod (m * s))) ∧
+      neutralProjection Y (m * s) (pairs.map (fun p ↦ p.2)).prod ∘L
+          ringPostcomp _ _ (detailInsertion Y i w hM hN) ∘L groupCode g χ =
+        groupCode g' χ' ∘L L.pairOp'''
+
+[[input]]
+kind = "module"
+name = "exists_unique"
+ref = "bank-embedding.exists_unique"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∃! ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+    ∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)'''
+
+[[input]]
+kind = "module"
+name = "injective"
+ref = "bank-embedding.injective"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K), 1 ≤ N →
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+    (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+    Function.Injective ι'''
+
+[[input]]
+kind = "module"
+name = "vacancy"
+ref = "bank-locality.vacancy"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1],
+  IsCentralPairing D D' → ∀ (w : List Bool) {M N K : ℕ} (hM : w.length = M) (hN : w.count true = N)
+  (hK : w.count false = K) (i : 𝟙_ (Center C) ⟶ D.obj),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  ∀ ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 M,
+  (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+    (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+    (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+    bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+      block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+        (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+  ∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C) (g : p.obj.obj.1 ⟶ tensorPow D.obj.1 N),
+    block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p (g ≫ detailInsertion D.obj.1 i.f w hM hN) =
+      ((block (T : PunctureSum C D.obj.1 N →L[ℂ] _) p p g : p.obj.obj.1 ⟶ tensorPow D.obj.1 N) ≫
+        detailInsertion D.obj.1 i.f w hM hN : RingSpace p.obj.obj p.dual D.obj.1 M)'''
+
+[[input]]
+kind = "module"
+name = "support"
+ref = "angular-collars.support"
+type = '''∀ (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1]
+    [IsStandard D.obj.1 D'.obj.1], IsCentralPairing D D' →
+  ∀ (n m t s N M K : ℕ) [NeZero m] [NeZero N] [NeZero M],
+    0 < t → t ≤ 2 * s → m = 2 * n → N = n * t → M = m * s →
+  ∀ (w : List Bool),
+    w = (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten →
+  ∀ (hM : w.length = M) (hN : w.count true = N) (hK : w.count false = K),
+  letI := tensorPowPairing D D' K
+  letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+  let B := naturalFamilyAlgebra C D.obj.1 M
+  ∀ (ι : naturalFamilyAlgebra C D.obj.1 N →⋆ₐ[ℂ] B),
+    (∀ (T : naturalFamilyAlgebra C D.obj.1 N) (p : Puncture C)
+      (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+      (f : RingSpace p.obj.obj p.dual D.obj.1 M),
+      bankTransportAt D D' w hM hN hK 0 p.obj.obj (block (ι T : PunctureSum C D.obj.1 M →L[ℂ] _) p p f) =
+        block (T : PunctureSum C D.obj.1 N →L[ℂ] _) (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+          (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp) (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+  ∀ (depth width k : ℕ) (j : ℤ), 0 < k →
+    let d := depth * (width - 1)
+    let L := s * (2 * k + 2 * d)
+    ∀ (hL : L < M) (hold : t * k + (N - t * k) = N) (hpairs : 2 * s + (M - 2 * s) = M)
+      (pairs : List (ℕ × B)) (layers : List (List (ZMod m × ℕ × B))),
+      (∀ p ∈ pairs, p.2 ∈ unitary B ∧
+        p.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 hpairs ((2 * s * p.1 : ℕ) : ZMod M)) →
+      layers.length ≤ depth →
+      (∀ E ∈ layers, E.Pairwise (fun g g' ↦
+        Disjoint (cyclicArc m g.2.1 g.1) (cyclicArc m g'.2.1 g'.1))) →
+      (∀ E ∈ layers, ∀ g ∈ E, g.2.1 ≤ width ∧ g.2.2 ∈ unitary B ∧
+        ∃ h : s * g.2.1 + (M - s * g.2.1) = M,
+          g.2.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 h ((s * g.1.val : ℕ) : ZMod M)) →
+      let G := (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod *
+        (pairs.map (fun p ↦ p.2)).prod
+      ∀ A ∈ arcSubalgebra D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod N),
+        G * ι A * star G ∈ arcSubalgebra D.obj.1 D'.obj.1
+          (Nat.add_sub_of_le hL.le) (((s : ℤ) * (2 * j - (d : ℤ)) : ℤ) : ZMod M)'''
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "ring-postcomposition"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "group-code-map"
+
+[[input]]
+kind = "definition"
+ref = "group-mark-wave"
+
+[[input]]
+kind = "definition"
+ref = "arc-unitary-layers"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit"
+
+[[input]]
+kind = "definition"
+ref = "bin-circuit-operator"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "central-vacancy"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "detail-insertion"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-arc"
+
+[[input]]
+kind = "definition"
+ref = "bank-transport-cut"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "circuit"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1]
+    [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {n m t s R R' d d' depth width K : ℕ} [NeZero n] [NeZero m] [NeZero (n * t)] [NeZero (m * s)]
+    (hm : m = 2 * n) (hts : t ≤ 2 * s) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R')
+    {g : Fin d × Option (Fin R) → (𝟙_ C ⟶ tensorPow D.obj.1 t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Option (Fin R') → (𝟙_ C ⟶ tensorPow D.obj.1 s)} (hg' : IsUnitCopies g')
+    (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width)
+    (w : List Bool)
+    (hw : w = (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
+    (hM : w.length = m * s) (hN : w.count true = n * t) (hK : w.count false = K) :
+    letI := tensorPowPairing D D' K
+    letI := daggerSwap (tensorPow D K).obj.1 (dualPow D' K).obj.1
+    ∃ (hpairs : 2 * s + (m * s - 2 * s) = m * s)
+      (pairs : List (ℕ × naturalFamilyAlgebra C D.obj.1 (m * s)))
+      (layers : List (List (ZMod m × ℕ × naturalFamilyAlgebra C D.obj.1 (m * s))))
+      (G : naturalFamilyAlgebra C D.obj.1 (m * s))
+      (V : NeutralRing C D.obj.1 (n * t) →ₗᵢ[ℂ] NeutralRing C D.obj.1 (m * s)),
+      (∀ p ∈ pairs, p.2 ∈ unitary (naturalFamilyAlgebra C D.obj.1 (m * s)) ∧
+        p.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 hpairs ((2 * s * p.1 : ℕ) : ZMod (m * s))) ∧
+      ArcUnitaryLayers D.obj.1 D'.obj.1 m s depth width layers ∧
+      G = (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod *
+        (pairs.map (fun p ↦ p.2)).prod ∧
+      G ∈ unitary (naturalFamilyAlgebra C D.obj.1 (m * s)) ∧
+      V.toContinuousLinearMap = neutralProjection D.obj.1 (m * s) G ∘L
+        ringPostcomp _ _ (detailInsertion D.obj.1 i.f w hM hN) ∧
+      V.toContinuousLinearMap ∘L groupCode g (markWave n R) = groupCode g' (markWave m R') ∘L L.op ∧
+      ∀ ι : naturalFamilyAlgebra C D.obj.1 (n * t) →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 (m * s),
+        (∀ (T : naturalFamilyAlgebra C D.obj.1 (n * t)) (p : Puncture C)
+          (hp : IsStandard (p.obj.obj.1 ⊗ (dualPow D' K).obj.1) ((tensorPow D K).obj.1 ⊗ p.dual))
+          (f : RingSpace p.obj.obj p.dual D.obj.1 (m * s)),
+          bankTransportAt D D' w hM hN hK 0 p.obj.obj
+              (block (ι T : PunctureSum C D.obj.1 (m * s) →L[ℂ] _) p p f) =
+            block (T : PunctureSum C D.obj.1 (n * t) →L[ℂ] _)
+              (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+              (p.tensor (dualPow D' K) (tensorPow D K).obj.1 hp)
+              (bankTransportAt D D' w hM hN hK 0 p.obj.obj f)) →
+        ∃ α : naturalFamilyAlgebra C D.obj.1 (n * t) →⋆ₐ[ℂ] naturalFamilyAlgebra C D.obj.1 (m * s),
+          (∀ T, α T = G * ι T * star G) ∧ Function.Injective α ∧
+          ∀ T, neutralProjection D.obj.1 (m * s) (α T) ∘L V.toContinuousLinearMap =
+            V.toContinuousLinearMap ∘L neutralProjection D.obj.1 (n * t) T'''
+statement = '''Let $D=(Y,e)$ have a central solution \dref{central-solution} and a central vacancy $i$ \dref{central-vacancy}, let $m=2n$, $t\le2s$, $R,R'>0$, $R\mid2R'$, let $g$ and $g'$ be orthonormal copies of the unit in $Y^{\otimes t}$ and $Y^{\otimes s}$, indexed by a spin letter and a mark in $\{\varnothing,0,\dots,R-1\}$, respectively $\{\varnothing,0,\dots,R'-1\}$, and let $L$ be a refinement circuit. There are unitary natural families on child pairs and layers as in \dref{arc-unitary-layers} with product $G$, unitary, such that $V=\nproj{ms}(G)\dins{w}$, $w$ the slot word that retains the first $t$ sites of each pair, is an isometry of the neutral ring spaces with $V\GCode{g}{\MWave{n}{R}}=\GCode{g'}{\MWave{m}{R'}}L$, and for the bank embedding $\iota$ of $w$ the map $\alpha=G\iota(\cdot)\adj G$ is an injective star homomorphism $\NatFam{nt}\to\NatFam{ms}$ with $\nproj{ms}(\alpha(T))V=V\nproj{nt}(T)$ for every $T$.'''
+lean = "CategoryTheory.Center.refinementStep"
+
+[[output]]
+name = "step"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (D D' : (Center.isUnitary C).FullSubcategory) [ExactPairing D.obj.1 D'.obj.1]
+    [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) (hi : IsCentralVacancy i)
+    {n m t s R R' d d' depth width : ℕ} [NeZero n] [NeZero m] [NeZero (n * t)] [NeZero (m * s)]
+    (hm : m = 2 * n) (hts : t ≤ 2 * s) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R')
+    {g : Fin d × Option (Fin R) → (𝟙_ C ⟶ tensorPow D.obj.1 t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Option (Fin R') → (𝟙_ C ⟶ tensorPow D.obj.1 s)} (hg' : IsUnitCopies g')
+    (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width) :
+    ∃ (V : NeutralRing C D.obj.1 (n * t) →ₗᵢ[ℂ] NeutralRing C D.obj.1 (m * s))
+      (α : StageAlgebra C D.obj.1 (n * t) →⋆ₐ[ℂ] StageAlgebra C D.obj.1 (m * s)),
+      Function.Injective α ∧
+      (∀ a, stageProjection D.obj.1 (m * s) (α a) ∘L V.toContinuousLinearMap =
+        V.toContinuousLinearMap ∘L stageProjection D.obj.1 (n * t) a) ∧
+      V.toContinuousLinearMap ∘L groupCode g (markWave n R) = groupCode g' (markWave m R') ∘L L.op ∧
+      ∀ (k : ℕ) (j : ℤ), 0 < k →
+        ∀ (hL : s * (2 * k + 2 * (depth * (width - 1))) < m * s)
+          (hold : t * k + (n * t - t * k) = n * t),
+        ∀ a ∈ stageArc D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod (n * t)),
+          α a ∈ stageArc D.obj.1 D'.obj.1 (Nat.add_sub_of_le hL.le)
+            (((s : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) : ZMod (m * s))'''
+statement = '''Under the same hypotheses there are an isometry $V$ of the neutral ring spaces of $nt$ and $ms$ sites and an injective star homomorphism $\alpha\colon\StAlg{nt}\to\StAlg{ms}$ of the stage algebras such that the stage projections satisfy $\alpha(a)V=Va$ for every $a$, $V\GCode{g}{\MWave{n}{R}}=\GCode{g'}{\MWave{m}{R'}}L$, and $\alpha$ maps the arc subalgebra of the $k>0$ parents from $j\in\ZZ$ into that of the $2k+2d$ children from $2j-d$, $d=\mathrm{depth}\,(\mathrm{width}-1)$, whenever $s(2k+2d)<ms$.'''
+lean = "CategoryTheory.Center.stageStep"
