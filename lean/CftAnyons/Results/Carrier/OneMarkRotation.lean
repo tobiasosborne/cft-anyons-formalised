@@ -102,6 +102,26 @@ theorem markWord_append_mark {C : Type u} [Category.{v} C] [MonoidalCategory C] 
       rw [ej, markWord_succ, markWord_succ, Fin.cons_zero, Fin.tail_cons, ← ih h' j (Fin.tail u)]
       monoidal
 
+/-- A morphism before the charged letter is a morphism before the word.
+Auxiliary to `module: one-mark-rotation.seam`. -/
+theorem markWord_precomp {C : Type u} [Category.{v} C] [MonoidalCategory C] {a b X : C}
+    {ι : Type*} (f : a ⟶ b) (c : b ⟶ X) (v : ι → (𝟙_ C ⟶ X)) {M : ℕ} (j : Fin M)
+    (w : Fin M → ι) : markWord (f ≫ c) v M j w = f ≫ markWord c v M j w := by
+  have right {Z : C} (u : 𝟙_ C ⟶ Z) :
+      (ρ_ a).inv ≫ (f ≫ c ⊗ₘ u) = f ≫ (ρ_ b).inv ≫ (c ⊗ₘ u) := by
+    rw [rightUnitor_inv_naturality_assoc, whiskerRight_comp_tensorHom]
+  have left {Z : C} (u : 𝟙_ C ⟶ X) (h : b ⟶ Z) :
+      (λ_ a).inv ≫ (u ⊗ₘ f ≫ h) = f ≫ (λ_ b).inv ≫ (u ⊗ₘ h) := by
+    rw [leftUnitor_inv_naturality_assoc, whiskerLeft_comp_tensorHom]
+  induction M with
+  | zero => exact j.elim0
+  | succ M ih =>
+    cases j using Fin.cases with
+    | zero => exact right _
+    | succ j =>
+      rw [markWord_succ, markWord_succ, ih]
+      exact left _ _
+
 end Append
 
 namespace Center
@@ -111,7 +131,9 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 
 section Inner
 
-private theorem unitWord_comp_dagger {X : C} {ι : Type*} [DecidableEq ι]
+/-- The words of orthonormal copies of the unit are orthonormal.
+Auxiliary to `module: one-mark-rotation.inner`. -/
+theorem unitWord_comp_unitWord_dagger {X : C} {ι : Type*} [DecidableEq ι]
     {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ) (w w' : Fin M → ι) :
     unitWord v M w ≫ (unitWord v M w')† = if w = w' then 𝟙 _ else 0 := by
   induction M with
@@ -158,7 +180,7 @@ theorem markWord_comp_dagger {C : Type u} [Category.{v} C] [Preadditive C] [Line
           ((ρ_ b₁).inv ≫ (c₁ ⊗ₘ unitWord v M (Fin.tail w₁)))† = _
         simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_rightUnitor_inv,
           DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc,
-          unitWord_comp_dagger hv, hw, true_and]
+          unitWord_comp_unitWord_dagger hv, hw, true_and]
         split_ifs <;> simp
       | succ j₁ =>
         change ((ρ_ b).inv ≫ (c ⊗ₘ unitWord v M (Fin.tail w))) ≫
@@ -184,6 +206,23 @@ theorem markWord_comp_dagger {C : Type u} [Category.{v} C] [Preadditive C] [Line
           simp only [true_and]
           split_ifs <;> simp
         · simp [hv.2 _ _ h, h]
+
+/-- A word with one charged letter is orthogonal to the unit words if its charged letter is
+orthogonal to the unit letters. Auxiliary to `module: one-mark-rotation.inner`. -/
+theorem markWord_comp_dagger_unitWord {b X : C} {ι : Type*} {c : b ⟶ X} {v : ι → (𝟙_ C ⟶ X)}
+    (hc : ∀ i, c ≫ (v i)† = 0) {M : ℕ} (j : Fin M) (w w₁ : Fin M → ι) :
+    markWord c v M j w ≫ (unitWord v M w₁)† = 0 := by
+  induction M with
+  | zero => exact j.elim0
+  | succ M ih =>
+    change _ ≫ ((λ_ (𝟙_ C)).inv ≫ (v (w₁ 0) ⊗ₘ unitWord v M (Fin.tail w₁)))† = 0
+    cases j using Fin.cases with
+    | zero =>
+      change ((ρ_ b).inv ≫ (c ⊗ₘ unitWord v M (Fin.tail w))) ≫ _ = 0
+      simp [hc]
+    | succ j =>
+      change ((λ_ b).inv ≫ (v (w 0) ⊗ₘ markWord c v M j (Fin.tail w))) ≫ _ = 0
+      simp [ih]
 
 end Inner
 

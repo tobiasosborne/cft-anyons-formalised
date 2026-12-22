@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.BinCircuit
+public import CftAnyons.Defs.WordSum
 public import CftAnyons.ForMathlib.FinRotatePow
 public import CftAnyons.Results.Fusion.BlockGate
 public import CftAnyons.Results.Fusion.GroupCode
@@ -43,43 +44,6 @@ private noncomputable def ringWord {Y : C} {N c M : ℕ} (e : N * c = M)
 private theorem ringWord_rfl {Y : C} {N c : ℕ} (h : Fin N → (𝟙_ C ⟶ tensorPow Y c)) :
     ringWord rfl h = (unitWord id N h ≫ (blockPowerIso Y c N).hom : 𝟙_ C ⟶ tensorPow Y (N * c)) :=
   Category.comp_id _
-
-private theorem tensor_sum {X Z : C} {J K : Type*} [Fintype J] [Fintype K] (f : J → (𝟙_ C ⟶ X))
-    (h : K → (𝟙_ C ⟶ Z)) : (λ_ (𝟙_ C)).inv ≫ ((∑ j, f j) ⊗ₘ ∑ k, h k) =
-      ∑ j, ∑ k, (λ_ (𝟙_ C)).inv ≫ (f j ⊗ₘ h k) := by
-  simp only [tensorHom_def, sum_whiskerRight, whiskerLeft_sum, Preadditive.sum_comp,
-    Preadditive.comp_sum]
-  exact Finset.sum_comm
-
-private theorem smul_tensor_smul {X Z : C} (a b : ℂ) (f : 𝟙_ C ⟶ X) (h : 𝟙_ C ⟶ Z) :
-    (λ_ (𝟙_ C)).inv ≫ ((a • f) ⊗ₘ (b • h)) = (a * b) • ((λ_ (𝟙_ C)).inv ≫ (f ⊗ₘ h)) := by
-  simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
-    Linear.smul_comp, Linear.comp_smul, smul_smul, mul_comm]
-
-/-- A word is linear in every letter: the word of sums is the sum of the words. -/
-private theorem unitWord_sum {X : C} {J : Type*} [Fintype J] (k : J → (𝟙_ C ⟶ X)) :
-    ∀ (N : ℕ) (a : Fin N → J → ℂ), unitWord id N (fun p ↦ ∑ z, a p z • k z) =
-      ∑ z : Fin N → J, (∏ p, a p (z p)) • unitWord id N fun p ↦ k (z p) := by
-  intro N
-  induction N with
-  | zero =>
-    intro a
-    rw [Fintype.sum_unique (ι := Fin 0 → J), Fin.prod_univ_zero]
-    exact (one_smul ℂ _).symm
-  | succ N ih =>
-    intro a
-    have hs (j : J) (z : Fin N → J) :
-        (∏ p, a p ((Fin.consEquiv fun _ ↦ J) (j, z) p)) • unitWord id (N + 1)
-            (fun p ↦ k ((Fin.consEquiv fun _ ↦ J) (j, z) p)) =
-          (λ_ (𝟙_ C)).inv ≫ ((a 0 j • k j) ⊗ₘ
-            ((∏ p, a p.succ (z p)) • unitWord id N fun p ↦ k (z p))) := by
-      rw [smul_tensor_smul, Fin.prod_univ_succ]
-      rfl
-    refine Eq.trans ?_ (((Fin.consEquiv fun _ ↦ J).sum_comp _).symm.trans
-      ((Fintype.sum_prod_type _).trans (Finset.sum_congr rfl fun j _ ↦
-        Finset.sum_congr rfl fun z _ ↦ hs j z))).symm
-    refine Eq.trans ?_ (tensor_sum _ _)
-    exact congrArg (fun f ↦ (λ_ (𝟙_ C)).inv ≫ ((∑ z, a 0 z • k z) ⊗ₘ f)) (ih fun p ↦ a p.succ)
 
 private theorem ringWord_sum {Y : C} {N c M : ℕ} (e : N * c = M) {J : Type*} [Fintype J]
     (k : J → (𝟙_ C ⟶ tensorPow Y c)) (a : Fin N → J → ℂ) :
