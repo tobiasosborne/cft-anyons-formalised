@@ -111,7 +111,8 @@ variable {b}
 /-- If `c² - t t†` is positive for a matrix `t` on orthonormal copies, then `c² - B B†` is a square
 for its gate `B`. -/
 private theorem exists_comp_dagger_eq [DecidableEq ι] (hb : IsObjectCopies (A := fun _ ↦ A) b)
-    {t a : Matrix ι ι ℂ} {c : ℝ} (ha : (c ^ 2 : ℂ) • 1 - t * t.conjTranspose = a.conjTranspose * a) :
+    {t a : Matrix ι ι ℂ} {c : ℝ}
+    (ha : (c ^ 2 : ℂ) • 1 - t * t.conjTranspose = a.conjTranspose * a) :
     ∃ g : Y ⟶ Y, (c ^ 2 : ℂ) • 𝟙 Y - matrixGate b t ≫ (matrixGate b t)† = g ≫ g† := by
   set e := matrixGate b 1 with he
   have h1 (s : Matrix ι ι ℂ) : matrixGate b s ≫ e = matrixGate b s := by
@@ -245,6 +246,7 @@ theorem norm_arcOp_sectorProgramGate_le (hK : ∀ q, ‖K q‖ ≤ (n * R : ℕ)
   obtain ⟨g, hg⟩ := exists_programGate_factor hv h hK t
   exact norm_ringOp_arcOp_le z hz a' X X' _ _ _ g _ (by positivity) hg
 
+omit [IsStandard z.1 a'] in
 /-- The program gates keep the sector of every clock word. `module: sector-clock-form.form` -/
 theorem sum_arcOp_sectorProgramGate_mem {w : Fin (n * R) → ClockLetter Q (n * R)} {ψ}
     (hψ : ψ ∈ wordSector z a' X v w) :
@@ -270,6 +272,7 @@ theorem sum_arcOp_sectorProgramGate_mem {w : Fin (n * R) → ClockLetter Q (n * 
     (b := ⟨.G q (n * R - 1) (by omega) (by omega), y⟩) rfl (𝟙 _) hψ
   rwa [Category.id_comp] at this
 
+omit [IsStandard z.1 a'] in
 /-- The program on a sector is the sum of the program gates. `module: sector-clock-form.form` -/
 theorem coe_sectorProgram_apply {w : Fin (n * R) → ClockLetter Q (n * R)}
     (ψ : wordSector z a' X v w) :
@@ -279,6 +282,7 @@ theorem coe_sectorProgram_apply {w : Fin (n * R) → ClockLetter Q (n * R)}
   congrArg Subtype.val (Submodule.orthogonalProjectionOnto_mem_subspace_eq_self
     ⟨_, sum_arcOp_sectorProgramGate_mem z hz a' X X' hv h ψ.2⟩)
 
+omit [IsStandard z.1 a'] in
 /-- The program gates act on the sectors of the clock words as the programs.
 `module: sector-clock-form.form` -/
 theorem sum_arcOp_sectorProgramGate_comp_wordSectorMap :

@@ -177,6 +177,7 @@ theorem norm_arcOp_hopGate_le (j : ℤ) (q : Q) :
   exact norm_ringOp_arcOp_le z hz a' X X' _ _ _ g 1 zero_le_one
     (by rw [Complex.ofReal_one, one_pow, one_smul, hg])
 
+omit [Fintype Q] [IsStandard z.1 a'] in
 /-- The hop gate maps the sector of the source of a hop edge into that of the target.
 `module: sector-clock-form.form` -/
 theorem arcOp_hopGate_mem (e : HopEdge Q (n * R)) {ψ} (hψ : ψ ∈ wordSector z a' X v e.src) :
@@ -187,6 +188,7 @@ theorem arcOp_hopGate_mem (e : HopEdge Q (n * R)) {ψ} (hψ : ψ ∈ wordSector 
     (a := ⟨.B0 e.1.2.2, x.1⟩) (b := ⟨.R, x.2⟩) (c := ⟨.R, (swapPayload x).1⟩)
     (d := ⟨.B0 e.1.2.2, (swapPayload x).2⟩) (Prod.ext e.2.1 e.2.2) _ hψ
 
+omit [Fintype Q] [IsStandard z.1 a'] in
 /-- The hop gate vanishes on the words that do not have `B⁰ R` at the two cells.
 `module: sector-clock-form.form` -/
 theorem arcOp_hopGate_eq_zero {w : Fin (n * R) → ClockLetter Q (n * R)} {j : Fin (n * R)} {q : Q}
@@ -197,6 +199,7 @@ theorem arcOp_hopGate_eq_zero {w : Fin (n * R) → ClockLetter Q (n * R)} {j : F
   exact Finset.sum_eq_zero fun x _ ↦ arcOp_letterPair_eq_zero z a' X X' hz hv h j
     (a := ⟨.B0 q, x.1⟩) (b := ⟨.R, x.2⟩) (fun e ↦ hw (Prod.ext_iff.1 e)) _ hψ
 
+omit [Fintype Q] [IsStandard z.1 a'] in
 /-- The hop of a hop edge is the hop gate on the sector of its source.
 `module: sector-clock-form.form` -/
 theorem coe_sectorHop_apply (e : HopEdge Q (n * R)) (ψ : wordSector z a' X v e.src) :
@@ -206,6 +209,7 @@ theorem coe_sectorHop_apply (e : HopEdge Q (n * R)) (ψ : wordSector z a' X v e.
   congrArg Subtype.val (Submodule.orthogonalProjectionOnto_mem_subspace_eq_self
     ⟨_, arcOp_hopGate_mem z hz a' X X' hv h e ψ.2⟩)
 
+omit [Fintype Q] in
 /-- The hop of every hop edge has norm at most one. `module: sector-clock-form.bounds` -/
 theorem norm_sectorHop_le (e : HopEdge Q (n * R)) : ‖sectorHop z a' X X' v h e‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ψ ↦ ?_
@@ -214,9 +218,10 @@ theorem norm_sectorHop_le (e : HopEdge Q (n * R)) : ‖sectorHop z a' X X' v h e
   exact (le_opNorm _ _).trans
     (mul_le_mul_of_nonneg_right (norm_arcOp_hopGate_le z hz a' X X' hv h _ _) (norm_nonneg _))
 
+omit [IsStandard z.1 a'] in
 /-- The adjoint of a hop gate maps the sectors of the clock words into their sum.
 `module: sector-clock-form.form` -/
-theorem arcOp_dagger_hopGate_mem [DecidableEq Q] (j : Fin (n * R)) (q : Q)
+theorem arcOp_dagger_hopGate_mem (j : Fin (n * R)) (q : Q)
     (w : Fin (n * R) → ClockLetter Q (n * R)) {ψ} (hψ : ψ ∈ wordSector z a' X v w) :
     ringOp a' (arcOp z X X' (show 2 + (n * R - 2) = n * R by omega) (j : ℕ) (hopGate v q)†) ψ ∈
       LinearMap.range (wordSectorMap z a' X v).toLinearMap := by
@@ -232,6 +237,7 @@ theorem arcOp_dagger_hopGate_mem [DecidableEq Q] (j : Fin (n * R)) (q : Q)
       (a := ⟨.R, (swapPayload x).1⟩) (b := ⟨.B0 q, (swapPayload x).2⟩) hw _ hψ)
       (Submodule.zero_mem _)
 
+omit [IsStandard z.1 a'] in
 /-- The hop of a hop edge, as a block of the sum of the sectors, is the hop gate on the source
 component. -/
 private theorem wordSectorMap_blockOp_sectorHop [DecidableEq Q] (e : HopEdge Q (n * R)) (ψ) :
@@ -251,6 +257,7 @@ private theorem wordSectorMap_blockOp_sectorHop [DecidableEq Q] (e : HopEdge Q (
     rfl
   · exact fun h ↦ absurd (Finset.mem_univ _) h
 
+omit [IsStandard z.1 a'] in
 /-- The hop gates of all cells with their phases act as the sum of the hops. -/
 private theorem sum_arcOp_hopGate_comp_wordSectorMap [DecidableEq Q] (p : Q → ℂ) :
     (∑ j : Fin (n * R), ∑ q, p q • ringOp a' (arcOp z X X'
