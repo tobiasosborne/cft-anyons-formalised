@@ -7,8 +7,10 @@ module
 
 public import CftAnyons.Defs.ArcUnitaryLayers
 public import CftAnyons.Defs.BinCircuit
+public import CftAnyons.Defs.BinRun
 public import CftAnyons.Defs.GroupCode
 public import CftAnyons.Defs.UnitSite
+import CftAnyons.ForMathlib.OperatorExpansion
 public import CftAnyons.Results.Carrier.NeutralRingSchedule
 public import CftAnyons.Results.Carrier.UnitIsotypicUnitary
 public import CftAnyons.Results.Fusion.BlockGate
@@ -34,94 +36,14 @@ runs and runs longer than the ring are included.
 
 universe v u
 
-open CategoryTheory MonoidalCategory ExactPairing CftAnyons
+open CategoryTheory MonoidalCategory ExactPairing CftAnyons ZMod
 open scoped DaggerCategory InnerProductSpace
 
 namespace CategoryTheory.Center
 
 section Words
 
-/-! ### Words cut along a run -/
-
-variable {m r b : ℕ} [NeZero m] (h : r + b = m) (j : ZMod m) {β : Type*}
-
-/-- The positions of a ring, first those of the run of `r` from `j`, then the others. -/
-private def runEquiv : Fin r ⊕ Fin b ≃ ZMod m :=
-  finSumFinEquiv.trans ((finCongr h).trans
-    (Equiv.trans (finRotate m ^ (j.val : ℤ)) (ZMod.finEquiv m).toEquiv))
-
-/-- The word that reads `u` on the run of `r` positions from `j` and `e` on the others. -/
-private def runWord (u : Fin r → β) (e : Fin b → β) : ZMod m → β :=
-  Sum.elim u e ∘ (runEquiv h j).symm
-
-private theorem runWord_inl (u : Fin r → β) (e : Fin b → β) (x : Fin r) :
-    runWord h j u e (runEquiv h j (.inl x)) = u x := by simp [runWord]
-
-private theorem runWord_inr (u : Fin r → β) (e : Fin b → β) (y : Fin b) :
-    runWord h j u e (runEquiv h j (.inr y)) = e y := by simp [runWord]
-
-private theorem runWord_surjective (w : ZMod m → β) : ∃ u e, runWord h j u e = w := by
-  refine ⟨w ∘ runEquiv h j ∘ .inl, w ∘ runEquiv h j ∘ .inr, funext fun i ↦ ?_⟩
-  obtain ⟨x | y, rfl⟩ := (runEquiv h j).surjective i
-  · exact runWord_inl h j _ _ x
-  · exact runWord_inr h j _ _ y
-
-private theorem runWord_inj {u u' : Fin r → β} {e e' : Fin b → β} :
-    runWord h j u e = runWord h j u' e' ↔ u = u' ∧ e = e' := by
-  refine ⟨fun hw ↦ ⟨funext fun x ↦ ?_, funext fun y ↦ ?_⟩, by rintro ⟨rfl, rfl⟩; rfl⟩
-  · rw [← runWord_inl h j u e, hw, runWord_inl]
-  · rw [← runWord_inr h j u e, hw, runWord_inr]
-
-/-- The word in the coordinates of `Fin m`, as in `exists_blockGate`. -/
-private theorem runWord_finEquiv (u : Fin r → β) (e : Fin b → β) (i : Fin m) :
-    runWord h j u e (ZMod.finEquiv m i) =
-      (Fin.append u e ∘ Fin.cast h.symm ∘ ⇑(finRotate m ^ (-(j.val : ℤ)))) i := by
-  obtain ⟨x, hx⟩ : ∃ x, runEquiv h j x = ZMod.finEquiv m i := (runEquiv h j).surjective _
-  have hi : i = (finRotate m ^ (j.val : ℤ)) (Fin.cast h (finSumFinEquiv x)) :=
-    ((ZMod.finEquiv m).injective hx).symm
-  have hc : (finRotate m ^ (-(j.val : ℤ))) i = Fin.cast h (finSumFinEquiv x) := by
-    rw [hi, ← Equiv.Perm.mul_apply, ← zpow_add, neg_add_cancel, zpow_zero, Equiv.Perm.one_apply]
-  rw [← hx, Function.comp_apply, Function.comp_apply, hc, Fin.cast_cast, Fin.cast_eq_self]
-  rcases x with x | y
-  · rw [runWord_inl, finSumFinEquiv_apply_left, Fin.append_left]
-  · rw [runWord_inr, finSumFinEquiv_apply_right, Fin.append_right]
-
-private theorem finEquiv_finRotate_pow (n : ℕ) (i : Fin m) :
-    ZMod.finEquiv m ((finRotate m ^ n) i) = ZMod.finEquiv m i + n := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne m)
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, finRotate_apply, map_add, ih, map_one]
-    push_cast
-    ring
-
-/-- The run consists of the positions `j, …, j + r - 1`. -/
-private theorem runEquiv_inl (x : Fin r) : runEquiv h j (.inl x) = j + (x.val : ZMod m) := by
-  have hv (i : Fin m) : ZMod.finEquiv m i = (i.val : ZMod m) := by
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne m)
-    exact (Fin.cast_val_eq_self i).symm
-  change ZMod.finEquiv m ((finRotate m ^ (j.val : ℤ)) (Fin.cast h (Fin.castAdd b x))) = _
-  rw [zpow_natCast, finEquiv_finRotate_pow, hv, ZMod.natCast_zmod_val, add_comm]
-  rfl
-
-/-- A position lies on the run exactly when it is one of its `r` positions. -/
-private theorem runEquiv_mem_cyclicArc (x : Fin r ⊕ Fin b) :
-    runEquiv h j x ∈ cyclicArc m r j ↔ ∃ y, x = .inl y := by
-  rw [mem_cyclicArc]
-  constructor
-  · rintro ⟨q, hq, e⟩
-    exact ⟨⟨q, hq⟩, (runEquiv h j).injective (e.symm.trans (runEquiv_inl h j ⟨q, hq⟩).symm)⟩
-  · rintro ⟨y, rfl⟩
-    exact ⟨y, y.isLt, (runEquiv_inl h j y).symm⟩
-
-/-- A run longer than the ring is the whole ring. -/
-private theorem cyclicArc_min (k : ℕ) : cyclicArc m (min k m) j = cyclicArc m k j := by
-  ext i
-  rw [mem_cyclicArc, mem_cyclicArc]
-  refine ⟨fun ⟨q, hq, e⟩ ↦ ⟨q, hq.trans_le (min_le_left _ _), e⟩, fun ⟨q, hq, e⟩ ↦ ⟨q % m, ?_, ?_⟩⟩
-  · exact lt_min ((Nat.mod_le q m).trans_lt hq) (Nat.mod_lt q (NeZero.pos m))
-  · rw [ZMod.natCast_mod, e]
+variable {m r b : ℕ} [NeZero m] (h : r + b = m) (j : ZMod m)
 
 /-- An operator supported on a run acts on words by a matrix on the letters of the run. The matrix
 of a unitary has orthonormal columns. -/
@@ -133,53 +55,15 @@ private theorem exists_run_matrix {d : ℕ} [NeZero d] {O : SpinWords m d →L[�
         ∑ u', F u' u • spinWordBasis m d (runWord h j u' e)) ∧
       ∀ u₁ u₂, ∑ u', starRingEnd ℂ (F u' u₁) * F u' u₂ = if u₁ = u₂ then 1 else 0 := by
   classical
-  obtain ⟨f, hf⟩ := hO
-  let e₀ : Fin b → Fin d := 0
-  let w (u : Fin r → Fin d) (e : Fin b → Fin d) := spinWordBasis m d (runWord h j u e)
-  let F (u' u : Fin r → Fin d) : ℂ := ⟪w u' e₀, O (w u e₀)⟫_ℂ
-  have hw (u u' e e') : ⟪w u e, w u' e'⟫_ℂ = if u = u' ∧ e = e' then 1 else 0 :=
-    (orthonormal_iff_ite.1 (spinWordBasis m d).orthonormal _ _).trans
-      (if_congr (runWord_inj h j) rfl rfl)
-  have hoff (u u' : Fin r → Fin d) (e e' : Fin b → Fin d) : (∀ i ∉ (cyclicArc m r j : Set (ZMod m)),
-      runWord h j u' e' i = runWord h j u e i) ↔ e' = e := by
-    refine ⟨fun hi ↦ funext fun y ↦ ?_, ?_⟩
-    · rw [← runWord_inr h j u' e', ← runWord_inr h j u e]
-      refine hi _ fun hy ↦ ?_
-      obtain ⟨z, hz⟩ := (runEquiv_mem_cyclicArc h j _).1 (Finset.mem_coe.1 hy)
-      cases hz
-    · rintro rfl i hi
-      obtain ⟨x | y, rfl⟩ := (runEquiv h j).surjective i
-      · exact absurd (Finset.mem_coe.2 ((runEquiv_mem_cyclicArc h j _).2 ⟨x, rfl⟩)) hi
-      · rw [runWord_inr, runWord_inr]
-  have hon (u : Fin r → Fin d) (e e' : Fin b → Fin d) :
-      (fun i : (cyclicArc m r j : Set (ZMod m)) ↦ runWord h j u e i) =
-      fun i : (cyclicArc m r j : Set (ZMod m)) ↦ runWord h j u e' i := by
-    funext ⟨i, hi⟩
-    obtain ⟨x, rfl⟩ := (runEquiv h j).surjective i
-    obtain ⟨y, rfl⟩ := (runEquiv_mem_cyclicArc h j _).1 (Finset.mem_coe.1 hi)
-    exact (runWord_inl h j u e y).trans (runWord_inl h j u e' y).symm
-  have hF (u u' e e') : ⟪w u' e', O (w u e)⟫_ℂ = if e' = e then F u' u else 0 := by
-    have h₀ : F u' u = f (fun i ↦ runWord h j u' e' i) (fun i ↦ runWord h j u e i) := by
-      refine (hf _ _).trans ?_
-      rw [ite_eq_left ((hoff u u' e₀ e₀).2 rfl), hon u' e₀ e', hon u e₀ e]
-    rw [h₀]
-    exact (hf _ _).trans (by simp only [hoff])
-  have hs (u e) : O (w u e) = ∑ u', F u' u • w u' e := by
-    apply (spinWordBasis m d).repr.injective
-    ext y
-    obtain ⟨u', e', rfl⟩ := runWord_surjective h j y
-    rw [(spinWordBasis m d).repr_apply_apply, (spinWordBasis m d).repr_apply_apply]
-    refine (hF u u' e e').trans ?_
-    change _ = ⟪w u' e', _⟫_ℂ
-    simp only [inner_sum, inner_smul_right, hw]
-    by_cases he : e' = e <;> simp [he]
-  refine ⟨F, hs, fun u₁ u₂ ↦ ?_⟩
-  have hi : ⟪O (w u₁ e₀), O (w u₂ e₀)⟫_ℂ = ⟪w u₁ e₀, w u₂ e₀⟫_ℂ := by
+  obtain ⟨A, -, hA, hOA⟩ := hO.exists_run_operator h j
+  refine ⟨fun u' u ↦ A (EuclideanSpace.single u 1) u', fun u e ↦ (hOA u e).1, fun u₁ u₂ ↦ ?_⟩
+  have hi : ⟪A (EuclideanSpace.single u₁ 1), A (EuclideanSpace.single u₂ 1)⟫_ℂ =
+      ⟪(EuclideanSpace.single u₁ 1 : EuclideanSpace ℂ (Fin r → Fin d)),
+        EuclideanSpace.single u₂ 1⟫_ℂ := by
     rw [← ContinuousLinearMap.adjoint_inner_right]
-    exact congrArg (fun A : SpinWords m d →L[ℂ] SpinWords m d ↦ ⟪w u₁ e₀, A (w u₂ e₀)⟫_ℂ)
-      (Unitary.star_mul_self_of_mem hu)
-  rw [hs, hs, hw] at hi
-  simpa [sum_inner, inner_sum, inner_smul_left, inner_smul_right, hw, mul_comm] using hi
+    exact congrArg (fun B : _ →L[ℂ] _ ↦ ⟪_, B (EuclideanSpace.single u₂ 1)⟫_ℂ)
+      (Unitary.star_mul_self_of_mem (hA hu))
+  simpa [PiLp.inner_apply, mul_comm, eq_comm] using hi
 
 end Words
 
@@ -295,16 +179,6 @@ private theorem exists_matrixLift (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y
   rw [Finset.sum_eq_single p (fun l _ hl ↦ by simp [G, hl]) (by simp)]
   simp [G]
 
-/-- An intertwining relation on one vector, from expansions with common coefficients. -/
-private theorem apply_eq_of_expansions {H K κ L : Type*} [Fintype κ] [Fintype L]
-    [NormedAddCommGroup H] [NormedSpace ℂ H] [NormedAddCommGroup K] [NormedSpace ℂ K]
-    (P : K →L[ℂ] K) (V : H →L[ℂ] K) {x : H} {z : κ → H} {c : κ → ℂ} {χ : L → ℂ} {p : L → K}
-    {q : κ → L → K} (hx : V x = ∑ l, χ l • p l) (hz : ∀ k, V (z k) = ∑ l, χ l • q k l)
-    (hP : ∀ l, P (p l) = ∑ k, c k • q k l) : P (V x) = V (∑ k, c k • z k) := by
-  simp only [hx, map_sum, map_smul, hP, hz, Finset.smul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦ smul_comm _ _ _
-
 /-- The lift of one gate: the identity on all registers, also through the seam and for gates longer
 than the ring. `module: group-gate-lift.gate` -/
 theorem exists_gateLift {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
@@ -340,15 +214,8 @@ theorem exists_gateLift {C : Type u} [Category.{v} C] [Preadditive C] [Linear �
   · obtain ⟨u, e, rfl⟩ := runWord_surjective hb G.start y
     have ha (y : ZMod m → Fin d) :
         groupCode g χ (spinWordBasis m d y) = ∑ l, χ l • groupVec g y l := groupCode_apply g χ y
-    exact (apply_eq_of_expansions _ _ (ha _) (fun u' ↦ ha _) (hWa u e)).trans
+    exact (ContinuousLinearMap.apply_eq_of_expansions _ _ (ha _) (fun u' ↦ ha _) (hWa u e)).trans
       (congrArg (groupCode g χ) (hG u e).symm)
-
-/-- Intertwining relations multiply. -/
-private theorem mul_comp_eq_comp_mul {H K : Type*} [NormedAddCommGroup H] [NormedSpace ℂ H]
-    [NormedAddCommGroup K] [NormedSpace ℂ K] {V : H →L[ℂ] K} {P Q : K →L[ℂ] K} {A B : H →L[ℂ] H}
-    (hA : P ∘L V = V ∘L A) (hB : Q ∘L V = V ∘L B) : (P * Q) ∘L V = V ∘L (A * B) :=
-  ContinuousLinearMap.ext fun x ↦
-    (congrArg P (DFunLike.congr_fun hB x)).trans (DFunLike.congr_fun hA (B x))
 
 /-- The lift of all layers. `module: group-gate-lift.layers` -/
 theorem exists_layerLift {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
@@ -366,29 +233,7 @@ theorem exists_layerLift {C : Type u} [Category.{v} C] [Preadditive C] [Linear �
             (layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod ∘L groupCode g χ =
           groupCode g χ ∘L (Ls.map fun L ↦ (L.map BinGate.op).prod).reverse.prod := by
   choose W hWu hWa hW using fun G : BinGate (spinWordBasis m d) width ↦ exists_gateLift Y Y' hg G
-  let lift (G : BinGate (spinWordBasis m d) width) :
-      ZMod m × ℕ × naturalFamilyAlgebra C Y (m * s) := (G.start, min G.size m, W G)
-  refine ⟨Ls.map (List.map lift), ⟨by simpa using hdepth, ?_, ?_⟩, fun χ ↦ ?_⟩
-  · simp only [List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
-    intro L hL
-    refine List.pairwise_map.2 ((hdisj L hL).imp fun {G G'} hd ↦ ?_)
-    simpa only [lift, cyclicArc_min] using hd
-  · simp only [List.mem_map, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
-    exact fun L _ G _ ↦ ⟨(min_le_left _ _).trans G.size_le, hWu G, hWa G⟩
-  · -- The lifts of a product of lifted operators multiply in the same order.
-    have hL (L : List (BinGate (spinWordBasis m d) width)) :
-        neutralProjection Y (m * s) ((L.map lift).map (fun g ↦ g.2.2)).prod ∘L groupCode g χ =
-          groupCode g χ ∘L (L.map BinGate.op).prod := by
-      induction L with
-      | nil => simp only [List.map_nil, List.prod_nil, map_one]; rfl
-      | cons G L ih =>
-        simp only [List.map_cons, List.prod_cons, map_mul]
-        exact mul_comp_eq_comp_mul (hW G χ) ih
-    induction Ls with
-    | nil => simp only [List.map_nil, List.reverse_nil, List.prod_nil, map_one]; rfl
-    | cons L Ls ih =>
-      have ih := ih (by simp at hdepth; lia) fun L' hL' ↦ hdisj L' (List.mem_cons_of_mem _ hL')
-      simp only [List.map_cons, List.reverse_cons, List.prod_append, List.prod_singleton, map_mul]
-      exact mul_comp_eq_comp_mul ih (hL L)
+  exact ⟨_, .of_gates Y' hWu hWa hdepth hdisj, fun χ ↦
+    prod_layers_comp (neutralProjection Y (m * s)) (fun G ↦ hW G χ) Ls⟩
 
 end CategoryTheory.Center

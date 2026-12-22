@@ -1,13 +1,14 @@
-import Clauses
-import CftAnyons.Results.Fusion.UniformInverse
+import CftAnyons.Defs.SectorClauses
+import CftAnyons.Results.Fusion.ChargedLetters
+import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
 import CftAnyons.Results.Nets.ExteriorExample
 import CftAnyons.Results.Nets.SectorExamples
 import CftAnyons.Results.Nets.SectorTowerExists
 
 /-! Draft of D3 and D13 of `briefs/l68.md`: the main theorem for a finite list of sectors, to which the
-vacuum is added. It replaces `MainTheorem` in `MainTheorem.lean`. Statement only, not library code; it
-elaborates against `Hamiltonian.lean`, `Model.lean`, `Clauses.lean` in this folder
-(`modules/sector-definitions/elaborate.sh Assembly`). -/
+vacuum is added. It replaces `MainTheorem` in `MainTheorem.lean`. Statement only, not library code. It
+imports the library alone: in `lean/`, `scripts/lake.sh env lean ../modules/sector-definitions/Assembly.lean`.
+The first definitions are those of Defs/SectorData, which is on its way to main. -/
 
 open ContinuousLinearMap
 
@@ -19,9 +20,10 @@ namespace CftAnyons
 
 variable {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- D3. A covariant sector of the net `A` with the rotations `Rot`, together with its Hilbert space.
-A finite list of sectors is a family `S : ι → A.Sector Rot`. -/
-structure CircleNet.Sector (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) where
+/-- D3. The data of a sector of a net on `H`, with its Hilbert space. A finite list of sectors is a family
+`S : ι → SectorData H`; that its members are covariant sectors is a separate hypothesis
+(`SectorData.IsSectorOf`). -/
+structure SectorData (H : Type w) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
   /-- The space of the sector. -/
   K : Type w
   [normedAddCommGroup : NormedAddCommGroup K]
@@ -35,24 +37,35 @@ structure CircleNet.Sector (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ]
   X : K →L[ℂ] K
   /-- The full turn is `e^{2πi spin}`. -/
   spin : ℝ
-  isCovariantSector : A.IsCovariantSector Rot π U X spin
 
-attribute [instance] CircleNet.Sector.normedAddCommGroup CircleNet.Sector.innerProductSpace
-  CircleNet.Sector.completeSpace
+attribute [instance] SectorData.normedAddCommGroup SectorData.innerProductSpace
+  SectorData.completeSpace
 
-/-- The vacuum representation of an irreducible net on its own space, with spin zero. -/
-def CircleNet.Sector.vacuum {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
-    (hA : A.IsIrreducible) (hR : A.IsRotationCovariant Rot) (hX : NetDynamics A.vacuum Rot X₀) :
-    A.Sector Rot :=
-  ⟨H, fun _ a ↦ a, Rot, X₀, 0, isCovariantSector_vacuum hA hR hX⟩
+/-- The data are an irreducible covariant sector of the net `A` with the rotations `Rot` (D1). -/
+abbrev SectorData.IsSectorOf (S : SectorData H) (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) :
+    Prop :=
+  A.IsCovariantSector Rot S.π S.U S.X S.spin
 
-/-- The vacuum sector of a rational vacuum net. -/
-def IsRationalVacuumNet.vacuumSector {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
-    {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀) : A.Sector Rot :=
-  .vacuum
-    (have := hA.dynamics.separableSpace
-     (hA.split.hasSpatialSplit A hA.rotation hA.additive hA.haag).isIrreducible hA.haag)
-    hA.rotation hA.dynamics
+/-- The vacuum representation on `H` itself, with the rotations `Rot`, the heat `X₀` and spin zero. -/
+abbrev SectorData.vacuum (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H) : SectorData H :=
+  ⟨H, fun _ a ↦ a, Rot, X₀, 0⟩
+
+/-- The list `S` with the vacuum added, as the entry `none`. -/
+abbrev SectorData.withVacuum {ι : Type*} (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H)
+    (S : ι → SectorData H) : Option ι → SectorData H :=
+  fun o ↦ o.elim (.vacuum Rot X₀) S
+
+/-- The vacuum entry is a sector: with the vacuum added, all members are. -/
+theorem IsRationalVacuumNet.isSectorOf_withVacuum {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀) {ι : Type*} {S : ι → SectorData H}
+    (hS : ∀ s, (S s).IsSectorOf A Rot) (o : Option ι) :
+    (SectorData.withVacuum Rot X₀ S o).IsSectorOf A Rot := by
+  obtain _ | s := o
+  · have := hA.dynamics.separableSpace
+    exact CircleNet.isCovariantSector_vacuum
+      ((hA.split.hasSpatialSplit A hA.rotation hA.additive hA.haag).isIrreducible hA.haag)
+      hA.rotation hA.dynamics
+  · exact hS s
 
 end CftAnyons
 
@@ -60,59 +73,89 @@ namespace CategoryTheory.Center
 
 open CategoryTheory MonoidalCategory ExactPairing CftAnyons
 
-/-- D11, copy of `CategoryTheory.IsGeneratingSite`. -/
-def IsGeneratingSite' {C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] (Y : C) :
-    Prop := ∀ Z : C, ∃ (m : ℕ) (v : Z ⟶ tensorPow Y m), v ≫ DaggerCategory.dagger v = 𝟙 Z
+/-- D13, the clauses of the main theorem for one net with a finite list `S` of sectors at punctures `ζ`,
+on the site `Y` with the dual `Y'`: the vacuum is added to the list at the unit puncture, and if all
+punctures are simple and pairwise not isomorphic with the twists prescribed by the spins, then the
+lattice clauses hold for the list `Option ι`, for every bound `ℓ < 1` on the length of the arcs. -/
+def SectorsRealised {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CircleNet H)
+    (Rot : ℝ → unitary (H →L[ℂ] H)) (X₀ : H →L[ℂ] H) {ι : Type} [Fintype ι] (S : ι → SectorData H)
+    (ζ : ι → Puncture C) : Prop :=
+  let S₀ : Option ι → SectorData H := .withVacuum Rot X₀ S
+  let ζ₀ : Option ι → Puncture C := fun o ↦ o.elim Puncture.unit ζ
+  IsTwistMatching ζ₀ (fun o ↦ (S₀ o).spin) → ∀ ℓ : ℝ, 0 < ℓ → ℓ < 1 →
+    HasSectorClauses Y Y' ζ₀ A Rot X₀ (fun o ↦ (S₀ o).π) (fun o ↦ (S₀ o).U) (fun o ↦ (S₀ o).X)
+      (fun o ↦ (S₀ o).spin) ℓ
 
 /-- D13. The main theorem for a net on the circle, a finite list `S` of covariant sectors and punctures
 `ζ`. The clauses are about the list `Option ι`: its entry `none` is the vacuum representation on `H`
 itself, at the unit puncture. The list `S` need not be complete and may be empty. The condition on the
 punctures is that they, with the unit, are simple and pairwise not isomorphic, and that their twists
-are the full turns of the sectors. -/
+are the full turns of the sectors. It covers sectors of the time-zero net of a full theory, but it does
+not say that their heats are the time evolution of a representation of the net on the cylinder; there is
+no separate clause for full theories, since L68 does not treat them. -/
 def SectorTheorem (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C] : Prop :=
-  ∀ u : UnitSite C, IsGeneratingSite' u.unitaryObj.obj.1 →
+  ∀ u : UnitSite C, IsGeneratingSite u.unitaryObj.obj.1 →
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
       ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H}
-        (hA : IsRationalVacuumNet A Rot X₀) {ι : Type} [Fintype ι] (S : ι → A.Sector Rot)
-        (ζ : ι → Puncture C),
-        let S₀ : Option ι → A.Sector Rot := fun o ↦ o.elim hA.vacuumSector S
-        let ζ₀ : Option ι → Puncture C := fun o ↦ o.elim Puncture.unit ζ
-        IsTwistMatching ζ₀ (fun o ↦ (S₀ o).spin) → ∀ ℓ : ℝ, 0 < ℓ → ℓ < 1 →
-          HasSectorClauses u.unitaryObj.obj.1 D'.obj.1 ζ₀ A Rot X₀ (fun o ↦ (S₀ o).π)
-            (fun o ↦ (S₀ o).U) (fun o ↦ (S₀ o).X) (fun o ↦ (S₀ o).spin) ℓ
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H},
+        IsRationalVacuumNet A Rot X₀ → ∀ {ι : Type} [Fintype ι] (S : ι → SectorData H)
+        (ζ : ι → Puncture C), (∀ s, (S s).IsSectorOf A Rot) →
+          SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X₀ S ζ
 
-/-- The chiral case: the heat of every sector, the vacuum included, is the heat of the generator of its
-rotations, `U_s(x) = e^{2πixD_s}` with `X_s = e^{-D_s}`. It is the case of `SectorTheorem` in which the
-hypothesis says which dynamics is realised; the proof does not use it. -/
+/-- **The headline.** Every finite list of sectors of a completely rational chiral net, together with
+its vacuum, is a scaling limit of one lattice model on a generating site of `𝒞`, one sector at each
+puncture. The heat of every member is `e^{-D}` for the generator `D` of its rotations,
+`U(x) = e^{2πixD}`; this hypothesis says which dynamics is realised, and the proof does not use it.
+
+What it does not say. The energies of the sectors are put into the Hamiltonian as programs; they are not
+derived from `𝒞`. Nothing in the hypotheses ties a sector to its puncture except the twist: by
+`exists_vacuum_matching` every finite family of simple, pairwise different punctures is matched by the
+vacuum representation with shifted energies, and two entries of the list may be equivalent sectors at
+different punctures. Nothing is claimed on fusion, on braiding or on an identification of `DHR(A)` with
+`Z(𝒞)`. The matching of `Option ι` excludes the unit puncture and every repetition from `ζ`. The clause
+on interval algebras is about reducing elements, with equality on arcs shorter than `ℓ`, in a model that
+may depend on `ℓ`. Of the punctures outside the list only the lower bound of the Hamiltonian is said. -/
 def ChiralSectorTheorem (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] : Prop :=
-  ∀ u : UnitSite C, IsGeneratingSite' u.unitaryObj.obj.1 →
+  ∀ u : UnitSite C, IsGeneratingSite u.unitaryObj.obj.1 →
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
       (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
       ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-        (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H)
-        (hA : IsRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀)
-        {ι : Type} [Fintype ι]
-        (S : ι → A.toCircleNet.Sector fun x ↦ A.U (mobiusRot (2 * Real.pi * x)))
-        (ζ : ι → Puncture C),
-        let S₀ : Option ι → A.toCircleNet.Sector fun x ↦ A.U (mobiusRot (2 * Real.pi * x)) :=
-          fun o ↦ o.elim hA.vacuumSector S
-        let ζ₀ : Option ι → Puncture C := fun o ↦ o.elim Puncture.unit ζ
-        (∀ o x, ((S₀ o).U x : (S₀ o).K →L[ℂ] (S₀ o).K) = stripUnitary (S₀ o).X (2 * Real.pi * x)) →
-        IsTwistMatching ζ₀ (fun o ↦ (S₀ o).spin) → ∀ ℓ : ℝ, 0 < ℓ → ℓ < 1 →
-          HasSectorClauses u.unitaryObj.obj.1 D'.obj.1 ζ₀ A.toCircleNet
-            (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X₀ (fun o ↦ (S₀ o).π)
-            (fun o ↦ (S₀ o).U) (fun o ↦ (S₀ o).X) (fun o ↦ (S₀ o).spin) ℓ
+        (A : LocalMobiusNet H) (X₀ : H →L[ℂ] H),
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ →
+        ∀ {ι : Type} [Fintype ι] (S : ι → SectorData H) (ζ : ι → Puncture C),
+        (∀ s, (S s).IsSectorOf A.toCircleNet Rot) →
+        (∀ o x, ((SectorData.withVacuum Rot X₀ S o).U x : _ →L[ℂ] _) =
+          stripUnitary (SectorData.withVacuum Rot X₀ S o).X (2 * Real.pi * x)) →
+          SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀ S ζ
 
-/-- The chiral theorem is a special case. -/
-example (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-    [DaggerCategory C] [IsUnitaryFusionCategory C] (h : SectorTheorem.{w} C) :
+/-- The headline is a special case of the general theorem. -/
+theorem SectorTheorem.chiral {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (h : SectorTheorem.{w} C) :
     ChiralSectorTheorem.{w} C := fun u hu ↦ by
   obtain ⟨D', P, hP, hD, h⟩ := h u hu
-  exact ⟨D', P, hP, hD, fun A X₀ hA ι _ S ζ _ hm ↦ h hA S ζ hm⟩
+  exact ⟨D', P, hP, hD, fun A X₀ hA ι _ S ζ hS _ ↦ h hA.isRationalVacuumNet S ζ hS⟩
+
+/-- The hypothesis on the site is no restriction on `𝒞`: every unitary fusion category has a unit site,
+of power one, whose object is a generating site, and on it all of this holds. -/
+theorem SectorTheorem.exists_site {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (h : SectorTheorem.{w} C) :
+    ∃ (u : UnitSite C) (D' : (Center.isUnitary C).FullSubcategory)
+      (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1) (_ : @IsStandard C _ _ _ _ _ P),
+      u.power = 1 ∧ IsGeneratingSite u.unitaryObj.obj.1 ∧ IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X₀ : H →L[ℂ] H},
+        IsRationalVacuumNet A Rot X₀ → ∀ {ι : Type} [Fintype ι] (S : ι → SectorData H)
+        (ζ : ι → Puncture C), (∀ s, (S s).IsSectorOf A Rot) →
+          SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X₀ S ζ := by
+  obtain ⟨u, h1, hu⟩ := exists_generating_unitSite (C := C)
+  obtain ⟨D', P, hP, hD, h⟩ := h u hu
+  exact ⟨u, D', P, hP, h1, hu, hD, h⟩
 
 end CategoryTheory.Center
 
@@ -125,12 +168,13 @@ vacuum itself. The spins of the vacuum are the encodings `F.T` of the tower. -/
 theorem IsRationalVacuumNet.exists_spinTower_option {H : Type w} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
     {X₀ : H →L[ℂ] H} (hA : IsRationalVacuumNet A Rot X₀) {ι : Type*} [Finite ι]
-    (S : ι → A.Sector Rot) {ℓ : ℝ} (hℓ : ℓ < 1) :
+    {S : ι → SectorData H} (hS : ∀ s, (S s).IsSectorOf A Rot) {ℓ : ℝ} (hℓ : ℓ < 1) :
     ∃ (F : FiniteSpinTower A Rot X₀)
-      (T : ∀ o : Option ι, SectorSpins F ((o.elim hA.vacuumSector S).π) (o.elim hA.vacuumSector S).U
-        (o.elim hA.vacuumSector S).X (o.elim hA.vacuumSector S).spin),
+      (T : ∀ o : Option ι, SectorSpins F (SectorData.withVacuum Rot X₀ S o).π
+        (SectorData.withVacuum Rot X₀ S o).U (SectorData.withVacuum Rot X₀ S o).X
+        (SectorData.withVacuum Rot X₀ S o).spin),
       (T none).T = F.T ∧ (∀ k, F.n k = 8 * 2 ^ k) ∧ (∀ k, (F.n k : ℝ) ^ 2 ≤ F.c k) ∧
-      ∀ o, F.HasExteriorComparison (o.elim hA.vacuumSector S).π (T o).T ℓ := by
+      ∀ o, F.HasExteriorComparison (SectorData.withVacuum Rot X₀ S o).π (T o).T ℓ := by
   have := hA.dynamics.separableSpace
   have hin := hA.additive.isInnerContinuous hA.rotation
   obtain ⟨V, hV, hVc⟩ := hA.implementers
@@ -138,7 +182,7 @@ theorem IsRationalVacuumNet.exists_spinTower_option {H : Type w} [NormedAddCommG
     A.exists_sector_tower hA.rotation hA.additive hA.haag
       (hA.split.hasSpatialSplit A hA.rotation hA.additive hA.haag) hV hVc
       ((CircleNet.hasLocalRigidity_iff_hasChargeCancellation hA.haag hA.additive hin).2 hA.rigid)
-      hA.dynamics (fun s ↦ (S s).isCovariantSector) hℓ
+      hA.dynamics hS hℓ
   obtain ⟨T₀, -, hT₀, -⟩ := F.exists_sectorSpins_vacuum
   have hF (k : ℕ) : F.n k = 8 * 2 ^ k := by rw [hn, hCn]
   refine ⟨F, fun o ↦ match o with | none => T₀ | some s => T s, hT₀, hF, hc, ?_⟩
