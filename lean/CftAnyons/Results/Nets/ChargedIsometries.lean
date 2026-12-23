@@ -7,7 +7,7 @@ module
 
 public import CftAnyons.Defs.FixedPointNet
 public import CftAnyons.Defs.SplitProperty
-import CftAnyons.ForMathlib.CountableIsometries
+import CftAnyons.ForMathlib.InfiniteRankProjection
 import CftAnyons.Results.Nets.OrthogonalTranslates
 import CftAnyons.Results.Nets.ReehSchlieder
 import CftAnyons.Results.Nets.SplitArcAlgebras
@@ -247,40 +247,14 @@ private theorem exists_isometry_mul_eq [TopologicalSpace.SeparableSpace H] {F : 
     split_ifs
     · rw [map_one, HilbertTensor.map_one]
     · rw [map_zero, HilbertTensor.map_eq_zero_iff.2 (.inl rfl)])
-  -- the range of `p` has infinite dimension
-  let E : Submodule ℂ K₁ := (1 - p).ker
-  have hE {x : K₁} : x ∈ E ↔ p x = x := by
-    change (1 - p) x = 0 ↔ _
-    rw [sub_apply, one_apply_eq_self, sub_eq_zero, eq_comm]
-  have : CompleteSpace E := (1 - p).isClosed_ker.completeSpace_coe
-  obtain ⟨x, hx⟩ := DFunLike.ne_iff.1 hp₀.1
-  have hpx : p (p x) = p x := congr($hpp x)
-  have hσE (n : ℕ) : σ n (p x) ∈ E := hE.2 (by
-    rw [← mul_apply_eq_comp, hpσ, mul_apply_eq_comp, hpx])
-  have hσi (m n : ℕ) : inner ℂ (σ m (p x)) (σ n (p x)) =
-      if m = n then inner ℂ (p x) (p x) else 0 := by
-    rw [← adjoint_inner_right, ← star_eq_adjoint, ← mul_apply_eq_comp, hσσ]
-    split_ifs <;> simp
-  have hEinf : ¬FiniteDimensional ℂ E := fun _ ↦ by
-    have hli : LinearIndependent ℂ fun n ↦ (⟨σ n (p x), hσE n⟩ : E) :=
-      linearIndependent_of_ne_zero_of_inner_eq_zero (𝕜 := ℂ)
-        (fun n h ↦ hx ((inner_self_eq_zero (𝕜 := ℂ)).1 (by
-          have := hσi n n
-          rw [show σ n (p x) = 0 from congrArg Subtype.val h, inner_zero_left, ite_eq_left rfl]
-            at this
-          exact this.symm)))
-        fun m n hmn ↦ (hσi m n).trans (ite_eq_right hmn)
-    exact not_finite_iff_infinite.2 inferInstance hli.finite
-  -- so there is an isometry of `K₁` onto it
+  have hpstar : star p = p := hinj (by
+    nth_rw 1 [← star_one (K₂ →L[ℂ] K₂)]
+    rw [← HilbertTensor.star_map, ← hp, ← map_star, hf.isSelfAdjoint.star_eq])
   have := UniformSpace.secondCountable_of_separable H
   have : SecondCountableTopology K₁ :=
     (W.symm.toLinearIsometry.comp ι).isometry.isEmbedding.secondCountableTopology
-  obtain ⟨e⟩ := exists_hilbertBasis_nat ℂ E hEinf
-  obtain ⟨e₁⟩ := exists_hilbertBasis_nat ℂ K₁ fun _ ↦ hEinf inferInstance
-  let τ : K₁ →ₗᵢ[ℂ] K₁ := E.subtypeₗᵢ.comp (e₁.repr.trans e.repr.symm).toLinearIsometry
+  obtain ⟨τ, hpτ⟩ := IsStarProjection.exists_isometry_mul_eq ⟨hpp, hpstar⟩ hp₀.1 hσσ hpσ
   have hτ : star τ.toContinuousLinearMap * τ.toContinuousLinearMap = 1 := τ.adjoint_comp_self
-  have hpτ : p * τ.toContinuousLinearMap = τ.toContinuousLinearMap :=
-    ContinuousLinearMap.ext fun x ↦ hE.1 (Subtype.prop _)
   refine ⟨φ.symm (HilbertTensor.map τ.toContinuousLinearMap 1),
     (hW _).2 ⟨_, φ.apply_symm_apply _⟩, ?_, EquivLike.injective φ ?_⟩
   · rw [← map_star, ← map_mul, HilbertTensor.star_map, HilbertTensor.map_mul_map, hτ, star_one,
