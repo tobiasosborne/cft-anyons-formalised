@@ -76,23 +76,12 @@ theorem isSemisimpleCategory : IsSemisimpleCategory (isUnitary C).FullSubcategor
   exact isSemisimpleCategory_of_dagger finiteDimensional_hom τ hτ hτ₀
     exists_isometry_of_projection exists_orthogonal_sum
 
-/-- An object of the unitary centre is simple if its endomorphisms are the scalars. -/
-private theorem simple_of_forall_smul {z : (isUnitary C).FullSubcategory} (h₀ : 𝟙 z ≠ 0)
-    (h : ∀ f : z ⟶ z, ∃ c : ℂ, f = c • 𝟙 z) : Simple z := by
-  sorry
-
 /-- The unit object of the unitary centre is simple. -/
 theorem simple_unit : Simple (𝟙_ (isUnitary C).FullSubcategory) := by
-  refine simple_of_forall_smul (fun h ↦ id_ne_zero (𝟙_ C) ?_) fun f ↦ ⟨unitScalar f.hom.f, ?_⟩
+  have := daggerPositive (C := C)
+  refine simple_of_forall_smul_id (fun h ↦ id_ne_zero (𝟙_ C) ?_) fun f ↦ ⟨unitScalar f.hom.f, ?_⟩
   · exact congrArg (fun g ↦ g.hom.f) h
   · exact ObjectProperty.hom_ext _ (Center.ext _ _ (unitScalar_smul_id (C := C) f.hom.f).symm)
-
-/-- Every object of the unitary centre is an orthogonal sum of simple objects. -/
-private theorem exists_decomposition (z : (isUnitary C).FullSubcategory) :
-    ∃ (n : ℕ) (Z : Fin n → (isUnitary C).FullSubcategory) (u : ∀ i, Z i ⟶ z),
-      (∀ i, Simple (Z i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (Z i)) ∧
-      (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 z := by
-  sorry
 
 /-- A nonzero object of a unitary fusion category has a nonzero morphism from a member of any
 list of representatives of the simple objects. -/
@@ -113,7 +102,9 @@ theorem exists_simple_representatives :
   have := isSemisimpleCategory (C := C)
   obtain ⟨n, S, S', p, hS, hp, hinj, hall⟩ := exists_standard_representatives C
   choose D _ η _ _ _ _ hD using fun i ↦ exists_induced S S' hS hinj hall (S i)
-  choose m T u hT _ _ hu using fun i ↦ exists_decomposition (D i)
+  obtain ⟨τ, hτ, hτ₀⟩ := exists_functional C
+  choose m T u hT _ _ hu using fun i ↦ exists_orthogonal_decomposition_of_dagger
+    finiteDimensional_hom τ hτ hτ₀ exists_isometry_of_projection (D i)
   let e := (Fintype.equivFin (Σ i, Fin (m i))).symm
   refine ⟨_, fun k ↦ T (e k).1 (e k).2, fun k ↦ hT _ _, fun z hz ↦ ?_⟩
   obtain ⟨i, f, hf⟩ := exists_ne_zero_of_id_ne_zero hall (X := z.obj.1) fun h ↦
@@ -174,7 +165,7 @@ theorem exists_simple_objects (C : Type u) [Category.{v} C] [Preadditive C] [Lin
       𝟙 z ≠ 0 ∧ ∀ h : z ⟶ z, ∃ c : ℂ, h = c • 𝟙 z := by
   have := isUnitaryFusionCategory C
   refine ⟨exists_standard_representatives _, exists_orthogonal_decomposition, fun z ↦
-    ⟨fun hz ↦ ⟨id_ne_zero z, fun h ↦ ?_⟩, fun h ↦ simple_of_forall_smul h.1 h.2⟩⟩
+    ⟨fun hz ↦ ⟨id_ne_zero z, fun h ↦ ?_⟩, fun h ↦ simple_of_forall_smul_id h.1 h.2⟩⟩
   exact ⟨_, (endAlgEquivOfSimple_smul_id ℂ (End.of h)).symm⟩
 
 end CategoryTheory.Center
