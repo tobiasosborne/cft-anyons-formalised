@@ -23,7 +23,7 @@ energy plus the sum of the number operators of the modes, with the energies
 
 public section
 
-open Complex Finset
+open Complex Filter Finset Topology
 open scoped ComplexConjugate
 
 namespace CftAnyons
@@ -149,5 +149,20 @@ theorem majoranaRingEnergy_bounds {r m : ℕ} (hm : m < r) :
       _ = _ := by
         rw [hy]
         field
+
+/-- The energy of a mode of the ring converges to the energy of the mode of the branch. -/
+theorem tendsto_majoranaRingEnergy (m : ℕ) :
+    Tendsto (fun r : ℕ ↦ r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r)))) atTop
+      (𝓝 (m + 1 / 2 : ℝ)) := by
+  have h : Tendsto (fun r : ℕ ↦ (m + 1 / 2 : ℝ) - Real.pi ^ 2 * (m + 1 / 2) ^ 3 / (24 * r ^ 2))
+      atTop (𝓝 (m + 1 / 2 - 0 : ℝ)) := by
+    refine .const_sub _ (Tendsto.const_div_atTop ?_ _)
+    exact ((tendsto_pow_atTop two_ne_zero).comp tendsto_natCast_atTop_atTop).const_mul_atTop
+      (by norm_num)
+  rw [sub_zero] at h
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h tendsto_const_nhds ?_ ?_ <;>
+    filter_upwards [eventually_gt_atTop m] with r hr
+  · linarith [(majoranaRingEnergy_bounds hr).2.2]
+  · exact (majoranaRingEnergy_bounds hr).2.1
 
 end CftAnyons

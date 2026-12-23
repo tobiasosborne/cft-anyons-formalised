@@ -19,12 +19,14 @@ import CftAnyons.Defs.CompleteSectorList
 import CftAnyons.Defs.CoverWeightBasis
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.DisjointRepresentations
+import CftAnyons.Defs.HeatLimitOfDiagonal
 import CftAnyons.Defs.DualityDefect
 import CftAnyons.Defs.EquivalentNetRepresentations
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.IrreducibleNetRepresentation
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.MajoranaRingModeWords
 import CftAnyons.Defs.ModularUnitary
 import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PunctureProjection
@@ -709,6 +711,7 @@ import CftAnyons.Results.Fermion.HalfParity
 import CftAnyons.Results.Fermion.ImplementerContinuity
 import CftAnyons.Results.Fermion.IsingChainMajoranas
 import CftAnyons.Results.Fermion.IsingChainMajoranas.Pauli
+import CftAnyons.Results.Fermion.IsingChainSectors
 import CftAnyons.Results.Fermion.IsingChainVacua
 import CftAnyons.Results.Fermion.IsingChainVacua.VacuumOverlap
 import CftAnyons.Results.Fermion.MajoranaIndexFour
@@ -1095,6 +1098,10 @@ import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.ConformalWeight
+import CftAnyons.Results.Nets.CriticalIsingChain
+import CftAnyons.Results.Nets.CriticalIsingChain.ChainBasis
+import CftAnyons.Results.Nets.CriticalIsingChain.Sector
+import CftAnyons.Results.Nets.CriticalIsingChain.Trace
 import CftAnyons.Results.Nets.CriticalIsingRing
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
@@ -1128,7 +1135,6 @@ import CftAnyons.Results.Nets.MajoranaMultiplet
 import CftAnyons.Results.Nets.MajoranaMultiplet.CommonArc
 import CftAnyons.Results.Nets.MajoranaOddWeight
 import CftAnyons.Results.Nets.MajoranaRingHeat
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 import CftAnyons.Results.Nets.MajoranaRingLimitNet
 import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction

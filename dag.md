@@ -358,8 +358,8 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [ising-chain-sectors](modules/ising-chain-sectors/module.toml) | The spin chain compared with two Majorana branches |  | fock-isometry, fock-representation-rules, ising-chain-majoranas, ising-chain-vacua, majorana-ring, periodic-majorana-ring | none | accepted |
 | [periodic-ring-energy](modules/periodic-ring-energy/module.toml) | The Hamiltonian of the critical Majorana ring without a seam in modes |  | fock-representation-rules | none | verified (Lamport review waived) |
 | [majorana-ring-energy](modules/majorana-ring-energy/module.toml) | The Hamiltonian of the critical Majorana ring in modes | F5 | fock-representation-rules | none | verified (Lamport review waived) |
+| [critical-ising-chain](modules/critical-ising-chain/module.toml) | The heat of the critical Ising spin chain converges |  | fock-isometry, ising-chain-majoranas, ising-chain-sectors, majorana-heat, majorana-ring, majorana-ring-energy, periodic-majorana-ring, periodic-ring-energy | none | accepted |
 | [majorana-ring-heat](modules/majorana-ring-heat/module.toml) | The heats of the critical Majorana rings converge to the heat of the even part of two Majorana branches | F5 | fock-isometry, fock-representation-rules, majorana-heat, majorana-ring-energy | none | verified |
-| [critical-ising-chain](modules/critical-ising-chain/module.toml) | The heat of the critical Ising spin chain converges |  | fock-isometry, ising-chain-majoranas, ising-chain-sectors, majorana-heat, majorana-ring, majorana-ring-energy, majorana-ring-heat, periodic-majorana-ring, periodic-ring-energy | none | accepted |
 | [sampled-fields](modules/sampled-fields/module.toml) | Sampled functions: every localised vector is a limit of lattice vectors of the same arc | F5 | majorana-one-particle, majorana-ring | none | verified |
 | [two-branch-space](modules/two-branch-space/module.toml) | The localised one-particle vectors of two branches are standard subspaces with duality |  | majorana-one-particle | none | verified |
 | [two-branch-net](modules/two-branch-net/module.toml) | The even part of two branches of the real free fermion is a Haag dual net |  | even-algebra-rules, even-duality, fock-representation-rules, majorana-even-net, majorana-one-particle, two-branch-space | none | verified |
@@ -937,8 +937,8 @@ graph BT
   ising-chain-sectors["ising-chain-sectors<br/>accepted"]
   periodic-ring-energy["periodic-ring-energy<br/>verified"]
   majorana-ring-energy["majorana-ring-energy<br/>verified"]
-  majorana-ring-heat["majorana-ring-heat<br/>verified"]
   critical-ising-chain["critical-ising-chain<br/>accepted"]
+  majorana-ring-heat["majorana-ring-heat<br/>verified"]
   sampled-fields["sampled-fields<br/>verified"]
   two-branch-space["two-branch-space<br/>verified"]
   two-branch-net["two-branch-net<br/>verified"]
@@ -2083,19 +2083,18 @@ graph BT
   periodic-majorana-ring --> ising-chain-sectors
   fock-representation-rules --> periodic-ring-energy
   fock-representation-rules --> majorana-ring-energy
-  fock-isometry --> majorana-ring-heat
-  fock-representation-rules --> majorana-ring-heat
-  majorana-heat --> majorana-ring-heat
-  majorana-ring-energy --> majorana-ring-heat
   fock-isometry --> critical-ising-chain
   ising-chain-majoranas --> critical-ising-chain
   ising-chain-sectors --> critical-ising-chain
   majorana-heat --> critical-ising-chain
   majorana-ring --> critical-ising-chain
   majorana-ring-energy --> critical-ising-chain
-  majorana-ring-heat --> critical-ising-chain
   periodic-majorana-ring --> critical-ising-chain
   periodic-ring-energy --> critical-ising-chain
+  fock-isometry --> majorana-ring-heat
+  fock-representation-rules --> majorana-ring-heat
+  majorana-heat --> majorana-ring-heat
+  majorana-ring-energy --> majorana-ring-heat
   majorana-one-particle --> sampled-fields
   majorana-ring --> sampled-fields
   majorana-one-particle --> two-branch-space

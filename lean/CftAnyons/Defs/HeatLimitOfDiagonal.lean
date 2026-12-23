@@ -17,7 +17,7 @@ import Mathlib.Analysis.Normed.Group.Tannery
 /-!
 # A heat limit of operators that are diagonal in nested bases
 
-Part of the module `majorana-ring-heat`. Isometries `V r` map a Hilbert basis of `K r` into one
+Isometries `V r` map a Hilbert basis of `K r` into one
 Hilbert basis `b` of `H`. The generators `R r` are diagonal with the energies `E' r`, and the limit
 heat `X` is diagonal with the weights `exp (-E)`. If the energies converge, `E' r` is at least a
 fixed multiple of `E`, and all partition functions of `E` are finite, then dominated convergence
@@ -51,7 +51,7 @@ private theorem adjoint_apply_eq_zero {ι κ E H : Type*} [NormedAddCommGroup E]
   exact (congrArg (⟪·, b k⟫_ℂ) (hV i)).trans (b.orthonormal.2 fun h ↦ hk ⟨i, h⟩)
 
 /-- The exponential of a diagonal generator is diagonal. -/
-private theorem exp_neg_smul_apply {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+theorem exp_neg_smul_apply {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
     [CompleteSpace K] {R : K →L[ℂ] K} {x : K} {e : ℝ} (hx : R x = (e : ℂ) • x) (t : ℝ) :
     NormedSpace.exp ((-t : ℂ) • R) x = (Real.exp (-(t * e)) : ℂ) • x := by
   have h : ((-t : ℂ) • R) x = ((-(t * e) : ℝ) : ℂ) • x := by
@@ -61,7 +61,7 @@ private theorem exp_neg_smul_apply {K : Type*} [NormedAddCommGroup K] [InnerProd
   rw [exp_apply_of_apply_eq_smul _ _ _ h, ← Complex.exp_eq_exp_ℂ, ← Complex.ofReal_exp]
 
 /-- Diagonal heats on nested bases with converging energies are a heat limit in the space of the
-limit, with bounded traces. This is the analytic part of `module: majorana-ring-heat.heat`. -/
+limit, with bounded traces. `db: heat-limit` -/
 theorem exists_heatLimit_of_diagonal {κ H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (b : HilbertBasis κ ℂ H) {E : κ → ℝ} (hE : ∀ k, 0 ≤ E k)
     (hs : ∀ t : ℝ, 0 < t → Summable fun k ↦ Real.exp (-(t * E k)))
