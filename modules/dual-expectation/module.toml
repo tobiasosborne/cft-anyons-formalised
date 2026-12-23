@@ -1,5 +1,5 @@
 id = "dual-expectation"
-title = "Finite index of the commutants"
+title = "Finite index of the commutants, and composition"
 kind = "lemma"
 strand = "nets"
 status = "draft"
@@ -8,12 +8,13 @@ source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.DualExpectation"
 prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
 notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
 The general part of step (6) of the plan.
 main: F(T) = r⁻¹mTm*. It maps N′ into M′: for x ∈ M take y ∈ N with xm = my and x*m = my*; then x mTm* = mTym* = mT(my*)* = mT(x*m)* = mTm*x. It fixes M′ because mm* = r. It is normal, positive and M′-bimodular. With 1 = mb, T = mbTb*m* ≤ (‖b‖² + 1) mTm* for T ≥ 0 in N′, because T commutes with b. The constant is 1/(r(‖b‖² + 1)), so that H = 0 needs no case.
 The hypothesis on x and x* follows for y = E(m*xm) from an expectation E of M onto N with mE(m*x) = x.
 The existing expectation-basis has bases with E(m*m) = 1; here mm* is a scalar, which is a condition on the index. If N = M and m = 1 it is the trivial case.
-trans: composition of the expectations; the constants multiply. IsNormalExpectation.comp is in even-expectations.'''
+trans: composition of the expectations by even-expectations.compose, a general lemma in spite of its module; the constants multiply.'''
 
 [[input]]
 kind = "definition"
@@ -30,6 +31,16 @@ ref = "commutant"
 [[input]]
 kind = "definition"
 ref = "finite-index"
+
+[[input]]
+kind = "module"
+name = "compose"
+ref = "even-expectations.compose"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N P M : VonNeumannAlgebra H} {E₁ E₂ : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (h₁ : IsNormalExpectation P M E₁) (h₂ : IsNormalExpectation N P E₂) {a b : ℝ} (hb : 0 ≤ b)
+    (hE₁ : ∀ x ∈ M, 0 ≤ x → a • x ≤ E₁ x) (hE₂ : ∀ x ∈ P, 0 ≤ x → b • x ≤ E₂ x) :
+    IsNormalExpectation N M (E₂ ∘ E₁) ∧ ∀ x ∈ M, 0 ≤ x → (a * b) • x ≤ E₂ (E₁ x)'''
 
 [[output]]
 name = "main"

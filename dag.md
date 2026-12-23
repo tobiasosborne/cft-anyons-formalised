@@ -313,14 +313,14 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [disjoint-endomorphism-bound](modules/disjoint-endomorphism-bound/module.toml) | Finite two-interval index bounds the number of disjoint transportable endomorphisms |  | index-lower-bound, intertwiner-slices, spatial-split-from-split-property, split-arc-algebras | none | verified |
 | [domination-inequality](modules/domination-inequality/module.toml) | V1: the domination defect and the cost of preparing a positive operator from one vector bound each other | PR2 | none | mathlib-cfc-calculus, mathlib-cfc-order | verified |
 | [domination-test](modules/domination-test/module.toml) | V2: vanishing domination defect, preparation from one vector and separation by effects | PR2 | domination-inequality | mathlib-cfc-calculus, mathlib-cfc-exp | verified |
-| [dual-expectation](modules/dual-expectation/module.toml) | Finite index of the commutants |  | none | none | draft |
-| [eigenvalue-compression](modules/eigenvalue-compression/module.toml) | Ordered eigenvalues under the Loewner order and under compression, and the refinement step at the first power | PR95 | bottom-energies, spectral-gap | none | verified |
+| [graded-tensor-fock](modules/graded-tensor-fock/module.toml) | The graded tensor product of two Fock representations |  | none | none | verified |
 | [fock-representation-rules](modules/fock-representation-rules/module.toml) | Rules of a Fock representation: relations, second quantisation, parity, occupation basis |  | none | mathlib-well-ordering | verified |
+| [shale-stinespring](modules/shale-stinespring/module.toml) | Shale–Stinespring: implementers of real orthogonal maps with square summable antilinear part |  | fock-representation-rules | none | verified |
 | [even-algebra-rules](modules/even-algebra-rules/module.toml) | Rules of the even algebras: generators, locality, cyclicity, covariance |  | fock-representation-rules | none | verified |
 | [even-duality](modules/even-duality/module.toml) | Duality of the even algebras of a standard subspace |  | alternating-standard-subspace, even-algebra-rules, fock-representation-rules, real-commutant-criterion | mathlib-riesz-representation | verified |
-| [graded-tensor-fock](modules/graded-tensor-fock/module.toml) | The graded tensor product of two Fock representations |  | none | none | verified |
-| [shale-stinespring](modules/shale-stinespring/module.toml) | Shale–Stinespring: implementers of real orthogonal maps with square summable antilinear part |  | fock-representation-rules | none | verified |
 | [even-expectations](modules/even-expectations/module.toml) | Two averages with constant one half, and a finite index bound for two pairs of subspaces |  | even-algebra-rules, even-duality, fock-representation-rules, graded-tensor-fock, shale-stinespring | none | verified |
+| [dual-expectation](modules/dual-expectation/module.toml) | Finite index of the commutants, and composition |  | even-expectations | none | draft |
+| [eigenvalue-compression](modules/eigenvalue-compression/module.toml) | Ordered eigenvalues under the Loewner order and under compression, and the refinement step at the first power | PR95 | bottom-energies, spectral-gap | none | verified |
 | [half-parity](modules/half-parity/module.toml) | The parity of one summand on the even part, and conjugation by two fields |  | even-algebra-rules, even-expectations, fock-representation-rules, graded-tensor-fock, shale-stinespring | none | verified |
 | [even-index-four](modules/even-index-four/module.toml) | No constant larger than 1/4 for two pairs of subspaces |  | even-algebra-rules, expectation-basis, half-parity, index-lower-bound | none | verified |
 | [even-split](modules/even-split/module.toml) | A type I factor between the even algebras of two subspaces that a real rotation separates |  | even-algebra-rules, fock-representation-rules, graded-tensor-fock, shale-stinespring | none | verified |
@@ -776,14 +776,14 @@ graph BT
   disjoint-endomorphism-bound["disjoint-endomorphism-bound<br/>verified"]
   domination-inequality["domination-inequality<br/>verified"]
   domination-test["domination-test<br/>verified"]
-  dual-expectation["dual-expectation<br/>draft"]
-  eigenvalue-compression["eigenvalue-compression<br/>verified"]
+  graded-tensor-fock["graded-tensor-fock<br/>verified"]
   fock-representation-rules["fock-representation-rules<br/>verified"]
+  shale-stinespring["shale-stinespring<br/>verified"]
   even-algebra-rules["even-algebra-rules<br/>verified"]
   even-duality["even-duality<br/>verified"]
-  graded-tensor-fock["graded-tensor-fock<br/>verified"]
-  shale-stinespring["shale-stinespring<br/>verified"]
   even-expectations["even-expectations<br/>verified"]
+  dual-expectation["dual-expectation<br/>draft"]
+  eigenvalue-compression["eigenvalue-compression<br/>verified"]
   half-parity["half-parity<br/>verified"]
   even-index-four["even-index-four<br/>verified"]
   even-split["even-split<br/>verified"]
@@ -1742,19 +1742,20 @@ graph BT
   spatial-split-from-split-property --> disjoint-endomorphism-bound
   split-arc-algebras --> disjoint-endomorphism-bound
   domination-inequality --> domination-test
-  bottom-energies --> eigenvalue-compression
-  spectral-gap --> eigenvalue-compression
+  fock-representation-rules --> shale-stinespring
   fock-representation-rules --> even-algebra-rules
   alternating-standard-subspace --> even-duality
   even-algebra-rules --> even-duality
   fock-representation-rules --> even-duality
   real-commutant-criterion --> even-duality
-  fock-representation-rules --> shale-stinespring
   even-algebra-rules --> even-expectations
   even-duality --> even-expectations
   fock-representation-rules --> even-expectations
   graded-tensor-fock --> even-expectations
   shale-stinespring --> even-expectations
+  even-expectations --> dual-expectation
+  bottom-energies --> eigenvalue-compression
+  spectral-gap --> eigenvalue-compression
   even-algebra-rules --> half-parity
   even-expectations --> half-parity
   fock-representation-rules --> half-parity
