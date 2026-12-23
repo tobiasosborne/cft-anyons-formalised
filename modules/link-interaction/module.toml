@@ -1,0 +1,135 @@
+id = "link-interaction"
+title = "A local interaction of spins and links with any low band"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["A19"]
+source_files = ["research/static-links.md", "research/reviews/static-links.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.LinkInteraction"
+prover = ""
+reviewer = ""
+notes = '''A19 §2 for a constant number d of letters. Any finite graph with cut sizes at least one is allowed, with parallel edges and loops; the source has connected simple graphs. So n = 2 with two parallel edges is included, which the ring of two vertices needs.
+The ring (output ring) needs that K commutes with the shift. Otherwise the band of the ring of links need not be K: for n = 2 and K = 1 + Z₀ the graph has the band {0,0,2,2} and the ring {0,0,0,0} (computed, audits/2026-12-23-static-definitions.md, not proved).
+The terms of the ring at all sites are translates of one another for every K, by definition. K is supplied: nothing here makes K local or selects it. Output pair is the last step of A19 §2 with the expansion of A20 §1 in Hermitian matrices, for every K and τ.
+Order of work, ruled by the advisor: output pair first, since static-site-hamiltonian rests on it.'''
+
+[[input]]
+kind = "definition"
+ref = "link-label"
+
+[[input]]
+kind = "definition"
+ref = "weyl-phase"
+
+[[input]]
+kind = "definition"
+ref = "weyl-word"
+
+[[input]]
+kind = "definition"
+ref = "weyl-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "monomial-operator"
+
+[[input]]
+kind = "definition"
+ref = "cut-size"
+
+[[input]]
+kind = "definition"
+ref = "cut-coefficient"
+
+[[input]]
+kind = "definition"
+ref = "link-root"
+
+[[input]]
+kind = "definition"
+ref = "link-space"
+
+[[input]]
+kind = "definition"
+ref = "link-move"
+
+[[input]]
+kind = "definition"
+ref = "link-interaction"
+
+[[input]]
+kind = "definition"
+ref = "link-cost"
+
+[[input]]
+kind = "definition"
+ref = "link-insertion"
+
+[[input]]
+kind = "definition"
+ref = "link-letter"
+
+[[input]]
+kind = "definition"
+ref = "link-ring-move"
+
+[[input]]
+kind = "definition"
+ref = "link-ring"
+
+[[input]]
+kind = "definition"
+ref = "link-ring-insertion"
+
+[[input]]
+kind = "definition"
+ref = "pair-placement"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-pair-energy"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "module"
+name = "band_expansion"
+ref = "bottom-band.main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] (D V W : E →L[ℂ] E) (hD : IsSelfAdjoint D) (hV : IsSelfAdjoint V) (hW : IsSelfAdjoint W) (J : X →ₗᵢ[ℂ] E) (hJ : D ∘L J.toContinuousLinearMap = 0) {g r : ℝ} (hg : 0 < g) (hr : 0 < r) (hgap : ∀ y ∈ (LinearMap.range J.toLinearMap)ᗮ, g * ‖y‖ ^ 2 ≤ (⟪y, D y⟫_ℂ).re) (hrV : r * ‖V‖ + r ^ 2 * ‖W‖ ≤ g / 8) : let J' := J.toContinuousLinearMap let res : ℂ → E →L[ℂ] E := fun w ↦ Ring.inverse (w • 1 - D) let a : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), w • (adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J') let m : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J' ∃ F : ℕ → X →L[ℂ] X, (∀ i, IsSelfAdjoint (F i)) ∧ F 0 = 0 ∧ F 1 = adjoint J' ∘L V ∘L J' ∧ (∀ i, ‖F i‖ ≤ g / r ^ i) ∧ (F 1 = 0 → ∀ G : X →L[ℂ] E, D ∘L G = V ∘L J' → adjoint J' ∘L G = 0 → F 2 = adjoint J' ∘L (W ∘L J' - V ∘L G)) ∧ (W = 0 → ∀ n, 0 < n → (∀ i < n, (∃ z : ℂ, a i = z • 1) ∧ ∃ z : ℂ, m i = z • 1) → (∀ i < n, ∃ z : ℂ, F i = z • 1) ∧ ∃ z : ℂ, F n = a n + z • 1) ∧ ∀ t : ℝ, 0 < t → t ≤ r / 2 → ∀ k : ℕ, IsBandApproximation (D + (t : ℂ) • V + ((t : ℂ) ^ 2) • W) (∑ i ∈ Finset.range (k + 1), ((t : ℂ) ^ i) • F i) J' (2 * t / r) (2 * g * (t / r) ^ (k + 1)) (7 * g / 8)'''
+
+[[output]]
+name = "main"
+type = '''{V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] {d : ℕ} [NeZero d] (s t : E → V) (hV : 2 ≤ Fintype.card V) (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S) (K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d)) (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) : let r : ℝ := (8 * max 1 ‖linkInteraction s t K‖)⁻¹ let N := Fintype.card V ∀ τ : ℝ, 0 < τ → τ ≤ r / 2 → ∃ e : ℝ, let L := ((τ⁻¹ ^ N : ℝ) : ℂ) • (linkCost V E d + (τ : ℂ) • linkInteraction s t K - (e : ℂ) • 1) 0 ≤ L ∧ (∃ ψ, ψ ≠ 0 ∧ L ψ = 0) ∧ IsBandApproximation L K (linkInsert V E d) (2 * τ / r) (4 * τ / r ^ (N + 1)) (3 / 4 * τ⁻¹ ^ N)'''
+statement = '''Let a finite graph have $n\ge2$ vertices $V$ and edges $E$ such that every proper nonempty set of vertices has positive cut size (\dref{cut-size}). Let $d\ge1$ and $K\ge0$ be an operator on $\ell^2$ of the words $V\to\Zmod d$ with nonzero kernel. Let $U$ be its interaction of spins and links (\dref{link-interaction}), $D$ the cost of the links (\dref{link-cost}), $J$ the insertion (\dref{link-insertion}) and $r=(8\max(1,\norm U))^{-1}$. For $0<\tau\le r/2$ there is $e\in\RR$ such that $L=\tau^{-n}(D+\tau U-e\one)$ is nonnegative with nonzero kernel and has the energy $K$ as a band (\dref{band-approximation}) with comparison map $J$, errors $2\tau/r$ and $4\tau/r^{n+1}$, and energies at least $\tfrac34\tau^{-n}$ off the band.'''
+lean = "CftAnyons.isBandApproximation_link"
+
+[[output]]
+name = "ring"
+type = '''{n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d) (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) {sh : SpinWords n d →L[ℂ] SpinWords n d} (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) : ∃ τ₀ c : ℝ, 0 < τ₀ ∧ ∀ τ : ℝ, 0 < τ → τ ≤ τ₀ → ∃ e : ℝ, 0 ≤ linkRing K τ - (e : ℂ) • 1 ∧ (∃ ψ, ψ ≠ 0 ∧ (linkRing K τ - (e : ℂ) • 1) ψ = 0) ∧ IsBandApproximation (linkRing K τ - (e : ℂ) • 1) K (linkRingInsert n d) (c * τ) (c * τ) (3 / 4 * τ⁻¹ ^ n)'''
+statement = '''Let $n\ge2$, $d\ge1$ and $K\ge0$ an operator on the words of $n$ spins (\dref{spin-word-space}) with nonzero kernel that commutes with the shift (\dref{bin-shift}). There are $\tau_0>0$ and $c\in\RR$ such that for $0<\tau\le\tau_0$ there is $e\in\RR$ for which the ring of links of $K$ at $\tau$ (\dref{link-ring}) minus $e\one$ is nonnegative with nonzero kernel and has the energy $K$ as a band (\dref{band-approximation}) with the insertion \dref{link-ring-insertion}, both errors $c\tau$, and energies at least $\tfrac34\tau^{-n}$ off the band.'''
+lean = "CftAnyons.isBandApproximation_linkRing"
+
+[[output]]
+name = "pair"
+type = '''{n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d) (τ : ℝ) : ∃ P Q : LinkLetter n d × LinkLetter n d → Matrix (LinkLetter n d) (LinkLetter n d) ℂ, (∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) ∧ pairEnergy n P Q = linkRing K τ'''
+statement = '''Let $n\ge2$, $d\ge1$, $K$ an operator on the words of $n$ spins and $\tau\in\RR$. There are Hermitian matrices $P_\alpha,Q_\alpha$ on the letters of the ring of links (\dref{link-letter}), $\alpha$ in the pairs of such letters, whose cyclic pair energy (\dref{cyclic-pair-energy}) is the ring of links of $K$ at $\tau$ (\dref{link-ring}).'''
+lean = "CftAnyons.exists_pairEnergy_eq_linkRing"
