@@ -159,18 +159,18 @@ theorem discAct_denom_mul (g h : SL) {w : ℂ} (hw : ‖w‖ ≤ 1) :
   field_simp
   ring
 
-/-- The matrices act as a group on the open unit disc. `db: disc-action` -/
-theorem discAct_mul (g h : SL) {w : ℂ} (hw : ‖w‖ < 1) :
+/-- The matrices act as a group on the closed unit disc. `db: disc-action` -/
+theorem discAct_mul (g h : SL) {w : ℂ} (hw : ‖w‖ ≤ 1) :
     discAct (g * h) w = discAct g (discAct h w) := by
-  have hd := discAct_denom_ne_zero h hw.le
-  have hd' := discAct_denom_ne_zero (g * h) hw.le
-  rw [discAct_denom_mul g h hw.le] at hd'
+  have hd := discAct_denom_ne_zero h hw
+  have hd' := discAct_denom_ne_zero (g * h) hw
+  rw [discAct_denom_mul g h hw] at hd'
   have hn : cayleyA (g * h) * w + cayleyB (g * h) =
       (cayleyA g * discAct h w + cayleyB g) * (conj (cayleyB h) * w + conj (cayleyA h)) := by
     rw [discAct, cayleyA_mul, cayleyB_mul]
     field_simp
     ring
-  rw [discAct, discAct_denom_mul g h hw.le, hn, mul_div_mul_right _ _ hd, ← discAct]
+  rw [discAct, discAct_denom_mul g h hw, hn, mul_div_mul_right _ _ hd, ← discAct]
 
 /-- On the circle the action is that of the net. `db: disc-action` -/
 theorem netCayley_smul (g : SL) (p : OnePoint ℝ) :

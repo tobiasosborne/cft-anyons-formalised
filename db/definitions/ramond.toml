@@ -27,7 +27,7 @@ lean_form = '''noncomputable def cayleyB (g : Matrix.SpecialLinearGroup (Fin 2) 
 id = "disc-action"
 term = "action of a real matrix on the disc"
 statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the Cayley coefficients $\alpha$ \dref{cayley-alpha} and $\beta$ \dref{cayley-beta}. For $w\in\CC$ with $\abs{w}\le1$ let $g\cdot w=\dfrac{\alpha w+\beta}{\conj{\beta}w+\conj{\alpha}}$.'''
-notes = '''The denominator is not zero for |w| ≤ 1. The action keeps the open disc and the circle, and it is a group action. On the circle it is the action of the net: C(g·p) = g·C(p) for the Cayley map C (net-cayley) and the Möbius action (net-mobius-action). g·0 = β/ᾱ. In Lean the formula is a total function, with the value 0 where the denominator vanishes.'''
+notes = '''The denominator is not zero for |w| ≤ 1. The action keeps the open disc and the circle, and it is a group action. −g acts as g, so the action depends on the Möbius map only. On the circle it is the action of the net: C(g·p) = g·C(p) for the Cayley map C (net-cayley) and the Möbius action (net-mobius-action). g·0 = β/ᾱ. In Lean the formula is a total function, with the value 0 where the denominator vanishes.'''
 lean = "CftAnyons.discAct"
 lean_status = "project"
 uses = ["cayley-alpha", "cayley-beta"]
@@ -38,7 +38,7 @@ lean_form = '''noncomputable def discAct (g : Matrix.SpecialLinearGroup (Fin 2) 
 id = "ramond-vector"
 term = "one-particle vector of a real periodic function"
 statement = '''Let $k\in\TurnSpace$ \dref{turn-space} and $y\in\ell^2(\NN)$. Then $y$ is the one-particle vector of the periodic function $k$ if $k(t)$ is real for almost every $t$, $y_0=\hat k(0)$, and $y_n=\sqrt2\,\conj{\hat k(n)}$ for all $n\ge1$, where $\hat k(n)=\int_0^1\ee^{-2\pi\ii nt}k(t)\,dt$.'''
-notes = '''The one-particle data of one real fermion with periodic functions (Ramond), next to majorana-vector for antiperiodic functions (Neveu–Schwarz). ‖y‖ = ‖k‖. The frequency of the coordinate n is n, not n + 1/2. The vectors of functions are those with real y₀, a real subspace of codimension one. The vector i δ₀ is orthogonal to it and belongs to no function. With it the coordinate 0 is a complex line, and the Fock representation of ℓ²(ℕ) can be used; the field of i δ₀ is a second, auxiliary zero mode, and the sector lives on the even part (ramond-irreducible).
+notes = '''The one-particle data of one real fermion with periodic functions (Ramond), next to majorana-vector for antiperiodic functions (Neveu–Schwarz). ‖y‖ = ‖k‖. The frequency of the coordinate n is n, not n + 1/2. The vectors of functions are those with real y₀, a real subspace of codimension one. The vector i δ₀ is orthogonal to it for the real part of the inner product, and belongs to no function. With it the coordinate 0 is a complex line, and the Fock representation of ℓ²(ℕ) can be used; the field of i δ₀ is a second, auxiliary zero mode, and the sector lives on the even part (ramond-irreducible).
 The factor at n = 0 is 1 and not √2, because the coefficient at 0 is its own conjugate.'''
 lean = "CftAnyons.IsRamondVector"
 lean_status = "project"
@@ -52,7 +52,7 @@ id = "ramond-cut"
 term = "periodic vector of an antiperiodic one, cut at a turn"
 statement = '''Let $a\in\RR$ and $x,y\in\ell^2(\NN)$. Then $y$ is the periodic vector of $x$ cut at $a$ if there are $f,k\in\TurnSpace$ such that $x$ is the one-particle vector of $f$ \dref{majorana-vector}, $y$ is the one-particle vector of the periodic function $k$ \dref{ramond-vector}, and $k(t)=\ee^{\pi\ii t}f(t)$ for almost every $t\in(a,a+1)$.'''
 notes = '''The function F(t) = exp(πit) f(t) of x is real and changes its sign with t ↦ t + 1. The cut takes F on (a, a+1) and continues it with period one. Every x has exactly one cut y at a, and x ↦ y is a real-linear isometry onto the vectors of periodic functions (ramond-one-particle.cut).
-For x localised in an arc that does not contain the point of a, another such a gives the same y up to a sign that does not depend on x (ramond-one-particle.sign). So the products of two fields of cuts do not depend on a. This is how the sector is defined on the even algebra of an arc.'''
+For x localised in an arc that does not contain the point of a, another such a gives the same y up to a sign that does not depend on x (ramond-one-particle.sign). The cut at a + 1 is −y for every x. So the products of two fields of cuts do not depend on a. This is how the sector is defined on the even algebra of an arc.'''
 lean = "CftAnyons.IsRamondCut"
 lean_status = "project"
 uses = ["ramond-vector", "majorana-vector", "turn-space"]
