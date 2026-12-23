@@ -11,6 +11,17 @@ $\NetMobius$ \dref{net-mobius-action}.
 
 (d) If $g$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$, $\theta\in\RR$, then $u(g)\delta_n=\ee^{\ii(n+1/2)\theta}\delta_n$ for all $n\in\NN$, where
 $\delta_n$ is the unit vector of $\ell^2(\NN)$ at $n$. The class of $g$ is $\NetRot{\theta}$ \dref{net-mobius-rotation}.
+
+\textbf{unit\_vectors.} There is a homomorphism $u$ of $SL(2,\RR)$ into the unitary group of $\ell^2(\NN)$ \dref{unitary} such that the following holds.
+
+(a) $u(-\one)=-\one$.
+
+(b) $g\mapsto u(g)x$ is continuous for every $x\in\ell^2(\NN)$.
+
+(c) For every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x$, $u(g)x\in\MajSp{gS}$ if and only if $x\in\MajSp{S}$ \dref{majorana-space}, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-action}.
+
+(e) Let $g\in SL(2,\RR)$, let $a,b,c,d$ be the entries of $g^{-1}$, with rows $(a,b)$ and $(c,d)$, and let $\alpha=\frac12(a+d+\ii(b-c))$ and $\beta=\frac12(d-a+\ii(b+c))$. Let $n\in\NN$, let $\delta_n$ be the unit vector of $\ell^2(\NN)$ at $n$, and let $f\in\TurnSpace$ \dref{turn-space} be such that $u(g)\delta_n$ is the one-particle vector of $f$ \dref{majorana-vector}. Then for almost every $t\in\RR/\ZZ$, with $z=\ee^{2\pi\ii t}$,
+\[f(t)=\frac1{\sqrt2\,(\conj\beta z+\conj\alpha)}\left(\Big(\frac{\alpha z+\beta}{\conj\beta z+\conj\alpha}\Big)^n+\Big(\frac{\alpha z+\beta}{\conj\beta z+\conj\alpha}\Big)^{-(n+1)}\right).\]
 \end{statement}
 
 \begin{proof}
@@ -186,6 +197,26 @@ $\TurnSpace$ with the same coefficients are equal \tref{mathlib-fourier-l2-basis
 $\iota u(g)\delta_n=S_g\iota\delta_n=\frac1{\sqrt2}(\conj\lambda\chi_n+\lambda\chi_{-n-1})=\iota(\lambda\delta_n)$. As $\iota$ is injective, $u(g)\delta_n=\lambda\delta_n$. The class of $g$ is $\NetRot{\theta}$ by \dref{net-mobius-rotation}.
 
 \qedstep{1} \pf $\langle1\rangle20$ for $u$ and (a), $\langle1\rangle21$ for (b), $\langle1\rangle25$ for (c), $\langle1\rangle27$ for (d).
+\end{proof}
+\begin{proof}[Proof of unit\_vectors]
+The notation and the steps $\langle1\rangle1$ to $\langle1\rangle27$ are those of the proof of the output exists. Let $u$ be the homomorphism of $\langle1\rangle20$. For $g\in SL(2,\RR)$ the numbers $\alpha,\beta$ of (e) are
+$\alpha_g,\beta_g$, and $\conj\beta z(t)+\conj\alpha=m_g(t)$.
+
+\step{1}{28} For $g\in SL(2,\RR)$ and $k\in\ZZ$, $(S_g\chi_k)(t)=m_g(t)^{-1}\big((\alpha_gz(t)+\beta_g)/m_g(t)\big)^k$ for almost every $t$. The base of the power is not zero.
+\pf By $\langle1\rangle8$ $(S_g\chi_k)(t)=m_g(t)^{-1}z(\tau_g(t))^k$ for almost every $t$. By $\langle1\rangle3$ $m_g(t)\ne0$ and $z(\tau_g(t))=(\alpha_gz(t)+\beta_g)/m_g(t)$, and this number has absolute value $1$.
+
+\step{1}{29} $\iota\delta_n=\frac1{\sqrt2}(\chi_n+\chi_{-n-1})$ for every $n\in\NN$.
+\pf By $\langle1\rangle13$ for $x=\delta_n$ both sides have the coefficients $1/\sqrt2$ at $n$ and at $-n-1$ and $0$ elsewhere, because every integer is $j$ or $-j-1$ for exactly one $j\in\NN$. In particular $n\ne-n-1$. Two
+elements of $\TurnSpace$ with the same coefficients are equal \tref{mathlib-fourier-l2-basis}.
+
+\step{1}{30} Let $g\in SL(2,\RR)$, $n\in\NN$ and $f\in\TurnSpace$ such that $u(g)\delta_n$ is the one-particle vector of $f$. Then $f=\frac1{\sqrt2}(S_g\chi_n+S_g\chi_{-n-1})$.
+\pf By \mref{majorana-one-particle.function} $f=\iota u(g)\delta_n$. By $\langle1\rangle20$ and $\langle1\rangle12$ this is $S_g\iota\delta_n$. Use $\langle1\rangle29$ and the linearity of $S_g$ in $\langle1\rangle8$.
+
+\step{1}{31} (e) holds.
+\pf Let $g$, $n$ and $f$ be as in (e). By $\langle1\rangle30$, and by $\langle1\rangle28$ for $k=n$ and for $k=-n-1$, for almost every $t$ the number $f(t)$ is $\frac1{\sqrt2}\,m_g(t)^{-1}(q^n+q^{-(n+1)})$ with
+$q=(\alpha_gz(t)+\beta_g)/m_g(t)$.
+
+\qedstep{1} \pf $\langle1\rangle20$ for $u$ and (a), $\langle1\rangle21$ for (b), $\langle1\rangle25$ for (c), $\langle1\rangle31$ for (e).
 \end{proof}
 \begin{remark}
 The set $S$ in (c) need not be measurable. The map $u$ does not descend to $\NetMobius$, by (a). The sign in (d) and the direction in (c) agree: the class $\NetRot{\theta}$ rotates counterclockwise, and $u(g)$ moves the
