@@ -106,7 +106,9 @@ theorem exists_sectorsRealised_majorana :
   obtain ⟨z, hz1, hz, hz0, ht⟩ := exists_puncture_inverseTwist_eq_neg
   refine ⟨u, D', P, hP, z, h1, hu, hD, hz1, ht, ?_⟩
   intro F H K _ _ _ _ _ _ _ _ _ c Ω hc j hj j₁ hj₁
-  obtain ⟨A, X₀, hA, hΩ, hrot, hrat, hstrip⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X₀, hA, hΩ, hrot, hrat, h'⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  have hstrip (t : ℝ) : (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X₀ t := by
+    first | exact h' t | exact h'.1 t
   obtain ⟨π, U, X, b, hs, hU, hb, hπ⟩ := exists_isCovariantSector_majoranaOdd hc hj hj₁
     (A := A.toCircleNet) hA (R := fun x ↦ A.U (mobiusRot (2 * Real.pi * x)))
     fun x r W hr ↦ hrot (2 * Real.pi * x) r W (by simpa using hr)
