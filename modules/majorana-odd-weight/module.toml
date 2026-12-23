@@ -1,0 +1,232 @@
+id = "majorana-odd-weight"
+title = "The odd part of the real free fermion has conformal weight one half"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "502c5c9a3852716b7e68b6588378efab3a41e8cd12780330e81e0a4eb95a15cc"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaOddWeight"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, efbe7193"
+notes = '''No upstream row states this module: it belongs to goal G11, the conformal weight of a sector, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. V(g,f) is the second quantisation of u(g) on the odd part, u the representation of the matrices of determinant one in spinor-mobius.exists. The full turn is u(-1) = -1, so parity, which is -1 on the odd part. The net A is any one with the algebras and the representation of majorana-even-net.net, as in majorana-diffeo-covariance.covariant. That the odd part is not equivalent to the vacuum is majorana-odd-sector.intertwiner. The energies of the odd occupation vectors are sums of an odd number of different n + 1/2, so the least one is 1/2.'''
+
+[[input]]
+kind = "module"
+name = "fock_unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "fock_parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "fock_basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "module"
+name = "even_invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "even_generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "even_commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "heat_sum"
+ref = "majorana-heat.sum"
+type = '''{t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "spinor"
+ref = "spinor-mobius.exists"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ n : ℕ, (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
+
+[[input]]
+kind = "module"
+name = "odd_sector"
+ref = "majorana-odd-sector.sector"
+type = '''{F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    {R : ℝ → unitary (H →L[ℂ] H)}
+    (hR : ∀ (x : ℝ) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ n : ℕ, r (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * (2 * Real.pi * x) * Complex.I) • lp.single 2 n 1) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ ξ, j ((R x : H →L[ℂ] H) ξ) = W (j ξ)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (U : ℝ → unitary (K →L[ℂ] K)) (X : K →L[ℂ] K)
+      (b : HilbertBasis {S : Finset ℕ // ¬ Even S.card} ℂ K),
+      A.IsCovariantSector R π U X (1 / 2) ∧
+      (∀ x : ℝ, (U x : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)) ∧
+      (∀ S, X (b S) = (Real.exp (-∑ n ∈ S.1, ((n : ℝ) + 1 / 2)) : ℂ) • b S) ∧
+      ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x))'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-projection"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[output]]
+name = "odd"
+type = '''{F H K : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : PSL) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K)),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (1 / 2) ∧
+      ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
+          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+            c f (c g (j₁ x))'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part} and $j_1\colon K\to F$ a linear isometry of a complex Hilbert space $K$ onto the orthogonal complement of $j(H)$. Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with representation $U$ and $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space} \dref{proper-circle-arc}. Suppose $jU(m)=Wj$ whenever $m\in\NetMobius$ \dref{net-mobius-group}, $r\in\BH{\ell^2(\NN)}$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$, $Wc(f)=c(rf)W$ for all $f$, and $rx\in\MajSp{mS}$ if and only if $x\in\MajSp{S}$, for every set $S$ of points of the circle and every $x$ \dref{net-mobius-action}. Then there are maps $\pi_I\colon\BH{H}\to\BH{K}$ for all proper arcs $I$ and a homomorphism $V$ of the covering group \dref{mobius-cover} into the unitaries of $K$ such that $(\pi,V)$ is an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}, $V$ has trace-class heat \dref{cover-trace-class-heat} and the conformal weight $\tfrac12$ \dref{conformal-weight}, and $j_1\pi_I(\adj{j}c(f)c(g)j)=c(f)c(g)j_1$ for every proper arc $I$ and all $f,g\in\MajSp{I}$.'''
+lean = "CftAnyons.exists_isMobiusSector_majoranaOdd"

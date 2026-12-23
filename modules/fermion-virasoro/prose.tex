@@ -1,0 +1,74 @@
+\modulehead{fermion-virasoro}{The Virasoro relations for the modes of one real fermion}
+Let \(\psi_k\), \(k\in\ZZ\), be the modes of one real fermion with the energies \(k+\varepsilon/2\) on \(V\) (\dref{fermion-modes}).
+Nothing is assumed on the parity of \(\varepsilon\in\ZZ\), and \(V=0\) is allowed. For \(n,k\in\ZZ\) let
+\[
+ w_n(k)=\tfrac12\max(2k+\varepsilon-n,0),\qquad c_n=\tfrac1{16}\text{ if }n=0\text{ and }\varepsilon\text{ is even},\quad c_n=0\text{ otherwise.}
+\]
+Then \dref{fermion-virasoro-operators} says \(L_nv=\sum_kw_n(k)\psi_{n-\varepsilon-k}\psi_kv+c_nv\). For a fixed \(v\) only finitely many
+terms are nonzero: \(w_n(k)=0\) for \(2k+\varepsilon\le n\), and \(\psi_kv=0\) for all large \(k\).
+
+\paragraph{One rule for all sums.} Let \(T\) be any linear map of \(V\). Then
+\[
+ \comm T{L_n}v=\sum_kw_n(k)\,\comm T{\psi_{n-\varepsilon-k}\psi_k}v ,\tag{1}
+\]
+a finite sum. Indeed \(TL_nv\) is the finite sum of the \(w_n(k)T\psi_{n-\varepsilon-k}\psi_kv\), plus \(c_nTv\), and \(L_nTv\) is the finite sum of the
+\(w_n(k)\psi_{n-\varepsilon-k}\psi_kTv\), plus \(c_nTv\). Subtract them over a finite set that contains the indices of the nonzero
+terms of both. Below, all commutators with the \(L_n\) are computed by (1).
+
+\paragraph{The commutator with a mode.} For linear maps \(\psi_a\psi_b\psi_k-\psi_k\psi_a\psi_b=\psi_a(\psi_b\psi_k+\psi_k\psi_b)-(\psi_a\psi_k+\psi_k\psi_a)\psi_b\).
+With \(a=m-\varepsilon-j\) and \(b=j\) the first anticommutator is \(\kron j{-k-\varepsilon}\one\) and the second is \(\kron j{m+k}\one\). So (1) with
+\(T=\psi_k\) gives
+\[
+ \comm{L_m}{\psi_k}v=\bigl(w_m(-k-\varepsilon)-w_m(m+k)\bigr)\psi_{k+m}v .
+\]
+Let \(y=2k+\varepsilon+m\). The two weights are \(\frac12\max(-y,0)\) and \(\frac12\max(y,0)\), and the difference is \(-\frac y2\) for every
+sign of \(y\). This is the output \texttt{mode}.
+
+\paragraph{The relations for \(m+n\ne0\).} Let \(C=\comm{L_m}{L_n}-(m-n)L_{m+n}\). With \(r=k+\varepsilon/2\) the Jacobi identity and
+\texttt{mode} give
+\[
+ \comm{\comm{L_m}{L_n}}{\psi_k}=\Bigl(\bigl(\tfrac n2+r\bigr)\bigl(\tfrac m2+r+n\bigr)-\bigl(\tfrac m2+r\bigr)\bigl(\tfrac n2+r+m\bigr)\Bigr)\psi_{k+m+n}
+ =-(m-n)\bigl(\tfrac{m+n}2+r\bigr)\psi_{k+m+n},
+\]
+so \(C\) commutes with every mode, hence with every product of two modes, and with \(L_0\) by (1). On the other hand
+\(\comm{L_0}{\psi_a\psi_b}=-(a+b+\varepsilon)\psi_a\psi_b\) by \texttt{mode}. For \(a=n-\varepsilon-b\) the factor is \(-n\), and (1) gives
+\(\comm{L_0}{L_n}=-nL_n\); the term \(c_n\) does not matter, since \(nc_n=0\). By the Jacobi identity \(\comm{L_0}C=-(m+n)C\). So
+\((m+n)C=0\) and \(C=0\).
+
+\paragraph{The relations for \(n=-m\).} Let \(m\ge0\) first. Let \(p_k=2k+\varepsilon\), \(B_k=\psi_{-\varepsilon-k}\psi_k\) and \(u(t)=\frac14\max(t,0)^2\). The
+anticommutation relation is \(B_k+B_{-\varepsilon-k}=\one\) for every \(k\), also for \(p_k=0\), where it says \(2B_k=\one\). By \texttt{mode}
+\(\comm{L_m}{\psi_{-m-\varepsilon-k}\psi_k}=\frac{p_k+m}2(B_k-B_{k+m})\), and the weight is \(w_{-m}(k)=\frac12\max(p_k+m,0)\). So (1) gives
+\[
+ \comm{L_m}{L_{-m}}v=\sum_ku(p_k+m)(B_kv-B_{k+m}v)=\sum_k\bigl(u(p_k+m)-u(p_k-m)\bigr)B_kv .
+\]
+Here the two parts are finite sums separately, because the weight vanishes for \(p_k\le-m\) and \(B_kv=0\) for large \(k\). In the
+second part \(k\) is replaced by \(k-m\). Now subtract \(2mL_0v=\sum_km\max(p_k,0)B_kv+2mc_0v\). For all integers \(p\)
+\[
+ u(p+m)-u(p-m)-m\max(p,0)=\begin{cases}\frac14(m-\abs p)^2,&\abs p<m,\\0,&\abs p\ge m.\end{cases}
+\]
+What is left is a sum over the finite set \(F=\{k:\abs{p_k}<m\}\). The reflection \(k\mapsto-\varepsilon-k\) maps \(F\) onto itself and changes the sign
+of \(p_k\), so by \(B_k+B_{-\varepsilon-k}=\one\)
+\[
+ \comm{L_m}{L_{-m}}v-2mL_0v=\Bigl(\tfrac18\sum_{k\in F}(m-\abs{p_k})^2-2mc_0\Bigr)v .
+\]
+
+\paragraph{The number.} Let \(P(m)=\sum_{0<p_k<m}(m-p_k)^2\). In \(P(m+2)\) put \(k=k'+1\). Then \(p_k=p_{k'}+2\), and \(P(m+2)\) is the sum of
+\((m-p_{k'})^2\) over \(-2<p_{k'}<m\). Compared with \(P(m)\) there is one new index: \(p_{k'}=-1\) for odd \(\varepsilon\), with the term
+\((m+1)^2\), and \(p_{k'}=0\) for even \(\varepsilon\), with the term \(m^2\). (For \(m=0\) and even \(\varepsilon\) there is no new index, and \(m^2=0\).) Since
+\(P(0)=P(1)=0\), induction in steps of two gives \(P(m)=\frac{m^3-m}6\) for odd \(\varepsilon\) and \(P(m)=\frac{m(m-1)(m-2)}6\) for even \(\varepsilon\). The
+sum over \(F\) is \(2P(m)\), plus \(m^2\) from \(p_k=0\) if \(\varepsilon\) is even. So it is \(\frac{m^3-m}3\) for odd and \(\frac{m^3-m}3+m\) for even
+\(\varepsilon\). As \(2mc_0=\frac m8\) for even \(\varepsilon\), the number in the bracket above is \(\frac{m^3-m}{24}\) in both cases. This is the Virasoro relation
+for \(n=-m\), \(m\ge0\), with the central element \(\frac12\one\). For \(m<0\) exchange the two operators: both sides change sign.
+
+\paragraph{The vacuum.} Let \(\psi_k\Omega=0\) for \(2k+\varepsilon>0\). If every \(k\) with \(2k+\varepsilon>n\) has \(2k+\varepsilon>0\), then all terms of the sum in
+\(L_n\Omega\) vanish and \(L_n\Omega=c_n\Omega\). This holds for all \(n\ge0\), and for \(n=-1\) if \(\varepsilon\) is odd, because then \(2k+\varepsilon\ne0\).
+
+\paragraph{Several fermions.} Let \(i\ne i'\). A mode of the family \(i\) anticommutes with each mode of the family \(i'\), so it commutes with
+products of two of them, and with \(L^{i'}_n\) by (1). So \(L^{i'}_n\) commutes with products of two modes of the family \(i\), and with \(L^i_m\)
+by (1). Hence \(\comm{\sum_iL^i_m}{\sum_{i'}L^{i'}_n}=\sum_i\comm{L^i_m}{L^i_n}\), and the relations of the single fermions add up. For
+empty \(\iota\) all terms are zero.
+
+\paragraph{Adjoints.} By the hypothesis, applied twice,
+\(\ip{\psi_{n-\varepsilon-k}\psi_kv}w=\ip v{\psi_{-k-\varepsilon}\psi_{k-n}w}\). Put \(k=j+n\). The product on the right becomes \(\psi_{-n-\varepsilon-j}\psi_j\), and the weight,
+a real number, is \(w_n(j+n)=w_{-n}(j)\). Summing over \(j\), and with the real number \(c_n=c_{-n}\), gives
+\(\ip{L_nv}w=\ip v{L_{-n}w}\).

@@ -1,0 +1,47 @@
+Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}, $e_0,e_1,\dots$ a Hilbert basis of $h$, $\psi_k$ the modes along it \dref{field-mode}, $D$ the space of the vectors with finitely many modes
+\dref{finite-mode-space} and $L_n$ the operators of the restricted modes \dref{fermion-virasoro-operators}. Let $a(f)=\frac12(c(f)+\ii\,c(\ii f))$ and $\adj{a}(f)=\frac12(c(f)-\ii\,c(\ii f))$, so that $\psi_n=a(e_n)$ and
+$\psi_{-n-1}=\adj{a}(e_n)$ for $n\in\NN$. Since $c(f)$ and $c(\ii f)$ are self-adjoint, $\adj{a}(f)$ is the adjoint of $a(f)$.
+
+\emph{Words.} For a finite list $l=(n_1,\dots,n_m)$ of natural numbers, possibly empty or with repetitions, let
+$$w(l)=\adj{a}(e_{n_1})\cdots\adj{a}(e_{n_m})\Omega,\qquad N(l)=\sum_{i=1}^m(2n_i+1).$$
+By \mref{fock-modes.modes}, $\Omega$ lies in $D$, the modes map $D$ into itself, and $\psi_k\Omega=0$ for $k\ge0$. So $L_n\Omega=0$ for all $n\ge-1$ by \mref{fermion-virasoro.vacuum} with $\varepsilon=1$. By
+\mref{fermion-virasoro.mode} with $m=0$, $\comm{L_0}{\adj{a}(e_n)}=(n+\frac12)\adj{a}(e_n)$ on $D$. Induction on the length of $l$ gives
+$$w(l)\in D,\qquad L_0w(l)=\tfrac12N(l)\,w(l).\eqno(1)$$
+For a word that is zero this says nothing. The words span $D$ by \mref{fock-modes.span}, and $D$ is dense by \mref{fock-modes.dense}. Hence a vector of $F$ that is orthogonal to all words is zero. We call this fact (T).
+
+\emph{The output} \textbf{main}. The Virasoro relations \dref{virasoro-relations} are \mref{fermion-virasoro.relations}. The adjoint relation is \mref{fermion-virasoro.adjoint}, because $\psi_k$ and $\psi_{-k-1}$ are adjoint to each
+other on $D$ by \mref{fock-modes.modes}. The statements on $\Omega$ and the density have been shown. By (1), $D$ is spanned by eigenvectors of $L_0$ with eigenvalues $\frac n2$, $n\in\NN$.
+
+\emph{A test for eigenvectors.} For $E\in\CC$ and $v\in F$ let $O(E,v)$ be the statement that $\ip{w(l)}{v}=0$ for every list $l$ with $\frac12N(l)\ne E$. We show:
+\begin{enumerate}[label=(\alph*)]
+\item for $v\in D$, $L_0v=Ev$ if and only if $O(E,v)$;
+\item if $O(E,v)$ holds, then $v\in D$.
+\end{enumerate}
+For (a) let $v\in D$. Since $L_0$ is symmetric on $D$ and $N(l)$ is real, (1) gives
+$$\ip{w(l)}{L_0v-Ev}=\bigl(\tfrac12N(l)-E\bigr)\ip{w(l)}{v}\quad\text{for every list $l$.}$$
+By (T), $L_0v=Ev$ if and only if the right side vanishes for all $l$, and this is $O(E,v)$. In particular, (1) and (a) give
+$$\ip{w(l)}{w(l')}=0\quad\text{if }N(l)\ne N(l').\eqno(2)$$
+For (b) let $k\in\NN$ with $k\ge\abs E$. For every list $l$, $\ip{w(l)}{\psi_kv}=\ip{\adj{a}(e_k)w(l)}{v}$, and $\adj{a}(e_k)w(l)$ is the word of the list $l'$ with $k$ put in front of $l$. Since
+$\frac12N(l')=k+\frac12+\frac12N(l)>\abs E$, the inner product vanishes by $O(E,v)$. By (T), $\psi_kv=0$. This holds for all $k\ge\abs E$, so $v\in D$.
+
+\emph{The output} \textbf{rotation}. Let $r_\theta$ and $W_\theta$ be as in the statement. As $r_\theta$ is complex linear, $W_\theta\adj{a}(f)=\adj{a}(r_\theta f)W_\theta$, so
+$W_\theta\adj{a}(e_n)=\ee^{\ii(n+1/2)\theta}\adj{a}(e_n)W_\theta$. With $W_\theta\Omega=\Omega$, induction on the length gives $W_\theta w(l)=\ee^{\ii N(l)\theta/2}w(l)$. We claim
+$$\ip{w(l)}{W_\theta v}=\ee^{\ii N(l)\theta/2}\ip{w(l)}{v}\quad\text{for every list $l$ and every }v\in F.\eqno(3)$$
+Both sides are linear and continuous in $v$, so it is enough to take $v=w(l')$. Then the left side is $\ee^{\ii N(l')\theta/2}\ip{w(l)}{w(l')}$. This is the right side if $N(l')=N(l)$, and otherwise both sides vanish by (2). From
+(3),
+$$\ip{w(l)}{W_\theta v-\ee^{\ii E\theta}v}=\bigl(\ee^{\ii N(l)\theta/2}-\ee^{\ii E\theta}\bigr)\ip{w(l)}{v}.$$
+If $O(E,v)$ holds, the right side is $0$ for all $l$ and $\theta$, and $W_\theta v=\ee^{\ii E\theta}v$ by (T). Conversely let $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta$ and let $z=\frac12N(l)-E\ne0$. For $\theta=1/\abs z$ the
+number $\ii z\theta$ has absolute value $1$, so it is not in $2\pi\ii\ZZ$ and $\ee^{\ii z\theta}\ne1$. So the first factor on the right is not $0$ for this $\theta$, and $\ip{w(l)}{v}=0$. This is $O(E,v)$. So the condition on the
+$W_\theta$ is equivalent to $O(E,v)$. By (a) and (b), $O(E,v)$ is equivalent to $v\in D$ and $L_0v=Ev$. The number $E$ was arbitrary; if it is not of the form $\frac n2$, both sides say $v=0$.
+
+\emph{The two lowest eigenvalues.} $N(l)=0$ only for the empty list. If $N(l)=1$, then $l$ has exactly one entry, because every entry contributes at least $1$, and this entry is $0$. The two words are $\Omega$ and
+$\adj{a}(e_0)\Omega=c(e_0)\Omega$, because $a(e_0)\Omega=0$. Both are unit vectors, the second because $c(e_0)$ is self-adjoint with square $\one$. Let $l_0$ be one of these two lists, and let $v\in D$ with
+$L_0v=\frac12N(l_0)v$. Let $x=v-\ip{w(l_0)}{v}w(l_0)$. Then $\ip{w(l_0)}{x}=0$ since $\norm{w(l_0)}=1$. If $l\ne l_0$, then $N(l)\ne N(l_0)$, and $\ip{w(l)}{x}=0$ by (a) and (2). So $x=0$ by (T), and $v$ is a multiple of
+$w(l_0)$. The converse is (1). These are the first two claims of \textbf{energies}.
+
+\emph{Parity.} Let $P$ be a self-adjoint bounded operator with $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for all $f\in h$ \mref{fock-representation-rules.exists_parity}. Then $P\adj{a}(e_n)=-\adj{a}(e_n)P$, so
+$Pw(l)=(-1)^mw(l)$ for a list of length $m$, and $(-1)^m=(-1)^{N(l)}$, because $N(l)$ is a sum of $m$ odd numbers. Let $v\in D$, $v\ne0$ and $L_0v=Ev$. By (T) there is a list $l_1$ with $\ip{w(l_1)}{v}\ne0$. By (a),
+$E=\frac n2$ with $n=N(l_1)$. For every list $l$,
+$$\ip{w(l)}{Pv-(-1)^nv}=\bigl((-1)^{N(l)}-(-1)^n\bigr)\ip{w(l)}{v}=0,$$
+because $\ip{w(l)}{v}=0$ if $N(l)\ne n$. So $Pv=(-1)^nv$ by (T). Let $j$ be an even part \dref{fock-even-part}. By \mref{fock-representation-rules.parity}, $v$ lies in $j(H)$ if and only if $Pv=v$, and it is orthogonal to
+$j(H)$ if and only if $Pv=-v$. As $v\ne0$, the first means that $n$ is even, that is $E\in\NN$, and the second that $n$ is odd, that is $E\in\NN+\frac12$. This completes \textbf{energies}.

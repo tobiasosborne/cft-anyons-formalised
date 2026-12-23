@@ -1,0 +1,531 @@
+id = "multiplet-symmetries"
+title = "Finite groups of orthogonal matrices act on the even net of n real free fermions"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "0ba6187e475f1fa6fbc5471d0917889661c8053672f0a1c30f5467701c200250"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MultipletSymmetries"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 60b032c5"
+notes = '''Exception granted by the advisor, goal G10 (modules/fixed-point-net/plan.md): no upstream row. The statement is by the orchestrator of G10 and was approved by the advisor on 2026-12-23. It is an input of orthogonal-fixed-points.
+A real matrix M acts on the one-particle space by (Mf)_i = Σ_k M_ik f_k. For orthogonal M it is unitary and maps every localised space into itself, because the localised spaces are real subspaces. It commutes with the maps R_g of multiplet-diffeos.exists, because one real-linear map serves all components, clause (k) there. So the second quantisation of M and an implementer of R_g commute up to a phase.
+G is the image of O and can be smaller than O: M and -M have the same restriction to the even part. The statement does not say what the kernel is.
+The Möbius representation of A commutes with G exactly, the implementers of the diffeomorphisms only up to phases.
+O is finite because the net of fixed points needs it. Nothing is said on fixed points or sectors here.'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "equivariant-diffeomorphism-covariance"
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-one-pair-finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_localisation"
+ref = "majorana-multiplet.localisation"
+type = '''(ι : Type*) [Fintype ι] :
+    IsFermionicLocalisation (majoranaMultipletSpace ι)'''
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_basis"
+ref = "majorana-multiplet.basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_split"
+ref = "majorana-multiplet.split"
+type = '''(ι : Type) [Fintype ι] {I J : ProperArc}
+    (hJ : J.CompactlyInside I) :
+    ∃ R : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ]
+        WithLp 2 ((PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) × PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ x ∈ majoranaMultipletSpace ι I.compl, R x = WithLp.toLp 2 (x, 0)) ∧
+      (∀ x ∈ majoranaMultipletSpace ι J, R x = WithLp.toLp 2 (0, x)) ∧
+      ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "multiplet_diffeos_exists"
+ref = "multiplet-diffeos.exists"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] :
+    ∃ (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary
+        ((PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2))
+      (R : circleDiffeoGroup → ((PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ]
+        PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+      ((u (-1) : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) = -1) ∧
+      (∀ x, Continuous fun g ↦ (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+      (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x),
+        (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x ∈ majoranaMultipletSpace ι
+          ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+            x ∈ majoranaMultipletSpace ι S) ∧
+      (∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+          !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+        ∀ (n : ℕ) (i : ι), (u g : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)
+            (PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)) =
+          Complex.exp ((n + 1 / 2) * θ * Complex.I) • PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)) ∧
+      (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x),
+        R g x ∈ majoranaMultipletSpace ι (g.val '' S) ↔ x ∈ majoranaMultipletSpace ι S) ∧
+      (∀ g g' : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R g' x) = σ • R (g * g') x) ∧
+      (∀ (g : circleDiffeoGroup) (I : ProperArc),
+        closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+          ∃ σ : ℤˣ, ∀ x ∈ majoranaMultipletSpace ι I.compl, R g x = σ • x) ∧
+      (∀ (g : circleDiffeoGroup) (κ : Type)
+        (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R g (e k) + Complex.I • R g (Complex.I • e k)‖ ^ 2) ∧
+      (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : (Fin n → ℝ) → ℝ → ℝ) (d : S → circleDiffeoGroup),
+        (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ Φ p.1 p.2) (s, t)) →
+        (∀ (s : S) (t : ℝ), (d s).val (circleTurnPoint t) = circleTurnPoint (Φ s t)) →
+        (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (d s) x) ∧
+        ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
+          Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
+            Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+      (∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+        (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
+          ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+      ∀ g : circleDiffeoGroup, ∃ Q : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2, ∀ x i, R g x i = Q (x i)'''
+
+[[input]]
+kind = "module"
+name = "mobius_diffeo_mem"
+ref = "mobius-diffeo.mem"
+type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
+    ∃ g : circleDiffeoGroup, ∀ p, g.val p = m • p'''
+
+[[input]]
+kind = "module"
+name = "localised_even_net_net"
+ref = "localised-even-net.net"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hneg : (u (-1) : h →L[ℂ] h) = -1)
+    (hcont : ∀ x, Continuous fun g ↦ (u g : h →L[ℂ] h) x)
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    {κ : Type*} (e : HilbertBasis κ ℂ h) {E : κ → ℝ} (hE : ∀ k, 0 ≤ E k)
+    (hrot : ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ k, (u g : h →L[ℂ] h) (e k) = Complex.exp (E k * θ * Complex.I) • e k)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ (A : LocalMobiusNet H) (b : HilbertBasis {S : Finset κ // Even S.card} ℂ H),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) ∧
+      j A.vacuum = Ω ∧ b ⟨∅, by simp⟩ = A.vacuum ∧
+      (∀ (θ : ℝ) (S : {S : Finset κ // Even S.card}), (A.U (mobiusRot θ) : H →L[ℂ] H) (b S) =
+        Complex.exp (θ * (∑ k ∈ S.1, E k : ℝ) * Complex.I) • b S) ∧
+      ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+        W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+          ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
+            W (j x)'''
+
+[[input]]
+kind = "module"
+name = "localised_even_net_noncommutative"
+ref = "localised-even-net.noncommutative"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h] (hV : IsFermionicLocalisation V)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) (I : ProperArc) :
+    ∃ a ∈ evenAlgebra c j (V I), ∃ b ∈ evenAlgebra c j (V I), ¬ Commute a b'''
+
+[[input]]
+kind = "module"
+name = "localised_even_duality_haag"
+ref = "localised-even-duality.haag"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V) (hc : IsFockRep c Ω)
+    (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "localised_even_duality_additive"
+ref = "localised-even-duality.additive"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h] (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsStronglyAdditive'''
+
+[[input]]
+kind = "module"
+name = "localised_even_index_split"
+ref = "localised-even-index.split"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type u} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h] (hV : IsFermionicLocalisation V) {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
+      Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.HasSplitProperty'''
+
+[[input]]
+kind = "module"
+name = "localised_even_index_bound"
+ref = "localised-even-index.bound"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h]
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
+      Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
+        ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
+
+[[input]]
+kind = "module"
+name = "localised_even_covariance_implementers"
+ref = "localised-even-covariance.implementers"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (R : circleDiffeoGroup → (h ≃ₗᵢ[ℝ] h))
+    (hRV : ∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : h),
+      R g x ∈ V (g.val '' S) ↔ x ∈ V S)
+    (hRmul : ∀ g g' : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R g' x) = σ • R (g * g') x)
+    (hRloc : ∀ (g : circleDiffeoGroup) (I : ProperArc),
+      closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+        ∃ σ : ℤˣ, ∀ x ∈ V I.compl, R g x = σ • x)
+    (hRsum : ∀ g : circleDiffeoGroup,
+      Summable fun k ↦ ‖R g (e k) + Complex.I • R g (Complex.I • e k)‖ ^ 2)
+    (hRfam : ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : (Fin n → ℝ) → ℝ → ℝ)
+      (d : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ Φ p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (d s).val (circleTurnPoint t) = circleTurnPoint (Φ s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (d s) x) ∧
+      ∀ s₀ : S, Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
+          Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    (hRu : ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
+        ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : h →L[ℂ] h) x)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    (hU : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+        W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+          ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
+            W (j x)) :
+    ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      (LocalImplementers A.toCircleNet circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+        (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+          (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
+        ∀ m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ, ∃ g : circleDiffeoGroup,
+          (∀ p, g.val p = m • p) ∧
+            ∃ z : ℂ, ‖z‖ = 1 ∧ (U g : H →L[ℂ] H) = z • (A.U m : H →L[ℂ] H)) ∧
+      ∀ g, ∃ W : F ≃ₗᵢ[ℂ] F, (∀ f x, W (c f x) = c (R g f) (W x)) ∧
+        ∀ x, j ((U g : H →L[ℂ] H) x) = W (j x)'''
+
+[[input]]
+kind = "module"
+name = "multiplet_completely_rational_sum"
+ref = "multiplet-completely-rational.sum"
+type = '''(ι : Type*) [Finite ι] {t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset (ℕ × ι) ↦ Real.exp (-(t * ∑ k ∈ S, ((k.1 : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "majorana_heat_diagonal"
+ref = "majorana-heat.diagonal"
+type = '''{ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (b : HilbertBasis ι ℂ H) (o : ι) (E : ι → ℝ) (hE : ∀ i, 0 ≤ E i)
+    (ho : ∀ i, E i = 0 ↔ i = o) (hs : ∀ t : ℝ, 0 < t → Summable fun i ↦ Real.exp (-(t * E i)))
+    (R : ℝ → unitary (H →L[ℂ] H))
+    (hR : ∀ t i, (R t : H →L[ℂ] H) (b i) = Complex.exp (t * E i * Complex.I) • b i) :
+    ∃ X : H →L[ℂ] H, (∀ i, X (b i) = (Real.exp (-E i) : ℂ) • b i) ∧
+      NetDynamics (b o) (fun x ↦ R (2 * Real.pi * x)) X ∧
+      ∀ t, (R t : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "heat_weight_spaces_trace_class"
+ref = "heat-weight-spaces.trace_class"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)} {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hX : NetDynamics Ω R X)
+    (hU : ∀ t : ℝ, (U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) :
+    HasTraceClassRotationHeat U'''
+
+[[input]]
+kind = "module"
+name = "heat_weight_spaces_unique_vacuum"
+ref = "heat-weight-spaces.unique_vacuum"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H} {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    (hX : NetDynamics A.vacuum R X)
+    (hU : ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) : A.HasUniqueVacuum'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "fock_isometry_even"
+ref = "fock-isometry.even"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} {H H₂ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj : IsEvenPart c Ω j) (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (u : h →ₗᵢ[ℂ] h₂) {U : F →ₗᵢ[ℂ] F₂} (hU : U Ω = Ω₂) (hUc : ∀ f x, U (c f x) = c₂ (u f) (U x)) :
+    ∃! V : H →ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+
+[[input]]
+kind = "module"
+name = "even_algebra_rules_covariance"
+ref = "even-algebra-rules.covariance"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂}
+    {R : h → h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x))
+    (V : H ≃ₗᵢ[ℂ] H₂) (hV : ∀ x, j₂ (V x) = U (j x)) (W : Set h) :
+    V.conjStarAlgEquiv '' (evenAlgebra c j W : Set (H →L[ℂ] H)) =
+      (evenAlgebra c₂ j₂ (R '' W) : Set (H₂ →L[ℂ] H₂))'''
+
+[[input]]
+kind = "module"
+name = "even_algebra_rules_mono"
+ref = "even-algebra-rules.mono"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (j : H →ₗᵢ[ℂ] F) {V W : Set h}
+    (hVW : V ⊆ closure (Submodule.span ℝ W : Set h)) : evenAlgebra c j V ≤ evenAlgebra c j W'''
+
+[[output]]
+name = "exists"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {F H : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (O : Subgroup (Matrix.orthogonalGroup ι ℝ)) [Finite O] :
+    ∃ (A : LocalMobiusNet H) (G : Subgroup (unitary (H →L[ℂ] H))),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+      j A.vacuum = Ω ∧
+      A.HasUniqueVacuum ∧ A.IsCompletelyRational ∧ HasTraceClassRotationHeat A.U ∧
+      A.toCircleNet.IsHaagDual ∧ (∀ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) ∧
+      Finite G ∧ A.IsSymmetryGroup G ∧
+      (∀ u : unitary (H →L[ℂ] H), u ∈ G ↔ ∃ M ∈ O, ∃ W : F →L[ℂ] F, W Ω = Ω ∧
+        (∀ f f' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+          (∀ i, f' i = ∑ k, (M.val i k : ℂ) • f k) → W * c f = c f' * W) ∧
+        ∀ x, j ((u : H →L[ℂ] H) x) = W (j x)) ∧
+      A.IsDiffeomorphismCovariantWith G'''
+statement = '''Let $\iota$ be a finite nonempty set, $(c,\Omega)$ a Fock representation of $\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $O$ be a finite group of real orthogonal matrices with rows and columns indexed by $\iota$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, with representation $U$ and vacuum $\omega$, and a finite group $G$ of unitaries on $H$ \dref{unitary} such that the following holds.
+
+(a) $A(I)=\EvenAlg{c}{\MultSp{\iota}{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-multiplet-space} \dref{proper-circle-arc}, and $j\omega=\Omega$.
+
+(b) Every vector that is invariant under $U$ is a multiple of $\omega$ \dref{net-vacuum-uniqueness}, $A$ is completely rational \dref{completely-rational-mobius-net}, the rotations have trace-class heat \dref{trace-class-rotation-heat}, the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} is Haag dual \dref{circle-net-haag-dual}, and every $A(I)$ contains an operator that is not a multiple of $\one$.
+
+(c) $G$ is a symmetry group of $A$ \dref{net-symmetry-group}.
+
+(d) A unitary $v$ on $H$ belongs to $G$ if and only if there are $M\in O$ and $W\in\BH{F}$ with $W\Omega=\Omega$, $Wc(f)=c(Mf)W$ for all $f\in\ell^2(\NN)^{\iota}$, where $(Mf)_i=\sum_{k\in\iota}M_{ik}f_k$, and $jv=Wj$.
+
+(e) $A$ is diffeomorphism covariant with implementers that commute with every member of $G$ up to a phase \dref{equivariant-diffeomorphism-covariance}.'''
+lean = "CftAnyons.exists_orthogonal_symmetries_multiplet"

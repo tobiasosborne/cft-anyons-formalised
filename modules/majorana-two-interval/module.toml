@@ -3,17 +3,18 @@ title = "The even part of the real free fermion has finite two-interval index"
 kind = "theorem"
 strand = "fermion"
 status = "verified"
-accepted_sha256 = "ff94703b570b342e2caf1e59097d8f1944a166e33e805517098c98d4cccfa118"
+accepted_sha256 = "498d940030e15b6c4e9bf51cd7a43cab46eade21aebd99e18fd552de376929b7"
 rows = []
 source_files = []
 source_commit = ""
+review_waived = "briefs/goals-2026-12-23.md @ 6c190ba4"
 lean_module = "CftAnyons.Results.Fermion.MajoranaTwoInterval"
 prover = "Claude Opus 5.6 (high)"
-reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-22, cc5e9dbc"
-notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3. M16 of the proposal, the part with arcs. I₁, I₂ are bounded arcs with disjoint closures. majorana-duality.two_arcs gives the two gaps I₃, I₄ and says that the dual algebra of the two arcs is the commutant of A(I₃) ∪ A(I₄); only this part of it is used.
-V_(I₃) ⊔ V_(I₄) is the space of I₃ ∪ I₄, which is standard, and its real orthocomplement is the space of I₁ ∪ I₂, because the rest of the circle is the four end points. R is the rotation of split-rotation for J = I₁ inside I = I₂.compl, so that I.compl = I₂. Then
-even-expectations.finite_index applies. The constant 1/4 is a bound. No value of an index is claimed (briefs/chiral-example.md, ruling 7).'''
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-23, 9531c6b9"
+notes = '''No upstream row; briefs/chiral-example.md, rulings 2 and 3, M16 of the proposal, the part with arcs.
+A corollary since 2026-12-23: localised-even-index.bound for V = majoranaSpace, the representation of spinor-mobius.exists and the rotations of split-rotation.exists, by a ruling of the advisor on goal G4. The outputs are unchanged. review-1.md is on the direct proof that stood here before.
+The constant 1/4 is a bound. No value of an index is claimed (briefs/chiral-example.md, ruling 7).'''
 
 [[input]]
 kind = "definition"
@@ -30,6 +31,10 @@ ref = "even-algebra"
 [[input]]
 kind = "definition"
 ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
 
 [[input]]
 kind = "definition"
@@ -53,10 +58,6 @@ ref = "bounded-arc"
 
 [[input]]
 kind = "definition"
-ref = "circle-turn-point"
-
-[[input]]
-kind = "definition"
 ref = "two-arc-algebra"
 
 [[input]]
@@ -77,57 +78,72 @@ ref = "finite-index"
 
 [[input]]
 kind = "definition"
-ref = "commutant"
+ref = "net-mobius-action"
 
 [[input]]
 kind = "definition"
-ref = "standard-subspace"
-
-[[input]]
-kind = "definition"
-ref = "real-orthocomplement"
+ref = "unitary"
 
 [[input]]
 kind = "module"
-name = "finite_index"
-ref = "even-expectations.finite_index"
-type = '''∃ E : M → N normal conditional expectation, x/4 ≤ E x, for four subspaces and a rotation R'''
+name = "localised_even_index_bound"
+ref = "localised-even-index.bound"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    [Nontrivial h]
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈
+        V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (hR : ∀ I J : ProperArc, J.CompactlyInside I → ∃ R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h),
+      (∀ x ∈ V I.compl, R x = WithLp.toLp 2 (x, 0)) ∧ (∀ x ∈ V J, R x = WithLp.toLp 2 (0, x)) ∧
+      Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ)))) :
+    ∃ E : (H →L[ℂ] H) → (H →L[ℂ] H),
+      IsNormalExpectation (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂) E ∧
+        ∀ x ∈ A.twoArcDual I₁ I₂, 0 ≤ x → (4⁻¹ : ℝ) • x ≤ E x'''
 
 [[input]]
 kind = "module"
-name = "two_arcs"
-ref = "majorana-duality.two_arcs"
-type = '''∃ I₃ I₄, (closure (I₁ ∪ I₂))ᶜ = I₃ ∪ I₄, disjoint closures, x ∈ twoArcDual I₁ I₂ ↔ x commutes with A(I₃) and A(I₄)'''
+name = "one"
+ref = "majorana-multiplet.one"
+type = ''': IsFermionicLocalisation majoranaSpace'''
 
 [[input]]
 kind = "module"
-name = "rotation"
+name = "spinor_mobius"
+ref = "spinor-mobius.exists"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ n : ℕ, (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
+
+[[input]]
+kind = "module"
+name = "split_rotation"
 ref = "split-rotation.exists"
-type = '''J ⋐ I → ∃ R, R x = (x, 0) on V_(I.compl), R x = (0, x) on V_J, with square summable defect'''
-
-[[input]]
-kind = "module"
-name = "standard"
-ref = "majorana-one-particle.standard"
-type = '''V_S is standard, if S and its complement have interior points'''
-
-[[input]]
-kind = "module"
-name = "mono"
-ref = "majorana-one-particle.mono"
-type = '''S ∖ T finite → V_S ≤ V_T'''
-
-[[input]]
-kind = "module"
-name = "compl"
-ref = "majorana-one-particle.compl"
-type = '''V_S^⊥ = V_(Sᶜ), if the set of turns that map into S is Borel'''
-
-[[input]]
-kind = "module"
-name = "union"
-ref = "majorana-one-particle.union"
-type = '''V_(S ∪ T) = V_S ⊔ V_T, if the set of turns that map into S is Borel'''
+type = '''{I J : ProperArc} (hJ : J.CompactlyInside I) :
+    ∃ R : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] WithLp 2 (lp (fun _ : ℕ ↦ ℂ) 2 × lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (x, 0)) ∧
+      (∀ x ∈ majoranaSpace (J : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (0, x)) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2'''
 
 [[output]]
 name = "bound"

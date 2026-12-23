@@ -1,0 +1,198 @@
+id = "mobius-sectors-realised"
+title = "Finitely many Möbius covariant sectors at punctures with the twists of their conformal weights"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "0a1b5bd803371ff1c50261c2530e78eb0526cfa8b792bc4d0c770352e62a75d1"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MobiusSectorsRealised"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, efbe7193"
+notes = '''No upstream row states this module: it belongs to goal G11, the conformal weight of a sector, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. conformal-net-sectors.main with the data of conformal-weight.heat. What was supplied there is now fixed by the sector: V is unique for π (mobius-sector-unique.unique), so the rotations, the heat and the number h are invariants, and the vacuum with shifted energies is no longer an instance. The vacuum itself, of weight 0, may still stand at a simple puncture of twist 1 other than the unit. The twist of a puncture is defined through the inverse twist of the library, see the notes of conformal-net-sectors. Hypotheses that remain on a sector: those of mobius-sector, among them that V exists with positive energy, and trace-class heat. On paper V exists for every sector of a diffeomorphism covariant net (notes of mobius-sector). What may be said outside, beginning with "We expect" until this module is verified: take a completely rational, Haag dual local conformal net with trace-class heat, finitely many irreducible Möbius covariant positive-energy sectors with finite characters and conformal weights h_i, and a unitary fusion category 𝒞. Suppose that Z(𝒞) has pairwise non-isomorphic simple objects, not the unit, with the twists e^{2πih_i}. Put the vacuum at the unit and the sectors at these objects. Then for every ℓ < 1 one sequence of lattice models, whose Hamiltonians are built from the energies of the sectors, has as its scaling limit the vacuum and all these sectors, each with its own L₀, whose lowest value in the sector i is h_i. Local observables of the limit are compared with the net for arcs shorter than ℓ turns, as far as they reduce the sectors. Not to be used: "the conformal weights are derived from 𝒞, or predicted by the lattice", since they enter through the supplied representations and the twist fixes them only modulo one; "ζ_i is the anyon of the sector i", since only the twists agree; "the lattice models are Möbius covariant in the limit", since only the rotations are recovered. Everything on the list of uniform-inverse-sectors stays forbidden, except that Möbius covariant sectors and conformal weights may now be said of the hypotheses.'''
+
+[[input]]
+kind = "module"
+name = "sectors"
+ref = "conformal-net-sectors.main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H), A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+        A.IsCompletelyRational → HasTraceClassRotationHeat A.U → A.toCircleNet.IsHaagDual →
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        ∃ X₀ : H →L[ℂ] H,
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X₀ ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X₀ t) ∧
+          ∀ {ι : Type*} [Fintype ι] (S : ι → SectorData H) (ζ : ι → Puncture C),
+            (∀ s, (S s).IsSectorOf A.toCircleNet Rot) →
+            (∀ s x, ((S s).U x : _ →L[ℂ] _) = stripUnitary (S s).X (2 * Real.pi * x)) →
+            IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ)
+              (fun o ↦ o.elim 0 fun s ↦ (S s).spin) →
+            SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀ S ζ'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "conformal-weight.heat"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) (ht : HasTraceClassHeat V) {h : ℝ} (hh : HasConformalWeight V h) :
+    ∃! X : K →L[ℂ] K,
+      (∀ a : ℝ, ∀ ξ ∈ coverWeightSpace V a, X ξ = (Real.exp (-a) : ℂ) • ξ) ∧
+      A.toCircleNet.IsCovariantSector (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) π
+        (fun x ↦ V (rot x)) X h ∧
+      ∀ x : ℝ, (V (rot x) : K →L[ℂ] K) = stripUnitary X (2 * Real.pi * x)'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "covariant-sector"
+
+[[input]]
+kind = "definition"
+ref = "sector-of-net"
+
+[[input]]
+kind = "definition"
+ref = "sectors-realised"
+
+[[input]]
+kind = "definition"
+ref = "twist-matching"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (u : UnitSite C) (hu : IsGeneratingSite u.unitaryObj.obj.1) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H), A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+        A.IsCompletelyRational → HasTraceClassRotationHeat A.U → A.toCircleNet.IsHaagDual →
+        let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
+        ∃ X₀ : H →L[ℂ] H,
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X₀ ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X₀ t) ∧
+          ∀ {ι : Type*} [Fintype ι] (K : ι → Type w) [∀ i, NormedAddCommGroup (K i)]
+            [∀ i, InnerProductSpace ℂ (K i)] [∀ i, CompleteSpace (K i)]
+            (π : ∀ i, ProperArc → (H →L[ℂ] H) → (K i →L[ℂ] K i))
+            (V : ∀ i, mobiusCover →* unitary (K i →L[ℂ] K i)) (h : ι → ℝ) (ζ : ι → Puncture C),
+            (∀ i, A.IsMobiusSector (π i) (V i)) → (∀ i, HasTraceClassHeat (V i)) →
+            (∀ i, HasConformalWeight (V i) (h i)) →
+            IsTwistMatching (fun o : Option ι ↦ o.elim Puncture.unit ζ) (fun o ↦ o.elim 0 h) →
+            ∃ X : ∀ i, K i →L[ℂ] K i,
+              (∀ i a, ∀ ξ ∈ coverWeightSpace (V i) a, X i ξ = (Real.exp (-a) : ℂ) • ξ) ∧
+              (∀ i x, (V i (rot x) : K i →L[ℂ] K i) = stripUnitary (X i) (2 * Real.pi * x)) ∧
+              SectorsRealised u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet Rot X₀
+                (fun i ↦ { K := K i, π := π i, U := fun x ↦ V i (rot x), X := X i, spin := h i })
+                ζ'''
+statement = '''Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $u$ a unit site of $\cat$ \dref{unit-site} whose object $Y$ \dref{unit-site-object} is a generating site \dref{generating-site}. There are an object $D'$ of the unitary centre \dref{unitary-centre} and a standard solution of $Y$ with the underlying object of $D'$ \dref{standard-solution} which is a solution in the centre \dref{central-solution}, such that the following holds for all nets and lists. Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} with the representation $U$, whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, and which is diffeomorphism covariant \dref{diffeomorphism-covariant-net}: a local conformal net. Let $A$ be completely rational \dref{completely-rational-mobius-net}, let its rotations have trace-class heat \dref{trace-class-rotation-heat}, and let the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} be Haag dual \dref{circle-net-haag-dual}. Then there is $X_0\in\BH{H}$ with $X_0\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$ \dref{rotation-weight-space} and $U(\NetRot{t})=\Ug{X_0}{t}$ for every real $t$ \dref{net-mobius-rotation} \dref{strip-unitary}, such that the following holds. Let $(\pi_i,V_i)_{i\in I}$ be a finite family of irreducible Möbius covariant sectors of $A$ with positive energy \dref{mobius-sector}, with trace-class heat \dref{cover-trace-class-heat} and conformal weights $h_i$ \dref{conformal-weight}, and let $(\zeta_i)_{i\in I}$ be punctures \dref{standard-puncture} that together with the unit puncture \dref{unit-puncture} match the spins $h_i$ together with the spin $0$ of the vacuum \dref{twist-matching}: they are simple, pairwise non-isomorphic, not the unit, and the twist of $\zeta_i$ is $\ee^{2\pi\ii h_i}$. Then there are operators $X_i$ with $X_i\xi=\ee^{-a}\xi$ for every real $a$ and all $\xi$ in the weight space of $V_i$ for $a$ \dref{cover-weight-space}, and with $V_i$ of the rotation by $x$ turns \dref{mobius-cover-rotation} equal to $\Ug{X_i}{2\pi x}$ for every real $x$, such that the list of the $(\pi_i,V_i,X_i,h_i)$ with the vacuum is lattice realised at the $\zeta_i$ on $Y$ \dref{sectors-realised}. For every $\ell<1$ this is one model, which may depend on $\ell$, and it compares the interval algebras for arcs shorter than $\ell$ turns, as far as their elements reduce the image of the net. The conformal weights are data of the sectors and are not derived from $\cat$; the twist fixes them modulo one. The family may be empty and need not be complete. A sector is tied to its puncture only by the twist, and two members may be equivalent sectors at different punctures. The energies are put into the Hamiltonians, only the rotations are recovered, and nothing is said on fusion, on braiding or on an identification of the sectors of $A$ with $Z(\cat)$.'''
+lean = "CategoryTheory.Center.uniformInverse_mobiusSectors"

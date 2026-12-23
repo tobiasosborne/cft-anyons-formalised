@@ -5,9 +5,10 @@ A Lean 4 formalisation of the established results of
 lattice models with conformal scaling limits.
 
 Each result is a module with named, typed inputs and outputs. It goes through a prose proof, a
-structured proof in Lamport's style that another model reviews, and a Lean proof whose statement is
-reviewed once more. The [argument DAG](dag.md) shows every module with its inputs and status. Only
-modules marked `accepted` have a reviewed proof, and only modules marked `verified` are proved in Lean.
+structured proof in Lamport's style, and a Lean proof whose statement is compared with the interface.
+A separate agent reviews the structured proof once, except for short proofs that follow a reviewed
+source; the interface then says that the review was waived. The [argument DAG](dag.md) shows every
+module with its inputs and status. Only modules marked `verified` are proved in Lean.
 
 - [How we work](AGENTS.md)
 - [Strands](STRANDS.md), the order of the work
