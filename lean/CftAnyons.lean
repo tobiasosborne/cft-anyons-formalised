@@ -46,6 +46,7 @@ import CftAnyons.Defs.CircleCuts
 import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleDiffeoLift
 import CftAnyons.Defs.CircleNet
+import CftAnyons.Defs.CircleNetOfSetFamily
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
 import CftAnyons.Defs.ClockGate
@@ -298,6 +299,7 @@ import CftAnyons.ForMathlib.ClosedSubmodulePiLp
 import CftAnyons.ForMathlib.CommutantApproximation
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingAlgebrasDensity
+import CftAnyons.ForMathlib.CommutingProductsDensity
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompactOpenBetween
 import CftAnyons.ForMathlib.CompactErrorSelection
@@ -318,6 +320,7 @@ import CftAnyons.ForMathlib.CosPiDivFifteen
 import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.RealOrthonormalDenseSpan
+import CftAnyons.ForMathlib.RieszProjection
 import CftAnyons.ForMathlib.RotationIsometry
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
@@ -464,6 +467,8 @@ import CftAnyons.ForMathlib.PoissonExtension
 import CftAnyons.ForMathlib.PositiveContractionPowers
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
+import CftAnyons.ForMathlib.PowerSeriesAbsNorm
+import CftAnyons.ForMathlib.PowerSeriesInvSqrt
 import CftAnyons.ForMathlib.PowerSeriesNormProd
 import CftAnyons.ForMathlib.ProdL2Operators
 import CftAnyons.ForMathlib.ProjectionCoefficients
@@ -738,6 +743,7 @@ import CftAnyons.Results.Fusion.ObjectCopiesUnitary
 import CftAnyons.Results.Fusion.ObjectWordWindow
 import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
+import CftAnyons.Results.Fusion.OrthogonalFixedPoints
 import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.PunctureProjection
 import CftAnyons.Results.Fusion.RefinementStep
@@ -782,6 +788,9 @@ import CftAnyons.Results.Limits.BareRotationLimit
 import CftAnyons.Results.Limits.AveragedProbes
 import CftAnyons.Results.Limits.BellPairs
 import CftAnyons.Results.Limits.BinomialFilter
+import CftAnyons.Results.Limits.BottomBand
+import CftAnyons.Results.Limits.BottomBand.Coefficients
+import CftAnyons.Results.Limits.BottomBand.Resolvent
 import CftAnyons.Results.Limits.BoundedRankProjections
 import CftAnyons.Results.Limits.BoundedRankProjections.ColumnBound
 import CftAnyons.Results.Limits.BoundedRankProjections.Diffuse
@@ -956,6 +965,7 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.IntertwinerSlices
 import CftAnyons.Results.Nets.LabelCreation
+import CftAnyons.Results.Nets.LimitCircleNet
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
@@ -1025,6 +1035,12 @@ import CftAnyons.Results.Nets.IntertwinerBernstein
 import CftAnyons.Results.Nets.FixedPointSplit
 import CftAnyons.Results.Nets.FixedPointAdditive
 import CftAnyons.Results.Nets.DualExpectation
+import CftAnyons.Results.Nets.FixedPointIndex
+import CftAnyons.Results.Fusion.FixedPointNet
+import CftAnyons.Results.Nets.FixedPointIndex.Average
+import CftAnyons.Results.Nets.FixedPointIndex.Expectations
+import CftAnyons.Results.Nets.FixedPointIndex.Gaps
+import CftAnyons.Results.Nets.FixedPointIndex.Restriction
 import CftAnyons.Results.Nets.LocalisedEvenCovariance
 import CftAnyons.Results.Nets.LocalisedEvenDuality
 import CftAnyons.Results.Nets.LocalisedEvenDuality.Contraction
@@ -1051,6 +1067,7 @@ import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
 import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
 import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
+import CftAnyons.Results.Nets.MajoranaVirasoro
 import CftAnyons.Results.Nets.MobiusCover
 import CftAnyons.Results.Nets.MobiusGenerators
 import CftAnyons.Results.Nets.MobiusSectorUnique
@@ -1076,6 +1093,8 @@ import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.PositiveTranslations
 import CftAnyons.Results.Nets.ProductCorrelations
 import CftAnyons.Results.Nets.RamondIrreducible
+import CftAnyons.Results.Nets.RamondMobiusRepresentation
+import CftAnyons.Results.Nets.RamondMobiusRepresentation.Action
 import CftAnyons.Results.Nets.RamondOneParticle
 import CftAnyons.Results.Nets.RamondVacuumOrbit
 import CftAnyons.Results.Nets.RamondVacuumOrbit.CircleAction
@@ -1109,6 +1128,7 @@ import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
 import CftAnyons.Results.Nets.SpinorDiffeos.MobiusLinear
 import CftAnyons.Results.Nets.SpinorMobius
 import CftAnyons.Results.Nets.SpinorMobius.TurnRepresentation
+import CftAnyons.Results.Nets.SpinorMobiusGenerators
 import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
