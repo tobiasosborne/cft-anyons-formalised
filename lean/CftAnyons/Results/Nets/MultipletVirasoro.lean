@@ -143,21 +143,24 @@ private theorem unitaryPiLp_single {G ι E : Type*} [Monoid G] [Fintype ι] [Dec
 private theorem exists_single_isometry {ι E : Type*} [Fintype ι] [DecidableEq ι]
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] (i : ι) :
     ∃ T : E →ₗᵢ[ℂ] PiLp 2 fun _ : ι ↦ E, ∀ v, T v = PiLp.single 2 i v :=
-  ⟨{ toFun := PiLp.single 2 i
-     map_add' := fun _ _ ↦ PiLp.single_add 2 i
-     map_smul' := fun a v ↦ PiLp.single_smul i a v
-     norm_map' := fun v ↦ PiLp.norm_single 2 (fun _ : ι ↦ E) i v }, fun _ ↦ rfl⟩
+  ⟨LinearIsometry.mk
+    { toFun := fun v ↦ PiLp.single 2 i v
+      map_add' := fun v w ↦ by ext k; obtain rfl | hk := eq_or_ne k i <;> simp [*]
+      map_smul' := fun a v ↦ by ext k; obtain rfl | hk := eq_or_ne k i <;> simp [*] }
+    fun v ↦ PiLp.norm_single 2 (fun _ : ι ↦ E) i v, fun _ ↦ rfl⟩
 
 /-- The derivative of a curve of vectors with one nonzero component. -/
-private theorem hasDerivAt_single {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem hasDerivAt_single {ι : Type*} [Finite ι] [DecidableEq ι]
     {f : ℝ → lp (fun _ : ℕ ↦ ℂ) 2} {x : ℝ} {a b d : ℂ} {v w z : lp (fun _ : ℕ ↦ ℂ) 2} (i : ι)
     (h : HasDerivAt f (Complex.I • (a • v + b • w + d • z)) x) :
     HasDerivAt (fun t ↦ (PiLp.single 2 i (f t) : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2))
       (Complex.I • (a • PiLp.single 2 i v + b • PiLp.single 2 i w + d • PiLp.single 2 i z)) x := by
+  cases nonempty_fintype ι
   obtain ⟨T, hTs⟩ := exists_single_isometry (E := lp (fun _ : ℕ ↦ ℂ) 2) i
   have hT := (T.continuous.tendsto _).comp (tendsto_of_hasDerivAt h)
   refine hasDerivAt_of_tendsto ?_
-  simpa only [Function.comp_def, map_smul, map_sub, map_add, hTs] using hT
+  simp only [← hTs, ← map_smul, ← map_sub, ← map_add]
+  exact hT
 
 /-- **The Virasoro algebra on the vacuum space of the even part of finitely many real free
 fermions.** Let `ι` be a finite set. Let `A` be a net on the even part of the Fock space of the
