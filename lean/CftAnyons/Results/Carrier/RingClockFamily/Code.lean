@@ -237,8 +237,8 @@ theorem clockHamiltonian_comp_unitWord {C : Type u} [Category.{v} C] [Preadditiv
     exact sum_apply _ _ (_ : RingSpace z a' B (n * R))
   rw [h₁]
   simp only [arcOp_comp_unitWord_eq_sum z hz B B' b _ _ _ (unitWord_comp_clockSiteTerm K hb _),
-    arcOp_comp_unitWord_eq_sum z hz B B' b _ _ _ (unitWord_comp_clockBondTerm hb), finWindow_one, finWindow_two,
-    ← Finset.sum_add_distrib, ← add_smul]
+    arcOp_comp_unitWord_eq_sum z hz B B' b _ _ _ (unitWord_comp_clockBondTerm hb), finWindow_one,
+    finWindow_two, ← Finset.sum_add_distrib, ← add_smul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun w _ ↦ ?_
   rw [← Finset.sum_smul]
