@@ -83,6 +83,7 @@ import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.FiniteIndex
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
+import CftAnyons.Defs.FermionModes
 import CftAnyons.Defs.FermionicLocalisation
 import CftAnyons.Defs.FieldAnnihilation
 import CftAnyons.Defs.FilteredDensity
@@ -91,6 +92,7 @@ import CftAnyons.Defs.FineChain
 import CftAnyons.Defs.FineChainExcitation
 import CftAnyons.Defs.FineChainFourier
 import CftAnyons.Defs.FineChainMoment
+import CftAnyons.Defs.FockModes
 import CftAnyons.Defs.FockRepresentation
 import CftAnyons.Defs.FourierInjection
 import CftAnyons.Defs.FullOutput
@@ -634,6 +636,7 @@ import CftAnyons.Results.Fermion.EvenExpectations
 import CftAnyons.Results.Fermion.EvenIndexFour
 import CftAnyons.Results.Fermion.EvenSplit
 import CftAnyons.Results.Fermion.FockIsometry
+import CftAnyons.Results.Fermion.FockModes
 import CftAnyons.Results.Fermion.FockRepresentationExists
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.GradedTensorFock
