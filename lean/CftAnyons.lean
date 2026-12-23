@@ -198,6 +198,8 @@ import CftAnyons.Defs.StripSystem
 import CftAnyons.Defs.StripUnitary
 import CftAnyons.Defs.StripUnitaryExponential
 import CftAnyons.Defs.SymmetricTransition
+import CftAnyons.Defs.TensorCylinderNet
+import CftAnyons.Defs.TensorNet
 import CftAnyons.Defs.TensorPairPlace
 import CftAnyons.Defs.TensorPlaceAll
 import CftAnyons.Defs.TensorPower
@@ -855,9 +857,12 @@ import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.ProductCylinderExample
+import CftAnyons.Results.Nets.ProductCylinderNet
 import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
+import CftAnyons.Results.Nets.ReflectedNet
 import CftAnyons.Results.Nets.RefinementGates
 import CftAnyons.Results.Nets.RunOperators
 import CftAnyons.Results.Nets.RunCollar
@@ -933,7 +938,13 @@ import CftAnyons.Results.Nets.SpinorMobius.TurnRepresentation
 import CftAnyons.Results.Nets.SplitArcAlgebras
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
+import CftAnyons.Results.Nets.TensorExpectation
+import CftAnyons.Results.Nets.TensorHeat
+import CftAnyons.Results.Nets.TensorImplementers
+import CftAnyons.Results.Nets.TensorNetRules
 import CftAnyons.Results.Nets.TensorSlotExtension
+import CftAnyons.Results.Nets.TensorSplit
+import CftAnyons.Results.Nets.TensorTwoInterval
 import CftAnyons.Results.Nets.TransitionGateRules
 import CftAnyons.Results.Nets.TwoCopyFamily
 import CftAnyons.Results.Nets.TwoCopyBase
