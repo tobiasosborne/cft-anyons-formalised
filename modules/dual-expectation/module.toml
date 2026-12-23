@@ -1,0 +1,63 @@
+id = "dual-expectation"
+title = "Finite index of the commutants, and composition"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "89d4da0c92b2ff7cee6afda624768217ec2fd9fe0b467f530163509e1ba5949f"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.DualExpectation"
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+The general part of step (6) of the plan.
+main: F(T) = r⁻¹mTm*. It maps N′ into M′: for x ∈ M take y ∈ N with xm = my and x*m = my*; then x mTm* = mTym* = mT(my*)* = mT(x*m)* = mTm*x. It fixes M′ because mm* = r. It is normal, positive and M′-bimodular. With 1 = mb, T = mbTb*m* ≤ (‖b‖² + 1) mTm* for T ≥ 0 in N′, because T commutes with b. The constant is 1/(r(‖b‖² + 1)), so that H = 0 needs no case.
+The hypothesis on x and x* follows for y = E(m*xm) from an expectation E of M onto N with mE(m*x) = x.
+The existing expectation-basis has bases with E(m*m) = 1; here mm* is a scalar, which is a condition on the index. If N = M and m = 1 it is the trivial case.
+trans: composition of the expectations by even-expectations.compose, a general lemma in spite of its module; the constants multiply.'''
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "module"
+name = "compose"
+ref = "even-expectations.compose"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N P M : VonNeumannAlgebra H} {E₁ E₂ : (H →L[ℂ] H) → (H →L[ℂ] H)}
+    (h₁ : IsNormalExpectation P M E₁) (h₂ : IsNormalExpectation N P E₂) {a b : ℝ} (hb : 0 ≤ b)
+    (hE₁ : ∀ x ∈ M, 0 ≤ x → a • x ≤ E₁ x) (hE₂ : ∀ x ∈ P, 0 ≤ x → b • x ≤ E₂ x) :
+    IsNormalExpectation N M (E₂ ∘ E₁) ∧ ∀ x ∈ M, 0 ≤ x → (a * b) • x ≤ E₂ (E₁ x)'''
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H} (h : N ≤ M) {m : H →L[ℂ] H}
+    (hm : m ∈ M) {r : ℝ} (hr : 0 < r) (hmm : m * star m = r • (1 : H →L[ℂ] H))
+    (hb : ∀ x ∈ M, ∃ y ∈ N, x * m = m * y ∧ star x * m = m * star y)
+    (h1 : ∃ b ∈ N, m * b = 1) :
+    HasFiniteIndex M.commutant N.commutant'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on $H$ \dref{von-neumann-algebra}, $r>0$ and $m\in M$ with $m\adj{m}=r$. Suppose that for every $x\in M$ there is $y\in N$ with $xm=my$ and $\adj{x}m=m\adj{y}$, and that $mb=1$ for some $b\in N$. Then the inclusion $M'\subseteq N'$ of the commutants \dref{commutant} has finite index \dref{finite-index}.'''
+lean = "CftAnyons.hasFiniteIndex_commutant"
+
+[[output]]
+name = "trans"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N P M : VonNeumannAlgebra H} (h₁ : HasFiniteIndex N P)
+    (h₂ : HasFiniteIndex P M) : HasFiniteIndex N M'''
+statement = '''Let $N\subseteq P\subseteq M$ be von Neumann algebras on $H$ such that $N\subseteq P$ and $P\subseteq M$ have finite index \dref{finite-index}. Then $N\subseteq M$ has finite index.'''
+lean = "CftAnyons.HasFiniteIndex.trans"
