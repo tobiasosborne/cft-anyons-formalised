@@ -369,6 +369,7 @@ import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
 import CftAnyons.ForMathlib.HilbertBasisEigenspace
 import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.ForMathlib.HilbertBasisWeightedShift
+import CftAnyons.ForMathlib.HilbertSchmidtSequence
 import CftAnyons.ForMathlib.HolomorphicAcrossRealLine
 import CftAnyons.ForMathlib.HolomorphicPointwiseLimit
 import CftAnyons.ForMathlib.HyperbolicIntegral
@@ -398,6 +399,7 @@ import CftAnyons.ForMathlib.IsometryTransfer
 import CftAnyons.ForMathlib.JensenExp
 import CftAnyons.ForMathlib.KaplanskyDensity
 import CftAnyons.ForMathlib.KaplanskyDensity.SelfAdjoint
+import CftAnyons.ForMathlib.L2ProdCount
 import CftAnyons.ForMathlib.LaurentPolynomialEval
 import CftAnyons.ForMathlib.LinearFractional
 import CftAnyons.ForMathlib.LinearIsometryRestrict
@@ -1125,6 +1127,8 @@ import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
+import CftAnyons.Results.Nets.VacuumPairing
+import CftAnyons.Results.Nets.VacuumPairing.Arcs
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
 import CftAnyons.Results.Nets.TwoBranchNet
