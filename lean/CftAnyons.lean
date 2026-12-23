@@ -374,6 +374,7 @@ import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
+import CftAnyons.ForMathlib.IntertwinerFactorization
 import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
@@ -389,6 +390,7 @@ import CftAnyons.ForMathlib.IsometryExtension
 import CftAnyons.ForMathlib.IsometryExtensionExp
 import CftAnyons.ForMathlib.IsometryPhases
 import CftAnyons.ForMathlib.IsometryRestrictHom
+import CftAnyons.ForMathlib.IsometrySchroederBernstein
 import CftAnyons.ForMathlib.IsometryStrongContinuity
 import CftAnyons.ForMathlib.IsometryTransfer
 import CftAnyons.ForMathlib.JensenExp
@@ -1115,6 +1117,7 @@ import CftAnyons.Results.Nets.UniformSubspaceCutoff
 import CftAnyons.Results.Nets.VacuumFromConjugate
 import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
+import CftAnyons.Results.Nets.VectorStateTransport
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
 import CftAnyons.Results.Nets.TwoBranchNet
