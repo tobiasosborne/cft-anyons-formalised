@@ -982,6 +982,10 @@ import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
+import CftAnyons.Results.Nets.MajoranaRingLimitNet
+import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction
+import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
+import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.TwoBranchNet
 import CftAnyons.Results.Nets.TwoBranchSpace
 import CftAnyons.Results.Reconstruction.DefectIdentities
