@@ -40,7 +40,9 @@ private noncomputable def mulRep (hMN : ∀ a ∈ M, ∀ b ∈ N, Commute a b) :
     M × N →⋆* (H →L[ℂ] H) where
   toFun s := (s.1 : H →L[ℂ] H) * s.2
   map_one' := mul_one 1
-  map_mul' s t := (hMN _ t.1.2 _ s.2.2).symm.mul_mul_mul_comm _ _ |>.symm ▸ rfl
+  map_mul' s t := by
+    rw [Prod.fst_mul, Prod.snd_mul, MulMemClass.coe_mul, MulMemClass.coe_mul]
+    exact (hMN _ t.1.2 _ s.2.2).mul_mul_mul_comm _ _
   map_star' s := by
     change star (s.1 : H →L[ℂ] H) * star (s.2 : H →L[ℂ] H) = star ((s.1 : H →L[ℂ] H) * s.2)
     rw [star_mul]
@@ -51,8 +53,12 @@ variable (M N) in
 private noncomputable def tensorRep : M × N →⋆* (H ⊗̂ H →L[ℂ] H ⊗̂ H) where
   toFun s := HilbertTensor.map s.1 s.2
   map_one' := HilbertTensor.map_one
-  map_mul' s t := HilbertTensor.map_comp (t.1 : H →L[ℂ] H) (t.2 : H →L[ℂ] H) s.1 s.2
-  map_star' s := (HilbertTensor.star_map (s.1 : H →L[ℂ] H) (s.2 : H →L[ℂ] H)).symm
+  map_mul' s t := by
+    rw [Prod.fst_mul, Prod.snd_mul, MulMemClass.coe_mul, MulMemClass.coe_mul]
+    exact HilbertTensor.map_comp _ _ _ _
+  map_star' s := by
+    rw [Prod.fst_star, Prod.snd_star, StarMemClass.coe_star, StarMemClass.coe_star,
+      HilbertTensor.star_map]
 
 private theorem mulRep_apply (hMN : ∀ a ∈ M, ∀ b ∈ N, Commute a b) (s : M × N) (x : H) :
     mulRep hMN s x = (s.1 : H →L[ℂ] H) ((s.2 : H →L[ℂ] H) x) := rfl
@@ -68,6 +74,7 @@ private theorem map_comp_tensorRep {m n : H →L[ℂ] H} (hm : m ∈ M.commutant
   · exact (VonNeumannAlgebra.mem_commutant_iff.mp hm _ s.1.2).symm
   · exact (VonNeumannAlgebra.mem_commutant_iff.mp hn _ s.2.2).symm
 
+omit [CompleteSpace H] in
 /-- A closed subspace of `H ⊗̂ H` that contains the elementary tensors of two dense sets is the whole
 space. -/
 private theorem mem_of_forall_tmul_mem {A B : Set H} (hA : Dense A) (hB : Dense B)
@@ -140,24 +147,25 @@ private theorem exists_isometry_tensor (hMN : ∀ a ∈ M, ∀ b ∈ N, Commute 
     refine Lp.mem_of_forall_smulConstL_mem ℂ (by simp)
       (Submodule.isClosed_topologicalClosure _) (fun u ↦ ?_) f
     refine mem_of_forall_tmul_mem hΩM' hΩN' (P := P.comap (Lp.smulConstL (H ⊗̂ H) u).toLinearMap)
-      ((Submodule.isClosed_topologicalClosure _).preimage (map_continuous _)) ?_
+      ((Submodule.isClosed_topologicalClosure _).preimage (Lp.smulConstL (H ⊗̂ H) u).continuous) ?_
     rintro _ ⟨m, hm, rfl⟩ _ ⟨n, hn, rfl⟩
     refine subset_closure ⟨Lp.smulConstL (H ⊗̂ H) u ∘L HilbertTensor.map m n, fun s ↦ ?_, by simp⟩
     rw [comp_assoc, map_comp_tensorRep hm hn, ← comp_assoc, ← Lp.compLpL_comp_smulConstL,
       comp_assoc]
     rfl
-  have hΩ : Ω ∈ closure {y | ∃ C : H ⊗̂ H →L[ℂ] H,
+  have hΩ : D (χ₁ + χ₂) ∈ closure {y | ∃ C : H ⊗̂ H →L[ℂ] H,
       (∀ s, C ∘L tensorRep M N s = mulRep hMN s ∘L C) ∧ C (tmul Ω Ω) = y} := by
-    rw [← hDχ]
     refine map_mem_closure D.continuous (hP (χ₁ + χ₂)) ?_
     rintro _ ⟨C, hC, rfl⟩
     exact ⟨D ∘L C, fun s ↦ by rw [comp_assoc, hC, ← comp_assoc, hD, comp_assoc], rfl⟩
+  rw [hDχ] at hΩ
   obtain ⟨ξ, hξ⟩ := exists_inner_apply_eq_of_mem_closure _ _ hΩ
-  obtain ⟨V, hV, -⟩ := StarMonoidHom.exists_isometry_of_inner_eq (mulRep hMN) (tensorRep M N)
-    (η := Ω) (χ := ξ) (hΩM.mono ?_) hξ
-  · exact ⟨V, hV⟩
-  · rintro _ ⟨a, ha, rfl⟩
+  have hcyc : Dense (Submodule.span ℂ (Set.range fun s ↦ mulRep hMN s Ω) : Set H) := by
+    refine hΩM.mono ?_
+    rintro _ ⟨a, ha, rfl⟩
     exact Submodule.subset_span ⟨(⟨a, ha⟩, 1), rfl⟩
+  obtain ⟨V, hV, -⟩ := StarMonoidHom.exists_isometry_of_inner_eq _ (tensorRep M N) hcyc hξ
+  exact ⟨V, hV⟩
 
 /-! ### The translates of the range span the tensor product -/
 
@@ -295,14 +303,15 @@ private theorem exists_isometry_of_tensor (hMN : ∀ a ∈ M, ∀ b ∈ N, Commu
     rw [hd, hV]
     exact DFunLike.congr_fun (map_comp_tensorRep hm hn s) (V (d y))
   obtain ⟨ξ, hξ⟩ := exists_inner_apply_eq_of_mem_closure _ _ hP
-  obtain ⟨V', hV', -⟩ := StarMonoidHom.exists_isometry_of_inner_eq (tensorRep M N) (mulRep hMN)
-    (η := tmul Ω Ω) (χ := ξ) (fun z ↦ ?_) hξ
-  · exact ⟨V', hV'⟩
-  · refine mem_of_forall_tmul_mem hΩM hΩN (Submodule.isClosed_topologicalClosure
+  have hcyc : Dense (Submodule.span ℂ (Set.range fun s ↦ tensorRep M N s (tmul Ω Ω)) :
+      Set (H ⊗̂ H)) := by
+    refine fun z ↦ mem_of_forall_tmul_mem hΩM hΩN (Submodule.isClosed_topologicalClosure
       (Submodule.span ℂ (Set.range fun s ↦ tensorRep M N s (tmul Ω Ω)))) ?_ z
     rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
     exact Submodule.le_topologicalClosure _ (Submodule.subset_span
       ⟨(⟨a, ha⟩, ⟨b, hb⟩), HilbertTensor.map_tmul a b Ω Ω⟩)
+  obtain ⟨V', hV', -⟩ := StarMonoidHom.exists_isometry_of_inner_eq _ (mulRep hMN) hcyc hξ
+  exact ⟨V', hV'⟩
 
 /-- Let `M` and `N` be commuting factors and `Ω` a vector that is cyclic for both and for the common
 commutant. If `⟪Ω, a b Ω⟫` is given by two square-integrable functions with values
