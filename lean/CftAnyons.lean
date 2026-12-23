@@ -15,6 +15,7 @@ import CftAnyons.Defs.BinWords
 import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
+import CftAnyons.Defs.FermionicLocalisation
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
@@ -126,6 +127,7 @@ import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MajoranaMultipletSpace
 import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MarkWord
@@ -258,6 +260,7 @@ import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
+import CftAnyons.ForMathlib.ClosedSubmodulePiLp
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompletionOperator

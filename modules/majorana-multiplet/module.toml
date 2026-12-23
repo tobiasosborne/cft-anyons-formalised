@@ -1,0 +1,143 @@
+id = "majorana-multiplet"
+title = "The localised one-particle vectors of one and of several real fermions"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MajoranaMultiplet"
+prover = ""
+reviewer = ""
+notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
+one collects majorana-one-particle. localisation: all five properties pass to finite direct sums, component by component; for the last one the arcs of the components have a common arc compactly inside I. split is the rotation of split-rotation.exists in every component; its Hilbert–Schmidt sum is |ι| times the one for a single fermion, so ι must be finite.
+ι = ∅ is allowed here: then the space is zero.'''
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "real-orthocomplement"
+
+[[input]]
+kind = "module"
+name = "mono"
+ref = "majorana-one-particle.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "compl"
+ref = "majorana-one-particle.compl"
+type = '''{S : Set (OnePoint ℝ)}
+    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
+    (majoranaSpace S)ᗮ = majoranaSpace Sᶜ'''
+
+[[input]]
+kind = "module"
+name = "union"
+ref = "majorana-one-particle.union"
+type = '''{S T : Set (OnePoint ℝ)}
+    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
+    majoranaSpace (S ∪ T) = majoranaSpace S ⊔ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "majorana-one-particle.standard"
+type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
+    (hS' : (interior Sᶜ).Nonempty) :
+    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
+
+[[input]]
+kind = "module"
+name = "exhaust"
+ref = "majorana-one-particle.exhaust"
+type = '''(I : ProperArc) {x : lp (fun _ : ℕ ↦ ℂ) 2} (hx : x ∈ majoranaSpace (I : Set (OnePoint ℝ)))
+    {ε : ℝ} (hε : 0 < ε) : ∃ J : ProperArc, J.CompactlyInside I ∧
+      ∃ y ∈ majoranaSpace (J : Set (OnePoint ℝ)), ‖x - y‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "exists"
+ref = "split-rotation.exists"
+type = '''{I J : ProperArc} (hJ : J.CompactlyInside I) :
+    ∃ R : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] WithLp 2 (lp (fun _ : ℕ ↦ ℂ) 2 × lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (x, 0)) ∧
+      (∀ x ∈ majoranaSpace (J : Set (OnePoint ℝ)), R x = WithLp.toLp 2 (0, x)) ∧
+      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "hilbert_schmidt_absorption_basis"
+ref = "hilbert-schmidt-absorption.basis"
+type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    (e : HilbertBasis ι ℂ h) (e' : HilbertBasis κ ℂ h) (R : h →L[ℝ] h₂) :
+    ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
+      ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2'''
+
+[[output]]
+name = "one"
+type = ''': IsFermionicLocalisation majoranaSpace'''
+statement = '''The map $S\mapsto\MajSp{S}$ \dref{majorana-space} is a fermionic standard localisation of $\ell^2(\NN)$ on the circle \dref{fermionic-localisation}.'''
+lean = "CftAnyons.isFermionicLocalisation_majoranaSpace"
+
+[[output]]
+name = "localisation"
+type = '''(ι : Type*) [Fintype ι] :
+    IsFermionicLocalisation (majoranaMultipletSpace ι)'''
+statement = '''Let $\iota$ be a finite set. The map $S\mapsto\MultSp{\iota}{S}$ \dref{majorana-multiplet-space} is a fermionic standard localisation of $\ell^2(\NN)^{\iota}$ on the circle \dref{fermionic-localisation}.'''
+lean = "CftAnyons.isFermionicLocalisation_majoranaMultipletSpace"
+
+[[output]]
+name = "basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+statement = '''Let $\iota$ be a finite set. For $n\in\NN$ and $i\in\iota$ let $\delta_{n,i}\in\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} be the vector whose component at $i$ is the unit vector of $\ell^2(\NN)$ at $n$ and whose other components are zero. The family $(\delta_{n,i})$ is a Hilbert basis of $\ell^2(\NN)^{\iota}$.'''
+lean = "CftAnyons.exists_hilbertBasis_multiplet"
+
+[[output]]
+name = "split"
+type = '''(ι : Type) [Fintype ι] {I J : ProperArc}
+    (hJ : J.CompactlyInside I) :
+    ∃ R : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) ≃ₗᵢ[ℝ]
+        WithLp 2 ((PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) × PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ x ∈ majoranaMultipletSpace ι I.compl, R x = WithLp.toLp 2 (x, 0)) ∧
+      (∀ x ∈ majoranaMultipletSpace ι J, R x = WithLp.toLp 2 (0, x)) ∧
+      ∀ (κ : Type) (e : HilbertBasis κ ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)),
+        Summable fun k ↦ ‖R (e k) + Complex.I • R (Complex.I • e k)‖ ^ 2'''
+statement = '''Let $\iota$ be a finite set and let $I$ and $J$ be proper arcs such that $J$ is compactly inside $I$ \dref{compactly-inside}. Write $h=\ell^2(\NN)^{\iota}$. Then there is a real-linear isometry $R$ of $h$ onto $h\oplus h$ with $Rx=(x,0)$ for $x\in\MultSp{\iota}{\NetArcCompl{I}}$ \dref{majorana-multiplet-space} \dref{complementary-circle-arc}, $Rx=(0,x)$ for $x\in\MultSp{\iota}{J}$, and $\sum_k\norm{Re_k+\ii R(\ii e_k)}^2<\infty$ for every Hilbert basis $(e_k)$ of $h$.'''
+lean = "CftAnyons.exists_split_rotation_multiplet"
