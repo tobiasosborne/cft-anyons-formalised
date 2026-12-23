@@ -133,6 +133,51 @@ private theorem exists_coordinates_reg {O : C} (q : Q) (j : Fin (n * R)) [NeZero
   rw [h]
   exact fun x ↦ ⟨⟨x, trivial⟩, rfl⟩
 
+
+include hz hv
+
+/-- Coordinates of the idle words. The state with the coordinate `m ⊗ A b` is the word with the data
+`b`, read from the mark and turned to the cell `j`, for any unitary `A` of the data. -/
+theorem exists_idle_coordinates [NeZero (n * R)] (q : Q) (j : Fin (n * R))
+    (A : EuclideanSpace ℂ (Fin (n * R) → Option V) ≃ₗᵢ[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)) :
+    ∃ Θ : wordSector z a' X v (clockPathWord q j .idle) ≃ₗᵢ[ℂ]
+        HomSpace z.1 a' (T.mark q) ⊗[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V),
+      ∀ (b : Fin (n * R) → Option V) (m : z.1 ⟶ T.mark q),
+        (Θ.symm ((m : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] A (EuclideanSpace.single b 1)) :
+          RingSpace z a' X (n * R)) = (ringRotation z X X' (n * R) ^ (j : ℕ)) (m ≫
+      markWord (v ⟨.B0 q, ⟨fun _ ↦ b 0, trivial⟩⟩) id (n * R) 0
+        fun i ↦ v ⟨.R, ⟨fun _ ↦ b i, trivial⟩⟩) := by
+  sorry
+
+/-- Coordinates of the finished words. -/
+theorem exists_done_coordinates [NeZero (n * R)] (q : Q) (j : Fin (n * R))
+    (A : EuclideanSpace ℂ (Fin (n * R) → Option V) ≃ₗᵢ[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)) :
+    ∃ Θ : wordSector z a' X v (clockPathWord q j .done) ≃ₗᵢ[ℂ]
+        HomSpace z.1 a' (T.mark q) ⊗[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V),
+      ∀ (b : Fin (n * R) → Option V) (m : z.1 ⟶ T.mark q),
+        (Θ.symm ((m : HomSpace z.1 a' (T.mark q)) ⊗ₜ[ℂ] A (EuclideanSpace.single b 1)) :
+          RingSpace z a' X (n * R)) = (ringRotation z X X' (n * R) ^ (j : ℕ)) (m ≫
+      markWord (v ⟨.B1 q, ⟨fun _ ↦ b 0, trivial⟩⟩) id (n * R) 0
+        fun i ↦ v ⟨.L q, ⟨fun _ ↦ b i, trivial⟩⟩) := by
+  sorry
+
+/-- Coordinates of the sweep words. -/
+theorem exists_sweep_coordinates [NeZero (n * R)] (hN : n * R - 1 + 1 = n * R)
+    (y : Fin (n * R - 1)) (q : Q) (j : Fin (n * R))
+    (A : EuclideanSpace ℂ (Fin (n * R) → Option V) ≃ₗᵢ[ℂ]
+      EuclideanSpace ℂ (Fin (n * R) → Option V)) :
+    ∃ Θ : wordSector z a' X v (clockPathWord q j (.sweep y)) ≃ₗᵢ[ℂ]
+        HomSpace z.1 a' (T.swept q ⊗ T.probe q) ⊗[ℂ] EuclideanSpace ℂ (Fin (n * R) → Option V),
+      ∀ (b : Fin (n * R) → Option V) (m : z.1 ⟶ T.swept q ⊗ T.probe q),
+        (Θ.symm ((m : HomSpace z.1 a' (T.swept q ⊗ T.probe q)) ⊗ₜ[ℂ] A (EuclideanSpace.single b 1)) :
+          RingSpace z a' X (n * R)) = (ringRotation z X X' (n * R) ^ (j : ℕ)) (m ≫
+      pairWord (v ⟨.A q, ⟨fun _ ↦ b 0, trivial⟩⟩) (v ⟨.H q, ⟨fun _ ↦ b ⟨y + 1, by omega⟩, trivial⟩⟩)
+        id (n * R - 1) y (fun i ↦ if i.val < y.val then v ⟨.L q, ⟨fun _ ↦ b ⟨i + 1, by omega⟩, trivial⟩⟩
+          else v ⟨.R, ⟨fun _ ↦ b ⟨i + 1, by omega⟩, trivial⟩⟩) ≫
+        eqToHom (congrArg (tensorPow X) hN)) := by
+  sorry
 end Center
 
 end CategoryTheory
