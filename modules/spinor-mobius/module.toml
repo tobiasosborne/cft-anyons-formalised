@@ -17,7 +17,8 @@ Then (u_g F)(v) = F(g⁻¹v). This is an honest representation, and -1 acts as -
 α = (a+d + i(b-c))/2, β = (d-a + i(b+c))/2 and a, b, c, d are the entries of g⁻¹. It preserves the functions with coefficients at n ≥ 0 only, because |β| < |α|, and it commutes with the reality
 condition. So it is complex linear on ℓ²(ℕ).
 Use. The second quantisation sends -1 to the parity, which is trivial on the even part. So the representation of the even net descends to the library's group PSL(2,ℝ) = SL(2,ℝ)/±1 with the quotient
-topology. No descent is needed here. The rotation clause has no sign ambiguity: the matrix is that of mobiusRot_matrix.'''
+topology. No descent is needed here. The rotation clause has no sign ambiguity: the matrix is that of mobiusRot_matrix.
+The second output, unit_vectors, was added on 2026-12-23 with the approval of the advisor for goal G13, and the first output is unchanged.'''
 
 [[input]]
 kind = "definition"
@@ -102,3 +103,33 @@ statement = '''There is a homomorphism $u$ of $SL(2,\RR)$ into the unitary group
 
 (d) If $g$ is the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$, $\theta\in\RR$, then $u(g)\delta_n=\ee^{\ii(n+1/2)\theta}\delta_n$ for all $n\in\NN$, where $\delta_n$ is the unit vector of $\ell^2(\NN)$ at $n$. The class of $g$ is $\NetRot{\theta}$ \dref{net-mobius-rotation}.'''
 lean = "CftAnyons.exists_spinor_mobius"
+
+[[output]]
+name = "unit_vectors"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (α β : ℂ),
+      α = ⟨(g⁻¹ 0 0 + g⁻¹ 1 1) / 2, (g⁻¹ 0 1 - g⁻¹ 1 0) / 2⟩ →
+      β = ⟨(g⁻¹ 1 1 - g⁻¹ 0 0) / 2, (g⁻¹ 0 1 + g⁻¹ 1 0) / 2⟩ → ∀ (n : ℕ) (f : TurnL2),
+      IsMajoranaVector f
+        ((u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1)) →
+      ∀ᵐ t : AddCircle (1 : ℝ), f t = (√2 * (conj β * fourier 1 t + conj α))⁻¹ *
+        (((α * fourier 1 t + β) / (conj β * fourier 1 t + conj α)) ^ n +
+          (((α * fourier 1 t + β) / (conj β * fourier 1 t + conj α)) ^ (n + 1))⁻¹)'''
+statement = '''There is a homomorphism $u$ of $SL(2,\RR)$ into the unitary group of $\ell^2(\NN)$ \dref{unitary} such that the following holds.
+
+(a) $u(-\one)=-\one$.
+
+(b) $g\mapsto u(g)x$ is continuous for every $x\in\ell^2(\NN)$.
+
+(c) For every $g\in SL(2,\RR)$, every set $S$ of points of the circle and every $x$, $u(g)x\in\MajSp{gS}$ if and only if $x\in\MajSp{S}$ \dref{majorana-space}, where $g$ acts through its class in $\NetMobius$ \dref{net-mobius-action}.
+
+(e) Let $g\in SL(2,\RR)$, let $a,b,c,d$ be the entries of $g^{-1}$, with rows $(a,b)$ and $(c,d)$, and let $\alpha=\frac12(a+d+\ii(b-c))$ and $\beta=\frac12(d-a+\ii(b+c))$. Let $n\in\NN$, let $\delta_n$ be the unit vector of $\ell^2(\NN)$ at $n$, and let $f\in\TurnSpace$ \dref{turn-space} be such that $u(g)\delta_n$ is the one-particle vector of $f$ \dref{majorana-vector}. Then for almost every $t\in\RR/\ZZ$, with $z=\ee^{2\pi\ii t}$,
+\[f(t)=\frac1{\sqrt2\,(\conj\beta z+\conj\alpha)}\left(\Big(\frac{\alpha z+\beta}{\conj\beta z+\conj\alpha}\Big)^n+\Big(\frac{\alpha z+\beta}{\conj\beta z+\conj\alpha}\Big)^{-(n+1)}\right).\]'''
+lean = "CftAnyons.exists_spinor_mobius_single"
