@@ -41,7 +41,10 @@ if [ -n "$W" ]; then
     git reset -q --keep "$before"; exit 1
   fi
   # Bring the compiled files over, so that short checks in this checkout find them. Lake compares the hashes in the traces.
-  rsync -a --exclude '*.lock' "$W/lean/.lake/build/" lean/.lake/build/ || echo "merge-lean.sh: build files not copied" >&2
+  # The counter is odd while they are written, see lean/scripts/seed-build.py.
+  seq=$(( $(cat lean/.lake/build.seq 2>/dev/null || echo 0) / 2 * 2 )); echo $((seq + 1)) > lean/.lake/build.seq
+  if rsync -a --exclude '*.lock' --exclude '*.setup.json' "$W/lean/.lake/build/" lean/.lake/build/; then echo $((seq + 2)) > lean/.lake/build.seq
+  else echo "merge-lean.sh: build files not copied" >&2; fi
 elif ! (cd lean && scripts/check.sh); then
   echo "merge-lean.sh: gate failed, undoing the merge" >&2
   git reset -q --keep "$before"; exit 1
