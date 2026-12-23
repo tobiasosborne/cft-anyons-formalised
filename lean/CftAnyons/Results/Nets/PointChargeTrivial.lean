@@ -583,7 +583,8 @@ private theorem IsChargeSpace.mem_commutant {A : LocalMobiusNet H}
         (Ω := A.vacuum) hW (A.toCircleNet.coe_twoArcAlgebra _ _)
         (hA.hasFiniteIndex_gaps hi hdisj hgap) (dense_commutant_vacuum A _)
         (dense_commutant_vacuum A _) hB₁ hB₂ ?_ ?_ (star_mul_self_nonneg _) (fun k ↦ ?_) fun ξ ↦ ?_
-      · rw [image_U, mobiusDilate_smul_positiveHalfLine]
+      · exact (image_U A _ _).trans (congrArg
+          (fun K ↦ (A.algebras K : Set (H →L[ℂ] H))) (mobiusDilate_smul_positiveHalfLine _))
       · have h := A.vacuum_invariant (mobiusDilate (-Real.log 2))⁻¹
         rw [map_inv] at h
         exact h
@@ -615,7 +616,7 @@ private theorem IsChargeSpace.mem_commutant {A : LocalMobiusNet H}
         refine (ContinuousLinearMap.le_opNorm _ _).trans ?_
         rw [norm_star]
         exact mul_le_mul_of_nonneg_right ((hwn _ _).trans (by linarith [hn k])) (norm_nonneg _)
-    exact sub_eq_zero.mp (CStarRing.star_mul_self_eq_zero_iff _ |>.mp hzero)
+    exact sub_eq_zero.mp (star_mul_self_eq_zero.mp hzero)
   -- stretching
   have hr₂ : 0 < r / 2 := by positivity
   obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (c / (r / 2)) one_lt_two
@@ -652,6 +653,7 @@ private theorem IsChargeSpace.map {A : LocalMobiusNet H} {I J₁ J₂ : ProperAr
     let v : unitary (H →L[ℂ] H) := star (A.U g) * u * A.U g
     have hv : (v : H →L[ℂ] H) = star (A.U g : H →L[ℂ] H) * u * (A.U g : H →L[ℂ] H) := rfl
     have hvI : (v : H →L[ℂ] H) ∈ (A.algebras I).commutant := by
+      rw [hv]
       simpa only [Unitary.coe_star, star_star] using conj_mem_commutant (hinv I) hu
     have hvK (K : ProperArc) (hK : (fun x : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * x *
         star (u : H →L[ℂ] H)) '' (A.algebras (g • K) : Set (H →L[ℂ] H)) = A.algebras (g • K)) :
@@ -664,7 +666,8 @@ private theorem IsChargeSpace.map {A : LocalMobiusNet H} {I J₁ J₂ : ProperAr
     · rintro K (rfl | rfl)
       · exact hvK _ (huK _ (by simp))
       · exact hvK _ (huK _ (by simp))
-    · simp only [LinearMap.mulLeftRight_apply, hv, star_mul, star_star, mul_assoc, h₂]
+    · simp only [LinearMap.mulLeftRight_apply, hv, star_mul, star_star, mul_assoc, h₂,
+        Unitary.mul_star_self_of_mem (A.U g).2, mul_one]
 
 /-- An operator whose conjugate commutes with the algebra of the moved arc commutes with the algebra
 of the arc. -/
@@ -684,22 +687,17 @@ private theorem exists_mobius_div {p q : ℝ} (hpq : p < q) :
     ∃ g : PSL, ∀ u : ℝ, u < q → g • (u : OnePoint ℝ) = (((u - p) / (q - u) : ℝ) : OnePoint ℝ) := by
   have hs : 0 < √(q - p) := Real.sqrt_pos.mpr (sub_pos.mpr hpq)
   have hs' : √(q - p) * √(q - p) = q - p := Real.mul_self_sqrt (sub_pos.mpr hpq).le
-  refine ⟨(Matrix.SpecialLinearGroup.mk
-    !![(√(q - p))⁻¹, -p * (√(q - p))⁻¹; -(√(q - p))⁻¹, q * (√(q - p))⁻¹] (by
-      rw [Matrix.det_fin_two_of]
-      field_simp
-      rw [sq, hs']
-      ring) : SL), fun u hu ↦ ?_⟩
-  have h : -(√(q - p))⁻¹ * u + q * (√(q - p))⁻¹ = (q - u) * (√(q - p))⁻¹ := by ring
-  have h0 : (q - u) * (√(q - p))⁻¹ ≠ 0 := by
-    have := sub_pos.mpr hu
-    positivity
-  rw [mobius_mk_smul_coe]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, h, if_neg h0]
-  congr 1
-  rw [show (√(q - p))⁻¹ * u + -p * (√(q - p))⁻¹ = (u - p) * (√(q - p))⁻¹ by ring]
-  exact mul_div_mul_right _ _ (inv_ne_zero hs.ne')
+  obtain ⟨m, hm⟩ : ∃ m : SL, (m : Matrix (Fin 2) (Fin 2) ℝ) =
+      !![(√(q - p))⁻¹, -p * (√(q - p))⁻¹; -(√(q - p))⁻¹, q * (√(q - p))⁻¹] :=
+    ⟨⟨_, by
+      rw [Matrix.det_fin_two_of, show (√(q - p))⁻¹ * (q * (√(q - p))⁻¹) -
+        -p * (√(q - p))⁻¹ * -(√(q - p))⁻¹ = (q - p) * (√(q - p) * √(q - p))⁻¹ by
+          rw [mul_inv]; ring, hs', mul_inv_cancel₀ (sub_pos.mpr hpq).ne']⟩, rfl⟩
+  refine ⟨m, fun u hu ↦ ?_⟩
+  have h₁ : m 1 0 * u + m 1 1 = (q - u) * (√(q - p))⁻¹ := by simp [hm]; ring
+  have h₂ : m 0 0 * u + m 0 1 = (u - p) * (√(q - p))⁻¹ := by simp [hm]; ring
+  have h0 : (q - u) * (√(q - p))⁻¹ ≠ 0 := mul_ne_zero (sub_pos.mpr hu).ne' (inv_ne_zero hs.ne')
+  rw [mobius_mk_smul_coe, h₁, h₂, ite_eq_right h0, mul_div_mul_right _ _ (inv_ne_zero hs.ne')]
 
 private theorem div_lt_div_iff_of_lt {p q u v : ℝ} (hpq : p < q) (hu : u < q) (hv : v < q) :
     (u - p) / (q - u) < (v - p) / (q - v) ↔ u < v := by
@@ -770,16 +768,16 @@ private theorem IsChargeSpace.mem_commutant_ofIoo {A : LocalMobiusNet H}
     exact image_congr fun u hu ↦ hg u (hsq u hu)
   have hfp : f p = 0 := by simp [hf]
   have hd : f 0 < 0 := by
-    rw [← hfp]
-    exact (div_lt_div_iff_of_lt hpq (by linarith) hpq).mpr hp
+    have : f 0 < f p := (div_lt_div_iff_of_lt hpq (by linarith) hpq).mpr hp
+    rwa [hfp] at this
   have had : (-1 : ℝ) < f 0 := by
     rw [hf]
     beta_reduce
     rw [lt_div_iff₀ (by linarith)]
     linarith
   have hfw : 0 < f w := by
-    rw [← hfp]
-    exact (div_lt_div_iff_of_lt hpq hpq hwq).mpr hpw
+    have : f p < f w := (div_lt_div_iff_of_lt hpq hpq hwq).mpr hpw
+    rwa [hfp] at this
   have e₁ : g • ProperArc.positiveHalfLine.compl = .ofIoo (-1) (f 0) had := by
     apply ProperArc.ext
     have h := coe_compl_mobiusTranslate_smul_positiveHalfLine 0
@@ -788,18 +786,22 @@ private theorem IsChargeSpace.mem_commutant_ofIoo {A : LocalMobiusNet H}
       image_Iio_div hpq (by linarith), ProperArc.coe_ofIoo]
   have e₂ : g • ProperArc.ofIoo 0 p hp = .ofIoo (f 0) 0 hd := by
     apply ProperArc.ext
-    rw [coe_mobius_smul_arc, ProperArc.coe_ofIoo, himage fun u hu ↦ hu.2.trans hpq,
-      image_Ioo_div hpq hp hpq, ProperArc.coe_ofIoo, ← hfp]
+    rw [coe_mobius_smul_arc, ProperArc.coe_ofIoo, himage fun u (hu : u ∈ Ioo 0 p) ↦ hu.2.trans hpq,
+      image_Ioo_div hpq hp hpq, ProperArc.coe_ofIoo]
+    change _ '' Ioo (f 0) (f p) = _
+    rw [hfp]
   have e₃ : g • mobiusTranslate p • ProperArc.positiveHalfLine =
       (ProperArc.ofIoo (-1) 0 (had.trans hd)).compl := by
     rw [← ProperArc.compl_compl (mobiusTranslate p • ProperArc.positiveHalfLine), mobius_smul_compl]
     congr 1
     apply ProperArc.ext
     rw [coe_mobius_smul_arc, coe_compl_mobiusTranslate_smul_positiveHalfLine,
-      himage fun u (hu : u < p) ↦ hu.trans hpq, image_Iio_div hpq hpq, ProperArc.coe_ofIoo, ← hfp]
+      himage fun u (hu : u < p) ↦ hu.trans hpq, image_Iio_div hpq hpq, ProperArc.coe_ofIoo]
+    change _ '' Ioo (-1) (f p) = _
+    rw [hfp]
   have e₄ : g • ProperArc.ofIoo 0 w hw = .ofIoo (f 0) (f w) (hd.trans hfw) := by
     apply ProperArc.ext
-    rw [coe_mobius_smul_arc, ProperArc.coe_ofIoo, himage fun u hu ↦ hu.2.trans hwq,
+    rw [coe_mobius_smul_arc, ProperArc.coe_ofIoo, himage fun u (hu : u ∈ Ioo 0 w) ↦ hu.2.trans hwq,
       image_Ioo_div hpq hw hwq, ProperArc.coe_ofIoo]
   have h := hT.map g
   rw [e₁, e₂, e₃] at h
@@ -858,7 +860,8 @@ private theorem mem_commutant_positiveHalfLine (A : LocalMobiusNet H) {x : H →
     have h₁ : Tendsto (fun c ↦ U c (b (star (U c) ξ - ξ))) (𝓝 0) (𝓝 0) := by
       rw [tendsto_zero_iff_norm_tendsto_zero]
       simp only [hn]
-      simpa using ((b.continuous.tendsto 0).comp (by simpa using hstar)).norm
+      have h := ((b.continuous.tendsto 0).comp hstar).norm
+      rwa [map_zero, norm_zero] at h
     have h₂ := h₁.add (hU (b ξ))
     rw [zero_add] at h₂
     refine h₂.congr fun c ↦ ?_
@@ -869,10 +872,13 @@ private theorem mem_commutant_positiveHalfLine (A : LocalMobiusNet H) {x : H →
       (A.algebras.monotone (hle hc) ?_)
     rw [← SetLike.mem_coe, ← image_U]
     exact mem_image_of_mem _ hb
-  refine tendsto_nhds_unique (((hlim (x ξ)).mono_left nhdsWithin_le_nhds : Tendsto _ (𝓝[>] 0) _))
-    ((((x.continuous.tendsto _).comp (hlim ξ)).mono_left nhdsWithin_le_nhds).congr' ?_)
-  filter_upwards [self_mem_nhdsWithin] with c hc
-  exact congr($((hcomm hc).symm) ξ)
+  have l₁ : Tendsto (fun c ↦ (U c * b * star (U c)) (x ξ)) (𝓝[>] (0 : ℝ)) (𝓝 (b (x ξ))) :=
+    (hlim (x ξ)).mono_left nhdsWithin_le_nhds
+  have l₂ : Tendsto (fun c ↦ (U c * b * star (U c)) (x ξ)) (𝓝[>] (0 : ℝ)) (𝓝 (x (b ξ))) := by
+    refine (((x.continuous.tendsto _).comp (hlim ξ)).mono_left nhdsWithin_le_nhds).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with c hc
+    exact congr($((hcomm hc).symm) ξ)
+  exact tendsto_nhds_unique l₁ l₂
 
 /-- Two arcs that make up the positive half-line without the point `p` are `(0, p)` and `(p, ∞)`. -/
 private theorem eq_or_eq_of_union {p : ℝ} (hp : 0 < p) {J₁ J₂ : ProperArc}
@@ -890,7 +896,7 @@ private theorem eq_or_eq_of_union {p : ℝ} (hp : 0 < p) {J₁ J₂ : ProperArc}
       ← image_sdiff OnePoint.coe_injective]
     congr 1
     ext u
-    simp only [mem_sdiff, mem_Ioi, mem_singleton_iff, mem_union, mem_Ioo]
+    simp only [Set.mem_sdiff, mem_Ioi, mem_singleton_iff, mem_union, mem_Ioo]
     constructor
     · rintro ⟨h₁, h₂⟩
       exact (lt_or_gt_of_ne h₂).imp (fun h ↦ ⟨h₁, h⟩) id
@@ -951,7 +957,7 @@ theorem LocalMobiusNet.mem_algebras_of_finiteDimensional {A : LocalMobiusNet H}
     rw [← ProperArc.coe_positiveHalfLine, ← hcoe]
     exact mem_image_of_mem _ hp
   have hu : (ProperArc.positiveHalfLine : Set (OnePoint ℝ)) \ {(q : OnePoint ℝ)} =
-      (g₀⁻¹ • J₁ : ProperArc) ∪ (g₀⁻¹ • J₂ : ProperArc) := by
+      ((g₀⁻¹ • J₁ : ProperArc) : Set (OnePoint ℝ)) ∪ (g₀⁻¹ • J₂ : ProperArc) := by
     rw [coe_mobius_smul_arc, coe_mobius_smul_arc, ← image_union, ← hJ,
       image_sdiff (MulAction.injective g₀⁻¹), hcoe, image_singleton, hqp]
   have hC : IsChargeSpace A I J₁ J₂ T := ⟨hT, hinv⟩
