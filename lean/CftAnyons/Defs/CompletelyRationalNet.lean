@@ -34,11 +34,13 @@ are not used here.
 The field `dynamics` ties the heat to the vacuum and to `Rot`, not to the algebras. The theorems on
 the chiral and the full case ask in addition that it is the rotation group or the time evolution.
 Positive energy, Möbius covariance and the identification of the sectors are not among the fields.
+The implementers of the diffeomorphisms are not asked to agree with a Möbius representation on
+Möbius maps.
 
 Nontriviality is not asked: the trivial net satisfies all fields,
-`trivialCircleNet_isCompletelyRationalVacuumNet`. A chiral conformal net with non-commutative arc
-algebras that satisfies them is the even part of the real free fermion, `exists_chiral_example`. The
-module ultralocal-two-interval has an example with non-commutative arc algebras which is not a
+`trivialCircleNet_isCompletelyRationalVacuumNet`. A local Möbius-covariant net with non-commutative
+arc algebras that satisfies them is the even part of the real free fermion, `exists_chiral_example`.
+The module ultralocal-two-interval has an example with non-commutative arc algebras which is not a
 conformal field theory.
 `db: completely-rational-vacuum-net` -/
 structure IsCompletelyRationalVacuumNet (A : CircleNet H) (Rot : ℝ → unitary (H →L[ℂ] H))

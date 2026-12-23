@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.SpectralSubspace
 public import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
+public import CftAnyons.ForMathlib.HeatContraction
 public import CftAnyons.ForMathlib.OperatorExponential
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -17,6 +18,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 open scoped Topology InnerProductSpace InnerProduct
 open Filter Set ContinuousLinearMap NormedSpace
+open CStarAlgebra (exp_neg_smul_mem_Icc norm_exp_neg_smul_le_one)
 
 namespace CftAnyons.Annulus
 
@@ -78,20 +80,6 @@ end Functional
 
 private noncomputable def intervalFunction (g : C(Icc (0 : ℝ) 1, ℂ)) (z : ℂ) : ℂ :=
   IccExtend zero_le_one g z.re
-
-private theorem exp_neg_smul_mem_Icc {A : Type*} [CStarAlgebra A] [PartialOrder A]
-    [StarOrderedRing A] (T : A) (hT : 0 ≤ T) {t : ℝ} (ht : 0 ≤ t) :
-    exp (-t • T) ∈ Icc (0 : A) 1 := by
-  rw [← CFC.cfc_exp_neg_smul T (.of_nonneg hT)]
-  exact ⟨cfc_nonneg fun _ _ ↦ Real.exp_nonneg _,
-    cfc_le_one _ T fun x hx ↦ Real.exp_le_one_iff.mpr
-      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ht) (spectrum_nonneg_of_nonneg hT hx))⟩
-
-private theorem norm_exp_neg_smul_le_one {A : Type*} [CStarAlgebra A] [PartialOrder A]
-    [StarOrderedRing A] (T : A) (hT : 0 ≤ T) {t : ℝ} (ht : 0 ≤ t) :
-    ‖exp (-t • T)‖ ≤ 1 :=
-  (CStarAlgebra.norm_le_one_iff_of_nonneg _ (exp_neg_smul_mem_Icc T hT ht).1).2
-    (exp_neg_smul_mem_Icc T hT ht).2
 
 private noncomputable def complexify (g : C(Icc (0 : ℝ) 1, ℝ)) : C(Icc (0 : ℝ) 1, ℂ) :=
   ⟨fun x ↦ g x, Complex.continuous_ofReal.comp g.continuous⟩
@@ -199,9 +187,9 @@ theorem eventually_norm_heat_comp_sub_lt
     exact (Real.continuousAt_rpow_of_pos _ (div_pos (ha.trans_le x.1.2.1) ht)).comp' hc
   have hc : IsCompact (range g) := isCompact_range hg
   have hv := eventually_norm_cfc_comp_sub_lt (fun i ↦ exp (-t • D i))
-    (fun i ↦ (exp_neg_smul_mem_Icc (D i) (hD i) ht.le).1)
-    (fun i ↦ (exp_neg_smul_mem_Icc (D i) (hD i) ht.le).2)
-    (exp (-t • Δ)) (exp_neg_smul_mem_Icc Δ hΔ ht.le).1 (exp_neg_smul_mem_Icc Δ hΔ ht.le).2
+    (fun i ↦ (exp_neg_smul_mem_Icc (hD i) ht.le).1)
+    (fun i ↦ (exp_neg_smul_mem_Icc (hD i) ht.le).2)
+    (exp (-t • Δ)) (exp_neg_smul_mem_Icc hΔ ht.le).1 (exp_neg_smul_mem_Icc hΔ ht.le).2
     X B hX hR (range g) hc ε hε
   filter_upwards [hv] with i hi τ hτ
   have hh := hi (g ⟨τ, hτ⟩) (mem_range_self _)
@@ -233,8 +221,8 @@ theorem tendsto_heat_comp_sub
           add_le_add (opNorm_comp_le _ _) (opNorm_comp_le _ _)
         _ ≤ 1 * ‖X i‖ + ‖X i‖ * 1 := by
           exact add_le_add
-            (mul_le_mul_of_nonneg_right (norm_exp_neg_smul_le_one _ (hD i) hτ) (norm_nonneg _))
-            (mul_le_mul_of_nonneg_left (norm_exp_neg_smul_le_one _ hΔ hτ) (norm_nonneg _))
+            (mul_le_mul_of_nonneg_right (norm_exp_neg_smul_le_one (hD i) hτ) (norm_nonneg _))
+            (mul_le_mul_of_nonneg_left (norm_exp_neg_smul_le_one hΔ hτ) (norm_nonneg _))
         _ = _ := by ring
     · intro ε hε
       filter_upwards [eventually_norm_heat_comp_sub_lt t ht D hD Δ hΔ X B hX hR a ha b ε hε]
@@ -243,9 +231,9 @@ theorem tendsto_heat_comp_sub
   · intro k τ hτ
     let g := complexify (heatPowerFunction t τ k hτ ht)
     have h := tendsto_cfc_comp_sub_apply (fun i ↦ exp (-t • D i))
-      (fun i ↦ (exp_neg_smul_mem_Icc (D i) (hD i) ht.le).1)
-      (fun i ↦ (exp_neg_smul_mem_Icc (D i) (hD i) ht.le).2)
-      (exp (-t • Δ)) (exp_neg_smul_mem_Icc Δ hΔ ht.le).1 (exp_neg_smul_mem_Icc Δ hΔ ht.le).2
+      (fun i ↦ (exp_neg_smul_mem_Icc (hD i) ht.le).1)
+      (fun i ↦ (exp_neg_smul_mem_Icc (hD i) ht.le).2)
+      (exp (-t • Δ)) (exp_neg_smul_mem_Icc hΔ ht.le).1 (exp_neg_smul_mem_Icc hΔ ht.le).2
       X B hX hR g
     change Tendsto (fun i ↦ ‖cfc (intervalFunction g) (exp (-t • D i)) ∘L X i -
       X i ∘L cfc (intervalFunction g) (exp (-t • Δ))‖) l (𝓝 0) at h
