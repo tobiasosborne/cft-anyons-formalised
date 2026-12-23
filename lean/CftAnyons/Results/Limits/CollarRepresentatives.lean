@@ -217,8 +217,8 @@ theorem HeatLimit.exists_fullOutput_of_average (P : HeatLimit l K G 𝓗)
   -- for finitely many vectors one small width is good enough
   have hfin (F : Finset ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ T : ∀ i, K i →L[ℂ] K i, (∀ i, T i ∈ Q i) ∧
       ∀ᶠ i in l, ∀ p ∈ F, ‖outputError P i (T i) b (x p)‖ +
-        ‖outputError P i (ContinuousLinearMap.adjoint (T i)) (ContinuousLinearMap.adjoint b) (x p)‖ <
-          ε := by
+        ‖outputError P i (ContinuousLinearMap.adjoint (T i))
+          (ContinuousLinearMap.adjoint b) (x p)‖ < ε := by
     have hsmall (c : 𝓗 →L[ℂ] 𝓗) : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ p ∈ F,
         ‖smearedProbe P.limitHeat c (boxKernel s) (x p) - c (x p)‖ < ε / 3 := by
       refine (eventually_all_finset F).mpr fun p _ ↦ ?_
