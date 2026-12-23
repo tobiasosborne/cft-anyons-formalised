@@ -2,16 +2,17 @@ id = "periodic-duality-defect"
 title = "The periodic sector of an odd number of real fermions violates Haag duality"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "draft"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.PeriodicDualityDefect"
 prover = "Claude Opus 5.6 (high)"
-reviewer = "Claude Opus 5.6 (high)"
+reviewer = ""
 notes = '''Goal G20 (audits/2026-12-23-complete-sector-list-plan.md, approved by the advisor on 2026-12-23). No upstream row; the proof is new here, and no new theorem is claimed. algebra is the core: a unit vector d that is real-orthogonal to the vectors of both arcs gives two unitaries c(d)c(y) and c(d)c(y') that anticommute, one in the commutant of each side. defect is the general form for a net of even algebras, with one real-linear or other map B for both arcs; for n fermions it serves odd n, where d is the output missing of ramond-frame-rules. one is the case of one fermion: d = iδ₀, because the zero component of every periodic vector is real, and B is the cut at an end point of I, which lies neither in I nor in the complementary arc.
 The hypothesis hloc is local equivalence with the vacuum on every proper arc. It is a condition of every sector (covariant-sector), and locally-vacuum-representation.equivalent gives it for a locally normal family. It carries the relation from the products of two fields to the whole algebra: V x V* commutes with the generators of A(I'), so with A(I').
-For even n there is no such d, and the four sectors have no defect. This is not claimed here.'''
+For even n there is no such d, and the four sectors have no defect. This is not claimed here.
+For the Lean proof the prover proposes two more inputs, majorana-one-particle.arc_compl and majorana-one-particle.standard. They would replace steps 10 and 12 to 14 of the Lamport proof, which are proved there from the declared inputs. To be decided with the review.'''
 
 [[input]]
 kind = "module"
@@ -23,31 +24,12 @@ type = '''(a : ℝ) :
 
 [[input]]
 kind = "module"
-name = "sign"
-ref = "ramond-one-particle.sign"
-type = '''(I : ProperArc) {a a' : ℝ}
-    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
-    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
-    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
-      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
-
-[[input]]
-kind = "module"
 name = "anticommutator"
 ref = "fock-representation-rules.anticommutator"
 type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
     c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
-
-[[input]]
-kind = "module"
-name = "norm"
-ref = "fock-representation-rules.norm"
-type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
-    ‖c f‖ = ‖f‖'''
 
 [[input]]
 kind = "module"
@@ -104,6 +86,10 @@ ref = "complementary-circle-arc"
 [[input]]
 kind = "definition"
 ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
 
 [[input]]
 kind = "definition"
