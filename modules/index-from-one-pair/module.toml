@@ -1,0 +1,94 @@
+id = "index-from-one-pair"
+title = "Finite index of one pair of arcs gives finite two-interval index"
+kind = "proposition"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IndexFromOnePair"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G1, the reading of L94 §1 for conformal nets in the usual definition (audits/2026-12-23-next-goals.md §1, ruling 1 of briefs/goals-2026-12-23.md). Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Proposition 5 (a), p. 8, show independence of the pair with split and strong additivity. Here the pair is moved by a diffeomorphism with an implementer, and neither split, nor strong additivity, nor Haag duality is used; only the covariance clause (D1) of the implementers enters. The diffeomorphism fixes the point at infinity, so it maps bounded arcs to bounded arcs and the dual algebra, which is defined with bounded arcs, to the dual algebra. The constant of the Pimsner–Popa inequality stays the same; the statement does not record it.'''
+
+[[input]]
+kind = "module"
+name = "arcs"
+ref = "four-point-diffeo.arcs"
+type = '''{I₁ I₂ J₁ J₂ : ProperArc} (hI₁ : I₁.IsBounded)
+    (hI₂ : I₂.IsBounded) (hJ₁ : J₁.IsBounded) (hJ₂ : J₂.IsBounded)
+    (hI : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (hJ : Disjoint (closure (J₁ : Set (OnePoint ℝ))) (closure (J₂ : Set (OnePoint ℝ)))) :
+    ∃ g : circleDiffeoGroup, g.val OnePoint.infty = OnePoint.infty ∧
+      ((I₁.map g.val = J₁ ∧ I₂.map g.val = J₂) ∨ (I₁.map g.val = J₂ ∧ I₂.map g.val = J₁))'''
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[output]]
+name = "conj"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M N' M' : VonNeumannAlgebra H} (h : HasFiniteIndex N M)
+    (u : unitary (H →L[ℂ] H))
+    (hN : (fun a : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) '' N = N')
+    (hM : (fun a : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * a * star (u : H →L[ℂ] H)) '' M = M') :
+    HasFiniteIndex N' M''''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on $H$ of finite index \dref{finite-index}, $u$ a unitary, and $N',M'$ von Neumann algebras with $N'=uN\adj{u}$ and $M'=uM\adj{u}$. Then $N'\subseteq M'$ has finite index.'''
+lean = "CftAnyons.HasFiniteIndex.of_conj"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    {U : circleDiffeoGroup → unitary (H →L[ℂ] H)} (hU : LocalImplementers A circleDiffeoGroup U)
+    {I₁ I₂ : ProperArc} (h₁ : I₁.IsBounded) (h₂ : I₂.IsBounded)
+    (hd : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (h : HasFiniteIndex (A.twoArcAlgebra I₁ I₂) (A.twoArcDual I₁ I₂)) :
+    A.HasFiniteTwoIntervalIndex'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} with local implementers for $\CircDiff$ \dref{circle-net-local-implementers}, \dref{circle-diffeo-group}. Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures for which $\TwoArcAlg{A}{I_1}{I_2}\subseteq\TwoArcDual{A}{I_1}{I_2}$ \dref{two-arc-algebra}, \dref{two-arc-dual} has finite index \dref{finite-index}. Then $A$ has finite two-interval index \dref{circle-net-finite-two-interval-index}.'''
+lean = "CftAnyons.CircleNet.hasFiniteTwoIntervalIndex_of_pair"
