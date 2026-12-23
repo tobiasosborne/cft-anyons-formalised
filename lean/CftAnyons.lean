@@ -128,6 +128,7 @@ import CftAnyons.Defs.LatticeVacuumModel
 import CftAnyons.Defs.LiftData
 import CftAnyons.Defs.LiftedMobius
 import CftAnyons.Defs.LimitNet
+import CftAnyons.Defs.LineIntertwiner
 import CftAnyons.Defs.LineKernel
 import CftAnyons.Defs.LineReindex
 import CftAnyons.Defs.LinkInteraction
@@ -1002,6 +1003,7 @@ import CftAnyons.Results.Nets.IntertwinerSpaceFinite
 import CftAnyons.Results.Nets.InvariantStandardSubspace
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LimitCircleNet
+import CftAnyons.Results.Nets.LineIntertwiners
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
