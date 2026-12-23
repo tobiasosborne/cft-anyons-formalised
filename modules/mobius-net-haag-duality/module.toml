@@ -1,0 +1,99 @@
+id = "mobius-net-haag-duality"
+title = "Haag duality of local Möbius covariant nets"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "1bdf64464c5ae41d4435d77706ccfafad1c9dc1285f76ba346d8019905f3a139"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MobiusNetHaagDuality"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. Step 8 of the plan. Longo, Lectures on Conformal Nets II, Theorem 6.2.3; the literature truth mobius-net-modular-structure contains the statement for irreducible nets. Here it is proved, and uniqueness of the vacuum, strong additivity and the split property are not used. Neither the Bisognano–Wichmann property nor the geometric form of the modular group is proved. So the vacuum need not be the only invariant vector up to scalars. Example without unique vacuum: the diagonal algebra on ℂ² for every arc, U trivial and Ω = (1,1)/√2.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-energy"
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "symplectic-complement"
+
+[[input]]
+kind = "module"
+name = "reduction"
+ref = "commutant-from-real-vectors.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H} (hNM : N ≤ M)
+    {Ω : H} (hΩ : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M.commutant : Set (H →L[ℂ] H))))
+    (h : ∀ x ∈ M, IsSelfAdjoint x →
+      x Ω ∈ closure ((fun T : H →L[ℂ] H ↦ T Ω) '' {y | y ∈ N ∧ IsSelfAdjoint y})) : N = M'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "module"
+name = "duality"
+ref = "standard-net-duality.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U)
+    {K : ProperArc → StandardSubspace H}
+    (hmono : ∀ I J : ProperArc, I ≤ J → (K I).toClosedSubmodule ≤ (K J).toClosedSubmodule)
+    (hcov : ∀ (g : PSL) (I : ProperArc), ∀ x ∈ (K I).toClosedSubmodule,
+      (U g : H →L[ℂ] H) x ∈ (K (g • I)).toClosedSubmodule)
+    (hloc : ∀ I : ProperArc, (K I.compl).toClosedSubmodule ≤ (K I).symplComp.toClosedSubmodule)
+    (I : ProperArc) : K I.compl = (K I).symplComp'''
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (A : LocalMobiusNet H) : A.toCircleNet.IsHaagDual'''
+statement = '''Let $H$ be a complex Hilbert space. For every local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net} the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} is Haag dual \dref{circle-net-haag-dual}: $A(\NetArcCompl{I})=\cmt{A(I)}$ for every proper arc $I$.'''
+lean = "CftAnyons.LocalMobiusNet.isHaagDual"
