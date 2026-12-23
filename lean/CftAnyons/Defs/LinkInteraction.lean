@@ -133,7 +133,7 @@ def linkRingMove (n d : ℕ) [NeZero n] (j : ZMod n) (b : ZMod n → Fin d × Fi
     fun x ↦ weylPhase (b 0) (x j).1
 
 /-- The Hamiltonian of links on the ring of `n` spins for the energy `K` at the parameter `τ`,
-without the shift: `τ^(-n)` times the number of occupied registers plus `τ` times the interaction.
+without subtracting the ground energy: `τ^(-n)` times the number of occupied registers plus `τ` times the interaction.
 `db: link-ring` -/
 def linkRing {n d : ℕ} [NeZero n] [NeZero d] (K : SpinWords n d →L[ℂ] SpinWords n d) (τ : ℝ) :
     EuclideanSpace ℂ (ZMod n → LinkLetter n d) →L[ℂ]

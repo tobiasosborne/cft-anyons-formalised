@@ -68,14 +68,26 @@ theorem exists_band_expansion (D V W : E →L[ℂ] E) (hD : IsSelfAdjoint D) (hV
 /-- A21.1, step 1: the heat and the real-time evolution of a band approximation.
 `module: band-heat.main` -/
 theorem IsBandApproximation.heat {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →ₗᵢ[ℂ] E} {p q g : ℝ}
-    (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K)
-    (hg : 0 ≤ g) :
+    (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K) :
     (∀ t : ℝ, 0 ≤ t → extendedTraceNorm (exp ((-t : ℂ) • h) -
         J.toContinuousLinearMap ∘L exp ((-t : ℂ) • K) ∘L adjoint J.toContinuousLinearMap) ≤
       ENNReal.ofReal (Module.finrank ℂ X * (t * q + 2 * p) +
         Module.finrank ℂ E * Real.exp (-(t * g)))) ∧
     ∀ t : ℝ, ‖exp (((t : ℂ) * Complex.I) • h) ∘L J.toContinuousLinearMap -
       J.toContinuousLinearMap ∘L exp (((t : ℂ) * Complex.I) • K)‖ ≤ |t| * q + 2 * p := by
+  sorry
+
+/-- A low band of a low band is a low band of the large Hamiltonian. The isometries need not
+compose, since the low band of the compressed Hamiltonian is only close to the given one.
+`module: band-composition.main` -/
+theorem IsBandApproximation.trans {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℂ Y]
+    [FiniteDimensional ℂ Y] [CompleteSpace Y] {h : E →L[ℂ] E} {Λ : Y →L[ℂ] Y} {K : X →L[ℂ] X}
+    {J₁ : Y →L[ℂ] E} {J₂ : X →L[ℂ] Y} {p₁ q₁ g₁ p₂ q₂ g₂ v : ℝ} (hh : IsSelfAdjoint h)
+    (hΛ : IsSelfAdjoint Λ) (h₁ : IsBandApproximation h Λ J₁ p₁ q₁ g₁)
+    (h₂ : IsBandApproximation Λ K J₂ p₂ q₂ g₂) (hJ₂ : ‖J₂‖ ≤ 1) (hv : 0 < v)
+    (hv' : ‖K‖ + q₁ + q₂ ≤ v) (hg₂ : 16 * v ≤ g₂) :
+    IsBandApproximation h K (J₁ ∘L J₂) (p₁ + p₂ + 16 * v / g₂) (q₁ + q₂ + 128 * v ^ 2 / g₂)
+      (min g₁ (7 * g₂ / 8)) := by
   sorry
 
 end Band
@@ -119,13 +131,14 @@ theorem exists_pairEnergy_eq_linkRing {n d : ℕ} [NeZero n] [NeZero d] (hn : 2 
 /-- A20.1, with the cost of the letters that are not allowed. `module: static-chain.main` -/
 theorem isBandApproximation_chain {n : ℕ} [NeZero n] {X S : Type*} [Fintype X] [DecidableEq X]
     [Nonempty X] [Fintype S] [DecidableEq S] (hn : 2 ≤ n) (P Q : S → Matrix X X ℂ)
-    (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (hL : 0 ≤ pairEnergy n P Q)
-    (hL0 : ∃ ψ, ψ ≠ 0 ∧ pairEnergy n P Q ψ = 0) :
+    (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) {e₀ : ℝ}
+    (hL : 0 ≤ pairEnergy n P Q - (e₀ : ℂ) • 1)
+    (hL0 : ∃ ψ, ψ ≠ 0 ∧ (pairEnergy n P Q - (e₀ : ℂ) • 1) ψ = 0) :
     ∃ R₀ : ℕ, ∀ R, R₀ ≤ R → ∀ _ : NeZero (n * R), ∃ e : ℝ,
       let L := chainHamiltonian n R P Q - (e : ℂ) • 1
       0 ≤ L ∧ (∃ ψ, ψ ≠ 0 ∧ L ψ = 0) ∧
-        IsBandApproximation L (pairEnergy n P Q) (chainInsert n R X S) (32 / (R : ℝ) ^ 12)
-          (16384 / (R : ℝ) ^ 6) (3 / 4 * (R : ℝ) ^ 30) := by
+        IsBandApproximation L (pairEnergy n P Q - (e₀ : ℂ) • 1) (chainInsert n R X S)
+          (32 / (R : ℝ) ^ 12) (16384 / (R : ℝ) ^ 6) (3 / 4 * (R : ℝ) ^ 30) := by
   sorry
 
 end CftAnyons
@@ -209,7 +222,7 @@ private theorem nonempty_spinTower {H : Type*} [NormedAddCommGroup H]
 /-- **The common vacuum theorem without a clock**, for completely rational nets, chiral and full,
 with trace-class heat. The hypotheses are those of `uniformInverse_completelyRational`. The lattice
 Hamiltonians have no clock: they are static, nonnegative at every puncture, and the comparison maps
-are product codes. The energies come from the supplied net, the couplings grow, and nothing selects
+are the spin encodings of the tower followed by product codes. The energies come from the supplied net, the couplings grow, and nothing selects
 an interaction from `𝒞`. `module: static-uniform-inverse.main` -/
 theorem staticUniformInverse (u : UnitSite C) :
     ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)

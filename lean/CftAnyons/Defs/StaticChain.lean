@@ -91,8 +91,8 @@ def chainAt {N : ℕ} [NeZero N] (k : ℕ)
     if ∀ i, (∀ a : Fin k, i ≠ j + (a.val : ZMod N)) → y i = x i then
       t (fun a ↦ x (j + (a.val : ZMod N))) (fun a ↦ y (j + (a.val : ZMod N))) else 0
 
-/-- The chain Hamiltonian on words of `n * R` letters, without a shift: `τ⁻²` times all site and
-bond terms, with the coupling `τ = R⁻¹⁶`, and the cost `R ^ 36` for every letter that is not allowed
+/-- The chain Hamiltonian on words of `n * R` letters, without subtracting the ground energy:
+`τ⁻²` times all site and bond terms, with the coupling `τ = R⁻¹⁶`, and the cost `R ^ 36` for every letter that is not allowed
 at its site. `db: chain-hamiltonian` -/
 def chainHamiltonian (n R : ℕ) [NeZero (n * R)] (A B : S → Matrix X X ℂ) :
     ChainWords (n * R) X S →L[ℂ] ChainWords (n * R) X S :=
