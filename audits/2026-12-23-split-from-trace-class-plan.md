@@ -1,6 +1,7 @@
 # G15. The split property from trace-class heat: plan
 
-Orchestrator *law*, Claude Opus 5.6, 2026-12-23. A study with a proof on paper. Nothing here is reviewed or verified.
+Orchestrator *law*, Claude Opus 5.6, 2026-12-23. A study with a proof on paper. Read by the advisor and by an independent reader (Claude Opus 5.6, xhigh):
+SOUND WITH REPAIRS, `audits/2026-12-23-split-plan-review.md`. The repairs are in this version. Nothing is verified in Lean.
 
 **Result.** The target has a complete proof on paper with bounded operators only. It uses no modular theory, no Haag duality and no strong
 additivity, so it does not wait for `mobius-net-haag-duality`. From G14 it takes `positive-translations` and `mobius-generators`.
@@ -34,7 +35,7 @@ additivity, so it does not wait for `mobius-net-haag-duality`. From G14 it takes
 ℝ₊ = (0,∞), T and T′ the contractive extensions of a ↦ U(τ(a)), U(τ′(a)) to the closed upper half-plane (`positive-translations`).
 h(c,ℓ) = τ(c)τ′(−1/ℓ) for c, ℓ > 0. It maps ℝ₊ onto (c, c+ℓ).
 Uniqueness (*): a bounded function that is continuous on the closed upper half-plane, holomorphic inside and 0 on ℝ is 0. The same for a strip
-with 0 on one of its lines. Identities between extensions follow from the identities on ℝ in this way:
+with 0 on one of its lines, and for a half disc {|z| ≤ ε, Im z ≥ 0} with 0 on its diameter. Identities between extensions follow from the identities on ℝ in this way:
 T(z+w) = T(z)T(w), T(z)* = T(−z̄), U(λ(t))T(z)U(λ(−t)) = T(e^t z), U(λ(t))T′(z)U(λ(−t)) = T′(e^{−t}z).
 
 ## The proof
@@ -51,7 +52,7 @@ follows by real and imaginary parts, the general arc by covariance.
     ρ(2r) = τ(tan(r/2)) τ′(sin r) τ(tan(r/2)).
 
 For r in a small half disc over 0 all three parameters lie in the upper half-plane. Let E(z) be the operator with E(z) = e^{inz} on the vectors of weight n.
-By (*), E(2iσ) = T(iα)T′(iβ)T(iα) for small σ > 0, with α = tanh(σ/2) and β = sinh σ. The left side is e^{−2σL₀}, which is trace class. T(iα) and
+By (*) for the half disc, E(2iσ) = T(iα)T′(iβ)T(iα) for small σ > 0, with α = tanh(σ/2) and β = sinh σ. The left side is e^{−2σL₀}, which is trace class. T(iα) and
 T′(iβ/2) are self-adjoint, so the right side is Z*Z with Z = T′(iβ/2)T(iα), and Z is Hilbert–Schmidt. For any p, q > 0 take σ with α ≤ p and β/2 ≤ q. Then
 T′(iq)T(ip) = T′(i(q−β/2)) Z T(i(p−α)) is Hilbert–Schmidt, and so is its adjoint T(ip)T′(iq).
 
@@ -104,7 +105,7 @@ the vectors u·(m′Ω ⊗ n′Ω) span a dense subspace of 𝓛, since Ω is cy
 
 (b) *An isometry V′ : H ⊗ H → H that intertwines.* Let Q be the projection onto the closed span of (m′⊗n′)VH, m′ ∈ M′, n′ ∈ N′. Q commutes with
 m ⊗ 1, m′ ⊗ 1, 1 ⊗ n, 1 ⊗ n′. For y, y′ ∈ H the operator Q_{yy′} with ⟨x,Q_{yy′}x′⟩ = ⟨x⊗y, Q(x′⊗y′)⟩ commutes with M and M′, so it is a scalar, since M is a factor. So Q = 1 ⊗ d, and
-d commutes with N and N′, so Q is a scalar. V ≠ 0, so Q = 1. Hence Ω⊗Ω is in the closure of {(Σ m′_i⊗n′_i) V dΩ : d ∈ (M∪N)′}, since Ω is cyclic for (M∪N)′. These
+d commutes with N and N′, so Q is a scalar. V ≠ 0, so Q = 1. Hence Ω⊗Ω is in the closure of {Σ (m′_i⊗n′_i) V d_iΩ : d_i ∈ (M∪N)′}, since Ω is cyclic for (M∪N)′. These
 operators intertwine. Step 5 with K = H, η = Ω gives ξ′ ∈ H with ⟨ξ′, abξ′⟩ = ⟨Ω,aΩ⟩⟨Ω,bΩ⟩, and aΩ⊗bΩ ↦ abξ′ extends to V′, since Ω is cyclic for M and N.
 
 (c) *Schröder–Bernstein.* R = VV′ is an isometry of H ⊗ H in the commutant. Let 𝒵 be the closed span of Rⁿ(1−VV*)(H⊗H), n ≥ 0, and q its projection. Then
@@ -130,7 +131,7 @@ the literature. Put k = (a b; c d) with ad − bc = 1. The element behind X₁X�
 of the complex conjugate matrix, X X* belongs to x x̄⁻¹, whose trace is 2(ad + bc). For X = U(u)e^{−sL₀}U(v) this trace is 2cosh s. So sinh²(s/2) = bc.
 Buchholz, D'Antoni and Longo define ℓ′(ℝ₊, J) = √(αα′) for J = (α/(1+αα′), 1/α′) and prove ℓ′ = sinh(ℓ/2) (Prop. 9.1). Here J = kℝ₊ = (b/d, a/c), so αα′ = bc
 and s = ℓ(I, J). So X is their operator Δ_I^{1/4}Δ_J^{−1/4} up to a unitary, with trace norm Tr e^{−ℓ(I,J)L₀}, their (3.1). Trace class at s₀ would give the split property for
-ℓ(I,J) ≥ s₀, in agreement with their Corollary 6.4. This remark is a check of the constants and is not part of the plan. The factorisation into two Hilbert–Schmidt
+ℓ(I,J) ≥ s₀. Their Corollary 6.4 is stated for ℓ > s₀, and (3.1) covers equality. This remark is a check of the constants and is not part of the plan. The factorisation into two Hilbert–Schmidt
 operators avoids the polar form X = U(u)e^{−sL₀}U(v), which would have to be proved for the extended representation.
 
 ## Checks
@@ -147,7 +148,7 @@ This tests the geometry and the formula, not the operator statements.
 |---|---|---|---|
 | `two-sided-strip` | step 4, analysis only: gluing along ℝ, average over two lines; a bounded function on the upper half-plane with real boundary values is constant | none | 300 lines |
 | `arc-algebra-factor` | step 1 | `two-sided-strip`, `positive-translations`, `mobius-generators`, `reeh-schlieder` | 200 |
-| `squeezed-heat` | steps 2 and 3: S(z), X₁, X₂ | `positive-translations`, `rotation-weights` | 500 |
+| `squeezed-heat` | steps 2 and 3: S(z), X₁, X₂ | `positive-translations`, `mobius-generators`, `rotation-weights`, uniqueness on a half disc (ForMathlib) | 500 |
 | `vector-state-transport` | step 5 and 6(c), pure Hilbert space | none | 350 |
 | `split-of-commuting-factors` | step 6 | `vector-state-transport` | 400 |
 | `vacuum-pairing` | step 4 for the net, formula (1) | `two-sided-strip`, `squeezed-heat`, `mobius-generators` | 400 |
@@ -161,7 +162,7 @@ rest on each other only through their statements. No new definition is needed: e
 - `squeezed-heat` is the longest. The identity (*) for operator functions needs strong holomorphy of products. Standard, but it has to be written.
 - `vacuum-pairing`: the vectors in L²(μ; H⊗H) need measurability (orbits are continuous) and a countable index set for (e_n). The heat gives separability.
 - `split-of-commuting-factors`: density of the vectors u·(m′Ω⊗n′Ω) in L²(μ; H⊗H).
-- The proof has been read by nobody but me. One fresh review of the whole argument before Lean starts is cheap and worth it.
+- The hypothesis "Ω cyclic for N" in step 6 cannot be dropped: H = ℂ²⊗ℂ², M = M₂(ℂ)⊗1, N = ℂ1, Ω maximally entangled (review, F1).
 
 ## What it would give
 
@@ -169,10 +170,10 @@ With G14 the chiral theorem would ask of the net: unique vacuum, diffeomorphism 
 trace-class heat. Even without G14, the split property and the field `HasSpatialSplit` leave the list of hypotheses. The truth `trace-class-implies-split` would no longer be used by
 `spatial-split-from-split-property` and the headline.
 
-## Decision points for the advisor
+## Decision points for the advisor (all approved on 2026-12-23)
 
 1. Go ahead with the seven modules as above? I recommend it.
 2. Review: one fresh Opus reads this plan first, then each module gets its usual single review.
 3. The second output `HasSpatialSplit` without strong additivity and Haag duality: a second output here (my proposal), with
    `spatial-split-from-split-property` left as it is, since it treats rotation covariant nets without Möbius symmetry.
-4. `positive-translations` and `mobius-generators` should be merged early. Only `arc-algebra-factor` and `squeezed-heat` import them.
+4. `positive-translations` and `mobius-generators` should be merged early. `arc-algebra-factor`, `squeezed-heat` and `vacuum-pairing` import them.

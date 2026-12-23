@@ -1,0 +1,34 @@
+id = "band-composition"
+title = "A low band of a low band"
+kind = "lemma"
+strand = "limits"
+status = "open"
+rows = ["A19"]
+source_files = ["research/static-links.md", "research/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.BandComposition"
+prover = ""
+reviewer = ""
+notes = '''General mathematics, not a statement of the source: A21 §1 composes the heat of the two stages instead. The first interaction (ring of links) has the band K, the second (chain) has the first as its band. The isometries need not compose,
+because the band of the compressed Hamiltonian B₁†hB₁ is only close to the band of Λ. The proof applies bottom-band with D = the part of Λ off its band (gap g₂), V the correction of norm at most v, r = g₂/(8v), t = 1, order k = 1.
+The energies off the band are at least min g₁ (7g₂/8). In the use g₁ grows with R and g₂ does not.'''
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "band_expansion"
+ref = "bottom-band.main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] (D V W : E →L[ℂ] E) (hD : IsSelfAdjoint D) (hV : IsSelfAdjoint V) (hW : IsSelfAdjoint W) (J : X →ₗᵢ[ℂ] E) (hJ : D ∘L J.toContinuousLinearMap = 0) {g r : ℝ} (hg : 0 < g) (hr : 0 < r) (hgap : ∀ y ∈ (LinearMap.range J.toLinearMap)ᗮ, g * ‖y‖ ^ 2 ≤ (⟪y, D y⟫_ℂ).re) (hrV : r * ‖V‖ + r ^ 2 * ‖W‖ ≤ g / 8) : let J' := J.toContinuousLinearMap let res : ℂ → E →L[ℂ] E := fun w ↦ Ring.inverse (w • 1 - D) let a : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), w • (adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J') let m : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J' ∃ F : ℕ → X →L[ℂ] X, (∀ i, IsSelfAdjoint (F i)) ∧ F 0 = 0 ∧ F 1 = adjoint J' ∘L V ∘L J' ∧ (∀ i, ‖F i‖ ≤ g / r ^ i) ∧ (F 1 = 0 → ∀ G : X →L[ℂ] E, D ∘L G = V ∘L J' → adjoint J' ∘L G = 0 → F 2 = adjoint J' ∘L (W ∘L J' - V ∘L G)) ∧ (W = 0 → ∀ n, 0 < n → (∀ i < n, (∃ z : ℂ, a i = z • 1) ∧ ∃ z : ℂ, m i = z • 1) → (∀ i < n, ∃ z : ℂ, F i = z • 1) ∧ ∃ z : ℂ, F n = a n + z • 1) ∧ ∀ t : ℝ, 0 < t → t ≤ r / 2 → ∀ k : ℕ, IsBandApproximation (D + (t : ℂ) • V + ((t : ℂ) ^ 2) • W) (∑ i ∈ Finset.range (k + 1), ((t : ℂ) ^ i) • F i) J' (2 * t / r) (2 * g * (t / r) ^ (k + 1)) (7 * g / 8)'''
+
+[[output]]
+name = "main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℂ Y] [FiniteDimensional ℂ Y] [CompleteSpace Y] {h : E →L[ℂ] E} {Λ : Y →L[ℂ] Y} {K : X →L[ℂ] X} {J₁ : Y →L[ℂ] E} {J₂ : X →L[ℂ] Y} {p₁ q₁ g₁ p₂ q₂ g₂ v : ℝ} (hh : IsSelfAdjoint h) (hΛ : IsSelfAdjoint Λ) (h₁ : IsBandApproximation h Λ J₁ p₁ q₁ g₁) (h₂ : IsBandApproximation Λ K J₂ p₂ q₂ g₂) (hJ₂ : ‖J₂‖ ≤ 1) (hv : 0 < v) (hv' : ‖K‖ + q₁ + q₂ ≤ v) (hg₂ : 16 * v ≤ g₂) : IsBandApproximation h K (J₁ ∘L J₂) (p₁ + p₂ + 16 * v / g₂) (q₁ + q₂ + 128 * v ^ 2 / g₂) (min g₁ (7 * g₂ / 8))'''
+statement = '''Let $X$, $Y$, $E$ be finite-dimensional complex Hilbert spaces, $h\in\BH E$ and $\Lambda\in\BH Y$ self-adjoint and $K\in\BH X$. Let $h$ have the energy $\Lambda$ as a band (\dref{band-approximation}) with comparison map $J_1\colon Y\to E$, errors $p_1$, $q_1$ and energies at least $g_1$ off the band, and $\Lambda$ the energy $K$ with $J_2\colon X\to Y$, $\norm{J_2}\le1$, errors $p_2$, $q_2$ and energies at least $g_2$ off the band. Let $v>0$ with $\norm K+q_1+q_2\le v$ and $16v\le g_2$. Then $h$ has the energy $K$ as a band with comparison map $J_1J_2$, errors $p_1+p_2+16v/g_2$ and $q_1+q_2+128v^2/g_2$, and energies at least $\min(g_1,7g_2/8)$ off the band.'''
+lean = "CftAnyons.IsBandApproximation.trans"
