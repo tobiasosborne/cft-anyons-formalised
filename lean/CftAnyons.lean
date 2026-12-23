@@ -513,6 +513,7 @@ import CftAnyons.Results.Carrier.SectorClockMoves.Core
 import CftAnyons.Results.Carrier.SectorSiteForm
 import CftAnyons.Results.Carrier.SectorSpinHeat
 import CftAnyons.Results.Carrier.SectorWordCoordinates
+import CftAnyons.Results.Carrier.SectorWordLimit
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
