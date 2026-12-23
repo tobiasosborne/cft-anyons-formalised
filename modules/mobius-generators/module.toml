@@ -1,0 +1,101 @@
+id = "mobius-generators"
+title = "Translations generate the Möbius group, which acts transitively on proper arcs"
+kind = "proposition"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "9aa72838e2819a0c523884010f9aa2da8dbb8d754af8477c8c6099e6d84f7edb"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MobiusGenerators"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 9111f141819f6bdff94d419c76411d1e0032b79d"
+notes = '''No upstream row: it belongs to goal G14, Haag duality of Möbius covariant nets (audits/2026-12-23-haag-duality-plan.md). reeh-schlieder and standard-net-duality share it. The rotation by π acts by x ↦ -1/x, so its conjugates of the translations are the lower triangular matrices.'''
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-dilation"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[output]]
+name = "transitive"
+type = '''(I : ProperArc) :
+    ∃ g : PSL, g • ProperArc.positiveHalfLine = I'''
+statement = '''For every proper arc $I$ \dref{proper-circle-arc} there is $g\in\NetMobius$ that carries the positive half-line \dref{net-positive-half-line} onto $I$ \dref{net-mobius-arc-action}.'''
+lean = "CftAnyons.exists_mobius_smul_positiveHalfLine"
+
+[[output]]
+name = "generate"
+type = '''{G : Subgroup PSL}
+    (h : ∀ a : ℝ, mobiusTranslate a ∈ G)
+    (h' : ∀ a : ℝ, mobiusRot Real.pi * mobiusTranslate a * mobiusRot (-Real.pi) ∈ G) : G = ⊤'''
+statement = '''A subgroup of $\NetMobius$ \dref{net-mobius-group} that contains, for every real $a$, the translation $T(a)$ \dref{net-mobius-translation} and $\NetRot{\pi}T(a)\NetRot{-\pi}$ \dref{net-mobius-rotation} is the whole group.'''
+lean = "CftAnyons.subgroup_eq_top_of_mobiusTranslate_mem"
+
+[[output]]
+name = "half_turn"
+type = ''':
+    mobiusRot Real.pi • ProperArc.positiveHalfLine = ProperArc.positiveHalfLine.compl'''
+statement = '''The rotation $\NetRot{\pi}$ \dref{net-mobius-rotation} carries the positive half-line \dref{net-positive-half-line} onto its complementary arc \dref{complementary-circle-arc}.'''
+lean = "CftAnyons.mobiusRot_pi_smul_positiveHalfLine"
+
+[[output]]
+name = "dilate"
+type = '''(s : ℝ) :
+    mobiusDilate s • ProperArc.positiveHalfLine = ProperArc.positiveHalfLine'''
+statement = '''For every real $s$ the dilation with parameter $s$ \dref{net-mobius-dilation} carries the positive half-line \dref{net-positive-half-line} onto itself.'''
+lean = "CftAnyons.mobiusDilate_smul_positiveHalfLine"
+
+[[output]]
+name = "dilate_half_turn"
+type = '''(s : ℝ) :
+    mobiusDilate s * mobiusRot Real.pi = mobiusRot Real.pi * mobiusDilate (-s)'''
+statement = '''With $V(s)$ the dilation with parameter $s$ \dref{net-mobius-dilation}, $V(s)\NetRot{\pi}=\NetRot{\pi}V(-s)$ \dref{net-mobius-rotation} for every real $s$.'''
+lean = "CftAnyons.mobiusDilate_mul_mobiusRot_pi"
+
+[[output]]
+name = "translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    mobiusTranslate a • ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+statement = '''For $a\geq0$ the translation $T(a)$ \dref{net-mobius-translation} carries the positive half-line \dref{net-positive-half-line} into itself.'''
+lean = "CftAnyons.mobiusTranslate_smul_positiveHalfLine_le"
+
+[[output]]
+name = "conj_translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    (mobiusRot Real.pi * mobiusTranslate (-a) * mobiusRot (-Real.pi)) •
+      ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+statement = '''For $a\geq0$ the map $\NetRot{\pi}T(-a)\NetRot{-\pi}$ \dref{net-mobius-translation}, \dref{net-mobius-rotation} (this is $x\mapsto x/(1+ax)$) carries the positive half-line \dref{net-positive-half-line} into itself.'''
+lean = "CftAnyons.conj_mobiusTranslate_smul_positiveHalfLine_le"

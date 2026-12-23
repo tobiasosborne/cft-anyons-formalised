@@ -1,0 +1,33 @@
+id = "two-sided-strip"
+title = "Two bounded holomorphic functions that agree on the real line"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TwoSidedStrip"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 4 of the plan, the part that is analysis. The two functions are glued by Morera's theorem; the average is Cauchy's theorem for (F(z) - F(0))/sinh z on rectangles, with ∫ dt/cosh t = π. constant is reflection and Liouville's theorem.'''
+
+[[output]]
+name = "average"
+type = '''{F G : ℂ → ℂ} {C : ℝ}
+    (hF : DiffContOnCl ℂ F {z | 0 < z.im ∧ z.im < Real.pi / 2})
+    (hG : DiffContOnCl ℂ G {z | -(Real.pi / 2) < z.im ∧ z.im < 0})
+    (hFC : ∀ z : ℂ, 0 ≤ z.im → z.im ≤ Real.pi / 2 → ‖F z‖ ≤ C)
+    (hGC : ∀ z : ℂ, -(Real.pi / 2) ≤ z.im → z.im ≤ 0 → ‖G z‖ ≤ C)
+    (h : ∀ t : ℝ, F t = G t) :
+    F 0 = ∫ t : ℝ, ((2 * Real.pi * Real.cosh t)⁻¹ : ℝ) •
+      (F (t + (Real.pi / 2 : ℝ) * Complex.I) + G (t - (Real.pi / 2 : ℝ) * Complex.I))'''
+statement = '''Let $F$ be a complex function that is continuous on $0\le\operatorname{Im}z\le\pi/2$, holomorphic inside and bounded there, and $G$ one on $-\pi/2\le\operatorname{Im}z\le0$ with the same properties. If $F(t)=G(t)$ for every real $t$, then $F(0)=\int_{\RR}\frac{F(t+\ii\pi/2)+G(t-\ii\pi/2)}{2\pi\cosh t}\,dt$.'''
+lean = "CftAnyons.eq_integral_of_eq_on_real"
+
+[[output]]
+name = "constant"
+type = '''{f : ℂ → ℂ} {C : ℝ}
+    (hf : DiffContOnCl ℂ f {z | 0 < z.im}) (hC : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ C)
+    (h : ∀ t : ℝ, (f t).im = 0) (z : ℂ) (hz : 0 ≤ z.im) : f z = f 0'''
+statement = '''Let $f$ be a bounded complex function that is continuous on the closed upper half-plane and holomorphic inside. If $f(t)$ is real for every real $t$, then $f(z)=f(0)$ whenever $\operatorname{Im}z\ge0$.'''
+lean = "CftAnyons.eq_of_im_eq_zero_on_real"

@@ -1,7 +1,8 @@
 # G14. Haag duality of Möbius covariant nets: plan
 
 Orchestrator *index*, Claude Opus 5.6, 2026-12-23. A plan with a proof on paper. Nothing here is reviewed or verified.
-Approved by the advisor on 2026-12-23. *site* does `positive-translations`, `mobius-generators`, `reeh-schlieder` and `standard-net-duality`, *index* the rest.
+Approved by the advisor on 2026-12-23. *site* does `positive-translations`, `mobius-generators` and `standard-net-duality`, *index* the rest.
+Step 5 is not carried out: *sectors* had already proved the theorem of Reeh and Schlieder for G5 by continuation in the angle of rotations.
 
 **Result of the check.** The reduction is right. The one-particle duality has a complete proof with bounded operators only,
 and it is short enough: ten modules. No hypothesis has to be added, and vacuum uniqueness, strong additivity and the split property are not used.
@@ -77,7 +78,7 @@ the vacuum is not unique and duality holds, as the target says.
 | `standard-subspace-modular` (2), `invariant-standard-subspace` (3) | 2, 3 | – | `StandardSubspace`, `stripUnitary`, `cfc` | complex powers holomorphic in the exponent, everything on X and B | large |
 | `one-particle-borchers` | 6 | modular | `PhragmenLindelof.horizontal_strip`, open mapping | – | medium |
 | `mobius-generators` | 5, 7 | – | `SL2.transvection_induction` | transitivity on arcs, generation of PSL₂ by T, T′ | small |
-| `reeh-schlieder` | 5 | translations | Phragmén-Lindelöf | – | medium |
+| `reeh-schlieder` | 5 | – | verified for G5 on `t3/chiral-ground-states`, output `cyclic_separating`, with another proof | – | done |
 | `standard-net-duality` | 7 | translations, modular, Borchers | Möbius action | shares the group facts with Reeh-Schlieder | medium |
 | `mobius-net-haag-duality` | 8 | 1, 5, 7 | `ClosedRealSubspace` | – | small |
 | `uniform-inverse-mobius-net` | corollary | the target | `conformal-net-hypotheses` | – | derived |
