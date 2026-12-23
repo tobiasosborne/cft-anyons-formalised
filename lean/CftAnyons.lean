@@ -995,8 +995,6 @@ import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaHeat
 import CftAnyons.Results.Nets.MajoranaOddSector
-import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
-import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
 import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaImplementers
@@ -1077,6 +1075,11 @@ import CftAnyons.Results.Nets.LocalisedEvenDuality.WeakLimit
 import CftAnyons.Results.Nets.LocalisedEvenIndex
 import CftAnyons.Results.Nets.LocalisedEvenNet
 import CftAnyons.Results.Nets.LocalisedEvenNet.EvenRepresentation
+import CftAnyons.Results.Nets.LocalisedOddSector
+import CftAnyons.Results.Nets.LocalisedOddSector.ArcCommutant
+import CftAnyons.Results.Nets.LocalisedOddSector.ChargedFamily
+import CftAnyons.Results.Nets.LocalisedOddSector.OddRepresentation
+import CftAnyons.Results.Nets.LocalisedOddSector.Weights
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
@@ -1110,6 +1113,7 @@ import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.Results.Nets.MultipletDiffeos
+import CftAnyons.Results.Nets.MultipletOddSector
 import CftAnyons.Results.Nets.MultipletSymmetries
 import CftAnyons.Results.Nets.MultipletVirasoro
 import CftAnyons.Results.Nets.NormalRepresentation
