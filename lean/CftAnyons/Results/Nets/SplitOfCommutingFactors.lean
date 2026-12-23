@@ -20,8 +20,8 @@ open MeasureTheory
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Let `M` and `N` be commuting factors and `Ω` a vector that is cyclic for both, for both commutants
-and for the common commutant. If `⟪Ω, a b Ω⟫` is given by two square-integrable functions with values
+/-- Let `M` and `N` be commuting factors and `Ω` a vector that is cyclic for both and for the common
+commutant. If `⟪Ω, a b Ω⟫` is given by two square-integrable functions with values
 in `H ⊗̂ H`, on which `a ⊗ b` acts pointwise, then a unitary carries all `a b` to `a ⊗ b`.
 `module: split-of-commuting-factors.main` -/
 theorem exists_equiv_tensor_of_factors {M N : VonNeumannAlgebra H} {Ω : H}
@@ -30,8 +30,6 @@ theorem exists_equiv_tensor_of_factors {M N : VonNeumannAlgebra H} {Ω : H}
     (hN : ∀ z ∈ N, z ∈ N.commutant → ∃ c : ℂ, z = c • 1)
     (hΩM : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M : Set (H →L[ℂ] H))))
     (hΩN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N : Set (H →L[ℂ] H))))
-    (hΩM' : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M.commutant : Set (H →L[ℂ] H))))
-    (hΩN' : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N.commutant : Set (H →L[ℂ] H))))
     (hΩMN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) ''
       ((M.commutant : Set (H →L[ℂ] H)) ∩ (N.commutant : Set (H →L[ℂ] H)))))
     {X : Type*} [MeasurableSpace X] {μ : Measure X} (χ₁ χ₂ : Lp (H ⊗̂ H) 2 μ)
