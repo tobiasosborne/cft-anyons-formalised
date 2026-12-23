@@ -14,6 +14,8 @@ import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.RamondIrreducible
+import CftAnyons.Results.Nets.RamondLocalEquivalence
+import CftAnyons.Results.Nets.RamondMobiusRepresentation
 import CftAnyons.Results.Nets.RamondOneParticle
 import CftAnyons.Results.Nets.RamondSector.Covariance
 import CftAnyons.Results.Nets.RamondSector.Family
@@ -30,6 +32,7 @@ the net of the even algebras, with the conformal weight `1 / 16`.
 ## Main results
 
 * `CftAnyons.mobiusCover.exists_isRamondCut_covariance`: Möbius maps move the cut of a function.
+* `CftAnyons.exists_isMobiusSector_ramond`: the sector of spin `1 / 16`.
 -/
 
 @[expose] public section
@@ -270,5 +273,42 @@ private theorem exists_isMobiusSector_of_ramond {F H F₂ K : Type*}
           (hA I ▸ hX), mul_assoc]
         exact (congrArg (_ * ·) (Unitary.coe_mul_star_self (V γ))).trans (mul_one _)
       positiveEnergy := fun q hq ↦ by_contra fun h ↦ by linarith [hweight.2 h] }
+
+/-- **A sector of spin `1 / 16` of the even part of one real free fermion.** Let `A` be a net on the
+even part of a Fock representation whose arc algebras are the even algebras and whose representation
+of the Möbius group is that of the second quantised Möbius maps. On the even part of a second Fock
+representation there is an irreducible Möbius covariant sector of `A` with positive energy,
+trace-class heat and conformal weight `1 / 16`. It represents the product of two antiperiodic fields
+of an arc by the product of the two periodic fields that arise by a cut outside the arc.
+`module: ramond-sector.sector` -/
+theorem exists_isMobiusSector_ramond {F H F₂ K : Type*}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+      (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K))
+      (b : HilbertBasis {S : Finset ℕ // Even S.card} ℂ K),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (1 / 16) ∧
+      (∀ (x : ℝ) (S : {S : Finset ℕ // Even S.card}), (V (rot x) : K →L[ℂ] K) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S.1, n : ℕ) + 1 / 16) * x * Complex.I) • b S) ∧
+      ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+        ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x' ∈ majoranaSpace (I : Set (OnePoint ℝ)),
+          ∀ y y', IsRamondCut a x y → IsRamondCut a x' y' → ∀ ξ,
+            j₂ (π I (adjoint j.toContinuousLinearMap ∘L (c x * c x') ∘L
+              j.toContinuousLinearMap) ξ) =
+              c₂ y (c₂ y' (j₂ ξ)) :=
+  exists_isMobiusSector_of_ramond hc hj hc₂ hj₂ hA hU
+    (fun I _ ha ↦ hc.exists_ramond_localisation hj hc₂ hj₂ I ha)
+    mobiusCover.exists_isRamondAction (hc₂.exists_ramond_representation hj₂)
 
 end CftAnyons
