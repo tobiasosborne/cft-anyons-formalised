@@ -8,7 +8,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.LinearAlgebra.Trace
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
+import CftAnyons.Defs.HeatLimitOfDiagonal
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.Normed.Group.Tannery
 

@@ -14,6 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Order.Prod.Lex.Basic
+import CftAnyons.Defs.MajoranaRingModeWords
+import CftAnyons.Defs.HeatLimitOfDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonalConj
 import CftAnyons.ForMathlib.HilbertBasisRange
@@ -25,8 +27,7 @@ import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.PeriodicRingEnergy
 import CftAnyons.Results.Nets.CriticalIsingChain.ChainBasis
 import CftAnyons.Results.Nets.CriticalIsingChain.Trace
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
-import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
+import CftAnyons.Results.Nets.MajoranaHeat
 
 /-!
 # The heat of the critical Ising spin chain converges

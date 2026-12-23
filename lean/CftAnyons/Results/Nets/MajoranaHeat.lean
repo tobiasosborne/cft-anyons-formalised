@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.NetDynamics
 public import CftAnyons.Defs.StripUnitary
 public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Order.Prod.Lex.Basic
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
 import CftAnyons.Results.Limits.SmearedProbe
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
@@ -97,6 +98,20 @@ theorem summable_exp_neg_sum_half_integer {t : ℝ} (ht : 0 < t) :
     ring_nf
   refine (summable_finsetProd_of_summable_nonneg (fun n ↦ (Real.exp_pos _).le) hq).congr
     fun S ↦ ?_
+  rw [← Real.exp_sum, Finset.sum_neg_distrib, Finset.mul_sum]
+
+/-- The partition function of the two branches is finite. -/
+theorem summable_exp_neg_twoBranchEnergy {t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset (Fin 2 ×ₗ ℕ) ↦
+      Real.exp (-(t * ∑ p ∈ S, (((ofLex p).2 : ℝ) + 1 / 2))) := by
+  have h₁ : Summable fun n : ℕ ↦ Real.exp (-(t * ((n : ℝ) + 1 / 2))) := by
+    simpa [Function.comp_def] using
+      (summable_exp_neg_sum_half_integer ht).comp_injective Finset.singleton_injective
+  have h₂ : Summable fun p : Fin 2 ×ₗ ℕ ↦ Real.exp (-(t * (((ofLex p).2 : ℝ) + 1 / 2))) := by
+    have h := (Summable.of_finite (f := fun _ : Fin 2 ↦ (1 : ℝ))).mul_of_nonneg h₁
+      (fun _ ↦ zero_le_one) fun _ ↦ (Real.exp_pos _).le
+    simpa [Function.comp_def] using h.comp_injective (ofLex (α := Fin 2 × ℕ)).injective
+  refine (summable_finsetProd_of_summable_nonneg (fun p ↦ (Real.exp_pos _).le) h₂).congr fun S ↦ ?_
   rw [← Real.exp_sum, Finset.sum_neg_distrib, Finset.mul_sum]
 
 end CftAnyons

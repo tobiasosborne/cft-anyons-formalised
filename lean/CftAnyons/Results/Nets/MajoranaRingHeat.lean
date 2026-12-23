@@ -11,13 +11,13 @@ public import CftAnyons.Defs.MajoranaRing
 public import CftAnyons.Defs.StripUnitary
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import CftAnyons.Defs.HeatLimitOfDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
 import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Nets.MajoranaHeat
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 
 /-!

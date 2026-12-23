@@ -11,9 +11,9 @@ public import CftAnyons.Defs.MajoranaRing
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Prod.Lex.Basic
+import CftAnyons.Defs.MajoranaRingModeWords
 import CftAnyons.ForMathlib.HilbertBasisSum
 import CftAnyons.Results.Fermion.FockIsometry
-import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 
 /-!
 # The occupied modes in one eigenspace of the spin flip

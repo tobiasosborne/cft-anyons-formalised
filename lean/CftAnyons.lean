@@ -17,9 +17,11 @@ import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.DisjointRepresentations
+import CftAnyons.Defs.HeatLimitOfDiagonal
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.MajoranaRingModeWords
 import CftAnyons.Defs.ModularUnitary
 import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PunctureProjection
@@ -1087,7 +1089,6 @@ import CftAnyons.Results.Nets.MajoranaMultiplet
 import CftAnyons.Results.Nets.MajoranaMultiplet.CommonArc
 import CftAnyons.Results.Nets.MajoranaOddWeight
 import CftAnyons.Results.Nets.MajoranaRingHeat
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 import CftAnyons.Results.Nets.MajoranaRingLimitNet
 import CftAnyons.Results.Nets.MajoranaRingLimitNet.Interaction

@@ -11,6 +11,7 @@ public import CftAnyons.Defs.IsingChainEmbedding
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Prod.Lex.Basic
+import CftAnyons.Defs.MajoranaRingModeWords
 import CftAnyons.Results.Fermion.IsingChainMajoranas
 import CftAnyons.Results.Fermion.IsingChainSectors
 import CftAnyons.Results.Fermion.MajoranaRing
@@ -18,7 +19,6 @@ import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.PeriodicMajoranaRing
 import CftAnyons.Results.Fermion.PeriodicRingEnergy
 import CftAnyons.Results.Nets.CriticalIsingChain.Sector
-import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 
 /-!
 # The eigenbasis of the critical Ising chain
