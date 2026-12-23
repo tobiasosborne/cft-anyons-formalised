@@ -10,7 +10,7 @@ public import CftAnyons.Defs.LocalisedEndomorphism
 /-! # Disjoint representations of the line restriction of a circle net
 
 Two maps of the observables on the bounded arcs are disjoint if no bounded operator except zero
-intertwines them. For irreducible representations this means that they are not unitarily equivalent.
+intertwines them. For irreducible representations on nonzero spaces this means that they are not unitarily equivalent.
 For reducible ones it is stronger: no part of one is equivalent to a part of the other. -/
 
 @[expose] public section
