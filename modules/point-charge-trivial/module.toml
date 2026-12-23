@@ -1,0 +1,207 @@
+id = "point-charge-trivial"
+title = "A finite-dimensional space of charges at one point is trivial"
+kind = "proposition"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.PointChargeTrivial"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+notes = '''No upstream row states this module: it belongs to goal G18, strong additivity from finite two-interval index, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-strong-additivity-plan.md, section 2, Lemma A, with the repairs of the review.
+The space T is any finite-dimensional space that the unitaries fixing the algebra of I and preserving those of the two sides of p leave invariant; the module strong-additivity-from-finite-index applies it to two such spaces. Haag duality is used only in the last step. It was a hypothesis until the review; the advisor dropped it on 2026-12-23, because mobius-net-haag-duality proves it for every local Möbius net. The separability of the space is not used. Inner continuity is proved here from Möbius covariance, because the library has it only as a consequence of strong additivity.'''
+
+[[input]]
+kind = "module"
+name = "dilation"
+ref = "point-dilation.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) {a d : ℝ} (had : a < d) (hd : d < 0) :
+    ∃ (B : unitary (H →L[ℂ] H)) (T : ℝ → unitary (H →L[ℂ] H)) (r : ℝ), 0 < r ∧
+      -- `B` commutes with the algebra of `(a, d)` and is the dilation on the positive half-line
+      (B : H →L[ℂ] H) ∈ (A.algebras (.ofIoo a d had)).commutant ∧
+      (∀ v ∈ A.algebras .positiveHalfLine, (B : H →L[ℂ] H) * v * star (B : H →L[ℂ] H) =
+        (A.U (mobiusDilate (-Real.log 2)) : H →L[ℂ] H) * v *
+          star (A.U (mobiusDilate (-Real.log 2)) : H →L[ℂ] H)) ∧
+      -- `B` preserves `(d, 0)`, the arc from `0` through infinity to `a`, and `(-∞, a)`
+      (∀ K ∈ ({.ofIoo d 0 hd, (ProperArc.ofIoo a 0 (had.trans hd)).compl,
+          (mobiusTranslate a • ProperArc.positiveHalfLine).compl} : Set ProperArc),
+        (fun x : H →L[ℂ] H ↦ (B : H →L[ℂ] H) * x * star (B : H →L[ℂ] H)) ''
+          (A.algebras K : Set (H →L[ℂ] H)) = A.algebras K) ∧
+      -- its inverse stretches `(d, t)`
+      (∀ (t : ℝ) (ht : 0 < t),
+        (fun x : H →L[ℂ] H ↦ star (B : H →L[ℂ] H) * x * (B : H →L[ℂ] H)) ''
+          (A.algebras (.ofIoo d t (hd.trans ht)) : Set (H →L[ℂ] H)) =
+            A.algebras (.ofIoo d (2 * t) (by linarith))) ∧
+      -- `T t` moves the point `0` to `t` and keeps `a` and `d`
+      (∀ (t : ℝ) (ht : 0 < t), t < r →
+        (fun x : H →L[ℂ] H ↦ (T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) ''
+          (A.algebras (.ofIoo d 0 hd) : Set (H →L[ℂ] H)) =
+            A.algebras (.ofIoo d t (hd.trans ht)) ∧
+        (fun x : H →L[ℂ] H ↦ (T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) ''
+          (A.algebras (ProperArc.ofIoo a 0 (had.trans hd)).compl : Set (H →L[ℂ] H)) =
+            A.algebras (ProperArc.ofIoo a t (by linarith)).compl) ∧
+      -- the scaling relation, on operators that commute with the algebras of both sides of `0`
+      (∀ t : ℝ, 0 < t → t < r → ∀ k : ℕ,
+        ∀ x ∈ (A.algebras (.ofIoo d 0 hd)).commutant,
+        x ∈ (A.algebras (ProperArc.ofIoo a 0 (had.trans hd)).compl).commutant →
+          (B : H →L[ℂ] H) ^ k * ((T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) *
+              star (B : H →L[ℂ] H) ^ k =
+            (T (t / 2 ^ k) : H →L[ℂ] H) *
+              ((B : H →L[ℂ] H) ^ k * x * star (B : H →L[ℂ] H) ^ k) *
+              star (T (t / 2 ^ k) : H →L[ℂ] H)) ∧
+      -- the translations are strongly continuous at `0` on operators
+      ∀ (x : H →L[ℂ] H) (ξ : H), Tendsto
+        (fun t ↦ ((T t : H →L[ℂ] H) * x * star (T t : H →L[ℂ] H)) ξ) (𝓝[>] 0) (𝓝 (x ξ))'''
+
+[[input]]
+kind = "module"
+name = "index"
+ref = "two-arc-gap-index.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant) (hi : A.toCircleNet.HasFiniteIndexPair)
+    {I₁ I₂ K₁ K₂ : ProperArc}
+    (hd : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (hK : (K₁ ∪ K₂ : Set (OnePoint ℝ)) =
+      (closure (I₁ : Set (OnePoint ℝ)) ∪ closure (I₂ : Set (OnePoint ℝ)))ᶜ) :
+    HasFiniteIndex (A.toCircleNet.twoArcAlgebra I₁ I₂)
+      (A.toCircleNet.twoArcAlgebra K₁ K₂).commutant'''
+
+[[input]]
+kind = "module"
+name = "cyclic"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "module"
+name = "transitive"
+ref = "mobius-generators.transitive"
+type = '''(I : ProperArc) :
+    ∃ g : PSL, g • ProperArc.positiveHalfLine = I'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "mobius-net-haag-duality.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (A : LocalMobiusNet H) : A.toCircleNet.IsHaagDual'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-one-pair-finite-index"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "finite-index"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-affine-interval"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-dilation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.IsDiffeomorphismCovariant)
+    (hs : A.toCircleNet.HasSpatialSplit) (hi : A.toCircleNet.HasFiniteIndexPair)
+    {I J₁ J₂ : ProperArc} {p : OnePoint ℝ} (hp : p ∈ I.compl)
+    (hJ : (I.compl : Set (OnePoint ℝ)) \ {p} = (J₁ : Set (OnePoint ℝ)) ∪ J₂)
+    (T : Submodule ℂ (H →L[ℂ] H)) [FiniteDimensional ℂ T]
+    (hT : ∀ x ∈ T, x ∈ (A.algebras J₁).commutant ∧ x ∈ (A.algebras J₂).commutant)
+    (hinv : ∀ u : unitary (H →L[ℂ] H), (u : H →L[ℂ] H) ∈ (A.algebras I).commutant →
+      (∀ K ∈ ({J₁, J₂} : Set ProperArc),
+        (fun x : H →L[ℂ] H ↦ (u : H →L[ℂ] H) * x * star (u : H →L[ℂ] H)) ''
+          (A.algebras K : Set (H →L[ℂ] H)) = A.algebras K) →
+      ∀ x ∈ T, (u : H →L[ℂ] H) * x * star (u : H →L[ℂ] H) ∈ T)
+    {x : H →L[ℂ] H} (hx : x ∈ T) : x ∈ A.algebras I'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on $H$ that is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and whose net on the circle \dref{local-mobius-net-to-circle-net} is spatially split \dref{circle-net-spatial-split} and has finite index for one pair of arcs \dref{circle-net-one-pair-finite-index}. Let $I$ be a proper arc \dref{proper-circle-arc}, $p\in\NetArcCompl{I}$ \dref{complementary-circle-arc}, and $J_1,J_2$ proper arcs with $\NetArcCompl{I}\setminus\{p\}=J_1\cup J_2$. Let $T\subseteq\BH{H}$ be a finite-dimensional complex linear space of operators that commute with $A(J_1)$ and with $A(J_2)$ \dref{commutant}. Suppose that $uT\adj{u}\subseteq T$ for every unitary $u$ \dref{unitary} that commutes with $A(I)$ and satisfies $uA(J_i)\adj{u}=A(J_i)$ for $i=1,2$. Then $T\subseteq A(I)$.'''
+lean = "CftAnyons.LocalMobiusNet.mem_algebras_of_finiteDimensional"
