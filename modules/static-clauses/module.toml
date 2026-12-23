@@ -1,0 +1,344 @@
+id = "static-clauses"
+title = "The clauses of the common vacuum theorem for a statically realised net"
+kind = "proposition"
+strand = "fusion"
+status = "open"
+rows = ["A22", "L57"]
+source_files = ["research/static-limit.md", "research/reviews/static-limit.md", "research/physical-time.md", "research/reviews/physical-time.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Fusion.StaticClauses"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''The counterpart of lattice-realisation-clauses without a clock; the same general limit theorems give all clauses except (1) and (6). Clause (1) uses the size bound of the static schedule.
+Clause (6), averages over times of order 1/n_k, is not in A22: its review notes that the source claims no explicit averaging width. Here it follows from short-time-band.band with the low bands (static-bands), which are a hypothesis inside static-realisation:
+the isometry of the band approximation, the energy K_k on the spins and the encoding of the finite spin tower, errors tending to zero, energies at least c_k ≥ n_k² off the band and off the encoding.
+The review of A22 is conditional on the continuum inputs. They are hypotheses here, inside static-realisation. The existence of a static realisation is static-vacuum-limit.'''
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "eventual-support-algebra"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "time-resolution-family"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-observables"
+
+[[input]]
+kind = "definition"
+ref = "stage-rotation"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "static-realisation"
+
+[[input]]
+kind = "definition"
+ref = "static-clauses"
+
+[[input]]
+kind = "definition"
+ref = "ring-tower-clauses"
+
+[[input]]
+kind = "definition"
+ref = "static-vacuum-model"
+
+[[input]]
+kind = "definition"
+ref = "static-bands"
+
+[[input]]
+kind = "definition"
+ref = "static-vacuum-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "static-schedule"
+
+[[input]]
+kind = "definition"
+ref = "static-schedule-size"
+
+[[input]]
+kind = "definition"
+ref = "static-code"
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "module"
+name = "agreement"
+ref = "vacuum-scaling-limit.agreement"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (M : ℝ) (ζ : G) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ y : O.𝔄 k, ‖y‖ ≤ M →
+      ‖σ k y ζ - j k (O.π k y (adjoint (j k).toContinuousLinearMap ζ))‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "vacuum-scaling-limit.evolution"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) (T : ℝ) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : ℝ, |t| ≤ T →
+      ‖j k (exp (((t : ℂ) * Complex.I) • O.π k (h k)) (adjoint (j k).toContinuousLinearMap (J ξ))) -
+        J (stripUnitary X t ξ)‖ < ε ∧
+      ‖σ k (exp (((t : ℂ) * Complex.I) • h k)) (J ξ) - J (stripUnitary X t ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "reducing_products_words"
+ref = "reducing-products.words"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) {m : ℕ} (Z : Fin m → G →L[ℂ] G)
+    (hZ : ∀ i, Commute (Z i) (J.toContinuousLinearMap ∘L adjoint J.toContinuousLinearMap))
+    (T : ℝ) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : Fin m → ℝ, (∀ i, |t i| ≤ T) →
+      let R : ℝ → G →L[ℂ] G := fun s ↦ (j k).toContinuousLinearMap ∘L
+        exp (((s : ℂ) * Complex.I) • O.π k (h k)) ∘L adjoint (j k).toContinuousLinearMap
+      let y : G →L[ℂ] G := (List.ofFn fun i ↦ σ k (exp (((t i : ℂ) * Complex.I) • h k)) * Z i *
+        σ k (exp (((-t i : ℂ) * Complex.I) • h k))).prod
+      let z : G →L[ℂ] G := (List.ofFn fun i ↦ R (t i) * Z i * R (-t i)).prod
+      let b : H →L[ℂ] H := (List.ofFn fun i ↦ timeTranslate X (t i)
+        (adjoint J.toContinuousLinearMap ∘L Z i ∘L J.toContinuousLinearMap)).prod
+      (‖y (J ξ) - J (b ξ)‖ < ε ∧ ‖adjoint y (J ξ) - J (adjoint b ξ)‖ < ε) ∧
+        ‖z (J ξ) - J (b ξ)‖ < ε ∧ ‖adjoint z (J ξ) - J (adjoint b ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "scaling_limit_products_words"
+ref = "scaling-limit-products.words"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) {m : ℕ} (x : Fin m → ∀ k, O.𝔄 k) (M : ℝ) (hM : ∀ i k, ‖x i k‖ ≤ M)
+    (b : Fin m → H →L[ℂ] H) (hb : ∀ i ξ, Tendsto (fun k ↦ σ k (x i k) (J ξ)) atTop (𝓝 (J (b i ξ))))
+    (hb' : ∀ i ξ, Tendsto (fun k ↦ σ k (star (x i k)) (J ξ)) atTop (𝓝 (J (adjoint (b i) ξ))))
+    (T : ℝ) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : Fin m → ℝ, (∀ i, |t i| ≤ T) →
+      let y : O.𝔄 k := (List.ofFn fun i ↦ exp (((t i : ℂ) * Complex.I) • h k) * x i k *
+        exp (((-t i : ℂ) * Complex.I) • h k)).prod
+      let b' : H →L[ℂ] H := (List.ofFn fun i ↦ timeTranslate X (t i) (b i)).prod
+      ‖σ k y (J ξ) - J (b' ξ)‖ < ε ∧ ‖σ k (star y) (J ξ) - J (adjoint b' ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "representatives"
+ref = "scaling-limit-products.representatives"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hrep : L.Represents A) ⦃I₀ I : ProperArc⦄
+    (hI : I₀.CompactlyInside I) (a : H →L[ℂ] H) (ha : a ∈ A.algebras I₀) :
+    ∃ (x : ∀ k, O.𝔄 k) (M : ℝ), (∀ᶠ k in atTop, x k ∈ L.arc k I) ∧ (∀ k, ‖x k‖ ≤ M) ∧
+      (∀ ξ, Tendsto (fun k ↦ σ k (x k) (J ξ)) atTop (𝓝 (J (a ξ)))) ∧
+      ∀ ξ, Tendsto (fun k ↦ σ k (star (x k)) (J ξ)) atTop (𝓝 (J (adjoint a ξ)))'''
+
+[[input]]
+kind = "module"
+name = "represented"
+ref = "scaling-limit-products.represented"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ)
+    (hh : ∀ k, IsSelfAdjoint (h k)) {f : ℝ → ℂ} (hf : Integrable f) {η : ℕ → ℝ} (hη : ∀ k, 0 < η k)
+    (hres : IsTimeResolution (fun k ↦ O.π k (h k)) j J f η) :
+    ∀ g ∈ ({f, fun t ↦ starRingEnd ℂ (f t)} : Set (ℝ → ℂ)), ∀ ζ : G,
+      Tendsto (fun k ↦ σ k (∫ t : ℝ, ((η k : ℂ)⁻¹ * g (t / η k)) • exp (((t : ℂ) * Complex.I) • h k)) ζ) atTop
+        (𝓝 (J (adjoint J.toContinuousLinearMap ζ)))'''
+
+[[input]]
+kind = "module"
+name = "averaged"
+ref = "scaling-limit-products.averaged"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) {f : ℝ → ℂ} (hf : Integrable f) {η : ℕ → ℝ} (hη : ∀ k, 0 < η k)
+    (hη0 : Tendsto η atTop (𝓝 0)) (hres : IsTimeResolution (fun k ↦ O.π k (h k)) j J f η)
+    {m : ℕ} (x : Fin m → ∀ k, O.𝔄 k) (M : ℝ) (hM : ∀ i k, ‖x i k‖ ≤ M) (a : Fin m → G →L[ℂ] G)
+    (ha : ∀ i ξ, Tendsto (fun k ↦ σ k (x i k) (J ξ)) atTop (𝓝 (a i (J ξ))))
+    (ha' : ∀ i ξ, Tendsto (fun k ↦ σ k (star (x i k)) (J ξ)) atTop (𝓝 (adjoint (a i) (J ξ))))
+    (T : ℝ) (ξ : H) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t : Fin m → ℝ, (∀ i, |t i| ≤ T) →
+      let y : O.𝔄 k := (List.ofFn fun i ↦ ∫ s : ℝ, ((η k : ℂ)⁻¹ * f (s / η k)) •
+        (exp ((((t i + s : ℝ) : ℂ) * Complex.I) • h k) * x i k *
+          exp ((((-(t i + s) : ℝ) : ℂ) * Complex.I) • h k))).prod
+      let b' : H →L[ℂ] H := (List.ofFn fun i ↦ timeTranslate X (t i)
+        (adjoint J.toContinuousLinearMap ∘L a i ∘L J.toContinuousLinearMap)).prod
+      ‖σ k y (J ξ) - J (b' ξ)‖ < ε ∧ ‖σ k (star y) (J ξ) - J (adjoint b' ξ)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "scaling-limit-vacuum.vacuum"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) (hsurj : ∀ k, Function.Surjective (O.π k)) :
+    Set.centralizer (⋃ k, Set.range (σ k)) ⊆ Set.range (fun z : ℂ ↦ z • (1 : G →L[ℂ] G)) ∧
+    Dense (⋃ k, Set.range fun a : O.𝔄 k ↦ σ k a (J A.vacuum)) ∧
+    ∀ (ω : ∀ k, K k) (E : ℕ → ℝ), (∀ k, ‖ω k‖ = 1) → (∀ k, O.π k (h k) (ω k) = (E k : ℂ) • ω k) →
+      (∀ k, (E k : ℂ) • 1 ≤ O.π k (h k)) →
+      Tendsto E atTop (𝓝 0) ∧
+      (∃ θ : ℕ → ℂ, (∀ k, ‖θ k‖ = 1) ∧ Tendsto (fun k ↦ θ k • j k (ω k)) atTop (𝓝 (J A.vacuum))) ∧
+      (∃ s : ℝ, 0 < s ∧ ∀ᶠ k in atTop, ∀ ψ : K k, ⟪ω k, ψ⟫_ℂ = 0 →
+        (E k + s) * ‖ψ‖ ^ 2 ≤ (⟪ψ, O.π k (h k) ψ⟫_ℂ).re) ∧
+      ∀ m (x : ∀ k, O.𝔄 k), (∀ k, m ≤ k → x (k + 1) = O.α k (x k)) →
+        Tendsto (fun k ↦ ⟪ω k, O.π k (x k) (ω k)⟫_ℂ) atTop
+          (𝓝 ⟪J A.vacuum, σ m (x m) (J A.vacuum)⟫_ℂ)'''
+
+[[input]]
+kind = "module"
+name = "average_band"
+ref = "short-time-band.band"
+type = '''{f : ℝ → ℂ} (hf : Integrable f) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ ε S : ℝ, 0 < ε ∧ 0 < S ∧ ∀ {E' 𝒳 H : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℂ E']
+      [FiniteDimensional ℂ E'] [CompleteSpace E'] [NormedAddCommGroup 𝒳] [InnerProductSpace ℂ 𝒳]
+      [FiniteDimensional ℂ 𝒳] [CompleteSpace 𝒳] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+      (B : E' →L[ℂ] E') (_ : IsSelfAdjoint B) (Q : 𝒳 →L[ℂ] 𝒳) (_ : IsSelfAdjoint Q)
+      (W : 𝒳 →ₗᵢ[ℂ] E') (_ : ∀ x, B (W x) ∈ LinearMap.range W.toLinearMap)
+      (_ : ∀ x y, ‖⟪W x, B (W y)⟫_ℂ - ⟪x, Q y⟫_ℂ‖ ≤ ε * ‖x‖ * ‖y‖)
+      (X : H →L[ℂ] H) (_ : 0 ≤ X) (_ : X ≤ 1) (_ : Function.Injective X)
+      (E : H →L[ℂ] 𝒳) (_ : IsStarProjection (adjoint E ∘L E))
+      (_ : ∀ t : ℝ, NormedSpace.exp (((t : ℂ) * Complex.I) • Q) ∘L E = E ∘L stripUnitary X t)
+      (Λ : H →L[ℂ] E') (_ : ‖Λ‖ ≤ 1) (_ : ‖W.toContinuousLinearMap ∘L E - Λ‖ ≤ ε)
+      (g : ℝ) (_ : ∀ x, adjoint E x = 0 → g * ‖x‖ ^ 2 ≤ (⟪x, Q x⟫_ℂ).re)
+      (_ : ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ, g * ‖x‖ ^ 2 ≤ (⟪x, B x⟫_ℂ).re)
+      (η : ℝ) (_ : 0 < η) (_ : η ≤ 1) (_ : S ≤ η * g) (φ : E'),
+      ‖(∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • NormedSpace.exp (((t : ℂ) * Complex.I) • B) φ) -
+        Λ (∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • stripUnitary X t (adjoint Λ φ))‖ ≤ ρ * ‖φ‖'''
+
+[[input]]
+kind = "module"
+name = "spin_tower_repad_energy"
+ref = "spin-tower-repad.energy"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) :
+    let Q := T.T k ∘L adjoint (T.T k)
+    IsStarProjection Q ∧ Q ∘L T.T k = T.T k ∧ T.K k ∘L Q = Q ∘L T.K k ∧
+      T.K k ∘L (1 - Q) = (T.c k : ℂ) • (1 - Q) ∧ T.shift k ∘L Q = Q ∘L T.shift k'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "vector-limit.tower"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `isometry`) (T : StageTower K 𝓗) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) : ∃ J : 𝓗 →ₗᵢ[ℂ] G, (∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) ∧ ∀ m k, m ≤ k → ‖(j k).toContinuousLinearMap ∘L T.Λ k ∘L ((T.Λ m)† ∘L T.Λ m) - J.toContinuousLinearMap ∘L ((T.Λ m)† ∘L T.Λ m)‖ ≤ ∑' i, ‖(T.V (k + i)).toContinuousLinearMap ∘L T.Λ (k + i) - T.Λ (k + i + 1) ∘L ((T.Λ (k + i))† ∘L T.Λ (k + i))‖'''
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (ξ : H) : Continuous fun t : ℝ ↦ stripUnitary X t ξ'''
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hdyn : NetDynamics A.vacuum Rot X) (hA : IsStaticallyRealised Y Y' A Rot X) : HasStaticClauses Y Y' A Rot X'''
+statement = '''Let $Y$ have a standard solution (\dref{standard-solution}) and let a net $A$ with rotations $R(x)$ and heat $X$ (\dref{net-dynamics}) be statically realised on $Y$ (\dref{static-realisation}). Then $A$, $R$ and $X$ have the static clauses on $Y$ (\dref{static-clauses}).'''
+lean = "CategoryTheory.Center.IsStaticallyRealised.clauses"

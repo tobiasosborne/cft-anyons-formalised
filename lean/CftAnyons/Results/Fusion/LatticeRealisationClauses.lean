@@ -39,40 +39,6 @@ open scoped InnerProductSpace
 
 namespace CategoryTheory.Center
 
-section Stages
-
-variable {K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
-  {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
-  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-  [∀ k, FiniteDimensional ℂ (K k)]
-  {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
-  {X : H →L[ℂ] H} {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G}
-  {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
-
-/-- Step <1>4: limits of represented stage elements with one norm bound, uniform in a parameter `t`
-with `p t`, are limits on the stages, and the same for the adjoints. -/
-private theorem eventually_stage_of_represented (Q : IsVacuumScalingLimit L h A X j J σ)
-    {Θ : Type*} {p : Θ → Prop} (y : ∀ k, Θ → O.𝔄 k) (b : Θ → H →L[ℂ] H) (M : ℝ)
-    (hy : ∀ k t, ‖y k t‖ ≤ M) (ξ : H)
-    (hr : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ t, p t →
-      ‖σ k (y k t) (J ξ) - J (b t ξ)‖ < ε ∧ ‖σ k (star (y k t)) (J ξ) - J (adjoint (b t) ξ)‖ < ε)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ k in atTop, ∀ t, p t →
-      (‖σ k (y k t) (J ξ) - J (b t ξ)‖ < ε ∧
-        ‖σ k (star (y k t)) (J ξ) - J (adjoint (b t) ξ)‖ < ε) ∧
-      ‖j k (O.π k (y k t) (adjoint (j k).toContinuousLinearMap (J ξ))) - J (b t ξ)‖ < ε ∧
-      ‖j k (O.π k (star (y k t)) (adjoint (j k).toContinuousLinearMap (J ξ))) -
-        J (adjoint (b t) ξ)‖ < ε := by
-  have key {u v w : G} (h1 : ‖u - v‖ < ε / 2) (h2 : ‖u - w‖ < ε / 2) : ‖w - v‖ < ε := by
-    rw [← sub_sub_sub_cancel_left _ _ u]
-    exact (norm_sub_le _ _).trans_lt (by linarith)
-  filter_upwards [hr ε hε, hr (ε / 2) (half_pos hε),
-    Q.eventually_norm_represented_sub_lt M (J ξ) (half_pos hε)] with k h1 h2 h3 t ht
-  exact ⟨h1 t ht, key (h2 t ht).1 (h3 _ (hy k t)),
-    key (h2 t ht).2 (h3 _ ((norm_star _).trans_le (hy k t)))⟩
-
-end Stages
-
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
@@ -215,7 +181,7 @@ theorem IsLatticeRealised.clauses
   · rw [← SetLike.mem_coe, ← Q.compress_reducing I] at ha
     obtain ⟨Z, ⟨hZ, hZ'⟩, rfl⟩ := ha
     exact ⟨Z, hZ, (hZ' _ rfl).symm, rfl⟩
-  · exact eventually_stage_of_represented Q _ _ (max 1 M ^ m)
+  · exact Q.eventually_stage_of_represented _ _ (max 1 M ^ m)
       (fun k t ↦ CStarRing.norm_prod_ofFn_le _ fun i ↦ by
         simpa only [Complex.ofReal_neg] using NormedSpace.norm_conj_exp_le (hh k) (hM i k) (t i)) ξ
       (fun ε hε ↦ Q.tendsto_words hh hdyn x M hM a ha ha' S ξ hε) hε
@@ -226,7 +192,7 @@ theorem IsLatticeRealised.clauses
       (c := fun s ↦ exp ((((r + s : ℝ) : ℂ) * Complex.I) • 𝓛.h k) * x i k *
         exp ((((-(r + s) : ℝ) : ℂ) * Complex.I) • 𝓛.h k))
       fun s ↦ NormedSpace.norm_conj_exp_le (hh k) (hM i k) (r + s)
-    exact eventually_stage_of_represented Q _ _ (max 1 ((∫ t, ‖f t‖) * M) ^ m)
+    exact Q.eventually_stage_of_represented _ _ (max 1 ((∫ t, ‖f t‖) * M) ^ m)
       (fun k (t : Fin m → ℝ) ↦ CStarRing.norm_prod_ofFn_le _ fun i ↦ hle i k (t i)) ξ
       (fun ε hε ↦ Q.tendsto_averaged_words hh hdyn hf hpos hlim hres x M hM a ha ha' S ξ hε) hε
 
