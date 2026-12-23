@@ -1,0 +1,53 @@
+\modulehead{band-heat}{Heat and real time of a band approximation}
+\begin{statement}
+\textbf{main.} Let $X$, $E$ be finite-dimensional complex Hilbert spaces of dimensions $d_X$, $d_E$, $J\colon X\to E$ an isometry, $0\le h\in\BH E$ and
+$0\le K\in\BH X$, and let $h$ have the energy $K$ as a band (\dref{band-approximation}) with comparison map $J$, errors $p$, $q$ and energies at least
+$g\in\RR$ off the band. For $t\ge0$
+\[ \xtnorm{\ee^{-th}-J\ee^{-tK}\adj J}\le d_X(tq+2p)+d_E\ee^{-tg}, \]
+and for every real $t$, $\norm{\ee^{\ii th}J-J\ee^{\ii tK}}\le\abs tq+2p$.
+\end{statement}
+\begin{proof}
+Let $B\colon X\to E$ be an isometry as in \dref{band-approximation}: $h\,\ran B\subseteq\ran B$, $\norm{B-J}\le p$, $\norm{\adj BhB-K}\le q$ and
+$\RePart\ip y{hy}\ge g\norm y^2$ for all $y\perp\ran B$. Let $L=\adj BhB\in\BH X$.
+
+\step{1}{1} $p,q\ge0$, $\adj BB=\one$, the operators $B$, $\adj B$, $J$, $\adj J$ have norm at most $1$, $\norm{\adj{(B-J)}}\le p$, and $L\ge0$.
+\pf $p$ and $q$ bound norms. $B$ and $J$ are isometries (\dref{isometry}), and an operator and its adjoint have the same norm. $L$ is
+self-adjoint as $h$ is, and $\ip x{Lx}=\ip{Bx}{hBx}\ge0$ for $x\in X$ by $h\ge0$ (\dref{loewner-order}).
+
+\step{1}{2} $h$ commutes with $B\adj B$.
+\pf For $x\in X$ there is $z\in X$ with $hBx=Bz$, so $B\adj BhBx=B\adj BBz=Bz=hBx$ by $\langle1\rangle1$. Hence $B\adj BhB\adj B=hB\adj B$. The left side is
+self-adjoint, so $hB\adj B=\adj{(hB\adj B)}=B\adj Bh$.
+
+\step{1}{3} $\xtnorm{\ee^{-th}-B\ee^{-tL}\adj B}\le d_E\ee^{-tg}$ for every $t\ge0$.
+\pf Apply \mref{effective-heat.heat_bound} with $H=E$, $T=h$, $W=D=B$, $\lambda=g$, $K_0=L$ and $\varepsilon=\kappa=\eta=0$. Its hypotheses hold by
+$\langle1\rangle1$, $\langle1\rangle2$ and the choice of $B$: $\norm{\adj BhB-L}=0$, $\norm{B-B}=0$ and $L\ge0$. The bound is
+$(d_E-d_X)\ee^{-tg}\le d_E\ee^{-tg}$ for the trace norm of an operator on $E$, which is $\xtnorm{\cdot}$ by \mref{extended-trace-norm.finite_dim}.
+
+\step{1}{4} If $Z$ is a finite-dimensional complex Hilbert space, $0\le A\in\BH Z$ and $s\ge0$, then $\norm{\ee^{-sA}}\le1$.
+\pf Let $x\in Z$ and $u(s)=\ee^{-sA}x$. By the series of \dref{operator-exponential} $u'(s)=-Au(s)$, so
+$\tfrac d{ds}\norm{u(s)}^2=-2\RePart\ip{u(s)}{Au(s)}\le0$. Hence $\norm{u(s)}\le\norm{u(0)}=\norm x$ for $s\ge0$.
+
+\step{1}{5} $\norm{\ee^{-tL}-\ee^{-tK}}\le tq$ for every $t\ge0$.
+\pf Let $F(s)=\ee^{-(t-s)L}\ee^{-sK}$ for $s\in[0,t]$. Then $F'(s)=\ee^{-(t-s)L}(L-K)\ee^{-sK}$ (\dref{operator-exponential}), whose norm is at most
+$\norm{L-K}\le q$ by $\langle1\rangle4$ for $L$ and $K$, with $L\ge0$ from $\langle1\rangle1$. By the mean value inequality
+$\norm{F(t)-F(0)}\le tq$, and $F(t)-F(0)=\ee^{-tK}-\ee^{-tL}$.
+
+\step{1}{6} Let $t\ge0$. Then $B\ee^{-tL}\adj B-J\ee^{-tK}\adj J=R_1+R_2+R_3$ with $R_1=B(\ee^{-tL}-\ee^{-tK})\adj B$, $R_2=(B-J)\ee^{-tK}\adj B$ and
+$R_3=J\ee^{-tK}\adj{(B-J)}$, and $\norm{R_1}\le tq$, $\norm{R_2}\le p$, $\norm{R_3}\le p$.
+\pf Expand the products for the identity. The norms are bounded by $\langle1\rangle1$, $\langle1\rangle5$, and $\langle1\rangle4$ for $K$.
+
+\step{1}{7} $\xtnorm{B\ee^{-tL}\adj B-J\ee^{-tK}\adj J}\le d_X(tq+2p)$ for every $t\ge0$.
+\pf Each $R_i$ of $\langle1\rangle6$ has the form $ACD$ with $D\colon E\to X$, $C\in\BH X$ and $A\colon X\to E$. Its range lies in $\ran A$, whose dimension is
+at most $d_X$. So $\xtnorm{R_i}\le d_X\norm{R_i}$ by \mref{extended-trace-norm.finite_rank}. Add the three bounds by the triangle inequality of
+\mref{extended-trace-norm.norm}.
+
+\step{1}{8} $\xtnorm{\ee^{-th}-J\ee^{-tK}\adj J}\le d_X(tq+2p)+d_E\ee^{-tg}$ for every $t\ge0$.
+\pf The triangle inequality of \mref{extended-trace-norm.norm} with $\langle1\rangle3$ and $\langle1\rangle7$.
+
+\step{1}{9} $\norm{\ee^{\ii th}J-J\ee^{\ii tK}}\le\abs tq+2p$ for every $t\in\RR$.
+\pf Apply \mref{effective-heat.evolution_bound} with $H=E$, $T=h$, $W=B$, $K_0=K$, $D=J$, $\varepsilon=q$, $\eta=p$ at the time $-t$. Its hypotheses hold by
+$\langle1\rangle1$, $\langle1\rangle2$ and the choice of $B$, as $\norm{J-B}=\norm{B-J}$ and $\norm{\adj BhB-K}\le q$.
+
+\qedstep{1} \pf $\langle1\rangle8$ and $\langle1\rangle9$ are the two claims.
+\end{proof}
+\begin{remark} The sign of $g$ plays no role. The proof gives the first bound with $(d_E-d_X)\ee^{-tg}$ in place of $d_E\ee^{-tg}$. \end{remark}

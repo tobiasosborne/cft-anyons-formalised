@@ -1,0 +1,100 @@
+\modulehead{fock-modes}{The modes of a Fock representation on the vectors of finite energy}
+\begin{statement}
+Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}. For a sequence $e_0,e_1,\dots$ in $h$ let $\psi_k\in\BH{F}$, $k\in\ZZ$, be the modes of $c$ along it \dref{field-mode} and $D\subseteq F$ the space of the vectors with
+finitely many modes \dref{finite-mode-space}.
+
+\textbf{modes.} Let $e_0,e_1,\dots$ be an orthonormal sequence in $h$. Every $\psi_k$ maps $D$ into $D$, and the restrictions to $D$ are the modes of one real fermion with the energies $k+\frac12$ \dref{fermion-modes}.
+$\ip{\psi_kv}{w}=\ip{v}{\psi_{-k-1}w}$ for all $k\in\ZZ$ and $v,w\in D$. Moreover $\Omega\in D$, and $\psi_k\Omega=0$ for all $k\ge0$.
+
+\textbf{span.} Let $e_0,e_1,\dots$ be a Hilbert basis of $h$. Then $D$ is the linear span of the vectors $\adj{a}(e_{n_1})\cdots \adj{a}(e_{n_m})\Omega$ with $m\in\NN$ and $n_1,\dots,n_m\in\NN$, where $\adj{a}(f)$ is the creation part of $c$ at $f$
+\dref{field-creation}.
+
+\textbf{dense.} Let $e_0,e_1,\dots$ be a Hilbert basis of $h$. Then $D$ is dense in $F$.
+\end{statement}
+
+\begin{proof}
+For $f\in h$ let $a(f)=\frac12\bigl(c(f)+\ii\,c(\ii f)\bigr)$ \dref{field-annihilation} and $\adj{a}(f)=\frac12\bigl(c(f)-\ii\,c(\ii f)\bigr)$ \dref{field-creation}. A subspace is a complex linear subspace.
+
+\step{1}{1} For all $f\in h$: $c(f)=a(f)+\adj{a}(f)$, $\adj{(a(f))}=\adj{a}(f)$, $\norm{\adj{a}(f)}\le\norm{f}$ and $a(f)\Omega=0$. The map $f\mapsto\adj{a}(f)$ is complex linear.
+\pf The first and the last claim are part of \dref{field-creation}. The second holds because $c(f)$ and $c(\ii f)$ are self-adjoint \dref{fock-representation}. For $x\in F$, $\norm{c(f)x}^2=\ip{x}{c(f)^2x}=\norm{f}^2\norm{x}^2$, so
+$\norm{c(f)}\le\norm{f}$, and $\norm{\adj{a}(f)}\le\frac12(\norm{f}+\norm{\ii f})=\norm{f}$. The fourth claim is half of the vacuum condition in \dref{fock-representation}.
+
+\step{1}{2} For all $f,g\in h$: $a(f)a(g)+a(g)a(f)=0$, $\adj{a}(f)\adj{a}(g)+\adj{a}(g)\adj{a}(f)=0$ and $a(f)\adj{a}(g)+\adj{a}(g)a(f)=\ip{f}{g}\one$. In particular $a(f)^2=0$.
+\pf Let $\ip{f}{g}=r+\ii s$ with $r,s\in\RR$. Then $\RePart\ip{\ii f}{\ii g}=r$, $\RePart\ip{f}{\ii g}=-s$ and $\RePart\ip{\ii f}{g}=s$. By \mref{fock-representation-rules.anticommutator} and bilinearity the first anticommutator is
+$\frac14(2r-2\ii s+2\ii s-2r)\one=0$, and the third is $\frac14(2r+2\ii s+2\ii s+2r)\one=(r+\ii s)\one$. The second is the adjoint of the first, by $\langle1\rangle1$. The last claim is the first one for $g=f$.
+
+\step{1}{3} Let $(e_n)_{n\in\NN}$ be orthonormal. Then $\psi_j\psi_k+\psi_k\psi_j=\kron{j+k+1}{0}\one$ on $F$ for all $j,k\in\ZZ$.
+\pf Use \dref{field-mode} and $\langle1\rangle2$. There are four cases, with $n,m\in\NN$; equal letters $n=m$ are allowed in all of them.
+If $j=n$ and $k=m$, the left side is $0$ and $j+k+1\ge1$. If $j=-n-1$ and $k=-m-1$, the left side is $0$ and $j+k+1=-n-m-1\le-1$. If $j=n$ and $k=-m-1$, the left side is $\ip{e_n}{e_m}\one=\kron{n}{m}\one$ and $j+k+1=n-m$. The case $j=-n-1$, $k=m$ is
+the previous one with $j$ and $k$ exchanged, and both sides are symmetric in $j,k$.
+
+\step{1}{4} $\ip{\psi_kv}{w}=\ip{v}{\psi_{-k-1}w}$ for all $k\in\ZZ$ and $v,w\in F$.
+\pf By $\langle1\rangle1$, $\adj{(a(e_n))}=\adj{a}(e_n)$ and $\adj{(\adj{a}(e_n))}=a(e_n)$. For $k=n\ge0$, $-k-1=-n-1$. For $k=-n-1$ with $n\in\NN$, $-k-1=n$. So $\adj{\psi_k}=\psi_{-k-1}$ by \dref{field-mode}.
+
+\step{1}{5} $\psi_k\Omega=0$ for all $k\ge0$, and $\Omega\in D$.
+\pf The first claim is $a(e_k)\Omega=0$ from $\langle1\rangle1$. The second follows with $N=0$ in \dref{finite-mode-space}.
+
+\step{1}{6} Let $(e_n)_{n\in\NN}$ be orthonormal. Then $\psi_lv\in D$ for all $l\in\ZZ$ and $v\in D$.
+\pf Let $N\in\ZZ$ with $\psi_kv=0$ for all $k\ge N$. Let $k\ge\max(N,-l)$. Then $k+l+1\ge1$, so $\psi_k\psi_lv=-\psi_l\psi_kv=0$ by $\langle1\rangle3$. So $\max(N,-l)$ is a bound for $\psi_lv$ in \dref{finite-mode-space}.
+
+\step{1}{7} \textbf{modes} holds.
+\pf By $\langle1\rangle6$ the $\psi_k$ restrict to linear maps $D\to D$. They satisfy the relations of \dref{fermion-modes} with $\varepsilon=1$ by $\langle1\rangle3$, and the second condition there is the definition of $D$ \dref{finite-mode-space}. The
+adjoints are $\langle1\rangle4$, and the claims on $\Omega$ are $\langle1\rangle5$.
+
+From here on $(e_n)_{n\in\NN}$ is a Hilbert basis of $h$, that is, an orthonormal sequence with dense span. For a finite list $l=(n_1,\dots,n_m)$ in $\NN$, $m\ge0$, let $w(l)=\adj{a}(e_{n_1})\cdots\adj{a}(e_{n_m})\Omega$. So $w()=\Omega$, and
+$w(n,l)=\adj{a}(e_n)w(l)$, where $(n,l)$ is $l$ with $n$ put in front. Letters may be repeated. Let $W$ be the span of all $w(l)$.
+
+\step{1}{8} $\Omega\in W$, and $\adj{a}(e_n)x\in W$ for all $n\in\NN$ and $x\in W$.
+\pf $\Omega=w()$, and $\adj{a}(e_n)w(l)=w(n,l)$. The second claim extends from words to $W$ by linearity.
+
+\step{1}{9} $W\subseteq D$.
+\pf $D$ is a subspace, so it is enough that $w(l)\in D$ for every $l$, by induction on $l$. For the empty list this is $\langle1\rangle5$. If $w(l)\in D$, then $w(n,l)=\psi_{-n-1}w(l)\in D$ by $\langle1\rangle6$.
+
+\step{1}{10} The span $W'$ of all vectors $\adj{a}(f_1)\cdots\adj{a}(f_m)\Omega$, $m\in\NN$, $f_1,\dots,f_m\in h$, is dense in $F$.
+\pf
+\step{2}{1} $a(f)x\in W'$ for all $f\in h$ and $x\in W'$.
+\pf By linearity let $x$ be such a vector, and use induction on $m$. For $m=0$, $a(f)\Omega=0$ by $\langle1\rangle1$. If $x=\adj{a}(g)x'$ with $x'$ of length $m$, then $a(f)x=\ip{f}{g}x'-\adj{a}(g)a(f)x'$ by $\langle1\rangle2$. Here $x'\in W'$,
+$a(f)x'\in W'$ by the induction hypothesis, and $\adj{a}(g)W'\subseteq W'$ by the definition of $W'$.
+\qedstep{2}
+\pf By $\langle2\rangle1$, $\adj{a}(f)W'\subseteq W'$ and $\langle1\rangle1$, $c(f)W'\subseteq W'$ for all $f\in h$. The $T\in\BH{F}$ with $TW'\subseteq W'$ form a unital complex subalgebra of $\BH{F}$, so it contains the algebra generated by all $c(f)$. As
+$\Omega\in W'$, $W'$ contains $T\Omega$ for all $T$ in this algebra. These vectors are dense in $F$ \dref{fock-representation}.
+
+\step{1}{11} $W$ is dense in $F$.
+\pf Let $K$ be the closure of $W$, a closed subspace.
+\step{2}{1} $\adj{a}(e_n)K\subseteq K$ for all $n\in\NN$.
+\pf $\langle1\rangle8$ and the continuity of $\adj{a}(e_n)$.
+\step{2}{2} $\adj{a}(f)x\in K$ for all $f\in h$ and $x\in K$.
+\pf Fix $x\in K$ and let $G=\{f\in h:\adj{a}(f)x\in K\}$. By $\langle1\rangle1$ the map $f\mapsto\adj{a}(f)x$ is complex linear with $\norm{\adj{a}(f)x}\le\norm{f}\norm{x}$. So $G$ is a closed subspace of $h$. It contains all $e_n$ by $\langle2\rangle1$, and
+their span is dense. So $G=h$.
+\qedstep{2}
+\pf $\Omega\in K$ by $\langle1\rangle8$. By induction on $m$ and $\langle2\rangle2$, $\adj{a}(f_1)\cdots\adj{a}(f_m)\Omega\in K$ for all $f_1,\dots,f_m\in h$. So $W'\subseteq K$, and $K=F$ by $\langle1\rangle10$.
+
+\step{1}{12} If $v\in F$ and $a(e_n)v=0$ for all $n\in\NN$, then $v=\ip{\Omega}{v}\Omega$.
+\pf Let $y=v-\ip{\Omega}{v}\Omega$. As $\norm\Omega=1$, $\ip{w()}{y}=\ip{\Omega}{y}=0$. By $\langle1\rangle1$, $a(e_n)y=0$ for all $n$, so $\ip{w(n,l)}{y}=\ip{w(l)}{a(e_n)y}=0$ for all $n$ and $l$. So $y$ is orthogonal to $W$, and $y=0$ by
+$\langle1\rangle11$.
+
+\step{1}{13} For all $N\in\NN$ and all $v\in F$: if $a(e_n)v=0$ for all $n\ge N$, then $v\in W$.
+\pf Induction on $N$, with the claim for all $v$ as induction hypothesis.
+\step{2}{1} The claim holds for $N=0$.
+\pf $v=\ip{\Omega}{v}\Omega\in W$ by $\langle1\rangle12$ and $\langle1\rangle8$.
+
+Now let the claim hold for $N$, and let $a(e_n)v=0$ for all $n\ge N+1$. Let $u=a(e_N)\adj{a}(e_N)v$ and $u'=a(e_N)v$.
+\step{2}{2} $v=u+\adj{a}(e_N)u'$.
+\pf The third relation of $\langle1\rangle2$ for $f=g=e_N$, with $\ip{e_N}{e_N}=1$, applied to $v$.
+\step{2}{3} $a(e_n)u'=0$ for all $n\ge N$.
+\pf For $n=N$, $a(e_N)^2=0$ by $\langle1\rangle2$. For $n\ge N+1$, $a(e_n)a(e_N)v=-a(e_N)a(e_n)v=0$ by $\langle1\rangle2$.
+\step{2}{4} $a(e_n)u=0$ for all $n\ge N$.
+\pf For $n=N$, $a(e_N)^2=0$. For $n\ge N+1$, $a(e_n)\adj{a}(e_N)v=\ip{e_n}{e_N}v-\adj{a}(e_N)a(e_n)v=0$ by $\langle1\rangle2$, since $n\ne N$. So $a(e_n)u=-a(e_N)a(e_n)\adj{a}(e_N)v=0$.
+\qedstep{2}
+\pf By $\langle2\rangle3$, $\langle2\rangle4$ and the induction hypothesis $u'\in W$ and $u\in W$. So $v\in W$ by $\langle2\rangle2$ and $\langle1\rangle8$. With $\langle2\rangle1$ this is the induction.
+
+\step{1}{14} \textbf{span} holds.
+\pf $W\subseteq D$ is $\langle1\rangle9$. Let $v\in D$ and $N\in\ZZ$ with $\psi_kv=0$ for all $k\ge N$ \dref{finite-mode-space}. Let $N'\in\NN$ be $\max(N,0)$. For every $n\in\NN$ with $n\ge N'$, $a(e_n)v=\psi_nv=0$. So $v\in W$ by $\langle1\rangle13$.
+
+\qedstep{1}
+\pf \textbf{modes} is $\langle1\rangle7$ and \textbf{span} is $\langle1\rangle14$. \textbf{dense} follows from $\langle1\rangle9$ and $\langle1\rangle11$.
+\end{proof}
+\begin{remark}
+In Lean, $\langle1\rangle1$ and $\langle1\rangle2$ are in \texttt{Defs/FieldAnnihilation.lean}, and $\langle1\rangle10$ is \texttt{IsFockRep.dense\_span\_words}. The induction of $\langle1\rangle13$ avoids the expansion in the occupation basis: that expansion is an
+infinite sum, and the output on the occupation basis in the rules of the Fock representation does not state that its vectors are words. Nothing is claimed about a net or a central charge.
+\end{remark}
