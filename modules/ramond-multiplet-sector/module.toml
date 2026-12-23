@@ -144,6 +144,25 @@ type = '''(g : mobiusCover) :
 
 [[input]]
 kind = "module"
+name = "ramond_local_equivalence_even_localisation"
+ref = "ramond-local-equivalence.even_localisation"
+type = '''{h h₂ F F₂ H H₂ : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (S : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hS : Summable fun i ↦ ‖S (e i) + Complex.I • S (Complex.I • e i)‖ ^ 2) {g : h}
+    (hg : ‖g‖ = 1) {X : Set h} (hX : ∀ x ∈ X, (inner ℂ g x).re = 0) :
+    ∃ W : H₂ ≃ₗᵢ[ℂ] H, ∀ x ∈ X, ∀ x' ∈ X, ∀ ξ η, j₂ η = c₂ (S x) (c₂ (S x') (j₂ ξ)) →
+      j (W η) = c x (c x' (j (W ξ)))'''
+
+[[input]]
+kind = "module"
 name = "odd_part_rules_charge"
 ref = "odd-part-rules.charge"
 type = '''{h F H K : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
