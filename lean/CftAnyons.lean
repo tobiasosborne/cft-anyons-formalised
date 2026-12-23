@@ -68,6 +68,7 @@ import CftAnyons.Defs.Dagger.Positive
 import CftAnyons.Defs.Dagger.SignedLine
 import CftAnyons.Defs.DeformationComplex
 import CftAnyons.Defs.DiagonalOperator
+import CftAnyons.Defs.DiffeomorphismCovariantNet
 import CftAnyons.Defs.DominationDefect
 import CftAnyons.Defs.DoubleCone
 import CftAnyons.Defs.DualPower
@@ -867,6 +868,7 @@ import CftAnyons.Results.Nets.LocalGateApproximation
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
+import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
