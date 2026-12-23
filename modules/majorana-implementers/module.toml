@@ -2,22 +2,21 @@ id = "majorana-implementers"
 title = "Local implementers of the circle diffeomorphisms for the even part of the real free fermion"
 kind = "theorem"
 strand = "nets"
-status = "verified"
-accepted_sha256 = "2465e2b39dca4c2f9baa2ff4ca884ac3405052e74f47120e13a5471e98154e6a"
+status = "draft"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.MajoranaImplementers"
 prover = "Claude Opus 5.6 (high)"
 reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-22, 7a5fa81e"
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M13. The way from spinor-diffeos.exists to (D0) to (D3) was read independently
 in modules/spinor-diffeos/review-1.md.
 Suggested proof. Let R_g be the family of spinor-diffeos. By its clause (d) and shale-stinespring.exists there is a unitary W_g of F with W_g c(f) = c(R_g f) W_g. It maps the even part onto itself: join a lift φ of g to the identity by the lifts
 (1-s)t + sφ(t), s ∈ [0,1], which is a family as in clause (e), and use implementer-continuity.connected; at s = 0 the map is ±1 by clause (c) or (b), with the sum 0. So there is a unitary U_g of H with jU_g = W_g j.
 (D1) is even-algebra-rules.covariance with clause (a). (D2): by clause (c) R_g is a sign on the space of I.compl, so U_g commutes with A(I.compl), and haag gives U_g ∈ A(I). (D3): W_gW_h implements σR_gh with a sign σ. On the
 even part the sign does not matter: compose with a parity, which is 1 on the even part, and use shale-stinespring.unique. (D0): implementer-continuity.continuous for the signed family σ_s R_(h_s) of clause (e).
-After the review the input type of implementer-continuity.continuous lost its unused hypothesis that the target is a Fock representation (advisor, 2026-12-22). The proof is unchanged.'''
+After the review the input type of implementer-continuity.continuous lost its unused hypothesis that the target is a Fock representation (advisor, 2026-12-22). The proof is unchanged.
+On 2026-12-23, for majorana-diffeo-covariance: the clauses (a) and (b) were added at the end. (a) is locality in the form of the literature. (b) ties U(g) for a Möbius map g to the second quantisation of a localised complex linear map; with the last clause of majorana-even-net.net it follows that U(g) is a phase times the Möbius representation of that net. For (b): R_g is complex linear by (g) of spinor-diffeos.exists, so it has a second quantisation W, which fixes the vacuum, and the implementer of R_g is a phase times W by unique.'''
 
 [[input]]
 kind = "definition"
@@ -83,7 +82,8 @@ ref = "unitary"
 kind = "module"
 name = "exists"
 ref = "spinor-diffeos.exists"
-type = ''': ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+type = ''':
+    ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
     (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
       R g x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
     (∀ g h : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R h x) = σ • R (g * h) x) ∧
@@ -91,13 +91,17 @@ type = ''': ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[
       ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
     (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
       Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
-    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+    (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
       (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
       (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
       (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
       ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
         Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
-          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)'''
+          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+      ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), R g x = σ • x) ∧
+    ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = m • p) → ∀ x, R g (Complex.I • x) = Complex.I • R g x'''
 
 [[input]]
 kind = "module"
@@ -244,6 +248,28 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) : A.IsHaagDual'''
 
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
 [[output]]
 name = "exists"
 type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
@@ -252,6 +278,19 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
     ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
-      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U'''
-statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}. Then there are unitaries $U(g)$, $g\in\CircDiff$ \dref{circle-diffeo-group}, on $H$ which are projective local implementers of $\CircDiff$ for $A$ \dref{circle-net-local-implementers} and are projectively continuous \dref{circle-net-projective-continuity}.'''
+      LocalImplementers A circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+      (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+        (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
+      ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+        (∀ p, g.val p = m • p) →
+          ∃ (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F) (z : ℂ),
+            (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+              r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) ∧
+            W Ω = Ω ∧ (∀ f, W * c f = c (r f) * W) ∧ ‖z‖ = 1 ∧
+            ∀ x, j ((U g : H →L[ℂ] H) x) = z • W (j x)'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $A$ be a net on the circle \dref{circle-net} on $H$ with $A(I)=\EvenAlg{c}{\MajSp{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-space}. Then there are unitaries $U(g)$, $g\in\CircDiff$ \dref{circle-diffeo-group}, on $H$ which are projective local implementers of $\CircDiff$ for $A$ \dref{circle-net-local-implementers} and are projectively continuous \dref{circle-net-projective-continuity}. Moreover:
+
+(a) If $g$ fixes every point of a proper arc $I$ \dref{proper-circle-arc}, then $U(g)$ lies in the commutant of $A(I)$ \dref{commutant}.
+
+(b) If $m\in\NetMobius$ \dref{net-mobius-group} and $gp=mp$ for all points $p$ of the circle \dref{net-mobius-action}, then there are $r\in\BH{\ell^2(\NN)}$, $W\in\BH{F}$ and $z\in\CC$ with $|z|=1$ such that $rx\in\MajSp{mS}$ if and only if $x\in\MajSp{S}$, for every set $S$ of points of the circle and every $x$, $W\Omega=\Omega$, $Wc(f)=c(rf)W$ for all $f\in\ell^2(\NN)$, and $jU(g)=zWj$.'''
 lean = "CftAnyons.exists_implementers_of_algebras_eq"

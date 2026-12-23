@@ -2,21 +2,20 @@ id = "spinor-diffeos"
 title = "The diffeomorphisms of the circle act on the one-particle space of the real fermion up to a sign"
 kind = "theorem"
 strand = "nets"
-status = "verified"
-accepted_sha256 = "73463de8d704f1c06a09ebadf89990f494bea634d74ad4428f8002e43e06c65f"
+status = "draft"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.SpinorDiffeos"
 prover = "Claude Opus 5.6 (xhigh)"
 reviewer = "GPT-6.2 Sol (high)"
-statements_checked = "Claude Opus 5.6, 2026-12-22, 7f672427"
 notes = '''No upstream row. The module belongs to briefs/chiral-example.md (approved by the advisor on 2026-12-22) and to modules/chiral-example/proposal.md, module M8. The paper argument was read independently in modules/chiral-example/review-1.md, §4.
 The map. For a lift φ of g in turns, F(t) = exp(πit) f(t) goes to the function F' with F'(φ(t)) √φ'(t) = F(t). Another lift changes the sign, so R is multiplicative up to signs. One lift is chosen for
 each g. In periodic form the inverse of R_g is f ↦ w · (f ∘ φ) with the weight w(t) = √φ'(t) exp(πi(φ(t) - t)).
 Not an input: diffeo-unitaries. Its outputs give a unitary representation by its properties and no formula, and multiplication by a phase cocycle has the same properties. So they do not determine the
 matrix entries that the Hilbert–Schmidt bound needs (open point 5 of the proposal). The weighted pullback is built again, in ForMathlib, for this module and for spinor-mobius.
-Form. The families are those of circle-net-projective-continuity. defect and family are the hypotheses of shale-stinespring.exists and implementer-continuity.continuous.'''
+Form. The families are those of circle-net-projective-continuity. defect and family are the hypotheses of shale-stinespring.exists and implementer-continuity.continuous.
+On 2026-12-23, for majorana-diffeo-covariance: the clauses (f) and (g) were added at the end. (f) contains (c). For (g): the matrix entries of the antilinear part are 2∫ √φ'(t) exp(2πi((n+1/2)t + (m+1/2)φ(t))) dt over [0, 1]. For a Möbius map let z = exp(2πit) and w = exp(2πiφ(t)). Then φ' = z / (w (conj β z + conj α)^2), so √φ' exp(πi(t+φ)) = ± z / (conj β z + conj α) with a constant sign, and the integrand is ± z^(n+1) w^m / (conj β z + conj α), a function that is holomorphic on the closed disc and zero at 0.'''
 
 [[input]]
 kind = "definition"
@@ -93,9 +92,30 @@ type = '''{ι κ h h₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h
     ∑' i, ‖R (e i) + Complex.I • R (Complex.I • e i)‖ₑ ^ 2 =
       ∑' k, ‖R (e' k) + Complex.I • R (Complex.I • e' k)‖ₑ ^ 2'''
 
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-cayley"
+
+[[input]]
+kind = "module"
+name = "cayley"
+ref = "mobius-diffeo.cayley"
+type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
+    ∃ α β : ℂ, ‖α‖ ^ 2 - ‖β‖ ^ 2 = 1 ∧ ∀ p : OnePoint ℝ,
+      (netCayley (m • p) : ℂ) * (conj β * netCayley p + conj α) = α * netCayley p + β'''
+
 [[output]]
 name = "exists"
-type = ''': ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+type = ''':
+    ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
     (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
       R g x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
     (∀ g h : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R h x) = σ • R (g * h) x) ∧
@@ -103,13 +123,17 @@ type = ''': ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[
       ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
     (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
       Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
-    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
+    (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
       (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
       (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
       (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
       ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
         Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
-          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)'''
+          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
+    (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+      ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), R g x = σ • x) ∧
+    ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = m • p) → ∀ x, R g (Complex.I • x) = Complex.I • R g x'''
 statement = '''There is a family of real-linear isometries $R_g$ of $\ell^2(\NN)$ onto itself, indexed by $g\in\CircDiff$ \dref{circle-diffeo-group}, such that the following holds.
 
 (a) For every set $S$ of points of the circle and every $x$, $R_gx\in\MajSp{gS}$ if and only if $x\in\MajSp{S}$ \dref{majorana-space}.
@@ -120,5 +144,9 @@ statement = '''There is a family of real-linear isometries $R_g$ of $\ell^2(\NN)
 
 (d) $\sum_i\norm{R_ge_i+\ii R_g(\ii e_i)}^2<\infty$ for every $g$ and every Hilbert basis $(e_i)$ of $\ell^2(\NN)$.
 
-(e) Let $S\subseteq\RR^n$, let $F\colon\RR^n\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $h_s\in\CircDiff$, $s\in S$, satisfy $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then there are signs $\sigma_s$, $s\in S$, such that $s\mapsto\sigma_sR_{h_s}x$ is continuous on $S$ for every $x$, and for every Hilbert basis $(e_i)$ of $\ell^2(\NN)$ and every $s_0\in S$, $\sum_i\norm{R_{h_{s_0}}^{-1}R_{h_s}e_i+\ii R_{h_{s_0}}^{-1}R_{h_s}(\ii e_i)}^2\to0$ as $s\to s_0$ in $S$, where the sums are in $[0,\infty]$.'''
+(e) Let $S\subseteq\RR^n$, let $F\colon\RR^n\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $h_s\in\CircDiff$, $s\in S$, satisfy $h_s(\TurnPt{t})=\TurnPt{F(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then there are signs $\sigma_s$, $s\in S$, such that $s\mapsto\sigma_sR_{h_s}x$ is continuous on $S$ for every $x$, and for every Hilbert basis $(e_i)$ of $\ell^2(\NN)$ and every $s_0\in S$, $\sum_i\norm{R_{h_{s_0}}^{-1}R_{h_s}e_i+\ii R_{h_{s_0}}^{-1}R_{h_s}(\ii e_i)}^2\to0$ as $s\to s_0$ in $S$, where the sums are in $[0,\infty]$.
+
+(f) If $g$ fixes every point of a proper arc $I$ \dref{proper-circle-arc}, then there is a sign $\sigma$ with $R_gx=\sigma x$ for all $x\in\MajSp{I}$.
+
+(g) If $m\in\NetMobius$ \dref{net-mobius-group} and $gp=mp$ for all points $p$ of the circle \dref{net-mobius-action}, then $R_g$ is complex linear, $R_g(\ii x)=\ii R_gx$ for all $x$.'''
 lean = "CftAnyons.exists_spinor_circleDiffeo"
