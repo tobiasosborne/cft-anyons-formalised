@@ -11,6 +11,7 @@ public import CftAnyons.Defs.UnitSite
 public import CftAnyons.Defs.UnitaryFusion.GradedHilb
 public import Mathlib.Analysis.Complex.Circle
 import CftAnyons.Results.Fusion.ChargedLetters
+import CftAnyons.Results.Fusion.GradedMinusOnePuncture
 import CftAnyons.Results.Fusion.MinusOneMatching
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
@@ -35,7 +36,7 @@ about their tensor products and braidings.
 * `CategoryTheory.Center.exists_isTwistMatching_of_character`: they match spins.
 * `CategoryTheory.Center.exists_isTwistMatching_of_rat`: every finite family of rational spins.
 * `CategoryTheory.Center.exists_isTwistMatching_half_sixteenth`: the spins `0`, `1/2`, `1/16`.
-* `CategoryTheory.Center.exists_punctures_inverseTwist_exp`: a line with two different twists.
+* `CategoryTheory.Center.exists_punctures_inverseTwist_exp`: the sign convention at one line.
 -/
 
 @[expose] public section
@@ -380,12 +381,17 @@ theorem exists_isTwistMatching_half_sixteenth :
         ring
   exact ⟨u, ζ, hu, hu', hζ 0, hζ 1, h⟩
 
-/-- The inclusion of `{1, -1}` into the circle. -/
-private noncomputable def unitsChar : ℤˣ →* Circle where
-  toFun u := ⟨((u : ℤ) : ℂ), by
-    rcases Int.units_eq_one_or u with rfl | rfl <;> simp [Submonoid.unitSphere]⟩
-  map_one' := by ext; simp
-  map_mul' u v := Circle.ext (by simp only [Units.val_mul, Int.cast_mul]; rfl)
+/-- One puncture matches the spin `s` if the value of the character is `e^{2πi s}`. -/
+private theorem isTwistMatching_charPuncture {G : Type*} [CommGroup G] {g : G} {χ : G →* Circle}
+    {s : ℝ} (h : (χ g : ℂ) = Complex.exp (2 * Real.pi * s * Complex.I)) :
+    IsTwistMatching (fun _ : Unit ↦ charPuncture (g, χ)) fun _ ↦ s where
+  simple _ f := exists_eq_smul_id f.f
+  ne_zero _ := id_ne_zero (point g)
+  disjoint s t hst := (hst (Subsingleton.elim s t)).elim
+  twist _ := by
+    rw [← h]
+    exact (congrArg _ (inverseTwist_charPuncture g χ)).trans
+      (smul_inv_smul₀ (Circle.coe_ne_zero _) (𝟙 (point g)))
 
 private theorem exp_sixteenth_ne : Complex.exp (-(2 * Real.pi / 16) * Complex.I) ≠
     Complex.exp (2 * Real.pi / 16 * Complex.I) := fun h ↦ by
@@ -398,48 +404,46 @@ private theorem exp_sixteenth_ne : Complex.exp (-(2 * Real.pi / 16) * Complex.I)
   have : 16 * n + 2 = 0 := by exact_mod_cast h0
   omega
 
-/-- Conjugate twists are told apart. Over `ℤ/16` the line of degree `1` carries punctures with the
-inverse twists `e^{-2πi/16}` and `e^{2πi/16}`, and no spin is matched by both. Over `{1, -1}` the
-line of degree `-1` carries a puncture with inverse twist `-1`. The sign convention itself is fixed
-by the half-braiding and the twist in `exists_punctures_of_character`.
-`module: cyclic-punctures.signs` -/
+/-- A test of the sign convention. Over `ℤ/16` the line `a` of degree `1` carries a puncture with
+the half-braiding `e^{2πi/16}` at `a` itself, which matches the spin `1/16`, and one with the
+half-braiding `e^{-2πi/16}`, which matches `-1/16`. No spin is matched by both. Over `{1, -1}` the
+line of degree `-1` carries a puncture with inverse twist `-1`. `module: cyclic-punctures.signs` -/
 theorem exists_punctures_inverseTwist_exp :
-    (∃ z z' : Puncture (GradedHilb (Multiplicative (ZMod 16))),
-      z.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧ z'.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧
-      inverseTwist z.obj.obj z.dual =
-        Complex.exp (-(2 * Real.pi / 16) * Complex.I) • 𝟙 z.obj.obj.1 ∧
-      inverseTwist z'.obj.obj z'.dual =
-        Complex.exp (2 * Real.pi / 16 * Complex.I) • 𝟙 z'.obj.obj.1 ∧
+    (∃ (b b' : HalfBraiding (point (Multiplicative.ofAdd (1 : ZMod 16))))
+        (z z' : Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      z.obj.obj = ⟨point (Multiplicative.ofAdd 1), b⟩ ∧
+      z'.obj.obj = ⟨point (Multiplicative.ofAdd 1), b'⟩ ∧
+      (∀ x y, mat (b.β (point (Multiplicative.ofAdd 1))).hom x y =
+        Complex.exp (2 * Real.pi / 16 * Complex.I)) ∧
+      (∀ x y, mat (b'.β (point (Multiplicative.ofAdd 1))).hom x y =
+        Complex.exp (-(2 * Real.pi / 16) * Complex.I)) ∧
+      IsTwistMatching (fun _ : Unit ↦ z) (fun _ ↦ 1 / 16) ∧
+      IsTwistMatching (fun _ : Unit ↦ z') (fun _ ↦ -(1 / 16)) ∧
       ¬∃ spin : ℝ, IsTwistMatching (fun _ : Unit ↦ z) (fun _ ↦ spin) ∧
         IsTwistMatching (fun _ : Unit ↦ z') fun _ ↦ spin) ∧
     ∃ z : Puncture (GradedHilb ℤˣ), z.obj.obj.1 = point (-1) ∧
       inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1 := by
-  have h1 : (stdChar (Multiplicative.ofAdd 1) : ℂ) =
-      Complex.exp (2 * Real.pi / 16 * Complex.I) := by
+  let a : Multiplicative (ZMod 16) := Multiplicative.ofAdd 1
+  have h1 : (stdChar a : ℂ) = Complex.exp (2 * Real.pi / 16 * Complex.I) := by
     refine (ZMod.toCircle_natCast (N := 16) 1).trans (congrArg _ ?_)
     simp
     ring
-  have hz : inverseTwist (charPuncture (Multiplicative.ofAdd (1 : ZMod 16), stdChar)).obj.obj
-      (charPuncture (Multiplicative.ofAdd (1 : ZMod 16), stdChar)).dual =
-      Complex.exp (-(2 * Real.pi / 16) * Complex.I) • 𝟙 (point (Multiplicative.ofAdd 1)) := by
-    rw [inverseTwist_charPuncture, h1, ← Complex.exp_neg, neg_mul]
-  have hz' :
-      inverseTwist (charPuncture (Multiplicative.ofAdd (1 : ZMod 16), stdChar⁻¹)).obj.obj
-      (charPuncture (Multiplicative.ofAdd (1 : ZMod 16), stdChar⁻¹)).dual =
-      Complex.exp (2 * Real.pi / 16 * Complex.I) • 𝟙 (point (Multiplicative.ofAdd 1)) := by
-    rw [inverseTwist_charPuncture, MonoidHom.inv_apply, Circle.coe_inv, h1, inv_inv]
-  refine ⟨⟨_, _, rfl, rfl, hz, hz', fun ⟨s, h, h'⟩ ↦ ?_⟩,
-    charPuncture (-1, unitsChar), rfl, ?_⟩
+  have h1' : (stdChar⁻¹ a : ℂ) = Complex.exp (-(2 * Real.pi / 16) * Complex.I) := by
+    rw [MonoidHom.inv_apply, Circle.coe_inv, h1, ← Complex.exp_neg, neg_mul]
+  obtain ⟨w, hw, -, -, hw'⟩ := exists_puncture_inverseTwist_eq_neg
+  refine ⟨⟨charBraiding a stdChar, charBraiding a stdChar⁻¹, charPuncture (a, stdChar),
+    charPuncture (a, stdChar⁻¹), rfl, rfl,
+    fun x y ↦ (isWeighted_charSwap _ _ _ x y).trans ((ite_eq_left rfl).trans h1),
+    fun x y ↦ (isWeighted_charSwap _ _ _ x y).trans ((ite_eq_left rfl).trans h1'),
+    isTwistMatching_charPuncture (h1.trans (congrArg _ ?_)),
+    isTwistMatching_charPuncture (h1'.trans (congrArg _ ?_)), fun ⟨s, h, h'⟩ ↦ ?_⟩, w, hw, hw'⟩
+  · push_cast
+    ring
+  · push_cast
+    ring
   · have e := (h.twist ()).trans (h'.twist ()).symm
-    rw [hz, hz'] at e
-    have e' := smul_left_injective ℂ (id_ne_zero (point (Multiplicative.ofAdd (1 : ZMod 16))))
-      (smul_right_injective _ (Complex.exp_ne_zero _) e)
-    exact exp_sixteenth_ne e'
-  · refine (inverseTwist_charPuncture _ _).trans ?_
-    have h : (unitsChar (-1) : ℂ) = -1 := by
-      change (((-1 : ℤˣ) : ℤ) : ℂ) = -1
-      simp
-    rw [h, inv_neg, inv_one, neg_smul, one_smul]
-    rfl
+    rw [inverseTwist_charPuncture, inverseTwist_charPuncture, h1, h1'] at e
+    exact exp_sixteenth_ne (inv_injective (smul_left_injective ℂ (id_ne_zero (point a))
+      (smul_right_injective _ (Complex.exp_ne_zero _) e))).symm
 
 end CategoryTheory.Center
