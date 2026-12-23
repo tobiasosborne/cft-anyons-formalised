@@ -166,7 +166,7 @@ theorem IsStaticallyRealised.clauses {Y Y' : C} [ExactPairing Y Y'] [IsStandard 
   have htop : Tendsto (fun k ↦ (T.n k : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop.comp <|
     tendsto_atTop_mono (fun k ↦ (Nat.le_add_right k 2).trans (add_two_le hn T.n_succ k)) tendsto_id
   have hlim := tendsto_inv_atTop_zero.comp htop
-  refine ⟨T, W, 𝓛, G, _, _, _, j, J, σ, hbands, W.sizes hn T.n_succ, Q,
+  refine ⟨T, W, 𝓛, G, _, _, _, j, J, σ, hn, hc, hbands, W.sizes hn T.n_succ, Q,
     fun S ξ ε hε ↦ Q.tendsto_evolution hh hdyn S ξ hε, fun I a ha ↦ ?_,
     fun m Z hZ S ξ ε hε ↦ Q.tendsto_reducing_words hh hdyn Z hZ S ξ hε,
     fun I I' hI a ha ↦ Q.representatives hrep hI a ha,
