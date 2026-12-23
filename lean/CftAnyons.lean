@@ -272,6 +272,8 @@ import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
+import CftAnyons.ForMathlib.CompactOpenBetween
+import CftAnyons.ForMathlib.CompactErrorSelection
 import CftAnyons.ForMathlib.CompletionOperator
 import CftAnyons.ForMathlib.ComplexLinearOfReal
 import CftAnyons.ForMathlib.CompressedProgram
@@ -447,6 +449,7 @@ import CftAnyons.ForMathlib.StrongOperatorIntegral
 import CftAnyons.ForMathlib.StrongSeparability
 import CftAnyons.ForMathlib.StronglyMeasurableOperator
 import CftAnyons.ForMathlib.TendstoOfNormOfDenseSpan
+import CftAnyons.ForMathlib.SubseqClusterPoint
 import CftAnyons.ForMathlib.TendstoPowExp
 import CftAnyons.ForMathlib.TensorProductDensity
 import CftAnyons.ForMathlib.TensorOperator
@@ -761,7 +764,8 @@ import CftAnyons.Results.Limits.HeatTrace
 import CftAnyons.Results.Limits.HilbertDirectLimit
 import CftAnyons.Results.Limits.JointCompressionRules
 import CftAnyons.Results.Limits.LatticeLimitNet
-import CftAnyons.Results.Limits.LatticeLimitDuality
+import CftAnyons.Results.Limits.LatticeLimitNet.Comparison
+import CftAnyons.Results.Limits.LatticeLimitNet.Dynamics
 import CftAnyons.Results.Limits.LiebRobinson
 import CftAnyons.Results.Limits.LiftForms
 import CftAnyons.Results.Limits.LocalAverageLimit
@@ -778,7 +782,6 @@ import CftAnyons.Results.Limits.ProtectedBand.Commutator
 import CftAnyons.Results.Limits.ProtectedBand.Returns
 import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
-import CftAnyons.Results.Limits.RecoverableCommutant
 import CftAnyons.Results.Limits.ReducingProducts
 import CftAnyons.Results.Limits.RepresentedAgreement
 import CftAnyons.Results.Limits.ScalingLimitProducts

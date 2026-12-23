@@ -86,6 +86,40 @@ noncomputable def limitNet (P : HeatLimit l K G 𝓗)
     simp only [B, StarSubalgebra.coe_centralizer_centralizer,
       Set.centralizer_centralizer_centralizer]
 
+open scoped Pointwise in
+/-- The full output limits from regions compactly inside `U` are closed under adjoints.
+`db: local-limits` -/
+theorem star_localLimits (P : HeatLimit l K G 𝓗)
+    (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) (U : Set X) :
+    star (P.localLimits 𝓐 U) = P.localLimits 𝓐 U := by
+  have h : star (P.localLimits 𝓐 U) ⊆ P.localLimits 𝓐 U := by
+    rintro b ⟨O, hO, hc, hU, B, hB, h⟩
+    refine ⟨O, hO, hc, hU, fun i ↦ star (B i), fun i ↦ star_mem (hB i), ?_⟩
+    obtain ⟨M, hM, hb⟩ := h.bound
+    exact
+      { bound := ⟨M, fun θ i ↦ (norm_star _).trans_le (hM θ i),
+          fun θ ↦ (norm_star b).symm.trans_le (hb θ)⟩
+        totallyBounded := fun ξ ↦ by
+          simpa only [← ContinuousLinearMap.star_eq_adjoint, star_star]
+            using h.totallyBounded_adjoint ξ
+        totallyBounded_adjoint := h.totallyBounded
+        tendsto := fun ξ ε hε ↦ by
+          simpa only [← ContinuousLinearMap.star_eq_adjoint, star_star]
+            using h.tendsto_adjoint ξ ε hε
+        tendsto_adjoint := fun ξ ε hε ↦ by
+          simpa only [← ContinuousLinearMap.star_eq_adjoint, star_star] using h.tendsto ξ ε hε }
+  exact h.antisymm (Set.star_subset.mp h)
+
+/-- The limit algebra of `U` is the double commutant of the full output limits from regions
+compactly inside `U`. `db: limit-net` -/
+theorem coe_limitNet (P : HeatLimit l K G 𝓗)
+    (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) (U : Set X) :
+    (P.limitNet 𝓐 U : Set (𝓗 →L[ℂ] 𝓗)) =
+      Set.centralizer (Set.centralizer (P.localLimits 𝓐 U)) := by
+  change ((StarSubalgebra.centralizer ℂ (StarSubalgebra.centralizer ℂ (P.localLimits 𝓐 U) :
+    Set (𝓗 →L[ℂ] 𝓗)) : StarSubalgebra ℂ (𝓗 →L[ℂ] 𝓗)) : Set (𝓗 →L[ℂ] 𝓗)) = _
+  rw [StarSubalgebra.coe_centralizer_centralizer, star_localLimits, Set.union_self]
+
 /-- Every weak limit point of contractions from an open set `O` is the full output limit, along the
 whole family, of contractions from any open `U` that contains the compact closure of `O`. A weak
 limit point is a weak limit along some finer filter `l' ≤ l`, for example along a subsequence.
