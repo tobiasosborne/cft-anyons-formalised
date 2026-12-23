@@ -126,6 +126,7 @@ import CftAnyons.Defs.LocalisedEndomorphism
 import CftAnyons.Defs.LocallyNormalFamily
 import CftAnyons.Defs.LogResolvent
 import CftAnyons.Defs.LowBand
+import CftAnyons.Defs.MajoranaRing
 import CftAnyons.Defs.MajoranaSpace
 import CftAnyons.Defs.MarkWave
 import CftAnyons.Defs.MarkWord
@@ -214,6 +215,7 @@ import CftAnyons.Defs.TransitionProfiles
 import CftAnyons.Defs.TrialTest
 import CftAnyons.Defs.TrivialMobiusNet
 import CftAnyons.Defs.TwistMatching
+import CftAnyons.Defs.TwoBranchSpace
 import CftAnyons.Defs.TwoCopyTransition
 import CftAnyons.Defs.TwoIntervalIndex
 import CftAnyons.Defs.TypeIFactor
