@@ -30,10 +30,10 @@ one real direction. This covers every choice of the pairing, and no particular o
 
 | Module | Output | Proof in one line |
 |---|---|---|
-| `ramond-frame-rules` | `exists`; `parity`: B reaches all of h₂ iff n is even; `independent`: for two frames there is a unitary between the Fock spaces that carries fields to fields and maps parity to plus or minus parity, plus for n odd | dimension of the mean values; a real isometry that is complex linear up to finite rank has an implementer (shale-stinespring) |
+| `ramond-frame-rules` | `exists`; `parity`: B reaches all of h₂ iff n is even; `missing`: for n odd one direction is left out; `extension`: B extends to a real isometry of the n copies onto ⌊n/2⌋ modes and h₂; `independent`: for two frames there is a unitary between the Fock spaces that carries fields to fields and maps parity to plus or minus parity, plus for n odd | dimension of the mean values; a real isometry that is complex linear up to finite rank has an implementer (shale-stinespring) |
 | `ramond-multiplet-representation` | `exists`: V of the covering group on the whole Fock space of h₂, moves the fields as the Möbius maps do, commutes with the parity, trace-class heat, weight n/16, attained at the vacuum vector | V⊗…⊗V of `ramond-mobius-representation.whole`; the n copies of ℓ²(ℕ) are h₂ and ⌊n/2⌋ further modes up to finite rank; V commutes with those, so it is V₂⊗1 |
 | `ramond-multiplet-localisation` | `one_particle`: for an arc, a real isometry of the n copies onto h₂ that takes x to B of its periodic vectors, Hilbert–Schmidt close to complex linear | copy by copy as in G12 this gives h₂ plus ⌊n/2⌋ modes; hilbert-schmidt-absorption on both sides, with split-rotation.pairs, absorbs the modes |
-| `ramond-multiplet-irreducible` | `commutant`: an operator that commutes with the parity and with the pairs of fields of every arc is z + wP | arcs give all pairs, as in ramond-irreducible, then odd-part-rules.commutant |
+| `ramond-multiplet-irreducible` | `pairs`: the pairs of fields of the arcs give all pairs; `commutant`: an operator that commutes with the parity and with the pairs of fields of every arc is z + wP | arcs give all pairs, as in ramond-irreducible, then odd-part-rules.commutant |
 | `ramond-multiplet-sector` | `sector`: the even part and the odd part of the Fock space of h₂ are Möbius covariant sectors (for n odd they are equivalent, so they count as one) of the even net of n fermions, trace-class heat, weight n/16, with the formula on the generators | the four above, `exists_even_localisation`, ramond-sector.covariance |
 | `ramond-multiplet-inequivalent` | `circle_sign`: 0 is the only operator that intertwines a periodic sector with the vacuum or the odd part, every n; `parts`: the same between the two periodic sectors, n even | product of three pairs around the circle is 1 on one side and −1 on the other; `commutant` with an operator that exchanges the parts |
 | `multiplet-sectors-realised` | `realised`, `example`: weights 1/2 and n/16 (twice for n even), one lattice model for the list with the vacuum | multiplet-odd-sector, the two above, cyclic-punctures.matching, mobius-sectors-realised |
@@ -45,3 +45,14 @@ one real direction. This covers every choice of the pairing, and no particular o
 - **Not claimed:** all sectors, fusion, braiding, so(n), a relation to the centre beyond the twists.
 
 Weak points: the tensor power over a finite set in Lean, and that V commutes with the further modes for a parity-graded tensor product. Both are finite-dimensional bookkeeping, no analysis.
+
+### State on 2026-12-23, evening, and next steps
+
+- **Paper.** All ten modules have a prose and a Lamport proof, one review each by a fresh Opus (all ACCEPT, the repairs are made), and are `accepted` on main.
+- **Lean.** Nothing is proved yet. The branch `t3/ramond-multiplet` has the definition `ramond-frame` in Lean (`Defs/RamondFrame.lean`) and one file per module with the final statements and `sorry`. On main the
+  definition is `todo`; the branch sets it to `project`. `briefs/g17-stage2-statements.lean` has all statements in one file, generated from the interfaces; it elaborates on that branch.
+- **Order of the Lean work, three provers in parallel.** (1) `fock-rotation-basis`, `ramond-tensor-power`, `ramond-multiplet-representation`. (2) `ramond-frame-rules`, `ramond-multiplet-localisation`.
+  (3) `ramond-multiplet-irreducible`, `ramond-multiplet-inequivalent`, `ramond-multiplet-sector`, `multiplet-sectors-realised`. Each works from the statements of the others. `cover-weight-basis` follows from the shared
+  file `Defs/CoverWeightBasis.lean`, once *sectors* has it on main.
+- **What waits for it.** `multiplet-sector-list` and `centre-matched-sectors` of G20 (*sectors*).
+- The notes of each module say what is missing there.
