@@ -1,0 +1,324 @@
+id = "static-ring-code"
+title = "The static Hamiltonian at every puncture: words, size and positivity"
+kind = "lemma"
+strand = "carrier"
+status = "accepted"
+accepted_sha256 = "88fc8792f7828a28649f84cf422348d8feb736248c4063d42229e737d1fbddb5"
+rows = ["A20"]
+source_files = ["research/static-chain.md", "research/reviews/static-chain.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Carrier.StaticRingCode"
+prover = "Claude Opus 5.6"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''A20 §2 steps 1 and 2 at every object of the centre with unitary half-braiding, for the Hamiltonian of static-ring-hamiltonian with the constant c in every one-block term. First of the four modules into which static-site-hamiltonian is split (2026-12-23). The models are ring-clock-local and the code step of ring-clock-family; the static case has no program, so every term is a gate of a constant matrix.
+terms is the bound of one summand with its constant, used by static-ring-local. The source bounds the hopping by partial isometries; here κ is any bound of the two matrices, and static-spin-band.matrices gives one that does not depend on R.
+bound and code do not need Hermitian matrices. words has any standard solution of the unit with itself (traceForm_id_unit).
+Lean: the private lemmas arcOp_unitWord with its window lemmas and unitWord_comp_wordGate (RingClockFamily/Code.lean), adjoint_ringOp_arcOp, isSelfAdjoint_wordGate and commute_wordGate (RingClockLocal.lean) and arcOp_sub (three copies) are what the proof needs. They should become public in the files of unit-code-ring, unit-spin-lift, ring-locality and unit-code-sector.'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "chain-site-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-bond-matrix"
+
+[[input]]
+kind = "definition"
+ref = "ring-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "static-ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "arc-operator"
+
+[[input]]
+kind = "definition"
+ref = "static-site-term"
+
+[[input]]
+kind = "definition"
+ref = "static-bond-term"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "chain-word-space"
+
+[[input]]
+kind = "definition"
+ref = "word-gate"
+
+[[input]]
+kind = "definition"
+ref = "allowed-chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "unused-projection"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "chain-placement"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "trace-form"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power"
+
+[[input]]
+kind = "module"
+name = "ring_locality_adjoint"
+ref = "ring-locality.adjoint"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m) (f g),
+  traceForm a' (arcOp z Y Y' h j T f) g = traceForm a' f (arcOp z Y Y' h j T† g)'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ring-locality.periodic"
+type = '''∀ (z : Center C), z.2.IsUnitary → ∀ (a' Y Y' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ} (h : m + n = M) (j : ℤ)
+  (T : tensorPow Y m ⟶ tensorPow Y m),
+  arcOp z Y Y' h (j + M) T = arcOp z Y Y' h j T'''
+
+[[input]]
+kind = "module"
+name = "unit_spin_lift_adjoint"
+ref = "unit-spin-lift.adjoint"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C}
+    {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) (k : ℕ) (t : Matrix (Fin k → ι) (Fin k → ι) ℂ) :
+    (∑ p, ∑ q, t p q • ((unitWord v k p)† ≫ unitWord v k q))† =
+      ∑ p, ∑ q, t.conjTranspose p q • ((unitWord v k p)† ≫ unitWord v k q)'''
+
+[[input]]
+kind = "module"
+name = "norm"
+ref = "unit-spin-lift.norm"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v)
+    {k n M : ℕ} (h : k + n = M) (t : Matrix (Fin k → ι) (Fin k → ι) ℂ) (j : ℤ) :
+    ‖(ringOp a' (arcOp z X X' h j (∑ p, ∑ q, t p q • ((unitWord v k p)† ≫ unitWord v k q))) :
+        RingSpace z a' X M →L[ℂ] RingSpace z a' X M)‖ ≤ ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin t)‖'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "unit-code-ring.arc"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (X X' : C) [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M)
+    (T : tensorPow X k ⟶ tensorPow X k) (t : (Fin k → ι) → (Fin k → ι) → ℂ)
+    (hT : ∀ u, unitWord v k u ≫ T = ∑ u', t u u' • unitWord v k u') (j : ℤ)
+    (f : z.1 ⟶ 𝟙_ C) (u : Fin k → ι) (r : Fin n → ι) :
+    arcOp z X X' h j T (f ≫ unitWord v M (Fin.append u r ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j)))) =
+      ∑ u', t u u' • (f ≫ unitWord v M (Fin.append u' r ∘ Fin.cast h.symm ∘ ⇑(finRotate M ^ (-j))))'''
+
+[[input]]
+kind = "module"
+name = "orthonormal"
+ref = "unit-code-ring.orthonormal"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (a' : C) [ExactPairing z.1 a']
+    {X : C} {ι : Type*} [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ)
+    (f g : z.1 ⟶ 𝟙_ C) (w w' : Fin M → ι) :
+    traceForm a' (f ≫ unitWord v M w) (g ≫ unitWord v M w') =
+      if w = w' then traceForm a' f g else 0'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "module"
+name = "sector"
+ref = "unit-code-sector.sector"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C) [ExactPairing z.1 a']
+    [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X'] {ι : Type*} [Fintype ι]
+    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) {n M : ℕ} (h₁ : 1 + n = M) :
+    let P : ℤ → RingSpace z a' X M →L[ℂ] RingSpace z a' X M :=
+      fun j ↦ ringOp a' (arcOp z X X' h₁ j (𝟙 _ - (∑ b, (v b)† ≫ v b) ▷ 𝟙_ C))
+    (∀ j, IsStarProjection (P j)) ∧ (∀ i j, Commute (P i) (P j)) ∧
+      (⨅ j, LinearMap.ker (P j : RingSpace z a' X M →ₗ[ℂ] RingSpace z a' X M)) =
+        Submodule.span ℂ {x | ∃ (f : z.1 ⟶ 𝟙_ C) (w : Fin M → ι), x = f ≫ unitWord v M w}'''
+
+[[input]]
+kind = "module"
+name = "union"
+ref = "unused-sector.union"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] {ι : Type*} [Fintype ι] (P : ι → H →L[ℂ] H)
+    (hP : ∀ i, IsStarProjection (P i)) (hc : ∀ i j, Commute (P i) (P j)) :
+    ∀ x ∈ (⨅ i, LinearMap.ker (P i : H →ₗ[ℂ] H))ᗮ, ‖x‖ ^ 2 ≤ RCLike.re ⟪x, (∑ i, P i) x⟫_ℂ'''
+
+[[input]]
+kind = "module"
+name = "code"
+ref = "all-puncture-lower-bound.code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (z : Center C) (hz : z.2.IsUnitary)
+    (a' X X' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) {n M : ℕ}
+    (h₁ : 1 + n = M) (H : RingSpace z a' X M →L[ℂ] RingSpace z a' X M)
+    (t : (Fin M → ι) → (Fin M → ι) → ℂ) (lam μ : ℝ) :
+    let P : ℤ → RingSpace z a' X M →L[ℂ] RingSpace z a' X M :=
+      fun j ↦ ringOp a' (arcOp z X X' h₁ j (𝟙 _ - (∑ b, (v b)† ≫ v b) ▷ 𝟙_ C))
+    let K : Submodule ℂ (RingSpace z a' X M) :=
+      ⨅ j, LinearMap.ker (P j : RingSpace z a' X M →ₗ[ℂ] RingSpace z a' X M)
+    (∀ x ∈ K, H x ∈ K) → (∀ x ∈ Kᗮ, H x ∈ Kᗮ) →
+    (∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin M → ι),
+      H (f ≫ unitWord v M w) = ∑ w', t w w' • (f ≫ unitWord v M w')) →
+    (∀ u : (Fin M → ι) → ℂ,
+      lam * ∑ w, ‖u w‖ ^ 2 ≤ (∑ w, ∑ w', t w w' * (starRingEnd ℂ (u w') * u w)).re) →
+    (∀ x ∈ Kᗮ, μ * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re) →
+    ∀ x, min lam μ * ‖x‖ ^ 2 ≤ (⟪x, H x⟫_ℂ).re'''
+
+[[output]]
+name = "code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
+    [NeZero (n * R)] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+    (P Q : S → Matrix X X ℂ) (c : ℝ) (f : z.1 ⟶ 𝟙_ C) (u : ZMod (n * R) → ChainLetter X S) :
+    staticHamiltonian z a' B B' h b P Q c (f ≫ unitWord b (n * R) (u ∘ ZMod.finEquiv (n * R))) =
+      ∑ w, ⟪(EuclideanSpace.single w 1 : ChainWords (n * R) X S),
+        (chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1)
+          (EuclideanSpace.single u 1)⟫_ℂ •
+        (f ≫ unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R)))'''
+statement = '''Let $z$ be an object of the centre with unitary half-braiding and $B$ an object, both with standard solutions (for $z$ any solution is enough here), $N=nR\ge2$, $b$ orthonormal copies of the unit in $B$ (\dref{unit-copies}) indexed by the letters of the chain over finite sets $X$ and $S$ (\dref{chain-letter}), $P_\alpha,Q_\alpha$, $\alpha\in S$, matrices on $\ell^2(X)$, $c\in\RR$, $H$ the static Hamiltonian of $P$, $Q$ and $c$ on the ring of $N$ blocks $B$ (\dref{static-ring-hamiltonian}) and $L$ the chain Hamiltonian of $P$, $Q$ with $R$ sites per group (\dref{chain-hamiltonian}) minus $Nc\one$. For every $f$ from the underlying object of $z$ to $\funit$ and every word $u$ of $N$ letters, $H(b_uf)=\sum_w\ip{\sv w}{L\sv u}\,b_wf$, with the unit words $b_w$ (\dref{unit-word}).'''
+lean = "CategoryTheory.Center.staticHamiltonian_comp_unitWord"
+
+[[output]]
+name = "terms"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {R N l₁ l₂ : ℕ}
+    (h₁ : 1 + l₁ = N) (h₂ : 2 + l₂ = N) {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S]
+    [DecidableEq S] {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (c : ℝ) {κ : ℝ}
+    {i : ℕ} (hκ : ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) (j : ℤ) :
+    let x : RingSpace z a' B N →L[ℂ] RingSpace z a' B N :=
+      ringOp a' (arcOp z B B' h₁ j (staticSiteTerm R b P Q c i)) +
+        ringOp a' (arcOp z B B' h₂ j (staticBondTerm R b P Q i))
+    IsSelfAdjoint x ∧ ‖x‖ ≤ (R : ℝ) ^ 36 + 2 * κ * (R : ℝ) ^ 32 + |c|'''
+statement = '''Let $z$, $B$, $b$, $P$, $Q$ and $c$ be as in \textbf{code}, $N\ge2$, $R,i\in\NN$, $P_\alpha$ and $Q_\alpha$ Hermitian, and let $\kappa$ bound the norms of the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for $P$, $Q$, the site $i$ and the coupling $R^{-16}$. For every $j\in\ZZ$ the sum $x$ of the arc operators (\dref{arc-operator}) from block $j$ on the ring of $N$ blocks of the one-block term (\dref{static-site-term}) and of the two-block term (\dref{static-bond-term}) for the site $i$ is self-adjoint, and $\norm x\le R^{36}+2\kappa R^{32}+\abs c$.'''
+lean = "CategoryTheory.Center.staticTerm_spec"
+
+[[output]]
+name = "bound"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
+    {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+    (P Q : S → Matrix X X ℂ) (c : ℝ) {κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ)
+    (hc : (n * R : ℕ) * (2 * κ * (R : ℝ) ^ 32 + |c|) ≤ (R : ℝ) ^ 36 / 2)
+    (x : RingSpace z a' B (n * R))
+    (hx : ∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin (n * R) → ChainLetter X S),
+      inner ℂ (E := RingSpace z a' B (n * R)) (f ≫ unitWord b (n * R) w) x = 0) :
+    (R : ℝ) ^ 36 / 2 * ‖x‖ ^ 2 ≤ (⟪x, staticHamiltonian z a' B B' h b P Q c x⟫_ℂ).re'''
+statement = '''In the setting of \textbf{code} let $\kappa$ bound the norms of the matrices \dref{chain-site-matrix} and \dref{chain-bond-matrix} for $P$, $Q$ and the coupling $R^{-16}$ for every $i\in\NN$, and let $N(2\kappa R^{32}+\abs c)\le\frac12R^{36}$. If $x$ is orthogonal to all vectors $b_wf$, then $\RePart\ip x{Hx}\ge\frac12R^{36}\norm x^2$.'''
+lean = "CategoryTheory.Center.staticHamiltonian_ge_of_orthogonal"
+
+[[output]]
+name = "nonneg"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
+    [NeZero (n * R)] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) {c κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ)
+    (hc : (n * R : ℕ) * (2 * κ * (R : ℝ) ^ 32 + |c|) ≤ (R : ℝ) ^ 36 / 2)
+    (hL : 0 ≤ chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1) :
+    0 ≤ staticHamiltonian z a' B B' h b P Q c'''
+statement = '''In the setting of \textbf{bound} let $P_\alpha$ and $Q_\alpha$ be Hermitian and $L\ge0$ (\dref{loewner-order}). Then $H\ge0$.'''
+lean = "CategoryTheory.Center.staticHamiltonian_nonneg"
+
+[[output]]
+name = "words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (B B' : C) [ExactPairing B B'] [IsStandard B B']
+    [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)] {n R : ℕ}
+    [NeZero (n * R)] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R) :
+    ∃ W : ChainWords (n * R) X S →ₗᵢ[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R),
+      (∀ w, W (EuclideanSpace.single w 1) = unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R))) ∧
+      (∀ (P Q : S → Matrix X X ℂ) (c : ℝ),
+        staticHamiltonian (𝟙_ (Center C)) (𝟙_ C) B B' h b P Q c ∘L W.toContinuousLinearMap =
+          W.toContinuousLinearMap ∘L
+            (chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1)) ∧
+      ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ, ∀ (f : 𝟙_ C ⟶ 𝟙_ C)
+        (w : Fin (n * R) → ChainLetter X S),
+        inner ℂ (E := RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R))
+          (f ≫ unitWord b (n * R) w) x = 0'''
+statement = '''In the setting of \textbf{code} let $z$ be the unit of the centre with a standard solution of $\funit$ and $\funit$. There is an isometry $W$ (\dref{isometry}) from the word space of $N$ letters of the chain (\dref{chain-word-space}) to the ring space that sends the basis vector of every word $w$ to $b_w$. It satisfies $HW=WL$ for all $P$, $Q$ and $c$. If $x$ is orthogonal to the range of $W$, then $x$ is orthogonal to $b_wf$ for all $f\in\End{\funit}$ and all words $w$.'''
+lean = "CategoryTheory.Center.exists_wordIsometry_chain"

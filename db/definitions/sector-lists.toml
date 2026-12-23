@@ -1,0 +1,55 @@
+# The class of representations over which a list of sectors is complete (goal G20, audits/2026-12-23-complete-sector-list-plan.md).
+
+[[definition]]
+id = "irreducible-net-representation"
+term = "irreducible locally normal representation of a net on the circle"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $K$ a complex Hilbert space and $\pi_I\colon\BH{H}\to\BH{K}$ a map for every proper arc $I$ \dref{proper-circle-arc}. The family $\pi$ is an irreducible representation of $A$ if $K\ne0$, $\pi$ is a locally normal family for $A$ on all proper arcs \dref{locally-normal-family}, and every $T\in\BH{K}$ that commutes with $\pi_I(a)$ for all proper arcs $I$ and $a\in A(I)$ is a scalar.'''
+notes = '''Goal G20, approved by the advisor on 2026-12-23. File Defs/IrreducibleNetRepresentation. This is the class that every sentence with "exactly n sectors" has to name: K ≠ 0; normal unital *-homomorphisms on the algebras of all proper arcs of the circle; compatible for nested arcs; irreducible. Not assumed: covariance, a condition on the energy, separability of K, unitary equivalence with the vacuum on an arc. The arcs are those of the circle: on the bounded arcs of the line alone there are more representations (solitons). Rules next to the definition: the vacuum representation of an irreducible net; every irreducible covariant sector (covariant-sector) after forgetting its rotations and its heat.'''
+lean = "CftAnyons.CircleNet.IsIrreducibleRep"
+lean_status = "project"
+uses = ["circle-net", "proper-circle-arc", "locally-normal-family", "bounded-operators"]
+lean_form = '''structure CircleNet.IsIrreducibleRep (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) :
+    Prop where
+  nontrivial : Nontrivial K
+  family : A.IsLocallyNormalFamily univ π
+  irreducible : ∀ T : K →L[ℂ] K, (∀ I, ∀ a ∈ A.algebras I, Commute T (π I a)) → ∃ c : ℂ, T = c • 1'''
+
+[[definition]]
+id = "equivalent-net-representations"
+term = "unitarily equivalent representations of a net on the circle"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, and for $i=1,2$ let $K_i$ be a Hilbert space and $\pi^i_I\colon\BH{H}\to\BH{K_i}$ a map for every proper arc $I$ \dref{proper-circle-arc}. The families $\pi^1$ and $\pi^2$ are equivalent for $A$ if there is one unitary $V\colon K_1\to K_2$ \dref{unitary} with $V\pi^1_I(a)=\pi^2_I(a)V$ for all proper arcs $I$ and $a\in A(I)$.'''
+notes = '''Goal G20, approved by the advisor on 2026-12-23. File Defs/EquivalentNetRepresentations. One unitary for all proper arcs. The family need not be a representation. Rules next to the definition: reflexive, symmetric, transitive. Not to be confused with local equivalence, where the unitary depends on the arc (the third condition of covariant-sector).'''
+lean = "CftAnyons.CircleNet.AreEquivalent"
+lean_status = "project"
+uses = ["circle-net", "proper-circle-arc", "unitary", "bounded-operators"]
+lean_form = '''def CircleNet.AreEquivalent (A : CircleNet H) (π₁ : ProperArc → (H →L[ℂ] H) → (K₁ →L[ℂ] K₁))
+    (π₂ : ProperArc → (H →L[ℂ] H) → (K₂ →L[ℂ] K₂)) : Prop :=
+  ∃ V : K₁ ≃ₗᵢ[ℂ] K₂, ∀ I : ProperArc, ∀ a ∈ A.algebras I, ∀ ξ, V (π₁ I a ξ) = π₂ I a (V ξ)'''
+
+[[definition]]
+id = "duality-defect"
+term = "violation of Haag duality by a representation at an arc"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net}, $\pi_J\colon\BH{H}\to\BH{K}$ a map for every proper arc $J$ \dref{proper-circle-arc} and $I$ a proper arc with the complementary arc $\NetArcCompl{I}$ \dref{complementary-circle-arc}. The family $\pi$ violates Haag duality at $I$ if some $x\in\BH{K}$ commutes with $\pi_{\NetArcCompl{I}}(a)$ for all $a\in A(\NetArcCompl{I})$ and $x\ne\pi_I(a)$ for all $a\in A(I)$.'''
+notes = '''Goal G20, approved by the advisor on 2026-12-23. File Defs/DualityDefect. A yes or no statement at one arc. No size of the defect and no statistical dimension is defined. In the literature an irreducible sector of a completely rational net violates duality exactly if its dimension is greater than one; that is not used or claimed. Rules next to the definition: the vacuum of a Haag dual net has no defect; a defect passes to an equivalent representation. Example: the periodic sector of one real fermion (periodic-duality-defect.one).'''
+lean = "CftAnyons.CircleNet.HasDualityDefect"
+lean_status = "project"
+uses = ["circle-net", "proper-circle-arc", "complementary-circle-arc", "bounded-operators"]
+lean_form = '''def CircleNet.HasDualityDefect (A : CircleNet H) (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K))
+    (I : ProperArc) : Prop :=
+  ∃ x : K →L[ℂ] K, (∀ a ∈ A.algebras I.compl, Commute x (π I.compl a)) ∧
+    ∀ a ∈ A.algebras I, x ≠ π I a'''
+
+[[definition]]
+id = "complete-sector-list"
+term = "complete list of the irreducible sectors of a net"
+statement = '''Let $A$ be a net on the circle on $H$ \dref{circle-net} and $S_i=(K_i,\pi^i,U_i,X_i,s_i)$, $i\in\iota$, data of sectors \dref{sector-data}. The family $S$ is a complete list for $A$ if every $\pi^i$ is an irreducible representation of $A$ \dref{irreducible-net-representation}, $\pi^i$ and $\pi^k$ are not equivalent for $i\ne k$ \dref{equivalent-net-representations}, and every irreducible representation of $A$ is equivalent to some $\pi^i$.'''
+notes = '''Goal G20, approved by the advisor on 2026-12-23. File Defs/CompleteSectorList. The class over which the list is complete is irreducible-net-representation, and it has to be named whenever a number of sectors is quoted. Of the data only the space and the maps are used; the rotations, the heat and the spin play no role. In Lean K runs over the universe of H, because the members do; the module sector-list-bound has the completeness for a K of every universe. Nothing on fusion, on braiding or on reducible representations. Rule next to the definition: every irreducible representation is equivalent to exactly one member.'''
+lean = "CftAnyons.CircleNet.IsCompleteSectorList"
+lean_status = "project"
+uses = ["circle-net", "sector-data", "irreducible-net-representation", "equivalent-net-representations"]
+lean_form = '''structure CircleNet.IsCompleteSectorList {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (A : CircleNet H) {ι : Type*} (S : ι → SectorData H) : Prop where
+  rep : ∀ i, A.IsIrreducibleRep (S i).π
+  inequivalent : ∀ i k, A.AreEquivalent (S i).π (S k).π → i = k
+  complete : ∀ {K : Type w} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)), A.IsIrreducibleRep π → ∃ i, A.AreEquivalent π (S i).π'''

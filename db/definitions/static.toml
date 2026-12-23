@@ -416,7 +416,7 @@ uses = ["static-site-term", "static-bond-term", "arc-operator", "ring-operator",
 [[definition]]
 id = "static-stage-hamiltonian"
 term = "static Hamiltonian on the ring of sites"
-statement = '''Let $M=nRm$, $b$ maps $\funit\to Y^{\otimes m}$ indexed by the letters of the chain (\dref{chain-letter}) with spin letters $X$ those of the ring of links (\dref{link-letter}) and types $X\times X$, $K$ an operator on the words of $n$ spins and $\tau\in\RR$. An element of $\StAlg M$ is a static Hamiltonian of $K$ at $\tau$ if for some families $P_\alpha,Q_\alpha$ of Hermitian matrices with cyclic pair energy (\dref{cyclic-pair-energy}) equal to the ring of links of $K$ at $\tau$ (\dref{link-ring}) and some $e\in\RR$ its block (\dref{stage-star-equivalence}) at every puncture is the static Hamiltonian (\dref{static-ring-hamiltonian}) of $P$, $Q$ and $e$ on blocks $Y^{\otimes m}$, regrouped to sites (\dref{site-regrouping}).'''
+statement = '''Let $n,d\ge1$, $nR\ge2$, $M=nRm$, $b$ maps $\funit\to Y^{\otimes m}$ indexed by the letters of the chain (\dref{chain-letter}) with spin letters $X$ those of the ring of links (\dref{link-letter}) and types $X\times X$, $K$ an operator on the words of $n$ spins and $\tau\in\RR$. An element of $\StAlg M$ is a static Hamiltonian of $K$ at $\tau$ if for some families $P_\alpha,Q_\alpha$ of Hermitian matrices with cyclic pair energy (\dref{cyclic-pair-energy}) equal to the ring of links of $K$ at $\tau$ (\dref{link-ring}) and some $e\in\RR$ its block (\dref{stage-algebra-equivalence}) at every puncture is the static Hamiltonian (\dref{static-ring-hamiltonian}) of $P$, $Q$ and $e$ on blocks $Y^{\otimes m}$, regrouped to sites (\dref{site-regrouping}).'''
 notes = '''A20 §2 and A21 §1. One choice of P, Q and e for all punctures. The element is unique for given P, Q, e. The energies K are supplied; on every site the terms are built from copies of the unit and identities only.'''
 lean = "CategoryTheory.Center.IsStaticHamiltonian"
 lean_status = "project"
@@ -432,7 +432,7 @@ lean_form = '''def IsStaticHamiltonian (Y Y' : C) [ExactPairing Y Y'] [IsStandar
         siteRegroup p.obj.obj p.dual Y m (n * R) e =
       siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
         staticHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) h b P Q c'''
-uses = ["cyclic-pair-energy", "link-ring", "static-ring-hamiltonian", "site-regrouping", "stage-algebra"]
+uses = ["cyclic-pair-energy", "link-ring", "static-ring-hamiltonian", "site-regrouping", "stage-algebra", "stage-algebra-equivalence", "chain-letter", "link-letter"]
 
 [[definition]]
 id = "static-code"
@@ -522,7 +522,7 @@ uses = ["finite-spin-tower", "static-schedule", "static-schedule-size", "static-
 [[definition]]
 id = "static-bands"
 term = "low bands of a static model"
-statement = '''A static vacuum model (\dref{static-vacuum-model}) has the spin energies as low bands if there are $\varepsilon_k\to0$ such that for every $k$ the operator of $h_k$ on the neutral ring has the energy $K_k$ as a band (\dref{band-approximation}) with comparison map the static code (\dref{static-code}), both errors $\varepsilon_k$ and energies at least $c_k$ off the band.'''
+statement = '''A static vacuum model (\dref{static-vacuum-model}) for a finite spin tower with energies $K_k$ and $c_k$ has the spin energies as low bands if there are $\varepsilon_k\to0$ such that for every $k$ the operator of $h_k$ on the neutral ring has the energy $K_k$ as a band (\dref{band-approximation}) with comparison map the static code (\dref{static-code}), both errors $\varepsilon_k$ and energies at least $c_k$ off the band.'''
 notes = '''A19 (3), A20 (1). Not a consequence of the fields of the model: the numbers R_k, τ_k could be badly chosen. Averages over times 1/n_k use it.'''
 lean = "CategoryTheory.Center.StaticVacuumModel.HasBands"
 lean_status = "project"
@@ -549,7 +549,7 @@ uses = ["static-vacuum-model", "stage-observables"]
 [[definition]]
 id = "static-realisation"
 term = "statically realised net"
-statement = '''A net on the circle with rotations $R(x)$ and heat $X$ is statically realised on $Y$ if there are a finite spin tower with $n_0\ge2$ and $n_k^2\le c_k$, a static schedule and a static vacuum model (\dref{static-vacuum-model}) that has the spin energies as low bands (\dref{static-bands}) and represents the net, with surjective stage projections, and a vacuum scaling limit (\dref{vacuum-scaling-limit}) of it for the net and $X$, such that the rotations by $q_k$ groups, $q_k/n_k\to u$, converge to $R(u)$ on the rings and in the representation.'''
+statement = '''A net on the circle with rotations $R(x)$ and heat $X$ is statically realised on $Y$ if there are a finite spin tower with $n_0\ge2$ and $n_k^2\le c_k$, a static schedule and a static vacuum model (\dref{static-vacuum-model}) that has the spin energies as low bands (\dref{static-bands}) and represents the net (\dref{local-representatives}), with surjective stage projections, and a vacuum scaling limit (\dref{vacuum-scaling-limit}) of it for the net and $X$, such that for some stage rotations $\rho_k$ (\dref{stage-rotation}) the powers $\rho_k^{R_km_kq_k}$, rotations by $q_k$ groups, $q_k/n_k\to u$, converge to $R(u)$ on the rings and in the representation.'''
 notes = '''The clock-free form of lattice-realisation, with the same clause on rotations and the additional clause on bands.'''
 lean = "CategoryTheory.Center.IsStaticallyRealised"
 lean_status = "project"
@@ -569,13 +569,13 @@ lean_form = '''def IsStaticallyRealised (Y Y' : C) [ExactPairing Y Y'] [IsStanda
           (stageProjection Y _ (r k) (adjoint (j k).toContinuousLinearMap (J ξ)))) atTop
           (𝓝 (J ((Rot u : H →L[ℂ] H) ξ))) ∧
         Tendsto (fun k ↦ σ k (r k) (J ξ)) atTop (𝓝 (J ((Rot u : H →L[ℂ] H) ξ)))'''
-uses = ["static-vacuum-model", "static-bands", "static-schedule", "finite-spin-tower", "vacuum-scaling-limit", "stage-rotation"]
+uses = ["static-vacuum-model", "static-bands", "static-schedule", "finite-spin-tower", "vacuum-scaling-limit", "stage-rotation", "local-representatives"]
 
 [[definition]]
 id = "ring-tower-clauses"
 term = "clauses of a tower of rings"
 statement = '''The clauses (1) to (8) of \dref{lattice-clauses} for a tower of neutral rings of $M_k$ sites with embeddings, arcs and Hamiltonians $h_k$ that need not come from a clock, for a given limit space with its isometries and representations: $n_k$ groups of $s_k$ sites, terms on $2m_k$ sites and the constant $L$ are arguments.'''
-notes = '''The body of lattice-clauses with the model replaced by its data. hasLatticeClauses_iff in the same file: a net has the lattice clauses iff the clauses hold for the tower of some clock model, by Iff.rfl.'''
+notes = '''The body of lattice-clauses with the model replaced by its data. hasLatticeClauses_iff in the same file: a net has the lattice clauses iff the clauses hold for the tower of some clock model, by Iff.rfl. The predicate alone does not tie n, m, s and L to the ring sizes or to the locality of h_k; the models do.'''
 lean = "CategoryTheory.Center.RingTowerClauses"
 lean_status = "project"
 lean_form = '''def RingTowerClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
@@ -594,8 +594,9 @@ uses = ["lattice-clauses"]
 [[definition]]
 id = "static-clauses"
 term = "static clauses of a net"
-statement = '''A net on the circle with rotations and heat has the static clauses on $Y$ if there are a finite spin tower, a static schedule and a static vacuum model (\dref{static-vacuum-model}) with the spin energies as low bands (\dref{static-bands}) and a limit space, such that the clauses of a tower of rings (\dref{ring-tower-clauses}) hold.'''
-notes = '''The conclusion of the common vacuum theorem with static Hamiltonians: no clock and no history state. The energies come from the supplied net, the couplings grow, and nothing selects an interaction from the category.'''
+statement = '''A net on the circle with rotations and heat has the static clauses on $Y$ if there are a finite spin tower with $n_0\ge2$ and $n_k^2\le c_k$, a static schedule with numbers $R_k,m_k$ and constant $L$, a static vacuum model (\dref{static-vacuum-model}) with the spin energies as low bands (\dref{static-bands}) and a limit space, such that the clauses of a tower of rings (\dref{ring-tower-clauses}) hold for its rings and Hamiltonians, with $n_k$ groups of $R_km_k$ sites, terms on $2m_k$ sites and the constant $L$.'''
+notes = '''The conclusion of the common vacuum theorem with static Hamiltonians: no clock and no history state. The energies come from the supplied net, the couplings grow, and nothing selects an interaction from the category. In every group of R_k blocks the terms at the two ends together contain all coefficients of the supplied energy K_k, which may act on all spins of the ring at once. The other terms contain only a penalty, a hopping and a constant. The definition gives no upper bound for R_k, and the terms have norms up to 2 R_k³⁶.
+Not claimed: heats at times 1/n_k, Gibbs correlations, sectors at the punctures, the summable distances of A22.1, all of A22.2.'''
 lean = "CategoryTheory.Center.HasStaticClauses"
 lean_status = "project"
 lean_form = '''def HasStaticClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
@@ -604,6 +605,6 @@ lean_form = '''def HasStaticClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y
     (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
     (j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
     (σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
-    𝓛.HasBands ∧
+    2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ 𝓛.HasBands ∧
       RingTowerClauses Y Y' A Rot X T.n W.m (fun k ↦ W.R k * W.m k) W.logBound 𝓛.loc 𝓛.h j J σ'''
 uses = ["ring-tower-clauses", "static-vacuum-model", "static-bands"]

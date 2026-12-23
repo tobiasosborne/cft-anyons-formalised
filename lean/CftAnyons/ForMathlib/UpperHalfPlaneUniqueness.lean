@@ -5,7 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
-public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Calculus.DiffContOnCl
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.CauchyIntegral
@@ -15,16 +15,20 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
-# Uniqueness of bounded holomorphic functions on the upper half-plane
+# Uniqueness of holomorphic functions on the upper half-plane and on a half disc
 
-A function that is continuous and bounded on the closed upper half-plane, holomorphic inside, and
-zero on a real interval around `0` is zero on the closed upper half-plane. The proof compares `g`
-on a half disc of radius `ε` with `g z * exp (r * (ε + i z) ^ 2)`: the exponential has modulus at
-most `1` on the half circle and is large on the imaginary axis when `r` is large.
+A function that is continuous on the closed upper half disc of radius `ε`, holomorphic inside, and
+zero on the real interval `(-ε, ε)` is zero on the imaginary axis. The proof compares `g` with
+`exp (r * (ε + i z) ^ 2) • g z`: the exponential has modulus at most `1` on the half circle and is
+large on the imaginary axis when `r` is large. A bounded function on the closed upper half-plane
+that is zero on a real interval around `0` is then zero.
 
 ## Main results
 
-* `Complex.eq_zero_of_forall_abs_lt_of_nonneg_im`: the uniqueness.
+* `Complex.eq_zero_mul_I_of_forall_abs_lt`: the uniqueness on the half disc.
+* `Complex.eq_mul_I_of_forall_ofReal_eq`: two functions on the upper half-plane with the same
+  boundary values agree on the imaginary axis.
+* `Complex.eq_zero_of_forall_abs_lt_of_nonneg_im`: the uniqueness on the half-plane.
 -/
 
 public section
@@ -33,27 +37,39 @@ open Set Filter Topology Metric
 
 namespace Complex
 
-variable {g : ℂ → ℂ} {C ε : ℝ}
+variable {C ε : ℝ}
+
+section HalfDisc
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {g : ℂ → E}
+
+private theorem closure_halfDisc_subset :
+    closure (ball (0 : ℂ) ε ∩ {z | 0 < z.im}) ⊆ closedBall 0 ε ∩ {z | 0 ≤ z.im} :=
+  closure_minimal (inter_subset_inter ball_subset_closedBall fun z (hz : 0 < z.im) ↦ hz.le)
+    (isClosed_closedBall.inter (isClosed_le continuous_const continuous_im))
+
+private theorem mul_I_mem_halfDisc {y : ℝ} (hy : 0 < y) (hyε : y < ε) :
+    (y * I : ℂ) ∈ ball (0 : ℂ) ε ∩ {z | 0 < z.im} := by
+  refine ⟨?_, by simpa using hy⟩
+  rw [mem_ball_zero_iff, norm_mul, norm_I, mul_one, norm_real, Real.norm_of_nonneg hy.le]
+  exact hyε
 
 /-- The bound from the maximum principle on the half disc of radius `ε`. -/
-private theorem norm_mul_exp_le (hc : ContinuousOn g {z | 0 ≤ z.im})
-    (hd : DifferentiableOn ℂ g {z | 0 < z.im}) (hC : ∀ z : ℂ, 0 ≤ z.im → ‖g z‖ ≤ C)
+private theorem exp_mul_norm_le (hg : DiffContOnCl ℂ g (ball 0 ε ∩ {z | 0 < z.im}))
+    (hC : ∀ z ∈ closure (ball (0 : ℂ) ε ∩ {z | 0 < z.im}), ‖g z‖ ≤ C)
     (h0 : ∀ x : ℝ, |x| < ε → g x = 0) {y : ℝ} (hy : 0 < y) (hyε : y < ε) {r : ℝ} (hr : 0 ≤ r) :
-    ‖g (y * I)‖ * Real.exp (r * (ε - y) ^ 2) ≤ C := by
-  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 le_rfl)
-  let U : Set ℂ := ball 0 ε ∩ {z | 0 < z.im}
-  let f : ℂ → ℂ := fun z ↦ g z * exp (r * (ε + z * I) ^ 2)
-  have hUo : IsOpen U := isOpen_ball.inter (isOpen_lt continuous_const continuous_im)
-  have hcl : closure U ⊆ closedBall 0 ε ∩ {z | 0 ≤ z.im} :=
-    closure_minimal (inter_subset_inter ball_subset_closedBall fun z (hz : 0 < z.im) ↦ hz.le)
-      (isClosed_closedBall.inter (isClosed_le continuous_const continuous_im))
-  have hf : DiffContOnCl ℂ f U := by
-    refine ⟨(hd.mono inter_subset_right).mul (by fun_prop), ?_⟩
-    exact (hc.mono fun z hz ↦ (hcl hz).2).mul (by fun_prop)
-  have hbd : ∀ z ∈ frontier U, ‖f z‖ ≤ C := by
+    Real.exp (r * (ε - y) ^ 2) * ‖g (y * I)‖ ≤ C := by
+  have hmem := subset_closure (mul_I_mem_halfDisc hy hyε)
+  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC _ hmem)
+  have hUo : IsOpen (ball (0 : ℂ) ε ∩ {z | 0 < z.im}) :=
+    isOpen_ball.inter (isOpen_lt continuous_const continuous_im)
+  let f : ℂ → E := fun z ↦ exp (r * (ε + z * I) ^ 2) • g z
+  have hf : DiffContOnCl ℂ f (ball 0 ε ∩ {z | 0 < z.im}) :=
+    DiffContOnCl.smul (Differentiable.diffContOnCl (by fun_prop)) hg
+  have hbd : ∀ z ∈ frontier (ball (0 : ℂ) ε ∩ {z | 0 < z.im}), ‖f z‖ ≤ C := by
     intro z hz
     rw [hUo.frontier_eq] at hz
-    obtain ⟨hzn, hzi⟩ := hcl hz.1
+    obtain ⟨hzn, hzi⟩ := closure_halfDisc_subset hz.1
     rw [mem_closedBall_zero_iff] at hzn
     have hzi' : 0 ≤ z.im := hzi
     rcases hzn.lt_or_eq with hlt | heq
@@ -78,45 +94,58 @@ private theorem norm_mul_exp_le (hc : ContinuousOn g {z | 0 ≤ z.im})
         rw [Real.exp_le_one_iff, hre]
         have := mul_nonneg hr (mul_nonneg hzi' (sub_nonneg.2 him))
         linarith
-      calc ‖f z‖ = ‖g z‖ * Real.exp ((r : ℂ) * (ε + z * I) ^ 2).re := by
-            rw [norm_mul, norm_exp]
-        _ ≤ C * 1 := mul_le_mul (hC z hzi') hle (Real.exp_nonneg _) hC0
-        _ = C := mul_one C
-  have hmem : (y * I : ℂ) ∈ U := by
-    refine ⟨?_, by simpa using hy⟩
-    rw [mem_ball_zero_iff, norm_mul, norm_I, mul_one, norm_real, Real.norm_of_nonneg hy.le]
-    exact hyε
+      calc ‖f z‖ = Real.exp ((r : ℂ) * (ε + z * I) ^ 2).re * ‖g z‖ := by
+            rw [norm_smul, norm_exp]
+        _ ≤ 1 * C := mul_le_mul hle (hC z hz.1) (norm_nonneg _) zero_le_one
+        _ = C := one_mul C
   have h := norm_le_of_forall_mem_frontier_norm_le (isBounded_ball.subset inter_subset_left) hf
-    hbd (subset_closure hmem)
+    hbd hmem
   have he : (r : ℂ) * (ε + y * I * I) ^ 2 = ((r * (ε - y) ^ 2 : ℝ) : ℂ) := by
     rw [mul_assoc, I_mul_I]
     push_cast
     ring
-  have hfy : ‖f (y * I)‖ = ‖g (y * I)‖ * Real.exp (r * (ε - y) ^ 2) := by
-    change ‖g (y * I) * exp ((r : ℂ) * (ε + y * I * I) ^ 2)‖ = _
-    rw [norm_mul, he, norm_exp, ofReal_re]
+  have hfy : ‖f (y * I)‖ = Real.exp (r * (ε - y) ^ 2) * ‖g (y * I)‖ := by
+    change ‖exp ((r : ℂ) * (ε + y * I * I) ^ 2) • g (y * I)‖ = _
+    rw [norm_smul, he, norm_exp, ofReal_re]
   exact hfy ▸ h
 
-/-- The function vanishes on the imaginary axis near zero. -/
-private theorem eq_zero_on_axis (hc : ContinuousOn g {z | 0 ≤ z.im})
-    (hd : DifferentiableOn ℂ g {z | 0 < z.im}) (hC : ∀ z : ℂ, 0 ≤ z.im → ‖g z‖ ≤ C)
-    (h0 : ∀ x : ℝ, |x| < ε → g x = 0) {y : ℝ} (hy : 0 < y) (hyε : y < ε) : g (y * I) = 0 := by
+/-- A function that is continuous on the closed upper half disc of radius `ε`, holomorphic inside,
+and zero on the real interval `(-ε, ε)` is zero on the imaginary axis. -/
+theorem eq_zero_mul_I_of_forall_abs_lt (hg : DiffContOnCl ℂ g (ball 0 ε ∩ {z | 0 < z.im}))
+    (h0 : ∀ x : ℝ, |x| < ε → g x = 0) {y : ℝ} (hy : 0 ≤ y) (hyε : y < ε) : g (y * I) = 0 := by
+  rcases hy.eq_or_lt with rfl | hy
+  · simpa using h0 0 (by simpa using hyε)
+  obtain ⟨C, hC⟩ := ((isBounded_ball.subset inter_subset_left).isCompact_closure
+    (s := ball (0 : ℂ) ε ∩ {z | 0 < z.im})).exists_bound_of_continuousOn hg.continuousOn
   by_contra hne
   have hpos : 0 < ‖g (y * I)‖ * (ε - y) ^ 2 :=
     mul_pos (norm_pos_iff.2 hne) (pow_pos (sub_pos.2 hyε) 2)
   obtain ⟨n, hn⟩ := exists_nat_gt (C / (‖g (y * I)‖ * (ε - y) ^ 2))
   rw [div_lt_iff₀ hpos] at hn
-  have h := norm_mul_exp_le hc hd hC h0 hy hyε n.cast_nonneg
-  have hexp := mul_le_mul_of_nonneg_left (Real.add_one_le_exp ((n : ℝ) * (ε - y) ^ 2))
+  have h := exp_mul_norm_le hg hC h0 hy hyε n.cast_nonneg
+  have hexp := mul_le_mul_of_nonneg_right (Real.add_one_le_exp ((n : ℝ) * (ε - y) ^ 2))
     (norm_nonneg (g (y * I)))
   nlinarith [norm_nonneg (g (y * I))]
 
+/-- Two functions that are continuous on the closed upper half-plane, holomorphic inside, and equal
+on the real line are equal on the imaginary axis. They need not be bounded. -/
+theorem eq_mul_I_of_forall_ofReal_eq {f : ℂ → E} (hf : DiffContOnCl ℂ f {z | 0 < z.im})
+    (hg : DiffContOnCl ℂ g {z | 0 < z.im}) (h : ∀ x : ℝ, f x = g x) {y : ℝ} (hy : 0 ≤ y) :
+    f (y * I) = g (y * I) :=
+  sub_eq_zero.1 <| eq_zero_mul_I_of_forall_abs_lt (g := f - g)
+    ((hf.sub hg).mono inter_subset_right) (fun x _ ↦ sub_eq_zero.2 (h x)) hy (lt_add_one y)
+
+end HalfDisc
+
+variable {g : ℂ → ℂ}
+
 /-- A function that is continuous and bounded on the closed upper half-plane, holomorphic in the
 open upper half-plane, and zero on a real interval around `0` is zero on the closed upper
-half-plane. -/
+half-plane. The proof does not use the bound. -/
 theorem eq_zero_of_forall_abs_lt_of_nonneg_im (hc : ContinuousOn g {z | 0 ≤ z.im})
-    (hd : DifferentiableOn ℂ g {z | 0 < z.im}) (hC : ∀ z : ℂ, 0 ≤ z.im → ‖g z‖ ≤ C)
+    (hd : DifferentiableOn ℂ g {z | 0 < z.im}) (_hC : ∀ z : ℂ, 0 ≤ z.im → ‖g z‖ ≤ C)
     (hε : 0 < ε) (h0 : ∀ x : ℝ, |x| < ε → g x = 0) {z : ℂ} (hz : 0 ≤ z.im) : g z = 0 := by
+  have hg : DiffContOnCl ℂ g {z | 0 < z.im} := ⟨hd, by rwa [closure_setOfPred_lt_im]⟩
   have hopen : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const continuous_im
   have hfreq : ∃ᶠ w in 𝓝[≠] (((ε / 2 : ℝ) : ℂ) * I), g w = 0 := by
     have ht : Tendsto (fun y : ℝ ↦ (y : ℂ) * I) (𝓝[≠] (ε / 2)) (𝓝[≠] (((ε / 2 : ℝ) : ℂ) * I)) := by
@@ -128,7 +157,7 @@ theorem eq_zero_of_forall_abs_lt_of_nonneg_im (hc : ContinuousOn g {z | 0 ≤ z.
     have hev : ∀ᶠ y : ℝ in 𝓝[≠] (ε / 2), g (y * I) = 0 := by
       filter_upwards [nhdsWithin_le_nhds
         (Ioo_mem_nhds (half_pos hε) (half_lt_self hε))] with y hy
-      exact eq_zero_on_axis hc hd hC h0 hy.1 hy.2
+      exact eq_zero_mul_I_of_forall_abs_lt (hg.mono inter_subset_right) h0 hy.1.le hy.2
     exact ht.frequently hev.frequently
   have hin : EqOn g 0 {z : ℂ | 0 < z.im} :=
     (hd.analyticOnNhd hopen).eqOn_zero_of_preconnected_of_frequently_eq_zero

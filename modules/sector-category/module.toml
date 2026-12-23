@@ -1,0 +1,151 @@
+id = "sector-category"
+title = "The monoidal dagger category of sectors of the line"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "e3cdd3910e39fb4cd8c527825e97583f4b9e4f7d046f2ec81048ac1d12d68ad0"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SectorCategory"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module. Goal G19, plan audits/2026-12-23-sector-category-plan.md §4.2. The content is that the structures of line-sector-morphism and line-sector-tensor satisfy the axioms: associativity, units, whiskering, pentagon, triangle and naturality, which in Lean are the instances Category, Preadditive, Linear, DaggerCategory and MonoidalCategory. The outputs record what a reader can check from outside. Nothing is said here on the braiding, on semisimplicity, on duals or on finiteness. The category may contain reducible sectors and sectors with infinite-dimensional endomorphisms. The output equivalence speaks about unitary isomorphisms only; that X ≅ Y already gives a unitary isomorphism is true and has a short proof in review-1.md, minor 2. For the Lean prover, from review-1.md: (1) the output types fix only the operator of f ⊗ₘ g, so add public rfl lemmas for the unit, X ⊗ Y, the associator, the unitors, both whiskerings, the adjoint, sums and multiples, and the statement check reads the instances themselves; (3) the proof fields of LineSector.tensor need two facts of line-intertwiners, which are to be proved privately in the file in Defs/, because Defs/ does not import Results/; homSubmodule and homEquiv of briefs/g19-category.lean become private. In db/definitions/line-sectors.toml, line-sector-vacuum is missing in the uses of line-sector-tensor, and the notes of line-sector should say that pairs give zero objects and subobjects but not direct sums (nits 5 and 6).'''
+
+[[input]]
+kind = "module"
+name = "local"
+ref = "line-intertwiners.local"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} [A.HasLineDuality]
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {T : H →L[ℂ] H} (hT : A.IsIntertwiner ρ σ T) {I K J : ProperArc}
+    (hρ : A.IsLocalisedIn ρ I) (hσ : A.IsLocalisedIn σ K) (hJ : J.IsBounded) (hI : I ≤ J)
+    (hK : K ≤ J) : T ∈ A.algebras J'''
+
+[[input]]
+kind = "module"
+name = "transport_comp"
+ref = "line-intertwiners.transport_comp"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} [A.HasLineDuality]
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} {I K : ProperArc} (hρ : A.IsLocalisedIn ρ I)
+    (hσ : A.IsLocalisedIn σ K) (hρt : A.IsTransportable ρ) (hσt : A.IsTransportable σ) :
+    A.IsTransportable (ρ ∘ σ)'''
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-line-duality"
+
+[[input]]
+kind = "definition"
+ref = "line-sector"
+
+[[input]]
+kind = "definition"
+ref = "line-sector-morphism"
+
+[[input]]
+kind = "definition"
+ref = "line-sector-tensor"
+
+[[input]]
+kind = "definition"
+ref = "line-sector-vacuum"
+
+[[input]]
+kind = "definition"
+ref = "additive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "linear-dagger"
+
+[[input]]
+kind = "definition"
+ref = "positive-dagger"
+
+[[input]]
+kind = "definition"
+ref = "dagger-monoidal"
+
+[[input]]
+kind = "definition"
+ref = "unitary-isomorphism"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "line-intertwiner"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "transportable-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "dagger-category"
+
+[[input]]
+kind = "definition"
+ref = "projection"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "tensor_hom"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} [A.HasLineDuality] {X X' Y Y' : LineSector A} (f : X ⟶ X') (g : Y ⟶ Y') :
+    Hom.val (f ⊗ₘ g) = Hom.val f * X.toFun (Hom.val g)'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} with Haag duality on the line \dref{circle-net-line-duality}. The sectors of the line \dref{line-sector} with their morphisms \dref{line-sector-morphism}, the tensor product \dref{line-sector-tensor} and the vacuum sector \dref{line-sector-vacuum} as unit are a monoidal category, in which the tensor product of $T\colon(\rho,p)\to(\rho',p')$ and $S\colon(\sigma,q)\to(\sigma',q')$ is the operator $T\rho(S)$.'''
+lean = "CftAnyons.CircleNet.LineSector.val_tensorHom"
+
+[[output]]
+name = "dagger"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : CircleNet H) :
+    ∃ _ : DaggerPreadditive (LineSector A), DaggerLinear ℂ (LineSector A) ∧
+      DaggerPositive (LineSector A)'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net}. The sectors of the line \dref{line-sector} with their morphisms \dref{line-sector-morphism} are a linear category over $\CC$ with an adjoint that is additive \dref{additive-dagger}, conjugate linear \dref{linear-dagger} and positive \dref{positive-dagger}.'''
+lean = "CftAnyons.CircleNet.LineSector.daggerPositive"
+
+[[output]]
+name = "monoidal"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : CircleNet H) [A.HasLineDuality] :
+    ∃ _ : MonoidalPreadditive (LineSector A), MonoidalLinear ℂ (LineSector A) ∧
+      DaggerMonoidal (LineSector A)'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} with Haag duality on the line \dref{circle-net-line-duality}. The tensor product \dref{line-sector-tensor} of the sectors of the line \dref{line-sector} is bilinear on morphisms, and the category is dagger monoidal \dref{dagger-monoidal}: the adjoint is compatible with the tensor product, and the associators and unitors are unitary.'''
+lean = "CftAnyons.CircleNet.LineSector.daggerMonoidal"
+
+[[output]]
+name = "equivalence"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {X Y : LineSector A} (hX : X.proj = 1) (hY : Y.proj = 1) :
+    (∃ i : X ≅ Y, i.IsUnitary) ↔ ∃ u ∈ unitary (H →L[ℂ] H), A.IsIntertwiner X.toFun Y.toFun u'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net} and $X=(\rho,\one)$, $Y=(\sigma,\one)$ sectors of the line \dref{line-sector}. There is a unitary isomorphism \dref{unitary-isomorphism} from $X$ to $Y$ in the category of line-sector-morphism \dref{line-sector-morphism} if and only if there is a unitary \dref{unitary} on $H$ that is an intertwiner from $\rho$ to $\sigma$ on the line \dref{line-intertwiner}.'''
+lean = "CftAnyons.CircleNet.LineSector.exists_isUnitary_iff"
