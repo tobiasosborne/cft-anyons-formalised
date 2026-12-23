@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Results.Fusion.InverseTwistScalar
 public import CftAnyons.Results.Fusion.SeamMove
 
 /-!
@@ -23,7 +24,7 @@ all operators on the multiplicity spaces.
 * `CategoryTheory.seamTube_apply_eq_sum`: the operator with any isometric fusion basis.
 * `CategoryTheory.Center.seamTube_seamInsert`: a tube on the block of a puncture.
 * `CategoryTheory.seamTube_comm`: tubes commute with words, turn and Hamiltonian.
-* `CategoryTheory.Center.exists_ring_sectors`: the decomposition of the ring with a seam.
+* `CategoryTheory.Center.ring_sectors`: the decomposition of the ring with a seam.
 -/
 
 @[expose] public section
@@ -82,5 +83,82 @@ theorem seamTube_comm [IsStandard d d'] [IsStandard d₂ d₂'] {c : C} (t : d�
         seamTube S S' d' d₂' t (tensorPow Y M) ∘ₗ seamHamiltonian S S' d d' Y h B =
           seamHamiltonian S S' d₂ d₂' Y h B ∘ₗ seamTube S S' d' d₂' t (tensorPow Y M) := by
   sorry
+
+omit d d' d₂ d₂' [ExactPairing d d'] [ExactPairing d₂ d₂'] in
+include hS hinj hall in
+/-- The ring with a seam line `d` and the word `X` is the orthogonal sum over the simple objects `z`
+of the unitary centre of the punctured rings `Hom(z, X)`, each with the multiplicity space
+`Hom(d, z)`. The unitary is the insertion of the punctures. Morphisms of words, the turn and the
+Hamiltonian act on the punctured rings only, the full turn is a phase on each summand, and tubes act
+on the multiplicity spaces only. `module: tube-action.sectors` -/
+theorem Center.ring_sectors {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSubcategory)
+    (Z' : Fin m → C) [∀ i, ExactPairing (Z i).obj.1 (Z' i)] [∀ i, IsStandard (Z i).obj.1 (Z' i)]
+    (hZ : ∀ i, Simple (Z i)) (hZinj : ∀ i j, Nonempty (Z i ≅ Z j) → i = j)
+    (hZall : ∀ z : (Center.isUnitary C).FullSubcategory, Simple z → ∃ i, Nonempty (z ≅ Z i)) :
+    ∃ Ψ : ∀ (d d' X : C) [ExactPairing d d'] [IsStandard d d'],
+        (PiLp 2 fun i ↦ HomSpace (Z i).obj.1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).obj.1) ≃ₗᵢ[ℂ]
+          SeamSpace S S' d d' X,
+      ∀ (d d' : C) [ExactPairing d d'] [IsStandard d d'],
+        (∀ X x, Ψ d d' X x = seamMap S S' d d' (fun i ↦ (Z i).obj) Z' X x) ∧
+        (∀ j, ∃ ω : ℂ, ‖ω‖ = 1 ∧ ω • inverseTwist (Z j).obj (Z' j) = 𝟙 (Z j).obj.1 ∧
+          ∀ (Y : C) (M : ℕ), 0 < M → ∀ x,
+            (seamTurn S S' d d' Y M ^ M) (Ψ d d' (tensorPow Y M) (PiLp.single 2 j x)) =
+              ω⁻¹ • Ψ d d' (tensorPow Y M) (PiLp.single 2 j x)) ∧
+        ∀ (j : Fin m) (ψ : HomSpace d d' (Z j).obj.1),
+          (∀ (X X₁ : C) (t : X ⟶ X₁) (k : (Z j).obj.1 ⟶ X),
+            seamPost S S' d d' t (Ψ d d' X
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ] ψ))) =
+              Ψ d d' X₁ (PiLp.single 2 j
+                ((k ≫ t : HomSpace (Z j).obj.1 (Z' j) X₁) ⊗ₜ[ℂ] ψ))) ∧
+          (∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ)
+              (k : (Z j).obj.1 ⟶ tensorPow Y M),
+            seamTurn S S' d d' Y M (Ψ d d' (tensorPow Y M)
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ))) =
+              Ψ d d' (tensorPow Y M) (PiLp.single 2 j
+                (((ringRotation (Z j).obj Y Y' M).symm k :
+                  HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ)) ∧
+            ∀ (r l : ℕ) (h : r + l = M) (B : tensorPow Y r ⟶ tensorPow Y r),
+              seamHamiltonian S S' d d' Y h B (Ψ d d' (tensorPow Y M)
+                  (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ))) =
+                Ψ d d' (tensorPow Y M) (PiLp.single 2 j
+                  ((ringHamiltonian (Z j).obj Y Y' h B k :
+                    HomSpace (Z j).obj.1 (Z' j) (tensorPow Y M)) ⊗ₜ[ℂ] ψ))) ∧
+          ∀ (d₂ d₂' c c' : C) [ExactPairing d₂ d₂'] [IsStandard d₂ d₂'] [ExactPairing c c']
+              [IsStandard c c'] (t : d₂ ⊗ c ⟶ c ⊗ d) (X : C) (k : (Z j).obj.1 ⟶ X),
+            seamTube S S' d' d₂' t X (Ψ d d' X
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ] ψ))) =
+              Ψ d₂ d₂' X (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ]
+                (tubeCharge (Z j).obj c' t ψ : HomSpace d₂ d₂' (Z j).obj.1))) := by
+  choose Ψ hΨ using fun (d d' X : C) (_ : ExactPairing d d') (_ : IsStandard d d') ↦
+    exists_seamMap_unitary S S' hS hinj hall d d' Z Z' hZ hZinj hZall X
+  refine ⟨fun d d' X i₁ i₂ ↦ Ψ d d' X i₁ i₂, ?_⟩
+  intro d d' i₁ i₂
+  refine ⟨fun X x ↦ hΨ d d' X i₁ i₂ x, ?_, ?_⟩
+  · intro j
+    obtain ⟨ω, hω, hω'⟩ := exists_smul_inverseTwist_eq (Z j).obj (Z j).property (Z' j) fun h ↦ by
+      obtain ⟨c, hc⟩ := (((exists_simple_objects C).2.2 (Z j)).1 (hZ j)).2 (ObjectProperty.homMk h)
+      exact ⟨c, congrArg (fun g : Z j ⟶ Z j ↦ g.hom.f) hc⟩
+    refine ⟨ω, hω, hω', fun Y M hM x ↦ ?_⟩
+    have hω₀ : ω ≠ 0 := by rintro rfl; simp at hω
+    have ht : inverseTwist (Z j).obj (Z' j) = ω⁻¹ • 𝟙 (Z j).obj.1 := by
+      rw [← hω', smul_smul, inv_mul_cancel₀ hω₀, one_smul]
+    simp only [hΨ, seamMap_single]
+    induction x using TensorProduct.induction_on with
+    | zero => simp
+    | add x y hx hy => rw [map_add, map_add, hx, hy, smul_add]
+    | tmul k ψ =>
+      refine (seamTurn_pow_seamInsert S S' hS hinj hall d d' (Z j).obj (Z j).property (Z' j) Y M hM
+        k ψ).trans ?_
+      rw [ht, Linear.smul_comp, Category.id_comp]
+      exact (congrArg _ (TensorProduct.smul_tmul' ω⁻¹ (k : HomSpace (Z j).obj.1 (Z' j) _) ψ)).trans
+        (map_smul _ _ _)
+  · intro j ψ
+    simp only [hΨ, seamMap_single]
+    exact ⟨fun X X₁ t k ↦ seamPost_seamInsert S S' d d' _ _ t k ψ,
+      fun Y Y' _ _ M k ↦ ⟨seamTurn_seamInsert S S' hS hinj hall d d' _ (Z j).property _ Y Y' M k ψ,
+        fun r l h B ↦
+          seamHamiltonian_seamInsert S S' hS hinj hall d d' _ (Z j).property _ Y Y' h B k ψ⟩,
+      fun d₂ d₂' c c' _ _ _ _ t X k ↦
+        seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' _ (Z j).property _ c' t k ψ⟩
 
 end CategoryTheory

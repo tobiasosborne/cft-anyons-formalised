@@ -61,6 +61,15 @@ theorem seamPost_seamInsert (z : Center C) (z' : C) [ExactPairing z.1 z'] {X X�
         ((k ≫ t : HomSpace z.1 z' X₁) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1)) := by
   sorry
 
+omit [∀ i, IsStandard (S i) (S' i)] in
+/-- The insertion of a family on the summand of one puncture.
+`module: seam-path-unitary.single` -/
+theorem seamMap_single {m : ℕ} (Z : Fin m → Center C) (Z' : Fin m → C)
+    [∀ i, ExactPairing (Z i).1 (Z' i)] (X : C) (j : Fin m)
+    (x : HomSpace (Z j).1 (Z' j) X ⊗[ℂ] HomSpace d d' (Z j).1) :
+    seamMap S S' d d' Z Z' X (PiLp.single 2 j x) = seamInsert S S' d d' (Z j) (Z' j) X x := by
+  sorry
+
 variable [IsStandard d d'] {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSubcategory)
   (Z' : Fin m → C) [∀ i, ExactPairing (Z i).obj.1 (Z' i)] [∀ i, IsStandard (Z i).obj.1 (Z' i)]
   (hZ : ∀ i, Simple (Z i)) (hZinj : ∀ i j, Nonempty (Z i ≅ Z j) → i = j)

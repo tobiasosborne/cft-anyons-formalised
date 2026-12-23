@@ -1,0 +1,110 @@
+# The ring with a seam line: row L3 (research/tube-paths.md). File Defs/SeamSpace.
+
+[[definition]]
+id = "object-dimension"
+term = "dimension of an object"
+statement = '''For a pairing of $X$ with $X'$ in a unitary fusion category, $d_X=\ip{\one_X}{\one_X}$ in the trace form (\dref{trace-form}), a real number.'''
+notes = '''The same number for every standard solution. The weights of dimension-weighted-probe are of this kind.'''
+lean = "CategoryTheory.objDim"
+lean_status = "project"
+uses = ["trace-form"]
+lean_form = '''def objDim [IsUnitaryFusionCategory C] (X X' : C) [ExactPairing X X'] : ℝ :=
+  (traceForm X' (𝟙 X) (𝟙 X)).re'''
+
+[[definition]]
+id = "seam-space"
+term = "space of the ring with a seam"
+statement = '''Let $S_1,\dots,S_n$ be objects of a unitary fusion category with pairings, and $d$, $X$ objects, $d$ with a pairing. The Hilbert sum over $i$ of the spaces $\Hom{d\otimes S_i}{S_i\otimes X}$ (\dref{hom-hilbert-space}), where $d\otimes S_i$ has the nested pairing. The word is $X$, the seam line is $d$ and $S_i$ is the label at the cut.'''
+notes = '''H_d(X) of L3 when the S_i represent the simple objects, each once. The definitions of this file do not ask that, the theorems do. The cut label sits at the left of the word and the seam line enters from the left of the source.'''
+lean = "CategoryTheory.SeamSpace"
+lean_status = "project"
+uses = ["hom-hilbert-space"]
+lean_form = '''abbrev SeamSpace (d d' X : C) [ExactPairing d d'] : Type v :=
+  PiLp 2 fun i ↦ HomSpace (d ⊗ S i) (S' i ⊗ d') (S i ⊗ X)'''
+
+[[definition]]
+id = "seam-post"
+term = "morphism of words on the ring with a seam"
+statement = '''For a morphism $t\colon X\to X_1$, the linear map from the space of the ring with the word $X$ and the seam $d$ to the space with the word $X_1$ and the seam $d$ (\dref{seam-space}) given by $(f_i)_i\mapsto((\one_{S_i}\otimes t)f_i)_i$.'''
+lean = "CategoryTheory.seamPost"
+lean_status = "project"
+uses = ["seam-space", "one"]
+lean_form = '''def seamPost {X X₁ : C} (t : X ⟶ X₁) : SeamSpace S S' d d' X →ₗ[ℂ] SeamSpace S S' d d' X₁'''
+
+[[definition]]
+id = "seam-move"
+term = "seam move"
+statement = '''For objects $Y$, $V$ the linear map from the space of the ring with the word $Y\otimes V$ and the seam $d$ (\dref{seam-space}) to the space with the word $V\otimes Y$ and the seam $d$ whose component at $j$ is
+$\sum_i\sum_\gamma\sqrt{d_id_j}\,(\adj\gamma\otimes\one_{V\otimes Y})(f_i\otimes\one_Y)(\one_d\otimes\gamma)$, where $\gamma$ runs over an orthonormal basis of $\Hom{S_j}{S_i\otimes Y}$ (\dref{hom-hilbert-space}), $d_i$ is the dimension of $S_i$ (\dref{object-dimension}) and associators are suppressed.'''
+notes = '''T_Y of L3 item 3. The basis is Mathlib's stdOrthonormalBasis; the result does not depend on it. Upstream uses isometries γ with γ*γ' = δ and the weight √(d_i/d_j). A basis that is orthonormal in the trace form is such a family divided by √d_j, so the weights agree; seam-move.formula proves this for every family of isometries.'''
+lean = "CategoryTheory.seamMove"
+lean_status = "project"
+uses = ["seam-space", "object-dimension", "hom-hilbert-space", "adjoint", "one"]
+lean_form = '''def seamMove (Y V : C) : SeamSpace S S' d d' (Y ⊗ V) →ₗ[ℂ] SeamSpace S S' d d' (V ⊗ Y)'''
+
+[[definition]]
+id = "seam-turn"
+term = "turn of the ring with a seam"
+statement = '''The linear map $T$ on the space of the ring with the word $Y^{\otimes M}$ and the seam $d$ (\dref{seam-space}): for $M=m+1$ the seam move (\dref{seam-move}) of the first cell $Y$ past $Y^{\otimes m}$, followed by the regrouping $Y^{\otimes m}\otimes Y\to Y^{\otimes M}$ (\dref{tensor-power-iso}), and the identity for $M=0$.'''
+notes = '''It moves the first cell to the end, so it corresponds to the inverse of ring-rotation.'''
+lean = "CategoryTheory.seamTurn"
+lean_status = "project"
+uses = ["seam-move", "seam-post", "tensor-power-iso"]
+lean_form = '''def seamTurn (Y : C) : (M : ℕ) →
+    SeamSpace S S' d d' (tensorPow Y M) →ₗ[ℂ] SeamSpace S S' d d' (tensorPow Y M)'''
+
+[[definition]]
+id = "seam-hamiltonian"
+term = "Hamiltonian of the ring with a seam"
+statement = '''For $k+m=M$ and $B\in\End{Y^{\otimes k}}$, the operator $\sum_{j=0}^{M-1}(\adj T)^jB_1T^j$ on the space of the ring with the word $Y^{\otimes M}$ and the seam $d$ (\dref{seam-space}). Here $T$ is the turn (\dref{seam-turn}) and $B_1$ is the action of $B\otimes\one$ on the first $k$ cells (\dref{seam-post}).'''
+notes = '''H_{d,N} of L3 item 4. Upstream writes T^{-j}; T is unitary for a complete family of simple objects (seam-move.turn_unitary), so the adjoint is the inverse. Bonds across the seam are defined by this conjugation, not by a local formula.'''
+lean = "CategoryTheory.seamHamiltonian"
+lean_status = "project"
+uses = ["seam-turn", "seam-post", "tensor-power-iso", "adjoint"]
+lean_form = '''def seamHamiltonian (Y : C) {k m M : ℕ} (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k) :
+    SeamSpace S S' d d' (tensorPow Y M) →ₗ[ℂ] SeamSpace S S' d d' (tensorPow Y M)'''
+
+[[definition]]
+id = "seam-tube"
+term = "tube operator on the ring with a seam"
+statement = '''For a morphism $t\colon d_2\otimes c\to c\otimes d$, the linear map from the space of the ring with the word $X$ and the seam $d$ to the space with the word $X$ and the seam $d_2$ (\dref{seam-space}) whose component at $j$ is
+$\sum_i\sum_\gamma\sqrt{d_id_j}\,(\adj\gamma\otimes\one_X)(\one_c\otimes f_i)(t\otimes\one_{S_i})(\one_{d_2}\otimes\gamma)$, where $\gamma$ runs over an orthonormal basis of $\Hom{S_j}{c\otimes S_i}$ (\dref{hom-hilbert-space}), $d_i$ is the dimension of $S_i$ (\dref{object-dimension}) and associators are suppressed.'''
+notes = '''τ_t of L3 item 5, there for a simple c; here c is any object. The remark on the basis in seam-move holds here too.'''
+lean = "CategoryTheory.seamTube"
+lean_status = "project"
+uses = ["seam-space", "object-dimension", "hom-hilbert-space", "adjoint", "one"]
+lean_form = '''def seamTube {d₂ : C} (d₂' : C) [ExactPairing d₂ d₂'] {c : C} (t : d₂ ⊗ c ⟶ c ⊗ d) (X : C) :
+    SeamSpace S S' d d' X →ₗ[ℂ] SeamSpace S S' d₂ d₂' X'''
+
+[[definition]]
+id = "seam-insertion"
+term = "insertion of a puncture into the ring with a seam"
+statement = '''Let $z=(a,e)$ be in the centre with a pairing of $a$. The linear map from $\Hom aX\otimes\Hom da$ (\dref{hom-hilbert-space}, \dref{tensor-product-space}) to the space of the ring with the word $X$ and the seam $d$ (\dref{seam-space}) that sends $k\otimes\psi$ to the family with the component $\frac{\sqrt{d_id_a}}{D}(\one_{S_i}\otimes k)\,e_{S_i}\,(\psi\otimes\one_{S_i})$ at $i$, where $d_i$ and $d_a$ are the dimensions of $S_i$ and $a$ (\dref{object-dimension}) and $D^2=\sum_id_i^2$.'''
+notes = '''Ψ of L3 item 1 on the block of z. Upstream has the weight √d_i/D and the inner product Tr(ψ*ψ')/d_a on Hom(d, a). Here Hom(d, a) has the trace form without the factor 1/d_a, so √d_a is in the weight; the two agree under ψ ↦ √d_a ψ.'''
+lean = "CategoryTheory.Center.seamInsert"
+lean_status = "project"
+uses = ["seam-space", "object-dimension", "hom-hilbert-space", "tensor-product-space", "one"]
+lean_form = '''def seamInsert (z : Center C) (z' : C) [ExactPairing z.1 z'] (X : C) :
+    HomSpace z.1 z' X ⊗[ℂ] HomSpace d d' z.1 →ₗ[ℂ] SeamSpace S S' d d' X'''
+
+[[definition]]
+id = "seam-map"
+term = "insertion of a family of punctures"
+statement = '''For a finite family $z_1,\dots,z_m$ in the centre with pairings of the underlying objects $a_l$, the linear map from the Hilbert sum of the spaces $\Hom{a_l}X\otimes\Hom d{a_l}$ to the space of the ring with the word $X$ and the seam $d$ (\dref{seam-space}) that is the insertion of $z_l$ (\dref{seam-insertion}) on the summand $l$.'''
+notes = '''Ψ of L3 when the family has one object from each class of simple objects of the unitary centre. It is unitary then (seam-path-unitary.unitary).'''
+lean = "CategoryTheory.Center.seamMap"
+lean_status = "project"
+uses = ["seam-insertion"]
+lean_form = '''def seamMap {m : ℕ} (Z : Fin m → Center C) (Z' : Fin m → C) [∀ i, ExactPairing (Z i).1 (Z' i)] (X : C) :
+    (PiLp 2 fun i ↦ HomSpace (Z i).1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).1) →ₗ[ℂ] SeamSpace S S' d d' X'''
+
+[[definition]]
+id = "tube-charge"
+term = "action of a tube on the multiplicity space of a puncture"
+statement = '''Let $z=(a,e)$ be in the centre, $c$ an object with a pairing and $t\colon d_2\otimes c\to c\otimes d$ a morphism. The linear map $\Hom da\to\Hom{d_2}a$ that sends $\psi$ to the partial trace on the right over $c$ of $e_c^{-1}(\one_c\otimes\psi)\,t\colon d_2\otimes c\to a\otimes c$, taken with the coevaluation $\one\to c\otimes c'$ and its adjoint.'''
+notes = '''ρ_z(t) of L3 item 5, there with e_c*, the same for a unitary half-braiding.'''
+lean = "CategoryTheory.Center.tubeCharge"
+lean_status = "project"
+uses = ["dagger-monoidal", "adjoint", "one"]
+lean_form = '''def tubeCharge (z : Center C) {d₂ c : C} (c' : C) [ExactPairing c c'] (t : d₂ ⊗ c ⟶ c ⊗ d) :
+    (d ⟶ z.1) →ₗ[ℂ] (d₂ ⟶ z.1)'''
