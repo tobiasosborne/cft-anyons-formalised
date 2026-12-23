@@ -28,6 +28,43 @@ type = ''':
 
 [[input]]
 kind = "module"
+name = "fermion_virasoro_mode"
+ref = "fermion-virasoro.mode"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) (m k : ℤ) :
+    ⁅hψ.virasoro m, ψ k⁆ = -((m : ℂ) / 2 + (k + ε / 2)) • ψ (k + m)'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_relations"
+ref = "fermion-virasoro.relations"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) :
+    IsVirasoro ℂ hψ.virasoro ((2 : ℂ)⁻¹ • (1 : Module.End ℂ V))'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_vacuum"
+ref = "fermion-virasoro.vacuum"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) {Ω : V}
+    (hΩ : ∀ k : ℤ, 0 < 2 * k + ε → ψ k Ω = 0) :
+    (∀ n : ℤ, 1 ≤ n → hψ.virasoro n Ω = 0) ∧
+      hψ.virasoro 0 Ω = (if Even ε then (16 : ℂ)⁻¹ else 0) • Ω ∧
+      (Odd ε → hψ.virasoro (-1) Ω = 0)'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_adjoint"
+ref = "fermion-virasoro.adjoint"
+type = '''{ε : ℤ}
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    {ψ : ℤ → Module.End ℂ V} (hψ : IsFermionModes ε ψ)
+    (h : ∀ k v w, inner ℂ (ψ k v) w = inner ℂ v (ψ (-k - ε) w)) (n : ℤ) (v w : V) :
+    inner ℂ (hψ.virasoro n v) w = inner ℂ v (hψ.virasoro (-n) w)'''
+
+[[input]]
+kind = "module"
 name = "fock_representation_rules_anticommutator"
 ref = "fock-representation-rules.anticommutator"
 type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
@@ -64,6 +101,18 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
     {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
     (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "definition"
+ref = "fermion-modes"
+
+[[input]]
+kind = "definition"
+ref = "fermion-virasoro-operators"
+
+[[input]]
+kind = "definition"
+ref = "finite-mode-space"
 
 [[input]]
 kind = "definition"
