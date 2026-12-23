@@ -23,7 +23,6 @@ of `k`.
 
 * `CategoryTheory.comp_dagger_eq_smul_id`: the trace form on the morphisms out of a simple object.
 * `CategoryTheory.exists_isometric_basis`: every object has an isometric basis.
-* `CategoryTheory.sum_capRight_comp_dagger`: completeness of the bent fusion bases.
 * `CategoryTheory.sum_fusion_trace`: the fusion trace.
 * `CategoryTheory.Center.partialTrace_braid`: the partial trace that is the bend map.
 -/

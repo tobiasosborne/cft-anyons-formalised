@@ -89,6 +89,37 @@ private theorem move_insert (z : Center C) (ψ : d ⟶ z.1) (k : z.1 ⟶ Y ⊗ V
       rw [whisker_exchange, ← Iso.hom_inv_id (z.2.β Y)]; monoidal
     _ = _ := by rw [h]; monoidal
 
+/-- The weights of the seam move and of the insertion combine to the weight of the fusion trace. -/
+private theorem weight_eq {a b : ℝ} (e D : ℝ) (ha : 0 ≤ a) (hb : 0 < b) :
+    √(a / b) * (√(a * e) / D) = √(b * e) / D * (a / b) := by
+  have h : a / b = √a * √a / (√b * √b) := by rw [Real.mul_self_sqrt ha, Real.mul_self_sqrt hb.le]
+  have hb' := (Real.sqrt_pos.2 hb).ne'
+  rw [Real.sqrt_div ha, Real.sqrt_mul ha, Real.sqrt_mul hb.le, h, mul_div_assoc, mul_div_assoc]
+  generalize √e / D = t
+  field_simp
+
+variable {S S'} in
+include hS hinj hall in
+/-- The seam move of an insertion, for one component, by the fusion trace. -/
+private theorem sum_move_insert (z : Center C) (Y Y' V : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    (k : z.1 ⟶ Y ⊗ V) (ψ : d ⟶ z.1) (j : Fin n) {K : Fin n → Type} [∀ i, Fintype (K i)]
+    (γ : ∀ i, K i → (S j ⟶ S i ⊗ Y))
+    (hγ : ∀ i (x : S j ⟶ S i ⊗ Y), ∑ k, (x ≫ (γ i k)†) ≫ γ i k = x) (r : Fin n → ℝ) (t : ℝ)
+    (hr : ∀ i, √(objDim (S i) (S' i) / objDim (S j) (S' j)) * r i =
+      t * (objDim (S i) (S' i) / objDim (S j) (S' j))) :
+    ∑ i, ∑ l, ((√(objDim (S i) (S' i) / objDim (S j) (S' j)) : ℝ) : ℂ) •
+        (d ◁ γ i l ⊗≫ ((r i : ℂ) • (ψ ▷ S i ≫ (z.2.β (S i)).hom ≫ S i ◁ k)) ▷ Y ⊗≫
+          (γ i l)† ▷ (V ⊗ Y)) =
+      (t : ℂ) • (ψ ▷ S j ≫ (z.2.β (S j)).hom ≫ S j ◁ bend ℂ z Y Y' V k) := by
+  have h := (sum_fusion_trace (S' := S') hS hinj hall Y' j γ hγ
+    ((z.2.β Y).inv ≫ k ▷ Y ≫ (α_ Y V Y).hom)).trans
+      (congrArg (S j ◁ ·) (Eq.trans (by monoidal) (partialTrace_braid z Y Y' V k)))
+  rw [← h, ← Category.assoc]
+  simp only [Preadditive.comp_sum, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
+  rw [move_smul_middle, move_insert, Linear.comp_smul, smul_smul, smul_smul, ← Complex.ofReal_mul,
+    ← Complex.ofReal_mul, hr]
+
 end Expand
 
 omit [∀ i, IsStandard (S i) (S' i)] in
@@ -119,7 +150,8 @@ theorem seamMove_apply_eq_sum (Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i,
       simp only [r]
       rw [← mul_inv, Real.mul_self_sqrt hj.le, inv_mul_cancel₀ hj.ne']
     exact_mod_cast this
-  let e (k : K i) : HomSpace (S j) (S' j) (S i ⊗ Y) := (r : ℂ) • γ i k
+  let g (k : K i) : HomSpace (S j) (S' j) (S i ⊗ Y) := γ i k
+  let e (k : K i) : HomSpace (S j) (S' j) (S i ⊗ Y) := (r : ℂ) • g k
   have he : Orthonormal ℂ e := by
     rw [orthonormal_iff_ite]
     intro k l
@@ -138,7 +170,7 @@ theorem seamMove_apply_eq_sum (Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i,
         rw [h, ite_eq_right hkl]
     calc
       _ = (r : ℂ) * ((r : ℂ) * traceForm (S' j) (γ i k) (γ i l)) := by
-        simp only [e]
+        change inner ℂ ((r : ℂ) • g k) ((r : ℂ) • g l) = _
         rw [inner_smul_left, inner_smul_right, Complex.conj_ofReal]
         rfl
       _ = _ := by
@@ -151,9 +183,12 @@ theorem seamMove_apply_eq_sum (Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i,
     have hx : ∑ k, (traceForm (S' j) (γ i k) x / objDim (S j) (S' j) * (r : ℂ)⁻¹) • e k = x := by
       refine Eq.trans (Finset.sum_congr rfl fun k _ ↦ ?_) (hγ' i x)
       have hr₀ : (r : ℂ) ≠ 0 := by rintro h; simp [h] at hr
+      have h₁ (t : ℂ) : (t * (r : ℂ)⁻¹) • e k = t • g k := by
+        simp only [e]
+        rw [smul_smul, inv_mul_cancel_right₀ hr₀]
+      refine (h₁ _).trans ?_
       rw [comp_dagger_eq_smul_id (S' j) (γ i k) x, Linear.smul_comp, Category.id_comp]
-      change _ • (r : ℂ) • γ i k = _
-      rw [smul_smul, inv_mul_cancel_right₀ hr₀]
+      rfl
     rw [← hx]
     exact Submodule.sum_mem _ fun k _ ↦
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, rfl⟩)
@@ -167,9 +202,10 @@ theorem seamMove_apply_eq_sum (Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i,
   simp only [OrthonormalBasis.coe_mk] at h
   have h₂ (k : K i) : Φ (e k) (e k) = ((r : ℂ) * r) •
       (d ◁ γ i k ⊗≫ (f i : d ⊗ S i ⟶ S i ⊗ Y ⊗ V) ▷ Y ⊗≫ (γ i k)† ▷ (V ⊗ Y)) := by
-    simp only [e, map_smulₛₗ, LinearMap.smul_apply, map_smul, smul_smul, Complex.conj_ofReal,
-      RingHom.id_apply]
-    rfl
+    have h₃ : Φ (e k) (e k) = ((r : ℂ) * r) • Φ (g k) (g k) := by
+      simp only [e, map_smulₛₗ, LinearMap.smul_apply, smul_smul, Complex.conj_ofReal,
+        RingHom.id_apply]
+    exact h₃
   rw [← Finset.smul_sum, ← Finset.smul_sum]
   refine (congrArg _ h).trans ?_
   simp only [h₂]
@@ -195,36 +231,15 @@ theorem Center.seamMove_seamInsert (z : Center C) (z' Y Y' V : C)
   have hj := hS j
   choose m γ hγ hγ' using fun i ↦ exists_isometric_basis (X := S j) (S' j) (S i ⊗ Y)
   refine (seamMove_apply_eq_sum S S' hS d d' Y V j γ hγ hγ' _).trans ?_
-  refine Eq.trans ?_ (seamInsert_apply S S' d d' z z' (bend ℂ z Y Y' V k) ψ j).symm
-  let m₀ : Y ⊗ z.1 ⟶ Y ⊗ V ⊗ Y := (z.2.β Y).inv ≫ k ▷ Y ≫ (α_ Y V Y).hom
-  have key (i) (l : Fin (m i)) :
-      d ◁ γ i l ⊗≫ (ψ ▷ S i ≫ (z.2.β (S i)).hom ≫ S i ◁ k) ▷ Y ⊗≫ (γ i l)† ▷ (V ⊗ Y) =
-        (ψ ▷ S j ≫ (z.2.β (S j)).hom) ≫ (γ i l ▷ z.1 ⊗≫ S i ◁ m₀ ⊗≫ (γ i l)† ▷ (V ⊗ Y)) :=
-    move_insert z ψ k (γ i l)
-  have hd := objDim_pos (S j) (S' j)
-  let D := √(∑ i, objDim (S i) (S' i) ^ 2)
-  let c : ℝ := √(objDim (S j) (S' j) * objDim z.1 z') / D
-  have hc (i) : √(objDim (S i) (S' i) / objDim (S j) (S' j)) *
-      (√(objDim (S i) (S' i) * objDim z.1 z') / D) =
-        c * (objDim (S i) (S' i) / objDim (S j) (S' j)) := by
-    have := hS i
-    have hi := objDim_pos (S i) (S' i)
-    have h₁ := (Real.sqrt_pos.2 hd).ne'
-    simp only [c]
-    rw [Real.sqrt_div hi.le, Real.sqrt_mul hi.le, Real.sqrt_mul hd.le]
-    nth_rw 5 [← Real.mul_self_sqrt hi.le]
-    nth_rw 3 [← Real.mul_self_sqrt hd.le]
-    field_simp
-  calc
-    _ = ∑ i, ∑ l, ((c : ℝ) : ℂ) • ((ψ ▷ S j ≫ (z.2.β (S j)).hom) ≫
-          ((objDim (S i) (S' i) / objDim (S j) (S' j) : ℝ) : ℂ) •
-            (γ i l ▷ z.1 ⊗≫ S i ◁ m₀ ⊗≫ (γ i l)† ▷ (V ⊗ Y))) := by
-      refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
-      rw [seamInsert_apply, move_smul_middle, key, Linear.comp_smul, smul_smul, smul_smul,
-        ← Complex.ofReal_mul, ← Complex.ofReal_mul, hc]
-    _ = _ := by
-      simp only [← Finset.smul_sum, ← Preadditive.comp_sum]
-      rw [sum_fusion_trace hS hinj hall Y' j γ hγ' m₀, partialTrace_braid, Category.assoc]
+  refine Eq.trans ?_ ((sum_move_insert hS hinj hall z Y Y' V k ψ j γ hγ' _ _ fun i ↦
+    weight_eq (objDim z.1 z') √(∑ l, objDim (S l) (S' l) ^ 2)
+      (haveI := hS i; (objDim_pos (S i) (S' i)).le) (objDim_pos (S j) (S' j))).trans
+    (seamInsert_apply S S' d d' z z' (bend ℂ z Y Y' V k) ψ j).symm)
+  exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦
+    congrArg (fun g : d ⊗ S i ⟶ S i ⊗ Y ⊗ V ↦
+      ((√(objDim (S i) (S' i) / objDim (S j) (S' j)) : ℝ) : ℂ) •
+        (d ◁ γ i l ⊗≫ g ▷ Y ⊗≫ (γ i l)† ▷ (V ⊗ Y)))
+      (seamInsert_apply S S' d d' z z' k ψ i)
 
 include hS hinj hall in
 /-- The seam move is unitary. `module: seam-move.unitary` -/
