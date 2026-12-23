@@ -1,0 +1,87 @@
+id = "one-particle-borchers"
+title = "The one-particle theorem of Borchers"
+kind = "theorem"
+strand = "nets"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.OneParticleBorchers"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. Step 6 of the plan. Longo, Lectures on Conformal Nets I (refs/longo/LN-Part1.pdf), Theorem 2.2.1, states it for a one-parameter unitary group with positive generator. The sign agrees: Δ^{it}T(a)Δ^{−it} = T(e^{−2πt}a). The hypotheses here are weaker: neither the group law nor unitarity of T is used, only the contractive extension and T(−a) = T(a)*. For a = 0 the conclusion says that D(t) commutes with T(0).'''
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "symplectic-complement"
+
+[[input]]
+kind = "definition"
+ref = "modular-unitary"
+
+[[input]]
+kind = "definition"
+ref = "upper-extension"
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "standard-subspace-modular.unitary"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) : modularUnitary K t ∈ unitary (H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "add"
+ref = "standard-subspace-modular.add"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (s t : ℝ) :
+    modularUnitary K (s + t) = modularUnitary K s * modularUnitary K t'''
+
+[[input]]
+kind = "module"
+name = "complement"
+ref = "standard-subspace-modular.complement"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) :
+    modularUnitary K.symplComp t = modularUnitary K (-t)'''
+
+[[input]]
+kind = "module"
+name = "strip"
+ref = "standard-subspace-modular.strip"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    {x : H} (hx : x ∈ K.toClosedSubmodule) :
+    x ∈ closure {y | y ∈ K.toClosedSubmodule ∧ ∃ g : ℂ → H,
+      DiffContOnCl ℂ g (im ⁻¹' Set.Ioo 0 (1 / 2)) ∧
+      (∃ C, ∀ z ∈ im ⁻¹' Set.Icc 0 (1 / 2), ‖g z‖ ≤ C) ∧
+      (∀ t : ℝ, g t = modularUnitary K (-t) y) ∧
+      ∀ t : ℝ, g (t + I / 2) ∈ K.symplComp.toClosedSubmodule}'''
+
+[[input]]
+kind = "truth"
+name = "strip_bound"
+ref = "mathlib-phragmen-lindelof-strip"
+
+[[input]]
+kind = "truth"
+name = "real_constant"
+ref = "mathlib-holomorphic-real-constant"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : ℝ → H →L[ℂ] H} (hT : HasUpperExtension T)
+    (hstar : ∀ a, T (-a) = star (T a)) {K : StandardSubspace H}
+    (hK : ∀ a : ℝ, 0 ≤ a → ∀ x ∈ K.toClosedSubmodule, T a x ∈ K.toClosedSubmodule) (t a : ℝ) :
+    modularUnitary K t * T a * modularUnitary K (-t) = T (Real.exp (-(2 * Real.pi * t)) * a)'''
+statement = '''Let $H$ be a complex Hilbert space. Let $(T(a))_{a\in\RR}$ in $\BH{H}$ have a contractive extension to the upper half-plane \dref{upper-extension} and satisfy $T(-a)=\adj{T(a)}$ for all $a\in\RR$. Let $K$ be a standard subspace of $H$ \dref{standard-subspace} with $T(a)x\in K$ for all $a\ge0$ and $x\in K$. For all $t,a\in\RR$, $\ModUn{K}{t}T(a)\ModUn{K}{-t}=T(\ee^{-2\pi t}a)$ \dref{modular-unitary}.'''
+lean = "CftAnyons.HasUpperExtension.modularUnitary_mul_mul"

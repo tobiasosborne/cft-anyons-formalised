@@ -29,13 +29,14 @@ where most of the value and most of the risk sits.
    If the inputs exist only as statements, wait.
 6. **Statement check.** You do this yourself, see below. Then merge:
    `CHECKER="Claude Opus 5.6" scripts/regmerge.sh BRANCH SHA "LEAN BY" MODULE...` brings the branch up to main
-   (`scripts/premerge.sh`) and builds it in its worktree before it asks for the landing lock. Under the lock it takes what landed
-   meanwhile, marks the modules verified with `statements_checked`, runs the full Lean gate in the worktree (`scripts/merge-lean.sh`),
-   merges only if the gate passed on exactly the merged tree, and lands. Nobody may work in the worktree while this runs. Other orchestrators
-   merge too, so yours may wait: run it in the background with a timeout of thirty minutes, send the output to
-   a log file and look for "CHECK PASSED". Land your own database and module files before you merge: a merge
-   does not apply over an unlanded edit to a file the branch also changes. Put several small modules of one
-   Lean worker on one branch, so that one gate covers them.
+   (`scripts/premerge.sh`), builds it in its worktree and puts it in the queue. **Branches that are ready are merged in one group with one
+   gate** (`scripts/train.py`): whoever gets the merge lock merges all of them in a worktree of its own, marks the modules verified with
+   `statements_checked`, runs the full gate once on the result and moves main to exactly that tree. So do not wait for others before you
+   start yours, and do not hold a finished branch back. A branch with a conflict stays out, and if the gate of a group fails every branch goes
+   alone, so an error of one branch hits only that branch. Nobody may work in the worktree of the branch while this runs. Run it in the
+   background with a timeout of thirty minutes, send the output to a log file and look for "CHECK PASSED". Land your own database and module
+   files before you merge: a branch that changes a file with an unlanded edit in the main checkout stays out. Repair forward if you can.
+   To undo a merge, the advisor reverts its "Merge BRANCH" commit (`git revert -m 1`); your branch stays as it is.
 7. Update the status, land, continue with the next layer. Once a merged worktree will not be reused by a
    continuing worker, remove it (delete `.claude/` inside it if that is the only untracked directory, then run
    `git worktree remove PATH` without `--force`, and `git branch -d BRANCH`) so old build trees do not fill the disk.
@@ -114,7 +115,7 @@ Your task names your worker slots. Never have more workers running than that. A 
 worker: `cd lean` first, then `scripts/lake.sh …`, never `--dir`.
 
 Lean calls run in three pools (`lean/scripts/lake.sh`): workers share ten slots, your own short elaborations with
-`CFTAF_ORCH=1` share three, and the merge gate has a slot of its own under the landing lock. Use `CFTAF_ORCH=1`
+`CFTAF_ORCH=1` share three, and the merge gate has a slot of its own under the merge lock. Use `CFTAF_ORCH=1`
 only for single files, never for a build. A worktree created before 2026-12-21 10:20 still has the old scripts, in
 which every `check.sh` queues for one slot: in such a worktree run
 `git checkout main -- lean/scripts/lake.sh lean/scripts/check.sh` before the gate, or merge main. A cold full build
@@ -129,8 +130,8 @@ before you land or merge anything else.
 ## Landing
 
 `scripts/land.sh "message" PATHS`, with exactly the paths you own. Other strands share the checkout, so
-never use `git add -A`, `git stash`, `git checkout` or `git reset` there. The command waits while a merge of
-another orchestrator holds the lock, so give it a timeout of ten minutes.
+never use `git add -A`, `git stash`, `git checkout` or `git reset` there. Landings that
+wait are checked together and committed one by one. A merge holds the lock only for its last minute. Allow ten minutes.
 
 Several orchestrators write database entries at the same time. Your task names your own files under
 `db/definitions/`, `db/notation/` and `db/truths/`; put new entries only there, because a landing commits a

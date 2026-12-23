@@ -1,0 +1,31 @@
+id = "commutant-from-real-vectors"
+title = "A von Neumann subalgebra with the same real vectors is the whole algebra"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "d8f5a16cd15c383f1071822662256cdbc7252c88613ccfe7c20b5ef203c95f8a"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.CommutantFromRealVectors"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. The reduction of duality of algebras to duality of standard subspaces: Longo, Lectures on Conformal Nets I (refs/longo/LN-Part1.pdf), Proposition 2.5.1 (a), with a direct argument in place of strong resolvent convergence. The hypothesis on Ω says that Ω is cyclic for the commutant of M, so separating for M. Longo compares two subalgebras of M and assumes Ω cyclic and separating for M; here one of the two is M itself, and Ω need not be cyclic for M.'''
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H} (hNM : N ≤ M)
+    {Ω : H} (hΩ : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M.commutant : Set (H →L[ℂ] H))))
+    (h : ∀ x ∈ M, IsSelfAdjoint x →
+      x Ω ∈ closure ((fun T : H →L[ℂ] H ↦ T Ω) '' {y | y ∈ N ∧ IsSelfAdjoint y})) : N = M'''
+statement = '''Let $H$ be a complex Hilbert space. Let $N\subseteq M$ be von Neumann algebras on $H$ \dref{von-neumann-algebra} and let $\Omega\in H$ be such that $\cmt{M}\Omega$ \dref{commutant} is dense in $H$. If for every self-adjoint $x\in M$ the vector $x\Omega$ is in the closure of $\{y\Omega : y\in N,\ y=\adj{y}\}$, then $N=M$.'''
+lean = "CftAnyons.VonNeumannAlgebra.eq_of_forall_apply_mem_closure"
