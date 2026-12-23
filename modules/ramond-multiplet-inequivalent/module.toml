@@ -1,0 +1,186 @@
+id = "ramond-multiplet-inequivalent"
+title = "The sectors of the periodic modes are inequivalent to the vacuum, to the odd part and to each other"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = ["briefs/g17-multiplet-sectors.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondMultipletInequivalent"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
+circle_sign: take three arcs that cover the circle and unit vectors x₁, x₂, x₃ with two of them in each arc. The product of the pairs (x₁,x₂), (x₂,x₃), (x₃,x₁) is 1 for the antiperiodic fields and −1 for the periodic ones. This does not use the weights, which for eight fermions are all 1/2.
+parts: for an even number of fermions the frame is onto, so an operator that intertwines the two parts is an odd operator in the commutant of all pairs of fields, which is spanned by 1 and the parity.
+The operators q(x,x′) are the generators of the even algebra in the application; the proof does not use what they are.'''
+
+[[input]]
+kind = "definition"
+ref = "ramond-frame"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_cut"
+ref = "ramond-one-particle.cut"
+type = '''(a : ℝ) :
+    ∃ B : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ x y, IsRamondCut a x y ↔ B x = y) ∧ ∀ y : lp (fun _ : ℕ ↦ ℂ) 2, y ∈ Set.range B ↔ (y 0).im = 0'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_sign"
+ref = "ramond-one-particle.sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
+      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_function"
+ref = "ramond-one-particle.function"
+type = ''':
+    (∀ k : TurnL2, (∀ᵐ t, starRingEnd ℂ (k t) = k t) → ∃ y, IsRamondVector k y) ∧
+    (∀ y : lp (fun _ : ℕ ↦ ℂ) 2, (y 0).im = 0 → ∃ k, IsRamondVector k y) ∧
+    (∀ (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → (y 0).im = 0) ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
+        (inner ℂ y y').re = (inner ℂ k k').re'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "ramond_multiplet_irreducible_commutant"
+ref = "ramond-multiplet-irreducible.commutant"
+type = '''{ι : Type} [Fintype ι]
+    {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] [Nonempty ι]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {T : F →L[ℂ] F} (hTP : Commute P T)
+    (hT : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → Commute T (c (B y) * c (B y'))) :
+    ∃ z w : ℂ, T = z • 1 + w • P'''
+
+[[input]]
+kind = "module"
+name = "ramond_frame_rules_parity"
+ref = "ramond-frame-rules.parity"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    Even (Fintype.card ι) ↔ ∀ v, ∃ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) ∧ B y = v'''
+
+[[input]]
+kind = "module"
+name = "odd_part_rules_commutant"
+ref = "odd-part-rules.commutant"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
+    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {S : F →L[ℂ] F}
+    (hS : ∀ f g, Commute S (c f * c g)) : ∃ z w : ℂ, S = z • 1 + w • P'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[output]]
+name = "circle_sign"
+lean = "CftAnyons.IsRamondFrame.eq_zero_of_intertwines_antiperiodic"
+type = '''{ι : Type} [Fintype ι] [Nonempty ι]
+    {F H h₂ F₂ K K' : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h₂} (hB : IsRamondFrame B)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} {j' : K' →ₗᵢ[ℂ] F} {q : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) → (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) → (H →L[ℂ] H)}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')}
+    (hπ : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) → ∀ ξ,
+          j₂ (π I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₂ ξ)))
+    (hπ' : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ ξ,
+      j' (π' I (q x x') ξ) = c x (c x' (j' ξ)))
+    {T : K →L[ℂ] K'} (hT : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I,
+      T ∘L π I (q x x') = π' I (q x x') ∘L T) : T = 0'''
+statement = '''Let $\iota$ be a finite nonempty set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in a complex Hilbert space $h_2$ \dref{ramond-frame}. Let $(c_2,\Omega_2)$ be a Fock representation of $h_2$ on $F_2$ \dref{fock-representation}. Let $(c,\Omega)$ be a Fock representation of $\ell^2(\NN)^{\iota}$ on $F$, and let $j_2\colon K\to F_2$ and $j'\colon K'\to F$ be linear isometries of complex Hilbert spaces. Let $q(x,x')\in\BH{H}$ for all $x,x'\in\ell^2(\NN)^{\iota}$, on some complex Hilbert space $H$. Let $\pi_I\colon\BH{H}\to\BH{K}$ and $\pi'_I\colon\BH{H}\to\BH{K'}$ be maps with $j_2\pi_I(q(x,x'))=c_2(By)c_2(By')j_2$ for every proper arc $I$ \dref{proper-circle-arc}, every $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}, all $x,x'\in\MultSp{\iota}{I}$ \dref{majorana-multiplet-space} and the periodic vectors $y_i,y_i'$ of $x_i,x_i'$ cut at $a$ \dref{ramond-cut}, and $j'\pi'_I(q(x,x'))=c(x)c(x')j'$ for all $x,x'\in\MultSp{\iota}{I}$. If $T\colon K\to K'$ is a bounded operator with $T\pi_I(q(x,x'))=\pi'_I(q(x,x'))T$ for every proper arc $I$ and all $x,x'\in\MultSp{\iota}{I}$, then $T=0$.'''
+
+[[output]]
+name = "parts"
+lean = "CftAnyons.IsRamondFrame.eq_zero_of_intertwines_parts"
+type = '''{ι : Type} [Fintype ι] [Nonempty ι] (hι : Even (Fintype.card ι))
+    {H h₂ F₂ K K' : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [CompleteSpace h₂]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h₂} (hB : IsRamondFrame B)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) {j₃ : K' →ₗᵢ[ℂ] F₂}
+    (hj₃ : LinearMap.range j₃.toLinearMap = (LinearMap.range j₂.toLinearMap)ᗮ)
+    {q : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) → (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) → (H →L[ℂ] H)}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')}
+    (hπ : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I, ∀ y y' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+        (∀ i, IsRamondCut a (x i) (y i)) → (∀ i, IsRamondCut a (x' i) (y' i)) →
+          (∀ ξ, j₂ (π I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₂ ξ))) ∧
+          ∀ ξ, j₃ (π' I (q x x') ξ) = c₂ (B y) (c₂ (B y') (j₃ ξ)))
+    {T : K →L[ℂ] K'} (hT : ∀ I : ProperArc, ∀ x ∈ majoranaMultipletSpace ι I, ∀ x' ∈ majoranaMultipletSpace ι I,
+      T ∘L π I (q x x') = π' I (q x x') ∘L T) : T = 0'''
+statement = '''Let $\iota$ be a finite nonempty set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in a complex Hilbert space $h_2$ \dref{ramond-frame}. Let the number of elements of $\iota$ be even. Let $(c_2,\Omega_2)$ be a Fock representation of $h_2$ on $F_2$ \dref{fock-representation}. Let $j_2\colon K\to F_2$ be an even part \dref{fock-even-part} and $j_3\colon K'\to F_2$ a linear isometry onto the orthogonal complement of $j_2(K)$. Let $q(x,x')\in\BH{H}$ for all $x,x'\in\ell^2(\NN)^{\iota}$, on some complex Hilbert space $H$. Let $\pi_I\colon\BH{H}\to\BH{K}$ and $\pi'_I\colon\BH{H}\to\BH{K'}$ be maps with $j_2\pi_I(q(x,x'))=c_2(By)c_2(By')j_2$ and $j_3\pi'_I(q(x,x'))=c_2(By)c_2(By')j_3$ for every proper arc $I$ \dref{proper-circle-arc}, every $a\in\RR$ with $\TurnPt{a}\notin I$ \dref{circle-turn-point}, all $x,x'\in\MultSp{\iota}{I}$ \dref{majorana-multiplet-space} and the periodic vectors $y_i,y_i'$ of $x_i,x_i'$ cut at $a$ \dref{ramond-cut}. If $T\colon K\to K'$ is a bounded operator with $T\pi_I(q(x,x'))=\pi'_I(q(x,x'))T$ for every proper arc $I$ and all $x,x'\in\MultSp{\iota}{I}$, then $T=0$.'''

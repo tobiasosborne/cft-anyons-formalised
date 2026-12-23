@@ -1,0 +1,176 @@
+id = "ramond-multiplet-representation"
+title = "The covering group acts on several periodic fermions with lowest weight n/16"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = ["briefs/g17-multiplet-sectors.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondMultipletRepresentation"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Goal G17, stage 2, briefs/g17-multiplet-sectors.md, section 2. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
+V on n copies is the tensor power of ramond-mobius-representation.whole, by graded-tensor-fock. The n copies of ℓ²(ℕ), with the n vectors i δ₀, are h₂ and ⌊n/2⌋ further modes up to finite rank (shale-stinespring). V commutes with the fields of the further modes, so it is V₂ ⊗ 1.
+The weight is attained at the vacuum vector of every frame, because B is complex linear away from the mean values.'''
+
+[[input]]
+kind = "definition"
+ref = "ramond-frame"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "ramond-action"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "module"
+name = "ramond_mobius_representation_whole"
+ref = "ramond-mobius-representation.whole"
+type = '''{F₂ : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂) :
+    ∃ (V : mobiusCover →* unitary (F₂ →L[ℂ] F₂)) (b : HilbertBasis (Finset ℕ) ℂ F₂),
+      (∀ ξ : F₂, Continuous fun g ↦ (V g : F₂ →L[ℂ] F₂) ξ) ∧
+      (∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y, (V g : F₂ →L[ℂ] F₂) * c₂ y = c₂ (r y) * (V g : F₂ →L[ℂ] F₂)) ∧
+      (∀ P : F₂ →L[ℂ] F₂, P Ω₂ = Ω₂ → (∀ y, P * c₂ y = -(c₂ y * P)) →
+        ∀ g, Commute P (V g : F₂ →L[ℂ] F₂)) ∧
+      ∀ (x : ℝ) (S : Finset ℕ), (V (rot x) : F₂ →L[ℂ] F₂) (b S) =
+        Complex.exp (2 * Real.pi * ((∑ n ∈ S, n : ℕ) + 1 / 16) * x * Complex.I) • b S'''
+
+[[input]]
+kind = "module"
+name = "ramond_mobius_representation_action"
+ref = "ramond-mobius-representation.action"
+type = ''':
+    ∃ r : mobiusCover →* (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+      (∀ (g : mobiusCover) (s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g s ↔ ∀ y, s y = r g y) ∧
+      (∀ y, Continuous fun g ↦ r g y) ∧
+      ∀ (x : ℝ) (n : ℕ), r (rot x) (lp.single 2 n 1) =
+        Complex.exp (2 * Real.pi * n * x * Complex.I) • lp.single 2 n 1'''
+
+[[input]]
+kind = "module"
+name = "graded_tensor_fock_tensor"
+ref = "graded-tensor-fock.tensor"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {P : F →L[ℂ] F} (hPs : IsSelfAdjoint P) (hP₂ : P * P = 1) (hP : P Ω = Ω)
+    (hPc : ∀ f, P * c f = -(c f * P)) :
+    ∃ c' : WithLp 2 (h × h₂) →ₗ[ℝ] (F ⊗̂ F₂ →L[ℂ] F ⊗̂ F₂),
+      IsFockRep c' (HilbertTensor.tmul Ω Ω₂) ∧
+      ∀ f g, c' (WithLp.toLp 2 (f, g)) = HilbertTensor.map (c f) 1 + HilbertTensor.map P (c₂ g)'''
+
+[[input]]
+kind = "module"
+name = "shale_stinespring_exists"
+ref = "shale-stinespring.exists"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (R : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
+    ∃ U : F ≃ₗᵢ[ℂ] F₂, ∀ f x, U (c f x) = c₂ (R f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "shale_stinespring_unique"
+ref = "shale-stinespring.unique"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {h₂ F₂ : Type*}
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {R : h → h₂} {U V : F ≃ₗᵢ[ℂ] F₂}
+    (hU : ∀ f x, U (c f x) = c₂ (R f) (U x)) (hV : ∀ f x, V (c f x) = c₂ (R f) (V x)) :
+    ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ x, V x = z • U x'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_irreducible"
+ref = "fock-representation-rules.irreducible"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {T : F →L[ℂ] F}
+    (hT : ∀ f, Commute T (c f)) : ∃ z : ℂ, T = z • 1'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_basis"
+ref = "fock-representation-rules.basis"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {ι : Type*} (e : HilbertBasis ι ℂ h) :
+    ∃ b : HilbertBasis (Finset ι) ℂ F, b ∅ = Ω ∧
+      (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j → ∀ S : Finset ι,
+          (Even S.card → b S ∈ Set.range j) ∧
+          (¬ Even S.card → b S ∈ (LinearMap.range j.toLinearMap)ᗮ)) ∧
+      ∀ (u : h →ₗ[ℂ] h) (z : ι → ℂ) (U : F →L[ℂ] F), (∀ i, u (e i) = z i • e i) → U Ω = Ω →
+        (∀ f, U * c f = c (u f) * U) → ∀ S, U (b S) = (∏ i ∈ S, z i) • b S'''
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_basis"
+ref = "majorana-multiplet.basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[output]]
+name = "exists"
+lean = "CftAnyons.IsRamondFrame.exists_representation"
+type = '''{ι : Type} [Fintype ι]
+    [Nonempty ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ V : mobiusCover →* unitary (F →L[ℂ] F),
+      (∀ ξ : F, Continuous fun g ↦ (V g : F →L[ℂ] F) ξ) ∧
+      (∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2), IsRamondAction g r →
+        ∀ y y' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (∀ i, y' i = r (y i)) →
+          (V g : F →L[ℂ] F) * c (B y) = c (B y') * (V g : F →L[ℂ] F)) ∧
+      (∀ P : F →L[ℂ] F, P Ω = Ω → (∀ f, P * c f = -(c f * P)) → ∀ g, Commute P (V g : F →L[ℂ] F)) ∧
+      HasTraceClassHeat V ∧ HasConformalWeight V (Fintype.card ι / 16) ∧
+      ∀ x : ℝ, (V (rot x) : F →L[ℂ] F) Ω =
+        Complex.exp (2 * Real.pi * (Fintype.card ι / 16) * x * Complex.I) • Ω'''
+statement = '''Let $\iota$ be a finite nonempty set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in a complex Hilbert space $h_2$ \dref{ramond-frame}. Let $(c_2,\Omega_2)$ be a Fock representation of $h_2$ on $F_2$ \dref{fock-representation}. There is a homomorphism $V$ from the covering group \dref{mobius-cover} to the unitaries of $F_2$ such that
+(a) $\gamma\mapsto V(\gamma)\xi$ is continuous for every $\xi\in F_2$;
+(b) if $r$ is the action of $\gamma$ on the periodic vectors of one fermion \dref{ramond-action}, then $V(\gamma)c_2(By)=c_2(B(ry_i)_i)V(\gamma)$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$;
+(c) $V(\gamma)$ commutes with every $P\in\BH{F_2}$ with $P\Omega_2=\Omega_2$ and $Pc_2(u)=-c_2(u)P$ for all $u\in h_2$;
+(d) $V$ has trace-class heat \dref{cover-trace-class-heat} and the conformal weight $\card{\iota}/16$ \dref{conformal-weight}, and $V(\rho)\Omega_2=\ee^{2\pi\ii x\card{\iota}/16}\Omega_2$ for the rotation $\rho$ by $x$ turns \dref{mobius-cover-rotation}.'''
