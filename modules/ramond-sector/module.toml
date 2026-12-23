@@ -2,19 +2,23 @@ id = "ramond-sector"
 title = "A sector of spin one sixteenth of the even part of one real free fermion"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "verified"
+accepted_sha256 = "3549dbf8ee471fb659b62da9ba01511b416b57b9ea63305d819c2d5b06ba1d97"
 rows = []
 source_files = ["briefs/g12-ramond.md"]
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RamondSector"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (xhigh)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 71354584"
 notes = '''Goal G12, part 2, briefs/g12-ramond.md, §7 and §8. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. The statement of sector was approved by the advisor on 2026-12-23. The output covariance is its lemma on one-particle vectors, stated for use.
 The model: antiperiodic functions F of the vacuum side are cut at a point outside the arc and continued with period one. On a proper arc the two one-particle structures are equivalent, so the products of two fields of periodic functions give a representation of the even algebra of every proper arc, and these fit together. On the whole circle the two structures differ, and the energy of the vacuum of the periodic side is 1/16.
-The number 1/16 is computed, not supplied: it is the norm of L₋₁Ω₂ in ramond-vacuum-orbit, and the cover of the Möbius group fixes the constant in L₀.
+The number 1/16 is computed, not supplied: it is half of the squared norm 1/8 of L₋₁Ω₂ in ramond-vacuum-orbit, and the cover of the Möbius group fixes the constant in L₀.
 The net A is any one with the algebras and the representation of majorana-even-net.net, as in majorana-odd-weight. So this sector and that of the odd part, of spin 1/2, belong to one net.
 Words: a sector of spin 1/16 of the even part of one real free fermion. That vacuum, odd part and this sector are all sectors is literature and not used. No fusion rule, no dimension √2, no Ising category and no centre is claimed.
-In covariance the operator s is complex linear and moves the localisation, so it is the one-particle map in the hypothesis on U. The weighted composition of the library, exists_diffeoLift_representation in Results/Nets/SpinorDiffeos/HalfDensity.lean, needs one more public clause: the function of R φ x is spinPullback φ⁻¹ of that of x (allowed by the advisor on 2026-12-23).'''
+In covariance the operator s is complex linear, in fact unitary, and moves the localisation, so it is the one-particle map in the hypothesis on U. It is the weighted composition with the inverse lift. The weight √f′·exp(πi(f(t) − t)) is exactly 1/(ᾱ + β̄z) at z = exp(2πit), with the Cayley coefficients α, β; this function is holomorphic for |z| ≤ 1, and that makes s complex linear.
+The signs: (g, f) and (−g, f + 1) give opposite s and opposite cuts at f(a), and the same action on the periodic vectors.
+Numerical check of the prover (2026-12-23) for a boost, a rotation by 0.3 turns and an element with an extra turn: s complex linear, the weight and the relation of the cuts hold below 1e-8, controls with a wrong sign are off by more than 2.'''
 
 [[input]]
 kind = "module"
@@ -108,29 +112,6 @@ type = '''{F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂
 
 [[input]]
 kind = "module"
-name = "spinor_diffeos_exists"
-ref = "spinor-diffeos.exists"
-type = ''':
-    ∃ R : circleDiffeoGroup → (lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
-    (∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
-      R g x ∈ majoranaSpace (g.val '' S) ↔ x ∈ majoranaSpace S) ∧
-    (∀ g h : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R h x) = σ • R (g * h) x) ∧
-    (∀ (g : circleDiffeoGroup) (I : ProperArc), closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
-      ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I.compl : Set (OnePoint ℝ)), R g x = σ • x) ∧
-    (∀ (g : circleDiffeoGroup) (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)),
-      Summable fun i ↦ ‖R g (e i) + Complex.I • R g (Complex.I • e i)‖ ^ 2) ∧
-    (∀ (n : ℕ) (S : Set (Fin n → ℝ)) (F : (Fin n → ℝ) → ℝ → ℝ) (h : S → circleDiffeoGroup),
-      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ F p.1 p.2) (s, t)) →
-      (∀ (s : S) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) →
-      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (h s) x) ∧
-      ∀ (ι : Type) (e : HilbertBasis ι ℂ (lp (fun _ : ℕ ↦ ℂ) 2)) (s₀ : S),
-        Tendsto (fun s : S ↦ ∑' i, ‖(R (h s₀)).symm (R (h s) (e i)) +
-          Complex.I • (R (h s₀)).symm (R (h s) (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0)) ∧
-    ∀ (g : circleDiffeoGroup) (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ),
-      (∀ p, g.val p = m • p) → ∀ x, R g (Complex.I • x) = Complex.I • R g x'''
-
-[[input]]
-kind = "module"
 name = "majorana_one_particle_function"
 ref = "majorana-one-particle.function"
 type = ''': ∃ ι : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] TurnL2, (∀ f x, IsMajoranaVector f x ↔ ι x = f) ∧
@@ -185,20 +166,34 @@ type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [Comple
 
 [[input]]
 kind = "module"
-name = "fock_representation_rules_even_part"
-ref = "fock-representation-rules.even_part"
-type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
-    {Ω : F} (hc : IsFockRep c Ω) :
-    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
-      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
-
-[[input]]
-kind = "module"
 name = "majorana_heat_sum"
 ref = "majorana-heat.sum"
 type = '''{t : ℝ} (ht : 0 < t) :
     Summable fun S : Finset ℕ ↦ Real.exp (-(t * ∑ n ∈ S, ((n : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-family"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "cayley-alpha"
+
+[[input]]
+kind = "definition"
+ref = "cayley-beta"
 
 [[input]]
 kind = "definition"
@@ -279,6 +274,18 @@ ref = "ramond-cut"
 [[input]]
 kind = "definition"
 ref = "ramond-action"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-fourier-l2-basis"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-ioc"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-change-of-variables-real-line"
 
 [[output]]
 name = "covariance"

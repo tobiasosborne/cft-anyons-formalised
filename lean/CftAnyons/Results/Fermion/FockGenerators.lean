@@ -17,7 +17,7 @@ import CftAnyons.Results.Fermion.FermionVirasoro
 import CftAnyons.Results.Fermion.FockModes
 
 /-!
-# The generators of second quantised one-particle operators
+# Derivatives of second quantised operators on the vectors of finite energy
 
 If a family of one-particle operators has at the vectors of a Hilbert basis the derivative of the
 operators `L 0`, `L 1`, `L (-1)`, then its second quantisation has the derivative of these operators
