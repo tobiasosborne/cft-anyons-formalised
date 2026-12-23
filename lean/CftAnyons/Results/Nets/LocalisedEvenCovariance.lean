@@ -40,9 +40,12 @@ the Fock space.
 * If `g` is the Möbius map of a matrix `s`, then `R g` is `u s` up to a sign, by hypothesis. So
   `Y g` is the Möbius representation of the net up to a phase.
 
-## Main result
+## Main results
 
-* `CftAnyons.IsFermionicLocalisation.isDiffeomorphismCovariant`
+* `CftAnyons.IsFermionicLocalisation.exists_diffeomorphism_implementers`: the unitaries `Y g`, with
+  the properties of a diffeomorphism covariant net and their relation to `R g`.
+* `CftAnyons.IsFermionicLocalisation.isDiffeomorphismCovariant`: the net is diffeomorphism
+  covariant.
 
 `module: localised-even-covariance`
 -/
@@ -199,13 +202,107 @@ private theorem image_conj_evenAlgebra {R : h → h} {W : F ≃ₗᵢ[ℂ] F}
 
 end
 
-/-- **Diffeomorphism covariance of the even net of a fermionic standard localisation.** The circle
-diffeomorphisms act on the one-particle space by the real-linear isometries `R g`, up to signs. The
-hypotheses on `R` say that `R g` moves the space of `S` to that of `g S`, is a sign on the vectors
-localised where `g` does nothing, has a Hilbert–Schmidt antilinear part, is continuous along smooth
-families, and is `u s` up to a sign if `g` is the Möbius map of `s`. The hypothesis `hU` says that
-the Möbius representation of the net is the second quantisation of `u` on the even part.
-`module: localised-even-covariance.covariant` -/
+/-- **The implementers of the diffeomorphisms.** The circle diffeomorphisms act on the one-particle
+space by the real-linear isometries `R g`, up to signs. The hypotheses on `R` say that `R g` moves
+the space of `S` to that of `g S`, is a sign on the vectors localised where `g` does nothing, has a
+Hilbert–Schmidt antilinear part, is continuous along smooth families, and is `u s` up to a sign if
+`g` is the Möbius map of `s`. The hypothesis `hU` says that the Möbius representation of the net is
+the second quantisation of `u` on the even part. Then there are unitaries `U g` with the properties
+of a diffeomorphism covariant net, and each `U g` is the restriction to the even part of a unitary
+of the Fock space that implements `R g`. `module: localised-even-covariance.implementers` -/
+theorem IsFermionicLocalisation.exists_diffeomorphism_implementers {h : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (R : circleDiffeoGroup → (h ≃ₗᵢ[ℝ] h))
+    (hRV : ∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : h),
+      R g x ∈ V (g.val '' S) ↔ x ∈ V S)
+    (hRmul : ∀ g g' : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R g' x) = σ • R (g * g') x)
+    (hRloc : ∀ (g : circleDiffeoGroup) (I : ProperArc),
+      closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+        ∃ σ : ℤˣ, ∀ x ∈ V I.compl, R g x = σ • x)
+    (hRsum : ∀ g : circleDiffeoGroup,
+      Summable fun k ↦ ‖R g (e k) + Complex.I • R g (Complex.I • e k)‖ ^ 2)
+    (hRfam : ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : (Fin n → ℝ) → ℝ → ℝ)
+      (d : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ Φ p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (d s).val (circleTurnPoint t) = circleTurnPoint (Φ s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (d s) x) ∧
+      ∀ s₀ : S, Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
+          Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    (hRu : ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
+        ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : h →L[ℂ] h) x)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    (hU : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+        W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+          ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
+            W (j x)) :
+    ∃ U : circleDiffeoGroup → unitary (H →L[ℂ] H),
+      (LocalImplementers A.toCircleNet circleDiffeoGroup U ∧ IsProjectivelyContinuous U ∧
+        (∀ (g : circleDiffeoGroup) (I : ProperArc), (∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) →
+          (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant) ∧
+        ∀ m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ, ∃ g : circleDiffeoGroup,
+          (∀ p, g.val p = m • p) ∧
+            ∃ z : ℂ, ‖z‖ = 1 ∧ (U g : H →L[ℂ] H) = z • (A.U m : H →L[ℂ] H)) ∧
+      ∀ g, ∃ W : F ≃ₗᵢ[ℂ] F, (∀ f x, W (c f x) = c (R g f) (W x)) ∧
+        ∀ x, j ((U g : H →L[ℂ] H) x) = W (j x) := by
+  choose W hW using fun g ↦ hc.exists_implementer hc (R g) e (hRsum g)
+  have hY (g : circleDiffeoGroup) : ∃ Y : H ≃ₗᵢ[ℂ] H, ∀ x, j (Y x) = W g (j x) := by
+    obtain ⟨Φ, d, hΦ, hd, ⟨s₀, hs₀⟩, s₁, rfl⟩ := exists_smooth_path g
+    have : PreconnectedSpace (Icc (0 : Fin 1 → ℝ) 1) :=
+      Subtype.preconnectedSpace (convex_Icc _ _).isPreconnected
+    exact hc.even_of_preconnected hc hj hj (fun s ↦ R (d s)) e (hRfam 1 _ Φ d hΦ hd).2 (s₁ := s₀)
+      (by rw [hs₀, tsum_antilinear_one_eq_zero e hRmul]; norm_num) s₁ _ (hW _)
+  choose Y hY using hY
+  have himp : LocalImplementers A.toCircleNet circleDiffeoGroup
+      fun g ↦ Unitary.linearIsometryEquiv.symm (Y g) := by
+    refine ⟨fun g I ↦ ?_, fun g I hI ↦ ?_, fun g g' ↦ ?_⟩
+    · -- (D1) covariance
+      change _ '' (A.algebras I : Set (H →L[ℂ] H)) = (A.algebras (I.map g.val) : Set (H →L[ℂ] H))
+      rw [hA, hA]
+      exact (image_conj_evenAlgebra (hW g) (hY g) _).trans (congrArg
+        (fun S ↦ (evenAlgebra c j S : Set (H →L[ℂ] H))) (image_eq_of_mem_iff (R g) (hRV g I)))
+    · -- (D2) locality, by Haag duality for the complementary arc
+      obtain ⟨σ, hσ⟩ := hRloc g I hI
+      have hmem := mem_commutant_of_sign hc hj (hW g) (hY g) hσ
+      have hdual := hV.isHaagDual hc hj (A := A.toCircleNet) hA I.compl
+      rw [ProperArc.compl_compl] at hdual
+      rw [← hA] at hmem
+      exact hdual ▸ hmem
+    · -- (D3) products
+      obtain ⟨σ, hσ⟩ := hRmul g g'
+      obtain ⟨z, hz, h⟩ := exists_phase_of_sign hc hj (R₁ := fun x ↦ R g (R g' x))
+        (W₁ := (W g').trans (W g)) (fun f x ↦ (congrArg (W g) (hW g' f x)).trans (hW g _ _))
+        (hW (g * g')) hσ (U₁ := (Y g').trans (Y g)) (fun x ↦ by simp [hY]) (hY (g * g'))
+      exact ⟨z, hz, ContinuousLinearMap.ext h⟩
+  refine ⟨_, ⟨himp, fun n S Φ d hΦ hd ξ η ↦ ?_, fun g I ↦ himp.mem_commutant A g I,
+    fun m ↦ ?_⟩, fun g ↦ ⟨W g, hW g, hY g⟩⟩
+  · obtain ⟨⟨σ, hσ⟩, hs⟩ := hRfam n S Φ d hΦ hd
+    exact continuous_norm_inner_of_sign hc hj (fun s ↦ hW (d s)) (fun s ↦ hY (d s)) hσ e hs ξ η
+  · -- Möbius maps: `W g` and the second quantisation of `u s` implement `R g = ± u s`
+    obtain ⟨s, rfl⟩ := QuotientGroup.mk_surjective m
+    obtain ⟨g, hg⟩ := exists_circleDiffeo_eq_mobius
+      (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
+    obtain ⟨σ, hσ⟩ := hRu g s hg
+    obtain ⟨Γ, hΓ, -⟩ := IsFockRep.exists_unitary.{_, _, 0} hc
+    obtain ⟨z, hz, h⟩ := exists_phase_of_sign hc hj (hW g)
+      (W₂ := Unitary.linearIsometryEquiv (Γ (u s)))
+      (fun f x ↦ DFunLike.congr_fun ((hΓ (u s)).2 f) x) hσ (hY g)
+      (U₂ := Unitary.linearIsometryEquiv
+        (A.U (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)))
+      fun x ↦ hU s (Γ (u s) : F →L[ℂ] F) (hΓ (u s)).1 (hΓ (u s)).2 x
+    exact ⟨g, hg, z, hz, ContinuousLinearMap.ext h⟩
+
+/-- **Diffeomorphism covariance of the even net of a fermionic standard localisation.** The
+hypotheses are those of `IsFermionicLocalisation.exists_diffeomorphism_implementers`, which also
+describes the implementers. `module: localised-even-covariance.covariant` -/
 theorem IsFermionicLocalisation.isDiffeomorphismCovariant {h : Type*} [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] [CompleteSpace h]
     {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
@@ -240,51 +337,8 @@ theorem IsFermionicLocalisation.isDiffeomorphismCovariant {h : Type*} [NormedAdd
         W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
           ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
             W (j x)) :
-    A.IsDiffeomorphismCovariant := by
-  choose W hW using fun g ↦ hc.exists_implementer hc (R g) e (hRsum g)
-  have hY (g : circleDiffeoGroup) : ∃ Y : H ≃ₗᵢ[ℂ] H, ∀ x, j (Y x) = W g (j x) := by
-    obtain ⟨Φ, d, hΦ, hd, ⟨s₀, hs₀⟩, s₁, rfl⟩ := exists_smooth_path g
-    have : PreconnectedSpace (Icc (0 : Fin 1 → ℝ) 1) :=
-      Subtype.preconnectedSpace (convex_Icc _ _).isPreconnected
-    exact hc.even_of_preconnected hc hj hj (fun s ↦ R (d s)) e (hRfam 1 _ Φ d hΦ hd).2 (s₁ := s₀)
-      (by rw [hs₀, tsum_antilinear_one_eq_zero e hRmul]; norm_num) s₁ _ (hW _)
-  choose Y hY using hY
-  have himp : LocalImplementers A.toCircleNet circleDiffeoGroup
-      fun g ↦ Unitary.linearIsometryEquiv.symm (Y g) := by
-    refine ⟨fun g I ↦ ?_, fun g I hI ↦ ?_, fun g g' ↦ ?_⟩
-    · -- (D1) covariance
-      change _ '' (A.algebras I : Set (H →L[ℂ] H)) = (A.algebras (I.map g.val) : Set (H →L[ℂ] H))
-      rw [hA, hA]
-      exact (image_conj_evenAlgebra (hW g) (hY g) _).trans (congrArg
-        (fun S ↦ (evenAlgebra c j S : Set (H →L[ℂ] H))) (image_eq_of_mem_iff (R g) (hRV g I)))
-    · -- (D2) locality, by Haag duality for the complementary arc
-      obtain ⟨σ, hσ⟩ := hRloc g I hI
-      have hmem := mem_commutant_of_sign hc hj (hW g) (hY g) hσ
-      have hdual := hV.isHaagDual hc hj (A := A.toCircleNet) hA I.compl
-      rw [ProperArc.compl_compl] at hdual
-      rw [← hA] at hmem
-      exact hdual ▸ hmem
-    · -- (D3) products
-      obtain ⟨σ, hσ⟩ := hRmul g g'
-      obtain ⟨z, hz, h⟩ := exists_phase_of_sign hc hj (R₁ := fun x ↦ R g (R g' x))
-        (W₁ := (W g').trans (W g)) (fun f x ↦ (congrArg (W g) (hW g' f x)).trans (hW g _ _))
-        (hW (g * g')) hσ (U₁ := (Y g').trans (Y g)) (fun x ↦ by simp [hY]) (hY (g * g'))
-      exact ⟨z, hz, ContinuousLinearMap.ext h⟩
-  refine ⟨_, himp, fun n S Φ d hΦ hd ξ η ↦ ?_, fun g I ↦ himp.mem_commutant A g I, fun m ↦ ?_⟩
-  · obtain ⟨⟨σ, hσ⟩, hs⟩ := hRfam n S Φ d hΦ hd
-    exact continuous_norm_inner_of_sign hc hj (fun s ↦ hW (d s)) (fun s ↦ hY (d s)) hσ e hs ξ η
-  · -- Möbius maps: `W g` and the second quantisation of `u s` implement `R g = ± u s`
-    obtain ⟨s, rfl⟩ := QuotientGroup.mk_surjective m
-    obtain ⟨g, hg⟩ := exists_circleDiffeo_eq_mobius
-      (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
-    obtain ⟨σ, hσ⟩ := hRu g s hg
-    obtain ⟨Γ, hΓ, -⟩ := IsFockRep.exists_unitary.{_, _, 0} hc
-    obtain ⟨z, hz, h⟩ := exists_phase_of_sign hc hj (hW g)
-      (W₂ := Unitary.linearIsometryEquiv (Γ (u s)))
-      (fun f x ↦ DFunLike.congr_fun ((hΓ (u s)).2 f) x) hσ (hY g)
-      (U₂ := Unitary.linearIsometryEquiv
-        (A.U (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)))
-      fun x ↦ hU s (Γ (u s) : F →L[ℂ] F) (hΓ (u s)).1 (hΓ (u s)).2 x
-    exact ⟨g, hg, z, hz, ContinuousLinearMap.ext h⟩
+    A.IsDiffeomorphismCovariant :=
+  (hV.exists_diffeomorphism_implementers u e R hRV hRmul hRloc hRsum hRfam hRu hc hj hA hU).imp
+    fun _ h ↦ h.1
 
 end CftAnyons

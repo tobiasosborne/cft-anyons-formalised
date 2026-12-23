@@ -1,0 +1,82 @@
+id = "split-of-commuting-factors"
+title = "Commuting factors with a normal product functional are spatially split"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.SplitOfCommutingFactors"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 6 of the plan. Known in substance in the literature on split inclusions; the proof is direct and uses no modular theory. Factoriality is needed: for M = N the diagonal algebra on ℂ² and Ω = (1,1)/√2 all other hypotheses hold and the conclusion fails. Examples: H = ℂ. For type I factors M = B(K₁), N = B(K₂) on K₁ ⊗ K₂ ⊗ K₃ the common commutant is B(K₃), and the hypotheses on Ω can hold only if all three spaces are lines or all are infinite dimensional. M = B(K) ⊗ 1 and N = 1 ⊗ B(K) on K ⊗ K is no example for dim K > 1, since the common commutant is then scalar. The example that is used is a net: split-from-trace-class.'''
+
+[[input]]
+kind = "module"
+name = "vector"
+ref = "vector-state-transport.vector"
+type = '''{S K L : Type*} [Monoid S] [StarMul S]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup L] [InnerProductSpace ℂ L] [CompleteSpace L]
+    (ρ : S →⋆* (K →L[ℂ] K)) (σ : S →⋆* (L →L[ℂ] L))
+    {η : K} {χ : L}
+    (h : χ ∈ closure {y | ∃ C : K →L[ℂ] L, (∀ s, C ∘L ρ s = σ s ∘L C) ∧ C η = y}) :
+    ∃ ξ : K, ∀ s, inner ℂ ξ (ρ s ξ) = inner ℂ χ (σ s χ)'''
+
+[[input]]
+kind = "module"
+name = "equivalence"
+ref = "vector-state-transport.equivalence"
+type = '''{S K L : Type*} [Monoid S] [StarMul S]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup L] [InnerProductSpace ℂ L] [CompleteSpace L]
+    (ρ : S →⋆* (K →L[ℂ] K)) (σ : S →⋆* (L →L[ℂ] L))
+    (V : K →ₗᵢ[ℂ] L) (hV : ∀ s x, V (ρ s x) = σ s (V x))
+    (V' : L →ₗᵢ[ℂ] K) (hV' : ∀ s y, V' (σ s y) = ρ s (V' y)) :
+    ∃ W : K ≃ₗᵢ[ℂ] L, ∀ s x, W (ρ s x) = σ s (W x)'''
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-tmul"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {M N : VonNeumannAlgebra H} {Ω : H}
+    (hMN : ∀ a ∈ M, ∀ b ∈ N, Commute a b)
+    (hM : ∀ z ∈ M, z ∈ M.commutant → ∃ c : ℂ, z = c • 1)
+    (hN : ∀ z ∈ N, z ∈ N.commutant → ∃ c : ℂ, z = c • 1)
+    (hΩM : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M : Set (H →L[ℂ] H))))
+    (hΩN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N : Set (H →L[ℂ] H))))
+    (hΩM' : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (M.commutant : Set (H →L[ℂ] H))))
+    (hΩN' : Dense ((fun T : H →L[ℂ] H ↦ T Ω) '' (N.commutant : Set (H →L[ℂ] H))))
+    (hΩMN : Dense ((fun T : H →L[ℂ] H ↦ T Ω) ''
+      ((M.commutant : Set (H →L[ℂ] H)) ∩ (N.commutant : Set (H →L[ℂ] H)))))
+    {X : Type*} [MeasurableSpace X] {μ : Measure X} (χ₁ χ₂ : Lp (H ⊗̂ H) 2 μ)
+    (hχ : ∀ a ∈ M, ∀ b ∈ N, inner ℂ Ω (a (b Ω)) =
+      inner ℂ χ₁ ((HilbertTensor.map a b).compLpL 2 μ χ₂) +
+        inner ℂ χ₂ ((HilbertTensor.map a b).compLpL 2 μ χ₁)) :
+    ∃ W : H ≃ₗᵢ[ℂ] H ⊗̂ H, ∀ a ∈ M, ∀ b ∈ N,
+      W.conjStarAlgEquiv (a * b) = HilbertTensor.map a b'''
+statement = '''Let $M$ and $N$ be von Neumann algebras on $H$ \dref{von-neumann-algebra} with $ab=ba$ for $a\in M$ and $b\in N$, both with a centre that consists of scalars. Let $\Omega\in H$ be such that each of the sets $M\Omega$, $N\Omega$, $M'\Omega$, $N'\Omega$ and $(M'\cap N')\Omega$ is dense in $H$ \dref{commutant}. Let $\mu$ be a measure and $\chi_1,\chi_2$ square-integrable functions with values in $\HTensor{H}{H}$ \dref{hilbert-tensor} such that, with $a\otimes b$ \dref{operator-tensor} acting pointwise, $\ip{\Omega}{ab\Omega}=\ip{\chi_1}{(a\otimes b)\chi_2}+\ip{\chi_2}{(a\otimes b)\chi_1}$ for all $a\in M$ and $b\in N$. Then there is a unitary $W\colon H\to\HTensor{H}{H}$ \dref{unitary} with $Wab\adj{W}=a\otimes b$ for all $a\in M$ and $b\in N$.'''
+lean = "CftAnyons.exists_equiv_tensor_of_factors"

@@ -10,7 +10,7 @@ notes = '''Goals G13 and G12. The mode ψ_k lowers the energy by r = k + ε/2, a
 The second condition makes every quadratic sum below finite on every vector, so V needs no norm. It is not a condition on the size of V: V need not be irreducible, and V = 0 satisfies it. The bounded modes of a Fock representation satisfy it on finite-mode-space only.
 Adjoints are no part of the definition. A module that needs ⟨ψ_k v, w⟩ = ⟨v, ψ_{-k-ε} w⟩ states it as a hypothesis.'''
 lean = "CftAnyons.IsFermionModes"
-lean_status = "todo"
+lean_status = "project"
 uses = ["integers", "one", "kronecker"]
 lean_form = '''structure IsFermionModes (ε : ℤ) (ψ : ℤ → Module.End ℂ V) : Prop where
   anticomm : ∀ j k : ℤ, ψ j * ψ k + ψ k * ψ j = if j + k + ε = 0 then 1 else 0
@@ -26,7 +26,7 @@ The constant 1/16 is not a convention: for V ≠ 0 the relation [L_1, L_{−1}] 
 The operators belong to one real fermion. For several fermions the sums over the fermions are used (fermion-virasoro.sum). The operators say nothing on a net of algebras.
 The formulas were tested in exact arithmetic on a truncated Fock space for both parities of ε (2026-12-23).'''
 lean = "CftAnyons.IsFermionModes.virasoro"
-lean_status = "todo"
+lean_status = "project"
 uses = ["fermion-modes", "integers"]
 lean_form = '''noncomputable def IsFermionModes.virasoro (hψ : IsFermionModes ε ψ) (n : ℤ) : Module.End ℂ V where
   toFun v := (∑ᶠ k : ℤ, if n < 2 * k + ε then
@@ -42,7 +42,7 @@ statement = '''Let $c\colon h\to\BH{F}$ be a real-linear map and $e_0,e_1,\dots\
 notes = '''Goal G13. Meant for a Fock representation (fock-representation) and a Hilbert basis e, where e_n has the energy n + 1/2. Then ψ_k lowers the energy by k + 1/2, and on finite-mode-space these are the modes of fermion-modes with ε = 1 (fock-modes.modes). For the fermion on the circle e_n is the unit vector δ_n of ℓ²(ℕ), whose energy is n + 1/2 by spinor-mobius.exists.
 The modes for integer energies have a zero mode and are not of this form.'''
 lean = "CftAnyons.fieldMode"
-lean_status = "todo"
+lean_status = "project"
 uses = ["field-annihilation", "field-creation", "integers", "naturals", "bounded-operators"]
 lean_form = '''noncomputable def fieldMode (c : h →ₗ[ℝ] (F →L[ℂ] F)) (e : ℕ → h) : ℤ → (F →L[ℂ] F)
   | Int.ofNat n => fieldAnnihilation c (e n)
@@ -55,7 +55,7 @@ statement = '''Let $\psi_k\in\BH{F}$, $k\in\ZZ$. The space of the vectors with f
 notes = '''Goals G13 and G12. For the modes of a Fock representation along a Hilbert basis e (field-mode) it is the algebraic span of the vectors a*(e_{n_1})⋯a*(e_{n_m})Ω, the vectors of finite energy, and it is dense (fock-modes). It depends on the basis e. It is not closed.
 It is the largest subspace on which the second condition of fermion-modes holds.'''
 lean = "CftAnyons.finiteModeSpace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["integers", "bounded-operators"]
 lean_form = '''def finiteModeSpace (ψ : ℤ → F →L[ℂ] F) : Submodule ℂ F where
   carrier := {v | ∃ N : ℤ, ∀ k : ℤ, N ≤ k → ψ k v = 0}

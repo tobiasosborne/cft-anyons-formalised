@@ -1,0 +1,194 @@
+id = "standard-net-duality"
+title = "Duality for Möbius covariant families of standard subspaces"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "6ebcba583cf8e592699acefe5601120b272bcd9f46833ef3a0416d96b8765c37"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.StandardNetDuality"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. Step 7 of the plan. Longo, Lectures on Conformal Nets I (refs/longo/LN-Part1.pdf), Theorem 3.3.1, duality only. That the modular unitaries are the dilations is not proved and not claimed: the proof only uses that D(t)V(2πt) commutes with the representation, where D(t) is the modular unitary of the subspace of the positive half-line and V(s) implements the dilation with parameter s. The hypothesis on K under g is an inclusion; equality follows with the inverse.'''
+
+[[input]]
+kind = "definition"
+ref = "standard-subspace"
+
+[[input]]
+kind = "definition"
+ref = "symplectic-complement"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-dilation"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-energy"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[input]]
+kind = "definition"
+ref = "modular-unitary"
+
+[[input]]
+kind = "definition"
+ref = "upper-extension"
+
+[[input]]
+kind = "module"
+name = "translations"
+ref = "positive-translations.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U) :
+    HasUpperExtension fun a ↦ (U (mobiusTranslate a) : H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "standard-subspace-modular.unitary"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) : modularUnitary K t ∈ unitary (H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "add"
+ref = "standard-subspace-modular.add"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (s t : ℝ) :
+    modularUnitary K (s + t) = modularUnitary K s * modularUnitary K t'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "standard-subspace-modular.invariant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) {x : H} (hx : x ∈ K.toClosedSubmodule) :
+    modularUnitary K t x ∈ K.toClosedSubmodule'''
+
+[[input]]
+kind = "module"
+name = "complement"
+ref = "standard-subspace-modular.complement"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (K : StandardSubspace H)
+    (t : ℝ) :
+    modularUnitary K.symplComp t = modularUnitary K (-t)'''
+
+[[input]]
+kind = "module"
+name = "borchers"
+ref = "one-particle-borchers.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {T : ℝ → H →L[ℂ] H} (hT : HasUpperExtension T)
+    (hstar : ∀ a, T (-a) = star (T a)) {K : StandardSubspace H}
+    (hK : ∀ a : ℝ, 0 ≤ a → ∀ x ∈ K.toClosedSubmodule, T a x ∈ K.toClosedSubmodule) (t a : ℝ) :
+    modularUnitary K t * T a * modularUnitary K (-t) = T (Real.exp (-(2 * Real.pi * t)) * a)'''
+
+[[input]]
+kind = "module"
+name = "invariant_subspace"
+ref = "invariant-standard-subspace.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K L : StandardSubspace H}
+    (hLK : L.toClosedSubmodule ≤ K.toClosedSubmodule)
+    (hL : ∀ t : ℝ, ∀ x ∈ L.toClosedSubmodule, modularUnitary K t x ∈ L.toClosedSubmodule) :
+    L = K'''
+
+[[input]]
+kind = "module"
+name = "transitive"
+ref = "mobius-generators.transitive"
+type = '''(I : ProperArc) :
+    ∃ g : PSL, g • ProperArc.positiveHalfLine = I'''
+
+[[input]]
+kind = "module"
+name = "generate"
+ref = "mobius-generators.generate"
+type = '''{G : Subgroup PSL}
+    (h : ∀ a : ℝ, mobiusTranslate a ∈ G)
+    (h' : ∀ a : ℝ, mobiusRot Real.pi * mobiusTranslate a * mobiusRot (-Real.pi) ∈ G) : G = ⊤'''
+
+[[input]]
+kind = "module"
+name = "half_turn"
+ref = "mobius-generators.half_turn"
+type = ''':
+    mobiusRot Real.pi • ProperArc.positiveHalfLine = ProperArc.positiveHalfLine.compl'''
+
+[[input]]
+kind = "module"
+name = "dilate"
+ref = "mobius-generators.dilate"
+type = '''(s : ℝ) :
+    mobiusDilate s • ProperArc.positiveHalfLine = ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "module"
+name = "dilate_half_turn"
+ref = "mobius-generators.dilate_half_turn"
+type = '''(s : ℝ) :
+    mobiusDilate s * mobiusRot Real.pi = mobiusRot Real.pi * mobiusDilate (-s)'''
+
+[[input]]
+kind = "module"
+name = "translate_le"
+ref = "mobius-generators.translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    mobiusTranslate a • ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "module"
+name = "conj_translate_le"
+ref = "mobius-generators.conj_translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    (mobiusRot Real.pi * mobiusTranslate (-a) * mobiusRot (-Real.pi)) •
+      ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U)
+    {K : ProperArc → StandardSubspace H}
+    (hmono : ∀ I J : ProperArc, I ≤ J → (K I).toClosedSubmodule ≤ (K J).toClosedSubmodule)
+    (hcov : ∀ (g : PSL) (I : ProperArc), ∀ x ∈ (K I).toClosedSubmodule,
+      (U g : H →L[ℂ] H) x ∈ (K (g • I)).toClosedSubmodule)
+    (hloc : ∀ I : ProperArc, (K I.compl).toClosedSubmodule ≤ (K I).symplComp.toClosedSubmodule)
+    (I : ProperArc) : K I.compl = (K I).symplComp'''
+statement = '''Let $H$ be a complex Hilbert space. Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-group} on $H$ for which $g\mapsto U(g)\xi$ is continuous for every $\xi\in H$, with positive rotation energy \dref{net-positive-energy}. For every proper arc $I$ \dref{proper-circle-arc} let $K(I)$ be a standard subspace of $H$ \dref{standard-subspace}, such that $K(I)\subseteq K(J)$ if $I\subseteq J$, $U(g)K(I)\subseteq K(gI)$ for $g\in\NetMobius$ \dref{net-mobius-arc-action}, and $K(\NetArcCompl{I})\subseteq\symp{K(I)}$ \dref{complementary-circle-arc}, \dref{symplectic-complement}. Then $K(\NetArcCompl{I})=\symp{K(I)}$ for every proper arc $I$.'''
+lean = "CftAnyons.standardSubspace_compl_eq_symplComp"

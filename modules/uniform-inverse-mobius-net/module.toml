@@ -1,0 +1,235 @@
+id = "uniform-inverse-mobius-net"
+title = "The common vacuum theorem without the hypothesis of Haag duality"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "1520099a75f3a5ee821578e81edcb7f148640fa605daf412f60b479c5e2aeb30"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.UniformInverseMobiusNet"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G14, Haag duality of Möbius covariant nets (ruling 1 of briefs/goals-2026-12-23.md). The plan is audits/2026-12-23-haag-duality-plan.md. No new theorem is claimed. The corollary of goal G14: conformal-net-hypotheses.uniform and uniform_finite_index with the hypothesis of Haag duality removed by mobius-net-haag-duality. The older theorems keep their names. In finite_index the split property and strong additivity remain hypotheses on all local conformal nets on H; they are literature truths and not proved here. Trace-class heat stays a hypothesis in both. The limits of the statement of uniform-inverse stay.'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-one-pair-finite-index"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-finite-two-interval-index"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-rotations"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "lattice-clauses"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "module"
+name = "clauses"
+ref = "uniform-inverse-completely-rational.clauses"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      (∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+        IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X →
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) →
+        HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+          (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X) ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : CylinderNet H) (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H),
+        IsCompletelyRationalVacuumNet A.timeZeroNet Rot X → A.IsMobiusCovariant →
+        A.IsTimeCovariant (stripUnitary X) →
+        HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.timeZeroNet Rot X ∧
+        ∀ O : DoubleCone, (A.algebras O : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+          (⋃ (s : ℝ) (I : ProperArc)
+            (_ : closure ((· + (s, s)) '' (I.timeZeroCone : Set (ℝ × ℝ))) ⊆ O),
+            (fun Z : H →L[ℂ] H ↦ stripUnitary X s * Z * star (stripUnitary X s)) ''
+              (A.timeZeroNet.algebras I : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "uniform"
+ref = "conformal-net-hypotheses.uniform"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H), A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+        A.IsCompletelyRational → HasTraceClassRotationHeat A.U → A.toCircleNet.IsHaagDual →
+        ∃ X : H →L[ℂ] H,
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+          HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+            (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X'''
+
+[[input]]
+kind = "module"
+name = "uniform_finite_index"
+ref = "conformal-net-hypotheses.uniform_finite_index"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],
+        (∀ B : LocalMobiusNet H, B.HasUniqueVacuum → B.IsDiffeomorphismCovariant →
+          B.toCircleNet.IsHaagDual) →
+        (∀ B : LocalMobiusNet H, B.HasUniqueVacuum → B.IsDiffeomorphismCovariant →
+          B.toCircleNet.HasSplitProperty) →
+        (∀ B : LocalMobiusNet H, B.HasUniqueVacuum → B.IsDiffeomorphismCovariant →
+          B.toCircleNet.HasSplitProperty → B.toCircleNet.HasFiniteIndexPair →
+            B.toCircleNet.IsStronglyAdditive) →
+        ∀ A : LocalMobiusNet H, A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+          A.toCircleNet.HasFiniteIndexPair → HasTraceClassRotationHeat A.U →
+          ∃ X : H →L[ℂ] H,
+            (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+            (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+            HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+              (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X'''
+
+[[input]]
+kind = "module"
+name = "haag_dual"
+ref = "mobius-net-haag-duality.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [CompleteSpace H] (A : LocalMobiusNet H) : A.toCircleNet.IsHaagDual'''
+
+[[input]]
+kind = "truth"
+name = "automatic_split"
+ref = "conformal-net-automatic-split"
+
+[[input]]
+kind = "truth"
+name = "additivity"
+ref = "split-net-finite-uncountable-dichotomy"
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H), A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+        A.IsCompletelyRational → HasTraceClassRotationHeat A.U →
+        ∃ X : H →L[ℂ] H,
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+          HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+            (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X'''
+statement = '''For chiral nets and for the vacuum only: every completely rational local conformal net with trace-class heat has the lattice clauses on every unit site, and its sectors are not compared with $Z(\cat)$. In detail: Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $u$ a unit site of $\cat$ with object $Y$ \dref{unit-site}, \dref{unit-site-object}. There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object of $D'$ \dref{standard-solution} which is a solution in the centre \dref{central-solution}, such that the following holds for all nets. Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} with the representation $U$, whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, and which is diffeomorphism covariant \dref{diffeomorphism-covariant-net}: a local conformal net. Let $A$ be completely rational \dref{completely-rational-mobius-net}, and let its rotations have trace-class heat \dref{trace-class-rotation-heat}. Then there is $X\in\BH{H}$ with $X\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$ \dref{rotation-weight-space}, that is $X=\ee^{-L_0}$, and $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}, such that the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} with the rotations $x\mapsto U(\NetRot{2\pi x})$ and the heat $X$ has the lattice clauses on $Y$ \dref{lattice-clauses}. What is said in \mref{uniform-inverse-completely-rational.clauses} on the Hamiltonians, the order of the choices and the category holds here too. The sectors of $A$ are not compared with $Z(\cat)$, and full nets are not covered.'''
+lean = "CategoryTheory.Center.uniformInverse_mobiusNet"
+
+[[output]]
+name = "finite_index"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],
+        (∀ B : LocalMobiusNet H, B.HasUniqueVacuum → B.IsDiffeomorphismCovariant →
+          B.toCircleNet.HasSplitProperty) →
+        (∀ B : LocalMobiusNet H, B.HasUniqueVacuum → B.IsDiffeomorphismCovariant →
+          B.toCircleNet.HasSplitProperty → B.toCircleNet.HasFiniteIndexPair →
+            B.toCircleNet.IsStronglyAdditive) →
+        ∀ A : LocalMobiusNet H, A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+          A.toCircleNet.HasFiniteIndexPair → HasTraceClassRotationHeat A.U →
+          ∃ X : H →L[ℂ] H,
+            (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+            (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+            HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+              (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X'''
+statement = '''For chiral nets and for the vacuum only: under two assumptions from the literature every local conformal net with finite index for one pair of arcs and trace-class heat has the lattice clauses on every unit site, and its sectors are not compared with $Z(\cat)$. In detail: Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $u$ a unit site of $\cat$ with object $Y$ \dref{unit-site}, \dref{unit-site-object}. There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object of $D'$ \dref{standard-solution} which is a solution in the centre \dref{central-solution}, such that the following holds for all nets. Let $H$ be a complex Hilbert space. Assume of all local conformal nets $B$ on $H$, in the sense of $A$ below: every $B$ has the split property \dref{split-property}; every $B$ with the split property and finite index for one pair of arcs is strongly additive \dref{circle-net-strongly-additive}. These two are the literature truths \tref{conformal-net-automatic-split} and \tref{split-net-finite-uncountable-dichotomy}. Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on $H$ with the representation $U$, whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, and which is diffeomorphism covariant \dref{diffeomorphism-covariant-net}: a local conformal net. Let $A$ have finite index for one pair of arcs \dref{circle-net-one-pair-finite-index}, and let its rotations have trace-class heat \dref{trace-class-rotation-heat}. Then there is $X\in\BH{H}$ with $X\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$ \dref{rotation-weight-space}, that is $X=\ee^{-L_0}$, and $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}, such that the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} with the rotations $x\mapsto U(\NetRot{2\pi x})$ and the heat $X$ has the lattice clauses on $Y$ \dref{lattice-clauses}. What is said in \mref{uniform-inverse-completely-rational.clauses} on the Hamiltonians, the order of the choices and the category holds here too. The sectors of $A$ are not compared with $Z(\cat)$, and full nets are not covered.'''
+lean = "CategoryTheory.Center.uniformInverse_mobiusNet_of_hasFiniteIndexPair"

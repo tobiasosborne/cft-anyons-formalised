@@ -8,6 +8,7 @@ module
 public import CftAnyons.ForMathlib.HilbertBasisSum
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Finite Hilbert direct sums of copies of one space
@@ -21,6 +22,8 @@ Bases, isometries and unitary representations of a space `E` pass to the Hilbert
 * `LinearIsometryEquiv.piLpWithLpProd`: an isometry of `E` onto `F ⊕ G`, applied in every component,
   as an isometry of the copies of `E` onto the copies of `F` plus the copies of `G`.
 * `MonoidHom.unitaryPiLp`: a unitary representation, acting in every component.
+* `Matrix.exists_monoidHom_orthogonalGroup_piLp`: the real orthogonal matrices act on the copies by
+  unitaries that mix the components.
 -/
 
 @[expose] public section
@@ -116,3 +119,37 @@ theorem unitaryPiLp_apply (u : G →* unitary (E →L[𝕜] E)) (g : G) (x : PiL
   rfl
 
 end MonoidHom
+
+/-- The real orthogonal matrices act by unitaries on the Hilbert direct sum of finitely many copies
+of `E`: the component of `M x` at `i` is `∑ k, M i k • x k`. -/
+theorem Matrix.exists_monoidHom_orthogonalGroup_piLp (𝕜 ι E : Type*) [Fintype ι] [DecidableEq ι]
+    [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] :
+    ∃ r : Matrix.orthogonalGroup ι ℝ →*
+        unitary ((PiLp 2 fun _ : ι ↦ E) →L[𝕜] PiLp 2 fun _ : ι ↦ E),
+      ∀ M x i, (r M : (PiLp 2 fun _ : ι ↦ E) →L[𝕜] PiLp 2 fun _ : ι ↦ E) x i =
+        ∑ k, (M.val i k : 𝕜) • x k := by
+  let T (M : Matrix ι ι ℝ) : (PiLp 2 fun _ : ι ↦ E) →L[𝕜] PiLp 2 fun _ : ι ↦ E :=
+    (PiLp.continuousLinearEquiv 2 𝕜 fun _ : ι ↦ E).symm.toContinuousLinearMap ∘L
+      ContinuousLinearMap.pi fun i ↦ ∑ k, (M i k : 𝕜) • PiLp.proj 2 (fun _ : ι ↦ E) k
+  have hT (M : Matrix ι ι ℝ) (x : PiLp 2 fun _ : ι ↦ E) (i : ι) :
+      T M x i = ∑ k, (M i k : 𝕜) • x k := by
+    simp [T]
+  have hmul (M N : Matrix ι ι ℝ) : T (M * N) = T M * T N := by
+    refine ContinuousLinearMap.ext fun x ↦ PiLp.ext fun i ↦ ?_
+    simp only [mul_apply_eq_comp, hT, Matrix.mul_apply, map_sum, map_mul,
+      Finset.smul_sum, Finset.sum_smul, smul_smul]
+    exact Finset.sum_comm
+  have hone : T 1 = 1 := by
+    refine ContinuousLinearMap.ext fun x ↦ PiLp.ext fun i ↦ ?_
+    simp [hT, Matrix.one_apply, apply_ite, ite_smul]
+  have hstar (M : Matrix ι ι ℝ) : star (T M) = T (star M) := by
+    refine ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr fun x y ↦ ?_).symm
+    simp only [PiLp.inner_apply, hT, sum_inner, inner_sum, inner_smul_left, inner_smul_right,
+      Matrix.star_apply, star_trivial, RCLike.conj_ofReal]
+    exact Finset.sum_comm
+  refine ⟨{
+    toFun M := ⟨T M, Unitary.mem_iff.mpr ⟨?_, ?_⟩⟩
+    map_one' := Subtype.ext hone
+    map_mul' M N := Subtype.ext (hmul M N) }, fun M ↦ hT M⟩
+  · rw [hstar, ← hmul, Matrix.UnitaryGroup.star_mul_self, hone]
+  · rw [hstar, ← hmul, Matrix.mem_unitaryGroup_iff.mp M.2, hone]
