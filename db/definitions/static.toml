@@ -95,7 +95,7 @@ uses = ["cut-size"]
 [[definition]]
 id = "link-root"
 term = "root of a Weyl coefficient"
-statement = '''For $n\in\NN$, $c\in\RR$ and $k\in\CC$ the principal $n$th root of $(-1)^{n-1}k/(2c)$, with $0^{1/n}=0$ for $n\ge1$.'''
+statement = '''For $n\in\NN$, $c\in\RR$ and $k\in\CC$ the principal $n$th root of $(-1)^{n-1}k/(2c)$, where $k/(2c)=0$ for $c=0$. It is $0$ if $k/(2c)=0$ and $n\ge1$, and $1$ for $n=0$.'''
 notes = '''A19 (2): a_h. Equal coefficients get the same root, which the ring needs.'''
 lean = "CftAnyons.linkRoot"
 lean_status = "project"
@@ -117,7 +117,7 @@ uses = ["link-label"]
 [[definition]]
 id = "link-move"
 term = "move of a vertex"
-statement = '''For a vertex $v$ and $h\colon V\to(\Zmod d)^2$, $h_v=(a,b)$, the operator on the space of spins and links (\dref{link-space}) that shifts the spin at $v$ by $a$ with the Weyl phase (\dref{weyl-phase}) of $h_v$, adds the label $(h,1)$ on every edge that leaves $v$ and subtracts it on every edge that enters $v$.'''
+statement = '''For a vertex $v$ and $h\colon V\to(\Zmod d)^2$, $h_v=(a,b)$, the operator on the space of spins and links (\dref{link-space}) that sends $\sv{(x,\omega)}$ to $\ee^{2\pi\ii bx_v/d}\sv{(x',\omega')}$, the Weyl phase (\dref{weyl-phase}) of $h_v$ at the letter before the shift. Here $x'$ is $x$ with $x_v$ replaced by $x_v+a$, and $\omega'$ is $\omega$ with the label $(h,1)$ added on every edge that leaves $v$ and subtracted on every edge that enters $v$.'''
 notes = '''A19 §2: T_{v,h}. A loop at v does not change.'''
 lean = "CftAnyons.linkMove"
 lean_status = "project"
@@ -182,7 +182,7 @@ uses = ["link-label"]
 [[definition]]
 id = "link-ring-move"
 term = "move on the ring of links"
-statement = '''For $j\in\Zmod n$ and $h\colon\Zmod n\to(\Zmod d)^2$, $h_0=(a,b)$, the operator on $\ell^2$ of the words of $n$ letters (\dref{link-letter}) that shifts the spin at $j$ by $a$ with the Weyl phase of $h_0$, adds $(h,1)$ to the label at $j$ and subtracts $(h(\cdot-1),1)$ from the label at $j-1$.'''
+statement = '''For $j\in\Zmod n$ and $h\colon\Zmod n\to(\Zmod d)^2$, $h_0=(a,b)$, the operator on $\ell^2$ of the words of $n$ letters (\dref{link-letter}) that multiplies by the Weyl phase of $h_0$ at the spin letter $x$ at $j$, $\ee^{2\pi\ii bx/d}$, replaces this letter by $x+a$, adds $(h,1)$ to the label at $j$ and subtracts $(h(\cdot-1),1)$ from the label at $j-1$.'''
 notes = '''A19 §2, last step: the label on the link from j is stored in the coordinates of j, i ↦ h(j + i). So the move has the same form at every site.'''
 lean = "CftAnyons.linkRingMove"
 lean_status = "project"
@@ -198,8 +198,8 @@ uses = ["link-letter", "weyl-phase", "monomial-operator"]
 [[definition]]
 id = "link-ring"
 term = "ring of links"
-statement = '''For an operator $K$ on the words of $n$ spins and $\tau\in\RR$, with the moves $T_{j,h}$ (\dref{link-ring-move}), the operator $\tau^{-n}\bigl(D+\tau\sum_{j,h}(a_hT_{j,h}+\conj{a_h}\adj{T_{j,h}})\bigr)$, where $D$ counts the sites with a nonzero label and $a_h$ is the root (\dref{link-root}) for $n$, the cut coefficient (\dref{cut-coefficient}) of the cycle with the edges $j\to j+1$ and the Weyl coefficient (\dref{weyl-coefficient}) of $K$ at $h$.'''
-notes = '''A19 §2 on the cycle, without subtracting the ground energy, which is negative unless K = 0. The terms at all sites are translates of one another for every K. If K commutes with the shift this is the interaction of the cycle graph in rotated coordinates; if not, its low band need not be K (example K = 1 + Z₀ for n = 2, audits/2026-12-23-static-definitions.md).'''
+statement = '''For an operator $K$ on the words of $n$ spins and $\tau\in\RR$, with the moves $T_{j,h}$ (\dref{link-ring-move}) and $\tau^{-1}=0$ for $\tau=0$, the operator $\tau^{-n}\bigl(D+\tau\sum_{j,h}(a_hT_{j,h}+\conj{a_h}\adj{T_{j,h}})\bigr)$, where $D$ counts the sites with a nonzero label and $a_h$ is the root (\dref{link-root}) for $n$, the cut coefficient (\dref{cut-coefficient}) of the cycle with the edges $j\to j+1$ and the Weyl coefficient (\dref{weyl-coefficient}) of $K$ at $h$.'''
+notes = '''A19 §2 on the cycle, without subtracting the ground energy, which is negative for n ≥ 2, τ > 0 and K ≥ 0, K ≠ 0 with nonzero kernel. The terms at all sites are translates of one another for every K. If K commutes with the shift this is the interaction of the cycle graph in rotated coordinates; if not, its low band need not be K (example K = 1 + Z₀ for n = 2, audits/2026-12-23-static-definitions.md).'''
 lean = "CftAnyons.linkRing"
 lean_status = "project"
 lean_form = '''def linkRing {n d : ℕ} [NeZero n] [NeZero d] (K : SpinWords n d →L[ℂ] SpinWords n d) (τ : ℝ) :
@@ -437,8 +437,8 @@ uses = ["cyclic-pair-energy", "link-ring", "static-ring-hamiltonian", "site-regr
 [[definition]]
 id = "static-code"
 term = "static code"
-statement = '''For maps $b\colon\funit\to Y^{\otimes m}$ indexed by the letters of the chain over the ring of links (\dref{chain-letter}, \dref{link-letter}) the static code is the group code (\dref{group-code-map}) with one register state and amplitude $1$ whose group letter for the spin $x$ is the word (\dref{unit-word}) of $b$ with the letter $(x,0)$ on the first and the empty letter on the other $R-1$ blocks, regrouped to $Rm$ sites (\dref{block-power-iso}).'''
-notes = '''A21 §1: the map C. A product code, every group is encoded on its own; site-code has a sum over the mark instead.'''
+statement = '''For $n,d\ge1$, a set $S$ of types and maps $b\colon\funit\to Y^{\otimes m}$ indexed by the letters of the chain over the ring of links with the types $S$ (\dref{chain-letter}, \dref{link-letter}) the static code is the group code (\dref{group-code-map}) with one register state and amplitude $1$ whose group letter for the spin $x$ is the word (\dref{unit-word}) of $b$ with the letter $(x,0)$ on the first and the empty letter on the other $R-1$ blocks, regrouped to $Rm$ sites (\dref{block-power-iso}).'''
+notes = '''A21 §1: the map C. A product code, every group is encoded on its own; site-code has a sum over the mark instead. Meant for R ≥ 1.'''
 lean = "CategoryTheory.Center.staticCode"
 lean_status = "project"
 lean_form = '''def staticCode {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] {S : Type*}
