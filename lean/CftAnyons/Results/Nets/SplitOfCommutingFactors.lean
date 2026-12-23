@@ -19,8 +19,8 @@ The pairs `(a, b)` in `M × N` form a monoid with involution. It acts on `H` by 
 `a ⊗ b` and on the square-integrable functions with values in `H ⊗̂ H` pointwise. We construct an
 isometric intertwiner in each direction between the first two and use that two representations that
 embed into each other are equivalent. Both intertwiners come from vectors that
-`exists_inner_apply_eq_of_mem_closure` gives. That `M` and `N` are factors enters once: the translates
-of the range of the first isometry by the commutants span `H ⊗̂ H`. -/
+`exists_inner_apply_eq_of_mem_closure` gives. That `M` and `N` are factors enters once: the
+translates of the range of the first isometry by the commutants span `H ⊗̂ H`. -/
 
 @[expose] public section
 
@@ -75,8 +75,8 @@ private theorem map_comp_tensorRep {m n : H →L[ℂ] H} (hm : m ∈ M.commutant
   · exact (VonNeumannAlgebra.mem_commutant_iff.mp hn _ s.2.2).symm
 
 omit [CompleteSpace H] in
-/-- A closed subspace of `H ⊗̂ H` that contains the elementary tensors of two dense sets is the whole
-space. -/
+/-- A closed subspace of `H ⊗̂ H` that contains the elementary tensors of two dense sets is the
+whole space. -/
 private theorem mem_of_forall_tmul_mem {A B : Set H} (hA : Dense A) (hB : Dense B)
     {P : Submodule ℂ (H ⊗̂ H)} (hP : IsClosed (P : Set (H ⊗̂ H)))
     (h : ∀ x ∈ A, ∀ y ∈ B, tmul x y ∈ P) (z : H ⊗̂ H) : z ∈ P := by
@@ -253,7 +253,8 @@ private theorem mem_closure_span_translates (hMN : ∀ a ∈ M, ∀ b ∈ N, Com
   obtain ⟨e, he⟩ := exists_norm_eq H zero_le_one
   have hee : inner ℂ e e = (1 : ℂ) := by simp [inner_self_eq_norm_sq_to_K, he]
   obtain ⟨q, hq⟩ := hγ e e
-  have hQ : Q = q • 1 := HilbertTensor.ext_tmul fun x' y' ↦ HilbertTensor.ext_inner_left fun x y ↦ by
+  have hQ : Q = q • 1 := by
+    refine HilbertTensor.ext_tmul fun x' y' ↦ HilbertTensor.ext_inner_left fun x y ↦ ?_
     obtain ⟨β, hβ⟩ := hβ y y'
     have h := hβ e e
     rw [hq, hee, mul_one] at h

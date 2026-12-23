@@ -1163,3 +1163,4 @@ import CftAnyons.Results.Nets.FixedPointDiffeos
 import CftAnyons.Results.Nets.OrthogonalTranslates
 import CftAnyons.Results.Nets.ChargedIsometries
 import CftAnyons.Results.Nets.MultipletProductCylinder
+import CftAnyons.Results.Nets.SplitOfCommutingFactors
