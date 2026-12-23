@@ -128,7 +128,12 @@ private theorem exists_conj {S : lp (fun _ : ℕ ↦ ℂ) 2 ≃ₗᵢ[ℝ] lp (f
   have hI (x : lp (fun _ : ℕ ↦ ℂ) 2) : star (Complex.I • x) = -(Complex.I • star x) := by
     rw [star_smul]
     simp
-  rw [← norm_star, star_add, hI, hI, hδ, S.map_neg, star_neg, smul_neg]
+  have h : star (S (ell2Basis ℕ n)) + -(Complex.I • star (S (Complex.I • ell2Basis ℕ n))) =
+      star (S (ell2Basis ℕ n)) + Complex.I • star (S (-(Complex.I • ell2Basis ℕ n))) := by
+    have hS (x) : S (-x) = -S x := S.map_neg x
+    rw [hS, star_neg, smul_neg]
+  rw [← norm_star, star_add, hI, hI, hδ]
+  exact congrArg (‖·‖ ^ 2) h
 
 /-- The cut of two branches extends from the vectors localised in an arc to an isometry with a
 Hilbert–Schmidt antilinear part onto the sum of the one-particle space and `ℂ`. -/
@@ -142,8 +147,6 @@ private theorem exists_twoBranch_extension (J : ProperArc) {a : ℝ}
   obtain ⟨Φ, hΦ⟩ := exists_zeroMode_rearrangement
   obtain ⟨S, hS, hSs⟩ := exists_ramond_extension J ha
   obtain ⟨S', hS', hSs'⟩ := exists_conj (hSs ℕ (ell2Basis ℕ))
-  obtain ⟨f, -⟩ : ∃ f : HilbertBasis Unit ℂ ℂ, ⇑f = fun _ ↦ 1 :=
-    Orthonormal.exists_hilbertBasis (by simp) fun x hx ↦ by simpa using hx ()
   -- The rearrangement is complex linear on the vectors without a coordinate of energy zero.
   have hΦ₀ {p : TwoBranchL2} (h : p.fst 0 = 0) (h' : p.snd 0 = 0) :
       Φ p + Complex.I • Φ (Complex.I • p) = 0 := by
@@ -163,7 +166,7 @@ private theorem exists_twoBranch_extension (J : ProperArc) {a : ℝ}
     rw [hI, smul_smul, Complex.I_mul_I, neg_one_smul, add_neg_cancel]
   have hΦs : HasSummableAntilinear d Φ := by
     refine summable_of_ne_finset_zero (s := {.inl 0, .inr 0}) fun i hi ↦ ?_
-    rw [hΦ₀, norm_zero, zero_pow two_ne_zero]
+    refine (congrArg (‖·‖ ^ 2) (hΦ₀ ?_ ?_)).trans (by simp)
     all_goals
       obtain i | i := i
       · have : i ≠ 0 := by rintro rfl; simp at hi
@@ -213,7 +216,9 @@ private theorem exists_larger_arc (I : ProperArc) {a : ℝ}
   have hmem {x} (hx : x ∈ majoranaSpace (circleTurnPoint '' Ioo l l')) :
       (.toLp 2 (0, x) : TwoBranchL2) ∈ twoBranchSpace
         (ProperArc.ofTurnIoo p q (by linarith) hq : Set (OnePoint ℝ)) := by
-    refine twoBranchSpace_mono ?_ (⟨by simp, hx⟩ : _ ∈ twoBranchSpace (circleTurnPoint '' Ioo l l'))
+    refine twoBranchSpace_mono ?_
+      (show (.toLp 2 (0, x) : TwoBranchL2) ∈ twoBranchSpace (circleTurnPoint '' Ioo l l') from
+        ⟨by simp, hx⟩)
     rw [ProperArc.coe_ofTurnIoo]
     exact image_mono (Ioo_subset_Ioo hpl hlq)
   refine ⟨.ofTurnIoo p q (by linarith) hq, fun n ↦ .toLp 2 (0, g n), fun n ↦ .toLp 2 (0, g' n),
@@ -258,35 +263,35 @@ theorem IsFockRep.exists_twoBranch_periodic_localisation {F H : Type*} [NormedAd
   obtain ⟨R, hR⟩ := exists_isTwoBranchPeriodicCut_iff a
   replace hGJ {p} (hp : p ∈ twoBranchSpace (J : Set (OnePoint ℝ))) : G p = .toLp 2 (R p, 0) :=
     hGJ p hp _ ((hR _ _).mpr rfl)
-  -- The cuts of the pairs are almost complex pairs, and orthogonal to the cuts of the vectors of `I`.
+  -- The cuts of the pairs are almost complex, and orthogonal to the cuts of the vectors of `I`.
   have hRi (x y) : (inner ℂ (R x) (R y)).re = (inner ℂ x y).re := R.inner_map_map x y
   have hRs : Summable fun n ↦ ‖Complex.I • R (v n) - R (v' n)‖ ^ 2 := by
-    have hv : Orthonormal ℝ v := orthonormal_iff_ite.mpr h₁
-    refine (d.summable_norm_I_smul_sub G.toLinearIsometry.toContinuousLinearMap hG hv hsum).congr
+    refine (d.summable_norm_I_smul_sub G.toLinearIsometry.toContinuousLinearMap hG
+      (orthonormal_iff_ite.mpr h₁) hsum).congr
       fun n ↦ ?_
     change ‖Complex.I • G (v n) - G (v' n)‖ ^ 2 = _
     rw [hGJ (hvJ n).1, hGJ (hvJ n).2, ← WithLp.norm_toLp_fst 2 TwoBranchL2 ℂ]
     exact congrArg (‖WithLp.toLp 2 ·‖ ^ 2) (Prod.ext rfl (by simp))
   obtain ⟨e, -⟩ := (d.orthonormal.comp _ Equiv.natSumNatEquivNat.symm.injective).exists_hilbertBasis
     fun x hx ↦ d.eq_zero_of_inner_eq_zero fun i ↦ by
-      simpa using hx (Equiv.natSumNatEquivNat i)
+      have h := hx (Equiv.natSumNatEquivNat i)
+      rwa [Function.comp_apply, Equiv.symm_apply_apply] at h
   obtain ⟨T, hT, hTs⟩ := exists_absorption e (fun n ↦ R (v n)) (fun n ↦ R (v' n))
     (fun m n ↦ (hRi _ _).trans (h₁ m n)) (fun m n ↦ (hRi _ _).trans (h₂ m n))
     (fun m n ↦ (hRi _ _).trans (h₃ m n)) hRs
   obtain ⟨d', Λ, hΛ, hΛT⟩ := exists_absorption_complex e T hTs
   -- The composition agrees with the cut on the vectors localised in `I`.
   have hS {p} (hp : p ∈ twoBranchSpace (I : Set (OnePoint ℝ))) : (G.trans Λ) p = R p := by
-    rw [LinearIsometryEquiv.trans_apply, hGJ (twoBranchSpace_mono hIJ hp)]
+    change Λ (G p) = R p
+    rw [hGJ (twoBranchSpace_mono hIJ hp)]
     exact hΛT _ (hT _ fun n ↦ ⟨(hRi _ _).trans (hvI n p hp).1, (hRi _ _).trans (hvI n p hp).2⟩)
-  have hv₀ : ‖v 0‖ = 1 := by
-    have h := h₁ 0 0
-    rw [inner_self_eq_norm_sq_to_K] at h
-    norm_cast at h
-    simpa using h
+  have hv₀ : ‖v 0‖ = 1 := (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp <|
+    (inner_self_eq_norm_sq (𝕜 := ℂ) (v 0)).symm.trans ((h₁ 0 0).trans (ite_eq_left rfl))
   obtain ⟨W, hW⟩ := hc.exists_even_localisation hc hj hj (G.trans Λ) d
     (summable_antilinear_trans d d' G Λ hG hΛ) hv₀
     (X := twoBranchSpace (I : Set (OnePoint ℝ))) fun p hp ↦ (hvI 0 p hp).1
   refine ⟨W, fun p hp p' hp' q q' hq hq' ξ η h ↦ hW p hp p' hp' ξ η ?_⟩
-  rw [hS hp, hS hp', (hR _ _).mp hq, (hR _ _).mp hq', h]
+  exact h.trans (congrArg₂ (fun u u' ↦ c u (c u' (j ξ)))
+    ((hS hp).trans ((hR _ _).mp hq)).symm ((hS hp').trans ((hR _ _).mp hq')).symm)
 
 end CftAnyons

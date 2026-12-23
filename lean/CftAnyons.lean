@@ -1212,6 +1212,7 @@ import CftAnyons.Results.Nets.VacuumPairing.Arcs
 import CftAnyons.Results.Nets.VectorStateTransport
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
+import CftAnyons.Results.Nets.TwoBranchLocalEquivalence
 import CftAnyons.Results.Nets.TwoBranchNet
 import CftAnyons.Results.Nets.TwoBranchPeriodicCut
 import CftAnyons.Results.Nets.TwoBranchSpace
