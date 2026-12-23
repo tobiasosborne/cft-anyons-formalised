@@ -1,0 +1,160 @@
+id = "orthogonal-fixed-points"
+title = "Fixed points of a finite group of orthogonal matrices in the even net of n real free fermions"
+kind = "example"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "aea23e97358860b90eb72bfa845dd91c0fe2754e8b2e881dfa3baa5a9aa32cee"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.OrthogonalFixedPoints"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, b3532e18"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+The example of G10: a family of nets and groups that satisfy all hypotheses of fixed-point-net.exists, the condition on the phases included. The net A, the group G and their properties are multiplet-symmetries.exists.
+n is the number of elements of ι. G consists of the restrictions of the second quantisations of the members of O (fock-representation-rules.unitary gives one for every M). It can be smaller than O, because M and -M give the same restriction (fock-representation-rules.parity). This is not part of the statement. For O = {1} or O = {1, -1} the group G is trivial and B is A, up to the identification of K with H.
+B satisfies the hypotheses of conformal-net-hypotheses.uniform. So the common vacuum theorem holds for it (fixed-point-net.uniform), for the vacuum only: its sectors are not compared with Z(𝒞).
+Words for outside: the fixed points of a finite group of orthogonal matrices in the even part of n real free fermions. Not proved: that B is a known model, a value of its index, anything on its sectors.
+A Fock representation exists (fock-representation-exists).'''
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "fixed-point-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "equivariant-diffeomorphism-covariance"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "module"
+name = "symmetries"
+ref = "multiplet-symmetries.exists"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {F H : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (O : Subgroup (Matrix.orthogonalGroup ι ℝ)) [Finite O] :
+    ∃ (A : LocalMobiusNet H) (G : Subgroup (unitary (H →L[ℂ] H))),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+      j A.vacuum = Ω ∧
+      A.HasUniqueVacuum ∧ A.IsCompletelyRational ∧ HasTraceClassRotationHeat A.U ∧
+      A.toCircleNet.IsHaagDual ∧ (∀ I, ∃ a ∈ A.algebras I, ∀ z : ℂ, a ≠ z • 1) ∧
+      Finite G ∧ A.IsSymmetryGroup G ∧
+      (∀ u : unitary (H →L[ℂ] H), u ∈ G ↔ ∃ M ∈ O, ∃ W : F →L[ℂ] F, W Ω = Ω ∧
+        (∀ f f' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+          (∀ i, f' i = ∑ k, (M.val i k : ℂ) • f k) → W * c f = c f' * W) ∧
+        ∀ x, j ((u : H →L[ℂ] H) x) = W (j x)) ∧
+      A.IsDiffeomorphismCovariantWith G'''
+
+[[input]]
+kind = "module"
+name = "fixed_points"
+ref = "fixed-point-net.exists"
+type = '''{H K : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    (hvac : A.HasUniqueVacuum) (hrat : A.IsCompletelyRational)
+    (htr : HasTraceClassRotationHeat A.U) (hhaag : A.toCircleNet.IsHaagDual)
+    {G : Subgroup (unitary (H →L[ℂ] H))} [Finite G] (hG : A.IsSymmetryGroup G)
+    (hdiff : A.IsDiffeomorphismCovariantWith G)
+    {j : K →ₗᵢ[ℂ] H} (hj : Set.range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) :
+    ∃ B : LocalMobiusNet K, IsFixedPointNet A G j B ∧
+      B.HasUniqueVacuum ∧ B.IsDiffeomorphismCovariant ∧ B.IsCompletelyRational ∧
+      HasTraceClassRotationHeat B.U ∧ B.toCircleNet.IsHaagDual ∧
+      (Module.finrank ℂ H ≠ 1 →
+        ∀ I : ProperArc, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b)'''
+
+[[output]]
+name = "exists"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {F H : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    (O : Subgroup (Matrix.orthogonalGroup ι ℝ)) [Finite O] :
+    ∃ (A : LocalMobiusNet H) (G : Subgroup (unitary (H →L[ℂ] H)))
+      (K : Submodule ℂ H) (_ : CompleteSpace K) (B : LocalMobiusNet K),
+      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
+      j A.vacuum = Ω ∧ Finite G ∧ A.IsSymmetryGroup G ∧
+      (∀ u : unitary (H →L[ℂ] H), u ∈ G ↔ ∃ M ∈ O, ∃ W : F →L[ℂ] F, W Ω = Ω ∧
+        (∀ f f' : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2,
+          (∀ i, f' i = ∑ k, (M.val i k : ℂ) • f k) → W * c f = c f' * W) ∧
+        ∀ x, j ((u : H →L[ℂ] H) x) = W (j x)) ∧
+      IsFixedPointNet A G K.subtypeₗᵢ B ∧
+      B.HasUniqueVacuum ∧ B.IsDiffeomorphismCovariant ∧ B.IsCompletelyRational ∧
+      HasTraceClassRotationHeat B.U ∧ B.toCircleNet.IsHaagDual ∧
+      ∀ I : ProperArc, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
+statement = '''Let $\iota$ be a finite nonempty set with $n$ elements, $(c,\Omega)$ a Fock representation of $\ell^2(\NN)^{\iota}$ \dref{majorana-multiplet-space} on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $O$ be a finite group of real orthogonal matrices with rows and columns indexed by $\iota$. There are a local Möbius-covariant net $A$ on $H$ \dref{local-mobius-net}, a group $G$ of unitaries on $H$ \dref{unitary}, a complete subspace $K$ of $H$ and a local Möbius-covariant net $B$ on $K$ such that the following holds.
+
+(a) $A(I)=\EvenAlg{c}{\MultSp{\iota}{I}}$ for every proper arc $I$ \dref{even-algebra} \dref{majorana-multiplet-space} \dref{proper-circle-arc}, and $j$ maps the vacuum of $A$ to $\Omega$.
+
+(b) $G$ is a finite symmetry group of $A$ \dref{net-symmetry-group}. A unitary $v$ on $H$ belongs to $G$ if and only if there are $M\in O$ and $W\in\BH{F}$ with $W\Omega=\Omega$, $Wc(f)=c(Mf)W$ for all $f\in\ell^2(\NN)^{\iota}$, where $(Mf)_i=\sum_{k\in\iota}M_{ik}f_k$, and $jv=Wj$.
+
+(c) $B$ is the net of fixed points of $G$ in $A$ along the inclusion of $K$ into $H$ \dref{fixed-point-net}. In particular $K$ is the space of all vectors that are invariant under $G$.
+
+(d) The vacuum of $B$ is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, $B$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and completely rational \dref{completely-rational-mobius-net}, its rotations have trace-class heat \dref{trace-class-rotation-heat}, and the net on the circle of $B$ \dref{local-mobius-net-to-circle-net} is Haag dual \dref{circle-net-haag-dual}.
+
+(e) For every proper arc $I$ there are $a,b\in B(I)$ with $ab\neq ba$.'''
+lean = "CftAnyons.exists_orthogonal_fixedPointNet"

@@ -75,3 +75,19 @@ notes = '''L83.3 ⟨1⟩2 and ⟨1⟩3 together. It gives the second equality of
 lean = "CftAnyons.HeatLimit.CapturesWeakLimits"
 lean_status = "project"
 uses = ["local-limits", "heat-limit-comap", "probe-family"]
+
+[[definition]]
+id = "circle-net-of-set-family"
+term = "net on the circle of a family of algebras of sets"
+statement = '''Let $X$ be a set, $H$ a complex Hilbert space and $M(S)$ a von Neumann algebra on $H$ for every $S\subseteq X$, with $M(S)\subseteq M(S')$ if $S\subseteq S'$ and $ab=ba$ for $a\in M(S)$, $b\in M(S')$ if $S\cap S'=\emptyset$. Let $p$ be a map from $X$ to the circle and $\Omega\in H$ a vector of norm one. The net on the circle of these data (\dref{circle-net}) has the algebra $M(p^{-1}(I))$ for every proper arc $I$ and the vacuum $\Omega$.'''
+notes = '''It turns the limit algebras of a lattice model (limit-net, module lattice-limit-net) into a net on the circle, so that the predicates on nets apply. For X = ℝ/ℤ the map p sends the class of t to the point at t turns (circle-turn-point). Not claimed: covariance, Haag duality, inner continuity, uniqueness, invariance or cyclicity of the vacuum. The vector is any unit vector. The map p is arbitrary, also not continuous; an arc that p misses has the algebra of the empty set. The algebras may be concentrated at one point.'''
+lean = "CftAnyons.CircleNet.ofSetFamily"
+lean_status = "project"
+uses = ["circle-net", "von-neumann-algebra", "proper-circle-arc"]
+lean_form = '''def CircleNet.ofSetFamily (𝓜 : Set X → VonNeumannAlgebra H) (hmono : Monotone 𝓜)
+    (hlocal : ∀ U V, Disjoint U V → ∀ b ∈ 𝓜 U, ∀ c ∈ 𝓜 V, Commute b c)
+    (p : X → OnePoint ℝ) (Ω : H) (hΩ : ‖Ω‖ = 1) : CircleNet H where
+  algebras := ⟨fun I ↦ 𝓜 (p ⁻¹' (I : Set (OnePoint ℝ))), fun _ _ h ↦ hmono (Set.preimage_mono h)⟩
+  locality h := hlocal _ _ (h.preimage p)
+  vacuum := Ω
+  vacuum_norm := hΩ'''
