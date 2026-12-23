@@ -1,0 +1,317 @@
+id = "chiral-ground-states"
+title = "Lattice ground states of a chiral net have no fixed correlation length and are not made by shallow circuits"
+kind = "theorem"
+strand = "limits"
+status = "verified"
+accepted_sha256 = "6398b6e9852b49bd9780dc43d95f0d77b00a62168b32eaa0e37fb767b1ff26c9"
+rows = []
+source_files = ["research/vacuum.md"]
+source_commit = "a4781da"
+lean_module = "CftAnyons.Results.Limits.ChiralGroundStates"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, f6c1b7a4"
+notes = '''Goal G5, corollaries of correlation-length-bound and circuit-depth-bound that the advisor asked for on 2026-12-23. No upstream row of its own: V2 and V2' of research/vacuum.md have the hypotheses on the net that reeh-schlieder proves here for Möbius covariant nets, and lattice combines them with L94.
+The hypotheses on the net are gone except dim H ≠ 1. It is needed for length and depth: the trivial net on ℂ is Möbius covariant, and lattice states that converge to its vacuum may have no correlations. In lattice the proof uses it, and nothing is claimed on its necessity. finrank is 0 in infinite dimension, so finrank ≠ 1 covers it. Every bound δ < 1/2 is allowed because two arcs can have any distance below half a turn, and no two arcs have a larger one.
+length and depth do not use complete rationality. It enters only in lattice, where it gives the lattice models.
+In lattice the condition of L94 that X generates the rotations is not a hypothesis, because the proof does not use it. If it holds, the realised dynamics is the rotation group. IsVacuumScalingLimit names X.
+Limits, to be kept wherever the result is quoted. (1) No criticality: a cat state on a ring of spins (the superposition of all spins up and all spins down), with all operators on the arcs as local observables, has correlations that do not decay at all, and it obeys both bounds. With flip-symmetric arc algebras it has no such correlations and violates the length bound (argument of the reviewer). (2) The decay that is excluded is one for operators on whole arcs, with one constant C(1+M)^p for all arcs. A decay of the correlations of operators on boundedly many sites is not excluded. (3) The circuits are exact, and their gates lie in the arc algebras, so they are symmetric. (4) No claim on the gap. In the units of the net the Hamiltonians h_k even have a uniform gap (L94, clause 7); the couplings grow with the ring. (5) The coefficients of the h_k are computed from the net and its heat, as in L94. This is no theorem on a Hamiltonian that is given in advance.
+The full nets of L94 are not covered in general: the space rotation of a time-zero net on the cylinder need not have positive energy, and then reeh-schlieder does not apply. If the time-zero net is the underlying net of a Möbius covariant net on the circle, as for a chiral net viewed on the cylinder (chiral-cylinder-net), lattice applies.
+Ground vectors ψ_k exist: the neutral rings are finite-dimensional and not 0, and π_k(h_k) is self-adjoint.
+Review by Claude Opus 5.6 (high): ACCEPT with three minor findings and five nits, all entered. No type changed.
+example: the net of the even part of the real free fermion.'''
+
+[[input]]
+kind = "module"
+name = "cyclic_separating"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "module"
+name = "nonscalar"
+ref = "reeh-schlieder.nonscalar"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hH : Module.finrank ℂ H ≠ 1) (I : ProperArc) :
+    ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
+
+[[input]]
+kind = "module"
+name = "length"
+ref = "correlation-length-bound.length"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
+    {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] {loc : ∀ k, ProperArc → Set (𝔄 k)}
+    {ω : ∀ k, 𝔄 k → ℂ} {A : CircleNet H} (hω : HasVacuumRepresentatives l loc ω A)
+    {I J : ProperArc} {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : δ < δ') (hIJ : I.IsSeparatedBy J δ')
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) (M : κ → ℕ) (C p : ℝ) :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ᶠ k in l, ∀ ξ : ℝ, 0 < ξ → HasCorrelationDecay (loc k) (ω k) (M k) C p ξ →
+      δ * M k ≤ ξ * (c₀ + p * Real.log (1 + M k))'''
+
+[[input]]
+kind = "module"
+name = "ground_states"
+ref = "correlation-length-bound.ground_states"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    [∀ k, FiniteDimensional ℂ (K k)] {G : Type*} [NormedAddCommGroup G]
+    [InnerProductSpace ℂ G] [CompleteSpace G]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hrep : L.Represents A)
+    (hh : ∀ k, IsSelfAdjoint (h k)) (hdyn : NetDynamics A.vacuum Rot X)
+    (hsurj : ∀ k, Function.Surjective (O.π k)) (ψ : ∀ k, K k) (E : ℕ → ℝ) (hψ : ∀ k, ‖ψ k‖ = 1)
+    (hE : ∀ k, O.π k (h k) (ψ k) = (E k : ℂ) • ψ k) (hE' : ∀ k, (E k : ℂ) • 1 ≤ O.π k (h k)) :
+    HasVacuumRepresentatives atTop (fun k I ↦ (L.arc k I : Set (O.𝔄 k)))
+      (fun k x ↦ ⟪ψ k, O.π k x (ψ k)⟫_ℂ) A'''
+
+[[input]]
+kind = "module"
+name = "depth"
+ref = "circuit-depth-bound.depth"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
+    {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] [∀ k, StarRing (𝔄 k)] [∀ k, Algebra ℂ (𝔄 k)]
+    [∀ k, StarModule ℂ (𝔄 k)] {loc : ∀ k, ProperArc → StarSubalgebra ℂ (𝔄 k)}
+    (hmono : ∀ k, Monotone (loc k))
+    (hcomm : ∀ k ⦃I J : ProperArc⦄, Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) →
+      ∀ x ∈ loc k I, ∀ y ∈ loc k J, Commute x y)
+    {ω : ∀ k, 𝔄 k → ℂ} {A : CircleNet H}
+    (hω : HasVacuumRepresentatives l (fun k I ↦ (loc k I : Set (𝔄 k))) ω A)
+    {I J : ProperArc} {δ δ' : ℝ} (hδ' : δ < δ') (hIJ : I.IsSeparatedBy J δ')
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) (M : κ → ℕ) :
+    ∀ᶠ k in l, ∀ (D : ℕ) (ρ : ℝ) (W : 𝔄 k) (ϖ : 𝔄 k → ℂ), 0 ≤ ρ →
+      IsArcCircuit (fun I ↦ (loc k I : Set (𝔄 k))) D (ρ / M k) W →
+      IsArcProductState (fun I ↦ (loc k I : Set (𝔄 k))) ϖ → (∀ x, ω k x = ϖ (star W * x * W)) →
+      δ * M k ≤ 2 * ρ * D'''
+
+[[input]]
+kind = "module"
+name = "main"
+ref = "uniform-inverse.main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] (u : UnitSite C) : ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H},
+        IsRationalVacuumNet A Rot X →
+        IsLatticeRealised u.unitaryObj.obj.1 D'.obj.1 A Rot X'''
+
+[[input]]
+kind = "module"
+name = "rational"
+ref = "uniform-inverse-completely-rational.rational"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : IsCompletelyRationalVacuumNet A Rot X) :
+    IsRationalVacuumNet A Rot X'''
+
+[[input]]
+kind = "module"
+name = "sizes"
+ref = "lattice-vacuum-limit.sizes"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
+    [DaggerCategory C]
+    {Y : C} {n d : ℕ → ℕ} {c : ℕ → ℝ} (W : LatticeSchedule Y n d c)
+    (hn : 2 ≤ n 0) (hn2 : ∀ k, n (k + 1) = 2 * n k) :
+    StrictMono W.size ∧ (∀ k, ((2 * W.m k : ℕ) : ℝ) ≤ 2 * W.logBound * (1 + Real.log (W.size k))) ∧
+      Tendsto (fun k ↦ ((2 * W.m k : ℕ) : ℝ) / W.size k) atTop (𝓝 0)'''
+
+[[input]]
+kind = "module"
+name = "example"
+ref = "majorana-completely-rational.example"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+        (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+        A.HasUniqueVacuum ∧ A.IsDiffeomorphismCovariant ∧
+        ∀ I : ProperArc, ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "separated-arcs"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-representatives"
+
+[[input]]
+kind = "definition"
+ref = "correlation-decay"
+
+[[input]]
+kind = "definition"
+ref = "arc-circuit"
+
+[[input]]
+kind = "definition"
+ref = "arc-product-state"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "lattice-realisation"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule"
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule-size"
+
+[[input]]
+kind = "definition"
+ref = "lattice-vacuum-model"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[output]]
+name = "length"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hH : Module.finrank ℂ H ≠ 1)
+    {κ : Type*} {l : Filter κ}
+    {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] {loc : ∀ k, ProperArc → Set (𝔄 k)}
+    {ω : ∀ k, 𝔄 k → ℂ} (hω : HasVacuumRepresentatives l loc ω A.toCircleNet)
+    {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 2) (M : κ → ℕ) (C p : ℝ) :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ᶠ k in l, ∀ ξ : ℝ, 0 < ξ → HasCorrelationDecay (loc k) (ω k) (M k) C p ξ →
+      δ * M k ≤ ξ * (c₀ + p * Real.log (1 + M k))'''
+statement = '''Let $A$ be a M\"obius covariant net on the circle (\dref{local-mobius-net}) on a Hilbert space $H$ whose dimension is not $1$. Let $l$ be a filter on a set of indices $k$. For every $k$ let $O_k$ be a unital normed algebra with a set $O_k(I)\subseteq O_k$ for every proper arc $I$ (\dref{proper-circle-arc}), $\omega_k\colon O_k\to\CC$ a function and $M_k\in\NN$. Let the $\omega_k$ converge along $l$ to the vacuum of the underlying net (\dref{local-mobius-net-to-circle-net}) with bounded local representatives (\dref{vacuum-representatives}). Let $0<\delta<\frac12$ and $C,p\in\RR$. There is $c_0>0$ such that for all large $k$ and every $\xi>0$: if the correlations of $\omega_k$ on the ring of $M_k$ sites decay with the length $\xi$ and the constants $C,p$ (\dref{correlation-decay}), then $$\delta M_k\le\xi\,(c_0+p\log(1+M_k)).$$ The constant $c_0$ and the first index may depend on everything except $\xi$.'''
+lean = "CftAnyons.LocalMobiusNet.exists_forall_correlationLength_ge"
+
+[[output]]
+name = "depth"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hH : Module.finrank ℂ H ≠ 1)
+    {κ : Type*} {l : Filter κ}
+    {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] [∀ k, StarRing (𝔄 k)] [∀ k, Algebra ℂ (𝔄 k)]
+    [∀ k, StarModule ℂ (𝔄 k)] {loc : ∀ k, ProperArc → StarSubalgebra ℂ (𝔄 k)}
+    (hmono : ∀ k, Monotone (loc k))
+    (hcomm : ∀ k ⦃I J : ProperArc⦄, Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)) →
+      ∀ x ∈ loc k I, ∀ y ∈ loc k J, Commute x y)
+    {ω : ∀ k, 𝔄 k → ℂ}
+    (hω : HasVacuumRepresentatives l (fun k I ↦ (loc k I : Set (𝔄 k))) ω A.toCircleNet)
+    {δ : ℝ} (hδ : δ < 1 / 2) (M : κ → ℕ) :
+    ∀ᶠ k in l, ∀ (D : ℕ) (ρ : ℝ) (W : 𝔄 k) (ϖ : 𝔄 k → ℂ), 0 ≤ ρ →
+      IsArcCircuit (fun I ↦ (loc k I : Set (𝔄 k))) D (ρ / M k) W →
+      IsArcProductState (fun I ↦ (loc k I : Set (𝔄 k))) ϖ → (∀ x, ω k x = ϖ (star W * x * W)) →
+      δ * M k ≤ 2 * ρ * D'''
+statement = '''Let $A$ be a M\"obius covariant net on the circle (\dref{local-mobius-net}) on a Hilbert space $H$ whose dimension is not $1$. Let $l$ be a filter on a set of indices $k$. Let $O_k$ be unital normed star algebras with star subalgebras $O_k(I)$ for all proper arcs $I$ (\dref{proper-circle-arc}), with $O_k(I)\subseteq O_k(J)$ for $I\subseteq J$ and $xy=yx$ for $x\in O_k(I)$, $y\in O_k(J)$ and disjoint $I,J$. Let $\omega_k\colon O_k\to\CC$ be functions and $M_k\in\NN$. Let the $\omega_k$ converge along $l$ to the vacuum of the underlying net (\dref{local-mobius-net-to-circle-net}) with bounded local representatives (\dref{vacuum-representatives}). Let $\delta<\frac12$. For all large $k$ the following holds. Let $D\in\NN$, $\rho\ge0$, let $V\in O_k$ be a circuit of depth $D$ with gates of length $\rho/M_k$ (\dref{arc-circuit}) and $\varpi\colon O_k\to\CC$ a function without correlations between disjoint arcs (\dref{arc-product-state}), with $\omega_k(x)=\varpi(\adj VxV)$ for all $x\in O_k$. Then $$\delta M_k\le2\rho D.$$ For $\delta\le0$ and for $M_k=0$ nothing is claimed.'''
+lean = "CftAnyons.LocalMobiusNet.eventually_circuitDepth_ge"
+
+[[output]]
+name = "lattice"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+        IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X →
+        Module.finrank ℂ H ≠ 1 →
+        ∃ (T : FiniteSpinTower A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X)
+          (W : LatticeSchedule u.unitaryObj.obj.1 T.n T.d T.c)
+          (𝓛 : LatticeVacuumModel u.unitaryObj.obj.1 D'.obj.1 T W)
+          (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
+          (j : ∀ k, NeutralRing C u.unitaryObj.obj.1 (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
+          (σ : ∀ k, StageAlgebra C u.unitaryObj.obj.1 (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
+          StrictMono W.size ∧ IsVacuumScalingLimit 𝓛.loc 𝓛.h A.toCircleNet X j J σ ∧
+          ∀ (ψ : ∀ k, NeutralRing C u.unitaryObj.obj.1 (W.size k)) (E : ℕ → ℝ), (∀ k, ‖ψ k‖ = 1) →
+            (∀ k, stageProjection u.unitaryObj.obj.1 _ (𝓛.h k) (ψ k) = (E k : ℂ) • ψ k) →
+            (∀ k, (E k : ℂ) • 1 ≤ stageProjection u.unitaryObj.obj.1 _ (𝓛.h k)) →
+            (∀ δ c p : ℝ, 0 < δ → δ < 1 / 2 → ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ᶠ k in atTop, ∀ ξ : ℝ, 0 < ξ →
+              HasCorrelationDecay
+                (fun I ↦ (𝓛.loc.arc k I : Set (StageAlgebra C u.unitaryObj.obj.1 (W.size k))))
+                (fun x ↦ ⟪ψ k, stageProjection u.unitaryObj.obj.1 _ x (ψ k)⟫_ℂ) (W.size k) c p ξ →
+              δ * W.size k ≤ ξ * (c₀ + p * Real.log (1 + W.size k))) ∧
+            ∀ δ : ℝ, δ < 1 / 2 → ∀ᶠ k in atTop, ∀ (D : ℕ) (ρ : ℝ)
+              (V : StageAlgebra C u.unitaryObj.obj.1 (W.size k))
+              (ϖ : StageAlgebra C u.unitaryObj.obj.1 (W.size k) → ℂ), 0 ≤ ρ →
+              IsArcCircuit
+                (fun I ↦ (𝓛.loc.arc k I : Set (StageAlgebra C u.unitaryObj.obj.1 (W.size k)))) D
+                (ρ / W.size k) V →
+              IsArcProductState
+                (fun I ↦ (𝓛.loc.arc k I : Set (StageAlgebra C u.unitaryObj.obj.1 (W.size k)))) ϖ →
+              (∀ x, ⟪ψ k, stageProjection u.unitaryObj.obj.1 _ x (ψ k)⟫_ℂ =
+                ϖ (star V * x * V)) →
+              δ * W.size k ≤ 2 * ρ * D'''
+statement = '''Let $\cat$ be a unitary fusion category and $u$ a unit site of $\cat$ with object $Y$ (\dref{unit-site}, \dref{unit-site-object}). There are an object $D'$ of the unitary centre and a standard solution of $Y$ with the underlying object of $D'$ which is a solution in the centre (\dref{central-solution}), such that the following holds for every M\"obius covariant net $A$ on the circle (\dref{local-mobius-net}) on a Hilbert space $H$ whose dimension is not $1$ and for every $X$ such that the underlying net with $X$ and with $R(x)$ the rotation of $A$ by $x$ turns is a completely rational vacuum net (\dref{completely-rational-vacuum-net}).
+There are a finite spin tower (\dref{finite-spin-tower}), a lattice schedule on $Y$ (\dref{lattice-schedule}) whose ring sizes $M_k$ (\dref{lattice-schedule-size}) increase strictly, a lattice vacuum model for them (\dref{lattice-vacuum-model}) with stage algebras $O_k$ (\dref{stage-algebra}), their representations $\pi_k$ on the neutral rings (\dref{stage-projection}, \dref{neutral-ring}), the algebras $O_k(I)$ of the arcs and Hamiltonians $h_k$, and a vacuum scaling limit of the model for $A$ and $X$ (\dref{vacuum-scaling-limit}). Let $\psi_k$ be unit vectors with $\pi_k(h_k)\psi_k=E_k\psi_k$ and $\pi_k(h_k)\ge E_k\one$, $E_k\in\RR$, and $\omega_k(x)=\ip{\psi_k}{\pi_k(x)\psi_k}$.
+(length) Let $0<\delta<\frac12$ and $C,p\in\RR$. There is $c_0>0$ such that for all large $k$ and every $\xi>0$: if the correlations of $\omega_k$ on the ring of $M_k$ sites decay with the length $\xi$ and the constants $C,p$ (\dref{correlation-decay}), then $\delta M_k\le\xi\,(c_0+p\log(1+M_k))$.
+(depth) Let $\delta<\frac12$. For all large $k$ the following holds. Let $D\in\NN$, $\rho\ge0$, let $V\in O_k$ be a circuit of depth $D$ with gates of length $\rho/M_k$ (\dref{arc-circuit}) and $\varpi\colon O_k\to\CC$ a function without correlations between disjoint arcs (\dref{arc-product-state}), with $\omega_k(x)=\varpi(\adj VxV)$ for all $x\in O_k$. Then $$\delta M_k\le2\rho D.$$
+The solution is chosen before the net; the tower, the schedule, the model and the limit depend on $A$ and $X$, and the first indices and $c_0$ also on the $\psi_k$. The gates are natural families on arcs, that is symmetric gates, and the circuits are exact. Nothing is claimed on the energy gap of a lattice Hamiltonian in units of its couplings, and the statement does not say that the models are critical: a cat state on a ring of spins, with all operators on the arcs as local observables, obeys both bounds too.'''
+lean = "CategoryTheory.Center.exists_lattice_groundState_bounds"
+
+[[output]]
+name = "example"
+type = ''':
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (A : LocalMobiusNet H) (X : H →L[ℂ] H),
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+        Module.finrank ℂ H ≠ 1'''
+statement = '''There are a complex Hilbert space $H$ whose dimension is not $1$, a M\"obius covariant net $A$ on $H$ (\dref{local-mobius-net}) and $X\in\BH{H}$ such that the underlying net with $X$ and with $R(x)$ the rotation of $A$ by $x$ turns is a completely rational vacuum net (\dref{completely-rational-vacuum-net}).'''
+lean = "CftAnyons.exists_completelyRational_finrank_ne_one"

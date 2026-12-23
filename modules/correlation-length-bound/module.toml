@@ -1,0 +1,255 @@
+id = "correlation-length-bound"
+title = "V2: lattice states that converge to a vacuum have no short correlation length"
+kind = "theorem"
+strand = "limits"
+status = "verified"
+accepted_sha256 = "ff45eebadd20183b32c4b4596645c7fc48215878b31b95c57cafbe91c8cdb954"
+rows = ["V2"]
+source_files = ["research/vacuum.md", "research/reviews/vacuum.md"]
+source_commit = "a4781da"
+lean_module = "CftAnyons.Results.Limits.CorrelationLengthBound"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (xhigh)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, d4842ec3"
+notes = '''Goal G5. V2 with other hypotheses than the source: bounded local representatives of the operators of the net (vacuum-representatives) in place of one local inductive system with converging states, and arcs of a circle in place of intervals. The argument is the same. The constant δM - 1 of the source is δM here, because gaps are measured in turns and the arcs may be chosen a little larger; δ is any number below the separation of the arcs. ω is any function; positivity is not used. The bound (H5) of the source for supports of size a and b implies correlation-decay, see there.
+For p ≥ 0 the statement excludes a correlation length of smaller order than M/log M along every subsequence. For p = 0 it is at least of the order M. It says nothing on the decay for operators on few sites, which can be exponential with a short length for a state whose long-range correlations sit in large blocks (example after V2 in the source).
+It does not say that the gap of the Hamiltonians closes: that would need exponential clustering from a gap, which is not in the library. For the models of L94 the unscaled Hamiltonians and their terms are not bounded uniformly in k. The conclusion is not criticality: long-range order has it too, as the state (|0…0⟩+|1…1⟩)/√2 on a ring of spins shows, with all operators on the arcs as local observables. Nothing is said on power laws, on a central charge or on uniqueness of the ground state. In the proof c₀ does not depend on p, and the first index depends neither on C nor on p.
+rings: the models of lattice-vacuum-limit.limit satisfy all hypotheses on the model (local representatives, surjective stage representations, a vacuum scaling limit). The two hypotheses on the net are not among those of L94 and stay visible. rings is not empty: the even part of the real free fermion is a completely rational vacuum net (majorana-completely-rational.realised), so by uniform-inverse-completely-rational it has a lattice vacuum model on every unit site, and rings applies to it for any two arcs with disjoint closures.
+Which nets of the library satisfy the hypotheses on the net (Ω cyclic for A(I), A(J) not scalar): the net of the even part of the real free fermion, for any two disjoint arcs (product-correlations.fermion). A net with cyclic vacuum for every arc (circle-net-cyclic-separating) satisfies the first. The trivial net on ℂ does not satisfy the second. The ultralocal net fails the first: its vacuum is a product vector and not cyclic for any arc (notes of ultralocal-net). It is a completely rational vacuum net in the sense of the library, so the hypotheses on the net do not follow from those of L94. For Möbius covariant nets with dim H ≠ 1 the module reeh-schlieder proves both.
+Checked against the shape of the critical Ising ring (tranche star): 𝔄_k the operators on the ring, 𝔄_k(I) the even algebra of the vectors of the sites with turn point in I, ω_k the ground state. To be proved for it: vacuum-representatives, and the two hypotheses on the net of two branches. Cyclicity is even-algebra-rules.cyclic, because the complex span of the two-branch space of an arc is dense; that some generator c(f)c(g) is not scalar is not covered by product-correlations.fermion, which has one branch. M counts the Majorana sites, twice the number of Ising spins.'''
+
+[[input]]
+kind = "module"
+name = "correlated"
+ref = "product-correlations.correlated"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {I J : ProperArc}
+    (hIJ : Disjoint (I : Set (OnePoint ℝ)) (J : Set (OnePoint ℝ)))
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) :
+    ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras J,
+      ⟪A.vacuum, a (b A.vacuum)⟫_ℂ ≠ ⟪A.vacuum, a A.vacuum⟫_ℂ * ⟪A.vacuum, b A.vacuum⟫_ℂ'''
+
+[[input]]
+kind = "module"
+name = "representatives"
+ref = "scaling-limit-products.representatives"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hrep : L.Represents A) ⦃I₀ I : ProperArc⦄
+    (hI : I₀.CompactlyInside I) (a : H →L[ℂ] H) (ha : a ∈ A.algebras I₀) :
+    ∃ (x : ∀ k, O.𝔄 k) (M : ℝ), (∀ᶠ k in atTop, x k ∈ L.arc k I) ∧ (∀ k, ‖x k‖ ≤ M) ∧
+      (∀ ξ, Tendsto (fun k ↦ σ k (x k) (J ξ)) atTop (𝓝 (J (a ξ)))) ∧
+      ∀ ξ, Tendsto (fun k ↦ σ k (star (x k)) (J ξ)) atTop (𝓝 (J (adjoint a ξ)))'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "scaling-limit-vacuum.vacuum"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hh : ∀ k, IsSelfAdjoint (h k))
+    (hdyn : NetDynamics A.vacuum Rot X) (hsurj : ∀ k, Function.Surjective (O.π k)) :
+    Set.centralizer (⋃ k, Set.range (σ k)) ⊆ Set.range (fun z : ℂ ↦ z • (1 : G →L[ℂ] G)) ∧
+    Dense (⋃ k, Set.range fun a : O.𝔄 k ↦ σ k a (J A.vacuum)) ∧
+    ∀ (ω : ∀ k, K k) (E : ℕ → ℝ), (∀ k, ‖ω k‖ = 1) → (∀ k, O.π k (h k) (ω k) = (E k : ℂ) • ω k) →
+      (∀ k, (E k : ℂ) • 1 ≤ O.π k (h k)) →
+      Tendsto E atTop (𝓝 0) ∧
+      (∃ θ : ℕ → ℂ, (∀ k, ‖θ k‖ = 1) ∧ Tendsto (fun k ↦ θ k • j k (ω k)) atTop (𝓝 (J A.vacuum))) ∧
+      (∃ s : ℝ, 0 < s ∧ ∀ᶠ k in atTop, ∀ ψ : K k, ⟪ω k, ψ⟫_ℂ = 0 →
+        (E k + s) * ‖ψ‖ ^ 2 ≤ (⟪ψ, O.π k (h k) ψ⟫_ℂ).re) ∧
+      ∀ m (x : ∀ k, O.𝔄 k), (∀ k, m ≤ k → x (k + 1) = O.α k (x k)) →
+        Tendsto (fun k ↦ ⟪ω k, O.π k (x k) (ω k)⟫_ℂ) atTop
+          (𝓝 ⟪J A.vacuum, σ m (x m) (J A.vacuum)⟫_ℂ)'''
+
+[[input]]
+kind = "module"
+name = "fermion"
+ref = "product-correlations.fermion"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))))
+    (hΩ : j A.vacuum = Ω) (I : ProperArc) :
+    Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))) ∧
+      ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "separated-arcs"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "correlation-decay"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-representatives"
+
+[[input]]
+kind = "definition"
+ref = "vacuum-scaling-limit"
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-observable-tower"
+
+[[input]]
+kind = "definition"
+ref = "local-representatives"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "lattice-vacuum-model"
+
+[[input]]
+kind = "definition"
+ref = "lattice-vacuum-model-observables"
+
+[[input]]
+kind = "definition"
+ref = "finite-spin-tower"
+
+[[input]]
+kind = "definition"
+ref = "lattice-schedule"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[output]]
+name = "length"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
+    {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] {loc : ∀ k, ProperArc → Set (𝔄 k)}
+    {ω : ∀ k, 𝔄 k → ℂ} {A : CircleNet H} (hω : HasVacuumRepresentatives l loc ω A)
+    {I J : ProperArc} {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : δ < δ') (hIJ : I.IsSeparatedBy J δ')
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) (M : κ → ℕ) (C p : ℝ) :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ᶠ k in l, ∀ ξ : ℝ, 0 < ξ → HasCorrelationDecay (loc k) (ω k) (M k) C p ξ →
+      δ * M k ≤ ξ * (c₀ + p * Real.log (1 + M k))'''
+statement = '''Let $l$ be a filter on a set of indices $k$. For every $k$ let $O_k$ be a normed ring, $O_k(I)\subseteq O_k$ a set for every proper arc $I$ (\dref{proper-circle-arc}), $\omega_k\colon O_k\to\CC$ a function and $M_k\in\NN$. Let $A$ be a net on the circle (\dref{circle-net}) with vacuum $\Omega$, and let the $\omega_k$ converge along $l$ to the vacuum of $A$ with bounded local representatives (\dref{vacuum-representatives}). Let $0<\delta<\delta'$ and let $I,J$ be arcs separated by $\delta'$ (\dref{separated-arcs}) such that the set $\{a\Omega:a\in A(I)\}$ is dense and that $A(J)$ has an element that is not a multiple of $\one$. For all $C,p\in\RR$ there is $c_0>0$ such that for all large $k$ and every $\xi>0$: if the correlations of $\omega_k$ on the ring of $M_k$ sites decay with the length $\xi$ and the constants $C,p$ (\dref{correlation-decay}), then $$\delta M_k\le\xi\,\bigl(c_0+p\log(1+M_k)\bigr).$$
+The constant $c_0$ and the first index depend on the net, the arcs, the states, $\delta$, $\delta'$, $C$ and $p$ and are not explicit. The two hypotheses on the net hold for the even part of the real free fermion and any two disjoint arcs (\mref{product-correlations.fermion}). The second one fails for the trivial net on $\CC$, whose algebras are scalar; states without correlations converge to its vacuum, and for them the conclusion is false. The decay is that of operators on whole arcs, whose number of sites grows with $M_k$: a state whose operators on boundedly many sites have a short correlation length is not excluded. Nothing is said on a gap of the Hamiltonians.'''
+lean = "CftAnyons.HasVacuumRepresentatives.exists_forall_correlationLength_ge"
+
+[[output]]
+name = "unbounded"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {κ : Type*} {l : Filter κ}
+    {𝔄 : κ → Type*} [∀ k, NormedRing (𝔄 k)] {loc : ∀ k, ProperArc → Set (𝔄 k)}
+    {ω : ∀ k, 𝔄 k → ℂ} {A : CircleNet H} (hω : HasVacuumRepresentatives l loc ω A)
+    {I J : ProperArc} {δ : ℝ} (hδ : 0 < δ) (hIJ : I.IsSeparatedBy J δ)
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hJ : ∃ b ∈ A.algebras J, ∀ z : ℂ, b ≠ z • 1) {M : κ → ℕ} (hM : Tendsto M l atTop) (C p ξ : ℝ)
+    (hξ : 0 < ξ) :
+    ∀ᶠ k in l, ¬HasCorrelationDecay (loc k) (ω k) (M k) C p ξ'''
+statement = '''Let $l$ be a filter on a set of indices $k$. For every $k$ let $O_k$ be a normed ring, $O_k(I)\subseteq O_k$ a set for every proper arc $I$ (\dref{proper-circle-arc}), $\omega_k\colon O_k\to\CC$ a function and $M_k\in\NN$. Let $A$ be a net on the circle (\dref{circle-net}) with vacuum $\Omega$, and let the $\omega_k$ converge along $l$ to the vacuum of $A$ with bounded local representatives (\dref{vacuum-representatives}). Let $\delta>0$ and let $I,J$ be arcs separated by $\delta$ (\dref{separated-arcs}) such that the set $\{a\Omega:a\in A(I)\}$ is dense and that $A(J)$ has an element that is not a multiple of $\one$. Let $M_k\to\infty$ along $l$. For all $C,p\in\RR$ and $\xi>0$, for all large $k$ the correlations of $\omega_k$ do not decay with the length $\xi$ and the constants $C,p$ (\dref{correlation-decay}).'''
+lean = "CftAnyons.HasVacuumRepresentatives.not_hasCorrelationDecay"
+
+[[output]]
+name = "vectors"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    [∀ k, FiniteDimensional ℂ (K k)] {G : Type*} [NormedAddCommGroup G]
+    [InnerProductSpace ℂ G] [CompleteSpace G]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hrep : L.Represents A) (ψ : ∀ k, K k)
+    (θ : ℕ → ℂ) (hθ : ∀ k, ‖θ k‖ = 1)
+    (hψ : Tendsto (fun k ↦ θ k • j k (ψ k)) atTop (𝓝 (J A.vacuum))) :
+    HasVacuumRepresentatives atTop (fun k I ↦ (L.arc k I : Set (O.𝔄 k)))
+      (fun k x ↦ ⟪ψ k, O.π k x (ψ k)⟫_ℂ) A'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower $O_k,\pi_k$ (\dref{local-observable-tower}) with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ with vacuum $\Omega$ and $X$, and let the tower represent $A$ locally (\dref{local-representatives}). Let $\psi_k\in\Hst{k}$ and $\theta_k\in\CC$ with $\abs{\theta_k}=1$ and $\theta_kj_k\psi_k\to J\Omega$. Then the functions $x\mapsto\ip{\psi_k}{\pi_k(x)\psi_k}$ on $O_k$ converge for $k\to\infty$ to the vacuum of $A$ with bounded local representatives (\dref{vacuum-representatives}).'''
+lean = "CftAnyons.IsVacuumScalingLimit.hasVacuumRepresentatives"
+
+[[output]]
+name = "ground_states"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    [∀ k, FiniteDimensional ℂ (K k)] {G : Type*} [NormedAddCommGroup G]
+    [InnerProductSpace ℂ G] [CompleteSpace G]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G} {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit L h A X j J σ) (hrep : L.Represents A)
+    (hh : ∀ k, IsSelfAdjoint (h k)) (hdyn : NetDynamics A.vacuum Rot X)
+    (hsurj : ∀ k, Function.Surjective (O.π k)) (ψ : ∀ k, K k) (E : ℕ → ℝ) (hψ : ∀ k, ‖ψ k‖ = 1)
+    (hE : ∀ k, O.π k (h k) (ψ k) = (E k : ℂ) • ψ k) (hE' : ∀ k, (E k : ℂ) • 1 ≤ O.π k (h k)) :
+    HasVacuumRepresentatives atTop (fun k I ↦ (L.arc k I : Set (O.𝔄 k)))
+      (fun k x ↦ ⟪ψ k, O.π k x (ψ k)⟫_ℂ) A'''
+statement = '''Let $G,j_k,J,\sigma_k$ be a vacuum scaling limit (\dref{vacuum-scaling-limit}) of a local observable tower $O_k,\pi_k$ (\dref{local-observable-tower}) with finite-dimensional stages $\Hst{k}$ and elements $h_k$, for the net $A$ with vacuum $\Omega$ and $X$, and let the tower represent $A$ locally (\dref{local-representatives}). Let the $h_k$ be self-adjoint, $X$ a heat for the vacuum of $A$ and unitaries $R(x)$ (\dref{net-dynamics}) and every $\pi_k$ surjective. Let $\psi_k\in\Hst{k}$ be unit vectors with $\pi_k(h_k)\psi_k=E_k\psi_k$ and $\pi_k(h_k)\ge E_k\one$, $E_k\in\RR$. Then the states $x\mapsto\ip{\psi_k}{\pi_k(x)\psi_k}$ converge for $k\to\infty$ to the vacuum of $A$ with bounded local representatives (\dref{vacuum-representatives}).'''
+lean = "CftAnyons.IsVacuumScalingLimit.hasVacuumRepresentatives_ground"
+
+[[output]]
+name = "rings"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C]
+    [IsUnitaryFusionCategory C] {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {A : CircleNet H}
+    {Rot : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} {T : FiniteSpinTower A Rot X}
+    {W : LatticeSchedule Y T.n T.d T.c} (𝓛 : LatticeVacuumModel Y Y' T W)
+    (hrep : 𝓛.loc.Represents A) (hsurj : ∀ k, Function.Surjective (𝓛.obs.π k)) {G : Type*}
+    [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    {j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G}
+    {σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)}
+    (Q : IsVacuumScalingLimit 𝓛.loc 𝓛.h A X j J σ) (hdyn : NetDynamics A.vacuum Rot X)
+    {I I' : ProperArc} {δ δ' : ℝ} (hδ : 0 < δ) (hδ' : δ < δ') (hI : I.IsSeparatedBy I' δ')
+    (hcyc : Dense ((fun a : H →L[ℂ] H ↦ a A.vacuum) '' (A.algebras I : Set (H →L[ℂ] H))))
+    (hI' : ∃ b ∈ A.algebras I', ∀ z : ℂ, b ≠ z • 1)
+    (ψ : ∀ k, NeutralRing C Y (W.size k)) (E : ℕ → ℝ) (hψ : ∀ k, ‖ψ k‖ = 1)
+    (hE : ∀ k, stageProjection Y _ (𝓛.h k) (ψ k) = (E k : ℂ) • ψ k)
+    (hE' : ∀ k, (E k : ℂ) • 1 ≤ stageProjection Y _ (𝓛.h k)) (c p : ℝ) :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ᶠ k in atTop, ∀ ξ : ℝ, 0 < ξ →
+      HasCorrelationDecay (fun I ↦ (𝓛.loc.arc k I : Set (StageAlgebra C Y (W.size k))))
+        (fun x ↦ ⟪ψ k, stageProjection Y _ x (ψ k)⟫_ℂ) (W.size k) c p ξ →
+      δ * W.size k ≤ ξ * (c₀ + p * Real.log (1 + W.size k))'''
+statement = '''Let $Q$ be a lattice vacuum model (\dref{lattice-vacuum-model}) of a net $A$ on a site $Y$, for a finite spin tower (\dref{finite-spin-tower}) and a lattice schedule (\dref{lattice-schedule}), with rings of $M_k$ sites, stage algebras $O_k$ (\dref{stage-algebra}), their representations $\pi_k$ on the neutral rings (\dref{stage-projection}, \dref{neutral-ring}), the algebras $O_k(I)$ of the arcs and Hamiltonians $h_k$. Let it represent $A$ locally (\dref{local-representatives}), let every $\pi_k$ be surjective, let $X$ be a heat for the vacuum of $A$ and its rotations (\dref{net-dynamics}), and let there be a vacuum scaling limit of $Q$ for $A$ and $X$ (\dref{vacuum-scaling-limit}). Let $\psi_k$ be unit vectors with $\pi_k(h_k)\psi_k=E_k\psi_k$ and $\pi_k(h_k)\ge E_k\one$, $E_k\in\RR$, and $\omega_k(x)=\ip{\psi_k}{\pi_k(x)\psi_k}$. Let $0<\delta<\delta'$ and let $I,J$ be arcs separated by $\delta'$ (\dref{separated-arcs}) such that the set $\{a\Omega:a\in A(I)\}$ is dense and that $A(J)$ has an element that is not a multiple of $\one$. For all $C,p\in\RR$ there is $c_0>0$ such that for all large $k$ and every $\xi>0$: if the correlations of $\omega_k$ decay with the length $\xi$ and the constants $C,p$ (\dref{correlation-decay}), then $\delta M_k\le\xi(c_0+p\log(1+M_k))$.'''
+lean = "CategoryTheory.Center.LatticeVacuumModel.correlationLength_ge"
