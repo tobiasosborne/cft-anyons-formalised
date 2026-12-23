@@ -6,7 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.PairWord
-public import CftAnyons.Results.Carrier.SectorClockLocal.Gates
+public import CftAnyons.Results.Carrier.SectorClockLocal
 public import CftAnyons.Results.Fusion.ObjectWords
 
 /-!
