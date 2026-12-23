@@ -1,0 +1,181 @@
+id = "ramond-vacuum-orbit"
+title = "The vectors into which the Möbius maps move the vacuum of the periodic fermion"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "4d0b2315c6337efc19ab9eeacd4966b7ceb26b8221754e3b987f8cfa52383094"
+rows = []
+source_files = ["briefs/g12-ramond.md"]
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.RamondVacuumOrbit"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, ec1d3312"
+notes = '''Goal G12, part 2, briefs/g12-ramond.md, §6. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
+Here the number 1/16 is computed. Φ(w) = Σ wⁿ L₋₁ⁿΩ₂/n!. L₋₁Ω₂ = ½ψ₋₁ψ₀Ω₂ has the squared norm 1/8, and [L₁, L₋₁] = 2L₀ then gives ‖L₋₁ⁿΩ₂‖² = n!·(1/8)(1/8+1)…(1/8+n−1), hence the exponent −1/8 = −2·(1/16) in (b). The factor ½ is the weight of the field and ψ₀² = ½ the zero mode. The operators L₋₁, L₀, L₁ are those of fermion-virasoro for integer energies (ε = 0). There the constant 1/16 stands in the definition of L₀; the relation [L₁, L₋₁] = 2L₀ shows that no other constant is possible.
+(c) says that Φ(g·0) is, up to its norm, annihilated by the annihilation operators of the fields moved by g. That it is cyclic for them, which the unitary of g needs too, is shown in ramond-mobius-representation.
+Numerical checks on 12 modes by the author, the prover and the reviewer: the norms, (b), and (c) with the opposite signs as a control.'''
+
+[[input]]
+kind = "module"
+name = "ramond_one_particle_function"
+ref = "ramond-one-particle.function"
+type = ''':
+    (∀ k : TurnL2, (∀ᵐ t, starRingEnd ℂ (k t) = k t) → ∃ y, IsRamondVector k y) ∧
+    (∀ y : lp (fun _ : ℕ ↦ ℂ) 2, (y 0).im = 0 → ∃ k, IsRamondVector k y) ∧
+    (∀ (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → (y 0).im = 0) ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
+        (inner ℂ y y').re = (inner ℂ k k').re'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_mode"
+ref = "fermion-virasoro.mode"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) (m k : ℤ) :
+    ⁅hψ.virasoro m, ψ k⁆ = -((m : ℂ) / 2 + (k + ε / 2)) • ψ (k + m)'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_relations"
+ref = "fermion-virasoro.relations"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) :
+    IsVirasoro ℂ hψ.virasoro ((2 : ℂ)⁻¹ • (1 : Module.End ℂ V))'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_vacuum"
+ref = "fermion-virasoro.vacuum"
+type = '''{V : Type*} [AddCommGroup V] [Module ℂ V] {ε : ℤ} {ψ : ℤ → Module.End ℂ V}
+    (hψ : IsFermionModes ε ψ) {Ω : V}
+    (hΩ : ∀ k : ℤ, 0 < 2 * k + ε → ψ k Ω = 0) :
+    (∀ n : ℤ, 1 ≤ n → hψ.virasoro n Ω = 0) ∧
+      hψ.virasoro 0 Ω = (if Even ε then (16 : ℂ)⁻¹ else 0) • Ω ∧
+      (Odd ε → hψ.virasoro (-1) Ω = 0)'''
+
+[[input]]
+kind = "module"
+name = "fermion_virasoro_adjoint"
+ref = "fermion-virasoro.adjoint"
+type = '''{ε : ℤ}
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+    {ψ : ℤ → Module.End ℂ V} (hψ : IsFermionModes ε ψ)
+    (h : ∀ k v w, inner ℂ (ψ k v) w = inner ℂ v (ψ (-k - ε) w)) (n : ℤ) (v w : V) :
+    inner ℂ (hψ.virasoro n v) w = inner ℂ v (hψ.virasoro (-n) w)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f g : h) :
+    c f * c g + c g * c f = ((2 * (inner ℂ f g).re : ℝ) : ℂ) • 1'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_norm"
+ref = "fock-representation-rules.norm"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) (f : h) :
+    ‖c f‖ = ‖f‖'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "fock_representation_rules_parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "definition"
+ref = "fermion-modes"
+
+[[input]]
+kind = "definition"
+ref = "fermion-virasoro-operators"
+
+[[input]]
+kind = "definition"
+ref = "finite-mode-space"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
+
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "ramond-vector"
+
+[[input]]
+kind = "definition"
+ref = "ramond-action"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "cayley-alpha"
+
+[[input]]
+kind = "definition"
+ref = "cayley-beta"
+
+[[input]]
+kind = "definition"
+ref = "disc-action"
+
+[[output]]
+name = "exists"
+type = '''{F₂ K : Type*} [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) :
+    ∃ Φ : ℂ → F₂, Φ 0 = Ω₂ ∧ ContinuousOn Φ (Metric.ball 0 1) ∧
+      (∀ w ∈ Metric.ball (0 : ℂ) 1, Φ w ∈ Set.range j₂) ∧
+      (∀ w ∈ Metric.ball (0 : ℂ) 1, ∀ z ∈ Metric.ball (0 : ℂ) 1, inner ℂ (Φ w) (Φ z) =
+        Complex.exp (-(1 / 8) * Complex.log (1 - starRingEnd ℂ w * z))) ∧
+      ∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y : lp (fun _ : ℕ ↦ ℂ) 2,
+          c₂ (r y) (Φ (discAct g.1.1 0)) +
+            Complex.I • c₂ (r (Complex.I • y)) (Φ (discAct g.1.1 0)) = 0'''
+statement = '''Let $(c_2,\Omega_2)$ be a Fock representation of $\ell^2(\NN)$ on $F_2$ \dref{fock-representation} with the even part $j_2\colon K\to F_2$ \dref{fock-even-part}, and $D=\{w\in\CC:\abs{w}<1\}$. There is a map $\Phi\colon D\to F_2$ such that
+(a) $\Phi$ is continuous, $\Phi(0)=\Omega_2$, and $\Phi(w)$ is in the range of $j_2$ for all $w\in D$,
+(b) $\ip{\Phi(w)}{\Phi(z)}=(1-\conj{w}z)^{-1/8}$ for all $w,z\in D$, with the principal branch,
+(c) if $r$ is the action of an element $(g,f)$ of the covering group on the periodic vectors \dref{ramond-action} and $w=g\cdot0$ \dref{disc-action}, then $c_2(ry)\Phi(w)+\ii\,c_2(r(\ii y))\Phi(w)=0$ for all $y\in\ell^2(\NN)$.'''
+lean = "CftAnyons.IsFockRep.exists_ramond_orbit"

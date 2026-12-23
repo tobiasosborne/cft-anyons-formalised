@@ -1,0 +1,65 @@
+id = "static-schedule"
+title = "The numbers of the static tower"
+kind = "lemma"
+strand = "fusion"
+status = "verified"
+accepted_sha256 = "fb96103480797c1f9a0163236b8da9bd0697005576266d828439168743e52177"
+rows = ["A21"]
+source_files = ["research/static-tower.md", "research/reviews/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Fusion.StaticSchedule"
+prover = "Claude Opus 5.6 (high)"
+review_waived = "research/reviews/static-tower.md @ ef53f4f"
+reviewer = ""
+statements_checked = "Claude Opus 5.6, 2026-12-23, 9860f8c9"
+notes = '''A21 §1 and §2, the choice of the spacings R_k and of m = O(log R). The constant a of the bound m_k ≤ a(1 + log(n_k R_k)) depends only on the site and comes first. So the thresholds R₀ may depend on it, as static-vacuum-limit needs. No bound on R_k from above.'''
+
+[[input]]
+kind = "definition"
+ref = "static-schedule"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "unit-word"
+
+[[input]]
+kind = "definition"
+ref = "block-power-iso"
+
+[[input]]
+kind = "definition"
+ref = "chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "link-letter"
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "neutral-ring-schedule.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {X : C} {ι : Type*}
+    {b : ι → (𝟙_ C ⟶ X)} (hb : IsUnitCopies b) (M : ℕ) :
+    IsUnitCopies (CategoryTheory.unitWord b M)'''
+
+[[input]]
+kind = "module"
+name = "reassociate"
+ref = "neutral-ring-schedule.reassociate"
+type = '''{C : Type u} [Category.{v} C] [MonoidalCategory C] [DaggerCategory C] [DaggerMonoidal C] (Y : C) (m N : ℕ) :
+    (blockPowerIso Y m N).IsUnitary'''
+
+[[output]]
+name = "exists"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) : ∃ a : ℝ, 0 < a ∧ ∀ (n d : ℕ → ℕ) [∀ k, NeZero (n k)] (τ : ℕ → ℝ) (_ : ∀ k, 0 < τ k) (R₀ : ℕ → ℕ), ∃ W : StaticSchedule u.unitaryObj.obj.1 n d, W.logBound = a ∧ W.τ = τ ∧ ∀ k, R₀ k ≤ W.R k'''
+statement = '''For a unit site (\dref{unit-site}) with object $Y$ there is $a>0$ such that for all sequences $n_k\ge1$, $d_k$ and $R^0_k$ of natural numbers and $\tau_k>0$ of reals there is a static schedule (\dref{static-schedule}) for $Y$, $n$ and $d$ with the constant $a$, the parameters $\tau_k$ and numbers $R_k\ge R^0_k$.'''
+lean = "CategoryTheory.Center.UnitSite.exists_staticSchedule"

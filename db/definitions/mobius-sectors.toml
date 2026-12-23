@@ -6,7 +6,7 @@ term = "universal covering group of the Möbius group"
 statement = '''Put $v(t)=(\sin\pi t,\cos\pi t)\in\RR^2$ for real $t$. The covering group consists of the pairs $(g,f)$ of a real $2\times2$ matrix $g$ of determinant one and an increasing bijection $f\colon\RR\to\RR$ with $f(t+1)=f(t)+1$, such that for every $t$ there is $r>0$ with $g\,v(t)=r\,v(f(t))$. The product is $(g,f)(g',f')=(gg',f\circ f')$, and the topology is the one induced by $(g,f)\mapsto(g,f(0))$. In terms of points, $f$ is a lift of the action of $g$ on the circle in turns, $g\,\TurnPt{t}=\TurnPt{f(t)}$ \dref{circle-turn-point} \dref{net-mobius-action}.'''
 notes = '''The matrix is recorded to have the projection to the matrices of determinant one, which acts on the one-particle space of the free fermion, next to the one to the Möbius group. The condition r > 0 fixes the sign of g from f. In Lean: the projection is a continuous surjective homomorphism whose kernel is the rotations by whole turns (mobius-cover.covering). Not in Lean, and used nowhere: it is a covering map, and the group is simply connected. On paper: the matrix of rot(-f(0))(g,f) has the rows (1/r, 0) and (c, r) with r > 0, and (g,f) ↦ (f(0), r, c) is a homeomorphism onto ℝ × (0,∞) × ℝ. The maps f are the invertible elements of Mathlib's CircleDeg1Lift. lifted-mobius-map is the same notion of a lift in radians, without the group.'''
 lean = "CftAnyons.mobiusCover"
-lean_status = "todo"
+lean_status = "project"
 uses = ["net-mobius-group", "net-mobius-action", "circle-turn-point"]
 lean_form = '''def mobiusCover : Subgroup (SL × CircleDeg1Liftˣ) where
   carrier := {p | ∀ t : ℝ, ∃ r : ℝ, 0 < r ∧
@@ -45,7 +45,7 @@ term = "projection of the covering group"
 statement = '''The projection of the covering group \dref{mobius-cover} to $\NetMobius$ \dref{net-mobius-group} is the homomorphism that sends $(g,f)$ to the class of $g$.'''
 notes = ''''''
 lean = "CftAnyons.mobiusCover.toMobius"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mobius-cover", "net-mobius-group"]
 lean_form = '''def toMobius : mobiusCover →* PSL :=
   (QuotientGroup.mk' _).comp ((MonoidHom.fst SL CircleDeg1Liftˣ).comp mobiusCover.subtype)'''
@@ -56,7 +56,7 @@ term = "rotation in the covering group"
 statement = '''For real $x$ the rotation by $x$ turns in the covering group \dref{mobius-cover} is the pair of the matrix with the rows $(\cos\pi x,\sin\pi x)$ and $(-\sin\pi x,\cos\pi x)$ and the translation $t\mapsto t+x$. It projects to $\NetRot{2\pi x}$ \dref{net-mobius-rotation}. For $x=1$ it is the full turn, the pair of $-1$ and $t\mapsto t+1$, which is central and not the identity.'''
 notes = ''''''
 lean = "CftAnyons.mobiusCover.rot"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mobius-cover", "net-mobius-rotation"]
 lean_form = '''noncomputable def rot (x : ℝ) : mobiusCover :=
   ⟨(⟨!![Real.cos (Real.pi * x), Real.sin (Real.pi * x);
@@ -74,7 +74,7 @@ term = "lifted dilation"
 statement = '''A lifted dilation is an element $(g,f)$ of the covering group \dref{mobius-cover} with $g=\operatorname{diag}(\ee^{s/2},\ee^{-s/2})$ for a real $s$ and $f(0)=0$. It lifts the dilation $x\mapsto\ee^sx$ of the real chart.'''
 notes = ''''''
 lean = "CftAnyons.IsLiftedDilation"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mobius-cover"]
 lean_form = '''def IsLiftedDilation (g : mobiusCover) : Prop :=
   ∃ s : ℝ, ((g : SL × CircleDeg1Liftˣ).1 : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -86,7 +86,7 @@ term = "weight space of a representation of the covering group"
 statement = '''Let $V$ be a homomorphism of the covering group \dref{mobius-cover} into the unitaries of $K$ \dref{unitary}. The weight space of $V$ for a real $a$ is the space of all $\xi\in K$ on which the rotation by $x$ turns \dref{mobius-cover-rotation} acts by $\ee^{2\pi\ii ax}$ for every real $x$.'''
 notes = '''With V = e^{2πi x L₀} on the rotations it is the eigenspace of L₀ for the eigenvalue a. For a representation that descends to the Möbius group it is rotation-weight-space for integers a and zero otherwise.'''
 lean = "CftAnyons.coverWeightSpace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mobius-cover", "mobius-cover-rotation", "unitary"]
 lean_form = '''def coverWeightSpace (V : mobiusCover →* unitary (K →L[ℂ] K)) (a : ℝ) : Submodule ℂ K where
   carrier := {ξ | ∀ x : ℝ, (V (rot x) : K →L[ℂ] K) ξ =
@@ -101,7 +101,7 @@ term = "irreducible Möbius covariant sector with positive energy"
 statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$, $\pi_I\colon\BH{H}\to\BH{K}$ maps for all proper arcs $I$ and $V$ a homomorphism of the covering group \dref{mobius-cover} into the unitaries of $K$. $(\pi,V)$ is an irreducible Möbius covariant sector with positive energy if $K\ne0$; $\pi$ is a locally normal family on all proper arcs \dref{locally-normal-family}; for every proper arc $J$ there is a unitary $W\colon K\to H$ with $W\pi_J(a)=aW$ for all $a\in A(J)$; every $T\in\BH{K}$ that commutes with all $\pi_I(a)$, $a\in A(I)$, is a scalar; every orbit $g\mapsto V(g)\xi$ is continuous; $V(g)\pi_I(a)\adj{V(g)}=\pi_{\bar gI}(U(\bar g)a\adj{U(\bar g)})$ for all $g$ with the projection $\bar g\in\NetMobius$ \dref{mobius-cover-projection}, all proper arcs $I$ \dref{net-mobius-arc-action} and all $a\in A(I)$; and the weight space of $V$ for every real $a<0$ is zero \dref{cover-weight-space}.'''
 notes = '''The first four conditions are those of covariant-sector. There the rotations are any one-parameter group that implements the rotations, fixed only up to a character; here they come from a representation of the covering group, which is unique for the given π (mobius-sector-unique.unique). Positive energy is asked for eigenvectors of the rotations; since the full turn is a scalar, the rotations of an irreducible sector are diagonal, and it is the same as L₀ ≥ 0. Guido and Longo, arXiv:hep-th/9505059v1, §2.1, p. 6, define a covariant representation in this way, with the universal covering group and positive energy, and call its unitary equivalence class a sector; here the pair (π, V) itself is meant. By their Proposition 2.14, p. 13, positive energy follows from covariance if the statistics is finite. For a diffeomorphism covariant net every locally normal representation has such a V (D'Antoni, Fredenhagen and Köster, arXiv:math-ph/0312017v1, Theorem 5, p. 7) with positive energy (Weiner, arXiv:math-ph/0507066v1, Theorem 3.8, p. 18); for a completely rational net see also Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Corollary 40, p. 27. Without diffeomorphism covariance V need not exist (Weiner, p. 3). These are remarks. V is supplied, and no proof uses its existence.'''
 lean = "CftAnyons.LocalMobiusNet.IsMobiusSector"
-lean_status = "todo"
+lean_status = "project"
 uses = ["local-mobius-net", "locally-normal-family", "proper-circle-arc", "net-mobius-arc-action", "mobius-cover", "mobius-cover-projection", "cover-weight-space", "unitary", "bounded-operators"]
 lean_form = '''structure LocalMobiusNet.IsMobiusSector (A : LocalMobiusNet H)
     (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K)) :
@@ -122,7 +122,7 @@ term = "conformal weight"
 statement = '''A real number $h$ is the conformal weight of a homomorphism $V$ of the covering group \dref{mobius-cover} into the unitaries of $K$ if it is the least real $a$ whose weight space is not zero \dref{cover-weight-space}.'''
 notes = '''The lowest eigenvalue of L₀, the generator of V on the rotations, without the constant -c/24. A homomorphism has at most one. For an irreducible Möbius covariant sector with positive energy it exists, it depends only on the class of the sector, and the full turn is e^{2πih}.'''
 lean = "CftAnyons.HasConformalWeight"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mobius-cover", "cover-weight-space"]
 lean_form = '''def HasConformalWeight (V : mobiusCover →* unitary (K →L[ℂ] K)) (h : ℝ) : Prop :=
   IsLeast {a : ℝ | coverWeightSpace V a ≠ ⊥} h'''
@@ -133,7 +133,7 @@ term = "trace-class heat of a representation of the covering group"
 statement = '''A homomorphism $V$ of the covering group \dref{mobius-cover} into the unitaries of $K$ has trace-class heat if its weight space for every real $a$ has finite dimension $d(a)$ \dref{cover-weight-space} and $\sum_{a\in\RR}d(a)\ee^{-ta}<\infty$ for every real $t>0$.'''
 notes = '''For a sector (mobius-sector) this is Tr e^{-tL₀} < ∞ for every t > 0: the full turn is a scalar, so the weight spaces span K, and only the a = h + n with n = 0, 1, 2, … contribute. For a general V it is a condition on the eigenvectors of the rotations only: a direct integral of lowest weight representations over an interval of weights has no weight vectors and satisfies it, although e^{-tL₀} is not trace class. For a representation that descends to the Möbius group and has positive rotation energy it is trace-class-rotation-heat.'''
 lean = "CftAnyons.HasTraceClassHeat"
-lean_status = "todo"
+lean_status = "project"
 uses = ["mobius-cover", "cover-weight-space"]
 lean_form = '''structure HasTraceClassHeat (V : mobiusCover →* unitary (K →L[ℂ] K)) : Prop where
   finiteDimensional : ∀ a : ℝ, FiniteDimensional ℂ (coverWeightSpace V a)
