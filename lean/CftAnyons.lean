@@ -1204,8 +1204,10 @@ import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
 import CftAnyons.Defs.FockModes
+import CftAnyons.Defs.FockRepresentationOfBasis
 import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.ForMathlib.LpContinuousMul
+import CftAnyons.Results.Fermion.PeriodicMajoranaRing
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
