@@ -1,0 +1,176 @@
+id = "multiplet-odd-sector"
+title = "The odd part of n real free fermions is a sector of conformal weight one half of the even part"
+kind = "theorem"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "cf53c4fba62b340f575bd5dd447c5d29ca0ce9166f3966811b3bc73c4af49775"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MultipletOddSector"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, 1b5f0cd4"
+notes = '''Goal G17, stage 1, given by the advisor on 2026-12-23, on the terms of ruling 1 of briefs/goals-2026-12-23.md: no upstream row. Plan: briefs/g17-multiplet-sectors.md.
+The case V = majoranaMultipletSpace of localised-odd-sector.sector. ι is a finite nonempty set, n = |ι| ≥ 1. Even and odd refer to the total parity of all n fermions.
+The hypothesis on U asks for one operator s on every copy. For n ≥ 2 the hypothesis of majorana-odd-weight, for every r that moves the localised spaces like m, holds for no net: every matrix of O(n) preserves every localised space, and diag(-1,1,…,1) has an implementer that is -1 on c(δ₀,₁)c(δ₀,₂)Ω, a vector of the even part. For n = 1 the two hypotheses agree.
+No operator other than 0 intertwines this sector with the vacuum: localised-odd-sector.intertwiner. We say "a sector", with its weight, and nothing on all sectors or on fusion.'''
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-multiplet-space"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-trace-class-heat"
+
+[[input]]
+kind = "module"
+name = "localised_odd_sector_sector"
+ref = "localised-odd-sector.sector"
+type = '''{h F H K : Type*}
+    [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h} (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    (hneg : (u (-1) : h →L[ℂ] h) = -1)
+    (hcont : ∀ x, Continuous fun g ↦ (u g : h →L[ℂ] h) x)
+    (hu : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : h),
+      (u g : h →L[ℂ] h) x ∈ V ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔ x ∈ V S)
+    {κ : Type*} (e : HilbertBasis κ ℂ h) {E : κ → ℝ} (hE : ∀ k, 0 ≤ E k)
+    (hrot : ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ k, (u g : h →L[ℂ] h) (e k) = Complex.exp (E k * θ * Complex.I) • e k)
+    (hheat : ∀ t : ℝ, 0 < t → Summable fun S : Finset κ ↦ Real.exp (-(t * ∑ k ∈ S, E k)))
+    {k₀ : κ} (hk₀ : ∀ k, E k₀ ≤ E k)
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : LocalMobiusNet H} (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    (hU : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+      W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+        ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (T : mobiusCover →* unitary (K →L[ℂ] K))
+      (b : HilbertBasis {S : Finset κ // ¬ Even S.card} ℂ K),
+      A.IsMobiusSector π T ∧ HasTraceClassHeat T ∧ HasConformalWeight T (E k₀) ∧
+      (∀ (x : ℝ) (S : {S : Finset κ // ¬ Even S.card}), (T (rot x) : K →L[ℂ] K) (b S) =
+        Complex.exp (2 * Real.pi * (∑ k ∈ S.1, E k : ℝ) * x * Complex.I) • b S) ∧
+      ∀ I : ProperArc, ∀ f ∈ V I, ∀ g ∈ V I, ∀ x,
+        j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+          c f (c g (j₁ x))'''
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_localisation"
+ref = "majorana-multiplet.localisation"
+type = '''(ι : Type*) [Fintype ι] :
+    IsFermionicLocalisation (majoranaMultipletSpace ι)'''
+
+[[input]]
+kind = "module"
+name = "majorana_multiplet_basis"
+ref = "majorana-multiplet.basis"
+type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
+    ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
+      ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
+
+[[input]]
+kind = "module"
+name = "multiplet_completely_rational_sum"
+ref = "multiplet-completely-rational.sum"
+type = '''(ι : Type*) [Finite ι] {t : ℝ} (ht : 0 < t) :
+    Summable fun S : Finset (ℕ × ι) ↦ Real.exp (-(t * ∑ k ∈ S, ((k.1 : ℝ) + 1 / 2)))'''
+
+[[input]]
+kind = "module"
+name = "spinor_mobius_exists"
+ref = "spinor-mobius.exists"
+type = ''': ∃ u : Matrix.SpecialLinearGroup (Fin 2) ℝ →*
+      unitary (lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2),
+    (u (-1) : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) = -1 ∧
+    (∀ x, Continuous fun g ↦ (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x) ∧
+    (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+      (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) x ∈
+        majoranaSpace ((fun p ↦ (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) '' S) ↔
+          x ∈ majoranaSpace S) ∧
+    ∀ (θ : ℝ) (g : Matrix.SpecialLinearGroup (Fin 2) ℝ), (g : Matrix (Fin 2) (Fin 2) ℝ) =
+        !![Real.cos (θ / 2), Real.sin (θ / 2); -Real.sin (θ / 2), Real.cos (θ / 2)] →
+      ∀ n : ℕ, (u g : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (lp.single 2 n 1) =
+        Complex.exp ((n + 1 / 2) * θ * Complex.I) • lp.single 2 n 1'''
+
+[[output]]
+name = "odd"
+lean = "CftAnyons.exists_isMobiusSector_multipletOdd"
+type = '''(ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₁ : K →ₗᵢ[ℂ] F}
+    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
+    {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I))
+    (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) (s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)
+      (r : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)
+      (W : F →L[ℂ] F),
+      (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
+        s x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      (∀ x i, r x i = s (x i)) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+    ∃ (π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)) (V : mobiusCover →* unitary (K →L[ℂ] K)),
+      A.IsMobiusSector π V ∧ HasTraceClassHeat V ∧ HasConformalWeight V (1 / 2) ∧
+      ∀ I : ProperArc, ∀ f ∈ majoranaMultipletSpace ι I, ∀ g ∈ majoranaMultipletSpace ι I, ∀ x,
+        j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
+          c f (c g (j₁ x))'''
+statement = '''Let $\iota$ be a finite nonempty set and $h=\bigoplus_{i\in\iota}\ell^2(\NN)$. Let $(c,\Omega)$ be a Fock representation of $h$ on $F$ \dref{fock-representation}, $j\colon H\to F$ an even part \dref{fock-even-part} and $j_1\colon K\to F$ an isometry onto the orthogonal complement of $jH$. Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, with representation $U$, whose algebra of $I$ is $\EvenAlg{c}{\MultSp{\iota}{I}}$ \dref{even-algebra} \dref{majorana-multiplet-space} for every proper arc $I$ \dref{proper-circle-arc}. Suppose that $jU(m)=Wj$ whenever $m\in\NetMobius$ \dref{net-mobius-group}, $s$ is a bounded operator on $\ell^2(\NN)$ with $sx\in\MajSp{mS}\iff x\in\MajSp{S}$ for all $S$ and $x$ \dref{majorana-space}, and $W\in\BH{F}$ satisfies $W\Omega=\Omega$ and $Wc(f)=c((sf_i)_i)W$ for all $f=(f_i)_i\in h$. Then there are $\pi$ and a representation $V$ of the covering group \dref{mobius-cover} on $K$ such that $(\pi,V)$ is a Möbius covariant sector of $A$ \dref{mobius-sector}, $V$ has trace-class heat \dref{cover-trace-class-heat} and the conformal weight $\frac12$ \dref{conformal-weight}, and $j_1\pi_I(\adj{j}c(f)c(g)j)=c(f)c(g)j_1$ for every proper arc $I$ and all $f,g\in \MultSp{\iota}{I}$.'''
