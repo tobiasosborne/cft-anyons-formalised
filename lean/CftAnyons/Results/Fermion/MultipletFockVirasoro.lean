@@ -29,8 +29,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 Let the Hilbert basis `e (n, i)` of the one-particle space be indexed by the modes `n` of finitely
 many real fermions `i : ι`. On the vectors that the modes of high energy of every fermion map to
 zero, the sums over the fermions of their quadratic operators satisfy the Virasoro relations with
-the central element `N / 2`, where `N` is the number of the fermions. The sum of the operators `L 0`
-is the generator of the second quantised rotations, for which `e (n, i)` has the energy `n + 1 / 2`.
+the central element `N / 2`, where `N` is the number of the fermions. The
+eigenvectors of the sum of the operators `L 0` are the common eigenvectors of the second quantised
+rotations, for which `e (n, i)` has the energy `n + 1 / 2`.
 
 This is a representation of the Virasoro algebra on the Fock space. It is not a statement on the
 central charge of a net.
@@ -415,8 +416,8 @@ theorem exists_virasoro_sum (hc : IsFockRep c Ω) (e : HilbertBasis (ℕ × ι) 
 variable {e : HilbertBasis (ℕ × ι) ℂ h}
   {ψ : ι → ℤ → Module.End ℂ (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)}
 
-/-- **The sum of the operators `L 0` is the generator of the rotations.** Let `W θ` be the second
-quantised rotations, for which the vector `e (n, i)` of the Hilbert basis has the energy
+/-- **The eigenvectors of the sum of the operators `L 0` are those of the rotations.** Let `W θ` be
+the second quantised rotations, for which the vector `e (n, i)` of the Hilbert basis has the energy
 `n + 1 / 2`. Every `W θ` multiplies a vector of the Fock space by `exp (i E θ)` if and only if the
 vector has finite energy and is an eigenvector of `∑ i, L 0` with the eigenvalue `E`.
 `module: multiplet-fock-virasoro.rotation` -/

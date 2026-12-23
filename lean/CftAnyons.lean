@@ -669,6 +669,8 @@ import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
 import CftAnyons.Results.Fermion.MultipletFockVirasoro
+import CftAnyons.Results.Fermion.MultipletFockVirasoro.Derivative
+import CftAnyons.Results.Fermion.MultipletFockVirasoro.Modes
 import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
