@@ -51,7 +51,7 @@ private theorem adjoint_apply_eq_zero {ι κ E H : Type*} [NormedAddCommGroup E]
   exact (congrArg (⟪·, b k⟫_ℂ) (hV i)).trans (b.orthonormal.2 fun h ↦ hk ⟨i, h⟩)
 
 /-- The exponential of a diagonal generator is diagonal. -/
-private theorem exp_neg_smul_apply {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+theorem exp_neg_smul_apply {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
     [CompleteSpace K] {R : K →L[ℂ] K} {x : K} {e : ℝ} (hx : R x = (e : ℂ) • x) (t : ℝ) :
     NormedSpace.exp ((-t : ℂ) • R) x = (Real.exp (-(t * e)) : ℂ) • x := by
   have h : ((-t : ℂ) • R) x = ((-(t * e) : ℝ) : ℂ) • x := by

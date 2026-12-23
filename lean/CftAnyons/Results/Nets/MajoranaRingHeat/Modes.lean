@@ -96,12 +96,47 @@ theorem tendsto_majoranaRingEnergy (m : ℕ) :
   · exact (majoranaRingEnergy_bounds hr).2.1
 
 /-- The embedding of the ring on the basis vectors. `db: majorana-ring-embedding` -/
-private theorem majoranaRingEmbedding_single {r : ℕ} (p : Fin 2 × Fin r) :
+theorem majoranaRingEmbedding_single {r : ℕ} (p : Fin 2 × Fin r) :
     majoranaRingEmbedding r (EuclideanSpace.single p 1) = twoBranchBasisVector (p.1, p.2) := by
   have h := (EuclideanSpace.basisFun (Fin 2 × Fin r) ℂ).toBasis.constr_basis ℂ
     (fun p ↦ twoBranchBasisVector (p.1, p.2)) p
   rw [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply] at h
   exact h
+
+/-- The basis vectors of the modes of the ring, in lexicographic order, are a Hilbert basis.
+`db: majorana-ring-modes` -/
+theorem exists_modesBasis (r : ℕ) : ∃ e : HilbertBasis (Fin 2 ×ₗ Fin r) ℂ (MajoranaRingModes r),
+    ∀ p, e p = EuclideanSpace.single (ofLex p) 1 :=
+  ⟨((EuclideanSpace.basisFun (Fin 2 × Fin r) ℂ).reindex toLex).toHilbertBasis, fun p ↦ by simp⟩
+
+/-- A common eigenvector of the number operators of the modes is an eigenvector of their linear
+combinations. -/
+theorem sum_smul_number_apply {F' : Type*} [NormedAddCommGroup F'] [InnerProductSpace ℂ F'] {r : ℕ}
+    {c' : MajoranaRingModes r →ₗ[ℝ] (F' →L[ℂ] F')} (S : Finset (Fin 2 ×ₗ Fin r)) {ξ : F'}
+    (hξ : ∀ p, fieldCreation c' (EuclideanSpace.single p 1)
+      (fieldAnnihilation c' (EuclideanSpace.single p 1) ξ) = if toLex p ∈ S then ξ else 0)
+    (z : Fin 2 × Fin r → ℂ) :
+    (∑ p, z p • (fieldCreation c' (EuclideanSpace.single p 1) *
+      fieldAnnihilation c' (EuclideanSpace.single p 1))) ξ = (∑ p ∈ S, z (ofLex p)) • ξ := by
+  rw [sum_apply, Finset.sum_smul, ← Finset.univ_inter S, ← Finset.sum_ite_mem,
+    ← Equiv.sum_comp toLex]
+  refine Finset.sum_congr rfl fun p _ ↦ ?_
+  rw [smul_apply, mul_apply_eq_comp, hξ, ofLex_toLex, smul_ite, smul_zero]
+
+/-- A finite set of modes of the two branches consists of modes of the ring if the ring is large. -/
+theorem eventually_mem_range_map {φ : ∀ r, Fin 2 ×ₗ Fin r ↪o Fin 2 ×ₗ ℕ}
+    (hφ : ∀ r p, φ r p = toLex ((ofLex p).1, ((ofLex p).2 : ℕ)))
+    (S : {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card}) :
+    ∀ᶠ r in atTop, S ∈ Set.range fun T : {S : Finset (Fin 2 ×ₗ Fin r) // Even S.card} ↦
+      (⟨T.1.map (φ r).toEmbedding, by simpa using T.2⟩ :
+        {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card}) := by
+  have h : ∀ᶠ r : ℕ in atTop, ∀ p ∈ S.1, (ofLex p).2 < r :=
+    (Filter.eventually_all_finset S.1).mpr fun p _ ↦ eventually_gt_atTop _
+  filter_upwards [h] with r hr
+  obtain ⟨T, -, hT⟩ := (Finset.subset_map_iff (f := (φ r).toEmbedding) (t := .univ)).mp
+    fun p hp ↦ Finset.mem_map.mpr
+      ⟨toLex ((ofLex p).1, ⟨(ofLex p).2, hr p hp⟩), Finset.mem_univ _, by simp [hφ]⟩
+  exact ⟨⟨T, by simpa [hT] using S.2⟩, Subtype.ext hT.symm⟩
 
 /-- A common eigenvector of the number operators of the modes of the ring in the even part is an
 eigenvector of the generator. -/
@@ -118,15 +153,8 @@ private theorem majoranaRingGenerator_apply_eq_smul {F' K : Type*}
         ξ := by
   obtain rfl | hr := r.eq_zero_or_pos
   · simp [majoranaRingGenerator]
-  have hsum : (∑ p : Fin 2 × Fin r,
-      (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
-        (fieldCreation c' (EuclideanSpace.single p 1) *
-          fieldAnnihilation c' (EuclideanSpace.single p 1))) (j' ξ) =
-      (∑ p ∈ S, (2 * Real.sin (2 * Real.pi * ((ofLex p).2 + 1 / 2) / (4 * r)) : ℂ)) • j' ξ := by
-    rw [sum_apply, Finset.sum_smul, ← Finset.univ_inter S, ← Finset.sum_ite_mem,
-      ← Equiv.sum_comp toLex]
-    refine Finset.sum_congr rfl fun p _ ↦ ?_
-    rw [smul_apply, mul_apply_eq_comp, hξ, ofLex_toLex, smul_ite, smul_zero]
+  have hsum := sum_smul_number_apply S hξ
+    fun p ↦ (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ)
   have hadj : adjoint j'.toContinuousLinearMap (j' ξ) = ξ :=
     DFunLike.congr_fun (LinearIsometry.adjoint_comp_self j') ξ
   rw [majoranaRingGenerator, majoranaRingHamiltonian_eq hr hc', add_sub_cancel_left,
@@ -157,9 +185,7 @@ theorem exists_ringBasis {F H F' K : Type*} [NormedAddCommGroup F] [InnerProduct
       ∀ S, majoranaRingGenerator r c' j' (a S) = ((∑ p ∈ S.1.map φ.toEmbedding,
         r / Real.pi * (2 * Real.sin (2 * Real.pi * ((ofLex p).2 + 1 / 2) / (4 * r))) : ℝ) : ℂ) •
           a S := by
-  obtain ⟨e', he'⟩ : ∃ e' : HilbertBasis (Fin 2 ×ₗ Fin r) ℂ (MajoranaRingModes r),
-      ∀ p, e' p = EuclideanSpace.single (ofLex p) 1 :=
-    ⟨((EuclideanSpace.basisFun (Fin 2 × Fin r) ℂ).reindex toLex).toHilbertBasis, fun p ↦ by simp⟩
+  obtain ⟨e', he'⟩ := exists_modesBasis r
   obtain ⟨B, hBw, hBn, hBj⟩ := hc'.exists_occupationBasis e'
   obtain ⟨a, ha⟩ := B.exists_of_mem_range_or_orthogonal j' (hBj j' hj')
   have hemb (p) : majoranaRingEmbedding r (e' p) = (1 : ℂ) • e (φ p) := by

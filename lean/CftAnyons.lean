@@ -1054,6 +1054,10 @@ import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.ConformalWeight
+import CftAnyons.Results.Nets.CriticalIsingChain
+import CftAnyons.Results.Nets.CriticalIsingChain.ChainBasis
+import CftAnyons.Results.Nets.CriticalIsingChain.Sector
+import CftAnyons.Results.Nets.CriticalIsingChain.Trace
 import CftAnyons.Results.Nets.CriticalIsingRing
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
