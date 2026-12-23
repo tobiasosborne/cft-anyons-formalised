@@ -2,17 +2,20 @@ id = "static-clauses"
 title = "The clauses of the common vacuum theorem for a statically realised net"
 kind = "proposition"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "7adfa73dc0393c730fd3aa315d23e86e8f40cdd46755a70c3daf6d1c5e08e473"
 rows = ["A22", "L57"]
 source_files = ["research/static-limit.md", "research/reviews/static-limit.md", "research/physical-time.md", "research/reviews/physical-time.md"]
 source_commit = "ef53f4f"
 lean_module = "CftAnyons.Results.Fusion.StaticClauses"
-prover = ""
-reviewer = ""
+prover = "Claude Opus 5.6"
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''The counterpart of lattice-realisation-clauses without a clock; the same general limit theorems give all clauses except (1) and (6). Clause (1) uses the size bound of the static schedule.
 Clause (6), averages over times of order 1/n_k, is not in A22: its review notes that the source claims no explicit averaging width. Here it follows from short-time-band.band with the low bands (static-bands), which are a hypothesis inside static-realisation:
 the isometry of the band approximation, the energy K_k on the spins and the encoding of the finite spin tower, errors tending to zero, energies at least c_k ≥ n_k² off the band and off the encoding.
-The review of A22 is conditional on the continuum inputs. They are hypotheses here, inside static-realisation. The existence of a static realisation is static-vacuum-limit.'''
+The review of A22 is conditional on the continuum inputs. They are hypotheses here, inside static-realisation. The existence of a static realisation is static-vacuum-limit.
+Not among the clauses: heats at times 1/n_k, Gibbs correlations, sectors at the punctures, the summable distances of A22.1, and all of A22.2.
+The review was read before n_0 ≥ 2 and n_k² ≤ c_k became part of static-clauses (its finding 1, ruled by the advisor 2026-12-23).'''
 
 [[input]]
 kind = "definition"
@@ -305,6 +308,37 @@ type = '''{f : ℝ → ℂ} (hf : Integrable f) {ρ : ℝ} (hρ : 0 < ρ) :
       (η : ℝ) (_ : 0 < η) (_ : η ≤ 1) (_ : S ≤ η * g) (φ : E'),
       ‖(∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • NormedSpace.exp (((t : ℂ) * Complex.I) • B) φ) -
         Λ (∫ t : ℝ, ((η : ℂ)⁻¹ * f (t / η)) • stripUnitary X t (adjoint Λ φ))‖ ≤ ρ * ‖φ‖'''
+
+[[input]]
+kind = "module"
+name = "spin_tower_repad_energy"
+ref = "spin-tower-repad.energy"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : CircleNet H} {Rot : ℝ → unitary (H →L[ℂ] H)}
+    {X : H →L[ℂ] H} (T : FiniteSpinTower A Rot X) (k : ℕ) :
+    let Q := T.T k ∘L adjoint (T.T k)
+    IsStarProjection Q ∧ Q ∘L T.T k = T.T k ∧ T.K k ∘L Q = Q ∘L T.K k ∧
+      T.K k ∘L (1 - Q) = (T.c k : ℂ) • (1 - Q) ∧ T.shift k ∘L Q = Q ∘L T.shift k'''
+
+[[input]]
+kind = "module"
+name = "tower"
+ref = "vector-limit.tower"
+type = '''{K : ℕ → Type*} [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)] [∀ k, CompleteSpace (K k)] {G 𝓗 : Type*} (Hilbert spaces as in `isometry`) (T : StageTower K 𝓗) (j : ∀ k, K k →ₗᵢ[ℂ] G) (hj : ∀ k (ψ : K k), j (k + 1) (T.V k ψ) = j k ψ) : ∃ J : 𝓗 →ₗᵢ[ℂ] G, (∀ ξ, Tendsto (fun k ↦ j k (T.Λ k ξ)) atTop (𝓝 (J ξ))) ∧ ∀ m k, m ≤ k → ‖(j k).toContinuousLinearMap ∘L T.Λ k ∘L ((T.Λ m)† ∘L T.Λ m) - J.toContinuousLinearMap ∘L ((T.Λ m)† ∘L T.Λ m)‖ ≤ ∑' i, ‖(T.V (k + i)).toContinuousLinearMap ∘L T.Λ (k + i) - T.Λ (k + i + 1) ∘L ((T.Λ (k + i))† ∘L T.Λ (k + i))‖'''
+
+[[input]]
+kind = "module"
+name = "continuity"
+ref = "output-words.continuity"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (ξ : H) : Continuous fun t : ℝ ↦ stripUnitary X t ξ'''
+
+[[input]]
+kind = "definition"
+ref = "stage-tower"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
 
 [[output]]
 name = "main"

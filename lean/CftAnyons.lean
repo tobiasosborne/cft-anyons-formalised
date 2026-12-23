@@ -795,6 +795,7 @@ import CftAnyons.Results.Fusion.SpinTowerRepad
 import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StageRotation
 import CftAnyons.Results.Fusion.StandardDuals
+import CftAnyons.Results.Fusion.StaticClauses
 import CftAnyons.Results.Fusion.StaticSchedule
 import CftAnyons.Results.Fusion.StaticStageTower
 import CftAnyons.Results.Fusion.SupportIteration
