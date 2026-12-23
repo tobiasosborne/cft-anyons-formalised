@@ -576,8 +576,9 @@ theorem staticHamiltonian_nonneg {C : Type u} [Category.{v} C] [Preadditive C] [
 /-! ### The isometry of words at the unit of the centre -/
 
 /-- At the unit of the centre the words of letters are an orthonormal family. The isometry that they
-define intertwines the chain Hamiltonian minus its constant with the static Hamiltonian, and its
-range contains all the states of `unitCode_sector`. `module: static-ring-code.words` -/
+define intertwines the chain Hamiltonian minus its constant with the static Hamiltonian. A state
+orthogonal to its range is orthogonal to `f ≫ b_w` for all `f` and `w`.
+`module: static-ring-code.words` -/
 theorem exists_wordIsometry_chain {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C]
     (B B' : C) [ExactPairing B B'] [IsStandard B B']
@@ -640,5 +641,27 @@ theorem exists_wordIsometry_chain {C : Type u} [Category.{v} C] [Preadditive C] 
       exact Linear.smul_comp ..
     rw [hf]
     exact (Submodule.mem_orthogonal _ _).1 hx _ ⟨_, rfl⟩
+
+-- The hypotheses of the lower bound are consistent: without types of excitations and with one block
+-- per group all matrices vanish, and `κ = 0`, `c = 0` satisfy the condition on the size.
+example (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C) [ExactPairing z.1 a'] [IsStandard z.1 a']
+    [ExactPairing B B'] [IsStandard B B'] {n : ℕ} {X : Type*} [Fintype X] [DecidableEq X]
+    {b : ChainLetter X Empty → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * 1)
+    (P Q : Empty → Matrix X X ℂ) (x : RingSpace z a' B (n * 1))
+    (hx : ∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin (n * 1) → ChainLetter X Empty),
+      inner ℂ (E := RingSpace z a' B (n * 1)) (f ≫ unitWord b (n * 1) w) x = 0) :
+    1 / 2 * ‖x‖ ^ 2 ≤ (⟪x, staticHamiltonian z a' B B' h b P Q 0 x⟫_ℂ).re := by
+  have h1 (τ : ℝ) (i : ℕ) : chainSite 1 P Q τ i = 0 := by
+    ext p q
+    simp only [chainSite]
+    rcases p 0 with y | _ | ⟨⟨⟩⟩ <;> rcases q 0 with y' | _ | ⟨⟨⟩⟩ <;> simp
+  have h2 (τ : ℝ) (i : ℕ) : chainBond 1 P Q τ i = 0 := by
+    ext p q
+    simp only [chainBond]
+    rcases p 0 with y | _ | ⟨⟨⟩⟩ <;> rcases p 1 with y' | _ | ⟨⟨⟩⟩ <;>
+      rcases q 0 with w | _ | ⟨⟨⟩⟩ <;> rcases q 1 with w' | _ | ⟨⟨⟩⟩ <;> rfl
+  have := staticHamiltonian_ge_of_orthogonal z hz a' B B' hb h P Q 0 (κ := 0)
+    (fun i ↦ by simp [h1, h2]) (by simp) x hx
+  simpa using this
 
 end CategoryTheory.Center
