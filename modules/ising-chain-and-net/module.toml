@@ -10,8 +10,8 @@ review_waived = "briefs/goals-2026-12-23.md @ c4ecd79d"
 lean_module = "CftAnyons.Results.Nets.IsingChainAndNet"
 prover = ""
 reviewer = ""
-notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The headline of G16: critical-ising-chain, ising-chain-local-limit and two-branch-net together, without hypotheses. Pure assembly; the Lean proof is in lean/scratch/IsingChainStatements.lean. The number of spins is even.
-Words: the critical Ising spin chain; its heat converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches; a representation of the net on the second summand. Not said: anything on the operators of a single X_j, which exchange the summands, on the limits of arbitrary bounded families of local operators (the converse, see ising-chain-local-limit), and on covariance.'''
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. The headline of G16: critical-ising-chain, ising-chain-local-limit, ising-chain-evolution and two-branch-net together, without hypotheses. Pure assembly; the Lean proof is in lean/scratch/IsingChainStatements.lean. The number of spins is even.
+Words: the critical Ising spin chain; its heat converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches; a representation of the net on the second summand; the second heat moves the represented operators as the first moves the operators themselves, in arcs that contain the whole way; the two representations are not equivalent. Not said: anything on the operators of a single X_j, which exchange the summands, on the limits of arbitrary bounded families of local operators (the converse, see ising-chain-local-limit), and on covariance beyond the time evolution.'''
 
 [[input]]
 kind = "module"
@@ -77,6 +77,49 @@ type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Comple
           (𝓝 (WithLp.toLp 2 (T ξ.fst, π I T ξ.snd)))) ∧
         ∀ ξ, Tendsto (fun k ↦ V k (adjoint (A k) (adjoint (V k).toContinuousLinearMap ξ))) atTop
           (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd)))'''
+
+[[input]]
+kind = "module"
+name = "evolution"
+ref = "ising-chain-evolution.evolution"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {b : HilbertBasis {S : Finset (Fin 2 ×ₗ ℕ) // Even S.card} ℂ H} {X X' : H →L[ℂ] H}
+    (hb : ∀ S, j (b S) = ((S.1.sort (· ≤ ·)).map fun p ↦
+      fieldCreation c (twoBranchBasisVector (ofLex p))).prod Ω)
+    (hX : ∀ S, X (b S) = (Real.exp (-∑ p ∈ S.1, (((ofLex p).2 : ℝ) + 1 / 2)) : ℂ) • b S)
+    (hX' : ∀ S, X' (b S) =
+      (Real.exp (-(1 / 8 + ∑ p ∈ S.1, (((ofLex p).2 : ℝ) + (ofLex p).1))) : ℂ) • b S)
+    {π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)} (hπ : B.IsLocallyNormalFamily Set.univ π)
+    (hpair : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+        ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+          j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+            c q (c q' (j ξ)))
+    (I J : ProperArc) (s : ℝ)
+    (hIJ : ∀ t u : ℝ, circleTurnPoint t ∈ (I : Set (OnePoint ℝ)) → |u| ≤ |s| / (2 * Real.pi) →
+      circleTurnPoint (t + u) ∈ (J : Set (OnePoint ℝ)))
+    {T : H →L[ℂ] H} (hT : T ∈ B.algebras I) :
+    timeTranslate X s T ∈ B.algebras J ∧
+      π J (timeTranslate X s T) = timeTranslate X' s (π I T)'''
+
+[[input]]
+kind = "module"
+name = "inequivalent"
+ref = "ising-chain-evolution.inequivalent"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {B : CircleNet H} (hB : ∀ I : ProperArc, B.algebras I = evenAlgebra c j (twoBranchSpace I))
+    {π : ProperArc → (H →L[ℂ] H) → (H →L[ℂ] H)} (hπ : B.IsLocallyNormalFamily Set.univ π)
+    (hpair : ∀ (I : ProperArc) (a : ℝ), circleTurnPoint a ∉ (I : Set (OnePoint ℝ)) →
+      ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ p' ∈ twoBranchSpace (I : Set (OnePoint ℝ)),
+        ∀ q q', IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a p' q' → ∀ ξ,
+          j (π I (adjoint j.toContinuousLinearMap ∘L (c p * c p') ∘L j.toContinuousLinearMap) ξ) =
+            c q (c q' (j ξ))) :
+    ¬ ∃ W : H ≃ₗᵢ[ℂ] H, ∀ I : ProperArc, ∀ T ∈ B.algebras I, ∀ ξ, W (π I T ξ) = T (W ξ)'''
 
 [[input]]
 kind = "module"
@@ -171,6 +214,14 @@ ref = "locally-normal-family"
 kind = "definition"
 ref = "proper-circle-arc"
 
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "time-translate"
+
 [[output]]
 name = "main"
 type = ''':
@@ -195,13 +246,19 @@ type = ''':
       (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧ B.IsHaagDual ∧
       B.IsLocallyNormalFamily Set.univ π ∧
       (∀ T : H →L[ℂ] H, (∀ I, ∀ A ∈ B.algebras I, Commute T (π I A)) → ∃ z : ℂ, T = z • 1) ∧
-      ∀ I, ∀ T ∈ B.algebras I, ∃ A : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →L[ℂ] SpinWords (2 * (k + 1)) 2,
+      (∀ I, ∀ T ∈ B.algebras I, ∃ A : ∀ k : ℕ, SpinWords (2 * (k + 1)) 2 →L[ℂ] SpinWords (2 * (k + 1)) 2,
         (∀ k, A k ∈ isingEvenAlgebra (2 * (k + 1)) (I : Set (OnePoint ℝ))) ∧
         (∀ k, ‖A k‖ ≤ 2 * ‖T‖) ∧
         (∀ ξ, Tendsto (fun k ↦ V k (A k (adjoint (V k).toContinuousLinearMap ξ))) atTop
           (𝓝 (WithLp.toLp 2 (T ξ.fst, π I T ξ.snd)))) ∧
         ∀ ξ, Tendsto (fun k ↦ V k (adjoint (A k) (adjoint (V k).toContinuousLinearMap ξ))) atTop
-          (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd)))'''
+          (𝓝 (WithLp.toLp 2 (adjoint T ξ.fst, adjoint (π I T) ξ.snd)))) ∧
+      -- the time evolution, and the inequivalence of the two representations
+      (∀ (I J : ProperArc) (s : ℝ), (∀ t u : ℝ, circleTurnPoint t ∈ (I : Set (OnePoint ℝ)) →
+          |u| ≤ |s| / (2 * Real.pi) → circleTurnPoint (t + u) ∈ (J : Set (OnePoint ℝ))) →
+        ∀ T ∈ B.algebras I, timeTranslate X s T ∈ B.algebras J ∧
+          π J (timeTranslate X s T) = timeTranslate X' s (π I T)) ∧
+      ¬ ∃ W : H ≃ₗᵢ[ℂ] H, ∀ I : ProperArc, ∀ T ∈ B.algebras I, ∀ ξ, W (π I T ξ) = T (W ξ)'''
 statement = '''There are a Fock representation $(c,\Omega)$ of $\TwoBr$ on a complex Hilbert space $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}, a net $B$ on the circle on $H$ \dref{circle-net}, a Hilbert basis $(b_S)$ of $H$, indexed by the finite subsets $S$ of $\{0,1\}\times\NN$ with an even number of elements, $X,X'\in\BH{H}$, $Y\in\BH{H\oplus H}$ \dref{hilbert-sum-two}, linear isometries $V_k$ of the spin word space of $2(k+1)$ letters with two values \dref{spin-word-space} into $H\oplus H$, $k\in\NN$, and maps $\pi_I\colon\BH{H}\to\BH{H}$, $I$ a proper arc \dref{proper-circle-arc}, such that:
 
 (i) $V_k$ compares the chain of $2(k+1)$ spins with the two branches \dref{ising-chain-embedding};
@@ -214,5 +271,9 @@ statement = '''There are a Fock representation $(c,\Omega)$ of $\TwoBr$ on a com
 
 (v) $\pi$ is a locally normal family for $B$ on all proper arcs \dref{locally-normal-family}, and an operator on $H$ that commutes with $\pi_I(A)$ for every $I$ and every $A\in B(I)$ is a multiple of $\one$;
 
-(vi) for every proper arc $I$ and every $T\in B(I)$ there are $A_k\in\IsingEven{2(k+1)}{I}$, $k\in\NN$ \dref{ising-even-algebra}, with $\norm{A_k}\le2\norm{T}$, $V_kA_k\adj{V_k}(\xi,\eta)\to(T\xi,\pi_I(T)\eta)$ and $V_k\adj{A_k}\adj{V_k}(\xi,\eta)\to(\adj T\xi,\adj{\pi_I(T)}\eta)$ as $k\to\infty$, for all $\xi,\eta\in H$.'''
+(vi) for every proper arc $I$ and every $T\in B(I)$ there are $A_k\in\IsingEven{2(k+1)}{I}$, $k\in\NN$ \dref{ising-even-algebra}, with $\norm{A_k}\le2\norm{T}$, $V_kA_k\adj{V_k}(\xi,\eta)\to(T\xi,\pi_I(T)\eta)$ and $V_k\adj{A_k}\adj{V_k}(\xi,\eta)\to(\adj T\xi,\adj{\pi_I(T)}\eta)$ as $k\to\infty$, for all $\xi,\eta\in H$.
+
+(vii) let $I$, $J$ be proper arcs and $s\in\RR$ such that $\TurnPt{t+u}\in J$ for all $t,u\in\RR$ with $\TurnPt{t}\in I$ and $\abs{u}\le\abs{s}/2\pi$ \dref{circle-turn-point}, and let $T\in B(I)$. Then $\ttr{X}{s}{T}\in B(J)$ and $\pi_J(\ttr{X}{s}{T})=\ttr{X'}{s}{\pi_I(T)}$ \dref{time-translate}.
+
+(viii) there is no unitary $W$ on $H$ with $W\pi_I(T)=TW$ for every proper arc $I$ and every $T\in B(I)$.'''
 lean = "CftAnyons.exists_criticalIsingChain_net"
