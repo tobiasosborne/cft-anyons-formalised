@@ -51,7 +51,10 @@ branches.** The ring has `4 r` Majorana operators with a seam, restricted to the
 Fock space: one half of the critical Ising ring. The limit algebras of its lattice algebras are
 isotone and local, and with the vacuum vector `ω` they form a net on the circle. This net equals
 every net `B` with `B.algebras I = evenAlgebra c j (twoBranchSpace I)` and the vacuum `Ω`, such as
-the one of `exists_criticalIsingRing_limit`. `module: limit-circle-net.eq` -/
+the one of `exists_criticalIsingRing_limit`; such a `B` exists by `exists_twoBranchNet`. The heats of
+`P` are arbitrary and only its isometries enter, so this does not tie the net to the Hamiltonian of
+the ring and does not say that `ω` has energy zero. That is in `exists_criticalIsingRing_limit`.
+`module: limit-circle-net.eq` -/
 theorem ofSetFamily_limitNet_majoranaRing_eq
     (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
@@ -89,7 +92,7 @@ theorem ofSetFamily_limitNet_majoranaRing_eq
 /-- The limit net of the even part of a Majorana ring, one half of the critical Ising ring, is a net
 on the circle that is Haag dual and inner continuous and has a cyclic and separating vacuum. These
 are the properties of the net of the even part of two Majorana branches. Nothing is said about
-covariance or strong additivity. `module: limit-circle-net.properties` -/
+covariance, strong additivity or uniqueness of the vacuum. `module: limit-circle-net.properties` -/
 theorem ofSetFamily_limitNet_majoranaRing_properties
     (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
     (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
