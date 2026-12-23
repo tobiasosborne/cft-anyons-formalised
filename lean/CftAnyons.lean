@@ -1226,5 +1226,6 @@ import CftAnyons.Results.Nets.RamondLocalEquivalence.Coordinates
 import CftAnyons.Results.Nets.RamondLocalEquivalence.EvenImplementer
 import CftAnyons.Results.Nets.RamondLocalEquivalence.Rotation
 import CftAnyons.Results.Nets.SplitOfCommutingFactors
+import CftAnyons.Results.Nets.SplitFromTraceClass
 import CftAnyons.Results.Fusion.UniformInverseFromHeat
 import CftAnyons.Results.Nets.SplitFromHeatExample
