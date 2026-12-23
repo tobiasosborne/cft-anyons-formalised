@@ -6,12 +6,10 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.BendMap
-public import CftAnyons.Defs.SeamSpace
-public import CftAnyons.ForMathlib.OrthonormalBasisSesquilinear
-public import CftAnyons.Results.Carrier.InducedHalfBraiding.Frames
+public import CftAnyons.Results.Fusion.SeamMove
 
 /-!
-# Isometric fusion bases and the mirror fusion trace
+# The mirror fusion trace
 
 Part of the module `tube-action`. Let `X` be a simple object. An isometric fusion basis of `X ⟶ A`
 is a finite family `γ` with `γ k ≫ (γ l)† = δ` that expands every morphism `X ⟶ A`. Up to the factor
@@ -22,7 +20,6 @@ bases, with the weights `dᵢ / dⱼ`, closes the strand `c` on the right and le
 
 ## Main results
 
-* `CategoryTheory.exists_isometric_fusion_basis`: isometric fusion bases exist.
 * `CategoryTheory.sum_stdOrthonormalBasis_eq_smul_sum`: the sum of a sesquilinear map over an
   orthonormal basis, written with an isometric fusion basis.
 * `CategoryTheory.sum_bendLeft_comp_dagger`: completeness of the bent fusion bases.
@@ -48,53 +45,10 @@ variable {X A : C} (X' : C) [ExactPairing X X']
 /-- The trace of a multiple of the identity. -/
 theorem unitScalar_trace_smul_id (c : ℂ) :
     unitScalar (trace X X' (c • 𝟙 X)) = c * (objDim X X' : ℂ) := by
-  have h : ((objDim X X' : ℝ) : ℂ) = traceForm X' (𝟙 X) (𝟙 X) :=
-    Complex.ext rfl (Complex.nonneg_iff.1 (traceForm_self_nonneg X' (𝟙 X))).2
-  rw [h]
+  rw [← traceForm_id]
   simp [traceForm, trace]
 
 variable [Simple X]
-
-/-- The dimension of a simple object is positive, for every pairing. -/
-theorem objDim_pos_of_simple : 0 < objDim X X' := by
-  have h := traceForm_pos X' (𝟙 X)
-  exact (Complex.pos_iff.1 (lt_of_le_of_ne h.1 fun h' ↦ id_ne_zero X (h.2.1 h'.symm))).1
-
-/-- For a simple source the composite `y ≫ x†` is the trace form divided by the dimension. -/
-theorem comp_dagger_eq_traceForm_smul (x y : X ⟶ A) :
-    y ≫ x† = (traceForm X' x y / (objDim X X' : ℂ)) • 𝟙 X := by
-  obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id ℂ (y ≫ x†)
-  have h : (objDim X X' : ℂ) ≠ 0 := by exact_mod_cast (objDim_pos_of_simple X').ne'
-  rw [traceForm, ← hc, unitScalar_trace_smul_id, mul_div_cancel_right₀ _ h]
-
-variable (A) in
-include X' in
-/-- Every morphism space with a simple source has an isometric fusion basis. -/
-theorem exists_isometric_fusion_basis : ∃ (m : ℕ) (γ : Fin m → (X ⟶ A)),
-    (∀ k l, γ k ≫ (γ l)† = if k = l then 𝟙 X else 0) ∧
-      ∀ x : X ⟶ A, ∑ k, (x ≫ (γ k)†) ≫ γ k = x := by
-  have hd := objDim_pos_of_simple (X := X) X'
-  have h : (objDim X X' : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
-  have hs : ((√(objDim X X') : ℝ) : ℂ) * ((√(objDim X X') : ℝ) : ℂ) = objDim X X' := by
-    exact_mod_cast Real.mul_self_sqrt hd.le
-  let b := stdOrthonormalBasis ℂ (HomSpace X X' A)
-  let β (k) : X ⟶ A := b k
-  have hβ (k l) : traceForm X' (β l) (β k) = if k = l then 1 else 0 :=
-    (b.inner_eq_ite l k).trans (by simp only [eq_comm])
-  have hβ' (x : X ⟶ A) : ∑ k, traceForm X' (β k) x • β k = x := b.sum_repr' x
-  have hc {Y Z : C} (x : Y ⟶ A) (y : X ⟶ A) (z : X ⟶ Z) :
-      (x ≫ (((√(objDim X X') : ℝ) : ℂ) • y)†) ≫ (((√(objDim X X') : ℝ) : ℂ) • z) =
-        (objDim X X' : ℂ) • (x ≫ y†) ≫ z := by
-    rw [DaggerLinear.dagger_smul, Linear.comp_smul, Linear.comp_smul, Linear.smul_comp, smul_smul,
-      RCLike.star_def, Complex.conj_ofReal, hs]
-  refine ⟨_, fun k ↦ ((√(objDim X X') : ℝ) : ℂ) • β k, fun k l ↦ ?_, fun x ↦ ?_⟩
-  · rw [DaggerLinear.dagger_smul, Linear.comp_smul, Linear.smul_comp, smul_smul, RCLike.star_def,
-      Complex.conj_ofReal, hs, comp_dagger_eq_traceForm_smul X', hβ, smul_smul, mul_div_cancel₀ _ h]
-    split_ifs <;> simp
-  · conv_rhs => rw [← hβ' x]
-    refine Finset.sum_congr rfl fun k _ ↦ ?_
-    rw [hc, comp_dagger_eq_traceForm_smul X', Linear.smul_comp, Category.id_comp, smul_smul,
-      mul_div_cancel₀ _ h]
 
 /-- The sum of a sesquilinear map over the standard orthonormal basis of the trace form is its sum
 over any isometric fusion basis, divided by the dimension. -/
@@ -120,7 +74,7 @@ theorem sum_stdOrthonormalBasis_eq_smul_sum {W : Type*} [AddCommGroup W] [Module
       · simpa [hkl] using unitScalar_trace_smul_id (X := X) X' 1
       · simp [hkl, Ne.symm hkl, trace]
     · refine Eq.trans (Finset.sum_congr rfl fun k _ ↦ ?_) (hγ' x)
-      exact (((congrArg (· ≫ γ k) (comp_dagger_eq_traceForm_smul X' (γ k) x)).trans
+      exact (((congrArg (· ≫ γ k) (comp_dagger_eq_smul_id X' (γ k) x)).trans
         (Linear.smul_comp _ _ _ _ _ _)).trans (congrArg _ (Category.id_comp _))).symm
   have hv : Orthonormal ℂ fun k ↦ ((√(objDim X X') : ℝ) : ℂ)⁻¹ • w k := by
     rw [orthonormal_iff_ite]
@@ -191,7 +145,7 @@ theorem sum_bendLeft_comp_dagger (hS : ∀ i, Simple (S i))
   · have hg' : bendLeft c' g = ∑ k, (traceForm (S' j) (γ l k) g / (objDim (S j) (S' j) : ℂ)) •
         bendLeft c' (γ l k) := by
       conv_lhs => rw [← hγ l g]
-      simp [comp_dagger_eq_traceForm_smul (S' j), bendLeft, monoidalComp, whiskerLeft_sum,
+      simp [comp_dagger_eq_smul_id (S' j), bendLeft, monoidalComp, whiskerLeft_sum,
         Preadditive.sum_comp]
     conv_rhs => rw [hg']
     rw [Preadditive.comp_sum, DaggerCategory.dagger_sum]

@@ -144,7 +144,7 @@ theorem seamMove_apply_eq_sum (Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i,
   have := hS j
   let b := stdOrthonormalBasis ℂ (HomSpace (S j) (S' j) (S i ⊗ Y))
   let r : ℝ := (√(objDim (S j) (S' j)))⁻¹
-  have hj := objDim_pos (S j) (S' j)
+  have hj := objDim_pos_of_simple (X := S j) (S' j)
   have hj' : (objDim (S j) (S' j) : ℂ) ≠ 0 := by exact_mod_cast hj.ne'
   have hr : (r : ℂ) * r * objDim (S j) (S' j) = 1 := by
     have : r * r * objDim (S j) (S' j) = 1 := by
@@ -234,7 +234,8 @@ theorem Center.seamMove_seamInsert (z : Center C) (z' Y Y' V : C)
   refine (seamMove_apply_eq_sum S S' hS d d' Y V j γ hγ hγ' _).trans ?_
   refine Eq.trans ?_ ((sum_move_insert hS hinj hall z Y Y' V k ψ j γ hγ' _ _ fun i ↦
     weight_eq (objDim z.1 z') √(∑ l, objDim (S l) (S' l) ^ 2)
-      (haveI := hS i; (objDim_pos (S i) (S' i)).le) (objDim_pos (S j) (S' j))).trans
+      (haveI := hS i; (objDim_pos_of_simple (X := S i) (S' i)).le)
+      (objDim_pos_of_simple (X := S j) (S' j))).trans
     (seamInsert_apply S S' d d' z z' (bend ℂ z Y Y' V k) ψ j).symm)
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦
     congrArg (fun g : d ⊗ S i ⟶ S i ⊗ Y ⊗ V ↦

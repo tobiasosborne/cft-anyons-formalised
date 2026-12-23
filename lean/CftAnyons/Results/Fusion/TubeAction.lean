@@ -146,7 +146,7 @@ theorem Center.seamTube_seamInsert (z : Center C) (z' : C)
   ext j
   have := hS j
   have hd (i) : 0 < objDim (S i) (S' i) := have := hS i; objDim_pos_of_simple (S' i)
-  choose m γ hγ hγ' using fun i ↦ exists_isometric_fusion_basis (X := S j) (c ⊗ S i) (S' j)
+  choose m γ hγ hγ' using fun i ↦ exists_isometric_basis (X := S j) (S' j) (c ⊗ S i)
   refine (seamTube_apply_eq_sum S S' hS d d' d₂ d₂' t X j γ hγ hγ' _).trans ?_
   refine Eq.trans ?_ (seamInsert_apply S S' d₂ d₂' z z' k (tubeCharge z c' t ψ) j).symm
   set D := √(∑ j, objDim (S j) (S' j) ^ 2)

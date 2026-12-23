@@ -5,9 +5,8 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.Defs.SeamSpace
 public import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingUnit
-public import CftAnyons.Results.Carrier.InducedHalfBraiding.Frames
+public import CftAnyons.Results.Fusion.SeamPath
 
 /-!
 # The fusion trace
@@ -80,30 +79,20 @@ section Simple
 
 variable (X X' : C) [ExactPairing X X']
 
-/-- The trace of the identity is the dimension. -/
-theorem trace_id_eq_objDim : trace X X' (𝟙 X) = (objDim X X' : ℂ) • 𝟙 (𝟙_ C) := by
-  have h : (objDim X X' : ℂ) = traceForm X' (𝟙 X) (𝟙 X) :=
-    (Complex.nonneg_iff.1 (traceForm_self_nonneg X' (𝟙 X))).elim fun _ h ↦
-      Complex.ext (by simp [objDim]) (by simpa using h)
-  rw [h, traceForm, unitScalar_smul_id]
-  simp
+variable {X}
 
 /-- The dimension of a simple object is positive. -/
-theorem objDim_pos [Simple X] : 0 < objDim X X' := by
-  obtain ⟨h₀, h₁⟩ := traceForm_pos X' (𝟙 X)
-  obtain ⟨hr, hi⟩ := Complex.nonneg_iff.1 h₀
-  refine lt_of_le_of_ne hr fun h ↦ id_ne_zero X (h₁.1 (Complex.ext h.symm hi.symm))
-
-variable {X}
+theorem objDim_pos_of_simple [Simple X] : 0 < objDim X X' :=
+  objDim_pos X' (id_ne_zero X)
 
 /-- The trace form on the morphisms out of a simple object: `x† y = (⟨x, y⟩ / d) 1`. -/
 theorem comp_dagger_eq_smul_id [Simple X] {A : C} (x y : X ⟶ A) :
     y ≫ x† = (traceForm X' x y / objDim X X') • 𝟙 X := by
   obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id ℂ (y ≫ x†)
-  have hd : (objDim X X' : ℂ) ≠ 0 := by exact_mod_cast (objDim_pos X X').ne'
+  have hd : (objDim X X' : ℂ) ≠ 0 := by exact_mod_cast (objDim_pos_of_simple (X := X) X').ne'
   have h : traceForm X' x y = c * objDim X X' := by
     have e : trace X X' (c • 𝟙 X) = c • trace X X' (𝟙 X) := by simp [trace]
-    rw [traceForm, ← hc, e, trace_id_eq_objDim]
+    rw [traceForm, ← hc, e, trace_id]
     simp
   rw [h, mul_div_cancel_right₀ _ hd, hc]
 
@@ -113,7 +102,7 @@ theorem exists_isometric_basis {X : C} (X' : C) [ExactPairing X X'] [Simple X] (
       ∀ x : X ⟶ A, ∑ k, (x ≫ (γ k)†) ≫ γ k = x := by
   let b := stdOrthonormalBasis ℂ (HomSpace X X' A)
   let e (k) : X ⟶ A := b k
-  have hd := objDim_pos X X'
+  have hd := objDim_pos_of_simple (X := X) X'
   have hd' : (objDim X X' : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
   have hs : ((√(objDim X X') : ℝ) : ℂ) * (√(objDim X X') : ℝ) = objDim X X' := by
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt hd.le]
@@ -170,7 +159,8 @@ private theorem sum_capRight_comp_dagger :
   obtain rfl : (capRight Y' g)† = x := by rw [hg, DaggerCategory.dagger_dagger]
   have := hS j
   have := hS l
-  have hj : (objDim (S j) (S' j) : ℂ) ≠ 0 := by exact_mod_cast (objDim_pos (S j) (S' j)).ne'
+  have hj : (objDim (S j) (S' j) : ℂ) ≠ 0 := by
+    exact_mod_cast (objDim_pos_of_simple (X := S j) (S' j)).ne'
   choose s hs using fun k ↦ endomorphism_simple_eq_smul_id ℂ (g ≫ (γ l k)†)
   choose t ht using fun k ↦
     endomorphism_simple_eq_smul_id ℂ ((capRight Y' g)† ≫ capRight Y' (γ l k))
@@ -181,7 +171,7 @@ private theorem sum_capRight_comp_dagger :
       simpa using this.symm
     have e {X X' : C} [ExactPairing X X'] (r : ℂ) :
         trace X X' (r • 𝟙 X) = (r * objDim X X') • 𝟙 (𝟙_ C) := by
-      rw [mul_smul, ← trace_id_eq_objDim]; simp [trace]
+      rw [mul_smul, ← trace_id]; simp [trace]
     rw [h', ← ht k, e, e] at h
     simpa using congrArg unitScalar h
   have hx : ∑ k, star (s k) • (capRight Y' (γ l k))† = (capRight Y' g)† := by
