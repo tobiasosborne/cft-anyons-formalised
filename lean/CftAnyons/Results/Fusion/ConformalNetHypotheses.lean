@@ -31,7 +31,9 @@ every unitary fusion category.
 The second form of each result has the shortest list of conditions on the net: finite index for one
 pair of arcs and trace-class heat. Haag duality on the circle, the split property and strong
 additivity are then three explicit hypotheses on all local conformal nets on the same space, each a
-theorem of the literature:
+theorem of the literature. The first is proved in this library, `LocalMobiusNet.isHaagDual`, and
+`uniformInverse_mobiusNet` and `uniformInverse_mobiusNet_of_hasFiniteIndexPair` are the theorems
+without it:
 
 * `hHaag`: Haag duality on the circle, Kawahigashi and Longo, arXiv:math-ph/0201015v3, Section 2.1
   (`db: mobius-net-modular-structure`);
@@ -160,8 +162,9 @@ theorem uniformInverse_conformalNet
 and trace-class heat. The three hypotheses on all local conformal nets `B` on the space `H` are
 theorems of the literature: Haag duality on the circle (`db: mobius-net-modular-structure`), the
 split property (`db: conformal-net-automatic-split`), and strong additivity given split and finite
-index (`db: split-net-finite-uncountable-dichotomy`). They are not proved here. The sectors of the
-net are not compared with `Z(𝒞)`, and full nets are not covered.
+index (`db: split-net-finite-uncountable-dichotomy`). The first is proved in
+`LocalMobiusNet.isHaagDual`, the other two are not proved in this library. The sectors of the net
+are not compared with `Z(𝒞)`, and full nets are not covered.
 `module: conformal-net-hypotheses.uniform_finite_index` -/
 theorem uniformInverse_conformalNet_of_hasFiniteIndexPair
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
