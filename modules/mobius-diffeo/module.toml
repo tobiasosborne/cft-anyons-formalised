@@ -1,0 +1,46 @@
+id = "mobius-diffeo"
+title = "Möbius maps are smooth diffeomorphisms of the circle"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MobiusDiffeo"
+notes = '''No upstream row. Part of the task majorana-diffeo-covariance (modules/majorana-diffeo-covariance/plan.md, advisor, 2026-12-23). The form of cayley is private in Results/Nets/SpinorMobius/TurnRepresentation.lean (netCayley_smul_mul), with α = (a + d + i(b - c))/2 and β = (d - a + i(b + c))/2 for the matrix with the rows (a, b), (c, d).
+Suggested proof of mem. By CftAnyons.ForMathlib.UnitDiscMobiusLift (Complex.exists_hasDerivAt_lift_mobius) there is φ with φ(t+1) = φ(t)+1, the right values on the circle and φ'(t) = |conj β z + conj α|^-2 with z = exp(2πit). The derivative is a smooth positive function, so φ is smooth, and exists_circleDiffeo_of_deriv_pos gives an element of the group.'''
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-cayley"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[output]]
+name = "cayley"
+type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
+    ∃ α β : ℂ, ‖α‖ ^ 2 - ‖β‖ ^ 2 = 1 ∧ ∀ p : OnePoint ℝ,
+      (netCayley (m • p) : ℂ) * (conj β * netCayley p + conj α) = α * netCayley p + β'''
+statement = '''Write $w(p)\in\CC$ for the Cayley coordinate of a point $p$ of the circle \dref{net-cayley}. For every $m\in\NetMobius$ \dref{net-mobius-group} there are $\alpha,\beta\in\CC$ with $|\alpha|^2-|\beta|^2=1$ and $w(mp)\,(\bar\beta\,w(p)+\bar\alpha)=\alpha\,w(p)+\beta$ for all points $p$ \dref{net-mobius-action}.'''
+lean = "CftAnyons.exists_netCayley_mobius_smul"
+
+[[output]]
+name = "mem"
+type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
+    ∃ g : circleDiffeoGroup, ∀ p, g.val p = m • p'''
+statement = '''For every $m\in\NetMobius$ \dref{net-mobius-group} there is $g\in\CircDiff$ \dref{circle-diffeo-group} with $gp=mp$ for all points $p$ of the circle \dref{net-mobius-action}.'''
+lean = "CftAnyons.exists_circleDiffeo_eq_mobius"

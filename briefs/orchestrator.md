@@ -107,9 +107,7 @@ Models, see the quota rule in `STRANDS.md`:
 
 - Provers, Lean provers and reviewers are Claude Opus 5.6 (`providerInstanceId: "claudeAgent"`,
   `model: "claude-opus-5-6"`, `options: {"effort": "high"}`, or `"xhigh"` for a hard proof). Never lower.
-- A reviewer may also be GPT-6.2 Sol (`providerInstanceId: "codex"`, `model: "gpt-6.2-sol"`,
-  `options: {"reasoningEffort": "high"}`), where a view from another model is worth it: a new shared definition, a
-  statement that carries much weight, a long argument that is not in the source. Opus may review Opus. Sol only reviews.
+- A reviewer is a fresh Claude Opus 5.6, high or xhigh. No Codex, Sol or Gemini (Tobias, 2026-12-23).
 
 Your task names your worker slots. Never have more workers running than that. A Lean worker gets
 `isolation: "worktree"`, which is created from the current commit of main, so land first. Tell every Lean
