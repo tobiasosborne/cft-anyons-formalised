@@ -2,16 +2,17 @@ id = "cyclic-punctures"
 title = "Punctures over the graded Hilbert spaces of a finite commutative group, with their twists"
 kind = "proposition"
 strand = "lattice"
-status = "draft"
+status = "accepted"
+accepted_sha256 = "d6ee6a4bed342bba13ba5fac08b8867e17a813f9aec9875bc10c5fd62056feb6"
 rows = []
 source_files = []
 source_commit = ""
 lean_module = "CftAnyons.Results.Fusion.CyclicPunctures"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''Goal G12, step 1. No upstream row: ruling 1 of briefs/goals-2026-12-23.md, extended to this module by the advisor on 2026-12-23. A Lamport proof and one review by a fresh Opus.
 The sign convention, stated once. The half-braiding of an object a of the centre is e_X : a ⊗ X → X ⊗ a. For the pair (g, χ) it exchanges the factors with the factor χ(deg x). The inverse twist takes e at the dual line, of degree g⁻¹, so it is χ(g)⁻¹, and the twist θ of twist-matching, with θ · itw = 1, is χ(g). A sector with full turn exp(2πi s) is matched to (g, χ) if χ(g) = exp(2πi s). The pair (g, χ⁻¹) has the conjugate twist. That θ is the ribbon twist of the centre in a given convention of the literature is not claimed, see inverse-twist.
-The convention is tested in signs: by the pairs (1, χ) and (1, χ⁻¹) of ℤ/16 with χ(1) = exp(2πi/16), whose twists are different, and by (−1, sign) of the group {1, −1}, which has the half-braiding and the twist of graded-minus-one-puncture. Twists 1 and −1 alone do not see the sign.
+The convention is tested in signs, clause (16): the half-braiding exp(2πi/16) at the line itself goes with the spin 1/16, its conjugate with −1/16. The value at the line of degree 1 fixes the character, so with the opposite convention the clause would be false. Clause (2) is the verified graded-minus-one-puncture.puncture. The pair (−1, sign) of the group {1, −1} has the same line and the same twist −1. A twist 1 or −1 alone does not see the sign.
 That the z_{g,χ} are all simple objects of the centre up to isomorphism is true and not claimed. Nothing is said on the tensor product or the braiding of punctures.
 rational says how weak the matching by twists is: any finite list of rational spins is matched over some graded category. So with uniform-inverse-sectors every finite list of sectors with rational spins of a completely rational chiral net is realised over such a category, whatever its fusion rules are. This corollary is not an output here.
 Proof of sixteen in words: χ(x) = exp(2πi x/16) for both punctures, χ(8) = −1 and χ(1) = exp(2πi/16). The site is the one of charged-letters.exists_site.'''
@@ -92,7 +93,15 @@ ref = "unit-site"
 
 [[input]]
 kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
 ref = "generating-site"
+
+[[input]]
+kind = "definition"
+ref = "graded-hom-matrix"
 
 [[output]]
 name = "family"
@@ -112,7 +121,7 @@ statement = '''Let $G$ be a finite commutative group and $\cat$ the category of 
 (b) Every endomorphism of $z_{g,\chi}$ in the centre is a scalar, and $\one_{a_g}\ne0$.
 (c) If $(g,\chi)\ne(h,\eta)$, every morphism $z_{g,\chi}\to z_{h,\eta}$ of the centre is $0$. If $(g,\chi)\ne(1,1)$, every morphism of the centre from the unit puncture (\dref{unit-puncture}) to $z_{g,\chi}$ is $0$.
 (d) $\chi(g)\,\itw{z_{g,\chi}}=\one_{a_g}$ (\dref{inverse-twist}).
-So the twist in the sense of \dref{twist-matching} is $\chi(g)$, and $z_{g,\chi}$ matches the spin $s$ if $\chi(g)=\ee^{2\pi\ii s}$.'''
+So the twist in the sense of \dref{twist-matching} is $\chi(g)$, and $z_{g,\chi}$ matches the spin $s$ if and only if $\chi(g)=\ee^{2\pi\ii s}$.'''
 lean = "CategoryTheory.Center.exists_punctures_of_character"
 
 [[output]]
@@ -150,16 +159,20 @@ lean = "CategoryTheory.Center.exists_isTwistMatching_half_sixteenth"
 [[output]]
 name = "signs"
 type = ''':
-    (∃ z z' : Puncture (GradedHilb (Multiplicative (ZMod 16))),
-      z.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧ z'.obj.obj.1 = point (Multiplicative.ofAdd 1) ∧
-      inverseTwist z.obj.obj z.dual =
-        Complex.exp (-(2 * Real.pi / 16) * Complex.I) • 𝟙 z.obj.obj.1 ∧
-      inverseTwist z'.obj.obj z'.dual =
-        Complex.exp (2 * Real.pi / 16 * Complex.I) • 𝟙 z'.obj.obj.1 ∧
+    (∃ (b b' : HalfBraiding (point (Multiplicative.ofAdd (1 : ZMod 16))))
+        (z z' : Puncture (GradedHilb (Multiplicative (ZMod 16)))),
+      z.obj.obj = ⟨point (Multiplicative.ofAdd 1), b⟩ ∧
+      z'.obj.obj = ⟨point (Multiplicative.ofAdd 1), b'⟩ ∧
+      (∀ x y, mat (b.β (point (Multiplicative.ofAdd 1))).hom x y =
+        Complex.exp (2 * Real.pi / 16 * Complex.I)) ∧
+      (∀ x y, mat (b'.β (point (Multiplicative.ofAdd 1))).hom x y =
+        Complex.exp (-(2 * Real.pi / 16) * Complex.I)) ∧
+      IsTwistMatching (fun _ : Unit ↦ z) (fun _ ↦ 1 / 16) ∧
+      IsTwistMatching (fun _ : Unit ↦ z') (fun _ ↦ -(1 / 16)) ∧
       ¬∃ spin : ℝ, IsTwistMatching (fun _ : Unit ↦ z) (fun _ ↦ spin) ∧
         IsTwistMatching (fun _ : Unit ↦ z') fun _ ↦ spin) ∧
     ∃ z : Puncture (GradedHilb ℤˣ), z.obj.obj.1 = point (-1) ∧
       inverseTwist z.obj.obj z.dual = -𝟙 z.obj.obj.1'''
-statement = '''(16) In the category of finite-dimensional Hilbert spaces graded by $\ZZ/16$ (\dref{graded-hilbert-space}) there are punctures $z$ and $z'$ (\dref{standard-puncture}), both on the line of degree $1$ (\dref{graded-point}), with $\itw{z}=\ee^{-2\pi\ii/16}\one$ and $\itw{z'}=\ee^{2\pi\ii/16}\one$ (\dref{inverse-twist}). There is no real number $s$ such that both $z$ and $z'$ match the spin $s$ (\dref{twist-matching}).
+statement = '''(16) In the category of finite-dimensional Hilbert spaces graded by $\ZZ/16$ (\dref{graded-hilbert-space}) let $a$ be the line of degree $1$ (\dref{graded-point}) with basis vector $v$. There are punctures $z=(a,e)$ and $z'=(a,e')$ (\dref{standard-puncture}) whose half-braidings (\dref{unitary-half-braiding}) at $a$ are $e_a(v,v)=\ee^{2\pi\ii/16}(v,v)$ and $e'_a(v,v)=\ee^{-2\pi\ii/16}(v,v)$. The puncture $z$ matches the spin $\frac1{16}$ and $z'$ matches the spin $-\frac1{16}$ (\dref{twist-matching}). There is no real number $s$ such that both match the spin $s$.
 (2) In the category of finite-dimensional Hilbert spaces graded by the group $\{1,-1\}$ there is a puncture on the line of degree $-1$ with inverse twist $-\one$, as in \mref{graded-minus-one-puncture.puncture}.'''
 lean = "CategoryTheory.Center.exists_punctures_inverseTwist_exp"
