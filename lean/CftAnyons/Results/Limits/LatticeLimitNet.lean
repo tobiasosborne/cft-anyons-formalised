@@ -325,9 +325,10 @@ one of them zero, and an assignment `𝓜` of von Neumann algebras on it such th
   contains the closed `v|t|`-neighbourhood of `O`, where `v = 2 e r g J`.
 
 What it does not say. The limit may consist of scalars and the space may be one-dimensional. The
-limit depends on the subsequence. The bound on the heat traces is a hypothesis. No symmetry and no
-identification of the limit is claimed. The estimates for the lattice models of the uniform inverse
-theorem do not give these bounds, so the theorem is not claimed for them.
+limit may be concentrated at one point; no symmetry and no uniqueness of the vacuum is claimed. The
+limit is not identified and depends on the subsequence. The bound on the heat traces is a
+hypothesis. The estimates for the lattice models of the uniform inverse theorem do not give these
+bounds, so the theorem is not claimed for them.
 `module: lattice-limit-net.main` -/
 theorem exists_lattice_limit_net {X : Type*} [MetricSpace X] [CompactSpace X] {K T : ℕ → Type*}
     [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)]

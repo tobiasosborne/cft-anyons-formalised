@@ -1,0 +1,41 @@
+id = "finite-index-relative-commutant"
+title = "The relative commutant of an inclusion of finite index is finite-dimensional"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "249527e9c5c78db71e2edde79076d8e424df25eafc7187d0469d2fd5da738688"
+review_waived = "briefs/goals-2026-12-23.md @ 3b10dfd1"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.FiniteIndexRelativeCommutant"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G18, strong additivity from finite two-interval index, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-strong-additivity-plan.md. Step 1 of the plan, pure operator algebra. M may be infinite-dimensional; only N has to be a factor. The statement is about every linear space of elements of M that commute with N, so no submodule for the relative commutant has to be defined. Example: M = N ⊗ M_k(ℂ). Without the inequality it is false: N = ℂ, M any algebra with a normal state.'''
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) (hN : ∀ z ∈ N, z ∈ N.commutant → ∃ a : ℂ, z = a • 1)
+    (T : Submodule ℂ (H →L[ℂ] H)) (hT : ∀ x ∈ T, x ∈ M ∧ x ∈ N.commutant) :
+    FiniteDimensional ℂ T'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on $H$ \dref{von-neumann-algebra}, where every element of $N$ that commutes with $N$ is a complex multiple of $\one$ \dref{commutant}. Let $E$ be a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $c>0$ with $cx\le E(x)$ for every $x\ge0$ in $M$ \dref{loewner-order}. Then every complex linear space of elements of $M$ that commute with $N$ is finite-dimensional.'''
+lean = "CftAnyons.IsNormalExpectation.finiteDimensional_of_commute"
