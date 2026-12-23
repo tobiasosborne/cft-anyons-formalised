@@ -1,0 +1,372 @@
+id = "critical-ising-ring"
+title = "The critical Ising ring converges to the even part of the vacuum sector of two Majorana branches"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "e7f64af4ba13983331038713a507d0586cc6d7d1ccd99dff6a4eb1db76a2477f"
+rows = ["F5"]
+source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
+source_commit = "d0661a7"
+lean_module = "CftAnyons.Results.Nets.CriticalIsingRing"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Goal G3 of briefs/goals-2026-12-23.md, the final theorem. It only puts the lemmas together. The clauses on X, U and the vacuum of the net are in the statement on purpose: without them the limit would not be identified (finding 1 of audits/2026-12-23-majorana-ring-definitions.md).
+Words. The limit is the even part of the vacuum sector of two Majorana branches, one moving to the right and one to the left, and not the Ising conformal field theory: no spin field, no Ramond sector, no covariance of the limit and no map between rings of different size. The odd Ising sector has the other seam and is not treated.
+The seam is assumed for r ≥ 1 only. The stage r = 0 is a ring without sites.
+The limit space may be chosen the same for all families, but the theorem does not say it.'''
+
+[[input]]
+kind = "module"
+name = "exists"
+ref = "fock-representation-exists.exists"
+type = '''(h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [CompleteSpace h] : ∃ (F : Type u) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F)
+      (_ : CompleteSpace F) (c : h →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω'''
+
+[[input]]
+kind = "module"
+name = "even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "fock-isometry.isometry"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc : IsFockRep c Ω) (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h →ₗᵢ[ℂ] h₂) :
+    ∃! U : F →ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "even"
+ref = "fock-isometry.even"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} {H H₂ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj : IsEvenPart c Ω j) (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (u : h →ₗᵢ[ℂ] h₂) {U : F →ₗᵢ[ℂ] F₂} (hU : U Ω = Ω₂) (hUc : ∀ f x, U (c f x) = c₂ (u f) (U x)) :
+    ∃! V : H →ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+
+[[input]]
+kind = "module"
+name = "finite"
+ref = "fock-isometry.finite"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} [FiniteDimensional ℂ h] (hc : IsFockRep c Ω)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (j : H →ₗᵢ[ℂ] F) :
+    FiniteDimensional ℂ H'''
+
+[[input]]
+kind = "module"
+name = "seam"
+ref = "majorana-ring.seam"
+type = '''{r : ℕ} (hr : 0 < r) (x : ℕ) : majoranaSite r (x + 4 * r) = -majoranaSite r x'''
+
+[[input]]
+kind = "module"
+name = "fock"
+ref = "majorana-ring.fock"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
+    (hsa : ∀ x < 4 * r, IsSelfAdjoint (γ x))
+    (hγ : ∀ x < 4 * r, ∀ y < 4 * r, γ x * γ y + γ y * γ x = if x = y then 2 else 0)
+    (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
+    ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
+      ∀ x < 4 * r, c (majoranaSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "hamiltonian"
+ref = "majorana-ring-energy.hamiltonian"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {r : ℕ} {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hr : 0 < r) (hc : IsFockRep c Ω) :
+    majoranaRingHamiltonian (4 * r) (fun x ↦ c (majoranaSite r x)) = (majoranaRingGroundEnergy (4 * r) : ℂ) • 1 +
+      ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
+        (fieldCreation c (EuclideanSpace.single p 1) *
+          fieldAnnihilation c (EuclideanSpace.single p 1))'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "majorana-ring-heat.heat"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ X : H →L[ℂ] H, 0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X ∧
+      (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
+      (∀ ξ, X ξ = ξ ↔ ∃ z : ℂ, j ξ = z • Ω) ∧
+      (∀ s : ℝ, ∃ (u : unitary (TwoBranchL2 →L[ℂ] TwoBranchL2)) (V : unitary (F →L[ℂ] F)),
+        (∀ p, (u : TwoBranchL2 →L[ℂ] TwoBranchL2) (twoBranchBasisVector p) =
+          Complex.exp (s * (p.2 + 1 / 2) * Complex.I) • twoBranchBasisVector p) ∧
+        (V : F →L[ℂ] F) Ω = Ω ∧ (∀ f, (V : F →L[ℂ] F) * c f = c ((u : _ →L[ℂ] _) f) * V) ∧
+        ∀ ξ, j (stripUnitary X s ξ) = (V : F →L[ℂ] F) (j ξ)) ∧
+      ∀ {F' : ℕ → Type u} {K : ℕ → Type v} [∀ r, NormedAddCommGroup (F' r)]
+        [∀ r, InnerProductSpace ℂ (F' r)] [∀ r, CompleteSpace (F' r)]
+        [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+        [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+        {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
+        {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
+        (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+        (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+        (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+        (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x)) (t : ℝ), 0 < t →
+        (∃ C : NNReal, ∀ r, extendedTraceNorm
+          (NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ≤ C) ∧
+        ∃ P : HeatLimit atTop K H H,
+          (∀ r, P.heat r = NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ∧
+          P.limitHeat = X ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id'''
+
+[[input]]
+kind = "module"
+name = "limits"
+ref = "majorana-ring-net.limits"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} 
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r} {j' : ∀ r, K r →ₗᵢ[ℂ] F' r} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (I : ProperArc) (T : H →L[ℂ] H) :
+    T ∈ evenAlgebra c j (twoBranchSpace (I : Set (OnePoint ℝ))) ↔
+      ∃ A : ∀ r, K r →L[ℂ] K r, (∀ r, A r ∈ evenAlgebra (c' r) (j' r) (majoranaSitesIn r I)) ∧
+        (∀ r, ‖A r‖ ≤ 2 * ‖T‖) ∧
+        (∀ ξ, Tendsto (fun r ↦ V r (A r (adjoint (V r).toContinuousLinearMap ξ))) atTop
+          (𝓝 (T ξ))) ∧
+        ∀ ξ, Tendsto (fun r ↦ V r (adjoint (A r) (adjoint (V r).toContinuousLinearMap ξ))) atTop
+          (𝓝 (adjoint T ξ))'''
+
+[[input]]
+kind = "module"
+name = "weak"
+ref = "majorana-ring-net.weak"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} 
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r} {j' : ∀ r, K r →ₗᵢ[ℂ] F' r} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (I : ProperArc) {l : Filter ℕ} [l.NeBot] (hl : l ≤ atTop) {M : ℝ} {A : ∀ r, K r →L[ℂ] K r}
+    (hA : ∀ r, A r ∈ evenAlgebra (c' r) (j' r) (majoranaSitesIn r I)) (hM : ∀ r, ‖A r‖ ≤ M)
+    {T : H →L[ℂ] H} (hT : ∀ ξ η, Tendsto (fun r ↦
+      ⟪adjoint (V r).toContinuousLinearMap ξ, A r (adjoint (V r).toContinuousLinearMap η)⟫_ℂ) l
+        (𝓝 ⟪ξ, T η⟫_ℂ)) :
+    T ∈ evenAlgebra c j (twoBranchSpace (I : Set (OnePoint ℝ)))'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "two-branch-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
+      B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
+      ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-basis"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-sites-in"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-ground-energy"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-generator"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "main"
+type = '''{F' : ℕ → Type u} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, Nontrivial (F' r)]
+    (γ : ∀ r, ℕ → F' r →L[ℂ] F' r) (hsa : ∀ r, ∀ x < 4 * r, IsSelfAdjoint (γ r x))
+    (hγ : ∀ r, ∀ x < 4 * r, ∀ y < 4 * r,
+      γ r x * γ r y + γ r y * γ r x = if x = y then 2 else 0)
+    (hseam : ∀ r, 0 < r → γ r (4 * r) = -γ r 0)
+    (hirr : ∀ r, ∀ T : F' r →L[ℂ] F' r, (∀ x < 4 * r, Commute T (γ r x)) →
+      ∃ z : ℂ, T = z • 1) :
+    ∃ (c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)) (Ω' : ∀ r, F' r)
+      (K : ℕ → Type u) (_ : ∀ r, NormedAddCommGroup (K r)) (_ : ∀ r, InnerProductSpace ℂ (K r))
+      (_ : ∀ r, FiniteDimensional ℂ (K r)) (_ : ∀ r, CompleteSpace (K r))
+      (j' : ∀ r, K r →ₗᵢ[ℂ] F' r)
+      (F H : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℂ F) (_ : CompleteSpace F)
+      (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F) (j : H →ₗᵢ[ℂ] F)
+      (B : CircleNet H) (X : H →L[ℂ] H) (U : ∀ r, F' r →ₗᵢ[ℂ] F) (V : ∀ r, K r →ₗᵢ[ℂ] H),
+      -- the rings
+      (∀ r, IsFockRep (c' r) (Ω' r)) ∧ (∀ r, IsEvenPart (c' r) (Ω' r) (j' r)) ∧
+      (∀ r, ∀ x < 4 * r, c' r (majoranaSite r x) = γ r x) ∧
+      (∀ r, majoranaRingHamiltonian (4 * r) (fun x ↦ c' r (majoranaSite r x)) =
+        majoranaRingHamiltonian (4 * r) (γ r)) ∧
+      (∀ r, 0 < r → majoranaRingHamiltonian (4 * r) (γ r) =
+        (majoranaRingGroundEnergy (4 * r) : ℂ) • 1 +
+          ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
+            (fieldCreation (c' r) (EuclideanSpace.single p 1) *
+              fieldAnnihilation (c' r) (EuclideanSpace.single p 1))) ∧
+      -- the limit space and the comparison
+      IsFockRep c Ω ∧ IsEvenPart c Ω j ∧ (∀ r, U r (Ω' r) = Ω) ∧
+      (∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x)) ∧
+      (∀ r x, j (V r x) = U r (j' r x)) ∧
+      -- the net
+      (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧ B.IsHaagDual ∧
+      B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
+      (∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b) ∧
+      -- the heat of the limit
+      0 ≤ X ∧ X ≤ 1 ∧ Function.Injective X ∧
+      (∀ t : ℝ, 0 < t → extendedTraceNorm (X ^ t) ≠ ⊤) ∧
+      (∀ ξ, X ξ = ξ ↔ ∃ z : ℂ, j ξ = z • Ω) ∧
+      (∀ s : ℝ, ∃ (u : unitary (TwoBranchL2 →L[ℂ] TwoBranchL2)) (W : unitary (F →L[ℂ] F)),
+        (∀ p, (u : TwoBranchL2 →L[ℂ] TwoBranchL2) (twoBranchBasisVector p) =
+          Complex.exp (s * (p.2 + 1 / 2) * Complex.I) • twoBranchBasisVector p) ∧
+        (W : F →L[ℂ] F) Ω = Ω ∧ (∀ f, (W : F →L[ℂ] F) * c f = c ((u : _ →L[ℂ] _) f) * W) ∧
+        ∀ ξ, j (stripUnitary X s ξ) = (W : F →L[ℂ] F) (j ξ)) ∧
+      -- the convergence of the heats
+      (∀ t : ℝ, 0 < t →
+        (∃ C : NNReal, ∀ r, extendedTraceNorm
+          (NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ≤ C) ∧
+        ∃ P : HeatLimit atTop K H H,
+          (∀ r, P.heat r = NormedSpace.exp ((-t : ℂ) • majoranaRingGenerator r (c' r) (j' r))) ∧
+          P.limitHeat = X ^ t ∧ P.emb = V ∧ P.limitEmb = LinearIsometry.id) ∧
+      -- the convergence of the algebras of an arc
+      (∀ (I : ProperArc) (T : H →L[ℂ] H), T ∈ B.algebras I ↔
+        ∃ A : ∀ r, K r →L[ℂ] K r, (∀ r, A r ∈ evenAlgebra (c' r) (j' r) (majoranaSitesIn r I)) ∧
+          (∀ r, ‖A r‖ ≤ 2 * ‖T‖) ∧
+          (∀ ξ, Tendsto (fun r ↦ V r (A r (adjoint (V r).toContinuousLinearMap ξ))) atTop
+            (𝓝 (T ξ))) ∧
+          ∀ ξ, Tendsto (fun r ↦ V r (adjoint (A r) (adjoint (V r).toContinuousLinearMap ξ))) atTop
+            (𝓝 (adjoint T ξ))) ∧
+      ∀ (I : ProperArc) (l : Filter ℕ) [l.NeBot] (M : ℝ) (A : ∀ r, K r →L[ℂ] K r) (T : H →L[ℂ] H),
+        l ≤ atTop → (∀ r, A r ∈ evenAlgebra (c' r) (j' r) (majoranaSitesIn r I)) →
+        (∀ r, ‖A r‖ ≤ M) → (∀ ξ η, Tendsto (fun r ↦
+          ⟪adjoint (V r).toContinuousLinearMap ξ,
+            A r (adjoint (V r).toContinuousLinearMap η)⟫_ℂ) l (𝓝 ⟪ξ, T η⟫_ℂ)) →
+        T ∈ B.algebras I'''
+statement = '''For every $r\in\NN$ let $F_r\ne0$ be a complex Hilbert space, $n=4r$, and let $\gamma_{r,x}\in\BH{F_r}$, $x\in\NN$, satisfy $\adj{\gamma_{r,x}}=\gamma_{r,x}$ and $\gamma_{r,x}\gamma_{r,y}+\gamma_{r,y}\gamma_{r,x}=2\kron{x}{y}\one$ for $0\le x,y<n$, and $\gamma_{r,n}=-\gamma_{r,0}$ if $r\ge1$, and suppose that only the multiples of $\one$ commute with all $\gamma_{r,x}$, $0\le x<n$. Then there are Fock representations $(c_r,\Omega_r)$ of $\RingMod{r}$ on $F_r$ \dref{fock-representation} \dref{majorana-ring-modes} with $c_r(\RingSite{r}{x})=\gamma_{r,x}$ for $0\le x<n$ \dref{majorana-ring-site} and even parts $j_r\colon K_r\to F_r$ with $K_r$ finite dimensional \dref{fock-even-part}, a Fock representation $(c,\Omega)$ of $\TwoBr$ on $F$ \dref{two-branch-one-particle} with an even part $j\colon H\to F$, a net $B$ on the circle on $H$ \dref{circle-net}, $X\in\BH{H}$, and isometries $U_r\colon F_r\to F$ and $V_r\colon K_r\to H$ with the following properties.
+
+(1) The ring Hamiltonian of $(c_r(\RingSite{r}{x}))_x$ is that of $(\gamma_{r,x})_x$, and for $r\ge1$ it is $\RingGround{n}\one+\sum_{\beta,m}2\sin\bigl(2\pi(m+\tfrac12)/n\bigr)\,\adj{a_{\beta,m}}a_{\beta,m}$ with the annihilation and creation parts of $c_r$ at the basis vectors of the modes \dref{majorana-ring-hamiltonian} \dref{majorana-ring-ground-energy} \dref{field-annihilation} \dref{field-creation}.
+
+(2) $U_r\Omega_r=\Omega$, $U_rc_r(f)=c(\RingEmb{r}f)U_r$ for $f\in\RingMod{r}$ \dref{majorana-ring-embedding}, and $jV_r=U_rj_r$.
+
+(3) $B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{proper-circle-arc} \dref{even-algebra} \dref{two-branch-space}, and $j$ maps the vacuum of $B$ to $\Omega$. $B$ is Haag dual \dref{circle-net-haag-dual} and inner continuous \dref{circle-net-inner-continuous}, its vacuum is cyclic and separating \dref{circle-net-cyclic-separating}, and no $B(I)$ is commutative.
+
+(4) $0\le X\le\one$ \dref{loewner-order}, $X$ is injective, $\xtnorm{X^t}<\infty$ for $t>0$ \dref{extended-trace-norm}, and $X\xi=\xi$ if and only if $j\xi$ is a multiple of $\Omega$. For every $s\in\RR$ there are unitaries $u$ on $\TwoBr$ and $W$ on $F$ \dref{unitary} with $u\TwoBrVec{\beta}{m}=\ee^{\ii s(m+\frac12)}\TwoBrVec{\beta}{m}$ \dref{two-branch-basis}, $W\Omega=\Omega$, $Wc(f)=c(uf)W$ for all $f$ and $j\Ug{X}{s}=Wj$ \dref{strip-unitary}.
+
+(5) For every $t>0$ the numbers $\xtnorm{\ee^{-t\RingGen{r}}}$ \dref{majorana-ring-generator} \dref{operator-exponential} are bounded in $r$, and the heats $\ee^{-t\RingGen{r}}$ with the isometries $V_r$ into $H$ form a heat limit along $r\to\infty$ with limit heat $X^t$ and the identity of $H$ as the isometry of the limit \dref{heat-limit}.
+
+(6) For every proper arc $I$ and $T\in\BH{H}$: $T\in B(I)$ if and only if there are $A_r\in\EvenAlg{c_r}{\RingSitesIn{r}{I}}$, $r\in\NN$ \dref{majorana-ring-sites-in}, with $\norm{A_r}\le2\norm{T}$, $V_rA_r\adj{V_r}\xi\to T\xi$ and $V_r\adj{A_r}\adj{V_r}\xi\to\adj{T}\xi$ for every $\xi\in H$ as $r\to\infty$. If $A_r\in\EvenAlg{c_r}{\RingSitesIn{r}{I}}$ are bounded in norm and $\ip{\adj{V_r}\xi}{A_r\adj{V_r}\eta}\to\ip{\xi}{T\eta}$ for all $\xi,\eta\in H$ along a filter on $\NN$ that contains no empty set and is finer than that of the neighbourhoods of $\infty$, then $T\in B(I)$.'''
+lean = "CftAnyons.exists_criticalIsingRing_limit"
