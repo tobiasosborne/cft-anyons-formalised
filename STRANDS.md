@@ -531,6 +531,12 @@ Threads of this wave, for `t3_thread_send`:
 | hypotheses | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A326f346b-b2a9-4dac-812b-de8302675452` |
 | examples | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A822488ef-12be-4ab0-a81b-744f2fa4dd01` |
 | site | `thread:delegated-task:command%3Amcp%3Aec8ccef1-41a4-4777-99f2-c5c07545ad30%3Adelegate-task%3A734e3441-719a-4f63-ba82-fef1effdde83` |
+| fock (diffeomorphism covariance) | `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A65a18b55-d8b1-49d1-9b50-b5888e67b881` |
+| arcs (lower bound, word limit) | `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A0b328ff6-b549-43a2-90a5-64826a619df3` |
+| sectors (T, V2) | `thread:delegated-task:command%3Amcp%3A3cb8d87d-a4b7-41c9-a593-2c4a69502275%3Adelegate-task%3A58091425-9147-49ca-90cd-58f9eb27efdc` |
+| limit (L83) | `thread:delegated-task:command%3Amcp%3A1c743f82-9655-488e-82b3-ef34470f7434%3Adelegate-task%3A3711b139-0852-4b0b-b56d-8b0ce4048acf` |
+| index | `thread:delegated-task:command%3Amcp%3A1c743f82-9655-488e-82b3-ef34470f7434%3Adelegate-task%3A80c35efa-f725-44a4-9b12-73496ce664a9` |
+| multiplet (n fermions) | `thread:delegated-task:command%3Amcp%3A1c743f82-9655-488e-82b3-ef34470f7434%3Adelegate-task%3A963368ca-e126-4b20-b706-034d3c931d5a` |
 | advisor | `12bb77be-a4a5-4b34-a58a-3529dd76d020` |
 
 12:10: work stopped (Tobias), everything in flight landed.
