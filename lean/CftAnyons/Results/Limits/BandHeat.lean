@@ -103,11 +103,10 @@ private theorem extendedTraceNorm_band_sub_le {L K : X →L[ℂ] X} (hL : 0 ≤ 
 
 /-- The heat of a nonnegative operator with a nonnegative energy `K` as a band is close in trace
 norm to the heat of `K` carried over by the comparison map, and the real time evolutions intertwine
-up to `|t| q + 2 p`. The proof does not need the hypothesis `0 ≤ g` of the interface.
+up to `|t| q + 2 p`.
 `module: band-heat.main` -/
 theorem IsBandApproximation.heat {h : E →L[ℂ] E} {K : X →L[ℂ] X} {J : X →ₗᵢ[ℂ] E} {p q g : ℝ}
-    (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K)
-    (_hg : 0 ≤ g) :
+    (hB : IsBandApproximation h K J.toContinuousLinearMap p q g) (hh : 0 ≤ h) (hK : 0 ≤ K) :
     (∀ t : ℝ, 0 ≤ t →
       extendedTraceNorm (exp ((-t : ℂ) • h) - J.toContinuousLinearMap ∘L exp ((-t : ℂ) • K) ∘L
           adjoint J.toContinuousLinearMap) ≤
