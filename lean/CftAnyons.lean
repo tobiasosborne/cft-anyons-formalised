@@ -44,6 +44,7 @@ import CftAnyons.Defs.CircleCuts
 import CftAnyons.Defs.CircleDiffeo
 import CftAnyons.Defs.CircleDiffeoLift
 import CftAnyons.Defs.CircleNet
+import CftAnyons.Defs.CircleNetOfSetFamily
 import CftAnyons.Defs.ClockEdges
 import CftAnyons.Defs.ClockForm
 import CftAnyons.Defs.ClockGate
@@ -927,6 +928,7 @@ import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.IntertwinerSlices
 import CftAnyons.Results.Nets.LabelCreation
+import CftAnyons.Results.Nets.LimitCircleNet
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation

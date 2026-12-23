@@ -1,0 +1,220 @@
+id = "limit-circle-net"
+title = "The limit net of the even part of a Majorana ring as a net on the circle"
+kind = "proposition"
+strand = "nets"
+status = "draft"
+rows = ["F5", "L83"]
+source_files = ["research/ising-limit.md", "research/reviews/ising-limit.md"]
+source_commit = "d0661a7"
+lean_module = "CftAnyons.Results.Nets.LimitCircleNet"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''Finding B1 of audits/2026-12-23-library.md: the limit algebras of a lattice model were a family on the subsets of a metric space and not a net of the library. The new definition circle-net-of-set-family makes the net, this module applies it to the ring. No new mathematics.
+Words (finding A1). The ring is that of 4r Majorana operators with the seam, restricted to the even part of its Fock space. On that part it is the critical Ising ring on the sector where the product of the spin flips is one. The other sector has the other seam and is not treated.
+eq. The isotony, the locality and the norm are in the conclusion, since the net needs them; they are not hypotheses. The net does not depend on their proofs. An example of B is the net of critical-ising-ring, whose vacuum satisfies jΩ_B = Ω.
+The Lean file ends with an example: one spin at one point of a compact metric space satisfies all hypotheses of lattice-limit-net.main (exists_lattice_limit_net). That is why this module imports it.'''
+
+[[input]]
+kind = "module"
+name = "interaction"
+ref = "majorana-ring-limit-net.interaction"
+type = '''{F K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {r : ℕ} (hr : 0 < r)
+    {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : K →ₗᵢ[ℂ] F}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ Φ : LocalInteraction (AddCircle (1 : ℝ)) K (Fin (4 * r)),
+      (∀ S, Φ.alg S = (evenAlgebra c j {f | ∃ x < 4 * r,
+        ((x / (4 * r) : ℝ) : AddCircle (1 : ℝ)) ∈ S ∧ f = majoranaSite r x}).toStarSubalgebra) ∧
+      (∀ x, Φ.supp x = {((x / (4 * r) : ℝ) : AddCircle (1 : ℝ)),
+        (((x + 1) / (4 * r) : ℝ) : AddCircle (1 : ℝ))}) ∧
+      (∀ x : Fin (4 * r), Φ.term x = adjoint j.toContinuousLinearMap ∘L
+        ((-(r / (2 * Real.pi)) : ℂ) • (1 + Complex.I •
+          (c (majoranaSite r x) * c (majoranaSite r (x + 1))))) ∘L j.toContinuousLinearMap) ∧
+      Φ.hamiltonian Set.univ - ((r / Real.pi * majoranaRingGroundEnergy (4 * r) : ℝ) : ℂ) • 1 =
+        majoranaRingGenerator r c j'''
+
+[[input]]
+kind = "module"
+name = "arc"
+ref = "majorana-ring-limit-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
+    {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (P : HeatLimit atTop (fun k ↦ K (k + 1)) H H) (hP : P.emb = fun k ↦ V (k + 1))
+    (hP' : P.limitEmb = LinearIsometry.id)
+    {𝓐 : ∀ k, Set (AddCircle (1 : ℝ)) → StarSubalgebra ℂ (K (k + 1) →L[ℂ] K (k + 1))}
+    (h𝓐 : ∀ k S, 𝓐 k S = (evenAlgebra (c' (k + 1)) (j' (k + 1)) {f | ∃ x < 4 * (k + 1),
+        ((x / (4 * ((k + 1 : ℕ) : ℝ)) : ℝ) : AddCircle (1 : ℝ)) ∈ S ∧
+          f = majoranaSite (k + 1) x}).toStarSubalgebra)
+    (I : ProperArc) :
+    P.limitNet 𝓐 (circleTurnPoint_periodic.lift ⁻¹' (I : Set (OnePoint ℝ))) =
+      evenAlgebra c j (twoBranchSpace (I : Set (OnePoint ℝ)))'''
+
+[[input]]
+kind = "module"
+name = "isotone"
+ref = "lattice-limit-net.isotone"
+type = '''[TopologicalSpace X] (P : HeatLimit l K G 𝓗) (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) : Monotone (P.limitNet 𝓐)'''
+
+[[input]]
+kind = "module"
+name = "local"
+ref = "lattice-limit-net.local"
+type = '''[TopologicalSpace X] [l.NeBot] (P : HeatLimit l K G 𝓗) (𝓐 : ∀ i, Set X → StarSubalgebra ℂ (K i →L[ℂ] K i)) (h𝓐 : ∀ i, ∀ S S' : Set X, Disjoint S S' → ∀ a ∈ 𝓐 i S, ∀ b ∈ 𝓐 i S', Commute a b) {U V : Set X} (hUV : Disjoint U V) {a b : 𝓗 →L[ℂ] 𝓗} (ha : a ∈ P.limitNet 𝓐 U) (hb : b ∈ P.limitNet 𝓐 V) : Commute a b'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "two-branch-net.net"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
+    ∃ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) ∧ j B.vacuum = Ω ∧
+      B.IsHaagDual ∧ B.HasCyclicSeparatingVacuum ∧ B.IsInnerContinuous ∧
+      ∀ I, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net-of-set-family"
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-inner-continuous"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "limit-net"
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "local-interaction"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-site"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[output]]
+name = "eq"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
+    {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (P : HeatLimit atTop (fun k ↦ K (k + 1)) H H) (hP : P.emb = fun k ↦ V (k + 1))
+    (hP' : P.limitEmb = LinearIsometry.id)
+    {𝓐 : ∀ k, Set (AddCircle (1 : ℝ)) → StarSubalgebra ℂ (K (k + 1) →L[ℂ] K (k + 1))}
+    (h𝓐 : ∀ k S, 𝓐 k S = (evenAlgebra (c' (k + 1)) (j' (k + 1)) {f | ∃ x < 4 * (k + 1),
+        ((x / (4 * ((k + 1 : ℕ) : ℝ)) : ℝ) : AddCircle (1 : ℝ)) ∈ S ∧
+          f = majoranaSite (k + 1) x}).toStarSubalgebra)
+    {ω : H} (hω : j ω = Ω) :
+    ∃ (hmono : Monotone (P.limitNet 𝓐))
+      (hlocal : ∀ S S', Disjoint S S' → ∀ a ∈ P.limitNet 𝓐 S, ∀ b ∈ P.limitNet 𝓐 S', Commute a b)
+      (hnorm : ‖ω‖ = 1),
+      ∀ B : CircleNet H, (∀ I, B.algebras I = evenAlgebra c j (twoBranchSpace I)) →
+        j B.vacuum = Ω →
+          CircleNet.ofSetFamily (P.limitNet 𝓐) hmono hlocal circleTurnPoint_periodic.lift ω hnorm =
+            B'''
+statement = '''Let $(c,\Omega)$, $j\colon H\to F$, $(c_r,\Omega_r)$, $j_r\colon K_r\to F_r$, $U_r$, $V_r$, $r\in\NN$, $P$ and $N_k$, $k\in\NN$, be as in \mref{majorana-ring-limit-net.net}: Fock representations of $\TwoBr$ \dref{two-branch-one-particle} and of $\RingMod{r}$ \dref{majorana-ring-modes} with even parts \dref{fock-representation} \dref{fock-even-part}, $U_r\Omega_r=\Omega$, $U_rc_r(f)=c(\RingEmb{r}f)U_r$ \dref{majorana-ring-embedding}, $jV_r=U_rj_r$, a heat limit $P$ along $k\to\infty$ of heats on $K_{k+1}$ with limit space $H$, comparison space $H$, the isometries $V_{k+1}$ and the identity of $H$ \dref{heat-limit}, and for $S\subseteq\RR/\ZZ$ the even algebra $N_k(S)=\EvenAlg{c_{k+1}}{\{\RingSite{k+1}{x}:0\le x<4(k+1),\ x/4(k+1)\in S\}}$ \dref{even-algebra} \dref{majorana-ring-site}. Let $\omega\in H$ with $j\omega=\Omega$, and let $M(S)$ be the limit algebra of the $N_k$ at $S$ \dref{limit-net}. Then $M$ is isotone, $M(S)$ and $M(S')$ commute if $S\cap S'=\emptyset$, and $\norm\omega=1$. So $M$, the map from $\RR/\ZZ$ to the circle that sends the class of $t$ to $\TurnPt{t}$ \dref{circle-turn-point} and $\omega$ give a net on the circle \dref{circle-net-of-set-family}. It equals every net $B$ on the circle on $H$ \dref{circle-net} with $B(I)=\EvenAlg{c}{\TwoBrSp{I}}$ for every proper arc $I$ \dref{two-branch-space} \dref{proper-circle-arc} whose vacuum is mapped to $\Omega$ by $j$.'''
+lean = "CftAnyons.ofSetFamily_limitNet_majoranaRing_eq"
+
+[[output]]
+name = "properties"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    {F' K : ℕ → Type*} [∀ r, NormedAddCommGroup (F' r)] [∀ r, InnerProductSpace ℂ (F' r)]
+    [∀ r, CompleteSpace (F' r)] [∀ r, NormedAddCommGroup (K r)] [∀ r, InnerProductSpace ℂ (K r)]
+    [∀ r, FiniteDimensional ℂ (K r)] [∀ r, CompleteSpace (K r)]
+    {c' : ∀ r, MajoranaRingModes r →ₗ[ℝ] (F' r →L[ℂ] F' r)} {Ω' : ∀ r, F' r}
+    {j' : ∀ r, K r →ₗᵢ[ℂ] F' r}
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (hc' : ∀ r, IsFockRep (c' r) (Ω' r)) (hj' : ∀ r, IsEvenPart (c' r) (Ω' r) (j' r))
+    (U : ∀ r, F' r →ₗᵢ[ℂ] F) (hU : ∀ r, U r (Ω' r) = Ω)
+    (hUc : ∀ r f x, U r (c' r f x) = c (majoranaRingEmbedding r f) (U r x))
+    (V : ∀ r, K r →ₗᵢ[ℂ] H) (hV : ∀ r x, j (V r x) = U r (j' r x))
+    (P : HeatLimit atTop (fun k ↦ K (k + 1)) H H) (hP : P.emb = fun k ↦ V (k + 1))
+    (hP' : P.limitEmb = LinearIsometry.id)
+    {𝓐 : ∀ k, Set (AddCircle (1 : ℝ)) → StarSubalgebra ℂ (K (k + 1) →L[ℂ] K (k + 1))}
+    (h𝓐 : ∀ k S, 𝓐 k S = (evenAlgebra (c' (k + 1)) (j' (k + 1)) {f | ∃ x < 4 * (k + 1),
+        ((x / (4 * ((k + 1 : ℕ) : ℝ)) : ℝ) : AddCircle (1 : ℝ)) ∈ S ∧
+          f = majoranaSite (k + 1) x}).toStarSubalgebra)
+    {ω : H} (hω : j ω = Ω) :
+    ∃ (hmono : Monotone (P.limitNet 𝓐))
+      (hlocal : ∀ S S', Disjoint S S' → ∀ a ∈ P.limitNet 𝓐 S, ∀ b ∈ P.limitNet 𝓐 S', Commute a b)
+      (hnorm : ‖ω‖ = 1),
+      let A := CircleNet.ofSetFamily (P.limitNet 𝓐) hmono hlocal circleTurnPoint_periodic.lift ω
+        hnorm
+      A.IsHaagDual ∧ A.HasCyclicSeparatingVacuum ∧ A.IsInnerContinuous'''
+statement = '''In the situation of \textbf{eq} the net on the circle of $M$, the map $t\mapsto\TurnPt{t}$ and $\omega$ \dref{circle-net-of-set-family} is Haag dual \dref{circle-net-haag-dual} and inner continuous \dref{circle-net-inner-continuous}, and its vacuum is cyclic and separating for the algebra of every proper arc \dref{circle-net-cyclic-separating}.'''
+lean = "CftAnyons.ofSetFamily_limitNet_majoranaRing_properties"
