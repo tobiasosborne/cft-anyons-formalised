@@ -1,0 +1,84 @@
+\modulehead{critical-ising-chain}{The heat of the critical Ising spin chain converges}
+\begin{statement}
+\textbf{heat.} Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. In the following $S$ runs through the finite subsets of $\{0,1\}\times\NN$ with an even number of elements, and $H\oplus H$ is the Hilbert direct sum \dref{hilbert-sum-two}. There are a Hilbert basis $(b_S)$ of $H$, operators $X,X'\in\BH{H}$ and $Y\in\BH{H\oplus H}$, and for every $k\in\NN$ a linear isometry $V_k$ of the spin word space of $2(k+1)$ letters with two values \dref{spin-word-space} into $H\oplus H$ such that:
+
+(i) $jb_S$ is the product of the creation parts of $c$ at the $\TwoBrVec{\beta}{m}$, $(\beta,m)\in S$, in lexicographic order, applied to $\Omega$ \dref{field-creation} \dref{two-branch-basis};
+
+(ii) $Xb_S=\exp\bigl(-\sum_{(\beta,m)\in S}(m+\frac12)\bigr)b_S$ and $X'b_S=\exp\bigl(-\frac18-\sum_{(\beta,m)\in S}(m+\beta)\bigr)b_S$;
+
+(iii) $Y(\xi,\eta)=(X\xi,X'\eta)$, $0\le Y\le\one$ \dref{loewner-order} and $Y$ is injective;
+
+(iv) $V_k$ compares the chain of $2(k+1)$ spins with the two branches \dref{ising-chain-embedding};
+
+(v) for every $t>0$ the heats $\ee^{-t\IsingGen{2(k+1)}}$ \dref{ising-chain-generator} \dref{operator-exponential} with the isometries $V_k$ form a heat limit as $k\to\infty$ with limit heat $Y^t$ on $H\oplus H$ \dref{heat-limit}. The comparison space is $H\oplus H$ and the isometry of the limit is the identity;
+
+(vi) for every $t>0$ the two sums over $S$ that follow are finite, and $$\Tr\ee^{-t\IsingGen{2(k+1)}}\to\sum_S\exp\Bigl(-t\sum_{(\beta,m)\in S}(m+\tfrac12)\Bigr)+\sum_S\exp\Bigl(-t\bigl(\tfrac18+\sum_{(\beta,m)\in S}(m+\beta)\bigr)\Bigr)$$ as $k\to\infty$.
+\end{statement}
+\begin{proof}
+Let $I=\{0,1\}\times\NN$ with the lexicographic order, and $I_r=\{(\beta,m)\in I:m<r\}$ for $r\ge1$. Let $D$ be the set of all finite $S\subseteq I$ with $\card{S}$ even, $Z=\{0,1\}\times D$, $D_r=\{S\in D:S\subseteq I_r\}$ and $Z_r=\{0,1\}\times D_r$. The letter $\tau$ stands for $0$ or $1$. The energies are
+$$E(0,S)=\sum_{(\beta,m)\in S}(m+\tfrac12),\qquad E(1,S)=\tfrac18+\sum_{(\beta,m)\in S}(m+\beta)\qquad(S\in D),$$
+$$E_r(0,S)=\sum_{(\beta,m)\in S}\tfrac r\pi2\sin\tfrac{2\pi(m+1/2)}{4r},\qquad E_r(1,S)=\tfrac r\pi\tan\tfrac\pi{8r}+\sum_{(\beta,m)\in S}\tfrac r\pi2\sin\tfrac{2\pi(m+\beta)}{4r}\qquad(r\ge1,\ S\in D).$$
+For a real-linear map $c'$ into bounded operators let $\adj{a}_{c'}(f)=\frac12\bigl(c'(f)-\ii\,c'(\ii f)\bigr)$ be the creation part \dref{field-creation} and $a_{c'}(f)=\frac12\bigl(c'(f)+\ii\,c'(\ii f)\bigr)$.
+
+\step{1}{1} $\sum_{i\in Z}\ee^{-tE(i)}<\infty$ for every $t>0$.
+\pf A finite $S\subseteq I$ is the same as the pair of the finite sets $S_\beta=\{m:(\beta,m)\in S\}$, and $\ee^{-tE(0,S)}$ is the product of $\ee^{-t\sum_{m\in S_\beta}(m+1/2)}$ over $\beta\in\{0,1\}$. By \mref{majorana-heat.sum} each factor is summable over the finite subsets of $\NN$, so $\sum_{S\in D}\ee^{-tE(0,S)}<\infty$. For $m\ge1$ and for $\beta=1$, $m+\beta\ge\frac12(m+\frac12)$. For $(\beta,m)=(0,0)$, $m+\beta=\frac12(m+\frac12)-\frac14$. So $E(1,S)\ge\frac12E(0,S)-\frac18$ and $\ee^{-tE(1,S)}\le\ee^{t/8}\ee^{-\frac t2E(0,S)}$. The right side is summable over $D$ by the first part for $\frac t2$.
+
+\step{1}{2} There is a Hilbert basis $(b_S)_{S\in D}$ of $H$ such that $jb_S$ is the product of the $\adj{a}_c(\TwoBrVec{\beta}{m})$, $(\beta,m)\in S$, in lexicographic order, applied to $\Omega$. In particular $jb_\emptyset=\Omega$.
+\pf Let $(B_S)$ be the Hilbert basis of $F$ of \mref{fock-isometry.basis} for $(c,\Omega)$ and the basis $\TwoBrVec{\beta}{m}$ \dref{two-branch-basis} with the lexicographic order. For $S\in D$, $B_S$ lies in the range of $j$. Let $b_S\in H$ with $jb_S=B_S$. The $b_S$ are orthonormal since $j$ is isometric. Let $\xi\in H$ be orthogonal to all of them. Then $\ip{B_S}{j\xi}=0$ for $S\in D$, and also for finite $S\subseteq I$ with $\card{S}$ odd, since then $B_S$ is orthogonal to the range of $j$. So $j\xi=0$ and $\xi=0$.
+
+For $S\in D$ let $h_{(0,S)}=(b_S,0)$ and $h_{(1,S)}=(0,b_S)$. By $\langle1\rangle2$ and \dref{hilbert-sum-two}, $(h_i)_{i\in Z}$ is a Hilbert basis of $H\oplus H$.
+
+\step{1}{3} Let $(g_i)$ be a Hilbert basis of a complex Hilbert space $G$ and let $d_i$ be bounded complex numbers. There is exactly one $T\in\BH{G}$ with $Tg_i=d_ig_i$ for all $i$, and $\xtnorm{T}\le\sum_i\abs{d_i}$. If $d_i\in(0,1]$ for all $i$, then $0\le T\le\one$, $T$ is injective, and $T^tg_i=d_i^tg_i$ for all $t>0$.
+\pf $T$ multiplies the coordinates by the $d_i$. For orthonormal $(e_k)_{k<l}$ and $(f_k)_{k<l}$ in $G$, $\sum_k\abs{\ip{f_k}{Te_k}}\le\sum_i\abs{d_i}\sum_k\abs{\ip{f_k}{g_i}}\abs{\ip{g_i}{e_k}}\le\sum_i\abs{d_i}$ by the inequalities of Cauchy--Schwarz and Bessel. The supremum of the left sides is $\xtnorm{T}$. Now let $d_i\in(0,1]$. The $d_i$ are real, so $\adj{T}=T$. $\ip{\xi}{T\xi}=\sum_id_i\abs{\ip{g_i}{\xi}}^2\in[0,\norm{\xi}^2]$, and $T\xi=0$ gives $d_i\ip{g_i}{\xi}=0$ for all $i$, so $\xi=0$. $q(T)g_i=q(d_i)g_i$ for polynomials $q$. Approximate $x\mapsto x^t$ uniformly on $[0,1]$ by polynomials.
+
+\step{1}{4} There are $X,X'\in\BH{H}$ and $Y\in\BH{H\oplus H}$ that satisfy (ii) and (iii) for the basis $(b_S)$. Moreover $Y^th_i=\ee^{-tE(i)}h_i$ for all $i\in Z$ and $t>0$, $0\le Y^t\le\one$, $Y^t$ is injective, and $\xtnorm{Y^t}<\infty$.
+\pf Let $X$, $X'$ and $Y$ be the operators of $\langle1\rangle3$ with $Xb_S=\ee^{-E(0,S)}b_S$, $X'b_S=\ee^{-E(1,S)}b_S$ and $Yh_i=\ee^{-E(i)}h_i$. All these numbers lie in $(0,1]$, since $E\ge0$. $Y$ and $(\xi,\eta)\mapsto(X\xi,X'\eta)$ agree on all $h_i$, so they are equal. The rest is $\langle1\rangle3$ for $Y$ and for $Y^t$, and $\langle1\rangle1$ for the trace norm.
+
+From here on let $r\ge1$, $E^{(r)}$ the spin word space of $2r$ letters with two values, $P=\SpinString{2r}{2r}$ and $\gamma_x=\ChainMaj{2r}{x}$. Let $V=V_{(r)}\colon E^{(r)}\to H\oplus H$, $V\xi=(V^0\xi,V^1\xi)$, be an isometry of \mref{ising-chain-sectors.embedding}. Let $u^0_x=\RingSite{r}{x}$ and $u^1_x=\RingPerSite{r}{x}$, and let $e_p$, $p\in I_r$, be the basis vectors of the modes in $\RingMod{r}$, so $\RingEmb{r}e_{(\beta,m)}=\TwoBrVec{\beta}{m}$.
+
+\step{1}{5} For $\tau\in\{0,1\}$ there is a Fock representation $(c_\tau,\Omega_\tau)$ of $\RingMod{r}$ on $E^{(r)}$ with $c_\tau(u^\tau_x)=\gamma_x$ for $0\le x<4r$. For every such representation, $Pc_\tau(f)=-c_\tau(f)P$ and $jV^\tau c_\tau(f)c_\tau(g)\xi=c(\RingEmb{r}f)c(\RingEmb{r}g)jV^\tau\xi$ for all $f,g\in\RingMod{r}$ and $\xi\in E^{(r)}$.
+\pf Existence is \mref{majorana-ring.fock} for $\tau=0$ and \mref{periodic-majorana-ring.fock} for $\tau=1$, with the hypotheses from \mref{ising-chain-majoranas.relations}. The vectors $u^\tau_x$, $0\le x<4r$, span $\RingMod{r}$ over $\RR$ by \mref{majorana-ring.span} and \mref{periodic-majorana-ring.span}. The first equation is real linear in $f$ and holds for $f=u^\tau_x$ by \mref{ising-chain-majoranas.relations}. The second is real linear in $f$ and in $g$, and it holds for $f=u^\tau_x$, $g=u^\tau_y$ by \dref{ising-chain-embedding}.
+
+\step{1}{6} $\Omega_\tau$ in $\langle1\rangle5$ can be chosen such that $P\Omega_\tau=(-1)^\tau\Omega_\tau$, $V\Omega_0=h_{(0,\emptyset)}$ and $V\Omega_1=h_{(1,\emptyset)}$.
+\pf Let $(c_\tau,\Omega')$ be as in $\langle1\rangle5$. By \dref{ising-chain-embedding} and $jb_\emptyset=\Omega$ there is $\zeta\in E^{(r)}$ with $V\zeta=h_{(\tau,\emptyset)}$. We show that $(c_\tau,\zeta)$ is a Fock representation too.
+\step{2}{1} $P\zeta=(-1)^\tau\zeta$, and every $\eta\in E^{(r)}$ with $P\eta=(-1)^\tau\eta$ and $V^\tau\eta=0$ is $0$.
+\pf By \dref{ising-chain-embedding}, $VP\eta=(V^0\eta,-V^1\eta)$ for all $\eta$. For $\eta=\zeta$ this is $(-1)^\tau V\zeta$, and $V$ is injective. If $P\eta=(-1)^\tau\eta$, then comparison of the components gives $V^{1-\tau}\eta=0$. With $V^\tau\eta=0$, $V\eta=0$ and $\eta=0$.
+\step{2}{2} $a_{c_\tau}(f)\zeta=0$ for every $f\in\RingMod{r}$.
+\pf Let $g\in\RingMod{r}$ be a unit vector, which exists since $r\ge1$, and $\eta=c_\tau(g)a_{c_\tau}(f)\zeta$. By $\langle1\rangle5$, $P$ commutes with $c_\tau(g)a_{c_\tau}(f)$, so $P\eta=(-1)^\tau\eta$ by $\langle2\rangle1$. As $\RingEmb{r}$ is complex linear, $\langle1\rangle5$ gives $jV^\tau\eta=c(\RingEmb{r}g)a_c(\RingEmb{r}f)\Omega=0$, since $\Omega$ is the vacuum of $c$. So $\eta=0$ by $\langle2\rangle1$. As $c_\tau(g)^2=\one$, $a_{c_\tau}(f)\zeta=c_\tau(g)\eta=0$.
+\step{2}{3} $\zeta=z\Omega'$ with $z\in\CC$, $\abs{z}=1$.
+\pf Let $(B'_S)_{S\subseteq I_r}$ be the basis of \mref{fock-isometry.basis} for $(c_\tau,\Omega')$ and the $e_p$. If $p\in S$, then $\ip{B'_S}{\zeta}=\ip{\adj{a}_{c_\tau}(e_p)a_{c_\tau}(e_p)B'_S}{\zeta}=\ip{B'_S}{\adj{a}_{c_\tau}(e_p)a_{c_\tau}(e_p)\zeta}=0$ by $\langle2\rangle2$, because $\adj{a}_{c_\tau}(e_p)$ is the adjoint of $a_{c_\tau}(e_p)$. So $\zeta$ is a multiple of $B'_\emptyset=\Omega'$. $\norm{\zeta}=\norm{V\zeta}=1=\norm{\Omega'}$.
+\qedstep{2} \pf The conditions of \dref{fock-representation} do not change if the vacuum is multiplied by a number of modulus $1$. So by $\langle2\rangle3$ $(c_\tau,\zeta)$ is a Fock representation. Take $\Omega_\tau=\zeta$ and use $\langle2\rangle1$.
+
+From here on let $(c_\tau,\Omega_\tau)$ be as in $\langle1\rangle6$. Let $(B^\tau_S)_{S\subseteq I_r}$ be the Hilbert basis of $E^{(r)}$ of \mref{fock-isometry.basis} for $(c_\tau,\Omega_\tau)$, the $e_p$ and the lexicographic order of $I_r$.
+
+\step{1}{7} $(B^\tau_S)_{(\tau,S)\in Z_r}$ is a Hilbert basis of $E^{(r)}$, and $PB^\tau_S=(-1)^\tau B^\tau_S$ for $(\tau,S)\in Z_r$.
+\pf By $\langle1\rangle5$, $P$ anticommutes with the $\adj{a}_{c_\tau}(e_p)$. So $PB^\tau_S=(-1)^{\tau+\card{S}}B^\tau_S$ for all $S\subseteq I_r$ by $\langle1\rangle6$. This gives the second claim. $P$ is self-adjoint by \mref{ising-chain-majoranas.relations}, so $B^0_S\perp B^1_T$ for $S,T\in D_r$, and for equal $\tau$ the vectors are orthonormal. Let $\xi$ be orthogonal to all $B^\tau_S$, $(\tau,S)\in Z_r$, and $\xi_\tau=\frac12(\xi+(-1)^\tau P\xi)$, so $P\xi_\tau=(-1)^\tau\xi_\tau$ and $\xi=\xi_0+\xi_1$. If $\card{S}$ is even, then $\ip{B^\tau_S}{\xi_\tau}=\ip{B^\tau_S}{\xi}=0$. If $\card{S}$ is odd, then $B^\tau_S$ and $\xi_\tau$ are eigenvectors of $P$ for different eigenvalues. So $\xi_\tau$ is orthogonal to the basis $(B^\tau_S)_{S\subseteq I_r}$, and $\xi_\tau=0$ for both $\tau$.
+
+\step{1}{8} $VB^\tau_S=h_{(\tau,S)}$ for $(\tau,S)\in Z_r$.
+\pf By $\langle1\rangle7$ and the symmetry clause of \dref{ising-chain-embedding}, $V^{1-\tau}B^\tau_S=0$. Let $S=\{p_1<\dots<p_{2l}\}$. Take the creation parts in $B^\tau_S=\adj{a}_{c_\tau}(e_{p_1})\cdots\adj{a}_{c_\tau}(e_{p_{2l}})\Omega_\tau$ in pairs. By $\langle1\rangle5$ and complex linearity of $\RingEmb{r}$, $jV^\tau\adj{a}_{c_\tau}(f)\adj{a}_{c_\tau}(g)\xi=\adj{a}_c(\RingEmb{r}f)\adj{a}_c(\RingEmb{r}g)jV^\tau\xi$. By induction on $l$ and $jV^\tau\Omega_\tau=\Omega$, $jV^\tau B^\tau_S$ is the product of the $\adj{a}_c(\RingEmb{r}e_{p_i})$ in the order of $i$, applied to $\Omega$. The order of $I_r$ is that of $I$. So this is $jb_S$ by $\langle1\rangle2$, and $j$ is injective.
+
+\step{1}{9} $\IsingGen{2r}B^\tau_S=E_r(\tau,S)B^\tau_S$ for $(\tau,S)\in Z_r$.
+\pf Let $\gamma'_x=c_\tau(u^\tau_x)$ for $x\in\NN$. Then $\gamma'_x=\gamma_x$ for $0\le x<4r$, and $\gamma'_{4r}=-(-1)^\tau\gamma'_0$ by \mref{majorana-ring.seam} for $\tau=0$ and \mref{periodic-majorana-ring.period} for $\tau=1$. By $\langle1\rangle7$ and \mref{ising-chain-majoranas.split} with $n=2r$ and $\sigma=(-1)^\tau$, $\IsingHam{2r}B^\tau_S=\RingHam{4r}{\gamma'}B^\tau_S+2rB^\tau_S$. By \mref{majorana-ring-energy.hamiltonian} for $\tau=0$, \mref{periodic-ring-energy.hamiltonian} for $\tau=1$ and the number operators in \mref{fock-isometry.basis}, $\RingHam{4r}{\gamma'}B^\tau_S=(\RingGround{4r}+\frac\pi rE_r(\tau,S))B^\tau_S$. As $\RingGround{4r}=-2r-\frac1{\sin(\pi/4r)}$, $\bigl(\IsingHam{2r}+\frac1{\sin(\pi/4r)}\bigr)B^\tau_S=\frac\pi rE_r(\tau,S)B^\tau_S$. By \dref{ising-chain-generator} with $2r$ spins, $\IsingGen{2r}$ is this operator times $\frac{2r}{2\pi}=\frac r\pi$.
+
+\step{1}{10} $E_r(i)\ge\frac2\pi E(i)$ for all $r\ge1$ and $i\in Z_r$. For every $i\in Z$, $E_r(i)\to E(i)$ as $r\to\infty$.
+\pf Let $(\beta,m)\in I_r$. By \mref{majorana-ring-energy.bounds} the terms of $E_r(0,S)$ are at least $\frac2\pi(m+\frac12)$. As $m+\beta\le r$, by \mref{periodic-ring-energy.bounds} those of $E_r(1,S)$ are at least $\frac2\pi(m+\beta)$. By \mref{periodic-ring-energy.ground}, $\frac r\pi\tan\frac\pi{8r}\ge\frac18\ge\frac2\pi\cdot\frac18$. For fixed $(\beta,m)$ and $r\to\infty$ the terms tend to $m+\frac12$ by the last two inequalities of \mref{majorana-ring-energy.bounds} and to $m+\beta$ by \mref{periodic-ring-energy.bounds}, and $\frac r\pi\tan\frac\pi{8r}\to\frac18$ by \mref{periodic-ring-energy.ground}. The sums over $S$ are finite.
+
+From here on fix $t>0$. For $i\in Z$ let $w_r(i)=\ee^{-tE_r(i)}$ if $i\in Z_r$ and $w_r(i)=0$ otherwise. Let $Q_r=\ee^{-t\IsingGen{2r}}$ \dref{operator-exponential}.
+
+\step{1}{11} $\sum_{i\in Z}\abs{w_r(i)-\ee^{-tE(i)}}\to0$ as $r\to\infty$.
+\pf By $\langle1\rangle10$ and $\frac2\pi\le1$, $w_r(i)$ and $\ee^{-tE(i)}$ lie in $[0,\ee^{-\frac{2t}\pi E(i)}]$, so the terms are at most $\ee^{-\frac{2t}\pi E(i)}$ for all $r$. This is summable by $\langle1\rangle1$. For fixed $i=(\tau,S)$ the finite set $S$ lies in $I_r$ for all large $r$, so the term tends to $0$ by $\langle1\rangle10$. Use dominated convergence for sums.
+
+\step{1}{12} $Q_rB^\tau_S=\ee^{-tE_r(\tau,S)}B^\tau_S$ for $(\tau,S)\in Z_r$, $0\le Q_r\le\one$ and $Q_r$ is injective. $VQ_r\adj{V}h_i=w_r(i)h_i$ for all $i\in Z$.
+\pf The first claim is the exponential series with $\langle1\rangle9$. These numbers lie in $(0,1]$ by $\langle1\rangle10$, so $\langle1\rangle3$ with the basis of $\langle1\rangle7$ gives the next two. Let $i\in Z$. If $i=(\tau,S)\in Z_r$, then $\adj{V}h_i=\adj{V}VB^\tau_S=B^\tau_S$ by $\langle1\rangle8$, and $VQ_rB^\tau_S=w_r(i)h_i$. If $i\notin Z_r$, then $\ip{B^\tau_S}{\adj{V}h_i}=\ip{h_{(\tau,S)}}{h_i}=0$ for all $(\tau,S)\in Z_r$, so $\adj{V}h_i=0$ by $\langle1\rangle7$.
+
+\step{1}{13} (v) holds with $V_k=V_{(k+1)}$.
+\pf Let $r=k+1$. The spaces $E^{(r)}$ are finite dimensional. The conditions of \dref{heat-limit} on the heats $Q_r$ are in $\langle1\rangle12$, those on $Y^t$ in $\langle1\rangle4$. By $\langle1\rangle12$, $\langle1\rangle4$ and $\langle1\rangle3$, $\xtnorm{VQ_r\adj{V}-Y^t}\le\sum_{i\in Z}\abs{w_r(i)-\ee^{-tE(i)}}$, and this tends to $0$ by $\langle1\rangle11$.
+
+\step{1}{14} (vi) holds.
+\pf The two sums are the parts of $\sum_{i\in Z}\ee^{-tE(i)}$ with $\tau=0$ and with $\tau=1$, finite by $\langle1\rangle1$. By $\langle1\rangle7$ and $\langle1\rangle12$, $\Tr Q_r=\sum_{i\in Z_r}\ee^{-tE_r(i)}=\sum_{i\in Z}w_r(i)$. By $\langle1\rangle11$ this tends to $\sum_{i\in Z}\ee^{-tE(i)}$.
+
+\qedstep{1} \pf $(b_S)$ is from $\langle1\rangle2$, which is (i). $X$, $X'$ and $Y$ are from $\langle1\rangle4$, which gives (ii) and (iii). They do not depend on $r$ or $t$. $V_k=V_{(k+1)}$ satisfies (iv) by its choice. (v) and (vi) are $\langle1\rangle13$ and $\langle1\rangle14$.
+\end{proof}
+\begin{remark}
+In Lean $\langle1\rangle11$ to $\langle1\rangle13$ are the lemma \texttt{exists\_heatLimit\_of\_diagonal} of \texttt{Defs/HeatLimitOfDiagonal.lean}, used once, for the basis $(h_i)_{i\in Z}$, the bases of $\langle1\rangle7$ and $\theta=\frac2\pi$. The energy of the mode $(0,0)$ in the second summand is $0$, so the vectors $b_S$ with and without this mode have the same energy there up to the parity of $\card{S}$. Not proved here: a rate of convergence, and chains with an odd number of spins.
+\end{remark}

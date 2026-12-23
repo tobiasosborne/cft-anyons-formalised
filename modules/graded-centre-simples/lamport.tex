@@ -1,0 +1,70 @@
+\modulehead{graded-centre-simples}{All simple objects of the centre of the graded Hilbert spaces of a finite commutative group}
+\begin{statement}
+\textbf{main.} Let $G$ be a finite commutative group. For $g\in G$ and a character $\chi$ of $G$ with values of modulus one let $z_{g,\chi}$ be a puncture (\dref{standard-puncture}) over the $G$-graded Hilbert spaces (\dref{graded-hilbert-space}) on the line of degree $g$ (\dref{graded-point}) with the half-braiding $e_X(v,x)=\chi(\deg x)\,(x,v)$ for every object $X$ and every basis vector $x$ of $X$ (\dref{unitary-half-braiding}), as in \mref{cyclic-punctures.family}. Then every $z_{g,\chi}$ is a simple object of the unitary centre (\dref{unitary-centre}), and every simple object of the unitary centre is isomorphic to $z_{g,\chi}$ for exactly one pair $(g,\chi)$.
+\end{statement}
+\begin{proof}
+Write $gf$ for first $f$, then $g$. Let $\cat$ be the category of $G$-graded Hilbert spaces, with the conventions of \dref{graded-hilbert-space}: an object $X$ is a finite set of basis vectors $x$ with degrees $\deg x\in G$, a morphism $f\colon X\to Y$ is a matrix $(f_{x,y})$ with $f_{x,y}=0$ unless $\deg x=\deg y$ (\dref{graded-matrix}, \dref{graded-hom-matrix}), $f\,x=\sum_yf_{x,y}\,y$, the basis of $X\otimes Y$ is the set of pairs with $\deg(x,y)=\deg x\deg y$, and associators are the obvious bijections of the bases. $G$ is finite, so $\cat$ is a unitary fusion category (\dref{unitary-fusion-category}). For $h\in G$ let $a_h$ be the line of degree $h$ (\dref{graded-point}) with basis vector $v_h$.
+
+For a half-braiding $b$ of an object $X$, unitary or not, and $h\in G$ let $t^h_{x,y}$ be the entry of the matrix of $b_{a_h}\colon X\otimes a_h\to a_h\otimes X$ at $(x,v_h)$ and $(v_h,y)$. So $b_{a_h}(x,v_h)=\sum_yt^h_{x,y}\,(v_h,y)$. Let $T_hx=\sum_yt^h_{x,y}\,y$. We call $(T_h)_{h\in G}$ the operators of $(X,b)$.
+
+\step{1}{1} Let $b$ be a half-braiding of $X$ and $h\in G$. Then $t^h_{x,y}=0$ unless $\deg x=\deg y$. So $T_h$ is a morphism $X\to X$ of $\cat$.
+\pf $b_{a_h}$ is a morphism, so $t^h_{x,y}=0$ unless $\deg x\,h=h\deg y$. $G$ is commutative, so $\deg x\,h=h\deg y$ implies $\deg x=\deg y$.
+
+\step{1}{2} Let $b$ be a half-braiding of $X$, $U$ an object, $x$ a basis vector of $X$ and $u$ a basis vector of $U$. Then $b_U(x,u)=\sum_yt^{\deg u}_{x,y}\,(u,y)$. That is, the entry of $b_U$ at $(x,u)$ and $(u',y)$ is $t^{\deg u}_{x,y}$ if $u=u'$ and $0$ otherwise.
+\pf Let $h=\deg u$ and let $i\colon a_h\to U$ be the morphism with $i\,v_h=u$. It preserves degrees. Naturality of $b$ at $i$ (\dref{unitary-half-braiding}) is $b_U(\one_X\otimes i)=(i\otimes\one_X)b_{a_h}$. At $(x,v_h)$ the left side is $b_U(x,u)$ and the right side is $(i\otimes\one_X)\sum_yt^h_{x,y}\,(v_h,y)=\sum_yt^h_{x,y}\,(u,y)$.
+
+\step{1}{3} Let $b$ be a half-braiding of $X$ and $h,k\in G$. Then $t^{hk}_{x,w}=\sum_yt^h_{x,y}t^k_{y,w}$ for all $x,w$, that is $T_{hk}=T_kT_h$. Hence $T_hT_k=T_kT_h$.
+\pf
+\step{2}{1} $b_{a_h\otimes a_k}(x,(v_h,v_k))=\sum_wt^{hk}_{x,w}\,((v_h,v_k),w)$.
+\pf $\langle1\rangle2$ with $U=a_h\otimes a_k$ and $u=(v_h,v_k)$, of degree $hk$.
+\step{2}{2} $b_{a_h\otimes a_k}(x,(v_h,v_k))=\sum_w\sum_yt^h_{x,y}t^k_{y,w}\,((v_h,v_k),w)$.
+\pf $b$ is multiplicative (\dref{unitary-half-braiding}): up to associators $b_{a_h\otimes a_k}$ is first $b_{a_h}\otimes\one_{a_k}$, then $\one_{a_h}\otimes b_{a_k}$. The associators are bijections of the bases. So $(x,(v_h,v_k))\mapsto((x,v_h),v_k)\mapsto\sum_yt^h_{x,y}\,((v_h,y),v_k)\mapsto\sum_yt^h_{x,y}\,(v_h,(y,v_k))\mapsto\sum_{y,w}t^h_{x,y}t^k_{y,w}\,(v_h,(v_k,w))\mapsto\sum_{y,w}t^h_{x,y}t^k_{y,w}\,((v_h,v_k),w)$.
+\qedstep{2}
+\pf Compare the coefficients in $\langle2\rangle1$ and $\langle2\rangle2$. As $T_hx=\sum_yt^h_{x,y}\,y$, the sum $\sum_yt^h_{x,y}t^k_{y,w}$ is the coefficient of $T_kT_hx$ at $w$. $G$ is commutative, so $T_kT_h=T_{hk}=T_{kh}=T_hT_k$.
+
+\step{1}{4} Let $(X,b)$ and $(Y,b')$ be objects of the centre of $\cat$ with the operators $T_h$ and $T'_h$, and let $f\colon X\to Y$ be a morphism of $\cat$ with $fT_h=T'_hf$ for all $h\in G$. Then $f$ is a morphism $(X,b)\to(Y,b')$ of the centre: $b'_U(f\otimes\one_U)=(\one_U\otimes f)b_U$ for every object $U$ of $\cat$.
+\pf Let $x$ and $u$ be basis vectors of $X$ and $U$, and let $h=\deg u$. By $\langle1\rangle2$ for $b'$ the left side sends $(x,u)$ to $\sum_yf_{x,y}\,b'_U(y,u)=\sum_w\bigl(\sum_yf_{x,y}t'^h_{y,w}\bigr)(u,w)$. By $\langle1\rangle2$ for $b$ the right side sends it to $\sum_w\bigl(\sum_yt^h_{x,y}f_{y,w}\bigr)(u,w)$. The two inner sums are the coefficients of $T'_hf\,x$ and $fT_h\,x$ at $w$.
+
+\step{1}{5} The operators of $z_{g,\chi}$ are $T_h=\chi(h)\one$.
+\pf By hypothesis $e_{a_h}(v_g,v_h)=\chi(h)\,(v_h,v_g)$.
+
+\step{1}{6} For all pairs $p=(g,\chi)$ and $q=(h,\eta)$: every endomorphism of $z_p$ in the centre is a scalar multiple of the identity, the identity of $z_p$ is not $0$, and if $p\ne q$, every morphism $z_p\to z_q$ of the centre is $0$.
+\pf
+\step{2}{1} Let $(z'_p)$ be the punctures of \mref{cyclic-punctures.family}. For every $p$ the objects of the centre that belong to $z_p$ and $z'_p$ are equal.
+\pf Both are the line $a_g$ with a half-braiding, and by hypothesis and by (a) of \mref{cyclic-punctures.family} the two half-braidings have the same matrix at every object $X$. A morphism of $\cat$ is determined by its matrix, an isomorphism by its morphism, and a half-braiding by its isomorphisms, since its other fields are properties.
+\qedstep{2}
+\pf By (b) and (c) of \mref{cyclic-punctures.family} the claims hold for $z'_p$ and $z'_q$. They speak only of the objects of the centre and not of the chosen duals. $\langle2\rangle1$.
+
+\step{1}{7} Every $z_{g,\chi}$ is a simple object of the unitary centre.
+\pf The morphisms of the unitary centre are all morphisms of the centre between its objects (\dref{unitary-centre}). By \mref{centre-semisimple.simples} an object is simple if and only if its identity is not $0$ and all its endomorphisms are scalar multiples of the identity. $\langle1\rangle6$.
+
+\step{1}{8} Let $Z=(X,b)$ be a simple object of the unitary centre with the operators $T_h$. There is a pair $(g,\chi)$ with $Z\cong z_{g,\chi}$ in the unitary centre.
+\pf
+\step{2}{1} $\one_Z\ne0$, and every endomorphism of $Z$ is a scalar multiple of $\one_Z$.
+\pf \mref{centre-semisimple.simples}.
+\step{2}{2} $X$ has a basis vector $x_0$. Let $g=\deg x_0$.
+\pf If the basis of $X$ is empty, all morphisms $X\to X$ are equal, so $\one_Z=0$, against $\langle2\rangle1$.
+\step{2}{3} For every $h\in G$ there is $\lambda(h)\in\CC$ with $T_h=\lambda(h)\one_X$. That is, $t^h_{x,x}=\lambda(h)$ and $t^h_{x,y}=0$ for $x\ne y$.
+\pf $T_h$ is a morphism $X\to X$ of $\cat$ by $\langle1\rangle1$, and it commutes with all $T_k$ by $\langle1\rangle3$. By $\langle1\rangle4$ with $f=T_h$ it is an endomorphism of $Z$. $\langle2\rangle1$.
+\step{2}{4} $\lambda(hk)=\lambda(h)\lambda(k)$ for all $h,k\in G$.
+\pf $\langle1\rangle3$ at $x=w=x_0$ with $\langle2\rangle3$: only $y=x_0$ contributes to the sum.
+\step{2}{5} $\abs{\lambda(h)}=1$ for all $h\in G$.
+\pf By $\langle2\rangle3$ $b_{a_h}(x,v_h)=\lambda(h)\,(v_h,x)$ for all $x$. So $\adj{b_{a_h}}(v_h,x)=\conj{\lambda(h)}\,(x,v_h)$. $Z$ is in the unitary centre, so $\adj{b_{a_h}}b_{a_h}=\one$ (\dref{unitary-centre}, \dref{unitary-half-braiding}). At $(x_0,v_h)$ this is $\conj{\lambda(h)}\lambda(h)=1$.
+\step{2}{6} $\lambda(1)=1$, and $\chi=\lambda$ is a character of $G$ with values of modulus one.
+\pf $\lambda(1)=\lambda(1)\lambda(1)$ by $\langle2\rangle4$ and $\lambda(1)\ne0$ by $\langle2\rangle5$. $\langle2\rangle4$ and $\langle2\rangle5$.
+\step{2}{7} Every morphism $X\to a_g$, $a_g\to X$ and $X\to X$ of $\cat$ is a morphism $Z\to z_{g,\chi}$, $z_{g,\chi}\to Z$ and $Z\to Z$ of the centre.
+\pf By $\langle1\rangle5$, $\langle2\rangle3$ and $\langle2\rangle6$ the operators of $Z$ and of $z_{g,\chi}$ are both $\chi(h)\one$. So the hypothesis of $\langle1\rangle4$ is $\chi(h)f=\chi(h)f$.
+\step{2}{8} Let $f\colon a_g\to X$ be the morphism of $\cat$ with $f\,v_g=x_0$. Then $\adj ff=\one_{a_g}$ and $f\adj f=\one_X$.
+\pf $f$ preserves degrees, because $g=\deg x_0$. $\adj f$ sends $x_0$ to $v_g$ and every other basis vector to $0$. So $\adj ff\,v_g=v_g$ and $f\adj f\,x_0=x_0$. By $\langle2\rangle7$ $f\adj f$ is an endomorphism of $Z$, so $f\adj f=c\one_X$ with $c\in\CC$ by $\langle2\rangle1$. At $x_0$ this gives $c=1$.
+\qedstep{2}
+\pf By $\langle2\rangle7$ $f\colon z_{g,\chi}\to Z$ and $\adj f\colon Z\to z_{g,\chi}$ are morphisms of the centre, hence of the unitary centre (\dref{unitary-centre}). By $\langle2\rangle8$ they are inverse to each other.
+
+\step{1}{9} Let $Z$ be an object of the unitary centre with $Z\cong z_p$ and $Z\cong z_q$. Then $p=q$.
+\pf Let $s\colon z_p\to z_q$ be the composite isomorphism. If $p\ne q$, then $s=0$ by $\langle1\rangle6$. So the identity $s^{-1}s$ of $z_p$ is $0$, against $\langle1\rangle6$.
+
+\qedstep{1}
+\pf $\langle1\rangle7$ is the first claim. $\langle1\rangle8$ and $\langle1\rangle9$ are the second.
+\end{proof}
+\begin{remark}
+The operator $T_1$ is $\one$ for every half-braiding: $T_1T_1=T_1$ by $\langle1\rangle3$, and $T_1$ is invertible because $b_{a_1}$ is. The proof does not need this. Commutativity of $G$ is used in $\langle1\rangle1$ and $\langle1\rangle3$. Finiteness is used through \mref{centre-semisimple.simples} and \mref{cyclic-punctures.family}. Nothing is said on the tensor product, on the braiding or on the standard duals of the $z_{g,\chi}$.
+\end{remark}

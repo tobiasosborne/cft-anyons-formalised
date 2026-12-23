@@ -726,7 +726,7 @@ kind = "result"
 title = "G1. The hypotheses of the theorem follow from those of the literature"
 modules = ["conformal-net-hypotheses", "heat-weight-spaces", "two-arc-dual-circle", "rotation-invariant-vector", "rotation-weights", "four-point-diffeo", "index-from-one-pair", "conformal-net-sectors", "conformal-net-example"]
 coverage = "all"
-note = "For the vacuum it is verified since 2026-12-23 (cb65558f; module conformal-net-hypotheses, two forms). Haag duality (G14) and the split property (G15) are no longer hypotheses of the vacuum theorem; strong additivity, finite two-interval index and trace-class heat are. The version for sectors is verified as well (3c83a6ec; conformal-net-sectors, with the even part of the real free fermion as example in conformal-net-example): the punctures are matched with the sectors by their twists alone, it is not claimed that the sectors realise the centre, and nothing is said on fusion or braiding. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
+note = "For the vacuum it is verified since 2026-12-23 (cb65558f; module conformal-net-hypotheses, two forms). Haag duality (G14), the split property (G15) and strong additivity (G18) are no longer hypotheses; finite two-interval index and trace-class heat are. The version for sectors is verified as well (3c83a6ec; conformal-net-sectors, with the even part of the real free fermion as example in conformal-net-example): the punctures are matched with the sectors by their twists alone, it is not claimed that the sectors realise the centre, and nothing is said on fusion or braiding. Which known models satisfy them is literature: audits/2026-12-23-known-rational-nets.md."
 
 [[item]]
 id = "g6-index-bound"
@@ -764,9 +764,9 @@ star = "usual-nets"
 group = "The index"
 kind = "result"
 title = "G18. Strong additivity from the split property and a finite two-interval index"
-planned = ["point-dilation", "point-charge-trivial", "finite-index-relative-commutant", "intertwiner-space-finite", "strong-additivity-from-finite-index"]
-coverage = "none"
-note = "A direct proof exists on paper (audits/2026-12-23-strong-additivity-plan.md), read once by the advisor and approved for the modules (2026-12-23); nothing is verified yet. It assumes the spatial split of G15 and Haag duality of G14. In Lean strong additivity is still a hypothesis of the second form of the theorem on conformal nets. With G14 and G15 the theorem would ask of a net: unique vacuum, diffeomorphism covariance, finite two-interval index and trace-class heat."
+modules = ["finite-index-relative-commutant", "intertwiner-space-finite", "two-arc-gap-index", "point-dilation", "point-charge-trivial", "strong-additivity-from-finite-index", "uniform-inverse-finite-index"]
+coverage = "all"
+note = "Verified (95a3310c, 2026-12-23), by a direct proof without a theorem of the literature: a diffeomorphism covariant local Möbius covariant net with unique vacuum, spatial split and finite two-interval index for one pair of arcs is strongly additive. With G14 and G15 the common vacuum theorem and its two forms with sectors ask four things of a net (uniform-inverse-finite-index, aef134e2): unique vacuum, diffeomorphism covariance, finite two-interval index for one pair of arcs and trace-class heat. The sectors are supplied and matched by their twists alone; nothing is said on fusion or braiding."
 
 [[item]]
 id = "g22-full-nets"
@@ -776,7 +776,7 @@ kind = "result"
 title = "G22. Full conformal field theories in the usual definition"
 planned = ["lifted-mobius-pairs", "light-ray-translations", "cylinder-reeh-schlieder", "cylinder-haag-duality", "cone-algebra-factor", "boosted-squeeze", "cone-vacuum-pairing", "cylinder-split-from-heat", "time-zero-covariance", "full-net-heat", "uniform-inverse-full", "full-net-example"]
 coverage = "none"
-note = "A paper argument exists (audits/2026-12-23-full-nets-plan.md), read once by the advisor and approved for the modules (2026-12-23); nothing is verified yet. For a local conformal net on the cylinder, with unique vacuum, diffeomorphism covariance and trace-class heat, everything that the full case asks of the net at time zero would follow, except finite two-interval index, which stays a hypothesis. The step from Minkowski space to the cylinder is cited and not proved. Nothing is said on the sectors of the full net."
+note = "A plan on paper, read by the advisor and by an independent reader without a blocker or a major finding (audits/2026-12-23-full-nets-plan.md, audits/2026-12-23-full-nets-review.md); nothing is verified and no prover has started. For a local conformal net on the cylinder, with unique vacuum, diffeomorphism covariance and trace-class heat, everything that the full case asks of the net at time zero would follow, except finite two-interval index, which stays a hypothesis. The step from Minkowski space to the cylinder is cited and not proved. Nothing is said on the sectors of the full net."
 
 [[item]]
 id = "g16-ising-chain"
@@ -784,9 +784,10 @@ star = "lattice-to-net"
 group = "An example"
 kind = "result"
 title = "G16. The critical Ising spin chain with both seams"
-planned = ["periodic-majorana-ring", "periodic-ring-energy", "ising-chain-majoranas", "ising-chain-vacua", "ising-chain-sectors", "critical-ising-chain", "two-branch-periodic-cut", "two-branch-local-equivalence", "periodic-sampled-fields", "ising-chain-local-limit", "ising-chain-and-net"]
-coverage = "none"
-note = "The statements are approved after an independent reading (audits/2026-12-23-ising-chain-plan.md, 2026-12-23); provers are starting. For even numbers of spins the heat of the chain, with both values of the spin flip, against that of the even parts of two antiperiodic and two periodic Majorana branches; and every local operator of the net is, in both summands, a limit of local operators of the chain. Not the converse, no covariance, and not a statement on the Ising conformal field theory."
+modules = ["periodic-majorana-ring", "periodic-ring-energy", "ising-chain-majoranas", "ising-chain-vacua", "ising-chain-sectors", "critical-ising-chain", "two-branch-periodic-cut", "two-branch-local-equivalence"]
+planned = ["periodic-sampled-fields", "ising-chain-local-limit", "ising-chain-and-net"]
+coverage = "part"
+note = "Stage 1 is verified (e35187cf, 2026-12-23): for even numbers of spins the heat of the critical Ising spin chain, with both values of the spin flip, converges to that of the even part of two antiperiodic and the even part of two periodic Majorana branches, with the partition functions (critical-ising-chain). Stage 2 is not verified: that every local operator of the net is, in both summands, a limit of local operators of the chain. Its first module is accepted on paper, the others are open; next steps in audits/2026-12-23-ising-chain-plan.md. One direction only, no covariance, and not a statement on the Ising conformal field theory."
 
 [[item]]
 id = "g2-lattice-limit"
@@ -866,7 +867,7 @@ kind = "result"
 title = "G20. The complete list of irreducible representations for the even part of n real free fermions"
 planned = ["locally-vacuum-representation", "defect-endomorphism-bound", "complete-sector-list", "periodic-duality-defect", "majorana-sector-list", "multiplet-sector-list", "graded-centre-simples", "centre-matched-sectors"]
 coverage = "none"
-note = "A paper argument exists (audits/2026-12-23-complete-sector-list-plan.md), read once by the advisor and approved for the modules (2026-12-23); nothing is verified yet. The class is: irreducible, compatible, normal representations of the algebras of all proper arcs of the circle. Planned: exactly three for odd n and exactly four for even n, up to equivalence; and for n = 16m a match of the four, by their twists, with all simple objects of the centre of the graded spaces over Z/2. A match by twists, not an equivalence of categories; nothing on fusion. The case n = 1 comes first."
+note = "Nothing is verified or accepted yet. The plan (audits/2026-12-23-complete-sector-list-plan.md) was read by the advisor and by an independent reader, who found no counterexample; the final statements were repaired after that. Paper proofs of three modules are on main as drafts without review; defect-endomorphism-bound is on the branch t3/defect-endomorphism-bound. The class is: irreducible, compatible, normal representations of the algebras of all proper arcs of the circle. Planned: exactly three for odd n and exactly four for even n, up to equivalence; and for n = 16m a match one to one, with equal twists, with all simple objects of the unitary centre of the graded spaces over Z/2. The twists alone do not fix the match; nothing on fusion. The case n = 1 comes first."
 
 [[item]]
 id = "g19-sector-category"
@@ -874,9 +875,10 @@ star = "usual-nets"
 group = "The index"
 kind = "result"
 title = "G19. The sectors of a net as a unitary braided fusion category"
+modules = ["line-intertwiners"]
 planned = ["sector-subobject", "sector-conjugate", "sector-category", "sector-braiding", "sector-semisimple", "sector-fusion-category"]
 coverage = "none"
-note = "A paper argument exists for conjugates (audits/2026-12-23-sector-category-plan.md, section 2), read once by the advisor; the first three modules are approved (2026-12-23), nothing is verified yet. It concerns sectors of finite dimension. That the twist is the exponential of the conformal weight, and that the braiding is non-degenerate, is out of reach with the present tools, so the category would not be called modular."
+note = "Only the helper module line-intertwiners is verified. Accepted on paper: every irreducible transportable sector with one isometry in (id, rho eta) has a conjugate with both conjugate equations (sector-conjugate), and the sectors of the line form a monoidal dagger category (sector-category). Braiding, semisimplicity and the fusion category are planned only. That the twist is the exponential of the conformal weight, and that the braiding is non-degenerate, is out of reach with the present tools, so the category would not be called modular. State and next steps: audits/2026-12-23-sector-category-plan.md, section 9."
 
 [[item]]
 id = "g17-multiplet-sectors"
@@ -884,10 +886,10 @@ star = "more-examples"
 group = "Nets"
 kind = "result"
 title = "G17. Sectors of the even part of n real free fermions"
-modules = ["localised-odd-sector", "multiplet-odd-sector"]
-planned = ["ramond-frame-rules", "ramond-multiplet-representation", "ramond-multiplet-localisation", "ramond-multiplet-irreducible", "ramond-multiplet-sector", "ramond-multiplet-inequivalent", "multiplet-sectors-realised"]
+modules = ["localised-odd-sector", "multiplet-odd-sector", "cover-weight-basis"]
+planned = ["fock-rotation-basis", "ramond-tensor-power", "ramond-frame-rules", "ramond-multiplet-representation", "ramond-multiplet-localisation", "ramond-multiplet-irreducible", "ramond-multiplet-sector", "ramond-multiplet-inequivalent", "multiplet-sectors-realised"]
 coverage = "part"
-note = "Stage 1, the odd part of weight 1/2 for every n, is verified (f6ddf809, 2026-12-23). Stage 2: the statements are approved after an independent reading, paper proofs are being written, nothing is proved in Lean (briefs/g17-multiplet-sectors.md, 2026-12-23): two periodic sectors of weight n/16 for even n, one for odd n, pairwise inequivalent and inequivalent to the vacuum and the odd part, matched with punctures of the centre of graded spaces over Z/16 by the twists alone. It is not claimed that these are all sectors, and nothing is said on fusion."
+note = "Stage 1, the odd part of weight 1/2 for every n, is verified (f6ddf809, 2026-12-23). Stage 2 is accepted on paper, one independent review for each module (6f9ae279), and, apart from the helper cover-weight-basis, not proved in Lean: two periodic sectors of weight n/16 for even n, one for odd n, pairwise inequivalent and inequivalent to the vacuum and the odd part, matched with punctures of the centre of graded spaces over Z/16 by the twists alone. The Lean statements are on the branch t3/ramond-multiplet, the next steps in briefs/g17-multiplet-sectors.md. It is not claimed that these are all sectors, and nothing is said on fusion."
 
 [[item]]
 id = "g13-virasoro"
@@ -906,7 +908,7 @@ group = "Nets"
 kind = "result"
 title = "G21. The central charge of the net of the even part of N real free fermions"
 coverage = "none"
-note = "A study, no statement yet (2026-12-23). Needed: that the implementers of the diffeomorphisms have the smeared Virasoro operators as derivatives at finite-energy vectors, and a definition of the central charge of a net that does not depend on choices."
+note = "A plan on paper, read by nobody but its author, nothing verified (audits/2026-12-23-central-charge-plan.md): a definition of the central charge of a net with its Möbius representation, its uniqueness, and the value N/2. The Lean statements are on the branch t3/central-charge. Next: a fresh reader (briefs/g21-reader.md)."
 
 [[item]]
 id = "g8-static"
@@ -915,9 +917,10 @@ group = "Lattice models"
 kind = "result"
 title = "G8. The common vacuum theorem without a clock"
 rows = ["A19", "A20", "A21", "A22"]
-planned = ["bottom-band", "band-heat", "link-interaction", "static-chain", "static-site-hamiltonian", "static-stage-tower", "static-vacuum-limit", "static-clauses", "static-uniform-inverse"]
-coverage = "none"
-note = "Planned on 2026-12-23; the statements exist in Lean, nothing is proved. The hypotheses on the net are those of the main theorem. The Hamiltonians have no clock or history register, are nonnegative at every puncture and have product codes as comparison maps. The energies still come from the supplied net, the couplings grow, and nothing selects an interaction from the category. The thermal response of A22 is left out."
+modules = ["bottom-band", "band-heat", "band-composition", "static-schedule", "link-interaction", "static-chain", "static-stage-tower", "static-clauses"]
+planned = ["static-ring-code", "static-ring-local", "static-spin-band", "static-site-hamiltonian", "static-vacuum-limit", "static-uniform-inverse"]
+coverage = "part"
+note = "Not proved. Verified: the links, the static chain, the bands, the stage tower and the clauses (2026-12-23). The six modules above them are accepted on paper, each with one independent review; the headline static-uniform-inverse has no Lean proof. The hypotheses on the net are those of the theorem uniform-inverse-completely-rational. The Hamiltonians have no clock or history register. The energies still come from the supplied net, the couplings grow, and nothing selects an interaction from the category. State and next steps: briefs/g8-static.md."
 
 [[item]]
 id = "g9-tensor-product"

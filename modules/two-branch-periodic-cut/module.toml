@@ -1,0 +1,77 @@
+id = "two-branch-periodic-cut"
+title = "Two antiperiodic functions, cut and continued periodically"
+kind = "proposition"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "23cd874c210c75b201aae36efff93d7b6fb5c8856746dd9368c515a68050907e"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.TwoBranchPeriodicCut"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, a451f623"
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. In contrast to one branch (ramond-one-particle.cut) the map is onto: the two real mean values fill the complex coordinate (0,0).'''
+
+[[input]]
+kind = "module"
+name = "cut"
+ref = "ramond-one-particle.cut"
+type = '''(a : ℝ) :
+    ∃ B : lp (fun _ : ℕ ↦ ℂ) 2 →ₗᵢ[ℝ] lp (fun _ : ℕ ↦ ℂ) 2,
+      (∀ x y, IsRamondCut a x y ↔ B x = y) ∧ ∀ y : lp (fun _ : ℕ ↦ ℂ) 2, y ∈ Set.range B ↔ (y 0).im = 0'''
+
+[[input]]
+kind = "module"
+name = "sign"
+ref = "ramond-one-particle.sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
+      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-space"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-periodic-cut"
+
+[[input]]
+kind = "definition"
+ref = "ramond-cut"
+
+[[input]]
+kind = "definition"
+ref = "majorana-space"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[output]]
+name = "map"
+type = '''(a : ℝ) :
+    ∃ R : TwoBranchL2 ≃ₗᵢ[ℝ] TwoBranchL2, ∀ p q, IsTwoBranchPeriodicCut a p q ↔ R p = q'''
+statement = '''Let $a\in\RR$. There is a real-linear isometry $R$ of $\TwoBr$ onto itself \dref{two-branch-one-particle} such that for all $p,q\in\TwoBr$ the vector $q$ is the periodic vector of $p$ cut at $a$ \dref{two-branch-periodic-cut} if and only if $Rp=q$.'''
+lean = "CftAnyons.exists_isTwoBranchPeriodicCut_iff"
+
+[[output]]
+name = "sign"
+type = '''(I : ProperArc) {a a' : ℝ}
+    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
+    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
+    ∃ σ : ℤˣ, ∀ p ∈ twoBranchSpace (I : Set (OnePoint ℝ)), ∀ q q' : TwoBranchL2,
+      IsTwoBranchPeriodicCut a p q → IsTwoBranchPeriodicCut a' p q' → q' = σ • q'''
+statement = '''Let $I$ be a proper arc \dref{proper-circle-arc} and $a,a'\in\RR$ with $\TurnPt{a},\TurnPt{a'}\notin I$ \dref{circle-turn-point}. There is a sign $\sigma\in\{1,-1\}$ such that $q'=\sigma q$ for every $p\in\TwoBrSp{I}$ \dref{two-branch-space}, where $q$ and $q'$ are the periodic vectors of $p$ cut at $a$ and at $a'$ \dref{two-branch-periodic-cut}.'''
+lean = "CftAnyons.IsTwoBranchPeriodicCut.exists_eq_smul"

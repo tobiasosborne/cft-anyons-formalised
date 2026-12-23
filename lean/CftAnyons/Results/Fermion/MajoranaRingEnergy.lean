@@ -8,11 +8,12 @@ module
 public import CftAnyons.Defs.FieldAnnihilation
 public import CftAnyons.Defs.FockRepresentation
 public import CftAnyons.Defs.MajoranaRing
+import CftAnyons.Defs.MajoranaRingModeSum
 import CftAnyons.ForMathlib.AntiperiodicRoots
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
-# The Hamiltonian of the critical Ising ring in modes
+# The Hamiltonian of the critical Majorana ring in modes
 
 In a Fock representation of the modes the Hamiltonian of the ring with `4 r` sites is its lowest
 energy plus the sum of the number operators of the modes, with the energies
@@ -22,81 +23,18 @@ energy plus the sum of the number operators of the modes, with the energies
 
 public section
 
-open Complex Finset
+open Complex Filter Finset Topology
 open scoped ComplexConjugate
 
 namespace CftAnyons
 
 section
 
-variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-  {r : ℕ} {c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)}
+variable {r : ℕ}
 
 private theorem majoranaSite_apply (r x : ℕ) (p : Fin 2 × Fin r) :
     majoranaSite r x p = (√(2 / (4 * r)) : ℂ) * antiperiodicRoot r p ^ x := by
   rw [antiperiodicRoot_pow_eq, majoranaSite]
-
-/-- The field of a site as a sum over the modes. -/
-private theorem field_majoranaSite (x : ℕ) : c (majoranaSite r x) =
-    ∑ p, ((√(2 / (4 * r)) : ℂ) * antiperiodicRoot r p ^ x) •
-        fieldCreation c (EuclideanSpace.single p 1) +
-      ∑ p, ((√(2 / (4 * r)) : ℂ) * conj (antiperiodicRoot r p) ^ x) •
-        fieldAnnihilation c (EuclideanSpace.single p 1) := by
-  have h : majoranaSite r x =
-      ∑ p, majoranaSite r x p • (EuclideanSpace.single p 1 : MajoranaRingModes r) := by
-    simpa using ((EuclideanSpace.basisFun (Fin 2 × Fin r) ℂ).sum_repr (majoranaSite r x)).symm
-  conv_lhs => rw [h, map_sum]
-  rw [← sum_add_distrib]
-  refine sum_congr rfl fun p _ ↦ ?_
-  rw [← fieldAnnihilation_add_fieldCreation, fieldAnnihilation_smul, fieldCreation_smul,
-    majoranaSite_apply, add_comm]
-  simp
-
-private theorem sum_mul_sum {ι R : Type*} [Fintype ι] [Ring R] [Algebra ℂ R] (s : ℂ) (n : ℕ)
-    (f g : ι → ℕ → ℂ) (P Q : ι → R) :
-    ∑ x ∈ range n, (∑ p, (s * f p x) • P p) * ∑ q, (s * g q x) • Q q =
-      ∑ p, ∑ q, (s ^ 2 * ∑ x ∈ range n, f p x * g q x) • (P p * Q q) := by
-  simp_rw [Finset.sum_mul_sum, smul_mul_smul_comm, mul_sum, sum_smul]
-  rw [sum_comm]
-  refine sum_congr rfl fun p _ ↦ ?_
-  rw [sum_comm]
-  refine sum_congr rfl fun q _ ↦ sum_congr rfl fun x _ ↦ ?_
-  congr 1
-  ring
-
-/-- The sum of the products of neighbours is diagonal in the modes. -/
-private theorem sum_field_mul_field (hr : 0 < r) :
-    ∑ x ∈ range (4 * r), c (majoranaSite r x) * c (majoranaSite r (x + 1)) =
-      ∑ p, ((2 * conj (antiperiodicRoot r p)) •
-          (fieldCreation c (EuclideanSpace.single p 1) *
-            fieldAnnihilation c (EuclideanSpace.single p 1)) +
-        (2 * antiperiodicRoot r p) • (fieldAnnihilation c (EuclideanSpace.single p 1) *
-          fieldCreation c (EuclideanSpace.single p 1))) := by
-  have hs : (√(2 / (4 * r)) : ℂ) ^ 2 * 4 * r = 2 := by
-    have : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-    rw [← ofReal_pow, Real.sq_sqrt (by positivity)]
-    push_cast
-    field
-  have h₁ (p q : Fin 2 × Fin r) : ∑ x ∈ range (4 * r),
-      antiperiodicRoot r p ^ x * antiperiodicRoot r q ^ (x + 1) = 0 := by
-    simp_rw [pow_succ, ← mul_assoc, ← sum_mul, sum_antiperiodicRoot_pow_mul, zero_mul]
-  have h₂ (p q : Fin 2 × Fin r) : ∑ x ∈ range (4 * r),
-      conj (antiperiodicRoot r p) ^ x * conj (antiperiodicRoot r q) ^ (x + 1) = 0 := by
-    simpa using congrArg conj (h₁ p q)
-  have h₃ (p q : Fin 2 × Fin r) : ∑ x ∈ range (4 * r),
-      antiperiodicRoot r p ^ x * conj (antiperiodicRoot r q) ^ (x + 1) =
-        if p = q then 4 * r * conj (antiperiodicRoot r p) else 0 := by
-    simp_rw [pow_succ, ← mul_assoc, ← sum_mul, sum_antiperiodicRoot_pow_mul_conj]
-    split_ifs with h <;> simp [h]
-  have h₄ (p q : Fin 2 × Fin r) : ∑ x ∈ range (4 * r),
-      conj (antiperiodicRoot r p) ^ x * antiperiodicRoot r q ^ (x + 1) =
-        if p = q then 4 * r * antiperiodicRoot r p else 0 := by
-    have h := congrArg conj (h₃ p q)
-    rw [apply_ite conj] at h
-    simpa [map_ofNat] using h
-  simp_rw [field_majoranaSite, add_mul, mul_add, sum_add_distrib, sum_mul_sum, h₁, h₂, h₃, h₄,
-    mul_ite, ite_smul, mul_zero, zero_smul, sum_const_zero, sum_ite_eq, mem_univ, ite_true,
-    ← mul_assoc, hs, zero_add, add_zero]
 
 /-- The sine sum of the ground energy. -/
 private theorem two_mul_sum_sin (hr : 0 < r) :
@@ -133,43 +71,48 @@ theorem majoranaRingHamiltonian_eq {F : Type*} [NormedAddCommGroup F] [InnerProd
         ∑ p : Fin 2 × Fin r, (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
           (fieldCreation c (EuclideanSpace.single p 1) *
             fieldAnnihilation c (EuclideanSpace.single p 1)) := by
-  have hcar (p : Fin 2 × Fin r) : fieldAnnihilation c (EuclideanSpace.single p 1) *
-      fieldCreation c (EuclideanSpace.single p 1) = 1 -
-        fieldCreation c (EuclideanSpace.single p 1) *
-          fieldAnnihilation c (EuclideanSpace.single p 1) := by
-    refine eq_sub_of_add_eq ((fieldAnnihilation_mul_fieldCreation_add hc.mul_self _ _).trans ?_)
-    simp
-  have hI (p : Fin 2 × Fin r) : conj (antiperiodicRoot r p) - antiperiodicRoot r p =
-      2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) * I := by
-    rw [← neg_sub, sub_conj, antiperiodicRoot_im]
+  have hs : (√(2 / (4 * r)) : ℂ) * √(2 / (4 * r)) * (4 * r) = 2 := by
+    have : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
+    rw [← ofReal_mul, Real.mul_self_sqrt (by positivity)]
     push_cast
-    ring
-  have hsum : ∑ p, antiperiodicRoot r p = -(1 / Real.sin (Real.pi / (4 * r)) : ℝ) * I := by
+    field
+  have h₁ (p q : Fin 2 × Fin r) : ∑ x ∈ range (4 * r),
+      majoranaSite r x p * majoranaSite r (x + 1) q = 0 := by
+    have h (s a b w : ℂ) : s * a * (s * (b * w)) = s * s * w * (a * b) := by ring
+    simp_rw [majoranaSite_apply, pow_succ, h, ← mul_sum, sum_antiperiodicRoot_pow_mul, mul_zero]
+  have h₂ (p q : Fin 2 × Fin r) : ∑ x ∈ range (4 * r),
+      majoranaSite r x p * conj (majoranaSite r (x + 1) q) =
+        if p = q then 2 * conj (antiperiodicRoot r p) else 0 := by
+    have h (s a b w : ℂ) : s * a * (s * (b * w)) = s * s * w * (a * b) := by ring
+    simp_rw [majoranaSite_apply, map_mul, map_pow, conj_ofReal, pow_succ, h, ← mul_sum,
+      sum_antiperiodicRoot_pow_mul_conj]
+    split_ifs with hpq
+    · rw [hpq]
+      linear_combination conj (antiperiodicRoot r q) * hs
+    · simp
+  have hI (p : Fin 2 × Fin r) : (2 * conj (antiperiodicRoot r p)).im =
+      2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) := by
+    simp [antiperiodicRoot_im]
+  have hsum : ∑ p, 2 * conj (antiperiodicRoot r p) =
+      2 * (1 / Real.sin (Real.pi / (4 * r)) : ℝ) * I := by
     rw [← two_mul_sum_sin hr, Fintype.sum_prod_type_right]
     push_cast
-    rw [mul_sum, ← sum_neg_distrib, sum_mul]
+    rw [mul_sum, mul_sum, sum_mul]
     refine sum_congr rfl fun m _ ↦ ?_
-    have h := hI (0, m)
+    have h := sub_conj (antiperiodicRoot r (0, m))
+    rw [antiperiodicRoot_im] at h
     rw [Fin.sum_univ_two, antiperiodicRoot_one]
     push_cast at h
-    linear_combination -h
-  have h : ∑ x ∈ range (4 * r), c (majoranaSite r x) * c (majoranaSite r (x + 1)) =
-      (2 * ∑ p, antiperiodicRoot r p) • 1 +
-        (2 * I) • ∑ p : Fin 2 × Fin r,
-          (2 * Real.sin (2 * Real.pi * (p.2 + 1 / 2) / (4 * r)) : ℂ) •
-          (fieldCreation c (EuclideanSpace.single p 1) *
-            fieldAnnihilation c (EuclideanSpace.single p 1)) := by
-    rw [sum_field_mul_field hr, mul_sum, sum_smul, smul_sum, ← sum_add_distrib]
-    refine sum_congr rfl fun p _ ↦ ?_
-    rw [hcar, smul_smul, mul_right_comm 2 I, mul_assoc 2 _ I, ← hI]
-    module
-  simp only [majoranaRingHamiltonian, sum_add_distrib, ← smul_sum, h, hsum,
-    majoranaRingGroundEnergy, sum_const, card_range]
-  rw [← Nat.cast_smul_eq_nsmul ℂ]
-  push_cast
-  match_scalars
-  · linear_combination ((Complex.sin (Real.pi / (4 * r)))⁻¹) * I_mul_I
-  · linear_combination -I_mul_I
+    simp only [map_neg, conj_conj]
+    linear_combination -2 * h
+  rw [majoranaRingHamiltonian_eq_of_modes hc.mul_self (fun p q _ ↦ h₁ p q) h₂, hsum]
+  simp_rw [hI, majoranaRingGroundEnergy]
+  congr 2
+  · simp only [map_mul, conj_ofReal, conj_I, map_ofNat]
+    push_cast
+    linear_combination (Complex.sin (Real.pi / (4 * r)))⁻¹ * I_mul_I
+  · push_cast
+    rfl
 
 /-- The rescaled energy `r / π * 2 sin (2 π (m + 1/2) / (4 r))` of a mode lies between
 `2 / π * (m + 1/2)` and `m + 1/2`, and it converges to `m + 1/2` with an error of order `r ^ (-2)`.
@@ -206,5 +149,20 @@ theorem majoranaRingEnergy_bounds {r m : ℕ} (hm : m < r) :
       _ = _ := by
         rw [hy]
         field
+
+/-- The energy of a mode of the ring converges to the energy of the mode of the branch. -/
+theorem tendsto_majoranaRingEnergy (m : ℕ) :
+    Tendsto (fun r : ℕ ↦ r / Real.pi * (2 * Real.sin (2 * Real.pi * (m + 1 / 2) / (4 * r)))) atTop
+      (𝓝 (m + 1 / 2 : ℝ)) := by
+  have h : Tendsto (fun r : ℕ ↦ (m + 1 / 2 : ℝ) - Real.pi ^ 2 * (m + 1 / 2) ^ 3 / (24 * r ^ 2))
+      atTop (𝓝 (m + 1 / 2 - 0 : ℝ)) := by
+    refine .const_sub _ (Tendsto.const_div_atTop ?_ _)
+    exact ((tendsto_pow_atTop two_ne_zero).comp tendsto_natCast_atTop_atTop).const_mul_atTop
+      (by norm_num)
+  rw [sub_zero] at h
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h tendsto_const_nhds ?_ ?_ <;>
+    filter_upwards [eventually_gt_atTop m] with r hr
+  · linarith [(majoranaRingEnergy_bounds hr).2.2]
+  · exact (majoranaRingEnergy_bounds hr).2.1
 
 end CftAnyons

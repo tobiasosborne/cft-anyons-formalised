@@ -15,7 +15,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
-# The critical Ising rings are uniformly local
+# The critical Majorana rings are uniformly local
 
 The terms of the ring with `4 r` sites have norm at most `r / π`, neighbouring sites are
 `1 / (4 r)` apart, and a bond meets only itself and its two neighbours.

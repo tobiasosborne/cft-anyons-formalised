@@ -11,17 +11,17 @@ public import CftAnyons.Defs.MajoranaRing
 public import CftAnyons.Defs.StripUnitary
 public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import CftAnyons.Defs.HeatLimitOfDiagonal
 import CftAnyons.ForMathlib.HilbertBasisDiagonalUnitary
 import CftAnyons.ForMathlib.HilbertBasisRange
 import CftAnyons.Results.Fermion.FockIsometry
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Nets.MajoranaHeat
-import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
 
 /-!
-# The heats of the critical Ising rings converge
+# The heats of the critical Majorana rings converge
 
 Module `majorana-ring-heat`. The even part of the Fock space of two Majorana branches carries a heat
 `X` whose fixed vectors are the multiples of the vacuum and whose strip unitaries are the second
@@ -137,14 +137,7 @@ theorem exists_majoranaRingHeat
       r / Real.pi * (2 * Real.sin (2 * Real.pi * ((ofLex p).2 + 1 / 2) / (4 * r)))) haR
     (θ := 2 / Real.pi) (by positivity) ?_ (fun r S ↦ ?_) (fun S ↦ ?_) ht
   · exact Subtype.ext (Finset.map_injective _ (Subtype.ext_iff.mp h))
-  · -- a finite set of modes lies in every large ring
-    have h : ∀ᶠ r : ℕ in atTop, ∀ p ∈ S.1, (ofLex p).2 < r :=
-      (Filter.eventually_all_finset S.1).mpr fun p _ ↦ eventually_gt_atTop _
-    filter_upwards [h] with r hr
-    obtain ⟨T, -, hT⟩ := (Finset.subset_map_iff (f := (φ r).toEmbedding) (t := .univ)).mp
-      fun p hp ↦ Finset.mem_map.mpr
-        ⟨toLex ((ofLex p).1, ⟨(ofLex p).2, hr p hp⟩), Finset.mem_univ _, by simp [hφ]⟩
-    exact ⟨⟨T, by simpa [hT] using S.2⟩, Subtype.ext hT.symm⟩
+  · exact eventually_mem_range_map hφ S
   · rw [div_le_one Real.pi_pos]
     exact Real.two_le_pi
   · rw [Finset.mul_sum]

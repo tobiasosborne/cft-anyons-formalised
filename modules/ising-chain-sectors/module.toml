@@ -1,0 +1,183 @@
+id = "ising-chain-sectors"
+title = "The spin chain compared with two Majorana branches"
+kind = "proposition"
+strand = "fermion"
+status = "verified"
+accepted_sha256 = "48c5865b357ea3ff80f7792e25c2e4c249109e328f302e45f20b2d2a9cd56418"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.IsingChainSectors"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, f9296b94"
+notes = '''Goal G16 (briefs/goals-2026-12-23.md), plan audits/2026-12-23-ising-chain-plan.md. No upstream row. One chain, no limit. The space of the chain is the sum of the eigenspaces of the spin flip symmetry. Each is mapped to the even part H of the Fock space of the two branches: the value 1 by the second quantisation for the ring with the seam, the value -1 by that for the ring without a seam. That both land in the even part is ising-chain-vacua.'''
+
+[[input]]
+kind = "module"
+name = "fock"
+ref = "periodic-majorana-ring.fock"
+type = '''{F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℂ F] [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
+    (hsa : ∀ x < 4 * r, IsSelfAdjoint (γ x))
+    (hγ : ∀ x < 4 * r, ∀ y < 4 * r, γ x * γ y + γ y * γ x = if x = y then 2 else 0)
+    (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
+    ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
+      ∀ x < 4 * r, c (majoranaPeriodicSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "span"
+ref = "periodic-majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaPeriodicSite r '' Set.Iio (4 * r)) = ⊤'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_fock"
+ref = "majorana-ring.fock"
+type = '''{F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+    [CompleteSpace F] [Nontrivial F] {r : ℕ} {γ : ℕ → F →L[ℂ] F}
+    (hsa : ∀ x < 4 * r, IsSelfAdjoint (γ x))
+    (hγ : ∀ x < 4 * r, ∀ y < 4 * r, γ x * γ y + γ y * γ x = if x = y then 2 else 0)
+    (hirr : ∀ T : F →L[ℂ] F, (∀ x < 4 * r, Commute T (γ x)) → ∃ z : ℂ, T = z • 1) :
+    ∃ (c : MajoranaRingModes r →ₗ[ℝ] (F →L[ℂ] F)) (Ω : F), IsFockRep c Ω ∧
+      ∀ x < 4 * r, c (majoranaSite r x) = γ x'''
+
+[[input]]
+kind = "module"
+name = "majorana_ring_span"
+ref = "majorana-ring.span"
+type = '''(r : ℕ) :
+    Submodule.span ℝ (majoranaSite r '' Set.Iio (4 * r)) = ⊤'''
+
+[[input]]
+kind = "module"
+name = "relations"
+ref = "ising-chain-majoranas.relations"
+type = '''(n : ℕ) [NeZero n] :
+    (∀ x < 2 * n, IsSelfAdjoint (chainMajorana n x)) ∧
+    (∀ x < 2 * n, ∀ y < 2 * n, chainMajorana n x * chainMajorana n y +
+      chainMajorana n y * chainMajorana n x = if x = y then 2 else 0) ∧
+    (∀ T : SpinWords n 2 →L[ℂ] SpinWords n 2, (∀ x < 2 * n, Commute T (chainMajorana n x)) →
+      ∃ z : ℂ, T = z • 1) ∧
+    IsSelfAdjoint (spinString n n) ∧ spinString n n * spinString n n = 1 ∧
+    ∀ x < 2 * n, spinString n n * chainMajorana n x = -(chainMajorana n x * spinString n n)'''
+
+[[input]]
+kind = "module"
+name = "antiperiodic"
+ref = "ising-chain-vacua.antiperiodic"
+type = '''{r : ℕ} [NeZero (2 * r)]
+    {c : MajoranaRingModes r →ₗ[ℝ] (SpinWords (2 * r) 2 →L[ℂ] SpinWords (2 * r) 2)}
+    {Ω : SpinWords (2 * r) 2} (hc : IsFockRep c Ω)
+    (h : ∀ x < 4 * r, c (majoranaSite r x) = chainMajorana (2 * r) x) :
+    spinString (2 * r) (2 * r) Ω = Ω'''
+
+[[input]]
+kind = "module"
+name = "periodic"
+ref = "ising-chain-vacua.periodic"
+type = '''{r : ℕ} [NeZero (2 * r)]
+    {c : MajoranaRingModes r →ₗ[ℝ] (SpinWords (2 * r) 2 →L[ℂ] SpinWords (2 * r) 2)}
+    {Ω : SpinWords (2 * r) 2} (hc : IsFockRep c Ω)
+    (h : ∀ x < 4 * r, c (majoranaPeriodicSite r x) = chainMajorana (2 * r) x) :
+    spinString (2 * r) (2 * r) Ω = -Ω'''
+
+[[input]]
+kind = "module"
+name = "isometry"
+ref = "fock-isometry.isometry"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc : IsFockRep c Ω) (hc₂ : IsFockRep c₂ Ω₂)
+    (u : h →ₗᵢ[ℂ] h₂) :
+    ∃! U : F →ₗᵢ[ℂ] F₂, U Ω = Ω₂ ∧ ∀ f x, U (c f x) = c₂ (u f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "even"
+ref = "fock-isometry.even"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} {H H₂ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj : IsEvenPart c Ω j) (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    (u : h →ₗᵢ[ℂ] h₂) {U : F →ₗᵢ[ℂ] F₂} (hU : U Ω = Ω₂) (hUc : ∀ f x, U (c f x) = c₂ (u f) (U x)) :
+    ∃! V : H →ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+
+[[input]]
+kind = "module"
+name = "even_part"
+ref = "fock-representation-rules.even_part"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] {F : Type u}
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : h →ₗ[ℝ] (F →L[ℂ] F)}
+    {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ (H : Type u) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
+      (j : H →ₗᵢ[ℂ] F), IsEvenPart c Ω j'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "two-branch-one-particle"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-modes"
+
+[[input]]
+kind = "definition"
+ref = "majorana-ring-embedding"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "spin-string"
+
+[[input]]
+kind = "definition"
+ref = "chain-majorana"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-sum-two"
+
+[[input]]
+kind = "definition"
+ref = "ising-chain-embedding"
+
+[[output]]
+name = "embedding"
+type = '''{F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : TwoBranchL2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (r : ℕ) [NeZero (2 * r)] :
+    ∃ V : SpinWords (2 * r) 2 →ₗᵢ[ℂ] WithLp 2 (H × H), IsIsingChainEmbedding c Ω j r V'''
+statement = '''Let $(c,\Omega)$ be a Fock representation of $\TwoBr$ on $F$ with an even part $j\colon H\to F$ \dref{fock-representation} \dref{fock-even-part} \dref{two-branch-one-particle}. For every $r\ge1$ there is a linear isometry $V$ of the spin word space of $2r$ letters with two values \dref{spin-word-space} into $H\oplus H$ \dref{hilbert-sum-two} that compares the chain of $2r$ spins with the two branches \dref{ising-chain-embedding}.'''
+lean = "CftAnyons.exists_isingChainEmbedding"
