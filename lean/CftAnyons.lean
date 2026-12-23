@@ -795,6 +795,7 @@ import CftAnyons.Results.Fusion.SpinTowerRepad
 import CftAnyons.Results.Fusion.StageAlgebra
 import CftAnyons.Results.Fusion.StageRotation
 import CftAnyons.Results.Fusion.StandardDuals
+import CftAnyons.Results.Fusion.StaticClauses
 import CftAnyons.Results.Fusion.StaticSchedule
 import CftAnyons.Results.Fusion.StaticStageTower
 import CftAnyons.Results.Fusion.SupportIteration
@@ -1068,7 +1069,6 @@ import CftAnyons.Results.Nets.CommonCodeLifts
 import CftAnyons.Results.Nets.ConformalWeight
 import CftAnyons.Results.Nets.CriticalIsingRing
 import CftAnyons.Results.Nets.DisjointEndomorphismBound
-import CftAnyons.Results.Nets.FiniteIndexRelativeCommutant
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
@@ -1240,12 +1240,6 @@ import CftAnyons.ForMathlib.LpContinuousMul
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
-import CftAnyons.ForMathlib.TensorSlices
-import CftAnyons.Results.Nets.IntertwinerSpaceFinite
-import CftAnyons.Results.Nets.PointChargeTrivial
-import CftAnyons.Results.Nets.PointDilation
-import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
-import CftAnyons.Results.Nets.TwoArcGapIndex
 import CftAnyons.Results.Nets.OrthogonalTranslates
 import CftAnyons.Results.Nets.ChargedIsometries
 import CftAnyons.Results.Nets.MultipletProductCylinder
@@ -1261,3 +1255,13 @@ import CftAnyons.Results.Nets.RamondSector
 import CftAnyons.Results.Nets.RamondSector.Covariance
 import CftAnyons.Results.Nets.RamondSector.Family
 import CftAnyons.Results.Nets.RamondSector.Weights
+import CftAnyons.ForMathlib.DiffeoLiftGluing
+import CftAnyons.ForMathlib.UnitaryConjConvergence
+import CftAnyons.Results.Nets.PointDilation.Dilation
+import CftAnyons.Results.Nets.PointDilation.Scaling
+import CftAnyons.Results.Nets.PointDilation.Translations
+import CftAnyons.Results.Nets.PointDilation
+import CftAnyons.ForMathlib.TensorSlices
+import CftAnyons.Results.Nets.PointChargeTrivial
+import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
+import CftAnyons.Results.Nets.TwoArcGapIndex

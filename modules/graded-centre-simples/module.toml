@@ -1,0 +1,92 @@
+id = "graded-centre-simples"
+title = "All simple objects of the centre of the graded Hilbert spaces of a finite commutative group"
+kind = "theorem"
+strand = "lattice"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.GradedCentreSimples"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Goal G20 (audits/2026-12-23-complete-sector-list-plan.md, approved by the advisor on 2026-12-23). No upstream row; the proof is new here, and no new theorem is claimed. cyclic-punctures.family gives a puncture z_{g,χ} for every element g and every character χ and says that they are pairwise without morphisms. This module says that they are simple, and that every simple object of the unitary centre is isomorphic to exactly one of them. In the literature: the centre of the graded spaces of a finite commutative group G has |G|² simple objects.
+hz determines z_{g,χ} up to its choice of a standard dual, which plays no role here. Isomorphism is meant in the full subcategory of the centre with unitary half-braidings; its morphisms are all morphisms of the centre.
+Characters have values in the circle. In the proof the eigenvalues come from a unitary half-braiding, and a homomorphism of a finite group to ℂˣ has values of modulus one. Nothing is said on the tensor product or on the braiding.'''
+
+[[input]]
+kind = "module"
+name = "family"
+ref = "cyclic-punctures.family"
+type = '''{G : Type*} [CommGroup G] [Finite G] :
+    ∃ z : G × (G →* Circle) → Puncture (GradedHilb G),
+      (∀ p, ∃ b : HalfBraiding (point p.1), (z p).obj.obj = ⟨point p.1, b⟩ ∧
+        ∀ (X : GradedHilb G) (x : (point p.1 ⊗ X).ι) (y : (X ⊗ point p.1).ι),
+          mat (b.β X).hom x y = if x.2 = y.1 then (p.2 (X.deg x.2) : ℂ) else 0) ∧
+      (∀ p, ∀ h : (z p).obj.obj ⟶ (z p).obj.obj, ∃ c : ℂ, h.f = c • 𝟙 (z p).obj.obj.1) ∧
+      (∀ p, 𝟙 (z p).obj.obj.1 ≠ 0) ∧
+      (∀ p q, p ≠ q → ∀ h : (z p).obj.obj ⟶ (z q).obj.obj, h.f = 0) ∧
+      (∀ p, p ≠ 1 → ∀ h : (Puncture.unit : Puncture (GradedHilb G)).obj.obj ⟶ (z p).obj.obj,
+        h.f = 0) ∧
+      ∀ p, (p.2 p.1 : ℂ) • inverseTwist (z p).obj.obj (z p).dual = 𝟙 (z p).obj.obj.1'''
+
+[[input]]
+kind = "module"
+name = "simples"
+ref = "centre-semisimple.simples"
+type = '''(C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] :
+    (∃ (n : ℕ) (Z Z' : Fin n → (Center.isUnitary C).FullSubcategory) (p : ∀ i, ExactPairing (Z i) (Z' i)),
+      (∀ i, Simple (Z i)) ∧ (∀ i, @ExactPairing.IsStandard _ _ _ _ (Z i) (Z' i) (p i)) ∧
+      (∀ i j, Nonempty (Z i ≅ Z j) → i = j) ∧
+      ∀ z : (Center.isUnitary C).FullSubcategory, Simple z → ∃ i, Nonempty (z ≅ Z i)) ∧
+    (∀ z : (Center.isUnitary C).FullSubcategory,
+      ∃ (n : ℕ) (Z : Fin n → (Center.isUnitary C).FullSubcategory) (u : ∀ i, Z i ⟶ z),
+        (∀ i, Simple (Z i)) ∧ (∀ i, u i ≫ (u i)† = 𝟙 (Z i)) ∧
+        (∀ i j, i ≠ j → u i ≫ (u j)† = 0) ∧ ∑ i, (u i)† ≫ u i = 𝟙 z) ∧
+    ∀ z : (Center.isUnitary C).FullSubcategory, Simple z ↔
+      𝟙 z ≠ 0 ∧ ∀ h : z ⟶ z, ∃ c : ℂ, h = c • 𝟙 z'''
+
+[[input]]
+kind = "definition"
+ref = "graded-hilbert-space"
+
+[[input]]
+kind = "definition"
+ref = "graded-matrix"
+
+[[input]]
+kind = "definition"
+ref = "graded-point"
+
+[[input]]
+kind = "definition"
+ref = "graded-hom-matrix"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "unitary-half-braiding"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[output]]
+name = "main"
+type = '''{G : Type*} [CommGroup G] [Finite G]
+    (z : G × (G →* Circle) → Puncture (GradedHilb G))
+    (hz : ∀ p, ∃ b : HalfBraiding (point p.1), (z p).obj.obj = ⟨point p.1, b⟩ ∧
+      ∀ (X : GradedHilb G) (x : (point p.1 ⊗ X).ι) (y : (X ⊗ point p.1).ι),
+        mat (b.β X).hom x y = if x.2 = y.1 then (p.2 (X.deg x.2) : ℂ) else 0) :
+    (∀ p, Simple (z p).obj) ∧
+      ∀ Z : (Center.isUnitary (GradedHilb G)).FullSubcategory, Simple Z →
+        ∃! p, Nonempty (Z ≅ (z p).obj)'''
+statement = '''Let $G$ be a finite commutative group. For $g\in G$ and a character $\chi$ of $G$ with values of modulus one let $z_{g,\chi}$ be a puncture \dref{standard-puncture} over the $G$-graded Hilbert spaces \dref{graded-hilbert-space} on the line of degree $g$ \dref{graded-point} with the half-braiding $e_X(v,x)=\chi(\deg x)\,(x,v)$ for every object $X$ and every basis vector $x$ of $X$ \dref{unitary-half-braiding}, as in \mref{cyclic-punctures.family}. Then every $z_{g,\chi}$ is a simple object of the unitary centre \dref{unitary-centre}, and every simple object of the unitary centre is isomorphic to $z_{g,\chi}$ for exactly one pair $(g,\chi)$.'''
+lean = "CategoryTheory.Center.existsUnique_character_of_simple"

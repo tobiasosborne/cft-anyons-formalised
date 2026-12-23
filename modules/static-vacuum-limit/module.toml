@@ -12,7 +12,6 @@ reviewer = ""
 notes = '''A22.1 with A21.2, for a net with a finite spin tower, which is a hypothesis; the headline module gets it from complete rationality. The counterpart of lattice-vacuum-limit without a clock.
 Order of the choices: the site constant a (static-schedule), then the finite spin tower with its numbers and energies K_k, then for each k the tolerance ε_k, the gap c_k and the time T = k + 1, which give τ_k and the threshold R₀_k from static-site-hamiltonian for this a, then the static schedule with R_k ≥ R₀_k and
 m_k ≤ a(1 + log(n_k R_k)). So R₀_k may depend on a.
-The module static-site-hamiltonian (output main) is an input as soon as its interface is on main.
 The review of A22 is conditional on the continuum inputs, which are hypotheses here. The couplings grow with R_k without a bound, the energies come from the supplied net, and nothing selects an interaction from the category.'''
 
 [[input]]
@@ -227,6 +226,43 @@ kind = "module"
 name = "static_isometry"
 ref = "static-stage-tower.isometry"
 type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d] (hR : 0 < R) {S : Type*} {b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b) : adjoint (staticCode (R := R) b) ∘L staticCode b = 1'''
+
+[[input]]
+kind = "module"
+name = "site_hamiltonian"
+ref = "static-site-hamiltonian.main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y']
+    {n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d)
+    (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) {sh : SpinWords n d →L[ℂ] SpinWords n d}
+    (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε)
+    (G T a : ℝ) (hT : 1 ≤ T) :
+    ∃ (τ : ℝ) (R₀ : ℕ), 0 < τ ∧ ∀ (R m : ℕ) (_ : 0 < m) (_ : R₀ ≤ R)
+      (_ : (m : ℝ) ≤ a * (1 + Real.log (n * R : ℕ))) (h : 2 ≤ n * R)
+      (_ : NeZero (n * (R * m)))
+      (b : ChainLetter (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →
+        (𝟙_ C ⟶ tensorPow Y m)), IsUnitCopies b →
+      ∃ S : StageAlgebra C Y (n * (R * m)),
+        IsStaticHamiltonian Y Y' h (Nat.mul_assoc _ _ _) b K τ S ∧
+        0 ≤ ((stageEquiv Y _ S : naturalFamilyAlgebra C Y (n * (R * m))) :
+          PunctureSum C Y (n * (R * m)) →L[ℂ] PunctureSum C Y (n * (R * m))) ∧
+        (∃ ω : NeutralRing C Y (n * (R * m)), ‖ω‖ = 1 ∧ stageProjection Y _ S ω = 0) ∧
+        (∃ (h2 : 2 * m + (n * (R * m) - 2 * m) = n * (R * m))
+          (x : Fin (n * R) → StageAlgebra C Y (n * (R * m))), S = ∑ i, x i ∧
+          ∀ i, IsSelfAdjoint (x i) ∧ ‖x i‖ ≤ 2 * (R : ℝ) ^ 36 ∧
+            x i ∈ stageArc Y Y' h2 ((i.val * m : ℕ) : ZMod (n * (R * m)))) ∧
+        (∀ p : Puncture C, Commute
+          (ringOp p.dual (ringRotation p.obj.obj Y Y' (n * (R * m))).toLinearMap ^
+            (R * m))
+          (block ((stageEquiv Y _ S : naturalFamilyAlgebra C Y (n * (R * m))) :
+            PunctureSum C Y _ →L[ℂ] _) p p)) ∧
+        IsBandApproximation (stageProjection Y _ S) K (staticCode b) ε ε G ∧
+        ∀ t : ℝ, T⁻¹ ≤ t → t ≤ T → extendedTraceNorm
+          (exp ((-t : ℂ) • stageProjection Y _ S) -
+            staticCode b ∘L exp ((-t : ℂ) • K) ∘L adjoint (staticCode b)) ≤
+              ENNReal.ofReal ε'''
 
 [[output]]
 name = "main"

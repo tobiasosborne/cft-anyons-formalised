@@ -31,7 +31,8 @@ strong additivity is `M = N`.
   two arcs is finite. By `module: point-charge-trivial` they are scalars.
 * The expectation for the pair of `I` and a small arc around `p` maps `M` onto `N`.
 * It has a one-element basis `m`. The operators `t` of `M` that intertwine in the same way as `m`
-  form a finite-dimensional space. By `module: point-charge-trivial` it lies in `N`, and so does `M`.
+  form a finite-dimensional space. By `module: point-charge-trivial` it lies in `N`, and so does
+  `M`.
 -/
 
 @[expose] public section
