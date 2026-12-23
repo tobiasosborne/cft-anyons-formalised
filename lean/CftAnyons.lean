@@ -349,6 +349,7 @@ import CftAnyons.ForMathlib.IntegralTranslateSum
 import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
+import CftAnyons.ForMathlib.InvariantVectors
 import CftAnyons.ForMathlib.IsometricTowerRep
 import CftAnyons.ForMathlib.IsometryBlockExp
 import CftAnyons.ForMathlib.IsometryCoding
