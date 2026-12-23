@@ -1113,3 +1113,8 @@ import CftAnyons.Results.Reconstruction.RefinementHeatStep
 import CftAnyons.Results.Reconstruction.SpectralMultiplier
 import CftAnyons.Results.Reconstruction.TraceGapStability
 import CftAnyons.Results.Reconstruction.TraceMargins
+import CftAnyons.Defs.FixedPointNet
+import CftAnyons.ForMathlib.InvariantVectors
+import CftAnyons.Results.Nets.FixedPointCommutant
+import CftAnyons.Results.Nets.FixedPointNetExists
+import CftAnyons.Results.Nets.FixedPointDiffeos
