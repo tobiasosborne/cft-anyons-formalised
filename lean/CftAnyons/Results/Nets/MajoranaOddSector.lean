@@ -13,15 +13,14 @@ public import CftAnyons.Defs.LocalMobiusNet
 public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.Defs.StripUnitary
 public import Mathlib.Analysis.InnerProductSpace.l2Space
-import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.ForMathlib.Ell2Basis
+import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
-import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Limits.SmearedProbe
+import CftAnyons.Results.Nets.LocalisedOddSector
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
-import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
-import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
+import CftAnyons.Results.Nets.MajoranaMultiplet
 import CftAnyons.Results.Nets.MajoranaOddSector.OddHeat
 import CftAnyons.Results.Nets.MajoranaOddSector.OddRotations
 import CftAnyons.Results.Nets.MajoranaOneParticle
@@ -65,49 +64,8 @@ theorem IsFockRep.exists_eq_smul_add_smul_parity_of_arcs {F : Type*} [NormedAddC
     (hS : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
       ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), Commute S (c f * c g)) :
     ∃ z w : ℂ, S = z • 1 + w • P :=
-  hc.exists_eq_smul_add_smul_parity hP hPc (hc.commute_field_mul_field_of_arcs hS)
-
-private theorem adjoint_apply_self {F K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-    [CompleteSpace F] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    (k : K →ₗᵢ[ℂ] F) (ξ : K) : adjoint k.toContinuousLinearMap (k ξ) = ξ :=
-  DFunLike.congr_fun (k.toContinuousLinearMap.norm_map_iff_adjoint_comp_self.mp k.norm_map) ξ
-
-/-- Let the range of `k` be invariant under the products of two fields. An operator that intertwines
-the products of two fields localised in one arc, for every proper arc, on the ranges of `k` and `l`
-is a combination of the identity and the parity. -/
-private theorem exists_apply_eq_smul_add_smul_parity {F K H : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
-    {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {P : F →L[ℂ] F}
-    (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) {k : K →ₗᵢ[ℂ] F} {l : H →ₗᵢ[ℂ] F}
-    (hk : ∀ f g ξ, c f (c g (k ξ)) ∈ Set.range k) {T : K →L[ℂ] H}
-    (hT : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ ξ,
-        l (T (adjoint k.toContinuousLinearMap (c f (c g (k ξ))))) = c f (c g (l (T ξ)))) :
-    ∃ z w : ℂ, ∀ ξ, l (T ξ) = z • k ξ + w • P (k ξ) := by
-  -- the products commute with the projection onto the range of `k`
-  have hred (f g : lp (fun _ : ℕ ↦ ℂ) 2) (y : F) :
-      adjoint k.toContinuousLinearMap (c f (c g y)) =
-        adjoint k.toContinuousLinearMap (c f (c g (k (adjoint k.toContinuousLinearMap y)))) := by
-    refine ext_inner_left ℂ fun η ↦ ?_
-    obtain ⟨ζ, hζ⟩ := hk g f η
-    have hmove (x : F) : inner ℂ (k η) (c f (c g x)) = inner ℂ (k ζ) x := by
-      rw [hζ]
-      exact ((hc.isSelfAdjoint f).isSymmetric _ _).symm.trans
-        ((hc.isSelfAdjoint g).isSymmetric _ _).symm
-    rw [adjoint_inner_right, adjoint_inner_right]
-    refine (hmove y).trans (Eq.trans ?_ (hmove _).symm)
-    rw [k.inner_map_map]
-    exact (adjoint_inner_right k.toContinuousLinearMap ζ y).symm
-  obtain ⟨z, w, h⟩ := hc.exists_eq_smul_add_smul_parity_of_arcs hP hPc
-    (S := l.toContinuousLinearMap ∘L T ∘L adjoint k.toContinuousLinearMap) fun I f hf g hg ↦
-      ContinuousLinearMap.ext fun y ↦
-        (congrArg (fun x ↦ l (T x)) (hred f g y)).trans (hT I f hf g hg _)
-  refine ⟨z, w, fun ξ ↦ ?_⟩
-  have := DFunLike.congr_fun h (k ξ)
-  change l (T (adjoint k.toContinuousLinearMap (k ξ))) = _ at this
-  rwa [adjoint_apply_self] at this
+  have : Nontrivial (lp (fun _ : ℕ ↦ ℂ) 2) := (ell2Basis ℕ).nontrivial
+  isFermionicLocalisation_majoranaSpace.exists_eq_smul_add_smul_parity hc hP hPc hS
 
 section sector
 
@@ -115,36 +73,6 @@ variable {F H K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [Compl
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
   {c : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F} {j₁ : K →ₗᵢ[ℂ] F}
-
-/-- An operator out of the odd part that intertwines the represented products of two fields with
-the products on the range of `l` is a multiple of `j₁`, as a map into `F`. -/
-private theorem exists_apply_eq_smul_odd (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
-    (hj₁ : LinearMap.range j₁.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ)
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {l : E →ₗᵢ[ℂ] F}
-    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)}
-    (hπ : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-        ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
-          j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
-            c f (c g (j₁ x)))
-    {T : K →L[ℂ] E} (hT : ∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
-      ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
-        l (T (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x)) =
-          c f (c g (l (T x)))) : ∃ z : ℂ, ∀ ξ, l (T ξ) = z • j₁ ξ := by
-  obtain ⟨P, -, -, hP, hPc⟩ := hc.exists_parity
-  obtain ⟨z, w, h⟩ := exists_apply_eq_smul_add_smul_parity hc hP hPc (k := j₁) (l := l) (T := T)
-    (fun f g ξ ↦ (hj.apply_mem_range_of_orthogonal hc hj₁ f g ξ).1) fun I f hf g hg ξ ↦ by
-      rw [← hT I f hf g hg, ← hπ I f hf g hg, adjoint_apply_self]
-  refine ⟨z - w, fun ξ ↦ ?_⟩
-  have hξ : j₁ ξ ∈ (LinearMap.range j.toLinearMap)ᗮ := hj₁ ▸ ⟨ξ, rfl⟩
-  rw [h, (hc.mem_range_iff hj hP hPc _).2.mp hξ, smul_neg, sub_smul, sub_eq_add_neg]
-
-/-- Every arc has a one-particle unit vector that is real orthogonal to its space. -/
-private theorem exists_norm_eq_one_orthogonal (I : ProperArc) :
-    ∃ g : lp (fun _ : ℕ ↦ ℂ) 2, ‖g‖ = 1 ∧
-      ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)), (inner ℂ f g).re = 0 := by
-  obtain ⟨g, hg, hg1⟩ := exists_norm_eq_one_mem_majoranaSpace I.compl
-  rw [← majoranaSpace_arc_orthogonal] at hg
-  exact ⟨g, hg1, ClosedSubmodule.mem_orthogonal_iff_re.mp hg⟩
 
 private theorem majoranaSpace_mono_arc : Monotone fun I : ProperArc ↦
     (majoranaSpace (I : Set (OnePoint ℝ)) : Set (lp (fun _ : ℕ ↦ ℂ) 2)) := fun I J hIJ ↦
@@ -156,10 +84,11 @@ private theorem isIrreducible_of_even (hc : IsFockRep c Ω) (hj : IsEvenPart c �
     (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) :
     A.IsIrreducible := by
   intro T hT
+  have : Nontrivial (lp (fun _ : ℕ ↦ ℂ) 2) := (ell2Basis ℕ).nontrivial
   obtain ⟨P, -, -, hP, hPc⟩ := hc.exists_parity
   have hinv := hj.apply_mem_range hc
-  obtain ⟨z, w, h⟩ := exists_apply_eq_smul_add_smul_parity hc hP hPc (k := j) (l := j) (T := T)
-    hinv fun I f hf g hg ξ ↦ by
+  obtain ⟨z, w, h⟩ := isFermionicLocalisation_majoranaSpace.exists_apply_eq_smul_add_smul_parity hc
+    hP hPc (k := j) (l := j) (T := T) hinv fun I f hf g hg ξ ↦ by
       have hTa := Set.mem_centralizer_iff.mp hT _
         (Set.mem_iUnion.mpr ⟨I, hA I ▸ generator_mem_evenAlgebra c j hf hg⟩)
       exact (congrArg j (DFunLike.congr_fun hTa ξ)).symm.trans
@@ -199,10 +128,11 @@ theorem exists_isCovariantSector_majoranaOdd {F H K : Type*} [NormedAddCommGroup
         ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
           j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) x) =
             c f (c g (j₁ x)) := by
+  have : Nontrivial (lp (fun _ : ℕ ↦ ℂ) 2) := (ell2Basis ℕ).nontrivial
   obtain ⟨r, W, U, b, hr, himage, hWΩ, hWc, hU, hadd, hcont, hturn, hUb⟩ :=
     hj.exists_odd_rotations hc hj₁
   obtain ⟨π, hfam, hloc, hgen, hcov⟩ := hj.exists_charged_family hc hj₁ majoranaSpace_mono_arc hA
-    exists_norm_eq_one_orthogonal
+    isFermionicLocalisation_majoranaSpace.exists_norm_eq_one_orthogonal
   obtain ⟨U', X, hUU', hX, hXb⟩ := exists_odd_heat b hUb
   -- `U'` is `U` times a character
   have hU' (x : ℝ) : (U' x : K →L[ℂ] K) =
@@ -215,8 +145,8 @@ theorem exists_isCovariantSector_majoranaOdd {F H K : Type*} [NormedAddCommGroup
       family := hfam
       localisable := hloc
       irreducible := fun T hT ↦ by
-        obtain ⟨z, hz⟩ := exists_apply_eq_smul_odd hc hj hj₁ hgen (l := j₁) (T := T)
-          fun I f hf g hg x ↦ (congrArg j₁ (DFunLike.congr_fun
+        obtain ⟨z, hz⟩ := isFermionicLocalisation_majoranaSpace.exists_apply_eq_smul_odd hc hj
+          hj₁ hgen (l := j₁) (T := T) fun I f hf g hg x ↦ (congrArg j₁ (DFunLike.congr_fun
             (hT I _ (hA I ▸ generator_mem_evenAlgebra c j hf hg)).eq x)).trans
               (hgen I f hf g hg (T x))
         exact ⟨z, ContinuousLinearMap.ext fun ξ ↦
@@ -277,18 +207,9 @@ theorem eq_zero_of_intertwines_majoranaOdd {F H K : Type*} [NormedAddCommGroup F
             c f (c g (j₁ x)))
     {T : K →L[ℂ] H}
     (hT : ∀ I : ProperArc, ∀ a ∈ evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ))),
-      T ∘L π I a = a ∘L T) : T = 0 := by
-  obtain ⟨z, hz⟩ := exists_apply_eq_smul_odd hc hj hj₁ hπ (l := j) (T := T) fun I f hf g hg x ↦
-    (congrArg j (DFunLike.congr_fun (hT I _ (generator_mem_evenAlgebra c j hf hg)) x)).trans
-      (apply_adjoint_generator (hj.apply_mem_range hc) f g (T x))
-  -- `j (T ξ)` lies in the even and in the odd part
-  refine ContinuousLinearMap.ext fun ξ ↦ j.injective ?_
-  have hξ : j₁ ξ ∈ (LinearMap.range j.toLinearMap)ᗮ := hj₁ ▸ ⟨ξ, rfl⟩
-  have h : inner ℂ (j (T ξ)) (j (T ξ)) = 0 := by
-    conv_lhs => rw [hz ξ, ← hz ξ]
-    exact Submodule.inner_right_of_mem_orthogonal (LinearMap.mem_range_self j.toLinearMap (T ξ))
-      ((hz ξ).symm ▸ Submodule.smul_mem _ z hξ)
-  exact (inner_self_eq_zero.mp h).trans (map_zero j).symm
+      T ∘L π I a = a ∘L T) : T = 0 :=
+  have : Nontrivial (lp (fun _ : ℕ ↦ ℂ) 2) := (ell2Basis ℕ).nontrivial
+  isFermionicLocalisation_majoranaSpace.eq_zero_of_intertwines_odd hc hj hj₁ hπ hT
 
 /-- The two sectors of the net of the even part, from the net itself: the hypothesis `hnet` is the
 conclusion of `module: majorana-completely-rational.net`. -/

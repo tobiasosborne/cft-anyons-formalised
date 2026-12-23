@@ -119,7 +119,10 @@ abbrev LatticeVacuumModel.obs {Y Y' : C} [ExactPairing Y Y'] [IsStandard Y Y'] {
 with `n² ≤ c`, a schedule and a lattice vacuum model that represents the net, whose vacuum scaling
 limit is the net, and whose rotations by whole groups converge to those of the net, on the rings and
 in the representation. In the library the trivial net and the ultralocal net (module
-ultralocal-lattice-realised) are lattice realised. The second is not a conformal field theory.
+ultralocal-lattice-realised) are lattice realised. The second is not a conformal field theory. For
+the even part of n real free fermions (module multiplet-completely-rational) and the tensor product
+of two chiral halves of the real free fermion (module product-cylinder-example) the lattice clauses
+(`HasLatticeClauses`) are proved.
 `db: lattice-realisation` -/
 def IsLatticeRealised (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
     (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=

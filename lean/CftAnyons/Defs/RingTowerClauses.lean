@@ -163,7 +163,8 @@ theorem hasLatticeClauses_iff (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (
 
 /-- The clauses of the common vacuum theorem for one net and one site, with static models in place
 of the clock: `RingTowerClauses` for one static vacuum model and one limit space. In addition the
-Hamiltonians have the supplied spin energies as low bands.
+rings have at least two groups, and the Hamiltonians have the supplied spin energies as low bands,
+with energies at least `(T.n k) ^ 2` off the bands.
 `db: static-clauses` -/
 def HasStaticClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : CircleNet H)
     (Rot : ℝ → unitary (H →L[ℂ] H)) (X : H →L[ℂ] H) : Prop :=
@@ -171,7 +172,7 @@ def HasStaticClauses (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (A : Circl
     (G : Type v) (_ : NormedAddCommGroup G) (_ : InnerProductSpace ℂ G) (_ : CompleteSpace G)
     (j : ∀ k, NeutralRing C Y (W.size k) →ₗᵢ[ℂ] G) (J : H →ₗᵢ[ℂ] G)
     (σ : ∀ k, StageAlgebra C Y (W.size k) →⋆ₐ[ℂ] (G →L[ℂ] G)),
-    𝓛.HasBands ∧
+    2 ≤ T.n 0 ∧ (∀ k, (T.n k : ℝ) ^ 2 ≤ T.c k) ∧ 𝓛.HasBands ∧
       RingTowerClauses Y Y' A Rot X T.n W.m (fun k ↦ W.R k * W.m k) W.logBound 𝓛.loc 𝓛.h j J σ
 
 end CategoryTheory.Center

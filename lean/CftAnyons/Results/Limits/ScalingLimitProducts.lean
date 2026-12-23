@@ -333,4 +333,34 @@ theorem IsVacuumScalingLimit.tendsto_averaged_words {K : ℕ → Type*}
   simpa only [map_star, star_eq_adjoint] using
     tendsto_stage Q _ M (fun k ↦ (norm_star _).trans_le (hM i k)) _ (ha' i ξ)
 
+/-- Limits of represented stage elements with one norm bound, uniform in a parameter `t` with `p t`,
+are also limits for the actual operators of the stages, and the same for the adjoints. So the
+statements of this file on `σ k` hold for `π k` as well. -/
+theorem IsVacuumScalingLimit.eventually_stage_of_represented {K : ℕ → Type*}
+    [∀ k, NormedAddCommGroup (K k)] [∀ k, InnerProductSpace ℂ (K k)]
+    {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [∀ k, FiniteDimensional ℂ (K k)]
+    {S : StageTower K H} {O : S.Observables} {L : O.Local} {h : ∀ k, O.𝔄 k} {A : CircleNet H}
+    {X : H →L[ℂ] H} {j : ∀ k, K k →ₗᵢ[ℂ] G} {J : H →ₗᵢ[ℂ] G}
+    {σ : ∀ k, O.𝔄 k →⋆ₐ[ℂ] (G →L[ℂ] G)} (Q : IsVacuumScalingLimit L h A X j J σ)
+    {Θ : Type*} {p : Θ → Prop} (y : ∀ k, Θ → O.𝔄 k) (b : Θ → H →L[ℂ] H) (M : ℝ)
+    (hy : ∀ k t, ‖y k t‖ ≤ M) (ξ : H)
+    (hr : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ t, p t →
+      ‖σ k (y k t) (J ξ) - J (b t ξ)‖ < ε ∧ ‖σ k (star (y k t)) (J ξ) - J (adjoint (b t) ξ)‖ < ε)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ k in atTop, ∀ t, p t →
+      (‖σ k (y k t) (J ξ) - J (b t ξ)‖ < ε ∧
+        ‖σ k (star (y k t)) (J ξ) - J (adjoint (b t) ξ)‖ < ε) ∧
+      ‖j k (O.π k (y k t) (adjoint (j k).toContinuousLinearMap (J ξ))) - J (b t ξ)‖ < ε ∧
+      ‖j k (O.π k (star (y k t)) (adjoint (j k).toContinuousLinearMap (J ξ))) -
+        J (adjoint (b t) ξ)‖ < ε := by
+  have key {u v w : G} (h1 : ‖u - v‖ < ε / 2) (h2 : ‖u - w‖ < ε / 2) : ‖w - v‖ < ε := by
+    rw [← sub_sub_sub_cancel_left _ _ u]
+    exact (norm_sub_le _ _).trans_lt (by linarith)
+  filter_upwards [hr ε hε, hr (ε / 2) (half_pos hε),
+    Q.eventually_norm_represented_sub_lt M (J ξ) (half_pos hε)] with k h1 h2 h3 t ht
+  exact ⟨h1 t ht, key (h2 t ht).1 (h3 _ (hy k t)),
+    key (h2 t ht).2 (h3 _ ((norm_star _).trans_le (hy k t)))⟩
+
 end CftAnyons
