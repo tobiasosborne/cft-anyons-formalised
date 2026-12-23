@@ -369,7 +369,7 @@ Only `accepted` rows have a reviewed proof. Where the Lamport review is waived, 
 | [localised-even-duality](modules/localised-even-duality/module.toml) | Haag duality, strong additivity and the dual algebra of two arcs for the even algebras of a fermionic standard localisation |  | even-algebra-rules, even-duality, fock-representation-rules | none | open |
 | [mobius-diffeo](modules/mobius-diffeo/module.toml) | Möbius maps are smooth diffeomorphisms of the circle |  | none | none | verified |
 | [localised-even-covariance](modules/localised-even-covariance/module.toml) | Diffeomorphism covariance of the even net of a fermionic standard localisation |  | even-algebra-rules, fixed-arc-implementers, fock-representation-rules, implementer-continuity, localised-even-duality, mobius-diffeo, shale-stinespring | none | open |
-| [localised-even-index](modules/localised-even-index/module.toml) | Split property and finite two-interval index for the even algebras of a fermionic standard localisation |  | even-duality, even-expectations, even-split, localised-even-duality | none | open |
+| [localised-even-index](modules/localised-even-index/module.toml) | Split property and finite two-interval index for the even algebras of a fermionic standard localisation |  | even-expectations, even-split, localised-even-duality | none | open |
 | [localised-even-net](modules/localised-even-net/module.toml) | The even algebras of a fermionic standard localisation with a representation of SL(2,ℝ) are a local Möbius-covariant net |  | even-algebra-rules, fock-representation-rules | none | open |
 | [low-band-heat](modules/low-band-heat/module.toml) | Heat and time evolution of a perturbed gapped system converge to those of the compressed perturbation (L8 (4)) | L8 | effective-heat, low-band-angles, low-band-compression, spectral-gap | none | verified (Lamport review waived) |
 | [majorana-one-particle](modules/majorana-one-particle/module.toml) | The localised one-particle vectors of the real fermion are standard subspaces with duality |  | arc-projection-rules, arc-uniqueness | mathlib-fourier-l2-basis, mathlib-addcircle-haar-volume | verified |
@@ -1796,7 +1796,6 @@ graph BT
   localised-even-duality --> localised-even-covariance
   mobius-diffeo --> localised-even-covariance
   shale-stinespring --> localised-even-covariance
-  even-duality --> localised-even-index
   even-expectations --> localised-even-index
   even-split --> localised-even-index
   localised-even-duality --> localised-even-index
