@@ -1,28 +1,36 @@
 # The free fermion with periodic functions, and real matrices in the coordinate of the disc (G12, briefs/g12-ramond.md).
 
 [[definition]]
-id = "cayley-coefficients"
-term = "Cayley coefficients of a real matrix"
-statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the rows $(a,b)$ and $(c,d)$. Its Cayley coefficients are $\alpha=\frac12\bigl((a+d)+\ii(b-c)\bigr)$ and $\beta=\frac12\bigl((d-a)+\ii(b+c)\bigr)$. They describe $g$ in the complex coordinate $v_1+\ii v_0$ of a vector $v=(v_0,v_1)\in\RR^2$: if $w$ is the coordinate of $v$, that of $gv$ is $\alpha w+\beta\conj{w}$.'''
-notes = '''|α|² − |β|² = 1, so |β| < |α|. The coordinate of (sin πt, cos πt) is exp(πit). For the rotation matrix with the rows (cos πx, sin πx) and (−sin πx, cos πx), α = exp(πix) and β = 0. For −g both coefficients change their sign.
-Used by spinor-mobius (its Lean file) and by the covering group. One definition by order of the advisor, 2026-12-23.'''
-lean = "CftAnyons.cayleyA, CftAnyons.cayleyB"
+id = "cayley-alpha"
+term = "first Cayley coefficient of a real matrix"
+statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the rows $(a,b)$ and $(c,d)$. Its first Cayley coefficient is $\alpha=\frac12\bigl((a+d)+\ii(b-c)\bigr)$.'''
+notes = '''With the second coefficient β (cayley-beta) it describes g in the complex coordinate v₁ + i v₀ of a vector v = (v₀, v₁) of ℝ²: if w is the coordinate of v, that of gv is α w + β w̄. |α|² − |β|² = 1, so |β| < |α|. The coordinate of (sin πt, cos πt) is exp(πit). For the rotation matrix with the rows (cos πx, sin πx) and (−sin πx, cos πx), α = exp(πix) and β = 0. For −g both coefficients change their sign.
+Used by the Lean file of spinor-mobius and with the covering group. One definition by order of the advisor, 2026-12-23.'''
+lean = "CftAnyons.cayleyA"
 lean_status = "project"
 uses = ["imaginary-unit"]
 lean_form = '''noncomputable def cayleyA (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) : ℂ :=
-  ⟨(g 0 0 + g 1 1) / 2, (g 0 1 - g 1 0) / 2⟩
+  ⟨(g 0 0 + g 1 1) / 2, (g 0 1 - g 1 0) / 2⟩'''
 
-noncomputable def cayleyB (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) : ℂ :=
+[[definition]]
+id = "cayley-beta"
+term = "second Cayley coefficient of a real matrix"
+statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the rows $(a,b)$ and $(c,d)$. Its second Cayley coefficient is $\beta=\frac12\bigl((d-a)+\ii(b+c)\bigr)$.'''
+notes = '''See cayley-alpha.'''
+lean = "CftAnyons.cayleyB"
+lean_status = "project"
+uses = ["imaginary-unit"]
+lean_form = '''noncomputable def cayleyB (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) : ℂ :=
   ⟨(g 1 1 - g 0 0) / 2, (g 0 1 + g 1 0) / 2⟩'''
 
 [[definition]]
 id = "disc-action"
 term = "action of a real matrix on the disc"
-statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the Cayley coefficients $\alpha,\beta$ \dref{cayley-coefficients}. For $w\in\CC$ with $\abs{w}\le1$ let $g\cdot w=\dfrac{\alpha w+\beta}{\conj{\beta}w+\conj{\alpha}}$.'''
+statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the Cayley coefficients $\alpha$ \dref{cayley-alpha} and $\beta$ \dref{cayley-beta}. For $w\in\CC$ with $\abs{w}\le1$ let $g\cdot w=\dfrac{\alpha w+\beta}{\conj{\beta}w+\conj{\alpha}}$.'''
 notes = '''The denominator is not zero for |w| ≤ 1. The action keeps the open disc and the circle, and it is a group action. On the circle it is the action of the net: C(g·p) = g·C(p) for the Cayley map C (net-cayley) and the Möbius action (net-mobius-action). g·0 = β/ᾱ. In Lean the formula is a total function, with the value 0 where the denominator vanishes.'''
 lean = "CftAnyons.discAct"
 lean_status = "project"
-uses = ["cayley-coefficients"]
+uses = ["cayley-alpha", "cayley-beta"]
 lean_form = '''noncomputable def discAct (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (w : ℂ) : ℂ :=
   (cayleyA g * w + cayleyB g) / (starRingEnd ℂ (cayleyB g) * w + starRingEnd ℂ (cayleyA g))'''
 

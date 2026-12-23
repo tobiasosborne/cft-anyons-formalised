@@ -29,14 +29,14 @@ local notation "PSL" => Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ
 /-! ### The coefficients -/
 
 /-- The coefficient of `w` in the action of `g` in the complex coordinate `w = v 1 + i v 0`.
-`db: cayley-coefficients` -/
+`db: cayley-alpha` -/
 noncomputable def cayleyA (g : SL) : ℂ := ⟨(g 0 0 + g 1 1) / 2, (g 0 1 - g 1 0) / 2⟩
 
 /-- The coefficient of `conj w` in the action of `g` in the complex coordinate `w = v 1 + i v 0`.
-`db: cayley-coefficients` -/
+`db: cayley-beta` -/
 noncomputable def cayleyB (g : SL) : ℂ := ⟨(g 1 1 - g 0 0) / 2, (g 0 1 + g 1 0) / 2⟩
 
-/-- The determinant in the complex coordinate. `db: cayley-coefficients` -/
+/-- The determinant in the complex coordinate. `db: cayley-alpha` -/
 theorem norm_sq_cayleyA_sub (g : SL) : ‖cayleyA g‖ ^ 2 - ‖cayleyB g‖ ^ 2 = 1 := by
   have h := g.det_coe
   rw [det_fin_two] at h
@@ -44,18 +44,18 @@ theorem norm_sq_cayleyA_sub (g : SL) : ‖cayleyA g‖ ^ 2 - ‖cayleyB g‖ ^ 2
   simp only [cayleyA, cayleyB]
   linarith
 
-/-- The second coefficient is smaller than the first. `db: cayley-coefficients` -/
+/-- The second coefficient is smaller than the first. `db: cayley-alpha` -/
 theorem norm_cayleyB_lt (g : SL) : ‖cayleyB g‖ < ‖cayleyA g‖ := by
   refine lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) ?_
   linarith [norm_sq_cayleyA_sub g]
 
-/-- The first coefficient of a product. `db: cayley-coefficients` -/
+/-- The first coefficient of a product. `db: cayley-alpha` -/
 theorem cayleyA_mul (g h : SL) :
     cayleyA (g * h) = cayleyA g * cayleyA h + cayleyB g * conj (cayleyB h) := by
   apply Complex.ext <;>
     simp [cayleyA, cayleyB, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- The second coefficient of a product. `db: cayley-coefficients` -/
+/-- The second coefficient of a product. `db: cayley-beta` -/
 theorem cayleyB_mul (g h : SL) :
     cayleyB (g * h) = cayleyA g * cayleyB h + cayleyB g * conj (cayleyA h) := by
   apply Complex.ext <;>
@@ -64,19 +64,19 @@ theorem cayleyB_mul (g h : SL) :
 private theorem continuous_entry (i j : Fin 2) : Continuous fun g : SL ↦ g i j :=
   (continuous_apply j).comp (SpecialLinearGroup.continuous_apply _ continuous_id i)
 
-/-- The first coefficient is continuous. `db: cayley-coefficients` -/
+/-- The first coefficient is continuous. `db: cayley-alpha` -/
 theorem continuous_cayleyA : Continuous cayleyA :=
   Complex.equivRealProdCLM.symm.continuous.comp
     ((((continuous_entry 0 0).add (continuous_entry 1 1)).div_const 2).prodMk
       (((continuous_entry 0 1).sub (continuous_entry 1 0)).div_const 2))
 
-/-- The second coefficient is continuous. `db: cayley-coefficients` -/
+/-- The second coefficient is continuous. `db: cayley-beta` -/
 theorem continuous_cayleyB : Continuous cayleyB :=
   Complex.equivRealProdCLM.symm.continuous.comp
     ((((continuous_entry 1 1).sub (continuous_entry 0 0)).div_const 2).prodMk
       (((continuous_entry 0 1).add (continuous_entry 1 0)).div_const 2))
 
-/-- The Möbius action in the Cayley coordinate. `db: cayley-coefficients` -/
+/-- The Möbius action in the Cayley coordinate. `db: cayley-alpha` -/
 theorem netCayley_smul_mul (g : SL) (p : OnePoint ℝ) :
     (netCayley ((g : PSL) • p) : ℂ) * (conj (cayleyA g) + conj (cayleyB g) * netCayley p) =
       cayleyA g * netCayley p + cayleyB g := by
