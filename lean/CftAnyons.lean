@@ -411,6 +411,7 @@ import CftAnyons.ForMathlib.SelfAdjointParts
 import CftAnyons.ForMathlib.SequenceFromIndex
 import CftAnyons.ForMathlib.ShiftedHeatConvergence
 import CftAnyons.ForMathlib.SincBounds
+import CftAnyons.ForMathlib.SmoothJoining
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
 import CftAnyons.ForMathlib.StandardSubspaceNonzero
@@ -496,6 +497,17 @@ import CftAnyons.Results.Carrier.RingClockLocal
 import CftAnyons.Results.Carrier.RingClockLocal.Matrices
 import CftAnyons.Results.Carrier.RingClockTransport
 import CftAnyons.Results.Carrier.RingDimensionBound
+import CftAnyons.Results.Carrier.SectorClockChart
+import CftAnyons.Results.Carrier.SectorClockChart.Arcs
+import CftAnyons.Results.Carrier.SectorClockChart.BranchWords
+import CftAnyons.Results.Carrier.SectorClockChart.Coordinates
+import CftAnyons.Results.Carrier.SectorClockChart.IdleWords
+import CftAnyons.Results.Carrier.SectorClockChart.Pieces
+import CftAnyons.Results.Carrier.SectorClockChart.ProbeMoves
+import CftAnyons.Results.Carrier.SectorClockChart.Program
+import CftAnyons.Results.Carrier.SectorClockChart.ProgramEdges
+import CftAnyons.Results.Carrier.SectorClockChart.Rows
+import CftAnyons.Results.Carrier.SectorClockChart.States
 import CftAnyons.Results.Carrier.SectorClockForm
 import CftAnyons.Results.Carrier.SectorClockForm.Arc
 import CftAnyons.Results.Carrier.SectorClockForm.Hop
@@ -903,6 +915,7 @@ import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
 import CftAnyons.Results.Nets.SectorTowerExists
 import CftAnyons.Results.Nets.SectorTowerVacuum
+import CftAnyons.Results.Nets.SmoothProjectiveContinuity
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity

@@ -1,0 +1,128 @@
+id = "intertwiner-slices"
+title = "Intertwiners of disjoint endomorphisms in the algebra of two arcs vanish"
+kind = "lemma"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IntertwinerSlices"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The middle step of Kawahigashi, Longo and Müger, arXiv:math/9903104v2, Lemma 13, pp. 13–14: there the conditional expectations E_φ of A(I₁) ⊗ A(I₂) onto A(I₁) and the inequivalence of the restrictions to A(I₁); here the slices T_(η,ζ) = (1 ⊗ ⟨η|) W T W* (1 ⊗ |ζ⟩) for the spatial split W. A slice commutes with A(K) for K disjoint from I₁, where ρ and σ are the identity, and it intertwines ρ and σ on A(I₁). So it intertwines them on every bounded arc that misses the two end points of I₁, and by extend on every bounded arc. Then disjointness gives zero for all slices. extend is general: T need not be an isometry, the spaces may differ, and G may be the arcs off finitely many points (arc-generation.generated) or the arcs compactly inside J.'''
+
+[[input]]
+kind = "module"
+name = "generated"
+ref = "arc-generation.generated"
+type = '''(hA : A.IsStronglyAdditive) (K' : ProperArc)
+    {F : Set (OnePoint ℝ)} (hF : F.Finite) :
+    (A.algebras K' : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (⋃ I : {I : ProperArc // I ≤ K' ∧ Disjoint (I : Set (OnePoint ℝ)) F},
+        (A.algebras I.1 : Set (H →L[ℂ] H))))'''
+
+[[input]]
+kind = "module"
+name = "selfadjoint"
+ref = "kaplansky-density.selfadjoint"
+type = '''(A : StarSubalgebra ℂ (H →L[ℂ] H)) (hA : IsClosed (A : Set (H →L[ℂ] H))) (T : H →L[ℂ] H) (hT : T ∈ Set.centralizer (Set.centralizer (A : Set _))) (hsa : IsSelfAdjoint T) (h1 : ‖T‖ ≤ 1)
+  {n : ℕ} (ξ : Fin n → H) {ε : ℝ} (hε : 0 < ε) : ∃ a ∈ A, IsSelfAdjoint a ∧ ‖a‖ ≤ 1 ∧ ∀ i, ‖T (ξ i) - a (ξ i)‖ < ε'''
+
+[[input]]
+kind = "module"
+name = "agree"
+ref = "normal-extension.agree"
+type = '''(M : VonNeumannAlgebra H) (π₁ π₂ : (H →L[ℂ] H) → (K →L[ℂ] K))
+    (hπ₁ : IsNormalOn (M : Set (H →L[ℂ] H)) π₁) (hπ₂ : IsNormalOn (M : Set (H →L[ℂ] H)) π₂)
+    (hadd₁ : ∀ a ∈ M, ∀ b ∈ M, π₁ (a + b) = π₁ a + π₁ b)
+    (hadd₂ : ∀ a ∈ M, ∀ b ∈ M, π₂ (a + b) = π₂ a + π₂ b)
+    (hsmul₁ : ∀ (z : ℂ), ∀ a ∈ M, π₁ (z • a) = z • π₁ a)
+    (hsmul₂ : ∀ (z : ℂ), ∀ a ∈ M, π₂ (z • a) = z • π₂ a)
+    (hmul₁ : ∀ a ∈ M, ∀ b ∈ M, π₁ (a * b) = π₁ a * π₁ b)
+    (hmul₂ : ∀ a ∈ M, ∀ b ∈ M, π₂ (a * b) = π₂ a * π₂ b)
+    (hstar₁ : ∀ a ∈ M, π₁ (star a) = star (π₁ a))
+    (hstar₂ : ∀ a ∈ M, π₂ (star a) = star (π₂ a))
+    (hone : π₁ 1 = π₂ 1)
+    (S : Set (H →L[ℂ] H)) (hSM : S ⊆ M)
+    (hgen : Set.centralizer (Set.centralizer S) = (M : Set (H →L[ℂ] H)))
+    (heq : EqOn π₁ π₂ S) :
+    EqOn π₁ π₂ (M : Set (H →L[ℂ] H))'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-spatial-split"
+
+[[input]]
+kind = "definition"
+ref = "two-arc-algebra"
+
+[[input]]
+kind = "definition"
+ref = "locally-normal-representation"
+
+[[input]]
+kind = "definition"
+ref = "localised-endomorphism"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "disjoint-representations"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[output]]
+name = "extend"
+type = '''{H K₁ K₂ : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K₁] [InnerProductSpace ℂ K₁]
+    [CompleteSpace K₁] [NormedAddCommGroup K₂] [InnerProductSpace ℂ K₂] [CompleteSpace K₂]
+    {A : CircleNet H} {J : ProperArc} {π₁ : (H →L[ℂ] H) → (K₁ →L[ℂ] K₁)}
+    {π₂ : (H →L[ℂ] H) → (K₂ →L[ℂ] K₂)} (h₁ : A.IsLocallyNormalRep {J} π₁)
+    (h₂ : A.IsLocallyNormalRep {J} π₂) {G : Set ProperArc} (hG : ∀ K ∈ G, K ≤ J)
+    (hgen : (A.algebras J : Set (H →L[ℂ] H)) =
+      centralizer (centralizer (⋃ K ∈ G, (A.algebras K : Set (H →L[ℂ] H)))))
+    {T : K₁ →L[ℂ] K₂} (hT : ∀ K ∈ G, ∀ a ∈ A.algebras K, T ∘L π₁ a = π₂ a ∘L T) :
+    ∀ a ∈ A.algebras J, T ∘L π₁ a = π₂ a ∘L T'''
+statement = '''Let $A$ be a net on the circle \dref{circle-net}, $J$ a proper arc \dref{proper-circle-arc} and $\pi_1,\pi_2$ locally normal representations of $A$ on $\{J\}$, on Hilbert spaces $K_1,K_2$ \dref{locally-normal-representation}. Let $G$ be a set of proper arcs $K\subseteq J$ such that $A(J)$ is the bicommutant of $\bigcup_{K\in G}A(K)$ \dref{commutant}. Let $T\colon K_1\to K_2$ be bounded and linear with $T\pi_1(a)=\pi_2(a)T$ for $a\in A(K)$, $K\in G$. Then $T\pi_1(a)=\pi_2(a)T$ for all $a\in A(J)$.'''
+lean = "CftAnyons.CircleNet.IsLocallyNormalRep.intertwines_of_generating"
+
+[[output]]
+name = "vanish"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] {A : CircleNet H} (hadd : A.IsStronglyAdditive)
+    (hs : A.HasSpatialSplit) {I₁ I₂ : ProperArc}
+    (h₁₂ : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    {ρ σ : (H →L[ℂ] H) → (H →L[ℂ] H)} (hρ : A.IsLocalisedIn ρ I₁) (hσ : A.IsLocalisedIn σ I₁)
+    (hd : A.AreDisjoint ρ σ) {T : H →L[ℂ] H} (hT : T ∈ A.twoArcAlgebra I₁ I₂)
+    (hTi : ∀ a ∈ A.algebras I₁, T * ρ a = σ a * T) : T = 0'''
+statement = '''Let $A$ be a strongly additive \dref{circle-net-strongly-additive} net on the circle with spatial split \dref{circle-net-spatial-split}, and $I_1,I_2$ proper arcs with disjoint closures. Let $\rho,\sigma$ be endomorphisms of the line restriction localised in $I_1$ \dref{localised-endomorphism} that are disjoint \dref{disjoint-representations}. Let $T\in\TwoArcAlg{A}{I_1}{I_2}$ \dref{two-arc-algebra} with $T\rho(a)=\sigma(a)T$ for all $a\in A(I_1)$. Then $T=0$.'''
+lean = "CftAnyons.CircleNet.AreDisjoint.eq_zero_of_mem_twoArcAlgebra"

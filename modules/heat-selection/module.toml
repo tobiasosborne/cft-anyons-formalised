@@ -1,0 +1,44 @@
+id = "heat-selection"
+title = "One bounded heat trace gives a convergent subsequence of heats"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["L83"]
+source_files = ["research/local-time-limit.md", "research/reviews/local-time-limit.md"]
+source_commit = "472349c"
+lean_module = "CftAnyons.Results.Limits.HeatSelection"
+prover = ""
+reviewer = ""
+notes = '''L83.3 ⟨1⟩1. The limit space is the space of square-summable functions on the set S of indices of finite limiting energy, the common space is that on ℕ, as in the source. The Hamiltonians have lowest energy zero; the shift is made in the application.
+The energies are listed with multiplicity in increasing order and padded with infinity, so that a subsequence converges in [0,∞] at every index. S is then an initial segment of ℕ, which the statement does not claim.'''
+
+[[input]]
+kind = "definition"
+ref = "heat-limit"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "truth"
+name = "eigenbasis"
+ref = "mathlib-selfadjoint-eigenbasis"
+
+[[output]]
+name = "subsequence"
+type = '''{K : ℕ → Type*} [∀ n, NormedAddCommGroup (K n)] [∀ n, InnerProductSpace ℂ (K n)] [∀ n, FiniteDimensional ℂ (K n)] (H : ∀ n, K n →L[ℂ] K n) (hH : ∀ n, 0 ≤ H n) (hground : ∀ n, ∃ ξ, ξ ≠ 0 ∧ H n ξ = 0) {β Z : ℝ} (hβ : 0 < β) (hZ : ∀ n, (LinearMap.trace ℂ (K n) (NormedSpace.exp (-β • H n) : K n →L[ℂ] K n)).re ≤ Z) : ∃ (φ : ℕ → ℕ) (S : Set ℕ) (E : S → ℝ) (j : ∀ n, K (φ n) →ₗᵢ[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (J : lp (fun _ : S ↦ ℂ) 2 →ₗᵢ[ℂ] lp (fun _ : ℕ ↦ ℂ) 2), StrictMono φ ∧ (∀ k, 0 ≤ E k) ∧ (∃ k, E k = 0) ∧ (∀ k, J (ell2Basis S k) = ell2Basis ℕ k) ∧ ∀ t : ℝ, β < t → ∃ P : HeatLimit atTop (fun n ↦ K (φ n)) (lp (fun _ : ℕ ↦ ℂ) 2) (lp (fun _ : S ↦ ℂ) 2), (∀ n, P.heat n = NormedSpace.exp (-t • H (φ n))) ∧ (∀ k, P.limitHeat (ell2Basis S k) = (Real.exp (-t * E k) : ℂ) • ell2Basis S k) ∧ P.emb = j ∧ P.limitEmb = J'''
+statement = '''Let $K_n$, $n\in\NN$, be finite-dimensional complex inner product spaces and $H_n\in\BH{K_n}$ with $H_n\ge0$ and $H_n\xi=0$ for some $\xi\ne0$. Let $\beta>0$ and $\Tr\ee^{-\beta H_n}\le Z$ for all $n$. Then there are a strictly increasing $\varphi\colon\NN\to\NN$, a set $S\subseteq\NN$, energies $E_k\ge0$ for $k\in S$, one of them zero, and isometries $j_n\colon K_{\varphi(n)}\to\ell^2(\NN)$, while $J\colon\ell^2(S)\to\ell^2(\NN)$ is the inclusion $\delta_k\mapsto\delta_k$, such that for every $t>\beta$ the heats $\ee^{-tH_{\varphi(n)}}$ form a heat limit (\dref{heat-limit}) with these isometries, whose limit heat is $\delta_k\mapsto\ee^{-tE_k}\delta_k$ on $\ell^2(S)$.'''
+lean = "CftAnyons.exists_subseq_heatLimit"
