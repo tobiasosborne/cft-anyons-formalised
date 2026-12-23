@@ -901,10 +901,12 @@ import CftAnyons.Results.Nets.FiniteCircuitApproximation
 import CftAnyons.Results.Nets.FixedArcImplementers
 import CftAnyons.Results.Nets.GridCutLaw
 import CftAnyons.Results.Nets.CommonCodeLifts
+import CftAnyons.Results.Nets.LocalisedEvenDuality
+import CftAnyons.Results.Nets.LocalisedEvenDuality.Contraction
+import CftAnyons.Results.Nets.LocalisedEvenDuality.WeakLimit
+import CftAnyons.Results.Nets.LocalisedEvenIndex
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDuality
-import CftAnyons.Results.Nets.MajoranaDuality.Contraction
-import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
 import CftAnyons.Results.Nets.SectorMoveDefect

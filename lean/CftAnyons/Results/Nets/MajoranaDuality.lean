@@ -13,8 +13,8 @@ public import CftAnyons.Defs.TwoIntervalIndex
 import CftAnyons.ForMathlib.ClosedRealSubspace
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.EvenDuality
-import CftAnyons.Results.Nets.MajoranaDuality.Contraction
-import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
+import CftAnyons.Results.Nets.LocalisedEvenDuality.Contraction
+import CftAnyons.Results.Nets.LocalisedEvenDuality.WeakLimit
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.SpinorMobius
 
