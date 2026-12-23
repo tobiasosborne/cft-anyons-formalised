@@ -173,6 +173,7 @@ import CftAnyons.Defs.SectorLetter
 import CftAnyons.Defs.SectorModel
 import CftAnyons.Defs.SectorScalingLimit
 import CftAnyons.Defs.SectorSpins
+import CftAnyons.Defs.SectorsRealised
 import CftAnyons.Defs.SectorVectorCode
 import CftAnyons.Defs.SectorWord
 import CftAnyons.Defs.SemisimpleCategory
@@ -883,6 +884,7 @@ import CftAnyons.Results.Nets.SectorExteriorComparison.Readable
 import CftAnyons.Results.Nets.SectorExteriorComparison.Transfer
 import CftAnyons.Results.Nets.SectorSpinsExist
 import CftAnyons.Results.Nets.SectorTowerExists
+import CftAnyons.Results.Nets.SectorTowerVacuum
 import CftAnyons.Results.Nets.SpatialSplit
 import CftAnyons.Results.Nets.SpinorDiffeos
 import CftAnyons.Results.Nets.SpinorDiffeos.HalfDensity
