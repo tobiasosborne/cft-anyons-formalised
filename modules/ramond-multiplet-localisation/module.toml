@@ -114,6 +114,35 @@ type = '''(ι : Type*) [Fintype ι] [DecidableEq ι] :
     ∃ e : HilbertBasis (ℕ × ι) ℂ (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2),
       ∀ n i, e (n, i) = PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)'''
 
+[[input]]
+kind = "module"
+name = "ramond_frame_rules_parity"
+ref = "ramond-frame-rules.parity"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) :
+    Even (Fintype.card ι) ↔ ∀ v, ∃ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) ∧ B y = v'''
+
+[[input]]
+kind = "module"
+name = "arc_lifts_exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_mono"
+ref = "majorana-one-particle.mono"
+type = '''{S T : Set (OnePoint ℝ)} (h : (S \ T).Finite) : majoranaSpace S ≤ majoranaSpace T'''
+
+[[input]]
+kind = "module"
+name = "majorana_one_particle_arc_compl"
+ref = "majorana-one-particle.arc_compl"
+type = '''(I : ProperArc) :
+    (majoranaSpace (I : Set (OnePoint ℝ)))ᗮ = majoranaSpace (I.compl : Set (OnePoint ℝ))'''
+
 [[output]]
 name = "one_particle"
 lean = "CftAnyons.IsRamondFrame.exists_extension"
