@@ -1050,6 +1050,10 @@ import CftAnyons.Results.Nets.PositiveTranslations
 import CftAnyons.Results.Nets.ProductCorrelations
 import CftAnyons.Results.Nets.RamondIrreducible
 import CftAnyons.Results.Nets.RamondOneParticle
+import CftAnyons.Results.Nets.RamondSector
+import CftAnyons.Results.Nets.RamondSector.Covariance
+import CftAnyons.Results.Nets.RamondSector.Family
+import CftAnyons.Results.Nets.RamondSector.Weights
 import CftAnyons.Results.Nets.ReehSchlieder
 import CftAnyons.Results.Nets.RigidityFromChargeCancellation
 import CftAnyons.Results.Nets.RigidityFromFiniteIndex
