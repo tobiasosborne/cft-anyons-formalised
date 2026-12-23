@@ -145,7 +145,9 @@ structure SectorModel (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {ζ : ι 
   /-- One rule for the stage isometries at all listed punctures: the same morphism of the sites,
   then the same unitary of the stage algebra. That `D` is the insertion of the vacancy, that `G`
   is a product of local gates and that `α` is conjugation by `G` after the bank embedding is how
-  the model is built, and not part of this statement. -/
+  the model is built, and not part of this statement. For simple punctures without morphisms between
+  them this is no tie between the sectors: the blocks of the stage algebra at such punctures are
+  independent, so on paper such a `D` and `G` always exist. -/
   V_eq : ∀ k, ∃ (D : tensorPow Y (W.size k) ⟶ tensorPow Y (W.size (k + 1)))
     (G : unitary (StageAlgebra C Y (W.size (k + 1)))), ∀ s,
       ((tower s).V k).toContinuousLinearMap =
