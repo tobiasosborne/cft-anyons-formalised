@@ -1239,11 +1239,6 @@ import CftAnyons.ForMathlib.LpContinuousMul
 import CftAnyons.Results.Nets.FixedPointCommutant
 import CftAnyons.Results.Nets.FixedPointNetExists
 import CftAnyons.Results.Nets.FixedPointDiffeos
-import CftAnyons.ForMathlib.TensorSlices
-import CftAnyons.Results.Nets.PointChargeTrivial
-import CftAnyons.Results.Nets.PointDilation
-import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
-import CftAnyons.Results.Nets.TwoArcGapIndex
 import CftAnyons.Results.Nets.OrthogonalTranslates
 import CftAnyons.Results.Nets.ChargedIsometries
 import CftAnyons.Results.Nets.MultipletProductCylinder
@@ -1264,3 +1259,8 @@ import CftAnyons.ForMathlib.UnitaryConjConvergence
 import CftAnyons.Results.Nets.PointDilation.Dilation
 import CftAnyons.Results.Nets.PointDilation.Scaling
 import CftAnyons.Results.Nets.PointDilation.Translations
+import CftAnyons.Results.Nets.PointDilation
+import CftAnyons.ForMathlib.TensorSlices
+import CftAnyons.Results.Nets.PointChargeTrivial
+import CftAnyons.Results.Nets.StrongAdditivityFromFiniteIndex
+import CftAnyons.Results.Nets.TwoArcGapIndex

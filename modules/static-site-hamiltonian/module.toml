@@ -1,0 +1,421 @@
+id = "static-site-hamiltonian"
+title = "The static Hamiltonian on the neutral rings"
+kind = "theorem"
+strand = "fusion"
+status = "open"
+rows = ["A21"]
+source_files = ["research/static-tower.md", "research/reviews/static-tower.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Fusion.StaticSiteHamiltonian"
+prover = "Claude Opus 5.6"
+reviewer = ""
+notes = '''A21 §1 with the ring of A20 §2: one ring at one stage, with everything that static-vacuum-model asks of its Hamiltonian. Last of the four modules (2026-12-23); a short assembly of static-spin-band, static-ring-code and static-ring-local. The type is the approved statement of lean/CftAnyons/Results/Fusion/StaticDraft.lean on the branch t3/static-ring, for a more general object (see below).
+The source has R ≥ n and m = O(log R). Here m ≤ a(1 + log(nR)) with a fixed before R₀, so M ≤ max(a,0)n²R², and the dimension of the ring is beaten by exp(-3R³⁰/(4T)).
+The constant per site is c = e/(nR), |c| ≤ 2κR³² (step 5), and 4κ ≤ R⁴ gives the norm 2R³⁶ of the terms (step 6). Step 4 records the order of the choices.
+The approved statement had an object of the centre with a central solution. The proof uses only a standard solution of its underlying object, so the statement is for any object Y with a standard solution (orchestrator, 2026-12-23).'''
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-space"
+
+[[input]]
+kind = "definition"
+ref = "bin-shift"
+
+[[input]]
+kind = "definition"
+ref = "unit-copies"
+
+[[input]]
+kind = "definition"
+ref = "chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "link-letter"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra"
+
+[[input]]
+kind = "definition"
+ref = "static-stage-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "puncture-sum"
+
+[[input]]
+kind = "definition"
+ref = "neutral-ring"
+
+[[input]]
+kind = "definition"
+ref = "stage-projection"
+
+[[input]]
+kind = "definition"
+ref = "stage-arc-subalgebra"
+
+[[input]]
+kind = "definition"
+ref = "standard-puncture"
+
+[[input]]
+kind = "definition"
+ref = "puncture-block"
+
+[[input]]
+kind = "definition"
+ref = "ring-rotation"
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "static-code"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "chain-site-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-bond-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-pair-energy"
+
+[[input]]
+kind = "definition"
+ref = "link-ring"
+
+[[input]]
+kind = "definition"
+ref = "tensor-power-pairing"
+
+[[input]]
+kind = "definition"
+ref = "static-ring-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "site-regrouping"
+
+[[input]]
+kind = "definition"
+ref = "unit-puncture"
+
+[[input]]
+kind = "definition"
+ref = "chain-word-space"
+
+[[input]]
+kind = "definition"
+ref = "link-ring-insertion"
+
+[[input]]
+kind = "definition"
+ref = "chain-insertion"
+
+[[input]]
+kind = "definition"
+ref = "neutral-projection"
+
+[[input]]
+kind = "definition"
+ref = "unitary-centre"
+
+[[input]]
+kind = "definition"
+ref = "spin-word-basis"
+
+[[input]]
+kind = "definition"
+ref = "ring-operator"
+
+[[input]]
+kind = "definition"
+ref = "stage-algebra-equivalence"
+
+[[input]]
+kind = "definition"
+ref = "operator-exponential"
+
+[[input]]
+kind = "definition"
+ref = "natural-family-algebra"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "module"
+name = "matrices"
+ref = "static-spin-band.matrices"
+type = '''{X S : Type*} [Fintype X] [DecidableEq X] [Fintype S]
+    [DecidableEq S] (P Q : S → Matrix X X ℂ) :
+    ∃ κ : ℝ, 0 ≤ κ ∧ ∀ R i : ℕ, 1 ≤ R →
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ'''
+
+[[input]]
+kind = "module"
+name = "ground"
+ref = "static-spin-band.ground"
+type = '''{n R : ℕ} [NeZero n] [NeZero (n * R)] (hR : 2 ≤ R)
+    {X S : Type*} [Fintype X] [DecidableEq X] [Nonempty X] [Fintype S] [DecidableEq S]
+    (P Q : S → Matrix X X ℂ) {κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) {e : ℝ}
+    (he : 0 ≤ chainHamiltonian n R P Q - (e : ℂ) • 1)
+    (he0 : ∃ φ, φ ≠ 0 ∧ (chainHamiltonian n R P Q - (e : ℂ) • 1) φ = 0) :
+    |e| ≤ (n * R : ℕ) * (2 * κ * (R : ℝ) ^ 32)'''
+
+[[input]]
+kind = "module"
+name = "main"
+ref = "static-spin-band.main"
+type = '''{n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n)
+    (K : SpinWords n d →L[ℂ] SpinWords n d) (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0)
+    {sh : SpinWords n d →L[ℂ] SpinWords n d} (hsh : IsBinShift (spinWordBasis n d) sh)
+    (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε) (G T : ℝ) (hT : 1 ≤ T) :
+    ∃ (τ : ℝ) (P Q : LinkLetter n d × LinkLetter n d →
+        Matrix (LinkLetter n d) (LinkLetter n d) ℂ) (R₀ : ℕ), 0 < τ ∧
+      (∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) ∧ pairEnergy n P Q = linkRing K τ ∧
+      ∀ R, R₀ ≤ R → ∀ _ : NeZero (n * R), ∃ e : ℝ,
+        let L := chainHamiltonian n R P Q - (e : ℂ) • 1
+        0 ≤ L ∧ (∃ φ, φ ≠ 0 ∧ L φ = 0) ∧
+        ∀ {F : Type w} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
+          [CompleteSpace F] (H : F →L[ℂ] F)
+          (W : ChainWords (n * R) (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →ₗᵢ[ℂ] F),
+          0 ≤ H → H ∘L W.toContinuousLinearMap = W.toContinuousLinearMap ∘L L →
+          (∀ y ∈ (LinearMap.range W.toLinearMap)ᗮ,
+            3 / 4 * (R : ℝ) ^ 30 * ‖y‖ ^ 2 ≤ (⟪y, H y⟫_ℂ).re) →
+          let J := W.toContinuousLinearMap ∘L chainInsert n R _ _ ∘L linkRingInsert n d
+          IsBandApproximation H K J ε ε G ∧
+          ∀ t : ℝ, T⁻¹ ≤ t → t ≤ T →
+            extendedTraceNorm (exp ((-t : ℂ) • H) - J ∘L exp ((-t : ℂ) • K) ∘L adjoint J) ≤
+              ENNReal.ofReal (ε / 2 +
+                Module.finrank ℂ F * Real.exp (-(t * (3 / 4 * (R : ℝ) ^ 30))))'''
+
+[[input]]
+kind = "module"
+name = "static_ring_code_bound"
+ref = "static-ring-code.bound"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
+    {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+    (P Q : S → Matrix X X ℂ) (c : ℝ) {κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ)
+    (hc : (n * R : ℕ) * (2 * κ * (R : ℝ) ^ 32 + |c|) ≤ (R : ℝ) ^ 36 / 2)
+    (x : RingSpace z a' B (n * R))
+    (hx : ∀ (f : z.1 ⟶ 𝟙_ C) (w : Fin (n * R) → ChainLetter X S),
+      inner ℂ (E := RingSpace z a' B (n * R)) (f ≫ unitWord b (n * R) w) x = 0) :
+    (R : ℝ) ^ 36 / 2 * ‖x‖ ^ 2 ≤ (⟪x, staticHamiltonian z a' B B' h b P Q c x⟫_ℂ).re'''
+
+[[input]]
+kind = "module"
+name = "static_ring_code_nonneg"
+ref = "static-ring-code.nonneg"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (hz : z.2.IsUnitary) (a' B B' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing B B'] [IsStandard B B'] {n R : ℕ}
+    [NeZero (n * R)] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) {c κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ)
+    (hc : (n * R : ℕ) * (2 * κ * (R : ℝ) ^ 32 + |c|) ≤ (R : ℝ) ^ 36 / 2)
+    (hL : 0 ≤ chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1) :
+    0 ≤ staticHamiltonian z a' B B' h b P Q c'''
+
+[[input]]
+kind = "module"
+name = "words"
+ref = "static-ring-code.words"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (B B' : C) [ExactPairing B B'] [IsStandard B B']
+    [ExactPairing (𝟙_ (Center C)).1 (𝟙_ C)] [IsStandard (𝟙_ (Center C)).1 (𝟙_ C)] {n R : ℕ}
+    [NeZero (n * R)] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ B)} (hb : IsUnitCopies b) (h : 2 ≤ n * R) :
+    ∃ W : ChainWords (n * R) X S →ₗᵢ[ℂ] RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R),
+      (∀ w, W (EuclideanSpace.single w 1) = unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R))) ∧
+      (∀ (P Q : S → Matrix X X ℂ) (c : ℝ),
+        staticHamiltonian (𝟙_ (Center C)) (𝟙_ C) B B' h b P Q c ∘L W.toContinuousLinearMap =
+          W.toContinuousLinearMap ∘L
+            (chainHamiltonian n R P Q - (((n * R : ℕ) * c : ℝ) : ℂ) • 1)) ∧
+      ∀ x ∈ (LinearMap.range W.toLinearMap)ᗮ, ∀ (f : 𝟙_ C ⟶ 𝟙_ C)
+        (w : Fin (n * R) → ChainLetter X S),
+        inner ℂ (E := RingSpace (𝟙_ (Center C)) (𝟙_ C) B (n * R))
+          (f ≫ unitWord b (n * R) w) x = 0'''
+
+[[input]]
+kind = "module"
+name = "terms"
+ref = "static-ring-local.terms"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {n R m M l : ℕ}
+    [NeZero M] (h : 2 ≤ n * R) (h3 : 3 ≤ n * R) (hm : 0 < m) (e : n * R * m = M)
+    (h2 : 2 * m + l = M) {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
+    {b : ChainLetter X S → (𝟙_ C ⟶ tensorPow Y m)} (hb : IsUnitCopies b)
+    {P Q : S → Matrix X X ℂ} (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) (c : ℝ) {κ : ℝ}
+    (hκ : ∀ i, ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainSite R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ ∧
+      ‖Matrix.toEuclideanCLM (𝕜 := ℂ) (chainBond R P Q ((R : ℝ) ^ 16)⁻¹ i)‖ ≤ κ) :
+    letI := tensorPowExactPairing Y Y' m
+    ∃ x : Fin (n * R) → StageAlgebra C Y M,
+      (∀ i, IsSelfAdjoint (x i) ∧ ‖x i‖ ≤ (R : ℝ) ^ 36 + 2 * κ * (R : ℝ) ^ 32 + |c| ∧
+        x i ∈ stageArc Y Y' h2 ((i.val * m : ℕ) : ZMod M)) ∧
+      ∀ p : Puncture C,
+        block ((stageEquiv Y M (∑ i, x i) : naturalFamilyAlgebra C Y M) :
+            PunctureSum C Y M →L[ℂ] _) p p ∘L siteRegroup p.obj.obj p.dual Y m (n * R) e =
+          siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
+            staticHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) h b P Q c'''
+
+[[input]]
+kind = "module"
+name = "period"
+ref = "static-ring-local.period"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {n R m M : ℕ} (h : 2 ≤ n * R) (e : n * R * m = M) {X S : Type*} [Fintype X]
+    [Fintype S] [DecidableEq S] {b : ChainLetter X S → (𝟙_ C ⟶ tensorPow Y m)}
+    {P Q : S → Matrix X X ℂ} {c : ℝ} (p : Puncture C)
+    {A : RingSpace p.obj.obj p.dual Y M →L[ℂ] RingSpace p.obj.obj p.dual Y M}
+    (hA : letI := tensorPowExactPairing Y Y' m
+      A ∘L siteRegroup p.obj.obj p.dual Y m (n * R) e =
+        siteRegroup p.obj.obj p.dual Y m (n * R) e ∘L
+          staticHamiltonian p.obj.obj p.dual (tensorPow Y m) (dualPow Y' m) h b P Q c) :
+    Commute (ringOp p.dual (ringRotation p.obj.obj Y Y' M).toLinearMap ^ (R * m)) A'''
+
+[[input]]
+kind = "module"
+name = "static_ring_local_nonneg"
+ref = "static-ring-local.nonneg"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {M : ℕ} (x : StageAlgebra C Y M)
+    (hx : ∀ p : Puncture C, 0 ≤ block ((stageEquiv Y M x : naturalFamilyAlgebra C Y M) :
+      PunctureSum C Y M →L[ℂ] _) p p) :
+    0 ≤ ((stageEquiv Y M x : naturalFamilyAlgebra C Y M) :
+      PunctureSum C Y M →L[ℂ] PunctureSum C Y M)'''
+
+[[input]]
+kind = "module"
+name = "code"
+ref = "static-ring-local.code"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    {Y : C} {n R m d : ℕ} [NeZero n] [NeZero d]
+    [NeZero (n * R)] {S : Type*} [Fintype S] [DecidableEq S]
+    (b : ChainLetter (LinkLetter n d) S → (𝟙_ C ⟶ tensorPow Y m)) :
+    letI : ExactPairing (𝟙_ (Center C)).1 (𝟙_ C) := exactPairingUnit
+    ∀ W : ChainWords (n * R) (LinkLetter n d) S →L[ℂ]
+        RingSpace (𝟙_ (Center C)) (𝟙_ C) (tensorPow Y m) (n * R),
+      (∀ w, W (EuclideanSpace.single w 1) = unitWord b (n * R) (w ∘ ZMod.finEquiv (n * R))) →
+      siteRegroup (𝟙_ (Center C)) (𝟙_ C) Y m (n * R) (Nat.mul_assoc n R m) ∘L W ∘L
+        chainInsert n R (LinkLetter n d) S ∘L linkRingInsert n d = staticCode b'''
+
+[[input]]
+kind = "module"
+name = "ring_dimension_bound_bound"
+ref = "ring-dimension-bound.bound"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (X Y : C) :
+    ∃ c : ℕ, ∀ M : ℕ, Module.finrank ℂ (X ⟶ tensorPow Y M) ≤ c ^ (M + 1)'''
+
+[[input]]
+kind = "module"
+name = "regroup"
+ref = "clock-group-code.regroup"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (z : Center C) (a' : C) [ExactPairing z.1 a'] [IsStandard z.1 a'] (Y : C)
+    (m N : ℕ) {M : ℕ} (h : N * m = M) :
+    adjoint (siteRegroup z a' Y m N h) ∘L siteRegroup z a' Y m N h = 1 ∧
+      siteRegroup z a' Y m N h ∘L adjoint (siteRegroup z a' Y m N h) = 1'''
+
+[[input]]
+kind = "module"
+name = "standard"
+ref = "nested-block-bend.standard"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y'] (k : ℕ) :
+    letI := tensorPowExactPairing Y Y' k
+    IsStandard (tensorPow Y k) (dualPow Y' k)'''
+
+[[input]]
+kind = "module"
+name = "projection"
+ref = "stage-algebra.projection"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y : C) (M : ℕ) (a : StageAlgebra C Y M) :
+    stageProjection Y M a = neutralProjection Y M (stageEquiv Y M a)'''
+
+[[output]]
+name = "main"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
+    [DaggerCategory C] [IsUnitaryFusionCategory C]
+    (Y Y' : C)
+    [ExactPairing Y Y'] [IsStandard Y Y']
+    {n d : ℕ} [NeZero n] [NeZero d] (hn : 2 ≤ n) (K : SpinWords n d →L[ℂ] SpinWords n d)
+    (hK : 0 ≤ K) (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) {sh : SpinWords n d →L[ℂ] SpinWords n d}
+    (hsh : IsBinShift (spinWordBasis n d) sh) (hKsh : sh ∘L K = K ∘L sh) {ε : ℝ} (hε : 0 < ε)
+    (G T a : ℝ) (hT : 1 ≤ T) :
+    ∃ (τ : ℝ) (R₀ : ℕ), 0 < τ ∧ ∀ (R m : ℕ) (_ : 0 < m) (_ : R₀ ≤ R)
+      (_ : (m : ℝ) ≤ a * (1 + Real.log (n * R : ℕ))) (h : 2 ≤ n * R)
+      (_ : NeZero (n * (R * m)))
+      (b : ChainLetter (LinkLetter n d) (LinkLetter n d × LinkLetter n d) →
+        (𝟙_ C ⟶ tensorPow Y m)), IsUnitCopies b →
+      ∃ S : StageAlgebra C Y (n * (R * m)),
+        IsStaticHamiltonian Y Y' h (Nat.mul_assoc _ _ _) b K τ S ∧
+        0 ≤ ((stageEquiv Y _ S : naturalFamilyAlgebra C Y (n * (R * m))) :
+          PunctureSum C Y (n * (R * m)) →L[ℂ] PunctureSum C Y (n * (R * m))) ∧
+        (∃ ω : NeutralRing C Y (n * (R * m)), ‖ω‖ = 1 ∧ stageProjection Y _ S ω = 0) ∧
+        (∃ (h2 : 2 * m + (n * (R * m) - 2 * m) = n * (R * m))
+          (x : Fin (n * R) → StageAlgebra C Y (n * (R * m))), S = ∑ i, x i ∧
+          ∀ i, IsSelfAdjoint (x i) ∧ ‖x i‖ ≤ 2 * (R : ℝ) ^ 36 ∧
+            x i ∈ stageArc Y Y' h2 ((i.val * m : ℕ) : ZMod (n * (R * m)))) ∧
+        (∀ p : Puncture C, Commute
+          (ringOp p.dual (ringRotation p.obj.obj Y Y' (n * (R * m))).toLinearMap ^
+            (R * m))
+          (block ((stageEquiv Y _ S : naturalFamilyAlgebra C Y (n * (R * m))) :
+            PunctureSum C Y _ →L[ℂ] _) p p)) ∧
+        IsBandApproximation (stageProjection Y _ S) K (staticCode b) ε ε G ∧
+        ∀ t : ℝ, T⁻¹ ≤ t → t ≤ T → extendedTraceNorm
+          (exp ((-t : ℂ) • stageProjection Y _ S) -
+            staticCode b ∘L exp ((-t : ℂ) • K) ∘L adjoint (staticCode b)) ≤
+              ENNReal.ofReal ε'''
+statement = '''Let $Y$ be an object with a standard solution of the conjugate equations (\dref{standard-solution}). Let $n\ge2$, $d\ge1$, $K\ge0$ an operator on the spin words of $n$ letters (\dref{spin-word-space}) with nonzero kernel that commutes with the cyclic shift of the letters (\dref{bin-shift}), $\varepsilon>0$, $G,a\in\RR$ and $T\ge1$. There are $\tau>0$ and $R_0\in\NN$ such that for all $R\ge R_0$ and $m>0$ with $m\le a(1+\log(nR))$ and all orthonormal copies $b$ of the unit in $Y^{\otimes m}$ (\dref{unit-copies}), indexed by the letters of the chain (\dref{chain-letter}) over the ring of links (\dref{link-letter}) with types the pairs of its letters, there is $S\in\StAlg M$, $M=n(Rm)$ (\dref{stage-algebra}), with the following properties. $S$ is a static Hamiltonian of $K$ at $\tau$ (\dref{static-stage-hamiltonian}). It is nonnegative on the Hilbert sum over all punctures (\dref{puncture-sum}). Some unit vector $\omega$ of the neutral ring (\dref{neutral-ring}) has $S_\funit\omega=0$, where $S_\funit$ is the image of $S$ under the stage projection (\dref{stage-projection}), its block at the unit puncture. $S=\sum_{i<nR}x_i$ with $x_i$ self-adjoint, $\norm{x_i}\le2R^{36}$ and $x_i$ in the arc subalgebra (\dref{stage-arc-subalgebra}) of the $2m$ sites from site $im$. At every puncture (\dref{standard-puncture}) the block of $S$ (\dref{puncture-block}) commutes with the $Rm$-th power of the rotation (\dref{ring-rotation}). $S_\funit$ has the energy $K$ as a band (\dref{band-approximation}) with comparison map the static code $C$ of $b$ (\dref{static-code}), errors $\varepsilon$ and $\varepsilon$ and energies at least $G$ off the band. For $T^{-1}\le t\le T$, $\xtnorm{\ee^{-tS_\funit}-C\ee^{-tK}\adj C}\le\varepsilon$ (\dref{extended-trace-norm}).'''
+lean = "CategoryTheory.Center.exists_staticSiteHamiltonian"
