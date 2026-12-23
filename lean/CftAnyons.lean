@@ -238,6 +238,7 @@ import CftAnyons.ForMathlib.BoundedListBlocks
 import CftAnyons.ForMathlib.CategoryTheory.AdjunctionOfExistsUnique
 import CftAnyons.ForMathlib.CategoryTheory.CenterCarry
 import CftAnyons.ForMathlib.CategoryTheory.CenterLinear
+import CftAnyons.ForMathlib.CategoryTheory.DaggerSemisimple
 import CftAnyons.ForMathlib.CategoryTheory.EndSimple
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingInverse
 import CftAnyons.ForMathlib.CategoryTheory.HalfBraidingOfSplit
@@ -252,6 +253,7 @@ import CftAnyons.ForMathlib.CfcVanishingSplit
 import CftAnyons.ForMathlib.CircleLift
 import CftAnyons.ForMathlib.CircleLiftHomeomorph
 import CftAnyons.ForMathlib.ClosedRealSubspace
+import CftAnyons.ForMathlib.CommutantApproximation
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompactErrorSelection
@@ -271,6 +273,7 @@ import CftAnyons.ForMathlib.CountableIsometries
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
+import CftAnyons.ForMathlib.DoubleAngleCfc
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
 import CftAnyons.ForMathlib.EffectCompression
 import CftAnyons.ForMathlib.Ell2Basis
@@ -402,6 +405,7 @@ import CftAnyons.ForMathlib.PermInversions
 import CftAnyons.ForMathlib.PhaseProducts
 import CftAnyons.ForMathlib.PiLpBlocks
 import CftAnyons.ForMathlib.PiLpMatrixTensor
+import CftAnyons.ForMathlib.PiLpOperatorBlocks
 import CftAnyons.ForMathlib.PositiveContractionPowers
 import CftAnyons.ForMathlib.PositiveRealSubspace
 import CftAnyons.ForMathlib.PowMulExpNegSq
@@ -611,6 +615,8 @@ import CftAnyons.Results.Fusion.BankLocality
 import CftAnyons.Results.Fusion.BendFullTurn
 import CftAnyons.Results.Fusion.BendUnitary
 import CftAnyons.Results.Fusion.BlockGate
+import CftAnyons.Results.Fusion.CentreFusion
+import CftAnyons.Results.Fusion.CentreFusion.Sums
 import CftAnyons.Results.Fusion.ChargedGateLift
 import CftAnyons.Results.Fusion.ChargedGateLift.Words
 import CftAnyons.Results.Fusion.ChargedGroupCode
@@ -759,6 +765,7 @@ import CftAnyons.Results.Limits.ProtectedBand.Returns
 import CftAnyons.Results.Limits.ProtectedBand.Words
 import CftAnyons.Results.Limits.RangeCentralCharge
 import CftAnyons.Results.Limits.RecoverableCommutant
+import CftAnyons.Results.Limits.RecoverableCommutant.Stages
 import CftAnyons.Results.Limits.ReducingProducts
 import CftAnyons.Results.Limits.RepresentedAgreement
 import CftAnyons.Results.Limits.ScalingLimitProducts
