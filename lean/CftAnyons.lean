@@ -960,6 +960,8 @@ import CftAnyons.Results.Nets.VacuumMoveDefect
 import CftAnyons.Results.Nets.VacuumMoveDefect.Sector
 import CftAnyons.Results.Nets.WindowLifts
 import CftAnyons.Results.Nets.WordFibres
+import CftAnyons.Results.Nets.TwoBranchNet
+import CftAnyons.Results.Nets.TwoBranchSpace
 import CftAnyons.Results.Reconstruction.DefectIdentities
 import CftAnyons.Results.Reconstruction.DetailNumberOperator
 import CftAnyons.Results.Reconstruction.DominationInequality
