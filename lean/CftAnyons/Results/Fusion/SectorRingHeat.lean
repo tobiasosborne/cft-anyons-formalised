@@ -10,7 +10,7 @@ public import CftAnyons.Defs.TwistMatching
 public import CftAnyons.Defs.ExtendedTraceNorm
 import CftAnyons.Defs.TraceNormTransport
 import CftAnyons.ForMathlib.ExponentialShift
-import CftAnyons.ForMathlib.PartialIsometry
+import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.Results.Carrier.ProbeTrials
 import CftAnyons.Results.Carrier.RingDimensionBound
 import CftAnyons.Results.Carrier.SectorLowerBound
@@ -176,8 +176,9 @@ private theorem trials_selects {spin : ι → ℝ} (hζ : IsTwistMatching ζ spi
   haveI := P.standard
   probeTrials_selects P.c P.c' P.isWeighted P.isometry hζ s
 
-/-- The idle letters are among the letters of the clock, so they are orthonormal with them. -/
-private theorem isObjectCopies_idleLetters {n R d : ℕ} {X : C}
+/-- The idle letters are among the letters of the clock, so they are orthonormal with them.
+Auxiliary to `module: sector-ring-heat.heat`. -/
+theorem isObjectCopies_idleLetters {n R d : ℕ} {X : C}
     {v : ∀ a : SectorLetter ι n R (Fin d), P.trials.obj a.1 ⟶ X} (hv : IsObjectCopies v) :
     IsObjectCopies (idleLetters P v) := by
   let a : Option (Fin d) × Option ι → SectorLetter ι n R (Fin d)
