@@ -1,0 +1,364 @@
+id = "fixed-point-net"
+title = "The net of fixed points of a finite group is completely rational"
+kind = "theorem"
+strand = "fusion"
+status = "accepted"
+accepted_sha256 = "390b33000666ee73c7551c52d280aa063a6d1a6b45b1de010706a7ff98d6b920"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fusion.FixedPointNet"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+The main theorem of the goal: steps (1) to (6) of the plan put together. It has five conditions on A (unique vacuum, completely rational, trace-class heat, Haag dual, diffeomorphism covariant) and gives the same five for the net of fixed points. The third-party theorem behind it is F. Xu, Algebraic orbifold conformal field theories (db: orbifold-net-completely-rational); it is not used here. Hypotheses that are not in that theorem and are visible here: trace-class heat, Haag duality on the circle, and diffeomorphism covariance with implementers that commute with G up to phases (equivariant-diffeomorphism-covariance). Trace-class heat, Haag duality and diffeomorphism covariance are also conclusions for B. The condition on the phases has to be checked for a given net and group. The value |G|²μ_A of the index in that theorem is not proved here.
+noncommutative is a remark on every net with the split property. It excludes that the theorem speaks of trivial nets only: the arc algebras of B are not commutative as soon as H is not a line, for every finite G.
+Not proved: a value of the index, anything on the sectors of B, a name of a known model for B. Words for outside: the fixed points of a finite group.
+Examples: the trivial group, for which B is A (isFixedPointNet_bot). For a finite group of orthogonal matrices on n real fermions see orthogonal-fixed-points.'''
+
+[[input]]
+kind = "module"
+name = "net"
+ref = "fixed-point-net-exists.exists"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) :
+    ∃ B : LocalMobiusNet K, IsFixedPointNet A G j B'''
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "fixed-point-net-exists.haag"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [Finite G] (hG : A.IsSymmetryGroup G)
+    (h : IsFixedPointNet A G j B) (hA : A.toCircleNet.IsHaagDual) : B.toCircleNet.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "fixed-point-net-exists.vacuum"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    (h : IsFixedPointNet A G j B) (hA : A.HasUniqueVacuum) :
+    B.HasUniqueVacuum'''
+
+[[input]]
+kind = "module"
+name = "heat"
+ref = "fixed-point-net-exists.heat"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    (h : IsFixedPointNet A G j B)
+    (hA : HasTraceClassRotationHeat A.U) : HasTraceClassRotationHeat B.U'''
+
+[[input]]
+kind = "module"
+name = "covariant"
+ref = "fixed-point-diffeos.covariant"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K} (hG : A.IsSymmetryGroup G)
+    (h : IsFixedPointNet A G j B) (hA : A.IsDiffeomorphismCovariantWith G) :
+    B.IsDiffeomorphismCovariant'''
+
+[[input]]
+kind = "module"
+name = "absorb"
+ref = "charged-isometries.absorb"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    [TopologicalSpace.SeparableSpace H] [Finite G] (hG : A.IsSymmetryGroup G)
+    (hs : A.toCircleNet.HasSplitProperty)
+    (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) (I : ProperArc) :
+    ∃ S : H →ₗᵢ[ℂ] K, ∀ b ∈ (A.algebras I).commutant, (∀ u ∈ G, Commute b (u : H →L[ℂ] H)) →
+      ∀ ξ, j (S (b ξ)) = b (j (S ξ))'''
+
+[[input]]
+kind = "module"
+name = "split"
+ref = "fixed-point-split.main"
+type = '''{H K : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [TopologicalSpace.SeparableSpace H] [Finite G]
+    (hG : A.IsSymmetryGroup G) (h : IsFixedPointNet A G j B) (hhaag : A.toCircleNet.IsHaagDual)
+    (hadd : A.toCircleNet.IsStronglyAdditive) (hs : A.toCircleNet.HasSplitProperty) :
+    B.toCircleNet.HasSplitProperty'''
+
+[[input]]
+kind = "module"
+name = "additive"
+ref = "fixed-point-additive.main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [TopologicalSpace.SeparableSpace H] [Finite G]
+    (hG : A.IsSymmetryGroup G) (h : IsFixedPointNet A G j B) (hhaag : A.toCircleNet.IsHaagDual)
+    (hadd : A.toCircleNet.IsStronglyAdditive) (hs : A.toCircleNet.HasSplitProperty) :
+    B.toCircleNet.IsStronglyAdditive'''
+
+[[input]]
+kind = "module"
+name = "index"
+ref = "fixed-point-index.main"
+type = '''{H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H} {G : Subgroup (unitary (H →L[ℂ] H))} {j : K →ₗᵢ[ℂ] H}
+    {B : LocalMobiusNet K}
+    [TopologicalSpace.SeparableSpace H] [Finite G]
+    (hG : A.IsSymmetryGroup G) (h : IsFixedPointNet A G j B) (hhaag : A.toCircleNet.IsHaagDual)
+    (hadd : A.toCircleNet.IsStronglyAdditive) (hs : A.toCircleNet.HasSplitProperty)
+    (hB : B.toCircleNet.IsStronglyAdditive) {I₁ I₂ : ProperArc}
+    (hd : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (hi : HasFiniteIndex (A.toCircleNet.twoArcAlgebra I₁ I₂) (A.toCircleNet.twoArcDual I₁ I₂)) :
+    HasFiniteIndex (B.toCircleNet.twoArcAlgebra I₁ I₂) (B.toCircleNet.twoArcDual I₁ I₂)'''
+
+[[input]]
+kind = "module"
+name = "nonscalar"
+ref = "reeh-schlieder.nonscalar"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hH : Module.finrank ℂ H ≠ 1) (I : ProperArc) :
+    ∃ b ∈ A.algebras I, ∀ z : ℂ, b ≠ z • 1'''
+
+[[input]]
+kind = "module"
+name = "turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "module"
+name = "separable"
+ref = "heat-separability.of_dynamics"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (h : NetDynamics Ω R X) :
+    TopologicalSpace.SeparableSpace H'''
+
+[[input]]
+kind = "module"
+name = "fields"
+ref = "conformal-net-hypotheses.fields"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hvac : A.HasUniqueVacuum) (hdiff : A.IsDiffeomorphismCovariant)
+    (hrat : A.IsCompletelyRational) (htr : HasTraceClassRotationHeat A.U)
+    (hhaag : A.toCircleNet.IsHaagDual) :
+    ∃ X : H →L[ℂ] H,
+      (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
+      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t'''
+
+[[input]]
+kind = "module"
+name = "uniform"
+ref = "conformal-net-hypotheses.uniform"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (u : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing u.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing u.unitaryObj D' ∧
+      ∀ {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (A : LocalMobiusNet H), A.HasUniqueVacuum → A.IsDiffeomorphismCovariant →
+        A.IsCompletelyRational → HasTraceClassRotationHeat A.U → A.toCircleNet.IsHaagDual →
+        ∃ X : H →L[ℂ] H,
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace A.U n, X ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) ∧
+          HasLatticeClauses u.unitaryObj.obj.1 D'.obj.1 A.toCircleNet
+            (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X'''
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "type-i-factor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-one-pair-finite-index"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-strongly-additive"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "split-property"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "net-symmetry-group"
+
+[[input]]
+kind = "definition"
+ref = "equivariant-diffeomorphism-covariance"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[input]]
+kind = "definition"
+ref = "fixed-point-net"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "completely-rational-vacuum-net"
+
+[[input]]
+kind = "definition"
+ref = "unitary-fusion-category"
+
+[[input]]
+kind = "definition"
+ref = "unit-site"
+
+[[input]]
+kind = "definition"
+ref = "unit-site-object"
+
+[[input]]
+kind = "definition"
+ref = "standard-solution"
+
+[[input]]
+kind = "definition"
+ref = "central-solution"
+
+[[input]]
+kind = "definition"
+ref = "lattice-clauses"
+
+[[output]]
+name = "noncommutative"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) (hs : A.toCircleNet.HasSplitProperty) (hH : Module.finrank ℂ H ≠ 1)
+    (I : ProperArc) : ∃ a ∈ A.algebras I, ∃ b ∈ A.algebras I, ¬ Commute a b'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on a complex Hilbert space $H$ whose dimension is not $1$. If the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} has the split property \dref{split-property}, then for every proper arc $I$ \dref{proper-circle-arc} there are $a,b\in A(I)$ with $ab\neq ba$.'''
+lean = "CftAnyons.LocalMobiusNet.exists_not_commute"
+
+[[output]]
+name = "exists"
+type = '''{H K : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    (hvac : A.HasUniqueVacuum) (hrat : A.IsCompletelyRational)
+    (htr : HasTraceClassRotationHeat A.U) (hhaag : A.toCircleNet.IsHaagDual)
+    {G : Subgroup (unitary (H →L[ℂ] H))} [Finite G] (hG : A.IsSymmetryGroup G)
+    (hdiff : A.IsDiffeomorphismCovariantWith G)
+    {j : K →ₗᵢ[ℂ] H} (hj : Set.range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) :
+    ∃ B : LocalMobiusNet K, IsFixedPointNet A G j B ∧
+      B.HasUniqueVacuum ∧ B.IsDiffeomorphismCovariant ∧ B.IsCompletelyRational ∧
+      HasTraceClassRotationHeat B.U ∧ B.toCircleNet.IsHaagDual ∧
+      (Module.finrank ℂ H ≠ 1 →
+        ∀ I : ProperArc, ∃ a ∈ B.algebras I, ∃ b ∈ B.algebras I, ¬ Commute a b)'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on a complex Hilbert space $H$ whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}. Let $A$ be completely rational \dref{completely-rational-mobius-net}, let its rotations have trace-class heat \dref{trace-class-rotation-heat}, and let the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} be Haag dual \dref{circle-net-haag-dual}. Let $G$ be a finite symmetry group of $A$ \dref{net-symmetry-group}, and let $A$ be diffeomorphism covariant compatibly with $G$ \dref{equivariant-diffeomorphism-covariance}. Let $j\colon K\to H$ be a linear isometry \dref{isometry} from a complex Hilbert space $K$ with range $\{\xi : u\xi=\xi\text{ for all }u\in G\}$. Then there is a local Möbius-covariant net $B$ on $K$ which is the net of fixed points of $G$ in $A$ along $j$ \dref{fixed-point-net}. The vacuum of $B$ is the only invariant vector up to scalars, $B$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net} and completely rational, its rotations have trace-class heat, and the net on the circle of $B$ is Haag dual. If the dimension of $H$ is not $1$, then for every proper arc $I$ \dref{proper-circle-arc} there are $a,b\in B(I)$ with $ab\neq ba$.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.exists_isFixedPointNet_isCompletelyRational"
+
+[[output]]
+name = "fields"
+type = '''{H K : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    (hvac : A.HasUniqueVacuum) (hrat : A.IsCompletelyRational)
+    (htr : HasTraceClassRotationHeat A.U) (hhaag : A.toCircleNet.IsHaagDual)
+    {G : Subgroup (unitary (H →L[ℂ] H))} [Finite G] (hG : A.IsSymmetryGroup G)
+    (hdiff : A.IsDiffeomorphismCovariantWith G)
+    {j : K →ₗᵢ[ℂ] H} (hj : Set.range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ}) :
+    ∃ (B : LocalMobiusNet K) (Y : K →L[ℂ] K), IsFixedPointNet A G j B ∧
+      (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace B.U n, Y ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+      IsCompletelyRationalVacuumNet B.toCircleNet (fun x ↦ B.U (mobiusRot (2 * Real.pi * x))) Y ∧
+      ∀ t : ℝ, (B.U (mobiusRot t) : K →L[ℂ] K) = stripUnitary Y t'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on a complex Hilbert space $H$ whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}. Let $A$ be completely rational \dref{completely-rational-mobius-net}, let its rotations have trace-class heat \dref{trace-class-rotation-heat}, and let the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} be Haag dual \dref{circle-net-haag-dual}. Let $G$ be a finite symmetry group of $A$ \dref{net-symmetry-group}, and let $A$ be diffeomorphism covariant compatibly with $G$ \dref{equivariant-diffeomorphism-covariance}. Let $j\colon K\to H$ be a linear isometry \dref{isometry} from a complex Hilbert space $K$ with range $\{\xi : u\xi=\xi\text{ for all }u\in G\}$. Then there are the net of fixed points $B$ of $G$ in $A$ along $j$ \dref{fixed-point-net} and $Y\in\BH{K}$ with $Y\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{V}{n}$ \dref{rotation-weight-space}, where $V$ is the representation of $B$, and with $V(\NetRot{t})=\Ug{Y}{t}$ for every real $t$ \dref{strip-unitary}, such that the net on the circle of $B$ with the rotations $x\mapsto V(\NetRot{2\pi x})$ and $Y$ is a completely rational vacuum net \dref{completely-rational-vacuum-net}.'''
+lean = "CftAnyons.LocalMobiusNet.IsSymmetryGroup.exists_isCompletelyRationalVacuumNet"
+
+[[output]]
+name = "uniform"
+type = '''{C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [DaggerCategory C] [IsUnitaryFusionCategory C] (s : UnitSite C) :
+    ∃ (D' : (Center.isUnitary C).FullSubcategory) (P : ExactPairing s.unitaryObj.obj.1 D'.obj.1)
+      (_ : @IsStandard C _ _ _ _ _ P), IsCentralPairing s.unitaryObj D' ∧
+      ∀ {H K : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] (A : LocalMobiusNet H)
+        (G : Subgroup (unitary (H →L[ℂ] H))) [Finite G] (j : K →ₗᵢ[ℂ] H),
+        A.HasUniqueVacuum → A.IsCompletelyRational → HasTraceClassRotationHeat A.U →
+        A.toCircleNet.IsHaagDual → A.IsSymmetryGroup G → A.IsDiffeomorphismCovariantWith G →
+        Set.range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ} →
+        ∃ (B : LocalMobiusNet K) (Y : K →L[ℂ] K), IsFixedPointNet A G j B ∧
+          (∀ n : ℕ, ∀ ξ ∈ rotationWeightSpace B.U n, Y ξ = (Real.exp (-n) : ℂ) • ξ) ∧
+          (∀ t : ℝ, (B.U (mobiusRot t) : K →L[ℂ] K) = stripUnitary Y t) ∧
+          HasLatticeClauses s.unitaryObj.obj.1 D'.obj.1 B.toCircleNet
+            (fun x ↦ B.U (mobiusRot (2 * Real.pi * x))) Y'''
+statement = '''For the vacuum only: the net of fixed points of a finite group has the lattice clauses on every unit site, and its sectors are not compared with $Z(\cat)$. In detail: Let $\cat$ be a unitary fusion category \dref{unitary-fusion-category} and $s$ a unit site of $\cat$ with object $X$ \dref{unit-site}, \dref{unit-site-object}. There are an object $D'$ of the unitary centre and a standard solution of $X$ with the underlying object of $D'$ \dref{standard-solution} which is a solution in the centre \dref{central-solution}, such that the following holds for all nets and groups. Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on a complex Hilbert space $H$ whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}. Let $A$ be completely rational \dref{completely-rational-mobius-net}, let its rotations have trace-class heat \dref{trace-class-rotation-heat}, and let the net on the circle of $A$ \dref{local-mobius-net-to-circle-net} be Haag dual \dref{circle-net-haag-dual}. Let $G$ be a finite symmetry group of $A$ \dref{net-symmetry-group}, and let $A$ be diffeomorphism covariant compatibly with $G$ \dref{equivariant-diffeomorphism-covariance}. Let $j\colon K\to H$ be a linear isometry \dref{isometry} from a complex Hilbert space $K$ with range $\{\xi : u\xi=\xi\text{ for all }u\in G\}$. Then there are the net of fixed points $B$ of $G$ in $A$ along $j$ \dref{fixed-point-net} and $Y\in\BH{K}$ with $Y\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{V}{n}$ \dref{rotation-weight-space}, where $V$ is the representation of $B$, and with $V(\NetRot{t})=\Ug{Y}{t}$ for every real $t$ \dref{strip-unitary}, such that the net on the circle of $B$ with the rotations $x\mapsto V(\NetRot{2\pi x})$ and the heat $Y$ has the lattice clauses on $X$ \dref{lattice-clauses}. What is said in \mref{conformal-net-hypotheses.uniform} on the limits of the statement holds here too.'''
+lean = "CategoryTheory.Center.uniformInverse_fixedPointNet"

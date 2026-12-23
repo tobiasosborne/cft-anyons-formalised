@@ -299,6 +299,7 @@ import CftAnyons.ForMathlib.ClosedSubmodulePiLp
 import CftAnyons.ForMathlib.CommutantApproximation
 import CftAnyons.ForMathlib.CommutatorCriterion
 import CftAnyons.ForMathlib.CommutingAlgebrasDensity
+import CftAnyons.ForMathlib.CommutingProductsDensity
 import CftAnyons.ForMathlib.CommutingUnitaryConjugation
 import CftAnyons.ForMathlib.CompactOpenBetween
 import CftAnyons.ForMathlib.CompactErrorSelection
@@ -742,6 +743,7 @@ import CftAnyons.Results.Fusion.ObjectCopiesUnitary
 import CftAnyons.Results.Fusion.ObjectWordWindow
 import CftAnyons.Results.Fusion.ObjectWords
 import CftAnyons.Results.Fusion.OrthogonalDecomposition
+import CftAnyons.Results.Fusion.OrthogonalFixedPoints
 import CftAnyons.Results.Fusion.PairUnitary
 import CftAnyons.Results.Fusion.PunctureProjection
 import CftAnyons.Results.Fusion.RefinementStep
@@ -1035,6 +1037,12 @@ import CftAnyons.Results.Nets.IntertwinerBernstein
 import CftAnyons.Results.Nets.FixedPointSplit
 import CftAnyons.Results.Nets.FixedPointAdditive
 import CftAnyons.Results.Nets.DualExpectation
+import CftAnyons.Results.Nets.FixedPointIndex
+import CftAnyons.Results.Fusion.FixedPointNet
+import CftAnyons.Results.Nets.FixedPointIndex.Average
+import CftAnyons.Results.Nets.FixedPointIndex.Expectations
+import CftAnyons.Results.Nets.FixedPointIndex.Gaps
+import CftAnyons.Results.Nets.FixedPointIndex.Restriction
 import CftAnyons.Results.Nets.LocalisedEvenCovariance
 import CftAnyons.Results.Nets.LocalisedEvenDuality
 import CftAnyons.Results.Nets.LocalisedEvenDuality.Contraction
