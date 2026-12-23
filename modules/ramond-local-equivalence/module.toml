@@ -2,17 +2,18 @@ id = "ramond-local-equivalence"
 title = "On every arc the periodic fermion is unitarily equivalent to the antiperiodic one"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "6262e09672481784b7e1b66d02f12e0f32f1c950986576a7faa02869d55c36ce"
 rows = []
 source_files = ["briefs/g12-ramond.md"]
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RamondLocalEquivalence"
-prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+prover = "Claude Opus 5.6 (xhigh)"
+reviewer = "Claude Opus 5.6 (xhigh)"
 notes = '''Goal G12, part 2, briefs/g12-ramond.md, §3. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statements approved by the advisor on 2026-12-23.
 This is what makes the periodic fermion a sector: for every arc one unitary carries its operators to those of the net. Normality and the condition of localisation follow together, without type I factors.
-The map S is composed of three maps. The absorption E_N of the antiperiodic vectors, with pairs in arcs outside I. The inverse of the rotation Q(G, F) = (κG − sF, sG + κF) of a periodic and an antiperiodic function, with a smooth antiperiodic s that is 1 on the lift of I, and κ² + s² = 1. The inverse of the absorption E_R of the periodic vectors. That the images of almost complex pairs are again almost complex follows from a rotation Q for another arc.
-Numerical check of the Hilbert–Schmidt sum of Q before Lean (scratch/sectors/G12/hs_check.py, 2026-12-23): with a smooth s the partial sums over 8, 16, 32, 64, 256 modes are 2.799569, 2.807737, 2.807866, 2.807866, 2.807866. With a jump they grow by about 0.5 with every doubling, up to 6.21 at 256 modes. So a sign flip with a jump at the end of an arc would not do.
+The map is S = T'⁻¹ Q⁻¹ T. T absorbs an orthogonal copy of ℓ²(ℕ) into the antiperiodic vectors, with almost complex pairs in arcs outside I. Q is a rotation of a periodic and an antiperiodic function by an angle α with α(t+1) = −α(t), which is π/2 on an arc J that contains I and the arcs of all pairs; so Q(Bx, 0) = (x, 0) for x localised in J, B the cut. T' absorbs into the periodic vectors, with the images of the same pairs under B, which are almost complex because Q⁻¹ has a Hilbert–Schmidt antilinear part. The point of a may be an end point of I.
+Numerical check of the Hilbert–Schmidt sum of Q before Lean (scratch/sectors/G12/hs_check.py, 2026-12-23): with a smooth angle the partial sums over 8, 16, 32, 64, 256 modes are 2.799569, 2.807737, 2.807866, 2.807866, 2.807866. With a jump they grow by about 0.5 with every doubling, up to 6.21 at 256 modes. So a sign flip with a jump at the end of an arc would not do.
 The unitary of output unitary is made even, if necessary, with the field of a unit vector outside the arc. This changes the sign of the fields of the arc and not of the products of two.'''
 
 [[input]]
@@ -246,10 +247,6 @@ ref = "real-orthocomplement"
 [[input]]
 kind = "truth"
 ref = "mathlib-smooth-transition"
-
-[[input]]
-kind = "truth"
-ref = "mathlib-addcircle-haar-volume"
 
 [[output]]
 name = "one_particle"
