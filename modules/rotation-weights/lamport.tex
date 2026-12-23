@@ -1,0 +1,82 @@
+\modulehead{rotation-weights}{The weight spaces of the rotations and the heat of the conformal Hamiltonian}
+\begin{statement}
+\textbf{negative.} Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy}. For every integer $n<0$ and all $\xi,\eta\in H$, $\int_0^{2\pi}\ee^{-\ii n\theta}\ip{\eta}{U(\NetRot{\theta})\xi}\,d\theta=0$ \dref{net-mobius-rotation}.
+
+\textbf{dense.} Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy}. The linear span of the weight spaces $\RotWeight{U}{n}$, $n\in\NN$, \dref{rotation-weight-space} is dense in $H$.
+
+\textbf{heat.} Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on a complex Hilbert space $H$ for which every orbit $g\mapsto U(g)\xi$ is continuous, with positive rotation energy \dref{net-positive-energy}. Let the rotations have trace-class heat \dref{trace-class-rotation-heat}, and let $\Omega$ be a unit vector with $\RotWeight{U}{0}=\CC\Omega$. Then there is $X\in\BH{H}$ with $X\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$, which is a heat for $\Omega$ and the unitaries $x\mapsto U(\NetRot{2\pi x})$ \dref{net-dynamics}, and $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}.
+\end{statement}
+
+\begin{proof}
+Let $U$ and $H$ be as in the statements \dref{net-mobius-action}. For $\theta\in\RR$ write $V(\theta)=U(\NetRot{\theta})$, a unitary \dref{unitary}. For $n\in\ZZ$ and $\xi\in H$ let
+\[z_n(\xi)=\int_0^{2\pi}\ee^{-\ii n\theta}\,V(\theta)\xi\,d\theta\in H,\]
+the integral of a continuous function with values in $H$ (continuous by $\langle1\rangle1$).
+
+\step{1}{1} For all $\alpha,\theta\in\RR$, $V(\alpha+\theta)=V(\alpha)V(\theta)$, $V(0)=\one$ and $V(\theta+2\pi)=V(\theta)$. For every $\xi\in H$ the map $\theta\mapsto V(\theta)\xi$ is continuous.
+\pf $\NetRot{\alpha+\theta}=\NetRot{\alpha}\NetRot{\theta}$ by the addition formulas for the half angles. $\NetRot{0}$ is the class of the unit matrix, and $\NetRot{2\pi}$ is the class of $-\one$, which is the unit of $\NetMobius$ \dref{net-mobius-rotation}.
+$U$ is a homomorphism. The entries of the matrix of $\NetRot{\theta}$ are continuous in $\theta$, and the quotient map onto $\NetMobius$ is continuous, so $\theta\mapsto\NetRot{\theta}$ is continuous. Compose it with the continuous orbit map $g\mapsto U(g)\xi$.
+
+\step{1}{2} For all $n\in\ZZ$ and $\xi\in H$, $z_n(\xi)\in\RotWeight{U}{n}$ \dref{rotation-weight-space}.
+\pf Let $\alpha\in\RR$ and $F(\theta)=\ee^{-\ii n\theta}V(\theta)\xi$. By $\langle1\rangle1$ $F$ is continuous, $F(\theta+2\pi)=F(\theta)$ because $n$ is an integer, and $V(\alpha)F(\theta)=\ee^{-\ii n\theta}V(\alpha+\theta)\xi=\ee^{\ii n\alpha}F(\alpha+\theta)$.
+The bounded operator $V(\alpha)$ passes under the integral, so
+$V(\alpha)z_n(\xi)=\ee^{\ii n\alpha}\int_0^{2\pi}F(\alpha+\theta)\,d\theta=\ee^{\ii n\alpha}\int_\alpha^{\alpha+2\pi}F(\theta)\,d\theta=\ee^{\ii n\alpha}\int_0^{2\pi}F(\theta)\,d\theta=\ee^{\ii n\alpha}z_n(\xi)$, where the third equality is the periodicity of $F$.
+
+\step{1}{3} For all $n\in\ZZ$ and $\xi,\eta\in H$, $\int_0^{2\pi}\ee^{-\ii n\theta}\ip{\eta}{V(\theta)\xi}\,d\theta=\ip{\eta}{z_n(\xi)}$.
+\pf The inner product is linear in the second slot, so the integrand is $\ip{\eta}{\ee^{-\ii n\theta}V(\theta)\xi}$, and the bounded linear functional $\ip{\eta}{\cdot}$ passes under the integral.
+
+\step{1}{4} \textbf{negative} holds.
+\pf Let $n<0$. By $\langle1\rangle2$ $V(\theta)z_n(\xi)=\ee^{\ii n\theta}z_n(\xi)$ for every $\theta\in\RR$. So $z_n(\xi)=0$ \dref{net-positive-energy}, and the integral is $\ip{\eta}{0}=0$ by $\langle1\rangle3$.
+
+\step{1}{5} (Uniqueness) Let $f\colon\RR\to\CC$ be continuous with $f(\theta+2\pi)=f(\theta)$ for all $\theta$ and $\int_0^{2\pi}\ee^{-\ii n\theta}f(\theta)\,d\theta=0$ for all $n\in\ZZ$. Then $f(\theta)=0$ for all $\theta\in\RR$.
+\step{2}{1} For every $\varepsilon>0$ there is a finite linear combination $p$ of the functions $\theta\mapsto\ee^{\ii n\theta}$, $n\in\ZZ$, with $\abs{f(\theta)-p(\theta)}\le\varepsilon$ for all $\theta\in\RR$.
+\pf The function $f$ is a continuous function on the circle $\RR/2\pi\ZZ$, and the span of these functions is dense there in the sup norm, \tref{mathlib-fourier-dense}.
+\step{2}{2} $\int_0^{2\pi}\abs{f(\theta)}^2d\theta\le\varepsilon\int_0^{2\pi}\abs{f(\theta)}\,d\theta$ for every $\varepsilon>0$.
+\pf Take $p$ from $\langle2\rangle1$. The conjugate $\conj{p}$ is a finite linear combination of the functions $\ee^{-\ii n\theta}$, so $\int_0^{2\pi}\conj{p} f=0$ by hypothesis. Hence $\int_0^{2\pi}\abs f^2=\int_0^{2\pi}(\conj{f}-\conj{p})f$, and $\abs{(\conj{f}-\conj{p})f}\le\varepsilon\abs f$.
+\step{2}{3} $f(\theta)=0$ for all $\theta\in\RR$.
+\pf By $\langle2\rangle2$ for $\varepsilon\to0$, $\int_0^{2\pi}\abs f^2=0$. The integrand is continuous and nonnegative, so $f=0$ on $[0,2\pi]$, and on $\RR$ by periodicity.
+\qedstep{2} \pf $\langle2\rangle3$.
+
+\step{1}{6} Let $\eta\in H$ be orthogonal to $\RotWeight{U}{n}$ for every $n\in\NN$. Then $\eta=0$.
+\pf Let $f(\theta)=\ip{\eta}{V(\theta)\eta}$. It is continuous and has period $2\pi$ by $\langle1\rangle1$. Its integral against $\ee^{-\ii n\theta}$ over $[0,2\pi]$ is $\ip{\eta}{z_n(\eta)}$ by $\langle1\rangle3$. For an integer $n\ge0$ this is $0$ by $\langle1\rangle2$ and the choice of $\eta$. For $n<0$ it is $0$ by $\langle1\rangle4$.
+So $f=0$ by $\langle1\rangle5$, and $\norm{\eta}^2=f(0)=0$.
+
+\step{1}{7} \textbf{dense} holds.
+\pf Let $D$ be the linear span of the subspaces $\RotWeight{U}{n}$, $n\in\NN$. A vector orthogonal to $D$ is orthogonal to every $\RotWeight{U}{n}$, so it is $0$ by $\langle1\rangle6$. In a Hilbert space a subspace with orthogonal complement $0$ is dense.
+
+\step{1}{8} Let $m,n\in\ZZ$ with $m\ne n$, $\xi\in\RotWeight{U}{m}$ and $\eta\in\RotWeight{U}{n}$. Then $\ip{\eta}{\xi}=0$.
+\pf For $\theta=\pi/(m-n)$ the unitary $V(\theta)$ gives $\ip{\eta}{\xi}=\ip{V(\theta)\eta}{V(\theta)\xi}=\ip{\ee^{\ii n\theta}\eta}{\ee^{\ii m\theta}\xi}=\ee^{\ii(m-n)\theta}\ip{\eta}{\xi}=-\ip{\eta}{\xi}$.
+
+From here on let the rotations have trace-class heat, and let $\Omega$ be a unit vector with $\RotWeight{U}{0}=\CC\Omega$, as in \textbf{heat}. For $n\in\NN$ let $d_n=\dimn{\RotWeight{U}{n}}$, a finite number \dref{trace-class-rotation-heat}, which may be $0$ for $n\ge1$.
+
+\step{1}{9} $d_0=1$. For every $n\in\NN$ there is an orthonormal basis $(e_{n,j})_{0\le j<d_n}$ of $\RotWeight{U}{n}$ such that, if $n=0$, then $e_{0,0}=\Omega$.
+\pf $\Omega\ne0$ spans $\RotWeight{U}{0}$, so $d_0=1$, and as $\norm\Omega=1$ the one-element family $(\Omega)$ is an orthonormal basis of $\RotWeight{U}{0}$. For $n\ge1$ take any orthonormal basis of the space $\RotWeight{U}{n}$ of finite dimension $d_n$. It is empty if $d_n=0$.
+
+Let $\iota$ be the set of pairs $i=(n,j)$ with $n\in\NN$ and $0\le j<d_n$. For $i=(n,j)\in\iota$ let $b_i=e_{n,j}$ and $E_i=n$. Let $o=(0,0)$. It lies in $\iota$, because $d_0=1$.
+
+\step{1}{10} $(b_i)_{i\in\iota}$ is a Hilbert basis of $H$, and $b_o=\Omega$.
+\pf The family is orthonormal: for equal $n$ by $\langle1\rangle9$, for different $n$ by $\langle1\rangle8$. Its linear span contains every $\RotWeight{U}{n}$, $n\in\NN$, so it is dense by $\langle1\rangle7$. Last, $b_o=e_{0,0}=\Omega$ by $\langle1\rangle9$.
+
+\step{1}{11} $E_i\ge0$ for all $i\in\iota$, and $E_i=0$ if and only if $i=o$.
+\pf $E_{(n,j)}=n\ge0$. If $n=0$, then $0\le j<d_0=1$, so $j=0$ and $(n,j)=o$. Conversely $E_o=0$.
+
+\step{1}{12} $\sum_{i\in\iota}\ee^{-tE_i}<\infty$ for every real $t>0$.
+\pf The terms are positive. For fixed $n$ the sum over $j$ is the finite sum $d_n\ee^{-tn}$, and $\sum_{n\in\NN}d_n\ee^{-tn}<\infty$ \dref{trace-class-rotation-heat}. For nonnegative terms this gives the convergence of the double sum.
+
+\step{1}{13} $V(t)b_i=\ee^{\ii tE_i}b_i$ for all $t\in\RR$ and $i\in\iota$.
+\pf For $i=(n,j)$, $b_i\in\RotWeight{U}{n}$ and $E_i=n$ \dref{rotation-weight-space}.
+
+\step{1}{14} There is $X\in\BH{H}$ with $Xb_i=\ee^{-E_i}b_i$ for all $i\in\iota$, which is a heat for $\Omega$ and the unitaries $x\mapsto V(2\pi x)$ \dref{net-dynamics}, and $V(t)=\Ug{X}{t}$ for every $t\in\RR$ \dref{strip-unitary}.
+\pf \mref{majorana-heat.diagonal} for the basis $(b_i)$, the index $o$, the numbers $E_i$ and the unitaries $V(t)$. Its hypotheses are $\langle1\rangle10$, $\langle1\rangle11$, $\langle1\rangle12$ and $\langle1\rangle13$, and $b_o=\Omega$ by $\langle1\rangle10$.
+
+\step{1}{15} For the operator $X$ of $\langle1\rangle14$, $X\xi=\ee^{-n}\xi$ for all $n\in\NN$ and $\xi\in\RotWeight{U}{n}$.
+\pf By $\langle1\rangle9$ $\xi=\sum_{0\le j<d_n}\ip{e_{n,j}}{\xi}\,e_{n,j}$, a finite sum, and $Xe_{n,j}=\ee^{-n}e_{n,j}$ by $\langle1\rangle14$. Use that $X$ is linear. If $d_n=0$, then $\xi=0$.
+
+\step{1}{16} \textbf{heat} holds.
+\pf $\langle1\rangle14$ and $\langle1\rangle15$, with $V(\theta)=U(\NetRot{\theta})$.
+
+\qedstep{1} \pf $\langle1\rangle4$, $\langle1\rangle7$ and $\langle1\rangle16$.
+\end{proof}
+
+\begin{remark}
+Step $\langle1\rangle5$ is a general fact on Fourier coefficients. The module rotation-invariant-vector needs it too, so in Lean it is best a lemma in \texttt{ForMathlib}. For $T=2\pi$ the function \texttt{fourier n} of Mathlib is $\theta\mapsto\ee^{\ii n\theta}$.
+\end{remark}

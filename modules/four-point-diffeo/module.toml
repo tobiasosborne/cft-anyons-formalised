@@ -1,0 +1,90 @@
+id = "four-point-diffeo"
+title = "Circle diffeomorphisms with prescribed values at finitely many points"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "3ceece65e77ef77d7c3aa0cbe0f55f4561f139ede87e8bd71cfb20ef53fa547f"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.FourPointDiffeo"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G1, the reading of L94 §1 for conformal nets in the usual definition (audits/2026-12-23-next-goals.md §1, ruling 1 of briefs/goals-2026-12-23.md). interpolate for any number of points, by induction: the diffeomorphism that is right at the first k points is followed by a dilation of circle-dilations.dilation which moves the image of the next point to its place and fixes the arc from c to the k-th image. arcs is the case of the four end points of two bounded arcs; the point at infinity is TurnPt(1/2), so c = -1/2. The two arcs may come out exchanged, because the diffeomorphisms preserve the orientation and fix the point at infinity. index-from-one-pair and goal G6 use it.'''
+
+[[input]]
+kind = "module"
+name = "dilation"
+ref = "circle-dilations.dilation"
+type = '''{a u c v b : ℝ} (hau : a < u) (huc : u ≤ c) (hcv : c ≤ v) (hvb : v < b)
+    (hba : b ≤ a + 1) :
+    ∃ (F : ℝ → ℝ → ℝ) (h : Ioc (0 : ℝ) 1 → circleDiffeoGroup),
+      (∀ s t, F s (t + 1) = F s t + 1) ∧
+      ContDiff ℝ ∞ (fun p : ℝ × ℝ ↦ F p.1 p.2) ∧
+      (∀ (s : Ioc (0 : ℝ) 1) (t : ℝ), (h s).val (circleTurnPoint t) = circleTurnPoint (F s t)) ∧
+      (∀ s : Ioc (0 : ℝ) 1, StrictMono (F s)) ∧
+      (∀ s, ∀ t ∈ Icc u v, F s t = c + s * (t - c)) ∧
+      (∀ s, ∀ t ∈ Icc b (a + 1), F s t = t) ∧
+      (∀ s : Ioc (0 : ℝ) 1, s.val = 1 → h s = 1) ∧
+      ∀ s : Ioc (0 : ℝ) 1, closure {p | (h s).val p ≠ p} ⊆ circleTurnPoint '' Ioo a b'''
+
+[[input]]
+kind = "module"
+name = "map_turn_arc"
+ref = "circle-dilations.map_turn_arc"
+type = '''(g : OnePoint ℝ ≃ₜ OnePoint ℝ) {f : ℝ → ℝ} (hf : StrictMono f)
+    (hc : Continuous f) (hg : ∀ t, g (circleTurnPoint t) = circleTurnPoint (f t))
+    {a b : ℝ} (hab : a < b) (hb : b < a + 1) (hfb : f b < f a + 1) :
+    (ProperArc.ofTurnIoo a b hab hb).map g = ProperArc.ofTurnIoo (f a) (f b) (hf hab) hfb'''
+
+[[input]]
+kind = "module"
+name = "exists_turn_arc"
+ref = "arc-lifts.exists_turn_arc"
+type = '''(I : ProperArc) :
+    ∃ (a b : ℝ) (hab : a < b) (hb : b < a + 1), I = ProperArc.ofTurnIoo a b hab hb'''
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "turn-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "bounded-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[output]]
+name = "interpolate"
+type = '''{n : ℕ} {c : ℝ} {x y : Fin n → ℝ} (hx : StrictMono x)
+    (hy : StrictMono y) (hx' : ∀ i, x i ∈ Ioo c (c + 1)) (hy' : ∀ i, y i ∈ Ioo c (c + 1)) :
+    ∃ (g : circleDiffeoGroup) (f : ℝ → ℝ), ContDiff ℝ ∞ f ∧ StrictMono f ∧
+      (∀ t, f (t + 1) = f t + 1) ∧
+      (∀ t, g.val (circleTurnPoint t) = circleTurnPoint (f t)) ∧ f c = c ∧ ∀ i, f (x i) = y i'''
+statement = '''Let $c$ be real, $n\in\NN$, and $x_1<\dots<x_n$ and $y_1<\dots<y_n$ real numbers in $(c,c+1)$. There are $g\in\CircDiff$ \dref{circle-diffeo-group} and a smooth strictly increasing $f\colon\RR\to\RR$ with $f(t+1)=f(t)+1$ and $g(\TurnPt{t})=\TurnPt{f(t)}$ for all real $t$ \dref{circle-turn-point}, $f(c)=c$ and $f(x_i)=y_i$ for all $i$.'''
+lean = "CftAnyons.exists_circleDiffeo_interpolate"
+
+[[output]]
+name = "arcs"
+type = '''{I₁ I₂ J₁ J₂ : ProperArc} (hI₁ : I₁.IsBounded)
+    (hI₂ : I₂.IsBounded) (hJ₁ : J₁.IsBounded) (hJ₂ : J₂.IsBounded)
+    (hI : Disjoint (closure (I₁ : Set (OnePoint ℝ))) (closure (I₂ : Set (OnePoint ℝ))))
+    (hJ : Disjoint (closure (J₁ : Set (OnePoint ℝ))) (closure (J₂ : Set (OnePoint ℝ)))) :
+    ∃ g : circleDiffeoGroup, g.val OnePoint.infty = OnePoint.infty ∧
+      ((I₁.map g.val = J₁ ∧ I₂.map g.val = J₂) ∨ (I₁.map g.val = J₂ ∧ I₂.map g.val = J₁))'''
+statement = '''Let $I_1,I_2$ be bounded arcs \dref{bounded-arc} with disjoint closures, and $J_1,J_2$ too. There is $g\in\CircDiff$ \dref{circle-diffeo-group} that fixes the point at infinity of the real chart, with $gI_1=J_1$ and $gI_2=J_2$, or $gI_1=J_2$ and $gI_2=J_1$ \dref{proper-arc-image}.'''
+lean = "CftAnyons.exists_circleDiffeo_map_boundedArcs"

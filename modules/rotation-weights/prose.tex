@@ -1,0 +1,23 @@
+Let $U$ be as in the statements, and write $V(\theta)=U(\NetRot{\theta})$ \dref{net-mobius-rotation}. The matrix of $\NetRot{\theta}$ has the half angle $\theta/2$, so $\NetRot{\alpha+\theta}=\NetRot{\alpha}\NetRot{\theta}$, and $\NetRot{2\pi}$ is the class of $-\one$, which is the unit
+of $\NetMobius$. Hence $V$ is a one-parameter group of unitaries with period $2\pi$. The map $\theta\mapsto\NetRot{\theta}$ is continuous, so $\theta\mapsto V(\theta)\xi$ is continuous for every $\xi\in H$.
+
+\paragraph{Fourier coefficients of an orbit.} For $n\in\ZZ$ and $\xi\in H$ let $z_n(\xi)=\int_0^{2\pi}\ee^{-\ii n\theta}V(\theta)\xi\,d\theta$. The integrand $F(\theta)$ has period $2\pi$, because $n$ is an integer, and $V(\alpha)F(\theta)=\ee^{\ii n\alpha}F(\alpha+\theta)$. The integral of a function of period
+$2\pi$ over an interval of length $2\pi$ does not depend on the interval. So $V(\alpha)z_n(\xi)=\ee^{\ii n\alpha}z_n(\xi)$ for every real $\alpha$, that is $z_n(\xi)\in\RotWeight{U}{n}$ \dref{rotation-weight-space}. Moreover
+\[\int_0^{2\pi}\ee^{-\ii n\theta}\ip{\eta}{V(\theta)\xi}\,d\theta=\ip{\eta}{z_n(\xi)}\qquad(\xi,\eta\in H).\tag{1}\]
+If $n<0$, then $z_n(\xi)=0$ by positive energy \dref{net-positive-energy}, and (1) is $0$. This is \textbf{negative}.
+
+\paragraph{Density.} We use that a continuous function $f$ of period $2\pi$ whose Fourier coefficients $\int_0^{2\pi}\ee^{-\ii n\theta}f(\theta)\,d\theta$, $n\in\ZZ$, all vanish is zero. Indeed, given $\varepsilon>0$, the theorem of Stone and Weierstrass \tref{mathlib-fourier-dense} gives a trigonometric polynomial $p$ with
+$\abs{f-p}\le\varepsilon$. By hypothesis $\int_0^{2\pi}\conj{p}f=0$, so $\int_0^{2\pi}\abs f^2=\int_0^{2\pi}(\conj{f}-\conj{p})f\le\varepsilon\int_0^{2\pi}\abs f$. Hence $\int_0^{2\pi}\abs f^2=0$, and $f=0$ by continuity.
+
+Let $\eta$ be orthogonal to $\RotWeight{U}{n}$ for every $n\in\NN$, and let $f(\theta)=\ip{\eta}{V(\theta)\eta}$. This is a continuous function of period $2\pi$. By (1) its Fourier coefficient at $n$ is $\ip{\eta}{z_n(\eta)}$. For $n\ge0$ it vanishes because $z_n(\eta)\in\RotWeight{U}{n}$, and
+for $n<0$ by \textbf{negative}. So $f=0$ and $\norm\eta^2=f(0)=0$. Thus the orthogonal complement of the span of the weight spaces is zero, and the span is dense. This is \textbf{dense}.
+
+\paragraph{The heat.} Let the rotations have trace-class heat \dref{trace-class-rotation-heat}, and let $\Omega$ be a unit vector with $\RotWeight{U}{0}=\CC\Omega$. Weight spaces of different weights $m\ne n$ are orthogonal: for $\xi\in\RotWeight{U}{m}$, $\eta\in\RotWeight{U}{n}$ and
+$\theta=\pi/(m-n)$ we have $\ip\eta\xi=\ip{V(\theta)\eta}{V(\theta)\xi}=\ee^{\ii(m-n)\theta}\ip\eta\xi=-\ip\eta\xi$.
+
+Let $d_n=\dimn{\RotWeight{U}{n}}<\infty$. So $d_0=1$. Choose an orthonormal basis $(e_{n,j})_{0\le j<d_n}$ of every $\RotWeight{U}{n}$, $n\in\NN$, which is empty if the space is zero, and for $n=0$ take $e_{0,0}=\Omega$. All these vectors together form an orthonormal family, indexed by the pairs
+$(n,j)$ with $n\in\NN$ and $0\le j<d_n$. Its span is dense by \textbf{dense}, so it is a Hilbert basis of $H$. Put $E_{(n,j)}=n$. Then $E\ge0$, and $E$ vanishes exactly at the index $(0,0)$ of $\Omega$. For $t>0$, $\sum_{(n,j)}\ee^{-tE_{(n,j)}}=\sum_nd_n\ee^{-tn}<\infty$. Finally
+$V(t)e_{n,j}=\ee^{\ii tn}e_{n,j}$.
+
+These are the hypotheses of \mref{majorana-heat.diagonal}. It gives $X\in\BH{H}$ with $Xe_{n,j}=\ee^{-n}e_{n,j}$, which is a heat for $\Omega$ and the unitaries $x\mapsto V(2\pi x)$ \dref{net-dynamics}, and $V(t)=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}. Every
+$\xi\in\RotWeight{U}{n}$ is a finite linear combination of the vectors $e_{n,j}$, so $X\xi=\ee^{-n}\xi$. This is \textbf{heat}.

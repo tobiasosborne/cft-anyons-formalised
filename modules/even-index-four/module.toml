@@ -1,0 +1,192 @@
+id = "even-index-four"
+title = "The constant 1/4 is optimal for two pairs of subspaces"
+kind = "proposition"
+strand = "fermion"
+status = "draft"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.EvenIndexFour"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G6 (audits/2026-12-23-next-goals.md §6, ruling 1 of briefs/goals-2026-12-23.md). The counterpart of even-expectations.finite_index, for a general one-particle space, so that it also serves n fermions. V₁, …, V₄ are sets, and no duality is used. Argument: take t > 0. q = j†c(f₁)c(f₂)j and w = j†c(f₃)c(f₄)j; z is the half parity for (V₃, V₄), v the one for (V₁, V₂). The four unitaries of M are 1, q, z, zq.
+(a) E(q) = 0: q normalises N' and so N, hence T = E(q) satisfies Tx = (qxq*)T for x ∈ N and q*T ∈ N' ∩ M is a scalar; so T is a multiple of q in N, but v ∈ N' anticommutes with q.
+(b) E is the only normal expectation of M onto N, by expectation-basis.unique with a basis from expectation-basis.exists. w ∈ N' normalises M, so E(wxw*) = E(x) for x ∈ M. z anticommutes and q commutes with w, so E vanishes on z, zq, q*z, q*zq.
+Then index-lower-bound.main with n = 4. The spin 1/16 sector is not used. The trivial relative commutant and the isometries of N are hypotheses here; for the net they are verified inputs.'''
+
+[[input]]
+kind = "module"
+name = "index_lower_bound"
+ref = "index-lower-bound.main"
+type = '''{H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ}
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {ι : Type*} [Fintype ι] {u s : ι → H →L[ℂ] H}
+    (hu : ∀ i, u i ∈ M) (huu : ∀ i, u i ∈ unitary (H →L[ℂ] H))
+    (hE₀ : ∀ i j, i ≠ j → E (star (u i) * u j) = 0) (hs : ∀ i, s i ∈ N)
+    (hss : ∀ i, star (s i) * s i = 1) (hss' : ∀ i j, i ≠ j → star (s i) * s j = 0) :
+    Fintype.card ι * c ≤ 1'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "half-parity.parity"
+type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h)) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
+    ∃ v : H →L[ℂ] H, star v = v ∧ v * v = 1 ∧
+      (∀ f g, (R f).fst = 0 → (R g).fst = 0 → Commute v
+        (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap)) ∧
+      (∀ f g, (R f).snd = 0 → (R g).snd = 0 → Commute v
+        (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap)) ∧
+      ∀ f g, (R f).fst = 0 → (R g).snd = 0 →
+        v * (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) =
+          -((adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap) * v)'''
+
+[[input]]
+kind = "module"
+name = "conjugation"
+ref = "half-parity.conjugation"
+type = '''(hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j)
+    {V W : Set h} (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) {f₀ g₀ : h} (hf₀ : f₀ ∈ V)
+    (hg₀ : g₀ ∈ W) (hf : ‖f₀‖ = 1) (hg : ‖g₀‖ = 1) {w : H →L[ℂ] H}
+    (hw : w = adjoint j.toContinuousLinearMap ∘L (c f₀ * c g₀) ∘L j.toContinuousLinearMap) :
+    w ∈ unitary (H →L[ℂ] H) ∧
+      (∀ x ∈ (evenAlgebra c j V).commutant, w * x * star w ∈ (evenAlgebra c j V).commutant) ∧
+      ∀ x ∈ (evenAlgebra c j W).commutant, w * x * star w ∈ (evenAlgebra c j W).commutant'''
+
+[[input]]
+kind = "module"
+name = "expectation_basis_exists"
+ref = "expectation-basis.exists"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0) :
+    ∃ m, IsExpectationBasis M E m'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "expectation-basis.unique"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E F : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m)
+    (hirr : ∀ x ∈ M, (∀ b ∈ N, Commute x b) → ∃ z : ℂ, x = z • 1)
+    (hF : IsNormalExpectation N M F) : EqOn F E M'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "commute"
+ref = "even-algebra-rules.commute"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {V W : Set h}
+    (hVW : ∀ f ∈ V, ∀ g ∈ W, (inner ℂ f g).re = 0) :
+    ∀ a ∈ evenAlgebra c j V, ∀ b ∈ evenAlgebra c j W, Commute a b'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[input]]
+kind = "definition"
+ref = "normal-map"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "bound"
+type = '''{h F H : Type*} [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : IsEvenPart c Ω j) {V₁ V₂ V₃ V₄ : Set h}
+    (horth : ∀ f ∈ V₁ ∪ V₂, ∀ g ∈ V₃ ∪ V₄, (inner ℂ f g).re = 0)
+    (h₁ : ∃ f ∈ V₁, ‖f‖ = 1) (h₂ : ∃ f ∈ V₂, ‖f‖ = 1) (h₃ : ∃ f ∈ V₃, ‖f‖ = 1)
+    (h₄ : ∃ f ∈ V₄, ‖f‖ = 1) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (R : h ≃ₗᵢ[ℝ] WithLp 2 (h × h))
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2)
+    (hR₁ : ∀ f ∈ V₁, (R f).fst = 0) (hR₂ : ∀ f ∈ V₂, (R f).snd = 0)
+    (R' : h ≃ₗᵢ[ℝ] WithLp 2 (h × h))
+    (hR' : Summable fun i ↦ ‖R' (e i) + Complex.I • R' (Complex.I • e i)‖ ^ 2)
+    (hR₃ : ∀ f ∈ V₃, (R' f).fst = 0) (hR₄ : ∀ f ∈ V₄, (R' f).snd = 0)
+    {N M : VonNeumannAlgebra H} (hN : (N : Set (H →L[ℂ] H)) = Set.centralizer (Set.centralizer
+      (evenAlgebra c j V₁ ∪ evenAlgebra c j V₂ : Set (H →L[ℂ] H))))
+    (hM : (M : Set (H →L[ℂ] H)) = Set.centralizer
+      (evenAlgebra c j V₃ ∪ evenAlgebra c j V₄ : Set (H →L[ℂ] H)))
+    (hirr : ∀ x ∈ M, (∀ b ∈ N, Commute x b) → ∃ z : ℂ, x = z • 1)
+    {s : ℕ → H →L[ℂ] H} (hs : ∀ n, s n ∈ N)
+    (hss : ∀ m n, star (s m) * s n = if m = n then 1 else 0)
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {t : ℝ}
+    (hb : ∀ x ∈ M, 0 ≤ x → t • x ≤ E x) : t ≤ 4⁻¹'''
+statement = '''Let $h$ be a complex inner product space, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part} with $H$ separable. Let $V_1,V_2,V_3,V_4\subseteq h$ be sets, each with a unit vector, such that $\RePart\ip{f}{g}=0$ for $f\in V_1\cup V_2$ and $g\in V_3\cup V_4$. Let $(e_i)$ be a Hilbert basis of $h$, and $R,R'$ real-linear isometries of $h$ onto the Hilbert sum $h\oplus h$ with $\sum_i\norm{Re_i+\ii R(\ii e_i)}^2<\infty$ and $\sum_i\norm{R'e_i+\ii R'(\ii e_i)}^2<\infty$, such that $R$ maps $V_1$ into $0\oplus h$ and $V_2$ into $h\oplus0$, and $R'$ maps $V_3$ into $0\oplus h$ and $V_4$ into $h\oplus0$. Let $N$ and $M$ be von Neumann algebras on $H$ whose sets of elements are the bicommutant of $\EvenAlg{c}{V_1}\cup\EvenAlg{c}{V_2}$ and the commutant of $\EvenAlg{c}{V_3}\cup\EvenAlg{c}{V_4}$ \dref{even-algebra}, \dref{commutant}. Suppose that every $x\in M$ that commutes with $N$ is a scalar, and that $N$ contains operators $s_0,s_1,\dots$ with $\adj{s_m}s_n=\delta_{mn}\one$. Let $E$ be a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation} and $t$ a real number with $tx\le E(x)$ for every $x\in M$ with $x\ge0$. Then $t\le\frac14$.'''
+lean = "CftAnyons.IsNormalExpectation.le_inv_four_of_evenAlgebra"

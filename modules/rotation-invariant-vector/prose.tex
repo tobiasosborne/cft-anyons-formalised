@@ -1,0 +1,19 @@
+Let $\xi$ be rotation invariant. Write $[m]$ for the class in $\NetMobius$ of a matrix $m\in SL(2,\RR)$, let $m^t$ be the transposed matrix, let $\rho(\theta)$ be the matrix with rows $(\cos(\theta/2),\sin(\theta/2))$ and $(-\sin(\theta/2),\cos(\theta/2))$, so $[\rho(\theta)]=\NetRot\theta$
+\dref{net-mobius-rotation}, and let $\varphi(m)=\ip{\xi}{U([m])\xi}$. We show that $\varphi(m)=\norm\xi^2$ for every $m$. Since $U([m])$ is unitary \dref{unitary}, this gives $\norm{U([m])\xi-\xi}^2=2\norm\xi^2-2\RePart\varphi(m)=0$, which is the claim.
+
+\paragraph{Three facts on matrices.} (i) \emph{Every $m\in SL(2,\RR)$ is $p\,\rho(\theta)$ with $p\in SL(2,\RR)$ symmetric and with positive upper left entry.} Let $m$ have the rows $(a,b)$ and $(c,d)$. Then $(a+d)^2+(b-c)^2=a^2+b^2+c^2+d^2+2>0$, because $ad-bc=1$. Let $r>0$ be the root of this number
+and choose $\theta$ such that $\rho(\theta)$ has the rows $(x,y)$ and $(-y,x)$ with $x=(a+d)/r$ and $y=(b-c)/r$. Multiply out, with $ad-bc=1$:
+\[p=m\,\rho(\theta)^t=\frac1r\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}a+d&c-b\\b-c&a+d\end{pmatrix}=\frac1r\begin{pmatrix}a^2+b^2+1&ac+bd\\ac+bd&c^2+d^2+1\end{pmatrix}.\]
+As $\rho(\theta)^t=\rho(-\theta)=\rho(\theta)^{-1}$, we have $m=p\,\rho(\theta)$. It follows that $m^t=\rho(-\theta)p=\rho(-\theta)\,m\,\rho(-\theta)$: a matrix and its transposed matrix differ by one rotation on both sides.
+
+(ii) \emph{Every such $p$ is $gg^t$ with $g\in SL(2,\RR)$ triangular.} If $p$ has the rows $(\alpha,\beta)$ and $(\beta,\gamma)$, take the rows $(\sqrt\alpha,0)$ and $(\beta/\sqrt\alpha,1/\sqrt\alpha)$ for $g$. The last entry of $gg^t$ is $(\beta^2+1)/\alpha=\gamma$.
+
+(iii) \emph{$g\,\rho(\pi)\,g^t=\rho(\pi)$ for every $g\in SL(2,\RR)$.} The matrix $\rho(\pi)$ has the rows $(0,1)$ and $(-1,0)$, and $g\,\rho(\pi)\,g^t=\det(g)\,\rho(\pi)$ for every real $2\times2$ matrix $g$.
+
+\paragraph{Symmetries of $\varphi$.} As $\xi$ is rotation invariant and the rotations act by unitaries, $\varphi(\rho(\alpha)\,m\,\rho(\beta))=\varphi(m)$. With (i) this gives $\varphi(m^t)=\varphi(m)$. Moreover $\varphi(\rho(\pi))=\norm\xi^2$.
+
+\paragraph{The function $f$.} Fix $g\in SL(2,\RR)$ and let $f(\theta)=\varphi(g\,\rho(\theta)\,g^t)=\ip{\adj{U([g])}\xi}{U(\NetRot\theta)U([g^t])\xi}$. It is continuous, because the orbits of $U$ are, and it has period $2\pi$, because $\NetRot\theta$ has. It is even, because $g\,\rho(-\theta)\,g^t$ is the
+transposed matrix of $g\,\rho(\theta)\,g^t$. By positive energy \dref{net-positive-energy} and \mref{rotation-weights.negative}, $\int_0^{2\pi}\ee^{-\ii n\theta}f(\theta)\,d\theta=0$ for every integer $n<0$. The substitution $\theta\mapsto2\pi-\theta$ and the evenness of $f$ give the same for $n>0$.
+So all Fourier coefficients of the continuous periodic function $f-\frac1{2\pi}\int_0^{2\pi}f$ vanish. Such a function is zero: this follows from the density of the trigonometric polynomials \tref{mathlib-fourier-dense}. So $f$ is constant.
+
+\paragraph{Conclusion.} With (iii), $\varphi(gg^t)=f(0)=f(\pi)=\varphi(\rho(\pi))=\norm\xi^2$ for every $g\in SL(2,\RR)$. For a general $m$ write $m=p\,\rho(\theta)$ and $p=gg^t$ by (i) and (ii). Then $\varphi(m)=\varphi(p)=\varphi(gg^t)=\norm\xi^2$.

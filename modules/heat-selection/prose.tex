@@ -1,0 +1,54 @@
+For $M\subseteq\NN$ let $(\delta_k)_{k\in M}$ be the standard basis of $\ell^2(M)$.
+
+\textbf{Diagonal operators.} Let $(b_i)_{i\in I}$ be an orthonormal basis of a complex Hilbert space $L$, of any dimension, and let $A\in\BH{L}$ satisfy
+$Ab_i=a_ib_i$ with real $a_i$. Expanding in the basis gives $\ip{b_i}{Ax}=a_i\ip{b_i}{x}$ and
+$\ip{x}{Ay}=\sum_ia_i\conj{\ip{b_i}{x}}\ip{b_i}{y}$. So $A$ is self-adjoint, and $0\le A\le\one$ if all $a_i$ lie in $[0,1]$. If no $a_i$ vanishes, $Ax=0$ forces all coordinates of $x$ to
+vanish, and $A$ is injective. Moreover
+\[
+ \xtnorm{A}\le\sum_i\abs{a_i} .
+\]
+Indeed, for finite orthonormal families $(e_r)$ and $(f_r)$ of the same length, the testing sum $\sum_r\abs{\ip{f_r}{Ae_r}}$ of \dref{extended-trace-norm} is at most
+$\sum_i\abs{a_i}\sum_r\abs{\ip{f_r}{b_i}}\abs{\ip{b_i}{e_r}}$, and the sum over $r$ is at most $\frac12+\frac12=1$ by $2uv\le u^2+v^2$ and Bessel's inequality.
+
+\textbf{Energies and weights.} Let $N_n=\dimn{K_n}$, which is at least $1$ as $K_n$ contains a nonzero vector. By \tref{mathlib-selfadjoint-eigenbasis}, read backwards, $K_n$ has an
+orthonormal basis $(v_{n,k})_{k<N_n}$ with $H_nv_{n,k}=\lambda_{n,k}v_{n,k}$ and $\lambda_{n,0}\le\dots\le\lambda_{n,N_n-1}$. The eigenvalues are nonnegative since $H_n\ge0$. The
+smallest is $0$, since otherwise $H_n$ would be injective. The exponential series gives $\ee^{-tH_n}v_{n,k}=\ee^{-t\lambda_{n,k}}v_{n,k}$ for real $t$.
+
+We pad the list of energies with $\infty$, and work with the weights
+\[
+ w_{n,k}=\ee^{-\beta\lambda_{n,k}}\quad(k<N_n),\qquad w_{n,k}=0\quad(k\ge N_n).
+\]
+They lie in $[0,1]$, decrease in $k$, and $w_{n,0}=1$. By \tref{mathlib-trace-orthonormal-basis} their sum over $k$ is
+$\Tr\ee^{-\beta H_n}\le Z$. So $(k+1)w_{n,k}\le\sum_{i\le k}w_{n,i}\le Z$, that is
+\[
+ w_{n,k}\le\frac{Z}{k+1}\qquad(n,k\in\NN).
+\]
+For $k=0$ this shows $Z\ge1$.
+
+\textbf{The subsequence.} By Bolzano--Weierstrass at each index $k$ and a diagonal choice there is a strictly increasing $\varphi$ such that $w_{\varphi(n),k}$ converges for every
+$k$. Let $w_k$ be the limit. Equivalently, the padded energies converge in $[0,\infty]$ at every index. We have $0\le w_k\le1$, $w_k\le Z/(k+1)$ and $w_0=1$. Let
+\[
+ S=\{k\in\NN:w_k>0\},\qquad E_k=-\beta^{-1}\log w_k\ge0\quad(k\in S).
+\]
+The lowest energy of every stage is $0$, so $0\in S$ and $E_0=0$. Let $j_n\colon K_{\varphi(n)}\to\ell^2(\NN)$ be the isometry with $j_nv_{\varphi(n),k}=\delta_k$ for
+$k<N_{\varphi(n)}$, and $J\colon\ell^2(S)\to\ell^2(\NN)$ the extension by zero, an isometry with $J\delta_k=\delta_k$. Taking inner products, $\adj{j_n}\delta_k$ is
+$v_{\varphi(n),k}$ for $k<N_{\varphi(n)}$ and $0$ for the other $k$, and $\adj{J}\delta_k$ is $\delta_k$ for $k\in S$ and $0$ for $k\notin S$. None of these choices involves $t$.
+
+\textbf{The heat limit.} Let $t>\beta$ and $s=t/\beta>1$. The function $x\mapsto x^s$, with $0^s=0$, is continuous and nondecreasing on $[0,\infty)$. Let
+$d_k=(Z/(k+1))^s$. Then $\sum_kd_k<\infty$ because $s>1$, and $w_{n,k}^s$ and $w_k^s$ lie in $[0,d_k]$.
+
+The heat $X_n=\ee^{-tH_{\varphi(n)}}$ is diagonal in the basis $(v_{\varphi(n),k})_k$ with entries $\ee^{-t\lambda_{\varphi(n),k}}=w_{\varphi(n),k}^s\in(0,1]$. So $X_n$ is injective and
+$0\le X_n\le\one$. On $\ell^2(S)$ let $X$ multiply the coordinate $k$ by $w_k^s=\ee^{-tE_k}\in(0,1]$. This operator is bounded, injective, $0\le X\le\one$, and
+$\xtnorm{X}\le\sum_{k\in S}w_k^s\le\sum_kd_k<\infty$.
+
+Let $D_n=j_nX_n\adj{j_n}-JX\adj{J}$. We claim that for \emph{every} $k\in\NN$
+\[
+ D_n\delta_k=c_{n,k}\delta_k,\qquad c_{n,k}=w_{\varphi(n),k}^s-w_k^s .
+\]
+The first term sends $\delta_k$ to $w_{\varphi(n),k}^s\delta_k$: for $k<N_{\varphi(n)}$ by the action of $X_n$, and for $k\ge N_{\varphi(n)}$ because $\adj{j_n}\delta_k=0$ and
+$w_{\varphi(n),k}=0$. The second sends $\delta_k$ to $w_k^s\delta_k$: for $k\in S$ by the action of $X$, and for $k\notin S$, where the limit energy is infinite, because
+$\adj{J}\delta_k=0$ and $w_k=0$. So the indices of infinite limit energy need no separate estimate. There the entry $c_{n,k}=w_{\varphi(n),k}^s$ tends to $0$ like the others.
+
+The bound for diagonal operators gives $\xtnorm{D_n}\le\sum_k\abs{c_{n,k}}$. Here $\abs{c_{n,k}}\le d_k$, and $c_{n,k}\to0$ as $n\to\infty$ for each $k$, by continuity of $x\mapsto x^s$ on $[0,\infty)$. Given $\varepsilon>0$ choose
+$m$ with $\sum_{k\ge m}d_k<\varepsilon/2$. For all large $n$ the finitely many terms with $k<m$ add up to less than $\varepsilon/2$, so $\xtnorm{D_n}<\varepsilon$. Hence $\xtnorm{D_n}\to0$, and
+all clauses of \dref{heat-limit} hold.
