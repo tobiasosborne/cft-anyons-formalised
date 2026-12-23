@@ -49,7 +49,7 @@ statement = '''The linear map $T$ on the space of the ring with the word $Y^{\ot
 notes = '''It moves the first cell to the end, so it corresponds to the inverse of ring-rotation.'''
 lean = "CategoryTheory.seamTurn"
 lean_status = "project"
-uses = ["seam-move", "seam-post", "tensor-power-iso"]
+uses = ["seam-space", "seam-move", "seam-post", "tensor-power-iso"]
 lean_form = '''def seamTurn (Y : C) : (M : ℕ) →
     SeamSpace S S' d d' (tensorPow Y M) →ₗ[ℂ] SeamSpace S S' d d' (tensorPow Y M)'''
 
@@ -60,7 +60,7 @@ statement = '''For $k+m=M$ and $B\in\End{Y^{\otimes k}}$, the operator $\sum_{j=
 notes = '''H_{d,N} of L3 item 4. Upstream writes T^{-j}; T is unitary for a complete family of simple objects (seam-move.turn_unitary), so the adjoint is the inverse. Bonds across the seam are defined by this conjugation, not by a local formula.'''
 lean = "CategoryTheory.seamHamiltonian"
 lean_status = "project"
-uses = ["seam-turn", "seam-post", "tensor-power-iso", "adjoint"]
+uses = ["seam-space", "seam-turn", "seam-post", "tensor-power-iso", "adjoint"]
 lean_form = '''def seamHamiltonian (Y : C) {k m M : ℕ} (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k) :
     SeamSpace S S' d d' (tensorPow Y M) →ₗ[ℂ] SeamSpace S S' d d' (tensorPow Y M)'''
 
@@ -94,7 +94,7 @@ statement = '''For a finite family $z_1,\dots,z_m$ in the centre with pairings o
 notes = '''Ψ of L3 when the family has one object from each class of simple objects of the unitary centre. It is unitary then (seam-path-unitary.unitary).'''
 lean = "CategoryTheory.Center.seamMap"
 lean_status = "project"
-uses = ["seam-insertion"]
+uses = ["seam-space", "seam-insertion"]
 lean_form = '''def seamMap {m : ℕ} (Z : Fin m → Center C) (Z' : Fin m → C) [∀ i, ExactPairing (Z i).1 (Z' i)] (X : C) :
     (PiLp 2 fun i ↦ HomSpace (Z i).1 (Z' i) X ⊗[ℂ] HomSpace d d' (Z i).1) →ₗ[ℂ] SeamSpace S S' d d' X'''
 

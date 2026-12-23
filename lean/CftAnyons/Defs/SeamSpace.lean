@@ -182,7 +182,8 @@ def seamTurn (Y : C) : (M : ℕ) →
 
 /-- The Hamiltonian `∑ T^(-j) B₁ T^j` over `0 ≤ j < M` of the ring with a seam, where `B₁` is the
 bond term `B` on the first `k` cells and `T` the turn by one cell. The adjoint `T†` stands for the
-inverse; the turn is unitary. `db: seam-hamiltonian` -/
+inverse; the turn is unitary if `S` is a complete family of simple objects.
+`db: seam-hamiltonian` -/
 def seamHamiltonian (Y : C) {k m M : ℕ} (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k) :
     SeamSpace S S' d d' (tensorPow Y M) →ₗ[ℂ] SeamSpace S S' d d' (tensorPow Y M) :=
   ∑ j ∈ Finset.range M, (LinearMap.adjoint (seamTurn S S' d d' Y M) ^ j) ∘ₗ

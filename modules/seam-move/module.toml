@@ -2,14 +2,16 @@ id = "seam-move"
 title = "The seam move is the bend round the puncture"
 kind = "theorem"
 strand = "fusion"
-status = "open"
+status = "accepted"
+accepted_sha256 = "fe7c177e5e97aa5573be5e24fe6ab0769c2aa19dfe822a02cbce6b068635f7f5"
 rows = ["L3"]
 source_files = ["research/tube-paths.md"]
 source_commit = "a209bdb"
 lean_module = "CftAnyons.Results.Fusion.SeamMove"
+prover = "Claude Opus 5.6 (high)"
 review_waived = "research/reviews/tube-paths.md @ a209bdb"
 notes = '''For goal G7: L3 items 3 and 4. Follows the reviewed argument: the fusion-trace lemma, then A1 and A2 through the unitary of seam-path-unitary. formula shows that the seam move does not depend on the basis and has upstream's weight √(d_i/d_j) for isometric bases.
-bend, turn and full_turn hold for every object z with a unitary half-braiding, simple or not. The Hamiltonian needs neither B = B* nor 2k < N, which upstream assumes. Bonds across the seam are defined by conjugation with the turn; no local formula for them is claimed.'''
+bend, turn and hamiltonian hold for every object z of the centre, simple or not, also if the half-braiding is not unitary; full_turn for every z with a unitary half-braiding. The Hamiltonian needs neither B = B* nor 2k < N, which upstream assumes. Bonds across the seam are defined by conjugation with the turn; no local formula for them is claimed.'''
 
 [[input]]
 kind = "module"
@@ -58,6 +60,12 @@ kind = "module"
 name = "cyclic"
 ref = "spherical-trace.cyclic"
 type = '''trace Y Y' (g ≫ f) = trace X X' (f ≫ g) for standard solutions'''
+
+[[input]]
+kind = "module"
+name = "standard_exists"
+ref = "standard-duals-exist.exists"
+type = "ExactPairing.HasStandardDuals C"
 
 [[input]]
 kind = "definition"
@@ -125,18 +133,18 @@ type = '''(Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i, Fintype (K i)]
     (seamMove S S' d d' Y V f j : d ⊗ S j ⟶ S j ⊗ V ⊗ Y) =
       ∑ i, ∑ k, ((√(objDim (S i) (S' i) / objDim (S j) (S' j)) : ℝ) : ℂ) •
         (d ◁ γ i k ⊗≫ (f i : d ⊗ S i ⟶ S i ⊗ Y ⊗ V) ▷ Y ⊗≫ (γ i k)† ▷ (V ⊗ Y))'''
-statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Fix $j$ and for each $i$ a finite family of $\gamma\colon S_j\to S_i\otimes Y$ with $\adj\gamma\gamma^{\prime}=\delta_{\gamma\gamma^{\prime}}\one$ and $\sum_\gamma\gamma\adj\gamma x=x$ for every $x\colon S_j\to S_i\otimes Y$. The component at $j$ of the seam move of $f$ (\dref{seam-move}) is $\sum_i\sum_\gamma\sqrt{d_i/d_j}\,(\adj\gamma\otimes\one_{V\otimes Y})(f_i\otimes\one_Y)(\one_d\otimes\gamma)$.'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ simple objects with pairings. Fix $j$ and for each $i$ a finite family of $\gamma\colon S_j\to S_i\otimes Y$ with $\adj\gamma\gamma^{\prime}=\delta_{\gamma\gamma^{\prime}}\one$ and $\sum_\gamma\gamma\adj\gamma x=x$ for every $x\colon S_j\to S_i\otimes Y$. The component at $j$ of the seam move of $f$ (\dref{seam-move}) is $\sum_i\sum_\gamma\sqrt{d_i/d_j}\,(\adj\gamma\otimes\one_{V\otimes Y})(f_i\otimes\one_Y)(\one_d\otimes\gamma)$.'''
 lean = "CategoryTheory.seamMove_apply_eq_sum"
 
 [[output]]
 name = "bend"
-type = '''(z : Center C) (hz : z.2.IsUnitary) (z' Y Y' V : C)
+type = '''(z : Center C) (z' Y Y' V : C)
     [ExactPairing z.1 z'] [ExactPairing Y Y'] [IsStandard Y Y'] (k : z.1 ⟶ Y ⊗ V) (ψ : d ⟶ z.1) :
     seamMove S S' d d' Y V (seamInsert S S' d d' z z' (Y ⊗ V)
         ((k : HomSpace z.1 z' (Y ⊗ V)) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))) =
       seamInsert S S' d d' z z' (V ⊗ Y)
         ((bend ℂ z Y Y' V k : HomSpace z.1 z' (V ⊗ Y)) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))'''
-statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Let $z=(a,e)$ be in the centre with a unitary half-braiding and a pairing of $a$, and let $Y$ have a standard solution. The seam move (\dref{seam-move}) of $Y$ sends the insertion of $k\otimes\psi$ to the insertion of $(L_Yk)\otimes\psi$, with the bend map $L_Y$ (\dref{bend-map}), for $k\in\Hom a{Y\otimes V}$ and $\psi\in\Hom da$.'''
+statement = '''Let $\cat$ be a unitary fusion category (\dref{unitary-fusion-category}) and $S_1,\dots,S_n$ pairwise non-isomorphic simple objects with standard solutions (\dref{standard-solution}) such that every simple object is isomorphic to one of them. Let $z=(a,e)$ be in the centre with a pairing of $a$, and let $Y$ have a standard solution. The seam move (\dref{seam-move}) of $Y$ sends the insertion of $k\otimes\psi$ to the insertion of $(L_Yk)\otimes\psi$, with the bend map $L_Y$ (\dref{bend-map}), for $k\in\Hom a{Y\otimes V}$ and $\psi\in\Hom da$.'''
 lean = "CategoryTheory.Center.seamMove_seamInsert"
 
 [[output]]
@@ -166,7 +174,7 @@ lean = "CategoryTheory.seamTurn_unitary"
 
 [[output]]
 name = "turn"
-type = '''(z : Center C) (hz : z.2.IsUnitary) (z' Y Y' : C)
+type = '''(z : Center C) (z' Y Y' : C)
     [ExactPairing z.1 z'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (k : z.1 ⟶ tensorPow Y M)
     (ψ : d ⟶ z.1) :
     seamTurn S S' d d' Y M (seamInsert S S' d d' z z' (tensorPow Y M)
@@ -192,7 +200,7 @@ lean = "CategoryTheory.Center.seamTurn_pow_seamInsert"
 
 [[output]]
 name = "hamiltonian"
-type = '''[IsStandard d d'] (z : Center C) (hz : z.2.IsUnitary)
+type = '''[IsStandard d d'] (z : Center C)
     (z' Y Y' : C) [ExactPairing z.1 z'] [ExactPairing Y Y'] [IsStandard Y Y'] {k m M : ℕ}
     (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k) (x : z.1 ⟶ tensorPow Y M) (ψ : d ⟶ z.1) :
     seamHamiltonian S S' d d' Y h B (seamInsert S S' d d' z z' (tensorPow Y M)

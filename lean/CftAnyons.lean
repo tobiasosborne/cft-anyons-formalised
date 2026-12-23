@@ -388,6 +388,7 @@ import CftAnyons.ForMathlib.OrthogonalSubmoduleCut
 import CftAnyons.ForMathlib.OrthonormalColumns
 import CftAnyons.ForMathlib.OrthonormalDiagonal
 import CftAnyons.ForMathlib.OrthonormalDiagonalAlgebra
+import CftAnyons.ForMathlib.OrthonormalBasisSesquilinear
 import CftAnyons.ForMathlib.OscillatoryIntegral
 import CftAnyons.ForMathlib.PartialIsometryCode
 import CftAnyons.ForMathlib.PeriodicDilation

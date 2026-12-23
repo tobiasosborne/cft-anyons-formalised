@@ -43,6 +43,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i))
   (d d' : C) [ExactPairing d d'] (d₂ d₂' : C) [ExactPairing d₂ d₂']
 
+omit [∀ i, IsStandard (S i) (S' i)] in
 include hS in
 /-- The operator of a tube written with any family of isometric fusion bases.
 `module: tube-action.formula` -/
@@ -59,7 +60,7 @@ theorem seamTube_apply_eq_sum {c : C} (t : d₂ ⊗ c ⟶ c ⊗ d) (X : C) (j : 
 include hS hinj hall in
 /-- A tube acts on the block of a puncture through the multiplicity space.
 `module: tube-action.charge` -/
-theorem Center.seamTube_seamInsert (z : Center C) (hz : z.2.IsUnitary) (z' : C)
+theorem Center.seamTube_seamInsert (z : Center C) (z' : C)
     [ExactPairing z.1 z'] {c : C} (c' : C) [ExactPairing c c'] [IsStandard c c']
     (t : d₂ ⊗ c ⟶ c ⊗ d) {X : C} (k : z.1 ⟶ X) (ψ : d ⟶ z.1) :
     seamTube S S' d' d₂' t X (seamInsert S S' d d' z z' X
@@ -88,9 +89,10 @@ omit d d' d₂ d₂' [ExactPairing d d'] [ExactPairing d₂ d₂'] in
 include hS hinj hall in
 /-- The ring with a seam line `d` and the word `X` is the orthogonal sum over the simple objects `z`
 of the unitary centre of the punctured rings `Hom(z, X)`, each with the multiplicity space
-`Hom(d, z)`. The unitary is the insertion of the punctures. Morphisms of words, the turn and the
-Hamiltonian act on the punctured rings only, the full turn is a phase on each summand, and tubes act
-on the multiplicity spaces only. `module: tube-action.sectors` -/
+`Hom(d, z)`. The unitary is the insertion of the punctures. Morphisms of words, the seam move, the
+turn and the Hamiltonian act on the punctured rings only, the full turn is a phase on each summand,
+and tubes act on the multiplicity spaces only. A summand is zero if `Hom(d, z) = 0`. It is not
+claimed that the summands are irreducible or inequivalent. `module: tube-action.sectors` -/
 theorem Center.ring_sectors {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSubcategory)
     (Z' : Fin m → C) [∀ i, ExactPairing (Z i).obj.1 (Z' i)] [∀ i, IsStandard (Z i).obj.1 (Z' i)]
     (hZ : ∀ i, Simple (Z i)) (hZinj : ∀ i j, Nonempty (Z i ≅ Z j) → i = j)
@@ -110,6 +112,11 @@ theorem Center.ring_sectors {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSu
                 (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) X) ⊗ₜ[ℂ] ψ))) =
               Ψ d d' X₁ (PiLp.single 2 j
                 ((k ≫ t : HomSpace (Z j).obj.1 (Z' j) X₁) ⊗ₜ[ℂ] ψ))) ∧
+          (∀ (Y Y' V : C) [ExactPairing Y Y'] [IsStandard Y Y'] (k : (Z j).obj.1 ⟶ Y ⊗ V),
+            seamMove S S' d d' Y V (Ψ d d' (Y ⊗ V)
+                (PiLp.single 2 j ((k : HomSpace (Z j).obj.1 (Z' j) (Y ⊗ V)) ⊗ₜ[ℂ] ψ))) =
+              Ψ d d' (V ⊗ Y) (PiLp.single 2 j
+                ((bend ℂ (Z j).obj Y Y' V k : HomSpace (Z j).obj.1 (Z' j) (V ⊗ Y)) ⊗ₜ[ℂ] ψ))) ∧
           (∀ (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ)
               (k : (Z j).obj.1 ⟶ tensorPow Y M),
             seamTurn S S' d d' Y M (Ψ d d' (tensorPow Y M)
@@ -158,10 +165,10 @@ theorem Center.ring_sectors {m : ℕ} (Z : Fin m → (Center.isUnitary C).FullSu
   · intro j ψ
     simp only [hΨ, seamMap_single]
     exact ⟨fun X X₁ t k ↦ seamPost_seamInsert S S' d d' _ _ t k ψ,
-      fun Y Y' _ _ M k ↦ ⟨seamTurn_seamInsert S S' hS hinj hall d d' _ (Z j).property _ Y Y' M k ψ,
-        fun r l h B ↦
-          seamHamiltonian_seamInsert S S' hS hinj hall d d' _ (Z j).property _ Y Y' h B k ψ⟩,
+      fun Y Y' V _ _ k ↦ seamMove_seamInsert S S' hS hinj hall d d' _ _ Y Y' V k ψ,
+      fun Y Y' _ _ M k ↦ ⟨seamTurn_seamInsert S S' hS hinj hall d d' _ _ Y Y' M k ψ,
+        fun r l h B ↦ seamHamiltonian_seamInsert S S' hS hinj hall d d' _ _ Y Y' h B k ψ⟩,
       fun d₂ d₂' c c' _ _ _ _ t X k ↦
-        seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' _ (Z j).property _ c' t k ψ⟩
+        seamTube_seamInsert S S' hS hinj hall d d' d₂ d₂' _ _ c' t k ψ⟩
 
 end CategoryTheory

@@ -43,6 +43,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
   (hall : ∀ s : C, Simple s → ∃ i, Nonempty (s ≅ S i))
   (d d' : C) [ExactPairing d d']
 
+omit [∀ i, IsStandard (S i) (S' i)] in
 include hS in
 /-- The seam move written with any family of isometric fusion bases.
 `module: seam-move.formula` -/
@@ -58,7 +59,7 @@ theorem seamMove_apply_eq_sum (Y V : C) (j : Fin n) {K : Fin n → Type} [∀ i,
 
 include hS hinj hall in
 /-- The seam move acts on the block of a puncture as the bend map. `module: seam-move.bend` -/
-theorem Center.seamMove_seamInsert (z : Center C) (hz : z.2.IsUnitary) (z' Y Y' V : C)
+theorem Center.seamMove_seamInsert (z : Center C) (z' Y Y' V : C)
     [ExactPairing z.1 z'] [ExactPairing Y Y'] [IsStandard Y Y'] (k : z.1 ⟶ Y ⊗ V) (ψ : d ⟶ z.1) :
     seamMove S S' d d' Y V (seamInsert S S' d d' z z' (Y ⊗ V)
         ((k : HomSpace z.1 z' (Y ⊗ V)) ⊗ₜ[ℂ] (ψ : HomSpace d d' z.1))) =
@@ -92,7 +93,7 @@ theorem seamTurn_unitary [IsStandard d d'] (Y : C) (M : ℕ) :
 include hS hinj hall in
 /-- The turn of the ring with a seam acts on the block of a puncture as the inverse rotation.
 `module: seam-move.turn` -/
-theorem Center.seamTurn_seamInsert (z : Center C) (hz : z.2.IsUnitary) (z' Y Y' : C)
+theorem Center.seamTurn_seamInsert (z : Center C) (z' Y Y' : C)
     [ExactPairing z.1 z'] [ExactPairing Y Y'] [IsStandard Y Y'] (M : ℕ) (k : z.1 ⟶ tensorPow Y M)
     (ψ : d ⟶ z.1) :
     seamTurn S S' d d' Y M (seamInsert S S' d d' z z' (tensorPow Y M)
@@ -118,7 +119,7 @@ theorem Center.seamTurn_pow_seamInsert (z : Center C) (hz : z.2.IsUnitary) (z' Y
 include hS hinj hall in
 /-- The Hamiltonian of the ring with a seam acts on the block of a puncture as the Hamiltonian of
 the punctured ring. `module: seam-move.hamiltonian` -/
-theorem Center.seamHamiltonian_seamInsert [IsStandard d d'] (z : Center C) (hz : z.2.IsUnitary)
+theorem Center.seamHamiltonian_seamInsert [IsStandard d d'] (z : Center C)
     (z' Y Y' : C) [ExactPairing z.1 z'] [ExactPairing Y Y'] [IsStandard Y Y'] {k m M : ℕ}
     (h : k + m = M) (B : tensorPow Y k ⟶ tensorPow Y k) (x : z.1 ⟶ tensorPow Y M) (ψ : d ⟶ z.1) :
     seamHamiltonian S S' d d' Y h B (seamInsert S S' d d' z z' (tensorPow Y M)
