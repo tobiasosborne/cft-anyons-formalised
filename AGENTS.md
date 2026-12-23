@@ -160,8 +160,7 @@ Mathlib naming, style and docstrings. Reuse Mathlib before defining anything. Ge
 - **Provers and reviewers** edit only the files their task names. They do not commit to `main`,
   push or delegate.
 - **Subagents** (orchestrators, provers, reviewers, Lean provers and auditors) are Claude Opus 5.6 at effort high or
-  xhigh (Tobias, 2026-12-22, evening). A reviewer may also be GPT-6.2 Sol, for a second pair of eyes; Opus may review
-  Opus. No other models, and Sol does not prove or write Lean.
+  xhigh, and nothing else (Tobias, 2026-12-23). That holds for reviews too: a fresh Opus reviews Opus.
 - **Quota until Christmas** (Tobias, 2026-12-22, evening): the Claude quota is there to be used, so the weekly pace is no
   limit. The rule with its thresholds is in `STRANDS.md`. The cft-anyons thread draws on the same quota.
 
