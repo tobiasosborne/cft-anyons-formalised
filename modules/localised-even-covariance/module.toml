@@ -1,0 +1,323 @@
+id = "localised-even-covariance"
+title = "Diffeomorphism covariance of the even net of a fermionic standard localisation"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "ad480421e616a8f013e2ca24244794a74e8a3fd82e5281e096c93297e37d318d"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.LocalisedEvenCovariance"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''Exception granted by the advisor, briefs/goals-2026-12-23.md, ruling 1, goal G4: no upstream row.
+The arguments of majorana-implementers and majorana-diffeo-covariance for an abstract family of one-particle spaces. The isometries R_g are a hypothesis with the properties that spinor-diffeos.exists gives for one fermion. The last one, R_g = ±u(s) if g is the Möbius map of s, replaces the clause on complex linearity and the rigidity of the localised spaces, which does not hold for several fermions.
+Condition (iii) of the definition is fixed-arc-implementers.commutant.'''
+
+[[input]]
+kind = "definition"
+ref = "circle-net-haag-dual"
+
+[[input]]
+kind = "definition"
+ref = "fermionic-localisation"
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "even-algebra"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-local-implementers"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-projective-continuity"
+
+[[input]]
+kind = "definition"
+ref = "diffeomorphism-covariant-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-diffeo-group"
+
+[[input]]
+kind = "definition"
+ref = "circle-turn-point"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "proper-arc-image"
+
+[[input]]
+kind = "definition"
+ref = "complementary-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "module"
+name = "haag"
+ref = "localised-even-duality.haag"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V) (hc : IsFockRep c Ω)
+    (hj : IsEvenPart c Ω j) {A : CircleNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I)) : A.IsHaagDual'''
+
+[[input]]
+kind = "module"
+name = "exists"
+ref = "shale-stinespring.exists"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    (R : h ≃ₗᵢ[ℝ] h₂) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hR : Summable fun i ↦ ‖R (e i) + Complex.I • R (Complex.I • e i)‖ ^ 2) :
+    ∃ U : F ≃ₗᵢ[ℂ] F₂, ∀ f x, U (c f x) = c₂ (R f) (U x)'''
+
+[[input]]
+kind = "module"
+name = "unique"
+ref = "shale-stinespring.unique"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {h₂ F₂ : Type*}
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂] [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {R : h → h₂} {U V : F ≃ₗᵢ[ℂ] F₂}
+    (hU : ∀ f x, U (c f x) = c₂ (R f) (U x)) (hV : ∀ f x, V (c f x) = c₂ (R f) (V x)) :
+    ∃ z : ℂ, ‖z‖ = 1 ∧ ∀ x, V x = z • U x'''
+
+[[input]]
+kind = "module"
+name = "connected"
+ref = "implementer-continuity.connected"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) {j₂ : H₂ →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂)
+    {X : Type*} [TopologicalSpace X] [PreconnectedSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂)
+    {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hd : ∀ s₀, Tendsto (fun s ↦ ∑' i, ‖(R s₀).symm (R s (e i)) +
+      Complex.I • (R s₀).symm (R s (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    {s₁ : X} (h₁ : ∑' i, ‖R s₁ (e i) + Complex.I • R s₁ (Complex.I • e i)‖ₑ ^ 2 < 4)
+    (s : X) (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R s f) (U x)) :
+    ∃ V : H ≃ₗᵢ[ℂ] H₂, ∀ x, j₂ (V x) = U (j x)'''
+
+[[input]]
+kind = "module"
+name = "continuous"
+ref = "implementer-continuity.continuous"
+type = '''{h h₂ F F₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
+    {X : Type*} [TopologicalSpace X] (R : X → h ≃ₗᵢ[ℝ] h₂) (U : X → F ≃ₗᵢ[ℂ] F₂)
+    (hU : ∀ s f x, U s (c f x) = c₂ (R s f) (U s x)) (s₀ : X)
+    (hR : ∀ f, ContinuousAt (fun s ↦ R s f) s₀) {ι : Type*} (e : HilbertBasis ι ℂ h)
+    (hd : Tendsto (fun s ↦ ∑' i, ‖(R s₀).symm (R s (e i)) +
+      Complex.I • (R s₀).symm (R s (Complex.I • e i))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    (ξ : F) (η : F₂) : ContinuousAt (fun s ↦ ‖inner ℂ η (U s ξ)‖) s₀'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ P : F →L[ℂ] F, IsSelfAdjoint P ∧ P * P = 1 ∧ P Ω = Ω ∧ ∀ f, P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j)
+    {P : F →L[ℂ] F} (hP : P Ω = Ω) (hPc : ∀ f, P * c f = -(c f * P)) (x : F) :
+    (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
+
+[[input]]
+kind = "module"
+name = "unitary"
+ref = "fock-representation-rules.unitary"
+type = '''{h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) :
+    ∃ Γ : unitary (h →L[ℂ] h) →* unitary (F →L[ℂ] F),
+      (∀ u, (Γ u : F →L[ℂ] F) Ω = Ω ∧
+        ∀ f, (Γ u : F →L[ℂ] F) * c f = c ((u : h →L[ℂ] h) f) * (Γ u : F →L[ℂ] F)) ∧
+      ∀ {X : Type*} [TopologicalSpace X] (u : X → unitary (h →L[ℂ] h)),
+        (∀ f, Continuous fun x ↦ (u x : h →L[ℂ] h) f) →
+        ∀ ξ, Continuous fun x ↦ (Γ (u x) : F →L[ℂ] F) ξ'''
+
+[[input]]
+kind = "module"
+name = "covariance"
+ref = "even-algebra-rules.covariance"
+type = '''{h h₂ F F₂ H H₂ : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup h₂] [InnerProductSpace ℂ h₂]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup F₂] [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {c₂ : h₂ →ₗ[ℝ] (F₂ →L[ℂ] F₂)}
+    {j : H →ₗᵢ[ℂ] F} {j₂ : H₂ →ₗᵢ[ℂ] F₂}
+    {R : h → h₂} (U : F ≃ₗᵢ[ℂ] F₂) (hU : ∀ f x, U (c f x) = c₂ (R f) (U x))
+    (V : H ≃ₗᵢ[ℂ] H₂) (hV : ∀ x, j₂ (V x) = U (j x)) (W : Set h) :
+    V.conjStarAlgEquiv '' (evenAlgebra c j W : Set (H →L[ℂ] H)) =
+      (evenAlgebra c₂ j₂ (R '' W) : Set (H₂ →L[ℂ] H₂))'''
+
+[[input]]
+kind = "module"
+name = "generator"
+ref = "even-algebra-rules.generator"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F} (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (f g : h) (x : H) :
+    j (adjoint j.toContinuousLinearMap (c f (c g (j x)))) = c f (c g (j x))'''
+
+[[input]]
+kind = "module"
+name = "invariant"
+ref = "even-algebra-rules.invariant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω)
+    {j : H →ₗᵢ[ℂ] F} (hj : IsEvenPart c Ω j) (f g : h) (x : H) :
+    c f (c g (j x)) ∈ Set.range j'''
+
+[[input]]
+kind = "module"
+name = "commutant"
+ref = "even-algebra-rules.commutant"
+type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) (V : Set h) (T : H →L[ℂ] H) :
+    T ∈ (evenAlgebra c j V).commutant ↔
+      ∀ f ∈ V, ∀ g ∈ V, ∀ x, c f (c g (j (T x))) = j (T (adjoint j.toContinuousLinearMap (c f (c g (j x)))))'''
+
+[[input]]
+kind = "module"
+name = "fixed_arc_implementers_commutant"
+ref = "fixed-arc-implementers.commutant"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) {G : Subgroup (OnePoint ℝ ≃ₜ OnePoint ℝ)} {U : G → unitary (H →L[ℂ] H)}
+    (hU : LocalImplementers A.toCircleNet G U) (g : G) (I : ProperArc)
+    (hg : ∀ p ∈ (I : Set (OnePoint ℝ)), g.val p = p) :
+    (U g : H →L[ℂ] H) ∈ (A.algebras I).commutant'''
+
+[[input]]
+kind = "module"
+name = "mem"
+ref = "mobius-diffeo.mem"
+type = '''(m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) :
+    ∃ g : circleDiffeoGroup, ∀ p, g.val p = m • p'''
+
+[[output]]
+name = "covariant"
+type = '''{h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {V : Set (OnePoint ℝ) → ClosedSubmodule ℝ h}
+    {F H : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
+    (hV : IsFermionicLocalisation V)
+    (u : Matrix.SpecialLinearGroup (Fin 2) ℝ →* unitary (h →L[ℂ] h))
+    {κ : Type*} (e : HilbertBasis κ ℂ h)
+    (R : circleDiffeoGroup → (h ≃ₗᵢ[ℝ] h))
+    (hRV : ∀ (g : circleDiffeoGroup) (S : Set (OnePoint ℝ)) (x : h),
+      R g x ∈ V (g.val '' S) ↔ x ∈ V S)
+    (hRmul : ∀ g g' : circleDiffeoGroup, ∃ σ : ℤˣ, ∀ x, R g (R g' x) = σ • R (g * g') x)
+    (hRloc : ∀ (g : circleDiffeoGroup) (I : ProperArc),
+      closure {p | g.val p ≠ p} ⊆ (I : Set (OnePoint ℝ)) →
+        ∃ σ : ℤˣ, ∀ x ∈ V I.compl, R g x = σ • x)
+    (hRsum : ∀ g : circleDiffeoGroup,
+      Summable fun k ↦ ‖R g (e k) + Complex.I • R g (Complex.I • e k)‖ ^ 2)
+    (hRfam : ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : (Fin n → ℝ) → ℝ → ℝ)
+      (d : S → circleDiffeoGroup),
+      (∀ s ∈ S, ∀ t : ℝ, ContDiffAt ℝ ∞ (fun p : (Fin n → ℝ) × ℝ ↦ Φ p.1 p.2) (s, t)) →
+      (∀ (s : S) (t : ℝ), (d s).val (circleTurnPoint t) = circleTurnPoint (Φ s t)) →
+      (∃ σ : S → ℤˣ, ∀ x, Continuous fun s : S ↦ σ s • R (d s) x) ∧
+      ∀ s₀ : S, Tendsto (fun s : S ↦ ∑' k, ‖(R (d s₀)).symm (R (d s) (e k)) +
+          Complex.I • (R (d s₀)).symm (R (d s) (Complex.I • e k))‖ₑ ^ 2) (𝓝 s₀) (𝓝 0))
+    (hRu : ∀ (g : circleDiffeoGroup) (s : Matrix.SpecialLinearGroup (Fin 2) ℝ),
+      (∀ p, g.val p = (s : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) • p) →
+        ∃ σ : ℤˣ, ∀ x, R g x = σ • (u s : h →L[ℂ] h) x)
+    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H}
+    (hA : ∀ I : ProperArc, A.algebras I = evenAlgebra c j (V I))
+    (hU : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (W : F →L[ℂ] F),
+        W Ω = Ω → (∀ f, W * c f = c ((u g : h →L[ℂ] h) f) * W) →
+          ∀ x, j ((A.U (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) x) =
+            W (j x)) :
+    A.IsDiffeomorphismCovariant'''
+statement = '''Let $h$ be a complex Hilbert space, $V$ a fermionic standard localisation of $h$ on the circle \dref{fermionic-localisation}, $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation} and $j\colon H\to F$ an even part \dref{fock-even-part}. Let $u$ be a homomorphism of $SL(2,\RR)$ into the unitary group of $h$ \dref{unitary}, $(e_k)$ a Hilbert basis of $h$ and $R_g$, $g\in\CircDiff$ \dref{circle-diffeo-group}, real-linear isometries of $h$ onto itself such that the following holds.
+
+(a) $R_gx\in V(gS)$ if and only if $x\in V(S)$, for every $g$, every set $S$ of points of the circle and every $x\in h$.
+
+(b) For all $g,g'\in\CircDiff$ there is a sign $\sigma$ with $R_gR_{g'}=\sigma R_{gg'}$.
+
+(c) If the closure of $\{p : gp\ne p\}$ lies in a proper arc $I$ \dref{proper-circle-arc}, then there is a sign $\sigma$ with $R_gx=\sigma x$ for all $x\in V(\NetArcCompl{I})$ \dref{complementary-circle-arc}.
+
+(d) $\sum_k\norm{R_ge_k+\ii R_g(\ii e_k)}^2<\infty$ for every $g$.
+
+(e) Let $S\subseteq\RR^n$, let $\Phi\colon\RR^n\times\RR\to\RR$ be smooth at each point of $S\times\RR$ and let $d_s\in\CircDiff$, $s\in S$, satisfy $d_s(\TurnPt{t})=\TurnPt{\Phi(s,t)}$ for all $s\in S$ and $t\in\RR$ \dref{circle-turn-point}. Then there are signs $\sigma_s$, $s\in S$, such that $s\mapsto\sigma_sR_{d_s}x$ is continuous on $S$ for every $x$, and for every $s_0\in S$, $\sum_k\norm{R_{d_{s_0}}^{-1}R_{d_s}e_k+\ii R_{d_{s_0}}^{-1}R_{d_s}(\ii e_k)}^2\to0$ as $s\to s_0$ in $S$, where the sums are in $[0,\infty]$.
+
+(f) If $g\in\CircDiff$ and $s\in SL(2,\RR)$ satisfy $gp=sp$ for all points $p$ of the circle, where $s$ acts through its class in $\NetMobius$ \dref{net-mobius-group} \dref{net-mobius-action}, then there is a sign $\sigma$ with $R_gx=\sigma u(s)x$ for all $x\in h$.
+
+Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net}, with representation $U$, such that $A(I)=\EvenAlg{c}{V(I)}$ for every proper arc $I$ \dref{even-algebra}. Suppose that $jU(g)=Wj$ whenever $g\in SL(2,\RR)$ and $W\in\BH{F}$ satisfy $W\Omega=\Omega$ and $Wc(f)=c(u(g)f)W$ for all $f\in h$, where $U(g)$ is the value of $U$ at the class of $g$. Then $A$ is diffeomorphism covariant \dref{diffeomorphism-covariant-net}.'''
+lean = "CftAnyons.IsFermionicLocalisation.isDiffeomorphismCovariant"
