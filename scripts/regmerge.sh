@@ -24,7 +24,8 @@ mkdir -p "$W/lean/scratch"
 exec {mfd}>"$ROOT/.git/merge.lock"
 if [ "${CFTAF_ALONE:-0}" != 1 ]; then
   ticket=$(TRAIN_PID=$$ python3 -B "$ROOT/scripts/train.py" ticket "$branch" "$sha" "$CHECKER" "$by" "$@")
-  flock -n "$mfd" || { echo "regmerge.sh: waiting for the merge lock"; flock "$mfd"; }
+  # Until we have the lock, or until another group has taken this branch and written the result.
+  flock -n "$mfd" || { echo "regmerge.sh: waiting for the merge lock"; until [ -e "$ticket/result" ] || flock -w 5 "$mfd"; do :; done; }
   rc=0; CFTAF_LOCKED=1 python3 -B "$ROOT/scripts/train.py" run "$ticket" || rc=$?
   [ "$rc" != 0 ] || exit 0
   [ "$rc" != 3 ] || { echo "gate failed, nothing merged"; exit 1; }
