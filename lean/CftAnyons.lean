@@ -668,6 +668,7 @@ import CftAnyons.Results.Fermion.MajoranaRing
 import CftAnyons.Results.Fermion.MajoranaRingEnergy
 import CftAnyons.Results.Fermion.MajoranaSplit
 import CftAnyons.Results.Fermion.MajoranaTwoInterval
+import CftAnyons.Results.Fermion.MultipletFockVirasoro
 import CftAnyons.Results.Fermion.OddPartRules
 import CftAnyons.Results.Fermion.ShaleStinespring
 import CftAnyons.Results.Fusion.AngularCollars
@@ -1066,6 +1067,7 @@ import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
 import CftAnyons.Results.Nets.MultipletDiffeos
 import CftAnyons.Results.Nets.MultipletSymmetries
+import CftAnyons.Results.Nets.MultipletVirasoro
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.PositiveTranslations

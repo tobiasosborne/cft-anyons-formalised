@@ -103,8 +103,8 @@ theorem virasoro_sum_zero_eigenvectors (hc : IsFockRep c Ω) {j : H →ₗᵢ[�
 space that fix the vacuum and intertwine the field with `R t`. If the derivative of
 `t ↦ R t (e (n, i))` at `0` is
 `i (x (n + 1 / 2) e (n, i) + y n e (n - 1, i) + z (n + 1) e (n + 1, i))` for every `n` and `i`, then
-the derivative of `t ↦ W t v` at `0` is `i ∑ i, (x L 0 + y L 1 + z L (-1)) v` for every `v` of finite
-energy. `module: multiplet-fock-virasoro.derivative` -/
+the derivative of `t ↦ W t v` at `0` is `i ∑ i, (x L 0 + y L 1 + z L (-1)) v` for every `v` of
+finite energy. `module: multiplet-fock-virasoro.derivative` -/
 theorem hasDerivAt_sum_of_intertwine (hc : IsFockRep c Ω) (hψ : ∀ i, IsFermionModes 1 (ψ i))
     (hψc : ∀ i k v, (ψ i k v : F) = fieldMode c (fun n ↦ e (n, i)) k v)
     {R : ℝ → h →L[ℂ] h} {W : ℝ → F →L[ℂ] F}

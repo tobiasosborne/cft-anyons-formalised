@@ -5,24 +5,20 @@ Authors: Tobias Osborne
 -/
 module
 
-public import CftAnyons.Defs.CompletelyRationalNet
 public import CftAnyons.Defs.EvenAlgebra
 public import CftAnyons.Defs.FermionModes
 public import CftAnyons.Defs.FockModes
 public import CftAnyons.Defs.FockRepresentation
 public import CftAnyons.Defs.LocalMobiusNet
-public import CftAnyons.Defs.MajoranaMultipletSpace
+public import CftAnyons.Defs.MajoranaSpace
 public import CftAnyons.Defs.RotationWeightSpace
-public import CftAnyons.Defs.StripUnitary
 public import CftAnyons.Defs.Virasoro
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.MultipletFockVirasoro
-import CftAnyons.Results.Nets.LocalisedEvenNet
 import CftAnyons.Results.Nets.MajoranaMultiplet
-import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.RotationWeights
 import CftAnyons.Results.Nets.SpinorMobius
@@ -51,9 +47,9 @@ attribute [local instance] LieRing.ofAssociativeRing
 /-- **The Virasoro algebra on the vacuum space of the even part of finitely many real free
 fermions.** Let `ι` be a finite set. Let `A` be a net on the even part of the Fock space of the
 fermions `i : ι` whose vacuum is that of the Fock space and whose Möbius representation comes from
-the second quantisations of the maps that apply one complex-linear map `r` in every component, where
-`r` moves the localisation of a single fermion as the Möbius maps do. A net with these properties
-exists for every nonempty `ι` by `exists_multiplet_net`. On the sum of the weight spaces of its
+the second quantisations of the maps that apply one complex-linear map `s` in every component, where
+`s` moves the localisation of a single fermion as the Möbius maps do. For nonempty `ι` the net of
+`module: multiplet-completely-rational.net` satisfies this. On the sum of the weight spaces of its
 rotations there are operators `L n` which are the restrictions of the sums over `i` of the quadratic
 operators of the modes of the fermions. They satisfy the Virasoro relations with the central element
 `N / 2`, where `N` is the number of the fermions, and `L n` is adjoint to `L (-n)`. The vacuum lies
@@ -69,11 +65,13 @@ theorem exists_isVirasoro_rotationWeightSpace_multiplet (ι : Type*) [Fintype ι
     {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
     (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) {A : LocalMobiusNet H} (hΩ : j A.vacuum = Ω)
     (hU : ∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
-      (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
+      (s : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2)
+      (r : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ]
+        PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
       (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
-        r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
-      W Ω = Ω → (∀ f, W * c f = c (WithLp.toLp 2 fun i ↦ r (f i)) * W) →
-        ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
+        s x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
+      (∀ x i, r x i = s (x i)) →
+      W Ω = Ω → (∀ f, W * c f = c (r f) * W) → ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) :
     ∃ L : ℤ → Module.End ℂ (⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H),
       Dense ((⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H) : Set H) ∧
       IsVirasoro ℂ L (((Fintype.card ι : ℂ) / 2) • (1 : Module.End ℂ _)) ∧
@@ -104,36 +102,9 @@ theorem exists_isVirasoro_rotationWeightSpace_multiplet (ι : Type*) [Fintype ι
 
 universe u
 
-/-- **A completely rational net with the hypotheses of
-`exists_isVirasoro_rotationWeightSpace_multiplet`.** Let `ι` be a finite nonempty set. There is a net
-on the even part of the Fock space of the real free fermions `i : ι` whose algebra of an arc is the
-even algebra of the one-particle vectors localised in the arc, whose vacuum is that of the Fock
-space, and whose Möbius representation comes from the second quantisations of the maps that apply in
-every component one complex-linear map which moves the localisation of a single fermion as the Möbius
-map does. With its rotations and a heat `X` that generates them it is a completely rational vacuum
-net. `module: multiplet-virasoro.net` -/
-theorem exists_multiplet_net (ι : Type) [Fintype ι] [Nonempty ι] {F H : Type u}
-    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
-    (hc : IsFockRep c Ω) (hj : IsEvenPart c Ω j) :
-    ∃ (A : LocalMobiusNet H) (X : H →L[ℂ] H),
-      (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaMultipletSpace ι I)) ∧
-      j A.vacuum = Ω ∧
-      (∀ (m : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ)
-        (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℂ] lp (fun _ : ℕ ↦ ℂ) 2) (W : F →L[ℂ] F),
-        (∀ (S : Set (OnePoint ℝ)) (x : lp (fun _ : ℕ ↦ ℂ) 2),
-          r x ∈ majoranaSpace ((fun p ↦ m • p) '' S) ↔ x ∈ majoranaSpace S) →
-        W Ω = Ω → (∀ f, W * c f = c (WithLp.toLp 2 fun i ↦ r (f i)) * W) →
-          ∀ x, j ((A.U m : H →L[ℂ] H) x) = W (j x)) ∧
-      IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
-      ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t := by
-  sorry
-
-/-- The two results together: for every number `N ≥ 1` of real free fermions there is a completely
-rational net, and on the vectors of finite energy of its space there is a representation of the
-Virasoro algebra with the central element `N / 2`. -/
-example (ι : Type) [Fintype ι] [Nonempty ι] {F H : Type u}
+/-- The net of the even part of the real free fermions indexed by a finite nonempty set satisfies
+the hypotheses of the theorem. -/
+example (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] {F H : Type u}
     [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {c : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F} {j : H →ₗᵢ[ℂ] F}
@@ -142,8 +113,8 @@ example (ι : Type) [Fintype ι] [Nonempty ι] {F H : Type u}
       IsCompletelyRationalVacuumNet A.toCircleNet (fun x ↦ A.U (mobiusRot (2 * Real.pi * x))) X ∧
       ∃ L : ℤ → Module.End ℂ (⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H),
         IsVirasoro ℂ L (((Fintype.card ι : ℂ) / 2) • (1 : Module.End ℂ _)) := by
-  classical
-  obtain ⟨A, X, -, hΩ, hU, hA, -⟩ := exists_multiplet_net ι hc hj
+  obtain ⟨A, X, -, -, hΩ, -, -, -, -, hA, -, -, -, hU⟩ :=
+    exists_isCompletelyRationalVacuumNet_multiplet ι hc hj
   obtain ⟨L, -, hL, -⟩ := exists_isVirasoro_rotationWeightSpace_multiplet ι hc hj hΩ hU
   exact ⟨A, X, hA, L, hL⟩
 

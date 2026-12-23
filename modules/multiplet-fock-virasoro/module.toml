@@ -1,0 +1,195 @@
+id = "multiplet-fock-virasoro"
+title = "The Virasoro algebra on the Fock space of finitely many real free fermions"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Fermion.MultipletFockVirasoro"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G13 (message of the advisor of 2026-12-23; ruling 1 of briefs/goals-2026-12-23.md).
+The case of finitely many fermions, a part of point 4 of goal G13. The definitions are those of the case of one fermion. A theorem on operators on a dense subspace of the Fock space. It is a representation of the Virasoro algebra with the central element N/2 for N fermions. It is not a statement on the central charge of a net.
+ι may be empty: then h = 0, F = ℂΩ, D = F and every L_n is 0.
+Paper argument. Restriction: for i ≠ i' the modes ψ^i_k and ψ^{i'}_l anticommute, because e_{n,i} and e_{m,i'} are orthogonal. So ψ^i_k maps the space D_{i'} of the vectors with finitely many modes of i' into itself, and it maps D_i into itself by fock-modes.modes for the orthonormal sequence e_{·,i}. So it maps D = ⋂ D_i into itself, and the relations of the modes restrict.
+Words: a vector is in D if and only if it is mapped to zero by the annihilation operators of all but finitely many e_{n,i}, since ι is finite. For nonempty ι choose a bijection σ of ℕ onto ℕ × ι. Then D is the space of the vectors with finitely many modes along the Hilbert basis e_{σ(n)}. So fock-modes.span and fock-modes.dense apply: D is dense and is the span of the words in the creation operators a*(e_{n,i}) applied to Ω. For empty ι the only word is Ω.
+main: fermion-virasoro.sum gives the relations with N/2, fermion-virasoro.adjoint and .vacuum the next two claims for every i. For n = −1 the vacuum is mapped to zero because the energies are half-integers. L^i_0 multiplies a word by the sum of the n + 1/2 over its letters (n, i) with this i, by fermion-virasoro.mode, [L^i_m, a*(e_{n,i'})] = 0 for i' ≠ i, and L^i_0Ω = 0. So L_0 multiplies a word by the sum of all its energies.
+rotation, energies, derivative: the proofs of fock-virasoro and fock-generators with words in the letters (n, i). For rotation both sides say that v is orthogonal to every word whose energy is not E. Such a v is in D, because a vector ψ^i_kv, k ≥ 0, is orthogonal to all words if k + 1/2 > |E|. The words of energy 1/2 are a*(e_{0,i})Ω = c(e_{0,i})Ω.
+Tested in exact arithmetic for two fermions.'''
+
+[[input]]
+kind = "module"
+name = "mode"
+ref = "fermion-virasoro.mode"
+type = '''⁅L m, ψ k⁆ = -(m / 2 + (k + ε / 2)) • ψ (k + m)'''
+
+[[input]]
+kind = "module"
+name = "vacuum"
+ref = "fermion-virasoro.vacuum"
+type = '''if ψ k Ω = 0 for all k with 0 < 2 k + ε, then L n Ω = 0 for n ≥ 1, L 0 Ω = 0 for odd ε, and L (-1) Ω = 0 for odd ε'''
+
+[[input]]
+kind = "module"
+name = "sum"
+ref = "fermion-virasoro.sum"
+type = '''for finitely many families of modes that anticommute with each other the sums ∑ i, L n satisfy the Virasoro relations with the central element (card ι / 2) • 1'''
+
+[[input]]
+kind = "module"
+name = "adjoint"
+ref = "fermion-virasoro.adjoint"
+type = '''if ψ k and ψ (-k - ε) are adjoint to each other, then so are L n and L (-n)'''
+
+[[input]]
+kind = "module"
+name = "modes"
+ref = "fock-modes.modes"
+type = '''the modes along an orthonormal sequence restrict to finiteModeSpace, satisfy IsFermionModes 1 there and are adjoint to each other; Ω lies in the subspace, and the modes k ≥ 0 map it to zero'''
+
+[[input]]
+kind = "module"
+name = "span"
+ref = "fock-modes.span"
+type = '''finiteModeSpace is the span of the words in a*(e_n) applied to Ω'''
+
+[[input]]
+kind = "module"
+name = "dense"
+ref = "fock-modes.dense"
+type = '''finiteModeSpace is dense'''
+
+[[input]]
+kind = "module"
+name = "anticommutator"
+ref = "fock-representation-rules.anticommutator"
+type = '''c f * c g + c g * c f = 2 Re ⟪f, g⟫ • 1'''
+
+[[input]]
+kind = "module"
+name = "exists_parity"
+ref = "fock-representation-rules.exists_parity"
+type = '''there is a self-adjoint P with P * P = 1, P Ω = Ω and P * c f = -(c f * P)'''
+
+[[input]]
+kind = "module"
+name = "parity"
+ref = "fock-representation-rules.parity"
+type = '''for P with P Ω = Ω and P * c f = -(c f * P): v ∈ Set.range j ↔ P v = v, and v ∈ (range j)ᗮ ↔ P v = -v'''
+
+[[input]]
+kind = "definition"
+ref = "fock-representation"
+
+[[input]]
+kind = "definition"
+ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "field-annihilation"
+
+[[input]]
+kind = "definition"
+ref = "field-creation"
+
+[[input]]
+kind = "definition"
+ref = "field-mode"
+
+[[input]]
+kind = "definition"
+ref = "finite-mode-space"
+
+[[input]]
+kind = "definition"
+ref = "fermion-modes"
+
+[[input]]
+kind = "definition"
+ref = "fermion-virasoro-operators"
+
+[[input]]
+kind = "definition"
+ref = "virasoro-relations"
+
+[[output]]
+name = "main"
+type = '''{ι : Type*} [Fintype ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    (hc : IsFockRep c Ω) (e : HilbertBasis (ℕ × ι) ℂ h) :
+    let D := ⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i))
+    ∃ (ψ : ι → ℤ → Module.End ℂ D) (hψ : ∀ i, IsFermionModes 1 (ψ i)),
+      (∀ i k v, (ψ i k v : F) = fieldMode c (fun n ↦ e (n, i)) k v) ∧
+      Dense (D : Set F) ∧
+      IsVirasoro ℂ (fun n ↦ ∑ i, (hψ i).virasoro n)
+        (((Fintype.card ι : ℂ) / 2) • (1 : Module.End ℂ D)) ∧
+      (∀ n v w, inner ℂ ((∑ i, (hψ i).virasoro n) v) w =
+        inner ℂ v ((∑ i, (hψ i).virasoro (-n)) w)) ∧
+      (∃ hΩ : Ω ∈ D, ∀ n : ℤ, -1 ≤ n → (∑ i, (hψ i).virasoro n) ⟨Ω, hΩ⟩ = 0) ∧
+      ⨆ n : ℕ, Module.End.eigenspace (∑ i, (hψ i).virasoro 0) ((n : ℂ) / 2) = ⊤'''
+statement = '''Let $\iota$ be a finite set and $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $(e_{n,i})_{(n,i)\in\NN\times\iota}$ be a Hilbert basis of $h$. For $i\in\iota$ let $\psi^i_k\in\BH{F}$, $k\in\ZZ$, be the modes of $c$ along the sequence $e_{0,i},e_{1,i},\dots$ \dref{field-mode}, and let $D\subseteq F$ be the space of the vectors that lie for every $i\in\iota$ in the space of the vectors with finitely many modes for $(\psi^i_k)_k$ \dref{finite-mode-space}. For every $i\in\iota$ the $\psi^i_k$ map $D$ into itself, and their restrictions to $D$ are the modes of one real fermion with the energies $k+\frac12$ \dref{fermion-modes}. Let $L^i_n\colon D\to D$ be their operators \dref{fermion-virasoro-operators} and $L_n=\sum_{i\in\iota}L^i_n$. Then $D$ is dense in $F$. The family $(L_n)_{n\in\ZZ}$ satisfies the Virasoro relations with the central element $\frac{\card{\iota}}2\one$ \dref{virasoro-relations}, $\ip{L_nv}{w}=\ip{v}{L_{-n}w}$ for all $n\in\ZZ$ and $v,w\in D$, and $\Omega\in D$ with $L_n\Omega=0$ for all $n\ge-1$. The space $D$ is the linear span of the eigenvectors of $L_0$ with eigenvalues in $\{0,\frac12,1,\frac32,\dots\}$.'''
+lean = "CftAnyons.IsFockRep.exists_virasoro_sum"
+
+[[output]]
+name = "rotation"
+type = '''{ι : Type*} [Fintype ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    {e : HilbertBasis (ℕ × ι) ℂ h}
+    {ψ : ι → ℤ → Module.End ℂ (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)}
+    (hc : IsFockRep c Ω) (hψ : ∀ i, IsFermionModes 1 (ψ i))
+    (hψc : ∀ i k v, (ψ i k v : F) = fieldMode c (fun n ↦ e (n, i)) k v)
+    {r : ℝ → h →L[ℂ] h} {W : ℝ → F →L[ℂ] F}
+    (hr : ∀ (θ : ℝ) (n : ℕ) (i : ι),
+      r θ (e (n, i)) = Complex.exp ((n + 1 / 2) * θ * Complex.I) • e (n, i))
+    (hWΩ : ∀ θ, W θ Ω = Ω) (hW : ∀ θ f, W θ * c f = c (r θ f) * W θ) (E : ℂ) (v : F) :
+    (∃ w : (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F),
+      (w : F) = v ∧ (∑ i, (hψ i).virasoro 0) w = E • w) ↔
+      ∀ θ : ℝ, W θ v = Complex.exp (E * θ * Complex.I) • v'''
+statement = '''Let $\iota$ be a finite set and $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $(e_{n,i})_{(n,i)\in\NN\times\iota}$ be a Hilbert basis of $h$. For $i\in\iota$ let $\psi^i_k\in\BH{F}$, $k\in\ZZ$, be the modes of $c$ along the sequence $e_{0,i},e_{1,i},\dots$ \dref{field-mode}, and let $D\subseteq F$ be the space of the vectors that lie for every $i\in\iota$ in the space of the vectors with finitely many modes for $(\psi^i_k)_k$ \dref{finite-mode-space}. For every $i\in\iota$ the $\psi^i_k$ map $D$ into itself, and their restrictions to $D$ are the modes of one real fermion with the energies $k+\frac12$ \dref{fermion-modes}. Let $L^i_n\colon D\to D$ be their operators \dref{fermion-virasoro-operators} and $L_n=\sum_{i\in\iota}L^i_n$. For every $\theta\in\RR$ let $r_\theta\in\BH{h}$ with $r_\theta e_{n,i}=\ee^{\ii(n+1/2)\theta}e_{n,i}$ for all $n\in\NN$ and $i\in\iota$, and $W_\theta\in\BH{F}$ with $W_\theta\Omega=\Omega$ and $W_\theta c(f)=c(r_\theta f)W_\theta$ for all $f\in h$. Let $E\in\CC$ and $v\in F$. Then $v\in D$ and $L_0v=Ev$ if and only if $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$.'''
+lean = "CftAnyons.IsFockRep.virasoro_sum_zero_eq_smul_iff"
+
+[[output]]
+name = "energies"
+type = '''{ι : Type*} [Fintype ι] {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    {e : HilbertBasis (ℕ × ι) ℂ h}
+    {ψ : ι → ℤ → Module.End ℂ (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)}
+    (hc : IsFockRep c Ω) {j : H →ₗᵢ[ℂ] F}
+    (hj : IsEvenPart c Ω j) (hψ : ∀ i, IsFermionModes 1 (ψ i))
+    (hψc : ∀ i k v, (ψ i k v : F) = fieldMode c (fun n ↦ e (n, i)) k v)
+    (v : (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)) :
+    ((∑ i, (hψ i).virasoro 0) v = 0 ↔ ∃ z : ℂ, (v : F) = z • Ω) ∧
+      ((∑ i, (hψ i).virasoro 0) v = (1 / 2 : ℂ) • v ↔
+        ∃ z : ι → ℂ, (v : F) = ∑ i, z i • c (e (0, i)) Ω) ∧
+      ∀ E : ℂ, v ≠ 0 → (∑ i, (hψ i).virasoro 0) v = E • v →
+        ((v : F) ∈ Set.range j ↔ ∃ n : ℕ, E = n) ∧
+        ((v : F) ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ ∃ n : ℕ, E = n + 1 / 2)'''
+statement = '''Let $\iota$ be a finite set and $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $(e_{n,i})_{(n,i)\in\NN\times\iota}$ be a Hilbert basis of $h$. For $i\in\iota$ let $\psi^i_k\in\BH{F}$, $k\in\ZZ$, be the modes of $c$ along the sequence $e_{0,i},e_{1,i},\dots$ \dref{field-mode}, and let $D\subseteq F$ be the space of the vectors that lie for every $i\in\iota$ in the space of the vectors with finitely many modes for $(\psi^i_k)_k$ \dref{finite-mode-space}. For every $i\in\iota$ the $\psi^i_k$ map $D$ into itself, and their restrictions to $D$ are the modes of one real fermion with the energies $k+\frac12$ \dref{fermion-modes}. Let $L^i_n\colon D\to D$ be their operators \dref{fermion-virasoro-operators} and $L_n=\sum_{i\in\iota}L^i_n$. Let $j\colon H\to F$ be an even part \dref{fock-even-part} and $v\in D$. Then $L_0v=0$ if and only if $v\in\CC\Omega$, and $L_0v=\frac12v$ if and only if $v$ is a linear combination of the vectors $c(e_{0,i})\Omega$, $i\in\iota$. If $v\ne0$ and $L_0v=Ev$ with $E\in\CC$, then $v\in j(H)$ if and only if $E\in\NN$, and $v$ is orthogonal to $j(H)$ if and only if $E\in\NN+\frac12$.'''
+lean = "CftAnyons.IsFockRep.virasoro_sum_zero_eigenvectors"
+
+[[output]]
+name = "derivative"
+type = '''{ι : Type*} [Fintype ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+    [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
+    {c : h →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+    {e : HilbertBasis (ℕ × ι) ℂ h}
+    {ψ : ι → ℤ → Module.End ℂ (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)}
+    (hc : IsFockRep c Ω) (hψ : ∀ i, IsFermionModes 1 (ψ i))
+    (hψc : ∀ i k v, (ψ i k v : F) = fieldMode c (fun n ↦ e (n, i)) k v)
+    {R : ℝ → h →L[ℂ] h} {W : ℝ → F →L[ℂ] F}
+    (hR : R 0 = 1) (hWΩ : ∀ t, W t Ω = Ω) (hW : ∀ t f, W t * c f = c (R t f) * W t) {x y z : ℂ}
+    (hd : ∀ (n : ℕ) (i : ι), HasDerivAt (fun t ↦ R t (e (n, i)))
+      (Complex.I • ((x * (n + 1 / 2)) • e (n, i) + (y * n) • e (n - 1, i) +
+        (z * (n + 1)) • e (n + 1, i))) 0)
+    (v : (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)) :
+    HasDerivAt (fun t ↦ W t v) (Complex.I • ((x • (∑ i, (hψ i).virasoro 0) v +
+      y • (∑ i, (hψ i).virasoro 1) v + z • (∑ i, (hψ i).virasoro (-1)) v :
+        (⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i)) : Submodule ℂ F)) : F)) 0'''
+statement = '''Let $\iota$ be a finite set and $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $(e_{n,i})_{(n,i)\in\NN\times\iota}$ be a Hilbert basis of $h$. For $i\in\iota$ let $\psi^i_k\in\BH{F}$, $k\in\ZZ$, be the modes of $c$ along the sequence $e_{0,i},e_{1,i},\dots$ \dref{field-mode}, and let $D\subseteq F$ be the space of the vectors that lie for every $i\in\iota$ in the space of the vectors with finitely many modes for $(\psi^i_k)_k$ \dref{finite-mode-space}. For every $i\in\iota$ the $\psi^i_k$ map $D$ into itself, and their restrictions to $D$ are the modes of one real fermion with the energies $k+\frac12$ \dref{fermion-modes}. Let $L^i_n\colon D\to D$ be their operators \dref{fermion-virasoro-operators} and $L_n=\sum_{i\in\iota}L^i_n$. For every $t\in\RR$ let $R_t\in\BH{h}$ and $W_t\in\BH{F}$ with $R_0=\one$, $W_t\Omega=\Omega$ and $W_tc(f)=c(R_tf)W_t$ for all $f\in h$. Let $x,y,z\in\CC$, and for all $n\in\NN$ and $i\in\iota$ let the map $t\mapsto R_te_{n,i}$ have at $t=0$ the derivative $\ii\bigl(x(n+\frac12)e_{n,i}+yn\,e_{n-1,i}+z(n+1)e_{n+1,i}\bigr)$, where the term with $e_{n-1,i}$ is absent for $n=0$. Then for every $v\in D$ the map $t\mapsto W_tv$ has at $t=0$ the derivative $\ii(xL_0+yL_1+zL_{-1})v$.'''
+lean = "CftAnyons.IsFockRep.hasDerivAt_sum_of_intertwine"
