@@ -197,7 +197,8 @@ theorem sum_bendLeft_comp_dagger (hS : ∀ i, Simple (S i))
     rw [Preadditive.comp_sum, DaggerCategory.dagger_sum]
     refine Finset.sum_congr rfl fun k _ ↦ ?_
     rw [Linear.comp_smul, ← Category.assoc, dagger_bendLeft_comp_bendLeft (S' := S') hS,
-      Linear.smul_comp, Category.id_comp, smul_smul, DaggerLinear.dagger_smul, star_div₀, star_traceForm]
+      Linear.smul_comp, Category.id_comp, smul_smul, DaggerLinear.dagger_smul, star_div₀,
+      star_traceForm]
     congr 1
     simp only [RCLike.star_def, Complex.conj_ofReal, Complex.ofReal_div]
     field_simp

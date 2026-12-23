@@ -157,10 +157,12 @@ theorem Center.seamTube_seamInsert (z : Center C) (z' : C)
               (z.2.β (S j)).hom ≫ S j ◁ k := by
       refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
       rw [seamInsert_apply S S' d d' z z' k ψ i, tube_smul, tube_insert_eq, smul_smul,
-        ← Complex.ofReal_mul, sqrt_weight_eq (hd i) (hd j), Complex.ofReal_mul, mul_smul, Linear.smul_comp]
+        ← Complex.ofReal_mul, sqrt_weight_eq (hd i) (hd j), Complex.ofReal_mul, mul_smul,
+        Linear.smul_comp]
     _ = _ := by
       refine Eq.trans ?_ (congrArg (fun q : d₂ ⊗ S j ⟶ z.1 ⊗ S j ↦
-        ((√(objDim (S j) (S' j) * objDim z.1 z') / D : ℝ) : ℂ) • (q ≫ (z.2.β (S j)).hom ≫ S j ◁ k))
+        ((√(objDim (S j) (S' j) * objDim z.1 z') / D : ℝ) : ℂ) •
+          (q ≫ (z.2.β (S j)).hom ≫ S j ◁ k))
         (sum_mirror_fusion_trace (S' := S') (c' := c') hS hinj hall j γ hγ'
           (t ≫ c ◁ ψ ≫ (z.2.β c).inv)))
       simp only [Preadditive.sum_comp, Finset.smul_sum]
