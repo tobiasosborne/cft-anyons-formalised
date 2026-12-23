@@ -19,6 +19,7 @@ import CftAnyons.Defs.DisjointRepresentations
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
+import CftAnyons.Defs.ModularUnitary
 import CftAnyons.Defs.ObjectWord
 import CftAnyons.Defs.PunctureProjection
 import CftAnyons.Defs.RunOperator
@@ -233,6 +234,7 @@ import CftAnyons.Defs.UnitaryFusion.UnitBlock
 import CftAnyons.Defs.UnitaryFusion.UnitTrace
 import CftAnyons.Defs.UnitSite
 import CftAnyons.Defs.UnitWord
+import CftAnyons.Defs.UpperExtension
 import CftAnyons.Defs.VacuumIntertwiner
 import CftAnyons.Defs.VacuumScalingLimit
 import CftAnyons.Defs.Virasoro
@@ -708,6 +710,7 @@ import CftAnyons.Results.Fusion.SupportIteration
 import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
 import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
+import CftAnyons.Results.Fusion.UniformInverseMobiusNet
 import CftAnyons.Results.Fusion.UniformInverseOfCode
 import CftAnyons.Results.Fusion.UniformInverseSectors
 import CftAnyons.Results.Limits.AllPunctureBound
@@ -852,6 +855,7 @@ import CftAnyons.Results.Nets.BadEventBound
 import CftAnyons.Results.Nets.ChargeGates
 import CftAnyons.Results.Nets.CircleDilations
 import CftAnyons.Results.Nets.CircleFragmentation
+import CftAnyons.Results.Nets.CommutantFromRealVectors
 import CftAnyons.Results.Nets.CovariantPolarCode
 import CftAnyons.Results.Nets.CreationLayers
 import CftAnyons.Results.Nets.CutChange
@@ -884,6 +888,7 @@ import CftAnyons.Results.Nets.IndexLowerBound
 import CftAnyons.Results.Nets.IndicatorCylinderNet
 import CftAnyons.Results.Nets.FiniteSpinsRules
 import CftAnyons.Results.Nets.IntertwinerSlices
+import CftAnyons.Results.Nets.InvariantStandardSubspace
 import CftAnyons.Results.Nets.LabelCreation
 import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
@@ -898,13 +903,17 @@ import CftAnyons.Results.Nets.MajoranaImplementers
 import CftAnyons.Results.Nets.MajoranaOneParticle
 import CftAnyons.Results.Nets.MobiusDiffeo
 import CftAnyons.Results.Nets.MobiusLift
+import CftAnyons.Results.Nets.MobiusNetHaagDuality
 import CftAnyons.Results.Nets.NormalExtension
+import CftAnyons.Results.Nets.OneParticleBorchers
 import CftAnyons.Results.Nets.PairGateLayers
 import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.PositiveTranslations
 import CftAnyons.Results.Nets.RealCommutantCriterion
+import CftAnyons.Results.Nets.ReehSchlieder
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
 import CftAnyons.Results.Nets.RefinementGates
@@ -993,6 +1002,8 @@ import CftAnyons.Results.Nets.SpinorDiffeos.MobiusLinear
 import CftAnyons.Results.Nets.SpinorMobius
 import CftAnyons.Results.Nets.SpinorMobius.TurnRepresentation
 import CftAnyons.Results.Nets.SplitArcAlgebras
+import CftAnyons.Results.Nets.StandardNetDuality
+import CftAnyons.Results.Nets.StandardSubspaceModular
 import CftAnyons.Results.Nets.StrongGateApproximation
 import CftAnyons.Results.Nets.TensorCommutation
 import CftAnyons.Results.Nets.TensorSlotExtension

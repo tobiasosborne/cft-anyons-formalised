@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.ModularUnitary
+public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Analysis.Calculus.DiffContOnCl
 
 /-! # The modular unitaries of a standard subspace -/
@@ -13,11 +14,31 @@ public import Mathlib.Analysis.Calculus.DiffContOnCl
 @[expose] public section
 
 open Complex
+open scoped ClosedSubmodule
 
 namespace CftAnyons
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   (K : StandardSubspace H)
+
+/-- **The algebra of the real projection onto a standard subspace.** The linear part `X` of the real
+projection `P` lies between `0` and `1`, both `X` and `1 - X` are injective, and the symplectic
+complement has the linear part `1 - X`. The antilinear part `B = P - X` satisfies
+`B X = (1 - X) B` and `B² = X (1 - X)`. `module: standard-subspace-modular.linear_part` -/
+theorem realProjLinearPart_properties :
+    0 ≤ realProjLinearPart K.toClosedSubmodule ∧ realProjLinearPart K.toClosedSubmodule ≤ 1 ∧
+      Function.Injective (realProjLinearPart K.toClosedSubmodule) ∧
+      Function.Injective (1 - realProjLinearPart K.toClosedSubmodule : H →L[ℂ] H) ∧
+      realProjLinearPart K.symplComp.toClosedSubmodule =
+        1 - realProjLinearPart K.toClosedSubmodule ∧
+      ∃ B : H →SL[starRingEnd ℂ] H,
+        (∀ x, K.toClosedSubmodule.toSubmodule.starProjection x =
+          realProjLinearPart K.toClosedSubmodule x + B x) ∧
+        (∀ x, B (realProjLinearPart K.toClosedSubmodule x) =
+          B x - realProjLinearPart K.toClosedSubmodule (B x)) ∧
+        ∀ x, B (B x) = realProjLinearPart K.toClosedSubmodule x -
+          realProjLinearPart K.toClosedSubmodule (realProjLinearPart K.toClosedSubmodule x) := by
+  sorry
 
 /-- The modular unitaries are unitary. `module: standard-subspace-modular.unitary` -/
 theorem modularUnitary_mem_unitary (t : ℝ) : modularUnitary K t ∈ unitary (H →L[ℂ] H) := by
@@ -57,14 +78,6 @@ theorem mem_closure_modular_strip {x : H} (hx : x ∈ K.toClosedSubmodule) :
       (∃ C, ∀ z ∈ im ⁻¹' Set.Icc 0 (1 / 2), ‖g z‖ ≤ C) ∧
       (∀ t : ℝ, g t = modularUnitary K (-t) y) ∧
       ∀ t : ℝ, g (t + I / 2) ∈ K.symplComp.toClosedSubmodule} := by
-  sorry
-
-/-- **An invariant standard subspace is everything.** A standard subspace of `K` that the modular
-unitaries of `K` preserve is `K`. `module: standard-subspace-modular.eq` -/
-theorem eq_of_modularUnitary_invariant {K L : StandardSubspace H}
-    (hLK : L.toClosedSubmodule ≤ K.toClosedSubmodule)
-    (hL : ∀ t : ℝ, ∀ x ∈ L.toClosedSubmodule, modularUnitary K t x ∈ L.toClosedSubmodule) :
-    L = K := by
   sorry
 
 end CftAnyons

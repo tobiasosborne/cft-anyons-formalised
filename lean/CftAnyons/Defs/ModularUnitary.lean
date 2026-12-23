@@ -13,7 +13,8 @@ public import Mathlib.Analysis.InnerProductSpace.StandardSubspace
 Let `P` be the real orthogonal projection onto a closed real subspace `K` of a complex Hilbert
 space. Its complex-linear part is `X = (P - i P i) / 2`, with `0 ≤ X ≤ 1`. If `K` is standard, then
 `X` and `1 - X` are injective, and `((1 - X) / X) ^ (i t)` is the modular unitary of `K` at time
-`t`. This is the bounded form of the modular operator of Rieffel and Van Daele, with `R = 2 X`. -/
+`t`. For the real projections `P` and `Q` onto `K` and `i K` the operator `R = P + Q` of Rieffel and
+Van Daele (Pacific J. Math. 69 (1977), Definition 2.1) is `2 X`. -/
 
 @[expose] public section
 
