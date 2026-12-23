@@ -8,6 +8,7 @@ module
 public import CftAnyons.Defs.FullOutput
 public import CftAnyons.Defs.HasWeakLimit
 public import CftAnyons.Defs.SmearedProbe
+import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.CompactErrorSelection
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.Results.Limits.OutputWords
@@ -40,8 +41,9 @@ private theorem tendsto_timeTranslate_apply (h0 : 0 ≤ X) (h1 : X ≤ 1)
   have hzero (v : H) : stripUnitary X 0 v = v := by
     have hadd := (stripGenerator_isSelfAdjoint X h0 h1 hinj).2.2.2.2.2.2.2.2 0 0
     rw [add_zero] at hadd
-    rw [← sub_eq_zero, ← norm_eq_zero, ← norm_stripUnitary_apply X h0 h1 hinj 0, map_sub,
-      ← mul_apply_eq_comp, ← hadd, sub_self, norm_zero]
+    refine (LinearIsometry.mk (stripUnitary X 0).toLinearMap
+      (norm_stripUnitary_apply X h0 h1 hinj 0)).injective ?_
+    exact (congr($hadd v)).symm
   have hU (v : H) : Tendsto (fun t : ℝ ↦ stripUnitary X t v) (𝓝 0) (𝓝 v) := by
     simpa only [hzero] using (continuous_stripUnitary_apply X h0 h1 hinj v).tendsto 0
   have h2 : Tendsto (fun t : ℝ ↦ c (stripUnitary X (-t) ξ)) (𝓝 0) (𝓝 (c ξ)) :=
@@ -49,7 +51,7 @@ private theorem tendsto_timeTranslate_apply (h0 : 0 ≤ X) (h1 : X ≤ 1)
   rw [tendsto_iff_norm_sub_tendsto_zero] at h2 ⊢
   refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun t ↦ ?_)
     (by simpa using h2.add (tendsto_iff_norm_sub_tendsto_zero.mp (hU (c ξ))))
-  rw [← norm_stripUnitary_apply X h0 h1 hinj t (_ - c ξ), map_sub]
+  rw [← norm_stripUnitary_apply X h0 h1 hinj t (c (stripUnitary X (-t) ξ) - c ξ), map_sub]
   exact norm_sub_le_norm_sub_add_norm_sub _ _ _
 
 /-- The kernel of the average over the times `[-s, s]`. -/
@@ -72,14 +74,13 @@ private theorem integral_norm_boxKernel {s : ℝ} (hs : 0 < s) : ∫ t, ‖boxKe
     by_cases ht : t ∈ Set.Icc (-s) s
     · simp [boxKernel, ht, abs_of_pos hs]
     · simp [boxKernel, ht]
-  have := integral_boxKernel hs
-  simp only [← h] at this
+  have : ∫ t, (‖boxKernel s t‖ : ℂ) = 1 := by simp only [h, integral_boxKernel hs]
   rw [integral_complex_ofReal] at this
   exact_mod_cast this
 
 private theorem conj_boxKernel (s : ℝ) : (fun t ↦ starRingEnd ℂ (boxKernel s t)) = boxKernel s := by
   ext t
-  by_cases ht : t ∈ Set.Icc (-s) s <;> simp [boxKernel, ht]
+  by_cases ht : t ∈ Set.Icc (-s) s <;> simp [boxKernel, ht, Complex.conj_ofNat]
 
 /-- Step ⟨2⟩3 of the width to zero: averages over `[-s, s]` tend strongly to the operator. -/
 private theorem tendsto_smearedProbe_boxKernel (h0 : 0 ≤ X) (h1 : X ≤ 1)
@@ -130,11 +131,11 @@ private theorem norm_input_le (P : HeatLimit l K G 𝓗) (i : ι) (ξ : 𝓗) :
 private theorem norm_outputError_le_add_op (P : HeatLimit l K G 𝓗) (i : ι) (T T' : K i →L[ℂ] K i)
     (c : 𝓗 →L[ℂ] 𝓗) (ξ : 𝓗) :
     ‖outputError P i T c ξ‖ ≤ ‖outputError P i T' c ξ‖ + ‖T' - T‖ * ‖ξ‖ := by
-  refine (norm_le_norm_add_norm_sub _ (outputError P i T' c ξ)).trans ?_
-  rw [norm_sub_rev]
+  refine (norm_le_norm_add_norm_sub (outputError P i T' c ξ) _).trans ?_
   refine add_le_add_right ?_ _
   rw [outputError, outputError, sub_sub_sub_cancel_right, ← map_sub, ← sub_apply]
-  exact ((P.emb i).norm_map _).trans_le ((T' - T).le_of_opNorm_le_of_le le_rfl (norm_input_le P i ξ))
+  exact ((P.emb i).norm_map _).trans_le
+    ((T' - T).le_of_opNorm_le_of_le le_rfl (norm_input_le P i ξ))
 
 /-- Step ⟨1⟩2(b). -/
 private theorem norm_outputError_le_add_limit (P : HeatLimit l K G 𝓗) (i : ι) (T : K i →L[ℂ] K i)
@@ -213,37 +214,17 @@ theorem HeatLimit.exists_fullOutput_of_average (P : HeatLimit l K G 𝓗)
       ((hS i).inter (isClosed_le continuous_norm continuous_const)) fun C hC ↦
         ⟨hC.1, mem_closedBall_zero_iff.mpr hC.2⟩
   obtain ⟨C₀, hC₀, -⟩ := h (s₀ / 2) (half_pos hs₀) (half_lt_self hs₀)
-  obtain ⟨C, hC, hCx⟩ := exists_forall_tendsto_zero_of_finset_approx (l := l) hQ
-    (fun i ↦ ⟨C₀ i, hC₀ i⟩)
-    (e := fun i p T ↦ ‖outputError P i T b (x p)‖ + ‖outputError P i (ContinuousLinearMap.adjoint T)
-      (ContinuousLinearMap.adjoint b) (x p)‖)
-    (fun i p ↦ ((continuous_outputError P i b (x p)).norm.add
-      ((continuous_outputError P i _ (x p)).comp
-        ContinuousLinearMap.adjoint.continuous).norm).continuousOn)
-    (fun i p T _ ↦ by positivity) fun F ε hε ↦ ?_
-  · -- the minimisers converge on the dense sequence, hence everywhere
-    have hlim {T : ∀ i, K i →L[ℂ] K i} (hT : ∀ i, ‖T i‖ ≤ 1) {c : 𝓗 →L[ℂ] 𝓗}
-        (hx : ∀ p, Tendsto (fun i ↦ ‖outputError P i (T i) c (x p)‖) l (𝓝 0)) (ξ : 𝓗) (ε : ℝ)
-        (hε : 0 < ε) : ∀ᶠ i in l, ‖outputError P i (T i) c ξ‖ < ε := by
-      have := (TopologicalSpace.denseRange_denseSeq 𝓗).tendsto_nhds_const_of_eventually_dist_le
-        (by positivity) (.of_forall fun i ↦ dist_outputError_le P i (hT i) c)
-        (by rintro _ ⟨p, rfl⟩; exact tendsto_zero_iff_norm_tendsto_zero.mpr (hx p)) ξ
-      simpa using Metric.tendsto_nhds.mp this ε hε
-    refine ⟨C, hC, ⟨max 1 ‖b‖, fun _ i ↦ (hC i).2.trans (le_max_left _ _), fun _ ↦
-      le_max_right _ _⟩, fun ξ ↦ (Set.finite_range _).totallyBounded, fun ξ ↦
-      (Set.finite_range _).totallyBounded, fun ξ ε hε ↦ ?_, fun ξ ε hε ↦ ?_⟩
-    · exact (hlim (fun i ↦ (hC i).2) (fun p ↦ squeeze_zero (fun _ ↦ norm_nonneg _)
-        (fun _ ↦ le_add_of_nonneg_right (norm_nonneg _)) (hCx p)) ξ ε hε).mono fun _ hi _ ↦ hi
-    · exact (hlim (fun i ↦ (LinearIsometryEquiv.norm_map _ _).trans_le (hC i).2)
-        (fun p ↦ squeeze_zero (fun _ ↦ norm_nonneg _)
-          (fun _ ↦ le_add_of_nonneg_left (norm_nonneg _)) (hCx p)) ξ ε hε).mono fun _ hi _ ↦ hi
-  · -- for finitely many vectors one small width is good enough
+  -- for finitely many vectors one small width is good enough
+  have hfin (F : Finset ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ T : ∀ i, K i →L[ℂ] K i, (∀ i, T i ∈ Q i) ∧
+      ∀ᶠ i in l, ∀ p ∈ F, ‖outputError P i (T i) b (x p)‖ +
+        ‖outputError P i (ContinuousLinearMap.adjoint (T i)) (ContinuousLinearMap.adjoint b) (x p)‖ <
+          ε := by
     have hsmall (c : 𝓗 →L[ℂ] 𝓗) : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ p ∈ F,
         ‖smearedProbe P.limitHeat c (boxKernel s) (x p) - c (x p)‖ < ε / 3 := by
       refine (eventually_all_finset F).mpr fun p _ ↦ ?_
       simpa only [dist_eq_norm] using Metric.tendsto_nhds.mp (tendsto_smearedProbe_boxKernel
         P.limitHeat_nonneg P.limitHeat_le_one P.limitHeat_injective c (x p)) _ (by positivity)
-    obtain ⟨s, ⟨hs, hs'⟩, hb, hb'⟩ := ((Ioo_mem_nhdsGT hs₀ : ∀ᶠ s in 𝓝[>] (0 : ℝ), _).and
+    obtain ⟨s, ⟨hs, hs'⟩, hb, hb'⟩ := (Filter.Eventually.and (Ioo_mem_nhdsGT hs₀)
       ((hsmall b).and (hsmall (ContinuousLinearMap.adjoint b)))).exists
     obtain ⟨T, hT, hTB⟩ := h s hs hs'
     refine ⟨T, hT, (eventually_all_finset F).mpr fun p hp ↦ ?_⟩
@@ -259,5 +240,29 @@ theorem HeatLimit.exists_fullOutput_of_average (P : HeatLimit l K G 𝓗)
       norm_outputError_le_add_limit P i (ContinuousLinearMap.adjoint (T i))
         (ContinuousLinearMap.adjoint b)
         (ContinuousLinearMap.adjoint (smearedProbe P.limitHeat b (boxKernel s))) (x p)]
+  obtain ⟨C, hC, hCx⟩ := exists_forall_tendsto_zero_of_finset_approx (l := l) hQ
+    (fun i ↦ ⟨C₀ i, hC₀ i⟩)
+    (e := fun i p T ↦ ‖outputError P i T b (x p)‖ + ‖outputError P i (ContinuousLinearMap.adjoint T)
+      (ContinuousLinearMap.adjoint b) (x p)‖)
+    (fun i p ↦ ((continuous_outputError P i b (x p)).norm.add
+      ((continuous_outputError P i _ (x p)).comp
+        ContinuousLinearMap.adjoint.continuous).norm).continuousOn)
+    (fun i p T _ ↦ by positivity) hfin
+  -- the minimisers converge on the dense sequence, hence everywhere
+  have hlim {T : ∀ i, K i →L[ℂ] K i} (hT : ∀ i, ‖T i‖ ≤ 1) {c : 𝓗 →L[ℂ] 𝓗}
+      (hx : ∀ p, Tendsto (fun i ↦ ‖outputError P i (T i) c (x p)‖) l (𝓝 0)) (ξ : 𝓗) (ε : ℝ)
+      (hε : 0 < ε) : ∀ᶠ i in l, ‖outputError P i (T i) c ξ‖ < ε := by
+    have := (TopologicalSpace.denseRange_denseSeq 𝓗).tendsto_nhds_const_of_eventually_dist_le
+      (by positivity) (.of_forall fun i ↦ dist_outputError_le P i (hT i) c)
+      (by rintro _ ⟨p, rfl⟩; exact tendsto_zero_iff_norm_tendsto_zero.mpr (hx p)) ξ
+    simpa using Metric.tendsto_nhds.mp this ε hε
+  refine ⟨C, hC, ⟨max 1 ‖b‖, fun _ i ↦ (hC i).2.trans (le_max_left _ _), fun _ ↦
+    le_max_right _ _⟩, fun ξ ↦ (Set.finite_range _).totallyBounded, fun ξ ↦
+    (Set.finite_range _).totallyBounded, fun ξ ε hε ↦ ?_, fun ξ ε hε ↦ ?_⟩
+  · exact (hlim (fun i ↦ (hC i).2) (fun p ↦ squeeze_zero (fun _ ↦ norm_nonneg _)
+      (fun _ ↦ le_add_of_nonneg_right (norm_nonneg _)) (hCx p)) ξ ε hε).mono fun _ hi _ ↦ hi
+  · exact (hlim (fun i ↦ (LinearIsometryEquiv.norm_map _ _).trans_le (hC i).2)
+      (fun p ↦ squeeze_zero (fun _ ↦ norm_nonneg _)
+        (fun _ ↦ le_add_of_nonneg_left (norm_nonneg _)) (hCx p)) ξ ε hε).mono fun _ hi _ ↦ hi
 
 end CftAnyons

@@ -43,7 +43,8 @@ theorem exists_forall_tendsto_zero_of_finset_approx {ι κ : Type*} [Countable �
   have hsum {i : ι} {z : Z i} (hz : z ∈ Q i) : Summable fun k ↦ w k * min 1 (e i k z) :=
     hc.summable.of_nonneg_of_le (fun k ↦ (hterm hz k).1) fun k ↦ (hterm hz k).2
   have hF (i : ι) : ContinuousOn (F i) (Q i) :=
-    continuousOn_tsum (fun k ↦ continuousOn_const.mul (ContinuousOn.inf continuousOn_const (he i k)))
+    continuousOn_tsum
+      (fun k ↦ continuousOn_const.mul (ContinuousOn.inf continuousOn_const (he i k)))
       hc.summable fun k z hz ↦ by
         rw [Real.norm_eq_abs, abs_of_nonneg (hterm hz k).1]
         exact (hterm hz k).2

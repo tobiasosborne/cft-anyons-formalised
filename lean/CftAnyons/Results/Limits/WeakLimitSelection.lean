@@ -6,6 +6,7 @@ Authors: Tobias Osborne
 module
 
 public import CftAnyons.Defs.LimitNet
+import CftAnyons.ForMathlib.CfcIsometryComp
 import CftAnyons.ForMathlib.DensePointwiseLimit
 import CftAnyons.ForMathlib.SubseqClusterPoint
 import CftAnyons.Results.Nets.HeatSeparability
@@ -44,21 +45,14 @@ private theorem hasWeakLimit_iff {P : HeatLimit l K G 𝓗} {B : ∀ i, K i →L
   simp only [pullback, ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right]
   rfl
 
-private theorem norm_adjoint_apply_le {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
-    [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-    (j : E →ₗᵢ[ℂ] F) (v : F) :
-    ‖ContinuousLinearMap.adjoint j.toContinuousLinearMap v‖ ≤ ‖v‖ := by
-  simpa using (ContinuousLinearMap.adjoint j.toContinuousLinearMap).le_of_opNorm_le
-    ((LinearIsometryEquiv.norm_map _ _).trans_le j.norm_toContinuousLinearMap_le) v
-
 private theorem norm_pullback_le (P : HeatLimit l K G 𝓗) (i : ι) {A : K i →L[ℂ] K i}
     (hA : ‖A‖ ≤ 1) : ‖pullback P i A‖ ≤ 1 := by
   have hJ (ξ : 𝓗) : ‖P.limitEmb.toContinuousLinearMap ξ‖ = ‖ξ‖ := P.limitEmb.norm_map ξ
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ ↦ ?_
-  refine (norm_adjoint_apply_le P.limitEmb _).trans ?_
+  refine (P.limitEmb.norm_adjoint_toContinuousLinearMap_apply_le _).trans ?_
   refine ((P.emb i).norm_map _).trans_le ?_
   exact A.le_of_opNorm_le_of_le hA
-    ((norm_adjoint_apply_le (P.emb i) _).trans_eq (hJ ξ))
+    (((P.emb i).norm_adjoint_toContinuousLinearMap_apply_le _).trans_eq (hJ ξ))
 
 /-- Contractions converge weakly as soon as the matrix elements between the vectors of a dense set
 converge (step ⟨2⟩5). -/
