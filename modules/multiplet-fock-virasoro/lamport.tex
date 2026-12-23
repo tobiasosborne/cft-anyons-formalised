@@ -1,0 +1,171 @@
+\modulehead{multiplet-fock-virasoro}{The Virasoro algebra on the Fock space of finitely many real free fermions}
+\begin{statement}
+Let $\iota$ be a finite set and $(c,\Omega)$ a Fock representation of $h$ on $F$ \dref{fock-representation}. Let $(e_{n,i})_{(n,i)\in\NN\times\iota}$ be a Hilbert basis of $h$. For $i\in\iota$ let $\psi^i_k\in\BH{F}$, $k\in\ZZ$, be the modes of $c$ along the sequence $e_{0,i},e_{1,i},\dots$ \dref{field-mode}, and let $D\subseteq F$ be the space of the vectors that lie for every $i\in\iota$ in the space of the vectors with finitely many modes for $(\psi^i_k)_k$ \dref{finite-mode-space}. For every $i\in\iota$ the $\psi^i_k$ map $D$ into itself, and their restrictions to $D$ are the modes of one real fermion with the energies $k+\frac12$ \dref{fermion-modes}. Let $L^i_n\colon D\to D$ be their operators \dref{fermion-virasoro-operators} and $L_n=\sum_{i\in\iota}L^i_n$.
+
+\textbf{main.} $D$ is dense in $F$. The family $(L_n)_{n\in\ZZ}$ satisfies the Virasoro relations with the central element $\frac{\card{\iota}}2\one$ \dref{virasoro-relations}, $\ip{L_nv}{w}=\ip{v}{L_{-n}w}$ for all $n\in\ZZ$ and $v,w\in D$, and $\Omega\in D$ with $L_n\Omega=0$ for all $n\ge-1$. The space $D$ is the linear span of the eigenvectors of $L_0$ with eigenvalues in $\{0,\frac12,1,\frac32,\dots\}$.
+
+\textbf{rotation.} For every $\theta\in\RR$ let $r_\theta\in\BH{h}$ with $r_\theta e_{n,i}=\ee^{\ii(n+1/2)\theta}e_{n,i}$ for all $n\in\NN$ and $i\in\iota$, and $W_\theta\in\BH{F}$ with $W_\theta\Omega=\Omega$ and $W_\theta c(f)=c(r_\theta f)W_\theta$ for all $f\in h$. Let $E\in\CC$ and $v\in F$. Then $v\in D$ and $L_0v=Ev$ if and only if $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$.
+
+\textbf{energies.} Let $j\colon H\to F$ be an even part \dref{fock-even-part} and $v\in D$. Then $L_0v=0$ if and only if $v\in\CC\Omega$, and $L_0v=\frac12v$ if and only if $v$ is a linear combination of the vectors $c(e_{0,i})\Omega$, $i\in\iota$. If $v\ne0$ and $L_0v=Ev$ with $E\in\CC$, then $v\in j(H)$ if and only if $E\in\NN$, and $v$ is orthogonal to $j(H)$ if and only if $E\in\NN+\frac12$.
+
+\textbf{derivative.} For every $t\in\RR$ let $R_t\in\BH{h}$ and $W_t\in\BH{F}$ with $R_0=\one$, $W_t\Omega=\Omega$ and $W_tc(f)=c(R_tf)W_t$ for all $f\in h$. Let $x,y,z\in\CC$, and for all $n\in\NN$ and $i\in\iota$ let the map $t\mapsto R_te_{n,i}$ have at $t=0$ the derivative $\ii\bigl(x(n+\frac12)e_{n,i}+yn\,e_{n-1,i}+z(n+1)e_{n+1,i}\bigr)$, where the term with $e_{n-1,i}$ is absent for $n=0$. Then for every $v\in D$ the map $t\mapsto W_tv$ has at $t=0$ the derivative $\ii(xL_0+yL_1+zL_{-1})v$.
+\end{statement}
+
+\begin{proof}
+For $f\in h$ let $a(f)=\frac12\bigl(c(f)+\ii\,c(\ii f)\bigr)$ \dref{field-annihilation} and $\adj{a}(f)=\frac12\bigl(c(f)-\ii\,c(\ii f)\bigr)$ \dref{field-creation}. The map $a$ is antilinear and $\adj a$ is complex linear in $f$. By \dref{field-mode}, $\psi^i_n=a(e_{n,i})$ and
+$\psi^i_{-n-1}=\adj{a}(e_{n,i})$ for all $n\in\NN$ and $i\in\iota$. For $i\in\iota$ let $D_i\subseteq F$ be the space of the vectors with finitely many modes for $(\psi^i_k)_k$ \dref{finite-mode-space}. So $D=\bigcap_{i\in\iota}D_i$, and $D=F$ if $\iota$ is empty.
+
+A \emph{letter} is a pair $(n,i)\in\NN\times\iota$. A \emph{list} is a finite list of letters. It may be empty and may have repetitions. If $\iota$ is empty, the only list is the empty one. For a letter $(n,i)$ and a list $l$ let $((n,i),l)$ be the list with the first entry $(n,i)$ followed by $l$. Define
+$w(l)\in F$ and $N(l)\in\NN$ by recursion:
+$$w()=\Omega,\quad w((n,i),l)=\adj{a}(e_{n,i})w(l),\qquad N()=0,\quad N((n,i),l)=2n+1+N(l).$$
+A vector $w(l)$ may be zero, for instance if a letter is repeated; no step excludes this unless it says so. For $E\in\CC$ and $v\in F$ let $O(E,v)$ be the statement
+$$\ip{w(l)}{v}=0\quad\text{for every list $l$ with $\tfrac12N(l)\ne E$}.\eqno O(E,v)$$
+
+\textit{The modes on $D$.}
+
+\step{1}{1} $\psi^i_j\psi^{i'}_k+\psi^{i'}_k\psi^i_j=0$ in $\BH F$ for all $i,i'\in\iota$ with $i\ne i'$ and all $j,k\in\ZZ$.
+\pf There are $n,m\in\NN$ and $\sigma,\tau\in\{1,-1\}$ with $\psi^i_j=\frac12(c(f)+\sigma\ii\,c(\ii f))$ and $\psi^{i'}_k=\frac12(c(g)+\tau\ii\,c(\ii g))$ for $f=e_{n,i}$ and $g=e_{m,i'}$. As $i\ne i'$, $\ip fg=0$, so also $\ip f{\ii g}=\ip{\ii f}g=\ip{\ii f}{\ii g}=0$. By
+\mref{fock-representation-rules.anticommutator} $c(f')c(g')+c(g')c(f')=0$ for $f'\in\{f,\ii f\}$ and $g'\in\{g,\ii g\}$. The left side of the claim is a linear combination of these four operators.
+
+\step{1}{2} Let $i\in\iota$. Every $\psi^i_k$ maps $D_i$ into $D_i$, and the restrictions to $D_i$ are the modes of one real fermion with $\varepsilon=1$ \dref{fermion-modes}. $\ip{\psi^i_kv}w=\ip v{\psi^i_{-k-1}w}$ for all $k\in\ZZ$ and $v,w\in D_i$. Moreover $\Omega\in D_i$, and $\psi^i_k\Omega=0$ for all $k\ge0$.
+\pf \mref{fock-modes.modes} for the sequence $n\mapsto e_{n,i}$. It is orthonormal, since it is a subfamily of a Hilbert basis with distinct indices.
+
+\step{1}{3} $\psi^i_kv\in D$ for all $i\in\iota$, $k\in\ZZ$ and $v\in D$.
+\pf Let $i'\in\iota$. We show $\psi^i_kv\in D_{i'}$. If $i'=i$, this is $\langle1\rangle2$. Let $i'\ne i$. As $v\in D_{i'}$, there is $N\in\ZZ$ with $\psi^{i'}_lv=0$ for all $l\ge N$. By $\langle1\rangle1$ $\psi^{i'}_l\psi^i_kv=-\psi^i_k\psi^{i'}_lv=0$ for all $l\ge N$.
+
+\step{1}{4} For every $i\in\iota$ the restrictions of the $\psi^i_k$ to $D$ are the modes of one real fermion with $\varepsilon=1$, and they are the only linear maps $D\to D$ with the values $\psi^i_kv$. $\ip{\psi^i_kv}w=\ip v{\psi^i_{-k-1}w}$ for all $i\in\iota$, $k\in\ZZ$ and $v,w\in D$. Moreover $\Omega\in D$, and
+$\psi^i_k\Omega=0$ for all $i\in\iota$ and $k\ge0$.
+\pf The restrictions exist by $\langle1\rangle3$. The relations of \dref{fermion-modes}, the bound $N$ for every vector and the adjoint relation hold on $D_i$ by $\langle1\rangle2$, so they hold on $D\subseteq D_i$. $\Omega$ lies in every $D_i$ by $\langle1\rangle2$, so in $D$. A map into $D\subseteq F$ is determined by its values in $F$. So
+the families that \textbf{main} provides and the given ones in the other outputs are the same, and so are the operators $L^i_n$ and $L_n$. If $\iota$ is empty, then $L_n=0$ for all $n$, and $\Omega\in F=D$.
+
+\textit{Words.}
+
+\step{1}{5} $D$ is dense in $F$, and it is the linear span of the vectors $w(l)$, where $l$ runs through all lists.
+\step{2}{1} The claim holds if $\iota$ is empty.
+\pf Then $D=F$, which is dense. The Hilbert basis has no elements, and its span is dense in $h$, so $h=0$ and $c(f)=c(0)=0$ for the only $f\in h$. So the unital algebra generated by the $c(f)$ is $\CC\one$, and $\CC\Omega$ is dense in $F$ by \dref{fock-representation}. As $\CC\Omega$ is finite dimensional, it is closed, so
+$F=\CC\Omega$. The only list is the empty one, and $w()=\Omega$.
+
+For $v\in F$ let $S(v)=\{(n,i)\in\NN\times\iota:a(e_{n,i})v\ne0\}$. In $\langle2\rangle2$ to $\langle2\rangle4$ let $\iota$ be nonempty.
+\step{2}{2} Let $\phi_k$, $k\in\ZZ$, be the modes of $c$ along a sequence $f_0,f_1,\dots$ in $h$ and $v\in F$. Then $v$ has finitely many modes for $(\phi_k)_k$ if and only if the set $\{n\in\NN:a(f_n)v\ne0\}$ is finite.
+\pf By \dref{field-mode} $\phi_n=a(f_n)$ for $n\in\NN$. If $\phi_kv=0$ for all $k\ge N$, then the set lies in $\{n\in\NN:n<N\}$, which is finite. If the set is finite, there is $N\in\NN$ that is greater than all its elements. Every $k\in\ZZ$ with $k\ge N$ is in $\NN$ and not in the set, so $\phi_kv=0$.
+\step{2}{3} $v\in D$ if and only if $S(v)$ is finite, for every $v\in F$.
+\pf By $\langle2\rangle2$ for the sequences $n\mapsto e_{n,i}$, $v\in D$ if and only if $\{n\in\NN:(n,i)\in S(v)\}$ is finite for every $i\in\iota$. As $\iota$ is finite and $S(v)$ is the union of the sets $\{(n,i):n\in\NN,(n,i)\in S(v)\}$ over $i\in\iota$, this holds if and only if $S(v)$ is finite.
+\step{2}{4} There is a bijection $\sigma\colon\NN\to\NN\times\iota$. The family $f_m=e_{\sigma(m)}$, $m\in\NN$, is a Hilbert basis of $h$, and $D$ is the space of the vectors with finitely many modes for the modes of $c$ along $f_0,f_1,\dots$.
+\pf $\NN\times\iota$ is countable, and infinite since $\iota\ne\emptyset$. A Hilbert basis stays one if its index set is renamed by a bijection. By $\langle2\rangle2$ a vector $v$ has finitely many modes along $(f_m)$ if and only if $\{m:a(e_{\sigma(m)})v\ne0\}=\sigma^{-1}(S(v))$ is finite. As $\sigma$ is a bijection, this holds if and only
+if $S(v)$ is finite, that is, $v\in D$ by $\langle2\rangle3$.
+\qedstep{2} \pf For empty $\iota$ this is $\langle2\rangle1$. Otherwise take $\sigma$ from $\langle2\rangle4$. $D$ is dense by \mref{fock-modes.dense}. By \mref{fock-modes.span} $D$ is the span of the vectors $\adj{a}(f_{m_1})\cdots\adj{a}(f_{m_q})\Omega=w(\sigma(m_1),\dots,\sigma(m_q))$ with $q\in\NN$ and $m_1,\dots,m_q\in\NN$. Every
+list is $(\sigma(m_1),\dots,\sigma(m_q))$ for some $m_1,\dots,m_q$, because $\sigma$ is surjective.
+
+\step{1}{6} If $x\in F$ and $\ip{w(l)}x=0$ for every list $l$, then $x=0$.
+\pf The set of all $y\in F$ with $\ip yx=0$ is a closed subspace of $F$. It contains every $w(l)$, so by $\langle1\rangle5$ it contains $D$, and it is $F$. With $y=x$ we get $x=0$.
+
+\step{1}{7} $\comm{L_m}{\psi^{i'}_k}=-\bigl(\frac m2+k+\frac12\bigr)\psi^{i'}_{k+m}$ on $D$ for all $i'\in\iota$ and $m,k\in\ZZ$.
+\step{2}{1} $\comm{L^{i'}_m}{\psi^{i'}_k}=-\bigl(\frac m2+k+\frac12\bigr)\psi^{i'}_{k+m}$ on $D$.
+\pf \mref{fermion-virasoro.mode} on $V=D$ with $\varepsilon=1$. The hypothesis is $\langle1\rangle4$.
+\step{2}{2} $\comm{L^i_m}{\psi^{i'}_k}=0$ on $D$ for every $i\in\iota$ with $i\ne i'$.
+\pf Let $v\in D$ and $u=\psi^{i'}_kv\in D$. As $v\in D_i$, there is $N\in\ZZ$ with $\psi^i_qv=0$ for all $q\ge N$. By $\langle1\rangle1$ also $\psi^i_qu=-\psi^{i'}_k\psi^i_qv=0$ for all $q\ge N$. Let $K$ be the finite set of all $q\in\ZZ$ with $m<2q+1$ and $q<N$. By \dref{fermion-virasoro-operators} with $\varepsilon=1$, which is odd,
+$L^i_mv=\sum_{q\in K}\frac{2q+1-m}2\psi^i_{m-1-q}\psi^i_qv$ and $L^i_mu=\sum_{q\in K}\frac{2q+1-m}2\psi^i_{m-1-q}\psi^i_qu$, without an additional term. By $\langle1\rangle1$, used twice, $\psi^i_{m-1-q}\psi^i_q\psi^{i'}_k=-\psi^i_{m-1-q}\psi^{i'}_k\psi^i_q=\psi^{i'}_k\psi^i_{m-1-q}\psi^i_q$. So $L^i_mu=\psi^{i'}_kL^i_mv$. If $K$ is
+empty, both sides are $0$.
+\qedstep{2} \pf $\comm{L_m}{\psi^{i'}_k}=\sum_{i\in\iota}\comm{L^i_m}{\psi^{i'}_k}$. The term for $i=i'$ is $\langle2\rangle1$, and the others are $0$ by $\langle2\rangle2$.
+
+\step{1}{8} $L_n\Omega=0$ for every integer $n\ge-1$.
+\pf Let $i\in\iota$. Apply \mref{fermion-virasoro.vacuum} to the restrictions of the $\psi^i_k$ to $V=D$ with $\varepsilon=1$. For $k\in\ZZ$, $2k+1>0$ means $k\ge0$, so its hypothesis is $\langle1\rangle4$. As $1$ is odd, it gives $L^i_n\Omega=0$ for $n\ge1$, $n=0$ and $n=-1$. Sum over $i\in\iota$. For empty $\iota$ the sum is $0$.
+
+\step{1}{9} For every list $l$: $w(l)\in D$ and $L_0w(l)=\frac12N(l)\,w(l)$.
+\pf By induction on $l$. For the empty list this is $\Omega\in D$, $\langle1\rangle4$, and $L_0\Omega=0$, $\langle1\rangle8$. Let it hold for $l$ and let $(n,i)$ be a letter. Then $w((n,i),l)=\psi^i_{-n-1}w(l)\in D$ by $\langle1\rangle3$. By $\langle1\rangle7$ with $m=0$ and $k=-n-1$,
+$\comm{L_0}{\psi^i_{-n-1}}=\bigl(n+\frac12\bigr)\psi^i_{-n-1}$. So $L_0w((n,i),l)=\psi^i_{-n-1}L_0w(l)+\bigl(n+\frac12\bigr)\psi^i_{-n-1}w(l)=\bigl(\frac12N(l)+n+\frac12\bigr)w((n,i),l)=\frac12N((n,i),l)\,w((n,i),l)$. If $w((n,i),l)=0$, this reads $0=0$.
+
+\step{1}{10} \textbf{main} holds.
+\pf The restrictions of the modes are $\langle1\rangle4$, and $D$ is dense by $\langle1\rangle5$. The Virasoro relations \dref{virasoro-relations} are \mref{fermion-virasoro.sum} on $V=D$ with $\varepsilon_i=1$ for all $i\in\iota$, whose hypotheses are $\langle1\rangle4$ and $\langle1\rangle1$. By \mref{fermion-virasoro.adjoint} with $\varepsilon=1$
+and $\langle1\rangle4$, $\ip{L^i_nv}w=\ip v{L^i_{-n}w}$ for all $i\in\iota$, $n\in\ZZ$ and $v,w\in D$; the sum over $i$ is the adjoint relation of the $L_n$. $\Omega\in D$ is $\langle1\rangle4$, and $L_n\Omega=0$ for $n\ge-1$ is $\langle1\rangle8$. For the last claim let $D'\subseteq D$ be the sum of the kernels of $L_0-\frac n2\one$ over $n\in\NN$. By
+$\langle1\rangle9$ every $w(l)$ lies in the kernel for $n=N(l)$, so in $D'$. The $w(l)$ span $D$ by $\langle1\rangle5$, so $D'=D$.
+
+\textit{A test for eigenvectors.}
+
+\step{1}{11} Let $E\in\CC$ and $v\in D$. Then $L_0v=Ev$ if and only if $O(E,v)$ holds.
+\pf Let $l$ be a list. By $\langle1\rangle10$ with $n=0$ and $\langle1\rangle9$, $\ip{w(l)}{L_0v}=\ip{L_0w(l)}v=\frac12N(l)\ip{w(l)}v$, since $\frac12N(l)$ is real. So $\ip{w(l)}{L_0v-Ev}=\bigl(\frac12N(l)-E\bigr)\ip{w(l)}v$. If $L_0v=Ev$, the left side is $0$, so $\ip{w(l)}v=0$ whenever $\frac12N(l)\ne E$. If $O(E,v)$ holds, then for every $l$ one
+of the two factors on the right is $0$, and $L_0v-Ev=0$ by $\langle1\rangle6$.
+
+\step{1}{12} $\ip{w(l)}{w(l')}=0$ for all lists $l,l'$ with $N(l)\ne N(l')$.
+\pf By $\langle1\rangle9$ and $\langle1\rangle11$ for $v=w(l')$ and $E=\frac12N(l')$, $O(\frac12N(l'),w(l'))$ holds.
+
+\step{1}{13} Let $E\in\CC$ and $v\in F$ such that $O(E,v)$ holds. Then $\psi^i_kv=0$ for all $i\in\iota$ and all $k\in\NN$ with $k\ge\abs E$. In particular $v\in D$.
+\step{2}{1} $\ip{\adj{a}(f)x}y=\ip x{a(f)y}$ for all $f\in h$ and $x,y\in F$.
+\pf $c(f)$ and $c(\ii f)$ are self-adjoint by \dref{fock-representation}. The inner product is conjugate linear in the first slot, so $\ip{\adj{a}(f)x}y=\frac12\ip{c(f)x}y+\frac12\ii\,\ip{c(\ii f)x}y=\ip x{\frac12(c(f)+\ii\,c(\ii f))y}$.
+\step{2}{2} $\psi^i_kv=0$ for all $i\in\iota$ and all $k\in\NN$ with $k\ge\abs E$.
+\pf For every list $l$, $\ip{w(l)}{\psi^i_kv}=\ip{\adj{a}(e_{k,i})w(l)}v=\ip{w((k,i),l)}v$ by $\langle2\rangle1$. Here $\frac12N((k,i),l)=k+\frac12+\frac12N(l)>\abs E$, so $\frac12N((k,i),l)\ne E$, and the inner product is $0$ by $O(E,v)$. So $\psi^i_kv=0$ by $\langle1\rangle6$.
+\qedstep{2} \pf $\langle2\rangle2$ is the first claim. With any natural number that is at least $\abs E$ as the bound it gives $v\in D_i$ for every $i\in\iota$ \dref{finite-mode-space}, so $v\in D$. For empty $\iota$, $v\in F=D$.
+
+\step{1}{14} \textbf{rotation} holds. Let $r_\theta$ and $W_\theta$, $\theta\in\RR$, be as there.
+\step{2}{1} $W_\theta w(l)=\ee^{\ii N(l)\theta/2}w(l)$ for every list $l$ and every $\theta\in\RR$.
+\pf Since $r_\theta$ and $W_\theta$ are complex linear, $W_\theta c(f)=c(r_\theta f)W_\theta$ and $W_\theta c(\ii f)=c(\ii r_\theta f)W_\theta$ give $W_\theta\adj{a}(f)=\adj{a}(r_\theta f)W_\theta$ for every $f\in h$. For $f=e_{n,i}$ this is $W_\theta\adj{a}(e_{n,i})=\ee^{\ii(n+1/2)\theta}\adj{a}(e_{n,i})W_\theta$, as $\adj a$ is complex linear
+\dref{field-creation}. Now use induction on $l$. For the empty list the claim is $W_\theta\Omega=\Omega$. If it holds for $l$, then $W_\theta w((n,i),l)=\ee^{\ii(n+1/2)\theta}\,\ee^{\ii N(l)\theta/2}\,\adj{a}(e_{n,i})w(l)=\ee^{\ii N((n,i),l)\theta/2}w((n,i),l)$.
+\step{2}{2} $\ip{w(l)}{W_\theta v}=\ee^{\ii N(l)\theta/2}\ip{w(l)}v$ for every list $l$, every $\theta\in\RR$ and every $v\in F$.
+\pf Fix $l$ and $\theta$. Both sides are linear and continuous in $v$, since $W_\theta$ is bounded. So the set of all $v$ for which they agree is a closed subspace of $F$. It contains every $w(l')$: by $\langle2\rangle1$ the left side is $\ee^{\ii N(l')\theta/2}\ip{w(l)}{w(l')}$. If $N(l')=N(l)$, this is the right side. If
+$N(l')\ne N(l)$, both sides are $0$ by $\langle1\rangle12$. So the subspace contains $D$, and it is $F$ by $\langle1\rangle5$.
+\step{2}{3} $\ip{w(l)}{W_\theta v-\ee^{\ii E\theta}v}=\bigl(\ee^{\ii N(l)\theta/2}-\ee^{\ii E\theta}\bigr)\ip{w(l)}v$ for every list $l$, all $E\in\CC$, $\theta\in\RR$ and $v\in F$.
+\pf $\langle2\rangle2$, and the inner product is linear in the second slot.
+\step{2}{4} If $z\in\CC$ and $z\ne0$, there is $\theta\in\RR$ with $\ee^{\ii z\theta}\ne1$.
+\pf Let $\theta=1/\abs z$. Then $\abs{\ii z\theta}=1$. If $\ee^{\ii z\theta}=1$, then $\ii z\theta=2\pi\ii q$ with $q\in\ZZ$, so $1=2\pi\abs q$. This is false for $q=0$, and for $q\ne0$ the right side is greater than $1$.
+\step{2}{5} Let $E\in\CC$ and $v\in F$. If $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$, then $O(E,v)$ holds.
+\pf Let $l$ be a list with $\frac12N(l)\ne E$. By $\langle2\rangle4$ for $z=\frac12N(l)-E$ there is $\theta$ with $\ee^{\ii N(l)\theta/2}\ne\ee^{\ii E\theta}$. For this $\theta$ the left side of $\langle2\rangle3$ is $0$ and the first factor on the right is not, so $\ip{w(l)}v=0$.
+\step{2}{6} Let $E\in\CC$ and $v\in F$. If $O(E,v)$ holds, then $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta\in\RR$.
+\pf Let $\theta\in\RR$. For every list $l$ the right side of $\langle2\rangle3$ is $0$: if $\frac12N(l)=E$ the first factor is $0$, and otherwise the second is $0$ by $O(E,v)$. Use $\langle1\rangle6$.
+\qedstep{2} \pf If $v\in D$ and $L_0v=Ev$, then $O(E,v)$ holds by $\langle1\rangle11$, and $W_\theta v=\ee^{\ii E\theta}v$ for all $\theta$ by $\langle2\rangle6$. Conversely, if the latter holds, then $O(E,v)$ holds by $\langle2\rangle5$, so $v\in D$ by $\langle1\rangle13$ and $L_0v=Ev$ by $\langle1\rangle11$.
+
+\textit{The lowest energies and the parity.}
+
+\step{1}{15} Let $l$ be a list. $N(l)=0$ if and only if $l$ is empty. $N(l)=1$ if and only if $l$ is the list $((0,i))$ with one letter $(0,i)$, for some $i\in\iota$.
+\pf $N()=0$ and $N((0,i))=1$. If $l=((n,i),l')$, then $N(l)=2n+1+N(l')\ge1$, so $N(l)\ne0$. If moreover $N(l)=1$, then $n=0$ and $N(l')=0$, so $l'$ is empty by the first claim. For empty $\iota$ there is no list with $N(l)=1$.
+
+\step{1}{16} $\norm\Omega=1$. For $i\in\iota$ let $w_i=w((0,i))$. Then $w_i=c(e_{0,i})\Omega$, and $\ip{w_i}{w_{i'}}=\kron i{i'}$ for all $i,i'\in\iota$.
+\pf $\norm\Omega=1$ and $a(e_{0,i})\Omega=0$ by \dref{fock-representation}. As $c(f)=a(f)+\adj{a}(f)$, $w_i=\adj{a}(e_{0,i})\Omega=c(e_{0,i})\Omega$. Since $c(e_{0,i})$ is self-adjoint with $c(e_{0,i})^2=\norm{e_{0,i}}^2\one=\one$, $\ip{w_i}{w_i}=\ip\Omega{c(e_{0,i})^2\Omega}=1$. Let $i\ne i'$. By $\langle1\rangle4$ with $k=-1$ and $\langle1\rangle1$,
+$\ip{w_i}{w_{i'}}=\ip{\psi^i_{-1}\Omega}{\psi^{i'}_{-1}\Omega}=\ip\Omega{\psi^i_0\psi^{i'}_{-1}\Omega}=-\ip\Omega{\psi^{i'}_{-1}\psi^i_0\Omega}=0$, since $\psi^i_0\Omega=0$.
+
+\step{1}{17} Let $M\in\NN$, let $S$ be a finite set and $(l_s)_{s\in S}$ a family of lists such that $\ip{w(l_s)}{w(l_{s'})}=\kron s{s'}$ for all $s,s'\in S$, and such that a list $l$ satisfies $N(l)=M$ if and only if $l=l_s$ for some $s\in S$. Let $v\in D$. Then $L_0v=\frac M2v$ if and only if $v=\sum_{s\in S}z_sw(l_s)$ for some numbers $z_s\in\CC$.
+\pf If $v=\sum_sz_sw(l_s)$, use $\langle1\rangle9$ and $N(l_s)=M$. Conversely let $L_0v=\frac M2v$. Let $z_s=\ip{w(l_s)}v$ and $x=v-\sum_{s\in S}z_sw(l_s)$. We show $\ip{w(l)}x=0$ for every list $l$. If $l=l_s$ with $s\in S$, the inner product is $z_s-\sum_{s'}z_{s'}\kron s{s'}=0$. Otherwise $N(l)\ne M$. Then $\ip{w(l)}v=0$ by $\langle1\rangle11$, and
+$\ip{w(l)}{w(l_s)}=0$ for all $s\in S$ by $\langle1\rangle12$. So $x=0$ by $\langle1\rangle6$. If $S$ is empty, the claim is that $L_0v=\frac M2v$ if and only if $v=0$, and the argument covers it.
+
+\step{1}{18} For $v\in D$: $L_0v=0$ if and only if $v\in\CC\Omega$, and $L_0v=\frac12v$ if and only if $v=\sum_{i\in\iota}z_i\,c(e_{0,i})\Omega$ for some numbers $z_i\in\CC$.
+\pf $\langle1\rangle17$ for $M=0$ and the family with the empty list as its only member, and for $M=1$, $S=\iota$ and $l_i=((0,i))$. The hypotheses hold by $\langle1\rangle15$ and $\langle1\rangle16$. For empty $\iota$ the second claim says that $L_0v=\frac12v$ if and only if $v=0$.
+
+\step{1}{19} Let $v\in D$ with $v\ne0$ and $L_0v=Ev$, $E\in\CC$. Let $P\in\BH F$ with $\adj P=P$, $P\Omega=\Omega$ and $Pc(f)=-c(f)P$ for every $f\in h$. Then there is $n\in\NN$ with $E=\frac n2$ and $Pv=(-1)^nv$.
+\step{2}{1} $Pw(l)=(-1)^{N(l)}w(l)$ for every list $l$.
+\pf By induction on $l$. For the empty list this is $P\Omega=\Omega$. The definition of $\adj{a}(f)$ gives $P\adj{a}(f)=-\adj{a}(f)P$. So if the claim holds for $l$, then $Pw((n,i),l)=-(-1)^{N(l)}w((n,i),l)=(-1)^{N((n,i),l)}w((n,i),l)$, since $N((n,i),l)-N(l)=2n+1$ is odd.
+\qedstep{2} \pf By $\langle1\rangle6$ there is a list $l_1$ with $\ip{w(l_1)}v\ne0$. Let $n=N(l_1)$. $O(E,v)$ holds by $\langle1\rangle11$, so $E=\frac n2$. For every list $l$, $\langle2\rangle1$ and $\adj P=P$ give $\ip{w(l)}{Pv-(-1)^nv}=\bigl((-1)^{N(l)}-(-1)^n\bigr)\ip{w(l)}v$. If $N(l)=n$, the first factor is $0$. If $N(l)\ne n$, then
+$\frac12N(l)\ne E$ and the second factor is $0$ by $O(E,v)$. So $Pv=(-1)^nv$ by $\langle1\rangle6$.
+
+\step{1}{20} \textbf{energies} holds.
+\pf The first two claims are $\langle1\rangle18$. Let $v\in D$, $v\ne0$ and $L_0v=Ev$. Take $P$ from \mref{fock-representation-rules.exists_parity} and $n$ from $\langle1\rangle19$. By \mref{fock-representation-rules.parity}, $v\in j(H)$ if and only if $Pv=v$, and $v$ is orthogonal to $j(H)$ if and only if $Pv=-v$ \dref{fock-even-part}. Since $v\ne0$, we
+have $v\ne-v$. So the first holds if and only if $n$ is even, and the second if and only if $n$ is odd. For $q\in\NN$, $\frac n2=q$ means $n=2q$, and $\frac n2=q+\frac12$ means $n=2q+1$. So $n$ is even if and only if $E\in\NN$, and odd if and only if $E\in\NN+\frac12$.
+
+\textit{The derivative.}
+
+\step{1}{21} \textbf{derivative} holds. Let $R_t,W_t,x,y,z$ be as there.
+
+Derivatives are those of functions of the real variable $t$ with values in a normed space, regarded as a real normed space. For a letter $(n,i)$ let $X_{n,i}=\ii\bigl(x(n+\frac12)e_{n,i}+y\,n\,e_{n-1,i}+z(n+1)e_{n+1,i}\bigr)$, without the middle term for $n=0$. Let $T=\ii(xL_0+yL_1+zL_{-1})$, a complex linear map $D\to D$.
+\step{2}{1} $T(\adj{a}(e_{n,i})v)=\adj{a}(X_{n,i})v+\adj{a}(e_{n,i})(Tv)$ for every letter $(n,i)$ and every $v\in D$.
+\pf By $\langle1\rangle7$ with $k=-n-1$, $\comm{L_m}{\psi^i_{-n-1}}=\bigl(n+\frac12-\frac m2\bigr)\psi^i_{-n-1+m}$. For $m=0,1,-1$ this gives $T\psi^i_{-n-1}v-\psi^i_{-n-1}Tv=\ii\bigl(x(n+\frac12)\psi^i_{-n-1}v+y\,n\,\psi^i_{-n}v+z(n+1)\psi^i_{-n-2}v\bigr)$. By \dref{field-mode}, $\psi^i_{-n-1}=\adj{a}(e_{n,i})$ and
+$\psi^i_{-n-2}=\adj{a}(e_{n+1,i})$. For $n\ge1$, $-n=-(n-1)-1$ and $\psi^i_{-n}=\adj{a}(e_{n-1,i})$. For $n=0$ the middle term is $0$; here $\psi^i_0$ is not a creation operator. As $\adj a$ is complex linear, the right side is $\adj{a}(X_{n,i})v$.
+\step{2}{2} $\norm{\adj{a}(f)}\le\norm f$ and $W_t\adj{a}(f)=\adj{a}(R_tf)W_t$ for all $f\in h$ and $t\in\RR$.
+\pf For $v\in F$, $\norm{c(f)v}^2=\ip v{c(f)^2v}=\norm f^2\norm v^2$ \dref{fock-representation}. So $\norm{\adj{a}(f)}\le\frac12(\norm{c(f)}+\norm{c(\ii f)})\le\norm f$. As $R_t$ and $W_t$ are complex linear, $W_tc(f)=c(R_tf)W_t$ and $W_tc(\ii f)=c(\ii R_tf)W_t$ give the second claim.
+\step{2}{3} $W_0w(l)=w(l)$ for every list $l$.
+\pf Induction on $l$. $W_0\Omega=\Omega$. If the claim holds for $l$, then $W_0w((n,i),l)=\adj{a}(R_0e_{n,i})W_0w(l)=w((n,i),l)$ by $\langle2\rangle2$ and $R_0=\one$.
+\step{2}{4} Let $(n,i)$ be a letter, and let $u\colon\RR\to F$ have at $0$ the derivative $u'\in F$. Then $t\mapsto\adj{a}(R_te_{n,i})u(t)$ has at $0$ the derivative $\adj{a}(X_{n,i})u(0)+\adj{a}(e_{n,i})u'$.
+\pf By hypothesis $t\mapsto R_te_{n,i}$ has at $0$ the derivative $X_{n,i}$. By $\langle2\rangle2$ $\adj a$ is a bounded linear map $h\to\BH F$, so $t\mapsto\adj{a}(R_te_{n,i})$ has at $0$ the derivative $\adj{a}(X_{n,i})$ in the operator norm. The map $(B,v)\mapsto Bv$ from $\BH F\times F$ to $F$ is real bilinear with $\norm{Bv}\le\norm B\norm v$. Use the
+product rule and $R_0e_{n,i}=e_{n,i}$.
+\step{2}{5} For every list $l$ the map $t\mapsto W_tw(l)$ has at $0$ the derivative $T(w(l))$.
+\pf Induction on $l$. The vector $T(w(l))$ is defined by $\langle1\rangle9$. For the empty list $W_t\Omega=\Omega$ for all $t$, so the derivative is $0$, and $T\Omega=0$ by $\langle1\rangle8$. Let the claim hold for $l$ and let $(n,i)$ be a letter. By $\langle2\rangle2$ $W_tw((n,i),l)=\adj{a}(R_te_{n,i})W_tw(l)$ for all $t$. By $\langle2\rangle4$ with
+$u(t)=W_tw(l)$ the derivative at $0$ is $\adj{a}(X_{n,i})W_0w(l)+\adj{a}(e_{n,i})T(w(l))$. By $\langle2\rangle3$ and $\langle2\rangle1$ with $v=w(l)$ this is $T(w((n,i),l))$.
+\qedstep{2} \pf $W_t$ and $T$ are complex linear. So the set of all $v\in D$ for which $t\mapsto W_tv$ has at $0$ the derivative $Tv$ is a complex linear subspace of $D$. It contains every $w(l)$ by $\langle2\rangle5$, so it is $D$ by $\langle1\rangle5$.
+
+\qedstep{1} \pf \textbf{main} is $\langle1\rangle10$, \textbf{rotation} is $\langle1\rangle14$, \textbf{energies} is $\langle1\rangle20$ and \textbf{derivative} is $\langle1\rangle21$.
+\end{proof}
+
+\begin{remark}
+Steps $\langle1\rangle11$, $\langle1\rangle13$ and $\langle1\rangle14$ cover $v=0$ and numbers $E$ that are not real or not in $\{\frac n2:n\in\NN\}$: then $O(E,v)$ says that $v$ is orthogonal to every $w(l)$, so $v=0$. No step needs that $W_\theta$, $R_t$ or $W_t$ is unitary, or that they depend continuously or as a homomorphism on the parameter.
+
+For Lean. The case of empty $\iota$ is separate only in $\langle1\rangle5$. The renamed Hilbert basis in its step $\langle2\rangle4$ is orthonormal because $\sigma$ is injective, and its span is dense because $\sigma$ is surjective. In $\langle1\rangle21$ the middle term of $X_{0,i}$ is written with $e_{0-1,i}=e_{0,i}$ and the factor $0$.
+
+The module is a statement on operators on $D$. It says nothing on the central charge of a net.
+\end{remark}

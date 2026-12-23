@@ -15,6 +15,7 @@ public import CftAnyons.Defs.RotationWeightSpace
 public import CftAnyons.Defs.Virasoro
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+import CftAnyons.ForMathlib.PiLpCopies
 import CftAnyons.Results.Fermion.EvenAlgebraRules
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Fermion.MultipletFockVirasoro
@@ -23,6 +24,7 @@ import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.RotationWeights
 import CftAnyons.Results.Nets.SpinorMobius
 import CftAnyons.Results.Nets.SpinorMobiusGenerators
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-!
 # The Virasoro algebra on the vacuum space of the even part of finitely many real free fermions
@@ -42,7 +44,120 @@ compute an invariant of the net.
 
 namespace CftAnyons
 
+open ContinuousLinearMap Filter
+open scoped Topology
+
 attribute [local instance] LieRing.ofAssociativeRing
+
+section restriction
+
+variable {h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+  [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] {c : h →ₗ[ℝ] (F →L[ℂ] F)} {j : H →ₗᵢ[ℂ] F}
+
+/-- A linear map of `D` that preserves the range of the isometry `j` restricts along `j`. -/
+private theorem exists_restrict {D : Submodule ℂ F} {E : Submodule ℂ H} (hE : ∀ x, j x ∈ D ↔ x ∈ E)
+    (T : Module.End ℂ D) (hT : ∀ w : D, (w : F) ∈ Set.range j → (T w : F) ∈ Set.range j) :
+    ∃ L : Module.End ℂ E, ∀ v : E, j (L v) = T ⟨j v, (hE v).mpr v.2⟩ := by
+  choose x hx using fun v : E ↦ hT ⟨j v, (hE v).mpr v.2⟩ ⟨v, rfl⟩
+  refine ⟨{ toFun := fun v ↦ ⟨x v, (hE _).mp (hx v ▸ Subtype.prop _)⟩
+            map_add' := fun v w ↦ Subtype.ext (j.injective ?_)
+            map_smul' := fun z v ↦ Subtype.ext (j.injective ?_) }, hx⟩
+  · change j (x (v + w)) = j (x v + x w)
+    rw [map_add, hx, hx, hx, ← Submodule.coe_add, ← map_add]
+    exact congrArg (fun w ↦ (T w : F)) (Subtype.ext (map_add j (v : H) w))
+  · change j (x (z • v)) = j (z • x v)
+    rw [map_smul, hx, hx, ← Submodule.coe_smul, ← map_smul]
+    exact congrArg (fun w ↦ (T w : F)) (Subtype.ext (map_smul j z (v : H)))
+
+/-- A product of two modes preserves the range of `j` if every product of two field operators
+does. -/
+private theorem fieldMode_fieldMode_mem_range (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j)
+    (e : ℕ → h) (k l : ℤ) (x : H) :
+    fieldMode c e k (fieldMode c e l (j x)) ∈ LinearMap.range j.toLinearMap := by
+  have hk (k : ℤ) : ∃ (f g : h) (z : ℂ), fieldMode c e k = (2⁻¹ : ℂ) • (c f + z • c g) := by
+    rcases k with n | n
+    · exact ⟨_, _, _, rfl⟩
+    · exact ⟨e n, Complex.I • e n, -Complex.I, by
+        rw [fieldMode_negSucc, fieldCreation, neg_smul, sub_eq_add_neg]⟩
+  obtain ⟨f, g, z, hf⟩ := hk k
+  obtain ⟨f', g', z', hf'⟩ := hk l
+  have hm (f g) : c f (c g (j x)) ∈ LinearMap.range j.toLinearMap := hj f g x
+  rw [hf, hf']
+  simp only [smul_apply, add_apply, map_add, map_smul]
+  exact Submodule.smul_mem _ _ (add_mem
+    (Submodule.smul_mem _ _ (add_mem (hm _ _) (Submodule.smul_mem _ _ (hm _ _))))
+    (Submodule.smul_mem _ _ (Submodule.smul_mem _ _
+      (add_mem (hm _ _) (Submodule.smul_mem _ _ (hm _ _))))))
+
+/-- On a subspace `D` on which the modes act, their operators `L n` preserve the range of `j` if
+every product of two field operators does. -/
+private theorem virasoro_mem_range (hj : ∀ f g x, c f (c g (j x)) ∈ Set.range j) {e : ℕ → h}
+    {D : Submodule ℂ F} {ψ : ℤ → Module.End ℂ D} (hψ : IsFermionModes 1 ψ)
+    (hψc : ∀ k v, (ψ k v : F) = fieldMode c e k v) (n : ℤ) (w : D)
+    (hw : (w : F) ∈ Set.range j) : (hψ.virasoro n w : F) ∈ LinearMap.range j.toLinearMap := by
+  let p := (LinearMap.range j.toLinearMap).comap D.subtype
+  change hψ.virasoro n w ∈ p
+  obtain ⟨x, hx⟩ := hw
+  rw [hψ.virasoro_apply]
+  refine add_mem (finsum_induction (· ∈ p) p.zero_mem (fun _ _ ↦ p.add_mem) fun k ↦ ?_)
+    (p.smul_mem _ ⟨x, hx⟩)
+  split_ifs
+  · refine p.smul_mem _ ?_
+    change (ψ _ (ψ k w) : F) ∈ LinearMap.range j.toLinearMap
+    rw [hψc, hψc, ← hx]
+    exact fieldMode_fieldMode_mem_range hj e _ _ x
+  · exact p.zero_mem
+
+end restriction
+
+/-- A derivative in terms of the action of the complex numbers. -/
+private theorem hasDerivAt_of_tendsto {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {f : ℝ → E} {f' : E} {x : ℝ}
+    (h : Tendsto (fun t : ℝ ↦ ((t⁻¹ : ℝ) : ℂ) • (f (x + t) - f x)) (𝓝[≠] 0) (𝓝 f')) :
+    HasDerivAt f f' x :=
+  hasDerivAt_iff_tendsto_slope_zero.mpr (h.congr fun _ ↦ Complex.coe_smul _ _)
+
+/-- A derivative in `ℓ²(ℕ)` in terms of the action of the complex numbers. The coordinatewise action
+of the real numbers on `ℓ²(ℕ)` agrees with the action through the complex numbers, but not by
+definition. -/
+private theorem tendsto_of_hasDerivAt {f : ℝ → lp (fun _ : ℕ ↦ ℂ) 2}
+    {f' : lp (fun _ : ℕ ↦ ℂ) 2} {x : ℝ} (h : HasDerivAt f f' x) :
+    Tendsto (fun t : ℝ ↦ ((t⁻¹ : ℝ) : ℂ) • (f (x + t) - f x)) (𝓝[≠] 0) (𝓝 f') :=
+  (hasDerivAt_iff_tendsto_slope_zero.mp h).congr fun _ ↦ lp.ext (funext fun _ ↦ Complex.real_smul)
+
+/-- A unitary representation in every component maps a vector with one nonzero component to such a
+vector. -/
+private theorem unitaryPiLp_single {G ι E : Type*} [Monoid G] [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    (u : G →* unitary (E →L[ℂ] E)) (g : G) (i : ι) (x : E) :
+    (u.unitaryPiLp ι g : (PiLp 2 fun _ : ι ↦ E) →L[ℂ] PiLp 2 fun _ : ι ↦ E) (PiLp.single 2 i x) =
+      PiLp.single 2 i ((u g : E →L[ℂ] E) x) := by
+  ext k
+  rw [MonoidHom.unitaryPiLp_apply]
+  obtain rfl | hk := eq_or_ne k i
+  · simp
+  · simp [hk]
+
+/-- The vectors with one nonzero component are the values of an isometry. -/
+private theorem exists_single_isometry {ι E : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] (i : ι) :
+    ∃ T : E →ₗᵢ[ℂ] PiLp 2 fun _ : ι ↦ E, ∀ v, T v = PiLp.single 2 i v :=
+  ⟨{ toFun := PiLp.single 2 i
+     map_add' := fun _ _ ↦ PiLp.single_add 2 i
+     map_smul' := fun a v ↦ PiLp.single_smul i a v
+     norm_map' := fun v ↦ PiLp.norm_single 2 (fun _ : ι ↦ E) i v }, fun _ ↦ rfl⟩
+
+/-- The derivative of a curve of vectors with one nonzero component. -/
+private theorem hasDerivAt_single {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {f : ℝ → lp (fun _ : ℕ ↦ ℂ) 2} {x : ℝ} {a b d : ℂ} {v w z : lp (fun _ : ℕ ↦ ℂ) 2} (i : ι)
+    (h : HasDerivAt f (Complex.I • (a • v + b • w + d • z)) x) :
+    HasDerivAt (fun t ↦ (PiLp.single 2 i (f t) : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2))
+      (Complex.I • (a • PiLp.single 2 i v + b • PiLp.single 2 i w + d • PiLp.single 2 i z)) x := by
+  obtain ⟨T, hTs⟩ := exists_single_isometry (E := lp (fun _ : ℕ ↦ ℂ) 2) i
+  have hT := (T.continuous.tendsto _).comp (tendsto_of_hasDerivAt h)
+  refine hasDerivAt_of_tendsto ?_
+  simpa only [Function.comp_def, map_smul, map_sub, map_add, hTs] using hT
 
 /-- **The Virasoro algebra on the vacuum space of the even part of finitely many real free
 fermions.** Let `ι` be a finite set. Let `A` be a net on the even part of the Fock space of the
@@ -98,7 +213,122 @@ theorem exists_isVirasoro_rotationWeightSpace_multiplet (ι : Type*) [Fintype ι
           ∃ w : (⨅ i, finiteModeSpace (fieldMode c fun n : ℕ ↦
               PiLp.single 2 i (lp.single 2 n 1 : lp (fun _ : ℕ ↦ ℂ) 2)) : Submodule ℂ F),
             j v = w ∧ ∀ n : ℤ, j (L n v) = (∑ i, (hψ i).virasoro n) w := by
-  sorry
+  obtain ⟨e, he⟩ := exists_hilbertBasis_multiplet ι
+  let D : Submodule ℂ F := ⨅ i, finiteModeSpace (fieldMode c fun n ↦ e (n, i))
+  obtain ⟨Γ, hΓ, -⟩ := IsFockRep.exists_unitary.{_, _, 0} hc
+  obtain ⟨u₀, -, -, hu₀S, hu₀⟩ := exists_spinor_mobius
+  obtain ⟨u, -, -, hu, hud⟩ := exists_spinor_mobius_hasDerivAt
+  obtain ⟨ψ, hψ, hψc, -, hvir, hadj, ⟨hΩD, hvac⟩, hspan⟩ := hc.exists_virasoro_sum e
+  choose g hg hgm using mobiusRot_matrix
+  -- The rotations on the Fock space and the eigenvectors of `L 0`.
+  have hr (θ : ℝ) (n : ℕ) (i : ι) : (u₀.unitaryPiLp ι (g θ) :
+      (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ] PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2)
+        (e (n, i)) = Complex.exp ((n + 1 / 2) * θ * Complex.I) • e (n, i) := by
+    rw [he, unitaryPiLp_single, hu₀ θ (g θ) (hgm θ) n, PiLp.single_smul]
+  have hW (θ : ℝ) := hΓ (u₀.unitaryPiLp ι (g θ))
+  have hiff (E : ℂ) (v : F) := hc.virasoro_sum_zero_eq_smul_iff hψ hψc hr
+    (fun θ ↦ (hW θ).1) (fun θ ↦ (hW θ).2) E v
+  have hrot (θ : ℝ) (x : H) : j ((A.U (mobiusRot θ) : H →L[ℂ] H) x) =
+      (Γ (u₀.unitaryPiLp ι (g θ)) : F →L[ℂ] F) (j x) :=
+    hU _ _ _ _ (hg θ ▸ hu₀S (g θ)) (fun _ _ ↦ rfl) (hW θ).1 (hW θ).2 x
+  have hweight (n : ℤ) (x : H) : (∃ w : D, (w : F) = j x ∧
+      (∑ i, (hψ i).virasoro 0) w = (n : ℂ) • w) ↔ x ∈ rotationWeightSpace A.U n := by
+    rw [hiff, mem_rotationWeightSpace]
+    exact forall_congr' fun θ ↦ by rw [← hrot, ← map_smul, j.injective.eq_iff]
+  -- `j` maps the vectors of finite energy into those of the Fock space, and only these.
+  have hE (x : H) : j x ∈ D ↔
+      x ∈ (⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H) := by
+    refine ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
+    · let P := ((⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H).map j.toLinearMap ⊔
+        (LinearMap.range j.toLinearMap)ᗮ).comap D.subtype
+      have hP : (⨆ n : ℕ, Module.End.eigenspace ((∑ i, (hψ i).virasoro 0)) ((n : ℂ) / 2)) ≤ P := by
+        refine iSup_le fun n w hw ↦ ?_
+        rw [Module.End.mem_eigenspace_iff] at hw
+        obtain rfl | hw0 := eq_or_ne w 0
+        · exact P.zero_mem
+        have hen := (hc.virasoro_sum_zero_eigenvectors hj hψ hψc w).2.2 _ hw0 hw
+        obtain ⟨m, rfl | rfl⟩ := n.even_or_odd'
+        · obtain ⟨y, hy⟩ := hen.1.mpr ⟨m, by push_cast; ring⟩
+          refine Submodule.mem_sup_left ⟨y, Submodule.mem_iSup_of_mem (m : ℤ)
+            ((hweight m y).mp ⟨w, hy.symm, hw.trans ?_⟩), hy⟩
+          congr 1
+          push_cast
+          ring
+        · exact Submodule.mem_sup_right (hen.2.mpr ⟨m, by push_cast; ring⟩)
+      obtain ⟨_, ⟨y, hy, rfl⟩, z, hz, hyz⟩ := Submodule.mem_sup.mp
+        (hP (hspan ▸ Submodule.mem_top : (⟨j x, hx⟩ : D) ∈ _))
+      have hz' : z = j (x - y) := by
+        rw [map_sub]
+        exact eq_sub_of_add_eq' hyz
+      have hz0 : z = 0 := inner_self_eq_zero (𝕜 := ℂ).mp (hz z ⟨x - y, hz'.symm⟩)
+      rw [hz0] at hz'
+      rwa [sub_eq_zero.mp (j.injective (hz'.symm.trans (map_zero j).symm))]
+    · refine (iSup_le fun n y hy ↦ ?_ : (⨆ n : ℤ, rotationWeightSpace A.U n) ≤
+        D.comap j.toLinearMap) hx
+      obtain ⟨w, hw, -⟩ := (hweight n y).mpr hy
+      exact (hw ▸ w.2 : j y ∈ D)
+  choose L hL using fun n : ℤ ↦ exists_restrict hE (∑ i, (hψ i).virasoro n)
+    fun w hw ↦ by
+      rw [LinearMap.sum_apply, Submodule.coe_sum]
+      exact (LinearMap.range j.toLinearMap).sum_mem fun i _ ↦
+        virasoro_mem_range (hj.apply_mem_range hc) (hψ i) (hψc i) n w hw
+  -- The inclusion of the vectors of finite energy as a linear map.
+  let φ : (⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H) →ₗ[ℂ]
+      D := j.toLinearMap.restrict fun x hx ↦ (hE x).mpr hx
+  have hφ (v) : (φ v : F) = j v := rfl
+  have hφi : Function.Injective φ := fun v w hvw ↦
+    Subtype.ext (j.injective (congrArg Subtype.val hvw))
+  have hLφ (n : ℤ) (v) : φ (L n v) = (∑ i, (hψ i).virasoro n) (φ v) := Subtype.ext (hL n v)
+  have hΩE := (hE A.vacuum).mp (hΩ ▸ hΩD)
+  have hdense : Dense ((⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H) : Set H) := by
+    refine Dense.mono ?_ (Submodule.dense_iff_topologicalClosure_eq_top.mpr
+      (topologicalClosure_iSup_rotationWeightSpace A.stronglyContinuous A.positiveEnergy))
+    exact iSup_le fun n : ℕ ↦ le_iSup (fun n : ℤ ↦ rotationWeightSpace A.U n) n
+  have hlast (δ : ι → ℕ → PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) (hδ : (fun i n ↦ e (n, i)) = δ) :
+      ∃ (ψ : ι → ℤ → Module.End ℂ (⨅ i, finiteModeSpace (fieldMode c (δ i)) : Submodule ℂ F))
+        (hψ : ∀ i, IsFermionModes 1 (ψ i)),
+        (∀ i k v, (ψ i k v : F) = fieldMode c (δ i) k v) ∧
+        ∀ v : (⨆ n : ℤ, rotationWeightSpace A.U n : Submodule ℂ H),
+          ∃ w : (⨅ i, finiteModeSpace (fieldMode c (δ i)) : Submodule ℂ F),
+            j v = w ∧ ∀ n : ℤ, j (L n v) = (∑ i, (hψ i).virasoro n) w := by
+    subst hδ
+    refine ⟨ψ, ?_⟩
+    exact ⟨hψ, hψc, fun v ↦ ⟨φ v, rfl, fun n ↦ hL n v⟩⟩
+  refine ⟨L, hdense, fun m n ↦ ?_, fun n v w ↦ ?_, fun n v hv ↦ ?_, ⟨hΩE, fun n hn ↦ ?_⟩,
+    fun γ p q r h₀ h₁ h₂ h₃ h₄ v ↦ ?_, hlast _ (funext fun i ↦ funext fun n ↦ he n i)⟩
+  · refine LinearMap.ext fun v ↦ hφi ?_
+    have h := DFunLike.congr_fun (hvir m n) (φ v)
+    simp only [LieRing.of_associative_ring_bracket, LinearMap.sub_apply, mul_apply_eq_comp,
+      LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self, map_sub, map_add, map_smul,
+      hLφ] at h ⊢
+    exact h
+  · have h := hadj n (φ v) (φ w)
+    rw [← hLφ, ← hLφ] at h
+    exact (j.inner_map_map _ _).symm.trans (h.trans (j.inner_map_map _ _))
+  · obtain ⟨w, hw, hw0⟩ := (hweight n v).mpr hv
+    obtain rfl : w = φ v := Subtype.ext hw
+    exact hφi (by rw [hLφ, hw0, map_smul])
+  · refine hφi ?_
+    rw [hLφ, map_zero, ← hvac n hn]
+    exact congrArg _ (Subtype.ext hΩ)
+  · have hWt (t : ℝ) := hΓ (u.unitaryPiLp ι (γ t))
+    have h := hc.hasDerivAt_sum_of_intertwine hψ hψc
+      (R := fun t ↦ (u.unitaryPiLp ι (γ t) : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℂ]
+        PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2))
+      (W := fun t ↦ (Γ (u.unitaryPiLp ι (γ t)) : F →L[ℂ] F)) (by simp [h₀]) (fun t ↦ (hWt t).1)
+      (fun t ↦ (hWt t).2) (x := (q - r : ℝ)) (y := ((q + r) / 2 : ℝ) - p * Complex.I)
+      (z := ((q + r) / 2 : ℝ) + p * Complex.I) (fun n i ↦ by
+        simp only [he, unitaryPiLp_single]
+        exact hasDerivAt_single i (hud γ p q r h₀ h₁ h₂ h₃ h₄ n)) (φ v)
+    have hUt (t : ℝ) : (Γ (u.unitaryPiLp ι (γ t)) : F →L[ℂ] F) (φ v) =
+        j ((A.U (γ t : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ) : H →L[ℂ] H) v) :=
+      (hU _ _ _ _ (hu (γ t)) (fun _ _ ↦ rfl) (hWt t).1 (hWt t).2 v).symm
+    simp only [hUt, ← hLφ, ← map_smul, ← map_add] at h
+    have hj' (x : H) : adjoint j.toContinuousLinearMap (j x) = x :=
+      DFunLike.congr_fun (j.toContinuousLinearMap.norm_map_iff_adjoint_comp_self.mp j.norm_map) x
+    have h' := ((adjoint j.toContinuousLinearMap).restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt
+      (0 : ℝ) h
+    simpa only [Function.comp_def, coe_restrictScalars', map_smul, hφ, hj'] using h'
 
 universe u
 
