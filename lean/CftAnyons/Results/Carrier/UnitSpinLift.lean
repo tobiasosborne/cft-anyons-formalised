@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.RingClock
 public import CftAnyons.Results.Carrier.UnitCodeRing
 public import CftAnyons.Results.Fusion.LatticeAnnulus
 public import CftAnyons.Results.Fusion.RingLocality
@@ -40,32 +41,6 @@ namespace Center
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
-
-@[reassoc]
-private theorem unitWord_comp_dagger {X : C} {ι : Type*} [DecidableEq ι]
-    {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ) (w w' : Fin M → ι) :
-    unitWord v M w ≫ (unitWord v M w')† = if w = w' then 𝟙 _ else 0 := by
-  induction M with
-  | zero =>
-    rw [unitWord_zero, unitWord_zero, ite_eq_left (Subsingleton.elim w w')]
-    change (𝟙 (𝟙_ C)) ≫ (𝟙 (𝟙_ C))† = _
-    simp
-  | succ M ih =>
-    rw [unitWord_succ, unitWord_succ]
-    change ((λ_ (𝟙_ C)).inv ≫ (v (w 0) ⊗ₘ unitWord v M (Fin.tail w))) ≫
-      ((λ_ (𝟙_ C)).inv ≫ (v (w' 0) ⊗ₘ unitWord v M (Fin.tail w')))† = _
-    simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_leftUnitor_inv,
-      DaggerCategory.dagger_tensorHom, Category.assoc, tensorHom_comp_tensorHom_assoc, ih]
-    by_cases h : w 0 = w' 0
-    · rw [h, hv.1]
-      by_cases ht : Fin.tail w = Fin.tail w'
-      · have hw : w = w' := by
-          rw [← Fin.cons_self_tail w, ← Fin.cons_self_tail w', h, ht]
-        simp [hw]
-      · have hw : w ≠ w' := fun e ↦ ht (congrArg Fin.tail e)
-        simp [ht, hw]
-    · have hw : w ≠ w' := fun e ↦ h (congrFun e 0)
-      simp [hv.2 _ _ h, hw]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The norm of the arc lift is bounded by the Euclidean operator norm of the matrix.
@@ -194,6 +169,16 @@ theorem norm_ringOp_arcOp_wordLift_le {C : Type u} [Category.{v} C] [Preadditive
     exact hj
   rw [e, hU]
   exact (hstart (rotation (-j) x)).trans_eq (congrArg (_ * ·) (hU (-j) x))
+
+/-- The gate of a Hermitian matrix is a self-adjoint operator on the ring.
+Auxiliary to `module: unit-spin-lift.adjoint`. -/
+theorem isSelfAdjoint_ringOp_arcOp_wordGate (z : Center C) (hz : z.2.IsUnitary) (a' X X' : C)
+    [ExactPairing z.1 a'] [IsStandard z.1 a'] [ExactPairing X X'] [IsStandard X X']
+    {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X)) {k n M : ℕ} (h : k + n = M) (j : ℤ)
+    {t : Matrix (Fin k → ι) (Fin k → ι) ℂ} (ht : t.IsHermitian) :
+    IsSelfAdjoint (ringOp a' (arcOp z X X' h j (wordGate v k t))) :=
+  isSelfAdjoint_ringOp_arcOp z hz a' X X' h j
+    ((dagger_wordLift v k t).trans (congrArg (wordGate v k) ht.eq))
 
 end Center
 

@@ -5,8 +5,10 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.RingClock
 public import CftAnyons.Defs.UnitSite
 public import CftAnyons.Defs.UnitWord
+public import CftAnyons.ForMathlib.FinWindow
 public import CftAnyons.Results.Fusion.RingLocality
 
 /-!
@@ -28,8 +30,10 @@ open scoped DaggerCategory
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [IsUnitaryFusionCategory C]
 
+/-- Words of orthonormal unit copies are orthonormal.
+Auxiliary to `module: unit-code-ring.orthonormal`. -/
 @[reassoc]
-private theorem unitWord_comp_dagger {X : C} {ι : Type*} [DecidableEq ι]
+theorem unitWord_comp_dagger {X : C} {ι : Type*} [DecidableEq ι]
     {v : ι → (𝟙_ C ⟶ X)} (hv : IsUnitCopies v) (M : ℕ) (w w' : Fin M → ι) :
     unitWord v M w ≫ (unitWord v M w')† = if w = w' then 𝟙 _ else 0 := by
   induction M with
@@ -190,5 +194,39 @@ theorem arcOp_comp_unitWord {C : Type u} [Category.{v} C] [Preadditive C] [Linea
   congr 1
   funext a
   simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
+
+open Classical in
+/-- An arc operator replaces the letters on its arc and keeps the others.
+Auxiliary to `module: unit-code-ring.arc`. -/
+theorem arcOp_comp_unitWord_eq_sum (z : Center C) (hz : z.2.IsUnitary) (X X' : C)
+    [ExactPairing X X'] [IsStandard X X'] {ι : Type*} [Fintype ι] (v : ι → (𝟙_ C ⟶ X))
+    {k l N : ℕ} (h : k + l = N)
+    (T : tensorPow X k ⟶ tensorPow X k) (t : (Fin k → ι) → (Fin k → ι) → ℂ)
+    (hT : ∀ a, unitWord v k a ≫ T = ∑ a', t a a' • unitWord v k a') (j : ℤ)
+    (f : z.1 ⟶ 𝟙_ C) (u : Fin N → ι) :
+    arcOp z X X' h j T (f ≫ unitWord v N u) =
+      ∑ w, (if ∀ i ∉ Set.range (finWindow h j), u i = w i then
+        t (u ∘ finWindow h j) (w ∘ finWindow h j) else 0) • (f ≫ unitWord v N w) := by
+  have hwin := finWindow_injective h j
+  have key := arcOp_comp_unitWord z hz X X' v h T t hT j f (u ∘ finWindow h j)
+    (fun i ↦ u ((finRotate N ^ j) (Fin.cast h (Fin.natAdd k i))))
+  rw [← eq_append_of_eq_off_finWindow h j u u fun _ _ ↦ rfl] at key
+  rw [key, ← hwin.sum_smul_extend (t (u ∘ finWindow h j)) (fun w ↦ f ≫ unitWord v N w) u]
+  refine Finset.sum_congr rfl fun a _ ↦ ?_
+  have ha := eq_append_of_eq_off_finWindow h j u (Function.extend (finWindow h j) a u)
+    fun i hi ↦ (Function.extend_apply' _ _ _ hi).symm
+  rw [Function.extend_comp hwin a u] at ha
+  rw [← ha]
+
+/-- A gate acts on the words of orthonormal unit copies by its matrix.
+Auxiliary to `module: unit-code-ring.arc`. -/
+theorem unitWord_comp_wordGate {B : C} {ι : Type*} [Fintype ι] {b : ι → (𝟙_ C ⟶ B)}
+    (hb : IsUnitCopies b) (k : ℕ) (t : Matrix (Fin k → ι) (Fin k → ι) ℂ) (u : Fin k → ι) :
+    unitWord b k u ≫ wordGate b k t = ∑ w, t u w • unitWord b k w := by
+  classical
+  simp only [wordGate, Preadditive.comp_sum, Linear.comp_smul, unitWord_comp_dagger_assoc hb,
+    ite_comp, Category.id_comp, Limits.zero_comp, smul_ite, smul_zero]
+  rw [Finset.sum_comm]
+  simp
 
 end CategoryTheory.Center

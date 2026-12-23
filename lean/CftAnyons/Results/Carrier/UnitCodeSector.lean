@@ -192,17 +192,11 @@ private theorem prefixEnd_copiesSum (M : ℕ) :
         (λ_ (𝟙_ C)).inv ≫ (v b ⊗ₘ unitWord v M w)
     simp
 
-private theorem arcOp_id_sub (z : Center C) (X X' : C) [ExactPairing X X']
-    {k n M : ℕ} (h : k + n = M) (j : ℤ) (T : tensorPow X k ⟶ tensorPow X k) :
-    arcOp z X X' h j (𝟙 _ - T) = LinearMap.id - arcOp z X X' h j T := by
-  have e : 𝟙 (tensorPow X k) - T = 𝟙 _ + (-1 : ℂ) • T := by
-    rw [neg_one_smul, sub_eq_add_neg]
-  rw [e, arcOp_add, arcOp_id, arcOp_smul, neg_one_smul, ← sub_eq_add_neg]
-
 private theorem arcOp_one_cell_complement (z : Center C) (X X' : C) [ExactPairing X X']
     {n M d : ℕ} (h : 1 + n = M) (hd : d < M) (S : X ⟶ X) (x : z.1 ⟶ tensorPow X M) :
     arcOp z X X' h d (𝟙 _ - S ▷ 𝟙_ C) x = x - x ≫ slotEnd S M d := by
-  have e := LinearMap.congr_fun (arcOp_id_sub z X X' h (d : ℤ) (S ▷ 𝟙_ C)) x
+  have e := LinearMap.congr_fun (arcOp_sub z X X' h (d : ℤ) (𝟙 _) (S ▷ 𝟙_ C)) x
+  rw [arcOp_id] at e
   exact e.trans (congrArg (fun y ↦ x - y) (arcOp_one_cell z X X' h hd S x))
 
 private theorem ringOp_commute (z : Center C) (a' X : C) [ExactPairing z.1 a'] {M : ℕ}

@@ -11,8 +11,8 @@ public import CftAnyons.Results.Fusion.RingLocality
 /-!
 # Arc operators on the ring space are linear in the gate
 
-Module `sector-clock-form`, step ⟨1⟩4 (a) and (d): the operator of a gate on an arc of the ring is
-linear in the gate, and its adjoint is the operator of the adjoint gate.
+Module `sector-clock-form`, step ⟨1⟩4 (a): the operator of a gate on an arc of the ring is linear in
+the gate. Its adjoint is the operator of the adjoint gate by `adjoint_ringOp_arcOp`.
 -/
 
 @[expose] public section
@@ -55,14 +55,5 @@ theorem ringOp_arcOp_sub (S T : tensorPow X k ⟶ tensorPow X k) :
     ringOp a' (arcOp z X X' h j (S - T)) =
       ringOp a' (arcOp z X X' h j S) - ringOp a' (arcOp z X X' h j T) :=
   map_sub (arcLin z a' X X' h j) S T
-
-/-- The adjoint of an arc operator is the arc operator of the adjoint gate.
-`module: sector-clock-form.form` -/
-theorem adjoint_ringOp_arcOp (hz : z.2.IsUnitary) [IsStandard z.1 a'] [IsStandard X X']
-    (T : tensorPow X k ⟶ tensorPow X k) :
-    adjoint (ringOp a' (arcOp z X X' h j T)) = ringOp a' (arcOp z X X' h j T†) := by
-  refine ContinuousLinearMap.ext fun g ↦ ext_inner_left ℂ fun f ↦ ?_
-  rw [ContinuousLinearMap.adjoint_inner_right]
-  exact traceForm_arcOp z hz a' X X' h j T f g
 
 end CategoryTheory.Center

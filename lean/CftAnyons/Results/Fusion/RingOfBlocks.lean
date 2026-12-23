@@ -295,14 +295,6 @@ private theorem arcOp_source {z₁ z₂ : Center C} (φ : z₁ ⟶ z₂) (Y Y' :
     arcOp z₁ Y Y' h j T (φ.f ≫ f) = φ.f ≫ arcOp z₂ Y Y' h j T f := by
   rw [arcOp_apply, arcOp_apply, ringRotation_zpow_source, Category.assoc, ringRotation_zpow_source]
 
-private theorem adjoint_ringOp_arcOp (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ}
-    (h : m + n = M) (j : ℤ) (T : tensorPow Y m ⟶ tensorPow Y m) (p : Puncture C) :
-    (ringOp p.dual (arcOp p.obj.obj Y Y' h j T)).adjoint =
-      ringOp p.dual (arcOp p.obj.obj Y Y' h j T†) := by
-  refine ContinuousLinearMap.ext fun g ↦ ext_inner_left ℂ fun f ↦ ?_
-  rw [ContinuousLinearMap.adjoint_inner_right]
-  exact traceForm_arcOp p.obj.obj p.obj.property p.dual Y Y' h j T f g
-
 private theorem exists_norm_arcOp_le (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y'] {m n M : ℕ}
     (h : m + n = M) (j : ℤ) (T : tensorPow Y m ⟶ tensorPow Y m) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ p : Puncture C, ‖ringOp p.dual (arcOp p.obj.obj Y Y' h j T)‖ ≤ c := by
@@ -321,7 +313,7 @@ private theorem exists_norm_arcOp_le (Y Y' : C) [ExactPairing Y Y'] [IsStandard 
       (ringOp_comp p.dual _ _)
   have hs : φ (star t * t) = star (φ t) * φ t := by
     rw [map_mul]
-    exact congrArg (· * φ t) (adjoint_ringOp_arcOp Y Y' h j T p).symm
+    exact congrArg (· * φ t) (adjoint_ringOp_arcOp p.obj.obj p.obj.property p.dual Y Y' h j T).symm
   have hn := hb (R →L[ℂ] R) φ (by rw [hs]; exact .star_mul_self _)
   rw [hs, CStarRing.norm_star_mul_self, ← sq] at hn
   exact hn
@@ -351,7 +343,8 @@ theorem exists_mem_arcSubalgebra_blockArc (Y Y' : C)
   have hn' : IsNaturalFamily (star S) := by
     refine ⟨fun p q hpq ↦ ?_, fun p q φ f ↦ ?_⟩
     · rw [block_star, hn.1 q p hpq.symm, map_zero]
-    · rw [block_star, block_star, hS, hS, adjoint_ringOp_arcOp, adjoint_ringOp_arcOp]
+    · rw [block_star, block_star, hS, hS, adjoint_ringOp_arcOp _ p.obj.property,
+        adjoint_ringOp_arcOp _ q.obj.property]
       exact arcOp_source φ.hom Y Y' h' (j * m) E† f
   refine ⟨⟨S, hn, hn'⟩, StarAlgebra.subset_adjoin ℂ _
     ⟨E, fun p ↦ (hS p).trans (congrArg (ringOp p.dual) ?_)⟩, fun p f ↦ ?_⟩

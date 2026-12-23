@@ -60,14 +60,6 @@ private noncomputable def arcLin (z : Center C) (B B' : C) [ExactPairing B B'] {
   map_smul' := fun c T ↦ arcOp_smul z B B' h j T c
 
 include hz in
-private theorem adjoint_ringOp_arcOp {k m M : ℕ} (h : k + m = M) (j : ℤ)
-    (T : tensorPow B k ⟶ tensorPow B k) :
-    star (ringOp a' (arcOp z B B' h j T)) = ringOp a' (arcOp z B B' h j T†) := by
-  refine ContinuousLinearMap.ext fun g ↦ ext_inner_left ℂ fun f ↦ ?_
-  rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]
-  exact traceForm_arcOp z hz a' B B' h j T f g
-
-include hz in
 /-- The gate of a positive semidefinite matrix is a positive operator. -/
 private theorem ringOp_arcOp_wordGate_nonneg {I : Type*} [Fintype I] (b : I → (𝟙_ C ⟶ B))
     {k m M : ℕ} (h : k + m = M) (j : ℤ) {t : Matrix (Fin k → I) (Fin k → I) ℂ}
@@ -90,21 +82,13 @@ private theorem ringOp_arcOp_wordGate_nonneg {I : Type*} [Fintype I] (b : I → 
     rw [hc]
     refine ((congrArg (ringOp a') (map_sum (arcLin z B B' h j) _ _)).trans
       (ringOp_sum a' _ _)).trans (Finset.sum_congr rfl fun r _ ↦ ?_)
-    rw [adjoint_ringOp_arcOp z hz]
+    rw [ContinuousLinearMap.star_eq_adjoint, adjoint_ringOp_arcOp z hz]
     have e : (c r)† ≫ c r = g r ≫ (g r)† := by
       rw [hg r, DaggerCategory.dagger_dagger]
     exact (congrArg (fun T ↦ ringOp a' (arcOp z B B' h j T)) e).trans
       (congrArg (ringOp a') (arcOp_comp ..))
   rw [hsum]
   exact Finset.sum_nonneg fun r _ ↦ star_mul_self_nonneg _
-
-include hz in
-private theorem isSelfAdjoint_wordGate {I : Type*} [Fintype I] (b : I → (𝟙_ C ⟶ B))
-    {k m M : ℕ} (h : k + m = M) (j : ℤ) {t : Matrix (Fin k → I) (Fin k → I) ℂ}
-    (ht : t.IsHermitian) : IsSelfAdjoint (ringOp a' (arcOp z B B' h j (wordGate b k t))) := by
-  refine (adjoint_ringOp_arcOp z hz a' B B' h j _).trans ?_
-  exact congrArg (fun T ↦ ringOp a' (arcOp z B B' h j T)) ((dagger_wordLift b k t).trans
-    (congrArg (wordGate b k) ht.eq))
 
 include hz in
 private theorem commute_wordGate {I : Type*} [Fintype I] {b : I → (𝟙_ C ⟶ B)}
@@ -183,11 +167,11 @@ theorem ringClockRemainder_spec {C : Type u} [Category.{v} C] [Preadditive C] [L
   refine ⟨?_, fun j ↦ ?_, fun hKN ↦ ?_⟩
   · refine .add (.smul (.all _) (.sub (.add ?_ ?_) (.smul (.all _) (.one _)))) ?_
     · exact isSelfAdjoint_sum _ fun j _ ↦
-        isSelfAdjoint_wordGate z hz a' B B' b _ _ markSite_isHermitian
+        isSelfAdjoint_ringOp_arcOp_wordGate z hz a' B B' b _ _ markSite_isHermitian
     · exact isSelfAdjoint_sum _ fun j _ ↦
-        isSelfAdjoint_wordGate z hz a' B B' b _ _ hoppingPair_isHermitian
+        isSelfAdjoint_ringOp_arcOp_wordGate z hz a' B B' b _ _ hoppingPair_isHermitian
     · exact isSelfAdjoint_sum _ fun j _ ↦
-        isSelfAdjoint_wordGate z hz a' B B' b _ _ (programSite_isHermitian hK j)
+        isSelfAdjoint_ringOp_arcOp_wordGate z hz a' B B' b _ _ (programSite_isHermitian hK j)
   · refine .add_left (.smul_left (.sub_left (.add_left ?_ ?_) (.smul_left (.one_left _) _)) _) ?_
     all_goals exact .sum_left _ _ _ fun i _ ↦ commute_wordGate z hz a' B B' hb _ _ _ j _
   · set N : ℝ := ((n * R : ℕ) : ℝ) with hN

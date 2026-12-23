@@ -368,6 +368,7 @@ import CftAnyons.ForMathlib.FinCyclic
 import CftAnyons.ForMathlib.FinRotate
 import CftAnyons.ForMathlib.FinRotatePow
 import CftAnyons.ForMathlib.FinSquareSum
+import CftAnyons.ForMathlib.FinWindow
 import CftAnyons.ForMathlib.FiniteBicommutant
 import CftAnyons.ForMathlib.FiniteDimensionalStarSubalgebra
 import CftAnyons.ForMathlib.FiniteMinimizers
@@ -680,6 +681,8 @@ import CftAnyons.Results.Carrier.SparseProgram
 import CftAnyons.Results.Carrier.SparseSelectorLimit
 import CftAnyons.Results.Carrier.SparseWordLimit
 import CftAnyons.Results.Carrier.SpectralGap
+import CftAnyons.Results.Carrier.StaticRingCode
+import CftAnyons.Results.Carrier.StaticRingCode.Matrices
 import CftAnyons.Results.Carrier.TraceNorm
 import CftAnyons.Results.Carrier.TwoStageBand
 import CftAnyons.Results.Carrier.TwoStageHeat
