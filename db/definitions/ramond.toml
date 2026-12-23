@@ -1,0 +1,68 @@
+# The free fermion with periodic functions, and real matrices in the coordinate of the disc (G12, briefs/g12-ramond.md).
+
+[[definition]]
+id = "cayley-coefficients"
+term = "Cayley coefficients of a real matrix"
+statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the rows $(a,b)$ and $(c,d)$. Its Cayley coefficients are $\alpha=\frac12\bigl((a+d)+\ii(b-c)\bigr)$ and $\beta=\frac12\bigl((d-a)+\ii(b+c)\bigr)$. They describe $g$ in the complex coordinate $v_1+\ii v_0$ of a vector $v=(v_0,v_1)\in\RR^2$: if $w$ is the coordinate of $v$, that of $gv$ is $\alpha w+\beta\conj{w}$.'''
+notes = '''|α|² − |β|² = 1, so |β| < |α|. The coordinate of (sin πt, cos πt) is exp(πit). For the rotation matrix with the rows (cos πx, sin πx) and (−sin πx, cos πx), α = exp(πix) and β = 0. For −g both coefficients change their sign.
+Used by spinor-mobius (its Lean file) and by the covering group. One definition by order of the advisor, 2026-12-23.'''
+lean = "CftAnyons.cayleyA, CftAnyons.cayleyB"
+lean_status = "project"
+uses = ["imaginary-unit"]
+lean_form = '''noncomputable def cayleyA (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) : ℂ :=
+  ⟨(g 0 0 + g 1 1) / 2, (g 0 1 - g 1 0) / 2⟩
+
+noncomputable def cayleyB (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) : ℂ :=
+  ⟨(g 1 1 - g 0 0) / 2, (g 0 1 + g 1 0) / 2⟩'''
+
+[[definition]]
+id = "disc-action"
+term = "action of a real matrix on the disc"
+statement = '''Let $g$ be a real $2\times2$ matrix of determinant one with the Cayley coefficients $\alpha,\beta$ \dref{cayley-coefficients}. For $w\in\CC$ with $\abs{w}\le1$ let $g\cdot w=\dfrac{\alpha w+\beta}{\conj{\beta}w+\conj{\alpha}}$.'''
+notes = '''The denominator is not zero for |w| ≤ 1. The action keeps the open disc and the circle, and it is a group action. On the circle it is the action of the net: C(g·p) = g·C(p) for the Cayley map C (net-cayley) and the Möbius action (net-mobius-action). g·0 = β/ᾱ. In Lean the formula is a total function, with the value 0 where the denominator vanishes.'''
+lean = "CftAnyons.discAct"
+lean_status = "project"
+uses = ["cayley-coefficients"]
+lean_form = '''noncomputable def discAct (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (w : ℂ) : ℂ :=
+  (cayleyA g * w + cayleyB g) / (starRingEnd ℂ (cayleyB g) * w + starRingEnd ℂ (cayleyA g))'''
+
+[[definition]]
+id = "ramond-vector"
+term = "one-particle vector of a real periodic function"
+statement = '''Let $k\in\TurnSpace$ \dref{turn-space} and $y\in\ell^2(\NN)$. Then $y$ is the one-particle vector of the periodic function $k$ if $k(t)$ is real for almost every $t$, $y_0=\hat k(0)$, and $y_n=\sqrt2\,\conj{\hat k(n)}$ for all $n\ge1$, where $\hat k(n)=\int_0^1\ee^{-2\pi\ii nt}k(t)\,dt$.'''
+notes = '''The one-particle data of one real fermion with periodic functions (Ramond), next to majorana-vector for antiperiodic functions (Neveu–Schwarz). ‖y‖ = ‖k‖. The frequency of the coordinate n is n, not n + 1/2. The vectors of functions are those with real y₀, a real subspace of codimension one. The vector i δ₀ is orthogonal to it and belongs to no function. With it the coordinate 0 is a complex line, and the Fock representation of ℓ²(ℕ) can be used; the field of i δ₀ is a second, auxiliary zero mode, and the sector lives on the even part (ramond-irreducible).
+The factor at n = 0 is 1 and not √2, because the coefficient at 0 is its own conjugate.'''
+lean = "CftAnyons.IsRamondVector"
+lean_status = "project"
+uses = ["turn-space"]
+lean_form = '''def IsRamondVector (k : TurnL2) (y : lp (fun _ : ℕ ↦ ℂ) 2) : Prop :=
+  (∀ᵐ t, starRingEnd ℂ (k t) = k t) ∧ y 0 = fourierCoeff k 0 ∧
+    ∀ n : ℕ, 1 ≤ n → y n = Real.sqrt 2 * starRingEnd ℂ (fourierCoeff k (n : ℤ))'''
+
+[[definition]]
+id = "ramond-cut"
+term = "periodic vector of an antiperiodic one, cut at a turn"
+statement = '''Let $a\in\RR$ and $x,y\in\ell^2(\NN)$. Then $y$ is the periodic vector of $x$ cut at $a$ if there are $f,k\in\TurnSpace$ such that $x$ is the one-particle vector of $f$ \dref{majorana-vector}, $y$ is the one-particle vector of the periodic function $k$ \dref{ramond-vector}, and $k(t)=\ee^{\pi\ii t}f(t)$ for almost every $t\in(a,a+1)$.'''
+notes = '''The function F(t) = exp(πit) f(t) of x is real and changes its sign with t ↦ t + 1. The cut takes F on (a, a+1) and continues it with period one. Every x has exactly one cut y at a, and x ↦ y is a real-linear isometry onto the vectors of periodic functions (ramond-one-particle.cut).
+For x localised in an arc that does not contain the point of a, another such a gives the same y up to a sign that does not depend on x (ramond-one-particle.sign). So the products of two fields of cuts do not depend on a. This is how the sector is defined on the even algebra of an arc.'''
+lean = "CftAnyons.IsRamondCut"
+lean_status = "project"
+uses = ["ramond-vector", "majorana-vector", "turn-space"]
+lean_form = '''def IsRamondCut (a : ℝ) (x y : lp (fun _ : ℕ ↦ ℂ) 2) : Prop :=
+  ∃ f k : TurnL2, IsMajoranaVector f x ∧ IsRamondVector k y ∧
+    ∀ᵐ t : ℝ, t ∈ Set.Ioo a (a + 1) → k t = Complex.exp (Real.pi * t * Complex.I) * f t'''
+
+[[definition]]
+id = "ramond-action"
+term = "action of the covering group on the vectors of periodic functions"
+statement = '''Let $(g,f)$ be an element of the covering group \dref{mobius-cover}. A bounded real-linear map $r$ of $\ell^2(\NN)$ into itself is the action of $(g,f)$ on the periodic vectors if $r(\ii\delta_0)=\ii\delta_0$ and $ry=y'$ whenever $y$ and $y'$ are the one-particle vectors of the periodic functions $k$ and $k'$ \dref{ramond-vector} and $k(t)=\sqrt{f'(t)}\,k'(f(t))$ for almost every $t$. Here $\delta_0$ has the coordinate $1$ at $0$ and $0$ elsewhere.'''
+notes = '''The function k' is k moved forward by f, as a density of weight one half: k'(s) = k(f⁻¹(s))·√((f⁻¹)'(s)). f is differentiable, because it lifts a Möbius map, and commutes with t ↦ t + 1. So for every k there is exactly one k', the map k ↦ k' is a real isometry onto, and every (g,f) has exactly one action r (ramond-mobius-representation).
+r is not complex linear in general. Its antilinear part is what moves the vacuum. It depends on the Möbius map only, not on the lift: translations by integers do nothing to periodic functions. In Lean deriv is the total derivative of Mathlib, and f' > 0 here.'''
+lean = "CftAnyons.IsRamondAction"
+lean_status = "project"
+uses = ["mobius-cover", "ramond-vector", "imaginary-unit"]
+lean_form = '''def IsRamondAction (g : mobiusCover)
+    (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2) : Prop :=
+  r (Complex.I • lp.single 2 0 1) = Complex.I • lp.single 2 0 1 ∧
+    ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
+      (∀ᵐ t : ℝ, k t = Real.sqrt (deriv (fun s ↦ g.1.2 s) t) * k' (g.1.2 t : ℝ)) → r y = y' '''

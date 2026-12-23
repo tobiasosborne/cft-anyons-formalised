@@ -34,6 +34,7 @@ import CftAnyons.ForMathlib.OrthonormalExchange
 import CftAnyons.ForMathlib.PeriodicPlateau
 import CftAnyons.ForMathlib.ProjectedIsometryApproximation
 import CftAnyons.Defs.BoundedArc
+import CftAnyons.Defs.CayleyDisc
 import CftAnyons.Defs.CellArc
 import CftAnyons.Defs.CellArcCompact
 import CftAnyons.Defs.CentreProbe
@@ -160,6 +161,8 @@ import CftAnyons.Defs.ProperArc
 import CftAnyons.Defs.ProtectedBandHamiltonian
 import CftAnyons.Defs.PunctureOffDiagonal
 import CftAnyons.Defs.QubitPrefixMatrix
+import CftAnyons.Defs.RamondAction
+import CftAnyons.Defs.RamondVector
 import CftAnyons.Defs.RankBoundedProjection
 import CftAnyons.Defs.RatioBank
 import CftAnyons.Defs.RationalVacuumNet
