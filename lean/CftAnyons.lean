@@ -481,6 +481,7 @@ import CftAnyons.ForMathlib.SincBounds
 import CftAnyons.ForMathlib.SmoothJoining
 import CftAnyons.ForMathlib.SpanClosureDense
 import CftAnyons.ForMathlib.SqrtDerivBound
+import CftAnyons.ForMathlib.StandardSubspaceAdjoint
 import CftAnyons.ForMathlib.StandardSubspaceNonzero
 import CftAnyons.ForMathlib.StarHomLift
 import CftAnyons.ForMathlib.StarProjectionInf
