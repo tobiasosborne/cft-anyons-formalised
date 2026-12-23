@@ -2,13 +2,14 @@ id = "ramond-irreducible"
 title = "The products of two periodic fields in arcs are irreducible on the even part"
 kind = "theorem"
 strand = "nets"
-status = "open"
+status = "accepted"
+accepted_sha256 = "0e4338931f681cf57c7b4172c8afb54a697db8b55205bed37257581e3e98187e"
 rows = []
 source_files = ["briefs/g12-ramond.md"]
 source_commit = ""
 lean_module = "CftAnyons.Results.Nets.RamondIrreducible"
 prover = "Claude Opus 5.6 (high)"
-reviewer = ""
+reviewer = "Claude Opus 5.6 (high)"
 notes = '''Goal G12, part 2, briefs/g12-ramond.md, §4. No upstream row: ruling 1 of briefs/goals-2026-12-23.md. Statement approved by the advisor on 2026-12-23.
 This is the question of the zero mode. The fields of real periodic functions alone have a commutant of dimension two on F₂, spanned by 1 and P c₂(iδ₀) with the parity P. The second operator exchanges the even and the odd part, so on the even part K only the scalars are left. The odd part of F₂ would give the same representation again.
 The hypothesis asks for the products c₂(y)c₂(y′) of the cuts of two vectors localised in one arc, for every arc and every cut outside the arc. In this form it says that T commutes with the operators of the sector.'''
@@ -32,16 +33,6 @@ type = ''':
     ∀ (k k' : TurnL2) (y y' : lp (fun _ : ℕ ↦ ℂ) 2), IsRamondVector k y → IsRamondVector k' y' →
       (∀ a b : ℝ, IsRamondVector ((a : ℂ) • k + (b : ℂ) • k') (a • y + b • y')) ∧
         (inner ℂ y y').re = (inner ℂ k k').re'''
-
-[[input]]
-kind = "module"
-name = "ramond_one_particle_sign"
-ref = "ramond-one-particle.sign"
-type = '''(I : ProperArc) {a a' : ℝ}
-    (ha : circleTurnPoint a ∉ (I : Set (OnePoint ℝ)))
-    (ha' : circleTurnPoint a' ∉ (I : Set (OnePoint ℝ))) :
-    ∃ σ : ℤˣ, ∀ x ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ y y' : lp (fun _ : ℕ ↦ ℂ) 2,
-      IsRamondCut a x y → IsRamondCut a' x y' → y' = σ • y'''
 
 [[input]]
 kind = "module"
@@ -83,28 +74,16 @@ type = '''{h F H : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     (x ∈ Set.range j ↔ P x = x) ∧ (x ∈ (LinearMap.range j.toLinearMap)ᗮ ↔ P x = -x)'''
 
 [[input]]
-kind = "module"
-name = "majorana_one_particle_union"
-ref = "majorana-one-particle.union"
-type = '''{S T : Set (OnePoint ℝ)}
-    (hS : MeasurableSet {t : AddCircle (1 : ℝ) | circleTurnPoint_periodic.lift t ∈ S}) :
-    majoranaSpace (S ∪ T) = majoranaSpace S ⊔ majoranaSpace T'''
-
-[[input]]
-kind = "module"
-name = "majorana_one_particle_standard"
-ref = "majorana-one-particle.standard"
-type = '''{S : Set (OnePoint ℝ)} (hS : (interior S).Nonempty)
-    (hS' : (interior Sᶜ).Nonempty) :
-    ∃ K : StandardSubspace (lp (fun _ : ℕ ↦ ℂ) 2), K.toClosedSubmodule = majoranaSpace S'''
-
-[[input]]
 kind = "definition"
 ref = "fock-representation"
 
 [[input]]
 kind = "definition"
 ref = "fock-even-part"
+
+[[input]]
+kind = "definition"
+ref = "turn-space"
 
 [[input]]
 kind = "definition"
@@ -125,6 +104,10 @@ ref = "proper-circle-arc"
 [[input]]
 kind = "definition"
 ref = "circle-turn-point"
+
+[[input]]
+kind = "truth"
+ref = "mathlib-addcircle-ioc"
 
 [[output]]
 name = "scalar"

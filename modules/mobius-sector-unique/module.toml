@@ -1,0 +1,105 @@
+id = "mobius-sector-unique"
+title = "The representation of the covering group in a sector is unique"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "51696c5e0af07b344a509dcd76dd330afff5763e0bf131ce22f8a914e6c7d1d9"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.MobiusSectorUnique"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G11, the conformal weight of a sector, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. V'(g)*WV(g)W* commutes with the irreducible π', so it is a scalar and a character of a perfect group. No continuity and no positivity is used for this. phase is the exact freedom that covariant-sector leaves: the rotations there are those of V times a character. So if U(1) = e^{2πis} and h is the conformal weight, then s - h - c is an integer. Continuity of U is used for phase.'''
+
+[[input]]
+kind = "module"
+name = "perfect"
+ref = "mobius-cover.perfect"
+type = ''': Group.IsPerfect mobiusCover'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-projection"
+
+[[input]]
+kind = "definition"
+ref = "mobius-cover-rotation"
+
+[[input]]
+kind = "definition"
+ref = "mobius-sector"
+
+[[input]]
+kind = "definition"
+ref = "conformal-weight"
+
+[[input]]
+kind = "definition"
+ref = "cover-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[output]]
+name = "class"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {K' : Type*} [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] [CompleteSpace K']
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    {π' : ProperArc → (H →L[ℂ] H) → (K' →L[ℂ] K')} {V' : mobiusCover →* unitary (K' →L[ℂ] K')}
+    (hV : A.IsMobiusSector π V) (hV' : A.IsMobiusSector π' V') (W : K ≃ₗᵢ[ℂ] K')
+    (hW : ∀ I : ProperArc, ∀ a ∈ A.algebras I, ∀ ξ, W (π I a ξ) = π' I a (W ξ)) :
+    (∀ g ξ, W ((V g : K →L[ℂ] K) ξ) = (V' g : K' →L[ℂ] K') (W ξ)) ∧
+      ∀ h : ℝ, HasConformalWeight V h ↔ HasConformalWeight V' h'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$ and let $(\pi,V)$ be an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}. Let $(\pi',V')$ be another one on $K'$, and $W\colon K\to K'$ a unitary with $W\pi_I(a)=\pi'_I(a)W$ for every proper arc $I$ \dref{proper-circle-arc} and all $a\in A(I)$. Then $WV(g)=V'(g)W$ for every $g$ in the covering group \dref{mobius-cover}, and a real $h$ is the conformal weight of $V$ if and only if it is the one of $V'$ \dref{conformal-weight}.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.map_apply"
+
+[[output]]
+name = "unique"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V V' : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) (hV' : A.IsMobiusSector π V') : V = V''''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$ and let $(\pi,V)$ be an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}. If $(\pi,V')$ is one too, with the same $\pi$, then $V=V'$.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.unique"
+
+[[output]]
+name = "phase"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {A : LocalMobiusNet H}
+    {π : ProperArc → (H →L[ℂ] H) → (K →L[ℂ] K)} {V : mobiusCover →* unitary (K →L[ℂ] K)}
+    (hV : A.IsMobiusSector π V) {U : ℝ → unitary (K →L[ℂ] K)}
+    (hU : ∀ x y, U (x + y) = U x * U y) (hUc : ∀ ξ : K, Continuous fun x ↦ (U x : K →L[ℂ] K) ξ)
+    (hUπ : ∀ (x : ℝ) (I : ProperArc), ∀ a ∈ A.algebras I,
+      (U x : K →L[ℂ] K) * π I a * star (U x : K →L[ℂ] K) =
+        π (mobiusRot (2 * Real.pi * x) • I) ((A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H) * a *
+          star (A.U (mobiusRot (2 * Real.pi * x)) : H →L[ℂ] H))) :
+    ∃! c : ℝ, ∀ x : ℝ, (U x : K →L[ℂ] K) =
+      Complex.exp (2 * Real.pi * c * x * Complex.I) • (V (rot x) : K →L[ℂ] K)'''
+statement = '''Let $A$ be a local Möbius-covariant net on $H$ \dref{local-mobius-net} with the representation $U$ and let $(\pi,V)$ be an irreducible Möbius covariant sector of $A$ with positive energy on $K$ \dref{mobius-sector}. Let $S_x$, $x\in\RR$, be unitaries on $K$ with $S_{x+y}=S_xS_y$, continuous orbits $x\mapsto S_x\xi$, and $S_x\pi_I(a)\adj{S_x}=\pi_{\NetRot{2\pi x}I}(U(\NetRot{2\pi x})a\adj{U(\NetRot{2\pi x})})$ for every real $x$, every proper arc $I$ and all $a\in A(I)$ \dref{net-mobius-rotation} \dref{net-mobius-arc-action}. There is exactly one real $c$ such that for every real $x$, $S_x=\ee^{2\pi\ii cx}V(r)$ with $r$ the rotation by $x$ turns \dref{mobius-cover-rotation}.'''
+lean = "CftAnyons.LocalMobiusNet.IsMobiusSector.exists_eq_exp_smul"
