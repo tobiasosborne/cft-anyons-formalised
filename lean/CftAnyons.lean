@@ -319,6 +319,7 @@ import CftAnyons.ForMathlib.GridRouting
 import CftAnyons.ForMathlib.HalfDensityUnitary
 import CftAnyons.ForMathlib.HarmonicBounds
 import CftAnyons.ForMathlib.HeatContraction
+import CftAnyons.ForMathlib.HeatReducingSubspace
 import CftAnyons.ForMathlib.HeatTrace
 import CftAnyons.ForMathlib.HeatTraceEigenbasis
 import CftAnyons.ForMathlib.HilbertBasisDiagonal
@@ -328,6 +329,7 @@ import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
 import CftAnyons.ForMathlib.IntegrableTail
 import CftAnyons.ForMathlib.IntegralTranslateSum
+import CftAnyons.ForMathlib.IntertwiningIsometry
 import CftAnyons.ForMathlib.InvariantAdjoin
 import CftAnyons.ForMathlib.InvariantClosureProjection
 import CftAnyons.ForMathlib.IsometricTowerRep
@@ -523,9 +525,17 @@ import CftAnyons.Results.Carrier.SectorClockLocal.Gates
 import CftAnyons.Results.Carrier.SectorClockLocal.Terms
 import CftAnyons.Results.Carrier.SectorClockMoves
 import CftAnyons.Results.Carrier.SectorClockMoves.Core
+import CftAnyons.Results.Carrier.SectorLowerBound
+import CftAnyons.Results.Carrier.SectorLowerBound.KernelEnergy
 import CftAnyons.Results.Carrier.SectorSiteForm
 import CftAnyons.Results.Carrier.SectorSpinHeat
 import CftAnyons.Results.Carrier.SectorWordCoordinates
+import CftAnyons.Results.Carrier.SectorWordLimit
+import CftAnyons.Results.Carrier.SectorWordLimit.Comparison
+import CftAnyons.Results.Carrier.SectorWordLimit.Constants
+import CftAnyons.Results.Carrier.SectorWordLimit.Instance
+import CftAnyons.Results.Carrier.SectorWordLimit.Puncture
+import CftAnyons.Results.Carrier.SectorWordLimit.Transfer
 import CftAnyons.Results.Carrier.SelectorAssembly
 import CftAnyons.Results.Carrier.SelectorAssembly.FirstStage
 import CftAnyons.Results.Carrier.SelectorAssembly.Lift
