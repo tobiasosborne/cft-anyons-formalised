@@ -6,7 +6,7 @@ term = "weight space of the rotations"
 statement = '''Let $U$ be a unitary representation of $\NetMobius$ on a complex Hilbert space $H$ and $n\in\ZZ$. The weight space $\RotWeight{U}{n}$ of the rotations is the subspace of all $\xi\in H$ with $U(\NetRot{\theta})\xi=\ee^{\ii n\theta}\xi$ for every real $\theta$ \dref{net-mobius-rotation}.'''
 notes = '''For a strongly continuous U it is the eigenspace of the conformal Hamiltonian L₀, U(R(θ)) = exp(iθL₀), for the eigenvalue n. Positive rotation energy (net-positive-energy) says that the weight spaces with n < 0 are zero. The spectrum of L₀ is integral because the representation is one of PSL(2,ℝ) and not of a cover.'''
 lean = "CftAnyons.rotationWeightSpace"
-lean_status = "todo"
+lean_status = "project"
 uses = ["net-mobius-rotation", "euler", "imaginary-unit", "rotation-weight-space-symbol"]
 lean_form = '''def rotationWeightSpace (U : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ →* unitary (H →L[ℂ] H)) (n : ℤ) : Submodule ℂ H
 -- ξ ∈ rotationWeightSpace U n ↔ ∀ θ : ℝ, (U (mobiusRot θ) : H →L[ℂ] H) ξ = Complex.exp ((n : ℂ) * (θ : ℂ) * Complex.I) • ξ'''
@@ -17,7 +17,7 @@ term = "trace-class heat of the rotations"
 statement = '''Let $U$ be a unitary representation of $\NetMobius$ on a complex Hilbert space. The rotations have trace-class heat if every weight space $\RotWeight{U}{n}$, $n\in\NN$, \dref{rotation-weight-space} has finite dimension and $\sum_{n\in\NN}\dimn{\RotWeight{U}{n}}\,\ee^{-tn}<\infty$ for every real $t>0$.'''
 notes = '''For a strongly continuous U with positive rotation energy the space is the Hilbert sum of the weight spaces with n ≥ 0 (rotation-weights.dense), so the sum is Tr exp(−tL₀) and the condition is Tr exp(−tL₀) < ∞ for every t > 0. This is the trace class condition of Buchholz, D'Antoni and Longo, arXiv:math-ph/0603083v2, Corollary 6.4, at every parameter. The finite dimension is asked separately, because Mathlib gives an infinite-dimensional space the rank zero. The condition is on U only and says nothing on negative weights.'''
 lean = "CftAnyons.HasTraceClassRotationHeat"
-lean_status = "todo"
+lean_status = "project"
 uses = ["rotation-weight-space", "rotation-weight-space-symbol", "euler"]
 lean_form = '''structure HasTraceClassRotationHeat (U : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℝ →* unitary (H →L[ℂ] H)) : Prop where
   finiteDimensional : ∀ n : ℕ, FiniteDimensional ℂ (rotationWeightSpace U n)
