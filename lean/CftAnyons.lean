@@ -316,6 +316,7 @@ import CftAnyons.ForMathlib.RotationIsometry
 import CftAnyons.ForMathlib.StrongConvergenceSpan
 import CftAnyons.ForMathlib.DiagonalBasis
 import CftAnyons.ForMathlib.DiagonalBounds
+import CftAnyons.ForMathlib.DiffContOnClApply
 import CftAnyons.ForMathlib.DoubleAngleCfc
 import CftAnyons.ForMathlib.ENNRealCauchyProduct
 import CftAnyons.ForMathlib.EffectCompression
@@ -372,6 +373,7 @@ import CftAnyons.ForMathlib.HilbertBasisWeightedShift
 import CftAnyons.ForMathlib.HolomorphicAcrossRealLine
 import CftAnyons.ForMathlib.HolomorphicPointwiseLimit
 import CftAnyons.ForMathlib.HyperbolicIntegral
+import CftAnyons.ForMathlib.ImaginaryTimeSemigroup
 import CftAnyons.ForMathlib.IndicatorCfc
 import CftAnyons.ForMathlib.InnerMapIsometry
 import CftAnyons.ForMathlib.IntegerPeriod
@@ -496,6 +498,7 @@ import CftAnyons.ForMathlib.TensorOperator
 import CftAnyons.ForMathlib.ThermalMatrixElements
 import CftAnyons.ForMathlib.TotallyBoundedPointwise
 import CftAnyons.ForMathlib.TracePositivePart
+import CftAnyons.ForMathlib.TrigonometricImaginaryPart
 import CftAnyons.ForMathlib.UnitAddCircleDiffeoLift
 import CftAnyons.ForMathlib.UnitAddCircleDiffeoLiftBounds
 import CftAnyons.ForMathlib.UnitDiscMobiusLift
@@ -990,6 +993,7 @@ import CftAnyons.Results.Nets.SpinEnergy
 import CftAnyons.Results.Nets.SplitRotation
 import CftAnyons.Results.Nets.SplitRotation.Multipliers
 import CftAnyons.Results.Nets.SpreadIsometry
+import CftAnyons.Results.Nets.SqueezedHeat
 import CftAnyons.Results.Nets.AlphabetChart
 import CftAnyons.Results.Nets.ArcProjectionRules
 import CftAnyons.Results.Nets.ArcUniqueness
