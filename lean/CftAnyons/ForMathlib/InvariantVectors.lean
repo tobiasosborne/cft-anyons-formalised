@@ -83,6 +83,23 @@ theorem apply_star_eq_of_commute (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[
     ← j.inner_map_map, hS, ← adjoint_inner_right]
   rfl
 
+/-- A unitary operator that commutes with the group restricts to a unitary operator on the invariant
+vectors. -/
+theorem exists_unitary_apply_eq (hj : range j = {ξ | ∀ u ∈ G, (u : H →L[ℂ] H) ξ = ξ})
+    (w : unitary (H →L[ℂ] H)) (hw : ∀ u ∈ G, Commute (w : H →L[ℂ] H) (u : H →L[ℂ] H)) :
+    ∃ v : unitary (K →L[ℂ] K), ∀ ξ, j ((v : K →L[ℂ] K) ξ) = (w : H →L[ℂ] H) (j ξ) := by
+  let S := adjoint j.toContinuousLinearMap ∘L (w : H →L[ℂ] H) ∘L j.toContinuousLinearMap
+  have hS (ξ : K) : j (S ξ) = (w : H →L[ℂ] H) (j ξ) := apply_adjoint_apply_of_commute hj hw ξ
+  have hS' (ξ : K) : j (star S ξ) = star (w : H →L[ℂ] H) (j ξ) :=
+    apply_star_eq_of_commute hj hw hS ξ
+  have h1 : star (w : H →L[ℂ] H) * w = 1 := Unitary.coe_star_mul_self w
+  have h2 : (w : H →L[ℂ] H) * star (w : H →L[ℂ] H) = 1 := Unitary.coe_mul_star_self w
+  refine ⟨⟨S, Unitary.mem_iff.2 ⟨?_, ?_⟩⟩, hS⟩ <;> ext ξ <;> refine j.injective ?_
+  · rw [mul_apply_eq_comp, hS', hS, ← mul_apply_eq_comp, h1]
+    rfl
+  · rw [mul_apply_eq_comp, hS, hS', ← mul_apply_eq_comp, h2]
+    rfl
+
 /-- For `x` in a von Neumann algebra that a finite group of unitaries normalises, the compression of
 `x` to the invariant vectors is the restriction of an element of the algebra that commutes with the
 group, namely of the average of `x`. -/
