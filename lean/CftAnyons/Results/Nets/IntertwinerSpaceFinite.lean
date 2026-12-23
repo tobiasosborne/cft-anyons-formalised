@@ -9,6 +9,7 @@ public import CftAnyons.Defs.FiniteIndex
 import CftAnyons.ForMathlib.FiniteDimensionalStarSubalgebra
 import CftAnyons.ForMathlib.NonnegScalarOperator
 import CftAnyons.ForMathlib.VonNeumannAlgebraCut
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
@@ -82,7 +83,7 @@ private theorem IsIntertwiner.exists_mul_star_eq (hE : IsNormalExpectation N M E
     (ht : IsIntertwiner N M E m t) (ht' : IsIntertwiner N M E m t') :
     ∃ a : ℂ, t * star t' = a • 1 := by
   refine hN _ (mul_mem ht.1 (star_mem ht'.1)) (VonNeumannAlgebra.mem_commutant_iff.2 fun n hn ↦ ?_)
-  rw [← mul_assoc, ht.2 n hn, mul_assoc, mul_assoc, ht'.star_mul_eq hE hm hn]
+  rw [← mul_assoc, ht.2 n hn, mul_assoc t, mul_assoc t, ht'.star_mul_eq hE hm hn]
 
 private theorem IsIntertwiner.mul_star_self (hE : IsNormalExpectation N M E) (hm : m ∈ M)
     (hN : ∀ z ∈ M, z ∈ N.commutant → ∃ a : ℂ, z = a • 1) {t : H →L[ℂ] H}
@@ -90,6 +91,61 @@ private theorem IsIntertwiner.mul_star_self (hE : IsNormalExpectation N M E) (hm
   obtain ⟨a, ha⟩ := ht.exists_mul_star_eq hE hm hN ht
   rw [← CStarRing.norm_self_mul_star]
   exact ContinuousLinearMap.eq_norm_smul_one_of_nonneg (mul_star_self_nonneg t) ha
+
+/-- For a normalised intertwiner `t` the operator `m * E (star t * t) * star m` is a scalar of size
+at least `c`. -/
+private theorem exists_smul_one_eq [Nontrivial H] (hE : IsNormalExpectation N M E) {c : ℝ}
+    (hc : 0 < c) (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) (hm : IsExpectationBasis M E m)
+    (hN : ∀ z ∈ M, z ∈ N.commutant → ∃ a : ℂ, z = a • 1) {t : H →L[ℂ] H}
+    (ht : IsIntertwiner N M E m t) (ht₁ : t * star t = 1) :
+    ∃ d : ℝ, c ≤ d ∧ m * E (star t * t) * star m = d • 1 := by
+  have heM : star t * t ∈ M := mul_mem (star_mem ht.1) ht.1
+  have hh₀ : 0 ≤ E (star t * t) := hE.nonneg _ heM (star_mul_self_nonneg t)
+  have hhN := hE.mem _ heM
+  set h := E (star t * t) with hh
+  have hrN : CFC.sqrt h ∈ N := by
+    rw [CFC.sqrt_eq_cfc, cfc_nnreal_eq_real _ _ hh₀]
+    exact N.cfc_real_mem _ hhN
+  have hrs : star (CFC.sqrt h) = CFC.sqrt h := (IsSelfAdjoint.of_nonneg (CFC.sqrt_nonneg h)).star_eq
+  have hrr : CFC.sqrt h * CFC.sqrt h = h := CFC.sqrt_mul_sqrt_self h hh₀
+  have hrM := hE.le hrN
+  have hcomm n (hn : n ∈ N) : Commute (E (star m * n * m)) (CFC.sqrt h) := by
+    have hθM : star m * n * m ∈ M := mul_mem (mul_mem (star_mem hm.mem) (hE.le hn)) hm.mem
+    have hθ := hE.mem _ hθM
+    have hch : Commute (E (star m * n * m)) h := by
+      rw [commute_iff_eq, hh, ← hE.map_mul_left heM hθ, ← hE.map_mul_right heM hθ,
+        ← mul_assoc, ← ht.star_mul_eq hE hm.mem hn, mul_assoc (star t), ht.2 n hn,
+        ← mul_assoc (star t)]
+    rw [CFC.sqrt]
+    exact (Commute.cfcₙ_nnreal hch.symm _).symm
+  have hmr : IsIntertwiner N M E m (m * CFC.sqrt h) := by
+    refine ⟨mul_mem hm.mem hrM, fun n hn ↦ ?_⟩
+    have hnm : m * E (star m * n * m) = n * m := by
+      rw [mul_assoc]
+      exact hm.expand _ (mul_mem (hE.le hn) hm.mem)
+    rw [← mul_assoc, ← hnm, mul_assoc m, (hcomm n hn).eq, ← mul_assoc m]
+  refine ⟨‖m * CFC.sqrt h‖ * ‖m * CFC.sqrt h‖, ?_, ?_⟩
+  · -- `h = E (star (m r) * (m r)) ≤ ‖m r‖ ^ 2` for the square root `r` of `h`
+    have h₁ : E (star (m * CFC.sqrt h) * (m * CFC.sqrt h)) = h := by
+      rw [star_mul, hrs, mul_assoc, ← mul_assoc (star m),
+        hE.map_mul_left (mul_mem (mul_mem (star_mem hm.mem) hm.mem) hrM) hrN,
+        hE.map_mul_right (mul_mem (star_mem hm.mem) hm.mem) hrN, hm.unit, one_mul, hrr]
+    have h₂ : h ≤ (‖m * CFC.sqrt h‖ * ‖m * CFC.sqrt h‖) • 1 := by
+      have hN₁ : (‖m * CFC.sqrt h‖ * ‖m * CFC.sqrt h‖) • (1 : H →L[ℂ] H) ∈ N := by
+        rw [← Complex.coe_smul]
+        exact N.toStarSubalgebra.smul_mem (one_mem N) _
+      have h := hE.mono (mul_mem (star_mem hmr.1) hmr.1) (hE.le hN₁) (by
+        have h := CStarAlgebra.star_mul_le_algebraMap_norm_sq (a := m * CFC.sqrt h)
+        rwa [Algebra.algebraMap_eq_smul_one, pow_two] at h)
+      rwa [h₁, hE.of_mem _ hN₁] at h
+    have h₃ := CStarAlgebra.norm_le_norm_of_le_of_nonneg
+      ((hb _ heM (star_mul_self_nonneg t)).trans h₂) (smul_nonneg hc.le (star_mul_self_nonneg t))
+    have hn₁ : ‖star t * t‖ = 1 := by
+      rw [CStarRing.norm_star_mul_self, ← CStarRing.norm_self_mul_star, ht₁, norm_one]
+    rwa [norm_smul, norm_smul, hn₁, norm_one, mul_one, mul_one, Real.norm_of_nonneg hc.le,
+      Real.norm_of_nonneg (mul_self_nonneg _)] at h₃
+  · rw [← hmr.mul_star_self hE hm.mem hN, star_mul, hrs, mul_assoc m (CFC.sqrt h),
+      ← mul_assoc (CFC.sqrt h), hrr, mul_assoc]
 
 /-- Orthonormal families of intertwiners have at most `‖m‖ ^ 2 / c` members. -/
 private theorem card_mul_le [Nontrivial H] (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
@@ -110,58 +166,13 @@ private theorem card_mul_le [Nontrivial H] (hE : IsNormalExpectation N M E) {c :
   have hsum : ∑ t ∈ s, E (star t * t) ≤ 1 := by
     rw [← hE.map_finset_sum s heM, ← hE.of_mem 1 (one_mem N)]
     exact hE.mono (sum_mem heM) (one_mem M) hproj.le_one
-  -- the scalars `m * E (star t * t) * star m` are at least `c`
-  have key t (ht : t ∈ s) : ∃ d : ℝ, c ≤ d ∧ m * E (star t * t) * star m = d • 1 := by
-    have hhN := hE.mem _ (heM t ht)
-    set h := E (star t * t) with hh
-    have hrN : CFC.sqrt h ∈ N := by
-      rw [CFC.sqrt_eq_cfc, cfc_nnreal_eq_real _ _ (hh₀ t ht)]
-      exact N.cfc_real_mem _ hhN
-    have hrs : star (CFC.sqrt h) = CFC.sqrt h := (IsSelfAdjoint.of_nonneg (CFC.sqrt_nonneg h)).star_eq
-    have hrr : CFC.sqrt h * CFC.sqrt h = h := CFC.sqrt_mul_sqrt_self h (hh₀ t ht)
-    have hrM := hE.le hrN
-    have hcomm n (hn : n ∈ N) : Commute (E (star m * n * m)) (CFC.sqrt h) := by
-      have hθM : star m * n * m ∈ M := mul_mem (mul_mem (star_mem hm.mem) (hE.le hn)) hm.mem
-      have hθ := hE.mem _ hθM
-      have hch : Commute (E (star m * n * m)) h := by
-        rw [commute_iff_eq, hh, ← hE.map_mul_left (heM t ht) hθ, ← hE.map_mul_right (heM t ht) hθ,
-          ← mul_assoc, ← (hs t ht).star_mul_eq hE hm.mem hn, mul_assoc, (hs t ht).2 n hn, mul_assoc]
-      rw [CFC.sqrt_eq_cfc]
-      exact (hch.symm.cfc_nnreal _).symm
-    have hmr : IsIntertwiner N M E m (m * CFC.sqrt h) := by
-      refine ⟨mul_mem hm.mem hrM, fun n hn ↦ ?_⟩
-      have hnm : m * E (star m * n * m) = n * m := by
-        rw [mul_assoc]
-        exact hm.expand _ (mul_mem (hE.le hn) hm.mem)
-      rw [← mul_assoc, ← hnm, mul_assoc, (hcomm n hn).eq, mul_assoc]
-    refine ⟨‖m * CFC.sqrt h‖ * ‖m * CFC.sqrt h‖, ?_, ?_⟩
-    · -- `h = E (star (m r) * (m r)) ≤ ‖m r‖ ^ 2` for the square root `r` of `h`
-      have h₁ : E (star (m * CFC.sqrt h) * (m * CFC.sqrt h)) = h := by
-        rw [star_mul, hrs, mul_assoc, ← mul_assoc (star m),
-          hE.map_mul_left (mul_mem (mul_mem (star_mem hm.mem) hm.mem) hrM) hrN,
-          hE.map_mul_right (mul_mem (star_mem hm.mem) hm.mem) hrN, hm.unit, one_mul, hrr]
-      have h₂ : h ≤ (‖m * CFC.sqrt h‖ * ‖m * CFC.sqrt h‖) • 1 := by
-        have hN₁ : (‖m * CFC.sqrt h‖ * ‖m * CFC.sqrt h‖) • (1 : H →L[ℂ] H) ∈ N := by
-          rw [← Complex.coe_smul]
-          exact N.toStarSubalgebra.smul_mem (one_mem N) _
-        have h := hE.mono (mul_mem (star_mem hmr.1) hmr.1) (hE.le hN₁) (by
-          have h := CStarAlgebra.star_mul_le_algebraMap_norm_sq (a := m * CFC.sqrt h)
-          rwa [Algebra.algebraMap_eq_smul_one, pow_two] at h)
-        rwa [h₁, hE.of_mem _ hN₁] at h
-      have h₃ := CStarAlgebra.norm_le_norm_of_nonneg_of_le
-        (smul_nonneg hc.le (star_mul_self_nonneg t)) ((hb _ (heM t ht) (star_mul_self_nonneg t)).trans h₂)
-      have ht₁ : ‖star t * t‖ = 1 := by
-        rw [CStarRing.norm_star_mul_self, ← CStarRing.norm_self_mul_star, hs₁ t ht, norm_one]
-      rwa [norm_smul, norm_smul, ht₁, norm_one, mul_one, mul_one, Real.norm_of_nonneg hc.le,
-        Real.norm_of_nonneg (mul_self_nonneg _)] at h₃
-    · rw [← hmr.mul_star_self hE hm.mem hN, star_mul, hrs, mul_assoc m (CFC.sqrt h),
-        ← mul_assoc (CFC.sqrt h), hrr, mul_assoc]
+  have key t (ht : t ∈ s) := exists_smul_one_eq hE hc hb hm hN (hs t ht) (hs₁ t ht)
   choose! d hcd hd using key
   have hle : (∑ t ∈ s, d t) • (1 : H →L[ℂ] H) ≤ m * star m := by
     rw [Finset.sum_smul, ← Finset.sum_congr rfl hd, ← Finset.sum_mul, ← Finset.mul_sum]
     simpa using star_right_conjugate_le_conjugate hsum m
   have hd₀ : 0 ≤ ∑ t ∈ s, d t := Finset.sum_nonneg fun t ht ↦ hc.le.trans (hcd t ht)
-  have hn := CStarAlgebra.norm_le_norm_of_nonneg_of_le (smul_nonneg hd₀ zero_le_one) hle
+  have hn := CStarAlgebra.norm_le_norm_of_le_of_nonneg hle (smul_nonneg hd₀ zero_le_one)
   rw [norm_smul, norm_one, mul_one, Real.norm_of_nonneg hd₀, CStarRing.norm_self_mul_star] at hn
   calc s.card * c = ∑ _t ∈ s, c := by simp
     _ ≤ ∑ t ∈ s, d t := Finset.sum_le_sum hcd

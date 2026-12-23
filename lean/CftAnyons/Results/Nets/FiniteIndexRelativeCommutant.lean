@@ -67,8 +67,8 @@ theorem IsNormalExpectation.finiteDimensional_of_commute {N M : VonNeumannAlgebr
       obtain ⟨a, ha⟩ := hscal _ (hhR i)
       exact ContinuousLinearMap.eq_norm_smul_one_of_nonneg (hE.nonneg _ (hhM i) (hh₀ i)) ha
     have hle i : c ≤ ‖E (h i)‖ := by
-      have h := CStarAlgebra.norm_le_norm_of_nonneg_of_le (smul_nonneg hc.le (hh₀ i))
-        (hb _ (hhM i) (hh₀ i))
+      have h := CStarAlgebra.norm_le_norm_of_le_of_nonneg (hb _ (hhM i) (hh₀ i))
+        (smul_nonneg hc.le (hh₀ i))
       rw [norm_smul, Real.norm_of_nonneg hc.le] at h
       exact (le_mul_of_one_le_right hc.le (hh₁ i)).trans h
     have hsM : ∑ i, h i ∈ M := sum_mem fun i _ ↦ hhM i
@@ -78,8 +78,8 @@ theorem IsNormalExpectation.finiteDimensional_of_commute {N M : VonNeumannAlgebr
       rw [sub_add_cancel, hE.of_mem 1 (one_mem N), hE.map_finset_sum _ hhM] at h''
       rw [h'']
       exact le_add_of_nonneg_left h'
-    have hn := CStarAlgebra.norm_le_norm_of_nonneg_of_le
-      (Finset.sum_nonneg fun i _ ↦ hE.nonneg _ (hhM i) (hh₀ i)) hE₁
+    have hn := CStarAlgebra.norm_le_norm_of_le_of_nonneg hE₁
+      (Finset.sum_nonneg fun i _ ↦ hE.nonneg _ (hhM i) (hh₀ i))
     rw [Finset.sum_congr rfl fun i _ ↦ hEh i, ← Finset.sum_smul, norm_smul, norm_one, mul_one,
       Real.norm_of_nonneg (Finset.sum_nonneg fun i _ ↦ norm_nonneg _)] at hn
     calc k * c = ∑ _i : Fin k, c := by simp
