@@ -407,7 +407,7 @@ title = "The lattice half: a finite spin tower over a net gives the rings, the H
 planned = ["vacuum-scaling-limit", "scaling-limit-products", "scaling-limit-vacuum", "stage-rotation", "lattice-vacuum-limit"]
 needs = ["L41", "L42", "L57"]
 coverage = "all"
-note = "The main statement is verified (lattice-vacuum-limit): for every unit site, every net with the stated properties and a finite spin tower is realised by local Hamiltonians on the rings, with the limits of the vacuum representation, the heat and the rotations. The clauses on real time, ordered products and the vacuum state are verified too (vacuum-scaling-limit, scaling-limit-products, scaling-limit-vacuum). Two nets in the library satisfy the hypotheses: the trivial one and an ultralocal net (ultralocal-example), which is no conformal field theory."
+note = "The main statement is verified (lattice-vacuum-limit): for every unit site, every net with the stated properties and a finite spin tower is realised by local Hamiltonians on the rings, with the limits of the vacuum representation, the heat and the rotations. The clauses on real time, ordered products and the vacuum state are verified too (vacuum-scaling-limit, scaling-limit-products, scaling-limit-vacuum). Nets in the library that satisfy the hypotheses: the trivial one, an ultralocal net (ultralocal-example), which is no conformal field theory, the even part of n real free fermions for every n, and the product of two copies for n = 1."
 
 [[item]]
 id = "W36"
@@ -662,7 +662,7 @@ title = "The ring Hamiltonian with charged letters and its lower bound at every 
 planned = ["sector-clock-local", "sector-site-form", "sector-clock-form", "object-word-window", "sector-word-coordinates", "sector-clock-moves", "sector-clock-chart", "sector-lower-bound", "sector-word-limit"]
 needs = ["se-words", "se-probe"]
 coverage = "all"
-note = "Tranche L2, the hardest part. The definitions are in Lean, all parts are accepted on paper. Open in Lean: sector-clock-chart, then sector-lower-bound and sector-word-limit. The energies of the sectors are put into the Hamiltonian, not derived from the category."
+note = "Tranche L2, the hardest part. All parts are verified. The energies of the sectors are put into the Hamiltonian, not derived from the category."
 
 [[item]]
 id = "se-tower"
@@ -673,7 +673,7 @@ title = "Group code, refinement, tower and the limit for each sector"
 planned = ["puncture-projection", "charged-group-code", "charged-gate-lift", "charged-pair-step", "charged-refinement-step", "sector-stage-tower", "sector-scaling-limit", "sector-schedule", "sector-site-code", "sector-spin-heat", "sector-ring-heat", "sector-lattice-limit", "sector-time-width"]
 needs = ["se-code", "se-hamiltonian"]
 coverage = "all"
-note = "Tranche L3. Milestone (ii): all clauses except the joint interval algebra, for each sector (sector-lattice-limit). The lower bound and the word limit are verified. Open: the merges of sector-ring-heat, sector-lattice-limit and sector-time-width."
+note = "Tranche L3. Milestone (ii): all clauses except the joint interval algebra, for each sector (sector-lattice-limit). All parts are verified."
 
 [[item]]
 id = "se-joint"
@@ -700,14 +700,14 @@ note = "Verified on 2026-12-23 (bb2525d0). Any finite list of covariant sectors,
 [[star]]
 id = "usual-nets"
 title = "The theorem for conformal nets in the usual definition"
-statement = '''The lattice clauses of the uniform inverse theorem hold for the vacuum of every completely rational conformal net on the circle, in the definition of the literature, with trace-class heat. A list of its sectors, matched with punctures by twist, satisfies theorem T under the conditions stated there.'''
+statement = '''The lattice clauses of the uniform inverse theorem hold for the vacuum of every completely rational conformal net on the circle, in the definition of the literature, with trace-class heat and Haag duality. In the literature Haag duality is a theorem on these nets; in Lean it is a hypothesis until G14 is verified. A list of its sectors, matched with punctures by twist, satisfies theorem T under the conditions stated there.'''
 source = "briefs/goals-2026-12-23.md, goals G1 and G6; audits/2026-12-23-next-goals.md §§1, 6; no upstream row"
 set = "advisor, after Tobias' question of 2026-12-23"
 
 [[star]]
 id = "lattice-to-net"
 title = "From lattice models to nets"
-statement = '''Lattice models with a uniform interaction and one bounded heat trace have subsequences whose limit is a net, and the critical Ising ring converges to the even part of the vacuum sector of two Majorana branches.'''
+statement = '''Lattice models with a uniform interaction and one bounded heat trace have subsequences whose limit is a net, and the even part of the antiperiodic critical Majorana ring, which is the even sector of the critical Ising chain, converges to the even part of the vacuum sector of two Majorana branches.'''
 source = "briefs/goals-2026-12-23.md, goals G2, G3, G5; upstream rows L83, L78, F5, V2"
 set = "advisor, 2026-12-23"
 
@@ -774,17 +774,17 @@ kind = "result"
 title = "G2. A subsequence of lattice models has a limit net"
 modules = ["lieb-robinson", "heat-selection", "collar-representatives", "weak-limit-selection", "lattice-limit-net", "recoverable-commutant", "lattice-limit-duality"]
 coverage = "all"
-note = "The main theorem lattice-limit-net is verified since 2026-12-23 (f974f1e4). The two modules on duality are verified as well (f0b7b38b): duality of the limit net at all but countably many levels, if the stage algebras are dual. The limit may be scalar and is not unique. The heat bound is a hypothesis."
+note = "The main theorem lattice-limit-net is verified since 2026-12-23 (f974f1e4). The two modules on duality are verified as well (f0b7b38b): duality of the limit net at all but countably many levels, if the stage algebras are dual. The limit may be scalar or concentrated at one point, and it is not unique. No symmetry and no uniqueness of the vacuum is claimed. The heat bound is a hypothesis."
 
 [[item]]
 id = "g3-ising-ring"
 star = "lattice-to-net"
 group = "An example"
 kind = "result"
-title = "G3. The critical Ising ring and its two Majorana branches"
+title = "G3. The critical Majorana ring, the even sector of the critical Ising chain, and its two branches"
 modules = ["majorana-ring", "majorana-ring-energy", "majorana-ring-heat", "majorana-ring-net", "sampled-fields", "fock-isometry", "two-branch-space", "two-branch-net", "critical-ising-ring", "majorana-ring-limit-net"]
 coverage = "all"
-note = "Verified (e06da522), along the whole sequence of rings with 4r sites. The limit is the even part of the vacuum sector of two Majorana branches, not the Ising conformal field theory."
+note = "Verified (e06da522), along the whole sequence of rings with 4r Majorana sites. Only the even part of the antiperiodic ring is treated. The full Ising chain has a second sector, whose lowest level tends to 1/8 and is not in this limit (G16); the link to spins (Jordan–Wigner) is not in Lean. The limit is the even part of the vacuum sector of two Majorana branches, not the Ising conformal field theory."
 
 [[item]]
 id = "g5-criticality"
@@ -833,8 +833,8 @@ group = "Nets"
 kind = "result"
 title = "G12. A sector of spin 1/16 of the even part of one real free fermion"
 planned = ["cyclic-punctures", "ramond-one-particle", "ramond-local-equivalence", "ramond-irreducible", "mobius-cover-cocycle", "ramond-vacuum-orbit", "ramond-mobius-representation", "ramond-sector", "ramond-sectors-realised"]
-coverage = "none"
-note = "The statements are approved (2026-12-23), with a paper proof that is not reviewed yet (briefs/g12-ramond.md). The value 1/16 comes out of the representation of the universal cover. The category would be graded Hilbert spaces, not the Ising category, and only the twists match. That the net has no further sectors is literature."
+coverage = "part"
+note = "The statements are approved (2026-12-23), with a paper proof (briefs/g12-ramond.md). cyclic-punctures is verified, the other modules are in review or in Lean. The value 1/16 comes out of the representation of the universal cover. The category would be graded Hilbert spaces, not the Ising category, and only the twists match. That the net has no further sectors is literature."
 
 [[item]]
 id = "g13-virasoro"

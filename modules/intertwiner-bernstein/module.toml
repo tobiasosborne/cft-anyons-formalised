@@ -1,0 +1,37 @@
+id = "intertwiner-bernstein"
+title = "Cantor–Bernstein for isometries that intertwine operators"
+kind = "lemma"
+strand = "nets"
+status = "verified"
+accepted_sha256 = "2be14f92b71f5e675621e5c91a6fdeb0478a9ef7b1b9d07af5567643cd5ff5c3"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IntertwinerBernstein"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+statements_checked = "Claude Opus 5.6, 2026-12-23, e3c16a5d"
+notes = '''No upstream row states this module: it belongs to goal G10 (modules/fixed-point-net/plan.md; ruling 1 of briefs/goals-2026-12-23.md covers it, approved by the advisor on 2026-12-23).
+Part of step (4) of the plan. Φ(L) = (W((VL)^⊥))^⊥ is a monotone map of the complete lattice of all linear subspaces of H, closed or not. Let M be its least fixed point. It is closed, as an orthogonal complement, and M^⊥ = W((VM)^⊥). Let T be V on M and the inverse of W on M^⊥. It maps M onto VM and M^⊥ onto (VM)^⊥, so it is unitary.
+If (a, b) and (a*, b*) are intertwined by V and by W, then Φ maps subspaces invariant under a and a* to such subspaces. The largest invariant subspace M₀ of M satisfies Φ(M₀) ⊆ M₀, so M ⊆ M₀ and M is invariant. Then M^⊥ is invariant as well, and T intertwines a and b on both parts.
+T is chosen before the pair (a, b).'''
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "isometry"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {K : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    (V : H →ₗᵢ[ℂ] K) (W : K →ₗᵢ[ℂ] H) :
+    ∃ T : H ≃ₗᵢ[ℂ] K, ∀ (a : H →L[ℂ] H) (b : K →L[ℂ] K),
+      (∀ ξ, V (a ξ) = b (V ξ)) → (∀ ξ, V (star a ξ) = star b (V ξ)) →
+      (∀ η, W (b η) = a (W η)) → (∀ η, W (star b η) = star a (W η)) →
+      ∀ ξ, T (a ξ) = b (T ξ)'''
+statement = '''Let $V\colon H\to K$ and $W\colon K\to H$ be linear isometries of complex Hilbert spaces \dref{isometry}. There is a unitary $T\colon H\to K$ such that $Ta=bT$ for all $a\in\BH{H}$ and $b\in\BH{K}$ with $Va=bV$, $V\adj{a}=\adj{b}V$, $Wb=aW$ and $W\adj{b}=\adj{a}W$.'''
+lean = "CftAnyons.exists_linearIsometryEquiv_of_isometries"
