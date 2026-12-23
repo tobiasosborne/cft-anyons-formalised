@@ -10,6 +10,7 @@ public import CftAnyons.Defs.TraceNorm
 public import CftAnyons.ForMathlib.IsometryExtensionExp
 public import CftAnyons.Results.Carrier.SingleOffsetProgram
 public import CftAnyons.Results.Carrier.SparseCode
+import CftAnyons.Defs.TraceNormTransport
 
 /-!
 # The single-offset program on the data space
@@ -53,20 +54,6 @@ private theorem adjoint_comp_eq_of_comp_eq {A : X →L[ℂ] F} {T : F →L[ℂ] 
       _ = T† ∘L A := by rw [hB, one_def, comp_id]
   have h₂ := congrArg adjoint h₁
   simpa only [adjoint_comp, adjoint_adjoint] using h₂.symm
-
-/-- Conjugation by an isometry preserves the trace norm. -/
-private theorem traceNorm_conj {J : X →L[ℂ] F} (hJ : J† ∘L J = 1) (A : X →L[ℂ] X) :
-    traceNorm (J ∘L A ∘L J†) = traceNorm A := by
-  have hleft (x : X) : (J†) (J x) = x := DFunLike.congr_fun hJ x
-  have h : CFC.abs (J ∘L A ∘L J†) = J ∘L CFC.abs A ∘L J† := by
-    refine CFC.sqrt_unique ?_ (nonneg_iff_isPositive.2
-      ((nonneg_iff_isPositive.1 (CFC.abs_nonneg A)).conj_adjoint J))
-    ext x
-    have hA := DFunLike.congr_fun (CFC.abs_mul_abs A) ((J†) x)
-    simp only [mul_apply_eq_comp, comp_apply, star_eq_adjoint, adjoint_comp, adjoint_adjoint,
-      hleft] at hA ⊢
-    rw [hA]
-  rw [traceNorm, h, trace_comp_comp_adjoint hJ, traceNorm]
 
 end Abstract
 
@@ -312,7 +299,7 @@ theorem traceNorm_exp_programOnData_sub {n R d : ℕ} [NeZero n] (hR : 0 < R)
   obtain ⟨h₁, h₂⟩ := singleOffset_heat (V ⟨0, hR⟩) K hK ((n * R : ℕ) : ℝ) t
   rw [hdim] at h₁ h₂
   refine ⟨?_, ?_⟩
-  · rw [hsub, traceNorm_conj hJ]
+  · rw [hsub, traceNorm_comp_comp_adjoint hJ]
     exact h₁
   · rw [hexp, trace_comp_comp_adjoint hJ]
     exact h₂
