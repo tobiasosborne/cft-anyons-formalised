@@ -8,7 +8,10 @@ module
 public import CftAnyons.Defs.CayleyDisc
 public import CftAnyons.Defs.FockRepresentation
 public import CftAnyons.Defs.RamondAction
+import CftAnyons.Defs.FermionModes
+import CftAnyons.Defs.FockModes
 import CftAnyons.ForMathlib.OneSubCpowSeries
+import CftAnyons.Results.Fermion.FermionVirasoro
 import CftAnyons.Results.Fermion.FockRepresentationRules
 import CftAnyons.Results.Nets.RamondVacuumOrbit.CircleAction
 import CftAnyons.Results.Nets.RamondVacuumOrbit.CircleField
@@ -22,6 +25,10 @@ import CftAnyons.Results.Nets.RamondVacuumOrbit.OrbitSeries
 The vectors `Φ w = ∑ w ^ n L₋₁ ^ n Ω / n!` of the open unit disc have the inner products
 `(1 - conj w z) ^ (-1 / 8)`, and `Φ (g · 0)` is annihilated by the annihilation part of the field
 moved by `g`. The exponent is `-2 / 16`, where `1 / 16` is the eigenvalue of `L₀` at the vacuum.
+
+## Main results
+
+* `CftAnyons.IsFockRep.exists_ramond_orbit`: the map `Φ`.
 -/
 
 public section
@@ -102,7 +109,8 @@ private theorem dense_span_single :
 section orbit
 
 variable {F K : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
-  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {c : ℓ² →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
+  [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+  {c : ℓ² →ₗ[ℝ] (F →L[ℂ] F)} {Ω : F}
 
 /-- **The orbit for given operators `L₋₁`, `L₀`, `L₁`.** The operators act on a space `X` of vectors
 that contains the vacuum. They enter only through their brackets with the modes and with each other,
@@ -230,5 +238,82 @@ private theorem exists_orbit_of_operators (hc : IsFockRep c Ω) {j : K →ₗᵢ
       exact h.symm
 
 end orbit
+
+/-- The unit vectors of `ℓ²(ℕ)` are orthonormal. -/
+private theorem orthonormal_single : Orthonormal ℂ fun n ↦ (lp.single 2 n 1 : ℓ²) := by
+  refine orthonormal_iff_ite.mpr fun m n ↦ ?_
+  rw [lp.inner_single_left]
+  split_ifs with h
+  · subst h
+    simp
+  · rw [lp.single_apply_ne _ _ _ h, inner_zero_right]
+
+/-- **The orbit of the vacuum of the periodic fermion.** There is a continuous map `Φ` of the open
+unit disc into the even part, with `Φ 0 = Ω₂` and `⟪Φ w, Φ z⟫ = (1 - conj w z) ^ (-1 / 8)`, such
+that `Φ (g · 0)` is annihilated by the annihilation part of the field moved by `g`, for every `g` of
+the covering group of the Möbius group. `module: ramond-vacuum-orbit.exists` -/
+theorem IsFockRep.exists_ramond_orbit {F₂ K : Type*} [NormedAddCommGroup F₂]
+    [InnerProductSpace ℂ F₂] [CompleteSpace F₂]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    {c₂ : lp (fun _ : ℕ ↦ ℂ) 2 →ₗ[ℝ] (F₂ →L[ℂ] F₂)} {Ω₂ : F₂} (hc₂ : IsFockRep c₂ Ω₂)
+    {j₂ : K →ₗᵢ[ℂ] F₂} (hj₂ : IsEvenPart c₂ Ω₂ j₂) :
+    ∃ Φ : ℂ → F₂, Φ 0 = Ω₂ ∧ ContinuousOn Φ (Metric.ball 0 1) ∧
+      (∀ w ∈ Metric.ball (0 : ℂ) 1, Φ w ∈ Set.range j₂) ∧
+      (∀ w ∈ Metric.ball (0 : ℂ) 1, ∀ z ∈ Metric.ball (0 : ℂ) 1, inner ℂ (Φ w) (Φ z) =
+        Complex.exp (-(1 / 8) * Complex.log (1 - starRingEnd ℂ w * z))) ∧
+      ∀ (g : mobiusCover) (r : lp (fun _ : ℕ ↦ ℂ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℂ) 2),
+        IsRamondAction g r → ∀ y : lp (fun _ : ℕ ↦ ℂ) 2,
+          c₂ (r y) (Φ (discAct g.1.1 0)) +
+            Complex.I • c₂ (r (Complex.I • y)) (Φ (discAct g.1.1 0)) = 0 := by
+  obtain ⟨ψ, ⟨hψ₀, hψ⟩, hanti, hadj, hpos, hvac, hodd, hη⟩ :=
+    hc₂.exists_ramondModes orthonormal_single
+  have hanti' (j k : ℤ) (v : F₂) : ψ j (ψ k v) + ψ k (ψ j v) = if j + k = 0 then v else 0 := by
+    have h := DFunLike.congr_fun (hanti j k) v
+    split_ifs at h ⊢ <;> exact h
+  have hmap (j : ℤ) (v : F₂) (hv : v ∈ finiteModeSpace ψ) : ψ j v ∈ finiteModeSpace ψ := by
+    obtain ⟨N, hN⟩ := hv
+    refine ⟨max N (1 - j), fun k hk ↦ ?_⟩
+    have h := hanti' j k v
+    rwa [hN k (le_of_max_le_left hk), map_zero, zero_add,
+      ite_eq_right (by have := le_of_max_le_right hk; omega)] at h
+  let ψX : ℤ → Module.End ℂ (finiteModeSpace ψ) := fun j ↦ (ψ j).toLinearMap.restrict (hmap j)
+  have hψX : IsFermionModes 0 ψX :=
+    { anticomm := fun j k ↦ LinearMap.ext fun v ↦ Subtype.ext <| by
+        rw [add_zero]
+        refine (hanti' j k v).trans ?_
+        split_ifs <;> rfl
+      eventually_zero := fun ⟨v, N, hN⟩ ↦ ⟨N, fun k hk ↦ Subtype.ext (hN k hk)⟩ }
+  have hrel (m n : ℤ) (v : finiteModeSpace ψ) : hψX.virasoro m (hψX.virasoro n v) =
+      hψX.virasoro n (hψX.virasoro m v) + (((m : ℂ) - n) • hψX.virasoro (m + n) v +
+        ((((m : ℂ) ^ 3 - m) / 12) * if m + n = 0 then 1 else 0) • (2 : ℂ)⁻¹ • v) :=
+    sub_eq_iff_eq_add'.mp (LinearMap.congr_fun (hψX.isVirasoro m n) v)
+  refine exists_orbit_of_operators hc₂ hj₂ hψ₀ hψ hpos hvac hodd hη (fun v ↦ mem_finiteModeSpace)
+    (ψX := ψX) (fun k v ↦ rfl) (Lm := hψX.virasoro (-1)) (L₀ := hψX.virasoro 0)
+    (Lp := hψX.virasoro 1) (fun k v ↦ ?_) (fun v ↦ ?_) (fun v ↦ ?_) (fun v v' ↦ ?_) (fun v v' ↦ ?_)
+    (fun v hv ↦ ?_) fun T hT v ↦ ?_
+  · have h : hψX.virasoro (-1) (ψX k v) - ψX k (hψX.virasoro (-1) v) =
+        (-(((-1 : ℤ) : ℂ) / 2 + (k + ((0 : ℤ) : ℂ) / 2))) • ψX (k + -1) v :=
+      LinearMap.congr_fun (hψX.lie_virasoro_mode (-1) k) v
+    rw [sub_eq_iff_eq_add'.mp h, sub_eq_add_neg (ψX k _), ← neg_smul, sub_eq_add_neg k]
+    congr 2
+    push_cast
+    ring
+  · rw [hrel 0 (-1)]
+    norm_num
+  · rw [hrel 1 (-1)]
+    norm_num
+  · exact hψX.inner_virasoro_left (fun k v w ↦ by rw [sub_zero]; exact hadj k v w) (-1) v v'
+  · exact hψX.inner_virasoro_left (fun k v w ↦ by rw [sub_zero]; exact hadj k v w) 0 v v'
+  · obtain ⟨h₁, h₂, -⟩ := hψX.virasoro_vacuum (Ω := v) fun k hk ↦ hv k (by omega)
+    exact ⟨by simpa using h₂, h₁ 1 le_rfl⟩
+  · have hT' (k n : ℤ) (v : finiteModeSpace ψ) : T (ψX n (ψX k v)) = ψX n (ψX k (T v)) := by
+      rw [hT, hT, map_neg, neg_neg]
+    rw [hψX.virasoro_apply, hψX.virasoro_apply, map_add, map_smul,
+      map_finsum T (hψX.finite_support (-1) v)]
+    congr 1
+    refine finsum_congr fun k ↦ ?_
+    split_ifs
+    · rw [map_smul, hT']
+    · exact map_zero T
 
 end CftAnyons

@@ -68,8 +68,8 @@ private theorem int_cases (k : ℤ) : k = 0 ∨ ∃ n : ℕ, 1 ≤ n ∧ (k = n 
 
 /-- **The modes of the periodic fermion.** They satisfy the canonical anticommutation relations, the
 adjoint of `ψ k` is `ψ (-k)`, the modes of positive index map the vacuum to zero, and
-`√2 ψ 0 Ω = -i c(i e 0) Ω`. An operator that anticommutes with the field anticommutes with the modes,
-and so does the field at `i e 0`. -/
+`√2 ψ 0 Ω = -i c(i e 0) Ω`. An operator that anticommutes with the field anticommutes with the
+modes, and so does the field at `i e 0`. -/
 theorem IsFockRep.exists_ramondModes [CompleteSpace F] (hc : IsFockRep c Ω) {e : ℕ → h}
     (he : Orthonormal ℂ e) :
     ∃ ψ : ℤ → (F →L[ℂ] F),
