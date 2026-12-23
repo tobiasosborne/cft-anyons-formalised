@@ -846,6 +846,7 @@ import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaHeat
+import CftAnyons.Results.Nets.MajoranaMultiplet
 import CftAnyons.Results.Nets.MajoranaMultiplet.CommonArc
 import CftAnyons.Results.Nets.MajoranaOddSector
 import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
