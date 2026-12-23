@@ -88,7 +88,8 @@ theorem hasFiniteIndex_commutant {H : Type*} [NormedAddCommGroup H] [InnerProduc
         _ = _ := by rw [← hTb _ (star_mem hbN)]; simp only [mul_assoc]
     have hc : 0 ≤ (‖b‖ ^ 2 + 1) • (1 : H →L[ℂ] H) - b * star b := by
       rw [sub_nonneg, add_smul, one_smul, ← Algebra.algebraMap_eq_smul_one]
-      exact (CStarAlgebra.mul_star_le_algebraMap_norm_sq b).trans (le_add_of_nonneg_right zero_le_one)
+      exact (CStarAlgebra.mul_star_le_algebraMap_norm_sq b).trans
+        (le_add_of_nonneg_right zero_le_one)
     have h₂ : b * star b * T ≤ (‖b‖ ^ 2 + 1) • T := by
       have := Commute.mul_nonneg hc hT₀ (by
         rw [commute_iff_eq, sub_mul, mul_sub, smul_mul_assoc, one_mul, mul_smul_comm, mul_one,
