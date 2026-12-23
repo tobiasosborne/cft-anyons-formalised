@@ -963,8 +963,6 @@ import CftAnyons.Results.Nets.LocalisedEvenIndex
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
-import CftAnyons.Results.Nets.MajoranaDuality.Contraction
-import CftAnyons.Results.Nets.MajoranaDuality.WeakLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat
 import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
