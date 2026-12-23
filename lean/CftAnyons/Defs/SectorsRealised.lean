@@ -27,8 +27,11 @@ open MonoidalCategory ExactPairing CftAnyons
 realised at the punctures `ζ` on the site `Y` with the dual `Y'`: for every bound `ℓ < 1` on the
 length of the arcs the lattice clauses hold for the list on `Option ι`. The entry `none` is the
 vacuum representation on `H` itself, with the rotations `Rot`, the heat `X₀` and spin zero. The
-model may depend on `ℓ`. That the punctures match the spins is a hypothesis of the theorem and not
-part of this definition. Nothing is said on fusion or braiding. `db: sectors-realised` -/
+model may depend on `ℓ`. The puncture `ζ s` is the source of the ring space `Hom(ζ s, Y ^ M)`;
+under a braided identification of the sectors with the centre as in L68 it is the dual of the label
+of `S s`, and nothing here fixes this. That the punctures match the spins is a hypothesis of the
+theorem and not part of this definition. Nothing is said on fusion or braiding.
+`db: sectors-realised` -/
 def SectorsRealised {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
     [DaggerCategory C] [IsUnitaryFusionCategory C] (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
     {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (A : CircleNet H)
