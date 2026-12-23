@@ -17,8 +17,8 @@ Let `D` vanish on the range of an isometry `J` and be at least `g > 0` on its co
 self-adjoint coefficients `F i`.
 
 Let `Q t` be the Riesz projection onto the band, and let `M` and `A` be the power series of
-`J† Q t J` and `J† (D + t V + t ^ 2 W) Q t J`. The band is the range of the isometry `Q t J N t`, where
-`N M N = 1`, and its energy is `F = N A N`.
+`J† Q t J` and `J† (D + t V + t ^ 2 W) Q t J`. The band is the range of the isometry `Q t J N t`,
+where `N M N = 1`, and its energy is `F = N A N`.
 
 ## Main results
 
@@ -101,8 +101,8 @@ end Algebra
 variable {X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [CompleteSpace X]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
-/-- The energies off the band. If the projection `Q` is close to that onto the range of `J`, then the
-form of `D` is large on the kernel of `Q`. -/
+/-- The energies off the band. If `Q` is close to the projection onto the range of `J` and `K` is
+small, then the form of `D + K` is large on the kernel of `Q`. -/
 private theorem le_re_inner_of_apply_eq_zero {D K Q : E →L[ℂ] E} (hD : IsSelfAdjoint D)
     (J : X →ₗᵢ[ℂ] E) (hJ : D ∘L J.toContinuousLinearMap = 0) {g : ℝ} (hg : 0 < g)
     (hgap : ∀ y ∈ (LinearMap.range J.toLinearMap)ᗮ, g * ‖y‖ ^ 2 ≤ (⟪y, D y⟫_ℂ).re)
@@ -255,8 +255,8 @@ theorem exists_band_expansion {X E : Type*} [NormedAddCommGroup X] [InnerProduct
     exact hA0
   have hF0 : coeff 0 (N * A * N) = 0 := (hlow 0 (by omega)).trans hA0
   have hF1 : coeff 1 (N * A * N) = coeff 1 A := hlow 1 (by omega)
-  refine ⟨fun i ↦ coeff i (N * A * N), fun i ↦ ?_, hF0, hF1.trans hA1, fun i ↦ ?_, fun h G hG hG0 ↦ ?_,
-    fun hW0 n hn h ↦ ?_, fun t ht ht' k ↦ ?_⟩
+  refine ⟨fun i ↦ coeff i (N * A * N), fun i ↦ ?_, hF0, hF1.trans hA1, fun i ↦ ?_,
+    fun h G hG hG0 ↦ ?_, fun hW0 n hn h ↦ ?_, fun t ht ht' k ↦ ?_⟩
   · have h := star_coeff_mul (star_coeff_mul (fun i ↦ (hNs i).star_eq) fun i ↦ (hAs i).star_eq)
       (fun i ↦ (hNs i).star_eq) i
     rwa [← mul_assoc] at h
