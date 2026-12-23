@@ -34,6 +34,7 @@ variable {R : Type*} [NormedRing R]
 /-- The sum of the norms of the coefficients of a power series, with the weights `r ^ i`. -/
 noncomputable def absNorm (r : ℝ≥0) (f : R⟦X⟧) : ℝ≥0∞ := ∑' i, ‖coeff i f‖ₑ * (r : ℝ≥0∞) ^ i
 
+/-- The weighted norm is subadditive. -/
 theorem absNorm_add_le (r : ℝ≥0) (f g : R⟦X⟧) : absNorm r (f + g) ≤ absNorm r f + absNorm r g := by
   rw [absNorm, absNorm, absNorm, ← tsum_add]
   refine tsum_le_tsum fun i ↦ ?_
@@ -41,6 +42,7 @@ theorem absNorm_add_le (r : ℝ≥0) (f g : R⟦X⟧) : absNorm r (f + g) ≤ ab
   gcongr
   exact eNorm_add_le _ _
 
+/-- The weighted norm is submultiplicative. -/
 theorem absNorm_mul_le (r : ℝ≥0) (f g : R⟦X⟧) : absNorm r (f * g) ≤ absNorm r f * absNorm r g := by
   rw [absNorm, absNorm, absNorm, ENNReal.tsum_mul_tsum_eq_tsum_sum_range]
   refine tsum_le_tsum fun n ↦ ?_
@@ -54,6 +56,7 @@ theorem absNorm_mul_le (r : ℝ≥0) (f g : R⟦X⟧) : absNorm r (f * g) ≤ ab
   rw [eNorm_eq_nnNorm, eNorm_eq_nnNorm, eNorm_eq_nnNorm]
   exact_mod_cast nnNorm_mul_le _ _
 
+/-- The weighted norm of the series `1`. The ring may be trivial, where `‖1‖ = 0`. -/
 theorem absNorm_one_le (r : ℝ≥0) (h : ‖(1 : R)‖ ≤ 1) : absNorm r (1 : R⟦X⟧) ≤ 1 := by
   rw [absNorm, tsum_eq_single 0 fun i hi ↦ by rw [coeff_one, ite_eq_right hi, eNorm_zero, zero_mul]]
   rw [coeff_zero_one, pow_zero, mul_one, eNorm_eq_nnNorm]

@@ -102,6 +102,7 @@ theorem star_coeff_mul {R : Type*} [Semiring R] [StarRing R] {f g f' g' : R⟦X�
 
 variable {R : Type*} [NormedRing R]
 
+/-- The weighted norm is homogeneous. -/
 theorem absNorm_smul {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 R] (r : ℝ≥0) (c : 𝕜)
     (f : R⟦X⟧) : absNorm r (c • f) = ‖c‖ₑ * absNorm r f := by
   rw [absNorm, absNorm, ← ENNReal.tsum_mul_left]

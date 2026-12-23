@@ -5,6 +5,7 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.ForMathlib.RieszProjection
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -30,7 +31,7 @@ section Free
 variable {X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [CompleteSpace X]
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
-/-- The part of `y` off the range of `J`, and the action of `D` on it. -/
+/-- For an isometry `J` the vector `y - J J† y` is orthogonal to the range of `J`. -/
 theorem sub_apply_mem_orthogonal (J : X →ₗᵢ[ℂ] E) (y : E) :
     y - J (adjoint J.toContinuousLinearMap y) ∈ (LinearMap.range J.toLinearMap)ᗮ := by
   rw [Submodule.mem_orthogonal]
@@ -283,12 +284,8 @@ theorem exists_resolvent_series [CompleteSpace E] [FiniteDimensional ℂ E] (D V
   have hcs : Summable (majorant (r * ‖V‖ * K) (r ^ 2 * ‖W‖ * K)) :=
     (summable_nat_add_iff 1).mp (summable_of_sum_range_le (fun i ↦ hc0 (i + 1)) hsum)
   have hb (i : ℕ) (w : ℂ) (hw : w ∈ s) := norm_coefficient_le (V := V) (W := W) hr (hs w hw).2 i
-  have hRc : ContinuousOn (fun w : ℂ ↦ Ring.inverse (w • 1 - D)) s := fun w hw ↦ by
-    obtain ⟨u, hu⟩ := (hs w hw).1
-    have h := NormedRing.inverse_continuousAt u
-    rw [hu] at h
-    exact (ContinuousAt.comp (f := fun w : ℂ ↦ w • (1 : E →L[ℂ] E) - D) h
-      (by fun_prop)).continuousWithinAt
+  have hRc : ContinuousOn (fun w : ℂ ↦ Ring.inverse (w • 1 - D)) s :=
+    continuousOn_inverse_smul_one_sub fun w hw ↦ (hs w hw).1
   refine ⟨fun i w ↦ coefficient (Ring.inverse (w • 1 - D)) V W i, _, fun w ↦ rfl, fun w ↦ rfl,
     fun w ↦ ?_, ?_, fun i ↦ ?_, hc0, hcs, Real.tsum_le_of_sum_range_le (fun i ↦ hc0 (i + 1)) hsum,
     hb, fun t ht w hw ↦ ?_⟩
