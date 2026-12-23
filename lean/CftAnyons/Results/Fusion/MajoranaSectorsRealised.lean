@@ -45,19 +45,32 @@ open MonoidalCategory ExactPairing CftAnyons ContinuousLinearMap
 
 /-- **The free fermion with its odd part.** On the graded Hilbert spaces of the group `{1, -1}`
 there are a generating unit site of power one and a puncture `z` on the line of degree `-1`, with
-inverse twist `-1`, such that for every Fock representation, with even part `j` and odd part `j₁`,
-the net of the even algebras is completely rational, the odd part is an irreducible covariant
-sector of it with spin `1 / 2`, and the vacuum at the unit puncture and the odd part at `z` are
-together a scaling limit of one lattice model, for every bound `ℓ < 1` on the length of the arcs.
-The representation `π` is the action of the even elements on the odd part, and the heat `X` has the
-energies `∑ (n + 1/2)` over the finite sets with an odd number of elements. No bounded operator
-other than zero intertwines the odd part with the vacuum.
+inverse twist `-1`, such that the following holds for every Fock representation with even part `j`
+and odd part `j₁`. The net of the even algebras is completely rational, the odd part is an
+irreducible covariant sector of it with spin `1 / 2`, and for every bound `ℓ < 1` on the length of
+the arcs there is one lattice model whose scaling limit is the vacuum at the unit puncture together
+with the odd part at `z`. The representation `π` is the action of the even elements on the odd
+part, and its heat `X` has the energies `∑ (n + 1/2)` over the finite sets with an odd number of
+elements. Both heats generate the rotations in the same normalisation. No bounded operator other
+than zero intertwines the odd part with the vacuum.
 
-The list is not said to be complete, and nothing is said on the relation between the sectors of the
-net and the centre of the category except these two punctures and their twists. The letters and the
-Hamiltonians of the lattice model are built from the energies of these two representations. They
-are not derived from the category, and the model is not a known spin chain, in particular not the
-Ising chain. What `uniformInverse_sectors_chiral` does not say is not said here either.
+What it does not say.
+
+* Nothing on fusion and braiding, in particular not that the odd part times itself is the vacuum.
+  The field `c f`, which exchanges the two parts, is not said to be a limit of lattice operators.
+* The list is not complete: from the literature, which is not used here, the net has a further
+  sector of spin `1 / 16`, and no simple puncture of this category has its twist. So this is no
+  realisation of the centre of the category by the sectors of the net.
+* The puncture `z` is a label that is matched by the twist alone. The last clause holds at the same
+  `z` for the vacuum with its energies shifted by `1 / 2`; only the other clauses say that the
+  sector is the odd part. At the two other simple punctures only the lower bound of the
+  Hamiltonians is said.
+* The energies of the two representations are put into the Hamiltonians as programs and are not
+  derived from the category. One term contains the whole matrix of the truncated energies, and the
+  couplings grow with the number of blocks. No relation to a known spin chain, in particular to the
+  Ising chain, is claimed.
+* What `uniformInverse_sectors_chiral` does not say is not said here either.
+
 `module: majorana-sectors-realised.realised` -/
 theorem exists_sectorsRealised_majorana :
     ∃ (u : UnitSite (GradedHilb ℤˣ)) (D' : (Center.isUnitary (GradedHilb ℤˣ)).FullSubcategory)
@@ -76,7 +89,8 @@ theorem exists_sectorsRealised_majorana :
           (b : HilbertBasis {S : Finset ℕ // ¬ Even S.card} ℂ K),
           let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
           (∀ I : ProperArc, A.algebras I = evenAlgebra c j (majoranaSpace (I : Set (OnePoint ℝ)))) ∧
-          IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ ∧
+          j A.vacuum = Ω ∧ IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ ∧
+          (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
           (∀ I : ProperArc, ∀ f ∈ majoranaSpace (I : Set (OnePoint ℝ)),
             ∀ g ∈ majoranaSpace (I : Set (OnePoint ℝ)), ∀ x,
               j₁ (π I (adjoint j.toContinuousLinearMap ∘L (c f * c g) ∘L j.toContinuousLinearMap)
@@ -92,11 +106,11 @@ theorem exists_sectorsRealised_majorana :
   obtain ⟨z, hz1, hz, hz0, ht⟩ := exists_puncture_inverseTwist_eq_neg
   refine ⟨u, D', P, hP, z, h1, hu, hD, hz1, ht, ?_⟩
   intro F H K _ _ _ _ _ _ _ _ _ c Ω hc j hj j₁ hj₁
-  obtain ⟨A, X₀, hA, -, hrot, hrat, hstrip⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
+  obtain ⟨A, X₀, hA, hΩ, hrot, hrat, hstrip⟩ := exists_isCompletelyRationalVacuumNet_majorana hc hj
   obtain ⟨π, U, X, b, hs, hU, hb, hπ⟩ := exists_isCovariantSector_majoranaOdd hc hj hj₁
     (A := A.toCircleNet) hA (R := fun x ↦ A.U (mobiusRot (2 * Real.pi * x)))
     fun x r W hr ↦ hrot (2 * Real.pi * x) r W (by simpa using hr)
-  refine ⟨A, X₀, π, U, X, b, hA, hrat, hπ, hb, hU, hs, fun T hT ↦
+  refine ⟨A, X₀, π, U, X, b, hA, hΩ, hrat, fun x ↦ hstrip _, hπ, hb, hU, hs, fun T hT ↦
     eq_zero_of_intertwines_majoranaOdd hc hj hj₁ hπ fun I a ha ↦ hT I a (hA I ▸ ha), ?_⟩
   refine h A X₀ hrat _ _ (fun _ ↦ hs) ?_ ?_
   · rintro (_ | _) x
@@ -106,8 +120,8 @@ theorem exists_sectorsRealised_majorana :
     obtain _ | _ := o <;> rfl
 
 /-- The same without any hypothesis: a completely rational net with a sector of spin `1 / 2` that
-has no intertwiner to the vacuum, and a lattice model whose scaling limit is the vacuum together
-with this sector.
+has no intertwiner to the vacuum, and for every bound `ℓ < 1` on the length of the arcs a lattice
+model whose scaling limit is the vacuum together with this sector.
 `module: majorana-sectors-realised.example` -/
 theorem exists_sectorsRealised_example :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
@@ -117,6 +131,7 @@ theorem exists_sectorsRealised_example :
       (z : Puncture (GradedHilb ℤˣ)),
       let Rot : ℝ → unitary (H →L[ℂ] H) := fun x ↦ A.U (mobiusRot (2 * Real.pi * x))
       IsCompletelyRationalVacuumNet A.toCircleNet Rot X₀ ∧
+      (∀ x : ℝ, (Rot x : H →L[ℂ] H) = stripUnitary X₀ (2 * Real.pi * x)) ∧
       S.IsSectorOf A.toCircleNet Rot ∧ S.spin = 1 / 2 ∧
       (∀ x : ℝ, (S.U x : S.K →L[ℂ] S.K) = stripUnitary S.X (2 * Real.pi * x)) ∧
       (∀ T : S.K →L[ℂ] H, (∀ I : ProperArc, ∀ a ∈ A.algebras I, T ∘L S.π I a = a ∘L T) → T = 0) ∧
@@ -129,7 +144,8 @@ theorem exists_sectorsRealised_example :
   have hE : LinearMap.range E.subtypeₗᵢ.toLinearMap = (LinearMap.range j.toLinearMap)ᗮ :=
     E.range_subtype
   obtain ⟨u, D', P, hP, z, -, hu, hD, -, -, h⟩ := exists_sectorsRealised_majorana.{0}
-  obtain ⟨A, X₀, π, U, X, -, -, hr, -, -, hU, hs, hT, hS⟩ := h hc hj hE
-  exact ⟨H, _, _, ‹_›, A, X₀, ⟨E, π, U, X, 1 / 2⟩, u, D', P, hP, z, hr, hs, rfl, hU, hT, hu, hD, hS⟩
+  obtain ⟨A, X₀, π, U, X, -, -, -, hr, hR, -, -, hU, hs, hT, hS⟩ := h hc hj hE
+  exact ⟨H, _, _, ‹_›, A, X₀, ⟨E, π, U, X, 1 / 2⟩, u, D', P, hP, z, hr, hR, hs, rfl, hU, hT, hu,
+    hD, hS⟩
 
 end CategoryTheory.Center
