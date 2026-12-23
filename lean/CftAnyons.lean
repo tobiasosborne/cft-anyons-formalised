@@ -107,6 +107,7 @@ import CftAnyons.Defs.HilbertTensor
 import CftAnyons.Defs.HilbertTensorPow
 import CftAnyons.Defs.InverseTwist
 import CftAnyons.Defs.LatticeArc
+import CftAnyons.Defs.LatticeCorrelation
 import CftAnyons.Defs.LatticeLaplacian
 import CftAnyons.Defs.LatticeMode
 import CftAnyons.Defs.LatticeSchedule
@@ -676,7 +677,9 @@ import CftAnyons.Results.Limits.BoundedRankProjections.WeakLimit
 import CftAnyons.Results.Limits.BracketDifferences
 import CftAnyons.Results.Limits.CentralChargeDiagnostic
 import CftAnyons.Results.Limits.CentralTermScalar
+import CftAnyons.Results.Limits.CircuitDepthBound
 import CftAnyons.Results.Limits.ConcreteTimeResolution
+import CftAnyons.Results.Limits.CorrelationLengthBound
 import CftAnyons.Results.Limits.EventualSupportAlgebra
 import CftAnyons.Results.Limits.FilterCurrent
 import CftAnyons.Results.Limits.FilterOrderBound
@@ -842,6 +845,7 @@ import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.ProductCorrelations
 import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
