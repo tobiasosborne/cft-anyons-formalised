@@ -26,8 +26,12 @@ net, and the time translates of its algebras generate the algebras of the double
 Every hypothesis on the supplied net is a hypothesis of L94 §1. They are not independent: in the
 chiral case Haag duality and the split property follow from the others by theorems of the
 literature, which are not used here. No theorem of the literature is a hypothesis. That a given net
-has finite two-interval index is not proved here. In Lean only the trivial net on `ℂ` is known to
-satisfy all hypotheses of the theorem.
+has finite two-interval index is not proved here.
+
+In the chiral case the even part of the real free fermion satisfies all hypotheses, a local
+Möbius-covariant net whose arc algebras are not commutative (`CftAnyons.exists_chiral_example` in
+`CftAnyons.Results.Nets.MajoranaCompletelyRational`). In the full case only the trivial net on `ℂ`
+is known in Lean to satisfy all hypotheses.
 
 The limits of `CategoryTheory.Center.uniformInverse` stay.
 
