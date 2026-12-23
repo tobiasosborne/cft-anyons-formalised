@@ -87,6 +87,16 @@ type = '''{ι : Type} [Fintype ι]
 statement = '''Let $\iota$ be a finite set and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in $h_2$ \dref{ramond-frame}. The number of elements of $\iota$ is even if and only if every vector of $h_2$ is $By$ for some $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$.'''
 
 [[output]]
+name = "missing"
+lean = "CftAnyons.IsRamondFrame.exists_missing"
+type = '''{ι : Type} [Fintype ι]
+    {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) →L[ℝ] h} (hB : IsRamondFrame B) (hι : ¬ Even (Fintype.card ι)) :
+    ∃ d : h, ‖d‖ = 1 ∧ (∀ y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) d).re = 0) ∧
+      ∀ v : h, ∃ (y : PiLp 2 fun _ : ι ↦ lp (fun _ : ℕ ↦ ℂ) 2) (t : ℝ), (∀ i, (y i 0).im = 0) ∧ v = B y + t • d'''
+statement = '''Let $\iota$ be a finite set with an odd number of elements and $B$ a frame of the periodic vectors of the fermions indexed by $\iota$ in $h_2$ \dref{ramond-frame}. There is a unit vector $d\in h_2$ with $\RePart\ip{By}{d}=0$ for all $y\in\ell^2(\NN)^{\iota}$ with real mean values $(y_i)_0$, and every vector of $h_2$ is $By+td$ for some $y$ with real mean values and some $t\in\RR$.'''
+
+[[output]]
 name = "independent"
 lean = "CftAnyons.IsRamondFrame.exists_equiv"
 type = '''{ι : Type} [Fintype ι]

@@ -27,7 +27,8 @@ public import CftAnyons.Results.Fusion.StageAlgebra
 
 Module `refinement-step`. The gates of a refinement circuit are lifted to a unitary natural family
 `G` on the new ring. The isometry `V` inserts the vacancies and applies `G` at the unit puncture,
-and the bank embedding is conjugated by `G`.
+and the bank embedding is conjugated by `G`. The registers enter only through the matrix that splits
+them. So the helpers are stated for any registers, and `static-stage-tower` uses them too.
 
 ## Main results
 
@@ -98,14 +99,20 @@ private theorem pairs_prod_mem_unitary {Y : C} {M : ℕ}
   obtain ⟨q, hq, rfl⟩ := List.mem_map.1 hx
   exact h q hq
 
-/-- The circuit on the new ring. The bank does not enter. -/
-private theorem exists_refinementCircuit (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
-    {i : 𝟙_ C ⟶ Y} (hi : i ≫ i† = 𝟙 _) {n m t s R R' d d' depth width : ℕ} [NeZero n] [NeZero m]
-    [NeZero (m * s)]
-    (hm : m = 2 * n) (hts : t ≤ 2 * s) (hR : 0 < R) (hR' : 0 < R') (hRR : R ∣ 2 * R')
-    {g : Fin d × Option (Fin R) → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
-    {g' : Fin d' × Option (Fin R') → (𝟙_ C ⟶ tensorPow Y s)} (hg' : IsUnitCopies g')
+/-- The circuit on the new ring, for any registers that split isometrically. The bank does not
+enter. The modules `refinement-step` and `static-stage-tower` use it. -/
+theorem exists_refinementCircuit (Y Y' : C) [ExactPairing Y Y'] [IsStandard Y Y']
+    {i : 𝟙_ C ⟶ Y} (hi : i ≫ i† = 𝟙 _) {n m t s d d' depth width : ℕ} [NeZero n] [NeZero m]
+    [NeZero (m * s)] (hm : m = 2 * n) (hts : t ≤ 2 * s)
+    {Λ Λ' : Type*} [Fintype Λ] [Fintype Λ'] [DecidableEq Λ]
+    {g : Fin d × Λ → (𝟙_ C ⟶ tensorPow Y t)} (hg : IsUnitCopies g)
+    {g' : Fin d' × Λ' → (𝟙_ C ⟶ tensorPow Y s)} (hg' : IsUnitCopies g')
     (L : BinCircuit n m hm (spinWordBasis n d) (spinWordBasis m d') depth width)
+    (μ : Λ → Λ' × Λ' → ℂ)
+    (hμ : ∀ r r', ∑ x, starRingEnd ℂ (μ r x) * μ r' x = if r = r' then 1 else 0)
+    (χ : (ZMod n → Λ) → ℂ) (χ' : (ZMod m → Λ') → ℂ)
+    (hχ : ∀ l', ∑ l, χ l * ∏ p, μ (l p)
+      (l' (2 * (p.val : ZMod m)), l' (2 * (p.val : ZMod m) + 1)) = χ' l')
     (w : List Bool)
     (hw : w =
       (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
@@ -123,19 +130,17 @@ private theorem exists_refinementCircuit (Y Y' : C) [ExactPairing Y Y'] [IsStand
       G ∈ unitary (naturalFamilyAlgebra C Y (m * s)) ∧
       V.toContinuousLinearMap = neutralProjection Y (m * s) G ∘L
         ringPostcomp _ _ (detailInsertion Y i w hM hN) ∧
-      V.toContinuousLinearMap ∘L groupCode g (markWave n R) =
-        groupCode g' (markWave m R') ∘L L.op := by
-  obtain ⟨μ, hμ, hμw⟩ := exists_markSplit (n := n) hm hR hR' hRR
+      V.toContinuousLinearMap ∘L groupCode g χ = groupCode g' χ' ∘L L.op := by
   -- `Exists.imp` instead of `obtain`: taking these tuples apart by `rcases` is slow
-  refine (exists_pairLift Y Y' hi hm hts hg hg' L μ hμ (markWave n R) (markWave m R') hμw w hw
-    hM hN).imp fun _ h ↦ h.imp fun pairs hp ↦ ?_
+  refine (exists_pairLift Y Y' hi hm hts hg hg' L μ hμ χ χ' hχ w hw hM hN).imp fun _ h ↦
+    h.imp fun pairs hp ↦ ?_
   refine (exists_layerLift Y Y' hg' L.layers L.length_layers_le L.pairwise_disjoint).imp
     fun layers hl ↦ ⟨(layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod *
       (pairs.map (fun p ↦ p.2)).prod, ?_⟩
   have hA := layers_prod_mem_unitary hl.1
   have hB := pairs_prod_mem_unitary pairs fun p h ↦ (hp.1 p h).1
   exact (exists_circuitIsometry _ _ hA hB _ (ringPostcomp_isometry _ _
-    (detailInsertion_comp_dagger Y i hi w hM hN)) _ _ _ _ L.op hp.2 (hl.2 (markWave m R')) rfl).imp
+    (detailInsertion_comp_dagger Y i hi w hM hN)) _ _ _ _ L.op hp.2 (hl.2 χ') rfl).imp
       fun V hV ↦ ⟨hp.1, hl.1, rfl, mul_mem hA hB, hV.1, hV.2⟩
 
 /-- `(ι T)₁ v = v T₁` as an equation of operators (`bank-locality.vacancy` at the unit puncture). -/
@@ -246,11 +251,71 @@ theorem refinementStep {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ
           (∀ T, α T = G * ι T * star G) ∧ Function.Injective α ∧
           ∀ T, neutralProjection D.obj.1 (m * s) (α T) ∘L V.toContinuousLinearMap =
             V.toContinuousLinearMap ∘L neutralProjection D.obj.1 (n * t) T := by
-  refine (exists_refinementCircuit D.obj.1 D'.obj.1 (i := i.f) hi hm hts hR hR' hRR hg hg' L w hw
-    hM hN).imp fun _ ↦ Exists.imp fun pairs ↦ Exists.imp fun layers ↦ Exists.imp fun G ↦
-      Exists.imp fun V h ↦ ?_
+  have h := (exists_markSplit (n := n) hm hR hR' hRR).elim fun μ hμ ↦
+    exists_refinementCircuit D.obj.1 D'.obj.1 (i := i.f) hi hm hts hg hg' L μ hμ.1 _ _ hμ.2 w hw
+      hM hN
+  refine h.imp fun _ ↦ Exists.imp fun pairs ↦ Exists.imp fun layers ↦ Exists.imp fun G ↦
+    Exists.imp fun V h ↦ ?_
   exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2, fun ι hι ↦
     exists_conjBank D D' hD i w hM hN hK ι hι G h.2.2.2.1 V h.2.2.2.2.1⟩
+
+/-- The slot word of one step has `m * s` letters, `n * t` of them coarse. -/
+theorem slotWord_length_count {n m t s : ℕ} (hm : m = 2 * n) (hts : t ≤ 2 * s) :
+    (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten.length =
+        m * s ∧
+      (List.replicate n (List.replicate t true ++
+        List.replicate (2 * s - t) false)).flatten.count true = n * t := by
+  refine ⟨?_, by simp [List.count_flatten, List.count_replicate]⟩
+  simp only [List.length_flatten, List.map_replicate, List.sum_replicate, List.length_append,
+    List.length_replicate, smul_eq_mul, Nat.add_sub_cancel' hts, hm]
+  ring
+
+/-- The step on the stage algebras for a circuit that is already lifted to the new ring: the bank
+embedding conjugated by the circuit, its intertwining with the isometry and the collar of an arc.
+No code enters. The modules `refinement-step` and `static-stage-tower` use it. -/
+theorem exists_stageHom_of_circuit (D D' : (Center.isUnitary C).FullSubcategory)
+    [ExactPairing D.obj.1 D'.obj.1] [IsStandard D.obj.1 D'.obj.1] (hD : IsCentralPairing D D')
+    (i : 𝟙_ (Center C) ⟶ D.obj) {n m t s depth width : ℕ} [NeZero m] [NeZero (n * t)]
+    [NeZero (m * s)] (hm : m = 2 * n) (hts : t ≤ 2 * s) (w : List Bool)
+    (hw : w =
+      (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten)
+    (hM : w.length = m * s) (hN : w.count true = n * t)
+    (hpairs : 2 * s + (m * s - 2 * s) = m * s)
+    (pairs : List (ℕ × naturalFamilyAlgebra C D.obj.1 (m * s)))
+    (layers : List (List (ZMod m × ℕ × naturalFamilyAlgebra C D.obj.1 (m * s))))
+    (hP : ∀ p ∈ pairs, p.2 ∈ unitary (naturalFamilyAlgebra C D.obj.1 (m * s)) ∧
+      p.2 ∈ arcSubalgebra D.obj.1 D'.obj.1 hpairs ((2 * s * p.1 : ℕ) : ZMod (m * s)))
+    (hLay : ArcUnitaryLayers D.obj.1 D'.obj.1 m s depth width layers)
+    (V : NeutralRing C D.obj.1 (n * t) →ₗᵢ[ℂ] NeutralRing C D.obj.1 (m * s))
+    (hV : V.toContinuousLinearMap = neutralProjection D.obj.1 (m * s)
+      ((layers.map (fun E ↦ (E.map (fun g ↦ g.2.2)).prod)).reverse.prod *
+        (pairs.map (fun p ↦ p.2)).prod) ∘L
+        ringPostcomp _ _ (detailInsertion D.obj.1 i.f w hM hN)) :
+    ∃ α : StageAlgebra C D.obj.1 (n * t) →⋆ₐ[ℂ] StageAlgebra C D.obj.1 (m * s),
+      Function.Injective α ∧
+      (∀ a, stageProjection D.obj.1 (m * s) (α a) ∘L V.toContinuousLinearMap =
+        V.toContinuousLinearMap ∘L stageProjection D.obj.1 (n * t) a) ∧
+      ∀ (k : ℕ) (j : ℤ), 0 < k →
+        ∀ (hL : s * (2 * k + 2 * (depth * (width - 1))) < m * s)
+          (hold : t * k + (n * t - t * k) = n * t),
+        ∀ a ∈ stageArc D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod (n * t)),
+          α a ∈ stageArc D.obj.1 D'.obj.1 (Nat.add_sub_of_le hL.le)
+            (((s : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) : ZMod (m * s)) := by
+  let _ := tensorPowPairing D D' (w.count false)
+  let _ := daggerSwap (tensorPow D (w.count false)).obj.1 (dualPow D' (w.count false)).obj.1
+  obtain ⟨ι, hι, -⟩ := existsUnique_bankEmbedding D D' hD w hM hN rfl
+  obtain ⟨α, hα, hinj, hαV⟩ := exists_conjBank D D' hD i w hM hN rfl ι hι _
+    (mul_mem (layers_prod_mem_unitary hLay) (pairs_prod_mem_unitary pairs fun p h ↦ (hP p h).1))
+    V hV
+  obtain ⟨β, hβ, hβinj⟩ := exists_stageHom α
+  have ht : 0 < t := Nat.pos_of_ne_zero fun h ↦ NeZero.ne (n * t) (by simp [h])
+  refine ⟨β, hβinj hinj, fun a ↦ ?_, fun k j hk hL hold a ha ↦ ?_⟩
+  · rw [stageProjection_apply, stageProjection_apply, hβ]
+    exact hαV _
+  · rw [mem_stageArc, hβ, hα]
+    exact bankCircuit_angularCollar D D' hD n m t s (n * t) (m * s) _ ht hts hm rfl rfl w hw
+      hM hN rfl ι hι depth width k j hk hL hold hpairs pairs layers hP hLay.1 hLay.2.1 hLay.2.2 _
+      (mem_stageArc.1 ha)
 
 /-- One step of the lattice tower, in the form used by `StageTower` and `StageTower.Observables`:
 the isometry of the neutral rings, the injective map of the stage algebras, the intertwining with
@@ -277,29 +342,12 @@ theorem stageStep {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [
         ∀ a ∈ stageArc D.obj.1 D'.obj.1 hold (((t : ℤ) * j : ℤ) : ZMod (n * t)),
           α a ∈ stageArc D.obj.1 D'.obj.1 (Nat.add_sub_of_le hL.le)
             (((s : ℤ) * (2 * j - ((depth * (width - 1) : ℕ) : ℤ)) : ℤ) : ZMod (m * s)) := by
-  let w := (List.replicate n (List.replicate t true ++ List.replicate (2 * s - t) false)).flatten
-  have hM : w.length = m * s := by
-    simp only [w, List.length_flatten, List.map_replicate, List.sum_replicate, List.length_append,
-      List.length_replicate, smul_eq_mul, Nat.add_sub_cancel' hts, hm]
-    ring
-  have hN : w.count true = n * t := by
-    simp [w, List.count_flatten, List.count_replicate]
-  let _ := tensorPowPairing D D' (w.count false)
-  let _ := daggerSwap (tensorPow D (w.count false)).obj.1 (dualPow D' (w.count false)).obj.1
-  obtain ⟨ι, hι, -⟩ := existsUnique_bankEmbedding D D' hD w hM hN rfl
-  obtain ⟨hpairs, pairs, layers, G, V, hP, hLay, rfl, hG, hV, hC, h⟩ :=
-    refinementStep D D' hD i hi hm hts hR hR' hRR hg hg' L w rfl hM hN rfl
-  obtain ⟨α, hα, hinj, hαV⟩ := h ι hι
-  obtain ⟨β, hβ, hβinj⟩ := exists_stageHom α
-  have ht : 0 < t := Nat.pos_of_ne_zero fun h ↦ NeZero.ne (n * t) (by simp [h])
-  refine ⟨V, β, hβinj hinj, fun a ↦ ?_, ?_, fun k j hk hL hold a ha ↦ ?_⟩
-  · rw [stageProjection_apply, stageProjection_apply, hβ]
-    exact hαV _
-  · exact hC
-  · rw [mem_stageArc, hβ, hα]
-    exact bankCircuit_angularCollar D D' hD n m t s (n * t) (m * s) _ ht hts hm rfl rfl w rfl
-      hM hN rfl ι hι depth width k j hk hL hold hpairs pairs layers hP hLay.1 hLay.2.1 hLay.2.2 _
-      (mem_stageArc.1 ha)
+  obtain ⟨hM, hN⟩ := slotWord_length_count hm hts
+  obtain ⟨hpairs, pairs, layers, G, V, hP, hLay, rfl, -, hV, hC, -⟩ :=
+    refinementStep D D' hD i hi hm hts hR hR' hRR hg hg' L _ rfl hM hN rfl
+  obtain ⟨α, hinj, hαV, hcollar⟩ := exists_stageHom_of_circuit D D' hD i hm hts _ rfl hM hN hpairs
+    pairs layers hP hLay V hV
+  exact ⟨V, α, hinj, hαV, hC, hcollar⟩
 
 end CategoryTheory.Center
 

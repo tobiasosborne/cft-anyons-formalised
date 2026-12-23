@@ -38,6 +38,12 @@ theorem IsRamondFrame.even_card_iff {h : Type*} [NormedAddCommGroup h] [InnerPro
     {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) :
     Even (Fintype.card ι) ↔ ∀ v, ∃ y : ℓ^ ι, (∀ i, (y i 0).im = 0) ∧ B y = v := sorry
 
+/-- For an odd number of fermions one real direction is left out. -/
+theorem IsRamondFrame.exists_missing {h : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h]
+    {B : (ℓ^ ι) →L[ℝ] h} (hB : IsRamondFrame B) (hι : ¬ Even (Fintype.card ι)) :
+    ∃ d : h, ‖d‖ = 1 ∧ (∀ y : ℓ^ ι, (∀ i, (y i 0).im = 0) → (inner ℂ (B y) d).re = 0) ∧
+      ∀ v : h, ∃ (y : ℓ^ ι) (t : ℝ), (∀ i, (y i 0).im = 0) ∧ v = B y + t • d := sorry
+
 /-- the covering group acts on the whole Fock space of the frame. -/
 theorem IsRamondFrame.exists_representation [Nonempty ι] {h F : Type*} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     [CompleteSpace h] [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
