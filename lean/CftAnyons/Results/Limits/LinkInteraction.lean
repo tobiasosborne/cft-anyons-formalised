@@ -5,8 +5,14 @@ Authors: Tobias Osborne
 -/
 module
 
+public import CftAnyons.Defs.BandApproximation
 public import CftAnyons.Defs.StaticChain
+public import Mathlib.Analysis.InnerProductSpace.Positive
 import CftAnyons.ForMathlib.HermitianKronecker
+import CftAnyons.Results.Limits.BottomBand
+import CftAnyons.Results.Limits.LinkInteraction.Coefficients
+import CftAnyons.Results.Limits.LinkInteraction.Free
+import CftAnyons.Results.Limits.LinkInteraction.Shift
 
 /-!
 # A local interaction of spins and links with any low band
@@ -18,11 +24,123 @@ matrices, the same at every site.
 @[expose] public section
 
 open ContinuousLinearMap Matrix
-open scoped Kronecker
+open scoped InnerProductSpace Kronecker
 
 namespace CftAnyons
 
 noncomputable section
+
+section Main
+
+/-- A self-adjoint operator that is `K` up to a scalar, for a self-adjoint `K`, is `K` up to a real
+scalar. -/
+private theorem exists_real_smul_one {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
+    [CompleteSpace X] {T K : X →L[ℂ] X} (hT : IsSelfAdjoint T) (hK : IsSelfAdjoint K)
+    (h : ∃ z : ℂ, T = K + z • 1) : ∃ x : ℝ, T = K + (x : ℂ) • 1 := by
+  obtain ⟨z, hz⟩ := h
+  have h1 : T = K + (starRingEnd ℂ z) • 1 := by
+    rw [← hT.star_eq, hz, star_add, hK.star_eq, star_smul, star_one]
+    rfl
+  refine ⟨z.re, ?_⟩
+  have h2 : T = (2 : ℂ)⁻¹ • (T + T) := by rw [← two_smul ℂ, smul_smul]; norm_num
+  rw [h2]
+  nth_rw 1 [hz]
+  rw [h1, add_add_add_comm, ← add_smul, Complex.add_conj, smul_add, ← two_smul ℂ K, smul_smul,
+    smul_smul]
+  congr 2
+  · norm_num
+  · push_cast; ring
+
+/-- **A local interaction of spins and links with any low band.** Let every proper nonempty set of
+vertices have an edge to its complement. For every `K ≥ 0` with ground energy zero on the spins, the
+number of occupied links plus `τ` times the interaction, rescaled by `τ ^ (-N)` for `N` vertices
+and shifted to the ground energy zero, has the energy `K` as its low band, with the insertion of
+empty links as comparison map. `module: link-interaction.main` -/
+theorem isBandApproximation_link {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E]
+    [DecidableEq E] {d : ℕ} [NeZero d] (s t : E → V) (hV : 2 ≤ Fintype.card V)
+    (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S)
+    (K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d)) (hK : 0 ≤ K)
+    (hK0 : ∃ ψ, ψ ≠ 0 ∧ K ψ = 0) :
+    let r : ℝ := (8 * max 1 ‖linkInteraction s t K‖)⁻¹
+    let N := Fintype.card V
+    ∀ τ : ℝ, 0 < τ → τ ≤ r / 2 → ∃ e : ℝ,
+      let L := ((τ⁻¹ ^ N : ℝ) : ℂ) •
+        (linkCost V E d + (τ : ℂ) • linkInteraction s t K - (e : ℂ) • 1)
+      0 ≤ L ∧ (∃ ψ, ψ ≠ 0 ∧ L ψ = 0) ∧
+        IsBandApproximation L K (linkInsert V E d) (2 * τ / r) (4 * τ / r ^ (N + 1))
+          (3 / 4 * τ⁻¹ ^ N) := by
+  intro r N τ hτ hτr
+  have hN : 0 < N := by omega
+  have hm : 0 < max 1 ‖linkInteraction s t K‖ := one_pos.trans_le (le_max_left _ _)
+  have hr : 0 < r := by positivity
+  have hrU : r * ‖linkInteraction s t K‖ ≤ 1 / 8 := by
+    calc _ ≤ r * max 1 ‖linkInteraction s t K‖ := by gcongr; exact le_max_right _ _
+      _ = 1 / 8 := by simp only [r]; field_simp
+  have hKs : IsSelfAdjoint K := (nonneg_iff_isPositive.1 hK).isSelfAdjoint
+  have hD := isSelfAdjoint_linkCost V E d
+  have hU := isSelfAdjoint_linkInteraction s t K
+  obtain ⟨J, hJ⟩ := exists_linkInsert_isometry V E d
+  have hDJ : linkCost V E d ∘L J.toContinuousLinearMap = 0 := by
+    rw [hJ, linkCost_comp_linkInsert]
+  obtain ⟨F, hFs, -, -, -, -, hF, hB⟩ := exists_band_expansion (linkCost V E d)
+    (linkInteraction s t K) 0 hD hU (.zero _) J hDJ one_pos hr
+    (fun y hy ↦ by
+      rw [one_mul]
+      exact norm_sq_le_inner_linkCost fun x ↦ by rw [← hJ]; exact hy _ ⟨x, rfl⟩)
+    (by simpa using hrU)
+  rw [hJ] at hF hB
+  obtain ⟨hFi, hFN⟩ := hF rfl N hN fun i hi ↦
+    ⟨exists_circleIntegral_compression_eq_smul hcut K hi continuousOn_id, by
+      simpa only [one_smul] using
+        exists_circleIntegral_compression_eq_smul hcut K hi (κ := fun _ ↦ 1) continuousOn_const⟩
+  have hFi' (i : ℕ) : ∃ x : ℝ, i < N → F i = (x : ℂ) • 1 := by
+    by_cases hi : i < N
+    · obtain ⟨x, hx⟩ := exists_real_smul_one (hFs i) (.zero _) (by simpa using hFi i hi)
+      exact ⟨x, fun _ ↦ by rw [hx, zero_add]⟩
+    · exact ⟨0, fun h ↦ absurd h hi⟩
+  choose x hx using hFi'
+  obtain ⟨xN, hxN⟩ : ∃ x : ℝ, F N = K + (x : ℂ) • 1 := by
+    refine exists_real_smul_one (hFs N) hKs ?_
+    obtain ⟨z, hz⟩ := hFN
+    obtain ⟨z', hz'⟩ :=
+      exists_circleIntegral_compression_card (E := E) (s := s) (t := t) hcut hN hKs
+    exact ⟨z' + z, by rw [hz, add_smul, ← add_assoc]; exact congrArg (· + z • 1) hz'⟩
+  have hsum : ∑ i ∈ Finset.range (N + 1), ((τ : ℂ) ^ i) • F i =
+      ((∑ i ∈ Finset.range N, τ ^ i * x i + τ ^ N * xN : ℝ) : ℂ) • 1 + ((τ ^ N : ℝ) : ℂ) • K := by
+    rw [Finset.sum_range_succ, hxN, Finset.sum_congr rfl fun i hi ↦ by
+      rw [hx i (Finset.mem_range.1 hi), smul_smul], ← Finset.sum_smul]
+    push_cast
+    rw [smul_add, smul_smul, add_smul]
+    abel
+  have hB' := hB τ hτ hτr N
+  rw [hsum, smul_zero, add_zero] at hB'
+  have hs : 0 < τ ^ N := pow_pos hτ N
+  set φ : LinkSpace V E d := EuclideanSpace.single (0, 0) 1
+  have hφ : ‖φ‖ = 1 := by simp [φ]
+  have hφD : linkCost V E d φ = 0 := by
+    have := congrArg (fun T ↦ T (EuclideanSpace.single 0 1)) (linkCost_comp_linkInsert V E d)
+    rwa [ContinuousLinearMap.comp_apply, linkInsert_single] at this
+  have hφa : (⟪φ, (linkCost V E d + (τ : ℂ) • linkInteraction s t K) φ⟫_ℂ).re ≤ 1 / 16 := by
+    rw [add_apply, hφD, zero_add]
+    calc _ ≤ ‖φ‖ * (‖(τ : ℂ) • linkInteraction s t K‖ * ‖φ‖) := (Complex.re_le_norm _).trans
+          ((norm_inner_le_norm _ _).trans (by gcongr; exact le_opNorm _ _))
+      _ = τ * ‖linkInteraction s t K‖ := by
+          rw [hφ, one_mul, mul_one, norm_smul, Complex.norm_real, Real.norm_of_nonneg hτ.le]
+      _ ≤ r / 2 * ‖linkInteraction s t K‖ := by gcongr
+      _ ≤ 1 / 16 := by linarith
+  obtain ⟨e, h1, h2, h3⟩ := hB'.sub_lowest (hD.add (.smul (Complex.conj_ofReal _) hU)) hs hK hK0
+    hφ hφa (by norm_num)
+  have hs' : (τ ^ N)⁻¹ = τ⁻¹ ^ N := (inv_pow τ N).symm
+  rw [hs'] at h1 h2 h3
+  refine ⟨e, h1, h2, h3.mono le_rfl (le_of_eq ?_) ?_⟩
+  · rw [div_pow]
+    field_simp
+    ring
+  · rw [div_eq_mul_inv _ (τ ^ N), hs']
+    gcongr
+    norm_num
+
+end Main
 
 section Pair
 

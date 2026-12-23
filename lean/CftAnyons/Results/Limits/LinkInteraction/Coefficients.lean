@@ -242,6 +242,7 @@ private theorem sum_linkStep_apply {i : ℕ} (p : Fin i → V × LinkLabel V d) 
   rw [Finset.sum_apply, ← Finset.sum_sub_distrib]
   simp only [linkStep, eq_comm]
 
+omit [DecidableEq E] in
 private theorem total_eq (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S)
     {i : ℕ} {p : Fin i → V × LinkLabel V d} (hp : ∑ m, linkStep s t (p m).1 (p m).2 = 0)
     (x y : V) :
@@ -273,6 +274,7 @@ private theorem prod_spinTerm (a : (V → Fin d × Fin d) → ℂ) (L : List (V 
     rw [List.map_cons, List.reverse_cons, List.prod_append, List.prod_singleton, hz, hz',
       smul_mul_smul_comm, weylWord_mul, smul_smul, List.map_cons, List.sum_cons, add_comm]
 
+omit [DecidableEq E] in
 /-- A word of moves that omits a vertex acts on the spins by a scalar. -/
 private theorem wordTerm_mem_span
     (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S)
@@ -305,6 +307,7 @@ private theorem wordTerm_mem_span
 
 /-! ### The words that use every vertex once -/
 
+omit [DecidableEq E] in
 /-- The first component of `card_filter_sum_ne_zero` for the registers. -/
 private theorem linkCount_linkPath {n : ℕ} (π : Fin n ≃ V) {q : LinkLabel V d} (hq : q ≠ 0)
     (l : ℕ) : linkCount (linkPath s t (fun m ↦ (π m, q)) l) =
@@ -316,6 +319,7 @@ private theorem linkCount_linkPath {n : ℕ} (π : Fin n ≃ V) {q : LinkLabel V
   refine not_congr (Eq.congr_left (Finset.sum_congr rfl fun m _ ↦ ?_))
   split_ifs <;> simp_all [linkStep]
 
+omit [DecidableEq E] in
 private theorem wordTerm_const (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} (π : Fin n ≃ V)
     (q : LinkLabel V d) : wordTerm s t a (fun m ↦ (π m, q)) =
       ((List.ofFn π).map fun v ↦ spinTerm a (v, q)).reverse.prod := by
@@ -327,6 +331,7 @@ private theorem wordTerm_const (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} (�
       simp
     rw [sum_linkStep_apply, h, h, sub_self, Pi.zero_apply]
 
+omit [DecidableEq E] in
 private theorem wordTerm_one (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} (π : Fin n ≃ V)
     (h : V → Fin d × Fin d) :
     wordTerm s t a (fun m ↦ (π m, (h, 1))) = a h ^ n • weylWord h := by
@@ -335,6 +340,7 @@ private theorem wordTerm_one (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} (π 
   rw [prod_reverse_smul, prod_reverse_weylWord h (List.nodup_ofFn.2 π.injective), List.length_ofFn]
   simp [List.mem_ofFn, π.surjective _]
 
+omit [DecidableEq E] in
 private theorem wordTerm_neg_one (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} (π : Fin n ≃ V)
     (h : V → Fin d × Fin d) : wordTerm s t a (fun m ↦ (π m, (h, -1))) =
       starRingEnd ℂ (a (-h)) ^ n • adjoint (weylWord (-h)) := by
@@ -347,6 +353,7 @@ private theorem wordTerm_neg_one (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} 
   funext v
   exact ite_eq_left (List.mem_ofFn.2 (π.surjective v))
 
+omit [DecidableEq E] in
 private theorem wordTerm_zero (a : (V → Fin d × Fin d) → ℂ) {n : ℕ} (hn : 0 < n) (π : Fin n ≃ V)
     (h : V → Fin d × Fin d) : wordTerm s t a (fun m ↦ (π m, (h, 0))) = 0 := by
   have h1 : (0 : ZMod 3) ≠ 1 := by decide
@@ -394,6 +401,7 @@ theorem exists_circleIntegral_compression_eq_smul
         (weylCoeff K h)) fun h ↦ (Fintype.card_le_of_surjective _ h).not_gt (by simpa using hi)))
   exact ⟨z, hz.symm⟩
 
+omit [DecidableEq E] in
 private theorem cutSize_prefix_pos
     (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S) {n : ℕ}
     (π : Fin n ≃ V) {l : Fin n} (hl : l.val ≠ 0) :
@@ -404,6 +412,7 @@ private theorem cutSize_prefix_pos
   · have h1 := (Finset.ext_iff.1 h (π l)).2 (Finset.mem_univ _)
     simp at h1
 
+omit [DecidableEq E] in
 /-- The residue of a word that uses every vertex once with the same nonzero label. -/
 private theorem residue_const
     (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S)
@@ -426,7 +435,7 @@ private theorem linkRoot_pow {n : ℕ} (hn : n ≠ 0) (c : ℝ) (k : ℂ) :
     linkRoot n c k ^ n = (-1) ^ (n - 1) * k / (2 * c) := by
   rw [linkRoot, Complex.cpow_nat_inv_pow _ hn]
 
-omit [NeZero d] in
+omit [NeZero d] [DecidableEq E] in
 private theorem cutCoefficient_pos
     (hcut : ∀ S : Finset V, S.Nonempty → S ≠ Finset.univ → 0 < cutSize s t S) :
     0 < cutCoefficient s t := by
@@ -436,9 +445,10 @@ private theorem cutCoefficient_pos
   · exact one_pos
   · exact inv_pos.2 (Nat.cast_pos.2 (cutSize_prefix_pos hcut π hl))
 
+omit [DecidableEq E] in
 /-- The sum over the common labels of the words that use every vertex once. -/
 private theorem sum_wordTerm {K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d)}
-    (hK : IsSelfAdjoint K) {n : ℕ} (hn : 0 < n) {c : ℝ} (hc : 0 < c) (π : Fin n ≃ V) (r : ℂ) :
+    (hK : IsSelfAdjoint K) {n : ℕ} (hn : 0 < n) (c : ℝ) (π : Fin n ≃ V) (r : ℂ) :
     ∑ q : LinkLabel V d, (if q = 0 then 0 else r) •
       wordTerm s t (fun h ↦ linkRoot n c (weylCoeff K h)) (fun m ↦ (π m, q)) =
         (r * (-1) ^ (n - 1) / c) • K := by
@@ -468,7 +478,8 @@ private theorem sum_wordTerm {K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] Euc
         (r * (-1) ^ (n - 1) / (2 * c)) • starRingEnd ℂ (weylCoeff K h) • T := by
     rw [smul_smul, smul_smul]
     congr 1
-    simp only [map_div₀, map_mul, map_pow, map_neg, map_one, Complex.conj_ofReal, Complex.conj_ofNat]
+    simp only [map_div₀, map_mul, map_pow, map_neg, map_one, Complex.conj_ofReal,
+      Complex.conj_ofNat]
     ring
   simp only [h5, h6]
   rw [← Finset.smul_sum, ← Finset.smul_sum, h3, h4, ← add_smul]
@@ -526,7 +537,7 @@ theorem exists_circleIntegral_compression_card
         rw [Finset.sum_smul]
         congr 1
         refine Finset.sum_congr rfl fun π _ ↦ ?_
-        rw [← sum_wordTerm (s := s) (t := t) hK hV hc π]
+        rw [← sum_wordTerm (s := s) (t := t) hK hV _ π]
         refine Finset.sum_congr rfl fun q _ ↦ ?_
         split_ifs with hq
         · subst hq

@@ -252,10 +252,8 @@ theorem sum_weylCoeff_smul (K : EuclideanSpace ℂ (V → Fin d) →L[ℂ] Eucli
           exact ha (by ext v; simp)
         · simp
 
-omit [NeZero d] in
 /-- A scalar in every factor of an ordered product. -/
-theorem prod_reverse_smul {α : Type*} (c : ℂ)
-    (f : α → EuclideanSpace ℂ (V → Fin d) →L[ℂ] EuclideanSpace ℂ (V → Fin d)) (L : List α) :
+theorem prod_reverse_smul {α A : Type*} [Ring A] [Algebra ℂ A] (c : ℂ) (f : α → A) (L : List α) :
     (L.map fun v ↦ c • f v).reverse.prod = c ^ L.length • (L.map f).reverse.prod := by
   induction L with
   | nil => simp
