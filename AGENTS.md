@@ -42,8 +42,8 @@ final Lean theorem says exactly what is assumed of the supplied net.
 
 The files inside a `db/` folder split it by topic only. Ids and terms are unique across the folder.
 Commit to `main` only with `scripts/land.sh "message" PATHS`, which locks, checks and pushes. Merge
-a Lean branch only with `scripts/merge-lean.sh BRANCH`, which `scripts/regmerge.sh` calls after
-`scripts/stcheck.py` and `scripts/premerge.sh`.
+a Lean branch only with `scripts/regmerge.sh`, after `scripts/stcheck.py`. It merges all branches that are ready
+in one group with one gate (`scripts/train.py`), one merge commit per branch, so each can be reverted alone.
 
 ## Databases
 
