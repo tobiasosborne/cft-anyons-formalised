@@ -16,7 +16,6 @@ import CftAnyons.Defs.BlockPower
 import CftAnyons.Defs.ChargedGroupCode
 import CftAnyons.Defs.CutLetters
 import CftAnyons.Defs.DisjointRepresentations
-import CftAnyons.Defs.FermionicLocalisation
 import CftAnyons.Defs.InterleavedLabels
 import CftAnyons.Defs.LabelCreation
 import CftAnyons.Defs.LabelSpread
@@ -83,6 +82,7 @@ import CftAnyons.Defs.ExteriorComparison
 import CftAnyons.Defs.FiniteIndex
 import CftAnyons.Defs.FiniteSpinTower
 import CftAnyons.Defs.FermiProjection
+import CftAnyons.Defs.FermionicLocalisation
 import CftAnyons.Defs.FieldAnnihilation
 import CftAnyons.Defs.FilteredDensity
 import CftAnyons.Defs.FilteredMode
@@ -916,8 +916,6 @@ import CftAnyons.Results.Nets.LineIntervalDuality
 import CftAnyons.Results.Nets.MajoranaEvenNet
 import CftAnyons.Results.Nets.MajoranaEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaHeat
-import CftAnyons.Results.Nets.MajoranaMultiplet
-import CftAnyons.Results.Nets.MajoranaMultiplet.CommonArc
 import CftAnyons.Results.Nets.MajoranaOddSector
 import CftAnyons.Results.Nets.MajoranaOddSector.ArcCommutant
 import CftAnyons.Results.Nets.MajoranaOddSector.ChargedFamily
@@ -965,9 +963,6 @@ import CftAnyons.Results.Nets.ExponentialVectors
 import CftAnyons.Results.Nets.ExteriorExample
 import CftAnyons.Results.Nets.ExteriorRun
 import CftAnyons.Results.Nets.LocalGateApproximation
-import CftAnyons.Results.Nets.LocalisedEvenCovariance
-import CftAnyons.Results.Nets.LocalisedEvenNet
-import CftAnyons.Results.Nets.LocalisedEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.OscillatoryFourier
 import CftAnyons.Results.Nets.PairStepApproximation
 import CftAnyons.Results.Nets.FiniteCircuitApproximation
@@ -981,13 +976,18 @@ import CftAnyons.Results.Nets.DisjointEndomorphismBound
 import CftAnyons.Results.Nets.FourPointDiffeo
 import CftAnyons.Results.Nets.HeatWeightSpaces
 import CftAnyons.Results.Nets.IndexFromOnePair
+import CftAnyons.Results.Nets.LocalisedEvenCovariance
 import CftAnyons.Results.Nets.LocalisedEvenDuality
 import CftAnyons.Results.Nets.LocalisedEvenDuality.Contraction
 import CftAnyons.Results.Nets.LocalisedEvenDuality.WeakLimit
 import CftAnyons.Results.Nets.LocalisedEvenIndex
+import CftAnyons.Results.Nets.LocalisedEvenNet
+import CftAnyons.Results.Nets.LocalisedEvenNet.EvenRepresentation
 import CftAnyons.Results.Nets.MajoranaCompletelyRational
 import CftAnyons.Results.Nets.MajoranaDiffeoCovariance
 import CftAnyons.Results.Nets.MajoranaDuality
+import CftAnyons.Results.Nets.MajoranaMultiplet
+import CftAnyons.Results.Nets.MajoranaMultiplet.CommonArc
 import CftAnyons.Results.Nets.MajoranaRingHeat
 import CftAnyons.Results.Nets.MajoranaRingHeat.DiagonalLimit
 import CftAnyons.Results.Nets.MajoranaRingHeat.Modes
@@ -997,7 +997,6 @@ import CftAnyons.Results.Nets.MajoranaRingLimitNet.UniformlyLocal
 import CftAnyons.Results.Nets.MajoranaRingNet
 import CftAnyons.Results.Nets.MajoranaSpaceRigidity
 import CftAnyons.Results.Nets.MovingSector
-import CftAnyons.Results.Nets.MultipletDiffeos
 import CftAnyons.Results.Nets.SectorMoveDefect
 import CftAnyons.Results.Nets.SectorCutCode
 import CftAnyons.Results.Nets.MovingVacuum
@@ -1009,6 +1008,7 @@ import CftAnyons.Results.Nets.MovingVacuumDataExists.Equidistant
 import CftAnyons.Results.Nets.MovingVacuumDataFine
 import CftAnyons.Results.Nets.MultipletCompletelyRational
 import CftAnyons.Results.Nets.MultipletCompletelyRational.Energies
+import CftAnyons.Results.Nets.MultipletDiffeos
 import CftAnyons.Results.Nets.NormalRepresentation
 import CftAnyons.Results.Nets.PastedCriterion
 import CftAnyons.Results.Nets.ProductCylinderExample
