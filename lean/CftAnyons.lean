@@ -248,6 +248,7 @@ import CftAnyons.Defs.WordInvariant
 import CftAnyons.Defs.WordShift
 import CftAnyons.Defs.WordSum
 import CftAnyons.ForMathlib.AddCircleGridProduct
+import CftAnyons.ForMathlib.AddCircleIntervalAe
 import CftAnyons.ForMathlib.AddCircleInvariantAverage
 import CftAnyons.ForMathlib.AddCircleLift
 import CftAnyons.ForMathlib.AddCircleTentSum
@@ -328,6 +329,7 @@ import CftAnyons.ForMathlib.FourierDilation
 import CftAnyons.ForMathlib.FourierHilbertBasisVolume
 import CftAnyons.ForMathlib.FourierInterval
 import CftAnyons.ForMathlib.FourierNonnegCoeff
+import CftAnyons.ForMathlib.FourierRealCoeff
 import CftAnyons.ForMathlib.FourierRealForm
 import CftAnyons.ForMathlib.FunctionalCalculusIntertwining
 import CftAnyons.ForMathlib.FwdDiffInt
@@ -901,6 +903,8 @@ import CftAnyons.Results.Nets.PastedLocality
 import CftAnyons.Results.Nets.PastedRepresentation
 import CftAnyons.Results.Nets.PastedRepresentation.Cuts
 import CftAnyons.Results.Nets.PoissonTail
+import CftAnyons.Results.Nets.RamondIrreducible
+import CftAnyons.Results.Nets.RamondOneParticle
 import CftAnyons.Results.Nets.RealCommutantCriterion
 import CftAnyons.Results.Nets.ReferenceSectorCopy
 import CftAnyons.Results.Nets.ReferenceVacuumCopy
