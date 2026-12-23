@@ -7,6 +7,7 @@ module
 
 public import CftAnyons.Defs.BandApproximation
 public import CftAnyons.Defs.StaticChain
+public import Mathlib.Analysis.InnerProductSpace.Positive
 import CftAnyons.Results.Limits.BottomBand
 import CftAnyons.Results.Limits.StaticChain.Bounds
 import CftAnyons.Results.Limits.StaticChain.GroundEnergy
@@ -18,10 +19,10 @@ import CftAnyons.Results.Limits.StaticChain.Sites
 /-!
 # A static chain between neighbouring spins
 
-A nearest-neighbour energy on a ring of spins is the low band of a chain with empty registers between
-the spins, whose terms do not depend on the state of a control. The lowest band is computed to second
-order. The unperturbed operator is the hopping of the excitations together with the cost of the
-letters that are not allowed, so that its null space is the range of the insertion.
+A nearest-neighbour energy on a ring of spins is the low band of a chain with empty registers
+between the spins, whose terms do not depend on time. The lowest band is computed to second order.
+The unperturbed operator is the hopping of the excitations together with the cost of the letters
+that are not allowed, so that its null space is the range of the insertion.
 
 ## Main statements
 
@@ -46,8 +47,8 @@ private theorem adjoint_apply_apply [CompleteSpace H] [CompleteSpace E] {p : E �
     {P : H →L[ℂ] H} {J : H →L[ℂ] E} (hp : IsSelfAdjoint p) (hP : IsSelfAdjoint P)
     (h : ∀ ψ, p (J ψ) = J (P ψ)) (y : E) : adjoint J (p y) = P (adjoint J y) := by
   refine ext_inner_left ℂ fun ψ ↦ ?_
-  rw [adjoint_inner_right, ← adjoint_inner_left, hp.adjoint_eq, h, ← adjoint_inner_right,
-    ← adjoint_inner_left, hP.adjoint_eq]
+  rw [adjoint_inner_right, ← hp.adjoint_eq, adjoint_inner_right, h, ← adjoint_inner_right J,
+    ← adjoint_inner_right P, hP.adjoint_eq]
 
 variable [FiniteDimensional ℂ H] [CompleteSpace H] [FiniteDimensional ℂ E] [CompleteSpace E]
 
@@ -81,8 +82,8 @@ private theorem exists_band {T V W C : E →L[ℂ] E} (hT : IsSelfAdjoint T) (hV
       linarith
     exact (add_le_add (mul_le_mul_of_nonneg_left hVn (by positivity))
       (mul_le_mul_of_nonneg_left hWn (by positivity))).trans h3
-  obtain ⟨F, -, hF0, hF1, -, hF2, -, hF⟩ := exists_band_expansion (T + (R : ℂ) ^ 4 • C) V W hD hV hW J
-    (by rw [add_comp, smul_comp, hTJ, hCJ, smul_zero, add_zero]) (g := R⁻¹ ^ 2)
+  obtain ⟨F, -, hF0, hF1, -, hF2, -, hF⟩ := exists_band_expansion (T + (R : ℂ) ^ 4 • C) V W hD hV hW
+    J (by rw [add_comp, smul_comp, hTJ, hCJ, smul_zero, add_zero]) (g := R⁻¹ ^ 2)
     (r := (16 * R ^ 4)⁻¹) (by positivity) (by positivity) hgap hr
   have hF2' := hF2 (hF1.trans h1) G (by rw [add_comp, smul_comp, hG, hCG, smul_zero, add_zero]) hJG
   have hτ0 : 0 < τ := by rw [hτ]; positivity
@@ -104,7 +105,8 @@ private theorem exists_band {T V W C : E →L[ℂ] E} (hT : IsSelfAdjoint T) (hV
       ((hreal τ 2).smul hW))
   have e1 : 2 * τ / (16 * R ^ 4)⁻¹ = 32 / R ^ 12 := by rw [hτ]; field_simp; ring
   have e2 : R ^ 32 * (2 * R⁻¹ ^ 2 * (τ / (16 * R ^ 4)⁻¹) ^ (2 + 1)) = 8192 / R ^ 6 := by
-    rw [hτ]; field_simp; ring
+    have e0 : τ / (16 * R ^ 4)⁻¹ = 16 / R ^ 12 := by rw [hτ]; field_simp
+    rw [e0, div_pow, inv_pow]; field_simp; ring
   have e3 : R ^ 32 * (7 * R⁻¹ ^ 2 / 8) = 7 / 8 * R ^ 30 := by field_simp
   rw [e1, e2, e3] at hb
   have h6 : 8192 / R ^ 6 ≤ 2 := by
@@ -126,19 +128,28 @@ section Chain
 
 variable {n : ℕ} [NeZero n] {X S : Type*} [Fintype X] [DecidableEq X] [Fintype S] [DecidableEq S]
 
+omit [NeZero n] in
 private theorem ne_add_one (hn : 2 ≤ n) (k : ZMod n) : k ≠ k + 1 := by
   have : Fact (1 < n) := ⟨hn⟩
   exact fun h ↦ one_ne_zero (α := ZMod n) (by simpa using h.symm)
 
+omit [DecidableEq S] in
 private theorem pairEnergy_eq (hn : 2 ≤ n) (P Q : S → Matrix X X ℂ) :
     pairEnergy n P Q = ∑ k, ∑ α, siteOp k (P α) * siteOp (k + 1) (Q α) := by
   refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun α _ ↦ ?_
   rw [siteOp_mul_siteOp (ne_add_one hn k)]
   rfl
 
+private theorem isSelfAdjoint_siteOp {I Z : Type*} [Fintype I] [DecidableEq I] [Fintype Z]
+    [DecidableEq Z] (i : I) {a : Matrix Z Z ℂ} (ha : a.IsHermitian) :
+    IsSelfAdjoint (siteOp i a) := by
+  rw [IsSelfAdjoint, ← map_star, star_eq_conjTranspose, ha.eq]
+
+omit [DecidableEq S] in
 private theorem abs_le_of_pairEnergy (hn : 2 ≤ n) {P Q : S → Matrix X X ℂ} {e₀ : ℝ}
     (hL0 : ∃ ψ, ψ ≠ 0 ∧ (pairEnergy n P Q - (e₀ : ℂ) • 1) ψ = 0) :
-    |e₀| ≤ n * ∑ α, (‖toEuclideanCLM (𝕜 := ℂ) (P α)‖ ^ 2 + ‖toEuclideanCLM (𝕜 := ℂ) (Q α)‖ ^ 2) := by
+    |e₀| ≤ n * ∑ α, (‖toEuclideanCLM (𝕜 := ℂ) (P α)‖ ^ 2 +
+      ‖toEuclideanCLM (𝕜 := ℂ) (Q α)‖ ^ 2) := by
   obtain ⟨ψ, hψ, h⟩ := hL0
   have h1 : pairEnergy n P Q ψ = (e₀ : ℂ) • ψ := by simpa [sub_eq_zero] using h
   have h2 := (pairEnergy n P Q).le_opNorm ψ
@@ -190,8 +201,7 @@ theorem isBandApproximation_chain_of_le (hn : 2 ≤ n) (P Q : S → Matrix X X �
     rw [hA, hA', ← map_star, star_eq_conjTranspose, conjTranspose_single, star_one]
   have hsp (j : ZMod (n * R)) {M : Matrix X X ℂ} (hM : M.IsHermitian) : IsSelfAdjoint (siteOp j
       (fromBlocks M 0 0 0 : Matrix (ChainLetter X S) (ChainLetter X S) ℂ)) :=
-    IsSelfAdjoint.map (IsHermitian.isSelfAdjoint
-      (hM.fromBlocks (conjTranspose_zero) isHermitian_zero)) (siteOp j)
+    isSelfAdjoint_siteOp j (hM.fromBlocks conjTranspose_zero isHermitian_zero)
   have hps (k α) : IsSelfAdjoint (p k α) := by rw [hp]; exact hsp _ (hPQ α).1
   have hqs (k α) : IsSelfAdjoint (q k α) := by rw [hq]; exact hsp _ (hPQ α).2
   have hne (k l : ZMod n) {i : ℕ} (hi : i ≤ m) : ((k.val * R + 0 : ℕ) : ZMod (n * R)) ≠
@@ -220,7 +230,7 @@ theorem isBandApproximation_chain_of_le (hn : 2 ≤ n) (P Q : S → Matrix X X �
       rw [adjoint_inner_right, ← hJ]; exact J.inner_map_map φ ψ)
     hpJ hqJ
     (fun k α ↦ adjoint_apply_apply (hps k α)
-      (IsSelfAdjoint.map (hPQ α).1.isSelfAdjoint (siteOp k)) (hpJ k α))
+      (isSelfAdjoint_siteOp k (hPQ α).1) (hpJ k α))
     hAJ
     (fun k i α y hi ↦ ext_inner_left ℂ fun ψ ↦ by
       rw [adjoint_inner_right, ← hAs, star_eq_adjoint, adjoint_inner_right, hAJ k i α ψ hi,
@@ -250,7 +260,7 @@ theorem isBandApproximation_chain_of_le (hn : 2 ≤ n) (P Q : S → Matrix X X �
     (hCG _ fun k i α ψ hi ↦ ?_) hJG h2 hL hL0
     ((abs_le_of_pairEnergy hn hL0).trans (by linarith)) rfl h3
   · ext1 ψ
-    rw [comp_apply, hJ]
+    rw [ContinuousLinearMap.comp_apply, hJ]
     simp only [sum_apply, sub_apply, add_apply, smul_apply, mul_apply_eq_comp]
     rw [zero_apply]
     refine Finset.sum_eq_zero fun k _ ↦ Finset.sum_eq_zero fun α _ ↦ ?_
@@ -260,7 +270,7 @@ theorem isBandApproximation_chain_of_le (hn : 2 ≤ n) (P Q : S → Matrix X X �
     · have := Finset.mem_range.1 hi
       rw [hAJ _ _ _ _ (by omega), map_zero, smul_zero]
   · ext1 ψ
-    rw [comp_apply, hJ]
+    rw [ContinuousLinearMap.comp_apply, hJ]
     exact cost_chainInsert hR0 ψ
   · intro y hy
     have h4 := norm_sq_le_excitations_add_cost hm (y := y) fun ψ ↦ by
@@ -285,9 +295,10 @@ theorem isBandApproximation_chain_of_le (hn : 2 ≤ n) (P Q : S → Matrix X X �
 
 /-- **A static chain between neighbouring spins.** Let `e₀` be the lowest eigenvalue of the cyclic
 nearest-neighbour energy of the matrices `P α` and `Q α`. For all sufficiently large `R` the chain
-Hamiltonian with `R` sites per spin, minus its lowest eigenvalue, has this energy minus `e₀` as a low
-band, with the insertion of empty registers as the comparison map. The errors are of order `R⁻¹²` and
-`R⁻⁶`, and all other energies are at least `3 / 4 * R ^ 30`. `module: static-chain.main` -/
+Hamiltonian with `R` sites per spin, minus its lowest eigenvalue, has this energy minus `e₀` as a
+low band, with the insertion of empty registers as the comparison map. The errors are at most
+`32 / R ^ 12` and `16384 / R ^ 6`, and all other energies are at least `3 / 4 * R ^ 30`.
+`module: static-chain.main` -/
 theorem isBandApproximation_chain {n : ℕ} [NeZero n] {X S : Type*} [Fintype X] [DecidableEq X]
     [Nonempty X] [Fintype S] [DecidableEq S] (hn : 2 ≤ n) (P Q : S → Matrix X X ℂ)
     (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) {e₀ : ℝ}
