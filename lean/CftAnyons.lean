@@ -632,6 +632,7 @@ import CftAnyons.Results.Fusion.RingLocality
 import CftAnyons.Results.Fusion.RingOfBlocks
 import CftAnyons.Results.Fusion.RingRotation
 import CftAnyons.Results.Fusion.SectorIntervalAlgebras
+import CftAnyons.Results.Fusion.SectorLatticeLimit
 import CftAnyons.Results.Fusion.SectorSchedule
 import CftAnyons.Results.Fusion.SectorSiteCode
 import CftAnyons.Results.Fusion.SectorStageTower
@@ -647,6 +648,7 @@ import CftAnyons.Results.Fusion.UltralocalLatticeRealised
 import CftAnyons.Results.Fusion.UniformInverse
 import CftAnyons.Results.Fusion.UniformInverseCompletelyRational
 import CftAnyons.Results.Fusion.UniformInverseOfCode
+import CftAnyons.Results.Fusion.UniformInverseSectors
 import CftAnyons.Results.Limits.AllPunctureBound
 import CftAnyons.Results.Limits.AlternatingRegister
 import CftAnyons.Results.Limits.AlternatingRegister.Construction
