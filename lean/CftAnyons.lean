@@ -642,6 +642,7 @@ import CftAnyons.Results.Fusion.ClockGroupCode
 import CftAnyons.Results.Fusion.CollarArithmetic
 import CftAnyons.Results.Fusion.ConformalNetHypotheses
 import CftAnyons.Results.Fusion.CyclicHamiltonian
+import CftAnyons.Results.Fusion.CyclicPunctures
 import CftAnyons.Results.Fusion.DualHalfBraiding
 import CftAnyons.Results.Fusion.Duality
 import CftAnyons.Results.Fusion.FPDimConjugate
