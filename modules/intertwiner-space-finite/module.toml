@@ -1,0 +1,61 @@
+id = "intertwiner-space-finite"
+title = "The intertwiners of a canonical endomorphism form a finite-dimensional space"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "acf09cdea048cf85a17ea1961cbc7d5a05a31d59e06a51dd23231057ba369de7"
+review_waived = "briefs/goals-2026-12-23.md @ 3b10dfd1"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.IntertwinerSpaceFinite"
+prover = "Claude Opus 5.6 (high)"
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G18, strong additivity from finite two-interval index, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-strong-additivity-plan.md. Step 3 of the plan, pure operator algebra. For orthonormal t_1, …, t_k in the space the bound is kc ≤ ‖m‖⁴. m itself lies in the largest such space. Example: M = N, m = 1, where the space is that of the scalars.'''
+
+[[input]]
+kind = "module"
+name = "hom"
+ref = "expectation-basis.hom"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {m : H →L[ℂ] H}
+    (hm : IsExpectationBasis M E m) :
+    (∀ a ∈ M, E (star m * a * m) ∈ N) ∧ E (star m * 1 * m) = 1 ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a + b) * m) = E (star m * a * m) + E (star m * b * m)) ∧
+    (∀ z : ℂ, ∀ a ∈ M, E (star m * (z • a) * m) = z • E (star m * a * m)) ∧
+    (∀ a ∈ M, ∀ b ∈ M, E (star m * (a * b) * m) = E (star m * a * m) * E (star m * b * m)) ∧
+    (∀ a ∈ M, E (star m * star a * m) = star (E (star m * a * m))) ∧
+    IsNormalOn (M : Set (H →L[ℂ] H)) fun a ↦ E (star m * a * m)'''
+
+[[input]]
+kind = "definition"
+ref = "normal-expectation"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "definition"
+ref = "one-element-basis"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {N M : VonNeumannAlgebra H}
+    {E : (H →L[ℂ] H) → (H →L[ℂ] H)} (hE : IsNormalExpectation N M E) {c : ℝ} (hc : 0 < c)
+    (hb : ∀ x ∈ M, 0 ≤ x → c • x ≤ E x) {m : H →L[ℂ] H} (hm : IsExpectationBasis M E m)
+    (hN : ∀ z ∈ M, z ∈ N.commutant → ∃ a : ℂ, z = a • 1) (T : Submodule ℂ (H →L[ℂ] H))
+    (hT : ∀ t ∈ T, t ∈ M ∧ ∀ n ∈ N, n * t = t * E (star m * n * m)) :
+    FiniteDimensional ℂ T'''
+statement = '''Let $N\subseteq M$ be von Neumann algebras on $H$ \dref{von-neumann-algebra} such that every element of $M$ that commutes with $N$ is a complex multiple of $\one$ \dref{commutant}. Let $E$ be a normal conditional expectation of $M$ onto $N$ \dref{normal-expectation}, $c>0$ with $cx\le E(x)$ for every $x\ge0$ in $M$ \dref{loewner-order}, and $m$ a one-element basis for $E$ \dref{one-element-basis}. Then every complex linear space of elements $t\in M$ with $nt=t\,E(\adj{m}nm)$ for all $n\in N$ is finite-dimensional.'''
+lean = "CftAnyons.IsExpectationBasis.finiteDimensional_of_intertwine"

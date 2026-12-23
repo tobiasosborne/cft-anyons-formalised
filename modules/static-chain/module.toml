@@ -1,0 +1,74 @@
+id = "static-chain"
+title = "A chain of registers between neighbouring spins"
+kind = "theorem"
+strand = "limits"
+status = "open"
+rows = ["A20"]
+source_files = ["research/static-chain.md", "research/reviews/static-chain.md"]
+source_commit = "ef53f4f"
+lean_module = "CftAnyons.Results.Limits.StaticChain"
+prover = ""
+reviewer = ""
+notes = '''A20 §1 with the penalty of A20 §2 for the letters that are not allowed, so that all sites have one alphabet. The source assumes that the energy has minimum zero and n ≥ 3. Here the minimum is any e₀, because the ring of links is not normalised, and n ≥ 2.
+Subtracting e₀ changes the operator W of the source by nothing: the subtraction is a constant in the chain. The threshold R₀ depends on n, X, S and the norms of P, Q; the source gives max(4, n, b, n Σ(1+‖A‖+‖B‖+‖A‖²+‖B‖²)).
+The couplings grow with R: the scale is R³² and the cost R³⁶.'''
+
+[[input]]
+kind = "definition"
+ref = "pair-placement"
+
+[[input]]
+kind = "definition"
+ref = "cyclic-pair-energy"
+
+[[input]]
+kind = "definition"
+ref = "chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "allowed-chain-letter"
+
+[[input]]
+kind = "definition"
+ref = "chain-site-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-bond-matrix"
+
+[[input]]
+kind = "definition"
+ref = "chain-word-space"
+
+[[input]]
+kind = "definition"
+ref = "chain-placement"
+
+[[input]]
+kind = "definition"
+ref = "chain-hamiltonian"
+
+[[input]]
+kind = "definition"
+ref = "chain-insertion"
+
+[[input]]
+kind = "definition"
+ref = "band-approximation"
+
+[[input]]
+kind = "definition"
+ref = "loewner-order"
+
+[[input]]
+kind = "module"
+name = "band_expansion"
+ref = "bottom-band.main"
+type = '''{X E : Type*} [NormedAddCommGroup X] [InnerProductSpace ℂ X] [FiniteDimensional ℂ X] [CompleteSpace X] [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] [CompleteSpace E] (D V W : E →L[ℂ] E) (hD : IsSelfAdjoint D) (hV : IsSelfAdjoint V) (hW : IsSelfAdjoint W) (J : X →ₗᵢ[ℂ] E) (hJ : D ∘L J.toContinuousLinearMap = 0) {g r : ℝ} (hg : 0 < g) (hr : 0 < r) (hgap : ∀ y ∈ (LinearMap.range J.toLinearMap)ᗮ, g * ‖y‖ ^ 2 ≤ (⟪y, D y⟫_ℂ).re) (hrV : r * ‖V‖ + r ^ 2 * ‖W‖ ≤ g / 8) : let J' := J.toContinuousLinearMap let res : ℂ → E →L[ℂ] E := fun w ↦ Ring.inverse (w • 1 - D) let a : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), w • (adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J') let m : ℕ → X →L[ℂ] X := fun i ↦ (2 * Real.pi * Complex.I : ℂ)⁻¹ • ∮ w in C(0, g / 2), adjoint J' ∘L (res w * (V * res w) ^ i) ∘L J' ∃ F : ℕ → X →L[ℂ] X, (∀ i, IsSelfAdjoint (F i)) ∧ F 0 = 0 ∧ F 1 = adjoint J' ∘L V ∘L J' ∧ (∀ i, ‖F i‖ ≤ g / r ^ i) ∧ (F 1 = 0 → ∀ G : X →L[ℂ] E, D ∘L G = V ∘L J' → adjoint J' ∘L G = 0 → F 2 = adjoint J' ∘L (W ∘L J' - V ∘L G)) ∧ (W = 0 → ∀ n, 0 < n → (∀ i < n, (∃ z : ℂ, a i = z • 1) ∧ ∃ z : ℂ, m i = z • 1) → (∀ i < n, ∃ z : ℂ, F i = z • 1) ∧ ∃ z : ℂ, F n = a n + z • 1) ∧ ∀ t : ℝ, 0 < t → t ≤ r / 2 → ∀ k : ℕ, IsBandApproximation (D + (t : ℂ) • V + ((t : ℂ) ^ 2) • W) (∑ i ∈ Finset.range (k + 1), ((t : ℂ) ^ i) • F i) J' (2 * t / r) (2 * g * (t / r) ^ (k + 1)) (7 * g / 8)'''
+
+[[output]]
+name = "main"
+type = '''{n : ℕ} [NeZero n] {X S : Type*} [Fintype X] [DecidableEq X] [Nonempty X] [Fintype S] [DecidableEq S] (hn : 2 ≤ n) (P Q : S → Matrix X X ℂ) (hPQ : ∀ α, (P α).IsHermitian ∧ (Q α).IsHermitian) {e₀ : ℝ} (hL : 0 ≤ pairEnergy n P Q - (e₀ : ℂ) • 1) (hL0 : ∃ ψ, ψ ≠ 0 ∧ (pairEnergy n P Q - (e₀ : ℂ) • 1) ψ = 0) : ∃ R₀ : ℕ, ∀ R, R₀ ≤ R → ∀ _ : NeZero (n * R), ∃ e : ℝ, let L := chainHamiltonian n R P Q - (e : ℂ) • 1 0 ≤ L ∧ (∃ ψ, ψ ≠ 0 ∧ L ψ = 0) ∧ IsBandApproximation L (pairEnergy n P Q - (e₀ : ℂ) • 1) (chainInsert n R X S) (32 / (R : ℝ) ^ 12) (16384 / (R : ℝ) ^ 6) (3 / 4 * (R : ℝ) ^ 30)'''
+statement = '''Let $n\ge2$, $X$ a finite nonempty set, $S$ a finite set and $P_\alpha,Q_\alpha$, $\alpha\in S$, Hermitian matrices on $\ell^2(X)$ with cyclic pair energy $L$ (\dref{cyclic-pair-energy}), and let $e_0\in\RR$ such that $L-e_0\one$ is nonnegative with nonzero kernel. There is $R_0$ such that for every $R\ge R_0$ with $nR\ne0$ there is $e\in\RR$ for which the chain Hamiltonian of $P$, $Q$ with $R$ sites per group (\dref{chain-hamiltonian}) minus $e\one$ is nonnegative with nonzero kernel and has the energy $L-e_0\one$ as a band (\dref{band-approximation}) with the insertion \dref{chain-insertion}, errors $32R^{-12}$ and $16384R^{-6}$, and energies at least $\tfrac34R^{30}$ off the band.'''
+lean = "CftAnyons.isBandApproximation_chain"

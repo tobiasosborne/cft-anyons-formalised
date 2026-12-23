@@ -1,0 +1,149 @@
+id = "vacuum-pairing"
+title = "The vacuum functional on two separated algebras as a pairing of two vectors"
+kind = "theorem"
+strand = "nets"
+status = "open"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.VacuumPairing"
+prover = ""
+reviewer = ""
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 4 of the plan. With gℝ₊ = I and J = gkℝ₊, k a product of two squeezing maps, locality in the form A(I) and A(I)′ joins the functions ⟨b*Ω, S(z)aΩ⟩ and ⟨S(z̄)a*Ω, bΩ⟩ along the real line. Uniqueness of the vacuum is not used: the statement holds for the constant diagonal net on ℂ² too. No Haag duality. In Lean the measure lives on ℝ × ℕ, with weight dt/(2π cosh t) in the first variable.'''
+
+[[input]]
+kind = "module"
+name = "average"
+ref = "two-sided-strip.average"
+type = '''{F G : ℂ → ℂ} {C : ℝ}
+    (hF : DiffContOnCl ℂ F {z | 0 < z.im ∧ z.im < Real.pi / 2})
+    (hG : DiffContOnCl ℂ G {z | -(Real.pi / 2) < z.im ∧ z.im < 0})
+    (hFC : ∀ z : ℂ, 0 ≤ z.im → z.im ≤ Real.pi / 2 → ‖F z‖ ≤ C)
+    (hGC : ∀ z : ℂ, -(Real.pi / 2) ≤ z.im → z.im ≤ 0 → ‖G z‖ ≤ C)
+    (h : ∀ t : ℝ, F t = G t) :
+    F 0 = ∫ t : ℝ, ((2 * Real.pi * Real.cosh t)⁻¹ : ℝ) •
+      (F (t + (Real.pi / 2 : ℝ) * Complex.I) + G (t - (Real.pi / 2 : ℝ) * Complex.I))'''
+
+[[input]]
+kind = "module"
+name = "extension"
+ref = "squeezed-heat.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U)
+    (hh : HasTraceClassRotationHeat U) {c₁ l₁ c₂ l₂ : ℝ} (hc₁ : 0 < c₁) (hl₁ : 0 < l₁)
+    (hc₂ : 0 < c₂) (hl₂ : 0 < l₂) {k : PSL}
+    (hk : k = mobiusTranslate c₁ *
+        (mobiusRot Real.pi * mobiusTranslate (-l₁⁻¹) * mobiusRot (-Real.pi)) *
+      (mobiusTranslate c₂ *
+        (mobiusRot Real.pi * mobiusTranslate (-l₂⁻¹) * mobiusRot (-Real.pi)))) :
+    ∃ (S : ℂ → H →L[ℂ] H) (X₁ X₂ : H →L[ℂ] H),
+      (∀ t : ℝ, S t = (U (mobiusDilate t * k * mobiusDilate (-t)) : H →L[ℂ] H)) ∧
+      (∀ z : ℂ, 0 ≤ z.im → z.im ≤ Real.pi / 2 → ‖S z‖ ≤ 1) ∧
+      (∀ ξ : H, DiffContOnCl ℂ (fun z ↦ S z ξ) {z | 0 < z.im ∧ z.im < Real.pi / 2}) ∧
+      (∀ t : ℝ, S (t + (Real.pi / 2 : ℝ) * Complex.I) =
+        (U (mobiusDilate t) : H →L[ℂ] H) * (X₁ * X₂) * (U (mobiusDilate (-t)) : H →L[ℂ] H)) ∧
+      ∀ {ι : Type*} (b : HilbertBasis ι ℂ H),
+        (Summable fun i ↦ ‖X₁ (b i)‖ ^ 2) ∧ Summable fun i ↦ ‖(star X₂) (b i)‖ ^ 2'''
+
+[[input]]
+kind = "module"
+name = "transitive"
+ref = "mobius-generators.transitive"
+type = '''(I : ProperArc) :
+    ∃ g : PSL, g • ProperArc.positiveHalfLine = I'''
+
+[[input]]
+kind = "module"
+name = "dilate"
+ref = "mobius-generators.dilate"
+type = '''(s : ℝ) :
+    mobiusDilate s • ProperArc.positiveHalfLine = ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "module"
+name = "translate_le"
+ref = "mobius-generators.translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    mobiusTranslate a • ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "module"
+name = "conj_translate_le"
+ref = "mobius-generators.conj_translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    (mobiusRot Real.pi * mobiusTranslate (-a) * mobiusRot (-Real.pi)) •
+      ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "compactly-inside"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-dilation"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor"
+
+[[input]]
+kind = "definition"
+ref = "hilbert-tensor-tmul"
+
+[[input]]
+kind = "definition"
+ref = "operator-tensor"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H)
+    (hh : HasTraceClassRotationHeat A.U) {J I : ProperArc} (hJI : J.CompactlyInside I) :
+    ∃ (μ : Measure (ℝ × ℕ)) (χ₁ χ₂ : Lp (H ⊗̂ H) 2 μ),
+      ∀ a ∈ A.algebras J, ∀ b ∈ (A.algebras I).commutant,
+        inner ℂ A.vacuum (a (b A.vacuum)) =
+          inner ℂ χ₁ ((HilbertTensor.map a b).compLpL 2 μ χ₂) +
+            inner ℂ χ₂ ((HilbertTensor.map a b).compLpL 2 μ χ₁)'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} on $H$ with vacuum $\Omega$ whose rotations have trace-class heat \dref{trace-class-rotation-heat}, and let $J\Subset I$ be proper arcs \dref{compactly-inside}. There are a measure on $\RR\times\NN$ and square-integrable functions $\chi_1,\chi_2$ with values in $\HTensor{H}{H}$ \dref{hilbert-tensor} such that, with $a\otimes b$ \dref{operator-tensor} acting pointwise, $\ip{\Omega}{ab\Omega}=\ip{\chi_1}{(a\otimes b)\chi_2}+\ip{\chi_2}{(a\otimes b)\chi_1}$ for all $a\in A(J)$ and all $b$ in the commutant of $A(I)$ \dref{commutant}.'''
+lean = "CftAnyons.LocalMobiusNet.exists_vacuum_pairing"

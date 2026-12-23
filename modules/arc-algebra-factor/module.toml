@@ -1,0 +1,136 @@
+id = "arc-algebra-factor"
+title = "The algebras of arcs are factors if the vacuum is unique"
+kind = "theorem"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "54da972b7eccb5d733c5827f44f56f2827e53ffe3231eb3576cab25ca437385d"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.ArcAlgebraFactor"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G15, the split property from trace-class heat, given by the advisor on 2026-12-23 on the terms of ruling 1 of briefs/goals-2026-12-23.md. Plan: audits/2026-12-23-split-from-trace-class-plan.md. Step 1 of the plan, and the only place of G15 where uniqueness of the vacuum is used. For a self-adjoint z in the centre of the algebra of the positive half-line, f(s) = ⟨zΩ, U(τ(s))zΩ⟩ is real, because the translates by s ≥ 0 stay in the algebra; so f is constant and zΩ is fixed by the translations, and in the same way by their conjugates by the half turn. Without uniqueness it is false: the diagonal algebra on ℂ² for every arc, U = 1, vacuum (1,1)/√2. No trace class and no Haag duality.'''
+
+[[input]]
+kind = "module"
+name = "constant"
+ref = "two-sided-strip.constant"
+type = '''{f : ℂ → ℂ} {C : ℝ}
+    (hf : DiffContOnCl ℂ f {z | 0 < z.im}) (hC : ∀ z : ℂ, 0 ≤ z.im → ‖f z‖ ≤ C)
+    (h : ∀ t : ℝ, (f t).im = 0) (z : ℂ) (hz : 0 ≤ z.im) : f z = f 0'''
+
+[[input]]
+kind = "module"
+name = "positive_translations"
+ref = "positive-translations.main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)}
+    (hc : ∀ ξ : H, Continuous fun g ↦ (U g : H →L[ℂ] H) ξ) (hU : HasPositiveRotationEnergy U) :
+    HasUpperExtension fun a ↦ (U (mobiusTranslate a) : H →L[ℂ] H)'''
+
+[[input]]
+kind = "module"
+name = "transitive"
+ref = "mobius-generators.transitive"
+type = '''(I : ProperArc) :
+    ∃ g : PSL, g • ProperArc.positiveHalfLine = I'''
+
+[[input]]
+kind = "module"
+name = "generate"
+ref = "mobius-generators.generate"
+type = '''{G : Subgroup PSL}
+    (h : ∀ a : ℝ, mobiusTranslate a ∈ G)
+    (h' : ∀ a : ℝ, mobiusRot Real.pi * mobiusTranslate a * mobiusRot (-Real.pi) ∈ G) : G = ⊤'''
+
+[[input]]
+kind = "module"
+name = "translate_le"
+ref = "mobius-generators.translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    mobiusTranslate a • ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "module"
+name = "conj_translate_le"
+ref = "mobius-generators.conj_translate_le"
+type = '''{a : ℝ} (ha : 0 ≤ a) :
+    (mobiusRot Real.pi * mobiusTranslate (-a) * mobiusRot (-Real.pi)) •
+      ProperArc.positiveHalfLine ≤ ProperArc.positiveHalfLine'''
+
+[[input]]
+kind = "module"
+name = "cyclic_separating"
+ref = "reeh-schlieder.cyclic_separating"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (A : LocalMobiusNet H) : A.toCircleNet.HasCyclicSeparatingVacuum'''
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net-to-circle-net"
+
+[[input]]
+kind = "definition"
+ref = "circle-net-cyclic-separating"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-energy"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-group"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-arc-action"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-translation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-positive-half-line"
+
+[[input]]
+kind = "definition"
+ref = "proper-circle-arc"
+
+[[input]]
+kind = "definition"
+ref = "upper-extension"
+
+[[input]]
+kind = "definition"
+ref = "von-neumann-algebra"
+
+[[input]]
+kind = "definition"
+ref = "commutant"
+
+[[output]]
+name = "main"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H}
+    (hA : A.HasUniqueVacuum) (I : ProperArc) {z : H →L[ℂ] H} (hz : z ∈ A.algebras I)
+    (hz' : z ∈ (A.algebras I).commutant) : ∃ c : ℂ, z = c • 1'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} whose vacuum is the only invariant vector up to scalars \dref{net-vacuum-uniqueness}, and $I$ a proper arc \dref{proper-circle-arc}. Every $z\in A(I)$ that commutes with all of $A(I)$ \dref{commutant} is a complex multiple of $\one$.'''
+lean = "CftAnyons.LocalMobiusNet.HasUniqueVacuum.exists_eq_smul_one"
