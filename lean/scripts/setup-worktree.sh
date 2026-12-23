@@ -11,7 +11,10 @@ mkdir -p .lake scratch "$HOME/.config/systemd/user"
 # Lake compares the hashes in the traces, so what differs is compiled again.
 MAIN="$(git worktree list --porcelain | sed -n '1s/^worktree //p')/lean"
 if [ "$MAIN" != "$PWD" ] && [ ! -e .lake/build ] && [ -d "$MAIN/.lake/build" ]; then
-  rm -rf .lake/build.copy; cp -a "$MAIN/.lake/build" .lake/build.copy; mv .lake/build.copy .lake/build
+  rm -rf .lake/build.copy; cp -a "$MAIN/.lake/build" .lake/build.copy
+  # Lake writes X.setup.json just before it compiles X and never reads it again. They are 60 % of a build tree.
+  find .lake/build.copy/ir -name '*.setup.json' -delete
+  mv .lake/build.copy .lake/build
 fi
 U="$HOME/.config/systemd/user/cftaf-lean.slice"
 cmp -s infra/cftaf-lean.slice "$U" || { cp infra/cftaf-lean.slice "$U"; systemctl --user daemon-reload; }

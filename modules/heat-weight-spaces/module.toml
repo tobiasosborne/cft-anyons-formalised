@@ -1,0 +1,100 @@
+id = "heat-weight-spaces"
+title = "A heat of the rotations with finite trace gives trace-class heat of the rotations"
+kind = "lemma"
+strand = "nets"
+status = "accepted"
+accepted_sha256 = "7563a52f480d85dbd325ec0d0fd335d74a30bb8868e6f0e92b8e450cd7f8692c"
+rows = []
+source_files = []
+source_commit = ""
+lean_module = "CftAnyons.Results.Nets.HeatWeightSpaces"
+prover = "Claude Opus 5.6 (high)"
+reviewer = "Claude Opus 5.6 (high)"
+notes = '''No upstream row states this module: it belongs to goal G1, the reading of L94 §1 for conformal nets in the usual definition (audits/2026-12-23-next-goals.md §1, ruling 1 of briefs/goals-2026-12-23.md). A partial converse of rotation-weights.heat: from a heat X to the weight spaces. It turns the nets that the library has with a heat X, such as the even part of the real free fermion, into instances of conformal-net-hypotheses. A vector ξ of weight n has the property U(R(t))ξ = e^{int}ξ; expand in the eigenvectors of X, on which the rotation by t is y^{-it}, and compare: only the eigenvalue y = e^{-n} occurs. Then trace-in-bases.few_large, applied to X^s on one weight space, gives e^{-sn} dim ≤ Tr X^s, and with s = t/2 the partition function at t is bounded by a geometric series. unique_vacuum was added after the review, which stated it with its proof. With majorana-completely-rational.net the module gives two hypotheses of conformal-net-hypotheses for the even part of the free fermion. Chiral nets only: in a full theory the rotations are not the strip unitaries of the heat.'''
+
+[[input]]
+kind = "module"
+name = "eigenvector"
+ref = "smeared-probe.eigenvector"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (y : ℝ) (hy : 0 < y) (ζ : H) (hζ : X ζ = (y : ℂ) • ζ) (t : ℝ) : stripUnitary X t ζ = Complex.exp (-(t * Real.log y) * Complex.I) • ζ'''
+
+[[input]]
+kind = "module"
+name = "eigenvectors"
+ref = "smeared-probe.eigenvectors"
+type = '''(X : H →L[ℂ] H) (h0 : 0 ≤ X) (h1 : X ≤ 1) (hinj : Function.Injective X) (hT : extendedTraceNorm X ≠ ⊤) : Dense (Submodule.span ℂ {ζ : H | ∃ y : ℝ, 0 < y ∧ y ≤ 1 ∧ X ζ = (y : ℂ) • ζ} : Set H)'''
+
+[[input]]
+kind = "module"
+name = "few_large"
+ref = "trace-in-bases.few_large"
+type = '''(X : H →L[ℂ] H) (V : Submodule ℂ H) (r : ℝ) (hr : 0 < r) (hV : ∀ x ∈ V, r * ‖x‖ ^ 2 ≤ (⟪x, X x⟫_ℂ).re) (hT : extendedTraceNorm X ≠ ⊤) : FiniteDimensional ℂ V ∧ r * Module.finrank ℂ V ≤ (extendedTraceNorm X).toReal'''
+
+[[input]]
+kind = "definition"
+ref = "rotation-weight-space"
+
+[[input]]
+kind = "definition"
+ref = "trace-class-rotation-heat"
+
+[[input]]
+kind = "definition"
+ref = "net-dynamics"
+
+[[input]]
+kind = "definition"
+ref = "strip-unitary"
+
+[[input]]
+kind = "definition"
+ref = "extended-trace-norm"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-rotation"
+
+[[input]]
+kind = "definition"
+ref = "net-mobius-action"
+
+[[input]]
+kind = "definition"
+ref = "unitary"
+
+[[input]]
+kind = "definition"
+ref = "local-mobius-net"
+
+[[input]]
+kind = "definition"
+ref = "net-vacuum-uniqueness"
+
+[[output]]
+name = "eigen"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)} {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hX : NetDynamics Ω R X)
+    (hU : ∀ t : ℝ, (U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) (n : ℤ) {ξ : H}
+    (hξ : ξ ∈ rotationWeightSpace U n) : X ξ = (Real.exp (-n) : ℂ) • ξ'''
+statement = '''Let $U$ be a unitary representation of $\NetMobius$ \dref{net-mobius-action} on $H$ and $X$ a heat for a vector $\Omega$ and unitaries $R(x)$ \dref{net-dynamics}, with $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$ \dref{strip-unitary}. Then $X\xi=\ee^{-n}\xi$ for every $n\in\ZZ$ and $\xi\in\RotWeight{U}{n}$ \dref{rotation-weight-space}.'''
+lean = "CftAnyons.NetDynamics.apply_eq_of_mem_rotationWeightSpace"
+
+[[output]]
+name = "trace_class"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {U : PSL →* unitary (H →L[ℂ] H)} {Ω : H}
+    {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H} (hX : NetDynamics Ω R X)
+    (hU : ∀ t : ℝ, (U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) :
+    HasTraceClassRotationHeat U'''
+statement = '''Let $U$, $X$, $\Omega$ and $R(x)$ be as in eigen, with $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$. Then the rotations have trace-class heat \dref{trace-class-rotation-heat}.'''
+lean = "CftAnyons.NetDynamics.hasTraceClassRotationHeat"
+
+[[output]]
+name = "unique_vacuum"
+type = '''{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    {A : LocalMobiusNet H} {R : ℝ → unitary (H →L[ℂ] H)} {X : H →L[ℂ] H}
+    (hX : NetDynamics A.vacuum R X)
+    (hU : ∀ t : ℝ, (A.U (mobiusRot t) : H →L[ℂ] H) = stripUnitary X t) : A.HasUniqueVacuum'''
+statement = '''Let $A$ be a local Möbius-covariant net \dref{local-mobius-net} with the representation $U$ and the vacuum $\Omega$, and $X$ a heat for $\Omega$ and unitaries $R(x)$, with $U(\NetRot{t})=\Ug{X}{t}$ for every real $t$. Then every vector that is invariant under $U$ is a multiple of $\Omega$ \dref{net-vacuum-uniqueness}.'''
+lean = "CftAnyons.LocalMobiusNet.hasUniqueVacuum_of_netDynamics"
