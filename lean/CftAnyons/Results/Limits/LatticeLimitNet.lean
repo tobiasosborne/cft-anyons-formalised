@@ -23,7 +23,21 @@ import CftAnyons.Results.Limits.OutputWords
 import CftAnyons.Results.Limits.SmearedProbe
 import CftAnyons.Results.Limits.WeakLimitSelection
 
-/-! # The net of a limit of local lattice models -/
+/-!
+# The net of a limit of local lattice models
+
+Local lattice models with a bounded heat trace have a subsequence whose heats converge, and the full
+output limits of the lattice algebras generate a net of von Neumann algebras on the limit space. The
+net is isotone, local and inner continuous, and the limit dynamics has finite propagation.
+
+The first section treats one heat limit. The limit algebras are bicommutants of sets of limits, so
+each property is proved for the limits first. Finite propagation comes from the Lieb-Robinson bound:
+the evolution with the terms in a neighbourhood of a region approximates the full one. The same bound
+turns weak limits into full output limits from a larger region, through averages over short times.
+
+The main theorem chooses two subsequences. Along the first the heats converge, along the second every
+weak limit point of contractions from finite unions of basic open sets is a limit.
+-/
 
 @[expose] public section
 
@@ -242,7 +256,7 @@ theorem exists_fullOutput_of_hasWeakLimit
   have hℓ : ∀ x ∈ O, ∀ y ∉ U, δ ≤ dist x y := fun x hx y hy ↦ by
     by_contra! h
     exact hy (hδU (Metric.mem_cthickening_of_dist_le y x δ O hx (dist_comm x y ▸ h.le)))
-  set v := 2 * Real.exp 1 * r * g * J with hv
+  set v := 2 * Real.exp 1 * r * g * J
   have hv0 : 0 ≤ v := by
     have := hΦ.range_pos
     have := hΦ.strength_pos
