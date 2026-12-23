@@ -487,6 +487,32 @@ runs in the worktree of the branch, on exactly the tree that is merged, and most
     lower bound and word limit (Lean: *arcs*), ring heat and lattice limit (*star*), assembly (*sectors*).
   - The old worktree of `t3/add-roadmap-dashboard-sections` is removed; main has had both views since 239fec52.
 
+**Resume here. Work stopped on 2026-12-22 at 22:28 (Tobias).** The machine was shut down during the last merges; they ran again on the morning
+of 2026-12-23 and nothing was lost. No worker runs. The branches below have no worktree; `scripts/regmerge.sh` needs one.
+
+- **Verified in the last merges:** `sector-tower-vacuum`, `sector-interval-algebras` (tranche J complete), `sector-clock-form`, `sector-schedule`,
+  `sector-site-code`, `sector-spin-heat`, and the odd part of the fermion: `odd-part-rules`, `majorana-odd-sector`, `minus-one-matching`,
+  `graded-minus-one-puncture`.
+- **Theorem T (`uniform-inverse-sectors`) is accepted on paper and NOT proved in Lean.** Five modules below it are open, and
+  `sector-time-width`, which T does not use. The order:
+
+  | Step | Module | Branch (on origin) | What is missing |
+  |---|---|---|---|
+  | 1 | `sector-clock-chart` | `t3/sector-clock-chart-lean-proof` a957237f | Helper lemmas proved. The main theorem `exists_sectorPathChart` is neither stated nor proved: first the words idle, sweep, done, branch, then the idle coordinates and the hop at the seam |
+  | 2 | `sector-lower-bound` | `t3/sector-lower-bound-lean` c78a3225 | Written, but rests on placeholders; two of the three are now on main (`sector-clock-form`), the third is step 1 |
+  | 2 | `sector-word-limit` | `t3/sector-word-limit-lean` e32c05d7 | Real proof work: `Puncture.lean` does not elaborate and has a `sorry` (`exists_wordSector_bounds`); the three outputs are not written. Needs `program-compression.l14_form` as a further input |
+  | 3 | `sector-ring-heat` | `t3/sector-ring-heat-prover` 29849dc0 | Proved on placeholders for step 2; this commit has not been built. Merge main, build, statement check, gate |
+  | 4 | `sector-lattice-limit` | `t3/sector-lattice-limit` a4cbf408 | Proved on placeholders, builds. Needs step 3; merge main for the real `sector-spin-heat` |
+  | any | `sector-time-width` | none | Not started in Lean. Can start against a placeholder for `sector-word-limit.band` |
+  | 5 | `uniform-inverse-sectors` | text in `modules/uniform-inverse-sectors/Main.lean` | Of its inputs only `sector-lattice-limit.limit` is not verified. The file itself has never been compiled. `contains` of `sector-interval-algebras` lost the hypothesis `hα` |
+
+  Then an independent audit of the statement of T, and its application to the fermion with its odd part. First elaborate that application with `sorry`
+  for T: so far the fit of the hypotheses is checked on paper only.
+- **Not started:** `majorana-diffeo-covariance` (plan and conditions in its folder). Until it is verified, do not call the fermion net a conformal net.
+- **Two lessons for Lean workers.** `lake.sh env lean FILE` does not set the options of the project and accepts files that the build rejects; only
+  `lake.sh build` of the module counts. And run `python3 scripts/db.py check` on the branch before the gate: it finds a forbidden import first.
+- Before new work: read the live quota (`pace.py` reads a stale cache), and start the watch on the merge queue.
+
 Threads of this wave, for `t3_thread_send`:
 
 | Tranche | Thread id |
