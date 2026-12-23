@@ -250,11 +250,13 @@ private theorem logDenom_mul (g h : mobiusCover) {w : ℂ} (hw : ‖w‖ ≤ 1) 
     (((continuousOn_logDenom_right g).comp (continuousOn_discAct h) hmaps).add
       (continuousOn_logDenom_right h)) (fun w hw ↦ ?_) (x₀ := 1) (by simp) ?_ (by simpa using hw)
   · have hw : ‖w‖ ≤ 1 := by simpa using hw
+    change _ = Complex.exp (logDenom g (discAct h.1.1 w) + logDenom h w)
     rw [Complex.exp_add, exp_logDenom _ hw, exp_logDenom _ hw,
       exp_logDenom _ (norm_discAct_le_one h hw)]
     exact discAct_denom_mul g.1.1 h.1.1 hw
   · have h1 : (1 : ℂ) = halfTurn 0 ^ 2 := by simp [halfTurn]
     obtain ⟨-, -, -, h2⟩ := exists_pos_denom_eq h 0
+    change _ = (logDenom g (discAct h.1.1 1) + logDenom h 1).im
     rw [Complex.add_im, h1, h2, im_logDenom, im_logDenom, im_logDenom]
     have : (g * h).1.2 0 = g.1.2 (h.1.2 0) := rfl
     rw [this]
@@ -309,12 +311,13 @@ private theorem log_one_sub_discAct (g : mobiusCover) {w z : ℂ} (hw : ‖w‖ 
       exp_logDenom g hz.le, Complex.exp_log (Complex.slitPlane_ne_zero (hslit hw hz)),
       Complex.exp_log (Complex.slitPlane_ne_zero
         (hslit (norm_discAct_lt_one _ hw) (norm_discAct_lt_one _ hz))), div_div,
-      eq_div_iff (mul_ne_zero hdw hdz), discAct, discAct, map_div₀]
-    have hdet : cayleyA g.1.1 * conj (cayleyA g.1.1) - cayleyB g.1.1 * conj (cayleyB g.1.1) = 1 := by
+      eq_div_iff (mul_ne_zero hdw hdz), discAct, discAct, map_div₀, div_mul_div_comm, sub_mul,
+      div_mul_cancel₀ _ (mul_ne_zero hdw hdz)]
+    have hdet : cayleyA g.1.1 * conj (cayleyA g.1.1) -
+        cayleyB g.1.1 * conj (cayleyB g.1.1) = 1 := by
       rw [Complex.mul_conj, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq]
       exact_mod_cast norm_sq_cayleyA_sub g.1.1
-    simp only [map_add, map_mul, Complex.conj_conj] at hdw ⊢
-    field_simp
+    simp only [map_add, map_mul, Complex.conj_conj]
     linear_combination (1 - conj w * z) * hdet
   · have h1 : 1 - conj (discAct g.1.1 0) * discAct g.1.1 0 =
         ((1 - ‖discAct g.1.1 0‖ ^ 2 : ℝ) : ℂ) := by
